@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-11-29",
+    "version": "1.11.16",
+    "features": [
+      {
+        "zh": "切换账号后，原标签页会关闭投稿弹窗。投稿和打赏捎信发送前会核对当前登录账号。",
+        "en": "Switching accounts closes the submission dialog in the original tab. Submissions and donation notes are checked against the signed-in account before sending."
+      },
+      {
+        "zh": "章节打开记录保存失败后会自动重试，连接恢复后可以从「继续阅读」回到最近打开的章节。",
+        "en": "Chapter visits are retried after a failed save, so Continue reading can return you to the last chapter you opened once the connection recovers."
+      },
+      {
+        "zh": "同步阅读进度和高亮时会复用正文和篇内目录的渲染结果，减少长篇章节的重复处理。",
+        "en": "Reading progress and highlight updates reuse the rendered chapter and table of contents, reducing repeated work on long notes."
+      },
+      {
+        "zh": "书库搜索有匹配时，按 Enter 或点击「搜索」会打开选中的结果。未选中时会打开首条。",
+        "en": "Press Enter or click Search to open the selected library result. If no result is selected, the first match opens."
+      },
+      {
+        "zh": "未登录时打开投稿链接，登录后会回到书库并自动打开投稿弹窗。",
+        "en": "If you open a submission link while signed out, signing in returns you to the library and opens the submission dialog."
+      }
+    ],
+    "content": []
+  },
+  {
     "date": "2026-11-27",
     "version": "1.11.15",
     "features": [
