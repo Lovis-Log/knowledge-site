@@ -496,6 +496,8 @@ async function submissionsApi(request: Request, db: DB, path: string) {
     const admin = path === '/api/admin/submissions', user = await requireUser(request, db, admin);
     if (request.method === 'GET') {
         const params = new URL(request.url).searchParams;
+        if (!admin && params.has('account') && params.get('account') !== user.id)
+            fail(409, 'ACCOUNT_CHANGED', '账号已切换 / Account changed');
         const before = Number(params.get('before') ?? Number.MAX_SAFE_INTEGER);
         const status = params.get('status') ?? '';
         const source = params.get('source') ?? '';
@@ -538,6 +540,8 @@ async function submissionsApi(request: Request, db: DB, path: string) {
         }
         return json({ ok: true, version: updated.version, ...(donationNote ? {} : { status }) });
     }
+    if (data.account !== user.id)
+        fail(409, 'ACCOUNT_CHANGED', '账号已切换，请刷新页面 / Account changed; refresh the page');
     if (data.action === 'withdraw') {
         if (!Number.isSafeInteger(data.id))
             fail(400, 'INVALID_ID', '编号无效 / Invalid ID');
@@ -1366,7 +1370,7 @@ export default {
           return new Response(null, {
             status: 303,
             headers: {
-              Location: "/login/?next=" + encodeURIComponent(url.pathname),
+              Location: "/login/?next=" + encodeURIComponent(url.pathname + url.search),
               "Cache-Control": "no-store",
             },
           });

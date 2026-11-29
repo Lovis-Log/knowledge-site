@@ -1,4 +1,5 @@
 import ReactMarkdown, { type Options } from "react-markdown";
+import { memo } from "react";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
@@ -109,7 +110,7 @@ export function InlineMarkdown({ children }: { children: string }) {
   );
 }
 
-export function Markdown({ markdown, lang }: { markdown: string; lang: Lang }) {
+export const Markdown = memo(function Markdown({ markdown, lang }: { markdown: string; lang: Lang }) {
   const rehypePlugins: Options["rehypePlugins"] = [
     rehypeDropHomeworkTopics,
     rehypeSlug,
@@ -127,4 +128,4 @@ export function Markdown({ markdown, lang }: { markdown: string; lang: Lang }) {
       {markdown}
     </ReactMarkdown>
   );
-}
+});

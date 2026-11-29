@@ -166,6 +166,11 @@ test("anonymous browser smoke requests redirect while API-style requests return 
   const browser = await mf.dispatchFetch(origin + "/library/", { redirect: "manual", headers: { Accept: "text/html" } });
   assert.equal(browser.status, 303);
   assert.equal(browser.headers.get("location"), "/login/?next=%2Flibrary%2F");
+  const deepLink = await mf.dispatchFetch(origin + "/library/?submit=1", {
+    redirect: "manual", headers: { Accept: "text/html" },
+  });
+  assert.equal(deepLink.status, 303);
+  assert.equal(new URL(deepLink.headers.get("location")!, origin).searchParams.get("next"), "/library/?submit=1");
   const apiStyle = await mf.dispatchFetch(origin + "/library/", { redirect: "manual" });
   assert.equal(apiStyle.status, 401);
 });
@@ -1253,6 +1258,10 @@ test("reading state syncs across sessions, keeps furthest progress and protects 
   assert.equal((await anonymous.call(detail)).status, 401);
   assert.equal((await post(admin, { action: "open" })).status, 409);
   assert.equal((await post(first, { action: "open", chapter: "missing-chapter" })).status, 404);
+  assert.equal((await post(first, { action: "open", openedAt: -1 })).status, 400);
+  const earlierOpen = Date.now() - 2000;
+  assert.equal((await post(first, { action: "open", openedAt: earlierOpen })).status, 200);
+  assert.equal((await read(first)).progress[0].lastReadAt, earlierOpen);
   assert.equal((await post(first, { action: "open" })).status, 200);
   const at = Date.now() - 1000;
   assert.equal((await post(first, { action: "progress", resume: 38, furthest: 48, observedAt: at })).status, 200);
@@ -1270,6 +1279,8 @@ test("reading state syncs across sessions, keeps furthest progress and protects 
   assert.deepEqual(otherDevice.highlights, [mark]);
   assert.equal(otherDevice.progress[0].resume, 41);
   assert.equal(otherDevice.progress[0].furthest, 80);
+  assert.equal((await post(first, { action: "open", openedAt: earlierOpen })).status, 200);
+  assert.deepEqual((await read(second)).progress, otherDevice.progress);
   assert.equal((await read(second, endpoint)).progress[0].chapter, chapter);
   assert.deepEqual((await read(second, endpoint + "?book=" + book)).highlights, []);
   assert.deepEqual((await read(admin)).progress, []);

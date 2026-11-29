@@ -2,14 +2,14 @@
 
 import { UiText } from "@/components/ui-text";
 import { uiLabel } from "@/lib/ui-language";
-import { api } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 import { ReaderLink as Link } from "./navigation-feedback";
 import './donate-enhancements.css';
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-export function DonateButton() {
+export function DonateButton({ account }: { account?: string }) {
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
   const [showQr, setShowQr] = useState(false);
@@ -154,15 +154,22 @@ export function DonateButton() {
                     {method === 'wechat' ? <UiText zh="打开微信扫一扫" en="Scan with WeChat Pay" /> : <UiText zh="打开支付宝扫一扫" en="Scan with Alipay" />}
                   </p>
                 </div>
-                {showNote && <form id="donate-note" className="donate-note" onSubmit={async event => {
+                {showNote && !account && <p id="donate-note" className="donate-note"><Link href="/login/" onClick={close}>
+                  <UiText zh="登录后捎信" en="Sign in to send a note" />
+                </Link></p>}
+                {showNote && account && <form id="donate-note" className="donate-note" onSubmit={async event => {
                   event.preventDefault();
                   if (sending.current || !note.trim()) return;
                   sending.current = true; setBusy(true); setError('');
                   requestId.current ||= crypto.randomUUID();
                   try {
-                    await api('/api/submissions', 'POST', { message: note, url: '', source: 'donation', requestId: requestId.current });
+                    await api('/api/submissions', 'POST', { account, message: note, url: '', source: 'donation', requestId: requestId.current });
                     setSent(true); setNote(''); requestId.current = '';
-                  } catch (caught) { setError((caught as Error).message); }
+                  } catch (caught) {
+                    if (caught instanceof ApiError && caught.code === 'ACCOUNT_CHANGED')
+                      window.dispatchEvent(new Event('account:updated'));
+                    setError((caught as Error).message);
+                  }
                   finally { sending.current = false; setBusy(false); }
                 }}>
                   <label htmlFor="donate-note-text"><UiText zh="写给站长" en="A note for the author" /></label>

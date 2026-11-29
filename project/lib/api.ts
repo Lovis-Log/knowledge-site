@@ -9,6 +9,16 @@ export class ApiError extends Error {
     super(message);
   }
 }
+
+export const accountSessionChange = "lovismind:account-session-changed";
+
+const sessionMutations = new Set([
+  "/api/auth/login",
+  "/api/auth/logout",
+  "/api/auth/reset-password",
+  "/api/account/password",
+  "/api/account/delete",
+]);
 async function responseJson(response: Response) {
   try {
     const result: unknown = await response.json();
@@ -90,6 +100,18 @@ async function send<T>(
       response.headers.has("Retry-After") && Number.isFinite(Number(response.headers.get("Retry-After"))) && Number(response.headers.get("Retry-After")) > 0
         ? Math.ceil(Number(response.headers.get("Retry-After"))) : undefined,
     );
+  if (method === "POST" && sessionMutations.has(path) && typeof window !== "undefined") {
+    window.dispatchEvent(new Event("account:updated"));
+    try {
+      if (typeof BroadcastChannel === "undefined") {
+        window.localStorage.setItem(accountSessionChange, crypto.randomUUID());
+      } else {
+        const channel = new BroadcastChannel(accountSessionChange);
+        channel.postMessage(null);
+        channel.close();
+      }
+    } catch { /* The account is also checked when a tab regains focus. */ }
+  }
   return result as T;
 }
 export async function api<T>(

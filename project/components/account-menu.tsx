@@ -2,14 +2,15 @@
 
 import { usePathname } from "next/navigation";
 import { SubmissionDialog } from "./submission-dialog";
+import { DonateButton } from "./donate-button";
 import { ReaderLink as Link, navigateDocument } from "@/components/navigation-feedback";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { UiText } from "@/components/ui-text";
 import { AccountIcon } from "@/components/account-icon";
 import { AccountAvatar } from "@/components/account-avatar";
 import { DestinationIcon } from "@/components/page-heading";
 import { RocketLoader } from "@/components/rocket-loader";
-import { api } from "@/lib/api";
+import { accountSessionChange, api } from "@/lib/api";
 import { uiLabel } from "@/lib/ui-language";
 
 type Account = {
@@ -24,32 +25,54 @@ export function AccountMenu({ children }: { children?: ReactNode }) {
   const pathname = usePathname();
   const inLibrary = Boolean(pathname && !/^\/(?:login|register|reset-password)?\/?$/.test(pathname));
   const [open, setOpen] = useState(false);
-  const [user, setUser] = useState<Account | null>(null);
+  const [session, setSession] = useState<{ user: Account | null; owner?: string }>({ user: null });
   const [ready, setReady] = useState(false);
   const [lookupError, setLookupError] = useState("");
   const [attempt, setAttempt] = useState(0);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const sessionRevision = useRef(0);
   const signingOut = useRef(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const user = ready ? session.user : null;
+  const refresh = useCallback(() => {
+    setReady(false);
+    setLookupError("");
+    setAttempt(++sessionRevision.current);
+  }, []);
 
   useEffect(() => {
-    const refresh = () => setAttempt(value => value + 1);
-    window.addEventListener('account:updated', refresh);
-    return () => window.removeEventListener('account:updated', refresh);
-  }, []);
+    const onVisible = () => { if (document.visibilityState === "visible") refresh(); };
+    const onRestore = (event: PageTransitionEvent) => { if (event.persisted) refresh(); };
+    const onStorage = (event: StorageEvent) => { if (event.key === accountSessionChange) refresh(); };
+    const channel = typeof BroadcastChannel === "undefined" ? null : new BroadcastChannel(accountSessionChange);
+    channel?.addEventListener("message", refresh);
+    window.addEventListener("account:updated", refresh);
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("focus", onVisible);
+    window.addEventListener("pageshow", onRestore);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.removeEventListener("account:updated", refresh);
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("focus", onVisible);
+      window.removeEventListener("pageshow", onRestore);
+      document.removeEventListener("visibilitychange", onVisible);
+      channel?.close();
+    };
+  }, [refresh]);
 
   useEffect(() => {
     let live = true;
     api<{ user: Account | null }>("/api/auth/me")
       .then((result) => {
-        if (!live) return;
-        setUser(result.user);
+        if (!live || attempt !== sessionRevision.current) return;
+        setSession((current) => ({ user: result.user, owner: result.user?.id ?? current.owner }));
         setReady(true);
       })
       .catch(() => {
-        if (live) setLookupError("无法读取登录状态 / Unable to check sign-in");
+        if (live && attempt === sessionRevision.current) setLookupError("无法读取登录状态 / Unable to check sign-in");
       });
     return () => {
       live = false;
@@ -101,7 +124,8 @@ export function AccountMenu({ children }: { children?: ReactNode }) {
           <UiText zh="留言板" en="Guestbook" />
         </Link>
       )}
-      {user && inLibrary && <SubmissionDialog key={user.id} />}
+      {session.owner && inLibrary && <SubmissionDialog account={session.owner}
+        verified={Boolean(user)} ready={ready} lookupError={lookupError} onRetry={refresh} />}
       {children}
       <div className="account-menu" ref={rootRef}>
         <button
@@ -119,7 +143,7 @@ export function AccountMenu({ children }: { children?: ReactNode }) {
           <div className="account-pop" role="dialog" {...uiLabel("账号菜单", "Account menu")}>
             {lookupError ? <>
               <p className="account-pop__error" role="alert">{lookupError}</p>
-              <button type="button" onClick={() => { setLookupError(""); setAttempt((value) => value + 1); }}>
+              <button type="button" onClick={refresh}>
                 <UiText zh="重试" en="Retry" />
               </button>
             </> : <RocketLoader compact />}
@@ -163,6 +187,7 @@ export function AccountMenu({ children }: { children?: ReactNode }) {
           </div>
         )}
       </div>
+      <DonateButton key={session.owner ?? "anonymous"} account={user?.id} />
     </>
   );
 }

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ChapterPager } from "@/components/chapter-pager";
 import { InlineMarkdown, Markdown } from "@/components/markdown";
 import { ReadingLayout } from "@/components/reading-layout";
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import { useReadingState } from "@/lib/reading-state-client";
 import { useHighlightQueue } from "@/lib/reading-highlight-queue";
 import { ReadingHighlights } from "@/components/reading-highlights";
@@ -37,28 +37,30 @@ export default function ChapterView({
   const { getBook, getChapter, getAdjacentChapters } = useContent();
   const book = getBook(bookSlug);
   const chapter = getChapter(bookSlug, chapterSlug);
-  if (!book || !chapter) notFound();
+  const outline = useMemo(() => {
+    if (!book || !chapter) return null;
+    const langs = availableLangs(chapter.versions);
+    const bilingual = langs.length > 1;
+    const translation = bilingual ? undefined : chapter.translation;
+    const hasHomeworkToc = chapter.group === "homework" ||
+      (book.slug === "campus-linear-algebra-analytic-geometry" && chapter.slug === "exercise-slides");
+    const toc = hasHomeworkToc ? buildHomeworkToc : buildToc;
+    return {
+      langs,
+      bilingual,
+      hasTranslation: Boolean(translation),
+      tocs: langs.map((lang) => ({ lang, items: toc(chapter.versions[lang]!.body, lang) })),
+      translationToc: translation ? toc(translation.body, "en") : [],
+    };
+  }, [book, chapter]);
+  if (!book || !chapter || !outline?.langs.length) notFound();
+  const { langs, bilingual, hasTranslation, tocs, translationToc } = outline;
 
-  const langs = availableLangs(chapter.versions);
-  if (!langs.length) notFound();
-
-  const bilingual = langs.length > 1;
-  const hasTranslation = Boolean(chapter.translation) && !bilingual;
-  const hasHomeworkToc = chapter.group === "homework" ||
-    (book.slug === "campus-linear-algebra-analytic-geometry" && chapter.slug === "exercise-slides");
-  const toc = hasHomeworkToc ? buildHomeworkToc : buildToc;
-  const translationToc = hasTranslation
-    ? toc(chapter.translation!.body, "en")
-    : [];
   const adjacent = getAdjacentChapters(bookSlug, chapterSlug);
   const grouped = Boolean(chapterGroupOf(chapter, book.groups));
   const heading = chapterHeading(chapter, book.groups);
   const campusReading = book.category === "campus-courses";
   const grade = studyPeriodLabel(book);
-  const tocs = langs.map((lang) => ({
-    lang,
-    items: toc(chapter.versions[lang]!.body, lang),
-  }));
 
   const langBlock = (lang: Lang): Record<string, string> =>
     bilingual

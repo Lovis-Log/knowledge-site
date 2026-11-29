@@ -51,7 +51,15 @@ export function nextSubmissionRequestId(current: string, make: () => string) {
   return current || make();
 }
 
-export function Submissions({ mode = "member" }: { mode?: "member" | "submissions" | "donations" }) {
+type SubmissionsProps = { mode?: "member"; account: string; available: boolean }
+  | { mode: "submissions" | "donations"; account?: never; available?: never };
+
+function verifyChangedAccount(error: unknown) {
+  if (error instanceof ApiError && error.code === "ACCOUNT_CHANGED")
+    window.dispatchEvent(new Event("account:updated"));
+}
+
+export function Submissions({ mode = "member", account, available = true }: SubmissionsProps) {
   const admin = mode !== "member";
   const [board, setBoard] = useState<Board | null>(null);
   const [pages, setPages] = useState<number[]>([]);
@@ -71,11 +79,13 @@ export function Submissions({ mode = "member" }: { mode?: "member" | "submission
   const endpoint = admin ? "/api/admin/submissions" : "/api/submissions";
 
   useEffect(() => {
+    if (!available) return;
     let live = true;
     setLoading(true);
     setBoard(null);
     const query = new URLSearchParams();
     if (before) query.set("before", String(before));
+    if (account) query.set("account", account);
     if (admin) query.set("source", mode === "donations" ? "donation" : "submission");
     api<Board>(`${endpoint}?${query}`)
       .then((value) => {
@@ -83,13 +93,17 @@ export function Submissions({ mode = "member" }: { mode?: "member" | "submission
         setBoard(value);
         setError((current) => (current?.kind === "load" ? null : current));
       })
-      .catch((caught: unknown) => { if (live) setError(submissionFailure("load", caught)); })
+      .catch((caught: unknown) => {
+        if (!live) return;
+        verifyChangedAccount(caught);
+        setError(submissionFailure("load", caught));
+      })
       .finally(() => { if (live) setLoading(false); });
     return () => { live = false; };
-  }, [endpoint, before, revision, admin, mode]);
+  }, [endpoint, before, revision, admin, mode, account, available]);
 
   async function act(path: string, data: unknown) {
-    if (lock.current) return;
+    if (!available || lock.current) return;
     lock.current = true;
     setBusy(true);
     setError(null);
@@ -99,6 +113,7 @@ export function Submissions({ mode = "member" }: { mode?: "member" | "submission
       setPages([]);
       setRevision((value) => value + 1);
     } catch (caught: unknown) {
+      verifyChangedAccount(caught);
       if (caught instanceof ApiError && caught.code === "STALE_SUBMISSION") {
         // Another administrator or the author changed this row. Reload the
         // list so the form receives the current version instead of repeating
@@ -123,7 +138,7 @@ export function Submissions({ mode = "member" }: { mode?: "member" | "submission
   }
 
   async function send() {
-    if (lock.current) return;
+    if (!account || !available || lock.current) return;
     const body = message.trim();
     const link = url.trim();
     if (!body && !link) {
@@ -138,6 +153,7 @@ export function Submissions({ mode = "member" }: { mode?: "member" | "submission
     const id = requestId.current;
     try {
       await api("/api/submissions", "POST", {
+        account,
         message: body,
         url: link,
         requestId: id,
@@ -150,6 +166,7 @@ export function Submissions({ mode = "member" }: { mode?: "member" | "submission
       setPages([]);
       setRevision((value) => value + 1);
     } catch (caught: unknown) {
+      verifyChangedAccount(caught);
       // The request id survives so a retry is idempotent; edits invalidate it above.
       setError(submissionFailure("submit", caught));
     } finally {
@@ -170,6 +187,8 @@ export function Submissions({ mode = "member" }: { mode?: "member" | "submission
     setError(null);
     setRevision((value) => value + 1);
   }
+
+  if (!available) return null;
 
   return (
     <>
@@ -287,7 +306,7 @@ export function Submissions({ mode = "member" }: { mode?: "member" | "submission
                       <button type="button" className={styles.inlineAction} disabled={busy}
                         onClick={() => {
                           if (window.confirm("撤回此投稿？ / Withdraw this submission?"))
-                            void act("/api/submissions", { action: "withdraw", id: item.id });
+                            void act("/api/submissions", { account, action: "withdraw", id: item.id });
                         }}>
                         <UiText zh="撤回" en="Withdraw" />
                       </button>

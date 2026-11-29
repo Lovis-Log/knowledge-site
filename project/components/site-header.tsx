@@ -6,7 +6,6 @@ import { ReaderLink as Link } from "@/components/navigation-feedback";
 import type { Crumb } from "@/lib/crumbs";
 import { site } from "@/lib/site";
 import { HeaderBreadcrumb } from "./header-breadcrumb";
-import { DonateButton } from "./donate-button";
 import { AccountMenu } from "./account-menu";
 
 function NavLink({ item }: { item: (typeof site.nav)[number] }) {
@@ -54,7 +53,6 @@ export function SiteHeader({ crumbs }: { crumbs: Record<string, Crumb[]> }) {
             <ThemeToggle />
             <UiLanguageToggle />
           </AccountMenu>
-          <DonateButton />
         </nav>
       </div>
     </header>

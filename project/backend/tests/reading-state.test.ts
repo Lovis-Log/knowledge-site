@@ -10,6 +10,7 @@ import {
   readingRetryDelay,
 } from "../../lib/reading-queue-policy";
 import { enqueueHighlight, replayHighlightWrites } from "../../lib/reading-highlight-queue";
+import { queueReadingWrite } from "../../lib/reading-state-client";
 import { getReadingState } from "../reading-state";
 import type { ReadingProgressEntry } from "../../lib/reading-state-types";
 
@@ -134,5 +135,47 @@ test("highlight writes survive failure and replay in order only for their owner"
     globalThis.fetch = originalFetch;
     if (originalStorage) Object.defineProperty(globalThis, "localStorage", originalStorage);
     else Reflect.deleteProperty(globalThis, "localStorage");
+  }
+});
+
+test("chapter opens survive a failed write and retry with the original time", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const originalStorage = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  const originalWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
+  const records = new Map<string, string>();
+  const window = new EventTarget();
+  Object.defineProperty(globalThis, "window", { configurable: true, value: window });
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, value: {
+    getItem: (key: string) => records.get(key) ?? null,
+    setItem: (key: string, value: string) => records.set(key, value),
+    removeItem: (key: string) => records.delete(key),
+  } });
+  const requests: unknown[] = [];
+  const saved: string[] = [];
+  window.addEventListener("lovismind:reading-position-saved", (event) => saved.push((event as CustomEvent<string>).detail));
+  t.mock.method(globalThis, "fetch", async (path, init) => {
+    if (path === "/api/auth/csrf") return Response.json({ token: "1".repeat(64) });
+    requests.push(JSON.parse(String(init?.body)));
+    return requests.length === 1
+      ? Response.json({ code: "SERVICE_UNAVAILABLE" }, { status: 503 })
+      : Response.json({ ok: true });
+  });
+  try {
+    const entry = { book: "notes", chapter: "one", openedAt: 1234 };
+    queueReadingWrite("reader", entry);
+    await setImmediate();
+    assert.deepEqual([...records.values()].map((raw) => JSON.parse(raw)), [entry]);
+    assert.deepEqual(saved, []);
+    t.mock.timers.tick(readingRetryDelay(1));
+    await setImmediate();
+    const expected = { ...entry, account: "reader", action: "open" };
+    assert.deepEqual(requests, [expected, expected]);
+    assert.equal(records.size, 0);
+    assert.deepEqual(saved, [entry.book]);
+  } finally {
+    if (originalStorage) Object.defineProperty(globalThis, "localStorage", originalStorage);
+    else Reflect.deleteProperty(globalThis, "localStorage");
+    if (originalWindow) Object.defineProperty(globalThis, "window", originalWindow);
+    else Reflect.deleteProperty(globalThis, "window");
   }
 });

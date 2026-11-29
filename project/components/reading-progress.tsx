@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
-import { changeReadingState, saveReadingPosition } from "@/lib/reading-state-client";
+import { queueReadingWrite } from "@/lib/reading-state-client";
 import { nextObservedAt } from "@/lib/reading-queue-policy";
 import type { ReadingProgressEntry } from "@/lib/reading-state-types";
 import { uiLabel } from "@/lib/ui-language";
@@ -49,7 +49,7 @@ export function ReadingProgress({ book, chapter, account, entry }: {
       window.clearTimeout(saveTimer);
       saveTimer = 0;
       if (!owner || !dirty) return;
-      saveReadingPosition(owner, dirty);
+      queueReadingWrite(owner, dirty);
       dirty = undefined;
     };
 
@@ -77,7 +77,7 @@ export function ReadingProgress({ book, chapter, account, entry }: {
     function open() {
       if (!owner || !canOpen || opened || document.visibilityState !== "visible") return;
       opened = true;
-      void changeReadingState(owner, book, chapter, { action: "open" }).catch(() => {});
+      queueReadingWrite(owner, { book, chapter, openedAt: Date.now() });
     }
 
     function stopRestoring() {

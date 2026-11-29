@@ -11,7 +11,9 @@ const endpoint = "/api/reading-state";
 const positionSavedEvent = "lovismind:reading-position-saved";
 const legacyOwnerKey = "shufang:reading-state-import-owner";
 const migratedKey = "shufang:reading-state-imported";
-const pending = new Map<string, ReadingProgressEntry>();
+type ReadingOpen = Pick<ReadingProgressEntry, "book" | "chapter"> & { openedAt: number };
+type ReadingWrite = ReadingProgressEntry | ReadingOpen;
+const pending = new Map<string, ReadingWrite>();
 const writes = new Map<string, Promise<void>>();
 const progressAttempts = new Map<string, number>();
 const progressTimers = new Map<string, ReturnType<typeof setTimeout>>();
@@ -25,49 +27,57 @@ function storagePrefix(account: string) {
   return "shufang:reading-pending:" + account + ":";
 }
 
-function queueKey(account: string, entry: { book: string; chapter: string }) {
-  return storagePrefix(account) + keyOf(entry);
+function queueKey(account: string, entry: ReadingWrite) {
+  return storagePrefix(account) + keyOf(entry) + ("openedAt" in entry ? ":open" : "");
 }
 
-function parsePosition(raw: string | null): ReadingProgressEntry | undefined {
+function parseWrite(raw: string | null): ReadingWrite | undefined {
   try {
     const item = JSON.parse(raw ?? "null");
-    if (item && typeof item.book === "string" && typeof item.chapter === "string" &&
-      [item.resume, item.furthest, item.observedAt, item.lastReadAt].every(Number.isFinite)) return item;
-  } catch { /* Old or malformed entries have no position to restore. */ }
+    if (!item || typeof item.book !== "string" || typeof item.chapter !== "string") return;
+    if ("openedAt" in item) {
+      if (Number.isSafeInteger(item.openedAt) && item.openedAt >= 0) return item;
+    } else if ([item.resume, item.furthest, item.observedAt, item.lastReadAt].every(Number.isFinite)) return item;
+  } catch { /* Ignore malformed local records. */ }
 }
 
-function readPending(account: string): ReadingProgressEntry[] {
+function writeTime(entry: ReadingWrite) {
+  return "openedAt" in entry ? entry.openedAt : entry.observedAt;
+}
+
+function readPending(account: string): ReadingWrite[] {
   const prefix = storagePrefix(account);
-  const positions = new Map<string, ReadingProgressEntry>();
+  const entries = new Map<string, ReadingWrite>();
   try {
     for (let index = 0; index < localStorage.length; index++) {
       const key = localStorage.key(index);
       if (!key?.startsWith(prefix)) continue;
-      const entry = parsePosition(localStorage.getItem(key));
-      if (entry) positions.set(key, entry);
+      const entry = parseWrite(localStorage.getItem(key));
+      if (entry) entries.set(key, entry);
     }
   } catch { /* Storage is optional. */ }
   for (const [key, entry] of pending) {
-    if (key.startsWith(prefix) && entry.observedAt >= (positions.get(key)?.observedAt ?? 0))
-      positions.set(key, entry);
+    const stored = entries.get(key);
+    if (key.startsWith(prefix) && (!stored || writeTime(entry) >= writeTime(stored))) entries.set(key, entry);
   }
-  return [...positions.values()];
+  return [...entries.values()];
 }
 
-export function saveReadingPosition(account: string, entry: ReadingProgressEntry) {
+export function queueReadingWrite(account: string, entry: ReadingWrite) {
   const key = queueKey(account, entry);
-  let stored: ReadingProgressEntry | undefined;
-  try { stored = parsePosition(localStorage.getItem(key)); } catch { /* In-memory requests still work. */ }
-  const current = pending.get(key);
-  let latest = entry;
-  for (const previous of [stored, current]) {
-    if (previous && previous.observedAt > latest.observedAt) latest = previous;
+  let stored: ReadingWrite | undefined;
+  try { stored = parseWrite(localStorage.getItem(key)); } catch { /* In-memory requests still work. */ }
+  let next = entry;
+  for (const previous of [stored, pending.get(key)]) {
+    if (!previous) continue;
+    const previousIsNewer = writeTime(previous) > writeTime(next);
+    if ("furthest" in next && "furthest" in previous) {
+      next = { ...(previousIsNewer ? previous : next), furthest: Math.max(next.furthest, previous.furthest) };
+    } else if (previousIsNewer) next = previous;
   }
-  const next = { ...latest, furthest: Math.max(stored?.furthest ?? 0, current?.furthest ?? 0, entry.furthest) };
   pending.set(key, next);
   try { localStorage.setItem(key, JSON.stringify(next)); } catch { /* In-memory requests still work. */ }
-  flushPosition(account, next);
+  flushReadingWrite(account, next, true);
 }
 
 function clearProgressRetry(key: string) {
@@ -76,28 +86,30 @@ function clearProgressRetry(key: string) {
   progressTimers.delete(key);
 }
 
-function forgetPosition(account: string, entry: ReadingProgressEntry) {
+function forgetReadingWrite(account: string, entry: ReadingWrite) {
   const key = queueKey(account, entry);
   pending.delete(key);
   progressAttempts.delete(key);
   clearProgressRetry(key);
   try {
-    const stored = parsePosition(localStorage.getItem(key));
-    if (!stored || (stored.observedAt <= entry.observedAt && stored.furthest <= entry.furthest))
+    const stored = parseWrite(localStorage.getItem(key));
+    if (!stored || (writeTime(stored) <= writeTime(entry) &&
+      (!("furthest" in stored) || ("furthest" in entry && stored.furthest <= entry.furthest))))
       localStorage.removeItem(key);
   } catch { /* Storage is optional. */ }
 }
 
-function flushPosition(account: string, entry: ReadingProgressEntry) {
+function flushReadingWrite(account: string, entry: ReadingWrite, restart = false) {
   const key = queueKey(account, entry);
-  if (writes.has(key)) return;
+  if (writes.has(key) || (!restart && progressTimers.has(key))) return;
   pending.set(key, entry);
   clearProgressRetry(key);
-  const write = api(endpoint, "POST", { account, action: "progress", ...entry }, { keepalive: true })
+  const action = "openedAt" in entry ? "open" : "progress";
+  const write = api(endpoint, "POST", { account, action, ...entry }, { keepalive: true })
     .then(() => {
       progressAttempts.delete(key);
       if (pending.get(key) && pending.get(key) !== entry) return;
-      forgetPosition(account, entry);
+      forgetReadingWrite(account, entry);
       window.dispatchEvent(new CustomEvent(positionSavedEvent, { detail: entry.book }));
     })
     .catch((error) => {
@@ -106,7 +118,7 @@ function flushPosition(account: string, entry: ReadingProgressEntry) {
         // A retired chapter or an invalid target must not be replayed forever,
         // but a newer position saved during this request still owns the row.
         if (pending.get(key) && pending.get(key) !== entry) return;
-        forgetPosition(account, entry);
+        forgetReadingWrite(account, entry);
         return;
       }
       // Auth/account mismatches stay stored for that verified account only.
@@ -117,14 +129,14 @@ function flushPosition(account: string, entry: ReadingProgressEntry) {
       progressTimers.set(key, setTimeout(() => {
         progressTimers.delete(key);
         const latest = pending.get(key);
-        if (latest) flushPosition(account, latest);
+        if (latest) flushReadingWrite(account, latest);
       }, Math.max(readingRetryDelay(attempt), (error instanceof ApiError ? error.retryAfter ?? 0 : 0) * 1000)));
     })
     .finally(() => {
       writes.delete(key);
       const newest = pending.get(key);
       // A backoff timer already owns the next attempt; do not bypass it.
-      if (newest && newest !== entry && !progressTimers.has(key)) flushPosition(account, newest);
+      if (newest && newest !== entry) flushReadingWrite(account, newest);
     });
   writes.set(key, write);
 }
@@ -155,9 +167,17 @@ function migrateLegacy(account: string) {
 function mergePending(state: ReadingState, book?: string, chapter?: string) {
   const entries = new Map(state.progress.map((entry) => [keyOf(entry), entry]));
   for (const local of readPending(state.account)) {
-    flushPosition(state.account, local);
+    flushReadingWrite(state.account, local);
     if ((book && local.book !== book) || (chapter && local.chapter !== chapter)) continue;
     const remote = entries.get(keyOf(local));
+    if ("openedAt" in local) {
+      const { book, chapter, openedAt } = local;
+      entries.set(keyOf(local), {
+        ...(remote ?? { book, chapter, resume: 0, furthest: 0, observedAt: 0 }),
+        lastReadAt: Math.max(openedAt, remote?.lastReadAt ?? 0),
+      });
+      continue;
+    }
     entries.set(keyOf(local), {
       ...(!remote || local.observedAt >= remote.observedAt ? local : remote),
       furthest: Math.max(local.furthest, remote?.furthest ?? 0),
@@ -261,8 +281,4 @@ export function useReadingState(book?: string, chapter?: string) {
     authExpired: current?.authExpired,
     refresh: () => setRevision((value) => value + 1),
   };
-}
-
-export function changeReadingState(account: string, book: string, chapter: string, action: object) {
-  return api(endpoint, "POST", { account, book, chapter, ...action });
 }

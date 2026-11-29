@@ -14,19 +14,43 @@ async function fixture(enabled: boolean | null = true) {
     }
     for (const id of ['reader', 'other', 'admin'])
         await db.prepare("INSERT INTO users(id,username,password_hash,nickname,reason,role,status,created_at) VALUES(?,?,?,?,?,?, 'approved',unixepoch())").bind(id, id, await hashPassword('test123'), id, 'test', id === 'admin' ? 'admin' : 'user').run();
-    function client() { let cookie = ''; return { async call(path: string, data?: unknown, method = data ? 'POST' : 'GET') { let headers: Record<string, string> = { Cookie: cookie }; if (data !== undefined) {
+    function client(account?: string) { let cookie = ''; return { async call(path: string, data?: unknown, method = data ? 'POST' : 'GET') { let headers: Record<string, string> = { Cookie: cookie }; if (data !== undefined) {
             const csrf = await mf.dispatchFetch('https://features.test/api/auth/csrf');
             const token = await csrf.json() as {
                 token: string;
             };
             headers = { ...headers, Cookie: cookie + '; ' + csrf.headers.get('set-cookie')!.split(';')[0], Origin: 'https://features.test', 'X-CSRF-Token': token.token, 'Content-Type': 'application/json' };
-        } const r = await mf.dispatchFetch('https://features.test' + path, { method, headers, body: data !== undefined ? JSON.stringify(data) : undefined }); const c = r.headers.get('set-cookie'); if (c?.startsWith('__Host-lovismind-session='))
+        } const payload = account && path === '/api/submissions' && data && typeof data === 'object' ? { account, ...data } : data;
+        const r = await mf.dispatchFetch('https://features.test' + path, { method, headers, body: payload !== undefined ? JSON.stringify(payload) : undefined }); const c = r.headers.get('set-cookie'); if (c?.startsWith('__Host-lovismind-session='))
             cookie = c.split(';')[0]; return r; } }; }
-    const r = client(), o = client(), a = client();
+    const r = client('reader'), o = client('other'), a = client('admin');
     for (const [c, name] of [[r, 'reader'], [o, 'other'], [a, 'admin']] as const)
         assert.equal((await c.call('/api/auth/login', { username: name, password: 'test123' })).status, 200);
     return { mf, db, r, o, a, client };
 }
+test('a submission tab cannot read, send or withdraw under a different account', async () => {
+    const f = await fixture();
+    try {
+        const draft = { account: 'reader', requestId: crypto.randomUUID(), message: 'A private draft' };
+        const created = await f.r.call('/api/submissions', draft);
+        assert.equal(created.status, 201);
+        const { id } = await created.json() as { id: number };
+        const own = await f.r.call('/api/submissions?account=reader');
+        assert.equal(own.status, 200);
+        for (const rejected of [
+            await f.o.call('/api/submissions?account=reader'),
+            await f.o.call('/api/submissions', draft),
+            await f.o.call('/api/submissions', { ...draft, source: 'donation' }),
+            await f.o.call('/api/submissions', { account: 'reader', action: 'withdraw', id }),
+            await f.o.call('/api/submissions', { ...draft, account: undefined }),
+        ]) {
+            assert.equal(rejected.status, 409);
+            assert.equal((await rejected.json() as { code: string }).code, 'ACCOUNT_CHANGED');
+        }
+        const other = await f.o.call('/api/submissions?account=other');
+        assert.deepEqual((await other.json() as { items: unknown[] }).items, []);
+    } finally { await f.mf.dispose(); }
+});
 test('private submissions: idempotency, access, moderation, withdrawal and limits', async () => {
     const f = await fixture();
     try {

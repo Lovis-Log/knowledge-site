@@ -82,11 +82,14 @@ export async function saveReadingState(
         last_read_at=MAX(last_read_at, excluded.last_read_at)
     `).bind(account, book, chapter, resume, furthest, time, time).run();
   } else if (data.action === "open") {
+    const now = Date.now();
+    const openedAt = data.openedAt === undefined ? now : data.openedAt;
+    if (typeof openedAt !== "number" || !Number.isSafeInteger(openedAt) || openedAt < 0) return invalid();
     await db.prepare(`
       INSERT INTO reading_progress(user_id,book,chapter,resume,furthest,observed_at,last_read_at)
       VALUES(?,?,?,0,0,0,?)
       ON CONFLICT(user_id,book,chapter) DO UPDATE SET last_read_at=MAX(last_read_at,excluded.last_read_at)
-    `).bind(account, book, chapter, Date.now()).run();
+    `).bind(account, book, chapter, Math.min(openedAt, now)).run();
   } else {
     const mark = data.mark as Partial<ReadingHighlight> | undefined;
     const id = data.action === "highlight" ? mark?.id : data.id;

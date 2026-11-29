@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 import type { Catalog } from "./types";
 import { api } from "@/lib/api";
 import { navigateDocument } from "@/components/navigation-feedback";
+import { loginRedirectHref } from "@/components/session-recovery";
 
 export type { Catalog } from "./types";
 
@@ -65,7 +66,7 @@ export function ProtectedContent({
       try {
         const { user } = await api<{ user: unknown }>("/api/auth/me");
         if (active && !user) {
-          navigateDocument("/login/?next=" + encodeURIComponent(path), "replace");
+          navigateDocument(loginRedirectHref(window.location), "replace");
         }
       } catch {
         // A temporary connection failure can be retried on the next foreground visit.

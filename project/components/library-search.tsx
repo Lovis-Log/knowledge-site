@@ -40,7 +40,7 @@ export function LibrarySearch() {
   return <div className="library-search" onBlur={event => {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
   }}>
-    <form role="search" onSubmit={event => { event.preventDefault(); go(active); }}>
+    <form role="search" onSubmit={event => { event.preventDefault(); go(active < 0 ? 0 : active); }}>
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
       <input ref={input} type="search" role="combobox" autoComplete="off" value={query}
         {...uiLabel('搜索笔记', 'Search notes')} {...uiPlaceholder('搜索书籍、章节或标签…', 'Search books, chapters or tags…')}

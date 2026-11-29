@@ -1,29 +1,45 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { uiLabel } from "@/lib/ui-language";
 import { Submissions } from "./submissions";
+import { RocketLoader } from "./rocket-loader";
+import { SessionRecovery } from "./session-recovery";
 import { UiText } from "./ui-text";
 import styles from "./submissions.module.css";
 
-export function SubmissionDialog() {
-  const [open, setOpen] = useState(false);
-  const [started, setStarted] = useState(false);
+export function SubmissionDialog({ account, verified, ready, lookupError, onRetry }: {
+  account: string;
+  verified: boolean;
+  ready: boolean;
+  lookupError: string;
+  onRetry: () => void;
+}) {
+  const [openFor, setOpenFor] = useState<string>();
+  const [startedFor, setStartedFor] = useState<string>();
+  const open = openFor === account;
+  const started = startedFor === account;
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const show = useCallback(() => { setStarted(true); setOpen(true); }, []);
+  const show = useCallback(() => { setStartedFor(account); setOpenFor(account); }, [account]);
+
+  useLayoutEffect(() => {
+    setOpenFor((owner) => owner === account ? owner : undefined);
+    setStartedFor((owner) => owner === account ? owner : undefined);
+  }, [account]);
 
   useEffect(() => {
+    if (!verified) return;
     const url = new URL(window.location.href);
     if (!/^\/library\/?$/.test(url.pathname) || url.searchParams.get("submit") !== "1") return;
     url.searchParams.delete("submit");
     window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
     show();
-  }, [show]);
+  }, [show, verified]);
 
-  const close = useCallback(() => setOpen(false), []);
+  const close = useCallback(() => setOpenFor(undefined), []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!open || !dialog) return;
     if (!dialog.open) dialog.showModal();
@@ -44,6 +60,7 @@ export function SubmissionDialog() {
         className={`site-nav__submission ${styles.trigger}`}
         aria-haspopup="dialog"
         aria-expanded={open}
+        style={verified ? undefined : { display: "none" }}
         onClick={show}
         {...uiLabel("投稿", "Submit")}
       >
@@ -85,7 +102,12 @@ export function SubmissionDialog() {
               </svg>
             </button>
           </header>
-          {started && <Submissions />}
+          {started && <Submissions key={account} account={account} available={verified} />}
+          {open && !verified && (ready
+            ? <SessionRecovery onRetry={onRetry} />
+            : lookupError
+              ? <p role="alert">{lookupError}{" "}<button type="button" onClick={onRetry}><UiText zh="重试" en="Retry" /></button></p>
+              : <RocketLoader compact />)}
         </div>
       </dialog>
     </>

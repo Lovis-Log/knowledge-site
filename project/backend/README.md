@@ -90,7 +90,7 @@ CPU 优化：重复用户名注册会在执行 scrypt 前返回，最终仍依�
 | `GET /api/guestbook?before=...` | 分页读取可见留言，需已通过账号 |
 | `POST /api/guestbook` | action:publish + message（1–1000 字符），或 action:delete + 本人留言 id |
 | `GET /api/admin/guestbook?before=...`、`POST /api/admin/guestbook` | 管理员查看隐藏留言、执行 hide / restore |
-| `GET /api/submissions?before=...`、`POST /api/submissions` | 本人投稿列表；requestId 幂等创建或撤回 |
+| `GET /api/submissions?before=...&account=...`、`POST /api/submissions` | 本人投稿列表；创建和撤回必须携带页面初始化时的 `account`，与当前会话不一致时返回 `ACCOUNT_CHANGED`。创建支持 `requestId` 幂等重试 |
 | `GET /api/admin/submissions?before=&status=`、`POST /api/admin/submissions` | 管理员审核；请求带 id、status、note、version，版本过期返回 `STALE_SUBMISSION` |
 | `GET /api/content/catalog` | 已鉴权的目录、简介和展示译名，无正文 |
 | `GET /api/content/chapters/:book/:chapter` | 已鉴权的章节正文及译文 |
