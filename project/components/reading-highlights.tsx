@@ -73,9 +73,7 @@ function mathCaret({ formula, origin, glyphs }: Omit<MathDrag, "anchor" | "x" | 
   return { node, offset };
 }
 
-function startMathDrag(point: MathPoint): MathDrag | undefined {
-  const formula = mathFormula(point);
-  if (!formula) return;
+function startMathDrag(formula: Element, point: MathPoint): MathDrag | undefined {
   const walker = document.createTreeWalker(formula, NodeFilter.SHOW_TEXT);
   const glyphs: MathDrag["glyphs"] = [];
   const range = new Range();
@@ -239,7 +237,6 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
     const clearMathPreview = () => {
       if (!mathPreview) return;
       mathPreview.removeAttribute("data-reading-highlight-selection");
-      CSS.highlights?.delete(selectionPaint);
       drawFormulaHighlights(previewFormulas.current, []);
       mathPreview = undefined;
       mathMark = undefined;
@@ -253,7 +250,7 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
       const index = getIndex(element);
       const mark = highlightBetween(index, drag.anchor, focus, element.dataset.highlightView as HighlightView);
       if (!mark) return;
-      return { element, index, mark, focus, atStart: point.clientX < drag.x };
+      return { element, index, mark, focus, formula: drag.formula, atStart: point.clientX < drag.x };
     };
     const showTarget = (element: HTMLElement, index: HighlightIndex, mark: ReadingHighlight, range: Range, atStart: boolean) => {
       const ranges = highlightRanges(index, mark);
@@ -344,7 +341,10 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
       clearMathPreview();
       if (event.isPrimary && event.button === 0 && article.contains(event.target as Node)) {
         pointer = event.pointerId;
-        if (event.pointerType === "mouse") drag = startMathDrag(event);
+        const formula = event.pointerType === "mouse" && event.target instanceof Element
+          ? event.target.closest(".katex-display .katex-html")
+          : null;
+        if (formula) drag = startMathDrag(formula, event);
       }
     };
     const onPointerMove = (event: PointerEvent) => {
@@ -356,10 +356,12 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
         if (mathMark && sameAnchor(mathMark, selection.mark)) return;
         const ranges = highlightRanges(selection.index, selection.mark);
         drawFormulaHighlights(previewFormulas.current, [ranges]);
-        paint(selectionPaint, ranges);
-        mathPreview = selection.element;
+        const formula = selection.formula.closest<HTMLElement>(".katex-display");
+        if (formula && mathPreview !== formula) {
+          mathPreview = formula;
+          mathPreview.setAttribute("data-reading-highlight-selection", "");
+        }
         mathMark = selection.mark;
-        mathPreview.setAttribute("data-reading-highlight-selection", "");
       });
     };
     const onPointerUp = (event: PointerEvent) => {

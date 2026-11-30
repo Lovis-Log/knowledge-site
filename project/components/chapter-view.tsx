@@ -8,6 +8,7 @@ import { useMemo, useRef } from "react";
 import { useReadingState } from "@/lib/reading-state-client";
 import { useHighlightQueue } from "@/lib/reading-highlight-queue";
 import { ReadingHighlights } from "@/components/reading-highlights";
+import { useLongChapterLayout } from "@/components/long-chapter-layout";
 import { ReadingProgress } from "@/components/reading-progress";
 import { ReadingToolbar } from "@/components/reading-toolbar";
 import { SessionRecovery } from "@/components/session-recovery";
@@ -32,6 +33,7 @@ export default function ChapterView({
   chapterSlug: string;
 }) {
   const article = useRef<HTMLDivElement>(null);
+  useLongChapterLayout(article, bookSlug, chapterSlug);
   const { state, account, authExpired, failed, refresh } = useReadingState(bookSlug, chapterSlug);
   const queue = useHighlightQueue(account, bookSlug, chapterSlug);
   const { getBook, getChapter, getAdjacentChapters } = useContent();

@@ -2076,6 +2076,13 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
   margin-top: 0;
 }
 
+@media screen {
+  [data-reading-blocks-prepared] .prose > [data-reading-block-sized] {
+    content-visibility: auto;
+    contain-intrinsic-block-size: var(--reading-block-height);
+  }
+}
+
 .prose h2 {
   margin: 2.7em 0 0.8em;
   padding: 0 0 0.42em;
@@ -3633,7 +3640,9 @@ html[data-theme="dark"] {
 }
 
 .prose[data-reading-highlight-selection]::selection,
-.prose[data-reading-highlight-selection] *::selection {
+.prose[data-reading-highlight-selection] *::selection,
+.prose .katex-display[data-reading-highlight-selection]::selection,
+.prose .katex-display[data-reading-highlight-selection] *::selection {
   background: transparent;
   color: currentColor;
 }
