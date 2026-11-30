@@ -52,3 +52,18 @@ test("formula selection bands stay continuous per math row", () => {
   // Zero-width fragments (KaTeX's hidden spacing) never become bands.
   assert.deepEqual(groupHighlightBands([{ top: 10, bottom: 34, left: 5, right: 5, size: 21.78 }]), []);
 });
+
+test("prose and an inline fraction share one band without joining the next text line", () => {
+  const bands = groupHighlightBands([
+    { top: 11, bottom: 33, left: 10, right: 55, size: 20 },
+    { top: 6, bottom: 21, left: 62, right: 73, size: 20, rowCenter: 22 },
+    { top: 25, bottom: 37, left: 63, right: 75, size: 20, rowCenter: 22 },
+    { top: 11, bottom: 33, left: 82, right: 110, size: 20 },
+    { top: 44, bottom: 66, left: 10, right: 41, size: 20 },
+  ], 3);
+
+  assert.deepEqual(bands, [
+    { top: 6, left: 10, width: 100, height: 31 },
+    { top: 44, left: 10, width: 31, height: 22 },
+  ]);
+});

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { highlightBetween, highlightRanges, highlightSelection, indexHighlightText } from "@/lib/highlight-anchor";
 import type { HighlightIndex, HighlightIndexMode } from "@/lib/highlight-anchor";
-import { drawFormulaHighlights, type FormulaLayers } from "@/lib/highlight-geometry";
+import { drawMathHighlights, type MathHighlightLayers } from "@/lib/highlight-geometry";
 import type { HighlightQueueHandle } from "@/lib/reading-highlight-queue";
 import type { HighlightView, ReadingHighlight, ReadingState } from "@/lib/reading-state-types";
 import { uiLabel } from "@/lib/ui-language";
@@ -140,8 +140,8 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
   const [revision, setRevision] = useState(0);
   const button = useRef<HTMLButtonElement>(null);
   const painted = useRef<PaintedMark[]>([]);
-  const savedFormulas = useRef<FormulaLayers>(new Map());
-  const previewFormulas = useRef<FormulaLayers>(new Map());
+  const savedLayers = useRef<MathHighlightLayers>(new Map());
+  const previewLayers = useRef<MathHighlightLayers>(new Map());
   const indexes = useRef(new WeakMap<HTMLElement, Map<HighlightIndexMode, HighlightIndex>>());
   const savedHighlights = state?.highlights;
   const activeElement = target?.element;
@@ -179,20 +179,20 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
     }
     painted.current = next;
     const ranges = next.flatMap((item) => item.ranges);
-    const layers = savedFormulas.current;
-    const formulaMarks = next.map((item) => item.ranges);
-    const renderFormulas = () => drawFormulaHighlights(layers, formulaMarks);
-    renderFormulas();
+    const layers = savedLayers.current;
+    const selections = next.map((item) => item.ranges);
+    const renderLayers = () => drawMathHighlights(layers, selections);
+    renderLayers();
     const registered = paint(savedPaint, ranges);
     let active = true;
-    const resize = layers.size ? new ResizeObserver(renderFormulas) : null;
+    const resize = layers.size ? new ResizeObserver(renderLayers) : null;
     if (layers.size && document.fonts.status === "loading")
-      void document.fonts.ready.then(() => { if (active) renderFormulas(); });
-    for (const formula of layers.keys()) resize?.observe(formula);
+      void document.fonts.ready.then(() => { if (active) renderLayers(); });
+    for (const block of layers.keys()) resize?.observe(block);
     return () => {
       active = false;
       resize?.disconnect();
-      drawFormulaHighlights(layers, []);
+      drawMathHighlights(layers, []);
       if (registered) CSS.highlights.delete(savedPaint);
     };
   }, [root, savedHighlights, queue.pending, queue.confirmed, revision]);
@@ -211,13 +211,13 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
 
   useEffect(() => {
     if (!activeElement || !activeRanges?.length) return;
-    const layers = previewFormulas.current;
-    drawFormulaHighlights(layers, [activeRanges]);
+    const layers = previewLayers.current;
+    drawMathHighlights(layers, [activeRanges]);
     const registered = paint(selectionPaint, activeRanges);
     if (registered || layers.size) activeElement.setAttribute("data-reading-highlight-selection", "");
     return () => {
       activeElement.removeAttribute("data-reading-highlight-selection");
-      drawFormulaHighlights(layers, []);
+      drawMathHighlights(layers, []);
       if (registered) CSS.highlights.delete(selectionPaint);
     };
   }, [activeElement, activeRanges]);
@@ -237,7 +237,7 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
     const clearMathPreview = () => {
       if (!mathPreview) return;
       mathPreview.removeAttribute("data-reading-highlight-selection");
-      drawFormulaHighlights(previewFormulas.current, []);
+      drawMathHighlights(previewLayers.current, []);
       mathPreview = undefined;
       mathMark = undefined;
     };
@@ -355,7 +355,7 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
         if (!selection) { clearMathPreview(); return; }
         if (mathMark && sameAnchor(mathMark, selection.mark)) return;
         const ranges = highlightRanges(selection.index, selection.mark);
-        drawFormulaHighlights(previewFormulas.current, [ranges]);
+        drawMathHighlights(previewLayers.current, [ranges]);
         const formula = selection.formula.closest<HTMLElement>(".katex-display");
         if (formula && mathPreview !== formula) {
           mathPreview = formula;

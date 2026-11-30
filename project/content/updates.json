@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-11-30",
+    "version": "1.11.18",
+    "features": [
+      {
+        "zh": "正文和行内公式一起选中时，高亮沿每行连续显示。跨行选区按行显示，单独选中公式符号时只标出选中的部分。",
+        "en": "Highlights now form a continuous band per line when a selection includes both text and inline math. Wrapped selections stay separated by line, and selecting a single math symbol highlights just that symbol."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-11-30",
     "version": "1.11.17",
     "features": [
       {

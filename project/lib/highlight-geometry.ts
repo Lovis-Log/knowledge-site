@@ -59,6 +59,7 @@ function center(box: HighlightBox) {
 }
 
 const tableRow = ".mtable > [class^='col-align-'] > .vlist-t > .vlist-r > .vlist > span";
+const textBlock = "p, li, dt, dd, td, th, h1, h2, h3, h4, h5, h6, blockquote";
 const leftFence = ":scope > .mopen:not(.nulldelimiter)";
 const rightFence = ":scope > .mclose:not(.nulldelimiter)";
 
@@ -83,19 +84,20 @@ function coversMatrix(table: Element, selected: ReadonlyMap<Node, Range>) {
   return hasText;
 }
 
-function measureMathBands(container: HTMLElement, fragments: readonly Range[]) {
-  const area = container.getBoundingClientRect();
+function measureMathBands(container: HTMLElement, area: DOMRect, fragments: readonly Range[], display: boolean) {
   if (!area.width || !area.height) return [];
 
   const matrices = new Map<Element, Element>();
   let hasMathRows = false;
-  for (const table of container.querySelectorAll(".katex-html .mtable")) {
-    const frame = matrixFrame(table);
-    if (frame) matrices.set(table, frame);
-    else hasMathRows = true;
+  if (display) {
+    for (const table of container.querySelectorAll(".katex-html .mtable")) {
+      const frame = matrixFrame(table);
+      if (frame) matrices.set(table, frame);
+      else hasMathRows = true;
+    }
   }
-  const equationCenter = hasMathRows ? undefined : (area.top + area.bottom) / 2;
-  const font = container.querySelector(".katex") ?? container;
+  const equationCenter = display && !hasMathRows ? (area.top + area.bottom) / 2 : undefined;
+  const font = (display ? container.querySelector(".katex") : null) ?? container;
   const size = Number.parseFloat(getComputedStyle(font).fontSize) || 16;
 
   const boxes: HighlightBox[] = [];
@@ -126,7 +128,9 @@ function measureMathBands(container: HTMLElement, fragments: readonly Range[]) {
     for (let table = row?.closest(".mtable"); table && matrices.has(table); table = row?.closest(".mtable")) {
       row = table.parentElement?.closest(tableRow);
     }
-    const anchor = row?.querySelector(":scope > .pstrut");
+    // Inline fractions and scripts follow the surrounding text baseline.
+    const anchor = display ? row?.querySelector(":scope > .pstrut")
+      : parent?.closest(".katex-html .base")?.querySelector(":scope > .strut");
     let rowCenter = equationCenter;
     if (anchor) {
       rowCenter = lineCenters.get(anchor);
@@ -142,7 +146,8 @@ function measureMathBands(container: HTMLElement, fragments: readonly Range[]) {
     for (const rect of range.getClientRects()) addBox(selected, rect, rowCenter);
   }
 
-  const bands = groupHighlightBands(boxes.length ? boxes : delimiters, hasMathRows ? Math.max(2, size * 0.15) : 0);
+  const rowGap = hasMathRows || !display ? Math.max(2, size * 0.15) : 0;
+  const bands = groupHighlightBands(boxes.length ? boxes : delimiters, rowGap);
   if (!boxes.length || !delimiters.length) return [...bands, ...compactBands];
 
   // Pieces of a tall brace can extend a selected row, but cannot join two rows.
@@ -161,21 +166,27 @@ function measureMathBands(container: HTMLElement, fragments: readonly Range[]) {
   return [...extended, ...compactBands];
 }
 
-export type FormulaLayers = Map<HTMLElement, SVGSVGElement>;
+export type MathHighlightLayers = Map<HTMLElement, SVGSVGElement>;
 
 const svgNamespace = "http://www.w3.org/2000/svg";
 
-export function drawFormulaHighlights(layers: FormulaLayers, marks: readonly (readonly Range[])[]) {
-  const formulas = new Map<HTMLElement, Range[][]>();
+export function drawMathHighlights(layers: MathHighlightLayers, marks: readonly (readonly Range[])[]) {
+  const geometry = new Map<HTMLElement, Range[][]>();
   for (const ranges of marks) {
-    const byFormula = new Map<HTMLElement, Range[]>();
+    const byBlock = new Map<HTMLElement, { fragments: Range[]; hasMath: boolean }>();
     for (const range of ranges) {
       const node = range.startContainer;
       const element = node instanceof Element ? node : node.parentElement;
       const formula = element?.closest<HTMLElement>(".katex-display");
-      if (!formula) continue;
-      if (!byFormula.has(formula)) byFormula.set(formula, []);
-      const fragments = byFormula.get(formula)!;
+      const container = formula ?? element?.closest<HTMLElement>(textBlock);
+      if (!container) continue;
+      let group = byBlock.get(container);
+      if (!group) {
+        group = { fragments: [], hasMath: false };
+        byBlock.set(container, group);
+      }
+      group.hasMath ||= Boolean(formula || element?.closest(".katex-html"));
+      const { fragments } = group;
       if (node instanceof Text) {
         fragments.push(range);
         continue;
@@ -189,33 +200,36 @@ export function drawFormulaHighlights(layers: FormulaLayers, marks: readonly (re
         fragments.push(fragment);
       }
     }
-    for (const [formula, fragments] of byFormula) {
-      if (!formulas.has(formula)) formulas.set(formula, []);
-      formulas.get(formula)!.push(fragments);
+    for (const [container, { fragments, hasMath }] of byBlock) {
+      if (!hasMath) continue;
+      const selections = geometry.get(container);
+      if (selections) selections.push(fragments);
+      else geometry.set(container, [fragments]);
     }
   }
-  const drawings = Array.from(formulas, ([formula, selections]) => {
-    const bounds = formula.getBoundingClientRect();
-    const x = formula.scrollLeft - bounds.left - formula.clientLeft;
-    const y = formula.scrollTop - bounds.top - formula.clientTop;
-    const path = selections.flatMap((fragments) => measureMathBands(formula, fragments)).map(({ left, top, width, height }) =>
+  const drawings = Array.from(geometry, ([container, selections]) => {
+    const bounds = container.getBoundingClientRect();
+    const x = container.scrollLeft - bounds.left - container.clientLeft;
+    const y = container.scrollTop - bounds.top - container.clientTop;
+    const display = container.classList.contains("katex-display");
+    const path = selections.flatMap((fragments) => measureMathBands(container, bounds, fragments, display)).map(({ left, top, width, height }) =>
       `M${left + x},${top + y}h${width}v${height}h${-width}Z`).join("");
-    return { formula, path };
+    return { container, path };
   });
-  for (const [formula, layer] of layers) {
-    if (formulas.has(formula)) continue;
+  for (const [container, layer] of layers) {
+    if (geometry.has(container)) continue;
     layer.remove();
-    layers.delete(formula);
+    layers.delete(container);
   }
-  for (const { formula, path } of drawings) {
-    let layer = layers.get(formula);
+  for (const { container, path } of drawings) {
+    let layer = layers.get(container);
     if (!layer) {
       layer = document.createElementNS(svgNamespace, "svg");
       layer.classList.add("reading-math-highlight");
       layer.setAttribute("aria-hidden", "true");
       layer.append(document.createElementNS(svgNamespace, "path"));
-      formula.prepend(layer);
-      layers.set(formula, layer);
+      container.prepend(layer);
+      layers.set(container, layer);
     }
     const shape = layer.firstElementChild!;
     if (shape.getAttribute("d") !== path) shape.setAttribute("d", path);

@@ -3618,7 +3618,7 @@ html[data-theme="dark"] {
   color: var(--reading-highlight-ink);
 }
 
-.prose .katex-display:has(> .reading-math-highlight) {
+.prose :is(.katex-display, p, li, dt, dd, td, th, h1, h2, h3, h4, h5, h6, blockquote):has(> .reading-math-highlight) {
   position: relative;
   isolation: isolate;
 }
