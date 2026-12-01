@@ -1,5 +1,27 @@
 [
   {
+    "date": "2026-12-01",
+    "version": "1.11.19",
+    "features": [
+      {
+        "zh": "修复长篇作业切换正文字号时的卡顿。当前屏幕的正文先调整，屏幕外的段落分批更新布局。",
+        "en": "Fixed a delay when changing text size in long assignments. On-screen text updates first, and off-screen layout updates in batches."
+      }
+    ],
+    "content": [
+      {
+        "title": "工科数学分析 · 第 7 次作业补入教师解答，保留不同思路的补充解法 / Engineering Mathematical Analysis · Homework 7 now includes the instructor’s solutions and retains distinct alternative approaches",
+        "href": "/books/campus-mathematical-analysis/30-homework-07/",
+        "kind": "修订 / Revised"
+      },
+      {
+        "title": "C++程序设计教程 · 新增第 6 次作业的 10 道题，附解题思路与原始代码 / C++ Programming · Added 10 problems from Homework 6 with explanations and the original source code",
+        "href": "/books/campus-cpp-programming/15-oj-homework-06/",
+        "kind": "新增 / Added"
+      }
+    ]
+  },
+  {
     "date": "2026-11-30",
     "version": "1.11.18",
     "features": [

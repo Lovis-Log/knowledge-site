@@ -19,6 +19,7 @@ type TocChoice = "open" | "closed";
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 function setFontSize(size: FontSize) {
+  if (document.documentElement.dataset.fontSize === size) return;
   document.documentElement.dataset.fontSize = size;
   try {
     localStorage.setItem(FONT_SIZE_STORAGE_KEY, size);

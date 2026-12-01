@@ -78,9 +78,9 @@ test("ordinary course outlines retain their detailed headings", () => {
 test("C++ OJ outlines retain all lettered questions and their anchors", () => {
   const book = getAllBooks().find((item) => item.slug === "campus-cpp-programming")!;
   const homework = book.chapters.filter((chapter) => chapter.group === "homework");
-  assert.equal(homework.length, 9);
+  const counts = [6, 8, 6, 7, 6, 10, 10, 6, 6, 10];
+  assert.equal(homework.length, counts.length);
 
-  const counts = [6, 8, 6, 7, 6, 10, 10, 6, 6];
   const chapterAnchors = new Map<string, Set<string>>();
   for (const [index, chapter] of homework.entries()) {
     const body = chapter.versions.zh!.body;

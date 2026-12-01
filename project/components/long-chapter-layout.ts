@@ -3,9 +3,11 @@
 import { useEffect, type RefObject } from "react";
 
 const largeChapterElements = 12_000;
+const blocksPerFrame = 16;
 const blockHeight = "--reading-block-height";
 const prepared = "data-reading-blocks-prepared";
 const sized = "data-reading-block-sized";
+const measuring = "data-reading-block-measuring";
 
 export function useLongChapterLayout(root: RefObject<HTMLDivElement | null>, book: string, chapter: string) {
   useEffect(() => {
@@ -20,30 +22,48 @@ export function useLongChapterLayout(root: RefObject<HTMLDivElement | null>, boo
 
     let active = true;
     let frame = 0;
+    let nextBlock = 0;
     let width = article.clientWidth;
 
-    const prepare = () => {
-      frame = 0;
-      article.removeAttribute(prepared);
-      // Keep offscreen blocks at their normal height so chapter anchors and
-      // percentage-based reading positions still map to the same content.
-      const heights = blocks.map((block) => {
+    function measure(blocksToMeasure: HTMLElement[]) {
+      const heights = blocksToMeasure.map((block) => {
         const style = getComputedStyle(block);
         return block.getBoundingClientRect().height -
           parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) -
           parseFloat(style.borderTopWidth) - parseFloat(style.borderBottomWidth);
       });
-      for (const [i, block] of blocks.entries()) {
+      for (const [i, block] of blocksToMeasure.entries()) {
         const height = heights[i];
-        block.toggleAttribute(sized, height > 0);
-        if (height > 0) block.style.setProperty(blockHeight, `${height}px`);
-        else block.style.removeProperty(blockHeight);
+        if (height > 0) {
+          block.setAttribute(sized, "");
+          block.style.setProperty(blockHeight, `${height}px`);
+        }
+        block.removeAttribute(measuring);
       }
-      article.setAttribute(prepared, "");
+    }
+
+    const prepare = () => {
+      frame = 0;
+      if (!article.hasAttribute(prepared)) {
+        // Seed exact heights for deep links and saved progress on chapter load.
+        measure(blocks);
+        article.setAttribute(prepared, "");
+        return;
+      }
+
+      // Keep other offscreen blocks skipped while refreshing their heights.
+      // Visible content reflows normally as soon as the preference changes.
+      const batch = blocks.slice(nextBlock, nextBlock + blocksPerFrame);
+      for (const block of batch) block.setAttribute(measuring, "");
+      measure(batch);
+      nextBlock += batch.length;
+      if (nextBlock < blocks.length) frame = requestAnimationFrame(prepare);
     };
 
     function schedule() {
-      if (active && !frame) frame = requestAnimationFrame(prepare);
+      if (!active) return;
+      nextBlock = 0;
+      if (!frame) frame = requestAnimationFrame(prepare);
     }
 
     const resize = new ResizeObserver(() => {

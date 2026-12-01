@@ -63,15 +63,11 @@
     0 34px 46px -24px rgba(42, 34, 24, 0.34);
 }
 
-html[data-font-size="sm"] {
+html[data-font-size="sm"] .prose {
   --body-size: 16px;
 }
 
-html[data-font-size="md"] {
-  --body-size: 17px;
-}
-
-html[data-font-size="lg"] {
+html[data-font-size="lg"] .prose {
   --body-size: 19px;
 }
 
@@ -2077,7 +2073,7 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
 }
 
 @media screen {
-  [data-reading-blocks-prepared] .prose > [data-reading-block-sized] {
+  [data-reading-blocks-prepared] .prose > [data-reading-block-sized]:not([data-reading-block-measuring]) {
     content-visibility: auto;
     contain-intrinsic-block-size: var(--reading-block-height);
   }

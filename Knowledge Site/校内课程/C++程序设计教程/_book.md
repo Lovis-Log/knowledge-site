@@ -4,7 +4,7 @@ title: C++程序设计教程
 subtitle: 大一
 coverImage: /covers/editorial-cpp-programming-v2.webp
 description: 大一 C++ 程序设计课程的课堂笔记与 OJ 作业解析。
-longDescription: 依据六份课件整理计算机基础、基本语法、流程控制、函数、指针、位运算与结构，配合图示梳理参数传递、递归、数组和动态存储。作业目录收录 9 组 OJ 作业、实验与期中复盘，共 65 题。每题附题面、解题思路和原始代码，难题另附关键步骤或补充解法。
+longDescription: 依据六份课件整理计算机基础、基本语法、流程控制、函数、指针、位运算与结构，配合图示梳理参数传递、递归、数组和动态存储。作业目录收录 10 组 OJ 作业、实验与期中复盘，共 75 题。每题附题面、解题思路和原始代码，难题另附关键步骤或补充解法。
 category: campus-courses
 studyPeriod: 大一
 updatedAt: "2026-11-18"

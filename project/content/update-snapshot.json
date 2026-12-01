@@ -329,7 +329,7 @@
   },
   "campus-mathematical-analysis/30-homework-07": {
     "title": "第 7 次作业（泰勒公式与不等式证明）",
-    "hash": "ae5e995975581ca06fef4fced1e670804f5194c06f5165d4a8cc0b2a6a578931"
+    "hash": "3969d8cdc945192dcff9383f0a48aaf6024109ca6c15dc5154a2ae90ae97cc6c"
   },
   "3b1b-essence-of-calculus/01-essence-of-calculus": {
     "title": "微积分的本质：从一个圆出发",
@@ -1426,6 +1426,10 @@
   "campus-cpp-programming/14-oj-homework-05-supplement": {
     "title": "第五次作业补充（字符串、模拟与前后缀）",
     "hash": "c6e5f25a3b10abce4f75265ca3a381c4e12bb4261acfcae145921b623c1b7196"
+  },
+  "campus-cpp-programming/15-oj-homework-06": {
+    "title": "第六次作业（单链表、结构体与位运算）",
+    "hash": "ef373adfc7b4215880bbe6c7e1e3b38f549a49df0bf3d21344ee1870a649822d"
   },
   "python-math-modeling/01-python-basics": {
     "title": "Python语言快速入门",
