@@ -10,6 +10,8 @@ tags: ["基础物理"]
 sources: [{"kind": "article", "title": "7 机械波习题 (1).pdf", "url": "https://drive.google.com/file/d/1Sr3lzqDxV8wDxsdnsvgJqggmIlG0XnUK/view?usp=drivesdk"}]
 ---
 
+本套习题原卷只有题目、没有答案页，各题解析均为补写；题号、题干与配图保持原样。
+
 ## 一、选择题
 
 ### 题目 1 · 选择题 1
@@ -30,7 +32,9 @@ $$
 T=\frac{2\pi}{\omega}=\frac{2\pi}{a},\qquad \nu=\frac{a}{2\pi},\qquad \lambda=\frac{2\pi}{b},\qquad u=\frac{\omega}{k}=\frac{a}{b}
 $$
 
-可见频率是 $\dfrac{a}{2\pi}$ 而非 $a$，波速是 $\dfrac{a}{b}$ 而非 $\dfrac{b}{a}$，波长是 $\dfrac{2\pi}{b}$ 而非 $\dfrac{\pi}{b}$，只有周期 $2\pi/a$ 正确，选 D。
+可见频率是 $\dfrac{a}{2\pi}$ 而非 $a$（$a$ 是圆频率），波速是 $\dfrac{a}{b}$ 而非 $\dfrac{b}{a}$，波长是 $\dfrac{2\pi}{b}$ 而非 $\dfrac{\pi}{b}$，只有周期 $2\pi/a$ 正确，选 D。
+
+> 判别小技巧：$t$、$x$ 前的系数之比给出波速的量纲——$\dfrac{\omega}{k}=\dfrac{a}{b}$ 才是 $[\text{m/s}]$，$\dfrac{b}{a}$ 是 $[\text{s/m}]$，量纲上就排除了。
 
 ### 题目 2 · 选择题 2
 
@@ -65,7 +69,13 @@ y&=A\cos\left\{\omega\left[t-\frac{x}{u}\right]+\frac{\omega l}{u}\right\}\\
 \end{aligned}
 $$
 
-即 C 正确。核对其他选项：$O$ 点（$x=0$）比 $P$ 早振动 $l/u$，应为 $y=A\cos[\omega(t+l/u)]$，A 错；B 在 $x=l$ 处给出 $A\cos[\omega(t-2l/u)]\neq A\cos\omega t$，错；$C$ 点在 $x=2l$，$y=A\cos[\omega(t+l/u-2l/u)]=A\cos[\omega(t-l/u)]$，D 错。
+即 C 正确。核对其他选项：
+
+- $O$ 点（$x=0$）比 $P$ 早振动 $l/u$，应为 $y=A\cos[\omega(t+l/u)]$，A 错；
+- B 在 $x=l$ 处给出 $A\cos[\omega(t-2l/u)]\neq A\cos\omega t$，错；
+- $C$ 点在 $x=2l$，$y=A\cos[\omega(t+l/u-2l/u)]=A\cos[\omega(t-l/u)]$，D 错。
+
+> 检查办法：把选项代回 $x=l$，看是否还原成 $A\cos\omega t$。这一步比凭空推符号可靠。
 
 ### 题目 3 · 选择题 3
 
@@ -91,9 +101,9 @@ $$
 k=\frac{2\pi}{\lambda}=\frac{\pi}{b},\qquad \omega=ku=\frac{\pi u}{b}
 $$
 
-角频率 $\omega=ku=\dfrac{2\pi}{2b}u=\dfrac{\pi u}{b}$。选项（A）的系数是 $\dfrac{u}{b}$，只有正确角频率的 $1/\pi$，可先排除；C 用 $(t+t')$ 表示波向 $-x$ 传播，与题意矛盾。
+选项（A）的系数是 $\dfrac{u}{b}$，只有正确角频率的 $1/\pi$，可先排除；C 用 $(t+t')$ 表示波向 $-x$ 传播，与题意矛盾。
 
-第二步定相位：$t=t'$ 时 $O$ 处位移为零且波形随 $x$ 增大而下降，沿 $+x$ 传播时质元速度 $v_y=-u\dfrac{\partial y}{\partial x}>0$，即 $O$ 在 $t'$ 时刻正向上运动。设 $y_O=a\cos[\omega(t-t')+\varphi_0]$，由 $y_O(t')=0$、$v_y>0$ 得
+第二步定相位：$t=t'$ 时 $O$ 处位移为零且波形随 $x$ 增大而下降。沿 $+x$ 传播时质元速度 $v_y=-u\dfrac{\partial y}{\partial x}>0$，即 $O$ 在 $t'$ 时刻正向上运动。设 $y_O=a\cos[\omega(t-t')+\varphi_0]$，由 $y_O(t')=0$、$v_y>0$ 得
 
 $$
 \cos\varphi_0=0,\qquad -a\omega\sin\varphi_0>0\ \Longrightarrow\ \varphi_0=-\frac{\pi}{2}
@@ -106,6 +116,8 @@ y_O=a\cos\left[\frac{\pi u}{b}(t-t')-\frac{\pi}{2}\right]
 $$
 
 选 D。
+
+> 注意 $t'$ 不是 $0$。把相位写成 $\omega(t-t')+\varphi_0$ 就自动把"计时起点平移到 $t'$"这件事处理掉了，比先求 $y=a\cos(\omega t+\varphi)$ 再换算更少出错。
 
 ### 题目 4 · 选择题 4
 
@@ -123,7 +135,11 @@ $$
 
 答案：D
 
-【补充解答】在行波中，质元的形变由 $\dfrac{\partial y}{\partial x}$ 描述，而 $\dfrac{\partial y}{\partial x}$ 与质点速度 $v_y=\dfrac{\partial y}{\partial t}$ 同相变化，因此动能密度与势能密度不仅同相，而且数值相等（这一点与孤立振子“动能最大时势能为零”完全不同，是行波的特征）。故 A、B、C 均错。质元在平衡位置处速度最大、形变也最大，弹性势能取最大值，D 正确。
+【补充解答】在行波中，质元的形变由 $\dfrac{\partial y}{\partial x}$ 描述，而 $\dfrac{\partial y}{\partial x}$ 与质点速度 $v_y=\dfrac{\partial y}{\partial t}$ 同相变化（$v_y=\mp u\dfrac{\partial y}{\partial x}$），因此动能密度与势能密度不仅同相，而且数值相等。这与孤立振子"动能最大时势能为零"完全不同，是行波的特征。
+
+故 A、B 错；C 前半句对、后半句错（数值是相等的）。质元在平衡位置处速度最大、形变也最大，弹性势能取最大值，D 正确。
+
+> 顺带记住：正因动能、势能同相且等值，体积元的总能量在一周期内两次为零、两次达峰值，其变化周期是振动周期的一半。
 
 ## 二、填空题
 
@@ -153,6 +169,8 @@ $$
 
 因波沿 $+x$ 传播，$x_2$ 处相位比 $x_1$ 处落后 $5.55\ \text{rad}$。若取带符号差 $\varphi_2-\varphi_1$，结果为 $-5.55\ \text{rad}$。
 
+> 5.55 rad 略小于 $2\pi$，说明这两点几乎差一个整波长（$2\pi=6.28$）：$k\Delta x/2\pi=0.883$ 个波长，物理上合理。
+
 ### 题目 6 · 填空题 2
 
 <!-- homework-topic: 波沿 $-x$ 传播时求 $O$ 点振动方程与波动表达式 -->
@@ -170,11 +188,12 @@ $O$ 处质点的振动方程 ______；
 【补充解答】波沿 $-x$ 传播，波函数取 $y=A\cos[\omega(t+x/u)+\varphi_0]$，相位随 $x$ 增大而超前。$P$ 在 $x=-L$ 处：
 
 $$
-\begin{aligned}
 A\cos\left[\omega\left(t-\frac{L}{u}\right)+\varphi_0\right]
-&=A\cos(\omega t+\varphi)\\
-\Longrightarrow\quad \varphi_0&=\varphi+\frac{\omega L}{u}
-\end{aligned}
+=A\cos(\omega t+\varphi)
+$$
+
+$$
+\Longrightarrow\quad \varphi_0=\varphi+\frac{\omega L}{u}
 $$
 
 于是
@@ -189,6 +208,8 @@ $$
 y_O=A\cos\left[\omega\left(t+\frac{L}{u}\right)+\varphi\right]
 $$
 
+> 直观校验：波朝 $-x$ 走，先到 $x$ 大的地方。$O$ 在 $P$ 的右侧，所以 $O$ 先动、相位大——$t+L/u$ 说明它的"时刻"提前了 $L/u$，与结论一致。
+
 ### 题目 7 · 填空题 3
 
 <!-- homework-topic: 由 $t=0$ 波形求波动表达式与 $P$ 点振动方程 -->
@@ -199,7 +220,7 @@ $$
 
 答案：$y=0.04\cos(0.4\pi t-5\pi x-\pi/2)$（SI）；$y_P=0.04\cos(0.4\pi t+\pi/2)$（SI）
 
-【补充解答】由图读出 $A=0.04\ \text{m}$；$x=0.10\ \text{m}$ 处为波谷、$x=0.30\ \text{m}$ 处为波峰，相邻峰谷相距 $\lambda/2=0.20\ \text{m}$，故 $\lambda=0.40\ \text{m}$，$k=\dfrac{2\pi}{\lambda}=5\pi\ \text{m}^{-1}$，$\omega=ku=5\pi\times0.08=0.4\pi\ \text{rad/s}$。
+【补充解答】由图读出 $A=0.04\ \text{m}$（最低点标 $-0.04$）；曲线在 $x=0,0.20,0.40,0.60\ \text{m}$ 处过零，相邻零点相距 $\lambda/2=0.20\ \text{m}$，故 $\lambda=0.40\ \text{m}$，$k=\dfrac{2\pi}{\lambda}=5\pi\ \text{m}^{-1}$，$\omega=ku=5\pi\times0.08=0.4\pi\ \text{rad/s}$。
 
 $t=0$ 时曲线从 $O$ 出发向下，即 $y(0,0)=0$、$\left.\dfrac{\partial y}{\partial x}\right|_{x=0}<0$。设 $y=A\cos(\omega t-kx+\varphi_0)$，则 $t=0$ 时 $y=A\cos(\varphi_0-kx)$，由 $x=0$ 处 $y=0$ 得 $\varphi_0=\pm\dfrac{\pi}{2}$；由斜率
 
@@ -213,13 +234,13 @@ $$
 y=0.04\cos(0.4\pi t-5\pi x-\pi/2)\quad(\text{SI})
 $$
 
-$P$ 在 $x=0.20\ \text{m}$ 处，代入得 $5\pi\times0.20=\pi$：
+$P$ 在 $x=0.20\ \text{m}$ 处，$5\pi\times0.20=\pi$：
 
 $$
 y_P=0.04\cos(0.4\pi t-\pi-\pi/2)=0.04\cos(0.4\pi t-3\pi/2)=0.04\cos(0.4\pi t+\pi/2)
 $$
 
-即 $y_P=-0.04\sin(0.4\pi t)$，$t=0$ 时 $P$ 处质元正在平衡位置向下运动。这与图中 $P$ 点处波形随 $x$ 增大而上升相符：沿 $+x$ 传播时质元速度 $v_y=-u\dfrac{\partial y}{\partial x}$，波形上升处（$\partial y/\partial x>0$）质元向下。
+即 $y_P=-0.04\sin(0.4\pi t)$，$t=0$ 时 $P$ 处质元正在平衡位置向下运动。这与图中 $P$ 点处波形随 $x$ 增大而上升相符：沿 $+x$ 传播时 $v_y=-u\dfrac{\partial y}{\partial x}$，波形上升处质元向下。
 
 ### 题目 8 · 填空题 4
 
@@ -251,7 +272,9 @@ $$
 E=\bar w\,S\,u\,t=1.6\times10^{2}\times4.0\times10^{-4}\times1.0\times10^{3}\times60=3.8\times10^{3}\ \text{J}
 $$
 
-这 60 秒恰含 60000 个周期，因此可直接用平均能量密度计算总能量。
+这 60 秒恰含 60000 个周期，整数个周期内瞬时能流的时间积分等于平均值乘时间，因此可直接用平均能量密度计算总能量。
+
+> 题目问"能量密度"而未加"平均"，两种写法都常见：瞬时值在 $0\sim3.2\times10^2$ 之间起伏，平均值 $1.6\times10^2$。计算总能量必须用平均值。
 
 ### 题目 9 · 填空题 5
 
@@ -263,13 +286,13 @@ $$
 
 答案：$y_P=6\times10^{-3}\cos\left(2\pi t-\dfrac{\pi}{2}\right)$（SI），即 $y_P=6\times10^{-3}\sin2\pi t$
 
-【补充解答】由 $\omega=2\pi$ 得 $\nu=1\ \text{Hz}$，$\lambda=u/\nu=0.20\ \text{m}$。两列波到达 $P$ 时各自的相位滞后为 $2\pi r/\lambda$：
+【补充解答】由 $\omega=2\pi$ 得 $\nu=1\ \text{Hz}$，$\lambda=u/\nu=0.20\ \text{m}$。两列波到达 $P$ 时各自的相位滞后 $2\pi r/\lambda$：
 
 $$
 \varphi_1=0-\frac{2\pi\times0.45}{0.20}=-4.5\pi,\qquad \varphi_2=\frac{\pi}{2}-\frac{2\pi\times0.30}{0.20}=\frac{\pi}{2}-3\pi=-2.5\pi
 $$
 
-两者相差 $\varphi_2-\varphi_1=2\pi$，即同相。故 $P$ 点合振动振幅为两者之和、相位与任一分振动相同（取 $\varphi_1\equiv-4.5\pi+6\pi=\dfrac{3\pi}{2}$）：
+两者相差 $\varphi_2-\varphi_1=2\pi$，即同相。故 $P$ 点合振动振幅为两者之和，相位与任一分振动相同（取 $\varphi_1\equiv-4.5\pi+6\pi=\dfrac{3\pi}{2}$）：
 
 $$
 A=3\times10^{-3}+3\times10^{-3}=6\times10^{-3}\ \text{m},\qquad y_P=6\times10^{-3}\cos\left(2\pi t+\frac{3\pi}{2}\right)
@@ -279,7 +302,7 @@ $$
 y_P=6\times10^{-3}\cos\left(2\pi t-\frac{\pi}{2}\right)=6\times10^{-3}\sin2\pi t\quad(\text{SI})
 $$
 
-要点：相位差要先算总相位再判断，$4.5\pi$ 与 $2.5\pi$ 的差恰为 $2\pi$，两波同相叠加而不是相消。
+要点：相位差要先算总相位再判断，$4.5\pi$ 与 $2.5\pi$ 的差恰为 $2\pi$，两波同相叠加而不是相消。若只看"$0.45$ 与 $0.30$ 差 $0.15\ \text{m}=0.75\lambda$"就判相消，会错——初相差 $\pi/2$ 必须一并计入。
 
 ## 三、计算题
 
@@ -303,7 +326,7 @@ $$
 y=0.02\cos\left(100\pi t-\frac{\pi}{2}x-\frac{\pi}{2}\right)\quad(\text{SI})
 $$
 
-$x=4\ \text{m}$ 处（$\dfrac{\pi}{2}\times4=2\pi$）：
+$x=4\ \text{m}$ 处（$\dfrac{\pi}{2}\times4=2\pi$，正好一个波长，与该点振动的相位相同）：
 
 $$
 y=0.02\cos\left(100\pi t-2\pi-\frac{\pi}{2}\right)=0.02\cos\left(100\pi t-\frac{\pi}{2}\right)
@@ -323,6 +346,8 @@ $$
 
 方向沿 $+y$。
 
+> 注意 $x=4\ \text{m}$ 恰为 $1$ 个波长处，它的振动与 $x=0$ 处完全同步——这正是"波程差为整数倍波长时同相"的直接应用。
+
 ### 题目 11 · 计算题 2
 
 <!-- homework-topic: 波沿 $-x$ 传播时由 $P$ 点振动曲线求振动方程、波函数与原点振动 -->
@@ -337,15 +362,15 @@ $$
 
 ![yP–t 曲线与 O、P 及间距 d](/course-materials/campus-basic-physics/figures/37-06.png)
 
-答案：（1）$y_P=-A\cos(\pi t/2)$ （SI），（2）$y=-A\cos[\pi t/2+2\pi(x-d)/\lambda]$，（3）$y_O=A\cos(\pi t/2)$。
+答案：（1）$y_P=-A\cos(\pi t/2)$（SI）；（2）$y=-A\cos\left[\dfrac{\pi}{2}t+\dfrac{2\pi}{\lambda}(x-d)\right]$；（3）$y_O=A\cos(\pi t/2)$。
 
-【补充解答】（1）看上方的时间轴。$t=0$ 时 $P$ 点处在最低点 $-A$，$t=1\ \text{s}$ 第一次向上通过平衡位置，历时四分之一周期。所以 $T=4\ \text{s}$，$\omega=\pi/2\ \text{rad/s}$。以正振幅写余弦式，$y_P(0)=-A$ 给出初相 $\pi$。
+【补充解答】（1）看振动曲线：$t=0$ 时 $P$ 点处在最低点 $-A$，$t=1\ \text{s}$ 第一次向上通过平衡位置，历时四分之一周期。所以 $T=4\ \text{s}$，$\omega=\pi/2\ \text{rad/s}$。以正振幅写余弦式，$y_P(0)=-A$ 给出初相 $\pi$：
 
 $$
 y_P=A\cos\left(\frac{\pi}{2}t+\pi\right)=-A\cos\frac{\pi}{2}t
 $$
 
-（2）波沿 $-x$ 传播，固定相位满足 $\omega t+kx=\text{常量}$，其中 $k=2\pi/\lambda$。以 $P$ 点为基准，$x$ 处在同一时刻相对 $P$ 的相位差为 $k(x-d)$。
+（2）波沿 $-x$ 传播，固定相位满足 $\omega t+kx=\text{常量}$，其中 $k=2\pi/\lambda$。以 $P$（$x=d$）为基准，距 $P$ 为 $(x-d)$ 的点在同一时刻的相位要加上 $k(x-d)$：
 
 $$
 y=-A\cos\left[\frac{\pi}{2}t+\frac{2\pi}{\lambda}(x-d)\right]
@@ -357,7 +382,7 @@ $$
 y_O=-A\cos\left(\frac{\pi}{2}t-\pi\right)=A\cos\frac{\pi}{2}t
 $$
 
-波由 $P$ 传播到 $O$ 需要 $d/u=T/2$，两点相差半个周期。因此 $P$ 点处在波谷时，$O$ 点恰在波峰。
+波由 $P$ 传播到 $O$ 需要 $d/u=T/2$，两点相差半个周期。因此 $P$ 点处在波谷时，$O$ 点恰在波峰，$y_O=-y_P$，与上式一致。
 
 ### 题目 12 · 计算题 3
 
@@ -387,7 +412,7 @@ $$
 v=\frac{\partial y}{\partial t}=-2\pi\nu A\cos2\pi\nu t
 $$
 
-注意 $y_1$ 沿 $+x$、$y_2$ 沿 $-x$ 传播，虽方向相反但仍是同频振动，叠加只按相位差处理，不需要区分传播方向。
+> 这里两列波振幅不等（$A$ 与 $2A$），叠加结果不是标准驻波，只在这个特定位置相消成振幅 $A$。注意：$y_1$ 沿 $+x$、$y_2$ 沿 $-x$ 传播，方向相反并不影响"同频振动直接相加"这一步，只需按相位差处理。
 
 ### 题目 13 · 计算题 4
 
@@ -431,6 +456,8 @@ $$
 波腹 $\left|\sin\dfrac{2\pi x}{\lambda}\right|=1$，即 $x=(2k+1)\dfrac{\lambda}{4}$。
 
 只取 $x\ge0$ 一侧，故 $k$ 取非负整数。
+
+> 检验：把 $x=0$ 代入驻波式，$y\equiv0$，固定端条件满足；相邻波节间距 $\lambda/2$，节腹间距 $\lambda/4$，与理论一致。
 
 ### 题目 14 · 计算题 5
 

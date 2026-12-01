@@ -45,7 +45,7 @@ y=v_0\sin\theta_0\,t-\dfrac{1}{2}gt^{2}
 \end{cases}
 $$
 
-更简洁的写法是用一个矢量概括位置。**位置矢量**是从参考点（坐标原点 $O$）指向质点所在位置 $P$ 的有向线段，记 $\vec r=\overrightarrow{OP}$。它随时间 $t$ 变化：
+更简洁的写法是用一个矢量概括位置。用一个矢量代替三个标量方程，后续的求导、积分和坐标变换都能整体进行，这是引入位矢的原因。**位置矢量**是从参考点（坐标原点 $O$）指向质点所在位置 $P$ 的有向线段，记 $\vec r=\overrightarrow{OP}$。它随时间 $t$ 变化：
 
 $$
 \vec r=\vec r(t)
@@ -126,7 +126,7 @@ $$
 \Delta s\ge|\Delta\vec r|\ge\bigl|\Delta r\bigr|
 $$
 
-第二个不等式是反三角不等式。第一个等号要求沿直线单向运动；第二个等号要求两个端点的位矢共线且同向（包括某个端点位于原点的情形）。沿远离原点的径向直线单向运动时，才有 $\Delta s=|\Delta\vec r|=\Delta r$。
+第二个不等式是反三角不等式。第一个等号要求沿直线单向运动；第二个等号要求两个端点的位矢共线且同向（包括某个端点位于原点的情形）。沿远离原点的径向直线单向运动时，才有 $\Delta s=|\Delta\vec r|=\Delta r$。以圆心为原点、半径 $a$ 的圆周走半圈为例：$\Delta s=\pi a$，$|\Delta\vec r|=2a$，而 $\Delta r=0$，三个量互不相同。
 
 ### 1.2.3 速度
 
@@ -232,7 +232,7 @@ a=|\vec a|
 \end{aligned}
 $$
 
-**思考题（辨析）** 质点作曲线运动时，下面四式的正误：
+**思考题（辨析）** 质点作曲线运动时，判断下列各式的正误：
 
 | 式子 | 判断 | 理由 |
 |---|---|---|
@@ -277,11 +277,20 @@ $$
 \int_{x_0}^{x}\mathrm dx=\int_{0}^{t}(v_0+at)\mathrm dt\ \Rightarrow\ x=x_0+v_0t+\frac{1}{2}at^{2}
 $$
 
-消去 $t$ 得
+当 $a\ne 0$ 时，由第一式解出 $t=\dfrac{v-v_0}{a}$，代入第二式：
+
+$$
+x-x_0=v_0\frac{v-v_0}{a}+\frac{1}{2}a\left(\frac{v-v_0}{a}\right)^2
+=\frac{v^{2}-v_0^{2}}{2a},
+$$
+
+即
 
 $$
 v^{2}=v_0^{2}+2a(x-x_0)
 $$
+
+$a=0$ 时有 $v=v_0$，上式仍成立。
 
 ### 例 1.3 加速度随时间均匀增加
 
@@ -353,17 +362,17 @@ $$
 解：忽略船高与滑轮高，由图得几何约束
 
 $$
-x=\sqrt{l^{2}-h^{2}}
+l^{2}=x^{2}+h^{2}\ \Longrightarrow\ x=\sqrt{l^{2}-h^{2}}.
 $$
 
 对时间求导（$h$ 为常量，$l=l(t)$）：
 
 $$
-\begin{aligned}
+2l\frac{\mathrm dl}{\mathrm dt}=2x\frac{\mathrm dx}{\mathrm dt}
+\ \Longrightarrow\
 v=\frac{\mathrm dx}{\mathrm dt}
-&=\frac{l}{\sqrt{l^{2}-h^{2}}}\frac{\mathrm dl}{\mathrm dt}\\
-&=\frac{\sqrt{x^{2}+h^{2}}}{x}\frac{\mathrm dl}{\mathrm dt}
-\end{aligned}
+=\frac{l}{x}\frac{\mathrm dl}{\mathrm dt}
+=\frac{\sqrt{x^{2}+h^{2}}}{x}\frac{\mathrm dl}{\mathrm dt}.
 $$
 
 设 $t=0$ 时 $l=l_0$，绳长以速率 $v_0$ 缩短，则 $l=l_0-v_0t$，$\dfrac{\mathrm dl}{\mathrm dt}=-v_0$，故
@@ -396,7 +405,7 @@ $$
 \vec a=\frac{\mathrm d\vec v}{\mathrm dt}=\frac{\mathrm dv}{\mathrm dt}\vec\tau+v\frac{\mathrm d\vec\tau}{\mathrm dt}
 $$
 
-图中 $\Delta\vec\tau=\vec\tau_2-\vec\tau_1$ 的大小为 $|\Delta\tau|=|\vec\tau|\Delta\theta=\Delta\theta$（单位矢量长度不变，只有方向转），方向沿 $\vec n$。因此
+图中 $\Delta\vec\tau=\vec\tau_2-\vec\tau_1$。两个单位切向量夹角为 $\Delta\theta$，弦长 $|\Delta\vec\tau|=2\sin(\Delta\theta/2)$。当 $\Delta\theta\to0$ 时，$|\Delta\vec\tau|/\Delta\theta\to1$，$\Delta\vec\tau$ 的方向趋于主法向 $\vec n$。因此
 
 $$
 \mathrm d\vec\tau=\mathrm d\theta\,\vec n
@@ -452,7 +461,7 @@ $\varphi$ 是 $\vec a$ 与 $\vec v$ 的夹角。按 $\varphi$ 判断运动性质
 
 半径为 $R$ 的滑轮可绕中心轴转动，绕在轮上的无形变细绳下端挂一重物，重物按 $h=\dfrac{1}{2}a_1t^{2}$ 的规律下降。求轮沿上任一点 $P$ 的加速度（绳与轮间无相对滑动）。
 
-解：无滑动意味着绳上各点与轮沿对应点速度、切向加速度相同，故 $P$ 点的弧长坐标满足
+解：无滑动意味着绳上各点与轮沿对应点速度、切向加速度相同；绳下降的距离又等于轮沿转过的弧长。故 $P$ 点的弧长坐标满足
 
 $$
 s=s_0+\frac{1}{2}a_1t^{2}
@@ -474,7 +483,7 @@ $$
 
 ### 1.6.2 角量与线量
 
-圆周运动也可以只用角度描述。
+圆周运动也可以只用角度描述。同一刚体上各点的角量相同，线量与半径成正比；用角量可以把不同半径的点统一描述，这是引入角量的原因。
 
 1. **角位置（角坐标）** $\theta$：通常规定**逆时针为正**，单位 rad（无量纲）。运动方程 $\theta=\theta(t)$。
 2. **角位移** $\Delta\theta=\theta_2-\theta_1$。
@@ -600,6 +609,8 @@ $$
 \vec v_{\text{绝对}}=\vec v_{\text{相对}}+\vec v_{\text{牵连}}
 $$
 
+记作“绝对 = 相对 + 牵连”。已知绝对和牵连求相对时，移项得 $\vec v_{\text{相对}}=\vec v_{\text{绝对}}-\vec v_{\text{牵连}}$，这是雨滴、渡河、飞机航向等问题的通用列式。
+
 再求导：
 
 $$
@@ -622,6 +633,8 @@ $$
 ### 例 1.9 雨滴相对车窗的速度
 
 雨滴以速率 $v$ 竖直落到静止的车窗上。当车相对地面以速率 $v_0$ 向西行驶时，车上的人观测到的雨速如何？
+
+> 符号说明：课件把雨速与车速同记为 $v$，这里用 $v_0$ 表示车速以便区分。若两者同为 $v$，则答案为 $\sqrt{2}v$、与竖直方向成 $45^\circ$。
 
 ![](/course-materials/campus-basic-physics/figures/01-06.png)
 
@@ -674,6 +687,8 @@ v_{AE}=v_{AF}\cos\theta=120\cos24.6^\circ\approx109\ \text{m/s}
 $$
 
 即航向为**北偏西约 24.6°**，相对地面的速率为 **109 m/s**。机头方向（$\vec v_{AF}$）与航迹方向（$\vec v_{AE}$）不同，速度合成要按矢量关系计算。
+
+也可以用勾股关系校验：$v_{AE}=\sqrt{v_{AF}^{2}-v_{FE}^{2}}=\sqrt{120^{2}-50^{2}}\approx109$ m/s。课件结果写作约 $24.5^\circ$，按 $\sin\theta=50/120$ 计算并保留一位小数得 $24.6^\circ$。
 
 ## 本章要点
 

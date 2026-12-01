@@ -10,7 +10,7 @@ tags: ["基础物理"]
 sources: [{"kind": "article", "title": "6 机械振动习题.pdf", "url": "https://drive.google.com/file/d/1KOF_o7xoGH_gCq0aRHcDq1Rl-RVMRF0d/view?usp=drivesdk"}, {"kind": "article", "title": "6 机械振动习题详解.pdf", "url": "https://drive.google.com/file/d/1K1zArlNlk3CQ99bPzPDRh0Ea77l0dkF4/view?usp=drivesdk"}]
 ---
 
-填空第 5 题附补充解答，其余题目沿用教师详解。
+填空题第 5 题教师详解未收，附补充解答；其余各题在详解基础上核对并补出关键步骤，题号、题干与配图保持原样。
 
 ## 一、选择题
 
@@ -26,7 +26,11 @@ sources: [{"kind": "article", "title": "6 机械振动习题.pdf", "url": "https
 
 答案：B
 
-解：第一个质点自正位移处回到平衡位置，此刻其位移为零、速度沿 $-x$ 方向，相位为 $\pi/2$；第二个质点此刻在最大正位移处，相位为 $0$。两质点同频，同一时刻相位之差即初相之差，故第二个质点的相位落后 $\pi/2$，初相为 $\alpha-\dfrac{\pi}{2}$，选 B。
+解：第一个质点自正位移处回到平衡位置，此刻其位移为零、速度沿 $-x$ 方向，相位为 $\pi/2$（若取 $-\pi/2$ 则速度为正，不符）。第二个质点此刻在最大正位移处，相位为 $0$。
+
+两质点同频，同一时刻的相位之差就是初相之差。第二个质点的相位比第一个少 $\pi/2$，故初相为 $\alpha-\dfrac{\pi}{2}$，选 B。
+
+> 注意（C）与（B）在数值上只差 $2\pi$：$\alpha-\frac{3\pi}{2}=\alpha-\frac{\pi}{2}-2\pi$。这类题的标准写法取 $|\varphi|\le\pi$ 的主值，故答 B 而不答 C。
 
 ### 题目 2 · 选择题 2
 
@@ -40,19 +44,19 @@ sources: [{"kind": "article", "title": "6 机械振动习题.pdf", "url": "https
 
 答案：C
 
-解：两弹簧串联，两端受力相同，伸长量相加：
+解：两弹簧串联，各处张力相同，总伸长等于两段伸长之和：
 
 $$
-\frac{1}{k}=\frac{1}{k_1}+\frac{1}{k_2}\ \Longrightarrow\ k=\frac{k_1k_2}{k_1+k_2}
+\frac{F}{k}=\frac{F}{k_1}+\frac{F}{k_2}\ \Longrightarrow\ \frac{1}{k}=\frac{1}{k_1}+\frac{1}{k_2}\ \Longrightarrow\ k=\frac{k_1k_2}{k_1+k_2}
 $$
 
-代入弹簧振子周期公式 $T=2\pi\sqrt{m/k}$，得
+即串联后**变软**（$k$ 小于任一个）。代入弹簧振子周期公式 $T=2\pi\sqrt{m/k}$，得
 
 $$
 T=2\pi\sqrt{\frac{m(k_1+k_2)}{k_1k_2}}
 $$
 
-故答案为 C。
+故答案为 C。选项（D）是"两弹簧并联"的错误写法（并联才使 $k=k_1+k_2$，周期变短），可作对照记忆。
 
 ### 题目 3 · 选择题 3
 
@@ -76,7 +80,7 @@ $$
 T=2\pi\sqrt{\frac{ml^2/3}{mg\,l/2}}=2\pi\sqrt{\frac{2l}{3g}}
 $$
 
-故选 C。注意这里必须用轴到质心的距离 $l/2$，不能把 $d$ 写成 $l$。
+故选 C。注意这里必须用轴到质心的距离 $l/2$，不能把 $d$ 写成 $l$。可作检验：把质量全部集中到质心（$J=ml^2/4$）应得单摆公式 $2\pi\sqrt{l/2g}$，而 $2l/3>l/2$，复摆周期比同长单摆略长，符合"质量分布越分散、周期越长"的直觉。
 
 ### 题目 4 · 选择题 4
 
@@ -94,7 +98,7 @@ $$
 \varphi_0=-\frac{\pi}{3}\quad\left(\text{或}\ \frac{5\pi}{3}\right)
 $$
 
-旋转矢量位于第四象限、矢量端点在 $x$ 轴下方偏右，选 B。
+旋转矢量位于第四象限、矢量端点在 $x$ 轴下方偏右，选 B。四个选项中只有 B 的投影为 $+\frac{A}{2}$ 且箭头（速度方向）指向 $+x$。
 
 ### 题目 5 · 选择题 5
 
@@ -106,9 +110,15 @@ $$
 
 答案：D
 
-解：速度为 $v=-A\omega\sin\left(\omega t+\dfrac{\pi}{2}\right)$，动能 $E_k=\dfrac{1}{2}mA^2\omega^2\sin^2\left(\omega t+\dfrac{\pi}{2}\right)=\dfrac{1}{2}mA^2\omega^2\cos^2\omega t$。
+解：速度为 $v=-A\omega\sin\left(\omega t+\dfrac{\pi}{2}\right)$，动能
 
-$t=0$ 时 $\cos^2 0=1$，$E_{k0}=\dfrac{1}{2}mA^2\omega^2$；$t=T/8$ 时 $\omega t=\dfrac{\pi}{4}$，$\cos^2\dfrac{\pi}{4}=\dfrac{1}{2}$，$E_{k1}=\dfrac{1}{4}mA^2\omega^2$。比值为 $2:1$，选 D。
+$$
+E_k=\frac{1}{2}mA^2\omega^2\sin^2\left(\omega t+\frac{\pi}{2}\right)=\frac{1}{2}mA^2\omega^2\cos^2\omega t
+$$
+
+$t=0$ 时 $\cos^2 0=1$，$E_{k0}=\dfrac{1}{2}mA^2\omega^2$，即动能为总能量（此时质点正在平衡位置）；$t=T/8$ 时 $\omega t=\dfrac{\pi}{4}$，$\cos^2\dfrac{\pi}{4}=\dfrac{1}{2}$，$E_{k1}=\dfrac{1}{4}mA^2\omega^2$。比值为 $2:1$，选 D。
+
+> 也可用能量分配快速判断：$T/8$ 对应的相位增量是 $\pi/4$，由平衡位置转过 $\pi/4$ 后 $x=A/\sqrt2$，此时 $E_p=\frac12kA^2\cdot\frac12$，故 $E_k$ 也只剩一半。
 
 ## 二、填空题
 
@@ -122,13 +132,17 @@ $t=0$ 时 $\cos^2 0=1$，$E_{k0}=\dfrac{1}{2}mA^2\omega^2$；$t=T/8$ 时 $\omega
 
 答案：10；$\dfrac{\pi}{6}$；$\dfrac{\pi}{3}$
 
-解：由曲线直接读出振幅 $A=10\ \text{cm}$。曲线在 $t=1\ \text{s}$ 与 $t=7\ \text{s}$ 两次过零（一次向下、一次向上），相邻两次过零间隔为半个周期，即 $\dfrac{T}{2}=6\ \text{s}$，故 $T=12\ \text{s}$，
+解：由曲线直接读出振幅 $A=10\ \text{cm}$（峰值到横轴的距离）。
+
+定周期：曲线在 $t=1\ \text{s}$ 与 $t=7\ \text{s}$ 两次过零（一次向下、一次向上），相邻两次过零的间隔恰为半个周期，故 $\dfrac{T}{2}=6\ \text{s}$，$T=12\ \text{s}$，
 
 $$
 \omega=\frac{2\pi}{T}=\frac{\pi}{6}\ \text{rad/s}
 $$
 
-$t=0$ 时 $x_0=5\ \text{cm}=\dfrac{A}{2}$，且下一时刻向平衡位置（$-x$）移动，故 $\cos\varphi_0=\dfrac{1}{2}$、$\sin\varphi_0>0$，取 $\varphi_0=\dfrac{\pi}{3}$。
+定初相：$t=0$ 时 $x_0=5\ \text{cm}=\dfrac{A}{2}$，且曲线随即向平衡位置（$-x$）移动，故 $\cos\varphi_0=\dfrac{1}{2}$、$\sin\varphi_0>0$，取 $\varphi_0=\dfrac{\pi}{3}$。
+
+> 三个特征量互相印证：用 $x=10\cos\left(\frac{\pi}{6}t+\frac{\pi}{3}\right)$ 检验，$t=4\ \text{s}$ 时相位为 $\pi$，$x=-10$（图中最低点）；$t=10\ \text{s}$ 时相位为 $2\pi$，$x=+10$（图中最高点），与曲线完全吻合。
 
 ### 题目 7 · 填空题 2
 
@@ -142,7 +156,9 @@ $t=0$ 时 $x_0=5\ \text{cm}=\dfrac{A}{2}$，且下一时刻向平衡位置（$-x
 
 解：位移为零、速度取负的最大值 $-\omega A$ 时，振子正以最大速率向 $-x$ 方向通过平衡点，加速度与弹性力均为零，对应曲线上向下穿过 $t$ 轴的点，即 b 与 f。
 
-位移绝对值为 $A$、速度为零、加速度和弹性力都为负的最大值，对应曲线上的正峰值 a 与 e（$x=+A$，$a=-\omega^2A$，$F=-kA$）。
+位移绝对值为 $A$、速度为零、加速度和弹性力都为负的最大值，即 $x=+A$、$a=-\omega^2A$、$F=-kA$，对应曲线上的正峰值 a 与 e。
+
+> 判据链条是"位置定 $x$、斜率定 $v$ 的符号"：向下穿轴即 $v<0$，向上穿轴即 $v>0$；峰谷处 $v=0$。本题第一个空不能选 d（d 处 $x=0$ 但向上运动，速度应为 $+\omega A$）。
 
 ### 题目 8 · 填空题 3
 
@@ -154,17 +170,19 @@ $t=0$ 时 $x_0=5\ \text{cm}=\dfrac{A}{2}$，且下一时刻向平衡位置（$-x
 
 答案：$A_2-A_1$；$x=(A_2-A_1)\cos\left(\dfrac{2\pi}{T}t+\dfrac{\pi}{2}\right)$
 
-解：由曲线可见两振动同时过零且方向相反，相位差为 $\pi$，即反相。反相合成的振幅为两振幅之差，$A_2>A_1$，故
+解：由曲线可见两振动同时过零且方向相反（一条向上、一条向下穿过原点），相位差为 $\pi$，即反相。反相合成的振幅为两振幅之差，图中 $A_2>A_1$，故
 
 $$
 A=A_2-A_1
 $$
 
-反相时合振动与振幅较大的 $x_2$ 同相。由图 $x_2$ 在 $t=0$ 处于零并向下，即 $\varphi_2=\dfrac{\pi}{2}$，故
+反相时合振动与振幅较大的分振动同相。图中 $x_2$ 的振幅大，且 $t=0$ 时 $x_2=0$ 并向 $-x$ 方向运动，即 $\varphi_2=\dfrac{\pi}{2}$，故合振动初相也是 $\dfrac{\pi}{2}$：
 
 $$
 x=(A_2-A_1)\cos\left(\frac{2\pi}{T}t+\frac{\pi}{2}\right)
 $$
+
+> 与详解核对：详解把两条曲线的初相写成 $\varphi_1=\frac{\pi}{2}$、$\varphi_2=\frac{3\pi}{2}$，与图中走向相反（图中 $x_1$ 在 $t=0$ 向上、$x_2$ 向下）。若照它的取值代入，会得 $\varphi=-\frac{\pi}{2}$；按图中实际走向取值（$\varphi_1=-\frac{\pi}{2}$、$\varphi_2=\frac{\pi}{2}$）才得到 $\frac{\pi}{2}$，与所给答案一致。结论没错，中间标注需按图纠正。
 
 ### 题目 9 · 填空题 4
 
@@ -174,7 +192,7 @@ $$
 
 答案：$0.201\ \text{s}$；$3.92\times10^{-3}\ \text{J}$
 
-解：平衡时 $k\Delta l=mg$，故 $k=\dfrac{mg}{\Delta l}$。
+解：平衡时 $k\Delta l=mg$，故 $k=\dfrac{mg}{\Delta l}=4.9\ \text{N/m}$。
 
 （1）周期只由 $k$、$m$ 决定，与振幅无关：
 
@@ -182,7 +200,7 @@ $$
 T=2\pi\sqrt{\frac{m}{k}}=2\pi\sqrt{\frac{\Delta l}{g}}=2\pi\sqrt{\frac{0.01}{9.8}}=0.201\ \text{s}
 $$
 
-（2）简谐振动总能量等于最大势能：
+（2）以平衡位置为势能零点，重力与弹力的合力才是线性回复力，振动能量仍等于最大弹性势能：
 
 $$
 \begin{aligned}
@@ -191,6 +209,8 @@ E&=\frac{1}{2}kA^2=\frac{1}{2}\frac{mg}{\Delta l}A^2\\
 =3.92\times10^{-3}\ \text{J}
 \end{aligned}
 $$
+
+> 竖直振子与水平振子的能量写法相同，前提是"以新的平衡位置为零点"。若以弹簧原长为零点逐项算重力势能与弹性势能，结果也一样，因为一次项恰好抵消。
 
 ### 题目 10 · 填空题 5
 
@@ -216,7 +236,9 @@ $$
 |\nu_C-797|=5\ \Longrightarrow\ \nu_C=792\ \text{或}\ 802\ \text{Hz}
 $$
 
-两组解只有 $\nu_C=802\ \text{Hz}$ 同时成立，故音叉 $C$ 的频率为 $802\ \text{Hz}$。两次测量的公共解唯一，这正是“换一个已知音叉复核”能消除拍频二义性的原因。
+两组解只有 $\nu_C=802\ \text{Hz}$ 同时成立，故音叉 $C$ 的频率为 $802\ \text{Hz}$。
+
+两次测量的公共解唯一，这正是"换一个已知音叉复核"能消除拍频二义性的原因：单次拍频只给出"差多少"，第二次测量才定出"在哪一侧"。
 
 ## 三、计算题
 
@@ -240,7 +262,7 @@ $$
 mg-k(l_0+x)=m\frac{\mathrm{d}^2x}{\mathrm{d}t^2}
 $$
 
-代入 $k=\dfrac{mg}{l_0}$ 并整理：
+代入 $k=\dfrac{mg}{l_0}$，常数项 $mg-kl_0=0$ 消去，整理：
 
 $$
 \frac{\mathrm{d}^2x}{\mathrm{d}t^2}+\frac{g}{l_0}x=0
@@ -257,6 +279,8 @@ $$
 $$
 x=2\times10^{-2}\cos(9.1\pi t)\quad(\text{SI})
 $$
+
+> 检验：$9.1\pi=28.59$，与 $\sqrt{9.8/0.012}=28.58$ 只差舍入，数值表达式与时长的量级都自洽（$T\approx0.22\ \text{s}$）。
 
 ### 题目 12 · 计算题 2
 
@@ -287,22 +311,30 @@ $$
 得
 
 $$
-v_0=-\omega\sqrt{A^2-x_0^2}=-10\times\sqrt{0.15^2-0.075^2}=-1.3\ \text{m/s}
+|v_0|=\omega\sqrt{A^2-x_0^2}=10\times\sqrt{0.15^2-0.075^2}=1.3\ \text{m/s}
 $$
 
-取负号是因为物体沿 $-x$ 方向运动（“反向”）。初相由
+取负号是因为物体沿 $-x$ 方向运动（"反向"）：
 
 $$
-\tan\varphi=-\frac{v_0}{\omega x_0},\qquad \cos\varphi=\frac{x_0}{A}>0
+v_0=-1.3\ \text{m/s}
 $$
 
-得 $\varphi=\dfrac{\pi}{3}$（另一个解 $\dfrac{4\pi}{3}$ 对应 $x_0<0$，舍去）。
+初相由
+
+$$
+\tan\varphi=-\frac{v_0}{\omega x_0}=\frac{1.3}{10\times0.075},\qquad \cos\varphi=\frac{x_0}{A}=\frac{1}{2}>0
+$$
+
+得 $\varphi=\dfrac{\pi}{3}$。另一个候选 $\dfrac{4\pi}{3}$（或 $-\dfrac{2\pi}{3}$）对应 $\cos\varphi<0$、即 $x_0<0$，舍去。
 
 （3）
 
 $$
 x=15\times10^{-2}\cos\left(10t+\frac{\pi}{3}\right)\quad(\text{SI})
 $$
+
+> 这里"反向"指朝着平衡位置运动（$v_0<0$），所以 $A$ 不变、速度取负号；若误读成"远离平衡位置"，会得到 $v_0=+1.3\ \text{m/s}$、$\varphi=-\dfrac{\pi}{3}$，位置对了但速度方向反了。
 
 ### 题目 13 · 计算题 3
 
@@ -332,11 +364,13 @@ $$
 T=\frac{2\pi}{\omega}=\frac{2\pi}{\pi/3}=6\ \text{s}
 $$
 
-从平衡位置到 $|x|=A/\sqrt{2}$ 走过的相位为 $\pi/4$，对应最短时间
+从平衡位置到 $|x|=A/\sqrt{2}$，相位由 $\pm\pi/2$ 转到 $\pm\pi/4$ 或 $\pm3\pi/4$，最短的一段是 $\pi/4$，故
 
 $$
 \Delta t=\frac{T}{8}=0.75\ \text{s}
 $$
+
+> 用能量算更快：$W_p=\frac12E$ 对应 $\cos^2\theta=\frac12$，即 $|\cos\theta|=1/\sqrt2$，相位差 $\pi/4$，正是 $T/8$。
 
 ### 题目 14 · 计算题 4
 
@@ -352,7 +386,7 @@ $$
 
 答案：（1）$x=0.152\cos\left(10t+\dfrac{\pi}{2}\right)$（SI）；（2）$E=4.62\ \text{J}$
 
-解：（1）子弹射入为完全非弹性碰撞，动量守恒：
+解：（1）子弹射入为完全非弹性碰撞，碰撞瞬间弹簧尚未变形，动量守恒：
 
 $$
 mv=(M+m)V\ \Longrightarrow\ V=\frac{mv}{M+m}=\frac{0.040\times152}{4.00}=1.52\ \text{m/s}
@@ -364,23 +398,29 @@ $$
 \omega_0=\sqrt{\frac{k}{M+m}}=\sqrt{\frac{400}{4.00}}=10\ \text{rad/s}
 $$
 
-因 $m\ll M$，碰撞瞬间物体仍在原平衡位置，$t=0$ 时 $x_0=0$，而速度向上，与 $x$ 轴正向（向下）相反，$v_0=-V=-1.52\ \text{m/s}$。由 $x=A\cos(\omega_0t+\varphi)$：
+因 $m\ll M$，碰撞瞬间物体仍在原平衡位置，$t=0$ 时 $x_0=0$；速度向上，与 $x$ 轴正向（向下）相反，$v_0=-V=-1.52\ \text{m/s}$。由 $x=A\cos(\omega_0t+\varphi)$：
 
 $$
-x_0=A\cos\varphi=0,\qquad v_0=-A\omega_0\sin\varphi=-1.52
+x_0=A\cos\varphi=0,\qquad v_0=-A\omega_0\sin\varphi=-1.52<0
 $$
 
-得 $\varphi=\dfrac{\pi}{2}$，$A=\dfrac{V}{\omega_0}=0.152\ \text{m}$，故
+第一式给 $\varphi=\pm\dfrac{\pi}{2}$，第二式要求 $\sin\varphi>0$，故取 $\varphi=\dfrac{\pi}{2}$；振幅
+
+$$
+A=\frac{V}{\omega_0}=\frac{1.52}{10}=0.152\ \text{m}
+$$
 
 $$
 x=0.152\cos\left(10t+\frac{\pi}{2}\right)\quad(\text{SI})
 $$
 
-（2）以碰后平衡位置为振动势能零点，势能项为重力势能和弹性势能之和。按题设忽略平衡位置的移动，碰后瞬间 $x_0=0$，因此振动机械能等于此刻的动能。
+（2）以碰后平衡位置为振动势能零点，势能项为重力势能与弹性势能之和。按题设忽略平衡位置的移动，碰后瞬间 $x_0=0$，因此振动机械能等于此刻的动能。
 
 $$
 E=\frac{1}{2}(M+m)V^2=\frac{1}{2}\times4.00\times1.52^2=4.62\ \text{J}
 $$
+
+> 若计入 $40\ \text{g}$ 带来的平衡位置下移 $\Delta=mg/k=0.98\ \text{mm}$，则碰撞点已偏离新平衡位置 $-\Delta$，能量应写成 $\frac12k(A^2-\Delta^2)$ 并重新定振幅，结果与 $4.62\ \text{J}$ 只差千分之一量级。题设既然允许忽略，就用最简写法。
 
 ### 题目 15 · 计算题 5
 
@@ -408,7 +448,7 @@ $$
 \Delta\varphi=\frac{\pi}{3}-\left(-\frac{2\pi}{3}\right)=\pi
 $$
 
-即两旋转矢量方向相反。此时合振幅为两振幅之差，合振动取振幅较大者的相位：
+即两旋转矢量方向相反（一个指 $\pi/3$，一个指 $-2\pi/3$，正好相差半圈）。此时合振幅为两振幅之差，合振动取振幅较大者的相位：
 
 $$
 A=5\ \text{cm}-3\ \text{cm}=2\ \text{cm},\qquad \varphi=\frac{\pi}{3}
@@ -419,6 +459,8 @@ x=2\times10^{-2}\cos\left(4t+\frac{\pi}{3}\right)\quad(\text{SI})
 $$
 
 要点：反相合成不能用勾股定理求振幅，只能直接相减，且合振动与振幅大的分振动同相。
+
+> 易错：$\sin\theta=\cos\left(\theta-\frac{\pi}{2}\right)$，不是 $\cos\left(\theta+\frac{\pi}{2}\right)$。若符号用反，$\varphi_2$ 会变成 $\frac{\pi}{3}$，两振动同相、振幅相加为 $8\ \text{cm}$，与答案差一倍。
 
 ### 题目 16 · 计算题 6
 
@@ -463,6 +505,6 @@ $$
 \end{aligned}
 $$
 
-也可由旋转矢量图直接读出：初矢量在 $\pi/3$，末矢量在 $2\pi/3$，夹角 $\pi/3$ 即最短时间。
+也可由旋转矢量图直接读出：初矢量在 $\pi/3$，末矢量在 $2\pi/3$，夹角 $\pi/3$ 即最短时间。若取末相位 $\frac{4\pi}{3}$（同一位置但向 $+x$ 运动），时间会变成 $2\ \text{s}$，那是"再次到达"而非"第一次到达"。
 
 ---

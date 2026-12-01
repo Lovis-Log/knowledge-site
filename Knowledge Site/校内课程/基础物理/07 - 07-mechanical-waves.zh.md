@@ -10,14 +10,14 @@ tags: ["基础物理"]
 sources: [{"kind": "article", "title": "第7章1&2节 行波 简谐波.pdf", "url": "https://drive.google.com/file/d/1xkIbNWuOV5OvfRjtGOW6EVP0qolt2P3_/view?usp=drivesdk"}, {"kind": "article", "title": "第7章1&2节 行波 简谐波(2).pdf", "url": "https://drive.google.com/file/d/1A5DjLCSQht_mWIH52Diit6kzknOAg_ks/view?usp=drivesdk"}, {"kind": "article", "title": "第7章3-6节 弹性形变 波速 波的能量 惠更斯原理 波的反射与折射.pdf", "url": "https://drive.google.com/file/d/1CrAB8wXBlL3Rt8ybEeFBYf2WajUK1hFp/view?usp=drivesdk"}, {"kind": "article", "title": "第7章7节1 波的叠加.pdf", "url": "https://drive.google.com/file/d/1OBl3AGRTvWcvRGPwezIswH_vSQX6bmYh/view?usp=drivesdk"}, {"kind": "article", "title": "第7章7节2 驻波.pdf", "url": "https://drive.google.com/file/d/1vV-d8HTPYHODTPrL354Y-utKsxq7vqnd/view?usp=drivesdk"}, {"kind": "article", "title": "第7章7节2 驻波(2).pdf", "url": "https://drive.google.com/file/d/1IYCdg8CkBm7M1EbDaxOewzBytU0L2bI1/view?usp=drivesdk"}, {"kind": "article", "title": "第7章11节 多普勒效应.pdf", "url": "https://drive.google.com/file/d/1R2kIC5MGrGQ8Ry8ax3ROdmKzK5du4dl9/view?usp=drivesdk"}]
 ---
 
-机械波把振动状态和能量传到远处。在线性简谐波模型中，介质质点在各自的平衡位置附近振动。沿 $+x$ 传播的平面简谐波可写成 $y=A\cos[\omega(t-x/u)+\varphi]$。
+机械波把振动状态和能量传到远处。在线性简谐波模型中，介质质点只在各自的平衡位置附近振动；沿 $+x$ 传播的平面简谐波可写成 $y=A\cos[\omega(t-x/u)+\varphi]$。
 
 本章有两组量特别容易混，必须一开始就分开：
 
 - **波速 $u$ 与质点振动速度 $v$**：前者由媒质性质决定，是振动状态的传播速度；后者由质点自己的振动规律决定，随时间和位置变。
 - **波的频率 $\nu$、波速 $u$ 与波长 $\lambda$**：源和界面相对媒质静止时，频率由波源决定，穿过界面时保持不变。波长满足 $\lambda=u/\nu$。
 
-下文采用 $\cos$ 形式。对同一列波，在同一时刻比较时，沿传播方向更下游的点相位滞后。若未指定参考点，初相 $\varphi$ 取在 $x=0$ 处。
+下文采用 $\cos$ 形式。对同一列波、在同一时刻比较时，沿传播方向更下游的点相位滞后。若未指定参考点，初相 $\varphi$ 取在 $x=0$ 处。
 
 ## 7.1 行波
 
@@ -46,7 +46,7 @@ sources: [{"kind": "article", "title": "第7章1&2节 行波 简谐波.pdf", "ur
 
 能传播哪种波，取决于媒质具有哪种弹性：
 
-- 横波只能在**具有切变弹性**的媒质中传播，即由切变弹性产生，存在于固体中（液面波靠表面张力恢复，也可看作横波；课件写作"固体、液体"，宜按此理解，体相液体内部没有切变弹性）；
+- 固体内部的横向弹性波依靠切变弹性传播。在本章采用的普通流体模型中，流体内部缺少这种切变恢复力。液面波则沿界面传播，其恢复力可以来自重力或表面张力。
 - 纵波由**体变或长变弹性**产生，存在于固体、液体、气体中。
 
 ### 7.1.3 波射线与波阵面
@@ -81,7 +81,7 @@ $$
 
 后面折射定律的 $\sin i/\sin r=u_1/u_2=\lambda_1/\lambda_2$ 就是由此而来。
 
-作为横波、纵波并存的实际例子：地震时，在地球内部出现的弹性波叫地震波，它像投入水中的石子激起的水波一样向四周扩散。地震波主要包含纵波和横波：振动方向与传播方向一致的为纵波，来自地下的纵波引起地面上下颠簸振动；振动方向与传播方向垂直的为横波，来自地下的横波能引起地面的水平晃动。横波是地震时造成建筑物破坏的主要原因。地震仪记录的就是两类波到达的时间差。
+作为横波、纵波并存的实际例子：地震时，在地球内部出现的弹性波叫地震波，它像投入水中的石子激起的水波一样向四周扩散。地震波主要包含纵波和横波：振动方向与传播方向一致的为纵波，引起地面上下颠簸；振动方向与传播方向垂直的为横波，引起地面的水平晃动。横波是地震时造成建筑物破坏的主要原因。地震仪记录的就是两类波到达的时间差。
 
 ## 7.2 简谐波
 
@@ -146,8 +146,10 @@ $$
 **3. 若 $x$、$y$ 同时变**，则 $y=y(x,t)$，表示确定波形随时间往前移动，即波的传播。把 $t$ 换成 $t+\Delta t$、$x$ 换成 $x+u\Delta t$：
 
 $$
-y=A\cos\left\{\omega\left[(t+\Delta t)-\frac{x+u\Delta t}{u}\right]+\varphi\right\}
-=A\cos\left[\omega\left(t-\frac{x}{u}\right)+\varphi\right]
+\begin{aligned}
+y&=A\cos\left\{\omega\left[(t+\Delta t)-\frac{x+u\Delta t}{u}\right]+\varphi\right\}\\
+&=A\cos\left[\omega\left(t-\frac{x}{u}\right)+\varphi\right]
+\end{aligned}
 $$
 
 ![](/course-materials/campus-basic-physics/figures/07-04.png)
@@ -162,26 +164,33 @@ $$
 y=A\cos\left[\omega\left(t+\frac{x}{u}\right)+\varphi\right]
 $$
 
-**相位差与波程差。** 同一时刻波线上两点 $x_1$、$x_2$ 的相位分别为
+**相位差与波程差。** 同一列波、同一时刻，波线上相距 $\Delta x$ 的两点相位差的大小恒为
 
 $$
-\theta_1=\omega t-\frac{\omega}{u}x_1+\varphi,\qquad
-\theta_2=\omega t-\frac{\omega}{u}x_2+\varphi
+|\Delta\varphi|=\frac{2\pi}{\lambda}\Delta x
 $$
 
-两者之差（按"前点减后点"取）为
+即每多传播一个波长，相位滞后 $2\pi$。谁超前、谁落后，只看传播方向：
+
+- 波沿 $+x$ 传播：$\theta=\omega t-\dfrac{\omega}{u}x+\varphi$，$x$ 越大相位越小，**下游滞后**：
 
 $$
-\Delta\varphi=\theta_1-\theta_2=\frac{\omega}{u}(x_2-x_1)=\frac{2\pi}{\lambda}\Delta x
+\theta_1-\theta_2=\frac{\omega}{u}(x_2-x_1)=\frac{2\pi}{\lambda}\Delta x\quad(x_2>x_1)
 $$
 
-即
+- 波沿 $-x$ 传播：$\theta=\omega t+\dfrac{\omega}{u}x+\varphi$，$x$ 越大相位越大，**下游（$x$ 小的一侧）滞后**：
 
 $$
-\boxed{\text{相位差}=\frac{2\pi}{\lambda}\times\text{波程差}}
+\theta_2-\theta_1=\frac{\omega}{u}(x_2-x_1)=\frac{2\pi}{\lambda}\Delta x\quad(x_2>x_1)
 $$
 
-每多传播一个波长，相位滞后 $2\pi$。
+两式形式相同，只是减的顺序不同。记成一句更省事：
+
+$$
+\boxed{\text{相位差大小}=\frac{2\pi}{\lambda}\times\text{波程差}}
+$$
+
+至于符号，先问一句"哪一端先振动"，先振动的相位大。做题时把相位写成 $\omega t \pm kx+\varphi$ 后逐项代入，比背符号可靠。
 
 ### 7.2.5 波函数的不同形式
 
@@ -211,12 +220,26 @@ $$
 
 ### 7.2.6 判断波形图上各质点速度方向
 
-用波形 $y=f(x-ut)$ 判断沿 $+x$ 传播的波，质点速度满足 $\partial y/\partial t=-u\,\partial y/\partial x$。沿 $-x$ 传播时，波形为 $f(x+ut)$，右侧取正号。因此
+设波沿 $+x$ 传播，波形为 $y=f(x-ut)$。由链式法则
 
-- 波沿 $+x$ 传播：曲线**上升段**的质点速度为负（向下），**下降段**的质点速度为正（向上）；
+$$
+\frac{\partial y}{\partial t}=-u\,f'(x-ut),\qquad \frac{\partial y}{\partial x}=f'(x-ut)
+$$
+
+故
+
+$$
+\frac{\partial y}{\partial t}=-u\frac{\partial y}{\partial x}
+$$
+
+沿 $-x$ 传播时波形为 $f(x+ut)$，同理 $\partial y/\partial t=+u\,\partial y/\partial x$。于是：
+
+- 波沿 $+x$ 传播：曲线**上升段**（$\partial y/\partial x>0$）质点速度为负（向下），**下降段**质点速度为正（向上）；
 - 波沿 $-x$ 传播：上升段速度为正，下降段速度为负。
 
 口诀："上坡下、下坡上"（沿传播方向看波形）。也可用波形平移法：把整个波形沿传播方向平移一小段，同一 $x$ 处新旧曲线的高低差就是该质点的位移方向。
+
+> 这里说的"上升/下降"指**波形曲线随 $x$ 增大而上升/下降**，不是质点向上/向下运动。两者恰好相反，是这类题最常见的混淆点。
 
 ### 例 7.1 由某点振动方程写波函数
 
@@ -248,7 +271,7 @@ $$
 
 ![向左传播的波在 t=0 时的波形，波峰到波谷的距离为 0.06 m](/course-materials/campus-basic-physics/figures/07-05.png)
 
-解（原题为单选，课件未给过程，以下为补解）：先算三个量。
+解（原题为单选，课件只给答案，以下为补解）：先算三个量。
 
 $$
 T=\frac{\lambda}{u}=\frac{0.12}{0.06}=2\ \text{s},\qquad
@@ -270,8 +293,8 @@ $$
 再由 $t=0$ 时 $x=0$ 处波形上升（$\partial y/\partial x>0$）。此时
 
 $$
-\frac{\partial y}{\partial x}=-A\frac{2\pi}{\lambda}\sin\left(\frac{2\pi x}{\lambda}+\varphi\right)
-\Bigg|_{x=0}=-A\frac{2\pi}{\lambda}\sin\varphi>0
+\left.\frac{\partial y}{\partial x}\right|_{x=0}
+=-A\frac{2\pi}{\lambda}\sin\varphi>0
 $$
 
 故 $\sin\varphi<0$，取 $\varphi=-\pi/2$。于是
@@ -324,11 +347,13 @@ $$
 \varphi_i=\theta_i-\frac{\pi}{2}
 $$
 
-读波形在各横坐标处的高度。$b$ 在波峰，$\theta_b=0$。$o$ 处在波谷，$\theta_o=\pi$。$a$ 处波形斜率为正，质点向下运动，$\theta_a=\pi/2$。$c$ 处波形斜率为负，质点向上运动，$\theta_c=3\pi/2$。于是
+读波形在各横坐标处的高度。$b$ 在波峰，$\theta_b=0$。$o$ 处曲线最低，$\theta_o=\pi$。$a$ 处波形斜率为正、质点向下运动，$\theta_a=\pi/2$。$c$ 处波形斜率为负、质点向上运动，$\theta_c=3\pi/2$。于是
 
 $$
 \varphi_o=\frac{\pi}{2},\qquad \varphi_a=0,\qquad \varphi_b=-\frac{\pi}{2},\qquad \varphi_c=\pi
 $$
+
+> 图文核对：图中小圆点 $o$ 画在横轴上，但曲线在 $x=0$ 处正好落在波谷（最低点），所以按 $\theta_o=\pi$ 取值；$a$、$c$ 是曲线过零点，与 $\pi/2$、$3\pi/2$ 对应。
 
 也可用解法 2：把 $t=T/4$ 的波形沿 $-x$ 方向移回 $\lambda/4$（即退回 $T/4$ 内波传播的距离），得到 $t=0$ 的波形，直接读出各点初相，结果相同。
 
@@ -372,7 +397,7 @@ $$
 
 ![t=2 s 的右行波波形，P 处曲线向上穿过横轴](/course-materials/campus-basic-physics/figures/07-08.png)
 
-解（原题为单选，以下为补解）：$T=4\ \text{s}$，故 $\omega=2\pi/T=\pi/2$。$t=2\ \text{s}$ 时 $P$ 在平衡位置且波形上升，即
+解（原题为单选，以下为补解）：$T=4\ \text{s}$，故 $\omega=2\pi/T=\pi/2$。$t=2\ \text{s}$ 时 $P$ 在平衡位置且波形随 $x$ 增大而上升，即
 
 $$
 y_P=0,\qquad \frac{\partial y}{\partial x}>0
@@ -384,7 +409,7 @@ $$
 \theta_P=\frac{\pi}{2}\times2+\varphi_P=\pi+\varphi_P
 $$
 
-平衡位置给出 $\cos\theta_P=0$，即 $\theta_P=\pm\pi/2$；这里说的"上升"指**波形曲线随 $x$ 增大而上翘**，即 $\partial y/\partial x>0$，并不表示该质点正在向上运动。沿 $+x$ 传播时 $\partial y/\partial x=Ak\sin\theta_P$，斜率与 $\sin\theta_P$ 同号，故 $\sin\theta_P>0$，取 $\theta_P=\pi/2$（此时质点实际向下运动，与 $v_y=-u\,\partial y/\partial x<0$ 一致）。于是
+平衡位置给出 $\cos\theta_P=0$，即 $\theta_P=\pm\pi/2$。这里要格外小心："上升"指**波形曲线随 $x$ 增大而上翘**（$\partial y/\partial x>0$），并不表示该质点正在向上运动。沿 $+x$ 传播时 $\partial y/\partial x=Ak\sin\theta_P$，斜率与 $\sin\theta_P$ 同号，故 $\sin\theta_P>0$，取 $\theta_P=\pi/2$（此时质点实际向下运动，与 $v_y=-u\,\partial y/\partial x<0$ 一致）。于是
 
 $$
 \pi+\varphi_P=\frac{\pi}{2}\ \Rightarrow\ \varphi_P=-\frac{\pi}{2}
@@ -414,7 +439,7 @@ $$
 
 其中 $S$ 为横截面积，系数 $E$ 称为**杨氏模量**。杨氏模量由材料本身决定，反映材料抵抗拉压形变的能力。
 
-> 记号说明：课件在 §7.3、§7.4 中杨氏模量写作 $E$（个别页写作 $Y$），本文统一记作 $E$，与电场强度无关。剪切形变的相应模量记作 $G$（切变模量），体积形变的相应模量记作 $B$（体变模量），下一节会用到。
+> 记号说明：课件在 §7.3 中把杨氏模量写作 $E$，§7.4 的波速公式里又写作 $Y$，两者是同一个量。本文统一记作 $E$，与电场强度无关。剪切形变的相应模量记作 $G$（切变模量），体积形变的相应模量记作 $B$（体变模量），下一节会用到。
 
 ## 7.4 弹性介质中的波速
 
@@ -434,6 +459,8 @@ u=\sqrt{\frac{B}{\rho}}
 $$
 
 其中 $\rho$ 为媒质的质量体密度，$G$ 为切变模量，$E$ 为杨氏模量，$B$ 为体变模量。
+
+> 课件把 $\sqrt{E/\rho}$ 笼统称为"固体中的纵波"。严格说它是**细杆（侧向自由）**中的纵波：杆被拉伸时侧面可自由收缩，只有一个弹性模量 $E$ 起作用。若在固体的**体内部**传播，侧向被周围材料约束，须用 $u=\sqrt{(B+\frac43G)/\rho}$，数值比杆波大。地震纵波属于后者。
 
 必须区分波速与质点振动速度：
 
@@ -467,10 +494,10 @@ $$
 \Delta E_k=\frac{1}{2}\Delta mv^2=\frac{1}{2}\rho\Delta VA^2\omega^2\sin^2\omega\left(t-\frac{x}{u}\right)
 $$
 
-势能来自体积元的形变。把体积元看成一截长为 $dx$、截面积为 $S$ 的弹性杆，由杨氏模量关系 $F=\dfrac{ES}{l}\Delta l$ 得等效劲度系数
+势能来自体积元的形变。把体积元看成一截原长为 $\mathrm{d}x$、截面积为 $S$ 的弹性杆，由杨氏模量关系 $F=\dfrac{ES}{\mathrm{d}x}\mathrm{d}y$ 得等效劲度系数
 
 $$
-k=\frac{F}{dy}=\frac{SE}{dx}
+k=\frac{F}{\mathrm{d}y}=\frac{SE}{\mathrm{d}x}
 $$
 
 于是弹性势能
@@ -479,7 +506,7 @@ $$
 \mathrm{d}W_p=\frac{1}{2}k(\mathrm{d}y)^2=\frac{1}{2}ES\,\mathrm{d}x\left(\frac{\partial y}{\partial x}\right)^2
 $$
 
-注意这里的 $\mathrm{d}y$ 是体积元两端的**位移差**（即这一小段杆的伸长量），等于 $\dfrac{\partial y}{\partial x}\mathrm{d}x$，不是质点位移 $y$ 本身。用 $S\,\mathrm{d}x=\mathrm{d}V$、$E=\rho u^2$ 代入：
+注意这里的 $\mathrm{d}y$ 是体积元两端的**位移差**（即这一小段杆的伸长量），等于 $\dfrac{\partial y}{\partial x}\mathrm{d}x$，不是质点位移 $y$ 本身——这一步是整段推导的关键。用 $S\,\mathrm{d}x=\mathrm{d}V$、$E=\rho u^2$ 代入：
 
 $$
 \mathrm{d}W_p=\frac{1}{2}\rho u^2\,\mathrm{d}V\left(\frac{\partial y}{\partial x}\right)^2
@@ -511,7 +538,7 @@ $$
 w=\frac{\Delta E}{\Delta V}=\rho A^2\omega^2\sin^2\omega\left(t-\frac{x}{u}\right)
 $$
 
-**平均能量密度**是一个周期内的平均值：
+**平均能量密度**是一个周期内的平均值（$\overline{\sin^2}=1/2$）：
 
 $$
 \overline{w}=\frac{1}{T}\int_0^T w\,\mathrm{d}t=\frac{1}{2}\rho A^2\omega^2
@@ -562,7 +589,7 @@ $$
 ### 7.5.5 简谐波能量的特点
 
 1. 波动的动能和势能都是时间的周期函数，其周期为振动周期的一半（因为含 $\sin^2$）；
-2. 体积元中的动能与势能变化同相位；
+2. 体积元中的动能与势能变化同相位，且数值相等；
 3. 体积元内波的总能量在 $0\sim\rho\Delta VA^2\omega^2$ 之间变化：$\Delta E$ 增大表示能量传入该体积元，减小表示能量传出；
 4. 上述特征反映出波动能量沿波线传播。
 
@@ -586,10 +613,10 @@ $$
 
 **衍射（绕射）**：波在传播过程中遇到障碍物时能绕过障碍物的边缘改变传播方向的现象。
 
-发生明显衍射的条件是障碍物尺寸 $a$ 与波长同量级：
+发生明显衍射的条件是障碍物尺寸 $a$ 与波长同量级或更小：
 
 $$
-a\sim\lambda
+a\lesssim\lambda
 $$
 
 当 $a\gg\lambda$ 时，衍射效应可忽略，波近似沿直线传播。这就是"隔着墙能听到声音（声波波长大），却看不到人（光波波长极短）"的原因。
@@ -624,7 +651,7 @@ $$
 \overline{AA_3}=u_2\Delta t
 $$
 
-新波面为 $A_3B_3$。由几何关系，入射线与法线夹角 $i$ 与折射角 $r$ 分别满足 $\angle BAB_3=i$、$\angle A_3B_3A=r$，而两个直角三角形共用斜边 $\overline{AB_3}$，故
+新波面为 $A_3B_3$。由几何关系，入射线与法线夹角 $i$ 与折射角 $r$ 分别满足 $\angle BAB_3=i$、$\angle A_3B_3A=r$，而两个直角三角形（直角分别在 $B$ 与 $A_3$）共用斜边 $\overline{AB_3}$，故
 
 $$
 \sin i=\frac{\overline{BB_3}}{\overline{AB_3}}=\frac{u_1\Delta t}{\overline{AB_3}},\qquad
@@ -663,6 +690,8 @@ $$
 2. 振动方向相同；
 3. 相位差恒定。
 
+第三条的物理含义是：两列波在任一点引起的两个振动，其相位差不能随时间乱变；若两个波源各自独立发光、各自独立发声，相位差随机漂移，就看不到稳定的强弱分布。由同一波源分出的两列波天然满足这一条。
+
 水波干涉、油膜干涉的色彩、牛顿环，都是干涉现象。干涉和衍射都是波动的基本特性，可依此判断一种物理现象是否具有波动性。
 
 ### 7.7.3 干涉的定量分析
@@ -692,31 +721,7 @@ $$
 A=\sqrt{A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi}
 $$
 
-> **补充证明**（合振幅与强度公式）
->
-> 两振动同方向，合位移可直接相加：
->
-> $$
-> \begin{aligned}
-> y_P&=A_1\cos(\omega t+\varphi_1)+A_2\cos(\omega t+\varphi_2)\\
-> &=(A_1\cos\varphi_1+A_2\cos\varphi_2)\cos\omega t\\
-> &\quad-(A_1\sin\varphi_1+A_2\sin\varphi_2)\sin\omega t.
-> \end{aligned}
-> $$
->
-> 设 $y_P=A\cos(\omega t+\varphi)$，则两个括号分别是 $A\cos\varphi$ 与 $A\sin\varphi$，平方相加得
->
-> $$
-> \begin{aligned}
-> A^2&=(A_1\cos\varphi_1+A_2\cos\varphi_2)^2\\
-> &\quad+(A_1\sin\varphi_1+A_2\sin\varphi_2)^2\\
-> &=A_1^2+A_2^2+2A_1A_2\cos(\varphi_1-\varphi_2).
-> \end{aligned}
-> $$
->
-> 因 $\Delta\varphi=\varphi_2-\varphi_1$，而余弦为偶函数，$\cos(\varphi_1-\varphi_2)=\cos\Delta\varphi$。再对时间平均并用 $I\propto A^2$，即得 $I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\varphi$。
-
-其中两波在 $P$ 点的相位差
+其中两波在 $P$ 点的相位差（约定"第二列减第一列"）
 
 $$
 \Delta\varphi=\left(\varphi_2-\frac{2\pi r_2}{\lambda}\right)-\left(\varphi_1-\frac{2\pi r_1}{\lambda}\right)
@@ -724,6 +729,28 @@ $$
 $$
 
 对确定的点，$\Delta\varphi$ 是确定值，故 $A$ 是恒量；不同点 $r_2-r_1$ 不同，$A$ 可能不同。于是振幅在空间形成稳定分布：有些点 $A$ 始终最大，有些点始终最小。
+
+**补充证明（合振幅公式的来源）。** 两振动同方向，合位移可以直接相加。把每个余弦展开成 $\cos\omega t$ 与 $\sin\omega t$ 的组合：
+
+$$
+\begin{aligned}
+y_P&=A_1\cos(\omega t+\varphi_1)+A_2\cos(\omega t+\varphi_2)\\
+&=(A_1\cos\varphi_1+A_2\cos\varphi_2)\cos\omega t\\
+&\quad-(A_1\sin\varphi_1+A_2\sin\varphi_2)\sin\omega t
+\end{aligned}
+$$
+
+设 $y_P=A\cos(\omega t+\varphi)$，同样展开后逐项比较，可知两个括号分别是 $A\cos\varphi$ 与 $A\sin\varphi$。平方相加（利用 $\cos^2\varphi+\sin^2\varphi=1$）即得
+
+$$
+\begin{aligned}
+A^2&=(A_1\cos\varphi_1+A_2\cos\varphi_2)^2\\
+&\quad+(A_1\sin\varphi_1+A_2\sin\varphi_2)^2\\
+&=A_1^2+A_2^2+2A_1A_2\cos(\varphi_1-\varphi_2)
+\end{aligned}
+$$
+
+因余弦为偶函数，$\cos(\varphi_1-\varphi_2)=\cos(\varphi_2-\varphi_1)=\cos\Delta\varphi$，故上式与题给的振幅公式一致。再对时间求平均，并用平均能流密度与振幅平方成正比，即得 $I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\varphi$。
 
 ### 7.7.4 加强、减弱条件与强度
 
@@ -751,13 +778,13 @@ $$
 \Delta\varphi=\frac{2\pi}{\lambda}(r_1-r_2)=\frac{2\pi}{\lambda}\delta
 $$
 
-其中 $\delta=r_1-r_2$ 称为**波程差**。此时条件化为
+其中 $\delta=r_1-r_2$ 称为**波程差**。相位差与波程差成正比，$\delta$ 每变一个 $\lambda$，$\Delta\varphi$ 变 $2\pi$。取绝对值后，条件化为
 
 $$
-\delta=r_1-r_2=
+|\delta|=|r_1-r_2|=
 \begin{cases}
-\pm k\lambda, & \text{干涉加强}\\[4pt]
-\pm(2k+1)\dfrac{\lambda}{2}, & \text{干涉减弱}
+k\lambda, & \text{干涉加强}\\[4pt]
+(2k+1)\dfrac{\lambda}{2}, & \text{干涉减弱}
 \end{cases}
 \qquad(k=0,1,2,\cdots)
 $$
@@ -782,13 +809,13 @@ $$
 
 解：先看连线外侧。$S_1$ 左侧或 $S_2$ 右侧各点，两波的波程差均为 $5\lambda$，是波长的整数倍，两波干涉加强，不存在相消点。
 
-再看 $S_1$、$S_2$ 之间的点 $P$，设 $S_1P=x$，则 $S_2P=5\lambda-x$，波程差
+再看 $S_1$、$S_2$ 之间的点 $P$，设 $S_1P=x$，则 $S_2P=5\lambda-x$，波程差的绝对值
 
 $$
-\delta=r_2-r_1=(5\lambda-x)-x=5\lambda-2x
+|r_1-r_2|=|x-(5\lambda-x)|=|5\lambda-2x|
 $$
 
-相消条件可统一写成 $\delta=(2k+1)\lambda/2$，其中 $k$ 取任意整数。解得
+相消条件为 $|r_1-r_2|=(2k+1)\dfrac{\lambda}{2}$。因为 $k$ 取遍整数时 $(2k+1)$ 已覆盖全部正负奇数，只需解一支 $5\lambda-2x=(2k+1)\dfrac{\lambda}{2}$：
 
 $$
 5\lambda-2x=(2k+1)\frac{\lambda}{2}
@@ -803,7 +830,7 @@ x=\frac{\lambda}{4},\ \frac{3\lambda}{4},\ \frac{5\lambda}{4},\ \frac{7\lambda}{
 \frac{11\lambda}{4},\ \frac{13\lambda}{4},\ \frac{15\lambda}{4},\ \frac{17\lambda}{4},\ \frac{19\lambda}{4}
 $$
 
-要点：先判断"外侧必加强"，再对中间段列波程差。相消点成对出现、关于中点对称，可用这一点检查答案个数与位置。
+要点：先判断"外侧必加强"，再对中间段列波程差。相消点成对出现、关于中点对称，可用这一点检查答案个数与位置；$5\lambda$ 的间距内应有 $2\times5=10$ 个半波长间隔，故答案正好 10 个。
 
 ### 例 7.8 反相波源连线上的静止点
 
@@ -848,7 +875,7 @@ $$
 静止要求 $A=0$，即 $\Delta\varphi=(2k+1)\pi$：
 
 $$
-\pi x-9\pi=(2k+1)\pi\quad\Longrightarrow\quad x=2k+10
+\pi x-9\pi=(2k+1)\pi\quad\Longrightarrow\quad x=2(k+5)
 $$
 
 由 $0\le x\le20$ 得 $k=0,\pm1,\cdots,\pm5$，故静止点为
@@ -859,7 +886,7 @@ $$
 
 共 11 个点（含两端）。
 
-两波源本身相差 $\pi$。波程差为整数个波长时，传播引起的相位差为 $2\pi$ 的整数倍，叠加后仍为反相，等幅时振幅为零。
+两波源本身相差 $\pi$。波程差为整数个波长时，传播引起的相位差为 $2\pi$ 的整数倍，叠加后仍为反相，等幅时振幅为零——注意这正是"反相波源、半波长相反"的结果，与同相波源的判据恰好对调。
 
 ### 例 7.9 相邻加强点定波长
 
@@ -874,8 +901,10 @@ $$
 在 $x$ 处两波的相位差为
 
 $$
-\Delta\varphi=\left[\varphi_2-\frac{2\pi}{\lambda}(d-x)\right]-\left[\varphi_1-\frac{2\pi}{\lambda}x\right]
-=(\varphi_2-\varphi_1)-\frac{2\pi d}{\lambda}+\frac{4\pi x}{\lambda}
+\begin{aligned}
+\Delta\varphi&=\left[\varphi_2-\frac{2\pi}{\lambda}(d-x)\right]-\left[\varphi_1-\frac{2\pi}{\lambda}x\right]\\
+&=(\varphi_2-\varphi_1)-\frac{2\pi d}{\lambda}+\frac{4\pi x}{\lambda}
+\end{aligned}
 $$
 
 $a$、$b$ 都是相长点且相邻，故
@@ -908,7 +937,7 @@ $$
 \varphi_2-\varphi_1=0
 $$
 
-要点：相邻两个加强点的相位差相差 $2\pi$，而相位差随位置的变化率是 $4\pi/\lambda$（因为两波相向传播，一个 $x$ 的增量使一路增加、另一路减少），所以相邻加强点间距是 $\lambda/2$。这个结论可直接用来快速定波长。
+要点：相邻两个加强点的相位差相差 $2\pi$，而相位差随位置的变化率是 $4\pi/\lambda$（因为两波相向传播，$x$ 增加一点，一路相位减少、另一路增加），所以相邻加强点间距是 $\lambda/2$。这个结论可直接用来快速定波长。
 
 ## 7.7（二）驻波
 
@@ -929,17 +958,13 @@ y_1=A\cos2\pi\left(\nu t-\frac{x}{\lambda}\right),\qquad
 y_2=A\cos2\pi\left(\nu t+\frac{x}{\lambda}\right)
 $$
 
-叠加：
+叠加，用和差化积 $\cos\alpha+\cos\beta=2\cos\dfrac{\alpha+\beta}{2}\cos\dfrac{\alpha-\beta}{2}$，其中 $\alpha=2\pi\left(\nu t-\dfrac{x}{\lambda}\right)$、$\beta=2\pi\left(\nu t+\dfrac{x}{\lambda}\right)$，得
 
 $$
-y=y_1+y_2=A\cos2\pi\left(\nu t-\frac{x}{\lambda}\right)+A\cos2\pi\left(\nu t+\frac{x}{\lambda}\right)
+y=y_1+y_2=\left(2A\cos\frac{2\pi x}{\lambda}\right)\cos2\pi\nu t
 $$
 
-用和差化积得驻波方程
-
-$$
-y=\left(2A\cos\frac{2\pi x}{\lambda}\right)\cos2\pi\nu t
-$$
+这就是驻波方程。它与行波 $A\cos(\omega t-kx)$ 的结构差别在于：$x$ 与 $t$ 被分离到两个因子里，**不再以 $t-x/u$ 的组合出现**，所以波形不移动。
 
 ### 7.7.7 驻波的特征
 
@@ -949,7 +974,7 @@ $$
 A_x=\left|2A\cos\frac{2\pi x}{\lambda}\right|,\qquad 0\le A_x\le2A
 $$
 
-**2. 以波节为界，分段作同相振动。** 两波节之间各质点同相；同一波节两侧质点反相。也就是说，驻波中各点的相位只有 $0$ 和 $\pi$ 两种，不像行波那样连续变化。
+**2. 以波节为界，分段作同相振动。** 两波节之间各质点同相；同一波节两侧质点反相。也就是说，驻波中各点的相位只有 $0$ 和 $\pi$ 两种，不像行波那样连续变化。原因就在 $\cos(2\pi x/\lambda)$ 这个因子：它只改变正负号，不改变时间项。
 
 **3. 波腹与波节的位置。**
 
@@ -985,11 +1010,11 @@ $$
 |x_{\text{腹}}-x_{\text{节}}|=\frac{\lambda}{4}
 $$
 
-**5. 理想驻波的周期平均能流为零。** 两列等幅行波沿相反方向输运能量，平均起来没有净输运。相邻波节之间仍可有瞬时能量交换。
+**5. 理想驻波的周期平均能流为零。** 两列等幅行波沿相反方向输运能量，平均起来没有净输运；但在一个周期内，能量仍在相邻波节之间来回转移，各段轮流"蓄能"与"放能"。
 
 ### 7.7.8 反射波的相位变化与半波损失
 
-交界处的反射相位取决于波型、入射条件和阻抗。以下讨论一维正入射的位移波。对平面声波，声阻抗大小为 $\rho u$。对等张力相接的两段弦，可比较线密度与横波波速的乘积。以下把高阻抗称为波密、低阻抗称为波疏。
+交界处的反射相位取决于波型、入射条件和阻抗。以下讨论一维正入射的位移波。对平面声波，声阻抗大小为 $\rho u$；对等张力相接的两段弦，可比较线密度与横波波速的乘积 $\mu u=\sqrt{T\mu}$。以下把 $\rho u$ 大的一侧称为波密，小的一侧称为波疏。
 
 有限阻抗差通常同时产生反射和透射，反射波振幅一般小于入射波。以下等幅写法用于说明理想全反射时的自由端和固定端。
 
@@ -1108,15 +1133,15 @@ $$
 x=\frac{4h^2-a^2}{2a}=\frac{4h^2-\left(k+\frac{1}{2}\right)^2\lambda^2}{2\left(k+\frac{1}{2}\right)\lambda}
 $$
 
-要求 $x>0$，即
+要求 $x>0$，即 $(k+\tfrac12)\lambda<2h$：
 
 $$
-k\in\{0,1,2,\ldots\},\qquad k<\frac{2h}{\lambda}-\frac{1}{2}
+k\ge 0,\qquad k<\frac{2h}{\lambda}-\frac{1}{2}
 $$
 
-几何路程差随 $x>0$ 从 $2h$ 单调趋近零，因而所有满足 $0<(k+\tfrac12)\lambda<2h$ 的级次都可出现。原解从 $k=1$ 起列，若 $h>\lambda/4$，$k=0$ 对应的路程差 $\lambda/2$ 也能产生加强点。
+几何路程差随 $x>0$ 从 $2h$ 单调趋近零，因而所有满足 $0<(k+\tfrac12)\lambda<2h$ 的级次都可出现。课件从 $k=1$ 起列，若 $h>\lambda/4$，$k=0$ 对应的路程差 $\lambda/2$ 也能产生加强点，应一并计入。
 
-> 现有资料在 §7.7 之后直接进入 §7.11，§7.8–§7.10 暂缺。
+> 现有资料在 §7.7 之后直接进入 §7.11，§7.8–§7.10 暂缺；驻波附件"驻波(2)"应有 4 页，实际只到 3 页，末页缺失。以上 §7.7 内容按已有页面整理，例 7.11 的完整答案清单无法与原件比对。
 
 ## 7.11 多普勒效应
 
@@ -1132,7 +1157,7 @@ $$
 - $V_S$：波源相对媒质的运动速率；
 - $V_O$：观察者相对媒质的运动速率。
 
-**关键前提：** 波源每秒发出的波的数目 $\nu$ 不变；波相对于媒质的速度 $u$ 不变。变的只是观察者在单位时间内"数到"多少个波——要么它迎着波多跑了一段，要么波长被压缩了。
+**关键前提：** 波源每秒发出的波的数目 $\nu$ 不变；波相对于媒质的速度 $u$ 不变。变的只是观察者在单位时间内"数到"多少个波——要么它迎着波多跑了一段，要么波长被压缩了。抓住这一句，四种情形都不用背公式。
 
 ### 7.11.2 波源与观察者都静止
 
@@ -1150,7 +1175,7 @@ $$
 u'=u+V_O
 $$
 
-波长不变，故
+波长不变（波长由媒质和源决定，观察者动不了它），故
 
 $$
 \nu'=\frac{u'}{\lambda}=\frac{u+V_O}{\lambda}=\frac{u+V_O}{uT}=\frac{u+V_O}{u}\nu
@@ -1165,7 +1190,7 @@ u'=u-V_O,\qquad
 \nu'=\frac{u-V_O}{u}\nu<\nu
 $$
 
-要点：观察者运动改变的是"波相对观察者的速度"，波长不受影响。形象地说，观察者在单位时间内扫过更多的波（或更少）。
+要点：观察者运动改变的是"波相对观察者的速度"，波长不受影响；反映在公式里，就是只动**分子**。
 
 ### 7.11.4 观察者静止，波源以 $V_S$ 运动
 
@@ -1175,7 +1200,7 @@ $$
 \lambda'=\lambda-V_ST=(u-V_S)T
 $$
 
-波速仍为 $u$，故
+波速仍为 $u$（由媒质决定），故
 
 $$
 \nu'=\frac{u}{\lambda'}=\frac{u}{(u-V_S)T}=\frac{u}{u-V_S}\nu>\nu
@@ -1193,7 +1218,7 @@ $$
 \nu'=\frac{u}{u+V_S}\nu<\nu
 $$
 
-要点：波源运动改变的是"波长"，波速不变。这是与观察者运动最本质的区别，也是符号容易搞反的地方：观察者动改分子，波源动改分母。
+要点：波源运动改变的是"波长"，波速不变；反映在公式里，就是只动**分母**。这是与观察者运动最本质的区别，也是符号最容易搞反的地方。
 
 ### 7.11.5 两者同时运动与统一公式
 
@@ -1215,29 +1240,28 @@ $$
 \nu'=\frac{u-v_O}{u-v_S}\nu
 $$
 
-波源沿传播方向移动会缩短波长，观察者沿传播方向移动会降低扫过波面的速率，两项可独立判断。比如两者相对媒质同向同速时，分子与分母相等，接收频率不变。以上按波源与观察者沿同一直线作亚声速运动讨论。
+判断方法：源沿传播方向移动会压缩前方波长（分母变小，频率升高）；观察者沿传播方向移动等于"逃离"迎面来的波，单位时间扫过的波面变少（分子变小，频率降低）。两项可独立判断。比如两者相对媒质同向同速时，分子与分母相等，接收频率不变——这与"相对速度为零"的直觉并不矛盾，声波要以媒质为参照。
 
-$$
-V_S<u,\qquad V_O<u
-$$
+以上按波源与观察者沿同一直线、亚声速（$V_S<u$、$V_O<u$）运动讨论。
 
-斜向运动时，应沿实际到达观察者的波线取速度分量，也就是由波源发射位置指向观察者接收位置的方向。
+斜向运动时，不能直接代入 $V_S$、$V_O$ 本身，而应取速度**沿实际到达观察者的波线**的分量，也就是由波源发射位置指向观察者接收位置的方向。设速度与该波线的夹角为 $\theta_S$、$\theta_O$，则用 $V_S\cos\theta_S$、$V_O\cos\theta_O$ 替代公式中的 $V_S$、$V_O$。波源速度的径向分量才改变波长，切向分量不改变接收频率。
 
 ### 7.11.6 电磁波的多普勒效应
 
 电磁波不需要媒质，其多普勒效应需用相对论推导：
 
 $$
-\nu'=\sqrt{\frac{1\pm V/c}{1\mp V/c}}\ \nu
+\nu'=\sqrt{\frac{1+V/c}{1-V/c}}\ \nu\quad(\text{相互接近}),\qquad
+\nu'=\sqrt{\frac{1-V/c}{1+V/c}}\ \nu\quad(\text{相互远离})
 $$
 
-这是光源与观察者沿视线运动时的真空公式，$c$ 为光速，$V$ 为两者的相对速率。接近时分子取加号，远离时分子取减号。电磁波还存在横向多普勒效应。
+这是光源与观察者沿视线运动时的真空公式，$c$ 为光速，$V$ 为两者的相对速率。电磁波还存在横向多普勒效应（与视线垂直运动时仍有频率变化），这是经典声波所没有的。
 
 **红移**：当光源远离接收器时，接收频率变小、波长变长，同种元素光谱的谱线向红端移动。星系光谱红移是宇宙膨胀的重要证据。
 
 ### 7.11.7 应用
 
-- 利用电磁波的多普勒效应可方便地跟踪人造地球卫星：地面站确定远在 $10^8\ \text{m}$ 处的卫星位置变化时，可精确到 $10^2\sim10^3\ \text{m}$；多普勒卫星导航定位系统是相反方向的应用。
+- 地面站可通过无线电信号的多普勒频移估计卫星沿视线方向的速度，并结合多次观测估计轨道。课件第 10 页举例称，某地面站对远处卫星的位置变化测量可精确到 $10^{-2}$ 至 $10^{-3}\ \mathrm m$。该页没有给出观测条件，这个数值仅作为课件中的例子。
 - 利用声波的多普勒效应测定流体流速、振动物体的振动、潜艇速度，用于报警和监测车速。
 - 医学上利用超声波的多普勒效应诊断心脏跳动情况，如超声心动图、多普勒血流仪。
 
@@ -1245,7 +1269,7 @@ $$
 
 前述公式只适用于波源速度小于波速（$V_S<u$）的情况。
 
-当 $V_S=u$ 时，连续发出的波阵面在传播方向前端相切。此时简单的线性叠加模型预示波前聚集，真实激波的压力分布还取决于非线性流动。
+当 $V_S=u$ 时，连续发出的波阵面在传播方向前端相切、彼此重合，波源始终处在自己的波阵面上，能量在正前方堆积，称为"声障"。此时马赫锥半顶角 $\alpha=90^\circ$，锥面退化为一个平面波前。
 
 ![](/course-materials/campus-basic-physics/figures/07-19.png)
 
@@ -1270,22 +1294,22 @@ $$
 必须记住的几条：
 
 1. 波传播的是相位和能量，不是物质。$\nu$ 由波源定、过界面不变；$u$ 由媒质定；$\lambda=u/\nu$ 随之变。
-2. 波函数符号只看"沿传播方向相位落后"：$+x$ 用 $t-x/u$，$-x$ 用 $t+x/u$。某点初相 $\varphi_P=\varphi-\omega x/u$。
-3. 相位差与波程差：$\Delta\varphi=\dfrac{2\pi}{\lambda}\Delta x$。波程差一个 $\lambda$，相位差 $2\pi$。
-4. 波速 $u$ 与质点振动速度 $v=-\omega A\sin[\omega(t-x/u)+\varphi]$ 是两回事，$u$ 处处相同，$v$ 随相位变。
-5. 波的能量：动能与势能同相变化（同在平衡位置最大），总能量周期为振动周期的一半。$\overline{w}=\frac12\rho A^2\omega^2$，$I=\frac12\rho A^2\omega^2u$。
+2. 波函数符号只看"沿传播方向相位落后"：$+x$ 用 $t-x/u$，$-x$ 用 $t+x/u$。某点初相 $\varphi_P=\varphi-\omega x/u$（对 $+x$ 波）。
+3. 相位差大小为 $\dfrac{2\pi}{\lambda}\Delta x$；波程差一个 $\lambda$，相位差 $2\pi$。符号由传播方向决定，先振动的相位大。
+4. 波速 $u$ 与质点振动速度 $v=-\omega A\sin[\omega(t-x/u)+\varphi]$ 是两回事，$u$ 处处相同，$v$ 随相位变；且 $\partial y/\partial t=-u\,\partial y/\partial x$（$+x$ 波），据此可由波形斜率判断质点速度方向。
+5. 波的能量：动能与势能同相变化、数值相等（同在平衡位置最大），总能量周期为振动周期的一半。$\overline{w}=\frac12\rho A^2\omega^2$，$I=\frac12\rho A^2\omega^2u$。
 6. 干涉的实质是相位差：$\Delta\varphi=\varphi_2-\varphi_1-\frac{2\pi}{\lambda}(r_2-r_1)$。加强取 $2k\pi$，减弱取 $(2k+1)\pi$；同相波源时化为一句话——波程差是 $\lambda$ 的整数倍加强、半波长的奇数倍减弱。
 7. 同向、等幅的相干平面波按合振幅平方计算平均能流密度，最大值为单列的 4 倍。
-8. 等幅反向相干波叠加成理想驻波，相邻波节间距为 $\lambda/2$，相邻节腹间距为 $\lambda/4$，周期平均能流为零。
+8. 等幅反向相干波叠加成理想驻波，相邻波节间距为 $\lambda/2$，相邻的波节与波腹相距 $\lambda/4$，周期平均能流为零。
 9. 理想固定端的位移反射反相，端点为波节。理想自由端的位移反射同相，端点为波腹。一般阻抗界面还需考虑透射。
-10. 机械波多普勒公式 $\nu'=(u-v_O)\nu/(u-v_S)$ 的两个速度都是相对媒质、沿传播方向为正的分量。
+10. 机械波多普勒公式 $\nu'=(u-v_O)\nu/(u-v_S)$ 的两个速度都是相对媒质、沿传播方向为正的分量；斜向运动时取沿波线的分量。
 
 **易错点**：
 
-- 把波函数中的 $x/u$ 符号写反：先确定传播方向，再问"右方点落后还是超前"；
+- 把波函数中的 $x/u$ 符号写反：先确定传播方向，再问"下游点落后还是超前"；
 - 求某点初相时，把"某时刻的相位"直接当成初相（如例 7.6 的 $t=2\ \text{s}$）；
-- 把固定界面上的频率连续条件和无色散模型的恒定波速混用；
-- 认为波的动能、势能此消彼长（那是单个振子，波中二者同相）；
+- 把"波形上升"当成"质点向上运动"（两者恰好相反）；
+- 认为波的动能、势能此消彼长（那是单个振子，波中二者同相且等值）；
 - 干涉加强处把强度算成 $2I_0$；
 - 驻波中把"波节两侧反相"误记为"波节两侧同相"，或把节腹间距记成 $\lambda/2$；
 - 反射题不先判断波密/波疏就套用半波损失；

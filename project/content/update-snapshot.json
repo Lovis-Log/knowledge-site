@@ -1309,75 +1309,75 @@
   },
   "campus-basic-physics/01-kinematics": {
     "title": "质点运动学",
-    "hash": "048720fb55dd9d8f2e04b29bb1b680aa9a4e60dfc32a115ab2cfe8c9d6dd47fd"
+    "hash": "072f2f06fbcf903bea72b893431587c7c81e5882d810b4f20292e8f3a7b9e04b"
   },
   "campus-basic-physics/02-newtonian-dynamics": {
     "title": "牛顿运动定律与质点动力学",
-    "hash": "b68a92795599ec2cb8b3d9321ca4a847d4e8f532108a11a831ad7babba849243"
+    "hash": "635f7e3a721ec626036b899f91145a07f30ade627fc2efc1ea0b92c04f56e36b"
   },
   "campus-basic-physics/03-momentum-and-angular-momentum": {
     "title": "动量与角动量",
-    "hash": "fb793f6a3bb31e8fdd712a8717e1bdf9e3323dc18a66e98b4ca22230423282e6"
+    "hash": "577bf1c7802d645b4c949448e9ba67904fbc6bd5517a3cb489accf417f8c4304"
   },
   "campus-basic-physics/04-work-and-energy": {
     "title": "功与能",
-    "hash": "5287c2e6939637b84953f1b25488d7ed2e81c953875958861b77de4fc763b17d"
+    "hash": "062cfdca1361248ae888a2221ff19af29577b016b928a8f7de6b2ef61085cf9d"
   },
   "campus-basic-physics/05-rigid-body-mechanics": {
     "title": "刚体力学",
-    "hash": "b9324b55b242dda51ac795aa6c33f86f755958c985fccc554f584c7c42368a5e"
+    "hash": "51741b5ecdb9d1487ad8f473a914ab4ef3a887b519fd02dddce6dc8c72d188c3"
   },
   "campus-basic-physics/06-oscillations": {
     "title": "机械振动",
-    "hash": "14f47892f42da7add018ecf289b2c6ce4c052d883e622948ebced35af1b47984"
+    "hash": "c606bdff9228775221485033839d2316ee7bad16b525cc1f916d3765f87e7ec1"
   },
   "campus-basic-physics/07-mechanical-waves": {
     "title": "机械波",
-    "hash": "b1d1e9dbf7aab5a29185bd861f2c671fe251d95628287f3cfea2ee3e234b4e19"
+    "hash": "e04aaa5a0598b3854266edf3b057d770969c8efb05fcfcf8684e52e24e77740f"
   },
   "campus-basic-physics/22-interference": {
     "title": "光的干涉",
-    "hash": "665cdc8af177fcc3ee12825a8c90a844911b954782849ca24396f69b63aa71bf"
+    "hash": "8d10de132551c07f24b2c9abc4c7faca5dea13616fbca1923f7d4c201a378370"
   },
   "campus-basic-physics/23-diffraction": {
     "title": "光的衍射",
-    "hash": "6adf96951e0a207487ffac3ddac5abbf45aeec9ea65aec88bdfbeff9d0f05f5b"
+    "hash": "8fed4faed9e10a4da94dd51cf52380bdc60cc516f7dc93d5cdcc1deb40f31366"
   },
   "campus-basic-physics/homework-01": {
     "title": "第 1 次作业（质点运动学）",
-    "hash": "15d3e2a1bf42ca8de63a0e58c1c0e689e07ead5bb5bdb622c048013b3fd24cbc"
+    "hash": "e5a57881ce8fd795ca36761b4e80627aed012fcdb971ea1723daef10035c9b4e"
   },
   "campus-basic-physics/homework-02": {
     "title": "第 2 次作业（质点动力学）",
-    "hash": "191ab8afec521b799dc3216a13a0f1ba2d9ca91490603c7044b8c0151332484e"
+    "hash": "21ff804ce0a4699ab998b6851d809802d071610e2aeeeb16525228649102cad3"
   },
   "campus-basic-physics/homework-03": {
     "title": "第 3 次作业（动量与角动量）",
-    "hash": "67a0e002c3124be80d27e8eb02e4969f47fbf9c3ae10d7b7eeb49f703a8f9ec0"
+    "hash": "7a96faa95271c33bbb5df59e620b5c9aa5a717c82bb01aee36a8b8cc537a8260"
   },
   "campus-basic-physics/homework-04": {
     "title": "第 4 次作业（功和能）",
-    "hash": "75adabcd5e8e82ae3c6d906ed2ef8a8dd055eb2e6bf64bf1fe23d36ed837fe22"
+    "hash": "f661e41984d0f5b38e0b13741c29ca3326a684663465584cb427cac8d93b7201"
   },
   "campus-basic-physics/homework-05": {
     "title": "第 5 次作业（刚体力学）",
-    "hash": "063f635260de696155978de911ed460afc8e21ed0f11d57a17420326964912a8"
+    "hash": "06e4ac45355c4bfe2ef8c1a300c22324dff604c45c78c80d9cea4807c1b83508"
   },
   "campus-basic-physics/homework-06": {
     "title": "第 6 次作业（机械振动）",
-    "hash": "036c92eb17d348607065c0a5d98324e6b95f082f3eaf936348377bfdfa749964"
+    "hash": "b1baf899bfd942ca4d59f55ca2a807a9e16ee7f0dad127790328efbe40680fa1"
   },
   "campus-basic-physics/homework-07": {
     "title": "第 7 次作业（机械波）",
-    "hash": "e5dbb7697dfd4cee82282af7f573a30d3fa2cd412a86f29d486d76de0ad162b4"
+    "hash": "cb4192798d891d1b0eabd2ac9c1c4f2fe370d2f9951eea03326ecc8d9a94d842"
   },
   "campus-basic-physics/homework-08": {
     "title": "第 8 次作业（光的干涉）",
-    "hash": "6e0d83bd07fa7a4ec4cc4a69803203c26a558d4676c3343040af32b33bd29703"
+    "hash": "0f8d2fe3805be54641639431ac8623ec9d653774fea0ba198523d6ce37e2f897"
   },
   "campus-basic-physics/homework-09": {
     "title": "第 9 次作业（光的衍射）",
-    "hash": "d05f2289e0844a04a7a7fb3295fcbf54d56202aed9002a85eaba2eb1a500ef4c"
+    "hash": "0847224f425dd0c96ec1684c2c759b6eae63c33aca5fde49f205f211eddcab1c"
   },
   "campus-cpp-programming/06-bitwise-operations-and-structures": {
     "title": "位运算与结构",
