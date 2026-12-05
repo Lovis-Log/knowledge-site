@@ -57,6 +57,12 @@ function rehypeDropHomeworkTopics() {
 }
 
 const components: Options["components"] = {
+  strong: ({ node, children, ...props }) => {
+    const label = codeText(node).trimStart();
+    const cue = /^(?:定义|定理|引理|命题|推论|证明(?:思路)?|例题|解答|解|注意|提示|说明|结论)(?=$|[\s\d：:。．（(、])/u.test(label) ||
+      /^(?:definition|theorem|lemma|proposition|corollary|proof(?: idea| sketch)?|example|solution|note|remark)(?=$|[\d\s.:。(（,])/i.test(label);
+    return <strong {...props} data-reading-cue={cue ? "" : undefined}>{children}</strong>;
+  },
   blockquote: ({ node, children, ...props }) => {
     // Explicit editorial labels distinguish key takeaways from ordinary quotes.
     const paragraph = node?.children.find(
@@ -97,6 +103,16 @@ const components: Options["components"] = {
   ),
 };
 
+const numberedParagraphComponents: Options["components"] = {
+  ...components,
+  p: ({ node: _node, children, ...props }) => {
+    const [first, ...rest] = Array.isArray(children) ? children : [children];
+    const number = typeof first === "string" ? first.match(/^\[\d+\](?=\s)/)?.[0] : undefined;
+    if (typeof first !== "string" || !number) return <p {...props}>{children}</p>;
+    return <p {...props}><span className="news-paragraph-number">{number}</span>{first.slice(number.length)}{rest}</p>;
+  },
+};
+
 /** Summaries share the body math renderer, without paragraph or code-block layout. */
 export function InlineMarkdown({ children }: { children: string }) {
   return (
@@ -110,7 +126,9 @@ export function InlineMarkdown({ children }: { children: string }) {
   );
 }
 
-export const Markdown = memo(function Markdown({ markdown, lang }: { markdown: string; lang: Lang }) {
+export const Markdown = memo(function Markdown({ markdown, lang, numberedParagraphs }: {
+  markdown: string; lang: Lang; numberedParagraphs?: boolean;
+}) {
   const rehypePlugins: Options["rehypePlugins"] = [
     rehypeDropHomeworkTopics,
     rehypeSlug,
@@ -123,7 +141,7 @@ export const Markdown = memo(function Markdown({ markdown, lang }: { markdown: s
     <ReactMarkdown
       remarkPlugins={[remarkGfm, remarkMath]}
       rehypePlugins={rehypePlugins}
-      components={components}
+      components={numberedParagraphs ? numberedParagraphComponents : components}
     >
       {markdown}
     </ReactMarkdown>

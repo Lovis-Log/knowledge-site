@@ -167,12 +167,14 @@ function measureMathBands(container: HTMLElement, area: DOMRect, fragments: read
 }
 
 export type MathHighlightLayers = Map<HTMLElement, SVGSVGElement>;
+export type MathHighlightArea = { container: HTMLElement; bands: HighlightBand[]; fragments: Range[] };
 
 const svgNamespace = "http://www.w3.org/2000/svg";
 
 export function drawMathHighlights(layers: MathHighlightLayers, marks: readonly (readonly Range[])[]) {
-  const geometry = new Map<HTMLElement, Range[][]>();
-  for (const ranges of marks) {
+  const geometry = new Map<HTMLElement, { markIndex: number; fragments: Range[] }[]>();
+  const areas: MathHighlightArea[][] = marks.map(() => []);
+  for (const [markIndex, ranges] of marks.entries()) {
     const byBlock = new Map<HTMLElement, { fragments: Range[]; hasMath: boolean }>();
     for (const range of ranges) {
       const node = range.startContainer;
@@ -203,8 +205,9 @@ export function drawMathHighlights(layers: MathHighlightLayers, marks: readonly 
     for (const [container, { fragments, hasMath }] of byBlock) {
       if (!hasMath) continue;
       const selections = geometry.get(container);
-      if (selections) selections.push(fragments);
-      else geometry.set(container, [fragments]);
+      const selection = { markIndex, fragments };
+      if (selections) selections.push(selection);
+      else geometry.set(container, [selection]);
     }
   }
   const drawings = Array.from(geometry, ([container, selections]) => {
@@ -212,8 +215,13 @@ export function drawMathHighlights(layers: MathHighlightLayers, marks: readonly 
     const x = container.scrollLeft - bounds.left - container.clientLeft;
     const y = container.scrollTop - bounds.top - container.clientTop;
     const display = container.classList.contains("katex-display");
-    const path = selections.flatMap((fragments) => measureMathBands(container, bounds, fragments, display)).map(({ left, top, width, height }) =>
-      `M${left + x},${top + y}h${width}v${height}h${-width}Z`).join("");
+    const path = selections.flatMap(({ markIndex, fragments }) => {
+      const bands = measureMathBands(container, bounds, fragments, display).map((band) => ({
+        ...band, left: band.left + x, top: band.top + y,
+      }));
+      areas[markIndex].push({ container, bands, fragments });
+      return bands.map(({ left, top, width, height }) => `M${left},${top}h${width}v${height}h${-width}Z`);
+    }).join("");
     return { container, path };
   });
   for (const [container, layer] of layers) {
@@ -233,5 +241,29 @@ export function drawMathHighlights(layers: MathHighlightLayers, marks: readonly 
     }
     const shape = layer.firstElementChild!;
     if (shape.getAttribute("d") !== path) shape.setAttribute("d", path);
+  }
+  return areas;
+}
+
+/** Match the same bands used for painting, including gaps between glyphs. */
+export function mathHighlightAt(areas: readonly MathHighlightArea[], element: Element, clientX: number, clientY: number) {
+  for (const { container, bands, fragments } of areas) {
+    if (!container.contains(element)) continue;
+    const bounds = container.getBoundingClientRect();
+    const x = clientX - bounds.left - container.clientLeft + container.scrollLeft;
+    const y = clientY - bounds.top - container.clientTop + container.scrollTop;
+    if (!bands.some(({ left, top, width, height }) => x >= left && x <= left + width && y >= top && y <= top + height)) continue;
+    let nearest: Range | undefined;
+    let distance = Infinity;
+    for (const range of fragments) {
+      for (const rect of range.getClientRects()) {
+        if (!rect.width || !rect.height) continue;
+        const dx = Math.max(rect.left - clientX, 0, clientX - rect.right);
+        const dy = Math.max(rect.top - clientY, 0, clientY - rect.bottom);
+        const score = dx * dx + dy * dy;
+        if (score < distance) { nearest = range; distance = score; }
+      }
+    }
+    if (nearest) return nearest;
   }
 }

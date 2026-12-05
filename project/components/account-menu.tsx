@@ -117,11 +117,11 @@ export function AccountMenu({ children }: { children?: ReactNode }) {
   return (
     <>
       {user && (
-        <Link href="/guestbook/" prefetch={false} className="site-nav__guestbook" {...uiLabel("留言板", "Guestbook")}>
+        <Link href="/guestbook/" prefetch={false} className="site-nav__destination" {...uiLabel("留言板", "Guestbook")}>
           <svg className="site-nav__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
             <path d="M4 4h16v12H9l-5 4zM8 8h8m-8 4h8" />
           </svg>
-          <UiText zh="留言板" en="Guestbook" />
+          <span className="site-nav__tip" aria-hidden="true"><UiText zh="留言板" en="Guestbook" /></span>
         </Link>
       )}
       {session.owner && inLibrary && <SubmissionDialog account={session.owner}

@@ -62,6 +62,7 @@ export default function ChapterView({
   const grouped = Boolean(chapterGroupOf(chapter, book.groups));
   const heading = chapterHeading(chapter, book.groups);
   const campusReading = book.category === "campus-courses";
+  const numberedParagraphs = book.slug === "english-news-reading";
   const grade = studyPeriodLabel(book);
 
   const langBlock = (lang: Lang): Record<string, string> =>
@@ -205,7 +206,7 @@ export default function ChapterView({
           <div data-reading-block="notes">
             {langs.map((lang) => (
               <div key={lang} className="prose lang-block" data-highlight-view={lang} {...langBlock(lang)}>
-                <Markdown markdown={chapter.versions[lang]!.body} lang={lang} />
+                <Markdown markdown={chapter.versions[lang]!.body} lang={lang} numberedParagraphs={numberedParagraphs} />
               </div>
             ))}
           </div>
@@ -216,7 +217,7 @@ export default function ChapterView({
               className="prose lang-block"
               lang="zh-CN"
             >
-              <Markdown markdown={chapter.translation!.body} lang="en" />
+              <Markdown markdown={chapter.translation!.body} lang="en" numberedParagraphs={numberedParagraphs} />
             </div>
           )}
         </div>

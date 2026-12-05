@@ -18,7 +18,7 @@ sources:
     publishedAt: 2026-08-24
 ---
 
-## 英文原文
+## 英语原文
 
 来源：[A new start after 60: I became a grocer – and feel stronger physically and quieter mentally](https://www.theguardian.com/lifeandstyle/2026/aug/24/new-start-after-60-grocer-brooklyn)；The Guardian，Paula Cocozza，2026 年 8 月 24 日。
 
@@ -54,6 +54,14 @@ sources:
 
 [16] "There are no guarantees on how long I will be able to work. But I think this is the best employment I've had. It's an appreciation of good things."
 
+## 背景补充
+
+- **事实**：索洛蒙 2022 年离开非营利组织，转而在纽约一家独立市场做蔬果助理采购（[2]）。这是他「六十岁后重新开始」的起点。
+- **事实**：他 17 岁离校，46 岁靠独立学习与「生活学分」拿到学位，此前长期做房屋油漆工、修理工与木匠（[9]）。这段经历解释了为什么他反复尝试转行。
+- **事实**：他的父母是俄罗斯第一代移民，父亲是美术史教授、母亲从乐手转为托儿所主任（[8]）。家庭对「技术或管理类工作」的期待，是他长期想「换个更好的工作」的背景。
+- **观点（索洛蒙本人）**：他认为所有工作都重要，并把这份工作称为自己做过最好的一份（[7][16]）。这是受访者自述，不是记者核实的结论。
+- **事实**：这篇属于《卫报》「六十岁后的新开始」系列，文末附有向读者征集类似经历的链接，说明该系列的定位是个人故事而非职业建议。
+
 ## 文章脉络
 
 一篇人物特写：记者用大量直接引语，把「工作」与「身份」两条线交织起来——索洛蒙做过许多职业，最后在蔬果区找到最满意的一份，而这份活计恰好接通了母亲的童年。
@@ -87,6 +95,16 @@ sources:
 | **roll over in one's grave** | [11] "My mother would roll over in her grave." | 若泉下有知会气得翻身；表达强烈不认同 | 口语 | *Grandad would roll over in his grave if he saw this.* 爷爷要是看到这个，在九泉之下都会气得翻身。 |
 | **pitch a tantrum** | [12] "when he'd pitch a tantrum" | 发脾气；更常见说法是 throw a tantrum | 口语 | *The child pitched a tantrum in the aisle.* 孩子在过道上大发脾气。 |
 | **come back to someone** | [14] "all these things ... are coming back" | （技能、记忆）重新浮现、重新派上用场 | 写作 | *The skills came back to him after years away.* 隔了多年，这些技能又回到他身上。 |
+
+## 术语与黑话补充
+
+- **produce**｜本文含义：蔬果类生鲜（不可数）｜使用背景：零售业行话，报道特意括注「即水果和蔬菜」｜近词辨析：produce 指品类，product 指产品；produce 作名词时不加 s，重音在第一个音节｜可否迁移到雅思：可（购物、饮食话题）。
+- **food cooperative**｜本文含义：由会员共同拥有、共同经营的食品店｜使用背景：美国社区常见的另类零售形态，价格较低、强调本地供应｜近词辨析：与 supermarket 不同，co-op 的所有权在会员而非股东｜可否迁移到雅思：可（社区类话题）。
+- **nonprofit organisation**｜本文含义：非营利机构｜使用背景：美式拼写，英式常写 non-profit 或 charity｜近词辨析：nonprofit 强调不分红，charity 强调公益目的｜可否迁移到雅思：可。
+- **picket line**｜本文含义：罢工时工人组成的纠察线｜使用背景：越过纠察线意味着顶替罢工者上班，在劳工文化中属严重禁忌｜近词辨析：与 strike（罢工本身）不同，picket line 是现场的形式｜可否迁移到雅思：可（劳工类话题）。
+- **life credits**｜本文含义：以工作与生活经历折算的学分｜使用背景：美国部分院校承认成人学习者的经验，用于补足学位要求｜近词辨析：与 work experience（工作经验）不同，它可换算成课程学分｜可否迁移到雅思：不可，属制度细节。
+- **handyman**｜本文含义：什么杂活都做的修理工｜使用背景：常见于家政与租房场景，与专业工种区分｜近词辨析：handyman 做小型维修，plumber、electrician 是持证专职｜可否迁移到雅思：可（职业类话题）。
+- **interfaith minister**｜本文含义：跨信仰牧师，为不同宗教背景的人主持仪式｜使用背景：美国部分神学院培养的独立神职，不隶属单一教派｜近词辨析：与 priest、pastor 不同，它不限定教派｜可否迁移到雅思：不可，需解释背景。
 
 ## 长难句拆解
 
@@ -145,24 +163,6 @@ sources:
 **参考译文**：但最近他想起母亲在他发脾气时常说的一句话：「别像只被砍了头的鸡一样到处乱窜！」
 
 **写作迁移**：*I still hear my grandmother's warning whenever I rush: "Measure twice, cut once."* 每当我急躁时，仍会想起祖母的告诫：「量两次，剪一次。」
-
-## 术语与行业黑话
-
-- **produce**｜本文含义：蔬果类生鲜（不可数）｜使用背景：零售业行话，报道特意括注「即水果和蔬菜」｜近词辨析：produce 指品类，product 指产品；produce 作名词时不加 s，重音在第一个音节｜可否迁移到雅思：可（购物、饮食话题）。
-- **food cooperative**｜本文含义：由会员共同拥有、共同经营的食品店｜使用背景：美国社区常见的另类零售形态，价格较低、强调本地供应｜近词辨析：与 supermarket 不同，co-op 的所有权在会员而非股东｜可否迁移到雅思：可（社区类话题）。
-- **nonprofit organisation**｜本文含义：非营利机构｜使用背景：美式拼写，英式常写 non-profit 或 charity｜近词辨析：nonprofit 强调不分红，charity 强调公益目的｜可否迁移到雅思：可。
-- **picket line**｜本文含义：罢工时工人组成的纠察线｜使用背景：越过纠察线意味着顶替罢工者上班，在劳工文化中属严重禁忌｜近词辨析：与 strike（罢工本身）不同，picket line 是现场的形式｜可否迁移到雅思：可（劳工类话题）。
-- **life credits**｜本文含义：以工作与生活经历折算的学分｜使用背景：美国部分院校承认成人学习者的经验，用于补足学位要求｜近词辨析：与 work experience（工作经验）不同，它可换算成课程学分｜可否迁移到雅思：不可，属制度细节。
-- **handyman**｜本文含义：什么杂活都做的修理工｜使用背景：常见于家政与租房场景，与专业工种区分｜近词辨析：handyman 做小型维修，plumber、electrician 是持证专职｜可否迁移到雅思：可（职业类话题）。
-- **interfaith minister**｜本文含义：跨信仰牧师，为不同宗教背景的人主持仪式｜使用背景：美国部分神学院培养的独立神职，不隶属单一教派｜近词辨析：与 priest、pastor 不同，它不限定教派｜可否迁移到雅思：不可，需解释背景。
-
-## 背景补充
-
-- **事实**：索洛蒙 2022 年离开非营利组织，转而在纽约一家独立市场做蔬果助理采购（[2]）。这是他「六十岁后重新开始」的起点。
-- **事实**：他 17 岁离校，46 岁靠独立学习与「生活学分」拿到学位，此前长期做房屋油漆工、修理工与木匠（[9]）。这段经历解释了为什么他反复尝试转行。
-- **事实**：他的父母是俄罗斯第一代移民，父亲是美术史教授、母亲从乐手转为托儿所主任（[8]）。家庭对「技术或管理类工作」的期待，是他长期想「换个更好的工作」的背景。
-- **观点（索洛蒙本人）**：他认为所有工作都重要，并把这份工作称为自己做过最好的一份（[7][16]）。这是受访者自述，不是记者核实的结论。
-- **事实**：这篇属于《卫报》「六十岁后的新开始」系列，文末附有向读者征集类似经历的链接，说明该系列的定位是个人故事而非职业建议。
 
 ## 雅思迁移
 
@@ -233,4 +233,3 @@ sources:
 3. What should employers do to support older workers?（出处：[15]）
    思路：讲工时弹性、体力负担与培训。
    *Flexible hours and **lighter physical demands** make a real difference. Employers also need to stop assuming that older staff are resistant to learning new systems.*
-

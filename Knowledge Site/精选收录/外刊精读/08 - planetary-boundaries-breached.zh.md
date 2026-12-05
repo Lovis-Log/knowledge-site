@@ -18,7 +18,7 @@ sources:
     publishedAt: 2026-09-21
 ---
 
-## 英文原文
+## 英语原文
 
 来源：['Planetary boundaries' necessary for flourishing of life have been massively breached, scientists warn](https://www.theguardian.com/environment/2026/sep/21/planetary-boundaries-breached-scientists-warn-climate-crisis)；The Guardian，Oliver Milman，2026 年 9 月 21 日。
 
@@ -62,6 +62,14 @@ sources:
 
 [20] "But after a summer like this when we saw so much tragedy driven by climate change, this is the time to be loud," she added. "The world is standing on the edge of the abyss, and people are seeking change."
 
+## 背景补充
+
+- **事实**：行星边界评估自 2009 年开始，今年是九条边界中七条同时越界，且程度为历年最高（[2]）。这是报道的核心数据。
+- **事实**：分析由波茨坦气候影响研究所主持，60 位科学家参与（[5]）。这是该结论在科学界的来源与规模。
+- **事实**：报告在纽约气候周开幕之际发布，主办方预计参会者将超过 10 万人，并称规模有望创历届之最（[16][17]）。这说明议题热度与政策行动之间存在落差。
+- **观点（Helen Clarkson）**：她认为今年出现了前所未见的「绿色噤声」，许多企业到场却不显眼（[19]）。这是主办方观察，不是统计结论。
+- **事实**：报告发布前一年内，巴基斯坦发生特大洪水，欧洲出现创纪录高温与野火，美国经历最热夏天，西藏—尼泊尔边境发生灾难性冰川洪水（[13]）。报道用这组事件说明「边界越界」并非抽象数据。
+
 ## 文章脉络
 
 一则围绕年度评估展开的环境报道：先给出结论（九条边界破了七条），再解释指标含义与机制，接着用极端天气与研讨会现场佐证，最后点出企业层面的「绿色噤声」。报道把科学数据、灾害实例与当事人说法串成一条完整的因果链，读的时候可以留意每一环的证据强度。
@@ -96,6 +104,14 @@ sources:
 | **act as a buffer** | [10] "act as a buffer to the worsening climate crisis" | 起缓冲作用；buffer 后接 to/against | 写作 | *Wetlands act as a buffer against flooding.* 湿地对洪水起缓冲作用。 |
 | **falter** | [10] "these natural systems are faltering" | 变弱、动摇；主语多为系统、经济、信心 | 写作 | *Demand faltered in the second half of the year.* 下半年需求走弱。 |
 | **on the edge of the abyss** | [20] "standing on the edge of the abyss" | 濒临深渊；比喻语气强烈，仅用于评论 | 仅新闻评论 | 写作改用 *at a critical point*：*The sector is at a critical point.* 该行业正处在关键节点。 |
+
+## 术语与黑话补充
+
+- **planetary boundaries**｜本文含义：界定地球系统安全范围的一组科学阈值｜使用背景：2009 年由 Rockström 等人提出，共九条，用于判断人类活动是否越界｜近词辨析：与 carbon budget（碳预算）不同，边界涵盖多个系统而非单一指标｜可否迁移到雅思：可（环境类大作文）。
+- **safe operating space**｜本文含义：人类活动可以安全进行的范围｜使用背景：与行星边界配套的概念，越界即进入风险区｜近词辨析：它是科学框架内的范围，不是政策目标或法定限额｜可否迁移到雅思：可。
+- **biosphere integrity**｜本文含义：生物圈完整性，衡量物种多样性与生态系统功能｜使用背景：边界体系中的核心指标之一，与物种灭绝速率相关｜近词辨析：与 biodiversity（生物多样性）相关但更宽，包含系统功能｜可否迁移到雅思：可（需解释）。
+- **novel entities**｜本文含义：人类新合成的化学物质、塑料与材料｜使用背景：指自然界原本不存在的物质，难以降解且影响未知｜近词辨析：不是「新奇事物」的日常义，属专业术语｜可否迁移到雅思：可（需解释）。
+- **green-hushing**｜本文含义：企业因顾虑而刻意淡化自身的环保表态｜使用背景：由 greenwashing（漂绿）反向构造，2020 年代随政治压力出现｜近词辨析：greenwashing 是说得太多太假，green-hushing 是说得太少｜可否迁移到雅思：可（商业与环境话题）。
 
 ## 长难句拆解
 
@@ -154,22 +170,6 @@ sources:
 **参考译文**：景观与水体应对这一切、并作为缓冲抵御日益恶化的气候危机的能力，正「在减弱，而且可能被显著高估」，这份新报告警告说。
 
 **写作迁移**：*The capacity of local hospitals to absorb winter demand is "close to its limit", the review warns.* 该评估警告说，当地医院承接冬季需求的能力「已接近极限」。
-
-## 术语与行业黑话
-
-- **planetary boundaries**｜本文含义：界定地球系统安全范围的一组科学阈值｜使用背景：2009 年由 Rockström 等人提出，共九条，用于判断人类活动是否越界｜近词辨析：与 carbon budget（碳预算）不同，边界涵盖多个系统而非单一指标｜可否迁移到雅思：可（环境类大作文）。
-- **safe operating space**｜本文含义：人类活动可以安全进行的范围｜使用背景：与行星边界配套的概念，越界即进入风险区｜近词辨析：它是科学框架内的范围，不是政策目标或法定限额｜可否迁移到雅思：可。
-- **biosphere integrity**｜本文含义：生物圈完整性，衡量物种多样性与生态系统功能｜使用背景：边界体系中的核心指标之一，与物种灭绝速率相关｜近词辨析：与 biodiversity（生物多样性）相关但更宽，包含系统功能｜可否迁移到雅思：可（需解释）。
-- **novel entities**｜本文含义：人类新合成的化学物质、塑料与材料｜使用背景：指自然界原本不存在的物质，难以降解且影响未知｜近词辨析：不是「新奇事物」的日常义，属专业术语｜可否迁移到雅思：可（需解释）。
-- **green-hushing**｜本文含义：企业因顾虑而刻意淡化自身的环保表态｜使用背景：由 greenwashing（漂绿）反向构造，2020 年代随政治压力出现｜近词辨析：greenwashing 是说得太多太假，green-hushing 是说得太少｜可否迁移到雅思：可（商业与环境话题）。
-
-## 背景补充
-
-- **事实**：行星边界评估自 2009 年开始，今年是九条边界中七条同时越界，且程度为历年最高（[2]）。这是报道的核心数据。
-- **事实**：分析由波茨坦气候影响研究所主持，60 位科学家参与（[5]）。这是该结论在科学界的来源与规模。
-- **事实**：报告在纽约气候周开幕之际发布，主办方预计参会者将超过 10 万人，并称规模有望创历届之最（[16][17]）。这说明议题热度与政策行动之间存在落差。
-- **观点（Helen Clarkson）**：她认为今年出现了前所未见的「绿色噤声」，许多企业到场却不显眼（[19]）。这是主办方观察，不是统计结论。
-- **事实**：报告发布前一年内，巴基斯坦发生特大洪水，欧洲出现创纪录高温与野火，美国经历最热夏天，西藏—尼泊尔边境发生灾难性冰川洪水（[13]）。报道用这组事件说明「边界越界」并非抽象数据。
 
 ## 雅思迁移
 
@@ -240,4 +240,3 @@ sources:
 3. Should environmental data be presented with more urgency in the media?（出处：[20]）
    思路：承认紧迫感有帮助，但要区分事实与修辞。
    *Urgency can be appropriate when the evidence supports it, but constant alarm tends to **switch readers off**. The useful balance is precise data plus a clear explanation of what it means.*
-

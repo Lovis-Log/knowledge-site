@@ -18,7 +18,7 @@ sources:
     publishedAt: 2026-10-30
 ---
 
-## 英文原文
+## 英语原文
 
 来源：[US tech stocks see sharp falls as AI spending nears $1tn](https://www.bbc.com/news/articles/cvwy72e0n72yo)；BBC，Rachel Clun，2026 年 10 月 30 日。
 
@@ -86,6 +86,13 @@ sources:
 
 [30] "If we see AI stocks continue to struggle in the coming days, it could suggest the AI trade is past its peak, and investors will be looking for a new theme to drive markets," she said.
 
+## 背景补充
+
+- **事实**：英特尔在 [11] 与 [12] 中同时给出两个方向的信息——电脑需求至少到明年上半年持续放缓，同时三季度设备投资已大幅增加、四季度还会更明显。这两句是理解它「为什么跌」的关键。
+- **事实**：五家公司 2026 年合计承诺支出 8000 亿美元（[5]），亚马逊单独承诺 2200 亿（[14]），Alphabet 今年的投资上限是 2050 亿（[7]）。这些是计划与承诺，不等于已经发生的现金流出。
+- **观点（Chris Low）**：他认为市场反应主要针对亚马逊、谷歌这类最大玩家，并把当前状况称为「成长阵痛」（[19][20]）。这是受访者判断，不是报道给出的结论。
+- **观点（Kathleen Brookes）**：她认为投资者已变得强硬，对任何不及预期的信号都会惩罚，Alphabet 与英特尔正处在焦点位置（[25][26]）；她同时提到 11 月通常偏强（[29]），这是经验性说法，不是预测。
+
 ## 文章脉络
 
 2026 年 10 月底，美国科技股连续第二天下跌：英特尔单日重挫 28%，Alphabet 在披露 AI 搜索摘要拖累广告收入后再跌 1.4%。报道把这次回调放进企业集体加码 AI 投入的背景——五家公司承诺 2026 年合计支出 8000 亿美元，而部分业绩未达分析师预期。争议在于这些投入能否换来相称回报、是否已构成泡沫；报道同时提醒，多数公司股价仍高于一年前。
@@ -132,6 +139,15 @@ sources:
 | **ups and downs** | [24] "many ups and downs in AI trade" | 起伏；固定用复数，不说 up and down | 口语 | *Every investment has its ups and downs.* 每项投资都有起伏。 |
 | **in the crosshairs** | [26] "companies like Alphabet and Intel are in the crosshairs" | 成为被瞄准的对象；军事比喻，仅见于评论语体 | 仅新闻评论 | 写作改用 *under close scrutiny*：*The company is under close scrutiny.* 该公司正受到密切关注。 |
 | **past its peak** | [30] "the AI trade is past its peak" | 已过顶峰；past 后直接接名词 | 口语 | *Demand for the device may be past its peak.* 该设备的需求可能已过顶峰。 |
+
+## 术语与黑话补充
+
+- **market value**｜本文含义：公司市值｜使用背景：由股价乘以流通股数估算，媒体常用「蒸发多少亿」描述单日变动｜近词辨析：market value 是通俗说法，估值语境里更常见 market capitalisation｜可否迁移到雅思：不可，写作中写 value of the company 即可。
+- **valuation**｜本文含义：估值，即市场愿意给出的整体定价｜使用背景：多见于成长型公司评价，常与 justify、sky-high 搭配｜近词辨析：valuation 是判断，price 是成交价，value 是实际价值｜可否迁移到雅思：可（经济类大作文谈投资与定价时）。
+- **referral traffic**｜本文含义：从搜索引擎或其他网站跳转来的访问量｜使用背景：内容平台的核心流量来源之一，与直接访问相对｜近词辨析：referral traffic 是来源之一，不等于全部用户数（daily users）｜可否迁移到雅思：不可，属行业内部说法。
+- **earnings call**｜本文含义：上市公司发布季报后与分析师开的电话会｜使用背景：美股财报季的标准流程，管理层在会上回答提问，常出现 Looking ahead 这类前瞻表述｜近词辨析：earnings call 是会议，earnings report 是书面公告，earnings season 是整段财报季｜可否迁移到雅思：不可，写作直接写 quarterly results。
+- **AI bubble**｜本文含义：市场估值可能高于未来业务所能支撑的水平｜使用背景：2023 年后随 AI 投资热潮反复出现，指一种担忧而非已确认事实｜近词辨析：bubble 是估值判断，crash 是已经发生的暴跌｜可否迁移到雅思：可（科技与投资类话题，需说明这是「担忧」）。
+- **AI trade**｜本文含义：围绕 AI 概念股的整体押注与行情｜使用背景：交易员用语，把一类资产的操作合称 the X trade｜近词辨析：AI trade 指市场行为，AI industry 指产业本身｜可否迁移到雅思：不可。
 
 ## 长难句拆解
 
@@ -190,22 +206,6 @@ sources:
 **参考译文**：尽管纳斯达克指数收跌 2.8%，但过去一年它仍上涨了 7.8%。
 
 **写作迁移**：*While sales fell 5% last quarter, they are up 12% year on year.* 尽管上季度销售下降 5%，同比仍增长 12%。
-
-## 术语与行业黑话
-
-- **market value**｜本文含义：公司市值｜使用背景：由股价乘以流通股数估算，媒体常用「蒸发多少亿」描述单日变动｜近词辨析：market value 是通俗说法，估值语境里更常见 market capitalisation｜可否迁移到雅思：不可，写作中写 value of the company 即可。
-- **valuation**｜本文含义：估值，即市场愿意给出的整体定价｜使用背景：多见于成长型公司评价，常与 justify、sky-high 搭配｜近词辨析：valuation 是判断，price 是成交价，value 是实际价值｜可否迁移到雅思：可（经济类大作文谈投资与定价时）。
-- **referral traffic**｜本文含义：从搜索引擎或其他网站跳转来的访问量｜使用背景：内容平台的核心流量来源之一，与直接访问相对｜近词辨析：referral traffic 是来源之一，不等于全部用户数（daily users）｜可否迁移到雅思：不可，属行业内部说法。
-- **earnings call**｜本文含义：上市公司发布季报后与分析师开的电话会｜使用背景：美股财报季的标准流程，管理层在会上回答提问，常出现 Looking ahead 这类前瞻表述｜近词辨析：earnings call 是会议，earnings report 是书面公告，earnings season 是整段财报季｜可否迁移到雅思：不可，写作直接写 quarterly results。
-- **AI bubble**｜本文含义：市场估值可能高于未来业务所能支撑的水平｜使用背景：2023 年后随 AI 投资热潮反复出现，指一种担忧而非已确认事实｜近词辨析：bubble 是估值判断，crash 是已经发生的暴跌｜可否迁移到雅思：可（科技与投资类话题，需说明这是「担忧」）。
-- **AI trade**｜本文含义：围绕 AI 概念股的整体押注与行情｜使用背景：交易员用语，把一类资产的操作合称 the X trade｜近词辨析：AI trade 指市场行为，AI industry 指产业本身｜可否迁移到雅思：不可。
-
-## 背景补充
-
-- **事实**：英特尔在 [11] 与 [12] 中同时给出两个方向的信息——电脑需求至少到明年上半年持续放缓，同时三季度设备投资已大幅增加、四季度还会更明显。这两句是理解它「为什么跌」的关键。
-- **事实**：五家公司 2026 年合计承诺支出 8000 亿美元（[5]），亚马逊单独承诺 2200 亿（[14]），Alphabet 今年的投资上限是 2050 亿（[7]）。这些是计划与承诺，不等于已经发生的现金流出。
-- **观点（Chris Low）**：他认为市场反应主要针对亚马逊、谷歌这类最大玩家，并把当前状况称为「成长阵痛」（[19][20]）。这是受访者判断，不是报道给出的结论。
-- **观点（Kathleen Brookes）**：她认为投资者已变得强硬，对任何不及预期的信号都会惩罚，Alphabet 与英特尔正处在焦点位置（[25][26]）；她同时提到 11 月通常偏强（[29]），这是经验性说法，不是预测。
 
 ## 雅思迁移
 

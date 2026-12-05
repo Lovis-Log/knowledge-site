@@ -18,7 +18,7 @@ sources:
     publishedAt: 2026-08-16
 ---
 
-## 英文原文
+## 英语原文
 
 来源：[Marco Rubio has unique power to promote peace, but he hasn't. He is almost as bad for the world as Trump](https://www.theguardian.com/commentisfree/2026/aug/16/marco-rubio-power-peace-world-us-diplomat)；The Guardian，Simon Tisdall，2026 年 8 月 16 日。
 
@@ -45,6 +45,13 @@ sources:
 [11] The fact that Rubio, despite his ostensibly uniquely powerful position, is unlikely to do any of the above marks him out as the most dangerous man in the US administration after Trump himself. He is dangerous because he enables and facilitates Trump's worst instincts – and neglects his duty. He is dangerous because he provides pseudo-intellectual respectability to far-right fantasies about unfettered US supremacy. More so than the impetuous Vance, indulging in puerile name-calling on social media, and the "secretary of war" Pete Hegseth, a ranting ultra-nationalist, Rubio is dangerous because he can look and sound reasonable. He stands a fair chance of becoming [Trump's chosen successor](https://www.nytimes.com/2026/06/03/us/politics/trump-vance-rubio-2028-election.html) and heir to the Maga brand.
 
 [12] Maybe, before that happens, he will change again. Maybe he will rediscover a few principles, find a diplomatic backbone, extinguish a few fires. He has shown repeatedly that his views are infinitely fungible. Rubio could yet do great things. Or he could become a problem as great or greater than Trump.
+
+## 背景补充
+
+- **事实**：文中提到以色列拒绝美国主导的「15 点加沙和平方案」（[2]），特朗普此前刚宣称取得「历史性突破」。这是评论的论据之一，用于说明美方调解受挫。
+- **事实**：卢比奥 2026 年 2 月在慕尼黑安全会议发言，谈「西方帝国的衰落」并警告欧洲面临「文明抹除」（[6]）。该讲话是作者判断其外交观的核心证据。
+- **观点（Manuel Roig-Franzia）**：这位传记作者认为，卢比奥立场反复源于童年「需要归属、要站在赢的一方」的心理（[8]）。这是他人判断，不是已证实的事实。
+- **观点（Simon Tisdall）**：作者认为卢比奥的危险不在于激进，而在于「看上去、听上去都讲道理」，因此更容易获得信任（[11]）。
 
 ## 文章脉络
 
@@ -79,6 +86,16 @@ sources:
 | **toe the line** | [8] "Now he toes Trump's ingratiating line on Beijing" | 顺从既定立场；toe 不要与 tow 混用 | 仅新闻评论 | 写作改用 *comply with*：*The agency complied with the new rules.* 该机构遵守了新规定。 |
 | **stand up and be counted** | [9] "if only he would stand up and be counted" | 公开表态并承担责任 | 写作 | *Voters expect leaders to stand up and be counted on such issues.* 选民期待领导人在此类问题上明确表态。 |
 | **dig someone out** | [10] "He needs someone to dig him out." | 把人从困境中拉出来；口语化 | 口语 | *The team dug itself out of a two-goal deficit.* 球队扳回两球劣势。 |
+
+## 术语与黑话补充
+
+- **secretary of state**｜本文含义：美国国务卿，即首席外交官｜使用背景：美国内阁首位部长，主管国务院与对外事务｜近词辨析：与 foreign secretary（英国外交大臣）职能相近但国情不同；不等于 national security adviser（总统的国安顾问）｜可否迁移到雅思：可（政治类话题可作具体例证）。
+- **regime change**｜本文含义：推翻他国政权｜使用背景：冷战以来美国外交常用说法，本文对比「regime compliance」｜近词辨析：regime change 是换政权，regime compliance 是逼现政权听话，本文认为美国在伊朗采取的是后者｜可否迁移到雅思：可（国际关系话题）。
+- **client state**｜本文含义：依附于大国的附庸国｜使用背景：冷战术语，指外交与安全上受大国支配的国家｜近词辨析：client state 有依附关系，ally 是平等盟友｜可否迁移到雅思：可（需说明语境）。
+- **hegemony**｜本文含义：霸权，指一国在区域或全球的主导地位｜使用背景：国际关系核心概念，常与「美国霸权」讨论绑定｜近词辨析：hegemony 是结构性主导，dominance 更宽泛｜可否迁移到雅思：可。
+- **shuttle diplomacy**｜本文含义：穿梭外交，调解人往返各方之间斡旋｜使用背景：1970 年代基辛格中东斡旋后被广泛使用｜近词辨析：与 mediation 相近，但强调来回奔走的物理动作｜可否迁移到雅思：可（写作中作具体细节）。
+- **forever war**｜本文含义：看不到尽头的战争｜使用背景：2001 年后指美国在中东的长期军事行动｜近词辨析：不等于 total war（全面战争），forever war 强调时间无终点｜可否迁移到雅思：可（战争类话题）。
+- **Maga**｜本文含义：特朗普「让美国再次伟大」的运动及其支持者｜使用背景：Make America Great Again 的缩写，2016 年起成为政治身份标签｜近词辨析：Maga 指运动与人群，Republican 指政党，两者重叠但不相等｜可否迁移到雅思：不可，除非先交代背景。
 
 ## 长难句拆解
 
@@ -137,23 +154,6 @@ sources:
 **参考译文**：卢比奥尽管表面上拥有独一无二的强大职位，却不太可能做上述任何一件事——这一事实使他成为美国政府中除特朗普本人之外最危险的人物。
 
 **写作迁移**：*The fact that the mayor, despite broad public support, has avoided the issue marks her out as a cautious politician.* 市长尽管广受支持却回避这一问题，这一事实使她显得是一个谨慎的政治人物。
-
-## 术语与行业黑话
-
-- **secretary of state**｜本文含义：美国国务卿，即首席外交官｜使用背景：美国内阁首位部长，主管国务院与对外事务｜近词辨析：与 foreign secretary（英国外交大臣）职能相近但国情不同；不等于 national security adviser（总统的国安顾问）｜可否迁移到雅思：可（政治类话题可作具体例证）。
-- **regime change**｜本文含义：推翻他国政权｜使用背景：冷战以来美国外交常用说法，本文对比「regime compliance」｜近词辨析：regime change 是换政权，regime compliance 是逼现政权听话，本文认为美国在伊朗采取的是后者｜可否迁移到雅思：可（国际关系话题）。
-- **client state**｜本文含义：依附于大国的附庸国｜使用背景：冷战术语，指外交与安全上受大国支配的国家｜近词辨析：client state 有依附关系，ally 是平等盟友｜可否迁移到雅思：可（需说明语境）。
-- **hegemony**｜本文含义：霸权，指一国在区域或全球的主导地位｜使用背景：国际关系核心概念，常与「美国霸权」讨论绑定｜近词辨析：hegemony 是结构性主导，dominance 更宽泛｜可否迁移到雅思：可。
-- **shuttle diplomacy**｜本文含义：穿梭外交，调解人往返各方之间斡旋｜使用背景：1970 年代基辛格中东斡旋后被广泛使用｜近词辨析：与 mediation 相近，但强调来回奔走的物理动作｜可否迁移到雅思：可（写作中作具体细节）。
-- **forever war**｜本文含义：看不到尽头的战争｜使用背景：2001 年后指美国在中东的长期军事行动｜近词辨析：不等于 total war（全面战争），forever war 强调时间无终点｜可否迁移到雅思：可（战争类话题）。
-- **Maga**｜本文含义：特朗普「让美国再次伟大」的运动及其支持者｜使用背景：Make America Great Again 的缩写，2016 年起成为政治身份标签｜近词辨析：Maga 指运动与人群，Republican 指政党，两者重叠但不相等｜可否迁移到雅思：不可，除非先交代背景。
-
-## 背景补充
-
-- **事实**：文中提到以色列拒绝美国主导的「15 点加沙和平方案」（[2]），特朗普此前刚宣称取得「历史性突破」。这是评论的论据之一，用于说明美方调解受挫。
-- **事实**：卢比奥 2026 年 2 月在慕尼黑安全会议发言，谈「西方帝国的衰落」并警告欧洲面临「文明抹除」（[6]）。该讲话是作者判断其外交观的核心证据。
-- **观点（Manuel Roig-Franzia）**：这位传记作者认为，卢比奥立场反复源于童年「需要归属、要站在赢的一方」的心理（[8]）。这是他人判断，不是已证实的事实。
-- **观点（Simon Tisdall）**：作者认为卢比奥的危险不在于激进，而在于「看上去、听上去都讲道理」，因此更容易获得信任（[11]）。
 
 ## 雅思迁移
 

@@ -18,7 +18,7 @@ sources:
     publishedAt: 2026-08-26
 ---
 
-## 英文原文
+## 英语原文
 
 来源：[From Jolene to Islands in the Stream: Dolly Parton's 10 best recordings](https://www.theguardian.com/music/2026/aug/26/dolly-parton-best-songs-jolene)；The Guardian，Rob LeDonne，2026 年 8 月 26 日。
 
@@ -66,6 +66,14 @@ sources:
 
 > 编者更正（2026 年 8 月 26 日）：较早版本称，在《Why'd You Come in Here Looking Like That?》中帕顿是在批评另一位女性的外貌，实际上她指的是前男友。
 
+## 背景补充
+
+- **事实**：帕顿于 2026 年 8 月 25 日去世，享年 80 岁（[1]）。这篇特写发表于次日，属纪念性报道。
+- **事实**：她的生涯跨越六十年、五十张专辑（[1]），这次入选的十首从 1971 年的《Coat of Many Colors》到 2025 年的《If You Hadn't Been There》。
+- **事实**：《I Will Always Love You》写给她单飞前的合作者、导师 Porter Wagoner（[3]）；文中提到惠特妮·休斯顿后来把这首歌变成了自己的代表作，未给年份。
+- **观点（作者）**：作者认为她的特别之处在于「敢于放松」与「敢于脆弱」并存（[11]）。这是评论判断，不是可验证的事实。
+- **事实**：《Jolene》曾两度获得格莱美最佳乡村女歌手演唱提名——一次凭 1975 年的原版，一次凭次年的现场版（[2]）。同一首歌两度入围同一奖项；报道未说明十首歌的排序依据。
+
 ## 文章脉络
 
 歌单式特写：以去世消息开篇，随后逐首介绍十首作品（顺序并非按年份），每首一段，兼顾创作背景与演唱细节。这种「十篇小传」结构本身就是一次论证——用作品序列说明她的跨代影响力。
@@ -99,6 +107,16 @@ sources:
 | **peter out** | [10] "Most artists slow down, peter out, sell out" | 逐渐消失、无疾而终 | 写作 | *Interest in the campaign petered out after a month.* 这场运动的热度一个月后就消退了。 |
 | **put one's own mark on** | [10] "had to put her own mark on the project" | 在……上留下自己的印记 | 写作 | *The new director put her own mark on the production.* 新导演在这部作品上留下了自己的印记。 |
 | **let one's hair down** | [11] "as much as she was unafraid to let her hair down" | 放松、不设防；口语色彩 | 口语 | *After the exams we finally let our hair down.* 考试结束后我们终于放松下来。 |
+
+## 术语与黑话补充
+
+- **crossover**｜本文含义：跨界，指艺人或作品从一种音乐类型进入更广的市场｜使用背景：乡村歌手进入流行榜常被称为 crossover success｜近词辨析：crossover 指跨类型传播，remix 指对同一首歌重新编曲｜可否迁移到雅思：可（文化类话题）。
+- **earworm**｜本文含义：挥之不去的旋律｜使用背景：音乐心理学的通俗说法，带调侃意味｜近词辨析：与 catchy（形容歌好听易记）不同，earworm 强调的是「赶不走」｜可否迁移到雅思：可（口语描述音乐）。
+- **Hot 100 / country charts**｜本文含义：美国公告牌的两个榜单，前者是全类型单曲榜，后者是乡村类型榜｜使用背景：报道用两个榜单区分「流行成功」与「类型内成功」｜近词辨析：两者不可互换，No 1 的含金量不同｜可否迁移到雅思：不可，需解释背景。
+- **gold record**｜本文含义：销量达到认证标准的唱片｜使用背景：各国认证门槛不同，美国由 RIAA 认定｜近词辨析：gold 是认证等级，不是奖项；与 Grammy（评奖）不同｜可否迁移到雅思：可（音乐产业话题）。
+- **eponymous**｜本文含义：以（歌名）命名的｜使用背景：文中指这首歌与它所唱的那条河同名｜近词辨析：eponymous 指「以某人/物命名」，不是「同名同姓」的 namesake｜可否迁移到雅思：可（书面表达）。
+- **country twang**｜本文含义：乡村音乐特有的鼻音唱腔｜使用背景：常被当作乡村歌手的辨识标志，也带一点地域刻板印象｜近词辨析：twang 指音色与口音，drawl 指拖长音节的说话方式｜可否迁移到雅思：可（描述音乐与口音）。
+- **the Brill Building**｜本文含义：纽约一栋办公楼，1960 年代集中了大量职业词曲作者｜使用背景：指代「流水线式专业创作」的模式，与创作歌手相对｜近词辨析：它是一处地点与一种创作传统，不是唱片公司｜可否迁移到雅思：不可，需解释。
 
 ## 长难句拆解
 
@@ -157,24 +175,6 @@ sources:
 **参考译文**：这首晚期作品完美体现了帕顿对无拘无束情感的掌控：尽管她敢于彻底放松，她也同样敢于毫不设防地脆弱与动情。
 
 **写作迁移**：*As much as the design is playful, it is also rigorously tested.* 尽管这个设计很俏皮，它同样经过了严格测试。
-
-## 术语与行业黑话
-
-- **crossover**｜本文含义：跨界，指艺人或作品从一种音乐类型进入更广的市场｜使用背景：乡村歌手进入流行榜常被称为 crossover success｜近词辨析：crossover 指跨类型传播，remix 指对同一首歌重新编曲｜可否迁移到雅思：可（文化类话题）。
-- **earworm**｜本文含义：挥之不去的旋律｜使用背景：音乐心理学的通俗说法，带调侃意味｜近词辨析：与 catchy（形容歌好听易记）不同，earworm 强调的是「赶不走」｜可否迁移到雅思：可（口语描述音乐）。
-- **Hot 100 / country charts**｜本文含义：美国公告牌的两个榜单，前者是全类型单曲榜，后者是乡村类型榜｜使用背景：报道用两个榜单区分「流行成功」与「类型内成功」｜近词辨析：两者不可互换，No 1 的含金量不同｜可否迁移到雅思：不可，需解释背景。
-- **gold record**｜本文含义：销量达到认证标准的唱片｜使用背景：各国认证门槛不同，美国由 RIAA 认定｜近词辨析：gold 是认证等级，不是奖项；与 Grammy（评奖）不同｜可否迁移到雅思：可（音乐产业话题）。
-- **eponymous**｜本文含义：以（歌名）命名的｜使用背景：文中指这首歌与它所唱的那条河同名｜近词辨析：eponymous 指「以某人/物命名」，不是「同名同姓」的 namesake｜可否迁移到雅思：可（书面表达）。
-- **country twang**｜本文含义：乡村音乐特有的鼻音唱腔｜使用背景：常被当作乡村歌手的辨识标志，也带一点地域刻板印象｜近词辨析：twang 指音色与口音，drawl 指拖长音节的说话方式｜可否迁移到雅思：可（描述音乐与口音）。
-- **the Brill Building**｜本文含义：纽约一栋办公楼，1960 年代集中了大量职业词曲作者｜使用背景：指代「流水线式专业创作」的模式，与创作歌手相对｜近词辨析：它是一处地点与一种创作传统，不是唱片公司｜可否迁移到雅思：不可，需解释。
-
-## 背景补充
-
-- **事实**：帕顿于 2026 年 8 月 25 日去世，享年 80 岁（[1]）。这篇特写发表于次日，属纪念性报道。
-- **事实**：她的生涯跨越六十年、五十张专辑（[1]），这次入选的十首从 1971 年的《Coat of Many Colors》到 2025 年的《If You Hadn't Been There》。
-- **事实**：《I Will Always Love You》写给她单飞前的合作者、导师 Porter Wagoner（[3]）；文中提到惠特妮·休斯顿后来把这首歌变成了自己的代表作，未给年份。
-- **观点（作者）**：作者认为她的特别之处在于「敢于放松」与「敢于脆弱」并存（[11]）。这是评论判断，不是可验证的事实。
-- **事实**：《Jolene》曾两度获得格莱美最佳乡村女歌手演唱提名——一次凭 1975 年的原版，一次凭次年的现场版（[2]）。同一首歌两度入围同一奖项；报道未说明十首歌的排序依据。
 
 ## 雅思迁移
 
@@ -245,4 +245,3 @@ sources:
 3. Should schools teach students about popular music?（出处：[2]）
    思路：从文化史与创作方法两方面答。
    *Yes, mainly because it is a record of how ordinary people felt in a given period. It is also a practical way to teach songwriting — **structure, repetition and imagery** can be studied in three minutes.*
-

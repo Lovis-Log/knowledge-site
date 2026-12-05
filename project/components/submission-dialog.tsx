@@ -57,18 +57,18 @@ export function SubmissionDialog({ account, verified, ready, lookupError, onRetr
       <button
         ref={triggerRef}
         type="button"
-        className={`site-nav__submission ${styles.trigger}`}
+        className={`site-nav__destination ${styles.trigger}`}
         aria-haspopup="dialog"
         aria-expanded={open}
         style={verified ? undefined : { display: "none" }}
         onClick={show}
         {...uiLabel("投稿", "Submit")}
       >
-        <svg className={`site-nav__icon ${styles.triggerIcon}`} aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+        <svg className="site-nav__icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
           <rect x="3" y="5" width="18" height="14" rx="2" />
           <path d="m3 6 9 7 9-7" />
         </svg>
-        <UiText zh="投稿" en="Submit" />
+        <span className="site-nav__tip" aria-hidden="true"><UiText zh="投稿" en="Submit" /></span>
       </button>
       <dialog
         ref={dialogRef}

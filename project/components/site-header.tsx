@@ -10,7 +10,7 @@ import { AccountMenu } from "./account-menu";
 
 function NavLink({ item }: { item: (typeof site.nav)[number] }) {
   return (
-    <Link href={item.href} className={item.href === "/about/" ? "site-nav__about" : undefined} {...uiLabel(item.label)}>
+    <Link href={item.href} className="site-nav__destination" {...uiLabel(item.label)}>
       <svg className="site-nav__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
         {item.href === "/library/" ? (
           <>
@@ -24,7 +24,7 @@ function NavLink({ item }: { item: (typeof site.nav)[number] }) {
           </>
         )}
       </svg>
-      <UiText zh={item.label} />
+      <span className="site-nav__tip" aria-hidden="true"><UiText zh={item.label} /></span>
     </Link>
   );
 }

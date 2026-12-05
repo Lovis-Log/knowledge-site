@@ -258,6 +258,12 @@ html[data-theme="dark"] .guestbook-page dialog::backdrop {
 
 /* ---------- reader: prose, code, math and figure chrome ---------- */
 
+@media screen {
+  html[data-theme="dark"] .prose strong[data-reading-cue] {
+    color: var(--accent-ink);
+  }
+}
+
 html[data-theme="dark"] .prose h2 {
   border-bottom-color: #323336;
 }

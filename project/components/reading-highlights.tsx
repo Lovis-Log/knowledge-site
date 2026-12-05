@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { highlightBetween, highlightRanges, highlightSelection, indexHighlightText } from "@/lib/highlight-anchor";
 import type { HighlightIndex, HighlightIndexMode } from "@/lib/highlight-anchor";
-import { drawMathHighlights, type MathHighlightLayers } from "@/lib/highlight-geometry";
+import { drawMathHighlights, mathHighlightAt, type MathHighlightArea, type MathHighlightLayers } from "@/lib/highlight-geometry";
 import type { HighlightQueueHandle } from "@/lib/reading-highlight-queue";
 import type { HighlightView, ReadingHighlight, ReadingState } from "@/lib/reading-state-types";
 import { uiLabel } from "@/lib/ui-language";
@@ -19,7 +19,7 @@ type Target = {
   ranges: Range[];
   atStart: boolean;
 };
-type PaintedMark = { mark: ReadingHighlight; ranges: Range[]; element: HTMLElement };
+type PaintedMark = { mark: ReadingHighlight; ranges: Range[]; element: HTMLElement; math: MathHighlightArea[] };
 type MathCaret = { node: Text; offset: number };
 type MathPoint = { clientX: number; clientY: number };
 type MathDrag = {
@@ -174,14 +174,17 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
       for (const mark of marks.values()) {
         if (mark.view !== element.dataset.highlightView) continue;
         const ranges = highlightRanges(getIndex(element), mark, (mode) => getIndex(element, mode));
-        if (ranges.length) next.push({ mark, ranges, element });
+        if (ranges.length) next.push({ mark, ranges, element, math: [] });
       }
     }
     painted.current = next;
     const ranges = next.flatMap((item) => item.ranges);
     const layers = savedLayers.current;
     const selections = next.map((item) => item.ranges);
-    const renderLayers = () => drawMathHighlights(layers, selections);
+    const renderLayers = () => {
+      const areas = drawMathHighlights(layers, selections);
+      for (const [index, item] of next.entries()) item.math = areas[index];
+    };
     renderLayers();
     const registered = paint(savedPaint, ranges);
     let active = true;
@@ -303,20 +306,24 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
       settle = window.setTimeout(queueSelection, 120);
     };
     const clickMark = (event: MouseEvent) => {
-      if (mathFinished || !window.getSelection()?.isCollapsed || !(event.target instanceof Element) ||
-        event.target.closest("a, button")) return;
+      if (mathFinished || window.getSelection()?.isCollapsed === false || !(event.target instanceof Element) ||
+        event.target.closest("button") || event.detail === 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       const view = viewFor(event.target);
       if (!view) return;
       const hitElement = event.target;
       const ordered = painted.current.filter((item) => item.element === view)
         .sort((left, right) => left.mark.quote.length - right.mark.quote.length);
-      for (const { mark, ranges, element } of ordered) {
-        const range = ranges.find((part) => part.intersectsNode(hitElement) &&
-          Array.from(part.getClientRects()).some((box) => event.clientX >= box.left &&
-            event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom));
+      for (const { mark, ranges, element, math } of ordered) {
+        const { clientX, clientY } = event;
+        const range = mathHighlightAt(math, hitElement, clientX, clientY) ?? ranges.find((part) =>
+          Array.from(part.getClientRects()).some((box) => box.width > 0 && box.height > 0 &&
+            clientX >= box.left && clientX <= box.right && clientY >= box.top && clientY <= box.bottom));
         if (!range) continue;
         const rect = visibleSelectionRect(range);
-        if (rect) setTarget({ mark, remove: true, rect, range, element, ranges, atStart: false });
+        if (rect) {
+          if (hitElement.closest("a")) event.preventDefault();
+          setTarget({ mark, remove: true, rect, range, element, ranges, atStart: false });
+        }
         return;
       }
     };

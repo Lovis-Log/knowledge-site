@@ -18,7 +18,7 @@ sources:
     publishedAt: 2026-09-24
 ---
 
-## 英文原文
+## 英语原文
 
 来源：[Clan leader in Paris sentenced to eight years over child pickpocketing gangs](https://www.theguardian.com/world/2026/sep/24/clan-leader-in-paris-sentenced-to-eight-years-for-human-trafficking)；The Guardian，Kim Willsher，2026 年 9 月 24 日。
 
@@ -66,6 +66,13 @@ sources:
 
 [22] Many of the dozens of children used as pickpockets, who were not called to give evidence in order to protect their identities, disappeared after the seven were arrested or were taken by social services and placed in foster homes. Almost half of them are believed to have since run away.
 
+## 背景补充
+
+- **事实**：2010 年法国警方曾逮捕罗伯托的叔父费赫米及其两名儿子和十余名家族成员（[7]）。当时的警方负责人称「像是捣毁了一个彻底中世纪式的结构」。
+- **事实**：费赫米 2013 年被判七年，此后罗伯托接管团伙（[8]）。这说明本案是该家族的第二代案件，也是检察官提到「三代人」的原因。
+- **事实**：《世界报》的审前调查披露，罗伯托之子「戈尼」负责调度扒窃小组，甚至为他们叫出租车送往各处（[11]）。文中 [11][15] 的细节出自该调查，[12] 则出自侦查人员。
+- **观点（检察官 Guillet）**：她提出「决定论」问题，认为七名被告童年时也曾被父母逼去偷窃，由受害者变成施害者（[17][18]）。报道另引述 Roberto 的律师质疑量刑和人口贩运罪的证据（[21]）。
+
 ## 文章脉络
 
 庭审报道的标准结构：先给判决结果，再交代犯罪事实与量刑明细，随后回溯这个家族十年间的两代案件，最后以控辩双方的说法收尾。
@@ -112,6 +119,14 @@ sources:
 | **in defiance of** | [19] "in defiance of previous convictions" | 公然违抗；后接规定、判决 | 写作 | *The factory kept operating in defiance of the order.* 该工厂公然违抗命令继续运营。 |
 | **send a message** | [20] "This sends a message." | 传递明确信号（多指警告） | 写作 | *The ruling sends a message to employers.* 这项裁决向雇主发出明确信号。 |
 | **run away** | [22] "Almost half of them are believed to have since run away" | 逃走、离家；此处指离开安置点 | 口语 | *Two children ran away from the centre.* 两个孩子从中心逃走了。 |
+
+## 术语与黑话补充
+
+- **human trafficking**｜本文含义：人口贩运，以剥削为目的运送、控制他人｜使用背景：国际刑法中的重罪，本案以此定罪，而非单纯的盗窃｜近词辨析：与 smuggling（偷渡）不同，trafficking 的核心是剥削与控制，不要求跨越国境｜可否迁移到雅思：可（社会与法律话题）。
+- **corruption of minors**｜本文含义：腐蚀未成年人，指引诱未成年人犯罪或堕落｜使用背景：法国刑法中的具体罪名，常与利用儿童犯罪并列｜近词辨析：不是「腐败」，与 bribery（贿赂）无关｜可否迁移到雅思：可（需解释）。
+- **money laundering**｜本文含义：洗钱，把非法所得伪装成合法收入｜使用背景：有组织犯罪的常见配套罪名｜近词辨析：与 tax evasion（逃税）不同，洗钱针对来源非法的资金｜可否迁移到雅思：可。
+- **criminal association**｜本文含义：犯罪团伙罪，参与有组织犯罪本身即构成犯罪｜使用背景：欧洲多国刑法概念，用于追究未直接实施犯罪的成员｜近词辨析：与 conspiracy（共谋）相近，但侧重组织的持续存在｜可否迁移到雅思：可（需解释）。
+- **age of criminal responsibility**｜本文含义：刑事责任年龄｜使用背景：法国为 13 岁，报道提到孩子被教唆谎称 12 岁以逃避追责｜近词辨析：与 age of consent（同意年龄）完全不同｜可否迁移到雅思：可（青少年犯罪话题）。
 
 ## 长难句拆解
 
@@ -170,21 +185,6 @@ sources:
 **参考译文**：这些被当作扒手的几十名儿童中，有许多为了不暴露身份而未被传唤作证；在七人被捕之后，他们或是失踪，或是被社会服务机构带走安置到寄养家庭。
 
 **写作迁移**：*Many of the workers used on the site, who were not registered, vanished after the inspection or were moved to another project.* 工地上许多未被登记的工人，在检查之后不是消失，就是被调往另一个项目。
-
-## 术语与行业黑话
-
-- **human trafficking**｜本文含义：人口贩运，以剥削为目的运送、控制他人｜使用背景：国际刑法中的重罪，本案以此定罪，而非单纯的盗窃｜近词辨析：与 smuggling（偷渡）不同，trafficking 的核心是剥削与控制，不要求跨越国境｜可否迁移到雅思：可（社会与法律话题）。
-- **corruption of minors**｜本文含义：腐蚀未成年人，指引诱未成年人犯罪或堕落｜使用背景：法国刑法中的具体罪名，常与利用儿童犯罪并列｜近词辨析：不是「腐败」，与 bribery（贿赂）无关｜可否迁移到雅思：可（需解释）。
-- **money laundering**｜本文含义：洗钱，把非法所得伪装成合法收入｜使用背景：有组织犯罪的常见配套罪名｜近词辨析：与 tax evasion（逃税）不同，洗钱针对来源非法的资金｜可否迁移到雅思：可。
-- **criminal association**｜本文含义：犯罪团伙罪，参与有组织犯罪本身即构成犯罪｜使用背景：欧洲多国刑法概念，用于追究未直接实施犯罪的成员｜近词辨析：与 conspiracy（共谋）相近，但侧重组织的持续存在｜可否迁移到雅思：可（需解释）。
-- **age of criminal responsibility**｜本文含义：刑事责任年龄｜使用背景：法国为 13 岁，报道提到孩子被教唆谎称 12 岁以逃避追责｜近词辨析：与 age of consent（同意年龄）完全不同｜可否迁移到雅思：可（青少年犯罪话题）。
-
-## 背景补充
-
-- **事实**：2010 年法国警方曾逮捕罗伯托的叔父费赫米及其两名儿子和十余名家族成员（[7]）。当时的警方负责人称「像是捣毁了一个彻底中世纪式的结构」。
-- **事实**：费赫米 2013 年被判七年，此后罗伯托接管团伙（[8]）。这说明本案是该家族的第二代案件，也是检察官提到「三代人」的原因。
-- **事实**：《世界报》的审前调查披露，罗伯托之子「戈尼」负责调度扒窃小组，甚至为他们叫出租车送往各处（[11]）。文中 [11][15] 的细节出自该调查，[12] 则出自侦查人员。
-- **观点（检察官 Guillet）**：她提出「决定论」问题，认为七名被告童年时也曾被父母逼去偷窃，由受害者变成施害者（[17][18]）。报道另引述 Roberto 的律师质疑量刑和人口贩运罪的证据（[21]）。
 
 ## 雅思迁移
 
@@ -255,4 +255,3 @@ sources:
 3. How can authorities help children who have been forced into crime?（出处：[22]）
    思路：讲安置稳定、身份文件、教育与追踪。
    *The first step is a stable placement, since many of these children have no documents at all. Long-term **caseworkers and schooling** matter more than short-term shelters, which many simply leave.*
-

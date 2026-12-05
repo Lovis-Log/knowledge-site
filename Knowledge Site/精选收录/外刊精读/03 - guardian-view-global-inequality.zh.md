@@ -18,7 +18,7 @@ sources:
     publishedAt: 2026-08-19
 ---
 
-## 英文原文
+## 英语原文
 
 来源：[The Guardian view on global inequality: extreme wealth threatens democracy](https://www.theguardian.com/commentisfree/2026/aug/18/the-guardian-view-on-global-inequality-extreme-wealth-threatens-democracy)；The Guardian（社论），2026 年 8 月 19 日。
 
@@ -33,6 +33,13 @@ sources:
 [5] After Labour's aid cuts, Mr Burnham also needs a credible way of saying Britain is back in global development. The IPI gives him an inexpensive initiative around which to build reform of [international taxation](https://www.theguardian.com/commentisfree/2026/aug/02/the-guardian-view-on-global-corporate-tax-a-500bn-prize-that-states-must-seize), debt relief and illicit financial flows. None of this suggests that the UK wants an unproductive relationship with Washington. The White House is threatening the UK over its plans for a digital services tax, with the US [warning](https://www.independent.co.uk/news/uk/politics/trump-tariff-uk-global-digital-facebook-google-b3034696.html) that Mr Trump's threat of retaliatory 100% tariffs is real. Policy disagreement need not poison the relationship.
 
 [6] Mr Trump has denounced Zohran Mamdani's New York luxury second-home tax as a "[dangerous political experiment](https://www.reuters.com/world/trump-floats-possible-legal-challenge-new-york-tax-luxury-second-homes-2026-08-11/)" and threatened to block it. Yet despite clashing, the leftwing mayor and the rightwing president [continue](https://www.washingtonexaminer.com/news/white-house/4531421/mamdani-trump-relationship-in-touch-despite-disagreements/) to talk, [cooperating](https://www.washingtonexaminer.com/news/white-house/4531421/mamdani-trump-relationship-in-touch-despite-disagreements/) on [housing](https://www.fox5ny.com/news/mamdani-trump-sunnyside-yard-development) and [immigration](https://apnews.com/article/columbia-university-student-dhs-ice-f76e678d014680390322703d46eb3b9c) cases. Their warm White House [meeting](https://www.theguardian.com/us-news/2026/feb/27/mamdani-trump-white-house-meeting) in February suggests that Mr Trump may respect politicians who openly disagree with him more than those who bend over backwards not to offend him. Perhaps Mr Burnham should take heart: being true to himself may work.
+
+## 背景补充
+
+- **事实**：加州拟议的税针对净资产超过 10 亿美元的居民，预计约 200 人缴纳，可筹集约 1000 亿美元（[1]）。社论用这些数字说明「少数人承担、多数人受益」的设计。
+- **事实**：G20 首次发布不平等报告，学者据此推动设立联合国不平等专门小组（[2]）。这是设立 IPI 这一建议的来源。
+- **事实**：2000 至 2024 年，全球新增财富的 41% 流向最富的 1%，最穷的一半只得到 1%（[3]）。这是社论「不平等在扩大」的核心证据。
+- **观点（社论）**：社论认为与美国总统公开分歧并不必然损害双边关系，并以纽约市长与特朗普的互动为例（[6]）。这是社论的推论，不是已被证明的规律。
 
 ## 文章脉络
 
@@ -79,6 +86,15 @@ sources:
 | **be turbocharged by** | [4] "turbocharged by financial deregulation" | 被……极大加速；原为引擎术语 | 仅新闻评论 | 写作改用 *driven by*：*The rise was driven by cheap credit.* 这一上升由廉价信贷推动。 |
 | **democratic backsliding** | [4] "suffer democratic backsliding or authoritarian drift" | 民主倒退；固定搭配，不用 backward | 写作 | *Watchdogs warn of democratic backsliding in the region.* 监督机构警告该地区出现民主倒退。 |
 | **bend over backwards** | [6] "those who bend over backwards not to offend him" | 竭力讨好；后接 to do | 口语 | *They bent over backwards to keep the client happy.* 他们竭力让客户满意。 |
+
+## 术语与黑话补充
+
+- **levy**｜本文含义：征收的税款｜使用背景：常指一次性或专项税费，与常规所得税区分｜近词辨析：levy 可作名词与动词，tax 更通用；levy on 表示对某物征税｜可否迁移到雅思：可（税收类话题）。
+- **redistributive policy**｜本文含义：再分配政策，通过税收与福利改变收入分配｜使用背景：政治经济学常用，争论集中在效率与公平｜近词辨析：与 welfare policy 有重叠，但再分配强调资金来源与流向｜可否迁移到雅思：可。
+- **IPI（International Panel on Inequality）**｜本文含义：拟设的联合国不平等专门小组｜使用背景：仿照气候领域 IPCC 的模式，由学者提供共识性报告｜近词辨析：IPI 是专家小组，不是有执法权的机构｜可否迁移到雅思：可（作具体例证）。
+- **democratic backsliding**｜本文含义：民主制度逐步退化｜使用背景：政治学概念，指选举仍在但制衡被削弱的渐进过程｜近词辨析：与 coup（政变）不同，backsliding 是渐变而非突变｜可否迁移到雅思：可。
+- **illicit financial flows**｜本文含义：非法资金流动，如逃税、洗钱｜使用背景：发展经济学议题，常与税基侵蚀并列讨论｜近词辨析：不等于 capital flight（资本外逃），后者未必违法｜可否迁移到雅思：可（需解释）。
+- **GDP**｜本文含义：国内生产总值，衡量一国经济规模｜使用背景：此处用来表示某群体财富相当于全国经济产出的比重｜近词辨析：GDP 是流量，wealth 是存量，二者相除只是一种比例表达｜可否迁移到雅思：可。
 
 ## 长难句拆解
 
@@ -137,22 +153,6 @@ sources:
 **参考译文**：斯蒂格利茨教授认为，极端不平等是一种政策选择，而金融去监管、劳动保护削弱和私有化使其进一步加剧。
 
 **写作迁移**：*Youth unemployment is a policy failure, worsened by cuts to training schemes.* 青年失业是政策失败，而培训计划的削减使其雪上加霜。
-
-## 术语与行业黑话
-
-- **levy**｜本文含义：征收的税款｜使用背景：常指一次性或专项税费，与常规所得税区分｜近词辨析：levy 可作名词与动词，tax 更通用；levy on 表示对某物征税｜可否迁移到雅思：可（税收类话题）。
-- **redistributive policy**｜本文含义：再分配政策，通过税收与福利改变收入分配｜使用背景：政治经济学常用，争论集中在效率与公平｜近词辨析：与 welfare policy 有重叠，但再分配强调资金来源与流向｜可否迁移到雅思：可。
-- **IPI（International Panel on Inequality）**｜本文含义：拟设的联合国不平等专门小组｜使用背景：仿照气候领域 IPCC 的模式，由学者提供共识性报告｜近词辨析：IPI 是专家小组，不是有执法权的机构｜可否迁移到雅思：可（作具体例证）。
-- **democratic backsliding**｜本文含义：民主制度逐步退化｜使用背景：政治学概念，指选举仍在但制衡被削弱的渐进过程｜近词辨析：与 coup（政变）不同，backsliding 是渐变而非突变｜可否迁移到雅思：可。
-- **illicit financial flows**｜本文含义：非法资金流动，如逃税、洗钱｜使用背景：发展经济学议题，常与税基侵蚀并列讨论｜近词辨析：不等于 capital flight（资本外逃），后者未必违法｜可否迁移到雅思：可（需解释）。
-- **GDP**｜本文含义：国内生产总值，衡量一国经济规模｜使用背景：此处用来表示某群体财富相当于全国经济产出的比重｜近词辨析：GDP 是流量，wealth 是存量，二者相除只是一种比例表达｜可否迁移到雅思：可。
-
-## 背景补充
-
-- **事实**：加州拟议的税针对净资产超过 10 亿美元的居民，预计约 200 人缴纳，可筹集约 1000 亿美元（[1]）。社论用这些数字说明「少数人承担、多数人受益」的设计。
-- **事实**：G20 首次发布不平等报告，学者据此推动设立联合国不平等专门小组（[2]）。这是设立 IPI 这一建议的来源。
-- **事实**：2000 至 2024 年，全球新增财富的 41% 流向最富的 1%，最穷的一半只得到 1%（[3]）。这是社论「不平等在扩大」的核心证据。
-- **观点（社论）**：社论认为与美国总统公开分歧并不必然损害双边关系，并以纽约市长与特朗普的互动为例（[6]）。这是社论的推论，不是已被证明的规律。
 
 ## 雅思迁移
 

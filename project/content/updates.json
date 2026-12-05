@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-05",
+    "version": "1.11.21",
+    "features": [
+      {
+        "zh": "公式高亮时保留分数线。点击已高亮的色块即可显示移除按钮，包括公式符号之间的空隙。",
+        "en": "Fraction bars stay visible when highlighted. Clicking a highlighted area, including the gaps between math symbols, now opens the remove button."
+      },
+      {
+        "zh": "深色模式用金色区分正文中的定义、证明等提示词。顶部书库、留言板和投稿收为图标，悬停或用键盘聚焦时显示名称，为面包屑留出更多空间。",
+        "en": "In dark mode, gold distinguishes cues such as Definition and Proof. Library, Guestbook, and Submit now show their labels on hover or keyboard focus, leaving more room for breadcrumbs."
+      }
+    ],
+    "content": [
+      {
+        "title": "外刊精读 · 调整段落编号间距与精读栏目顺序 / English Close Reading · Spaced paragraph numbers and reordered sections",
+        "href": "/books/english-news-reading/",
+        "kind": "修订 / Revised"
+      }
+    ]
+  },
+  {
     "date": "2026-12-01",
     "version": "1.11.20",
     "features": [],
