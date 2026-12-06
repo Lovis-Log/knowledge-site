@@ -1510,17 +1510,5 @@
   "python-math-modeling/20-digital-image-processing": {
     "title": "数字图像处理",
     "hash": "378521bf2421f5a9c6b10cb2db3adacbc65ca3364c3d1f4a0fa62b13ee7bae2f"
-  },
-  "english-news-reading/10-energy-of-thought": {
-    "title": "思考的能量：心智模型为什么要考虑代谢",
-    "hash": "2d9728dec8a8d7ff7925f5a7a17b9d18f9118f07a347ba723f4e50bc17a77652"
-  },
-  "vibe-coding/04-ai-mobile-apps": {
-    "title": "用 AI 做 iOS 与 Android 应用：Expo、云模拟器与 agent 自测",
-    "hash": "1f97f0fbde963e94d64b5ed7c5040d3eb01c786b4cdaacf6adff944eb5d9f9a7"
-  },
-  "campus-engineering-drawing/07-standard-and-common-parts": {
-    "title": "标准件和常用件",
-    "hash": "dbd76e0d8c173ca17a245c4f6be1ea88b04190ae611997a0a5309633f1351f5c"
   }
 }

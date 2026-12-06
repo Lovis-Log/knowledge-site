@@ -1,28 +1,6 @@
 [
   {
     "date": "2026-12-05",
-    "version": "1.11.22",
-    "features": [],
-    "content": [
-      {
-        "title": "外刊精读 · 思考的能量 / English Close Reading · The Energy of Thought",
-        "href": "/books/english-news-reading/10-energy-of-thought/",
-        "kind": "新增 / Added"
-      },
-      {
-        "title": "Vibe Coding Tutorials · 用 AI 开发 iOS 与 Android 应用 / Build iOS and Android Apps with AI",
-        "href": "/books/vibe-coding/04-ai-mobile-apps/",
-        "kind": "新增 / Added"
-      },
-      {
-        "title": "计算机工程制图 · 新增第 7 章标准件和常用件 / Engineering Drawing · Chapter 7 on Standard and Common Parts",
-        "href": "/books/campus-engineering-drawing/",
-        "kind": "新增 / Added"
-      }
-    ]
-  },
-  {
-    "date": "2026-12-05",
     "version": "1.11.21",
     "features": [
       {
