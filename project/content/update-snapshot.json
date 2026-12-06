@@ -43,6 +43,10 @@
     "title": "工程图样的表达方法",
     "hash": "fd1b77530ab396e0fcc15157a18321b109a06e2e99e45061e097d2b6cf57a83c"
   },
+  "campus-engineering-drawing/07-standard-and-common-parts": {
+    "title": "标准件和常用件",
+    "hash": "e8d99c9829aec12c284f594f916d443a7f5360965bee2f423492c56cfe35a0e9"
+  },
   "campus-linear-algebra-analytic-geometry/1-1-2-determinants-and-permutations": {
     "title": "1.1-1.2 二、三阶行列式、排列及其逆序数和对换",
     "hash": "27078959ca83754d98b6cb0568a2626da79d4ba42987126915fcf8cb751df3dd"
@@ -1095,6 +1099,10 @@
     "title": "巴黎扒窃团伙头目被判八年 雅思精读",
     "hash": "ec8d19b96d9bc1ed2937a78ab68b18f9ed1c346355daf7047e30833a3629ca7e"
   },
+  "english-news-reading/10-energy-of-thought": {
+    "title": "心智模型为何要考虑大脑代谢",
+    "hash": "ffeff964d7ac96083731b05fb97ded8300801a84161bd9bc8a5648fa0853e9a2"
+  },
   "mit-linear-algebra/00-interview-teaching": {
     "title": "Strang 谈教学：把数学讲成人能想明白的东西",
     "hash": "2f2f7e24c537aad9a1f78eef5484ea550bbed07a7135d8ef2fac296f5fc76d38"
@@ -1306,6 +1314,10 @@
   "vibe-coding/03-saas-ai-workflow": {
     "title": "用 AI 交付一个完整 SaaS：从规划、界面、后端到自动排错",
     "hash": "1b7925ffd10965bf1d2a2125ee52619b55cd40701f600c537ada2da91c383d18"
+  },
+  "vibe-coding/04-ai-mobile-apps": {
+    "title": "用 AI 做 iOS 与 Android 应用：计划、云端模拟器与代理自测",
+    "hash": "a16b5c75b8eb208ca5a53732370bf1835e17c81351d803cbf65bd5bd14f82058"
   },
   "campus-basic-physics/01-kinematics": {
     "title": "质点运动学",

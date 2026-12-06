@@ -1,6 +1,28 @@
 [
   {
     "date": "2026-12-06",
+    "version": "1.11.24",
+    "features": [],
+    "content": [
+      {
+        "title": "Vibe Coding Tutorials · 用 AI 开发 iOS 和 Android 应用 / Building iOS and Android Apps with AI",
+        "href": "/books/vibe-coding/04-ai-mobile-apps/",
+        "kind": "新增 / Added"
+      },
+      {
+        "title": "外刊精读 · 心智模型与大脑代谢 / English Close Reading · Models of the Mind and Brain Metabolism",
+        "href": "/books/english-news-reading/10-energy-of-thought/",
+        "kind": "新增 / Added"
+      },
+      {
+        "title": "计算机工程制图 · 标准件和常用件 / Engineering Drawing · Standard and Common Parts",
+        "href": "/books/campus-engineering-drawing/",
+        "kind": "新增 / Added"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-06",
     "version": "1.11.23",
     "features": [
       {
