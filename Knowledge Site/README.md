@@ -56,9 +56,9 @@ Knowledge Site/
 
 ## 外刊精读
 
-- 默认阅读稿为 `NN - slug.zh.md`，含英语原文与中文精读。中文译文为 `NN - slug.translation.md`。两份的章号、`slug` 和 frontmatter 一致。
+- 默认阅读稿为 `NN - slug.zh.md`，含英语全文与中文精读。逐段对应的完整中文译文为 `NN - slug.translation.md`。两份的章号、`slug` 和 frontmatter 一致。
 - 默认阅读稿使用八个二级标题，依次为「英语原文」「背景补充」「文章脉络」「地道表达」「术语与黑话补充」「长难句拆解」「雅思迁移」「口语延伸」。原文自带小标题与单句拆解使用三级标题。
-- 原文与译文的每个自然段以 `[1] `、`[2] ` 等开头。右方括号后留一个半角空格，原文与译文的段号逐段对应，跨小标题连续编号。
+- 原文与译文的每个自然段以 `[1] `、`[2] ` 等开头。右方括号后留一个半角空格，原文与译文的段号逐段对应，跨小标题连续编号。来源正文确有缺失时，标明实际覆盖范围。
 - 写作细则、起稿模板和验收示例见 `deeplearn-notes` 技能的 `references/ielts-reading.md`、`assets/ielts-note-template.md` 和 `references/ielts-examples.md`。
 
 ## `_book.md`
