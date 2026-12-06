@@ -12,6 +12,8 @@ const resume = args.includes("--resume");
 if (checkOnly && resume) throw new Error("Choose --check or --resume");
 const base = "https://lovismind.pages.dev";
 const wrangler = "node_modules/wrangler/bin/wrangler.js";
+const databaseLimit = 500_000_000;
+const databaseReserve = 30_000_000;
 const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8" }).trim();
 function run(file: string, args: string[], capture = false) {
   return execFileSync(file, args, { encoding: "utf8", stdio: capture ? "pipe" : "inherit" });
@@ -78,6 +80,14 @@ try {
     }
     let counts = contentCounts();
     if (counts?.total !== manifest.entries || counts.valid !== manifest.entries) {
+      const [retention] = queryProduction<{ total: number }>(
+        `SELECT count(DISTINCT version_id) AS total FROM content_entries WHERE version_id<>'${manifest.version}' AND (length(version_id)=32 OR length(version_id)=25)`,
+      );
+      if (retention.total > 2)
+        throw new Error("Back up and prune older production content versions before staging a new snapshot. See RELEASING.md.");
+      const { database_size: databaseSize } = JSON.parse(run(process.execPath, [wrangler, "d1", "info", "lovismind-auth-production", "--json"], true)) as { database_size: number };
+      if (!Number.isSafeInteger(databaseSize) || !Number.isSafeInteger(manifest.bytes) || databaseSize + Math.ceil(manifest.bytes * 1.15) + databaseReserve > databaseLimit)
+        throw new Error("Production D1 has insufficient room for the content snapshot and application writes; no import was attempted.");
       d1("execute", "DB", "--file", ".backend-build/content.sql");
       counts = contentCounts();
     } else console.log("Matching content is already complete; skipping database import.");
@@ -149,3 +159,5 @@ try {
   await lock.close();
   await unlink(lockPath);
 }
+
+if (!checkOnly) npm("content:retention:prepare");

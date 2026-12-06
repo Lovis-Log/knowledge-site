@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-06",
+    "version": "1.11.23",
+    "features": [
+      {
+        "zh": "更新内容前会检查数据库空间，降低网站更新期间登录或阅读中断的风险。",
+        "en": "Content releases now check database space to reduce sign-in and reading interruptions during updates."
+      }
+    ],
+    "content": []
+  },
+  {
     "date": "2026-12-05",
     "version": "1.11.21",
     "features": [

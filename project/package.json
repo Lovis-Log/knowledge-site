@@ -19,6 +19,8 @@
     "db:migrate": "wrangler d1 migrations apply DB --local",
     "content:export": "tsx scripts/export-content.ts",
     "content:import": "tsx scripts/import-content.ts",
+    "content:retention": "tsx scripts/content-retention.ts",
+    "content:retention:prepare": "tsx scripts/content-retention.ts prepare",
     "admin:init": "tsx scripts/init-admin.ts",
     "auth:migrate": "tsx scripts/migrate-password.ts",
     "test:auth": "tsx --test backend/tests/*.test.ts",

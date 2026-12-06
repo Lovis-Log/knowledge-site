@@ -143,7 +143,7 @@ Cloudflare Secret 设置及本地文件规则见 [Pages bindings / Secrets](http
 
 源文件继续由原加载器解析，不修改书名、分类、归属或编号。系统通用文案在 `lib/ui-language.ts`；目录和书目译名在 `lib/content-translations.ts`，随鉴权后的页面或内容接口下发。知识库内容变更后先构建、检查，再向目标环境导入内容并发布。
 
-旧内容版本不自动删除，以支持回滚。新版 Worker 绑定自身内容版本，仅修改 `content_current` 不会改变新版读取内容。部署与数据库恢复步骤见 [发布指南](../RELEASING.md#版本记录与恢复)。
+生产 D1 保留当前和上一内容版本以支持回滚，其余内容版本在私有 Google Drive 备份通过核对后清理。部署、归档和恢复步骤见 [发布指南](../RELEASING.md#内容版本备份与清理)。
 
 `scripts/maintenance.sql` 清理过期会话、已使用/过期重置凭据和过期限流计数，不删除审核记录。手动执行时明确选择环境，例如：
 

@@ -57,6 +57,7 @@ export async function exportContent() {
     JSON.stringify({
       version,
       entries: entries.length,
+      bytes: entries.reduce((total, [, value]) => total + Buffer.byteLength(value), 0),
       books: books.length,
       chapters: entries.length - 1,
     }),
