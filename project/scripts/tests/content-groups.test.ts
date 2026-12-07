@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getAllBooks, getLibrarySections } from "../../content/index";
+import { getAdjacentChapters, getAllBooks, getLibrarySections } from "../../content/index";
 import { chapterHeading, chapterNumberLabel, chapterPagerLabel } from "../../lib/chapter-label";
 
 test("campus course keeps explicit course and homework groups with independent numbering", () => {
@@ -22,6 +22,7 @@ test("campus course keeps explicit course and homework groups with independent n
   assert.equal(courses[0].slug, "00-course-introduction");
   assert.equal(courses.at(-1)?.slug, "24-definite-integrals");
   assert.equal(chapterNumberLabel(courses.at(-1)!), "24");
+  assert.equal(getAdjacentChapters(book.slug, "23-indefinite-integrals").next?.slug, "24-definite-integrals");
   assert.equal(chapterNumberLabel(courses[0]), "00");
   assert.deepEqual(
     homework.map((chapter) => chapterNumberLabel(chapter)),

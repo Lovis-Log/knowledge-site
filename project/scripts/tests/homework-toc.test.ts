@@ -18,7 +18,7 @@ function stripTopics(markdown: string): string {
 
 test("math homework outlines show each topic at its original question anchor", () => {
   const book = getAllBooks().find((item) => item.slug === "campus-mathematical-analysis")!;
-  const homework = book.chapters.filter((chapter) => chapter.group === "homework" && chapter.slug !== "31-classroom-quiz");
+  const homework = book.chapters.filter((chapter) => chapter.group === "homework" && /^\d+-homework-/.test(chapter.slug));
   assert.equal(homework.length, 8);
   for (const chapter of homework) {
     const body = chapter.versions.zh!.body;
@@ -40,6 +40,17 @@ test("math homework outlines show each topic at its original question anchor", (
   const quizOutline = buildHomeworkToc(quiz.versions.zh!.body, "zh");
   assert.deepEqual(quizOutline.filter((item) => item.depth === 2).map((item) => item.text), ["一、填空题", "二、计算与证明"]);
   assert.equal(quizOutline.filter((item) => item.depth === 3 && / · .+/.test(item.text)).length, 9);
+
+  for (const [slug, count] of [["34-classroom-quiz-01", 9], ["35-stage-assessment", 13]] as const) {
+    const assessment = book.chapters.find((chapter) => chapter.slug === slug)!;
+    assert.equal(assessment.group, "homework");
+    const body = assessment.versions.zh!.body;
+    const originalIds = new Set(buildToc(body, "zh").map((item) => item.id));
+    const questions = buildHomeworkToc(body, "zh").filter((item) => item.text.startsWith("题目 "));
+    assert.equal(questions.length, count, slug);
+    assert.ok(questions.every((item) => originalIds.has(item.id)), slug);
+    assert.equal(new Set(questions.map((item) => item.id)).size, count, slug);
+  }
 });
 
 test("linear algebra homework outlines keep the original numbering and include topics", () => {
@@ -118,9 +129,8 @@ test("C++ OJ outlines retain all lettered questions and their anchors", () => {
 test("physics homework groups questions with topics and retains every body anchor", () => {
   const book = getAllBooks().find((item) => item.slug === "campus-basic-physics")!;
   const homework = book.chapters.filter((chapter) => chapter.group === "homework");
-  assert.equal(homework.length, 9);
-
-  const counts = [15, 8, 12, 9, 17, 16, 14, 15, 15];
+  const counts = [15, 8, 12, 9, 17, 16, 14, 15, 15, 14];
+  assert.equal(homework.length, counts.length);
   for (const [index, chapter] of homework.entries()) {
     const body = chapter.versions.zh!.body;
     const originalIds = new Set(buildToc(body, "zh").map((item) => item.id));

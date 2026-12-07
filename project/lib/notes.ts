@@ -397,9 +397,12 @@ function loadBook(bookDir: string, folder: string): Book | null {
     else acc.translation = version;
   }
 
+  const groups = toChapterGroups(bookMeta.groups);
+  const groupOrder = new Map(groups?.map((group, index) => [group.id, index]));
+  const groupPosition = (group?: string) => groupOrder.get(group ?? "") ?? groupOrder.size;
   const chapters: Chapter[] = [...bySlug.values()]
     .filter((chapter) => Object.keys(chapter.versions).length > 0)
-    .sort((a, b) => a.number - b.number || a.slug.localeCompare(b.slug))
+    .sort((a, b) => groupPosition(a.group) - groupPosition(b.group) || a.number - b.number || a.slug.localeCompare(b.slug))
     .map((chapter) => ({
       slug: chapter.slug,
       number: chapter.number,
@@ -451,7 +454,7 @@ function loadBook(bookDir: string, folder: string): Book | null {
       ? String(bookMeta.content_type)
       : deriveContentType(chapters),
     studyPeriod: bookMeta.studyPeriod ? String(bookMeta.studyPeriod) : undefined,
-    groups: toChapterGroups(bookMeta.groups),
+    groups,
     chapters,
   };
 }
