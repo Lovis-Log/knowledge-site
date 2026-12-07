@@ -1,11 +1,12 @@
 import { build } from "esbuild";
-import { readdir, writeFile } from "node:fs/promises";
+import { readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { getAllBooks } from "../content/index";
 import { pickVersion } from "../lib/language";
 import { execFileSync } from "node:child_process";
 import { exportContent } from "./export-content";
 import { bookTitle } from "../lib/book-titles";
+import { preloadChapterFonts } from "./chapter-fonts";
 
 const { version } = await exportContent();
 const commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
@@ -30,12 +31,17 @@ async function collectRscPaths(directory: string, relative = "") {
   }
 }
 await collectRscPaths("out");
+const mediaFiles = (await readdir("out/_next/static/media")).sort();
 for (const book of getAllBooks()) {
   const href = `/books/${book.slug}/`;
   titles[href] = bookTitle(book);
   for (const chapter of book.chapters) {
     const zh = pickVersion(chapter.versions).title;
     titles[href + chapter.slug + "/"] = { zh, en: chapter.versions.en?.title ?? chapter.translation?.title ?? zh };
+    const file = join("out", "books", book.slug, chapter.slug, "index.html");
+    const html = await readFile(file, "utf8");
+    const preloaded = preloadChapterFonts(html, mediaFiles);
+    if (html !== preloaded) await writeFile(file, preloaded);
   }
 }
 // Keep older saved favorites readable after the two books were merged.

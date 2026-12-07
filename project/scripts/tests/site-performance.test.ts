@@ -10,6 +10,7 @@ import { LandingLibraryLink } from "../../components/landing/library-entry";
 import { Markdown } from "../../components/markdown";
 import { landingVolumes } from "../../components/landing/landing-copy";
 import { buildToc } from "../../lib/toc";
+import { preloadChapterFonts } from "../chapter-fonts";
 
 test("landing access preserves the trigger for focus return and keeps modified clicks native", () => {
   const destinations = ["/library/", "/register/", ...landingVolumes.map(({ href }) => href)];
@@ -93,5 +94,22 @@ test("outline links follow rendered headings with inline formatting and duplicat
     const outline = buildToc(body, lang);
     assert.equal(outline.length, titles.length * 2);
     assert.deepEqual(outline.map((item) => item.id), bodyIds);
+  }));
+});
+
+test("only dense chapters preload their available KaTeX fonts once", () => {
+  const main = "KaTeX_Main-Regular.abc.woff2";
+  const ams = "KaTeX_AMS-Regular.def.woff2";
+  const small = "KaTeX_Size1-Regular.xyz.woff2";
+  const files = [main, ams, small, "KaTeX_Main-Regular.doc", "other.woff2"];
+  fc.assert(fc.property(fc.integer({ min: 0, max: 180 }), fc.boolean(), fc.boolean(), (count, useAms, useSmall) => {
+    const body = '<span class="katex"></span>'.repeat(count) +
+      (useAms ? '<span class="amsrm"></span>' : "") + (useSmall ? '<span class="size1"></span>' : "");
+    const html = `<html><head></head><body>${body}</body></html>`;
+    const result = preloadChapterFonts(html, files);
+    assert.equal(result.slice(result.indexOf("<body>")), html.slice(html.indexOf("<body>")));
+    const hints = [...result.matchAll(/<link rel="preload" href="\/_next\/static\/media\/([^"]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(hints, count < 100 ? [] : [main, ...(useAms ? [ams] : []), ...(useSmall ? [small] : [])]);
+    assert.equal(preloadChapterFonts(result, files), result);
   }));
 });
