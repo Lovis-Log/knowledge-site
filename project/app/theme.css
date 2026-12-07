@@ -206,10 +206,6 @@ html[data-theme="dark"] .donate-modal__qr {
   background: #fff;
 }
 
-html[data-theme="dark"] .hero__rule {
-  background: linear-gradient(90deg, #323336 0%, #2c2d30 68%, transparent);
-}
-
 /* ---------- cards, paper edges and controls ---------- */
 
 html[data-theme="dark"] .continue {

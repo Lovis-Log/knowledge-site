@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-12-07",
+    "version": "1.11.26",
+    "features": [
+      {
+        "zh": "首页加载更轻，已登录时可直接进入书库。长篇公式减少浏览器渲染开销，篇内目录能正确跳转到带格式的标题。",
+        "en": "The home page loads fewer resources and gives signed-in readers direct access to the library. Formula-heavy chapters need less work in the browser, and outline links jump to formatted headings."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-07",
     "version": "1.11.25",
     "features": [],
     "content": [

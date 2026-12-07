@@ -23,6 +23,11 @@ type Account = {
 
 export function AccountMenu({ children }: { children?: ReactNode }) {
   const pathname = usePathname();
+  // The landing page has its own account and appearance controls.
+  return pathname === "/" ? null : <AccountControls pathname={pathname}>{children}</AccountControls>;
+}
+
+function AccountControls({ pathname, children }: { pathname: string; children?: ReactNode }) {
   const inLibrary = Boolean(pathname && !/^\/(?:login|register|reset-password)?\/?$/.test(pathname));
   const [open, setOpen] = useState(false);
   const [session, setSession] = useState<{ user: Account | null; owner?: string }>({ user: null });

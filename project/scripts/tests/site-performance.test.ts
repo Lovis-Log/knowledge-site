@@ -1,0 +1,97 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { readFile } from "node:fs/promises";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import fc from "fast-check";
+import { getPackedPageCatalog, getPageCatalog } from "../../content/catalog";
+import { packCatalog, unpackCatalog } from "../../content/catalog-storage";
+import { LandingLibraryLink } from "../../components/landing/library-entry";
+import { Markdown } from "../../components/markdown";
+import { landingVolumes } from "../../components/landing/landing-copy";
+import { buildToc } from "../../lib/toc";
+
+test("landing access preserves the trigger for focus return and keeps modified clicks native", () => {
+  const destinations = ["/library/", "/register/", ...landingVolumes.map(({ href }) => href)];
+  const activation = fc.record({
+    button: fc.integer({ min: 0, max: 2 }),
+    defaultPrevented: fc.boolean(),
+    altKey: fc.boolean(), ctrlKey: fc.boolean(), metaKey: fc.boolean(), shiftKey: fc.boolean(),
+  });
+  fc.assert(fc.property(fc.boolean(), fc.constantFrom(...destinations), activation, (signedIn, href, keys) => {
+    const trigger = { target: "", hasAttribute: () => false };
+    const opened: [string, HTMLAnchorElement][] = [];
+    let prevented = false;
+    const link = LandingLibraryLink({ signedIn, href, onOpen: (target, anchor) => opened.push([target, anchor]) });
+    assert.equal(link.props.href, href);
+    assert.equal(link.props.prefetch, false);
+    link.props.onClick({ ...keys, currentTarget: trigger, preventDefault: () => { prevented = true; } });
+    const dialog = !signedIn && !Object.values(keys).some(Boolean);
+    assert.equal(prevented, dialog);
+    assert.equal(opened.length, Number(dialog));
+    if (dialog) {
+      assert.equal(opened[0][0], href);
+      assert.equal(opened[0][1], trigger);
+    }
+  }), { numRuns: 500, examples: [[false, "/library/", {
+    button: 0, defaultPrevented: false, altKey: false, ctrlKey: false, metaKey: false, shiftKey: false,
+  }]] });
+});
+
+test("the homepage renders one account and language switch at every public entry", async () => {
+  const pages = await Promise.all(["index.html", "login/index.html", "register/index.html", "reset-password/index.html"]
+    .map(async (path) => [path, await readFile("out/" + path, "utf8")] as const));
+  for (const [path, html] of pages) {
+    const landing = path === "index.html";
+    assert.equal((html.match(/<button[^>]*class="site-nav__account"/g) ?? []).length, landing ? 0 : 1, path);
+    assert.equal((html.match(/<button[^>]*class="ui-language-toggle"/g) ?? []).length, landing ? 0 : 1, path);
+    if (landing) assert.match(html, /href="\/library\/"/);
+  }
+});
+
+test("packed catalogs preserve section order and shared book references", () => {
+  const full = getPageCatalog();
+  fc.assert(fc.property(fc.shuffledSubarray(full.sections), (sections) => {
+    const selection = { ...full, sections };
+    const catalog = unpackCatalog(packCatalog(selection));
+    assert.deepEqual(catalog, selection);
+    for (const section of catalog.sections) {
+      for (const book of [...section.books, ...section.preview, ...section.groups.flatMap((group) => group.books)]) {
+        assert.equal(book, catalog.books.find(({ slug }) => slug === book.slug));
+      }
+    }
+  }));
+  const chapter = full.books.find(({ chapters }) => chapters.length)!.chapters[0];
+  const book = full.books.find(({ chapters }) => chapters.includes(chapter))!;
+  const detail = unpackCatalog(getPackedPageCatalog({ book: book.slug, chapter: chapter.slug }));
+  assert.ok(detail.books[0].chapters.find(({ slug }) => slug === chapter.slug)?.versions.zh?.body ||
+    detail.books[0].chapters.find(({ slug }) => slug === chapter.slug)?.versions.en?.body);
+});
+
+test("prerendered inline and display formulas keep MathML, language anchors and escaped markup", () => {
+  fc.assert(fc.property(fc.constantFrom("zh", "en"), fc.boolean(), fc.nat(99), (lang, display, value) => {
+    const formula = `x_{${value}} = \\frac{${value}}{2}`;
+    const expression = display ? `$$\n${formula}\n$$` : `$${formula}$`;
+    const body = `## Formula\n\n${expression}\n\n<script>unexpected</script>`;
+    const html = renderToStaticMarkup(createElement(Markdown, { markdown: body, lang }));
+    assert.match(html, new RegExp(`id="${lang}-formula"`));
+    assert.match(html, /class="katex-mathml".*?<math[ >]/s);
+    assert.match(html, /class="katex-html" aria-hidden="true"/);
+    assert.ok(html.includes(`<annotation encoding="application/x-tex">${formula}</annotation>`));
+    assert.equal(html.includes('class="katex-display"'), display);
+    assert.ok(!html.includes("<script>"));
+  }));
+});
+
+test("outline links follow rendered headings with inline formatting and duplicate titles", () => {
+  const inline = fc.constantFrom("__main__", "`__main__`", "**function**", "[link](/library/)", "x &amp; y", "$x_2$");
+  fc.assert(fc.property(fc.constantFrom("zh", "en"), fc.array(inline, { minLength: 1, maxLength: 6 }), (lang, titles) => {
+    // All heading levels share one slug sequence, even levels outside the outline.
+    const body = titles.map((title) => `#### ${title}\n\n## ${title}\n\n### ${title}`).join("\n\n");
+    const html = renderToStaticMarkup(createElement(Markdown, { markdown: body, lang }));
+    const bodyIds = [...html.matchAll(/<h[23] id="([^"]+)">/g)].map((match) => match[1]);
+    const outline = buildToc(body, lang);
+    assert.equal(outline.length, titles.length * 2);
+    assert.deepEqual(outline.map((item) => item.id), bodyIds);
+  }));
+});

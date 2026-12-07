@@ -7,6 +7,7 @@ LovisMind — 从 Obsidian vault 发布的知识网站。Next.js 预生成页面
 ## 阅读与交流功能
 
 - 书库按现有分类展示书籍和章节，支持篇内目录、来源链接、字号调整，以及有对应版本时的阅读语言切换。
+- 篇内目录在静态构建时使用与正文相同的 Markdown 标题 ID，带代码、强调或重复名称的标题也可跳转。
 - 书籍和文章收藏与账号关联；继续阅读、阅读进度和阅读偏好保存在当前浏览器，不保证跨设备同步。
 - 留言板采用可自动增高的紧凑输入框，显示字数并支持中英文提示。发布限额为每账号每分钟 20 条，达到限额时保留草稿并显示重试倒计时；本人可删除留言，管理员可隐藏或恢复。
 - 新邀请码为 6 位不分组字母数字，大小写兼容；管理员列表长期显示邀请码并提供复制结果提示。旧长码仍可使用，只有哈希的历史记录无法回显。重置密码凭据仍仅展示一次。
@@ -31,7 +32,7 @@ LovisMind — 从 Obsidian vault 发布的知识网站。Next.js 预生成页面
 
 - Next.js 16（App Router，`output: 'export'` 静态导出，`trailingSlash: true`）
 - React 19 / TypeScript 5.9
-- react-markdown + remark-gfm + remark-math + rehype-katex + rehype-highlight + rehype-slug
+- react-markdown + remark-gfm + remark-math + KaTeX + rehype-highlight + rehype-slug
 - 全局 CSS 变量，无 Tailwind；Pages Worker + D1 提供运行时后端
 
 ## 本地开发

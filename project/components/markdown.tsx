@@ -1,8 +1,8 @@
-import ReactMarkdown, { type Options } from "react-markdown";
+import ReactMarkdown, { type ExtraProps, type Options } from "react-markdown";
 import { memo } from "react";
+import katex from "katex";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
-import rehypeKatex from "rehype-katex";
 import rehypeHighlight from "rehype-highlight";
 import rehypeSlug from "rehype-slug";
 import type { Lang } from "@/content/types";
@@ -56,7 +56,46 @@ function rehypeDropHomeworkTopics() {
   return (tree: unknown) => dropHomeworkTopicComments(tree);
 }
 
+function MathFormula({ tex, display = false }: { tex: string; display?: boolean }) {
+  const name = display ? "katex-display" : "katex";
+  const opening = `<span class="${name}">`;
+  const settings = { displayMode: display, trust: false, strict: "ignore" as const };
+  let html = "";
+  let errorMessage: string | undefined;
+  try {
+    html = katex.renderToString(tex, settings);
+  } catch (error) {
+    errorMessage = String(error);
+    try { html = katex.renderToString(tex, { ...settings, throwOnError: false }); }
+    catch { /* Keep the source expression visible if recovery fails. */ }
+  }
+  // Use both visual glyphs and MathML directly, keeping the outer element
+  // available to reading controls.
+  if (html.startsWith(opening) && html.endsWith("</span>")) {
+    return <span className={name} dangerouslySetInnerHTML={{ __html: html.slice(opening.length, -7) }} />;
+  }
+  return <span className="katex-error" style={{ color: "#cc0000" }} title={errorMessage}>{tex}</span>;
+}
+
+type MarkdownComponents = NonNullable<Options["components"]>;
+const inlineCode: NonNullable<MarkdownComponents["code"]> = ({ node, children, ...props }) => {
+  const classes = node?.properties.className;
+  return Array.isArray(classes) && classes.includes("math-inline")
+    ? <MathFormula tex={codeText(node)} />
+    : <code {...props}>{children}</code>;
+};
+
+function displayMath(node: ExtraProps["node"]) {
+  const child = node?.children[0];
+  const classes = child?.type === "element" && child.properties.className;
+  return child?.type === "element" && child.tagName === "code" &&
+    Array.isArray(classes) && classes.includes("language-math")
+    ? <MathFormula tex={codeText(child)} display />
+    : undefined;
+}
+
 const components: Options["components"] = {
+  code: inlineCode,
   strong: ({ node, children, ...props }) => {
     const label = codeText(node).trimStart();
     const cue = /^(?:定义|定理|引理|命题|推论|证明(?:思路)?|例题|解答|解|注意|提示|说明|结论)(?=$|[\s\d：:。．（(、])/u.test(label) ||
@@ -80,7 +119,7 @@ const components: Options["components"] = {
       </blockquote>
     );
   },
-  pre: ({ node, children, ...props }) => <CodeBlock code={codeText(node)} {...props}>{children}</CodeBlock>,
+  pre: ({ node, children, ...props }) => displayMath(node) ?? <CodeBlock code={codeText(node)} {...props}>{children}</CodeBlock>,
   img: ({ node: _node, src, alt, title }) => (
     <ZoomImage src={typeof src === "string" ? src : undefined} alt={alt} title={title} />
   ),
@@ -118,8 +157,11 @@ export function InlineMarkdown({ children }: { children: string }) {
   return (
     <ReactMarkdown
       remarkPlugins={[remarkMath]}
-      rehypePlugins={[rehypeKatex]}
-      components={{ p: ({ children }) => <span>{children}</span> }}
+      components={{
+        code: inlineCode,
+        pre: ({ node, ...props }) => displayMath(node) ?? <pre {...props} />,
+        p: ({ children }) => <span>{children}</span>,
+      }}
     >
       {children}
     </ReactMarkdown>
@@ -134,7 +176,6 @@ export const Markdown = memo(function Markdown({ markdown, lang, numberedParagra
     rehypeSlug,
     [rehypeLangIds, { lang }],
     [rehypeHighlight, { detect: false, ignoreMissing: true }],
-    rehypeKatex,
   ];
 
   return (

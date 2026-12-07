@@ -1,12 +1,9 @@
 import { NavigationFeedback } from "@/components/navigation-feedback";
 import { UiText } from "@/components/ui-text";
 import type { Metadata, Viewport } from "next";
-import "katex/dist/katex.min.css";
-import "highlight.js/styles/github.css";
 import "./fonts/plus-jakarta-sans/font.css";
 import "./globals.css";
 import "./reader-refinements.css";
-import "./campus-notes.css";
 import "./theme.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";

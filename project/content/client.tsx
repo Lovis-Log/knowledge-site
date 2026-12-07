@@ -3,10 +3,12 @@ import {
   createContext,
   useContext,
   useEffect,
+  useMemo,
   type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
 import type { Catalog } from "./types";
+import { unpackCatalog, type StoredCatalog } from "./catalog-storage";
 import { api } from "@/lib/api";
 import { navigateDocument } from "@/components/navigation-feedback";
 import { loginRedirectHref } from "@/components/session-recovery";
@@ -44,14 +46,15 @@ export function useContent() {
 }
 export function ProtectedContent({
   children,
-  catalog,
+  catalog: stored,
   recoverSessionInPage = false,
 }: {
   children: ReactNode;
-  catalog: Catalog;
+  catalog: StoredCatalog;
   recoverSessionInPage?: boolean;
 }) {
   const path = usePathname();
+  const catalog = useMemo(() => unpackCatalog(stored), [stored]);
   useEffect(() => {
     window.dispatchEvent(
       new CustomEvent("lovismind:catalog", { detail: catalog }),

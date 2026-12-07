@@ -1,5 +1,6 @@
 import { getAllBooks, getLibrarySections } from "./index";
 import type { Catalog, Chapter } from "./types";
+import { packCatalog } from "./catalog-storage";
 import { bookEnglish, taxonomyEnglish } from "@/lib/content-translations";
 
 function metadata(chapter: Chapter): Chapter {
@@ -30,9 +31,7 @@ export function getPageCatalog({
       : allBooks;
   const books = selected.map((item) => ({
     ...item,
-    chapters: item.chapters.map((entry) =>
-      entry.slug === chapter ? entry : metadata(entry),
-    ),
+    chapters: item.chapters.map((entry) => entry.slug === chapter ? entry : metadata(entry)),
   }));
   const bySlug = new Map(books.map((item) => [item.slug, item]));
   const pickBooks = (items: typeof books) =>
@@ -53,4 +52,8 @@ export function getPageCatalog({
       books.flatMap(({ slug }) => bookEnglish[slug] ? [[slug, bookEnglish[slug]]] : []),
     ),
   };
+}
+
+export function getPackedPageCatalog(options?: Parameters<typeof getPageCatalog>[0]) {
+  return packCatalog(getPageCatalog(options));
 }

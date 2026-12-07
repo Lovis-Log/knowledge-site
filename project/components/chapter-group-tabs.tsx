@@ -1,13 +1,18 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { useState, type KeyboardEvent, type ReactNode } from "react";
 import type { Book, Chapter, ChapterGroup } from "@/content/types";
 import { ChapterList } from "./chapter-list";
 import { UiText } from "./ui-text";
 
 type Group = ChapterGroup & { chapters: Chapter[] };
 
-export function ChapterGroupTabs({ book, groups, progress }: { book: Book; groups: Group[]; progress: ReadonlyMap<string, number> }) {
+export function ChapterGroupTabs({ book, groups, progress, summaries }: {
+  book: Book;
+  groups: Group[];
+  progress: ReadonlyMap<string, number>;
+  summaries: Record<string, ReactNode>;
+}) {
   const [selection, setSelection] = useState({ book: book.slug, group: groups[0]?.id });
   const active = groups.find((group) => selection.book === book.slug && group.id === selection.group) ?? groups[0];
   if (!active) return null;
@@ -54,7 +59,7 @@ export function ChapterGroupTabs({ book, groups, progress }: { book: Book; group
           hidden={active.id !== group.id}
           tabIndex={0}
         >
-          <ChapterList book={book} chapters={group.chapters} progress={progress} />
+          <ChapterList book={book} chapters={group.chapters} progress={progress} summaries={summaries} />
         </div>
       ))}
     </>

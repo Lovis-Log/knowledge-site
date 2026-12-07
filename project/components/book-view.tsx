@@ -12,8 +12,9 @@ import { useReadingState } from "@/lib/reading-state-client";
 import { formatAuthors, paddedNumber } from "@/lib/format";
 import { bookTitle } from "@/lib/book-titles";
 import { studyPeriodLabel } from "@/lib/study-period";
+import type { ReactNode } from "react";
 
-export default function BookView({ slug }: { slug: string }) {
+export default function BookView({ slug, summaries }: { slug: string; summaries: Record<string, ReactNode> }) {
   const { getBook, getLibrarySections, taxonomyEnglish, bookEnglish } =
     useContent();
   const { state } = useReadingState(slug);
@@ -108,15 +109,15 @@ export default function BookView({ slug }: { slug: string }) {
         </h2>
         {groups?.length ? (
           <>
-            <ChapterGroupTabs book={book} progress={progress} groups={groups} />
+            <ChapterGroupTabs book={book} progress={progress} groups={groups} summaries={summaries} />
             {ungrouped.length > 0 && (
               <div className="chapter-group">
-                <ChapterList book={book} progress={progress} chapters={ungrouped} />
+                <ChapterList book={book} progress={progress} chapters={ungrouped} summaries={summaries} />
               </div>
             )}
           </>
         ) : (
-          <ChapterList book={book} progress={progress} />
+          <ChapterList book={book} progress={progress} summaries={summaries} />
         )}
       </section>
     </div>

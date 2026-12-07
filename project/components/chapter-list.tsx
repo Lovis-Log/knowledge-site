@@ -1,21 +1,22 @@
 import { ReaderLink as Link } from "@/components/navigation-feedback";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Book, Chapter } from "@/content/types";
 import { pickVersion } from "@/lib/language";
 import { formatDate } from "@/lib/format";
 import { chapterNumberLabel } from "@/lib/chapter-label";
 import { studyPeriodLabel } from "@/lib/study-period";
-import { UiPair, UiText } from "@/components/ui-text";
-import { InlineMarkdown } from "@/components/markdown";
+import { UiText } from "@/components/ui-text";
 
 export function ChapterList({
   book,
   chapters = book.chapters,
   progress,
+  summaries,
 }: {
   book: Book;
   chapters?: Chapter[];
   progress: ReadonlyMap<string, number>;
+  summaries: Record<string, ReactNode>;
 }) {
   return (
     <ol className="chapter-list">
@@ -41,8 +42,8 @@ export function ChapterList({
                   <UiText zh={zh.title} en={en.title} />
                   {bilingual && <span className="badge">中 / EN</span>}
                 </span>
-                {(zh.summary || en.summary) && (
-                  <span className="chapter-row__summary"><UiPair zh={<InlineMarkdown>{zh.summary ?? ""}</InlineMarkdown>} en={<InlineMarkdown>{en.summary ?? ""}</InlineMarkdown>} /></span>
+                {summaries[chapter.slug] && (
+                  <span className="chapter-row__summary">{summaries[chapter.slug]}</span>
                 )}
               </span>
               <span className="chapter-row__meta">

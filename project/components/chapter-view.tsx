@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ChapterPager } from "@/components/chapter-pager";
 import { InlineMarkdown, Markdown } from "@/components/markdown";
 import { ReadingLayout } from "@/components/reading-layout";
-import { useMemo, useRef } from "react";
+import { useRef } from "react";
 import { useReadingState } from "@/lib/reading-state-client";
 import { useHighlightQueue } from "@/lib/reading-highlight-queue";
 import { ReadingHighlights } from "@/components/reading-highlights";
@@ -21,16 +21,17 @@ import { contentTypeLabel } from "@/lib/content-labels";
 import { tagLabel } from "@/lib/tag-labels";
 import { formatDate, paddedNumber } from "@/lib/format";
 import { chapterGroupOf, chapterHeading } from "@/lib/chapter-label";
-import { availableLangs, pickVersion } from "@/lib/language";
 import { studyPeriodLabel } from "@/lib/study-period";
-import { buildToc, buildHomeworkToc } from "@/lib/toc";
+import type { buildChapterOutline } from "@/lib/toc";
 
 export default function ChapterView({
   bookSlug,
   chapterSlug,
+  outline,
 }: {
   bookSlug: string;
   chapterSlug: string;
+  outline: ReturnType<typeof buildChapterOutline>;
 }) {
   const article = useRef<HTMLDivElement>(null);
   useLongChapterLayout(article, bookSlug, chapterSlug);
@@ -39,23 +40,7 @@ export default function ChapterView({
   const { getBook, getChapter, getAdjacentChapters } = useContent();
   const book = getBook(bookSlug);
   const chapter = getChapter(bookSlug, chapterSlug);
-  const outline = useMemo(() => {
-    if (!book || !chapter) return null;
-    const langs = availableLangs(chapter.versions);
-    const bilingual = langs.length > 1;
-    const translation = bilingual ? undefined : chapter.translation;
-    const hasHomeworkToc = chapter.group === "homework" ||
-      (book.slug === "campus-linear-algebra-analytic-geometry" && chapter.slug === "exercise-slides");
-    const toc = hasHomeworkToc ? buildHomeworkToc : buildToc;
-    return {
-      langs,
-      bilingual,
-      hasTranslation: Boolean(translation),
-      tocs: langs.map((lang) => ({ lang, items: toc(chapter.versions[lang]!.body, lang) })),
-      translationToc: translation ? toc(translation.body, "en") : [],
-    };
-  }, [book, chapter]);
-  if (!book || !chapter || !outline?.langs.length) notFound();
+  if (!book || !chapter || !outline.langs.length) notFound();
   const { langs, bilingual, hasTranslation, tocs, translationToc } = outline;
 
   const adjacent = getAdjacentChapters(bookSlug, chapterSlug);

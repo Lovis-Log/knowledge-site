@@ -1,6 +1,17 @@
-import GithubSlugger from "github-slugger";
 import katex from "katex";
-import { parseHomeworkTopic } from "./homework-topic";
+import rehypeSlug from "rehype-slug";
+import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import remarkParse from "remark-parse";
+import remarkRehype from "remark-rehype";
+import { unified } from "unified";
+import { dropHomeworkTopicComments, parseHomeworkTopic } from "./homework-topic";
+import type { Chapter } from "@/content/types";
+import { availableLangs } from "./language";
+
+const headingParser = unified().use(remarkParse).use(remarkGfm).use(remarkMath)
+  .use(remarkRehype, { allowDangerousHtml: true })
+  .use(() => dropHomeworkTopicComments).use(rehypeSlug);
 
 export interface TocItem {
   id: string;
@@ -10,19 +21,15 @@ export interface TocItem {
 }
 
 interface ScannedTocItem extends TocItem {
-  /** Heading text after inline-code markers are removed, before labels are normalised. */
-  raw: string;
   /** Optional short description written directly below the heading. */
   topic?: string;
 }
 
 /** Keep the body's generated heading ids: homework comments must never shift a slug. */
 function scanToc(markdown: string, lang: string): ScannedTocItem[] {
-  const slugger = new GithubSlugger();
   const items: ScannedTocItem[] = [];
   const lines = markdown.split("\n");
-  let inFence = false;
-  let inMathBlock = false;
+  const tree = headingParser.runSync(headingParser.parse(markdown));
 
   const topicAfter = (start: number): string | undefined => {
     let index = start;
@@ -30,33 +37,22 @@ function scanToc(markdown: string, lang: string): ScannedTocItem[] {
     return index < lines.length ? parseHomeworkTopic(lines[index]) : undefined;
   };
 
-  for (const [index, line] of lines.entries()) {
-    if (/^\s*(```|~~~)/.test(line)) {
-      inFence = !inFence;
-      continue;
-    }
-    if (inFence) continue;
-
-    if (/^\s*\$\$\s*$/.test(line)) {
-      inMathBlock = !inMathBlock;
-      continue;
-    }
-    if (inMathBlock) continue;
-
+  for (const heading of tree.children) {
+    if (heading.type !== "element" || (heading.tagName !== "h2" && heading.tagName !== "h3") ||
+        !heading.position || typeof heading.properties.id !== "string") continue;
+    const line = lines[heading.position.start.line - 1];
     const match = /^(#{2,3})\s+(.+?)\s*#*\s*$/.exec(line);
     if (!match) continue;
 
     const raw = match[2].replace(/`/g, "").trim();
     if (!raw) continue;
 
-    const slug = slugger.slug(raw);
     items.push({
-      id: `${lang}-${slug}`,
+      id: `${lang}-${heading.properties.id}`,
       text: plainInline(raw),
       html: renderInline(raw),
       depth: match[1].length === 2 ? 2 : 3,
-      raw,
-      topic: topicAfter(index + 1),
+      topic: topicAfter(heading.position.end.line),
     });
   }
 
@@ -190,4 +186,20 @@ export function buildToc(markdown: string, lang: string): TocItem[] {
     html,
     depth,
   }));
+}
+
+export function buildChapterOutline(book: string, chapter: Chapter) {
+  const langs = availableLangs(chapter.versions);
+  const bilingual = langs.length > 1;
+  const translation = bilingual ? undefined : chapter.translation;
+  const toc = chapter.group === "homework" ||
+    (book === "campus-linear-algebra-analytic-geometry" && chapter.slug === "exercise-slides")
+    ? buildHomeworkToc : buildToc;
+  return {
+    langs,
+    bilingual,
+    hasTranslation: Boolean(translation),
+    tocs: langs.map((lang) => ({ lang, items: toc(chapter.versions[lang]!.body, lang) })),
+    translationToc: translation ? toc(translation.body, "en") : [],
+  };
 }

@@ -2,18 +2,21 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import localFont from "next/font/local";
-import { ReaderLink as Link } from "../navigation-feedback";
+import dynamic from "next/dynamic";
 import { AccountIcon } from "@/components/account-icon";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UiLanguageToggle } from "@/components/ui-language-toggle";
 import { UiText } from "@/components/ui-text";
 import { api } from "@/lib/api";
 import { uiLabel } from "@/lib/ui-language";
-import { AuthModal, type AuthView } from "./auth-modal";
+import type { AuthView } from "./auth-modal";
+import { LandingLibraryLink } from "./library-entry";
 import { landingCopy as copy, landingFeatures, landingQuestions, landingVolumes } from "./landing-copy";
 import { landingAssets } from "@/lib/landing-assets";
 import { LandingStory } from "./landing-story";
 import styles from "./landing-redesign.module.css";
+
+const AuthModal = dynamic(() => import("./auth-modal").then(({ AuthModal }) => AuthModal));
 
 const headingSerif = localFont({
   src: "./fonts/noto-serif-sc-landing-500.woff2",
@@ -68,17 +71,14 @@ const reflectionTitleParts = pairedParts(copy.reflectionTitle.zh, copy.reflectio
 const reflectionDescriptionParts = pairedParts(copy.reflectionDescription.zh, copy.reflectionDescription.en, sentenceParts);
 
 export function LandingPage() {
-  const [authView, setAuthView] = useState<AuthView | null>(null);
-  const [authNext, setAuthNext] = useState<string | undefined>(undefined);
+  const [auth, setAuth] = useState<{ view: AuthView; trigger: HTMLElement; next?: string } | null>(null);
   const [signedIn, setSignedIn] = useState(false);
   const [hydrated, setHydrated] = useState(false);
-  const closeAuth = useCallback(() => { setAuthView(null); setAuthNext(undefined); }, []);
-  const openAuth = useCallback((view: AuthView, next?: string) => { setAuthNext(next); setAuthView(view); }, []);
+  const closeAuth = useCallback(() => setAuth(null), []);
   const root = useRef<HTMLDivElement>(null);
-  const openLibraryLogin = useCallback(() => openAuth("login", "/library/"), [openAuth]);
+  const openLibraryLogin = (href: string, trigger: HTMLAnchorElement) => setAuth({ view: "login", trigger, next: href });
 
   useEffect(() => {
-    // The shared header translates DOM attributes before this page hydrates.
     setHydrated(true);
     let live = true;
     const refresh = () => {
@@ -151,7 +151,7 @@ export function LandingPage() {
 
 
   function entrance(className: string) {
-    return <button type="button" className={className} onClick={openLibraryLogin}><UiText {...copy.enter} /><Arrow /></button>;
+    return <LandingLibraryLink className={className} signedIn={signedIn} onOpen={openLibraryLogin}><UiText {...copy.enter} /><Arrow /></LandingLibraryLink>;
   }
 
   return (
@@ -159,7 +159,7 @@ export function LandingPage() {
       <header className={styles.header}>
         <div className={`${styles.shell} ${styles.headerInner}`}>
           <a href="#top" className={styles.brand} {...uiLabel("LovisMind 首页", "LovisMind home")}>
-            <img src="/brand/lovismind-mark.png" width={36} height={36} alt="" /><span>LovisMind</span><span className={styles.brandDescription}><UiText zh="个人知识笔记" en="Lovis’s personal knowledge notes" /></span>
+            <img src="/brand/lovismind-mark-144.webp" width={36} height={36} alt="" /><span>LovisMind</span><span className={styles.brandDescription}><UiText zh="个人知识笔记" en="Lovis’s personal knowledge notes" /></span>
           </a>
           <nav className={styles.sectionNav} {...uiLabel("页面导航", "Page navigation")}>
             <a href="#vault-preview"><UiText zh="阅读方式" en="How to read" /></a>
@@ -168,9 +168,9 @@ export function LandingPage() {
           </nav>
           <div className={styles.headerActions}>
             <div className={styles.headerToggles}>{hydrated && <><ThemeToggle /><UiLanguageToggle /></>}</div>
-            <button type="button" className={styles.account} onClick={openLibraryLogin}>
+            <LandingLibraryLink className={styles.account} signedIn={signedIn} onOpen={openLibraryLogin}>
               <AccountIcon /><UiText zh={signedIn ? "书库" : "登录"} en={signedIn ? "Library" : "Sign in"} />
-            </button>
+            </LandingLibraryLink>
           </div>
         </div>
       </header>
@@ -181,10 +181,9 @@ export function LandingPage() {
           <p className={styles.heroDescription} data-landing-entry style={{ animationDelay: "160ms" }}><UiText {...copy.heroDescription} /></p>
           <div className={styles.actions} data-landing-entry style={{ animationDelay: "220ms" }}>
             {entrance(styles.primary)}
-            {!signedIn && <Link href="/register/" prefetch={false} className={styles.registerLink} onNavigate={(event) => {
-              event.preventDefault();
-              openAuth("register", "/library/");
-            }}><UiText {...copy.createAccount} /></Link>}
+            {!signedIn && <LandingLibraryLink href="/register/" className={styles.registerLink} onOpen={(_, trigger) => {
+              setAuth({ view: "register", trigger, next: "/library/" });
+            }}><UiText {...copy.createAccount} /></LandingLibraryLink>}
           </div>
           <noscript><p><a href="/login/"><UiText zh="登录" en="Sign in" /></a></p></noscript>
         </div>
@@ -224,18 +223,13 @@ export function LandingPage() {
                   <figcaption><div><h3><UiText {...volume.title} /></h3><p><UiText {...volume.description} /></p></div><Arrow /></figcaption>
                 </figure>
               );
-              return <Link href={volume.href} className={styles.collectionCard} key={volume.href} {...label}
-                prefetch={signedIn ? undefined : false}
-                onClick={(event) => {
-                  if (signedIn) return;
-                  event.preventDefault();
-                  openAuth("login", volume.href);
-                }}>
+              return <LandingLibraryLink href={volume.href} className={styles.collectionCard} key={volume.href} {...label}
+                signedIn={signedIn} onOpen={openLibraryLogin}>
                 {card}
-              </Link>;
+              </LandingLibraryLink>;
             })}
           </div>
-          <button type="button" className={styles.collectionLink} onClick={openLibraryLogin}><UiText zh="查看全部藏书" en="View all collections" /><Arrow /></button>
+          <LandingLibraryLink className={styles.collectionLink} signedIn={signedIn} onOpen={openLibraryLogin}><UiText zh="查看全部藏书" en="View all collections" /><Arrow /></LandingLibraryLink>
         </div>
       </section>
 
@@ -267,7 +261,7 @@ export function LandingPage() {
             <div><h2><UiText {...copy.closingTitle} /></h2><p><UiText {...copy.closingDescription} /></p></div>
             <div className={styles.actions}>
               {entrance(styles.goldButton)}
-              {!signedIn && <button type="button" className={styles.lightAction} onClick={() => openAuth("register")}><UiText {...copy.join} /><Arrow /></button>}
+              {!signedIn && <button type="button" className={styles.lightAction} onClick={(event) => setAuth({ view: "register", trigger: event.currentTarget })}><UiText {...copy.join} /><Arrow /></button>}
             </div>
           </div>
           <div className={styles.footerWordmark} aria-hidden="true">LovisMind<span>↗</span></div>
@@ -276,7 +270,7 @@ export function LandingPage() {
           </div>
         </div>
       </footer>
-      {authView && <AuthModal view={authView} next={authNext} onClose={closeAuth} />}
+      {auth && <AuthModal view={auth.view} next={auth.next} returnFocusTo={auth.trigger} onClose={closeAuth} />}
     </div>
   );
 }

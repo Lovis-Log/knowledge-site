@@ -6,7 +6,7 @@ type StoredSection = Omit<LibrarySection, "books" | "preview" | "groups"> & {
   preview: string[];
   groups: StoredGroup[];
 };
-type StoredCatalog = Omit<Catalog, "sections"> & {
+export type StoredCatalog = Omit<Catalog, "sections"> & {
   storageVersion: 1;
   sections: StoredSection[];
 };
@@ -25,11 +25,7 @@ export function packCatalog(catalog: Catalog): StoredCatalog {
   };
 }
 
-export function catalogResponseBody(body: string): string {
-  const stored = JSON.parse(body) as StoredCatalog | Catalog | null;
-  if (typeof stored !== "object" || !stored || !("storageVersion" in stored) || stored.storageVersion !== 1) return body;
-
-  // Keep the HTTP contract unchanged while storing each book only once in D1.
+export function unpackCatalog(stored: StoredCatalog): Catalog {
   const { storageVersion: _storageVersion, ...catalog } = stored;
   const books = new Map(catalog.books.map((book) => [book.slug, book]));
   const resolve = (slugs: string[]) => slugs.map((slug) => {
@@ -37,7 +33,7 @@ export function catalogResponseBody(body: string): string {
     if (!book) throw new Error(`Unknown book in stored catalog: ${slug}`);
     return book;
   });
-  return JSON.stringify({
+  return {
     ...catalog,
     sections: catalog.sections.map((section) => ({
       ...section,
@@ -45,5 +41,13 @@ export function catalogResponseBody(body: string): string {
       preview: resolve(section.preview),
       groups: section.groups.map((group) => ({ ...group, books: resolve(group.books) })),
     })),
-  } satisfies Catalog);
+  };
+}
+
+export function catalogResponseBody(body: string): string {
+  const stored = JSON.parse(body) as StoredCatalog | Catalog | null;
+  // Keep the HTTP contract unchanged while storing each book only once in D1.
+  return stored && typeof stored === "object" && "storageVersion" in stored && stored.storageVersion === 1
+    ? JSON.stringify(unpackCatalog(stored))
+    : body;
 }

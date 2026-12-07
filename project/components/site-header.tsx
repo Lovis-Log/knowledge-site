@@ -36,7 +36,7 @@ export function SiteHeader({ crumbs }: { crumbs: Record<string, Crumb[]> }) {
         <a href="/library/" className="brand" aria-describedby="brand-description">
           <img
             className="brand__mark"
-            src="/brand/lovismind-mark.png"
+            src="/brand/lovismind-mark-144.webp"
             alt=""
             width={30}
             height={30}

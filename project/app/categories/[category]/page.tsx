@@ -1,4 +1,4 @@
-import { getPageCatalog } from "@/content/catalog";
+import { getPackedPageCatalog } from "@/content/catalog";
 import { getLibrarySections } from "@/content";
 import { ProtectedContent } from "@/content/client";
 import CategoryView from "@/components/category-view";
@@ -13,7 +13,7 @@ export default async function Page({
 }) {
   const { category } = await params;
   return (
-    <ProtectedContent catalog={getPageCatalog({ category })}>
+    <ProtectedContent catalog={getPackedPageCatalog({ category })}>
       <CategoryView category={category} />
     </ProtectedContent>
   );

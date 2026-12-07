@@ -7,7 +7,7 @@ import styles from "./landing-redesign.module.css";
 
 function SceneImage({ index }: { index: number }) {
   const scene = landingScenes[index];
-  return <img src={scene.image} width={scene.width} height={scene.height} decoding="async" alt={scene.alt.zh} suppressHydrationWarning data-ui-alt-zh={scene.alt.zh} data-ui-alt-en={scene.alt.en} />;
+  return <img src={scene.image} width={scene.width} height={scene.height} loading="lazy" decoding="async" alt={scene.alt.zh} suppressHydrationWarning data-ui-alt-zh={scene.alt.zh} data-ui-alt-en={scene.alt.en} />;
 }
 
 export function LandingStory({ paused }: { paused: boolean }) {
@@ -45,7 +45,7 @@ export function LandingStory({ paused }: { paused: boolean }) {
     let context: { revert: () => void } | undefined;
     let languageObserver: MutationObserver | undefined;
     const element = root.current;
-    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
+    const start = () => Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
       if (!live) return;
       gsap.registerPlugin(ScrollTrigger);
       context = gsap.context(() => {
@@ -76,7 +76,16 @@ export function LandingStory({ paused }: { paused: boolean }) {
         if (live) { ScrollTrigger.refresh(); restoreInitialAnchor(); }
       });
     }).catch(() => { if (live) setEnabled(false); });
-    return () => { live = false; languageObserver?.disconnect(); context?.revert(); };
+    const observer = typeof IntersectionObserver === "function" && !location.hash
+      ? new IntersectionObserver((entries) => {
+        if (!live || !entries.some((entry) => entry.isIntersecting)) return;
+        observer?.disconnect();
+        void start();
+      }, { rootMargin: "240px 0px" })
+      : null;
+    if (observer) observer.observe(element);
+    else void start();
+    return () => { live = false; observer?.disconnect(); languageObserver?.disconnect(); context?.revert(); };
   }, [enabled]);
 
   return (
