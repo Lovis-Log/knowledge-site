@@ -13,22 +13,24 @@ test("campus course keeps explicit course and homework groups with independent n
     book.groups?.map((group) => group.heading),
     ["课程目录", "作业目录"],
   );
-  assert.equal(book.chapters.length, 33);
+  assert.equal(book.chapters.length, 36);
 
   const courses = book.chapters.filter((chapter) => chapter.group === "course");
   const homework = book.chapters.filter((chapter) => chapter.group === "homework");
-  assert.equal(courses.length, 24);
-  assert.equal(homework.length, 9);
+  assert.equal(courses.length, 25);
+  assert.equal(homework.length, 11);
   assert.equal(courses[0].slug, "00-course-introduction");
+  assert.equal(courses.at(-1)?.slug, "24-definite-integrals");
+  assert.equal(chapterNumberLabel(courses.at(-1)!), "24");
   assert.equal(chapterNumberLabel(courses[0]), "00");
   assert.deepEqual(
     homework.map((chapter) => chapterNumberLabel(chapter)),
-    ["01", "02", "03", "04", "05", "06", "07", "测验", "08"],
+    ["01", "02", "03", "04", "05", "06", "07", "测验", "08", "测验 1", "阶段测试"],
   );
   // The file order stays stable in `number`, but homework never reads as chapter 24.
   assert.deepEqual(
     homework.map((chapter) => chapter.number),
-    [24, 25, 26, 27, 28, 29, 30, 31, 32],
+    [24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 35],
   );
   assert.equal(homework[7].slug, "31-classroom-quiz");
   assert.equal(homework[8].slug, "32-homework-08");

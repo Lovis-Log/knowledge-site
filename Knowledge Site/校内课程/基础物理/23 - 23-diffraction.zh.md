@@ -2,12 +2,12 @@
 slug: "23-diffraction"
 title: "光的衍射"
 summary: "单缝衍射、瑞利判据、光栅衍射与布拉格条件。"
-updatedAt: "2026-11-19"
+updatedAt: "2026-12-07"
 content_type: "reference"
 group: "course"
 displayNumber: "23"
 tags: ["基础物理"]
-sources: [{"kind": "article", "title": "第23章 1-3节 光的衍射 单缝衍射 光学仪器分辨率.pdf", "url": "https://drive.google.com/file/d/1oeVhZ1n9enPGIlLUj3fXexo7_stpAfS9/view?usp=drivesdk"}, {"kind": "article", "title": "第23章 1-3节 光的衍射 单缝衍射 光学仪器分辨率(1).pdf", "url": "https://drive.google.com/file/d/1_JP3iyA8l9yhInvc5ObLhdwvPAhQPZZL/view?usp=drivesdk"}, {"kind": "article", "title": "第23章 5&7节 光栅衍射、晶体的X射线衍射.pdf", "url": "https://drive.google.com/file/d/1KRNMmrctLEZNkeg4Ty_ILcbMl2bSG-yT/view?usp=drivesdk"}]
+sources: [{"kind": "article", "title": "第23章 1-3节 光的衍射 单缝衍射 光学仪器分辨率.pdf", "url": "https://drive.google.com/file/d/1oeVhZ1n9enPGIlLUj3fXexo7_stpAfS9/view?usp=drivesdk"}, {"kind": "article", "title": "第23章 1-3节 光的衍射 单缝衍射 光学仪器分辨率(1).pdf", "url": "https://drive.google.com/file/d/1_JP3iyA8l9yhInvc5ObLhdwvPAhQPZZL/view?usp=drivesdk"}, {"kind": "article", "title": "第23章 5&7节 光栅衍射、晶体的X射线衍射.pdf", "url": "https://drive.google.com/file/d/1KRNMmrctLEZNkeg4Ty_ILcbMl2bSG-yT/view?usp=drivesdk"}, {"kind": "article", "title": "第23章 5&7节 光栅衍射、晶体的X射线衍射2.pdf", "url": "https://drive.google.com/file/d/1Tb_4MUsRIA6eEx1J3PAog2mZazme915-/view?usp=drivesdk"}]
 ---
 
 光通过有限孔径后，同一波面上各处发出的子波在观察点相干叠加，形成衍射图样。单缝衍射的包络决定光栅各级主极大的高低，圆孔衍射则限制成像系统的分辨能力。
@@ -510,33 +510,102 @@ $$
 
 ---
 
-## 23.7 晶体的 X 射线衍射（作业补充）
+### 23.5.11 例：白光光栅光谱的级次与重叠
 
-> 原件（第23章 5&7节，第 13 页）到例 23-4 结束，§23.7 无正文，以下按作业需要补写。
+白光（$400\sim760\ \mathrm{nm}$）垂直入射到透光缝宽 $a=10^{-4}\ \mathrm{cm}$ 的透射光栅上，第 3 级缺级，透镜焦距 $f=1\ \mathrm{m}$。求（1）光栅每厘米的缝数，（2）波长 $550\ \mathrm{nm}$ 的光在屏上呈现的各级谱线，（3）二级光谱的线宽度，（4）二级和三级光谱重叠的宽度。
 
-**模型**：把晶体中的一组平行晶面视为间距为 $d$ 的散射层（$d$ 为**晶面间距**，与光栅常数同符号但含义不同）。入射 X 射线与晶面的夹角称**掠射角** $\theta$（注意：不是与法线的夹角）。
+**解。** 第 3 级主极大与第 $k'$ 级单缝暗纹重合，因此 $3=(d/a)k'$。光栅有不透光间隔，所以 $d>a$，正整数 $k'$ 只能取 $1$ 或 $2$。原解取 $k'=1$，对应 $d=3a$。先按该取值解题，再看 $k'=2$ 的结果。
 
-**光程差**：比较相邻两晶面的散射光。较深一层的光要多走"进"和"出"各一段，每段为 $d\sin\theta$，故
+**（1）每厘米缝数。** $d=3\times10^{-4}\ \mathrm{cm}$，故每厘米约有 $1/d=3333$ 条缝。
 
-$$
-\delta=2d\sin\theta
-$$
+**（2）谱线级次。** 由 $|k|\lambda/d<1$ 得 $|k|\le5$，剔除缺级的 $\pm3$ 后，谱线在 $k=0,\pm1,\pm2,\pm4,\pm5$，两侧合计 9 条。
 
-**布拉格条件**：相长叠加给出
+**（3）二级光谱宽度。** 先用 $\sin\theta=k\lambda/d$ 找同一侧的紫端与红端，再用 $y=f\tan\theta$ 换算位置。对本题较大的角度，直接保留正切。
 
 $$
-2d\sin\theta=m\lambda,\qquad m=1,2,3,\ldots
+\theta_{2,\text{紫}}
+=\arcsin\frac{2\times400}{3000}\approx15.47^\circ,\qquad
+\theta_{2,\text{红}}
+=\arcsin\frac{2\times760}{3000}\approx30.44^\circ.
 $$
 
-**角度的三种说法**，做题时先认清给的是哪一个：
+$$
+\Delta y_2=f\left(\tan\theta_{2,\text{红}}-\tan\theta_{2,\text{紫}}\right)
+\approx0.31\ \mathrm m.
+$$
 
-- 掠射角 $\theta$（与晶面夹角）——布拉格公式直接用 $\sin\theta$；
-- 入射角 $i$（与晶面法线夹角）——$\sin\theta=\cos i$，公式写成 $2d\cos i=m\lambda$；
-- 散射角（入射线与衍射线之间的夹角）——等于 $2\theta$。
+**（4）二级和三级的重叠。** 原解先按光栅方程求三级紫端位置 $\theta_{3,\text{紫}}=\arcsin(3\times400/3000)\approx23.58^\circ$。它落在二级谱带内，从这里到二级红端的距离为
 
-**与光栅方程的区别**：$d\sin\theta=k\lambda$ 说的是"相邻两条缝"的光程差，$\theta$ 是相对入射方向的衍射角；$2d\sin\theta=m\lambda$ 说的是"相邻两个晶面"的光程差（往返各一次，故有因子 2），$\theta$ 是相对晶面的掠射角。
+$$
+f\left(\tan\theta_{2,\text{红}}-\tan\theta_{3,\text{紫}}\right)
+\approx0.15\ \mathrm m.
+$$
 
-**能发生衍射的条件**：$\sin\theta\le1$ 要求 $2d\ge m\lambda$，取 $m=1$ 得 $d\ge\lambda/2$，即晶面间距不能小于半波长——这是作业 09 选择题 5 的答案来源。[作业 09 · 光的衍射](/books/campus-basic-physics/homework-09/)
+这是只按光栅方程计算的几何重叠。对所有波长，三级方向同时满足 $a\sin\theta=\lambda$，恰为单缝第一暗纹。理想光栅在这些位置没有第三级主极大，因此实际两级谱线的重叠宽度为 $0$。
+
+![忽略缺级时第二级与第三级光栅光谱的几何位置](/course-materials/campus-basic-physics/figures/23-07.png)
+
+*图 23-7　按光栅方程示意三级光谱的位置。原解中的 $0.15\ \mathrm m$ 是这些位置与二级光谱的几何重叠。*
+
+**若第 3 级与单缝第二暗纹重合。** 此时 $k'=2$，$d=1.5a=1500\ \mathrm{nm}$，每厘米约 $6667$ 条缝。对 $550\ \mathrm{nm}$ 光，$d/\lambda\simeq2.73$，屏上出现 $k=0,\pm1,\pm2$ 共 5 条。二级光谱的紫端在 $\sin\theta=800/1500$，而红端 $760\ \mathrm{nm}$ 已超过二级上限 $750\ \mathrm{nm}$。波长从下方趋近 $750\ \mathrm{nm}$ 时，$f\tan\theta$ 在理想几何模型中无界。实际收到的二级谱宽取决于透镜和屏的接收范围。三级主极大仍与单缝暗纹重合，实际两级谱线重叠宽度仍为 $0$。
+
+---
+
+## 23.7 晶体的 X 射线衍射
+
+### 23.7.1 伦琴射线
+
+1895 年，德国物理学家伦琴在做阴极射线实验时，偶然发现一种穿透力极强的射线：它能使荧光物质发光、使空气电离、使密封的底片感光。当时人们不清楚它的本质，伦琴把它命名为 **X 射线**（未知的射线）。一张著名的早期 X 射线照片拍下了他夫人的手，指骨和戒指的轮廓清晰可见。
+
+X 射线的波长只有 **0.1 nm 量级**，比可见光短得多，也远小于人工光栅的光栅常数（$10^{-5}\sim10^{-6}\ \mathrm{m}$）。普通光栅的周期远大于 X 射线波长，低级衍射的角间隔很小。晶体的周期与 X 射线波长相近，更适合观察其衍射。
+
+### 23.7.2 晶体是天然的三维光栅：劳厄实验
+
+晶体内部的原子（离子）按周期性排列，相邻原子间距也在 **0.1 nm 的数量级**，与 X 射线波长相仿。于是晶体本身就是一块现成的"三维光栅"，可以让 X 射线产生衍射。
+
+1912 年，劳厄（Laue）把 X 射线经铅板上的小孔准直后照射晶体，在底片上得到一组按晶体对称性规则排列的斑点，即**劳厄斑**。这个实验验证了 X 射线的波动性，并开辟了用衍射测定晶体结构的方法。
+
+### 23.7.3 布拉格公式
+
+1913 年，英国布拉格父子给出了一种简便可算的解释（1915 年父子二人共同获得诺贝尔物理学奖）：把晶体中一组平行的原子层看作间距为 $d$ 的**晶面**，每个原子都是子波源，向各方向散射；只有相邻晶面散射波相互加强的方向才出现强衍射。
+
+![布拉格公式的晶面散射与光程差](/course-materials/campus-basic-physics/figures/23-08.png)
+
+*图 23-8　射线 $b$ 在第二层晶面的 $D$ 点散射（$D$ 在 $A$ 正下方，$AD=d$）。从 $A$ 向 $b$ 的入射段、出射段分别作垂线，垂足为 $B$、$C$；$b$ 比 $a$ 多走 $BD+DC$，两段各为 $d\sin\theta$*
+
+上下两层散射光的光程差：
+
+$$
+\delta=BD+DC=2d\sin\theta
+$$
+
+图中 $AD=d$，$B$、$C$ 是 $A$ 在第二束入射线和出射线上的垂足。$AD$ 与两段射线间的锐角均为 $90^\circ-\theta$，所以 $BD=DC=d\sin\theta$。
+
+相干加强条件 $\delta=k\lambda$，即**布拉格公式**
+
+$$
+2d\sin\theta=k\lambda,\qquad k=1,2,3,\cdots
+$$
+
+- $d$：参与衍射的一组相邻晶面的间距；
+- $\theta$：**掠射角**，X 射线与**晶面**的夹角（不是与晶面法线的夹角）；
+- $k$：衍射级次。
+
+### 23.7.4 掠射角、入射角与散射角
+
+若题给角度是入射线与晶面**法线**的夹角 $i$，则因二者互余，
+
+$$
+\sin\theta=\cos i
+$$
+
+实验上，入射线与衍射线之间的夹角（散射角）为 $2\theta$：实验中可测量衍射峰对应的 $2\theta$，再取其一半代入布拉格条件。（相关计算见 [作业 09 · 光的衍射](/books/campus-basic-physics/homework-09/)。）
+
+### 23.7.5 与光栅方程的关系
+
+正入射时，相邻两缝的光程差由出射方向决定，为 $d\sin\theta$。比起上一层晶面，下一层晶面的散射光在入射和出射两段各多走 $d\sin\theta$，所以布拉格公式带有因子 $2$。这里的 $\theta$ 从晶面量起。
+
+**能发生衍射的条件**：$\sin\theta\le1$ 要求 $2d\ge k\lambda$，所以第一级出现需 $d\ge\lambda/2$。
 
 ---
 

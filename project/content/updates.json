@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-07",
+    "version": "1.11.25",
+    "features": [],
+    "content": [
+      {
+        "title": "工科数学分析 · 定积分与两份测验解析 / Engineering Mathematical Analysis · Definite Integrals and Two Assessment Solutions",
+        "href": "/books/campus-mathematical-analysis/",
+        "kind": "新增 / Added"
+      },
+      {
+        "title": "基础物理 · 光的偏振、偏振习题与衍射补充 / Basic Physics · Polarization, Practice Problems, and Diffraction",
+        "href": "/books/campus-basic-physics/",
+        "kind": "修订 / Revised"
+      }
+    ]
+  },
+  {
     "date": "2026-12-06",
     "version": "1.11.24",
     "features": [],

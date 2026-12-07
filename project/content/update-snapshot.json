@@ -1353,7 +1353,7 @@
   },
   "campus-basic-physics/23-diffraction": {
     "title": "光的衍射",
-    "hash": "8fed4faed9e10a4da94dd51cf52380bdc60cc516f7dc93d5cdcc1deb40f31366"
+    "hash": "c71dac88d7ed0a31dad046f2eac964b16192b986abe39fbb6d04fdb68f90faae"
   },
   "campus-basic-physics/homework-01": {
     "title": "第 1 次作业（质点运动学）",
@@ -1522,5 +1522,25 @@
   "python-math-modeling/20-digital-image-processing": {
     "title": "数字图像处理",
     "hash": "378521bf2421f5a9c6b10cb2db3adacbc65ca3364c3d1f4a0fa62b13ee7bae2f"
+  },
+  "campus-basic-physics/24-polarization": {
+    "title": "光的偏振",
+    "hash": "dc1a830bfefb75a4f2309d32187f1d0ba8efc18ea30ec798d74be59229d0ff64"
+  },
+  "campus-basic-physics/homework-10": {
+    "title": "第 10 次作业（光的偏振）",
+    "hash": "49633050d6d4d954dc53972e5ee1d73e70256c7d533a59d36371410dcb2847f3"
+  },
+  "campus-mathematical-analysis/24-definite-integrals": {
+    "title": "定积分的定义、判别和性质",
+    "hash": "7a303c715f1cd90a3be2fb88bf5a41bc4adf515273ce9629370d378bdc9cc301"
+  },
+  "campus-mathematical-analysis/34-classroom-quiz-01": {
+    "title": "课堂测验 1（极限与连续）",
+    "hash": "799cc9890c7fae340a25ceaa2b3bb77b86767e694e1e0699f0f256325a4d5e0c"
+  },
+  "campus-mathematical-analysis/35-stage-assessment": {
+    "title": "数学分析阶段测试",
+    "hash": "c78509fcc279ffde94962beb060b0ed8d94dd63e48c31ff64e85f88591cb4f67"
   }
 }
