@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import localFont from "next/font/local";
-import dynamic from "next/dynamic";
 import { AccountIcon } from "@/components/account-icon";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UiLanguageToggle } from "@/components/ui-language-toggle";
@@ -10,13 +9,12 @@ import { UiText } from "@/components/ui-text";
 import { api } from "@/lib/api";
 import { uiLabel } from "@/lib/ui-language";
 import type { AuthView } from "./auth-modal";
+import { LandingAuth } from "./auth-entry";
 import { LandingLibraryLink } from "./library-entry";
 import { landingCopy as copy, landingFeatures, landingQuestions, landingVolumes } from "./landing-copy";
 import { landingAssets } from "@/lib/landing-assets";
 import { LandingStory } from "./landing-story";
 import styles from "./landing-redesign.module.css";
-
-const AuthModal = dynamic(() => import("./auth-modal").then(({ AuthModal }) => AuthModal));
 
 const headingSerif = localFont({
   src: "./fonts/noto-serif-sc-landing-500.woff2",
@@ -75,6 +73,7 @@ export function LandingPage() {
   const [signedIn, setSignedIn] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const closeAuth = useCallback(() => setAuth(null), []);
+  const authProps = auth ? { view: auth.view, next: auth.next, returnFocusTo: auth.trigger, onClose: closeAuth } : null;
   const root = useRef<HTMLDivElement>(null);
   const openLibraryLogin = (href: string, trigger: HTMLAnchorElement) => setAuth({ view: "login", trigger, next: href });
 
@@ -168,7 +167,7 @@ export function LandingPage() {
           </nav>
           <div className={styles.headerActions}>
             <div className={styles.headerToggles}>{hydrated && <><ThemeToggle /><UiLanguageToggle /></>}</div>
-            <LandingLibraryLink className={styles.account} signedIn={signedIn} onOpen={openLibraryLogin}>
+            <LandingLibraryLink id="landing-account-entry" className={styles.account} signedIn={signedIn} onOpen={openLibraryLogin}>
               <AccountIcon /><UiText zh={signedIn ? "书库" : "登录"} en={signedIn ? "Library" : "Sign in"} />
             </LandingLibraryLink>
           </div>
@@ -270,7 +269,7 @@ export function LandingPage() {
           </div>
         </div>
       </footer>
-      {auth && <AuthModal view={auth.view} next={auth.next} returnFocusTo={auth.trigger} onClose={closeAuth} />}
+      {authProps && <LandingAuth {...authProps} />}
     </div>
   );
 }

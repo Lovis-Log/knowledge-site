@@ -88,6 +88,7 @@ const inlineCode: NonNullable<MarkdownComponents["code"]> = ({ node, children, .
 function displayMath(node: ExtraProps["node"]) {
   const child = node?.children[0];
   const classes = child?.type === "element" && child.properties.className;
+  // Keep display math and fenced math compatible with the previous renderer.
   return child?.type === "element" && child.tagName === "code" &&
     Array.isArray(classes) && classes.includes("language-math")
     ? <MathFormula tex={codeText(child)} display />

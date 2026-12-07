@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { UiText } from "@/components/ui-text";
 import { landingCopy, landingScenes } from "./landing-copy";
 import styles from "./landing-redesign.module.css";
@@ -10,45 +10,81 @@ function SceneImage({ index }: { index: number }) {
   return <img src={scene.image} width={scene.width} height={scene.height} loading="lazy" decoding="async" alt={scene.alt.zh} suppressHydrationWarning data-ui-alt-zh={scene.alt.zh} data-ui-alt-en={scene.alt.en} />;
 }
 
-export function LandingStory({ paused }: { paused: boolean }) {
-  const [enabled, setEnabled] = useState(false);
+const loadStoryMotion = () => Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+
+export function LandingStory({ paused, loadMotion = loadStoryMotion }: {
+  paused: boolean;
+  loadMotion?: typeof loadStoryMotion;
+}) {
+  const [motion, setMotion] = useState<Awaited<ReturnType<typeof loadStoryMotion>> | null>(null);
   const root = useRef<HTMLElement>(null);
   const initialAnchor = useRef<string | null>(null);
   const anchorRestored = useRef(false);
 
-  function restoreInitialAnchor() {
+  const restoreInitialAnchor = useCallback(() => {
     if (anchorRestored.current || initialAnchor.current === null) return;
     anchorRestored.current = true;
     if (!initialAnchor.current || location.hash !== initialAnchor.current) return;
     try { document.getElementById(decodeURIComponent(initialAnchor.current.slice(1)))?.scrollIntoView({ behavior: "instant" }); } catch { /* Ignore malformed fragment links. */ }
-  }
+  }, []);
 
   useEffect(() => {
     initialAnchor.current ??= location.hash;
-    let live = true;
+    let revision = 0;
+    let eligible: boolean | undefined;
+    let observer: IntersectionObserver | undefined;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const spacious = matchMedia("(min-width: 761px) and (min-height: 650px), (max-width: 760px) and (min-height: 720px)");
     const update = () => {
       const next = !paused && !reduced.matches && spacious.matches;
-      setEnabled(next);
-      if (!next) void document.fonts.ready.then(() => { if (live) restoreInitialAnchor(); });
+      if (eligible === next) return;
+      eligible = next;
+      const current = ++revision;
+      observer?.disconnect();
+      setMotion(null);
+      const restoreAnchor = () => {
+        void document.fonts.ready.then(() => { if (revision === current) restoreInitialAnchor(); });
+      };
+      if (!next) {
+        restoreAnchor();
+        return;
+      }
+      const start = () => {
+        if (revision !== current) return;
+        observer?.disconnect();
+        void loadMotion().then((loaded) => {
+          if (revision === current) setMotion(loaded);
+        }, restoreAnchor);
+      };
+      if (typeof IntersectionObserver === "function" && !location.hash && root.current) {
+        observer = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) start();
+        }, { rootMargin: "240px 0px" });
+        observer.observe(root.current);
+      } else {
+        start();
+      }
     };
     update();
     reduced.addEventListener("change", update);
     spacious.addEventListener("change", update);
-    return () => { live = false; reduced.removeEventListener("change", update); spacious.removeEventListener("change", update); };
-  }, [paused]);
+    return () => {
+      revision++;
+      observer?.disconnect();
+      reduced.removeEventListener("change", update);
+      spacious.removeEventListener("change", update);
+    };
+  }, [paused, loadMotion, restoreInitialAnchor]);
 
-  useEffect(() => {
-    if (!enabled || !root.current) return;
+  useLayoutEffect(() => {
+    if (!motion || !root.current) return;
     let live = true;
-    let context: { revert: () => void } | undefined;
-    let languageObserver: MutationObserver | undefined;
     const element = root.current;
-    const start = () => Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
-      if (!live) return;
+    const [{ gsap }, { ScrollTrigger }] = motion;
+    const context = gsap.context(() => {}, element);
+    try {
       gsap.registerPlugin(ScrollTrigger);
-      context = gsap.context(() => {
+      context.add(() => {
         const copies = gsap.utils.toArray<HTMLElement>(`[data-story-copy]`, element);
         const images = gsap.utils.toArray<HTMLElement>(`[data-story-image]`, element);
         const indicators = gsap.utils.toArray<HTMLElement>(`[data-story-indicator]`, element);
@@ -69,31 +105,27 @@ export function LandingStory({ paused }: { paused: boolean }) {
             .to(indicators[i + 1], { backgroundColor: "#825d1d", duration: .25 }, at + .2);
         }
         timeline.to({}, { duration: .55 });
-      }, element);
-      languageObserver = new MutationObserver(() => ScrollTrigger.refresh());
-      languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-ui-lang"] });
-      void document.fonts.ready.then(() => {
-        if (live) { ScrollTrigger.refresh(); restoreInitialAnchor(); }
       });
-    }).catch(() => { if (live) setEnabled(false); });
-    const observer = typeof IntersectionObserver === "function" && !location.hash
-      ? new IntersectionObserver((entries) => {
-        if (!live || !entries.some((entry) => entry.isIntersecting)) return;
-        observer?.disconnect();
-        void start();
-      }, { rootMargin: "240px 0px" })
-      : null;
-    if (observer) observer.observe(element);
-    else void start();
-    return () => { live = false; observer?.disconnect(); languageObserver?.disconnect(); context?.revert(); };
-  }, [enabled]);
+    } catch {
+      context.revert();
+      setMotion(null);
+      restoreInitialAnchor();
+      return;
+    }
+    const languageObserver = new MutationObserver(() => ScrollTrigger.refresh());
+    languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-ui-lang"] });
+    void document.fonts.ready.then(() => {
+      if (live) { ScrollTrigger.refresh(); restoreInitialAnchor(); }
+    });
+    return () => { live = false; languageObserver.disconnect(); context.revert(); };
+  }, [motion, restoreInitialAnchor]);
 
   return (
-    <section ref={root} id="vault-preview" className={styles.story} data-animated={enabled} aria-labelledby="story-title">
+    <section ref={root} id="vault-preview" className={styles.story} data-animated={Boolean(motion)} aria-labelledby="story-title">
       <div className={`${styles.storyIntro} ${styles.shell}`}>
         <h2 id="story-title"><UiText {...landingCopy.storyTitle} /></h2><p><UiText {...landingCopy.storyDescription} /></p>
       </div>
-      {enabled ? <div className={styles.storyTrack}>
+      {motion ? <div className={styles.storyTrack}>
         <div className={`${styles.storyStage} ${styles.shell}`}>
           <div className={styles.storyTextStack}>
             {landingScenes.map((scene, i) => <div className={styles.storyCopy} data-story-copy key={scene.image}>

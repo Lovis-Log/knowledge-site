@@ -25,7 +25,7 @@ test("landing access preserves the trigger for focus return and keeps modified c
     let prevented = false;
     const link = LandingLibraryLink({ signedIn, href, onOpen: (target, anchor) => opened.push([target, anchor]) });
     assert.equal(link.props.href, href);
-    assert.equal(link.props.prefetch, false);
+    assert.equal(link.props.prefetch, signedIn ? undefined : false);
     link.props.onClick({ ...keys, currentTarget: trigger, preventDefault: () => { prevented = true; } });
     const dialog = !signedIn && !Object.values(keys).some(Boolean);
     assert.equal(prevented, dialog);
@@ -39,7 +39,7 @@ test("landing access preserves the trigger for focus return and keeps modified c
   }]] });
 });
 
-test("the homepage renders one account and language switch at every public entry", async () => {
+test("the public HTML export omits the shared account chrome on the homepage", async () => {
   const pages = await Promise.all(["index.html", "login/index.html", "register/index.html", "reset-password/index.html"]
     .map(async (path) => [path, await readFile("out/" + path, "utf8")] as const));
   for (const [path, html] of pages) {
@@ -69,18 +69,36 @@ test("packed catalogs preserve section order and shared book references", () => 
     detail.books[0].chapters.find(({ slug }) => slug === chapter.slug)?.versions.en?.body);
 });
 
-test("prerendered inline and display formulas keep MathML, language anchors and escaped markup", () => {
-  fc.assert(fc.property(fc.constantFrom("zh", "en"), fc.boolean(), fc.nat(99), (lang, display, value) => {
+test("inline, display and fenced formulas keep MathML and language anchors", () => {
+  fc.assert(fc.property(fc.constantFrom("zh", "en"), fc.constantFrom("inline", "display", "fence"), fc.nat(99), (lang, mode, value) => {
     const formula = `x_{${value}} = \\frac{${value}}{2}`;
-    const expression = display ? `$$\n${formula}\n$$` : `$${formula}$`;
-    const body = `## Formula\n\n${expression}\n\n<script>unexpected</script>`;
+    const fence = String.fromCharCode(96).repeat(3);
+    const expression = mode === "inline" ? `$${formula}$`
+      : mode === "display" ? `$$\n${formula}\n$$` : `${fence}math\n${formula}\n${fence}`;
+    const body = `## Formula\n\n${expression}`;
     const html = renderToStaticMarkup(createElement(Markdown, { markdown: body, lang }));
     assert.match(html, new RegExp(`id="${lang}-formula"`));
     assert.match(html, /class="katex-mathml".*?<math[ >]/s);
     assert.match(html, /class="katex-html" aria-hidden="true"/);
-    assert.ok(html.includes(`<annotation encoding="application/x-tex">${formula}</annotation>`));
-    assert.equal(html.includes('class="katex-display"'), display);
-    assert.ok(!html.includes("<script>"));
+    const annotation = /<annotation encoding="application\/x-tex">([^<]+)<\/annotation>/.exec(html)?.[1];
+    assert.equal(annotation?.trim(), formula);
+    assert.equal(html.includes('class="katex-display"'), mode !== "inline");
+  }));
+});
+
+test("KaTeX renders invalid and untrusted expressions without interpreting embedded markup", () => {
+  fc.assert(fc.property(fc.nat(99), fc.boolean(), (value, display) => {
+    const invalid = `\\frac{<marker-${value}>`;
+    const unsafe = `\\href{javascript:marker${value}}{x} \\htmlClass{marker-${value}}{y}`;
+    for (const tex of [invalid, unsafe]) {
+      const body = display ? `$$\n${tex}\n$$` : `$${tex}$`;
+      const html = renderToStaticMarkup(createElement(Markdown, { markdown: body, lang: "zh" }));
+      assert.doesNotMatch(html, /<marker-\d+>|<a\b|class="marker-\d+"/);
+      if (tex === invalid) {
+        assert.match(html, /class="katex-error"/);
+        assert.ok(html.includes(`&lt;marker-${value}&gt;`));
+      }
+    }
   }));
 });
 

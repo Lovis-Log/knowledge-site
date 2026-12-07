@@ -27,6 +27,22 @@
 .sectionNav a:hover { color: var(--lm-gold-deep); }
 .landing .account { display: inline-flex; gap: 10px; align-items: center; justify-content: center; min-height: 44px; padding: 0 19px; border: 1px solid #cfc3b0; border-radius: 4px; background: transparent; color: inherit; font-size: .9375rem !important; font-weight: 650; }
 .account svg { width: 17px; height: 17px; }
+.authFallback {
+  position: fixed;
+  inset: auto 16px max(16px, env(safe-area-inset-bottom)) auto;
+  z-index: 50;
+  max-width: calc(100% - 32px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--lm-line);
+  border-radius: 4px;
+  background: var(--lm-paper);
+  box-shadow: 0 5px 24px #231a1824;
+}
+.authFallback a { text-decoration: underline; }
 .hero { position: relative; overflow: clip; min-height: min(880px, calc(100svh - 80px)); display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; padding-top: 64px; padding-bottom: 115px; }
 .heroCopy { position: relative; z-index: 2; padding-block: 30px; }
 .hero h1 { font: 500 clamp(26px, 2.65vw, 43px)/1.55 var(--serif); letter-spacing: -.04em; max-width: 14em; text-wrap: balance; margin: 0 0 20px; }
