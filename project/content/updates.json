@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-12-08",
+    "version": "1.11.28",
+    "features": [
+      {
+        "zh": "选中文章文字或公式后，可选择高亮或添加私有批注。点击正文虚线或公式旁的批注图标即可回看，笔记支持 Markdown 与数学公式。",
+        "en": "Select text or an equation to highlight it or leave a private annotation. Open saved notes from the dashed underline or equation icon. Notes support Markdown and math."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-08",
     "version": "1.11.27",
     "features": [
       {

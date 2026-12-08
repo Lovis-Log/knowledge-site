@@ -13,7 +13,7 @@ export type HighlightIndex = {
   domSegments: Segment[];
   byNode: ReadonlyMap<Node, Segment>;
   root: HTMLElement;
-  mode: HighlightIndexMode;
+  mode: HighlightIndexMode | "annotation";
 };
 
 /**
@@ -24,7 +24,8 @@ export type HighlightIndex = {
  */
 export function indexHighlightText(
   root: HTMLElement,
-  mode: HighlightIndexMode = "rendered",
+  mode: HighlightIndex["mode"] = "rendered",
+  formulaText?: (source: string) => string,
 ): HighlightIndex {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
     acceptNode: (node) => {
@@ -34,7 +35,7 @@ export function indexHighlightText(
       const formula = element.closest(".katex");
       if (formula) {
         if (mode === "legacy") return NodeFilter.FILTER_REJECT;
-        if (mode === "formula")
+        if (mode === "formula" || mode === "annotation")
           return node === formula ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
         // KaTeX keeps a clipped MathML copy for screen readers and rendered glyphs in
         // .katex-html. Index only the visible glyphs, otherwise every formula would be
@@ -55,8 +56,10 @@ export function indexHighlightText(
   const byNode = new Map<Node, Segment>();
   let text = "";
   for (const node of mode === "visual" ? visualOrder(nodes) : nodes) {
-    const value = node instanceof Text ? node.data
-      : formulaBoundary + (node.querySelector('annotation[encoding="application/x-tex"]')?.textContent ?? node.textContent) + formulaBoundary;
+    const source = node instanceof Text ? node.data
+      : node.querySelector('annotation[encoding="application/x-tex"]')?.textContent ?? node.textContent ?? "";
+    const value = node instanceof Text ? source
+      : formulaBoundary + (formulaText?.(source) ?? source) + formulaBoundary;
     if (!value.length) continue;
     const segment = { node, start: text.length, end: text.length + value.length };
     text += value;
@@ -132,7 +135,7 @@ export function highlightAnchor(
 
 // Search text in DOM order to locate even element boundary points. The same
 // segments carry their visual offsets, so crossing columns stays on this row.
-export function highlightSelection({ text, domSegments, mode }: HighlightIndex, range: Range, view: HighlightView): ReadingHighlight | null {
+export function selectionSpan({ domSegments }: HighlightIndex, range: Range) {
   let low = 0, high = domSegments.length;
   while (low < high) {
     const mid = (low + high) >>> 1;
@@ -153,8 +156,13 @@ export function highlightSelection({ text, domSegments, mode }: HighlightIndex, 
   if (!first || !last || low <= firstIndex) return null;
   const start = first.start + (range.startContainer === first.node ? range.startOffset : 0);
   const end = range.endContainer === last.node ? last.start + range.endOffset : last.end;
-  const mark = highlightAnchor(view, text, Math.min(start, end), Math.max(start, end));
-  return mark && mode === "visual" ? { ...mark, format: 1 } : mark;
+  return { start: Math.min(start, end), end: Math.max(start, end) };
+}
+
+export function highlightSelection(index: HighlightIndex, range: Range, view: HighlightView): ReadingHighlight | null {
+  const span = selectionSpan(index, range);
+  const mark = span && highlightAnchor(view, index.text, span.start, span.end);
+  return mark && index.mode === "visual" ? { ...mark, format: 1 } : mark;
 }
 
 export function highlightBetween(
@@ -196,7 +204,7 @@ export function locateHighlight(index: HighlightIndex, mark: Anchor) {
   return start < 0 ? null : { start, end: start + mark.quote.length };
 }
 
-function rangesForSpan(index: HighlightIndex, start: number, end: number) {
+export function rangesForSpan(index: HighlightIndex, start: number, end: number) {
   const ranges: Range[] = [];
   const { segments } = index;
   let low = 0, high = segments.length;

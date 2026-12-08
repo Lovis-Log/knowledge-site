@@ -34,6 +34,7 @@ export default function ChapterView({
   outline: ReturnType<typeof buildChapterOutline>;
 }) {
   const article = useRef<HTMLDivElement>(null);
+  const annotationSlot = useRef<HTMLDivElement>(null);
   useLongChapterLayout(article, bookSlug, chapterSlug);
   const { state, account, authExpired, failed, refresh } = useReadingState(bookSlug, chapterSlug);
   const queue = useHighlightQueue(account, bookSlug, chapterSlug);
@@ -141,7 +142,10 @@ export default function ChapterView({
           )}
           <div className="chapter-controls">
             <ReadingToolbar langs={langs} hasTranslation={hasTranslation} />
-            <FavoriteButton book={book.slug} chapter={chapter.slug} />
+            <div className="chapter-personal-controls">
+              <FavoriteButton book={book.slug} chapter={chapter.slug} />
+              <div ref={annotationSlot} />
+            </div>
           </div>
         </header>
 
@@ -207,6 +211,7 @@ export default function ChapterView({
           )}
         </div>
         <ReadingHighlights key={book.slug + "/" + chapter.slug + "/" + (account ?? "")} root={article}
+          annotationSlot={annotationSlot} book={book.slug} chapter={chapter.slug}
           account={account} queue={queue} state={state} failed={failed}
           authExpired={authExpired || queue.problem === "auth"} refresh={refresh} />
         <SourceList sources={chapter.sources} />

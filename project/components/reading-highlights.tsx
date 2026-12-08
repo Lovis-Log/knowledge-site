@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
+import dynamic from "next/dynamic";
 import { highlightBetween, highlightRanges, highlightSelection, indexHighlightText } from "@/lib/highlight-anchor";
 import type { HighlightIndex, HighlightIndexMode } from "@/lib/highlight-anchor";
 import { drawMathHighlights, mathHighlightAt, type MathHighlightArea, type MathHighlightLayers } from "@/lib/highlight-geometry";
@@ -9,15 +10,22 @@ import type { HighlightQueueHandle } from "@/lib/reading-highlight-queue";
 import type { HighlightView, ReadingHighlight, ReadingState } from "@/lib/reading-state-types";
 import { uiLabel } from "@/lib/ui-language";
 import { UiText } from "./ui-text";
+import { annotationIdsAt, ReadingAnnotationMarks } from "./reading-annotation-marks";
+import { useChapterAnnotations } from "./use-chapter-annotations";
+
+const ReadingAnnotationPanel = dynamic(() => import("./reading-annotation-panel").then((module) => module.ReadingAnnotationPanel), { ssr: false });
 
 type Target = {
-  mark: ReadingHighlight;
+  mark: ReadingHighlight | null;
   remove: boolean;
   rect: DOMRect;
   range: Range;
   element: HTMLElement;
   ranges: Range[];
   atStart: boolean;
+  annotationRange?: Range;
+  excerpt?: string;
+  touch?: boolean;
 };
 type PaintedMark = { mark: ReadingHighlight; ranges: Range[]; element: HTMLElement; math: MathHighlightArea[] };
 type MathCaret = { node: Text; offset: number };
@@ -126,9 +134,12 @@ function sameRanges(a: readonly Range[], b: readonly Range[]) {
   });
 }
 
-export function ReadingHighlights({ root, account, queue, state, failed, authExpired, refresh }: {
+export function ReadingHighlights({ root, annotationSlot, account, book, chapter, queue, state, failed, authExpired, refresh }: {
   root: RefObject<HTMLDivElement | null>;
+  annotationSlot: RefObject<HTMLDivElement | null>;
   account?: string;
+  book: string;
+  chapter: string;
   queue: HighlightQueueHandle;
   state: ReadingState | null;
   failed?: boolean;
@@ -138,7 +149,13 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
   const [target, setTarget] = useState<Target | null>(null);
   const applying = useRef(false);
   const [revision, setRevision] = useState(0);
-  const button = useRef<HTMLButtonElement>(null);
+  const toolbar = useRef<HTMLDivElement>(null);
+  const [toolbarSize, setToolbarSize] = useState({ width: 0, height: 0 });
+  const [slot, setSlot] = useState<HTMLDivElement | null>(null);
+  const hitAreas = useRef<Parameters<typeof annotationIdsAt>[0]>([]);
+  const annotations = useChapterAnnotations(root, account, book, chapter, revision);
+  const annotationsRef = useRef(annotations);
+  annotationsRef.current = annotations;
   const painted = useRef<PaintedMark[]>([]);
   const savedLayers = useRef<MathHighlightLayers>(new Map());
   const previewLayers = useRef<MathHighlightLayers>(new Map());
@@ -146,6 +163,20 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
   const savedHighlights = state?.highlights;
   const activeElement = target?.element;
   const activeRanges = target?.remove ? undefined : target?.ranges;
+
+  useLayoutEffect(() => setSlot(annotationSlot.current), [annotationSlot]);
+  useLayoutEffect(() => {
+    const element = toolbar.current;
+    if (!element) return;
+    const measure = () => {
+      const { offsetWidth: width, offsetHeight: height } = element;
+      setToolbarSize((current) => current.width === width && current.height === height ? current : { width, height });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [Boolean(target)]);
 
   function getIndex(element: HTMLElement, mode: HighlightIndexMode = "visual") {
     let byMode = indexes.current.get(element);
@@ -204,6 +235,9 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
   const refreshRef = useRef(refresh);
   refreshRef.current = refresh;
   useEffect(() => {
+    if (annotations.authExpired && !authExpired) refreshRef.current();
+  }, [annotations.authExpired, authExpired]);
+  useEffect(() => {
     if (settled.current === queue.revision || queue.pending.length) return;
     settled.current = queue.revision;
     refreshRef.current();
@@ -252,19 +286,22 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
       if (!element || !focus) return;
       const index = getIndex(element);
       const mark = highlightBetween(index, drag.anchor, focus, element.dataset.highlightView as HighlightView);
-      if (!mark) return;
+      if (!mark && drag.anchor.node === focus.node && drag.anchor.offset === focus.offset) return;
       return { element, index, mark, focus, formula: drag.formula, atStart: point.clientX < drag.x };
     };
-    const showTarget = (element: HTMLElement, index: HighlightIndex, mark: ReadingHighlight, range: Range, atStart: boolean) => {
-      const ranges = highlightRanges(index, mark);
-      const existing = painted.current.find((item) => item.element === element &&
+    const showTarget = (element: HTMLElement, index: HighlightIndex, mark: ReadingHighlight | null, range: Range,
+      atStart: boolean, annotationRange: Range, touch = false) => {
+      const ranges = mark ? highlightRanges(index, mark) : [];
+      const existing = mark && painted.current.find((item) => item.element === element &&
         (sameAnchor(item.mark, mark) || sameRanges(item.ranges, ranges)));
       const rect = visibleSelectionRect(range, atStart);
       if (!rect) { clear(); return; }
-      setTarget({ mark: existing?.mark ?? mark, remove: Boolean(existing), rect, range, element, ranges, atStart });
+      setTarget({ mark: existing?.mark ?? mark, remove: Boolean(existing), rect, range, element, ranges, atStart,
+        annotationRange, excerpt: mark?.quote ?? annotationRange.toString().slice(0, 1000), touch });
     };
     const selected = () => {
-      if (mathFinished || document.activeElement === button.current) return;
+      if (mathFinished || toolbar.current?.contains(document.activeElement) ||
+          document.activeElement?.closest("[data-reading-annotation-panel]")) return;
       const selection = window.getSelection();
       if (!selection?.rangeCount || selection.isCollapsed) {
         setTarget((current) => current?.remove ? current : null);
@@ -280,11 +317,12 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
       if (!end) range.setEnd(element, element.childNodes.length);
       const index = getIndex(element);
       const mark = highlightSelection(index, range, element.dataset.highlightView as HighlightView);
-      if (!mark) { clear(); return; }
+      if (!mark && !range.toString().trim()) { clear(); return; }
       const atStart = selection.focusNode === raw.startContainer && selection.focusOffset === raw.startOffset;
-      showTarget(element, index, mark, range, atStart);
+      showTarget(element, index, mark, range, atStart, range, touchSelection);
     };
     let pointer: number | null = null;
+    let touchSelection = false;
     let queued = 0;
     let settle = 0;
     const cancelSelection = () => {
@@ -311,6 +349,13 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
       const view = viewFor(event.target);
       if (!view) return;
       const hitElement = event.target;
+      if (hitElement.closest("a")) return;
+      const annotations = annotationsRef.current;
+      const notes = annotationIdsAt(hitAreas.current, event.clientX, event.clientY);
+      if (notes.length && annotations.open(notes, null)) {
+        clear();
+        return;
+      }
       const ordered = painted.current.filter((item) => item.element === view)
         .sort((left, right) => left.mark.quote.length - right.mark.quote.length);
       for (const { mark, ranges, element, math } of ordered) {
@@ -321,7 +366,6 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
         if (!range) continue;
         const rect = visibleSelectionRect(range);
         if (rect) {
-          if (hitElement.closest("a")) event.preventDefault();
           setTarget({ mark, remove: true, rect, range, element, ranges, atStart: false });
         }
         return;
@@ -335,19 +379,23 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
         clear();
         clearMathPreview();
       } else if (event.shiftKey && !event.repeat && /^(Arrow|Home$|End$|Page)/.test(event.key)) {
+        touchSelection = false;
         mathFinished = false;
         clear();
       }
     };
     const onPointerDown = (event: PointerEvent) => {
-      if (button.current?.contains(event.target as Node)) return;
+      if (toolbar.current?.contains(event.target as Node) ||
+          (event.target instanceof Element && event.target.closest("[data-reading-annotation-panel], .reading-annotation-marks"))) return;
       cancelSelection();
       clear();
+      annotationsRef.current.clearSelectionNotice();
       drag = undefined;
       mathFinished = false;
       clearMathPreview();
       if (event.isPrimary && event.button === 0 && article.contains(event.target as Node)) {
         pointer = event.pointerId;
+        touchSelection = event.pointerType === "touch";
         const formula = event.pointerType === "mouse" && event.target instanceof Element
           ? event.target.closest(".katex-display .katex-html")
           : null;
@@ -359,7 +407,7 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
       cancelAnimationFrame(mathFrame);
       mathFrame = requestAnimationFrame(() => {
         const selection = mathSelection(event);
-        if (!selection) { clearMathPreview(); return; }
+        if (!selection?.mark) { clearMathPreview(); return; }
         if (mathMark && sameAnchor(mathMark, selection.mark)) return;
         const ranges = highlightRanges(selection.index, selection.mark);
         drawMathHighlights(previewLayers.current, [ranges]);
@@ -383,7 +431,11 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
       const range = new Range();
       range.setStart(selection.focus.node, selection.focus.offset);
       range.collapse(true);
-      showTarget(selection.element, selection.index, selection.mark, range, selection.atStart);
+      // The custom math drag follows visual row order. The annotation index
+      // treats the enclosing KaTeX node as one atom in either drag direction.
+      const annotationRange = new Range();
+      annotationRange.selectNodeContents(selection.formula);
+      showTarget(selection.element, selection.index, selection.mark, range, selection.atStart, annotationRange);
     };
     const onBlur = () => {
       pointer = null;
@@ -426,6 +478,7 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
         [...change.addedNodes, ...change.removedNodes].every((node) =>
           node instanceof Element && node.classList.contains("reading-math-highlight")))) return;
       indexes.current = new WeakMap();
+      annotationsRef.current.resetIndexes();
       clear();
       setRevision((value) => value + 1);
     });
@@ -451,7 +504,7 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
   }, [root]);
 
   function apply() {
-    if (!target || applying.current) return;
+    if (!target?.mark || applying.current) return;
     if (!account) {
       refresh();
       return;
@@ -460,6 +513,15 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
     queueMicrotask(() => { applying.current = false; });
     const { mark, remove } = target;
     if (queue.enqueue(remove ? { action: "remove-highlight", id: mark.id } : { action: "highlight", mark })) {
+      window.getSelection()?.removeAllRanges();
+      setTarget(null);
+    }
+  }
+
+  function startAnnotation(trigger: HTMLElement) {
+    if (!target?.annotationRange) return;
+    if (annotations.start(target.element, target.element.dataset.highlightView as HighlightView,
+      target.annotationRange, target.excerpt ?? "", trigger)) {
       window.getSelection()?.removeAllRanges();
       setTarget(null);
     }
@@ -475,21 +537,42 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
         : <UiText zh="高亮暂不可用，点击重试" en="Highlights unavailable. Tap to retry." />;
   const noticeAction = notice === "unavailable" ? refresh : notice === "rejected" ? queue.dismiss : queue.retry;
 
-  if (!target && !notice) return null;
-  return createPortal(<>
-    {target && (
-      <div className="reading-highlight-action" style={{
-        top: Math.max(8, Math.min(innerHeight - 44, target.rect.top > 48 ? target.rect.top - 42 : target.rect.bottom + 8)),
-        left: Math.max(8, Math.min(innerWidth - 44, target.atStart ? target.rect.left - 8 : target.rect.right - 8)),
-      }}>
-        <button ref={button} type="button" disabled={!account}
+  const showToolbar = typeof window !== "undefined" && target && annotations.panel?.mode !== "edit";
+  return <>
+    {slot && createPortal(<button ref={annotations.entryButton} type="button" className="reader-action reading-annotation-entry"
+      aria-haspopup="dialog" aria-expanded={annotations.opened} disabled={annotations.disabled}
+      onClick={(event) => { if (annotations.open(undefined, event.currentTarget)) setTarget(null); }}>
+      <UiText zh="批注" en="Annotations" />{annotations.count > 0 && <span> {annotations.count}</span>}
+    </button>, slot)}
+    <ReadingAnnotationMarks root={root} locations={annotations.locations} hitAreas={hitAreas}
+      onOpen={(ids, trigger) => { if (annotations.open(ids, trigger)) setTarget(null); }} />
+    {annotations.panel && <ReadingAnnotationPanel root={root} {...annotations.panel} />}
+    {(showToolbar || notice) && createPortal(<>
+    {showToolbar && (
+      <div ref={toolbar} className="reading-highlight-action reading-selection-tools" role="group"
+        {...uiLabel("选区操作", "Selection actions")}
+        data-touch={target.touch || undefined}
+        style={{
+          top: Math.max(8, Math.min(innerHeight - toolbarSize.height - 8,
+            target.rect.top > toolbarSize.height + 72 ? target.rect.top - toolbarSize.height - 6 : target.rect.bottom + 8)),
+          left: Math.max(8, Math.min(innerWidth - toolbarSize.width - 8, target.atStart ? target.rect.left - 8 : target.rect.right - 8)),
+        }}>
+        {target.mark && <button type="button" disabled={!account}
           onPointerDown={(event) => event.preventDefault()} onClick={apply}
           {...(target.remove ? uiLabel("移除高亮", "Remove highlight") : uiLabel("添加高亮", "Highlight text"))}>
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
             {target.remove ? <path d="M6 6l12 12M18 6 6 18" /> :
               <path d="m5 14 5 5m-6 1h7m7.5-16.5 2 2a1.5 1.5 0 0 1 0 2.1L12 16l-5 2 2-5 8.4-8.5a1.5 1.5 0 0 1 2.1 0Z" />}
           </svg>
-        </button>
+          <UiText zh={target.remove ? "移除高亮" : "高亮"} en={target.remove ? "Remove highlight" : "Highlight"} />
+        </button>}
+        {target.annotationRange && <button type="button" disabled={annotations.disabled} aria-haspopup="dialog"
+          onPointerDown={(event) => event.preventDefault()} onClick={(event) => startAnnotation(event.currentTarget)}>
+          <UiText zh="批注" en="Annotate" />
+        </button>}
+        {annotations.selectionTooLong && <span className="reading-selection-notice" role="status">
+          <UiText zh="请缩小批注选区。" en="Select a shorter passage to annotate." />
+        </span>}
       </div>
     )}
     {notice && (
@@ -505,5 +588,6 @@ export function ReadingHighlights({ root, account, queue, state, failed, authExp
         </span>
       </div>
     )}
-  </>, document.body);
+  </>, document.body)}
+  </>;
 }

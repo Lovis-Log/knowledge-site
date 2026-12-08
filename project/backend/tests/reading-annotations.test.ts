@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 
 import { hashPassword } from "../password";
-import type { ReadingAnnotation } from "../reading-annotations";
+import type { ReadingAnnotation } from "../../lib/reading-annotation-types";
 
 const origin = "https://annotations.test";
 const book = "agent-engineering";
@@ -281,6 +281,13 @@ test("writes are idempotent, stale revisions conflict, and deletion leaves a hid
     );
     assert.equal(mismatched.status, 400);
     assert.equal((await mismatched.json() as { code: string }).code, "INVALID_ANNOTATION");
+
+    const concurrentOp = crypto.randomUUID();
+    const concurrent = await Promise.all([1, 2].map(() => f.reader.call(
+      "/api/reading-annotations", createPayload({ operationId: concurrentOp }),
+    )));
+    assert.deepEqual(concurrent.map(({ status }) => status).sort(), [200, 400]);
+    assert.equal((await (await f.reader.call(path)).json() as { annotations: unknown[] }).annotations.length, 1);
   } finally {
     await f.mf.dispose();
   }

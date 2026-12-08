@@ -10,6 +10,7 @@ import {
   type RefObject,
 } from "react";
 import { createPortal } from "react-dom";
+import { annotationMarkdownLimit } from "@/lib/reading-annotation-types";
 import { uiLabel } from "@/lib/ui-language";
 import { AnnotationMarkdown } from "./markdown";
 import { UiText } from "./ui-text";
@@ -39,7 +40,6 @@ type Frame = {
   sheetHeight: number;
 };
 
-const MARKDOWN_LIMIT = 6000;
 const encoder = typeof TextEncoder === "undefined" ? null : new TextEncoder();
 
 function byteLength(value: string) {
@@ -59,17 +59,17 @@ const viewText: Record<AnnotationPanelItem["view"], [string, string]> = {
 };
 
 const statusText: Record<AnnotationPanelStatus, [string, string]> = {
-  pending: ["同步中", "Syncing"],
+  pending: ["待同步", "Pending sync"],
   conflict: ["有冲突", "Conflict"],
   error: ["未保存", "Not saved"],
 };
 
 const noticeText: Record<AnnotationPanelNotice, [string, string]> = {
-  pending: ["标注正在同步…", "Syncing annotations…"],
-  conflict: ["这条标注在别处有更新。", "This annotation changed elsewhere."],
-  error: ["标注暂时无法保存。", "Annotations can’t be saved right now."],
-  loading: ["正在加载标注…", "Loading annotations…"],
-  limit: ["同步队列已满，请稍后重试。", "The sync queue is full. Try again shortly."],
+  pending: ["批注待同步。联网后会自动重试。", "Annotation pending. Sync resumes when you’re online."],
+  conflict: ["这条批注在别处有更新。你的改动已保留。", "This annotation changed elsewhere. Your edits have been kept."],
+  error: ["批注暂时无法保存。", "Annotations can’t be saved right now."],
+  loading: ["正在加载批注…", "Loading annotations…"],
+  limit: ["请输入批注内容，并注意字节上限。", "Enter an annotation within the byte limit."],
 };
 
 const BackIcon = () => (
@@ -139,9 +139,9 @@ export function ReadingAnnotationPanel({
 
   const markdown = draft?.markdown ?? selected?.markdown ?? "";
   const excerpt = draft?.excerpt ?? selected?.excerpt ?? "";
-  const isNew = mode === "edit" && !selected;
+  const isNew = mode === "edit" && !draft?.editing;
   const bytes = byteLength(markdown);
-  const overLimit = bytes > MARKDOWN_LIMIT;
+  const overLimit = bytes > annotationMarkdownLimit;
   const showView = new Set(items.map((item) => item.view)).size > 1;
 
   useEffect(() => { setMounted(true); }, []);
@@ -273,9 +273,9 @@ export function ReadingAnnotationPanel({
     if (!overLimit) onSave();
   }
 
-  const heading = mode === "list" ? ["标注", "Annotations"]
-    : mode === "read" ? ["标注详情", "Annotation"]
-      : isNew ? ["新建标注", "New annotation"] : ["编辑标注", "Edit annotation"];
+  const heading = mode === "list" ? ["批注", "Annotations"]
+    : mode === "read" ? ["批注详情", "Annotation"]
+      : isNew ? ["新建批注", "New annotation"] : ["编辑批注", "Edit annotation"];
 
   const noticeCopy = notice ? noticeText[notice] : null;
   const emptyMarkdown = !markdown.trim();
@@ -288,18 +288,17 @@ export function ReadingAnnotationPanel({
       aria-modal="false"
       aria-labelledby={titleId}
       tabIndex={-1}
+      data-reading-annotation-panel=""
       data-mode={mode}
       style={frame?.side
         ? { left: frame.left, width: frame.width, top: frame.top, bottom: frame.bottom }
         : frame ? { bottom: frame.sheetBottom, maxHeight: frame.sheetHeight } : undefined}
     >
-      {!frame?.side && <span className={styles.handle} aria-hidden="true" />}
       <header className={styles.header}>
         <div className={styles.heading}>
-          <span className={styles.overline}><UiText zh="阅读标注" en="Reading annotations" /></span>
           <h2 className={styles.title} id={titleId}><UiText zh={heading[0]} en={heading[1]} /></h2>
         </div>
-        <button type="button" className={styles.close} onClick={onClose} {...uiLabel("关闭标注面板", "Close annotations")}>
+        <button type="button" className={styles.close} onClick={onClose} {...uiLabel("关闭批注面板", "Close annotations")}>
           <CloseIcon />
         </button>
       </header>
@@ -355,7 +354,7 @@ export function ReadingAnnotationPanel({
             </ul>
           ) : (
             <p className={styles.empty}>
-              <UiText zh="还没有标注。选中正文即可添加。" en="No annotations yet. Select text in the article to add one." />
+                <UiText zh="还没有批注。选中正文即可添加。" en="No annotations yet. Select text in the article to add one." />
             </p>
           )
         )}
@@ -364,7 +363,7 @@ export function ReadingAnnotationPanel({
           <>
             <button type="button" className={styles.back} onClick={onList}>
               <BackIcon />
-              <UiText zh="全部标注" en="All annotations" />
+              <UiText zh="全部批注" en="All annotations" />
             </button>
             <figure className={styles.excerptBlock}>
               <blockquote className={styles.quote}>{selected.excerpt.trim() || "…"}</blockquote>
@@ -387,13 +386,13 @@ export function ReadingAnnotationPanel({
             {!selected.located && (
               <p className={styles.warning}>
                 <UiText
-                  zh="这条标注暂时无法对应到正文位置，内容仍保留在下方。"
+                  zh="原文位置待确认。"
                   en="This annotation can’t be matched to its place in the article right now. Its note is kept below."
                 />
               </p>
             )}
             {emptyMarkdown ? (
-              <p className={styles.empty}><UiText zh="这条标注没有附注。" en="This annotation has no note." /></p>
+              <p className={styles.empty}><UiText zh="这条批注没有内容。" en="This annotation has no note." /></p>
             ) : (
               <div className={styles.markdownBody}>
                 <AnnotationMarkdown markdown={selected.markdown} />
@@ -403,7 +402,7 @@ export function ReadingAnnotationPanel({
         )}
 
         {mode === "read" && !selected && (
-          <p className={styles.empty}><UiText zh="请选择一条标注。" en="Choose an annotation to read." /></p>
+          <p className={styles.empty}><UiText zh="请选择一条批注。" en="Choose an annotation to read." /></p>
         )}
 
         {mode === "edit" && (
@@ -411,7 +410,7 @@ export function ReadingAnnotationPanel({
             {!isNew && (
               <button type="button" className={styles.back} onClick={onList}>
                 <BackIcon />
-                <UiText zh="全部标注" en="All annotations" />
+                <UiText zh="全部批注" en="All annotations" />
               </button>
             )}
             <div className={styles.excerptBlock}>
@@ -420,7 +419,7 @@ export function ReadingAnnotationPanel({
             </div>
 
             <div className={styles.editorBar}>
-              <div className={styles.segmented} role="group" {...uiLabel("编辑或预览标注", "Edit or preview annotation")}>
+              <div className={styles.segmented} role="group" {...uiLabel("编辑或预览批注", "Edit or preview annotation")}>
                 <button type="button" aria-pressed={!previewing} onClick={() => setPreviewing(false)}>
                   <UiText zh="编辑" en="Edit" />
                 </button>
@@ -442,7 +441,7 @@ export function ReadingAnnotationPanel({
               ) : (
                 <>
                   <label className={styles.label} htmlFor={markdownId}>
-                    <UiText zh="标注内容（支持 Markdown 与公式）" en="Annotation (Markdown and math supported)" />
+                    <UiText zh="批注内容（支持 Markdown 与公式）" en="Annotation (Markdown and math supported)" />
                   </label>
                   <textarea
                     ref={textareaRef}
@@ -461,8 +460,8 @@ export function ReadingAnnotationPanel({
               <div className={styles.counterRow}>
                 <span id={counterId} className={overLimit ? styles.counterOver : styles.counter}>
                   <UiText
-                    zh={`${bytes} / ${MARKDOWN_LIMIT} 字节`}
-                    en={`${bytes} / ${MARKDOWN_LIMIT} bytes`}
+                    zh={`${bytes} / ${annotationMarkdownLimit} 字节`}
+                    en={`${bytes} / ${annotationMarkdownLimit} bytes`}
                   />
                 </span>
                 {overLimit && (
@@ -478,10 +477,10 @@ export function ReadingAnnotationPanel({
 
       {mode === "read" && selected && !confirming && (
         <footer className={styles.actions}>
-          <button ref={deleteRef} type="button" className={`${styles.button} ${styles.danger}`} onClick={() => setConfirming(true)}>
+          <button ref={deleteRef} type="button" className={`${styles.button} ${styles.danger}`} disabled={selected.status === "pending"} onClick={() => setConfirming(true)}>
             <UiText zh="删除" en="Delete" />
           </button>
-          <button type="button" className={`${styles.button} ${styles.primary}`} onClick={onEdit}>
+          <button type="button" className={`${styles.button} ${styles.primary}`} disabled={selected.status === "pending"} onClick={onEdit}>
             <UiText zh="编辑" en="Edit" />
           </button>
         </footer>
@@ -496,7 +495,7 @@ export function ReadingAnnotationPanel({
             type="button"
             className={`${styles.button} ${styles.primary}`}
             onClick={onSave}
-            disabled={overLimit}
+            disabled={overLimit || emptyMarkdown}
           >
             <UiText zh="保存" en="Save" />
           </button>
@@ -505,7 +504,7 @@ export function ReadingAnnotationPanel({
 
       {confirming && (mode === "read" || mode === "edit") && (
         <div className={styles.confirm} role="alertdialog" aria-modal="false" aria-labelledby={confirmId}>
-          <p id={confirmId}><UiText zh="删除这条标注？删除后无法恢复。" en="Delete this annotation? It can’t be restored." /></p>
+          <p id={confirmId}><UiText zh="删除这条批注？删除后无法恢复。" en="Delete this annotation? It can’t be restored." /></p>
           <div className={styles.confirmActions}>
             <button
               ref={confirmRef}

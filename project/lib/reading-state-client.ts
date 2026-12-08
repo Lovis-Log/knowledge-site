@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { api, ApiError } from "./api";
 import { readLastRead, readProgress } from "./progress";
 import { flushAccountHighlights } from "./reading-highlight-queue";
+import { flushAccountAnnotations } from "./reading-annotations-client";
 import { classifyReadingFailure, readingRetryDelay } from "./reading-queue-policy";
 import type { ReadingProgressEntry, ReadingState } from "./reading-state-types";
 
@@ -222,6 +223,7 @@ export function useReadingState(book?: string, chapter?: string) {
         if (!active || requestId !== id) return;
         setSnapshot({ key, value: mergePending(value, book, chapter), account: value.account });
         flushAccountHighlights(value.account);
+        flushAccountAnnotations(value.account);
       } catch (error) {
         if (!active || requestId !== id) return;
         if (classifyReadingFailure(error) === "auth") {
@@ -253,6 +255,7 @@ export function useReadingState(book?: string, chapter?: string) {
             failed: true,
           }));
           flushAccountHighlights(user.id);
+          flushAccountAnnotations(user.id);
         } catch { /* The next attempt also rechecks the account. */ }
       }
     };

@@ -1,32 +1,11 @@
+import { annotationMarkdownLimit, type AnnotationAnchor, type ReadingAnnotation } from "../lib/reading-annotation-types";
+
 type Target = { book: string; chapter: string };
 type Fail = (status: number, code: string, message: string) => never;
 
-export type ReadingAnnotationView = "zh" | "en" | "translation";
-
-export type ReadingAnnotationAnchor = {
-  view: ReadingAnnotationView;
-  start: number;
-  quote: string;
-  prefix: string;
-  suffix: string;
-  format: 1;
-  heading?: string;
-};
-
-export type ReadingAnnotation = {
-  id: string;
-  anchor: ReadingAnnotationAnchor;
-  excerpt: string;
-  sourceVersion: string;
-  markdown: string;
-  revision: number;
-  createdAt: number;
-  updatedAt: number;
-};
-
 type AnnotationRow = {
   id: string;
-  view: ReadingAnnotationView;
+  view: AnnotationAnchor["view"];
   start: number;
   quote: string;
   prefix: string;
@@ -49,7 +28,6 @@ type OperationRow = {
 };
 
 const activeLimit = 100;
-const markdownLimit = 6000;
 const quoteLimit = 3000;
 const excerptLimit = 1000;
 const contextLimit = 32;
@@ -70,7 +48,7 @@ function utf8Length(value: string) {
 }
 
 function toAnnotation(row: AnnotationRow): ReadingAnnotation {
-  const anchor: ReadingAnnotationAnchor = {
+  const anchor: AnnotationAnchor = {
     view: row.view,
     start: row.start,
     quote: row.quote,
@@ -187,7 +165,7 @@ function parseCreate(data: Record<string, unknown>, fail: Fail) {
   if (typeof sourceVersion !== "string" || sourceVersion.length > sourceVersionLimit)
     return invalid(fail);
   const markdown = annotation.markdown;
-  if (typeof markdown !== "string" || utf8Length(markdown) > markdownLimit)
+  if (typeof markdown !== "string" || utf8Length(markdown) > annotationMarkdownLimit)
     return invalid(fail);
   return { id, view, start, quote, prefix, suffix, heading, excerpt, sourceVersion, markdown };
 }
@@ -218,6 +196,9 @@ async function create(
       )
         AND (SELECT COUNT(*) FROM reading_annotations
           WHERE user_id=? AND book=? AND chapter=? AND deleted=0) < ?
+        AND NOT EXISTS(
+          SELECT 1 FROM reading_annotation_operations WHERE user_id=? AND operation_id=?
+        )
       ON CONFLICT DO NOTHING
       RETURNING ${annotationColumns}
     `).bind(
@@ -225,6 +206,7 @@ async function create(
       note.heading, note.excerpt, note.sourceVersion, note.markdown, createdAt, createdAt, operationId,
       account, book, chapter, note.id,
       account, book, chapter, activeLimit,
+      account, operationId,
     ),
     recordOperation(db, account, operationId, note.id, "create", target, createdAt),
   ]);
@@ -368,7 +350,7 @@ export async function saveReadingAnnotation(
   if (data.action === "delete")
     return remove(db, account, target, id, revision, operationId, fail);
   const markdown = data.markdown;
-  if (typeof markdown !== "string" || utf8Length(markdown) > markdownLimit)
+  if (typeof markdown !== "string" || utf8Length(markdown) > annotationMarkdownLimit)
     return invalid(fail);
   return update(db, account, target, id, revision, markdown, operationId, fail);
 }

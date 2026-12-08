@@ -48,7 +48,53 @@ html body button.ui-language-toggle {
 .site-header .site-nav__destination .site-nav__icon { display: block; }
 .chapter-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 22px; }
 .chapter-controls .reading-toolbar { margin-top: 0; flex: 1 1 auto; }
-.chapter-controls > .favorite-control { margin-left: auto; flex: 0 0 auto; }
+.chapter-personal-controls { display: flex; align-items: flex-start; gap: 8px; margin-inline-start: auto; }
+.chapter-personal-controls .favorite-control { margin-block: 0; }
+.reading-annotation-entry { white-space: nowrap; }
+
+.reading-selection-tools { display: flex; align-items: flex-start; gap: 4px; }
+.reading-selection-tools button {
+  display: flex; justify-content: center; gap: 5px; width: auto;
+  min-width: 48px; padding-inline: 8px; white-space: nowrap;
+  font: 600 .78rem/1.2 var(--sans);
+}
+.reading-selection-notice {
+  position: absolute; inset: calc(100% + 6px) 0 auto auto; width: max-content; max-width: 220px;
+  padding: 6px 9px; border: 1px solid var(--line-strong); border-radius: 8px;
+  background: var(--page-sheet); color: var(--ink); font-size: .78rem; box-shadow: var(--lift-1);
+}
+.reading-selection-tools[data-touch] {
+  top: auto !important; left: 50% !important; bottom: calc(12px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+}
+.reading-selection-tools[data-touch] button { height: 44px; padding-inline: 12px; }
+.reading-selection-tools[data-touch] .reading-selection-notice { inset: auto 0 calc(100% + 6px) auto; }
+
+.reading-annotation-marks {
+  --reading-annotation-ink: #211e19;
+  position: fixed; inset: 0; z-index: 12; pointer-events: none; overflow: clip;
+}
+html[data-theme="dark"] .reading-annotation-marks { --reading-annotation-ink: #e6bc79; }
+.reading-annotation-line {
+  position: absolute; height: 8px; display: block; padding: 0; border: 0; background: none;
+  color: var(--reading-annotation-ink); touch-action: manipulation;
+}
+.reading-annotation-line::before { content: ""; position: absolute; inset: 1px 0 auto; border-top: 2px dashed currentColor; }
+button.reading-annotation-line { pointer-events: auto; }
+span.reading-annotation-line { opacity: .62; }
+.reading-annotation-formula {
+  position: absolute; width: 36px; height: 36px; display: grid; place-items: center;
+  padding: 0; border: 0; border-radius: 8px; background: transparent;
+  color: var(--reading-annotation-ink); pointer-events: auto; touch-action: manipulation;
+}
+.reading-annotation-formula svg { background: var(--page-sheet); border-radius: 3px; }
+.reading-annotation-formula:disabled { opacity: .62; pointer-events: none; }
+@media (pointer: coarse) {
+  .reading-annotation-formula { width: 44px; height: 44px; }
+}
+@media print {
+  .reading-annotation-marks, .reading-annotation-entry, .reading-selection-tools { display: none; }
+}
 .about__email + .copy-control { display: inline-flex; vertical-align: middle; margin-inline-start: 18px; }
 .about__email + .copy-control button { min-height: 34px; min-width: 68px; padding: 7px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--pill); color: var(--ink); font: 600 .78rem/1.2 var(--sans); box-shadow: 0 2px 6px #1b2b4507; transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease; }
 .about__email + .copy-control button:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--lift-1); }
@@ -243,9 +289,11 @@ html body :is(button, input[type="submit"], input[type="button"], .feature-tabs 
   .chapter-controls .reading-toolbar { min-width: 0; gap: 10px; }
   .chapter-controls .control-group { gap: 7px; }
   .chapter-controls .segmented__btn { min-width: 32px; padding: 7px 10px; }
-  .chapter-controls > .favorite-control { width: 86px; min-width: 0; margin-block: 0; justify-self: end; }
-  .chapter-controls > .favorite-control > button { max-width: 100%; }
-  .chapter-controls > .favorite-control > small { max-width: 100%; overflow-wrap: anywhere; }
+  .chapter-personal-controls { flex-direction: column; align-items: flex-end; width: 86px; min-width: 0; }
+  .chapter-personal-controls .favorite-control { max-width: 100%; }
+  .chapter-personal-controls .favorite-control > button { max-width: 100%; }
+  .chapter-personal-controls .favorite-control > small { max-width: 100%; overflow-wrap: anywhere; }
+  .reading-annotation-entry { max-width: 86px; padding-inline: 7px; }
   .book-header { grid-template-columns: 96px minmax(0,1fr); column-gap: 20px; row-gap: 16px; padding-block: 20px 18px; }
   .book-header > .book-cover { grid-row: 1; }
   .book-header__heading { align-self: center; }
