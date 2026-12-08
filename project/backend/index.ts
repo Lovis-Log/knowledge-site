@@ -1,4 +1,5 @@
 import { getReadingState, importReadingProgress, saveReadingState } from "./reading-state";
+import { getReadingAnnotations, saveReadingAnnotation } from "./reading-annotations";
 import {
   digest,
   equal,
@@ -811,6 +812,32 @@ async function api(request: Request, db: DB, path: string, env: AppEnv) {
       if (!target.chapter || !Object.hasOwn(FAVORITE_TITLES, favoritePath(book, target.chapter)))
         fail(404, "NOT_FOUND", "内容已下架 / Content unavailable");
       return json(await saveReadingState(db, user.id, { book, chapter: target.chapter }, data, fail));
+    }
+    fail(405, "METHOD_NOT_ALLOWED", "不支持此操作 / Method not allowed");
+  }
+  if (path === "/api/reading-annotations") {
+    const user = await requireUser(request, db);
+    const query = new URL(request.url).searchParams;
+    if (method === "GET") {
+      const target = favoriteTarget(query.get("book"), query.get("chapter") ?? "");
+      if (!target.chapter)
+        fail(400, "INVALID_TARGET", "请指定章节 / Chapter required");
+      const book = canonicalBook(target.book);
+      if (!Object.hasOwn(FAVORITE_TITLES, favoritePath(book, target.chapter)))
+        fail(404, "NOT_FOUND", "内容已下架 / Content unavailable");
+      return json(await getReadingAnnotations(db, user.id, { book, chapter: target.chapter }));
+    }
+    if (method === "POST") {
+      const data = await body(request);
+      const target = favoriteTarget(data.book, data.chapter);
+      const book = canonicalBook(target.book);
+      if (!target.chapter || !Object.hasOwn(FAVORITE_TITLES, favoritePath(book, target.chapter)))
+        fail(404, "NOT_FOUND", "内容已下架 / Content unavailable");
+      await limit(db, `annotations:${user.id}`, 240, 60, {
+        code: "ANNOTATION_RATE_LIMITED",
+        message: "批注保存较频繁，请稍后再试 / Saving annotations too frequently; please try again shortly",
+      });
+      return json(await saveReadingAnnotation(db, user.id, { book, chapter: target.chapter }, data, fail));
     }
     fail(405, "METHOD_NOT_ALLOWED", "不支持此操作 / Method not allowed");
   }

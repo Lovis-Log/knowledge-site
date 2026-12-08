@@ -6,7 +6,7 @@ import { digest, hashPassword } from '../password';
 async function fixture(enabled: boolean | null = true) {
     const mf = new Miniflare(convertV4MiniflareOptions({ modules: true, scriptPath: 'out/_worker.js', compatibilityDate: '2026-11-04', compatibilityFlags: ['nodejs_compat'], d1Databases: { DB: 'features' }, bindings: enabled === null ? {} : { ACCOUNT_CHANGE_PASSWORD_ENABLED: enabled ? '1' : '0', ACCOUNT_DELETE_ENABLED: enabled ? '1' : '0' }, serviceBindings: { ASSETS: () => new Response('PAGE') } }));
     const db = await mf.getD1Database('DB');
-    for (const file of ['0001_auth.sql', '0002_content.sql', '0003_reader_interactions.sql', '0004_recoverable_invites.sql', '0005_submissions.sql', '0006_community_replies.sql', '0007_reading_state.sql', '0008_account_thread_and_review_safety.sql', '0009_highlight_anchors_and_donation_records.sql', '0010_password_change_challenges.sql']) {
+    for (const file of ['0001_auth.sql', '0002_content.sql', '0003_reader_interactions.sql', '0004_recoverable_invites.sql', '0005_submissions.sql', '0006_community_replies.sql', '0007_reading_state.sql', '0008_account_thread_and_review_safety.sql', '0009_highlight_anchors_and_donation_records.sql', '0010_password_change_challenges.sql', '0011_reading_annotations.sql']) {
         const sql = await readFile('backend/migrations/' + file, 'utf8');
         for (const stmt of sql.split(/;(?=\s*(?:CREATE|ALTER|PRAGMA|DROP|$))/))
             if (stmt.trim())
