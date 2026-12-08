@@ -5,6 +5,8 @@ import { createAnnotationAnchor, indexAnnotations, resolveAnnotation, type Annot
 import { annotationEntries, useReadingAnnotations } from "@/lib/reading-annotations-client";
 import { annotationMarkdownLimit, type NewAnnotation } from "@/lib/reading-annotation-types";
 import type { HighlightView } from "@/lib/reading-state-types";
+import { setLanguage } from "./language-toggle";
+import { setReadingView } from "./reading-toolbar";
 import type { AnnotationLocation } from "./reading-annotation-marks";
 
 type Draft = {
@@ -13,8 +15,24 @@ type Draft = {
   editing: boolean;
   baseRevision?: number;
 };
-type Panel = { mode: "list"; ids?: string[] } | { mode: "read"; id: string } | { mode: "edit"; draft: Draft };
+type Panel = { mode: "list"; id?: string } | { mode: "edit"; draft: Draft };
 const encoder = new TextEncoder();
+
+function rangeElement(range: Range) {
+  const node = range.startContainer;
+  return node instanceof Element ? node : node.parentElement;
+}
+
+function fullExcerpt(ranges: readonly Range[]) {
+  let lastBlock: Element | null | undefined;
+  return ranges.map((range) => {
+    const element = rangeElement(range);
+    const block = element?.closest("p,li,dt,dd,td,th,pre,blockquote,h1,h2,h3,h4,h5,h6,.katex-display");
+    const separator = lastBlock && block !== lastBlock ? "\n" : "";
+    lastBlock = block;
+    return separator + range.toString();
+  }).join("").trim();
+}
 
 export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, account: string | undefined,
   book: string, chapter: string, revision: number) {
@@ -22,6 +40,7 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
   const entries = useMemo(() => annotationEntries(sync), [sync.notes, sync.writes, sync.auth]);
   const [panel, setPanel] = useState<Panel>();
   const [editorNotice, setEditorNotice] = useState<"limit" | "error">();
+  const [reveal, setReveal] = useState(0);
   const [locations, setLocations] = useState<AnnotationLocation[]>([]);
   const [selectionTooLong, setSelectionTooLong] = useState(false);
   const entryButton = useRef<HTMLButtonElement>(null);
@@ -29,7 +48,7 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
   const indexes = useRef(new WeakMap<HTMLElement, AnnotationIndex>());
   const draft = panel?.mode === "edit" ? panel.draft : undefined;
   const selection = draft?.selection;
-  const selectedId = panel?.mode === "read" ? panel.id : draft?.editing ? draft.selection.id : undefined;
+  const selectedId = panel?.mode === "list" ? panel.id : draft?.editing ? draft.selection.id : undefined;
   const selected = selectedId ? entries.get(selectedId) : undefined;
   const disabled = !account || sync.auth;
 
@@ -59,41 +78,48 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
     setLocations(locations);
   }, [root, entries, selection, indexOf, revision]);
 
-  const located = new Set(locations.map(({ id }) => id));
-  const items = [...entries.values()].sort((a, b) => a.note.anchor.view.localeCompare(b.note.anchor.view) ||
-    a.note.anchor.start - b.note.anchor.start || a.note.createdAt - b.note.createdAt);
-  const toItem = ({ note, status }: typeof items[number]) => ({
-    id: note.id, excerpt: note.excerpt, view: note.anchor.view, located: located.has(note.id), status,
-  });
-
-  function allowDiscard() {
-    if (!draft || draft.markdown === draft.selection.markdown) return true;
-    return window.confirm(document.documentElement.dataset.uiLang === "zh"
-      ? "舍弃尚未保存的批注改动？" : "Discard unsaved annotation changes?");
-  }
+  const located = useMemo(() => new Map(locations.map(({ id, ranges }) => [id, ranges])), [locations]);
+  const items = useMemo(() => {
+    const order = new Map(Array.from(root.current?.querySelectorAll<HTMLElement>("[data-highlight-view]") ?? [],
+      (element, index) => [element.dataset.highlightView, index]));
+    return [...entries.values()].filter(({ deleting }) => !deleting).sort(({ note: a }, { note: b }) => {
+      const byView = (order.get(a.anchor.view) ?? Infinity) - (order.get(b.anchor.view) ?? Infinity);
+      if (byView) return byView;
+      const first = located.get(a.id)?.[0];
+      const second = located.get(b.id)?.[0];
+      if (first && second) return first.compareBoundaryPoints(Range.START_TO_START, second) || a.createdAt - b.createdAt;
+      if (first || second) return first ? -1 : 1;
+      return a.anchor.start - b.anchor.start || a.createdAt - b.createdAt;
+    }).map(({ note, status }) => {
+      const ranges = located.get(note.id);
+      const excerpt = ranges && (!note.excerpt || note.excerpt.length >= 1000)
+        ? fullExcerpt(ranges) || note.excerpt : note.excerpt;
+      return { id: note.id, excerpt, view: note.anchor.view, createdAt: note.createdAt, located: Boolean(ranges), status };
+    });
+  }, [entries, located, root]);
+  const activeItem = items.find((item) => item.id === selectedId);
 
   function open(ids: string[] | undefined, trigger: HTMLElement | null) {
-    if (disabled || !allowDiscard()) return false;
+    if (disabled || draft) return false;
     opener.current = trigger ?? entryButton.current;
     setEditorNotice(undefined);
     setSelectionTooLong(false);
-    const available = ids?.filter((id) => entries.has(id));
-    setPanel(available?.length === 1 ? { mode: "read", id: available[0] } : { mode: "list", ids: available });
+    setPanel({ mode: "list", id: items.find(({ id }) => ids?.includes(id))?.id });
+    setReveal((value) => value + 1);
     return true;
   }
 
-  function close() {
-    if (!allowDiscard()) return;
+  function close(restoreFocus = true) {
     setPanel(undefined);
     setEditorNotice(undefined);
-    requestAnimationFrame(() => {
+    if (restoreFocus) requestAnimationFrame(() => {
       const target = opener.current?.isConnected ? opener.current : entryButton.current;
       target?.focus({ preventScroll: true });
     });
   }
 
   function start(element: HTMLElement, view: HighlightView, range: Range, excerpt: string, trigger: HTMLElement | null) {
-    if (disabled || !allowDiscard()) return false;
+    if (disabled || draft) return false;
     const anchored = createAnnotationAnchor(indexOf(element), view, range, excerpt);
     if (!anchored) {
       setSelectionTooLong(true);
@@ -114,6 +140,27 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
       selection: selected.note, markdown: selected.note.markdown, editing: true,
       baseRevision: selected.remote?.revision,
     } });
+  }
+
+  function goTo(mobile: boolean) {
+    if (!selected) return;
+    const range = located.get(selected.note.id)?.[0];
+    const element = range && rangeElement(range);
+    if (!range || !element?.isConnected) return;
+    const view = selected.note.anchor.view;
+    if (view === "translation") setReadingView("translation");
+    else {
+      if (document.documentElement.dataset.readingView === "translation") setReadingView("notes");
+      if (element.closest("[data-lang-block]")) setLanguage(view);
+    }
+    if (mobile) close(false);
+    requestAnimationFrame(() => {
+      const display = element.closest(".katex-display");
+      const box = display?.getBoundingClientRect() ?? range.getClientRects()[0] ?? element.getBoundingClientRect();
+      const header = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+      const offset = Math.max(header, 0) + Math.min(100, window.innerHeight * 0.12);
+      window.scrollTo({ top: window.scrollY + box.top - offset });
+    });
   }
 
   function save() {
@@ -142,7 +189,8 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
     }
     if (id !== selection.id) sync.discard(selection.id);
     setEditorNotice(undefined);
-    setPanel({ mode: "read", id });
+    setPanel({ mode: "list", id });
+    setReveal((value) => value + 1);
   }
 
   function remove() {
@@ -157,30 +205,39 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
   }
 
   return {
-    entryButton, disabled, authExpired: sync.auth, count: items.length, locations, selectionTooLong,
+    entryButton, disabled, authExpired: sync.auth, locations, selectionTooLong,
     opened: Boolean(panel && !disabled),
     open, start,
     resetIndexes: () => { indexes.current = new WeakMap(); },
     clearSelectionNotice: () => setSelectionTooLong(false),
     panel: panel && !disabled ? {
-      mode: panel.mode === "read" && !selected ? "list" as const : panel.mode,
-      items: (panel.mode === "list" && panel.ids?.length
-        ? items.filter(({ note }) => panel.ids!.includes(note.id)) : items).map(toItem),
-      selected: selected && { ...toItem(selected), markdown: selected.note.markdown },
-      draft: draft && { excerpt: draft.selection.excerpt, markdown: draft.markdown, editing: draft.editing },
+      mode: panel.mode,
+      items,
+      reveal,
+      selected: selected && activeItem && { ...activeItem, markdown: selected.note.markdown },
+      draft: draft && { excerpt: activeItem?.excerpt ?? (draft.selection.excerpt.length >= 1000
+        ? fullExcerpt(located.get(draft.selection.id) ?? []) || draft.selection.excerpt : draft.selection.excerpt),
+      markdown: draft.markdown, editing: draft.editing },
       notice: editorNotice ?? selected?.status ?? (items.some((item) => item.status === "pending") ? "pending" as const :
         sync.failed ? "error" as const : !sync.loaded ? "loading" as const : undefined),
-      onSelect: (id: string) => setPanel({ mode: "read", id }),
+      onSelect: (id: string) => { setEditorNotice(undefined); setPanel({ mode: "list", id: id === selectedId ? undefined : id }); },
       onEdit: edit,
       onDelete: remove,
+      onGoTo: goTo,
       onChange: (markdown: string) => {
         if (!draft) return;
         setEditorNotice(undefined);
-        setPanel({ mode: "edit", draft: { ...draft, markdown } });
+        setPanel((current) => current?.mode === "edit" ? { mode: "edit", draft: { ...current.draft, markdown } } : current);
       },
       onSave: save,
-      onList: () => { if (allowDiscard()) { setPanel({ mode: "list" }); setEditorNotice(undefined); } },
-      onClose: close,
+      onCancel: () => {
+        if (draft?.editing) {
+          setPanel({ mode: "list", id: draft.selection.id });
+          setEditorNotice(undefined);
+          setReveal((value) => value + 1);
+        } else close();
+      },
+      onClose: () => close(),
       onRetry: sync.retry,
     } : undefined,
   };

@@ -8,6 +8,7 @@ import { annotationBodyLimit, annotationEndpoint, type AnnotationChange, type Ne
 type Target = { account: string; book: string; chapter: string };
 type Write = {
   operationId: string;
+  queuedAt?: number;
   change: AnnotationChange;
   previous?: ReadingAnnotation;
   problem?: "conflict" | "error";
@@ -249,7 +250,7 @@ export function useReadingAnnotations(account: string | undefined, book: string,
     },
     save: (change: AnnotationChange, previous?: ReadingAnnotation) => {
       if (!store || store.snapshot.auth) return false;
-      const write: Write = { operationId: crypto.randomUUID(), change, previous };
+      const write: Write = { operationId: crypto.randomUUID(), queuedAt: Date.now(), change, previous };
       const related = readWrites(store).filter((item) => writeId(item) === writeId(write));
       if (related.some((item) => !item.problem) ||
           encoder.encode(JSON.stringify(requestBody(store, write))).length > annotationBodyLimit) return false;
@@ -278,7 +279,8 @@ export function annotationEntries({ notes, writes, auth }: Snapshot) {
     const status = write.problem ?? "pending";
     const remote = entries.get(id)?.remote;
     if (change.action === "create") {
-      entries.set(id, { note: { ...change.annotation, revision: 0, createdAt: 0, updatedAt: 0 }, status, remote });
+      entries.set(id, { note: { ...change.annotation, revision: 0,
+        createdAt: remote?.createdAt ?? write.queuedAt ?? 0, updatedAt: write.queuedAt ?? 0 }, status, remote });
     } else {
       const original = remote ?? write.previous;
       if (!original) continue;

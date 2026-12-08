@@ -1,13 +1,13 @@
-"use client";
+﻿"use client";
 
 import {
-  useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
-  type RefObject,
+  type PointerEvent as ReactPointerEvent,
 } from "react";
 import { createPortal } from "react-dom";
 import { annotationMarkdownLimit } from "@/lib/reading-annotation-types";
@@ -16,7 +16,7 @@ import { AnnotationMarkdown } from "./markdown";
 import { UiText } from "./ui-text";
 import styles from "./reading-annotation-panel.module.css";
 
-export type AnnotationPanelMode = "list" | "read" | "edit";
+export type AnnotationPanelMode = "list" | "edit";
 export type AnnotationPanelStatus = "pending" | "conflict" | "error";
 export type AnnotationPanelNotice = "pending" | "conflict" | "error" | "loading" | "limit";
 
@@ -24,32 +24,34 @@ export type AnnotationPanelItem = {
   id: string;
   excerpt: string;
   view: "zh" | "en" | "translation";
+  createdAt: number;
   located: boolean;
   status?: AnnotationPanelStatus;
 };
-
 export type AnnotationPanelSelection = AnnotationPanelItem & { markdown: string };
 
-type Frame = {
-  side: boolean;
-  left: number;
-  width: number;
-  top: number;
-  bottom: number;
-  sheetBottom: number;
-  sheetHeight: number;
-};
+type Position = { left: number; top: number };
+type Drag = { id: number; x: number; y: number; position: Position; height: number; moved: boolean };
+const mobileQuery = "(max-width: 767px), (pointer: coarse)";
+const encoder = new TextEncoder();
+const dateOptions = { dateStyle: "medium", timeStyle: "short" } as const;
+const dateZh = new Intl.DateTimeFormat("zh-CN", dateOptions);
+const dateEn = new Intl.DateTimeFormat("en", dateOptions);
 
-const encoder = typeof TextEncoder === "undefined" ? null : new TextEncoder();
-
-function byteLength(value: string) {
-  return encoder ? encoder.encode(value).length : value.length * 3;
+function viewportBounds(mobile: boolean) {
+  const visual = window.visualViewport;
+  const height = document.documentElement.clientHeight || window.innerHeight;
+  return {
+    mobile,
+    width: document.documentElement.clientWidth || window.innerWidth,
+    layoutHeight: height,
+    visibleHeight: visual?.height ?? height,
+    top: visual?.offsetTop ?? 0,
+  };
 }
 
-function sameFrame(a: Frame | null, b: Frame) {
-  return !!a && a.side === b.side && a.left === b.left && a.width === b.width &&
-    a.top === b.top && a.bottom === b.bottom && a.sheetBottom === b.sheetBottom &&
-    a.sheetHeight === b.sheetHeight;
+function clamp(value: number, minimum: number, maximum: number) {
+  return Math.min(Math.max(value, minimum), Math.max(minimum, maximum));
 }
 
 const viewText: Record<AnnotationPanelItem["view"], [string, string]> = {
@@ -57,13 +59,11 @@ const viewText: Record<AnnotationPanelItem["view"], [string, string]> = {
   en: ["英文原文", "English text"],
   translation: ["译文", "Translation"],
 };
-
 const statusText: Record<AnnotationPanelStatus, [string, string]> = {
   pending: ["待同步", "Pending sync"],
   conflict: ["有冲突", "Conflict"],
   error: ["未保存", "Not saved"],
 };
-
 const noticeText: Record<AnnotationPanelNotice, [string, string]> = {
   pending: ["批注待同步。联网后会自动重试。", "Annotation pending. Sync resumes when you’re online."],
   conflict: ["这条批注在别处有更新。你的改动已保留。", "This annotation changed elsewhere. Your edits have been kept."],
@@ -72,457 +72,341 @@ const noticeText: Record<AnnotationPanelNotice, [string, string]> = {
   limit: ["请输入批注内容，并注意字节上限。", "Enter an annotation within the byte limit."],
 };
 
-const BackIcon = () => (
-  <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M15 18l-6-6 6-6" />
-  </svg>
-);
+function Chevron() {
+  return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="m6 9 6 6 6-6" />
+  </svg>;
+}
 
-const CloseIcon = () => (
-  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-    <path d="M6 6l12 12M18 6 6 18" />
-  </svg>
-);
-
-/**
- * Annotation side panel / bottom sheet. The parent owns visibility, trigger
- * buttons, close confirmation and focus restoration; this component only
- * renders the surface, moves its own focus and keeps the article in place.
- */
 export function ReadingAnnotationPanel({
-  root,
-  mode,
-  items,
-  selected,
-  draft,
-  notice,
-  onSelect,
-  onEdit,
-  onDelete,
-  onChange,
-  onSave,
-  onList,
-  onClose,
-  onRetry,
+  mode, items, selected, draft, notice, reveal, onSelect, onEdit, onDelete, onGoTo,
+  onChange, onSave, onCancel, onClose, onRetry,
 }: {
-  root: RefObject<HTMLElement | null>;
   mode: AnnotationPanelMode;
   items: readonly AnnotationPanelItem[];
   selected?: AnnotationPanelSelection;
   draft?: { excerpt: string; markdown: string; editing: boolean };
   notice?: AnnotationPanelNotice;
+  reveal: number;
   onSelect: (id: string) => void;
   onEdit: () => void;
   onDelete: () => void;
+  onGoTo: (mobile: boolean) => void;
   onChange: (markdown: string) => void;
   onSave: () => void;
-  onList: () => void;
+  onCancel: () => void;
   onClose: () => void;
   onRetry?: () => void;
 }) {
-  const [mounted, setMounted] = useState(false);
-  const [frame, setFrame] = useState<Frame | null>(null);
+  const [viewport, setViewport] = useState<ReturnType<typeof viewportBounds>>();
+  const [position, setPosition] = useState<Position>();
+  const [expanded, setExpanded] = useState(false);
+  const [dragHeight, setDragHeight] = useState<number>();
   const [confirming, setConfirming] = useState(false);
   const [previewing, setPreviewing] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const activeRef = useRef<HTMLButtonElement>(null);
   const deleteRef = useRef<HTMLButtonElement>(null);
   const confirmRef = useRef<HTMLButtonElement>(null);
-  const opened = useRef(false);
-  const previousMode = useRef<AnnotationPanelMode>(mode);
+  const drag = useRef<Drag>(undefined);
+  const ignoreClick = useRef(false);
+  const unoccludedHeight = useRef(0);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   const titleId = useId();
   const markdownId = useId();
   const counterId = useId();
-  const limitId = useId();
-  const confirmId = useId();
+  const detailsId = useId();
 
-  const markdown = draft?.markdown ?? selected?.markdown ?? "";
-  const excerpt = draft?.excerpt ?? selected?.excerpt ?? "";
-  const isNew = mode === "edit" && !draft?.editing;
-  const bytes = byteLength(markdown);
+  const markdown = draft?.markdown ?? "";
+  const bytes = encoder.encode(markdown).length;
   const overLimit = bytes > annotationMarkdownLimit;
+  const canSave = !overLimit && Boolean(markdown.trim());
+  const isEdit = mode === "edit";
+  const mobile = viewport?.mobile ?? false;
+  const visibleHeight = viewport?.visibleHeight ?? 0;
+  const keyboard = mobile && isEdit && unoccludedHeight.current > 0 &&
+    visibleHeight + 90 < Math.max(viewport?.layoutHeight ?? 0, unoccludedHeight.current);
+  const half = Math.min(visibleHeight - 8, Math.max(248, Math.round(visibleHeight * 0.54)));
+  const full = Math.round(visibleHeight * 0.94);
+  const height = mobile ? keyboard ? visibleHeight : dragHeight ?? (expanded ? full : Math.min(half, full))
+    : Math.min(540, (viewport?.layoutHeight ?? 0) - 32);
+  const width = Math.min(430, (viewport?.width ?? 0) - 24);
+  const left = clamp(position?.left ?? (viewport?.width ?? 0) - width - 20, 12, (viewport?.width ?? 0) - width - 12);
+  const top = clamp(position?.top ?? 86, 12, (viewport?.layoutHeight ?? 0) - height - 12);
   const showView = new Set(items.map((item) => item.view)).size > 1;
+  const heading = !isEdit ? ["查看批注", "View annotations"]
+    : draft?.editing ? ["编辑批注", "Edit annotation"] : ["新建批注", "New annotation"];
+  const noticeCopy = notice ? noticeText[notice] : null;
 
-  useEffect(() => { setMounted(true); }, []);
-
-  const measure = useCallback(() => {
-    const host = root.current;
-    const main = host?.closest<HTMLElement>(".reading-main") ?? host;
-    const rect = main?.getBoundingClientRect() ?? null;
-    const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
-    const viewportHeight = document.documentElement.clientHeight || window.innerHeight;
-    const free = Math.round(viewportWidth - (rect?.right ?? viewportWidth));
-    const header = document.querySelector<HTMLElement>(".site-header")?.getBoundingClientRect().height ?? 62;
+  useLayoutEffect(() => {
+    const media = window.matchMedia(mobileQuery);
     const visual = window.visualViewport;
-    const visualBottom = visual ? visual.offsetTop + visual.height : viewportHeight;
-    const sheetBottom = Math.max(0, Math.round(viewportHeight - visualBottom));
-    const sheetHeight = Math.min(720, Math.max(200, Math.round((visual?.height ?? viewportHeight) * 0.84)));
-    // A side panel is only safe when the rail space is genuinely empty.
-    const side = free >= 376 && viewportHeight >= 460;
-    const width = Math.min(420, Math.max(360, free - 16));
-    const left = Math.max(0, Math.round(viewportWidth - 8 - width));
-    const top = Math.max(12, Math.round(header + 14));
-    const next: Frame = { side, left, width, top, bottom: 14, sheetBottom, sheetHeight };
-    setFrame((current) => (sameFrame(current, next) ? current : next));
-  }, [root]);
-
-  useEffect(() => {
-    if (!mounted) return;
-    measure();
-    const host = root.current;
-    const main = host?.closest<HTMLElement>(".reading-main") ?? host;
-    const grid = main?.parentElement;
-    let frameRequest = 0;
-    const update = () => {
-      cancelAnimationFrame(frameRequest);
-      frameRequest = requestAnimationFrame(measure);
-    };
-    const observer = main ? new ResizeObserver(update) : null;
-    if (main) observer?.observe(main);
-    const mutations = new MutationObserver(update);
-    mutations.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-toc", "data-theme", "data-lang", "data-reading-view", "data-font-size"],
-    });
-    if (grid) mutations.observe(grid, { attributes: true, attributeFilter: ["class", "style"] });
-    if (main) mutations.observe(main, { attributes: true, attributeFilter: ["class", "style", "hidden"] });
+    const update = () => setViewport(viewportBounds(media.matches));
+    update();
+    media.addEventListener("change", update);
     window.addEventListener("resize", update);
-    window.visualViewport?.addEventListener("resize", update);
-    window.visualViewport?.addEventListener("scroll", update);
+    visual?.addEventListener("resize", update);
+    visual?.addEventListener("scroll", update);
     return () => {
-      cancelAnimationFrame(frameRequest);
-      observer?.disconnect();
-      mutations.disconnect();
+      media.removeEventListener("change", update);
       window.removeEventListener("resize", update);
-      window.visualViewport?.removeEventListener("resize", update);
-      window.visualViewport?.removeEventListener("scroll", update);
+      visual?.removeEventListener("resize", update);
+      visual?.removeEventListener("scroll", update);
     };
-  }, [mounted, measure, root]);
+  }, []);
 
-  useEffect(() => {
-    if (!mounted || !frame) return;
+  const ready = Boolean(viewport);
+  useLayoutEffect(() => {
+    if (!ready) return;
     const panel = panelRef.current;
-    if (!panel) return;
-    const finePointer = window.matchMedia?.("(pointer: fine)")?.matches ?? false;
-    const editor = textareaRef.current;
-    const focusEditor = mode === "edit" && finePointer && Boolean(editor);
-    if (!opened.current) {
-      opened.current = true;
-      if (focusEditor) textareaRef.current?.focus({ preventScroll: true });
-      else panel.focus({ preventScroll: true });
-    } else if (mode !== previousMode.current) {
-      if (focusEditor) textareaRef.current?.focus({ preventScroll: true });
-      else if (!panel.contains(document.activeElement)) panel.focus({ preventScroll: true });
-    }
-    previousMode.current = mode;
-  }, [mounted, frame, mode]);
+    if (isEdit && !mobile) textareaRef.current?.focus({ preventScroll: true });
+    else if (!panel?.contains(document.activeElement)) panel?.focus({ preventScroll: true });
+  }, [ready, isEdit, mobile]);
 
   useEffect(() => {
-    if (!mounted) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return;
+    function keyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape" || event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
       event.preventDefault();
-      onClose();
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [mounted, onClose]);
+      closeRef.current();
+    }
+    document.addEventListener("keydown", keyDown);
+    return () => document.removeEventListener("keydown", keyDown);
+  }, []);
 
-  useEffect(() => {
-    setConfirming(false);
-    setPreviewing(false);
-  }, [mode, selected?.id]);
+  useLayoutEffect(() => {
+    if (isEdit && bodyRef.current) bodyRef.current.scrollTop = 0;
+    else unoccludedHeight.current = 0;
+  }, [isEdit]);
+
+  useEffect(() => { setConfirming(false); }, [reveal, selected?.id]);
+
+  useLayoutEffect(() => {
+    const body = bodyRef.current;
+    const active = activeRef.current;
+    if (!body || isEdit) return;
+    if (!active) {
+      body.scrollTop = 0;
+      return;
+    }
+    const bounds = body.getBoundingClientRect();
+    const row = active.getBoundingClientRect();
+    if (row.top < bounds.top || row.bottom > bounds.bottom)
+      body.scrollTop += row.top - bounds.top - 8;
+  }, [ready, isEdit, reveal]);
 
   useEffect(() => {
     if (confirming) confirmRef.current?.focus({ preventScroll: true });
   }, [confirming]);
 
-  useEffect(() => {
-    bodyRef.current?.scrollTo({ top: 0 });
-  }, [mode, selected?.id]);
+  useLayoutEffect(() => {
+    const body = bodyRef.current;
+    const field = textareaRef.current;
+    if (!keyboard || !body || document.activeElement !== field || !field) return;
+    const bounds = body.getBoundingClientRect();
+    const rect = field.getBoundingClientRect();
+    if (rect.bottom > bounds.bottom - 8 || rect.top < bounds.top + 8) {
+      body.scrollTop += rect.top - bounds.top - 12;
+    }
+  }, [keyboard, visibleHeight]);
+
+  function startDrag(event: ReactPointerEvent<HTMLElement>, sheet: boolean) {
+    if (!event.isPrimary || event.button !== 0 || (sheet ? keyboard : (event.target as Element).closest("button"))) return;
+    const frame = panelRef.current?.getBoundingClientRect();
+    if (!frame) return;
+    ignoreClick.current = false;
+    drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY,
+      position: { left: frame.left, top: frame.top }, height: frame.height, moved: false };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    if (!sheet) event.preventDefault();
+  }
+
+  function moveDrag(event: ReactPointerEvent<HTMLElement>) {
+    const start = drag.current;
+    if (!start || start.id !== event.pointerId) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    start.moved ||= Math.hypot(dx, dy) > 4;
+    if (!start.moved) return;
+    if (mobile) setDragHeight(clamp(start.height - dy, Math.min(half, full), full));
+    else setPosition({
+      left: clamp(start.position.left + dx, 12, (viewport?.width ?? 0) - width - 12),
+      top: clamp(start.position.top + dy, 12, (viewport?.layoutHeight ?? 0) - height - 12),
+    });
+  }
+
+  function endDrag(event: ReactPointerEvent<HTMLElement>) {
+    const start = drag.current;
+    if (!start || start.id !== event.pointerId) return;
+    drag.current = undefined;
+    if (mobile && start.moved) {
+      ignoreClick.current = event.type === "pointerup";
+      if (event.type === "pointerup") {
+        const dy = event.clientY - start.y;
+        if (Math.abs(dy) >= 18) setExpanded(dy < 0);
+      }
+      setDragHeight(undefined);
+    }
+  }
+
+  const dragEvents = {
+    onPointerMove: moveDrag, onPointerUp: endDrag, onPointerCancel: endDrag, onLostPointerCapture: endDrag,
+  };
 
   function listKeys(event: ReactKeyboardEvent<HTMLUListElement>) {
     if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
-    const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>("li > button"));
+    const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>("li > button[aria-expanded]"));
     const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
-    if (index < 0 || !buttons.length) return;
+    if (index < 0) return;
     event.preventDefault();
-    const next = event.key === "Home" ? 0
-      : event.key === "End" ? buttons.length - 1
-        : event.key === "ArrowDown" ? Math.min(index + 1, buttons.length - 1)
-          : Math.max(index - 1, 0);
+    const next = event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1
+      : clamp(index + (event.key === "ArrowDown" ? 1 : -1), 0, buttons.length - 1);
     buttons[next]?.focus();
   }
 
-  function cancelConfirm() {
-    setConfirming(false);
-    requestAnimationFrame(() => deleteRef.current?.focus({ preventScroll: true }));
-  }
-
-  function cancelEditing() {
-    // Leaving the editor goes back to the list for an existing annotation and
-    // simply dismisses the panel for a new, unsaved one.
-    if (selected) onList();
-    else onClose();
-  }
-
   function saveShortcut(event: ReactKeyboardEvent<HTMLTextAreaElement>) {
-    if (!(event.metaKey || event.ctrlKey) || event.key !== "Enter") return;
+    if (!(event.metaKey || event.ctrlKey) || event.key !== "Enter" ||
+      event.nativeEvent.isComposing || event.keyCode === 229) return;
     event.preventDefault();
-    if (!overLimit) onSave();
+    if (canSave) { onSave(); setPreviewing(false); }
   }
 
-  const heading = mode === "list" ? ["批注", "Annotations"]
-    : mode === "read" ? ["批注详情", "Annotation"]
-      : isNew ? ["新建批注", "New annotation"] : ["编辑批注", "Edit annotation"];
-
-  const noticeCopy = notice ? noticeText[notice] : null;
-  const emptyMarkdown = !markdown.trim();
-
-  const panel = (
-    <div
-      ref={panelRef}
-      className={`${styles.panel} ${frame?.side ? styles.side : styles.sheet}`}
-      role="dialog"
-      aria-modal="false"
-      aria-labelledby={titleId}
-      tabIndex={-1}
-      data-reading-annotation-panel=""
-      data-mode={mode}
-      style={frame?.side
-        ? { left: frame.left, width: frame.width, top: frame.top, bottom: frame.bottom }
-        : frame ? { bottom: frame.sheetBottom, maxHeight: frame.sheetHeight } : undefined}
-    >
-      <header className={styles.header}>
-        <div className={styles.heading}>
-          <h2 className={styles.title} id={titleId}><UiText zh={heading[0]} en={heading[1]} /></h2>
-        </div>
+  if (!viewport) return null;
+  return createPortal(
+    <div ref={panelRef} className={`${styles.panel} ${mobile ? styles.sheet : styles.floating}`}
+      role="dialog" aria-labelledby={titleId} tabIndex={-1} data-reading-annotation-panel=""
+      data-mode={mode} data-keyboard={keyboard || undefined}
+      style={mobile ? { height, top: viewport.top + visibleHeight - height } : { left, top, width, height }}>
+      {mobile && (
+        <button type="button" className={styles.handle} aria-expanded={expanded} disabled={keyboard}
+          {...uiLabel(expanded ? "缩小批注面板" : "展开批注面板", expanded ? "Shrink annotation panel" : "Expand annotation panel")}
+          onPointerDown={(event) => startDrag(event, true)} {...dragEvents}
+          onClick={(event) => {
+            if (!ignoreClick.current || !event.detail) setExpanded((value) => !value);
+            ignoreClick.current = false;
+          }}><span /></button>
+      )}
+      <header className={styles.header} onPointerDown={mobile ? undefined : (event) => startDrag(event, false)} {...dragEvents}>
+        <h2 className={styles.title} id={titleId}><UiText zh={heading[0]} en={heading[1]} /></h2>
         <button type="button" className={styles.close} onClick={onClose} {...uiLabel("关闭批注面板", "Close annotations")}>
-          <CloseIcon />
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            strokeWidth="1.8" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
       </header>
-
       <div ref={bodyRef} className={styles.body}>
         {noticeCopy && (
-          <div
-            className={styles.notice}
-            data-tone={notice}
-            role={notice === "error" || notice === "conflict" ? "alert" : "status"}
-          >
+          <div className={styles.notice} data-tone={notice}
+            role={notice === "error" || notice === "conflict" ? "alert" : "status"}>
             <span className={styles.noticeText}><UiText zh={noticeCopy[0]} en={noticeCopy[1]} /></span>
-            {onRetry && (notice === "conflict" || notice === "error" || notice === "limit") && (
-              <button type="button" className={styles.noticeRetry} onClick={onRetry}>
-                <UiText zh="重试" en="Retry" />
-              </button>
+            {onRetry && (notice === "conflict" || notice === "error") && (
+              <button type="button" className={styles.noticeRetry} onClick={onRetry}><UiText zh="重试" en="Retry" /></button>
             )}
           </div>
         )}
-
-        {mode === "list" && (
-          items.length ? (
-            <ul className={styles.list} onKeyDown={listKeys}>
-              {items.map((item) => {
-                const active = selected?.id === item.id;
-                const [zhView, enView] = viewText[item.view];
-                return (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      className={styles.item}
-                      aria-current={active ? "true" : undefined}
-                      onClick={() => onSelect(item.id)}
-                    >
-                      <span className={styles.excerpt}>{item.excerpt.trim() || "…"}</span>
-                      <span className={styles.meta}>
-                        {showView && <span className={styles.chip}><UiText zh={zhView} en={enView} /></span>}
-                        {item.status && (
-                          <span className={styles.chip} data-tone={item.status}>
-                            <UiText zh={statusText[item.status][0]} en={statusText[item.status][1]} />
-                          </span>
-                        )}
-                        {!item.located && (
-                          <span className={`${styles.chip} ${styles.chipMuted}`}>
-                            <UiText zh="未定位" en="Not located" />
-                          </span>
-                        )}
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <p className={styles.empty}>
-                <UiText zh="还没有批注。选中正文即可添加。" en="No annotations yet. Select text in the article to add one." />
-            </p>
-          )
-        )}
-
-        {mode === "read" && selected && (
+        {!isEdit && (items.length ? (
+          <ul className={styles.list} onKeyDown={listKeys}>
+            {items.map((item) => {
+              const active = selected?.id === item.id;
+              const [zhView, enView] = viewText[item.view];
+              const date = item.createdAt > 0 ? new Date(item.createdAt) : undefined;
+              return (
+                <li key={item.id}>
+                  <button type="button" className={styles.item} ref={active ? activeRef : undefined}
+                    aria-expanded={active} aria-controls={active ? detailsId : undefined}
+                    onClick={() => { setConfirming(false); onSelect(item.id); }}>
+                    <span className={styles.excerpt}>{item.excerpt.trim() || "…"}</span>
+                    <span className={styles.meta}>
+                      {date && <time dateTime={date.toISOString()}><UiText zh={dateZh.format(date)} en={dateEn.format(date)} /></time>}
+                      {showView && <UiText zh={zhView} en={enView} />}
+                      {item.status && <span data-tone={item.status}><UiText zh={statusText[item.status][0]} en={statusText[item.status][1]} /></span>}
+                      {!item.located && <UiText zh="未定位" en="Source not found" />}
+                    </span>
+                    <Chevron />
+                  </button>
+                  {active && (
+                    <div id={detailsId} className={styles.details}>
+                      <blockquote className={styles.quote}>{selected.excerpt.trim() || "…"}</blockquote>
+                      <div className={styles.markdownBody}><AnnotationMarkdown markdown={selected.markdown} /></div>
+                      {confirming ? (
+                        <div className={styles.confirm} role="group">
+                          <p><UiText zh="删除这条批注？删除后无法恢复。" en="Delete this annotation? It can’t be restored." /></p>
+                          <div className={styles.confirmActions}>
+                            <button type="button" className={styles.button} onClick={() => {
+                              setConfirming(false);
+                              requestAnimationFrame(() => deleteRef.current?.focus({ preventScroll: true }));
+                            }}><UiText zh="取消" en="Cancel" /></button>
+                            <button ref={confirmRef} type="button" className={`${styles.button} ${styles.dangerSolid}`}
+                              onClick={() => { setConfirming(false); onDelete(); }}>
+                              <UiText zh="确认删除" en="Delete" />
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className={styles.noteActions}>
+                          <button ref={deleteRef} type="button" className={`${styles.button} ${styles.danger}`}
+                            disabled={selected.status === "pending"} onClick={() => setConfirming(true)}><UiText zh="删除" en="Delete" /></button>
+                          <button type="button" className={styles.button} disabled={selected.status === "pending"}
+                            onClick={() => { setPreviewing(false); onEdit(); }}><UiText zh="编辑" en="Edit" /></button>
+                          <button type="button" className={`${styles.button} ${styles.primary}`} disabled={!selected.located}
+                            onClick={() => onGoTo(mobile)}><UiText zh="前往" en="Go to source" /></button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        ) : !noticeCopy && (
+          <p className={styles.empty}><UiText zh="还没有批注。选中正文即可添加。" en="No annotations yet. Select text in the article to add one." /></p>
+        ))}
+        {isEdit && (
           <>
-            <button type="button" className={styles.back} onClick={onList}>
-              <BackIcon />
-              <UiText zh="全部批注" en="All annotations" />
-            </button>
-            <figure className={styles.excerptBlock}>
-              <blockquote className={styles.quote}>{selected.excerpt.trim() || "…"}</blockquote>
-              <figcaption className={styles.meta}>
-                <span className={styles.chip}>
-                  <UiText zh={viewText[selected.view][0]} en={viewText[selected.view][1]} />
-                </span>
-                {selected.status && (
-                  <span className={styles.chip} data-tone={selected.status}>
-                    <UiText zh={statusText[selected.status][0]} en={statusText[selected.status][1]} />
-                  </span>
-                )}
-                {!selected.located && (
-                  <span className={`${styles.chip} ${styles.chipMuted}`}>
-                    <UiText zh="未定位" en="Not located" />
-                  </span>
-                )}
-              </figcaption>
-            </figure>
-            {!selected.located && (
-              <p className={styles.warning}>
-                <UiText
-                  zh="原文位置待确认。"
-                  en="This annotation can’t be matched to its place in the article right now. Its note is kept below."
-                />
-              </p>
-            )}
-            {emptyMarkdown ? (
-              <p className={styles.empty}><UiText zh="这条批注没有内容。" en="This annotation has no note." /></p>
-            ) : (
-              <div className={styles.markdownBody}>
-                <AnnotationMarkdown markdown={selected.markdown} />
-              </div>
-            )}
-          </>
-        )}
-
-        {mode === "read" && !selected && (
-          <p className={styles.empty}><UiText zh="请选择一条批注。" en="Choose an annotation to read." /></p>
-        )}
-
-        {mode === "edit" && (
-          <>
-            {!isNew && (
-              <button type="button" className={styles.back} onClick={onList}>
-                <BackIcon />
-                <UiText zh="全部批注" en="All annotations" />
-              </button>
-            )}
-            <div className={styles.excerptBlock}>
-              <span className={styles.quoteLabel}><UiText zh="原文" en="Source text" /></span>
-              <blockquote className={`${styles.quote} ${styles.quoteCompact}`}>{excerpt.trim() || "…"}</blockquote>
-            </div>
-
+            <details className={styles.excerptBlock} open={!mobile}>
+              <summary className={styles.quoteLabel}><UiText zh="原文" en="Source text" /></summary>
+              <blockquote className={styles.quote}>{draft?.excerpt.trim() || "…"}</blockquote>
+            </details>
             <div className={styles.editorBar}>
               <div className={styles.segmented} role="group" {...uiLabel("编辑或预览批注", "Edit or preview annotation")}>
-                <button type="button" aria-pressed={!previewing} onClick={() => setPreviewing(false)}>
-                  <UiText zh="编辑" en="Edit" />
-                </button>
-                <button type="button" aria-pressed={previewing} onClick={() => setPreviewing(true)}>
-                  <UiText zh="预览" en="Preview" />
-                </button>
+                <button type="button" aria-pressed={!previewing} onClick={() => setPreviewing(false)}><UiText zh="编辑" en="Edit" /></button>
+                <button type="button" aria-pressed={previewing} onClick={() => setPreviewing(true)}><UiText zh="预览" en="Preview" /></button>
               </div>
             </div>
-
             <div className={styles.editor}>
-              {previewing ? (
-                emptyMarkdown ? (
-                  <p className={styles.empty}><UiText zh="还没有内容可预览。" en="Nothing to preview yet." /></p>
-                ) : (
-                  <div className={styles.markdownBody}>
-                    <AnnotationMarkdown markdown={markdown} />
-                  </div>
-                )
+              {previewing ? (markdown.trim() ? (
+                <div className={styles.markdownBody}><AnnotationMarkdown markdown={markdown} /></div>
               ) : (
+                <p className={styles.empty}><UiText zh="还没有内容可预览。" en="Nothing to preview yet." /></p>
+              )) : (
                 <>
                   <label className={styles.label} htmlFor={markdownId}>
                     <UiText zh="批注内容（支持 Markdown 与公式）" en="Annotation (Markdown and math supported)" />
                   </label>
-                  <textarea
-                    ref={textareaRef}
-                    id={markdownId}
-                    className={styles.textarea}
-                    value={markdown}
-                    rows={8}
-                    spellCheck
-                    aria-describedby={overLimit ? `${counterId} ${limitId}` : counterId}
-                    aria-invalid={overLimit}
-                    onChange={(event) => onChange(event.target.value)}
-                    onKeyDown={saveShortcut}
-                  />
+                  <textarea ref={textareaRef} id={markdownId} className={styles.textarea} value={markdown}
+                    rows={5} spellCheck aria-describedby={counterId} aria-invalid={overLimit}
+                    onFocus={() => { if (!keyboard) unoccludedHeight.current = visibleHeight; }}
+                    onChange={(event) => onChange(event.target.value)} onKeyDown={saveShortcut} />
                 </>
               )}
-              <div className={styles.counterRow}>
-                <span id={counterId} className={overLimit ? styles.counterOver : styles.counter}>
-                  <UiText
-                    zh={`${bytes} / ${annotationMarkdownLimit} 字节`}
-                    en={`${bytes} / ${annotationMarkdownLimit} bytes`}
-                  />
-                </span>
-                {overLimit && (
-                  <span id={limitId} className={styles.counterOver} role="status">
-                    <UiText zh="超出上限，请精简后再保存。" en="Over the limit. Shorten it before saving." />
-                  </span>
-                )}
+              <div className={overLimit ? styles.counterOver : styles.counter} id={counterId} aria-live={overLimit ? "polite" : undefined}>
+                <UiText zh={`${bytes} / ${annotationMarkdownLimit} 字节`} en={`${bytes} / ${annotationMarkdownLimit} bytes`} />
               </div>
             </div>
           </>
         )}
       </div>
-
-      {mode === "read" && selected && !confirming && (
+      {isEdit && (
         <footer className={styles.actions}>
-          <button ref={deleteRef} type="button" className={`${styles.button} ${styles.danger}`} disabled={selected.status === "pending"} onClick={() => setConfirming(true)}>
-            <UiText zh="删除" en="Delete" />
-          </button>
-          <button type="button" className={`${styles.button} ${styles.primary}`} disabled={selected.status === "pending"} onClick={onEdit}>
-            <UiText zh="编辑" en="Edit" />
-          </button>
+          <button type="button" className={styles.button} onClick={onCancel}><UiText zh="取消" en="Cancel" /></button>
+          <button type="button" className={`${styles.button} ${styles.primary}`} onClick={() => {
+            if (canSave) { onSave(); setPreviewing(false); }
+          }} disabled={!canSave}><UiText zh="保存" en="Save" /></button>
         </footer>
       )}
-
-      {mode === "edit" && !confirming && (
-        <footer className={styles.actions}>
-          <button type="button" className={styles.button} onClick={cancelEditing}>
-            <UiText zh="取消" en="Cancel" />
-          </button>
-          <button
-            type="button"
-            className={`${styles.button} ${styles.primary}`}
-            onClick={onSave}
-            disabled={overLimit || emptyMarkdown}
-          >
-            <UiText zh="保存" en="Save" />
-          </button>
-        </footer>
-      )}
-
-      {confirming && (mode === "read" || mode === "edit") && (
-        <div className={styles.confirm} role="alertdialog" aria-modal="false" aria-labelledby={confirmId}>
-          <p id={confirmId}><UiText zh="删除这条批注？删除后无法恢复。" en="Delete this annotation? It can’t be restored." /></p>
-          <div className={styles.confirmActions}>
-            <button
-              ref={confirmRef}
-              type="button"
-              className={`${styles.button} ${styles.dangerSolid}`}
-              onClick={() => { setConfirming(false); onDelete(); }}
-            >
-              <UiText zh="确认删除" en="Delete" />
-            </button>
-            <button type="button" className={styles.button} onClick={cancelConfirm}>
-              <UiText zh="取消" en="Cancel" />
-            </button>
-          </div>
-        </div>
-      )}
-    </div>
+    </div>,
+    document.body,
   );
-
-  if (!mounted || !frame) return null;
-  return createPortal(panel, document.body);
 }

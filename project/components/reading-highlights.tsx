@@ -10,7 +10,7 @@ import type { HighlightQueueHandle } from "@/lib/reading-highlight-queue";
 import type { HighlightView, ReadingHighlight, ReadingState } from "@/lib/reading-state-types";
 import { uiLabel } from "@/lib/ui-language";
 import { UiText } from "./ui-text";
-import { annotationIdsAt, ReadingAnnotationMarks } from "./reading-annotation-marks";
+import { annotationIdsAt, AnnotationIcon, ReadingAnnotationMarks } from "./reading-annotation-marks";
 import { useChapterAnnotations } from "./use-chapter-annotations";
 
 const ReadingAnnotationPanel = dynamic(() => import("./reading-annotation-panel").then((module) => module.ReadingAnnotationPanel), { ssr: false });
@@ -113,10 +113,11 @@ function visibleBoxes(range: Range) {
 }
 
 function visibleSelectionRect(range: Range, atStart = false) {
+  const node = atStart ? range.startContainer : range.endContainer;
   const edge = range.cloneRange();
   edge.collapse(atStart);
   const caret = edge.getBoundingClientRect();
-  if (caret.height > 0 && caret.bottom > 0 && caret.top < innerHeight &&
+  if (node instanceof Text && caret.height > 0 && caret.bottom > 0 && caret.top < innerHeight &&
       caret.right >= 0 && caret.left <= innerWidth) return caret;
   const boxes = visibleBoxes(range);
   return atStart ? boxes[0] : boxes.at(-1);
@@ -163,6 +164,7 @@ export function ReadingHighlights({ root, annotationSlot, account, book, chapter
   const savedHighlights = state?.highlights;
   const activeElement = target?.element;
   const activeRanges = target?.remove ? undefined : target?.ranges;
+  const showToolbar = typeof window !== "undefined" && target && annotations.panel?.mode !== "edit";
 
   useLayoutEffect(() => setSlot(annotationSlot.current), [annotationSlot]);
   useLayoutEffect(() => {
@@ -176,7 +178,7 @@ export function ReadingHighlights({ root, annotationSlot, account, book, chapter
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     return () => observer.disconnect();
-  }, [Boolean(target)]);
+  }, [Boolean(showToolbar)]);
 
   function getIndex(element: HTMLElement, mode: HighlightIndexMode = "visual") {
     let byMode = indexes.current.get(element);
@@ -297,7 +299,7 @@ export function ReadingHighlights({ root, annotationSlot, account, book, chapter
       const rect = visibleSelectionRect(range, atStart);
       if (!rect) { clear(); return; }
       setTarget({ mark: existing?.mark ?? mark, remove: Boolean(existing), rect, range, element, ranges, atStart,
-        annotationRange, excerpt: mark?.quote ?? annotationRange.toString().slice(0, 1000), touch });
+        annotationRange, excerpt: mark?.quote ?? annotationRange.toString(), touch });
     };
     const selected = () => {
       if (mathFinished || toolbar.current?.contains(document.activeElement) ||
@@ -351,7 +353,7 @@ export function ReadingHighlights({ root, annotationSlot, account, book, chapter
       const hitElement = event.target;
       if (hitElement.closest("a")) return;
       const annotations = annotationsRef.current;
-      const notes = annotationIdsAt(hitAreas.current, event.clientX, event.clientY);
+      const notes = annotationIdsAt(hitAreas.current, article, event.clientX, event.clientY);
       if (notes.length && annotations.open(notes, null)) {
         clear();
         return;
@@ -453,7 +455,8 @@ export function ReadingHighlights({ root, annotationSlot, account, book, chapter
           if (!value) return value;
           const rect = visibleSelectionRect(value.range, value.atStart);
           if (!rect) return null;
-          return rect.top === value.rect.top && rect.left === value.rect.left && rect.width === value.rect.width
+          return rect.top === value.rect.top && rect.left === value.rect.left &&
+            rect.width === value.rect.width && rect.height === value.rect.height
             ? value : { ...value, rect };
         });
       });
@@ -475,8 +478,9 @@ export function ReadingHighlights({ root, annotationSlot, account, book, chapter
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang", "data-reading-view", "data-font-size"] });
     const content = new MutationObserver((changes) => {
       if (changes.every((change) => change.type === "childList" &&
-        [...change.addedNodes, ...change.removedNodes].every((node) =>
-          node instanceof Element && node.classList.contains("reading-math-highlight")))) return;
+        ((change.target instanceof Element && change.target.closest(".reading-annotation-marks")) ||
+          [...change.addedNodes, ...change.removedNodes].every((node) =>
+            node instanceof Element && node.matches(".reading-math-highlight, .reading-annotation-marks"))))) return;
       indexes.current = new WeakMap();
       annotationsRef.current.resetIndexes();
       clear();
@@ -537,25 +541,27 @@ export function ReadingHighlights({ root, annotationSlot, account, book, chapter
         : <UiText zh="高亮暂不可用，点击重试" en="Highlights unavailable. Tap to retry." />;
   const noticeAction = notice === "unavailable" ? refresh : notice === "rejected" ? queue.dismiss : queue.retry;
 
-  const showToolbar = typeof window !== "undefined" && target && annotations.panel?.mode !== "edit";
+  const toolbarHeight = toolbarSize.height || 36;
+  const toolbarY = target ? target.rect.bottom + 8 + toolbarHeight <= innerHeight
+    ? target.rect.bottom + 8 : target.rect.top - toolbarHeight - 8 : 0;
   return <>
     {slot && createPortal(<button ref={annotations.entryButton} type="button" className="reader-action reading-annotation-entry"
-      aria-haspopup="dialog" aria-expanded={annotations.opened} disabled={annotations.disabled}
+      aria-haspopup="dialog" aria-expanded={annotations.opened} disabled={annotations.disabled || annotations.panel?.mode === "edit"}
       onClick={(event) => { if (annotations.open(undefined, event.currentTarget)) setTarget(null); }}>
-      <UiText zh="批注" en="Annotations" />{annotations.count > 0 && <span> {annotations.count}</span>}
+      <UiText zh="查看批注" en="View annotations" />
     </button>, slot)}
     <ReadingAnnotationMarks root={root} locations={annotations.locations} hitAreas={hitAreas}
       onOpen={(ids, trigger) => { if (annotations.open(ids, trigger)) setTarget(null); }} />
-    {annotations.panel && <ReadingAnnotationPanel root={root} {...annotations.panel} />}
+    {annotations.panel && <ReadingAnnotationPanel {...annotations.panel} />}
     {(showToolbar || notice) && createPortal(<>
     {showToolbar && (
       <div ref={toolbar} className="reading-highlight-action reading-selection-tools" role="group"
         {...uiLabel("选区操作", "Selection actions")}
         data-touch={target.touch || undefined}
         style={{
-          top: Math.max(8, Math.min(innerHeight - toolbarSize.height - 8,
-            target.rect.top > toolbarSize.height + 72 ? target.rect.top - toolbarSize.height - 6 : target.rect.bottom + 8)),
-          left: Math.max(8, Math.min(innerWidth - toolbarSize.width - 8, target.atStart ? target.rect.left - 8 : target.rect.right - 8)),
+          top: Math.max(8, Math.min(innerHeight - toolbarHeight - 8, toolbarY)),
+          left: Math.max(8, Math.min(innerWidth - toolbarSize.width - 8,
+            (target.atStart ? target.rect.left : target.rect.right) - toolbarSize.width / 2)),
         }}>
         {target.mark && <button type="button" disabled={!account}
           onPointerDown={(event) => event.preventDefault()} onClick={apply}
@@ -564,11 +570,11 @@ export function ReadingHighlights({ root, annotationSlot, account, book, chapter
             {target.remove ? <path d="M6 6l12 12M18 6 6 18" /> :
               <path d="m5 14 5 5m-6 1h7m7.5-16.5 2 2a1.5 1.5 0 0 1 0 2.1L12 16l-5 2 2-5 8.4-8.5a1.5 1.5 0 0 1 2.1 0Z" />}
           </svg>
-          <UiText zh={target.remove ? "移除高亮" : "高亮"} en={target.remove ? "Remove highlight" : "Highlight"} />
         </button>}
         {target.annotationRange && <button type="button" disabled={annotations.disabled} aria-haspopup="dialog"
+          {...uiLabel("添加批注", "Add annotation")}
           onPointerDown={(event) => event.preventDefault()} onClick={(event) => startAnnotation(event.currentTarget)}>
-          <UiText zh="批注" en="Annotate" />
+          <AnnotationIcon />
         </button>}
         {annotations.selectionTooLong && <span className="reading-selection-notice" role="status">
           <UiText zh="请缩小批注选区。" en="Select a shorter passage to annotate." />

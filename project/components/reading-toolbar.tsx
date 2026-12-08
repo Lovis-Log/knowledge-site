@@ -37,7 +37,7 @@ function setTocOpen(open: boolean) {
   }
 }
 
-function setReadingView(view: ReadingView) {
+export function setReadingView(view: ReadingView) {
   document.documentElement.dataset.readingView = view;
 }
 

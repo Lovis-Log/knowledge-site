@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-12-08",
+    "version": "1.11.29",
+    "features": [
+      {
+        "zh": "批注虚线随正文滚动并对齐，长原文可完整查看。桌面批注浮窗可拖动，手机底部面板支持半屏与全屏。点「查看批注」可按文章顺序浏览，并跳回原文。",
+        "en": "Annotation underlines stay aligned as you scroll, and longer excerpts can be read in full. Drag the desktop window or expand the mobile sheet. View annotations in article order and jump back to the source."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-08",
     "version": "1.11.28",
     "features": [
       {

@@ -54,9 +54,7 @@ html body button.ui-language-toggle {
 
 .reading-selection-tools { display: flex; align-items: flex-start; gap: 4px; }
 .reading-selection-tools button {
-  display: flex; justify-content: center; gap: 5px; width: auto;
-  min-width: 48px; padding-inline: 8px; white-space: nowrap;
-  font: 600 .78rem/1.2 var(--sans);
+  display: grid; place-items: center; width: 36px; padding: 0;
 }
 .reading-selection-notice {
   position: absolute; inset: calc(100% + 6px) 0 auto auto; width: max-content; max-width: 220px;
@@ -67,12 +65,13 @@ html body button.ui-language-toggle {
   top: auto !important; left: 50% !important; bottom: calc(12px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
 }
-.reading-selection-tools[data-touch] button { height: 44px; padding-inline: 12px; }
+.reading-selection-tools[data-touch] button { width: 44px; height: 44px; }
 .reading-selection-tools[data-touch] .reading-selection-notice { inset: auto 0 calc(100% + 6px) auto; }
 
+.reading-annotation-content { position: relative; }
 .reading-annotation-marks {
   --reading-annotation-ink: #211e19;
-  position: fixed; inset: 0; z-index: 12; pointer-events: none; overflow: clip;
+  position: absolute; inset: 0; z-index: 12; pointer-events: none;
 }
 html[data-theme="dark"] .reading-annotation-marks { --reading-annotation-ink: #e6bc79; }
 .reading-annotation-line {
@@ -83,14 +82,17 @@ html[data-theme="dark"] .reading-annotation-marks { --reading-annotation-ink: #e
 button.reading-annotation-line { pointer-events: auto; }
 span.reading-annotation-line { opacity: .62; }
 .reading-annotation-formula {
-  position: absolute; width: 36px; height: 36px; display: grid; place-items: center;
-  padding: 0; border: 0; border-radius: 8px; background: transparent;
+  position: absolute; width: 44px; height: 44px; display: grid; place-items: center;
+  padding: 0; border: 0; border-radius: 9px; background: transparent;
   color: var(--reading-annotation-ink); pointer-events: auto; touch-action: manipulation;
 }
-.reading-annotation-formula svg { background: var(--page-sheet); border-radius: 3px; }
+.reading-annotation-formula svg {
+  box-sizing: content-box; padding: 4px; border: 1px solid var(--line-strong);
+  background: var(--page-sheet); border-radius: 7px;
+}
 .reading-annotation-formula:disabled { opacity: .62; pointer-events: none; }
-@media (pointer: coarse) {
-  .reading-annotation-formula { width: 44px; height: 44px; }
+html body .reading-annotation-marks :is(button.reading-annotation-line, .reading-annotation-formula):is(:hover, :active) {
+  translate: none; box-shadow: none;
 }
 @media print {
   .reading-annotation-marks, .reading-annotation-entry, .reading-selection-tools { display: none; }
@@ -293,7 +295,7 @@ html body :is(button, input[type="submit"], input[type="button"], .feature-tabs 
   .chapter-personal-controls .favorite-control { max-width: 100%; }
   .chapter-personal-controls .favorite-control > button { max-width: 100%; }
   .chapter-personal-controls .favorite-control > small { max-width: 100%; overflow-wrap: anywhere; }
-  .reading-annotation-entry { max-width: 86px; padding-inline: 7px; }
+  .reading-annotation-entry { max-width: 86px; padding-inline: 7px; white-space: normal; }
   .book-header { grid-template-columns: 96px minmax(0,1fr); column-gap: 20px; row-gap: 16px; padding-block: 20px 18px; }
   .book-header > .book-cover { grid-row: 1; }
   .book-header__heading { align-self: center; }

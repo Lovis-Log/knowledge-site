@@ -191,7 +191,7 @@ export default function ChapterView({
           )}
         </details>
 
-        <div ref={article}>
+        <div className="reading-annotation-content" ref={article}>
           <div data-reading-block="notes">
             {langs.map((lang) => (
               <div key={lang} className="prose lang-block" data-highlight-view={lang} {...langBlock(lang)}>

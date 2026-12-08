@@ -169,7 +169,7 @@ export function Segmented<T extends string>({
   );
 }
 
-function setLanguage(lang: Lang) {
+export function setLanguage(lang: Lang) {
   document.documentElement.dataset.lang = lang;
   try {
     localStorage.setItem(LANG_STORAGE_KEY, lang);
