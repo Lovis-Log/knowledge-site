@@ -72,13 +72,13 @@ function matrixFrame(table: Element) {
   return centered && table.querySelector(":scope > .arraycolsep, :scope > .vertical-separator") ? table : null;
 }
 
-function coversMatrix(table: Element, selected: ReadonlyMap<Node, Range>) {
-  const cells = document.createTreeWalker(table, NodeFilter.SHOW_TEXT);
+function coversMathText(rendered: Element, selected: ReadonlyMap<Node, Range>) {
+  const glyphs = document.createTreeWalker(rendered, NodeFilter.SHOW_TEXT);
   let hasText = false;
-  for (let node = cells.nextNode(); node instanceof Text; node = cells.nextNode()) {
-    if (!node.data.trim()) continue;
+  for (let node = glyphs.nextNode(); node instanceof Text; node = glyphs.nextNode()) {
+    if (!node.data.trim() || node.parentElement?.closest(".vlist-s")) continue;
     const range = selected.get(node);
-    if (!range || range.startOffset !== 0 || range.endOffset !== node.length) return false;
+    if (!range || node.data.slice(0, range.startOffset).trim() || node.data.slice(range.endOffset).trim()) return false;
     hasText = true;
   }
   return hasText;
@@ -87,9 +87,18 @@ function coversMatrix(table: Element, selected: ReadonlyMap<Node, Range>) {
 function measureMathBands(container: HTMLElement, area: DOMRect, fragments: readonly Range[], display: boolean) {
   if (!area.width || !area.height) return [];
 
+  const selected = new Map(fragments.map((range) => [range.startContainer, range]));
   const matrices = new Map<Element, Element>();
   let hasMathRows = false;
   if (display) {
+    const rendered = container.querySelector(".katex-html");
+    if (rendered && coversMathText(rendered, selected)) {
+      // The visual wrapper spans the article. Its contents bound just the formula.
+      const whole = new Range();
+      whole.selectNodeContents(rendered);
+      const { top, left, width, height } = whole.getBoundingClientRect();
+      if (width && height) return [{ top, left, width, height }];
+    }
     for (const table of container.querySelectorAll(".katex-html .mtable")) {
       const frame = matrixFrame(table);
       if (frame) matrices.set(table, frame);
@@ -111,9 +120,8 @@ function measureMathBands(container: HTMLElement, area: DOMRect, fragments: read
     }
   };
   if (matrices.size) {
-    const selected = new Map(fragments.map((range) => [range.startContainer, range]));
     for (const [table, frame] of matrices) {
-      if (!coversMatrix(table, selected)) continue;
+      if (!coversMathText(table, selected)) continue;
       const outline = [table, frame.querySelector(leftFence), frame.querySelector(rightFence)];
       const target = hasMathRows ? [] : boxes;
       for (const part of outline) {

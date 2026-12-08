@@ -158,7 +158,7 @@ export function LandingPage() {
       <header className={styles.header}>
         <div className={`${styles.shell} ${styles.headerInner}`}>
           <a href="#top" className={styles.brand} {...uiLabel("LovisMind 首页", "LovisMind home")}>
-            <img src="/brand/lovismind-mark-144.webp" width={36} height={36} alt="" /><span>LovisMind</span><span className={styles.brandDescription}><UiText zh="个人知识笔记" en="Lovis’s personal knowledge notes" /></span>
+            <img src="/brand/lovismind-mark-144.webp" width={36} height={36} alt="" /><span>LovisMind</span><span className={styles.brandDescription}><UiText zh="个人知识库" en="Lovis’s personal knowledge vault" /></span>
           </a>
           <nav className={styles.sectionNav} {...uiLabel("页面导航", "Page navigation")}>
             <a href="#vault-preview"><UiText zh="阅读方式" en="How to read" /></a>

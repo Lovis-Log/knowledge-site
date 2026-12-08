@@ -1,5 +1,24 @@
 [
   {
+    "date": "2026-12-08",
+    "version": "1.11.27",
+    "features": [
+      {
+        "zh": "账号设置默认展开修改用户名，改密和注销可在同一排入口切换。退出登录移到账号设置，并增加二次确认。",
+        "en": "Account settings opens with the username form. Switch to password changes or account deletion from the same row. Sign-out now lives in Account settings and asks for confirmation."
+      },
+      {
+        "zh": "从上次进度继续阅读时会平滑滚动。公式支持整块或局部高亮，深色模式的加粗正文更容易辨认。",
+        "en": "Chapters scroll smoothly to your saved position. Highlight an entire equation or a selected part, and spot bold text more easily in dark mode."
+      },
+      {
+        "zh": "首页品牌副标改为「个人知识库」，并修复手机点击顶部导航时出现的阴影。",
+        "en": "The homepage now reads “Lovis’s personal knowledge vault.” Tapping the top navigation on a phone no longer leaves a blue overlay."
+      }
+    ],
+    "content": []
+  },
+  {
     "date": "2026-12-07",
     "version": "1.11.26",
     "features": [

@@ -37,6 +37,7 @@ export function ReadingProgress({ book, chapter, account, entry }: {
     let opened = false;
     let saved: ReadingProgressEntry | undefined;
     let restorePercent: number | undefined;
+    let restoreTarget: number | undefined;
     let mayRestore = true;
     let lastScrollY = window.scrollY;
     let furthest = 0;
@@ -58,9 +59,11 @@ export function ReadingProgress({ book, chapter, account, entry }: {
       const max = scrollMax(article);
       if (restorePercent !== undefined && document.visibilityState === "visible") {
         const target = max * restorePercent / 100;
-        if (Math.abs(window.scrollY - target) > 1)
-          window.scrollTo({ top: target, behavior: "instant" });
-        lastScrollY = window.scrollY;
+        if (restoreTarget === undefined || Math.abs(restoreTarget - target) > 1) {
+          restoreTarget = target;
+          // Use the same CSS scroll behavior as outline links, including reduced motion.
+          if (Math.abs(window.scrollY - target) > 1) window.scrollTo({ top: target });
+        }
       }
       setPercent(currentPercent(max));
     };
@@ -83,6 +86,15 @@ export function ReadingProgress({ book, chapter, account, entry }: {
     function stopRestoring() {
       mayRestore = false;
       restorePercent = undefined;
+      restoreTarget = undefined;
+    }
+
+    function interruptRestore() {
+      if (restoreTarget !== undefined && Math.abs(window.scrollY - restoreTarget) > 1) {
+        lastScrollY = window.scrollY;
+        window.scrollTo({ top: lastScrollY, behavior: "instant" });
+      }
+      stopRestoring();
     }
 
     const onScroll = () => {
@@ -102,7 +114,7 @@ export function ReadingProgress({ book, chapter, account, entry }: {
     };
 
     const onKey = (event: KeyboardEvent) => {
-      if (/^(Arrow|Page|Home$|End$| $)/.test(event.key)) stopRestoring();
+      if (/^(Arrow|Page|Home$|End$| $)/.test(event.key)) interruptRestore();
     };
     const onVisibility = () => {
       if (document.visibilityState === "visible") {
@@ -120,7 +132,7 @@ export function ReadingProgress({ book, chapter, account, entry }: {
         opened = false;
         furthest = 0;
         observedAt = 0;
-        restorePercent = undefined;
+        interruptRestore();
         mayRestore = true;
         lastScrollY = window.scrollY;
       }
@@ -142,9 +154,9 @@ export function ReadingProgress({ book, chapter, account, entry }: {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", updateLayout);
     window.addEventListener("pagehide", flush);
-    window.addEventListener("wheel", stopRestoring, { passive: true });
-    window.addEventListener("touchstart", stopRestoring, { passive: true });
-    window.addEventListener("pointerdown", stopRestoring, { passive: true });
+    window.addEventListener("wheel", interruptRestore, { passive: true });
+    window.addEventListener("touchstart", interruptRestore, { passive: true });
+    window.addEventListener("pointerdown", interruptRestore, { passive: true });
     window.addEventListener("keydown", onKey);
     window.addEventListener("hashchange", stopRestoring);
     document.addEventListener("visibilitychange", onVisibility);
@@ -157,9 +169,9 @@ export function ReadingProgress({ book, chapter, account, entry }: {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", updateLayout);
       window.removeEventListener("pagehide", flush);
-      window.removeEventListener("wheel", stopRestoring);
-      window.removeEventListener("touchstart", stopRestoring);
-      window.removeEventListener("pointerdown", stopRestoring);
+      window.removeEventListener("wheel", interruptRestore);
+      window.removeEventListener("touchstart", interruptRestore);
+      window.removeEventListener("pointerdown", interruptRestore);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("hashchange", stopRestoring);
       document.removeEventListener("visibilitychange", onVisibility);

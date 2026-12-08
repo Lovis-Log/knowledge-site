@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { groupHighlightBands } from "../../lib/highlight-geometry";
+import { Window } from "happy-dom";
+import { drawMathHighlights, groupHighlightBands } from "../../lib/highlight-geometry";
 
 // Measured rects for `t = \sqrt{\frac{L}{g\sin\theta}}\ln\frac{L+\sqrt{L^2-l^2}}{l}`
 // at 21.78px: the selection runs from `ln` to the end of the formula, so the
@@ -66,4 +67,45 @@ test("prose and an inline fraction share one band without joining the next text 
     { top: 6, left: 10, width: 100, height: 31 },
     { top: 44, left: 10, width: 31, height: 22 },
   ]);
+});
+
+test("a fully selected cases formula uses one block while one selected glyph keeps its bounds", async () => {
+  const window = new Window();
+  const { document, DOMRect } = window;
+  const domGlobals = { document, NodeFilter: window.NodeFilter, Element: window.Element, Text: window.Text, Range: window.Range, getComputedStyle: window.getComputedStyle.bind(window) };
+  const original = Object.getOwnPropertyDescriptors(globalThis);
+  for (const [key, value] of Object.entries(domGlobals)) Object.defineProperty(globalThis, key, { configurable: true, value });
+  try {
+    document.body.innerHTML = '<div class="katex-display"><span class="katex"><span class="katex-html"><span>A</span><span class="mtable"><span>1</span><span>0</span></span><span class="vlist-s">&#8203;</span></span></span></div>';
+    const equation = document.querySelector(".katex-display")!;
+    equation.getBoundingClientRect = () => new DOMRect(10, 10, 360, 100);
+    const rendered = equation.querySelector(".katex-html")!;
+    const bounds = new Map([
+      [rendered, new DOMRect(80, 25, 151, 65)],
+      [rendered.children[0].firstChild, new DOMRect(80, 48, 24, 18)],
+      [rendered.children[1].children[0].firstChild, new DOMRect(200, 28, 12, 18)],
+      [rendered.children[1].children[1].firstChild, new DOMRect(200, 68, 12, 18)],
+    ]);
+    const ranges = [...bounds.keys()].slice(1).map((node) => {
+      const range = new window.Range();
+      range.selectNodeContents(node!);
+      const clientRects = range.getClientRects();
+      clientRects.push(bounds.get(node)!);
+      range.getClientRects = () => clientRects;
+      return range as unknown as Range;
+    });
+    window.Range.prototype.getBoundingClientRect = function () {
+      return bounds.get(this.startContainer) ?? new DOMRect();
+    };
+
+    const [whole, partial] = drawMathHighlights(new Map(), [ranges, [ranges[1]]]);
+    assert.deepEqual(whole[0].bands, [{ top: 15, left: 70, width: 151, height: 65 }]);
+    assert.deepEqual(partial[0].bands, [{ top: 18, left: 190, width: 12, height: 18 }]);
+  } finally {
+    for (const key of Object.keys(domGlobals)) {
+      if (original[key]) Object.defineProperty(globalThis, key, original[key]);
+      else Reflect.deleteProperty(globalThis, key);
+    }
+    await window.close();
+  }
 });

@@ -186,6 +186,13 @@ html body .submissions-page :is(textarea, input):focus-visible {
   html body :is(button, input[type="submit"], input[type="button"], .feature-tabs a, .site-nav a, .reader-action, summary):not(:disabled):not([aria-disabled="true"]):hover {
     translate: 0 -2px; box-shadow: 0 5px 14px #1b2b451a;
   }
+  html body .account-settings .account-settings__controls button:not([aria-disabled="true"]):hover {
+    translate: 0 0;
+    background: transparent;
+    color: var(--ink);
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--gold) 22%, transparent);
+  }
+  .account-settings__controls button[aria-expanded="false"]:not([aria-disabled="true"]):hover::after { opacity: .35; }
   .feature-tabs a:hover { background: var(--accent-soft); border-color: var(--accent); }
   .guestbook-form:hover, .submissions-page form:hover {
     translate: 0 -3px; border-color: var(--accent); box-shadow: 0 10px 26px #1b2b4512;
@@ -219,7 +226,7 @@ html body :is(button, input[type="submit"], input[type="button"], .feature-tabs 
   html body :is(button:disabled,[aria-disabled="true"]) * { cursor: not-allowed !important; }
 }
 @media (max-width: 767px) {
-  .site-header .brand__tip, .site-header .donate__tip { display: none; }
+  .site-header :is(.brand__tip, .donate__tip, .site-nav__tip) { display: none; }
   .site-header__inner { padding-inline: 12px; gap: 6px; }
   .site-header .site-nav { display: grid; grid-auto-flow: column; grid-auto-columns: 28px; gap: 2px; }
   .site-header .site-nav > :is(a,.account-menu,.donate,.ui-language-toggle),
@@ -258,10 +265,12 @@ html body :is(button, input[type="submit"], input[type="button"], .feature-tabs 
   .chapter-controls .segmented__btn { padding-inline: 7px; }
 }
 @media (hover: none), (pointer: coarse) {
-  .brand__tip, .site-header .donate__tip { display: none; }
+  .site-header :is(.brand__tip, .donate__tip, .site-nav__tip) { display: none; }
+  .site-header :is(a, button) { -webkit-tap-highlight-color: transparent; }
 }
 @media (prefers-reduced-motion: reduce) {
   .brand__tip, .site-header .donate__tip, .site-nav__tip { transition: none; }
+  .account-settings__controls button::after { transition: none; }
   .about__email + .copy-control button, .library-search form { transition: none; animation: none !important; }
 }
 

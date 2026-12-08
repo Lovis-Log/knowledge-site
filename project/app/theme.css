@@ -255,6 +255,11 @@ html[data-theme="dark"] .guestbook-page dialog::backdrop {
 /* ---------- reader: prose, code, math and figure chrome ---------- */
 
 @media screen {
+  html[data-theme="dark"] .prose[data-highlight-view] :is(strong, b),
+  html[data-theme="dark"] .chapter-lede :is(strong, b) {
+    color: color-mix(in srgb, var(--accent-ink) 78%, var(--ink));
+  }
+
   html[data-theme="dark"] .prose strong[data-reading-cue] {
     color: var(--accent-ink);
   }
@@ -446,8 +451,7 @@ html[data-theme="dark"] .review-log {
   border-bottom-color: var(--rule);
 }
 
-html[data-theme="dark"] .account-settings__danger button[type="submit"],
-html[data-theme="dark"] .account-settings button.account-settings__delete-trigger {
+html[data-theme="dark"] .account-settings__danger button[type="submit"] {
   border-color: #6d3a38;
   background: #3a1e1e;
   color: #f0c9c4;
