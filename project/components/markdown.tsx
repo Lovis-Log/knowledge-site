@@ -1,5 +1,5 @@
 import ReactMarkdown, { type ExtraProps, type Options } from "react-markdown";
-import { memo } from "react";
+import { memo, type ReactNode } from "react";
 import katex from "katex";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
@@ -142,6 +142,50 @@ const components: Options["components"] = {
     </div>
   ),
 };
+
+/**
+ * Annotation panels are portaled next to the article, so their headings must
+ * never take the article's anchors. Keep the visual level through ARIA only.
+ */
+function annotationHeading(level: number) {
+  return function AnnotationHeading({ children }: { children?: ReactNode }) {
+    return (
+      <div className="annotation-md-heading" data-level={level} role="heading" aria-level={level}>
+        {children}
+      </div>
+    );
+  };
+}
+
+/** External images stay out of annotations; show their description as text. */
+const annotationImg: NonNullable<MarkdownComponents["img"]> = ({ node: _node, alt }) => {
+  const label = typeof alt === "string" && alt.trim() ? alt.trim() : "Image";
+  return <span className="annotation-md-image" role="img" aria-label={label}>{label}</span>;
+};
+
+const annotationComponents: Options["components"] = {
+  ...components,
+  img: annotationImg,
+  h1: annotationHeading(1),
+  h2: annotationHeading(2),
+  h3: annotationHeading(3),
+  h4: annotationHeading(4),
+  h5: annotationHeading(5),
+  h6: annotationHeading(6),
+};
+
+/** Safe GFM/KaTeX for annotation text: no raw HTML, no heading IDs, no remote images. */
+export function AnnotationMarkdown({ markdown }: { markdown: string }) {
+  return (
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm, remarkMath]}
+      rehypePlugins={[[rehypeHighlight, { detect: false, ignoreMissing: true }]]}
+      components={annotationComponents}
+    >
+      {markdown}
+    </ReactMarkdown>
+  );
+}
 
 const numberedParagraphComponents: Options["components"] = {
   ...components,
