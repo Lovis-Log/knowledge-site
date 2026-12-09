@@ -607,6 +607,10 @@
     "title": "把话说清楚：三个表达框架",
     "hash": "727c5f9e8a10ce611441c552430b55a475b340f55fea9504d82c998e23eefaa2"
   },
+  "personal-selection/01-cli-vs-gui": {
+    "title": "为什么总有人极力推荐命令行而非图形界面",
+    "hash": "072c58116d09d00a2ba60083e1fd4747c8755a52882fc64947ac1f509b7e8575"
+  },
   "personal-selection/02-jensen-huang-mindset": {
     "title": "黄仁勋：英伟达从错误中长出来的方法",
     "hash": "864f2f72c36b159150be398f81d90b07f4bd84a9d535b928ab34d09e02311565"
@@ -639,9 +643,9 @@
     "title": "现在是学数学最好的时候",
     "hash": "afb3c3104128678a194a6f0e7b4072c86c89a695228d8bb933d32dacbc124703"
   },
-  "society-and-reasoning/01-cli-vs-gui": {
-    "title": "为什么总有人极力推荐命令行而非图形界面",
-    "hash": "072c58116d09d00a2ba60083e1fd4747c8755a52882fc64947ac1f509b7e8575"
+  "personal-selection/11-active-self-education": {
+    "title": "主动自学的五个方法",
+    "hash": "f5b38f81c90052637472d333ab4f468f0a6acd619786d138f6a3d01f9a8f2bbd"
   },
   "society-and-reasoning/02-build-it-logic-trap": {
     "title": "「觉得不好就去建设它」的逻辑陷阱",
@@ -670,6 +674,14 @@
   "society-and-reasoning/08-dopamine-and-curiosity": {
     "title": "为什么什么都不觉得有趣了",
     "hash": "1baa830cbc5e54afd9985a399ccdfdb98e3f0ca225e9cc79c7b4bb93c676e9e3"
+  },
+  "society-and-reasoning/11-self-narrative-and-action": {
+    "title": "逢人就追求深度表达，本质是迷恋自我叙事",
+    "hash": "e16685e3c069a3acbd55c6d60ab5967a483b798d860b7c91953f0868d7b9abe4"
+  },
+  "society-and-reasoning/12-post-ai-era-question": {
+    "title": "后 AI 时代最重要的问题",
+    "hash": "74c607a3804fbfcdd4320ba35d1c48a24287d114344c91b9bb0c89a4e04ec849"
   },
   "llm-knowledge-base/01-karpathy-llm-wiki": {
     "title": "Karpathy 的 LLM 知识库：让模型维护一份 Markdown wiki",
@@ -702,6 +714,10 @@
   "agent-engineering/03-new-full-stack-designer": {
     "title": "全栈设计师：原型比文档更快说服人",
     "hash": "36aeb87b44daf8147694cad3c80f41c43f7566028ae354129d87b8ed606677df"
+  },
+  "agent-engineering/10-claude-code-practical-workflow": {
+    "title": "Claude Code 实操：从一次对话到可重复的工作流",
+    "hash": "7d482845571b68878c64f4ca139f9d74046de58a163a987032930ec4e6dcf9a9"
   },
   "llm-principles/01-attention-kv-cache": {
     "title": "注意力与 KV Cache：从逐词生成到上下文管理",
@@ -1319,6 +1335,10 @@
     "title": "用 AI 做 iOS 与 Android 应用：计划、云端模拟器与代理自测",
     "hash": "a16b5c75b8eb208ca5a53732370bf1835e17c81351d803cbf65bd5bd14f82058"
   },
+  "vibe-coding/01-git-github-practical-guide": {
+    "title": "Git 与 GitHub 实战：从本地仓库到开源协作",
+    "hash": "e11ffe9ad577c4b8f231d6edc73b58deb9be27ca633681fc59bbfff3a9304647"
+  },
   "campus-basic-physics/01-kinematics": {
     "title": "质点运动学",
     "hash": "072f2f06fbcf903bea72b893431587c7c81e5882d810b4f20292e8f3a7b9e04b"
@@ -1530,6 +1550,10 @@
   "campus-basic-physics/homework-10": {
     "title": "第 10 次作业（光的偏振）",
     "hash": "8eec4e0619c89871a1ac4df30908fa8f6174f7d1f1357f36052edf56c65ec70a"
+  },
+  "campus-basic-physics/09-kinetic-theory-of-gases": {
+    "title": "温度的气体分子理论",
+    "hash": "6e93c39c701ce13a2800ccc497fedd113f9aa9ce4acd2ba9573bd4c12d599279"
   },
   "campus-mathematical-analysis/24-definite-integrals": {
     "title": "定积分的定义、判别和性质",

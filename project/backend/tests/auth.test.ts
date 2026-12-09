@@ -440,6 +440,21 @@ test("merged image-generation-workflows book redirects authenticated readers", a
   assert.equal((await client().call("/books/image-generation-workflows/")).status, 401);
 });
 
+test("moved cli-vs-gui chapter redirects authenticated readers and keeps query", async () => {
+  for (const [from, to] of [
+    ["/books/society-and-reasoning/01-cli-vs-gui/", "/books/personal-selection/01-cli-vs-gui/"],
+    ["/books/society-and-reasoning/01-cli-vs-gui/index.html", "/books/personal-selection/01-cli-vs-gui/index.html"],
+    ["/books/society-and-reasoning/01-cli-vs-gui/index.txt", "/books/personal-selection/01-cli-vs-gui/index.txt"],
+  ] as const) {
+    const response = await admin.call(from);
+    assert.equal(response.status, 308);
+    assert.equal(response.headers.get("Location"), to);
+  }
+  const withQuery = await admin.call("/books/society-and-reasoning/01-cli-vs-gui/?_rsc=qa");
+  assert.equal(withQuery.headers.get("Location"), "/books/personal-selection/01-cli-vs-gui/?_rsc=qa");
+  assert.equal((await client().call("/books/society-and-reasoning/01-cli-vs-gui/")).status, 401);
+});
+
 test("admin account totals include every status independently of the filter", async () => {
   const response = await admin.call("/api/admin/users?status=pending");
   assert.equal(response.status, 200);

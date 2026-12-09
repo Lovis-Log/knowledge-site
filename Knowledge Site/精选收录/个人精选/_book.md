@@ -8,5 +8,5 @@ author: "Vinh Giang、Y Combinator、3Blue1Brown"
 content_type: "opinion"
 collection: true
 category: "curated"
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-09"
 ---

@@ -1,5 +1,7 @@
 import { getReadingState, importReadingProgress, saveReadingState } from "./reading-state";
 import { getReadingAnnotations, saveReadingAnnotation } from "./reading-annotations";
+import { migrateChapterMoves } from "./chapter-moves";
+import { chapterTarget, legacyChapterRedirect } from "../lib/chapter-moves";
 import {
   digest,
   equal,
@@ -269,6 +271,11 @@ function canonicalBook(book: string) {
   return BOOK_ALIASES[book] ?? book;
 }
 
+/** Resolve a book merge and a single-chapter move to one storage target. */
+function canonicalTarget(book: string, chapter: string) {
+  return chapterTarget(canonicalBook(book), chapter);
+}
+
 /** Every stored book key that should be read or cleared for a canonical book. */
 function favoriteBookKeys(book: string) {
   const canonical = canonicalBook(book);
@@ -301,6 +308,7 @@ function favoriteTarget(book: unknown, chapter: unknown) {
 
 async function favoritesApi(request: Request, db: DB, path: string) {
   const user = await requireUser(request, db);
+  await migrateChapterMoves(db, user.id);
   const method = request.method;
   const query = new URL(request.url).searchParams;
   if (method === "GET" && path === "/api/favorites") {
@@ -310,47 +318,48 @@ async function favoritesApi(request: Request, db: DB, path: string) {
     const seen = new Set<string>();
     const items: { book: string; chapter: string; href: string | null; title: FavoriteTitle | null }[] = [];
     for (const item of results) {
-      const book = canonicalBook(item.book);
-      const key = book + "\u0000" + item.chapter;
+      const target = canonicalTarget(item.book, item.chapter);
+      const key = target.book + "\u0000" + target.chapter;
       if (seen.has(key)) continue;
       seen.add(key);
       // Prefer the canonical route; fall back to the legacy route so a
       // favorite whose chapter was not carried over stays reachable.
-      const canonicalHref = favoritePath(book, item.chapter);
+      const canonicalHref = favoritePath(target.book, target.chapter);
       const legacyHref = favoritePath(item.book, item.chapter);
       const href = FAVORITE_TITLES[canonicalHref]
         ? canonicalHref
         : FAVORITE_TITLES[legacyHref] ? legacyHref : null;
-      items.push({ book, chapter: item.chapter, href, title: href ? FAVORITE_TITLES[href] : null });
+      items.push({ book: target.book, chapter: target.chapter, href, title: href ? FAVORITE_TITLES[href] : null });
     }
     return json({ items });
   }
   if (method === "GET" && path === "/api/favorites/status") {
-    const { book, chapter } = favoriteTarget(query.get("book"), query.get("chapter") ?? "");
-    const books = favoriteBookKeys(book);
+    const requested = favoriteTarget(query.get("book"), query.get("chapter") ?? "");
+    const target = canonicalTarget(requested.book, requested.chapter);
+    const books = favoriteBookKeys(target.book);
     const found = await db.prepare(
       `SELECT 1 FROM favorites WHERE user_id=? AND book IN (${books.map(() => "?").join(",")}) AND chapter=?`,
-    ).bind(user.id, ...books, chapter).first();
+    ).bind(user.id, ...books, target.chapter).first();
     return json({ saved: Boolean(found) });
   }
   if (method === "POST" && path === "/api/favorites") {
     const data = await body(request);
-    const { book: requested, chapter } = favoriteTarget(data.book, data.chapter ?? "");
-    const book = canonicalBook(requested);
+    const requested = favoriteTarget(data.book, data.chapter ?? "");
+    const target = canonicalTarget(requested.book, requested.chapter);
     if (typeof data.saved !== "boolean")
       fail(400, "INVALID_STATE", "收藏状态无效 / Invalid favorite state");
     if (data.saved) {
-      if (!FAVORITE_TITLES[favoritePath(book, chapter)])
+      if (!FAVORITE_TITLES[favoritePath(target.book, target.chapter)])
         fail(404, "NOT_FOUND", "内容已下架 / Content unavailable");
       await db.prepare(
         "INSERT INTO favorites(user_id,book,chapter) VALUES(?,?,?) ON CONFLICT DO NOTHING",
-      ).bind(user.id, book, chapter).run();
+      ).bind(user.id, target.book, target.chapter).run();
     } else {
       // Removing a favorite also clears the pre-merge row when present.
-      const books = favoriteBookKeys(requested);
+      const books = favoriteBookKeys(target.book);
       await db.prepare(
         `DELETE FROM favorites WHERE user_id=? AND book IN (${books.map(() => "?").join(",")}) AND chapter=?`,
-      ).bind(user.id, ...books, chapter).run();
+      ).bind(user.id, ...books, target.chapter).run();
     }
     return json({ saved: data.saved });
   }
@@ -782,10 +791,14 @@ async function api(request: Request, db: DB, path: string, env: AppEnv) {
     const user = await requireUser(request, db);
     const query = new URL(request.url).searchParams;
     if (method === "GET") {
-      if (!query.has("book") && !query.has("chapter"))
+      if (!query.has("book") && !query.has("chapter")) {
+        await migrateChapterMoves(db, user.id);
         return json(await getReadingState(db, user.id, null, availableReadingChapters));
-      const target = favoriteTarget(query.get("book"), query.get("chapter") ?? "");
-      return json(await getReadingState(db, user.id, { ...target, book: canonicalBook(target.book) }));
+      }
+      const requested = favoriteTarget(query.get("book"), query.get("chapter") ?? "");
+      const target = canonicalTarget(requested.book, requested.chapter);
+      await migrateChapterMoves(db, user.id, target);
+      return json(await getReadingState(db, user.id, target));
     }
     if (method === "POST") {
       const data = await body(request);
@@ -800,18 +813,20 @@ async function api(request: Request, db: DB, path: string, env: AppEnv) {
           if (typeof key !== "string" || typeof chapter !== "string" || !chapter ||
             typeof percent !== "number" || !Number.isFinite(percent) || percent < 0 || percent > 100 ||
             typeof openedAt !== "number" || !Number.isSafeInteger(openedAt) || openedAt < 0) return [];
-          const book = canonicalBook(key);
-          if (!Object.hasOwn(FAVORITE_TITLES, favoritePath(book, chapter))) return [];
-          return [{ book, chapter, percent, openedAt: Math.min(openedAt, Date.now()) }];
+          const target = canonicalTarget(key, chapter);
+          if (!Object.hasOwn(FAVORITE_TITLES, favoritePath(target.book, target.chapter))) return [];
+          return [{ book: target.book, chapter: target.chapter, percent, openedAt: Math.min(openedAt, Date.now()) }];
         });
+        await migrateChapterMoves(db, user.id);
         await importReadingProgress(db, user.id, entries);
         return json({ ok: true });
       }
-      const target = favoriteTarget(data.book, data.chapter);
-      const book = canonicalBook(target.book);
-      if (!target.chapter || !Object.hasOwn(FAVORITE_TITLES, favoritePath(book, target.chapter)))
+      const requested = favoriteTarget(data.book, data.chapter);
+      const target = canonicalTarget(requested.book, requested.chapter);
+      if (!target.chapter || !Object.hasOwn(FAVORITE_TITLES, favoritePath(target.book, target.chapter)))
         fail(404, "NOT_FOUND", "内容已下架 / Content unavailable");
-      return json(await saveReadingState(db, user.id, { book, chapter: target.chapter }, data, fail));
+      await migrateChapterMoves(db, user.id, target);
+      return json(await saveReadingState(db, user.id, target, data, fail));
     }
     fail(405, "METHOD_NOT_ALLOWED", "不支持此操作 / Method not allowed");
   }
@@ -819,25 +834,27 @@ async function api(request: Request, db: DB, path: string, env: AppEnv) {
     const user = await requireUser(request, db);
     const query = new URL(request.url).searchParams;
     if (method === "GET") {
-      const target = favoriteTarget(query.get("book"), query.get("chapter") ?? "");
-      if (!target.chapter)
+      const requested = favoriteTarget(query.get("book"), query.get("chapter") ?? "");
+      if (!requested.chapter)
         fail(400, "INVALID_TARGET", "请指定章节 / Chapter required");
-      const book = canonicalBook(target.book);
-      if (!Object.hasOwn(FAVORITE_TITLES, favoritePath(book, target.chapter)))
+      const target = canonicalTarget(requested.book, requested.chapter);
+      if (!Object.hasOwn(FAVORITE_TITLES, favoritePath(target.book, target.chapter)))
         fail(404, "NOT_FOUND", "内容已下架 / Content unavailable");
-      return json(await getReadingAnnotations(db, user.id, { book, chapter: target.chapter }));
+      await migrateChapterMoves(db, user.id, target);
+      return json(await getReadingAnnotations(db, user.id, target));
     }
     if (method === "POST") {
       const data = await body(request);
-      const target = favoriteTarget(data.book, data.chapter);
-      const book = canonicalBook(target.book);
-      if (!target.chapter || !Object.hasOwn(FAVORITE_TITLES, favoritePath(book, target.chapter)))
+      const requested = favoriteTarget(data.book, data.chapter);
+      const target = canonicalTarget(requested.book, requested.chapter);
+      if (!target.chapter || !Object.hasOwn(FAVORITE_TITLES, favoritePath(target.book, target.chapter)))
         fail(404, "NOT_FOUND", "内容已下架 / Content unavailable");
+      await migrateChapterMoves(db, user.id, target);
       await limit(db, `annotations:${user.id}`, 240, 60, {
         code: "ANNOTATION_RATE_LIMITED",
         message: "批注保存较频繁，请稍后再试 / Saving annotations too frequently; please try again shortly",
       });
-      return json(await saveReadingAnnotation(db, user.id, { book, chapter: target.chapter }, data, fail));
+      return json(await saveReadingAnnotation(db, user.id, target, data, fail));
     }
     fail(405, "METHOD_NOT_ALLOWED", "不支持此操作 / Method not allowed");
   }
@@ -1405,6 +1422,11 @@ export default {
       }
       if (path === "/submissions" || path === "/submissions/index.html")
         return new Response(null, { status: 308, headers: { Location: "/library/?submit=1", "Cache-Control": "no-store" } });
+      // A single chapter moved to personal-selection; keep old chapter links,
+      // static suffixes and query strings working after authentication.
+      const movedChapter = legacyChapterRedirect(url.pathname, url.search);
+      if (movedChapter)
+        return new Response(null, { status: 308, headers: { Location: movedChapter, "Cache-Control": "no-store" } });
       // The image-generation-workflows book was merged into agent-engineering.
       // Authenticated readers keep stable links while old bookmarks resolve.
       const movedBook = legacyBookRedirect(path);

@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-09",
+    "version": "1.11.30",
+    "features": [
+      {
+        "zh": "命令行文章移到「个人精选」第 3 篇，旧链接仍可打开。",
+        "en": "The command-line article is now third in Personal Selection. Its previous link still works."
+      }
+    ],
+    "content": [
+      {
+        "title": "基础物理 · 温度的气体分子理论（9.1–9.6） / Basic Physics · Kinetic Theory of Gases (§§9.1–9.6)",
+        "href": "/books/campus-basic-physics/",
+        "kind": "新增 / Added"
+      },
+      {
+        "title": "Vibe Coding Tutorials · Git 与 GitHub 实战 / Hands-on Git and GitHub",
+        "href": "/books/vibe-coding/01-git-github-practical-guide/",
+        "kind": "新增 / Added"
+      },
+      {
+        "title": "AI 工程与设计 · Claude Code 实操 / AI Engineering & Design · Claude Code in Practice",
+        "href": "/books/agent-engineering/10-claude-code-practical-workflow/",
+        "kind": "新增 / Added"
+      },
+      {
+        "title": "个人精选 · 主动自学的方法 / Personal Selection · Active Self-Education",
+        "href": "/books/personal-selection/11-active-self-education/",
+        "kind": "新增 / Added"
+      },
+      {
+        "title": "社会与思辨 · 自我叙事与后 AI 时代两篇原文 / Society and Reasoning · Essays on Self-Narrative and the Post-AI Era",
+        "href": "/books/society-and-reasoning/",
+        "kind": "新增 / Added"
+      }
+    ]
+  },
+  {
     "date": "2026-12-08",
     "version": "1.11.29",
     "features": [
