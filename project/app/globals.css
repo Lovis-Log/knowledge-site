@@ -2236,13 +2236,11 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
 /* ---------- sources / pager ---------- */
 
 .sources {
-  margin: 56px 0 0;
-  padding-top: 28px;
-  border-top: 1px solid var(--rule-soft);
+  margin: 14px 0 0;
 }
 
 .sources__heading {
-  margin: 0 0 16px;
+  margin: 0 0 4px;
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -2256,7 +2254,7 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 4px;
 }
 
 .sources__item {
@@ -2290,6 +2288,11 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
   font-size: 0.76rem;
   color: var(--faint);
 }
+
+.sources__note { color: var(--muted); font-size: .86rem; line-height: 1.65; overflow-wrap: anywhere; }
+.sources__note :is(p, ul, ol) { margin-block: 4px 0; }
+.sources__note :is(ul, ol) { padding-inline-start: 1.3em; }
+.sources__note a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 
 .pager {
   display: grid;
@@ -2694,6 +2697,42 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
 }
 
 /* ---------- entrance motion ---------- */
+
+@media (any-pointer: coarse) {
+  :where(a, button, input, select, textarea, summary, label, [role="button"], [role="tab"]) {
+    -webkit-tap-highlight-color: transparent;
+  }
+  summary:active { background-color: var(--hover); }
+}
+
+@keyframes content-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details[open] > :not(summary),
+  html[data-lang="zh"] [data-lang-block="zh"],
+  html[data-lang="en"] [data-lang-block="en"],
+  html[data-reading-view="translation"] [data-reading-block="translation"],
+  html:not([data-reading-view="translation"]) .reading-annotation-content > [data-reading-block="notes"],
+  #admin-note-editor {
+    animation: content-reveal var(--dur-base) var(--ease);
+  }
+
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    details { interpolate-size: allow-keywords; }
+    details::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition: block-size var(--dur-base) var(--ease), opacity var(--dur-base) var(--ease),
+        content-visibility var(--dur-base) allow-discrete;
+    }
+    details[open]::details-content { block-size: auto; opacity: 1; }
+    details[open] > :not(summary) { animation: none; }
+  }
+}
 
 @keyframes rise-in {
   from {
@@ -3569,6 +3608,10 @@ html[data-theme="dark"] {
 .prose .katex ::highlight(lovismind-reading-highlight),
 .prose .katex ::highlight(lovismind-reading-selection) {
   background-color: transparent;
+}
+
+.prose :not(pre) > code:is([data-reading-code-saved], [data-reading-code-preview]) {
+  background: transparent;
 }
 
 .prose[data-reading-highlight-selection]::selection,

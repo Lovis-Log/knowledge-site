@@ -284,7 +284,10 @@ export function annotationEntries({ notes, writes, auth }: Snapshot) {
     } else {
       const original = remote ?? write.previous;
       if (!original) continue;
-      const note = change.action === "update" ? { ...original, markdown: change.markdown } : original;
+      const note = change.action === "update" ? {
+        ...original, markdown: change.markdown,
+        ...(change.title !== undefined ? { title: change.title || undefined } : {}),
+      } : original;
       entries.set(id, { note, remote, status, deleting: change.action === "delete" && !write.problem });
     }
   }

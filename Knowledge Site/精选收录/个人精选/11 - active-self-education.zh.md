@@ -17,6 +17,9 @@ sources:
     url: https://www.youtube.com/watch?v=1ps0SOVIX5M
     author: Psycuro
     publishedAt: 2026-11-01
+source_note: |-
+  - [Fiorella 与 Mayer：实际讲解与准备讲解](https://doi.org/10.1016/j.cedpsych.2013.06.001)
+  - [Masters：学习金字塔百分比的文献回顾](https://doi.org/10.3109/0142159x.2013.800636)
 ---
 
 ## 课程定位
@@ -252,8 +255,3 @@ Faraday 做了三件事：听讲座时记下详细笔记；把笔记工整重抄
 
 7. **「一年 120 小时足以从入门到能干」这句话里，哪部分是算术，哪部分没有证据？**
    参考答案：20 分钟 × 365 天 ≈ 121.7 小时是算术。至于这个时长能否让某项具体技能达到「能干」，取决于技能类型、练习质量与是否有反馈，视频没有给证据，也不该被当成承诺。
-
-## 延伸来源
-
-- [Fiorella 与 Mayer：实际讲解与准备讲解](https://doi.org/10.1016/j.cedpsych.2013.06.001)
-- [Masters：学习金字塔百分比的文献回顾](https://doi.org/10.3109/0142159x.2013.800636)

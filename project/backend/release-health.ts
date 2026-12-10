@@ -8,7 +8,7 @@ const requiredTables = [
 // WHERE 0 lets readiness check the schema without scanning personal data.
 const verifySchema = `
   SELECT guestbook_entries.placeholder, submissions.version, reading_highlights.anchor_format,
-    reading_annotations.last_operation_id, reading_annotation_operations.action,
+    reading_annotations.last_operation_id, reading_annotations.title, reading_annotation_operations.action,
     donation_records.amount_fen, password_change_challenges.expires_at
   FROM ${requiredTables.join(" CROSS JOIN ")} WHERE 0
 `;

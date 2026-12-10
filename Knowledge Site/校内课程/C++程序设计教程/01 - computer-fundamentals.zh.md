@@ -10,6 +10,10 @@ sources:
   - kind: article
     title: "计算机基础.pptx"
     url: "https://drive.google.com/file/d/1bH3ifzi2XwJ7UeN_gdPiIK27KaYwuZA0/view"
+source_note: |-
+  资料：[计算机基础.pptx](https://drive.google.com/file/d/1bH3ifzi2XwJ7UeN_gdPiIK27KaYwuZA0/view)
+
+  - 编码标准说明：[Unicode 官方 UTF 与 UCS 常见问题](https://www.unicode.org/faq/utf_bom.html)、[字符编码模型](https://www.unicode.org/reports/tr17/)。
 ---
 
 # 附录A 计算机基础
@@ -556,9 +560,3 @@ UCS-2、UCS-4 本身已经是定长表示形式，不能把它们说成只分配
 字符用编码表示，ASCII 是 7 位编码，Unicode 规定码点，UTF-8/16/32 规定具体的存储和传输格式。存储器以 bit 为基本单位，8 bit 为 1 字节，容量按 1024 进位；每个存储单元有地址，字长则是 CPU 一次处理的数据位数。
 
 本章最容易出错的地方是：十进制转 $R$ 进制时余数读反、小数部分乘错方向；二进制分组时忘记在整数左边或小数右边补 0；把原码、反码、补码的符号位规则混用；忘记补码比原码多表示一个负数；把移码的符号位约定记反；浮点数规格化时把小数点移动方向或阶码符号写反；把 Unicode 码点和 UTF-8 字节序列混为一谈；以及把 KB 当成 1000 字节。
-
----
-
-资料：[计算机基础.pptx](https://drive.google.com/file/d/1bH3ifzi2XwJ7UeN_gdPiIK27KaYwuZA0/view)
-
-- 编码标准说明：[Unicode 官方 UTF 与 UCS 常见问题](https://www.unicode.org/faq/utf_bom.html)、[字符编码模型](https://www.unicode.org/reports/tr17/)。

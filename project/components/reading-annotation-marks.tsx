@@ -58,7 +58,7 @@ function measure(article: HTMLElement, locations: readonly AnnotationLocation[])
       const element = node instanceof Element ? node : node.parentElement;
       if (!element?.isConnected) continue;
 
-      const display = element.closest<HTMLElement>(".katex-display");
+      const display = element.closest<HTMLElement>(".katex-display, .code-block");
       const block = display ?? element.closest(textBlock) ?? element.closest(".prose") ?? article;
       if (!visible(block)) continue;
       if (display) {

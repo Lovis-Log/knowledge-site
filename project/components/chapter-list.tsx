@@ -41,6 +41,7 @@ export function ChapterList({
                 <span className="chapter-row__title">
                   <UiText zh={zh.title} en={en.title} />
                   {bilingual && <span className="badge">中 / EN</span>}
+                  {chapter.tags?.includes("原文") && <span className="badge"><UiText zh="原文" en="Original" /></span>}
                 </span>
                 {summaries[chapter.slug] && (
                   <span className="chapter-row__summary">{summaries[chapter.slug]}</span>

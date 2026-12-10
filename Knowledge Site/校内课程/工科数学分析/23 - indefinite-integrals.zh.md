@@ -12,6 +12,8 @@ sources:
   - kind: article
     title: "23不定积分.pdf"
     url: "https://drive.google.com/file/d/1xTwHcfuqj4DQCpiTyIJbolHUGGRI--ma/view?usp=drivesdk"
+source_note: |-
+  原件：[23不定积分.pdf](https://drive.google.com/file/d/1xTwHcfuqj4DQCpiTyIJbolHUGGRI--ma/view?usp=drivesdk)
 ---
 
 ## 从求导的逆运算说起
@@ -1257,7 +1259,3 @@ $$
 - 有理函数走“除法 → 因式分解 → 部分分式 → 两类基本积分”的固定流程。
 
 易错点集中在三处：**积分常数**不能漏，且在不同定义区间上常数可以不同；**绝对值**在 $\ln|x|$、$\ln|x-a|$、$\ln|x+\sqrt{x^2-a^2}|$ 中不能随意去掉；**定义区间**要先看清，$x=0$、$x=\pm a$、$\cos x=0$ 这些点会把定义域分成几段，换元时也要保证所选分支上反函数存在、根号取非负值。
-
----
-
-原件：[23不定积分.pdf](https://drive.google.com/file/d/1xTwHcfuqj4DQCpiTyIJbolHUGGRI--ma/view?usp=drivesdk)

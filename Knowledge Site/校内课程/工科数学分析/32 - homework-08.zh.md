@@ -12,6 +12,8 @@ sources:
   - kind: article
     title: "第8次作业.pdf"
     url: "https://drive.google.com/file/d/16c042Bep0AJk1IIGOdF1iE9QZBQssQNp/view?usp=drivesdk"
+source_note: |-
+  **教材照片与原件**：[第 8 次作业资料文件夹](https://drive.google.com/drive/folders/1iYcZPy104kKSWKu2d-aPnQMXoa3llcpI?usp=sharing)包含题单 PDF 及六张《总习题（3）》题面、答案与提示照片。
 ---
 
 > 交作业截止时间：**12 月 6 日 23:59**。
@@ -3092,5 +3094,3 @@ $$
 > **定义域**：$x^2+2x-5\geqslant0$，即 $x\leqslant-1-\sqrt6$ 或 $x\geqslant-1+\sqrt6$。右支上 $x+1+R>0$，左支上 $x+1+R<0$，对数必须带绝对值；两个连通区间上表达式相同，在端点 $x=-1\pm\sqrt6$ 处 $R=0$、函数值有限。
 >
 > **易错点**：配方是 $(x+1)^2-6$，不是 $(x+1)^2+6$；第二项 $\displaystyle\int\sqrt{u^2-6}\mathrm du$ 的对数系数是 $3=\dfrac62$，乘以外面的 $2$ 得 $6$，写成 $3$ 或 $12$ 都会差常数倍。
-
-**教材照片与原件**：[第 8 次作业资料文件夹](https://drive.google.com/drive/folders/1iYcZPy104kKSWKu2d-aPnQMXoa3llcpI?usp=sharing)包含题单 PDF 及六张《总习题（3）》题面、答案与提示照片。

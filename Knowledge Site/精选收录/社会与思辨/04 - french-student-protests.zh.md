@@ -7,6 +7,8 @@ content_type: "opinion"
 categories: ["curated"]
 tags: ["education", "social-movements", "media-literacy"]
 sources: [{"kind": "video", "title": "EMERGENCY VIDEO: The French Protests Explained", "url": "https://www.youtube.com/watch?v=hAWcxLuqfjg", "author": "Alice Cappelle", "publishedAt": "2026-10-16"}]
+source_note: |-
+  [Alice Cappelle 原视频](https://www.youtube.com/watch?v=hAWcxLuqfjg)。本文为学习性重述，省略广告，不转载完整字幕；着重分析论证与媒体阅读方法。
 ---
 
 ## 核心主张：从学校条件看懂抗议，而不只看冲突画面
@@ -90,7 +92,3 @@ Alice Cappelle 的视频从教师短缺、校舍条件和大学升学焦虑解�
 
 4. **怎样使用视频中的人数与未来预告？**  
 参考答案：标清是官方还是组织者估计，并保留拍摄日期。预告只说明当时的计划，不能视作事后已确认的结果。
-
-## 来源
-
-[Alice Cappelle 原视频](https://www.youtube.com/watch?v=hAWcxLuqfjg)。本文为学习性重述，省略广告，不转载完整字幕；着重分析论证与媒体阅读方法。

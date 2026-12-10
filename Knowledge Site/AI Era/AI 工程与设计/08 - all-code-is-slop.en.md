@@ -17,6 +17,10 @@ sources:
     url: "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=33s"
     author: "AI Engineer (Lauren Tan / poteto)"
     publishedAt: "2026-11-15"
+source_note: |-
+  - Lauren Tan (poteto), *All Code Is Slop (Except Mine)*, AI Engineer, 2026-11-15: <https://www.youtube.com/watch?v=O_zcc6Xl12g>
+
+  This draft is based on the clipped video description and transcript; the transcript contains some speech-recognition errors, and the numbers are read with their surrounding scope.
 ---
 
 ## How to keep quality up across thousands of PRs
@@ -155,9 +159,3 @@ TLA+ model-checks major user flows such as cross-device notifications, checking 
 **3. What are the scopes of 3,000, 11,000 and 0.5%?**
 
 3,000 is Tan's personal count of PRs shipped to production in one month. 11,000 is the Grok Bot team's count in the same month. About 0.5% is the team revert rate she reported. Tan says the rate had fallen and then held steady at roughly that level. Do not turn 3,000 into team output, or 0.5% into a personal or company-wide metric.
-
-## Source
-
-- Lauren Tan (poteto), *All Code Is Slop (Except Mine)*, AI Engineer, 2026-11-15: <https://www.youtube.com/watch?v=O_zcc6Xl12g>
-
-This draft is based on the clipped video description and transcript; the transcript contains some speech-recognition errors, and the numbers are read with their surrounding scope.

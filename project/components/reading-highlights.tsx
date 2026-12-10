@@ -135,9 +135,10 @@ function sameRanges(a: readonly Range[], b: readonly Range[]) {
   });
 }
 
-export function ReadingHighlights({ root, annotationSlot, account, book, chapter, queue, state, failed, authExpired, refresh }: {
+export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, account, book, chapter, queue, state, failed, authExpired, refresh }: {
   root: RefObject<HTMLDivElement | null>;
   annotationSlot: RefObject<HTMLDivElement | null>;
+  railAnnotationSlot: RefObject<HTMLDivElement | null>;
   account?: string;
   book: string;
   chapter: string;
@@ -152,7 +153,7 @@ export function ReadingHighlights({ root, annotationSlot, account, book, chapter
   const [revision, setRevision] = useState(0);
   const toolbar = useRef<HTMLDivElement>(null);
   const [toolbarSize, setToolbarSize] = useState({ width: 0, height: 0 });
-  const [slot, setSlot] = useState<HTMLDivElement | null>(null);
+  const [slots, setSlots] = useState<(HTMLDivElement | null)[]>([]);
   const hitAreas = useRef<Parameters<typeof annotationIdsAt>[0]>([]);
   const annotations = useChapterAnnotations(root, account, book, chapter, revision);
   const annotationsRef = useRef(annotations);
@@ -166,7 +167,7 @@ export function ReadingHighlights({ root, annotationSlot, account, book, chapter
   const activeRanges = target?.remove ? undefined : target?.ranges;
   const showToolbar = typeof window !== "undefined" && target && annotations.panel?.mode !== "edit";
 
-  useLayoutEffect(() => setSlot(annotationSlot.current), [annotationSlot]);
+  useLayoutEffect(() => setSlots([annotationSlot.current, railAnnotationSlot.current]), [annotationSlot, railAnnotationSlot]);
   useLayoutEffect(() => {
     const element = toolbar.current;
     if (!element) return;
@@ -251,12 +252,12 @@ export function ReadingHighlights({ root, annotationSlot, account, book, chapter
   useEffect(() => {
     if (!activeElement || !activeRanges?.length) return;
     const layers = previewLayers.current;
-    drawMathHighlights(layers, [activeRanges]);
+    drawMathHighlights(layers, [activeRanges], "preview");
     const registered = paint(selectionPaint, activeRanges);
     if (registered || layers.size) activeElement.setAttribute("data-reading-highlight-selection", "");
     return () => {
       activeElement.removeAttribute("data-reading-highlight-selection");
-      drawMathHighlights(layers, []);
+      drawMathHighlights(layers, [], "preview");
       if (registered) CSS.highlights.delete(selectionPaint);
     };
   }, [activeElement, activeRanges]);
@@ -276,18 +277,34 @@ export function ReadingHighlights({ root, annotationSlot, account, book, chapter
     const clearMathPreview = () => {
       if (!mathPreview) return;
       mathPreview.removeAttribute("data-reading-highlight-selection");
-      drawMathHighlights(previewLayers.current, []);
+      drawMathHighlights(previewLayers.current, [], "preview");
       mathPreview = undefined;
       mathMark = undefined;
     };
     const mathSelection = (point: MathPoint) => {
-      if (!drag || Math.hypot(drag.x - point.clientX, drag.y - point.clientY) < 3 ||
-          mathFormula(point) !== drag.formula) return;
+      if (!drag || Math.hypot(drag.x - point.clientX, drag.y - point.clientY) < 3) return;
       const element = viewFor(drag.formula);
       const focus = mathCaret(drag, point);
       if (!element || !focus) return;
       const index = getIndex(element);
-      const mark = highlightBetween(index, drag.anchor, focus, element.dataset.highlightView as HighlightView);
+      const view = element.dataset.highlightView as HighlightView;
+      const bounds = drag.formula.getBoundingClientRect();
+      const shiftX = bounds.left - drag.origin.left;
+      const left = Math.min(...drag.glyphs.map(({ rect }) => rect.left)) + shiftX;
+      const right = Math.max(...drag.glyphs.map(({ rect }) => rect.right)) + shiftX;
+      const full = Math.min(drag.x, point.clientX) <= left + 2 && Math.max(drag.x, point.clientX) >= right - 2 &&
+        point.clientY >= bounds.top - 4 && point.clientY <= bounds.bottom + 4;
+      let mark: ReadingHighlight | null;
+      if (full) {
+        const glyphs = drag.glyphs.map(({ node }) => node).sort((a, b) =>
+          (index.byNode.get(a)?.start ?? 0) - (index.byNode.get(b)?.start ?? 0));
+        const first = glyphs[0];
+        const last = glyphs[glyphs.length - 1];
+        mark = highlightBetween(index, { node: first, offset: 0 }, { node: last, offset: last.length }, view);
+      } else {
+        if (mathFormula(point) !== drag.formula) return;
+        mark = highlightBetween(index, drag.anchor, focus, view);
+      }
       if (!mark && drag.anchor.node === focus.node && drag.anchor.offset === focus.offset) return;
       return { element, index, mark, focus, formula: drag.formula, atStart: point.clientX < drag.x };
     };
@@ -412,7 +429,7 @@ export function ReadingHighlights({ root, annotationSlot, account, book, chapter
         if (!selection?.mark) { clearMathPreview(); return; }
         if (mathMark && sameAnchor(mathMark, selection.mark)) return;
         const ranges = highlightRanges(selection.index, selection.mark);
-        drawMathHighlights(previewLayers.current, [ranges]);
+        drawMathHighlights(previewLayers.current, [ranges], "preview");
         const formula = selection.formula.closest<HTMLElement>(".katex-display");
         if (formula && mathPreview !== formula) {
           mathPreview = formula;
@@ -542,14 +559,21 @@ export function ReadingHighlights({ root, annotationSlot, account, book, chapter
   const noticeAction = notice === "unavailable" ? refresh : notice === "rejected" ? queue.dismiss : queue.retry;
 
   const toolbarHeight = toolbarSize.height || 36;
-  const toolbarY = target ? target.rect.bottom + 8 + toolbarHeight <= innerHeight
-    ? target.rect.bottom + 8 : target.rect.top - toolbarHeight - 8 : 0;
+  const viewportTop = showToolbar ? Math.max(window.visualViewport?.offsetTop ?? 0,
+    document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0) : 0;
+  const viewportBottom = showToolbar && window.visualViewport
+    ? window.visualViewport.offsetTop + window.visualViewport.height : showToolbar ? innerHeight : 0;
+  const selectionBoxes = target && showToolbar ? visibleBoxes(target.range) : [];
+  const selectionTop = target ? Math.min(target.rect.top, ...selectionBoxes.map((rect) => rect.top)) : 0;
+  const selectionBottom = target ? Math.max(target.rect.bottom, ...selectionBoxes.map((rect) => rect.bottom)) : 0;
+  const above = selectionTop - toolbarHeight - 8;
+  const toolbarY = above >= viewportTop + 6 ? above : selectionBottom + 8;
   return <>
-    {slot && createPortal(<button ref={annotations.entryButton} type="button" className="reader-action reading-annotation-entry"
+    {slots.map((slot, index) => slot && createPortal(<button ref={index === 0 ? annotations.entryButton : undefined} type="button" className="reader-action reading-annotation-entry"
       aria-haspopup="dialog" aria-expanded={annotations.opened} disabled={annotations.disabled || annotations.panel?.mode === "edit"}
       onClick={(event) => { if (annotations.open(undefined, event.currentTarget)) setTarget(null); }}>
       <UiText zh="查看批注" en="View annotations" />
-    </button>, slot)}
+    </button>, slot, index))}
     <ReadingAnnotationMarks root={root} locations={annotations.locations} hitAreas={hitAreas}
       onOpen={(ids, trigger) => { if (annotations.open(ids, trigger)) setTarget(null); }} />
     {annotations.panel && <ReadingAnnotationPanel {...annotations.panel} />}
@@ -559,7 +583,7 @@ export function ReadingHighlights({ root, annotationSlot, account, book, chapter
         {...uiLabel("选区操作", "Selection actions")}
         data-touch={target.touch || undefined}
         style={{
-          top: Math.max(8, Math.min(innerHeight - toolbarHeight - 8, toolbarY)),
+          top: Math.max(viewportTop + 6, Math.min(viewportBottom - toolbarHeight - 8, toolbarY)),
           left: Math.max(8, Math.min(innerWidth - toolbarSize.width - 8,
             (target.atStart ? target.rect.left : target.rect.right) - toolbarSize.width / 2)),
         }}>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { createAnnotationAnchor, indexAnnotations, resolveAnnotation, type AnnotationIndex } from "@/lib/reading-annotation-anchor";
+import { annotationExcerpt, createAnnotationAnchor, indexAnnotations, resolveAnnotation, type AnnotationIndex } from "@/lib/reading-annotation-anchor";
 import { annotationEntries, useReadingAnnotations } from "@/lib/reading-annotations-client";
 import { annotationMarkdownLimit, type NewAnnotation } from "@/lib/reading-annotation-types";
 import type { HighlightView } from "@/lib/reading-state-types";
@@ -12,6 +12,7 @@ import type { AnnotationLocation } from "./reading-annotation-marks";
 type Draft = {
   selection: NewAnnotation;
   markdown: string;
+  title: string;
   editing: boolean;
   baseRevision?: number;
 };
@@ -94,10 +95,12 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
       const ranges = located.get(note.id);
       const excerpt = ranges && (!note.excerpt || note.excerpt.length >= 1000)
         ? fullExcerpt(ranges) || note.excerpt : note.excerpt;
-      return { id: note.id, excerpt, view: note.anchor.view, createdAt: note.createdAt, located: Boolean(ranges), status };
+      return { id: note.id, title: note.title, excerpt, view: note.anchor.view, createdAt: note.createdAt, located: Boolean(ranges), status };
     });
   }, [entries, located, root]);
   const activeItem = items.find((item) => item.id === selectedId);
+  const activeRanges = located.get(selection?.id ?? selectedId ?? "");
+  const original = useMemo(() => activeRanges && annotationExcerpt(activeRanges), [activeRanges]);
 
   function open(ids: string[] | undefined, trigger: HTMLElement | null) {
     if (disabled || draft) return false;
@@ -129,7 +132,7 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
     setSelectionTooLong(false);
     setEditorNotice(undefined);
     const selection: NewAnnotation = { ...anchored, id: crypto.randomUUID(), markdown: "" };
-    setPanel({ mode: "edit", draft: { selection, markdown: "", editing: false } });
+    setPanel({ mode: "edit", draft: { selection, markdown: "", title: "", editing: false } });
     return true;
   }
 
@@ -137,7 +140,7 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
     if (!selected || selected.status === "pending") return;
     setEditorNotice(undefined);
     setPanel({ mode: "edit", draft: {
-      selection: selected.note, markdown: selected.note.markdown, editing: true,
+      selection: selected.note, markdown: selected.note.markdown, title: selected.note.title ?? "", editing: true,
       baseRevision: selected.remote?.revision,
     } });
   }
@@ -167,6 +170,7 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
     if (!draft || disabled) return;
     const { selection, editing, baseRevision } = draft;
     const markdown = draft.markdown.trim();
+    const title = draft.title.trim();
     if (!markdown || encoder.encode(markdown).length > annotationMarkdownLimit) {
       setEditorNotice("limit");
       return;
@@ -178,10 +182,10 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
     // row was deleted. A fresh id cannot revive a tombstone.
     const id = !remote && previousRevision > 0 ? crypto.randomUUID() : selection.id;
     const change = remote && editing ? {
-      action: "update" as const, id, revision: previousRevision, markdown,
+      action: "update" as const, id, revision: previousRevision, markdown, title,
     } : {
       action: "create" as const,
-      annotation: { id, anchor: selection.anchor, excerpt: selection.excerpt, sourceVersion: selection.sourceVersion, markdown },
+      annotation: { id, anchor: selection.anchor, excerpt: selection.excerpt, sourceVersion: selection.sourceVersion, markdown, title },
     };
     if (!sync.save(change, remote)) {
       setEditorNotice("error");
@@ -214,10 +218,11 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
       mode: panel.mode,
       items,
       reveal,
+      original,
       selected: selected && activeItem && { ...activeItem, markdown: selected.note.markdown },
       draft: draft && { excerpt: activeItem?.excerpt ?? (draft.selection.excerpt.length >= 1000
         ? fullExcerpt(located.get(draft.selection.id) ?? []) || draft.selection.excerpt : draft.selection.excerpt),
-      markdown: draft.markdown, editing: draft.editing },
+      markdown: draft.markdown, title: draft.title, editing: draft.editing },
       notice: editorNotice ?? selected?.status ?? (items.some((item) => item.status === "pending") ? "pending" as const :
         sync.failed ? "error" as const : !sync.loaded ? "loading" as const : undefined),
       onSelect: (id: string) => { setEditorNotice(undefined); setPanel({ mode: "list", id: id === selectedId ? undefined : id }); },
@@ -228,6 +233,9 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
         if (!draft) return;
         setEditorNotice(undefined);
         setPanel((current) => current?.mode === "edit" ? { mode: "edit", draft: { ...current.draft, markdown } } : current);
+      },
+      onTitleChange: (title: string) => {
+        setPanel((current) => current?.mode === "edit" ? { mode: "edit", draft: { ...current.draft, title } } : current);
       },
       onSave: save,
       onCancel: () => {

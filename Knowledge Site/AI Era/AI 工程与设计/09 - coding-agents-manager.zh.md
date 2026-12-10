@@ -17,6 +17,10 @@ sources:
     url: "https://x.com/addyosmani/status/2119332146485891501"
     author: "@addyosmani"
     publishedAt: "2026-11-08"
+source_note: |-
+  - Addy Osmani (@addyosmani), *Your coding agents made you a manager*, 2026-11-08：<https://x.com/addyosmani/status/2119332146485891501>
+
+  本文依据剪藏正文整理；文中引用的外部研究与工具行为未逐条独立核验，标注为原文引述。
 ---
 
 ## 核心问题：你在做的其实是管理
@@ -221,9 +225,3 @@ Claude Code 把这套东西显式化了：prompts、`CLAUDE.md`、skills 是**�
 **3. 为什么作者说“不能靠监控更多来扩展 Agent，只能靠需要监控更少”？**
 
 因为注意力有管理幅度：超过几个 Agent 后，每多一个带来的边际注意力成本高于上一个（编排税）。可行的扩展方式是把监控交给自评、目标条件和新上下文审查者，人只处理决策和异常；同时用 PR 周期、返工率等系统指标衡量，而不是用 AI 代码占比。
-
-## 原始来源
-
-- Addy Osmani (@addyosmani), *Your coding agents made you a manager*, 2026-11-08：<https://x.com/addyosmani/status/2119332146485891501>
-
-本文依据剪藏正文整理；文中引用的外部研究与工具行为未逐条独立核验，标注为原文引述。

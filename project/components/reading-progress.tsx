@@ -1,6 +1,7 @@
 ﻿"use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { createPortal } from "react-dom";
 import { queueReadingWrite } from "@/lib/reading-state-client";
 import { nextObservedAt } from "@/lib/reading-queue-policy";
 import type { ReadingProgressEntry } from "@/lib/reading-state-types";
@@ -19,14 +20,23 @@ function currentPercent(max: number) {
 
 type SyncProgress = (account: string | undefined, saved: ReadingProgressEntry | undefined) => void;
 
-export function ReadingProgress({ book, chapter, account, entry }: {
+export function ReadingProgress({ book, chapter, account, entry, resumeSlot, topSlot, mobileTopSlot }: {
   book: string;
   chapter: string;
   account?: string;
   entry?: ReadingProgressEntry;
+  resumeSlot: RefObject<HTMLDivElement | null>;
+  topSlot: RefObject<HTMLDivElement | null>;
+  mobileTopSlot: RefObject<HTMLDivElement | null>;
 }) {
   const [percent, setPercent] = useState(0);
+  const [canResume, setCanResume] = useState(false);
+  const [slots, setSlots] = useState<(HTMLDivElement | null)[]>([]);
   const syncProgress = useRef<SyncProgress | null>(null);
+  const navigateProgress = useRef<((action: "resume" | "top") => void) | null>(null);
+
+  useLayoutEffect(() => setSlots([resumeSlot.current, topSlot.current, mobileTopSlot.current]),
+    [resumeSlot, topSlot, mobileTopSlot]);
 
   useEffect(() => {
     const article = document.querySelector(".reading-main");
@@ -35,10 +45,9 @@ export function ReadingProgress({ book, chapter, account, entry }: {
     let owner: string | undefined;
     let canOpen = false;
     let opened = false;
-    let saved: ReadingProgressEntry | undefined;
+    let resumePoint: number | undefined;
     let restorePercent: number | undefined;
     let restoreTarget: number | undefined;
-    let mayRestore = true;
     let lastScrollY = window.scrollY;
     let furthest = 0;
     let observedAt = 0;
@@ -68,14 +77,14 @@ export function ReadingProgress({ book, chapter, account, entry }: {
       setPercent(currentPercent(max));
     };
 
-    function restore() {
-      if (!mayRestore || !saved || document.visibilityState !== "visible") return;
-      mayRestore = false;
-      if (!window.location.hash && window.scrollY < 3 && saved.resume > 2) {
-        restorePercent = saved.resume;
-        updateLayout();
-      }
-    }
+    navigateProgress.current = (action) => {
+      const target = action === "top" ? 0 : resumePoint;
+      if (target === undefined || !isCurrentArticle()) return;
+      if (window.location.hash) history.replaceState(history.state, "", window.location.pathname + window.location.search);
+      restoreTarget = undefined;
+      restorePercent = target;
+      updateLayout();
+    };
 
     function open() {
       if (!owner || !canOpen || opened || document.visibilityState !== "visible") return;
@@ -84,7 +93,6 @@ export function ReadingProgress({ book, chapter, account, entry }: {
     }
 
     function stopRestoring() {
-      mayRestore = false;
       restorePercent = undefined;
       restoreTarget = undefined;
     }
@@ -119,7 +127,6 @@ export function ReadingProgress({ book, chapter, account, entry }: {
     const onVisibility = () => {
       if (document.visibilityState === "visible") {
         open();
-        restore();
         updateLayout();
       } else flush();
     };
@@ -133,11 +140,15 @@ export function ReadingProgress({ book, chapter, account, entry }: {
         furthest = 0;
         observedAt = 0;
         interruptRestore();
-        mayRestore = true;
+        resumePoint = undefined;
+        setCanResume(false);
         lastScrollY = window.scrollY;
       }
       if (nextOwner) owner = nextOwner;
-      saved = entry;
+      if (nextOwner && entry && resumePoint === undefined) {
+        resumePoint = entry.resume;
+        setCanResume(resumePoint > 2);
+      }
       furthest = Math.max(furthest, entry?.furthest ?? 0);
       observedAt = Math.max(observedAt, entry?.observedAt ?? 0);
       if (dirty && entry && dirty.observedAt <= entry.observedAt) {
@@ -145,7 +156,6 @@ export function ReadingProgress({ book, chapter, account, entry }: {
         dirty = { ...dirty, observedAt, furthest };
       }
       open();
-      restore();
       flush();
     };
 
@@ -163,6 +173,7 @@ export function ReadingProgress({ book, chapter, account, entry }: {
     updateLayout();
     return () => {
       syncProgress.current = null;
+      navigateProgress.current = null;
       // Routing may already have moved the viewport or detached the chapter.
       flush();
       observer.disconnect();
@@ -182,7 +193,7 @@ export function ReadingProgress({ book, chapter, account, entry }: {
 
   const shown = percent >= 100 ? 100 : Math.floor(percent);
   return (
-    <div className="chapter-progress">
+    <><div className="chapter-progress">
       <div className="chapter-progress__label" aria-hidden="true">
         <UiText zh="阅读进度" en="Reading progress" /><span>{shown}%</span>
       </div>
@@ -197,5 +208,9 @@ export function ReadingProgress({ book, chapter, account, entry }: {
         <span style={{ width: shown + "%" }} />
       </div>
     </div>
+    {slots.map((slot, index) => slot && (index !== 0 || (canResume && account)) && createPortal(
+      <button type="button" className="reader-action chapter-position-action" onClick={() => navigateProgress.current?.(index ? "top" : "resume")}>
+        {index ? <UiText zh="回到顶部" en="Back to top" /> : <UiText zh="继续上次阅读" en="Resume reading" />}
+      </button>, slot, index))}</>
   );
 }

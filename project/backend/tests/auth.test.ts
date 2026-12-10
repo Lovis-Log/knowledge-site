@@ -108,7 +108,7 @@ async function review(username: string, action: string) {
 }
 before(async () => {
   db = await mf.getD1Database("DB");
-  for (const file of ["0001_auth.sql", "0002_content.sql", "0003_reader_interactions.sql", "0004_recoverable_invites.sql", "0005_submissions.sql", "0006_community_replies.sql", "0007_reading_state.sql", "0008_account_thread_and_review_safety.sql", "0009_highlight_anchors_and_donation_records.sql", "0010_password_change_challenges.sql", "0011_reading_annotations.sql"]) {
+  for (const file of ["0001_auth.sql", "0002_content.sql", "0003_reader_interactions.sql", "0004_recoverable_invites.sql", "0005_submissions.sql", "0006_community_replies.sql", "0007_reading_state.sql", "0008_account_thread_and_review_safety.sql", "0009_highlight_anchors_and_donation_records.sql", "0010_password_change_challenges.sql", "0011_reading_annotations.sql", "0012_reading_annotation_titles.sql"]) {
     const sql = await readFile("backend/migrations/" + file, "utf8");
     for (const statement of sql.split(/;(?=\s*(?:CREATE|ALTER|PRAGMA|DROP|$))/)) {
       if (statement.trim()) await db.prepare(statement.trim()).run();

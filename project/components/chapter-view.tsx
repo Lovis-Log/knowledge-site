@@ -35,6 +35,10 @@ export default function ChapterView({
 }) {
   const article = useRef<HTMLDivElement>(null);
   const annotationSlot = useRef<HTMLDivElement>(null);
+  const railAnnotationSlot = useRef<HTMLDivElement>(null);
+  const resumeSlot = useRef<HTMLDivElement>(null);
+  const topSlot = useRef<HTMLDivElement>(null);
+  const mobileTopSlot = useRef<HTMLDivElement>(null);
   useLongChapterLayout(article, bookSlug, chapterSlug);
   const { state, account, authExpired, failed, refresh } = useReadingState(bookSlug, chapterSlug);
   const queue = useHighlightQueue(account, bookSlug, chapterSlug);
@@ -50,6 +54,7 @@ export default function ChapterView({
   const campusReading = book.category === "campus-courses";
   const numberedParagraphs = book.slug === "english-news-reading";
   const grade = studyPeriodLabel(book);
+  const hasSourceNote = langs.some((lang) => chapter.versions[lang]?.sourceNote);
 
   const langBlock = (lang: Lang): Record<string, string> =>
     bilingual
@@ -62,7 +67,11 @@ export default function ChapterView({
       data-reading-preset={campusReading ? "campus-notes" : undefined}
     >
       <ReadingLayout
-        progress={<ReadingProgress key={book.slug + "/" + chapter.slug} book={book.slug} chapter={chapter.slug} account={account} entry={state?.progress[0]} />}
+        progress={<>
+          <div className="chapter-rail-actions"><div ref={railAnnotationSlot} /><div ref={topSlot} /></div>
+          <ReadingProgress key={book.slug + "/" + chapter.slug} book={book.slug} chapter={chapter.slug}
+            account={account} entry={state?.progress[0]} resumeSlot={resumeSlot} topSlot={topSlot} mobileTopSlot={mobileTopSlot} />
+        </>}
         aside={
           <>
             <div data-reading-block="notes">
@@ -140,11 +149,21 @@ export default function ChapterView({
               })}
             </div>
           )}
+          {hasSourceNote ? langs.map((lang) => {
+            const sourceNote = chapter.versions[lang]?.sourceNote;
+            const sources = chapter.sources.filter((source) => !sourceNote?.includes(source.url));
+            return <div key={lang} {...langBlock(lang)}>
+              <SourceList sources={sources}>
+                {sourceNote && <div className="sources__note"><Markdown markdown={sourceNote} lang={lang} /></div>}
+              </SourceList>
+            </div>;
+          }) : <SourceList sources={chapter.sources} />}
           <div className="chapter-controls">
             <ReadingToolbar langs={langs} hasTranslation={hasTranslation} />
             <div className="chapter-personal-controls">
               <FavoriteButton book={book.slug} chapter={chapter.slug} />
               <div ref={annotationSlot} />
+              <div className="chapter-resume-slot" ref={resumeSlot} />
             </div>
           </div>
         </header>
@@ -211,10 +230,10 @@ export default function ChapterView({
           )}
         </div>
         <ReadingHighlights key={book.slug + "/" + chapter.slug + "/" + (account ?? "")} root={article}
-          annotationSlot={annotationSlot} book={book.slug} chapter={chapter.slug}
+          annotationSlot={annotationSlot} railAnnotationSlot={railAnnotationSlot} book={book.slug} chapter={chapter.slug}
           account={account} queue={queue} state={state} failed={failed}
           authExpired={authExpired || queue.problem === "auth"} refresh={refresh} />
-        <SourceList sources={chapter.sources} />
+        <div ref={mobileTopSlot} className="chapter-mobile-top" />
         <ChapterPager
           bookSlug={book.slug}
           groups={book.groups}

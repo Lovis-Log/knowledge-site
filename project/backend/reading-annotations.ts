@@ -1,4 +1,4 @@
-import { annotationMarkdownLimit, type AnnotationAnchor, type ReadingAnnotation } from "../lib/reading-annotation-types";
+import { annotationMarkdownLimit, annotationTitleLimit, type AnnotationAnchor, type ReadingAnnotation } from "../lib/reading-annotation-types";
 
 type Target = { book: string; chapter: string };
 type Fail = (status: number, code: string, message: string) => never;
@@ -15,6 +15,7 @@ type AnnotationRow = {
   excerpt: string;
   sourceVersion: string;
   markdown: string;
+  title: string | null;
   revision: number;
   createdAt: number;
   updatedAt: number;
@@ -37,7 +38,7 @@ const uuidPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{1
 const encoder = new TextEncoder();
 const annotationColumns =
   "id,view,start,quote,prefix,suffix,anchor_format AS format,heading,excerpt," +
-  "source_version AS sourceVersion,markdown,revision,created_at AS createdAt,updated_at AS updatedAt";
+  "source_version AS sourceVersion,markdown,title,revision,created_at AS createdAt,updated_at AS updatedAt";
 
 function invalid(fail: Fail): never {
   return fail(400, "INVALID_ANNOTATION", "批注无效 / Invalid annotation");
@@ -62,6 +63,7 @@ function toAnnotation(row: AnnotationRow): ReadingAnnotation {
     excerpt: row.excerpt,
     sourceVersion: row.sourceVersion,
     markdown: row.markdown,
+    ...(row.title ? { title: row.title } : {}),
     revision: row.revision,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
@@ -167,7 +169,14 @@ function parseCreate(data: Record<string, unknown>, fail: Fail) {
   const markdown = annotation.markdown;
   if (typeof markdown !== "string" || utf8Length(markdown) > annotationMarkdownLimit)
     return invalid(fail);
-  return { id, view, start, quote, prefix, suffix, heading, excerpt, sourceVersion, markdown };
+  const title = readTitle(annotation.title, fail) || null;
+  return { id, view, start, quote, prefix, suffix, heading, excerpt, sourceVersion, markdown, title };
+}
+
+function readTitle(value: unknown, fail: Fail): string | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== "string" || value.length > annotationTitleLimit || /[\r\n]/.test(value)) return invalid(fail);
+  return value.trim();
 }
 
 async function create(
@@ -189,8 +198,8 @@ async function create(
     db.prepare(`
       INSERT INTO reading_annotations(
         user_id,book,chapter,id,view,start,quote,prefix,suffix,anchor_format,heading,excerpt,
-        source_version,markdown,revision,created_at,updated_at,deleted,last_operation_id)
-      SELECT ?,?,?,?,?,?,?,?,?,1,?,?,?,?,1,?,?,0,?
+        source_version,markdown,title,revision,created_at,updated_at,deleted,last_operation_id)
+      SELECT ?,?,?,?,?,?,?,?,?,1,?,?,?,?,?,1,?,?,0,?
       WHERE NOT EXISTS(
         SELECT 1 FROM reading_annotations WHERE user_id=? AND book=? AND chapter=? AND id=?
       )
@@ -203,7 +212,7 @@ async function create(
       RETURNING ${annotationColumns}
     `).bind(
       account, book, chapter, note.id, note.view, note.start, note.quote, note.prefix, note.suffix,
-      note.heading, note.excerpt, note.sourceVersion, note.markdown, createdAt, createdAt, operationId,
+      note.heading, note.excerpt, note.sourceVersion, note.markdown, note.title, createdAt, createdAt, operationId,
       account, book, chapter, note.id,
       account, book, chapter, activeLimit,
       account, operationId,
@@ -258,6 +267,7 @@ async function update(
   id: string,
   revision: number,
   markdown: string,
+  title: string | undefined,
   operationId: string,
   fail: Fail,
 ) {
@@ -266,14 +276,14 @@ async function update(
   const [updated] = await db.batch([
     db.prepare(`
       UPDATE reading_annotations
-      SET markdown=?,revision=revision+1,updated_at=?,last_operation_id=?
+      SET markdown=?,title=CASE WHEN ? THEN ? ELSE title END,revision=revision+1,updated_at=?,last_operation_id=?
       WHERE user_id=? AND book=? AND chapter=? AND id=? AND revision=? AND deleted=0
         AND NOT EXISTS(
           SELECT 1 FROM reading_annotation_operations WHERE user_id=? AND operation_id=?
         )
       RETURNING ${annotationColumns}
     `).bind(
-      markdown, updatedAt, operationId,
+      markdown, Number(title !== undefined), title || null, updatedAt, operationId,
       account, book, chapter, id, revision,
       account, operationId,
     ),
@@ -300,7 +310,7 @@ async function remove(
     db.prepare(`
       UPDATE reading_annotations
       SET deleted=1,revision=revision+1,updated_at=?,last_operation_id=?,
-        markdown='',excerpt='',quote='',prefix='',suffix='',heading=NULL
+        markdown='',title=NULL,excerpt='',quote='',prefix='',suffix='',heading=NULL
       WHERE user_id=? AND book=? AND chapter=? AND id=? AND revision=? AND deleted=0
         AND NOT EXISTS(
           SELECT 1 FROM reading_annotation_operations WHERE user_id=? AND operation_id=?
@@ -352,5 +362,5 @@ export async function saveReadingAnnotation(
   const markdown = data.markdown;
   if (typeof markdown !== "string" || utf8Length(markdown) > annotationMarkdownLimit)
     return invalid(fail);
-  return update(db, account, target, id, revision, markdown, operationId, fail);
+  return update(db, account, target, id, revision, markdown, readTitle(data.title, fail), operationId, fail);
 }

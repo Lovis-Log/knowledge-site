@@ -18,6 +18,10 @@ sources:
     url: "https://www.youtube.com/watch?v=OUbEeJOxjyw"
     author: "Duncan Rogoff"
     publishedAt: "2026-11-16"
+source_note: |-
+  - Duncan Rogoff, *Give Me 13 Minutes and I'll Make You Disgustingly Good With Claude*, 2026-11-16：<https://www.youtube.com/watch?v=OUbEeJOxjyw>
+
+  本文依据本地剪藏中的视频转录整理；时间戳取自转录原文。视频中的效率数字与产品行为属于作者演示，未逐条独立核验；软件功能和技能规范请以你使用时的版本文档为准。
 ---
 
 ## 这套流程要解决的问题
@@ -208,9 +212,3 @@ SOP 适合路径固定、步骤和分支都能提前写清的活；end goal 适�
 **6. 视频里的哪些说法不应该直接外推？**
 
 至少三类：一是效率数字（一两小时变一条命令、内容引擎十分钟）是作者个人工作流的观察，不是对照实验；二是"多数人""大多数人"是他社区里的观察，不是统计数据；三是 Boris Cherny 关于 plan mode 的说法是视频转述，不是他本人的完整论述。此外，软件入口、技能文件名和 plan mode 行为可能随版本变化，作者推广的付费社区与免费 skill 也有各自的许可条款。
-
-## 原始来源
-
-- Duncan Rogoff, *Give Me 13 Minutes and I'll Make You Disgustingly Good With Claude*, 2026-11-16：<https://www.youtube.com/watch?v=OUbEeJOxjyw>
-
-本文依据本地剪藏中的视频转录整理；时间戳取自转录原文。视频中的效率数字与产品行为属于作者演示，未逐条独立核验；软件功能和技能规范请以你使用时的版本文档为准。

@@ -72,7 +72,7 @@ function matrixFrame(table: Element) {
   return centered && table.querySelector(":scope > .arraycolsep, :scope > .vertical-separator") ? table : null;
 }
 
-function coversMathText(rendered: Element, selected: ReadonlyMap<Node, Range>) {
+function coversText(rendered: Element, selected: ReadonlyMap<Node, Range>) {
   const glyphs = document.createTreeWalker(rendered, NodeFilter.SHOW_TEXT);
   let hasText = false;
   for (let node = glyphs.nextNode(); node instanceof Text; node = glyphs.nextNode()) {
@@ -84,7 +84,8 @@ function coversMathText(rendered: Element, selected: ReadonlyMap<Node, Range>) {
   return hasText;
 }
 
-function measureMathBands(container: HTMLElement, area: DOMRect, fragments: readonly Range[], display: boolean) {
+function measureMathBands(container: HTMLElement, area: DOMRect, fragments: readonly Range[], display: boolean,
+  fullCodes: readonly HTMLElement[]) {
   if (!area.width || !area.height) return [];
 
   const selected = new Map(fragments.map((range) => [range.startContainer, range]));
@@ -92,7 +93,7 @@ function measureMathBands(container: HTMLElement, area: DOMRect, fragments: read
   let hasMathRows = false;
   if (display) {
     const rendered = container.querySelector(".katex-html");
-    if (rendered && coversMathText(rendered, selected)) {
+    if (rendered && coversText(rendered, selected)) {
       // The visual wrapper spans the article. Its contents bound just the formula.
       const whole = new Range();
       whole.selectNodeContents(rendered);
@@ -121,7 +122,7 @@ function measureMathBands(container: HTMLElement, area: DOMRect, fragments: read
   };
   if (matrices.size) {
     for (const [table, frame] of matrices) {
-      if (!coversMathText(table, selected)) continue;
+      if (!coversText(table, selected)) continue;
       const outline = [table, frame.querySelector(leftFence), frame.querySelector(rightFence)];
       const target = hasMathRows ? [] : boxes;
       for (const part of outline) {
@@ -153,6 +154,9 @@ function measureMathBands(container: HTMLElement, area: DOMRect, fragments: read
     const selected = hasMathRows && parent?.closest(".delimsizing.mult") ? delimiters : boxes;
     for (const rect of range.getClientRects()) addBox(selected, rect, rowCenter);
   }
+  for (const code of fullCodes) {
+    for (const box of code.getClientRects()) addBox(boxes, box);
+  }
 
   const rowGap = hasMathRows || !display ? Math.max(2, size * 0.15) : 0;
   const bands = groupHighlightBands(boxes.length ? boxes : delimiters, rowGap);
@@ -178,12 +182,15 @@ export type MathHighlightLayers = Map<HTMLElement, SVGSVGElement>;
 export type MathHighlightArea = { container: HTMLElement; bands: HighlightBand[]; fragments: Range[] };
 
 const svgNamespace = "http://www.w3.org/2000/svg";
+const paintedCodes = new WeakMap<MathHighlightLayers, Set<HTMLElement>>();
 
-export function drawMathHighlights(layers: MathHighlightLayers, marks: readonly (readonly Range[])[]) {
-  const geometry = new Map<HTMLElement, { markIndex: number; fragments: Range[] }[]>();
+export function drawMathHighlights(layers: MathHighlightLayers, marks: readonly (readonly Range[])[],
+  kind: "saved" | "preview" = "saved") {
+  const geometry = new Map<HTMLElement, { markIndex: number; fragments: Range[]; fullCodes: HTMLElement[] }[]>();
   const areas: MathHighlightArea[][] = marks.map(() => []);
+  const codes = new Set<HTMLElement>();
   for (const [markIndex, ranges] of marks.entries()) {
-    const byBlock = new Map<HTMLElement, { fragments: Range[]; hasMath: boolean }>();
+    const byBlock = new Map<HTMLElement, { fragments: Range[]; needsLayer: boolean }>();
     for (const range of ranges) {
       const node = range.startContainer;
       const element = node instanceof Element ? node : node.parentElement;
@@ -192,10 +199,10 @@ export function drawMathHighlights(layers: MathHighlightLayers, marks: readonly 
       if (!container) continue;
       let group = byBlock.get(container);
       if (!group) {
-        group = { fragments: [], hasMath: false };
+        group = { fragments: [], needsLayer: false };
         byBlock.set(container, group);
       }
-      group.hasMath ||= Boolean(formula || element?.closest(".katex-html"));
+      group.needsLayer ||= Boolean(formula || element?.closest(".katex-html, code:not(pre code)"));
       const { fragments } = group;
       if (node instanceof Text) {
         fragments.push(range);
@@ -210,21 +217,29 @@ export function drawMathHighlights(layers: MathHighlightLayers, marks: readonly 
         fragments.push(fragment);
       }
     }
-    for (const [container, { fragments, hasMath }] of byBlock) {
-      if (!hasMath) continue;
+    for (const [container, { fragments, needsLayer }] of byBlock) {
+      if (!needsLayer) continue;
+      const candidates = new Set(fragments.map((range) => range.startContainer.parentElement?.closest<HTMLElement>("code:not(pre code)")));
+      const selected = new Map(fragments.map((range) => [range.startContainer, range]));
+      const fullCodes = [...candidates].filter((code): code is HTMLElement => Boolean(code && coversText(code, selected)));
+      for (const code of fullCodes) codes.add(code);
       const selections = geometry.get(container);
-      const selection = { markIndex, fragments };
+      const selection = { markIndex, fragments, fullCodes };
       if (selections) selections.push(selection);
       else geometry.set(container, [selection]);
     }
   }
+  const attribute = `data-reading-code-${kind}`;
+  for (const code of paintedCodes.get(layers) ?? []) if (!codes.has(code)) code.removeAttribute(attribute);
+  for (const code of codes) code.setAttribute(attribute, "");
+  paintedCodes.set(layers, codes);
   const drawings = Array.from(geometry, ([container, selections]) => {
     const bounds = container.getBoundingClientRect();
     const x = container.scrollLeft - bounds.left - container.clientLeft;
     const y = container.scrollTop - bounds.top - container.clientTop;
     const display = container.classList.contains("katex-display");
-    const path = selections.flatMap(({ markIndex, fragments }) => {
-      const bands = measureMathBands(container, bounds, fragments, display).map((band) => ({
+    const path = selections.flatMap(({ markIndex, fragments, fullCodes }) => {
+      const bands = measureMathBands(container, bounds, fragments, display, fullCodes).map((band) => ({
         ...band, left: band.left + x, top: band.top + y,
       }));
       areas[markIndex].push({ container, bands, fragments });

@@ -12,6 +12,7 @@ export interface Source {
 export interface ChapterVersion {
   title: string;
   summary?: string;
+  sourceNote?: string;
   body: string;
 }
 

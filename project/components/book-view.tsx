@@ -58,7 +58,7 @@ export default function BookView({ slug, summaries }: { slug: string; summaries:
               zh={book.longDescription ?? book.description}
               en={
                 bookEnglish[book.slug]
-                  ? `${bookEnglish[book.slug].longDescription} Each chapter ends with links to the original sources.`
+                  ? bookEnglish[book.slug].longDescription
                   : undefined
               }
             />

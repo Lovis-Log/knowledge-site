@@ -17,6 +17,10 @@ sources:
     url: https://www.youtube.com/watch?v=FZh_0uRgrg4
     author: Carnegie Mellon University
     publishedAt: 2026-05-11
+source_note: |-
+  原视频：[2026 CMU Commencement Keynote Speaker: Jensen Huang](https://www.youtube.com/watch?v=FZh_0uRgrg4)。时间轴对应用户提供的本地字幕；来源日期沿用剪藏中的视频发布日期，不作为典礼举办日的独立核验。
+
+  复习时重点回看 危机处理、任务与目的的区分、四项公共行动：它们分别回答遇到失败怎么办、工具变化时学什么、以及个人行动还需要哪些公共条件。
 ---
 
 ## 这场演讲要回答什么
@@ -116,9 +120,3 @@ sources:
 5. **演讲的四项公共行动是什么？为何不能只保留「学会使用 AI」？**
 
    参考答案：安全推进、审慎政策、广泛可及、鼓励参与。只强调个人技能会遗漏开发者、政策制定者和资源分配方面的责任，无法回应演讲自己承认的风险与技术鸿沟。
-
-## 来源与复习定位
-
-原视频：[2026 CMU Commencement Keynote Speaker: Jensen Huang](https://www.youtube.com/watch?v=FZh_0uRgrg4)。时间轴对应用户提供的本地字幕；来源日期沿用剪藏中的视频发布日期，不作为典礼举办日的独立核验。
-
-复习时重点回看 危机处理、任务与目的的区分、四项公共行动：它们分别回答遇到失败怎么办、工具变化时学什么、以及个人行动还需要哪些公共条件。

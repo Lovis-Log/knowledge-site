@@ -1,6 +1,7 @@
 import { UiText } from "@/components/ui-text";
 import { uiLabel } from "@/lib/ui-language";
 import type { Source, SourceKind } from "@/content/types";
+import type { ReactNode } from "react";
 
 const KIND_LABEL: Record<SourceKind, string> = {
   video: "视频",
@@ -9,15 +10,15 @@ const KIND_LABEL: Record<SourceKind, string> = {
   article: "文章",
 };
 
-export function SourceList({ sources }: { sources: Source[] }) {
-  if (!sources.length) return null;
+export function SourceList({ sources, children }: { sources: Source[]; children?: ReactNode }) {
+  if (!sources.length && !children) return null;
 
   return (
     <section className="sources" {...uiLabel("来源")}>
-      <h2 id="sources-heading" className="sources__heading" {...uiLabel("来源")}>
+      <h2 className="sources__heading" {...uiLabel("来源")}>
         <UiText zh="来源" />
       </h2>
-      <ul className="sources__list">
+      {sources.length > 0 && <ul className="sources__list">
         {sources.map((source) => (
           <li key={source.url} className="sources__item">
             <span className="sources__kind"><UiText zh={KIND_LABEL[source.kind]} /></span>
@@ -31,7 +32,8 @@ export function SourceList({ sources }: { sources: Source[] }) {
             )}
           </li>
         ))}
-      </ul>
+      </ul>}
+      {children}
     </section>
   );
 }

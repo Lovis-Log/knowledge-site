@@ -1,0 +1,89 @@
+import assert from "node:assert/strict";
+import { registerHooks } from "node:module";
+import { test } from "node:test";
+import { act, createElement, type ReactNode } from "react";
+import { createRoot } from "react-dom/client";
+import { Window } from "happy-dom";
+
+const css = registerHooks({
+  load(url, context, next) {
+    if (/\.module\.css(?:\?|$)/.test(url)) {
+      return { format: "module", shortCircuit: true, source: "export default new Proxy({}, {get: (_, key) => key});" };
+    }
+    return next(url, context);
+  },
+});
+const [{ AuthScreen }, { AuthModal }] = await Promise.all([
+  import("../../components/landing/auth-screen"),
+  import("../../components/landing/auth-modal"),
+]);
+css.deregister();
+
+async function withDom(run: (window: Window, render: (node: ReactNode) => Promise<void>) => Promise<void>) {
+  const window = new Window({ url: "https://lovismind.example/login/?next=%2Flibrary%2F" });
+  const globals = {
+    window, document: window.document, location: window.location, HTMLElement: window.HTMLElement,
+    MutationObserver: window.MutationObserver, IS_REACT_ACT_ENVIRONMENT: true,
+  };
+  const previous = Object.keys(globals).map((key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)] as const);
+  for (const [key, value] of Object.entries(globals)) Object.defineProperty(globalThis, key, { configurable: true, value });
+  const container = window.document.createElement("main");
+  window.document.body.append(container);
+  const root = createRoot(container as unknown as HTMLElement);
+  try {
+    await run(window, (node) => act(async () => root.render(node)));
+  } finally {
+    await act(async () => root.unmount());
+    await window.close();
+    for (const [key, original] of previous) {
+      if (original) Object.defineProperty(globalThis, key, original);
+      else Reflect.deleteProperty(globalThis, key);
+    }
+  }
+}
+
+test("the standalone login page reuses the modal form and keeps registration and reset routes", async () => {
+  await withDom(async (window, render) => {
+    await render(createElement(AuthScreen, { view: "login" }));
+
+    const { document } = window;
+    assert.equal(document.querySelector('[role="dialog"]'), null);
+    assert.ok(document.querySelector("form"));
+    assert.equal(
+      document.querySelector('input[name="username"]')!.getAttribute("autocomplete"),
+      "username",
+    );
+    assert.equal(
+      document.querySelector('input[name="password"]')!.getAttribute("autocomplete"),
+      "current-password",
+    );
+    assert.match(document.querySelector("#authHeading")!.textContent!, /欢迎回来/);
+    assert.match(document.querySelector("#authHeading")!.textContent!, /Welcome back/);
+
+    const hrefs = [...document.querySelectorAll(".authPane a")].map((link) => link.getAttribute("href"));
+    assert.deepEqual(hrefs, ["/register/", "/reset-password/"]);
+    assert.match(document.querySelector(".authPane")!.textContent!, /申请账号/);
+    assert.match(document.querySelector(".authPane")!.textContent!, /Request an account/);
+    assert.match(document.querySelector(".authPane")!.textContent!, /使用重置凭据/);
+    assert.match(document.querySelector(".authPane")!.textContent!, /Use a reset credential/);
+  });
+});
+
+test("the landing dialog still owns the dialog semantics and close control", async () => {
+  await withDom(async (window, render) => {
+    const trigger = window.document.createElement("button");
+    window.document.body.append(trigger);
+    await render(createElement(AuthModal, {
+      view: "login",
+      returnFocusTo: trigger as unknown as HTMLElement,
+      onClose: () => {},
+    }));
+
+    const dialog = window.document.querySelector('[role="dialog"]');
+    assert.ok(dialog);
+    assert.equal(dialog.getAttribute("aria-modal"), "true");
+    assert.ok(dialog.querySelector(".authClose"));
+    assert.ok(dialog.querySelector("form"));
+    assert.match(dialog.textContent!, /Welcome back/);
+  });
+});

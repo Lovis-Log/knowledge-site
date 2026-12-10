@@ -17,6 +17,10 @@ sources:
     url: "https://claude.dev/blog/solving-code-review-at-anthropic/"
     author: "Addy Osmani, Morgan Westlee Lunt, and Qing Wang"
     publishedAt: "2026-10-15"
+source_note: |-
+  - Addy Osmani, Morgan Westlee Lunt, and Qing Wang, *How the Claude Code team does code review*, 2026-10-15：<https://claude.dev/blog/solving-code-review-at-anthropic/>
+
+  本文依据剪藏正文整理；文中引用的是原文数据与判断，外部链接未逐条独立核验。
 ---
 
 ## 核心问题：审查的计量单位变了
@@ -160,9 +164,3 @@ PR 模板要求填写“怎么测的”和“怎么撤销”。Claude 可以代�
 **3. AI 审查已经并行找 bug、投票、按严重度排序，为什么还要保留人工审批？**
 
 因为审查能识别的是“可描述的缺陷”，不能替代对方向、架构、不可逆风险和责任归属的判断。原文把人工放在“要不要做、风险代码、架构、读证据、拥有结果”上，并且明确规定 Agent 的批准不算人类名额。零人工只在低风险、可信作者、自动化全绿这个窄条件下成立。
-
-## 原始来源
-
-- Addy Osmani, Morgan Westlee Lunt, and Qing Wang, *How the Claude Code team does code review*, 2026-10-15：<https://claude.dev/blog/solving-code-review-at-anthropic/>
-
-本文依据剪藏正文整理；文中引用的是原文数据与判断，外部链接未逐条独立核验。

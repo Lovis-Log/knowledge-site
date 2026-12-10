@@ -16,6 +16,7 @@ export type NewAnnotation = {
   excerpt: string;
   sourceVersion: string;
   markdown: string;
+  title?: string;
 };
 
 export type ReadingAnnotation = NewAnnotation & {
@@ -26,9 +27,10 @@ export type ReadingAnnotation = NewAnnotation & {
 
 export type AnnotationChange =
   | { action: "create"; annotation: NewAnnotation }
-  | { action: "update"; id: string; revision: number; markdown: string }
+  | { action: "update"; id: string; revision: number; markdown: string; title?: string }
   | { action: "delete"; id: string; revision: number };
 
 export const annotationEndpoint = "/api/reading-annotations";
 export const annotationMarkdownLimit = 6000;
+export const annotationTitleLimit = 120;
 export const annotationBodyLimit = 16384;

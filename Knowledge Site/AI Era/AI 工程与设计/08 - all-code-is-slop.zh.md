@@ -17,6 +17,10 @@ sources:
     url: "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=33s"
     author: "AI Engineer (Lauren Tan / poteto)"
     publishedAt: "2026-11-15"
+source_note: |-
+  - Lauren Tan (poteto), *All Code Is Slop (Except Mine)*, AI Engineer, 2026-11-15：<https://www.youtube.com/watch?v=O_zcc6Xl12g>
+
+  本文依据剪藏中的视频简介与自动转录整理；转录存在少量口语和专有名词识别误差，数字以上下文口径为准。
 ---
 
 ## 每月数千个 PR，质量靠什么守住
@@ -155,9 +159,3 @@ TLA+ 用于对跨设备通知等主要用户流程做模型检查，检查状态
 **3. 3,000、11,000 和 0.5% 分别是什么口径？**
 
 3,000 是 Lauren 个人在一个月内向生产环境交付的 PR 数；11,000 是 Grok Bot 团队同月的 PR 数；约 0.5% 是她在演讲中报告的团队回滚比例。她说比例先前有所下降，随后稳定在约 0.5%。不能把 3,000 说成团队产量，也不能把 0.5% 当成个人指标或全公司指标。
-
-## 原始来源
-
-- Lauren Tan (poteto), *All Code Is Slop (Except Mine)*, AI Engineer, 2026-11-15：<https://www.youtube.com/watch?v=O_zcc6Xl12g>
-
-本文依据剪藏中的视频简介与自动转录整理；转录存在少量口语和专有名词识别误差，数字以上下文口径为准。

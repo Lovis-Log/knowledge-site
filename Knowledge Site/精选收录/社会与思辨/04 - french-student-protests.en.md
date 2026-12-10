@@ -7,6 +7,8 @@ content_type: "opinion"
 categories: ["curated"]
 tags: ["education", "social-movements", "media-literacy"]
 sources: [{"kind": "video", "title": "EMERGENCY VIDEO: The French Protests Explained", "url": "https://www.youtube.com/watch?v=hAWcxLuqfjg", "author": "Alice Cappelle", "publishedAt": "2026-10-16"}]
+source_note: |-
+  [Alice Cappelle's original video](https://www.youtube.com/watch?v=hAWcxLuqfjg). These are independently readable study notes based on the supplied transcript, with advertising omitted and no full transcript reproduction.
 ---
 
 ## Central claim: start with education conditions
@@ -90,7 +92,3 @@ Answer: They may bring credibility and attention while receiving disproportionat
 
 4. **How should attendance estimates and future plans be handled?**  
 Answer: Attribute each estimate to its source and preserve the filming date. A planned action is not evidence of its later outcome.
-
-## Source
-
-[Alice Cappelle's original video](https://www.youtube.com/watch?v=hAWcxLuqfjg). These are independently readable study notes based on the supplied transcript, with advertising omitted and no full transcript reproduction.

@@ -15,7 +15,7 @@ const migrationFiles = [
   "0004_recoverable_invites.sql", "0005_submissions.sql", "0006_community_replies.sql",
   "0007_reading_state.sql", "0008_account_thread_and_review_safety.sql",
   "0009_highlight_anchors_and_donation_records.sql", "0010_password_change_challenges.sql",
-  "0011_reading_annotations.sql",
+  "0011_reading_annotations.sql", "0012_reading_annotation_titles.sql",
 ];
 
 type Client = { call(path: string, data?: unknown): Promise<Response> };
@@ -91,6 +91,7 @@ function createPayload(options: {
   excerpt?: string;
   sourceVersion?: string;
   markdown?: string;
+  title?: string;
 } = {}) {
   return {
     account: options.account ?? "reader",
@@ -104,12 +105,13 @@ function createPayload(options: {
       excerpt: options.excerpt ?? "摘录",
       sourceVersion: options.sourceVersion ?? "v1",
       markdown: options.markdown ?? "我的批注",
+      title: options.title,
     },
   };
 }
 
 function updatePayload(id: string, revision: number, options: {
-  operationId?: string; account?: string; markdown?: string;
+  operationId?: string; account?: string; markdown?: string; title?: string;
 } = {}) {
   return {
     account: options.account ?? "reader",
@@ -120,6 +122,7 @@ function updatePayload(id: string, revision: number, options: {
     id,
     revision,
     markdown: options.markdown ?? "更新后的批注",
+    title: options.title,
   };
 }
 
@@ -187,6 +190,13 @@ test("annotations are private to their owner and follow the reading-state auth c
     const readerNote = (await (await f.reader.call(path)).json() as { annotations: ReadingAnnotation[] }).annotations
       .find((item) => item.id === id)!;
     assert.equal(readerNote.markdown, "我的批注");
+
+    const rename = await f.reader.call("/api/reading-annotations", updatePayload(id, 1, { title: "  线性变换  " }));
+    assert.equal((await rename.json() as { annotation: ReadingAnnotation }).annotation.title, "线性变换");
+    const unmodified = await f.reader.call("/api/reading-annotations", updatePayload(id, 2));
+    assert.equal((await unmodified.json() as { annotation: ReadingAnnotation }).annotation.title, "线性变换");
+    const cleared = await f.reader.call("/api/reading-annotations", updatePayload(id, 3, { title: "" }));
+    assert.equal((await cleared.json() as { annotation: ReadingAnnotation }).annotation.title, undefined);
 
     assert.equal((await f.reader.call(`/api/reading-annotations?book=${book}&chapter=removed-chapter`)).status, 404);
     assert.equal((await f.reader.call(`/api/reading-annotations?book=${book}`)).status, 400);

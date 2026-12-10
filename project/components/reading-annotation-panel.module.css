@@ -63,6 +63,26 @@
   animation: panel-sheet 220ms var(--ease) both;
 }
 
+.panel .resize {
+  position: absolute;
+  inset: auto auto 0 0;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  touch-action: none;
+}
+
+:global(html body) .panel .resize:is(:hover, :active) {
+  cursor: nesw-resize;
+  translate: none;
+  box-shadow: none;
+}
+
 @keyframes panel-in {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -233,9 +253,33 @@
 }
 
 .item[aria-expanded="true"] { background: var(--accent-soft); }
-.item > svg { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+.item > svg { grid-area: 1 / 2 / 3 / 3; align-self: center; transition: transform var(--dur-base) var(--ease); }
 .item[aria-expanded="true"] > svg { transform: rotate(180deg); }
-.details { padding: 12px 8px; }
+.detailsReveal {
+  display: grid;
+  grid-template-rows: 1fr;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .detailsReveal { animation: annotation-reveal var(--dur-base) var(--ease) both; }
+  .editor > .markdownBody { animation: content-reveal var(--dur-base) var(--ease) both; }
+}
+
+@keyframes annotation-reveal {
+  from { grid-template-rows: 0fr; opacity: 0; }
+  to { grid-template-rows: 1fr; opacity: 1; }
+}
+
+@keyframes content-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.details { min-width: 0; min-height: 0; overflow: clip; }
+.details > :first-child { margin-top: 12px; }
+.details > :last-child { margin-bottom: 12px; }
+.details > * { margin-inline: 8px; }
 .details .quote { margin-block-end: 12px; }
 
 .excerpt {
@@ -291,8 +335,64 @@
   font-size: 0.9rem;
   line-height: 1.75;
   overflow-wrap: anywhere;
-  white-space: pre-line;
+  white-space: pre-wrap;
 }
+
+.quote :global(.katex-display),
+.markdownBody :global(.katex-display) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: normal;
+  overscroll-behavior-inline: contain;
+}
+
+.quote :global(.katex-display) {
+  margin: 0;
+  padding-block: .35em;
+  line-height: normal;
+}
+
+.quote :global(.katex-display > .katex),
+.markdownBody :global(.katex-display > .katex) {
+  width: max-content;
+  min-width: 100%;
+}
+
+.quote pre,
+.markdownBody pre {
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+  tab-size: 4;
+}
+
+.quote pre {
+  margin: 0;
+  padding: .75em;
+  overflow: auto;
+  border-radius: 6px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font: .8rem/1.65 var(--mono);
+}
+
+.quote code { font-family: var(--mono); }
+
+.titleInput {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 4px 0 12px;
+  padding: 8px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.sheet .titleInput { font-size: max(16px, .9rem); }
 
 .quoteLabel {
   padding-block: 4px;
@@ -388,6 +488,7 @@
   background: transparent;
   color: inherit;
   font: inherit;
+  white-space: inherit;
 }
 
 .markdownBody :global(.katex-display) {

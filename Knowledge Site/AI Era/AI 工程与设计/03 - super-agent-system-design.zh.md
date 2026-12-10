@@ -7,6 +7,8 @@ content_type: "reference"
 categories: [ai-era]
 tags: ["ai-agents", "agent-architecture", "context-management", "event-driven"]
 sources: [{"kind": "article", "title": "Exploring Super-agent Design: Towards a More Autonomous Agent System", "url": "https://x.com/DeepSeekHarness/status/2116857257245987236", "author": "DeepSeek Harness / Yujia Qiao", "publishedAt": "2026-11-01"}]
+source_note: |-
+  主来源为 [DeepSeek Harness 团队文章](https://x.com/DeepSeekHarness/status/2116857257245987236)的本地剪藏。原文链接的 [dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype)被作者明确标为验证技术路线的原型插件，不是正式 DeepSeek 产品；本笔记未运行或审核该仓库。以上新增微例子与比例计算均已标为补充。
 ---
 
 ## 核心问题：当单项任务更自动化，瓶颈为何转向人的注意力？
@@ -143,7 +145,3 @@ Router 压测采用真实路由模型和模拟 Worker：待决策 Trigger 到达
 
 5. **云端在线是否解决了本地机器离线？**  
 参考答案：只解决循环和持久状态的可用性。依赖离线设备的命令仍须等待端点恢复，且端点权限与凭据需要单独保护。
-
-## 来源与进一步阅读
-
-主来源为 [DeepSeek Harness 团队文章](https://x.com/DeepSeekHarness/status/2116857257245987236)的本地剪藏。原文链接的 [dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype)被作者明确标为验证技术路线的原型插件，不是正式 DeepSeek 产品；本笔记未运行或审核该仓库。以上新增微例子与比例计算均已标为补充。

@@ -4853,8 +4853,10 @@ bool multimatrix(const int* a, int arow, int acol,
         return false;
     for (int i = 0; i < crow; i++) {
         for (int j = 0; j < ccol; j++) {
+            // 行优先展开：C(i, j) 在 c 中的下标是 i * ccol + j
             c[i * ccol + j] = 0;
             for (int k = 0; k < acol; k++) {
+                // 二维下标换成线性下标：a[i][k] → a[i * acol + k]，b[k][j] → b[k * bcol + j]
                 c[i * ccol + j] += a[i * acol + k] * b[k * bcol + j];
             }
         }
@@ -4866,7 +4868,7 @@ bool multimatrix(const int* a, int arow, int acol,
 调用时传的是首元素地址：
 
 ```cpp
-multimatrix(*a, m, p, *b, p, n, *c, m, n);
+multimatrix(*a, m, p, *b, p, n, *c, m, n);   // *a 先得到首行，再退化为首元素地址
 ```
 
 `a` 是 `int[4][3]`，在表达式中退化为指向第一行的 `int(*)[3]`；对行指针解引用得到第一行 `int[3]`，它再退化为指向 `a[0][0]` 的 `int*`。所以 `*a`、`a[0]`、`&a[0][0]` 三种写法等价。
@@ -4982,6 +4984,7 @@ Please input power (0 < n <= 20):
 
 ```cpp
 for (int j = 1; j < i; j++) {
+    // 错误写法：从小到大更新时，yh[j-1] 已被本轮改过，读到的不是上一行的值
     yh[j] = yh[j - 1] + yh[j];
 }
 ```

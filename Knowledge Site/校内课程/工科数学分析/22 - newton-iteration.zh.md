@@ -12,6 +12,8 @@ sources:
   - kind: article
     title: "22牛顿迭代法.pdf"
     url: "https://drive.google.com/file/d/122RVnElM-FwFOXklbkvFm_4Vcpu8PjS_/view?usp=drivesdk"
+source_note: |-
+  原件：[22牛顿迭代法.pdf](https://drive.google.com/file/d/122RVnElM-FwFOXklbkvFm_4Vcpu8PjS_/view?usp=drivesdk)
 ---
 
 ## 为什么需要近似求根
@@ -237,7 +239,3 @@ $$
 ## 课堂小结
 
 二分法靠“端点异号 + 区间折半”，误差按 $2^{-k}$ 下降，稳但慢；牛顿法靠“切线零点”，迭代公式 $x_{k+1}=x_k-\dfrac{f(x_k)}{f'(x_k)}$，在 $f(a)f(b)<0$、$f'$ 保号、$f''$ 保号且 $f(x_0)f''(x_0)>0$ 时单调收敛，误差近似平方下降。要记住牛顿法是局部方法：初值通常要选在根附近，定理条件下还要满足符号条件，导数不能为零，否则可能循环或发散；定理的条件是充分条件，不是任意初值收敛的保证。
-
----
-
-原件：[22牛顿迭代法.pdf](https://drive.google.com/file/d/122RVnElM-FwFOXklbkvFm_4Vcpu8PjS_/view?usp=drivesdk)

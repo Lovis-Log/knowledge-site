@@ -1,0 +1,25 @@
+.page {
+  --lm-serif: var(--serif);
+  --lm-navy: var(--navy);
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - var(--header-h));
+  padding: clamp(24px, 6vw, 72px) 20px;
+}
+
+/* The dialog is capped to the viewport; the page grows with its content. */
+.page .card {
+  width: min(920px, 100%);
+  max-height: none;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 12px;
+    align-items: start;
+  }
+
+  .page .card {
+    width: 100%;
+  }
+}

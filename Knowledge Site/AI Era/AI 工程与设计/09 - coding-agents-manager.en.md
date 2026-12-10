@@ -17,6 +17,10 @@ sources:
     url: "https://x.com/addyosmani/status/2119332146485891501"
     author: "@addyosmani"
     publishedAt: "2026-11-08"
+source_note: |-
+  - Addy Osmani (@addyosmani), *Your coding agents made you a manager*, 2026-11-08: <https://x.com/addyosmani/status/2119332146485891501>
+
+  This draft is based on the clipped post; the external research and tool behavior it cites were not independently verified and are marked as the source's claims.
 ---
 
 ## The real question: you are already managing
@@ -221,9 +225,3 @@ It splits execution from decision: agents can implement, handle style and lint, 
 **3. Why can't you scale agents by monitoring more?**
 
 Because attention has a span of control. Past the first few agents, each additional one costs more attention than the last — the orchestration tax. The workable path is to hand monitoring to self-evaluation, goal conditions and fresh-context reviewers, keep humans for decisions and exceptions, and measure system outcomes such as cycle time and rework rather than the share of AI-written code.
-
-## Source
-
-- Addy Osmani (@addyosmani), *Your coding agents made you a manager*, 2026-11-08: <https://x.com/addyosmani/status/2119332146485891501>
-
-This draft is based on the clipped post; the external research and tool behavior it cites were not independently verified and are marked as the source's claims.

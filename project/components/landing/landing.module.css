@@ -103,6 +103,11 @@
   padding: 30px clamp(24px, 4.5vw, 52px) 22px;
 }
 
+/* The standalone page has no close control, so it needs less top clearance. */
+.authPanePage {
+  padding-top: 42px;
+}
+
 .authTitle {
   margin: 8px 0 4px;
   font-family: var(--lm-serif);
@@ -239,6 +244,27 @@
   font-weight: 700;
 }
 
+.switch a {
+  color: #835e2b;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.resetLink {
+  margin-top: 4px;
+  color: #8b8073;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.resetLink a {
+  color: #8b714f;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .formError {
   margin: 0 0 18px;
   padding: 12px;
@@ -340,6 +366,10 @@
     padding: 46px 20px 22px;
   }
 
+  .authPanePage {
+    padding-top: 28px;
+  }
+
   .authTitle {
     font-size: 30px;
   }
@@ -366,5 +396,14 @@
 
   .statusSymbol {
     margin-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .backdrop,
+  .auth,
+  .authArt::after {
+    animation: none;
   }
 }

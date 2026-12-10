@@ -1,5 +1,30 @@
 [
   {
+    "date": "2026-12-10",
+    "version": "1.11.31",
+    "features": [
+      {
+        "zh": "批注支持标题和面板缩放，原文公式、代码与高亮显示更清楚。",
+        "en": "Name annotations, resize the panel, and read formulas, code, and highlights more clearly."
+      },
+      {
+        "zh": "阅读器新增手动续读和回到顶部，手机批注贴合键盘，登录界面统一。",
+        "en": "Resume reading on demand, jump back to the top, and use a consistent sign-in form and a keyboard-aware annotation panel."
+      },
+      {
+        "zh": "文章来源移到标签下方，目录标出直接收录的原文。",
+        "en": "Sources appear below the article tags, and the contents identify original-text entries."
+      }
+    ],
+    "content": [
+      {
+        "title": "C++ 程序设计教程补充解答 / C++ Programming worked solutions",
+        "href": "/books/campus-cpp-programming/",
+        "kind": "更新 / Updated"
+      }
+    ]
+  },
+  {
     "date": "2026-12-09",
     "version": "1.11.30",
     "features": [

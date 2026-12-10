@@ -12,6 +12,8 @@ sources:
   - kind: article
     title: "20函数作图.pdf"
     url: "https://drive.google.com/file/d/1i158sPUG8Liyp-DdnMNnK0DKOApaTjRf/view?usp=drivesdk"
+source_note: |-
+  原件：[20函数作图.pdf](https://drive.google.com/file/d/1i158sPUG8Liyp-DdnMNnK0DKOApaTjRf/view?usp=drivesdk)
 ---
 
 描点法只能保证几个点落在图上，点与点之间完全可能连错。真正可靠的作图是先分析函数的各条特征——定义域、单调性、极值、凹凸性、拐点、渐近线——再让图像去体现这些特征。形象地说：**神似**（特征全对）优先于**形似**（个别点对）。
@@ -316,7 +318,3 @@ $$
 ## 课堂小结
 
 函数作图的主线是：**定义域 → 一阶导数（升降、极值）→ 二阶导数（凹凸、拐点）→ 渐近线 → 对称性与描点**，中间用一张表把各区间串起来。判断拐点要看曲线在两侧的凹凸性是否改变。即使 $f''(x_0)$ 不存在，也可以比较两侧的凹凸性。判断竖直渐近线时分别考察左右极限，判断斜渐近线时分别求对应方向的 $a$ 和 $b$。
-
----
-
-原件：[20函数作图.pdf](https://drive.google.com/file/d/1i158sPUG8Liyp-DdnMNnK0DKOApaTjRf/view?usp=drivesdk)

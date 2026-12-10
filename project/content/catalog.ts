@@ -9,11 +9,11 @@ function metadata(chapter: Chapter): Chapter {
     versions: Object.fromEntries(
       Object.entries(chapter.versions).map(([lang, v]) => [
         lang,
-        { ...v, body: "" },
+        { title: v.title, summary: v.summary, body: "" },
       ]),
     ),
     translation: chapter.translation
-      ? { ...chapter.translation, body: "" }
+      ? { title: chapter.translation.title, summary: chapter.translation.summary, body: "" }
       : undefined,
   };
 }

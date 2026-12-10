@@ -2414,12 +2414,12 @@ int main()
 void anonyf(unsigned value)
 {
     unsigned c;
-    unsigned bitmask = 1u << 31;
+    unsigned bitmask = 1u << 31;   // 最高位掩码；1u 是无符号数，避免左移溢出
     for (c = 1; c <= 32; c++)
     {
         cout << (value & bitmask ? '1' : '0');
-        value <<= 1;
-        if (c % 8 == 0)  cout << ' ';
+        value <<= 1;               // 左移一位，下一轮检查原数的下一位
+        if (c % 8 == 0)  cout << ' ';   // 每 8 位分组，便于阅读
     }
     cout << endl;
 }
@@ -2457,14 +2457,14 @@ void BitEncryption(unsigned value)
     flag = 1; count = 0; temp = value;
     while (flag)
     {
-        flag = (temp & bitMask ? 0 : 1);
+        flag = (temp & bitMask ? 0 : 1);  // 找到最高位的 1 后 flag 变 0，循环结束
         temp <<= 1; count++;
     }
-    count--;
-    value = value << count;
+    count--;                              // 循环在最高位 1 移到 bit31 时多计一次，要减回
+    value = value << count;               // 把最高位对齐到 bit31，之后逐位输出
     for (; count <= 31; count++)
     {
-        switch (count % 2)
+        switch (count % 2)                // 计数奇偶决定该位输出双字符还是单字符
         {
         case 0:    cout << (value & bitMask ? "xx" : "zz"); break;
         case 1:    cout << (value & bitMask ? 'x' : 'z'); break;
@@ -2500,10 +2500,10 @@ struct Data
 };
 int main()
 {  Data a[3] = { 1001,87,1002,72,1003,90 }, *p = a;
-   cout << (p++)->n << endl;
-   cout << (p++)->n << endl;
-   cout << p->n++ << endl;
-   cout << (*p).n++ << endl;
+   cout << (p++)->n << endl;   // 先取 p 所指元素的 n，再让 p 后移：输出 1001
+   cout << (p++)->n << endl;   // 同理输出 1002，此后 p 指向 a[2]
+   cout << p->n++ << endl;     // 先输出 a[2].n 的旧值 1003，再把该成员加 1
+   cout << (*p).n++ << endl;   // 与上一行是同一元素，此时输出 1004
 }
 ```
 
@@ -2535,8 +2535,8 @@ struct Vec {
 Vec addVec(Vec v1, Vec v2)
 {
     Vec sum;
-    sum.u = v1.u + v2.v;
-    sum.v = v1.v + v2.u;
+    sum.u = v1.u + v2.v;   // 题目代码交叉取分量：u 加的是 v2.v
+    sum.v = v1.v + v2.u;   // v 加的是 v2.u，不是通常的向量加法
     return sum;
 }
 void printVec(Vec v)
@@ -2582,7 +2582,7 @@ int main()
         for (j = 0; j < 3 - i; j++)
         {
             if (st[j].score > st[j + 1].score)
-            {  Student temp = st[j];
+            {  Student temp = st[j];       // 整体交换结构体，学号随成绩一起移动
                  st[j] = st[j + 1];
                 st[j + 1] = temp; }
           }
@@ -2622,8 +2622,9 @@ struct Node
 };
 int main()
 {
+    // a 的地址在初始化时已经确定，成员指针可以直接指向数组中的其他元素
     Node a[] = { { "C++", a + 1 }, { "Java", a + 2 }, { "PHP", a } };
-    Node* p = a;
+    Node* p = a;                    // 从 a[0] 开始，沿成员 q 逐个访问
     cout << p->s << endl;
     cout << p->q->s << endl;
     cout << p->q->q->s << endl;
@@ -2650,7 +2651,7 @@ q->next 指向第三个结点，所加的值为 8，所以 $sum=4+8=12$。下面
 
 ```cpp
 #include<iostream>
-using namespace std ;
+using namespace std;
 # include <math.h>
 #include <stdlib.h>
 struct NODE{
@@ -2664,10 +2665,10 @@ int main( )
     q=new NODE;
     r=new NODE;
     p->num=4;q->num=6;r->num=8;
-    p->next=q;q->next=r;r->next=NULL;
-    sum+=p->num;sum+=q->next->num;
+    p->next=q;q->next=r;r->next=NULL;   // 串成 p → q → r 的单链表
+    sum+=p->num;sum+=q->next->num;      // p->num 是 4，q->next->num 是 8，中间的 6 不计入
     cout<<"sum="<<sum<<endl;
-    delete r;
+    delete r;                           // 从尾到头释放动态结点
     delete q;
     delete p;
 }

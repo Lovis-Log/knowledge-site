@@ -12,6 +12,8 @@ sources:
   - kind: article
     title: "21最优化问题数学模型.pdf"
     url: "https://drive.google.com/file/d/1tTuzsYFHI5EZBCnqNmm85vTHinYcceUV/view?usp=drivesdk"
+source_note: |-
+  原件：[21最优化问题数学模型.pdf](https://drive.google.com/file/d/1tTuzsYFHI5EZBCnqNmm85vTHinYcceUV/view?usp=drivesdk)
 ---
 
 ## 从实际问题到求最值
@@ -247,7 +249,3 @@ $$
 ## 课堂小结
 
 最优化建模的固定套路是：**定对象 → 找约束 → 消元写出一元目标函数 → 在定义域内求驻点并与端点比较**。三个容易出问题的地方：一是定义域，像梁的 $0\leqslant b\leqslant d$、路径的 $0\leqslant x\leqslant 60$，漏掉端点就可能漏掉最值；二是驻点的唯一性，只有“最优解存在且驻点唯一”时才能直接说驻点就是最值点；三是建模假设，横梁模型忽略材料各向异性、罐头模型忽略接缝损耗、折射模型假设光速均匀，结论的适用范围都由这些假设限定。运河模型中“最大船长等于通道长度的最小值”这一步是建模的关键，把几何上的“刚好卡住”翻译成了函数的最小值。
-
----
-
-原件：[21最优化问题数学模型.pdf](https://drive.google.com/file/d/1tTuzsYFHI5EZBCnqNmm85vTHinYcceUV/view?usp=drivesdk)

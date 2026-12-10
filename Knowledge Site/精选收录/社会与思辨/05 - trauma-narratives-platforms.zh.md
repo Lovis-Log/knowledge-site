@@ -7,6 +7,8 @@ content_type: "opinion"
 categories: ["curated"]
 tags: ["media-literacy", "platform-economy", "trauma-narratives"]
 sources: [{"kind": "video", "title": "the \"trauma industrial complex\" is BS.", "url": "https://www.youtube.com/watch?v=BlwxvwWEWng", "author": "Alice Cappelle", "publishedAt": "2026-09-02"}]
+source_note: |-
+  [Alice Cappelle 原视频](https://www.youtube.com/watch?v=BlwxvwWEWng)。本文为重组后的学习笔记，不转载完整字幕，不把评论中的临床类比当作医疗意见。
 ---
 
 ## 核心主张：谁有资格讲述痛苦，谁从讲述中获益？
@@ -107,7 +109,3 @@ Alice Cappelle 批评用“过度分享”一概否定创伤叙事的做法。�
 
 4. **同理心与事实核验是否冲突？**  
 参考答案：不必冲突。可以尊重痛苦、避免羞辱，同时核实具体叙述、保护第三方隐私，不擅自作临床判断。
-
-## 来源
-
-[Alice Cappelle 原视频](https://www.youtube.com/watch?v=BlwxvwWEWng)。本文为重组后的学习笔记，不转载完整字幕，不把评论中的临床类比当作医疗意见。

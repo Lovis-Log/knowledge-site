@@ -2,10 +2,11 @@
 slug: "12-post-ai-era-question"
 title: "后 AI 时代最重要的问题"
 summary: "当人工智能（AI）在生产端大规模取代人类劳动后，整个社会应该如何看待人的价值？"
+publishedAt: "2026-11-27"
 updatedAt: "2026-12-09"
 content_type: "opinion"
 category: ["curated"]
-tags: ["ai-and-society", "human-value", "distribution"]
+tags: ["原文", "ai-and-society", "human-value", "distribution"]
 sources: [{"kind": "article", "title": "后 AI 时代最重要的问题", "url": "https://mp.weixin.qq.com/s/Cx4glqRTxpIbUv6MiAA-9w", "author": "冯骥"}]
 ---
 

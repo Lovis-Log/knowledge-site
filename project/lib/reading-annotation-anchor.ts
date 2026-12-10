@@ -17,6 +17,35 @@ export function indexAnnotations(element: HTMLElement) {
 
 export type AnnotationIndex = ReturnType<typeof indexAnnotations>;
 
+export type AnnotationExcerptPart =
+  | { kind: "text" | "code" | "inline-code"; text: string }
+  | { kind: "math"; text: string; display: boolean };
+
+export function annotationExcerpt(ranges: readonly Range[]): AnnotationExcerptPart[] {
+  const parts: AnnotationExcerptPart[] = [];
+  let previousBlock: Element | null = null;
+  let previousCode: Element | null = null;
+  for (const range of ranges) {
+    const node = range.startContainer;
+    const element = node instanceof Element ? node : node.parentElement;
+    if (!element) continue;
+    const formula = element.closest(".katex");
+    const tex = formula?.querySelector('annotation[encoding="application/x-tex"]')?.textContent;
+    const code = element.closest("code, pre");
+    const pre = code?.closest("pre");
+    const display = Boolean(formula?.closest(".katex-display"));
+    const block = element.closest("p,li,dt,dd,td,th,pre,blockquote,h1,h2,h3,h4,h5,h6,.katex-display");
+    if (previousBlock && block !== previousBlock) parts.push({ kind: "text", text: "\n" });
+    previousBlock = block;
+    if (tex != null) parts.push({ kind: "math", text: tex, display });
+    else if (code && previousCode === code && parts.at(-1)?.kind === (pre ? "code" : "inline-code")) {
+      parts[parts.length - 1].text += range.toString();
+    } else parts.push({ kind: pre ? "code" : code ? "inline-code" : "text", text: range.toString() });
+    previousCode = code;
+  }
+  return parts;
+}
+
 function nodeAt(index: HighlightIndex, offset: number) {
   let low = 0;
   let high = index.segments.length;

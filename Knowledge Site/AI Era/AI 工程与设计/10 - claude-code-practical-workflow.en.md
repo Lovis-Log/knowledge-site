@@ -18,6 +18,10 @@ sources:
     url: "https://www.youtube.com/watch?v=OUbEeJOxjyw"
     author: "Duncan Rogoff"
     publishedAt: "2026-11-16"
+source_note: |-
+  - Duncan Rogoff, *Give Me 13 Minutes and I'll Make You Disgustingly Good With Claude*, 2026-11-16: <https://www.youtube.com/watch?v=OUbEeJOxjyw>
+
+  These notes are based on the video transcript in the local clipping; timestamps come from the transcript. The speed numbers and product behavior are the author's demo and were not independently verified; check the documentation for the version you use.
 ---
 
 ## The problem this workflow solves
@@ -208,9 +212,3 @@ Because the process has already been proven in a real conversation, and Claude w
 **6. Which claims in the video should not be generalized?**
 
 At least three kinds. The speed numbers ("an hour or two becomes one command," "ten minutes for the content engine") are observations from the author's own workflow, not a controlled experiment. "Most people" is an observation from his community, not statistics. And the Boris Cherny remark about plan mode is reported by the video, not his full argument. In addition, entry points, skill filenames, and plan mode behavior can change between versions, and the paid community and free skill have their own licensing terms.
-
-## Source
-
-- Duncan Rogoff, *Give Me 13 Minutes and I'll Make You Disgustingly Good With Claude*, 2026-11-16: <https://www.youtube.com/watch?v=OUbEeJOxjyw>
-
-These notes are based on the video transcript in the local clipping; timestamps come from the transcript. The speed numbers and product behavior are the author's demo and were not independently verified; check the documentation for the version you use.

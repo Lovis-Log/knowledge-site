@@ -5,7 +5,7 @@ summary: "人要警惕自己越来越擅长讲述人生，却越来越缺乏改�
 updatedAt: "2026-12-09"
 content_type: "social-post"
 category: ["curated"]
-tags: ["self-narrative", "personal-growth"]
+tags: ["原文", "self-narrative", "personal-growth"]
 sources: [{"kind": "article", "title": "逢人就追求深度表达，本质是迷恋自我叙事", "url": "https://x.com/Elicellove/status/2129730797137760509", "author": "@Elicellove", "publishedAt": "2026-12-07"}]
 ---
 

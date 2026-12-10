@@ -56,7 +56,7 @@ function rehypeDropHomeworkTopics() {
   return (tree: unknown) => dropHomeworkTopicComments(tree);
 }
 
-function MathFormula({ tex, display = false }: { tex: string; display?: boolean }) {
+export function MathFormula({ tex, display = false }: { tex: string; display?: boolean }) {
   const name = display ? "katex-display" : "katex";
   const opening = `<span class="${name}">`;
   const settings = { displayMode: display, trust: false, strict: "ignore" as const };

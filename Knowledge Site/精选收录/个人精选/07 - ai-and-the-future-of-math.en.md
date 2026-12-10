@@ -135,7 +135,3 @@ If we can’t adapt, he added, “whose fault is that?”
 
 **Correction: October 6, 2026**
 *The original version of this article stated that Ken Ono left academia for a start-up, rather than taking a leave of absence.*
-
-## Source
-
-[Is AI the End of Math As We Know It?](https://www.quantamagazine.org/is-ai-the-end-of-math-as-we-know-it-20261005/)

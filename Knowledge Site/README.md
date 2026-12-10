@@ -125,6 +125,10 @@ sources:
 
 `publishedAt` 可选，写在章节 frontmatter 顶层表示本章原资源首发日期；不写时自动取 `sources` 中最早的 `publishedAt`。课程笔记日期未知时不要补写日期，由 `_book.md` 的 `studyPeriod` 负责展示时间。
 
+- 全文收录原文且没有另写笔记时，在 `tags` 中加入 `原文`，以便书目目录在标题旁展示。带翻译的全文收录可沿用此标签。
+- 来源入口统一出现在文章标签下方。用 `sources` 填主来源，随链接保留的说明和补充链接可写入 `source_note` 的 Markdown 文本块。图注、行内引用和与特定题目绑定的原件链接随对应内容呈现。
+- 校内 C++ 课程明确标为「补充解答」的独立程序沿用 `using namespace std;`，在关键步骤、边界条件和易错写法处加简洁中文注释。表达式和反例按题意保留为片段。老师的答案、原课件与未标为「补充解答」的 OJ 参考代码沿用原稿。
+
 `content_type` 取值：`video-course`、`technical-tutorial`、`science-explainer`、`news`、`opinion`、`podcast-interview`、`reference`、`social-post`。
 
 ## 内容分类

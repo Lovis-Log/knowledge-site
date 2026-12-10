@@ -144,8 +144,7 @@ export function NavigationFeedback() {
       const destination = new URL(navigation.href, location.origin);
       if (pagePath(destination.pathname) === pagePath(pathname)) {
         // The destination route has committed, so its headings are in the DOM.
-        // Run before article effects restore reading progress, preserve anchors,
-        // and let the browser handle back/forward restoration.
+        // Preserve explicit anchors and let the browser handle back/forward restoration.
         if (navigation.resetScroll) {
           if (destination.hash) scrollToAnchor(destination.hash, document);
           else if (!location.hash) window.scrollTo({ top: 0, behavior: "instant" });

@@ -17,6 +17,10 @@ sources:
     url: https://www.youtube.com/watch?v=OBG50aoUwlI
     author: New York University
     publishedAt: 2022-05-26
+source_note: |-
+  Original video: [NYU's 2022 Commencement Speaker Taylor Swift](https://www.youtube.com/watch?v=OBG50aoUwlI). These notes rely on the user's completed local transcript, not the third-party transcript located earlier.
+
+  Reconstruct the argument through discernment, tolerating embarrassment, investing effort, repairing mistakes, and accepting the burden of choice. This sequence is a learning structure used by these notes, not an empirically validated model proposed by the speaker.
 ---
 
 ## Leaving a framework without receiving a script
@@ -146,9 +150,3 @@ The closing references to recovery and breathing bring the scale back to the pre
 6. **What limits should accompany learning from setbacks?**
 
    Reference answer: setbacks do not guarantee a reward, a successful person's retrospective account does not explain everyone's experience, and learning does not eliminate loss or responsibility. Look for actionable responses without romanticizing harm.
-
-## Source and review points
-
-Original video: [NYU's 2022 Commencement Speaker Taylor Swift](https://www.youtube.com/watch?v=OBG50aoUwlI). These notes rely on the user's completed local transcript, not the third-party transcript located earlier.
-
-Reconstruct the argument through discernment, tolerating embarrassment, investing effort, repairing mistakes, and accepting the burden of choice. This sequence is a learning structure used by these notes, not an empirically validated model proposed by the speaker.

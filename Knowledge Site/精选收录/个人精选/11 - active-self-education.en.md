@@ -17,6 +17,9 @@ sources:
     url: https://www.youtube.com/watch?v=1ps0SOVIX5M
     author: Psycuro
     publishedAt: 2026-11-01
+source_note: |-
+  - [Fiorella and Mayer: teaching versus preparing to teach](https://doi.org/10.1016/j.cedpsych.2013.06.001)
+  - [Masters: a review of the Learning Pyramid retention figures](https://doi.org/10.3109/0142159x.2013.800636)
 ---
 
 ## Where this material sits
@@ -254,8 +257,3 @@ The video closes with Plutarch's essay on listening to lectures: the mind does n
 
 7. **In "120 hours a year is enough to become capable," which part is arithmetic and which part is unsupported?**
    Reference answer: 20 minutes × 365 days ≈ 121.7 hours is arithmetic. Whether that amount produces a given level in a given skill depends on the skill, the quality of practice and whether feedback exists; the video offers no evidence for the level, and it should not be read as a promise.
-
-## Further reading
-
-- [Fiorella and Mayer: teaching versus preparing to teach](https://doi.org/10.1016/j.cedpsych.2013.06.001)
-- [Masters: a review of the Learning Pyramid retention figures](https://doi.org/10.3109/0142159x.2013.800636)

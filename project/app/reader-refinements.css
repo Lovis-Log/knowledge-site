@@ -51,6 +51,23 @@ html body button.ui-language-toggle {
 .chapter-personal-controls { display: flex; align-items: flex-start; gap: 8px; margin-inline-start: auto; }
 .chapter-personal-controls .favorite-control { margin-block: 0; }
 .reading-annotation-entry { white-space: nowrap; }
+.chapter-resume-slot:empty { display: none; }
+.chapter-position-action { white-space: nowrap; }
+.chapter-rail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-end: 12px;
+}
+.chapter-rail-actions .reader-action { border-radius: 999px; font-size: .8rem; }
+.chapter-mobile-top { display: none; }
+html[data-toc="closed"] .chapter-rail-actions { display: none; }
+html[data-toc="closed"] .chapter-mobile-top { display: flex; justify-content: flex-end; margin-top: 24px; }
+
+@media (max-width: 1199px) {
+  .chapter-rail-actions { display: none; }
+  .chapter-mobile-top { display: flex; justify-content: flex-end; margin-top: 24px; }
+}
 
 .reading-selection-tools { display: flex; align-items: flex-start; gap: 4px; }
 .reading-selection-tools button {
@@ -61,12 +78,7 @@ html body button.ui-language-toggle {
   padding: 6px 9px; border: 1px solid var(--line-strong); border-radius: 8px;
   background: var(--page-sheet); color: var(--ink); font-size: .78rem; box-shadow: var(--lift-1);
 }
-.reading-selection-tools[data-touch] {
-  top: auto !important; left: 50% !important; bottom: calc(12px + env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-}
 .reading-selection-tools[data-touch] button { width: 44px; height: 44px; }
-.reading-selection-tools[data-touch] .reading-selection-notice { inset: auto 0 calc(100% + 6px) auto; }
 
 .reading-annotation-content { position: relative; }
 .reading-annotation-marks {
@@ -295,6 +307,7 @@ html body :is(button, input[type="submit"], input[type="button"], .feature-tabs 
   .chapter-personal-controls .favorite-control { max-width: 100%; }
   .chapter-personal-controls .favorite-control > button { max-width: 100%; }
   .chapter-personal-controls .favorite-control > small { max-width: 100%; overflow-wrap: anywhere; }
+  .chapter-resume-slot .chapter-position-action { white-space: normal; text-wrap: balance; }
   .reading-annotation-entry { max-width: 86px; padding-inline: 7px; white-space: normal; }
   .book-header { grid-template-columns: 96px minmax(0,1fr); column-gap: 20px; row-gap: 16px; padding-block: 20px 18px; }
   .book-header > .book-cover { grid-row: 1; }

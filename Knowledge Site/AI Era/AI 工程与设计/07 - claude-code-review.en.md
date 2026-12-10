@@ -17,6 +17,10 @@ sources:
     url: "https://claude.dev/blog/solving-code-review-at-anthropic/"
     author: "Addy Osmani, Morgan Westlee Lunt, and Qing Wang"
     publishedAt: "2026-10-15"
+source_note: |-
+  - Addy Osmani, Morgan Westlee Lunt, and Qing Wang, *How the Claude Code team does code review*, 2026-10-15: <https://claude.dev/blog/solving-code-review-at-anthropic/>
+
+  This draft is based on the clipped article; the figures and judgments are the source's, and external links were not independently verified.
 ---
 
 ## The real question: what does "reviewed" measure?
@@ -162,9 +166,3 @@ They answer different questions. The tier asks how dangerous this diff is, which
 **3. AI review already runs parallel bug hunts, votes and severity ranking. Why keep human approval at all?**
 
 Because review identifies describable defects; it cannot replace judgment about direction, architecture, irreversible risk and accountability. The article keeps humans on whether to build, risky code, architecture, reading evidence and owning the outcome, and it explicitly refuses to count an agent's approval as a human slot. Zero-human merges hold only in the narrow case of low risk, trusted authors and all automated checks green.
-
-## Source
-
-- Addy Osmani, Morgan Westlee Lunt, and Qing Wang, *How the Claude Code team does code review*, 2026-10-15: <https://claude.dev/blog/solving-code-review-at-anthropic/>
-
-This draft is based on the clipped article; the figures and judgments are the source's, and external links were not independently verified.

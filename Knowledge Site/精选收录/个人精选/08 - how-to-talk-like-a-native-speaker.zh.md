@@ -16,6 +16,10 @@ sources:
     url: https://www.youtube.com/watch?v=Ti_gFEe1XNY
     author: TEDx Talks
     publishedAt: 2018-01-10
+source_note: |-
+  原视频：[How to Talk Like a Native Speaker | Marc Green | TEDxHeidelberg](https://www.youtube.com/watch?v=Ti_gFEe1XNY)。时间轴对应剪藏中的 YouTube 字幕，发布日期沿用剪藏记录。
+
+  复习时重点回看 一副牌的三档、三项工作、完美句子练习：它们分别回答「目标在哪」「差距在哪」「怎么练」。
 ---
 
 ## 这场演讲要回答什么
@@ -149,9 +153,3 @@ Marc Green 十五岁在莫斯科因为不认得俄语差点走丢，这段经历
 5. **如果身边没有母语者，演讲者建议怎样继续推进？**
 
    参考答案：看影视并模仿角色、记录陌生表达反复练、学唱有情绪的歌词，同时保持「自己能达到母语者水平」的信念。这些做法都在替代真实互动，但不能完全取代它。
-
-## 来源与复习定位
-
-原视频：[How to Talk Like a Native Speaker | Marc Green | TEDxHeidelberg](https://www.youtube.com/watch?v=Ti_gFEe1XNY)。时间轴对应剪藏中的 YouTube 字幕，发布日期沿用剪藏记录。
-
-复习时重点回看 一副牌的三档、三项工作、完美句子练习：它们分别回答「目标在哪」「差距在哪」「怎么练」。
