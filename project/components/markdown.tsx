@@ -6,6 +6,7 @@ import remarkMath from "remark-math";
 import rehypeHighlight from "rehype-highlight";
 import rehypeSlug from "rehype-slug";
 import type { Lang } from "@/content/types";
+import { recoverUnfencedCode } from "@/lib/annotation-code-recovery";
 import { dropHomeworkTopicComments } from "@/lib/homework-topic";
 import { noteEmphasis } from "@/lib/note-emphasis";
 import { ZoomImage } from "./zoom-image";
@@ -182,7 +183,7 @@ export function AnnotationMarkdown({ markdown }: { markdown: string }) {
       rehypePlugins={[[rehypeHighlight, { detect: false, ignoreMissing: true }]]}
       components={annotationComponents}
     >
-      {markdown}
+      {recoverUnfencedCode(markdown)}
     </ReactMarkdown>
   );
 }

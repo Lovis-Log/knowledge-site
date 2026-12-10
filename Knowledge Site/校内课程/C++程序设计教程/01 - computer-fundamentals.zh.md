@@ -7,13 +7,9 @@ content_type: "reference"
 group: "course"
 displayNumber: "附录A"
 sources:
-  - kind: article
-    title: "计算机基础.pptx"
-    url: "https://drive.google.com/file/d/1bH3ifzi2XwJ7UeN_gdPiIK27KaYwuZA0/view"
-source_note: |-
-  资料：[计算机基础.pptx](https://drive.google.com/file/d/1bH3ifzi2XwJ7UeN_gdPiIK27KaYwuZA0/view)
-
-  - 编码标准说明：[Unicode 官方 UTF 与 UCS 常见问题](https://www.unicode.org/faq/utf_bom.html)、[字符编码模型](https://www.unicode.org/reports/tr17/)。
+  - {"kind":"article","title":"计算机基础.pptx","url":"https://drive.google.com/file/d/1bH3ifzi2XwJ7UeN_gdPiIK27KaYwuZA0/view"}
+  - {"kind":"article","title":"Unicode 官方 UTF 与 UCS 常见问题","url":"https://www.unicode.org/faq/utf_bom.html"}
+  - {"kind":"article","title":"字符编码模型","url":"https://www.unicode.org/reports/tr17/"}
 ---
 
 # 附录A 计算机基础

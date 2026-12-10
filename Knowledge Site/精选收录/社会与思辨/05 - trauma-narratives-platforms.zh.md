@@ -7,8 +7,6 @@ content_type: "opinion"
 categories: ["curated"]
 tags: ["media-literacy", "platform-economy", "trauma-narratives"]
 sources: [{"kind": "video", "title": "the \"trauma industrial complex\" is BS.", "url": "https://www.youtube.com/watch?v=BlwxvwWEWng", "author": "Alice Cappelle", "publishedAt": "2026-09-02"}]
-source_note: |-
-  [Alice Cappelle 原视频](https://www.youtube.com/watch?v=BlwxvwWEWng)。本文为重组后的学习笔记，不转载完整字幕，不把评论中的临床类比当作医疗意见。
 ---
 
 ## 核心主张：谁有资格讲述痛苦，谁从讲述中获益？

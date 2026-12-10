@@ -17,10 +17,6 @@ sources:
     url: https://www.youtube.com/watch?v=FZh_0uRgrg4
     author: Carnegie Mellon University
     publishedAt: 2026-05-11
-source_note: |-
-  原视频：[2026 CMU Commencement Keynote Speaker: Jensen Huang](https://www.youtube.com/watch?v=FZh_0uRgrg4)。时间轴对应用户提供的本地字幕；来源日期沿用剪藏中的视频发布日期，不作为典礼举办日的独立核验。
-
-  复习时重点回看 危机处理、任务与目的的区分、四项公共行动：它们分别回答遇到失败怎么办、工具变化时学什么、以及个人行动还需要哪些公共条件。
 ---
 
 ## 这场演讲要回答什么

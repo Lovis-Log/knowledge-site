@@ -16,10 +16,6 @@ sources:
     url: https://www.youtube.com/watch?v=Ti_gFEe1XNY
     author: TEDx Talks
     publishedAt: 2018-01-10
-source_note: |-
-  Source video: [How to Talk Like a Native Speaker | Marc Green | TEDxHeidelberg](https://www.youtube.com/watch?v=Ti_gFEe1XNY). The timeline follows the YouTube transcript in the clipping; the publication date is taken from the clipping record.
-
-  For review, return to the three stages of the deck, the three areas of work, and the perfect-sentence drill: they answer where the target is, where the gap lies, and how to close it.
 ---
 
 ## What this talk is asking

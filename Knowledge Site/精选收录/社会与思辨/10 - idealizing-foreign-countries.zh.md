@@ -17,10 +17,6 @@ sources:
     url: "https://www.bilibili.com/video/BV1MZxt6tE7B/"
     author: "恶少说说"
     publishedAt: "2026-11-02"
-source_note: |-
-  - 恶少说说，《哪来这么多崇洋媚外的人》，2026-11-02：<https://www.bilibili.com/video/BV1MZxt6tE7B/>
-
-  本文依据剪藏中的自动字幕整理。视频里的具体人名、机构名和部分口语转写存在识别误差，本稿对无法确认的姓名不作具名转述；涉及动机的判断均标为作者推测。
 ---
 
 ## 核心问题：一个没出过国的孩子，为什么笃定“国外更好”

@@ -17,10 +17,6 @@ sources:
     url: "https://x.com/addyosmani/status/2119332146485891501"
     author: "@addyosmani"
     publishedAt: "2026-11-08"
-source_note: |-
-  - Addy Osmani (@addyosmani), *Your coding agents made you a manager*, 2026-11-08：<https://x.com/addyosmani/status/2119332146485891501>
-
-  本文依据剪藏正文整理；文中引用的外部研究与工具行为未逐条独立核验，标注为原文引述。
 ---
 
 ## 核心问题：你在做的其实是管理

@@ -21,6 +21,30 @@ type Account = {
   status: string;
 };
 
+function GuestbookIcon() {
+  return (
+    <svg className="site-nav__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 4h16v12H9l-5 4zM8 8h8m-8 4h8" />
+    </svg>
+  );
+}
+
+// A fixed-size destination that reserves the header slot until /api/auth/me
+// answers. It is decorative and inert, so an unresolved account can never be
+// mistaken for a signed-in one or trigger an action it may not be allowed.
+function PendingDestination({ kind }: { kind: "guestbook" | "submit" }) {
+  if (kind === "guestbook")
+    return <a className="site-nav__destination site-nav__pending" aria-hidden="true"><GuestbookIcon /></a>;
+  return (
+    <span className="site-nav__destination site-nav__pending site-nav__pending--submit" aria-hidden="true">
+      <svg className="site-nav__icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m3 6 9 7 9-7" />
+      </svg>
+    </span>
+  );
+}
+
 export function AccountMenu({ children }: { children?: ReactNode }) {
   const pathname = usePathname();
   // The landing page has its own account and appearance controls.
@@ -38,6 +62,13 @@ function AccountControls({ pathname, children }: { pathname: string; children?: 
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const user = ready ? session.user : null;
+  const pending = !ready;
+  // These controls only exist for signed-in readers. While the session is
+  // unresolved on a protected page, fixed-size inert slots hold their places
+  // so the header never reflows as `/api/auth/me` answers.
+  const showGuestbook = Boolean(user);
+  const showSubmission = Boolean(user && session.owner && inLibrary);
+  const holdPendingChrome = pending && inLibrary;
   const refresh = useCallback(() => {
     setReady(false);
     setLookupError("");
@@ -101,16 +132,15 @@ function AccountControls({ pathname, children }: { pathname: string; children?: 
 
   return (
     <>
-      {user && (
+      {showGuestbook ? (
         <Link href="/guestbook/" prefetch={false} className="site-nav__destination" {...uiLabel("留言板", "Guestbook")}>
-          <svg className="site-nav__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
-            <path d="M4 4h16v12H9l-5 4zM8 8h8m-8 4h8" />
-          </svg>
+          <GuestbookIcon />
           <span className="site-nav__tip" aria-hidden="true"><UiText zh="留言板" en="Guestbook" /></span>
         </Link>
-      )}
+      ) : holdPendingChrome ? <PendingDestination kind="guestbook" /> : null}
       {session.owner && inLibrary && <SubmissionDialog account={session.owner}
         verified={Boolean(user)} ready={ready} lookupError={lookupError} onRetry={refresh} />}
+      {!showSubmission && holdPendingChrome && <PendingDestination kind="submit" />}
       {children}
       <div className="account-menu" ref={rootRef}>
         <button

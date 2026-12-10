@@ -7,8 +7,6 @@ content_type: "science-explainer"
 categories: ["curated"]
 tags: ["war-economy", "public-finance", "inflation"]
 sources: [{"kind": "video", "title": "【硬核】俄乌打了四年多，到底谁在买单？", "url": "https://www.youtube.com/watch?v=R1-j8TFlqCo", "author": "小Lin说", "publishedAt": "2026-09-22"}]
-source_note: |-
-  来源为小Lin说的[原视频](https://www.youtube.com/watch?v=R1-j8TFlqCo)，本文依据本地转录重组论证，未转载完整字幕。时效数字、制度安排和战争状况均应回到对应日期的原始统计或文件核实；本文用途是学习经济分析方法。
 ---
 
 ## 核心问题：经济没有崩溃，就说明战争成本不高吗？

@@ -16,10 +16,6 @@ sources:
     url: "https://www.bilibili.com/video/BV1XpfjBmEBa/"
     author: "欢快葫芦丝"
     publishedAt: "2026-02-21"
-source_note: |-
-  - 欢快葫芦丝，《聊聊优绩主义：东西方差异｜如何摆脱优绩主义｜如何对高学历祛魅》，2026-02-21：<https://www.bilibili.com/video/BV1XpfjBmEBa/>
-
-  本文依据剪藏中的自动字幕整理。明显的同音错字（如“邮寄主义/游记主义/优记主义”指优绩主义，“祭典”指绩点，“区美/曲面”指祛魅，“雪莉”指学历）已按上下文修正；无法确认的人名与数字保留为疑点。
 ---
 
 ## 核心问题：三个常被混在一起的判断

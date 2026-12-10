@@ -9,7 +9,6 @@ import { ChapterGroupTabs } from "@/components/chapter-group-tabs";
 import { FavoriteButton } from "@/components/favorites";
 import { useContent } from "@/content/client";
 import { useReadingState } from "@/lib/reading-state-client";
-import { formatAuthors, paddedNumber } from "@/lib/format";
 import { bookTitle } from "@/lib/book-titles";
 import { studyPeriodLabel } from "@/lib/study-period";
 import type { ReactNode } from "react";
@@ -25,6 +24,19 @@ export default function BookView({ slug, summaries }: { slug: string; summaries:
   const section = getLibrarySections().find((item) =>
     item.books.some((itemBook) => itemBook.slug === book.slug),
   );
+  const campus = book.category === "campus-courses";
+  const sourceDescription = campus
+    ? { zh: "资料来自校内课件和课程练习。", en: "The notes draw on university course materials and exercises." }
+    : book.submission
+      ? { zh: "资料来自原书和读者整理的笔记。", en: "The materials come from the textbook and reader-contributed notes." }
+      : book.collection || section?.slug === "ai-era" || section?.slug === "curated"
+        ? {
+          zh: "资料选自不同作者和发布渠道。",
+          en: "The collection draws on different authors and publication channels.",
+        }
+        : { zh: "笔记依据公开课程资料整理。", en: "The notes draw on publicly available course materials." };
+  const materialFolders = campus ? book.links?.filter((link) =>
+    /^https:\/\/drive\.google\.com\/drive\/(?:u\/\d+\/)?folders\//.test(link.url)) ?? [] : [];
   const groups = book.groups?.flatMap((group) => {
     const chapters = book.chapters.filter((chapter) => chapter.group === group.id);
     return chapters.length ? [{ ...group, chapters }] : [];
@@ -62,36 +74,9 @@ export default function BookView({ slug, summaries }: { slug: string; summaries:
                   : undefined
               }
             />
+            <UiText zh={`${sourceDescription.zh} 原始资料链接见各篇开头的「来源」。`}
+              en={` ${sourceDescription.en} See Sources at the start of each chapter for the links.`} />
           </p>
-          {book.author && (
-            <p className="book-byline">
-              <UiText
-                zh={formatAuthors(book.author)}
-                en={formatAuthors(book.author, 2, "en")}
-              />
-            </p>
-          )}
-          {book.links && book.links.length > 0 && (
-            <ul className="book-links">
-              {book.links.slice(0, 2).map((link) => (
-                <li key={link.url}>
-                  <a href={link.url} target="_blank" rel="noreferrer noopener">
-                    {link.chapterNumber !== undefined && (
-                      <span className="book-links__num">
-                        {paddedNumber(link.chapterNumber)}
-                      </span>
-                    )}{" "}
-                    {link.label} ↗
-                  </a>
-                </li>
-              ))}
-              {book.links.length > 2 && (
-                <li className="book-links__more">
-                  <UiText zh="等" />
-                </li>
-              )}
-            </ul>
-          )}
           <div className="book-header__actions">
             <p className="book-meta"><UiCount count={book.chapters.length} kind="chapters" /></p>
             <FavoriteButton book={book.slug} />
@@ -107,6 +92,14 @@ export default function BookView({ slug, summaries }: { slug: string; summaries:
         >
           <UiText zh="目录" />
         </h2>
+        {materialFolders.length > 0 && <ul className="course-material-links">
+          {materialFolders.map(({ url, label }) => <li key={url}>
+            <a href={url} target="_blank" rel="noreferrer noopener">
+              <UiText zh={label} en={label === "原始课件" ? "Original slides" :
+                label === "OJ 作业原件" ? "Original OJ assignments" : "Course materials (Google Drive)"} />
+            </a>
+          </li>)}
+        </ul>}
         {groups?.length ? (
           <>
             <ChapterGroupTabs book={book} progress={progress} groups={groups} summaries={summaries} />

@@ -17,10 +17,6 @@ sources:
     url: https://www.bilibili.com/video/BV1PfxW63EHv/
     author: Michael大麦哥
     publishedAt: 2026-11-02
-source_note: |-
-  原视频：[人性没你想的那么好，也没那么坏](https://www.bilibili.com/video/BV1PfxW63EHv/)，作者 Michael大麦哥，发布 2026-11-02。时间轴对应剪藏中的 B 站字幕。
-
-  复习时重点回看 光环效应与期待补全、具体行为判断、阴影的自我用法、机票事件：它们分别对应认识别人、评价别人、认识自己、安放自己。
 ---
 
 ## 这期视频在回答什么

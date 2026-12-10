@@ -1509,44 +1509,24 @@ button {
   color: var(--faint);
 }
 
-.book-byline {
-  margin: 0 0 12px;
-  font-size: 0.84rem;
-  color: var(--ink);
-}
-
-.book-links {
+.course-material-links {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 18px;
-  margin: 0 0 14px;
+  margin: 0 0 18px;
   padding: 0;
   list-style: none;
 }
 
-.book-links a {
+.course-material-links a {
   font-size: 0.8rem;
   color: var(--accent);
   text-decoration: none;
   border-bottom: 1px solid var(--rule);
 }
 
-.book-links a:hover {
+.course-material-links a:hover {
   border-bottom-color: var(--accent);
-}
-
-.book-links a .book-links__num {
-  font-family: var(--serif);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--faint);
-  letter-spacing: 0.02em;
-  font-variant-numeric: tabular-nums;
-}
-
-.book-links__more {
-  font-size: 0.8rem;
-  color: var(--faint);
 }
 
 .book-chapters {
@@ -2266,18 +2246,9 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
   line-height: 1.7;
 }
 
-.sources__kind {
-  padding: 2px 9px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: var(--pill);
-  font-size: 0.66rem;
-  font-weight: 600;
-  color: var(--muted);
-}
-
 .sources__item a {
   color: var(--accent);
+  overflow-wrap: anywhere;
 }
 
 .sources__item a:hover {
@@ -2288,11 +2259,6 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
   font-size: 0.76rem;
   color: var(--faint);
 }
-
-.sources__note { color: var(--muted); font-size: .86rem; line-height: 1.65; overflow-wrap: anywhere; }
-.sources__note :is(p, ul, ol) { margin-block: 4px 0; }
-.sources__note :is(ul, ol) { padding-inline-start: 1.3em; }
-.sources__note a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 
 .pager {
   display: grid;
@@ -2980,6 +2946,19 @@ html.lm-modal-open {
   background: var(--hover);
 }
 
+/* Inert placeholders that hold the guestbook/submit slots until the account
+   session resolves. They must match the real destinations' box exactly. */
+.site-nav__pending {
+  pointer-events: none;
+}
+
+.site-nav__pending--submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+}
+
 .account-pop {
   position: absolute;
   top: calc(100% + 10px);
@@ -3289,7 +3268,7 @@ html.lm-modal-open {
 /* Account identity and settings */
 .account-avatar{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:50%;color:#fff;font:600 15px/1 var(--font-sans, sans-serif);user-select:none}
 .account-avatar--large{width:64px;height:64px;font-size:30px}
-.account-settings{max-width:760px;padding-bottom:80px}
+.account-settings{max-width:760px;padding-bottom:80px;overflow-x:clip}
 .account-settings__identity{display:flex;align-items:center;gap:18px;margin:28px 0 16px}
 .account-settings__identity strong{min-width:0;overflow-wrap:anywhere}
 .account-settings__identity .account-settings__signout{display:inline-flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
@@ -3352,13 +3331,27 @@ html.lm-modal-open {
 .account-settings__disclosure:not([hidden]) { display: grid; margin-top: 16px; }
 .account-settings__panel { min-height: 0; padding-inline: 4px; }
 @media (prefers-reduced-motion: no-preference) {
-  .account-settings__disclosure:not([hidden]) {
+  .account-settings__disclosure:not([hidden]):not([data-panel-slide]) {
     grid-template-rows: 1fr;
     animation: account-panel-open 200ms var(--ease);
+  }
+  /* Switching panels slides the incoming form in from its own side. The old
+     form still unmounts at once so passwords never linger in hidden fields. */
+  .account-settings__disclosure[data-panel-slide] > .account-settings__panel {
+    animation: account-panel-slide 200ms var(--ease);
+  }
+  .account-settings__disclosure[data-panel-slide="back"] > .account-settings__panel {
+    animation-name: account-panel-slide-back;
   }
   @keyframes account-panel-open {
     from { grid-template-rows: 0fr; overflow: clip; }
     to { grid-template-rows: 1fr; overflow: clip; }
+  }
+  @keyframes account-panel-slide {
+    from { opacity: 0; translate: 22px 0; }
+  }
+  @keyframes account-panel-slide-back {
+    from { opacity: 0; translate: -22px 0; }
   }
 }
 .account-settings__signout-dialog {

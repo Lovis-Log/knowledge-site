@@ -29,12 +29,12 @@ export default function AboutPage() {
     </header>
     <div className="prose prose--page"><AboutTabs entries={updates}>
       <p><UiPair
-        zh={<><strong>内容与来源：</strong>书库分为校内课程、专业课程、AI Era 和精选收录。课程按讲次整理课堂笔记、例题与作业，遇到容易跳步的地方会补上推导或证明。其他内容按主题整理成书。每篇收录的文章末尾都附有原始来源链接，可以回看原文、视频或课件。部分笔记由 AI 辅助整理，引用或使用代码前请核对原始资料。</>}
-        en={<><strong>Notes &amp; sources: </strong>The library covers campus courses, online courses, AI Era, and curated reading. Course books organize lecture notes, worked examples, and assignments, with extra steps or proofs where the reasoning needs more explanation. Other material is grouped by topic. Each collected article ends with a link to its original source, such as a post, video, or set of slides. Some notes are prepared with AI assistance. Check the original material before citing a claim or using code.</>} /></p>
+        zh={<><strong>内容与来源：</strong>书库分为校内课程、专业课程、AI Era 和精选收录。课程按讲次整理课堂笔记、例题与作业，并补充关键推导和证明。其他内容按主题整理成书，直接收录的文章在目录中标为「原文」。各篇开头的「来源」提供原文、视频或课件链接。部分笔记由 AI 辅助整理，引用或使用代码前请核对原始资料。</>}
+        en={<><strong>Notes &amp; sources: </strong>The library covers campus courses, online courses, AI Era, and selected reading. Course books organize lecture notes, worked examples, and assignments, with extra steps and proofs where needed. Other material is grouped by topic, and complete reprints are marked Original in the contents. The Sources section at the start of each chapter links to the original article, video, or slides. Some notes are prepared with AI assistance. Check the original material before citing a claim or using code.</>} /></p>
 
       <p><UiPair
-        zh={<><strong>阅读与交流：</strong>可在书库搜索书籍、章节或标签，收藏想重读的内容。阅读进度和高亮随账号同步，换设备登录后也能从「继续阅读」回到上次打开的章节。阅读时可调整字号、切换浅色或深色主题，并在有双语版本时切换正文语言。正文和公式都支持局部高亮。欢迎在留言板分享心得、回复其他读者，也可以通过投稿推荐资料或反馈问题。</>}
-        en={<><strong>Reading &amp; discussion: </strong>Search the library by book, chapter, or tag, and bookmark anything you want to revisit. Reading progress and highlights sync with your account. Continue Reading takes you back to the last chapter you opened, even on another device. Adjust the text size, switch between light and dark themes, and choose the reading language where both versions are available. You can highlight a passage or part of a formula. Share thoughts or reply to other readers in the guestbook, or send a private submission to recommend a resource or report an issue.</>} /></p>
+        zh={<><strong>阅读与交流：</strong>可按书名、章节或标签搜索，收藏想重读的内容。阅读进度、高亮和私有批注随账号同步。打开章节后，点「继续上次阅读」可回到保存的位置。正文、代码和公式都支持选区高亮与批注，批注可加标题，并支持 Markdown、公式与代码。阅读时可调整字号、切换主题和双语正文。也可以在留言板交流，或通过投稿推荐资料、反馈问题。</>}
+        en={<><strong>Reading &amp; discussion: </strong>Search by book, chapter, or tag and bookmark what you want to revisit. Reading progress, highlights, and private annotations sync with your account. After opening a chapter, choose Resume Reading to return to your saved position. Highlight and annotate selections in prose, code, and equations. Annotations can have titles and include Markdown, math, and code. Adjust the text size, theme, or reading language when available. Discuss in the guestbook or submit a resource or issue privately.</>} /></p>
 
       <p><UiPair
         zh={<><strong>账号与隐私：</strong>注册不要求邮箱或手机号，阅读权限通过邀请码或管理员审核获得。密码以加盐哈希保存；收藏归个人账号，投稿仅本人和管理员可见，留言向站内读者公开。注销会删除账号及个人数据，已独立发布的笔记保留。</>}

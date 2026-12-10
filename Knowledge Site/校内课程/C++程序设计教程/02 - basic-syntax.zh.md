@@ -10,8 +10,6 @@ sources:
   - kind: article
     title: "第二章基本语法.pptx"
     url: "https://drive.google.com/file/d/18qDuANRbiJHLpwpun8bipheKVO-oZiGh/view"
-source_note: |-
-  资料：[第二章基本语法.pptx](https://drive.google.com/file/d/18qDuANRbiJHLpwpun8bipheKVO-oZiGh/view)
 ---
 
 # 第2章 基本语法

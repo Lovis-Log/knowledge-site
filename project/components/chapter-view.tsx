@@ -54,7 +54,6 @@ export default function ChapterView({
   const campusReading = book.category === "campus-courses";
   const numberedParagraphs = book.slug === "english-news-reading";
   const grade = studyPeriodLabel(book);
-  const hasSourceNote = langs.some((lang) => chapter.versions[lang]?.sourceNote);
 
   const langBlock = (lang: Lang): Record<string, string> =>
     bilingual
@@ -149,15 +148,7 @@ export default function ChapterView({
               })}
             </div>
           )}
-          {hasSourceNote ? langs.map((lang) => {
-            const sourceNote = chapter.versions[lang]?.sourceNote;
-            const sources = chapter.sources.filter((source) => !sourceNote?.includes(source.url));
-            return <div key={lang} {...langBlock(lang)}>
-              <SourceList sources={sources}>
-                {sourceNote && <div className="sources__note"><Markdown markdown={sourceNote} lang={lang} /></div>}
-              </SourceList>
-            </div>;
-          }) : <SourceList sources={chapter.sources} />}
+          <SourceList sources={chapter.sources} />
           <div className="chapter-controls">
             <ReadingToolbar langs={langs} hasTranslation={hasTranslation} />
             <div className="chapter-personal-controls">

@@ -18,10 +18,6 @@ sources:
     url: "https://www.youtube.com/watch?v=OUbEeJOxjyw"
     author: "Duncan Rogoff"
     publishedAt: "2026-11-16"
-source_note: |-
-  - Duncan Rogoff, *Give Me 13 Minutes and I'll Make You Disgustingly Good With Claude*, 2026-11-16：<https://www.youtube.com/watch?v=OUbEeJOxjyw>
-
-  本文依据本地剪藏中的视频转录整理；时间戳取自转录原文。视频中的效率数字与产品行为属于作者演示，未逐条独立核验；软件功能和技能规范请以你使用时的版本文档为准。
 ---
 
 ## 这套流程要解决的问题

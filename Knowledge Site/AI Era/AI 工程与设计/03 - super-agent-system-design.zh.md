@@ -6,9 +6,9 @@ updatedAt: "2026-11-02"
 content_type: "reference"
 categories: [ai-era]
 tags: ["ai-agents", "agent-architecture", "context-management", "event-driven"]
-sources: [{"kind": "article", "title": "Exploring Super-agent Design: Towards a More Autonomous Agent System", "url": "https://x.com/DeepSeekHarness/status/2116857257245987236", "author": "DeepSeek Harness / Yujia Qiao", "publishedAt": "2026-11-01"}]
-source_note: |-
-  主来源为 [DeepSeek Harness 团队文章](https://x.com/DeepSeekHarness/status/2116857257245987236)的本地剪藏。原文链接的 [dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype)被作者明确标为验证技术路线的原型插件，不是正式 DeepSeek 产品；本笔记未运行或审核该仓库。以上新增微例子与比例计算均已标为补充。
+sources:
+  - {"kind":"article","title":"Exploring Super-agent Design: Towards a More Autonomous Agent System","url":"https://x.com/DeepSeekHarness/status/2116857257245987236","author":"DeepSeek Harness / Yujia Qiao","publishedAt":"2026-11-01"}
+  - {"kind":"article","title":"dsh-superagent-prototype","url":"https://github.com/deepseek-ai/dsh-superagent-prototype"}
 ---
 
 ## 核心问题：当单项任务更自动化，瓶颈为何转向人的注意力？

@@ -17,10 +17,6 @@ sources:
     url: https://www.youtube.com/watch?v=OBG50aoUwlI
     author: New York University
     publishedAt: 2022-05-26
-source_note: |-
-  原视频：[NYU's 2022 Commencement Speaker Taylor Swift](https://www.youtube.com/watch?v=OBG50aoUwlI)。本篇以用户补齐的本地转录为依据，未使用先前找到的第三方转录作为写作来源。
-
-  复习时可沿「取舍 → 容许尴尬 → 认真投入 → 修复错误 → 承担选择」重建论证。这个顺序是笔记的学习整理，不代表她提出了一套经过实证验证的成长模型。
 ---
 
 ## 从学校框架走向自主选择

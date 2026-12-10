@@ -6,9 +6,9 @@ updatedAt: "2026-11-02"
 content_type: "reference"
 categories: [ai-era]
 tags: ["ai-agents", "agent-architecture", "context-management", "event-driven"]
-sources: [{"kind": "article", "title": "Exploring Super-agent Design: Towards a More Autonomous Agent System", "url": "https://x.com/DeepSeekHarness/status/2116857257245987236", "author": "DeepSeek Harness / Yujia Qiao", "publishedAt": "2026-11-01"}]
-source_note: |-
-  The primary source is the supplied clipping of the [DeepSeek Harness article](https://x.com/DeepSeekHarness/status/2116857257245987236). Its linked [dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype) is explicitly described as a prototype plugin validating the approach, not an official DeepSeek product. These notes do not claim to have run or audited it. Additional examples and calculations are identified as such.
+sources:
+  - {"kind":"article","title":"Exploring Super-agent Design: Towards a More Autonomous Agent System","url":"https://x.com/DeepSeekHarness/status/2116857257245987236","author":"DeepSeek Harness / Yujia Qiao","publishedAt":"2026-11-01"}
+  - {"kind":"article","title":"dsh-superagent-prototype","url":"https://github.com/deepseek-ai/dsh-superagent-prototype"}
 ---
 
 ## The problem: human attention becomes the bottleneck

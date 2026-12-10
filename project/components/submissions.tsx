@@ -7,6 +7,9 @@ import { UiText } from "./ui-text";
 import { uiPlaceholder } from "@/lib/ui-language";
 import styles from "./submissions.module.css";
 import { RocketLoader } from "./rocket-loader";
+import { CopyButton } from "./copy-button";
+
+const attachmentsEmail = "aspiration653@gmail.com";
 
 type Item = {
   id: number;
@@ -213,7 +216,10 @@ export function Submissions({ mode = "member", account, available = true }: Subm
         <div className={styles.footer}>
           <p className={styles.attachment}>
             <UiText zh="如有附件可发至邮箱：" en="Email attachments to " />
-            <a href="mailto:aspiration653@gmail.com">aspiration653@gmail.com</a>
+            <span className={styles.attachmentAddress}>
+              <a href={`mailto:${attachmentsEmail}`}>{attachmentsEmail}</a>
+              <CopyButton value={attachmentsEmail} />
+            </span>
           </p>
           <button className={styles.submit} type="submit" disabled={busy || authBlocked || (!message.trim() && !url.trim())}>
             {busy

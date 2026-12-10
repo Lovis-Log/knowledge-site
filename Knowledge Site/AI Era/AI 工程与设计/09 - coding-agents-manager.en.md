@@ -17,10 +17,6 @@ sources:
     url: "https://x.com/addyosmani/status/2119332146485891501"
     author: "@addyosmani"
     publishedAt: "2026-11-08"
-source_note: |-
-  - Addy Osmani (@addyosmani), *Your coding agents made you a manager*, 2026-11-08: <https://x.com/addyosmani/status/2119332146485891501>
-
-  This draft is based on the clipped post; the external research and tool behavior it cites were not independently verified and are marked as the source's claims.
 ---
 
 ## The real question: you are already managing

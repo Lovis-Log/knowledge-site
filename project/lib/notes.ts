@@ -392,9 +392,7 @@ function loadBook(bookDir: string, folder: string): Book | null {
     if (!acc.contentType && data.content_type) acc.contentType = String(data.content_type);
     if (!acc.tags.length && Array.isArray(data.tags)) acc.tags = data.tags.map(String);
 
-    const sourceNote = typeof data.source_note === "string" ? data.source_note.trim() : undefined;
-    const version = { title, summary: data.summary ? String(data.summary) : undefined, body,
-      ...(sourceNote ? { sourceNote } : {}) };
+    const version = { title, summary: data.summary ? String(data.summary) : undefined, body };
     if (lang) acc.versions[lang] = version;
     else acc.translation = version;
   }

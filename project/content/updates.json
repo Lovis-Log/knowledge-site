@@ -1,6 +1,25 @@
 [
   {
     "date": "2026-12-10",
+    "version": "1.11.32",
+    "features": [
+      {
+        "zh": "批注窗口放大时输入框随之扩大，支持同时展开多条批注，旧批注里的完整代码可按代码块阅读。",
+        "en": "Resize the annotation editor, keep multiple notes open, and read older pasted programs as code blocks."
+      },
+      {
+        "zh": "手机阅读按钮改为横排，刷新时顶栏图标保持稳定，账户设置切换使用水平滑动。",
+        "en": "Reader actions sit in one row on phones, header icons stay steady on refresh, and account sections slide horizontally."
+      },
+      {
+        "zh": "简化书籍简介和篇首来源，投稿邮箱可一键复制。",
+        "en": "Book introductions and chapter sources are simpler, and the submission email has a copy button."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-10",
     "version": "1.11.31",
     "features": [
       {

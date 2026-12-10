@@ -17,10 +17,6 @@ sources:
     url: "https://claude.dev/blog/solving-code-review-at-anthropic/"
     author: "Addy Osmani, Morgan Westlee Lunt, and Qing Wang"
     publishedAt: "2026-10-15"
-source_note: |-
-  - Addy Osmani, Morgan Westlee Lunt, and Qing Wang, *How the Claude Code team does code review*, 2026-10-15：<https://claude.dev/blog/solving-code-review-at-anthropic/>
-
-  本文依据剪藏正文整理；文中引用的是原文数据与判断，外部链接未逐条独立核验。
 ---
 
 ## 核心问题：审查的计量单位变了

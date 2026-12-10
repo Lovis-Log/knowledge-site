@@ -7,8 +7,6 @@ content_type: "opinion"
 categories: ["curated"]
 tags: ["media-literacy", "platform-economy", "trauma-narratives"]
 sources: [{"kind": "video", "title": "the \"trauma industrial complex\" is BS.", "url": "https://www.youtube.com/watch?v=BlwxvwWEWng", "author": "Alice Cappelle", "publishedAt": "2026-09-02"}]
-source_note: |-
-  [Alice Cappelle's original video](https://www.youtube.com/watch?v=BlwxvwWEWng). These are study notes reorganizing the supplied material, not a full transcript or medical guidance.
 ---
 
 ## Central claim: who gets recognition, and who benefits?

@@ -12,14 +12,9 @@ tags:
 categories:
   - curated
 sources:
-  - kind: video
-    title: "Teach Yourself Anything So Well It Feels Unfair"
-    url: https://www.youtube.com/watch?v=1ps0SOVIX5M
-    author: Psycuro
-    publishedAt: 2026-11-01
-source_note: |-
-  - [Fiorella and Mayer: teaching versus preparing to teach](https://doi.org/10.1016/j.cedpsych.2013.06.001)
-  - [Masters: a review of the Learning Pyramid retention figures](https://doi.org/10.3109/0142159x.2013.800636)
+  - {"kind":"video","title":"Teach Yourself Anything So Well It Feels Unfair","url":"https://www.youtube.com/watch?v=1ps0SOVIX5M","author":"Psycuro","publishedAt":"2026-11-01"}
+  - {"kind":"article","title":"Fiorella and Mayer: teaching versus preparing to teach","url":"https://doi.org/10.1016/j.cedpsych.2013.06.001"}
+  - {"kind":"article","title":"Masters: a review of the Learning Pyramid retention figures","url":"https://doi.org/10.3109/0142159x.2013.800636"}
 ---
 
 ## Where this material sits

@@ -7,8 +7,6 @@ content_type: "opinion"
 categories: ["curated"]
 tags: ["education", "social-movements", "media-literacy"]
 sources: [{"kind": "video", "title": "EMERGENCY VIDEO: The French Protests Explained", "url": "https://www.youtube.com/watch?v=hAWcxLuqfjg", "author": "Alice Cappelle", "publishedAt": "2026-10-16"}]
-source_note: |-
-  [Alice Cappelle 原视频](https://www.youtube.com/watch?v=hAWcxLuqfjg)。本文为学习性重述，省略广告，不转载完整字幕；着重分析论证与媒体阅读方法。
 ---
 
 ## 核心主张：从学校条件看懂抗议，而不只看冲突画面

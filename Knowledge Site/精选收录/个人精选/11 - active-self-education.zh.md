@@ -12,14 +12,9 @@ tags:
 categories:
   - curated
 sources:
-  - kind: video
-    title: "Teach Yourself Anything So Well It Feels Unfair"
-    url: https://www.youtube.com/watch?v=1ps0SOVIX5M
-    author: Psycuro
-    publishedAt: 2026-11-01
-source_note: |-
-  - [Fiorella 与 Mayer：实际讲解与准备讲解](https://doi.org/10.1016/j.cedpsych.2013.06.001)
-  - [Masters：学习金字塔百分比的文献回顾](https://doi.org/10.3109/0142159x.2013.800636)
+  - {"kind":"video","title":"Teach Yourself Anything So Well It Feels Unfair","url":"https://www.youtube.com/watch?v=1ps0SOVIX5M","author":"Psycuro","publishedAt":"2026-11-01"}
+  - {"kind":"article","title":"Fiorella 与 Mayer：实际讲解与准备讲解","url":"https://doi.org/10.1016/j.cedpsych.2013.06.001"}
+  - {"kind":"article","title":"Masters：学习金字塔百分比的文献回顾","url":"https://doi.org/10.3109/0142159x.2013.800636"}
 ---
 
 ## 课程定位

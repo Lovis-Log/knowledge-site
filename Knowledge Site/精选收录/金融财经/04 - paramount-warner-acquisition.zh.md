@@ -7,8 +7,6 @@ content_type: "science-explainer"
 categories: ["curated"]
 tags: ["mergers-acquisitions", "corporate-control", "deal-financing"]
 sources: [{"kind": "video", "title": "史上最大现金收购案 富二代如何正确拼爹", "url": "https://www.youtube.com/watch?v=wu0zS1AuI_E", "author": "小Lin说", "publishedAt": "2026-10-09"}]
-source_note: |-
-  本文依据小Lin说的[原视频](https://www.youtube.com/watch?v=wu0zS1AuI_E)及所给转录整理，为学习性重述，省略商业推广，没有转载完整字幕。案例数据和交易状态均保留来源限定。
 ---
 
 ## 核心问题：有钱为什么还要设计交易结构？

@@ -12,8 +12,6 @@ sources:
   - kind: article
     title: "22牛顿迭代法.pdf"
     url: "https://drive.google.com/file/d/122RVnElM-FwFOXklbkvFm_4Vcpu8PjS_/view?usp=drivesdk"
-source_note: |-
-  原件：[22牛顿迭代法.pdf](https://drive.google.com/file/d/122RVnElM-FwFOXklbkvFm_4Vcpu8PjS_/view?usp=drivesdk)
 ---
 
 ## 为什么需要近似求根

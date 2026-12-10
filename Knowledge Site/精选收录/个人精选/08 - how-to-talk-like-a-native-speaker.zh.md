@@ -16,10 +16,6 @@ sources:
     url: https://www.youtube.com/watch?v=Ti_gFEe1XNY
     author: TEDx Talks
     publishedAt: 2018-01-10
-source_note: |-
-  原视频：[How to Talk Like a Native Speaker | Marc Green | TEDxHeidelberg](https://www.youtube.com/watch?v=Ti_gFEe1XNY)。时间轴对应剪藏中的 YouTube 字幕，发布日期沿用剪藏记录。
-
-  复习时重点回看 一副牌的三档、三项工作、完美句子练习：它们分别回答「目标在哪」「差距在哪」「怎么练」。
 ---
 
 ## 这场演讲要回答什么

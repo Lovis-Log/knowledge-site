@@ -9,11 +9,8 @@ displayNumber: "08"
 tags:
   - "数学分析"
 sources:
-  - kind: article
-    title: "第8次作业.pdf"
-    url: "https://drive.google.com/file/d/16c042Bep0AJk1IIGOdF1iE9QZBQssQNp/view?usp=drivesdk"
-source_note: |-
-  **教材照片与原件**：[第 8 次作业资料文件夹](https://drive.google.com/drive/folders/1iYcZPy104kKSWKu2d-aPnQMXoa3llcpI?usp=sharing)包含题单 PDF 及六张《总习题（3）》题面、答案与提示照片。
+  - {"kind":"article","title":"第8次作业.pdf","url":"https://drive.google.com/file/d/16c042Bep0AJk1IIGOdF1iE9QZBQssQNp/view?usp=drivesdk"}
+  - {"kind":"article","title":"第 8 次作业资料文件夹","url":"https://drive.google.com/drive/folders/1iYcZPy104kKSWKu2d-aPnQMXoa3llcpI?usp=sharing"}
 ---
 
 > 交作业截止时间：**12 月 6 日 23:59**。

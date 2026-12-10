@@ -1,6 +1,7 @@
 ---
 slug: campus-cpp-programming
 title: C++程序设计教程
+author: ""
 subtitle: 大一
 coverImage: /covers/editorial-cpp-programming-v2.webp
 description: 大一 C++ 程序设计课程的课堂笔记与 OJ 作业解析。

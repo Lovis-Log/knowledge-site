@@ -12,8 +12,6 @@ sources:
   - kind: article
     title: "20函数作图.pdf"
     url: "https://drive.google.com/file/d/1i158sPUG8Liyp-DdnMNnK0DKOApaTjRf/view?usp=drivesdk"
-source_note: |-
-  原件：[20函数作图.pdf](https://drive.google.com/file/d/1i158sPUG8Liyp-DdnMNnK0DKOApaTjRf/view?usp=drivesdk)
 ---
 
 描点法只能保证几个点落在图上，点与点之间完全可能连错。真正可靠的作图是先分析函数的各条特征——定义域、单调性、极值、凹凸性、拐点、渐近线——再让图像去体现这些特征。形象地说：**神似**（特征全对）优先于**形似**（个别点对）。

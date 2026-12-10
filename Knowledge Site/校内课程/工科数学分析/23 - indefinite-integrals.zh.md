@@ -12,8 +12,6 @@ sources:
   - kind: article
     title: "23不定积分.pdf"
     url: "https://drive.google.com/file/d/1xTwHcfuqj4DQCpiTyIJbolHUGGRI--ma/view?usp=drivesdk"
-source_note: |-
-  原件：[23不定积分.pdf](https://drive.google.com/file/d/1xTwHcfuqj4DQCpiTyIJbolHUGGRI--ma/view?usp=drivesdk)
 ---
 
 ## 从求导的逆运算说起

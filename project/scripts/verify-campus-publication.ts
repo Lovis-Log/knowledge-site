@@ -515,9 +515,9 @@ async function workspaceSnapshot(): Promise<CampusPublicationSnapshot> {
       sources: chapter.sources.map(({ url }) => ({ url })),
       bodies: [
         ...Object.values(chapter.versions).flatMap((version) =>
-          version ? [version.body, version.sourceNote ?? ""] : [],
+          version ? [version.body] : [],
         ),
-        ...(chapter.translation ? [chapter.translation.body, chapter.translation.sourceNote ?? ""] : []),
+        ...(chapter.translation ? [chapter.translation.body] : []),
       ],
     })),
   }));

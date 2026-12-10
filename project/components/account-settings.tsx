@@ -11,11 +11,16 @@ import { navigateDocument } from '@/components/navigation-feedback';
 
 type Settings = { username: string; role: string; features: { changePassword: boolean; deleteAccount: boolean } };
 type Action = 'profile' | 'password' | 'delete';
+type PanelMotion = 'forward' | 'back';
 const panels = [
   { id: 'profile', zh: '修改用户名', en: 'Change username' },
   { id: 'password', zh: '修改密码', en: 'Change password' },
   { id: 'delete', zh: '注销账号', en: 'Delete account' },
 ] as const;
+
+function panelOrder(action: Action) {
+  return panels.findIndex(({ id }) => id === action);
+}
 
 function FreshPassword({ id }: { id: string }) {
   return <PasswordInput id={id} name="currentPassword" required maxLength={128} autoComplete="new-password" fresh />;
@@ -28,6 +33,7 @@ export function AccountSettings() {
   const [busy, setBusy] = useState<Action | 'signout' | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [panel, setPanel] = useState<Action | null>('profile');
+  const [panelMotion, setPanelMotion] = useState<PanelMotion | null>(null);
   const [signOutError, setSignOutError] = useState('');
   const triggers = useRef<Partial<Record<Action, HTMLButtonElement | null>>>({});
   const signOutDialog = useRef<HTMLDialogElement>(null);
@@ -50,6 +56,7 @@ export function AccountSettings() {
 
   function closePanel(action: Action) {
     setPanel(null);
+    setPanelMotion(null);
     setError('');
     triggers.current[action]?.focus();
   }
@@ -124,13 +131,22 @@ export function AccountSettings() {
         {panels.map(({ id, zh, en }) => <button key={id} ref={node => { triggers.current[id] = node; }} type="button"
           id={`account-trigger-${id}`} aria-disabled={busy !== null} aria-expanded={panel === id} aria-controls={`account-panel-${id}`} onClick={() => {
             if (lock.current) return;
-            setPanel(current => current === id ? null : id);
             setError('');
             setNotice('');
+            if (panel === id) {
+              setPanel(null);
+              setPanelMotion(null);
+              return;
+            }
+            // The incoming form enters from the side it sits on, so the panel
+            // never appears to jump across the strip of section triggers.
+            setPanelMotion(panel ? (panelOrder(id) > panelOrder(panel) ? 'forward' : 'back') : null);
+            setPanel(id);
           }}><UiText zh={zh} en={en} /></button>)}
       </div>
       {panels.map(({ id }) => <div key={id} id={`account-panel-${id}`} className="account-settings__disclosure"
-        role="region" aria-labelledby={`account-trigger-${id}`} hidden={panel !== id}>
+        role="region" aria-labelledby={`account-trigger-${id}`} hidden={panel !== id}
+        data-panel-slide={panel === id && panelMotion ? panelMotion : undefined}>
         {panel === id && <div className="account-settings__panel">
           {id === 'profile' && <form onSubmit={event => void submit(event, 'profile')} autoComplete="off"><fieldset disabled={busy !== null}>
             <label><UiText zh="新用户名" en="New username" /><input name="username" autoComplete="off" required minLength={3} maxLength={32} pattern="[a-zA-Z0-9_]{3,32}" defaultValue={settings.username} /></label>

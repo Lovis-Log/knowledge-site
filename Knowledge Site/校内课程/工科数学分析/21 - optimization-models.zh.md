@@ -12,8 +12,6 @@ sources:
   - kind: article
     title: "21最优化问题数学模型.pdf"
     url: "https://drive.google.com/file/d/1tTuzsYFHI5EZBCnqNmm85vTHinYcceUV/view?usp=drivesdk"
-source_note: |-
-  原件：[21最优化问题数学模型.pdf](https://drive.google.com/file/d/1tTuzsYFHI5EZBCnqNmm85vTHinYcceUV/view?usp=drivesdk)
 ---
 
 ## 从实际问题到求最值

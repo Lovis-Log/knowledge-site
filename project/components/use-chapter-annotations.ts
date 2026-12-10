@@ -15,9 +15,11 @@ type Draft = {
   title: string;
   editing: boolean;
   baseRevision?: number;
+  listIds?: readonly string[];
 };
-type Panel = { mode: "list"; id?: string } | { mode: "edit"; draft: Draft };
+type Panel = { mode: "list"; ids: string[]; active?: string } | { mode: "edit"; draft: Draft };
 const encoder = new TextEncoder();
+const noOpenIds: readonly string[] = [];
 
 function rangeElement(range: Range) {
   const node = range.startContainer;
@@ -49,8 +51,9 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
   const indexes = useRef(new WeakMap<HTMLElement, AnnotationIndex>());
   const draft = panel?.mode === "edit" ? panel.draft : undefined;
   const selection = draft?.selection;
-  const selectedId = panel?.mode === "list" ? panel.id : draft?.editing ? draft.selection.id : undefined;
-  const selected = selectedId ? entries.get(selectedId) : undefined;
+  const editingId = draft?.editing ? draft.selection.id : undefined;
+  const openIds = panel?.mode === "list" ? panel.ids : noOpenIds;
+  const activeId = panel?.mode === "list" ? panel.active : undefined;
   const disabled = !account || sync.auth;
 
   const indexOf = useCallback((element: HTMLElement) => {
@@ -95,19 +98,29 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
       const ranges = located.get(note.id);
       const excerpt = ranges && (!note.excerpt || note.excerpt.length >= 1000)
         ? fullExcerpt(ranges) || note.excerpt : note.excerpt;
-      return { id: note.id, title: note.title, excerpt, view: note.anchor.view, createdAt: note.createdAt, located: Boolean(ranges), status };
+      return {
+        id: note.id, title: note.title, excerpt, markdown: note.markdown,
+        original: ranges ? annotationExcerpt(ranges) : undefined,
+        view: note.anchor.view, createdAt: note.createdAt, located: Boolean(ranges), status,
+      };
     });
   }, [entries, located, root]);
-  const activeItem = items.find((item) => item.id === selectedId);
-  const activeRanges = located.get(selection?.id ?? selectedId ?? "");
-  const original = useMemo(() => activeRanges && annotationExcerpt(activeRanges), [activeRanges]);
+  const activeItem = items.find((item) => item.id === editingId);
+  const original = useMemo(() => {
+    const ranges = selection ? located.get(selection.id) : undefined;
+    return ranges && annotationExcerpt(ranges);
+  }, [selection, located]);
 
   function open(ids: string[] | undefined, trigger: HTMLElement | null) {
     if (disabled || draft) return false;
     opener.current = trigger ?? entryButton.current;
     setEditorNotice(undefined);
     setSelectionTooLong(false);
-    setPanel({ mode: "list", id: items.find(({ id }) => ids?.includes(id))?.id });
+    const known = items.filter(({ id }) => ids?.includes(id)).map(({ id }) => id);
+    setPanel((current) => ({ mode: "list",
+      ids: [...new Set([...(current?.mode === "list" ? current.ids : []), ...known])],
+      active: known[0],
+    }));
     setReveal((value) => value + 1);
     return true;
   }
@@ -136,21 +149,24 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
     return true;
   }
 
-  function edit() {
-    if (!selected || selected.status === "pending") return;
+  function edit(id: string) {
+    const entry = entries.get(id);
+    if (!entry || entry.status === "pending") return;
     setEditorNotice(undefined);
     setPanel({ mode: "edit", draft: {
-      selection: selected.note, markdown: selected.note.markdown, title: selected.note.title ?? "", editing: true,
-      baseRevision: selected.remote?.revision,
+      selection: entry.note, markdown: entry.note.markdown, title: entry.note.title ?? "", editing: true,
+      baseRevision: entry.remote?.revision,
+      listIds: openIds,
     } });
   }
 
-  function goTo(mobile: boolean) {
-    if (!selected) return;
-    const range = located.get(selected.note.id)?.[0];
+  function goTo(id: string, mobile: boolean) {
+    const note = entries.get(id)?.note;
+    if (!note) return;
+    const range = located.get(id)?.[0];
     const element = range && rangeElement(range);
     if (!range || !element?.isConnected) return;
-    const view = selected.note.anchor.view;
+    const view = note.anchor.view;
     if (view === "translation") setReadingView("translation");
     else {
       if (document.documentElement.dataset.readingView === "translation") setReadingView("notes");
@@ -193,19 +209,20 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
     }
     if (id !== selection.id) sync.discard(selection.id);
     setEditorNotice(undefined);
-    setPanel({ mode: "list", id });
+    setPanel({ mode: "list", ids: [...(draft.listIds ?? []).filter((openId) => openId !== selection.id), id], active: id });
     setReveal((value) => value + 1);
   }
 
-  function remove() {
-    if (!selected || selected.status === "pending") return;
-    if (!selected.remote) sync.discard(selected.note.id);
-    else if (!sync.save({ action: "delete", id: selected.remote.id, revision: selected.remote.revision }, selected.remote)) {
+  function remove(id: string) {
+    const entry = entries.get(id);
+    if (!entry || entry.status === "pending") return;
+    if (!entry.remote) sync.discard(entry.note.id);
+    else if (!sync.save({ action: "delete", id: entry.remote.id, revision: entry.remote.revision }, entry.remote)) {
       setEditorNotice("error");
       return;
     }
     setEditorNotice(undefined);
-    setPanel({ mode: "list" });
+    setPanel({ mode: "list", ids: openIds.filter((openId) => openId !== id) });
   }
 
   return {
@@ -217,15 +234,27 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
     panel: panel && !disabled ? {
       mode: panel.mode,
       items,
+      openIds,
+      activeId,
       reveal,
       original,
-      selected: selected && activeItem && { ...activeItem, markdown: selected.note.markdown },
       draft: draft && { excerpt: activeItem?.excerpt ?? (draft.selection.excerpt.length >= 1000
         ? fullExcerpt(located.get(draft.selection.id) ?? []) || draft.selection.excerpt : draft.selection.excerpt),
       markdown: draft.markdown, title: draft.title, editing: draft.editing },
-      notice: editorNotice ?? selected?.status ?? (items.some((item) => item.status === "pending") ? "pending" as const :
-        sync.failed ? "error" as const : !sync.loaded ? "loading" as const : undefined),
-      onSelect: (id: string) => { setEditorNotice(undefined); setPanel({ mode: "list", id: id === selectedId ? undefined : id }); },
+      notice: editorNotice
+        ?? (items.some((item) => item.status === "error") ? "error" as const
+          : items.some((item) => item.status === "conflict") ? "conflict" as const
+            : items.find((item) => item.id === activeId)?.status
+            ?? (items.some((item) => item.status === "pending") ? "pending" as const
+              : sync.failed ? "error" as const : !sync.loaded ? "loading" as const : undefined)),
+      onSelect: (id: string) => {
+        setEditorNotice(undefined);
+        setPanel((current) => {
+          if (current?.mode !== "list") return current;
+          if (current.ids.includes(id)) return { mode: "list", ids: current.ids.filter((openId) => openId !== id) };
+          return { mode: "list", ids: [...current.ids, id], active: id };
+        });
+      },
       onEdit: edit,
       onDelete: remove,
       onGoTo: goTo,
@@ -240,7 +269,7 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
       onSave: save,
       onCancel: () => {
         if (draft?.editing) {
-          setPanel({ mode: "list", id: draft.selection.id });
+          setPanel({ mode: "list", ids: [...(draft.listIds ?? [draft.selection.id])], active: draft.selection.id });
           setEditorNotice(undefined);
           setReveal((value) => value + 1);
         } else close();

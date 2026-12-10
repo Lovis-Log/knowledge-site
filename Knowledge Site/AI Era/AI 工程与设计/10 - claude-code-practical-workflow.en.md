@@ -18,10 +18,6 @@ sources:
     url: "https://www.youtube.com/watch?v=OUbEeJOxjyw"
     author: "Duncan Rogoff"
     publishedAt: "2026-11-16"
-source_note: |-
-  - Duncan Rogoff, *Give Me 13 Minutes and I'll Make You Disgustingly Good With Claude*, 2026-11-16: <https://www.youtube.com/watch?v=OUbEeJOxjyw>
-
-  These notes are based on the video transcript in the local clipping; timestamps come from the transcript. The speed numbers and product behavior are the author's demo and were not independently verified; check the documentation for the version you use.
 ---
 
 ## The problem this workflow solves

@@ -17,10 +17,6 @@ sources:
     url: "https://claude.dev/blog/solving-code-review-at-anthropic/"
     author: "Addy Osmani, Morgan Westlee Lunt, and Qing Wang"
     publishedAt: "2026-10-15"
-source_note: |-
-  - Addy Osmani, Morgan Westlee Lunt, and Qing Wang, *How the Claude Code team does code review*, 2026-10-15: <https://claude.dev/blog/solving-code-review-at-anthropic/>
-
-  This draft is based on the clipped article; the figures and judgments are the source's, and external links were not independently verified.
 ---
 
 ## The real question: what does "reviewed" measure?

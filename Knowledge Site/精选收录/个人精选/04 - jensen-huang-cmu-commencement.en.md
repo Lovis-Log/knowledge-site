@@ -17,10 +17,6 @@ sources:
     url: https://www.youtube.com/watch?v=FZh_0uRgrg4
     author: Carnegie Mellon University
     publishedAt: 2026-05-11
-source_note: |-
-  Original video: [2026 CMU Commencement Keynote Speaker: Jensen Huang](https://www.youtube.com/watch?v=FZh_0uRgrg4). Timestamps follow the user's local transcript. The source date follows the clipping's video publication field and does not independently verify the ceremony date.
-
-  For review, return to the crisis, the distinction between tasks and purpose, and the four public actions. Together they connect responding to failure, choosing what to learn, and recognizing the public conditions for useful technological change.
 ---
 
 ## The question behind the address

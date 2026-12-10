@@ -12,15 +12,8 @@ tags:
   - verification
   - debugging
 sources:
-  - kind: video
-    title: "All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI"
-    url: "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=33s"
-    author: "AI Engineer (Lauren Tan / poteto)"
-    publishedAt: "2026-11-15"
-source_note: |-
-  - Lauren Tan (poteto), *All Code Is Slop (Except Mine)*, AI Engineer, 2026-11-15：<https://www.youtube.com/watch?v=O_zcc6Xl12g>
-
-  本文依据剪藏中的视频简介与自动转录整理；转录存在少量口语和专有名词识别误差，数字以上下文口径为准。
+  - {"kind":"video","title":"All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI","url":"https://www.youtube.com/watch?v=O_zcc6Xl12g&t=33s","author":"AI Engineer (Lauren Tan / poteto)","publishedAt":"2026-11-15"}
+  - {"kind":"video","title":"All Code Is Slop (Except Mine)","url":"https://www.youtube.com/watch?v=O_zcc6Xl12g"}
 ---
 
 ## 每月数千个 PR，质量靠什么守住

@@ -26,12 +26,13 @@ export type AnnotationPanelItem = {
   id: string;
   excerpt: string;
   title?: string;
+  markdown: string;
+  original?: readonly AnnotationExcerptPart[];
   view: "zh" | "en" | "translation";
   createdAt: number;
   located: boolean;
   status?: AnnotationPanelStatus;
 };
-export type AnnotationPanelSelection = AnnotationPanelItem & { markdown: string };
 
 type Position = { left: number; top: number };
 type Size = { width: number; height: number };
@@ -112,20 +113,21 @@ function pasteCodeBlocks(plain: string, html: string) {
 }
 
 export function ReadingAnnotationPanel({
-  mode, items, selected, draft, notice, reveal, onSelect, onEdit, onDelete, onGoTo,
+  mode, items, openIds, activeId, draft, notice, reveal, onSelect, onEdit, onDelete, onGoTo,
   onChange, onTitleChange, onSave, onCancel, onClose, onRetry, original,
 }: {
   mode: AnnotationPanelMode;
   items: readonly AnnotationPanelItem[];
-  selected?: AnnotationPanelSelection;
+  openIds: readonly string[];
+  activeId?: string;
   draft?: { excerpt: string; markdown: string; title: string; editing: boolean };
   original?: readonly AnnotationExcerptPart[];
   notice?: AnnotationPanelNotice;
   reveal: number;
   onSelect: (id: string) => void;
-  onEdit: () => void;
-  onDelete: () => void;
-  onGoTo: (mobile: boolean) => void;
+  onEdit: (id: string) => void;
+  onDelete: (id: string) => void;
+  onGoTo: (id: string, mobile: boolean) => void;
   onChange: (markdown: string) => void;
   onTitleChange: (title: string) => void;
   onSave: () => void;
@@ -137,17 +139,18 @@ export function ReadingAnnotationPanel({
   const [position, setPosition] = useState<Position>();
   const [sheetHeight, setSheetHeight] = useState<number>();
   const [size, setSize] = useState<Size>();
-  const [confirming, setConfirming] = useState(false);
+  const [confirming, setConfirming] = useState<string>();
+  const [revealedIds, setRevealedIds] = useState<ReadonlySet<string>>(() => new Set());
   const [previewing, setPreviewing] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const activeRef = useRef<HTMLButtonElement>(null);
-  const deleteRef = useRef<HTMLButtonElement>(null);
   const confirmRef = useRef<HTMLButtonElement>(null);
   const drag = useRef<Drag>(undefined);
   const ignoreClick = useRef(false);
   const unoccludedHeight = useRef(0);
+  const lastReveal = useRef(-1);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   const titleId = useId();
@@ -220,21 +223,30 @@ export function ReadingAnnotationPanel({
     else unoccludedHeight.current = 0;
   }, [isEdit]);
 
-  useEffect(() => { setConfirming(false); }, [reveal, selected?.id]);
+  useEffect(() => {
+    if (confirming && !openIds.includes(confirming)) setConfirming(undefined);
+  }, [confirming, openIds]);
+
+  useLayoutEffect(() => {
+    setRevealedIds((previous) => openIds.some((id) => !previous.has(id))
+      ? new Set([...previous, ...openIds]) : previous);
+  }, [openIds]);
 
   useLayoutEffect(() => {
     const body = bodyRef.current;
     const active = activeRef.current;
     if (!body || isEdit) return;
+    const fresh = lastReveal.current !== reveal;
+    lastReveal.current = reveal;
     if (!active) {
-      body.scrollTop = 0;
+      if (fresh) body.scrollTop = 0;
       return;
     }
     const bounds = body.getBoundingClientRect();
     const row = active.getBoundingClientRect();
     if (row.top < bounds.top || row.bottom > bounds.bottom)
       body.scrollTop += row.top - bounds.top - 8;
-  }, [ready, isEdit, reveal]);
+  }, [ready, isEdit, reveal, activeId]);
 
   useEffect(() => {
     if (confirming) confirmRef.current?.focus({ preventScroll: true });
@@ -328,6 +340,12 @@ export function ReadingAnnotationPanel({
     if (!keyboard) unoccludedHeight.current = Math.max(unoccludedHeight.current, visibleHeight);
   }
 
+  function cancelDelete(id: string) {
+    setConfirming(undefined);
+    requestAnimationFrame(() => panelRef.current
+      ?.querySelector<HTMLButtonElement>(`[data-delete="${id}"]`)?.focus({ preventScroll: true }));
+  }
+
   if (!viewport) return null;
   return createPortal(
     <div ref={panelRef} className={`${styles.panel} ${mobile ? styles.sheet : styles.floating}`}
@@ -363,14 +381,15 @@ export function ReadingAnnotationPanel({
         {!isEdit && (items.length ? (
           <ul className={styles.list} onKeyDown={listKeys}>
             {items.map((item) => {
-              const active = selected?.id === item.id;
+              const open = openIds.includes(item.id);
               const [zhView, enView] = viewText[item.view];
               const date = item.createdAt > 0 ? new Date(item.createdAt) : undefined;
+              const itemDetailsId = `${detailsId}-${item.id}`;
               return (
                 <li key={item.id}>
-                  <button type="button" className={styles.item} ref={active ? activeRef : undefined}
-                    aria-expanded={active} aria-controls={active ? detailsId : undefined}
-                    onClick={() => { setConfirming(false); onSelect(item.id); }}>
+                  <button type="button" className={styles.item} ref={item.id === activeId ? activeRef : undefined}
+                    aria-expanded={open} aria-controls={itemDetailsId}
+                    onClick={() => { if (confirming !== item.id) setConfirming(undefined); onSelect(item.id); }}>
                     <span className={styles.excerpt}>{item.title || item.excerpt.trim() || "…"}</span>
                     <span className={styles.meta}>
                       {date && <time dateTime={date.toISOString()}><UiText zh={dateZh.format(date)} en={dateEn.format(date)} /></time>}
@@ -380,36 +399,36 @@ export function ReadingAnnotationPanel({
                     </span>
                     <Chevron />
                   </button>
-                  {active && (
-                    <div id={detailsId} className={styles.detailsReveal}><div className={styles.details}>
-                      <SourceQuote parts={original} excerpt={selected.excerpt} />
-                      <div className={styles.markdownBody}><AnnotationMarkdown markdown={selected.markdown} /></div>
-                      {confirming ? (
+                  <div id={itemDetailsId} className={styles.detailsReveal} data-open={open || undefined}
+                    inert={!open || undefined} aria-hidden={!open || undefined}>
+                    {(open || revealedIds.has(item.id)) && <div className={styles.details}>
+                      <SourceQuote parts={item.original} excerpt={item.excerpt} />
+                      <div className={styles.markdownBody}><AnnotationMarkdown markdown={item.markdown} /></div>
+                      {confirming === item.id ? (
                         <div className={styles.confirm} role="group">
                           <p><UiText zh="删除这条批注？删除后无法恢复。" en="Delete this annotation? It can’t be restored." /></p>
                           <div className={styles.confirmActions}>
-                            <button type="button" className={styles.button} onClick={() => {
-                              setConfirming(false);
-                              requestAnimationFrame(() => deleteRef.current?.focus({ preventScroll: true }));
-                            }}><UiText zh="取消" en="Cancel" /></button>
+                            <button type="button" className={styles.button} onClick={() => cancelDelete(item.id)}>
+                              <UiText zh="取消" en="Cancel" />
+                            </button>
                             <button ref={confirmRef} type="button" className={`${styles.button} ${styles.dangerSolid}`}
-                              onClick={() => { setConfirming(false); onDelete(); }}>
+                              onClick={() => { setConfirming(undefined); onDelete(item.id); }}>
                               <UiText zh="确认删除" en="Delete" />
                             </button>
                           </div>
                         </div>
                       ) : (
                         <div className={styles.noteActions}>
-                          <button ref={deleteRef} type="button" className={`${styles.button} ${styles.danger}`}
-                            disabled={selected.status === "pending"} onClick={() => setConfirming(true)}><UiText zh="删除" en="Delete" /></button>
-                          <button type="button" className={styles.button} disabled={selected.status === "pending"}
-                            onClick={() => { setPreviewing(false); onEdit(); }}><UiText zh="编辑" en="Edit" /></button>
-                          <button type="button" className={`${styles.button} ${styles.primary}`} disabled={!selected.located}
-                            onClick={() => onGoTo(mobile)}><UiText zh="前往" en="Go to source" /></button>
+                          <button type="button" data-delete={item.id} className={`${styles.button} ${styles.danger}`}
+                            disabled={item.status === "pending"} onClick={() => setConfirming(item.id)}><UiText zh="删除" en="Delete" /></button>
+                          <button type="button" className={styles.button} disabled={item.status === "pending"}
+                            onClick={() => { setPreviewing(false); onEdit(item.id); }}><UiText zh="编辑" en="Edit" /></button>
+                          <button type="button" className={`${styles.button} ${styles.primary}`} disabled={!item.located}
+                            onClick={() => onGoTo(item.id, mobile)}><UiText zh="前往" en="Go to source" /></button>
                         </div>
                       )}
-                    </div></div>
-                  )}
+                    </div>}
+                  </div>
                 </li>
               );
             })}
@@ -436,11 +455,11 @@ export function ReadingAnnotationPanel({
             </div>
             <div className={styles.editor}>
               {previewing ? (markdown.trim() ? (
-                <div className={styles.markdownBody}><AnnotationMarkdown markdown={markdown} /></div>
+                <div className={`${styles.markdownBody} ${styles.previewBody}`}><AnnotationMarkdown markdown={markdown} /></div>
               ) : (
                 <p className={styles.empty}><UiText zh="还没有内容可预览。" en="Nothing to preview yet." /></p>
               )) : (
-                <>
+                <div className={styles.field}>
                   <label className={styles.label} htmlFor={markdownId}>
                     <UiText zh="批注内容（支持 Markdown 与公式）" en="Annotation (Markdown and math supported)" />
                   </label>
@@ -448,7 +467,7 @@ export function ReadingAnnotationPanel({
                     rows={5} spellCheck aria-describedby={counterId} aria-invalid={overLimit}
                     onFocus={recordUnoccludedHeight} onPaste={paste}
                     onChange={(event) => onChange(event.target.value)} onKeyDown={saveShortcut} />
-                </>
+                </div>
               )}
               <div className={overLimit ? styles.counterOver : styles.counter} id={counterId} aria-live={overLimit ? "polite" : undefined}>
                 <UiText zh={`${bytes} / ${annotationMarkdownLimit} 字节`} en={`${bytes} / ${annotationMarkdownLimit} bytes`} />

@@ -190,10 +190,31 @@
   line-height: 1.5;
 }
 
-.attachment a {
+.attachmentAddress {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .2rem .4rem;
+}
+
+.attachmentAddress a {
   color: var(--accent-ink);
   overflow-wrap: anywhere;
-  text-decoration: underline;
+  text-decoration: none;
+}
+
+.attachmentAddress :global(.copy-control) button {
+  min-height: 28px;
+  padding: .2rem .55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--action-bg);
+  color: var(--ink);
+  font: 600 .72rem/1.3 var(--sans);
+}
+
+.attachmentAddress :global(.copy-control) button:hover {
+  background: var(--action-hover);
 }
 
 .submit,
