@@ -276,6 +276,60 @@
   line-height: 1.5;
 }
 
+:global(html[data-theme="dark"]) .auth {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+:global(html[data-theme="dark"]) .authArt {
+  background: linear-gradient(160deg, var(--page-sheet), var(--surface));
+  border-color: var(--rule);
+}
+
+:global(html[data-theme="dark"]) .authOverline,
+:global(html[data-theme="dark"]) .authArt small,
+:global(html[data-theme="dark"]) .switch a,
+:global(html[data-theme="dark"]) .switch button {
+  color: var(--accent-ink);
+}
+
+:global(html[data-theme="dark"]) .authArt p,
+:global(html[data-theme="dark"]) .authSub,
+:global(html[data-theme="dark"]) .authClose,
+:global(html[data-theme="dark"]) .field label {
+  color: var(--muted);
+}
+
+:global(html[data-theme="dark"]) .field input {
+  background: var(--paper);
+  border-color: var(--action-border);
+  color: var(--ink);
+}
+
+:global(html[data-theme="dark"]) .field input:focus {
+  border-color: var(--gold);
+}
+
+:global(html[data-theme="dark"]) .authClose:hover {
+  background: var(--hover);
+}
+
+:global(html[data-theme="dark"]) .fullButton {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+:global(html[data-theme="dark"]) .fullButton:hover {
+  background: var(--accent-ink);
+}
+
+:global(html[data-theme="dark"]) .formError {
+  border-color: #75524a;
+  background: #342522;
+  color: #ffc6b2;
+}
+
 .statusSymbol {
   display: inline-grid;
   place-items: center;
