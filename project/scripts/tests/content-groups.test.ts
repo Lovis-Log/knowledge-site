@@ -78,7 +78,7 @@ test("campus section sorts first and shows no subcategories", () => {
   }
 });
 
-test("linear algebra keeps the courseware exercises and nine image-based homework entries", () => {
+test("linear algebra keeps the courseware exercises and ten image-based homework entries", () => {
   const book = getAllBooks().find((item) => item.slug === "campus-linear-algebra-analytic-geometry");
   assert.ok(book, "new campus book is loaded");
   assert.equal(book.studyPeriod, "大一");
@@ -89,21 +89,21 @@ test("linear algebra keeps the courseware exercises and nine image-based homewor
     book.groups?.map((group) => [group.id, group.heading]),
     [["course", "课程目录"], ["homework", "作业目录"]],
   );
-  assert.equal(book.chapters.length, 36);
+  assert.equal(book.chapters.length, 37);
 
   const courses = book.chapters.filter((chapter) => chapter.group === "course");
   const homework = book.chapters.filter((chapter) => chapter.group === "homework");
   assert.equal(courses.length, 27);
-  assert.equal(homework.length, 9);
+  assert.equal(homework.length, 10);
   assert.deepEqual(
     courses.map((chapter) => chapter.displayNumber),
     ["1.1-1.2", "1.3", "1.4", "1.5", "2.1", "2.2", "2.3", "2.4", "2.5", "3.1", "3.2", "3.3", "3.4", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "5.1", "5.2", "5.3", "6.1", "6.2", "6.3", "6.4", "习题"],
   );
   assert.deepEqual(
     homework.map((chapter) => chapterNumberLabel(chapter)),
-    ["01", "02", "03", "04", "05", "06", "07", "08", "09"],
+    ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"],
   );
-  assert.equal(homework.at(-1)?.slug, "homework-09");
+  assert.equal(homework.at(-1)?.slug, "homework-10");
   assert.equal(courses.at(-1)?.slug, "exercise-slides");
   assert.equal(courses.at(-1)?.versions.zh?.title, "课件习题");
   assert.equal(chapterHeading(courses.at(-1)!, book.groups), "课程 习题");

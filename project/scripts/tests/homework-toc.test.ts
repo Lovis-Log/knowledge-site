@@ -56,7 +56,7 @@ test("math homework outlines show each topic at its original question anchor", (
 test("linear algebra homework outlines keep the original numbering and include topics", () => {
   const book = getAllBooks().find((item) => item.slug === "campus-linear-algebra-analytic-geometry")!;
   const homework = book.chapters.filter((chapter) => chapter.group === "homework");
-  assert.equal(homework.length, 9);
+  assert.equal(homework.length, 10);
   const labels: string[][] = [];
   for (const chapter of homework) {
     const body = chapter.versions.zh!.body;
@@ -64,7 +64,10 @@ test("linear algebra homework outlines keep the original numbering and include t
     const items = buildHomeworkToc(body, "zh");
     assert.ok(items.length > 0, chapter.slug);
     assert.ok(items.every((item) => item.depth === 2 && originalIds.has(item.id)));
-    assert.ok(items.every((item) => /^题目 \d+(（\d+）)? · .+/.test(item.text)), chapter.slug);
+    const questionLabel = chapter.slug === "homework-10"
+      ? /^题目 \d+(（\d+）)?$/
+      : /^题目 \d+(（\d+）)? · .+/;
+    assert.ok(items.every((item) => questionLabel.test(item.text)), chapter.slug);
     labels.push(items.map((item) => item.text.split(" · ")[0]));
   }
   assert.deepEqual(labels[0], ["题目 1", "题目 2", "题目 3", "题目 5", "题目 6", "题目 10"]);
@@ -73,6 +76,7 @@ test("linear algebra homework outlines keep the original numbering and include t
   assert.deepEqual(labels[4].slice(5, 7), ["题目 27（1）", "题目 27（3）"]);
   assert.deepEqual(labels[7], ["题目 1（2）", "题目 1（4）", "题目 2（1）", "题目 3", "题目 5", "题目 10", "题目 11"]);
   assert.deepEqual(labels[8], ["题目 14（1）", "题目 14（3）", "题目 15", "题目 17", "题目 19", "题目 21（1）", "题目 21（2）", "题目 23"]);
+  assert.deepEqual(labels[9], ["题目 3（3）", "题目 4（1）", "题目 5（1）", "题目 6（2）", "题目 9", "题目 11", "题目 12"]);
   for (const chapterLabels of labels) {
     assert.equal(new Set(chapterLabels).size, chapterLabels.length, "question labels stay unique");
   }
@@ -86,9 +90,9 @@ test("ordinary course outlines retain their detailed headings", () => {
   assert.ok(items.some((item) => item.text.includes("证明")));
 });
 
-test("C++ OJ outlines retain all lettered questions and their anchors", () => {
+test("C++ OJ and final review outlines retain their question anchors", () => {
   const book = getAllBooks().find((item) => item.slug === "campus-cpp-programming")!;
-  const homework = book.chapters.filter((chapter) => chapter.group === "homework");
+  const homework = book.chapters.filter((chapter) => chapter.group === "homework" && /^\d+-oj-/.test(chapter.slug));
   const counts = [6, 8, 6, 7, 6, 10, 10, 6, 6, 10];
   assert.equal(homework.length, counts.length);
 
@@ -123,6 +127,24 @@ test("C++ OJ outlines retain all lettered questions and their anchors", () => {
     for (const [, slug, anchor] of body.matchAll(/\/books\/campus-cpp-programming\/([^/]+)\/#([^)\s]+)/g)) {
       assert.ok(chapterAnchors.get(slug)?.has(anchor), chapter.slug + " links to " + slug + "#" + anchor);
     }
+  }
+
+  const review = book.chapters.filter((chapter) => chapter.group === "homework" && /^\d+-final-review-/.test(chapter.slug));
+  assert.deepEqual(review.map((chapter) => [chapter.slug, chapter.displayNumber]), [
+    ["16-final-review-classroom", "11"],
+    ["17-final-review-exam-a", "12"],
+    ["18-final-review-exercise-3", "13"],
+    ["19-final-review-exercise-4", "14"],
+  ]);
+  for (const [index, chapter] of review.entries()) {
+    const body = chapter.versions.zh!.body;
+    const originalIds = new Set(buildToc(body, "zh").map((item) => item.id));
+    const items = buildHomeworkToc(body, "zh");
+    const questions = items.filter((item) => /^题目 \d+$/.test(item.text));
+    assert.equal(questions.length, [14, 31, 36, 37][index], chapter.slug);
+    assert.equal(items.length - questions.length, index === 0 ? 0 : 4, chapter.slug);
+    assert.equal(new Set(items.map((item) => item.id)).size, items.length, chapter.slug);
+    assert.ok(items.every((item) => originalIds.has(item.id)), chapter.slug);
   }
 });
 
