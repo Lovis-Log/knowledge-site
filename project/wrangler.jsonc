@@ -14,6 +14,7 @@
   ],
   "env": {
     "preview": {
+      "vars": { "AUTH_MODE": "email", "ACCOUNT_CHANGE_PASSWORD_ENABLED": "1", "ACCOUNT_DELETE_ENABLED": "1" },
       "d1_databases": [
         {
           "binding": "DB",

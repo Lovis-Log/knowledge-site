@@ -15,9 +15,19 @@ import { publicLandingAssets } from "../lib/landing-assets";
 import { catalogResponseBody } from "../content/catalog-storage";
 import { releaseReady } from "./release-health";
 import { decryptInvite, importInviteKey, importInviteKeys, importInviteKeysIfConfigured, InviteStorageError, inviteCodeHashes, isShortInviteCode, storeInvite } from "./invites";
+import { checkEmailChallenge, emailKey, importEmailKey, issueEmailChallenge, normalizeEmail, type EmailPurpose } from "./email-challenges";
+import { sendVerificationMail, SmtpDeliveryError } from "./smtp";
 
 // Secrets are provisioned separately from Wrangler's generated resource bindings.
-type AppEnv = Env & { INVITE_CODE_ENCRYPTION_KEY?: string; ACCOUNT_CHANGE_PASSWORD_ENABLED?: string; ACCOUNT_DELETE_ENABLED?: string };
+type AppEnv = Env & {
+  INVITE_CODE_ENCRYPTION_KEY?: string;
+  ACCOUNT_CHANGE_PASSWORD_ENABLED?: string;
+  ACCOUNT_DELETE_ENABLED?: string;
+  AUTH_MODE?: string;
+  SMTP_163_USER?: string;
+  SMTP_163_AUTH_CODE?: string;
+  EMAIL_OTP_KEY?: string;
+};
 declare const RSC_PATHS: Record<string, string>;
 declare const CONTENT_VERSION: string;
 declare const RELEASE_COMMIT: string;
@@ -42,6 +52,7 @@ type User = {
   created_at: number;
   version: number;
   password_hash: string;
+  email?: string | null;
 };
 type SessionUser = Pick<
   User,
@@ -212,18 +223,19 @@ async function limitPasswordVerification(db: DB, userId: string, ip: string) {
   enforceLimit(address.results[0], 20, time, 3600);
 }
 
-async function session(request: Request, db: DB, includePassword = false, includeSessionHash = false) {
+async function session(request: Request, db: DB, includePassword = false, includeSessionHash = false, includeEmail = false) {
   const token = cookie(request, SESSION);
   if (!/^[a-f0-9]{64}$/.test(token)) return null;
   const passwordColumn = includePassword ? ",u.password_hash" : "";
   const sessionColumn = includeSessionHash ? ",s.token_hash AS session_hash" : "";
+  const emailColumn = includeEmail ? ",u.email" : "";
   return db
     .prepare(
-      `SELECT u.id,u.username,u.username AS nickname,u.role,u.status${passwordColumn}${sessionColumn}
+      `SELECT u.id,u.username,u.username AS nickname,u.role,u.status${passwordColumn}${sessionColumn}${emailColumn}
        FROM users u JOIN sessions s ON s.user_id=u.id WHERE s.token_hash=? AND s.expires_at>? AND u.status='approved'`,
     )
     .bind(await digest(token), now())
-    .first<SessionUser & { password_hash?: string; session_hash?: string }>();
+    .first<SessionUser & { password_hash?: string; session_hash?: string; email?: string | null }>();
 }
 function publicUser(u: SessionUser) {
   return {
@@ -234,12 +246,144 @@ function publicUser(u: SessionUser) {
     status: u.status,
   };
 }
-async function requireUser(request: Request, db: DB, admin = false) {
-  const user = await session(request, db);
+async function requireUser(request: Request, db: DB, admin = false, emailOnly = false) {
+  const user = await session(request, db, false, false, emailOnly);
   if (!user) fail(401, "UNAUTHENTICATED", "请先登录 / Please sign in");
+  if (emailOnly && !user.email) fail(403, "EMAIL_REQUIRED", "请先绑定邮箱并登录 / Link your email and sign in first");
   if (admin && user.role !== "admin")
     fail(403, "FORBIDDEN", "无管理员权限 / Admin access required");
   return user;
+}
+
+function emailFrom(data: Record<string, unknown>) {
+  const email = normalizeEmail(text(data, "email", 3, 254));
+  if (!email) fail(400, "INVALID_EMAIL", "请输入有效的邮箱地址 / Enter a valid email address");
+  return email;
+}
+
+function invalidEmailCode(): never {
+  return fail(400, "INVALID_EMAIL_CODE", "验证码无效、已过期或已用完尝试次数 / The code is invalid, expired, or out of attempts");
+}
+
+function emailSecret(env: AppEnv) {
+  if (!env.EMAIL_OTP_KEY || !/^[a-f0-9]{64}$/.test(env.EMAIL_OTP_KEY))
+    fail(503, "EMAIL_UNAVAILABLE", "邮箱验证暂时不可用 / Email verification is temporarily unavailable");
+  return env.EMAIL_OTP_KEY;
+}
+
+async function sendEmailCode(request: Request, db: DB, env: AppEnv, ctx: ExecutionContext, data: Record<string, unknown>) {
+  const email = emailFrom(data);
+  const { purpose } = data;
+  if (purpose !== "register" && purpose !== "reset" && purpose !== "bind")
+    fail(400, "INVALID_INPUT", "验证码用途无效 / Invalid verification purpose");
+  const user = purpose === "bind" ? await requireUser(request, db) : null;
+  const sender = normalizeEmail(env.SMTP_163_USER ?? "");
+  const authorizationCode = env.SMTP_163_AUTH_CODE?.trim();
+  if (!sender?.endsWith("@163.com") || !authorizationCode)
+    fail(503, "EMAIL_UNAVAILABLE", "邮件服务暂时不可用 / Email service is temporarily unavailable");
+  const key = await importEmailKey(emailSecret(env));
+  const addressKey = await emailKey(key, email);
+  const ip = request.headers.get("CF-Connecting-IP") ?? "local";
+  await limit(db, `email-send-ip:${ip}`, 12, 3600);
+  await limit(db, `email-send-cooldown:${addressKey}`, 1, 60);
+  await limit(db, `email-send-address:${addressKey}`, 5, 3600);
+  await limit(db, "email-send-global", 120, 3600);
+  ctx.waitUntil((async () => {
+    const owner = await db.prepare("SELECT id,status FROM users WHERE email=?").bind(email)
+      .first<{ id: string; status: string }>();
+    if (purpose === "reset" ? owner?.status !== "approved" : Boolean(owner)) return;
+    if (user && !await db.prepare("SELECT 1 FROM users WHERE id=? AND email IS NULL AND status='approved'")
+      .bind(user.id).first()) return;
+    await issueEmailChallenge(db, key, purpose, addressKey, user?.id ?? "", user?.id ?? owner?.id ?? null, now(),
+      code => sendVerificationMail(sender, authorizationCode, email, purpose, code));
+    console.info(JSON.stringify({ event: "email_verification_accepted", purpose }));
+  })().catch((error: unknown) => console.error(JSON.stringify({
+    event: "email_verification_delivery_failed", purpose,
+    stage: error instanceof SmtpDeliveryError ? error.stage : "prepare",
+    status: error instanceof SmtpDeliveryError ? error.status : undefined,
+  }))));
+  return json({ ok: true }, 202);
+}
+
+async function verifyEmailCode(
+  request: Request, db: DB, env: AppEnv, purpose: EmailPurpose, email: string, subject: string,
+  data: Record<string, unknown>,
+) {
+  const code = text(data, "code", 6, 6);
+  if (!/^\d{6}$/.test(code)) invalidEmailCode();
+  const key = await importEmailKey(emailSecret(env));
+  const addressKey = await emailKey(key, email);
+  const ip = request.headers.get("CF-Connecting-IP") ?? "local";
+  await limit(db, `email-verify-ip:${ip}`, 45, 900);
+  await limit(db, `email-verify-address:${addressKey}`, 15, 900);
+  const challenge = await checkEmailChallenge(db, key, purpose, email, subject, code, now());
+  if (!challenge) invalidEmailCode();
+  return challenge;
+}
+
+async function registerWithEmail(request: Request, db: DB, env: AppEnv, data: Record<string, unknown>) {
+  const email = emailFrom(data);
+  const username = text(data, "username", 3, 32);
+  if (!/^[a-z0-9_]+$/i.test(username))
+    fail(400, "INVALID_USERNAME", "用户名仅限字母、数字和下划线 / Use letters, digits and underscores only");
+  const password = newPassword(data);
+  const challenge = await verifyEmailCode(request, db, env, "register", email, "", data);
+  const hash = await hashPassword(password);
+  try {
+    const [created] = await db.batch([
+      db.prepare(`INSERT INTO users(id,username,password_hash,nickname,reason,status,created_at,email)
+        SELECT ?,?,?,?,'','approved',?,? FROM email_challenges WHERE id=? AND expires_at>?`)
+        .bind(crypto.randomUUID(), username, hash, username, now(), email, challenge.id, now()),
+      db.prepare("DELETE FROM email_challenges WHERE id=? AND changes()=1").bind(challenge.id),
+    ]);
+    if (!created.meta.changes) invalidEmailCode();
+  } catch (error) {
+    if (error instanceof Error && error.message.includes("users.username"))
+      fail(409, "USERNAME_TAKEN", "用户名已被使用 / Username already taken");
+    if (error instanceof Error && error.message.includes("users.email")) invalidEmailCode();
+    throw error;
+  }
+  return json({ status: "approved" }, 201);
+}
+
+async function resetWithEmail(request: Request, db: DB, env: AppEnv, data: Record<string, unknown>) {
+  const email = emailFrom(data);
+  const password = newPassword(data);
+  const challenge = await verifyEmailCode(request, db, env, "reset", email, "", data);
+  const hash = await hashPassword(password);
+  const result = await db.prepare(`UPDATE users SET password_hash=?,version=version+1
+    WHERE id=? AND email=? AND status='approved' AND EXISTS(SELECT 1 FROM email_challenges WHERE id=? AND expires_at>?)`)
+    .bind(hash, challenge.user_id, email, challenge.id, now()).run();
+  if (!result.meta.changes) invalidEmailCode();
+  return json({ ok: true });
+}
+
+async function bindAccountEmail(request: Request, db: DB, env: AppEnv) {
+  const user = await session(request, db, true, true);
+  if (!user?.password_hash || !user.session_hash)
+    fail(401, "UNAUTHENTICATED", "请先登录 / Please sign in");
+  const data = await body(request);
+  const email = emailFrom(data);
+  await limitPasswordVerification(db, user.id, request.headers.get("CF-Connecting-IP") ?? "local");
+  if (!await verifyPassword(text(data, "currentPassword", 1, 128, false), user.password_hash))
+    fail(400, "INVALID_PASSWORD", "当前密码不正确 / Incorrect current password");
+  const challenge = await verifyEmailCode(request, db, env, "bind", email, user.id, data);
+  try {
+    const [updated] = await db.batch([
+      db.prepare(`UPDATE users SET email=?,version=version+1
+        WHERE id=? AND email IS NULL AND status='approved' AND password_hash=?
+          AND EXISTS(SELECT 1 FROM sessions WHERE user_id=users.id AND token_hash=? AND expires_at>?)
+          AND EXISTS(SELECT 1 FROM email_challenges WHERE id=? AND expires_at>?)`)
+        .bind(email, user.id, user.password_hash, user.session_hash, now(), challenge.id, now()),
+      db.prepare("DELETE FROM reset_tokens WHERE user_id=? AND changes()=1").bind(user.id),
+    ]);
+    if (!updated.meta.changes) invalidEmailCode();
+  } catch (error) {
+    if (error instanceof Error && error.message.includes("users.email"))
+      fail(409, "EMAIL_TAKEN", "此邮箱已绑定账号 / This email is already linked to an account");
+    throw error;
+  }
+  return json({ ok: true }, 200, { "Set-Cookie": setCookie(SESSION, "", 0) });
 }
 async function content(db: DB, key: string) {
   const entry = await db
@@ -677,8 +821,14 @@ async function accountApi(request: Request, db: DB, path: string, env: AppEnv) {
     const verifying = path === '/api/account/password/verify';
     const user = await session(request, db, !settings, verifying);
     if (!user) fail(401, "UNAUTHENTICATED", "请先登录 / Please sign in");
-    if (settings)
-        return json({ features, username: user.username, nickname: user.nickname, role: user.role });
+    if (settings) {
+        const email = env.AUTH_MODE === 'email'
+            ? (await db.prepare('SELECT email FROM users WHERE id=?').bind(user.id).first<{ email: string | null }>())?.email ?? null
+            : undefined;
+        return json({ features, username: user.username, nickname: user.nickname, role: user.role, email });
+    }
+    if (request.method === 'POST' && path === '/api/account/email' && env.AUTH_MODE === 'email')
+        return bindAccountEmail(request, db, env);
     const profile = path === '/api/account/profile';
     const deleting = path === '/api/account/delete';
     const savingPassword = path === '/api/account/password';
@@ -779,13 +929,16 @@ async function accountApi(request: Request, db: DB, path: string, env: AppEnv) {
     return json({ ok: true }, 200, { 'Set-Cookie': setCookie(SESSION, '', 0) });
 }
 
-async function api(request: Request, db: DB, path: string, env: AppEnv) {
+async function api(request: Request, db: DB, path: string, env: AppEnv, ctx: ExecutionContext) {
   const method = request.method;
+  const emailAuth = env.AUTH_MODE === "email";
   if (method === "GET" && path === "/api/auth/csrf") {
     const token = randomToken();
     return json({ token }, 200, { "Set-Cookie": setCookie(CSRF, token, 3600) });
   }
   if (!["GET", "HEAD"].includes(method)) csrf(request);
+  if (method === "POST" && emailAuth && path === "/api/auth/email-code")
+    return sendEmailCode(request, db, env, ctx, await body(request));
   if (path === "/api/submissions" || path === "/api/admin/submissions") return submissionsApi(request,db,path);
   if (path === "/api/reading-state") {
     const user = await requireUser(request, db);
@@ -865,6 +1018,7 @@ async function api(request: Request, db: DB, path: string, env: AppEnv) {
     return favoritesApi(request, db, path);
   const ip = request.headers.get("CF-Connecting-IP") ?? "local";
   if (method === "POST" && path === "/api/auth/register") {
+    if (emailAuth) return registerWithEmail(request, db, env, await body(request));
     await limit(db, `register:${ip}`, 5, 3600);
     const data = await body(request);
     const username = text(data, "username", 3, 32);
@@ -952,27 +1106,27 @@ async function api(request: Request, db: DB, path: string, env: AppEnv) {
   }
   if (method === "POST" && path === "/api/auth/login") {
     await limit(db, `login-ip:${ip}`, 20, 900);
-    const data = await body(request),
-      username = text(data, "username", 3, 32).toLowerCase(),
-      password = text(data, "password", 1, 128, false);
-    // Registration never permits these names. Valid-looking unknown names
-    // still run the dummy KDF, preserving the login timing protection.
-    if (!/^[a-z0-9_]+$/.test(username))
+    const data = await body(request);
+    const byEmail = emailAuth && typeof data.email === "string";
+    const identifier = byEmail ? normalizeEmail(text(data, "email", 3, 254)) : text(data, "username", 3, 32).toLowerCase();
+    const password = text(data, "password", 1, 128, false);
+    if (!identifier || (!byEmail && !/^[a-z0-9_]+$/.test(identifier)))
       fail(
         401,
         "INVALID_CREDENTIALS",
-        "用户名或密码错误 / Incorrect username or password",
+        "登录信息或密码错误 / Incorrect login details or password",
       );
-    await limit(db, `login-user:${username}`, 10, 900);
+    await limit(db, `login-${byEmail ? "email" : "user"}:${identifier}`, 10, 900);
+    const identity = byEmail ? "email=?" : emailAuth ? "username=? AND email IS NULL" : "username=?";
     const user = await db
-      .prepare("SELECT * FROM users WHERE username=?")
-      .bind(username)
+      .prepare(`SELECT * FROM users WHERE ${identity}`)
+      .bind(identifier)
       .first<User>();
     if (!(await verifyPassword(password, user?.password_hash)))
       fail(
         401,
         "INVALID_CREDENTIALS",
-        "用户名或密码错误 / Incorrect username or password",
+        "登录信息或密码错误 / Incorrect login details or password",
       );
     if (!user || user.status !== "approved")
       return json(
@@ -987,9 +1141,9 @@ async function api(request: Request, db: DB, path: string, env: AppEnv) {
       const replacement = await hashPassword(password);
       const updated = await db
         .prepare(
-          "UPDATE users SET password_hash=?,version=version+1 WHERE id=? AND password_hash=? AND status='approved'",
+          `UPDATE users SET password_hash=?,version=version+1 WHERE id=? AND password_hash=? AND status='approved' AND ${identity}`,
         )
-        .bind(replacement, user.id, user.password_hash)
+        .bind(replacement, user.id, user.password_hash, identifier)
         .run();
       if (updated.meta.changes) user.password_hash = replacement;
       else {
@@ -1015,9 +1169,9 @@ async function api(request: Request, db: DB, path: string, env: AppEnv) {
     // Recheck password and status atomically: a concurrent disable/reset cannot create a surviving session.
     const result = await db
       .prepare(
-        "INSERT INTO sessions(token_hash,user_id,expires_at,created_at) SELECT ?,id,?,? FROM users WHERE id=? AND password_hash=? AND status='approved'",
+        `INSERT INTO sessions(token_hash,user_id,expires_at,created_at) SELECT ?,id,?,? FROM users WHERE id=? AND password_hash=? AND status='approved' AND ${identity}`,
       )
-      .bind(tokenHash, now() + 604800, now(), user.id, user.password_hash)
+      .bind(tokenHash, now() + 604800, now(), user.id, user.password_hash, identifier)
       .run();
     if (!result.meta.changes)
       fail(
@@ -1041,14 +1195,16 @@ async function api(request: Request, db: DB, path: string, env: AppEnv) {
     return json({ ok: true }, 200, { "Set-Cookie": setCookie(SESSION, "", 0) });
   }
   if (method === "POST" && path === "/api/auth/reset-password") {
+    const data = await body(request);
+    if (emailAuth && typeof data.email === "string") return resetWithEmail(request, db, env, data);
     await limit(db, `reset:${ip}`, 5, 3600);
-    const data = await body(request),
-      token = text(data, "token", 64, 64),
+    const legacyOnly = emailAuth ? " AND email IS NULL" : "";
+    const token = text(data, "token", 64, 64),
       password = newPassword(data);
     const tokenHash = await digest(token);
     const valid = await db
       .prepare(
-        "SELECT t.user_id FROM reset_tokens t JOIN users u ON u.id=t.user_id WHERE t.token_hash=? AND t.used_at IS NULL AND t.expires_at>? AND u.status!='disabled'",
+        `SELECT t.user_id FROM reset_tokens t JOIN users u ON u.id=t.user_id WHERE t.token_hash=? AND t.used_at IS NULL AND t.expires_at>? AND u.status!='disabled'${legacyOnly}`,
       )
       .bind(tokenHash, now())
       .first();
@@ -1063,7 +1219,7 @@ async function api(request: Request, db: DB, path: string, env: AppEnv) {
     const results = await db.batch([
       db
         .prepare(
-          "UPDATE users SET password_hash=?,version=version+1 WHERE status!='disabled' AND id=(SELECT user_id FROM reset_tokens WHERE token_hash=? AND used_at IS NULL AND expires_at>?)",
+          `UPDATE users SET password_hash=?,version=version+1 WHERE status!='disabled'${legacyOnly} AND id=(SELECT user_id FROM reset_tokens WHERE token_hash=? AND used_at IS NULL AND expires_at>?)`,
         )
         .bind(hash, tokenHash, time),
       db
@@ -1081,13 +1237,15 @@ async function api(request: Request, db: DB, path: string, env: AppEnv) {
     return json({ ok: true });
   }
   if (path.startsWith("/api/content/")) {
-    await requireUser(request, db);
+    await requireUser(request, db, false, emailAuth);
     if (method !== "GET") fail(405, "METHOD_NOT_ALLOWED", "Method not allowed");
     const key = path.slice("/api/content/".length);
     return content(db, key);
   }
   if (path.startsWith("/api/admin/")) {
-    const admin = await requireUser(request, db, true);
+    const admin = await requireUser(request, db, true, emailAuth);
+    if (emailAuth && (path === "/api/admin/invites" || path.startsWith("/api/admin/invites/")))
+      fail(404, "NOT_FOUND", "邀请码入口已关闭 / Invitations are closed");
     if (path === "/api/admin/donations") return donationRecordsApi(request, db);
     if (method === "GET" && path === "/api/admin/users") {
       const url = new URL(request.url),
@@ -1104,7 +1262,7 @@ async function api(request: Request, db: DB, path: string, env: AppEnv) {
       const [users, counts] = await Promise.all([
         db
           .prepare(
-            "SELECT id,username,nickname,reason,role,status,created_at,version FROM users WHERE id<>? AND (?='' OR status=?) ORDER BY created_at DESC,id LIMIT 30 OFFSET ?",
+            `SELECT id,username,nickname,reason,role,status,created_at,version${emailAuth ? ",email" : ""} FROM users WHERE id<>? AND (?='' OR status=?) ORDER BY created_at DESC,id LIMIT 30 OFFSET ?`,
           )
           .bind(DELETED_AUTHOR_ID, status, status, (Math.floor(page) - 1) * 30)
           .all(),
@@ -1223,9 +1381,9 @@ async function api(request: Request, db: DB, path: string, env: AppEnv) {
       const data = await body(request),
         note = text(data, "note", 1, 2000);
       const target = await db
-        .prepare("SELECT role FROM users WHERE id=?")
+        .prepare(`SELECT role,status${emailAuth ? ",email" : ""} FROM users WHERE id=?`)
         .bind(reset[1])
-        .first<{ role: string }>();
+        .first<{ role: string; status: string; email?: string | null }>();
       if (!target) fail(404, "NOT_FOUND", "User not found");
       if (target.role === "admin")
         fail(
@@ -1233,18 +1391,21 @@ async function api(request: Request, db: DB, path: string, env: AppEnv) {
           "ADMIN_PROTECTED",
           "此入口不可重置管理员 / Administrator protected",
         );
+      if (emailAuth && (target.email || target.status === "disabled"))
+        fail(409, "LEGACY_RESET_UNAVAILABLE", "该账号不适用人工重置凭据 / Manual reset is unavailable for this account");
       const token = randomToken();
-      await db.batch([
-        db.prepare("DELETE FROM reset_tokens WHERE user_id=?").bind(reset[1]),
+      const tokenHash = await digest(token);
+      const eligible = emailAuth ? " AND email IS NULL AND status!='disabled'" : "";
+      const result = await db.batch([
+        db.prepare(`DELETE FROM reset_tokens WHERE user_id=? AND EXISTS(SELECT 1 FROM users WHERE id=?${eligible})`)
+          .bind(reset[1], reset[1]),
+        db.prepare(`INSERT INTO reset_tokens(token_hash,user_id,expires_at) SELECT ?,id,? FROM users WHERE id=?${eligible}`)
+          .bind(tokenHash, now() + 900, reset[1]),
+        db.prepare("DELETE FROM sessions WHERE user_id=? AND EXISTS(SELECT 1 FROM reset_tokens WHERE token_hash=?)")
+          .bind(reset[1], tokenHash),
         db
           .prepare(
-            "INSERT INTO reset_tokens(token_hash,user_id,expires_at) VALUES(?,?,?)",
-          )
-          .bind(await digest(token), reset[1], now() + 900),
-        db.prepare("DELETE FROM sessions WHERE user_id=?").bind(reset[1]),
-        db
-          .prepare(
-            "INSERT INTO review_logs(id,user_id,admin_id,action,note,created_at) VALUES(?,?,?,?,?,?)",
+            "INSERT INTO review_logs(id,user_id,admin_id,action,note,created_at) SELECT ?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM reset_tokens WHERE token_hash=?)",
           )
           .bind(
             crypto.randomUUID(),
@@ -1253,8 +1414,11 @@ async function api(request: Request, db: DB, path: string, env: AppEnv) {
             "issue_reset",
             note,
             now(),
+            tokenHash,
           ),
       ]);
+      if (!result[1].meta.changes)
+        fail(409, "LEGACY_RESET_UNAVAILABLE", "账号已变化，无法签发重置凭据 / Account changed; reset credential unavailable");
       return json({ token, expiresAt: now() + 900 }, 201);
     }
     if (method === "GET" && path === "/api/admin/invites") {
@@ -1326,6 +1490,7 @@ export default {
   async fetch(
     request: Request,
     env: AppEnv & { ASSETS: Fetcher },
+    ctx: ExecutionContext,
   ): Promise<Response> {
     try {
       const url = new URL(request.url);
@@ -1401,14 +1566,15 @@ export default {
       }
       const db = env.DB.withSession("first-primary");
       if (path === "/api/release" && ["GET", "HEAD"].includes(request.method)) {
-        const ready = await releaseReady(db, CONTENT_VERSION);
+        const ready = await releaseReady(db, CONTENT_VERSION, env.AUTH_MODE === "email");
         return json({ commit: RELEASE_COMMIT, contentVersion: CONTENT_VERSION, ready }, ready ? 200 : 503);
       }
-      if (path.startsWith("/api/")) return await api(request, db, path, env);
+      if (path.startsWith("/api/")) return await api(request, db, path, env, ctx);
       if (!["GET", "HEAD"].includes(request.method))
         return json({ code: "METHOD_NOT_ALLOWED" }, 405);
       if (publicPath) return fetchAsset(request, env, path);
-      const user = await session(request, db);
+      const emailAuth = env.AUTH_MODE === "email";
+      const user = await session(request, db, false, false, emailAuth);
       if (!user) {
         if (request.headers.get("Accept")?.includes("text/html"))
           return new Response(null, {
@@ -1419,6 +1585,11 @@ export default {
             },
           });
         return json({ code: "UNAUTHENTICATED" }, 401);
+      }
+      if (emailAuth && !user.email && !/^\/settings(?:\/|$)/.test(path)) {
+        if (request.headers.get("Accept")?.includes("text/html"))
+          return new Response(null, { status: 303, headers: { Location: "/settings/", "Cache-Control": "no-store" } });
+        return json({ code: "EMAIL_REQUIRED" }, 403);
       }
       if (path === "/submissions" || path === "/submissions/index.html")
         return new Response(null, { status: 308, headers: { Location: "/library/?submit=1", "Cache-Control": "no-store" } });
@@ -1434,6 +1605,8 @@ export default {
         return new Response(null, { status: 308, headers: { Location: movedBook, "Cache-Control": "no-store" } });
       if (path.startsWith("/admin") && user.role !== "admin")
         return json({ code: "FORBIDDEN" }, 403);
+      if (env.AUTH_MODE === "email" && /^\/admin\/invites(?:\/|$)/.test(path))
+        return new Response(null, { status: 308, headers: { Location: "/admin/users/", "Cache-Control": "no-store" } });
       const response = await fetchAsset(request, env, path);
       const headers = new Headers(response.headers);
       const coverThumbnail = /^\/covers\/[^/]+-(?:240|480)\.webp$/.test(path);

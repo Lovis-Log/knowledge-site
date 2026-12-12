@@ -6,10 +6,11 @@ import { UiText } from '@/components/ui-text';
 import { AccountAvatar } from '@/components/account-avatar';
 import { PageHeading } from '@/components/page-heading';
 import { PasswordInput } from '@/components/password-input';
+import { EmailCodeFields } from '@/components/email-code-fields';
 import { RocketLoader } from '@/components/rocket-loader';
 import { navigateDocument } from '@/components/navigation-feedback';
 
-type Settings = { username: string; role: string; features: { changePassword: boolean; deleteAccount: boolean } };
+type Settings = { username: string; email?: string | null; role: string; features: { changePassword: boolean; deleteAccount: boolean } };
 type Action = 'profile' | 'password' | 'delete';
 type PanelMotion = 'forward' | 'back';
 const panels = [
@@ -30,7 +31,7 @@ export function AccountSettings() {
   const [settings, setSettings] = useState<Settings | null>(null);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [busy, setBusy] = useState<Action | 'signout' | null>(null);
+  const [busy, setBusy] = useState<Action | 'email' | 'signout' | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [panel, setPanel] = useState<Action | null>('profile');
   const [panelMotion, setPanelMotion] = useState<PanelMotion | null>(null);
@@ -42,7 +43,11 @@ export function AccountSettings() {
   useEffect(() => {
     let live = true;
     api<Settings>('/api/account/settings').then(value => {
-      if (live) { setSettings(value); setError(''); }
+      if (live) {
+        setSettings(value);
+        if (value.email === null) setPanel(null);
+        setError('');
+      }
     }).catch(caught => {
       if (!live) return;
       if (caught instanceof ApiError && caught.status === 401) {
@@ -112,6 +117,23 @@ export function AccountSettings() {
     finally { lock.current = false; setBusy(null); }
   }
 
+  async function bindEmail(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (lock.current) return;
+    const values = Object.fromEntries(new FormData(event.currentTarget));
+    lock.current = true;
+    setBusy('email');
+    setError('');
+    try {
+      await api('/api/account/email', 'POST', values);
+      navigateDocument('/login/?email-linked=1');
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : '绑定失败 / Could not link email');
+      lock.current = false;
+      setBusy(null);
+    }
+  }
+
   return <section className="shell feature-page account-settings">
     <PageHeading kind="settings" zh="账号设置" en="Account settings" />
     {error && <p role="alert">{error}</p>}{notice && <p role="status">{notice}</p>}
@@ -144,6 +166,18 @@ export function AccountSettings() {
             setPanel(id);
           }}><UiText zh={zh} en={en} /></button>)}
       </div>
+      {settings.email === null && <section className="account-settings__email account-settings__panel" aria-labelledby="link-email-heading">
+        <h2 id="link-email-heading"><UiText zh="绑定邮箱" en="Link an email" /></h2>
+        <p><UiText zh="绑定后请用邮箱和原密码登录，即可继续阅读。" en="Link an email, then sign in with that address and your existing password to keep reading." /></p>
+        <form onSubmit={bindEmail} method="post">
+          <fieldset disabled={busy !== null}>
+            <EmailCodeFields purpose="bind" disabled={busy !== null} />
+            <label htmlFor="link-email-password"><UiText zh="当前密码" en="Current password" /></label><FreshPassword id="link-email-password" />
+            <div className="account-settings__actions"><button type="submit"><UiText zh={busy === 'email' ? '绑定中…' : '绑定并重新登录'} en={busy === 'email' ? 'Linking…' : 'Link email and sign in again'} /></button></div>
+          </fieldset>
+        </form>
+      </section>}
+      {settings.email && <p className="account-settings__email"><UiText zh="登录邮箱" en="Sign-in email" /> <bdi>{settings.email}</bdi></p>}
       {panels.map(({ id }) => <div key={id} id={`account-panel-${id}`} className="account-settings__disclosure"
         role="region" aria-labelledby={`account-trigger-${id}`} hidden={panel !== id}
         data-panel-slide={panel === id && panelMotion ? panelMotion : undefined}>

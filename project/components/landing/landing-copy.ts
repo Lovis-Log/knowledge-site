@@ -6,7 +6,7 @@ export const landingCopy = {
   heroDescription: { zh: "收录理工科专业课程、AI前沿信息与个人精选内容。依逻辑梳理脉络，附原始来源出处；记录学习过程，留存思考印记。", en: "Notes on science and engineering courses, developments in AI, and personal selections. Organized to clarify the reasoning, with links to original sources; a record of learning and reflection." },
   enter: { zh: "进入知识库", en: "Enter the library" },
   createAccount: { zh: "创建账号", en: "Create an account" },
-  join: { zh: "申请访问", en: "Request access" },
+  join: { zh: "邮箱注册", en: "Sign up by email" },
   storyTitle: { zh: "从逐章细读，到融会贯通。", en: "From close reading to a connected understanding." },
   storyDescription: { zh: "依循目录由浅入深，逐步理解本质。", en: "Follow the outline from fundamentals to deeper ideas, building an understanding of the essentials." },
   collectionTitle: { zh: "专题收录与研习笔记。", en: "Curated subjects and study notes." },
@@ -14,7 +14,7 @@ export const landingCopy = {
   reflectionTitle: { zh: "温故而知新，重读出真意。", en: "Revisit what you know. Read again for deeper understanding." },
   reflectionDescription: { zh: "深奥的道理鲜有一读即透，往往需要经历沉淀、在实践中反复回望，方能豁然贯通。LovisMind 旨在为这些长期的学习与推敲留存底稿，供日后查考，亦同有心人交流。", en: "Difficult ideas rarely become clear in a single reading. Understanding often takes time, practice, and repeated reflection. LovisMind preserves a working record of this sustained study, for future reference and exchange with fellow readers." },
   closingTitle: { zh: "静心阅览，探索新知。", en: "Read at leisure. Explore new ideas." },
-  closingDescription: { zh: "凭邀请码激活账户，或提交访问申请。", en: "Activate your account with an invitation code, or submit an access request." },
+  closingDescription: { zh: "验证邮箱并注册，登录即可进入书库。", en: "Verify your email, create an account, and sign in to read." },
 } as const;
 
 export const landingScenes = [
@@ -38,5 +38,5 @@ export const landingFeatures = [
 export const landingQuestions = [
   { question: { zh: "这里主要收录哪些内容？", en: "What subjects are included?" }, answer: { zh: "以大学系统课程、AI技术与外文文献的研读手记为主。既有长篇专题的章节推导，亦有针对特定问题考订的单篇论述。", en: "Primarily study notes on university courses, AI technology, and foreign-language texts. These include chapter-by-chapter derivations in extended series and individual essays examining specific questions." } },
   { question: { zh: "笔记与原始文献的关系为何？", en: "How do these notes relate to original sources?" }, answer: { zh: "所有内容均为个人研读笔记与理解，不作权威定论。文内皆附有原始来源出处，正式引用请务必以原文为准。", en: "All content reflects personal study and interpretation, rather than definitive conclusions. Links to original sources are provided throughout; please consult the originals for formal citation." } },
-  { question: { zh: "如何获取阅读权限？", en: "How can I get access?" }, answer: { zh: "持有邀请码者可直接注册登录；暂无邀请码者可提交申请理由，经审核确认后开通访问。", en: "With an invitation code, you can register and sign in directly. Otherwise, submit your reasons for requesting access; access is granted following review." } },
+  { question: { zh: "如何获取阅读权限？", en: "How can I get access?" }, answer: { zh: "任何人都可以用邮箱注册。完成验证后，用邮箱和密码登录即可阅读。", en: "Anyone can sign up with an email address. Once verified, sign in with your email and password to read." } },
 ] as const;

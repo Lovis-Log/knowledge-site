@@ -16,6 +16,7 @@ const sessionMutations = new Set([
   "/api/auth/login",
   "/api/auth/logout",
   "/api/auth/reset-password",
+  "/api/account/email",
   "/api/account/password",
   "/api/account/delete",
 ]);

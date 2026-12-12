@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-12-12",
+    "version": "1.11.34",
+    "features": [
+      {
+        "zh": "书库开放邮箱注册。验证邮箱后即可登录阅读，忘记密码可通过邮件验证码找回，旧账号可绑定邮箱继续使用。",
+        "en": "Sign up and verify your email to read, reset your password with an email code, or link an email to keep using an existing account."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-12",
     "version": "1.11.33",
     "features": [],
     "content": [

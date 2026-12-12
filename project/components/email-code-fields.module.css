@@ -1,0 +1,32 @@
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.codeRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.codeRow button {
+  min-height: 44px;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.codeRow button:disabled {
+  opacity: 0.6;
+}
+
+.status {
+  margin: 0 0 0.65rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}

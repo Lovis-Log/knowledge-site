@@ -10,6 +10,7 @@ import { AdminNav } from "./admin-nav";
 type User = {
   id: string;
   username: string;
+  email?: string | null;
   nickname: string;
   reason: string;
   role: string;
@@ -248,8 +249,8 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
           </p>
           <PageHeading
               kind="users"
-              zh={mode === "users" ? "申请与用户" : "邀请码"}
-              en={mode === "users" ? "Applications & users" : "Invites"}
+              zh={mode === "users" ? "用户管理" : "邀请码"}
+              en={mode === "users" ? "Users" : "Invites"}
           />
         </div>
         {mode === "invites" && <span className="badge">
@@ -347,7 +348,7 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
                     <UiText zh="状态" en="Status" />
                   </th>
                   <th>
-                    <UiText zh="申请时间" en="Applied" />
+                    <UiText zh="注册时间" en="Created" />
                   </th>
                   <th>
                     <UiText zh="操作" en="Actions" />
@@ -368,7 +369,7 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
                         disabled={busy}
                         onClick={() => void inspect(user)}
                       >
-                        <UiText zh="查看" en="Review" />
+                        <UiText zh="查看" en="View" />
                       </button>
                     </td>
                   </tr>
@@ -403,10 +404,13 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
               <h2>
                 {selected.username}
               </h2>
-              <h3>
-                <UiText zh="申请理由" en="Application reason" />
-              </h3>
-              <p className="review-reason">{selected.reason}</p>
+              {selected.email !== undefined && <p className="review-reason">
+                {selected.email ? <bdi>{selected.email}</bdi> : <UiText zh="尚未绑定邮箱" en="Email not linked" />}
+              </p>}
+              {selected.reason && <>
+                <h3><UiText zh="原申请理由" en="Original application reason" /></h3>
+                <p className="review-reason">{selected.reason}</p>
+              </>}
               {selected.role !== "admin" && (
                 <div className="admin-actions">
                   {(selected.status === "pending" ||
@@ -447,7 +451,7 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
               </label>
                 <button disabled={busy || !note.trim()} onClick={() => void act("note")}><UiText zh="保存备注" en="Save note" /></button>
               </div>}
-              {selected.role !== "admin" && <details className="review-recovery">
+              {selected.role !== "admin" && !selected.email && selected.status !== "disabled" && <details className="review-recovery">
                 <summary><UiText zh="账号恢复" en="Account recovery" /></summary>
                 <p><UiText zh="用户忘记密码时，核实身份并填写审核备注后，可签发一次性重置凭据。" en="If the user forgot their password, verify their identity and add a review note before issuing a one-use credential." /></p>
                 <button disabled={busy || !note.trim()} onClick={() => void issueReset()}><UiText zh="签发重置凭据" en="Issue reset credential" /></button>

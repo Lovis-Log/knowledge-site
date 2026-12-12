@@ -13,11 +13,12 @@ const verifySchema = `
   FROM ${requiredTables.join(" CROSS JOIN ")} WHERE 0
 `;
 
-export async function releaseReady(db: D1DatabaseSession, version: string): Promise<boolean> {
+export async function releaseReady(db: D1DatabaseSession, version: string, emailAuth = false): Promise<boolean> {
   try {
     const [catalog] = await db.batch<{ ready: number }>([
       db.prepare("SELECT json_valid(json) AS ready FROM content_entries WHERE version_id=? AND key='catalog'").bind(version),
       db.prepare(verifySchema),
+      ...(emailAuth ? [db.prepare("SELECT users.email, email_challenges.code_hash FROM users CROSS JOIN email_challenges WHERE 0")] : []),
     ]);
     return catalog.results[0]?.ready === 1;
   } catch {

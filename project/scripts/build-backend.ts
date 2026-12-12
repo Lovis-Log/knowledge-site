@@ -57,7 +57,7 @@ await build({
   format: "esm",
   platform: "neutral",
   target: "es2022",
-  external: ["node:*"],
+  external: ["node:*", "cloudflare:*"],
   minify: true,
 });
 // Every request enters the Worker; attachments must never bypass access checks.
@@ -69,4 +69,4 @@ await writeFile(
   "out/_headers",
   "/_next/static/*\n  X-Content-Type-Options: nosniff\n  Cache-Control: public, max-age=31536000, immutable\n",
 );
-console.log("Pages Worker built; all routes pass through authentication.");
+console.log("Pages Worker built; all routes pass through the Worker.");

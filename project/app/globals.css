@@ -3330,6 +3330,8 @@ html.lm-modal-open {
 .account-settings__controls button[aria-expanded="true"]::after { opacity: 1; }
 .account-settings__disclosure:not([hidden]) { display: grid; margin-top: 16px; }
 .account-settings__panel { min-height: 0; padding-inline: 4px; }
+.account-settings__email { margin-block: 1rem; overflow-wrap: anywhere; }
+.account-settings__email h2 { margin-block: 0 0.5rem; font-size: 1.15rem; }
 @media (prefers-reduced-motion: no-preference) {
   .account-settings__disclosure:not([hidden]):not([data-panel-slide]) {
     grid-template-rows: 1fr;

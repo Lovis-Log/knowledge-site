@@ -1,4 +1,4 @@
-import { AuthPage } from "@/components/auth-pages";
+import { AuthScreen } from "@/components/landing/auth-screen";
 export default function Page() {
-  return <AuthPage mode="register" />;
+  return <AuthScreen view="register" />;
 }

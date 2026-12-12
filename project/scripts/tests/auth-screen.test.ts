@@ -50,7 +50,7 @@ test("the standalone login page reuses the modal form and keeps registration and
     assert.equal(document.querySelector('[role="dialog"]'), null);
     assert.ok(document.querySelector("form"));
     assert.equal(
-      document.querySelector('input[name="username"]')!.getAttribute("autocomplete"),
+      document.querySelector('input[name="email"]')!.getAttribute("autocomplete"),
       "username",
     );
     assert.equal(
@@ -61,11 +61,14 @@ test("the standalone login page reuses the modal form and keeps registration and
     assert.match(document.querySelector("#authHeading")!.textContent!, /Welcome back/);
 
     const hrefs = [...document.querySelectorAll(".authPane a")].map((link) => link.getAttribute("href"));
-    assert.deepEqual(hrefs, ["/register/", "/reset-password/"]);
-    assert.match(document.querySelector(".authPane")!.textContent!, /申请账号/);
-    assert.match(document.querySelector(".authPane")!.textContent!, /Request an account/);
-    assert.match(document.querySelector(".authPane")!.textContent!, /使用重置凭据/);
-    assert.match(document.querySelector(".authPane")!.textContent!, /Use a reset credential/);
+    assert.deepEqual(hrefs.map(href => href?.split("?")[0]), ["/register/", "/reset-password/"]);
+    assert.match(document.querySelector(".authPane")!.textContent!, /注册账号/);
+    assert.match(document.querySelector(".authPane")!.textContent!, /Forgot password/);
+    const legacy = [...document.querySelectorAll('button[type="button"]')].find(button => button.textContent?.includes("使用旧用户名登录"));
+    assert.ok(legacy);
+    await act(async () => (legacy as unknown as HTMLElement).click());
+    assert.ok(document.querySelector('input[name="username"]'));
+    assert.equal(document.querySelector('input[name="email"]'), null);
   });
 });
 
