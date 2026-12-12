@@ -7,7 +7,7 @@ description: "大一线性代数与解析几何课程的课堂笔记。"
 longDescription: "整理线性代数与解析几何第一学期的课堂内容，从行列式、矩阵讲到空间解析几何、向量组与线性方程组，再进入特征值、二次型与二次曲面，保留课堂例题、推导与作业原题解析，供复习与查阅。"
 category: "campus-courses"
 studyPeriod: "大一"
-updatedAt: "2026-11-17"
+updatedAt: "2026-12-12"
 content_type: "reference"
 groups:
   - id: "course"

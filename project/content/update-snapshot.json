@@ -191,6 +191,10 @@
     "title": "第 9 次作业（正交对角化与特征值性质）",
     "hash": "91e9bfe5ac0d4bbb099b3b325ff713459126cc48e67b90cff8b32d75e8c5424a"
   },
+  "campus-linear-algebra-analytic-geometry/homework-10": {
+    "title": "第 10 次作业（二次型与正定性）",
+    "hash": "3cb0016adac34f4d34ac38fcae21bc328c8f00a7ddd5073bf3d27896b512efc1"
+  },
   "campus-discrete-mathematics/01-propositional-logic": {
     "title": "命题逻辑",
     "hash": "92f155c4d4d9b2561dda7c38b23b06b5053d6dc08a585c8e60cc915943bdf892"
@@ -1462,6 +1466,22 @@
   "campus-cpp-programming/15-oj-homework-06": {
     "title": "第六次作业（单链表、结构体与位运算）",
     "hash": "ef373adfc7b4215880bbe6c7e1e3b38f549a49df0bf3d21344ee1870a649822d"
+  },
+  "campus-cpp-programming/16-final-review-classroom": {
+    "title": "总复习（一）· 课堂习题",
+    "hash": "1527c4cee7115297fd8fe1810d9b57b26fe911aba70f4f6102f6c944934430ed"
+  },
+  "campus-cpp-programming/17-final-review-exam-a": {
+    "title": "总复习（一）· 2024–2025 学年第一学期期末 A 卷",
+    "hash": "0cb640c6dabb9ac802bede948848604d7f79c568d0143695c481f9270e0e23ea"
+  },
+  "campus-cpp-programming/18-final-review-exercise-3": {
+    "title": "总复习（一）· 习题 3（流程控制）",
+    "hash": "2b21aaeaceb557ab70be2e1d874913e34f69a732e0d0b40d340472bcbed69337"
+  },
+  "campus-cpp-programming/19-final-review-exercise-4": {
+    "title": "总复习（一）· 习题 4（函数）",
+    "hash": "90b03922fb65d6b868ea9032639af78179c25b3c52e493e42d2a2248b0c7b0ff"
   },
   "python-math-modeling/01-python-basics": {
     "title": "Python语言快速入门",

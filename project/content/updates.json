@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-12",
+    "version": "1.11.33",
+    "features": [],
+    "content": [
+      {
+        "title": "C++ 程序设计教程 · 总复习（一） / C++ Programming · Final Review I",
+        "href": "/books/campus-cpp-programming/",
+        "kind": "新增 / Added"
+      },
+      {
+        "title": "线性代数与解析几何 · 第 10 次作业 / Linear Algebra and Analytic Geometry · Homework 10",
+        "href": "/books/campus-linear-algebra-analytic-geometry/",
+        "kind": "新增 / Added"
+      }
+    ]
+  },
+  {
     "date": "2026-12-10",
     "version": "1.11.32",
     "features": [

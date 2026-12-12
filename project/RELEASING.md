@@ -36,6 +36,8 @@ npm run release
 
 ## 校内课程发布检查
 
+`campus-course-notes` 的交付包括本地课程书与 LovisMind 网站。每批整理验收完成后，使用本节和「日常发布」把同一批内容一次上线。用户明确要求只整理本地或暂缓发布时，保留当前进度。
+
 `npm run verify` 中的 `verify-campus-publication.ts` 会在本地读取内容 API、`app/globals.css` 与 `public/covers/`，结构性地检查课程封面、书壳配色和原始资料入口。它不联网、不登录、不上传，也不能代替 Google Drive 权限核验。发布校内课程时同时遵守以下人工步骤。
 
 ### 封面与书架
