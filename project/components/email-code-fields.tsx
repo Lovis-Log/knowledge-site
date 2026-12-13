@@ -14,7 +14,7 @@ export function EmailCodeFields({ purpose, defaultEmail, fieldClassName, disable
   const id = useId();
   const emailInput = useRef<HTMLInputElement>(null);
   const [email, setEmail] = useState(defaultEmail ?? "");
-  const [sentTo, setSentTo] = useState("");
+  const [sentTo, setSentTo] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const [until, setUntil] = useState(0);

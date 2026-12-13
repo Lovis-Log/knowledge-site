@@ -66,6 +66,17 @@ test("the same registration link stays available when the landing session resolv
   });
 });
 
+test("registration and recovery offer to send the first code before an address is entered", async () => {
+  for (const view of ["register", "reset-password"] as const) {
+    await withDom(async ({ document }, render) => {
+      await render(createElement(AuthScreen, { view }));
+      const button = document.querySelector(".codeRow button");
+      assert.match(button!.textContent!, /发送验证码/);
+      assert.match(button!.textContent!, /Send code/);
+    });
+  }
+});
+
 test("the standalone login page reuses the modal form and keeps registration and reset routes", async () => {
   await withDom(async (window, render) => {
     await render(createElement(AuthScreen, { view: "login" }));
