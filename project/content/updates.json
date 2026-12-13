@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-12-13",
+    "version": "1.11.35",
+    "features": [
+      {
+        "zh": "老账号首次绑定邮箱时会看到登录升级说明。账号设置放大了登录邮箱，关于页补充了邮箱用途和隐私承诺。",
+        "en": "Returning readers now see how to link an email and sign in after the upgrade. Settings shows your email in larger type, and About explains how we use and protect it."
+      },
+      {
+        "zh": "书籍目录不再单列资料链接，原件仍可从各篇开头的「来源」打开。",
+        "en": "Book contents no longer list resource links separately. Open original materials from Sources at the start of each chapter."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-13",
     "version": "1.11.34",
     "features": [
       {

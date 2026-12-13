@@ -119,6 +119,15 @@ test("an old account can bind in settings, retains its ID, and must sign in agai
   assert.equal((await reader.post("/api/auth/login", { email, password })).status, 200);
   const me = await (await reader.get("/api/auth/me")).json() as { user: { id: string } };
   assert.equal(me.user.id, "old-id");
+  const admin = client();
+  await db.prepare(`INSERT INTO users(id,username,nickname,password_hash,reason,status,created_at,role,email)
+    VALUES('manager','manager','manager',?,'','approved',unixepoch(),'admin','manager@example.com')`)
+    .bind(await hashPassword(password)).run();
+  assert.equal((await admin.post("/api/auth/login", { email: "manager@example.com", password })).status, 200);
+  const { users } = await (await admin.get("/api/admin/users")).json() as { users: {id: string; email: string; viaInvite: number}[] };
+  const existing = users.find(user => user.id === "old-id");
+  assert.equal(existing?.email, email);
+  assert.equal(existing?.viaInvite, 0);
   assert.equal((await reader.get("/library/", "text/html")).status, 200);
 });
 

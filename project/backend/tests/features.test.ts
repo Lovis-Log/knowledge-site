@@ -6,7 +6,7 @@ import { digest, hashPassword } from '../password';
 async function fixture(enabled: boolean | null = true) {
     const mf = new Miniflare(convertV4MiniflareOptions({ modules: true, scriptPath: 'out/_worker.js', compatibilityDate: '2026-11-04', compatibilityFlags: ['nodejs_compat'], d1Databases: { DB: 'features' }, bindings: enabled === null ? {} : { ACCOUNT_CHANGE_PASSWORD_ENABLED: enabled ? '1' : '0', ACCOUNT_DELETE_ENABLED: enabled ? '1' : '0' }, serviceBindings: { ASSETS: () => new Response('PAGE') } }));
     const db = await mf.getD1Database('DB');
-    for (const file of ['0001_auth.sql', '0002_content.sql', '0003_reader_interactions.sql', '0004_recoverable_invites.sql', '0005_submissions.sql', '0006_community_replies.sql', '0007_reading_state.sql', '0008_account_thread_and_review_safety.sql', '0009_highlight_anchors_and_donation_records.sql', '0010_password_change_challenges.sql', '0011_reading_annotations.sql', '0012_reading_annotation_titles.sql']) {
+    for (const file of ['0001_auth.sql', '0002_content.sql', '0003_reader_interactions.sql', '0004_recoverable_invites.sql', '0005_submissions.sql', '0006_community_replies.sql', '0007_reading_state.sql', '0008_account_thread_and_review_safety.sql', '0009_highlight_anchors_and_donation_records.sql', '0010_password_change_challenges.sql', '0011_reading_annotations.sql', '0012_reading_annotation_titles.sql', '0014_donation_message.sql']) {
         const sql = await readFile('backend/migrations/' + file, 'utf8');
         for (const stmt of sql.split(/;(?=\s*(?:CREATE|ALTER|PRAGMA|DROP|$))/))
             if (stmt.trim())
@@ -227,6 +227,22 @@ test('administrators see donation notes with their authors and can record exact 
         };
         assert.deepEqual(notes.items.map(({ author, source }) => ({ author, source })), [{ author: 'reader', source: 'donation' }]);
         const [{ id, version }] = notes.items;
+        const inbox = endpoint + '?unlinked=1';
+        const unlinked = async () => (await (await f.a.call(inbox)).json() as { items: { id: number }[] }).items.map(item => item.id);
+        assert.deepEqual(await unlinked(), [id]);
+        const link = { id: 1, previousId: null, submissionId: id };
+        assert.equal((await f.r.call(endpoint, link, 'PATCH')).status, 403);
+        assert.equal((await f.a.call(endpoint, { ...link, submissionId: id - 1 }, 'PATCH')).status, 409);
+        assert.equal((await f.a.call(endpoint, link, 'PATCH')).status, 200);
+        assert.deepEqual(await unlinked(), []);
+        const newRow = { ...record, requestId: crypto.randomUUID(), submissionId: id };
+        assert.equal((await f.a.call(endpoint, newRow)).status, 409);
+        const unlink = { id: 1, previousId: id, submissionId: null };
+        assert.equal((await f.a.call(endpoint, unlink, 'PATCH')).status, 200);
+        assert.equal((await f.a.call(endpoint, unlink, 'PATCH')).status, 409);
+        assert.deepEqual(await unlinked(), [id]);
+        assert.equal((await f.a.call(endpoint, newRow)).status, 201);
+        assert.equal((await f.a.call(endpoint, newRow)).status, 200);
         const annotation = { action: 'donation-note', id, version, note: 'Internal donation note' };
         assert.equal((await f.r.call('/api/admin/submissions', annotation)).status, 403);
         assert.equal((await f.a.call('/api/admin/submissions', { id, version, status: 'adopted' })).status, 404);
@@ -236,6 +252,10 @@ test('administrators see donation notes with their authors and can record exact 
         assert.deepEqual(saved, { note: annotation.note, status: 'pending' });
         const member = await (await f.r.call('/api/submissions')).json() as { items: { id: number; note: string }[] };
         assert.equal(member.items.find((item) => item.id === id)?.note, '');
+        const rows = async () => (await (await f.a.call(endpoint)).json() as { items: {submissionId: number | null; note: string}[] }).items;
+        assert.equal((await rows())[0].note, annotation.note);
+        assert.equal((await f.r.call('/api/submissions', { action: 'withdraw', id })).status, 200);
+        assert.deepEqual((await rows()).map(row => row.submissionId), [null, null]);
         const submissions = await (await f.a.call('/api/admin/submissions?source=submission')).json() as { items: { source: string }[] };
         assert.deepEqual(submissions.items.map(({ source }) => source), ['']);
     } finally {

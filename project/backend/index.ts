@@ -748,13 +748,39 @@ async function donationRecordsApi(request: Request, db: DB) {
         const before = Number(new URL(request.url).searchParams.get('before') ?? Number.MAX_SAFE_INTEGER);
         if (!Number.isSafeInteger(before) || before < 1)
             fail(400, 'INVALID_FILTER', '筛选无效 / Invalid filter');
-        const { results } = await db.prepare(
-            'SELECT id,donor,amount_fen AS amountFen,created_at AS createdAt FROM donation_records WHERE id<? ORDER BY id DESC LIMIT 21',
-        ).bind(before).all<{ id: number }>();
+        const unlinked = new URL(request.url).searchParams.get('unlinked') === '1';
+        const fields = 's.message,s.note,s.version,s.created_at AS sentAt,u.username AS author';
+        const query = unlinked
+            ? `SELECT s.id,${fields} FROM submissions s JOIN users u ON u.id=s.user_id
+               WHERE s.source='donation' AND s.id<? AND NOT EXISTS
+                 (SELECT 1 FROM donation_records d WHERE d.submission_id=s.id)
+               ORDER BY s.id DESC LIMIT 21`
+            : `SELECT d.id,d.donor,d.amount_fen AS amountFen,d.created_at AS createdAt,s.id AS submissionId,${fields}
+               FROM donation_records d LEFT JOIN submissions s ON s.id=d.submission_id AND s.source='donation'
+               LEFT JOIN users u ON u.id=s.user_id WHERE d.id<? ORDER BY d.id DESC LIMIT 21`;
+        const { results } = await db.prepare(query).bind(before).all<{ id: number }>();
         return json({ items: results.slice(0, 20), next: results.length > 20 ? results[19].id : null });
     }
-    if (request.method !== 'POST') fail(405, 'METHOD_NOT_ALLOWED', '不支持此操作 / Method not allowed');
+    if (request.method !== 'POST' && request.method !== 'PATCH')
+        fail(405, 'METHOD_NOT_ALLOWED', '不支持此操作 / Method not allowed');
     const data = await body(request);
+    const validId = (value: unknown): value is number => typeof value === 'number' && Number.isSafeInteger(value) && value > 0;
+    const messageId = request.method === 'POST' ? data.submissionId ?? null : data.submissionId;
+    if (messageId !== null && !validId(messageId))
+        fail(400, 'INVALID_ID', '捎信编号无效 / Invalid message ID');
+    // Validate availability in the write itself so two open tabs cannot claim the same message.
+    const available = `(? IS NULL OR (EXISTS (SELECT 1 FROM submissions WHERE id=? AND source='donation')
+        AND NOT EXISTS (SELECT 1 FROM donation_records WHERE submission_id=?)))`;
+    const conflict = () => fail(409, 'DONATION_CHANGED', '记录或捎信已变更，请刷新后重试 / Record or message changed. Refresh and try again.');
+    if (request.method === 'PATCH') {
+        if (!validId(data.id) || (messageId === null ? !validId(data.previousId) : data.previousId !== null))
+            fail(400, 'INVALID_ID', '关联参数无效 / Invalid link request');
+        const result = await db.prepare(`UPDATE donation_records SET submission_id=?
+            WHERE id=? AND submission_id IS ? AND ${available}`)
+            .bind(messageId, data.id, data.previousId, messageId, messageId, messageId).run();
+        if (!result.meta.changes) conflict();
+        return json({ ok: true });
+    }
     const donor = text(data, 'donor', 1, 100);
     const requestId = text(data, 'requestId', 36, 36);
     if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(requestId))
@@ -764,9 +790,12 @@ async function donationRecordsApi(request: Request, db: DB) {
     const amountFen = match ? Number(match[1]) * 100 + Number((match[2] ?? '').padEnd(2, '0')) : 0;
     if (amountFen <= 0) fail(400, 'INVALID_AMOUNT', '请输入有效的打赏金额 / Enter a valid donation amount');
     const result = await db.prepare(
-        'INSERT INTO donation_records(request_id,donor,amount_fen) VALUES(?,?,?) ON CONFLICT(request_id) DO NOTHING',
-    ).bind(requestId, donor, amountFen).run();
-    return json({ ok: true }, result.meta.changes ? 201 : 200);
+        `INSERT INTO donation_records(request_id,donor,amount_fen,submission_id)
+         SELECT ?,?,?,? WHERE ${available} ON CONFLICT(request_id) DO NOTHING`,
+    ).bind(requestId, donor, amountFen, messageId, messageId, messageId, messageId).run();
+    if (result.meta.changes) return json({ ok: true }, 201);
+    if (!await db.prepare('SELECT 1 FROM donation_records WHERE request_id=?').bind(requestId).first()) conflict();
+    return json({ ok: true });
 }
 
 async function issuePasswordChallenge(db: DB, sessionHash: string, passwordHash: string) {
@@ -1262,7 +1291,7 @@ async function api(request: Request, db: DB, path: string, env: AppEnv, ctx: Exe
       const [users, counts] = await Promise.all([
         db
           .prepare(
-            `SELECT id,username,nickname,reason,role,status,created_at,version${emailAuth ? ",email" : ""} FROM users WHERE id<>? AND (?='' OR status=?) ORDER BY created_at DESC,id LIMIT 30 OFFSET ?`,
+            `SELECT id,username,nickname,reason,role,status,created_at,invite_id IS NOT NULL AS viaInvite,version${emailAuth ? ",email" : ""} FROM users WHERE id<>? AND (?='' OR status=?) ORDER BY created_at DESC,id LIMIT 30 OFFSET ?`,
           )
           .bind(DELETED_AUTHOR_ID, status, status, (Math.floor(page) - 1) * 30)
           .all(),

@@ -9,7 +9,7 @@ const requiredTables = [
 const verifySchema = `
   SELECT guestbook_entries.placeholder, submissions.version, reading_highlights.anchor_format,
     reading_annotations.last_operation_id, reading_annotations.title, reading_annotation_operations.action,
-    donation_records.amount_fen, password_change_challenges.expires_at
+    donation_records.amount_fen, donation_records.submission_id, password_change_challenges.expires_at
   FROM ${requiredTables.join(" CROSS JOIN ")} WHERE 0
 `;
 

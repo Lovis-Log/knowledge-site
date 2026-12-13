@@ -35,8 +35,6 @@ export default function BookView({ slug, summaries }: { slug: string; summaries:
           en: "The collection draws on different authors and publication channels.",
         }
         : { zh: "笔记依据公开课程资料整理。", en: "The notes draw on publicly available course materials." };
-  const materialFolders = campus ? book.links?.filter((link) =>
-    /^https:\/\/drive\.google\.com\/drive\/(?:u\/\d+\/)?folders\//.test(link.url)) ?? [] : [];
   const groups = book.groups?.flatMap((group) => {
     const chapters = book.chapters.filter((chapter) => chapter.group === group.id);
     return chapters.length ? [{ ...group, chapters }] : [];
@@ -92,14 +90,6 @@ export default function BookView({ slug, summaries }: { slug: string; summaries:
         >
           <UiText zh="目录" />
         </h2>
-        {materialFolders.length > 0 && <ul className="course-material-links">
-          {materialFolders.map(({ url, label }) => <li key={url}>
-            <a href={url} target="_blank" rel="noreferrer noopener">
-              <UiText zh={label} en={label === "原始课件" ? "Original slides" :
-                label === "OJ 作业原件" ? "Original OJ assignments" : "Course materials (Google Drive)"} />
-            </a>
-          </li>)}
-        </ul>}
         {groups?.length ? (
           <>
             <ChapterGroupTabs book={book} progress={progress} groups={groups} summaries={summaries} />

@@ -86,7 +86,10 @@ CPU 优化：重复用户名注册会在执行 scrypt 前返回，最终仍依�
 | `POST /api/account/password/verify` | currentPassword，验证成功后返回一个绑定当前会话的两分钟一次性凭据 |
 | `POST /api/account/password` | challenge、password、confirmPassword。成功后撤销全部会话 |
 | `POST /api/account/delete` | currentPassword；删除账号与个人数据，保留他人仍在回复的留言占位 |
-| `GET /api/admin/users?status=&page=1` | 每页 30 人、总数及待审核数量 |
+| `GET /api/admin/users?status=&page=1` | 每页 30 人、总数及待审核数量。正式版返回登录邮箱和是否使用邀请码，限管理员 |
+| `GET /api/admin/donations` | 每页 20 条台账，含手动关联的捎信和私有备注。传入 unlinked=1 单查未关联捎信 |
+| `POST /api/admin/donations` | 新增台账，可选 submissionId，按 requestId 去重 |
+| `PATCH /api/admin/donations` | 管理员提交 id、previousId、submissionId 关联或解除捎信。每条记录最多关联一封，撤回捎信保留台账 |
 | `PATCH /api/admin/users/:id` | action、note、version；approve/reject/disable/enable |
 | `GET /api/admin/users/:id/reviews` | 最近 100 条审核记录 |
 | `POST /api/admin/users/:id/reset-credential` | 必填身份核实备注，返回一次性凭据 |

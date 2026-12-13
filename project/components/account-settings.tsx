@@ -134,7 +134,7 @@ export function AccountSettings() {
     }
   }
 
-  return <section className="shell feature-page account-settings">
+  return <section className="shell feature-page account-settings" data-bind-only={!settings || settings.email === null ? "" : undefined}>
     <PageHeading kind="settings" zh="账号设置" en="Account settings" />
     {error && <p role="alert">{error}</p>}{notice && <p role="status">{notice}</p>}
     {!settings ? error ? <button type="button" onClick={() => { setError(''); setAttempt(value => value + 1); }}><UiText zh="重新加载" en="Retry" /></button> : <RocketLoader /> : <>
@@ -156,7 +156,7 @@ export function AccountSettings() {
           <UiText zh="退出登录" en="Sign out" />
         </button>
       </div>
-      <div className="account-settings__controls">
+      {settings.email !== null && <div className="account-settings__controls">
         {panels.map(({ id, zh, en }) => <button key={id} ref={node => { triggers.current[id] = node; }} type="button"
           id={`account-trigger-${id}`} aria-disabled={busy !== null} aria-expanded={panel === id} aria-controls={`account-panel-${id}`} onClick={() => {
             if (lock.current) return;
@@ -172,10 +172,10 @@ export function AccountSettings() {
             setPanelMotion(panel ? (panelOrder(id) > panelOrder(panel) ? 'forward' : 'back') : null);
             setPanel(id);
           }}><UiText zh={zh} en={en} /></button>)}
-      </div>
+      </div>}
       {settings.email === null && <section className="account-settings__email account-settings__panel" aria-labelledby="link-email-heading">
         <h2 id="link-email-heading"><UiText zh="绑定邮箱" en="Link an email" /></h2>
-        <p><UiText zh="绑定后请用邮箱和原密码登录，即可继续阅读。" en="Link an email, then sign in with that address and your existing password to keep reading." /></p>
+        <p><UiText zh="登录系统已升级，需要绑定邮箱。绑定后请用邮箱和原密码重新登录，即可继续阅读。" en="We’ve upgraded sign-in. Link your email, then sign in again with that address and your existing password to keep reading." /></p>
         <form onSubmit={bindEmail} method="post">
           <fieldset disabled={busy !== null}>
             <EmailCodeFields purpose="bind" disabled={busy !== null} />
@@ -184,7 +184,7 @@ export function AccountSettings() {
           </fieldset>
         </form>
       </section>}
-      {panels.map(({ id }) => <div key={id} id={`account-panel-${id}`} className="account-settings__disclosure"
+      {settings.email !== null && panels.map(({ id }) => <div key={id} id={`account-panel-${id}`} className="account-settings__disclosure"
         role="region" aria-labelledby={`account-trigger-${id}`} hidden={panel !== id}
         data-panel-slide={panel === id && panelMotion ? panelMotion : undefined}>
         {panel === id && <div className="account-settings__panel">

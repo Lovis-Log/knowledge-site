@@ -109,8 +109,8 @@ export function AuthFlow({ view, next, standalone = false }: {
   return <div className={standalone ? `${styles.authPane} ${styles.authPanePage}` : styles.authPane}>
     <h2 className={styles.authTitle} id="authHeading"><UiText zh={selected.zh} en={selected.en} /></h2>
     <p className={styles.authSub}>
-      {login ? <UiText zh={legacy ? "登录后请先绑定邮箱，再用邮箱登录阅读。" : "用邮箱登录，进入书库并同步阅读记录。"}
-        en={legacy ? "Sign in to link an email, then use that address to access the library." : "Sign in with email to read and sync your progress."} /> :
+      {login ? <UiText zh={legacy ? "登录系统已升级。请先用原用户名和密码登录，再绑定邮箱。" : "用邮箱登录，进入书库并同步阅读记录。"}
+        en={legacy ? "We’ve upgraded sign-in. Use your original username and password, then link an email." : "Sign in with email to read and sync your progress."} /> :
         reset ? <UiText zh={legacy ? "输入管理员发给你的一次性凭据。" : "用绑定邮箱接收验证码，设置新密码。"}
           en={legacy ? "Enter the one-time credential from the administrator." : "Request a code at your linked email to set a new password."} /> :
           <UiText zh="用邮箱注册，并设置对外显示的用户名。" en="Sign up with an email and choose a public username." />}

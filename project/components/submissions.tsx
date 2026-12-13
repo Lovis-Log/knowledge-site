@@ -55,7 +55,7 @@ export function nextSubmissionRequestId(current: string, make: () => string) {
 }
 
 type SubmissionsProps = { mode?: "member"; account: string; available: boolean }
-  | { mode: "submissions" | "donations"; account?: never; available?: never };
+  | { mode: "submissions"; account?: never; available?: never };
 
 function verifyChangedAccount(error: unknown) {
   if (error instanceof ApiError && error.code === "ACCOUNT_CHANGED")
@@ -89,7 +89,7 @@ export function Submissions({ mode = "member", account, available = true }: Subm
     const query = new URLSearchParams();
     if (before) query.set("before", String(before));
     if (account) query.set("account", account);
-    if (admin) query.set("source", mode === "donations" ? "donation" : "submission");
+    if (admin) query.set("source", "submission");
     api<Board>(`${endpoint}?${query}`)
       .then((value) => {
         if (!live) return;
@@ -249,16 +249,14 @@ export function Submissions({ mode = "member", account, available = true }: Subm
       <section className={styles.listSection} aria-labelledby="submission-list-title">
         <div className={styles.listHeader}>
           <h2 id="submission-list-title">
-            {mode === "donations" ? <UiText zh="捎信" en="Notes" /> :
-              admin ? <UiText zh="全部投稿" en="All submissions" /> : <UiText zh="我的投稿" en="My submissions" />}
+            {admin ? <UiText zh="全部投稿" en="All submissions" /> : <UiText zh="我的投稿" en="My submissions" />}
           </h2>
         </div>
         {loading && !board
           ? <div className={styles.loading}><RocketLoader compact /></div>
           : board && <>
             {board.items.length === 0 && <p className={styles.empty}>
-              {mode === "donations" ? <UiText zh="暂无捎信" en="No notes yet" /> :
-                <UiText zh="暂无投稿" en="No submissions yet" />}
+              <UiText zh="暂无投稿" en="No submissions yet" />
             </p>}
             <ul className={styles.list}>
               {board.items.map((item) => (
@@ -271,7 +269,7 @@ export function Submissions({ mode = "member", account, available = true }: Subm
                   </div>
                   <div className={styles.itemMeta}>
                     {item.author && <strong>{item.author}</strong>}
-                    {mode !== "donations" && item.source === "donation" && (
+                    {item.source === "donation" && (
                       <span className={styles.sourceBadge}><UiText zh="来自打赏入口" en="From the donation entry" /></span>
                     )}
                     <time dateTime={new Date(item.created_at * 1000).toISOString()}>
@@ -288,19 +286,18 @@ export function Submissions({ mode = "member", account, available = true }: Subm
                       const data = Object.fromEntries(new FormData(event.currentTarget));
                       void act(endpoint, {
                         ...data, id: item.id, version: item.version,
-                        ...(mode === "donations" && { action: "donation-note" }),
                       });
                     }}>
-                      {mode === "submissions" && <label>
+                      <label>
                         <UiText zh="状态" en="Status" />
                         <select name="status" defaultValue={item.status} disabled={busy}>
                           {Object.keys(statuses).map((value) => (
                             <option key={value} value={value}>{statuses[value][0]} / {statuses[value][1]}</option>
                           ))}
                         </select>
-                      </label>}
+                      </label>
                       <label>
-                        {mode === "donations" ? <UiText zh="备注" en="Note" /> : <UiText zh="处理说明" en="Review note" />}
+                        <UiText zh="处理说明" en="Review note" />
                         <textarea name="note" defaultValue={item.note} maxLength={300} rows={2} disabled={busy} />
                       </label>
                       <button type="submit" className={styles.inlineAction} disabled={busy}>
