@@ -7,7 +7,7 @@ import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { formatChanges, formatRuns, formats, type AnnotationFormat } from "@/lib/annotation-format";
 import { annotationPaste } from "@/lib/annotation-paste";
 import { uiLabel } from "@/lib/ui-language";
-import { liveMarkdown } from "./annotation-live-markdown";
+import { editAdjacentFormula, liveMarkdown } from "./annotation-live-markdown";
 import styles from "./reading-annotation-panel.module.css";
 
 const labels = {
@@ -19,6 +19,29 @@ const labels = {
 function selectedRuns(view: EditorView) {
   const { from, to } = view.state.selection.main;
   return formatRuns(view.state.field(liveMarkdown).tree, view.state.doc.toString(), from, to);
+}
+
+// The rendered widget is contenteditable=false. Commit a local replacement
+// through CodeMirror so native typing cannot discard the surrounding formula.
+function replaceMathSelection(view: EditorView, input: string, forward = false) {
+  let { from, to, empty } = view.state.selection.main;
+  let partial = false;
+  view.state.field(liveMarkdown).atoms.between(from, to, (a, b, deco) => {
+    if (deco.spec.widget && from > a && to < b) partial = true;
+  });
+  if (!partial) return false;
+  if (empty && !input) {
+    const doc = view.state.doc.toString();
+    const adjacent = forward ? Array.from(doc.slice(to))[0] : Array.from(doc.slice(0, from)).at(-1);
+    if (!adjacent || /[{}$\\_^]/.test(adjacent)) return true;
+    if (forward) to += adjacent.length;
+    else from -= adjacent.length;
+  }
+  const script = from !== to && /[_^]/.test(view.state.sliceDoc(from - 1, from));
+  const insert = script ? "{" + input + "}" : input;
+  view.dispatch({ changes: { from, to, insert }, selection: { anchor: from + insert.length - Number(script) },
+    userEvent: input ? "input.type" : "delete.selection" });
+  return true;
 }
 
 function format(view: EditorView, name: AnnotationFormat) {
@@ -58,7 +81,44 @@ export default function AnnotationEditor(props: Props) {
     const container = host.current!;
     const panel = container.closest<HTMLElement>("[data-reading-annotation-panel]")!;
     let frame = 0;
+    let pointer: number | undefined;
+    let settle = 0;
+    function hide() {
+      window.clearTimeout(settle);
+      settle = 0;
+      cancelAnimationFrame(frame);
+      setBar(undefined);
+    }
+    function beginSelection(event: PointerEvent) {
+      if (!event.isPrimary || event.button !== 0) return;
+      pointer = event.pointerId;
+      view.dom.toggleAttribute("data-selecting-formula",
+        event.target instanceof Element && !!event.target.closest(".annotation-formula"));
+      hide();
+    }
+    function endSelection(event: PointerEvent) {
+      if (event.pointerId !== pointer) return;
+      pointer = undefined;
+      view.dom.removeAttribute("data-selecting-formula");
+      if (event.pointerType === "touch" || event.type === "pointercancel") waitForSelection();
+      else position();
+    }
+    function cancelSelection() {
+      pointer = undefined;
+      view.dom.removeAttribute("data-selecting-formula");
+      hide();
+    }
+    // Native touch handles and repeated Shift+Arrow changes may arrive without
+    // a pointer release in this editor. Match the reader's quiet interval.
+    function waitForSelection() {
+      hide();
+      if (pointer === undefined) settle = window.setTimeout(() => {
+        settle = 0;
+        position();
+      }, 120);
+    }
     function position() {
+      if (pointer !== undefined || settle) return;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const view = editor.current;
@@ -85,22 +145,34 @@ export default function AnnotationEditor(props: Props) {
       extensions: [
         EditorState.allowMultipleSelections.of(false), EditorView.lineWrapping, history(), drawSelection(), liveMarkdown,
         EditorView.contentAttributes.of({ role: "textbox", "aria-multiline": "true", spellcheck: "true",
-          "aria-labelledby": current.current.label, "aria-describedby": current.current.counter }),
+          "aria-labelledby": current.current.label, "aria-describedby": current.current.counter,
+          "aria-keyshortcuts": "F2 Alt+F10" }),
         EditorView.domEventHandlers({
           focus() { current.current.onFocus(); position(); },
           blur() { position(); },
-          keydown(event) {
+          keydown(event, view) {
             if (event.isComposing || event.keyCode === 229) return false;
             if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
               current.current.onSave();
               return true;
             }
+            if (!event.ctrlKey && !event.metaKey && !event.altKey &&
+                (event.key.length === 1 || event.key === "Backspace" || event.key === "Delete")) {
+              return replaceMathSelection(view, event.key.length === 1 ? event.key : "", event.key === "Delete");
+            }
+            return false;
+          },
+          beforeinput(event, view) {
+            if (event.isComposing) return false;
+            if (event.inputType === "insertText" && event.data) return replaceMathSelection(view, event.data);
+            if (event.inputType.startsWith("delete")) return replaceMathSelection(view, "", event.inputType.endsWith("Forward"));
             return false;
           },
           paste(event, view) {
             const data = event.clipboardData;
             if (!data) return false;
             const plain = data.getData("text/plain").replace(/\r\n?/g, "\n");
+            if (plain && !plain.includes("\n") && replaceMathSelection(view, plain.replace(/^\$(.*)\$$/, "$1"))) return true;
             const { from } = view.state.selection.main;
             const code = view.state.field(liveMarkdown).tree.children.some(node =>
               node.type === "code" && from >= (node.position?.start.offset ?? Infinity) && from <= (node.position?.end.offset ?? -1));
@@ -111,13 +183,16 @@ export default function AnnotationEditor(props: Props) {
           },
         }),
         keymap.of([
+          { key: "F2", run: editAdjacentFormula },
           { key: "Mod-b", run: view => format(view, "bold") },
           { key: "Alt-F10", run: () => { controls.current?.querySelector("button")?.focus(); return !!controls.current; } },
           ...historyKeymap, ...defaultKeymap,
         ]),
         EditorView.updateListener.of(update => {
           if (update.docChanged) current.current.onChange(update.state.doc.toString());
-          if (update.selectionSet || update.docChanged || update.geometryChanged || update.focusChanged) position();
+          if (pointer !== undefined) return;
+          if (update.selectionSet && !update.docChanged && !update.state.selection.main.empty) waitForSelection();
+          else if (update.selectionSet || update.docChanged || update.geometryChanged || update.focusChanged) position();
         }),
       ],
     });
@@ -126,12 +201,21 @@ export default function AnnotationEditor(props: Props) {
       view.focus();
     const observer = new ResizeObserver(position);
     observer.observe(panel);
+    container.addEventListener("pointerdown", beginSelection, true);
+    document.addEventListener("pointerup", endSelection, true);
+    document.addEventListener("pointercancel", endSelection, true);
+    window.addEventListener("blur", cancelSelection);
     panel.addEventListener("scroll", position, true);
     return () => {
       observer.disconnect();
+      container.removeEventListener("pointerdown", beginSelection, true);
+      document.removeEventListener("pointerup", endSelection, true);
+      document.removeEventListener("pointercancel", endSelection, true);
+      window.removeEventListener("blur", cancelSelection);
       panel.removeEventListener("scroll", position, true);
       editor.current = null;
       view.destroy();
+      window.clearTimeout(settle);
       cancelAnimationFrame(frame);
     };
   }, []);

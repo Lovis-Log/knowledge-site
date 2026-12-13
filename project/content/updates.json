@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-12-13",
+    "version": "1.11.38",
+    "features": [
+      {
+        "zh": "批注里可以直接选中公式的一部分改字、加粗或标红，松手后才显示工具栏。从文章、网页或文档粘贴公式时，能保留更多上下标和分式。",
+        "en": "Select part of a formula in an annotation to edit it, make it bold or turn it red. The toolbar appears when you finish selecting. Pasted formulas now retain more subscripts, superscripts and fractions."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-13",
     "version": "1.11.37",
     "features": [],
     "content": [

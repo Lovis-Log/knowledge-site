@@ -3,6 +3,7 @@ import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
+import { mathStyleRun, wrapMath } from "./annotation-math";
 
 export const formats = ["large", "bold", "red"] as const;
 export type AnnotationFormat = typeof formats[number];
@@ -59,13 +60,17 @@ function wrap(body: string, flags: string) {
 // Format inline runs independently. Markdown block markers, link destinations,
 // equation internals and fenced source must survive even a multi-line selection.
 export function formatRuns(tree: Root, source: string, from: number, to: number) {
-  const runs: { start: number; end: number; left: number; right: number; flags: string }[] = [];
+  const runs: { start: number; end: number; left: number; right: number; flags: string; math?: boolean }[] = [];
   function visit(node: RootContent, wrapper?: RootContent) {
     const start = node.position?.start.offset, end = node.position?.end.offset;
     if (start == null || end == null || start >= to || end <= from) return;
     if ("children" in node) {
       const single = annotationFlags(node) && node.children.length === 1 && !source.slice(start, end).includes("\n");
       for (const child of node.children) visit(child, single ? node : undefined);
+      return;
+    }
+    if ((node.type === "inlineMath" || node.type === "math") && from > start && to < end) {
+      runs.push(mathStyleRun(source, from, to));
       return;
     }
     if (node.type !== "text" && node.type !== "inlineMath" && node.type !== "inlineCode") return;
@@ -85,8 +90,9 @@ export function formatRuns(tree: Root, source: string, from: number, to: number)
 export function formatChanges(source: string, runs: ReturnType<typeof formatRuns>, format: AnnotationFormat) {
   const key = format[0];
   const remove = runs.every(run => run.flags.includes(key));
-  return runs.map(({ start, end, left, right, flags }) => {
+  return runs.map(({ start, end, left, right, flags, math }) => {
     const next = remove ? flags.replace(key, "") : flags.includes(key) ? flags : flags + key;
+    if (math) return { from: start, to: end, ...wrapMath(source.slice(left, right), next), length: right - left };
     const before = flags ? wrap(source.slice(start + flags.length + 5, left), flags) : "";
     const after = flags ? wrap(source.slice(right, end - flags.length - 6), flags) : "";
     const insert = before + wrap(source.slice(left, right), next) + after;

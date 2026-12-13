@@ -28,6 +28,13 @@ const katex = (tex: string, visual: string, display = false) => {
   return display ? `<span class="katex-display">${inner}</span>` : inner;
 };
 
+const scriptOf = (value: string, top: string) => [
+  '<span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;">',
+  `<span style="top:${top};margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span>`,
+  `<span class="sizing reset-size6 size3 mtight"><span class="mord mtight">${value}</span></span></span>`,
+  '</span><span class="vlist-s">\u200b</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span>',
+].join("");
+
 test("plain AI replies turn \\(...\\) and \\[...\\] into remark-math", () => {
   const markdown = annotationPaste(
     "由\\(a^2+b^2=c^2\\)可知\n\\[\\int_0^1 x\\,dx=\\frac12\\]",
@@ -94,6 +101,58 @@ test("display KaTeX becomes its own $$ block", () => {
 
   assert.match(markdown, /^\$\$\n\\sum_\{i=1\}\^n i\n\$\$$/m);
   assert.equal(walk(parse(markdown), "math")[0]?.value, "\\sum_{i=1}^n i");
+});
+
+test("a visual layer without its TeX source rebuilds subscripts on one line", () => {
+  const visual = '<span class="katex-html" aria-hidden="true"><span class="base">' +
+    '<span class="strut" style="height:0.6444em;"></span>' +
+    '<span class="mord">0</span><span class="mrel">&lt;</span>' +
+    `<span class="mord"><span class="mord mathnormal">n</span>${scriptOf("1", "-2.55em")}</span>` +
+    '<span class="mrel">&lt;</span>' +
+    `<span class="mord"><span class="mord mathnormal">n</span>${scriptOf("2", "-2.55em")}</span>` +
+    "</span></span>";
+
+  const markdown = annotationPaste("0<\nn\n1\n<\nn\n2", visual);
+  assert.equal(markdown, "$0<n_1<n_2$");
+  assert.equal(walk(parse(markdown), "inlineMath")[0]?.value, "0<n_1<n_2");
+});
+
+test("a source kept on a wrapper wins over the visual layer", () => {
+  const visual = '<span data-tex="x^2"><span class="katex-html" aria-hidden="true"><span class="base">' +
+    '<span class="mord mathnormal">x</span><span class="mord">2</span></span></span></span>';
+  assert.equal(annotationPaste("x 2", visual), "$x^2$");
+
+  const mathml = '<span class="katex-mathml"><math><semantics>' +
+    '<annotation encoding="application/x-tex">a+b</annotation><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow>' +
+    "</semantics></math></span>";
+  assert.equal(annotationPaste("a+b", mathml), "$a+b$");
+});
+
+test("web and document MathML retain scripts, roots and fractions without a TeX annotation", () => {
+  const math = "<math><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>&lt;</mo>" +
+    "<mfrac><msqrt><mi>x</mi></msqrt><msup><mi>y</mi><mn>2</mn></msup></mfrac></mrow></math>";
+  assert.equal(annotationPaste("n1…", "<mjx-container><mjx-assistive-mml>" + math +
+    "</mjx-assistive-mml></mjx-container>"), "$n_1<\\frac{\\sqrt{x}}{y^2}$");
+  assert.equal(annotationPaste("n\n2", '<annotation encoding="application/x-tex">n_2</annotation>'), "$n_2$");
+  assert.equal(annotationPaste("n\n2", "<span>n</span><sub>2</sub>"), "n$_2$");
+  assert.equal(annotationPaste("n2", "<m:oMath><m:sSub><m:sSubPr></m:sSubPr><m:e><m:r><m:t>n</m:t></m:r></m:e>" +
+    "<m:sub><m:r><m:t>2</m:t></m:r></m:sub></m:sSub></m:oMath>"), "$n_2$");
+  assert.equal(annotationPaste("甲\n1\n乙\n2", ""), "甲\n1\n乙\n2");
+});
+
+test("a browser selection of sibling KaTeX bases doesn't turn into one line per glyph", () => {
+  const html = '<span class="base"><span class="mord">0</span><span class="mrel">&lt;</span></span>' +
+    '<span class="base"><span class="mord">n</span>' + scriptOf("1", "-2.55em") + "</span>";
+  assert.equal(annotationPaste("0<\nn\n1", html), "$0<n_1$");
+});
+
+test("a display visual layer without source stays a $$ block", () => {
+  const visual = '<span class="katex-display"><span class="katex-html" aria-hidden="true"><span class="base">' +
+    `<span class="mord mathnormal">x</span>${scriptOf("2", "-3.06em")}</span></span></span>`;
+
+  const markdown = annotationPaste("x\n2", visual);
+  assert.equal(markdown, "$$\nx^2\n$$");
+  assert.equal(walk(parse(markdown), "math")[0]?.value, "x^2");
 });
 
 test("paragraphs, lists and emphasis survive the HTML round trip", () => {

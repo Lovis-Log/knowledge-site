@@ -1,0 +1,180 @@
+import { EditorSelection } from "@codemirror/state";
+import { EditorView, type MouseSelectionStyle } from "@codemirror/view";
+import katex from "katex";
+import { balancedMathSpan, type MathSpan } from "@/lib/annotation-math";
+
+type Glyph = MathSpan & { range: Range };
+type FormulaInfo = { source: string; start: number; display: boolean; glyphs?: Glyph[] };
+const formulas = new WeakMap<HTMLElement, FormulaInfo>();
+
+export function registerFormula(dom: HTMLElement, source: string, start: number, display: boolean) {
+  formulas.set(dom, { source, start, display });
+}
+
+function letters(root: Element, visit: (text: Text, offset: number, char: string) => void) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node instanceof Text; node = walker.nextNode()) {
+    if (node.parentElement?.closest(".vlist-s, .strut, .pstrut")) continue;
+    let offset = 0;
+    for (const char of node.data) {
+      if (!/[\s\u200b]/.test(char)) visit(node, offset, char);
+      offset += char.length;
+    }
+  }
+}
+
+// A fraction's HTML stores the denominator first. Match glyphs against an
+// off-screen KaTeX render with a distinct colour per source token, never by
+// guessing a character offset from the width or the order in the input.
+function mapGlyphs(dom: HTMLElement, info: FormulaInfo): Glyph[] {
+  const visible = dom.querySelector(".katex-html");
+  if (!visible) return [];
+  const tokens: MathSpan[] = [];
+  const input = info.source.replace(
+    /\\(?:left|right|middle|[bB]igg?[lr]?)\b\s*(?:\\[a-zA-Z]+|\\.|.)|\\(?:begin|end|textcolor|color|operatorname|text)\s*\{[^{}]*\}|\\[a-zA-Z]+|\\.|[^\s{}^_&]/gu,
+    (token, index: number) => {
+      if (token.startsWith("\\") &&
+          !/^\\(?:alpha|beta|gamma|delta|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|rho|sigma|tau|upsilon|phi|chi|psi|omega|pi|infty|times|cdot|pm|leq?|geq?|neq|to|rightarrow|partial|nabla|Delta|Omega|Sigma)$/.test(token)) return token;
+      tokens.push({ from: index + info.start, to: index + info.start + token.length });
+      return "{\\textcolor{#" + (0x100000 + tokens.length).toString(16) + "}{" + token + "}}";
+    });
+  const scratch = document.createElement("span");
+  try {
+    katex.render(input, scratch, { output: "html", displayMode: info.display, strict: "ignore", trust: false });
+  } catch { return []; }
+  const marks: { char: string; span?: MathSpan }[] = [];
+  letters(scratch, (node, _, char) => {
+    const color = node.parentElement?.closest<HTMLElement>('[style*="color:"]')?.style.color;
+    const rgb = color?.match(/\d+/g)?.map(Number);
+    const code = rgb && rgb.length === 3 ? rgb[0] * 65536 + rgb[1] * 256 + rgb[2] : 0;
+    marks.push({ char, span: tokens[code - 0x100001] });
+  });
+  const glyphs: Glyph[] = [];
+  let i = 0, matches = true;
+  letters(visible, (node, offset, char) => {
+    const mark = marks[i++];
+    if (mark?.char !== char) { matches = false; return; }
+    if (!mark.span) return;
+    const range = new Range();
+    range.setStart(node, offset);
+    range.setEnd(node, offset + char.length);
+    glyphs.push({ ...mark.span, range });
+  });
+  return matches && i === marks.length ? glyphs : [];
+}
+
+type Point = { clientX: number; clientY: number };
+
+function measure(dom: HTMLElement) {
+  const info = formulas.get(dom);
+  const origin = dom.querySelector(".katex-html");
+  if (!info || !origin) return () => undefined;
+  const glyphs = info.glyphs ??= mapGlyphs(dom, info);
+  const initial = origin.getBoundingClientRect();
+  const boxes = glyphs.map(glyph => glyph.range.getBoundingClientRect());
+  return (point: Point) => {
+    const bounds = origin.getBoundingClientRect();
+    const x = point.clientX + initial.left - bounds.left, y = point.clientY + initial.top - bounds.top;
+    let best = Infinity, nearest: Glyph | undefined;
+    for (let i = 0; i < boxes.length; i++) {
+      const box = boxes[i];
+      const dx = Math.max(0, box.left - x, x - box.right);
+      const dy = Math.max(0, box.top - y, y - box.bottom);
+      const distance = dx * dx + dy * dy + Math.abs((box.top + box.bottom) / 2 - y) * .05;
+      if (distance < best) { nearest = glyphs[i]; best = distance; }
+    }
+    return best < 50 ? nearest : undefined;
+  };
+}
+
+export function mathClickOffset(dom: HTMLElement, event: MouseEvent) {
+  return measure(dom)(event)?.from ?? formulas.get(dom)?.start ?? 1;
+}
+
+export function mathCoords(dom: HTMLElement, pos: number, side: number) {
+  const info = formulas.get(dom);
+  if (!info || pos < info.start || pos > info.start + info.source.length) return null;
+  const glyphs = info.glyphs ??= mapGlyphs(dom, info);
+  const after = glyphs.find(g => g.from === pos);
+  const before = glyphs.find(g => g.to === pos) ?? glyphs.find(g => g.to < pos &&
+    /^}+$/.test(info.source.slice(g.to - info.start, pos - info.start)));
+  const glyph = side > 0 ? after ?? before : before ?? after;
+  if (!glyph) return null;
+  const box = glyph.range.getBoundingClientRect();
+  const x = glyph === after ? box.left : box.right;
+  return { top: box.top, bottom: box.bottom, left: x, right: x };
+}
+
+function gesture(view: EditorView, dom: HTMLElement, down: Point) {
+  if (!dom.querySelector(".katex-html")) return null;
+  const hit = measure(dom);
+  const first = hit(down);
+  if (!first) return null;
+  const base = view.posAtDOM(dom);
+  const bounds = dom.getBoundingClientRect();
+  const end = base + Number(dom.dataset.length);
+  const edge = down.clientX < (bounds.left + bounds.right) / 2 ? base : end;
+  return {
+    update() {},
+    get(event: Point, held = false) {
+      if (!held && Math.hypot(event.clientX - down.clientX, event.clientY - down.clientY) < 3)
+        return EditorSelection.single(edge);
+      const box = dom.getBoundingClientRect();
+      if (event.clientX < box.left - 3 || event.clientX > box.right + 3 ||
+          event.clientY < box.top - 4 || event.clientY > box.bottom + 4) {
+        const pos = view.posAtCoords({ x: event.clientX, y: event.clientY }, false);
+        return EditorSelection.single(pos < base ? end : base, pos);
+      }
+      // Mouse coordinates are rounded to CSS pixels. Sample just inside
+      // the drag so a narrow subscript doesn't pick up its adjacent base.
+      const inset = Math.sign(event.clientX - down.clientX) * 1.25;
+      const anchor = hit({ clientX: down.clientX + inset, clientY: down.clientY }) ?? first;
+      const last = hit({ clientX: event.clientX - inset, clientY: event.clientY }) ?? anchor;
+      const lo = Math.min(anchor.from, last.from), hi = Math.max(anchor.to, last.to);
+      const span = balancedMathSpan(view.state.sliceDoc(base, end), lo, hi);
+      if (!span) return EditorSelection.single(edge);
+      const a = base + span.from, b = base + span.to;
+      return last.from < anchor.from ? EditorSelection.single(b, a) : EditorSelection.single(a, b);
+    },
+  };
+}
+
+export const mathMouseSelection = EditorView.mouseSelectionStyle.of((view, down): MouseSelectionStyle | null => {
+  if (down.button !== 0 || down.shiftKey || !(down.target instanceof Element)) return null;
+  const dom = down.target.closest<HTMLElement>(".annotation-formula");
+  return dom ? gesture(view, dom, down) : null;
+});
+
+// A short tap edits the source. A hold selects the symbol and permits a
+// drag. Let an immediate swipe scroll the editor or a wide equation.
+export function enableMathTouch(dom: HTMLElement, view: EditorView) {
+  let timer = 0, down: Touch | undefined, drag: ReturnType<typeof gesture> = null;
+  function stop() {
+    window.clearTimeout(timer);
+    down = undefined;
+    drag = null;
+  }
+  dom.addEventListener("touchstart", event => {
+    stop();
+    if (event.touches.length !== 1) return;
+    down = event.touches[0];
+    timer = window.setTimeout(() => {
+      if (!down || !dom.isConnected) return;
+      drag = gesture(view, dom, down);
+      if (!drag) return;
+      view.focus();
+      view.dispatch({ selection: drag.get(down, true), userEvent: "select.pointer" });
+    }, 360);
+  }, { passive: true });
+  dom.addEventListener("touchmove", event => {
+    if (!down || event.touches.length !== 1) return stop();
+    const point = event.touches[0];
+    if (drag) {
+      event.preventDefault();
+      view.dispatch({ selection: drag.get(point, true), userEvent: "select.pointer" });
+    } else if (Math.hypot(point.clientX - down.clientX, point.clientY - down.clientY) > 6) stop();
+  }, { passive: false });
+  dom.addEventListener("touchend", event => { if (drag) event.preventDefault(); stop(); });
+  dom.addEventListener("touchcancel", stop);
+  dom.addEventListener("contextmenu", event => { if (drag) event.preventDefault(); });
+}

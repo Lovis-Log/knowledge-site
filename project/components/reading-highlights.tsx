@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import { highlightBetween, highlightRanges, highlightSelection, indexHighlightText } from "@/lib/highlight-anchor";
 import type { HighlightIndex, HighlightIndexMode } from "@/lib/highlight-anchor";
 import { drawMathHighlights, mathHighlightAt, type MathHighlightArea, type MathHighlightLayers } from "@/lib/highlight-geometry";
+import { readingMathCopy } from "@/lib/reading-math-copy";
 import type { HighlightQueueHandle } from "@/lib/reading-highlight-queue";
 import type { HighlightView, ReadingHighlight, ReadingState } from "@/lib/reading-state-types";
 import { uiLabel } from "@/lib/ui-language";
@@ -149,6 +150,8 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
   refresh: () => void;
 }) {
   const [target, setTarget] = useState<Target | null>(null);
+  const targetRef = useRef<Target | null>(null);
+  targetRef.current = target;
   const applying = useRef(false);
   const [revision, setRevision] = useState(0);
   const toolbar = useRef<HTMLDivElement>(null);
@@ -403,6 +406,17 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
         clear();
       }
     };
+    const onCopy = (event: ClipboardEvent) => {
+      if (event.defaultPrevented || !event.clipboardData) return;
+      // A completed math drag keeps a custom glyph range while the native
+      // selection collapses at the focus caret; use that range in its place.
+      const custom = mathFinished ? targetRef.current?.ranges : undefined;
+      const copy = readingMathCopy(window.getSelection(), article, custom?.length ? custom : undefined);
+      if (!copy) return;
+      event.clipboardData.setData("text/plain", copy.plain);
+      event.clipboardData.setData("text/html", copy.html);
+      event.preventDefault();
+    };
     const onPointerDown = (event: PointerEvent) => {
       if (toolbar.current?.contains(event.target as Node) ||
           (event.target instanceof Element && event.target.closest("[data-reading-annotation-panel], .reading-annotation-marks"))) return;
@@ -485,6 +499,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
     article.addEventListener("click", clickMark);
     document.addEventListener("pointerdown", onPointerDown, true);
     document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("copy", onCopy);
     window.addEventListener("blur", onBlur);
     window.addEventListener("scroll", reposition, { capture: true, passive: true });
     window.addEventListener("resize", reposition);
@@ -512,6 +527,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       article.removeEventListener("click", clickMark);
       document.removeEventListener("pointerdown", onPointerDown, true);
       document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("copy", onCopy);
       window.removeEventListener("blur", onBlur);
       window.removeEventListener("scroll", reposition, true);
       window.removeEventListener("resize", reposition);

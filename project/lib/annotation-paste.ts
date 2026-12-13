@@ -14,7 +14,7 @@ const fenceOpen = /^\s{0,3}(`{3,}|~{3,})/;
 const languageClass = /(?:^|\s)language-([\w+#.-]+)/;
 const markdownFence = /^[ \t]*(?:`{3,}|~{3,})/m;
 const richHtml = /<(?:pre|code|math|li|ul|ol|h[1-6]|blockquote|table|strong|b|em|i|details)\b/i;
-const katexHtml = /class="[^"]*\bkatex(?:-display)?\b|data-latex=/i;
+const mathHtml = /class=["'][^"']*\b(?:katex|msupsub|mfrac|MathJax)\b|data-(?:tex|latex|mathml)=|<(?:annotation|mjx-container|m:omath|sup|sub)\b|type=["']math\/tex/i;
 const skipTags = new Set(["script", "style", "head", "title", "meta", "link", "template",
   "noscript", "svg", "button", "input", "textarea", "select", "option"]);
 const blockTags = new Set(["div", "section", "article", "main", "header", "footer", "figure",
@@ -36,7 +36,7 @@ function longestRun(value: string) {
 /** A paste is rebuilt from HTML only when that HTML can carry structure. */
 function useHtml(text: string, html: string) {
   if (!html.trim() || markdownFence.test(text)) return false;
-  return !text || richHtml.test(html) || katexHtml.test(html);
+  return !text || richHtml.test(html) || mathHtml.test(html);
 }
 
 export function annotationPaste(plain: string, html: string): string {
@@ -46,6 +46,26 @@ export function annotationPaste(plain: string, html: string): string {
       // Template contents stay inert, including remote images and frames.
       const template = document.createElement("template");
       template.innerHTML = html;
+      const fragment = template.content;
+      // Some browsers keep just the sibling .base spans when copying part
+      // of an equation. Group those fragments without swallowing prose.
+      for (const base of fragment.querySelectorAll(".base")) {
+        if (base.closest(".katex-html, .katex") || !base.querySelector(".mord, .mrel, .mfrac")) continue;
+        const group = document.createElement("span");
+        group.className = "katex-html";
+        base.before(group);
+        while (group.nextElementSibling?.matches(".base")) group.append(group.nextElementSibling);
+      }
+      for (const node of fragment.querySelectorAll('script[type^="math/tex"]')) {
+        const tex = node.textContent?.trim();
+        if (!tex) continue;
+        const formula = document.createElement("span");
+        formula.dataset.tex = tex;
+        if (node.getAttribute("type")?.includes("display")) formula.className = "katex-display";
+        if (node.previousElementSibling?.matches(".MathJax, .MathJax_Display, mjx-container"))
+          node.previousElementSibling.remove();
+        node.replaceWith(formula);
+      }
       const markdown = finish(convertMath(serializeChildren(template.content)));
       if (markdown) return markdown;
     } catch { /* Malformed or deeply nested clipboard HTML. */ }
@@ -124,32 +144,166 @@ function renderList(element: Element) {
 
 function isMathUnit(element: Element) {
   const tag = element.tagName.toLowerCase();
-  return tag === "math" || element.classList.contains("katex") ||
+  return tag === "math" || tag === "mjx-container" || tag === "m:omath" || element.hasAttribute("data-mathml") ||
+    (tag === "annotation" && /tex/i.test(element.getAttribute("encoding") ?? "")) ||
+    element.classList.contains("katex") ||
     element.classList.contains("katex-display") || element.classList.contains("katex-mathml") ||
+    element.classList.contains("katex-html") || element.hasAttribute("data-tex") ||
     element.hasAttribute("data-latex");
 }
 
 function isDisplayMath(element: Element) {
   if (element.classList.contains("katex-display")) return true;
-  if (element.getAttribute("display") === "block") return true;
+  if (["true", "block"].includes(element.getAttribute("display") ?? "")) return true;
   return Boolean(element.closest(".katex-display"));
+}
+
+/** TeX kept beside the rendering: an annotation or a `data-tex` holder. */
+function mathSource(element: Element) {
+  if (element.localName === "annotation") return element.textContent?.trim();
+  const annotation = Array.from(element.querySelectorAll("annotation"))
+    .find((item) => /tex/i.test(item.getAttribute("encoding") ?? ""));
+  const holder = element.hasAttribute("data-tex") || element.hasAttribute("data-latex")
+    ? element : element.closest("[data-tex],[data-latex]");
+  return normalizeNewlines(annotation?.textContent ?? holder?.getAttribute("data-tex") ??
+    holder?.getAttribute("data-latex") ?? "").trim();
+}
+
+/*
+ * A clipboard copy may lose the `.katex` wrapper or the MathML layer and
+ * leave only the visual layer: `.base`, `.mord`, `.msupsub`, `.mfrac`. Its
+ * glyphs are then read back into TeX — scripts from the vlist positions —
+ * instead of being flattened into one broken line per glyph. When the layout
+ * carries no confident structure the text stays compact and unwrapped.
+ */
+type Rebuild = { text: string; structured: boolean };
+
+/** KaTeX raises superscripts higher; scripts below this em offset are subscripts. */
+const supScriptTop = -2.8;
+
+function rowTop(row: Element) {
+  const match = /top:\s*(-?[\d.]+)em/.exec(row.getAttribute("style") ?? "");
+  return match ? Number.parseFloat(match[1]) : Number.NaN;
+}
+
+/** The positioned cells of a KaTeX vlist: script or fraction rows. */
+function vlistRows(element: Element) {
+  const list = element.querySelector(".vlist-t .vlist");
+  if (!list) return [];
+  return Array.from(list.children).filter((child) => child.tagName.toLowerCase() === "span" &&
+    /top:/.test(child.getAttribute("style") ?? "") &&
+    Boolean(collapseWhitespace(child.textContent ?? "").trim()));
+}
+
+function scripted(marker: string, body: string) {
+  return body.length === 1 && /[0-9A-Za-z]/.test(body) ? `${marker}${body}` : `${marker}{${body}}`;
+}
+
+function visualScripts(element: Element, state: Rebuild) {
+  const rows = vlistRows(element);
+  const tops = rows.map(rowTop);
+  if (rows.length === 1 && !Number.isNaN(tops[0])) {
+    const body = visualText(rows[0], state);
+    if (!body) return "";
+    state.structured = true;
+    return scripted(tops[0] < supScriptTop ? "^" : "_", body);
+  }
+  if (rows.length === 2 && !Number.isNaN(tops[0]) && !Number.isNaN(tops[1])) {
+    const [upper, lower] = tops[0] < tops[1] ? [rows[0], rows[1]] : [rows[1], rows[0]];
+    const sup = visualText(upper, state);
+    const sub = visualText(lower, state);
+    if (!sup || !sub) return "";
+    state.structured = true;
+    return `${scripted("_", sub)}${scripted("^", sup)}`;
+  }
+  return "";
+}
+
+function visualFraction(element: Element, state: Rebuild) {
+  const rows = vlistRows(element);
+  if (rows.length !== 2) return "";
+  const tops = rows.map(rowTop);
+  if (Number.isNaN(tops[0]) || Number.isNaN(tops[1])) return "";
+  const [upper, lower] = tops[0] < tops[1] ? rows : [rows[1], rows[0]];
+  const numerator = visualText(upper, state);
+  const denominator = visualText(lower, state);
+  if (!numerator || !denominator) return "";
+  state.structured = true;
+  return `\\frac{${numerator}}{${denominator}}`;
+}
+
+const blankMathClass = new Set(["strut", "pstrut", "vlist-s", "frac-line"]);
+
+function visualText(node: Node, state: Rebuild): string {
+  if (node.nodeType === 3) return collapseWhitespace(node.nodeValue ?? "").trim();
+  if (node.nodeType !== 1) return "";
+  const element = node as Element;
+  const tag = element.tagName.toLowerCase();
+  if (skipTags.has(tag) || tag === "br" || element.classList.contains("msupsub")) return "";
+  for (const name of blankMathClass) if (element.classList.contains(name)) return "";
+  if (element.classList.contains("mfrac")) {
+    const fraction = visualFraction(element, state);
+    if (fraction) return fraction;
+  }
+  let text = "";
+  for (const child of Array.from(element.childNodes)) {
+    text += child.nodeType === 1 && (child as Element).classList.contains("msupsub")
+      ? visualScripts(child as Element, state) || (child.textContent ?? "").replace(/[\s\u200b]/g, "") : visualText(child, state);
+  }
+  return text;
+}
+
+// Standard MathML and MathJax's accessibility layer are often all that
+// survives a copy from a document viewer. Preserve the explicit structure.
+function mathML(element: Element): string {
+  const tag = element.localName.toLowerCase();
+  if (tag === "annotation" || tag === "annotation-xml" || skipTags.has(tag) || /^(m|w):\w*pr$/.test(tag)) return "";
+  if (!element.children.length) return (element.textContent ?? "").trim().replace(/−/g, "-");
+  const parts = Array.from(element.children, mathML).filter(Boolean);
+  if (!parts.length) return "";
+  const [base, a, b] = parts;
+  if (tag === "msub" || tag === "m:ssub") return base + scripted("_", a ?? "");
+  if (tag === "msup" || tag === "m:ssup") return base + scripted("^", a ?? "");
+  if (tag === "msubsup" || tag === "m:ssubsup") return base + scripted("_", a ?? "") + scripted("^", b ?? "");
+  if (tag === "mfrac" || tag === "m:f") return `\\frac{${base}}{${a ?? ""}}`;
+  if (tag === "m:rad") return a ? `\\sqrt[${base}]{${a}}` : `\\sqrt{${base}}`;
+  if (tag === "msqrt") return `\\sqrt{${parts.join("")}}`;
+  if (tag === "mroot") return `\\sqrt[${a}]{${base}}`;
+  if (tag === "mtable") return "\\begin{matrix}" + parts.join("\\\\") + "\\end{matrix}";
+  if (tag === "mtr") return parts.join("&");
+  if (tag === "semantics") return base;
+  return parts.join("");
 }
 
 /**
  * KaTeX renders the formula twice: a MathML layer that carries the source TeX
  * in `<annotation>` and an aria-hidden visual layer with the same glyphs. Read
  * the annotation once and skip both layers, so no character is duplicated.
+ * Without a source the visual layer is rebuilt, then flattened if unsure.
  */
 function renderMath(element: Element) {
-  const annotations = Array.from(element.querySelectorAll("annotation"));
-  const annotation = annotations.find((item) => /tex/i.test(item.getAttribute("encoding") ?? ""));
-  const tex = normalizeNewlines(annotation?.textContent ??
-    element.getAttribute("data-latex") ?? element.getAttribute("data-tex") ?? "").trim();
+  let math: Element | null = ["math", "m:omath"].includes(element.localName.toLowerCase()) ? element : element.querySelector("math");
+  const embedded = element.getAttribute("data-mathml");
+  if (!math && embedded) {
+    const template = document.createElement("template");
+    template.innerHTML = embedded;
+    math = template.content.querySelector("math");
+  }
+  const tex = mathSource(element) || (math ? mathML(math) : "");
   const display = isDisplayMath(element);
   if (tex) return display ? block(`$$\n${tex}\n$$`) : `$${tex}$`;
+  const visual = element.classList.contains("katex-html")
+    ? element : element.querySelector(".katex-html");
+  if (visual) {
+    const state: Rebuild = { text: "", structured: false };
+    state.text = visualText(visual, state);
+    if (state.text) {
+      if (state.structured) return display ? block(`$$\n${state.text}\n$$`) : `$${state.text}$`;
+      return display ? block(state.text) : state.text;
+    }
+  }
   const mathml = element.tagName.toLowerCase() === "math" ? element : element.querySelector("math, .katex-mathml");
-  const visual = element.querySelector(".katex-html");
-  const fallback = collapseWhitespace((mathml ?? visual ?? element).textContent ?? "").trim();
+  const fallback = collapseWhitespace((mathml ?? element).textContent ?? "").trim();
   return display ? block(fallback) : fallback;
 }
 
@@ -248,6 +402,11 @@ function serializeNode(node: Node): string {
 
   switch (tag) {
     case "br": return "\n";
+    case "sup":
+    case "sub": {
+      const value = element.textContent?.trim();
+      return value ? "$" + scripted(tag === "sup" ? "^" : "_", value) + "$" : "";
+    }
     case "a": {
       const label = serializeChildren(element);
       const href = element.getAttribute("href");

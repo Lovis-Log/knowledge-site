@@ -3,6 +3,8 @@ import { test } from "node:test";
 import { EditorState } from "@codemirror/state";
 import { liveMarkdown } from "../../components/annotation-live-markdown";
 import { formatChanges, formatRuns, parseAnnotation, type AnnotationFormat } from "../../lib/annotation-format";
+import { balancedMathSpan } from "../../lib/annotation-math";
+import katex from "katex";
 
 function toggle(doc: string, format: AnnotationFormat, from = 0, to = doc.length) {
   const runs = formatRuns(parseAnnotation(doc), doc, from, to);
@@ -42,4 +44,27 @@ test("deleting styled text or crossing its edge never leaves a dangling marker",
 test("format markers cannot opt in to arbitrary HTML", () => {
   const raw = '<lm-r onclick="x()">text</lm-r>';
   assert.equal(JSON.stringify(parseAnnotation(raw)).includes("annotation-red"), false);
+});
+
+test("visual subscript formatting stays inside the formula and toggles independently", () => {
+  const source = "递增 $0<n_1<n_2$ 一列";
+  const formatTwo = (doc: string, name: AnnotationFormat) => {
+    const i = doc.lastIndexOf("2");
+    return toggle(doc, name, i, i + 1);
+  };
+  const bold = formatTwo(source, "bold");
+  const both = formatTwo(bold, "red");
+  assert.equal(both, "递增 $0<n_1<n_{\\textcolor{#dc414c}{{\\boldsymbol{2}}}}$ 一列");
+  assert.doesNotThrow(() => katex.renderToString(both.split("$")[1]));
+  assert.equal(formatTwo(both, "red"), bold);
+  assert.equal(formatTwo(formatTwo(both, "bold"), "red"), source);
+  assert.deepEqual(balancedMathSpan("n_{12}+z", 0, 5), { from: 0, to: 6 });
+});
+
+test("a display equation can style just its numerator without changing the denominator", () => {
+  const source = "$$\n\\frac{a+b}{a-1}\n$$";
+  const start = source.indexOf("a+b");
+  const styled = toggle(source, "large", start, start + 3);
+  assert.equal(styled, "$$\n\\frac{{\\large a+b}}{a-1}\n$$");
+  assert.doesNotThrow(() => katex.renderToString(styled.split("\n")[1]));
 });

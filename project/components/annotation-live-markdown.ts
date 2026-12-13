@@ -3,19 +3,43 @@ import { Decoration, EditorView, WidgetType } from "@codemirror/view";
 import type { RootContent, Root } from "mdast";
 import katex from "katex";
 import { annotationFlags, formatClasses, parseAnnotation } from "@/lib/annotation-format";
+import { enableMathTouch, mathClickOffset, mathCoords, mathMouseSelection, registerFormula } from "./annotation-math-hit";
+
+const editFormula = StateEffect.define<number>();
+
+export function editAdjacentFormula(view: EditorView) {
+  const { head } = view.state.selection.main;
+  let target: { start: number; offset: number } | undefined;
+  view.state.field(liveMarkdown).atoms.between(head, head, (start, end, range) => {
+    const widget = range.spec.widget;
+    if (widget instanceof Formula && head >= start && head <= end)
+      target = { start, offset: widget.start };
+  });
+  if (!target) return false;
+  view.dispatch({ selection: { anchor: target.start + target.offset },
+    effects: editFormula.of(target.start), scrollIntoView: true });
+  return true;
+}
 
 class Formula extends WidgetType {
-  constructor(readonly tex: string, readonly display: boolean) { super(); }
-  eq(other: Formula) { return this.tex === other.tex && this.display === other.display; }
+  constructor(readonly tex: string, readonly display: boolean, readonly start: number, readonly length: number) { super(); }
+  eq(other: Formula) {
+    return this.tex === other.tex && this.display === other.display && this.start === other.start && this.length === other.length;
+  }
+  coordsAt(dom: HTMLElement, pos: number, side: number) { return mathCoords(dom, pos, side); }
   toDOM(view: EditorView) {
     const element = document.createElement("span");
     element.className = "annotation-formula";
+    element.dataset.length = String(this.length);
+    registerFormula(element, this.tex, this.start, this.display);
+    enableMathTouch(element, view);
     katex.render(this.tex, element, { displayMode: this.display, throwOnError: false, trust: false, strict: "ignore" });
     // Resolve the position at click time. Earlier edits may have moved this widget.
     element.onclick = event => {
       if (event.shiftKey || !view.state.selection.main.empty) return;
       const pos = view.posAtDOM(element);
-      view.dispatch({ selection: { anchor: pos + (this.display ? 3 : 1) }, scrollIntoView: true });
+      view.dispatch({ selection: { anchor: pos + mathClickOffset(element, event) },
+        effects: editFormula.of(pos), scrollIntoView: true });
       view.focus();
     };
     return element;
@@ -23,13 +47,19 @@ class Formula extends WidgetType {
   ignoreEvent() { return false; }
 }
 
-function render(state: EditorState, tree: Root, focused: boolean) {
+function render(state: EditorState, tree: Root, focused: boolean, editing?: number) {
   const doc = state.doc;
   const { from, to } = state.selection.main;
   const parts: Range<Decoration>[] = [];
+  const atoms: Range<Decoration>[] = [];
+  let active: number | undefined;
   const inside = (a: number, b: number) => focused && from === to && from > a && from < b;
   const hide = (a: number, b: number) => {
-    if (b > a && !inside(a, b)) parts.push(Decoration.replace({}).range(a, b));
+    if (b > a && !inside(a, b)) {
+      const range = Decoration.replace({}).range(a, b);
+      parts.push(range);
+      atoms.push(range);
+    }
   };
   const mark = (a: number, b: number, name: string) => {
     if (a < b) parts.push(Decoration.mark({ class: name }).range(a, b));
@@ -41,8 +71,16 @@ function render(state: EditorState, tree: Root, focused: boolean) {
     switch (node.type) {
       case "inlineMath":
       case "math": {
-        if (!inside(a, b) && node.value) {
-          parts.push(Decoration.replace({ widget: new Formula(node.value, node.type === "math") }).range(a, b));
+        if (editing === a && focused && from > a && to < b) {
+          active = a;
+          mark(a, b, "annotation-source");
+        } else if (node.value) {
+          const raw = doc.sliceString(a, b);
+          const offset = raw.indexOf(node.value, 1);
+          const widget = new Formula(node.value, node.type === "math", offset < 0 ? 1 : offset, b - a);
+          const range = Decoration.replace({ widget }).range(a, b);
+          parts.push(range);
+          atoms.push(range);
         } else mark(a, b, "annotation-source");
         return;
       }
@@ -98,7 +136,7 @@ function render(state: EditorState, tree: Root, focused: boolean) {
     if ("children" in node) node.children.forEach(visit);
   }
   tree.children.forEach(visit);
-  return Decoration.set(parts, true);
+  return { decorations: Decoration.set(parts, true), atoms: Decoration.set(atoms, true), editing: active };
 }
 
 const focusEffect = StateEffect.define<boolean>();
@@ -134,16 +172,23 @@ function protectFormats(tr: Transaction) {
 export const liveMarkdown = StateField.define({
   create(state) {
     const tree = parseAnnotation(state.doc.toString());
-    return { tree, focused: false, decorations: render(state, tree, false) };
+    return { tree, focused: false, ...render(state, tree, false) };
   },
   update(previous, transaction) {
     const focused = transaction.effects.find(effect => effect.is(focusEffect))?.value ?? previous.focused;
     if (!transaction.docChanged && !transaction.selection && focused === previous.focused) return previous;
     const tree = transaction.docChanged ? parseAnnotation(transaction.newDoc.toString()) : previous.tree;
-    return { tree, focused, decorations: render(transaction.state, tree, focused) };
+    const selection = transaction.newSelection.main;
+    const editing = transaction.effects.find(effect => effect.is(editFormula))?.value ?? previous.editing;
+    if (!transaction.docChanged && editing == null && !selection.empty &&
+        !transaction.startState.selection.main.empty && focused === previous.focused) return previous;
+    return { tree, focused, ...render(transaction.state, tree, focused, editing) };
   },
   provide: field => [
     EditorView.decorations.from(field, value => value.decorations),
+    mathMouseSelection,
+    EditorView.atomicRanges.of(view => view.dom.hasAttribute("data-selecting-formula")
+      ? Decoration.none : view.state.field(field).atoms),
     EditorState.transactionFilter.of(protectFormats),
     EditorView.focusChangeEffect.of((_state, value) => focusEffect.of(value)),
   ],
