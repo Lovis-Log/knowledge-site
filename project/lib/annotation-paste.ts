@@ -256,7 +256,8 @@ function visualText(node: Node, state: Rebuild): string {
 // Standard MathML and MathJax's accessibility layer are often all that
 // survives a copy from a document viewer. Preserve the explicit structure.
 function mathML(element: Element): string {
-  const tag = element.localName.toLowerCase();
+  // tagName retains Office's m: prefix even in namespace-aware parsers.
+  const tag = element.tagName.toLowerCase();
   if (tag === "annotation" || tag === "annotation-xml" || skipTags.has(tag) || /^(m|w):\w*pr$/.test(tag)) return "";
   if (!element.children.length) return (element.textContent ?? "").trim().replace(/−/g, "-");
   const parts = Array.from(element.children, mathML).filter(Boolean);
@@ -282,7 +283,7 @@ function mathML(element: Element): string {
  * Without a source the visual layer is rebuilt, then flattened if unsure.
  */
 function renderMath(element: Element) {
-  let math: Element | null = ["math", "m:omath"].includes(element.localName.toLowerCase()) ? element : element.querySelector("math");
+  let math: Element | null = ["math", "m:omath"].includes(element.tagName.toLowerCase()) ? element : element.querySelector("math");
   const embedded = element.getAttribute("data-mathml");
   if (!math && embedded) {
     const template = document.createElement("template");
