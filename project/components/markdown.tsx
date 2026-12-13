@@ -3,6 +3,8 @@ import { memo, type ReactNode } from "react";
 import katex from "katex";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
+import remarkBreaks from "remark-breaks";
+import { remarkAnnotationFormat } from "@/lib/annotation-format";
 import rehypeHighlight from "rehype-highlight";
 import rehypeSlug from "rehype-slug";
 import type { Lang } from "@/content/types";
@@ -179,7 +181,7 @@ const annotationComponents: Options["components"] = {
 export function AnnotationMarkdown({ markdown }: { markdown: string }) {
   return (
     <ReactMarkdown
-      remarkPlugins={[remarkGfm, remarkMath]}
+      remarkPlugins={[remarkGfm, remarkMath, remarkAnnotationFormat, remarkBreaks]}
       rehypePlugins={[[rehypeHighlight, { detect: false, ignoreMissing: true }]]}
       components={annotationComponents}
     >

@@ -73,6 +73,10 @@ test("registration and recovery offer to send the first code before an address i
       const button = document.querySelector(".codeRow button");
       assert.match(button!.textContent!, /发送验证码/);
       assert.match(button!.textContent!, /Send code/);
+      if (view === "reset-password") {
+        assert.doesNotMatch(document.body.textContent!, /凭据|credential/i);
+        assert.equal(document.querySelector('input[name="token"]'), null);
+      }
     });
   }
 });

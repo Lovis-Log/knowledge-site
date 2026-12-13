@@ -6,7 +6,6 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  type ClipboardEvent,
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
@@ -15,6 +14,8 @@ import { annotationMarkdownLimit, annotationTitleLimit } from "@/lib/reading-ann
 import type { AnnotationExcerptPart } from "@/lib/reading-annotation-anchor";
 import { uiLabel } from "@/lib/ui-language";
 import { AnnotationMarkdown, MathFormula } from "./markdown";
+import AnnotationEditor from "./annotation-editor";
+import { trackAnnotationSelection } from "./annotation-selection";
 import { UiText } from "./ui-text";
 import styles from "./reading-annotation-panel.module.css";
 
@@ -93,23 +94,20 @@ function SourceQuote({ parts, excerpt }: { parts?: readonly AnnotationExcerptPar
   }) : excerpt?.trim() || "…"}</blockquote>;
 }
 
-function pasteCodeBlocks(plain: string, html: string) {
-  if (!html || !/<pre\b/i.test(html) || /^[ \t]*(?:```|~~~)/m.test(plain)) return plain;
-  const document = new DOMParser().parseFromString(html, "text/html");
-  let start = 0;
-  let result = "";
-  for (const pre of document.querySelectorAll("pre")) {
-    const code = pre.querySelector("code");
-    const source = (code ?? pre).textContent?.replace(/\r\n/g, "\n").trimEnd();
-    if (!source) continue;
-    const offset = plain.indexOf(source, start);
-    if (offset < 0) continue;
-    const lang = code?.className.match(/(?:^|\s)language-([\w+-]+)/)?.[1] ?? "";
-    const fence = "`".repeat(Math.max(3, ...[...(source.matchAll(/`+/g))].map(([ticks]) => ticks.length + 1)));
-    result += plain.slice(start, offset) + `\n\n${fence}${lang}\n${source}\n${fence}\n\n`;
-    start = offset + source.length;
+function AnnotationTitle({ item }: { item: AnnotationPanelItem }) {
+  if (!item.title && item.original?.length) {
+    return item.original.map((part, i) => part.kind === "math"
+      ? <MathFormula key={i} tex={part.text} /> : part.text);
   }
-  return result + plain.slice(start);
+  const title = item.title || item.excerpt.trim() || "…";
+  const pattern = /(?<!\\)(\${1,2})(.+?)\1|\\\((.+?)\\\)|\\\[(.+?)\\\]/g;
+  const parts = [];
+  let at = 0;
+  for (const match of title.matchAll(pattern)) {
+    parts.push(title.slice(at, match.index), <MathFormula key={match.index} tex={match[2] ?? match[3] ?? match[4]} />);
+    at = match.index + match[0].length;
+  }
+  return [...parts, title.slice(at)];
 }
 
 export function ReadingAnnotationPanel({
@@ -144,7 +142,6 @@ export function ReadingAnnotationPanel({
   const [previewing, setPreviewing] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const activeRef = useRef<HTMLButtonElement>(null);
   const confirmRef = useRef<HTMLButtonElement>(null);
   const drag = useRef<Drag>(undefined);
@@ -204,9 +201,12 @@ export function ReadingAnnotationPanel({
   useLayoutEffect(() => {
     if (!ready) return;
     const panel = panelRef.current;
-    if (isEdit && !mobile) textareaRef.current?.focus({ preventScroll: true });
-    else if (!panel?.contains(document.activeElement)) panel?.focus({ preventScroll: true });
+    if (!panel?.contains(document.activeElement)) panel?.focus({ preventScroll: true });
   }, [ready, isEdit, mobile]);
+
+  useEffect(() => {
+    if (ready && panelRef.current) return trackAnnotationSelection(panelRef.current);
+  }, [ready]);
 
   useEffect(() => {
     function keyDown(event: KeyboardEvent) {
@@ -255,7 +255,7 @@ export function ReadingAnnotationPanel({
   useLayoutEffect(() => {
     const body = bodyRef.current;
     const field = document.activeElement;
-    if (!keyboard || !body || !field?.matches("textarea, input") || !body.contains(field)) return;
+    if (!keyboard || !body || !field?.matches("[contenteditable], input") || !body.contains(field)) return;
     const bounds = body.getBoundingClientRect();
     const rect = field.getBoundingClientRect();
     if (rect.bottom > bounds.bottom - 8 || rect.top < bounds.top + 8) {
@@ -318,24 +318,6 @@ export function ReadingAnnotationPanel({
     buttons[next]?.focus();
   }
 
-  function saveShortcut(event: ReactKeyboardEvent<HTMLTextAreaElement>) {
-    if (!(event.metaKey || event.ctrlKey) || event.key !== "Enter" ||
-      event.nativeEvent.isComposing || event.keyCode === 229) return;
-    event.preventDefault();
-    if (canSave) { onSave(); setPreviewing(false); }
-  }
-
-  function paste(event: ClipboardEvent<HTMLTextAreaElement>) {
-    const plain = event.clipboardData.getData("text/plain").replace(/\r\n/g, "\n");
-    const formatted = pasteCodeBlocks(plain, event.clipboardData.getData("text/html"));
-    if (formatted === plain) return;
-    event.preventDefault();
-    const field = event.currentTarget;
-    const caret = field.selectionStart + formatted.length;
-    onChange(markdown.slice(0, field.selectionStart) + formatted + markdown.slice(field.selectionEnd));
-    requestAnimationFrame(() => field.setSelectionRange(caret, caret));
-  }
-
   function recordUnoccludedHeight() {
     if (!keyboard) unoccludedHeight.current = Math.max(unoccludedHeight.current, visibleHeight);
   }
@@ -390,7 +372,7 @@ export function ReadingAnnotationPanel({
                   <button type="button" className={styles.item} ref={item.id === activeId ? activeRef : undefined}
                     aria-expanded={open} aria-controls={itemDetailsId}
                     onClick={() => { if (confirming !== item.id) setConfirming(undefined); onSelect(item.id); }}>
-                    <span className={styles.excerpt}>{item.title || item.excerpt.trim() || "…"}</span>
+                    <span className={styles.excerpt} data-annotation-title=""><AnnotationTitle item={item} /></span>
                     <span className={styles.meta}>
                       {date && <time dateTime={date.toISOString()}><UiText zh={dateZh.format(date)} en={dateEn.format(date)} /></time>}
                       {showView && <UiText zh={zhView} en={enView} />}
@@ -454,21 +436,19 @@ export function ReadingAnnotationPanel({
               </div>
             </div>
             <div className={styles.editor}>
-              {previewing ? (markdown.trim() ? (
+              {previewing && (markdown.trim() ? (
                 <div className={`${styles.markdownBody} ${styles.previewBody}`}><AnnotationMarkdown markdown={markdown} /></div>
               ) : (
                 <p className={styles.empty}><UiText zh="还没有内容可预览。" en="Nothing to preview yet." /></p>
-              )) : (
-                <div className={styles.field}>
-                  <label className={styles.label} htmlFor={markdownId}>
-                    <UiText zh="批注内容（支持 Markdown 与公式）" en="Annotation (Markdown and math supported)" />
-                  </label>
-                  <textarea ref={textareaRef} id={markdownId} className={styles.textarea} value={markdown}
-                    rows={5} spellCheck aria-describedby={counterId} aria-invalid={overLimit}
-                    onFocus={recordUnoccludedHeight} onPaste={paste}
-                    onChange={(event) => onChange(event.target.value)} onKeyDown={saveShortcut} />
-                </div>
-              )}
+              ))}
+              <div className={styles.field} hidden={previewing}>
+                <span className={styles.label} id={markdownId}>
+                  <UiText zh="批注内容（支持 Markdown 与公式）" en="Annotation (Markdown and math supported)" />
+                </span>
+                <AnnotationEditor value={markdown} label={markdownId} counter={counterId} invalid={overLimit}
+                  autoFocus={!mobile} onFocus={recordUnoccludedHeight} onChange={onChange}
+                  onSave={() => { if (canSave) { onSave(); setPreviewing(false); } }} />
+              </div>
               <div className={overLimit ? styles.counterOver : styles.counter} id={counterId} aria-live={overLimit ? "polite" : undefined}>
                 <UiText zh={`${bytes} / ${annotationMarkdownLimit} 字节`} en={`${bytes} / ${annotationMarkdownLimit} bytes`} />
               </div>

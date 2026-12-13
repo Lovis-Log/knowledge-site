@@ -195,7 +195,7 @@ export function drawMathHighlights(layers: MathHighlightLayers, marks: readonly 
       const node = range.startContainer;
       const element = node instanceof Element ? node : node.parentElement;
       const formula = element?.closest<HTMLElement>(".katex-display");
-      const container = formula ?? element?.closest<HTMLElement>(textBlock);
+      const container = formula ?? element?.closest<HTMLElement>(textBlock + ", [data-annotation-title], .annotation-md-heading");
       if (!container) continue;
       let group = byBlock.get(container);
       if (!group) {

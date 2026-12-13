@@ -1,4 +1,5 @@
 .panel {
+  --note-red: #b52132;
   --annotation-danger: #8f2d3b;
   --annotation-danger-soft: rgba(143, 45, 59, 0.08);
 
@@ -601,8 +602,11 @@
   min-height: min-content;
 }
 
+.field[hidden] { display: none; }
+
 .floating .textarea {
   flex: 1 1 auto;
+  height: 0;
   max-height: none;
 }
 
@@ -619,22 +623,22 @@
 }
 
 .textarea {
-  display: block;
+  display: flex;
+  min-width: 0;
   width: 100%;
   min-height: 125px;
   max-height: 45dvh;
-  padding: 12px 13px;
+  overflow: hidden;
   border: 1px solid var(--line-strong);
   border-radius: 11px;
   background: var(--paper);
   color: var(--ink);
-  font: 0.9rem/1.75 var(--sans);
+  font: 0.94rem/1.85 var(--sans);
   outline: none;
-  resize: vertical;
   transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
 }
 
-.textarea:focus {
+.textarea:focus-within {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
@@ -642,6 +646,73 @@
 .textarea[aria-invalid="true"] {
   border-color: var(--annotation-danger);
   box-shadow: 0 0 0 3px var(--annotation-danger-soft);
+}
+
+:global(html[data-theme="dark"]) .panel { --note-red: #ff8286; }
+.textarea :global(.cm-editor) { width: 100%; min-height: 0; outline: none; }
+.textarea :global(.cm-scroller) { font: inherit; overscroll-behavior: contain; scrollbar-width: thin; }
+.textarea :global(.cm-content) { padding: 10px 0; caret-color: var(--ink); }
+.textarea :global(.cm-line) { padding: 0 12px; }
+.textarea :global(.cm-cursor) { border-left-color: var(--ink); }
+.textarea :global(.cm-editor .cm-selectionBackground) { background: var(--accent-soft) !important; }
+.textarea :global(.cm-focused .cm-selectionBackground) { background: rgba(207, 155, 65, .4) !important; }
+.textarea :global(.annotation-formula) { display: inline-block; max-width: 100%; cursor: text; }
+.textarea :global(.annotation-formula:has(.katex-display)) { display: inline-block; width: 100%; vertical-align: middle; }
+.textarea :global(.katex-display) { margin: 0; padding: .25em 0; overflow-x: auto; overflow-y: hidden; }
+.textarea :global(.katex-display > .katex) { width: max-content; min-width: 100%; }
+.textarea :global(.annotation-heading) { font-family: var(--serif); font-weight: 700; }
+.textarea :global(.annotation-h1) { font-size: 1.14rem; }
+.textarea :global(.annotation-h2) { font-size: 1.04rem; }
+.textarea :global(.annotation-list) { text-indent: -1em; padding-inline-start: calc(12px + 1em); }
+.textarea :global(.annotation-quote) { border-left: 3px solid var(--rule); color: var(--muted); }
+.textarea :global(.annotation-emphasis) { font-style: italic; }
+.textarea :global(.annotation-delete) { text-decoration: line-through; }
+.textarea :global(.annotation-link) { color: var(--accent); text-decoration: underline; }
+.textarea :global(.annotation-source),
+.textarea :global(.annotation-code),
+.textarea :global(.annotation-code-line) { font-family: var(--mono); font-size: .9em; }
+.textarea :global(.annotation-code),
+.textarea :global(.annotation-code-line) { background: color-mix(in srgb, var(--code-bg) 55%, transparent); }
+.panel :global(.annotation-large) { font-size: 1.25em; }
+.panel :global(.annotation-bold),
+.textarea :global(.annotation-strong) { font-weight: 700; }
+.panel :global(.annotation-red) { color: var(--note-red); }
+
+.panel :global(.katex-mathml) { -webkit-user-select: none; user-select: none; }
+.panel :global(.katex-html *)::selection { background: transparent; color: currentColor; }
+.panel :global(:has(> .reading-math-highlight)) { position: relative; isolation: isolate; }
+.panel :global(.reading-math-highlight) { fill: rgba(207, 155, 65, .4); }
+
+.formatBar {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  transform: translateX(-50%);
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--page-sheet);
+  box-shadow: var(--lift-1);
+}
+.formatBar button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:global(html body) .formatBar button:is(:hover, :active, [aria-pressed="true"]) {
+  translate: none;
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: none;
 }
 
 .counter {

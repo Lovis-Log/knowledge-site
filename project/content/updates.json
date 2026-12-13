@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-12-13",
+    "version": "1.11.36",
+    "features": [
+      {
+        "zh": "批注边写边排版，按一次回车即可换行。选中文字可放大、加粗或标红，标题和粘贴的 AI 回答也能显示公式。",
+        "en": "Annotations now format as you type. Press Enter for a new line, or select text to enlarge it, make it bold or turn it red. Formulas also display in titles and pasted AI replies."
+      },
+      {
+        "zh": "找回密码时，只需使用绑定邮箱接收验证码。",
+        "en": "Reset your password with a code sent to your linked email."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-13",
     "version": "1.11.35",
     "features": [
       {

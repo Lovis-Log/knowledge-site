@@ -111,8 +111,8 @@ export function AuthFlow({ view, next, standalone = false }: {
     <p className={styles.authSub}>
       {login ? <UiText zh={legacy ? "登录系统已升级。请先用原用户名和密码登录，再绑定邮箱。" : "用邮箱登录，进入书库并同步阅读记录。"}
         en={legacy ? "We’ve upgraded sign-in. Use your original username and password, then link an email." : "Sign in with email to read and sync your progress."} /> :
-        reset ? <UiText zh={legacy ? "输入管理员发给你的一次性凭据。" : "用绑定邮箱接收验证码，设置新密码。"}
-          en={legacy ? "Enter the one-time credential from the administrator." : "Request a code at your linked email to set a new password."} /> :
+        reset ? <UiText zh="用绑定邮箱接收验证码，设置新密码。"
+          en="Request a code at your linked email to set a new password." /> :
           <UiText zh="用邮箱注册，并设置对外显示的用户名。" en="Sign up with an email and choose a public username." />}
     </p>
     {error && <p className={styles.formError} role="alert">{error}</p>}
@@ -126,15 +126,11 @@ export function AuthFlow({ view, next, standalone = false }: {
         <input id="lm-email" name="email" type="email" required maxLength={254} defaultValue={email} autoComplete="username"
           autoCapitalize="none" spellCheck={false} />
       </div>}
-      {!login && !legacy && <EmailCodeFields purpose={reset ? "reset" : "register"} defaultEmail={email} fieldClassName={styles.field} disabled={busy} />}
+      {!login && <EmailCodeFields purpose={reset ? "reset" : "register"} defaultEmail={email} fieldClassName={styles.field} disabled={busy} />}
       {(login && legacy || mode === "register") && <div className={styles.field}>
         <label htmlFor="lm-username"><UiText zh="用户名" en="Username" /></label>
         <input id="lm-username" name="username" required minLength={3} maxLength={32} pattern="[a-zA-Z0-9_]{3,32}"
           autoComplete={login ? "username" : "off"} autoCapitalize="none" spellCheck={false} />
-      </div>}
-      {reset && legacy && <div className={styles.field}>
-        <label htmlFor="lm-reset-credential"><UiText zh="一次性凭据" en="Reset credential" /></label>
-        <input id="lm-reset-credential" name="token" required minLength={64} maxLength={64} autoComplete="off" spellCheck={false} />
       </div>}
       <div className={styles.field}>
         <label htmlFor="lm-password"><UiText zh={reset ? "新密码" : "密码"} en={reset ? "New password" : "Password"} /></label>
@@ -155,10 +151,9 @@ export function AuthFlow({ view, next, standalone = false }: {
       {login ? modeLink("register", { zh: "注册账号", en: "Create an account" }) : modeLink("login", { zh: "返回登录", en: "Back to sign in" })}
     </div>
     {login && <div className={styles.switch}>{modeLink("reset-password", { zh: "忘记密码？", en: "Forgot password?" })}</div>}
-    {(login || reset) && <div className={styles.switch}>
+    {login && <div className={styles.switch}>
       <button type="button" disabled={busy} onClick={() => { setLegacy(!legacy); setError(""); setAccountStatus(""); setNotice(null); }}>
-        {login ? <UiText zh={legacy ? "使用邮箱登录" : "使用旧用户名登录"} en={legacy ? "Sign in with email" : "Sign in with a legacy username"} /> :
-          <UiText zh={legacy ? "使用邮箱找回" : "使用管理员重置凭据"} en={legacy ? "Reset by email" : "Use an administrator reset credential"} />}
+        <UiText zh={legacy ? "使用邮箱登录" : "使用旧用户名登录"} en={legacy ? "Sign in with email" : "Sign in with a legacy username"} />
       </button>
     </div>}
   </div>;
