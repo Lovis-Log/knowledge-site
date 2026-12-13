@@ -13,29 +13,33 @@ test("campus course keeps explicit course and homework groups with independent n
     book.groups?.map((group) => group.heading),
     ["课程目录", "作业目录"],
   );
-  assert.equal(book.chapters.length, 36);
+  assert.equal(book.chapters.length, 38);
 
   const courses = book.chapters.filter((chapter) => chapter.group === "course");
   const homework = book.chapters.filter((chapter) => chapter.group === "homework");
-  assert.equal(courses.length, 25);
-  assert.equal(homework.length, 11);
+  assert.equal(courses.length, 26);
+  assert.equal(homework.length, 12);
   assert.equal(courses[0].slug, "00-course-introduction");
-  assert.equal(courses.at(-1)?.slug, "24-definite-integrals");
-  assert.equal(chapterNumberLabel(courses.at(-1)!), "24");
+  assert.equal(courses.at(-1)?.slug, "25-fundamental-theorem-of-calculus");
+  assert.equal(chapterNumberLabel(courses.at(-1)!), "25");
   assert.equal(getAdjacentChapters(book.slug, "23-indefinite-integrals").next?.slug, "24-definite-integrals");
+  assert.equal(getAdjacentChapters(book.slug, "24-definite-integrals").next?.slug, "25-fundamental-theorem-of-calculus");
   assert.equal(chapterNumberLabel(courses[0]), "00");
   assert.deepEqual(
     homework.map((chapter) => chapterNumberLabel(chapter)),
-    ["01", "02", "03", "04", "05", "06", "07", "测验", "08", "测验 1", "阶段测试"],
+    ["01", "02", "03", "04", "05", "06", "07", "测验", "08", "测验 1", "阶段测试", "09"],
   );
   // The file order stays stable in `number`, but homework never reads as chapter 24.
   assert.deepEqual(
     homework.map((chapter) => chapter.number),
-    [24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 35],
+    [24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 35, 37],
   );
   assert.equal(homework[7].slug, "31-classroom-quiz");
   assert.equal(homework[8].slug, "32-homework-08");
   assert.equal(chapterHeading(homework[8], book.groups), "作业 08");
+  const homework9 = homework.at(-1)!;
+  assert.equal(homework9.slug, "37-homework-09");
+  assert.equal(chapterHeading(homework9, book.groups), "作业 09");
   assert.equal(chapterHeading(homework[0], book.groups), "作业 01");
   assert.equal(chapterHeading(courses[1], book.groups), "课程 01");
   assert.equal(chapterPagerLabel(homework[0], book.groups), "作业 01");
