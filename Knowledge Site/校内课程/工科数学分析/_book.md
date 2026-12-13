@@ -4,10 +4,10 @@ title: "工科数学分析"
 subtitle: "大一"
 coverImage: /covers/editorial-campus-mathematical-analysis-v1.webp
 description: "大一工科数学分析课程的课堂笔记。"
-longDescription: "整理工科数学分析第一学期的课堂内容，从集合与实数集讲到极限、连续、一元微分与定积分，保留课堂例题、证明、作业和测验解析，供复习与查阅。"
+longDescription: "整理工科数学分析第一学期的课堂内容，从集合与实数集讲到极限、连续、一元微分与定积分，保留课堂例题、证明、作业和测验解析。原始课件与作业可从各篇开头的「来源」打开。"
 category: "campus-courses"
 studyPeriod: "大一"
-updatedAt: "2026-12-07"
+updatedAt: "2026-12-13"
 content_type: "reference"
 groups:
   - id: "course"

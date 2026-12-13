@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-13",
+    "version": "1.11.37",
+    "features": [],
+    "content": [
+      {
+        "title": "工科数学分析 · 微积分基本定理与第 9 次作业 / Engineering Mathematical Analysis · Fundamental Theorem of Calculus and Homework 9",
+        "href": "/books/campus-mathematical-analysis/",
+        "kind": "新增 / Added"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
     "version": "1.11.36",
     "features": [
       {
