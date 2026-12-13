@@ -3269,8 +3269,12 @@ html.lm-modal-open {
 .account-avatar{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:50%;color:#fff;font:600 15px/1 var(--font-sans, sans-serif);user-select:none}
 .account-avatar--large{width:64px;height:64px;font-size:30px}
 .account-settings{max-width:760px;padding-bottom:80px;overflow-x:clip}
-.account-settings__identity{display:flex;align-items:center;gap:18px;margin:28px 0 16px}
+.account-settings__identity{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;margin:28px 0 16px}
+.account-settings__identity-text{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;min-width:0}
 .account-settings__identity strong{min-width:0;overflow-wrap:anywhere}
+.account-settings__identity-email{min-width:0;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.account-settings__identity-email bdi{font-weight:700}
+.account-settings__visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .account-settings__identity .account-settings__signout{display:inline-flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
 .account-settings__actions{display:flex;gap:8px;margin-top:16px}
 .account-settings fieldset{border:0;padding:0;margin:0;min-width:0}
@@ -3278,7 +3282,12 @@ html.lm-modal-open {
 .account-settings input:focus{translate:0 -2px;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),var(--lift-1)}
 @media(hover:hover){.account-settings input:hover:not(:disabled){translate:0 -2px;box-shadow:var(--lift-1);border-color:var(--accent)}}
 @media(prefers-reduced-motion:reduce){.account-settings input,.account-settings input:hover:not(:disabled),.account-settings input:focus{translate:none;transition:none}}
-@media(max-width:480px){.account-settings__identity{gap:12px}.account-settings__identity strong{flex:1}.account-settings__identity .account-settings__signout{font-size:.8rem;padding-inline:10px}}
+@media(max-width:480px){
+  .account-settings__identity{gap:8px 12px}
+  .account-settings__identity-text{display:contents}
+  .account-settings__identity-email{grid-column:1/-1}
+  .account-settings__identity .account-settings__signout{grid-area:1/3;font-size:.8rem;padding-inline:10px}
+}
 .account-settings input:focus-visible,.account-settings button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .account-settings button{min-height:44px;margin-left:0}
 .account-settings__danger button[type=submit]{color:#922e38;border-color:#c79997;background:#f0dedb}

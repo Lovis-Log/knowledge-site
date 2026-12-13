@@ -180,9 +180,9 @@ export function LandingPage() {
           <p className={styles.heroDescription} data-landing-entry style={{ animationDelay: "160ms" }}><UiText {...copy.heroDescription} /></p>
           <div className={styles.actions} data-landing-entry style={{ animationDelay: "220ms" }}>
             {entrance(styles.primary)}
-            {!signedIn && <LandingLibraryLink href="/register/" className={styles.registerLink} onOpen={(_, trigger) => {
+            <LandingLibraryLink href="/register/" className={styles.registerLink} onOpen={(_, trigger) => {
               setAuth({ view: "register", trigger, next: "/library/" });
-            }}><UiText {...copy.createAccount} /></LandingLibraryLink>}
+            }}><UiText {...copy.createAccount} /></LandingLibraryLink>
           </div>
           <noscript><p><a href="/login/"><UiText zh="登录" en="Sign in" /></a></p></noscript>
         </div>
@@ -260,7 +260,7 @@ export function LandingPage() {
             <div><h2><UiText {...copy.closingTitle} /></h2><p><UiText {...copy.closingDescription} /></p></div>
             <div className={styles.actions}>
               {entrance(styles.goldButton)}
-              {!signedIn && <button type="button" className={styles.lightAction} onClick={(event) => setAuth({ view: "register", trigger: event.currentTarget })}><UiText {...copy.join} /><Arrow /></button>}
+              <button type="button" className={styles.lightAction} onClick={(event) => setAuth({ view: "register", trigger: event.currentTarget })}><UiText {...copy.join} /><Arrow /></button>
             </div>
           </div>
           <div className={styles.footerWordmark} aria-hidden="true">LovisMind<span>↗</span></div>

@@ -6,6 +6,11 @@ import { createRoot } from "react-dom/client";
 import { Window } from "happy-dom";
 
 const css = registerHooks({
+  resolve(specifier, context, next) {
+    if (specifier === "next/font/local")
+      return { shortCircuit: true, url: "data:text/javascript,export default () => ({variable:'test-font'})" };
+    return next(specifier, context);
+  },
   load(url, context, next) {
     if (/\.module\.css(?:\?|$)/.test(url)) {
       return { format: "module", shortCircuit: true, source: "export default new Proxy({}, {get: (_, key) => key});" };
@@ -13,9 +18,10 @@ const css = registerHooks({
     return next(url, context);
   },
 });
-const [{ AuthScreen }, { AuthModal }] = await Promise.all([
+const [{ AuthScreen }, { AuthModal }, { LandingPage }] = await Promise.all([
   import("../../components/landing/auth-screen"),
   import("../../components/landing/auth-modal"),
+  import("../../components/landing/landing-page"),
 ]);
 css.deregister();
 
@@ -24,6 +30,7 @@ async function withDom(run: (window: Window, render: (node: ReactNode) => Promis
   const globals = {
     window, document: window.document, location: window.location, HTMLElement: window.HTMLElement,
     MutationObserver: window.MutationObserver, IS_REACT_ACT_ENVIRONMENT: true,
+    self: window, matchMedia: () => ({ matches: true, addEventListener() {}, removeEventListener() {} }),
   };
   const previous = Object.keys(globals).map((key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)] as const);
   for (const [key, value] of Object.entries(globals)) Object.defineProperty(globalThis, key, { configurable: true, value });
@@ -41,6 +48,23 @@ async function withDom(run: (window: Window, render: (node: ReactNode) => Promis
     }
   }
 }
+
+test("the same registration link stays available when the landing session resolves", async (t) => {
+  const session = Promise.withResolvers<Response>();
+  t.mock.method(globalThis, "fetch", () => session.promise);
+  await withDom(async ({ document }, render) => {
+    Object.defineProperty(document, "fonts", { value: { ready: Promise.resolve() } });
+    await render(createElement(LandingPage));
+    const link = document.querySelector('#top a[href^="/register"]');
+    assert.ok(link);
+    assert.match(link.textContent!, /创建账号/);
+    assert.match(document.querySelector("#landing-account-entry")!.textContent!, /登录/);
+    await act(async () => session.resolve(Response.json({ user: { username: "reader" } })));
+    assert.match(document.querySelector("#landing-account-entry")!.textContent!, /书库/);
+    assert.equal(document.querySelector('#top a[href^="/register"]'), link);
+    assert.match(document.querySelector("#entrance")!.textContent!, /邮箱注册/);
+  });
+});
 
 test("the standalone login page reuses the modal form and keeps registration and reset routes", async () => {
   await withDom(async (window, render) => {

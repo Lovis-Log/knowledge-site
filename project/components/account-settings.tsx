@@ -139,7 +139,14 @@ export function AccountSettings() {
     {error && <p role="alert">{error}</p>}{notice && <p role="status">{notice}</p>}
     {!settings ? error ? <button type="button" onClick={() => { setError(''); setAttempt(value => value + 1); }}><UiText zh="重新加载" en="Retry" /></button> : <RocketLoader /> : <>
       <div className="account-settings__identity">
-        <AccountAvatar username={settings.username} large /><strong>{settings.username}</strong>
+        <AccountAvatar username={settings.username} large />
+        <div className="account-settings__identity-text">
+          <strong>{settings.username}</strong>
+          {settings.email && <span className="account-settings__identity-email">
+            <span className="account-settings__visually-hidden"><UiText zh="登录邮箱" en="Sign-in email" /></span>
+            <bdi>{settings.email}</bdi>
+          </span>}
+        </div>
         <button ref={signOutButton} type="button" className="account-settings__signout" aria-haspopup="dialog" aria-disabled={busy !== null} onClick={() => {
           if (lock.current) return;
           setSignOutError('');
@@ -177,7 +184,6 @@ export function AccountSettings() {
           </fieldset>
         </form>
       </section>}
-      {settings.email && <p className="account-settings__email"><UiText zh="登录邮箱" en="Sign-in email" /> <bdi>{settings.email}</bdi></p>}
       {panels.map(({ id }) => <div key={id} id={`account-panel-${id}`} className="account-settings__disclosure"
         role="region" aria-labelledby={`account-trigger-${id}`} hidden={panel !== id}
         data-panel-slide={panel === id && panelMotion ? panelMotion : undefined}>

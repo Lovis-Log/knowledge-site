@@ -67,8 +67,8 @@ export function EmailCodeFields({ purpose, defaultEmail, fieldClassName, disable
       </div>
     </div>
     {error ? <p className={styles.status} role="alert">{error}</p> : sentTo && email === sentTo && <p className={styles.status} role="status">
-      <UiText zh={purpose === "reset" ? "若此邮箱已绑定可用账号，请查收验证码。" : "请查收验证码，也可查看垃圾邮件。"}
-        en={purpose === "reset" ? "If an active account uses this email, check your inbox for a code." : "Check your inbox and spam folder for the code."} />
+      <UiText zh={`${purpose === "reset" ? "若此邮箱已绑定可用账号，" : ""}请查收验证码，如长时间未收到请检查是否被误认为垃圾邮件。`}
+        en={`${purpose === "reset" ? "If an active account uses this email, check" : "Check"} your inbox for the code. If it doesn’t arrive soon, check your spam folder.`} />
     </p>}
   </>;
 }
