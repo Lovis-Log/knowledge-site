@@ -1,4 +1,5 @@
 import { connect } from "cloudflare:sockets";
+import { buildVerificationMessage, type VerificationPurpose } from "./verification-mail";
 
 const encoder = new TextEncoder();
 
@@ -16,9 +17,19 @@ export async function sendVerificationMail(
   sender: string,
   authorizationCode: string,
   recipient: string,
-  purpose: "register" | "reset" | "bind",
+  purpose: VerificationPurpose,
   code: string,
 ) {
+  const message = buildVerificationMessage({
+    from: sender,
+    to: recipient,
+    purpose,
+    code,
+    date: new Date(),
+    boundary: `lovismind-${crypto.randomUUID()}`,
+    messageId: `${crypto.randomUUID()}@${sender.slice(sender.indexOf("@") + 1)}`,
+  });
+
   const socket = connect({ hostname: "smtp.163.com", port: 465 }, { secureTransport: "on", allowHalfOpen: false });
   const reader = socket.readable.getReader();
   const writer = socket.writable.getWriter();
@@ -53,26 +64,6 @@ export async function sendVerificationMail(
     await expect(...statuses);
   }
 
-  const label = {
-    register: "注册 / Sign up",
-    reset: "重置密码 / Reset password",
-    bind: "绑定邮箱 / Link email",
-  }[purpose];
-  const payload = base64(`${label}\r\n\r\n验证码 / Verification code: ${code}\r\n\r\n10 分钟内有效。若非本人操作，请忽略此邮件。\r\nValid for 10 minutes. If you did not request this code, you can ignore this email.\r\n`);
-  const message = [
-    `From: LovisMind <${sender}>`,
-    `To: <${recipient}>`,
-    `Subject: =?UTF-8?B?${base64(`LovisMind ${label}`)}?=`,
-    `Date: ${new Date().toUTCString().replace(/GMT$/, "+0000")}`,
-    `Message-ID: <${crypto.randomUUID()}@163.com>`,
-    "MIME-Version: 1.0",
-    "Content-Type: text/plain; charset=UTF-8",
-    "Content-Transfer-Encoding: base64",
-    "",
-    ...(payload.match(/.{1,76}/g) ?? []),
-    ".",
-  ].join("\r\n");
-
   const timeout = setTimeout(() => { void socket.close().catch(() => {}); }, 12_000);
   void socket.closed.catch(() => {});
   try {
@@ -85,7 +76,7 @@ export async function sendVerificationMail(
     await command("sender", `MAIL FROM:<${sender}>`, 250);
     await command("recipient", `RCPT TO:<${recipient}>`, 250, 251);
     await command("message", "DATA", 354);
-    await command("message", message, 250);
+    await command("message", `${message}\r\n.`, 250);
     await writer.write(encoder.encode("QUIT\r\n")).catch(() => {});
   } catch (error) {
     throw error instanceof SmtpDeliveryError ? error : new SmtpDeliveryError(stage);
