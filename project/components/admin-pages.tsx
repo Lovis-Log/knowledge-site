@@ -1,16 +1,18 @@
 "use client";
 import { RocketLoader } from "./rocket-loader";
 import { navigateDocument } from "@/components/navigation-feedback";
-import { useEffect, useState, useRef, type FormEvent } from "react";
+import { Fragment, useEffect, useState, useRef, type FormEvent } from "react";
 import { api, ApiError } from "@/lib/api";
 import { UiText } from "./ui-text";
 import { CopyButton } from "./copy-button";
 import { PageHeading } from "./page-heading";
 import { AdminNav } from "./admin-nav";
+import styles from "./admin-users.module.css";
 type User = {
   id: string;
   username: string;
-  email?: string | null;
+  email: string | null;
+  viaInvite?: number | null; // 1 when the account was created with an invite code
   nickname: string;
   reason: string;
   role: string;
@@ -40,32 +42,48 @@ const labels: Record<string, [string, string]> = {
   rejected: ["已拒绝", "Rejected"],
   disabled: ["已禁用", "Disabled"],
 };
+const actionLabels: Record<string, [string, string]> = {
+  approve: ["通过申请", "Approved"],
+  reject: ["拒绝申请", "Declined"],
+  disable: ["禁用账号", "Disabled"],
+  enable: ["重新启用", "Re-enabled"],
+  note: ["添加备注", "Note added"],
+  issue_reset: ["签发重置凭据", "Reset credential issued"],
+};
+// Keep the row mounted while its inline panel collapses.
+const panelCloseDelay = 260;
 function errorMessage(e: unknown) {
   return e instanceof Error ? e.message : "操作失败 / Request failed";
 }
 function date(seconds: number) {
   return new Date(seconds * 1000).toLocaleString();
 }
+function actionText(action: string) {
+  const [zh, en] = actionLabels[action] ?? [action, action];
+  return <UiText zh={zh} en={en} />;
+}
 export function AdminPage({ mode }: { mode: "users" | "invites" }) {
   const [users, setUsers] = useState<User[]>([]),
     [invites, setInvites] = useState<Invite[]>([]),
     [pending, setPending] = useState(0),
     [total, setTotal] = useState(0),
-    [page, setPage] = useState(1),
-    [status, setStatus] = useState("");
+    [page, setPage] = useState(1);
   const [summary, setSummary] = useState<{ accountCount: number; statusCounts: Record<string, number> } | null>(null);
   const [selected, setSelected] = useState<User | null>(null),
     [logs, setLogs] = useState<Review[]>([]),
     [note, setNote] = useState(""),
-    [secret, setSecret] = useState(""),
-    [secretKind, setSecretKind] = useState<"invite" | "reset">("invite");
+    [secret, setSecret] = useState("");
   const [noteOpen, setNoteOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
   const [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
     [loaded, setLoaded] = useState(false);
   const loadSequence = useRef(0),
     reviewSequence = useRef(0),
-    selectedRef = useRef<User | null>(null);
+    selectedRef = useRef<User | null>(null),
+    closeTimer = useRef<number | null>(null),
+    restoreFocusId = useRef<string | null>(null),
+    pageRef = useRef(1);
   function select(user: User | null) {
     selectedRef.current = user;
     setSelected(user);
@@ -80,6 +98,53 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
     }
     setError(errorMessage(e));
   }
+  function clearCloseTimer() {
+    if (closeTimer.current !== null) {
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  }
+  function finishClose() {
+    closeTimer.current = null;
+    setClosing(false);
+    setSelected(null);
+  }
+  function closeUser() {
+    if (!selectedRef.current) return;
+    clearCloseTimer();
+    // Invalidate log replies immediately: the panel is logically closed even
+    // while its closing transition is still running.
+    selectedRef.current = null;
+    reviewSequence.current++;
+    setClosing(true);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) finishClose();
+    else closeTimer.current = window.setTimeout(finishClose, panelCloseDelay);
+  }
+  function openUser(user: User) {
+    clearCloseTimer();
+    setClosing(false);
+    restoreFocusId.current = null;
+    select(user);
+    setNoteOpen(false);
+    setNote("");
+    setLogs([]);
+    setError("");
+    void loadLogs(user.id).catch((e) => {
+      if (selectedRef.current?.id === user.id) handleError(e);
+    });
+  }
+  function toggleUser(user: User) {
+    if (selectedRef.current?.id === user.id) closeUser();
+    else openUser(user);
+  }
+  function toggleNote() {
+    const next = !noteOpen;
+    if (next && !note.trim()) {
+      const saved = logs.find((log) => log.note.trim());
+      if (saved) setNote(saved.note);
+    }
+    setNoteOpen(next);
+  }
   async function load() {
     const sequence = ++loadSequence.current;
     if (mode === "users") {
@@ -89,7 +154,7 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
         accountCount: number;
         statusCounts: Record<string, number>;
         total: number;
-      }>(`/api/admin/users?status=${status}&page=${page}`);
+      }>(`/api/admin/users?page=${pageRef.current}`);
       if (sequence !== loadSequence.current) return;
       setUsers(result.users);
       setSummary({ accountCount: result.accountCount, statusCounts: result.statusCounts });
@@ -98,7 +163,7 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
     } else {
       const [result, counts] = await Promise.all([
         api<{ invites: Invite[]; total: number }>(
-          `/api/admin/invites?page=${page}`,
+          `/api/admin/invites?page=${pageRef.current}`,
         ),
         api<{ pendingCount: number }>("/api/admin/users?status=pending"),
       ]);
@@ -111,9 +176,17 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
   }
   useEffect(() => {
     let active = true;
+    pageRef.current = page;
+    restoreFocusId.current = null;
+    clearCloseTimer();
+    setClosing(false);
     setSecret("");
     setLoaded(false);
+    setUsers([]);
     select(null);
+    setLogs([]);
+    setNote("");
+    setNoteOpen(false);
     setError("");
     void load().catch((e) => {
       if (active) handleError(e);
@@ -123,8 +196,17 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
       loadSequence.current++;
       reviewSequence.current++;
       selectedRef.current = null;
+      clearCloseTimer();
     };
-  }, [mode, status, page]); // Every query is independently authorized by the backend.
+  }, [mode, page]); // Every query is independently authorized by the backend.
+  useEffect(() => {
+    // Return keyboard focus to the row once its action has finished, because
+    // the button that triggered the action was inside the collapsed region.
+    if (busy || !restoreFocusId.current) return;
+    const id = restoreFocusId.current;
+    restoreFocusId.current = null;
+    document.getElementById(`admin-user-toggle-${id}`)?.focus({ preventScroll: true });
+  }, [busy]);
   async function loadLogs(userId: string) {
     const sequence = ++reviewSequence.current;
     const result = await api<{ logs: Review[] }>(
@@ -134,21 +216,9 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
     if (sequence !== reviewSequence.current || selectedRef.current?.id !== userId) return;
     setLogs(result.logs);
   }
-  async function inspect(user: User) {
-    select(user);
-    setNoteOpen(false);
-    setNote("");
-    setLogs([]);
-    setError("");
-    try {
-      await loadLogs(user.id);
-    } catch (e) {
-      if (selectedRef.current?.id === user.id) handleError(e);
-    }
-  }
   async function act(action: string) {
-    const target = selected;
-    if (!target) return;
+    const target = selectedRef.current;
+    if (!target || busy) return;
     setBusy(true);
     setError("");
     try {
@@ -157,27 +227,38 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
         "PATCH",
         {
           action,
-          note,
+          note: action === "note" ? note : "",
           version: target.version,
         },
       );
       // Apply the server-issued version only to the panel still on screen, so
       // a late response cannot overwrite a newly selected account.
       const current = selectedRef.current;
-      if (current?.id !== target.id) return;
-      if (action === "note") {
-        select({ ...current, version: result.version, status: result.status });
-        await loadLogs(target.id);
-      } else {
-        select(null);
+      if (current?.id === target.id) {
+        if (action === "note") {
+          select({ ...current, version: result.version, status: result.status });
+          setNoteOpen(false);
+          restoreFocusId.current = "note-" + target.id;
+          // A failed history refresh must not hide a note that was saved, so
+          // report it and continue with the list reload below.
+          await loadLogs(target.id).catch((e) => handleError(e));
+        } else {
+          restoreFocusId.current = target.id;
+          closeUser();
+        }
+        setNote("");
       }
-      setNote("");
+      // Reload through the current page ref: an action that finishes after a
+      // pagination change must not repaint the previous page.
       await load();
     } catch (e) {
       if (e instanceof ApiError && e.code === "STALE_REVIEW") {
         // The panel version is stale; close it and load the fresh list instead
         // of offering a retry that would repeat the rejected write.
-        select(null);
+        if (selectedRef.current?.id === target.id) {
+          restoreFocusId.current = target.id;
+          closeUser();
+        }
         setNote("");
         await load().catch(() => undefined);
       }
@@ -186,26 +267,10 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
       setBusy(false);
     }
   }
-  async function issueReset() {
-    const target = selected;
-    if (!target) return;
-    setBusy(true);
-    setError("");
-    try {
-      const result = await api<{ token: string }>(
-        `/api/admin/users/${target.id}/reset-credential`,
-        "POST",
-        { note },
-      );
-      setSecretKind("reset");
-      setSecret(result.token);
-      const current = selectedRef.current;
-      if (current?.id === target.id) await inspect(current);
-    } catch (e) {
-      if (selectedRef.current?.id === target.id) handleError(e);
-    } finally {
-      setBusy(false);
-    }
+  function goToPage(next: number) {
+    if (next === pageRef.current) return;
+    pageRef.current = next;
+    setPage(next);
   }
   async function createInvite(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -219,7 +284,6 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
           new Date(String(values.get("expiresAt"))).getTime() / 1000,
         ),
       });
-      setSecretKind("invite");
       setSecret(result.code);
       await load();
     } catch (e) {
@@ -273,36 +337,10 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
       )}
       {secret && (
         <section className="secret-result" role="status">
-          <h2>
-            <UiText
-              zh={
-                secretKind === "invite"
-                  ? "邀请码已生成"
-                  : "一次性重置凭据 · 15 分钟有效"
-              }
-              en={
-                secretKind === "invite"
-                  ? "Invite code created"
-                  : "One-use reset credential · expires in 15 minutes"
-              }
-            />
-          </h2>
-          <p>
-            <UiText
-              zh={
-                secretKind === "invite"
-                  ? "可随时在下方列表中查看和复制。"
-                  : "请在核实身份后安全转交用户，在 /reset-password/ 使用。签发已撤销旧会话。"
-              }
-              en={
-                secretKind === "invite"
-                  ? "You can view and copy this code from the list at any time."
-                  : "Verify identity before sharing. Redeem at /reset-password/. Existing sessions have been revoked."
-              }
-            />
-          </p>
+          <h2><UiText zh="邀请码已生成" en="Invite code created" /></h2>
+          <p><UiText zh="可随时在下方列表中查看和复制。" en="You can view and copy this code from the list at any time." /></p>
           <input
-            aria-label={secretKind === "invite" ? "邀请码 / Invite code" : "一次性凭据 / One-time credential"}
+            aria-label="邀请码 / Invite code"
             readOnly
             value={secret}
             onFocus={(e) => e.currentTarget.select()}
@@ -310,42 +348,25 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
           <div className="admin-actions">
             <CopyButton value={secret} />
             <button onClick={() => setSecret("")}>
-              {secretKind === "invite" ? <UiText zh="关闭" en="Dismiss" /> : <UiText zh="已保存，关闭" en="Saved, dismiss" />}
+              <UiText zh="关闭" en="Dismiss" />
             </button>
           </div>
         </section>
       )}
       {mode === "users" ? (
         <>
-          <label className="admin-filter">
-            <UiText zh="状态筛选" en="Filter by status" />
-            <select
-              value={status}
-              onChange={(e) => {
-                setStatus(e.target.value);
-                setPage(1);
-              }}
-            >
-              <option value="">全部 / All</option>
-              {Object.entries(labels).map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label.join(" / ")}
-                </option>
-              ))}
-            </select>
-          </label>
           {!loaded && !error && (
             <RocketLoader />
           )}
-          <div className="admin-table-wrap">
-            <table className="admin-table">
+          <div className="admin-table-wrap" aria-busy={!loaded && !error}>
+            <table className={`admin-table ${styles.users}`}>
               <thead>
                 <tr>
                   <th>
                     <UiText zh="账号" en="Account" />
                   </th>
                   <th>
-                    <UiText zh="状态" en="Status" />
+                    <UiText zh="邮箱" en="Email" />
                   </th>
                   <th>
                     <UiText zh="注册时间" en="Created" />
@@ -356,36 +377,97 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
                 </tr>
               </thead>
               <tbody>
-                {users.map((user) => (
-                  <tr key={user.id}>
-                    <td>
-                      <strong>{user.username}</strong>
-                      {user.role === "admin" && " · admin"}
-                    </td>
-                    <td>{labels[user.status]?.join(" / ")}</td>
-                    <td>{date(user.created_at)}</td>
-                    <td>
-                      <button
-                        disabled={busy}
-                        onClick={() => void inspect(user)}
-                      >
-                        <UiText zh="查看" en="View" />
-                      </button>
-                    </td>
-                  </tr>
-                ))}
+                {users.map((user) => {
+                  const open = selected?.id === user.id;
+                  const expanded = open && !closing;
+                  const panelId = `admin-user-panel-${user.id}`;
+                  return (
+                    <Fragment key={user.id}>
+                      <tr className={`${styles.summary} ${open ? styles.rowOpen : ""}`}>
+                        <td>
+                          <strong>{user.username}</strong>
+                          {user.role === "admin" && (
+                            <span className={styles.adminTag}>
+                              <UiText zh="管理员" en="Administrator" />
+                            </span>
+                          )}
+                        </td>
+                        <td className={styles.emailCell}>
+                          {user.email ? (
+                            <bdi className={styles.email}>{user.email}</bdi>
+                          ) : (
+                            <span className={styles.unbound}>
+                              <UiText zh="未绑定" en="Not linked" />
+                            </span>
+                          )}
+                        </td>
+                        <td>{date(user.created_at)}</td>
+                        <td>
+                          <button
+                            id={`admin-user-toggle-${user.id}`}
+                            type="button"
+                            className={styles.toggle}
+                            disabled={busy || !loaded}
+                            aria-expanded={expanded}
+                            aria-controls={open ? panelId : undefined}
+                            onClick={() => toggleUser(user)}
+                          >
+                            <UiText
+                              zh={expanded ? "收起" : "查看"}
+                              en={expanded ? "Collapse" : "View"}
+                            />
+                            <svg
+                              className={styles.chevron}
+                              viewBox="0 0 12 12"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path
+                                d="M4.5 2.5 8 6l-3.5 3.5"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.6"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                          </button>
+                        </td>
+                      </tr>
+                      {open && selected && (
+                        <tr>
+                          <td colSpan={4} className={styles.detailCell}>
+                            <UserDetails
+                              key={selected.id}
+                              id={panelId}
+                              user={selected}
+                              logs={logs}
+                              note={note}
+                              noteOpen={noteOpen}
+                              busy={busy}
+                              open={!closing}
+                              onToggleNote={toggleNote}
+                              onNoteChange={setNote}
+                              onAct={(action) => void act(action)}
+                            />
+                          </td>
+                        </tr>
+                      )}
+                    </Fragment>
+                  );
+                })}
               </tbody>
             </table>
           </div>
           {loaded && !users.length && (
             <p>
-              <UiText zh="暂无符合条件的账号。" en="No matching accounts." />
+              <UiText zh="暂无账号。" en="No accounts yet." />
             </p>
           )}
           <div className="admin-actions">
             <button
               disabled={page <= 1 || busy}
-              onClick={() => setPage((p) => p - 1)}
+              onClick={() => goToPage(page - 1)}
             >
               <UiText zh="上一页" en="Previous" />
             </button>
@@ -394,87 +476,11 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
             </span>
             <button
               disabled={page * 30 >= total || busy}
-              onClick={() => setPage((p) => p + 1)}
+              onClick={() => goToPage(page + 1)}
             >
               <UiText zh="下一页" en="Next" />
             </button>
           </div>
-          {selected && (
-            <section className="review-panel">
-              <h2>
-                {selected.username}
-              </h2>
-              {selected.email !== undefined && <p className="review-reason">
-                {selected.email ? <bdi>{selected.email}</bdi> : <UiText zh="尚未绑定邮箱" en="Email not linked" />}
-              </p>}
-              {selected.reason && <>
-                <h3><UiText zh="原申请理由" en="Original application reason" /></h3>
-                <p className="review-reason">{selected.reason}</p>
-              </>}
-              {selected.role !== "admin" && (
-                <div className="admin-actions">
-                  {(selected.status === "pending" ||
-                    selected.status === "rejected") && (
-                    <button disabled={busy} onClick={() => void act("approve")}>
-                      <UiText zh="通过申请" en="Approve" />
-                    </button>
-                  )}
-                  {selected.status === "pending" && (
-                    <button disabled={busy} onClick={() => void act("reject")}>
-                      <UiText zh="拒绝申请" en="Decline" />
-                    </button>
-                  )}
-                  {selected.status === "approved" && (
-                    <button disabled={busy} onClick={() => void act("disable")}>
-                      <UiText zh="禁用账号" en="Disable" />
-                    </button>
-                  )}
-                  {selected.status === "disabled" && (
-                    <button disabled={busy} onClick={() => void act("enable")}>
-                      <UiText zh="重新启用" en="Enable" />
-                    </button>
-                  )}
-                  <button disabled={busy} aria-expanded={noteOpen} aria-controls="admin-note-editor" onClick={() => setNoteOpen(!noteOpen)}><UiText zh="审核备注" en="Review note" /></button>
-                </div>
-              )}
-              {noteOpen && <div id="admin-note-editor" className="review-note-editor"><label>
-                <UiText
-                  zh="审核备注（仅管理员可见）"
-                  en="Review note (administrators only)"
-                />
-                <textarea
-                  rows={3}
-                  maxLength={2000}
-                  value={note}
-                  onChange={(e) => setNote(e.target.value)}
-                />
-              </label>
-                <button disabled={busy || !note.trim()} onClick={() => void act("note")}><UiText zh="保存备注" en="Save note" /></button>
-              </div>}
-              {selected.role !== "admin" && !selected.email && selected.status !== "disabled" && <details className="review-recovery">
-                <summary><UiText zh="账号恢复" en="Account recovery" /></summary>
-                <p><UiText zh="用户忘记密码时，核实身份并填写审核备注后，可签发一次性重置凭据。" en="If the user forgot their password, verify their identity and add a review note before issuing a one-use credential." /></p>
-                <button disabled={busy || !note.trim()} onClick={() => void issueReset()}><UiText zh="签发重置凭据" en="Issue reset credential" /></button>
-              </details>}
-              {logs.length ? (
-                logs.map((log) => (
-                  <div className="review-log" key={log.id}>
-                    <div className="review-log__header">
-                      <strong><UiText zh="审核记录" en="Review history" /></strong>
-                      <span><UiText zh="操作人：" en="By: " />{log.admin_username}</span>
-                      <span><UiText zh={({approve: "通过申请", reject: "拒绝申请", disable: "禁用账号", enable: "重新启用", note: "添加备注", issue_reset: "签发重置凭据"} as Record<string, string>)[log.action] || log.action} en={log.action} /></span>
-                      <time dateTime={new Date(log.created_at * 1000).toISOString()}>{date(log.created_at)}</time>
-                    </div>
-                    {log.note && <p><span className="review-log__label"><UiText zh="管理员备注：" en="Administrator note: " /></span>{log.note}</p>}
-                  </div>
-                ))
-              ) : (
-                <p>
-                  <UiText zh="暂无记录" en="No reviews yet" />
-                </p>
-              )}
-            </section>
-          )}
         </>
       ) : (
         <>
@@ -554,7 +560,7 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
           <div className="admin-actions">
             <button
               disabled={page <= 1 || busy}
-              onClick={() => setPage((p) => p - 1)}
+              onClick={() => goToPage(page - 1)}
             >
               <UiText zh="上一页" en="Previous" />
             </button>
@@ -563,13 +569,179 @@ export function AdminPage({ mode }: { mode: "users" | "invites" }) {
             </span>
             <button
               disabled={page * 30 >= total || busy}
-              onClick={() => setPage((p) => p + 1)}
+              onClick={() => goToPage(page + 1)}
             >
               <UiText zh="下一页" en="Next" />
             </button>
           </div>
         </>
       )}
+    </div>
+  );
+}
+function UserDetails({
+  id,
+  user,
+  logs,
+  note,
+  noteOpen,
+  busy,
+  open,
+  onToggleNote,
+  onNoteChange,
+  onAct,
+}: {
+  id: string;
+  user: User;
+  logs: Review[];
+  note: string;
+  noteOpen: boolean;
+  busy: boolean;
+  open: boolean;
+  onToggleNote: () => void;
+  onNoteChange: (value: string) => void;
+  onAct: (action: string) => void;
+}) {
+  const [revealed, setRevealed] = useState(false);
+  useEffect(() => {
+    if (!open) {
+      setRevealed(false);
+      return;
+    }
+    // Wait for the closed state to paint before enabling the transition.
+    const frame = requestAnimationFrame(() => setRevealed(true));
+    return () => cancelAnimationFrame(frame);
+  }, [open]);
+  // The newest review log that carries a note is the account's saved note.
+  const savedNote = logs.find((log) => log.note.trim())?.note ?? "";
+  return (
+    <div
+      id={id}
+      className={styles.reveal}
+      data-open={open && revealed}
+      inert={!open}
+    >
+      <div className={styles.revealInner}>
+        <div className={`review-panel ${styles.panel}`}>
+          <h2>
+            {user.username}
+            <span className={styles.statusBadge}>
+              {labels[user.status] ? (
+                <UiText zh={labels[user.status][0]} en={labels[user.status][1]} />
+              ) : (
+                user.status
+              )}
+            </span>
+          </h2>
+          {user.viaInvite === 1 ? (
+            <p className={styles.origin}>
+              <UiText zh="通过邀请码注册" en="Registered with an invite code" />
+            </p>
+          ) : user.reason.trim() ? (
+            <>
+              <h3><UiText zh="原申请理由" en="Original application reason" /></h3>
+              <p className="review-reason">{user.reason}</p>
+            </>
+          ) : null}
+          <section className={styles.section}>
+            <h3><UiText zh="备注" en="Review note" /></h3>
+            {savedNote ? (
+              <p className="review-reason">{savedNote}</p>
+            ) : (
+              <p className={styles.muted}>
+                <UiText zh="暂无备注" en="No saved note yet." />
+              </p>
+            )}
+          </section>
+          {user.role === "admin" ? (
+            <p className={styles.protected}>
+              <UiText
+                zh="管理员账号受保护，不能在此修改。"
+                en="Administrator accounts are protected and cannot be changed here."
+              />
+            </p>
+          ) : (
+            <div className={styles.actions}>
+              <button
+                disabled={busy}
+                id={`admin-user-toggle-note-${user.id}`}
+                aria-expanded={noteOpen}
+                aria-controls={`admin-user-note-${user.id}`}
+                onClick={onToggleNote}
+              >
+                <UiText
+                  zh={noteOpen ? "收起编辑" : "编辑备注"}
+                  en={noteOpen ? "Close note editor" : "Edit note"}
+                />
+              </button>
+              {(user.status === "pending" || user.status === "rejected") && (
+                <button disabled={busy} onClick={() => onAct("approve")}>
+                  <UiText zh="通过申请" en="Approve" />
+                </button>
+              )}
+              {user.status === "pending" && (
+                <button disabled={busy} onClick={() => onAct("reject")}>
+                  <UiText zh="拒绝申请" en="Decline" />
+                </button>
+              )}
+              {user.status === "approved" && (
+                <button disabled={busy} onClick={() => onAct("disable")}>
+                  <UiText zh="禁用账号" en="Disable" />
+                </button>
+              )}
+              {user.status === "disabled" && (
+                <button disabled={busy} onClick={() => onAct("enable")}>
+                  <UiText zh="重新启用" en="Enable" />
+                </button>
+              )}
+            </div>
+          )}
+          {user.role !== "admin" && noteOpen && (
+            <div id={`admin-user-note-${user.id}`} className="review-note-editor">
+              <label>
+                <UiText
+                  zh="备注（仅管理员可见）"
+                  en="Review note (administrators only)"
+                />
+                <textarea
+                  disabled={busy}
+                  rows={3}
+                  maxLength={2000}
+                  value={note}
+                  onChange={(e) => onNoteChange(e.target.value)}
+                />
+              </label>
+              <button
+                disabled={busy || !note.trim()}
+                onClick={() => onAct("note")}
+              >
+                <UiText zh="保存备注" en="Save note" />
+              </button>
+            </div>
+          )}
+          {logs.length > 0 && <details className={styles.history}>
+            <summary><UiText zh="审核记录" en="Review history" /></summary>
+              <ol className={styles.historyList}>
+                {logs.map((log) => (
+                  <li className={styles.historyItem} key={log.id}>
+                    <div className={styles.historyMeta}>
+                      <strong>{actionText(log.action)}</strong>
+                      <span>
+                        <UiText zh="操作人：" en="By: " />{log.admin_username}
+                      </span>
+                      <time dateTime={new Date(log.created_at * 1000).toISOString()}>
+                        {date(log.created_at)}
+                      </time>
+                    </div>
+                    {log.note.trim() && (
+                      <p className={styles.historyNote}>{log.note}</p>
+                    )}
+                  </li>
+                ))}
+              </ol>
+          </details>}
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,225 @@
+/* Administrator account listing: inline review accordion. */
+
+.summary > td:first-child, .panel { overflow-wrap: anywhere; }
+.history { margin-top: 1rem; color: var(--muted); }
+.history summary { cursor: pointer; }
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--accent, #7d5a1e);
+  outline-offset: 2px;
+}
+
+.chevron {
+  width: 0.8rem;
+  height: 0.8rem;
+  flex: none;
+  transition: transform 180ms var(--ease, ease);
+}
+
+.toggle[aria-expanded="true"] .chevron {
+  transform: rotate(90deg);
+}
+
+.rowOpen > td {
+  background: var(--hover, #f2ece1);
+}
+
+.adminTag {
+  margin-left: 0.4rem;
+  color: var(--muted, #57534c);
+  font-size: 0.75rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.emailCell {
+  max-width: 20rem;
+}
+
+.email {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.unbound {
+  color: var(--muted, #57534c);
+}
+
+/* The row sits flush with the account row above it. */
+:global(.admin-table) td.detailCell {
+  padding: 0;
+}
+
+.reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 240ms var(--ease, ease), opacity 180ms ease;
+}
+
+.reveal[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.revealInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* The shared panel keeps its paper surface, textarea and dark theme rules. */
+.detailCell .panel {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 20px 22px 24px;
+}
+
+.detailCell .panel > h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.65rem;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--action-border, #d5c8b0);
+  border-radius: 999px;
+  background: var(--action-bg, #f5f0e7);
+  color: var(--muted, #57534c);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.origin {
+  margin: 0 0 1rem;
+  color: var(--muted, #57534c);
+}
+
+.protected {
+  margin: 1rem 0 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line-strong, #d8d0c1);
+  border-radius: 8px;
+  background: var(--action-bg, #f5f0e7);
+  color: var(--muted, #57534c);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.section {
+  min-width: 0;
+}
+
+.muted {
+  color: var(--muted, #57534c);
+  font-size: 0.875rem;
+}
+
+.historyList {
+  display: grid;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historyItem {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--rule, #e7e1d6);
+}
+
+.historyItem:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.historyMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.8rem;
+  color: var(--muted, #57534c);
+  font-size: 0.8rem;
+}
+
+.historyMeta strong {
+  color: var(--ink, #1b2b45);
+  font-weight: 600;
+}
+
+.historyMeta time {
+  margin-left: auto;
+}
+
+.historyNote {
+  margin: 0.45rem 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .detailCell .panel {
+    padding: 16px 14px 18px;
+  }
+
+  .users, .users tbody, .users tr, .users td { display: block; width: 100%; }
+  .users thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .users tr.summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 12px 0;
+    gap: 3px 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .users tr.rowOpen { background: var(--hover); }
+  .users .summary td {
+    grid-column: 1;
+    max-width: none;
+    min-width: 0;
+    padding: 0 4px;
+    border: 0;
+  }
+  .users .summary td:nth-child(3) { font-size: .75rem; color: var(--muted); }
+  .users .summary td:last-child { grid-area: 1 / 2 / 4 / 3; align-self: center; }
+  .users button.toggle { padding-inline: 8px; }
+  .adminTag { display: block; margin: 0; }
+
+  .historyMeta time {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .chevron {
+    transition: none;
+  }
+}
