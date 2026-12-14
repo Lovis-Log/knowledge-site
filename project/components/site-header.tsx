@@ -3,7 +3,6 @@ import { uiLabel } from "@/lib/ui-language";
 import { UiLanguageToggle } from "./ui-language-toggle";
 import { ThemeToggle } from "./theme-toggle";
 import { ReaderLink as Link } from "@/components/navigation-feedback";
-import type { Crumb } from "@/lib/crumbs";
 import { site } from "@/lib/site";
 import { HeaderBreadcrumb } from "./header-breadcrumb";
 import { AccountMenu } from "./account-menu";
@@ -29,7 +28,7 @@ function NavLink({ item }: { item: (typeof site.nav)[number] }) {
   );
 }
 
-export function SiteHeader({ crumbs }: { crumbs: Record<string, Crumb[]> }) {
+export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
@@ -44,7 +43,7 @@ export function SiteHeader({ crumbs }: { crumbs: Record<string, Crumb[]> }) {
           <span className="brand__word">{site.name}</span>
           <span id="brand-description" role="tooltip" className="brand__tip"><UiText zh="Lovis 的个人知识库" en="Lovis’s personal knowledge vault" /></span>
         </a>
-        <HeaderBreadcrumb crumbs={crumbs} />
+        <HeaderBreadcrumb />
         <nav className="site-nav" {...uiLabel("主导航")}>
           {site.nav.filter((item) => item.href !== "/about/").map((item) => (
             <NavLink key={item.href} item={item} />

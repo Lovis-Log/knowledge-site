@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  interactiveWidget: "resizes-content",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#fbf9f5" },
     { media: "(prefers-color-scheme: dark)", color: "#101112" },
@@ -26,7 +27,6 @@ const bootstrap = `(function(){var d=document.documentElement;var l;try{l=localS
 const themeBootstrap = `(function(){var d=document.documentElement;var t;try{t=localStorage.getItem("shufang:theme");}catch(e){}if(t!=="dark"&&t!=="light"){try{t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}catch(e){t="light";}}d.dataset.theme=t;d.style.colorScheme=t;})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const crumbs = {};
   return (
     <html
       lang="en"
@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#main">
           <UiText zh="跳到正文" />
         </a>
-        <SiteHeader crumbs={crumbs} />
+        <SiteHeader />
         <NavigationFeedback />
         <main id="main" className="site-main">
           {children}

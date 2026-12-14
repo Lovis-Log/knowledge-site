@@ -617,5 +617,5 @@ const enLabels: Record<string, string> = {
 };
 
 export function tagLabel(tag: string): { zh: string; en: string } {
-  return { zh: zhLabels[tag] ?? tag, en: enLabels[tag] ?? (/^[a-z0-9-]+$/.test(tag) ? tag.split("-").map(word => ["ai","llm","api","svd","qr","lu","fft","mcp","cpp","vcg","ppo","grpo"].includes(word) ? word.toUpperCase() : word[0].toUpperCase()+word.slice(1)).join(" ") : tag) };
+  return { zh: zhLabels[tag] ?? tag, en: enLabels[tag] ?? (/^[a-z0-9-]+$/.test(tag) ? tag.split("-").map(word => ["ai","llm","api","svd","qr","lu","fft","mcp","cpp","vcg","ppo","grpo"].includes(word) ? word.toUpperCase() : word.charAt(0).toUpperCase()+word.slice(1)).join(" ") : tag) };
 }

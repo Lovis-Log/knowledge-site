@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useContent } from '@/content/client';
-import { searchEntries } from '@/lib/search';
+import { createSearchIndex } from '@/lib/search';
 import { uiLabel, uiPlaceholder } from '@/lib/ui-language';
 import { bookTitle } from '@/lib/book-titles';
 import { UiText } from './ui-text';
@@ -18,13 +18,16 @@ export function LibrarySearch() {
   const [active, setActive] = useState(-1);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLUListElement>(null);
-  const entries = useMemo(() => books.flatMap(book => book.chapters.map(chapter => ({
-    book: book.slug, bookTitle: Object.values(bookTitle(book)).join(' '), category: book.category,
-    chapter: chapter.slug,
-    titles: [chapter.versions.zh?.title ?? chapter.versions.en?.title ?? '', chapter.versions.en?.title ?? chapter.versions.zh?.title ?? ''],
-    summaries: Object.values(chapter.versions).map(version => version?.summary ?? ''), tags: chapter.tags ?? [],
-  }))), [books]);
-  const results = useMemo(() => query.trim() ? searchEntries(entries, query) : [], [entries, query]);
+  const search = useMemo(() => createSearchIndex(books.flatMap(book => {
+    const bookTitles = bookTitle(book);
+    return book.chapters.map(({ slug, versions, tags }) => ({
+      book: book.slug, bookTitle: Object.values(bookTitles).join(' '), bookTitles,
+      category: book.category, chapter: slug,
+      titles: [versions.zh?.title ?? versions.en?.title ?? '', versions.en?.title ?? versions.zh?.title ?? ''],
+      summaries: Object.values(versions).map(version => version?.summary ?? ''), tags: tags ?? [],
+    }));
+  })), [books]);
+  const results = useMemo(() => query.trim() ? search(query) : [], [search, query]);
   const expanded = open && Boolean(query.trim());
   useEffect(() => {
     if (expanded && active >= 0) list.current?.children[active]?.scrollIntoView({ block: 'nearest' });
@@ -63,11 +66,11 @@ export function LibrarySearch() {
     </form>
     <div hidden={!expanded} className="library-search__suggestions">
       <ul ref={list} id="library-search-options" role="listbox" {...uiLabel('搜索候选', 'Search suggestions')}>
-        {results.map((entry, index) => <li key={entry.book + entry.chapter} id={`library-result-${index}`} role="option"
+        {results.map((entry, index) => <li key={entry.book + '/' + entry.chapter} id={`library-result-${index}`} role="option"
           aria-selected={active === index} onMouseDown={event => event.preventDefault()} onClick={() => go(index)}
           onMouseEnter={() => setActive(index)}>
           <strong><UiText zh={entry.titles[0]} en={entry.titles[1]} /></strong>
-          <small><UiText {...bookTitle(books.find(book => book.slug === entry.book)!)} /></small>
+          <small><UiText {...entry.bookTitles} /></small>
         </li>)}
       </ul>
       {!results.length && <p role="status"><UiText zh="没有匹配结果，试试其他关键词。" en="No matches. Try another keyword." /></p>}

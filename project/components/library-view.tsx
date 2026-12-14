@@ -5,24 +5,13 @@ import { BookCard } from "@/components/book-card";
 import { BookShelf } from "@/components/book-shelf";
 import { ReaderLink as Link } from "@/components/navigation-feedback";
 import { LibraryNav } from "@/components/library-nav";
-import {
-  ContinueReading,
-  type ContinueItem,
-} from "@/components/continue-reading";
+import { ContinueReading } from "@/components/continue-reading";
 import { useContent } from "@/content/client";
 import { PageEntry } from "@/components/page-entry";
 import { LibrarySearch } from "@/components/library-search";
 
 export default function LibraryView() {
-  const { getLibrarySections, getAllChapterRefs, taxonomyEnglish } =
-    useContent();
-  const sections = getLibrarySections();
-  const continueItems: ContinueItem[] = getAllChapterRefs().map((ref) => ({
-    book: ref.book.slug,
-    chapter: ref.chapter.slug,
-    bookTitle: ref.bookTitle,
-    title: ref.title,
-  }));
+  const { sections, taxonomyEnglish } = useContent();
 
   return (
     <div className="shell library-page">
@@ -30,7 +19,7 @@ export default function LibraryView() {
       <LibraryNav />
 
       <LibrarySearch />
-      <ContinueReading items={continueItems} />
+      <ContinueReading />
 
       <div className="library">
         {sections.map((section, sectionIndex) => (

@@ -7,8 +7,8 @@ import { LibraryNav } from "@/components/library-nav";
 import { useContent } from "@/content/client";
 
 export default function CategoryView({ category }: { category: string }) {
-  const { getLibrarySections, taxonomyEnglish } = useContent();
-  const section = getLibrarySections().find((item) => item.slug === category);
+  const { sections, taxonomyEnglish } = useContent();
+  const section = sections.find((item) => item.slug === category);
   if (!section) notFound();
 
   return (

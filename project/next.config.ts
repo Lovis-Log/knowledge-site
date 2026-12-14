@@ -9,6 +9,6 @@ const nextConfig: NextConfig = {
 
 export default function config(phase: string): NextConfig {
   return phase === PHASE_PRODUCTION_BUILD
-    ? { ...nextConfig, typescript: { tsconfigPath: "tsconfig.build.json" } }
+    ? { ...nextConfig, env: { LOVISMIND_STATIC_EXPORT: "1" }, typescript: { tsconfigPath: "tsconfig.build.json" } }
     : nextConfig;
 }

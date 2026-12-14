@@ -62,11 +62,17 @@ test("packed catalogs preserve section order and shared book references", () => 
       }
     }
   }));
-  const chapter = full.books.find(({ chapters }) => chapters.length)!.chapters[0];
-  const book = full.books.find(({ chapters }) => chapters.includes(chapter))!;
-  const detail = unpackCatalog(getPackedPageCatalog({ book: book.slug, chapter: chapter.slug }));
-  assert.ok(detail.books[0].chapters.find(({ slug }) => slug === chapter.slug)?.versions.zh?.body ||
-    detail.books[0].chapters.find(({ slug }) => slug === chapter.slug)?.versions.en?.body);
+  const book = full.books.find(({ chapters }) => chapters.length >= 4)!;
+  for (const at of [0, 2, book.chapters.length - 1]) {
+    const chapter = book.chapters[at].slug;
+    const detail = unpackCatalog(getPackedPageCatalog({ book: book.slug, chapter }));
+    const actual = detail.books[0].chapters;
+    assert.deepEqual(actual.map(c => c.slug), book.chapters.slice(Math.max(0, at - 1), at + 2).map(c => c.slug));
+    for (const entry of actual) {
+      const body = entry.versions.zh?.body || entry.versions.en?.body;
+      assert.equal(Boolean(body), entry.slug === chapter);
+    }
+  }
 });
 
 test("inline, display and fenced formulas keep MathML and language anchors", () => {

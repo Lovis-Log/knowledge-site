@@ -14,14 +14,14 @@ import { studyPeriodLabel } from "@/lib/study-period";
 import type { ReactNode } from "react";
 
 export default function BookView({ slug, summaries }: { slug: string; summaries: Record<string, ReactNode> }) {
-  const { getBook, getLibrarySections, taxonomyEnglish, bookEnglish } =
+  const { books, sections, taxonomyEnglish, bookEnglish } =
     useContent();
   const { state } = useReadingState(slug);
   const progress = new Map(state?.progress.map((entry) => [entry.chapter, entry.resume]));
-  const book = getBook(slug);
+  const book = books.find(item => item.slug === slug);
   if (!book) notFound();
   const grade = studyPeriodLabel(book);
-  const section = getLibrarySections().find((item) =>
+  const section = sections.find((item) =>
     item.books.some((itemBook) => itemBook.slug === book.slug),
   );
   const campus = book.category === "campus-courses";

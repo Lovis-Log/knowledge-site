@@ -19,30 +19,7 @@ const Context = createContext<Catalog | null>(null);
 export function useContent() {
   const data = useContext(Context);
   if (!data) throw new Error("Protected content provider required");
-  const getBook = (slug: string) =>
-    data.books.find((book) => book.slug === slug);
-  return {
-    ...data,
-    getLibrarySections: () => data.sections,
-    getSections: () => data.sections,
-    getBook,
-    getChapter: (book: string, chapter: string) =>
-      getBook(book)?.chapters.find((item) => item.slug === chapter),
-    getAdjacentChapters: (book: string, chapter: string) => {
-      const items = getBook(book)?.chapters ?? [];
-      const i = items.findIndex((item) => item.slug === chapter);
-      return { prev: items[i - 1], next: items[i + 1] };
-    },
-    getAllChapterRefs: () =>
-      data.books.flatMap((book) =>
-        book.chapters.map((chapter) => ({
-          book,
-          chapter,
-          bookTitle: book.title,
-          title: chapter.versions.zh?.title ?? chapter.versions.en?.title ?? "",
-        })),
-      ),
-  };
+  return data;
 }
 export function ProtectedContent({
   children,

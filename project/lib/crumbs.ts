@@ -11,16 +11,14 @@ export function buildBreadcrumbs(
   sections: LibrarySection[],
   taxonomyEnglish: Record<string, { name: string }>,
 ): Record<string, Crumb[]> {
+  const library = { label: "书库", labelEn: "Library", href: "/library/" };
   const map: Record<string, Crumb[]> = {
-    "/about": [
-      { label: "书库", labelEn: "Library", href: "/library/" },
-      { label: "关于", labelEn: "About", href: "/about/" },
-    ],
+    "/about": [library, { label: "关于", labelEn: "About", href: "/about/" }],
   };
 
   for (const section of sections) {
     map[`/categories/${section.slug}`] = [
-      { label: "书库", labelEn: "Library", href: "/library/" },
+      library,
       {
         label: section.name,
         labelEn: taxonomyEnglish[section.slug]?.name,
@@ -33,18 +31,7 @@ export function buildBreadcrumbs(
     const section = sections.find((item) =>
       item.books.some((itemBook) => itemBook.slug === book.slug),
     );
-    const parentCrumbs: Crumb[] = [
-      { label: "书库", labelEn: "Library", href: "/library/" },
-      ...(section
-        ? [
-            {
-              label: section.name,
-              labelEn: taxonomyEnglish[section.slug]?.name,
-              href: `/categories/${section.slug}/`,
-            },
-          ]
-        : []),
-    ];
+    const parentCrumbs = section ? map["/categories/" + section.slug] : [library];
     const display = bookTitle(book);
     const bookCrumb = { label: display.zh, labelEn: display.en, href: `/books/${book.slug}/` };
     map[`/books/${book.slug}`] = [...parentCrumbs, bookCrumb];

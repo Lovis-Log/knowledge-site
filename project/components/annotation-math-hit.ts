@@ -1,5 +1,5 @@
 import { EditorSelection } from "@codemirror/state";
-import { EditorView, type MouseSelectionStyle } from "@codemirror/view";
+import { EditorView, type MouseSelectionStyle, type ViewUpdate } from "@codemirror/view";
 import katex from "katex";
 import { balancedMathSpan, type MathSpan } from "@/lib/annotation-math";
 
@@ -105,44 +105,63 @@ export function mathCoords(dom: HTMLElement, pos: number, side: number) {
   return { top: box.top, bottom: box.bottom, left: x, right: x };
 }
 
-function gesture(view: EditorView, dom: HTMLElement, down: Point) {
-  if (!dom.querySelector(".katex-html")) return null;
-  const hit = measure(dom);
-  const first = hit(down);
-  if (!first) return null;
-  const base = view.posAtDOM(dom);
-  const bounds = dom.getBoundingClientRect();
-  const end = base + Number(dom.dataset.length);
-  const edge = down.clientX < (bounds.left + bounds.right) / 2 ? base : end;
+// Keep the actual character at each end of a drag, even when crossing a
+// non-editable widget. Measure a formula only once per gesture.
+function gesture(view: EditorView, down: Point, dom: HTMLElement | null) {
+  const hits = new WeakMap<HTMLElement, ReturnType<typeof measure>>();
+  function glyphAt(element: HTMLElement, point: Point) {
+    let hit = hits.get(element);
+    if (!hit) hits.set(element, hit = measure(element));
+    return hit(point);
+  }
+  const first = dom && glyphAt(dom, down);
+  if (dom && !first) return null;
+  const origin = view.posAndSideAtCoords({ x: down.clientX, y: down.clientY }, false);
+  let start = dom ? view.posAtDOM(dom) : origin.pos;
+  const bounds = dom?.getBoundingClientRect();
+  const right = bounds && down.clientX >= (bounds.left + bounds.right) / 2;
+  const edge = () => start + (right ? Number(dom!.dataset.length) : 0);
   return {
-    update() {},
+    update(update: ViewUpdate) {
+      if (update.docChanged) start = update.changes.mapPos(start);
+    },
     get(event: Point, held = false) {
-      if (!held && Math.hypot(event.clientX - down.clientX, event.clientY - down.clientY) < 3)
-        return EditorSelection.single(edge);
-      const box = dom.getBoundingClientRect();
-      if (event.clientX < box.left - 3 || event.clientX > box.right + 3 ||
-          event.clientY < box.top - 4 || event.clientY > box.bottom + 4) {
-        const pos = view.posAtCoords({ x: event.clientX, y: event.clientY }, false);
-        return EditorSelection.single(pos < base ? end : base, pos);
+      const x = event.clientX, y = event.clientY;
+      if (!held && Math.hypot(x - down.clientX, y - down.clientY) < 3)
+        return EditorSelection.create([EditorSelection.cursor(edge(), origin.assoc)]);
+      const target = document.elementFromPoint(x, y)?.closest<HTMLElement>(".annotation-formula");
+      const inset = Math.sign(x - down.clientX) * 1.25;
+      const anchor = dom && (glyphAt(dom, { clientX: down.clientX + inset, clientY: down.clientY }) ?? first);
+      if (target && view.contentDOM.contains(target)) {
+        const last = glyphAt(target, { clientX: x - inset, clientY: y });
+        if (target === dom && anchor) {
+          const end = last ?? anchor;
+          const span = balancedMathSpan(view.state.sliceDoc(start, start + Number(dom.dataset.length)),
+            Math.min(anchor.from, end.from), Math.max(anchor.to, end.to));
+          if (!span) return EditorSelection.single(edge());
+          const a = start + span.from, b = start + span.to;
+          return end.from < anchor.from ? EditorSelection.single(b, a) : EditorSelection.single(a, b);
+        }
+        if (last) {
+          const base = view.posAtDOM(target);
+          const forward = base >= start;
+          return EditorSelection.single(start + (anchor ? forward ? anchor.from : anchor.to : 0),
+            base + (forward ? last.to : last.from));
+        }
       }
-      // Mouse coordinates are rounded to CSS pixels. Sample just inside
-      // the drag so a narrow subscript doesn't pick up its adjacent base.
-      const inset = Math.sign(event.clientX - down.clientX) * 1.25;
-      const anchor = hit({ clientX: down.clientX + inset, clientY: down.clientY }) ?? first;
-      const last = hit({ clientX: event.clientX - inset, clientY: event.clientY }) ?? anchor;
-      const lo = Math.min(anchor.from, last.from), hi = Math.max(anchor.to, last.to);
-      const span = balancedMathSpan(view.state.sliceDoc(base, end), lo, hi);
-      if (!span) return EditorSelection.single(edge);
-      const a = base + span.from, b = base + span.to;
-      return last.from < anchor.from ? EditorSelection.single(b, a) : EditorSelection.single(a, b);
+      const pos = view.posAtCoords({ x, y }, false);
+      return EditorSelection.single(start + (anchor ? pos <= start ? anchor.to : anchor.from : 0), pos);
     },
   };
 }
 
 export const mathMouseSelection = EditorView.mouseSelectionStyle.of((view, down): MouseSelectionStyle | null => {
-  if (down.button !== 0 || down.shiftKey || !(down.target instanceof Element)) return null;
+  if (down.button !== 0 || down.shiftKey || down.detail !== 1 || !(down.target instanceof Element)) return null;
   const dom = down.target.closest<HTMLElement>(".annotation-formula");
-  return dom ? gesture(view, dom, down) : null;
+  if (!dom && !view.contentDOM.querySelector(".annotation-formula")) return null;
+  const style = gesture(view, down, dom);
+  if (style) view.dom.setAttribute("data-selecting-formula", "");
+  return style;
 });
 
 // A short tap edits the source. A hold selects the symbol and permits a
@@ -160,7 +179,7 @@ export function enableMathTouch(dom: HTMLElement, view: EditorView) {
     down = event.touches[0];
     timer = window.setTimeout(() => {
       if (!down || !dom.isConnected) return;
-      drag = gesture(view, dom, down);
+      drag = gesture(view, down, dom);
       if (!drag) return;
       view.focus();
       view.dispatch({ selection: drag.get(down, true), userEvent: "select.pointer" });

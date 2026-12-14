@@ -6,22 +6,21 @@ import { uiLabel } from "@/lib/ui-language";
 import { ReaderLink as Link } from "./navigation-feedback";
 import { useReadingState } from "@/lib/reading-state-client";
 
-export interface ContinueItem {
-  book: string;
-  chapter: string;
-  bookTitle: string;
-  title: string;
-}
+import { useContent } from "@/content/client";
 
-export function ContinueReading({ items }: { items: ContinueItem[] }) {
+export function ContinueReading() {
+  const { books } = useContent();
   const { state } = useReadingState();
-  // The server sends a bounded recent list. Skip chapters that are no longer
-  // published instead of hiding the whole continue-reading entry.
-  const index = new Map(items.map((item) => [item.book + "/" + item.chapter, item]));
-  const item = state?.progress
-    .map((entry) => index.get(entry.book + "/" + entry.chapter))
-    .find((candidate) => candidate);
-
+  // Only resolve recent entries, skipping chapters no longer published.
+  let item;
+  for (const entry of state?.progress ?? []) {
+    const book = books.find(b => b.slug === entry.book);
+    const chapter = book?.chapters.find(c => c.slug === entry.chapter);
+    if (book && chapter) {
+      item = { ...entry, bookTitle: book.title, title: chapter.versions.zh?.title ?? chapter.versions.en?.title ?? "" };
+      break;
+    }
+  }
   if (!item) return null;
 
   return (

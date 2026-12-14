@@ -1,6 +1,25 @@
 [
   {
     "date": "2026-12-14",
+    "version": "1.12.0",
+    "features": [
+      {
+        "zh": "书库连续搜索更快，打开章节时加载的目录数据更少。",
+        "en": "Library searches respond faster as you type, and chapters load less catalog data."
+      },
+      {
+        "zh": "批注可跨文字和公式选中部分字符，一起加粗、标红或放大。手机上的工具栏移到选区下方，批注面板贴合软键盘。",
+        "en": "Select text and individual math symbols together to make them bold, red or larger. On phones, tools appear below the selection and the annotation panel follows the keyboard."
+      },
+      {
+        "zh": "输错邮箱后，改正地址即可重新申请验证码，无需等待原地址的倒计时结束。",
+        "en": "If you mistype your email, correct it and request a code without waiting for the original address’s countdown."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-14",
     "version": "1.11.39",
     "features": [],
     "content": [

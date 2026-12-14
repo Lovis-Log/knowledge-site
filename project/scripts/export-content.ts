@@ -16,7 +16,7 @@ export function assertContentFitsD1(key: string, value: string, version: string)
 export async function exportContent() {
   const books = getAllBooks();
   const entries: [string, string][] = [
-    ["catalog", contentJson(packCatalog(getPageCatalog()))],
+    ["catalog", contentJson(packCatalog(getPageCatalog({}, books)))],
   ];
   for (const book of books)
     for (const chapter of book.chapters)

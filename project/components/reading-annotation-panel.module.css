@@ -744,7 +744,8 @@
 .sheet .body { padding-block-start: 10px; }
 .sheet[data-keyboard] .actions { padding-block: 6px; }
 .sheet[data-keyboard] .quoteLabel { padding-block: 2px; }
-.sheet[data-keyboard] .textarea { min-height: 92px; max-height: 32vh; }
+.sheet[data-keyboard] .textarea { min-height: 92px; max-height: 40dvh; }
+.sheet .formatBar button { width: 42px; height: 42px; }
 
 .noteActions {
   display: flex;

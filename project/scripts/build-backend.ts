@@ -1,14 +1,13 @@
 import { build } from "esbuild";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { getAllBooks } from "../content/index";
 import { pickVersion } from "../lib/language";
 import { execFileSync } from "node:child_process";
 import { exportContent } from "./export-content";
 import { bookTitle } from "../lib/book-titles";
 import { preloadChapterFonts } from "./chapter-fonts";
 
-const { version } = await exportContent();
+const { version, books } = await exportContent();
 const commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
 
 const titles: Record<string, { zh: string; en: string }> = {};
@@ -32,7 +31,7 @@ async function collectRscPaths(directory: string, relative = "") {
 }
 await collectRscPaths("out");
 const mediaFiles = (await readdir("out/_next/static/media")).sort();
-for (const book of getAllBooks()) {
+for (const book of books) {
   const href = `/books/${book.slug}/`;
   titles[href] = bookTitle(book);
   for (const chapter of book.chapters) {

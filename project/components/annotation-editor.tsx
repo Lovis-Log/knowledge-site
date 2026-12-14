@@ -25,11 +25,18 @@ function selectedRuns(view: EditorView) {
 // through CodeMirror so native typing cannot discard the surrounding formula.
 function replaceMathSelection(view: EditorView, input: string, forward = false) {
   let { from, to, empty } = view.state.selection.main;
-  let partial = false;
+  let partial = false, mixed = false;
   view.state.field(liveMarkdown).atoms.between(from, to, (a, b, deco) => {
-    if (deco.spec.widget && from > a && to < b) partial = true;
+    if (!deco.spec.widget) return;
+    if (from > a && to < b) partial = true;
+    else if ((from > a && from < b) || (to > a && to < b)) mixed = true;
   });
+  if (mixed) {
+    view.dispatch({ ...view.state.replaceSelection(input), userEvent: input ? "input.type" : "delete.selection" });
+    return true;
+  }
   if (!partial) return false;
+  input = input.replace(/^\$(.*)\$$/, "$1");
   if (empty && !input) {
     const doc = view.state.doc.toString();
     const adjacent = forward ? Array.from(doc.slice(to))[0] : Array.from(doc.slice(0, from)).at(-1);
@@ -92,8 +99,6 @@ export default function AnnotationEditor(props: Props) {
     function beginSelection(event: PointerEvent) {
       if (!event.isPrimary || event.button !== 0) return;
       pointer = event.pointerId;
-      view.dom.toggleAttribute("data-selecting-formula",
-        event.target instanceof Element && !!event.target.closest(".annotation-formula"));
       hide();
     }
     function endSelection(event: PointerEvent) {
@@ -135,8 +140,13 @@ export default function AnnotationEditor(props: Props) {
         const sameLine = first && last && Math.abs(first.top - last.top) < 6;
         const x = sameLine ? (first.left + last.right) / 2 : edge.left;
         const above = (first && first.top >= Math.max(field.top, bounds.top + 52) ? first.top : edge.top) - bounds.top - 50;
+        const mobile = panel.hasAttribute("data-mobile");
+        const below = Math.max(first?.bottom ?? edge.bottom, last?.bottom ?? edge.bottom) - bounds.top;
+        // Stay below native selection handles, leaving the save/cancel row usable.
+        const top = mobile ? Math.min(bounds.height - 110, below + 28)
+          : above >= 4 ? above : Math.min(bounds.height - 48, edge.bottom - bounds.top + 6);
         setBar({ left: Math.min(bounds.width - 72, Math.max(72, x - bounds.left)),
-          top: above >= 4 ? above : Math.min(bounds.height - 48, edge.bottom - bounds.top + 6),
+          top: Math.max(4, top),
           active: formats.filter(name => runs.every(run => run.flags.includes(name[0]))) });
       });
     }
@@ -172,7 +182,7 @@ export default function AnnotationEditor(props: Props) {
             const data = event.clipboardData;
             if (!data) return false;
             const plain = data.getData("text/plain").replace(/\r\n?/g, "\n");
-            if (plain && !plain.includes("\n") && replaceMathSelection(view, plain.replace(/^\$(.*)\$$/, "$1"))) return true;
+            if (plain && !plain.includes("\n") && replaceMathSelection(view, plain)) return true;
             const { from } = view.state.selection.main;
             const code = view.state.field(liveMarkdown).tree.children.some(node =>
               node.type === "code" && from >= (node.position?.start.offset ?? Infinity) && from <= (node.position?.end.offset ?? -1));

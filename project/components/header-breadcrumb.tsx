@@ -9,18 +9,12 @@ import { usePathname, useRouter } from "next/navigation";
 import { buildBreadcrumbs, type Crumb } from "@/lib/crumbs";
 import type { Catalog } from "@/content/client";
 
-export function HeaderBreadcrumb({
-  crumbs,
-}: {
-  crumbs: Record<string, Crumb[]>;
-}) {
-  const [privateCrumbs, setPrivateCrumbs] = useState<Record<string, Crumb[]>>(
-    {},
-  );
+export function HeaderBreadcrumb() {
+  const [crumbs, setCrumbs] = useState<Record<string, Crumb[]>>({});
   useEffect(() => {
     const receive = (event: Event) => {
       const data = (event as CustomEvent<Catalog>).detail;
-      setPrivateCrumbs(
+      setCrumbs(
         buildBreadcrumbs(data.books, data.sections, data.taxonomyEnglish),
       );
     };
@@ -31,10 +25,8 @@ export function HeaderBreadcrumb({
   const router = useRouter();
   const refreshedPath = useRef<string | null>(null);
   const key = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
-  const exactItems = privateCrumbs[key] ?? crumbs[key];
-  const parentItems =
-    privateCrumbs[key.slice(0, key.lastIndexOf("/"))] ??
-    crumbs[key.slice(0, key.lastIndexOf("/"))];
+  const exactItems = crumbs[key];
+  const parentItems = crumbs[key.slice(0, key.lastIndexOf("/"))];
   const items = exactItems ?? parentItems;
 
   useEffect(() => {

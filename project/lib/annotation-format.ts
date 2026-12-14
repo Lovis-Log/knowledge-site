@@ -3,7 +3,7 @@ import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
-import { mathStyleRun, wrapMath } from "./annotation-math";
+import { mathEdgeRuns, mathStyleRun, wrapMath } from "./annotation-math";
 
 export const formats = ["large", "bold", "red"] as const;
 export type AnnotationFormat = typeof formats[number];
@@ -69,9 +69,16 @@ export function formatRuns(tree: Root, source: string, from: number, to: number)
       for (const child of node.children) visit(child, single ? node : undefined);
       return;
     }
-    if ((node.type === "inlineMath" || node.type === "math") && from > start && to < end) {
-      runs.push(mathStyleRun(source, from, to));
-      return;
+    if (node.type === "inlineMath" || node.type === "math") {
+      if (from > start && to < end) {
+        runs.push(mathStyleRun(source, from, to));
+        return;
+      }
+      if (from > start || to < end) {
+        const offset = source.slice(start, end).indexOf(node.value, 1);
+        if (offset > 0) runs.push(...mathEdgeRuns(source, start + offset, start + offset + node.value.length, from, to));
+        return;
+      }
     }
     if (node.type !== "text" && node.type !== "inlineMath" && node.type !== "inlineCode") return;
     const lo = node.type === "text" ? Math.max(from, start) : start;

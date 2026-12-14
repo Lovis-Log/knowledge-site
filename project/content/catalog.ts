@@ -21,18 +21,20 @@ export function getPageCatalog({
   book,
   chapter,
   category,
-}: { book?: string; chapter?: string; category?: string } = {}): Catalog {
-  const allBooks = getAllBooks();
-  const sections = getLibrarySections();
+}: { book?: string; chapter?: string; category?: string } = {}, allBooks = getAllBooks()): Catalog {
+  const sections = getLibrarySections(allBooks);
   const selected = book
     ? allBooks.filter((item) => item.slug === book)
     : category
       ? sections.find((section) => section.slug === category)?.books ?? []
       : allBooks;
-  const books = selected.map((item) => ({
-    ...item,
-    chapters: item.chapters.map((entry) => entry.slug === chapter ? entry : metadata(entry)),
-  }));
+  // A reader only needs this chapter and the two pager links. Book,
+  // category, library and D1 catalogs still carry the complete directory.
+  const books = selected.map(item => {
+    const at = book && chapter ? item.chapters.findIndex(entry => entry.slug === chapter) : -1;
+    const entries = at < 0 ? item.chapters : item.chapters.slice(Math.max(0, at - 1), at + 2);
+    return { ...item, chapters: entries.map(entry => at >= 0 && entry.slug === chapter ? entry : metadata(entry)) };
+  });
   const bySlug = new Map(books.map((item) => [item.slug, item]));
   const pickBooks = (items: typeof books) =>
     items.flatMap((item) => bySlug.get(item.slug) ?? []);

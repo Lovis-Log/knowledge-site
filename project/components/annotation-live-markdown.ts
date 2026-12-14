@@ -2,6 +2,7 @@ import { EditorState, StateEffect, StateField, type Range, type Transaction } fr
 import { Decoration, EditorView, WidgetType } from "@codemirror/view";
 import type { RootContent, Root } from "mdast";
 import katex from "katex";
+import { mathEdgeRuns } from "@/lib/annotation-math";
 import { annotationFlags, formatClasses, parseAnnotation } from "@/lib/annotation-format";
 import { enableMathTouch, mathClickOffset, mathCoords, mathMouseSelection, registerFormula } from "./annotation-math-hit";
 
@@ -146,7 +147,36 @@ const focusEffect = StateEffect.define<boolean>();
 function protectFormats(tr: Transaction) {
   if (!tr.docChanged || tr.isUserEvent("input.format") ||
     !(tr.isUserEvent("input") || tr.isUserEvent("delete") || tr.isUserEvent("move"))) return tr;
-  const cleanup: { from: number; to: number }[] = [];
+  const cleanup: { from: number; to: number; insert?: string }[] = [];
+  // Replacing a mixed selection must not leave an unmatched dollar sign.
+  // Keep the unselected part of the equation, and put new text outside it.
+  const { from, to } = tr.startState.selection.main;
+  let unsafeCut = false;
+  if (from < to) tr.startState.field(liveMarkdown).atoms.between(from, to, (a, b, deco) => {
+    const widget = deco.spec.widget;
+    if (!(widget instanceof Formula) || (from > a && to < b) || (from <= a && to >= b)) return;
+    const left = a + widget.start, right = left + widget.tex.length;
+    tr.changes.iterChanges((start, end, before, after) => {
+      if (start !== from || end !== to) return;
+      const runs = mathEdgeRuns(tr.startState.doc.toString(), left, right, from, to);
+      if (from > a && from < b) {
+        const cut = runs[0]?.start ?? from;
+        // A partial deletion inside a fraction must never discard the
+        // unselected numerator or denominator when grouping expands.
+        if (cut === left && from > left && !runs[0]?.flags) unsafeCut = true;
+        const prefix = tr.startState.sliceDoc(a, cut).replace(/[_^]$/, "");
+        cleanup.push({ from: before - (from - a), to: before,
+          insert: cut <= left ? "" : prefix + tr.startState.sliceDoc(right, b) });
+      }
+      if (to > a && to < b) {
+        const cut = runs.at(-1)?.end ?? to;
+        if (cut === right && to < right && !runs.at(-1)?.flags) unsafeCut = true;
+        cleanup.push({ from: after, to: after + b - to,
+          insert: cut >= right ? "" : tr.startState.sliceDoc(a, left) + tr.startState.sliceDoc(cut, b) });
+      }
+    });
+  });
+  if (unsafeCut) return [];
   function visit(node: RootContent) {
     if (!("children" in node)) return;
     const start = node.position?.start.offset, end = node.position?.end.offset;

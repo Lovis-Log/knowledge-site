@@ -236,12 +236,6 @@ html[data-theme="dark"] .library-search li[aria-selected="true"] {
   background: rgba(216, 184, 120, 0.14);
 }
 
-html[data-theme="dark"] .guestbook-form__submit:hover:not(:disabled) {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #1d1810;
-}
-
 html[data-theme="dark"] .guestbook-page [class*="writeButton"]:hover:not(:disabled),
 html[data-theme="dark"] .guestbook-page [class*="publish"]:hover:not(:disabled) {
   background: var(--accent);
@@ -394,15 +388,10 @@ html[data-theme="dark"] .reading-progress span {
 
 /* ---------- account, auth, admin and error surfaces ---------- */
 
-html[data-theme="dark"] .auth-card {
-  border-color: var(--line-strong);
-}
-
 html[data-theme="dark"] .auth-form input,
 html[data-theme="dark"] .auth-form textarea,
 html[data-theme="dark"] .review-panel textarea,
-html[data-theme="dark"] .secret-result input,
-html[data-theme="dark"] .admin-filter select {
+html[data-theme="dark"] .secret-result input {
   background: var(--page-sheet);
   border-color: var(--line-strong);
   color: var(--ink);
@@ -417,8 +406,7 @@ html[data-theme="dark"] .review-panel textarea::placeholder {
 html[data-theme="dark"] .form-error,
 html[data-theme="dark"] .guestbook-page [class*="error"],
 html[data-theme="dark"] .copy-control__error,
-html[data-theme="dark"] .account-pop__error,
-html[data-theme="dark"] .submissions-page [class*="error"] {
+html[data-theme="dark"] .account-pop__error {
   color: #f0b4a2;
 }
 
@@ -427,7 +415,6 @@ html[data-theme="dark"] .form-error {
   background: #2a1813;
 }
 
-html[data-theme="dark"] .auth-result,
 html[data-theme="dark"] .secret-result {
   background: #1e2a22;
   color: #cfe3d2;
@@ -445,10 +432,6 @@ html[data-theme="dark"] .admin-table th {
 html[data-theme="dark"] .review-panel {
   border-color: var(--line-strong);
   background: var(--page-sheet);
-}
-
-html[data-theme="dark"] .review-log {
-  border-bottom-color: var(--rule);
 }
 
 html[data-theme="dark"] .account-settings__danger button[type="submit"] {

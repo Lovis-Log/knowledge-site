@@ -23,6 +23,7 @@ const [{ AuthScreen }, { AuthModal }, { LandingPage }] = await Promise.all([
   import("../../components/landing/auth-modal"),
   import("../../components/landing/landing-page"),
 ]);
+const { EmailCodeFields } = await import("../../components/email-code-fields");
 css.deregister();
 
 async function withDom(run: (window: Window, render: (node: ReactNode) => Promise<void>) => Promise<void>) {
@@ -127,5 +128,27 @@ test("the landing dialog still owns the dialog semantics and close control", asy
     assert.ok(dialog.querySelector(".authClose"));
     assert.ok(dialog.querySelector("form"));
     assert.match(dialog.textContent!, /Welcome back/);
+  });
+});
+
+test("email cooldown follows the normalized address and recovery keeps its account condition", async t => {
+  t.mock.method(globalThis, "fetch", async (path: string) => path.endsWith("csrf")
+    ? Response.json({ token: "a".repeat(64) }) : Response.json({ ok: true }, { status: 202 }));
+  await withDom(async (window, render) => {
+    await render(createElement(EmailCodeFields, { purpose: "reset", defaultEmail: "a@example.org" }));
+    const button = window.document.querySelector("button")!;
+    const input = window.document.querySelector("input")!;
+    await act(async () => { button.click(); });
+    assert.match(window.document.body.textContent, /If an active account/);
+    assert.match(window.document.body.textContent, /spam folder/);
+    assert.ok(button.disabled);
+    const edit = (email: string) => act(async () => {
+      Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")!.set!.call(input, email);
+      input.dispatchEvent(new window.Event("input", { bubbles: true }));
+    });
+    await edit("b@example.org");
+    assert.equal(button.disabled, false);
+    await edit("A@example.org");
+    assert.equal(button.disabled, true);
   });
 });

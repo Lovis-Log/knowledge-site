@@ -42,13 +42,12 @@ export default function ChapterView({
   useLongChapterLayout(article, bookSlug, chapterSlug);
   const { state, account, authExpired, failed, refresh } = useReadingState(bookSlug, chapterSlug);
   const queue = useHighlightQueue(account, bookSlug, chapterSlug);
-  const { getBook, getChapter, getAdjacentChapters } = useContent();
-  const book = getBook(bookSlug);
-  const chapter = getChapter(bookSlug, chapterSlug);
+  const book = useContent().books.find(item => item.slug === bookSlug);
+  const index = book?.chapters.findIndex(item => item.slug === chapterSlug) ?? -1;
+  const chapter = book?.chapters[index];
   if (!book || !chapter || !outline.langs.length) notFound();
   const { langs, bilingual, hasTranslation, tocs, translationToc } = outline;
 
-  const adjacent = getAdjacentChapters(bookSlug, chapterSlug);
   const grouped = Boolean(chapterGroupOf(chapter, book.groups));
   const heading = chapterHeading(chapter, book.groups);
   const campusReading = book.category === "campus-courses";
@@ -228,8 +227,8 @@ export default function ChapterView({
         <ChapterPager
           bookSlug={book.slug}
           groups={book.groups}
-          prev={adjacent.prev}
-          next={adjacent.next}
+          prev={book.chapters[index - 1]}
+          next={book.chapters[index + 1]}
         />
       </ReadingLayout>
     </div>

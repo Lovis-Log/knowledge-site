@@ -66,8 +66,6 @@ export type LinkKind =
   | "external"
   | "unknown";
 
-type CoverToken = (typeof REQUIRED_COVER_TOKENS)[number];
-
 export function parseCoverPalettes(css: string): Map<string, CoverPalette> {
   const palettes = new Map<string, CoverPalette>();
   const block = /\[data-book\s*=\s*["']([^"']+)["']\]\s*\{([^}]*)\}/g;

@@ -482,20 +482,12 @@ export function loadBooks(): Book[] {
   return books;
 }
 
-export function getTaxonomy(): TaxonomyCategory[] {
+export function readTaxonomy() {
   const file = path.join(siteDir(), "taxonomy.json");
-  if (!fs.existsSync(file)) return [];
-  const parsed = JSON.parse(fs.readFileSync(file, "utf8")) as {
-    categories?: TaxonomyCategory[];
+  const parsed: { categories?: TaxonomyCategory[]; sections?: TaxonomySection[] } =
+    fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
+  return {
+    categories: Array.isArray(parsed.categories) ? parsed.categories : [],
+    sections: Array.isArray(parsed.sections) ? parsed.sections : [],
   };
-  return Array.isArray(parsed.categories) ? parsed.categories : [];
-}
-
-export function getSections(): TaxonomySection[] {
-  const file = path.join(siteDir(), "taxonomy.json");
-  if (!fs.existsSync(file)) return [];
-  const parsed = JSON.parse(fs.readFileSync(file, "utf8")) as {
-    sections?: TaxonomySection[];
-  };
-  return Array.isArray(parsed.sections) ? parsed.sections : [];
 }

@@ -177,13 +177,6 @@
   padding-right: 44px;
 }
 
-.fieldHint {
-  margin: -2px 0 8px 106px;
-  color: #857b70;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
 .field input:focus {
   border-color: #b6915c;
   box-shadow: 0 0 0 3px rgba(221, 182, 121, 0.21);
@@ -191,13 +184,6 @@
 
 .field input::placeholder {
   color: #aaa39a;
-}
-
-.micro {
-  margin: 0 0 8px 106px;
-  color: #857b70;
-  font-size: 12px;
-  line-height: 1.5;
 }
 
 .fullButton {
@@ -239,30 +225,11 @@
   text-underline-offset: 3px;
 }
 
-.switch .createAccount {
-  font-size: 1rem;
-  font-weight: 700;
-}
-
 .switch a {
   color: #835e2b;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-.resetLink {
-  margin-top: 4px;
-  color: #8b8073;
-  font-size: 12px;
-  line-height: 1.5;
-  text-align: center;
-}
-
-.resetLink a {
-  color: #8b714f;
-  text-decoration: underline;
-  text-underline-offset: 2px;
 }
 
 .formError {
@@ -328,30 +295,6 @@
   border-color: #75524a;
   background: #342522;
   color: #ffc6b2;
-}
-
-.statusSymbol {
-  display: inline-grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  margin-bottom: 15px;
-  border: 1px solid #d5b988;
-  border-radius: 50%;
-  background: #f5ebd7;
-  color: #90672c;
-  font-size: 24px;
-}
-
-.statusCard {
-  margin-bottom: 23px;
-  padding: 17px 18px;
-  border: 1px solid #e7d6be;
-  border-radius: 10px;
-  background: #f7f0e5;
-  color: #6c6153;
-  font-size: 13px;
-  line-height: 1.8;
 }
 
 /* ---------- keyframes ---------- */
@@ -438,18 +381,9 @@
     margin-bottom: 8px;
   }
 
-  .fieldHint,
-  .micro {
-    margin-left: 96px;
-  }
-
   .authClose {
     top: 8px;
     right: 8px;
-  }
-
-  .statusSymbol {
-    margin-top: 8px;
   }
 }
 

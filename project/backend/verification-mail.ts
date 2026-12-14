@@ -88,92 +88,26 @@ export function renderVerificationMail(purpose: VerificationPurpose, code: strin
   if (!detail) throw new Error("Unknown verification purpose");
   const subject = `LovisMind ${detail.headingZh} / ${detail.headingEn}`;
 
-  const text = [
-    "LovisMind 个人知识库 / Personal knowledge vault",
-    "================================================",
-    "",
-    `${detail.headingZh} / ${detail.headingEn}`,
-    "",
-    detail.purposeZh,
-    detail.purposeEn,
-    "",
-    "你的验证码 / Your code",
-    "",
-    code,
-    "",
+  const intro = [detail.purposeZh, detail.purposeEn];
+  const instructions = [
     "10 分钟内有效 / Expires in 10 minutes",
-    "",
-    "输入位置 / Where to enter",
-    detail.whereZh,
-    detail.whereEn,
-    "",
-    "请勿分享 / Keep it private",
-    "请勿把验证码告诉他人。LovisMind 工作人员不会向你索取验证码。",
-    "Never share this code with anyone. LovisMind staff will never ask for it.",
-    "",
-    "若非本人操作，请忽略此邮件。",
-    "If you didn’t request this code, you can ignore this email.",
-    "",
-    "--",
-    "此邮件由 LovisMind 自动发送，请勿直接回复。",
-    "This message was sent automatically by LovisMind. Please do not reply.",
+    detail.whereZh, detail.whereEn,
+    "请勿分享验证码。若非本人操作，请忽略此邮件。",
+    "Never share your code. If you didn’t request it, ignore this email.",
+  ];
+  const text = [subject, "", ...intro, "", code, "", ...instructions].join("\r\n");
+  const paragraphs = (lines: string[]) => lines.map(line => '<p>' + escapeHtml(line) + '</p>').join("\r\n");
+  const html = [
+    '<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<title>' + escapeHtml(subject) + '</title></head>',
+    '<body style="max-width:560px;margin:auto;padding:20px;font:16px/1.5 sans-serif">',
+    '<h1 style="font-size:20px">' + escapeHtml(subject) + '</h1>',
+    paragraphs(intro),
+    '<div style="font-family:monospace;font-size:36px;font-weight:700;letter-spacing:3px;user-select:all;-webkit-user-select:all;">' + code + '</div>',
+    paragraphs(instructions),
+    '</body></html>',
   ].join("\r\n");
-
-  const html = `<!doctype html>
-<html lang="zh-Hans">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light only">
-<title>${escapeHtml(subject)}</title>
-</head>
-<body style="margin:0;padding:0;width:100%;background-color:#f4efe4;-webkit-text-size-adjust:100%;">
-<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">验证码 10 分钟内有效，请勿分享。 / Your code expires in 10 minutes. Never share it.</div>
-<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;background-color:#f4efe4;">
-<tr>
-<td align="center" style="padding:28px 12px;">
-<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;border-collapse:separate;background-color:#fffdf8;border:1px solid #e7decb;border-radius:18px;overflow:hidden;">
-<tr>
-<td style="padding:30px 20px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;">
-<p style="margin:0;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8a6a2f;">LovisMind</p>
-<p style="margin:6px 0 0;font-size:12px;line-height:1.5;color:#756a59;">个人知识库 / Personal knowledge vault</p>
-<h1 style="margin:22px 0 0;font-size:23px;line-height:1.35;font-weight:700;color:#241e15;">${detail.headingZh}</h1>
-<p style="margin:4px 0 0;font-size:14px;line-height:1.5;color:#756a59;">${detail.headingEn}</p>
-<p style="margin:18px 0 0;font-size:15px;line-height:1.7;color:#463d31;">${detail.purposeZh}</p>
-<p style="margin:4px 0 0;font-size:14px;line-height:1.65;color:#756a59;">${detail.purposeEn}</p>
-</td>
-</tr>
-<tr>
-<td style="padding:22px 20px 0;">
-<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;background-color:#f6f1e6;border:1px solid #e6dcc7;border-radius:14px;">
-<tr>
-<td align="center" style="padding:20px 12px 18px;">
-<p style="margin:0;font-size:11px;line-height:1.4;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#756a59;">你的验证码 / Your code</p>
-<div style="margin-top:10px;font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:36px;line-height:1.15;font-weight:700;letter-spacing:0.1em;color:#241e15;white-space:nowrap;user-select:all;-webkit-user-select:all;">${escapeHtml(code)}</div>
-<p style="margin:10px 0 0;font-size:12px;line-height:1.5;color:#756a59;">10 分钟内有效 / Expires in 10 minutes</p>
-</td>
-</tr>
-</table>
-</td>
-</tr>
-<tr>
-<td style="padding:22px 20px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;">
-<p style="margin:0;font-size:14px;line-height:1.7;color:#463d31;"><strong style="color:#241e15;">输入位置 / Where to enter</strong><br>${detail.whereZh}<br><span style="color:#756a59;">${detail.whereEn}</span></p>
-<p style="margin:18px 0 0;font-size:14px;line-height:1.7;color:#463d31;"><strong style="color:#241e15;">请勿分享 / Keep it private</strong><br>请勿把验证码告诉他人。LovisMind 工作人员不会向你索取验证码。<br><span style="color:#756a59;">Never share this code with anyone. LovisMind staff will never ask for it.</span></p>
-<p style="margin:16px 0 0;font-size:14px;line-height:1.7;color:#463d31;">若非本人操作，请忽略此邮件。<br><span style="color:#756a59;">If you didn’t request this code, you can ignore this email.</span></p>
-</td>
-</tr>
-<tr>
-<td style="padding:24px 20px 28px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;">
-<div style="border-top:1px solid #ece3d3;padding-top:16px;font-size:12px;line-height:1.6;color:#756a59;">此邮件由 LovisMind 自动发送，请勿直接回复。<br>This message was sent automatically by LovisMind. Please do not reply.</div>
-</td>
-</tr>
-</table>
-</td>
-</tr>
-</table>
-</body>
-</html>`.replace(/\n/g, "\r\n");
 
   return { subject, text, html };
 }

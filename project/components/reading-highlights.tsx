@@ -388,7 +388,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
         if (!range) continue;
         const rect = visibleSelectionRect(range);
         if (rect) {
-          setTarget({ mark, remove: true, rect, range, element, ranges, atStart: false });
+          setTarget({ mark, remove: true, rect, range, element, ranges, atStart: false, touch: touchSelection });
         }
         return;
       }
@@ -583,7 +583,8 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
   const selectionTop = target ? Math.min(target.rect.top, ...selectionBoxes.map((rect) => rect.top)) : 0;
   const selectionBottom = target ? Math.max(target.rect.bottom, ...selectionBoxes.map((rect) => rect.bottom)) : 0;
   const above = selectionTop - toolbarHeight - 8;
-  const toolbarY = above >= viewportTop + 6 ? above : selectionBottom + 8;
+  const touch = showToolbar && (target.touch || matchMedia("(pointer: coarse)").matches);
+  const toolbarY = touch ? selectionBottom + 30 : above >= viewportTop + 6 ? above : selectionBottom + 8;
   return <>
     {slots.map((slot, index) => slot && createPortal(<button ref={index === 0 ? annotations.entryButton : undefined} type="button" className="reader-action reading-annotation-entry"
       aria-haspopup="dialog" aria-expanded={annotations.opened} disabled={annotations.disabled || annotations.panel?.mode === "edit"}
@@ -597,7 +598,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
     {showToolbar && (
       <div ref={toolbar} className="reading-highlight-action reading-selection-tools" role="group"
         {...uiLabel("选区操作", "Selection actions")}
-        data-touch={target.touch || undefined}
+        data-touch={touch || undefined}
         style={{
           top: Math.max(viewportTop + 6, Math.min(viewportBottom - toolbarHeight - 8, toolbarY)),
           left: Math.max(8, Math.min(innerWidth - toolbarSize.width - 8,

@@ -1,6 +1,7 @@
-﻿"use client";
+"use client";
 
 import {
+  memo,
   useEffect,
   useId,
   useLayoutEffect,
@@ -52,7 +53,7 @@ function viewportBounds(mobile: boolean) {
     width: document.documentElement.clientWidth || window.innerWidth,
     layoutHeight: height,
     visibleHeight: visual?.height ?? height,
-    bottomInset: Math.max(0, height - (visual ? visual.height + visual.offsetTop : height)),
+    visibleTop: visual?.offsetTop ?? 0,
   };
 }
 
@@ -85,16 +86,16 @@ function Chevron() {
   </svg>;
 }
 
-function SourceQuote({ parts, excerpt }: { parts?: readonly AnnotationExcerptPart[]; excerpt?: string }) {
+const SourceQuote = memo(function SourceQuote({ parts, excerpt }: { parts?: readonly AnnotationExcerptPart[]; excerpt?: string }) {
   return <blockquote className={styles.quote}>{parts?.length ? parts.map((part, index) => {
     if (part.kind === "math") return <MathFormula key={index} tex={part.text} display={part.display} />;
     if (part.kind === "code") return <pre key={index}><code>{part.text}</code></pre>;
     if (part.kind === "inline-code") return <code key={index}>{part.text}</code>;
     return part.text;
   }) : excerpt?.trim() || "…"}</blockquote>;
-}
+});
 
-function AnnotationTitle({ item }: { item: AnnotationPanelItem }) {
+const AnnotationTitle = memo(function AnnotationTitle({ item }: { item: AnnotationPanelItem }) {
   if (!item.title && item.original?.length) {
     return item.original.map((part, i) => part.kind === "math"
       ? <MathFormula key={i} tex={part.text} /> : part.text);
@@ -108,7 +109,7 @@ function AnnotationTitle({ item }: { item: AnnotationPanelItem }) {
     at = match.index + match[0].length;
   }
   return [...parts, title.slice(at)];
-}
+});
 
 export function ReadingAnnotationPanel({
   mode, items, openIds, activeId, draft, notice, reveal, onSelect, onEdit, onDelete, onGoTo,
@@ -183,7 +184,12 @@ export function ReadingAnnotationPanel({
   useLayoutEffect(() => {
     const media = window.matchMedia(mobileQuery);
     const visual = window.visualViewport;
-    const update = () => setViewport(viewportBounds(media.matches));
+    const update = () => {
+      const next = viewportBounds(media.matches);
+      setViewport(old => old && old.width === next.width && old.mobile === next.mobile &&
+        old.visibleHeight === next.visibleHeight && old.visibleTop === next.visibleTop &&
+        old.layoutHeight === next.layoutHeight ? old : next);
+    };
     update();
     media.addEventListener("change", update);
     window.addEventListener("resize", update);
@@ -332,8 +338,8 @@ export function ReadingAnnotationPanel({
   return createPortal(
     <div ref={panelRef} className={`${styles.panel} ${mobile ? styles.sheet : styles.floating}`}
       role="dialog" aria-labelledby={titleId} tabIndex={-1} data-reading-annotation-panel=""
-      data-mode={mode} data-keyboard={keyboard || undefined}
-      style={mobile ? { height, bottom: viewport.bottomInset } : { left, top, width, height }}>
+      data-mode={mode} data-mobile={mobile || undefined} data-keyboard={keyboard || undefined}
+      style={mobile ? { height, top: viewport.visibleTop + visibleHeight - height } : { left, top, width, height }}>
       {mobile && (
         <button type="button" className={styles.handle} aria-expanded={expanded} disabled={keyboard}
           {...uiLabel(expanded ? "缩小批注面板" : "展开批注面板", expanded ? "Shrink annotation panel" : "Expand annotation panel")}

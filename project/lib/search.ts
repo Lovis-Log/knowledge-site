@@ -11,12 +11,37 @@ export type SearchEntry = {
     tags: string[];
 };
 const normalize = (s: string) => s.normalize('NFKC').toLowerCase();
-export function searchEntries(entries: SearchEntry[], query: string, category = '', tag = '') {
-    const tokens = normalize(query).trim().split(/\s+/).filter(Boolean);
-    return entries.filter(e => !category || e.category === category).filter(e => !tag || e.tags.some(t => canonicalTag(t) === canonicalTag(tag))).map(e => {
-        const titles = normalize([e.bookTitle, ...e.titles].join(' '));
-        const tags = e.tags.flatMap(t => { const c = canonicalTag(t), label = tagLabel(t); return [t, c, label.zh, label.en, ...Object.keys(tagAliases).filter(a => canonicalTag(a) === c)]; });
-        const all = normalize([titles, ...e.summaries, ...tags].join(' '));
-        return { entry: e, score: tokens.every(t => all.includes(t)) ? tokens.reduce((n, t) => n + (titles.includes(t) ? 2 : 1), 0) : -1 };
-    }).filter(x => x.score >= 0).sort((a, b) => b.score - a.score).map(x => x.entry);
+const aliases = new Map<string, string[]>();
+for (const [alias, tag] of Object.entries(tagAliases)) {
+    aliases.set(tag, [...(aliases.get(tag) ?? []), alias]);
+}
+
+// One immutable catalog per mounted library. Defer normalization until the first query.
+export function createSearchIndex<T extends SearchEntry>(entries: T[]) {
+    function prepare(entry: T) {
+        const titles = normalize([entry.bookTitle, ...entry.titles].join(' '));
+        const tags = entry.tags.flatMap(tag => {
+            const canonical = canonicalTag(tag), label = tagLabel(tag);
+            return [tag, canonical, label.zh, label.en, ...(aliases.get(canonical) ?? [])];
+        });
+        return { entry, titles, all: normalize([titles, ...entry.summaries, ...tags].join(' ')) };
+    }
+    let rows: ReturnType<typeof prepare>[] | undefined;
+    return (query: string, category = '', tag = '') => {
+        const tokens = normalize(query).trim().split(/\s+/).filter(Boolean);
+        const filter = canonicalTag(tag);
+        // Stable title-hit buckets avoid sorting and allocating per-match scores.
+        const buckets: T[][] = Array.from({ length: tokens.length + 1 }, () => []);
+        next: for (const { entry, titles, all } of rows ??= entries.map(prepare)) {
+            if (category && entry.category !== category) continue;
+            if (tag && !entry.tags.some(t => canonicalTag(t) === filter)) continue;
+            let rank = tokens.length;
+            for (const token of tokens) {
+                if (titles.includes(token)) rank--;
+                else if (!all.includes(token)) continue next;
+            }
+            buckets[rank].push(entry);
+        }
+        return buckets.flat();
+    };
 }

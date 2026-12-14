@@ -178,7 +178,7 @@ const annotationComponents: Options["components"] = {
 };
 
 /** Safe GFM/KaTeX for annotation text: no raw HTML, no heading IDs, no remote images. */
-export function AnnotationMarkdown({ markdown }: { markdown: string }) {
+export const AnnotationMarkdown = memo(function AnnotationMarkdown({ markdown }: { markdown: string }) {
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm, remarkMath, remarkAnnotationFormat, remarkBreaks]}
@@ -188,7 +188,7 @@ export function AnnotationMarkdown({ markdown }: { markdown: string }) {
       {recoverUnfencedCode(markdown)}
     </ReactMarkdown>
   );
-}
+});
 
 const numberedParagraphComponents: Options["components"] = {
   ...components,

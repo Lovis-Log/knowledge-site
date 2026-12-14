@@ -1,17 +1,17 @@
 import type { Book, CategoryGroup, Chapter, LibrarySection } from "@/content/types";
 import { cache } from "react";
-import { getSections, getTaxonomy, loadBooks } from "@/lib/notes";
+import { loadBooks, readTaxonomy, type TaxonomyCategory } from "@/lib/notes";
 
 export type { CategoryGroup, LibrarySection } from "./types";
 
-// Share a snapshot within one server render, but read the files again on the
-// next request so external Markdown edits cannot leave titles/categories stale.
-const getBooks = cache(loadBooks);
+// Only next build has immutable inputs. Never retain a module snapshot in
+// dev, tests or CLI exports, where the vault may change between calls.
+const readBooks = cache(loadBooks);
+let snapshot: Book[] | undefined;
+function getBooks() {
+  return process.env.LOVISMIND_STATIC_EXPORT === "1" ? snapshot ??= readBooks() : readBooks();
+}
 
-/**
- * 唯一数据接缝：页面只通过这些函数取数据。
- * 未来改成 Markdown 加载器时，只改本文件。
- */
 export function getAllBooks(): Book[] {
   return [...getBooks()].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 }
@@ -55,12 +55,11 @@ export function getAllChapterRefs(): ChapterRef[] {
   );
 }
 
-export function getCategoryGroups(): CategoryGroup[] {
-  const categories = getTaxonomy();
+function categoryGroups(books: Book[], categories: TaxonomyCategory[]): CategoryGroup[] {
   const order = new Map(categories.map((category, index) => [category.slug, index]));
   const groups = new Map<string, CategoryGroup>();
 
-  for (const book of getAllBooks()) {
+  for (const book of books) {
     const slug = book.category || "uncategorized";
     if (!groups.has(slug)) {
       const known = categories.find((category) => category.slug === slug);
@@ -81,11 +80,10 @@ export function getCategoryGroups(): CategoryGroup[] {
   );
 }
 
-export function getLibrarySections(): LibrarySection[] {
-  const categories = getTaxonomy();
-  const groups = getCategoryGroups();
-  const sortedBooks = getAllBooks();
-  return getSections().map((section) => {
+export function getLibrarySections(sortedBooks = getAllBooks()): LibrarySection[] {
+  const { categories, sections } = readTaxonomy();
+  const groups = categoryGroups(sortedBooks, categories);
+  return sections.map((section) => {
     const slugs = new Set(categories.filter((category) => category.section === section.slug).map((category) => category.slug));
     const sectionBooks = sortedBooks.filter((book) => slugs.has(book.category));
     const bySlug = new Map(sectionBooks.map((book) => [book.slug, book]));
