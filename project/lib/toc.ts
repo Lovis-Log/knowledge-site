@@ -81,6 +81,12 @@ function questionLabel(item: ScannedTocItem): QuestionLabel | undefined {
     return { text: label, html: label };
   }
 
+  const scored = item.topic && /^([一二三四五六七八九十])、\s*[（(]\s*\d+\s*分\s*[）)]$/.exec(text);
+  if (scored) {
+    const label = `题目 ${"一二三四五六七八九十".indexOf(scored[1]) + 1}`;
+    return { text: label, html: label };
+  }
+
   const numbered = /^(\d+)\s*[.．、]\s*(.*)$/.exec(text);
   if (!numbered) return undefined;
   const part = /^[（(]\s*(\d+)\s*[）)]/.exec(numbered[2]);
