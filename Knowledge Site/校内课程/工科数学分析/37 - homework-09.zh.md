@@ -2,7 +2,7 @@
 slug: "37-homework-09"
 title: "第 9 次作业（不定积分、定积分与变限积分）"
 summary: "第 9 次作业的原题与补充解答：6 道不定积分、12 道定积分、对称性与周期性、凸性与单调性、变限求导、极限与不等式。"
-updatedAt: "2026-12-13"
+updatedAt: "2026-12-14"
 content_type: "reference"
 group: "homework"
 displayNumber: "09"
@@ -61,7 +61,7 @@ sources:
 >
 > **定义域**：$t=\sqrt{1+e^x}>1$，所以 $t-1>0$、$t+1>0$，绝对值可以去掉。
 >
-> **易错点**：$2\displaystyle\int\dfrac{\mathrm dt}{t^2-1}$ 的标准结果是 $\ln\left|\dfrac{t-1}{t+1}\right|$，不是 $\arctan$ 型。分界点在分母能否分解：$t^2-1=(t-1)(t+1)$ 用部分分式，$t^2+1$ 才用 $\arctan$。
+> > **易错点**：$2\displaystyle\int\dfrac{\mathrm dt}{t^2-1}$ 的标准结果是 $\ln\left|\dfrac{t-1}{t+1}\right|$，不是 $\arctan$ 型。分界点在分母能否分解：$t^2-1=(t-1)(t+1)$ 用部分分式，$t^2+1$ 才用 $\arctan$。
 
 **（2）** $\displaystyle\int\frac{x}{1+\cos x}\,\mathrm dx$
 
@@ -93,7 +93,7 @@ sources:
 >
 > **定义域**：$\cos\dfrac x2\ne0$，即 $x\ne(2k+1)\pi$。
 >
-> **易错点**：$v$ 是 $\tan\dfrac x2$，不是 $2\tan\dfrac x2$。系数 $\dfrac12$ 已经被 $\mathrm dv$ 吸收进 $v$，再乘 $2$ 会把结果放大一倍。
+> > **易错点**：$v$ 是 $\tan\dfrac x2$，不是 $2\tan\dfrac x2$。系数 $\dfrac12$ 已经被 $\mathrm dv$ 吸收进 $v$，再乘 $2$ 会把结果放大一倍。
 
 **（3）** $\displaystyle\int\frac{\mathrm dx}{(x^2+1)(x^2+x)}$
 
@@ -136,7 +136,7 @@ sources:
 >
 > **回验**：在 $x=1$ 处，右端导数为 $1-\dfrac14-\dfrac14-\dfrac14=\dfrac14$，而被积函数为 $\dfrac{1}{2\cdot2}=\dfrac14$，一致。
 >
-> **易错点**：部分分式的个数必须等于分母（按不可约因子计）的次数之和。这里三个因子共四次，就要设四项；漏掉 $Cx+D$ 中的 $x$ 项，比较系数时会对不上。
+> > **易错点**：部分分式的个数必须等于分母（按不可约因子计）的次数之和。这里三个因子共四次，就要设四项；漏掉 $Cx+D$ 中的 $x$ 项，比较系数时会对不上。
 
 **（4）** $\displaystyle\int\tan^3x\,\mathrm dx$
 
@@ -161,7 +161,7 @@ sources:
 > \left(\frac12\tan^2x+\ln\cos x\right)'=\tan x\sec^2x-\tan x=\tan x(\sec^2x-1)=\tan^3x.
 > $$
 >
-> **易错点**：$\displaystyle\int\tan x\,\mathrm dx=-\ln|\cos x|$，前面有负号；减去它才变成 $+\ln|\cos x|$。写成 $-\ln|\cos x|$ 是最常见的符号错误。
+> > **易错点**：$\displaystyle\int\tan x\,\mathrm dx=-\ln|\cos x|$，前面有负号；减去它才变成 $+\ln|\cos x|$。写成 $-\ln|\cos x|$ 是最常见的符号错误。
 
 **（5）** $\displaystyle\int\frac{\mathrm dx}{2+\sin x}$
 
@@ -204,7 +204,7 @@ sources:
 >
 > **回验**：对 $x$ 求导，链式因子为 $\dfrac{2}{\sqrt3}\cdot\dfrac{1}{1+\frac{(2t+1)^2}{3}}\cdot\dfrac{2}{\sqrt3}\cdot\dfrac12(1+t^2)$，化简得 $\dfrac{1+t^2}{2(t^2+t+1)}$，正是 $t=\tan\dfrac x2$ 时的 $\dfrac1{2+\sin x}$。
 >
-> **易错点**：通分后分母是 $2(1+t^2)+2t$，两个 $2$ 都要保留；若漏掉一个，结果会差系数。另外 $\arctan$ 前的系数是 $\dfrac{2}{\sqrt3}$，来自配方后的 $\dfrac{1}{\sqrt3/2}$。
+> > **易错点**：通分后分母是 $2(1+t^2)+2t$，两个 $2$ 都要保留；若漏掉一个，结果会差系数。另外 $\arctan$ 前的系数是 $\dfrac{2}{\sqrt3}$，来自配方后的 $\dfrac{1}{\sqrt3/2}$。
 
 **（6）** $\displaystyle\int\frac{\mathrm dx}{(1+\sqrt[3]{x})\sqrt x}$
 
@@ -236,7 +236,7 @@ sources:
 > =\frac1{\sqrt x\,(1+\sqrt[3]{x})}.
 > $$
 >
-> **易错点**：只令 $t=\sqrt x$ 或只令 $t=\sqrt[3]{x}$ 都消不干净；必须取公分母 $6$。回代时 $\sqrt[6]{x}$ 不能再写成 $\sqrt x$。
+> > **易错点**：只令 $t=\sqrt x$ 或只令 $t=\sqrt[3]{x}$ 都消不干净；必须取公分母 $6$。回代时 $\sqrt[6]{x}$ 不能再写成 $\sqrt x$。
 
 ## 第 2 题
 
@@ -264,7 +264,7 @@ sources:
 > =\frac{35\sqrt5}{3}.
 > $$
 >
-> **易错点**：$20^{3/2}=20\sqrt{20}=40\sqrt5$，不要写成 $20\sqrt5$；系数 $\dfrac13$ 来自 $\dfrac12\cdot\dfrac23$。
+> > **易错点**：$20^{3/2}=20\sqrt{20}=40\sqrt5$，不要写成 $20\sqrt5$；系数 $\dfrac13$ 来自 $\dfrac12\cdot\dfrac23$。
 
 **（2）** $\displaystyle\int_{-2}^{0}\frac{2x+4}{x^2+4x+5}\,\mathrm dx$
 
@@ -280,7 +280,7 @@ sources:
 >
 > 分母 $x^2+4x+5=(x+2)^2+1>0$，不必加绝对值。
 >
-> **易错点**：原件上限是 $0$、下限是 $-2$，写作 $\displaystyle\int_{-2}^{0}$。若把上下限颠倒，结果会变成 $-\ln5$。另外下限代入时 $x^2+4x+5=4-8+5=1$，不是 $0$，所以 $\ln1=0$。
+> > **易错点**：原件上限是 $0$、下限是 $-2$，写作 $\displaystyle\int_{-2}^{0}$。若把上下限颠倒，结果会变成 $-\ln5$。另外下限代入时 $x^2+4x+5=4-8+5=1$，不是 $0$，所以 $\ln1=0$。
 
 **（3）** $\displaystyle\int_1^9x\sqrt[3]{1-x}\,\mathrm dx$
 
@@ -328,7 +328,7 @@ sources:
 > =\Bigl.2\sqrt u\Bigr|_1^3=2(\sqrt3-1).
 > $$
 >
-> **易错点**：换元后上下限要跟着换，$[1,e^2]$ 变成 $[1,3]$；直接保留 $x$ 的上下限会得到错误结果。$x>0$ 保证 $\ln x$ 有意义。
+> > **易错点**：换元后上下限要跟着换，$[1,e^2]$ 变成 $[1,3]$；直接保留 $x$ 的上下限会得到错误结果。$x>0$ 保证 $\ln x$ 有意义。
 
 **（5）** $\displaystyle\int_{-\frac\pi2}^{\frac\pi2}\sqrt{\cos\theta-\cos^3\theta}\,\mathrm d\theta$
 
@@ -362,7 +362,7 @@ sources:
 > =2\cdot\frac23=\frac43.
 > $$
 >
-> **易错点**：$\sqrt{\sin^2\theta}=|\sin\theta|$，在 $[-\pi/2,0]$ 上 $\sin\theta<0$，直接写成 $\sin\theta$ 会把左半段的贡献算成负的。先用偶性把区间折到 $[0,\pi/2]$，那里 $\sin\theta\ge0$，就不必再讨论符号。
+> > **易错点**：$\sqrt{\sin^2\theta}=|\sin\theta|$，在 $[-\pi/2,0]$ 上 $\sin\theta<0$，直接写成 $\sin\theta$ 会把左半段的贡献算成负的。先用偶性把区间折到 $[0,\pi/2]$，那里 $\sin\theta\ge0$，就不必再讨论符号。
 
 **（6）** $\displaystyle\int_2^3\frac{e^{1/x}}{x^2}\,\mathrm dx$
 
@@ -379,7 +379,7 @@ sources:
 > =e^{1/2}-e^{1/3}=\sqrt e-\sqrt[3]{e}.
 > $$
 >
-> **易错点**：负号与上下限翻转要一起处理，最后区间应是 $\left[\dfrac13,\dfrac12\right]$，不是 $\left[\dfrac12,\dfrac13\right]$。
+> > **易错点**：负号与上下限翻转要一起处理，最后区间应是 $\left[\dfrac13,\dfrac12\right]$，不是 $\left[\dfrac12,\dfrac13\right]$。
 
 **（7）** $\displaystyle\int_0^\pi(\cos\theta+1)^5\,\mathrm d\theta$
 
@@ -408,7 +408,7 @@ sources:
 >
 > **数值检查**：$\dfrac{63\pi}{8}\approx24.7$。被积函数在 $\theta=0$ 取最大值 $32$，在 $\theta=\dfrac\pi2$ 降为 $1$，在 $\theta=\pi$ 为 $0$，平均值约 $7.9$，乘区间长 $\pi$ 与 $24.7$ 相符。
 >
-> **易错点**：$10!!=3840$，不是 $1024$；$1024=2^{10}$ 是另一个常数，混淆会把结果放大近四倍。系数 $32$ 与换元带来的 $2$ 相乘是 $64$，也不能漏。
+> > **易错点**：$10!!=3840$，不是 $1024$；$1024=2^{10}$ 是另一个常数，混淆会把结果放大近四倍。系数 $32$ 与换元带来的 $2$ 相乘是 $64$，也不能漏。
 
 **（8）** $\displaystyle\int_{-\frac\pi2}^{\frac\pi2}\frac{e^x}{1+e^x}\sin^4x\,\mathrm dx$
 
@@ -444,7 +444,7 @@ sources:
 > =\frac{3!!}{4!!}\cdot\frac\pi2=\frac{3\pi}{16}.
 > $$
 >
-> **易错点**：直接把 $\dfrac{e^x}{1+e^x}$ 当成奇函数或偶函数都不对；它的对称性质是“镜像之和为 $1$”，要先把 $I$ 与镜像相加，不能逐点判断。
+> > **易错点**：直接把 $\dfrac{e^x}{1+e^x}$ 当成奇函数或偶函数都不对；它的对称性质是“镜像之和为 $1$”，要先把 $I$ 与镜像相加，不能逐点判断。
 
 **（9）** $\displaystyle\int_0^a\sqrt{\frac{a-x}{a+x}}\,\mathrm dx$（$x=a\sin t$）
 
@@ -478,7 +478,7 @@ sources:
 >
 > 其中 $\displaystyle\int_0^a\frac{x\,\mathrm dx}{\sqrt{a^2-x^2}}=a$，所以结果与上面一致。
 >
-> **易错点**：开方后 $\sqrt{(1-\sin t)^2}=1-\sin t$（不是 $\sin t-1$），因为 $1-\sin t\ge0$。这一点决定了结果的符号。
+> > **易错点**：开方后 $\sqrt{(1-\sin t)^2}=1-\sin t$（不是 $\sin t-1$），因为 $1-\sin t\ge0$。这一点决定了结果的符号。
 
 **（10）** $\displaystyle\int_0^1\frac{\ln(1+x)}{(2-x)^2}\,\mathrm dx$
 
@@ -511,7 +511,7 @@ sources:
 > \int_0^1\frac{\ln(1+x)}{(2-x)^2}\,\mathrm dx=\ln2-\frac23\ln2=\frac13\ln2.
 > $$
 >
-> **易错点**：$v=\dfrac{1}{2-x}$ 的导数是 $\dfrac{1}{(2-x)^2}$（两个负号相消），不是 $-\dfrac{1}{(2-x)^2}$。第二项前面的负号容易漏，漏掉会得到 $\dfrac53\ln2$。
+> > **易错点**：$v=\dfrac{1}{2-x}$ 的导数是 $\dfrac{1}{(2-x)^2}$（两个负号相消），不是 $-\dfrac{1}{(2-x)^2}$。第二项前面的负号容易漏，漏掉会得到 $\dfrac53\ln2$。
 
 **（11）** $\displaystyle\int_0^{\frac12}x\ln\frac{1+x}{1-x}\,\mathrm dx$
 
@@ -553,7 +553,7 @@ sources:
 > =\frac12-\frac38\ln3.
 > $$
 >
-> **易错点**：$\dfrac{x^2}{1-x^2}=-1+\dfrac{1}{1-x^2}$ 中的 $-1$ 不能丢。若只积 $\dfrac{1}{1-x^2}$，会得到 $\dfrac12\ln3\approx0.549$；而正确值是 $-\dfrac12+\dfrac12\ln3\approx0.049$。两者相差 $0.5$，最终答案会从 $\dfrac12-\dfrac38\ln3$ 变成 $-\dfrac38\ln3$。
+> > **易错点**：$\dfrac{x^2}{1-x^2}=-1+\dfrac{1}{1-x^2}$ 中的 $-1$ 不能丢。若只积 $\dfrac{1}{1-x^2}$，会得到 $\dfrac12\ln3\approx0.549$；而正确值是 $-\dfrac12+\dfrac12\ln3\approx0.049$。两者相差 $0.5$，最终答案会从 $\dfrac12-\dfrac38\ln3$ 变成 $-\dfrac38\ln3$。
 
 **（12）** $\displaystyle\int_0^2\frac{\mathrm dx}{\sqrt{|x^2-1|}}$
 
@@ -586,7 +586,7 @@ sources:
 > \int_0^2\frac{\mathrm dx}{\sqrt{|x^2-1|}}=\frac\pi2+\ln(2+\sqrt3).
 > $$
 >
-> **易错点**：不拆区间就整段套 $\arcsin$ 的原函数行不通，因为 $[1,2]$ 上 $\sqrt{1-x^2}$ 没有定义；反过来，用 $\ln\left(x+\sqrt{x^2-1}\right)$ 去算 $[0,1]$ 也会遇到 $\sqrt{x^2-1}$ 无定义。两段在 $x=1$ 处的极限都存在（$\arcsin1=\dfrac\pi2$，$\ln1=0$），所以反常积分收敛。
+> > **易错点**：不拆区间就整段套 $\arcsin$ 的原函数行不通，因为 $[1,2]$ 上 $\sqrt{1-x^2}$ 没有定义；反过来，用 $\ln\left(x+\sqrt{x^2-1}\right)$ 去算 $[0,1]$ 也会遇到 $\sqrt{x^2-1}$ 无定义。两段在 $x=1$ 处的极限都存在（$\arcsin1=\dfrac\pi2$，$\ln1=0$），所以反常积分收敛。
 
 ## 第 3 题
 
@@ -610,7 +610,7 @@ sources:
 >
 > 把积分变量改回 $x$，即得所证。
 >
-> **易错点**：换元后上下限翻转，负号与翻转相消；若只换被积函数不换限，会多一个负号。
+> > **易错点**：换元后上下限翻转，负号与翻转相消；若只换被积函数不换限，会多一个负号。
 
 **（2）** $\displaystyle\int_0^\pi xf(\sin x)\,\mathrm dx=\frac\pi2\int_0^\pi f(\sin x)\,\mathrm dx$，并由此计算 $\displaystyle\int_0^\pi\frac{x\sin x}{1+\cos^2x}\,\mathrm dx$
 
@@ -654,7 +654,7 @@ sources:
 > \int_0^\pi\frac{x\sin x}{1+\cos^2x}\,\mathrm dx=\frac\pi2\cdot\frac\pi2=\frac{\pi^2}{4}.
 > $$
 >
-> **易错点**：$[0,\pi]$ 不是对称区间，不能直接用奇偶性；必须先作 $x=\pi-t$ 的代换。另一点是 $\cos^2x=1-\sin^2x$，所以 $1+\cos^2x=2-\sin^2x$，配方时不要写成 $1+\sin^2x$。
+> > **易错点**：$[0,\pi]$ 不是对称区间，不能直接用奇偶性；必须先作 $x=\pi-t$ 的代换。另一点是 $\cos^2x=1-\sin^2x$，所以 $1+\cos^2x=2-\sin^2x$，配方时不要写成 $1+\sin^2x$。
 
 ## 第 4 题
 
@@ -693,7 +693,7 @@ sources:
 >
 > 所以 $G$ 是常数，即与 $a$ 无关。
 >
-> **易错点**：拆区间时第一段的上限是 $0$ 而不是 $T$；换成 $[a,T]$ 会多出一段无法抵消。平移那一步要同时用上“周期”与“积分变量可改名”两件事。
+> > **易错点**：拆区间时第一段的上限是 $0$ 而不是 $T$；换成 $[a,T]$ 会多出一段无法抵消。平移那一步要同时用上“周期”与“积分变量可改名”两件事。
 
 ## 第 5 题
 
@@ -741,7 +741,7 @@ $$
 >
 > **等号情形**：当 $f$ 是一次函数（直线）时等号成立。
 >
-> **易错点**：不能只对 $t=0$ 用凸性；必须把“每一对对称点”的不等式积分，才能从中点值过渡到区间平均值。$f$ 连续保证所有积分存在。
+> > **易错点**：不能只对 $t=0$ 用凸性；必须把“每一对对称点”的不等式积分，才能从中点值过渡到区间平均值。$f$ 连续保证所有积分存在。
 
 ## 第 6 题
 
@@ -785,7 +785,7 @@ $$
 > \int_a^bxf(x)\,\mathrm dx\ge m\int_a^bf(x)\,\mathrm dx=\frac{a+b}{2}\int_a^bf(x)\,\mathrm dx.
 > $$
 >
-> **易错点**：左半段代换后，$x=a$ 对应 $t=b$、$x=m$ 对应 $t=m$，区间方向是 $[b,m]$，负号翻转后才成为 $\displaystyle\int_m^b$；这一步符号错了，整个不等式方向就会反过来。
+> > **易错点**：左半段代换后，$x=a$ 对应 $t=b$、$x=m$ 对应 $t=m$，区间方向是 $[b,m]$，负号翻转后才成为 $\displaystyle\int_m^b$；这一步符号错了，整个不等式方向就会反过来。
 
 ## 第 7 题
 
@@ -806,9 +806,9 @@ $$
 >
 > **定义域**：$\ln x$ 要求 $x>0$，$\dfrac1x$ 也要求 $x\ne0$，所以 $x>0$。
 >
-> **易错点**：下限 $\dfrac1x$ 的导数是 $-\dfrac1{x^2}$，公式里前面有减号，两个负号相乘变成加号。少写这个加号是最常见的错误。
+> > **易错点**：下限 $\dfrac1x$ 的导数是 $-\dfrac1{x^2}$，公式里前面有减号，两个负号相乘变成加号。少写这个加号是最常见的错误。
 
-**（2）** 求 $\displaystyle\frac{\mathrm d}{\mathrm dx}\int_a^b\sin x^2\,\mathrm dx$；$\displaystyle\frac{\mathrm d}{\mathrm da}\int_a^b\sin x^2\,\mathrm dx$；$\displaystyle\frac{\mathrm d}{\mathrm db}\int_a^b\sin x^2\,\mathrm dx$
+**（2）** 求 $\displaystyle\frac{\mathrm d}{\mathrm dx}\int_a^b\sin x^2\,\mathrm dx$；$\displaystyle\frac{\mathrm d}{\mathrm da}\int_a^b\sin x^2\,\mathrm dx$；$\displaystyle\frac{\mathrm d}{\mathrm db}\int_a^b\sin x^2\,\mathrm dx$（本题考察变量符号的理解）
 
 > **补充解答**
 >
@@ -834,9 +834,9 @@ $$
 >
 > 后两个由变上限/变下限求导直接得到：对 $b$ 求导是上限代入，对 $a$ 求导是下限代入并取负号。
 >
-> **易错点**：不要对第一个也套“上限代入乘上限导数”。那里的 $x$ 不是积分上限，而是被积表达式里的哑变量。若硬把同一个字母同时当作参数和积分变量去“积分号下求导”，会得到 $\displaystyle\int_a^b2x\cos x^2\,\mathrm dx=\sin b^2-\sin a^2$，这与“积分是常数”自相矛盾。判断时先把积分变量另取一个字母，再检查上下限和被积式是否还有作为自由变量的 $x$。
+> > **易错点**：不要对第一个也套“上限代入乘上限导数”。那里的 $x$ 不是积分上限，而是被积表达式里的哑变量。若硬把同一个字母同时当作参数和积分变量去“积分号下求导”，会得到 $\displaystyle\int_a^b2x\cos x^2\,\mathrm dx=\sin b^2-\sin a^2$，这与“积分是常数”自相矛盾。判断时先把积分变量另取一个字母，再检查上下限和被积式是否还有作为自由变量的 $x$。
 
-**（3）** $\displaystyle\frac{\mathrm d}{\mathrm dx}\left(\int_0^{x^2}tf(t-x)\,\mathrm dt\right)$，其中 $f(x)$ 为连续函数
+**（3）** $\displaystyle\frac{\mathrm d}{\mathrm dx}\left(\int_0^{x^2}tf(t-x)\,\mathrm dt\right)$，其中 $f(x)$ 为连续函数（本题需通过换元法消去被积函数中 $x$）
 
 > **补充解答**
 >
@@ -860,7 +860,7 @@ $$
 
 <!-- homework-topic: 积分与黎曼和的极限 -->
 
-求极限。
+求极限：（利用洛必达法则，变上限函数求导，定积分定义等）。
 
 **（1）** $\displaystyle\lim_{x\to+\infty}\frac{\int_0^x(\arctan t)^2\,\mathrm dt}{\sqrt{x^2+1}}$
 
@@ -879,7 +879,7 @@ $$
 > =\frac{\pi^2}{4}.
 > $$
 >
-> **易错点**：$\arctan x\to\dfrac\pi2$，平方后是 $\dfrac{\pi^2}{4}$，不要写成 $\dfrac\pi2$。另外分母求导后是 $\dfrac{x}{\sqrt{x^2+1}}$，不是 $\dfrac{1}{2\sqrt{x^2+1}}$。
+> > **易错点**：$\arctan x\to\dfrac\pi2$，平方后是 $\dfrac{\pi^2}{4}$，不要写成 $\dfrac\pi2$。另外分母求导后是 $\dfrac{x}{\sqrt{x^2+1}}$，不是 $\dfrac{1}{2\sqrt{x^2+1}}$。
 
 **（2）** $\displaystyle\lim_{x\to+\infty}\frac{\int_1^x\sqrt{t+\frac1t}\,\mathrm dt}{x\sqrt x}$
 
@@ -894,7 +894,7 @@ $$
 > =\frac23.
 > $$
 >
-> **易错点**：$\left(x\sqrt x\right)'=\dfrac32\sqrt x$，不是 $\sqrt x$；系数 $\dfrac23$ 来自 $\dfrac{1}{3/2}$。
+> > **易错点**：$\left(x\sqrt x\right)'=\dfrac32\sqrt x$，不是 $\sqrt x$；系数 $\dfrac23$ 来自 $\dfrac{1}{3/2}$。
 
 **（3）** $\displaystyle\lim_{n\to\infty}\frac{1^p+2^p+\cdots+n^p}{n^{p+1}}$（$p\ge1$）
 
@@ -916,7 +916,7 @@ $$
 >
 > $p\ge1$ 保证 $x^p$ 在 $[0,1]$ 上连续，因而可积。
 >
-> **易错点**：分母是 $n^{p+1}$，提出一个 $\dfrac1n$ 后剩下 $n^p$ 与被积函数 $x^p$ 对应；若分母误看成 $n^p$，结果会多一个因子 $n$。
+> > **易错点**：分母是 $n^{p+1}$，提出一个 $\dfrac1n$ 后剩下 $n^p$ 与被积函数 $x^p$ 对应；若分母误看成 $n^p$，结果会多一个因子 $n$。
 
 **（4）** $\displaystyle\lim_{n\to\infty}\left(\frac1{n+1}+\frac1{n+2}+\cdots+\frac1{n+n}\right)$
 
@@ -930,7 +930,7 @@ $$
 > \longrightarrow\int_0^1\frac{\mathrm dx}{1+x}=\ln2.
 > $$
 >
-> **易错点**：第 $i$ 项 $\dfrac1{n+i}$ 对应右端点 $\dfrac in$，不是左端点 $\dfrac{i-1}{n}$。若取左端点，和式应写成 $\displaystyle\frac1n\sum_{i=1}^n\frac1{1+\frac{i-1}{n}}$，极限同样是 $\ln2$，但逐项与 $\dfrac1{n+i}$ 就对不上了。
+> > **易错点**：第 $i$ 项 $\dfrac1{n+i}$ 对应右端点 $\dfrac in$，不是左端点 $\dfrac{i-1}{n}$。若取左端点，和式应写成 $\displaystyle\frac1n\sum_{i=1}^n\frac1{1+\frac{i-1}{n}}$，极限同样是 $\ln2$，但逐项与 $\dfrac1{n+i}$ 就对不上了。
 
 **（5）** $\displaystyle\lim_{x\to0}\frac{\int_0^xtf(x^2-t^2)\,\mathrm dt}{x^4}$，其中 $f$ 在 $x=0$ 的某邻域内连续，$f(0)=0$，$f'(0)=1$
 
@@ -968,7 +968,7 @@ $$
 >
 > **另解（L'Hospital）**：对 $\dfrac{\int_0^{x^2}f(u)\,\mathrm du}{x^4}$ 用 L'Hospital，分子求导 $2x f(x^2)$，分母求导 $4x^3$，比值为 $\dfrac{f(x^2)}{2x^2}\to\dfrac12$（因为 $f(u)\sim u$），再乘外面的 $\dfrac12$ 得 $\dfrac14$。
 >
-> **易错点**：换元后 $t=0$ 对应 $u=x^2$、$t=x$ 对应 $u=0$，上下限是反的，负号与翻转相消后才是 $\dfrac12\int_0^{x^2}f$。若忘了 $f(0)=0$ 只用 $f'(0)=1$，会误以为 $f(u)\approx1$，得到错误答案。
+> > **易错点**：换元后 $t=0$ 对应 $u=x^2$、$t=x$ 对应 $u=0$，上下限是反的，负号与翻转相消后才是 $\dfrac12\int_0^{x^2}f$。若忘了 $f(0)=0$ 只用 $f'(0)=1$，会误以为 $f(u)\approx1$，得到错误答案。
 
 ## 第 9 题
 
@@ -997,7 +997,7 @@ $$
 >
 > **等号情形**：Cauchy–Schwarz 取等要求 $f'$ 与 $1$ 成比例，即 $f'(x)\equiv c$；再由 $\displaystyle\int_0^1f'=1$ 得 $c=1$，$f(x)=x+C$。
 >
-> **易错点**：不要试图用 $f'\ge0$ 或 $f'\ge1$ 逐点论证——题目只给积分为 $1$，$f'$ 完全可以有负值。这类“积分值给定、估计平方积分”的题，标准工具就是 Cauchy–Schwarz（或 Jensen 不等式）。
+> > **易错点**：不要试图用 $f'\ge0$ 或 $f'\ge1$ 逐点论证——题目只给积分为 $1$，$f'$ 完全可以有负值。这类“积分值给定、估计平方积分”的题，标准工具就是 Cauchy–Schwarz（或 Jensen 不等式）。
 
 ## 第 10 题
 
@@ -1037,4 +1037,4 @@ $$
 >
 > 所以 $F$ 在 $(0,+\infty)$ 内严格单调增加。
 >
-> **易错点**：$D(x)>0$ 需要说明：$f$ 在 $[0,x]$ 上连续且恒正，由第 24 讲例 3 的结论，$\displaystyle\int_0^xf>0$。若 $f$ 只连续而不恒正，分母可能为零，商就没有定义。另一个易错点是求导时把 $\displaystyle\int_0^xtf(t)\,\mathrm dt$ 的导数误写成 $tf(t)$（那是把上限 $x$ 当成 $t$）；正确结果是 $xf(x)$。
+> > **易错点**：$D(x)>0$ 需要说明：$f$ 在 $[0,x]$ 上连续且恒正，由第 24 讲定积分性质中的例 1 的结论，$\displaystyle\int_0^xf>0$。若 $f$ 只连续而不恒正，分母可能为零，商就没有定义。另一个易错点是求导时把 $\displaystyle\int_0^xtf(t)\,\mathrm dt$ 的导数误写成 $tf(t)$（那是把上限 $x$ 当成 $t$）；正确结果是 $xf(x)$。

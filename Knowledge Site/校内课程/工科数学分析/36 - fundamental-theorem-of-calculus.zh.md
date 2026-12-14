@@ -2,13 +2,15 @@
 slug: "25-fundamental-theorem-of-calculus"
 title: "定积分的计算与微积分基本定理"
 summary: "从变上限积分函数到牛顿–莱布尼兹公式，整理定积分的直接计算、分部积分、换元法，以及对称性、周期性与三角函数的正交性。"
-updatedAt: "2026-12-13"
+updatedAt: "2026-12-14"
 content_type: "reference"
 group: "course"
 displayNumber: "25"
 tags: ["数学分析"]
 sources: [{"kind": "article", "title": "25定积分的计算-微积分基本定理.pdf", "url": "https://drive.google.com/file/d/1FwvSzS9dHz89BhiCUUF43lKB6aLws5Ab/view?usp=drivesdk"}]
 ---
+
+第四章「一元函数积分学」的 4.3 节讲「定积分的计算——微积分基本定理」，它要回答的问题很直接：如何计算定积分？
 
 上一讲把定积分定义成 Riemann 和的极限。按定义去算，要先分割、取点、求和，再让分割范数趋于零；除了 $x^2$、$\sqrt x$ 这类能凑出求和公式的函数，这条路几乎走不通。这一讲要建立的，是微分与积分之间的一条反向通道：只要找到被积函数的一个原函数，积分值就等于原函数在两个端点的差。这条通道由牛顿（1642–1727）和莱布尼兹（1646–1716）在十七世纪分别建立，公式因此也叫牛顿–莱布尼兹公式。
 
@@ -25,16 +27,30 @@ $$
 =\frac13.
 $$
 
+![函数 y=x² 在 [0,1] 上的图形，曲线下方与 x 轴、x=1 围成曲边三角形](/images/campus-mathematical-analysis/lecture25-p02-x2-area.png)
+
+*图 1：引例 1 所求的面积，就是 $y=x^2$ 在 $[0,1]$ 下方那块曲边三角形。*
+
 **引例 2（用几何特性）** 求 $y=\sqrt x$ 在 $[0,1]$ 下方的面积。将单位正方形中 $y=\sqrt x$ 下方的区域关于 $y=x$ 反射，得到 $y=x^2$ 上方的区域，两者面积相同。所以
 
 $$
 \int_0^1\sqrt x\,\mathrm dx=1-\int_0^1 y^2\,\mathrm dy=1-\frac13=\frac23.
 $$
 
+![函数 y=√x 在 [0,1] 上的图形，与 y=x² 互为反函数](/images/campus-mathematical-analysis/lecture25-p02-sqrt-area.png)
+
+*图 2：引例 2 把 $y=\sqrt x$ 下方的面积换成 $y=x^2$ 上方的面积，用单位正方形减掉后者。*
+
 **引例 3（用物理意义）** 若已知速度是位移的导数，$v(t)=S'(t)$，则一段时间内的位移等于
 
 $$
 \int_{t_0}^{t_1}v(t)\,\mathrm dt=S(t_1)-S(t_0).
+$$
+
+这个等式本身仍是待证的；按定义，左端是
+
+$$
+\int_{t_0}^{t_1}v(t)\,\mathrm dt=\lim_{\lambda\to0}\sum_{i=1}^n v(\xi_i)\Delta t_i .
 $$
 
 三个结果分别是 $\dfrac13$、$\dfrac23$、$S(t_1)-S(t_0)$。前两个恰好等于对应原函数在端点的差：$x^2$ 的原函数是 $\dfrac{x^3}{3}$，$\sqrt x$ 的原函数是 $\dfrac23x^{3/2}$；第三个则直接把“原函数端点差”写在了等号右边。这就提示：对一般的连续函数 $f$，只要找到 $F$ 使 $F'=f$，就应当有
@@ -45,26 +61,34 @@ $$
 
 剩下的事，是把这条猜测变成定理，并说明它成立的条件。
 
+> **理解关键**：三条路算的是同一个量。定义法给出 Riemann 和，几何法把区域翻转成已知图形，物理法把积分读成位移；三者最后都落到「原函数在端点的差」，说明 N–L 公式不是新技巧，而是积分与微分互逆的另一种写法。
+
 ## 可积与“有原函数”并不等价
 
 先证一个条件较弱的版本。它不要求 $f$ 连续，只要求 $f$ 可积、并且已经有一个原函数。
 
-**定理（定积分与不定积分）** 设 $f(x)$ 在 $[a,b]$ 上可积，且具有原函数 $F(x)$，即 $F'(x)=f(x)$。则
+**定理（定积分与不定积分）** 设 $f(x)$ 在 $[a,b]$ 上可积；若 $f(x)$ 具有原函数 $F(x)$，即 $F'(x)=f(x)$，则有
 
 $$
 \int_a^b f(x)\,\mathrm dx=F(b)-F(a).
 $$
 
-**证明** 定积分的定义中，积分值与标签点 $\xi_i$ 的取法无关。因此可以在每个小区间上特别地取点：由微分中值定理，存在 $\xi_i\in(x_{i-1},x_i)$，使得
+**证明** 注意到在定积分的定义中，积分值与选点 $\xi_i$ 无关，即
 
 $$
-F(x_i)-F(x_{i-1})=F'(\xi_i)(x_i-x_{i-1})=f(\xi_i)\Delta x_i.
+I=\int_a^b f(x)\,\mathrm dx=\lim_{\lambda\to0}\sum_{i=1}^n f(\xi_i)\Delta x_i .
 $$
 
-于是
+因此可以在每个小区间上特别地取点。利用微分中值定理，可取到适当的 $\xi_i\in(x_{i-1},x_i)$，使得
 
 $$
-\int_a^b f(x)\,\mathrm dx
+F(x_i)-F(x_{i-1})=F'(\xi_i)(x_i-x_{i-1})=f(\xi_i)\Delta x_i .
+$$
+
+代入得
+
+$$
+I=\int_a^b f(x)\,\mathrm dx
 =\lim_{\lambda\to0}\sum_{i=1}^n f(\xi_i)\Delta x_i
 =\lim_{\lambda\to0}\sum_{i=1}^n\bigl[F(x_i)-F(x_{i-1})\bigr]
 =F(b)-F(a),
@@ -72,11 +96,21 @@ $$
 
 最后一个等号是因为中间的和逐项相消，只剩首尾两项。
 
-这个证明用到了一个容易被忽略的细节：中值定理给出的 $\xi_i$ 依赖于分割，但定义要求“任意取点”时极限都一样，所以取这一组特殊的 $\xi_i$ 完全合法。换句话说，**可积性保证了右端的极限存在，原函数的存在性保证了这个极限能算出来**。
+![Riemann 和的矩形近似：每个小区间上以 f(ξᵢ) 为高、Δxᵢ 为宽的矩形逼近曲边梯形](/images/campus-mathematical-analysis/lecture25-p03-riemann-sum.png)
 
-问题在于，定理的两个条件都不好验证：判断可积要估计振幅，判断有原函数要先“猜”出一个 $F$。而且这两个条件之间没有必然联系。
+*图 3：$f(\xi_i)\Delta x_i$ 是第 $i$ 个矩形的面积；证明把每个矩形的高 $f(\xi_i)$ 换成 $F'(\xi_i)$，矩形面积就成了原函数的增量。*
 
-**可积不一定有原函数。** 具有有限个跳跃间断点的函数是可积的，但它不可能有原函数。原因是导函数不能有第一类间断点：由 Darboux 定理，导函数虽然未必连续，却仍具有介值性，只能出现第二类间断点。跳跃间断正是第一类间断，所以这样的函数不可能是某个函数的导数。
+> **补充说明**：中值定理给出的 $\xi_i$ 随分割而变。可积性保证任意取点都得到同一个极限，因此可以选这组中值点。
+
+> **关键结论**：可积性保证了右端的极限存在，原函数的存在性保证了这个极限能算出来。
+
+问题在于，定理的两个条件都不好验证：判断可积要估计振幅，判断有原函数要先“猜”出一个 $F$。可积和具有原函数都是作为条件给出的，这两个条件的判别通常并不方便；而且它们之间没有必然联系。
+
+**可积不一定有原函数。** 任何一个具有有限个跳跃间断的函数都是可积的，但不具有原函数。
+
+课件给出的理由是「导函数只能有第二类间断点（见第六次作业）」。
+
+> **补充说明**：可积性这一部分适用于闭区间上有界、且除有限个跳跃间断点外均连续的函数。仅知道跳跃间断点有限，还不能排除其他间断。不能有原函数则是因为导函数具有介值性，一个跳跃间断点就足以排除。
 
 **有原函数也不一定可积。** 取
 
@@ -106,7 +140,7 @@ $$
 
 ## 变上限积分函数
 
-若 $f$ 在 $[a,b]$ 上可积，则对每个 $x\in[a,b]$，$\displaystyle\int_a^x f(t)\,\mathrm dt$ 都有意义。让上限变动，就得到一个关于 $x$ 的函数。
+若 $f$ 在 $[a,b]$ 上可积，由定积分的区间可加性，对每个 $x\in[a,b]$，$\displaystyle\int_a^x f(t)\,\mathrm dt$ 都存在。当 $x$ 在 $[a,b]$ 中变化时，这个积分的值也随之变化，可以看作 $[a,b]$ 上关于 $x$ 的函数。
 
 **定义 1** 设 $f(x)\in\mathcal R[a,b]$，称
 
@@ -116,13 +150,15 @@ $$
 
 为 $f$ 的**变上限积分函数**。
 
-这里积分变量必须用 $t$，不能写成 $\displaystyle\int_a^x f(x)\,\mathrm dx$。上限 $x$ 是函数的自变量，积分变量只是“求和时的哑变量”，两者用了同一个字母就会混淆。
+> **易错点**：经常笔误写成 $\displaystyle\int_a^x f(x)\,\mathrm dx$。积分变量必须用 $t$：上限 $x$ 是函数的自变量，积分变量只是“求和时的哑变量”，两者用了同一个字母就会混淆。
 
-**定理 1** 设 $f(x)$ 在 $[a,b]$ 上连续，$F(x)=\displaystyle\int_a^x f(t)\,\mathrm dt$，则 $F$ 在 $(a,b)$ 内可微，端点取相应的单侧导数，且
+**定理 1** 设 $f(x)$ 在 $[a,b]$ 上连续，$\displaystyle F(x)=\int_a^x f(t)\,\mathrm dt$，$x\in[a,b]$ 为变上限积分函数，则 $F(x)$ 在 $[a,b]$ 上可微，且有
 
 $$
 F'(x)=f(x).
 $$
+
+> **补充说明**：课件把结论写作 $F$ 在 $[a,b]$ 上可微。区间端点处只能取单侧导数，严格说法是 $F$ 在 $(a,b)$ 内可微，在端点处有相应的单侧导数；下面的证明对内部点逐字成立。
 
 **证明** 由区间可加性，
 
@@ -161,7 +197,11 @@ $$
 \int_a^b f(x)\,\mathrm dx=F(b)-F(a)=\Bigl.F(x)\Bigr|_a^b.
 $$
 
-**证明** 由定理 1，$G(x)=\displaystyle\int_a^x f(t)\,\mathrm dt$ 也是 $f$ 的一个原函数。同一个函数的两个原函数只差一个常数，所以存在常数 $C$，使
+![牛顿（英国，1642–1727）与莱布尼兹（德国，1646–1716）的肖像；右侧卡片为莱布尼兹生平简介](/images/campus-mathematical-analysis/lecture25-p07-newton-leibniz.png)
+
+*图 4：牛顿（Newton，英国，1642–1727）与莱布尼兹（Leibniz，德国，1646–1716）。原图卡片称戈特弗里德·威廉·莱布尼茨为德国数学家、哲学家，涉及法学、力学、光学、语言学等四十多个范畴，被誉为十七世纪的亚里士多德。卡片列出牛顿生卒日期为 1643 年 1 月 4 日至 1727 年 3 月 31 日，并称二人同为微积分的创建人。*
+
+**证明** 由定理 1，$G(x)=\displaystyle\int_a^x f(t)\,\mathrm dt$ 也是 $f(x)$ 的一个原函数，因而存在常数 $C$，使得
 
 $$
 G(x)=\int_a^x f(t)\,\mathrm dt=F(x)+C.
@@ -173,15 +213,20 @@ $$
 \int_a^b f(t)\,\mathrm dt=G(b)-G(a)=F(b)-F(a)=\Bigl.F(x)\Bigr|_a^b.
 $$
 
-定理 2 相比前面那个“弱版本”，把两个难验证的条件换成了一个容易验证的条件：**$f$ 连续**。连续性同时保证了两件事——可积（第 24 讲的定理 1），以及原函数存在（本讲定理 1）。这就是它成为“基本定理”的原因。
+> **关键结论**：定理 2 相比前面那个“弱版本”，把两个难验证的条件换成了一个容易验证的条件：$f$ 连续。连续性同时保证了两件事——可积（第 24 讲的定理 1），以及原函数存在（本讲定理 1）。这就是它成为“基本定理”的原因。
 
-实际计算时的流程是：先用不定积分的方法求出任意一个原函数 $F$，再代入上下限相减。求不定积分时加的常数 $C$ 在相减时自动消掉，所以不必写。
+课件据此给出两条注记：
+
+- 函数 $f(x)$ 连续既保证了可积性，也确保了原函数（不一定初等）的存在性；
+- 若通过求不定积分的方法能求出一个原函数，则利用该定理可方便地求出积分值。
+
+> **补充说明**：求出一个原函数 $F$ 后代入上下限相减。求不定积分时加的常数 $C$ 会在相减时消去。
 
 ## 变上下限积分函数求导
 
-定理 1 只处理上限是 $x$ 的情形。若上下限都是 $x$ 的函数，要用复合函数求导。
+定理 1 只处理上限是 $x$ 的情形，即 $\displaystyle\frac{\mathrm d}{\mathrm dx}\int_a^x f(t)\,\mathrm dt=f(x)$。若上下限都是 $x$ 的函数，要用复合函数求导。
 
-**定理** 设 $\varphi,\psi$ 在自变量所在区间内可导，且 $f$ 在包含两者值域的区间上连续，则
+**定理** 设在 $[a,b]$ 上，$\varphi(x)$、$\psi(x)$ 可导，$f(x)$ 连续，则
 
 $$
 \frac{\mathrm d}{\mathrm dx}\int_{\varphi(x)}^{\psi(x)}f(t)\,\mathrm dt
@@ -202,7 +247,7 @@ $$
 =f\bigl(\psi(x)\bigr)\psi'(x)-f\bigl(\varphi(x)\bigr)\varphi'(x).
 $$
 
-这个公式可以记成“上限代入乘上限的导数，减去下限代入乘下限的导数”。下限那项的符号最容易丢，因为下限变大时积分区间在缩短。
+> **易错点**：上限项乘上限的导数，下限项乘下限的导数后取负号。使用公式时，$f$ 应在包含两个积分限值域的区间上连续，才能在这整个区间上应用原函数和变限求导。
 
 **例 1** 设 $x>0$，计算 $F(x)=\displaystyle\int_0^{x^2}\sin\sqrt t\,\mathrm dt$ 的导数；并求 $\displaystyle\lim_{x\to0^+}\frac{\int_0^{x^2}\sin\sqrt t\,\mathrm dt}{x^3}$。
 
@@ -212,9 +257,9 @@ $$
 F'(x)=\bigl(\sin\sqrt{x^2}\bigr)(x^2)'=2x\sin x.
 $$
 
-这里 $x>0$ 不能省：$\sqrt{x^2}=|x|$，只有 $x>0$ 时才有 $\sin\sqrt{x^2}=\sin x$；若 $x<0$，$\sin\sqrt{x^2}=\sin(-x)=-\sin x$，结果是 $-2x\sin x$。
+> **易错点**：$\sqrt{x^2}=|x|$，在题设 $x>0$ 时可写成 $x$。若改在 $x<0$ 讨论，则 $\sin\sqrt{x^2}=\sin(-x)=-\sin x$，导数为 $-2x\sin x$。
 
-（2）当 $x\to0^+$ 时，$\displaystyle\int_0^{x^2}\sin\sqrt t\,\mathrm dt\to0$，$x^3\to0$，是 $\dfrac00$ 型。用 L'Hospital 法则，分子求导用上面的公式：
+（2）先说明为什么是待定型：由于 $\displaystyle\int_a^a f(x)\,\mathrm dx=0$，当 $x\to0^+$ 时分子 $\displaystyle\int_0^{x^2}\sin\sqrt t\,\mathrm dt\to0$，分母 $x^3\to0$，所以这是 $\dfrac00$ 待定型。由 L'Hospital 法则，分子求导用上面的公式：
 
 $$
 \lim_{x\to0^+}\frac{\int_0^{x^2}\sin\sqrt t\,\mathrm dt}{x^3}
@@ -223,7 +268,7 @@ $$
 =\frac23.
 $$
 
-**怎么想到这样做**：直接积分可以先令 $u=\sqrt t$，再对 $2u\sin u$ 分部积分。这里只求导数和极限，用变限求导可直接得到洛必达法则所需的分子导数。
+> **补充说明**：这里只求导数和极限，变限求导可以直接得到洛必达法则所需的分子导数。若要求出积分本身，可先令 $u=\sqrt t$，再对 $2u\sin u$ 分部积分。
 
 ## 直接用 N–L 公式计算
 
@@ -238,7 +283,7 @@ $$
 =\frac1{\alpha+1}-0=\frac1{\alpha+1}.
 $$
 
-$\alpha>0$ 保证 $x^\alpha$ 在 $[0,1]$ 上连续、在 $x=0$ 处可补充定义为 $0$，原函数仍是幂函数。$\alpha=0$ 时公式同样成立，结果是 $1$；$\alpha<0$ 时 $x^\alpha$ 在 $0$ 附近无界，就不是正常的定积分了。特例：$\displaystyle\int_0^1x^2\,\mathrm dx=\frac13$，$\displaystyle\int_0^1\sqrt x\,\mathrm dx=\left.\frac23x^{3/2}\right|_0^1=\frac23$，正好和引例 1、2 对上。
+> **补充说明**：$\alpha>0$ 保证 $x^\alpha$ 取 $x=0$ 时的值为 $0$ 后在 $[0,1]$ 上连续。$\alpha=0$ 按常函数 $1$ 处理；$\alpha<0$ 时 $x^\alpha$ 在 $0$ 附近无界，须作为反常积分另行讨论。代入 $\alpha=2$ 和 $\alpha=\frac12$ 得到引例 1、2 的结果 $\frac13$ 和 $\frac23$。
 
 **例 3** 求 $\displaystyle\int_0^\pi\sin x\,\mathrm dx$。
 
@@ -254,7 +299,13 @@ $$
 \int_0^\pi\sin x\,\mathrm dx=\lim_{n\to\infty}\frac\pi n\sum_{i=1}^n\sin\frac{i\pi}{n},
 $$
 
-按定义还需求和并取极限；用牛顿–莱布尼兹公式只需找原函数并代入端点。
+按定义还需求和并取极限；用牛顿–莱布尼兹公式只需找原函数并代入端点。课件把按定义这条路写成「$=\cdots?$」，留作对照。
+
+![正弦曲线，标出 x=0、π/2、π 三个取样点](/images/campus-mathematical-analysis/lecture25-p12-sine-riemann.png)
+
+*图 5：课件在例 3 旁附的正弦曲线，标出 $x=0,\dfrac\pi2,\pi$ 三个取样点；$[0,\pi]$ 上曲线全在 $x$ 轴上方，面积就是积分值。*
+
+> **补充说明**：按定义的那个和也能算出具体数值。由恒等式 $\displaystyle\sum_{i=1}^n\sin\frac{i\pi}{n}=\cot\frac{\pi}{2n}$，得 $\displaystyle\lim_{n\to\infty}\frac\pi n\cot\frac{\pi}{2n}=\lim_{n\to\infty}2\cdot\frac{\pi}{2n}\cot\frac{\pi}{2n}=2$（把 $\dfrac{\pi}{2n}$ 看成整体，用 $\lim_{u\to0}u\cot u=1$），与 N–L 公式的结果一致。这一步要凑出三角和公式，正是定义法难走的地方。
 
 **例 4** 计算 $\displaystyle\int_0^a\sqrt{a^2-x^2}\,\mathrm dx$，$a>0$。
 
@@ -272,7 +323,11 @@ $$
 =\frac{a^2}{2}\arcsin1=\frac{\pi a^2}{4}.
 $$
 
-几何上这是半径为 $a$ 的四分之一圆的面积。原函数里的 $\arcsin\dfrac xa$ 看起来突兀，其实来自三角换元 $x=a\sin t$；后面的例 11 会用换元法把同一个结果再算一遍。
+![半径为 a 的圆，第一象限部分涂色](/images/campus-mathematical-analysis/lecture25-p13-quarter-circle.png)
+
+*图 6：被积函数 $y=\sqrt{a^2-x^2}$ 是上半圆周，在 $[0,a]$ 上的积分就是第一象限那块四分之一圆的面积。*
+
+> **补充说明**：原函数里的 $\arcsin\dfrac xa$ 来自三角换元 $x=a\sin t$。例 11 用另一种三角换元计算同一个四分之一圆的面积。
 
 **例 5** 计算 $\displaystyle\lim_{n\to\infty}\left(\frac1{n+1}+\frac1{n+2}+\cdots+\frac1{2n}\right)$。
 
@@ -292,13 +347,15 @@ $$
 =\Bigl.\ln(1+x)\Bigr|_0^1=\ln2.
 $$
 
-**怎么想到这样做**：和式的通项是 $\dfrac1{n+i}=\dfrac1n\cdot\dfrac1{1+\frac in}$，把 $\dfrac1n$ 提出来，剩下的正好是 $f\left(\dfrac in\right)$。凡是“$\dfrac1n\sum g\left(\dfrac in\right)$”形状的数列极限，都可以读成 $[0,1]$ 上的 Riemann 和；这里因为能求出原函数，所以再用 N–L 公式收尾。
-
-也可以用调和数的渐近式 $1+\dfrac12+\cdots+\dfrac1n=\ln n+\gamma+o(1)$，把和式写成 $H_{2n}-H_n$，同样得到 $\ln2$。两条路一个用积分、一个用数列，结果一致。
+> **补充说明**：把通项写成 $\dfrac1{n+i}=\dfrac1n\cdot\dfrac1{1+\frac in}$，就能认出分割宽度 $\dfrac1n$ 和右端点 $\dfrac in$。若 $g$ 在 $[0,1]$ 上 Riemann 可积，形如 $\dfrac1n\sum_{i=1}^n g\left(\dfrac in\right)$ 的和收敛到 $\int_0^1g(x)\,\mathrm dx$。
+>
+> 也可以把和式写成 $H_{2n}-H_n$。由调和数的渐近式 $H_n=\ln n+\gamma+o(1)$，同样得到 $\ln2$。
 
 ## 定积分的分部积分法
 
-对连续函数，不定积分的运算法则可以直接搬到定积分上，只多了代上下限这一步。
+对连续函数而言，定积分的计算与不定积分的求解密切相关，不定积分的运算法则可直接推出相应定积分的运算法则，只多了代上下限这一步。
+
+由不定积分的分部积分公式 $\displaystyle\int uv'\,\mathrm dx=uv-\int vu'\,\mathrm dx$ 可得定积分的分部积分公式。
 
 **定理 3** 设 $u(x)$、$v(x)$ 在 $[a,b]$ 上有连续导数，则
 
@@ -315,7 +372,7 @@ $$
 
 **例 6** 求由曲线 $y=x\sin x$（$0\le x\le\pi$）和 $x$ 轴围成的面积。
 
-**解** 在 $[0,\pi]$ 上 $x\sin x\ge0$，面积就是积分值。取 $u=x$、$\mathrm dv=\sin x\,\mathrm dx$，则 $\mathrm du=\mathrm dx$、$v=-\cos x$：
+**解** 由定积分的几何意义，$[0,\pi]$ 上 $x\sin x\ge0$，面积就是积分值。应用分部积分公式，取 $u=x$、$\mathrm dv=\sin x\,\mathrm dx$，则 $\mathrm du=\mathrm dx$、$v=-\cos x$：
 
 $$
 S=\int_0^\pi x\sin x\,\mathrm dx
@@ -325,9 +382,13 @@ $$
 
 代上限 $\pi$ 时 $-x\cos x=\pi$，代下限 $0$ 时为 $0$；后面那个积分 $\displaystyle\int_0^\pi\cos x\,\mathrm dx=0$。所以面积是 $\pi$。
 
+![曲线 y=x·sin x 在 [0,π] 上与 x 轴围成的区域](/images/campus-mathematical-analysis/lecture25-p16-xsinx-area.png)
+
+*图 7：例 6 要算的面积。曲线在 $[0,\pi]$ 上始终非负，因此面积等于积分值，不需要分段处理。*
+
 **例 7（Wallis 公式）** 求 $I_n=\displaystyle\int_0^{\frac\pi2}\sin^n x\,\mathrm dx$，$n=0,1,2,\cdots$。
 
-**解** 先算初值：
+**解** 利用递推关系式求解。首先算初值：
 
 $$
 I_0=\int_0^{\frac\pi2}\mathrm dx=\frac\pi2,\qquad
@@ -370,115 +431,202 @@ $$
 
 ## 定积分的换元积分法
 
-**定理 4** 设 $x=\varphi(t)$ 在 $\alpha,\beta$ 之间的闭区间上有连续导数，且 $\varphi(\alpha)=a$、$\varphi(\beta)=b$。若 $f$ 在包含 $\varphi$ 值域的区间上连续，则
+**定理 4** 设 $f(x)$ 在区间 $[a,b]$ 上连续，$x=\varphi(t)$ 在区间 $[\alpha,\beta]$（**或区间 $[\beta,\alpha]$**）上有连续导数，且满足 $\varphi(\alpha)=a$ 和 $\varphi(\beta)=b$，则
 
 $$
 \int_a^b f(x)\,\mathrm dx=\int_\alpha^\beta f\bigl(\varphi(t)\bigr)\varphi'(t)\,\mathrm dt.
 $$
 
-**证明** 设 $F'(x)=f(x)$。由复合求导，$\bigl[F(\varphi(t))\bigr]'=f(\varphi(t))\varphi'(t)$。对右端用 N–L 公式：
+**证明** 设 $F'(x)=f(x)$。由复合求导：$\bigl[F(\varphi(t))\bigr]'=f(\varphi(t))\varphi'(t)$。按 N–L 公式，则有
 
 $$
 \int_\alpha^\beta f\bigl(\varphi(t)\bigr)\varphi'(t)\,\mathrm dt
 =F\bigl(\varphi(\beta)\bigr)-F\bigl(\varphi(\alpha)\bigr)
-=F(b)-F(a)=\int_a^b f(x)\,\mathrm dx.
+=F(b)-F(a)
+=\int_a^b f(x)\,\mathrm dx.
 $$
 
-定理 4 的三个要点：
+> **关键结论**（课件原注的三条）
+>
+> - 无需求出 $f(x)$ 的原函数，换元后只需求定积分 $\displaystyle\int_\alpha^\beta f(\varphi(t))\varphi'(t)\,\mathrm dt$ 的值；
+> - $\varphi(t)$ 不要求具有反函数，且其值域可以比 $[a,b]$ 大，但需包含在 $f$ 的自然定义域内；
+> - 不要求 $\alpha<\beta$，但要确保积分上、下限的对应：$\varphi(\alpha)=a$ 和 $\varphi(\beta)=b$。
 
-- 换元后**不必**先求出 $f(x)$ 的原函数，只要算出右端这个新的定积分；
-- $\varphi$ 可以非单调，值域也可以超出 $[a,b]$，只要仍落在 $f$ 的连续区间内；
-- 不要求 $\alpha<\beta$，但必须保证上下限对应：$\varphi(\alpha)=a$，$\varphi(\beta)=b$。这一条是换元法最常见的出错点。
+> **理解关键**（为什么可以不要反函数）
+>
+> 证明只走两步：先对 $F(\varphi(t))$ 用复合求导，再对右端用 N–L 公式。全过程没有解出 $t=\varphi^{-1}(x)$，也没有用到 $\varphi$ 的单调性，所以“$\varphi$ 有反函数”从来不是换元法的前提。定理中写“或区间 $[\beta,\alpha]$”，正是为了在 $\alpha>\beta$ 时仍有一个合法的导数区间：此时右边的积分下限大于上限，N–L 公式照样成立，只是沿 $t$ 的反方向累加。
+>
+> 如果 $\varphi$ 的值域超出 $[a,b]$，课件备注要求 $f$ 在该值域上有定义。要直接沿用上述原函数证明，可进一步要求 $f$ 在包含整个值域的区间上连续。
 
 **例 9** 求 $\displaystyle\int_1^2\frac{\mathrm dx}{x(1+x^4)}$。
 
-**解** 令 $x=\varphi(t)=t^{1/4}$，则 $\mathrm dx=\dfrac14t^{-3/4}\,\mathrm dt$。由 $\varphi(1)=1$、$\varphi(16)=2$，积分区间由 $x\in[1,2]$ 变为 $t\in[1,16]$。于是
+**解** 令 $x=\varphi(t)=t^{\frac14}$，于是 $\mathrm dx=\frac14t^{-\frac34}\,\mathrm dt$。
+
+因为 $\varphi(1)=1$，$\varphi(16)=2$，所以积分区间由 $x\in[1,2]$ 变为 $t\in[1,16]$。应用换元积分公式，
 
 $$
 \int_1^2\frac{\mathrm dx}{x(1+x^4)}
-=\int_1^{16}\frac{\frac14t^{-3/4}\,\mathrm dt}{t^{1/4}(1+t)}
+=\int_1^{16}\frac{\frac14t^{-\frac34}\,\mathrm dt}{t^{\frac14}(1+t)}
 =\int_1^{16}\frac{\mathrm dt}{4t(1+t)}
 =\left.\frac14\ln\frac{t}{1+t}\right|_1^{16}
 =\frac14\ln\frac{32}{17}.
 $$
 
-**怎么想到这样做**：分母是 $x(1+x^4)$，$x^4$ 出现得很整齐，取 $x^4=t$ 能把根式一次消掉。直接令 $x^4=t$ 时 $\mathrm dx=\dfrac14t^{-3/4}\mathrm dt$，正好和分母的 $t^{1/4}$ 配对。也可以直接凑出微分：
+本题也可以对积分作如下的变形（“凑”微分），然后令 $x^4=t$ 进行换元积分。
 
 $$
-\int_1^2\frac{\mathrm dx}{x(1+x^4)}=\int_1^2\frac{\mathrm d(x^4)}{4x^4(1+x^4)},
+\int_1^2\frac{\mathrm dx}{x(1+x^4)}
+=\int_1^2\frac{\mathrm d(x^4)}{4x^4(1+x^4)}.
 $$
 
-再令 $x^4=t$，本质相同。两种写法都要注意把 $x$ 的区间 $[1,2]$ 换成 $t$ 的区间 $[1,16]$，而不是继续用 $[1,2]$。
+> **补充说明**（两种换元其实是同一件事）
+>
+> 先令 $x=t^{1/4}$，等价于令 $t=x^4$：$x>0$ 时 $x=t^{1/4}$，$\mathrm dx=\frac14t^{-3/4}\,\mathrm dt$。前一种写法让分子 $\mathrm dx$ 中的 $t^{-3/4}$ 除以分母的 $x=t^{1/4}$，指数相减得 $t^{-1}$，根式一次消掉；后一种写法把 $4x^3\,\mathrm dx$ 直接凑成 $\mathrm d(x^4)$，一步到位。
+>
+> 两种写法都必须把 $x$ 的区间 $[1,2]$ 换成 $t$ 的区间 $[1,16]$。被积函数换成了 $t$、积分限还留着 $x$ 的数值，是换元法最常见的失误。
 
 **例 10** 求 $\displaystyle\int_0^{\frac\pi2}\sin^3x\cos^4x\,\mathrm dx$。
 
-**解法一（换元）** 先凑微分：
+**解法一** 对积分作如下的变形
 
 $$
 \int_0^{\frac\pi2}\sin^3x\cos^4x\,\mathrm dx
 =-\int_0^{\frac\pi2}(1-\cos^2x)\cos^4x\,\mathrm d(\cos x).
 $$
 
-令 $\cos x=t$。当 $x=0$ 时 $t=1$，当 $x=\dfrac\pi2$ 时 $t=0$，于是
+令 $\cos x=t$，因为当 $x=0$ 时 $t=1$，当 $x=\frac\pi2$ 时 $t=0$，于是
 
 $$
 \int_0^{\frac\pi2}\sin^3x\cos^4x\,\mathrm dx
 =-\int_1^0(1-t^2)t^4\,\mathrm dt
 =\int_0^1(t^4-t^6)\,\mathrm dt
-=\frac15-\frac17=\frac2{35}.
+=\frac{2}{35}.
 $$
 
-这里最容易错的一步是上下限：$t$ 从 $1$ 降到 $0$，差一个负号。若忘了换限，直接写 $-\int_0^1(1-t^2)t^4\,\mathrm dt$，就会得到 $-\dfrac2{35}$，符号正好相反。
+> **易错点**（课件原注）
+>
+> 注意换元后的积分上、下限的对应，避免如下错误求解：
+>
+> $$
+> \int_0^{\frac\pi2}\sin^3x\cos^4x\,\mathrm dx
+> =-\int_0^1(1-t^2)t^4\,\mathrm dt
+> =-\frac{2}{35}.
+> $$
+>
+> 错在没有换限：$x$ 从 $0$ 到 $\frac\pi2$ 时 $t=\cos x$ 从 $1$ 降到 $0$，下限应是 $1$、上限应是 $0$。把 $-\int_1^0$ 改成 $-\int_0^1$，等于把区间方向又翻了一次，符号自然相反。
 
-**解法二（用 Wallis 公式）** 把 $\cos^4x$ 写成 $(1-\sin^2x)^2$：
+**解法二** 利用例 7 得到的 $\displaystyle\int_0^{\frac\pi2}\sin^nx\,\mathrm dx$ 的求解公式
 
 $$
+\begin{aligned}
 \int_0^{\frac\pi2}\sin^3x\cos^4x\,\mathrm dx
-=\int_0^{\frac\pi2}\bigl(\sin^3x-2\sin^5x+\sin^7x\bigr)\,\mathrm dx
+&=\int_0^{\frac\pi2}\sin^3x(1-\sin^2x)^2\,\mathrm dx\\
+&=\int_0^{\frac\pi2}(\sin^3x-2\sin^5x+\sin^7x)\,\mathrm dx
 =\frac23-2\cdot\frac{4\cdot2}{5\cdot3}+\frac{6\cdot4\cdot2}{7\cdot5\cdot3}
-=\frac2{35}.
+=\frac{2}{35}.
+\end{aligned}
 $$
 
-两个方法结果一致。解法二把问题化归为例 7，适合幂次较高、但全是正弦的情形；解法一更直接，适合 $\sin$ 与 $\cos$ 的幂次一奇一偶的情形。
+> **补充说明**（两种解法的分工）
+>
+> 解法一处理“$\sin$ 奇次、$\cos$ 偶次”：拆出一个 $\sin x$ 与 $\mathrm dx$ 凑成 $-\mathrm d(\cos x)$，剩下的 $\sin^2x$ 写成 $1-\cos^2x$，整个被积函数化为 $t$ 的多项式。
+>
+> 解法二把 $\cos^4x$ 全换成 $(1-\sin^2x)^2$，展开后每一项都是 $\sin^k x$ 的形式，再逐项套用例 7 的 Wallis 公式。式中的 $\frac23$、$\frac{4\cdot2}{5\cdot3}$、$\frac{6\cdot4\cdot2}{7\cdot5\cdot3}$ 分别对应 $I_3$、$I_5$、$I_7$（$I_1=1$），第二项前的系数 $2$ 来自展开式里的 $-2\sin^5x$。两法结果都是 $\frac{2}{35}$，可以互相验算。
 
-由换元 $x=\dfrac\pi2-t$ 还可以证明
+> **关键结论**（课件原注）
+>
+> 利用换元法可证明
+>
+> $$
+> \int_0^{\frac\pi2}\cos^nx\,\mathrm dx=\int_0^{\frac\pi2}\sin^nx\,\mathrm dx.
+> $$
 
-$$
-\int_0^{\frac\pi2}\cos^nx\,\mathrm dx=\int_0^{\frac\pi2}\sin^nx\,\mathrm dx,
-$$
+> **补充证明**（取 $x=\frac\pi2-t$）
+>
+> 令 $x=\frac\pi2-t$，则 $\mathrm dx=-\mathrm dt$，$x$ 从 $0$ 到 $\frac\pi2$ 时 $t$ 从 $\frac\pi2$ 到 $0$，且 $\cos^n\left(\frac\pi2-t\right)=\sin^nt$。于是
+>
+> $$
+> \int_0^{\frac\pi2}\cos^nx\,\mathrm dx
+> =\int_{\frac\pi2}^0\sin^nt\,(-\mathrm dt)
+> =\int_0^{\frac\pi2}\sin^nt\,\mathrm dt.
+> $$
+>
+> $\mathrm dt$ 前的负号把积分限从 $\left[\frac\pi2,0\right]$ 翻回 $\left[0,\frac\pi2\right]$，两个负号恰好抵消。这也说明右端的 $\sin^n$ 与左端的 $\cos^n$ 在 $\left[0,\frac\pi2\right]$ 上积分相同，例 7 的公式对余弦同样适用。
 
-因为 $\cos^n\left(\dfrac\pi2-t\right)=\sin^nt$，而 $\mathrm dt$ 的符号又与翻转的上下限抵消。
+**课堂练习** 求 $\displaystyle\int_0^1(1-t^2)^n\,\mathrm dt$。
 
-**例 11（与例 4 是同一个积分）** 求半径为 $a$ 的圆的面积。
+> **补充解答**（令 $t=\sin\theta$）
+>
+> 令 $t=\sin\theta$，$\mathrm dt=\cos\theta\,\mathrm d\theta$，$t$ 从 $0$ 到 $1$ 时 $\theta$ 从 $0$ 到 $\frac\pi2$，于是
+>
+> $$
+> \int_0^1(1-t^2)^n\,\mathrm dt
+> =\int_0^{\frac\pi2}\cos^{2n}\theta\cdot\cos\theta\,\mathrm d\theta
+> =\int_0^{\frac\pi2}\cos^{2n+1}\theta\,\mathrm d\theta
+> =\frac{(2n)!!}{(2n+1)!!}.
+> $$
+>
+> 最后一步用例 7 的奇数情形：$2n+1$ 为奇数，尾因子为 $1$，分子是 $(2n)!!$、分母是 $(2n+1)!!$。这里的 $t$ 只是积分变量，与例 10 换元后令 $\cos x=t$ 的 $t$ 没有关系。
 
-**解** 圆方程为 $x^2+y^2=a^2$。由对称性，只需求第一象限部分的面积。在第一象限 $y=\sqrt{a^2-x^2}$，$x\in[0,a]$，所以面积是 $\displaystyle 4\int_0^a\sqrt{a^2-x^2}\,\mathrm dx$。
+**例 11** 求半径为 $a$ 的圆的面积。
 
-令 $x=a\cos t$（取 $x=a\sin t$ 也可以，只是换元后上下限方向相反），则 $\mathrm dx=-a\sin t\,\mathrm dt$，$x\in[0,a]$ 对应 $t\in\left[\dfrac\pi2,0\right]$，于是
+**解** 设圆的方程为 $x^2+y^2=a^2$，利用对称性，只需求它在第一象限部分的面积（如图）。在第一象限，它的方程是 $y=\sqrt{a^2-x^2}$，$x\in[0,a]$，因此，相应的面积应为 $\displaystyle\int_0^a\sqrt{a^2-x^2}\,\mathrm dx$。
+
+![半径为 a 的圆，第一象限部分以黄色标出](/images/campus-mathematical-analysis/lecture25-p22-circle-area.png)
+
+*图 8：半径为 $a$ 的圆。黄色区域为整圆面积的四分之一。*
+
+令 $x=a\cos t$，于是 $\mathrm dx=-a\sin t\,\mathrm dt$，积分区间由 $x\in[0,a]$ 变为 $t\in\left[\frac\pi2,0\right]$，于是
 
 $$
 \int_0^a\sqrt{a^2-x^2}\,\mathrm dx
 =-a^2\int_{\frac\pi2}^0\sin^2t\,\mathrm dt
-=a^2\int_0^{\frac\pi2}\sin^2t\,\mathrm dt
-=a^2\cdot\frac{1!!}{2!!}\cdot\frac\pi2=\frac{\pi a^2}{4}.
+=a^2\int_0^{\frac\pi2}\sin^2t\,\mathrm dt.
 $$
 
-所以整个圆的面积 $S=\pi a^2$。这里第三步用了例 7 的公式 $I_2=\dfrac12I_0=\dfrac\pi4$。也可以用原函数 $\dfrac t2-\dfrac{\sin2t}{4}$ 计算 $I_2$。
+课件下一行写为
 
-例 4 与例 11 算的是同一个四分之一圆：前者用 $\arcsin$ 的原函数直接代端点，后者先换元成 $\sin^2t$ 再用 Wallis 公式。两条路都对，差别只在于“原函数是否容易看出来”。遇到 $\sqrt{a^2-x^2}$ 时，若想不起 $\arcsin$ 的原函数，三角换元是更稳的备份。
+$$
+\frac{a^2}{2}\left(a+\frac{\sin2t}{2}\right)\Big|_0^{\frac\pi2}=\frac{\pi a^2}{4}.
+$$
+
+> **补充说明**：这行计算的原函数有两处笔误。括号中的 $a$ 应为积分变量 $t$，加号应为减号。由 $\sin^2t=(1-\cos2t)/2$ 可得
+>
+> $$
+> a^2\int_0^{\frac\pi2}\sin^2t\,\mathrm dt
+> =\frac{a^2}{2}\left(t-\frac{\sin2t}{2}\right)\Big|_0^{\frac\pi2}
+> =\frac{\pi a^2}{4}.
+> $$
+
+所以，整个圆的面积为 $S=\pi a^2$。
+
+也可直接用公式 $\displaystyle\int_0^{\frac\pi2}\sin^2t\,\mathrm dt=\frac{1!!}{2!!}\cdot I_0=\frac{\pi}{4}$（$I_0=\frac\pi2$）。
+
+> **补充说明**（与例 4 对照）
+>
+> 例 4 直接用原函数 $\frac12\left(x\sqrt{a^2-x^2}+a^2\arcsin\frac xa\right)$ 代端点，本例先换元成 $a^2\sin^2t$ 再用 Wallis 公式，两者算的是同一个四分之一圆。记不住 $\arcsin$ 的原函数时，三角换元是更稳的路；反过来，若只需 $\sqrt{a^2-x^2}$ 的积分且原函数记得牢，直接代端点更快。
+>
+> 换元也可以取 $x=a\sin t$：此时 $x\in[0,a]$ 对应 $t\in\left[0,\frac\pi2\right]$，与 $x=a\cos t$ 的区间方向相反，代值结果相同。
 
 **例 12** 计算 $\displaystyle\int_{\ln2}^1\frac{\mathrm dx}{\sqrt{e^x-1}}$。
 
-**解** 令 $\sqrt{e^x-1}=u$，则 $e^x=1+u^2$，$x=\ln(1+u^2)$，$\mathrm dx=\dfrac{2u}{1+u^2}\,\mathrm du$。当 $x$ 从 $\ln2$ 变到 $1$ 时，$u$ 从 $1$ 变到 $\sqrt{e-1}$。于是
+**解** 作变换 $\sqrt{e^x-1}=u$，则 $x=\ln(1+u^2)$，$\mathrm dx=\frac{2u}{1+u^2}\,\mathrm du$。
+
+当 $x$ 从 $\ln2$ 变到 $1$ 时，$u$ 从 $1$ 变到 $\sqrt{e-1}$。于是
 
 $$
 \int_{\ln2}^1\frac{\mathrm dx}{\sqrt{e^x-1}}
 =\int_1^{\sqrt{e-1}}\frac{2u\,\mathrm du}{u(1+u^2)}
 =2\int_1^{\sqrt{e-1}}\frac{\mathrm du}{1+u^2}
-=\Bigl.2\arctan u\Bigr|_1^{\sqrt{e-1}}
+=2\arctan u\Big|_1^{\sqrt{e-1}}
 =2\arctan\sqrt{e-1}-\frac\pi2.
 $$
 
-**怎么想到这样做**：根号里是 $e^x-1$，直接把整个根号设为 $u$，$e^x$ 就能解出来，$\mathrm dx$ 也随之变成 $u$ 的有理式。若令 $e^x=t$，会得到 $\displaystyle\int\frac{\mathrm dt}{t\sqrt{t-1}}$，还要再换一次；一次换到底更省事。注意下限 $x=\ln2$ 对应 $u=1$，上限 $x=1$ 对应 $u=\sqrt{e-1}$，两处都不能沿用原来的 $x$。
+> **补充说明**（为什么整体设元）
+>
+> 根号里是 $e^x-1$，把整个根号设为 $u$，$e^x=1+u^2$ 就能解出 $x=\ln(1+u^2)$，$\mathrm dx$ 也随之变成 $u$ 的有理式，一次换元到底。若只令 $e^x=t$，会得到 $\displaystyle\int\frac{\mathrm dt}{t\sqrt{t-1}}$，还要再换一次。
+>
+> 换限要逐个代：$x=\ln2$ 对应 $u=\sqrt{e^{\ln2}-1}=1$，$x=1$ 对应 $u=\sqrt{e-1}$。$x$ 的上限 $1$ 不能直接搬成 $u$ 的上限。
 
 **例 13** 设
 
@@ -492,55 +640,58 @@ $$
 
 计算 $\displaystyle I=\int_0^{\pi+1}f(x-1)\,\mathrm dx$。
 
-**解** 作变换 $x-1=u$，则 $\mathrm dx=\mathrm du$，$x\in[0,\pi+1]$ 对应 $u\in[-1,\pi]$：
+**解** 作变换 $x-1=u$ 得
 
 $$
-I=\int_{-1}^{\pi}f(u)\,\mathrm du
-=\int_{-1}^0u\arctan u\,\mathrm du+\int_0^\pi\sin\frac u2\,\mathrm du=I_1+I_2.
+\begin{aligned}
+I&=\int_0^{\pi+1}f(x-1)\,\mathrm dx
+=\int_{-1}^{\pi}f(u)\,\mathrm du
+=\int_{-1}^0f(u)\,\mathrm du+\int_0^\pi f(u)\,\mathrm du\\
+&=\int_{-1}^0u\arctan u\,\mathrm du+\int_0^\pi\sin\frac u2\,\mathrm du
+=I_1+I_2.
+\end{aligned}
 $$
 
-分段点 $u=0$ 正好是 $f$ 的表达式换段处，所以要拆成两段。分别计算：
-
 $$
-I_1=\frac12\int_{-1}^0\arctan u\,\mathrm d(u^2)
-=\Bigl.\frac12u^2\arctan u\Bigr|_{-1}^0-\frac12\int_{-1}^0\frac{u^2}{1+u^2}\,\mathrm du
-=\frac\pi8-\frac12\int_{-1}^0\left(1-\frac1{1+u^2}\right)\mathrm du
-=\frac\pi8-\frac12\Bigl.(u-\arctan u)\Bigr|_{-1}^0
+\begin{aligned}
+I_1&=\frac12\int_{-1}^0\arctan u\,\mathrm d(u^2)
+=\frac12u^2\arctan u\Big|_{-1}^0-\frac12\int_{-1}^0\frac{u^2}{1+u^2}\,\mathrm du\\
+&=\frac\pi8-\frac12\int_{-1}^0\left(1-\frac1{1+u^2}\right)\mathrm du
+=\frac\pi8-\frac12(u-\arctan u)\Big|_{-1}^0
 =\frac\pi4-\frac12,
+\end{aligned}
 $$
 
 $$
 I_2=\int_0^\pi\sin\frac u2\,\mathrm du
-=\Bigl.-2\cos\frac u2\Bigr|_0^\pi=2.
+=-2\cos\frac u2\Big|_0^\pi
+=2.
 $$
 
-所以
+于是，$I=I_1+I_2=\frac\pi4+\frac32$。
 
-$$
-I=I_1+I_2=\frac\pi4+\frac32.
-$$
-
-**怎么想到这样做**：被积函数是 $f(x-1)$，不在 $x$ 的“标准位置”，平移是唯一自然的选择。平移后积分区间变成 $[-1,\pi]$，恰好跨过 $f$ 的分段点 $0$，于是必须拆段。$I_1$ 里出现 $u\arctan u$，用分部积分，把 $\arctan u$ 求导、把 $u$ 积分；$I_2$ 是 $\sin\dfrac u2$ 的直接积分。
+> **补充说明**（拆段与分部的动机）
+>
+> 被积函数是 $f(x-1)$，平移 $x-1=u$ 后区间成为 $[-1,\pi]$，正好跨过 $f$ 的分段点 $u=0$，所以必须拆成 $[-1,0]$ 与 $[0,\pi]$ 两段，分别用 $x\arctan x$ 与 $\sin\frac x2$ 的表达式。
+>
+> $I_1$ 里 $u\arctan u$ 的搭配适合分部：把 $\arctan u$ 留作求导对象，把 $u\,\mathrm du$ 凑成 $\frac12\mathrm d(u^2)$。分部后的 $\frac{u^2}{1+u^2}$ 再拆成 $1-\frac1{1+u^2}$，这是有理式降次的标准做法。代下限时注意 $\frac12u^2\arctan u$ 在 $u=-1$ 处为 $-\frac\pi8$，减去它才得到 $+\frac\pi8$。
 
 **例 14** 计算 $\displaystyle I=\int_0^1\frac{\ln(1+x)}{1+x^2}\,\mathrm dx$。
 
-**解** 令 $x=\tan t$，则 $\mathrm dx=\sec^2t\,\mathrm dt$，$1+x^2=\sec^2t$，$x\in[0,1]$ 对应 $t\in\left[0,\dfrac\pi4\right]$：
+**解** 作变换 $x=\tan t$，则 $\mathrm dx=\sec^2t\,\mathrm dt$。于是
 
 $$
-I=\int_0^{\frac\pi4}\ln(1+\tan t)\,\mathrm dt
-=\int_0^{\frac\pi4}\ln\frac{\sin t+\cos t}{\cos t}\,\mathrm dt
-=\int_0^{\frac\pi4}\ln\frac{\sqrt2\cos\left(\frac\pi4-t\right)}{\cos t}\,\mathrm dt.
-$$
-
-拆成三项：
-
-$$
-I=\int_0^{\frac\pi4}\ln\sqrt2\,\mathrm dt
+\begin{aligned}
+I&=\int_0^{\frac\pi4}\ln(1+\tan t)\,\mathrm dt
+=\int_0^{\frac\pi4}\ln\frac{\sin t+\cos t}{\cos t}\,\mathrm dt\\
+&=\int_0^{\frac\pi4}\ln\frac{\sqrt2\cos\left(\frac\pi4-t\right)}{\cos t}\,\mathrm dt\\
+&=\int_0^{\frac\pi4}\ln\sqrt2\,\mathrm dt
 +\int_0^{\frac\pi4}\ln\cos\left(\frac\pi4-t\right)\mathrm dt
 -\int_0^{\frac\pi4}\ln\cos t\,\mathrm dt.
+\end{aligned}
 $$
 
-对第二个积分作代换 $u=\dfrac\pi4-t$：
+对上式第二个积分作变量代换 $u=\frac\pi4-t$ 得
 
 $$
 \int_0^{\frac\pi4}\ln\cos\left(\frac\pi4-t\right)\mathrm dt
@@ -548,74 +699,81 @@ $$
 =\int_0^{\frac\pi4}\ln\cos u\,\mathrm du.
 $$
 
-它和第三个积分完全相同，正好抵消。于是
+因此
 
 $$
-I=\int_0^{\frac\pi4}\ln\sqrt2\,\mathrm dt=\frac\pi4\cdot\frac12\ln2=\frac\pi8\ln2.
+\begin{aligned}
+I&=\int_0^{\frac\pi4}\ln\sqrt2\,\mathrm dt
++\int_0^{\frac\pi4}\ln\cos u\,\mathrm du
+-\int_0^{\frac\pi4}\ln\cos t\,\mathrm dt\\
+&=\int_0^{\frac\pi4}\ln\sqrt2\,\mathrm dt
+=\frac\pi8\ln2.
+\end{aligned}
 $$
 
-**怎么想到这样做**：分母 $1+x^2$ 提示 $x=\tan t$，换元后 $\mathrm dx$ 与 $\sec^2t$ 抵消，被积函数变成 $\ln(1+\tan t)$。接下来的关键是把 $1+\tan t$ 通分成 $\dfrac{\sin t+\cos t}{\cos t}$，再用辅助角公式把 $\sin t+\cos t$ 写成 $\sqrt2\cos\left(\dfrac\pi4-t\right)$。这时被积函数里出现了 $\ln\cos\left(\dfrac\pi4-t\right)$，而分母又留下 $\ln\cos t$；用 $u=\dfrac\pi4-t$ 把前者翻回 $\ln\cos u$，两者相消，只剩常数 $\ln\sqrt2$。这类题的通法是：**换元把结构变简单，再用区间对称把“同形但反向”的两项配对消掉**。
+> **补充说明**（三步各自的作用）
+>
+> 第一步，分母 $1+x^2$ 提示 $x=\tan t$，$\mathrm dx=\sec^2t\,\mathrm dt$ 与分母约掉，被积函数变成 $\ln(1+\tan t)$。第二步，把 $1+\tan t$ 通分成 $\frac{\sin t+\cos t}{\cos t}$，再用辅助角公式写成 $\sqrt2\cos\left(\frac\pi4-t\right)$：分子里的 $\sqrt2$ 是常数，$\cos\left(\frac\pi4-t\right)$ 则留下一个与 $\cos t$ 同形的因子。第三步，用 $u=\frac\pi4-t$ 把 $\ln\cos\left(\frac\pi4-t\right)$ 翻成 $\ln\cos u$，与第三项逐字相同，正好抵消，只剩 $\ln\sqrt2$ 的积分。
+>
+> 这类题的通法是：先用换元把结构变简单，再制造“同形但方向相反”的两项，让它们相消。
 
 **例 15** 计算 $\displaystyle\int_0^{\frac\pi2}\frac{\sin^2x}{\sin x+\cos x}\,\mathrm dx$。
 
-**解** 令 $x=\dfrac\pi2-t$，则 $\mathrm dx=-\mathrm dt$，$x\in\left[0,\dfrac\pi2\right]$ 对应 $t\in\left[\dfrac\pi2,0\right]$，且 $\sin x=\cos t$、$\cos x=\sin t$。于是
+**解** 作变量代换 $x=\frac\pi2-t$，得到
 
 $$
 \int_0^{\frac\pi2}\frac{\sin^2x}{\sin x+\cos x}\,\mathrm dx
 =\int_0^{\frac\pi2}\frac{\cos^2t}{\sin t+\cos t}\,\mathrm dt.
 $$
 
-把原积分记为 $I$，上式说明 $I$ 也等于把分子换成 $\cos^2x$ 的同一个积分。两式相加：
+因此
 
 $$
-2I=\int_0^{\frac\pi2}\frac{\sin^2x+\cos^2x}{\sin x+\cos x}\,\mathrm dx
-=\int_0^{\frac\pi2}\frac{\mathrm dx}{\sin x+\cos x}.
+\begin{aligned}
+I&=\int_0^{\frac\pi2}\frac{\sin^2x}{\sin x+\cos x}\,\mathrm dx
+=\frac12\left(\int_0^{\frac\pi2}\frac{\sin^2x}{\sin x+\cos x}\,\mathrm dx+\int_0^{\frac\pi2}\frac{\cos^2x}{\sin x+\cos x}\,\mathrm dx\right)\\
+&=\frac12\int_0^{\frac\pi2}\frac{1}{\sin x+\cos x}\,\mathrm dx
+=\frac{1}{2\sqrt2}\int_0^{\frac\pi2}\frac{1}{\sin\left(x+\frac\pi4\right)}\,\mathrm dx\\
+&=\frac{1}{2\sqrt2}\int_{\frac\pi4}^{\frac{3\pi}{4}}\frac{1}{\sin x}\,\mathrm dx
+=\frac{1}{2\sqrt2}\left(\ln\frac{1-\cos x}{\sin x}\right)\Big|_{\frac\pi4}^{\frac{3\pi}{4}}
+=\frac{1}{\sqrt2}\ln(1+\sqrt2).
+\end{aligned}
 $$
 
-于是
-
-$$
-I=\frac12\int_0^{\frac\pi2}\frac{\mathrm dx}{\sin x+\cos x}
-=\frac1{2\sqrt2}\int_0^{\frac\pi2}\frac{\mathrm dx}{\sin\left(x+\frac\pi4\right)}
-=\frac1{2\sqrt2}\int_{\frac\pi4}^{\frac{3\pi}{4}}\frac{\mathrm dx}{\sin x}.
-$$
-
-而 $\displaystyle\int\frac{\mathrm dx}{\sin x}=\ln\left|\tan\frac x2\right|$，所以
-
-$$
-I=\frac1{2\sqrt2}\left.\ln\left(\frac{1-\cos x}{\sin x}\right)\right|_{\frac\pi4}^{\frac{3\pi}{4}}
-=\frac1{\sqrt2}\ln(1+\sqrt2).
-$$
-
-**怎么想到这样做**：分母 $\sin x+\cos x$ 在 $x\mapsto\dfrac\pi2-x$ 下不变（换成 $\cos t+\sin t$），分子 $\sin^2x$ 却变成 $\cos^2t$。这个“分母不变、分子互换”的结构，正好让 $I$ 与它的变形相加后分子变成 $1$。凡是分母关于 $\dfrac\pi2-x$ 对称、分子是 $\sin^2$ 与 $\cos^2$ 的题，都可以先做这个代换再相加。最后一步 $\displaystyle\int\csc x\,\mathrm dx=\ln\left|\tan\dfrac x2\right|$ 是标准积分，也可以写成 $\ln\left|\dfrac{1-\cos x}{\sin x}\right|$。
+> **补充说明**（分母不变、分子互换）
+>
+> 分母 $\sin x+\cos x$ 在 $x\mapsto\frac\pi2-x$ 下不变：$\sin\left(\frac\pi2-t\right)+\cos\left(\frac\pi2-t\right)=\cos t+\sin t$；分子 $\sin^2x$ 却变成 $\cos^2t$。所以原积分 $I$ 也等于把分子换成 $\cos^2x$ 的同一个积分。两式相加，分子成为 $\sin^2x+\cos^2x=1$，分母不变，$I$ 就被解出来了。
+>
+> 最后一步用了 $\displaystyle\int\frac{\mathrm dx}{\sin x}=\ln\left|\tan\frac x2\right|=\ln\frac{1-\cos x}{\sin x}$。在 $\left[\frac\pi4,\frac{3\pi}{4}\right]$ 上 $\sin x>0$、$1-\cos x>0$，绝对值可以去掉。代值后两端之比为 $\frac{1+\sqrt2}{\sqrt2-1}=(1+\sqrt2)^2$，对数差是 $2\ln(1+\sqrt2)$，再乘 $\frac{1}{2\sqrt2}$ 得 $\frac{1}{\sqrt2}\ln(1+\sqrt2)$。
 
 ## 对称区间与周期区间
 
-对称性可以把积分区间减半，周期性可以把积分区间移到便于计算的位置。
+定积分还有两条由换元法直接推出的性质，分别处理对称区间与周期区间。
 
-**定理 5** 设 $f(x)$ 在对称区间 $[-a,a]$ 上可积。
+**定理 5** 设 $f(x)$ 在对称区间 $[-a,a]$ 上可积，
 
-（1）若 $f(x)$ 是偶函数，则 $\displaystyle\int_{-a}^a f(x)\,\mathrm dx=2\int_0^a f(x)\,\mathrm dx$；
+（1）若 $f(x)$ 是偶函数，则成立 $\displaystyle\int_{-a}^a f(x)\,\mathrm dx=2\int_0^a f(x)\,\mathrm dx$；
 
-（2）若 $f(x)$ 是奇函数，则 $\displaystyle\int_{-a}^a f(x)\,\mathrm dx=0$。
+（2）若 $f(x)$ 是奇函数，则成立 $\displaystyle\int_{-a}^a f(x)\,\mathrm dx=0$。
 
-**证明** 由区间可加性，
-
-$$
-\int_{-a}^a f(x)\,\mathrm dx=\int_{-a}^0f(x)\,\mathrm dx+\int_0^af(x)\,\mathrm dx.
-$$
-
-对第一个积分作代换 $x=-t$：
+**证明** 由 $\displaystyle\int_{-a}^a f(x)\,\mathrm dx=\int_{-a}^0 f(x)\,\mathrm dx+\int_0^a f(x)\,\mathrm dx$，对 $\displaystyle\int_{-a}^0 f(x)\,\mathrm dx$ 作变量代换 $x=-t$，得
 
 $$
-\int_{-a}^0f(x)\,\mathrm dx=-\int_a^0f(-t)\,\mathrm dt
+\int_{-a}^0f(x)\,\mathrm dx
+=-\int_a^0f(-t)\,\mathrm dt
 =\begin{cases}
-\displaystyle\int_0^af(x)\,\mathrm dx, & f\ \text{为偶函数},\\[2mm]
--\displaystyle\int_0^af(x)\,\mathrm dx, & f\ \text{为奇函数}.
+\displaystyle\int_0^af(x)\,\mathrm dx, & f(x)\ \text{为偶函数},\\[2mm]
+-\displaystyle\int_0^af(x)\,\mathrm dx, & f(x)\ \text{为奇函数},
 \end{cases}
 $$
 
-代回即得两个结论。这里第二个等号用了 $f(-t)=\pm f(t)$，并把积分变量改回 $x$（定积分的值与积分变量用什么字母无关）。
+从而定理得证。
+
+> **补充说明**（两个容易漏的细节）
+>
+> 一是 $-\int_a^0=\int_0^a$：代换 $x=-t$ 后 $\mathrm dx=-\mathrm dt$，上下限由 $[-a,0]$ 变成 $[a,0]$，负号与倒序的限一起把积分翻回 $[0,a]$。二是 $f(-t)$ 要按奇偶性改写：偶函数 $f(-t)=f(t)$，奇函数 $f(-t)=-f(t)$；改写后把哑变量 $t$ 换回 $x$，才能与第二段 $\int_0^af(x)\,\mathrm dx$ 直接相加。
+>
+> 定理只要求 $f$ 可积，并不要求连续，证明只用了区间可加性和换元。对称性改变的是计算量，不是可积性条件。
 
 **定理 6** 设 $f(x)$ 是以 $T$ 为周期的可积函数，则对任意 $a$，
 
@@ -623,109 +781,86 @@ $$
 \int_a^{a+T}f(x)\,\mathrm dx=\int_0^Tf(x)\,\mathrm dx.
 $$
 
-**证明** 把区间拆成三段：
+**证明**
 
 $$
+\begin{aligned}
 \int_a^{a+T}f(x)\,\mathrm dx
-=\int_a^0f(x)\,\mathrm dx+\int_0^Tf(x)\,\mathrm dx+\int_T^{a+T}f(x)\,\mathrm dx.
+&=\int_a^0f(x)\,\mathrm dx+\int_0^Tf(x)\,\mathrm dx+\int_T^{a+T}f(x)\,\mathrm dx\\
+&=\int_a^0f(x)\,\mathrm dx+\int_0^Tf(x)\,\mathrm dx+\int_0^af(t+T)\,\mathrm dt\\
+&=\int_0^Tf(x)\,\mathrm dx.
+\end{aligned}
 $$
 
-对第三段作代换 $x=t+T$，则 $\mathrm dx=\mathrm dt$，$t$ 从 $0$ 到 $a$：
-
-$$
-\int_T^{a+T}f(x)\,\mathrm dx=\int_0^af(t+T)\,\mathrm dt=\int_0^af(t)\,\mathrm dt.
-$$
-
-它和第一段 $\displaystyle\int_a^0f(x)\,\mathrm dx=-\int_0^af(x)\,\mathrm dx$ 正好抵消，剩下 $\displaystyle\int_0^Tf(x)\,\mathrm dx$。
-
-定理 6 的直观含义是：周期函数在任意一个长度为 $T$ 的区间上“积累的量”都相同，起点不影响结果。它也是后面 Fourier 系数计算中“可以在任意周期区间上积分”的依据。
+> **补充说明**（第三段怎么消掉）
+>
+> 对第三段作代换 $x=t+T$：$\mathrm dx=\mathrm dt$，$x=T$ 对应 $t=0$，$x=a+T$ 对应 $t=a$，于是 $\displaystyle\int_T^{a+T}f(x)\,\mathrm dx=\int_0^af(t+T)\,\mathrm dt$。由 $f$ 以 $T$ 为周期，$f(t+T)=f(t)$，这一段等于 $\int_0^af(t)\,\mathrm dt$，也就是 $-\int_a^0f(x)\,\mathrm dx$，与第一段逐项抵消。
+>
+> 这里 $a$ 可正可负，代换与抵消对两种符号都成立，所以定理写“对任意 $a$”。直观上，周期函数在任意一个长度为 $T$ 的区间上积累的量都相同，起点不影响结果；这也是后面 Fourier 系数可以改在任意周期区间上积分的依据。
 
 ## 三角函数的正交性
 
-**例 16** 证明函数系
+**例 16** 证明函数 $\{1,\sin x,\cos x,\sin2x,\cos2x,\cdots,\sin nx,\cos nx,\cdots\}$ 是 $[-\pi,\pi]$ 上的正交函数列。
+
+> **理解关键**（“正交函数列”的含义）
+>
+> 指这组函数中任意两个不同函数的乘积在 $[-\pi,\pi]$ 上积分为 $0$，而每个函数与自身的乘积积分不为 $0$。下面的证明分三组验证：$\sin$ 与 $\cos$ 之间、$\sin$ 与 $\sin$ 之间、$\cos$ 与 $\cos$ 之间。
+
+**证明** 将 $1$ 记为 $\cos0x$。由于 $\sin mx\cos nx$ 是奇函数，$\forall m=1,2,\cdots$ 和 $\forall n=0,1,2,\cdots$，所以
 
 $$
-\{1,\ \sin x,\ \cos x,\ \sin2x,\ \cos2x,\ \cdots,\ \sin nx,\ \cos nx,\ \cdots\}
+\int_{-\pi}^{\pi}\sin mx\cos nx\,\mathrm dx=0.
 $$
 
-是 $[-\pi,\pi]$ 上的正交函数列。
-
-**证明** 把 $1$ 记为 $\cos0x$。所谓正交，是指任意两个不同函数的乘积在 $[-\pi,\pi]$ 上积分为 $0$。
-
-先看 $\sin mx\cos nx$。它对 $x$ 是奇函数（正弦为奇、余弦为偶），所以
+其次，由于 $\sin mx\sin nx$ 是偶函数，$\forall m=1,2,\cdots$ 和 $\forall n=0,1,2,\cdots$，所以
 
 $$
-\int_{-\pi}^{\pi}\sin mx\cos nx\,\mathrm dx=0
-\qquad(m=1,2,\cdots;\ n=0,1,2,\cdots).
-$$
-
-再看 $\sin mx\sin nx$。它是偶函数，且 $m,n\ge1$：
-
-$$
+\begin{aligned}
 \int_{-\pi}^{\pi}\sin mx\sin nx\,\mathrm dx
-=2\int_0^\pi\sin mx\sin nx\,\mathrm dx
-=\int_0^\pi\bigl[\cos(m-n)x-\cos(m+n)x\bigr]\mathrm dx.
-$$
-
-当 $m\ne n$ 时，
-
-$$
-=\left[\frac{\sin(m-n)x}{m-n}-\frac{\sin(m+n)x}{m+n}\right]_0^\pi=0;
-$$
-
-当 $m=n$ 时，
-
-$$
-=\int_0^\pi\bigl(1-\cos2mx\bigr)\mathrm dx=\left(x-\frac{\sin2mx}{2m}\right)\Big|_0^\pi=\pi.
-$$
-
-即
-
-$$
-\int_{-\pi}^{\pi}\sin mx\sin nx\,\mathrm dx=
-\begin{cases}
+&=2\int_0^\pi\sin mx\sin nx\,\mathrm dx
+=\int_0^\pi\bigl[\cos(m-n)x-\cos(m+n)x\bigr]\mathrm dx\\
+&=\begin{cases}
+\left[\dfrac{\sin(m-n)x}{m-n}-\dfrac{\sin(m+n)x}{m+n}\right]\Big|_0^\pi, & m\ne n,\\[3mm]
+\left(x-\dfrac{\sin2mx}{2m}\right)\Big|_0^\pi, & m=n,
+\end{cases}
+=\begin{cases}
 0, & m\ne n,\\
 \pi, & m=n.
 \end{cases}
+\end{aligned}
 $$
 
-同理，对 $m,n\ge0$，
+**续证** 同理可证，对任何 $m=0,1,2,\cdots$ 和 $n=0,1,2,\cdots$，有
 
 $$
-\int_{-\pi}^{\pi}\cos mx\cos nx\,\mathrm dx=
-\begin{cases}
+\int_{-\pi}^{\pi}\cos mx\cos nx\,\mathrm dx
+=\begin{cases}
 0, & m\ne n,\\
 \pi, & m=n\ne0,\\
 2\pi, & m=n=0.
 \end{cases}
 $$
 
-最后一行的 $2\pi$ 来自 $\cos0x\equiv1$：$\displaystyle\int_{-\pi}^{\pi}1\,\mathrm dx=2\pi$。它和 $m=n\ne0$ 时的 $\pi$ 不同，是三角系正交性里唯一需要单独记住的常数。
+所以，这组函数确是 $[-\pi,\pi]$ 上的正交函数列。
 
-三组结果合起来说明：任意两个不同的函数乘积积分为 $0$，同一个函数与自身乘积的积分只依赖于它是不是常数 $1$。这正是“正交函数列”的定义。三角函数的这套正交性是 Fourier 级数展开的基础。
+> **补充说明**（三组积分各自的来源）
+>
+> 第一组 $\sin mx\cos nx$ 不必计算：正弦是奇函数、余弦是偶函数，乘积为奇函数，由定理 5，它在对称区间 $[-\pi,\pi]$ 上的积分为 $0$。
+>
+> 第二组用积化和差：$\sin mx\sin nx=\frac12\bigl[\cos(m-n)x-\cos(m+n)x\bigr]$，而偶函数又给出 $\int_{-\pi}^{\pi}=2\int_0^\pi$，因子 $2$ 与 $\frac12$ 正好抵消，所以右端 $\int_0^\pi[\cos(m-n)x-\cos(m+n)x]\,\mathrm dx$ 前面没有系数。$m=n$ 时 $\cos(m-n)x=1$，被积函数成为 $1-\cos2mx$，积出 $\left(x-\frac{\sin2mx}{2m}\right)\Big|_0^\pi=\pi$；$m\ne n$ 时两个正弦在 $0$ 与 $\pi$ 处都为 $0$。
+>
+> 第三组同理：$\cos mx\cos nx=\frac12\bigl[\cos(m-n)x+\cos(m+n)x\bigr]$，抵消因子 $2$ 后是 $\int_0^\pi[\cos(m-n)x+\cos(m+n)x]\,\mathrm dx$。$m=n\ne0$ 时是 $\int_0^\pi(1+\cos2mx)\,\mathrm dx=\pi$；$m=n=0$ 时两个余弦都等于 $1$，积分成为 $\int_0^\pi2\,\mathrm dx=2\pi$。
+>
+> 把 $1$ 记作 $\cos0x$ 不只是记号上的方便：它让常数函数并入余弦族，第三组的三种情形（$m\ne n$、$m=n\ne0$、$m=n=0$）才能由同一个余弦公式统一写出。
+
+> **易错点**
+>
+> 余弦同名积分在 $m=n\ne0$ 时是 $\pi$，在 $m=n=0$ 时是 $2\pi$，差一倍；两者混用会让 Fourier 级数的常数项系数出错。另外，正交函数列还要求每个函数与自身的内积不为 $0$——本例中为 $\pi$ 或 $2\pi$——只验证“不同函数的乘积积分为 $0$”是不够的。
 
 ## 课堂小结
 
-这一讲的主线是一条“反向通道”：先由三个引例看出 $F(b)-F(a)$ 的形式，再用变上限积分把连续函数的原函数构造出来，最后得到 N–L 公式，并把不定积分的两件工具（分部、换元）搬到定积分上。
+> **关键结论**：可积且已有原函数时，定积分等于原函数在端点的差。连续性保证可积，也保证可以用变上限积分构造一个原函数。定积分的分部积分和换元积分都以此为基础。
 
-逻辑顺序值得记住：
+> **易错点**：变限积分求导要带上积分限的导数，下限项取负号。换元应同时改写被积函数、微分与积分限。使用奇偶性前检查区间是否关于原点对称，使用周期性前检查区间长度是否为一个周期。
 
-1. **可积 + 有原函数** 就能得到 N–L 公式，但这两个条件都不好验证；
-2. **连续** 同时给出可积性和原函数存在性，所以实际使用的是“连续情形”的定理 2；
-3. 变上限积分 $\displaystyle F(x)=\int_a^x f(t)\,\mathrm dt$ 是构造原函数的工具，也是求导与积分互逆的具体体现；
-4. 求导公式 $\displaystyle\frac{\mathrm d}{\mathrm dx}\int_{\varphi}^{\psi}f=f(\psi)\psi'-f(\varphi)\varphi'$ 是定理 1 的复合版本，处理变限积分和 L'Hospital 型极限时必用；
-5. 计算手段按被积函数的结构选择：多项式 × 三角/指数用分部，含 $\sqrt{a^2-x^2}$、$e^x$、根式时用换元，区间对称时先看奇偶，周期函数先平移区间，三角函数幂用 Wallis 递推；
-6. 三角系的正交性把“不同函数乘积积分为零”变成一套可查的常数表。
-
-易错点集中在以下几处：
-
-- 把变上限积分写成 $\displaystyle\int_a^xf(x)\,\mathrm dx$，自变量与哑变量混用；正确写法是 $\displaystyle\int_a^xf(t)\,\mathrm dt$。
-- 变上限求导漏掉上限函数的内导数：$\displaystyle\frac{\mathrm d}{\mathrm dx}\int_0^{x^2}\sin\sqrt t\,\mathrm dt=2x\sin x$，不是 $\sin x$；也要注意 $\sqrt{x^2}=|x|$，符号取决于 $x$ 的范围。
-- 换元时不换上下限，或换元后仍把结果写成 $x$ 的函数；例 10 若忘记 $t$ 从 $1$ 到 $0$，会得到 $-\dfrac2{35}$。
-- 误以为换元必须单调、必须有反函数；定理 4 只要求 $\varphi$ 有连续导数且端点对应，$\alpha<\beta$ 也不要求。
-- 分部积分忘记代上下限，或把 $\Bigl.[uv\Bigr]_a^b$ 写成 $uv$；例 6 中 $\Bigl.(-x\cos x)\Bigr|_0^\pi=\pi$ 这一项不能漏。
-- Wallis 公式的尾因子按奇偶分：偶数乘 $\dfrac\pi2$，奇数乘 $1$；并记住 $0!!=1$。
-- 对称性只在对称区间上成立；奇函数在 $[-a,a]$ 上积分为 $0$，但不能由此推出它在 $[0,a]$ 上也为 $0$。
-- 周期函数平移区间要先拆段再换元，抵消的是 $\displaystyle\int_a^0$ 与 $\displaystyle\int_0^a$ 两段，不要直接假设 $f$ 在 $[a,a+T]$ 上与原区间逐点相等。
-- 三角正交性中 $m=n=0$ 的余弦情形是 $2\pi$，其余同名情形是 $\pi$；混淆会直接算错 Fourier 系数。
-- 使用 N–L 公式前必须确认被积函数在闭区间上连续。像 $\displaystyle\int_0^1\frac{\mathrm dx}{\sqrt{1-x^2}}$ 在 $x=1$ 处无界，属于反常积分，不能直接代入 $\arcsin1-\arcsin0$ 就宣布完成（结果虽然对，但理由要先说清楚）。
+> **补充说明**：若 $\displaystyle\int_0^1\frac{\mathrm dx}{\sqrt{1-x^2}}$ 的被积函数在端点无界，应先在 $[0,b]$ 上用 N–L 公式，再令 $b\to1^-$，得到 $\lim_{b\to1^-}\arcsin b=\dfrac\pi2$。

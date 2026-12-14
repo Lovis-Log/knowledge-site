@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-14",
+    "version": "1.11.39",
+    "features": [],
+    "content": [
+      {
+        "title": "工科数学分析 · 补齐第 24、25 讲课件内容，订正测验解析 / Engineering Mathematical Analysis · Restored lecture material and corrected quiz solutions",
+        "href": "/books/campus-mathematical-analysis/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "基础物理 · 补齐气体动理论与光的偏振原图和推导 / Basic Physics · Restored figures and derivations for kinetic theory and polarization",
+        "href": "/books/campus-basic-physics/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "C++ 程序设计教程 · 恢复期末 A 卷评分标准与教师参考答案 / C++ Programming · Restored the Final Exam A rubric and instructor solutions",
+        "href": "/books/campus-cpp-programming/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "线性代数与解析几何 · 校订第 10 次作业题面与解析 / Linear Algebra and Analytic Geometry · Revised Homework 10 questions and solutions",
+        "href": "/books/campus-linear-algebra-analytic-geometry/",
+        "kind": "更新 / Updated"
+      }
+    ]
+  },
+  {
     "date": "2026-12-13",
     "version": "1.11.38",
     "features": [
