@@ -619,16 +619,16 @@
   gap: 8px;
 }
 
-/* The floating panel has a fixed height, so let the editor fill whatever the
-   resized panel leaves after the header, source quote and footer. */
-.floating .body {
+/* Share the available height between the editor and preview on both layouts.
+   A keyboard-sized viewport needs the outer scroller for the form fields. */
+.panel:not([data-keyboard]) .body {
   display: flex;
   flex-direction: column;
 }
 
-.floating .body > * { flex: 0 0 auto; }
+.panel:not([data-keyboard]) .body > * { flex: 0 0 auto; }
 
-.floating .body > .editor {
+.panel:not([data-keyboard]) .body > .editor {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
@@ -641,20 +641,20 @@
   gap: 8px;
 }
 
-.floating .field {
+.panel:not([data-keyboard]) .field {
   flex: 1 1 auto;
   min-height: min-content;
 }
 
 .field[hidden] { display: none; }
 
-.floating .textarea {
+.panel:not([data-keyboard]) .textarea {
   flex: 1 1 auto;
   height: 0;
   max-height: none;
 }
 
-.floating .previewBody {
+.panel:not([data-keyboard]) .previewBody {
   flex: 1 1 auto;
   min-height: 96px;
   overflow-y: auto;

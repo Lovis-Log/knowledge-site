@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-12-15",
+    "version": "1.13.1",
+    "features": [
+      {
+        "zh": "手机上调高批注面板时，输入框和预览区也会跟着变大。",
+        "en": "On phones, the editor and preview grow as you expand the annotation panel."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-15",
     "version": "1.13.0",
     "features": [
       {
