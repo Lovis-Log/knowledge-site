@@ -58,16 +58,38 @@ function measure(article: HTMLElement, locations: readonly AnnotationLocation[])
       const element = node instanceof Element ? node : node.parentElement;
       if (!element?.isConnected) continue;
 
-      const display = element.closest<HTMLElement>(".katex-display, .code-block");
+      const formula = element.closest<HTMLElement>(".katex");
+      // Numbered exercises often use $\displaystyle ...$ alongside the
+      // exercise number. Keep short expressions on the surrounding baseline.
+      const large = formula?.querySelector('mstyle[displaystyle="true"]') &&
+        Array.from(formula.querySelectorAll(".katex-html > .base")).some(base =>
+          rect(base).height >= 1.8 * fontSize(formula));
+      const display = element.closest<HTMLElement>(".katex-display, .code-block") ?? (large ? formula : null);
       const block = display ?? element.closest(textBlock) ?? element.closest(".prose") ?? article;
       if (!visible(block)) continue;
       if (display) {
         if (!formulas.has(display)) {
           const box = rect(display);
-          const gutter = box.right + 44 <= viewportWidth - 4;
+          const edge = display === formula ? rect(display.closest(textBlock) ?? article).right : box.right;
+          const gutter = edge + 44 <= viewportWidth - 4;
+          const left = gutter ? edge : Math.min(edge, viewportWidth - 4) - 44;
+          const middle = (box.top + box.bottom - 44) / 2;
+          let top = middle;
+          if (!gutter) {
+            const overlaps = (r: DOMRect) => r.right > left && r.top < middle + 44 && r.bottom > middle;
+            let occupied = display.matches(".code-block") || display.scrollWidth > display.clientWidth + 1;
+            if (display === formula) {
+              const tail = new Range();
+              tail.selectNodeContents(display.closest(textBlock) ?? display.parentElement!);
+              tail.setStartAfter(display);
+              occupied ||= box.right > left || Array.from(tail.getClientRects()).some(overlaps);
+            } else if (!occupied) {
+              occupied = Array.from(display.querySelectorAll(".katex-html > .base")).some(base => overlaps(rect(base)));
+            }
+            if (occupied) top = box.top - 44;
+          }
           formulas.set(display, {
-            left: (gutter ? box.right : Math.min(box.right, viewportWidth - 4) - 44) - x,
-            top: (gutter ? (box.top + box.bottom - 44) / 2 : box.top - 34) - y,
+            left: left - x, top: top - y,
             ids: [], block: display,
           });
         }
@@ -76,7 +98,6 @@ function measure(article: HTMLElement, locations: readonly AnnotationLocation[])
         continue;
       }
 
-      const formula = element.closest(".katex");
       const scrollbox = element.closest<HTMLElement>(".table-wrap, pre");
       const clip = scrollbox && rect(scrollbox);
       const clipLeft = clip && scrollbox ? clip.left + scrollbox.clientLeft : 0;
@@ -108,7 +129,13 @@ function measure(article: HTMLElement, locations: readonly AnnotationLocation[])
   const lines = Array.from(blocks.values()).flatMap(annotationLines);
   const areas = lines.flatMap((line) => line.fragments.flatMap(({ id, draft, ...box }) =>
     draft ? [] : [{ id, box, underline: line.top }]));
-  return { areas, lines, formulas: [...formulas.values()] };
+  // Adjacent equations can share a gutter. Keep both touch targets usable.
+  const markers = [...formulas.values()].sort((a, b) => a.top - b.top);
+  for (let i = 1; i < markers.length; i++) {
+    const previous = markers[i - 1], marker = markers[i];
+    if (Math.abs(previous.left - marker.left) < 44) marker.top = Math.max(marker.top, previous.top + 44);
+  }
+  return { areas, lines, formulas: markers };
 }
 
 export function annotationIdsAt(areas: HitArea[], article: HTMLElement, clientX: number, clientY: number) {

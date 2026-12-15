@@ -70,6 +70,10 @@ html[data-toc="closed"] .chapter-mobile-top { display: flex; justify-content: fl
 }
 
 .reading-selection-tools { display: flex; align-items: flex-start; gap: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .reading-selection-tools { animation: selection-in 100ms var(--ease); }
+}
+@keyframes selection-in { from { opacity: 0; } }
 .reading-selection-tools button {
   display: grid; place-items: center; width: 36px; padding: 0;
 }

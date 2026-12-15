@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { EmailCodeFields } from "@/components/email-code-fields";
 import { UiText } from "@/components/ui-text";
 import { PasswordInput } from "@/components/password-input";
@@ -46,6 +46,21 @@ export function AuthFlow({ view, next, standalone = false }: {
   const [accountStatus, setAccountStatus] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const submitting = useRef(false);
+  const [retryAt, setRetryAt] = useState(0);
+  const [remaining, setRemaining] = useState(0);
+  function clearCooldown() { setRetryAt(0); setRemaining(0); }
+  useEffect(() => {
+    if (!retryAt) return;
+    function tick() {
+      const seconds = Math.max(0, Math.ceil((retryAt - Date.now()) / 1000));
+      setRemaining(seconds);
+      if (!seconds) setRetryAt(0);
+    }
+    tick();
+    const timer = window.setInterval(tick, 1000);
+    return () => window.clearInterval(timer);
+  }, [retryAt]);
   const [currentNext, setCurrentNext] = useState(next);
   const login = mode === "login";
   const reset = mode === "reset-password";
@@ -55,12 +70,15 @@ export function AuthFlow({ view, next, standalone = false }: {
     const query = new URLSearchParams(window.location.search);
     setCurrentNext(next ?? query.get("next") ?? undefined);
     if (view === "login" && query.get("email-linked") === "1") setNotice("linked");
-    const resume = (event: PageTransitionEvent) => { if (event.persisted) setBusy(false); };
+    const resume = (event: PageTransitionEvent) => {
+      if (event.persisted) { submitting.current = false; setBusy(false); }
+    };
     window.addEventListener("pageshow", resume);
     return () => window.removeEventListener("pageshow", resume);
   }, [next, view]);
 
   function go(target: AuthView) {
+    clearCooldown();
     setMode(target);
     setLegacy(false);
     setError("");
@@ -70,7 +88,7 @@ export function AuthFlow({ view, next, standalone = false }: {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy) return;
+    if (submitting.current || (login && retryAt > Date.now())) return;
     const values = Object.fromEntries(new FormData(event.currentTarget)) as Record<string, string>;
     setError("");
     setAccountStatus("");
@@ -79,6 +97,7 @@ export function AuthFlow({ view, next, standalone = false }: {
       setError("两次输入的密码不一致。 / Passwords do not match.");
       return;
     }
+    submitting.current = true;
     setBusy(true);
     let leaving = false;
     try {
@@ -93,10 +112,12 @@ export function AuthFlow({ view, next, standalone = false }: {
         setNotice(reset ? "reset-password" : "register");
       }
     } catch (caught) {
-      if (caught instanceof ApiError && caught.accountStatus) setAccountStatus(caught.accountStatus);
+      if (login && caught instanceof ApiError && caught.code === "RATE_LIMITED" && caught.retryAfter)
+        setRetryAt(Date.now() + caught.retryAfter * 1000);
+      else if (caught instanceof ApiError && caught.accountStatus) setAccountStatus(caught.accountStatus);
       else setError(caught instanceof Error ? caught.message : "请求失败 / Request failed");
     } finally {
-      if (!leaving) setBusy(false);
+      if (!leaving) { submitting.current = false; setBusy(false); }
     }
   }
 
@@ -116,6 +137,10 @@ export function AuthFlow({ view, next, standalone = false }: {
           <UiText zh="用邮箱注册，并设置对外显示的用户名。" en="Sign up with an email and choose a public username." />}
     </p>
     {error && <p className={styles.formError} role="alert">{error}</p>}
+    {login && remaining > 0 && <p className={styles.formError}>
+      <UiText zh={`此账号或网络的登录尝试过多，请在 ${remaining} 秒后重试。`}
+        en={`Too many sign-in attempts for this account or network. Try again in ${remaining}s.`} />
+    </p>}
     {statuses[accountStatus] && <p className={styles.formError} role="alert"><UiText {...statuses[accountStatus]} /></p>}
     {notice && <p role="status">{notice === "linked" ? <UiText zh="邮箱已绑定，请用邮箱和原密码登录。" en="Email linked. Sign in with it and your existing password." /> :
       <UiText zh={notice === "register" ? "注册成功，请登录。" : "密码已重置，请重新登录。"}
@@ -124,13 +149,13 @@ export function AuthFlow({ view, next, standalone = false }: {
       {login && !legacy && <div className={styles.field}>
         <label htmlFor="lm-email"><UiText zh="邮箱" en="Email" /></label>
         <input id="lm-email" name="email" type="email" required maxLength={254} defaultValue={email} autoComplete="username"
-          autoCapitalize="none" spellCheck={false} />
+          onChange={clearCooldown} autoCapitalize="none" spellCheck={false} />
       </div>}
       {!login && <EmailCodeFields purpose={reset ? "reset" : "register"} defaultEmail={email} fieldClassName={styles.field} disabled={busy} />}
       {(login && legacy || mode === "register") && <div className={styles.field}>
         <label htmlFor="lm-username"><UiText zh="用户名" en="Username" /></label>
         <input id="lm-username" name="username" required minLength={3} maxLength={32} pattern="[a-zA-Z0-9_]{3,32}"
-          autoComplete={login ? "username" : "off"} autoCapitalize="none" spellCheck={false} />
+          onChange={clearCooldown} autoComplete={login ? "username" : "off"} autoCapitalize="none" spellCheck={false} />
       </div>}
       <div className={styles.field}>
         <label htmlFor="lm-password"><UiText zh={reset ? "新密码" : "密码"} en={reset ? "New password" : "Password"} /></label>
@@ -142,7 +167,7 @@ export function AuthFlow({ view, next, standalone = false }: {
         <PasswordInput id="lm-confirm" name="confirmPassword" required minLength={PASSWORD_MIN_LENGTH}
           maxLength={PASSWORD_MAX_LENGTH} autoComplete="new-password" />
       </div>}
-      <button className={styles.fullButton} type="submit" disabled={busy}>
+      <button className={styles.fullButton} type="submit" disabled={busy || (login && remaining > 0)}>
         {busy ? <UiText zh="处理中…" en="Please wait…" /> : <UiText {...selected.action} />}
         <span aria-hidden="true">→</span>
       </button>
@@ -152,7 +177,7 @@ export function AuthFlow({ view, next, standalone = false }: {
     </div>
     {login && <div className={styles.switch}>{modeLink("reset-password", { zh: "忘记密码？", en: "Forgot password?" })}</div>}
     {login && <div className={styles.switch}>
-      <button type="button" disabled={busy} onClick={() => { setLegacy(!legacy); setError(""); setAccountStatus(""); setNotice(null); }}>
+      <button type="button" disabled={busy} onClick={() => { clearCooldown(); setLegacy(!legacy); setError(""); setAccountStatus(""); setNotice(null); }}>
         <UiText zh={legacy ? "使用邮箱登录" : "使用旧用户名登录"} en={legacy ? "Sign in with email" : "Sign in with a legacy username"} />
       </button>
     </div>}

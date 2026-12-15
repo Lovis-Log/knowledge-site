@@ -8,6 +8,8 @@ import { annotationBodyLimit, annotationEndpoint, type AnnotationChange, type Ne
 type Target = { account: string; book: string; chapter: string };
 type Write = {
   operationId: string;
+  editor?: string;
+  next?: { markdown: string; title?: string };
   queuedAt?: number;
   change: AnnotationChange;
   previous?: ReadingAnnotation;
@@ -53,6 +55,8 @@ function readWrites(store: Store) {
         const write = JSON.parse(localStorage.getItem(key) ?? "null") as Write | null;
         if (!write || typeof write.operationId !== "string" || key !== store.key + write.operationId) continue;
         const { change, previous } = write;
+        if (write.next && (typeof write.next.markdown !== "string" ||
+            (write.next.title !== undefined && typeof write.next.title !== "string"))) continue;
         if (!change || (previous && !validNote(previous))) continue;
         const valid = change.action === "create" ? validNote(change.annotation) :
           (change.action === "update" || change.action === "delete") && typeof change.id === "string" &&
@@ -136,6 +140,22 @@ async function replay(store: Store, immediately = false) {
         );
         store.epoch += 1;
         store.attempts = 0;
+        // An in-flight operation is immutable, including during offline retries.
+        // Only the latest subsequent edit needs a new operation and revision.
+        const latest = readWrites(store).find(item => item.operationId === write.operationId);
+        if (latest?.next && write.change.action !== "delete") {
+          const revision = write.change.action === "create" ? 1 : write.change.revision + 1;
+          if (!annotation || annotation.revision !== revision) {
+            persist(store, { ...latest, problem: "conflict" });
+            publish(store);
+            await load(store);
+            continue;
+          }
+          persist(store, {
+            operationId: crypto.randomUUID(), editor: write.editor, queuedAt: Date.now(), previous: annotation,
+            change: { action: "update", id: annotation.id, revision, ...latest.next },
+          });
+        }
         forget(store, write);
         const notes = store.snapshot.notes.filter((note) => note.id !== writeId(write));
         if (annotation) notes.push(annotation);
@@ -149,7 +169,8 @@ async function replay(store: Store, immediately = false) {
         }
         if (kind === "terminal") {
           const conflict = error instanceof ApiError && error.code === "ANNOTATION_CONFLICT";
-          persist(store, { ...write, problem: conflict ? "conflict" : "error" });
+          const latest = readWrites(store).find(item => item.operationId === write.operationId);
+          if (latest) persist(store, { ...latest, problem: conflict ? "conflict" : "error" });
           publish(store);
           if (conflict) await load(store);
           continue;
@@ -248,12 +269,19 @@ export function useReadingAnnotations(account: string | undefined, book: string,
     retry: () => {
       if (store) void load(store).then(() => replay(store, true));
     },
-    save: (change: AnnotationChange, previous?: ReadingAnnotation) => {
+    save: (change: AnnotationChange, previous?: ReadingAnnotation, editor?: string) => {
       if (!store || store.snapshot.auth) return false;
-      const write: Write = { operationId: crypto.randomUUID(), queuedAt: Date.now(), change, previous };
+      const write: Write = { operationId: crypto.randomUUID(), queuedAt: Date.now(), change, previous, editor };
       const related = readWrites(store).filter((item) => writeId(item) === writeId(write));
-      if (related.some((item) => !item.problem) ||
-          encoder.encode(JSON.stringify(requestBody(store, write))).length > annotationBodyLimit) return false;
+      if (encoder.encode(JSON.stringify(requestBody(store, write))).length > annotationBodyLimit) return false;
+      const pending = related.find(item => !item.problem);
+      if (pending) {
+        if (!editor || editor !== pending.editor || pending.change.action === "delete" || change.action === "delete") return false;
+        const { markdown, title } = change.action === "create" ? change.annotation : change;
+        persist(store, { ...pending, next: { markdown, title } });
+        publish(store);
+        return true;
+      }
       persist(store, write);
       for (const item of related) forget(store, item);
       publish(store);
@@ -279,7 +307,7 @@ export function annotationEntries({ notes, writes, auth }: Snapshot) {
     const status = write.problem ?? "pending";
     const remote = entries.get(id)?.remote;
     if (change.action === "create") {
-      entries.set(id, { note: { ...change.annotation, revision: 0,
+      entries.set(id, { note: { ...change.annotation, ...write.next, revision: 0,
         createdAt: remote?.createdAt ?? write.queuedAt ?? 0, updatedAt: write.queuedAt ?? 0 }, status, remote });
     } else {
       const original = remote ?? write.previous;
@@ -287,6 +315,7 @@ export function annotationEntries({ notes, writes, auth }: Snapshot) {
       const note = change.action === "update" ? {
         ...original, markdown: change.markdown,
         ...(change.title !== undefined ? { title: change.title || undefined } : {}),
+        ...write.next,
       } : original;
       entries.set(id, { note, remote, status, deleting: change.action === "delete" && !write.problem });
     }

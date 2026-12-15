@@ -113,7 +113,7 @@ const AnnotationTitle = memo(function AnnotationTitle({ item }: { item: Annotati
 
 export function ReadingAnnotationPanel({
   mode, items, openIds, activeId, draft, notice, reveal, onSelect, onEdit, onDelete, onGoTo,
-  onChange, onTitleChange, onSave, onCancel, onClose, onRetry, original,
+  onChange, onTitleChange, onSave, onCancel, onClose, onRetry, original, autosave, onAutosave, saving,
 }: {
   mode: AnnotationPanelMode;
   items: readonly AnnotationPanelItem[];
@@ -133,6 +133,9 @@ export function ReadingAnnotationPanel({
   onCancel: () => void;
   onClose: () => void;
   onRetry?: () => void;
+  autosave: boolean;
+  onAutosave: (enabled: boolean) => void;
+  saving: boolean;
 }) {
   const [viewport, setViewport] = useState<ReturnType<typeof viewportBounds>>();
   const [position, setPosition] = useState<Position>();
@@ -149,8 +152,9 @@ export function ReadingAnnotationPanel({
   const ignoreClick = useRef(false);
   const unoccludedHeight = useRef(0);
   const lastReveal = useRef(-1);
+  const closing = useRef(false);
   const closeRef = useRef(onClose);
-  closeRef.current = onClose;
+  closeRef.current = () => dismiss(onClose);
   const titleId = useId();
   const markdownId = useId();
   const inputTitleId = useId();
@@ -174,6 +178,7 @@ export function ReadingAnnotationPanel({
   const height = keyboard ? visibleHeight : clamp((mobile ? sheetHeight : size?.height) ?? minHeight, minHeight, maxHeight);
   const width = clamp(size?.width ?? minWidth, minWidth, maxWidth);
   const expanded = height > minHeight + 1;
+  const maximized = height >= maxHeight - 1;
   const left = clamp(position?.left ?? (viewport?.width ?? 0) - width - 20, 12, (viewport?.width ?? 0) - width - 12);
   const top = clamp(position?.top ?? 86, 12, (viewport?.layoutHeight ?? 0) - height - 12);
   const showView = new Set(items.map((item) => item.view)).size > 1;
@@ -248,10 +253,21 @@ export function ReadingAnnotationPanel({
       if (fresh) body.scrollTop = 0;
       return;
     }
-    const bounds = body.getBoundingClientRect();
-    const row = active.getBoundingClientRect();
-    if (row.top < bounds.top || row.bottom > bounds.bottom)
-      body.scrollTop += row.top - bounds.top - 8;
+    const list = active.closest("ul")!;
+    // Leave only the extra scroll room the last few rows need. As the
+    // details animate open, their content takes the place of this spacer.
+    function space() {
+      const tail = list.getBoundingClientRect().bottom - active!.getBoundingClientRect().top;
+      body!.style.setProperty("--tail-space", Math.max(0, Math.ceil(body!.clientHeight - tail)) + "px");
+    }
+    space();
+    const top = body.scrollTop + active.getBoundingClientRect().top - body.getBoundingClientRect().top - 8;
+    const instant = fresh || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    body.scrollTo({ top, behavior: instant ? "instant" : "smooth" });
+    const observer = new ResizeObserver(space);
+    observer.observe(list);
+    observer.observe(body);
+    return () => { observer.disconnect(); body.style.removeProperty("--tail-space"); };
   }, [ready, isEdit, reveal, activeId]);
 
   useEffect(() => {
@@ -273,6 +289,32 @@ export function ReadingAnnotationPanel({
     const nextWidth = clamp(width, minWidth, maxWidth);
     setSize({ width: nextWidth, height: clamp(height, minHeight, maxHeight) });
     setPosition({ left: clamp(right - nextWidth, 12, maxWidth + 12 - nextWidth), top });
+  }
+
+  function dismiss(done: () => void) {
+    if (closing.current) return;
+    const panel = panelRef.current;
+    if (!mobile || !panel?.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return done();
+    closing.current = true;
+    panel.inert = true;
+    const exit = panel.animate([{ transform: "translateY(100%)", opacity: 0 }],
+      { duration: 190, easing: "ease-in", fill: "forwards" });
+    const finish = () => {
+      closing.current = false;
+      panel.inert = false;
+      exit.cancel();
+      done();
+    };
+    void exit.finished.then(finish, finish);
+  }
+
+  function toggleHeight(shrink: boolean) {
+    const panel = panelRef.current;
+    if (panel?.animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      panel.animate([{ height: panel.getBoundingClientRect().height + "px" },
+        { height: (shrink ? minHeight : maxHeight) + "px" }], { duration: 230, easing: "ease-out" });
+    }
+    setSheetHeight(shrink ? undefined : maxHeight);
   }
 
   function startDrag(event: ReactPointerEvent<HTMLElement>, kind: Drag["kind"]) {
@@ -339,19 +381,24 @@ export function ReadingAnnotationPanel({
     <div ref={panelRef} className={`${styles.panel} ${mobile ? styles.sheet : styles.floating}`}
       role="dialog" aria-labelledby={titleId} tabIndex={-1} data-reading-annotation-panel=""
       data-mode={mode} data-mobile={mobile || undefined} data-keyboard={keyboard || undefined}
-      style={mobile ? { height, top: viewport.visibleTop + visibleHeight - height } : { left, top, width, height }}>
+      style={mobile ? { height, bottom: viewport.layoutHeight - viewport.visibleTop - visibleHeight } : { left, top, width, height }}>
       {mobile && (
         <button type="button" className={styles.handle} aria-expanded={expanded} disabled={keyboard}
           {...uiLabel(expanded ? "缩小批注面板" : "展开批注面板", expanded ? "Shrink annotation panel" : "Expand annotation panel")}
           onPointerDown={(event) => startDrag(event, "sheet")} {...dragEvents}
           onClick={(event) => {
-            if (!ignoreClick.current || !event.detail) setSheetHeight(expanded ? undefined : maxHeight);
+            if (!ignoreClick.current || !event.detail) toggleHeight(expanded);
             ignoreClick.current = false;
           }}><span /></button>
       )}
       <header className={styles.header} onPointerDown={mobile ? undefined : (event) => startDrag(event, "move")} {...dragEvents}>
         <h2 className={styles.title} id={titleId}><UiText zh={heading[0]} en={heading[1]} /></h2>
-        <button type="button" className={styles.close} onClick={onClose} {...uiLabel("关闭批注面板", "Close annotations")}>
+        {mobile && !keyboard && <button type="button" className={`${styles.close} ${styles.expand}`}
+          aria-expanded={maximized} onClick={() => toggleHeight(maximized)}
+          {...uiLabel(maximized ? "恢复半屏" : "展开至全屏", maximized ? "Restore half height" : "Expand to full height")}>
+          <Chevron />
+        </button>}
+        <button type="button" className={styles.close} onClick={() => dismiss(onClose)} {...uiLabel("关闭批注面板", "Close annotations")}>
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             strokeWidth="1.8" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
@@ -412,7 +459,7 @@ export function ReadingAnnotationPanel({
                           <button type="button" className={styles.button} disabled={item.status === "pending"}
                             onClick={() => { setPreviewing(false); onEdit(item.id); }}><UiText zh="编辑" en="Edit" /></button>
                           <button type="button" className={`${styles.button} ${styles.primary}`} disabled={!item.located}
-                            onClick={() => onGoTo(item.id, mobile)}><UiText zh="前往" en="Go to source" /></button>
+                            onClick={() => mobile ? dismiss(() => onGoTo(item.id, true)) : onGoTo(item.id, false)}><UiText zh="前往" en="Go to source" /></button>
                         </div>
                       )}
                     </div>}
@@ -440,6 +487,11 @@ export function ReadingAnnotationPanel({
                 <button type="button" aria-pressed={!previewing} onClick={() => setPreviewing(false)}><UiText zh="编辑" en="Edit" /></button>
                 <button type="button" aria-pressed={previewing} onClick={() => setPreviewing(true)}><UiText zh="预览" en="Preview" /></button>
               </div>
+              <button type="button" className={styles.autosave} role="switch" aria-checked={autosave}
+                onClick={() => onAutosave(!autosave)}>
+                <span aria-hidden="true" className={styles.track} />
+                <UiText zh="实时保存" en="Autosave" />
+              </button>
             </div>
             <div className={styles.editor}>
               {previewing && (markdown.trim() ? (
@@ -457,6 +509,7 @@ export function ReadingAnnotationPanel({
               </div>
               <div className={overLimit ? styles.counterOver : styles.counter} id={counterId} aria-live={overLimit ? "polite" : undefined}>
                 <UiText zh={`${bytes} / ${annotationMarkdownLimit} 字节`} en={`${bytes} / ${annotationMarkdownLimit} bytes`} />
+                {autosave && saving && <span role="status"><UiText zh=" · 保存中…" en=" · Saving…" /></span>}
               </div>
             </div>
           </>
@@ -464,7 +517,11 @@ export function ReadingAnnotationPanel({
       </div>
       {isEdit && (
         <footer className={styles.actions}>
-          <button type="button" className={styles.button} onClick={onCancel}><UiText zh="取消" en="Cancel" /></button>
+          <button type="button" className={styles.button} onClick={() => {
+            if (autosave) dismiss(onClose);
+            else if (draft?.editing) onCancel();
+            else dismiss(onCancel);
+          }}>{autosave ? <UiText zh="关闭" en="Close" /> : <UiText zh="取消" en="Cancel" />}</button>
           <button type="button" className={`${styles.button} ${styles.primary}`} onClick={() => {
             if (canSave) { onSave(); setPreviewing(false); }
           }} disabled={!canSave}><UiText zh="保存" en="Save" /></button>

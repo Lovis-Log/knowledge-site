@@ -23,14 +23,17 @@ export function editAdjacentFormula(view: EditorView) {
 }
 
 class Formula extends WidgetType {
-  constructor(readonly tex: string, readonly display: boolean, readonly start: number, readonly length: number) { super(); }
+  constructor(readonly tex: string, readonly display: boolean, readonly start: number, readonly length: number,
+    readonly flags: string) { super(); }
   eq(other: Formula) {
-    return this.tex === other.tex && this.display === other.display && this.start === other.start && this.length === other.length;
+    return this.tex === other.tex && this.display === other.display && this.start === other.start &&
+      this.length === other.length && this.flags === other.flags;
   }
   coordsAt(dom: HTMLElement, pos: number, side: number) { return mathCoords(dom, pos, side); }
   toDOM(view: EditorView) {
     const element = document.createElement("span");
     element.className = "annotation-formula";
+    element.classList.add(...formatClasses(this.flags));
     element.dataset.length = String(this.length);
     registerFormula(element, this.tex, this.start, this.display);
     enableMathTouch(element, view);
@@ -66,7 +69,7 @@ function render(state: EditorState, tree: Root, focused: boolean, editing?: numb
     if (a < b) parts.push(Decoration.mark({ class: name }).range(a, b));
   };
   const line = (pos: number, name: string) => parts.push(Decoration.line({ class: name }).range(doc.lineAt(pos).from));
-  function visit(node: RootContent) {
+  function visit(node: RootContent, flags = "") {
     const a = node.position?.start.offset, b = node.position?.end.offset;
     if (a == null || b == null || a >= b) return;
     switch (node.type) {
@@ -78,7 +81,8 @@ function render(state: EditorState, tree: Root, focused: boolean, editing?: numb
         } else if (node.value) {
           const raw = doc.sliceString(a, b);
           const offset = raw.indexOf(node.value, 1);
-          const widget = new Formula(node.value, node.type === "math", offset < 0 ? 1 : offset, b - a);
+          // A replacement widget can sit outside the surrounding CodeMirror mark.
+          const widget = new Formula(node.value, node.type === "math", offset < 0 ? 1 : offset, b - a, flags);
           const range = Decoration.replace({ widget }).range(a, b);
           parts.push(range);
           atoms.push(range);
@@ -126,17 +130,18 @@ function render(state: EditorState, tree: Root, focused: boolean, editing?: numb
       case "emphasis": {
         const left = node.children[0]?.position?.start.offset, right = node.children.at(-1)?.position?.end.offset;
         if (left == null || right == null) return;
-        const flags = annotationFlags(node);
-        const name = flags ? formatClasses(flags).join(" ") : "annotation-" + node.type;
+        const ownFlags = annotationFlags(node);
+        flags += ownFlags;
+        const name = ownFlags ? formatClasses(ownFlags).join(" ") : "annotation-" + node.type;
         mark(left, right, name);
         hide(a, left);
         hide(right, b);
         break;
       }
     }
-    if ("children" in node) node.children.forEach(visit);
+    if ("children" in node) node.children.forEach(child => visit(child, flags));
   }
-  tree.children.forEach(visit);
+  tree.children.forEach(child => visit(child));
   return { decorations: Decoration.set(parts, true), atoms: Decoration.set(atoms, true), editing: active };
 }
 

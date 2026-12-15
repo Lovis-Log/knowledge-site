@@ -207,8 +207,10 @@ function enforceLimit(row: RateLimitRow | null | undefined, max: number, time: n
 
 async function limit(db: DB, key: string, max: number, seconds: number, error = rateLimitError) {
   const time = now();
-  const row = await rateLimitQuery(db, await digest(key), time, seconds).first<RateLimitRow>();
+  const hash = await digest(key);
+  const row = await rateLimitQuery(db, hash, time, seconds).first<RateLimitRow>();
   enforceLimit(row, max, time, seconds, error);
+  return { hash, expires: row!.expires_at };
 }
 
 async function limitPasswordVerification(db: DB, userId: string, ip: string) {
@@ -1134,7 +1136,7 @@ async function api(request: Request, db: DB, path: string, env: AppEnv, ctx: Exe
     return json({ status: inviteId ? "approved" : "pending" }, 201);
   }
   if (method === "POST" && path === "/api/auth/login") {
-    await limit(db, `login-ip:${ip}`, 20, 900);
+    const network = await limit(db, `login-ip:${ip}`, 20, 900);
     const data = await body(request);
     const byEmail = emailAuth && typeof data.email === "string";
     const identifier = byEmail ? normalizeEmail(text(data, "email", 3, 254)) : text(data, "username", 3, 32).toLowerCase();
@@ -1145,7 +1147,7 @@ async function api(request: Request, db: DB, path: string, env: AppEnv, ctx: Exe
         "INVALID_CREDENTIALS",
         "登录信息或密码错误 / Incorrect login details or password",
       );
-    await limit(db, `login-${byEmail ? "email" : "user"}:${identifier}`, 10, 900);
+    const account = await limit(db, `login-${byEmail ? "email" : "user"}:${identifier}`, 10, 900);
     const identity = byEmail ? "email=?" : emailAuth ? "username=? AND email IS NULL" : "username=?";
     const user = await db
       .prepare(`SELECT * FROM users WHERE ${identity}`)
@@ -1196,12 +1198,17 @@ async function api(request: Request, db: DB, path: string, env: AppEnv, ctx: Exe
     const token = randomToken(),
       tokenHash = await digest(token);
     // Recheck password and status atomically: a concurrent disable/reset cannot create a surviving session.
-    const result = await db
-      .prepare(
+    const [result] = await db.batch([
+      db.prepare(
         `INSERT INTO sessions(token_hash,user_id,expires_at,created_at) SELECT ?,id,?,? FROM users WHERE id=? AND password_hash=? AND status='approved' AND ${identity}`,
-      )
-      .bind(tokenHash, now() + 604800, now(), user.id, user.password_hash, identifier)
-      .run();
+      ).bind(tokenHash, now() + 604800, now(), user.id, user.password_hash, identifier),
+      // Release only this successful request's reservations. Never reset concurrent
+      // failures or decrement a new window that started during password verification.
+      db.prepare(`UPDATE rate_limits SET count=count-1
+        WHERE ((key=? AND expires_at=?) OR (key=? AND expires_at=?))
+          AND count>0 AND EXISTS (SELECT 1 FROM sessions WHERE token_hash=?)`)
+        .bind(network.hash, network.expires, account.hash, account.expires, tokenHash),
+    ]);
     if (!result.meta.changes)
       fail(
         409,

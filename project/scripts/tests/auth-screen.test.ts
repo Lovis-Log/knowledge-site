@@ -29,7 +29,7 @@ css.deregister();
 async function withDom(run: (window: Window, render: (node: ReactNode) => Promise<void>) => Promise<void>) {
   const window = new Window({ url: "https://lovismind.example/login/?next=%2Flibrary%2F" });
   const globals = {
-    window, document: window.document, location: window.location, HTMLElement: window.HTMLElement,
+    window, document: window.document, location: window.location, HTMLElement: window.HTMLElement, FormData: window.FormData,
     MutationObserver: window.MutationObserver, IS_REACT_ACT_ENVIRONMENT: true,
     self: window, matchMedia: () => ({ matches: true, addEventListener() {}, removeEventListener() {} }),
   };
@@ -128,6 +128,26 @@ test("the landing dialog still owns the dialog semantics and close control", asy
     assert.ok(dialog.querySelector(".authClose"));
     assert.ok(dialog.querySelector("form"));
     assert.match(dialog.textContent!, /Welcome back/);
+  });
+});
+
+test("login suppresses duplicate submissions and shows the server retry interval", async t => {
+  let posts = 0;
+  t.mock.method(globalThis, "fetch", async (path: string) => {
+    if (path.endsWith("csrf")) return Response.json({ token: "a".repeat(64) });
+    posts++;
+    return Response.json({ code: "RATE_LIMITED" }, { status: 429, headers: { "Retry-After": "42" } });
+  });
+  await withDom(async (window, render) => {
+    await render(createElement(AuthScreen, { view: "login" }));
+    const form = window.document.querySelector("form")!;
+    await act(async () => {
+      for (let i = 0; i < 2; i++) form.dispatchEvent(new window.Event("submit", { bubbles: true, cancelable: true }));
+    });
+    assert.equal(posts, 1);
+    assert.match(window.document.body.textContent, /42 秒后重试/);
+    assert.match(window.document.body.textContent, /Try again in 42s/);
+    assert.ok(form.querySelector('button[type="submit"]')!.hasAttribute("disabled"));
   });
 });
 

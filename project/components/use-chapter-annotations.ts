@@ -10,6 +10,7 @@ import { setReadingView } from "./reading-toolbar";
 import type { AnnotationLocation } from "./reading-annotation-marks";
 
 type Draft = {
+  editor: string;
   selection: NewAnnotation;
   markdown: string;
   title: string;
@@ -19,6 +20,7 @@ type Draft = {
 };
 type Panel = { mode: "list"; ids: string[]; active?: string } | { mode: "edit"; draft: Draft };
 const encoder = new TextEncoder();
+const autosaveKey = (account: string) => "shufang:annotation-autosave:" + account;
 const noOpenIds: readonly string[] = [];
 
 function rangeElement(range: Range) {
@@ -43,12 +45,19 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
   const entries = useMemo(() => annotationEntries(sync), [sync.notes, sync.writes, sync.auth]);
   const [panel, setPanel] = useState<Panel>();
   const [editorNotice, setEditorNotice] = useState<"limit" | "error">();
+  const [autosave, setAutosave] = useState(true);
+  const lastWrite = useRef<{ editor: string; markdown: string; title: string }>(undefined);
+  useLayoutEffect(() => {
+    try { setAutosave(!account || localStorage.getItem(autosaveKey(account)) !== "off"); }
+    catch { setAutosave(true); }
+  }, [account]);
   const [reveal, setReveal] = useState(0);
   const [locations, setLocations] = useState<AnnotationLocation[]>([]);
   const [selectionTooLong, setSelectionTooLong] = useState(false);
   const entryButton = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const indexes = useRef(new WeakMap<HTMLElement, AnnotationIndex>());
+  const locationKey = useRef("");
   const draft = panel?.mode === "edit" ? panel.draft : undefined;
   const selection = draft?.selection;
   const editingId = draft?.editing ? draft.selection.id : undefined;
@@ -66,6 +75,13 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
   }, []);
 
   useLayoutEffect(() => {
+    // An annotation's source anchor is immutable. Editing the body or receiving
+    // a save acknowledgement should not remeasure every mark in the article.
+    const key = JSON.stringify([account, book, chapter, revision,
+      [...entries.values()].filter(entry => !entry.deleting).map(entry => entry.note.id).sort(),
+      selection && !entries.has(selection.id) ? selection.id : null]);
+    if (key === locationKey.current) return;
+    locationKey.current = key;
     const locations: AnnotationLocation[] = [];
     for (const element of root.current?.querySelectorAll<HTMLElement>("[data-highlight-view]") ?? []) {
       const view = element.dataset.highlightView;
@@ -80,7 +96,7 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
       }
     }
     setLocations(locations);
-  }, [root, entries, selection, indexOf, revision]);
+  }, [root, entries, selection, indexOf, revision, account, book, chapter]);
 
   const located = useMemo(() => new Map(locations.map(({ id, ranges }) => [id, ranges])), [locations]);
   const items = useMemo(() => {
@@ -145,7 +161,7 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
     setSelectionTooLong(false);
     setEditorNotice(undefined);
     const selection: NewAnnotation = { ...anchored, id: crypto.randomUUID(), markdown: "" };
-    setPanel({ mode: "edit", draft: { selection, markdown: "", title: "", editing: false } });
+    setPanel({ mode: "edit", draft: { editor: crypto.randomUUID(), selection, markdown: "", title: "", editing: false } });
     return true;
   }
 
@@ -154,7 +170,7 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
     if (!entry || entry.status === "pending") return;
     setEditorNotice(undefined);
     setPanel({ mode: "edit", draft: {
-      selection: entry.note, markdown: entry.note.markdown, title: entry.note.title ?? "", editing: true,
+      editor: crypto.randomUUID(), selection: entry.note, markdown: entry.note.markdown, title: entry.note.title ?? "", editing: true,
       baseRevision: entry.remote?.revision,
       listIds: openIds,
     } });
@@ -182,36 +198,83 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
     });
   }
 
-  function save() {
-    if (!draft || disabled) return;
-    const { selection, editing, baseRevision } = draft;
-    const markdown = draft.markdown.trim();
-    const title = draft.title.trim();
-    if (!markdown || encoder.encode(markdown).length > annotationMarkdownLimit) {
-      setEditorNotice("limit");
-      return;
+  const entry = selection && entries.get(selection.id);
+  const value = draft?.markdown.trim() ?? "";
+  const title = draft?.title.trim() ?? "";
+  const valid = Boolean(value) && encoder.encode(draft?.markdown ?? "").length <= annotationMarkdownLimit;
+  const saved = lastWrite.current?.editor === draft?.editor ? lastWrite.current : undefined;
+  const changedElsewhere = Boolean(saved && !entry?.status &&
+    (entry?.remote?.markdown !== saved.markdown || (entry?.remote?.title ?? "") !== saved.title));
+  const problem = changedElsewhere || entry?.status === "conflict" || entry?.status === "error";
+  const dirty = !!draft && (value !== (saved ?? draft.selection).markdown ||
+    title !== ((saved ?? draft.selection).title ?? ""));
+
+  function save(automatic = false) {
+    if (!draft || disabled || !valid) {
+      if (!automatic) setEditorNotice("limit");
+      return false;
     }
-    const entry = entries.get(selection.id);
+    const { selection, editor, baseRevision } = draft;
     const remote = entry?.remote;
-    const previousRevision = baseRevision ?? ("revision" in selection ? Number(selection.revision) : 0);
-    // Recover a rejected local create, or copy a conflicting edit whose server
-    // row was deleted. A fresh id cannot revive a tombstone.
-    const id = !remote && previousRevision > 0 ? crypto.randomUUID() : selection.id;
-    const change = remote && editing ? {
-      action: "update" as const, id, revision: previousRevision, markdown, title,
-    } : {
-      action: "create" as const,
-      annotation: { id, anchor: selection.anchor, excerpt: selection.excerpt, sourceVersion: selection.sourceVersion, markdown, title },
-    };
-    if (!sync.save(change, remote)) {
-      setEditorNotice("error");
+    const missing = !remote && ((baseRevision ?? 0) > 0 || changedElsewhere);
+    // Only an explicit save may resolve a conflict or copy a deleted note.
+    if (automatic && (problem || missing)) return false;
+    const id = missing ? crypto.randomUUID() : selection.id;
+    if (dirty || problem || missing) {
+      const previousRevision = saved && remote && remote.markdown === saved.markdown &&
+        (remote.title ?? "") === saved.title ? remote.revision : baseRevision;
+      const change = remote ? {
+        action: "update" as const, id, revision: problem ? remote.revision : previousRevision ?? remote.revision,
+        markdown: value, title,
+      } : {
+        action: "create" as const,
+        annotation: { id, anchor: selection.anchor, excerpt: selection.excerpt,
+          sourceVersion: selection.sourceVersion, markdown: value, title },
+      };
+      if (!sync.save(change, remote, editor)) {
+        setEditorNotice("error");
+        return false;
+      }
+      lastWrite.current = { editor, markdown: value, title };
+      if (id !== selection.id) sync.discard(selection.id);
+    }
+    setEditorNotice(undefined);
+    if (!automatic) {
+      setPanel({ mode: "list", ids: [...(draft.listIds ?? []).filter(openId => openId !== selection.id), id], active: id });
+      setReveal(number => number + 1);
+    }
+    return true;
+  }
+
+  const flush = useRef<() => boolean>(() => true);
+  flush.current = () => !autosave || !dirty || !value || (valid && save(true));
+  const dirtySince = useRef(0);
+  useLayoutEffect(() => {
+    if (!autosave || !dirty || !valid || problem || disabled) {
+      dirtySince.current = 0;
       return;
     }
-    if (id !== selection.id) sync.discard(selection.id);
-    setEditorNotice(undefined);
-    setPanel({ mode: "list", ids: [...(draft.listIds ?? []).filter((openId) => openId !== selection.id), id], active: id });
-    setReveal((value) => value + 1);
-  }
+    // Pause briefly between keystrokes, but also checkpoint continuous typing.
+    dirtySince.current ||= Date.now();
+    const delay = Math.min(550, Math.max(0, dirtySince.current + 3000 - Date.now()));
+    const timer = window.setTimeout(() => {
+      dirtySince.current = 0;
+      flush.current();
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [autosave, dirty, valid, value, title, problem, disabled, draft?.editor]);
+  useLayoutEffect(() => {
+    if (!draft) return;
+    const commit = () => { flush.current(); };
+    const visibility = () => { if (document.hidden) commit(); };
+    window.addEventListener("pagehide", commit);
+    document.addEventListener("visibilitychange", visibility);
+    return () => {
+      window.removeEventListener("pagehide", commit);
+      document.removeEventListener("visibilitychange", visibility);
+      commit();
+    };
+  }, [draft?.editor]);
 
   function remove(id: string) {
     const entry = entries.get(id);
@@ -242,10 +305,11 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
         ? fullExcerpt(located.get(draft.selection.id) ?? []) || draft.selection.excerpt : draft.selection.excerpt),
       markdown: draft.markdown, title: draft.title, editing: draft.editing },
       notice: editorNotice
+        ?? (changedElsewhere ? "conflict" as const : undefined)
         ?? (items.some((item) => item.status === "error") ? "error" as const
           : items.some((item) => item.status === "conflict") ? "conflict" as const
             : items.find((item) => item.id === activeId)?.status
-            ?? (items.some((item) => item.status === "pending") ? "pending" as const
+            ?? (items.some((item) => item.status === "pending") && (!draft || !navigator.onLine) ? "pending" as const
               : sync.failed ? "error" as const : !sync.loaded ? "loading" as const : undefined)),
       onSelect: (id: string) => {
         setEditorNotice(undefined);
@@ -266,7 +330,14 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
       onTitleChange: (title: string) => {
         setPanel((current) => current?.mode === "edit" ? { mode: "edit", draft: { ...current.draft, title } } : current);
       },
-      onSave: save,
+      autosave,
+      saving: entry?.status === "pending" || (autosave && valid && dirty && !problem),
+      onAutosave: (enabled: boolean) => {
+        setAutosave(enabled);
+        try { if (account) localStorage.setItem(autosaveKey(account), enabled ? "on" : "off"); }
+        catch { /* The preference still applies to this chapter. */ }
+      },
+      onSave: () => save(),
       onCancel: () => {
         if (draft?.editing) {
           setPanel({ mode: "list", ids: [...(draft.listIds ?? [draft.selection.id])], active: draft.selection.id });
@@ -274,7 +345,13 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
           setReveal((value) => value + 1);
         } else close();
       },
-      onClose: () => close(),
+      onClose: () => {
+        if (!flush.current()) {
+          setEditorNotice(valid ? "error" : "limit");
+          return;
+        }
+        close();
+      },
       onRetry: sync.retry,
     } : undefined,
   };

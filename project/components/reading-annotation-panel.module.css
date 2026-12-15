@@ -61,7 +61,7 @@
   border-bottom: 0;
   border-radius: 18px 18px 0 0;
   box-shadow: 0 -18px 50px rgba(27, 43, 69, 0.18);
-  animation: panel-sheet 220ms var(--ease) both;
+  animation: panel-sheet 250ms var(--ease) both;
 }
 
 .panel .resize {
@@ -90,7 +90,7 @@
 }
 
 @keyframes panel-sheet {
-  from { opacity: 0.85; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(100%); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -106,7 +106,10 @@
 
 .sheet .header {
   padding-block: 0 4px;
+  gap: 4px;
 }
+.expand svg { width: 22px; height: 22px; transition: transform var(--dur-base) var(--ease); }
+.expand[aria-expanded="false"] svg { transform: rotate(180deg); }
 
 .handle {
   display: grid;
@@ -173,6 +176,13 @@
   overscroll-behavior: contain;
   scrollbar-width: thin;
   -webkit-overflow-scrolling: touch;
+}
+.panel[data-mode="list"] .body { overflow-anchor: none; }
+.panel[data-mode="list"] .body::after {
+  content: "";
+  display: block;
+  flex: none;
+  height: var(--tail-space, 0);
 }
 
 .sheet:not(:has(.actions)):not([data-keyboard]) .body {
@@ -275,6 +285,7 @@
   }
   .detailsReveal[data-open] { grid-template-rows: 1fr; opacity: 1; }
   .editor > .markdownBody { animation: content-reveal var(--dur-base) var(--ease) both; }
+  .formatBar { animation: content-reveal 100ms var(--ease); }
 }
 
 @keyframes content-reveal {
@@ -539,10 +550,43 @@
 .editorBar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
   margin: 0 0 8px;
 }
+
+.autosave {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 4px;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font: 600 .8rem var(--sans);
+  touch-action: manipulation;
+}
+.track {
+  display: block;
+  width: 34px;
+  height: 20px;
+  border-radius: 12px;
+  background: var(--muted);
+  transition: background var(--dur-base) var(--ease);
+}
+.track::before {
+  content: "";
+  display: block;
+  margin: 3px;
+  width: 14px;
+  height: 14px;
+  background: var(--paper);
+  border-radius: 50%;
+  transition: transform var(--dur-base) var(--ease);
+}
+.autosave[aria-checked="true"] .track { background: var(--accent); }
+.autosave[aria-checked="true"] .track::before { transform: translateX(14px); }
 
 .segmented {
   display: inline-flex;
@@ -623,6 +667,7 @@
 }
 
 .textarea {
+  --selection-fill: color-mix(in srgb, rgb(207, 155, 65) 40%, var(--paper));
   display: flex;
   min-width: 0;
   width: 100%;
@@ -655,8 +700,12 @@
 .textarea :global(.cm-line) { padding: 0 12px; }
 .textarea :global(.cm-cursor) { border-left-color: var(--ink); }
 .textarea :global(.cm-editor .cm-selectionBackground) { background: var(--accent-soft) !important; }
-.textarea :global(.cm-focused .cm-selectionBackground) { background: rgba(207, 155, 65, .4) !important; }
-.textarea :global(.annotation-formula) { display: inline-block; max-width: 100%; cursor: text; }
+.textarea :global(.cm-focused .cm-selectionBackground) { background: var(--selection-fill) !important; }
+.textarea :global(.cm-line)::selection,
+.textarea :global(.cm-line *)::selection { color: currentColor !important; }
+.textarea :global(.annotation-formula) { display: inline-block; max-width: 100%; text-indent: 0; cursor: text; }
+.textarea :global(.annotation-formula[data-selected]),
+.textarea :global(.annotation-formula *)::highlight(annotation-symbols) { background-color: var(--selection-fill); }
 .textarea :global(.annotation-formula:has(.katex-display)) { display: inline-block; width: 100%; vertical-align: middle; }
 .textarea :global(.katex-display) { margin: 0; padding: .25em 0; overflow-x: auto; overflow-y: hidden; }
 .textarea :global(.katex-display > .katex) { width: max-content; min-width: 100%; }
@@ -858,6 +907,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .panel { animation: none; }
+  .track, .track::before, .expand svg { transition: none; }
 }
 
 @media print {

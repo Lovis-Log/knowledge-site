@@ -4,7 +4,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { after, before, test } from "node:test";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 import { emailKey, importEmailKey, issueEmailChallenge, type EmailPurpose } from "../email-challenges";
-import { hashPassword } from "../password";
+import { digest, hashPassword } from "../password";
 
 const origin = "https://lovismind.test";
 const secret = randomBytes(32).toString("hex");
@@ -26,6 +26,7 @@ function client() {
   let session = "";
   const ip = `192.0.2.${serial++}`;
   return {
+    ip,
     async get(path: string, accept = "application/json") {
       return mf.dispatchFetch(origin + path, { headers: { Accept: accept, Cookie: session }, redirect: "manual" });
     },
@@ -67,6 +68,29 @@ before(async () => {
     .bind(await hashPassword(password)).run();
 });
 after(() => mf.dispose());
+
+test("successful sign-ins release only their own account and shared network reservations", async () => {
+  const reader = client();
+  const email = "shared@example.com";
+  const code = await codeFor("register", email);
+  assert.equal((await reader.post("/api/auth/register", {
+    email, username: "shared_reader", code, password, confirmPassword: password,
+  })).status, 201);
+  const ipKey = await digest(`login-ip:${reader.ip}`), emailKey = await digest(`login-email:${email}`);
+  await db.prepare("INSERT INTO rate_limits VALUES (?,19,unixepoch()+900),(?,9,unixepoch()+900)")
+    .bind(ipKey, emailKey).run();
+  for (let i = 0; i < 2; i++)
+    assert.equal((await reader.post("/api/auth/login", { email, password })).status, 200);
+  const count = (key: string) => db.prepare("SELECT count FROM rate_limits WHERE key=?").bind(key).first("count");
+  assert.equal(await count(ipKey), 19);
+  assert.equal(await count(emailKey), 9);
+  assert.equal((await reader.post("/api/auth/login", { email, password: "wrong" })).status, 401);
+  for (const browser of [reader, client()]) {
+    const response = await browser.post("/api/auth/login", { email, password });
+    assert.equal(response.status, 429);
+    assert.ok(Number(response.headers.get("Retry-After")) > 0);
+  }
+});
 
 test("email signup and reset require valid purpose-bound codes, and reset revokes sessions", async () => {
   const reader = client();

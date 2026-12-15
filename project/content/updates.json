@@ -1,5 +1,24 @@
 [
   {
+    "date": "2026-12-15",
+    "version": "1.13.0",
+    "features": [
+      {
+        "zh": "批注默认实时保存，可在编辑和预览旁关闭。选中文字和公式后，标红效果立即可见。",
+        "en": "Annotations now autosave by default. Turn it off next to Edit and Preview. Text and formulas show their new color while still selected."
+      },
+      {
+        "zh": "点击批注虚线或大公式旁的图标，相关批注会排到窗口顶部。手机上选词工具栏出现更快，批注面板可一键展开到接近全屏。",
+        "en": "Tap a dashed line or the icon beside a large formula to bring its annotation to the top. On phones, selection tools appear sooner and one tap expands the panel to nearly full screen."
+      },
+      {
+        "zh": "成功登录不再占用同一网络的失败尝试次数。需要等待时，登录页会显示剩余秒数。",
+        "en": "Successful sign-ins no longer count toward the network’s failed attempts. If you need to wait, the sign-in form shows the remaining seconds."
+      }
+    ],
+    "content": []
+  },
+  {
     "date": "2026-12-14",
     "version": "1.12.0",
     "features": [

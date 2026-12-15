@@ -347,6 +347,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
     let touchSelection = false;
     let queued = 0;
     let settle = 0;
+    let warmup = 0;
     const cancelSelection = () => {
       window.clearTimeout(settle);
       cancelAnimationFrame(queued);
@@ -363,7 +364,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       // Keyboard selections and touch handles get a quiet interval before anchoring.
       if (pointer !== null || queued) return;
       cancelSelection();
-      settle = window.setTimeout(queueSelection, 120);
+      settle = window.setTimeout(queueSelection, touchSelection || matchMedia("(pointer: coarse)").matches ? 48 : 90);
     };
     const clickMark = (event: MouseEvent) => {
       if (mathFinished || window.getSelection()?.isCollapsed === false || !(event.target instanceof Element) ||
@@ -429,6 +430,15 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       if (event.isPrimary && event.button === 0 && article.contains(event.target as Node)) {
         pointer = event.pointerId;
         touchSelection = event.pointerType === "touch";
+        // Prepare the chapter index during a long press. A tap or swipe
+        // cancels the work before we walk the article.
+        if (touchSelection) {
+          const element = viewFor(event.target as Node);
+          if (element && !indexes.current.get(element)?.has("visual"))
+            warmup = window.setTimeout(() => {
+              if (pointer === event.pointerId && element.isConnected) getIndex(element);
+            }, 180);
+        }
         const formula = event.pointerType === "mouse" && event.target instanceof Element
           ? event.target.closest(".katex-display .katex-html")
           : null;
@@ -454,6 +464,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
     };
     const onPointerUp = (event: PointerEvent) => {
       if (event.pointerId !== pointer) return;
+      window.clearTimeout(warmup);
       pointer = null;
       cancelAnimationFrame(mathFrame);
       clearMathPreview();
@@ -471,6 +482,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       showTarget(selection.element, selection.index, selection.mark, range, selection.atStart, annotationRange);
     };
     const onBlur = () => {
+      window.clearTimeout(warmup);
       pointer = null;
       drag = undefined;
       cancelSelection();
@@ -521,6 +533,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
     content.observe(article, { childList: true, characterData: true, subtree: true });
     return () => {
       document.removeEventListener("selectionchange", schedule);
+      window.clearTimeout(warmup);
       document.removeEventListener("pointermove", onPointerMove, true);
       document.removeEventListener("pointerup", onPointerUp, true);
       document.removeEventListener("pointercancel", onPointerUp, true);

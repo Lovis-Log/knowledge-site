@@ -65,6 +65,43 @@ function mapGlyphs(dom: HTMLElement, info: FormulaInfo): Glyph[] {
 
 type Point = { clientX: number; clientY: number };
 
+// CodeMirror skips long replacements in visibleRanges when it draws a
+// mixed selection. Fill those gaps without recolouring the selected glyphs.
+export function formulaSelection(view: EditorView) {
+  const selected = new Set<HTMLElement>();
+  const key = "annotation-symbols";
+  function clear() {
+    for (const dom of selected) dom.removeAttribute("data-selected");
+    selected.clear();
+    CSS.highlights?.delete(key);
+  }
+  function update() {
+    const { from, to } = view.state.selection.main;
+    const visible = view.visibleRanges;
+    clear();
+    if (from === to || !visible.some(r => r.from < to && r.to > from) ||
+        visible.some(r => r.from <= from && r.to >= to)) return;
+    const ranges: Range[] = [];
+    for (const dom of view.contentDOM.querySelectorAll<HTMLElement>(".annotation-formula")) {
+      const start = view.posAtDOM(dom), end = start + Number(dom.dataset.length);
+      if (start >= to) break;
+      if (end <= from || visible.some(r => r.from < end && r.to > start)) continue;
+      const info = formulas.get(dom);
+      if (!info) continue;
+      if (from <= start + info.start && to >= start + info.start + info.source.length) {
+        dom.setAttribute("data-selected", "");
+        selected.add(dom);
+      } else {
+        for (const glyph of info.glyphs ??= mapGlyphs(dom, info)) {
+          if (start + glyph.from < to && start + glyph.to > from) ranges.push(glyph.range);
+        }
+      }
+    }
+    if (ranges.length && CSS.highlights) CSS.highlights.set(key, new Highlight(...ranges));
+  }
+  return { update, clear };
+}
+
 function measure(dom: HTMLElement) {
   const info = formulas.get(dom);
   const origin = dom.querySelector(".katex-html");
@@ -183,7 +220,7 @@ export function enableMathTouch(dom: HTMLElement, view: EditorView) {
       if (!drag) return;
       view.focus();
       view.dispatch({ selection: drag.get(down, true), userEvent: "select.pointer" });
-    }, 360);
+    }, 260);
   }, { passive: true });
   dom.addEventListener("touchmove", event => {
     if (!down || event.touches.length !== 1) return stop();

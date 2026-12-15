@@ -8,6 +8,7 @@ import { formatChanges, formatRuns, formats, type AnnotationFormat } from "@/lib
 import { annotationPaste } from "@/lib/annotation-paste";
 import { uiLabel } from "@/lib/ui-language";
 import { editAdjacentFormula, liveMarkdown } from "./annotation-live-markdown";
+import { formulaSelection } from "./annotation-math-hit";
 import styles from "./reading-annotation-panel.module.css";
 
 const labels = {
@@ -105,7 +106,7 @@ export default function AnnotationEditor(props: Props) {
       if (event.pointerId !== pointer) return;
       pointer = undefined;
       view.dom.removeAttribute("data-selecting-formula");
-      if (event.pointerType === "touch" || event.type === "pointercancel") waitForSelection();
+      if (event.type === "pointercancel") waitForSelection();
       else position();
     }
     function cancelSelection() {
@@ -120,7 +121,7 @@ export default function AnnotationEditor(props: Props) {
       if (pointer === undefined) settle = window.setTimeout(() => {
         settle = 0;
         position();
-      }, 120);
+      }, 55);
     }
     function position() {
       if (pointer !== undefined || settle) return;
@@ -199,6 +200,8 @@ export default function AnnotationEditor(props: Props) {
           ...historyKeymap, ...defaultKeymap,
         ]),
         EditorView.updateListener.of(update => {
+          if (update.selectionSet || update.docChanged || update.viewportChanged || update.focusChanged)
+            paint?.update();
           if (update.docChanged) current.current.onChange(update.state.doc.toString());
           if (pointer !== undefined) return;
           if (update.selectionSet && !update.docChanged && !update.state.selection.main.empty) waitForSelection();
@@ -206,6 +209,7 @@ export default function AnnotationEditor(props: Props) {
         }),
       ],
     });
+    const paint = formulaSelection(view);
     editor.current = view;
     if (current.current.autoFocus && (document.activeElement === panel || panel.contains(document.activeElement) === false))
       view.focus();
@@ -224,6 +228,7 @@ export default function AnnotationEditor(props: Props) {
       window.removeEventListener("blur", cancelSelection);
       panel.removeEventListener("scroll", position, true);
       editor.current = null;
+      paint.clear();
       view.destroy();
       window.clearTimeout(settle);
       cancelAnimationFrame(frame);
