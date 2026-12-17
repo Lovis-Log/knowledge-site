@@ -2,7 +2,7 @@
 slug: "14-oj-homework-05-supplement"
 title: "第五次作业补充（字符串、模拟与前后缀）"
 summary: "机器人指令、自除数、字符串解压、鞍点、亲密字符串与中心索引。"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-17"
 content_type: "reference"
 group: "homework"
 displayNumber: "09"
@@ -72,8 +72,6 @@ int main() {
 }
 ```
 
-[查看原始 A.cpp](https://drive.google.com/file/d/146yYDa-EKWS9zShdt6nT2f6tbQJdAEtY/view?usp=drivesdk)
-
 ## B
 
 <!-- homework-topic: 自除数 -->
@@ -127,8 +125,6 @@ int main() {
 }
 ```
 
-[查看原始 B.cpp](https://drive.google.com/file/d/1zYcpPDukTnN-D92ww0q-hRyRZ1bM5CEB/view?usp=drivesdk)
-
 ## C
 
 <!-- homework-topic: 字符串解压 -->
@@ -146,34 +142,6 @@ int main() {
 **补充解析**　`-'0'` 是把数字字符的 ASCII 码减去 `'0'` 的 ASCII 码，得到 0–9 的整数值；直接写 `int('3')` 会得到 51。步长为 2 的写法依赖「严格成对、且计数只有一位」这两个前提：若串长为奇数，最后一个字母没有计数，会被 `i < n-1` 丢掉；若两个字母相邻，`s[i+1]-'0'` 会算出一个远大于 9 的数。题面保证格式，所以原写法可用；换成一般输入就需要真正的解析。
 
 **待确认**：压缩串的最大长度，以及是否允许计数缺省（只写字母）。
-
-**补充解法**　用「读一个字符，再尽量读完整数字」的解析方式，兼容多位计数和缺计数的字母。
-
-```cpp
-#include <iostream>
-#include <string>
-
-int main() {
-    std::string s;
-    while (std::cin >> s) {
-        for (std::size_t i = 0; i < s.size(); ) {
-            const char ch = s[i++];
-            int count = 0;
-            bool hasCount = false;
-            while (i < s.size() && s[i] >= '0' && s[i] <= '9') {
-                count = count * 10 + (s[i] - '0');
-                hasCount = true;
-                ++i;
-            }
-            if (!hasCount) count = 1;
-            for (int k = 0; k < count; ++k) std::cout << ch;
-        }
-        std::cout << '\n';
-    }
-}
-```
-
-优势是把「字符」与「计数」分成两段读，计数可以有多位，也可以省略（默认 1），不再依赖固定步长。适用条件是输入仍是「字母 + 可选数字」的拼接；本题保证单个数字，所以两种写法结果相同。核对：`A3B2C1` → `AAABBC`；`A12B` → 12 个 `A` 后接 `B`；`ABC` → `ABC`。
 
 **原始代码**
 
@@ -196,8 +164,6 @@ int main() {
 }
 ```
 
-[查看原始 C.cpp](https://drive.google.com/file/d/1PN7AVobigsKKJKCjJlqsCwthF0fdjXyG/view?usp=drivesdk)
-
 ## D
 
 <!-- homework-topic: 矩阵中所有鞍点 -->
@@ -215,44 +181,6 @@ int main() {
 **补充解析**　逐格检查要扫一整行加一整列，单格 $O(n)$，总计 $O(n^3)$。若先记录每行最大值、每列最小值，再逐格判断「当前值是否同时等于两者」，两次预处理各 $O(n^2)$、判定 $O(n^2)$，总计 $O(n^2)$。两种做法对并列的处理完全一致：行最大值可能出现在多个位置，只要该位置同时是所在列的最小值，就都算鞍点。
 
 **待确认**：`n` 的上限与矩阵元素的取值范围。
-
-**补充解法**　先求每行最大值与每列最小值，再按行优先输出全部鞍点。
-
-```cpp
-#include <algorithm>
-#include <iostream>
-#include <limits>
-#include <vector>
-
-int main() {
-    int n;
-    while (std::cin >> n) {
-        std::vector<std::vector<int>> a(n, std::vector<int>(n));
-        std::vector<int> rowMax(n, std::numeric_limits<int>::lowest());
-        std::vector<int> colMin(n, std::numeric_limits<int>::max());
-        for (int i = 0; i < n; ++i) {
-            for (int j = 0; j < n; ++j) {
-                std::cin >> a[i][j];
-                rowMax[i] = std::max(rowMax[i], a[i][j]);
-                colMin[j] = std::min(colMin[j], a[i][j]);
-            }
-        }
-
-        bool found = false;
-        for (int i = 0; i < n; ++i) {
-            for (int j = 0; j < n; ++j) {
-                if (a[i][j] == rowMax[i] && a[i][j] == colMin[j]) {
-                    std::cout << '(' << i << ", " << j << ") = " << a[i][j] << '\n';
-                    found = true;
-                }
-            }
-        }
-        if (!found) std::cout << "No Saddle Point\n";
-    }
-}
-```
-
-优势是把三次重复扫描压成两次线性预处理，`n` 稍大时差距明显；适用条件是只比较数值、不需要保留「第一个」的额外逻辑（本题要求全部，所以正好）。核对：全 1 的 `3` 阶矩阵输出 9 行，每行都是鞍点；`2 1 3 / 1 3 2 / 3 2 1` 输出 `No Saddle Point`。
 
 **原始代码**
 
@@ -316,8 +244,6 @@ int main() {
 }
 ```
 
-[查看原始 D.cpp](https://drive.google.com/file/d/1J9mpyDd-qwO_6REXrN7PRxF4aJDINLwx/view?usp=drivesdk)
-
 ## E
 
 <!-- homework-topic: 亲密字符串 -->
@@ -335,45 +261,6 @@ int main() {
 **补充解析**　暴力枚举有 $\binom{n}{2}$ 种交换，每次比较 $O(n)$，最坏 $O(n^3)$。其实只有两种可能成立：一是两串相等且某个字符出现两次（交换这两个相同字符，串不变）；二是两串恰有两个位置不同，且这两处的字符交叉相等。位置数不为 2、或交叉不相等，都不可能靠一次交换变成 `B`。按这个判定，时间降到 $O(n)$。
 
 **待确认**：字符集是否只含小写字母（决定频数表大小）、单个串的长度上限。
-
-**补充解法**　统计不等位置，再按上述两条判定。
-
-```cpp
-#include <iostream>
-#include <string>
-
-bool buddy(const std::string& a, const std::string& b) {
-    if (a.size() != b.size()) return false;
-
-    if (a == b) {
-        int freq[26] = {0};
-        for (char c : a) {
-            if (++freq[c - 'a'] > 1) return true;
-        }
-        return false;
-    }
-
-    int first = -1, second = -1;
-    for (std::size_t i = 0; i < a.size(); ++i) {
-        if (a[i] != b[i]) {
-            if (first == -1) first = static_cast<int>(i);
-            else if (second == -1) second = static_cast<int>(i);
-            else return false;                 // 第三个不同位置，直接否决
-        }
-    }
-
-    return second != -1 && a[first] == b[second] && a[second] == b[first];
-}
-
-int main() {
-    std::string a, b;
-    while (std::cin >> a >> b) {
-        std::cout << (buddy(a, b) ? "True" : "False") << '\n';
-    }
-}
-```
-
-优势是把「枚举交换」换成「数不同位置」，不用构造中间串；适用条件是字符限定在小写字母（`freq[26]`）。若输入可能含大写或数字，把频数表改成 256 项并按 `unsigned char` 下标即可。核对：`ab ba` → `True`；`ab ab` → `False`；`aa aa` → `True`；`abc abd` → `False`；`abcd badc` → `False`（四个位置不同）。
 
 **原始代码**
 
@@ -434,8 +321,6 @@ int main() {
 }
 ```
 
-[查看原始 E.cpp](https://drive.google.com/file/d/1YHXCs4UIIdScwV9ldp0cKehVfboIu2oI/view?usp=drivesdk)
-
 ## F
 
 <!-- homework-topic: 中心索引 -->
@@ -453,38 +338,6 @@ int main() {
 **补充解析**　主版本的循环是 `for (k=1; k<n-1; k++)`，把下标 0 和 `n-1` 排除在外；但中心索引完全可能是首元素（左侧为空、和为 0）或末元素。例如 `[0,1,-1]` 的中心索引就是 0。另一方面，每次 `sum(a,0,k-1)` 与 `sum(a,k+1,n-1)` 都从头累加，单组最坏 $O(n^2)$。用「总和减去左侧和与当前元素」可在一次遍历内判定，时间 $O(n)$；累加用 `long long`，避免大数组求和溢出——原代码注释也写了「int 都改为 long long 才 AC」。
 
 **待确认**：`n` 的范围与元素绝对值上限，以及 `n=0` 时的输出约定。
-
-**补充解法**　先求总和，再维护左侧和，逐个下标判定。
-
-```cpp
-#include <iostream>
-#include <vector>
-
-int main() {
-    int n;
-    while (std::cin >> n) {
-        std::vector<long long> a(n);
-        long long total = 0;
-        for (long long& value : a) {
-            std::cin >> value;
-            total += value;
-        }
-
-        long long left = 0;
-        int answer = -1;
-        for (int i = 0; i < n; ++i) {
-            if (left == total - left - a[i]) {
-                answer = i;
-                break;
-            }
-            left += a[i];
-        }
-        std::cout << answer << '\n';
-    }
-}
-```
-
-优势是把两次区间求和换成一次前缀递推：右侧和 = 总和 − 左侧和 − 当前元素，判定是 $O(1)$，整体 $O(n)$。适用条件是元素可正可负（前缀和不必单调），以及 `n >= 1`；`n = 0` 时没有索引，题面未定义。核对：`1 7 3 6 5 6` → `3`；`[0,1,-1]` → `0`；`[5]` → `0`；`[1,2,3]` → `-1`。
 
 **原始代码**
 
@@ -571,8 +424,6 @@ int main() {
 }
 */
 ```
-
-[查看原始 F.cpp](https://drive.google.com/file/d/1lJ5FEbF5kGmYRwyXggxoE1ckIv0Xc4oU/view?usp=drivesdk)
 
 ## 方法小结
 

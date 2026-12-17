@@ -2,7 +2,7 @@
 slug: "10-oj-practice-02"
 title: "第二次 OJ 练习（分段函数与条件判断）"
 summary: "分段函数、闰年、成绩划分与分档奖金。"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-17"
 content_type: "reference"
 group: "homework"
 displayNumber: "05"
@@ -73,8 +73,6 @@ int main() {
 }
 ```
 
-[查看原始 A.cpp](https://drive.google.com/file/d/1S0LGKBQeVrn7hW07NKtGBRtpjiIc0kIK/view?usp=drivesdk)
-
 **补充解析**　C++ 的整数除法向零截断，而不是向下取整：`-7 / 2` 得 `-3`。本题第一段直接返回 0，没有让负数参与除法，所以两种取整方式的差异不会暴露；换到允许负数的分段函数时，这个细节必须单独确认。
 
 ## B
@@ -114,8 +112,6 @@ int main() {
    }
 }
 ```
-
-[查看原始 B.cpp](https://drive.google.com/file/d/1Q1bv3Eq7yH_HZXpW7138I7Vq_dsmyhc9/view?usp=drivesdk)
 
 **补充要点**　两个分支都输出 `Y`，可以合并成一个条件；但保持分开写法时，第二个分支的实际含义是「能被 400 整除」，而不是「所有整百年」。若误写成 `year % 100 == 0`，`1900` 会被判成闰年。
 
@@ -161,8 +157,6 @@ int main() {
 }
 ```
 
-[查看原始 C.cpp](https://drive.google.com/file/d/1TmfA8Vr1pMnAjk3lj1WBVMwPW5WFHWVj/view?usp=drivesdk)
-
 **补充解析**　三位数的百位 `a` 一定在 `1–9`，所以 `a*a*a` 最大 729；三个立方和最大 2187，`int` 足够。若把题目扩展成「任意位数的阿姆斯特朗数」，拆位要改成循环，并且必须保留原值用于最后比较。
 
 ## D
@@ -179,29 +173,9 @@ int main() {
 
 **方法**　本地代码把每档的上下界都写全，例如 `i <= 100 && i >= 90`。
 
-从高到低判断各档下界时，前面所有分支的条件都已为假，所以每一支只需要写自己的下界。走到 `i >= 80` 时，`i >= 90` 已经为假，所以这一支只接收 `80–89`；这也是补充解法能把每档的另一个端点省掉的原因。
+从高到低判断各档下界时，前面所有分支的条件都已为假，所以每一支只需要写自己的下界。走到 `i >= 80` 时，`i >= 90` 已经为假，所以这一支只接收 `80–89`。
 
 **边界**　`90` 是 `A`、`89` 是 `B`；`60` 是 `D`、`59` 是 `E`；`0` 是 `E`、`100` 是 `A`。本地代码对 `-1` 或 `101` 不产生任何输出——若题面保证成绩在 `0–100`，这不是问题；若题面要求对越界值给出提示，就是缺分支。另外五个分支都输出 `endl`，多组结果之间不会粘连。
-
-**补充解法**　只写每档下界，判断次数从平均三次降到一至两次，越界处理也更集中。
-
-```cpp
-#include <iostream>
-
-int main() {
-    int score;
-    while (std::cin >> score) {
-        if (score < 0 || score > 100) continue;   // 题面保证范围时可删掉
-        if (score >= 90)      std::cout << "A\n";
-        else if (score >= 80) std::cout << "B\n";
-        else if (score >= 70) std::cout << "C\n";
-        else if (score >= 60) std::cout << "D\n";
-        else                  std::cout << "E\n";
-    }
-}
-```
-
-优势在于每个区间只保留一个端点，`else` 的「前面都不成立」自动提供了下界，不会再出现 `i >= 80 && i <= 89` 这种重复约束。适用条件是各档首尾相接、没有空档；`continue` 只跳过本组输出，回到 `while` 继续读下一组，不必为越界再套一层大 `if`。
 
 **原始代码**
 
@@ -227,8 +201,6 @@ int main() {
 }
 ```
 
-[查看原始 D.cpp](https://drive.google.com/file/d/1kirJXPhnS7xu9eOylc8eyQFpgBrpn-h8/view?usp=drivesdk)
-
 ## E
 
 <!-- homework-topic: 百位个位交换输出 -->
@@ -246,22 +218,6 @@ int main() {
 **为什么这样写**　拆位再按权重相加，等于把三个数字重新摆到新数位上，十位保持在中间，逻辑和竖式一致。`123` → `300 + 20 + 1 = 321`。
 
 **关键边界：百位为零**　交换后最高位可能就是 `0`。`120` 拆成 `1、2、0`，交换后是 `0、2、1`，按整数算就是 `21`，直接输出会丢掉前导的 `0`；`100` 更是只剩 `1`。本地代码用 `int` 拼数再输出，所以拿到的是 `21` 和 `1`。
-
-**补充解法**　如果题面要求「输出三位」，也就是 `021`、`001` 这种形式，必须按字符位分别打印，而不是先算成一个整数：
-
-```cpp
-#include <iostream>
-
-int main() {
-    int n;
-    while (std::cin >> n) {
-        const int a = n / 100, b = n / 10 % 10, c = n % 10;
-        std::cout << c << b << a << '\n';   // 120 → 021，天然保留前导 0
-    }
-}
-```
-
-优势是逐位输出，前导零不会经过整数转换，也就不需要 `<iomanip>`；适用条件正是「要求固定三位」。若改用整数权重写法再补零，可以用 `setw(3) << setfill('0') << (100*c + 10*b + a)`，但 `setfill('0')` 是流上的持久设置，后面所有输出都会沿用，若同一份代码还要打印别的数，记得改回空格。
 
 **边界**　`123` → `321`；`120` → `21`（或 `021`）；`100` → `1`（或 `001`）；`101` → `101`（回文，结果与原数相同）；`110` → `11`（或 `011`）。每组 `O(1)`。
 
@@ -281,8 +237,6 @@ int main() {
     }
 }
 ```
-
-[查看原始 E.cpp](https://drive.google.com/file/d/1idwi2OU9bQCvORUs7avUH5jR-3IvpU13/view?usp=drivesdk)
 
 ## F
 
@@ -311,32 +265,6 @@ int main() {
 
 例如利润为 `250000` 时，奖金是 `17000 + 50000 × 4% = 19000`。整数利润也可能算出小数，例如利润为 `1` 时奖金是 `0.1`。若题面要求固定两位小数，加 `fixed << setprecision(2)`。
 
-**补充解法**　档数或比例一改，公式版要重抄常数，循环版只改表：
-
-```cpp
-#include <algorithm>
-#include <iostream>
-
-int main() {
-    double profit;
-    while (std::cin >> profit) {
-        const double top[]  = {100000, 200000, 400000};
-        const double rate[] = {0.10, 0.07, 0.04};
-        double bonus = 0;
-        double lo = 0;
-        for (int k = 0; k < 3 && profit > lo; ++k) {
-            const double hi = std::min(profit, top[k]);
-            bonus += (hi - lo) * rate[k];
-            lo = top[k];
-        }
-        if (profit > lo) bonus += (profit - lo) * 0.01;
-        std::cout << bonus << '\n';
-    }
-}
-```
-
-对非负利润，每轮只处理 `[lo, hi]` 内属于本档的部分；`std::min` 保证利润未到本档上限时只累计到 `profit` 为止。40 万以上的部分按 1% 单独累加。优势是新增档位只需在两张表里各加一项，不必再手算累计常数；`std::min` 在 `<algorithm>` 中。
-
 **原始代码**
 
 ```cpp
@@ -361,8 +289,6 @@ int main() {
     return 0;
 }
 ```
-
-[查看原始 F.cpp](https://drive.google.com/file/d/1SS4iAFyKTx7bjQ4m4oErkLAlOSu4ZWt5/view?usp=drivesdk)
 
 ## 待确认清单
 

@@ -2,7 +2,7 @@
 slug: "07-oj-lab-01"
 title: "第一次线下实验（条件分支、分类与计费）"
 summary: "用条件分支处理分类、计费、时间差与方程求根。"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-17"
 content_type: "reference"
 group: "homework"
 displayNumber: "02"
@@ -123,8 +123,6 @@ int main() {
 */
 ```
 
-[查看原始 A.cpp](https://drive.google.com/file/d/1xhXB_U8EToV72yaFiY4QnFkLTfWCji6P/view?usp=drivesdk)
-
 ## B
 
 <!-- homework-topic: 24 小时制时间差计算器 -->
@@ -148,25 +146,6 @@ int main() {
 **易错点**　第二种情况的 `X=h2-h1-1` 最容易漏写这个减 1；第五种情况 `h1==h2 && m1>m2` 既不满足 `h1<h2`，也不满足 `m1<=m2`，前四个分支一个都接不住，必须单独列，否则这一组会带着上一组的 `X`、`Y` 输出。
 
 **边界**　起止相同落入第一个分支，输出 `0 hours 0 minutes`。`X`、`Y` 在每组都会被某个分支赋值，不会读到上一组的残留值。
-
-**补充解法**　把两个时刻都换成距零点的分钟数，差值对一天取模，五种分支压成一行：
-
-```cpp
-#include <iostream>
-using namespace std;
-
-int main() {
-    int h1, m1, h2, m2;
-    while (cin >> h1 >> m1 >> h2 >> m2) {
-        int start = 60 * h1 + m1;
-        int end   = 60 * h2 + m2;
-        int minutes = (end - start + 24 * 60) % (24 * 60);
-        cout << "Duration: " << minutes / 60 << " hours " << minutes % 60 << " minutes\n";
-    }
-}
-```
-
-跨午夜自然由 `+24*60` 与取模处理，`O(1)`。
 
 **待确认**　题干未给出时、分的取值范围；程序不校验 `m1`、`m2` 是否在 `0–59` 内。
 
@@ -237,8 +216,6 @@ int main() {
 */
 ```
 
-[查看原始 B.cpp](https://drive.google.com/file/d/1F-3jm_Qeq71sVPVmb9cltSNzFlmoWFEp/view?usp=drivesdk)
-
 ## C
 
 <!-- homework-topic: BMI 指数分类器 -->
@@ -290,8 +267,6 @@ int main() {
    return 0;
 }
 ```
-
-[查看原始 C.cpp](https://drive.google.com/file/d/1z2CatdyVO3TTAOBTTHrTEsniAHgWu8aQ/view?usp=drivesdk)
 
 ## D
 
@@ -359,8 +334,6 @@ int main() {
 */
 ```
 
-[查看原始 D.cpp](https://drive.google.com/file/d/1r7pL1rrfp2N1c_nAdwchvRUKQM3UpCOr/view?usp=drivesdk)
-
 ## E
 
 <!-- homework-topic: 包裹计费 -->
@@ -408,8 +381,6 @@ int main() {
 }
 ```
 
-[查看原始 E.cpp](https://drive.google.com/file/d/1OZdhEwhW5gR4ZC19Ibm8m1tSFtEC_fAI/view?usp=drivesdk)
-
 ## F
 
 <!-- homework-topic: 电影票价 -->
@@ -425,26 +396,6 @@ int main() {
 **关键步骤**　加价与折扣的先后顺序直接决定结果：代码先 `+20` 再乘系数，节假日儿童票是 `(60+20)*0.5 = 40.0`，而不是 `60*0.5+20 = 50.0`。`age<12` 与 `age>=65` 互斥，用 `else if` 即可。
 
 **边界**　`age=12` 与 `age=64` 都无折扣；`age=65` 走七折。年龄为负时同样落进 `age<12` 半价分支。
-
-**补充解法**　若评测是多组数据，把读入改成 `while (cin >> age >> ch)`，把 `price` 的定义挪进循环体——`price += 20` 是累加，放在循环外会跨组叠加：
-
-```cpp
-#include <iomanip>
-#include <iostream>
-
-int main() {
-    int age;
-    char holiday;
-    while (std::cin >> age >> holiday) {
-        double price = 60.0;
-        if (holiday == 'Y') price += 20.0;
-        if (age < 12)       price *= 0.5;
-        else if (age >= 65) price *= 0.7;
-        std::cout << std::fixed << std::setprecision(1)
-                  << "The ticket price is " << price << '\n';
-    }
-}
-```
 
 **待确认**　评测是否多组输入；当前主版本只读一组（实测送入三组只输出一行）。
 
@@ -505,8 +456,6 @@ int main() {
 }
 */
 ```
-
-[查看原始 F.cpp](https://drive.google.com/file/d/1HveTGlyh5lgK9BSreN2pQEnTHFGmLUcV/view?usp=drivesdk)
 
 ## G
 
@@ -613,8 +562,6 @@ int main() {
 }
 */
 ```
-
-[查看原始 G.cpp](https://drive.google.com/file/d/1vGiEpKTDOIPMlS95HCcVAaSvZhLqgZHL/view?usp=drivesdk)
 
 ## H
 
@@ -748,8 +695,6 @@ int main() {
 }
 */
 ```
-
-[查看原始 H.cpp](https://drive.google.com/file/d/1eh8bFxQjkIQvBwNrZT-SIKRpc6X_x8IY/view?usp=drivesdk)
 
 ## 方法小结
 

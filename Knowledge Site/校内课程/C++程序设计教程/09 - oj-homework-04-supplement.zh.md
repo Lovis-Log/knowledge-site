@@ -2,7 +2,7 @@
 slug: "09-oj-homework-04-supplement"
 title: "第四次作业补充（数位计数、递推与搜索）"
 summary: "数位计数、约瑟夫环、素数、整数拆分与字典序。"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-17"
 content_type: "reference"
 group: "homework"
 displayNumber: "04"
@@ -34,30 +34,7 @@ ddl 26.10.30 ｜ A–G 共 7 题
 
 **复杂度**　枚举每个数并拆位，时间 `O(N log N)`，在 `N` 到 `10^6` 量级时可以接受。
 
-**补充解法**　按数位统计，把复杂度降到 `O(log N)`。对位权 `place`（1、10、100…），每 `10 * place` 个数里，这一位恰好有 `place` 个 `1`。设 `high = N / place / 10`、`digit = N / place % 10`、`low = N % place`，则完整段贡献 `high * place`，最后一段再按 `digit` 补：`digit == 0` 补 0，`digit == 1` 补 `low + 1`，`digit > 1` 补 `place`。
-
-```cpp
-long long countOnes(int n) {
-    long long count = 0;
-    for (long long place = 1; place <= n; place *= 10) {
-        const long long high = n / place / 10;
-        const int digit = n / place % 10;
-        const long long low = n % place;
-
-        count += high * place;
-        if (digit == 1) {
-            count += low + 1;
-        } else if (digit > 1) {
-            count += place;
-        }
-    }
-    return count;
-}
-```
-
-**为什么按位拆就够**　每个 `1` 都恰好属于一个数位，按位分别数再把结果相加，不会重不漏。以 `N = 213` 的十位为例：`10–19`、`110–119` 两整段各 10 个，最后一段 `210–213` 有 4 个，共 24 个。三档补充的来历是：当前位为 0 时尾段一个都没有；为 1 时尾段只到 `low` 为止；大于 1 时尾段已经走满一整段。
-
-**边界**　`N = 0` 时答案为 0。`N` 取 `int` 上限 `2147483647` 时答案约 `2.97×10^9`，已经超出 `int`，所以答案与位权都要用 `long long`（实测该输入下累加值 `2971027783`）。
+**边界**　`N = 0` 时答案为 0。`N` 取 `int` 上限 `2147483647` 时答案约 `2.97×10^9`，已经超出 `int`，所以答案要用 `long long`（实测该输入下累加值 `2971027783`）。
 
 **原始代码**
 
@@ -92,8 +69,6 @@ int main() {
     }
 }
 ```
-
-[查看原始 A.cpp](https://drive.google.com/file/d/1HzbMRVhansO3VnR518OWcc71Sv_csG6H/view?usp=drivesdk)
 
 ## B
 
@@ -149,8 +124,6 @@ int main() {
 注：从0编号是为了对应模取余结果为0，1，2.....,n-1
 */
 ```
-
-[查看原始 B.cpp](https://drive.google.com/file/d/1j9bCq4ecaQ9_4__LxeC1X1CWO81x9H6q/view?usp=drivesdk)
 
 ## C
 
@@ -232,8 +205,6 @@ int main() {
 }
 ```
 
-[查看原始 C.cpp](https://drive.google.com/file/d/1DoXdyxEQQKkHc_H5v36aElwMTiecAbb1/view?usp=drivesdk)
-
 ## D
 
 <!-- homework-topic: 计算两圆相交面积 -->
@@ -255,41 +226,6 @@ int main() {
 **关键步骤**　先判相离和内含，也就同时避开了 `d = 0`（同心）和半径为 0 时除以 0 的问题——这两种情况都会落进前两个分支。`pi = acos(-1)` 比手写 3.1415926 精度高，代价只是一次函数调用。
 
 **缺陷（输出格式）**　`cout << 0.00` 在默认浮点格式下打印的是 `0`，不是 `0.00`。第一组就是相离时实测输出 `0`；只有在此前某组走过 `fixed << setprecision(2)` 的分支后，`fixed` 才会因为「粘性」继续生效，后续相离组才输出 `0.00`。同一份输入只要调换组的顺序，输出长度就变，这在字符比对上必错。
-
-**补充解法**　在循环外统一设置格式，并把 `acos` 的参数夹到 `[-1, 1]` 内，防止浮点误差让余弦略微越界而返回 `NaN`。
-
-```cpp
-#include <algorithm>
-#include <cmath>
-#include <iomanip>
-#include <iostream>
-
-int main() {
-    const double pi = std::acos(-1.0);
-    double x1, y1, r1, x2, y2, r2;
-    std::cout << std::fixed << std::setprecision(2);
-    while (std::cin >> x1 >> y1 >> r1 >> x2 >> y2 >> r2) {
-        const double d = std::hypot(x1 - x2, y1 - y2);
-        if (d >= r1 + r2) {
-            std::cout << 0.0 << '\n';
-        } else if (d <= std::fabs(r1 - r2)) {
-            const double r = std::min(r1, r2);
-            std::cout << pi * r * r << '\n';
-        } else {
-            double c1 = (d * d + r1 * r1 - r2 * r2) / (2 * d * r1);
-            double c2 = (d * d + r2 * r2 - r1 * r1) / (2 * d * r2);
-            c1 = std::max(-1.0, std::min(1.0, c1));
-            c2 = std::max(-1.0, std::min(1.0, c2));
-            const double a1 = 2 * std::acos(c1);
-            const double a2 = 2 * std::acos(c2);
-            std::cout << 0.5 * r1 * r1 * (a1 - std::sin(a1))
-                       + 0.5 * r2 * r2 * (a2 - std::sin(a2)) << '\n';
-        }
-    }
-}
-```
-
-在 300 组随机圆心与半径上与原程序对比，除「首组相离的 `0` / `0.00`」外数值完全一致；`hypot` 比 `sqrt(dx*dx+dy*dy)` 多一层溢出保护，坐标很大时才显出差别。
 
 **待确认**　半径是否保证非负；两圆重合时是否要求输出整个圆面积（当前 `d = 0` 且 `r1 = r2` 会走内含分支，得到 `π r²`，正确）。
 
@@ -341,8 +277,6 @@ cos_a2 = max(-1.0, min(1.0, cos_a2));
 可以在代码开头时初始化area=0,最后统一cout<<area.可简化代码
 */
 ```
-
-[查看原始 D.cpp](https://drive.google.com/file/d/1L5yxAFKHGc3b33Kh7oXCj1hrV47TDIVj/view?usp=drivesdk)
 
 ## E
 
@@ -405,8 +339,6 @@ int main() {
     }
 }
 ```
-
-[查看原始 E.cpp](https://drive.google.com/file/d/1QmHiwYfI2dGF1Mfar0deRyOLBDWlz6kQ/view?usp=drivesdk)
 
 ## F
 
@@ -492,8 +424,6 @@ int main() {
 */
 ```
 
-[查看原始 F.cpp](https://drive.google.com/file/d/1CbGuYu5wDJSKJktnX5k1CzIa-MtPOcKL/view?usp=drivesdk)
-
 ## G
 
 <!-- homework-topic: 字典序中第k个数 -->
@@ -517,45 +447,6 @@ int main() {
 **易错点**　`while (x % 10 == 9 || x + 1 > n)` 里的 `x + 1 > n` 不能省。它处理的是「当前节点是父节点的最后一个合法子节点」：例如 `n = 13` 时从 `13` 往右没有 `14`，必须先退到 `1` 再进 `2`。判断能否下降写成 `x <= n / 10` 可以避免 `x * 10` 在 `n` 接近 `int` 上限时溢出。
 
 **边界**　算法要求 `n >= 1` 且 `1 <= k <= n`，代码没有校验。`k = 1` 时循环不执行，输出 1。
-
-**补充解法**　`O(k)` 在 `k` 很大时会超时。改成先数出每个前缀子树的节点数，整棵子树都在第 `k` 个之前就一次跳过，复杂度降到 `O(log² n)`：
-
-```cpp
-#include <algorithm>
-#include <iostream>
-
-// 统计以 prefix 为根、不超过 n 的子树节点数
-long long subtreeSize(long long prefix, long long n) {
-    long long count = 0;
-    long long last = prefix;
-    for (long long first = prefix; first <= n; first *= 10, last = last * 10 + 9) {
-        count += std::min(n, last) - first + 1;
-    }
-    return count;
-}
-
-int main() {
-    long long n, k;
-    while (std::cin >> n >> k) {
-        long long x = 1;
-        for (long long step = 1; step < k;) {
-            const long long size = subtreeSize(x, n);
-            if (step + size <= k) {   // 整棵子树都在第 k 个之前，跳过
-                ++x;
-                step += size;
-            } else {                  // 第 k 个在这棵子树里，向下走
-                x *= 10;
-                ++step;
-            }
-        }
-        std::cout << x << '\n';
-    }
-}
-```
-
-`subtreeSize` 按层累加：第 `d` 层覆盖 `[prefix·10^d, prefix·10^d + 10^d - 1]`，与 `n` 取交后求长度，层数只有 `O(log n)`。每层要么整棵跳过、要么下降一层，所以总共 `O(log n)` 次「数子树」，每次 `O(log n)`。
-
-**边界（补充解法）**　应保证 `1 <= k <= n`。此实现适用于 `n` 在 32 位有符号整数范围内的输入，节点总数最多为 `n`。用 `long long` 是为了给区间端点的乘 10 和加 9 留出空间。
 
 **待确认**　题面只写 `n` 为非负整数，未给 `n`、`k` 的范围；若 `k` 可达 `10^9`，需要上面这种跳子树的写法。
 
@@ -613,8 +504,6 @@ int main() {
 - x + 1 > n：下一个数字超出了范围。
 */
 ```
-
-[查看原始 G.cpp](https://drive.google.com/file/d/1F_jvmKKT96Cv55m6rTYjNDRINyoD4ghM/view?usp=drivesdk)
 
 ## 方法小结
 

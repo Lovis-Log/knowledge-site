@@ -2,7 +2,7 @@
 slug: "06-oj-homework-01"
 title: "第一次作业（字符输出、基本运算与拆位）"
 summary: "字符输出、基本运算、条件分支与拆位。"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-17"
 content_type: "reference"
 group: "homework"
 displayNumber: "01"
@@ -48,8 +48,6 @@ int main()
 }
 ```
 
-[查看原始 A.cpp](https://drive.google.com/file/d/1J25yFz3WOM3OX--1lTIiorsyK2Nh6vqj/view?usp=drivesdk)
-
 ## B
 
 <!-- homework-topic: 计算矩形周长和面积 -->
@@ -80,8 +78,6 @@ int main()
     return 0;
 }
 ```
-
-[查看原始 B.cpp](https://drive.google.com/file/d/1hkVmtB35zETcistdxZQH1tWLEsp-yLlr/view?usp=drivesdk)
 
 ## C
 
@@ -172,8 +168,6 @@ int main() {
 }
 ```
 
-[查看原始 C.cpp](https://drive.google.com/file/d/1uCdCQmPIRyHGQ6wsznT0utDQrF41fFFe/view?usp=drivesdk)
-
 ## D
 
 <!-- homework-topic: 数的奇偶判断（习题 2-2） -->
@@ -191,13 +185,6 @@ int main() {
 **循环状态**　`while (cin >> a)` 每轮先尝试读一个整数，读到就进循环体，读到 EOF 或类型不符时表达式的值为假，循环结束。这正是「不知道有几组」的标准写法，比先读组数更稳。
 
 **边界**　`0` 是偶数；负奇数如 `-3`、`-1` 也走 `odd` 分支。
-
-**补充解法**　三目表达式可以把分支压成一行，每组 `O(1)`：
-
-```cpp
-while (cin >> a)
-    cout << (a % 2 == 0 ? "even" : "odd") << '\n';
-```
 
 **原始代码**
 
@@ -219,8 +206,6 @@ int main()
     return 0;
 }
 ```
-
-[查看原始 D.cpp](https://drive.google.com/file/d/1O9vjItB_ixks9HmZpqkPH2RORnS8flWM/view?usp=drivesdk)
 
 ## E
 
@@ -258,8 +243,6 @@ int main()
 }
 ```
 
-[查看原始 E.cpp](https://drive.google.com/file/d/1ff97l4M0q1XvkWFIitYrKrrzQhzsnnLK/view?usp=drivesdk)
-
 ## F
 
 <!-- homework-topic: 逆序输出 -->
@@ -275,24 +258,6 @@ int main()
 **为什么这样做**　按位输出能保留 `0`。若把数值本身反过来（`12030` 反转成 `3021` 再打印），末位的 `0` 会消失，输出就只剩四个数字。题目要的是五个数字，所以必须拆位、逐个打印。
 
 **缺陷**　主版本在 `while` 里输出五个数字后没有换行，多组数据会首尾相连。实测输入 `12030` 和 `10000` 得到 `0 3 0 2 10 0 0 0 1`：第一组的 `1` 和第二组的 `0` 粘成了一个 `10`，看起来像少了一个数。文件末尾注释里的循环版本补了换行，是正确的形态。
-
-**补充解法**　用取模和整除做固定五轮循环，并为每组补上换行。`n % 10` 取末位，`n /= 10` 丢掉末位，重复五次正好把五位从低位到高位吐出；`i > 0` 只在第二个数字起补空格，行末不留尾随空格。每组 `O(1)`。
-
-```cpp
-#include <iostream>
-
-int main() {
-    int number;
-    while (std::cin >> number) {
-        for (int i = 0; i < 5; ++i) {
-            if (i > 0) std::cout << ' ';
-            std::cout << number % 10;
-            number /= 10;
-        }
-        std::cout << '\n';
-    }
-}
-```
 
 **边界**　`12030` → `0 3 0 2 1`；`10000` → `0 0 0 0 1`；`99999` → `9 9 9 9 9`。这套写法假定输入确实是非负五位数：不足五位时会多打印前导 `0`，输入负数时各位的符号会让拆位结果错乱。
 
@@ -347,8 +312,6 @@ int main() {
 }
 */
 ```
-
-[查看原始 F.cpp](https://drive.google.com/file/d/1zPDhqJ6t9zxHGRnE75Hw6rq0jaSw5a_a/view?usp=drivesdk)
 
 ## 方法小结
 

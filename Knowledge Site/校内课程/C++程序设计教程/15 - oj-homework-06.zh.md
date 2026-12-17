@@ -2,7 +2,7 @@
 slug: "15-oj-homework-06"
 title: "第六次作业（单链表、结构体与位运算）"
 summary: "多项式乘积、大数相加、链表归并、元音统计、职工退休、四边形判定、最高分、复数运算与移位补码。"
-updatedAt: "2026-12-01"
+updatedAt: "2026-12-17"
 content_type: "reference"
 group: "homework"
 displayNumber: "10"
@@ -43,8 +43,6 @@ sources:
 - 每组都 `destroy` 了三条链表，没有泄漏；但 `multiply` 里只用一条新链，原链表仍归 `main` 释放。
 
 **待确认**：指数的取值范围（决定桶大小，也是原代码最可能崩的地方）、系数上界、输入是否保证同多项式内指数互不相同。
-
-[A.cpp（Google Drive）](https://drive.google.com/file/d/1IHUFidhzfMEA0r96Zdfd2S9l6QZPVhlc/view?usp=drivesdk)
 
 **原始代码**
 
@@ -173,8 +171,6 @@ int main() {
 
 **待确认**：两个数的位数上限、和是否允许前导零、输入是否为多组。
 
-[B.cpp（Google Drive）](https://drive.google.com/file/d/1wzLltXzeF_Tk2MrZDuRU1r1Yhs4ieWG2/view?usp=drivesdk)
-
 **原始代码**
 
 ```cpp
@@ -291,8 +287,6 @@ int main() {
 - 两个输入链表都为空时输出 `0` 且不输出记录，循环一次也不进，仍然是正确结果。
 
 **待确认**：数量是否可能为负（决定「相加为 0」是否只有抵消一种来源）、编号和数量的取值范围。
-
-[C.cpp（Google Drive）](https://drive.google.com/file/d/1p_BJ2mT9rygrmEvhmp8SpOFaD2x89BA1/view?usp=drivesdk)
 
 **原始代码**
 
@@ -426,8 +420,6 @@ int main() {
 - `\r`（若文件未经文本模式转换）不是元音，本就不影响结果。
 
 **待确认**：文本的最大长度、大小写混合以外是否可能出现其他字母（如带重音的字符）。
-
-[D.cpp（Google Drive）](https://drive.google.com/file/d/1aF0CDzNkSDSKAbWrXTc4d9WRMJiMOOhn/view?usp=drivesdk)
 
 **原始代码**
 
@@ -572,8 +564,6 @@ int main() {
 - 命令读到 `end` 才结束本组，之后回到 `while(cin>>n)` 读下一组；文件末尾没有 `end` 时内层循环靠 `cin` 失败退出。
 
 **待确认**：编号是否唯一（决定 `retire` 是否安全）、`n` 的上限、退休链表是否还需要其他输出。
-
-[E.cpp（Google Drive）](https://drive.google.com/file/d/1mvNg454y4s8f2iW4QOMrEnLBlOdkP03B/view?usp=drivesdk)
 
 **原始代码**
 
@@ -752,8 +742,6 @@ int main() {
 
 **待确认**：坐标是否可能非整数、坐标绝对值范围（决定容差怎么取）、是否可能出现退化输入。
 
-[F.cpp（Google Drive）](https://drive.google.com/file/d/1p4f2glk--riZOE99hwz7Ix1_iS3UfOKG/view?usp=drivesdk)
-
 **原始代码**
 
 ```cpp
@@ -832,8 +820,6 @@ int main() {
 
 **待确认**：`n` 的上限、成绩取值范围（是否可能为负）、姓名是否含空格。
 
-[G.cpp（Google Drive）](https://drive.google.com/file/d/1-tiGFd8GToYmOOVQJw8SzevZZN4IGGcI/view?usp=drivesdk)
-
 **原始代码**
 
 ```cpp
@@ -901,8 +887,6 @@ int main() {
 - `while(cin>>ch)` 会把空白和换行当分隔符跳过，多组之间不需要额外处理。
 
 **待确认**：除数是否保证非零、输入是否可能含 `%` 或其他运算符、输出对 `-0.00` 的要求。
-
-[H.cpp（Google Drive）](https://drive.google.com/file/d/1Aod4cDyVowPKSYtERIAdPxTjBS8zoiZ-/view?usp=drivesdk)
 
 **原始代码**
 
@@ -1049,8 +1033,6 @@ int main() {
 
 **待确认**：评测使用的 C++ 标准版本，输入是否为多组。
 
-[I.cpp（Google Drive）](https://drive.google.com/file/d/12RNWMeKGhtmYeB_ooP1JP1uJ3vBzr_uq/view?usp=drivesdk)
-
 **原始代码**
 
 ```cpp
@@ -1121,8 +1103,6 @@ int main() {
 - `n>>=4` 之后原来的值就没了，所以必须先打印一次再移位。
 
 **待确认**：是否所有平台都按 32 位 `int` 编译（决定写死 31..0 是否正确）、输出前缀的空格是否与样例逐字符一致。
-
-[J.cpp（Google Drive）](https://drive.google.com/file/d/19U1Y0eJHOufLx9A2zg0FVy5lOkfGUdCJ/view?usp=drivesdk)
 
 **原始代码**
 

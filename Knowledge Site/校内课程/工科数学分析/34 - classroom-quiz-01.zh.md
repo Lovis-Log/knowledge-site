@@ -2,17 +2,17 @@
 slug: "34-classroom-quiz-01"
 title: "课堂测验 1（极限与连续）"
 summary: "五道填空与四道解答题，含递推数列所有实数初值的分类。"
-updatedAt: "2026-12-14"
+updatedAt: "2026-12-17"
 content_type: "reference"
 group: "homework"
 displayNumber: "测验 1"
 tags: ["数学分析"]
-sources: [{"kind": "article", "title": "2026级工科数学分析（一）课堂测验-1.pdf", "url": "https://drive.google.com/file/d/1zTUK6mmb1l3SL2ZR_QFHFKrumt4juHjH/view?usp=drivesdk"}]
+sources: [{"kind": "article", "title": "2026级工科数学分析（一）课堂测验-1.pdf", "url": "https://drive.google.com/file/d/1zTUK6mmb1l3SL2ZR_QFHFKrumt4juHjH/view?usp=drivesdk"}, {"kind": "article", "title": "2026级工科数学分析（一）课堂测验-1解答.pdf", "url": "https://drive.google.com/file/d/1tc-25wjW0sQ5kvoF2Ge9m-IoQrObegn2/view?usp=drivesdk"}]
 ---
 
 华南理工大学本科生阶段考试《工科数学分析（一）》2026—2027 学年第一学期「极限与连续」试卷。考试形式为闭卷，答案写在答题纸上；共 5 个大题，满分 100 分，考试时间 90 分钟。
 
-本卷解析均为补充解答。
+教师答案日期为 2026 年 10 月 29 日。填空题附推导，第五题分别讨论教师答案指定的初值和原卷未限定的初值。
 
 ## 一、填空题（共 5 小题，每小题 6 分，共 30 分）
 
@@ -20,17 +20,13 @@ sources: [{"kind": "article", "title": "2026级工科数学分析（一）课堂
 
 **原题**：写出函数极限 $\lim_{x\to x_0}f(x)=A$ 的 $\varepsilon-\delta$ 定义。
 
-> **补充解答**
->
-> $$
-> \forall\varepsilon>0,\ \exists\delta>0,\ \forall x:\quad 0<|x-x_0|<\delta\ \Longrightarrow\ |f(x)-A|<\varepsilon .
-> $$
->
-> 写法上有三个必须落实的点：$\delta$ 是依赖于 $\varepsilon$ 的量，通常记作 $\delta(\varepsilon)$；不等式左端必须写 $0<|x-x_0|$，即取去心邻域，函数在 $x_0$ 处取什么值、甚至有没有定义都不影响极限；"$\exists\delta$" 要写在 "$\forall x$" 之前，即 $\delta$ 先于 $x$ 选定，不能随 $x$ 变动。
+**教师答案**　对任意 $\varepsilon>0$，存在 $\delta>0$，使得当 $0<|x-x_0|<\delta$ 时，$|f(x)-A|<\varepsilon$。
 
 ### 第 2 题（6 分）$1^{\infty}$ 型幂指函数极限
 
 **原题**：$\displaystyle\lim_{x\to0}\left(\sqrt{1+x\sin x}\right)^{\frac{1}{1-\cos x}}=\underline{\qquad}$。
+
+**教师答案**　$e$。
 
 > **补充解答**
 >
@@ -53,14 +49,14 @@ sources: [{"kind": "article", "title": "2026级工科数学分析（一）课堂
 > $$
 >
 > 于是 $\lim\limits_{x\to0}y=e^{1}=e$。
->
-> **答案**：$e$。
 
 ### 第 3 题（6 分）取整函数与两侧夹逼
 
 **原题**：设 $[x]$ 表示不超过 $x$ 的最大整数部分，求 $\displaystyle\lim_{x\to0}x\left[\frac{1}{x}\right]=\underline{\qquad}$。
 
 > **易错点**：同乘 $x<0$ 时，不等号要反向。
+
+**教师答案**　$1$。
 
 > **补充解答**
 >
@@ -79,12 +75,12 @@ sources: [{"kind": "article", "title": "2026级工科数学分析（一）课堂
 > $$
 >
 > 两种情形都夹向 $1$，由夹逼定理得极限为 $1$。
->
-> **答案**：$1$。
 
 ### 第 4 题（6 分）阶乘型裂项
 
 **原题**：$\displaystyle\lim_{n\to\infty}\left[\frac{1}{2!}+\frac{2}{3!}+\cdots+\frac{n}{(n+1)!}\right]=\underline{\qquad}$。
+
+**教师答案**　$1$。
 
 > **补充解答**
 >
@@ -101,12 +97,12 @@ sources: [{"kind": "article", "title": "2026级工科数学分析（一）课堂
 > $$
 >
 > 令 $n\to\infty$，得极限 $1$。
->
-> **答案**：$1$。
 
 ### 第 5 题（6 分）先求极限函数，再判间断点类型
 
 **原题**：设 $f(x)=\lim\limits_{n\to\infty}\dfrac{nx}{1+nx^{2}}$，则 $f(x)$ 的间断点类型是 $\underline{\qquad}$。
+
+**教师答案**　无穷间断点。
 
 > **补充解答**
 >
@@ -125,14 +121,36 @@ sources: [{"kind": "article", "title": "2026级工科数学分析（一）课堂
 > $$
 >
 > 在 $x=0$ 处，$\lim\limits_{x\to0^{+}}f(x)=+\infty$，$\lim\limits_{x\to0^{-}}f(x)=-\infty$，两侧都不存在有限极限，故 $x=0$ 是**无穷间断点**，属于第二类间断点；$x\ne0$ 处 $f$ 连续，没有其他间断点。
->
-> **答案**：$x=0$ 为无穷间断点（第二类间断点）。
 
 ## 二、（10 分）
 
 <!-- homework-topic: 两个发散项相减的极限 -->
 
 **原题**：求极限 $\displaystyle\lim_{x\to1}\left[\frac{\frac1m}{1-x^{\frac1m}}-\frac{\frac1n}{1-x^{\frac1n}}\right]$。
+
+**教师解答**　记 $S_k(x)=1+x^{1/k}+x^{2/k}+\cdots+x^{(k-1)/k}$，则 $x^{1/k}-1=(x-1)/S_k(x)$。于是
+
+$$
+\begin{aligned}
+\frac{1/m}{1-x^{1/m}}-\frac{1/n}{1-x^{1/n}}
+&=\frac{1/n}{x^{1/n}-1}-\frac{1/m}{x^{1/m}-1}\\
+&=\frac{S_n(x)}{n(x-1)}-\frac{S_m(x)}{m(x-1)}\\
+&=\frac1{mn}\frac{mS_n(x)-nS_m(x)}{x-1}\\
+&=\frac1{mn}\frac{m(S_n(x)-n)-n(S_m(x)-m)}{x-1}\\
+&=\frac1{mn}\left[m\sum_{k=1}^{n-1}\frac{x^{k/n}-1}{x-1}
+-n\sum_{k=1}^{m-1}\frac{x^{k/m}-1}{x-1}\right].
+\end{aligned}
+$$
+
+当 $x\to1$ 时，上式趋于
+
+$$
+\frac1{mn}\left[m\sum_{k=1}^{n-1}\frac kn-n\sum_{k=1}^{m-1}\frac km\right]
+=\frac1{mn}\left[\frac{m(n-1)n}{2n}-\frac{n(m-1)m}{2m}\right]
+=\frac{n-m}{2mn}.
+$$
+
+> **理解关键**　$S_n(1)=n$、$S_m(1)=m$，减去这两个常数后，分子中的常数项恰好抵消。每项都能用 $\lim_{x\to1}(x^a-1)/(x-1)=a$ 求极限。
 
 > **补充解答**
 >
@@ -170,57 +188,32 @@ sources: [{"kind": "article", "title": "2026级工科数学分析（一）课堂
 
 **原题**：证明 $\dfrac{1+x^{2}}{1-x^{2}+x^{4}}$ 在 $\mathbb{R}$ 上有界，并给出上确界。
 
-> **补充解答**
->
-> 要证"有界并给出上确界"，分两步走最稳：先证明有界（连续 + 无穷远处趋于 $0$，中间用紧集上的最值定理），再求上确界（求导定单调）。函数只含 $x^{2}$，令 $t=x^{2}$ 可把问题降成一元有理函数在 $[0,+\infty)$ 上的最值；又因 $f$ 是偶函数，只需看 $x\ge0$。
->
-> **第一步：分母恒正、化为一元函数。**
->
-> $$
-> 1-x^{2}+x^{4}=\left(x^{2}-\frac12\right)^{2}+\frac34\ge\frac34>0,
-> $$
->
-> 故 $f$ 在 $\mathbb{R}$ 上连续。令 $t=x^{2}\ge0$，
->
-> $$
-> f(x)=g(t)=\frac{1+t}{1-t+t^{2}},\qquad t\ge0,
-> $$
->
-> 且 $f(-x)=f(x)$，$f$ 为偶函数。
->
-> **第二步：有界性。**
->
-> 由 $\lim\limits_{t\to+\infty}g(t)=0$，取 $T>1$，使 $t>T$ 时 $0<g(t)<1$。在闭区间 $[0,T]$ 上 $g$ 连续，由最值定理存在最大值 $M$。于是对一切 $t\ge0$ 有
->
-> $$
-> 0<g(t)\le\max\{1,M\},
-> $$
->
-> 又 $f$ 为偶函数，故 $f$ 在 $\mathbb{R}$ 上有界（且恒正）。
->
-> **第三步：上确界。**
->
-> $$
-> g'(t)=\frac{(1-t+t^{2})-(1+t)(2t-1)}{(1-t+t^{2})^{2}}=\frac{2-2t-t^{2}}{(1-t+t^{2})^{2}} .
-> $$
->
-> 分子 $2-2t-t^{2}=0$ 的正根为 $t_0=\sqrt3-1$。当 $0\le t<t_0$ 时 $g'(t)>0$，$g$ 递增；当 $t>t_0$ 时 $g'(t)<0$，$g$ 递减，故 $t_0$ 是 $[0,+\infty)$ 上的最大值点。
->
-> $$
-> g(t_0)=\frac{1+\sqrt3-1}{1-(\sqrt3-1)+(\sqrt3-1)^{2}}=\frac{\sqrt3}{6-3\sqrt3}=\frac{\sqrt3\,(2+\sqrt3)}{3(2-\sqrt3)(2+\sqrt3)}=\frac{3+2\sqrt3}{3}.
-> $$
->
-> 又 $g(0)=1<\dfrac{3+2\sqrt3}{3}\approx2.155$，故上确界即为最大值：
->
-> $$
-> \sup_{\mathbb{R}}f=\frac{3+2\sqrt3}{3},
-> $$
->
-> 在 $x=\pm\sqrt{\sqrt3-1}$ 处取到。
->
-> **结论**：$f$ 在 $\mathbb{R}$ 上有界，$0<f(x)\le\dfrac{3+2\sqrt3}{3}$，上确界为 $\dfrac{3+2\sqrt3}{3}$。
+**教师证明**　令 $t=x^2\in[0,+\infty)$，则
 
-> **易错点**：只写"分母 $\ge\frac34$，所以 $f\le\frac43(1+x^{2})$"并不构成有界性，因为右端仍随 $x$ 增大。必须有"无穷远处趋于 $0$"这一步把远端切掉。
+$$
+\frac{1+x^2}{1-x^2+x^4}=\frac{1+t}{1-t+t^2}=g(t).
+$$
+
+由于 $1-t+t^2=(t-1)^2+t>0$，$g$ 在 $[0,+\infty)$ 上连续。又 $\lim_{t\to+\infty}g(t)=0$，故存在 $t_0>0$，当 $t>t_0$ 时 $g(t)<1$。在 $[0,t_0]$ 上，$g$ 有最大值 $M>0$。取 $L=\max\{1,M\}$，则对一切 $t\ge0$ 都有 $0<g(t)\le L$，原函数在 $\mathbb R$ 上有界。
+
+为求上确界，将分母写成关于 $t+1$ 的二次式：
+
+$$
+\frac{t+1}{t^2-t+1}=\frac{t+1}{(t+1)^2-3(t+1)+3}.
+$$
+
+> **补充说明**　教师稿下一行左端写作 $\frac{t^2-t+1}{t+1}$。右端带有 $-1$ 次幂，代入 $t=1$ 时右端为 $2$，左端却为 $1/2$。沿用上一行的分式，推导如下。
+
+$$
+\begin{aligned}
+\frac{t+1}{t^2-t+1}
+&=\left(t+1+\frac3{t+1}-3\right)^{-1}\\
+&\le\left(2\sqrt{(t+1)\cdot\frac3{t+1}}-3\right)^{-1}\\
+&=(2\sqrt3-3)^{-1}=1+\frac{2\sqrt3}{3}.
+\end{aligned}
+$$
+
+当 $t=\sqrt3-1$ 时等号成立，故 $1+\frac{2\sqrt3}{3}$ 是能取到的最大值，也是上确界。
 
 ## 四、（20 分）
 
@@ -228,57 +221,99 @@ sources: [{"kind": "article", "title": "2026级工科数学分析（一）课堂
 
 **原题**：设 $\alpha$ 是实数，请讨论 $f(x)=e^{\alpha x^{2}}$ 在定义域上的一致连续性。
 
-> **补充解答**
->
-> 判断入口有两条：一是"导数是否有界"，二是"连续函数在区间端部是否有有限极限"。本题的参变量 $\alpha$ 决定函数在无穷远处的行为，所以按 $\alpha=0$、$\alpha<0$、$\alpha>0$ 分类讨论。$\alpha>0$ 时函数在无穷远处爆炸、导数无界，用两列点反证最直接；$\alpha<0$ 时函数连续且两端极限为 $0$，用"切远端 + 紧集上 Cantor 定理"。
->
-> **情形一：$\alpha=0$。** $f(x)\equiv1$，对任意 $\varepsilon>0$ 取任意 $\delta>0$ 都有 $|f(x)-f(y)|=0<\varepsilon$，故一致连续。
->
-> **情形二：$\alpha<0$。** 记 $\beta=-\alpha>0$，$f(x)=e^{-\beta x^{2}}$ 在 $\mathbb{R}$ 上连续，且 $\lim\limits_{|x|\to\infty}f(x)=0$。
->
-> 任给 $\varepsilon>0$。取 $A>1$，使 $|x|\ge A-1$ 时 $0<f(x)<\dfrac{\varepsilon}{2}$（这只需 $A$ 足够大）。$f$ 在闭区间 $[-A,A]$ 上连续，由 Cantor 定理一致连续，故存在 $\delta\in(0,1)$，使 $x,y\in[-A,A]$、$|x-y|<\delta$ 时 $|f(x)-f(y)|<\varepsilon$。
->
-> 现设 $|x-y|<\delta$。若 $x,y$ 都在 $[-A,A]$ 内，已证；若都在 $[-A,A]$ 外，则 $|f(x)-f(y)|<\dfrac{\varepsilon}{2}+\dfrac{\varepsilon}{2}=\varepsilon$；若一内一外，例如 $x\in[-A,A]$、$y>A$，则由 $|x-y|<\delta<1$ 得 $x>A-1$，两点都落在 $|x|\ge A-1$ 的区域，同样有 $|f(x)-f(y)|<\varepsilon$。
->
-> 所以 $\alpha<0$ 时 $f$ 在 $\mathbb{R}$ 上一致连续。
->
-> **情形三：$\alpha>0$。** 断言 $f$ 不一致连续。取
->
-> $$
-> x_n=\sqrt{n},\qquad y_n=\sqrt{n+c},\qquad c=\frac{\ln2}{\alpha},
-> $$
->
-> 则
->
-> $$
-> |y_n-x_n|=\frac{c}{\sqrt{n+c}+\sqrt{n}}\longrightarrow0,
-> $$
->
-> 但
->
-> $$
-> f(y_n)-f(x_n)=e^{\alpha(n+c)}-e^{\alpha n}=e^{\alpha n}\left(e^{\alpha c}-1\right)=e^{\alpha n}\ge1 .
-> $$
->
-> 取 $\varepsilon_0=1$，则对任意 $\delta>0$，只要 $n$ 足够大就有 $|y_n-x_n|<\delta$，而 $|f(y_n)-f(x_n)|\ge\varepsilon_0$，故 $f$ 在 $\mathbb{R}$ 上不一致连续。
+**教师证明**　$f$ 的定义域为 $\mathbb R$，且在 $\mathbb R$ 上连续。
 
-> **易错点**：不能反过来用"导数无界"直接断言不一致连续。$\sqrt{x}$ 在 $[0,+\infty)$ 上一致连续，而 $(\sqrt x)'=\dfrac{1}{2\sqrt x}$ 无界；$\alpha>0$ 时必须靠上面这两列点（或函数在无穷远处的增长）来论证，不能只写一句"$f'$ 无界"。
+当 $\alpha=0$ 时，$f(x)\equiv1$ 是常值函数，从而一致连续。
 
-> **补充说明**：对任意给定的 $\delta>0$，取 $x_n=n$、$y_n=n+\dfrac{\delta}{2}$，则 $|x_n-y_n|=\dfrac{\delta}{2}<\delta$，而
->
-> $$
-> f(y_n)-f(x_n)=e^{\alpha n}\left(e^{\alpha\delta/2}-1\right)\longrightarrow+\infty,
-> $$
->
-> 同样与一致连续矛盾。这与上面的取法本质相同，只是把"两点距离趋于 $0$"换成了"固定小距离、函数值差爆炸"。
->
-> **结论**：$\alpha\le0$ 时 $f(x)=e^{\alpha x^{2}}$ 在 $\mathbb{R}$ 上一致连续（$\alpha=0$ 为常函数，$\alpha<0$ 时两端趋于 $0$）；$\alpha>0$ 时不一致连续。
+当 $\alpha<0$ 时，$\lim_{x\to+\infty}f(x)=\lim_{x\to-\infty}f(x)=0$。结合 $f$ 在 $\mathbb R$ 上连续，知 $f$ 在 $\mathbb R$ 上一致连续。
+
+当 $\alpha>0$ 时，取 $\varepsilon_0=1$。对任意 $\delta>0$，取充分大的 $n\in\mathbb N$，使
+
+$$
+\frac1{\sqrt{n+1}+\sqrt n}<\delta,\qquad e^{\alpha n}>\frac1{e^\alpha-1}.
+$$
+
+令 $x_n=\sqrt n$，$y_n=\sqrt{n+1}$，则
+
+$$
+|x_n-y_n|<\delta,\qquad |f(x_n)-f(y_n)|=(e^\alpha-1)e^{\alpha n}>1=\varepsilon_0.
+$$
+
+故 $\alpha>0$ 时 $f$ 在 $\mathbb R$ 上不一致连续。
+
+> **理解关键**　让两个自变量的平方相差 $1$，就能让函数值之比固定为 $e^\alpha$，而自变量间距随 $n$ 增大趋于零。
 
 ## 五、（20 分）
 
 <!-- homework-topic: 递推数列的敛散性 -->
 
 **原题**：设数列 $\{b_n\}$ 由 $b_1$ 和 $b_{n+1}=1+\dfrac{1}{b_n}\ (n\in\mathbb{N}^{+})$ 生成，讨论 $\{b_n\}$ 的敛散性，若收敛则求出其极限。
+
+**教师解答（$b_1=1$）**　教师答案给定 $b_1=1$，原卷未写明初值。先按教师答案求解。
+
+若 $\{b_n\}$ 有极限 $b$，则 $b^2-b-1=0$，两根为 $(1\pm\sqrt5)/2$。数列各项非负，故唯一可能的极限是黄金分割比 $b=(1+\sqrt5)/2\approx1.618$。
+
+由归纳法易见 $b_n\ge1$。因 $b\ge1.5$，有 $1/(b_nb)\le2/3$。又 $b=1+1/b$，将递推式与这个等式相减：
+
+$$
+\begin{aligned}
+|b_{n+1}-b|&=\left|1+\frac1{b_n}-\left(1+\frac1b\right)\right|
+=\frac{|b_n-b|}{b_nb}\\
+&\le q|b_n-b|\le q^2|b_{n-1}-b|\le\cdots\le q^n|b_1-b|.
+\end{aligned}
+$$
+
+> **补充说明**　原稿记 $q=1/(b_nb)\le2/3$。为使每步都能使用同一个常数，上式统一取 $q=2/3$。
+
+即 $|b_n-b|\le q^{n-1}|b_1-b|$（1）。令 $n\to\infty$，得到 $|b_n-b|\to0$，故 $b_n\to b$。
+
+**教师另解**　注意 $b_{n+2}=2-\frac1{1+b_n}\le2$，故 $0\le b_n\le2$。因为
+
+$$
+b_{n+2}-b_n=1-\frac1{1+b_n}-1+\frac1{1+b_{n-2}}
+=\frac{b_n-b_{n-2}}{(1+b_n)(1+b_{n-2})},
+$$
+
+所以 $b_{n+2}-b_n$ 与 $b_n-b_{n-2}$ 同号。由 $b_1=1,b_2=2,b_3=1.5,b_4=1.666\ldots$，知奇数项单调增加有上界，偶数项单调减少有下界，故都收敛，进而得到数列的极限为 $b$。
+
+> **补充说明**　奇、偶子列的极限各自满足 $u=2-1/(1+u)$，即 $u^2-u-1=0$。两者都为正，只能取同一正根。
+
+**教师注 1　压缩序列与 Cauchy 列**　由递推式，
+
+$$
+|b_{n+1}-b_n|=\left|1+\frac1{b_n}-1-\frac1{b_{n-1}}\right|
+=\frac1{b_nb_{n-1}}|b_n-b_{n-1}|.
+$$
+
+又 $b_nb_{n-1}=(1+1/b_{n-1})b_{n-1}=1+b_{n-1}>3/2$，故
+
+$$
+|b_{n+1}-b_n|\le\frac23|b_n-b_{n-1}|.\tag{2}
+$$
+
+满足（2）的序列称为压缩序列。令 $q=2/3$，则 $|b_{n+1}-b_n|\le q^{n-1}|b_2-b_1|$。对任意正整数 $m,n$，
+
+$$
+\begin{aligned}
+|b_{n+m}-b_n|
+&\le |b_{n+m}-b_{n+m-1}|+\cdots+|b_{n+1}-b_n|\\
+&\le(q^{n+m-2}+q^{n+m-3}+\cdots+q^{n-1})|b_2-b_1|\\
+&\le q^{n-1}(1+q+q^2+\cdots)|b_2-b_1|\\
+&=\frac{q^{n-1}}{1-q}|b_2-b_1|\longrightarrow0\quad(n\to\infty).
+\end{aligned}
+$$
+
+所以 $\{b_n\}$ 是 Cauchy 列，从而有极限。
+
+**教师注 2　Fibonacci 数列**　设 $F_1=F_2=1$，$F_{n+2}=F_{n+1}+F_n$（$n\in\mathbb N^+$），则
+
+$$
+\frac{F_{n+1}}{F_n}=\frac{F_n+F_{n-1}}{F_n}=1+\frac1{F_n/F_{n-1}}.
+$$
+
+由上例可知 $\displaystyle\lim_{n\to\infty}\frac{F_{n+1}}{F_n}=\frac{\sqrt5+1}{2}$。
+
+**原卷未限定初值时**
 
 > **补充解答**
 >

@@ -2,7 +2,7 @@
 slug: "12-oj-homework-05"
 title: "第五次作业（数组、动态存储与矩阵）"
 summary: "数组排序与归并、动态存储、矩阵与鞍点。"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-17"
 content_type: "reference"
 group: "homework"
 displayNumber: "07"
@@ -77,8 +77,6 @@ A–J 共 10 题。题意取自各 `.cpp` 顶部的题面注释；注释只给�
     }
  }
 ```
-
-[查看原始 A.cpp](https://drive.google.com/file/d/1_Q3-KMLGGktighhsDiC2USt9S9ZryW7C/view?usp=drivesdk)
 
 **补充解析**　两层循环固定比较 $\frac{n(n-1)}{2}$ 次，与输入顺序无关，时间 $O(n^2)$、额外空间 $O(n)$。若 `n` 可能远大于 20，应改成 `std::vector` 并把下标和值绑成 `std::pair<int,int>`，再按值降序排序；若还希望相同值按原下标升序排列，用 `std::stable_sort` 并保持输入时的下标次序，这一点和原程序的并列顺序不同。
 
@@ -218,44 +216,6 @@ int main() {
 */
 ```
 
-[查看原始 B.cpp](https://drive.google.com/file/d/1PtA72X324V_0CiAn8XLzs_RL0hWjT7Qu/view?usp=drivesdk)
-
-**补充解法**　两个数组已经升序。每次输出两个尚未处理元素中较小的一个，不再建第三个数组，也不需要重新排序。
-
-```cpp
-#include <iostream>
-#include <vector>
-
-int main() {
-    int cases;
-    if (!(std::cin >> cases)) return 0;
-    for (int t = 0; t < cases; ++t) {
-        int m, n;
-        std::cin >> m;
-        std::vector<int> a(m);
-        for (int& value : a) std::cin >> value;
-        std::cin >> n;
-        std::vector<int> b(n);
-        for (int& value : b) std::cin >> value;
-
-        int i = 0, j = 0;
-        std::cout << m + n;
-        while (i < m && j < n) {
-            if (a[i] <= b[j]) {
-                std::cout << ' ' << a[i++];
-            } else {
-                std::cout << ' ' << b[j++];
-            }
-        }
-        while (i < m) std::cout << ' ' << a[i++];
-        while (j < n) std::cout << ' ' << b[j++];
-        std::cout << '\n';
-    }
-}
-```
-
-优势是把归并的比较次数从 $O((m+n)^2)$ 降到 $O(m+n)$，并且不需要第三个数组，额外空间只有两个输入数组。适用条件是两个数组都已升序；若只保证「一段升序」或完全无序，应先用 `std::sort`，再归并或直接排序。
-
 ## C
 
 <!-- homework-topic: 用指针数组输出星期英文 -->
@@ -292,8 +252,6 @@ int main() {
     }
  }
 ```
-
-[查看原始 C.cpp](https://drive.google.com/file/d/1PeWhvIMGoVnTMW0PyF0PYJAP1FJV9Aru/view?usp=drivesdk)
 
 **补充解析**　`const char*` 与 `char* const` 的区别在 `const` 修饰谁：前者是「指向常量的指针」，指针可以指向别的字符串，但不能通过它改字符；后者是「常量指针」，指针本身不能改，指向的内容仍可写。字符串字面量存放在只读区，必须用前者。指针数组的每个元素只占一个指针大小，七个单词共享静态存储，不需要二维 `char` 数组逐字符拷贝。
 
@@ -375,8 +333,6 @@ int main() {
 }
 ```
 
-[查看原始 D.cpp](https://drive.google.com/file/d/11uPx464mnkzNqcgVf629FnmtcrecjJ97/view?usp=drivesdk)
-
 **补充解析**　矩阵第 `i` 行、第 `j` 列（`j<i`）的取值是 `i-j+1`：沿列向下每走一步加 1。副对角线 `a[i][n-1-i]` 的上半段（`i <= (n-1)/2`）全为 1，下半段从 2 开始逐格加 1，所以和随 `n` 变化，没有简单的线性公式：`n=3` 为 `1+1+3=5`，`n=4` 为 `1+1+2+4=8`，`n=5` 为 `1+1+1+3+5=11`。逐项累加即可，每个元素只填一次、只读常数次，时间与空间均为 $O(n^2)$。
 
 ## E
@@ -437,36 +393,6 @@ int main() {
 }
 ```
 
-[查看原始 E.cpp](https://drive.google.com/file/d/1Vwfx8XPVuvAKDrrt8Ifa7E7O9FQSPbgt/view?usp=drivesdk)
-
-**补充解法**　先读长度再分配数组，每组结束自动释放。扫描时只在遇到严格更小的值时更新下标，从而保留第一次出现的位置。
-
-```cpp
-#include <iostream>
-#include <vector>
-
-int firstMinimumIndex(const std::vector<int>& values) {
-    int best = 0;
-    for (int i = 1; i < static_cast<int>(values.size()); ++i) {
-        if (values[i] < values[best]) best = i;
-    }
-    return best;
-}
-
-int main() {
-    int n;
-    while (std::cin >> n) {
-        std::vector<int> values(n);
-        for (int& value : values) std::cin >> value;
-
-        const int index = firstMinimumIndex(values);
-        std::cout << values[index] << ' ' << index << '\n';
-    }
-}
-```
-
-优势是把「分配—使用—释放」压缩进每组的作用域，异常或提前 `continue` 也不会漏掉释放；`<` 与 `<=` 的选择就是「第一次」与「最后一次」的分界。适用条件是 `n >= 1`；`n == 0` 时没有最小元素，题面未定义，这段代码同样会读取 `values[0]`，需要自行加保护。
-
 ## F
 
 <!-- homework-topic: 有序数组插入并挤出最大数 -->
@@ -524,8 +450,6 @@ int main() {
     cout<<endl;
 }
 ```
-
-[查看原始 F.cpp](https://drive.google.com/file/d/1KLH_8WUQvlOFWYBfEGn7bwOV7k2ylbVB/view?usp=drivesdk)
 
 **补充解析**　移位必须从右往左：若先写 `a[i+1]=a[i]`，`a[i]` 刚被写入就会在下一步覆盖 `a[i+1]` 的原值，整段变成同一个数。正确顺序下，每个元素只移动一次，时间 $O(n)$、额外空间 $O(1)$。当 `k` 大于所有元素时，正确语义应是「丢弃 k、数组不变」，而代码因为 `i==n` 也恰好不改数组，只是没有提示；若题面允许这种输入，应显式说明。
 
@@ -615,44 +539,6 @@ int main() {
  */
 ```
 
-[查看原始 G.cpp](https://drive.google.com/file/d/1fEYI62vj8HOWr-cVT58r86S-5qP_W_OE/view?usp=drivesdk)
-
-**补充解法**　按原题样例筛选随机状态本身的两位数。用动态数组保存本组结果，只在程序开始时把随机状态设为零。
-
-```cpp
-#include <algorithm>
-#include <iostream>
-#include <vector>
-
-void printArray(const std::vector<int>& values) {
-    for (std::size_t i = 0; i < values.size(); ++i) {
-        if (i > 0) std::cout << ' ';
-        std::cout << values[i];
-    }
-    std::cout << '\n';
-}
-
-int main() {
-    long long state = 0;
-    int n;
-    while (std::cin >> n) {
-        std::vector<int> values(n);
-        for (int& value : values) {
-            do {
-                state = (25173 * state + 13849) % 65536;
-            } while (state < 10 || state > 99);
-            value = static_cast<int>(state);
-        }
-
-        printArray(values);
-        std::reverse(values.begin(), values.end());
-        printArray(values);
-    }
-}
-```
-
-优势是筛选条件直接写在 `do-while` 里，读起来就是「一直取，直到取到两位数」；`std::reverse` 原地逆置，省掉第二块数组。适用条件是题面确实要求所有元素为两位数；若题面只要求 `1–2` 位（即允许 0–9），把条件改成 `state > 99` 即可。
-
 ## H
 
 <!-- homework-topic: Fibonacci 数列前 n 项中的素数 -->
@@ -715,47 +601,6 @@ int main() {
 }
 ```
 
-[查看原始 H.cpp](https://drive.google.com/file/d/1HT_HC5lF5MEL_zq6v3KumjtS7dPnawW9/view?usp=drivesdk)
-
-**补充解法**　用 `vector<long long>` 控制生命周期，把生成过程单独做成题面要求的 `fibonacci` 函数，先处理 `n < 2` 的边界，再把试除条件写成除法形式。
-
-```cpp
-#include <iostream>
-#include <vector>
-
-bool isPrime(long long value) {
-    if (value < 2) return false;
-    for (long long d = 2; d <= value / d; ++d) {
-        if (value % d == 0) return false;
-    }
-    return true;
-}
-
-std::vector<long long> fibonacci(int n) {
-    std::vector<long long> fib(n, 1);
-    for (int i = 2; i < n; ++i) fib[i] = fib[i - 1] + fib[i - 2];
-    return fib;
-}
-
-int main() {
-    int n;
-    while (std::cin >> n) {
-        if (n <= 0) {
-            std::cout << '\n';
-            continue;
-        }
-        const std::vector<long long> fib = fibonacci(n);
-
-        for (long long value : fib) {
-            if (isPrime(value)) std::cout << value << ' ';
-        }
-        std::cout << '\n';
-    }
-}
-```
-
-优势有三点：`vector(n, 1)` 直接把前两项填成 1，`n = 1` 时也不会越界；`long long` 把可表示范围推到第 92 项；`d <= value / d` 在数值扩大后仍不会因 `d * d` 溢出而误判。它还补出了题面要求的 `fibonacci` 函数——本地代码把生成过程直接写在 `main` 里，提交时按原型单独实现更稳妥。适用条件是 `n <= 92`；超过后 Fibonacci 项本身溢出，需要改用大整数或只判前 92 项。核对：`n=1`、`n=2` 都只输出一个换行（前两项都是 1，不是素数），`n=6` 输出 `2 3 5 `。
-
 ## I
 
 <!-- homework-topic: 统计两个 3×4 矩阵对应位置相等的元素个数 -->
@@ -801,8 +646,6 @@ int main() {
     cout<<count<<endl;
 }
 ```
-
-[查看原始 I.cpp](https://drive.google.com/file/d/1UWtN_DcvCGU2e5oyiwuVr-0mBbIZXtN1/view?usp=drivesdk)
 
 **补充解析**　「对应位置」意味着两个矩阵必须使用同一套行列编号，读入顺序也必须一致：都是先行后列、从 `(0,0)` 到 `(2,3)`。若把第二张矩阵按列优先读入，比较的就不是同一位置了。12 个元素只比较一次，时间 $O(1)$。
 
@@ -946,61 +789,6 @@ int main() {
 
 */
 ```
-
-[查看原始 J.cpp](https://drive.google.com/file/d/1X3gm-U-fQMf_zeNQ53Fkbx62TS7DBQxC/view?usp=drivesdk)
-
-**补充解法**　读矩阵时同步求出各行最大值、各列最小值，再按行优先寻找第一个同时等于两者的元素。
-
-```cpp
-#include <algorithm>
-#include <iostream>
-#include <limits>
-#include <utility>
-#include <vector>
-
-std::pair<int, int> firstSaddle(
-    const std::vector<std::vector<int>>& matrix,
-    const std::vector<int>& rowMax,
-    const std::vector<int>& colMin
-) {
-    const int n = static_cast<int>(matrix.size());
-    for (int row = 0; row < n; ++row) {
-        for (int col = 0; col < n; ++col) {
-            const int value = matrix[row][col];
-            if (value == rowMax[row] && value == colMin[col]) {
-                return {row, col};
-            }
-        }
-    }
-    return {-1, -1};
-}
-
-int main() {
-    int n;
-    while (std::cin >> n) {
-        std::vector<std::vector<int>> matrix(n, std::vector<int>(n));
-        std::vector<int> rowMax(n, std::numeric_limits<int>::lowest());
-        std::vector<int> colMin(n, std::numeric_limits<int>::max());
-        for (int row = 0; row < n; ++row) {
-            for (int col = 0; col < n; ++col) {
-                int& value = matrix[row][col];
-                std::cin >> value;
-                rowMax[row] = std::max(rowMax[row], value);
-                colMin[col] = std::min(colMin[col], value);
-            }
-        }
-
-        const auto [row, col] = firstSaddle(matrix, rowMax, colMin);
-        if (row == -1) {
-            std::cout << "没有鞍点\n";
-        } else {
-            std::cout << row << ' ' << col << '\n';
-        }
-    }
-}
-```
-
-优势是把「逐格重扫整行整列」变成两次线性扫描：求行最大值、列最小值各 $O(n^2)$，最后判定 $O(n^2)$，总计 $O(n^2)$，额外空间 $O(n^2)$（存矩阵）加 $O(n)$（两张表）。适用条件是只输出第一个鞍点；若要全部输出，把 `return` 换成「记录后继续扫描」即可。核对：`5 6 7 / 4 5 6 / 3 4 5` 输出 `2 2`；全 1 矩阵输出 `0 0`；`2 1 3 / 1 3 2 / 3 2 1` 输出 `没有鞍点`。
 
 ## 方法小结
 

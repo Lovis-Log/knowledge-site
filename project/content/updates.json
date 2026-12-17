@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-17",
+    "version": "1.13.2",
+    "features": [],
+    "content": [
+      {
+        "title": "C++ 作业精简了解析，原件可从每组作业的「来源」打开 / Shorter C++ homework explanations with original files under Sources",
+        "href": "/books/campus-cpp-programming/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "数学分析新增反常积分、定积分的物理应用与近似计算，课堂测验 1 补入教师解答 / Added improper integrals, physical applications, numerical integration and instructor solutions for Calculus Quiz 1",
+        "href": "/books/campus-mathematical-analysis/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "基础物理补全气体动理论，新增热力学第一定律和第 11 次作业 / Completed kinetic theory and added the first law of thermodynamics and Physics Homework 11",
+        "href": "/books/campus-basic-physics/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "线性代数与解析几何新增复习讲义和期末 A 卷，逐题附教师解答 / Added linear algebra review notes and Final Exam A with instructor solutions",
+        "href": "/books/campus-linear-algebra-analytic-geometry/",
+        "kind": "更新 / Updated"
+      }
+    ]
+  },
+  {
     "date": "2026-12-15",
     "version": "1.13.1",
     "features": [

@@ -2,7 +2,7 @@
 slug: "13-oj-midterm-review"
 title: "期中考试复盘（日期、数位与素数）"
 summary: "工作日、数位统计、校验码与回文素数。"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-17"
 content_type: "reference"
 group: "homework"
 displayNumber: "08"
@@ -86,8 +86,6 @@ int main() {
 }
 ```
 
-[查看原始 A.cpp](https://drive.google.com/file/d/1pMW1vGGwMQU4ivEi3vhIrSfuiC6MpLgr/view?usp=drivesdk)
-
 **补充解析**　任意连续 7 天恰好包含 5 个工作日，所以可以整周整周地跳。设 `q = (k-1)/5`，先前进 `7q` 天、扣掉 `5q` 个工作日，剩下的 `k-5q` 在 1 到 5 之间，再逐日走最多 7 天。这样时间从 $O(k)$ 降到 $O(1)$，且跳过的都是完整周期，星期的相对位置不变。保留「至少剩 1 个」是为了让最后一步仍然逐日判断，起始日在周末时不会多算或少算。
 
 ## B
@@ -146,8 +144,6 @@ int main() {
     }
 }
 ```
-
-[查看原始 B.cpp](https://drive.google.com/file/d/1vByevcDNy1203YRlDyXkT6UBDarIzYzS/view?usp=drivesdk)
 
 **补充解析**　数位编号从右往左，等价于「个位是第 1 位」，所以第一次取 `n%10` 就累加到 `odd`。若从高位往左编号，奇偶会整体错位，结论完全不同；题目特意规定方向，就是为了避免歧义。`int` 上限约 `2.1e9`，而 `[1,10^6]` 内平衡数的总和可达 `10^11` 量级，`sum` 必须用 `long long`。
 
@@ -213,8 +209,6 @@ int main() {
     }
 }
 ```
-
-[查看原始 C.cpp](https://drive.google.com/file/d/1l6USkQBU0RP0qx_p7kucUhEua-L9q_gg/view?usp=drivesdk)
 
 **补充解析**　把等价关系写全：设 $S(n)$ 为各位数字之和，则
 
@@ -295,8 +289,6 @@ int main() {
 }
 ```
 
-[查看原始 D.cpp](https://drive.google.com/file/d/1UuBkG5bjt_evKJS9BdB6zyrbfhiiqwNs/view?usp=drivesdk)
-
 **补充解析**　加权和 `167` 的来源可以逐项核对：
 
 $$
@@ -358,8 +350,6 @@ int main() {
     }
 }
 ```
-
-[查看原始 E.cpp](https://drive.google.com/file/d/1Hu_U7dyCxbSTBMrem4TrIb6vV-mcpht6/view?usp=drivesdk)
 
 **补充解析**　从低位向高位扫描时，每遇到一次「数字变化」就新开一段，变化次数加 1 就是总段数，所以初值取 1。`maxlen` 要在每次 `len` 变化之后更新，而不是只在新开段时更新；否则最后一段若最长就会被漏掉。整个过程只看一遍数字，时间与位数成正比。
 
@@ -433,8 +423,6 @@ int main() {
     }
 }
 ```
-
-[查看原始 F.cpp](https://drive.google.com/file/d/1g0SdoJEeWM8qS708iztMf30WBMQNXqOQ/view?usp=drivesdk)
 
 **补充解析**　偶数位回文必被 11 整除，理由与「11 的整除判别法」相同：设回文有 $2k$ 位，从右往左第 $j$ 位与第 $2k+1-j$ 位相等，交错相加的差值为 0。因此除了 11 本身，偶数位回文中没有素数；枚举时可以直接跳过，剩下的只有奇数位候选。这条性质也解释了为什么回文素数表很短。
 

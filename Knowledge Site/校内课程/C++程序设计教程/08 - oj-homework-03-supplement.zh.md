@@ -2,7 +2,7 @@
 slug: "08-oj-homework-03-supplement"
 title: "第 3 次作业补充（日期、字符与过程模拟）"
 summary: "日期计算、字符处理和逐步模拟。"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-17"
 content_type: "reference"
 group: "homework"
 displayNumber: "03"
@@ -75,8 +75,6 @@ int main() {
 }
 ```
 
-[查看原始 A.cpp](https://drive.google.com/file/d/18fNvhfaVVoL_nvXgo208ngCrZGfdl2pL/view?usp=drivesdk)
-
 ## B
 
 <!-- homework-topic: 符号三角形（C++ 程序设计基础 2.4.12） -->
@@ -130,8 +128,6 @@ int main () {
     }
 }
 ```
-
-[查看原始 B.cpp](https://drive.google.com/file/d/1jM_rdYVtJaqWMce0TxC1LiGrKkUgDECq/view?usp=drivesdk)
 
 ## C
 
@@ -224,8 +220,6 @@ cout << s; // 输出变成 "BCD"
 */
 ```
 
-[查看原始 C.cpp](https://drive.google.com/file/d/1tVPEsOCfUfhsO1x4u10ZB2hIAIbJ77IY/view?usp=drivesdk)
-
 ## D
 
 <!-- homework-topic: 计算日期间隔天数 -->
@@ -293,8 +287,6 @@ int main() {
      }
 }
 ```
-
-[查看原始 D.cpp](https://drive.google.com/file/d/19EnRgdglsNKSMoNTYUr_bGmw8kUZy1au/view?usp=drivesdk)
 
 ## E
 
@@ -393,8 +385,6 @@ int main() {
 */
 ```
 
-[查看原始 E.cpp](https://drive.google.com/file/d/1jIJQYMo8jpUjkKzfu9SyuHJGxSo4isJ_/view?usp=drivesdk)
-
 ## F
 
 <!-- homework-topic: 弹跳模拟 -->
@@ -414,30 +404,6 @@ int main() {
 **缺陷（计数未按组重置）**　`int count=1;` 写在 `while` 外面，第二组开始就会接着上一组的次数继续加。实测先输入 `10 0.7` 再输入 `1 0.5`：第一组输出 `33.11` / `14`，第二组输出 `1.94` / `18`——`1 0.5` 单独运行只输出 `1.94` / `5`，多出来的 13 正是上一组的计数。总高度 `H` 是在循环体内定义的，不受影响。
 
 **边界**　初始高度不大于 `0.1` 时一次反弹都不算，输出 `h0` 和 1。弹性系数不小于 1 时高度不衰减，`h0` 永远大于 `0.1`，循环不终止——题面默认系数小于 1。
-
-**补充解法**　每组重新初始化计数，并把停止条件写成「当前高度不小于 0.1 时继续弹」，与题面「小于 0.1 停止」逐字对应。注意这一版在弹起高度恰好等于 `0.1` 时会再多弹一次，与主版本的 `h0 > 0.1` 相差一次；浮点数据几乎不会落在这一点上，若题面明确「等于也停」则仍用 `>`。
-
-```cpp
-#include <iomanip>
-#include <iostream>
-
-int main() {
-    double height, ratio;
-    std::cout << std::fixed << std::setprecision(2);
-
-    while (std::cin >> height >> ratio) {
-        double totalHeight = height;
-        int hits = 1;
-        while (height >= 0.1) {
-            height *= ratio;
-            totalHeight += height;
-            ++hits;
-        }
-
-        std::cout << totalHeight << '\n' << hits << '\n';
-    }
-}
-```
 
 **补充要点**　题目样例确定了累计口径。若求球实际经过的总路程，每次弹起后的下落也计入，公式是 `h0 + 2 × 弹起高度之和`，样例会得到 `56.21`。
 
@@ -465,8 +431,6 @@ int main() {
 
 //注意弹跳总高度不要加下落的高度
 ```
-
-[查看原始 F.cpp](https://drive.google.com/file/d/1kQrp5ECmUqbXOSo6xLNF_QnJam1y4Bgg/view?usp=drivesdk)
 
 ## 方法小结
 

@@ -2,7 +2,7 @@
 slug: "11-oj-homework-03"
 title: "第三次作业（函数、递推与搜索）"
 summary: "函数、递推、组合数、搜索与字典序。"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-17"
 content_type: "reference"
 group: "homework"
 displayNumber: "06"
@@ -56,8 +56,6 @@ int main() {
     }
 }
 ```
-
-[查看原始 A.cpp](https://drive.google.com/file/d/1PYwOb-pI9-FRGk85TzZcJ3ocZVGiHrVz/view?usp=drivesdk)
 
 **补充解析**　分母只在 `x = 0` 处为零。`sh` 是奇函数且严格递增，`sh(2x) = -sh(3x)` 当且仅当 `2x = -3x`，即 `x = 0`；其余情况下两项同号，分母不为零。浮点溢出的临界值比想象中小：分子是 `sh(1+sh x)`，而 `sh x ≈ e^x/2`，所以 `x` 刚超过约 7.3 时 `exp(sh x)` 就已经超出 `double` 上限，输出 `inf`（实测 `x=8` 即如此）；`x` 增至约 236 时分母也溢出，`inf/inf` 得 `nan`（实测 `x=300`）；`x` 为绝对值较大的负数时同样先溢出成 `inf`。这些极端值是否需要处理，取决于题面给出的 `x` 范围。
 
@@ -207,48 +205,6 @@ int main() {
 */
 ```
 
-[查看原始 B.cpp](https://drive.google.com/file/d/1I0WGxlWNxLiPobkOabg-beM5PcLzBUwg/view?usp=drivesdk)
-
-**补充解法**　随算随查。只有乘法与累加均未超过 `INT_MAX` 才继续，三个原题样例的输出与题面一致。按公式有定义的输入范围处理。
-
-```cpp
-#include <climits>
-#include <iomanip>
-#include <iostream>
-
-bool addPowers(int last, int exponent, long long& total) {
-    for (long long base = 1; base <= last; ++base) {
-        long long term = 1;
-        for (int i = 0; i < exponent; ++i) {
-            if (term > INT_MAX / base) return false;
-            term *= base;
-        }
-
-        if (total > INT_MAX - term) return false;
-        total += term;
-    }
-    return true;
-}
-
-int main() {
-    int m, n, p;
-    std::cout << std::fixed << std::setprecision(4);
-    while (std::cin >> m >> n >> p) {
-        long long numerator = 0;
-        long long denominator = 0;
-        if (!addPowers(m, 1, numerator) || !addPowers(n, 3, numerator)
-            || !addPowers(p, 5, denominator)) {
-            std::cout << "Overflow\n";
-            continue;
-        }
-
-        std::cout << static_cast<double>(numerator) / denominator << '\n';
-    }
-}
-```
-
-优势在于「先判后算」：`term > INT_MAX / base` 保证本次乘法不会越界，`total > INT_MAX - term` 保证本次加法不会越界，判断本身就发生在溢出之前，不依赖事后比较。适用条件是题面只要求判断是否超过 `INT_MAX`；若题面改成 `long long` 上限，同样的写法把边界换成 `LLONG_MAX` 即可。三个和互不干扰，可以在同一个累加器外按顺序调用。
-
 ## C
 
 <!-- homework-topic: 算数游戏 -->
@@ -377,8 +333,6 @@ int main() {
 }
 ```
 
-[查看原始 C.cpp](https://drive.google.com/file/d/1kscGOO8DVAgNUNa4E0G_35YRgUx45sUR/view?usp=drivesdk)
-
 **补充解析**　这个发生器不是「随便凑的」：模数 `65536 = 2^16`，增量 `13849` 为奇数，乘数 `25173 ≡ 1 (mod 4)`，正好满足满周期条件（Hull–Dobell 定理），因此 65536 个状态互不相同，在重复之前会取遍 `0..65535`。这保证了「筛到符合难度的数」一定会结束：难度 1 需要 `r ≤ 9`，一个周期内至少出现 10 次；除法还额外要求整除，最坏情况下也只是多扫几轮，不会死循环。代价是难度 1、除法时单题可能消耗成千上万次递推，但总量仍在常数级。
 
 ## D
@@ -434,42 +388,6 @@ int main() {
 }
 ```
 
-[查看原始 D.cpp](https://drive.google.com/file/d/1asaJ0xJycF5a_tkTlN8vYh5MvGi-VYuw/view?usp=drivesdk)
-
-**补充解法**　按标准勒让德公式补回乘数 `x`，保留递归并缓存每一阶的结果。每次输入重新建表，复杂度由指数级降到 $O(n)$。
-
-```cpp
-#include <iomanip>
-#include <iostream>
-#include <optional>
-#include <vector>
-
-using Memo = std::vector<std::optional<double>>;
-
-double legendre(int n, double x, Memo& memo) {
-    if (n == 0) return 1.0;
-    if (n == 1) return x;
-    if (memo[n]) return *memo[n];
-
-    const double previous = legendre(n - 1, x, memo);
-    const double earlier = legendre(n - 2, x, memo);
-    memo[n] = ((2.0 * n - 1.0) * x * previous - (n - 1.0) * earlier) / n;
-    return *memo[n];
-}
-
-int main() {
-    double x;
-    int n;
-    std::cout << std::fixed << std::setprecision(2);
-    while (std::cin >> x >> n) {
-        Memo memo(n + 1);
-        std::cout << legendre(n, x, memo) << '\n';
-    }
-}
-```
-
-优势有两处：一是把重复子问题只算一次，$T(n)=T(n-1)+T(n-2)$ 从斐波那契级增长降为 $O(n)$；二是 `x` 参与乘法，$P_2(2)=5.50$ 与标准定义一致。适用条件是 `n` 从 0 起、`n` 不太大（`n` 可达上千时递归深度可能爆栈，此时改用迭代更稳）。核对：`x=2,n=0` → `1.00`；`n=1` → `2.00`；`n=2` → `5.50`；`n=3` → `17.00`（$P_3(2)=(5\cdot8-3\cdot2)/2=17$）。
-
 ## E
 
 <!-- homework-topic: 猜数游戏 -->
@@ -516,8 +434,6 @@ int main() {
     }
 }
 ```
-
-[查看原始 E.cpp](https://drive.google.com/file/d/1nZRqZi-AWtTmBxpqF7qp5CMqJ1ixbYNQ/view?usp=drivesdk)
 
 **补充解析**　每轮把候选数至少压掉一半，区间长度从 1000 开始依次为 1000、500、250、125、63、32、16、8、4、2、1，所以最多 10 次。`(low+high)/2` 在 `low+high ≤ 2000` 时不会溢出；若把范围扩大到接近 `INT_MAX`，应写成 `low + (high - low) / 2`。猜中即 `break`，是因为 `k == 0` 时再调整区间已无意义；若漏掉 `break`，会重复猜同一个边界值。
 
@@ -568,37 +484,6 @@ int main() {
     }
 }
 ```
-
-[查看原始 F.cpp](https://drive.google.com/file/d/19VQOkMIlfF2wPFkmbS-Ltb4BDRkllOvz/view?usp=drivesdk)
-
-**补充解法**　用第 1 天的真实价格初始化最低价。每天先计算用此前最低价买入的收益，再更新最低价。
-
-```cpp
-#include <algorithm>
-#include <iostream>
-
-int main() {
-    int cases;
-    if (!(std::cin >> cases)) return 0;
-    for (int i = 0; i < cases; ++i) {
-        long long lowest;
-        std::cin >> lowest;
-        long long best = 0;
-
-        for (int day = 2; day <= 7; ++day) {
-            long long price;
-            std::cin >> price;
-
-            best = std::max(best, price - lowest);
-            lowest = std::min(lowest, price);
-        }
-
-        std::cout << best << '\n';
-    }
-}
-```
-
-优势是去掉了哨兵：最低价来自真实输入，不存在「首日价格高于哨兵」的漏洞；先算收益再更新最低价，也保证不会用当天的价格买、当天的价格卖。适用条件是确实只有 7 天且必须先买后卖；天数一改，把循环上界换成实际天数即可。
 
 ## G
 
@@ -703,8 +588,6 @@ int Fabricate(int m, int n) {
 */
 ```
 
-[查看原始 G.cpp](https://drive.google.com/file/d/1ZKNe4mQKmscTpTbop6bg9dr3ff8Q8RiG/view?usp=drivesdk)
-
 **补充解析**　`multi` 里的 `for(n;n<=m;n++)` 直接拿形参当循环变量，语法上可行但会改掉实参的副本，可读性差；`fabricate` 先算出 `m!/(m-n)!` 和 `n!` 两个大乘积再相除，是最容易溢出的写法。组合数的结果增长也很快：`C(67,33)` 已超过 `long long`，所以「最终值装得下」并不代表中间量装得下。实测原程序对 `33 16` 输出 `369640`，而正确值是 `1166803110`——分子连乘在 `long long` 内已经回绕。若题面只给小的 `m`，原写法能过；否则应改成上面的边乘边除。
 
 ## H
@@ -779,45 +662,6 @@ int main() {
 }
 ```
 
-[查看原始 H.cpp](https://drive.google.com/file/d/1Xi2mEDjUN0tEns6MJdQePQ1IZouCAXm5/view?usp=drivesdk)
-
-**补充解法**　先筛出素数，再一次性标出「美素数」，用前缀和把每组查询降到 O(1)。
-
-```cpp
-#include <iostream>
-#include <vector>
-
-int main() {
-    const int LIMIT = 1000000;
-    std::vector<bool> isPrime(LIMIT + 1, true);
-    isPrime[0] = isPrime[1] = false;
-    for (int i = 2; i * i <= LIMIT; ++i) {
-        if (!isPrime[i]) continue;
-        for (int j = i * i; j <= LIMIT; j += i) isPrime[j] = false;
-    }
-
-    std::vector<int> prefix(LIMIT + 1, 0);
-    for (int n = 1; n <= LIMIT; ++n) {
-        int digitSum = 0;
-        for (int t = n; t > 0; t /= 10) digitSum += t % 10;
-        const bool beautiful = isPrime[n] && digitSum <= LIMIT && isPrime[digitSum];
-        prefix[n] = prefix[n - 1] + (beautiful ? 1 : 0);
-    }
-
-    int cases;
-    if (!(std::cin >> cases)) return 0;
-    for (int i = 1; i <= cases; ++i) {
-        int left, right;
-        std::cin >> left >> right;
-        const int total = (right >= 1 ? prefix[right] : 0)
-                        - (left - 1 >= 1 ? prefix[left - 1] : 0);
-        std::cout << "Case #" << i << ": " << total << '\n';
-    }
-}
-```
-
-优势是把「判素数」和「数位和」的重复工作移到预处理，`T` 再大也只付一次 $O(R\log\log R)$ 的筛法代价；适用条件是 `R ≤ 10^6`（上界可改，代价是内存与预处理时间同比增长）。数位和最大为 `9 × 6 = 54`，远小于 `LIMIT`，所以 `isPrime[digitSum]` 一定在表内。核对：`[1,100]` 给 14，`[2,2]` 给 1，`[3,19]` 给 4（命中的是 3、5、7、11；13、17、19 的数位和 4、8、10 都不是素数）。
-
 ## I
 
 <!-- homework-topic: 寻找不同数字组合个数 -->
@@ -878,8 +722,6 @@ int main() {
     }
 }
 ```
-
-[查看原始 I.cpp](https://drive.google.com/file/d/1vjdCccuxmG9FLzDFT77zbvr6PMYftlMa/view?usp=drivesdk)
 
 **补充解析**　把「按位数构造」写成公式，可以逐项核对 `n = 10` 的累计：
 
@@ -1015,50 +857,6 @@ int main() {
 }
 */
 ```
-
-[查看原始 J.cpp](https://drive.google.com/file/d/1dkBL0eerD4u4ojGFO5P8jrQQpsqUuOk_/view?usp=drivesdk)
-
-**补充解法**　先数当前十进制前缀覆盖的整数，再整棵跳过或进入下一层。端点用 64 位整数，覆盖原代码使用的 32 位输入范围。
-
-```cpp
-#include <algorithm>
-#include <iostream>
-
-long long subtreeSize(long long prefix, int n) {
-    long long size = 0;
-    long long first = prefix;
-    long long pastLast = prefix + 1;
-    const long long limit = static_cast<long long>(n) + 1;
-    while (first < limit) {
-        size += std::min(pastLast, limit) - first;
-        first *= 10;
-        pastLast *= 10;
-    }
-    return size;
-}
-
-int main() {
-    int n, k;
-    while (std::cin >> n >> k) {
-        long long prefix = 1;
-        --k;
-
-        while (k > 0) {
-            const long long size = subtreeSize(prefix, n);
-            if (k >= size) {
-                ++prefix;
-                k -= size;
-            } else {
-                prefix *= 10;
-                --k;
-            }
-        }
-        std::cout << prefix << '\n';
-    }
-}
-```
-
-优势是把「第几个」换算成 0 基下标：`k == 0` 表示当前节点就是答案，于是不必在每层单独判断 `k == 1`，循环条件也更直接。适用条件仍是 `1 <= k <= n`；若越界，`prefix` 会一直加到 `n+1` 而循环不停止。核对：`n=13,k=1` → `1`；`k=5` → `13`；`k=6` → `2`；`k=13` → `9`。
 
 ## 方法小结
 

@@ -2,7 +2,7 @@
 slug: "16-final-review-classroom"
 title: "总复习（一）· 课堂习题"
 summary: "14 道复习课习题与解析，覆盖求值顺序、循环、递归、函数指针和结构体数组。"
-updatedAt: "2026-12-14"
+updatedAt: "2026-12-17"
 content_type: "reference"
 group: "homework"
 displayNumber: "11"
@@ -13,8 +13,6 @@ sources: [{"kind": "article", "title": "复习课课堂习题原图", "url": "ht
 14 道课堂习题按原图顺序编号。原图中的题 8 附有填空提示和运行结果，本篇其余答案为补充解答。补充内容统一放在引用块中。
 
 ## 题 1　`++x || ++y` 之后 y 的值
-
-[原题图](https://drive.google.com/file/d/11M6BJv9o0VXzgnE58gDD7WF8R9SxNKdy/view?usp=drivesdk)
 
 **题目**：执行下列语句后，y 的值是（　）。
 
@@ -53,8 +51,6 @@ x=y=2;  ++x || ++y;
 
 ## 题 2　连续赋值与后置自减
 
-[原题图](https://drive.google.com/file/d/17ffPL85dyowLRoggVOVAtwBBVSfbtTDT/view?usp=drivesdk)
-
 **题目**：设变量定义 `int x = 6, y, z;`，执行语句 `y = z = x--; y = x == z;` 后变量 y 的值是：
 
 ```cpp
@@ -81,8 +77,6 @@ y = x == z;     // 5 == 6 为假，得 0 赋给 y
 
 ## 题 3　条件运算符的右结合
 
-[原题图](https://drive.google.com/file/d/1e6NSVBO8e2KtEldbR423xpoFW2gQni4I/view?usp=drivesdk)
-
 **题目**：`int a=2014, b=2013, c=2012, d=2011;` 则以下条件表达式的值为（　）。
 
 ```cpp
@@ -102,8 +96,6 @@ a < b ? a : c < d ? c : d
 > **易错点**：误按左结合算成 `(a < b ? a : c) < d ? c : d`。这条路会先得 c=2012，再判断 `2012 < 2011` 为假，仍取 d，答案巧合相同，但推导过程是错的。
 
 ## 题 4　do-while 与 switch 的叠加
-
-[原题图](https://drive.google.com/file/d/1tRRPd6MqmN1g8KnUvPkZaY-ggEBrXc5-/view?usp=drivesdk)
 
 **程序**：
 
@@ -153,8 +145,6 @@ void main()
 
 ## 题 5　continue 与累加
 
-[原题图](https://drive.google.com/file/d/1jqlzUFnvFtFow3IEBExOEdNZlHkMFy78/view?usp=drivesdk)
-
 **程序**：
 
 ```cpp
@@ -189,8 +179,6 @@ void main()
 > **易错点**：把和单独算成一行；把 19 之后误算进 21 或漏掉 1。
 
 ## 题 6　do-while 求各位数字之和
-
-[原题图](https://drive.google.com/file/d/1lajgex-7jZyZYXRxrE-YJas3Vp-xzmC5/view?usp=drivesdk)
 
 **程序**：
 
@@ -227,8 +215,6 @@ int main()
 > **关键结论**：传入 0 时循环仍执行一次，返回 0，结果正确；传入负数会得到负的「各位和」（如 -5 得 -5），题目假定非负。
 
 ## 题 7　递归输出二进制
-
-[原题图](https://drive.google.com/file/d/1JCZI-3yo9Y10qhPScNtW_xYLWcs7Pzfa/view?usp=drivesdk)
 
 **程序**：
 
@@ -269,8 +255,6 @@ int main()
 > **易错点**：把两句顺序调换（先输出后递归）会得到反序的 10011。
 
 ## 题 8　哥德巴赫猜想（填空）
-
-[原题图](https://drive.google.com/file/d/1bxCWOjt0pcjSB7HG-6JknBfo4mx3fp5k/view?usp=drivesdk)
 
 **题目**：以下程序验证哥德巴赫猜想：一个不小于 6 的偶数可以表示为两个素数之和，如 6=3+3，8=3+5，10=3+7。程序的一次运行结果如下，请在划线部分填入恰当的语句，使程序完整。
 
@@ -358,8 +342,6 @@ int main()
 
 ## 题 9　函数指针数组
 
-[原题图](https://drive.google.com/file/d/1uAFBjI06yEzGMNDyy_IEqnV10XsORBW0/view?usp=drivesdk)
-
 **程序**：
 
 ```cpp
@@ -423,8 +405,6 @@ float execute(___(3)___)
 
 ## 题 10　指针参数与指针引用
 
-[原题图](https://drive.google.com/file/d/1SREoDDtck7SAFWj2yDQ_70gfYAFcLaCV/view?usp=drivesdk)
-
 **程序**：
 
 ```cpp
@@ -475,8 +455,6 @@ void func(int *t1, int *t2, int *&rt)
 > - 顺带留意：本题 `rt = t1` 指向没变，所以形参用不用引用，输出完全一样。引用真正起作用的情形是把 rt 指向 t2，那时 p 会跟着改指向，`*p` 的结果才不同。
 
 ## 题 11　递归求 pₙ(x)（填空）
-
-[原题图](https://drive.google.com/file/d/1-6_-aI-Pi0XZ02KaZp4uGOpGOJupv_sK/view?usp=drivesdk)
 
 **题目**：编写程序，从键盘输入 x 和 n 的值，使用递归函数求 pₙ(x) 的值。
 
@@ -534,8 +512,6 @@ double p( double x, int n )
 
 ## 题 12　字符数组截断
 
-[原题图](https://drive.google.com/file/d/1mLgR7pAQlvrco2jv0Vti-DjD9iMgv-7g/view?usp=drivesdk)
-
 **程序**：
 
 ```cpp
@@ -577,8 +553,6 @@ void main()
 
 ## 题 13　二维数组与指针下标
 
-[原题图](https://drive.google.com/file/d/1S_EJK7jvLXmnBuM55IhaoS6KxvnU2dQ4/view?usp=drivesdk)
-
 **程序**：
 
 ```cpp
@@ -616,8 +590,6 @@ void main()
 > - 以为每行会换行。
 
 ## 题 14　索引数组排序结构数组（填空）
-
-[原题图](https://drive.google.com/file/d/1fLd5bifxrf0naNNPIOU-3-mdsjq4466T/view?usp=drivesdk)
 
 **题目**：以下程序的功能是利用索引数组对结构数组以某一成员的 score 为关键字按升序排序。请将程序补充完整。
 
