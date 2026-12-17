@@ -14,9 +14,7 @@ sources:
 
 **来源**　课后作业
 
-ddl 26.10.11 ｜ A–H 共 8 题
-
-题意按 `0catalog` 的题名与本地 `.cpp` 还原；题面没有给出、又会影响提交的部分在每题末尾标为 **待确认**。
+截止 2026-10-11 ｜ A–H 共 8 题
 
 ## A
 
@@ -29,23 +27,10 @@ ddl 26.10.11 ｜ A–H 共 8 题
 > `Not a triangle` / `Equilateral triangle` / `Isosceles triangle` / `Right triangle` / `Scalene triangle`。
 >
 > `3 4 5` 输出 `Right triangle`，`1 2 3` 输出 `Not a triangle`。
+>
+> *根据代码整理，原题暂缺*
 
-**思路**　先用三角形不等式排除退化情形，再按优先级分类。等边也满足等腰条件，所以等边必须先判。
-
-**关键步骤**
-
-- `a+b<=c || a+c<=b || b+c<=a` 一条语句排掉共线与退化，三种配对都要写，因为输入不保证 `c` 最大。
-- 分类用 `else if` 链，保证每组只输出一个类别。
-- 直角判定要枚举「谁是斜边」三种情况，同样是因为边长无序。
-- 等腰分支写成 `a==b&&c!=a || a==c&&b!=a || b==c&&a!=b`，三组都把「恰好两边相等」写全，避免与等边重叠。
-
-**补充要点**　等腰直角三角形的类别在本程序的输出集合里没有位置：`isosceles` 分支排在 `right` 之前，只要两边相等就永远进不到直角分支。若题面要求单独输出 `Isosceles right triangle`，必须把它排在 `isosceles` 之前。
-
-**补充要点（浮点比较）**　`==` 要求计算结果精确相等。把 `sqrt(5)` 近似成 `2.23606798` 时，`1 2 2.23606798` 会被原程序判成 `Scalene triangle`。若题目把这样的近似输入视为直角三角形，比较平方和时应按题目规定的精度留出容差。先排序也可以把斜边判定缩减为一次比较。
-
-**待确认**　等腰直角三角形的期望输出，以及直角判定的容差。
-
-**原始代码**
+**解答**
 
 ```cpp
 #include <iostream>
@@ -69,59 +54,25 @@ int main() {
     return 0;
 
 }
-
-/*
-#include <iostream>
-#include <cmath>
-#include <algorithm>
-using namespace std;
-
-// 浮点数近似相等
-bool almostEqual(double x, double y) {
-    return fabs(x - y) < 1e-9;
-}
-
-int main() {
-    double a, b, c;
-    while (cin >> a >> b >> c) {
-        // 边长必须为正数
-        if (a <= 0 || b <= 0 || c <= 0) {
-            cout << "Not a triangle" << endl;
-            continue;
-        }
-
-        // 三角形不等式：任意两边之和大于第三边
-        if (a + b <= c || a + c <= b || b + c <= a) {
-            cout << "Not a triangle" << endl;
-            continue;
-        }
-
-        // 排序，使 x <= y <= z
-        double x = a, y = b, z = c;
-        if (x > y) swap(x, y);
-        if (y > z) swap(y, z);
-        if (x > y) swap(x, y);
-
-        bool equilateral = almostEqual(x, y) && almostEqual(y, z);
-        bool isosceles   = almostEqual(x, y) || almostEqual(y, z) || almostEqual(x, z);
-        bool right       = almostEqual(x * x + y * y, z * z);
-
-        if (equilateral) {
-            cout << "Equilateral triangle" << endl;
-        } else if (isosceles && right) {
-            cout << "Isosceles right triangle" << endl;
-        } else if (isosceles) {
-            cout << "Isosceles triangle" << endl;
-        } else if (right) {
-            cout << "Right triangle" << endl;
-        } else {
-            cout << "Scalene triangle" << endl;
-        }
-    }
-    return 0;
-}
-*/
 ```
+
+**解析**
+
+三边长可能无序，而且特殊三角形之间有包含关系（等边一定等腰），所以先用三角形不等式筛掉不能成三角形的数据，再按“等边、等腰、直角、其他”的顺序逐级判断，保证每组只输出一个类别。
+
+**步骤**　`while (cin>>a>>b>>c)` 逐组读入三个实数。先检查 `a+b<=c || a+c<=b || b+c<=a`，三种两边之和全部写出，因为输入不保证 `c` 最大；任一成立就输出 `Not a triangle`。
+
+通过后，`a==b && b==c` 输出等边；否则三组“恰好两边相等”的条件任一成立输出等腰；否则用三组平方和等式逐一尝试哪个角是直角；都不满足则输出不等边。
+
+**边界**　`3 4 5`：任意两边之和大于第三边，三边不等，且 `3*3+4*4=25=5*5`，输出 `Right triangle`。`1 2 3` 中 `1+2<=3`，输出 `Not a triangle`。
+
+`2 2 2` 先命中等边；`2 2 3` 命中等腰；`6 8 10` 命中直角。
+
+**易错点**　等边也会满足两边相等，若把等腰判断放在等边前面，等边三角形会被误判成等腰。三边无序，三角形不等式和勾股定理都不能只检查 `a+b>c` 或只看 `a*a+b*b==c*c`，否则 `c` 不是最长边时会漏判。
+
+程序用 `double` 的 `==` 直接比较：精确整数边长没有问题，但像是 `1 2 2.23606798` 这样的近似斜边，平方和与 `c*c` 不精确相等，会落到 `Scalene triangle`；两条相等的边同时又是直角边时，分支顺序会先输出 `Isosceles triangle`，不会再进入直角分支。
+
+程序没有单独检查正数，但 `0 0 0` 这类输入会因 `0+0<=0` 先被归为 `Not a triangle`。
 
 ## B
 
@@ -132,24 +83,10 @@ int main() {
 > 多组输入，每行 `h1 m1 h2 m2`，输出 `Duration: X hours Y minutes`。
 >
 > 结束时刻早于开始时刻时视为跨过午夜。`10 30 12 10` 输出 `Duration: 1 hours 40 minutes`，`23 50 0 10` 输出 `Duration: 0 hours 20 minutes`。
+>
+> *根据代码整理，原题暂缺*
 
-**思路**　时和分不能各自相减，分钟不够减时要向小时借 1。按「是否跨小时」和「分钟是否够减」两两组合枚举，是这类入门题最不容易漏项的做法。
-
-**关键步骤**　代码分五种情况：
-
-- 同行内且分钟够减（`h1<=h2 && m1<=m2`）：直接相减。
-- 后者小时更大但分钟不够（`h1<h2 && m1>m2`）：小时差减 1，分钟用 `60-m1+m2`。
-- 跨午夜且分钟不够（`h1>h2 && m1>m2`）：小时取 `23-h1+h2`，借位已经在常数 23 里抵消。
-- 跨午夜但分钟够（`h1>h2 && m1<=m2`）：小时取 `24-h1+h2`。
-- 同一小时且分钟不够（`h1==h2 && m1>m2`）：等价于跨午夜，小时为 `23`。
-
-**易错点**　第二种情况的 `X=h2-h1-1` 最容易漏写这个减 1；第五种情况 `h1==h2 && m1>m2` 既不满足 `h1<h2`，也不满足 `m1<=m2`，前四个分支一个都接不住，必须单独列，否则这一组会带着上一组的 `X`、`Y` 输出。
-
-**边界**　起止相同落入第一个分支，输出 `0 hours 0 minutes`。`X`、`Y` 在每组都会被某个分支赋值，不会读到上一组的残留值。
-
-**待确认**　题干未给出时、分的取值范围；程序不校验 `m1`、`m2` 是否在 `0–59` 内。
-
-**原始代码**
+**解答**
 
 ```cpp
 #include <iostream>
@@ -179,42 +116,25 @@ int main() {
     }
     return 0;
 }
-
-
-/*
-#include <iostream>
-using namespace std;
-
-int main() {
-    int startHour, startMinute;
-    int endHour, endMinute;
-
-    cout << "请输入起始时间的时和分：";
-    cin >> startHour >> startMinute;
-
-    cout << "请输入结束时间的时和分：";
-    cin >> endHour >> endMinute;
-
-    // 转换为从 00:00 开始的总分钟数
-    int startTotal = startHour * 60 + startMinute;
-    int endTotal = endHour * 60 + endMinute;
-
-    // 如果结束时间早于开始时间，说明跨越了午夜，加 24 小时
-    if (endTotal < startTotal) {
-        endTotal += 24 * 60;
-    }
-
-    int diff = endTotal - startTotal;
-
-    int hours = diff / 60;
-    int minutes = diff % 60;
-
-    cout << hours << " hours " << minutes << " minutes" << endl;
-
-    return 0;
-}
-*/
 ```
+
+**解析**
+
+小时和分钟不能各自直接相减：分钟部分不够减时要向小时借 1 小时，结束时刻更早时还要把结束时刻看作跨过午夜。把“小时是否更大或相等”和“分钟是否够减”组合成五种情况，可以保证所有合法输入都恰好落入一支。
+
+**步骤**　每组用 `while (cin>>h1>>m1>>h2>>m2)` 读入。分钟不够时（`m1 > m2`）分钟部分都写成 `60 - m1 + m2`；分钟够减时写成 `m2 - m1`。
+
+小时部分按分支处理：同一小时段内且不借位（`h1 <= h2` 且 `m1 <= m2`）直接取 `h2 - h1`；结束小时更大但分钟不够（`h1 < h2` 且 `m1 > m2`）取 `h2 - h1 - 1`；跨午夜且分钟不够（`h1 > h2` 且 `m1 > m2`）取 `24 - h1 + h2 - 1`，即 `23 - h1 + h2`；跨午夜但分钟够（`h1 > h2` 且 `m1 <= m2`）取 `24 - h1 + h2`；起止小时相同但分钟不够（`h1 == h2` 且 `m1 > m2`）等价于跨午夜借位，小时固定为 23。
+
+**边界**　`10 30 12 10` 满足 `h1<h2 && m1>m2`，走第一支，得 `X=12-10-1=1, Y=60-30+10=40`，输出 `Duration: 1 hours 40 minutes`。
+
+`23 50 0 10` 满足 `h1>h2 && m1>m2`，得 `X=23-23+0=0, Y=60-50+10=20`。起止完全相同如 `8 15 8 15` 落入第二支，输出 `0 hours 0 minutes`。
+
+`10 40 10 20` 落入第五支，得 `23 hours 40 minutes`。
+
+**易错点**　第一支的小时差必须减 1，否则分钟借位后小时多算一小时。第五支 `h1==h2 && m1>m2` 不能省略：它不满足前四支中的任何一条，漏掉后 `X`、`Y` 会保留上一组的值（第一组则是未初始化值），输出错误。
+
+由于每支都会给 `X`、`Y` 赋值，正常的五支覆盖下不会读到残留值。程序也假定输入的小时在 0–23、分钟在 0–59 内，没有做范围校验；输出中的 `hours`、`minutes` 不随数值 1 变单数。
 
 ## C
 
@@ -227,16 +147,10 @@ int main() {
 > 每组输出 `<bmi> <分类>`，`bmi` 保留两位小数，分类取自 `Underweight` / `Normal weight` / `Overweight` / `Obesity`。
 >
 > `60 1.7` 输出 `20.76 Normal weight`。
+>
+> *根据代码整理，原题暂缺*
 
-**思路**　`bmi = w / (h * h)`。原程序依次用 18.5、24、28 做严格小于比较，恰好等于阈值时进入下一档。例如 `18.5` 属于 `Normal weight`，`24` 属于 `Overweight`。
-
-**关键步骤**　`fixed << setprecision(2)` 只影响后面的输出格式，不改 `bmi` 的值，所以比较必须用原始 `bmi`：若拿四舍五入后的显示值去比，`23.999` 会显示成 `24.00` 并被判成 `Overweight`，与真实分类不符。
-
-**边界**　公式需要正身高。若允许无效输入，先检查身高，再做除法与分类。
-
-**待确认**　阈值取自哪套标准，以及 `w`、`h` 的单位（kg 与 m 还是 cm）。
-
-**原始代码**
+**解答**
 
 ```cpp
 #include <iostream>
@@ -268,6 +182,18 @@ int main() {
 }
 ```
 
+**解析**
+
+BMI 由体重除以身高的平方得到，按由小到大的阈值划分四档；用 `else if` 从低到高判断时，后面的分支自动继承前面已排除的下界。
+
+**步骤**　先读组数 `n`，`while (n--)` 执行 `n` 轮，每轮读取 `w` 和 `h` 并计算 `bmi = w/(h*h)`。先用 `fixed << setprecision(2)` 输出保留两位小数的 `bmi` 和一个空格，再用未舍入的 `bmi` 判档：小于 18.5 为 `Underweight`，否则小于 24 为 `Normal weight`，否则小于 28 为 `Overweight`，其余为 `Obesity`。
+
+**边界**　`60 1.7` 得到 `60/(1.7*1.7)≈20.7612`，输出 `20.76 Normal weight`。恰好等于阈值时走下一档：`bmi=18.5` 不小于 18.5，进入 `Normal weight`；`bmi=24` 进入 `Overweight`；`bmi=28` 进入 `Obesity`。
+
+**易错点**　输入顺序是体重在前、身高在后，写成 `cin>>h>>w` 会把两者对调。`fixed<<setprecision(2)` 只改变输出的小数位，不改变 `bmi` 的值；判档使用原始 `bmi` 才能避免 `23.999` 显示成 `24.00` 却按四舍五入后的值误分类。
+
+公式要求身高不为 0，程序未检查 `h==0` 或负数，除零会产生无穷或非数。`while (n--)` 依赖 `n` 为非负整数。
+
 ## D
 
 <!-- homework-topic: 检查字符类型 -->
@@ -277,16 +203,10 @@ int main() {
 > 逐个读入字符直到文件结束，每个字符输出一行类别：`Lowercase letter` / `Uppercase letter` / `Number` / `Other character`。换行符不输出。
 >
 > 输入 `aA1 ?`（行内有一个空格）输出五行，其中空格和 `?` 都是 `Other character`。
+>
+> *根据代码整理，原题暂缺*
 
-**思路**　按 ASCII 区间判断：97–122 小写、65–90 大写、48–57 数字，其余归 `Other character`。这些区间等价于 `'a'..'z'`、`'A'..'Z'`、`'0'..'9'` 字符字面量。
-
-**关键步骤**　`cin.get(ch)` 连空格、换行都能取到，`cin >> ch` 会跳过空白，判空格和标点必须用前者；`\n` 要 `continue` 掉，否则每行结束都会多打一行 `Other character`。
-
-**边界**　行内空格也各输出一行，所以「读到 EOF」与题面若规定的「每行一个字符」在有多余空白时输出条数不同。
-
-**待确认**　题面是否先给字符个数 `n`；若给，用 `while (n--)` 读 `n` 个更贴合。
-
-**原始代码**
+**解答**
 
 ```cpp
 #include <iostream>
@@ -308,31 +228,23 @@ int main() {
     }
     return 0;
 }
-
-
-/*
-#include <iostream>
-using namespace std;
-
-int main() {
-    char ch;
-    while (cin.get(ch)) {
-        if (ch == '\n') continue;  // 跳过换行符
-
-        if (ch >= 'a' && ch <= 'z') {
-            cout << "Lowercase letter" << endl;
-        } else if (ch >= 'A' && ch <= 'Z') {
-            cout << "Uppercase letter" << endl;
-        } else if (ch >= '0' && ch <= '9') {
-            cout << "Number" << endl;
-        } else {
-            cout << "Other character" << endl;
-        }
-    }
-    return 0;
-}
-*/
 ```
+
+**解析**
+
+ASCII 编码中字母和数字各自连续排列，判断一个字符属于哪一类可以直接比较编码区间。空格、标点、换行也都是字符，需要逐个取出而不是按“单词”读取。
+
+**步骤**　`while (cin.get(ch))` 每轮取一个字符，包括空格和换行。若读到换行符 `'\n'`，直接 `continue` 跳过。否则按区间判断：97–122 是小写字母，65–90 是大写字母，48–57 是数字；都不命中就归为 `Other character`。
+
+每判断一个字符输出一行，用 `endl` 换行。
+
+**边界**　输入 `aA1 ?` 依次读到 `a`（97，小写）、`A`（65，大写）、`1`（49，数字）、空格（32，其他）、`?`（63，其他），共输出五行；随后的换行符被 `continue` 跳过，不产生输出。
+
+制表符、其他标点也属于“其他”。`'a'` 到 `'z'` 等字符字面量与这些 ASCII 区间等价。
+
+**易错点**　用 `cin >> ch` 会跳过所有空白，行内空格根本读不到，输出会少一行。忘记跳过 `'\n'`，每个换行都会多输出一行 `Other character`。区间端点写错（例如把 `ch<=122` 写成 `ch<122`）会漏判 `z` 或把相邻字符划进来。
+
+`cin.get(ch)` 读不到字符时返回空状态，循环自然结束。
 
 ## E
 
@@ -343,16 +255,10 @@ int main() {
 > 多组输入，每行 `weight zone`，`zone` 为 `A` 或 `B`。输出 `Total shipping fee is N`；地区不是 A、B 时输出 `Invalid zone`。
 >
 > 重量按整公斤向上取整后计费。`2.1 A` 输出 `Total shipping fee is 16`，`5 B` 输出 `Total shipping fee is 35`。
+>
+> *根据代码整理，原题暂缺*
 
-**思路**　`ceil(weight)` 把 2.1 kg 按 3 kg 计费。A 区 1 kg 收 10 元、每多 1 kg 加 3 元；B 区 1 kg 收 15 元、每多 1 kg 加 5 元。两条公式分别是 `10+3*(w-1)` 和 `15+5*(w-1)`。
-
-**关键步骤**　四个合法分支与一个兜底分支构成完整分类：`w==1` 与 `w>1` 分开写，是因为公式里的 `(w-1)` 在 `w==1` 时为 0，本来可以直接合并成一条，但分开写更贴近「首重、续重」的说法。兜底 `else` 同时接住非法地区和不合法的重量。
-
-**缺陷**　`w==0`（重量为 0 或负数取整后为 0）不会进入任何合法分支，会输出 `Invalid zone`——把计费错误报成了地区错误。实测 `0 A` 得到 `Invalid zone`。若题面保证重量为正，这条只是分类不精确；否则要先单独处理重量。
-
-**待确认**　首重是否为 1 kg、续重单价与「向上取整」是否与题面一致；重量非正时的期望输出。
-
-**原始代码**
+**解答**
 
 ```cpp
 #include <iostream>
@@ -381,6 +287,24 @@ int main() {
 }
 ```
 
+**解析**
+
+重量按整公斤向上取整后，费用等于首重价格加上“超出首重的公斤数 × 续重单价”。A、B 两个地区首重和续重单价不同，分别写出对应公式。
+
+**步骤**　`while (cin>>weight>>ch)` 逐组读入浮点重量和地区字符。`ceil(weight)` 向上取整后存进 `int w`，例如 `2.1` 变 `3`、`2.0` 变 `2`。
+
+然后按地区和 `w` 分支：A 区 `w==1` 收 10，`w>1` 收 `10 + 3*(w-1)`；B 区 `w==1` 收 15，`w>1` 收 `15 + 5*(w-1)`；其余情况输出 `Invalid zone`。
+
+**边界**　`2.1 A` 取整得 `w=3`，费用 `10+3*2=16`；`5 B` 得 `15+5*4=35`。`1 A` 输出 10，`1 B` 输出 15，`2.0 A` 输出 13。
+
+重量为 0 时 `w=0`，例如 `0 A` 不满足 `w==1` 也不满足 `w>1`，程序输出 `Invalid zone`，把非法重量归到了地区错误；负重量同样落入 `else`。
+
+地区字符区分大小写，`a` 也会进入 `else`。
+
+**易错点**　`ceil` 声明在 `<cmath>` 中，若直接写 `int w = ceil(weight)` 也要记得包含该头文件。漏写 `w==1` 的独立分支或把条件写成 `w<=1`，会把 `w=0` 误当合法首重。
+
+兜底 `else` 同时接住了“地区非法”和“重量非正”两种情况，输出文案都是 `Invalid zone`。计费金额是整数，直接以整数形式输出。
+
 ## F
 
 <!-- homework-topic: 电影票价 -->
@@ -390,16 +314,10 @@ int main() {
 > 读入年龄与节假日标记，`Y` 表示节假日。基础票价 60 元，节假日加 20 元，12 岁以下半价，65 岁及以上七折。
 >
 > 输出 `The ticket price is X`，`X` 保留一位小数。`10 Y` 输出 `The ticket price is 40.0`。
+>
+> *根据代码整理，原题暂缺*
 
-**思路**　先按节假日加价，再乘年龄系数。
-
-**关键步骤**　加价与折扣的先后顺序直接决定结果：代码先 `+20` 再乘系数，节假日儿童票是 `(60+20)*0.5 = 40.0`，而不是 `60*0.5+20 = 50.0`。`age<12` 与 `age>=65` 互斥，用 `else if` 即可。
-
-**边界**　`age=12` 与 `age=64` 都无折扣；`age=65` 走七折。年龄为负时同样落进 `age<12` 半价分支。
-
-**待确认**　评测是否多组输入；当前主版本只读一组（实测送入三组只输出一行）。
-
-**原始代码**
+**解答**
 
 ```cpp
 #include <iostream>
@@ -425,37 +343,23 @@ int main() {
 
     return 0;
 }
-
-/*
-#include <iostream>
-#include <iomanip>
-using namespace std;
-
-int main() {
-    int age;
-    char holiday;
-
-    while (cin >> age >> holiday) {
-        double price = 60.0;
-
-        if (holiday == 'Y') {
-            price += 20.0;
-        }
-
-        if (age < 12) {
-            price *= 0.5;
-        } else if (age >= 65) {
-            price *= 0.7;
-        }
-
-        cout << fixed << setprecision(1)
-             << "The ticket price is " << price << endl;
-    }
-
-    return 0;
-}
-*/
 ```
+
+**解析**
+
+最终票价由基础价叠加节假日加价后再乘年龄折扣系数得到。先加价再打折，与先打折再加价结果不同，代码顺序对应前者。
+
+**步骤**　读入整数 `age` 和字符 `ch`，把 `price` 初始化为 60。若 `ch=='Y'`，加 20；其他字符不改变价格。接着判断年龄：`age<12` 乘 `0.5`，否则若 `age>=65` 乘 `0.7`，12 到 64 岁保持原价。
+
+最后设置 `fixed` 和 `setprecision(1)`，按 `The ticket price is X` 格式输出一位小数。
+
+**边界**　`10 Y` 先加价得 80，再半价得 `40.0`；`10 N` 得 `30.0`；`70 Y` 得 `80*0.7=56.0`；`12 Y` 无年龄折扣，得 `80.0`；`64 N` 得 `60.0`；`65 N` 得 `42.0`。
+
+若顺序反过来先打五折再加 20，`10 Y` 会得到 `50.0`，与题意不符。
+
+**易错点**　`if (age<12)` 与 `else if (age>=65)` 互斥，两个区间不会同时命中；把两个判断都写成独立的 `if` 虽然此处也能工作（因为年龄不可能同时小于 12 又大于等于 65），但用 `else if` 更清楚地表达“否则”。
+
+标记只有大写 `'Y'` 才加价，小写 `'y'` 会按非节假日处理。输出若漏掉 `fixed`，`setprecision(1)` 表示一位有效数字而不是一位小数。程序只调用了一次 `cin>>age>>ch`，只处理一组数据，多给的数据不会产生额外输出。
 
 ## G
 
@@ -468,18 +372,10 @@ int main() {
 > 成交输出 `Purchase successful.Your change is N yuan.`；金额不足输出 `Insufficient funds.You are short by N yuan.`；编号非法输出 `Invalid item code.`。
 >
 > `A 3` 输出 `Purchase successful.Your change is 0 yuan.`
+>
+> *根据代码整理，原题暂缺*
 
-**思路**　先按编号确定价格，再与投币金额比较，两种情况各算一次差值。
-
-**缺陷（重复）**　三个商品分支各自重复了一遍「比较 + 输出找零或差额」，只有价格不同。改法是先查价、非法编号直接跳过，再用统一的比较代码——注释版就是这么写的。
-
-**易错点**　成交句在句号后**没有空格**（`successful.Your`、`funds.You`），注释版却写成 `successful. Your`。OJ 按字符比对，这一处空格足以全错，必须照题面样例定。
-
-**边界**　投币恰好等于价格时差额为 0，走成交分支；编号大小写敏感，`a` 会被判非法。
-
-**待确认**　句号后是否带空格；是否多组输入（主版本只读一组）；金额为负或非整数时的期望输出。
-
-**原始代码**
+**解答**
 
 ```cpp
 #include <iostream>
@@ -525,43 +421,23 @@ int main() {
 
     return 0;
 }
-
-/*
-#include <iostream>
-using namespace std;
-
-int main() {
-    char code;
-    int money;
-
-    // 如果题目有多组测试数据，使用 while 循环；如果只有一组，也可以正常执行
-    while (cin >> code >> money) {
-        int price = 0;
-
-        if (code == 'A') {
-            price = 3;   // 可乐
-        } else if (code == 'B') {
-            price = 5;   // 薯片
-        } else if (code == 'C') {
-            price = 2;   // 矿泉水
-        } else {
-            cout << "Invalid item code." << endl;
-            continue;
-        }
-
-        if (money >= price) {
-            cout << "Purchase successful. Your change is "
-                 << money - price << " yuan." << endl;
-        } else {
-            cout << "Insufficient funds. You are short by "
-                 << price - money << " yuan." << endl;
-        }
-    }
-
-    return 0;
-}
-*/
 ```
+
+**解析**
+
+三种商品价格固定，先根据编号确定价格，再比较投币金额与价格：够就找零，不够就补齐差额；编号不合法则单独报错。
+
+**步骤**　读取编号 `ch` 和投币金额 `n`。三个独立 `if` 分别处理 `A`、`B`、`C`：每个分支内部判断 `n` 是否不小于对应价格（3、5、2），成立时输出成交句和 `n - 价格`，不成立时输出不足句和 `价格 - n`。
+
+最后一个 `if` 检查 `ch` 不是三个合法编号中的任何一个，输出 `Invalid item code.`。由于条件互斥，三个商品分支和非法分支最多只有一个执行。
+
+**边界**　`A 3` 满足 `3>=3`，找零 `3-3=0`，输出 `Purchase successful.Your change is 0 yuan.`；`A 2` 输出 `Insufficient funds.You are short by 1 yuan.`；`B 7` 输出找零 2；`C 1` 输出差额 1；`D 10` 输出 `Invalid item code.`。
+
+负金额按不足处理，例如 `A -1` 得 `3-(-1)=4`。
+
+**易错点**　句子中标点后的空格必须与代码逐字符一致：代码写成 `successful.Your` 和 `funds.You`，句号后没有空格，而 `yuan.` 前有一个空格。三个商品分支各自重复了一遍比较和输出，只有价格不同；`B`、`C` 分支里的 `int a` 声明了却没有使用。
+
+编号比较区分大小写，`a` 会走非法分支。程序只读取一组输入。
 
 ## H
 
@@ -574,22 +450,10 @@ int main() {
 > `Two distinct real roots: x1 = … , x2 = …` / `One real root: x = …` / `No real roots` / `Linear equation, one root:x= …` / `Infinite solutions` / `No solution`。
 >
 > `1 -3 2` 输出 `Two distinct real roots: x1 = 1.00, x2 = 2.00`。
+>
+> *根据代码整理，原题暂缺*
 
-**思路**　`a==0` 退化为一元一次；否则按判别式 `d=b*b-4*a*c` 分 `>0`、`==0`、`<0` 三种。
-
-**关键步骤**　必须先判 `a`，否则 `2*a` 会除零。`fixed<<setprecision(2)` 放在循环外只设置一次，之后所有输出都按两位小数。`x1` 取减号、`x2` 取加号，`a>0` 时自然满足 `x1<=x2`。
-
-**逻辑错误**　`a == 0 && b == 0` 时方程是 `0 = -c`：`c == 0` 有无穷多解，`c != 0` 无解。主版本把这两条输出写反了。实测 `0 0 0` 输出 `No solution`、`0 0 1` 输出 `Infinite solutions`，都与正确结论相反。注释版已经改正。
-
-**边界**
-
-- `a<0` 时分母为负，按公式写出的 `x1` 反而比 `x2` 大。实测 `-1 3 -2` 输出 `x1 = 2.00, x2 = 1.00`。若题面要求递增输出，输出前交换即可。
-- `b*b-4*a*c` 恰好为 0 的概率很低，构造的重根（如 `1 2 1`）能进 `d==0` 分支；题目给的重根数据若用小数近似，判等会失效。注释版改用容差。
-- 文件里定义了 `fixZero` 却没有调用。`1 0 0` 的两个根都是 `-0.0`，实测输出 `One real root: x = -0.00`。要避免就先归零再打印。
-
-**待确认**　一元一次分支的输出格式（`one root:x= ` 冒号后无空格、等号前有空格，与其余分支的 `x = ` 不一致）；`a<0` 时是否要求 `x1 < x2`。
-
-**原始代码**
+**解答**
 
 ```cpp
 #include <iostream>
@@ -630,76 +494,30 @@ int main() {
     }
     return 0;
 }
-
-/*
-#include <iostream>
-#include <iomanip>
-#include <cmath>
-using namespace std;
-
-// 辅助函数：输出数值，保留两位小数，并处理 -0.00 的情况
-void printNum(double x) {
-    if (fabs(x) < 1e-9) x = 0.0;  // 将极接近 0 的数归零，避免输出 -0.00
-    cout << fixed << setprecision(2) << x;
-}
-
-int main() {
-    double a, b, c;
-    const double EPS = 1e-9;  // 用于浮点数比较的极小值
-
-    while (cin >> a >> b >> c) {
-        // 处理 a == 0 的情况（一元一次方程或退化情况）
-        if (fabs(a) < EPS) {
-            if (fabs(b) < EPS) {
-                // a == 0 且 b == 0
-                if (fabs(c) < EPS) {
-                    cout << "Infinite solutions" << endl;
-                } else {
-                    cout << "No solution" << endl;
-                }
-            } else {
-                // a == 0 且 b != 0，一元一次方程
-                double x = -c / b;
-                cout << "Linear equation, one root: x = ";
-                printNum(x);
-                cout << endl;
-            }
-        } else {
-            // a != 0，一元二次方程
-            double delta = b * b - 4 * a * c;
-
-            if (delta > EPS) {
-                // 两个不相等的实数根
-                double x1 = (-b - sqrt(delta)) / (2 * a);
-                double x2 = (-b + sqrt(delta)) / (2 * a);
-                if (x1 > x2) swap(x1, x2);  // 确保 x1 是较小的根
-                cout << "Two distinct real roots: x1 = ";
-                printNum(x1);
-                cout << ", x2 = ";
-                printNum(x2);
-                cout << endl;
-            } else if (fabs(delta) < EPS) {
-                // 两个相等的实数根
-                double x = -b / (2 * a);
-                cout << "One real root: x = ";
-                printNum(x);
-                cout << endl;
-            } else {
-                // 没有实数根
-                cout << "No real roots" << endl;
-            }
-        }
-    }
-
-    return 0;
-}
-*/
 ```
+
+**解析**
+
+方程 `ax²+bx+c=0` 的形态由 `a` 是否为零决定：`a==0` 时退化为一次方程或恒等/矛盾式，必须先单独判断，否则除以 `2*a` 会除零；`a!=0` 时用判别式 `d=b*b-4*a*c` 的符号区分两个不等实根、重根和无实根。
+
+**步骤**　进入循环前设置一次 `fixed` 和 `setprecision(2)`，后续所有输出都保留两位小数。每组读入 `a b c`：`a==0&&b!=0` 时输出 `Linear equation, one root:x= ` 和解 `-c/b`；`a==0&&b==0` 时根据 `c` 是否为零分别输出 `Infinite solutions` 或 `No solution`；否则计算 `d`：`d>0` 输出 `(-b-sqrt(d))/(2*a)` 与 `(-b+sqrt(d))/(2*a)`，`d==0` 输出单根 `-b/(2*a)`，`d<0` 输出 `No real roots`。
+
+**边界**　`1 -3 2`：`d=9-8=1`，`x1=(3-1)/2=1.00`、`x2=(3+1)/2=2.00`，输出 `Two distinct real roots: x1 = 1.00, x2 = 2.00`。
+
+`1 2 1` 的 `d=0`，输出 `One real root: x = -1.00`；`1 0 1` 的 `d=-4`，输出 `No real roots`；`0 2 -4` 输出一元一次根 `x= 2.00`。
+
+**易错点**　当 `a==0&&b==0` 时，方程实际变成 `c=0`：`0 0 0` 对任意 `x` 都成立，应有无限多解，程序却因为 `c==0` 输出 `No solution`；`0 0 1` 实际无解，程序却输出 `Infinite solutions`。
+
+原程序把这两句写反了。`a<0` 时分母 `2*a` 为负，按负号、正号顺序算出的 `x1` 会大于 `x2`，例如 `-1 3 -2` 输出 `x1 = 2.00, x2 = 1.00`。
+
+直接用 `==` 比较 `a`、`b`、`d` 与零只对精确输入可靠，若数据由浮点运算得到或判别式接近零，可能无法命中 `d==0`。`fixZero` 函数虽然把 `-0.0` 改为 `0.0`，但在 `main` 中没有被调用，所以 `1 0 0` 会输出 `One real root: x = -0.00`。
+
+一元一次分支的固定文本是 `one root:x= `，冒号后没有空格、等号后有空格，与二次方程分支的 `x = ` 格式不同。
 
 ## 方法小结
 
-八道题都是「先分类、再计算」，可迁移的写法有三条：
+八道题都是“先分类、再计算”，可迁移的写法有三条：
 
-- **分类要写全，兜底要有归属**：三角形先排退化再分档，包裹计费把非法地区留给最后的 `else`。分支之间要么互斥，要么顺序保证不会同时命中。
+- **分类要写全，兜底要有归属**：三角形先排退化再分档，包裹计费把非法地区和非法重量留给最后的 `else`。分支之间要么互斥，要么靠顺序保证不会同时命中。
 - **输出格式是题面的一部分**：句号后有没有空格、冒号前后怎么排、保留几位小数，都要按样例逐字符核对，不能只看数值对不对。
-- **浮点比较不能直接用 `==`**：直角判定、判别式、重根都属于这一类，先想清楚容差，或者干脆把输入当整数构造。
+- **浮点比较不能直接用 `==`**：直角判定、判别式、重根都属于这一类，先想清楚容差，或者干脆用精确的整数构造输入。

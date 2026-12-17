@@ -125,10 +125,14 @@ test("C++ OJ and final review outlines retain their question anchors", () => {
     const questions = body.split(/^## [A-Z]\r?$/m).slice(1);
     assert.equal(questions.length, letters.length, chapter.slug);
     for (const [questionIndex, question] of questions.entries()) {
+      assert.doesNotMatch(question, /\*\*原始代码\*\*|待确认/);
+      if (!question.includes("根据代码整理，原题暂缺")) {
+        assert.match(question, /\*\*输入\*\*[\s\S]+\*\*输出\*\*[\s\S]+(?:\*\*样例输入\*\*[\s\S]+\*\*样例输出\*\*|原题截图未包含样例)/);
+      }
       assert.match(question, /^> \*\*题目\*\*　\*\*.+\*\*\r?\n>\r?\n> \S/m, chapter.slug);
       assert.match(
         question,
-        /\*\*原始代码\*\*\s*\x60{3}cpp\r?\n[\s\S]*?\bmain\s*\([\s\S]*?\x60{3}/,
+        /\*\*解答\*\*\s*\x60{3}cpp\r?\n[\s\S]*?\bmain\s*\([\s\S]*?\x60{3}\s+\*\*解析\*\*\s+\S/,
         chapter.slug + " question " + letters[questionIndex],
       );
     }

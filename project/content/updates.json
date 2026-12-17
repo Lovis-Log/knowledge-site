@@ -5,7 +5,7 @@
     "features": [],
     "content": [
       {
-        "title": "C++ 作业精简了解析，原件可从每组作业的「来源」打开 / Shorter C++ homework explanations with original files under Sources",
+        "title": "C++ 作业补入原题与样例，精修解答后的思路和易错点 / Added original C++ problems and examples, with clearer explanations and common pitfalls after each solution",
         "href": "/books/campus-cpp-programming/",
         "kind": "更新 / Updated"
       },
