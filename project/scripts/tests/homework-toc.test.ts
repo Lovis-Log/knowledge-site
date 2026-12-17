@@ -59,13 +59,21 @@ test("math homework outlines show each topic at its original question anchor", (
 test("linear algebra homework outlines keep the original numbering and include topics", () => {
   const book = getAllBooks().find((item) => item.slug === "campus-linear-algebra-analytic-geometry")!;
   const homework = book.chapters.filter((chapter) => chapter.group === "homework");
-  assert.equal(homework.length, 10);
+  assert.equal(homework.length, 11);
   const labels: string[][] = [];
   for (const chapter of homework) {
     const body = chapter.versions.zh!.body;
     const originalIds = new Set(buildToc(body, "zh").map((item) => item.id));
     const items = buildHomeworkToc(body, "zh");
     assert.ok(items.length > 0, chapter.slug);
+    if (chapter.slug === "final-exam-a-2025-2026") {
+      assert.equal(items.filter(item => item.depth === 3).length, 11);
+      assert.equal(items.filter(item => item.depth === 2).length, 7);
+      assert.equal(new Set(items.map(item => item.id)).size, 18);
+      assert.ok(items.every(item => originalIds.has(item.id)));
+      assert.equal(chapter.sources.length, 2);
+      continue;
+    }
     assert.ok(items.every((item) => item.depth === 2 && originalIds.has(item.id)));
     const questionLabel = chapter.slug === "homework-10"
       ? /^题目 \d+(（\d+）)?$/
@@ -99,6 +107,9 @@ test("C++ OJ and final review outlines retain their question anchors", () => {
   const counts = [6, 8, 6, 7, 6, 10, 10, 6, 6, 10];
   assert.equal(homework.length, counts.length);
 
+  for (const chapter of book.chapters.filter(item => item.group === "homework")) {
+    assert.doesNotMatch(chapter.versions.zh!.body, /补充解法|https:\/\/(?:drive|docs)\.google\.com\//, chapter.slug);
+  }
   const chapterAnchors = new Map<string, Set<string>>();
   for (const [index, chapter] of homework.entries()) {
     const body = chapter.versions.zh!.body;
@@ -115,7 +126,6 @@ test("C++ OJ and final review outlines retain their question anchors", () => {
     assert.equal(questions.length, letters.length, chapter.slug);
     for (const [questionIndex, question] of questions.entries()) {
       assert.match(question, /^> \*\*题目\*\*　\*\*.+\*\*\r?\n>\r?\n> \S/m, chapter.slug);
-      assert.match(question, /\]\(https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/view(?:\?[^)]*)?\)/, chapter.slug);
       assert.match(
         question,
         /\*\*原始代码\*\*\s*\x60{3}cpp\r?\n[\s\S]*?\bmain\s*\([\s\S]*?\x60{3}/,
@@ -154,7 +164,7 @@ test("C++ OJ and final review outlines retain their question anchors", () => {
 test("physics homework groups questions with topics and retains every body anchor", () => {
   const book = getAllBooks().find((item) => item.slug === "campus-basic-physics")!;
   const homework = book.chapters.filter((chapter) => chapter.group === "homework");
-  const counts = [15, 8, 12, 9, 17, 16, 14, 15, 15, 14];
+  const counts = [15, 8, 12, 9, 17, 16, 14, 15, 15, 14, 14];
   assert.equal(homework.length, counts.length);
   for (const [index, chapter] of homework.entries()) {
     const body = chapter.versions.zh!.body;
