@@ -4,10 +4,10 @@ title: "离散数学"
 subtitle: "大一"
 coverImage: /covers/editorial-campus-discrete-mathematics-v1.webp
 description: "大一离散数学课程的课堂笔记。"
-longDescription: "依据现有课件整理命题逻辑、谓词逻辑、集合、关系和函数、图论五章，保留定义、定理、证明与课堂例题，并补充关键思路与易错点。沿用原章号第1、2、3、4、7章，第5、6章资料未提供。"
+longDescription: "依据现有课件整理命题逻辑、谓词逻辑、集合、关系和函数、图论与树六章，保留定义、定理、证明与课堂例题，并补充关键思路与易错点。沿用原章号第1、2、3、4、7、9章，第5、6章资料未提供。"
 category: "campus-courses"
 studyPeriod: "大一"
-updatedAt: "2026-11-16"
+updatedAt: "2026-12-18"
 content_type: "reference"
 groups:
   - id: "course"
