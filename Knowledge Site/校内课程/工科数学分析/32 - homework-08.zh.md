@@ -1,21 +1,22 @@
 ---
 slug: "32-homework-08"
 title: "第 8 次作业（第三章总习题与不定积分）"
-summary: "第 8 次作业的原题与解析：第三章《总习题（3）》第 1–28 题自测，另含 27 道不定积分。"
-updatedAt: "2026-11-23"
+summary: "第 8 次作业的原题与解析：第三章《总习题（3）》第 1–28 题自测，另附 27 道不定积分的教师解答与重点推导。"
+updatedAt: "2026-12-18"
 content_type: "reference"
 group: "homework"
 displayNumber: "08"
 tags:
   - "数学分析"
 sources:
+  - {"kind":"article","title":"第8次作业解答.pdf","url":"https://drive.google.com/file/d/1eviEJ_y__MYffUA8qcP7gJJ5AkHBCT2G/view?usp=drivesdk"}
   - {"kind":"article","title":"第8次作业.pdf","url":"https://drive.google.com/file/d/16c042Bep0AJk1IIGOdF1iE9QZBQssQNp/view?usp=drivesdk"}
   - {"kind":"article","title":"第 8 次作业资料文件夹","url":"https://drive.google.com/drive/folders/1iYcZPy104kKSWKu2d-aPnQMXoa3llcpI?usp=sharing"}
 ---
 
 > 交作业截止时间：**12 月 6 日 23:59**。
 >
-> 书后给出的结果和提示标为「教材答案」或「教材提示」。逐题推导放在「补充解答」中。
+> 书后给出的结果和提示标为「教材答案」或「教材提示」。第 1 题自测附补充解答。第 2–7 题附教师解答，第 6 题（3）的递推式下另有勘误。
 
 ## 第 1 题
 
@@ -2108,81 +2109,31 @@ $$
 
 ### （1）$\displaystyle\int\frac{\mathrm dx}{\sin^2x\cos^2x}$
 
-> **补充解答**
->
-> **识别**：分母是 $\sin^2x\cos^2x$，分子是 $1$。把 $1$ 写成 $\sin^2x+\cos^2x$ 就能拆成两个标准积分，这是最省力的入口：
->
-> $$
-> \frac{1}{\sin^2x\cos^2x}=\frac{\sin^2x+\cos^2x}{\sin^2x\cos^2x}=\frac{1}{\cos^2x}+\frac{1}{\sin^2x}=\sec^2x+\csc^2x.
-> $$
->
-> 于是
->
-> $$
-> \int\frac{\mathrm dx}{\sin^2x\cos^2x}=\int\sec^2x\,\mathrm dx+\int\csc^2x\,\mathrm dx=\tan x-\cot x+C.
-> $$
->
-> **回验**：
->
-> $$
-> (\tan x-\cot x)'=\sec^2x+\csc^2x=\frac{1}{\cos^2x}+\frac{1}{\sin^2x}=\frac{1}{\sin^2x\cos^2x}.
-> $$
->
-> **定义域**：$\sin x\cos x\neq0$，即 $x\neq\dfrac{k\pi}{2}$。结果在每个连通区间 $\left(\dfrac{k\pi}{2},\dfrac{(k+1)\pi}{2}\right)$ 上各自成立，常数 $C$ 可按区间取不同值。
->
-> **易错点**：也可以令 $t=\tan x$，此时 $\mathrm dx=\dfrac{\mathrm dt}{1+t^2}$，被积式化为 $\dfrac{1+t^2}{t^2}$，同样得到 $t-\dfrac1t$；两种做法结果一致，但拆项法不需要处理 $t=0$ 附近的换元区间。
+**教师解答**
+
+$$
+\int\frac{\sin^2x+\cos^2x}{\sin^2x\cos^2x}\,dx=\int(\sec^2x+\csc^2x)\,dx=\tan x-\cot x+C.
+$$
 
 ### （2）$\displaystyle\int\left(2^x+\frac{1}{3^x}\right)^2\mathrm dx$
 
-> **补充解答**
->
-> **识别**：括号里是"两个指数函数之和"，平方后逐项都是 $a^x$ 型，直接展开即可，不需要换元。
->
-> 注意 $\dfrac{1}{3^x}=3^{-x}$，展开：
->
-> $$
-> \left(2^x+3^{-x}\right)^2=4^x+2\cdot2^x\cdot3^{-x}+9^{-x}=4^x+2\left(\frac23\right)^x+9^{-x}.
-> $$
->
-> 逐项积分（用 $\displaystyle\int a^x\mathrm dx=\frac{a^x}{\ln a}+C$ 与 $\displaystyle\int a^{-x}\mathrm dx=-\frac{a^{-x}}{\ln a}+C$）：
->
-> $$
-> \int\left(2^x+\frac{1}{3^x}\right)^2\mathrm dx=\frac{4^x}{\ln4}+\frac{2\left(\frac23\right)^x}{\ln\frac23}-\frac{9^{-x}}{\ln9}+C.
-> $$
->
-> **回验**：三项分别求导得
->
-> $$
-> 4^x,\qquad 2\left(\frac23\right)^x,\qquad 9^{-x},
-> $$
->
-> 相加正是被积函数。
->
-> **定义域**：全体实数；$\ln\dfrac23<0$，所以第二项是负的，这不影响正确性。
->
-> **易错点**：$2\cdot2^x\cdot3^{-x}$ 的系数 $2$ 来自平方展开的交叉项，容易漏；另外 $9^{-x}$ 的积分带负号，因为 $a^{-x}$ 的导数是 $-a^{-x}\ln a$。
+**教师解答**
+
+$$
+\int[4^x+2(2/3)^x+9^{-x}]\,dx=\frac{4^x}{\ln4}+\frac{2(2/3)^x}{\ln(2/3)}-\frac{9^{-x}}{\ln9}+C.
+$$
 
 ### （3）$\displaystyle\int\frac{\cos2x}{\cos x-\sin x}\mathrm dx$
 
-> **补充解答**
+**教师解答**
+
+$$
+\int\frac{\cos^2x-\sin^2x}{\cos x-\sin x}\,dx=\int(\cos x+\sin x)\,dx=\sin x-\cos x+C.
+$$
+
+> **补充说明**
 >
-> **识别**：分子是二倍角，分母是一次式之差。用 $\cos2x=\cos^2x-\sin^2x=(\cos x-\sin x)(\cos x+\sin x)$ 约分，分母就消失了：
->
-> $$
-> \frac{\cos2x}{\cos x-\sin x}=\cos x+\sin x\qquad\left(x\neq\frac\pi4+k\pi\right).
-> $$
->
-> 所以
->
-> $$
-> \int\frac{\cos2x}{\cos x-\sin x}\mathrm dx=\int(\cos x+\sin x)\,\mathrm dx=\sin x-\cos x+C.
-> $$
->
-> **回验**：$(\sin x-\cos x)'=\cos x+\sin x$，正是约分后的被积函数。
->
-> **补充说明**：$x=\pi/4+k\pi$ 是原被积函数的可去间断点。约分可得到连续延拓，但原积分仍应在各个不含这些点的区间上分别写出，积分常数可以不同。
->
-> **易错点**：先因式分解成 $(\cos x-\sin x)(\cos x+\sin x)$，再在 $\cos x\ne\sin x$ 时约分。
+> 约去公因式后，仍须排除 $\cos x=\sin x$ 的点。
 
 ## 第 3 题
 
@@ -2192,151 +2143,65 @@ $$
 
 ### （1）$\displaystyle\int\frac{\mathrm dx}{\sqrt{1-2x^2}}$
 
-> **补充解答**
->
-> **识别**：形如 $\displaystyle\int\frac{\mathrm du}{\sqrt{a^2-u^2}}$ 的标准积分。把根号内写成 $a^2-u^2$ 的形式，令 $u=\sqrt2\,x$，则 $\mathrm du=\sqrt2\,\mathrm dx$：
->
-> $$
-> \int\frac{\mathrm dx}{\sqrt{1-2x^2}}=\frac{1}{\sqrt2}\int\frac{\mathrm du}{\sqrt{1-u^2}}=\frac{1}{\sqrt2}\arcsin u+C=\frac{1}{\sqrt2}\arcsin\left(\sqrt2\,x\right)+C.
-> $$
->
-> **回验**：
->
-> $$
-> \left(\frac{1}{\sqrt2}\arcsin\sqrt2x\right)'=\frac{1}{\sqrt2}\cdot\frac{\sqrt2}{\sqrt{1-2x^2}}=\frac{1}{\sqrt{1-2x^2}}.
-> $$
->
-> **定义域**：$1-2x^2>0$，即 $|x|<\dfrac{1}{\sqrt2}$；端点处被积函数趋于无穷，积分在开区间上成立。
->
-> **易错点**：系数是 $\dfrac{1}{\sqrt2}$ 而不是 $\sqrt2$。换元时 $\mathrm dx=\dfrac{\mathrm du}{\sqrt2}$，除以 $\sqrt2$ 的方向不能反。
+**教师解答**
+
+令 $u=\sqrt2 x$，则
+
+$$
+\frac1{\sqrt2}\int\frac{du}{\sqrt{1-u^2}}=\frac1{\sqrt2}\arcsin(\sqrt2 x)+C.
+$$
 
 ### （2）$\displaystyle\int\sin^5x\,\mathrm dx$
 
-> **补充解答**
+**教师解答**
+
+令 $u=\cos x$，$du=-\sin x\,dx$。
+
+$$
+-\int(1-u^2)^2du=-\int(1-2u^2+u^4)du=-\cos x+\frac23\cos^3x-\frac15\cos^5x+C.
+$$
+
+> **补充说明**
 >
-> **识别**：正弦的奇次幂。拆出一个 $\sin x$ 与 $\mathrm dx$ 凑成 $-\mathrm d(\cos x)$，剩下的 $\sin^4x$ 用 $\sin^2x=1-\cos^2x$ 全部化成余弦。
->
-> $$
-> \int\sin^5x\,\mathrm dx=\int\sin^4x\cdot\sin x\,\mathrm dx=-\int\left(1-\cos^2x\right)^2\mathrm d(\cos x).
-> $$
->
-> 令 $u=\cos x$：
->
-> $$
-> -\int\left(1-2u^2+u^4\right)\mathrm du=-u+\frac{2u^3}{3}-\frac{u^5}{5}+C.
-> $$
->
-> 回代 $u=\cos x$：
->
-> $$
-> \int\sin^5x\,\mathrm dx=-\cos x+\frac23\cos^3x-\frac15\cos^5x+C.
-> $$
->
-> **回验**：对结果求导，
->
-> $$
-> \sin x-2\cos^2x\sin x+\cos^4x\sin x=\sin x\left(1-2\cos^2x+\cos^4x\right)=\sin x\left(1-\cos^2x\right)^2=\sin^5x.
-> $$
->
-> **易错点**：奇次幂的套路是"拆一个出来凑微分"，偶次幂才用降幂公式；若对 $\sin^5x$ 直接降幂，会得到 $\sin x$ 与 $\sin3x$、$\sin5x$ 的组合，计算量更大且容易出错。
+> 奇次幂中留一个 $\sin x$ 配成微分，其余四次幂就能写成 $\cos x$ 的多项式。
 
 ### （3）$\displaystyle\int\tan^{10}x\sec^2x\,\mathrm dx$
 
-> **补充解答**
->
-> **识别**：被积函数里出现了 $\sec^2x\,\mathrm dx$，这正好是 $\mathrm d(\tan x)$。把 $\tan x$ 整体看成新变量：
->
-> $$
-> \int\tan^{10}x\sec^2x\,\mathrm dx=\int\tan^{10}x\,\mathrm d(\tan x)=\frac{\tan^{11}x}{11}+C.
-> $$
->
-> **回验**：
->
-> $$
-> \left(\frac{\tan^{11}x}{11}\right)'=\tan^{10}x\cdot\sec^2x.
-> $$
->
-> **定义域**：$\cos x\neq0$，即 $x\neq\dfrac\pi2+k\pi$。
->
-> **易错点**：$\sec^2x\,\mathrm dx$ 已经是 $\mathrm d(\tan x)$，换元时把这两部分一起替换。
+**教师解答**
+
+令 $u=\tan x$，$du=\sec^2x\,dx$。
+
+$$
+\int u^{10}du=\frac1{11}\tan^{11}x+C.
+$$
 
 ### （4）$\displaystyle\int\frac{\mathrm dx}{x^2-2x+2}$
 
-> **补充解答**
->
-> **识别**：分母是二次三项式且判别式 $4-8<0$，配方后是 $u^2+a^2$ 型，直接得到反正切。
->
-> $$
-> x^2-2x+2=(x-1)^2+1,
-> $$
->
-> 令 $u=x-1$，$\mathrm du=\mathrm dx$：
->
-> $$
-> \int\frac{\mathrm dx}{x^2-2x+2}=\int\frac{\mathrm du}{u^2+1}=\arctan u+C=\arctan(x-1)+C.
-> $$
->
-> **回验**：
->
-> $$
-> \left(\arctan(x-1)\right)'=\frac{1}{1+(x-1)^2}=\frac{1}{x^2-2x+2}.
-> $$
->
-> **定义域**：全体实数（分母恒正）。
->
-> **易错点**：配方时不要漏掉常数：$x^2-2x+2=(x-1)^2+1$，若写成 $(x-1)^2+2$ 就会多出 $\dfrac{1}{\sqrt2}$ 的系数。
+**教师解答**
+
+$$
+\int\frac{dx}{(x-1)^2+1}=\arctan(x-1)+C.
+$$
 
 ### （5）$\displaystyle\int\frac{\sin x\cos x}{1+\sin^4x}\,\mathrm dx$
 
-> **补充解答**
->
-> **识别**：分子 $\sin x\cos x$ 是 $\sin^2x$ 的导数的一半，分母只含 $\sin^4x=\left(\sin^2x\right)^2$。所以令 $u=\sin^2x$：
->
-> $$
-> \mathrm du=2\sin x\cos x\,\mathrm dx\Longrightarrow\sin x\cos x\,\mathrm dx=\frac{\mathrm du}{2}.
-> $$
->
-> 代入：
->
-> $$
-> \int\frac{\sin x\cos x}{1+\sin^4x}\mathrm dx=\frac12\int\frac{\mathrm du}{1+u^2}=\frac12\arctan u+C=\frac12\arctan\left(\sin^2x\right)+C.
-> $$
->
-> **回验**：
->
-> $$
-> \left(\frac12\arctan\sin^2x\right)'=\frac12\cdot\frac{2\sin x\cos x}{1+\sin^4x}=\frac{\sin x\cos x}{1+\sin^4x}.
-> $$
->
-> **定义域**：全体实数（分母 $1+\sin^4x\geqslant1$）。
->
-> **补充说明**：也可取 $t=\sin x$，得到 $\int t/(1+t^4)\,\mathrm dt$，再令 $u=t^2$。直接取 $u=\sin^2x$ 合并了这两步。
+**教师解答**
+
+令 $u=\sin^2x$，$du=2\sin x\cos x\,dx$。
+
+$$
+\frac12\int\frac{du}{1+u^2}=\frac12\arctan(\sin^2x)+C.
+$$
 
 ### （6）$\displaystyle\int\frac{\arctan\sqrt x}{\sqrt x(1+x)}\,\mathrm dx$
 
-> **补充解答**
->
-> **识别**：被积函数含 $\arctan\sqrt x$，而 $\arctan\sqrt x$ 的导数正是
->
-> $$
-> \left(\arctan\sqrt x\right)'=\frac{1}{1+x}\cdot\frac{1}{2\sqrt x}=\frac{1}{2\sqrt x(1+x)},
-> $$
->
-> 恰是被积函数除 $\arctan\sqrt x$ 外的全部因子。所以把整个 $\arctan\sqrt x$ 凑成微分：
->
-> $$
-> \int\frac{\arctan\sqrt x}{\sqrt x(1+x)}\mathrm dx=2\int\arctan\sqrt x\,\mathrm d\left(\arctan\sqrt x\right)=\left(\arctan\sqrt x\right)^2+C.
-> $$
->
-> **回验**：
->
-> $$
-> \left[\left(\arctan\sqrt x\right)^2\right]'=2\arctan\sqrt x\cdot\frac{1}{2\sqrt x(1+x)}=\frac{\arctan\sqrt x}{\sqrt x(1+x)}.
-> $$
->
-> **定义域**：$x>0$。当 $x\to0^+$ 时，$\arctan\sqrt x/\sqrt x\to1$，所以被积函数可以补定义为 $1$ 以连续延拓至 $0$。
->
-> **易错点**：系数 $2$ 来自 $\arctan\sqrt x$ 导数中的 $\dfrac12$，必须补上；也可先令 $t=\sqrt x$，则 $\mathrm dx=2t\,\mathrm dt$，被积式化为 $\dfrac{2\arctan t}{1+t^2}$，与上式一致。
+**教师解答**
+
+令 $u=\sqrt x$，则 $dx/\sqrt x=2du$。再令 $v=\arctan u$。
+
+$$
+2\int\frac{\arctan u}{1+u^2}\,du=2\int v\,dv=(\arctan\sqrt x)^2+C.
+$$
 
 ## 第 4 题
 
@@ -2346,263 +2211,85 @@ $$
 
 ### （1）$\displaystyle\int x^2(x+1)^n\,\mathrm dx$
 
-> **补充解答**
+**教师解答**
+
+令 $t=x+1$，则 $x=t-1$。
+
+$$
+\begin{aligned}\int(t^2-2t+1)t^n\,dt&=\int(t^{n+2}-2t^{n+1}+t^n)\,dt\\&=\frac{(x+1)^{n+3}}{n+3}-\frac{2(x+1)^{n+2}}{n+2}+\frac{(x+1)^{n+1}}{n+1}+C.\end{aligned}
+$$
+
+上式取 $n\ne-1,-2,-3$。其余情形对指数为 $-1$ 的项单独作对数积分。
+
+> **补充说明**
 >
-> **识别**：括号内是一次式 $(x+1)$，外面是它的多项式，整体换元 $t=x+1$ 最干净，避免对 $(x+1)^n$ 反复分部。
->
-> 令 $t=x+1$，则 $x=t-1$，$x^2=t^2-2t+1$，$\mathrm dx=\mathrm dt$：
->
-> $$
-> \int x^2(x+1)^n\,\mathrm dx=\int\left(t^2-2t+1\right)t^n\,\mathrm dt=\int\left(t^{n+2}-2t^{n+1}+t^n\right)\mathrm dt.
-> $$
->
-> 逐项积分：
->
-> $$
-> \frac{t^{n+3}}{n+3}-\frac{2t^{n+2}}{n+2}+\frac{t^{n+1}}{n+1}+C.
-> $$
->
-> 回代 $t=x+1$：
->
-> $$
-> \int x^2(x+1)^n\,\mathrm dx=\frac{(x+1)^{n+3}}{n+3}-\frac{2(x+1)^{n+2}}{n+2}+\frac{(x+1)^{n+1}}{n+1}+C.
-> $$
->
-> **回验**：对结果求导，三项分别为 $(x+1)^{n+2}$、$-2(x+1)^{n+1}$、$(x+1)^{n}$，合并得
->
-> $$
-> (x+1)^n\left[(x+1)^2-2(x+1)+1\right]=(x+1)^n\cdot x^2,
-> $$
->
-> 正是被积函数。
->
-> **参数范围**：若 $n$ 是非负整数，结果在全体实数上成立。若允许任意实数，可先在 $t=x+1>0$ 上计算。$n=-1,-2,-3$ 时，展开式里恰有一个 $t^{-1}$ 项，分别得到
->
-> $$
-> \begin{aligned}
-> n=-1:\ &\frac{t^2}{2}-2t+\ln|t|+C,\\
-> n=-2:\ &t-2\ln|t|-\frac1t+C,\\
-> n=-3:\ &\ln|t|+\frac2t-\frac{1}{2t^2}+C.
-> \end{aligned}
-> $$
->
-> 这三个负整数情形也适用于 $t<0$，两侧的常数分别取值。
->
-> **易错点**：换元后 $x^2$ 必须整体换成 $(t-1)^2$，不能只把因子 $(x+1)^n$ 换掉而留下 $x^2$；另外三项的指数分别是 $n+3,n+2,n+1$，不要统一写成 $n+1$。
+> 按 $n=-1,-2,-3$ 的顺序，三种原函数分别为 $\frac12t^2-2t+\ln|t|+C$、$t-2\ln|t|-1/t+C$、$\ln|t|+2/t-1/(2t^2)+C$。
 
 ### （2）$\displaystyle\int\frac{\mathrm dx}{x^4\sqrt{1+x^2}}$
 
-> **补充解答**
+**教师解答**
+
+令 $x=\tan t$，则 $\sqrt{1+x^2}=\sec t$，$dx=\sec^2t\,dt$。再令 $u=\sin t$。
+
+$$
+\int\frac{\sec t}{\tan^4t}\,dt=\int\frac{\cos^3t}{\sin^4t}\,dt=\frac{\sqrt{1+x^2}}x-\frac{(1+x^2)^{3/2}}{3x^3}+C.
+$$
+
+> **补充说明**
 >
-> **识别**：$\sqrt{1+x^2}$ 提示三角换元 $x=\tan\theta$，它能把根号消掉，并把 $x^4$ 变成 $\tan^4\theta$。
->
-> 令 $x=\tan\theta$（先取 $\theta\in\left(-\dfrac\pi2,\dfrac\pi2\right)\setminus\{0\}$），则
->
-> $$
-> \mathrm dx=\sec^2\theta\,\mathrm d\theta,\qquad\sqrt{1+x^2}=\sec\theta.
-> $$
->
-> 代入：
->
-> $$
-> \int\frac{\sec^2\theta\,\mathrm d\theta}{\tan^4\theta\cdot\sec\theta}=\int\frac{\sec\theta}{\tan^4\theta}\,\mathrm d\theta=\int\frac{\cos^3\theta}{\sin^4\theta}\,\mathrm d\theta.
-> $$
->
-> 再令 $u=\sin\theta$，$\mathrm du=\cos\theta\,\mathrm d\theta$，并把 $\cos^2\theta=1-u^2$ 用上：
->
-> $$
-> \int\frac{1-u^2}{u^4}\,\mathrm du=\int\left(u^{-4}-u^{-2}\right)\mathrm du=-\frac{1}{3u^3}+\frac1u+C.
-> $$
->
-> 回代 $u=\sin\theta=\dfrac{x}{\sqrt{1+x^2}}$：
->
-> $$
-> -\frac{\left(1+x^2\right)^{3/2}}{3x^3}+\frac{\sqrt{1+x^2}}{x}+C.
-> $$
->
-> 通分整理：
->
-> $$
-> \frac{\sqrt{1+x^2}}{x}\left[1-\frac{1+x^2}{3x^2}\right]=\frac{\sqrt{1+x^2}\left(2x^2-1\right)}{3x^3}+C.
-> $$
->
-> **回验**：直接对 $\dfrac{\sqrt{1+x^2}(2x^2-1)}{3x^3}$ 求导，化简后为 $\dfrac{1}{x^4\sqrt{1+x^2}}$（已用符号计算核对，$x>0$ 与 $x<0$ 两支都成立）。
->
-> **定义域**：$x\neq0$，两个连通区间 $(-\infty,0)$ 与 $(0,+\infty)$ 上分别成立；$x<0$ 时取 $\theta\in\left(-\dfrac\pi2,0\right)$，$\sec\theta>0$、$\tan\theta<0$，上式仍成立。
->
-> **易错点**：$\dfrac{\sec\theta}{\tan^4\theta}$ 化简成 $\dfrac{\cos^3\theta}{\sin^4\theta}$ 时，$\sec\theta=\dfrac{1}{\cos\theta}$、$\tan^4\theta=\dfrac{\sin^4\theta}{\cos^4\theta}$，两者相除得 $\dfrac{\cos^3\theta}{\sin^4\theta}$ —— 这一步指数容易算成 $\cos^5$。
+> 拆出 $\cos t\,dt$ 后，剩下的 $\cos^2t=1-u^2$，只需求 $\int(u^{-4}-u^{-2})\,du$。
 
 ### （3）$\displaystyle\int\frac{\sqrt{x^2-9}}{x}\,\mathrm dx$
 
-> **补充解答**
+**教师解答**
+
+令 $x=3\sec t$，则 $\sqrt{x^2-9}=3\tan t$。
+
+$$
+3\int\tan^2t\,dt=3\int(\sec^2t-1)\,dt=\sqrt{x^2-9}-3\arccos\frac3x+C.
+$$
+
+> **补充说明**
 >
-> **识别**：根号内是二次式 $x^2-9$，形如 $\sqrt{x^2-a^2}$。可以三角换元 $x=3\sec\theta$，也可以直接把根式整体设为新变量；后者不用处理 $\sec\theta\tan\theta$ 的正负号，更稳。
->
-> 令 $t=\sqrt{x^2-9}\geqslant0$，则 $x^2=t^2+9$，两边微分得 $2x\,\mathrm dx=2t\,\mathrm dt$，即
->
-> $$
-> \mathrm dx=\frac{t\,\mathrm dt}{x},\qquad\frac{\sqrt{x^2-9}}{x}\,\mathrm dx=\frac{t}{x}\cdot\frac{t\,\mathrm dt}{x}=\frac{t^2}{t^2+9}\,\mathrm dt.
-> $$
->
-> 于是
->
-> $$
-> \int\frac{\sqrt{x^2-9}}{x}\,\mathrm dx=\int\frac{t^2}{t^2+9}\,\mathrm dt=\int\left(1-\frac{9}{t^2+9}\right)\mathrm dt=t-3\arctan\frac t3+C.
-> $$
->
-> 回代 $t=\sqrt{x^2-9}$：
->
-> $$
-> \int\frac{\sqrt{x^2-9}}{x}\,\mathrm dx=\sqrt{x^2-9}-3\arctan\frac{\sqrt{x^2-9}}{3}+C.
-> $$
->
-> **回验**：对结果求导，
->
-> $$
-> \left(\sqrt{x^2-9}\right)'=\frac{x}{\sqrt{x^2-9}},\qquad\left(-3\arctan\frac{\sqrt{x^2-9}}{3}\right)'=-3\cdot\frac{9}{x^2}\cdot\frac{x}{3\sqrt{x^2-9}}=-\frac{9}{x\sqrt{x^2-9}},
-> $$
->
-> 相加得 $\dfrac{x^2-9}{x\sqrt{x^2-9}}=\dfrac{\sqrt{x^2-9}}{x}$，正是被积函数。
->
-> **定义域**：$x^2-9\geqslant0$，即 $|x|\geqslant3$。被积函数在 $x=\pm3$ 处为 $0$；两个连通区间 $[3,+\infty)$ 与 $(-\infty,-3]$ 上表达式相同（求导时只用到 $x^2=t^2+9$，与 $x$ 的符号无关），且在 $x=\pm3$ 处函数值连续。
->
-> **易错点**：若用 $x=3\sec\theta$，则 $\sqrt{x^2-9}=3|\tan\theta|$，$\theta$ 在第二象限时 $\tan\theta<0$，绝对值不能丢；直接令 $t=\sqrt{x^2-9}$ 可以完全避开这个问题。另外 $\displaystyle\int\frac{9}{t^2+9}\mathrm dt=3\arctan\frac t3$，系数 $3$ 与 $\dfrac13$ 的组合容易写成 $\arctan\dfrac t3$ 或 $9\arctan\dfrac t3$。
+> 教师的回代取 $x>3$。在 $x<-3$ 上应另取分支。两侧均可写成 $\sqrt{x^2-9}-3\arccos(3/|x|)+C$，常数分区间选取。
 
 ### （4）$\displaystyle\int\frac{\mathrm dx}{\left(x^2+a^2\right)^{3/2}}$
 
-> **补充解答**
+**教师解答**
+
+令 $x=a\tan t$，则 $\sqrt{x^2+a^2}=a\sec t$。
+
+$$
+\frac1{a^2}\int\cos t\,dt=\frac{x}{a^2\sqrt{x^2+a^2}}+C.
+$$
+
+> **补充说明**
 >
-> 当 $a\ne0$ 时，可从 $\frac{x}{\sqrt{x^2+a^2}}$ 的导数入手。乘积法则给出
->
-> $$
-> \left(\frac{x}{\sqrt{x^2+a^2}}\right)'
-> =\frac{(x^2+a^2)-x^2}{(x^2+a^2)^{3/2}}
-> =\frac{a^2}{(x^2+a^2)^{3/2}}.
-> $$
->
-> 因此
->
-> $$
-> \int\frac{\mathrm dx}{(x^2+a^2)^{3/2}}=\frac{x}{a^2\sqrt{x^2+a^2}}+C.
-> $$
->
-> **参数 $a=0$ 的情形**：被积函数是 $\frac1{|x|^3}$。上式含因子 $1/a^2$，因此应在 $x>0$ 和 $x<0$ 上分别积分。
->
-> $$
-> \int\frac{\mathrm dx}{|x|^3}=
-> \begin{cases}
-> -\dfrac{1}{2x^2}+C, & x>0,\\[2mm]
-> \dfrac{1}{2x^2}+C, & x<0,
-> \end{cases}
-> $$
->
-> 合写为 $-\dfrac{\operatorname{sgn}x}{2x^2}+C$（$x\neq0$）。若把 $a=0$ 代入原式而不分段，会得到错误结果。
->
-> **易错点**：$a=0$ 时根号给出 $|x|$，所以两侧的原函数符号不同。
+> 上述换元默认 $a>0$。若 $a<0$，用 $|a|$ 代替 $a$ 即可。若 $a=0$，在 $x\ne0$ 上原函数为 $-1/(2x|x|)+C$。
 
 ### （5）$\displaystyle\int\frac{\mathrm dx}{1+\sqrt{1-x^2}}$
 
-> **补充解答**
+**教师解答**
+
+令 $x=\sin t$，有理化后可得
+
+$$
+\int\frac{1-\sqrt{1-x^2}}{x^2}\,dx=\arcsin x+\frac{\sqrt{1-x^2}-1}{x}+C.
+$$
+
+> **补充说明**
 >
-> **识别**：$\sqrt{1-x^2}$ 提示 $x=\sin\theta$。令 $x=\sin\theta$，$\theta\in\left(-\dfrac\pi2,\dfrac\pi2\right)$，则 $\mathrm dx=\cos\theta\,\mathrm d\theta$、$\sqrt{1-x^2}=\cos\theta>0$：
->
-> $$
-> \int\frac{\mathrm dx}{1+\sqrt{1-x^2}}=\int\frac{\cos\theta}{1+\cos\theta}\,\mathrm d\theta=\int\left(1-\frac{1}{1+\cos\theta}\right)\mathrm d\theta.
-> $$
->
-> 用半角公式 $1+\cos\theta=2\cos^2\dfrac\theta2$，
->
-> $$
-> \int\frac{\mathrm d\theta}{1+\cos\theta}=\int\frac{\mathrm d\theta}{2\cos^2\frac\theta2}=\tan\frac\theta2,
-> $$
->
-> 所以
->
-> $$
-> \int\frac{\mathrm dx}{1+\sqrt{1-x^2}}=\theta-\tan\frac\theta2+C.
-> $$
->
-> 回代 $\theta=\arcsin x$，并用 $\tan\dfrac\theta2=\dfrac{\sin\theta}{1+\cos\theta}$：
->
-> $$
-> \tan\frac\theta2=\frac{x}{1+\sqrt{1-x^2}},
-> $$
->
-> 故
->
-> $$
-> \int\frac{\mathrm dx}{1+\sqrt{1-x^2}}=\arcsin x-\frac{x}{1+\sqrt{1-x^2}}+C.
-> $$
->
-> **回验**：第一项 $\arcsin x$ 的导数为 $\dfrac{1}{\sqrt{1-x^2}}$。第二项用商法则，注意 $\left(\sqrt{1-x^2}\right)'=-\dfrac{x}{\sqrt{1-x^2}}$：
->
-> $$
-> \left(\frac{x}{1+\sqrt{1-x^2}}\right)'=\frac{\left(1+\sqrt{1-x^2}\right)+\frac{x^2}{\sqrt{1-x^2}}}{\left(1+\sqrt{1-x^2}\right)^2}=\frac{1}{\sqrt{1-x^2}}\cdot\frac{1}{1+\sqrt{1-x^2}},
-> $$
->
-> 其中分子 $\dfrac{\sqrt{1-x^2}\left(1+\sqrt{1-x^2}\right)+x^2}{\sqrt{1-x^2}}=\dfrac{\sqrt{1-x^2}+1}{\sqrt{1-x^2}}$（用了 $x^2=1-\left(1-x^2\right)$），与分母中的一个 $1+\sqrt{1-x^2}$ 约去。于是
->
-> $$
-> \frac{1}{\sqrt{1-x^2}}-\frac{1}{\sqrt{1-x^2}}\cdot\frac{1}{1+\sqrt{1-x^2}}=\frac{1}{\sqrt{1-x^2}}\cdot\frac{1+\sqrt{1-x^2}-1}{1+\sqrt{1-x^2}}=\frac{1}{1+\sqrt{1-x^2}},
-> $$
->
-> 正是被积函数。
->
-> **定义域**：被积函数在 $[-1,1]$ 上有定义。换元与求导在 $(-1,1)$ 内进行，原函数可连续延拓到两个端点。
->
-> **易错点**：把 $\dfrac{1}{1+\cos\theta}$ 直接猜成 $\ln(1+\cos\theta)$ 是错的——它要用半角公式化成 $\tan\dfrac\theta2$ 的导数。
+> 换元后 $\cos t/(1+\cos t)=1-\frac12\sec^2(t/2)$，积分得 $t-\tan(t/2)$。回代时将分式写成 $-x/(1+\sqrt{1-x^2})$，在 $x=0$ 也有意义。
 
 ### （6）$\displaystyle\int\frac{x^{15}}{\left(x^4-1\right)^3}\,\mathrm dx$
 
-> **补充解答**
->
-> **识别**：分母只含 $x^4$，而分子是 $x^{15}=x^{12}\cdot x^3$，其中 $x^3\,\mathrm dx$ 正是 $\dfrac14\mathrm d(x^4)$。所以令 $u=x^4$：
->
-> $$
-> \mathrm du=4x^3\,\mathrm dx\Longrightarrow x^{15}\,\mathrm dx=x^{12}\cdot x^3\,\mathrm dx=u^3\cdot\frac{\mathrm du}{4}.
-> $$
->
-> 于是
->
-> $$
-> \int\frac{x^{15}}{\left(x^4-1\right)^3}\mathrm dx=\frac14\int\frac{u^3}{(u-1)^3}\,\mathrm du.
-> $$
->
-> 假分式先除：$u^3=(u-1)^3+3u^2-3u+1$，故
->
-> $$
-> \frac{u^3}{(u-1)^3}=1+\frac{3u^2-3u+1}{(u-1)^3}.
-> $$
->
-> 再令 $v=u-1$，把 $3u^2-3u+1$ 用 $v$ 表示：
->
-> $$
-> 3(v+1)^2-3(v+1)+1=3v^2+3v+1,
-> $$
->
-> $$
-> \frac{u^3}{(u-1)^3}=1+\frac{3v^2+3v+1}{v^3}=1+\frac3v+\frac{3}{v^2}+\frac{1}{v^3}.
-> $$
->
-> 逐项积分：
->
-> $$
-> \frac14\left[v+3\ln|v|-\frac3v-\frac{1}{2v^2}\right]+C.
-> $$
->
-> 回代 $v=u-1=x^4-1$：
->
-> $$
-> \int\frac{x^{15}}{\left(x^4-1\right)^3}\mathrm dx=\frac{x^4-1}{4}+\frac34\ln\left|x^4-1\right|-\frac{3}{4\left(x^4-1\right)}-\frac{1}{8\left(x^4-1\right)^2}+C.
-> $$
->
-> 常数项 $\dfrac{x^4-1}{4}$ 中的 $-\dfrac14$ 可并入 $C$，也可写成 $\dfrac{x^4}{4}+\cdots$。
->
-> **回验**：对结果求导，各项的导数合并后恰为 $\dfrac{x^{15}}{(x^4-1)^3}$（已用符号计算核对）。
->
-> **定义域**：$x^4-1\neq0$，即 $x\neq\pm1$；三个连通区间 $(-\infty,-1)$、$(-1,1)$、$(1,+\infty)$ 上分别成立。$x=0$ 不在被排除之列。
->
-> **易错点**：$x^{15}$ 拆成 $x^{12}\cdot x^3$ 时，$x^{12}=u^3$ 这一层必须换干净；若只把 $x^4$ 记为 $u$ 而留下 $x^{12}$，换元就不完整。另外 $\dfrac{3}{v^2}$ 的积分是 $-\dfrac3v$、$\dfrac{1}{v^3}$ 的积分是 $-\dfrac{1}{2v^2}$，两个负号都要保留。
+**教师解答**
+
+令 $u=x^4$，$du=4x^3dx$，则 $x^{15}dx=\tfrac14u^3du$。再令 $v=u-1$。
+
+$$
+\begin{aligned}\frac14\int\frac{(v+1)^3}{v^3}dv&=\frac14\int\left(1+\frac3v+\frac3{v^2}+\frac1{v^3}\right)dv\\&=\frac14\left[x^4-1+3\ln|x^4-1|-\frac3{x^4-1}-\frac1{2(x^4-1)^2}\right]+C.\end{aligned}
+$$
 
 ## 第 5 题
 
@@ -2612,225 +2299,81 @@ $$
 
 ### （1）$\displaystyle\int\ln^2x\,\mathrm dx$
 
-> **补充解答**
->
-> **识别**：只有对数、没有别的因子，取 $u=\ln^2x$、$\mathrm dv=\mathrm dx$，分部一次就能把"对数平方"降成"对数"。
->
-> $$
-> \int\ln^2x\,\mathrm dx=x\ln^2x-\int x\cdot2\ln x\cdot\frac1x\,\mathrm dx=x\ln^2x-2\int\ln x\,\mathrm dx.
-> $$
->
-> 再用一次 $\displaystyle\int\ln x\,\mathrm dx=x\ln x-x$：
->
-> $$
-> \int\ln^2x\,\mathrm dx=x\ln^2x-2x\ln x+2x+C.
-> $$
->
-> **回验**：
->
-> $$
-> \left(x\ln^2x\right)'=\ln^2x+2\ln x,\quad\left(-2x\ln x\right)'=-2\ln x-2,\quad(2x)'=2,
-> $$
->
-> 相加得 $\ln^2x$。
->
-> **定义域**：$x>0$。
->
-> **易错点**：第一次分部后 $\displaystyle\int x\cdot\dfrac{2\ln x}{x}\mathrm dx$ 中的 $x$ 与 $\dfrac1x$ 约掉，剩下 $2\displaystyle\int\ln x\,\mathrm dx$；若忘记约分，会多出一个 $\displaystyle\int x\ln x$ 项。
+**教师解答**
+
+分部积分，取 $u=\ln^2x$，$dv=dx$。
+
+$$
+x\ln^2x-2\int\ln x\,dx=x\ln^2x-2x\ln x+2x+C.
+$$
 
 ### （2）$\displaystyle\int x^2\sin(3x)\,\mathrm dx$
 
-> **补充解答**
->
-> **识别**：多项式乘三角函数，按"多项式降次"的顺序分部：每次让 $x$ 的幂降一，两次即可。
->
-> 第一次取 $u=x^2$、$\mathrm dv=\sin3x\,\mathrm dx$，则 $v=-\dfrac13\cos3x$：
->
-> $$
-> \int x^2\sin3x\,\mathrm dx=-\frac{x^2\cos3x}{3}+\frac23\int x\cos3x\,\mathrm dx.
-> $$
->
-> 第二次取 $u=x$、$\mathrm dv=\cos3x\,\mathrm dx$，则 $v=\dfrac13\sin3x$：
->
-> $$
-> \int x\cos3x\,\mathrm dx=\frac{x\sin3x}{3}-\frac13\int\sin3x\,\mathrm dx=\frac{x\sin3x}{3}+\frac{\cos3x}{9}.
-> $$
->
-> 代回：
->
-> $$
-> \int x^2\sin3x\,\mathrm dx=-\frac{x^2\cos3x}{3}+\frac{2x\sin3x}{9}+\frac{2\cos3x}{27}+C.
-> $$
->
-> **回验**：逐项求导，
->
-> $$
-> -\frac{x^2\cos3x}{3}\to-\frac{2x\cos3x}{3}+x^2\sin3x,\qquad\frac{2x\sin3x}{9}\to\frac{2\sin3x}{9}+\frac{2x\cos3x}{3},\qquad\frac{2\cos3x}{27}\to-\frac{2\sin3x}{9},
-> $$
->
-> 后两项与第一项中的非 $x^2\sin3x$ 部分全部抵消，只剩 $x^2\sin3x$。
->
-> **易错点**：$v=-\dfrac13\cos3x$ 的负号在第一次分部后要带进整个积分号，第二次分部的 $v$ 又是正的 $\dfrac13\sin3x$；两次符号交替，最后 $\dfrac{2\cos3x}{27}$ 是正的。
+**教师解答**
+
+两次分部积分，得
+
+$$
+-\frac{x^2\cos3x}3+\frac23\int x\cos3x\,dx=-\frac{x^2\cos3x}3+\frac{2x\sin3x}9+\frac{2\cos3x}{27}+C.
+$$
 
 ### （3）$\displaystyle\int\frac{\arcsin x}{\sqrt{1-x}}\,\mathrm dx$
 
-> **补充解答**
+**教师解答**
+
+分部积分，取 $u=\arcsin x$，$dv=dx/\sqrt{1-x}$，则 $v=-2\sqrt{1-x}$。
+
+$$
+\begin{aligned}&-2\sqrt{1-x}\arcsin x+2\int\frac{\sqrt{1-x}}{\sqrt{1-x^2}}\,dx\\&=-2\sqrt{1-x}\arcsin x+2\int\frac{dx}{\sqrt{1+x}}\\&=-2\sqrt{1-x}\arcsin x+4\sqrt{1+x}+C.\end{aligned}
+$$
+
+> **补充说明**
 >
-> **识别**：取 $u=\arcsin x$、$\mathrm dv=\mathrm dx/\sqrt{1-x}$。分部后，$v$ 中的 $\sqrt{1-x}$ 恰好能与 $u'$ 分母里的对应因子约掉。
->
-> $$
-> v=\int(1-x)^{-1/2}\mathrm dx=-2\sqrt{1-x}.
-> $$
->
-> 分部：
->
-> $$
-> \int\frac{\arcsin x}{\sqrt{1-x}}\mathrm dx=-2\sqrt{1-x}\arcsin x+2\int\frac{\sqrt{1-x}}{\sqrt{1-x^2}}\,\mathrm dx.
-> $$
->
-> 注意 $\sqrt{1-x^2}=\sqrt{1-x}\sqrt{1+x}$（$|x|<1$ 时各因子为正），所以
->
-> $$
-> \frac{\sqrt{1-x}}{\sqrt{1-x^2}}=\frac{1}{\sqrt{1+x}},\qquad\int\frac{\mathrm dx}{\sqrt{1+x}}=2\sqrt{1+x}.
-> $$
->
-> 于是
->
-> $$
-> \int\frac{\arcsin x}{\sqrt{1-x}}\mathrm dx=-2\sqrt{1-x}\arcsin x+4\sqrt{1+x}+C.
-> $$
->
-> **回验**：
->
-> $$
-> \left(-2\sqrt{1-x}\arcsin x\right)'=\frac{\arcsin x}{\sqrt{1-x}}-\frac{2}{\sqrt{1+x}},\qquad\left(4\sqrt{1+x}\right)'=\frac{2}{\sqrt{1+x}},
-> $$
->
-> 相加正好是被积函数。
->
-> **定义域**：被积函数在 $[-1,1)$ 上有定义。分部积分在 $(-1,1)$ 内进行，得到的原函数可连续延拓至 $x=-1$，在 $x\to1^-$ 时也有有限极限 $4\sqrt2+C$。
->
-> **易错点**：$\sqrt{1-x^2}=\sqrt{1-x}\sqrt{1+x}$ 只在 $|x|\leqslant1$ 时成立，不能随意写成 $\sqrt{1-x}\cdot\sqrt{1+x}$ 再忽略符号；本题定义域内 $1-x>0$、$1+x>0$，所以可以直接约分。
+> 把反正弦放在求导的一侧，产生的根式中恰好有 $\sqrt{1-x}$ 可约去。
 
 ### （4）$\displaystyle\int e^{-x}\sin(5x)\,\mathrm dx$
 
+**教师解答**
+
+利用公式 $\int e^{ax}\sin bx\,dx=\dfrac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C$，取 $a=-1$，$b=5$，得
+
+$$
+-\frac{e^{-x}(\sin5x+5\cos5x)}{26}+C.
+$$
+
 > **补充解答**
 >
-> **识别**：指数乘三角，属于"循环型"——分部两次后回到原积分，把原积分当成未知量解出来。
->
-> 取 $u=\sin5x$、$\mathrm dv=e^{-x}\mathrm dx$，则 $v=-e^{-x}$：
+> 若不记得公式，记 $I=\int e^{-x}\sin5x\,dx$，$J=\int e^{-x}\cos5x\,dx$。两次分部积分都取 $dv=e^{-x}\,dx$，则
 >
 > $$
-> I=\int e^{-x}\sin5x\,\mathrm dx=-e^{-x}\sin5x+5\int e^{-x}\cos5x\,\mathrm dx.
+> I=-e^{-x}\sin5x+5J,\qquad J=-e^{-x}\cos5x-5I.
 > $$
 >
-> 记 $J=\displaystyle\int e^{-x}\cos5x\,\mathrm dx$，同样分部（$u=\cos5x$、$v=-e^{-x}$）：
->
-> $$
-> J=-e^{-x}\cos5x-5\int e^{-x}\sin5x\,\mathrm dx=-e^{-x}\cos5x-5I.
-> $$
->
-> 代入 $I$ 的表达式：
->
-> $$
-> I=-e^{-x}\sin5x+5\left(-e^{-x}\cos5x-5I\right),
-> $$
->
-> $$
-> I=-e^{-x}\left(\sin5x+5\cos5x\right)-25I.
-> $$
->
-> 移项得 $26I=-e^{-x}\left(\sin5x+5\cos5x\right)$，故
->
-> $$
-> \int e^{-x}\sin5x\,\mathrm dx=-\frac{e^{-x}\left(\sin5x+5\cos5x\right)}{26}+C.
-> $$
->
-> 也可直接用公式 $\displaystyle\int e^{ax}\sin bx\,\mathrm dx=\frac{e^{ax}\left(a\sin bx-b\cos bx\right)}{a^2+b^2}+C$，取 $a=-1,b=5$ 得到同一结果。
->
-> **回验**：对结果求导，分子两项的导数与 $26$ 的分母配合，正好还原 $e^{-x}\sin5x$（可用乘积法则逐项核对）。
->
-> **易错点**：循环分部两次后系数是 $25I$（不是 $5I$），因为每分部一次带出一个因子 $5$；解方程时别忘了把 $I$ 移到同一侧。
+> 把第二式代入第一式，得到 $26I=-e^{-x}(\sin5x+5\cos5x)+C$。这里的 $26$ 来自把 $-25I$ 移到左边。
 
 ### （5）$\displaystyle\int\cos(\ln x)\,\mathrm dx$
 
-> **补充解答**
+**教师解答**
+
+设 $I=\int\cos(\ln x)\,dx$，两次分部积分，解得
+
+$$
+I=\frac x2[\cos(\ln x)+\sin(\ln x)]+C.
+$$
+
+> **补充说明**
 >
-> **识别**：取 $v=x$，它会和 $(\ln x)'=1/x$ 相消，两次分部就回到原积分。也可取 $t=\ln x$，再积分 $e^t\cos t$。
->
-> 取 $u=\cos(\ln x)$、$\mathrm dv=\mathrm dx$，则 $v=x$，且
->
-> $$
-> \mathrm du=-\sin(\ln x)\cdot\frac1x\,\mathrm dx.
-> $$
->
-> $$
-> I=\int\cos(\ln x)\,\mathrm dx=x\cos(\ln x)+\int\sin(\ln x)\,\mathrm dx.
-> $$
->
-> 记 $J=\displaystyle\int\sin(\ln x)\,\mathrm dx$，再分部（$u=\sin(\ln x)$、$v=x$）：
->
-> $$
-> J=x\sin(\ln x)-\int\cos(\ln x)\,\mathrm dx=x\sin(\ln x)-I.
-> $$
->
-> 代入：
->
-> $$
-> I=x\cos(\ln x)+x\sin(\ln x)-I\Longrightarrow2I=x\left[\cos(\ln x)+\sin(\ln x)\right],
-> $$
->
-> $$
-> \int\cos(\ln x)\,\mathrm dx=\frac x2\left[\cos(\ln x)+\sin(\ln x)\right]+C.
-> $$
->
-> **回验**：对结果逐项求导，
->
-> $$
-> \left(\frac x2\cos\ln x\right)'=\frac12\cos\ln x-\frac12\sin\ln x,\qquad\left(\frac x2\sin\ln x\right)'=\frac12\sin\ln x+\frac12\cos\ln x,
-> $$
->
-> 相加得 $\cos\ln x$（两个 $\sin\ln x$ 项符号相反、恰好抵消，两个 $\cos\ln x$ 项各 $\dfrac12$）。
->
-> **定义域**：$x>0$。
->
-> **易错点**：$(\cos\ln x)'=-\dfrac{\sin\ln x}{x}$ 中的 $\dfrac1x$ 必须保留，否则第二次分部时无法回收到 $I$。
+> 第一次得 $I=x\cos(\ln x)+\int\sin(\ln x)\,dx$。后一个积分为 $x\sin(\ln x)-I$，把 $-I$ 移到左边就得到系数 $2$。
 
 ### （6）$\displaystyle\int\ln\left(x+\sqrt{1+x^2}\right)\mathrm dx$
 
-> **补充解答**
->
-> **识别**：单一对数型，取 $u=\ln\left(x+\sqrt{1+x^2}\right)$、$\mathrm dv=\mathrm dx$。关键是它的导数很简单：
->
-> $$
-> \left[\ln\left(x+\sqrt{1+x^2}\right)\right]'=\frac{1+\frac{x}{\sqrt{1+x^2}}}{x+\sqrt{1+x^2}}=\frac{1}{\sqrt{1+x^2}},
-> $$
->
-> 分子与分母中的 $\sqrt{1+x^2}+x$ 约掉。
->
-> 分部：
->
-> $$
-> \int\ln\left(x+\sqrt{1+x^2}\right)\mathrm dx=x\ln\left(x+\sqrt{1+x^2}\right)-\int\frac{x}{\sqrt{1+x^2}}\,\mathrm dx.
-> $$
->
-> 而 $\displaystyle\int\frac{x}{\sqrt{1+x^2}}\mathrm dx=\sqrt{1+x^2}$，故
->
-> $$
-> \int\ln\left(x+\sqrt{1+x^2}\right)\mathrm dx=x\ln\left(x+\sqrt{1+x^2}\right)-\sqrt{1+x^2}+C.
-> $$
->
-> **回验**：
->
-> $$
-> \left[x\ln\left(x+\sqrt{1+x^2}\right)\right]'=\ln\left(x+\sqrt{1+x^2}\right)+\frac{x}{\sqrt{1+x^2}},\qquad\left(\sqrt{1+x^2}\right)'=\frac{x}{\sqrt{1+x^2}},
-> $$
->
-> 相减正是被积函数。
->
-> **定义域**：全体实数（$x+\sqrt{1+x^2}>0$ 恒成立）。
->
-> **易错点**：$\ln\left(x+\sqrt{1+x^2}\right)$ 是反双曲正弦，定义域为 $\mathbb R$；把它当成 $\ln$ 的通常定义域 $x>0$ 会丢掉 $x<0$ 的一整段。
+**教师解答**
+
+分部积分，取 $u=\ln(x+\sqrt{1+x^2})$，$dv=dx$，注意 $du=dx/\sqrt{1+x^2}$。
+
+$$
+x\ln(x+\sqrt{1+x^2})-\int\frac{x}{\sqrt{1+x^2}}\,dx=x\ln(x+\sqrt{1+x^2})-\sqrt{1+x^2}+C.
+$$
 
 ## 第 6 题
 
@@ -2840,133 +2383,59 @@ $$
 
 ### （1）$I_n=\displaystyle\int\sin^n x\,\mathrm dx$
 
-> **补充解答**
+**教师解答**
+
+分部积分可得
+
+$$
+I_n=-\frac1n\sin^{n-1}x\cos x+\frac{n-1}nI_{n-2}\quad(n\ge2).
+$$
+
+其中 $I_0=x+C$，$I_1=-\cos x+C$。
+
+> **补充说明**
 >
-> **识别**：被积函数是同一个因子的幂，且幂次可以"降两阶"——把 $\sin^n x$ 拆成 $\sin^{n-1}x\cdot\sin x$，对 $\sin^{n-1}x$ 分部、把 $\sin x\,\mathrm dx$ 凑成 $-\mathrm d(\cos x)$，就会出现 $\cos^2x$，再用 $\cos^2x=1-\sin^2x$ 回收到 $I_n$ 本身。
->
-> 设 $n\geqslant2$，
->
-> $$
-> I_n=\int\sin^{n-1}x\cdot\sin x\,\mathrm dx=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\cos^2x\,\mathrm dx.
-> $$
->
-> 把 $\cos^2x=1-\sin^2x$ 代入，
->
-> $$
-> I_n=-\sin^{n-1}x\cos x+(n-1)I_{n-2}-(n-1)I_n.
-> $$
->
-> 移项（右边出现 $-I_n$ 是分部积分的正常现象，不是错误）：
->
-> $$
-> nI_n=-\sin^{n-1}x\cos x+(n-1)I_{n-2},
-> $$
->
-> $$
-> I_n=-\frac{1}{n}\sin^{n-1}x\cos x+\frac{n-1}{n}I_{n-2}\qquad(n\geqslant2).
-> $$
->
-> **初值与结束方式**：$I_0=\displaystyle\int\mathrm dx=x+C$，$I_1=\displaystyle\int\sin x\,\mathrm dx=-\cos x+C$。使用时按 $n$ 的奇偶反复降两阶：$n$ 为偶数最后落到 $I_0$，$n$ 为奇数最后落到 $I_1$，降阶过程有限步结束，不会无限循环。
->
-> **检查（求导回验）**：$n=2$ 时
->
-> $$
-> I_2=-\frac12\sin x\cos x+\frac12x=-\frac14\sin2x+\frac{x}{2}+C,
-> $$
->
-> 与直接算 $\displaystyle\int\sin^2x\,\mathrm dx=\frac{x}{2}-\frac{\sin2x}{4}+C$ 一致；$n=5$ 时逐次降到 $I_3$、$I_1$，结果化简为 $-\cos x+\dfrac23\cos^3x-\dfrac15\cos^5x+C$，正是第 3 题（2）的答案。
->
-> **定义域**：全体实数。
+> 留出 $\sin x\,dx$ 作微分，分部积分后余项为 $(n-1)\int\sin^{n-2}x\cos^2x\,dx$。用 $\cos^2x=1-\sin^2x$ 得 $(n-1)(I_{n-2}-I_n)$，移项后除以 $n$。
 
 ### （2）$I_n=\displaystyle\int x\ln^n x\,\mathrm dx$
 
-> **补充解答**
->
-> **识别**：$\ln^n x$ 求导会降一次幂、$x\,\mathrm dx$ 容易积分，所以取 $u=\ln^nx$、$\mathrm dv=x\,\mathrm dx$，每分部一次幂次降一，是"降一阶"型递推。
->
-> $$
-> v=\frac{x^2}{2},\qquad \mathrm du=n\ln^{n-1}x\cdot\frac1x\,\mathrm dx,
-> $$
->
-> $$
-> I_n=\frac{x^2}{2}\ln^n x-\frac{n}{2}\int x\ln^{n-1}x\,\mathrm dx=\frac{x^2}{2}\ln^n x-\frac{n}{2}I_{n-1}\qquad(n\geqslant1).
-> $$
->
-> **初值与结束方式**：$I_0=\displaystyle\int x\,\mathrm dx=\frac{x^2}{2}+C$。从 $n$ 开始每次降低一阶，经过 $n$ 步落到 $I_0$ 结束；展开后是 $n+1$ 项的和，各项符号交替（每步乘 $-\dfrac n2$）。
->
-> **检查（求导回验）**：$n=1$ 时
->
-> $$
-> I_1=\frac{x^2}{2}\ln x-\frac12\cdot\frac{x^2}{2}=\frac{x^2}{2}\ln x-\frac{x^2}{4}+C,
-> $$
->
-> 与标准结果 $\displaystyle\int x\ln x\,\mathrm dx=\frac{x^2}{2}\ln x-\frac{x^2}{4}$ 一致；$n=2$ 时
->
-> $$
-> I_2=\frac{x^2}{2}\ln^2x-I_1=\frac{x^2}{2}\ln^2x-\frac{x^2}{2}\ln x+\frac{x^2}{4}+C,
-> $$
->
-> 求导回验得 $x\ln^2x$。
->
-> **定义域**：$x>0$。
+**教师解答**
+
+分部积分，取 $u=\ln^nx$，$dv=x\,dx$。
+
+$$
+I_n=\frac{x^2}2\ln^nx-\frac n2\int x\ln^{n-1}x\,dx=\frac{x^2}2\ln^nx-\frac n2I_{n-1}\quad(n\ge1).
+$$
+
+其中 $I_0=x^2/2+C$。
 
 ### （3）$I_n=\displaystyle\int\frac{\mathrm dx}{x^n\sqrt{1+x}}$
 
-> **补充解答**
+**教师解答**
+
+考虑 $\dfrac d{dx}\left(\dfrac{\sqrt{1+x}}{x^{n-1}}\right)$ 并积分。教师原式为
+
+$$
+I_n=\frac{2n-3}{2(n-1)}I_{n-1}-\frac{\sqrt{1+x}}{(n-1)x^{n-1}}\quad(n\ge2).
+$$
+
+其中 $I_1=\ln\left|\dfrac{\sqrt{1+x}-1}{\sqrt{1+x}+1}\right|+C$。
+
+> **补充说明**
 >
-> **识别与构造**：分母同时有 $x^n$ 和 $\sqrt{1+x}$，直接分部会越算越乱。思路是"先猜一个形如 $\dfrac{\sqrt{1+x}}{x^{n-1}}$ 的函数，看它的导数能不能凑出 $\dfrac{1}{x^n\sqrt{1+x}}$"。这种猜法的依据是：求导 $\sqrt{1+x}$ 会产生 $\dfrac{1}{\sqrt{1+x}}$，求导 $x^{-(n-1)}$ 会产生 $\dfrac{1}{x^n}$，两者相乘正好出现目标中的两个因子。
->
-> 设 $n\geqslant2$，令 $F(x)=\dfrac{\sqrt{1+x}}{x^{n-1}}$，则
->
-> $$
-> F'(x)=\frac{1}{2x^{n-1}\sqrt{1+x}}-(n-1)\frac{\sqrt{1+x}}{x^n}.
-> $$
->
-> 再把 $\dfrac{\sqrt{1+x}}{x^n}$ 拆开（分子分母同乘 $\sqrt{1+x}$）：
->
-> $$
-> \frac{\sqrt{1+x}}{x^n}=\frac{1+x}{x^n\sqrt{1+x}}=\frac{1}{x^n\sqrt{1+x}}+\frac{1}{x^{n-1}\sqrt{1+x}}.
-> $$
->
-> 代回，
+> **勘误**　上式第一项应取负号。为同时得到 $x^{-n}$ 和 $1/\sqrt{1+x}$，对 $F=x^{1-n}\sqrt{1+x}$ 求导。把分子中的 $1+x$ 拆开，得到
 >
 > $$
-> F'(x)=\left(\frac12-(n-1)\right)\frac{1}{x^{n-1}\sqrt{1+x}}-\frac{n-1}{x^n\sqrt{1+x}}=-\frac{n-\frac32}{x^{n-1}\sqrt{1+x}}-\frac{n-1}{x^n\sqrt{1+x}}.
+> F'=-\frac{n-1}{x^n\sqrt{1+x}}-\frac{2n-3}{2x^{n-1}\sqrt{1+x}}.
 > $$
 >
-> 于是
+> 两边积分再移项，正确的递推式是
 >
 > $$
-> \frac{n-1}{x^n\sqrt{1+x}}=-F'(x)-\left(n-\frac32\right)\frac{1}{x^{n-1}\sqrt{1+x}}.
+> \boxed{I_n=-\frac{2n-3}{2(n-1)}I_{n-1}-\frac{\sqrt{1+x}}{(n-1)x^{n-1}}}\quad(n\ge2).
 > $$
 >
-> 两边积分，并用 $I_{n-1}$ 表示右边第二个积分：
->
-> $$
-> I_n=-\frac{\sqrt{1+x}}{(n-1)x^{n-1}}-\frac{2n-3}{2n-2}I_{n-1}\qquad(n\geqslant2).
-> $$
->
-> **初值与结束方式**：$n=1$ 时直接换元 $t=\sqrt{1+x}$（$x=t^2-1$，$\mathrm dx=2t\,\mathrm dt$），
->
-> $$
-> I_1=\int\frac{2\,\mathrm dt}{t^2-1}=\ln\left|\frac{t-1}{t+1}\right|=\ln\left|\frac{\sqrt{1+x}-1}{\sqrt{1+x}+1}\right|+C;
-> $$
->
-> $n=0$ 时 $I_0=\displaystyle\int\frac{\mathrm dx}{\sqrt{1+x}}=2\sqrt{1+x}+C$。
->
-> 递推式从 $I_n$ 出发，每次降低一阶（$n\to n-1\to\cdots\to2$），最后落到 $I_1$ 的初等表达式，递推在有限步结束。系数每步乘 $-\dfrac{2k-3}{2k-2}$，符号交替，因此最后各项正负相间，$-\dfrac{\sqrt{1+x}}{(n-1)x^{n-1}}$ 这类"边界项"也会逐步累积。
->
-> **检查（求导回验）**：$n=2$ 时
->
-> $$
-> I_2=-\frac12I_1-\frac{\sqrt{1+x}}{x},
-> $$
->
-> 对右端求导，利用 $I_1'=1/(x\sqrt{1+x})$，得到 $I_2'=1/(x^2\sqrt{1+x})$。
->
-> **定义域**：$n=0$ 时为 $x>-1$；$n\ge1$ 时另须排除 $x=0$。对数的绝对值保证初值在 $(-1,0)$ 和 $(0,+\infty)$ 上都能使用，各区间的积分常数分别取值。
->
-> **易错点**：递推式的系数是 $\dfrac{2n-3}{2n-2}$，不是 $\dfrac{n-1}{n}$；$F$ 的幂次是 $x^{n-1}$（比 $x^n$ 低一阶），写成 $x^n$ 会多出一个 $\dfrac{1}{x}$。
+> 取 $n=2$，对 $-\tfrac12 I_1-\sqrt{1+x}/x$ 求导恰得 $1/(x^2\sqrt{1+x})$。初值 $I_1$ 可令 $t=\sqrt{1+x}$，积分变为 $\int 2\,dt/(t^2-1)$。另有 $I_0=2\sqrt{1+x}+C$。
 
 ## 第 7 题
 
@@ -2976,118 +2445,38 @@ $$
 
 ### （1）$\displaystyle\int\frac{1+\ln x}{(x\ln x)^2}\,\mathrm dx$
 
-> **补充解答**
->
-> **识别**：分子 $1+\ln x$ 正好是 $x\ln x$ 的导数（$(x\ln x)'=\ln x+1$），分母又是 $(x\ln x)^2$，所以整体换元 $u=x\ln x$。
->
-> $$
-> \mathrm du=(1+\ln x)\,\mathrm dx,
-> $$
->
-> $$
-> \int\frac{1+\ln x}{(x\ln x)^2}\mathrm dx=\int\frac{\mathrm du}{u^2}=-\frac1u+C=-\frac{1}{x\ln x}+C.
-> $$
->
-> **回验**：
->
-> $$
-> \left(-\frac{1}{x\ln x}\right)'=\frac{(x\ln x)'}{(x\ln x)^2}=\frac{1+\ln x}{(x\ln x)^2}.
-> $$
->
-> **定义域**：$x>0$ 且 $\ln x\neq0$，即 $x\in(0,1)\cup(1,+\infty)$；两个区间上分别成立，$x=1$ 处被积函数无定义。
->
-> **易错点**：不要先把分母展开成 $x^2\ln^2x$ 再分部——那样会陷入 $\ln$ 的负幂循环；识别出"分子是分母内函数的导数"才是关键。
+**教师解答**
+
+注意 $d(x\ln x)=(1+\ln x)dx$，令 $u=x\ln x$。
+
+$$
+\int\frac{du}{u^2}=-\frac1{x\ln x}+C.
+$$
 
 ### （2）$\displaystyle\int\frac{(x-1)\,\mathrm dx}{\sqrt{x^2+x+1}}$
 
-> **补充解答**
+**教师解答**
+
+写成 $x-1=\tfrac12(2x+1)-\tfrac32$，记 $Q=x^2+x+1$。
+
+$$
+\begin{aligned}\int\frac{x-1}{\sqrt Q}\,dx&=\frac12\int\frac{2x+1}{\sqrt Q}\,dx-\frac32\int\frac{dx}{\sqrt Q}\\&=\sqrt{x^2+x+1}-\frac32\ln\left|x+\frac12+\sqrt{x^2+x+1}\right|+C.\end{aligned}
+$$
+
+> **补充说明**
 >
-> **识别**：分母是根号下的二次式且判别式 $1-4<0$，配方后是 $\sqrt{u^2+a^2}$ 型。分子 $x-1$ 要拆成"分母内函数的导数的一半"加常数，才能分别用 $\displaystyle\int\frac{u\,\mathrm du}{\sqrt{u^2+a^2}}$ 与对数公式。
->
-> 因为 $\left(x^2+x+1\right)'=2x+1$，把 $x-1$ 写成
->
-> $$
-> x-1=\frac12(2x+1)-\frac32.
-> $$
->
-> 于是
->
-> $$
-> \int\frac{(x-1)\mathrm dx}{\sqrt{x^2+x+1}}=\frac12\int\frac{(2x+1)\mathrm dx}{\sqrt{x^2+x+1}}-\frac32\int\frac{\mathrm dx}{\sqrt{x^2+x+1}}.
-> $$
->
-> 第一项直接凑微分：$\dfrac12\cdot2\sqrt{x^2+x+1}=\sqrt{x^2+x+1}$。第二项配方：
->
-> $$
-> x^2+x+1=\left(x+\frac12\right)^2+\frac34,
-> $$
->
-> 用 $\displaystyle\int\frac{\mathrm du}{\sqrt{u^2+a^2}}=\ln\left|u+\sqrt{u^2+a^2}\right|$（这里 $a=\dfrac{\sqrt3}{2}$）：
->
-> $$
-> \int\frac{\mathrm dx}{\sqrt{x^2+x+1}}=\ln\left|x+\frac12+\sqrt{x^2+x+1}\right|.
-> $$
->
-> 合并：
->
-> $$
-> \int\frac{(x-1)\mathrm dx}{\sqrt{x^2+x+1}}=\sqrt{x^2+x+1}-\frac32\ln\left(x+\frac12+\sqrt{x^2+x+1}\right)+C.
-> $$
->
-> 最后一个对数里可以去掉绝对值，因为 $x+\dfrac12+\sqrt{x^2+x+1}>0$ 对一切 $x$ 成立。
->
-> **回验**：
->
-> $$
-> \left(\sqrt{x^2+x+1}\right)'=\frac{2x+1}{2\sqrt{x^2+x+1}},\qquad\left[-\frac32\ln\left(x+\frac12+\sqrt{x^2+x+1}\right)\right]'=-\frac32\cdot\frac{1}{\sqrt{x^2+x+1}},
-> $$
->
-> 相加得 $\dfrac{2x+1-3}{2\sqrt{x^2+x+1}}=\dfrac{x-1}{\sqrt{x^2+x+1}}$。
->
-> **定义域**：全体实数（$x^2+x+1>0$ 恒成立）。
->
-> **易错点**：拆项系数是 $\dfrac12$ 与 $\dfrac32$，来自 $x-1=\dfrac12(2x+1)-\dfrac32$；若直接令 $u=x^2+x+1$ 而不拆项，分子里会残留 $x$ 无法消去。
+> 第一项的分子就是 $Q'$。第二项配成 $Q=(x+1/2)^2+3/4$，可直接套用根式积分公式。
 
 ### （3）$\displaystyle\int(x-1)\sqrt{x^2+2x-5}\,\mathrm dx$
 
-> **补充解答**
+**教师解答**
+
+记 $Q=x^2+2x-5$，写成 $x-1=(x+1)-2$。其中 $Q=(x+1)^2-6$，于是
+
+$$
+\begin{aligned}\int(x-1)\sqrt Q\,dx&=\int(x+1)\sqrt Q\,dx-2\int\sqrt Q\,dx\\&=\frac13Q^{3/2}-(x+1)\sqrt Q+6\ln|x+1+\sqrt Q|+C.\end{aligned}
+$$
+
+> **补充说明**
 >
-> **识别**：根号内是二次式，先配方再换元，把 $(x-1)$ 拆成 $(x+1)$ 与常数两部分：$(x+1)$ 那一部分凑成 $\mathrm d\left((x+1)^2-6\right)$，常数部分剩下 $\displaystyle\int\sqrt{u^2-6}\,\mathrm du$。
->
-> 配方：
->
-> $$
-> x^2+2x-5=(x+1)^2-6.
-> $$
->
-> 令 $u=x+1$（$\mathrm du=\mathrm dx$），则 $x-1=u-2$，
->
-> $$
-> \int(x-1)\sqrt{x^2+2x-5}\,\mathrm dx=\int(u-2)\sqrt{u^2-6}\,\mathrm du=\int u\sqrt{u^2-6}\,\mathrm du-2\int\sqrt{u^2-6}\,\mathrm du.
-> $$
->
-> 第一项凑微分：$\displaystyle\int u\sqrt{u^2-6}\,\mathrm du=\frac13\left(u^2-6\right)^{3/2}$。
->
-> 第二项用公式 $\displaystyle\int\sqrt{u^2-a^2}\,\mathrm du=\frac u2\sqrt{u^2-a^2}-\frac{a^2}{2}\ln\left|u+\sqrt{u^2-a^2}\right|$（$a^2=6$）：
->
-> $$
-> \int\sqrt{u^2-6}\,\mathrm du=\frac u2\sqrt{u^2-6}-3\ln\left|u+\sqrt{u^2-6}\right|.
-> $$
->
-> 合并，回代 $u=x+1$：
->
-> $$
-> \int(x-1)\sqrt{x^2+2x-5}\,\mathrm dx=\frac13\left(x^2+2x-5\right)^{3/2}-(x+1)\sqrt{x^2+2x-5}+6\ln\left|x+1+\sqrt{x^2+2x-5}\right|+C.
-> $$
->
-> **回验**：对三项分别求导（记 $R=\sqrt{x^2+2x-5}$，$R'=\dfrac{x+1}{R}$），
->
-> $$
-> \left(\frac{R^3}{3}\right)'=(x+1)R,\qquad\left(-(x+1)R\right)'=-R-\frac{(x+1)^2}{R},\qquad\left(6\ln\left|x+1+R\right|\right)'=6\cdot\frac{1}{R},
-> $$
->
-> 三项相加，其中 $\frac{6-(x+1)^2}{R}=-R$。因此和为 $(x+1)R-R-R=(x-1)R$，与被积函数相同。
->
-> **定义域**：$x^2+2x-5\geqslant0$，即 $x\leqslant-1-\sqrt6$ 或 $x\geqslant-1+\sqrt6$。右支上 $x+1+R>0$，左支上 $x+1+R<0$，对数必须带绝对值；两个连通区间上表达式相同，在端点 $x=-1\pm\sqrt6$ 处 $R=0$、函数值有限。
->
-> **易错点**：配方是 $(x+1)^2-6$，不是 $(x+1)^2+6$；第二项 $\displaystyle\int\sqrt{u^2-6}\mathrm du$ 的对数系数是 $3=\dfrac62$，乘以外面的 $2$ 得 $6$，写成 $3$ 或 $12$ 都会差常数倍。
+> 拆出 $Q'/2$ 后，令 $u=x+1$，剩下的 $J=\int\sqrt{u^2-6}\,du$ 可分部积分。由 $J=u\sqrt{u^2-6}-\int u^2/\sqrt{u^2-6}\,du$ 得 $2J=u\sqrt{u^2-6}-6\ln|u+\sqrt{u^2-6}|+C$。

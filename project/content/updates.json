@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-18",
+    "version": "1.13.3",
+    "features": [],
+    "content": [
+      {
+        "title": "工科数学分析第 8 次作业补入 27 道不定积分的教师解答与递推公式勘误 / Added instructor solutions for 27 integrals in Calculus Homework 8 and corrected a recurrence",
+        "href": "/books/campus-mathematical-analysis/",
+        "kind": "更新 / Updated"
+      }
+    ]
+  },
+  {
     "date": "2026-12-17",
     "version": "1.13.2",
     "features": [],
