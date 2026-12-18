@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, readdir, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { getAllBooks } from "../content/index";
+import { landingScenes, landingVolumes } from "../components/landing/landing-copy";
 import { bookEnglish } from "../lib/content-translations";
 async function files(directory: string): Promise<string[]> {
   const items = await readdir(directory, { withFileTypes: true });
@@ -19,6 +20,21 @@ const books = getAllBooks();
 const paths = await files("out");
 // These pages, including the about-page changelog, require Worker authorization.
 const privatePage = /^(?:books|categories|library|search|about)\/.*\.(?:html|txt)$/;
+// Deliberately public landing showcase titles and scene alt text may appear only in landing assets.
+const landingAsset = /^(?:index\.(?:html|txt)|_next\/static\/chunks\/.*\.js)$/;
+const publicLandingCopy = [
+  ...new Set(
+    [
+      ...landingVolumes.flatMap((volume) => Object.values(volume.title)),
+      ...landingScenes.flatMap((scene) => Object.values(scene.alt)),
+    ].flatMap((value) => [value, JSON.stringify(value).slice(1, -1)]),
+  ),
+].sort((a, b) => b.length - a.length);
+function stripPublicLandingCopy(path: string, text: string): string {
+  const relative = path.replaceAll("\\", "/").slice("out/".length);
+  if (!landingAsset.test(relative)) return text;
+  return publicLandingCopy.reduce((result, phrase) => result.replaceAll(phrase, ""), text);
+}
 const texts = await Promise.all(
   paths
     .filter(
@@ -27,7 +43,10 @@ const texts = await Promise.all(
         !path.endsWith("_worker.js") &&
         !privatePage.test(path.replaceAll("\\", "/").slice("out/".length)),
     )
-    .map(async (path) => ({ path, text: await readFile(path, "utf8") })),
+    .map(async (path) => ({
+      path,
+      text: stripPublicLandingCopy(path, await readFile(path, "utf8")),
+    })),
 );
 for (const book of books) {
   const needles = [book.title, ...Object.values(book.displayTitle ?? {}), bookEnglish[book.slug]?.longDescription].filter(
