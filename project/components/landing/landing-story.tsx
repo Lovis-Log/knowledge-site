@@ -1,13 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { LandingPicture } from "./landing-picture";
 import { UiText } from "@/components/ui-text";
 import { landingCopy, landingScenes } from "./landing-copy";
 import styles from "./landing-redesign.module.css";
 
 function SceneImage({ index }: { index: number }) {
   const scene = landingScenes[index];
-  return <img src={scene.image} width={scene.width} height={scene.height} loading="lazy" decoding="async" alt={scene.alt.zh} suppressHydrationWarning data-ui-alt-zh={scene.alt.zh} data-ui-alt-en={scene.alt.en} />;
+  return <>
+    <LandingPicture name={scene.image} width={1216} height={800} alt={scene.alt} />
+    {scene.image === "mark" && <div className={styles.annotationDemo} data-story-panel>
+      <LandingPicture name="panel" width={430} height={540}
+        alt={{ zh: "批注预览，用点积解释投影的垂直条件", en: "A private note explaining perpendicularity using the dot product" }} />
+    </div>}
+  </>;
 }
 
 const loadStoryMotion = () => Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
@@ -89,22 +96,28 @@ export function LandingStory({ paused, loadMotion = loadStoryMotion }: {
         const images = gsap.utils.toArray<HTMLElement>(`[data-story-image]`, element);
         const indicators = gsap.utils.toArray<HTMLElement>(`[data-story-indicator]`, element);
         gsap.set(copies.slice(1), { autoAlpha: 0, y: 22 });
-        gsap.set(images.slice(1), { autoAlpha: 0, y: 28, scale: .98 });
+        const panel = element.querySelector<HTMLElement>("[data-story-panel]")!;
+        gsap.set(images[1], { autoAlpha: 0, y: 12 });
+        gsap.set(images[2], { clipPath: "inset(0 100% 0 0)", autoAlpha: 1 });
+        gsap.set(panel, { y: 18, autoAlpha: 0 });
         const timeline = gsap.timeline({
           defaults: { ease: "none" },
-          scrollTrigger: { trigger: element.querySelector(`.${styles.storyTrack}`), start: "top top", end: "bottom bottom", scrub: .8, invalidateOnRefresh: true },
+          scrollTrigger: { trigger: element.querySelector(`.${styles.storyTrack}`), start: "top top", end: "bottom bottom", scrub: .32, invalidateOnRefresh: true },
         });
-        // The frame stays still. Only its contents and the accompanying text move.
-        for (let i = 0; i < 2; i++) {
-          const at = .55 + i * 1.15;
-          timeline.to(copies[i], { autoAlpha: 0, y: -18, duration: .23 }, at)
-            .to(copies[i + 1], { autoAlpha: 1, y: 0, duration: .38, ease: "power2.out" }, at + .20)
-            .to(images[i], { autoAlpha: 0, y: -12, scale: 1.01, duration: .48 }, at)
-            .to(images[i + 1], { autoAlpha: 1, y: 0, scale: 1, duration: .62, ease: "power2.out" }, at + .04)
-            .to(indicators[i], { backgroundColor: "#d3cbbb", duration: .25 }, at + .2)
-            .to(indicators[i + 1], { backgroundColor: "#825d1d", duration: .25 }, at + .2);
+        // The last two frames share exactly the same viewport. Wipe only the
+        // changed pixels into view, then reveal the real annotation panel.
+        timeline.to(images[0], { scale: 1.08, transformOrigin: "15% 50%", autoAlpha: 0, duration: .45 }, .4)
+          .to(images[1], { y: 0, autoAlpha: 1, duration: .42, ease: "power2.out" }, .53)
+          .to(images[2], { clipPath: "inset(0 0% 0 0)", duration: .55 }, 1.38)
+          .to(panel, { y: 0, autoAlpha: 1, duration: .36, ease: "power2.out" }, 1.94);
+        for (let i = 0; i < copies.length - 1; i++) {
+          const at = i === 0 ? .42 : 1.4;
+          timeline.to(copies[i], { autoAlpha: 0, y: -12, duration: .18 }, at)
+            .to(copies[i + 1], { autoAlpha: 1, y: 0, duration: .3, ease: "power2.out" }, at + .16)
+            .to(indicators[i], { opacity: .25, duration: .2 }, at)
+            .to(indicators[i + 1], { opacity: 1, duration: .2 }, at + .12);
         }
-        timeline.to({}, { duration: .55 });
+        timeline.to({}, { duration: .52 });
       });
     } catch {
       context.revert();
@@ -137,9 +150,8 @@ export function LandingStory({ paused, loadMotion = loadStoryMotion }: {
             <div className={styles.storyIndicators} aria-hidden="true">{landingScenes.map((s, i) => <i data-story-indicator data-current={i === 0} key={s.image} />)}</div>
           </div>
           <figure className={styles.storyScreen}>
-            <div className={styles.screenBar} aria-hidden="true"><span>LovisMind</span><span><UiText zh="阅读的几个片刻" en="A few moments in the library" /></span><span>↗</span></div>
+            <div className={styles.screenBar} aria-hidden="true"><span>LovisMind</span><span><UiText zh="MIT 线性代数 · 第 15 讲" en="MIT Linear Algebra · Lecture 15" /></span></div>
             <div className={styles.screenImage}>{landingScenes.map((s, i) => <div data-story-image key={s.image}><SceneImage index={i} /></div>)}</div>
-            <figcaption className={styles.screenCaption}><UiText zh="从当前书库截取" en="Captured from the current library" /></figcaption>
           </figure>
         </div>
       </div> : <div className={`${styles.staticStory} ${styles.shell}`}>

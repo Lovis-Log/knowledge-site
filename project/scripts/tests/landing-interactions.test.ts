@@ -26,7 +26,7 @@ async function withDom(run: (window: Window, render: (node: ReactNode) => Promis
   Object.defineProperty(window.document, "fonts", { value: { ready: Promise.resolve() } });
   const globals = {
     window, document: window.document, location: window.location, HTMLElement: window.HTMLElement,
-    MutationObserver: window.MutationObserver, IS_REACT_ACT_ENVIRONMENT: true,
+    MutationObserver: window.MutationObserver, matchMedia: window.matchMedia.bind(window), IS_REACT_ACT_ENVIRONMENT: true,
   };
   const previous = Object.keys(globals).map((key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)] as const);
   for (const [key, value] of Object.entries(globals)) Object.defineProperty(globalThis, key, { configurable: true, value });
@@ -44,6 +44,32 @@ async function withDom(run: (window: Window, render: (node: ReactNode) => Promis
     }
   }
 }
+
+test("reading examples follow language and theme without losing the mobile crop", async () => {
+  await withDom(async (window, render) => {
+    const { document } = window;
+    const html = document.documentElement;
+    html.dataset.uiLang = "en";
+    html.dataset.theme = "light";
+    await render(createElement(LandingStory, { paused: true }));
+    for (const [lang, theme] of [["zh", "light"], ["zh", "dark"], ["en", "dark"], ["en", "light"]]) {
+      await act(async () => {
+        html.dataset.uiLang = lang;
+        html.dataset.theme = theme;
+        await new Promise(resolve => setTimeout(resolve, 5));
+      });
+      const pictures = document.querySelectorAll("picture");
+      assert.equal(pictures.length, 4);
+      for (const [index, name] of ["shelf", "read", "mark", "panel"].entries()) {
+        const picture = pictures[index];
+        const desktop = picture.querySelector('source[media="all"]') ?? picture.querySelector("img");
+        const mobile = picture.querySelector('source[media="(max-width: 760px)"]');
+        assert.equal(desktop?.getAttribute(desktop.tagName === "IMG" ? "src" : "srcset"), `/images/landing/${name}-${lang}-${theme}.webp`);
+        assert.equal(mobile?.getAttribute("srcset"), `/images/landing/${name}-sm-${lang}-${theme}.webp`);
+      }
+    }
+  });
+});
 
 test("closing the real auth dialog restores focus by every dismissal route", async () => {
   await fc.assert(fc.asyncProperty(

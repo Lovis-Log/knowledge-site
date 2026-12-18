@@ -73,7 +73,6 @@
 .screenBar > span:first-child { font: 700 18px Georgia, serif; color: var(--lm-navy); letter-spacing: -.04em; }
 .screenImage { overflow: hidden; background: #f7f4ee; aspect-ratio: 1.23; }
 .screenImage img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top; }
-.screenCaption { position: absolute; bottom: -29px; right: 0; color: var(--lm-muted); font-size: .75rem; }
 
 .collection { padding-block: 120px 100px; }
 .collectionHeading { max-width: 650px; margin-bottom: 54px; }
@@ -121,7 +120,7 @@
   .brand img { width: 29px; height: 29px; }
   .sectionNav { display: none; }
   .headerActions { gap: 18px; }
-  .account { min-height: 40px; padding: 0 12px; gap: 7px; }
+  .landing .account { min-height: 40px; padding: 0 12px; gap: 7px; }
   .hero { min-height: auto; display: flex; flex-direction: column; align-items: stretch; padding-top: 49px; padding-bottom: 85px; }
   .heroCopy { padding: 0; }
   .hero h1 { font-size: clamp(25px, 5.5vw, 34px); max-width: 16em; margin-bottom: 16px; }
@@ -143,7 +142,6 @@
   .storyScreen { width: min(100%, 480px); justify-self: center; padding: 0 8px 8px; }
   .screenBar { height: 34px; margin-bottom: 8px; }
   .screenBar > span:first-child { font-size: 1.0625rem; }
-  .screenCaption { font-size: .75rem; bottom: -23px; }
   .collection { padding-block: 75px; }
   .collectionHeading { margin-bottom: 35px; }
   .collection h2 { font-size: 35px; margin-bottom: 16px; }
@@ -167,12 +165,19 @@
   .footerWordmark > span { margin-left: 12px; }
   .footerMeta { gap: 12px; font-size: .75rem; padding-block: 17px; }
 }
+@media (max-width: 480px) {
+  .headerActions, .headerInner { gap: 8px; }
+  .landing .account { padding-inline: 10px; white-space: nowrap; gap: 5px; }
+  .headerInner { padding-inline: 16px; }
+  .brand { font-size: 22px; gap: 4px; }
+}
 @media (max-width: 360px) {
-  .headerInner { padding-inline: 16px; gap: 10px; }
-  .headerActions { gap: 10px; }
-  .brand { font-size: 23px; }
-  .account { padding-inline: 9px; }
+  .headerInner { padding-inline: 12px; gap: 6px; }
+  .headerActions { gap: 4px; }
+  .brand { font-size: 20px; }
+  .landing .account { padding-inline: 8px; }
   .account svg { display: none; }
+  .brand img { width: 24px; height: 24px; }
   .actions { gap: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -218,12 +223,12 @@
 .storyCopy p { max-width: 30em; }
 .sceneDetail { display: block; margin-top: 25px; color: #76684f; font-size: .8125rem; line-height: 1.8; }
 .storyScreen { width: 100%; padding: 0 12px 12px; background: #fbf9f4; }
-.screenImage { position: relative; aspect-ratio: 1600 / 890; overflow: hidden; background: #f8f5ef; }
+.screenImage { position: relative; aspect-ratio: 1216 / 800; overflow: hidden; background: #f8f5ef; }
 .screenImage [data-story-image] { position: absolute; inset: 0; will-change: opacity, transform; }
 .screenImage img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .storyIndicators { position: absolute; left: clamp(24px, 5.5vw, 92px); bottom: 12%; display: flex; gap: 8px; }
-.storyIndicators i { width: 26px; height: 3px; background: #d3cbbb; }
-.storyIndicators i[data-current="true"] { background: #825d1d; }
+.storyIndicators i { width: 26px; height: 3px; background: var(--lm-gold-deep); opacity: .25; }
+.storyIndicators i[data-current="true"] { opacity: 1; }
 .staticStory { padding-block: 30px 70px; }
 .staticStory .storyStep { gap: 5vw; padding-block: 50px; }
 .staticStory .storyScreen { padding: 12px; }
@@ -320,9 +325,9 @@
 .heroMobileLayer img { transform: rotate(5deg); }
 .heroResumeLayer img { transform: rotate(2deg); }
 @media (prefers-reduced-motion: no-preference) {
-  .landing[data-intro="ready"][data-motion="on"] [data-landing-entry] { animation: opening-arrive .78s cubic-bezier(.2,.7,.2,1) both; }
+  .landing[data-intro="ready"][data-motion="on"] [data-landing-entry] { animation: opening-arrive .56s cubic-bezier(.2,.7,.2,1) both; }
 }
-@keyframes opening-arrive { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes opening-arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @media (hover: hover) and (pointer: fine) {
   .sectionNav a { transition: translate .2s, color .2s; }
   .sectionNav a:hover { translate: 0 -2px; }
@@ -439,8 +444,8 @@
   background: #ece3d3;
   clip-path: inset(0 0 0 0);
   transition:
-    clip-path 1.3s cubic-bezier(.2, .7, .2, 1),
-    translate 1.3s cubic-bezier(.2, .7, .2, 1),
+    clip-path .78s cubic-bezier(.2, .7, .2, 1),
+    translate .78s cubic-bezier(.2, .7, .2, 1),
     transform .6s cubic-bezier(.2, .7, .2, 1),
     box-shadow .45s,
     background .45s;
@@ -486,7 +491,7 @@
 
 @media (max-width: 760px) {
   .hero { padding-top: 34px; padding-bottom: 42px; }
-  .hero h1 { font-size: clamp(36px, 9.2vw, 56px); line-height: 1.35; }
+  .hero h1 { font-size: clamp(27px, 8.5vw, 56px); line-height: 1.35; }
   :global(html[data-ui-lang="zh"]) .hero h1 { font-size: clamp(24px, 7.7vw, 56px); }
   .heroDescription { margin: 19px auto 24px; font-size: .9375rem; line-height: 1.8; }
   .hero .actions { gap: 4px 12px; }
@@ -591,8 +596,8 @@
 :global(html[data-theme="dark"]) .lightAction { color: #f2f2ef; border-color: #55565a; }
 :global(html[data-theme="dark"]) .footerWordmark { color: #d6d3cc; }
 :global(html[data-theme="dark"]) .footerMeta { color: #a7a7a2; border-top-color: #ffffff1f; }
-:global(html[data-theme="dark"]) .storyIndicators i { background: #3a3b3d; }
-:global(html[data-theme="dark"]) .storyIndicators i[data-current="true"] { background: #d9b878; }
+
+
 :global(html[data-theme="dark"]) .sceneProgress i { background: #3a3b3d; }
 :global(html[data-theme="dark"]) .sceneProgress i[data-current="true"] { background: #d9b878; }
 :global(html[data-theme="dark"]) .questionList summary:focus-visible { outline-color: #d9b878; }
@@ -629,7 +634,7 @@
 :global(html[data-theme="dark"]) .landing [role="dialog"] [class*="fieldHint"],
 :global(html[data-theme="dark"]) .landing [role="dialog"] [class*="micro"],
 :global(html[data-theme="dark"]) .landing [role="dialog"] [class*="switch"] { color: #9a9a95; }
-:global(html[data-theme="dark"]) .landing [role="dialog"] [class*="switch"] button { color: #e0c084; }
+:global(html[data-theme="dark"]) .landing [role="dialog"] [class*="switchPrimary"] { color: #e0c084; }
 :global(html[data-theme="dark"]) .landing [role="dialog"] [class*="authClose"] { color: #aaaaa5; }
 :global(html[data-theme="dark"]) .landing [role="dialog"] [class*="authClose"]:hover { background: #242628; }
 :global(html[data-theme="dark"]) .landing [role="dialog"] [class*="statusCard"] {
@@ -651,4 +656,58 @@
   border-color: #5a4a2e;
   background: #232426;
   color: #e0c084;
+}
+
+
+/* Keep the projection fixed when the selection and annotation appear. */
+.screenImage picture { display: block; width: 100%; height: 100%; }
+.annotationDemo {
+  position: absolute;
+  top: 4%;
+  right: 2%;
+  width: 35.36%;
+  aspect-ratio: 430 / 540;
+  border-radius: 4% / 3%;
+  overflow: hidden;
+  box-shadow: 0 8px 28px #21150835;
+}
+.storyTextStack, .storyScreen { min-width: 0; }
+.storyCopy h3 { text-wrap: balance; line-height: 1.26; font-size: clamp(30px, 3vw, 49px); }
+.storyCopy p, .heroDescription, .collectionHeading p { text-wrap: pretty; }
+.heroDescription { text-wrap: balance; }
+.heroDesktopLayer { top: 19%; }
+.heroResumeLayer { width: 27%; }
+.category { display: block; margin-bottom: 6px; color: var(--lm-gold-deep); font-size: .8125rem; }
+.reflectionCopy p + p { margin-top: 1em; }
+.reflectionCopy strong { font-weight: 700; }
+:global(html[data-theme="dark"]) .reflectionCopy strong { color: var(--lm-gold); }
+.featureSymbol { display: flex; }
+.landing [role="dialog"] [class*="switchRow"] button { font-size: .875rem; }
+.landing [role="dialog"] [class*="legacyRow"] button { font-size: .8125rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .questionList details { interpolate-size: allow-keywords; }
+  .questionList details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: block-size .26s ease, opacity .22s ease, content-visibility .26s allow-discrete;
+  }
+  .questionList details[open]::details-content { block-size: auto; opacity: 1; }
+}
+@media (max-width: 760px) {
+  :global(html[data-ui-lang="zh"]) .hero h1 { font-size: clamp(38px, 11vw, 58px); }
+  .heroDesktopLayer { top: 28%; }
+  .heroStageNote { max-width: 70%; line-height: 1.4; }
+  .heroResumeLayer { width: min(50%, 240px); bottom: 10%; }
+  .screenImage { aspect-ratio: 420 / 600; }
+  .annotationDemo { top: auto; bottom: 0; right: 0; width: 100%; aspect-ratio: 420 / 486; border-radius: 4% 4% 0 0; }
+  .story[data-animated="true"] .storyStage { gap: 30px; padding-block: 12px; min-height: 98svh; }
+  .storyTextStack { height: 212px; }
+  .storyIndicators { bottom: -5px; }
+  .storyCopy h3 { font-size: clamp(24px, 6.9vw, 32px); margin-bottom: 10px; }
+  .sceneName { margin-bottom: 9px; }
+  .sceneDetail { margin-top: 10px; }
+  .story[data-animated="true"] .storyScreen { max-width: calc((98svh - 310px) * .7); }
+  .storyScreen .screenBar { gap: 4px; font-size: .65rem; }
+  .screenBar > span:first-child { font-size: .875rem; }
 }

@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-19",
+    "version": "1.14.0",
+    "features": [
+      {
+        "zh": "首页用一讲 MIT 线性代数演示选书、阅读与批注，更新了精选书目和登录注册界面。",
+        "en": "Explore a lecture from MIT Linear Algebra on the homepage, from choosing a book to adding a note. We also refreshed the featured books and account forms."
+      }
+    ],
+    "content": []
+  },
+  {
     "date": "2026-12-18",
     "version": "1.13.3",
     "features": [],

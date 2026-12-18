@@ -407,7 +407,7 @@ test("anonymous website, payloads, attachments and content API enforce the publi
 test("every rendered landing image is an existing public asset without exposing private cover paths", async () => {
   const anonymous = client();
   const html = await readFile("out/index.html", "utf8");
-  const rendered = new Set([...html.matchAll(/<img\b[^>]*\bsrc="(\/[^"?#]+)"/g)].map((match) => match[1]));
+  const rendered = new Set([...html.matchAll(/<(?:img|source)\b[^>]*\bsrc(?:set)?="(\/[^"?#]+)"/gi)].map((match) => match[1]));
   for (const asset of publicLandingAssets) assert.ok(rendered.has(asset), `Public marketing asset must appear in the built homepage: ${asset}`);
   for (const asset of rendered) {
     const bytes = await readFile("public" + asset);

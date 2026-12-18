@@ -13,6 +13,7 @@ import { LandingAuth } from "./auth-entry";
 import { LandingLibraryLink } from "./library-entry";
 import { landingCopy as copy, landingFeatures, landingQuestions, landingVolumes } from "./landing-copy";
 import { landingAssets } from "@/lib/landing-assets";
+import { LandingPicture } from "./landing-picture";
 import { LandingStory } from "./landing-story";
 import styles from "./landing-redesign.module.css";
 
@@ -30,43 +31,15 @@ function Arrow() {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>;
 }
 
-function sentenceParts(text: string) {
-  return text.match(/[^。！？.!?]+[。！？.!?]+|[^。！？.!?]+$/g)?.map((part) => part.trim()).filter(Boolean) ?? [text];
+function FeatureIcon({ index }: { index: number }) {
+  return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={[
+      "M4 16 16 4a2.83 2.83 0 0 1 4 4L8 20l-5 1 1-5Zm10-10 4 4M4 16l4 4",
+      "M5 5v5H1m4-1a8 8 0 1 1 0 7M12 8v5l3 2",
+      "M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm6 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
+    ][index]} />
+  </svg>;
 }
-
-// Latin titles get a word-boundary split close to half their length, so the
-// forced lines stay balanced instead of leaving one sentence to wrap alone.
-function balancedPair(text: string) {
-  const words = text.split(/\s+/).filter(Boolean);
-  if (words.length < 4) return null;
-  let best: [string, string] | null = null;
-  for (let index = 2; index <= words.length - 2; index += 1) {
-    const first = words.slice(0, index).join(" ");
-    const second = words.slice(index).join(" ");
-    if (!best || Math.abs(first.length - second.length) < Math.abs(best[0].length - best[1].length)) best = [first, second];
-  }
-  return best;
-}
-
-function titleParts(text: string) {
-  const parts = sentenceParts(text);
-  if (parts.length > 1) return parts.length === 2 && /\s/.test(text) ? balancedPair(parts.join(" ")) ?? parts : parts;
-  const comma = text.search(/[，,]/);
-  return comma > 0 ? [text.slice(0, comma + 1), text.slice(comma + 1)] : parts;
-}
-
-// Split both languages only when they produce the same number of lines, so one
-// language never renders an empty line meant for the other.
-function pairedParts(zh: string, en: string, split: (text: string) => string[]) {
-  const zhParts = split(zh);
-  const enParts = split(en);
-  return zhParts.length === enParts.length && zhParts.length > 1
-    ? zhParts.map((part, index) => ({ zh: part, en: enParts[index] }))
-    : [{ zh, en }];
-}
-
-const reflectionTitleParts = pairedParts(copy.reflectionTitle.zh, copy.reflectionTitle.en, titleParts);
-const reflectionDescriptionParts = pairedParts(copy.reflectionDescription.zh, copy.reflectionDescription.en, sentenceParts);
 
 export function LandingPage() {
   const [auth, setAuth] = useState<{ view: AuthView; trigger: HTMLElement; next?: string } | null>(null);
@@ -187,10 +160,10 @@ export function LandingPage() {
           <noscript><p><a href="/login/"><UiText zh="登录" en="Sign in" /></a></p></noscript>
         </div>
         <div className={styles.heroArt} aria-hidden="true">
-          <div className={styles.heroStageNote}><UiText zh="阅读留下的痕迹，都在这里。" en="A few things worth coming back to." /></div>
-          <div className={styles.heroDesktopLayer} data-landing-entry style={{ animationDelay: "280ms" }}><img src={landingAssets.desktop} width={1600} height={652} alt="" fetchPriority="high" /></div>
-          <div className={styles.heroMobileLayer} data-landing-entry style={{ animationDelay: "390ms" }}><img src={landingAssets.mobile} width={560} height={1260} alt="" /></div>
-          <div className={styles.heroResumeLayer} data-landing-entry style={{ animationDelay: "500ms" }}><img src={landingAssets.resume} width={1000} height={292} alt="" /></div>
+          <div className={styles.heroStageNote}><UiText zh="学习、阅读与思考的记录。" en="Notes on learning, reading and reflection." /></div>
+          <div className={styles.heroDesktopLayer} data-landing-entry style={{ animationDelay: "150ms" }}><LandingPicture name="campus" width={1216} height={385} priority /></div>
+          <div className={styles.heroMobileLayer} data-landing-entry style={{ animationDelay: "210ms" }}><LandingPicture name="phone" width={420} height={900} /></div>
+          <div className={styles.heroResumeLayer} data-landing-entry style={{ animationDelay: "270ms" }}><LandingPicture name="excerpt" width={410} height={138} /></div>
         </div>
       </section>
 
@@ -198,13 +171,13 @@ export function LandingPage() {
 
       <section id="reading-features" className={`${styles.features} ${styles.shell}`} aria-labelledby="features-title">
         <div className={`${styles.featureCopy} ${styles.reveal}`} data-landing-reveal="visible">
-          <h2 id="features-title"><UiText zh="专注于文本的" en="A reading experience" /><br /><span><UiText zh="阅读体验。" en="centered on the text." /></span></h2>
-          <p><UiText zh="界面简净素雅，去除视觉冗余。字体排版与阅读进度均自适应留存。" en="A simple, restrained interface with minimal visual clutter. Typography adapts to your preferences, and your reading progress is saved." /></p>
-          <a href="#collections" className={styles.featureLink}><UiText zh="浏览藏书书架" en="View the shelves" /><Arrow /></a>
+          <h2 id="features-title"><UiText zh="专注阅读，" en="Read closely." /><br /><span><UiText zh="随手记录。" en="Take notes." /></span></h2>
+          <p><UiText zh="简洁的版面，顺手的阅读工具，留出更多空间给正文与思考。" en="A clean layout and simple tools leave room for the text and your thoughts." /></p>
+          <a href="#collections" className={styles.featureLink}><UiText zh="浏览藏书" en="View the shelves" /><Arrow /></a>
         </div>
         <div className={styles.featureWorkbench}>
           <div className={styles.featureWorkbenchHead}><UiText zh="阅读功能" en="Reading features" /></div>
-          <ul>{landingFeatures.map((item, index) => <li key={item.title.en} className={styles.reveal} data-landing-reveal="visible" style={{ transitionDelay: `${index * 75}ms` }}><span className={styles.featureSymbol} aria-hidden="true">{index === 2 ? "↗" : "✓"}</span><div><h3><UiText {...item.title} /></h3><p><UiText {...item.description} /></p></div><span className={styles.featureNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span></li>)}</ul>
+          <ul>{landingFeatures.map((item, index) => <li key={item.title.en} className={styles.reveal} data-landing-reveal="visible" style={{ transitionDelay: `${index * 75}ms` }}><span className={styles.featureSymbol} aria-hidden="true"><FeatureIcon index={index} /></span><div><h3><UiText {...item.title} /></h3><p><UiText {...item.description} /></p></div><span className={styles.featureNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span></li>)}</ul>
         </div>
       </section>
 
@@ -219,7 +192,7 @@ export function LandingPage() {
                   <div className={styles.collectionWell}>
                     <img src={volume.cover} width={528} height={704} loading="lazy" decoding="async" alt="" />
                   </div>
-                  <figcaption><div><h3><UiText {...volume.title} /></h3><p><UiText {...volume.description} /></p></div><Arrow /></figcaption>
+                  <figcaption><div><small className={styles.category}><UiText {...volume.category} /></small><h3><UiText {...volume.title} /></h3><p><UiText {...volume.description} /></p></div><Arrow /></figcaption>
                 </figure>
               );
               return <LandingLibraryLink href={volume.href} className={styles.collectionCard} key={volume.href} {...label}
@@ -237,20 +210,23 @@ export function LandingPage() {
           <div className={`${styles.reflectionArt} ${styles.reveal}`} data-landing-reveal="visible" aria-hidden="true"><img src={landingAssets.book} width={1536} height={1024} loading="lazy" decoding="async" alt="" /></div>
           <div className={styles.reflectionCopy}>
             <h2 id="reflection-title">
-              {reflectionTitleParts.map((line, index) => (
-                <span className={`${styles.titleLine} ${styles.lineReveal}`} data-landing-reveal="visible" style={{ transitionDelay: `${index * 90}ms` }} key={`${line.zh}-${index}`}><UiText zh={line.zh} en={line.en} /></span>
-              ))}
+              <span className={`${styles.titleLine} ${styles.lineReveal}`} data-landing-reveal="visible"><UiText zh="记录学习过程，" en="Write it down." /></span>
+              <span className={`${styles.titleLine} ${styles.lineReveal}`} data-landing-reveal="visible" style={{ transitionDelay: "90ms" }}><UiText zh="加深理解" en="Understand it better." /></span>
             </h2>
-            <p>{reflectionDescriptionParts.map((part, index) => (
-              <span className={styles.fadePart} data-landing-reveal="visible" style={{ transitionDelay: `${220 + index * 110}ms` }} key={`${part.zh.slice(0, 6)}-${index}`}><UiText zh={part.zh} en={index < reflectionDescriptionParts.length - 1 ? `${part.en} ` : part.en} /></span>
-            ))}</p>
-            <span className={`${styles.handwritten} ${styles.handwrittenReveal}`} data-landing-reveal="visible" style={{ transitionDelay: `${220 + reflectionDescriptionParts.length * 110 + 80}ms` }}><UiText zh="留着，下次再读。" en="Keep it. Come back to it." /></span>
+            <p className={styles.fadePart} data-landing-reveal="visible" style={{ transitionDelay: "160ms" }}>
+              <UiText zh="学过的知识会渐渐淡忘，而整理笔记的过程，往往也是重新理解的过程。" en="What I’ve learned can fade with time. Writing up my notes often helps me see it more clearly." />
+            </p>
+            <p className={styles.fadePart} data-landing-reveal="visible" style={{ transitionDelay: "240ms" }}>
+              <UiText zh="我把学过的课程、读过的文章和零散的思考收录在这里，随着学习不断补充与修订。方便自己日后查阅，也" en="I keep my course notes, reading and scattered thoughts here, revising them as I learn. I can return to them later and " />
+              <strong><UiText zh="分享给志同道合的朋友" en="share them with friends who have similar interests" /></strong><UiText zh="。" en="." />
+            </p>
+            <span className={`${styles.handwritten} ${styles.handwrittenReveal}`} data-landing-reveal="visible" style={{ transitionDelay: "360ms" }}><UiText zh="积累，沉淀" en="Gather and reflect" /></span>
           </div>
         </div>
       </section>
 
       <section className={`${styles.questions} ${styles.shell}`} aria-labelledby="questions-title">
-        <div><h2 id="questions-title"><UiText zh="阅览须知与说明。" en="Notes on reading and access." /></h2><p><UiText zh="关于笔记体例与访问权限的说明。" en="An explanation of how the notes are written and who can access them." /></p></div>
+        <h2 id="questions-title"><UiText zh="常见问题" en="Frequently asked questions" /></h2>
         <div className={styles.questionList}>{landingQuestions.map((item) => <details key={item.question.en}><summary><span className={styles.questionText}><UiText {...item.question} /></span><span aria-hidden="true">+</span></summary><p><UiText {...item.answer} /></p></details>)}</div>
       </section>
 
@@ -265,7 +241,7 @@ export function LandingPage() {
           </div>
           <div className={styles.footerWordmark} aria-hidden="true">LovisMind<span>↗</span></div>
           <div className={styles.footerMeta}>
-            <span>© 2026 LovisMind · <UiText zh="个人学习知识库" en="Personal learning archive" /><br /><UiText zh="正文系个人研习记录，学术引用请核实原始出处。" en="Personal study notes; please refer to primary sources for formal citation." /></span><a href="#top"><UiText zh="回到页首" en="Back to top" /> ↑</a>
+            <span>© 2026 LovisMind · <UiText zh="个人知识库" en="Personal knowledge vault" /><br /><UiText zh="正文为个人学习笔记，学术引用请核实原始出处。" en="Personal study notes; please refer to primary sources for formal citation." /></span><a href="#top"><UiText zh="回到页首" en="Back to top" /> ↑</a>
           </div>
         </div>
       </footer>
