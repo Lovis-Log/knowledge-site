@@ -168,7 +168,7 @@ test("C++ OJ and final review outlines retain their question anchors", () => {
 test("physics homework groups questions with topics and retains every body anchor", () => {
   const book = getAllBooks().find((item) => item.slug === "campus-basic-physics")!;
   const homework = book.chapters.filter((chapter) => chapter.group === "homework");
-  const counts = [15, 8, 12, 9, 17, 16, 14, 15, 15, 14, 14];
+  const counts = [15, 8, 12, 9, 17, 16, 15, 16, 15, 14, 14];
   assert.equal(homework.length, counts.length);
   for (const [index, chapter] of homework.entries()) {
     const body = chapter.versions.zh!.body;

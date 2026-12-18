@@ -458,7 +458,7 @@ $$
 \lambda_2=\left(\frac{\Delta_2}{\Delta_1}\right)^2\lambda_1=\left(\frac{3.85\times10^{-3}}{4\times10^{-3}}\right)^2\times589.3=546\ \text{nm}
 $$
 
-## 详解附题
+## 四、详解附题
 
 ### 题目 16 · 详解选择题 5
 

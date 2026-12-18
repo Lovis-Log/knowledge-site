@@ -432,7 +432,7 @@ $$
 
 也可写成 $y_2=-A\cos\left[2\pi\left(\dfrac{t}{T}+\dfrac{x}{\lambda}-\dfrac{2l}{\lambda}\right)+2\pi\varphi\right]$，两种写法等价：前者把固定端带来的 $\pi$ 跃变显式写出，后者把相位原点搬到反射点，便于检查 $x=l$ 处 $y_1+y_2=0$。
 
-## 详解附题
+## 四、详解附题
 
 ### 题目 15 · 详解选择题 5
 
