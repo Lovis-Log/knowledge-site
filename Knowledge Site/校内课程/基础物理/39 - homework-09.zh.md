@@ -1,16 +1,16 @@
 ---
 slug: "homework-09"
 title: "第 9 次作业（光的衍射）"
-summary: "光的衍射的原题与解析。"
-updatedAt: "2026-11-19"
+summary: "光的衍射原题与教师解答。"
+updatedAt: "2026-12-18"
 content_type: "reference"
 group: "homework"
 displayNumber: "09"
 tags: ["基础物理"]
-sources: [{"kind": "article", "title": "9 光的衍射习题.pdf", "url": "https://drive.google.com/file/d/19BjVoz4TohoMjXjdXY72Zds9KT4StJvG/view?usp=drivesdk"}]
+sources: [{"kind": "article", "title": "9 光的衍射习题.pdf", "url": "https://drive.google.com/file/d/19BjVoz4TohoMjXjdXY72Zds9KT4StJvG/view?usp=drivesdk"}, {"kind": "article", "title": "9 光的衍射习题详解.pdf", "url": "https://drive.google.com/file/d/1kjICJaj_StInJX5izhrHQDL6Rz7kkyrW/view?usp=drivesdk"}]
 ---
 
-> 本份习题覆盖单缝衍射、瑞利判据、光栅（缺级与级次上限）、光栅光谱与布拉格衍射。两套公式必须分清：单缝极小用 $a\sin\theta=k\lambda$，光栅主极大用 $d\sin\theta=k\lambda$，圆孔用 $1.22\lambda/D$。
+各题保留原卷数据。教师详解中的数值差异和取近似的方法见对应题下的补充说明。
 
 ## 一、选择题
 
@@ -26,23 +26,13 @@ sources: [{"kind": "article", "title": "9 光的衍射习题.pdf", "url": "https
 
 答案：D
 
-【补充解答】
-
-**第一步：由屏上位置求衍射角。** 近轴下
+解：沿衍射方向 $\theta$，最大光程差为
 
 $$
-\sin\theta\approx\frac{x}{f}=\frac{2\times10^{-3}}{0.4}=5\times10^{-3}
+\delta=a\sin\theta\approx a\frac{x}{f}=0.2\times10^{-3}\cdot\frac{2\times10^{-3}}{0.4}=10^{-6}\ \text{m}=1000\ \text{nm}=2\lambda
 $$
 
-**第二步：数半波带。** 缝两边缘到该点的最大光程差 $a\sin\theta$ 是 $\lambda/2$ 的多少倍，就是多少个半波带：
-
-$$
-N=\frac{a\sin\theta}{\lambda/2}=\frac{2\times0.2\times10^{-3}\times5\times10^{-3}}{500\times10^{-9}}=4
-$$
-
-**第三步：判明暗。** 半波带数为偶数，两两相消，为**暗纹**；$N=2k$ 对应第 $k$ 级极小，此处 $k=2$，正是第二级暗纹。
-
-选 D。
+即 $\delta=2\times2\cdot\dfrac{\lambda}{2}=4\cdot\dfrac{\lambda}{2}$。因此，根据单缝衍射亮、暗纹条件，可判断出该处是暗纹，从该方向上可分为 4 个半波带。选 D。
 
 ### 题目 2 · 选择题 2
 
@@ -54,23 +44,19 @@ $$
 
 答案：B
 
-【补充解答】
-
-**第一步：第 $k$ 级极小的位置。** 第 $k$ 级极小满足 $a\sin\theta=k\lambda$，小角下 $\sin\theta\approx\tan\theta=\dfrac{x}{D}$，于是
+解：第 $k$ 级暗纹条件为 $a\sin\theta=k\lambda$。据题意有
 
 $$
-x_k=k\frac{\lambda D}{a}=8\times\frac{632.8\times10^{-9}\times2.3}{1.2\times10^{-3}}=9.70\times10^{-3}\ \text{m}
+\Delta x=2D\tan\theta\approx2D\sin\theta=2D\frac{k\lambda}{a}
 $$
 
-**第二步：两侧对称。** 两侧第八级极小关于中央对称，间距为 $2x_8$：
+代入数据得
 
 $$
-\Delta x=2\times9.70\times10^{-3}=1.94\times10^{-2}\ \text{m}=1.94\ \text{cm}
+\Delta x=2\times2.3\times\frac{8\times632.8\times10^{-9}}{1.2\times10^{-3}}=1.94\times10^{-2}\ \text{m}=1.94\ \text{cm}
 $$
 
 选 B。
-
-> 这里的 $D$ 是缝到屏的距离，题中屏直接放在 $2.3\ \text{m}$ 处（无透镜），故直接用 $\tan\theta=x/D$；若装置中有会聚透镜，则要换成焦距 $f$。
 
 ### 题目 3 · 选择题 3
 
@@ -84,25 +70,15 @@ $$
 
 答案：B
 
-【补充解答】
-
-**第一步：算级次上限。** $d=2.5\times10^{-3}\ \text{mm}=2.5\times10^{-6}\ \text{m}$，主极大条件 $d\sin\theta=k\lambda$，故
+解：光栅公式 $d\sin\theta=k\lambda$，最高级次为
 
 $$
-k_{\max}=\frac{d}{\lambda}=\frac{2.5\times10^{-6}}{600\times10^{-9}}=4.17
+k_{\max}=\frac{d}{\lambda}=\frac{2.5\times10^{-3}}{600\times10^{-6}}\approx4.17
 $$
 
-几何上可能有 $k=0,\pm1,\pm2,\pm3,\pm4$。
+取整数得 $k_{\max}=4$。又由题意知缺级条件 $k=\dfrac{a+b}{a}k'=2k'$，所以呈现的全部光谱级数为 $0$、$\pm1$、$\pm3$（第 2 级缺，第 4 级接近 $90^\circ$ 衍射角，不能观看）。
 
-**第二步：用缺级删。** 刻痕与缝宽相等，即 $a=b=d/2$，缺级条件
-
-$$
-k=\frac{d}{a}k'=2k'\ \Longrightarrow\ k=\pm2,\pm4\ \text{缺级}
-$$
-
-剩下 $0,\pm1,\pm3$，选 B。
-
-> 别把 $k=0$ 漏掉：中央零级主极大永远不会缺级（$\theta=0$ 处单缝也是极大），所以"全部级数"一定要带上 0。
+> **补充说明**：$\dfrac{d}{\lambda}=4.17$，几何上 $k=0,\pm1,\pm2,\pm3,\pm4$ 都可能出现；其中 $\pm2$ 与 $\pm4$ 同时满足缺级条件 $k=2k'$（$\pm4$ 也是单缝衍射的缺级，且衍射角已接近 $90^\circ$），故只呈现 $0,\pm1,\pm3$，选 B。
 
 ### 题目 4 · 选择题 4
 
@@ -114,29 +90,25 @@ $$
 
 答案：C
 
-【补充解答】
-
-**第一步：换单位。** $d=2.4\times10^{-4}\ \text{cm}=2.4\times10^{-6}\ \text{m}$。
-
-**第二步：算两端衍射角。** 第一级主极大 $\sin\theta=\dfrac{\lambda}{d}$：
+解：光栅方程 $d\sin\theta=k\lambda$。$k=1$，$\theta_1=\sin^{-1}\dfrac{\lambda}{d}$。
 
 $$
-\sin\theta_{400}=\frac{400\times10^{-9}}{2.4\times10^{-6}}=0.1667\ \Longrightarrow\ \theta_{400}=9.59^\circ
+\lambda_v=400\ \text{nm},\quad \theta_{1v}=\sin^{-1}\frac{\lambda_v}{d}=\sin^{-1}\frac{400\times10^{-9}}{2.4\times10^{-6}}=\sin^{-1}0.17=9.5^\circ
 $$
 
 $$
-\sin\theta_{760}=\frac{760\times10^{-9}}{2.4\times10^{-6}}=0.3167\ \Longrightarrow\ \theta_{760}=18.47^\circ
+\lambda_r=760\ \text{nm},\quad \theta_{1r}=\sin^{-1}\frac{\lambda_r}{d}=\sin^{-1}\frac{760\times10^{-9}}{2.4\times10^{-6}}=\sin^{-1}0.32=18.3^\circ
 $$
 
-**第三步：相减得张角。**
+第一级光谱张角：
 
 $$
-\Delta\theta=18.47^\circ-9.59^\circ=8.88^\circ\approx8.8^\circ
+\Delta\theta_1=\theta_{1r}-\theta_{1v}=8.8^\circ
 $$
 
 选 C。
 
-> 干扰项辨析：$9.5^\circ$ 是紫端单独的衍射角，$18.3^\circ$ 接近红端单独的衍射角（$18.47^\circ$），两者都是"某一端的位置"而不是"张角"；张角必须取两端之差。
+> **补充说明**：详解题干此处印作“$2.0\times10^{-4}\ \text{cm}$”，但解答代入的是 $d=2.4\times10^{-6}\ \text{m}$；原卷为 $2.4\times10^{-4}\ \text{cm}$，本页题面保留原卷数值。
 
 ### 题目 5 · 选择题 5
 
@@ -148,17 +120,19 @@ $$
 
 答案：D
 
-【补充解答】
-
-布拉格公式 $2d\sin\theta=k\lambda$，$\theta$ 为**掠射角**（入射线与晶面的夹角），$\sin\theta\le1$。对第一级（$k=1$）能发生衍射要求
+解：由布拉格公式 $2d\sin\theta=k\lambda$，得
 
 $$
-2d\ge\lambda\ \Longrightarrow\ d_{\min}=\frac{\lambda}{2}
+d=\frac{k\lambda}{2\sin\theta}
+$$
+
+由此可见，当 $k=1$、$\theta=\dfrac{\pi}{2}$ 时，$d=d_{\min}$。所以
+
+$$
+d_{\min}=\frac{\lambda}{2}
 $$
 
 选 D。
-
-> 若把 $\theta$ 误当成"与法线的夹角"，就会写成 $2d\cos i=k\lambda$ 并得出同样形式却错误的角度条件；本题只需 $d$ 的下限，用 $\sin\theta\le1$ 判断即可。
 
 ## 二、填空题
 
@@ -168,20 +142,18 @@ $$
 
 在单缝夫琅和费衍射实验中，设第一级暗纹的衍射角很小。若以钠黄光（$\lambda_1=589\ \text{nm}$）为入射光，中央明纹宽度为 $4.0\ \text{mm}$；若以蓝紫光（$\lambda_2=442\ \text{nm}$）为入射光，则中央明纹宽度为 ______ mm。
 
-答案：$3.0\ \text{mm}$
+答案：$3\ \text{mm}$。
 
-【补充解答】
-
-中央明纹宽度为两侧第一级暗纹之间的距离：
+解：单缝衍射中央明纹宽度为
 
 $$
-l_0=\frac{2\lambda f}{a}
+\Delta y=2y_1=2f\frac{\lambda}{a}\propto\lambda
 $$
 
-同一装置 $f$、$a$ 不变，故 $l_0\propto\lambda$：
+所以 $\dfrac{\Delta y_1}{\Delta y_2}=\dfrac{\lambda_1}{\lambda_2}$，由此得
 
 $$
-l_0'=l_0\frac{\lambda_2}{\lambda_1}=4.0\times\frac{442}{589}=3.0\ \text{mm}
+\Delta y_2=\frac{\lambda_2}{\lambda_1}\Delta y_1=\frac{442}{589}\times4.0=3.0\ \text{mm}
 $$
 
 ### 题目 7 · 填空题 2
@@ -190,19 +162,25 @@ $$
 
 单色光 $\lambda_1=720\ \text{nm}$ 和另一单色光 $\lambda_2$ 经同一光栅衍射时，发生这两种谱线的多次重叠现象。设 $\lambda_1$ 的第 $k_1$ 级主极大与 $\lambda_2$ 的第 $k_2$ 级主极大重叠。现已知当 $k_1$ 分别为 2, 4, 6, … 时，对应的 $k_2$ 分别为 3, 6, 9, …，则波长 $\lambda_2=$ ______ nm。
 
-答案：$480\ \text{nm}$
+答案：$480\ \text{nm}$。
 
-【补充解答】
-
-同一衍射角处两波长的主极大重合，即 $d\sin\theta$ 相同：
+解：在主极大重叠处，两谱线的衍射角相等，即
 
 $$
-k_1\lambda_1=k_2\lambda_2\ \Longrightarrow\ \lambda_2=\frac{k_1}{k_2}\lambda_1=\frac{2}{3}\times720=480\ \text{nm}
+(a+b)\sin\theta=k_1\lambda_1=k_2\lambda_2
 $$
 
-用 $k_1=4$、$k_2=6$ 校核：$\dfrac{4}{6}\times720=480\ \text{nm}$，一致。
+所以
 
-> "多次重叠"意味着比值 $k_1:k_2$ 是既约的 $2:3$，其余重叠都是它的整数倍（$4:6$、$6:9$…），所以任取一组即可定出 $\lambda_2$。
+$$
+\lambda_2=\frac{k_1}{k_2}\lambda_1
+$$
+
+由题意知 $\dfrac{k_1}{k_2}=\dfrac{2}{3}$，由此求得
+
+$$
+\lambda_2=\frac{k_1}{k_2}\lambda_1=\frac{2}{3}\lambda_1=\frac{2}{3}\times720=480\ \text{nm}
+$$
 
 ### 题目 8 · 填空题 3
 
@@ -210,23 +188,19 @@ $$
 
 为测定一个光栅的光栅常数，用波长为 $632.8\ \text{nm}$ 的单色光垂直照射光栅，测得第一级主极大的衍射角为 $18^\circ$，则光栅常数 $d=$ ______；第二级主极大的衍射角 ______。
 
-答案：$2.05\times10^{-6}\ \text{m}$；$38.2^\circ$
+答案：$2047.8\ \text{nm}$；$38.3^\circ$。
 
-【补充解答】
-
-**第一步：由一级定 $d$。**
+解：光栅方程 $d\sin\theta=k\lambda$，$k=1$，
 
 $$
-d=\frac{\lambda}{\sin\theta_1}=\frac{632.8\times10^{-9}}{\sin18^\circ}=\frac{632.8\times10^{-9}}{0.3090}=2.05\times10^{-6}\ \text{m}
+d=\frac{\lambda}{\sin\theta_1}=\frac{632.8}{\sin18^\circ}=\frac{632.8}{0.309}=2047.8\ \text{nm}
 $$
 
-**第二步：求二级角。**
-
 $$
-\sin\theta_2=\frac{2\lambda}{d}=2\sin18^\circ=0.6180\ \Longrightarrow\ \theta_2=38.2^\circ
+\theta_2=\arcsin\frac{2\lambda}{d}=\arcsin\frac{2\times632.8}{2047.8}=\arcsin0.62\approx38.3^\circ
 $$
 
-> 注意 $\theta_2\ne2\theta_1$：光栅方程对 $\sin\theta$ 线性，对 $\theta$ 不线性。$2\times18^\circ=36^\circ$ 是常见错答。
+> **补充说明**：$2047.8\ \text{nm}\approx2.05\times10^{-6}\ \text{m}$。若用未舍入的 $\dfrac{2\lambda}{d}=2\sin18^\circ=0.6180$，则 $\theta_2=\arcsin0.6180=38.17^\circ\approx38.2^\circ$；详解把中间值取为 $0.62$ 才得到 $38.3^\circ$。
 
 ### 题目 9 · 填空题 4
 
@@ -234,23 +208,25 @@ $$
 
 一宇航员声称，他恰好能分辨他下方距他为 $H=160\ \text{km}$ 的地面上两个发射波长 $550\ \text{nm}$ 的点光源。假定宇航员的瞳孔直径 $D=5.0\ \text{mm}$，则此两点光源的间距为 $\Delta x=$ ______ m。
 
-答案：$21\ \text{m}$
+答案：$21.5\ \text{m}$。
 
-【补充解答】
-
-**第一步：最小分辨角。** 瞳孔是圆孔，由瑞利判据
+解：最小分辨角为
 
 $$
-\theta_{\min}=1.22\frac{\lambda}{D}=1.22\times\frac{550\times10^{-9}}{5.0\times10^{-3}}=1.34\times10^{-4}\ \text{rad}
+\theta_1=1.22\frac{\lambda}{D}
 $$
 
-**第二步：换算成地面间距。** "恰好分辨"即两点对瞳孔张角等于 $\theta_{\min}$：
+又根据题意有
 
 $$
-\Delta x=H\theta_{\min}=1.6\times10^{5}\times1.34\times10^{-4}=21.5\ \text{m}\approx21\ \text{m}
+\theta_1=\frac{\Delta x}{H}
 $$
 
-> 若用单缝式的 $\theta=\lambda/D$ 会得到 $17.6\ \text{m}$，两者差别正来自圆孔的 1.22 因子；人眼、望远镜、相机镜头都是圆孔，必须带 1.22。
+所以
+
+$$
+\Delta x=H\theta_1=1.22\frac{\lambda H}{D}=1.22\frac{550\times10^{-9}\times160\times10^{3}}{5\times10^{-3}}=21.5\ \text{m}
+$$
 
 ### 题目 10 · 填空题 5
 
@@ -258,29 +234,33 @@ $$
 
 在比较两条单色 X 射线谱线波长时，注意到谱线 A 在与某种晶体的光滑表面成 $30^\circ$ 的掠射角时出现第 1 级反射极大。谱线 B（已知具有波长 $0.097\ \text{nm}$）则在与同一晶体的同一表面成 $60^\circ$ 的掠射角时出现第 3 级反射极大，则谱线 A 的波长为 $\lambda_A=$ ______ nm；晶面间距为 $d=$ ______ nm。
 
-答案：$\lambda_A=0.168\ \text{nm}$；$d=0.168\ \text{nm}$
+答案：$0.17\ \text{nm}$；$0.168\ \text{nm}$。
 
-【补充解答】
-
-**第一步：列两个布拉格条件**（$\theta$ 为掠射角，已直接给出）：
+解：设谱线 A 的波长为 $\lambda_A$，谱线 B 的波长为 $\lambda_B$，按给定条件，由布拉格公式有
 
 $$
-2d\sin30^\circ=1\cdot\lambda_A,\qquad 2d\sin60^\circ=3\times0.097\ \text{nm}
+2d\sin30^\circ=1\times\lambda_A,\qquad 2d\sin60^\circ=3\times\lambda_B
 $$
 
-**第二步：由第二式求 $d$。**
+将两式相除得
 
 $$
-d=\frac{3\times0.097}{2\sin60^\circ}=\frac{0.291}{1.732}=0.168\ \text{nm}
+\frac{\lambda_A}{3\lambda_B}=\frac{\sin30^\circ}{\sin60^\circ}=\frac{1}{\sqrt3}
 $$
 
-**第三步：代回第一式。**
+所以
 
 $$
-\lambda_A=2d\sin30^\circ=d=0.168\ \text{nm}
+\lambda_A=\frac{3}{\sqrt3}\lambda_B=\sqrt3\,\lambda_B=\sqrt3\times0.097=0.168\ \text{nm}\approx0.17\ \text{nm}
 $$
 
-**关于"两问答案相同"**：这不是数据凑巧。第一式里 $2\sin30^\circ=1$，于是 $\lambda_A=d$ 是恒等关系——只要 $k=1$、掠射角 $30^\circ$，波长在数值上必等于晶面间距。真正定出数值的是第二式与 B 的波长。
+晶面间距
+
+$$
+d=\frac{k_B\lambda_B}{2\sin\theta_B}=\frac{k_A\lambda_A}{2\sin\theta_A}=\sqrt3\times0.097=0.168\ \text{nm}
+$$
+
+> **补充说明**：$\sqrt3\times0.097=0.1680\ \text{nm}$，详解波长栏写 $0.17\ \text{nm}$、晶面间距写 $0.168\ \text{nm}$，两处按有效数字不同分别填写即可。
 
 ## 三、计算题
 
@@ -290,39 +270,37 @@ $$
 
 波长为 $600\ \text{nm}$ 的单色光垂直照射到一单缝宽度为 $0.05\ \text{mm}$ 的光栅上，在距光栅 $2\ \text{m}$ 的屏幕上，测得相邻两条纹间距 $\Delta x=0.4\ \text{cm}$。求：（1）在单缝衍射的中央明纹宽度内，最多可以看到几级，共几条光栅衍射明纹？（2）光栅不透光部分宽度 $b$ 为多少？
 
-答案：（1）5 级，共 11 条；（2）$b=0.25\ \text{mm}$
+答案：（1）最多可以看到第 5 级，共 11 条明纹；（2）$0.25\ \text{mm}$。
 
-【补充解答】
-
-**第一步：由条纹间距求光栅常数。**
+解：（1）单缝衍射中央明纹的半角宽度
 
 $$
-d=\frac{\lambda D}{\Delta x}=\frac{600\times10^{-9}\times2}{4\times10^{-3}}=3.0\times10^{-4}\ \text{m}=0.30\ \text{mm}
+\varphi_1\approx\sin\varphi_1=\frac{\lambda}{a}
 $$
 
-**第二步：画"包络"的边界。** 单缝衍射中央明纹的半宽等于第一级衍射极小的位置：
+中央明纹在屏上的半宽度为
 
 $$
-x_0=\frac{\lambda D}{a}=\frac{600\times10^{-9}\times2}{0.05\times10^{-3}}=2.4\times10^{-2}\ \text{m}=2.4\ \text{cm}
+\rho\approx f\varphi_1=f\frac{\lambda}{a}=\frac{2\times6\times10^{-7}}{5\times10^{-5}}=0.024\ \text{m}=2.4\ \text{cm}
 $$
 
-**第三步：数中央明纹内的主极大。** 主极大位于 $x=k\Delta x$，落在中央明纹内要求
+单缝衍射中央明纹宽度内干涉亮纹的最高级次
 
 $$
-\lvert k\rvert\Delta x<x_0\ \Longrightarrow\ \lvert k\rvert<\frac{2.4}{0.4}=6
+k_m=\frac{\rho}{\Delta x}=6
 $$
 
-故 $k=0,\pm1,\dots,\pm5$。
+而该最高级次的衍射方向正好与单缝衍射第一级暗纹方向相重，为缺级，所以最多可以看到第 5 级明纹。即在单缝衍射中央明纹宽度内可观察到 $0,\pm1,\pm2,\pm3,\pm4,\pm5$ 共 11 条明纹。
 
-**第四步：核对缺级。** $\dfrac{d}{a}=\dfrac{0.30}{0.05}=6$，第 6 级缺级——而第 6 级恰好落在 $x_0$ 处（中央明纹的边缘），本来就不计入。故最多 5 级，共 $2\times5+1=11$ 条。
-
-（2）
+（2）由缺级公式 $k=\dfrac{a+b}{a}k'$，据题意知：当 $k'=1$ 时，$k=k_m=6$，所以
 
 $$
-b=d-a=0.30-0.05=0.25\ \text{mm}
+d=a+b=6a=6\times0.05=0.3\ \text{mm}
 $$
 
-> 边界情形要单独交代：$k=\pm6$ 对应的位置正好是第一级衍射极小，既是"缺级"又已在中央明纹之外，两种说法不矛盾，但答题时应说明"不计入"。
+$$
+b=d-a=0.3-0.05=0.25\ \text{mm}
+$$
 
 ### 题目 12 · 计算题 2
 
@@ -330,37 +308,31 @@ $$
 
 在复色光照射下的单缝衍射图样中，某一波长单色光的第 3 级明纹位置恰与波长 $\lambda=600\ \text{nm}$ 的单色光的第 2 级明纹位置重合，求这光波的波长。
 
-答案：按课堂常用的半波带近似，约 $429\ \text{nm}$。用单缝衍射的精确极大条件，约 $425\ \text{nm}$。
+答案：$428.6\ \text{nm}$。
 
-【补充解答】
-
-**思路。** 中央明纹两侧的第 $k$ 级明纹位于第 $k$、$k+1$ 级暗纹之间。"重合"意味着两束光在同一 $\theta$ 方向都取极大，即 $a\sin\theta$ 相同。
-
-**近似解法（半波带法）。** 取 $a\sin\theta\approx\left(k+\tfrac12\right)\lambda$，也就是约 $2k+1$ 个半波带。于是
+解：设所求波长为 $\lambda'$，则根据单缝衍射明纹条件得
 
 $$
-\left(3+\frac{1}{2}\right)\lambda'=\left(2+\frac{1}{2}\right)\times600\ \text{nm}
+a\sin\theta=(2k'+1)\frac{\lambda'}{2}=(2k+1)\frac{\lambda}{2}
+$$
+
+第三级明纹与波长 $\lambda=600\ \text{nm}$ 的第二级明纹重合，代入 $(2\times3+1)\dfrac{\lambda'}{2}=(2\times2+1)\dfrac{\lambda}{2}$ 得
+
+$$
+7\lambda'=5\lambda
 $$
 
 $$
-\lambda'=\frac{2.5}{3.5}\times600=428.6\ \text{nm}\approx429\ \text{nm}
+\lambda'=\frac{5}{7}\lambda=\frac{5}{7}\times600\ \text{nm}=428.6\ \text{nm}
 $$
 
-**精确解法。** 令 $\alpha=\pi a\sin\theta/\lambda$，光强为 $I=I_0(\sin\alpha/\alpha)^2$。对 $\alpha$ 求导，非零的次级极大满足 $\tan\alpha=\alpha$。第 2、3 级次极大的根分别为
-
-$$
-\alpha_2\approx7.7253,\qquad \alpha_3\approx10.9041
-$$
-
-同一方向 $a\sin\theta$ 相同，而 $\alpha\propto1/\lambda$，故
-
-$$
-\lambda'=\frac{\alpha_2}{\alpha_3}\times600\ \text{nm}=\frac{7.7253}{10.9041}\times600\approx425.1\ \text{nm}
-$$
-
-**两个答案差在哪里。** 半波带法把"剩一个半波带"当成了亮纹中心，实际峰位略向中央偏移（$\alpha_2=7.7253$ 而近似值 $2.5\pi=7.854$），所以近似解偏大约 4 nm。$429\ \text{nm}$ 来自课件采用的半波带近似。
-
-> 若把"明纹"误当成"暗纹"，用整数条件 $a\sin\theta=k\lambda$ 会得到 $3\lambda'=2\times600$，即 $\lambda'=400\ \text{nm}$——那是两条**暗纹**重合的波长，不是本题所问。
+> **补充解答**：半波带条件 $a\sin\theta=(2k+1)\dfrac{\lambda}{2}$ 给出的是近似峰位。精确的次级明纹满足 $\tan\alpha=\alpha$，其中 $\alpha=\dfrac{\pi a\sin\theta}{\lambda}$；第 2、3 级次极大的根分别为 $\alpha_2\approx7.7253$、$\alpha_3\approx10.9041$。同一方向 $a\sin\theta$ 相同，且 $\alpha\propto\dfrac{1}{\lambda}$，故
+>
+> $$
+> \lambda'=\frac{\alpha_2}{\alpha_3}\times600\ \text{nm}=\frac{7.7253}{10.9041}\times600\approx425.1\ \text{nm}
+> $$
+>
+> 课堂按半波带近似作答取 $428.6\ \text{nm}$。
 
 ### 题目 13 · 计算题 3
 
@@ -372,39 +344,29 @@ $$
 
 （2）在屏上呈现的光谱线的全部级次和条纹数。
 
-答案：（1）$2000$ 条/cm；（2）级次 $0,\pm1,\pm2,\pm3,\pm5,\pm6,\pm7$，共 13 条
+答案：（1）$2000$ 条；（2）屏上出现 $0,\pm1,\pm2,\pm3,\pm5,\pm6,\pm7$ 级，共 13 条明纹。
 
-【补充解答】
-
-$a=1.25\times10^{-4}\ \text{cm}=1.25\times10^{-6}\ \text{m}$。
-
-**（1）由缺级定 $d$。** 缺级条件 $k=\dfrac{d}{a}m$。第四级缺级，即 $4=\dfrac{d}{a}m$。若取 $m=1$ 得 $d=4a$；若取 $m=2$ 得 $d=2a=2.5\times10^{-6}\ \text{m}$，此时第 4 级要求 $\sin\theta=\dfrac{4\lambda}{d}=1.09>1$，该级根本不存在，谈不上"缺级"，故舍去。于是
+解：（1）缺级公式为 $k=\dfrac{a+b}{a}k'$，根据题意知，当 $k'=1$ 时，$k=4$。所以光栅常数
 
 $$
-\frac{d}{a}=4\ \Longrightarrow\ d=4a=5.0\times10^{-6}\ \text{m}
+a+b=4a=5\times10^{-4}\ \text{cm}
 $$
 
-每厘米狭缝数
+狭缝数
 
 $$
-N=\frac{1\times10^{-2}}{5.0\times10^{-6}}=2000\ \text{条/cm}
+N=\frac{1}{a+b}=\frac{1}{5\times10^{-4}}=2000\ \text{（条/厘米）}
 $$
 
-**（2）级次上限。**
+（2）由光栅公式 $(a+b)\sin\theta=k\lambda$ 得 $k=\dfrac{a+b}{\lambda}\sin\theta$。$\theta=\dfrac{\pi}{2}$ 对应于最高衍射级次 $k_{\max}$。将 $\lambda=680\ \text{nm}$ 代入，得
 
 $$
-k_{\max}=\frac{d}{\lambda}=\frac{5.0\times10^{-6}}{680\times10^{-9}}=7.35\ \Longrightarrow\ k=0,\pm1,\dots,\pm7
+k_{\max}=\frac{a+b}{\lambda}=\frac{5\times10^{-6}}{6.8\times10^{-7}}=7.3=7\quad(\text{取整数})
 $$
 
-第 $\pm4$ 级缺级（$d/a=4$，$k=4k'$），其余全部呈现：
+所以在屏上出现的光谱级数为 $0,\pm1,\pm2,\pm3,\pm5,\pm6,\pm7$，可看到共 13 条明纹。
 
-$$
-0,\ \pm1,\ \pm2,\ \pm3,\ \pm5,\ \pm6,\ \pm7
-$$
-
-共 $2\times6+1=13$ 条谱线。
-
-> "第四级缺级"只说明 $d/a$ 是 4 的约数组合，必须再用 $\sin\theta<1$ 排除 $d=2a$ 这一支——这是本题唯一的陷阱。
+> **补充说明**：若误取 $k'=2$ 会得 $a+b=2a=2.5\times10^{-6}\ \text{m}$，此时 $k_{\max}=d/\lambda=3.68$，第 4 级并不存在，谈不上缺级，故只能取 $k'=1$、$a+b=4a$。
 
 ### 题目 14 · 计算题 4
 
@@ -416,45 +378,57 @@ $$
 
 （2）第二级与第三级光谱在屏上重叠的线宽度。
 
-答案：（1）$0.20\ \text{m}$；（2）$9.1\ \text{cm}$
+答案：（1）$19.7\ \text{cm}$；（2）$9\ \text{cm}$。
 
-【补充解答】
-
-$d=4.8\times10^{-6}\ \text{m}$。谱线位置 $x=f\tan\theta$，其中 $\sin\theta=\dfrac{k\lambda}{d}$（先由光栅方程定角，再投影到屏上——不能用 $\sin\theta\approx x/f$ 代替，因为这里角度不小）。
-
-**（1）第二级（$k=2$）。**
+解：由光栅公式 $d\sin\theta=k\lambda$ 得第 $k$ 级衍射角
 
 $$
-\sin\theta_{400}=\frac{800\times10^{-9}}{4.8\times10^{-6}}=0.1667,\quad \theta=9.59^\circ,\quad x=1.2\tan9.59^\circ=0.203\ \text{m}
+\theta_k=\arcsin\frac{k\lambda}{d}
 $$
 
-$$
-\sin\theta_{760}=\frac{1520\times10^{-9}}{4.8\times10^{-6}}=0.3167,\quad \theta=18.46^\circ,\quad x=1.2\tan18.46^\circ=0.401\ \text{m}
-$$
+可见光为连续光谱，其最短波长和最长波长分别为 $\lambda_{\min}=400\ \text{nm}$ 和 $\lambda_{\max}=760\ \text{nm}$，因此其第 $k$ 级光谱分布的角宽度为
 
 $$
-\Delta x_2=0.401-0.203=0.198\ \text{m}\approx0.20\ \text{m}
+\Delta\theta_k=\theta_{k\max}-\theta_{k\min}
 $$
 
-**（2）第三级（$k=3$）的两端。**
+第 $k$ 级光谱在焦平面上的线宽度为
 
 $$
-\sin\theta_{400}'=\frac{1200\times10^{-9}}{4.8\times10^{-6}}=0.25,\quad \theta=14.48^\circ,\quad x=1.2\tan14.48^\circ=0.310\ \text{m}
+\Delta y_k=y_{k\max}-y_{k\min}=f\cdot\tan\theta_{k\max}-f\cdot\tan\theta_{k\min}
 $$
 
-$$
-\sin\theta_{760}'=\frac{2280\times10^{-9}}{4.8\times10^{-6}}=0.475,\quad \theta=28.36^\circ,\quad x=1.2\tan28.36^\circ=0.648\ \text{m}
-$$
+式中，$\theta_{k\max}=\arcsin\dfrac{k\lambda_{\max}}{d}$，$\theta_{k\min}=\arcsin\dfrac{k\lambda_{\min}}{d}$ 分别为同一级光谱中最长和最短波长的衍射角。
 
-第二级占据 $[0.203,\ 0.401]\ \text{m}$，第三级占据 $[0.310,\ 0.648]\ \text{m}$，重叠区为
+（1）令 $k=2$，即可由上式算出第二级谱线宽度
 
 $$
-[0.310,\ 0.401]\ \text{m},\qquad \Delta x=0.401-0.310=0.091\ \text{m}\approx9.1\ \text{cm}
+\Delta y_2=f(\tan\theta_{2\max}-\tan\theta_{2\min})=1.2\times(0.333-0.169)=0.197\ \text{m}=19.7\ \text{cm}
 $$
 
-重叠区从第三级光谱的紫端延伸到第二级光谱的红端。
+（2）当第三级光谱最短波长的衍射角 $\theta_{3\min}$ 小于第二级光谱最长波长的衍射角 $\theta_{2\max}$ 时，将发生第二级与第三级光谱的重叠。其重叠的线宽度为
 
-> 判重叠的方法：把两段区间画在 $x$ 轴上取交集。此处的交集端点分别是"第三级的紫端"与"第二级的红端"，长度由这两个位置决定。
+$$
+\Delta L=f(\tan\theta_{2\max}-\tan\theta_{3\min})
+$$
+
+令 $k=3$，可解得 $\tan\theta_{3\min}=0.258$，所以
+
+$$
+\Delta L=f(\tan\theta_{2\max}-\tan\theta_{3\min})=1.2\times(0.333-0.258)=0.09\ \text{m}=9\ \text{cm}
+$$
+
+计算提示：令 $A=\dfrac{k\lambda_{\max}}{d}$，$B=\dfrac{k\lambda_{\min}}{d}$，则 $\theta_{k\max}=\arcsin A$，$\theta_{k\min}=\arcsin B$。再利用关系
+
+$$
+\arcsin x=\arctan\frac{x}{\sqrt{1-x^2}},\qquad \tan(\arctan x)=x
+$$
+
+可得
+
+$$
+\tan\theta_{k\max}=\frac{A}{\sqrt{1-A^2}}=\frac{1}{\sqrt{1/A^2-1}},\qquad \tan\theta_{k\min}=\frac{B}{\sqrt{1-B^2}}=\frac{1}{\sqrt{1/B^2-1}}
+$$
 
 ### 题目 15 · 计算题 5
 
@@ -462,29 +436,16 @@ $$
 
 已知天空中两颗星相对于一望远镜的角距离为 $4.84\times10^{-6}\ \text{rad}$，它们发出的光波波长为 $550\ \text{nm}$。问望远镜物镜的口径至少要多大，才能分辨出这两颗星？
 
-答案：$0.14\ \text{m}$
+答案：$0.139\ \text{m}$。
 
-【补充解答】
-
-望远镜物镜为圆孔，要能分辨，最小分辨角必须不大于两星的角距离：
+解：由最小分辨角公式
 
 $$
-\theta_{\min}=1.22\frac{\lambda}{D}\le\theta
+\theta_1=1.22\times\frac{\lambda}{D}
 $$
 
-"至少"即取等号：
+得
 
 $$
-\begin{aligned}
-D&=\frac{1.22\lambda}{\theta}
-=\frac{1.22\times550\times10^{-9}}{4.84\times10^{-6}}\\
-&=\frac{6.71\times10^{-7}}{4.84\times10^{-6}}
-=0.139\ \text{m}
-\end{aligned}
+D=1.22\times\frac{\lambda}{\theta_1}=\frac{1.22\times550\times10^{-9}}{4.84\times10^{-6}}=0.139\ \text{m}
 $$
-
-即口径至少约 $14\ \text{cm}$。
-
----
-
-> 本份习题原件（`9 光的衍射习题.pdf`，共 3 页）不含配图，解析中的装置与几何关系均按题干文字还原。

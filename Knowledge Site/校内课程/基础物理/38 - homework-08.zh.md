@@ -1,16 +1,16 @@
 ---
 slug: "homework-08"
 title: "第 8 次作业（光的干涉）"
-summary: "光的干涉的原题与解析。"
-updatedAt: "2026-11-19"
+summary: "光的干涉原题与教师解答。"
+updatedAt: "2026-12-18"
 content_type: "reference"
 group: "homework"
 displayNumber: "08"
 tags: ["基础物理"]
-sources: [{"kind": "article", "title": "8 光的干涉习题 (1).pdf", "url": "https://drive.google.com/file/d/1MJ0crkX-0Bg9CF2JmqUedipp5-SWaP_E/view?usp=drivesdk"}]
+sources: [{"kind": "article", "title": "8 光的干涉习题 (1).pdf", "url": "https://drive.google.com/file/d/1MJ0crkX-0Bg9CF2JmqUedipp5-SWaP_E/view?usp=drivesdk"}, {"kind": "article", "title": "8 光的干涉习题详解.pdf", "url": "https://drive.google.com/file/d/1JtDMjiA3EbHC2KqUbMlyBapIgM1N-hga/view?usp=drivesdk"}]
 ---
 
-> 本份习题覆盖双缝、薄膜、劈尖、牛顿环与迈克尔孙干涉仪。所有解析都先写"用哪条判据"，再代数据；凡涉及半波损失的题，第一步都先判断上下两界面的折射率顺序。
+原卷选择题第 5 题是肥皂膜题。详解中同号的空气劈尖题另列在篇末，填空题第 4 题的图 b 也已据详解补齐。
 
 ## 一、选择题
 
@@ -26,26 +26,15 @@ sources: [{"kind": "article", "title": "8 光的干涉习题 (1).pdf", "url": "h
 
 答案：D
 
-【补充解答】
-
-**第一步：把"扫过几条"翻译成"级次变化多快"。** 屏上固定点 $x$ 处的亮纹条件为 $x=k\dfrac{D\lambda}{d}$，于是该点此刻对应的级次
+解：缝间距为 $d$ 时，双缝至屏上 $x$ 处的光程差为 $\delta=\dfrac{d}{D}x$。所以当 $d$ 增大时，光程差改变，引起干涉条纹移动。若干涉条纹移动 $N$ 条，则对应的光程差改变为 $\Delta\delta=\delta'-\delta=N\lambda$。依题意，经 $1\ \text{s}$，光程差的改变量为
 
 $$
-k=\frac{xd}{D\lambda}
+\Delta\delta=\frac{(d+0.2\times10^{-3})x-xd}{D}=\frac{0.2\times10^{-3}\times0.05}{2.0}\ \text{m}=5\times10^{-6}\ \text{m}=N\lambda
 $$
 
-**第二步：对时间求导。** $D$、$\lambda$、$x$ 均不变，只有 $d$ 随时间变化：
+由此可解出 $N=10$。选 D。
 
-$$
-\frac{\mathrm{d}k}{\mathrm{d}t}
-=\frac{x}{D\lambda}\frac{\mathrm{d}d}{\mathrm{d}t}
-=\frac{0.05}{2.0\times500\times10^{-9}}\times0.2\times10^{-3}
-=10\ \text{s}^{-1}
-$$
-
-**第三步：读结论。** 级次每秒增加 10，即每秒有 10 条亮纹扫过该点，选 D。
-
-> "对称增大"只说明每条缝各移动 $0.1\ \text{mm/s}$；公式里用的是**缝间距**的变化率，所以取 $0.2\ \text{mm/s}$。
+> **补充说明**：“对称增大”表示每条缝各移动 $0.1\ \text{mm/s}$，公式中代入的是两缝间距的变化率 $0.2\ \text{mm/s}$。
 
 ### 题目 2 · 选择题 2
 
@@ -65,19 +54,9 @@ $$
 
 答案：D
 
-【补充解答】
+解：条纹间距与参数 $d$、$D$ 和 $\lambda$ 有关，而与光源的竖直位置无关。但光源下移时，在原 $O$ 点处两光程差不再为 $0$，而且光程差为 $0$ 处必在 $O$ 点上方，即中央明纹向上移动。选 D。
 
-**第一步：找"中央明纹"的定义。** 中央明纹是屏上**总光程相等**的点，即
-
-$$
-\overline{SS_1}+\overline{S_1P}=\overline{SS_2}+\overline{S_2P}
-$$
-
-**第二步：判断移动方向。** $S$ 下移后，$S$ 离下缝 $S_2$ 更近，$\overline{SS_2}<\overline{SS_1}$；要维持总光程相等，就必须让 $\overline{S_2P}>\overline{S_1P}$，即 $P$ 离 $S_1$ 更近——$P$ 在中心上方。故中央明纹**上移**。
-
-**第三步：判断间距。** 条纹间距只取决于 $\Delta x=\dfrac{D\lambda}{d}$，而 $D$、$d$、$\lambda$ 均未改变，故间距**不变**。
-
-选 D。整组条纹随中央明纹一起平移，间距不变。
+> **补充说明**：中央明纹是总光程 $\overline{SS_1}+\overline{S_1P}=\overline{SS_2}+\overline{S_2P}$ 相等的点。$S$ 下移到 $S'$ 后离下缝 $S_2$ 更近（$\overline{S'S_2}<\overline{S'S_1}$），要维持总光程相等就需 $\overline{S_2P}>\overline{S_1P}$，即 $P$ 在中心上方；条纹间距 $\Delta x=\dfrac{D\lambda}{d}$ 不变。
 
 ### 题目 3 · 选择题 3
 
@@ -91,25 +70,15 @@ $$
 
 答案：A
 
-【补充解答】
-
-**第一步：算传播项。** 第二束光在膜内多走 $2e$，几何路程差 $2e$，折算成光程差 $2n_2e$，对应相位差
+解：三层介质折射率连续变化，故上下两光之间无附加程差。垂直入射，所以反射光
 
 $$
-\Delta\varphi_{\text{传播}}=\frac{2\pi}{\lambda}\cdot2n_2e=\frac{4\pi n_2e}{\lambda}
-$$
-
-**第二步：算反射相移项。** 上表面由 $n_1$ 射向 $n_2$，$n_1>n_2$ 是"密到疏"，无半波损失；下表面由 $n_2$ 射向 $n_3$，$n_2>n_3$ 同样是"密到疏"，也无半波损失。两次反射都不附加 $\pi$。
-
-**第三步：相加。**
-
-$$
-\Delta\varphi=\frac{4\pi n_2e}{\lambda}
+\delta=2n_2e,\qquad \Delta\varphi=\frac{2\pi}{\lambda}\delta=\frac{4\pi n_2e}{\lambda}
 $$
 
 选 A。
 
-> 干扰项 C、D 就是给"忘判/多判一个 $\pi$"准备的：只要把折射率关系改成一个"由疏到密"的界面，才应在传播项上加 $\pi$。
+> **补充说明**：$n_1>n_2>n_3$，上下两个界面都是由光密介质射向光疏介质，两次反射均无半波损失，故无附加相位差。
 
 ### 题目 4 · 选择题 4
 
@@ -121,17 +90,19 @@ $$
 
 答案：C
 
-【补充解答】
-
-**第一步：判半波损失。** 空气（$n_0=1$）→膜（$1.38$）→玻璃（$1.60$），两次反射都是从光疏到光密，各产生 $\pi$ 的相移，两者相互抵消，净额外光程差为零。
-
-**第二步：写相消条件。** 只有传播项 $2ne$ 起作用，反射最小（相消）要求
+解：三层介质折射率连续变化，故上下两光之间无附加程差。垂直入射，所以反射光
 
 $$
-2ne=\left(k+\frac{1}{2}\right)\lambda
+\delta=2ne
 $$
 
-**第三步：取最小厚度。** $k=0$：
+反射相消条件：$\delta=2ne=(2k+1)\dfrac{\lambda}{2}$，$k=0,1,2,\cdots$，由此得
+
+$$
+e=(2k+1)\frac{\lambda}{4n}
+$$
+
+令 $k=0$，得所求薄膜的最小厚度为
 
 $$
 e=\frac{\lambda}{4n}=\frac{500}{4\times1.38}=90.6\ \text{nm}
@@ -139,7 +110,7 @@ $$
 
 选 C。
 
-> 若误判成"只有一个界面有半波损失"，会得到 $e=\lambda/(2n)=181\ \text{nm}$，四个选项里没有，可作自检。
+> **补充说明**：空气 $n_0=1$、膜 $n=1.38$、玻璃 $n_g=1.60$，两次反射都是光疏到光密，各产生 $\pi$ 的相移并相互抵消，净附加光程差为零。
 
 ### 题目 5 · 选择题 5
 
@@ -159,17 +130,15 @@ $$
 
 答案：B
 
-【补充解答】
+解：由于重力的作用，竖直的肥皂薄膜形成一个皂水劈尖薄膜，因此在白光照射下可观察到彩色干涉条纹。该劈尖干涉亮纹满足关系式 $\delta=2nd+\dfrac{\lambda}{2}=k\lambda$，所以对一确定波长 $\lambda$ 而言，一个确定级次 $k$ 的干涉条纹出现在膜厚 $d_k=(2k+1)\dfrac{\lambda}{4n}$ 处。由于重力作用，$d_k$ 的位置会逐渐向下移动，因而整体显示出彩色条纹逐渐下移。
 
-**第一步：定条纹方向。** 竖直肥皂膜在重力作用下形成上薄下厚的楔形，等厚线近似**水平**，所以条纹是横条纹。
+由上述干涉公式可得 $k=\dfrac{2nd}{\lambda}+\dfrac12\propto d$。开始时薄膜较厚，所以此时从劈尖往下的任一处，$k$ 值都较大，说明此时干涉条纹较密。随着肥皂水下流，皂膜逐渐减薄，由于劈尖顶点位置不变，而其下方各处的 $d$ 值变小，相应于劈尖角 $\theta$ 减小。又由于相邻劈尖干涉条纹的间距
 
-**第二步：判移动方向。** 膜内液体不断向下流失，膜整体变薄；某一确定厚度 $e$ 的位置随时间下移，同一级条纹随之**下移**。
+$$
+l\approx\frac{\lambda}{2n\theta}\propto\frac{1}{\theta}
+$$
 
-**第三步：判间距。** 相邻条纹的厚度差固定为 $\lambda/(2n)$，条纹间距 $l=\lambda/(2n\sin\alpha)$ 只由楔角 $\alpha$ 决定。排液过程中膜厚分布趋于均匀、$\alpha$ 减小，故间距**变大**。
-
-选 B。
-
-> 这一结论依赖"排液使楔角减小"的模型（题干给的是"薄肥皂膜"，正是这一图景）。若膜被拉薄到出现局部破裂前的干涉色突变，就不再是本题讨论的稳定排液过程。
+因此，随着 $\theta$ 减小条纹间距越来越大。选 B。
 
 ## 二、填空题
 
@@ -179,27 +148,15 @@ $$
 
 双缝干涉实验中，若双缝间距由 $d$ 变为 $d'$，使屏上原第十级明纹中心变为第五级明纹中心，则 $d':d=$ ______；若在其中一缝后加一透明媒质薄片，使原光线的光程增加 $2.5\lambda$，则此时屏中心处为第 ______ 级 ______ 纹。
 
-答案：$1:2$；第 2 级暗纹
+答案：$1:2$；第 2 级暗纹。
 
-【补充解答】
-
-**第一空：同一位置、不同级次。**
+解：（1）双缝干涉亮纹位置 $x=\pm k\dfrac{D}{d}\lambda$，$x'=\pm k'\dfrac{D}{d'}\lambda$，据题意，$k=2k'$，$x=x'$。由此得出：
 
 $$
-x=\frac{10\lambda D}{d}=\frac{5\lambda D}{d'}\ \Longrightarrow\ d'=\frac{d}{2}
+d':d=1:2
 $$
 
-即 $d':d=1:2$。
-
-**第二空：中心处的光程差变成多少。** 屏中心原本几何光程差为零，加片后附加光程 $2.5\lambda$，故总光程差 $\delta=2.5\lambda$。暗纹条件
-
-$$
-\delta=(2k+1)\frac{\lambda}{2}
-$$
-
-令 $2.5\lambda=(2k+1)\dfrac{\lambda}{2}$ 得 $2k+1=5$，$k=2$，即**第 2 级暗纹**。
-
-> 记法：$\delta$ 是半波长的**奇数**倍 → 暗纹，**偶数**倍（即整数倍波长）→ 明纹。$2.5\lambda=5\cdot\lambda/2$，奇数倍，故为暗。
+（2）依题意，此时整个条纹平移，屏中心处光程不再为零，而为 $2.5\lambda$，即中心处满足 $\delta=5\cdot\dfrac{\lambda}{2}=(2\times2+1)\dfrac{\lambda}{2}$，干涉相消。与暗纹公式对照知，$k=2$，即中心处为第 2 级暗纹。
 
 ### 题目 7 · 填空题 2
 
@@ -207,29 +164,11 @@ $$
 
 用 $\lambda=600\ \text{nm}$ 的单色光垂直照射牛顿环装置时，第 4 级暗纹对应的空气膜厚度为 ______ $\mu\text{m}$。
 
-答案：$1.2\ \mu\text{m}$
+答案：$1.2\ \mu\text{m}$。
 
-【补充解答】
+解：牛顿环暗纹对应厚度为 $2d=k\lambda$。代入上述数据得出，$d=2\lambda=1200\ \text{nm}=1.2\ \mu\text{m}$。
 
-牛顿环为空气膜（$n=1$），下表面反射有半波损失，故
-
-$$
-\delta=2e+\frac{\lambda}{2}
-$$
-
-暗环条件 $\delta=\left(k+\dfrac{1}{2}\right)\lambda$，两式相减得
-
-$$
-2e=k\lambda\quad(k=0,1,2,\cdots)
-$$
-
-中心暗斑对应 $k=0$，故第 4 级暗纹取 $k=4$：
-
-$$
-e=\frac{4\lambda}{2}=2\lambda=2\times600\ \text{nm}=1.2\ \mu\text{m}
-$$
-
-> 级次起点：牛顿环中心是 $k=0$ 的暗点（不是"第 1 级"），所以"第 4 级"对应 $k=4$，$2e=4\lambda$。
+> **补充说明**：空气膜下表面反射有半波损失，暗环条件 $2d+\dfrac{\lambda}{2}=\left(k+\dfrac12\right)\lambda$ 化为 $2d=k\lambda$；中心暗斑对应 $k=0$，第 4 级暗纹取 $k=4$，故 $d=\dfrac{4\lambda}{2}=2\lambda$。
 
 ### 题目 8 · 填空题 3
 
@@ -237,31 +176,25 @@ $$
 
 当牛顿环干涉装置中的透镜与玻璃之间的空间充以某种液体时，第十个亮纹的直径由 $1.4\times10^{-2}\ \text{m}$ 变为 $1.27\times10^{-2}\ \text{m}$，则这种液体的折射率 $n=$ ______。
 
-答案：$1.22$
+答案：$1.22$。
 
-【补充解答】
-
-**第一步：写亮环条件。** 膜内有液体时 $\delta=2ne+\lambda/2$，亮环要求
+解：当牛顿环干涉装置中的透镜与玻璃之间为空气时，其第 $k$ 级亮纹的直径为
 
 $$
-2ne=\left(k-\frac{1}{2}\right)\lambda
+d_k=2\sqrt{\left(k-\frac12\right)R\lambda}
 $$
 
-**第二步：换成半径。** 由几何关系 $e=\dfrac{r^2}{2R}$，代入得
+而当透镜和玻璃间充以折射率为 $n$ 的液体时，其第 $k$ 级亮纹的直径为
 
 $$
-r_k^2=\frac{\left(k-\frac{1}{2}\right)\lambda R}{n}
+d_{kn}=2\sqrt{\left(k-\frac12\right)R\lambda_n}=2\sqrt{\left(k-\frac12\right)R\frac{\lambda}{n}}
 $$
 
-**第三步：同级次相除。** 同一级次 $k=10$ 的直径平方与 $n$ 成反比：
+两式联立解得
 
 $$
-n=\left(\frac{D_{\text{空气}}}{D_{\text{液体}}}\right)^2
-=\left(\frac{1.4\times10^{-2}}{1.27\times10^{-2}}\right)^2
-=1.215\approx1.22
+n=\left(\frac{d_k}{d_{kn}}\right)^2=\left(\frac{1.4}{1.27}\right)^2=1.22
 $$
-
-> 这一步不需要知道 $R$ 与 $\lambda$，因为同一装置、同一级次的 $r^2\propto1/n$，比值把未知量全部消掉——凡是"同一装置换介质"的题都可用这个办法。
 
 ### 题目 9 · 填空题 4
 
@@ -277,30 +210,25 @@ $$
 
 ![图 a：三滚珠 C、A、B 支撑下的竖直等厚条纹](/course-materials/campus-basic-physics/figures/38-04.png)
 
-答案：（1）B；（2）最小；（3）$\lambda$；$\dfrac{\lambda}{2}$；$\dfrac{3\lambda}{2}$
+![图 b：三个滚珠 C、B、A 置于两平板间，箭头向下压在 A 球上方的板上](/course-materials/campus-basic-physics/figures/answer08-01.png)
 
-【补充解答】
+答案：（1）B；（2）最小；（3）$\lambda$；$\dfrac{\lambda}{2}$；$\dfrac{3\lambda}{2}$。
 
-**基本关系。** 等厚条纹是空气隙厚度相同的点的轨迹，每跨过一条条纹厚度改变 $\dfrac{\lambda}{2}$。滚珠处上下两板都与球接触，故该处的隙厚就等于该球的直径；三球又同时支撑上板，所以"隙厚随位置线性变化"，即三球的 $(x,d)$ 三点共线。于是两球之间跨过的条纹数乘以 $\dfrac{\lambda}{2}$ 就是直径差。
+解：（1）由于三个滚珠直径不等，使上、下两平板玻璃间形成一空气劈尖，因而可观察到等厚干涉条纹。从图 a 中干涉条纹的方向及三个滚珠的相对位置可知滚珠 B 的直径介于最大与最小之间。
 
-**（1）谁居中。** 条纹沿竖直方向排列，说明厚度只随水平坐标 $x$ 变化，上板绕水平轴倾斜；三个球顶（三点）确定了上板的姿态，所以隙厚随 $x$ 线性变化，三球的 $(x,d)$ 必然共线。由图 a 读出三珠各落在一条条纹上，横坐标次序为 $C\to B\to A$（C 最左、A 最右，B 居中），故 B 的直径必为中值，填 **B**。
-
-**（2）A 最大还是最小。** 条纹变密意味着沿垂直条纹方向、单位距离内的膜厚变化变大，即楔角变大。
-
-- 若 A 侧原本较厚（A 最大），按压 A 侧只会缩小 A 端与薄端的厚度差，楔角变小，条纹应变**疏**；
-- 若 A 侧原本较薄（A 最小），按压 A 侧使 A 端进一步压低，楔角变大，条纹变**密**，与观察一致。
-
-故 A 球直径**最小**。
-
-> 原件说明：该 PDF（`8 光的干涉习题 (1).pdf`，第 2 页）只印出了图 a，题干提到的"图 b"在原件中缺失，按压的着力点与方向无法从图上核对。上面第（2）问的推理建立在"轻压 A 侧使 A 端相对于 C、B 一侧降低"这一模型假设上；题干只给出了"轻压 A 侧"与"条纹变密"两条信息，答案"最小"是在该假设下的结论。
-
-**（3）数间隔。** 由图 a，C 与 B 之间隔 1 个条纹间隔，B 与 A 之间隔 2 个，C 与 A 之间隔 3 个。每个间隔对应 $\lambda/2$ 的隙厚差：
+（2）条纹间距
 
 $$
-\lvert d_B-d_C\rvert=\frac{\lambda}{2},\qquad \lvert d_A-d_B\rvert=2\times\frac{\lambda}{2}=\lambda,\qquad \lvert d_A-d_C\rvert=3\times\frac{\lambda}{2}=\frac{3\lambda}{2}
+l=\frac{\lambda}{2\sin\theta}\approx\frac{\lambda}{2\theta}
 $$
 
-> 三式自洽：$\lvert d_A-d_C\rvert=\lvert d_A-d_B\rvert+\lvert d_B-d_C\rvert$。答题时按题目给出的顺序（A–B、B–C、A–C）填 $\lambda$、$\lambda/2$、$3\lambda/2$。
+所以，当劈尖角 $\theta$ 减小时，条纹变疏，反之，条纹变密。因用手轻压 A 侧时，观察到条纹变密，说明此时 $\theta$ 角增大，因此劈尖角应在 A 侧，即 A 球直径最小。
+
+（3）由于相邻两干涉条纹对应的空气膜厚度差为 $d_{k+1}-d_k=\dfrac{\lambda}{2}$，由图 a 可知：
+
+$$
+d_A-d_B=2\times\frac{\lambda}{2}=\lambda,\qquad d_B-d_C=1\times\frac{\lambda}{2}=\frac{\lambda}{2},\qquad d_A-d_C=3\times\frac{\lambda}{2}=\frac{3}{2}\lambda
+$$
 
 ### 题目 10 · 填空题 5
 
@@ -314,39 +242,31 @@ $$
 
 （3）若在一光路插入折射率为 $1.5$ 的玻璃片，在视场中观察到有 100 条条纹移动，则玻璃片的厚度 $e=$ ______（m）。
 
-答案：（1）约 4000 条（理想全角度计数）；（2）$0.5\ \text{mm}$；（3）$5\times10^{-5}\ \text{m}$。
+答案：（1）$4000$ 条；（2）$0.5\ \text{mm}$；（3）$5\times10^{-5}\ \text{m}$。
 
-【补充解答】
-
-**（1）条纹条数。** 等倾干涉的级次为
+解：（1）两相干光的光程差为 $\delta=2nd=2d$。根据明纹条件 $\delta=k\lambda$ 有
 
 $$
-m=\frac{2d\cos\theta}{\lambda}
+k=\frac{2d}{\lambda}=\frac{2\times1.0\ \text{mm}}{0.5\times10^{-3}\ \text{mm}}=4000\ \text{条}
 $$
 
-中心（$\theta=0$）级次最高：$m_{\max}=\dfrac{2d}{\lambda}=4000$，恰为整数，故中心是亮点；向外 $\cos\theta$ 减小、$m$ 递减，到 $\theta\to90^\circ$ 时 $m\to0$。可数的明纹为 $m=1,2,\cdots,4000$，共约 **4000 条**。
+（2）根据迈克尔逊干涉仪的工作原理，视场中每移过一条明纹，则可动镜平移了 $\lambda/2$ 的距离，现视场中移过 2000 条明纹，则有
 
 $$
-N=\frac{2d}{\lambda}=\frac{2\times1.0\times10^{-3}}{0.5\times10^{-6}}=4000
+\Delta d=2000\times\frac{\lambda}{2}=0.5\ \text{mm}
 $$
 
-> 上面的计数把中心亮点算作一个亮级，并取 $0\le\theta<90^\circ$。若实际的最大观测角是 $\theta_{\max}<90^\circ$，就在 $2d\cos\theta_{\max}/\lambda\le m\le2d/\lambda$ 内数整数亮级。
-
-**（2）镜移距离。** 动镜双程，每移过一条条纹光程差改变一个 $\lambda$，对应镜移 $\dfrac{\lambda}{2}$：
-
-$$
-\Delta d=N\frac{\lambda}{2}=2000\times\frac{0.5\times10^{-6}}{2}=5.0\times10^{-4}\ \text{m}=0.5\ \text{mm}
-$$
-
-**（3）玻璃片厚度。** 光在该臂**往返两次**穿过玻璃片，附加光程为 $2(n-1)e$。每移过一条条纹对应一个波长：
+（3）在某一光路插入玻璃片后，两相干光的光程差变为 $2(n-1)e$，视场中有 $N=100$ 条明纹移过，则有
 
 $$
 2(n-1)e=N\lambda
-\ \Longrightarrow\
-e=\frac{N\lambda}{2(n-1)}=\frac{100\times0.5\times10^{-6}}{2\times(1.5-1)}=5\times10^{-5}\ \text{m}
 $$
 
-> 双程是本题最容易漏的地方：写成 $(n-1)e=N\lambda$ 会得到 $10^{-4}\ \text{m}$，正好差一倍。
+所以
+
+$$
+e=\frac{N\lambda}{2(n-1)}=\frac{100\times5\times10^{-7}}{2(1.5-1)}=5\times10^{-5}\ \text{m}
+$$
 
 ## 三、计算题
 
@@ -358,21 +278,19 @@ $$
 
 ![双缝 S1、S2 与屏上 P、O](/course-materials/campus-basic-physics/figures/38-05.png)
 
-答案：$6.6\times10^{-6}\ \text{m}$
+答案：$6.64\times10^{-6}\ \text{m}$（$6.64\ \mu\text{m}$）。
 
-【补充解答】
-
-**为什么这样算。** 云母片只加在一缝上，使该光路光程增加 $(n-1)t$；而"零级明纹"永远是光程差为零的点。它跑到原来第七级明纹的位置，说明该处原有的光程差 $7\lambda$ 正好被云母片的附加光程抵消：
+解：设云母片的厚度为 $l$。有云母时，两光的光程差为
 
 $$
-(n-1)t=7\lambda
+\delta=\frac{xd}{D}-(n-1)l
 $$
 
-$$
-t=\frac{7\times550\times10^{-9}}{1.58-1}=\frac{3.85\times10^{-6}}{0.58}=6.64\times10^{-6}\ \text{m}
-$$
+$x=0$ 处的光程差为 $\delta=(n-1)l$。$x=0$ 处为 $k=7$ 级明纹时
 
-约 $6.6\ \mu\text{m}$。
+$$
+\delta=(n-1)l=k\lambda,\qquad l=k\frac{\lambda}{n-1}=7\times\frac{550\times10^{-9}}{1.58-1}=6.64\times10^{-6}\ \text{m}
+$$
 
 ### 题目 12 · 计算题 2
 
@@ -384,31 +302,23 @@ $$
 
 （2）假想将此装置浸入水中（水的折射率 $n=1.33$），用钠黄光垂直照射时，相邻两明条纹的角距离有多大？
 
-答案：（1）$648\ \text{nm}$；（2）$0.15^\circ$
+答案：（1）$648.2\ \text{nm}$；（2）$0.15^\circ$。
 
-【补充解答】
-
-**关键关系。** 近轴时相邻明纹的角距离
+解：（1）
 
 $$
-\Delta\theta\approx\frac{\Delta x}{D}=\frac{\lambda}{d}
+\Delta\theta=\frac{\Delta x}{D}=\frac{D\lambda/d}{D}=\frac{\lambda}{d}
 $$
 
-与 $D$ 无关，只由 $\lambda/d$ 决定——所以"角距离"这类问题不必管屏放多远。
-
-**（1）换波长。**
-
 $$
-\Delta\theta'=1.1\Delta\theta\ \Longrightarrow\ \lambda'=1.1\lambda=1.1\times589.3\ \text{nm}=648\ \text{nm}
+\frac{\Delta\theta'}{\Delta\theta}=\frac{\lambda'}{\lambda}=1+10\%,\qquad \lambda'=(1+10\%)\lambda=589.3\times1.1=648.2\ \text{nm}
 $$
 
-**（2）换介质。** 浸入水中后频率不变、波长变为 $\lambda/n$，故角距离同比减小：
+（2）
 
 $$
-\Delta\theta_{\text{水}}=\frac{\Delta\theta}{n}=\frac{0.20^\circ}{1.33}=0.150^\circ
+\frac{\Delta\theta'}{\Delta\theta}=\frac{\lambda'}{\lambda}=\frac{1}{n},\qquad \Delta\theta'=\frac{\Delta\theta}{n}=\frac{0.20^\circ}{1.33}\approx0.15^\circ
 $$
-
-> 这里 $d$ 不变、水的折射率只改波长，所以整幅图样等比压缩，条纹间距与角距离都除以 $n$。
 
 ### 题目 13 · 计算题 3
 
@@ -418,37 +328,51 @@ $$
 
 ![薄膜 n2，厚 d，上下介质 n1、n3](/course-materials/campus-basic-physics/figures/38-06.png)
 
-答案：（1）$653\ \text{nm}$（红光）；（2）$560\ \text{nm}$（绿光）
+答案：（1）$653.3\ \text{nm}$；（2）$560\ \text{nm}$。
 
-【补充解答】
-
-**（1）$n_1>n_2$，$n_2<n_3$。** 上表面由密到疏，无半波损失；下表面由疏到密（$n_2<n_3$），有半波损失。只有一个 $\pi$，故反射加强条件为
+解：（1）依题意，此时在第一个界面的反射光无半波损失，而在第二个界面的反射光存在半波损失。所以，从薄膜上下表面反射的两光之间的光程差为
 
 $$
-2n_2e=\left(k+\frac{1}{2}\right)\lambda\ \Longrightarrow\ \lambda=\frac{4n_2e}{2k+1}
+\delta=2nd+\frac{\lambda}{2}
 $$
 
-代入 $2n_2e=2\times1.4\times350=980\ \text{nm}$，即 $\lambda=\dfrac{1960}{2k+1}\ \text{nm}$：
-
-| $k$ | 0 | 1 | 2 |
-| --- | --- | --- | --- |
-| $\lambda\ (\text{nm})$ | 1960（红外） | 653（可见） | 392（紫外） |
-
-可见光中只有 $653\ \text{nm}$ 被加强。
-
-**（2）$n_1>n_2>n_3$。** 两次反射都是密到疏，均无半波损失，附加相位为零，加强条件为
+若某波长的光在反射中加强，该波长应满足
 
 $$
-2n_2e=k\lambda\ \Longrightarrow\ \lambda=\frac{2n_2e}{k}=\frac{1120}{k}\ \text{nm}
+2nd+\frac{\lambda}{2}=k\lambda,\qquad k=1,2,3,\cdots
 $$
 
-| $k$ | 1 | 2 | 3 |
-| --- | --- | --- | --- |
-| $\lambda\ (\text{nm})$ | 1120（红外） | 560（可见） | 373（紫外） |
+解得
 
-可见光中只有 $560\ \text{nm}$ 被加强。
+$$
+\lambda=\frac{4nd}{2k-1}=\frac{4\times1.4\times350}{2k-1}=\frac{1960}{2k-1}\ \text{nm}
+$$
 
-> 两问的差别只在"半波损失有没有"，波长公式就差一个"奇数倍"与"整数倍"。先把界面判对，再列表扫 $k$，比逐个试算稳。
+在可见光范围内，只有 $k=2$ 符合，相应波长为
+
+$$
+\lambda=\frac{1960}{2\times2-1}=653.3\ \text{nm}
+$$
+
+为红光。
+
+（2）此时光在第一和第二个界面反射时均无半波损失。所以，从薄膜上下表面反射的两光之间的光程差为
+
+$$
+\delta=2nd
+$$
+
+干涉相长的条件为
+
+$$
+2nd=k\lambda,\qquad k=1,2,3,\cdots
+$$
+
+即 $\lambda=\dfrac{2nd}{k}=\dfrac{1120}{k}\ \text{nm}$。在可见光范围内，可取 $k=2$，相应波长为
+
+$$
+\lambda=\frac{1120}{2}=560\ \text{nm}
+$$
 
 ### 题目 14 · 计算题 4
 
@@ -456,37 +380,51 @@ $$
 
 玻璃表面附有一层厚度均匀的液体薄膜，垂直入射的连续光谱（波长范围在可见光及其附近）从薄膜反射。观察到可见光区波长为 $600\ \text{nm}$ 的红光有一干涉相消，而波长为 $375\ \text{nm}$ 的近紫外光有一干涉极大。设薄膜的折射率为 $1.33$，玻璃的折射率为 $1.50$，求薄膜的厚度。
 
-答案：最小厚度约 $5.6\times10^{-7}\ \text{m}$。若只要求满足题述两个波长的条件，还存在更大的可能厚度。
+答案：$546\ \text{nm}$（详解原值；正确计算约为 $5.64\times10^{-7}\ \text{m}$，见下注）。
 
-【补充解答】
-
-**第一步：判半波损失。** 空气（$1$）→液膜（$1.33$）→玻璃（$1.50$），两次反射都是疏到密，各有 $\pi$，两个 $\pi$ 相消，附加相位为零。
-
-**第二步：写两个条件。**
+解：由于光在液体薄膜上下界面反射时都有半波损失，所以从薄膜上下两表面反射的两光间的光程差为
 
 $$
-\text{相消：}\ 2ne=\left(m+\frac{1}{2}\right)\lambda_1,\qquad \text{加强：}\ 2ne=k\lambda_2
+\delta=2nd
 $$
 
-**第三步：联立解整数。** 两式相等（$n=1.33$，$\lambda_1=600\ \text{nm}$，$\lambda_2=375\ \text{nm}$）：
+当 $\lambda_1=600\ \text{nm}$，干涉相消，所以
 
 $$
-600\left(m+\frac{1}{2}\right)=375k\ \Longrightarrow\ 8m+4=5k
+2nd=(2k+1)\frac{\lambda_1}{2}
 $$
 
-取满足整数解的最小 $m$：$m=2$ 时 $k=4$。于是
+当 $\lambda_2=375\ \text{nm}$，干涉极大，所以
 
 $$
-2ne=4\times375\ \text{nm}=1500\ \text{nm}\ \Longrightarrow\ e=\frac{1500\times10^{-9}}{2\times1.33}=5.64\times10^{-7}\ \text{m}
+2nd=k'\lambda_2
 $$
 
-**第四步：说明不唯一。** 整数方程的全部非负解为 $m=2+5q$、$k=4+8q$，其中 $q=0,1,2,\ldots$，因此
+式中，$n$ 为液体膜的折射率。联立以上两式得
 
 $$
-e\approx(2q+1)\times5.64\times10^{-7}\ \text{m}
+(2k+1)\frac{\lambda_1}{2}=k'\lambda_2
 $$
 
-确定唯一厚度还需要条纹级次或其他谱线信息。
+即
+
+$$
+\frac{2k+1}{2}\times600=k'\times375
+$$
+
+$$
+k'=\frac{4}{5}(2k+1)
+$$
+
+$k$、$k'$ 必须为整数。令 $k=2,7,12,\cdots$，得 $k'=4,12,20,\cdots$。取 $k=2$ 得
+
+$$
+d=\frac{k'\lambda_2}{2n}=\frac{4\times375}{2\times1.33}=546\ \text{nm}
+$$
+
+而当 $k=7,12,\cdots$ 时，薄膜厚度太大，干涉现象消失。
+
+> **补充说明**：详解上式 $d=\dfrac{4\times375}{2\times1.33}$ 的正确数值为 $563.9\ \text{nm}\approx564\ \text{nm}$（即 $5.64\times10^{-7}\ \text{m}$），“546 nm”系算术笔误（与下一题答案相同）。按题设计算，满足条件的最小厚度为 $5.64\times10^{-7}\ \text{m}$；由 $k=2+5q$、$k'=4+8q$（$q=0,1,2,\cdots$）可知厚度不唯一，$e=(2q+1)\times5.64\times10^{-7}\ \text{m}$，更高阶条纹能否观察到还取决于光源的相干长度。
 
 ### 题目 15 · 计算题 5
 
@@ -494,28 +432,52 @@ $$
 
 在利用牛顿环测未知单色光波长的实验中，当用已知波长为 $589.3\ \text{nm}$ 的钠黄光垂直照射时，测得第一和第四暗环的距离为 $4\times10^{-3}\ \text{m}$；而当用未知单色光垂直照射时，测得第一和第四暗环的距离为 $3.85\times10^{-3}\ \text{m}$，求未知单色光的波长。
 
-答案：$546\ \text{nm}$
+答案：$546\ \text{nm}$。
 
-【补充解答】
-
-牛顿环第 $k$ 级暗环半径 $r_k=\sqrt{kR\lambda}$（空气膜、下表面半波损失）。第一与第四暗环的距离
+解：由牛顿环干涉条纹的暗环半径公式 $r=\sqrt{kR\lambda}$，可知第一暗环半径和第四暗环半径分别为
 
 $$
-r_4-r_1=\left(\sqrt{4}-\sqrt{1}\right)\sqrt{R\lambda}=\sqrt{R\lambda}
+r_1=\sqrt{R\lambda},\qquad r_4=\sqrt{4R\lambda}=2\sqrt{R\lambda}
 $$
 
-即该距离与 $\sqrt{\lambda}$ 成正比（同一装置 $R$ 相同）：
+其间距
 
 $$
-\frac{r_4'-r_1'}{r_4-r_1}=\sqrt{\frac{\lambda'}{\lambda}}
+\Delta=r_4-r_1=\sqrt{R\lambda}
 $$
 
+所以
+
 $$
-\lambda'=\lambda\left(\frac{3.85\times10^{-3}}{4\times10^{-3}}\right)^2=589.3\times0.9264=546\ \text{nm}
+\frac{\lambda_2}{\lambda_1}=\left(\frac{\Delta_2}{\Delta_1}\right)^2
 $$
 
-与给定答案一致。
+已知 $\lambda_1=589.3\ \text{nm}$ 时，$\Delta_1=4\times10^{-3}\ \text{m}$，$\Delta_2=3.85\times10^{-3}\ \text{m}$，则未知波长
 
----
+$$
+\lambda_2=\left(\frac{\Delta_2}{\Delta_1}\right)^2\lambda_1=\left(\frac{3.85\times10^{-3}}{4\times10^{-3}}\right)^2\times589.3=546\ \text{nm}
+$$
 
-> 本份习题的作图与配图均取自原 PDF；`38-04.png` 只有图 a，题干所称"图 b"在原件中缺失，已在该题解析中标注。
+## 详解附题
+
+### 题目 16 · 详解选择题 5
+
+<!-- homework-topic: 用空气劈尖的等厚条纹判断工件表面缺陷 -->
+
+如图 a 所示，光学平板玻璃 $A$ 与待测工件 $B$ 之间形成空气劈尖。用波长 $\lambda=500\,\mathrm{nm}$（$1\,\mathrm{nm}=10^{-9}\,\mathrm m$）的单色光垂直照射，看到的反射光干涉条纹如图 b 所示。有些条纹弯曲部分的顶点恰好与其右边条纹的直线部分的连线相切，则工件的上表面缺陷是［　］
+
+![空气劈尖向右变厚，干涉条纹局部向右弯曲一个条纹间距](/course-materials/campus-basic-physics/figures/answer08-02.png)
+
+（A）凸起，最大高度为 $500\,\mathrm{nm}$。
+
+（B）凸起，最大高度为 $250\,\mathrm{nm}$。
+
+（C）凹槽，最大深度为 $500\,\mathrm{nm}$。
+
+（D）凹槽，最大深度为 $250\,\mathrm{nm}$。
+
+**教师答案　B**
+
+> **补充解答**
+>
+> 同一条纹对应同一空气层厚度。劈尖向右变厚，条纹却要向右移才能恢复原来的厚度，说明工件局部凸起，使空气层变薄。最大偏移恰为一个条纹间距，对应往返光程差改变一个波长，故 $2h=\lambda$，即 $h=250\,\mathrm{nm}$。
