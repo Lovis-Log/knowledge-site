@@ -39,7 +39,7 @@ $$
 | 27:52 | Dirichlet's function: bounded but not integrable |
 | 31:45 | The integrability criterion via $U-L$ |
 | 41:47 | Continuous functions on closed intervals are integrable; uniform continuity introduced |
-| 45:38 | Counterexamples: $x^2$ on $\mathbb R$, $1/x$ on $(0,1]$ |
+| 45:38 | Counterexamples: $x^2$ on $\mathbb R$, $\dfrac{1}{x}$ on $(0,1]$ |
 | 55:28 | Proof: continuity on a compact interval gives uniform continuity |
 | 1:04:39 | Applying the criterion to prove integrability |
 | 1:14:25 | Four basic properties of the integral (stated only) |
@@ -178,7 +178,7 @@ $$
 L(f,P_1)>I-\frac{\varepsilon}{2}.
 $$
 
-(Otherwise every lower sum would be $\le I-\varepsilon/2$ and the supremum would be smaller than $I$.) Likewise, since $I=\inf_P U(f,P)$, there is $P_2$ with
+(Otherwise every lower sum would be $\le I-\dfrac{\varepsilon}{2}$ and the supremum would be smaller than $I$.) Likewise, since $I=\inf_P U(f,P)$, there is $P_2$ with
 
 $$
 U(f,P_2)<I+\frac{\varepsilon}{2}.
@@ -228,7 +228,7 @@ Geometrically: given an error band $(-\varepsilon,\varepsilon)$ on the $y$-axis,
 
 ### Counterexample 1: $x^2$ on $\mathbb R$
 
-If $x^2$ were uniformly continuous, there would be $\delta>0$ with $|x^2-y^2|<\varepsilon$ whenever $|x-y|<\delta$. Take $y=x+\delta/2$:
+If $x^2$ were uniformly continuous, there would be $\delta>0$ with $|x^2-y^2|<\varepsilon$ whenever $|x-y|<\delta$. Take $y=x+\dfrac{\delta}{2}$:
 
 $$
 |f(x)-f(y)|=\left|x^2-\left(x+\frac{\delta}{2}\right)^2\right|
@@ -239,9 +239,9 @@ which is unbounded as $x\to+\infty$. So no single $\delta$ works. The function i
 
 The cause is not the function but the **unbounded domain**: the graph steepens without limit, so a fixed horizontal width produces ever larger vertical change.
 
-### Counterexample 2: $1/x$ on $(0,1]$
+### Counterexample 2: $\dfrac{1}{x}$ on $(0,1]$
 
-Let $f(x)=1/x$ on $(0,1]$ and take
+Let $f(x)=\dfrac{1}{x}$ on $(0,1]$ and take
 
 $$
 x_n=\frac1n,
@@ -257,7 +257,7 @@ $$
 |f(x_n)-f(y_n)|=|n-2n|=n\to\infty .
 $$
 
-So no matter how small $\delta$ is, some pair of points closer than $\delta$ has images more than a given $\varepsilon$ apart. Hence $1/x$ is not uniformly continuous on $(0,1]$.
+So no matter how small $\delta$ is, some pair of points closer than $\delta$ has images more than a given $\varepsilon$ apart. Hence $\dfrac{1}{x}$ is not uniformly continuous on $(0,1]$.
 
 The cause is not unboundedness but the **domain not being closed**: near $0$ the function steepens without bound, and the endpoint $0$ is missing.
 
@@ -275,7 +275,7 @@ $$
 |f(x)-f(y)|\ge\varepsilon .
 $$
 
-Take $\delta=1/n$ for $n=1,2,3,\dots$ to obtain sequences $x_n,y_n\in[a,b]$ with
+Take $\delta=\dfrac{1}{n}$ for $n=1,2,3,\dots$ to obtain sequences $x_n,y_n\in[a,b]$ with
 
 $$
 |x_n-y_n|<\frac1n,
@@ -324,7 +324,7 @@ $$
 |f(x)-f(y)|<\frac{\varepsilon}{b-a}.
 $$
 
-Choose a partition $P$ with every $\Delta x_i<\delta$ (for instance the uniform partition into $n>(b-a)/\delta$ pieces).
+Choose a partition $P$ with every $\Delta x_i<\delta$ (for instance the uniform partition into $n>\dfrac{b-a}{\delta}$ pieces).
 
 On each $[x_{i-1},x_i]$, the function is continuous, so by the extreme value theorem $M_i$ and $m_i$ are attained at points $y_i,y_i^*$. Those points lie at distance less than $\delta$, hence
 
@@ -365,7 +365,7 @@ The last is clearest in terms of area: cutting the graph at $c$ splits the signe
 - For every bounded function, $\underline{\int}\le\overline{\int}$; the proof uses a common refinement and the definitions of sup and inf.
 - Dirichlet's function has $M_i=1$ and $m_i=0$ on every interval, so $U\equiv1$ and $L\equiv0$; it is not integrable.
 - $f$ is integrable iff for every $\varepsilon>0$ some partition has $U-L<\varepsilon$.
-- Uniform continuity means one $\delta$ works for all points; $x^2$ on $\mathbb R$ and $1/x$ on $(0,1]$ are continuous but not uniformly continuous.
+- Uniform continuity means one $\delta$ works for all points; $x^2$ on $\mathbb R$ and $\dfrac{1}{x}$ on $(0,1]$ are continuous but not uniformly continuous.
 - Continuity on a compact interval implies uniform continuity (Bolzano–Weierstrass plus contradiction).
 - Continuity on a compact interval implies integrability (uniform continuity, extreme value theorem, upper/lower sum estimate).
 - The integral is linear, monotone and additive over subintervals (proofs deferred).
@@ -384,17 +384,17 @@ Reference answer: Take any partition $P$. Every nondegenerate subinterval contai
 
 Reference answer: A bounded $f$ on $[a,b]$ is Riemann integrable iff for every $\varepsilon>0$ there is a partition with $U(f,P)-L(f,P)<\varepsilon$. For sufficiency, suppose such a partition exists for each $\varepsilon$. For any partition, $L(f,P)\le\underline{\int}f\le\overline{\int}f\le U(f,P)$, hence $0\le\overline{\int}f-\underline{\int}f\le U(f,P)-L(f,P)<\varepsilon$. Since this holds for every $\varepsilon>0$, the two integrals are equal and $f$ is integrable.
 
-**4. Show that $1/x$ is continuous but not uniformly continuous on $(0,1]$, and identify the missing property of the domain.**
+**4. Show that $\dfrac{1}{x}$ is continuous but not uniformly continuous on $(0,1]$, and identify the missing property of the domain.**
 
-Reference answer: Take $x_n=1/n$ and $y_n=1/(2n)$, both in $(0,1]$. Then $|x_n-y_n|=1/(2n)\to0$, while $|f(x_n)-f(y_n)|=|n-2n|=n\to\infty$. So no single $\delta$ works: arbitrarily small horizontal distances can produce arbitrarily large vertical differences. The domain $(0,1]$ is bounded but not closed (the endpoint $0$ is missing), hence not compact; compactness is exactly what upgrades continuity to uniform continuity.
+Reference answer: Take $x_n=\dfrac{1}{n}$ and $y_n=\dfrac{1}{2n}$, both in $(0,1]$. Then $|x_n-y_n|=\dfrac{1}{2n}\to0$, while $|f(x_n)-f(y_n)|=|n-2n|=n\to\infty$. So no single $\delta$ works: arbitrarily small horizontal distances can produce arbitrarily large vertical differences. The domain $(0,1]$ is bounded but not closed (the endpoint $0$ is missing), hence not compact; compactness is exactly what upgrades continuity to uniform continuity.
 
 **5. Use Bolzano–Weierstrass to prove that a continuous function on $[a,b]$ is uniformly continuous.**
 
-Reference answer: Suppose not. Then there is $\varepsilon>0$ such that for every $n$ there are $x_n,y_n\in[a,b]$ with $|x_n-y_n|<1/n$ and $|f(x_n)-f(y_n)|\ge\varepsilon$. By Bolzano–Weierstrass, a subsequence $x_{n_k}$ converges to some $x\in[a,b]$. The triangle inequality gives $|y_{n_k}-x|\le|y_{n_k}-x_{n_k}|+|x_{n_k}-x|<1/n_k+|x_{n_k}-x|\to0$, so $y_{n_k}\to x$. Continuity yields $f(x_{n_k})\to f(x)$ and $f(y_{n_k})\to f(x)$, hence $|f(x_{n_k})-f(y_{n_k})|\to0$, contradicting the lower bound $\varepsilon$.
+Reference answer: Suppose not. Then there is $\varepsilon>0$ such that for every $n$ there are $x_n,y_n\in[a,b]$ with $|x_n-y_n|<\dfrac{1}{n}$ and $|f(x_n)-f(y_n)|\ge\varepsilon$. By Bolzano–Weierstrass, a subsequence $x_{n_k}$ converges to some $x\in[a,b]$. The triangle inequality gives $|y_{n_k}-x|\le|y_{n_k}-x_{n_k}|+|x_{n_k}-x|<\dfrac{1}{n_k}+|x_{n_k}-x|\to0$, so $y_{n_k}\to x$. Continuity yields $f(x_{n_k})\to f(x)$ and $f(y_{n_k})\to f(x)$, hence $|f(x_{n_k})-f(y_{n_k})|\to0$, contradicting the lower bound $\varepsilon$.
 
 **6. For continuous $f$ on $[a,b]$, prove integrability from uniform continuity and the criterion, and say where the extreme value theorem enters.**
 
-Reference answer: Given $\varepsilon>0$, uniform continuity gives $\delta>0$ with $|x-y|<\delta\Rightarrow|f(x)-f(y)|<\varepsilon/(b-a)$. Choose a partition with every $\Delta x_i<\delta$. On each subinterval, the extreme value theorem guarantees that $M_i$ and $m_i$ are attained at points less than $\delta$ apart, so $M_i-m_i<\varepsilon/(b-a)$. Then $U-L=\sum(M_i-m_i)\Delta x_i<\frac{\varepsilon}{b-a}\sum\Delta x_i=\varepsilon$, and the criterion gives integrability. The extreme value theorem is what makes the sup and inf attained, producing a strict inequality; using $\varepsilon/(2(b-a))$ would also work, but the extreme value theorem makes the argument direct.
+Reference answer: Given $\varepsilon>0$, uniform continuity gives $\delta>0$ with $|x-y|<\delta\Rightarrow|f(x)-f(y)|<\dfrac{\varepsilon}{b-a}$. Choose a partition with every $\Delta x_i<\delta$. On each subinterval, the extreme value theorem guarantees that $M_i$ and $m_i$ are attained at points less than $\delta$ apart, so $M_i-m_i<\dfrac{\varepsilon}{b-a}$. Then $U-L=\sum(M_i-m_i)\Delta x_i<\frac{\varepsilon}{b-a}\sum\Delta x_i=\varepsilon$, and the criterion gives integrability. The extreme value theorem is what makes the sup and inf attained, producing a strict inequality; using $\dfrac{\varepsilon}{2(b-a)}$ would also work, but the extreme value theorem makes the argument direct.
 
 ## Relation to neighbouring lectures
 

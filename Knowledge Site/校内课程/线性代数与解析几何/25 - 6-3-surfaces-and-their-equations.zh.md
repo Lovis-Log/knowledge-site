@@ -127,7 +127,7 @@ $$
 
 **解** 在 $xOy$ 面上，$x^2+y^2=R^2$ 表示圆 $C$。在圆 $C$ 上任取一点 $M_1(x,y,0)$，过 $M_1$ 作平行于 $z$ 轴的直线 $l$。对任意 $z$，点 $M(x,y,z)$ 的坐标仍满足 $x^2+y^2=R^2$，因为方程中不含 $z$。于是沿曲线 $C$ 平行于 $z$ 轴的一切直线上的点都满足该方程，它们构成的曲面称为**圆柱面**。
 
-![圆柱面的生成：准线 C 与平行于 z 轴的母线 l](</course-materials/campus-linear-algebra-analytic-geometry/figures/cylinder.jpg>)
+![圆柱面的生成：准线 C 与平行于 z 轴的母线 l](</course-materials/campus-linear-algebra-analytic-geometry/figures/cylinder.webp>)
 
 **定义 2** 平行于定直线并沿定曲线 $C$ 移动的直线 $l$ 形成的轨迹叫做**柱面**，$C$ 叫做**准线**，$l$ 叫做**母线**。
 
@@ -167,7 +167,7 @@ $$
 
 设 $yOz$ 面上给定曲线 $C$：$f(y,z)=0$，求它绕 $z$ 轴旋转所成曲面的方程。
 
-![曲线 C 绕 z 轴旋转，M 转到 M₁](</course-materials/campus-linear-algebra-analytic-geometry/figures/rotation.jpg>)
+![曲线 C 绕 z 轴旋转，M 转到 M₁](</course-materials/campus-linear-algebra-analytic-geometry/figures/rotation.webp>)
 
 在旋转曲面上任取一点 $M(x,y,z)$。当它绕 $z$ 轴旋转时，转到点 $M_1(0,y_1,z_1)\in C$。此时有 $f(y_1,z_1)=0$。又因为旋转时点到 $z$ 轴的距离不变，而 $M_1$ 到 $z$ 轴的距离为 $|y_1|$，所以
 
@@ -209,7 +209,7 @@ $$
 z^2=a^2(x^2+y^2),\qquad a=\cot\alpha.
 $$
 
-这里 $0<\alpha<\pi/2$。这就是半顶角为 $\alpha$ 的圆锥面方程。由于 $a=\cot\alpha$，$a$ 越大，半顶角越小，锥面越“尖”；$a$ 越小，半顶角越大，锥面越“扁”。
+这里 $0<\alpha<\dfrac{\pi}{2}$。这就是半顶角为 $\alpha$ 的圆锥面方程。由于 $a=\cot\alpha$，$a$ 越大，半顶角越小，锥面越“尖”；$a$ 越小，半顶角越大，锥面越“扁”。
 
 **两支与参数范围**：$z=y\cot\alpha$ 是 $yOz$ 面上过原点的整条直线，$y$ 取遍全体实数，绕 $z$ 轴旋转一周得到的是上下两个锥面（双锥面）。所以 $z=\pm\sqrt{x^2+y^2}\cot\alpha$ 与平方后的 $z^2=a^2(x^2+y^2)$ 描述同一张曲面，这里的 $\pm$ 只是把两条母线射线并起来写。若母线只取射线 $y\ge0$（即 $z\ge0$ 的那一支），旋转一周只得到上半锥面，这时必须保留 $z\ge0$，写成 $z=\sqrt{x^2+y^2}\cot\alpha$；一旦平方成 $z^2=a^2(x^2+y^2)$，下半锥面就被错误地添了进来。所以判断“一支还是两支”，看的是平方之前原方程给出的符号条件，而不只是看最终方程的形状。
 

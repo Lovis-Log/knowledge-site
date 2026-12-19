@@ -10,6 +10,7 @@ import rehypeSlug from "rehype-slug";
 import type { Lang } from "@/content/types";
 import { recoverUnfencedCode } from "@/lib/annotation-code-recovery";
 import { dropHomeworkTopicComments } from "@/lib/homework-topic";
+import { enhanceInlineMath, escapeXmlText } from "@/lib/math-display";
 import { noteEmphasis } from "@/lib/note-emphasis";
 import { ZoomImage } from "./zoom-image";
 import { CodeBlock } from "./code-block";
@@ -63,14 +64,20 @@ export function MathFormula({ tex, display = false }: { tex: string; display?: b
   const name = display ? "katex-display" : "katex";
   const opening = `<span class="${name}">`;
   const settings = { displayMode: display, trust: false, strict: "ignore" as const };
+  const renderedTex = display ? tex : enhanceInlineMath(tex);
   let html = "";
   let errorMessage: string | undefined;
   try {
-    html = katex.renderToString(tex, settings);
+    html = katex.renderToString(renderedTex, settings);
   } catch (error) {
     errorMessage = String(error);
     try { html = katex.renderToString(tex, { ...settings, throwOnError: false }); }
     catch { /* Keep the source expression visible if recovery fails. */ }
+  }
+  if (html && renderedTex !== tex) {
+    // Keep the author's original TeX inside MathML annotation for copy/selection fidelity.
+    const originalAnnotation = `<annotation encoding="application/x-tex">${escapeXmlText(tex)}</annotation>`;
+    html = html.replace(/<annotation encoding="application\/x-tex">[\s\S]*?<\/annotation>/, () => originalAnnotation);
   }
   // Use both visual glyphs and MathML directly, keeping the outer element
   // available to reading controls.

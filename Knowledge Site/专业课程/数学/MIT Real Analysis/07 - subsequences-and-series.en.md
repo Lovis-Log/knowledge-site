@@ -37,7 +37,7 @@ Bolzano–Weierstrass itself was never proved. It cannot be proved from the Cauc
 | 44:23 | The harmonic series: divergence by grouping |
 | 54:07 | Terms must tend to zero; non-negative terms make partial sums monotone |
 | 58:30 | Absolute convergence; it implies convergence |
-| 1:07:08 | Example: $\sum 1/n^2$ converges |
+| 1:07:08 | Example: $\sum \dfrac{1}{n^2}$ converges |
 | 1:17:05 | A survey of tests; the comparison test |
 
 ## Bolzano–Weierstrass: squeezing out a subsequence by bisection
@@ -187,7 +187,7 @@ $$
 
 *Base case $n=1$:* $s_{2^1-1}=s_1=1\ge\tfrac12$.
 
-*Inductive step:* assume $s_{2^n-1}\ge n/2$. Then
+*Inductive step:* assume $s_{2^n-1}\ge \dfrac{n}{2}$. Then
 $$
 s_{2^{n+1}-1}=s_{2^n-1}+\sum_{i=2^{n}}^{2^{n+1}-1}\frac1i .
 $$
@@ -200,9 +200,9 @@ Substituting,
 $$
 s_{2^{n+1}-1}\ge \frac{n}{2}+\frac12=\frac{n+1}{2}.
 $$
-The induction is complete. Hence the subsequence $(s_{2^n-1})$ is unbounded, since $s_{2^n-1}\ge n/2\to\infty$. A convergent series would have every subsequence convergent, hence bounded — contradiction. So the harmonic series diverges. $\square$
+The induction is complete. Hence the subsequence $(s_{2^n-1})$ is unbounded, since $s_{2^n-1}\ge \dfrac{n}{2}\to\infty$. A convergent series would have every subsequence convergent, hence bounded — contradiction. So the harmonic series diverges. $\square$
 
-The engine is **grouping**: terms $2^n$ through $2^{n+1}-1$ form a block of $2^n$ terms, each at least $2^{-(n+1)}$, so each block contributes at least $1/2$. Infinitely many halves diverge.
+The engine is **grouping**: terms $2^n$ through $2^{n+1}-1$ form a block of $2^n$ terms, each at least $2^{-(n+1)}$, so each block contributes at least $\dfrac{1}{2}$. Infinitely many halves diverge.
 
 ## First check: terms must tend to zero
 
@@ -210,7 +210,7 @@ If $\sum a_i$ converges, then
 $$
 a_n=s_n-s_{n-1}\to0 .
 $$
-So **if the terms do not tend to zero, the series diverges** — no further test is needed. The converse fails: the harmonic series has $1/n\to0$ yet diverges.
+So **if the terms do not tend to zero, the series diverges** — no further test is needed. The converse fails: the harmonic series has $\dfrac{1}{n}\to0$ yet diverges.
 
 ## Non-negative series: partial sums are monotone
 
@@ -258,7 +258,7 @@ $$
 
 A series that converges but not absolutely is called conditionally convergent.
 
-## Example: $\sum 1/n^2$ converges
+## Example: $\sum \dfrac{1}{n^2}$ converges
 
 $$
 \sum_{n=1}^{\infty}\frac{1}{n^2}=1+\frac14+\frac19+\cdots
@@ -269,7 +269,7 @@ $$
 s_{2^{n}-1}\le\sum_{i=0}^{n-1}\left(\frac12\right)^{i}\qquad(n\ge1).
 $$
 
-*Base case $n=1$:* $s_1=1$ and the right side is $(1/2)^0=1$.
+*Base case $n=1$:* $s_1=1$ and the right side is $(\dfrac{1}{2})^0=1$.
 
 *Inductive step:* assume the claim for $n$. Then
 $$
@@ -290,7 +290,7 @@ Induction complete.
 
 Thus every partial sum of the form $s_{2^n-1}$ is at most $\sum_{i\ge0}2^{-i}=2$. Since the terms are non-negative, $(s_n)$ is increasing; and for any $m$ we may choose $n$ with $2^n-1\ge m$, which gives $s_m\le s_{2^n-1}<2$. Hence the whole sequence is bounded by $2$ and the series converges.
 
-The proof is the exact mirror of the harmonic argument: the harmonic series uses the **smallest** term of each block to get a lower bound, $\sum1/n^2$ uses the **largest** to get an upper bound. One bisection scheme, two opposite conclusions.
+The proof is the exact mirror of the harmonic argument: the harmonic series uses the **smallest** term of each block to get a lower bound, $\dfrac{\sum1}{n^2}$ uses the **largest** to get an upper bound. One bisection scheme, two opposite conclusions.
 
 ## The standard tests
 
@@ -314,12 +314,12 @@ It is used in both directions: to prove convergence by comparing with a known co
 
 - Bolzano–Weierstrass: every bounded sequence has a convergent subsequence, via nested bisected intervals of length $2^{1-k}\to0$ and monotone convergence.
 - A series is its partial-sum sequence; convergence of one means convergence of the other.
-- Geometric series: converges for $|c|<1$ with sum $1/(1-c)$; diverges for $|c|\ge1$.
-- The harmonic series diverges, since $s_{2^n-1}\ge n/2$.
+- Geometric series: converges for $|c|<1$ with sum $\dfrac{1}{1-c}$; diverges for $|c|\ge1$.
+- The harmonic series diverges, since $s_{2^n-1}\ge \dfrac{n}{2}$.
 - Terms not tending to zero ⇒ divergence; tending to zero is not sufficient.
 - Non-negative series converge iff partial sums are bounded above.
 - Absolute convergence ⇒ convergence; the alternating harmonic series shows the converse fails.
-- $\sum1/n^2$ converges, by the same block trick used for the harmonic series but with an upper bound.
+- $\dfrac{\sum1}{n^2}$ converges, by the same block trick used for the harmonic series but with an upper bound.
 
 ## Comprehension check
 
@@ -331,13 +331,13 @@ Reference answer: The Cauchy theorem's proof already uses Bolzano–Weierstrass 
 
 Reference answer: The previous interval contains infinitely many terms, and the two halves cover it, so at least one half contains infinitely many (otherwise the total would be finite). If both do, either may be chosen; the construction only needs the new interval to contain infinitely many terms, not to be unique. The next index can always be chosen strictly larger than the previous one, because infinitely many terms remain beyond any given index.
 
-**3. Use the sum formula to prove $\sum_{i=0}^{\infty}c^i=1/(1-c)$ for $|c|<1$, and explain why the formula fails at $c=1$.**
+**3. Use the sum formula to prove $\sum_{i=0}^{\infty}c^i=\dfrac{1}{1-c}$ for $|c|<1$, and explain why the formula fails at $c=1$.**
 
-Reference answer: For $c\ne1$, $(1-c)\sum_{i=0}^{n}c^i=1-c^{n+1}$, so $s_n=(1-c^{n+1})/(1-c)$. If $|c|<1$ then $|c|^{n+1}\to0$, hence $s_n\to1/(1-c)$. At $c=1$ the derivation divides by $1-c=0$, which is illegal; directly, $s_n=n+1\to\infty$, so the series diverges and no sum exists.
+Reference answer: For $c\ne1$, $(1-c)\sum_{i=0}^{n}c^i=1-c^{n+1}$, so $s_n=\dfrac{1-c^{n+1}}{1-c}$. If $|c|<1$ then $|c|^{n+1}\to0$, hence $\dfrac{s_n\to1}{1-c}$. At $c=1$ the derivation divides by $1-c=0$, which is illegal; directly, $s_n=n+1\to\infty$, so the series diverges and no sum exists.
 
 **4. In the harmonic proof, why choose the subsequence at indices $2^n-1$?**
 
-Reference answer: Grouping needs a fixed number of terms per block with a uniform lower bound. The block from $2^n$ to $2^{n+1}-1$ has exactly $2^n$ terms, each at least $2^{-(n+1)}$, so the block contributes at least $2^n\cdot2^{-(n+1)}=1/2$. The index $2^n-1$ is exactly the endpoint of these blocks, making block number $n$ contribute $n$ halves in total. An arbitrary subsequence need not give a block contribution bounded below by a constant independent of $n$.
+Reference answer: Grouping needs a fixed number of terms per block with a uniform lower bound. The block from $2^n$ to $2^{n+1}-1$ has exactly $2^n$ terms, each at least $2^{-(n+1)}$, so the block contributes at least $2^n\cdot2^{-(n+1)}=\dfrac{1}{2}$. The index $2^n-1$ is exactly the endpoint of these blocks, making block number $n$ contribute $n$ halves in total. An arbitrary subsequence need not give a block contribution bounded below by a constant independent of $n$.
 
 **5. Why does absolute convergence imply convergence, and where is completeness used?**
 

@@ -34,10 +34,10 @@ Working through the snag yields two things: a formula for average value, and a s
 | 1:33 | Averaging a continuous variable: you cannot divide by infinity |
 | 2:20 | Approximating with a finite sample first |
 | 3:07 | An integral adds height times $dx$, not height |
-| 4:27 | The number of samples is about $\pi/dx$ |
+| 4:27 | The number of samples is about $\dfrac{\pi}{dx}$ |
 | 4:59 | The average approaches $\int_0^\pi \sin x\,dx \big/ \pi$ |
 | 5:42 | The antiderivative is $-\cos x$ |
-| 6:37 | The area is exactly 2, so the average is $2/\pi$ |
+| 6:37 | The area is exactly 2, so the average is $\dfrac{2}{\pi}$ |
 | 7:30 | That quotient is a slope on the antiderivative's graph |
 | 10:31 | In general: average value is the slope between endpoints |
 
@@ -87,7 +87,7 @@ Substitute back into the sample average:
 
 $$
 \text{average} \approx \frac{\sum \sin x}{n}
-= \frac{\sum \sin x}{\pi / dx}
+= \frac{\sum \sin x}{\frac{\pi}{dx}}
 = \frac{\sum \sin x \cdot dx}{\pi} .
 $$
 
@@ -111,7 +111,7 @@ $$
 \frac{d}{dx}(-\cos x) = \sin x .
 $$
 
-A quick check: $-\cos x$ has slope 0 at $0$, its steepest slope at $\pi/2$, and slope 0 again at $\pi$ — matching the height of $\sin x$ at each point.
+A quick check: $-\cos x$ has slope 0 at $0$, its steepest slope at $\dfrac{\pi}{2}$, and slope 0 again at $\pi$ — matching the height of $\sin x$ at each point.
 
 Therefore
 
@@ -198,7 +198,7 @@ This happens constantly in probability — an expected value is the integral of 
 - A continuous average cannot be defined by adding everything and dividing by the count, but it can be approached with finite samples.
 - The sample count is about the interval length divided by $dx$; rewriting "divide by count" as "divide by length, times $dx$" turns the sum into an integral.
 - The formula: $\dfrac{1}{b-a}\int_a^b f(x)\,dx$ — area divided by width.
-- $\int_0^\pi \sin x\,dx = 2$, so the average of $\sin x$ on $[0,\pi]$ is $2/\pi \approx 0.637$.
+- $\int_0^\pi \sin x\,dx = 2$, so the average of $\sin x$ on $[0,\pi]$ is $\dfrac{2}{\pi} \approx 0.637$.
 - Written with an antiderivative, the average is $\dfrac{F(b)-F(a)}{b-a}$, the slope between the endpoints of $F$'s graph.
 - Since $f$ is the derivative of $F$, "the average of $f$" equals "the average of the tangent slopes of $F$," which equals the total slope.
 - This gives a second view of the fundamental theorem: evaluating an integral only compares the antiderivative at two endpoints, never tallying the points in between.
@@ -216,7 +216,7 @@ Answer: because it changes the numerator from "a sum of heights" to "a sum of he
 
 **3. Why is $\int_0^\pi \sin x\,dx$ exactly 2?**
 
-Answer: because the antiderivative of $\sin x$ is $-\cos x$, and evaluating at the limits gives $(-\cos\pi)-(-\cos 0) = 1-(-1)=2$. Geometrically, $\sin x$ on $[0,\pi]$ is symmetric about $\pi/2$ with peak 1, average height $2/\pi \approx 0.637$, and multiplying by the width $\pi$ returns exactly 2.
+Answer: because the antiderivative of $\sin x$ is $-\cos x$, and evaluating at the limits gives $(-\cos\pi)-(-\cos 0) = 1-(-1)=2$. Geometrically, $\sin x$ on $[0,\pi]$ is symmetric about $\dfrac{\pi}{2}$ with peak 1, average height $\dfrac{2}{\pi} \approx 0.637$, and multiplying by the width $\pi$ returns exactly 2.
 
 **4. Why is "the average of $\sin x$ equals the slope between the endpoints of $-\cos x$" true?**
 

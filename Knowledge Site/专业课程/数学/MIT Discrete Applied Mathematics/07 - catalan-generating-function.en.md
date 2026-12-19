@@ -110,20 +110,20 @@ $$
 C(x)=\frac{1-\sqrt{1-4x}}{2x}.
 $$
 
-The constant term is $1$, matching $C_0$. This check is not cosmetic: a generating function is a formal power series, its value at $x=0$ is its constant term, and the wrong root produces a $1/x$ singularity that prevents expansion altogether.
+The constant term is $1$, matching $C_0$. This check is not cosmetic: a generating function is a formal power series, its value at $x=0$ is its constant term, and the wrong root produces a $\dfrac{1}{x}$ singularity that prevents expansion altogether.
 
 ## Expanding with the binomial theorem
 
-To read off the coefficient of $x^n$ we need the expansion of $\sqrt{1-4x}=(1-4x)^{1/2}$. The generalized binomial theorem applies to fractional exponents:
+To read off the coefficient of $x^n$ we need the expansion of $\sqrt{1-4x}=(1-4x)^{\frac{1}{2}}$. The generalized binomial theorem applies to fractional exponents:
 
 $$
-(1+a)^{1/2}=\sum_{k\ge0}\binom{1/2}{k}a^k ,
+(1+a)^{\frac{1}{2}}=\sum_{k\ge0}\binom{\frac{1}{2}}{k}a^k ,
 $$
 
 where
 
 $$
-\binom{1/2}{k}
+\binom{\frac{1}{2}}{k}
 =\frac{\frac12\left(-\frac12\right)\left(-\frac32\right)\cdots\left(\frac32-k\right)}{k!}
 =\frac{(-1)^{k-1}(2k-3)!!}{2^k\,k!}\quad(k\ge1),
 $$
@@ -131,7 +131,7 @@ $$
 and $(2k-3)!!=1\cdot3\cdot5\cdots(2k-3)$ is the double factorial. Substituting $a=-4x$:
 
 $$
-\binom{1/2}{k}(-4x)^k
+\binom{\frac{1}{2}}{k}(-4x)^k
 =\frac{(-1)^{k-1}(2k-3)!!}{2^k\,k!}\cdot(-1)^k4^kx^k
 =-\frac{(2k-3)!!\,2^k}{k!}x^k .
 $$
@@ -171,7 +171,7 @@ C_n=\frac{(2n)!}{2^n n!}\cdot\frac{2^n}{(n+1)!}
 =\frac{1}{n+1}\binom{2n}{n}.
 $$
 
-Check: $n=3$ gives $\frac14\binom63=20/4=5$, and $5!!\cdot2^3/4!=15\cdot8/24=5$. Also $C_4=\frac15\binom84=70/5=14$, matching the enumeration.
+Check: $n=3$ gives $\frac14\binom63=\dfrac{20}{4}=5$, and $5!!\dfrac{\cdot2^3}{4!}=\dfrac{15\cdot8}{24}=5$. Also $C_4=\frac15\binom84=\dfrac{70}{5}=14$, matching the enumeration.
 
 ## A second route: decomposing Dyck paths
 
@@ -276,7 +276,7 @@ The recurrence is also visible directly: any nonempty tiling ends either with a 
 - The generating function satisfies $C(x)=1+xC(x)^2$, with solution $C(x)=\dfrac{1-\sqrt{1-4x}}{2x}$; the minus sign is forced by $C(0)=1$.
 - Binomial expansion gives $C_n=\dfrac{(2n-1)!!\,2^n}{(n+1)!}=\dfrac{1}{n+1}\dbinom{2n}{n}$.
 - Decomposing Dyck paths at the first return gives $C(x)=\dfrac{1}{1-xC(x)}$, the same equation as for trees.
-- Sequence theorem: with all sizes at least $1$, sequences have generating function $1/(1-A(x))$.
+- Sequence theorem: with all sizes at least $1$, sequences have generating function $\dfrac{1}{1-A(x)}$.
 - Tiling: $A(x)=\dfrac{2x^3}{1-x^2}$, $B(x)=\dfrac{1-x^2}{1-x^2-2x^3}$, so $b_n=b_{n-2}+2b_{n-3}$.
 
 ## Comprehension check
@@ -302,12 +302,12 @@ A generating function must have constant term $C_0=1$, i.e. $\lim_{x\to0}C(x)=1$
 $$
 \begin{aligned}
 \lim_{x\to0}\frac{1-\sqrt{1-4x}}{2x}
-&=\lim_{x\to0}\frac{2/\sqrt{1-4x}}{2}\\
+&=\lim_{x\to0}\frac{\frac{2}{\sqrt{1-4x}}}{2}\\
 &=1.
 \end{aligned}
 $$
 
-Only the minus sign yields a finite constant term; the plus sign produces a $1/x$ term and is not a formal power series.
+Only the minus sign yields a finite constant term; the plus sign produces a $\dfrac{1}{x}$ term and is not a formal power series.
 
 **3. Derive the closed formula from the generating function, showing the double-factorial step.**
 
@@ -328,13 +328,13 @@ Reference answer, in four steps.
 **Step 1: Expand the square root.** The binomial theorem gives
 
 $$
-(1+a)^{1/2}=\sum_{k\ge0}\binom{1/2}{k}a^k.
+(1+a)^{\frac{1}{2}}=\sum_{k\ge0}\binom{\frac{1}{2}}{k}a^k.
 $$
 
 For $k\ge1$,
 
 $$
-\binom{1/2}{k}=\frac{(-1)^{k-1}(2k-3)!!}{2^k k!},
+\binom{\frac{1}{2}}{k}=\frac{(-1)^{k-1}(2k-3)!!}{2^k k!},
 $$
 
 with $(-1)!!=1$.
@@ -342,7 +342,7 @@ with $(-1)!!=1$.
 **Step 2: Substitute $a=-4x$.** Each term becomes
 
 $$
-\binom{1/2}{k}(-4x)^k
+\binom{\frac{1}{2}}{k}(-4x)^k
 =-\frac{(2k-3)!!2^k}{k!}x^k.
 $$
 
@@ -392,7 +392,7 @@ Reference answer: An indecomposable piece admits no vertical cut into two tileab
 
 **6. Why does the sequence theorem require objects of size at least $1$? What goes wrong otherwise?**
 
-Reference answer: The sequence generating function is $1+A+A^2+\cdots=1/(1-A)$, and this identity holds as a formal power series only if each $x^n$ receives finitely many contributions. A size-zero object adds a positive constant term $c_0$ to $A(x)$; then $A(x)^k$ contributes on the order of $c_0^k$ at every degree, and summing over all $k$ makes the coefficients diverge. Intuitively, arbitrarily many zero-size objects can be inserted without changing the total size, so every size has infinitely many sequences.
+Reference answer: The sequence generating function is $1+A+A^2+\cdots=\dfrac{1}{1-A}$, and this identity holds as a formal power series only if each $x^n$ receives finitely many contributions. A size-zero object adds a positive constant term $c_0$ to $A(x)$; then $A(x)^k$ contributes on the order of $c_0^k$ at every degree, and summing over all $k$ makes the coefficients diverge. Intuitively, arbitrarily many zero-size objects can be inserted without changing the total size, so every size has infinitely many sequences.
 
 ## Relation to neighbouring lectures
 

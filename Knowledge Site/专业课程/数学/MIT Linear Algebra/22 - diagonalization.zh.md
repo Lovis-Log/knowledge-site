@@ -266,7 +266,7 @@ $$
 - $A^k\to0$ 当且仅当所有 $|\lambda_i|<1$。
 - 特征值互异一定可对角化；重复时看几何重数是否等于代数重数。
 - 差分方程的解：把初值展开到特征向量上，让每个分量按自己的特征值演化。
-- Fibonacci 的增长率等于最大特征值 $(1+\sqrt5)/2$。
+- Fibonacci 的增长率等于最大特征值 $\dfrac{1+\sqrt5}{2}$。
 
 ## 常见误区
 
@@ -300,7 +300,7 @@ $$
 
 **4. Fibonacci 矩阵的第二个特征值为什么最终不重要？**
 
-参考答案：$\lambda_1=\frac{1+\sqrt5}{2}\approx1.618$，$\lambda_2=\frac{1-\sqrt5}{2}\approx-0.618$。因为 $|\lambda_2|<1$，$\lambda_2^k\to0$；虽然 $\lambda_2<0$ 使符号交替，但幅度指数衰减。把 $u_k=c_1\lambda_1^k x_1+c_2\lambda_2^k x_2$ 除以 $\lambda_1^k$，第二项是 $c_2(\lambda_2/\lambda_1)^k x_2$，而 $|\lambda_2/\lambda_1|<1$，所以相对贡献趋于零，增长由 $\lambda_1^k$ 主导。
+参考答案：$\lambda_1=\frac{1+\sqrt5}{2}\approx1.618$，$\lambda_2=\frac{1-\sqrt5}{2}\approx-0.618$。因为 $|\lambda_2|<1$，$\lambda_2^k\to0$；虽然 $\lambda_2<0$ 使符号交替，但幅度指数衰减。把 $u_k=c_1\lambda_1^k x_1+c_2\lambda_2^k x_2$ 除以 $\lambda_1^k$，第二项是 $c_2(\dfrac{\lambda_2}{\lambda_1})^k x_2$，而 $|\dfrac{\lambda_2}{\lambda_1}|<1$，所以相对贡献趋于零，增长由 $\lambda_1^k$ 主导。
 
 **5. 一个 $3\times3$ 矩阵的特征值是 $1,1,1$，能否断言它可对角化？**
 

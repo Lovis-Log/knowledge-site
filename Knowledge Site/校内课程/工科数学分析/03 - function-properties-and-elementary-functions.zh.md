@@ -259,7 +259,7 @@ $$
 y=x^\alpha,\qquad 0<x<+\infty,\quad \alpha\ne0.
 $$
 
-当 $\alpha>0$ 时，$x^\alpha$ 在 $(0,+\infty)$ 上严格递增；当 $\alpha<0$ 时，$x^\alpha$ 在 $(0,+\infty)$ 上严格递减。函数 $y=x^\alpha$ 与 $y=x^{1/\alpha}$ 互为反函数。
+当 $\alpha>0$ 时，$x^\alpha$ 在 $(0,+\infty)$ 上严格递增；当 $\alpha<0$ 时，$x^\alpha$ 在 $(0,+\infty)$ 上严格递减。函数 $y=x^\alpha$ 与 $y=x^{\frac{1}{\alpha}}$ 互为反函数。
 
 在 $(0,+\infty)$ 上讨论幂函数，是为了避免定义域随指数 $\alpha$ 的形式而变化；具体问题中，若 $\alpha$ 是整数或特殊的有理数，定义域可以相应扩大。
 

@@ -31,7 +31,7 @@ Shannon answered in 1948, in the same building: the limit is **entropy**. The le
 | 0:00 | History: telegram code books, texting abbreviations; information theory born in MIT Building 2 in 1948 |
 | 5:19 | Definition of a first-order source: alphabet plus distribution, IID sampling |
 | 8:14 | Coding functions and decodability; one-shot block codes and the `END` marker |
-| 11:34 | Example: $k=2$, $p=(7/8,1/8)$, $n=2$; naive versus improved code |
+| 11:34 | Example: $k=2$, $p=(\dfrac{7}{8},\dfrac{1}{8})$, $n=2$; naive versus improved code |
 | 17:21 | Definition of binary entropy |
 | 18:38 | The two directions of Shannon's noiseless coding theorem |
 | 22:47 | Intuition: the uniform distribution is hardest to compress |
@@ -62,7 +62,7 @@ Symbols may be letters or whole words. The lecture stresses that this is the sim
 
 A **coding function** $\varphi:A^n\to\{0,1\}^*$ maps every length-$n$ message to a **variable-length** binary string.
 
-Why variable length? Because frequent messages should get short codewords. In the example below, $a_1a_1$ has probability $49/64$; giving it one bit instead of two immediately lowers the average.
+Why variable length? Because frequent messages should get short codewords. In the example below, $a_1a_1$ has probability $\dfrac{49}{64}$; giving it one bit instead of two immediately lowers the average.
 
 Variable length forces one requirement: the map must be **injective**. Two distinct messages encoded identically cannot be decoded. Prefix-freeness is *not* required here, because this is a one-shot block code: the whole message is sent, then `END`, so the decoder knows where the message stops. Prefix-freeness becomes necessary in the next lecture, where Huffman codes must be decoded symbol by symbol on a stream.
 
@@ -74,16 +74,16 @@ $$
 
 and this is the cost to minimize.
 
-## Example: $k=2$, $p=(7/8,1/8)$, $n=2$
+## Example: $k=2$, $p=(\dfrac{7}{8},\dfrac{1}{8})$, $n=2$
 
 There are four messages of length two:
 
 | Message | Probability | Naive code | Improved code |
 | --- | --- | --- | --- |
-| $a_1a_1$ | $49/64$ | 00 | 0 |
-| $a_1a_2$ | $7/64$ | 01 | 10 |
-| $a_2a_1$ | $7/64$ | 10 | 110 |
-| $a_2a_2$ | $1/64$ | 11 | 111 |
+| $a_1a_1$ | $\dfrac{49}{64}$ | 00 | 0 |
+| $a_1a_2$ | $\dfrac{7}{64}$ | 01 | 10 |
+| $a_2a_1$ | $\dfrac{7}{64}$ | 10 | 110 |
+| $a_2a_2$ | $\dfrac{1}{64}$ | 11 | 111 |
 
 The naive code replaces each symbol by one bit, so every message costs two bits and the expected length is exactly $2$.
 
@@ -104,7 +104,7 @@ H\!\left(\tfrac78,\tfrac18\right)
 \approx0.169+0.375=0.544\ \text{bits per symbol}.
 $$
 
-That is far below one bit. At $n=2$ the best we do is $1.359/2\approx0.68$; the gap is the $o(n)$ correction, which shrinks as $n$ grows.
+That is far below one bit. At $n=2$ the best we do is $\dfrac{1.359}{2}\approx0.68$; the gap is the $o(n)$ correction, which shrinks as $n$ grows.
 
 ## Entropy
 
@@ -118,7 +118,7 @@ Since $0<p_i\le1$, each $\log p_i\le0$ and the minus sign makes $H(p)\ge0$. The 
 
 Three facts used later:
 
-- the uniform distribution $p_i=1/k$ maximizes entropy, giving $H=\log_2 k$;
+- the uniform distribution $p_i=\dfrac{1}{k}$ maximizes entropy, giving $H=\log_2 k$;
 - if some $p_i=1$, then $H=0$ — the source carries no uncertainty;
 - $H$ depends only on the probabilities, not on the symbol names.
 
@@ -142,7 +142,7 @@ $$
 \mathbb E[L]\ \le\ Hn+o(n).
 $$
 
-Here $o(n)$ means a quantity growing strictly slower than $n$, such as $O(\log n)$ or $O(\sqrt n)$. Together: **the asymptotic optimum per symbol is $H$**, with relative error $o(n)/n\to0$.
+Here $o(n)$ means a quantity growing strictly slower than $n$, such as $O(\log n)$ or $O(\sqrt n)$. Together: **the asymptotic optimum per symbol is $H$**, with relative error $\dfrac{o(n)}{n}\to0$.
 
 The statement is asymptotic. For small $n$ the $o(n)$ term may exceed $Hn$ and the theorem says nothing useful; its force is in the limit.
 
@@ -150,7 +150,7 @@ The statement is asymptotic. For small $n$ the $o(n)$ term may exceed $Hn$ and t
 
 Which distribution is hardest to compress? From entropy, the one maximizing $H$; from intuition, the one with **no frequent symbol to exploit**. Both give the same answer: uniform.
 
-For uniform $p_i=1/k$, $H=\log_2 k$, and the naive code already uses about $\log_2 k$ bits per symbol, so nothing can improve. Conversely, any non-uniformity creates room: a frequent event can be given a short codeword.
+For uniform $p_i=\dfrac{1}{k}$, $H=\log_2 k$, and the naive code already uses about $\log_2 k$ bits per symbol, so nothing can improve. Conversely, any non-uniformity creates room: a frequent event can be given a short codeword.
 
 ## The lower bound
 
@@ -228,7 +228,7 @@ $$
 \Pr(\text{not typical})\ \le\ \frac{k}{\varepsilon^2 n}.
 $$
 
-Both $k$ and $\varepsilon$ are fixed while $n\to\infty$, so this probability tends to zero. This is precisely the tail-bound machinery from earlier lectures: **empirical frequencies converge at rate $1/n$**.
+Both $k$ and $\varepsilon$ are fixed while $n\to\infty$, so this probability tends to zero. This is precisely the tail-bound machinery from earlier lectures: **empirical frequencies converge at rate $\dfrac{1}{n}$**.
 
 ### Step 5: assemble the bound
 
@@ -241,7 +241,7 @@ $$
 \ \ge\ \Pr(\text{typical})\,\mathbb E[L\mid\text{typical}].
 $$
 
-On a typical string, each $n_i/n$ is within $\varepsilon$ of $p_i$. Entropy is continuous in the probability vector, so
+On a typical string, each $\dfrac{n_i}{n}$ is within $\varepsilon$ of $p_i$. Entropy is continuous in the probability vector, so
 
 $$
 \log M=nH\!\left(\frac{n_1}{n},\dots,\frac{n_k}{n}\right)+O(\log n)
@@ -254,7 +254,7 @@ $$
 \mathbb E[L]\ \ge\ \left(1-\frac{k}{\varepsilon^2 n}\right)\Big(nH(p)-O(\varepsilon n)-O(\log n)\Big).
 $$
 
-Let $n\to\infty$ first (removing $k/(\varepsilon^2n)$), then $\varepsilon\to0$:
+Let $n\to\infty$ first (removing $\dfrac{k}{\varepsilon^2n}$), then $\varepsilon\to0$:
 
 $$
 \mathbb E[L]\ \ge\ nH(p)-o(n).
@@ -309,7 +309,7 @@ The next lecture changes the approach. Instead of fixing $n$ and encoding the wh
 - A coding function maps length-$n$ messages to variable-length binary strings and must be injective to be decodable.
 - Entropy $H(p)=-\sum_i p_i\log_2 p_i$ is the asymptotic per-symbol lower bound.
 - The lower bound uses three tools: the uniform-distribution tree lemma, the multinomial plus Stirling, and Chebyshev typicality.
-- The upper bound branches on typicality: $k\log n+\log M'$ when typical, the naive code otherwise, and the latter has probability only $O(k/\varepsilon^2n)$.
+- The upper bound branches on typicality: $k\log n+\log M'$ when typical, the naive code otherwise, and the latter has probability only $O(\dfrac{k}{\varepsilon^2n})$.
 - The result is $\mathbb E[L]=nH(p)\pm o(n)$, i.e. $H(p)$ bits per symbol.
 - The code is optimal but exponentially large; practical schemes use Huffman-type constructions.
 
@@ -321,9 +321,9 @@ Reference answer: This lecture studies **one-shot block coding**: $n$ is fixed, 
 
 Huffman codes handle **streaming, symbol-by-symbol encoding**: the message length is unknown in advance and the receiver must split the bit stream on the fly. If one codeword were a prefix of another, the decoder could not tell where the current codeword ends. Prefix-freeness (equivalently, codewords at leaves of a binary tree) guarantees a unique parsing of every bit stream.
 
-**2. In the example $k=2$, $p=(7/8,1/8)$, $n=2$, verify that the improved code has expected length $87/64$, and explain why large $n$ is still needed to approach entropy.**
+**2. In the example $k=2$, $p=(\dfrac{7}{8},\dfrac{1}{8})$, $n=2$, verify that the improved code has expected length $\dfrac{87}{64}$, and explain why large $n$ is still needed to approach entropy.**
 
-Reference answer: The probabilities are $49/64,7/64,7/64,1/64$ with lengths $1,2,3,3$, so
+Reference answer: The probabilities are $\dfrac{49}{64},\dfrac{7}{64},\dfrac{7}{64},\dfrac{1}{64}$ with lengths $1,2,3,3$, so
 
 $$
 \mathbb E[L]=\frac{49\cdot1+7\cdot2+7\cdot3+1\cdot3}{64}=\frac{87}{64}\approx1.359.
@@ -335,15 +335,15 @@ That is about $0.680$ bits per symbol against an entropy of about $0.544$. The g
 
 Reference answer: Intuitively, compression gains come from giving frequent events short codewords. Under a uniform distribution no symbol is frequent, every symbol is interchangeable, and any shortening forces another codeword to lengthen, so the expected length cannot improve.
 
-Formally, $H(p)=-\sum_i p_i\log p_i$ is maximized on the simplex at $p_i=1/k$, with value $\log_2 k$. Shannon's theorem says the optimal per-symbol length approaches $H$, so maximal entropy means maximal length. The naive code already uses about $\log_2 k$ bits per symbol and therefore attains this bound.
+Formally, $H(p)=-\sum_i p_i\log p_i$ is maximized on the simplex at $p_i=\dfrac{1}{k}$, with value $\log_2 k$. Shannon's theorem says the optimal per-symbol length approaches $H$, so maximal entropy means maximal length. The naive code already uses about $\log_2 k$ bits per symbol and therefore attains this bound.
 
 **4. Why must the lower-bound proof first fix the signature $(n_1,\dots,n_k)$? Why not apply the uniform lemma to the whole message space?**
 
-Reference answer: The distribution over messages is **not uniform** — probabilities differ enormously (in the example, $49/64$ versus $1/64$). The uniform lemma does not apply.
+Reference answer: The distribution over messages is **not uniform** — probabilities differ enormously (in the example, $\dfrac{49}{64}$ versus $\dfrac{1}{64}$). The uniform lemma does not apply.
 
-Conditioning on a signature makes all strings with that signature equally likely, each with probability $p_1^{n_1}\cdots p_k^{n_k}$, so they become $M$ equiprobable objects and the lemma gives $\log M-O(1)$. What remains is to argue that some signature family occurs with high probability — that is typicality, which guarantees $n_i/n\approx p_i$ and hence $\log M\approx nH(p)$.
+Conditioning on a signature makes all strings with that signature equally likely, each with probability $p_1^{n_1}\cdots p_k^{n_k}$, so they become $M$ equiprobable objects and the lemma gives $\log M-O(1)$. What remains is to argue that some signature family occurs with high probability — that is typicality, which guarantees $\dfrac{n_i}{n}\approx p_i$ and hence $\log M\approx nH(p)$.
 
-**5. Derive $\log M=nH(n_1/n,\dots,n_k/n)+O(\log n)$ with Stirling's formula, and identify where $\sum_i n_i=n$ is used.**
+**5. Derive $\log M=nH(\dfrac{n_1}{n},\dots,\dfrac{n_k}{n})+O(\log n)$ with Stirling's formula, and identify where $\sum_i n_i=n$ is used.**
 
 Reference answer:
 
@@ -371,7 +371,7 @@ The $O(\log n)$ comes from the error term in Stirling; the $\sqrt{2\pi n}$ facto
 
 Reference answer: The first is $o(n)$: $k$ is fixed and $\log_2 n$ grows far slower than $n$, so $k\log_2 n=o(n)$ and it fits inside the $nH\pm o(n)$ slack.
 
-The second looks linear, but it is used only on atypical strings, an event of probability $O(k/(\varepsilon^2n))$ by Chebyshev. Multiplying,
+The second looks linear, but it is used only on atypical strings, an event of probability $O(\dfrac{k}{\varepsilon^2n})$ by Chebyshev. Multiplying,
 
 $$
 \frac{k}{\varepsilon^2 n}\cdot n\log_2 k=\frac{k\log_2 k}{\varepsilon^2},

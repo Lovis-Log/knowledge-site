@@ -64,7 +64,7 @@ The denominator is taken from $\mathbb N$, so it is always positive; comparisons
 
 ### Representation and equality
 
-A rational is written as a quotient $m/n$, but the presentation is not unique: $1/2=2/4=3/6$. Two quotients denote the same rational exactly when cross-multiplication agrees:
+A rational is written as a quotient $m/n$, but the presentation is not unique: $\dfrac{1}{2}=\dfrac{2}{4}=\dfrac{3}{6}$. Two quotients denote the same rational exactly when cross-multiplication agrees:
 
 $$
 \frac{m_1}{n_1}=\frac{m_2}{n_2}
@@ -206,7 +206,7 @@ The same argument, with the same skeleton, shows that additive inverses, multipl
 
 - $\mathbb Q$ is a field: addition, multiplication and order satisfy all axioms.
 - $\mathbb N$ is **not**: it does not even contain the additive identity $0$, and most elements have no additive inverse.
-- $\mathbb Z$ is **not**: it comes close but fails on multiplicative inverses. Take $2\in\mathbb Z$; if $u$ satisfied $2u=1$ then $u=1/2$, and $1/2\notin\mathbb Z$.
+- $\mathbb Z$ is **not**: it comes close but fails on multiplicative inverses. Take $2\in\mathbb Z$; if $u$ satisfied $2u=1$ then $u=\dfrac{1}{2}$, and $1/2\notin\mathbb Z$.
 
 The examples show a pattern: $\mathbb N\to\mathbb Z$ adds additive inverses, $\mathbb Z\to\mathbb Q$ adds multiplicative inverses. Each step fills in a missing kind of number.
 
@@ -288,7 +288,7 @@ Nothing in this proof is "obvious": each line invokes a named axiom — additive
 
 **1. Why must both factors change representatives when checking that multiplication is well defined? Why is changing only one not enough?**
 
-Reference answer: Multiplication maps a pair of equivalence classes to a third class, and the formula is written on representatives: $[m_1/n_1]\cdot[p_1/q_1]=[m_1p_1/(n_1q_1)]$. Well definedness requires that any choice of representatives from the two classes gives the same resulting class. Changing one factor only shows independence from the first factor's representative; it says nothing about the second, nor about the case where both change at once. Only when both slots may be replaced freely does the formula define an operation on classes rather than on presentations.
+Reference answer: Multiplication maps a pair of equivalence classes to a third class, and the formula is written on representatives: $[\dfrac{m_1}{n_1}]\cdot[\dfrac{p_1}{q_1}]=[\dfrac{m_1p_1}{n_1q_1}]$. Well definedness requires that any choice of representatives from the two classes gives the same resulting class. Changing one factor only shows independence from the first factor's representative; it says nothing about the second, nor about the case where both change at once. Only when both slots may be replaced freely does the formula define an operation on classes rather than on presentations.
 
 **2. Imitate the proof that the zero element is unique to prove that additive inverses are unique.**
 
@@ -302,7 +302,7 @@ The steps use, in order: $0$ is the identity, $x+v=0$, associativity, $u+x=x+u=0
 
 **3. Why are the integers not a field? Name the axiom that fails and give a counterexample.**
 
-Reference answer: The multiplicative inverse axiom fails. A field requires an inverse for every nonzero element. Take $2\ne0$ in $\mathbb Z$; if $u\in\mathbb Z$ satisfied $2u=1$, then $u=1/2$, which is not an integer. So $2$ has no multiplicative inverse in $\mathbb Z$. ($\mathbb N$ fails even earlier — it lacks the additive identity.)
+Reference answer: The multiplicative inverse axiom fails. A field requires an inverse for every nonzero element. Take $2\ne0$ in $\mathbb Z$; if $u\in\mathbb Z$ satisfied $2u=1$, then $u=\dfrac{1}{2}$, which is not an integer. So $2$ has no multiplicative inverse in $\mathbb Z$. ($\mathbb N$ fails even earlier — it lacks the additive identity.)
 
 **4. Suppose $x<y$ and $z<0$. Prove $xz>yz$ — the inequality reverses.**
 

@@ -292,6 +292,7 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
     entryButton, disabled, authExpired: sync.auth, locations, selectionTooLong,
     opened: Boolean(panel && !disabled),
     open, start,
+    warmup: (element: HTMLElement) => { indexOf(element); },
     resetIndexes: () => { indexes.current = new WeakMap(); },
     clearSelectionNotice: () => setSelectionTooLong(false),
     panel: panel && !disabled ? {

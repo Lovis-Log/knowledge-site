@@ -198,7 +198,7 @@ $$
 \pi_2=q_2\,(1-q_1-q_2-C)=q_2\bigl[(1-q_1-C)-q_2\bigr].
 $$
 
-Using the familiar trick (the optimum of $x(a-x)$ is $a/2$),
+Using the familiar trick (the optimum of $x(a-x)$ is $\dfrac{a}{2}$),
 
 $$
 Q_2^\ast(q_1)=\frac{1-q_1-C}{2}.

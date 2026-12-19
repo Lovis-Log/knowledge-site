@@ -349,7 +349,7 @@ so $\lambda_1=-1$, $\lambda_2=-2$. Both are negative, and the solution decays mo
 
 **5. In the derivation of $e^{At}=Se^{\Lambda t}S^{-1}$, which step uses invertibility of $S$?**
 
-Reference answer: The very first step writes $A=S\Lambda S^{-1}$, which needs $S^{-1}$ to exist — equivalently, $A$ must have $n$ linearly independent eigenvectors. Substituting into the power series gives $(At)^k=S(\Lambda t)^kS^{-1}$, so the adjacent factors $S^{-1}S$ cancel and the series collapses to $S\left(\sum(\Lambda t)^k/k!\right)S^{-1}$. Without diagonalizability there is no such $S$, and one must use Jordan form or another method.
+Reference answer: The very first step writes $A=S\Lambda S^{-1}$, which needs $S^{-1}$ to exist — equivalently, $A$ must have $n$ linearly independent eigenvectors. Substituting into the power series gives $(At)^k=S(\Lambda t)^kS^{-1}$, so the adjacent factors $S^{-1}S$ cancel and the series collapses to $S\left(\sum\dfrac{(\Lambda t)^k}{k!}\right)S^{-1}$. Without diagonalizability there is no such $S$, and one must use Jordan form or another method.
 
 ## How this connects
 

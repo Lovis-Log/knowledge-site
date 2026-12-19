@@ -66,8 +66,8 @@ One confusion is worth heading off: **this surface is not the temperature map of
 
 With two inputs come two rates:
 
-- **The partial in $x$**, $\partial T/\partial x$: how fast temperature changes as you move along the rod. Geometrically, the slope of the surface sliced parallel to the $x$-axis.
-- **The partial in $t$**, $\partial T/\partial t$: how fast one fixed point changes with time. The slope of the surface sliced parallel to the time axis.
+- **The partial in $x$**, $\dfrac{\partial T}{\partial x}$: how fast temperature changes as you move along the rod. Geometrically, the slope of the surface sliced parallel to the $x$-axis.
+- **The partial in $t$**, $\dfrac{\partial T}{\partial t}$: how fast one fixed point changes with time. The slope of the surface sliced parallel to the time axis.
 
 Each tells only part of the story, hence **partial** derivatives. The notation swaps $\mathrm{d}$ for a curly $\partial$.
 
@@ -198,7 +198,7 @@ It is the multivariable version of the second derivative, and the intuition carr
 
 - When the object of study is a whole function rather than a few numbers, partial differential equations take over.
 - Temperature is $T(x,t)$; the input space is space × time. Do not confuse it with a temperature map of a two-dimensional body.
-- $\partial T/\partial x$ and $\partial T/\partial t$ each describe part of the change, hence "partial".
+- $\dfrac{\partial T}{\partial x}$ and $\dfrac{\partial T}{\partial t}$ each describe part of the change, hence "partial".
 - The heat equation $\partial_t T=\alpha\,\partial_x^2 T$ says the time rate of change is proportional to the second spatial derivative.
 - The discrete intuition: every point drifts toward the average of its two neighbours.
 - The second difference $T_1-2T_2+T_3$ is twice "neighbours' average minus itself", and becomes the second derivative in the continuum limit.
@@ -211,11 +211,11 @@ It is the multivariable version of the second derivative, and the intuition carr
 
 **1. Why does temperature need two inputs, and what is lost by writing only $T(x)$?**
 
-Reference answer: temperature varies both with position and with time. Writing $T(x)$ describes the distribution at one frozen instant — a snapshot with no way to express how it evolves. Only $T(x,t)$ captures both "different points differ right now" and "one point differs across time", and the heat equation is a statement about $\partial T/\partial t$, which is meaningless without a time variable.
+Reference answer: temperature varies both with position and with time. Writing $T(x)$ describes the distribution at one frozen instant — a snapshot with no way to express how it evolves. Only $T(x,t)$ captures both "different points differ right now" and "one point differs across time", and the heat equation is a statement about $\dfrac{\partial T}{\partial t}$, which is meaningless without a time variable.
 
-**2. Explain the difference between $\partial T/\partial x$ and $\partial T/\partial t$, and why each is only partial information.**
+**2. Explain the difference between $\dfrac{\partial T}{\partial x}$ and $\dfrac{\partial T}{\partial t}$, and why each is only partial information.**
 
-Reference answer: $\partial T/\partial x$ holds time fixed and looks along the rod, measuring how much temperature changes over a small step in space. $\partial T/\partial t$ holds position fixed and looks along time, measuring how fast one point changes. Both are slopes of the same surface sliced in one direction; neither determines the surface by itself, which is why they are called partial derivatives.
+Reference answer: $\dfrac{\partial T}{\partial x}$ holds time fixed and looks along the rod, measuring how much temperature changes over a small step in space. $\dfrac{\partial T}{\partial t}$ holds position fixed and looks along time, measuring how fast one point changes. Both are slopes of the same surface sliced in one direction; neither determines the surface by itself, which is why they are called partial derivatives.
 
 **3. Three neighbouring points have temperatures $T_1=10$, $T_2=6$, $T_3=10$. Does the middle point warm or cool? What if $T_1=2$, $T_2=6$, $T_3=10$?**
 

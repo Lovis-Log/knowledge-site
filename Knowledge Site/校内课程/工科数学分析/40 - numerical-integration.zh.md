@@ -39,7 +39,7 @@ $$
 
 矩形法即为用阶梯函数去逼近被积函数 $f(x)$。
 
-![矩形法：用左端点为高的阶梯形矩形逼近曲线下方的面积](/images/campus-mathematical-analysis/lecture29-p03-rectangle-rule.png)
+![矩形法：用左端点为高的阶梯形矩形逼近曲线下方的面积](/images/campus-mathematical-analysis/lecture29-p03-rectangle-rule.webp)
 
 *图 1：每个小区间 $[x_{i-1},x_i]$ 上取左端点的高 $y_{i-1}=f(x_{i-1})$，用矩形面积 $h y_{i-1}$ 代替该段上的曲边梯形面积。*
 
@@ -70,7 +70,7 @@ $$
 
 梯形法即为用折线函数去逼近被积函数 $f(x)$。
 
-![梯形法：用相邻端点连成的折线下的梯形逼近曲线下方的面积](/images/campus-mathematical-analysis/lecture29-p04-trapezoid-rule.png)
+![梯形法：用相邻端点连成的折线下的梯形逼近曲线下方的面积](/images/campus-mathematical-analysis/lecture29-p04-trapezoid-rule.webp)
 
 *图 2：在每个小区间上用连接 $(x_{i-1},y_{i-1})$、$(x_i,y_i)$ 的直线段代替曲线，每段下方是梯形。*
 
@@ -97,7 +97,7 @@ $$
 
 小区间 $[x_{2(i-1)},x_{2i}]$ 上的积分用以抛物线为顶的曲边梯形面积近似。如图所示，过曲线 $y=f(x)$ 上的相邻三点 $M_0,M_1,M_2$ 作一条抛物线（图中虚线）。
 
-![辛普森法：每两个相邻小区间上用一条抛物线逼近曲线](/images/campus-mathematical-analysis/lecture29-p05-simpson-rule.png)
+![辛普森法：每两个相邻小区间上用一条抛物线逼近曲线](/images/campus-mathematical-analysis/lecture29-p05-simpson-rule.webp)
 
 *图 3：把相邻两个小区间合为一组，过三个相邻分点作抛物线，每段用抛物线下方面积代替曲边梯形面积。*
 
@@ -166,11 +166,11 @@ $$
 
 > **补充说明**：这里 $n=2$ 表示把 $[0,1]$ 分成 $2n=4$ 个等份，步长 $h=\dfrac14$，所以公式前的系数是 $\dfrac{b-a}{6n}=\dfrac{1}{12}$。逐项核对：
 > $$
-> y_0=1,\quad y_1=\frac{1}{1+(1/4)^2}=\frac{16}{17}\approx0.941176,\quad
-> y_2=\frac{1}{1+(1/2)^2}=0.8,
+> y_0=1,\quad y_1=\frac{1}{1+(\frac{1}{4})^2}=\frac{16}{17}\approx0.941176,\quad
+> y_2=\frac{1}{1+(\frac{1}{2})^2}=0.8,
 > $$
 > $$
-> y_3=\frac{1}{1+(3/4)^2}=\frac{16}{25}=0.64,\quad
+> y_3=\frac{1}{1+(\frac{3}{4})^2}=\frac{16}{25}=0.64,\quad
 > y_4=\frac{1}{2}=0.5.
 > $$
 > 加权和 $=1+0.5+4(0.941176+0.64)+2(0.8)=1.5+6.324704+1.6=9.424704$，除以 $12$ 得 $\dfrac{\pi}{4}\approx0.785392$，从而 $\pi\approx3.141568\approx3.1416$。与真值 $3.14159265\cdots$ 相比误差约 $2.5\times10^{-5}$，只用了 $4$ 个小区间就到小数点后四位，体现了 $O(h^4)$ 的高精度。

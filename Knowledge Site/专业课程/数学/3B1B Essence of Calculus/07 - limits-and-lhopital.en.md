@@ -22,7 +22,7 @@ Three things need shoring up:
 
 1. Is the series' talk of "nudging the input by a small $dx$" the same as the textbook definition with a $\lim$ in it?
 2. What does "as $h$ approaches 0" actually mean? How do mathematicians say it without ambiguity?
-3. When a ratio evaluates to $0/0$, is there a systematic way through?
+3. When a ratio evaluates to $\dfrac{0}{0}$, is there a systematic way through?
 
 The answers: yes, it is the same thing; the ε-δ language; and yes, L'Hôpital's rule.
 
@@ -32,13 +32,13 @@ The answers: yes, it is the same thing; the ε-δ language; and yes, L'Hôpital'
 | --- | --- |
 | 1:22 | The formal definition: $\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}$ |
 | 2:25 | Why textbooks write $h$ rather than $dx$ |
-| 4:53 | ε-δ: starting from a $0/0$ example |
+| 4:53 | ε-δ: starting from a $\dfrac{0}{0}$ example |
 | 5:28 | $\frac{(2+h)^3-8}{h}$ has a hole at $h=0$ |
 | 6:30 | Shrinking the input range shrinks the output range |
 | 7:06 | A counterexample: a jump function approaching different values |
 | 8:46 | The formal ε-δ statement |
 | 10:09 | L'Hôpital: $\frac{\sin \pi x}{x^2-1}$ at $x=1$ |
-| 13:50 | First-order changes divided, $dx$ cancels, giving $-\pi/2$ |
+| 13:50 | First-order changes divided, $dx$ cancels, giving $-\dfrac{\pi}{2}$ |
 | 15:37 | The general form: the limit is the ratio of derivatives |
 
 ## A limit is nothing new
@@ -57,7 +57,7 @@ Recall the derivative. Given $f(x)$, find its derivative at, say, $x=2$:
 
 1. Nudge the input, call it $dx$;
 2. Look at the change in output, $df = f(2+dx) - f(2)$;
-3. Form the ratio $df/dx$ — the slope of the secant between two points on the graph.
+3. Form the ratio $\dfrac{df}{dx}$ — the slope of the secant between two points on the graph.
 
 That ratio is almost the derivative. The real thing is
 
@@ -71,7 +71,7 @@ That is the formal definition printed in every calculus textbook.
 
 Textbooks almost never write $dx$ here; they switch to another letter, usually $h$ or $\Delta x$.
 
-The reason is worth spelling out: **the lowercase $d$ already announces an intention to take a limit**. Writing $df/dx$ is shorthand, and hidden inside it is the move "as $dx \to 0$."
+The reason is worth spelling out: **the lowercase $d$ already announces an intention to take a limit**. Writing $\dfrac{df}{dx}$ is shorthand, and hidden inside it is the move "as $dx \to 0$."
 
 Inside a $\lim$ expression, by contrast, $h$ must be treated as an **ordinary, non-zero, finitely small number** — $0.001$, say. It is not "a quantity tending to zero"; it is a number. What tends to zero is the whole limiting process, not $h$ itself.
 
@@ -88,7 +88,7 @@ He argues for a third: **treat $dx$ as a concrete, finitely small nudge, and alw
 
 This is not a dodge. Every formula the series derived in that language translates into the formal limit definition — the two say the same thing, one in intuition and one in symbols.
 
-## The $0/0$ hole: a concrete function
+## The $\dfrac{0}{0}$ hole: a concrete function
 
 Now the second question: what does "approach" mean?
 
@@ -100,7 +100,7 @@ $$
 
 This is exactly the expression that appears when you unwind the definition of the derivative of $x^3$ at $x=2$. But treat it first as any old function of $h$.
 
-Its graph is a tidy parabola (a cubic over a linear gives a quadratic). Yet at $h=0$ there is a hole: substituting gives $0/0$, undefined. Graphs usually mark such a hole with an open circle.
+Its graph is a tidy parabola (a cubic over a linear gives a quadratic). Yet at $h=0$ there is a hole: substituting gives $\dfrac{0}{0}$, undefined. Graphs usually mark such a hole with an open circle.
 
 Note: **the function is undefined at $h=0$ but defined arbitrarily close to it.** That is exactly the region a limit cares about.
 
@@ -164,7 +164,7 @@ $$
 \frac{\sin \pi x}{x^2 - 1} .
 $$
 
-Substitute $x=1$: the numerator is $\sin \pi = 0$ and the denominator is $1-1=0$. Another $0/0$, another hole.
+Substitute $x=1$: the numerator is $\sin \pi = 0$ and the denominator is $1-1=0$. Another $\dfrac{0}{0}$, another hole.
 
 Plugging in $x = 1.00001$ gives roughly $-1.57$. But how do you know the exact value?
 
@@ -200,9 +200,9 @@ $$
 = -\frac{\pi}{2} .
 $$
 
-The $dx$ cancels and $-\pi/2$ remains. And because both approximations improve as $dx$ shrinks, this ratio is the **exact limit**, not an estimate.
+The $dx$ cancels and $-\dfrac{\pi}{2}$ remains. And because both approximations improve as $dx$ shrinks, this ratio is the **exact limit**, not an estimate.
 
-Check: $-\pi/2 \approx -1.5708$, consistent with the $-1.57$ found at $x = 1.00001$.
+Check: $-\dfrac{\pi}{2} \approx -1.5708$, consistent with the $-1.57$ found at $x = 1.00001$.
 
 ### The general form
 
@@ -226,13 +226,13 @@ $$
 \lim_{x\to a}\frac{f(x)}{g(x)} = \frac{f'(a)}{g'(a)} .
 $$
 
-That is **L'Hôpital's rule**: for a $0/0$ limit, differentiate numerator and denominator separately and substitute the troublesome point.
+That is **L'Hôpital's rule**: for a $\dfrac{0}{0}$ limit, differentiate numerator and denominator separately and substitute the troublesome point.
 
 A historical footnote: the rule was discovered by Johann Bernoulli. L'Hôpital was a wealthy nobleman who paid Bernoulli for the rights to some of his mathematical discoveries, so the name went to the patron.
 
 ## L'Hôpital cannot discover derivative formulas
 
-A natural thought: the definition of the derivative is itself a $0/0$ limit, so could L'Hôpital's rule compute it and thereby "discover" new derivative formulas?
+A natural thought: the definition of the derivative is itself a $\dfrac{0}{0}$ limit, so could L'Hôpital's rule compute it and thereby "discover" new derivative formulas?
 
 No — using the rule requires knowing the derivative of the numerator, and the numerator is precisely the function you are trying to differentiate. That is circular.
 
@@ -245,14 +245,14 @@ The limitation is actually good news: **there is no mechanical procedure for der
 - Textbooks use $h$ rather than $dx$ to stress this: the lowercase $d$ already implies taking a limit.
 - A limit exists when shrinking the input range shrinks the output range, whose width can be made arbitrarily small.
 - The ε-δ definition turns that into a quantified statement: for every $\varepsilon$ there is a $\delta$ such that inputs within $\delta$ of $a$ give outputs within $\varepsilon$ of $L$.
-- L'Hôpital's rule: a $0/0$ limit equals the ratio of the derivatives at that point, because both local linearisations are proportional to $dx$ and the ratio cancels it.
+- L'Hôpital's rule: a $\dfrac{0}{0}$ limit equals the ratio of the derivatives at that point, because both local linearisations are proportional to $dx$ and the ratio cancels it.
 - L'Hôpital cannot derive derivative formulas; that would be circular.
 
 ## Check your understanding
 
 **1. Why does the formal definition use $h$ instead of $dx$?**
 
-Answer: because the lowercase $d$ already carries the intention of taking a limit, so $df/dx$ is shorthand. Inside a $\lim$ expression the quantity must be an ordinary, non-zero, finitely small number such as $0.001$. A different letter makes it explicit that it is neither infinitesimal nor "a quantity in the act of becoming zero" — what tends to zero is the whole limiting process. It also heads off the meaningless question of whether $dx$ is zero.
+Answer: because the lowercase $d$ already carries the intention of taking a limit, so $\dfrac{df}{dx}$ is shorthand. Inside a $\lim$ expression the quantity must be an ordinary, non-zero, finitely small number such as $0.001$. A different letter makes it explicit that it is neither infinitesimal nor "a quantity in the act of becoming zero" — what tends to zero is the whole limiting process. It also heads off the meaningless question of whether $dx$ is zero.
 
 **2. State in ε-δ language what $\lim_{h\to 0}\frac{(2+h)^3-8}{h}=12$ means.**
 

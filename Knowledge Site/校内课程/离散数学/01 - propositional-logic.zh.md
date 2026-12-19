@@ -255,11 +255,11 @@ $$
 
 逻辑联结词可以直接对应数字电路中的门：$\neg$ 用非门实现，$\land$ 用与门实现，$\lor$ 用或门实现。
 
-![非门、与门、或门的电路符号](/images/campus-discrete-mathematics/ch01-logic-gates.png)
+![非门、与门、或门的电路符号](/images/campus-discrete-mathematics/ch01-logic-gates.webp)
 
 例如命题公式 $G\Leftrightarrow(p\lor q)\land\neg p$ 的电路实现如下：$p,q$ 先经过或门得到 $p\lor q$，$p$ 同时经过非门得到 $\neg p$，两路再经过与门得到 $G$。
 
-![公式 $G\Leftrightarrow(p\lor q)\land\neg p$ 的逻辑电路](/images/campus-discrete-mathematics/ch01-formula-circuit.png)
+![公式 $G\Leftrightarrow(p\lor q)\land\neg p$ 的逻辑电路](/images/campus-discrete-mathematics/ch01-formula-circuit.webp)
 
 在布尔检索中，AND 用于匹配同时包含两个检索项的记录，OR 用于匹配至少包含一个检索项的记录，NOT 用于排除某个检索项。把自然语言命题翻译成由命题变量和联结词组成的表达式，是进行判断和推理的基础。
 
@@ -517,7 +517,7 @@ $$
 
 **例（电路化简）** 对于下图所示的逻辑电路，能否用更简单的电路实现同一逻辑关系？
 
-![原逻辑电路](/images/campus-discrete-mathematics/ch01-circuit-original.png)
+![原逻辑电路](/images/campus-discrete-mathematics/ch01-circuit-original.webp)
 
 **解** 由电路结构，输出为
 $$
@@ -547,7 +547,7 @@ F\Leftrightarrow p\lor\neg q,
 $$
 只需一个或门和一个非门：
 
-![化简后的逻辑电路](/images/campus-discrete-mathematics/ch01-circuit-simplified.png)
+![化简后的逻辑电路](/images/campus-discrete-mathematics/ch01-circuit-simplified.webp)
 
 ### 1.3.3 全功能联结词集
 
@@ -589,7 +589,7 @@ $$
 
 只用一个 $\uparrow$ 或 $\downarrow$，就可以实现 $\neg,\land,\lor,\to,\leftrightarrow$ 所表示的全部逻辑关系。在数字电子技术中，只用与非门或者或非门组成的电路就可以实现任何逻辑运算。
 
-![与非门和或非门](/images/campus-discrete-mathematics/ch01-nand-nor-gates.png)
+![与非门和或非门](/images/campus-discrete-mathematics/ch01-nand-nor-gates.webp)
 
 **例** 用只有一种与非门的逻辑电路实现 $F\Leftrightarrow(p\land q)\lor(\neg p\land\neg q)\lor(p\land\neg q)$。
 
@@ -607,7 +607,7 @@ $$
 
 最后一步中 $p\uparrow p\Leftrightarrow\neg p$，再用一次与非得到 $\neg(\neg p\land q)$。对应电路如下：
 
-![仅用与非门实现的电路](/images/campus-discrete-mathematics/ch01-nand-circuit.png)
+![仅用与非门实现的电路](/images/campus-discrete-mathematics/ch01-nand-circuit.webp)
 
 ### 1.3.4 对偶式
 
@@ -1035,7 +1035,7 @@ $$
 
 对应电路为：
 
-![三人表决器电路](/images/campus-discrete-mathematics/ch01-voting-circuit.png)
+![三人表决器电路](/images/campus-discrete-mathematics/ch01-voting-circuit.webp)
 
 #### 应用：选派方案
 

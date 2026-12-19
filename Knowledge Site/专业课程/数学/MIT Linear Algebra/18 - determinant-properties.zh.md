@@ -208,7 +208,7 @@ $$
 
 **4. 若 $\det A=2$，求 $\det(A^{-1})$ 与 $\det(A^2)$。**
 
-参考答案：由 $\det(AB)=\det A\det B$，取 $B=A^{-1}$ 得 $\det I=1=\det A\cdot\det(A^{-1})$，所以 $\det(A^{-1})=1/2$。同理 $\det(A^2)=(\det A)^2=4$。
+参考答案：由 $\det(AB)=\det A\det B$，取 $B=A^{-1}$ 得 $\det I=1=\det A\cdot\det(A^{-1})$，所以 $\det(A^{-1})=\dfrac{1}{2}$。同理 $\det(A^2)=(\det A)^2=4$。
 
 **5. 性质 10 为什么能说明「列交换也变号」？**
 

@@ -71,7 +71,7 @@ Those two families are all of them. Every other vector is turned off its line.
 
 There is no essential difference between stretching and squashing, and none between positive and negative.
 
-An eigenvalue of $-1/2$ means the vector is flipped and then squashed to half its length.
+An eigenvalue of $-\dfrac{1}{2}$ means the vector is flipped and then squashed to half its length.
 
 What matters is not the factor but the fact that **it stays on its span without being turned off it**.
 

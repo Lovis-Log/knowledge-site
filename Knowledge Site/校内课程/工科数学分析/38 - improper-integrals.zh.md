@@ -57,7 +57,7 @@ $$
 
 曲线 $y=\dfrac1{x^2}$ 在区间 $[1,+\infty)$ 上下方图形具有有限的面积。
 
-![曲线 y=1/x² 在区间 1 到正无穷下方围成的阴影区域](/images/campus-mathematical-analysis/lecture26-p03-infinite-area.png)
+![曲线 y=1/x² 在区间 1 到正无穷下方围成的阴影区域](/images/campus-mathematical-analysis/lecture26-p03-infinite-area.webp)
 
 *图 1：曲线 $y=\dfrac1{x^2}$ 与 $x$ 轴在 $[1,+\infty)$ 上围成的无界区域，面积却是有限的，等于 $\displaystyle\int_1^{+\infty}\frac{\mathrm dx}{x^2}=1$。*
 
@@ -145,7 +145,7 @@ W_h=\int_R^{R+h}k\frac{Mm}{r^2}\,\mathrm dr,\qquad
 W=\int_R^{+\infty}k\frac{Mm}{r^2}\,\mathrm dr.
 $$
 
-![地球与火箭：r 从地心量起，火箭由 A 上升到 B](/images/campus-mathematical-analysis/lecture26-p08-gravity-work.png)
+![地球与火箭：r 从地心量起，火箭由 A 上升到 B](/images/campus-mathematical-analysis/lecture26-p08-gravity-work.webp)
 
 *图 2：坐标 $r$ 从地球中心 $O$ 量起，$R$ 是地球半径；火箭从 $A$ 到 $B$，离地高度为 $h$ 时 $r=R+h$。*
 
@@ -370,11 +370,11 @@ $$
 >
 > 性质 3 的换元：令 $x=u^2$，则 $\mathrm du=\dfrac{\mathrm dx}{2\sqrt x}$，且
 > $$
-> u^t\,\mathrm du=x^{t/2}\cdot\frac{\mathrm dx}{2x^{1/2}}=\frac12x^{(t-1)/2}\,\mathrm dx.
+> u^t\,\mathrm du=x^{\frac{t}{2}}\cdot\frac{\mathrm dx}{2x^{\frac{1}{2}}}=\frac12x^{\frac{t-1}{2}}\,\mathrm dx.
 > $$
-> 指数 $(t-1)/2$ 比 Γ 函数中的 $p-1$ 对应 $p=(t+1)/2$，故得 $\frac12\Gamma\!\left(\frac{t+1}{2}\right)$。要求 $t>-1$ 正是要求 $p>0$。
+> 指数 $\dfrac{t-1}{2}$ 比 Γ 函数中的 $p-1$ 对应 $p=\dfrac{t+1}{2}$，故得 $\frac12\Gamma\!\left(\frac{t+1}{2}\right)$。要求 $t>-1$ 正是要求 $p>0$。
 >
-> 性质 4 中取 $t=0$ 得 $\displaystyle\int_0^{+\infty}e^{-u^2}\,\mathrm du=\frac12\Gamma\!\left(\frac12\right)$，乘以 $2$ 即 $\Gamma\!\left(\frac12\right)=2\int_0^{+\infty}e^{-u^2}\,\mathrm du=\sqrt\pi$。由此也得到概率积分 $\displaystyle\int_0^{+\infty}e^{-u^2}\,\mathrm du=\frac{\sqrt\pi}{2}$。而 $\Gamma(3/2)=\frac12\Gamma(1/2)=\frac{\sqrt\pi}{2}$，例 4.8 马上会用到。
+> 性质 4 中取 $t=0$ 得 $\displaystyle\int_0^{+\infty}e^{-u^2}\,\mathrm du=\frac12\Gamma\!\left(\frac12\right)$，乘以 $2$ 即 $\Gamma\!\left(\frac12\right)=2\int_0^{+\infty}e^{-u^2}\,\mathrm du=\sqrt\pi$。由此也得到概率积分 $\displaystyle\int_0^{+\infty}e^{-u^2}\,\mathrm du=\frac{\sqrt\pi}{2}$。而 $\Gamma(\dfrac{3}{2})=\frac12\Gamma(\dfrac{1}{2})=\frac{\sqrt\pi}{2}$，例 4.8 马上会用到。
 
 ## 一个重要无界函数积分：B 函数
 
@@ -407,7 +407,7 @@ $$
 **解**
 $$
 \int_0^1\sqrt{x-x^2}\,\mathrm dx
-=\int_0^1 x^{1/2}(1-x)^{1/2}\,\mathrm dx
+=\int_0^1 x^{\frac{1}{2}}(1-x)^{\frac{1}{2}}\,\mathrm dx
 =\mathrm B\!\left(\frac32,\frac32\right).
 $$
 由 B 函数与 Γ 函数关系，以及 Γ 函数性质，得
@@ -418,19 +418,19 @@ $$
 =\frac{\pi}{8}.
 $$
 
-![圆 (x-1/2)²+y²=1/4 的上半部分，即曲线 y=√(x-x²)](/images/campus-mathematical-analysis/lecture26-p21-beta-semicircle.png)
+![圆 (x-1/2)²+y²=1/4 的上半部分，即曲线 y=√(x-x²)](/images/campus-mathematical-analysis/lecture26-p21-beta-semicircle.webp)
 
 *图 3：$y=\sqrt{x-x^2}$ 的图像是圆心在 $\left(\frac12,0\right)$、半径为 $\frac12$ 的上半圆。*
 
-> **补充说明**：$\Gamma(3/2)=\frac12\Gamma(1/2)=\frac{\sqrt\pi}{2}$，$\Gamma(3)=2\Gamma(2)=2!=2$，所以
+> **补充说明**：$\Gamma(\dfrac{3}{2})=\frac12\Gamma(\dfrac{1}{2})=\frac{\sqrt\pi}{2}$，$\Gamma(3)=2\Gamma(2)=2!=2$，所以
 > $$
 > \mathrm B\!\left(\frac32,\frac32\right)
-> =\frac{(\sqrt\pi/2)^2}{2}=\frac{\pi}{8}.
+> =\frac{(\frac{\sqrt\pi}{2})^2}{2}=\frac{\pi}{8}.
 > $$
 > 几何上也能验证：$y=\sqrt{x-x^2}$ 满足 $\left(x-\frac12\right)^2+y^2=\frac14$（$y\ge0$），是半径为 $\frac12$ 的上半圆，面积 $\frac12\pi\left(\frac12\right)^2=\frac{\pi}{8}$。这与 B 函数的结果一致，可作为计算的检验。
 
 ## 课堂小结
 
-> **关键结论**：反常积分分两类——无穷区间上的积分与无界函数的积分，混合型要拆段处理。判别收敛靠考察截断后定积分的极限。$\displaystyle\int_1^{+\infty}\frac{\mathrm dx}{x^p}$ 在 $p>1$ 时收敛，$\displaystyle\int_a^b\frac{\mathrm dx}{(x-a)^p}$ 在 $p<1$ 时收敛。Γ 函数满足 $\Gamma(p+1)=p\Gamma(p)$、$\Gamma(n+1)=n!$、$\Gamma(1/2)=\sqrt\pi$，B 函数满足 $\mathrm B(m,n)=\dfrac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)}$。
+> **关键结论**：反常积分分两类——无穷区间上的积分与无界函数的积分，混合型要拆段处理。判别收敛靠考察截断后定积分的极限。$\displaystyle\int_1^{+\infty}\frac{\mathrm dx}{x^p}$ 在 $p>1$ 时收敛，$\displaystyle\int_a^b\frac{\mathrm dx}{(x-a)^p}$ 在 $p<1$ 时收敛。Γ 函数满足 $\Gamma(p+1)=p\Gamma(p)$、$\Gamma(n+1)=n!$、$\Gamma(\dfrac{1}{2})=\sqrt\pi$，B 函数满足 $\mathrm B(m,n)=\dfrac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)}$。
 
 > **易错点**：奇点在区间内部时必须从奇点处拆成两段分别判别，不能利用对称性抵消；$(-\infty,+\infty)$ 上的积分要求两侧各自收敛；使用递推公式 $\Gamma(p+1)=p\Gamma(p)$ 时需 $p>0$。

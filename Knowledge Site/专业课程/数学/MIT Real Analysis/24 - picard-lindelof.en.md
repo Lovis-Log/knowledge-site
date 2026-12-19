@@ -175,7 +175,7 @@ d(x,T^k x)
 \end{aligned}
 $$
 
-The last step is the geometric series: since $c<1$, $\sum_{j=0}^{\infty}c^j=1/(1-c)$, and partial sums do not exceed it.
+The last step is the geometric series: since $c<1$, $\sum_{j=0}^{\infty}c^j=\dfrac{1}{1-c}$, and partial sums do not exceed it.
 
 Combining,
 
@@ -327,8 +327,8 @@ $$
 Each choice has a job:
 
 - $1$: ensures $[-\delta_0,\delta_0]\subset[-1,1]$, so that the bound $L_2$ for $g$ applies;
-- $1/(L_1+1)$: ensures $\delta_0L_1<1$;
-- $1/(L_2+1)$: ensures $\delta_0L_2<1$.
+- $\dfrac{1}{L_1+1}$: ensures $\delta_0L_1<1$;
+- $\dfrac{1}{L_2+1}$: ensures $\delta_0L_2<1$.
 
 The $+1$ in the denominators only guards against dividing by zero when $L_1$ or $L_2$ vanishes, and it makes the inequalities strict.
 
@@ -444,7 +444,7 @@ $$
 \le \delta M\,d(y_1,y_2).
 $$
 
-Since $\delta\le1/(2M+1)$,
+Since $\dfrac{\delta\le1}{2M+1}$,
 
 $$
 \delta M\le\frac{M}{2M+1}<\frac12 .
@@ -462,9 +462,9 @@ $$
 d\bigl(T(y_1),T(y_2)\bigr)\le\frac12\,d(y_1,y_2).
 $$
 
-So $c=1/2$ works, strictly less than $1$. $\square$
+So $c=\dfrac{1}{2}$ works, strictly less than $1$. $\square$
 
-Note: the lecture reached this point just as time ran out; the final step $\delta M\le\tfrac12$ is completed at the start of the next lecture using the same estimate. Here the two halves are written together. The next lecture writes $M$ as $L$ and takes $\delta=1/(2L)$, with the same effect.
+Note: the lecture reached this point just as time ran out; the final step $\delta M\le\tfrac12$ is completed at the start of the next lecture using the same estimate. Here the two halves are written together. The next lecture writes $M$ as $L$ and takes $\delta=\dfrac{1}{2L}$, with the same effect.
 
 ## Conclusion
 
@@ -472,7 +472,7 @@ Assembling the pieces:
 
 1. $B_R$ is a closed subset of the complete space $C([-\delta,\delta])$ (uniform convergence preserves $|y|\le R$: $|y(x)|=\lim_n|y_n(x)|\le R$), hence complete.
 2. $T:B_R\to B_R$.
-3. $T$ is a contraction on $B_R$ with constant $1/2$.
+3. $T$ is a contraction on $B_R$ with constant $\dfrac{1}{2}$.
 4. By the contraction mapping theorem, $T$ has a unique fixed point $y$.
 5. Fixed points are exactly solutions of the ODE.
 
@@ -487,7 +487,7 @@ What is proved is uniqueness "inside one small ball". If two solutions are defin
 - Completeness supplies the limit; contraction supplies the Cauchy property and continuity of $T$.
 - Solutions of the ODE are exactly fixed points of the integral operator $T$.
 - $T$ is not a contraction on all continuous functions and must be restricted to a closed ball.
-- The constants $R=|a|+2$ and $\delta_0=\min(1,1/(L_1+1),1/(L_2+1))$ make $T$ map the ball into itself; $\delta=\min(\delta_0,1/(2M+1))$ makes it a contraction with constant $1/2$.
+- The constants $R=|a|+2$ and $\delta_0=\min(1,\dfrac{1}{L_1+1},\dfrac{1}{L_2+1})$ make $T$ map the ball into itself; $\delta=\min(\delta_0,\dfrac{1}{2M+1})$ makes it a contraction with constant $\dfrac{1}{2}$.
 
 ## Comprehension check
 
@@ -497,7 +497,7 @@ Reference answer: If $x,y$ are fixed points, then $d(x,y)=d(Tx,Ty)\le c\,d(x,y)$
 
 **2. Why is the iteration $(T^n x)$ Cauchy? Where does $c^n$ come from?**
 
-Reference answer: Iterating the contraction $n$ times at the level of maps gives $d(T^n x,T^n(T^k x))\le c^n d(x,T^k x)$; each use of the contraction pulls out one factor $c$, and $n$ uses give $c^n$. Then $d(x,T^k x)$ is split by the triangle inequality into $k$ consecutive differences, each bounded by $c^j d(x,Tx)$, and the sum is dominated by the geometric series $d(x,Tx)/(1-c)$. Hence $d(T^n x,T^{n+k}x)\le c^n d(x,Tx)/(1-c)$, independent of $k$ and tending to $0$ with $n$, which is the Cauchy condition.
+Reference answer: Iterating the contraction $n$ times at the level of maps gives $d(T^n x,T^n(T^k x))\le c^n d(x,T^k x)$; each use of the contraction pulls out one factor $c$, and $n$ uses give $c^n$. Then $d(x,T^k x)$ is split by the triangle inequality into $k$ consecutive differences, each bounded by $c^j d(x,Tx)$, and the sum is dominated by the geometric series $\dfrac{d(x,Tx)}{1-c}$. Hence $d(T^n x,T^{n+k}x)\le \dfrac{c^n d(x,Tx)}{1-c}$, independent of $k$ and tending to $0$ with $n$, which is the Cauchy condition.
 
 **3. Why is $T$ not a contraction on the whole space of continuous functions? What does restricting to a closed ball fix?**
 
@@ -505,7 +505,7 @@ Reference answer: The contraction estimate needs $|f(y_1(s))-f(y_2(s))|\le M|y_1
 
 **4. What jobs do the $2$ in $R=|a|+2$ and the $+1$ in the denominators of $\delta_0$ do?**
 
-Reference answer: The $2$ is slack for the two integral terms: the estimate gives $|Ty(x)|\le|a|+\delta_0L_1+\delta_0L_2$ with $\delta_0L_1<1$ and $\delta_0L_2<1$, so the two terms total strictly less than $2$ and $|Ty(x)|<R$, keeping the map inside the ball. The $+1$ in the denominators does two things: it avoids division by zero when $L_1$ or $L_2$ vanishes, and it turns $\delta_0L_i\le L_i/(L_i+1)$ into a strict inequality below $1$.
+Reference answer: The $2$ is slack for the two integral terms: the estimate gives $|Ty(x)|\le|a|+\delta_0L_1+\delta_0L_2$ with $\delta_0L_1<1$ and $\delta_0L_2<1$, so the two terms total strictly less than $2$ and $|Ty(x)|<R$, keeping the map inside the ball. The $+1$ in the denominators does two things: it avoids division by zero when $L_1$ or $L_2$ vanishes, and it turns $\delta_0L_i\le \dfrac{L_i}{L_i+1}$ into a strict inequality below $1$.
 
 **5. Why must the ball be closed rather than open?**
 

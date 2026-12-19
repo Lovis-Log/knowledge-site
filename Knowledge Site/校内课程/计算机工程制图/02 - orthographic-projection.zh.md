@@ -30,7 +30,7 @@ sources:
 | 2.5 | 平面的投影（各类位置平面、面上的点与线） |
 | **2.6** | **作图方法与例题** |
 
-![本章结构](/course-materials/campus-engineering-drawing/figures/img_20261028_112944_1hd1q4pb.png)
+![本章结构](/course-materials/campus-engineering-drawing/figures/img_20261028_112944_1hd1q4pb.webp)
 
 > **本节要点**：二维的图纸 ← 要「忠实反映」三维物体 → 靠**正投影** （平行、垂直投射，不受距离影响）；一个方向不够 → 加建成**三面投影体系**；再把这套规则落到最基本的几何元素**点 → 线 → 面**上。
 
@@ -43,7 +43,7 @@ sources:
 - **影子**：物体在光线照射下，会在地面或墙壁上投出影子；
 - **投影法**：**投射线通过物体，向选定的面投射，并在该面上得到图形**的方法。
 
-![投影的基本概念](/course-materials/campus-engineering-drawing/figures/img_20261028_112946_6o0hpqjt.png)
+![投影的基本概念](/course-materials/campus-engineering-drawing/figures/img_20261028_112946_6o0hpqjt.webp)
 
 > 四个要素： **投射中心（光源）、投射线、物体、投影面**，最后得到**投影（图形）**。
 
@@ -57,7 +57,7 @@ sources:
 - 投射中心、物体、投影面三者的**相对距离**会影响投影的大小；
 - **度量性较差**，主要用于绘制建筑物的**透视图** （近大远小，符合人眼观感）。
 
-![中心投影法](/course-materials/campus-engineering-drawing/figures/img_20261028_112947_djhl6sat.png)
+![中心投影法](/course-materials/campus-engineering-drawing/figures/img_20261028_112947_djhl6sat.webp)
 
 **(2) 平行投影法** （投射线互相平行）
 
@@ -70,7 +70,7 @@ sources:
 | **正投影法** | **垂直**投影面 | 工程制图采用 |
 | **斜投影法** （斜射影法） | **倾斜**投影面 | 用于轴测图等 |
 
-![平行投影法（正投影 / 斜投影）](/course-materials/campus-engineering-drawing/figures/img_20261028_112949_68ooidk3.png)
+![平行投影法（正投影 / 斜投影）](/course-materials/campus-engineering-drawing/figures/img_20261028_112949_68ooidk3.webp)
 
 中心投影的投射线汇交于一点，投影的大小随物体到投影面及投射中心的距离而变化，度量性较差，主要用于绘制透视图。平行投影的投射线互相平行，投影大小与物体到投影面的距离无关，度量性较好。工程图样主要采用平行投影中的正投影，此时投射线垂直于投影面。
 
@@ -82,11 +82,11 @@ sources:
 | **积聚性** | **垂直**于投影面 | **积聚**成一个点（直线）或一条直线（平面） |
 | **类似性** | **倾斜**于投影面 | 投影**小于**实长 / 实形，且是原图形的**类似形** |
 
-![显实性](/course-materials/campus-engineering-drawing/figures/img_20261028_112950_24ytcgm0.png)
+![显实性](/course-materials/campus-engineering-drawing/figures/img_20261028_112950_24ytcgm0.webp)
 
-![积聚性](/course-materials/campus-engineering-drawing/figures/img_20261028_112952_k8ypej62.png)
+![积聚性](/course-materials/campus-engineering-drawing/figures/img_20261028_112952_k8ypej62.webp)
 
-![类似性](/course-materials/campus-engineering-drawing/figures/img_20261028_112953_rgz4i91p.png)
+![类似性](/course-materials/campus-engineering-drawing/figures/img_20261028_112953_rgz4i91p.webp)
 
 正投影的三条性质可概括为：平行显实、垂直积聚、倾斜类似。
 
@@ -99,7 +99,7 @@ sources:
 | **正投影图** | 用正投影法把物体向**相互垂直的多个投影面**投射，得到**两个或以上**投影图 | 能唯一确定物体形状，但**立体感差** （要多个图配合看） |
 | **轴测投影图** （轴测图） | 投射方向**倾斜于物体坐标平面**的**单面**投影图 | 一个图就有**立体感**，但度量性差（不能直接量尺寸） |
 
-![正投影图 vs 轴测图](/course-materials/campus-engineering-drawing/figures/img_20261028_112955_48y5qo3o.png)
+![正投影图 vs 轴测图](/course-materials/campus-engineering-drawing/figures/img_20261028_112955_48y5qo3o.webp)
 
 ## 2.2 三面投影体系与三视图
 
@@ -107,7 +107,7 @@ sources:
 
 **仅有单面投影，不能唯一确定几何元素的空间位置及物体的真实形状。**
 
-![单面投影的局限](/course-materials/campus-engineering-drawing/figures/img_20261028_112956_zj4wquhz.png)
+![单面投影的局限](/course-materials/campus-engineering-drawing/figures/img_20261028_112956_zj4wquhz.webp)
 
 > 课件里画了「空间形体 1 / 空间形体 2 / 空间点」—— 它们在**同一个投影面上的投影完全一样**，但空间位置/形状不同。→ 必须**多投几个方向**。
 
@@ -125,7 +125,7 @@ sources:
 - 三面把空间分成**八个区域**，称**第一、二……八分角**；
 - **我国国家标准优先采用第一角法**。
 
-![三投影面体系](/course-materials/campus-engineering-drawing/figures/img_20261028_112957_wabhje92.png)
+![三投影面体系](/course-materials/campus-engineering-drawing/figures/img_20261028_112957_wabhje92.webp)
 
 第一角法把物体放在第一分角，位于 V 面之前、H 面之上、W 面之左。三面投影展开后形成下面的三视图配置。
 
@@ -145,9 +145,9 @@ sources:
 
 > 作三视图时， **可不画出投影轴和投影面边框线**。
 
-![三视图的形成（展开）](/course-materials/campus-engineering-drawing/figures/img_20261028_112959_7sko59ij.png)
+![三视图的形成（展开）](/course-materials/campus-engineering-drawing/figures/img_20261028_112959_7sko59ij.webp)
 
-![三视图](/course-materials/campus-engineering-drawing/figures/img_20261028_113000_9zzfkost.png)
+![三视图](/course-materials/campus-engineering-drawing/figures/img_20261028_113000_9zzfkost.webp)
 
 展开后三视图的位置固定：主视图在左上，俯视图在主视图正下方，左视图在主视图正右方。俯视图与左视图靠近主视图的一侧都表示物体的后面，远离主视图的一侧都表示物体的前面。
 
@@ -161,7 +161,7 @@ sources:
 | 主视图 ↔ 左视图 | **高度**方向的尺寸 | **高平齐** （上下要齐平） |
 | 俯视图 ↔ 左视图 | **宽度**方向的尺寸 | **宽相等** （宽度要相等） |
 
-![三视图的投影规律](/course-materials/campus-engineering-drawing/figures/img_20261028_113002_1xu6xjnl.png)
+![三视图的投影规律](/course-materials/campus-engineering-drawing/figures/img_20261028_113002_1xu6xjnl.webp)
 
 把物体放入长方体坐标框架：$X$ 为长（左右）、$Y$ 为宽（前后）、$Z$ 为高（上下）。主视图反映 $X$、$Z$，俯视图反映 $X$、$Y$，左视图反映 $Y$、$Z$。因此主、俯视图共享 $X$（长对正），主、左视图共享 $Z$（高平齐），俯、左视图共享 $Y$（宽相等）。
 
@@ -173,7 +173,7 @@ sources:
 
 点的一个投影**不能**确定其空间位置；但把点置于**两投影面体系**中，得到的**两个投影**就可以确定其空间位置。
 
-![点的两面投影](/course-materials/campus-engineering-drawing/figures/img_20261028_113003_z847a17w.png)
+![点的两面投影](/course-materials/campus-engineering-drawing/figures/img_20261028_113003_z847a17w.webp)
 
 ### 二、点的三面投影（命名规则）
 
@@ -184,7 +184,7 @@ sources:
 | 小写加一撇**a′** | **正面投影** （V 面） |
 | 小写加两撇**a″** | **侧面投影** （W 面） |
 
-![点的三面投影与命名](/course-materials/campus-engineering-drawing/figures/img_20261028_113005_jm6lig38.png)
+![点的三面投影与命名](/course-materials/campus-engineering-drawing/figures/img_20261028_113005_jm6lig38.webp)
 
 ### 三、点的三面投影规律
 
@@ -204,7 +204,7 @@ $$
 a a_x = a'' a_z = Y_A \quad(\text{点到 }V\text{ 面的距离} = y)
 $$
 
-![点的三面投影规律](/course-materials/campus-engineering-drawing/figures/img_20261028_113006_uobxtupc.png)
+![点的三面投影规律](/course-materials/campus-engineering-drawing/figures/img_20261028_113006_uobxtupc.webp)
 
 > **理解**：这三组等式的本质就是「**投影连线互相垂直、把三个坐标搬来搬去** 」：
 > 
@@ -214,7 +214,7 @@ $$
 
 **45° 辅助线**：作图时，为表示 $aa_x = a''a_z$ （即 $Y_A$ ）这一关系，常**过原点 O 作一条 45° 斜线** （或以 O 为圆心的圆弧），把 H 面与 W 面的投影关系联系起来。
 
-![45° 辅助线](/course-materials/campus-engineering-drawing/figures/img_20261028_113008_fw0dna2n.png)
+![45° 辅助线](/course-materials/campus-engineering-drawing/figures/img_20261028_113008_fw0dna2n.webp)
 
 ### 四、例 2-1：已知两投影，求第三投影
 
@@ -225,7 +225,7 @@ $$
 3. 过交点作**⊥ OY\_W**的直线；
 4. 该直线与「过 $a^{\prime}$ 且平行 OX 轴」的直线相交，交点即为 $a^{\prime\prime}$ 。
 
-![例2-1 求第三面投影](/course-materials/campus-engineering-drawing/figures/img_20261028_113009_vpv0yuee.png)
+![例2-1 求第三面投影](/course-materials/campus-engineering-drawing/figures/img_20261028_113009_vpv0yuee.webp)
 
 ### 五、两点的相对位置
 
@@ -237,9 +237,9 @@ $$
 
 例：A 在 B 的**上、后、左**。
 
-![两点的相对位置](/course-materials/campus-engineering-drawing/figures/img_20261028_113010_bs1xm6z6.png)
+![两点的相对位置](/course-materials/campus-engineering-drawing/figures/img_20261028_113010_bs1xm6z6.webp)
 
-![相对位置例（C 与 E）](/course-materials/campus-engineering-drawing/figures/img_20261028_113012_fp0ng3uo.png)
+![相对位置例（C 与 E）](/course-materials/campus-engineering-drawing/figures/img_20261028_113012_fp0ng3uo.webp)
 
 > **要点**：坐标轴方向 —— **OX**向**左**为正（x 大在左）、 **OY**向**前**为正（y 大在前）、 **OZ**向**上**为正（z 大在上）。三句话正好对应「左右、前后、上下」。
 
@@ -250,7 +250,7 @@ $$
 - 重影中**不可见的点一般加括号**表示（表示被挡在后面）；
 - 例：A、B 为基于**H 面**的重影点（它们**x、y 相同、z 不同**，俯视图上重合）。
 
-![重影点](/course-materials/campus-engineering-drawing/figures/img_20261028_113013_klwikzxz.png)
+![重影点](/course-materials/campus-engineering-drawing/figures/img_20261028_113013_klwikzxz.webp)
 
 重影点的可见性由两点在垂直于该投影面方向上的坐标决定：H 面重影比较 $z$，$z$ 大者在上、可见；V 面重影比较 $y$，$y$ 大者在前、可见；W 面重影比较 $x$，$x$ 大者在左、可见。不可见点的投影加括号。
 
@@ -258,7 +258,7 @@ $$
 
 > 两点确定一条直线：把**两点的同面投影**用直线连接，就得到直线的**同面投影** （所以直线的投影往往由两端点的投影决定）。
 
-![直线投影的由来](/course-materials/campus-engineering-drawing/figures/img_20261028_113015_e290cfhe.png)
+![直线投影的由来](/course-materials/campus-engineering-drawing/figures/img_20261028_113015_e290cfhe.webp)
 
 ### 一、直线与投影面的位置关系（分类）
 
@@ -270,7 +270,7 @@ $$
 
 （**投影面平行线**与**投影面垂直线**统称**特殊位置直线**。）
 
-![直线与投影面的位置关系](/course-materials/campus-engineering-drawing/figures/img_20261028_113016_nlea1rf0.png)
+![直线与投影面的位置关系](/course-materials/campus-engineering-drawing/figures/img_20261028_113016_nlea1rf0.webp)
 
 ### 二、投影面垂直线（垂直于一个面，平行于另两个面）
 
@@ -281,25 +281,25 @@ $$
 - **水平投影 $a(b)$ 积聚成一点**；
 - 正面投影 $a'b' \perp OX$ ，侧面投影 $a''b'' \perp OY_W$ ，且 $a^{\prime} b^{\prime} = a^{\prime\prime} b^{\prime\prime} = A B$ （**实长**）。
 
-![铅垂线](/course-materials/campus-engineering-drawing/figures/img_20261028_113017_jyffznof.png)
+![铅垂线](/course-materials/campus-engineering-drawing/figures/img_20261028_113017_jyffznof.webp)
 
 #### 2. 正垂线（垂直于 V 面，∥ H、W 面）
 
 - **正面投影 $a^{\prime} \left(b^{\prime}\right)$ 积聚成一点**；
 - 水平投影 $ab \perp OX$ ，侧面投影 $a''b'' \perp OZ$ ，且 $a b = a^{\prime\prime} b^{\prime\prime} = A B$ （**实长**）。
 
-![正垂线](/course-materials/campus-engineering-drawing/figures/img_20261028_113019_8tb7yrib.png)
+![正垂线](/course-materials/campus-engineering-drawing/figures/img_20261028_113019_8tb7yrib.webp)
 
 #### 3. 侧垂线（垂直于 W 面，∥ H、V 面）
 
 - **侧面投影 $a^{\prime\prime} \left(b^{\prime\prime}\right)$ 积聚成一点**；
 - 水平投影 $ab \perp OY_H$ ，正面投影 $a'b' \perp OZ$ ，且 $a b = a^{\prime} b^{\prime} = A B$ （**实长**）。
 
-![侧垂线](/course-materials/campus-engineering-drawing/figures/img_20261028_113020_8myc1ocr.png)
+![侧垂线](/course-materials/campus-engineering-drawing/figures/img_20261028_113020_8myc1ocr.webp)
 
 #### 投影面垂直线的投影特性（汇总表）
 
-![投影面垂直线的投影特性](/course-materials/campus-engineering-drawing/figures/img_20261028_113022_hxkj0edi.png)
+![投影面垂直线的投影特性](/course-materials/campus-engineering-drawing/figures/img_20261028_113022_hxkj0edi.webp)
 
 > **要点**：**「垂直哪个面，就在哪个面积聚成点」**。  
 > 铅垂线 → H 面一「点」；正垂线 → V 面一「点」；侧垂线 → W 面一「点」。  
@@ -317,7 +317,7 @@ $$
 - 正面投影 $a'b' \parallel OX$ ，侧面投影 $a''b'' \parallel OY_W$ ， **都不反映实长**；
 - $ab$ 与 $OX$ 夹角反映**β**， $ab$ 与 $OY_H$ 夹角反映**γ**。
 
-![水平线](/course-materials/campus-engineering-drawing/figures/img_20261028_113023_ijaoqw9m.png)
+![水平线](/course-materials/campus-engineering-drawing/figures/img_20261028_113023_ijaoqw9m.webp)
 
 #### 2. 正平线（平行 V 面，对 H、W 面倾斜）
 
@@ -325,7 +325,7 @@ $$
 - 水平投影 $ab \parallel OX$ ，侧面投影 $a''b'' \parallel OZ$ ， **都不反映实长**；
 - $a^{\prime} b^{\prime}$ 与 $OX$ 夹角反映**α**， $a^{\prime} b^{\prime}$ 与 $OZ$ 夹角反映**γ**。
 
-![正平线](/course-materials/campus-engineering-drawing/figures/img_20261028_113511_3tdoh8dj.png)
+![正平线](/course-materials/campus-engineering-drawing/figures/img_20261028_113511_3tdoh8dj.webp)
 
 #### 3. 侧平线（平行 W 面，对 H、V 面倾斜）
 
@@ -333,11 +333,11 @@ $$
 - 水平投影 $ab \parallel OY_H$ ，正面投影 $a'b' \parallel OZ$ ， **都不反映实长**；
 - $a^{\prime\prime} b^{\prime\prime}$ 与 $OY_W$ 夹角反映**α**， $a^{\prime\prime} b^{\prime\prime}$ 与 $OZ$ 夹角反映**β**。
 
-![侧平线](/course-materials/campus-engineering-drawing/figures/img_20261028_113512_xzdp2uce.png)
+![侧平线](/course-materials/campus-engineering-drawing/figures/img_20261028_113512_xzdp2uce.webp)
 
 #### 投影面平行线的投影特性（汇总表）
 
-![投影面平行线的投影特性](/course-materials/campus-engineering-drawing/figures/img_20261028_113514_731qgv9f.png)
+![投影面平行线的投影特性](/course-materials/campus-engineering-drawing/figures/img_20261028_113514_731qgv9f.webp)
 
 记忆：平行于哪个投影面，就在哪个投影面上反映实长。投影面垂直线的另外两个投影也直接反映实长；一般位置直线的三个投影都缩短，不能直接量取实长。
 
@@ -353,13 +353,13 @@ $$
 
 其中 α、β、γ 分别是直线对**H、V、W**面的倾角。
 
-![一般位置直线](/course-materials/campus-engineering-drawing/figures/img_20261028_113516_hfpc30lm.png)
+![一般位置直线](/course-materials/campus-engineering-drawing/figures/img_20261028_113516_hfpc30lm.webp)
 
 > **解释**：因为 $\cos$ 在 $0°\!\sim\!90°$ 内小于 1，所以倾斜时投影**必缩短** （等于实长乘倾角的余弦）。只有倾角为 0°（平行）时 $\cos=1$ ，投影才等于实长 —— 这正是「平行线显实」的数学依据。
 
 ### 五、直线小结（分类树）
 
-![直线小结](/course-materials/campus-engineering-drawing/figures/img_20261028_113518_445of5zu.png)
+![直线小结](/course-materials/campus-engineering-drawing/figures/img_20261028_113518_445of5zu.webp)
 
 ### 六、属于直线上的点及其投影规律
 
@@ -371,9 +371,9 @@ $$
 - **逆命题**：若点的投影**都在**直线的同面投影上，则点**必在**该直线上；
 - 据此可**判断点是否在直线上**。
 
-![从属性](/course-materials/campus-engineering-drawing/figures/img_20261028_113520_lvvorkz9.png)
+![从属性](/course-materials/campus-engineering-drawing/figures/img_20261028_113520_lvvorkz9.webp)
 
-![判断点是否在直线上](/course-materials/campus-engineering-drawing/figures/img_20261028_113522_3lx080tq.png)
+![判断点是否在直线上](/course-materials/campus-engineering-drawing/figures/img_20261028_113522_3lx080tq.webp)
 
 #### 2. 定比性（点分线段成定比）
 
@@ -383,7 +383,7 @@ $$
 B C : C A = b^{\prime} c^{\prime} : c^{\prime} a^{\prime} = b c : c a
 $$
 
-![定比性](/course-materials/campus-engineering-drawing/figures/img_20261028_113524_qi455l0p.png)
+![定比性](/course-materials/campus-engineering-drawing/figures/img_20261028_113524_qi455l0p.webp)
 
 > **例**：若 C 是 AB 的**中点**，则正面投影 $c^{\prime}$ 也一定是 $a^{\prime} b^{\prime}$ 的**中点**，水平投影 $c$ 也一定是 $ab$ 的中点 —— 比例在投影后**不变**。（这是后面例 2-5 求平面上点的位置时常用的工具。）
 
@@ -392,7 +392,7 @@ $$
 - **解法一**：应用**第三投影** （先求 AB 的侧面投影，再把 k 搬上去）；
 - **解法二**：应用**定比定理** （用 $a k \textrm{ } : \textrm{ } k b = a^{\prime} k^{\prime} \textrm{ } : \textrm{ } k^{\prime} b^{\prime}$ 求出 $k^{\prime}$ ）。
 
-![例：求线上点的投影](/course-materials/campus-engineering-drawing/figures/img_20261028_113526_amdpug8i.png)
+![例：求线上点的投影](/course-materials/campus-engineering-drawing/figures/img_20261028_113526_amdpug8i.webp)
 
 ### 七、两直线的相对位置（三种：平行、相交、交叉）
 
@@ -404,11 +404,11 @@ $$
 
 判定两直线平行时要注意条件：若两直线均为一般位置直线，任意两组同面投影相互平行即可判定空间平行；若其中有直线平行于某一投影面，则不能只看另外两个投影——那两个投影都平行于坐标轴，不能反映该方向上的差别，必须补画该投影面上的投影（即第三投影），三组同面投影都平行才能判定平行。
 
-![平行两直线](/course-materials/campus-engineering-drawing/figures/img_20261028_113528_yfcxhdfk.png)
+![平行两直线](/course-materials/campus-engineering-drawing/figures/img_20261028_113528_yfcxhdfk.webp)
 
 **判定陷阱**：判断 CD 与 AB 是否平行时，虽然 $ab \parallel cd$ 且 $a'b' \parallel c'd'$ ，但**侧面投影 $a^{\prime\prime} b^{\prime\prime}$ 与 $c^{\prime\prime} d^{\prime\prime}$ 相交** → **不平行**。 **必须作出第三面投影来判断**。
 
-![平行判断例](/course-materials/campus-engineering-drawing/figures/img_20261028_113529_4abx9h0g.png)
+![平行判断例](/course-materials/campus-engineering-drawing/figures/img_20261028_113529_4abx9h0g.webp)
 
 一般位置直线可用两组同面投影判断平行。若两个已知投影不能确定线段在第三投影面上的方向，应补作第三投影。
 
@@ -416,7 +416,7 @@ $$
 
 - 若两直线相交，则**同面投影也相交**，且**交点符合点的投影规律** （即「交点连线 $kk' \perp OX$ 轴」）。
 
-![相交两直线](/course-materials/campus-engineering-drawing/figures/img_20261028_113531_w1yaflhr.png)
+![相交两直线](/course-materials/campus-engineering-drawing/figures/img_20261028_113531_w1yaflhr.webp)
 
 相交两直线的三面投影都相交，且三个投影的交点符合同一点的投影规律（$kk' \perp OX$）。反之，若三面投影都相交且交点对应，则两直线在空间相交；若投影都相交但交点不对应，则两直线既不相交也不平行，属于交叉两直线。
 
@@ -425,7 +425,7 @@ $$
 - 空间两直线**既不平行也不相交**，称**交叉**两直线；
 - 交叉两直线的同面投影**可能相交**，但那个「交点」并**不是空间交点的投影**，而是**重影点** （不符合点的投影规律）。
 
-![交叉两直线](/course-materials/campus-engineering-drawing/figures/img_20261028_113533_j2ulrm8b.png)
+![交叉两直线](/course-materials/campus-engineering-drawing/figures/img_20261028_113533_j2ulrm8b.webp)
 
 > **判断技巧**：投影图上两直线看起来相交时，把「交点」向上引一条铅垂线看 $k$ 与 $k^{\prime}$ 是否在**同一条竖直连线上** （即 $kk' \perp OX$ ）：
 > 
@@ -446,7 +446,7 @@ $$
 | **平行**两直线 |  |
 | 任意**平面图形** （如三角形） |  |
 
-![平面的表示法](/course-materials/campus-engineering-drawing/figures/img_20261028_113044_hnri1dh6.png)
+![平面的表示法](/course-materials/campus-engineering-drawing/figures/img_20261028_113044_hnri1dh6.webp)
 
 > **理解**：这几组表示法**彼此等价** —— 三点确定一个平面，其余几种都能「化」成三点。做题时按题目条件挑最方便的一组。
 
@@ -460,7 +460,7 @@ $$
 
 （前两类统称**特殊位置平面**。）
 
-![平面的分类](/course-materials/campus-engineering-drawing/figures/img_20261028_113046_dydbseos.png)
+![平面的分类](/course-materials/campus-engineering-drawing/figures/img_20261028_113046_dydbseos.webp)
 
 ### 三、投影面垂直面（垂直于一个面，倾斜于另两个面）
 
@@ -471,25 +471,25 @@ $$
 - **水平投影积聚成一直线**；
 - 正面投影和侧面投影**均为原形的类似形**。
 
-![铅垂面](/course-materials/campus-engineering-drawing/figures/img_20261028_113047_jxpbv61w.png)
+![铅垂面](/course-materials/campus-engineering-drawing/figures/img_20261028_113047_jxpbv61w.webp)
 
 #### 2. 正垂面（垂直 V 面）
 
 - **正面投影积聚成一直线**；
 - 水平投影和侧面投影均为原形的类似形。
 
-![正垂面](/course-materials/campus-engineering-drawing/figures/img_20261028_113049_9qi7hr56.png)
+![正垂面](/course-materials/campus-engineering-drawing/figures/img_20261028_113049_9qi7hr56.webp)
 
 #### 3. 侧垂面（垂直 W 面）
 
 - **侧面投影积聚成一直线**；
 - 水平投影和正面投影均为原形的类似形。
 
-![侧垂面](/course-materials/campus-engineering-drawing/figures/img_20261028_113050_kl30trps.png)
+![侧垂面](/course-materials/campus-engineering-drawing/figures/img_20261028_113050_kl30trps.webp)
 
 #### 投影面垂直面的投影特性（汇总表）
 
-![投影面垂直面的投影特性](/course-materials/campus-engineering-drawing/figures/img_20261028_113052_664nmv38.png)
+![投影面垂直面的投影特性](/course-materials/campus-engineering-drawing/figures/img_20261028_113052_664nmv38.webp)
 
 > **要点**：**「垂直哪个面，就在哪个面积聚成一条线」**。（对比直线：直线垂直于某面是**积聚成一个点**，平面垂直于某面是**积聚成一条线**。）
 
@@ -502,25 +502,25 @@ $$
 - 水平投影**反映实形**；
 - 正面投影积聚成一直线、 **平行 OX 轴**；侧面投影积聚成一直线、 **平行 OY\_W 轴**。
 
-![水平面](/course-materials/campus-engineering-drawing/figures/img_20261028_113053_xqu0jc3m.png)
+![水平面](/course-materials/campus-engineering-drawing/figures/img_20261028_113053_xqu0jc3m.webp)
 
 #### 2. 正平面（平行 V 面）
 
 - 正面投影**反映实形**；
 - 水平投影积聚成一直线、 **平行 OX 轴**；侧面投影积聚成一直线、 **平行 OZ 轴**。
 
-![正平面](/course-materials/campus-engineering-drawing/figures/img_20261028_113054_6wc0jw5j.png)
+![正平面](/course-materials/campus-engineering-drawing/figures/img_20261028_113054_6wc0jw5j.webp)
 
 #### 3. 侧平面（平行 W 面）
 
 - 侧面投影**反映实形**；
 - 水平投影积聚成一直线、 **平行 OY\_H 轴**；正面投影积聚成一直线、 **平行 OZ 轴**。
 
-![侧平面](/course-materials/campus-engineering-drawing/figures/img_20261028_113056_q8e05hft.png)
+![侧平面](/course-materials/campus-engineering-drawing/figures/img_20261028_113056_q8e05hft.webp)
 
 #### 投影面平行面的投影特性（汇总表）
 
-![投影面平行面的投影特性](/course-materials/campus-engineering-drawing/figures/img_20261028_113057_k4ypbsrj.png)
+![投影面平行面的投影特性](/course-materials/campus-engineering-drawing/figures/img_20261028_113057_k4ypbsrj.webp)
 
 > **要点**：**「平行哪个面，就在哪个面反映实形」**，另两个投影各积聚成一条**平行于坐标轴**的直线。
 
@@ -528,7 +528,7 @@ $$
 
 - **三面投影都反映为类似形** （都是比原形小的相似形）， **都不反映实形**。
 
-![一般位置平面](/course-materials/campus-engineering-drawing/figures/img_20261028_113059_wv0amhj4.png)
+![一般位置平面](/course-materials/campus-engineering-drawing/figures/img_20261028_113059_wv0amhj4.webp)
 
 ### 六、属于平面的直线和点
 
@@ -538,20 +538,20 @@ $$
 
 例：点 M 在 AB 上、点 N 在 BC 上，则 M、N 都在平面 ABC 上。
 
-![点在平面上](/course-materials/campus-engineering-drawing/figures/img_20261028_113100_2zcazlwj.png)
+![点在平面上](/course-materials/campus-engineering-drawing/figures/img_20261028_113100_2zcazlwj.webp)
 
 #### 2. 直线在平面上的条件（两条，满足其一即可）
 
 > ① **直线通过平面上任意两个已知点**，则该直线在该平面上；  
 > ② **直线通过平面上一点，且平行于该平面内的一条直线**，则该直线在该平面上。
 
-![直线在平面上（条件①）](/course-materials/campus-engineering-drawing/figures/img_20261028_113102_uo2h04gr.png)
+![直线在平面上（条件①）](/course-materials/campus-engineering-drawing/figures/img_20261028_113102_uo2h04gr.webp)
 
-![直线在平面上（条件②）](/course-materials/campus-engineering-drawing/figures/img_20261028_113103_9sewfd56.png)
+![直线在平面上（条件②）](/course-materials/campus-engineering-drawing/figures/img_20261028_113103_9sewfd56.webp)
 
 > **举例（例3-6）**：要补全四边形 ABCD 的正面投影，因四边形是**平面图形**，可利用它的**对角线** —— 两条对角线交于一点，该交点在两条对角线上，从而把未知点 D 的正面投影 $d^{\prime}$ 定出来，再连边完成。
 
-![例3-6：完成四边形的正面投影](/course-materials/campus-engineering-drawing/figures/img_20261028_113105_fw7vfeb1.png)
+![例3-6：完成四边形的正面投影](/course-materials/campus-engineering-drawing/figures/img_20261028_113105_fw7vfeb1.webp)
 
 ### 七、属于平面的投影面平行线
 
@@ -563,7 +563,7 @@ $$
 | 平面内**正平线** | 在平面内、平行于**V**面 |
 | 平面内**侧平线** | 在平面内、平行于**W**面 |
 
-![平面内的投影面平行线](/course-materials/campus-engineering-drawing/figures/img_20261028_113106_9qy70b97.png)
+![平面内的投影面平行线](/course-materials/campus-engineering-drawing/figures/img_20261028_113106_9qy70b97.webp)
 
 ### 八、例 2-5：已知△ABC 内一点 K 的水平投影 k，求 k′
 
@@ -573,7 +573,7 @@ $$
 2. 由点 3 作垂线（⊥OX）与 $b^{\prime} c^{\prime}$ 相交于点 $3^{\prime}$ ；
 3. 连 $a^{\prime} 3^{\prime}$ ，与「过 k 所作的垂线」交于 $k^{\prime}$ 。
 
-![例2-5 解法（一）](/course-materials/campus-engineering-drawing/figures/img_20261028_113107_cjwm779l.png)
+![例2-5 解法（一）](/course-materials/campus-engineering-drawing/figures/img_20261028_113107_cjwm779l.webp)
 
 **解法（二）：在平面内作正平线**
 
@@ -581,9 +581,9 @@ $$
 2. 分别由 1、2 作 ⊥OX 的垂线与 $a^{\prime} b^{\prime}$ 、 $b^{\prime} c^{\prime}$ 交于 $1^{\prime}$ 和 $2^{\prime}$ ；
 3. 再从点 k 作垂线与直线 $1^{\prime} 2^{\prime}$ 相交于 $k^{\prime}$ 。
 
-![例2-5 解法（二）](/course-materials/campus-engineering-drawing/figures/img_20261028_113109_ew7dft9s.png)
+![例2-5 解法（二）](/course-materials/campus-engineering-drawing/figures/img_20261028_113109_ew7dft9s.webp)
 
-![例2-5 结果](/course-materials/campus-engineering-drawing/figures/img_20261028_113110_1m2yqxj5.png)
+![例2-5 结果](/course-materials/campus-engineering-drawing/figures/img_20261028_113110_1m2yqxj5.webp)
 
 ## 2.6 作图方法与例题
 

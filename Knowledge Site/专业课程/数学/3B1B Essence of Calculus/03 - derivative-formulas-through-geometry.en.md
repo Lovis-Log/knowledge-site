@@ -24,7 +24,7 @@ Four geometric images carry the whole lecture:
 
 - $x^2$ is a square;
 - $x^3$ is a cube;
-- $1/x$ is a puddle whose area stays fixed at 1;
+- $\dfrac{1}{x}$ is a puddle whose area stays fixed at 1;
 - $\sin\theta$ is a height on the unit circle.
 
 Each image hands you the formula directly, with no algebra required.
@@ -41,7 +41,7 @@ Each image hands you the formula directly, with no algebra required.
 | 5:33 | Three faces, each contributing $x^2\,dx$ |
 | 7:18 | The power rule: the derivative of $x^n$ is $nx^{n-1}$ |
 | 8:30 | Why: choosing exactly one $dx$ from $n$ brackets |
-| 10:42 | $1/x$: a rectangular puddle of area 1 |
+| 10:42 | $\dfrac{1}{x}$: a rectangular puddle of area 1 |
 | 12:36 | $\sin\theta$: a small step $d\theta$ around the unit circle |
 
 ## Why bother with abstract functions
@@ -54,7 +54,7 @@ The danger is right there: **this material degenerates into recitation very easi
 
 ## $x^2$: a square being stretched
 
-Asking for the derivative of $f(x)=x^2$ is asking: starting from some $x$, increase it by a tiny $dx$; how much does $f$ grow? Call that growth $dF$. The derivative is $dF/dx$.
+Asking for the derivative of $f(x)=x^2$ is asking: starting from some $x$, increase it by a tiny $dx$; how much does $f$ grow? Call that growth $dF$. The derivative is $\dfrac{dF}{dx}$.
 
 ![Left: a square of side x grows by dx, giving two strips of area x·dx and a corner dx²; middle: the right triangle inside the unit circle with legs cosθ and sinθ; right: the similar triangle at the circle, hypotenuse dθ and adjacent side cosθ·dθ](/images/03-derivative-formulas-en.svg)
 
@@ -134,17 +134,17 @@ So the increase is $n x^{n-1} dx$, and dividing by $dx$ gives $n x^{n-1}$.
 
 This explains why the pictures look the way they do: a square has 2 sides to pick from, a cube has 3 faces, an $n$-dimensional cube has $n$ faces. **The $n$ in the power rule is the number of places a $dx$ can come from.**
 
-## $1/x$: a puddle of fixed area
+## $\dfrac{1}{x}$: a puddle of fixed area
 
-Next, $f(x) = 1/x$.
+Next, $f(x) = \dfrac{1}{x}$.
 
-Symbolically it is easy: $1/x = x^{-1}$, apply the power rule, the $-1$ hops down and the exponent becomes $-2$, so the derivative is $-x^{-2} = -1/x^2$.
+Symbolically it is easy: $\dfrac{1}{x} = x^{-1}$, apply the power rule, the $-1$ hops down and the exponent becomes $-2$, so the derivative is $-x^{-2} = -\dfrac{1}{x^2}$.
 
 But something more interesting is available: derive it geometrically, with no formula.
 
-$1/x$ answers "what number times $x$ equals 1?" Picture a rectangular puddle of water with area 1: width $x$, so the height must be $1/x$. Stretch the width to 2 and the height is forced down to $1/2$; stretch to 3 and it drops to $1/3$. The area stays 1.
+$\dfrac{1}{x}$ answers "what number times $x$ equals 1?" Picture a rectangular puddle of water with area 1: width $x$, so the height must be $\dfrac{1}{x}$. Stretch the width to 2 and the height is forced down to $\dfrac{1}{2}$; stretch to 3 and it drops to $\dfrac{1}{3}$. The area stays 1.
 
-That image also gives the right way to read the graph of $1/x$: the height above $x$ is whatever height is needed to keep the area at 1.
+That image also gives the right way to read the graph of $\dfrac{1}{x}$: the height above $x$ is whatever height is needed to keep the area at 1.
 
 Now widen from $x$ to $x + dx$. A strip of new area appears on the right:
 
@@ -152,18 +152,18 @@ $$
 \text{gained} = \frac{1}{x} \cdot dx .
 $$
 
-But the total area must remain 1, so an equal amount must be shaved off the top. Let the height change be $d(1/x)$ — a negative number. The area lost is
+But the total area must remain 1, so an equal amount must be shaved off the top. Let the height change be $d(\dfrac{1}{x})$ — a negative number. The area lost is
 
 $$
-\text{lost} = x \cdot \left| d(1/x) \right| .
+\text{lost} = x \cdot \left| d(\frac{1}{x}) \right| .
 $$
 
 Set them equal:
 
 $$
-x \cdot \left| d(1/x) \right| = \frac{1}{x}\,dx
+x \cdot \left| d(\frac{1}{x}) \right| = \frac{1}{x}\,dx
 \quad\Longrightarrow\quad
-\frac{d(1/x)}{dx} = -\frac{1}{x^2} .
+\frac{d(\frac{1}{x})}{dx} = -\frac{1}{x^2} .
 $$
 
 The sign is negative because the height is shrinking.
@@ -188,7 +188,7 @@ $$
 \frac{ds}{dx} \approx \frac{1}{2s} = \frac{1}{2\sqrt{x}} .
 $$
 
-Check against the power rule: $\sqrt{x} = x^{1/2}$, the exponent hops down to give $\tfrac12 x^{-1/2}$ — identical.
+Check against the power rule: $\sqrt{x} = x^{\frac{1}{2}}$, the exponent hops down to give $\tfrac12 x^{-\frac{1}{2}}$ — identical.
 
 Note the trick: **the question "what is the derivative of $\sqrt{x}$" is converted into "how fast does the side grow when the area grows"**, which the square picture already answered. The same geometric object, read forwards for area and backwards for side length.
 
@@ -238,8 +238,8 @@ One exercise is left open: differentiate $\cos\theta$ the same way. The answer c
 - $(x^2)' = 2x$: stretching a square adds two $x \cdot dx$ strips; the corner $dx^2$ is negligible.
 - $(x^3)' = 3x^2$: stretching a cube adds three $x^2 \cdot dx$ faces.
 - $(x^n)' = nx^{n-1}$: exactly one $dx$ chosen from $n$ brackets, with $n$ ways to choose it, each giving $x^{n-1}dx$.
-- $(1/x)' = -1/x^2$: in a rectangle of fixed area, extra width must be paid for by lost height.
-- $(\sqrt{x})' = 1/(2\sqrt{x})$: the area is $x$, so a side increase $ds$ adds $2s\,ds$.
+- $(\dfrac{1}{x})' = -\dfrac{1}{x^2}$: in a rectangle of fixed area, extra width must be paid for by lost height.
+- $(\sqrt{x})' = \dfrac{1}{2\sqrt{x}}$: the area is $x$, so a side increase $ds$ adds $2s\,ds$.
 - $(\sin\theta)' = \cos\theta$: the small step around the unit circle forms a triangle similar to the central one, and height change over step length is $\cos\theta$.
 - General technique: drop any term with a higher power of $dx$, since one $dx$ gets divided out.
 
@@ -253,9 +253,9 @@ Answer: because the final step divides by $dx$. Dividing $2x\,dx$ by $dx$ leaves
 
 Answer: the number of places a single $dx$ can be chosen from. Expanding $(x+dx)^n$, the terms containing exactly one $dx$ number $n$ (the $dx$ may come from any of the $n$ brackets), each contributing $x^{n-1}dx$. Geometrically: a square has 2 sides, a cube has 3 faces, an $n$-cube has $n$ faces, and each face pushed outward contributes $x^{n-1}dx$.
 
-**3. In the geometric derivation of $(1/x)'$, what role does "the area stays constant" play?**
+**3. In the geometric derivation of $(\dfrac{1}{x})'$, what role does "the area stays constant" play?**
 
-Answer: it ties the two changes together. Widening by $dx$ adds $\frac{1}{x}dx$ of area; lowering the height by $|d(1/x)|$ removes $x|d(1/x)|$ of area. A constant area forces the two to be equal, giving $x|d(1/x)| = \frac{1}{x}dx$ and hence the derivative. Without that constraint the width and height could vary independently, and no relation between them could be established.
+Answer: it ties the two changes together. Widening by $dx$ adds $\frac{1}{x}dx$ of area; lowering the height by $|d(\dfrac{1}{x})|$ removes $x|d(\dfrac{1}{x})|$ of area. A constant area forces the two to be equal, giving $x|d(\dfrac{1}{x})| = \frac{1}{x}dx$ and hence the derivative. Without that constraint the width and height could vary independently, and no relation between them could be established.
 
 **4. Why is it legitimate to treat the arc as a straight line when deriving the derivative of $\sin$?**
 

@@ -45,10 +45,10 @@ sources:
 > 取 $\lambda=-\dfrac12$，逐项计算：
 >
 > $$
-> \binom{-1/2}{1}=-\frac12,\qquad
-> \binom{-1/2}{2}=\frac38,\qquad
-> \binom{-1/2}{3}=-\frac{5}{16},\qquad
-> \binom{-1/2}{4}=\frac{35}{128}.
+> \binom{-\frac{1}{2}}{1}=-\frac12,\qquad
+> \binom{-\frac{1}{2}}{2}=\frac38,\qquad
+> \binom{-\frac{1}{2}}{3}=-\frac{5}{16},\qquad
+> \binom{-\frac{1}{2}}{4}=\frac{35}{128}.
 > $$
 >
 > 所以
@@ -168,7 +168,7 @@ $$
 
 > **教师解答**
 >
-> 分子中一次项 $x^3$ 已被减掉，展开后首个不消失的项是 $(x^3)^2/2$，为六阶；分母也是六阶，所以比较首个非零项。
+> 分子中一次项 $x^3$ 已被减掉，展开后首个不消失的项是 $\dfrac{(x^3)^2}{2}$，为六阶；分母也是六阶，所以比较首个非零项。
 >
 > 由 $e^u=1+u+\dfrac{u^2}{2}+o(u^2)$，令 $u=x^3$：
 >
@@ -277,7 +277,7 @@ $$
 > 记三阶近似后的余项为 $R(x)=\dfrac{e^\xi}{24}x^4$（教师解答按 $x$ 的幂次记作 $R_4$）。当 $0<x\le\dfrac12$ 时，
 >
 > $$
-> 0<R(x)<\frac{e^{1/2}}{24}\cdot\frac{1}{16}
+> 0<R(x)<\frac{e^{\frac{1}{2}}}{24}\cdot\frac{1}{16}
 > <\frac{1}{12}\cdot\frac{1}{16}
 > <0.01.
 > $$
@@ -287,7 +287,7 @@ $$
 > 取 $x=\dfrac12$，由同一公式
 >
 > $$
-> \sqrt e=e^{1/2}
+> \sqrt e=e^{\frac{1}{2}}
 > \approx
 > 1+\frac12+\frac18+\frac1{48}
 > =
@@ -465,9 +465,9 @@ $$
 > 由 $f\left(\dfrac13\right)=1$ 和 $f'\left(\dfrac13\right)=0$（可导函数在极值点处导数为零），
 >
 > $$
-> \frac a3 e^{b/3}=1,
+> \frac a3 e^{\frac{b}{3}}=1,
 > \qquad
-> e^{b/3}\left(a+\frac{ab}{3}\right)=0.
+> e^{\frac{b}{3}}\left(a+\frac{ab}{3}\right)=0.
 > $$
 >
 > 第一式给出 $a\ne0$，第二式给出 $1+\dfrac b3=0$，所以

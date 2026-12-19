@@ -206,7 +206,7 @@ $$
 A^\top A\hat{\mathbf{x}}=A^\top\mathbf{b}.
 $$
 
-The next lecture finishes the arithmetic, giving $C=2/3$ and $D=1/2$, so the best line is
+The next lecture finishes the arithmetic, giving $C=\dfrac{2}{3}$ and $D=\dfrac{1}{2}$, so the best line is
 
 $$
 b=\frac{2}{3}+\frac{1}{2}t.
@@ -221,7 +221,7 @@ The price is sensitivity to **outliers**: a point far from the line has its erro
 ## Takeaways
 
 - The only geometric condition for a projection is that the error is perpendicular to the target subspace.
-- One dimension: $x=\mathbf{a}^\top\mathbf{b}/\mathbf{a}^\top\mathbf{a}$ and $P=\mathbf{a}\mathbf{a}^\top/\mathbf{a}^\top\mathbf{a}$.
+- One dimension: $x=\mathbf{a}^\top\dfrac{\mathbf{b}}{\mathbf{a}^\top\mathbf{a}}$ and $P=\dfrac{\mathbf{a}\mathbf{a}^\top}{\mathbf{a}^\top\mathbf{a}}$.
 - Higher dimensions: $A^\top A\hat{\mathbf{x}}=A^\top\mathbf{b}$ and $P=A(A^\top A)^{-1}A^\top$.
 - Projection matrices are symmetric and idempotent: $P^\top=P$ and $P^2=P$.
 - The error lies in the left null space, orthogonal to the column space.

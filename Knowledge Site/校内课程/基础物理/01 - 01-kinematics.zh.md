@@ -114,7 +114,7 @@ $$
 
 **位移与路程的区别（易错点）** 设质点沿曲线从 $p_1$ 到 $p_2$：
 
-![](/course-materials/campus-basic-physics/figures/01-01.png)
+![](/course-materials/campus-basic-physics/figures/01-01.webp)
 
 - **位移** $\Delta\vec r=\vec r_2-\vec r_1$ 是矢量；**位移的大小** $|\Delta\vec r|=|\vec r_2-\vec r_1|$ 是弦长 $p_1p_2$。
 - **路程** $\Delta s$ 是标量，等于实际运动路径的弧长 $\widehat{p_1p_2}$。
@@ -357,7 +357,7 @@ $$
 
 在离水面高度为 $h$ 的岸边，有人用绳子拉船靠岸。若人以匀速 $v_0$ 收绳，求船在离岸边 $x$ 远处的速率。
 
-![](/course-materials/campus-basic-physics/figures/01-02.png)
+![](/course-materials/campus-basic-physics/figures/01-02.webp)
 
 解：忽略船高与滑轮高，由图得几何约束
 
@@ -381,15 +381,15 @@ $$
 v=-\frac{\sqrt{x^{2}+h^{2}}}{x}v_0=-v_0\sqrt{\left(\frac{h}{x}\right)^{2}+1}
 $$
 
-负号表示船沿 $-x$ 方向运动（向岸靠近）。船的速率为 $|v|=v_0\sqrt{1+(h/x)^2}$。
+负号表示船沿 $-x$ 方向运动（向岸靠近）。船的速率为 $|v|=v_0\sqrt{1+(\dfrac{h}{x})^2}$。
 
-**为什么船速大于收绳速率？** 对 $h>0$、$x>0$，有 $|v|/v_0=\sqrt{1+(h/x)^2}>1$。同样的绳长缩短量对应更大的水平位移。$x\to0$ 时，这个理想模型给出的速率趋于无穷，说明恒速收绳、船保持水平运动等假设不能一直延续到 $x=0$。
+**为什么船速大于收绳速率？** 对 $h>0$、$x>0$，有 $\dfrac{|v|}{v_0}=\sqrt{1+(\dfrac{h}{x})^2}>1$。同样的绳长缩短量对应更大的水平位移。$x\to0$ 时，这个理想模型给出的速率趋于无穷，说明恒速收绳、船保持水平运动等假设不能一直延续到 $x=0$。
 
 ## 1.6 圆周运动
 
 圆周运动用**自然坐标系**描述：在轨迹上取一点 $P$，$\vec\tau$ 为切线方向单位矢量（指向运动前进方向），$\vec n$ 为法线方向单位矢量（指向曲线**凹侧**）。
 
-![](/course-materials/campus-basic-physics/figures/01-03.png)
+![](/course-materials/campus-basic-physics/figures/01-03.webp)
 
 ### 1.6.1 切向加速度与法向加速度
 
@@ -405,7 +405,7 @@ $$
 \vec a=\frac{\mathrm d\vec v}{\mathrm dt}=\frac{\mathrm dv}{\mathrm dt}\vec\tau+v\frac{\mathrm d\vec\tau}{\mathrm dt}
 $$
 
-图中 $\Delta\vec\tau=\vec\tau_2-\vec\tau_1$。两个单位切向量夹角为 $\Delta\theta$，弦长 $|\Delta\vec\tau|=2\sin(\Delta\theta/2)$。当 $\Delta\theta\to0$ 时，$|\Delta\vec\tau|/\Delta\theta\to1$，$\Delta\vec\tau$ 的方向趋于主法向 $\vec n$。因此
+图中 $\Delta\vec\tau=\vec\tau_2-\vec\tau_1$。两个单位切向量夹角为 $\Delta\theta$，弦长 $|\Delta\vec\tau|=2\sin(\dfrac{\Delta\theta}{2})$。当 $\Delta\theta\to0$ 时，$\dfrac{|\Delta\vec\tau|}{\Delta\theta}\to1$，$\Delta\vec\tau$ 的方向趋于主法向 $\vec n$。因此
 
 $$
 \mathrm d\vec\tau=\mathrm d\theta\,\vec n
@@ -435,7 +435,7 @@ $$
 - $a_\tau$ 改变**速率**（速度大小）：$a_\tau>0$ 加速，$a_\tau<0$ 减速，$a_\tau=0$ 速率不变；
 - $a_n$ 改变**速度方向**：恒指向曲线凹侧，速率不变的曲线运动也有 $a_n\neq0$。
 
-![](/course-materials/campus-basic-physics/figures/01-04.png)
+![](/course-materials/campus-basic-physics/figures/01-04.webp)
 
 总加速度大小与它同速度的夹角：
 
@@ -455,7 +455,7 @@ $\varphi$ 是 $\vec a$ 与 $\vec v$ 的夹角。按 $\varphi$ 判断运动性质
 | $\varphi=90^\circ$ | $a_\tau=0$ | $v$ 不变（匀速率曲线运动） |
 | $\dfrac{\pi}{2}<\varphi\le\pi$ | $a_\tau<0$ | $v$ 减小 |
 
-注意 $\varphi$ 的定义域取 $[0,\pi]$，用 $\arctan(a_n/a_\tau)$ 计算时若 $a_\tau<0$ 需补 $\pi$；图中给出的是锐角与钝角两种典型情形，不要只看公式数值。
+注意 $\varphi$ 的定义域取 $[0,\pi]$，用 $\arctan(\dfrac{a_n}{a_\tau})$ 计算时若 $a_\tau<0$ 需补 $\pi$；图中给出的是锐角与钝角两种典型情形，不要只看公式数值。
 
 ### 例 1.6 绳绕滑轮
 
@@ -571,7 +571,7 @@ $$
 \frac{\sqrt{(v_0-kt)^{4}+(kR)^{2}}}{R}=k\ \Rightarrow\ (v_0-kt)^{4}=0\ \Rightarrow\ t=\frac{v_0}{k}
 $$
 
-(3) 此时 $t=v_0/k$，路程
+(3) 此时 $t=\dfrac{v_0}{k}$，路程
 
 $$
 s=v_0t-\frac{1}{2}kt^{2}=\frac{v_0^{2}}{2k}
@@ -587,7 +587,7 @@ $$
 
 运动具有相对性，同一质点在不同参考系中的位矢、速度不同。以下设 $S'$ 相对 $S$ 仅作平动，两坐标系的对应轴始终平行，且采用同一时间变量。
 
-![](/course-materials/campus-basic-physics/figures/01-05.png)
+![](/course-materials/campus-basic-physics/figures/01-05.webp)
 
 ### 1.7.1 伽利略坐标变换
 
@@ -636,7 +636,7 @@ $$
 
 > 符号说明：课件把雨速与车速同记为 $v$，这里用 $v_0$ 表示车速以便区分。若两者同为 $v$，则答案为 $\sqrt{2}v$、与竖直方向成 $45^\circ$。
 
-![](/course-materials/campus-basic-physics/figures/01-06.png)
+![](/course-materials/campus-basic-physics/figures/01-06.webp)
 
 解：取地面为 $S$ 系，车为 $S'$ 系。已知
 
@@ -688,14 +688,14 @@ $$
 
 即航向为**北偏西约 24.6°**，相对地面的速率为 **109 m/s**。机头方向（$\vec v_{AF}$）与航迹方向（$\vec v_{AE}$）不同，速度合成要按矢量关系计算。
 
-也可以用勾股关系校验：$v_{AE}=\sqrt{v_{AF}^{2}-v_{FE}^{2}}=\sqrt{120^{2}-50^{2}}\approx109$ m/s。课件结果写作约 $24.5^\circ$，按 $\sin\theta=50/120$ 计算并保留一位小数得 $24.6^\circ$。
+也可以用勾股关系校验：$v_{AE}=\sqrt{v_{AF}^{2}-v_{FE}^{2}}=\sqrt{120^{2}-50^{2}}\approx109$ m/s。课件结果写作约 $24.5^\circ$，按 $\sin\theta=\dfrac{50}{120}$ 计算并保留一位小数得 $24.6^\circ$。
 
 ## 本章要点
 
 - 位矢、位移、速度都是矢量，路程、速率是标量；一般关系为 $\Delta s\ge|\Delta\vec r|\ge|\Delta r|$，等号需要相应几何条件。
 - 瞬时速度大小等于瞬时速率；平均速度大小一般小于或等于平均速率，二者相等要求在该时间段内沿直线单向运动。
 - 加速度 $\vec a=\mathrm d\vec v/\mathrm dt$ 反映速度**矢量**的变化；曲线运动中它必然偏向轨迹凹侧。
-- 自然坐标下 $\vec a=a_\tau\vec\tau+a_n\vec n$，$a_\tau=\mathrm dv/\mathrm dt$ 管速率，$a_n=v^{2}/\rho$ 管方向；$\rho$ 是曲率半径，不是圆半径的通用写法。
+- 自然坐标下 $\vec a=a_\tau\vec\tau+a_n\vec n$，$a_\tau=\mathrm dv/\mathrm dt$ 管速率，$a_n=\dfrac{v^{2}}{\rho}$ 管方向；$\rho$ 是曲率半径，不是圆半径的通用写法。
 - 运动学第二类问题必须积分并代入初始条件；$v^{2}-v_0^{2}=2as$ 只在 $a$ 为常量时成立。
 - 求路程前先判断 $v$ 是否变号，转向点要分段计算。
 - 相对运动中 $\vec v_{\text{绝对}}=\vec v_{\text{相对}}+\vec v_{\text{牵连}}$，加速度只在牵连运动为匀速直线运动时才相等。

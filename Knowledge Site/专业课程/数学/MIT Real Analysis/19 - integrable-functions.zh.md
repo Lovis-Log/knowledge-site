@@ -39,7 +39,7 @@ $$
 | 27:52 | Dirichlet 函数：有界但不可积 |
 | 31:45 | 可积的充要判据（上下和之差） |
 | 41:47 | 定理：闭区间上连续函数可积；引入一致连续 |
-| 45:38 | 两个反例：$x^2$ 在 $\mathbb R$ 上、$1/x$ 在 $(0,1]$ 上 |
+| 45:38 | 两个反例：$x^2$ 在 $\mathbb R$ 上、$\dfrac{1}{x}$ 在 $(0,1]$ 上 |
 | 55:28 | 证明：紧区间上连续 $\Rightarrow$ 一致连续 |
 | 1:04:39 | 用判据证明连续函数可积 |
 | 1:14:25 | 积分的四条基本性质（只陈述） |
@@ -178,7 +178,7 @@ $$
 L(f,P_1)>I-\frac{\varepsilon}{2}.
 $$
 
-（否则所有下和都 $\le I-\varepsilon/2$，上确界就小于 $I$。）同理，由 $I=\inf_P U(f,P)$，存在分割 $P_2$，使
+（否则所有下和都 $\le I-\dfrac{\varepsilon}{2}$，上确界就小于 $I$。）同理，由 $I=\inf_P U(f,P)$，存在分割 $P_2$，使
 
 $$
 U(f,P_2)<I+\frac{\varepsilon}{2}.
@@ -228,7 +228,7 @@ $$
 
 ### 反例一：$x^2$ 在 $\mathbb R$ 上
 
-设 $f(x)=x^2$。若一致连续，则存在 $\delta>0$，使 $|x-y|<\delta$ 时 $|x^2-y^2|<\varepsilon$。取 $y=x+\delta/2$，则
+设 $f(x)=x^2$。若一致连续，则存在 $\delta>0$，使 $|x-y|<\delta$ 时 $|x^2-y^2|<\varepsilon$。取 $y=x+\dfrac{\delta}{2}$，则
 
 $$
 |f(x)-f(y)|=\left|x^2-\left(x+\frac{\delta}{2}\right)^2\right|
@@ -239,9 +239,9 @@ $$
 
 原因不在函数本身，而在**定义域无界**：图像越往右越陡，同样的水平宽度对应越来越大的竖直变化。
 
-### 反例二：$1/x$ 在 $(0,1]$ 上
+### 反例二：$\dfrac{1}{x}$ 在 $(0,1]$ 上
 
-设 $f(x)=1/x$，定义域 $(0,1]$。取
+设 $f(x)=\dfrac{1}{x}$，定义域 $(0,1]$。取
 
 $$
 x_n=\frac1n,
@@ -257,7 +257,7 @@ $$
 |f(x_n)-f(y_n)|=|n-2n|=n\to\infty .
 $$
 
-所以无论 $\delta$ 多小，总有一对距离小于 $\delta$ 的点，函数值相差超过给定 $\varepsilon$。$1/x$ 在 $(0,1]$ 上不一致连续。
+所以无论 $\delta$ 多小，总有一对距离小于 $\delta$ 的点，函数值相差超过给定 $\varepsilon$。$\dfrac{1}{x}$ 在 $(0,1]$ 上不一致连续。
 
 原因不在无界，而在**定义域不闭**：越靠近 $0$，函数越陡，且没有定义在 $0$ 处。
 
@@ -275,7 +275,7 @@ $$
 |f(x)-f(y)|\ge\varepsilon .
 $$
 
-取 $\delta=1/n$（$n=1,2,3,\dots$），得到两列点 $x_n,y_n\in[a,b]$，满足
+取 $\delta=\dfrac{1}{n}$（$n=1,2,3,\dots$），得到两列点 $x_n,y_n\in[a,b]$，满足
 
 $$
 |x_n-y_n|<\frac1n,
@@ -324,7 +324,7 @@ $$
 |f(x)-f(y)|<\frac{\varepsilon}{b-a}.
 $$
 
-取分割 $P$，使每段长度 $\Delta x_i<\delta$（例如把 $[a,b]$ 等分成 $n>(b-a)/\delta$ 段即可）。
+取分割 $P$，使每段长度 $\Delta x_i<\delta$（例如把 $[a,b]$ 等分成 $n>\dfrac{b-a}{\delta}$ 段即可）。
 
 在每段 $[x_{i-1},x_i]$ 上，$f$ 连续，由极值定理，$M_i$ 与 $m_i$ 分别在两个点 $y_i,y_i^*$ 取到。这两点的距离不超过该段长度，小于 $\delta$，所以
 
@@ -365,7 +365,7 @@ $$
 - 对任意有界函数，$\underline{\int}\le\overline{\int}$；证明靠公共加细与确界定义。
 - Dirichlet 函数在每个区间上 sup 为 $1$、inf 为 $0$，故 $U\equiv1$、$L\equiv0$，不可积。
 - $f$ 可积 $\iff$ 对每个 $\varepsilon>0$ 存在分割使 $U-L<\varepsilon$。
-- 一致连续 = 同一个 $\delta$ 对所有点有效；$x^2$ 在 $\mathbb R$、$1/x$ 在 $(0,1]$ 都是连续但非一致连续。
+- 一致连续 = 同一个 $\delta$ 对所有点有效；$x^2$ 在 $\mathbb R$、$\dfrac{1}{x}$ 在 $(0,1]$ 都是连续但非一致连续。
 - 紧区间上连续 $\Rightarrow$ 一致连续（B–W + 反证）。
 - 紧区间上连续 $\Rightarrow$ 可积（一致连续 + 极值定理 + 上下和估计）。
 - 积分满足线性、单调与区间可加（暂未证明）。
@@ -384,17 +384,17 @@ $$
 
 参考答案：设对每个 $\varepsilon>0$ 存在分割 $P$ 使 $U(f,P)-L(f,P)<\varepsilon$。对任意分割恒有 $L(f,P)\le\underline{\int}f\le\overline{\int}f\le U(f,P)$，因此 $0\le\overline{\int}f-\underline{\int}f\le U(f,P)-L(f,P)<\varepsilon$。由于这对任意 $\varepsilon>0$ 成立，两个积分必须相等，故 $f$ 可积。
 
-**4. 说明 $1/x$ 在 $(0,1]$ 上连续但不一致连续，并指出定义域缺少哪条性质。**
+**4. 说明 $\dfrac{1}{x}$ 在 $(0,1]$ 上连续但不一致连续，并指出定义域缺少哪条性质。**
 
-参考答案：取 $x_n=1/n$、$y_n=1/(2n)$，都在 $(0,1]$ 内。则 $|x_n-y_n|=1/(2n)\to0$，而 $|f(x_n)-f(y_n)|=|n-2n|=n\to\infty$。所以不存在统一的 $\delta$：任意小的水平距离都可能对应巨大的竖直差。定义域 $(0,1]$ 有界但不闭（缺端点 $0$），因此不紧致；紧性是连续升级为一致连续的关键条件。
+参考答案：取 $x_n=\dfrac{1}{n}$、$y_n=\dfrac{1}{2n}$，都在 $(0,1]$ 内。则 $|x_n-y_n|=\dfrac{1}{2n}\to0$，而 $|f(x_n)-f(y_n)|=|n-2n|=n\to\infty$。所以不存在统一的 $\delta$：任意小的水平距离都可能对应巨大的竖直差。定义域 $(0,1]$ 有界但不闭（缺端点 $0$），因此不紧致；紧性是连续升级为一致连续的关键条件。
 
 **5. 用 Bolzano–Weierstrass 定理证明：$[a,b]$ 上的连续函数一致连续。**
 
-参考答案：反设不一致连续，则存在 $\varepsilon>0$，使对每个 $n$ 都有 $x_n,y_n\in[a,b]$ 满足 $|x_n-y_n|<1/n$ 且 $|f(x_n)-f(y_n)|\ge\varepsilon$。由 B–W，存在子列 $x_{n_k}\to x\in[a,b]$。由三角不等式 $|y_{n_k}-x|\le|y_{n_k}-x_{n_k}|+|x_{n_k}-x|<1/n_k+|x_{n_k}-x|\to0$，故 $y_{n_k}\to x$。连续性给出 $f(x_{n_k})\to f(x)$ 与 $f(y_{n_k})\to f(x)$，于是 $|f(x_{n_k})-f(y_{n_k})|\to0$，与它始终 $\ge\varepsilon$ 矛盾。
+参考答案：反设不一致连续，则存在 $\varepsilon>0$，使对每个 $n$ 都有 $x_n,y_n\in[a,b]$ 满足 $|x_n-y_n|<\dfrac{1}{n}$ 且 $|f(x_n)-f(y_n)|\ge\varepsilon$。由 B–W，存在子列 $x_{n_k}\to x\in[a,b]$。由三角不等式 $|y_{n_k}-x|\le|y_{n_k}-x_{n_k}|+|x_{n_k}-x|<\dfrac{1}{n_k}+|x_{n_k}-x|\to0$，故 $y_{n_k}\to x$。连续性给出 $f(x_{n_k})\to f(x)$ 与 $f(y_{n_k})\to f(x)$，于是 $|f(x_{n_k})-f(y_{n_k})|\to0$，与它始终 $\ge\varepsilon$ 矛盾。
 
 **6. 设 $f$ 在 $[a,b]$ 上连续。用一致连续与判据证明 $f$ 可积，并指出证明中极值定理用在哪里。**
 
-参考答案：给定 $\varepsilon>0$，由一致连续取 $\delta>0$ 使 $|x-y|<\delta\Rightarrow|f(x)-f(y)|<\varepsilon/(b-a)$。取分割使每段 $\Delta x_i<\delta$。在每个子区间上，极值定理保证 $M_i,m_i$ 被某两点取到，而这两点距离小于 $\delta$，所以 $M_i-m_i<\varepsilon/(b-a)$。于是 $U-L=\sum(M_i-m_i)\Delta x_i<\frac{\varepsilon}{b-a}\sum\Delta x_i=\varepsilon$。由判据 $f$ 可积。极值定理用在「sup 与 inf 确实被取到」，否则只能取到近似点，只能得到 $\le$ 而非严格不等式；改用 $\varepsilon/(2(b-a))$ 也可以绕开，但极值定理让论证更直接。
+参考答案：给定 $\varepsilon>0$，由一致连续取 $\delta>0$ 使 $|x-y|<\delta\Rightarrow|f(x)-f(y)|<\dfrac{\varepsilon}{b-a}$。取分割使每段 $\Delta x_i<\delta$。在每个子区间上，极值定理保证 $M_i,m_i$ 被某两点取到，而这两点距离小于 $\delta$，所以 $M_i-m_i<\dfrac{\varepsilon}{b-a}$。于是 $U-L=\sum(M_i-m_i)\Delta x_i<\frac{\varepsilon}{b-a}\sum\Delta x_i=\varepsilon$。由判据 $f$ 可积。极值定理用在「sup 与 inf 确实被取到」，否则只能取到近似点，只能得到 $\le$ 而非严格不等式；改用 $\dfrac{\varepsilon}{2(b-a)}$ 也可以绕开，但极值定理让论证更直接。
 
 ## 与前后课的关系
 

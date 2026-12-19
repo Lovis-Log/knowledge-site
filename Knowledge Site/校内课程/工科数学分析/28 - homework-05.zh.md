@@ -33,7 +33,7 @@ sources:
 
 (3) $\displaystyle\lim_{x\to0}\left(\frac{a^x+b^x}{2}\right)^{\frac1x}$。
 
-**思路** 三小题的分子或分母都是"两个相近的量相减"，直接代换会得到 $0$，要把每个量展开到足够高的阶。(1) 分母 $(e^x-1)\ln(1+x)\sim x^2$，所以分子必须展开到 $x^2$ 项，两个二阶展开相减后一次项抵消，留下 $x^2$ 的系数。(2) 是 $0\cdot\infty$ 型，令 $t=1/n$ 把离散的 $n$ 变成连续变量，凑成 $(a^t-1)/t$。(3) 是 $1^\infty$ 型，先取对数把指数降下来，再用 $\ln(1+u)\sim u$。
+**思路** 三小题的分子或分母都是"两个相近的量相减"，直接代换会得到 $0$，要把每个量展开到足够高的阶。(1) 分母 $(e^x-1)\ln(1+x)\sim x^2$，所以分子必须展开到 $x^2$ 项，两个二阶展开相减后一次项抵消，留下 $x^2$ 的系数。(2) 是 $0\cdot\infty$ 型，令 $t=\dfrac{1}{n}$ 把离散的 $n$ 变成连续变量，凑成 $\dfrac{a^t-1}{t}$。(3) 是 $1^\infty$ 型，先取对数把指数降下来，再用 $\ln(1+u)\sim u$。
 
 **解** (1) 由
 
@@ -67,12 +67,12 @@ $$
 n\left(\sqrt[n]{a}-1\right)=\frac{a^t-1}{t}=\frac{\mathrm e^{t\ln a}-1}{t}.
 $$
 
-当 $a=1$ 时原式恒为 $0=\ln a$。当 $a\ne1$ 时，令 $u=t\ln a\to0$，由 $(\mathrm e^u-1)/u\to1$ 可得
+当 $a=1$ 时原式恒为 $0=\ln a$。当 $a\ne1$ 时，令 $u=t\ln a\to0$，由 $\dfrac{\mathrm e^u-1}{u}\to1$ 可得
 $$
 \lim_{n\to\infty}n\left(\sqrt[n]{a}-1\right)=\ln a.
 $$
 
-(3) 记 $G(x)=\left((a^x+b^x)/2\right)^{1/x}$。由于 $a,b>0$，可以先对底数取对数。令 $u(x)=(a^x+b^x-2)/2$，对 $a^x=\mathrm e^{x\ln a}$ 和 $b^x$ 作一阶展开，得到
+(3) 记 $G(x)=\left(\dfrac{a^x+b^x}{2}\right)^{\frac{1}{x}}$。由于 $a,b>0$，可以先对底数取对数。令 $u(x)=\dfrac{a^x+b^x-2}{2}$，对 $a^x=\mathrm e^{x\ln a}$ 和 $b^x$ 作一阶展开，得到
 $$
 u(x)=\frac{x}{2}(\ln a+\ln b)+o(x).
 $$
@@ -430,7 +430,7 @@ $$
 \sqrt3\approx1.732 .
 $$
 
-与真值 $1.73205\cdots$ 相比，误差约为 $3\times10^{-4}$。误差的主要来源是忽略了二阶项 $\frac12f''(x_0)(x-x_0)^2$，其中 $f''(x)=-\frac14x^{-3/2}$，在 $x_0=2.89$ 附近很小。
+与真值 $1.73205\cdots$ 相比，误差约为 $3\times10^{-4}$。误差的主要来源是忽略了二阶项 $\frac12f''(x_0)(x-x_0)^2$，其中 $f''(x)=-\frac14x^{-\frac{3}{2}}$，在 $x_0=2.89$ 附近很小。
 
 ---
 
@@ -480,7 +480,7 @@ $$
 
 (4) $y=\tan x$；(5) $y=x\ln x$；(6) $y=\dfrac{\arcsin x}{\sqrt{1-x^2}}$。
 
-**思路** 前五题是基本公式加四则运算的直接应用，逐次求导即可。第 (6) 题是商与复合的叠加，第一次求导后会出现 $\arcsin x$ 与 $(1-x^2)^{-3/2}$ 的乘积，第二次求导要对两项分别用乘积法则，并把同分母的项合并。
+**思路** 前五题是基本公式加四则运算的直接应用，逐次求导即可。第 (6) 题是商与复合的叠加，第一次求导后会出现 $\arcsin x$ 与 $(1-x^2)^{-\frac{3}{2}}$ 的乘积，第二次求导要对两项分别用乘积法则，并把同分母的项合并。
 
 **解** (1) $y'=6x+\dfrac1x$，
 
@@ -512,12 +512,12 @@ $$
 y''=\frac1x .
 $$
 
-(6) 先把 $y$ 写成 $y=\arcsin x\cdot(1-x^2)^{-1/2}$，用乘积法则：
+(6) 先把 $y$ 写成 $y=\arcsin x\cdot(1-x^2)^{-\frac{1}{2}}$，用乘积法则：
 
 $$
 \begin{aligned}
-y'&=(1-x^2)^{-1/2}\cdot(1-x^2)^{-1/2}+\arcsin x\cdot x(1-x^2)^{-3/2}\\
-&=\frac{1}{1-x^2}+\frac{x\arcsin x}{(1-x^2)^{3/2}} .
+y'&=(1-x^2)^{-\frac{1}{2}}\cdot(1-x^2)^{-\frac{1}{2}}+\arcsin x\cdot x(1-x^2)^{-\frac{3}{2}}\\
+&=\frac{1}{1-x^2}+\frac{x\arcsin x}{(1-x^2)^{\frac{3}{2}}} .
 \end{aligned}
 
 $$
@@ -532,23 +532,23 @@ $$
 
 $$
 \begin{aligned}
-\left(\frac{x\arcsin x}{(1-x^2)^{3/2}}\right)'
-&=\frac{\arcsin x}{(1-x^2)^{3/2}}+\frac{x}{(1-x^2)^{1/2}}\cdot\frac{1}{(1-x^2)^{3/2}}+\frac{x\arcsin x\cdot3x}{(1-x^2)^{5/2}}\\
-&=\frac{\arcsin x}{(1-x^2)^{3/2}}+\frac{x}{(1-x^2)^2}+\frac{3x^2\arcsin x}{(1-x^2)^{5/2}} .
+\left(\frac{x\arcsin x}{(1-x^2)^{\frac{3}{2}}}\right)'
+&=\frac{\arcsin x}{(1-x^2)^{\frac{3}{2}}}+\frac{x}{(1-x^2)^{\frac{1}{2}}}\cdot\frac{1}{(1-x^2)^{\frac{3}{2}}}+\frac{x\arcsin x\cdot3x}{(1-x^2)^{\frac{5}{2}}}\\
+&=\frac{\arcsin x}{(1-x^2)^{\frac{3}{2}}}+\frac{x}{(1-x^2)^2}+\frac{3x^2\arcsin x}{(1-x^2)^{\frac{5}{2}}} .
 \end{aligned}
 
 $$
 
-合并 $1/(1-x^2)^2$ 的两项：$\dfrac{2x+x}{(1-x^2)^2}=\dfrac{3x}{(1-x^2)^2}$。合并 $\arcsin x$ 的两项：
+合并 $\dfrac{1}{(1-x^2)^2}$ 的两项：$\dfrac{2x+x}{(1-x^2)^2}=\dfrac{3x}{(1-x^2)^2}$。合并 $\arcsin x$ 的两项：
 
 $$
-\frac{\arcsin x}{(1-x^2)^{3/2}}+\frac{3x^2\arcsin x}{(1-x^2)^{5/2}}=\frac{(1-x^2)+3x^2}{(1-x^2)^{5/2}}\arcsin x=\frac{(1+2x^2)\arcsin x}{(1-x^2)^{5/2}} .
+\frac{\arcsin x}{(1-x^2)^{\frac{3}{2}}}+\frac{3x^2\arcsin x}{(1-x^2)^{\frac{5}{2}}}=\frac{(1-x^2)+3x^2}{(1-x^2)^{\frac{5}{2}}}\arcsin x=\frac{(1+2x^2)\arcsin x}{(1-x^2)^{\frac{5}{2}}} .
 $$
 
 故
 
 $$
-y''=\frac{3x}{(1-x^2)^2}+\frac{(1+2x^2)\arcsin x}{(1-x^2)^{5/2}} .
+y''=\frac{3x}{(1-x^2)^2}+\frac{(1+2x^2)\arcsin x}{(1-x^2)^{\frac{5}{2}}} .
 $$
 
 ---

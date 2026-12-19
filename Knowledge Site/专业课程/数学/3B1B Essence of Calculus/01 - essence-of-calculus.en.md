@@ -179,7 +179,7 @@ $$
 \frac{dA}{dx} = \frac{3x^2}{3} = x^2 ,
 $$
 
-which matches. So the area under $x^2$ from $0$ to $x$ is $x^3/3$ — for instance, the area from $0$ to $3$ is exactly $9$. A curved region with an integer area, verified by taking one derivative.
+which matches. So the area under $x^2$ from $0$ to $x$ is $\dfrac{x^3}{3}$ — for instance, the area from $0$ to $3$ is exactly $9$. A curved region with an integer area, verified by taking one derivative.
 
 ## Enter the derivative
 
@@ -187,7 +187,7 @@ The ratio $\dfrac{dA}{dx}$ has a name: the **derivative** of $A$. Technically it
 
 This lecture needs only one use of it. Notice that nothing above depended on $x^2$ specifically — **any** function defined as the area under a graph has a derivative equal to the height of that graph at the input. That is the first link between area and slope, and lecture 9 pulls it apart completely.
 
-And once you are comfortable differentiating, you can run it backwards: see "the derivative should be $x^2$" and guess that the function is $x^3/3$. The hard area problem is simply sidestepped.
+And once you are comfortable differentiating, you can run it backwards: see "the derivative should be $x^2$" and guess that the function is $\dfrac{x^3}{3}$. The hard area problem is simply sidestepped.
 
 ### The fundamental theorem
 

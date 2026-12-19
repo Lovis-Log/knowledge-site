@@ -61,7 +61,7 @@ The converse also holds (the equivalence is standard): if $f(x_n)\to f(x)$ for e
 | 26:25 | IVT: build the set $E$ and take its supremum |
 | 39:57 | Metric spaces: definition and three axioms |
 | 44:55 | Examples: $\mathbb R$, Euclidean, taxicab, $C[0,1]$ |
-| 53:57 | A strange example: $|1/n-1/m|$ on the nonzero integers |
+| 53:57 | A strange example: $|\dfrac{1}{n}-\dfrac{1}{m}|$ on the nonzero integers |
 | 57:23 | The French railway metric |
 | 1:01:22 | Convergence and Cauchy sequences in metric spaces |
 | 1:12:12 | Continuous functions on metric spaces; the evaluation map |
@@ -216,7 +216,7 @@ There is a pleasant interplay here: defining this metric needs the EVT, whose pr
 $$
 d(n,m)=\left|\frac1n-\frac1m\right| .
 $$
-Positive definiteness and symmetry are clear. The triangle inequality need not be checked by hand: the map $n\mapsto1/n$ injects $\mathbb Z\setminus\{0\}$ into $\mathbb R$, and this distance is simply the usual distance pulled back along that injection, so the triangle inequality is inherited.
+Positive definiteness and symmetry are clear. The triangle inequality need not be checked by hand: the map $\dfrac{n\mapsto1}{n}$ injects $\mathbb Z\setminus\{0\}$ into $\mathbb R$, and this distance is simply the usual distance pulled back along that injection, so the triangle inequality is inherited.
 
 The effect is counterintuitive: $1000$ and $1001$ are one unit apart in the usual sense but about $10^{-6}$ apart here. **Distance is added structure, not something a set carries by itself.**
 
@@ -252,7 +252,7 @@ $$
 $$
 X=(0,1],\qquad d(x,y)=|x-y|,
 $$
-and $x_n=1/n$. In $\mathbb R$ it converges to $0$, so it is Cauchy; but $0$ is not in $X$, so it does not converge in $X$.
+and $x_n=\dfrac{1}{n}$. In $\mathbb R$ it converges to $0$, so it is Cauchy; but $0$ is not in $X$, so it does not converge in $X$.
 
 A metric space in which every Cauchy sequence converges is **complete**. $\mathbb R$ is complete (that is the Cauchy convergence theorem); $(0,1]$ is not. A natural question is whether the space can be enlarged so that all Cauchy sequences converge — sometimes yes (completion), sometimes no. The lecture leaves this as a direction for later.
 
@@ -284,8 +284,8 @@ Finally, the sequence lemma holds in metric spaces with an unchanged proof: if $
 - EVT: a continuous function on a closed interval is bounded and attains its maximum and minimum. The proof has two steps — bounded image (contradiction plus Bolzano–Weierstrass), then attainment of the supremum (approximation, subsequence, squeezing).
 - IVT: take the supremum $x_0$ of $E=\{x: f\le0\ \text{on}\ [a,x]\}$ and prove both $f(x_0)\le0$ and $f(x_0)\ge0$.
 - A metric space is a set with a distance satisfying positive definiteness, symmetry and the triangle inequality.
-- Euclidean and taxicab distances give different geometries; the sup metric on $C[0,1]$ relies on the EVT; $|1/n-1/m|$ on the nonzero integers and the French railway metric show how counterintuitive distance can be.
-- Convergent implies Cauchy, but the converse needs completeness; the sequence $1/n$ in $(0,1]$ is the standard counterexample.
+- Euclidean and taxicab distances give different geometries; the sup metric on $C[0,1]$ relies on the EVT; $|\dfrac{1}{n}-\dfrac{1}{m}|$ on the nonzero integers and the French railway metric show how counterintuitive distance can be.
+- Convergent implies Cauchy, but the converse needs completeness; the sequence $\dfrac{1}{n}$ in $(0,1]$ is the standard counterexample.
 - Continuity on a metric space just replaces the absolute value by the distance; the evaluation map $f\mapsto f(0)$ is continuous.
 
 ## Comprehension check
@@ -296,23 +296,23 @@ Reference answer: Closedness guarantees two things: in the boundedness argument 
 
 **2. In the IVT proof, why must $x_0=\sup E$ satisfy $f(x_0)\le0$?**
 
-Reference answer: For each $n$, $x_0-1/n$ is not an upper bound of $E$, so there is $x_n\in E$ with $x_0-1/n<x_n\le x_0$, hence $x_n\to x_0$. Since $x_n\in E$, $f(x_n)\le0$. Continuity gives $f(x_n)\to f(x_0)$, and limits preserve inequalities (if $f(x_0)>0$, taking $\varepsilon=f(x_0)/2$ contradicts $f(x_n)\le0$), so $f(x_0)\le0$.
+Reference answer: For each $n$, $x_0-\dfrac{1}{n}$ is not an upper bound of $E$, so there is $x_n\in E$ with $x_0-\dfrac{1}{n}<x_n\le x_0$, hence $x_n\to x_0$. Since $x_n\in E$, $f(x_n)\le0$. Continuity gives $f(x_n)\to f(x_0)$, and limits preserve inequalities (if $f(x_0)>0$, taking $\varepsilon=\dfrac{f(x_0)}{2}$ contradicts $f(x_n)\le0$), so $f(x_0)\le0$.
 
 **3. If $f(x_0)<0$, how does the proof derive a contradiction, and which property of $E$ is essential?**
 
 Reference answer: Choose $\varepsilon>0$ with $f(x_0)+\varepsilon<0$. Continuity gives $\delta>0$ such that $|x-x_0|<\delta$ implies $f(x)<0$. Pick $x_1\in(x_0,\min\{x_0+\delta,b\})$. For $y<x_0$, the supremum property yields $e\in E$ with $e>y$, so $f\le0$ on $[a,e]$ and in particular $f(y)\le0$. For $y\in[x_0,x_1]$, continuity gives $f(y)<0$. Hence $f\le0$ on $[a,x_1]$, i.e. $x_1\in E$, contradicting that $x_0$ is an upper bound. The essential property: elements of $E$ keep $f$ non-positive from $a$ onward, and the supremum can be approached from below by elements of $E$.
 
-**4. Verify that $d(n,m)=|1/n-1/m|$ is a metric on $\mathbb Z\setminus\{0\}$, and explain why $1000$ and $1001$ are close in it.**
+**4. Verify that $d(n,m)=|\dfrac{1}{n}-\dfrac{1}{m}|$ is a metric on $\mathbb Z\setminus\{0\}$, and explain why $1000$ and $1001$ are close in it.**
 
-Reference answer: Let $\varphi(n)=1/n$; then $d(n,m)=|\varphi(n)-\varphi(m)|$. Since $\varphi$ is injective, $d(n,m)=0$ iff $n=m$; non-negativity and symmetry are inherited from the absolute value; the triangle inequality follows from that on $\mathbb R$:
+Reference answer: Let $\varphi(n)=\dfrac{1}{n}$; then $d(n,m)=|\varphi(n)-\varphi(m)|$. Since $\varphi$ is injective, $d(n,m)=0$ iff $n=m$; non-negativity and symmetry are inherited from the absolute value; the triangle inequality follows from that on $\mathbb R$:
 $$
 |\varphi(n)-\varphi(m)|\le|\varphi(n)-\varphi(k)|+|\varphi(k)-\varphi(m)|.
 $$
-And $d(1000,1001)=|0.001-0.000999\ldots|\approx10^{-6}$, because $1/n$ changes very slowly for large $n$. Distance is extra structure, unrelated to numerical size.
+And $d(1000,1001)=|0.001-0.000999\ldots|\approx10^{-6}$, because $\dfrac{1}{n}$ changes very slowly for large $n$. Distance is extra structure, unrelated to numerical size.
 
 **5. Why does "convergent ⇒ Cauchy" hold in every metric space, while "Cauchy ⇒ convergent" fails?**
 
-Reference answer: The first needs only the triangle inequality and the definition of convergence: $d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\varepsilon/2+\varepsilon/2$. The second requires the limit point to exist in the space. Counterexample: $X=(0,1]$ with the usual distance, $x_n=1/n$ is Cauchy, but if it converged in $X$ the limit would have to be $0$ (unique in $\mathbb R$), and $0\notin X$. Such spaces are incomplete; completeness of $\mathbb R$ is exactly the Cauchy convergence theorem.
+Reference answer: The first needs only the triangle inequality and the definition of convergence: $d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\dfrac{\varepsilon}{2}+\dfrac{\varepsilon}{2}$. The second requires the limit point to exist in the space. Counterexample: $X=(0,1]$ with the usual distance, $x_n=\dfrac{1}{n}$ is Cauchy, but if it converged in $X$ the limit would have to be $0$ (unique in $\mathbb R$), and $0\notin X$. Such spaces are incomplete; completeness of $\mathbb R$ is exactly the Cauchy convergence theorem.
 
 **6. Prove that the evaluation map $F(f)=f(0)$ is continuous on $C[0,1]$, and explain why it is Lipschitz.**
 

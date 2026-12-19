@@ -594,7 +594,7 @@ $$
 A\oplus B=(A-B)\cup(B-A)=(A\cap\sim B)\cup(B\cap\sim A).
 $$
 
-![对称差：两圆不重叠的部分为 A⊕B](/images/campus-discrete-mathematics/ch03-venn-symdiff.png)
+![对称差：两圆不重叠的部分为 A⊕B](/images/campus-discrete-mathematics/ch03-venn-symdiff.webp)
 
 **例 3.3.4** 设 $A=\{1,2,3,4,5\}$，$B=\{2,4,6\}$，则
 

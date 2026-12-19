@@ -18,7 +18,7 @@ sources:
 
 Chapter 2 said coordinates are relative to a basis. This chapter pushes that to its limit.
 
-Imagine another person — call her Jennifer — whose basis vectors are $(2,1)$ and $(-1,1)$ in our coordinates. The same arrow we call $(3,2)$ she calls $(5/3,1/3)$.
+Imagine another person — call her Jennifer — whose basis vectors are $(2,1)$ and $(-1,1)$ in our coordinates. The same arrow we call $(3,2)$ she calls $(\dfrac{5}{3},\dfrac{1}{3})$.
 
 **We are saying the same thing in different languages.**
 
@@ -31,7 +31,7 @@ Two translation questions follow:
 
 | Time | Topic |
 | --- | --- |
-| 2:01 | Jennifer's $(5/3,1/3)$ is our $(3,2)$ |
+| 2:01 | Jennifer's $(\dfrac{5}{3},\dfrac{1}{3})$ is our $(3,2)$ |
 | 2:44 | Her basis vectors are $(2,1)$ and $(-1,1)$ in our terms |
 | 3:38 | Space has no intrinsic grid; the grid is just a picture of a coordinate system |
 | 4:18 | Translation: what her $(-1,2)$ is in our language |
@@ -58,7 +58,7 @@ $$
 
 But to **her**, these are $(1,0)$ and $(0,1)$ — because in her system, $(1,0)$ means "the first basis vector."
 
-So when she says a vector is $(5/3,1/3)$, she means
+So when she says a vector is $(\dfrac{5}{3},\dfrac{1}{3})$, she means
 
 $$
 \frac{5}{3}b_1 + \frac{1}{3}b_2
@@ -66,7 +66,7 @@ $$
 = \begin{bmatrix}3\\2\end{bmatrix}.
 $$
 
-One arrow: we call it $(3,2)$, she calls it $(5/3,1/3)$.
+One arrow: we call it $(3,2)$, she calls it $(\dfrac{5}{3},\dfrac{1}{3})$.
 
 A side note: the square grid we draw is not a property of space. It is **a picture of our coordinate system**. Jennifer would draw a different grid, with different directions and spacing, but the same origin — because everyone agrees that $(0,0)$ means "any vector scaled by 0."
 
@@ -102,7 +102,7 @@ Numerically, though, its job is to **translate a vector written in her language 
 
 Grant says this felt backwards to him at first. What made it click: the matrix takes "our misconception of what she means" and turns it into "the thing she actually means."
 
-Concretely: if we read her coordinates $(5/3,1/3)$ as if they were ours, we get the wrong arrow; this matrix corrects it into the arrow she intended.
+Concretely: if we read her coordinates $(\dfrac{5}{3},\dfrac{1}{3})$ as if they were ours, we get the wrong arrow; this matrix corrects it into the arrow she intended.
 
 ## From our language into hers
 
@@ -111,16 +111,16 @@ The reverse direction needs the **inverse**.
 $$
 A = \begin{bmatrix} 2 & -1 \\ 1 & 1 \end{bmatrix},
 \qquad
-A^{-1} = \begin{bmatrix} 1/3 & 1/3 \\ -1/3 & 2/3 \end{bmatrix}.
+A^{-1} = \begin{bmatrix} 1/3 & \frac{1}{3} \\ -\frac{1}{3} & \frac{2}{3} \end{bmatrix}.
 $$
 
 Check: what is our $(3,2)$ in her language?
 
 $$
-\begin{bmatrix} 1/3 & 1/3 \\ -1/3 & 2/3 \end{bmatrix}
+\begin{bmatrix} 1/3 & \frac{1}{3} \\ -\frac{1}{3} & \frac{2}{3} \end{bmatrix}
 \begin{bmatrix} 3 \\ 2 \end{bmatrix}
-= \begin{bmatrix} 1 + 2/3 \\ -1 + 4/3 \end{bmatrix}
-= \begin{bmatrix} 5/3 \\ 1/3 \end{bmatrix}.
+= \begin{bmatrix} 1 + \frac{2}{3} \\ -1 + \frac{4}{3} \end{bmatrix}
+= \begin{bmatrix} 5/3 \\ \frac{1}{3} \end{bmatrix}.
 $$
 
 Exactly the coordinates she gave.
@@ -164,10 +164,10 @@ Substituting $A$, $A^{-1}$, and $M$:
 
 $$
 A^{-1}MA =
-\begin{bmatrix} 1/3 & -2/3 \\ 5/3 & -1/3 \end{bmatrix}.
+\begin{bmatrix} 1/3 & -\frac{2}{3} \\ \frac{5}{3} & -\frac{1}{3} \end{bmatrix}.
 $$
 
-Its columns are $(1/3, 5/3)$ and $(-2/3, -1/3)$.
+Its columns are $(\dfrac{1}{3}, \dfrac{5}{3})$ and $(-\dfrac{2}{3}, -\dfrac{1}{3})$.
 
 That is what a 90-degree rotation looks like in Jennifer's coordinate system. It does not look like a rotation matrix at all — because in her skewed grid, this rotation genuinely does not look like a rotation.
 

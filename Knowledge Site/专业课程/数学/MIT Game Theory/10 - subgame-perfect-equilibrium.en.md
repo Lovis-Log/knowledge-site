@@ -47,7 +47,7 @@ The lecture closes by applying the idea where the numbers are real: Cournot comp
 | 34:30 | The Boston example: CC and RR each yield an SPNE |
 | 48:25 | The key point: a profitable deviation may exist only in a subgame never reached |
 | 51:00 | Cournot with entry costs: two stages, entry observed |
-| 1:02:52 | The subgame solution: $q^\ast=(1-c)/(k+1)$ |
+| 1:02:52 | The subgame solution: $q^\ast=\dfrac{1-c}{k+1}$ |
 | 1:15:12 | The entry condition $\pi_{k+1}\le F\le \pi_k$ |
 | 1:18:50 | Higher fixed costs leave fewer firms in the industry |
 
@@ -206,7 +206,7 @@ $$
 q^\ast=\frac{1-c}{k+1}.
 $$
 
-Worth memorising: a monopolist ($k=1$) produces $(1-c)/2$; a duopoly $(1-c)/3$; three firms $(1-c)/4$, and so on. Higher cost means less output; more firms means less output each.
+Worth memorising: a monopolist ($k=1$) produces $\dfrac{1-c}{2}$; a duopoly $\dfrac{1-c}{3}$; three firms $\dfrac{1-c}{4}$, and so on. Higher cost means less output; more firms means less output each.
 
 **Price and profit.** Total output
 
@@ -220,7 +220,7 @@ $$
 P-c=\Big(1-\frac{k}{k+1}(1-c)\Big)-c=(1-c)-\frac{k}{k+1}(1-c)=\frac{1-c}{k+1}.
 $$
 
-The margin per unit and each firm's quantity come out equal, both $(1-c)/(k+1)$. So each firm earns
+The margin per unit and each firm's quantity come out equal, both $\dfrac{1-c}{k+1}$. So each firm earns
 
 $$
 \pi_k=\frac{1-c}{k+1}\cdot\frac{1-c}{k+1}=\frac{(1-c)^2}{(k+1)^2}.
@@ -245,7 +245,7 @@ Since $\pi_k$ is strictly decreasing in $k$ (the denominator is squared), the in
 - $\pi_{k+1}\le F\le\pi_k$: exactly $k$ firms enter.
 - $F<\pi_n$: all $n$ enter. The chain stops here, since there are only $n$ firms to begin with.
 
-**A numerical illustration.** Normalise $(1-c)^2$ to 1; then $\pi_1=1/4$, $\pi_2=1/9\approx0.111$, $\pi_3=1/16=0.0625$, $\pi_4=1/25=0.04$. Take $F=0.07$: since $0.0625\le 0.07\le 0.111$, the equilibrium has 2 entrants.
+**A numerical illustration.** Normalise $(1-c)^2$ to 1; then $\pi_1=\dfrac{1}{4}$, $\pi_2=\dfrac{1}{9}\approx0.111$, $\pi_3=\dfrac{1}{16}=0.0625$, $\pi_4=\dfrac{1}{25}=0.04$. Take $F=0.07$: since $0.0625\le 0.07\le 0.111$, the equilibrium has 2 entrants.
 
 ![Threshold chart for Cournot entry: entrants k on the horizontal axis, per-firm profit in units of (1−c)² on the vertical, with points 1/4, 1/9, 1/16, 1/25; the horizontal line F = 0.07 falls between π₃ and π₂, so exactly 2 firms enter](/images/subgame-perfect-equilibrium-threshold-en.svg)
 
@@ -284,7 +284,7 @@ It fails in the post-entry subgame. There the profile is player 1 plays C, playe
 
 **5. In the Cournot example, if $F=0.07(1-c)^2$, how many firms enter? What happens as $c$ rises?**
 
-Since $\pi_3=1/16=0.0625$ and $\pi_2=1/9\approx0.111$, we have $\pi_3\le F\le\pi_2$, so 2 firms enter. If $c$ rises, $(1-c)^2$ shrinks, every $\pi_k$ falls proportionally, the same $F$ becomes relatively more expensive, and the threshold moves to a smaller $k$: fewer entrants. In the limit as $c$ approaches 1, nobody enters.
+Since $\pi_3=\dfrac{1}{16}=0.0625$ and $\pi_2=\dfrac{1}{9}\approx0.111$, we have $\pi_3\le F\le\pi_2$, so 2 firms enter. If $c$ rises, $(1-c)^2$ shrinks, every $\pi_k$ falls proportionally, the same $F$ becomes relatively more expensive, and the threshold moves to a smaller $k$: fewer entrants. In the limit as $c$ approaches 1, nobody enters.
 
 **6. Why does each firm's stage-two quantity depend only on the number $k$ of entrants, not on who they are? What if costs differed?**
 

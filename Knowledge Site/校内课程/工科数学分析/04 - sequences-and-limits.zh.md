@@ -43,7 +43,7 @@ $$n^2:\ 1,\ 4,\ 9,\ \cdots,\ n^2,\ \cdots;\qquad (-1)^n:\ -1,\ 1,\ -1,\ 1,\ \cdo
 
 $$x_n = 0.\underbrace{33\cdots 3}_{n\ \text{个}3},$$
 
-随着 $n$ 增大，$x_n$ 越来越接近 $1/3$。刘徽注《九章算术》说"割之弥细，所失弥少；割之又割，以至于不可割"，讲的正是这种"越往后误差越小、且可以小到任意程度"的现象。把这句话翻译成可以验证的语言，就是极限的定义。
+随着 $n$ 增大，$x_n$ 越来越接近 $\dfrac{1}{3}$。刘徽注《九章算术》说"割之弥细，所失弥少；割之又割，以至于不可割"，讲的正是这种"越往后误差越小、且可以小到任意程度"的现象。把这句话翻译成可以验证的语言，就是极限的定义。
 
 **定义** 设 $\{x_n\}$ 是给定数列，$a$ 是实常数。如果对任意给定的 $\varepsilon>0$，都存在正整数 $N$，使得当 $n>N$ 时成立
 
@@ -55,7 +55,7 @@ $$\lim_{n\to\infty}x_n=a,\qquad \text{或}\quad x_n\to a\ (n\to\infty).$$
 
 如果不存在这样的实数 $a$，就称 $\{x_n\}$ 发散。
 
-> **补充说明**：这段定义有三处可以替换而不改变含义：$n>N$ 换成 $n\ge N$（把 $N$ 加一即可）；$|x_n-a|<\varepsilon$ 换成 $\le\varepsilon$（把 $\varepsilon$ 换成 $\varepsilon/2$）；$\forall\varepsilon>0$ 换成 $\forall\varepsilon\in(0,1)$。但“存在 $N$”不能改成“存在无穷多个 $n$”，也不能把 $N$ 提到 $\varepsilon$ 前面——后者会变成“存在 $N$，对一切 $\varepsilon>0$ 都有 $|x_n-a|<\varepsilon$”，只有最终为常数的数列才满足。
+> **补充说明**：这段定义有三处可以替换而不改变含义：$n>N$ 换成 $n\ge N$（把 $N$ 加一即可）；$|x_n-a|<\varepsilon$ 换成 $\le\varepsilon$（把 $\varepsilon$ 换成 $\dfrac{\varepsilon}{2}$）；$\forall\varepsilon>0$ 换成 $\forall\varepsilon\in(0,1)$。但“存在 $N$”不能改成“存在无穷多个 $n$”，也不能把 $N$ 提到 $\varepsilon$ 前面——后者会变成“存在 $N$，对一切 $\varepsilon>0$ 都有 $|x_n-a|<\varepsilon$”，只有最终为常数的数列才满足。
 
 回到上面的例子，用定义验证 $x_n=0.\underbrace{33\cdots3}_{n}\to \frac13$：注意
 
@@ -111,7 +111,7 @@ $$\left|x_n-\frac13\right|<\frac{5n}{9n^2}=\frac{5}{9n}.$$
 
 这里放大的思路值得记住：分子用 $|10-5n|<5n$ 把常数项扔掉，分母只留最高次项并夸大（去掉正项使分母变小、整个分式变大），剩下 $\frac{5}{9n}$ 就能解出 $n$。
 
-> **补充说明**：这里的 $N$ 同时要保证 $n\ge3$（使分母的估计成立）和 $n>5/(9\varepsilon)$（使误差小于 $\varepsilon$）。因为条件写的是 $n>N$，取 $N=\max\{2,\lfloor5/(9\varepsilon)\rfloor\}$ 已经足够。
+> **补充说明**：这里的 $N$ 同时要保证 $n\ge3$（使分母的估计成立）和 $n>\dfrac{5}{9\varepsilon}$（使误差小于 $\varepsilon$）。因为条件写的是 $n>N$，取 $N=\max\{2,\dfrac{\lfloor5}{(9\varepsilon)\rfloor}\}$ 已经足够。
 
 **例 2** 设 $0<|q|<1$，证明 $\lim\limits_{n\to\infty}q^n=0$。
 
@@ -215,7 +215,7 @@ $$0<(n+1)^\alpha-n^\alpha=n^\alpha\left[\left(1+\frac1n\right)^\alpha-1\right].$
 
 $$0<(n+1)^\alpha-n^\alpha\le n^\alpha\cdot\frac{\alpha}{n}=\alpha n^{\alpha-1}=\frac{\alpha}{n^{1-\alpha}}\to0 .$$
 
-关键是先提出 $n^\alpha$，把幂之差转成 $(1+1/n)^\alpha-1$，再用上述不等式给出 $\alpha/n$ 的上界。由 $1-\alpha>0$，最终得到的上界趋于零。
+关键是先提出 $n^\alpha$，把幂之差转成 $(1+\dfrac{1}{n})^\alpha-1$，再用上述不等式给出 $\dfrac{\alpha}{n}$ 的上界。由 $1-\alpha>0$，最终得到的上界趋于零。
 
 ## 四则运算
 
@@ -237,7 +237,7 @@ $$|x_ny_n-ab|\le|x_n||y_n-b|+|b||x_n-a|,$$
 
 **例 9** 设 $a>0$，证明 $\lim\limits_{n\to\infty}\sqrt[n]{a}=1$。
 
-**证明** $a=1$ 时显然。$a>1$ 时即例 3。$0<a<1$ 时 $\frac1a>1$，由例 3 得 $\sqrt[n]{\frac1a}\to1$，而 $\sqrt[n]{a}=\dfrac{1}{\sqrt[n]{1/a}}$，由商的法则得 $\sqrt[n]{a}\to1$。
+**证明** $a=1$ 时显然。$a>1$ 时即例 3。$0<a<1$ 时 $\frac1a>1$，由例 3 得 $\sqrt[n]{\frac1a}\to1$，而 $\sqrt[n]{a}=\dfrac{1}{\sqrt[n]{\dfrac{1}{a}}}$，由商的法则得 $\sqrt[n]{a}\to1$。
 
 **例 10** 设 $x_n>0\ (n\ge1)$，$\lim\limits_{n\to\infty}x_n=a$，证明 $\lim\limits_{n\to\infty}\sqrt[n]{x_1x_2\cdots x_n}=a$。
 
@@ -259,9 +259,9 @@ $$(1-\varepsilon)^{n-N}P\le y_1y_2\cdots y_n\le(1+\varepsilon)^{n-N}P .$$
 
 开 $n$ 次方：
 
-$$(1-\varepsilon)^{1-\frac Nn}P^{1/n}\le\sqrt[n]{y_1\cdots y_n}\le(1+\varepsilon)^{1-\frac Nn}P^{1/n}.$$
+$$(1-\varepsilon)^{1-\frac Nn}P^{\frac{1}{n}}\le\sqrt[n]{y_1\cdots y_n}\le(1+\varepsilon)^{1-\frac Nn}P^{\frac{1}{n}}.$$
 
-$N$ 固定，$P^{1/n}\to1$，故两端分别趋于 $1-\varepsilon$ 与 $1+\varepsilon$。于是存在 $N'$，当 $n>N'$ 时
+$N$ 固定，$P^{\frac{1}{n}}\to1$，故两端分别趋于 $1-\varepsilon$ 与 $1+\varepsilon$。于是存在 $N'$，当 $n>N'$ 时
 
 $$1-2\varepsilon<\sqrt[n]{y_1\cdots y_n}<1+2\varepsilon.$$
 
@@ -401,13 +401,13 @@ $$x_n=\sum_{k=1}^{n}\frac1k-\ln n>\ln(n+1)-\ln n>0,$$
 
 $$L_n=2nr\sin\frac{\pi}{n},\qquad \frac{L_n}{2r}=n\sin\frac{\pi}{n}.$$
 
-当 $n\to\infty$ 时，$n\sin\frac{\pi}{n}=\pi\cdot\frac{\sin(\pi/n)}{\pi/n}\to\pi$。这个极限就是圆周长与直径之比，记作 $\pi$，它是无量纲的，与半径大小无关。实际计算时用外切正 $n$ 边形的周长 $2nr\tan\frac{\pi}{n}$ 从另一侧夹住，误差可以估计，这正是刘徽割圆术的算法含义。
+当 $n\to\infty$ 时，$n\sin\frac{\pi}{n}=\pi\cdot\frac{\sin(\dfrac{\pi}{n})}{\dfrac{\pi}{n}}\to\pi$。这个极限就是圆周长与直径之比，记作 $\pi$，它是无量纲的，与半径大小无关。实际计算时用外切正 $n$ 边形的周长 $2nr\tan\frac{\pi}{n}$ 从另一侧夹住，误差可以估计，这正是刘徽割圆术的算法含义。
 
 **例 18** 推导圆的面积公式。
 
 **解** 把圆分成 $n$ 个全等的扇形，每个扇形用等腰三角形近似，面积 $\frac12r^2\sin\frac{2\pi}{n}$，于是内接正 $n$ 边形的面积
 
-$$S_n=\frac n2 r^2\sin\frac{2\pi}{n}=\pi r^2\cdot\frac{\sin(2\pi/n)}{2\pi/n}\to\pi r^2 .$$
+$$S_n=\frac n2 r^2\sin\frac{2\pi}{n}=\pi r^2\cdot\frac{\sin(\frac{2\pi}{n})}{\frac{2\pi}{n}}\to\pi r^2 .$$
 
 外切正 $n$ 边形的面积 $\frac n2r^2\tan\frac{2\pi}{n}$ 同样趋于 $\pi r^2$，两边夹得圆面积 $S=\pi r^2$。
 
@@ -451,7 +451,7 @@ $$
 \end{aligned}
 $$
 
-当 $n\ge 4$ 时，分子中的因子大于 $2-5/16>1$，分母中的因子在 $0$ 与 $5$ 之间。对任意 $G>0$，取 $N=\max\{4,\lfloor5G\rfloor\}$，则 $n>N$ 时原式大于 $n/5>G$。
+当 $n\ge 4$ 时，分子中的因子大于 $2-\dfrac{5}{16}>1$，分母中的因子在 $0$ 与 $5$ 之间。对任意 $G>0$，取 $N=\max\{4,\lfloor5G\rfloor\}$，则 $n>N$ 时原式大于 $\dfrac{n}{5}>G$。
 
 **无穷大量的运算性质。**
 
@@ -511,7 +511,7 @@ $$\lim_{n\to\infty}\frac{x_n}{y_n}=a .$$
 
 注意条件里 $\{y_n\}$ 必须是正无穷大量；只有“$y_n$ 单调增加”不够。
 
-> **补充说明**：这个条件在证明的哪一步用？情形 1 中把 $\left|\frac{x_{N_1}}{y_n}\right|<\varepsilon$ 压下去，靠的正是 $y_n\to+\infty$；若 $y_n$ 只单调增加而有界，$x_{N_1}/y_n$ 不会自动变小，结论可能不成立。还要注意，定理只保证“差分比的极限存在时，原比的极限等于它”，不能反过来由原比推差分比。
+> **补充说明**：这个条件在证明的哪一步用？情形 1 中把 $\left|\frac{x_{N_1}}{y_n}\right|<\varepsilon$ 压下去，靠的正是 $y_n\to+\infty$；若 $y_n$ 只单调增加而有界，$\dfrac{x_{N_1}}{y_n}$ 不会自动变小，结论可能不成立。还要注意，定理只保证“差分比的极限存在时，原比的极限等于它”，不能反过来由原比推差分比。
 
 **证明** 分情形。
 
@@ -559,7 +559,7 @@ $$\frac{n^k}{(k+1)n^k-C_{k+1}^2n^{k-1}+\cdots}=\frac{1}{(k+1)-C_{k+1}^2\frac1n+\
 
 故原极限为 $\dfrac{1}{k+1}$。
 
-这里不必去求和 $\sum_{j=1}^n j^k$ 的公式，Stolz 定理把"求和式的极限"转成了"差分比的极限"，而差分比的分母展开后只留下最高次项，一步就到位。$k=1$ 时得到 $\frac{n(n+1)/2}{n^2}\to\frac12$，$k=2$ 时得到 $\frac13$，与熟知的结果一致。
+这里不必去求和 $\sum_{j=1}^n j^k$ 的公式，Stolz 定理把"求和式的极限"转成了"差分比的极限"，而差分比的分母展开后只留下最高次项，一步就到位。$k=1$ 时得到 $\frac{\dfrac{n(n+1)}{2}}{n^2}\to\frac12$，$k=2$ 时得到 $\frac13$，与熟知的结果一致。
 
 **例 23** 设 $0<x_1<1$，$x_{n+1}=x_n(1-x_n)$。(1) 证明 $\{x_n\}$ 收敛并求极限；(2) 求 $\lim\limits_{n\to\infty}nx_n$。
 

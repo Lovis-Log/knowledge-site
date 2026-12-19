@@ -70,7 +70,7 @@ $$
 A=\begin{bmatrix}0 & -\pi\\ \pi & 0\end{bmatrix}.
 $$
 
-Term by term: the first is the identity $I$ (that is what the zeroth power means), the second is $A$, the third is $A^2/2$, and so on. Let a computer keep adding and the sum settles near $-I$:
+Term by term: the first is the identity $I$ (that is what the zeroth power means), the second is $A$, the third is $\dfrac{A^2}{2}$, and so on. Let a computer keep adding and the sum settles near $-I$:
 
 $$
 e^{A}=-I.

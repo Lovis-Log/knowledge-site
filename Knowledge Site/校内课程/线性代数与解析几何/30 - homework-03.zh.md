@@ -64,7 +64,7 @@ $$
 A^n=\begin{pmatrix}\cos n\alpha&-\sin n\alpha\\ \sin n\alpha&\cos n\alpha\end{pmatrix}.
 $$
 
-**验算**：取 $\alpha=\pi/6$、$n=3$，则 $A^3$ 应为 $\begin{pmatrix}\cos\frac{\pi}{2}&-\sin\frac{\pi}{2}\\ \sin\frac{\pi}{2}&\cos\frac{\pi}{2}\end{pmatrix}=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$；直接乘两次也得到该矩阵 ✓。
+**验算**：取 $\alpha=\dfrac{\pi}{6}$、$n=3$，则 $A^3$ 应为 $\begin{pmatrix}\cos\frac{\pi}{2}&-\sin\frac{\pi}{2}\\ \sin\frac{\pi}{2}&\cos\frac{\pi}{2}\end{pmatrix}=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$；直接乘两次也得到该矩阵 ✓。
 
 ---
 

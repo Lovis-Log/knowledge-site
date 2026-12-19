@@ -34,7 +34,7 @@ sources: [{"kind": "article", "title": "数学分析阶段测试试卷.pdf", "ur
 
 **参考答案**：$\dfrac12$。
 
-> **补充解答**：由 $1-\cos x\sim\dfrac{x^{2}}{2}$ 得极限 $\dfrac12$。也可用 $1-\cos x=2\sin^{2}\dfrac x2$ 和 $\dfrac{\sin(x/2)}{x/2}\to1$。
+> **补充解答**：由 $1-\cos x\sim\dfrac{x^{2}}{2}$ 得极限 $\dfrac12$。也可用 $1-\cos x=2\sin^{2}\dfrac x2$ 和 $\dfrac{\sin(\dfrac{x}{2})}{\dfrac{x}{2}}\to1$。
 
 ### 第 3 题（4 分）
 
@@ -42,7 +42,7 @@ sources: [{"kind": "article", "title": "数学分析阶段测试试卷.pdf", "ur
 
 **参考答案**：$e^{2}$。
 
-> **补充解答**：取 $u=\dfrac2x$，用 $\lim\limits_{u\to0}(1+u)^{1/u}=e$：
+> **补充解答**：取 $u=\dfrac2x$，用 $\lim\limits_{u\to0}(1+u)^{\frac{1}{u}}=e$：
 >
 > $$
 > \left(1+\frac2x\right)^{x}=\left[\left(1+\frac2x\right)^{\frac{x}{2}}\right]^{2}\longrightarrow e^{2}.
@@ -170,7 +170,7 @@ $$
 
 > **补充说明**
 >
-> 项数随 $n$ 增长，可先用统一的上下界夹住每一项，再对 $n$ 项求和。上界若取更紧的 $1/\sqrt{n^2+1}$，总和上界是 $n/\sqrt{n^2+1}$，同样趋于 $1$。
+> 项数随 $n$ 增长，可先用统一的上下界夹住每一项，再对 $n$ 项求和。上界若取更紧的 $\dfrac{1}{\sqrt{n^2+1}}$，总和上界是 $\dfrac{n}{\sqrt{n^2+1}}$，同样趋于 $1$。
 
 ## 三、证明题（本大题共 4 小题，共 52 分）
 
@@ -210,7 +210,7 @@ $$
 >
 > 选取 $N$ 的思路是先把误差化为关于 $n$ 的式子，再解不等式 $\dfrac{5}{3(3n-1)}<\varepsilon$，得到 $n>\dfrac{5}{9\varepsilon}+\dfrac13$；取整后即原件所取的 $N$。
 >
-> $N$ 不必取到最紧，凡使 $n>N$ 时 $\dfrac{5}{3(3n-1)}<\varepsilon$ 的整数都可。例如取 $N=\left[\dfrac{5}{9\varepsilon}\right]+1$（估计更松；$n>N$ 时 $n>\dfrac{5}{9\varepsilon}+1$，仍得 $9n-3>\dfrac{5}{\varepsilon}$），或 $N=\left[\dfrac{5}{6\varepsilon}\right]+1$（更松；因 $3(3n-1)\ge6n$，只需 $6n>5/\varepsilon$）。这些取法同样满足定义，但原件取法最贴近临界值。
+> $N$ 不必取到最紧，凡使 $n>N$ 时 $\dfrac{5}{3(3n-1)}<\varepsilon$ 的整数都可。例如取 $N=\left[\dfrac{5}{9\varepsilon}\right]+1$（估计更松；$n>N$ 时 $n>\dfrac{5}{9\varepsilon}+1$，仍得 $9n-3>\dfrac{5}{\varepsilon}$），或 $N=\left[\dfrac{5}{6\varepsilon}\right]+1$（更松；因 $3(3n-1)\ge6n$，只需 $6n>\dfrac{5}{\varepsilon}$）。这些取法同样满足定义，但原件取法最贴近临界值。
 
 ### 第 11 题（12 分）递推数列收敛
 

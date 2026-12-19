@@ -46,7 +46,7 @@ This is a **two-sided** limit: $f$ must be defined in a neighbourhood of $x_0$, 
 | 7:02 | Sum rule (proof) |
 | 10:52 | Statement of the Leibniz rule |
 | 13:12 | Differentiable implies continuous (proof) |
-| 21:01 | Three examples: $\vert x\vert $, $x\sin(1/x)$, $x^2\sin(1/x)$ |
+| 21:01 | Three examples: $\vert x\vert $, $x\sin(1/x)$, $x^2\sin(\dfrac{1}{x})$ |
 | 36:54 | Leibniz rule (proof) |
 | 42:58 | Quotient rule (proof) |
 | 53:50 | Using the rules on polynomials and rational functions |
@@ -137,9 +137,9 @@ The lesson: differentiability requires the two sides to agree on a slope; a corn
 
 ### Example 2: $f(x)=x\sin\dfrac1x$ at $0$
 
-Set $f(0)=0$ and $f(x)=x\sin(1/x)$ for $x\ne0$.
+Set $f(0)=0$ and $f(x)=x\sin(\dfrac{1}{x})$ for $x\ne0$.
 
-**Continuity.** Since $|\sin(1/x)|\le1$,
+**Continuity.** Since $|\sin(\dfrac{1}{x})|\le1$,
 
 $$
 |f(x)-f(0)|=|x|\left|\sin\frac1x\right|\le|x|\to0,
@@ -150,22 +150,22 @@ so $f$ is continuous at $0$ (in fact everywhere).
 **Non-differentiability.** The difference quotient at $0$ is
 
 $$
-\frac{f(x)-f(0)}{x-0}=\frac{x\sin(1/x)}{x}=\sin\frac1x .
+\frac{f(x)-f(0)}{x-0}=\frac{x\sin(\frac{1}{x})}{x}=\sin\frac1x .
 $$
 
-As $x\to0$, $\sin(1/x)$ oscillates infinitely often between $-1$ and $1$ and has no limit. So $f$ is not differentiable at $0$.
+As $x\to0$, $\sin(\dfrac{1}{x})$ oscillates infinitely often between $-1$ and $1$ and has no limit. So $f$ is not differentiable at $0$.
 
-This example is worse than $|x|$: restricting $|x|$ to $x>0$ makes it differentiable from the right, whereas $x\sin(1/x)$ fails from either side — the oscillation happens in every neighbourhood, in every direction.
+This example is worse than $|x|$: restricting $|x|$ to $x>0$ makes it differentiable from the right, whereas $x\sin(\dfrac{1}{x})$ fails from either side — the oscillation happens in every neighbourhood, in every direction.
 
 ### Example 3: $f(x)=x^2\sin\dfrac1x$ at $0$
 
 Again set $f(0)=0$. The difference quotient is now
 
 $$
-\frac{x^2\sin(1/x)}{x}=x\sin\frac1x .
+\frac{x^2\sin(\frac{1}{x})}{x}=x\sin\frac1x .
 $$
 
-Since $|x\sin(1/x)|\le|x|\to0$, the difference quotient has limit $0$, so $f'(0)=0$.
+Since $|x\sin(\dfrac{1}{x})|\le|x|\to0$, the difference quotient has limit $0$, so $f'(0)=0$.
 
 The same oscillation is flattened by one extra factor of $x$. Together the two examples pin down the distinction: **continuity controls the size of function values, differentiability also controls the oscillation of the difference quotient**; multiplying by $x$ cancels the denominator and damps the amplitude.
 
@@ -267,7 +267,7 @@ $$
 -\frac{f(x_0)}{g(x)g(x_0)}\cdot\frac{g(x)-g(x_0)}{x-x_0}.
 $$
 
-Let $x\to x_0$. Since $g$ is differentiable hence continuous, $g(x)\to g(x_0)\ne0$, so $1/g(x)\to1/g(x_0)$. The two difference quotients tend to $f'(x_0)$ and $g'(x_0)$. Hence
+Let $x\to x_0$. Since $g$ is differentiable hence continuous, $g(x)\to g(x_0)\ne0$, so $\dfrac{1}{g(x)}\to1/g(x_0)$. The two difference quotients tend to $f'(x_0)$ and $g'(x_0)$. Hence
 
 $$
 \frac{f'(x_0)}{g(x_0)}-\frac{f(x_0)g'(x_0)}{g(x_0)^2}
@@ -277,7 +277,7 @@ $$
 
 $\square$
 
-The lecturer notes an alternative: prove the special case $1/g$ first (take $f\equiv1$), then apply Leibniz to $f\cdot(1/g)$. Both work; the direct common-denominator version finishes in one pass but has longer algebra.
+The lecturer notes an alternative: prove the special case $\dfrac{1}{g}$ first (take $f\equiv1$), then apply Leibniz to $f\cdot(\dfrac{1}{g})$. Both work; the direct common-denominator version finishes in one pass but has longer algebra.
 
 ## Building whole classes of functions
 
@@ -303,7 +303,7 @@ $$
 
 The constant term contributes $0$.
 
-**Rational functions.** If $R(x)=P(x)/Q(x)$ with $P,Q$ polynomials, the quotient rule gives, wherever $Q(x)\ne0$,
+**Rational functions.** If $R(x)=\dfrac{P(x)}{Q(x)}$ with $P,Q$ polynomials, the quotient rule gives, wherever $Q(x)\ne0$,
 
 $$
 R'(x)=\frac{P'(x)Q(x)-P(x)Q'(x)}{Q(x)^2}.
@@ -376,7 +376,7 @@ This theorem is the seed of Rolle's theorem, hence of the mean value theorem, he
 
 - The derivative is the (two-sided) limit of the difference quotient; $x\ne x_0$ and a neighbourhood of $x_0$ are required.
 - The derivative of a constant is $0$; the derivative of the identity is $1$.
-- Differentiable implies continuous; continuous does not imply differentiable. $|x|$ and $x\sin(1/x)$ are continuous but not differentiable; $x^2\sin(1/x)$ is differentiable.
+- Differentiable implies continuous; continuous does not imply differentiable. $|x|$ and $x\sin(\dfrac{1}{x})$ are continuous but not differentiable; $x^2\sin(\dfrac{1}{x})$ is differentiable.
 - The sum, Leibniz and quotient rules are proved by inserting cross terms and using limit algebra; Leibniz and the quotient rule rely on "differentiable implies continuous".
 - The chain rule splits into $f'(x_0)\ne0$ and $f'(x_0)=0$; the latter needs separate treatment of $f(x)=f(x_0)$.
 - From these rules every polynomial and rational function is differentiable wherever its denominator does not vanish, with an explicit derivative.
@@ -402,11 +402,11 @@ $$
 |f(x)-f(x_0)|\le|f(x)-f(x_0)-L(x-x_0)|+|L||x-x_0|<(1+|L|)|x-x_0|.
 $$
 
-Given $\varepsilon>0$, take $\delta_1=\min\{\delta,\varepsilon/(1+|L|)\}$; then $0<|x-x_0|<\delta_1$ gives $|f(x)-f(x_0)|<\varepsilon$, and at $x=x_0$ the left side is $0$. Hence $f$ is continuous.
+Given $\varepsilon>0$, take $\delta_1=\min\{\delta,\dfrac{\varepsilon}{1+|L|}\}$; then $0<|x-x_0|<\delta_1$ gives $|f(x)-f(x_0)|<\varepsilon$, and at $x=x_0$ the left side is $0$. Hence $f$ is continuous.
 
-**3. Why is $|x|$ not differentiable at $0$, while $x^2\sin(1/x)$ is?**
+**3. Why is $|x|$ not differentiable at $0$, while $x^2\sin(\dfrac{1}{x})$ is?**
 
-Reference answer: The difference is in the quotient. For $|x|$ the quotient is $\operatorname{sgn}(x)$, with right limit $1$ and left limit $-1$, so the two-sided limit fails. For $x^2\sin(1/x)$ the quotient is $x\sin(1/x)$; although $\sin(1/x)$ oscillates between $-1$ and $1$, the factor $x$ damps it, $|x\sin(1/x)|\le|x|\to0$, and the limit exists and equals $0$. The first fails because a corner gives different one-sided slopes; the second is flattened because the amplitude decays.
+Reference answer: The difference is in the quotient. For $|x|$ the quotient is $\operatorname{sgn}(x)$, with right limit $1$ and left limit $-1$, so the two-sided limit fails. For $x^2\sin(\dfrac{1}{x})$ the quotient is $x\sin(\dfrac{1}{x})$; although $\sin(\dfrac{1}{x})$ oscillates between $-1$ and $1$, the factor $x$ damps it, $|x\sin(\dfrac{1}{x})|\le|x|\to0$, and the limit exists and equals $0$. The first fails because a corner gives different one-sided slopes; the second is flattened because the amplitude decays.
 
 **4. Prove the Leibniz rule and identify where continuity is used.**
 
@@ -420,7 +420,7 @@ $$
 
 inserting $-\,f(x_0)g(x)+f(x_0)g(x)$ in the middle. As $x\to x_0$ the first quotient tends to $f'(x_0)$ and the second to $g'(x_0)$. **Continuity is used to replace the limit of $g(x)$ by $g(x_0)$**; since $g$ is only assumed differentiable, "differentiable implies continuous" must come first. Without it the limit of $g(x)$ is not available.
 
-**5. Use the quotient rule to differentiate $f(x)=1/x$ and state the domain restriction.**
+**5. Use the quotient rule to differentiate $f(x)=\dfrac{1}{x}$ and state the domain restriction.**
 
 Reference answer: Take numerator $1$ and denominator $x$. The quotient rule gives
 
@@ -428,7 +428,7 @@ $$
 f'(x)=\frac{0\cdot x-1\cdot1}{x^2}=-\frac{1}{x^2},\qquad x\ne0 .
 $$
 
-The quotient rule requires the denominator to be nonzero near the point, so the conclusion holds only for $x\ne0$. It also shows $1/x$ is not differentiable at $0$ — it is not even defined there.
+The quotient rule requires the denominator to be nonzero near the point, so the conclusion holds only for $x\ne0$. It also shows $\dfrac{1}{x}$ is not differentiable at $0$ — it is not even defined there.
 
 **6. In the chain rule proof, why can the limit of a product not be applied directly to $\dfrac{g(f(x))-g(f(x_0))}{x-x_0}$?**
 
@@ -446,13 +446,13 @@ x^2\sin\dfrac1x, & x\ne0,\\
 \end{cases}
 $$
 
-It is differentiable at $0$ with $f'(0)=0$ (the quotient is $x\sin(1/x)\to0$). But for $x\ne0$,
+It is differentiable at $0$ with $f'(0)=0$ (the quotient is $x\sin(\dfrac{1}{x})\to0$). But for $x\ne0$,
 
 $$
 f'(x)=2x\sin\frac1x-\cos\frac1x,
 $$
 
-and $\cos(1/x)$ does not converge as $x\to0$, so $f'$ is discontinuous at $0$. Thus differentiability does not imply continuity of the derivative; that is a genuinely stronger condition.
+and $\cos(\dfrac{1}{x})$ does not converge as $x\to0$, so $f'$ is discontinuous at $0$. Thus differentiability does not imply continuity of the derivative; that is a genuinely stronger condition.
 
 ## Relation to neighbouring lectures
 

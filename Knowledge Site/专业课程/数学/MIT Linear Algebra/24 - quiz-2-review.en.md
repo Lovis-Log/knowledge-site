@@ -216,7 +216,7 @@ Let a $4\times4$ matrix $A$ have eigenvalues $\lambda_1,\dots,\lambda_4$.
 | Question | Answer | Reason |
 | --- | --- | --- |
 | When is $A$ invertible? | All $\lambda_i\ne0$ | A zero eigenvalue is equivalent to singularity |
-| $\det(A^{-1})$ | $\dfrac{1}{\lambda_1\lambda_2\lambda_3\lambda_4}$ | $A^{-1}$ has eigenvalues $1/\lambda_i$ |
+| $\det(A^{-1})$ | $\dfrac{1}{\lambda_1\lambda_2\lambda_3\lambda_4}$ | $A^{-1}$ has eigenvalues $\dfrac{1}{\lambda_i}$ |
 | $\operatorname{tr}(A+I)$ | $\lambda_1+\lambda_2+\lambda_3+\lambda_4+4$ | Adding $I$ shifts every eigenvalue by 1 |
 
 All three follow from the two identities: eigenvalues sum to the trace and multiply to the determinant.
@@ -261,7 +261,7 @@ $$
 so
 
 $$
-\lambda=\frac{1\pm i\sqrt3}{2}=e^{\pm i\pi/3}
+\lambda=\frac{1\pm i\sqrt3}{2}=e^{\pm \frac{i\pi}{3}}
 $$
 
 Both eigenvalues have modulus 1, so $D_n$ neither converges nor blows up; it is periodic. Since $\lambda^6=1$, the sixth power of the matrix is the identity and the sequence has period six.
@@ -309,7 +309,7 @@ The lecture's conjecture: odd sizes are singular, even sizes are invertible, and
 
 ## Core review
 
-- Projection onto a line: $P=aa^T/a^Ta$, rank 1, eigenvalues 1 and 0.
+- Projection onto a line: $P=\dfrac{aa^T}{a^Ta}$, rank 1, eigenvalues 1 and 0.
 - A projection difference equation reaches its fixed point after one step.
 - Least squares: solve $A^TA\hat x=A^Tb$; the projection happens in the space where $b$ lives.
 - Gram-Schmidt subtracts the component along directions already chosen.

@@ -43,7 +43,7 @@ This lecture answers exactly that. The answer comes in two steps: a ladder probl
 | 10:20 | Staying on the circle just means $dS = 0$ |
 | 10:50 | A second example: $\sin x \cdot y^2 = x$ |
 | 13:16 | Using implicit differentiation to find the derivative of $\ln x$ |
-| 14:06 | $e^y = x$ collapses the result to $1/x$ |
+| 14:06 | $e^y = x$ collapses the result to $\dfrac{1}{x}$ |
 
 ## The circle: a curve that is not a graph
 
@@ -53,11 +53,11 @@ Points on the circle satisfy $x^2 + y^2 = 25$, which is the Pythagorean theorem 
 
 *Figure: the tangent is perpendicular to the radius, and implicit differentiation gives the same slope; the ladder just adds time to the same constraint.*
 
-We want the tangent slope at $(3,4)$. There is a geometric shortcut: the tangent is perpendicular to the radius at that point. The radius has slope $4/3$, so the tangent has slope $-3/4$.
+We want the tangent slope at $(3,4)$. There is a geometric shortcut: the tangent is perpendicular to the radius at that point. The radius has slope $\dfrac{4}{3}$, so the tangent has slope $-\dfrac{3}{4}$.
 
 But that shortcut works only for circles. Another curve offers no "radius" to speak of, so a general method is needed.
 
-The general idea is the familiar one: zoom in until the curve looks like a straight line, then ask for the ratio of vertical to horizontal change along a small step. The vertical component is $dy$, the horizontal $dx$, and the slope is $dy/dx$.
+The general idea is the familiar one: zoom in until the curve looks like a straight line, then ask for the ratio of vertical to horizontal change along a small step. The vertical component is $dy$, the horizontal $dx$, and the slope is $\dfrac{dy}{dx}$.
 
 The trouble is that **this curve is not the graph of a function**. $x$ is not an input and $y$ is not an output; they are simply two quantities tied together by an equation. You cannot ask "give $x$ a $dx$, how much does $y$ move," because on the circle one $x$ corresponds to two $y$'s.
 
@@ -83,7 +83,7 @@ $$
 \frac{dy}{dx} = -\frac{x}{y} .
 $$
 
-At $(3,4)$ that gives $-3/4$, matching the geometric shortcut.
+At $(3,4)$ that gives $-\dfrac{3}{4}$, matching the geometric shortcut.
 
 The answer is right, but the process is unsettling: **what is being differentiated, and with respect to what?**
 
@@ -131,7 +131,7 @@ $$
 \frac{dx}{dt} = \frac{4}{3}\ \mathrm{m/s}.
 $$
 
-The bottom slides outward at $4/3$ metres per second.
+The bottom slides outward at $\dfrac{4}{3}$ metres per second.
 
 ## The difference between the two cases
 
@@ -204,11 +204,11 @@ That is exactly the result of the "strange procedure," now with a clear reading:
 
 Strictly speaking, $dS = 0$ keeps the step on the **tangent line** rather than on the circle, since $dS$ is only first-order and ignores second-order terms. But for small enough steps the tangent and the circle nearly coincide, so the condition gives the tangent direction.
 
-And $dy/dx$ is exactly that tangent slope. The whole thing now hangs together:
+And $\dfrac{dy}{dx}$ is exactly that tangent slope. The whole thing now hangs together:
 
 1. $S$ is a function of two inputs;
 2. a step along the curve must leave $S$ unchanged;
-3. setting $dS = 0$ and solving for $dy/dx$ gives the tangent slope.
+3. setting $dS = 0$ and solving for $\dfrac{dy}{dx}$ gives the tangent slope.
 
 ## A second example
 
@@ -234,7 +234,7 @@ $$
 \sin x \cdot 2y\,dy + y^2\cos x\,dx = dx .
 $$
 
-From here it is algebra. The most common goal is $dy/dx$: keep the $dy$ terms on the left and move the rest over,
+From here it is algebra. The most common goal is $\dfrac{dy}{dx}$: keep the $dy$ terms on the left and move the rest over,
 
 $$
 2y \sin x \, dy = \left(1 - y^2 \cos x\right) dx ,
@@ -293,8 +293,8 @@ As an aside, this line of thinking is a trailer for multivariable calculus, whic
 - The circle is that situation with the time parameter removed: $dx$ and $dy$ float free, but still mean the two components of a small step.
 - Reading $x^2+y^2$ as a two-input function $S(x,y)$, $dS = 2x\,dx + 2y\,dy$ is the change caused by any small step.
 - Requiring the step to stay on the curve means requiring $dS = 0$; strictly this gives the tangent direction, which coincides with the curve for small steps.
-- Solving for $dy/dx$ gives the tangent slope, typically depending on both $x$ and $y$.
-- The same method yields the derivative of $\ln x$: from $e^y = x$ comes $e^y\,dy = dx$, hence $1/x$.
+- Solving for $\dfrac{dy}{dx}$ gives the tangent slope, typically depending on both $x$ and $y$.
+- The same method yields the derivative of $\ln x$: from $e^y = x$ comes $e^y\,dy = dx$, hence $\dfrac{1}{x}$.
 
 ## Check your understanding
 
@@ -308,7 +308,7 @@ Answer: in the ladder, $x$ and $y$ are both functions of time and the equation h
 
 **3. In $dS = 2x\,dx + 2y\,dy$, are $dx$ and $dy$ independent?**
 
-Answer: at the moment $dS$ is written, yes — they describe an arbitrary small step in any direction of the plane and may be chosen freely. Only when the step is required to stay on the curve does the constraint $dS = 0$ bind them together and fix the ratio $dy/dx$. Keeping the two stages apart matters: first allow any direction, then impose the constraint.
+Answer: at the moment $dS$ is written, yes — they describe an arbitrary small step in any direction of the plane and may be chosen freely. Only when the step is required to stay on the curve does the constraint $dS = 0$ bind them together and fix the ratio $\dfrac{dy}{dx}$. Keeping the two stages apart matters: first allow any direction, then impose the constraint.
 
 **4. Why does $dS = 0$ strictly describe the tangent line rather than the curve?**
 

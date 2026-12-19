@@ -26,9 +26,9 @@ sources: [{"kind": "article", "title": "6 机械振动习题.pdf", "url": "https
 
 答案：B
 
-解：第一个质点自正位移处回到平衡位置，此刻其位移为零、速度沿 $-x$ 方向，相位为 $\pi/2$（若取 $-\pi/2$ 则速度为正，不符）。第二个质点此刻在最大正位移处，相位为 $0$。
+解：第一个质点自正位移处回到平衡位置，此刻其位移为零、速度沿 $-x$ 方向，相位为 $\dfrac{\pi}{2}$（若取 $-\dfrac{\pi}{2}$ 则速度为正，不符）。第二个质点此刻在最大正位移处，相位为 $0$。
 
-两质点同频，同一时刻的相位之差就是初相之差。第二个质点的相位比第一个少 $\pi/2$，故初相为 $\alpha-\dfrac{\pi}{2}$，选 B。
+两质点同频，同一时刻的相位之差就是初相之差。第二个质点的相位比第一个少 $\dfrac{\pi}{2}$，故初相为 $\alpha-\dfrac{\pi}{2}$，选 B。
 
 > 注意（C）与（B）在数值上只差 $2\pi$：$\alpha-\frac{3\pi}{2}=\alpha-\frac{\pi}{2}-2\pi$。这类题的标准写法取 $|\varphi|\le\pi$ 的主值，故答 B 而不答 C。
 
@@ -77,10 +77,10 @@ $$
 此处轴到质心的距离 $d=\dfrac{l}{2}$，代入 $J=\dfrac{1}{3}ml^2$：
 
 $$
-T=2\pi\sqrt{\frac{ml^2/3}{mg\,l/2}}=2\pi\sqrt{\frac{2l}{3g}}
+T=2\pi\sqrt{\frac{\frac{ml^2}{3}}{mg\,\frac{l}{2}}}=2\pi\sqrt{\frac{2l}{3g}}
 $$
 
-故选 C。注意这里必须用轴到质心的距离 $l/2$，不能把 $d$ 写成 $l$。可作检验：把质量全部集中到质心（$J=ml^2/4$）应得单摆公式 $2\pi\sqrt{l/2g}$，而 $2l/3>l/2$，复摆周期比同长单摆略长，符合"质量分布越分散、周期越长"的直觉。
+故选 C。注意这里必须用轴到质心的距离 $\dfrac{l}{2}$，不能把 $d$ 写成 $l$。可作检验：把质量全部集中到质心（$J=\dfrac{ml^2}{4}$）应得单摆公式 $2\pi\sqrt{\dfrac{l}{2g}}$，而 $\dfrac{2l}{3}>\dfrac{l}{2}$，复摆周期比同长单摆略长，符合"质量分布越分散、周期越长"的直觉。
 
 ### 题目 4 · 选择题 4
 
@@ -88,7 +88,7 @@ $$
 
 一个质点作简谐振动，振幅为 $A$，在起始时刻质点的位移为 $\dfrac{1}{2}A$，且向 $x$ 轴的正方向运动，代表此简谐振动的旋转矢量图为［ ］
 
-![旋转矢量图四个选项](/course-materials/campus-basic-physics/figures/36-01.png)
+![旋转矢量图四个选项](/course-materials/campus-basic-physics/figures/36-01.webp)
 
 答案：B
 
@@ -104,7 +104,7 @@ $$
 
 <!-- homework-topic: 简谐振动在 $t=0$ 与 $t=T/8$ 时的动能之比 -->
 
-一物体作简谐振动，振动方程为 $x=A\cos\left(\omega t+\dfrac{1}{2}\pi\right)$。则该物体在 $t=0$ 时刻的动能与 $t=T/8$（$T$ 为振动周期）时刻的动能之比为［ ］
+一物体作简谐振动，振动方程为 $x=A\cos\left(\omega t+\dfrac{1}{2}\pi\right)$。则该物体在 $t=0$ 时刻的动能与 $t=\dfrac{T}{8}$（$T$ 为振动周期）时刻的动能之比为［ ］
 
 （A）1:4；（B）1:2；（C）1:1；（D）2:1。
 
@@ -116,9 +116,9 @@ $$
 E_k=\frac{1}{2}mA^2\omega^2\sin^2\left(\omega t+\frac{\pi}{2}\right)=\frac{1}{2}mA^2\omega^2\cos^2\omega t
 $$
 
-$t=0$ 时 $\cos^2 0=1$，$E_{k0}=\dfrac{1}{2}mA^2\omega^2$，即动能为总能量（此时质点正在平衡位置）；$t=T/8$ 时 $\omega t=\dfrac{\pi}{4}$，$\cos^2\dfrac{\pi}{4}=\dfrac{1}{2}$，$E_{k1}=\dfrac{1}{4}mA^2\omega^2$。比值为 $2:1$，选 D。
+$t=0$ 时 $\cos^2 0=1$，$E_{k0}=\dfrac{1}{2}mA^2\omega^2$，即动能为总能量（此时质点正在平衡位置）；$t=\dfrac{T}{8}$ 时 $\omega t=\dfrac{\pi}{4}$，$\cos^2\dfrac{\pi}{4}=\dfrac{1}{2}$，$E_{k1}=\dfrac{1}{4}mA^2\omega^2$。比值为 $2:1$，选 D。
 
-> 也可用能量分配快速判断：$T/8$ 对应的相位增量是 $\pi/4$，由平衡位置转过 $\pi/4$ 后 $x=A/\sqrt2$，此时 $E_p=\frac12kA^2\cdot\frac12$，故 $E_k$ 也只剩一半。
+> 也可用能量分配快速判断：$\dfrac{T}{8}$ 对应的相位增量是 $\dfrac{\pi}{4}$，由平衡位置转过 $\dfrac{\pi}{4}$ 后 $x=A/\sqrt2$，此时 $E_p=\frac12kA^2\cdot\frac12$，故 $E_k$ 也只剩一半。
 
 ## 二、填空题
 
@@ -128,7 +128,7 @@ $t=0$ 时 $\cos^2 0=1$，$E_{k0}=\dfrac{1}{2}mA^2\omega^2$，即动能为总能�
 
 一简谐振动用余弦函数表示，其振动曲线如图所示，则此简谐振动的三个特征量为 $A=$ ______ cm；$\omega=$ ______ rad/s；$\varphi=$ ______。
 
-![x-t 振动曲线](/course-materials/campus-basic-physics/figures/36-02.png)
+![x-t 振动曲线](/course-materials/campus-basic-physics/figures/36-02.webp)
 
 答案：10；$\dfrac{\pi}{6}$；$\dfrac{\pi}{3}$
 
@@ -150,7 +150,7 @@ $$
 
 一水平弹簧简谐振子的振动曲线如图所示。当振子处在位移为零、速度为 $-\omega A$、加速度为零和弹性力为零的状态时，应对应于曲线上的 ______ 点；当振子处在位移的绝对值为 $A$、速度为零、加速度为 $-\omega^2A$ 和弹性力为 $-kA$ 的状态时，应对应于曲线上的 ______ 点。
 
-![带 a–f 标记的 x-t 曲线](/course-materials/campus-basic-physics/figures/36-03.png)
+![带 a–f 标记的 x-t 曲线](/course-materials/campus-basic-physics/figures/36-03.webp)
 
 答案：（b，f）；（a，e）
 
@@ -280,7 +280,7 @@ $$
 x=2\times10^{-2}\cos(9.1\pi t)\quad(\text{SI})
 $$
 
-> 检验：$9.1\pi=28.59$，与 $\sqrt{9.8/0.012}=28.58$ 只差舍入，数值表达式与时长的量级都自洽（$T\approx0.22\ \text{s}$）。
+> 检验：$9.1\pi=28.59$，与 $\sqrt{\dfrac{9.8}{0.012}}=28.58$ 只差舍入，数值表达式与时长的量级都自洽（$T\approx0.22\ \text{s}$）。
 
 ### 题目 12 · 计算题 2
 
@@ -361,16 +361,16 @@ $$
 （2）周期
 
 $$
-T=\frac{2\pi}{\omega}=\frac{2\pi}{\pi/3}=6\ \text{s}
+T=\frac{2\pi}{\omega}=\frac{2\pi}{\frac{\pi}{3}}=6\ \text{s}
 $$
 
-从平衡位置到 $|x|=A/\sqrt{2}$，相位由 $\pm\pi/2$ 转到 $\pm\pi/4$ 或 $\pm3\pi/4$，最短的一段是 $\pi/4$，故
+从平衡位置到 $|x|=\dfrac{A}{\sqrt{2}}$，相位由 $\pm\dfrac{\pi}{2}$ 转到 $\pm\dfrac{\pi}{4}$ 或 $\dfrac{\pm3\pi}{4}$，最短的一段是 $\dfrac{\pi}{4}$，故
 
 $$
 \Delta t=\frac{T}{8}=0.75\ \text{s}
 $$
 
-> 用能量算更快：$W_p=\frac12E$ 对应 $\cos^2\theta=\frac12$，即 $|\cos\theta|=1/\sqrt2$，相位差 $\pi/4$，正是 $T/8$。
+> 用能量算更快：$W_p=\frac12E$ 对应 $\cos^2\theta=\frac12$，即 $|\cos\theta|=1/\sqrt2$，相位差 $\dfrac{\pi}{4}$，正是 $\dfrac{T}{8}$。
 
 ### 题目 14 · 计算题 4
 
@@ -448,7 +448,7 @@ $$
 \Delta\varphi=\frac{\pi}{3}-\left(-\frac{2\pi}{3}\right)=\pi
 $$
 
-即两旋转矢量方向相反（一个指 $\pi/3$，一个指 $-2\pi/3$，正好相差半圈）。此时合振幅为两振幅之差，合振动取振幅较大者的相位：
+即两旋转矢量方向相反（一个指 $\dfrac{\pi}{3}$，一个指 $-\dfrac{2\pi}{3}$，正好相差半圈）。此时合振幅为两振幅之差，合振动取振幅较大者的相位：
 
 $$
 A=5\ \text{cm}-3\ \text{cm}=2\ \text{cm},\qquad \varphi=\frac{\pi}{3}
@@ -472,7 +472,7 @@ $$
 
 （2）由起始位置运动到 $x=-0.04\ \text{m}$ 处所需要的最短时间。
 
-![x 轴上 −0.08、−0.04、0.04、0.08 及 v 方向](/course-materials/campus-basic-physics/figures/36-06.png)
+![x 轴上 −0.08、−0.04、0.04、0.08 及 v 方向](/course-materials/campus-basic-physics/figures/36-06.webp)
 
 答案：（1）$x=-0.069\ \text{m}$，$F=1.70\times10^{-3}\ \text{N}$（沿 $+x$ 方向）；（2）$0.667\ \text{s}$
 
@@ -501,10 +501,10 @@ $$
 $$
 \begin{aligned}
 \omega t&=\frac{2\pi}{3}-\frac{\pi}{3}=\frac{\pi}{3}\\
-\Longrightarrow\quad t&=\frac{\pi/3}{\pi/2}=\frac{2}{3}\ \text{s}=0.667\ \text{s}
+\Longrightarrow\quad t&=\frac{\frac{\pi}{3}}{\frac{\pi}{2}}=\frac{2}{3}\ \text{s}=0.667\ \text{s}
 \end{aligned}
 $$
 
-也可由旋转矢量图直接读出：初矢量在 $\pi/3$，末矢量在 $2\pi/3$，夹角 $\pi/3$ 即最短时间。若取末相位 $\frac{4\pi}{3}$（同一位置但向 $+x$ 运动），时间会变成 $2\ \text{s}$，那是"再次到达"而非"第一次到达"。
+也可由旋转矢量图直接读出：初矢量在 $\dfrac{\pi}{3}$，末矢量在 $\dfrac{2\pi}{3}$，夹角 $\dfrac{\pi}{3}$ 即最短时间。若取末相位 $\frac{4\pi}{3}$（同一位置但向 $+x$ 运动），时间会变成 $2\ \text{s}$，那是"再次到达"而非"第一次到达"。
 
 ---

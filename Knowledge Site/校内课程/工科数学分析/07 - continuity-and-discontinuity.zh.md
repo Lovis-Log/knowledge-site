@@ -84,7 +84,7 @@ $$
 $$
 \left|\frac1x-\frac1{x_0}\right|
 =\frac{|x-x_0|}{|xx_0|}
-<\frac{|x-x_0|}{x_0^2/2}
+<\frac{|x-x_0|}{\frac{x_0^2}{2}}
 =\frac{2|x-x_0|}{x_0^2}<\varepsilon.
 $$
 
@@ -255,7 +255,7 @@ $$
 
 这里的关键是把 $a^{x_0}$ 这个与增量无关的因子提出来，把一般的点 $x_0$ 转化为 $t=x-x_0\to0$ 的情形。后面对数函数、幂函数的连续性都建立在指数函数上。
 
-> **补充说明**：给定 $\varepsilon>0$，由 $a^{1/n}\to1$ 和 $a^{-1/n}\to1$，选同一个 $n$ 使两个端点都落在 $(1-\varepsilon,1+\varepsilon)$。取 $\delta=1/n$ 后，只要 $|t|<\delta$，上面的不等式就把 $a^t$ 夹进同一个区间。
+> **补充说明**：给定 $\varepsilon>0$，由 $a^{\frac{1}{n}}\to1$ 和 $a^{-\frac{1}{n}}\to1$，选同一个 $n$ 使两个端点都落在 $(1-\varepsilon,1+\varepsilon)$。取 $\delta=\dfrac{1}{n}$ 后，只要 $|t|<\delta$，上面的不等式就把 $a^t$ 夹进同一个区间。
 
 ---
 
@@ -309,7 +309,7 @@ $$
   $$
   上连续。
 
-注意：$\tan x$ 在定义域内连续。在 $x_0=\pi/2+k\pi$ 处函数未定义，左极限为 $+\infty$，右极限为 $-\infty$。按下文把去心邻域内有定义的点也计入的分类，这里是第二类间断点。
+注意：$\tan x$ 在定义域内连续。在 $x_0=\dfrac{\pi}{2}+k\pi$ 处函数未定义，左极限为 $+\infty$，右极限为 $-\infty$。按下文把去心邻域内有定义的点也计入的分类，这里是第二类间断点。
 
 ---
 
@@ -387,7 +387,7 @@ $$
 
 称为函数 $f(x)$ 在点 $x_0$ 的**跃度**。符号函数在 $x=0$ 的跃度为 $2$。
 
-![符号函数在 x=0 处跳跃，左右极限分别为 -1 和 1](/images/campus-mathematical-analysis/lecture07-p15-sgn.png)
+![符号函数在 x=0 处跳跃，左右极限分别为 -1 和 1](/images/campus-mathematical-analysis/lecture07-p15-sgn.webp)
 
 *图 1：符号函数的跳跃间断点，跃度为 $1-(-1)=2$。*
 
@@ -418,9 +418,9 @@ $$
 
 也是第二类间断点。因为 $\sin\dfrac1x$ 在 $x=0$ 的左、右极限都不存在：当 $x\to0$ 时，$\dfrac1x$ 在正负无穷之间来回振荡，函数值在 $-1$ 与 $1$ 之间无限次摆动，不趋于任何确定的数。
 
-![e^{1/x} 与 sin(1/x) 在 x=0 附近的图像](/images/campus-mathematical-analysis/lecture07-p16-second-kind.png)
+![e^{1/x} 与 sin(1/x) 在 x=0 附近的图像](/images/campus-mathematical-analysis/lecture07-p16-second-kind.webp)
 
-*图 2：上图为 $y=e^{1/x}$，左极限为 $0$、右极限为 $+\infty$；下图为 $y=\sin(1/x)$，在 $0$ 附近无限振荡，左右极限都不存在。*
+*图 2：上图为 $y=e^{\frac{1}{x}}$，左极限为 $0$、右极限为 $+\infty$；下图为 $y=\sin(\dfrac{1}{x})$，在 $0$ 附近无限振荡，左右极限都不存在。*
 
 > **关键结论**：判断可疑点 $x_0$ 是否间断时，依次检查定义域、两侧极限和点值。
 >
@@ -744,7 +744,7 @@ $$
 =\frac1{\sqrt e}.
 $$
 
-这里做了两次“凑形”：先把 $\ln(\cos x)$ 写成 $\ln\left(1-2\sin^2\dfrac x2\right)$，暴露出“$1$ 加一个无穷小”的结构；再把指数上的 $\dfrac1{2\sin^2(x/2)}$ 乘进去，凑成 $\left(1-\dfrac1t\right)^t$ 的标准形式。最后利用 $e^u$ 的连续性把极限移到指数上。
+这里做了两次“凑形”：先把 $\ln(\cos x)$ 写成 $\ln\left(1-2\sin^2\dfrac x2\right)$，暴露出“$1$ 加一个无穷小”的结构；再把指数上的 $\dfrac1{2\sin^2(\dfrac{x}{2})}$ 乘进去，凑成 $\left(1-\dfrac1t\right)^t$ 的标准形式。最后利用 $e^u$ 的连续性把极限移到指数上。
 
 ---
 
@@ -762,7 +762,7 @@ $$
 > \sim\frac{\cos x-1}{x^2}\longrightarrow-\frac12 .
 > $$
 >
-> 再用 $e^u$ 的连续性得原极限 $e^{-1/2}$。这条路径省掉了凑 $\left(1-\frac1t\right)^t$ 的那一步，代价是要先说明 $u=\cos x-1\to0$ 且 $u\ne0$（$x\ne0$ 附近成立）。
+> 再用 $e^u$ 的连续性得原极限 $e^{-\frac{1}{2}}$。这条路径省掉了凑 $\left(1-\frac1t\right)^t$ 的那一步，代价是要先说明 $u=\cos x-1\to0$ 且 $u\ne0$（$x\ne0$ 附近成立）。
 
 ## 课堂小结
 

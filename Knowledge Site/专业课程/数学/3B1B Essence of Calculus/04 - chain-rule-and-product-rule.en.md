@@ -55,7 +55,7 @@ f - g = f + (-1)\cdot g,
 \frac{f}{g} = f \cdot \frac{1}{g},
 $$
 
-and $1/g$ is "put $g$ inside $1/x$," which is composition. So three basic operations cover everything.
+and $\dfrac{1}{g}$ is "put $g$ inside $\dfrac{1}{x}$," which is composition. So three basic operations cover everything.
 
 The problem therefore compresses to three questions: given $f'$ and $g'$, find $(f+g)'$, $(fg)'$, and $(f\circ g)'$.
 
@@ -203,7 +203,7 @@ $$
 
 This is the **chain rule**.
 
-Notice the outer derivative is written $dg/dh$, not $dg/dx$. That is not a casual change of letters: it reminds you that the outer derivative is evaluated at the **intermediate quantity $h$**, not at $x$. The derivative of sine is cosine, but the thing you plug in is $h = x^2$, so it is $\cos(x^2)$.
+Notice the outer derivative is written $\dfrac{dg}{dh}$, not $\dfrac{dg}{dx}$. That is not a casual change of letters: it reminds you that the outer derivative is evaluated at the **intermediate quantity $h$**, not at $x$. The derivative of sine is cosine, but the thing you plug in is $h = x^2$, so it is $\cos(x^2)$.
 
 ## Why the $dh$'s cancel
 
@@ -219,7 +219,7 @@ Recall the three lines:
 2. The nudge $dh$ on the middle line produces a nudge $dg$ on the bottom line;
 3. What we want is the ratio of $dg$ to $dx$.
 
-The first ratio $dh/dx$ is the amplification of the first transmission; the second $dg/dh$ is the amplification of the second. The total amplification is their product — and $dh$, being a single intermediate quantity, is literally the same number in both places. Cancelling it just writes that fact down.
+The first ratio $\dfrac{dh}{dx}$ is the amplification of the first transmission; the second $\dfrac{dg}{dh}$ is the amplification of the second. The total amplification is their product — and $dh$, being a single intermediate quantity, is literally the same number in both places. Cancelling it just writes that fact down.
 
 If the two $dh$'s referred to different quantities, the cancellation would be invalid. It works because the middle step has exactly one change to report.
 
@@ -230,7 +230,7 @@ If the two $dh$'s referred to different quantities, the cancellation would be in
 - Product rule: $(fg)' = f g' + g f'$, the two terms being the bottom strip and the right strip of the growing rectangle; the corner piece is negligible.
 - Constant multiples are a special case: $(cf)' = c f'$, because one side of the rectangle does not move.
 - Chain rule: $(g\circ h)' = g'(h)\cdot h'$, amplification factors multiplying along the chain.
-- The outer derivative must be evaluated at the inner function's value — that is what $dg/dh$ encodes.
+- The outer derivative must be evaluated at the inner function's value — that is what $\dfrac{dg}{dh}$ encodes.
 - The cancellation of $dh$ is not a notational trick; it records that there is only one intermediate change.
 - Understanding the rules is not the same as fluency with them; fluency only comes from practice.
 
@@ -246,12 +246,12 @@ Answer: $f \cdot g'$ is the bottom horizontal strip — width $f$ (the side that
 
 **3. In the chain rule, why is the outer derivative written $g'(h(x))$ rather than $g'(x)$?**
 
-Answer: because the outer function's input is not $x$ but the intermediate $h(x)$. A derivative says how much the output moves per unit input *at a particular input value*, so the value matters. The derivative of sine is cosine, but evaluated at $h = x^2$, giving $\cos(x^2)$; writing $\cos x$ would be simply wrong. The notation $dg/dh$ is a reminder of where the evaluation happens.
+Answer: because the outer function's input is not $x$ but the intermediate $h(x)$. A derivative says how much the output moves per unit input *at a particular input value*, so the value matters. The derivative of sine is cosine, but evaluated at $h = x^2$, giving $\cos(x^2)$; writing $\cos x$ would be simply wrong. The notation $\dfrac{dg}{dh}$ is a reminder of where the evaluation happens.
 
 **4. Why is the cancellation of $dh$ in the chain rule more than a notational coincidence?**
 
-Answer: because both $dh$'s denote the same concrete intermediate change — the displacement on the middle number line caused by $dx$ on the top line. $dg/dh$ is the amplification of the second transmission and $dh/dx$ that of the first; the total amplification is their product, and the intermediate quantity cancels out of that product. The cancellation is valid precisely because there is only one intermediate change; if the two stages used different intermediates, it would mean nothing.
+Answer: because both $dh$'s denote the same concrete intermediate change — the displacement on the middle number line caused by $dx$ on the top line. $\dfrac{dg}{dh}$ is the amplification of the second transmission and $\dfrac{dh}{dx}$ that of the first; the total amplification is their product, and the intermediate quantity cancels out of that product. The cancellation is valid precisely because there is only one intermediate change; if the two stages used different intermediates, it would mean nothing.
 
 **5. If you forget the inner derivative when differentiating $\sin(x^2)$, what do you get, and what is wrong with it?**
 
-Answer: you get $\cos(x^2)$. The error is treating the outer derivative as the whole answer. $\cos(x^2)$ says how fast $\sin h$ changes per unit change in $h$; but the question is how fast $\sin(x^2)$ changes per unit change in $x$. When $x$ moves one unit, $h = x^2$ moves $2x$ units, so that amplification must be included. Dropping it amounts to assuming $h$ moves in lockstep with $x$, which happens to be true only at $x = 1/2$.
+Answer: you get $\cos(x^2)$. The error is treating the outer derivative as the whole answer. $\cos(x^2)$ says how fast $\sin h$ changes per unit change in $h$; but the question is how fast $\sin(x^2)$ changes per unit change in $x$. When $x$ moves one unit, $h = x^2$ moves $2x$ units, so that amplification must be included. Dropping it amounts to assuming $h$ moves in lockstep with $x$, which happens to be true only at $x = \dfrac{1}{2}$.

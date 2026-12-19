@@ -193,7 +193,7 @@ For an incidence matrix, $A^\top A$ is a **graph Laplacian**: diagonal entries a
 
 Reference answer: A row corresponds to one edge, and an edge has exactly two endpoints: its tail gets $-1$, its head gets $+1$, and every other column is $0$. So each row has exactly two nonzero entries.
 
-The matrix is $m\times n$ with $2m$ nonzero entries total, a density of $2m/(mn)=2/n$. The larger the graph, the sparser it is: even with a million nodes each row still has only two nonzeros. That is the canonical sparse structure — storage costs $O(m)$ rather than $O(mn)$, and elimination or iterative solves can run along the edges.
+The matrix is $m\times n$ with $2m$ nonzero entries total, a density of $\dfrac{2m}{mn}=\dfrac{2}{n}$. The larger the graph, the sparser it is: even with a million nodes each row still has only two nonzeros. That is the canonical sparse structure — storage costs $O(m)$ rather than $O(mn)$, and elimination or iterative solves can run along the edges.
 
 **2. Why must every vector in the null space be constant?**
 

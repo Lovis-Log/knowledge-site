@@ -48,7 +48,7 @@ The rest of the lecture works out the consequences: how the definition nests wit
 | 45:31 | Hide-and-seek: pure conflict, no pure-strategy equilibrium |
 | 52:01 | Defining a mixed-strategy profile, and the split between $\Sigma_i$ and $S_i$ |
 | 57:47 | Necessary condition for mixing: indifference over the strategies mixed |
-| 1:05:12 | The Boston game: $P_1$ delivers player 2's indifference, giving $2/3$ and $1/3$ |
+| 1:05:12 | The Boston game: $P_1$ delivers player 2's indifference, giving $\dfrac{2}{3}$ and $\dfrac{1}{3}$ |
 | 1:15:38 | Nash's existence theorem: every finite game has a mixed equilibrium |
 
 ## What rationalizability leaves open
@@ -365,11 +365,11 @@ $$
 \left(\tfrac23 C+\tfrac13 R,\ \tfrac13 C+\tfrac23 R\right).
 $$
 
-Both solutions lie in $(0,1)$, so the assumption that both players really mix is consistent. The step also needs more than the necessity of indifference: at $P_1=2/3$ player 2's two pure strategies both pay $2/3$, tied for the maximum, so mixing $\tfrac13 C+\tfrac23 R$ also pays $2/3$ and, by the previous section's test, is a best response for player 2; at $P_2=1/3$ the same argument covers player 1.
+Both solutions lie in $(0,1)$, so the assumption that both players really mix is consistent. The step also needs more than the necessity of indifference: at $P_1=\dfrac{2}{3}$ player 2's two pure strategies both pay $\dfrac{2}{3}$, tied for the maximum, so mixing $\tfrac13 C+\tfrac23 R$ also pays $\dfrac{2}{3}$ and, by the previous section's test, is a best response for player 2; at $P_2=\dfrac{1}{3}$ the same argument covers player 1.
 
 ![Best-response correspondences in the Boston game: the horizontal axis is player 1's probability of going to the Celtics and the vertical axis is player 2's; the ink staircase jumps from x=0 to x=1 at y=1/3, the ochre staircase jumps from y=0 to y=1 at x=2/3, and the two staircases cross at (0,0), (1,1) and (2/3,1/3), the two pure equilibria plus the mixed one](/images/nash-equilibrium-best-response-en.svg)
 
-*Figure: the crossings of the two staircases are exactly the Nash equilibria. Note that player 1's mixing probability $P_1=2/3$ sits on player 2's staircase, and $P_2=1/3$ sits on player 1's.*
+*Figure: the crossings of the two staircases are exactly the Nash equilibria. Note that player 1's mixing probability $P_1=\dfrac{2}{3}$ sits on player 2's staircase, and $P_2=\dfrac{1}{3}$ sits on player 1's.*
 
 ### Whose indifference whose probability delivers
 
@@ -377,11 +377,11 @@ Lining the two equations up reveals something that looks like a transcription er
 
 It is not an error. $P_1$ is the frequency of player 1's actions, which is precisely the uncertainty player 2 faces; whether player 2 wants to go to C depends on how likely he thinks player 1 is to go to C. The number that makes my opponent indifferent is therefore necessarily **my own** mixing probability, not his.
 
-This yields the lecture's most counter-intuitive point. $P_1=2/3$ says player 1 spends two thirds of the time at the Celtics. The natural reading is "because player 1 likes the Celtics". Ball says flatly that this is wrong. The real reason is that **player 2 does not like the Celtics**: going to C pays 1 against 2 at R, a large gap, so he will only go to C when he is sufficiently convinced player 1 will. $P_1$ has to be high enough that $1\cdot P_1$ catches up with $2(1-P_1)$.
+This yields the lecture's most counter-intuitive point. $P_1=\dfrac{2}{3}$ says player 1 spends two thirds of the time at the Celtics. The natural reading is "because player 1 likes the Celtics". Ball says flatly that this is wrong. The real reason is that **player 2 does not like the Celtics**: going to C pays 1 against 2 at R, a large gap, so he will only go to C when he is sufficiently convinced player 1 will. $P_1$ has to be high enough that $1\cdot P_1$ catches up with $2(1-P_1)$.
 
-Conversely, $P_2=1/3$ is not because player 2 loves the Red Sox but because player 1 prefers the Celtics (2 against 1), so player 1 will only go to the Red Sox when convinced player 2 is likely to.
+Conversely, $P_2=\dfrac{1}{3}$ is not because player 2 loves the Red Sox but because player 1 prefers the Celtics (2 against 1), so player 1 will only go to the Red Sox when convinced player 2 is likely to.
 
-Player 1's taste for the Celtics shows up in $P_2=1/3$, not in $P_1=2/3$. Each number encodes the **opponent's** preference gap. The equilibrium mixing probabilities are meshing gears, not a direct readout of anyone's tastes.
+Player 1's taste for the Celtics shows up in $P_2=\dfrac{1}{3}$, not in $P_1=\dfrac{2}{3}$. Each number encodes the **opponent's** preference gap. The equilibrium mixing probabilities are meshing gears, not a direct readout of anyone's tastes.
 
 ## Why anyone would actually randomise
 
@@ -440,9 +440,9 @@ $(A,A)$ pays $(-1,1)$. Player 1 is the hider and moves to B for 1, strictly bett
 
 Because a mixed deviation pays a weighted average of pure payoffs: $u_i(\sigma_i',\sigma_{-i}^\ast)=\sum_{s_i}\sigma_i'(s_i)u_i(s_i,\sigma_{-i}^\ast)$. If no pure payoff exceeds $u_i(\sigma_i^\ast,\sigma_{-i}^\ast)$, no weighted average can. Two premises are doing work: the weights are non-negative and sum to one, and the equilibrium strategy $\sigma_i^\ast$ itself may be mixed. The second cannot be dropped — in hide-and-seek every pure strategy is beaten, and only a mixture survives.
 
-**5. In the Boston game, is $P_1=2/3$ because player 1 prefers the Celtics?**
+**5. In the Boston game, is $P_1=\dfrac{2}{3}$ because player 1 prefers the Celtics?**
 
-No. $P_1$ must satisfy player 2's indifference condition $1\cdot P_1=2(1-P_1)$, and the coefficient 2 on the right is player 2's preference for the Red Sox. Player 1's taste for the Celtics shows up in $P_2=1/3$, because what pins $P_2$ down is player 1's own indifference condition $2P_2=1-P_2$, where the 2 on the left is player 1's Celtics payoff. Each player's ratio encodes the other's preference gap: the less my opponent likes an outcome, the more often I must play it to leave him indifferent.
+No. $P_1$ must satisfy player 2's indifference condition $1\cdot P_1=2(1-P_1)$, and the coefficient 2 on the right is player 2's preference for the Red Sox. Player 1's taste for the Celtics shows up in $P_2=\dfrac{1}{3}$, because what pins $P_2$ down is player 1's own indifference condition $2P_2=1-P_2$, where the 2 on the left is player 1's Celtics payoff. Each player's ratio encodes the other's preference gap: the less my opponent likes an outcome, the more often I must play it to leave him indifferent.
 
 **6. If a strategy is indifferent to another given a belief, may I mix between them?**
 

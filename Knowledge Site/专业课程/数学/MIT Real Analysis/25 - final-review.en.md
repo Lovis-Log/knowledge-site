@@ -32,7 +32,7 @@ This note is therefore organized as a knowledge map, the core arguments, typical
 | 0:00 | Restating the ODE, the initial condition, and the contraction mapping theorem |
 | 6:03 | The integral operator $T$; fixed points are solutions |
 | 11:22 | Recalling the closed ball $\|y\|\le R$ and the self-map property |
-| 16:57 | Shrinking the interval; completing the contraction with $\delta\le1/(2L)$ |
+| 16:57 | Shrinking the interval; completing the contraction with $\dfrac{\delta\le1}{2L}$ |
 | 30:43 | Definition of connectedness |
 | 33:04 | Theorem: an interval is connected |
 | 46:34 | Lemma: continuous functions that agree locally agree everywhere |
@@ -107,7 +107,7 @@ $$
 \le \delta L\,d(y_1,y_2).
 $$
 
-Since $\delta\le1/(2L)$,
+Since $\dfrac{\delta\le1}{2L}$,
 
 $$
 \delta L\le\frac12 .
@@ -119,7 +119,7 @@ $$
 d(Ty_1,Ty_2)\le\frac12\,d(y_1,y_2).
 $$
 
-The contraction constant is $1/2$, independent of $y_1,y_2$. The previous lecture defined $\delta=\min(\delta_0,1/(2M+1))$ (there $M$ is that lecture's bound on $|f'|$) and reaches the same conclusion, only with a messier constant:
+The contraction constant is $\dfrac{1}{2}$, independent of $y_1,y_2$. The previous lecture defined $\delta=\min(\delta_0,\dfrac{1}{2M+1})$ (there $M$ is that lecture's bound on $|f'|$) and reaches the same conclusion, only with a messier constant:
 
 $$
 \delta\le\frac{1}{2L}
@@ -325,7 +325,7 @@ and the solution blows up at the right endpoint.
 
 ### Why it cannot be extended
 
-Let $t^*=x_0+1/a$. Suppose a solution extended past $t^*$. By uniqueness it would have to agree with the formula above on $(x_0,t^*)$; but that formula tends to $+\infty$ as $x\to t^{*-}$, whereas a solution near $t^*$ should take finite values and be continuous. Contradiction. So no solution can cross $t^*$.
+Let $t^*=x_0+\dfrac{1}{a}$. Suppose a solution extended past $t^*$. By uniqueness it would have to agree with the formula above on $(x_0,t^*)$; but that formula tends to $+\infty$ as $x\to t^{*-}$, whereas a solution near $t^*$ should take finite values and be continuous. Contradiction. So no solution can cross $t^*$.
 
 Intuitively, $y'=y^2$ makes "the larger $y$ is, the faster it grows": once $y$ becomes large, the derivative becomes larger still, and the curve runs to infinity in finite time with a vertical tangent. This is not the proof being conservative; it is the equation's own behaviour.
 
@@ -342,8 +342,8 @@ Given $f$ and an initial value, prove that the integral operator is a contractio
 The recipe is fixed:
 
 1. take $R=|a|+2$, compute $L_1=\max_{|z|\le R}|f(z)|$ and $L_2=\max_{|z|\le1}|g(z)|$;
-2. take $\delta_0=\min(1,1/(L_1+1),1/(L_2+1))$ and check $|Ty(x)|\le|a|+\delta_0L_1+\delta_0L_2<R$;
-3. take $L=\max\left\{1,\ \max_{|z|\le R}|f'(z)|\right\}$ and shrink the interval to $\delta=\min(\delta_0,1/(2L))$;
+2. take $\delta_0=\min(1,\dfrac{1}{L_1+1},\dfrac{1}{L_2+1})$ and check $|Ty(x)|\le|a|+\delta_0L_1+\delta_0L_2<R$;
+3. take $L=\max\left\{1,\ \max_{|z|\le R}|f'(z)|\right\}$ and shrink the interval to $\delta=\min(\delta_0,\dfrac{1}{2L})$;
 4. use the mean value theorem to get $d(Ty_1,Ty_2)\le\delta L\,d(y_1,y_2)\le\frac12 d(y_1,y_2)$.
 
 ### Type two: extend uniqueness by connectedness
@@ -381,11 +381,11 @@ Reference answer: Let $y_1,y_2$ be defined on an interval $I$ containing $0$, bo
 
 **4. Solve $y'=y^2$, $y(0)=1$, give the maximal interval, and prove rigorously that it cannot be extended.**
 
-Reference answer: Separating variables gives $y'/y^2=1$, and since $(-1/y)'=y'/y^2$, integrating from $0$ to $x$ gives $-1/y(x)+1/y(0)=x$. With $y(0)=1$, $1/y(x)=1-x$, so $y(x)=1/(1-x)$. The maximal interval is $(-\infty,1)$. Suppose a solution extended to the right of $1$: by uniqueness it would agree with $1/(1-x)$ on $(0,1)$, but that expression tends to $+\infty$ as $x\to1^-$, contradicting the finite continuous value a solution must take near $1$. Hence no extension exists.
+Reference answer: Separating variables gives $\dfrac{y'}{y^2}=1$, and since $(-\dfrac{1}{y})'=\dfrac{y'}{y^2}$, integrating from $0$ to $x$ gives $-\dfrac{1}{y(x)}+\dfrac{1}{y(0)}=x$. With $y(0)=1$, $\dfrac{1}{y(x)}=1-x$, so $y(x)=\dfrac{1}{1-x}$. The maximal interval is $(-\infty,1)$. Suppose a solution extended to the right of $1$: by uniqueness it would agree with $\dfrac{1}{1-x}$ on $(0,1)$, but that expression tends to $+\infty$ as $x\to1^-$, contradicting the finite continuous value a solution must take near $1$. Hence no extension exists.
 
 **5. What would the theorem say without the restriction on the length of the interval, and why would it be false?**
 
-Reference answer: Without the restriction the claim would be "a solution exists and is unique on all of $\mathbb R$". This is false; the counterexample is $y'=y^2$, $y(0)=1$, whose solution $y=1/(1-x)$ blows up as $x\to1^-$, so no solution exists on all of $\mathbb R$. Hence the theorem can only assert existence and uniqueness on some small interval $(-\delta,\delta)$, with $\delta$ depending on $f$, $g$ and the initial value and not uniformly choosable.
+Reference answer: Without the restriction the claim would be "a solution exists and is unique on all of $\mathbb R$". This is false; the counterexample is $y'=y^2$, $y(0)=1$, whose solution $y=\dfrac{1}{1-x}$ blows up as $x\to1^-$, so no solution exists on all of $\mathbb R$. Hence the theorem can only assert existence and uniqueness on some small interval $(-\delta,\delta)$, with $\delta$ depending on $f$, $g$ and the initial value and not uniformly choosable.
 
 ## Relation to neighbouring lectures
 

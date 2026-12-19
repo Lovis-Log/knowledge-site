@@ -218,7 +218,7 @@ $$
 
 The example shows two things: cofactor expansion turns a high-order problem into a recurrence, and the resulting sequence can be periodic rather than growing.
 
-> **Background:** The period of six follows from the characteristic equation of $x_n = x_{n-1}-x_{n-2}$, whose roots are $e^{\pm i\pi/3}$. The lecture does not develop this.
+> **Background:** The period of six follows from the characteristic equation of $x_n = x_{n-1}-x_{n-2}$, whose roots are $e^{\pm \frac{i\pi}{3}}$. The lecture does not develop this.
 
 ## Core review
 
@@ -239,7 +239,7 @@ The example shows two things: cofactor expansion turns a high-order problem into
 
 **1. How many terms does a $4\times4$ determinant have, and how many are positive?**
 
-Reference answer: $4!=24$ terms, one per permutation of the column indices. The sign is the parity of the permutation, and even and odd permutations are equally many, so $12$ terms are positive and $12$ negative. In general, for $n\ge2$, each sign occurs $n!/2$ times.
+Reference answer: $4!=24$ terms, one per permutation of the column indices. The sign is the parity of the permutation, and even and odd permutations are equally many, so $12$ terms are positive and $12$ negative. In general, for $n\ge2$, each sign occurs $\dfrac{n!}{2}$ times.
 
 **2. Why does the three-by-three diagonal rule fail at four-by-four? Use the anti-diagonal as the example.**
 

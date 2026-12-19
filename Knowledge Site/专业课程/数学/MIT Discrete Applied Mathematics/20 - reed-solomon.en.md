@@ -218,7 +218,7 @@ One fix is to try $l=0,1,\dots,e$ in turn and check consistency; another is to u
 
 ## Concatenated codes: making RS practical
 
-A single RS code has a hard limit: $n\le q$. Over $\mathbb F_{2^8}$, $n\le256$, and the correctable fraction $(n-k)/(2n)<1/2$. If every symbol may be wrong, an error rate above one half cannot be handled.
+A single RS code has a hard limit: $n\le q$. Over $\mathbb F_{2^8}$, $n\le256$, and the correctable fraction $\dfrac{n-k}{2n}<\dfrac{1}{2}$. If every symbol may be wrong, an error rate above one half cannot be handled.
 
 Concretely, let the bit error rate be 10%. A byte of eight bits is wrong with probability
 
@@ -226,7 +226,7 @@ $$
 1-(1-0.1)^8=1-0.9^8\approx0.57 .
 $$
 
-An RS code tolerates at most $53/256\approx0.207$ symbol errors. Since $0.57>0.207$, **the outer RS code cannot face raw bit errors directly**.
+An RS code tolerates at most $\dfrac{53}{256}\approx0.207$ symbol errors. Since $0.57>0.207$, **the outer RS code cannot face raw bit errors directly**.
 
 ### Two layers
 
@@ -261,9 +261,9 @@ The cost is bandwidth: 1200 bits become 4864, about a factor of four. Shannon's 
 - An RS codeword is a degree-$\le k-1$ polynomial evaluated at $n\le q$ distinct points.
 - It is linear, with a full-column-rank Vandermonde generator matrix.
 - A nonzero polynomial has at most $k-1$ roots, so $d=n-k+1$; RS codes meet the Singleton bound and are MDS.
-- They correct $\lfloor(n-k)/2\rfloor$ symbol errors.
+- They correct $\lfloor\dfrac{n-k}{2\rfloor}$ symbol errors.
 - The decoding theorem uses the error locator $f=\prod(x-i_j)$ and $q=pf$, giving $q(i)=r_if(i)$ at every point.
-- These identities are linear in the coefficients; with one more unknown than equation, normalizing $f_e=1$ yields a unique solution, and $p=q/f$.
+- These identities are linear in the coefficients; with one more unknown than equation, normalizing $f_e=1$ yields a unique solution, and $p=\dfrac{q}{f}$.
 - With the $(19,8,7)$ inner code and independent 10% bit errors, the binomial probability of exceeding the correction guarantee bounds the overall decoding failure probability by about $7.9\times10^{-6}$.
 
 ## Comprehension check
@@ -329,7 +329,7 @@ $$
 1-0.9^8\approx0.57 .
 $$
 
-An RS code corrects a fraction $(n-k)/(2n)<1/2$ of symbols; for the example, $53/256\approx0.207$. Since $0.57$ far exceeds $0.207$, the outer code is overwhelmed.
+An RS code corrects a fraction $\dfrac{n-k}{2n}<\dfrac{1}{2}$ of symbols; for the example, $\dfrac{53}{256}\approx0.207$. Since $0.57$ far exceeds $0.207$, the outer code is overwhelmed.
 
 Concatenation protects each byte with a 19-bit block whose inner code can correct up to three bit errors. The chance that a block exceeds this guarantee is about 11.5%. For 256 independent blocks, use the binomial tail in the Effects section to bound the chance of exceeding the outer code’s correction budget of 53 bytes.
 

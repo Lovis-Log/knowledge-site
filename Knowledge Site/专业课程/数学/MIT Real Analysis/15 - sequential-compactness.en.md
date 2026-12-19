@@ -48,21 +48,21 @@ Why is it needed? In $\mathbb R$, the Cauchy convergence theorem is proved via B
 Compactness: every open cover of $A$ has a finite subcover. The previous lecture proved two consequences:
 
 1. Compact sets are bounded — cover with radius-$1$ balls, extract a finite subcover, estimate the radius by the triangle inequality.
-2. Compact sets are closed — build the open cover $E_n=\{y:d(y,x)>1/n\}$, take a finite subcover, and contradict $x_n\to x$.
+2. Compact sets are closed — build the open cover $E_n=\{y:d(y,x)>\dfrac{1}{n}\}$, take a finite subcover, and contradict $x_n\to x$.
 
 ### Counterexample 1: $(0,1]$ is not compact
 
 Take $X=(0,1]$ with the usual distance.
 
 - It is **closed** as a subset of itself: the whole space is always closed (its complement is empty, and the empty set is open).
-- It is **bounded**: contained in the ball of radius $1$ about $1/2$.
+- It is **bounded**: contained in the ball of radius $1$ about $\dfrac{1}{2}$.
 - Yet it is **not compact**. Take
 
 $$
 U_n=\left(\frac1n,1\right],\qquad n\in\mathbb N .
 $$
 
-For any $x\in(0,1]$, choose $n>1/x$; then $x>1/n$, so $x\in U_n$, and the family covers $X$. But given finitely many $U_{n_1},\dots,U_{n_k}$, let $N=\max n_i$; their union is $U_N=(1/N,1]$, and $1/(N+1)$ lies outside it. No finite subcover exists.
+For any $x\in(0,1]$, choose $n>\dfrac{1}{x}$; then $x>\dfrac{1}{n}$, so $x\in U_n$, and the family covers $X$. But given finitely many $U_{n_1},\dots,U_{n_k}$, let $N=\max n_i$; their union is $U_N=(\dfrac{1}{N},1]$, and $\dfrac{1}{N+1}$ lies outside it. No finite subcover exists.
 
 The lesson: **closed and bounded does not imply compact in a general space**. The failure is that the space is missing the point $0$.
 
@@ -101,26 +101,26 @@ f_n(x)=
 \end{cases}
 $$
 
-The graph is a step: constant $1$ on the first piece, linear descent to $0$, then $0$. Each piece is continuous and the pieces agree at the joins ($1$ at $x=1/(n+1)$, $0$ at $x=1/n$), so $f_n\in C[0,1]$; and $\max|f_n|=1$, so $f_n\in\overline{B_1(0)}$.
+The graph is a step: constant $1$ on the first piece, linear descent to $0$, then $0$. Each piece is continuous and the pieces agree at the joins ($1$ at $x=\dfrac{1}{n+1}$, $0$ at $x=\dfrac{1}{n}$), so $f_n\in C[0,1]$; and $\max|f_n|=1$, so $f_n\in\overline{B_1(0)}$.
 
 **The key estimate: $d(f_n,f_m)=1$ whenever $n\ne m$.**
 
-Assume $n<m$. At $x=1/(n+1)$:
+Assume $n<m$. At $x=\dfrac{1}{n+1}$:
 
 - $f_n(x)=1$;
-- since $m\ge n+1$, we have $1/(n+1)\ge1/m$, so $f_m(x)=0$.
+- since $m\ge n+1$, we have $\dfrac{1}{n+1}\ge1/m$, so $f_m(x)=0$.
 
 The difference is exactly $1$, so $d(f_n,f_m)\ge1$; both functions take values in $[0,1]$, so $d\le1$. Hence the distance is exactly $1$.
 
 Now consider the family of open balls
 
 $$
-\mathcal U=\{B_{1/2}(f) : f\in\overline{B_1(0)}\}.
+\mathcal U=\{B_{\frac{1}{2}}(f) : f\in\overline{B_1(0)}\}.
 $$
 
 It covers the ball (each $f$ lies in the ball centred at itself) and every member is open.
 
-**No finite subcover exists.** If $g,h\in B_{1/2}(f)$, the triangle inequality gives
+**No finite subcover exists.** If $g,h\in B_{\frac{1}{2}}(f)$, the triangle inequality gives
 
 $$
 d(g,h)\le d(g,f)+d(f,h)<\frac12+\frac12=1 .
@@ -211,7 +211,7 @@ $$
 
 $C_k$ is a closed subset of the compact set $A$ (a closed ball intersected with $A$), hence **compact** — this is exactly where the previous lecture's "closed subsets of compact sets are compact" is used.
 
-Cover $C_k$ with open balls of radius $r_{k+1}=r_k/4$ centred at points of $C_k$. By compactness finitely many suffice — those finitely many centres form a finite $r_{k+1}$-net of $C_k$. The current subsequence has infinitely many terms in $C_k$ (these terms lie in $B_{r_k}(y_k)$ and in $A$, hence in $\overline{B_{2r_k}(y_k)}\cap A=C_k$), so **one of these finitely many balls still contains infinitely many terms**. Call it $B_{r_{k+1}}(y_{k+1})$, and choose the next index $n_{k+1}>n_k$ from it.
+Cover $C_k$ with open balls of radius $r_{k+1}=\dfrac{r_k}{4}$ centred at points of $C_k$. By compactness finitely many suffice — those finitely many centres form a finite $r_{k+1}$-net of $C_k$. The current subsequence has infinitely many terms in $C_k$ (these terms lie in $B_{r_k}(y_k)$ and in $A$, hence in $\overline{B_{2r_k}(y_k)}\cap A=C_k$), so **one of these finitely many balls still contains infinitely many terms**. Call it $B_{r_{k+1}}(y_{k+1})$, and choose the next index $n_{k+1}>n_k$ from it.
 
 ### Step 3: verifying nestedness
 
@@ -229,7 +229,7 @@ $$
 d(w,y_k)\le d(w,y_{k+1})+d(y_{k+1},y_k)<2r_{k+1}+r_{k+1}+r_k=3r_{k+1}+r_k .
 $$
 
-Substituting $r_{k+1}=r_k/4$:
+Substituting $r_{k+1}=\dfrac{r_k}{4}$:
 
 $$
 3\cdot\frac{r_k}{4}+r_k=\frac{7r_k}{4}<2r_k .
@@ -237,7 +237,7 @@ $$
 
 So $B_{2r_{k+1}}(y_{k+1})\subseteq B_{2r_k}(y_k)$, hence $C_{k+1}\subseteq C_k$.
 
-**That is why the ball is doubled.** Using $B_{r_{k+1}}$ directly, part of it could stick outside the previous ball and nestedness would fail; after doubling to $2r_{k+1}=r_k/2$, the triangle inequality fits it inside the ball of radius $2r_k$. Since $r_k$ quarters at each step, $2r_k\to0$.
+**That is why the ball is doubled.** Using $B_{r_{k+1}}$ directly, part of it could stick outside the previous ball and nestedness would fail; after doubling to $2r_{k+1}=\dfrac{r_k}{2}$, the triangle inequality fits it inside the ball of radius $2r_k$. Since $r_k$ quarters at each step, $2r_k\to0$.
 
 ### Step 4: extracting the limit
 
@@ -266,11 +266,11 @@ Nothing assumes completeness: the limit $p$ is **constructed** from nested close
 
 **1. Why does the closed unit ball of $C[0,1]$ contain infinitely many functions pairwise at distance $1$? Verify $d(f_n,f_m)=1$.**
 
-Reference answer: Take the step functions $f_n$: equal to $1$ on $[0,1/(n+1)]$, $0$ on $[1/n,1]$, linear in between. Let $n<m$. At $x=1/(n+1)$, $f_n(x)=1$; and since $m\ge n+1$ we have $x\ge1/m$, so $f_m(x)=0$. The difference is $1$, hence $d(f_n,f_m)\ge1$. Both functions take values in $[0,1]$, so the difference never exceeds $1$ and $d\le1$. Therefore $d(f_n,f_m)=1$.
+Reference answer: Take the step functions $f_n$: equal to $1$ on $[0,\dfrac{1}{n+1}]$, $0$ on $[\dfrac{1}{n},1]$, linear in between. Let $n<m$. At $x=\dfrac{1}{n+1}$, $f_n(x)=1$; and since $m\ge n+1$ we have $\dfrac{x\ge1}{m}$, so $f_m(x)=0$. The difference is $1$, hence $d(f_n,f_m)\ge1$. Both functions take values in $[0,1]$, so the difference never exceeds $1$ and $d\le1$. Therefore $d(f_n,f_m)=1$.
 
 **2. Use this family to show the closed unit ball is not compact.**
 
-Reference answer: Consider the open balls $\{B_{1/2}(f) : f\in\overline{B_1(0)}\}$; they cover the ball. If $g,h\in B_{1/2}(f)$, then $d(g,h)<1$, so one ball cannot contain two distinct $f_n$. Hence finitely many balls contain only finitely many $f_n$, while the ball contains infinitely many, so some are uncovered. No finite subcover exists and the ball is not compact.
+Reference answer: Consider the open balls $\{B_{\frac{1}{2}}(f) : f\in\overline{B_1(0)}\}$; they cover the ball. If $g,h\in B_{\frac{1}{2}}(f)$, then $d(g,h)<1$, so one ball cannot contain two distinct $f_n$. Hence finitely many balls contain only finitely many $f_n$, while the ball contains infinitely many, so some are uncovered. No finite subcover exists and the ball is not compact.
 
 **3. Prove the nested closed set lemma: a decreasing sequence of nonempty closed sets in a compact set has nonempty intersection.**
 
@@ -292,7 +292,7 @@ Reference answer: Because "Cauchy implies convergent" fails in a general metric 
 
 **6. Give a compact set and explain why it satisfies the definition; then give a closed, bounded, non-compact set.**
 
-Reference answer: A compact example is $[0,1]\subseteq\mathbb R$: every open cover admits a finite subcover, by Heine–Borel (or via BW on $\mathbb R$). A closed, bounded, non-compact example is $X=(0,1]$ as a subset of itself: the open cover $\{(1/n,1]\}$ has no finite subcover. Another is the closed unit ball of $C[0,1]$.
+Reference answer: A compact example is $[0,1]\subseteq\mathbb R$: every open cover admits a finite subcover, by Heine–Borel (or via BW on $\mathbb R$). A closed, bounded, non-compact example is $X=(0,1]$ as a subset of itself: the open cover $\{(\dfrac{1}{n},1]\}$ has no finite subcover. Another is the closed unit ball of $C[0,1]$.
 
 **7. Let $A$ be compact, $(x_n)\subseteq A$ and $x_n\to x$. Must $x\in A$? Use this lecture's theorem.**
 

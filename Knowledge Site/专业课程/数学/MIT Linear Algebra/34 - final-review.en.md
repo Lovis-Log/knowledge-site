@@ -286,7 +286,7 @@ $$
 y=\frac{11}{3}-t.
 $$
 
-At $t=0,1,2$ the line gives $11/3,\,8/3,\,5/3$, minimizing the squared error against $3,4,1$.
+At $t=0,1,2$ the line gives $\dfrac{11}{3},\,\dfrac{8}{3},\,\dfrac{5}{3}$, minimizing the squared error against $3,4,1$.
 
 ### 4. When is the least-squares solution zero
 
@@ -342,7 +342,7 @@ Reference answer: A Markov matrix has columns summing to $1$, i.e. $\mathbf 1^{\
 $$
 \lambda_i\mathbf 1^{\mathsf T}x_i=\mathbf 1^{\mathsf T}Ax_i=\mathbf 1^{\mathsf T}x_i,
 $$
-so $(\lambda_i-1)\mathbf 1^{\mathsf T}x_i=0$. If $\lambda_i\ne1$, then $\mathbf 1^{\mathsf T}x_i=0$: the components sum to zero. To get the steady-state coefficient, sum the components on both sides of $u_0=\sum c_ix_i$: every non-$1$ term contributes zero, leaving $c_2\mathbf 1^{\mathsf T}x_2=\mathbf 1^{\mathsf T}u_0$, so $c_2=\mathbf 1^{\mathsf T}u_0/\mathbf 1^{\mathsf T}x_2=10/10=1$. This avoids solving for the coefficients directly.
+so $(\lambda_i-1)\mathbf 1^{\mathsf T}x_i=0$. If $\lambda_i\ne1$, then $\mathbf 1^{\mathsf T}x_i=0$: the components sum to zero. To get the steady-state coefficient, sum the components on both sides of $u_0=\sum c_ix_i$: every non-$1$ term contributes zero, leaving $c_2\mathbf 1^{\mathsf T}x_2=\mathbf 1^{\mathsf T}u_0$, so $c_2=\mathbf 1^{\mathsf T}u_0/\mathbf 1^{\mathsf T}x_2=\dfrac{10}{10}=1$. This avoids solving for the coefficients directly.
 
 **5. What is the exact condition for the least-squares solution to be zero, and how do you construct such a $b$?**
 

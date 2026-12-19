@@ -32,9 +32,9 @@ sources:
 | 5.3 | 组合体的尺寸标注（四要求、三类尺寸、标注步骤） |
 | **5.4** | **作图方法与例题** |
 
-![本章结构](/course-materials/campus-engineering-drawing/figures/img_20261028_110539_4lrelcis.png)
+![本章结构](/course-materials/campus-engineering-drawing/figures/img_20261028_110539_4lrelcis.webp)
 
-![学习目标](/course-materials/campus-engineering-drawing/figures/img_20261028_110540_weo8ro3s.png)
+![学习目标](/course-materials/campus-engineering-drawing/figures/img_20261028_110540_weo8ro3s.webp)
 
 > 本章沿一条闭环展开：先认识组合体的构成方式与表面连接关系（5.1），再把它画成三视图（5.2，三维→二维），然后由三视图想象形体（5.2，二维→三维），最后把尺寸标注完整（5.3）。全章只用两个工具：**形体分析法**把整体拆成若干基本体，**线面分析法**把表面拆成若干面。
 
@@ -46,7 +46,7 @@ sources:
 
 > **组合体：由两个或两个以上基本形体或简单形体，按一定方式组合构成的立体。**
 
-![组合体概念](/course-materials/campus-engineering-drawing/figures/img_20261028_110541_4a2zxkxw.png)
+![组合体概念](/course-materials/campus-engineering-drawing/figures/img_20261028_110541_4a2zxkxw.webp)
 
 > 前几章讨论的都是单一基本体（棱柱、圆柱等），而实际零件多由若干基本体叠加或切割而成，例如轴承座由轴套、支板、肋和底板组成。组合体是基本体与真实零件之间的过渡对象。
 
@@ -56,21 +56,21 @@ sources:
 
 > **由若干基本形体像搭积木一样，按一定的相对位置关系叠加而成。**
 
-![叠加式](/course-materials/campus-engineering-drawing/figures/img_20261028_110542_juimtt2z.png)
+![叠加式](/course-materials/campus-engineering-drawing/figures/img_20261028_110542_juimtt2z.webp)
 
-![三种构成方式](/course-materials/campus-engineering-drawing/figures/img_20261028_110534_p3854vxc.png)
+![三种构成方式](/course-materials/campus-engineering-drawing/figures/img_20261028_110534_p3854vxc.webp)
 
 #### 2. 切割式（挖切）
 
 > **将一个基本形体按功能需要，切去若干基本形体而形成的组合体。**
 
-![切割式](/course-materials/campus-engineering-drawing/figures/img_20261028_110548_vsmp8941.png)
+![切割式](/course-materials/campus-engineering-drawing/figures/img_20261028_110548_vsmp8941.webp)
 
 #### 3. 综合式
 
 > **是上述两种组合形式的综合形式，是既有叠加又有挖切的组合体。**
 
-![综合式](/course-materials/campus-engineering-drawing/figures/img_20261028_110549_245i5pob.png)
+![综合式](/course-materials/campus-engineering-drawing/figures/img_20261028_110549_245i5pob.webp)
 
 > **强调**：**实际零件绝大多数是「综合式」**。  
 > 所以做题时不要死盯一种 —— 往往是「先用形体分析法拆成几块（叠加），再对其中某一块用线面分析法看它被切成了什么样（切割）」。
@@ -79,7 +79,7 @@ sources:
 
 > **连接关系：构成组合体的各基本形体的表面，会出现共面、相交和相切等关系。**
 
-![三种表面连接关系](/course-materials/campus-engineering-drawing/figures/img_20261028_110544_1r4x2sah.png)
+![三种表面连接关系](/course-materials/campus-engineering-drawing/figures/img_20261028_110544_1r4x2sah.webp)
 
 | 关系 | 含义 | 投影图上怎么处理 |
 | --- | --- | --- |
@@ -91,21 +91,21 @@ sources:
 
 > **共面：此时两面重合，在共面处两形体的相接表面之间不画分界线。**
 
-![共面：平齐处不画分界线](/course-materials/campus-engineering-drawing/figures/img_20261028_110545_fdydfs8z.png)
+![共面：平齐处不画分界线](/course-materials/campus-engineering-drawing/figures/img_20261028_110545_fdydfs8z.webp)
 
 #### 2. 相交 —— 必须画交线
 
 > **相交：表面交线是它们的分界线，此时必须画出交线的投影。**
 
-![相交：两表面相交处画分界线](/course-materials/campus-engineering-drawing/figures/img_20261028_110546_oj9mfggt.png)
+![相交：两表面相交处画分界线](/course-materials/campus-engineering-drawing/figures/img_20261028_110546_oj9mfggt.webp)
 
 #### 3. 相切 —— 不画线
 
 > **相切：此时两面无明显交线，因此，在投影中的相切处也不应画线。**
 
-![相切：相切处不画分界线](/course-materials/campus-engineering-drawing/figures/img_20261028_110547_j5vkouuu.png)
+![相切：相切处不画分界线](/course-materials/campus-engineering-drawing/figures/img_20261028_110547_j5vkouuu.webp)
 
-![三种连接关系：画线 / 不画线对照](/course-materials/campus-engineering-drawing/figures/img_20261028_110538_4oqk4dwq.png)
+![三种连接关系：画线 / 不画线对照](/course-materials/campus-engineering-drawing/figures/img_20261028_110538_4oqk4dwq.webp)
 
 > 三种关系的判据是**该处有无真实的棱**：
 >
@@ -129,7 +129,7 @@ sources:
 
 > **组合体画图的基本方法是形体分析法，常结合使用线面分析法。**
 
-![形体分析法与线面分析法](/course-materials/campus-engineering-drawing/figures/img_20261028_110551_1xjw16q4.png)
+![形体分析法与线面分析法](/course-materials/campus-engineering-drawing/figures/img_20261028_110551_1xjw16q4.webp)
 
 |  | **形体分析法** | **线面分析法** |
 | --- | --- | --- |
@@ -137,7 +137,7 @@ sources:
 | **主要针对** | **叠加**构形的组合体 | **切割**构形的组合体 |
 | **地位** | **主力方法** | **辅助方法** （攻难点用） |
 
-![两种分析法的分工](/course-materials/campus-engineering-drawing/figures/img_20261028_110537_t606fcci.png)
+![两种分析法的分工](/course-materials/campus-engineering-drawing/figures/img_20261028_110537_t606fcci.webp)
 
 > 两种方法对应两种构形：
 >
@@ -152,7 +152,7 @@ sources:
 
 > **轴承座分解为四个基本形体：轴套(Ⅰ)、支板(Ⅱ)、肋(Ⅲ)和底板(Ⅳ)。**
 
-![轴承座的形体分析](/course-materials/campus-engineering-drawing/figures/img_20261028_110552_q7vtmk6s.png)
+![轴承座的形体分析](/course-materials/campus-engineering-drawing/figures/img_20261028_110552_q7vtmk6s.webp)
 
 > 拆块可按功能判断：
 >
@@ -167,7 +167,7 @@ sources:
 
 > **主视图应尽可能多地反映组合体的结构形状特征，且应使其他视图上的虚线较少。**
 
-![确定主视图](/course-materials/campus-engineering-drawing/figures/img_20261028_110553_e8fbzvz3.png)
+![确定主视图](/course-materials/campus-engineering-drawing/figures/img_20261028_110553_e8fbzvz3.webp)
 
 > **选主视图的三条判据（按优先级）**：
 > 
@@ -179,11 +179,11 @@ sources:
 
 #### 3. 第三步：画三视图
 
-![画三视图（1）](/course-materials/campus-engineering-drawing/figures/img_20261028_110554_3oqawlim.png)
+![画三视图（1）](/course-materials/campus-engineering-drawing/figures/img_20261028_110554_3oqawlim.webp)
 
-![画三视图（2）](/course-materials/campus-engineering-drawing/figures/img_20261028_110555_4p0648d2.png)
+![画三视图（2）](/course-materials/campus-engineering-drawing/figures/img_20261028_110555_4p0648d2.webp)
 
-![画三视图（3）：画肋板、检查加粗](/course-materials/campus-engineering-drawing/figures/img_20261028_110556_c4vyuvoh.png)
+![画三视图（3）：画肋板、检查加粗](/course-materials/campus-engineering-drawing/figures/img_20261028_110556_c4vyuvoh.webp)
 
 > 画图顺序：**先大后小、先实后空、先轮廓后细节**。
 >
@@ -197,11 +197,11 @@ sources:
 
 #### 1. 例 7-2：导向块
 
-![例7-2 导向块（面形分析）](/course-materials/campus-engineering-drawing/figures/img_20261028_110558_4vs90e13.png)
+![例7-2 导向块（面形分析）](/course-materials/campus-engineering-drawing/figures/img_20261028_110558_4vs90e13.webp)
 
-![导向块：画底稿](/course-materials/campus-engineering-drawing/figures/img_20261028_110559_r9nlgxen.png)
+![导向块：画底稿](/course-materials/campus-engineering-drawing/figures/img_20261028_110559_r9nlgxen.webp)
 
-![导向块：检查、加粗](/course-materials/campus-engineering-drawing/figures/img_20261028_110600_o3i82bx3.png)
+![导向块：检查、加粗](/course-materials/campus-engineering-drawing/figures/img_20261028_110600_o3i82bx3.webp)
 
 > **线面分析的核心动作**：**给每个面编号（P、Q、R…），逐个问三句话**：
 > ① 这个面**是什么形状** （几边形？是平面还是曲面？）？  
@@ -214,13 +214,13 @@ sources:
 
 > **该形体是由一四棱柱被切去柱状形体 Ⅰ、Ⅱ、Ⅲ 而形成。**
 
-![滑块的形体分析（切割体）](/course-materials/campus-engineering-drawing/figures/img_20261028_110601_1ek7d2sy.png)
+![滑块的形体分析（切割体）](/course-materials/campus-engineering-drawing/figures/img_20261028_110601_1ek7d2sy.webp)
 
-![滑块：布图、画切割前的原形](/course-materials/campus-engineering-drawing/figures/img_20261028_110602_19hestb0.png)
+![滑块：布图、画切割前的原形](/course-materials/campus-engineering-drawing/figures/img_20261028_110602_19hestb0.webp)
 
-![滑块：画切割形体Ⅰ、Ⅱ后的投影](/course-materials/campus-engineering-drawing/figures/img_20261028_110603_3jb5n5ck.png)
+![滑块：画切割形体Ⅰ、Ⅱ后的投影](/course-materials/campus-engineering-drawing/figures/img_20261028_110603_3jb5n5ck.webp)
 
-![滑块：画切割形体Ⅲ、检查加粗](/course-materials/campus-engineering-drawing/figures/img_20261028_110605_jhoecums.png)
+![滑块：画切割形体Ⅲ、检查加粗](/course-materials/campus-engineering-drawing/figures/img_20261028_110605_jhoecums.webp)
 
 > 切割体的画法是**先画完整原形，再逐刀切割**：
 >
@@ -241,7 +241,7 @@ sources:
 > **组合体画图**：在平面表达空间的物体， **从三维到二维** （抽象思维）。  
 > **组合体读图**：分析平面图形，想象物体空间结构形状， **从二维到三维** （形象思维）。
 
-![画图与读图](/course-materials/campus-engineering-drawing/figures/img_20261028_110606_bl0plhc9.png)
+![画图与读图](/course-materials/campus-engineering-drawing/figures/img_20261028_110606_bl0plhc9.webp)
 
 > **要点**：**画图是"拆了再画"，读图是"看了再拼"。**  
 > 两者用的是**同一套工具** （形体分析法 + 线面分析法），只是方向相反。
@@ -250,11 +250,11 @@ sources:
 
 **一个视图能唯一确定物体的形状吗？—— 不能。**
 
-![一个视图无法唯一确定形状](/course-materials/campus-engineering-drawing/figures/img_20261028_110607_95rym9tv.png)
+![一个视图无法唯一确定形状](/course-materials/campus-engineering-drawing/figures/img_20261028_110607_95rym9tv.webp)
 
 **两个视图能唯一确定物体的形状吗？—— 也不能。**
 
-![两个视图也无法唯一确定形状](/course-materials/campus-engineering-drawing/figures/img_20261028_110608_330ymbbc.png)
+![两个视图也无法唯一确定形状](/course-materials/campus-engineering-drawing/figures/img_20261028_110608_330ymbbc.webp)
 
 单个视图通常不能唯一确定形体。例如，L 形俯视图既可能来自 L 形平板，也可能对应带高度变化的构件。应结合已知视图，按长对正、高平齐、宽相等逐一对应线框，再补画第三视图。若三个视图仍不足以区分结构，可以采用其他表达方法。
 #### 3. 线框和图线的含义（必背）
@@ -262,7 +262,7 @@ sources:
 > **封闭线框**：物体上的**一个面**、 **两相切表面**或**槽与孔**的投影。  
 > **图线**：物体表面有**积聚性**、两表面**交线**或回转形体**转向线**的投影。
 
-![线框和图线的含义](/course-materials/campus-engineering-drawing/figures/img_20261028_110609_4e4jfwxo.png)
+![线框和图线的含义](/course-materials/campus-engineering-drawing/figures/img_20261028_110609_4e4jfwxo.webp)
 
 | 投影元素 | 可能是什么（按可能性排） |
 | --- | --- |
@@ -275,7 +275,7 @@ sources:
 
 > **形体分析法（主）+ 线面分析法（辅）**
 
-![读图的基本方法](/course-materials/campus-engineering-drawing/figures/img_20261028_110610_5pe2uidq.png)
+![读图的基本方法](/course-materials/campus-engineering-drawing/figures/img_20261028_110610_5pe2uidq.webp)
 
 | 方法 | 怎么做 |
 | --- | --- |
@@ -295,35 +295,35 @@ sources:
 > **(3) 面形分析攻难点。**当形体由切割方式形成时，常采用面形分析法对形体主要表面的形状进行分析，进而准确地想象出形体的形状。  
 > **(4) 综合起来想整体。**抓住位置特征视图，分析各部分间的相互位置关系，综合起来想象出物体的整体形状。
 
-![形体分析法读图步骤](/course-materials/campus-engineering-drawing/figures/img_20261028_110612_p2ai8sov.png)
+![形体分析法读图步骤](/course-materials/campus-engineering-drawing/figures/img_20261028_110612_p2ai8sov.webp)
 
 > **四步串成一句话**：
 > **「先分块 → 再对号 → 卡住了拆面 → 最后拼回去」**
 
-![形体分析法读图举例：分线框](/course-materials/campus-engineering-drawing/figures/img_20261028_110613_gnah64ts.png)
+![形体分析法读图举例：分线框](/course-materials/campus-engineering-drawing/figures/img_20261028_110613_gnah64ts.webp)
 
-![形体分析法读图举例：逐块对投影](/course-materials/campus-engineering-drawing/figures/img_20261028_110614_0aa0v0bw.png)
+![形体分析法读图举例：逐块对投影](/course-materials/campus-engineering-drawing/figures/img_20261028_110614_0aa0v0bw.webp)
 
-![形体分析法读图举例：综合想整体](/course-materials/campus-engineering-drawing/figures/img_20261028_110615_b45qenfr.png)
+![形体分析法读图举例：综合想整体](/course-materials/campus-engineering-drawing/figures/img_20261028_110615_b45qenfr.webp)
 
 #### 6. 线面分析法读图
 
 > 对于某些较复杂的形体，特别是**主要以切割方式构形**的组合体，原形在被逐步切割后所得到的形体结构不够清晰规整，甚至出现较复杂的**截交线或相贯线**。  
 > 在形体分析的基础上，可运用**线面分析法**辅助分析局部的形状。
 
-![线面分析法读图适用场合](/course-materials/campus-engineering-drawing/figures/img_20261028_110616_7y0ole56.png)
+![线面分析法读图适用场合](/course-materials/campus-engineering-drawing/figures/img_20261028_110616_7y0ole56.webp)
 
 **例：压块（线面分析法读图六步）**
 
-![压块：原形与 P 面](/course-materials/campus-engineering-drawing/figures/img_20261028_110617_133tooiu.png)
+![压块：原形与 P 面](/course-materials/campus-engineering-drawing/figures/img_20261028_110617_133tooiu.webp)
 
-![压块：分析 Q、R 面](/course-materials/campus-engineering-drawing/figures/img_20261028_110619_lptofm42.png)
+![压块：分析 Q、R 面](/course-materials/campus-engineering-drawing/figures/img_20261028_110619_lptofm42.webp)
 
-![压块：分析 S、T、U、V 面](/course-materials/campus-engineering-drawing/figures/img_20261028_110620_hbk021bm.png)
+![压块：分析 S、T、U、V 面](/course-materials/campus-engineering-drawing/figures/img_20261028_110620_hbk021bm.webp)
 
-![压块：分析各面空间位置关系](/course-materials/campus-engineering-drawing/figures/img_20261028_110621_qrc9v3mk.png)
+![压块：分析各面空间位置关系](/course-materials/campus-engineering-drawing/figures/img_20261028_110621_qrc9v3mk.webp)
 
-![压块：整体形状](/course-materials/campus-engineering-drawing/figures/img_20261028_110622_xg2d6x9t.png)
+![压块：整体形状](/course-materials/campus-engineering-drawing/figures/img_20261028_110622_xg2d6x9t.webp)
 
 > **线面分析读图的技巧**：
 > 
@@ -336,29 +336,29 @@ sources:
 
 **例 7-5：已知主、左视图，补画俯视图**
 
-![例7-5 补画俯视图（步骤）](/course-materials/campus-engineering-drawing/figures/img_20261028_110623_d6vsp8cr.png)
+![例7-5 补画俯视图（步骤）](/course-materials/campus-engineering-drawing/figures/img_20261028_110623_d6vsp8cr.webp)
 
-![例7-5 补画俯视图（完整步骤）](/course-materials/campus-engineering-drawing/figures/img_20261028_110624_4h1assss.png)
+![例7-5 补画俯视图（完整步骤）](/course-materials/campus-engineering-drawing/figures/img_20261028_110624_4h1assss.webp)
 
 **例 7-6：由三视图分析空间形状**
 
-![例7-6 分析空间形状（步骤 1）](/course-materials/campus-engineering-drawing/figures/img_20261028_110626_2ew6l8ha.png)
+![例7-6 分析空间形状（步骤 1）](/course-materials/campus-engineering-drawing/figures/img_20261028_110626_2ew6l8ha.webp)
 
-![例7-6 分析空间形状（步骤 2）](/course-materials/campus-engineering-drawing/figures/img_20261028_110627_wo5rqxai.png)
+![例7-6 分析空间形状（步骤 2）](/course-materials/campus-engineering-drawing/figures/img_20261028_110627_wo5rqxai.webp)
 
-![例7-6 分析空间形状（步骤 3）](/course-materials/campus-engineering-drawing/figures/img_20261028_110628_xifxkrp3.png)
+![例7-6 分析空间形状（步骤 3）](/course-materials/campus-engineering-drawing/figures/img_20261028_110628_xifxkrp3.webp)
 
 **例 7-4：已知主、俯视图，补画左视图**
 
-![例7-4 补画左视图（分线框）](/course-materials/campus-engineering-drawing/figures/img_20261028_110629_25telrik.png)
+![例7-4 补画左视图（分线框）](/course-materials/campus-engineering-drawing/figures/img_20261028_110629_25telrik.webp)
 
-![例7-4 补画左视图（步骤 1）](/course-materials/campus-engineering-drawing/figures/img_20261028_110630_9hbtno8u.png)
+![例7-4 补画左视图（步骤 1）](/course-materials/campus-engineering-drawing/figures/img_20261028_110630_9hbtno8u.webp)
 
-![例7-4 补画左视图（线框Ⅰ分析）](/course-materials/campus-engineering-drawing/figures/img_20261028_110631_2fm03fcg.png)
+![例7-4 补画左视图（线框Ⅰ分析）](/course-materials/campus-engineering-drawing/figures/img_20261028_110631_2fm03fcg.webp)
 
-![例7-4 补画左视图（线框Ⅱ分析）](/course-materials/campus-engineering-drawing/figures/img_20261028_110632_5tb6tz2w.png)
+![例7-4 补画左视图（线框Ⅱ分析）](/course-materials/campus-engineering-drawing/figures/img_20261028_110632_5tb6tz2w.webp)
 
-![例7-4 补画左视图（最终结果）](/course-materials/campus-engineering-drawing/figures/img_20261028_110634_3xcacio9.png)
+![例7-4 补画左视图（最终结果）](/course-materials/campus-engineering-drawing/figures/img_20261028_110634_3xcacio9.webp)
 
 > 补画第三视图的步骤：
 >
@@ -395,7 +395,7 @@ sources:
 > **(3) 清晰**：尺寸的**布局**应整齐、清晰，以便于看图。  
 > **(4) 合理**：尺寸的标注应保证**设计要求**，还要尽量考虑到**加工、装配、测量**等工艺上的要求。
 
-![尺寸标注的四项基本要求](/course-materials/campus-engineering-drawing/figures/img_20261028_110635_mt3qsptq.png)
+![尺寸标注的四项基本要求](/course-materials/campus-engineering-drawing/figures/img_20261028_110635_mt3qsptq.webp)
 
 > **尺寸标注的基本要求**：
 > **正确、完整、清晰、合理**  
@@ -405,11 +405,11 @@ sources:
 
 **平面基本形体**：
 
-![平面基本形体的尺寸标注](/course-materials/campus-engineering-drawing/figures/img_20261028_110636_c8nlcvym.png)
+![平面基本形体的尺寸标注](/course-materials/campus-engineering-drawing/figures/img_20261028_110636_c8nlcvym.webp)
 
 **曲面基本形体**：
 
-![曲面基本形体的尺寸标注](/course-materials/campus-engineering-drawing/figures/img_20261028_110637_25ofijt9.png)
+![曲面基本形体的尺寸标注](/course-materials/campus-engineering-drawing/figures/img_20261028_110637_25ofijt9.webp)
 
 > **基本体标注的"够用原则"**：
 > 每个基本体只要标**能唯一确定它形状的最少尺寸**即可，多了就是重复。
@@ -428,11 +428,11 @@ sources:
 
 > **注意：不能在截交线上直接标注尺寸**，要标注**基本体的定形尺寸**和**截平面的定位尺寸**。
 
-![截切立体的尺寸标注](/course-materials/campus-engineering-drawing/figures/img_20261028_110638_h3m229am.png)
+![截切立体的尺寸标注](/course-materials/campus-engineering-drawing/figures/img_20261028_110638_h3m229am.webp)
 
 > **注意：不能在相贯线上直接标注尺寸**，应标注**产生相贯线的两基本体的定形、定位尺寸**。
 
-![相贯立体的尺寸标注](/course-materials/campus-engineering-drawing/figures/img_20261028_110639_o3l4iird.png)
+![相贯立体的尺寸标注](/course-materials/campus-engineering-drawing/figures/img_20261028_110639_o3l4iird.webp)
 
 > **为什么不能标在交线上？**  
 > 因为**交线是"加工出来的结果"，不是"设计给定的尺寸"**。  
@@ -443,9 +443,9 @@ sources:
 
 > **注意：不要直接从对称中心线引出尺寸界线进行标注，而应从两对称结构的"重要几何要素"引出尺寸界线进行标注。**
 
-![对称体的尺寸标注（1）](/course-materials/campus-engineering-drawing/figures/img_20261028_110641_advuaih9.png)
+![对称体的尺寸标注（1）](/course-materials/campus-engineering-drawing/figures/img_20261028_110641_advuaih9.webp)
 
-![对称体的尺寸标注（2）](/course-materials/campus-engineering-drawing/figures/img_20261028_110642_tdodhlim.png)
+![对称体的尺寸标注（2）](/course-materials/campus-engineering-drawing/figures/img_20261028_110642_tdodhlim.webp)
 
 > **例**：一个板上左右各一个孔，要标「孔心距」。
 > 
@@ -461,7 +461,7 @@ sources:
 > 组合体的尺寸分为**定形尺寸、定位尺寸和总体尺寸**三类。  
 > **在组合体的长、宽、高三个方向上都应至少有一个尺寸基准。**
 
-![组合体的尺寸类型](/course-materials/campus-engineering-drawing/figures/img_20261028_110644_frrzaj78.png)
+![组合体的尺寸类型](/course-materials/campus-engineering-drawing/figures/img_20261028_110644_frrzaj78.webp)
 
 | 类型 | 定义 | 通俗理解 |
 | --- | --- | --- |
@@ -481,9 +481,9 @@ sources:
 
 > **一般是对称形体的对称面、形体的较大平面、主要回转结构的轴线和中心线等的投影。**
 
-![尺寸基准的选择](/course-materials/campus-engineering-drawing/figures/img_20261028_110645_dxhhdqj4.png)
+![尺寸基准的选择](/course-materials/campus-engineering-drawing/figures/img_20261028_110645_dxhhdqj4.webp)
 
-![三个方向的尺寸基准](/course-materials/campus-engineering-drawing/figures/img_20261028_110646_9hk06kj9.png)
+![三个方向的尺寸基准](/course-materials/campus-engineering-drawing/figures/img_20261028_110646_9hk06kj9.webp)
 
 > **基准选择的实用口诀**：
 > **「长宽高，各一个；优先选：对称面、大底面、主轴线」**
@@ -497,7 +497,7 @@ sources:
 > **三个方向都必须有基准**，而且**每个方向只能有一个主基准** （可以有辅助基准，但要少用）。  
 > 漏了某个方向的基准，那一串尺寸就没有"起点"，加工时无从下手。
 
-![三类尺寸实例](/course-materials/campus-engineering-drawing/figures/img_20261028_110535_75av21lx.png)
+![三类尺寸实例](/course-materials/campus-engineering-drawing/figures/img_20261028_110535_75av21lx.webp)
 
 #### 3. 三类尺寸的实例（轴承座）
 
@@ -506,14 +506,14 @@ sources:
 > 底板的长 100、宽 60、厚 20、半圆孔 R16 以及右前方的倒角 20；  
 > 立板的长度 100、通孔 φ24、圆柱面 R24 以及板厚 20。
 
-![定形尺寸](/course-materials/campus-engineering-drawing/figures/img_20261028_110647_31o6ntbt.png)
+![定形尺寸](/course-materials/campus-engineering-drawing/figures/img_20261028_110647_31o6ntbt.webp)
 
 **定位尺寸**：
 
 > 底板上半圆孔 R16 轴线的定位尺寸**50**，由**长度方向尺寸基准**引出；  
 > 立板上通孔 φ24 的定位尺寸**48**，由**高度方向尺寸基准**引出。
 
-![定位尺寸](/course-materials/campus-engineering-drawing/figures/img_20261028_110649_w9ffy7qb.png)
+![定位尺寸](/course-materials/campus-engineering-drawing/figures/img_20261028_110649_w9ffy7qb.webp)
 
 **总体尺寸**：
 
@@ -521,7 +521,7 @@ sources:
 > **总高尺寸未直接标注**，是由于立板上方轮廓具有**回转结构**。  
 > 总高尺寸可通过回转轴线的定位尺寸**48**和外圆柱面半径**R24**相加得到，即**72**。
 
-![总体尺寸](/course-materials/campus-engineering-drawing/figures/img_20261028_110650_atduxx95.png)
+![总体尺寸](/course-materials/campus-engineering-drawing/figures/img_20261028_110650_atduxx95.webp)
 
 > 回转结构的总高通常不直接标注。若同时标出总高与「轴线定位尺寸 + 半径」，三者构成封闭尺寸链，总高可由 $48+24=72$ 算出，属重复尺寸。标准做法是标轴线定位尺寸与半径，总高由加工者自行累加。
 
@@ -529,7 +529,7 @@ sources:
 
 #### 1. 避免出现封闭尺寸链；回转结构总体尺寸的表达
 
-![避免封闭尺寸链、回转结构总体尺寸](/course-materials/campus-engineering-drawing/figures/img_20261028_110651_b48ii8b8.png)
+![避免封闭尺寸链、回转结构总体尺寸](/course-materials/campus-engineering-drawing/figures/img_20261028_110651_b48ii8b8.webp)
 
 > **封闭尺寸链**：一串首尾相接的尺寸，最后一个尺寸能被前面的尺寸算出来 —— 这个「算得出来的」就是**多余尺寸**，必须去掉（或加括号作参考）。
 
@@ -537,13 +537,13 @@ sources:
 
 > **相互平行的尺寸，应按大小顺序排列，小尺寸在内，大尺寸在外。**
 
-![平行尺寸的排列](/course-materials/campus-engineering-drawing/figures/img_20261028_110652_547mg1bv.png)
+![平行尺寸的排列](/course-materials/campus-engineering-drawing/figures/img_20261028_110652_547mg1bv.webp)
 
 #### 3. 同心圆柱的直径
 
 > **同心圆柱的直径尺寸，最好注在非圆的视图上。**
 
-![同心圆柱的直径标注](/course-materials/campus-engineering-drawing/figures/img_20261028_110653_acoup2c8.png)
+![同心圆柱的直径标注](/course-materials/campus-engineering-drawing/figures/img_20261028_110653_acoup2c8.webp)
 
 > **为什么？**  
 > 如果在圆视图上标，几个同心圆的直径线会**挤在一起、互相穿过**，看不清。  
@@ -551,7 +551,7 @@ sources:
 
 #### 4. 突出特征、相对集中、布局整齐、尽量注在轮廓线外部
 
-![标注尺寸的四项要求](/course-materials/campus-engineering-drawing/figures/img_20261028_110654_kt1uj94x.png)
+![标注尺寸的四项要求](/course-materials/campus-engineering-drawing/figures/img_20261028_110654_kt1uj94x.webp)
 
 > 尺寸布局的四条要求：
 >
@@ -570,13 +570,13 @@ sources:
 > **(4) 标注和调整总体尺寸**；  
 > **(5) 校核**：正确、完整、清晰。
 
-![标注尺寸的步骤](/course-materials/campus-engineering-drawing/figures/img_20261028_110656_03g5vjkh.png)
+![标注尺寸的步骤](/course-materials/campus-engineering-drawing/figures/img_20261028_110656_03g5vjkh.webp)
 
 **例：支座的尺寸标注过程**
 
-![支座尺寸标注（1）](/course-materials/campus-engineering-drawing/figures/img_20261028_110657_i7mg97kw.png)
+![支座尺寸标注（1）](/course-materials/campus-engineering-drawing/figures/img_20261028_110657_i7mg97kw.webp)
 
-![支座尺寸标注（2）：完整过程](/course-materials/campus-engineering-drawing/figures/img_20261028_110658_a3yp09h1.png)
+![支座尺寸标注（2）：完整过程](/course-materials/campus-engineering-drawing/figures/img_20261028_110658_a3yp09h1.webp)
 
 | 页码 | 内容 |
 | --- | --- |

@@ -56,7 +56,7 @@ Small values (labels $1,\dots,n$):
 | $4$ | $16$ | $4^2=16$ |
 | $5$ | $125$ | $5^3=125$ |
 
-For $n=4$ a hand check works: the path $1-2-3-4$ has $4!/2=12$ labellings (dividing by $2$ for left-right symmetry), and the star with one centre has $4$ labellings (choose the centre), totalling $16$.
+For $n=4$ a hand check works: the path $1-2-3-4$ has $\dfrac{4!}{2}=12$ labellings (dividing by $2$ for left-right symmetry), and the star with one centre has $4$ labellings (choose the centre), totalling $16$.
 
 For $n=5$, the lecture sums the cases to $125$, and the pattern becomes visible.
 
@@ -317,7 +317,7 @@ Both routes agree, but the generating-function route **does not require inventin
 
 **1. Check Cayley's formula at $n=5$, and count the labelled path-type and star-type trees at $n=4$.**
 
-Reference answer: The formula gives $5^{5-2}=125$. For $n=4$: the path $1-2-3-4$ has $4!/2=12$ labellings (mirror images are the same tree, hence the division by $2$); the star, with one centre joined to three leaves, has $4$ labellings (choose the centre). Total $12+4=16=4^{4-2}$, matching the formula.
+Reference answer: The formula gives $5^{5-2}=125$. For $n=4$: the path $1-2-3-4$ has $\dfrac{4!}{2}=12$ labellings (mirror images are the same tree, hence the division by $2$); the star, with one centre joined to three leaves, has $4$ labellings (choose the centre). Total $12+4=16=4^{4-2}$, matching the formula.
 
 **2. In the second count for Cayley's theorem, why are there $n(n-k-1)$ choices at step $k$?**
 

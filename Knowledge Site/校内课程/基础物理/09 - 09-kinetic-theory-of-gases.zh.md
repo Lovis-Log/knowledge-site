@@ -24,7 +24,7 @@ sources: [{"kind": "article", "title": "第9章1-4节 平衡态 温度 状态方
 
 组成物质的分子、原子都处在永不停息、无规则的运动中，这种运动叫**热运动**。布朗运动（原件标注 1927 年）为分子的无规则运动提供了间接证据：悬浮在液体中的微小颗粒受到周围分子从各个方向的碰撞，受力不平衡，于是走出无规则的折线。实验中观察到的是颗粒的轨迹，不是分子本身的轨迹。
 
-![布朗运动：悬浮颗粒在周围分子的碰撞下走出无规则折线。](/course-materials/campus-basic-physics/figures/09-fidelity-brownian.png)
+![布朗运动：悬浮颗粒在周围分子的碰撞下走出无规则折线。](/course-materials/campus-basic-physics/figures/09-fidelity-brownian.webp)
 
 *图：布朗运动示意图；黄色颗粒为悬浮微粒，周围为作无规则运动的分子。*
 
@@ -40,7 +40,7 @@ $$
 
 合力在 $r=r_0$ 处为零，$r_0$ 是平衡位置，也叫分子的**有效作用半径**，数量级为 $10^{-10}$–$10^{-8}\ \mathrm{m}$。在 $r<r_0$ 时，斥力占主导，继续压近分子时合力急剧增大。在 $r>r_0$ 时，引力占主导，合力大小先增大，达到峰值后随距离增加逐渐趋近于零。
 
-![分子间距小于平衡间距时合力为斥力，大于平衡间距时合力为引力。](/images/basic-physics-chapter-09/molecular-force.png)
+![分子间距小于平衡间距时合力为斥力，大于平衡间距时合力为引力。](/images/basic-physics-chapter-09/molecular-force.webp)
 
 *图：分子间斥力、引力与合力随分子间距的变化。*
 
@@ -135,7 +135,7 @@ $$
 p=p_{0}\alpha T\qquad(V\ \text{一定})
 $$
 
-依次是波-马定律（玻意耳–马略特定律，等温）、盖-吕萨克定律（等压）、查理定律（等容）。式中 $T$ 取热力学温度，$\alpha$ 为气体的膨胀系数，$\alpha=1/273.15\ \mathrm{K^{-1}}$。若改用摄氏温度 $t$，由 $T=t+273.15$，两式等价于 $V=V_0(1+\alpha t)$、$p=p_0(1+\alpha t)$，此时 $\alpha=1/273.15\ ^\circ\mathrm{C}^{-1}$，$V_0$、$p_0$ 为 $0\ ^\circ\mathrm{C}$ 时的值。
+依次是波-马定律（玻意耳–马略特定律，等温）、盖-吕萨克定律（等压）、查理定律（等容）。式中 $T$ 取热力学温度，$\alpha$ 为气体的膨胀系数，$\alpha=\dfrac{1}{273.15}\ \mathrm{K^{-1}}$。若改用摄氏温度 $t$，由 $T=t+273.15$，两式等价于 $V=V_0(1+\alpha t)$、$p=p_0(1+\alpha t)$，此时 $\alpha=\dfrac{1}{273.15}\ ^\circ\mathrm{C}^{-1}$，$V_0$、$p_0$ 为 $0\ ^\circ\mathrm{C}$ 时的值。
 
 这三条定律都只在气体足够稀薄、远离液化时近似成立，所以“严格遵守三条定律”实际上是对稀薄气体极限的一种抽象，和上一节的微观模型是同一件事的两种说法。
 
@@ -146,7 +146,7 @@ $$
 一定质量的气体，从初态 $(p_{1},V_{1},T_{1})$ 变到末态 $(p,V,T)$。选一条便于计算的路径，把过程拆成等温和等容两步。每一步固定一个状态参量。
 
 1. 等温（保持 $T_{1}$）：$(p_{1},V_{1})\to(p_{1}',V)$，由玻意耳–马略特定律 $p_{1}'V=p_{1}V_{1}$；
-2. 等容（保持 $V$）：$(p_{1}',V,T_{1})\to(p,V,T)$，由查理定律 $p/T=p_{1}'/T_{1}$。
+2. 等容（保持 $V$）：$(p_{1}',V,T_{1})\to(p,V,T)$，由查理定律 $\dfrac{p}{T}=\dfrac{p_{1}'}{T_{1}}$。
 
 把第一步的 $p_{1}'$ 代入第二步：
 
@@ -160,13 +160,13 @@ $$
 \frac{pV}{T}=\frac{p_{1}V_{1}}{T_{1}}=\text{const}
 $$
 
-即 $pV/T$ 只由气体的量决定，与具体走哪条路径无关。写成带质量的形式：
+即 $\dfrac{pV}{T}$ 只由气体的量决定，与具体走哪条路径无关。写成带质量的形式：
 
 $$
 pV=\frac{m_{0}}{M}RT\qquad\text{或}\qquad pV=\nu RT
 $$
 
-$m_{0}$ 是气体总质量，$M$ 是摩尔质量，$\nu=m_{0}/M$ 是摩尔数，$R$ 是普适气体常量，与气体种类无关：
+$m_{0}$ 是气体总质量，$M$ 是摩尔质量，$\nu=\dfrac{m_{0}}{M}$ 是摩尔数，$R$ 是普适气体常量，与气体种类无关：
 
 $$
 R=8.31\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}}=8.21\times10^{-2}\ \mathrm{atm\cdot L\cdot mol^{-1}\cdot K^{-1}}
@@ -200,17 +200,17 @@ $$
 
 - 只有当系统处于平衡态时，才能用 $p$、$V$、$T$ 这组状态参量描述它。
 - 用状态参量描述变化过程时，要求过程中每一个中间状态都无限接近平衡态，即全过程由一系列准平衡态组成，这叫**准静态过程**。
-- 一个准静态过程在状态空间（如 $p$–$V$ 图、$T$–$V$ 图）中对应一条函数曲线：曲线上的每一点是一个平衡态，整条曲线就是过程。等温过程满足 $p=\text{const}/V$，在 $p$–$V$ 图上是一条双曲线。等压过程满足 $V\propto T$，在 $T$–$V$ 图上是一条直线。
+- 一个准静态过程在状态空间（如 $p$–$V$ 图、$T$–$V$ 图）中对应一条函数曲线：曲线上的每一点是一个平衡态，整条曲线就是过程。等温过程满足 $p=\dfrac{\text{const}}{V}$，在 $p$–$V$ 图上是一条双曲线。等压过程满足 $V\propto T$，在 $T$–$V$ 图上是一条直线。
 
 > **关键结论**　状态方程只适用于理想气体和热动平衡态，两条缺一不可。
 
-![等温过程在 p–V 图上的双曲线与等压过程在 T–V 图上的直线。](/course-materials/campus-basic-physics/figures/09-fidelity-state-graphs.png)
+![等温过程在 p–V 图上的双曲线与等压过程在 T–V 图上的直线。](/course-materials/campus-basic-physics/figures/09-fidelity-state-graphs.webp)
 
 *图：左为等温过程在 $p$–$V$ 图上的双曲线，右为等压过程在 $T$–$V$ 图上的直线。*
 
 ### 例题：漏气容器的容积与漏气量
 
-一容器内贮有氧气 0.1 kg，$p=10\ \mathrm{atm}$，$t=47\ ^\circ\mathrm{C}$。因容器漏气，过一段时间后，压强减少到原来的 $5/8$，温度降到 $27\ ^\circ\mathrm{C}$。问：(1) 容器的容积 $V$ 是多少？(2) 漏了多少氧气？已知氧分子量为 32。
+一容器内贮有氧气 0.1 kg，$p=10\ \mathrm{atm}$，$t=47\ ^\circ\mathrm{C}$。因容器漏气，过一段时间后，压强减少到原来的 $\dfrac{5}{8}$，温度降到 $27\ ^\circ\mathrm{C}$。问：(1) 容器的容积 $V$ 是多少？(2) 漏了多少氧气？已知氧分子量为 32。
 
 **解 (1)** 初态三个量 $m_{0}$、$p$、$T$ 都已知，且漏气只改变气体质量、不改变容器容积，所以对初态直接写质量形式的状态方程：
 
@@ -224,7 +224,7 @@ $$
 V=\frac{0.1\times8.21\times10^{-2}\times320}{10\times32\times10^{-3}}=8.21\ \mathrm{L}
 $$
 
-为什么用 $pV=\frac{m_{0}}{M}RT$ 而不用 $pV=\nu RT$：题目给的是质量 $m_{0}$，摩尔数 $\nu$ 还要先由 $\nu=m_{0}/M$ 算出来，多一步且没有额外信息；直接用质量形式一步到位。反过来，若题目给的是摩尔数，就直接用 $\nu RT$。
+为什么用 $pV=\frac{m_{0}}{M}RT$ 而不用 $pV=\nu RT$：题目给的是质量 $m_{0}$，摩尔数 $\nu$ 还要先由 $\nu=\dfrac{m_{0}}{M}$ 算出来，多一步且没有额外信息；直接用质量形式一步到位。反过来，若题目给的是摩尔数，就直接用 $\nu RT$。
 
 **解 (2)** 漏气后是另一个平衡态：$p'=\frac{5}{8}\times10=6.25\ \mathrm{atm}$，$T'=27+273=300\ \mathrm{K}$，容积仍是同一个 $V$。设剩余质量为 $m_{0}'$，再写一次状态方程：
 
@@ -238,9 +238,9 @@ $$
 \Delta m_{0}=m_{0}-m_{0}'=0.1-0.067=0.033\ \mathrm{kg}
 $$
 
-漏气前后各取一个平衡状态，分别使用当时的温度、压强和气体质量。容器容积相同，气体质量变了，$pV/T$ 会随物质的量改变。只用初态和末态的数据就能求出漏气质量。
+漏气前后各取一个平衡状态，分别使用当时的温度、压强和气体质量。容器容积相同，气体质量变了，$\dfrac{pV}{T}$ 会随物质的量改变。只用初态和末态的数据就能求出漏气质量。
 
-> **理解关键**　漏气前后是两个平衡态：容器体积不变，气体质量改变；两态各自满足 $pV=(m_{0}/M)RT$，不能把初态的 $m_{0}$ 代到末态。
+> **理解关键**　漏气前后是两个平衡态：容器体积不变，气体质量改变；两态各自满足 $pV=(\dfrac{m_{0}}{M})RT$，不能把初态的 $m_{0}$ 代到末态。
 
 > **易错点**　温度必须换成热力学温度再代入（$47\ ^\circ\mathrm{C}=320\ \mathrm{K}$，$27\ ^\circ\mathrm{C}=300\ \mathrm{K}$），直接把 47、27 代入会得到荒谬结果；摩尔质量要取 $32\times10^{-3}\ \mathrm{kg/mol}$，不能把“分子量 32”当作 32 kg/mol。
 
@@ -272,7 +272,7 @@ $$
 
 也可以这样看：在很长的时间 $t$ 内，分子走过的总路程约为 $\bar v t$，碰撞次数约为 $z t$，两者相除就是每次碰撞之间的平均路程。
 
-> **易错点**　$\lambda=\bar v/z$ 中的 $\bar v$ 是分子相对容器的平均速率。弯折圆柱模型先假设其他分子静止，用相对速率 $\bar u$ 计算碰撞频率；当所有分子都在运动时，$\bar u=\sqrt2\bar v$，代入后 $z$ 的最终表达式才写成 $\sqrt2\pi d^2\bar v n$。不要把 $\bar u$ 和 $\bar v$ 混为一谈。
+> **易错点**　$\lambda=\dfrac{\bar v}{z}$ 中的 $\bar v$ 是分子相对容器的平均速率。弯折圆柱模型先假设其他分子静止，用相对速率 $\bar u$ 计算碰撞频率；当所有分子都在运动时，$\bar u=\sqrt2\bar v$，代入后 $z$ 的最终表达式才写成 $\sqrt2\pi d^2\bar v n$。不要把 $\bar u$ 和 $\bar v$ 混为一谈。
 
 ### 9.5.3 碰撞截面与弯折圆柱模型
 
@@ -284,7 +284,7 @@ $$
 
 > **补充说明**（扫掠半径为什么是 $d$）　两个直径均为 $d$ 的球接触时，中心距为 $d$，所以扫掠圆柱的半径是 $d$，直径是 $2d$。直径为 $2d$ 的圆，面积是 $\pi d^2$，不是 $\pi(2d)^2$。课件图中标注的 $2d$ 是圆柱管的直径，不是半径。
 
-![弯折圆柱管以分子的相对运动轨迹为轴，截面直径是 2d。](/images/basic-physics-chapter-09/collision-tube.png)
+![弯折圆柱管以分子的相对运动轨迹为轴，截面直径是 2d。](/images/basic-physics-chapter-09/collision-tube.webp)
 
 *图：两分子中心相距一个分子直径时发生碰撞，因此扫掠管的半径取 $d$。*
 
@@ -328,7 +328,7 @@ $$
 
 ### 9.5.5 平均自由程公式
 
-把 $z$ 代入 $\lambda=\bar v/z$：
+把 $z$ 代入 $\lambda=\dfrac{\bar v}{z}$：
 
 $$
 \lambda=\frac{\bar v}{\sqrt{2}\pi d^2\bar v n}=\frac{1}{\sqrt{2}\pi d^2 n}
@@ -386,7 +386,7 @@ $$
 >
 > - 理想气体、平衡态、分子数密度均匀；分子视为刚性小球，碰撞直径 $d$ 不随温度变化。
 > - 气体足够稀薄，$\lambda$ 远小于容器特征尺寸 $L$。若压强极低，$\lambda$ 可与 $L$ 相比，分子主要与器壁碰撞，上述无规碰撞图像和 $\lambda$ 公式不再适用（克努森区）。
-> - 真实气体的有效碰撞截面随温度变化，$\lambda$ 不完全按 $T/p$ 变化；高压、高密度下硬球模型也会失效。
+> - 真实气体的有效碰撞截面随温度变化，$\lambda$ 不完全按 $\dfrac{T}{p}$ 变化；高压、高密度下硬球模型也会失效。
 > - $\lambda$ 是统计平均值；个别自由程可以远长于或短于 $\lambda$。
 
 ## 9.6 理想气体的压强
@@ -468,7 +468,7 @@ $$
 于是分子 $i$ 对 $A_1$ 的平均作用力为
 
 $$
-f_i=\frac{I_i}{\Delta t}=\frac{2mv_{ix}}{2l_1/v_{ix}}=\frac{mv_{ix}^2}{l_1}
+f_i=\frac{I_i}{\Delta t}=\frac{2mv_{ix}}{\frac{2l_1}{v_{ix}}}=\frac{mv_{ix}^2}{l_1}
 $$
 
 对所有分子求和：
@@ -491,7 +491,7 @@ $$
 p=\frac{m}{V}\sum_{i=1}^{N}v_{ix}^2=\frac{N}{V}m\left(\frac{1}{N}\sum_{i=1}^{N}v_{ix}^2\right)=nm\overline{v_x^2}
 $$
 
-再用 $\overline{v_x^2}=\overline{v^2}/3$：
+再用 $\overline{v_x^2}=\dfrac{\overline{v^2}}{3}$：
 
 $$
 p=\frac{1}{3}nm\overline{v^2}=\frac{2}{3}n\left(\frac{1}{2}m\overline{v^2}\right)=\frac{2}{3}n\overline{\varepsilon_t}
@@ -499,7 +499,7 @@ $$
 
 其中 $\overline{\varepsilon_t}=\frac{1}{2}m\overline{v^2}$ 是分子的平均平动动能。这就是**理想气体压强公式**。
 
-![长方体容器的两个相对器壁 A1 和 A2 以及分子的速度分量。](/images/basic-physics-chapter-09/wall-collision.png)
+![长方体容器的两个相对器壁 A1 和 A2 以及分子的速度分量。](/images/basic-physics-chapter-09/wall-collision.webp)
 
 *图：器壁 $A_1$ 垂直于 $x$ 轴，弹性碰撞只反转垂直于器壁的速度分量。*
 
@@ -515,7 +515,7 @@ $$
 
 > **补充说明**（压强公式的适用范围）　$p$ 只与 $n$ 和 $\overline{\varepsilon_t}$ 的乘积有关，不单独依赖分子质量 $m$。同温同压下，轻、重气体的压强相同，但分子的平均速率不同。公式适用于理想气体、平衡态、大量分子、速度分布各向同性的情形；遇到激波或速度分布明显各向异性的非平衡气体时，应重新检查这些条件。
 
-> **易错点**　公式里是 $\overline{v^2}$，不是 $\bar v^2$。平衡态下 $\overline{v^2}\neq\bar v^2$；例如麦克斯韦分布中 $\overline{v^2}=3kT/m$，而 $\bar v=\sqrt{8kT/(\pi m)}$，二者相差一个常数因子。把 $\overline{v^2}$ 写成 $\bar v^2$ 是常见错误。
+> **易错点**　公式里是 $\overline{v^2}$，不是 $\bar v^2$。平衡态下 $\overline{v^2}\neq\bar v^2$；例如麦克斯韦分布中 $\overline{v^2}=\dfrac{3kT}{m}$，而 $\bar v=\sqrt{\dfrac{8kT}{\pi m}}$，二者相差一个常数因子。把 $\overline{v^2}$ 写成 $\bar v^2$ 是常见错误。
 
 将压强公式与状态方程 $p=nkT$ 联立，就可以联系绝对温度和平均平动动能。
 
@@ -579,7 +579,7 @@ $$
 
 ### 9.7.2 对温度公式的讨论
 
-理想气体温度公式给出宏观量 $T$ 和微观量 $mv^2/2$ 的统计平均值之间的关系，揭示出温度概念的微观实质：
+理想气体温度公式给出宏观量 $T$ 和微观量 $\dfrac{mv^2}{2}$ 的统计平均值之间的关系，揭示出温度概念的微观实质：
 
 - 温度相同的各种气体分子都具有相同的平均平动动能。
 - 温度标志着物体内部分子无规则运动的剧烈程度。
@@ -601,7 +601,7 @@ $$
 p=0.010\ \mathrm{mmHg}=1.33\ \mathrm{Pa},\qquad T=300\ \mathrm{K}
 $$
 
-由 $p=nkT\rightarrow n=p/(kT)$，得 $1\ \mathrm{cm^3}$ 体积内的分子数（保留原件算式与结果）：
+由 $p=nkT\rightarrow n=\dfrac{p}{kT}$，得 $1\ \mathrm{cm^3}$ 体积内的分子数（保留原件算式与结果）：
 
 $$
 N=nV=\frac{p}{kT}V=3.21\times10^{16}
@@ -649,7 +649,7 @@ $$
    - 确定刚体绕轴转动的角坐标 $(\varphi)$；
    - 因此，一般刚体共有六个自由度。
 
-![一般刚体在三维空间中的位置由质心坐标、转轴方位角和绕轴转角共同确定。](/course-materials/campus-basic-physics/figures/09-rigid-body-dof.png)
+![一般刚体在三维空间中的位置由质心坐标、转轴方位角和绕轴转角共同确定。](/course-materials/campus-basic-physics/figures/09-rigid-body-dof.webp)
 
 *图：一般刚体的转动示意图；$c$ 为质心，$\alpha,\beta,\gamma$ 为转轴与坐标轴的夹角，$\varphi$ 为刚体绕转轴转动的角坐标，$\omega$ 为角速度。*
 
@@ -676,7 +676,7 @@ $$
 i=t+r=3+3=6
 $$
 
-![刚性双原子分子与刚性非线性多原子分子的空间几何模型。](/course-materials/campus-basic-physics/figures/09-molecule-dof.png)
+![刚性双原子分子与刚性非线性多原子分子的空间几何模型。](/course-materials/campus-basic-physics/figures/09-molecule-dof.webp)
 
 *图：左为刚性双原子分子（$i=3+2=5$），右为刚性多原子分子（$i=3+3=6$），红点 $c$ 标示分子质心。*
 
@@ -802,11 +802,11 @@ $$
 
 **随机事件**是在一定条件下可能发生也可能不发生的事件。
 
-**例 1（掷骰子）。** 掷一次时出现 1 点至 6 点的可能性是随机的。但**随机事件遵从统计规律**：当掷骰子的次数增加后，每一点子出现的次数都近似相同；掷的次数越多，各点出现的次数比越相同，均接近总次数的 $1/6$。
+**例 1（掷骰子）。** 掷一次时出现 1 点至 6 点的可能性是随机的。但**随机事件遵从统计规律**：当掷骰子的次数增加后，每一点子出现的次数都近似相同；掷的次数越多，各点出现的次数比越相同，均接近总次数的 $\dfrac{1}{6}$。
 
 **例 2（伽耳顿板）。** 小球分布规律：靠近入口的狭槽内小球较多，向两侧逐渐减小，随位置形成一定分布。
 
-![伽耳顿板中大量小球经钉阵碰撞后落入底部各狭槽，呈现中间多、两侧少的分布规律。](/course-materials/campus-basic-physics/figures/09-galton-board.png)
+![伽耳顿板中大量小球经钉阵碰撞后落入底部各狭槽，呈现中间多、两侧少的分布规律。](/course-materials/campus-basic-physics/figures/09-galton-board.webp)
 
 *图：伽耳顿板示意图；单个小球下落路径随机，但大量小球落入各狭槽的数目呈现稳定的统计分布。*
 
@@ -888,7 +888,7 @@ $f(v)$ 称为气体分子按速率分布的概率分布函数，即**气体分�
 
 - 分布于速率 $v$ 附近的单位速率间隔内的分子数占总分子数的比。
 - 也表示一个分子的速率处于 $v$ 附近单位速率间隔内的概率。理由：同时跟踪大量分子与长时间跟踪一个分子的统计结果相同。
-- 故 $dN/N$ 也等于一个分子的速率取值在 $v\sim v+dv$ 区间内的概率。
+- 故 $\dfrac{dN}{N}$ 也等于一个分子的速率取值在 $v\sim v+dv$ 区间内的概率。
 
 > **易错点**　$f(v)$ 本身是概率密度（量纲为速率的倒数 $\mathrm{s/m}$），不是无量纲概率，甚至数值上可以大于 1；真正表示分子数比率或概率的是乘积 $f(v)\,dv$（曲线下的面积元）。
 
@@ -897,7 +897,7 @@ $f(v)$ 称为气体分子按速率分布的概率分布函数，即**气体分�
 麦克斯韦用概率论导出，当忽略气体分子间的相互作用时，在平衡态下，气体分子的速率分布函数为：
 
 $$
-f(v)=4\pi\left(\frac{m}{2\pi kT}\right)^{3/2}e^{-\frac{mv^2}{2kT}}v^2
+f(v)=4\pi\left(\frac{m}{2\pi kT}\right)^{\frac{3}{2}}e^{-\frac{mv^2}{2kT}}v^2
 $$
 
 当 $T$、$m$ 一定时，$f(v)$ 就只是速率 $v$ 的函数。
@@ -920,7 +920,7 @@ $$
 
 $\Delta S$ 代表分布在 $v_1\sim v_2$ 速率区间内的分子数占总分子数的比率。
 
-![麦克斯韦速率分布曲线下对应速率微元 dv 的面积元 dS 与区间 v1 到 v2 之间的面积 Delta S。](/course-materials/campus-basic-physics/figures/09-maxwell-area.png)
+![麦克斯韦速率分布曲线下对应速率微元 dv 的面积元 dS 与区间 v1 到 v2 之间的面积 Delta S。](/course-materials/campus-basic-physics/figures/09-maxwell-area.webp)
 
 *图：左为速率微元 $dv$ 对应的小面元 $dS=f(v)\,dv$，右为区间 $v_1\sim v_2$ 对应的面元 $\Delta S=\int_{v_1}^{v_2}f(v)\,dv$。*
 
@@ -942,7 +942,7 @@ $$
 - 或者说一个分子的速率取值在 $v_P$ 附近的概率最大。
 - 速率 $v_P$ 称为**最概然速率**。
 
-![麦克斯韦速率分布曲线在最概然速率 vP 处取得极大值。](/course-materials/campus-basic-physics/figures/09-maxwell-vp.png)
+![麦克斯韦速率分布曲线在最概然速率 vP 处取得极大值。](/course-materials/campus-basic-physics/figures/09-maxwell-vp.webp)
 
 *图：速率分布曲线 $f(v)$ 的极大值对应横坐标即最概然速率 $v_P$。*
 
@@ -951,7 +951,7 @@ $$
 - 温度升高，曲线右移，即 $T$ 增大时速率大的分子增多，速率小的分子减少。
 - 因曲线下的总面积恒等于 1，故此时曲线变得较为平坦。
 
-![同一气体在 T1=400 K 与 T2=1000 K 下的麦克斯韦速率分布曲线对比。](/course-materials/campus-basic-physics/figures/09-maxwell-temperature.png)
+![同一气体在 T1=400 K 与 T2=1000 K 下的麦克斯韦速率分布曲线对比。](/course-materials/campus-basic-physics/figures/09-maxwell-temperature.webp)
 
 *图：温度升高（$T_2>T_1$）时，分布曲线峰值右移且高度降低、整体更平坦。*
 
@@ -960,7 +960,7 @@ $$
 - 分子质量越大，曲线峰值越向左，峰值也越高；反之，质量越小，曲线峰值越向右，峰值也越低。
 - 分子质量越小，曲线越平坦。
 
-![同温 T=3000 K 下氧气与氦气的麦克斯韦速率分布曲线对比。](/course-materials/campus-basic-physics/figures/09-maxwell-mass.png)
+![同温 T=3000 K 下氧气与氦气的麦克斯韦速率分布曲线对比。](/course-materials/campus-basic-physics/figures/09-maxwell-mass.webp)
 
 *图：相同温度 $T=3000\ \mathrm{K}$ 下，$m_{\mathrm{O_2}}>m_{\mathrm{He}}$，分子质量更大的 $\mathrm{O_2}$ 曲线更窄、峰值更高且偏左，较轻的 $\mathrm{He}$ 更宽更平坦。*
 
@@ -985,15 +985,15 @@ v_P=\sqrt{\frac{2kT}{m}}=\sqrt{\frac{2RT}{M}}=1.41\sqrt{\frac{RT}{M}}
 $$
 
 - $m$（或 $M$）一定时，$v_P\propto\sqrt{T}$。当温度升高时，峰值右移，曲线高度下降。
-- $T$ 一定时，$v_P\propto 1/\sqrt{m}$ 或 $1/\sqrt{M}$。$m$ 或 $M$ 越大者，峰值越向左，曲线高度也越高。
+- $T$ 一定时，$v_P\propto \dfrac{1}{\sqrt{m}}$ 或 $\dfrac{1}{\sqrt{M}}$。$m$ 或 $M$ 越大者，峰值越向左，曲线高度也越高。
 
-![氮气在 300 K 与 1200 K 下的速率分布对比，以及同一温度下氧气与氢气的速率分布对比。](/course-materials/campus-basic-physics/figures/09-maxwell-vp-comparison.png)
+![氮气在 300 K 与 1200 K 下的速率分布对比，以及同一温度下氧气与氢气的速率分布对比。](/course-materials/campus-basic-physics/figures/09-maxwell-vp-comparison.webp)
 
 *图：左为 $\mathrm{N_2}$ 分子在 $T_1=300\ \mathrm{K}$ 与 $T_2=1200\ \mathrm{K}$ 下的速率分布（最概然速率 $v_{p1},v_{p2}$）；右为同一温度下 $\mathrm{O_2}$ 与 $\mathrm{H_2}$ 的速率分布（最概然速率 $v_{p\mathrm{O}},v_{p\mathrm{H}}$，原图将 $\mathrm{O_2}$ 下标印作 $v_{p0}$）。*
 
 > **补充证明**（求导导出最概然速率 $v_P$）
 >
-> 记常数 $A=4\pi\left(\frac{m}{2\pi kT}\right)^{3/2}$，$\alpha=\frac{m}{2kT}$，则 $f(v)=Av^2 e^{-\alpha v^2}$。对 $v$ 求导：
+> 记常数 $A=4\pi\left(\frac{m}{2\pi kT}\right)^{\frac{3}{2}}$，$\alpha=\frac{m}{2kT}$，则 $f(v)=Av^2 e^{-\alpha v^2}$。对 $v$ 求导：
 >
 > $$
 > \frac{df(v)}{dv}=A\left(2v-2\alpha v^3\right)e^{-\alpha v^2}=2Av\left(1-\alpha v^2\right)e^{-\alpha v^2}
@@ -1005,7 +1005,7 @@ $$
 > v_P=\frac{1}{\sqrt{\alpha}}=\sqrt{\frac{2kT}{m}}=\sqrt{\frac{2RT}{M}}
 > $$
 >
-> 顺带代入峰值高度得 $f(v_P)=\frac{4}{\sqrt{\pi}e}\sqrt{\frac{m}{2kT}}=\frac{4}{\sqrt{\pi}ev_P}$，由此可定量验证：$T$ 升高时 $v_P\propto\sqrt{T}$ 右移、峰值高度 $f(v_P)\propto 1/\sqrt{T}$ 下降；$m$ 增大时 $v_P\propto 1/\sqrt{m}$ 左移、峰值高度 $f(v_P)\propto\sqrt{m}$ 升高。
+> 顺带代入峰值高度得 $f(v_P)=\frac{4}{\sqrt{\pi}e}\sqrt{\frac{m}{2kT}}=\frac{4}{\sqrt{\pi}ev_P}$，由此可定量验证：$T$ 升高时 $v_P\propto\sqrt{T}$ 右移、峰值高度 $f(v_P)\propto \dfrac{1}{\sqrt{T}}$ 下降；$m$ 增大时 $v_P\propto \dfrac{1}{\sqrt{m}}$ 左移、峰值高度 $f(v_P)\propto\sqrt{m}$ 升高。
 
 **（2）平均速率 $\bar{v}$。** 它是气体分子速率的统计平均值。由 $f(v)\,dv=\frac{dN}{N}$，在 $v\sim v+dv$ 区间内分子数为
 
@@ -1034,7 +1034,7 @@ $$
 将麦克斯韦速率分布函数代入积分，得
 
 $$
-\bar{v}=\int_{0}^{\infty}vf(v)\,dv=\int_{0}^{\infty}4\pi\left(\frac{m}{2\pi kT}\right)^{3/2}e^{-\frac{mv^2}{2kT}}v^3\,dv
+\bar{v}=\int_{0}^{\infty}vf(v)\,dv=\int_{0}^{\infty}4\pi\left(\frac{m}{2\pi kT}\right)^{\frac{3}{2}}e^{-\frac{mv^2}{2kT}}v^3\,dv
 $$
 
 $$
@@ -1062,18 +1062,18 @@ $$
 > 代入 $\bar{v}$ 的表达式：
 >
 > $$
-> \bar{v}=4\pi\left(\frac{\alpha}{\pi}\right)^{3/2}\cdot\frac{1}{2\alpha^2}=\frac{2}{\sqrt{\pi\alpha}}=\sqrt{\frac{8kT}{\pi m}}
+> \bar{v}=4\pi\left(\frac{\alpha}{\pi}\right)^{\frac{3}{2}}\cdot\frac{1}{2\alpha^2}=\frac{2}{\sqrt{\pi\alpha}}=\sqrt{\frac{8kT}{\pi m}}
 > $$
 >
 > 对 $\overline{v^2}$，利用分部积分与 $\int_0^\infty e^{-\alpha v^2}\,dv=\frac{1}{2}\sqrt{\frac{\pi}{\alpha}}$，得 $\int_0^\infty v^4 e^{-\alpha v^2}\,dv=\frac{3}{8\alpha^2}\sqrt{\frac{\pi}{\alpha}}$，于是
 >
 > $$
-> \overline{v^2}=4\pi\left(\frac{\alpha}{\pi}\right)^{3/2}\cdot\frac{3}{8\alpha^2}\sqrt{\frac{\pi}{\alpha}}=\frac{3}{2\alpha}=\frac{3kT}{m}
+> \overline{v^2}=4\pi\left(\frac{\alpha}{\pi}\right)^{\frac{3}{2}}\cdot\frac{3}{8\alpha^2}\sqrt{\frac{\pi}{\alpha}}=\frac{3}{2\alpha}=\frac{3kT}{m}
 > $$
 >
 > 这与 9.7 节由压强公式和状态方程推出的 $\frac{1}{2}m\overline{v^2}=\frac{3}{2}kT$ 完全一致。
 
-**三种统计速率大小的比较。** 将三式写在同一因子 $\sqrt{RT/M}$ 下：
+**三种统计速率大小的比较。** 将三式写在同一因子 $\sqrt{\dfrac{RT}{M}}$ 下：
 
 $$
 v_P=1.41\sqrt{\frac{RT}{M}},\qquad \bar{v}\approx1.60\sqrt{\frac{RT}{M}},\qquad \sqrt{\overline{v^2}}=1.73\sqrt{\frac{RT}{M}}
@@ -1085,11 +1085,11 @@ $$
 v_P<\bar{v}<\sqrt{\overline{v^2}}
 $$
 
-![麦克斯韦速率分布曲线上最概然速率、平均速率与方均根速率的相对位置。](/course-materials/campus-basic-physics/figures/09-three-speeds.png)
+![麦克斯韦速率分布曲线上最概然速率、平均速率与方均根速率的相对位置。](/course-materials/campus-basic-physics/figures/09-three-speeds.webp)
 
 *图：同一速率分布曲线上由左至右依次为最概然速率 $v_P$、平均速率 $\bar{v}$ 与方均根速率 $\sqrt{\overline{v^2}}$。*
 
-> **关键结论**　对平衡态理想气体，三种特征速率之比恒为 $v_P:\bar{v}:v_{\mathrm{rms}}=\sqrt{2}:\sqrt{8/\pi}:\sqrt{3}\approx1:1.13:1.22$，与温度和气体种类无关。
+> **关键结论**　对平衡态理想气体，三种特征速率之比恒为 $v_P:\bar{v}:v_{\mathrm{rms}}=\sqrt{2}:\sqrt{\dfrac{8}{\pi}}:\sqrt{3}\approx1:1.13:1.22$，与温度和气体种类无关。
 
 > **易错点**　三种速率各有固定用途，不能混代：讨论分布峰值用最概然速率 $v_P$；计算平均碰撞频率和平均自由程用平均速率 $\bar{v}$；计算平均平动动能和气体压强用方均根速率 $v_{\mathrm{rms}}=\sqrt{\overline{v^2}}$。由于分布曲线向右拖尾，$\bar{v}$ 与 $\sqrt{\overline{v^2}}$ 都位于峰值 $v_P$ 右侧。
 
@@ -1106,10 +1106,10 @@ $$
 但 $f(v)$ 没有原函数，只能求其近似积分值。由于本题中 $\Delta v$ 区间很小，可近似将 $f(v)\approx f(v_P)$，再将其从积分号中作为常数提出（即以矩形面积代替曲线下面积）：
 
 $$
-\frac{\Delta N}{N}\approx f(v_P)\Delta v=4\pi\left(\frac{m}{2\pi kT}\right)^{3/2}e^{-\frac{mv_P^2}{2kT}}v_P^2\left(0.01v_P\right)
+\frac{\Delta N}{N}\approx f(v_P)\Delta v=4\pi\left(\frac{m}{2\pi kT}\right)^{\frac{3}{2}}e^{-\frac{mv_P^2}{2kT}}v_P^2\left(0.01v_P\right)
 $$
 
-而 $v_P=\left(\dfrac{2kT}{m}\right)^{1/2}$，代入化简得
+而 $v_P=\left(\dfrac{2kT}{m}\right)^{\frac{1}{2}}$，代入化简得
 
 $$
 \frac{\Delta N}{N}=\frac{4}{\sqrt{\pi}}e^{-1}\times0.01=0.83\%
@@ -1118,10 +1118,10 @@ $$
 > **补充说明**（为什么能消去 $m,k,T$，以及“没有原函数”的准确含义）
 >
 > 1. **为何想到用矩形面积近似**：$f(v)$ 是连续函数，严格说并非“不存在原函数”，而是不存在**初等原函数**（其积分含误差函数 $\mathrm{erf}$），手算无法直接套牛顿–莱布尼茨公式。题目区间宽度 $\Delta v=0.01v_P\ll v_P$，且区间正好紧邻极大值点 $v_P$，此处斜率 $f'(v_P)=0$、函数值变化最缓，因此矩形近似 $f(v_P)\Delta v$ 精度很高。
-> 2. **关键代数化简**：把 $v_P^2=\frac{2kT}{m}$ 与 $v_P^3=\left(\frac{2kT}{m}\right)^{3/2}$ 一起代入：
+> 2. **关键代数化简**：把 $v_P^2=\frac{2kT}{m}$ 与 $v_P^3=\left(\frac{2kT}{m}\right)^{\frac{3}{2}}$ 一起代入：
 >
 > $$
-> 4\pi\left(\frac{m}{2\pi kT}\right)^{3/2}v_P^3=\frac{4\pi}{\pi^{3/2}}\left(\frac{m}{2kT}\cdot\frac{2kT}{m}\right)^{3/2}=\frac{4}{\sqrt{\pi}}
+> 4\pi\left(\frac{m}{2\pi kT}\right)^{\frac{3}{2}}v_P^3=\frac{4\pi}{\pi^{\frac{3}{2}}}\left(\frac{m}{2kT}\cdot\frac{2kT}{m}\right)^{\frac{3}{2}}=\frac{4}{\sqrt{\pi}}
 > $$
 >
 > 同时指数项 $-\frac{mv_P^2}{2kT}=-1$，于是 $m,k,T$ 全部消去。这意味着只要以 $v_P$ 为单位度量相对区间宽度（如 $v_P\sim1.01v_P$），分子数占比对任何温度、任何理想气体都是同一个常数 $0.83\%$。
@@ -1133,7 +1133,7 @@ $$
 2. 分子的平均速率；
 3. 速率分布于 $1.5v_0 - 2.5v_0$ 之间的分子数。
 
-![分段线性速率分布曲线：0 到 v0 线性增至 a，v0 到 3v0 保持常数 a，大于 3v0 为零。](/course-materials/campus-basic-physics/figures/09-example-piecewise-fv.png)
+![分段线性速率分布曲线：0 到 v0 线性增至 a，v0 到 3v0 保持常数 a，大于 3v0 为零。](/course-materials/campus-basic-physics/figures/09-example-piecewise-fv.webp)
 
 *图：例题给出的气体分子速率分布函数 $f(v)$ 曲线。*
 
@@ -1194,7 +1194,7 @@ $$
 的分子数占总分子数的比为：
 
 $$
-\frac{dN}{N}=\left(\frac{m}{2\pi kT}\right)^{3/2}e^{\frac{-m(v_x^2+v_y^2+v_z^2)}{2kT}}\,dv_x\,dv_y\,dv_z
+\frac{dN}{N}=\left(\frac{m}{2\pi kT}\right)^{\frac{3}{2}}e^{\frac{-m(v_x^2+v_y^2+v_z^2)}{2kT}}\,dv_x\,dv_y\,dv_z
 $$
 
 上式比麦克斯韦速率分布律更具普遍意义，速率分布函数可由上式推导出来。
@@ -1204,7 +1204,7 @@ $$
 - **速率分布**：在速度空间中的整个球壳内（半径从 $v$ 到 $v+dv$）。
 - **速度分布**：在速度空间中的小立方体内（边长 $dv_x,dv_y,dv_z$）。
 
-![速度空间中速率分布对应的球壳与速度分布对应的小立方体体积元对比。](/course-materials/campus-basic-physics/figures/09-velocity-space-shell.png)
+![速度空间中速率分布对应的球壳与速度分布对应的小立方体体积元对比。](/course-materials/campus-basic-physics/figures/09-velocity-space-shell.webp)
 
 *图：速度空间中，速度分布对应小立方体体积元 $dv_x\,dv_y\,dv_z$，而速率分布对应半径 $v$ 到 $v+dv$ 的整个薄球壳。*
 
@@ -1212,10 +1212,10 @@ $$
 >
 > 速度分布律给出的是速度矢量终点落在 $(v_x,v_y,v_z)$ 处体积元 $dv_x\,dv_y\,dv_z$ 内的分子比率。若只关心速率大小在 $v\sim v+dv$ 之间、不限制速度方向，则所有满足 $v^2=v_x^2+v_y^2+v_z^2$ 的速度矢量终点组成速度空间中半径为 $v$、厚度为 $dv$ 的薄球壳。
 >
-> 因为被积函数 $\left(\frac{m}{2\pi kT}\right)^{3/2}e^{-\frac{mv^2}{2kT}}$ 只依赖速率 $v$、在球壳上处处相等，所以对整个球壳积分只需把体积元 $dv_x\,dv_y\,dv_z$ 换成球壳体积 $4\pi v^2\,dv$：
+> 因为被积函数 $\left(\frac{m}{2\pi kT}\right)^{\frac{3}{2}}e^{-\frac{mv^2}{2kT}}$ 只依赖速率 $v$、在球壳上处处相等，所以对整个球壳积分只需把体积元 $dv_x\,dv_y\,dv_z$ 换成球壳体积 $4\pi v^2\,dv$：
 >
 > $$
-> \frac{dN}{N}=4\pi\left(\frac{m}{2\pi kT}\right)^{3/2}e^{-\frac{mv^2}{2kT}}v^2\,dv=f(v)\,dv
+> \frac{dN}{N}=4\pi\left(\frac{m}{2\pi kT}\right)^{\frac{3}{2}}e^{-\frac{mv^2}{2kT}}v^2\,dv=f(v)\,dv
 > $$
 >
 > 这就解释了麦克斯韦速率分布函数前面 $4\pi v^2$ 因子的几何来源：它正是速度空间中半径为 $v$ 的球面面积。
@@ -1243,7 +1243,7 @@ $$
 则这 $dN$ 个分子的分布满足**玻尔兹曼分布律**：
 
 $$
-dN=n_0\left(\frac{m}{2\pi kT}\right)^{3/2}e^{-(\varepsilon_k+\varepsilon_P)/kT}\,dv_x\,dv_y\,dv_z\,dx\,dy\,dz
+dN=n_0\left(\frac{m}{2\pi kT}\right)^{\frac{3}{2}}e^{-\frac{\varepsilon_k+\varepsilon_P}{kT}}\,dv_x\,dv_y\,dv_z\,dx\,dy\,dz
 $$
 
 其中：
@@ -1267,12 +1267,12 @@ $$
 n=n_0 e^{-\frac{\varepsilon_P}{kT}}
 $$
 
-> **补充证明**（为什么对所有速度积分后只剩 $n_0 e^{-\varepsilon_P/(kT)}\,dV$）
+> **补充证明**（为什么对所有速度积分后只剩 $n_0 e^{-\frac{\varepsilon_P}{kT}}\,dV$）
 >
-> 把指数拆成动能因子与势能因子之积：$e^{-(\varepsilon_k+\varepsilon_P)/kT}=e^{-\varepsilon_P/(kT)}e^{-m(v_x^2+v_y^2+v_z^2)/(2kT)}$。其中 $e^{-\varepsilon_P/(kT)}$ 与速度无关，可提到速度积分之外；余下的速度部分恰好是归一化的麦克斯韦速度分布积分：
+> 把指数拆成动能因子与势能因子之积：$e^{-\frac{\varepsilon_k+\varepsilon_P}{kT}}=e^{-\frac{\varepsilon_P}{kT}}e^{-\frac{m(v_x^2+v_y^2+v_z^2)}{2kT}}$。其中 $e^{-\frac{\varepsilon_P}{kT}}$ 与速度无关，可提到速度积分之外；余下的速度部分恰好是归一化的麦克斯韦速度分布积分：
 >
 > $$
-> \iiint_{-\infty}^{+\infty}\left(\frac{m}{2\pi kT}\right)^{3/2}e^{-\frac{m(v_x^2+v_y^2+v_z^2)}{2kT}}\,dv_x\,dv_y\,dv_z=\left[\sqrt{\frac{m}{2\pi kT}}\int_{-\infty}^{+\infty}e^{-\frac{mv_x^2}{2kT}}\,dv_x\right]^3=1^3=1
+> \iiint_{-\infty}^{+\infty}\left(\frac{m}{2\pi kT}\right)^{\frac{3}{2}}e^{-\frac{m(v_x^2+v_y^2+v_z^2)}{2kT}}\,dv_x\,dv_y\,dv_z=\left[\sqrt{\frac{m}{2\pi kT}}\int_{-\infty}^{+\infty}e^{-\frac{mv_x^2}{2kT}}\,dv_x\right]^3=1^3=1
 > $$
 >
 > 这同时说明一个重要物理结论：在恒温保守外力场中，各高度处分子的**空间数密度**随势能变化，但任意高度处分子的**速度分布律**仍然与无外场时的麦克斯韦分布相同。
@@ -1292,11 +1292,11 @@ $$
 3. 以上规律是分子热运动与重力共同作用的结果；
 4. 该式是在恒温假设下得出的。但因实际上大气温度随高度增加而降低，故大气并不严格遵守该式。
 
-![重力场中氧气与氢气的相对分子数密度随高度的变化曲线，以及氧气在含氧量减半高度和珠峰高度处的相对密度。](/course-materials/campus-basic-physics/figures/09-boltzmann-altitude.png)
+![重力场中氧气与氢气的相对分子数密度随高度的变化曲线，以及氧气在含氧量减半高度和珠峰高度处的相对密度。](/course-materials/campus-basic-physics/figures/09-boltzmann-altitude.webp)
 
-*图：左为 $\mathrm{O_2}$ 与 $\mathrm{H_2}$ 相对分子数密度 $n/n_0$ 随高度 $h$ 的衰减对比；右为 $\mathrm{O_2}$ 的 $h$–$n/n_0$ 曲线，标出含氧量减半高度（约 $5500\ \mathrm{m}$）与珠峰高度 $8844\ \mathrm{m}$（$n/n_0\approx0.33$）。*
+*图：左为 $\mathrm{O_2}$ 与 $\mathrm{H_2}$ 相对分子数密度 $\dfrac{n}{n_0}$ 随高度 $h$ 的衰减对比；右为 $\mathrm{O_2}$ 的 $h$–$\dfrac{n}{n_0}$ 曲线，标出含氧量减半高度（约 $5500\ \mathrm{m}$）与珠峰高度 $8844\ \mathrm{m}$（$\dfrac{n}{n_0}\approx0.33$）。*
 
-> **补充说明**（曲线数值核对与物理图像）　利用 $\frac{m}{k}=\frac{M}{R}$，可把指数改写为 $-\frac{Mgz}{RT}$。对氧气（$M=0.032\ \mathrm{kg/mol}$），在常温 $T\approx300\ \mathrm{K}$ 下特征高度 $H=\frac{RT}{Mg}\approx7950\ \mathrm{m}$，含氧量减半高度 $h_{1/2}=H\ln2\approx5510\ \mathrm{m}$，在珠峰 $8844\ \mathrm{m}$ 处 $n/n_0=e^{-8844/7950}\approx0.33$，与右图标注吻合。同时，分子质量小的气体（如 $\mathrm{H_2}$）衰减极慢，在高层大气中相对占比显著增大。
+> **补充说明**（曲线数值核对与物理图像）　利用 $\frac{m}{k}=\frac{M}{R}$，可把指数改写为 $-\frac{Mgz}{RT}$。对氧气（$M=0.032\ \mathrm{kg/mol}$），在常温 $T\approx300\ \mathrm{K}$ 下特征高度 $H=\frac{RT}{Mg}\approx7950\ \mathrm{m}$，含氧量减半高度 $h_{\frac{1}{2}}=H\ln2\approx5510\ \mathrm{m}$，在珠峰 $8844\ \mathrm{m}$ 处 $\dfrac{n}{n_0}=e^{-\frac{8844}{7950}}\approx0.33$，与右图标注吻合。同时，分子质量小的气体（如 $\mathrm{H_2}$）衰减极慢，在高层大气中相对占比显著增大。
 
 ### 9.11.4 大气压强随高度的分布
 
@@ -1320,9 +1320,9 @@ $$
 
 这就是**测高仪基本原理**（气压高度计）。
 
-> **关键结论**　在恒温重力场中，理想气体的分子数密度与压强按同一玻尔兹曼因子随高度指数衰减：$n=n_0 e^{-mgz/(kT)}$、$p=p_0 e^{-mgz/(kT)}$；反解高度得气压测高公式 $z=\dfrac{RT}{Mg}\ln\dfrac{p_0}{p}$。
+> **关键结论**　在恒温重力场中，理想气体的分子数密度与压强按同一玻尔兹曼因子随高度指数衰减：$n=n_0 e^{-\frac{mgz}{kT}}$、$p=p_0 e^{-\frac{mgz}{kT}}$；反解高度得气压测高公式 $z=\dfrac{RT}{Mg}\ln\dfrac{p_0}{p}$。
 
-> **补充说明**（公式换算与使用前提）　原件把 $p=p_0 e^{-mgz/(kT)}$ 直接反解成含摩尔质量 $M$ 和气体常量 $R$ 的形式 $z=\frac{RT}{Mg}\ln\frac{p_0}{p}$，中间用到 $k=R/N_A$ 与 $M=mN_A$，即 $\frac{k}{m}=\frac{R}{M}$。使用气压测高公式时须注意恒温与重力加速度 $g$ 恒定的近似条件，且分子质量 $M$ 须用 $\mathrm{kg/mol}$、温度 $T$ 须用开尔文。
+> **补充说明**（公式换算与使用前提）　原件把 $p=p_0 e^{-\frac{mgz}{kT}}$ 直接反解成含摩尔质量 $M$ 和气体常量 $R$ 的形式 $z=\frac{RT}{Mg}\ln\frac{p_0}{p}$，中间用到 $k=\dfrac{R}{N_A}$ 与 $M=mN_A$，即 $\frac{k}{m}=\frac{R}{M}$。使用气压测高公式时须注意恒温与重力加速度 $g$ 恒定的近似条件，且分子质量 $M$ 须用 $\mathrm{kg/mol}$、温度 $T$ 须用开尔文。
 
 ## 9.12–9.14（自学）
 
@@ -1331,8 +1331,8 @@ $$
 ## 课堂小结
 
 - **平衡态与状态方程是出发点。** 平衡态是宏观不变、微观仍作无规则运动的热动平衡；物质的量固定时，理想气体满足 $pV=\nu RT$（或 $p=nkT$）。涉及漏气或状态变化时，需区分初末平衡态的气体质量，温度一律换算为开尔文。
-- **平均自由程解释“分子很快但扩散很慢”。** 频繁碰撞使分子做随机折线运动，$\lambda=\dfrac{1}{\sqrt{2}\pi d^2 n}=\dfrac{kT}{\sqrt{2}\pi d^2 p}$，$z=\bar{v}/\lambda$；牢记扫掠管半径为 $d$、相对速率修正给出 $\sqrt{2}$。
+- **平均自由程解释“分子很快但扩散很慢”。** 频繁碰撞使分子做随机折线运动，$\lambda=\dfrac{1}{\sqrt{2}\pi d^2 n}=\dfrac{kT}{\sqrt{2}\pi d^2 p}$，$z=\dfrac{\bar{v}}{\lambda}$；牢记扫掠管半径为 $d$、相对速率修正给出 $\sqrt{2}$。
 - **压强与温度给出宏观到微观的桥梁。** $p=\dfrac{1}{3}nm\overline{v^2}=\dfrac{2}{3}n\overline{\varepsilon_t}$ 与 $T=\dfrac{2}{3k}\overline{\varepsilon_t}$（$\overline{\varepsilon_t}=\dfrac{3}{2}kT$）把宏观压强、温度与分子平均平动动能直接联系起来；两者都是大量分子的统计量，压强式里必须是 $\overline{v^2}$ 而非 $\bar{v}^2$。同温平衡混合气体满足道尔顿分压定律 $p=\sum p_\alpha$。
 - **能量均分定理把动能推广到多原子分子与内能。** 平衡态下每个平动或转动自由度均分 $\dfrac{1}{2}kT$（常温刚性分子：单原子 $i=3$、双原子 $i=5$、多原子 $i=6$）。理想气体内能 $U=\nu\dfrac{i}{2}RT$ 仅是温度的态函数，任意过程 $\Delta U=\nu\dfrac{i}{2}R\Delta T$，须区分“平均平动动能（总取 3）”与“平均总动能/内能（取 $i$）”。
 - **麦克斯韦分布律刻画无外场下的速率与速度分布。** 分布函数 $f(v)$ 是概率密度，区间占比看面积 $\int_{v_1}^{v_2}f(v)\,dv$，总面积归一化为 1；升温或减小分子质量都使曲线右移且更平坦。三种特征速率恒满足 $v_P<\bar{v}<\sqrt{\overline{v^2}}$（系数 $1.41:1.60:1.73$），窄区间积分可用 $f(v)\Delta v$ 近似，速度分布律对球壳积分即得速率分布律。
-- **玻尔兹曼分布律把统计分布推广到外力场。** 在保守外场中分子数密度按 $n=n_0 e^{-\varepsilon_P/(kT)}$ 分布；恒温重力场下 $n=n_0 e^{-mgz/(kT)}$、$p=p_0 e^{-mgz/(kT)}$，分子质量越大衰减越快，由此导出气压测高公式 $z=\dfrac{RT}{Mg}\ln\dfrac{p_0}{p}$。
+- **玻尔兹曼分布律把统计分布推广到外力场。** 在保守外场中分子数密度按 $n=n_0 e^{-\frac{\varepsilon_P}{kT}}$ 分布；恒温重力场下 $n=n_0 e^{-\frac{mgz}{kT}}$、$p=p_0 e^{-\frac{mgz}{kT}}$，分子质量越大衰减越快，由此导出气压测高公式 $z=\dfrac{RT}{Mg}\ln\dfrac{p_0}{p}$。

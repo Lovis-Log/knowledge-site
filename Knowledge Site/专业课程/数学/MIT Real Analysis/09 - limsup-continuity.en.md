@@ -61,14 +61,14 @@ Intuitively, the limsup is the smallest eventual upper bound: every number large
 | 3:55 | Power series recap and the exponential series |
 | 11:49 | Radius of convergence: why convergence occupies one interval |
 | 14:16 | Root test 2.0 (limsup version) and its proof |
-| 21:08 | $R=1/\limsup|a_n|^{1/n}$ and the boundary cases |
+| 21:08 | $R=\dfrac{1}{\limsup}|a_n|^{\frac{1}{n}}$ and the boundary cases |
 | 37:23 | Defining the exponential by a power series |
 | 43:35 | Defining $e=E(1)$; checking integer and rational powers |
 | 54:58 | Continuity as the bridge from $\mathbb Q$ to $\mathbb R$ |
 | 57:18 | The $\varepsilon$-$\delta$ definition |
 | 59:57 | Constant functions and $f(x)=x$ are continuous |
 | 1:03:48 | Five algebraic rules; polynomials and rational functions |
-| 1:14:34 | The example $1/x$: $\delta$ depends on $x_0$ |
+| 1:14:34 | The example $\dfrac{1}{x}$: $\delta$ depends on $x_0$ |
 
 ## Root test 2.0
 
@@ -113,12 +113,12 @@ $$
 R=\frac{1}{\limsup_{n\to\infty}\sqrt[n]{|a_n|}} .
 $$
 
-Conventions: if $\limsup|a_n|^{1/n}=0$ then $R=+\infty$; if $\limsup|a_n|^{1/n}=+\infty$ then $R=0$. The interval of convergence can therefore be all of $\mathbb R$ ($R=+\infty$), or collapse to the single point $\{0\}$ ($R=0$).
+Conventions: if $\limsup|a_n|^{\frac{1}{n}}=0$ then $R=+\infty$; if $\limsup|a_n|^{\frac{1}{n}}=+\infty$ then $R=0$. The interval of convergence can therefore be all of $\mathbb R$ ($R=+\infty$), or collapse to the single point $\{0\}$ ($R=0$).
 
 Applying root test 2.0 to $\sum a_nx^n$:
 
-- $|x|/R<1$, i.e. $|x|<R$: **absolute convergence**;
-- $|x|/R>1$, i.e. $|x|>R$: **divergence**;
+- $\dfrac{|x|}{R}<1$, i.e. $|x|<R$: **absolute convergence**;
+- $\dfrac{|x|}{R}>1$, i.e. $|x|>R$: **divergence**;
 - $|x|=R$: inconclusive; both endpoints must be checked separately.
 
 **Theorem (convergence interval).** A power series converges on $(-R,R)$, diverges outside $(-R,R)$, and needs a separate check at $x=\pm R$.
@@ -127,8 +127,8 @@ This rules out something that is a priori conceivable but never happens: converg
 
 ### Examples
 
-- Geometric $\sum x^n$: $a_n=1$, $\limsup|a_n|^{1/n}=1$, so $R=1$; neither endpoint converges.
-- Exponential $\sum x^n/n!$: the previous lecture used the ratio test to get convergence for all $x$, consistent with $R=\infty$ (since $n!$ grows so fast that $\sqrt[n]{1/n!}\to0$).
+- Geometric $\sum x^n$: $a_n=1$, $\limsup|a_n|^{\frac{1}{n}}=1$, so $R=1$; neither endpoint converges.
+- Exponential $\sum \dfrac{x^n}{n!}$: the previous lecture used the ratio test to get convergence for all $x$, consistent with $R=\infty$ (since $n!$ grows so fast that $\sqrt[n]{\dfrac{1}{n!}}\to0$).
 
 ## The exponential function defined by a power series
 
@@ -245,10 +245,10 @@ If $f,g$ are continuous, then:
 1. $f+g$ is continuous;
 2. $cf$ is continuous for constant $c$;
 3. $fg$ is continuous;
-4. if $f$ never vanishes, $1/f$ is continuous;
+4. if $f$ never vanishes, $\dfrac{1}{f}$ is continuous;
 5. whenever the composition makes sense, $g\circ f$ is continuous.
 
-These parallel the algebra of limits of sequences, and so do the proofs: split the error into two parts and allot $\varepsilon/2$ to each.
+These parallel the algebra of limits of sequences, and so do the proofs: split the error into two parts and allot $\dfrac{\varepsilon}{2}$ to each.
 
 **Proof of the product rule (rule 3).** Estimate
 $$
@@ -300,9 +300,9 @@ Adding rule 4:
 
 The zeros of the denominator are finitely many; the function is not defined there, so continuity is not even in question. Sometimes it can be extended continuously to such a point, but that produces a different function.
 
-### How $\delta$ depends on $x_0$: the example $1/x$
+### How $\delta$ depends on $x_0$: the example $\dfrac{1}{x}$
 
-Take $f(x)=1/x$ on $x\ne0$ (say the positive branch). Fix $x_0>0$ and prove continuity there. Directly,
+Take $f(x)=\dfrac{1}{x}$ on $x\ne0$ (say the positive branch). Fix $x_0>0$ and prove continuity there. Directly,
 $$
 \left|\frac1x-\frac1{x_0}\right|=\frac{|x-x_0|}{|x|\,|x_0|}.
 $$
@@ -318,19 +318,19 @@ works.
 
 The key observation: $\delta$ contains $x_0^2$. **As $x_0$ approaches $0$, $\delta$ must be taken very small**, because the function changes violently near $0$. That is exactly what "$\delta$ depends on $x_0$" means in practice.
 
-If a continuous function admits a $\delta$ depending only on $\varepsilon$, uniformly in $x_0$, it is called **uniformly continuous**. That is a later topic; the lecture plants the hook and notes that excluding $0$ from the domain of $1/x$ is not an accident — a continuous function on a closed interval would automatically be uniformly continuous.
+If a continuous function admits a $\delta$ depending only on $\varepsilon$, uniformly in $x_0$, it is called **uniformly continuous**. That is a later topic; the lecture plants the hook and notes that excluding $0$ from the domain of $\dfrac{1}{x}$ is not an accident — a continuous function on a closed interval would automatically be uniformly continuous.
 
 ## What this lecture establishes
 
 - The limsup is the infimum of tail suprema and always exists; the liminf is defined symmetrically.
 - Root test 2.0 uses the limsup instead of a limit and applies to any series.
-- Radius of convergence $R=1/\limsup|a_n|^{1/n}$; absolute convergence for $|x|<R$, divergence for $|x|>R$, endpoints checked separately.
+- Radius of convergence $R=\dfrac{1}{\limsup}|a_n|^{\frac{1}{n}}$; absolute convergence for $|x|<R$, divergence for $|x|>R$, endpoints checked separately.
 - The convergence set is always an interval centred at $0$, never a scattered set.
-- $E(x)=\sum x^n/n!$ is defined on all of $\mathbb R$ and is everywhere positive (positivity at negative $x$ borrows the next lecture's addition formula).
+- $E(x)=\sum \dfrac{x^n}{n!}$ is defined on all of $\mathbb R$ and is everywhere positive (positivity at negative $x$ borrows the next lecture's addition formula).
 - $e=E(1)$; for integers and rationals $q$, $e^q=E(q)$.
 - Continuity is an $\varepsilon$-$\delta$ condition with $\delta$ depending on $\varepsilon$ and $x_0$.
 - Constants and the identity are continuous; sums, scalar multiples, products, reciprocals and compositions preserve continuity; polynomials are continuous everywhere and rational functions wherever the denominator is nonzero.
-- The $\delta$ for $1/x$ contains $x_0^2$, showing the neighbourhood must shrink drastically near $0$.
+- The $\delta$ for $\dfrac{1}{x}$ contains $x_0^2$, showing the neighbourhood must shrink drastically near $0$.
 
 ## Comprehension check
 
@@ -340,15 +340,15 @@ Reference answer: Since $\{a_k:k\ge n+1\}\subseteq\{a_k:k\ge n\}$, a supremum ov
 
 **2. If $\limsup a_n=2$, can we conclude that $a_n<2$ for all sufficiently large $n$?**
 
-Reference answer: No. The limsup controls tail suprema in the limit: for every $\eta>0$ there is $N$ such that $a_n<2+\eta$ for $n\ge N$, i.e. the sequence eventually stays below $2+\eta$, but it may approach or exceed $2$ infinitely often. For example $a_n=2+1/n$ has limsup $2$ yet every term exceeds $2$. What is guaranteed is the inequality with an arbitrary $\eta>0$, eventually.
+Reference answer: No. The limsup controls tail suprema in the limit: for every $\eta>0$ there is $N$ such that $a_n<2+\eta$ for $n\ge N$, i.e. the sequence eventually stays below $2+\eta$, but it may approach or exceed $2$ infinitely often. For example $a_n=2+\dfrac{1}{n}$ has limsup $2$ yet every term exceeds $2$. What is guaranteed is the inequality with an arbitrary $\eta>0$, eventually.
 
 **3. Why must the convergence set of a power series be an interval centred at $0$, and not something like "converges at $x=5$, diverges at $x=10$, converges again at $x=20$"?**
 
-Reference answer: The root test gives the criterion $|x|\cdot\limsup|a_n|^{1/n}<1$ or $>1$, i.e. $|x|<R$ or $|x|>R$, where $R$ depends only on the coefficients, not on $x$. Convergence therefore depends only on how $|x|$ compares with the single threshold $R$. If $x=20$ converges then $20<R$, so every $y$ with $|y|<20$ also has $|y|<R$ and converges — contradicting divergence at $x=10$. Such an alternating pattern is impossible.
+Reference answer: The root test gives the criterion $|x|\cdot\limsup|a_n|^{\frac{1}{n}}<1$ or $>1$, i.e. $|x|<R$ or $|x|>R$, where $R$ depends only on the coefficients, not on $x$. Convergence therefore depends only on how $|x|$ compares with the single threshold $R$. If $x=20$ converges then $20<R$, so every $y$ with $|y|<20$ also has $|y|<R$ and converges — contradicting divergence at $x=10$. Such an alternating pattern is impossible.
 
 **4. With $E$ defined by its power series, why does positivity at negative $x$ need an extra step, and what does that step rely on?**
 
-Reference answer: For $x\ge0$ every term is non-negative and the first is $1$, so the sum is positive. For $x<0$ the terms alternate and no termwise argument applies. One uses the addition formula $E(x)E(-x)=E(0)=1$: since $-x>0$ gives $E(-x)>0$ and the product is $1>0$, we get $E(x)=1/E(-x)>0$. This depends on the addition formula, proved only in the next lecture; the lecture flags it explicitly as a loan.
+Reference answer: For $x\ge0$ every term is non-negative and the first is $1$, so the sum is positive. For $x<0$ the terms alternate and no termwise argument applies. One uses the addition formula $E(x)E(-x)=E(0)=1$: since $-x>0$ gives $E(-x)>0$ and the product is $1>0$, we get $E(x)=\dfrac{1}{E(-x)}>0$. This depends on the addition formula, proved only in the next lecture; the lecture flags it explicitly as a loan.
 
 **5. When verifying $e^{m/n}=E(m/n)$, which properties of $E$ are used?**
 
@@ -356,7 +356,7 @@ Reference answer: Three: (a) $E(x)>0$, so its positive $n$-th root makes sense; 
 
 **6. Prove that constant functions are continuous, and explain how their $\delta$ differs from the general case.**
 
-Reference answer: Let $f(x)=c$. Given $\varepsilon>0$, take any $\delta>0$, say $\delta=1$. If $|x-x_0|<\delta$ then $|f(x)-f(x_0)|=|c-c|=0<\varepsilon$, so $f$ is continuous everywhere. The difference: here $\delta$ depends on neither $\varepsilon$ nor $x_0$, whereas in general $\delta$ depends on both — for $1/x$ it contains $x_0^2$.
+Reference answer: Let $f(x)=c$. Given $\varepsilon>0$, take any $\delta>0$, say $\delta=1$. If $|x-x_0|<\delta$ then $|f(x)-f(x_0)|=|c-c|=0<\varepsilon$, so $f$ is continuous everywhere. The difference: here $\delta$ depends on neither $\varepsilon$ nor $x_0$, whereas in general $\delta$ depends on both — for $\dfrac{1}{x}$ it contains $x_0^2$.
 
 **7. Why must boundedness of $g$ near $x_0$ be established before proving that $fg$ is continuous?**
 

@@ -189,7 +189,7 @@ with radius of convergence
 $$
 R=\frac{1}{M},
 \qquad
-M=\limsup_{n\to\infty}|a_n|^{1/n},
+M=\limsup_{n\to\infty}|a_n|^{\frac{1}{n}},
 $$
 
 with the usual conventions for $M=0$ and $M=\infty$. Term-by-term differentiation gives
@@ -201,22 +201,22 @@ $$
 Its coefficients are $b_{n-1}=n a_n$. Its $M'$ is
 
 $$
-M'=\limsup_{n\to\infty}\bigl|n\,a_n\bigr|^{1/n}
-=\limsup_{n\to\infty}n^{1/n}\,|a_n|^{1/n}.
+M'=\limsup_{n\to\infty}\bigl|n\,a_n\bigr|^{\frac{1}{n}}
+=\limsup_{n\to\infty}n^{\frac{1}{n}}\,|a_n|^{\frac{1}{n}}.
 $$
 
-The key limit is $n^{1/n}\to1$:
+The key limit is $n^{\frac{1}{n}}\to1$:
 
 $$
-n^{1/n}=e^{\frac{\log n}{n}},
+n^{\frac{1}{n}}=e^{\frac{\log n}{n}},
 \qquad
 \frac{\log n}{n}\to0,
 $$
 
-so $n^{1/n}\to e^0=1$. Hence
+so $n^{\frac{1}{n}}\to e^0=1$. Hence
 
 $$
-M'=\limsup_{n\to\infty}|a_n|^{1/n}=M .
+M'=\limsup_{n\to\infty}|a_n|^{\frac{1}{n}}=M .
 $$
 
 **The radius is unchanged.**
@@ -302,7 +302,7 @@ $$
 f(x)=\frac{x^2}{2}+C,
 $$
 
-because the derivative of a constant is $0$ and $(x^2/2)'=x$. These are all the solutions.
+because the derivative of a constant is $0$ and $(\dfrac{x^2}{2})'=x$. These are all the solutions.
 
 **Example 2.** $f'(x)=\bigl(f(x)-1\bigr)^2$. Take
 
@@ -310,7 +310,7 @@ $$
 f(x)=1-\frac1x .
 $$
 
-Then $f(x)-1=-1/x$, whose square is $1/x^2$, while $f'(x)=1/x^2$. So it solves the equation. This example shows that solutions need not be simple combinations of elementary functions, and that a solution may be defined only on part of the real line (it is undefined at $x=0$).
+Then $f(x)-1=-\dfrac{1}{x}$, whose square is $\dfrac{1}{x^2}$, while $f'(x)=\dfrac{1}{x^2}$. So it solves the equation. This example shows that solutions need not be simple combinations of elementary functions, and that a solution may be defined only on part of the real line (it is undefined at $x=0$).
 
 Note: the lecture transcript mishears this example as something like "$f'$ minus $f$ squared"; checking the algebra, the equation is $f'=(f-1)^2$, matching the board after the instructor corrected a sign in the middle.
 
@@ -401,14 +401,14 @@ Reference answer: (1) Convergence at a point: take $x_0=0$, then $E_n(0)=1$ for 
 
 **4. Why is the radius of convergence unchanged by term-by-term differentiation? Write the key limit.**
 
-Reference answer: The original coefficients give $M=\limsup|a_n|^{1/n}$; the differentiated series has coefficients $n a_n$, so
+Reference answer: The original coefficients give $M=\limsup|a_n|^{\frac{1}{n}}$; the differentiated series has coefficients $n a_n$, so
 
 $$
-M'=\limsup\bigl|n a_n\bigr|^{1/n}
-=\limsup n^{1/n}|a_n|^{1/n}.
+M'=\limsup\bigl|n a_n\bigr|^{\frac{1}{n}}
+=\limsup n^{\frac{1}{n}}|a_n|^{\frac{1}{n}}.
 $$
 
-The key limit is $n^{1/n}\to1$, since $n^{1/n}=e^{(\log n)/n}$ and $(\log n)/n\to0$. Hence $M'=M$ and the radius $R=1/M$ is unchanged.
+The key limit is $n^{\frac{1}{n}}\to1$, since $n^{\frac{1}{n}}=e^{\frac{\log n}{n}}$ and $\dfrac{\log n}{n}\to0$. Hence $M'=M$ and the radius $R=\dfrac{1}{M}$ is unchanged.
 
 **5. Why is a fixed point of $T(y)(x)=a+\int_0^x[f(y(s))+g(s)]ds$ a solution of the ODE, and why is every solution a fixed point?**
 

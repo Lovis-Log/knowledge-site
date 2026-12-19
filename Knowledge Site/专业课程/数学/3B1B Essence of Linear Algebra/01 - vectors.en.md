@@ -118,7 +118,7 @@ In general: **add component by component**.
 The other operation multiplies a vector by a number.
 
 - Times 2: stretch to twice the length;
-- Times $1/3$: squash to a third;
+- Times $\dfrac{1}{3}$: squash to a third;
 - Times $-1.8$: flip first, then stretch by 1.8.
 
 Stretching, squashing, and reversing is called **scaling**, and a number playing that role is called a **scalar**.

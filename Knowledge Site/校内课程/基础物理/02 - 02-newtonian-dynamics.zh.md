@@ -64,7 +64,7 @@ $$
 F_\tau=ma_\tau=m\frac{\mathrm dv}{\mathrm dt},\qquad F_n=ma_n=m\frac{v^{2}}{\rho}
 $$
 
-这两式是圆周运动、曲线运动问题的标准列式方式：法向方程里出现 $v^{2}/\rho$，切向方程管速率变化。
+这两式是圆周运动、曲线运动问题的标准列式方式：法向方程里出现 $\dfrac{v^{2}}{\rho}$，切向方程管速率变化。
 
 ### 2.1.3 第三定律
 
@@ -105,9 +105,9 @@ $$
 
 一质点 $m$ 旁边放一长 $L$、质量 $M$ 的均匀杆，杆离质点近端距离为 $l$，求系统万有引力大小。
 
-![](/course-materials/campus-basic-physics/figures/02-01.png)
+![](/course-materials/campus-basic-physics/figures/02-01.webp)
 
-不能直接把 $r=l+L/2$ 代入平方反比式（$|F|=GmM/l^{2}$ 更是错的）。取杆上距质点为 $x$ 处、长 $\mathrm dx$ 的质量元 $\mathrm dM=\lambda\,\mathrm dx=\dfrac{M}{L}\mathrm dx$，它与质点的引力
+不能直接把 $r=l+\dfrac{L}{2}$ 代入平方反比式（$|F|=\dfrac{GmM}{l^{2}}$ 更是错的）。取杆上距质点为 $x$ 处、长 $\mathrm dx$ 的质量元 $\mathrm dM=\lambda\,\mathrm dx=\dfrac{M}{L}\mathrm dx$，它与质点的引力
 
 $$
 \mathrm df=G\frac{m\,\mathrm dM}{x^{2}}=G\frac{mM}{L}\frac{\mathrm dx}{x^{2}}
@@ -191,7 +191,7 @@ $f=bv$ 的情形可出现收尾速度。忽略浮力时，重力与阻力平衡�
 
 光滑桌面上放质量 $M$ 的物体，一长 $L$、质量 $m$ 均匀分布的柔软细绳一端系在 $M$ 上，另一端施水平力 $F$，绳不可伸长。求 (1) 系统加速度与绳作用在 $M$ 上的力；(2) 绳上任意一点的张力。
 
-![](/course-materials/campus-basic-physics/figures/02-02.png)
+![](/course-materials/campus-basic-physics/figures/02-02.webp)
 
 解：(1) 整体（$M$＋绳）沿水平方向只受 $F$：
 
@@ -229,7 +229,7 @@ $$
 
 长 $L$、质量 $M$ 均匀分布的链条，开始时静止，一部分在水平面上，另一部分位于倾角 $\theta$ 的斜面上、长度为 $l$，其中 $0<l<L$。忽略摩擦和拐角处的能量损失。求 (1) 链条末端离开水平面时的速率；(2) 由开始到完全离开水平面所经历的时间。
 
-![](/course-materials/campus-basic-physics/figures/02-03.png)
+![](/course-materials/campus-basic-physics/figures/02-03.webp)
 
 解：以斜面上的链长 $x$ 为位移变量，各链节沿路径的速率均为 $v=\mathrm dx/\mathrm dt$。水平段的重力与运动方向垂直，沿路径没有分量；拐角处理想化，速度方向改变但速率不变。沿各段的局部切向列方程并求和，理想张力项消去，重力沿路径的总驱动力为
 
@@ -290,7 +290,7 @@ $$
 
 质量 $m$ 的物体在光滑桌面上紧贴半径 $R$ 的圆环内壁运动，初速 $v_0$，物体与环内壁的摩擦系数 $\mu_r$。求运动一周回到出发点时的速率。
 
-![](/course-materials/campus-basic-physics/figures/02-04.png)
+![](/course-materials/campus-basic-physics/figures/02-04.webp)
 
 解：内壁的正压力就是物体作圆周运动的向心力，它随速率减小而减小；切向摩擦力产生负的切向加速度。重力与桌面的支持力在竖直方向平衡，不影响水平面内的方程。
 

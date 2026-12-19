@@ -248,7 +248,7 @@ Reference answer: $A^{\mathsf T}A$ singular means the columns of $A$ are depende
 $$
 \hat x=A^+b=V\Sigma^+U^{\mathsf T}b,
 $$
-which projects away the component of $b$ in the left null space and maps the column-space component back through $1/\sigma_i$; it assigns zero on the null space. Among all least-squares solutions, $\hat x$ is therefore the one of **minimum norm** (the minimum-norm least-squares solution), which is the default that statistical software uses under collinearity.
+which projects away the component of $b$ in the left null space and maps the column-space component back through $\dfrac{1}{\sigma_i}$; it assigns zero on the null space. Among all least-squares solutions, $\hat x$ is therefore the one of **minimum norm** (the minimum-norm least-squares solution), which is the default that statistical software uses under collinearity.
 
 ## How this connects to the course
 

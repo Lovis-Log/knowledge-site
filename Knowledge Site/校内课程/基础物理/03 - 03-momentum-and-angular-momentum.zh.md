@@ -74,9 +74,9 @@ $$
 
 ### 例 3.1 圆周运动中的冲量
 
-质量 $m$ 的质点作半径 $R=1$ m 的圆周运动，运动方程 $s=\pi t^{2}$（以 $S_0$ 点为自然坐标原点），求 $t_1=1/2$ s 到 $t_2=\sqrt{3}/2$ s 内质点所受合力的冲量。
+质量 $m$ 的质点作半径 $R=1$ m 的圆周运动，运动方程 $s=\pi t^{2}$（以 $S_0$ 点为自然坐标原点），求 $t_1=\dfrac{1}{2}$ s 到 $t_2=\dfrac{\sqrt{3}}{2}$ s 内质点所受合力的冲量。
 
-![](/course-materials/campus-basic-physics/figures/03-01.png)
+![](/course-materials/campus-basic-physics/figures/03-01.webp)
 
 解：先求速率与两时刻的位置。
 
@@ -192,7 +192,7 @@ $$
 
 光滑地面上有质量 $M$、长 $L$ 的小车，一端站质量 $m$ 的人。初始都静止，人从车一端走到另一端，求人和车各自对地移动的距离。
 
-![](/course-materials/campus-basic-physics/figures/03-02.png)
+![](/course-materials/campus-basic-physics/figures/03-02.webp)
 
 解：人与车组成的系统水平方向不受外力，动量守恒，且初动量为零：
 
@@ -239,7 +239,7 @@ $$
 
 柔软绳长 $l$、线密度 $\rho$，一端着地开始自由下落。求下落过程中任意时刻（空中绳长为 $y$）绳对地面的压力。
 
-![](/course-materials/campus-basic-physics/figures/03-03.png)
+![](/course-materials/campus-basic-physics/figures/03-03.webp)
 
 解：取竖直向上为正，地面为原点 $O$。设地面对绳的支持力为 $N$，由动量定理
 
@@ -335,7 +335,7 @@ $$
 
 选质心为基点，刚体的一般运动可以分解为随质心的平动与绕质心的转动。例如，在均匀重力场中抛出一块板、忽略空气阻力时，板上各点轨迹不同，而质心沿抛物线运动。
 
-![](/course-materials/campus-basic-physics/figures/03-04.png)
+![](/course-materials/campus-basic-physics/figures/03-04.webp)
 
 **质心的位置**（$n$ 个质点组成的质点系）：
 
@@ -410,7 +410,7 @@ $$
 
 质量 $2m$ 的弹丸从地面斜抛出，在最高点爆炸成两个等质量碎片，一个竖直自由下落，另一个水平抛出，两者同时落地。问第二个碎片落点在哪？
 
-![](/course-materials/campus-basic-physics/figures/03-05.png)
+![](/course-materials/campus-basic-physics/figures/03-05.webp)
 
 解：以全部碎片为系统，忽略空气阻力，合外力始终为总重力，因此质心继续沿原来的抛物线运动。取最高点正下方的地面点 $O$ 为横坐标原点，竖直下落碎片的落点为 $x_1=0$。设原弹丸应到达的落点相对 $O$ 的横坐标为 $x_C$，则两碎片同时落地时
 
@@ -422,7 +422,7 @@ $$
 x_C=\frac{0+m x_2}{2m}\ \Longrightarrow\ x_2=2x_C
 $$
 
-这里 $x_2=2x_C$ 的两个距离都从 $O$ 量起。若原弹丸从发射点出发的射程为 $R$，则 $x_C=R/2$，第二个碎片落在距发射点 $3R/2$ 处。质心位置公式可以直接求落点。
+这里 $x_2=2x_C$ 的两个距离都从 $O$ 量起。若原弹丸从发射点出发的射程为 $R$，则 $x_C=\dfrac{R}{2}$，第二个碎片落在距发射点 $\dfrac{3R}{2}$ 处。质心位置公式可以直接求落点。
 
 ## 3.6 质点的角动量与角动量定理
 
@@ -442,7 +442,7 @@ $$
 
 其中 $\varphi$ 是 $\vec r$ 与 $\vec v$ 的夹角。方向按**右手螺旋法**：右手四指由 $\vec r$ 转向 $\vec v$（沿小于 $\pi$ 的角），拇指指向 $\vec L$。
 
-![](/course-materials/campus-basic-physics/figures/03-06.png)
+![](/course-materials/campus-basic-physics/figures/03-06.webp)
 
 - 习惯上把 $\vec L$ 画在参考点 $O$ 上，表示"对该点的角动量"。
 - 圆周运动时 $\varphi=90^\circ$，
@@ -517,7 +517,7 @@ $$
 
 光滑平台中央开一小孔，质量 $m$ 的小球用细线系住，线的另一端穿过小孔挂质量 $m_1$ 的重物，小球沿半径 $r_1$ 作匀速圆周运动时重物平衡。若在 $m_1$ 下方再挂 $m_2$，求重新平衡时的角速度 $\omega_2$、半径 $r_2$，以及小球能量的改变。
 
-![](/course-materials/campus-basic-physics/figures/03-07.png)
+![](/course-materials/campus-basic-physics/figures/03-07.webp)
 
 解：平衡时绳的张力等于悬挂重物的重力，且提供向心力。前后两种平衡态：
 
@@ -644,7 +644,7 @@ $$
 
 行星到恒星的矢径在相等时间内扫过的面积相等。用角动量守恒证明。
 
-![](/course-materials/campus-basic-physics/figures/03-08.png)
+![](/course-materials/campus-basic-physics/figures/03-08.webp)
 
 解：$\Delta t$ 时间内矢径扫过的面积近似为三角形面积：
 

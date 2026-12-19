@@ -27,7 +27,7 @@ $$
 s_n-s_{n-1}=a_n\to0 .
 $$
 
-**So the first thing to check is not a test but the terms themselves.** If $a_n$ does not tend to zero, the series diverges immediately. The converse fails: the harmonic series has $1/n\to0$ yet diverges. This check can only rule series out, never in.
+**So the first thing to check is not a test but the terms themselves.** If $a_n$ does not tend to zero, the series diverges immediately. The converse fails: the harmonic series has $\dfrac{1}{n}\to0$ yet diverges. This check can only rule series out, never in.
 
 ## Timeline
 
@@ -55,7 +55,7 @@ $$
 - $\alpha=1$: the harmonic series, divergent.
 - $\alpha>1$: convergent. The previous lecture proved only $\alpha=2$, by comparison with a geometric series and induction at the indices $2^n-1$. The general case $\alpha>1$ is normally handled by the integral test, which comes later.
 
-This family is a standard yardstick: any series whose terms have the same order as $1/n^\alpha$ can be compared with it.
+This family is a standard yardstick: any series whose terms have the same order as $\dfrac{1}{n^\alpha}$ can be compared with it.
 
 ## Absolute convergence and alternating series
 
@@ -76,7 +76,7 @@ Picture the partial sums walking back and forth on the line:
 - $s_3=-\tfrac12-\tfrac13=-\tfrac56$ goes down, yet stays above the previous low $-1$;
 - $s_4=-\tfrac56+\tfrac14=-\tfrac7{12}$ goes up, yet stays below the previous high $-\tfrac12$.
 
-So the odd partial sums increase, the even ones decrease, each set brackets the other, and consecutive sums differ by $|s_n-s_{n-1}|=1/n\to0$; both converge to the same number. This is the geometric content of the **alternating series test**.
+So the odd partial sums increase, the even ones decrease, each set brackets the other, and consecutive sums differ by $|s_n-s_{n-1}|=\dfrac{1}{n}\to0$; both converge to the same number. This is the geometric content of the **alternating series test**.
 
 **Test (stated).** If the signs of $a_n$ alternate, $|a_n|$ decreases monotonically, and $|a_n|\to0$, then $\sum a_n$ converges.
 
@@ -115,13 +115,13 @@ where the absolute values on the left may be dropped because terms are non-negat
 
 Both routes work. The Cauchy route has the advantage of **never needing to know the sum** — which is the whole point of a test, since the sum is usually unknowable.
 
-### Example: $\sum 2^{-n}/n$
+### Example: $\sum \dfrac{2^{-n}}{n}$
 
 Since $\dfrac1n\le1$,
 $$
 0\le\frac{2^{-n}}{n}\le 2^{-n}.
 $$
-The right side is a geometric series with $c=\tfrac12$, hence convergent. By comparison, $\sum2^{-n}/n$ converges.
+The right side is a geometric series with $c=\tfrac12$, hence convergent. By comparison, $\dfrac{\sum2^{-n}}{n}$ converges.
 
 The pattern: extract a known-convergent skeleton and check that the remaining factor is uniformly bounded.
 
@@ -140,9 +140,9 @@ Its advantage: no termwise inequality is needed, only a comparison of order.
 
 Take $a_n=\dfrac{1}{n^2-1}$ (for $n\ge2$) and $b_n=\dfrac{1}{n^2}$. Then
 $$
-\frac{a_n}{b_n}=\frac{n^2}{n^2-1}=\frac{1}{1-1/n^2}\to1 .
+\frac{a_n}{b_n}=\frac{n^2}{n^2-1}=\frac{1}{1-\frac{1}{n^2}}\to1 .
 $$
-Since $1\in(0,\infty)$ and $\sum1/n^2$ converges, the given series converges.
+Since $1\in(0,\infty)$ and $\dfrac{\sum1}{n^2}$ converges, the given series converges.
 
 The first form would require an explicit inequality such as $\frac{1}{n^2-1}\le\frac{2}{n^2}$ for $n\ge2$ — doable, but more roundabout.
 
@@ -186,13 +186,13 @@ The terms do not even tend to zero, so the series diverges.
 
 ### Why $a=1$ is inconclusive
 
-Both $\sum1/n$ and $\sum1/n^2$ have ratios tending to $1$, yet the first diverges and the second converges. At $a=1$ the ratio test carries no information.
+Both $\dfrac{\sum1}{n}$ and $\dfrac{\sum1}{n^2}$ have ratios tending to $1$, yet the first diverges and the second converges. At $a=1$ the ratio test carries no information.
 
 ## Root test
 
 **Theorem.** Suppose
 $$
-\sqrt[n]{|a_n|}=|a_n|^{1/n}\to c .
+\sqrt[n]{|a_n|}=|a_n|^{\frac{1}{n}}\to c .
 $$
 Then:
 
@@ -202,7 +202,7 @@ Then:
 
 ### Proof ($c<1$)
 
-Choose $c<c_0<1$. For $n\ge N$, $|a_n|^{1/n}\le c_0$. Raising to the $n$-th power,
+Choose $c<c_0<1$. For $n\ge N$, $|a_n|^{\frac{1}{n}}\le c_0$. Raising to the $n$-th power,
 $$
 |a_n|\le c_0^{\,n}.
 $$
@@ -210,7 +210,7 @@ The right side is a geometric series with $c_0<1$, so by comparison $\sum|a_n|$ 
 
 ### Proof ($c>1$)
 
-Choose $1<c_0<c$. For $n\ge N$, $|a_n|^{1/n}\ge c_0$, so
+Choose $1<c_0<c$. For $n\ge N$, $|a_n|^{\frac{1}{n}}\ge c_0$, so
 $$
 |a_n|\ge c_0^{\,n}\to\infty .
 $$
@@ -235,7 +235,7 @@ Basic examples:
 - Cosine: $\displaystyle \cos x=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n}}{(2n)!}$.
 - Sine: $\displaystyle \sin x=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n+1)!}$.
 
-Not every function admits a power series. Those that do are called **analytic**. The lecture points to a function that is "dead zero" up to a point and only then becomes interesting; it fails to be analytic at that junction point. Note: the standard example is $f(x)=e^{-1/x^2}$ for $x\ne0$ and $f(0)=0$; every derivative at $0$ vanishes, so any power series expansion would have to be identically zero, contradicting the function.
+Not every function admits a power series. Those that do are called **analytic**. The lecture points to a function that is "dead zero" up to a point and only then becomes interesting; it fails to be analytic at that junction point. Note: the standard example is $f(x)=e^{-\frac{1}{x^2}}$ for $x\ne0$ and $f(0)=0$; every derivative at $0$ vanishes, so any power series expansion would have to be identically zero, contradicting the function.
 
 ### The central question: for which $x$ does it converge?
 
@@ -259,9 +259,9 @@ Note carefully: $x$ is a fixed parameter and $n$ is what tends to infinity. Firs
 - $p$-series: $\alpha=1$ diverges, $\alpha>1$ converges.
 - Absolute convergence ⇒ convergence; the alternating harmonic series shows the converse fails.
 - Non-negative series converge iff partial sums are bounded above.
-- Comparison test, first form: $0\le a_n\le b_n$ transfers convergence downward; second form: $a_n/b_n\to L\in(0,\infty)$ makes the two series share their fate.
-- Ratio test: $|a_{n+1}/a_n|\to a$; $a<1$ absolute convergence, $a>1$ divergence, $a=1$ inconclusive.
-- Root test: $|a_n|^{1/n}\to c$; same three cases.
+- Comparison test, first form: $0\le a_n\le b_n$ transfers convergence downward; second form: $\dfrac{a_n}{b_n}\to L\in(0,\infty)$ makes the two series share their fate.
+- Ratio test: $|\dfrac{a_{n+1}}{a_n}|\to a$; $a<1$ absolute convergence, $a>1$ divergence, $a=1$ inconclusive.
+- Root test: $|a_n|^{\frac{1}{n}}\to c$; same three cases.
 - Both tests push the series under a geometric series; one uses consecutive ratios, the other an $n$-th root.
 - Power series: fix $x$ and apply a test; the exponential series converges for every $x$.
 
@@ -269,29 +269,29 @@ Note carefully: $x$ is a fixed parameter and $n$ is what tends to infinity. Firs
 
 **1. Why can "terms tend to zero" only rule out convergence, never establish it?**
 
-Reference answer: If a series converges then $a_n=s_n-s_{n-1}\to0$, a necessary condition. It is not sufficient: the harmonic series has $1/n\to0$ yet diverges (shown last lecture via $s_{2^n-1}\ge n/2$). So $a_n\to0$ settles nothing and further tests are needed, while $a_n\not\to0$ immediately proves divergence.
+Reference answer: If a series converges then $a_n=s_n-s_{n-1}\to0$, a necessary condition. It is not sufficient: the harmonic series has $\dfrac{1}{n}\to0$ yet diverges (shown last lecture via $s_{2^n-1}\ge \dfrac{n}{2}$). So $a_n\to0$ settles nothing and further tests are needed, while $a_n\not\to0$ immediately proves divergence.
 
-**2. Use the comparison test to prove $\sum2^{-n}/n$ converges, and explain why the test cannot be used in the opposite direction.**
+**2. Use the comparison test to prove $\dfrac{\sum2^{-n}}{n}$ converges, and explain why the test cannot be used in the opposite direction.**
 
-Reference answer: Since $1/n\le1$, we have $0\le2^{-n}/n\le2^{-n}$; the right side is the geometric series with $c=1/2$, which converges, so by the first comparison test $\sum2^{-n}/n$ converges. The reverse use fails: if all you know is $a_n\le b_n$, divergence of $\sum b_n$ says nothing about $\sum a_n$ — the smaller series may still converge. Proving divergence requires the inequality the other way round: $0\le b_n\le a_n$ with $\sum b_n$ divergent.
+Reference answer: Since $\dfrac{1}{n}\le1$, we have $\dfrac{0\le2^{-n}}{n}\le2^{-n}$; the right side is the geometric series with $c=\dfrac{1}{2}$, which converges, so by the first comparison test $\dfrac{\sum2^{-n}}{n}$ converges. The reverse use fails: if all you know is $a_n\le b_n$, divergence of $\sum b_n$ says nothing about $\sum a_n$ — the smaller series may still converge. Proving divergence requires the inequality the other way round: $0\le b_n\le a_n$ with $\sum b_n$ divergent.
 
 **3. Why does limit comparison require $L$ to be neither $0$ nor $\infty$? Give an example where $L=0$ changes the conclusion.**
 
-Reference answer: $L\in(0,\infty)$ means the terms have the same order, hence share convergence. If $L=0$, $a_n$ is much smaller than $b_n$, and only "$\sum b_n$ converges ⇒ $\sum a_n$ converges" survives. Example: $a_n=1/n^2$, $b_n=1/n$ gives $a_n/b_n=1/n\to0$; $\sum b_n$ diverges while $\sum a_n$ converges, so they do not share their fate.
+Reference answer: $L\in(0,\infty)$ means the terms have the same order, hence share convergence. If $L=0$, $a_n$ is much smaller than $b_n$, and only "$\sum b_n$ converges ⇒ $\sum a_n$ converges" survives. Example: $a_n=\dfrac{1}{n^2}$, $b_n=\dfrac{1}{n}$ gives $\dfrac{a_n}{b_n}=\dfrac{1}{n}\to0$; $\sum b_n$ diverges while $\sum a_n$ converges, so they do not share their fate.
 
 **4. Why is the ratio test inconclusive at $a=1$? Illustrate with two series.**
 
-Reference answer: At $a=1$ the ratio only says consecutive terms are comparable in size; it cannot distinguish sufficiently fast decay from insufficient decay. For $\sum1/n$ the ratio is $\frac{n}{n+1}\to1$ and the series diverges; for $\sum1/n^2$ the ratio is $\frac{n^2}{(n+1)^2}\to1$ and the series converges. The same limit gives opposite conclusions, so no information is available.
+Reference answer: At $a=1$ the ratio only says consecutive terms are comparable in size; it cannot distinguish sufficiently fast decay from insufficient decay. For $\dfrac{\sum1}{n}$ the ratio is $\frac{n}{n+1}\to1$ and the series diverges; for $\dfrac{\sum1}{n^2}$ the ratio is $\frac{n^2}{(n+1)^2}\to1$ and the series converges. The same limit gives opposite conclusions, so no information is available.
 
 **5. Prove the root test for $c<1$, and identify where the comparison test is used.**
 
-Reference answer: Choose $c<c_0<1$. Since $|a_n|^{1/n}\to c$, there is $N$ such that $|a_n|^{1/n}\le c_0$ for $n\ge N$; raising to the $n$-th power gives $|a_n|\le c_0^n$. Comparing $\sum|a_n|$ termwise with the convergent geometric series $\sum c_0^n$ shows $\sum|a_n|$ converges. The comparison test is used precisely at that step — pushing the series under a geometric series. Finitely many initial terms do not affect convergence.
+Reference answer: Choose $c<c_0<1$. Since $|a_n|^{\frac{1}{n}}\to c$, there is $N$ such that $|a_n|^{\frac{1}{n}}\le c_0$ for $n\ge N$; raising to the $n$-th power gives $|a_n|\le c_0^n$. Comparing $\sum|a_n|$ termwise with the convergent geometric series $\sum c_0^n$ shows $\sum|a_n|$ converges. The comparison test is used precisely at that step — pushing the series under a geometric series. Finitely many initial terms do not affect convergence.
 
-**6. For the exponential series $\sum x^n/n!$, why is the ratio limit $0$ for every $x$, and what does that say about the range of convergence?**
+**6. For the exponential series $\sum \dfrac{x^n}{n!}$, why is the ratio limit $0$ for every $x$, and what does that say about the range of convergence?**
 
 Reference answer: The ratio is
 $$
-\left|\frac{x^{n+1}/(n+1)!}{x^n/n!}\right|=\frac{|x|}{n+1}\to0
+\left|\frac{\frac{x^{n+1}}{(n+1)!}}{\frac{x^n}{n!}}\right|=\frac{|x|}{n+1}\to0
 $$
 for any fixed $x$, since the numerator is constant and the denominator grows without bound. The limit $0<1$ gives absolute convergence for every $x$, so the range is the entire real line (indeed the complex plane). This differs from the geometric series, confined to $|x|<1$: the factorial in the denominator outgrows every exponential.
 

@@ -42,7 +42,7 @@ $$
 
 > 极值点在区间内；区间端点情况总是单独讨论（连续，可导，大小）。
 
-![局部极值示意图：x1 为极小值点，x2 为极大值点，端点 a、b 不在极值点定义内](/images/campus-mathematical-analysis/lecture15-p02-local-extrema.png)
+![局部极值示意图：x1 为极小值点，x2 为极大值点，端点 a、b 不在极值点定义内](/images/campus-mathematical-analysis/lecture15-p02-local-extrema.webp)
 
 *图 1：极大值点与极小值点的局部性；虚线标出 $x_1,x_2$ 的位置，端点 $a,b$ 不参与极值点定义。*
 
@@ -156,7 +156,7 @@ $$
 >
 > 这里说明“不妨设 $M>f(a)$”的合理性。若 $M>f(a)$，最大值点在内部，按文中论证即可；若 $M=f(a)$，则 $M>m$ 迫使 $m<f(a)$，最小值点 $f(\eta)=m$ 必在 $(a,b)$ 内，且是极小值点。对极小值点用 Fermat 定理同样得到 $f'(\eta)=0$。两种情形必居其一，所以结论总成立。也可以对 $-f$ 用已证的最大值情形，得到同一个结果。
 
-![Rolle 定理示意图：曲线两端等高，在 ξ 处切线与 x 轴平行](/images/campus-mathematical-analysis/lecture15-p05-rolle.png)
+![Rolle 定理示意图：曲线两端等高，在 ξ 处切线与 x 轴平行](/images/campus-mathematical-analysis/lecture15-p05-rolle.webp)
 
 *图 2：Rolle 定理的几何意义：$f(a)=f(b)$，在内部某点 $\xi$ 处切线水平。*
 
@@ -230,7 +230,7 @@ $$
 > \varphi(x)=f(x)-g(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a),\qquad x\in[a,b].
 > $$
 
-![曲线减去弦的几何意义：φ(x) 是曲线与弦的竖直间隙](/images/campus-mathematical-analysis/lecture15-p08-secant-minus-curve.png)
+![曲线减去弦的几何意义：φ(x) 是曲线与弦的竖直间隙](/images/campus-mathematical-analysis/lecture15-p08-secant-minus-curve.webp)
 
 *图 3：$\varphi(x)$ 是曲线 $y=f(x)$ 与弦 $y=g(x)$ 在同一个 $x$ 处的竖直间隙；两端间隙为 0，间隙的极值点处切线平行于弦。*
 
@@ -472,7 +472,7 @@ $$
 
 > 证明中 $g'(t)\ne0$ 的条件用在何处？能否去掉这个条件？考察：$f(x)=x^2$，$g(x)=x^3$，$x\in[-1,1]$。
 
-> **理解关键**：$g'\ne0$ 保证 $g(b)-g(a)\ne0$，也保证导数比有意义。对上述反例，$\xi\ne0$ 时导数比为 $2/(3\xi)$，不可能等于端点函数值比 0；$\xi=0$ 时比值无定义，因此该条件不能省略。
+> **理解关键**：$g'\ne0$ 保证 $g(b)-g(a)\ne0$，也保证导数比有意义。对上述反例，$\xi\ne0$ 时导数比为 $\dfrac{2}{3\xi}$，不可能等于端点函数值比 0；$\xi=0$ 时比值无定义，因此该条件不能省略。
 
 ### 例 4：Cauchy 中值定理的应用
 
@@ -516,7 +516,7 @@ $$
 
 ## 7. 微分中值定理的关系图
 
-![微分中值定理关系图：Fermat → Rolle → Lagrange ↔ Cauchy](/images/campus-mathematical-analysis/lecture15-p17-theorem-map.png)
+![微分中值定理关系图：Fermat → Rolle → Lagrange ↔ Cauchy](/images/campus-mathematical-analysis/lecture15-p17-theorem-map.webp)
 
 *图 4：微分中值定理之间的联系。通常所说的“微分中值定理”指 Lagrange 中值定理。*
 
@@ -559,7 +559,7 @@ $$
 
 - $\dfrac00$ 型：$\displaystyle\lim_{x\to0}\frac{\sin x}{x}$；
 - $\dfrac{\infty}{\infty}$ 型：$\displaystyle\lim_{x\to\infty}\frac{x^2}{x^2+x+1}$；
-- $0\cdot\infty$ 型：$\displaystyle\lim_{x\to\pi/2}\left(x-\frac{\pi}{2}\right)\tan x$；
+- $0\cdot\infty$ 型：$\displaystyle\lim_{x\to\frac{\pi}{2}}\left(x-\frac{\pi}{2}\right)\tan x$；
 - $\infty\pm\infty$ 型：$\displaystyle\lim_{x\to\infty}\left(\sqrt[3]{x^3-x^2-x+1}-x\right)$；
 - $1^\infty$ 型：$\displaystyle\lim_{x\to0}(1+x)^{\frac1x}$；
 - $\infty^0$ 型：$\displaystyle\lim_{n\to\infty}\sqrt[n]{n}$；
@@ -569,7 +569,7 @@ $$
 
 > **补充说明**
 >
-> 对 $f(x)g(x)$，若 $f(x)\to0$、$|g(x)|\to\infty$，可写成 $f(x)/(1/g(x))$，得到 $0/0$。若 $f$ 在去心邻域内也非零，可以写成 $g(x)/(1/f(x))$，再检查哪个商更容易求导。
+> 对 $f(x)g(x)$，若 $f(x)\to0$、$|g(x)|\to\infty$，可写成 $\dfrac{f(x)}{1/g(x)}$，得到 $\dfrac{0}{0}$。若 $f$ 在去心邻域内也非零，可以写成 $\dfrac{g(x)}{1/f(x)}$，再检查哪个商更容易求导。
 >
 > 对 $\infty-\infty$，先根据表达式通分、提取公因子或有理化。对 $0^0$、$1^\infty$、$\infty^0$，在底数为正的范围内取对数，先求 $g(x)\ln f(x)$ 的极限，再还原为指数。
 
@@ -955,7 +955,7 @@ $$
 求极限
 
 $$
-\lim_{x\to\pi/4}(\tan x)^{\tan 2x}.
+\lim_{x\to\frac{\pi}{4}}(\tan x)^{\tan 2x}.
 $$
 
 **解**：
@@ -963,26 +963,26 @@ $$
 这是 $1^\infty$ 型，将其改写为
 
 $$
-\lim_{x\to\pi/4}(\tan x)^{\tan 2x}
+\lim_{x\to\frac{\pi}{4}}(\tan x)^{\tan 2x}
 =
-\lim_{x\to\pi/4}e^{\tan 2x\ln(\tan x)}
+\lim_{x\to\frac{\pi}{4}}e^{\tan 2x\ln(\tan x)}
 =
-e^{\lim_{x\to\pi/4}\tan 2x\ln(\tan x)}.
+e^{\lim_{x\to\frac{\pi}{4}}\tan 2x\ln(\tan x)}.
 $$
 
 而
 
 $$
 \begin{aligned}
-\lim_{x\to\pi/4}\tan 2x\ln(\tan x)
+\lim_{x\to\frac{\pi}{4}}\tan 2x\ln(\tan x)
 &=
-\lim_{x\to\pi/4}\tan 2x\cdot(\tan x-1)\\
+\lim_{x\to\frac{\pi}{4}}\tan 2x\cdot(\tan x-1)\\
 &=
-\lim_{x\to\pi/4}\frac{\sin 2x\,(\tan x-1)}{\cos 2x}\\
+\lim_{x\to\frac{\pi}{4}}\frac{\sin 2x\,(\tan x-1)}{\cos 2x}\\
 &=
-\lim_{x\to\pi/4}\frac{\tan x-1}{\cos 2x}\\
+\lim_{x\to\frac{\pi}{4}}\frac{\tan x-1}{\cos 2x}\\
 &=
-\lim_{x\to\pi/4}\frac{1+\tan^2x}{-2\sin 2x}
+\lim_{x\to\frac{\pi}{4}}\frac{1+\tan^2x}{-2\sin 2x}
 =-1.
 \end{aligned}
 $$
@@ -990,7 +990,7 @@ $$
 所以
 
 $$
-\lim_{x\to\pi/4}(\tan x)^{\tan 2x}=\frac1e.
+\lim_{x\to\frac{\pi}{4}}(\tan x)^{\tan 2x}=\frac1e.
 $$
 
 #### 例 10

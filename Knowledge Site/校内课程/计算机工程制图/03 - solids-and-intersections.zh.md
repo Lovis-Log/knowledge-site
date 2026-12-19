@@ -32,7 +32,7 @@ sources:
 | 3.3 | 两立体相交及相贯线（平面体∩曲面体、曲面体∩曲面体、特殊相贯线、多体相贯） |
 | **3.4** | **作图方法与例题** |
 
-![本章结构](/course-materials/campus-engineering-drawing/figures/img_20261028_113123_jrhx5zp4.png)
+![本章结构](/course-materials/campus-engineering-drawing/figures/img_20261028_113123_jrhx5zp4.webp)
 
 本章的主线是求两个表面的交线：用平面截切立体，所得交线称为截交线；两个立体相交，所得交线称为相贯线。两者都具有共有性和封闭性，作图思路也一致：先找共有点，再连线，最后检查可见性。学习重点首先是各类基本立体的投影和表面取点，截交线与相贯线都在此基础上作图。
 
@@ -45,7 +45,7 @@ sources:
 > - **平面立体**：表面**全部由平面**组成 —— **棱柱、棱锥**；
 > - **曲面立体（回转体）**：表面含**曲面** —— **圆柱、圆锥、圆球、圆环**。
 
-![常见基本形体](/course-materials/campus-engineering-drawing/figures/img_20261028_113535_uvek4tyc.png)
+![常见基本形体](/course-materials/campus-engineering-drawing/figures/img_20261028_113535_uvek4tyc.webp)
 
 > **提醒（这是本章第一道分水岭）**：
 > 平面立体和曲面立体， **做题方法完全不同**：
@@ -62,7 +62,7 @@ sources:
 > 正三棱柱由**顶面、底面和三个侧面**围成。  
 > **棱柱通常按它的底面边数命名**：底面是三角形 → 三棱柱；六边形 → 六棱柱。
 
-![棱柱的形成](/course-materials/campus-engineering-drawing/figures/img_20261028_113537_a5i6o0yd.png)
+![棱柱的形成](/course-materials/campus-engineering-drawing/figures/img_20261028_113537_a5i6o0yd.webp)
 
 #### 2. 投影分析
 
@@ -71,7 +71,7 @@ sources:
 > - 两**底面**的水平投影**反映实形**，正面及侧面投影**积聚成水平直线**；
 > - **侧面**的投影**积聚成直线或为类似形**。
 
-![棱柱投影分析与绘图步骤](/course-materials/campus-engineering-drawing/figures/img_20261028_113127_y58999p7.png)
+![棱柱投影分析与绘图步骤](/course-materials/campus-engineering-drawing/figures/img_20261028_113127_y58999p7.webp)
 
 > **理解 —— 「一实形 + 两积聚」**：
 > 棱柱上下两个底面是**水平面** （∥H 面），所以：
@@ -86,7 +86,7 @@ sources:
 
 > **在平面立体表面上取点，其原理和方法与在平面上取点相同。** （→ 直接复用第 2 章 2.5 节）
 
-![例5-1 棱柱表面取点](/course-materials/campus-engineering-drawing/figures/img_20261028_113539_dlcn384a.png)
+![例5-1 棱柱表面取点](/course-materials/campus-engineering-drawing/figures/img_20261028_113539_dlcn384a.webp)
 
 **题**：已知点 $M$ 、 $N$ 在六棱柱表面上， $M$ 的水平投影 $(m)$ 、 $N$ 的正面投影 $n^{\prime}$ ，求另两投影。
 
@@ -112,13 +112,13 @@ sources:
 > 正四棱锥由**正方形的底面**和**四个相同的等腰三角形侧面**围成。  
 > **棱锥由一个底面和若干侧面组成。侧棱交于有限远的一点 —— 锥顶。**
 
-![棱锥的形成](/course-materials/campus-engineering-drawing/figures/img_20261028_113540_ksttfwi1.png)
+![棱锥的形成](/course-materials/campus-engineering-drawing/figures/img_20261028_113540_ksttfwi1.webp)
 
 #### 2. 投影分析
 
 棱锥底面平行于水平投影面时，底面的水平投影视为实形，正面和侧面投影各积聚为一条直线。棱面的投影为三角形，投射方向平行于棱面时则积聚成线。
 
-![棱锥投影分析与绘图步骤](/course-materials/campus-engineering-drawing/figures/img_20261028_113542_yyt2esd9.png)
+![棱锥投影分析与绘图步骤](/course-materials/campus-engineering-drawing/figures/img_20261028_113542_yyt2esd9.webp)
 
 > **与棱柱对比记忆**：
 
@@ -130,7 +130,7 @@ sources:
 
 #### 3. 表面取点（例 5-2）
 
-![例5-2 棱锥表面取点](/course-materials/campus-engineering-drawing/figures/img_20261028_113544_mwe3fwpe.png)
+![例5-2 棱锥表面取点](/course-materials/campus-engineering-drawing/figures/img_20261028_113544_mwe3fwpe.webp)
 
 **题**：已知 $M$ 、 $N$ 在三棱锥表面上，已知它们的正面投影 $m^{\prime}$ 、 $n^{\prime}$ ，求另两投影。
 
@@ -149,7 +149,7 @@ sources:
 > 圆柱有**两个底面**和一个**回转面** （圆柱面）。  
 > **圆柱面的素线都与轴线平行，所有纬圆的直径相同。**
 
-![圆柱的特征](/course-materials/campus-engineering-drawing/figures/img_20261028_113546_3naodsmf.png)
+![圆柱的特征](/course-materials/campus-engineering-drawing/figures/img_20261028_113546_3naodsmf.webp)
 
 > **三个术语（后面反复用）**：
 > 
@@ -164,7 +164,7 @@ sources:
 > - 上下底圆为**水平面** → 水平投影**反映实形**，正面和侧面投影**积聚为一直线**；
 > - **圆柱面的水平投影积聚为圆** （与底圆的水平投影重合），其正面和侧面投影为**矩形**。
 
-![圆柱投影分析](/course-materials/campus-engineering-drawing/figures/img_20261028_113548_oj14znvl.png)
+![圆柱投影分析](/course-materials/campus-engineering-drawing/figures/img_20261028_113548_oj14znvl.webp)
 
 **四条转向轮廓素线（可见性分界）：**
 
@@ -175,13 +175,13 @@ sources:
 
 转向轮廓素线是曲面在某一投射方向上的最外轮廓线，随观察方向变化：从前面看，轮廓素线是最左、最右两条竖线；从左面看，是最前、最后两条竖线。它把曲面分成可见与不可见两部分，其投影画粗实线；其余素线在该视图中不画出。
 
-![三大回转体的三视图对照](/course-materials/campus-engineering-drawing/figures/img_20261028_113116_mjg9mdeb.png)
+![三大回转体的三视图对照](/course-materials/campus-engineering-drawing/figures/img_20261028_113116_mjg9mdeb.webp)
 
 #### 3. 表面取点（例 5-5）
 
 > **题**：已知 $A$ 、 $B$ 、 $C$ 在圆柱表面上，已知正面投影 $a^{\prime}$ 、 $b^{\prime}$ 、 $\left(c^{\prime}\right)$ ，求另外两个投影。
 
-![例5-5 圆柱表面取点](/course-materials/campus-engineering-drawing/figures/img_20261028_113550_65u52efl.png)
+![例5-5 圆柱表面取点](/course-materials/campus-engineering-drawing/figures/img_20261028_113550_65u52efl.webp)
 
 圆柱表面取点可按三步进行：
 
@@ -191,7 +191,7 @@ sources:
 
 本例中 $(c')$ 带括号，说明 $C$ 在后半圆柱面上，水平投影应取圆的后半部分，侧面投影也按此判断。
 
-![回转体表面取点的三条路](/course-materials/campus-engineering-drawing/figures/img_20261028_113119_qxochguk.png)
+![回转体表面取点的三条路](/course-materials/campus-engineering-drawing/figures/img_20261028_113119_qxochguk.webp)
 
 ### 四、圆锥
 
@@ -200,7 +200,7 @@ sources:
 > 圆锥是由一**直母线绕与它相交的轴线**旋转一周形成的，具有**一个底面**和**一个回转面** （圆锥面）。  
 > **圆锥面上所有素线相交于锥顶，所有纬圆平行。**
 
-![圆锥的特征](/course-materials/campus-engineering-drawing/figures/img_20261028_113552_n3wcn1sh.png)
+![圆锥的特征](/course-materials/campus-engineering-drawing/figures/img_20261028_113552_n3wcn1sh.webp)
 
 #### 2. 投影分析
 
@@ -209,7 +209,7 @@ sources:
 > - 圆锥底圆为**水平面** → 水平投影**反映实形**，正面和侧面投影**积聚为水平直线**；
 > - **圆锥面的水平投影为圆**，其正面和侧面投影为**三角形**。
 
-![圆锥投影分析](/course-materials/campus-engineering-drawing/figures/img_20261028_113553_mlz5aiwf.png)
+![圆锥投影分析](/course-materials/campus-engineering-drawing/figures/img_20261028_113553_mlz5aiwf.webp)
 
 **轮廓素线**：$SA$ 、 $SB$ 分前后（可见前半 / 不可见后半）； $SC$ 、 $SD$ 分左右。
 
@@ -223,14 +223,14 @@ sources:
 
 **方法一：素线法**
 
-![圆锥表面取点 —— 素线法](/course-materials/campus-engineering-drawing/figures/img_20261028_113555_uggay7om.png)
+![圆锥表面取点 —— 素线法](/course-materials/campus-engineering-drawing/figures/img_20261028_113555_uggay7om.webp)
 
 > 思路： **过锥顶 $S$ 和点 $A$ 作一条素线** （这条素线在圆锥面上，且是直线）。  
 > 步骤：① 连 $s^{\prime}$ 、 $a^{\prime}$ 延长交底圆于 $e^{\prime}$ ；② 求出 $E$ 的水平投影 $e$ ；③ 连 $se$ ；④ 由 $a^{\prime}$ 向下引线交 $se$ 于 $a$ 。
 
 **方法二：纬圆法**
 
-![圆锥表面取点 —— 纬圆法](/course-materials/campus-engineering-drawing/figures/img_20261028_113557_ltmc0wyj.png)
+![圆锥表面取点 —— 纬圆法](/course-materials/campus-engineering-drawing/figures/img_20261028_113557_ltmc0wyj.webp)
 
 > 思路： **过点 $A$ 作一个水平纬圆** （垂直于轴线的圆）。  
 > 步骤：① 过 $a^{\prime}$ 作水平线交轮廓素线；② 求出该纬圆的水平投影（一个同心圆）；③ $a$ 必在这个圆上；④ 再求 $a^{\prime\prime}$ 。
@@ -254,13 +254,13 @@ sources:
 > 一圆周绕自身的一直径旋转 180° 即形成圆球，形成的回转面称为**圆球面**。  
 > **平面与球面的交线为一个圆，称为纬圆。**
 
-![圆球的形成](/course-materials/campus-engineering-drawing/figures/img_20261028_113144_pf7hkyz1.png)
+![圆球的形成](/course-materials/campus-engineering-drawing/figures/img_20261028_113144_pf7hkyz1.webp)
 
 #### 2. 投影分析
 
 > **圆球的三面投影都是与球等大的圆。**
 
-![圆球投影分析](/course-materials/campus-engineering-drawing/figures/img_20261028_113559_6lqmfu0v.png)
+![圆球投影分析](/course-materials/campus-engineering-drawing/figures/img_20261028_113559_6lqmfu0v.webp)
 
 **三条轮廓素线（三条圆周）**：
 
@@ -281,7 +281,7 @@ sources:
 
 #### 3. 表面取点（例 5-7）—— 辅助圆法
 
-![例5-7 圆球表面取点](/course-materials/campus-engineering-drawing/figures/img_20261028_113147_qtf1c3ry.png)
+![例5-7 圆球表面取点](/course-materials/campus-engineering-drawing/figures/img_20261028_113147_qtf1c3ry.webp)
 
 **题**：已知点 $A$ 在球面上，已知 $a^{\prime}$ ，求另外两个投影。
 
@@ -320,7 +320,7 @@ sources:
 | **截交线** | **截平面与形体表面的交线** |
 | **截面** | **由截交线围成的平面图形** |
 
-![截切的概念](/course-materials/campus-engineering-drawing/figures/img_20261028_113148_372tpzk8.png)
+![截切的概念](/course-materials/campus-engineering-drawing/figures/img_20261028_113148_372tpzk8.webp)
 
 ### 二、截交线的性质（必背）
 
@@ -343,7 +343,7 @@ sources:
 | **棱线法** | 求**各棱线与截平面的交点** | 平面立体（有棱线） |
 | **表面法** | 求**各表面与截平面的交线** | 平面立体 |
 
-![截交线的性质](/course-materials/campus-engineering-drawing/figures/img_20261028_113601_yekubszb.png)
+![截交线的性质](/course-materials/campus-engineering-drawing/figures/img_20261028_113601_yekubszb.webp)
 
 > **理解「共有性」的威力**：
 > 「共有」意味着： **截交线上的点，既在立体表面上，又在截平面上**。  
@@ -358,7 +358,7 @@ sources:
 
 > **题**：六棱柱被截切，已知其正面投影， **补全其水平投影和侧面投影**。
 
-![例5-3 求平面与棱柱的交线](/course-materials/campus-engineering-drawing/figures/img_20261028_113152_pf1gsma2.png)
+![例5-3 求平面与棱柱的交线](/course-materials/campus-engineering-drawing/figures/img_20261028_113152_pf1gsma2.webp)
 
 **作图步骤**：
 
@@ -373,7 +373,7 @@ sources:
 
 > **题**：三棱锥被一**正垂面**斜切，已知其正面投影， **求水平投影**。
 
-![例5-4 求平面与棱锥的交线](/course-materials/campus-engineering-drawing/figures/img_20261028_113151_kh10tn3g.png)
+![例5-4 求平面与棱锥的交线](/course-materials/campus-engineering-drawing/figures/img_20261028_113151_kh10tn3g.webp)
 
 **作图步骤**：
 
@@ -393,7 +393,7 @@ sources:
 
 > **四棱台由两个相交的截平面切割形成缺口**，已知正面投影，求其水平投影和侧面投影。
 
-![例3-11 四棱台缺口](/course-materials/campus-engineering-drawing/figures/img_20261028_113154_syi0smjo.png)
+![例3-11 四棱台缺口](/course-materials/campus-engineering-drawing/figures/img_20261028_113154_syi0smjo.webp)
 
 > **遇到"多个截平面"怎么办？**  
 > **逐个截平面分别作截交线，再拼起来。**  
@@ -409,7 +409,7 @@ sources:
 
 > 截交线是截平面与形体表面的交线。 **按截平面与圆柱轴线的相对位置不同，截交线可以有三种形式。**
 
-![圆柱截切的三种形式](/course-materials/campus-engineering-drawing/figures/img_20261028_113155_mau7yknk.png)
+![圆柱截切的三种形式](/course-materials/campus-engineering-drawing/figures/img_20261028_113155_mau7yknk.webp)
 
 | 截平面位置 | 截交线 | 说明 |
 | --- | --- | --- |
@@ -417,7 +417,7 @@ sources:
 | **垂直于**圆柱轴线 | **圆** | 与底面圆等大 |
 | **倾斜于**圆柱轴线 | **椭圆** | 垂直于轴线的投影面上反映为圆 |
 
-![圆柱截切的三种形式](/course-materials/campus-engineering-drawing/figures/img_20261028_113113_9wocdbu2.png)
+![圆柱截切的三种形式](/course-materials/campus-engineering-drawing/figures/img_20261028_113113_9wocdbu2.webp)
 
 > **记忆口诀**：**「平行线、垂直圆、斜椭圆」** （三个字对应三种）。  
 > 截平面斜切圆柱侧面且未截到底面时，截交线为椭圆。沿圆柱轴线投影，该椭圆与底圆的投影重合。
@@ -426,7 +426,7 @@ sources:
 
 > **题**：圆柱被与圆柱轴线**倾斜的正垂面**截切，已知正面投影和水平投影， **求侧面投影**。
 
-![例5-8 求圆柱体的截交线](/course-materials/campus-engineering-drawing/figures/img_20261028_113157_7rrbmauv.png)
+![例5-8 求圆柱体的截交线](/course-materials/campus-engineering-drawing/figures/img_20261028_113157_7rrbmauv.webp)
 
 **绘图步骤**：
 
@@ -439,7 +439,7 @@ sources:
 > 
 > **特殊点里最容易被漏掉的**：**轮廓素线上的点**！它们决定截交线在哪儿"穿过"轮廓线 —— 漏了就会出现"截交线悬空"的错误。
 
-![圆柱体截交线变化趋势](/course-materials/campus-engineering-drawing/figures/img_20261028_113158_k6b88d5t.png)
+![圆柱体截交线变化趋势](/course-materials/campus-engineering-drawing/figures/img_20261028_113158_k6b88d5t.webp)
 
 > **补充（变化趋势）**：截平面与轴线夹角变化时， **椭圆的长、短轴随之改变**。
 > 
@@ -449,7 +449,7 @@ sources:
 
 #### 圆柱切割与开槽（综合）
 
-![圆柱切割与开槽](/course-materials/campus-engineering-drawing/figures/img_20261028_113159_thre99z5.png)
+![圆柱切割与开槽](/course-materials/campus-engineering-drawing/figures/img_20261028_113159_thre99z5.webp)
 
 > **开槽题的方法**：**把"槽"拆成几个截平面** （通常是两个平行于轴线的平面 + 一个垂直于轴线的平面）， **逐个求截交线，再在交线处拼接**。  
 > 对照空心圆柱的开槽例题，比较不同截平面与圆柱内、外表面相交时产生的交线。
@@ -458,7 +458,7 @@ sources:
 
 > 根据截平面与圆锥轴线的位置不同，截交线有**五种情况 —— 圆、直线、双曲线、椭圆和抛物线**。
 
-![圆锥截切的五种情况](/course-materials/campus-engineering-drawing/figures/img_20261028_113201_ypjqzzmr.png)
+![圆锥截切的五种情况](/course-materials/campus-engineering-drawing/figures/img_20261028_113201_ypjqzzmr.webp)
 
 | 截平面位置 | 截交线 |
 | --- | --- |
@@ -468,7 +468,7 @@ sources:
 | **与圆锥所有素线相交** | **椭圆** |
 | **平行于圆锥一条素线** | **抛物线** |
 
-![圆锥截切的五种形式](/course-materials/campus-engineering-drawing/figures/img_20261028_113112_riqp14xb.png)
+![圆锥截切的五种形式](/course-materials/campus-engineering-drawing/figures/img_20261028_113112_riqp14xb.webp)
 
 圆锥截交线与解析几何中的圆锥曲线一致：
 
@@ -491,7 +491,7 @@ sources:
 
 > **题**：圆锥被一**侧平面**截切，求其侧面投影。
 
-![例5-9 圆锥被侧平面截切](/course-materials/campus-engineering-drawing/figures/img_20261028_113202_4m7vc8q9.png)
+![例5-9 圆锥被侧平面截切](/course-materials/campus-engineering-drawing/figures/img_20261028_113202_4m7vc8q9.webp)
 
 **绘图步骤**：① 求特殊点 Ⅰ、Ⅱ、Ⅲ；② 求一般点 Ⅳ、Ⅴ；③ 光滑连接；④ 求轮廓素线投影。
 
@@ -501,7 +501,7 @@ sources:
 
 > **题**：圆锥被一**正垂面**截切，完成其水平投影和侧面投影。
 
-![例5-10 圆锥被正垂面截切](/course-materials/campus-engineering-drawing/figures/img_20261028_113204_oyhepezw.png)
+![例5-10 圆锥被正垂面截切](/course-materials/campus-engineering-drawing/figures/img_20261028_113204_oyhepezw.webp)
 
 **绘图步骤**：
 
@@ -514,15 +514,15 @@ sources:
 
 #### 圆锥开通槽（例 3-16）
 
-![圆锥开通槽](/course-materials/campus-engineering-drawing/figures/img_20261028_113205_9erroocm.png)
+![圆锥开通槽](/course-materials/campus-engineering-drawing/figures/img_20261028_113205_9erroocm.webp)
 
 ### 六、圆球的截切
 
 平面与圆球的截交线总是圆。该圆在某一投影面上的投影取决于截平面对该投影面的位置：截平面平行于投影面时，投影为圆（反映实形）；截平面垂直于投影面时，投影积聚为直线；截平面倾斜于投影面时，投影为椭圆。
 
-![圆球截切的三种情况](/course-materials/campus-engineering-drawing/figures/img_20261028_113207_dhtozp5l.png)
+![圆球截切的三种情况](/course-materials/campus-engineering-drawing/figures/img_20261028_113207_dhtozp5l.webp)
 
-![圆球截切](/course-materials/campus-engineering-drawing/figures/img_20261028_113117_xd1oq22u.png)
+![圆球截切](/course-materials/campus-engineering-drawing/figures/img_20261028_113117_xd1oq22u.webp)
 
 | 截平面位置 | 截交线在**该投影面**上的投影 |
 | --- | --- |
@@ -535,7 +535,7 @@ sources:
 
 #### 例 5-11：圆球被正垂面截切
 
-![例5-11 圆球被正垂面截切](/course-materials/campus-engineering-drawing/figures/img_20261028_113208_veczt3yh.png)
+![例5-11 圆球被正垂面截切](/course-materials/campus-engineering-drawing/figures/img_20261028_113208_veczt3yh.webp)
 
 **绘图步骤**：
 
@@ -549,9 +549,9 @@ sources:
 
 #### 例 5-12 / 5-13：开槽半圆球、顶尖
 
-![例5-12 开槽半圆柱的投影](/course-materials/campus-engineering-drawing/figures/img_20261028_113210_ufo1732d.png)
+![例5-12 开槽半圆柱的投影](/course-materials/campus-engineering-drawing/figures/img_20261028_113210_ufo1732d.webp)
 
-![例5-13 画顶尖的投影](/course-materials/campus-engineering-drawing/figures/img_20261028_113211_kf3tvd9j.png)
+![例5-13 画顶尖的投影](/course-materials/campus-engineering-drawing/figures/img_20261028_113211_kf3tvd9j.webp)
 
 > **例 5-13「顶尖」是本章第一道综合题**，务必掌握：  
 > 分析：顶尖由**同轴的圆锥与两个圆柱迭加**而成。
@@ -563,7 +563,7 @@ sources:
 
 ### 3.2 小结：求截交线的通用五步
 
-![通用工作流](/course-materials/campus-engineering-drawing/figures/img_20261028_113120_ix0vlaum.png)
+![通用工作流](/course-materials/campus-engineering-drawing/figures/img_20261028_113120_ix0vlaum.webp)
 
 | 步骤 | 做什么 |
 | --- | --- |
@@ -587,14 +587,14 @@ sources:
 
 > 物体上经常出现基本立体相交的情形，这种相交也称为**相贯**，所产生的表面交线称为**相贯线**。
 
-![相贯线引言](/course-materials/campus-engineering-drawing/figures/img_20261028_113212_zbfflb7c.png)
+![相贯线引言](/course-materials/campus-engineering-drawing/figures/img_20261028_113212_zbfflb7c.webp)
 
 #### 相贯线的性质（必背）
 
 > **(1) 共有性**：相贯线是相交形体**表面的共有线**，也是两立体表面的**分界线**。因此，相贯线的点是形体表面的**共有点**和两立体表面的**分界点**。  
 > **(2) 封闭性**：相贯线**一般是封闭的空间曲线**，特殊情况下为**平面曲线或直线**。
 
-![相贯线的性质](/course-materials/campus-engineering-drawing/figures/img_20261028_113214_bdblknxe.png)
+![相贯线的性质](/course-materials/campus-engineering-drawing/figures/img_20261028_113214_bdblknxe.webp)
 
 **形体相交的三种形式**：
 
@@ -604,7 +604,7 @@ sources:
 | (b) **平面体**与**曲面体**相交 | 重点 |
 | (c) **曲面体**与**曲面体**相交 | 重点 |
 
-![截交线 vs 相贯线](/course-materials/campus-engineering-drawing/figures/img_20261028_113114_8w5f9c70.png)
+![截交线 vs 相贯线](/course-materials/campus-engineering-drawing/figures/img_20261028_113114_8w5f9c70.webp)
 
 相贯线与截交线都具有共有性和封闭性：截交线是截平面与立体表面的共有线，相贯线是两立体表面的共有线。求法也相近：先找共有点，再连线并检查。
 
@@ -616,7 +616,7 @@ sources:
 > 相贯线每段平面曲线是**平面体上某一棱面与曲面的截交线**。  
 > **两段截交线的交点称为结合点，它是平面体的棱线与曲面体表面的交点。**
 
-![平面立体与曲面立体的交线](/course-materials/campus-engineering-drawing/figures/img_20261028_113215_aiflgsdg.png)
+![平面立体与曲面立体的交线](/course-materials/campus-engineering-drawing/figures/img_20261028_113215_aiflgsdg.webp)
 
 **因此，求平面体与曲面立体表面的交线可以归结为两个基本问题**：
 
@@ -629,7 +629,7 @@ sources:
 
 #### 例 5-14：四棱柱与圆锥的相贯线
 
-![例5-14 求四棱柱与圆锥的相贯线](/course-materials/campus-engineering-drawing/figures/img_20261028_113217_j2c26xjj.png)
+![例5-14 求四棱柱与圆锥的相贯线](/course-materials/campus-engineering-drawing/figures/img_20261028_113217_j2c26xjj.webp)
 
 **作图步骤**：
 
@@ -641,11 +641,11 @@ sources:
 
 #### 例 3-21：三棱柱与半球的相贯线
 
-![例3-21 三棱柱与半球的相贯线](/course-materials/campus-engineering-drawing/figures/img_20261028_113218_9yd7ir6l.png)
+![例3-21 三棱柱与半球的相贯线](/course-materials/campus-engineering-drawing/figures/img_20261028_113218_9yd7ir6l.webp)
 
 #### 圆柱、圆筒穿孔
 
-![圆柱、圆筒穿孔](/course-materials/campus-engineering-drawing/figures/img_20261028_113220_rgcbr9oq.png)
+![圆柱、圆筒穿孔](/course-materials/campus-engineering-drawing/figures/img_20261028_113220_rgcbr9oq.webp)
 
 > **重要观念转换**：
 > **「孔」= 负的实体**。圆筒穿孔、圆柱开孔，本质上和"两个实体相贯" **完全一样**，  
@@ -667,7 +667,7 @@ sources:
 > (2) 两曲面立体的交线**一般是闭合空间曲线**；  
 > (3) 交线的形状取决于两曲面的**形状、大小及它们的相对位置**。
 
-![两曲面立体相交的交线性质](/course-materials/campus-engineering-drawing/figures/img_20261028_113221_l5wzxijr.png)
+![两曲面立体相交的交线性质](/course-materials/campus-engineering-drawing/figures/img_20261028_113221_l5wzxijr.webp)
 
 > **求两曲面立体交线可归结为求两相交立体表面上的一系列共有点的问题**，具体方法有**表面取点法**和**辅助平面法**。
 
@@ -676,7 +676,7 @@ sources:
 > **当相交两形体表面中的某一形体表面在某一投影面有积聚投影时，其相贯线在该投影面上的投影也一定与此形体的投影重合。**  
 > 这样，可将此相贯线投影作为**另一相交形体表面上的点**进行作图，以求出其另外的投影。
 
-![表面取点法的原理](/course-materials/campus-engineering-drawing/figures/img_20261028_113223_lns1hy2v.png)
+![表面取点法的原理](/course-materials/campus-engineering-drawing/figures/img_20261028_113223_lns1hy2v.webp)
 
 > **要点**：
 > **有积聚 → 相贯线的一投影现成"白送" → 拿它当"已知条件"去求另两个投影。**  
@@ -684,7 +684,7 @@ sources:
 
 ##### 例 3-22：求两圆柱的交线
 
-![例3-22 求两圆柱的交线](/course-materials/campus-engineering-drawing/figures/img_20261028_113224_2eg6bz2u.png)
+![例3-22 求两圆柱的交线](/course-materials/campus-engineering-drawing/figures/img_20261028_113224_2eg6bz2u.webp)
 
 **空间及投影分析**：
 两圆柱轴线**垂直相交**且同时**平行于正立投影面**。因而两圆柱轴线分别垂直于水平和侧立投影面：
@@ -702,9 +702,9 @@ sources:
 
 ##### 例 3-23 / 3-24：圆柱上开孔、立方体开两垂直圆柱孔
 
-![例3-23 圆柱上开圆柱孔](/course-materials/campus-engineering-drawing/figures/img_20261028_113602_tiom9d33.png)
+![例3-23 圆柱上开圆柱孔](/course-materials/campus-engineering-drawing/figures/img_20261028_113602_tiom9d33.webp)
 
-![例3-24 立方体中开两垂直圆柱孔](/course-materials/campus-engineering-drawing/figures/img_20261028_113227_wbb0hxt5.png)
+![例3-24 立方体中开两垂直圆柱孔](/course-materials/campus-engineering-drawing/figures/img_20261028_113227_wbb0hxt5.webp)
 
 > **三题合一**：
 > 
@@ -715,7 +715,7 @@ sources:
 > **作法完全一样！**因为"孔"只是"内表面"，而相贯线只关心**表面在哪里相交**。  
 > 记住课件那句： **圆柱上开孔，或两圆柱孔相交，其作图方法完全一样。**
 
-![开孔圆柱的相贯线](/course-materials/campus-engineering-drawing/figures/img_20261028_113604_9lxd2t59.png)
+![开孔圆柱的相贯线](/course-materials/campus-engineering-drawing/figures/img_20261028_113604_9lxd2t59.webp)
 
 > **提醒（画图规范，课件 p82-83 强调）**：
 > **在两体相交区域内，一般不应有圆柱体轮廓线的投影！**  
@@ -728,9 +728,9 @@ sources:
 
 > 当两圆柱的轴线**垂直相交**时，其相贯线的形状会随着**两圆柱直径的变化**而变化， **交线向大圆柱一侧弯**。
 
-![相贯线的变化趋势（一）](/course-materials/campus-engineering-drawing/figures/img_20261028_113606_qyr3ae1w.png)
+![相贯线的变化趋势（一）](/course-materials/campus-engineering-drawing/figures/img_20261028_113606_qyr3ae1w.webp)
 
-![相贯线变化趋势](/course-materials/campus-engineering-drawing/figures/img_20261028_113121_xdaejqxi.png)
+![相贯线变化趋势](/course-materials/campus-engineering-drawing/figures/img_20261028_113121_xdaejqxi.webp)
 
 | 情况 | 相贯线形状 |
 | --- | --- |
@@ -744,9 +744,9 @@ sources:
 
 #### 2. 两圆柱轴线垂直交叉 —— 交线随相对位置变化
 
-![两圆柱垂直交叉的相贯线（1）](/course-materials/campus-engineering-drawing/figures/img_20261028_113608_f80f9pxs.png)
+![两圆柱垂直交叉的相贯线（1）](/course-materials/campus-engineering-drawing/figures/img_20261028_113608_f80f9pxs.webp)
 
-![两圆柱垂直交叉的相贯线（2）](/course-materials/campus-engineering-drawing/figures/img_20261028_113610_uvxl4bw5.png)
+![两圆柱垂直交叉的相贯线（2）](/course-materials/campus-engineering-drawing/figures/img_20261028_113610_uvxl4bw5.webp)
 
 > 当两圆柱轴线**垂直交叉** （不相交）时，它们的相贯线随着两圆柱**相对位置**的变化而变化。
 
@@ -754,7 +754,7 @@ sources:
 
 > 当两个回转立体的**轴线共线（即同轴线）且相交**时，其相贯线是**相交两回转面的公共纬圆**。
 
-![同轴线相交的回转体相交](/course-materials/campus-engineering-drawing/figures/img_20261028_113612_8gkp5bf9.png)
+![同轴线相交的回转体相交](/course-materials/campus-engineering-drawing/figures/img_20261028_113612_8gkp5bf9.webp)
 
 > **等径圆柱相贯的特殊情况**：
 > **同轴 → 相贯线 = 纬圆（而且投影直接是圆）**。  
@@ -765,12 +765,12 @@ sources:
 
 #### 1. 内形交线 vs 外形交线
 
-![例：补全主视图（内外交线）](/course-materials/campus-engineering-drawing/figures/img_20261028_113614_otdr0yzm.png)
+![例：补全主视图（内外交线）](/course-materials/campus-engineering-drawing/figures/img_20261028_113614_otdr0yzm.webp)
 
 > -  **外形交线**：两外表面相贯 / 一内表面和一外表面相贯；
 > -  **内形交线**：两内表面相贯。
 
-![小结：内外表面相贯方法相同](/course-materials/campus-engineering-drawing/figures/img_20261028_113615_jxhabgml.png)
+![小结：内外表面相贯方法相同](/course-materials/campus-engineering-drawing/figures/img_20261028_113615_jxhabgml.webp)
 
 > **课件小结原话**：**无论是两外表面相贯，还是一内表面和一外表面相贯，或者两内表面相贯，求相贯线的方法和思路都是相同的。**  
 > 所以**别被"孔"吓到**，把它当成实体照样求。
@@ -785,17 +785,17 @@ sources:
 > (1) 对相交部分，分别求出两相交立体的相贯线及**各段相贯线的分界点**；  
 > (2) 综合起来成为整体的相贯线。
 
-![多个基本体相交](/course-materials/campus-engineering-drawing/figures/img_20261028_113617_d72unbyp.png)
+![多个基本体相交](/course-materials/campus-engineering-drawing/figures/img_20261028_113617_d72unbyp.webp)
 
 > **多个基本体相交时，其交线由基本立体间的各段交线组合而成。在求解相贯线时，既要分别求出各段交线，又要求出各段交线的分界点。**
 
-![例3-25 求形体的相贯线](/course-materials/campus-engineering-drawing/figures/img_20261028_113619_f07qnerx.png)
+![例3-25 求形体的相贯线](/course-materials/campus-engineering-drawing/figures/img_20261028_113619_f07qnerx.webp)
 
 > **分界点怎么求？—— 三面共点**  
 > 课件 p72 特别指出： **「作图时要抓住一个关键点，相贯线汇交于这一点」**，这就是**三面共点**：
 > **三个立体表面共同通过的那一个点**，它同时属于两两之间的两条相贯线 —— 所以两条相贯线在那里"汇合"。
 
-![三面共点](/course-materials/campus-engineering-drawing/figures/img_20261028_113621_dwozcoy7.png)
+![三面共点](/course-materials/campus-engineering-drawing/figures/img_20261028_113621_dwozcoy7.webp)
 
 #### 3. 例 5-19：求组合体相贯线（综合大例题）
 
@@ -804,7 +804,7 @@ sources:
 > (2) 长方体 E 与圆柱 B 相交 → 交线为**两条直线**；  
 > (3) 半圆柱 D 与圆柱 B 的轴线**垂直相交** → 交线为**曲线**。
 
-![例5-19 求组合体相贯线（分析）](/course-materials/campus-engineering-drawing/figures/img_20261028_113624_htqje2we.png)
+![例5-19 求组合体相贯线（分析）](/course-materials/campus-engineering-drawing/figures/img_20261028_113624_htqje2we.webp)
 
 **作图步骤**：
 
@@ -816,7 +816,7 @@ sources:
 6. 依次光滑连接相贯线上各点；
 7. 连线并判断可见性，最后完成轮廓线的投影。
 
-![例5-19 求组合体相贯线（作图）](/course-materials/campus-engineering-drawing/figures/img_20261028_113626_88e8fxgp.png)
+![例5-19 求组合体相贯线（作图）](/course-materials/campus-engineering-drawing/figures/img_20261028_113626_88e8fxgp.webp)
 
 > **这道题为什么是"综合题"**：它把本章**所有工具**都用了一遍 ——  
 > 同轴球∩柱（纬圆）、平面体∩柱（直线）、柱∩柱正交（曲线）。  
@@ -824,9 +824,9 @@ sources:
 
 #### 4. 补充例题
 
-![例：求主视图（相切处无线）](/course-materials/campus-engineering-drawing/figures/img_20261028_113246_cw9dxese.png)
+![例：求主视图（相切处无线）](/course-materials/campus-engineering-drawing/figures/img_20261028_113246_cw9dxese.webp)
 
-![例：求主视图](/course-materials/campus-engineering-drawing/figures/img_20261028_113628_9n2cba8h.png)
+![例：求主视图](/course-materials/campus-engineering-drawing/figures/img_20261028_113628_9n2cba8h.webp)
 
 > **课件 p75 标注了两个大坑**：
 > 

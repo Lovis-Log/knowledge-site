@@ -311,7 +311,7 @@ The intuition is direct: **an inverse is the matrix that performs the step backw
 
 **1. For the example, write the multiplier of the second elimination step and explain why it is that value.**
 
-Reference answer: The multiplier is $2$. The step must clear the $y$-entry in row three; the current pivot is the $2$ in position $(2,2)$, and the entry to clear is $4$. The multiplier is "entry to clear ÷ pivot", so $4/2=2$: row three minus twice row two,
+Reference answer: The multiplier is $2$. The step must clear the $y$-entry in row three; the current pivot is the $2$ in position $(2,2)$, and the entry to clear is $4$. The multiplier is "entry to clear ÷ pivot", so $\dfrac{4}{2}=2$: row three minus twice row two,
 $$
 [0,4,1]-2[0,2,-2]=[0,0,5],
 $$

@@ -179,7 +179,7 @@ The echelon form $U$ is enough, but it can be cleaned further into **reduced row
 For this example:
 
 - $R_1\leftarrow R_1-R_2$: row one becomes $[1,2,0,-2]$;
-- $R_2\leftarrow R_2/2$: row two becomes $[0,0,1,2]$.
+- $R_2\leftarrow \dfrac{R_2}{2}$: row two becomes $[0,0,1,2]$.
 
 $$
 R=

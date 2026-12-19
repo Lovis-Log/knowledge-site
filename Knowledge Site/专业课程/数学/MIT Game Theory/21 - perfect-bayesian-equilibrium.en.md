@@ -42,14 +42,14 @@ The first half also closes the auction block with a VCG example on two items, wh
 | 23:18 | A small change: two entry methods in one information set |
 | 28:03 | Why it fails: no proper subgame, so no bite |
 | 29:55 | The application game: what an optional essay actually screens |
-| 31:52 | Nature draws the type: passionate $P$ or not $N$, each with probability $1/2$ |
+| 31:52 | Nature draws the type: passionate $P$ or not $N$, each with probability $\dfrac{1}{2}$ |
 | 35:03 | The school sees only whether an essay arrived, giving two information sets |
 | 41:19 | Candidate pooling equilibrium: both types submit |
-| 47:38 | With no essay the belief is $0/0$, hence undefined |
+| 47:38 | With no essay the belief is $\dfrac{0}{0}$, hence undefined |
 | 51:58 | Conclusion: beliefs must be part of the equilibrium |
 | 53:30 | Defining an assessment: strategy profile plus belief system |
 | 59:14 | Sequential rationality: optimal at every information set |
-| 1:03:18 | Rejection must be credible, which requires $p\le 2/5$ |
+| 1:03:18 | Rejection must be credible, which requires $p\le \dfrac{2}{5}$ |
 | 1:07:05 | Separating equilibrium: the passionate submit, the rest do not |
 | 1:14:30 | Existence of the separating equilibrium requires $1\le c\le 2$ |
 
@@ -184,7 +184,7 @@ An applicant and a school. The applicant has private information about **how ent
 
 The school's preference is simple: **it wants to admit $t_P$ and not $t_N$**.
 
-Timing: nature draws the type, $P$ and $N$ with probability $1/2$ each; the applicant observes her type and decides whether to submit the optional essay; the school observes "essay" or "no essay" and decides to admit ($A$) or reject ($R$).
+Timing: nature draws the type, $P$ and $N$ with probability $\dfrac{1}{2}$ each; the applicant observes her type and decides whether to submit the optional essay; the school observes "essay" or "no essay" and decides to admit ($A$) or reject ($R$).
 
 Payoffs: the school gets 3 from admitting a passionate student, $-2$ from admitting an unenthusiastic one, and 0 from rejecting. The student, if admitted, gets 2 when passionate and 1 when not; 0 if rejected; and pays a cost $c$ for the essay regardless of the outcome.
 
@@ -221,7 +221,7 @@ Check beliefs first. On seeing an essay, Bayes' rule gives
 $$
 \Pr(t_P\mid\text{essay})
 =\frac{\Pr(t_P\cap\text{essay})}{\Pr(\text{essay})}
-=\frac{1/2}{1/2+1/2}=\frac12 .
+=\frac{\frac{1}{2}}{\frac{1}{2}+\frac{1}{2}}=\frac12 .
 $$
 
 Because both types submit, the essay event screens nothing and the posterior equals the prior.
@@ -247,17 +247,17 @@ Because whether "reject" is credible depends entirely on this undefined belief.
 - If the school believes a student without an essay is probably $t_P$, rejecting her means giving up a student worth 3, which is not optimal — so "no essay means rejection" is not credible.
 - If the school believes such a student is probably $t_N$, rejecting is exactly right — the threat is credible.
 
-The dividing line, though, is not $1/2$: with payoffs $3$ and $-2$ the threshold comes out at $p\le 2/5$, as the next section derives; "probably $t_N$" ($p<1/2$) is not enough, and $p$ has to fall below $2/5$.
+The dividing line, though, is not $\dfrac{1}{2}$: with payoffs $3$ and $-2$ the threshold comes out at $p\le \dfrac{2}{5}$, as the next section derives; "probably $t_N$" ($p<\dfrac{1}{2}$) is not enough, and $p$ has to fall below $\dfrac{2}{5}$.
 
 Ball says this is precisely the point he wants to convey: **the situation is genuinely murky**. Several beliefs are defensible, and credibility depends on which one is chosen.
 
 So the way out is not to find a cleverer application of Bayes' rule, but to concede that **beliefs themselves must be part of the equilibrium**. It is not enough to write down strategies; one must also write down what is believed at each information set.
 
-This also explains why the classroom produced several reasonable answers to "what should the school believe here" — the prior of $1/2$, the view that anyone skipping the essay cannot be keen, or a story about the applicant being busy preparing for an exam and therefore keener. Bayes' rule cannot rule any of them out; extra principles are needed, and supplying those principles is exactly what the dozen competing definitions attempt. This course chooses to impose **no restriction** for now.
+This also explains why the classroom produced several reasonable answers to "what should the school believe here" — the prior of $\dfrac{1}{2}$, the view that anyone skipping the essay cannot be keen, or a story about the applicant being busy preparing for an exam and therefore keener. Bayes' rule cannot rule any of them out; extra principles are needed, and supplying those principles is exactly what the dozen competing definitions attempt. This course chooses to impose **no restriction** for now.
 
 ### Adding the belief
 
-The equilibrium becomes: both types submit; the school admits on an essay and rejects otherwise; the belief on seeing an essay is $1/2$; the belief on seeing no essay is $p$ (the probability of being passionate), with $1-p$ for unenthusiastic.
+The equilibrium becomes: both types submit; the school admits on an essay and rejects otherwise; the belief on seeing an essay is $\dfrac{1}{2}$; the belief on seeing no essay is $p$ (the probability of being passionate), with $1-p$ for unenthusiastic.
 
 $p$ is unconstrained by Bayes' rule but constrained by **sequential rationality**. At the "no essay" information set the school must choose reject, which pays 0, over admit, which pays
 
@@ -271,7 +271,7 @@ $$
 0\ \ge\ 5p-2\quad\Longrightarrow\quad p\le \tfrac25 .
 $$
 
-So for any $p\le 2/5$ — with $c<1$ still in force, so that both types want to submit — this is a perfect Bayesian equilibrium. Ball's phrasing: we have constructed a **family** of equilibria — same strategies, with the belief varying continuously over an interval.
+So for any $p\le \dfrac{2}{5}$ — with $c<1$ still in force, so that both types want to submit — this is a perfect Bayesian equilibrium. Ball's phrasing: we have constructed a **family** of equilibria — same strategies, with the belief varying continuously over an interval.
 
 ![The school's expected payoff from admitting, 5p − 2, rises with the belief p and crosses zero at p = 2/5; rejection is sequentially rational only when p does not exceed 2/5, while the pooling equilibrium's p = 1/2 sits in the acceptance region](/images/perfect-bayesian-equilibrium-credibility-en.svg)
 
@@ -285,7 +285,7 @@ Now drop the restriction on $c$ and ask when the essay can **separate** the two 
 
 Candidate: the passionate submit, the unenthusiastic do not.
 
-Under this strategy both information sets are on the equilibrium path (each is reached with positive probability), so Bayes' rule applies on both sides and there is no $0/0$.
+Under this strategy both information sets are on the equilibrium path (each is reached with positive probability), so Bayes' rule applies on both sides and there is no $\dfrac{0}{0}$.
 
 - On seeing an essay: only a passionate student could have sent it, so the belief is $(1,0)$.
 - On seeing no essay: only an unenthusiastic student could have skipped it, so the belief is $(0,1)$.
@@ -336,7 +336,7 @@ Singleton information sets need no belief — there is only one possible node, s
 
 A belief is a distribution **over the nodes inside that information set**; it cannot put positive probability on nodes outside it. That looks obvious, but it is what makes the belief a legitimate conditional distribution.
 
-In the application game, the student has two information sets ($t_P$, $t_N$), both singletons, so the student needs no beliefs; the school has two information sets, each with two nodes, so it needs two beliefs. That is why the entire analysis turns on just two numbers, $p$ and $1/2$.
+In the application game, the student has two information sets ($t_P$, $t_N$), both singletons, so the student needs no beliefs; the school has two information sets, each with two nodes, so it needs two beliefs. That is why the entire analysis turns on just two numbers, $p$ and $\dfrac{1}{2}$.
 
 ### The two conditions
 
@@ -361,8 +361,8 @@ Ball says the mathematical statement is longer and more confusing, so he states 
 
 Looking back at the two examples, the division of labour is clear:
 
-- **Belief consistency** handles "what can be computed must be computed". In the pooling equilibrium the posterior on an essay must be $1/2$, not an arbitrary $0.9$.
-- **Sequential rationality** handles "where it cannot be computed, it must still make sense". In the pooling equilibrium the posterior on no essay is free, but not free enough to make rejection a dominated action — hence $p\le 2/5$.
+- **Belief consistency** handles "what can be computed must be computed". In the pooling equilibrium the posterior on an essay must be $\dfrac{1}{2}$, not an arbitrary $0.9$.
+- **Sequential rationality** handles "where it cannot be computed, it must still make sense". In the pooling equilibrium the posterior on no essay is free, but not free enough to make rejection a dominated action — hence $p\le \dfrac{2}{5}$.
 
 Together they exclude incredible threats: a threat is credible only if there exists a belief under which carrying it out is optimal. That is what subgame perfection was trying to do, restated in a form that survives incomplete information.
 
@@ -371,9 +371,9 @@ Together they exclude incredible threats: a threat is credible only if there exi
 1. In the two-item VCG example, the efficient allocation maximises the sum of reports ($5+6=11$), payments equal externalities ($t_1=7-6=1$, $t_2=8-5=3$), and payments are never negative.
 2. Four boxes correspond to four concepts: Nash, subgame perfect Nash, Bayes-Nash, perfect Bayesian. The fourth remains contested, and the course presents only the classical definition.
 3. Subgame perfection relies on being able to cut out proper subgames. Once one information set spans several nodes, no subgame can be cut, the requirement collapses to "the whole thing is Nash", and incredible threats survive.
-4. In the application game, whether "no essay means rejection" is credible depends on the school's belief at a zero-probability information set, where Bayes' rule returns $0/0$. Beliefs therefore have to be part of the equilibrium.
+4. In the application game, whether "no essay means rejection" is credible depends on the school's belief at a zero-probability information set, where Bayes' rule returns $\dfrac{0}{0}$. Beliefs therefore have to be part of the equilibrium.
 5. A perfect Bayesian equilibrium is an assessment — strategies plus a belief system — satisfying belief consistency (Bayes' rule at positive-probability information sets) and sequential rationality (optimal at every information set given beliefs).
-6. The pooling equilibrium requires $p\le 2/5$; the separating equilibrium requires $1\le c\le 2$. Too cheap an essay and everyone writes it (no signal); too expensive and even the passionate stay away.
+6. The pooling equilibrium requires $p\le \dfrac{2}{5}$; the separating equilibrium requires $1\le c\le 2$. Too cheap an essay and everyone writes it (no signal); too expensive and even the passionate stay away.
 
 ## Check your understanding
 
@@ -387,11 +387,11 @@ Because a subgame must start at a single node and must not split an information 
 
 **3. In the pooling equilibrium, why can't Bayes' rule compute the belief at the "no essay" information set?**
 
-Because under that equilibrium both types submit, so the event "no essay" has probability zero. Bayes' rule reads $\Pr(A\mid B)=\Pr(A\cap B)/\Pr(B)$, undefined when the denominator is zero. This is not a computational inconvenience: conditional probability is simply not defined for zero-probability events.
+Because under that equilibrium both types submit, so the event "no essay" has probability zero. Bayes' rule reads $\Pr(A\mid B)=\Pr\dfrac{A\cap B}{\Pr(B)}$, undefined when the denominator is zero. This is not a computational inconvenience: conditional probability is simply not defined for zero-probability events.
 
-**4. Why does the pooling equilibrium require $p\le 2/5$ rather than allowing any $p$?**
+**4. Why does the pooling equilibrium require $p\le \dfrac{2}{5}$ rather than allowing any $p$?**
 
-Because the school must choose rejection at the "no essay" information set. Rejection pays 0; admission pays $3p-2(1-p)=5p-2$. Rejection is optimal when $0\ge 5p-2$, i.e. $p\le 2/5$. The belief is unconstrained by Bayes' rule but constrained by sequential rationality: if $p$ were larger the school would rather admit, so "no essay means rejection" would not be credible and the equilibrium would fail.
+Because the school must choose rejection at the "no essay" information set. Rejection pays 0; admission pays $3p-2(1-p)=5p-2$. Rejection is optimal when $0\ge 5p-2$, i.e. $p\le \dfrac{2}{5}$. The belief is unconstrained by Bayes' rule but constrained by sequential rationality: if $p$ were larger the school would rather admit, so "no essay means rejection" would not be credible and the equilibrium would fail.
 
 **5. Why is the separating equilibrium's range $1\le c\le 2$, and what failure does each boundary represent?**
 

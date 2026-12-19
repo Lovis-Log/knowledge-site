@@ -54,9 +54,9 @@ $$
 
 ### $a_n=(-1)^n$ 发散
 
-这个数列在 $-1$ 与 $1$ 之间来回跳。它不收敛，因为找不到一个 $a$ 能让所有足够靠后的项都靠近它：无论 $a$ 取什么，$\varepsilon=1/2$ 的邻域都装不下 $-1$ 和 $1$ 两个值，而这两类项在任意长的尾巴里都反复出现。
+这个数列在 $-1$ 与 $1$ 之间来回跳。它不收敛，因为找不到一个 $a$ 能让所有足够靠后的项都靠近它：无论 $a$ 取什么，$\varepsilon=\dfrac{1}{2}$ 的邻域都装不下 $-1$ 和 $1$ 两个值，而这两类项在任意长的尾巴里都反复出现。
 
-严格写法：若 $a_n\to a$，取 $\varepsilon=1/2$，存在 $N$。取偶数 $n\ge N$，则 $|1-a|<1/2$；取奇数 $m\ge N$，则 $|-1-a|<1/2$。于是
+严格写法：若 $a_n\to a$，取 $\varepsilon=\dfrac{1}{2}$，存在 $N$。取偶数 $n\ge N$，则 $|1-a|<\dfrac{1}{2}$；取奇数 $m\ge N$，则 $|-1-a|<\dfrac{1}{2}$。于是
 
 $$
 2=|1-(-1)|\le|1-a|+|a-(-1)|<\frac12+\frac12=1,
@@ -64,15 +64,15 @@ $$
 
 矛盾。
 
-### $a_n=1/n\to0$
+### $a_n=\dfrac{1}{n}\to0$
 
-给定 $\varepsilon>0$，由阿基米德性质取 $N\in\mathbb N$ 使 $N>1/\varepsilon$，即 $1/N<\varepsilon$。则当 $n\ge N$ 时，
+给定 $\varepsilon>0$，由阿基米德性质取 $N\in\mathbb N$ 使 $N>\dfrac{1}{\varepsilon}$，即 $\dfrac{1}{N}<\varepsilon$。则当 $n\ge N$ 时，
 
 $$
 \left|\frac1n-0\right|=\frac1n\le\frac1N<\varepsilon .
 $$
 
-所以 $1/n\to0$。这个例子展示了标准套路：**先用阿基米德性质把 $N$ 造出来，再验证**。
+所以 $\dfrac{1}{n}\to0$。这个例子展示了标准套路：**先用阿基米德性质把 $N$ 造出来，再验证**。
 
 ### $0.999\ldots=1$
 
@@ -82,7 +82,7 @@ $$
 a_n=\underbrace{0.999\ldots9}_{n\text{ 个 }9}=1-10^{-n}.
 $$
 
-要证 $a_n\to1$。给定 $\varepsilon>0$，取 $N$ 使 $1/N<\varepsilon$。当 $n\ge N$ 时，
+要证 $a_n\to1$。给定 $\varepsilon>0$，取 $N$ 使 $\dfrac{1}{N}<\varepsilon$。当 $n\ge N$ 时，
 
 $$
 |a_n-1|=10^{-n}\le\frac1n\le\frac1N<\varepsilon .
@@ -127,7 +127,7 @@ $$
 1. $ca_n\to ca$（$c\in\mathbb R$）；
 2. $a_n+b_n\to a+b$；
 3. $a_nb_n\to ab$；
-4. 若所有 $a_n\ne0$ 且 $a\ne0$，则 $1/a_n\to1/a$。
+4. 若所有 $a_n\ne0$ 且 $a\ne0$，则 $\dfrac{1}{a_n}\to1/a$。
 
 课程把 (1)(2) 写成正式证明，(3)(4) 给详细思路。
 
@@ -145,7 +145,7 @@ $$
 
 ### (2) 加法
 
-给定 $\varepsilon>0$。由 $a_n\to a$，存在 $N_a$，使 $n\ge N_a$ 时 $|a_n-a|<\varepsilon/2$；由 $b_n\to b$，存在 $N_b$，使 $n\ge N_b$ 时 $|b_n-b|<\varepsilon/2$。
+给定 $\varepsilon>0$。由 $a_n\to a$，存在 $N_a$，使 $n\ge N_a$ 时 $|a_n-a|<\dfrac{\varepsilon}{2}$；由 $b_n\to b$，存在 $N_b$，使 $n\ge N_b$ 时 $|b_n-b|<\dfrac{\varepsilon}{2}$。
 
 取 $N=\max\{N_a,N_b\}$。当 $n\ge N$ 时两个不等式同时成立，于是
 
@@ -199,7 +199,7 @@ $$
 
 ### (4) 倒数：分母远离零
 
-要证 $1/a_n\to1/a$。先通分：
+要证 $\dfrac{1}{a_n}\to1/a$。先通分：
 
 $$
 \left|\frac1{a_n}-\frac1a\right|
@@ -209,7 +209,7 @@ $$
 
 分子已经会趋于 $0$，麻烦在分母：$|a_n|$ 可能很小，把商放大。所以要证明**充分靠后时 $|a_n|$ 不会太小**。
 
-由 $a\ne0$，有 $|a|/2>0$。因为 $a_n\to a$，存在 $N_1$，使 $n\ge N_1$ 时
+由 $a\ne0$，有 $\dfrac{|a|}{2}>0$。因为 $a_n\to a$，存在 $N_1$，使 $n\ge N_1$ 时
 
 $$
 |a_n-a|<\frac{|a|}{2}.
@@ -226,7 +226,7 @@ $$
 $$
 \left|\frac1{a_n}-\frac1a\right|
 =\frac{|a_n-a|}{|a_n|\,|a|}
-<\frac{|a_n-a|}{(|a|/2)\cdot|a|}
+<\frac{|a_n-a|}{(\frac{|a|}{2})\cdot|a|}
 =\frac{2|a_n-a|}{|a|^2}.
 $$
 
@@ -236,9 +236,9 @@ $$
 \left|\frac1{a_n}-\frac1a\right|<\varepsilon .
 $$
 
-所以 $1/a_n\to1/a$。
+所以 $\dfrac{1}{a_n}\to1/a$。
 
-核心只有一句：**极限非零，所以数列最终被推离零至少 $|a|/2$**。这是所有「除法」论证的共同前提。两条假设的分工也要交代清楚：$a_n\ne0$（对一切 $n$）只用来保证 $1/a_n$ 每一项都有定义；估计里真正用到的是最终成立的下界 $|a_n|>|a|/2$，而它来自 $a\ne0$。
+核心只有一句：**极限非零，所以数列最终被推离零至少 $\dfrac{|a|}{2}$**。这是所有「除法」论证的共同前提。两条假设的分工也要交代清楚：$a_n\ne0$（对一切 $n$）只用来保证 $\dfrac{1}{a_n}$ 每一项都有定义；估计里真正用到的是最终成立的下界 $|a_n|>\dfrac{|a|}{2}$，而它来自 $a\ne0$。
 
 ## 子列
 
@@ -284,7 +284,7 @@ $$
 - $a_n\to a$ 定义为：$\forall\varepsilon>0\ \exists N\ \forall n\ge N$，$|a_n-a|<\varepsilon$；$N$ 可以依赖 $\varepsilon$，不能依赖 $n$。
 - 收敛只约束尾巴，有限个例外无关紧要；极限不必是数列中的某一项。
 - 收敛必有界；有界不一定收敛。
-- 四则运算：数乘换算 $\varepsilon/|c|$；加法各分 $\varepsilon/2$ 并取最大门槛；乘法插入 $ab_n$ 并用有界性；倒数依靠 $|a_n|>|a|/2$。
+- 四则运算：数乘换算 $\varepsilon/|c|$；加法各分 $\dfrac{\varepsilon}{2}$ 并取最大门槛；乘法插入 $ab_n$ 并用有界性；倒数依靠 $|a_n|>\dfrac{|a|}{2}$。
 - 子列由严格递增的指标映射给出；子列保留顺序、不能重复。
 - $a_n\to a$ 等价于所有子列都收敛到 $a$；两个子列极限不同即可判定发散。
 
@@ -296,7 +296,7 @@ $$
 
 **2. 用定义证明 $a_n=\dfrac{2n+1}{n}\to2$。**
 
-参考答案：先化简 $|a_n-2|=\left|\frac{2n+1-2n}{n}\right|=\frac1n$。给定 $\varepsilon>0$，由阿基米德性质取 $N\in\mathbb N$ 使 $N>1/\varepsilon$。当 $n\ge N$ 时，$|a_n-2|=\frac1n\le\frac1N<\varepsilon$。故 $a_n\to2$。
+参考答案：先化简 $|a_n-2|=\left|\frac{2n+1-2n}{n}\right|=\frac1n$。给定 $\varepsilon>0$，由阿基米德性质取 $N\in\mathbb N$ 使 $N>\dfrac{1}{\varepsilon}$。当 $n\ge N$ 时，$|a_n-2|=\frac1n\le\frac1N<\varepsilon$。故 $a_n\to2$。
 
 **3. 证明收敛必有界时，为什么必须把数列切成「前 $N_0-1$ 项」和「尾巴」两段？只用 $\varepsilon=1$ 会漏掉什么？**
 
@@ -304,7 +304,7 @@ $$
 
 **4. 证明乘积极限时，为什么要插入 $ab_n$？为什么必须先证明 $(a_n)$ 有界？**
 
-参考答案：直接估计 $|a_nb_n-ab|$ 时两个因子都在变化，无法分离。插入 $ab_n$ 后拆成 $a_n(b_n-b)+b(a_n-a)$：第一段只有一个变化的因子 $b_n-b$，第二段只有一个变化的因子 $a_n-a$，且 $b$ 是常数。估计第一段时需要 $|a_n|\le C$ 把变化的系数换成常数；有界性正是收敛数列提供的。没有它，第一段的界会随 $n$ 变化，无法统一小于 $\varepsilon/2$。
+参考答案：直接估计 $|a_nb_n-ab|$ 时两个因子都在变化，无法分离。插入 $ab_n$ 后拆成 $a_n(b_n-b)+b(a_n-a)$：第一段只有一个变化的因子 $b_n-b$，第二段只有一个变化的因子 $a_n-a$，且 $b$ 是常数。估计第一段时需要 $|a_n|\le C$ 把变化的系数换成常数；有界性正是收敛数列提供的。没有它，第一段的界会随 $n$ 变化，无法统一小于 $\dfrac{\varepsilon}{2}$。
 
 **5. 若一个数列有两个子列分别收敛到不同的极限，原数列是否收敛？反过来，若存在一个收敛子列，能否推出原数列收敛？**
 

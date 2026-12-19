@@ -64,7 +64,7 @@ Only one motion satisfies that — rotation around a circle. Starting at $1$ wit
 
 Hence the famous identity: after $\pi$ units of time it has gone exactly halfway around, so $e^{i\pi}=-1$.
 
-One point deserves emphasis: **the notation misleads**. Feeding a complex number into an exponential has very little to do with repeated multiplication and not that much to do with the number $e$. What it actually means is substituting the input into the Taylor series for $e^x$. Reading it term by term is fun: each extra factor of $i$ rotates another 90 degrees, the $\pi^n/n!$ terms first grow and then shrink as the factorial takes over, and the whole spiralling sum converges to $-1$.
+One point deserves emphasis: **the notation misleads**. Feeding a complex number into an exponential has very little to do with repeated multiplication and not that much to do with the number $e$. What it actually means is substituting the input into the Taylor series for $e^x$. Reading it term by term is fun: each extra factor of $i$ rotates another 90 degrees, the $\dfrac{\pi^n}{n!}$ terms first grow and then shrink as the factorial takes over, and the whole spiralling sum converges to $-1$.
 
 Still, nothing in that infinite polynomial makes it obvious that varying $t$ walks around a unit circle. That is exactly why **the "its own derivative" property is more useful than the computation**.
 
@@ -242,7 +242,7 @@ Reference answer: no. Purely imaginary $s$ produces complex-valued solutions $e^
 
 **5. Why does damping push the roots off the imaginary axis, and why does strong damping put them back on the real axis?**
 
-Reference answer: the damping term contributes $\mu s$ to the polynomial, reducing the discriminant. While the discriminant stays negative the roots form a conjugate pair with real part $-\mu/(2m)<0$, so the motion oscillates and decays — the roots move from the imaginary axis into the left half-plane. Once damping is large enough that the discriminant is non-negative, the roots become two negative real numbers, the imaginary part disappears, and the motion is pure decay without oscillation, which is overdamping. In every case the roots stay in the left half-plane, reflecting energy loss.
+Reference answer: the damping term contributes $\mu s$ to the polynomial, reducing the discriminant. While the discriminant stays negative the roots form a conjugate pair with real part $-\dfrac{\mu}{2m}<0$, so the motion oscillates and decays — the roots move from the imaginary axis into the left half-plane. Once damping is large enough that the discriminant is non-negative, the roots become two negative real numbers, the imaginary part disappears, and the motion is pure decay without oscillation, which is overdamping. In every case the roots stay in the left half-plane, reflecting energy loss.
 
 ## How it connects
 

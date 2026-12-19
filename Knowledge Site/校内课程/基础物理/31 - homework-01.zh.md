@@ -18,7 +18,7 @@ sources: [{"kind": "article", "title": "1 质点运动学习题.pdf", "url": "ht
 
 质点沿轨道 $AB$ 作曲线运动，速率逐渐减小，图中哪一种情况正确地表示了质点在 $C$ 处的加速度？
 
-![四种加速度方向](/course-materials/campus-basic-physics/figures/31-01.png)
+![四种加速度方向](/course-materials/campus-basic-physics/figures/31-01.webp)
 
 四种情况 (A)–(D) 如题图所示。
 
@@ -57,7 +57,7 @@ $$
 
 <!-- homework-topic: 圆周运动半周期内的位移与路程 -->
 
-一质点的运动方程是 $\vec r=R\cos\omega t\,\vec i+R\sin\omega t\,\vec j$，$R$、$\omega$ 为正常数。从 $t=\pi/\omega$ 到 $t=2\pi/\omega$ 时间内：
+一质点的运动方程是 $\vec r=R\cos\omega t\,\vec i+R\sin\omega t\,\vec j$，$R$、$\omega$ 为正常数。从 $t=\dfrac{\pi}{\omega}$ 到 $t=\dfrac{2\pi}{\omega}$ 时间内：
 
 （1）该质点的位移是
 
@@ -69,12 +69,12 @@ $$
 
 **答案：（1）B；（2）B。**
 
-**解：** （1）$t_1=\pi/\omega$ 时 $\vec r_1=-R\vec i$，$t_2=2\pi/\omega$ 时 $\vec r_2=R\vec i$，所以
+**解：** （1）$t_1=\dfrac{\pi}{\omega}$ 时 $\vec r_1=-R\vec i$，$t_2=\dfrac{2\pi}{\omega}$ 时 $\vec r_2=R\vec i$，所以
 $$
 \Delta\vec r=\vec r_2-\vec r_1=2R\vec i.
 $$
 
-（2）运动轨迹是半径为 $R$ 的圆，$\Delta t=\pi/\omega$ 恰为半个周期，路程为半个圆周：
+（2）运动轨迹是半径为 $R$ 的圆，$\Delta t=\dfrac{\pi}{\omega}$ 恰为半个周期，路程为半个圆周：
 $$
 s=\pi R.
 $$
@@ -86,12 +86,12 @@ $$
 
 一细直杆 $AB$，竖直靠在墙壁上，$B$ 端沿水平方向以速度 $\vec v$ 滑离墙壁，则当细杆运动到图示位置时，细杆中点 $C$ 的速度
 
-（A）大小为 $v/2$，方向与 $B$ 端运动方向相同；
-（B）大小为 $v/2$，方向与 $A$ 端运动方向相同；
-（C）大小为 $v/2$，方向沿杆身方向；
-（D）大小为 $v/(2\cos\theta)$，方向与水平方向成 $\theta$ 角。
+（A）大小为 $\dfrac{v}{2}$，方向与 $B$ 端运动方向相同；
+（B）大小为 $\dfrac{v}{2}$，方向与 $A$ 端运动方向相同；
+（C）大小为 $\dfrac{v}{2}$，方向沿杆身方向；
+（D）大小为 $\dfrac{v}{2\cos\theta}$，方向与水平方向成 $\theta$ 角。
 
-![细杆靠墙下滑](/course-materials/campus-basic-physics/figures/31-02.png)
+![细杆靠墙下滑](/course-materials/campus-basic-physics/figures/31-02.webp)
 
 **答案：D**
 
@@ -167,7 +167,7 @@ $$
 $$
 a_{\mathrm{n}}=g\cos30^\circ=\frac{\sqrt3}{2}g .
 $$
-由 $a_{\mathrm{n}}=v^{2}/\rho$ 得
+由 $a_{\mathrm{n}}=\dfrac{v^{2}}{\rho}$ 得
 $$
 \rho=\frac{v^{2}}{a_{\mathrm{n}}}
 =\frac{2v^{2}}{\sqrt3\,g}.
@@ -345,11 +345,11 @@ $$
 $$
 x_{\max}=\frac{v_0}{K}.
 $$
-由 $v=v_0e^{-Kt}$ 得 $e^{-Kt}=v/v_0$，故
+由 $v=v_0e^{-Kt}$ 得 $e^{-Kt}=\dfrac{v}{v_0}$，故
 $$
 \frac{x}{x_{\max}}=1-\frac{v}{v_0}.
 $$
-代入 $v=v_0/n$：
+代入 $v=\dfrac{v_0}{n}$：
 $$
 \frac{x}{x_{\max}}=1-\frac1n .
 $$
@@ -450,11 +450,11 @@ $$
 
 **答案：$x=\dfrac{v_0}{ud}y^{2}$，轨迹为抛物线。**
 
-**解：** 以出发点为原点，垂直河岸方向为 $y$ 轴，沿河方向为 $x$ 轴。到达河心前 $0\le y\le d/2$，流速
+**解：** 以出发点为原点，垂直河岸方向为 $y$ 轴，沿河方向为 $x$ 轴。到达河心前 $0\le y\le \dfrac{d}{2}$，流速
 $$
 v_{\text{w}}=ky .
 $$
-在河心 $y=d/2$ 处 $v_{\text{w}}=v_0$，故
+在河心 $y=\dfrac{d}{2}$ 处 $v_{\text{w}}=v_0$，故
 $$
 k=\frac{2v_0}{d},\qquad
 v_{\text{w}}=\frac{2v_0}{d}y .
@@ -473,7 +473,7 @@ $$
 $$
 x=\frac{v_0}{ud}y^{2}.
 $$
-这是开口沿 $x$ 轴方向的抛物线。到达河心时 $y=d/2$，$x=\dfrac{v_0d}{4u}$。
+这是开口沿 $x$ 轴方向的抛物线。到达河心时 $y=\dfrac{d}{2}$，$x=\dfrac{v_0d}{4u}$。
 
 若继续划向对岸，河心处的流速连续，轨迹切线连续。过河心后流速改为 $v_{\mathrm w}=\dfrac{2v_0}{d}(d-y)$，以河心 $\left(y=\dfrac d2,\ x=\dfrac{v_0d}{4u}\right)$ 为新的起点积分：
 

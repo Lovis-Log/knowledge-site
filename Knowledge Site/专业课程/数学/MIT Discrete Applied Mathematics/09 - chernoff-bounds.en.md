@@ -16,9 +16,9 @@ sources:
 
 ## What this lecture is for
 
-The previous lecture bounded the failure probability of a randomized algorithm by $18/n$ using Chebyshev. Driving that below $10^{-10}$ requires $10^{11}$ repetitions — infeasible in practice.
+The previous lecture bounded the failure probability of a randomized algorithm by $\dfrac{18}{n}$ using Chebyshev. Driving that below $10^{-10}$ requires $10^{11}$ repetitions — infeasible in practice.
 
-The trouble is information: Chebyshev uses only the variance. This lecture uses **all moments**, upgrading tail decay from $1/n$ to $e^{-cn}$. Three ingredients:
+The trouble is information: Chebyshev uses only the variance. This lecture uses **all moments**, upgrading tail decay from $\dfrac{1}{n}$ to $e^{-cn}$. Three ingredients:
 
 1. An exponential change of variable, turning " $X$ is large" into " $e^{bX}$ is large" and thereby producing a non-negative random variable;
 2. The moment-generating function $\mathbb E[e^{bX}]$, whose Taylor expansion encodes every moment;
@@ -71,7 +71,7 @@ $$
 For $0<\delta<1$, adding the two bounds gives
 
 $$
-\mathbb P\big(|X-\mu|\ge\delta\mu\big)\le2e^{-\mu\delta^2/3}.
+\mathbb P\big(|X-\mu|\ge\delta\mu\big)\le2e^{-\frac{\mu\delta^2}{3}}.
 $$
 
 The combined form trades the precise dependence on $\delta$ for a memorable, easily quoted expression. All three say the same thing: **the failure probability decays exponentially in $\mu$, hence in $n$**.
@@ -251,7 +251,7 @@ $$
 since $2+\delta\le3$. Hence
 
 $$
-\mathbb P\big(X\ge(1+\delta)\mu\big)\le e^{-\mu\delta^2/3}.
+\mathbb P\big(X\ge(1+\delta)\mu\big)\le e^{-\frac{\mu\delta^2}{3}}.
 $$
 
 That is the upper tail. $\square$
@@ -262,25 +262,25 @@ The proof runs in parallel: take $a=(1-\delta)\mu$ and $b=\ln(1-\delta)<0$. The 
 
 $$
 \mathbb P\big(X\le(1-\delta)\mu\big)
-\le e^{-\mu\delta^2/2}\le e^{-\mu\delta^2/3}.
+\le e^{-\frac{\mu\delta^2}{2}}\le e^{-\frac{\mu\delta^2}{3}}.
 $$
 
 Adding upper and lower tails gives the combined bound
 
 $$
-\mathbb P\big(|X-\mu|\ge\delta\mu\big)\le2e^{-\mu\delta^2/3}.
+\mathbb P\big(|X-\mu|\ge\delta\mu\big)\le2e^{-\frac{\mu\delta^2}{3}}.
 $$
 
 The details are in the course notes; the structure matches the upper tail, with the constant $2+\delta$ replaced by $2$.
 
 ## Application: from polynomial to logarithmic repetition
 
-Return to the randomized algorithm. Each run is correct with probability $2/3$, so $p_i=2/3$ and $\mu=2n/3$. Failure means the average drops below $1/2$, a deviation of $1/6=\frac14\mu$; thus $\delta=1/4$. The combined bound gives
+Return to the randomized algorithm. Each run is correct with probability $\dfrac{2}{3}$, so $p_i=\dfrac{2}{3}$ and $\mu=\dfrac{2n}{3}$. Failure means the average drops below $\dfrac{1}{2}$, a deviation of $\dfrac{1}{6}=\frac14\mu$; thus $\delta=\dfrac{1}{4}$. The combined bound gives
 
 $$
-\mathbb P(\text{failure})\le2e^{-\mu\delta^2/3}
+\mathbb P(\text{failure})\le2e^{-\frac{\mu\delta^2}{3}}
 =2\exp\!\left(-\frac{2n}{3}\cdot\frac{1}{16}\cdot\frac13\right)
-=2e^{-n/72}.
+=2e^{-\frac{n}{72}}.
 $$
 
 To push the failure probability below $\varepsilon$, it suffices that
@@ -289,7 +289,7 @@ $$
 n\ge72\ln\frac{2}{\varepsilon}.
 $$
 
-Compare Chebyshev's $n\approx18/\varepsilon$: for $\varepsilon=10^{-10}$ the former needs about $1.8\times10^{11}$ runs, the latter about $1.7\times10^{3}$ — eight orders of magnitude apart.
+Compare Chebyshev's $\dfrac{n\approx18}{\varepsilon}$: for $\varepsilon=10^{-10}$ the former needs about $1.8\times10^{11}$ runs, the latter about $1.7\times10^{3}$ — eight orders of magnitude apart.
 
 This is why randomized primality testing is practical: thousands of repetitions, not hundreds of billions. **Exponential tails are what turn "theoretically possible" into "practically possible".**
 
@@ -319,10 +319,10 @@ The lesson is not that the bound is wrong, but that **knowing when a tool fails 
 
 - Upper tail: $\mathbb P(X\ge(1+\delta)\mu)\le\left(\frac{e^\delta}{(1+\delta)^{1+\delta}}\right)^\mu$.
 - Lower tail: $\mathbb P(X\le(1-\delta)\mu)\le\left(\frac{e^{-\delta}}{(1-\delta)^{1-\delta}}\right)^\mu$ for $0<\delta<1$.
-- Combined: $\mathbb P(|X-\mu|\ge\delta\mu)\le2e^{-\mu\delta^2/3}$.
+- Combined: $\mathbb P(|X-\mu|\ge\delta\mu)\le2e^{-\frac{\mu\delta^2}{3}}$.
 - The proof has three parts: event equivalence $\{X\ge a\}=\{e^{bX}\ge e^{ba}\}$; Markov giving $\mathbb E[e^{bX}]/e^{ba}$; mutual independence factorising the MGF.
 - Key inequalities: $1+y\le e^y$ and $\ln(1+x)\ge\frac{2x}{2+x}$.
-- Consequence: repetitions drop from $O(1/\varepsilon)$ to $O(\log(1/\varepsilon))$.
+- Consequence: repetitions drop from $O(\dfrac{1}{\varepsilon})$ to $O(\log(\dfrac{1}{\varepsilon}))$.
 - The hypothesis is mutual independence; where it fails (correlated defaults in 2008), the bound says nothing.
 
 ## Comprehension check
@@ -342,18 +342,18 @@ Reference answer: $M_{X_i}(b)=p_ie^b+(1-p_i)=1+p_i(e^b-1)$. With $y=p_i(e^b-1)$,
 
 **4. With $a=(1+\delta)\mu$ and $b=\ln(1+\delta)$, derive the upper-tail expression.**
 
-Reference answer: Starting from $\mathbb P(X\ge a)\le e^{\mu(e^b-1)}/e^{ba}$, use $b=\ln(1+\delta)$, so $e^b=1+\delta$ and $e^b-1=\delta$; the numerator is $e^{\delta\mu}$. The denominator is $e^{ba}=e^{b(1+\delta)\mu}=(e^b)^{(1+\delta)\mu}=(1+\delta)^{(1+\delta)\mu}$. Hence
+Reference answer: Starting from $\mathbb P(X\ge a)\le \dfrac{e^{\mu(e^b-1)}}{e^{ba}}$, use $b=\ln(1+\delta)$, so $e^b=1+\delta$ and $e^b-1=\delta$; the numerator is $e^{\delta\mu}$. The denominator is $e^{ba}=e^{b(1+\delta)\mu}=(e^b)^{(1+\delta)\mu}=(1+\delta)^{(1+\delta)\mu}$. Hence
 $\mathbb P(X\ge(1+\delta)\mu)\le\left[\frac{e^\delta}{(1+\delta)^{1+\delta}}\right]^\mu$.
 
 **5. Complete Lemma 3 using $\ln(1+x)\ge\frac{2x}{2+x}$, showing each algebraic step.**
 
 Reference answer: Taking logarithms, $\ln L=\mu[\delta-(1+\delta)\ln(1+\delta)]$. Bounding $\ln(1+\delta)\ge\frac{2\delta}{2+\delta}$,
 $\delta-(1+\delta)\ln(1+\delta)\le\delta-(1+\delta)\frac{2\delta}{2+\delta}=\delta\cdot\frac{2+\delta-2-2\delta}{2+\delta}=-\frac{\delta^2}{2+\delta}$.
-So $\ln L\le-\frac{\mu\delta^2}{2+\delta}$, and since $2+\delta\le3$ for $0<\delta\le1$, $\ln L\le-\frac{\mu\delta^2}{3}$; exponentiating gives $L\le e^{-\mu\delta^2/3}$.
+So $\ln L\le-\frac{\mu\delta^2}{2+\delta}$, and since $2+\delta\le3$ for $0<\delta\le1$, $\ln L\le-\frac{\mu\delta^2}{3}$; exponentiating gives $L\le e^{-\frac{\mu\delta^2}{3}}$.
 
 **6. In what sense is Chernoff stronger than Chebyshev, and what hypothesis does that strength require?**
 
-Reference answer: Chebyshev gives polynomial decay $O(1/n)$; Chernoff gives exponential decay $e^{-cn}$. Driving the failure probability to $10^{-10}$ costs about $10^{11}$ repetitions under Chebyshev but only about $10^3$ under Chernoff. The strength comes from using all moments (via the MGF) and from mutual independence, which factorises the MGF. The price is a stronger hypothesis: mutual independence is required, not merely pairwise, and the Bernoulli structure is used to compute each MGF.
+Reference answer: Chebyshev gives polynomial decay $O(\dfrac{1}{n})$; Chernoff gives exponential decay $e^{-cn}$. Driving the failure probability to $10^{-10}$ costs about $10^{11}$ repetitions under Chebyshev but only about $10^3$ under Chernoff. The strength comes from using all moments (via the MGF) and from mutual independence, which factorises the MGF. The price is a stronger hypothesis: mutual independence is required, not merely pairwise, and the Bernoulli structure is used to compute each MGF.
 
 **7. Why was the 2008 CMO rating a misuse of the Chernoff bound?**
 
@@ -361,6 +361,6 @@ Reference answer: Rating agencies treated mortgage defaults as independent, so t
 
 ## Relation to neighbouring lectures
 
-The previous lecture built tail bounds from Markov and Chebyshev, pushing the failure rate of randomized algorithms to $18/n$; this lecture uses the MGF to push the same quantity to $e^{-n/72}$, at the cost of requiring mutual independence.
+The previous lecture built tail bounds from Markov and Chebyshev, pushing the failure rate of randomized algorithms to $\dfrac{18}{n}$; this lecture uses the MGF to push the same quantity to $e^{-\frac{n}{72}}$, at the cost of requiring mutual independence.
 
 The next lecture turns to modular arithmetic. Probability returns later: random coding, hashing and the analysis of algorithms all rely on concentration inequalities, and the correspondence between moment-generating and combinatorial generating functions recurs throughout.

@@ -250,7 +250,7 @@ $$\sin\frac{1}{x_n^{(1)}}=\sin n\pi=0\to0,\qquad \sin\frac{1}{x_n^{(2)}}=\sin\le
 
 两个数列对应的函数值极限不同，由 Heine 定理，$\sin\frac1x$ 在 $x=0$ 没有极限。
 
-选的这两列很讲究：$x_n=\frac{1}{n\pi}$ 落在使 $\sin\frac1x=0$ 的点上，$x_n=\frac{1}{2n\pi+\pi/2}$ 落在使 $\sin\frac1x=1$ 的点上。凡是形如 $\sin\frac1x$、$\cos\frac1x$ 的振荡函数，都能用"取两列落在不同峰谷的点"来证明极限不存在。
+选的这两列很讲究：$x_n=\frac{1}{n\pi}$ 落在使 $\sin\frac1x=0$ 的点上，$x_n=\frac{1}{2n\pi+\dfrac{\pi}{2}}$ 落在使 $\sin\frac1x=1$ 的点上。凡是形如 $\sin\frac1x$、$\cos\frac1x$ 的振荡函数，都能用"取两列落在不同峰谷的点"来证明极限不存在。
 
 **定理 2'（Heine 定理的改进版本）** $\lim\limits_{x\to x_0}f(x)$ 存在（不预先指定值）的充分必要条件是：对任意满足 $x_n\to x_0$ 且 $x_n\ne x_0$ 的数列，$\{f(x_n)\}$ 都收敛。
 

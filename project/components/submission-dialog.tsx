@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { uiLabel } from "@/lib/ui-language";
 import { Submissions } from "./submissions";
 import { RocketLoader } from "./rocket-loader";
@@ -17,11 +18,14 @@ export function SubmissionDialog({ account, verified, ready, lookupError, onRetr
 }) {
   const [openFor, setOpenFor] = useState<string>();
   const [startedFor, setStartedFor] = useState<string>();
+  const [mounted, setMounted] = useState(false);
   const open = openFor === account;
   const started = startedFor === account;
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const show = useCallback(() => { setStartedFor(account); setOpenFor(account); }, [account]);
+
+  useEffect(() => { setMounted(true); }, []);
 
   useLayoutEffect(() => {
     setOpenFor((owner) => owner === account ? owner : undefined);
@@ -70,6 +74,7 @@ export function SubmissionDialog({ account, verified, ready, lookupError, onRetr
         </svg>
         <span className="site-nav__tip" aria-hidden="true"><UiText zh="投稿" en="Submit" /></span>
       </button>
+      {mounted ? createPortal(
       <dialog
         ref={dialogRef}
         className={styles.dialog}
@@ -109,7 +114,9 @@ export function SubmissionDialog({ account, verified, ready, lookupError, onRetr
               ? <p role="alert">{lookupError}{" "}<button type="button" onClick={onRetry}><UiText zh="重试" en="Retry" /></button></p>
               : <RocketLoader compact />)}
         </div>
-      </dialog>
+      </dialog>,
+      document.body,
+      ) : null}
     </>
   );
 }

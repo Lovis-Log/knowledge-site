@@ -116,7 +116,7 @@ $$
 A=\begin{bmatrix}2&1\\8&7\end{bmatrix}.
 $$
 
-The first pivot is $2$, and eliminating the $8$ below it needs multiplier $8/2=4$:
+The first pivot is $2$, and eliminating the $8$ below it needs multiplier $\dfrac{8}{2}=4$:
 
 $$
 E_{21}=\begin{bmatrix}1&0\\-4&1\end{bmatrix},
@@ -144,7 +144,7 @@ Factor the diagonal out of $U$:
 $$
 U=
 \begin{bmatrix}2&0\\0&3\end{bmatrix}
-\begin{bmatrix}1&1/2\\0&1\end{bmatrix}
+\begin{bmatrix}1&\frac{1}{2}\\0&1\end{bmatrix}
 =D U'.
 $$
 
@@ -210,7 +210,7 @@ The multipliers $2$ and $5$ sit exactly where they belong, and position $(3,1)$ 
 
 This is why $LU$ is the right record of elimination: once it is done, all the information in $A$ lives in $L$ and $U$, and the original matrix can be discarded.
 
-## Operation count: why $n^3/3$
+## Operation count: why $\dfrac{n^3}{3}$
 
 How expensive is elimination? For an $n\times n$ matrix, the first step updates about $n^2$ entries. The second works on the remaining $(n-1)\times(n-1)$ block, about $(n-1)^2$ operations. Continuing:
 
@@ -259,7 +259,7 @@ The permutation records the row order first, and $L$ and $U$ keep the same struc
 - Without row exchanges, $E_{32}E_{31}E_{21}A=U$, hence $A=E_{21}^{-1}E_{31}^{-1}E_{32}^{-1}U=LU$.
 - $L$ has ones on the diagonal and the multipliers off it; $U$ has the pivots on its diagonal.
 - $A=LDU'$ separates the pivots from the unit triangular factors.
-- Elimination costs about $n^3/3$; each right-hand side costs about $n^2$.
+- Elimination costs about $\dfrac{n^3}{3}$; each right-hand side costs about $n^2$.
 - With row exchanges, $PA=LU$. There are $n!$ permutation matrices, and $P^{-1}=P^T$.
 
 ## Check your understanding
@@ -278,7 +278,7 @@ and $BA^{-1}$ is generally not $A^{-1}B$ unless the two matrices commute; then t
 
 **2. For $A=\begin{bmatrix}2&1\\8&7\end{bmatrix}$, write $E_{21}$, $U$, and $L$, and verify $A=LU$.**
 
-Reference answer: The first pivot is $2$; clearing the $8$ uses multiplier $8/2=4$, so
+Reference answer: The first pivot is $2$; clearing the $8$ uses multiplier $\dfrac{8}{2}=4$, so
 $$
 E_{21}=\begin{bmatrix}1&0\\-4&1\end{bmatrix},\qquad
 U=\begin{bmatrix}2&1\\0&3\end{bmatrix}.
@@ -297,7 +297,7 @@ $$
 
 Reference answer: Here $E=E_{32}E_{21}$. After $E_{21}$, row two is the original row two minus twice row one; then $E_{32}$ subtracts five times that **new** row two from row three. So row three loses $5\times2=10$ times row one in total, and the $(3,1)$ entry becomes $-5\cdot(-2)=10$: the two multipliers have been multiplied together and mixed. In $L=E_{21}^{-1}E_{32}^{-1}$ the operations are undone in reverse order — first restore five times row two, then twice row one — so the multipliers $2$ and $5$ sit in their own positions and $(3,1)$ is untouched at $0$. That is why $L$ reads as a ledger of multipliers.
 
-**4. Explain the $n^3/3$ count both with the sum of squares and with an integral.**
+**4. Explain the $\dfrac{n^3}{3}$ count both with the sum of squares and with an integral.**
 
 Reference answer: The first elimination step updates roughly $n^2$ entries; the next works on the remaining $(n-1)\times(n-1)$ block, about $(n-1)^2$ operations, and so on, giving
 $$

@@ -18,8 +18,8 @@ sources:
 
 The previous lecture left two loose ends: Cauchy's mean value theorem had not yet been used, and the Taylor remainder was only a formula. This lecture puts both to work:
 
-- Cauchy's theorem proves **L'Hôpital's rule** for limits of the form $0/0$.
-- Two examples calibrate **how good a Taylor remainder can be**: excellent for $e^x$, useless for $e^{-1/x^2}$.
+- Cauchy's theorem proves **L'Hôpital's rule** for limits of the form $\dfrac{0}{0}$.
+- Two examples calibrate **how good a Taylor remainder can be**: excellent for $e^x$, useless for $e^{-\frac{1}{x^2}}$.
 - The topic then changes: starting from the one known area — a rectangle — partitions and upper/lower sums **construct the Riemann integral**.
 
 The first half is estimation, the second half is construction; both turn "infinitely many" into "finitely many, but arbitrarily accurate".
@@ -29,12 +29,12 @@ The first half is estimation, the second half is construction; both turn "infini
 | Time | Topic |
 | --- | --- |
 | 0:00 | Recap of the mean value theorem and Cauchy's version; $g(x)=x$ recovers the ordinary theorem |
-| 6:20 | Statement of L'Hôpital's rule ($0/0$ case) |
+| 6:20 | Statement of L'Hôpital's rule ($\dfrac{0}{0}$ case) |
 | 10:08 | Proof via Cauchy's mean value theorem |
 | 18:37 | Student question: why is $g(x)-g(y)\ne0$? |
 | 19:59 | Review of Taylor polynomials and the remainder |
 | 27:32 | Example 1: estimating the remainder for $e^x$ |
-| 34:05 | Example 2: $e^{-1/x^2}$, whose Taylor polynomial vanishes |
+| 34:05 | Example 2: $e^{-\frac{1}{x^2}}$, whose Taylor polynomial vanishes |
 | 37:00 | For a fixed $\varepsilon$, how far from the expansion point can one go? |
 | 40:43 | The idea of the Riemann integral; the only known area |
 | 44:05 | Partitions and refinements |
@@ -67,7 +67,7 @@ which is the ordinary theorem. Cauchy's form is genuinely stronger; the gain onl
 
 ## L'Hôpital's rule
 
-**Theorem ($0/0$ case).** Let $f,g$ be differentiable on $(a,b)$, with $g(x)\ne0$ and $g'(x)\ne0$ for every $x\in(a,b)$. If
+**Theorem ($\dfrac{0}{0}$ case).** Let $f,g$ be differentiable on $(a,b)$, with $g(x)\ne0$ and $g'(x)\ne0$ for every $x\in(a,b)$. If
 
 $$
 \lim_{x\to a}f(x)=0,
@@ -99,9 +99,9 @@ $$
 \frac{f(x)-f(y)}{g(x)-g(y)} .
 $$
 
-Now let $y\to a$. The right side tends to $f(x)/g(x)$, because the numerator and denominator tend to $f(x)$ and $g(x)$. On the left, $x_0$ lies in $(y,x)$, so as $y\to a$ the point $x_0$ tends to $a$ as well.
+Now let $y\to a$. The right side tends to $\dfrac{f(x)}{g(x)}$, because the numerator and denominator tend to $f(x)$ and $g(x)$. On the left, $x_0$ lies in $(y,x)$, so as $y\to a$ the point $x_0$ tends to $a$ as well.
 
-Care is needed here: $x_0$ depends on $y$ and does not simply equal $a$. The rigorous route is an $\varepsilon$ argument. Given $\varepsilon>0$, the hypothesis on $f'/g'$ gives $\delta>0$ such that $|z-a|<\delta$ implies $|f'(z)/g'(z)-L|<\varepsilon$. Fix $x$ with $x<a+\delta$ and take $y$ with $a<y<a+\delta$; then $x_0\in(y,x)$ also lies in $(a,a+\delta)$, so
+Care is needed here: $x_0$ depends on $y$ and does not simply equal $a$. The rigorous route is an $\varepsilon$ argument. Given $\varepsilon>0$, the hypothesis on $\dfrac{f'}{g'}$ gives $\delta>0$ such that $|z-a|<\delta$ implies $|f'\dfrac{z}{g'(z)}-L|<\varepsilon$. Fix $x$ with $x<a+\delta$ and take $y$ with $a<y<a+\delta$; then $x_0\in(y,x)$ also lies in $(a,a+\delta)$, so
 
 $$
 \left|\frac{f'(x_0)}{g'(x_0)}-L\right|<\varepsilon .
@@ -115,7 +115,7 @@ $$
 
 This holds for every $x$ close enough to $a$, and $\varepsilon$ is arbitrary, so $\lim_{x\to a}f(x)/g(x)=L$. $\square$
 
-The second version (as $x\to\infty$, or $\infty/\infty$) is analogous and was skipped in class.
+The second version (as $x\to\infty$, or $\dfrac{\infty}{\infty}$) is analogous and was skipped in class.
 
 ## Taylor remainders: the formula
 
@@ -174,28 +174,28 @@ $$
 f(x)=
 \begin{cases}
 0, & x\le0,\\[4pt]
-e^{-1/x^2}, & x>0 .
+e^{-\frac{1}{x^2}}, & x>0 .
 \end{cases}
 $$
 
-It is continuous at $0$, since $-1/x^2\to-\infty$ makes $e^{-1/x^2}\to0$ as $x\to0^+$. It is differentiable for $x>0$ by the chain rule, and identically zero for $x<0$.
+It is continuous at $0$, since $-\dfrac{1}{x^2}\to-\infty$ makes $e^{-\frac{1}{x^2}}\to0$ as $x\to0^+$. It is differentiable for $x>0$ by the chain rule, and identically zero for $x<0$.
 
 The crucial fact: **$f$ is infinitely differentiable, and $f^{(n)}(0)=0$ for every $n$.**
 
 Sketch: for $x>0$,
 
 $$
-f'(x)=\frac{2}{x^3}e^{-1/x^2},
+f'(x)=\frac{2}{x^3}e^{-\frac{1}{x^2}},
 $$
 
-and every further derivative has the form "a polynomial in $1/x$ times $e^{-1/x^2}$". Write $f^{(n)}(x)=P_n(1/x)e^{-1/x^2}$ with $P_n$ a polynomial. Then
+and every further derivative has the form "a polynomial in $\dfrac{1}{x}$ times $e^{-\frac{1}{x^2}}$". Write $f^{(n)}(x)=P_n(\dfrac{1}{x})e^{-\frac{1}{x^2}}$ with $P_n$ a polynomial. Then
 
 $$
 f^{(n+1)}(0)=\lim_{h\to0}\frac{f^{(n)}(h)-0}{h}
-=\lim_{h\to0}\frac{P_n(1/h)}{h}e^{-1/h^2}=0,
+=\lim_{h\to0}\frac{P_n(\frac{1}{h})}{h}e^{-\frac{1}{h^2}}=0,
 $$
 
-For $h>0$, $f^{(n)}(h)=P_n(1/h)e^{-1/h^2}$ and the exponential decays faster than any power, so the right limit is $0$; for $h<0$, $f^{(n)}(h)=0$ and the numerator vanishes, so the left limit is $0$ as well. Induction gives the claim.
+For $h>0$, $f^{(n)}(h)=P_n(\dfrac{1}{h})e^{-\frac{1}{h^2}}$ and the exponential decays faster than any power, so the right limit is $0$; for $h<0$, $f^{(n)}(h)=0$ and the numerator vanishes, so the left limit is $0$ as well. Induction gives the claim.
 
 Consequently the Taylor polynomial at $0$ is
 
@@ -353,8 +353,8 @@ The definition does not say when equality holds. The lecture notes:
 ## What this lecture establishes
 
 - Cauchy's theorem proves L'Hôpital's rule; fix $x$, let $y\to a$, and control $x_0$ with $\varepsilon$.
-- On $[0,1]$, $e^x$ satisfies $|R_k(x)|\le e/k!$; the factorial gives rapid convergence.
-- $e^{-1/x^2}$ is infinitely differentiable with all derivatives vanishing at $0$, so its Taylor polynomial is zero — smoothness does not imply approximability.
+- On $[0,1]$, $e^x$ satisfies $|R_k(x)|\le \dfrac{e}{k!}$; the factorial gives rapid convergence.
+- $e^{-\frac{1}{x^2}}$ is infinitely differentiable with all derivatives vanishing at $0$, so its Taylor polynomial is zero — smoothness does not imply approximability.
 - A partition is a finite set of points; refinement raises lower sums and lowers upper sums.
 - The upper integral is the infimum of all upper sums, the lower integral the supremum of all lower sums; equality defines Riemann integrability.
 - For $x^2+1$ on $[-2,2]$ with $\{-2,-1,0,1,2\}$, $U=14$ and $L=6$.
@@ -363,17 +363,17 @@ The definition does not say when equality holds. The lecture notes:
 
 **1. Why fix $x$ and let $y\to a$ when proving L'Hôpital's rule? Why not apply the mean value theorem directly to $f/g$?**
 
-Reference answer: Cauchy's theorem relates two functions on an **interval** $[y,x]$ and needs two distinct endpoints. The quotient $f/g$ is undefined at $a$ (both numerator and denominator vanish) and need not be differentiable nearby, so the theorem cannot be applied to it directly. Fixing $x$ makes $g(x)\ne0$ a nonzero constant and makes $[y,x]$ a legitimate interval; letting $y\to a$ removes $f(y)$ and $g(y)$ and sends the right side to $f(x)/g(x)$. Finally, $x_0\in(y,x)$ shows that if both $x$ and $y$ are close to $a$, then $x_0$ is close to $a$, so the left side tends to $L$.
+Reference answer: Cauchy's theorem relates two functions on an **interval** $[y,x]$ and needs two distinct endpoints. The quotient $f/g$ is undefined at $a$ (both numerator and denominator vanish) and need not be differentiable nearby, so the theorem cannot be applied to it directly. Fixing $x$ makes $g(x)\ne0$ a nonzero constant and makes $[y,x]$ a legitimate interval; letting $y\to a$ removes $f(y)$ and $g(y)$ and sends the right side to $\dfrac{f(x)}{g(x)}$. Finally, $x_0\in(y,x)$ shows that if both $x$ and $y$ are close to $a$, then $x_0$ is close to $a$, so the left side tends to $L$.
 
-**2. Show that $f(x)=e^{-1/x^2}$ for $x>0$ and $f(x)=0$ for $x\le0$ has all derivatives vanishing at $0$, and explain why its Taylor polynomial is useless.**
+**2. Show that $f(x)=e^{-\frac{1}{x^2}}$ for $x>0$ and $f(x)=0$ for $x\le0$ has all derivatives vanishing at $0$, and explain why its Taylor polynomial is useless.**
 
-Reference answer: for $x>0$, $f'(x)=\frac{2}{x^3}e^{-1/x^2}$, and inductively $f^{(n)}(x)=P_n(1/x)e^{-1/x^2}$ for some polynomial $P_n$. Hence
+Reference answer: for $x>0$, $f'(x)=\frac{2}{x^3}e^{-\frac{1}{x^2}}$, and inductively $f^{(n)}(x)=P_n(\dfrac{1}{x})e^{-\frac{1}{x^2}}$ for some polynomial $P_n$. Hence
 
 $$
-f^{(n+1)}(0)=\lim_{h\to0}\frac{P_n(1/h)}{h}e^{-1/h^2}=0,
+f^{(n+1)}(0)=\lim_{h\to0}\frac{P_n(\frac{1}{h})}{h}e^{-\frac{1}{h^2}}=0,
 $$
 
-because as $h\to0^+$ the exponential decays faster than any power of $1/h$. By induction every $f^{(n)}(0)=0$. Thus the Taylor polynomial of degree $k-1$ at $0$ is $\sum 0\cdot x^i=0$ for every $k$. Taylor's formula collapses to $f(x)=R_k(x)$: the remainder carries the whole value of the function, and the polynomial gives no approximation. So a function can be infinitely smooth at a point and still not be analytic there.
+because as $h\to0^+$ the exponential decays faster than any power of $\dfrac{1}{h}$. By induction every $f^{(n)}(0)=0$. Thus the Taylor polynomial of degree $k-1$ at $0$ is $\sum 0\cdot x^i=0$ for every $k$. Taylor's formula collapses to $f(x)=R_k(x)$: the remainder carries the whole value of the function, and the polynomial gives no approximation. So a function can be infinitely smooth at a point and still not be analytic there.
 
 **3. For $f(x)=x^2+1$ on $[-2,2]$ with partition $\{-2,-1,0,1,2\}$, compute the upper and lower sums and explain the gap.**
 

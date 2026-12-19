@@ -6,22 +6,44 @@ import { UiText } from "./ui-text";
 
 export function UiLanguageToggle() {
   useEffect(() => {
-    const syncLabels = () => {
+    const applyToElement = (el: HTMLElement, lang: "zh" | "en") => {
+      if (el.hasAttribute("data-ui-aria-en")) {
+        el.setAttribute("aria-label", (lang === "en" ? el.dataset.uiAriaEn : el.dataset.uiAriaZh) ?? "");
+      }
+      if (el instanceof HTMLImageElement && el.hasAttribute("data-ui-alt-en")) {
+        el.alt = (lang === "en" ? el.dataset.uiAltEn : el.dataset.uiAltZh) ?? "";
+      }
+      if ((el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) && el.hasAttribute("data-ui-placeholder-en")) {
+        el.placeholder = (lang === "en" ? el.dataset.uiPlaceholderEn : el.dataset.uiPlaceholderZh) ?? "";
+      }
+    };
+    const syncScope = (scope: Document | Element) => {
       const lang = document.documentElement.dataset.uiLang === "en" ? "en" : "zh";
-      document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
-      document.querySelectorAll<HTMLElement>("[data-ui-aria-en]").forEach((node) => {
+      if (scope instanceof HTMLElement) applyToElement(scope, lang);
+      scope.querySelectorAll<HTMLElement>("[data-ui-aria-en]").forEach((node) => {
         node.setAttribute("aria-label", (lang === "en" ? node.dataset.uiAriaEn : node.dataset.uiAriaZh) ?? "");
       });
-      document.querySelectorAll<HTMLImageElement>("[data-ui-alt-en]").forEach((node) => {
+      scope.querySelectorAll<HTMLImageElement>("[data-ui-alt-en]").forEach((node) => {
         node.alt = (lang === "en" ? node.dataset.uiAltEn : node.dataset.uiAltZh) ?? "";
       });
-      document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-ui-placeholder-en]").forEach((node) => {
+      scope.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-ui-placeholder-en]").forEach((node) => {
         node.placeholder = (lang === "en" ? node.dataset.uiPlaceholderEn : node.dataset.uiPlaceholderZh) ?? "";
       });
     };
-    const rootObserver = new MutationObserver(syncLabels);
+    const syncAll = () => {
+      const lang = document.documentElement.dataset.uiLang === "en" ? "en" : "zh";
+      document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+      syncScope(document);
+    };
+    const rootObserver = new MutationObserver(syncAll);
     rootObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-ui-lang"] });
-    const contentObserver = new MutationObserver(syncLabels);
+    const contentObserver = new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (node instanceof Element) syncScope(node);
+        }
+      }
+    });
     contentObserver.observe(document.body, { childList: true, subtree: true });
     const onStorage = (event: StorageEvent) => {
       if (event.key === UI_LANG_STORAGE_KEY && (event.newValue === "zh" || event.newValue === "en")) {
@@ -29,7 +51,7 @@ export function UiLanguageToggle() {
       }
     };
     window.addEventListener("storage", onStorage);
-    syncLabels();
+    syncAll();
     return () => {
       rootObserver.disconnect();
       contentObserver.disconnect();

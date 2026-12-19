@@ -31,10 +31,10 @@ The view is then used to settle a puzzle about continued fractions, and to answe
 | 0:45 | The standard picture: the derivative is a tangent's slope |
 | 2:22 | The other view: a function maps one number line to another |
 | 3:12 | $x^2$ stretches a neighbourhood of 1 by about 2 |
-| 3:58 | It compresses a neighbourhood of $1/4$ by half |
+| 3:58 | It compresses a neighbourhood of $\dfrac{1}{4}$ by half |
 | 4:13 | Near 0, the neighbourhood collapses to a point |
 | 5:44 | The continued fraction $1+\frac{1}{1+\frac{1}{1+\cdots}}$ |
-| 6:36 | Two fixed points: $\varphi$ and $-1/\varphi$ |
+| 6:36 | Two fixed points: $\varphi$ and $-\dfrac{1}{\varphi}$ |
 | 8:50 | Cobweb diagrams: across to $y=x$, then up to the curve |
 | 11:41 | At $\varphi$ the derivative is $-0.38$, so points are pulled in |
 | 12:23 | $\lvert f' \rvert < 1$ stable, $>1$ unstable |
@@ -65,7 +65,7 @@ Try $x^2$.
 
 - **Near $x=1$**: the cluster's spacing roughly doubles. That is what "the derivative of $x^2$ at 1 is 2" looks like in transformation language.
 - **Near $x=3$**: the spacing grows about sixfold. Derivative 6.
-- **Near $x=1/4$**: the spacing shrinks to half. Derivative $1/2$ — **a derivative below 1 means compression**.
+- **Near $x=\dfrac{1}{4}$**: the spacing shrinks to half. Derivative $\dfrac{1}{2}$ — **a derivative below 1 means compression**.
 - **Near $x=0$**: however far you zoom, the neighbourhood looks more and more like it is crushed to a single point. Derivative 0.
 
 ### Signs and flips
@@ -124,7 +124,7 @@ Under that reading, seeding with $-0.618$ does work in a trivial sense: it is a 
 
 But one decisive fact remains: **from any other seed, the iteration runs to $1.618$**.
 
-Try it on a calculator. Pick any number and press "$1 + 1/x$" over and over. Positive, negative, or extremely close to $-0.618$ — everything is eventually pulled back to $1.618$.
+Try it on a calculator. Pick any number and press "$1 + \dfrac{1}{x}$" over and over. Positive, negative, or extremely close to $-0.618$ — everything is eventually pulled back to $1.618$.
 
 That is what makes $\varphi$ the elder brother: $\varphi$ is **attracting**, and $-0.618$ is **repelling**.
 
@@ -132,7 +132,7 @@ That is what makes $\varphi$ the elder brother: $\varphi$ is **attracting**, and
 
 Before the transformational explanation, the graphical one, for contrast.
 
-Plot $f(x) = 1 + 1/x$ together with the line $y = x$.
+Plot $f(x) = 1 + \dfrac{1}{x}$ together with the line $y = x$.
 
 To iterate once: from some $x$, move vertically to the curve to get the output $y$; then move **horizontally** to $y = x$, turning that $y$ into a new $x$; then vertically to the curve again, and so on.
 
@@ -196,10 +196,10 @@ The shared language of all three is "derivative = local linear approximation / s
 
 - The derivative is a slope, but that is only what sensitivity looks like in the graphical representation, not the definition.
 - In the transformational view a function maps the input number line to the output one, and the derivative gives the local stretch or compression factor.
-- For $x^2$: stretch 2 at $x=1$, 6 at $x=3$, compression by half at $x=1/4$, collapse at $x=0$ — derivatives $2,6,\tfrac12,0$.
+- For $x^2$: stretch 2 at $x=1$, 6 at $x=3$, compression by half at $x=\dfrac{1}{4}$, collapse at $x=0$ — derivatives $2,6,\tfrac12,0$.
 - A negative derivative means a local flip; the magnitude is still the stretch factor.
-- The continued fraction satisfies $x = 1+1/x$, giving $\varphi \approx 1.618$ and $-1/\varphi \approx -0.618$.
-- Iterating $f(x)=1+1/x$ sends every seed except $-0.618$ to $\varphi$.
+- The continued fraction satisfies $x = 1+\dfrac{1}{x}$, giving $\varphi \approx 1.618$ and $-\dfrac{1}{\varphi} \approx -0.618$.
+- Iterating $f(x)=1+\dfrac{1}{x}$ sends every seed except $-0.618$ to $\varphi$.
 - $\lvert f'(\varphi)\rvert \approx 0.382 < 1$ makes $\varphi$ stable; $\lvert f'(-0.618)\rvert \approx 2.618 > 1$ makes the other unstable.
 - General criterion: a fixed point is stable when the derivative's magnitude there is below 1, unstable when above.
 - The view generalises: Jacobians in multivariable calculus, stretch and rotation in complex analysis, tangent maps in differential geometry.
@@ -216,7 +216,7 @@ Answer: at derivative 0, however far you zoom, a neighbourhood looks increasingl
 
 **3. Both roots satisfy the same equation, so why is only one a legitimate "value"?**
 
-Answer: because "the infinite continued fraction equals a number" must first be given a meaning. Read as the limit of the iteration $x_{n+1}=1+1/x_n$, only $\varphi$ is attracting: every seed other than $-0.618$ converges to it, while $-0.618$ itself repels, so any tiny deviation is amplified away. Read as a purely algebraic object — a symbolic expression satisfying the equation — both roots qualify. The difference is whether you treat the expression as a process or as an object.
+Answer: because "the infinite continued fraction equals a number" must first be given a meaning. Read as the limit of the iteration $x_{n+1}=1+\dfrac{1}{x_n}$, only $\varphi$ is attracting: every seed other than $-0.618$ converges to it, while $-0.618$ itself repels, so any tiny deviation is amplified away. Read as a purely algebraic object — a symbolic expression satisfying the equation — both roots qualify. The difference is whether you treat the expression as a process or as an object.
 
 **4. Why does "derivative magnitude below 1" imply stability? Explain in stretch language.**
 

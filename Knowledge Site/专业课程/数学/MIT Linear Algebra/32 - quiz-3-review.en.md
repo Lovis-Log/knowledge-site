@@ -28,7 +28,7 @@ The review does not restate definitions. It works old exam problems to show **wh
 | Time | Topic |
 | --- | --- |
 | 0:07 | What the third quiz covers |
-| 1:34 | Problem one: the equation $du/dt=Au$ |
+| 1:34 | Problem one: the equation $\dfrac{du}{dt}=Au$ |
 | 2:46 | Review of symmetry and definiteness |
 | 3:21 | Powers of similar matrices |
 | 5:45 | Solution structure via eigenvalues |

@@ -326,7 +326,7 @@ Reference answer: Let $A^{\mathsf T}Av=\lambda v$ with $v\ne0$. Left-multiplying
 $$
 \lambda\,v^{\mathsf T}v=v^{\mathsf T}A^{\mathsf T}Av=(Av)^{\mathsf T}(Av)=\lVert Av\rVert^2\ge0 .
 $$
-Since $v^{\mathsf T}v=\lVert v\rVert^2>0$, we get $\lambda=\lVert Av\rVert^2/\lVert v\rVert^2\ge0$. The same computation shows $A^{\mathsf T}A$ is positive semidefinite, and positive definite exactly when $N(A)=\{\mathbf{0}\}$ (independent columns). The singular values are $\sigma_i=\sqrt{\lambda_i}$ precisely because the eigenvalues are nonnegative and the real square root exists.
+Since $v^{\mathsf T}v=\lVert v\rVert^2>0$, we get $\lambda=\lVert \dfrac{Av\rVert^2}{\lVert} v\rVert^2\ge0$. The same computation shows $A^{\mathsf T}A$ is positive semidefinite, and positive definite exactly when $N(A)=\{\mathbf{0}\}$ (independent columns). The singular values are $\sigma_i=\sqrt{\lambda_i}$ precisely because the eigenvalues are nonnegative and the real square root exists.
 
 **2. In example one, why must $u_2$ be $\begin{bmatrix}0\\-1\end{bmatrix}$ rather than $\begin{bmatrix}0\\1\end{bmatrix}$?**
 

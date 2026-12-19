@@ -154,9 +154,9 @@ c_n=\frac{(x+y)^n}{n!}
 $$
 exactly the required shape. $\square$
 
-For general signs the corollary applies: the binomial expansion is an identity of real numbers and does not care about the signs of $x$ and $y$, so $c_n=\sum_{i=0}^{n}a_ib_{n-i}$ still holds; and $\sum x^n/n!$, $\sum y^n/n!$ converge absolutely for every real $x,y$, so the corollary gives $\sum c_n=E(x)E(y)$, that is, $E(x+y)=E(x)E(y)$. The lecture does not spell this out, saying only that it is not hard.
+For general signs the corollary applies: the binomial expansion is an identity of real numbers and does not care about the signs of $x$ and $y$, so $c_n=\sum_{i=0}^{n}a_ib_{n-i}$ still holds; and $\sum \dfrac{x^n}{n!}$, $\sum \dfrac{y^n}{n!}$ converge absolutely for every real $x,y$, so the corollary gives $\sum c_n=E(x)E(y)$, that is, $E(x+y)=E(x)E(y)$. The lecture does not spell this out, saying only that it is not hard.
 
-Note: with the addition formula in hand, both borrowed facts from the previous lecture follow — $E(x)=1/E(-x)>0$ for negative $x$, and $e^{m/n}=E(m/n)$.
+Note: with the addition formula in hand, both borrowed facts from the previous lecture follow — $E(x)=\dfrac{1}{E(-x)}>0$ for negative $x$, and $e^{m/n}=E(m/n)$.
 
 ## Review of continuity
 
@@ -230,7 +230,7 @@ The proof runs **from the outside in**: the continuity of $g$ supplies $\delta_g
 
 ### Reciprocal (rule 4)
 
-Let $f$ be continuous at $x_0$ with $f(x_0)\ne0$. Show $1/f$ is continuous at $x_0$.
+Let $f$ be continuous at $x_0$ with $f(x_0)\ne0$. Show $\dfrac{1}{f}$ is continuous at $x_0$.
 
 Compute
 $$
@@ -260,7 +260,7 @@ Choose $\delta_2>0$ so that $|f(x)-f(x_0)|<\dfrac{\varepsilon|f(x_0)|^2}{2}$ whe
 $$
 \left|\frac{1}{f(x)}-\frac{1}{f(x_0)}\right|<\varepsilon .
 $$
-So $1/f$ is continuous at $x_0$. $\square$
+So $\dfrac{1}{f}$ is continuous at $x_0$. $\square$
 
 The pattern matches the product rule's "first prove boundedness": **push the denominator away from zero, then allocate the error**. Only this time a lower bound, not an upper bound, is needed.
 
@@ -269,9 +269,9 @@ The pattern matches the product rule's "first prove boundedness": **push the den
 - Product theorem: for non-negative series, $c_n=\sum_{i=0}^{n}a_ib_{n-i}$ gives $\sum c_n=(\sum a_n)(\sum b_n)$, proved by $S_n^c\le S_n^aS_n^b\le S_{2n}^c$.
 - Products of absolutely convergent series converge absolutely.
 - Non-negativity cannot be dropped: rearrangements change the sum of a conditionally convergent series, even arbitrarily.
-- The binomial theorem writes $((x+y)^n/n!)$ as a product series, giving $E(x+y)=E(x)E(y)$.
+- The binomial theorem writes $(\dfrac{(x+y)^n}{n!})$ as a product series, giving $E(x+y)=E(x)E(y)$.
 - The Dirichlet function is discontinuous at rational and irrational points alike, because each set is dense in the other.
-- Compositions pass $\delta$ from outside in; reciprocals are handled by first keeping the denominator above $|f(x_0)|/2$ in absolute value.
+- Compositions pass $\delta$ from outside in; reciprocals are handled by first keeping the denominator above $\dfrac{|f(x_0)|}{2}$ in absolute value.
 
 ## Comprehension check
 
@@ -281,23 +281,23 @@ Reference answer: $S_n^c\le S_n^aS_n^b$ shows the product contains at least the 
 
 **2. Why expand $(x+y)^n$ binomially before applying the product theorem? Which objects correspond?**
 
-Reference answer: The product theorem handles $c_n=\sum_{i=0}^{n}a_ib_{n-i}$, while the term of $E(x+y)$ is $(x+y)^n/n!$. The binomial theorem gives
+Reference answer: The product theorem handles $c_n=\sum_{i=0}^{n}a_ib_{n-i}$, while the term of $E(x+y)$ is $\dfrac{(x+y)^n}{n!}$. The binomial theorem gives
 $$
 \frac{(x+y)^n}{n!}=\sum_{i=0}^{n}\frac{x^i}{i!}\cdot\frac{y^{n-i}}{(n-i)!},
 $$
-so $c_n$ takes the required shape with $a_i=x^i/i!$ and $b_j=y^j/j!$. Matching done, the theorem yields $\sum c_n=(\sum a_n)(\sum b_n)=E(x)E(y)$.
+so $c_n$ takes the required shape with $a_i=\dfrac{x^i}{i!}$ and $b_j=\dfrac{y^j}{j!}$. Matching done, the theorem yields $\sum c_n=(\sum a_n)(\sum b_n)=E(x)E(y)$.
 
-**3. In the Dirichlet-function proof at rational points, why construct $x_0+\sqrt2/n$?**
+**3. In the Dirichlet-function proof at rational points, why construct $x_0+\dfrac{\sqrt2}{n}$?**
 
-Reference answer: One needs a sequence of **irrational** numbers approaching the rational point $x_0$. Since $x_0$ is rational and $\sqrt2$ irrational, $x_0+\sqrt2/n$ is irrational (a rational plus an irrational is irrational), and it tends to $x_0$ as $n\to\infty$. Hence every neighbourhood, however small, contains a point with value $1$ while $f(x_0)=0$; the gap is $1$, so any $\varepsilon<1$ disproves continuity. At irrational points one instead uses density of the rationals.
+Reference answer: One needs a sequence of **irrational** numbers approaching the rational point $x_0$. Since $x_0$ is rational and $\sqrt2$ irrational, $x_0+\dfrac{\sqrt2}{n}$ is irrational (a rational plus an irrational is irrational), and it tends to $x_0$ as $n\to\infty$. Hence every neighbourhood, however small, contains a point with value $1$ while $f(x_0)=0$; the gap is $1$, so any $\varepsilon<1$ disproves continuity. At irrational points one instead uses density of the rationals.
 
-**4. Why take $\delta_1$ making $|f(x)-f(x_0)|<|f(x_0)|/2$ in the reciprocal proof?**
+**4. Why take $\delta_1$ making $|f(x)-f(x_0)|<\dfrac{|f(x_0)|}{2}$ in the reciprocal proof?**
 
 Reference answer: In
 $$
 \left|\frac1{f(x)}-\frac1{f(x_0)}\right|=\frac{|f(x_0)-f(x)|}{|f(x)||f(x_0)|}
 $$
-the denominator contains $|f(x)|$, which can be arbitrarily small near $x_0$; controlling the numerator alone is not enough. With $|f(x)-f(x_0)|<|f(x_0)|/2$, the reverse triangle inequality gives $|f(x)|>|f(x_0)|/2$, a positive lower bound independent of $x$. Only then can the expression be bounded by a constant multiple of $|f(x)-f(x_0)|$, and $\varepsilon$ allocated.
+the denominator contains $|f(x)|$, which can be arbitrarily small near $x_0$; controlling the numerator alone is not enough. With $|f(x)-f(x_0)|<\dfrac{|f(x_0)|}{2}$, the reverse triangle inequality gives $|f(x)|>\dfrac{|f(x_0)|}{2}$, a positive lower bound independent of $x$. Only then can the expression be bounded by a constant multiple of $|f(x)-f(x_0)|$, and $\varepsilon$ allocated.
 
 **5. Why does the definition of continuity allow a domain such as $\mathbb Q$, and what is that good for here?**
 

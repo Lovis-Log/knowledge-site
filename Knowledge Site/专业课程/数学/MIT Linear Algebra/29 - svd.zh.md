@@ -328,7 +328,7 @@ SVD 同时给出了四个基本子空间的标准正交基：
 $$
 \lambda\,v^{\mathsf T}v=v^{\mathsf T}A^{\mathsf T}Av=(Av)^{\mathsf T}(Av)=\lVert Av\rVert^2\ge0 .
 $$
-而 $v^{\mathsf T}v=\lVert v\rVert^2>0$，所以 $\lambda=\lVert Av\rVert^2/\lVert v\rVert^2\ge0$。这同时说明 $A^{\mathsf T}A$ 半正定；当且仅当 $N(A)=\{\mathbf{0}\}$（列无关）时为正定。奇异值取 $\sigma_i=\sqrt{\lambda_i}$ 正是因为它非负、平方根有实数意义。
+而 $v^{\mathsf T}v=\lVert v\rVert^2>0$，所以 $\lambda=\lVert \dfrac{Av\rVert^2}{\lVert} v\rVert^2\ge0$。这同时说明 $A^{\mathsf T}A$ 半正定；当且仅当 $N(A)=\{\mathbf{0}\}$（列无关）时为正定。奇异值取 $\sigma_i=\sqrt{\lambda_i}$ 正是因为它非负、平方根有实数意义。
 
 **2. 在例一中，为什么 $u_2$ 必须取 $\begin{bmatrix}0\\-1\end{bmatrix}$ 而不是 $\begin{bmatrix}0\\1\end{bmatrix}$？**
 

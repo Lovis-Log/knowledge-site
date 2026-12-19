@@ -20,13 +20,13 @@ Earlier lectures compressed: how to send the same information in fewer bits. Thi
 
 The **binary symmetric channel** (BSC) has a parameter $p$: each input bit is flipped with probability $p$ and passed through with probability $1-p$, independently across positions. The receiver does not know which bits were flipped.
 
-Take $p=1/3$ concretely. After compressing the message to its shortest form, every bit has a one-in-three chance of being wrong. Can the original message still be recovered reliably?
+Take $p=\dfrac{1}{3}$ concretely. After compressing the message to its shortest form, every bit has a one-in-three chance of being wrong. Can the original message still be recovered reliably?
 
 ## Repetition codes: correction at a steep price
 
 The straightforward idea is a **repetition code**: send each bit $T$ times and decode each block by majority vote.
 
-Choose $T=100\log_2 k$, where $k$ is the message length. A block of $T$ bits has a binomial number of flips with mean $Tp=T/3$, and majority vote fails only when more than half are flipped. Chernoff's bound makes that probability decay exponentially in $T$; a large enough constant gets it below $1/k^2$ per block. A union bound over the $k$ blocks then gives overall failure probability at most $1/k$.
+Choose $T=100\log_2 k$, where $k$ is the message length. A block of $T$ bits has a binomial number of flips with mean $Tp=\dfrac{T}{3}$, and majority vote fails only when more than half are flipped. Chernoff's bound makes that probability decay exponentially in $T$; a large enough constant gets it below $1/k^2$ per block. A union bound over the $k$ blocks then gives overall failure probability at most $1/k$.
 
 So the error does go to zero. But look at the rate:
 
@@ -50,7 +50,7 @@ Shannon's answer is yes, and there is a sharp threshold.
 | 15:31 | Encode/decode functions and the min-max error $\lambda^*(R,n)$ |
 | 18:49 | Shannon's theorem: $R>1-H(p)$ fails, $R<1-H(p)$ succeeds |
 | 21:39 | Universality of capacity; many channels have no explicit formula |
-| 22:36 | Sanity checks for $p=1/2$, $p=2/3$, and the symmetry $p\leftrightarrow1-p$ |
+| 22:36 | Sanity checks for $p=\dfrac{1}{2}$, $p=\dfrac{2}{3}$, and the symmetry $p\leftrightarrow1-p$ |
 | 26:57 | Proof strategy: random codebooks |
 | 29:51 | Rings: Hamming distance near $pn$ |
 | 32:53 | Key lemma: the received vector lies in its own ring and no other |
@@ -98,7 +98,7 @@ Together: **capacity is the exact rate at which reliable communication is possib
 
 ### Numbers and intuition
 
-For $p=1/3$,
+For $p=\dfrac{1}{3}$,
 
 $$
 H\!\left(\tfrac13\right)=-\tfrac13\log_2\tfrac13-\tfrac23\log_2\tfrac23\approx0.918,
@@ -112,10 +112,10 @@ Boundary cases:
 
 - $p=0$: no flips, $H(0)=0$, $C=1$; transmit at full rate.
 - $p=1$: every bit flips, $H(1)=0$, $C=1$; the receiver complements every bit and recovers everything.
-- $p=1/2$: $H(1/2)=1$, $C=0$. The output is independent of the input, so no information can pass.
-- $p=2/3$: $H(2/3)=H(1/3)<1$, so $C\approx0.082>0$. Majority vote fails, but **minority vote** works: because more than half the bits flip, take the opposite of the majority.
+- $p=\dfrac{1}{2}$: $H(\dfrac{1}{2})=1$, $C=0$. The output is independent of the input, so no information can pass.
+- $p=\dfrac{2}{3}$: $H(\dfrac{2}{3})=H(\dfrac{1}{3})<1$, so $C\approx0.082>0$. Majority vote fails, but **minority vote** works: because more than half the bits flip, take the opposite of the majority.
 
-Note $H(p)=H(1-p)$, so capacity is symmetric about $p=1/2$.
+Note $H(p)=H(1-p)$, so capacity is symmetric about $p=\dfrac{1}{2}$.
 
 ![The binary symmetric channel BSC(p) with its flip diagram, and the capacity C=1−H(p) as p varies; at p=1/3, C≈0.082, and at p=1/2, C=0](/images/bsc-capacity-en.svg)
 
@@ -163,13 +163,13 @@ where $\varepsilon\to0$.
 
 ### Tool 1: Stirling gives the ring size
 
-Start from $\binom{n}{pn}$ and use $n!\approx(n/e)^n\sqrt{2\pi n}$:
+Start from $\binom{n}{pn}$ and use $n!\approx(\dfrac{n}{e})^n\sqrt{2\pi n}$:
 
 $$
 \binom{n}{pn}
 =\frac{n!}{(pn)!\,((1-p)n)!}
 \approx
-\frac{(n/e)^n}{(pn/e)^{pn}\,((1-p)n/e)^{(1-p)n}}\cdot\frac{\sqrt{2\pi n}}{\sqrt{2\pi pn}\sqrt{2\pi(1-p)n}} .
+\frac{(\frac{n}{e})^n}{(\frac{pn}{e})^{pn}\,(\frac{(1-p)n}{e})^{(1-p)n}}\cdot\frac{\sqrt{2\pi n}}{\sqrt{2\pi pn}\sqrt{2\pi(1-p)n}} .
 $$
 
 The first factor simplifies to
@@ -200,7 +200,7 @@ $$
 \Pr\Big[\big|d_H(c_i,\tilde c)-pn\big|>\gamma n\Big]\ \le\ \frac{p(1-p)}{\gamma^2 n}\ \xrightarrow[n\to\infty]{}\ 0 .
 $$
 
-With a suitable $\gamma$ (for instance $\gamma\to0$ but $\gamma^2n\to\infty$), this failure probability drops below $\varepsilon/2$.
+With a suitable $\gamma$ (for instance $\gamma\to0$ but $\gamma^2n\to\infty$), this failure probability drops below $\dfrac{\varepsilon}{2}$.
 
 ### Tool 3: a union bound keeps us out of other rings
 
@@ -258,7 +258,7 @@ A nonnegative random variable with mean at most $\varepsilon$ must take some val
 
 Now the average is good, but individual codewords may be bad. By Markov's bound, if the average is at most $\varepsilon$, then the indices with $\lambda_i>2\varepsilon$ form at most half of all indices; otherwise the average would exceed $\varepsilon$.
 
-Delete the bad codewords. At least $M/2=2^{Rn}$ remain, which is exactly an $(Rn,n)$ code: the message count is $2^{Rn}$. For every surviving codeword the failure probability is at most $2\varepsilon$. Relabel the messages and we have a code correct for all messages with error at most $2\varepsilon$.
+Delete the bad codewords. At least $\dfrac{M}{2}=2^{Rn}$ remain, which is exactly an $(Rn,n)$ code: the message count is $2^{Rn}$. For every surviving codeword the failure probability is at most $2\varepsilon$. Relabel the messages and we have a code correct for all messages with error at most $2\varepsilon$.
 
 Letting $n\to\infty$ so that $\varepsilon\to0$ gives $\lambda^*(R,n)\to0$. Achievability is proved.
 
@@ -266,7 +266,7 @@ Letting $n\to\infty$ so that $\varepsilon\to0$ gives $\lambda^*(R,n)\to0$. Achie
 
 The lecture sketches the converse; a full proof needs additional technical lemmas. Suppose a scheme with rate $R$ succeeds with probability at least $\varepsilon$.
 
-Send $c_i$. The received vector lies in $\mathrm{Ring}_\gamma(c_i)$ with probability close to 1 (Tool 2). Since the overall success probability is at least $\varepsilon$, at least an $\varepsilon/2$ fraction of the ring must decode correctly to $i$ (discarding the part outside the ring changes the fraction only slightly).
+Send $c_i$. The received vector lies in $\mathrm{Ring}_\gamma(c_i)$ with probability close to 1 (Tool 2). Since the overall success probability is at least $\varepsilon$, at least an $\dfrac{\varepsilon}{2}$ fraction of the ring must decode correctly to $i$ (discarding the part outside the ring changes the fraction only slightly).
 
 Now consider the sets "ring vectors that decode to $i$" for different $i$. They must be **pairwise disjoint**: the decoder maps each received vector to a single message, so one vector cannot belong to two messages' decoding sets.
 
@@ -279,7 +279,7 @@ $$
 Substituting $|\mathrm{Ring}_\gamma(c)|\approx2^{H(p)n}$,
 
 $$
-M\ \le\ \frac{2^{n(1-H(p))}}{\varepsilon/2},
+M\ \le\ \frac{2^{n(1-H(p))}}{\frac{\varepsilon}{2}},
 \qquad\text{so}\qquad
 R=\frac{\log_2 M}{n}\ \le\ 1-H(p)+o(1).
 $$
@@ -299,7 +299,7 @@ A second hidden assumption is that the channel flips bits **randomly**. Under an
 - BSC(p) flips each bit independently with probability $p$; repetition codes drive the error to zero but the rate to zero.
 - Rate $R=k/n$; $\lambda^*(R,n)$ is the worst-case-over-messages, best-over-codes failure probability.
 - Capacity $C=1-H(p)$: above it the error tends to 1, below it the error tends to 0.
-- At $p=1/2$, $C=0$ (the channel ignores its input); at $p=2/3$ communication is still possible via minority vote.
+- At $p=\dfrac{1}{2}$, $C=0$ (the channel ignores its input); at $p=\dfrac{2}{3}$ communication is still possible via minority vote.
 - Achievability uses a random codebook with ring decoding.
 - A ring has volume $2^{H(p)n}$; this is where entropy enters channel coding.
 - The key trick rewrites $\Pr[\tilde c\in\mathrm{Ring}(c_j)]$ as $\Pr[c_j\in\mathrm{Ring}(\tilde c)]$ to exploit uniformity.
@@ -319,11 +319,11 @@ $$
 
 Almost all transmitted bits are redundancy: roughly $100\log_2 k$ channel bits per information bit. Reliability and rate cannot both be won this way — exactly the intuition Shannon's theorem overturns.
 
-**2. Why is capacity zero at $p=1/2$? Why can we still communicate at $p=2/3$?**
+**2. Why is capacity zero at $p=\dfrac{1}{2}$? Why can we still communicate at $p=\dfrac{2}{3}$?**
 
-Reference answer: At $p=1/2$, the received bit is 0 or 1 with equal probability regardless of what was sent. The output distribution is independent of the input, so the receiver learns nothing, and $C=1-H(1/2)=0$.
+Reference answer: At $p=\dfrac{1}{2}$, the received bit is 0 or 1 with equal probability regardless of what was sent. The output distribution is independent of the input, so the receiver learns nothing, and $C=1-H(\dfrac{1}{2})=0$.
 
-At $p=2/3$, each bit flips with probability $2/3$ and $H(2/3)=H(1/3)$, so the capacity is $1-H(1/3)\approx0.082>0$. Majority vote fails, but **minority vote** succeeds: take the opposite of the majority. Equivalently, view the channel as one that flips with probability $1/3$ and invert every received bit. Flipping and not flipping are interchangeable roles.
+At $p=\dfrac{2}{3}$, each bit flips with probability $\dfrac{2}{3}$ and $H(\dfrac{2}{3})=H(\dfrac{1}{3})$, so the capacity is $1-H(\dfrac{1}{3})\approx0.082>0$. Majority vote fails, but **minority vote** succeeds: take the opposite of the majority. Equivalently, view the channel as one that flips with probability $\dfrac{1}{3}$ and invert every received bit. Flipping and not flipping are interchangeable roles.
 
 **3. The key lemma rewrites $\Pr[\tilde c\in\mathrm{Ring}(c_j)]$ as $\Pr[c_j\in\mathrm{Ring}(\tilde c)]$. Why?**
 
@@ -342,8 +342,8 @@ which Tool 1 can estimate. The rewrite relies on two facts: Hamming distance is 
 Reference answer:
 
 1. **Stirling's formula** estimates the binomial coefficient, giving ring volume $\le2^{(H(p)+\gamma)n}$;
-2. **the weak law / Chebyshev** shows $d_H(c_i,\tilde c)$, a sum of $n$ independent indicators with mean $pn$, lies in its own ring with probability at least $1-\varepsilon/2$;
-3. **a union bound** over the other $M-1$ codewords bounds the probability of landing in any foreign ring by $M\cdot2^{(H(p)+\gamma)n}/2^n$, which vanishes when $R<1-H(p)$.
+2. **the weak law / Chebyshev** shows $d_H(c_i,\tilde c)$, a sum of $n$ independent indicators with mean $pn$, lies in its own ring with probability at least $1-\dfrac{\varepsilon}{2}$;
+3. **a union bound** over the other $M-1$ codewords bounds the probability of landing in any foreign ring by $\dfrac{M\cdot2^{(H(p)+\gamma)n}}{2^n}$, which vanishes when $R<1-H(p)$.
 
 Together they give probability at least $1-\varepsilon$ of being in one's own ring and in no other.
 
@@ -363,7 +363,7 @@ $\gamma$ is the half-width of the shell. It tends to zero as $n\to\infty$ but mu
 
 **7. Use a counting argument to show that rates above $1-H(p)$ cannot be reliable.**
 
-Reference answer: Suppose a scheme succeeds with probability at least $\varepsilon$. On sending $c_i$, the output lands in $\mathrm{Ring}(c_i)$ with probability close to 1, so at least an $\varepsilon/2$ fraction of that ring must decode correctly to $i$.
+Reference answer: Suppose a scheme succeeds with probability at least $\varepsilon$. On sending $c_i$, the output lands in $\mathrm{Ring}(c_i)$ with probability close to 1, so at least an $\dfrac{\varepsilon}{2}$ fraction of that ring must decode correctly to $i$.
 
 For different $i$, the sets of vectors decoding to $i$ must be pairwise disjoint — otherwise one received vector would map to two messages, contradicting that decoding is a function.
 
@@ -373,7 +373,7 @@ $$
 M\cdot\frac{\varepsilon}{2}\cdot|\mathrm{Ring}|\ \le\ 2^n .
 $$
 
-With $|\mathrm{Ring}|\approx2^{H(p)n}$ this gives $M\le2^{(1-H(p))n}/\varepsilon$, i.e. $R\le1-H(p)+o(1)$. So $R>1-H(p)$ forces $\varepsilon\to0$, and success disappears.
+With $|\mathrm{Ring}|\approx2^{H(p)n}$ this gives $\dfrac{M\le2^{(1-H(p))n}}{\varepsilon}$, i.e. $R\le1-H(p)+o(1)$. So $R>1-H(p)$ forces $\varepsilon\to0$, and success disappears.
 
 **8. The random codebook is theoretically optimal but impractical. How does the next lecture fix this?**
 

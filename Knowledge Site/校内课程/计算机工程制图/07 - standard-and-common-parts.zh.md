@@ -19,7 +19,7 @@ sources:
 
 ## 学习要点
 
-![本章结构](/images/engineering-drawing/chapter-07/img_20261203_104625_k39rnbqt.png)
+![本章结构](/images/engineering-drawing/chapter-07/img_20261203_104625_k39rnbqt.webp)
 
 **学习目标** ：学习标准件、常用件的 **结构、规定画法及标注** 。
 
@@ -33,7 +33,7 @@ sources:
 | （4） | **滚动轴承** 的表达 | 7.5 |
 | （5） | **弹簧** 的表达 | **课件未提供** |
 
-![学习目标](/images/engineering-drawing/chapter-07/img_20261203_104629_tlmvvytu.png)
+![学习目标](/images/engineering-drawing/chapter-07/img_20261203_104629_tlmvvytu.webp)
 
 **内容框架** ：
 
@@ -56,11 +56,11 @@ sources:
 > 现代机械设备中，除一般零件外，还要求尽量使用 **螺栓、螺母、垫圈、滚动轴承、键、销** 等 **标准件** ，\
 > 并广泛使用 **齿轮、带轮、棘轮和弹簧** 等 **常用件** ，以降低生产成本。
 
-![为什么用标准件](/images/engineering-drawing/chapter-07/img_20261203_104634_2plkbwum.png)
+![为什么用标准件](/images/engineering-drawing/chapter-07/img_20261203_104634_2plkbwum.webp)
 
-![常见紧固件的中英文](/images/engineering-drawing/chapter-07/img_20261203_104639_uqcuanfc.png)
+![常见紧固件的中英文](/images/engineering-drawing/chapter-07/img_20261203_104639_uqcuanfc.webp)
 
-![螺钉的制造（车螺纹结构）](/images/engineering-drawing/chapter-07/img_20261203_104643_dk909q7r.png)
+![螺钉的制造（车螺纹结构）](/images/engineering-drawing/chapter-07/img_20261203_104643_dk909q7r.webp)
 
 > **课件里放了一个真实事故案例** （p06）：1990 年英国航空 5390 号班机，\
 > 挡风玻璃的 90 颗螺丝里有 84 颗 **直径小了 1 mm** 、6 颗 **长度短了 3 mm** ，起飞后挡风玻璃飞出、机长被吸出窗外。\
@@ -76,11 +76,11 @@ sources:
 > 在圆柱（或圆锥） **外表面** 上的螺纹称 **外螺纹** ；\
 > 在圆柱（或圆锥） **孔内表面** 上的螺纹称 **内螺纹** 。
 
-![螺纹的形成](/images/engineering-drawing/chapter-07/img_20261203_104647_tjzrnmhr.png)
+![螺纹的形成](/images/engineering-drawing/chapter-07/img_20261203_104647_tjzrnmhr.webp)
 
 > **加工方法** ：车外螺纹 / 车内螺纹（工件夹在卡盘上，用车刀切出）。
 
-![螺纹的加工方法](/images/engineering-drawing/chapter-07/img_20261203_104651_39lwrmvc.png)
+![螺纹的加工方法](/images/engineering-drawing/chapter-07/img_20261203_104651_39lwrmvc.webp)
 
 > **螺旋运动中的转动和进给** ：以三角形刀片为例，一边 **绕圆柱转** 、一边 **沿轴向匀速前进** ，\
 > 刀片在圆柱表面切出螺旋槽。 **转一圈前进的距离 = 导程** 。
@@ -91,11 +91,11 @@ sources:
 
 > **螺纹的轴向剖面形状称为牙型。** 其凸起部分称为螺纹的 **牙** ，凸起的顶端称为 **牙顶** ，沟槽的底部称为 **牙底** 。
 
-![牙型、牙顶、牙底](/images/engineering-drawing/chapter-07/img_20261203_104655_rmjnj0kr.png)
+![牙型、牙顶、牙底](/images/engineering-drawing/chapter-07/img_20261203_104655_rmjnj0kr.webp)
 
 **四种常见牙型** ：
 
-![四种牙型](/images/engineering-drawing/chapter-07/img_20261203_104659_3olns1rq.png)
+![四种牙型](/images/engineering-drawing/chapter-07/img_20261203_104659_3olns1rq.webp)
 
 | 牙型 | 牙型角 | 用途 |
 | --- | --- | --- |
@@ -104,7 +104,7 @@ sources:
 | **锯齿形** | 3° / 30°（不对称） | **传动** ，只能传递 **单方向** 动力 |
 | **矩形** | — | 传动（ **非标准** ，已很少用） |
 
-![各种螺纹的用途](/images/engineering-drawing/chapter-07/img_20261203_104703_is8z2gd8.png)
+![各种螺纹的用途](/images/engineering-drawing/chapter-07/img_20261203_104703_is8z2gd8.webp)
 
 > **联接螺纹和传动螺纹** ： **三角形/管螺纹 → 联接；梯形/锯齿形 → 传动。**\
 > 为什么？三角形牙 **自锁性好** （不会自己松），适合拧紧固定；梯形牙 **强度高、传动效率高** ，适合把旋转变成直线运动。
@@ -117,11 +117,11 @@ sources:
 | **中径** | 母线通过牙型上 **沟槽与凸起宽度相等** 处的假想圆柱直径 | 外 **d2** / 内 **D2** |
 | **小径** | 外螺纹 **牙底** 圆 / 内螺纹 **牙顶** 圆 相重合的假想圆柱面直径 | 外 **d1** / 内 **D1** |
 
-![大径与小径](/images/engineering-drawing/chapter-07/img_20261203_104707_ha9oge0c.png)
+![大径与小径](/images/engineering-drawing/chapter-07/img_20261203_104707_ha9oge0c.webp)
 
-![螺纹牙型上的中径位置](/images/engineering-drawing/chapter-07/img_20261203_104712_ur8m6sgd.png)
+![螺纹牙型上的中径位置](/images/engineering-drawing/chapter-07/img_20261203_104712_ur8m6sgd.webp)
 
-![螺纹五要素（原作者绘制）](/images/engineering-drawing/chapter-07/img_20261203_104621_83gjn1rj.png)
+![螺纹五要素（原作者绘制）](/images/engineering-drawing/chapter-07/img_20261203_104621_83gjn1rj.webp)
 
 > **外螺纹与内螺纹的直径** ：\
 > **「大径在外、小径在里」是对外螺纹说的** ；对内螺纹 **正好反过来** （大径在材料里、小径是孔）。\
@@ -135,14 +135,14 @@ sources:
 > 沿 **一条** 螺旋线形成的螺纹叫 **单线螺纹** ；\
 > 沿 **两条或两条以上** 在轴向等距分布的螺旋线所形成的螺纹叫 **多线螺纹** 。
 
-![单线螺纹与双线螺纹](/images/engineering-drawing/chapter-07/img_20261203_104716_vdb19pd6.png)
+![单线螺纹与双线螺纹](/images/engineering-drawing/chapter-07/img_20261203_104716_vdb19pd6.webp)
 
 **4. 螺距 P 与导程 Ph**
 
 > **螺纹上相邻两牙在中径线上对应两点之间的轴向距离 P 称为螺距。**\
 > **同一条螺纹上相邻两牙在中径线上对应两点之间的轴向距离 Ph 称为导程。**
 
-![螺距与导程](/images/engineering-drawing/chapter-07/img_20261203_104720_7hi6mmv2.png)
+![螺距与导程](/images/engineering-drawing/chapter-07/img_20261203_104720_7hi6mmv2.webp)
 
 $$
 \text{单线螺纹：} P = P_h \qquad\qquad \text{多线螺纹：} P = \frac{P_h}{n}
@@ -157,19 +157,19 @@ $$
 > 单线螺纹只有一条"楼梯"，转一圈只上一层 → **P = Ph** 。\
 > 双线螺纹有两条交错"楼梯"，转一圈会跨过两个台阶 → **Ph = 2P** 。
 >
-> **公式变形** ： $P_h = n \cdot P$ 或 $P = P_h / n$ 。\
+> **公式变形** ： $P_h = n \cdot P$ 或 $P = \dfrac{P_h}{n}$ 。\
 > 标注时写的是「 **导程（P 螺距）** 」，例如 `Tr40×14(P7)` 表示 **导程 14、螺距 7** （所以是 2 线）。
 
 **5. 旋向**
 
 > **右旋（常用）/ 左旋。**
 
-![右旋与左旋](/images/engineering-drawing/chapter-07/img_20261203_104724_p2xavda1.png)
+![右旋与左旋](/images/engineering-drawing/chapter-07/img_20261203_104724_p2xavda1.webp)
 
 > **一般普通紧固件都是右旋螺纹** ，只有在特殊情况下才选用左旋螺纹。\
 > 例如： **液化气钢瓶接口** 用左旋螺纹，是为了防止其他接头误接（安全设计）。
 
-![左旋螺纹的用途](/images/engineering-drawing/chapter-07/img_20261203_104728_09thwcad.png)
+![左旋螺纹的用途](/images/engineering-drawing/chapter-07/img_20261203_104728_09thwcad.webp)
 
 > **螺纹旋向的判断** ：把螺杆 **竖起来** 看，螺纹 **右边高、左边低** （`\` 方向）就是 **右旋** ；\
 > **左边高、右边低** （`/` 方向）就是 **左旋** 。\
@@ -183,7 +183,7 @@ $$
 > - **牙型符合标准** 而 **大径或螺距不符合** 标准的，称为 **特殊螺纹** ；
 > - **牙型不符合** 标准的，称为 **非标准螺纹** （如方牙螺纹）。
 
-![螺纹的分类](/images/engineering-drawing/chapter-07/img_20261203_104732_3tjihqgx.png)
+![螺纹的分类](/images/engineering-drawing/chapter-07/img_20261203_104732_3tjihqgx.webp)
 
 > **旋合条件** ： **只有上述五项要素完全相同的内、外螺纹才能旋合在一起。**\
 > 五项 = **牙型、大径、螺距、线数、旋向** 。\
@@ -197,7 +197,7 @@ $$
 
 > **大径线画粗实线；小径线画细实线，且画到倒角内（小径 ≈ 0.85d）；螺纹终止线画粗实线。**
 
-![外螺纹画法](/images/engineering-drawing/chapter-07/img_20261203_104736_5tfz2n6x.png)
+![外螺纹画法](/images/engineering-drawing/chapter-07/img_20261203_104736_5tfz2n6x.webp)
 
 | 画什么 | 用什么线 |
 | --- | --- |
@@ -212,7 +212,7 @@ $$
 
 > **螺纹终止线画一小段；剖面线画到大径线。**
 
-![外螺纹剖视画法](/images/engineering-drawing/chapter-07/img_20261203_104736_5tfz2n6x.png)
+![外螺纹剖视画法](/images/engineering-drawing/chapter-07/img_20261203_104736_5tfz2n6x.webp)
 
 > **外螺纹的剖面线**\
 > 剖开一根螺杆，实体部分是从轴线到大径（外表面）。所以剖面线要 **一直铺到大径那条粗实线** 为止，不能只铺到小径。
@@ -222,7 +222,7 @@ $$
 > **内螺纹画剖视图时，牙顶和螺纹终止线用粗实线表示；牙底用细实线表示。**\
 > **轴线垂直投影面的视图中，小径圆画粗实线，大径圆画细实线，只画约 3/4 圈，倒角圆省略不画。**
 
-![内螺纹画法](/images/engineering-drawing/chapter-07/img_20261203_104740_dms4s7l8.png)
+![内螺纹画法](/images/engineering-drawing/chapter-07/img_20261203_104740_dms4s7l8.webp)
 
 | 画什么 | 用什么线 |
 | --- | --- |
@@ -233,7 +233,7 @@ $$
 | 端视图的 **大径圆** | **细实线** ，只画 **3/4 圈** |
 | 端视图的 **倒角圆** | **省略不画** |
 
-![内、外螺纹画法对照（原作者绘制）](/images/engineering-drawing/chapter-07/img_20261203_104617_kcovke40.png)
+![内、外螺纹画法对照（原作者绘制）](/images/engineering-drawing/chapter-07/img_20261203_104617_kcovke40.webp)
 
 > **内、外螺纹的粗线位置** ：\
 > **「粗的永远是牙顶」。**
@@ -253,7 +253,7 @@ $$
 > 钻孔底部有 **118°** 的钻尖角，攻丝（切螺纹）只能攻到 **120°** 左右，所以 **攻丝深度比钻孔略浅** 。\
 > 图中 **0.5D** 是螺纹尾部到孔底的那段距离。
 
-![不穿通螺纹孔](/images/engineering-drawing/chapter-07/img_20261203_104744_m2np9pfj.png)
+![不穿通螺纹孔](/images/engineering-drawing/chapter-07/img_20261203_104744_m2np9pfj.webp)
 
 > **钻尖角与孔口倒角**\
 > 因为 **钻孔用的是钻头** （尖端 118°）， **攻丝用的是丝锥** （尖端约 120°）。\
@@ -266,7 +266,7 @@ $$
 > **1\. 旋合部分按外螺纹的画法绘制，其余部分按各自画法绘制。**\
 > **2\. 表示大、小径的粗细实线要对齐，与倒角大小无关。**
 
-![内外螺纹连接画法](/images/engineering-drawing/chapter-07/img_20261203_104747_rftp109g.png)
+![内外螺纹连接画法](/images/engineering-drawing/chapter-07/img_20261203_104747_rftp109g.webp)
 
 **画图步骤** ：
 
@@ -274,7 +274,7 @@ $$
 > ★ 确定内螺纹的端面位置；\
 > ★ 画内螺纹及其余部分投影。
 
-![连接画法步骤](/images/engineering-drawing/chapter-07/img_20261203_104751_m73awa9i.png)
+![连接画法步骤](/images/engineering-drawing/chapter-07/img_20261203_104751_m73awa9i.webp)
 
 > **连接画法中的对齐关系** ：\
 > **外螺纹的粗线（大径）要和内螺纹的粗线（小径）对齐吗？不！**\
@@ -294,7 +294,7 @@ $$
 
 #### 1. 螺纹类型总表
 
-![螺纹类型总表](/images/engineering-drawing/chapter-07/img_20261203_104755_2q8f1sxq.png)
+![螺纹类型总表](/images/engineering-drawing/chapter-07/img_20261203_104755_2q8f1sxq.webp)
 
 | 大类 | 螺纹种类 | 特征代号 | 用途 |
 | --- | --- | --- | --- |
@@ -309,7 +309,7 @@ $$
 
 > **螺纹特征代号 M — 公称直径 × 螺距 — 旋向 — 公差带代号 — 旋合长度代号**
 
-![普通螺纹的标注格式](/images/engineering-drawing/chapter-07/img_20261203_104800_nbt2hoto.png)
+![普通螺纹的标注格式](/images/engineering-drawing/chapter-07/img_20261203_104800_nbt2hoto.webp)
 
 **五条规则（★）** ：
 
@@ -336,7 +336,7 @@ $$
 
 **示例拆解** ：
 
-![标注示例 1](/images/engineering-drawing/chapter-07/img_20261203_104804_7om3g0g5.png)
+![标注示例 1](/images/engineering-drawing/chapter-07/img_20261203_104804_7om3g0g5.webp)
 
 `M10×1 LH - 5g6g - S`
 
@@ -351,7 +351,7 @@ $$
 
 > **完整意义** ：公称直径 10 mm、螺距 1 mm 的 **单线左旋细牙普通外螺纹** ；公差带代号 5g6g，短旋合长度。
 
-![标注示例 2](/images/engineering-drawing/chapter-07/img_20261203_104807_somfzrxf.png)
+![标注示例 2](/images/engineering-drawing/chapter-07/img_20261203_104807_somfzrxf.webp)
 
 `M8 - 6h - L`
 
@@ -368,7 +368,7 @@ $$
 > **非螺纹密封管螺纹** ：`G` 尺寸代号 公差等级代号 **—** 旋向\
 > **用螺纹密封管螺纹** ：`R / Rc / Rp` 尺寸代号 **—** 旋向
 
-![管螺纹的标注](/images/engineering-drawing/chapter-07/img_20261203_104811_41mc3036.png)
+![管螺纹的标注](/images/engineering-drawing/chapter-07/img_20261203_104811_41mc3036.webp)
 
 **说明** ：
 
@@ -378,7 +378,7 @@ $$
 
 **示例** ：
 
-![管螺纹示例 G1](/images/engineering-drawing/chapter-07/img_20261203_104815_mqft75j5.png)
+![管螺纹示例 G1](/images/engineering-drawing/chapter-07/img_20261203_104815_mqft75j5.webp)
 
 `G1`
 
@@ -393,7 +393,7 @@ $$
 
 > **格式** ：`Tr`（或 `B`）公称直径 **×** 导程（P 螺距）旋向 **—** 公差带代号 **—** 旋合长度代号
 
-![梯形/锯齿形螺纹的标注](/images/engineering-drawing/chapter-07/img_20261203_104820_5eq2iasv.png)
+![梯形/锯齿形螺纹的标注](/images/engineering-drawing/chapter-07/img_20261203_104820_5eq2iasv.webp)
 
 **说明** ：
 
@@ -401,7 +401,7 @@ $$
 > 2. 螺纹旋合长度代号有\*\*中（N）、长（L）\*\*两种，中等旋合长度 "N" **可不标注** ；
 > 3. **单线螺纹可将"导程（P 螺距）"改成"螺距"** 。
 
-![梯形螺纹示例](/images/engineering-drawing/chapter-07/img_20261203_104824_7lsykz2z.png)
+![梯形螺纹示例](/images/engineering-drawing/chapter-07/img_20261203_104824_7lsykz2z.webp)
 
 `Tr40×14(P7)LH-7E`
 
@@ -416,9 +416,9 @@ $$
 > 螺纹紧固件的结构、型式及尺寸和要求 **均已标准化** ，并有标准件厂大量生产，根据规定标记，可从手册中查出有关尺寸。\
 > **螺纹紧固件都是标准件。因此在设计时，只需按规定标记，外购即可，不需画出零件图。**
 
-![螺纹紧固件概述](/images/engineering-drawing/chapter-07/img_20261203_104828_ebv6tjwg.png)
+![螺纹紧固件概述](/images/engineering-drawing/chapter-07/img_20261203_104828_ebv6tjwg.webp)
 
-![常用螺纹紧固件](/images/engineering-drawing/chapter-07/img_20261203_104839_i5cqgb8l.png)
+![常用螺纹紧固件](/images/engineering-drawing/chapter-07/img_20261203_104839_i5cqgb8l.webp)
 
 #### （一）标记格式
 
@@ -432,15 +432,15 @@ $$
 | **螺母** | 名称 标准代号 螺纹代号 | `螺母 GB/T 6170 M12` | 螺纹大径 |
 | **垫圈** | 名称 标准代号 **规格** | `垫圈 GB/T 97.1 14` | 规格 = **用于 M14 的螺栓** |
 
-![螺栓标记](/images/engineering-drawing/chapter-07/img_20261203_104843_o251jt8y.png)
+![螺栓标记](/images/engineering-drawing/chapter-07/img_20261203_104843_o251jt8y.webp)
 
-![双头螺柱标记](/images/engineering-drawing/chapter-07/img_20261203_104848_pv3pz6y3.png)
+![双头螺柱标记](/images/engineering-drawing/chapter-07/img_20261203_104848_pv3pz6y3.webp)
 
-![螺钉标记](/images/engineering-drawing/chapter-07/img_20261203_104854_sla0sig0.png)
+![螺钉标记](/images/engineering-drawing/chapter-07/img_20261203_104854_sla0sig0.webp)
 
-![螺母标记](/images/engineering-drawing/chapter-07/img_20261203_104858_nrajpotf.png)
+![螺母标记](/images/engineering-drawing/chapter-07/img_20261203_104858_nrajpotf.webp)
 
-![垫圈标记](/images/engineering-drawing/chapter-07/img_20261203_104904_hf3v6kgx.png)
+![垫圈标记](/images/engineering-drawing/chapter-07/img_20261203_104904_hf3v6kgx.webp)
 
 > **垫圈的标记** ：垫圈写的是「 **规格** 」，如 `垫圈 GB/T 97.1 14`，\
 > 这个 14 **不是垫圈自己的直径** ，而是「 **配 M14 的螺栓用** 」。\
@@ -452,7 +452,7 @@ $$
 
 > 适用： **两个零件都不太厚** ，可以打通孔。
 
-![螺栓连接的比例画法](/images/engineering-drawing/chapter-07/img_20261203_104909_t5zr9yen.png)
+![螺栓连接的比例画法](/images/engineering-drawing/chapter-07/img_20261203_104909_t5zr9yen.webp)
 
 **四条要点** ：
 
@@ -475,7 +475,7 @@ $$
 | 垫圈厚 | **0.15d** |
 | 螺栓伸出螺母的长度 | **0.3d** |
 
-![螺栓连接画图步骤](/images/engineering-drawing/chapter-07/img_20261203_104913_tzx81pdh.png)
+![螺栓连接画图步骤](/images/engineering-drawing/chapter-07/img_20261203_104913_tzx81pdh.webp)
 
 > 💡 **课件提示：先画俯视图较方便** （因为俯视图上能直接看出螺栓、垫圈、螺母的 **同心圆** 和位置，定好圆心再往上投影）。
 
@@ -483,7 +483,7 @@ $$
 
 > 适用： **一个零件太厚** ，不能打通孔（比如机体），只能用螺柱"一头拧进厚件、一头穿过薄件"。
 
-![双头螺柱连接](/images/engineering-drawing/chapter-07/img_20261203_104918_i3v8rfrz.png)
+![双头螺柱连接](/images/engineering-drawing/chapter-07/img_20261203_104918_i3v8rfrz.webp)
 
 $$
 l_{\text{计}} = t + 0.15d\ (\text{垫圈厚}) + 0.8d\ (\text{螺母厚}) + 0.3d
@@ -503,13 +503,13 @@ $$
 > 铝合金最软 → 要拧 **2d** ；钢最硬 → **d** 就够。\
 > **口诀：「越软越深」** 。
 
-![装配图简化画法](/images/engineering-drawing/chapter-07/img_20261203_104924_rr2mtv6m.png)
+![装配图简化画法](/images/engineering-drawing/chapter-07/img_20261203_104924_rr2mtv6m.webp)
 
 **3. 螺钉连接**
 
 > 适用： **受力不大、不常拆卸** 的场合（螺钉直接拧进下面那个零件的螺纹孔）。
 
-![螺钉连接](/images/engineering-drawing/chapter-07/img_20261203_104928_cb06a6n4.png)
+![螺钉连接](/images/engineering-drawing/chapter-07/img_20261203_104928_cb06a6n4.webp)
 
 $$
 l_{\text{计}} = b_m + t
@@ -519,7 +519,7 @@ $$
 
 > **允许将螺纹画到底** （简化画法）。
 
-![螺纹画到底](/images/engineering-drawing/chapter-07/img_20261203_104932_pz4vgmg7.png)
+![螺纹画到底](/images/engineering-drawing/chapter-07/img_20261203_104932_pz4vgmg7.webp)
 
 **4. 紧定螺钉连接**
 
@@ -527,7 +527,7 @@ $$
 > 紧定螺钉分 **锥端、柱端、平端** 三种。\
 > **锥端紧定螺钉** 靠端部锥面顶入机件上的小锥坑起定位、固定作用。
 
-![紧定螺钉连接](/images/engineering-drawing/chapter-07/img_20261203_104936_miy7iw5n.png)
+![紧定螺钉连接](/images/engineering-drawing/chapter-07/img_20261203_104936_miy7iw5n.webp)
 
 **5. 三种连接的对比**
 
@@ -549,9 +549,9 @@ $$
 
 > 下图列出螺纹连接中常见的错误画法。
 
-![常见错误画法（1）](/images/engineering-drawing/chapter-07/img_20261203_104941_8wr58jny.png)
+![常见错误画法（1）](/images/engineering-drawing/chapter-07/img_20261203_104941_8wr58jny.webp)
 
-![常见错误画法（2）](/images/engineering-drawing/chapter-07/img_20261203_104945_yridpaef.png)
+![常见错误画法（2）](/images/engineering-drawing/chapter-07/img_20261203_104945_yridpaef.webp)
 
 **常见错误与正确画法** ：
 
@@ -576,13 +576,13 @@ $$
 > **键是标准件** ，通常用键来 **联结轴和轴上的零件** （如齿轮、带轮等），使它们能 **一起转动并传递转矩** ，这种连接称为 **键连接** 。\
 > 与螺纹连接相同，键连接也是常用的 **可拆卸连接** 。
 
-![键连接轴和轮毂的示意图](/images/engineering-drawing/chapter-07/img_20261203_104949_gnsoro6u.png)
+![键连接轴和轮毂的示意图](/images/engineering-drawing/chapter-07/img_20261203_104949_gnsoro6u.webp)
 
 ### 一、键的标记
 
 > 常用键的种类有 **普通平键、半圆键和钩头楔键** 三种。
 
-![键的标记（普通平键）](/images/engineering-drawing/chapter-07/img_20261203_104954_t2iydhbu.png)
+![键的标记（普通平键）](/images/engineering-drawing/chapter-07/img_20261203_104954_t2iydhbu.webp)
 
 | 键 | 标记示例 | 含义 |
 | --- | --- | --- |
@@ -590,7 +590,7 @@ $$
 | **半圆键** | `键 6×10×25 GB/T 1099-2003` | b=6、h=10、 **d1=25** 的半圆键 |
 | **钩头楔键** | `键 18×11×100 GB/T 1565-2003` | b=18、h=11、l=100 的钩头楔键 |
 
-![半圆键与钩头楔键的标记](/images/engineering-drawing/chapter-07/img_20261203_105000_bt2lbzkn.png)
+![半圆键与钩头楔键的标记](/images/engineering-drawing/chapter-07/img_20261203_105000_bt2lbzkn.webp)
 
 > **键的标记顺序** ：键的标记一律是 **`宽 × 高 × 长`** （半圆键的第三个数是 **直径** ）。\
 > 顺序记成「 **宽高长** 」，别写成"长宽高"。
@@ -601,7 +601,7 @@ $$
 
 > **顶面留有间隙，两侧面接触。**
 
-![普通平键连接](/images/engineering-drawing/chapter-07/img_20261203_105004_d3mc8qqe.png)
+![普通平键连接](/images/engineering-drawing/chapter-07/img_20261203_105004_d3mc8qqe.webp)
 
 > **普通平键的传力与配合**\
 > 因为平键 **靠两个侧面** 卡住轴和轮毂来 **传递转矩** （侧面是工作面）。\
@@ -625,14 +625,14 @@ $$
 > **顶面留有间隙，侧面接触。**\
 > 半圆键常用在 **载荷不大的传动轴** 上，连接情况及画法与普通平键相似。
 
-![半圆键连接](/images/engineering-drawing/chapter-07/img_20261203_105008_ipzawnxy.png)
+![半圆键连接](/images/engineering-drawing/chapter-07/img_20261203_105008_ipzawnxy.webp)
 
 #### 3. 钩头楔键连接
 
 > **顶面接触，侧面留有间隙。**\
 > 钩头楔键的 **顶面具有 1:100 的斜度** ，装配时打入键槽， **依靠键的顶面和底面与轮和轴之间挤压的摩擦力连接** 。
 
-![钩头楔键连接](/images/engineering-drawing/chapter-07/img_20261203_105012_5r2x85b2.png)
+![钩头楔键连接](/images/engineering-drawing/chapter-07/img_20261203_105012_5r2x85b2.webp)
 
 > **这里是跟平键完全相反的地方，极易记混** ：
 
@@ -649,7 +649,7 @@ $$
 > 轴槽标注： **l** （槽长）、 **d − t** （槽底到对侧的距离）、 **b** （槽宽）\
 > 孔槽标注： **D + t1** 、 **b**
 
-![键槽的画法及尺寸](/images/engineering-drawing/chapter-07/img_20261203_105019_nrmw8ljc.png)
+![键槽的画法及尺寸](/images/engineering-drawing/chapter-07/img_20261203_105019_nrmw8ljc.webp)
 
 > **键槽标注与测量**\
 > 因为 **键槽深度 t、t1 都是从"键槽底面"量到"配合面"的距离** ，但
@@ -666,7 +666,7 @@ $$
 > 键的标记为 `8×7×32 GB/T 1096-2003`。\
 > 还可查得轴上键槽深 **t = 4.0 mm** ，轮毂上键槽深 **t1 = 3.3 mm** 。
 
-![键槽查表例题](/images/engineering-drawing/chapter-07/img_20261203_105023_9p1p5ap2.png)
+![键槽查表例题](/images/engineering-drawing/chapter-07/img_20261203_105023_9p1p5ap2.webp)
 
 > **键槽尺寸查表** ：这类题 **必须查表** ，不能自己算。\
 > 查表顺序： **轴径 → b、h → t、t1 → 写标记** 。
@@ -680,7 +680,7 @@ $$
 > **圆柱销、圆锥销** 通常用于零件间的 **联接或定位** ；\
 > **开口销** 常用在 **螺纹联接的锁紧装置** 中，以防止螺母的松脱。
 
-![销用于定位、连接和锁紧的示例](/images/engineering-drawing/chapter-07/img_20261203_105028_h30wpjsg.png)
+![销用于定位、连接和锁紧的示例](/images/engineering-drawing/chapter-07/img_20261203_105028_h30wpjsg.webp)
 
 ### 一、销的标记
 
@@ -690,15 +690,15 @@ $$
 | **圆柱销** | `销 GB/T 119.1 A8×50` | d=8、l=50 的 **A 型圆柱销** |
 | **开口销** | `销 GB/T 91 5×50` | d=5、l=50 的 **开口销** （公称规格为 **开口销孔的公称直径** ） |
 
-![圆锥销标记](/images/engineering-drawing/chapter-07/img_20261203_105032_j94gvdjo.png)
+![圆锥销标记](/images/engineering-drawing/chapter-07/img_20261203_105032_j94gvdjo.webp)
 
-![圆柱销标记](/images/engineering-drawing/chapter-07/img_20261203_105037_cw3gqfgj.png)
+![圆柱销标记](/images/engineering-drawing/chapter-07/img_20261203_105037_cw3gqfgj.webp)
 
-![开口销标记](/images/engineering-drawing/chapter-07/img_20261203_105041_cttcd6ua.png)
+![开口销标记](/images/engineering-drawing/chapter-07/img_20261203_105041_cttcd6ua.webp)
 
 ### 二、销连接的画法
 
-![圆柱销、圆锥销连接](/images/engineering-drawing/chapter-07/img_20261203_105045_jbygdbfj.png)
+![圆柱销、圆锥销连接](/images/engineering-drawing/chapter-07/img_20261203_105045_jbygdbfj.webp)
 
 > **三条要点（★）** ：
 >
@@ -707,7 +707,7 @@ $$
 > 2. **圆锥销的公称直径是小端直径** ，在圆锥销孔上 **需用引线标注尺寸** 。
 > 3. **在剖视图中，当剖切平面通过销的轴线时，销按不剖绘制；当剖切平面垂直于销的轴线时，销应画出剖面线。**
 
-![销连接的画法要点](/images/engineering-drawing/chapter-07/img_20261203_105050_m73l7ap5.png)
+![销连接的画法要点](/images/engineering-drawing/chapter-07/img_20261203_105050_m73l7ap5.webp)
 
 > **销孔配作的原因**\
 > 因为销孔要求 **两个零件的孔完全同心** ，如果分开钻孔，误差会让销插不进去。\
@@ -723,7 +723,7 @@ $$
 > 开口销应用于 **带孔螺栓和槽形螺母** 时，将其插入槽形螺母的槽口和带孔螺栓的孔，\
 > 并将 **销的尾部叉开** ，防止螺母松脱。
 
-![开口销应用](/images/engineering-drawing/chapter-07/img_20261203_105054_is7n6vl0.png)
+![开口销应用](/images/engineering-drawing/chapter-07/img_20261203_105054_is7n6vl0.webp)
 
 ---
 
@@ -731,7 +731,7 @@ $$
 
 > 齿轮是广泛应用于机器和部件中的 **传动零件** 。它的主要作用是 **传递动力或改变转速和旋转方向** 。
 
-![齿轮的分类](/images/engineering-drawing/chapter-07/img_20261203_105058_0mdt86od.png)
+![齿轮的分类](/images/engineering-drawing/chapter-07/img_20261203_105058_0mdt86od.webp)
 
 **按两轴相互位置分三大类** ：
 
@@ -743,7 +743,7 @@ $$
 
 ### 一、圆柱齿轮的基本参数
 
-![圆柱齿轮的基本参数](/images/engineering-drawing/chapter-07/img_20261203_105102_btwkb5jd.png)
+![圆柱齿轮的基本参数](/images/engineering-drawing/chapter-07/img_20261203_105102_btwkb5jd.webp)
 
 | 名称 | 定义 | 代号 |
 | --- | --- | --- |
@@ -751,9 +751,9 @@ $$
 | **齿顶圆** | 轮齿 **顶端** 所在的圆 | **da** |
 | **齿根圆** | 轮齿 **根部** 所在的圆 | **df** |
 | **中心距** | 两啮合齿轮轴线之间的距离 | **a** |
-| **传动比** | 主动轮转速 n1 与从动轮转速 n2 之比；也等于从动轮齿数 z2 与主动轮齿数 z1 之比， $i = n_1/n_2 = z_2/z_1$ | **i** |
+| **传动比** | 主动轮转速 n1 与从动轮转速 n2 之比；也等于从动轮齿数 z2 与主动轮齿数 z1 之比， $i = \dfrac{n_1}{n_2} = \dfrac{z_2}{z_1}$ | **i** |
 
-![齿距、齿高、节圆](/images/engineering-drawing/chapter-07/img_20261203_105107_sclrcrr0.png)
+![齿距、齿高、节圆](/images/engineering-drawing/chapter-07/img_20261203_105107_sclrcrr0.webp)
 
 | 名称 | 定义 |
 | --- | --- |
@@ -774,7 +774,7 @@ $$
 > **模数大，齿距也增大，齿厚 s 也随之增大，因而齿轮的承载能力也增大。**\
 > **不同模数的齿轮，要用不同模数的刀具来加工制造。**
 
-![模数标准系列](/images/engineering-drawing/chapter-07/img_20261203_105112_8epntqik.png)
+![模数标准系列](/images/engineering-drawing/chapter-07/img_20261203_105112_8epntqik.webp)
 
 > **模数的含义** ：\
 > 齿轮的齿数 z 和分度圆直径 d 的关系是 $d = m \cdot z$ 。\
@@ -787,7 +787,7 @@ $$
 
 **标准直齿圆柱齿轮的计算公式** ：
 
-![标准直齿圆柱齿轮计算公式](/images/engineering-drawing/chapter-07/img_20261203_105117_fm1kf4t4.png)
+![标准直齿圆柱齿轮计算公式](/images/engineering-drawing/chapter-07/img_20261203_105117_fm1kf4t4.webp)
 
 > 这张表建议直接背下来（ $m$ = 模数， $z$ = 齿数）：
 
@@ -820,13 +820,13 @@ $$
 > **中心距** $a = \frac{1}{2} \times 2 \times (30+50) =$ **80**
 >
 > **中心距验算** ：中心距也可以用 **两个分度圆半径相加** 验证 ——\
-> $(60 + 100)/2 = 80$ ✓。因为 **标准齿轮啮合时，节圆 = 分度圆** ，两分度圆正好相切于节点。
+> $\dfrac{60 + 100}{2} = 80$ ✓。因为 **标准齿轮啮合时，节圆 = 分度圆** ，两分度圆正好相切于节点。
 
 ### 二、圆柱齿轮的画法
 
 #### 1. 单个圆柱齿轮的画法
 
-![单个圆柱齿轮画法](/images/engineering-drawing/chapter-07/img_20261203_105121_k7kp7od2.png)
+![单个圆柱齿轮画法](/images/engineering-drawing/chapter-07/img_20261203_105121_k7kp7od2.webp)
 
 **三个圆（端视图）** ：
 
@@ -856,13 +856,13 @@ $$
 
 #### 2. 两圆柱齿轮啮合的画法
 
-![啮合画法要点](/images/engineering-drawing/chapter-07/img_20261203_105130_yrqkt5f1.png)
+![啮合画法要点](/images/engineering-drawing/chapter-07/img_20261203_105130_yrqkt5f1.webp)
 
 > ★ **在非圆投影的剖视图中** ：两轮 **节线重合，画点划线** ； **齿根线画粗实线** ；\
 > **齿顶线画法：一个轮齿为可见，画粗实线；一个轮齿被遮住，画虚线** 。\
 > ★ **在投影为圆的视图中** ：两轮 **节圆相切** ； **齿顶圆画粗实线** ； **齿根圆画细实线或省略不画** 。
 
-![啮合处细节](/images/engineering-drawing/chapter-07/img_20261203_105134_2rr1sc8w.png)
+![啮合处细节](/images/engineering-drawing/chapter-07/img_20261203_105134_2rr1sc8w.webp)
 
 > 补充： **啮合处齿顶圆省略不画** （一个齿轮的齿顶圆进入另一个齿轮的齿根圆区域时，那一段 **不画** ，表示"被对方吃掉了"）。\
 > **不剖时齿顶线画粗实线。**
@@ -877,7 +877,7 @@ $$
 | p79 / p80 | 齿轮零件图（要表示形状、尺寸、技术要求 + 制造所需基本参数） |
 | p83 | 练习：7-9（参考课本 第 188 页） |
 
-![齿轮零件图](/images/engineering-drawing/chapter-07/img_20261203_105125_ezul207v.png)
+![齿轮零件图](/images/engineering-drawing/chapter-07/img_20261203_105125_ezul207v.webp)
 
 > **在画齿轮零件图时，不仅要表示出齿轮的形状、尺寸和技术要求，而且要表示出制造齿轮所需要的基本参数。**\
 > （所以齿轮零件图的右上角总有一小块"参数表"：模数、齿数、压力角、精度等级……）
@@ -889,11 +889,11 @@ $$
 > **滚动轴承是用作支承旋转轴和承受轴上载荷的标准件** ，具有结构紧凑、摩擦阻力小，\
 > 能在较大的载荷、转速及较高精度范围内工作，并容易满足不同的要求，是现代机器中广泛采用的标准部件。
 
-![滚动轴承](/images/engineering-drawing/chapter-07/img_20261203_105143_i6p7ue6z.png)
+![滚动轴承](/images/engineering-drawing/chapter-07/img_20261203_105143_i6p7ue6z.webp)
 
-![国内最大轴承（外径 6.25 m）](/images/engineering-drawing/chapter-07/img_20261203_105149_fek7nc6g.png)
+![国内最大轴承（外径 6.25 m）](/images/engineering-drawing/chapter-07/img_20261203_105149_fek7nc6g.webp)
 
-![微型轴承（外径 2.0 mm）](/images/engineering-drawing/chapter-07/img_20261203_105156_z37jiig2.png)
+![微型轴承（外径 2.0 mm）](/images/engineering-drawing/chapter-07/img_20261203_105156_z37jiig2.webp)
 
 > **轴承尺寸示例** ：从 **外径 6.25 米、重 14 吨** 的巨型轴承，到 **外径 2 毫米** 的微型轴承——\
 > 同样是"标准件"，尺寸跨了三个数量级。这就是标准化的威力： **规格可以极多，但画法只有一套** 。
@@ -902,7 +902,7 @@ $$
 
 > 滚动轴承的种类很多，但它们的结构大致相似，一般由 **外圈、内圈（或上圈、下圈）、滚动体和保持架** 所组成。
 
-![滚动轴承的结构](/images/engineering-drawing/chapter-07/img_20261203_105200_q2n3ljz9.png)
+![滚动轴承的结构](/images/engineering-drawing/chapter-07/img_20261203_105200_q2n3ljz9.webp)
 
 **按受力情况分三类** ：
 
@@ -914,7 +914,7 @@ $$
 
 **按滚动体形状分两类** ： **球轴承** 、 **滚子轴承** 。
 
-![滚动轴承的分类](/images/engineering-drawing/chapter-07/img_20261203_105204_c934wfdo.png)
+![滚动轴承的分类](/images/engineering-drawing/chapter-07/img_20261203_105204_c934wfdo.webp)
 
 > **轴承类型与受力方向** ：
 >
@@ -927,11 +927,11 @@ $$
 
 > **滚动轴承是一种标准部件，不需单独画出部件图。在装配图中可根据国家规定采用规定画法和特征画法。**
 
-![滚动轴承的画法说明](/images/engineering-drawing/chapter-07/img_20261203_105209_o5fxgmnv.png)
+![滚动轴承的画法说明](/images/engineering-drawing/chapter-07/img_20261203_105209_o5fxgmnv.webp)
 
 **深沟球轴承的规定画法（比例关系）** ：
 
-![深沟球轴承规定画法](/images/engineering-drawing/chapter-07/img_20261203_105209_o5fxgmnv.png)
+![深沟球轴承规定画法](/images/engineering-drawing/chapter-07/img_20261203_105209_o5fxgmnv.webp)
 
 | 标注 | 图上指的位置 |
 | --- | --- |
@@ -953,11 +953,11 @@ $$
 
 **其他类型的规定画法与特征画法** （对照表，课件分三页给）：
 
-![深沟球轴承：规定画法 / 特征画法](/images/engineering-drawing/chapter-07/img_20261203_105213_3sc64bih.png)
+![深沟球轴承：规定画法 / 特征画法](/images/engineering-drawing/chapter-07/img_20261203_105213_3sc64bih.webp)
 
-![圆柱滚子轴承：规定画法 / 特征画法](/images/engineering-drawing/chapter-07/img_20261203_105217_1wwl305y.png)
+![圆柱滚子轴承：规定画法 / 特征画法](/images/engineering-drawing/chapter-07/img_20261203_105217_1wwl305y.webp)
 
-![推力球轴承：规定画法 / 特征画法](/images/engineering-drawing/chapter-07/img_20261203_105222_a6wfoo8z.png)
+![推力球轴承：规定画法 / 特征画法](/images/engineering-drawing/chapter-07/img_20261203_105222_a6wfoo8z.webp)
 
 > **规定画法与特征画法** ：
 
@@ -977,12 +977,12 @@ $$
 > 滚动轴承的结构形式、特点、承载能力、类型和内径尺寸等均采用 **代号** 来表示\
 > （如 GB/T 271-1997、GB/T 276-2013）。滚动轴承的 **标记由名称、代号和标准编号组成** 。
 
-![轴承代号](/images/engineering-drawing/chapter-07/img_20261203_105226_tk2xaqpu.png)
+![轴承代号](/images/engineering-drawing/chapter-07/img_20261203_105226_tk2xaqpu.webp)
 
 > **代号由前置代号、基本代号和后置代号构成** ，通常用其中的 **基本代号**\
 > （含 **轴承类型代号、尺寸系列代号和内径代号** ）。
 
-![代号的组成](/images/engineering-drawing/chapter-07/img_20261203_105232_iib89baa.png)
+![代号的组成](/images/engineering-drawing/chapter-07/img_20261203_105232_iib89baa.webp)
 
 **基本代号三段** （以 `6 2 08` 为例）：
 
@@ -1002,7 +1002,7 @@ $$
 
 > 查附录四附表 4-13，滚动轴承（GB/T 276-2013），可以得到： **d = 40 mm，D = 80 mm，B = 18 mm** 。
 
-![轴承查表例题](/images/engineering-drawing/chapter-07/img_20261203_105237_2gmnujbe.png)
+![轴承查表例题](/images/engineering-drawing/chapter-07/img_20261203_105237_2gmnujbe.webp)
 
 | 页码 | 内容 |
 | --- | --- |

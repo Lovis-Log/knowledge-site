@@ -40,7 +40,7 @@ The naive "blocks of four" scheme has a limit: to send a million bits at a one-p
 | 15:48 | Definition of a linear code: closed under addition and scalar multiplication |
 | 18:10 | Generator matrix $G$; encoding $c=mG$ |
 | 22:32 | Hamming weight and distance |
-| 26:51 | Theorem: a code of minimum distance $d$ corrects $\lfloor(d-1)/2\rfloor$ errors |
+| 26:51 | Theorem: a code of minimum distance $d$ corrects $\lfloor\dfrac{d-1}{2\rfloor}$ errors |
 | 34:13 | For a linear code, minimum distance equals minimum nonzero weight |
 | 37:38 | The general Hamming family: $n=2^s-1$, $k=2^s-1-s$ |
 | 49:31 | Generator and parity-check matrices; $GH^T=0$ |
@@ -219,7 +219,7 @@ $$
 
 contradicting the definition of $d$. $\square$
 
-Geometrically, the balls of radius $t$ around distinct codewords are disjoint. A received vector inside one ball has a unique owner; near an overlap it would not. The value $t=\lfloor(d-1)/2\rfloor$ is exactly what can be guaranteed: $d=3$ gives $t=1$, $d=7$ gives $t=3$.
+Geometrically, the balls of radius $t$ around distinct codewords are disjoint. A received vector inside one ball has a unique owner; near an overlap it would not. The value $t=\lfloor\dfrac{d-1}{2\rfloor}$ is exactly what can be guaranteed: $d=3$ gives $t=1$, $d=7$ gives $t=3$.
 
 ## The general Hamming family
 
@@ -245,7 +245,7 @@ Why exactly $k$ columns? There are $2^s$ binary strings of length $s$; remove th
 2. **A sum of two rows**: the identity block has exactly two 1s; the parity part is the XOR of two distinct columns, which is nonzero, so at least one more 1. Weight at least 3.
 3. **A sum of three or more rows**: the identity block alone has at least three 1s.
 
-So $d=3$ and $\lfloor(3-1)/2\rfloor=1$ error is corrected.
+So $d=3$ and $\lfloor\dfrac{3-1}{2\rfloor}=1$ error is corrected.
 
 This also explains why the columns of $P$ must be **distinct**: two equal columns would XOR to zero, dropping the weight of that two-row sum to 2 and the minimum distance to 2, which detects but cannot correct.
 
@@ -337,7 +337,7 @@ the $(23,12,7)$ **Golay code**, connected to finite simple groups and other deep
 - Random codebooks are unimplementable and nearest-codeword decoding is generally exponential or NP-hard; structured linear codes are needed.
 - A linear code is closed under addition and scalar multiplication, contains zero, and is described by a generator matrix $G$ with $c=mG$.
 - A parity-check matrix satisfies $GH^T=0$, and the syndrome $\sigma=\tilde cH^T=eH^T$ depends only on the error.
-- Minimum distance $d$ gives correction of $\lfloor(d-1)/2\rfloor$ errors; for linear codes $d$ is the minimum nonzero weight.
+- Minimum distance $d$ gives correction of $\lfloor\dfrac{d-1}{2\rfloor}$ errors; for linear codes $d$ is the minimum nonzero weight.
 - Hamming codes have $n=2^s-1$, $k=2^s-1-s$, $d=3$, and correct one error; their parity-check columns are all nonzero $s$-bit vectors.
 - Hamming decoding is "which column equals the syndrome", costing polynomial time.
 - Hamming codes are perfect: $2^s$ syndromes match "no error plus $n$ single-bit errors"; the only binary perfect codes are Hamming and Golay.
@@ -348,7 +348,7 @@ the $(23,12,7)$ **Golay code**, connected to finite simple groups and other deep
 
 Reference answer: The three parity circles produce three check bits, and each position has a distinct pattern of circle membership. The seven positions (four message, three parity) have seven distinct patterns, so three check bits identify a single flipped position — equivalently, the seven columns of the parity-check matrix are distinct.
 
-Two errors cannot be corrected because two different pairs may yield the same check result: flipping positions $x,y$ gives the XOR of two columns, and another pair $x',y'$ could give the same XOR, making them indistinguishable. More fundamentally, the minimum distance is 3, so the theorem guarantees only $\lfloor(3-1)/2\rfloor=1$.
+Two errors cannot be corrected because two different pairs may yield the same check result: flipping positions $x,y$ gives the XOR of two columns, and another pair $x',y'$ could give the same XOR, making them indistinguishable. More fundamentally, the minimum distance is 3, so the theorem guarantees only $\lfloor\dfrac{3-1}{2\rfloor}=1$.
 
 **2. Why must a linear code contain the all-zero vector? Use this to show that minimum distance equals minimum nonzero weight.**
 
@@ -356,9 +356,9 @@ Reference answer: A linear code is closed under scalar multiplication. For any $
 
 For distinct codewords $c_1\ne c_2$, the difference $c_1-c_2$ is a nonzero codeword (closure under additive inverses). Since $d_H(c_1,c_2)=w(c_1-c_2)$, the set of pairwise distances equals the set of weights of nonzero codewords, so their minima agree.
 
-**3. Prove that a code of minimum distance $d$ corrects $\lfloor(d-1)/2\rfloor$ errors.**
+**3. Prove that a code of minimum distance $d$ corrects $\lfloor\dfrac{d-1}{2\rfloor}$ errors.**
 
-Reference answer: Let $t=\lfloor(d-1)/2\rfloor$, so $2t\le d-1$. Suppose some received vector $\tilde c$ is within distance $t$ of two distinct codewords $c_1,c_2$. The triangle inequality gives
+Reference answer: Let $t=\lfloor\dfrac{d-1}{2\rfloor}$, so $2t\le d-1$. Suppose some received vector $\tilde c$ is within distance $t$ of two distinct codewords $c_1,c_2$. The triangle inequality gives
 
 $$
 d_H(c_1,c_2)\le d_H(c_1,\tilde c)+d_H(\tilde c,c_2)\le2t\le d-1<d,

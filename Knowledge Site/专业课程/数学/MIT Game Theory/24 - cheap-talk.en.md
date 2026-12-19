@@ -39,10 +39,10 @@ The conclusions come in three layers. First, full transparency is impossible: if
 | 3:01 | Crawford and Sobel 1982: advisor and decision maker |
 | 8:44 | The bias $\beta$: the advisor wants $y=t+\beta$ |
 | 10:42 | Strategies: $m:[0,1]\to M$ and $y:M\to\mathbb{R}$ |
-| 16:05 | Babbling: one message always, decision always $1/2$ |
+| 16:05 | Babbling: one message always, decision always $\dfrac{1}{2}$ |
 | 21:27 | Full honesty is not an equilibrium: the advisor would report $t+\beta$ |
 | 25:12 | Two-cell talk: a threshold $t_1$, message Low or High |
-| 27:24 | Decisions are the cell midpoints, $t_1/2$ and $(t_1+1)/2$ |
+| 27:24 | Decisions are the cell midpoints, $\dfrac{t_1}{2}$ and $\dfrac{t_1+1}{2}$ |
 | 31:07 | Indifference at the threshold, or the cutoff drifts |
 | 35:39 | Solving gives $t_1=\tfrac12-2\beta$ |
 | 39:55 | Requires $\beta<\tfrac14$, otherwise only babbling survives |
@@ -211,14 +211,14 @@ $$
 
 At $\beta\ge\frac14$ even two-cell talk disappears and **babbling is the only equilibrium**. Once the bias is that large, no credible transmission is possible. Ball maps this onto "I am a good employee": when the advisor's position is too far away, the decision maker can only stop listening.
 
-Supplementary: the value of coarse talk can be computed. The receiver's expected loss is the average within-cell variance of the state. A uniform on an interval of width $w$ has variance $w^2/12$. With $\beta=0.1$ the cells are $0.3$ and $0.7$ wide:
+Supplementary: the value of coarse talk can be computed. The receiver's expected loss is the average within-cell variance of the state. A uniform on an interval of width $w$ has variance $\dfrac{w^2}{12}$. With $\beta=0.1$ the cells are $0.3$ and $0.7$ wide:
 
 $$
 0.3\cdot\frac{0.3^2}{12}+0.7\cdot\frac{0.7^2}{12}
 =0.00225+0.02858\approx0.031 .
 $$
 
-Under babbling there is no information and the loss is the variance of $U[0,1]$, namely $1/12\approx0.083$. So two-cell talk removes more than sixty percent of the loss — the quantitative version of "you cannot believe all of it, but it is not nothing".
+Under babbling there is no information and the loss is the variance of $U[0,1]$, namely $\dfrac{1}{12}\approx0.083$. So two-cell talk removes more than sixty percent of the loss — the quantitative version of "you cannot believe all of it, but it is not nothing".
 
 By symmetry, a negative bias (the advisor always wants a lower decision) gives $t_1=\frac12+2\lvert\beta\rvert$ with the left cell longer; the analysis is otherwise identical.
 
@@ -312,7 +312,7 @@ Because the cost of deviating differs. In cheap talk, when two messages induce t
 
 **2. With $\beta=0.1$, what are the threshold and the two decisions?**
 
-$t_1=0.5-0.2=0.3$, $y(L)=0.15$, $y(H)=0.65$. Check indifference: $t_1+\beta=0.4$ and $(0.15+0.65)/2=0.4$. Check the boundary: just below $0.3$ the ideal point is just below $0.4$, closer to $0.15$ than to $0.65$, so low is better; just above $0.3$ the reverse. The partition is self-consistent.
+$t_1=0.5-0.2=0.3$, $y(L)=0.15$, $y(H)=0.65$. Check indifference: $t_1+\beta=0.4$ and $\dfrac{0.15+0.65}{2}=0.4$. Check the boundary: just below $0.3$ the ideal point is just below $0.4$, closer to $0.15$ than to $0.65$, so low is better; just above $0.3$ the reverse. The partition is self-consistent.
 
 **3. Why must the threshold be below 1/2 rather than above it?**
 

@@ -13,7 +13,7 @@ import { LandingAuth } from "./auth-entry";
 import { LandingLibraryLink } from "./library-entry";
 import { landingCopy as copy, landingFeatures, landingQuestions, landingVolumes } from "./landing-copy";
 import { landingAssets } from "@/lib/landing-assets";
-import { LandingPicture } from "./landing-picture";
+import { LandingPicture, warmLandingVariants } from "./landing-picture";
 import { LandingStory } from "./landing-story";
 import styles from "./landing-redesign.module.css";
 
@@ -61,7 +61,17 @@ export function LandingPage() {
     refresh();
     const resume = (event: PageTransitionEvent) => { if (event.persisted) refresh(); };
     window.addEventListener("pageshow", resume);
-    return () => { live = false; window.removeEventListener("pageshow", resume); };
+    // Warm alternate theme/language screenshots after first paint so toggling swaps in one frame.
+    const scheduleWarm = () => warmLandingVariants("opposite");
+    const idleId = typeof window.requestIdleCallback === "function"
+      ? window.requestIdleCallback(scheduleWarm, { timeout: 1200 })
+      : window.setTimeout(scheduleWarm, 350);
+    return () => {
+      live = false;
+      window.removeEventListener("pageshow", resume);
+      if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idleId);
+      else window.clearTimeout(idleId);
+    };
   }, []);
 
   useEffect(() => {
@@ -83,11 +93,9 @@ export function LandingPage() {
           if (!entry.isIntersecting) return;
           const item = entry.target as HTMLElement;
           current.unobserve(item);
-          void Promise.all([...item.querySelectorAll("img")].map((image) => image.decode().catch(() => {}))).then(() => {
-            if (observer === current) item.dataset.landingReveal = "visible";
-          });
+          item.dataset.landingReveal = "visible";
         });
-      }, { threshold: .14 });
+      }, { threshold: .1, rootMargin: "40px 0px" });
       // The collection covers replay their wipe on every entry, including
       // back/forward and restored scroll positions. Everything else keeps the
       // natural scroll-triggered reveal and is only closed below the fold.
@@ -135,11 +143,11 @@ export function LandingPage() {
           </a>
           <nav className={styles.sectionNav} {...uiLabel("页面导航", "Page navigation")}>
             <a href="#vault-preview"><UiText zh="阅读方式" en="How to read" /></a>
-            <a href="#collections"><UiText zh="藏书" en="The collection" /></a>
+            <a href="#collections"><UiText zh="书库" en="Library" /></a>
             <a href="#reflection"><UiText zh="关于本站" en="About this site" /></a>
           </nav>
           <div className={styles.headerActions}>
-            <div className={styles.headerToggles}>{hydrated && <><ThemeToggle /><UiLanguageToggle /></>}</div>
+            <div className={styles.headerToggles} onPointerEnter={() => warmLandingVariants("opposite")} onFocus={() => warmLandingVariants("opposite")}>{hydrated && <><ThemeToggle /><UiLanguageToggle /></>}</div>
             <LandingLibraryLink id="landing-account-entry" className={styles.account} signedIn={signedIn} onOpen={openLibraryLogin}>
               <AccountIcon /><UiText zh={signedIn ? "书库" : "登录"} en={signedIn ? "Library" : "Sign in"} />
             </LandingLibraryLink>
@@ -162,8 +170,8 @@ export function LandingPage() {
         <div className={styles.heroArt} aria-hidden="true">
           <div className={styles.heroStageNote}><UiText zh="学习、阅读与思考的记录。" en="Notes on learning, reading and reflection." /></div>
           <div className={styles.heroDesktopLayer} data-landing-entry style={{ animationDelay: "150ms" }}><LandingPicture name="campus" width={1216} height={385} priority /></div>
-          <div className={styles.heroMobileLayer} data-landing-entry style={{ animationDelay: "210ms" }}><LandingPicture name="phone" width={420} height={900} /></div>
-          <div className={styles.heroResumeLayer} data-landing-entry style={{ animationDelay: "270ms" }}><LandingPicture name="excerpt" width={410} height={138} /></div>
+          <div className={styles.heroMobileLayer} data-landing-entry style={{ animationDelay: "210ms" }}><LandingPicture name="phone" width={420} height={900} eager /></div>
+          <div className={styles.heroResumeLayer} data-landing-entry style={{ animationDelay: "270ms" }}><LandingPicture name="excerpt" width={410} height={138} eager /></div>
         </div>
       </section>
 

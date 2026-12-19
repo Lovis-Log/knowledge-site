@@ -28,7 +28,7 @@ sources:
 | 4.3 | 斜二轴测图（轴间角与伸缩系数、画法） |
 | **4.4** | **作图方法与例题** |
 
-![本章结构](/course-materials/campus-engineering-drawing/figures/img_20261028_113301_xrs0sj74.png)
+![本章结构](/course-materials/campus-engineering-drawing/figures/img_20261028_113301_xrs0sj74.webp)
 
 轴测图把形体及其坐标轴用平行投影投到同一平面。一张图同时表达长、宽、高三个方向，便于观察立体形状。作图时，沿各轴的尺寸应根据对应的轴向伸缩系数换算。
 
@@ -46,7 +46,7 @@ sources:
 | **平行投影法** | 投射线互相平行（所以轴测投影继承了平行投影的全部性质） |
 | **单一投影面** | 只用**一个**投影面（这是与第2章三视图最本质的区别） |
 
-![轴测投影的形成](/course-materials/campus-engineering-drawing/figures/img_20261028_113302_fys4smnm.png)
+![轴测投影的形成](/course-materials/campus-engineering-drawing/figures/img_20261028_113302_fys4smnm.webp)
 
 三视图分别在 V、H、W 三个投影面上表达形体。轴测图把形体连同坐标轴投到同一个平面，三个轴向可以在同一张图上表示。
 
@@ -57,7 +57,7 @@ sources:
 | **正轴测投影** | 用**正投影法** （投射线 ⟂ 投影面） | **正轴测图** |
 | **斜轴测投影** | 用**斜投影法** （投射线倾斜于投影面） | **斜轴测图** |
 
-![轴测投影的分类](/course-materials/campus-engineering-drawing/figures/img_20261028_113304_cibsktji.png)
+![轴测投影的分类](/course-materials/campus-engineering-drawing/figures/img_20261028_113304_cibsktji.webp)
 
 > **正／斜**区分投影法：投射线垂直于投影面为正轴测投影，倾斜于投影面为斜轴测投影。**等／二**区分轴向伸缩系数：三个方向系数相等为「等」，两方向为 1、一方向为 0.5 为「二」。因此「正等轴测」= 正投影法 + 三系数相等；「斜二轴测」= 斜投影法 + $p=r=1$、$q=0.5$。正等轴测与正投影不属于同一分类层次。
 
@@ -71,7 +71,7 @@ sources:
 | **立体感** | **差** | **好** |
 | **一个视图反映几个方向** | **2 个** （如主视图只反映长和高） | **3 个** （长、宽、高同时可见） |
 
-![正投影与轴测投影的比较](/course-materials/campus-engineering-drawing/figures/img_20261028_113305_7b0fm146.png)
+![正投影与轴测投影的比较](/course-materials/campus-engineering-drawing/figures/img_20261028_113305_7b0fm146.webp)
 
 读三视图时要结合多个投影判断形体。轴测图便于观察空间关系，准确尺寸以工程图样中的标注为准。
 
@@ -86,7 +86,7 @@ sources:
 | **平行性** | 空间**相互平行**的任意线段的轴测投影也**相互平行** | 平行于坐标轴的直线 → **平行于相应的轴测轴** |
 | **定比性** | 平行两直线段、或一直线上两线段长度的**比值**等于其轴测投影长度的**比值** | 同一直线上两段的比例在轴测图中**保持不变** |
 
-![轴测投影的基本性质](/course-materials/campus-engineering-drawing/figures/img_20261028_113307_pfcdn20y.png)
+![轴测投影的基本性质](/course-materials/campus-engineering-drawing/figures/img_20261028_113307_pfcdn20y.webp)
 
 > **定比性**只对平行线段或同一直线上的两段成立：若 $AB \parallel CD$，则 $A_1B_1:C_1D_1=AB:CD$。长度本身按伸缩系数改变，同方向上的比值不变，作图时可据此把一条棱按比例分段，不必逐点求投影。它不能推广为「图上任意两段长度之比等于实长之比」——不同方向各有自己的伸缩系数。
 
@@ -100,9 +100,9 @@ sources:
 | **轴间角** | **轴测轴间的夹角** | $\alpha = \angle X_1O_1Z_1$ 、 $\beta = \angle X_1O_1Y_1$ 、 $\gamma = \angle Y_1O_1Z_1$ |
 | **轴向伸缩系数** | 轴测投影上**单位长度**与原坐标轴的**单位长度**之比 | $p = \dfrac{O_1X_1}{OX}$ 、 $q = \dfrac{O_1Y_1}{OY}$ 、 $r = \dfrac{O_1Z_1}{OZ}$ |
 
-![轴测轴和轴间角](/course-materials/campus-engineering-drawing/figures/img_20261028_113308_uw646fcn.png)
+![轴测轴和轴间角](/course-materials/campus-engineering-drawing/figures/img_20261028_113308_uw646fcn.webp)
 
-![轴向伸缩系数](/course-materials/campus-engineering-drawing/figures/img_20261028_113310_bxah1mfn.png)
+![轴向伸缩系数](/course-materials/campus-engineering-drawing/figures/img_20261028_113310_bxah1mfn.webp)
 
 > **理解伸缩系数**：$p$ 就是「**画1 个单位长度时，笔要走多长** 」。 $p=1$ 意味着 1 mm 的边在轴测图上也画1 mm（形状不缩）； $p=0.82$ 意味着 1 mm 的边只画 0.82 mm（整体缩小）。
 
@@ -116,33 +116,33 @@ $$
 p = q = r \approx 0.82
 $$
 
-![正等轴测投影的轴间角和轴向伸缩系数](/course-materials/campus-engineering-drawing/figures/img_20261028_113311_w966vyww.png)
+![正等轴测投影的轴间角和轴向伸缩系数](/course-materials/campus-engineering-drawing/figures/img_20261028_113311_w966vyww.webp)
 
 **作图时的记号约定**：$Z_1$ **竖直向上**； $X_1$ 与水平线成**30°**斜向左下； $Y_1$ 与水平线成**30°**斜向右下。
 
-![正等测与斜二测坐标系对照](/course-materials/campus-engineering-drawing/figures/img_20261028_113630_ewykrvzg.png)
+![正等测与斜二测坐标系对照](/course-materials/campus-engineering-drawing/figures/img_20261028_113630_ewykrvzg.webp)
 
 ### 三、简化系数 p=q=r=1p=q=r=1（为什么敢这么干）
 
-> **为作图方便，沿各轴测轴的长度均放大 $1/0.82 \approx 1.22$ 倍，采用简化的轴向伸缩系数 $p=q=r=1$ ，但形状不变。**
+> **为作图方便，沿各轴测轴的长度均放大 $\dfrac{1}{0.82} \approx 1.22$ 倍，采用简化的轴向伸缩系数 $p=q=r=1$ ，但形状不变。**
 
 $$
 1 \div 0.82 \approx 1.22
 $$
 
-![长方体的真实轴测投影与简化画法对比](/course-materials/campus-engineering-drawing/figures/img_20261028_113249_dqcasc8o.png)
+![长方体的真实轴测投影与简化画法对比](/course-materials/campus-engineering-drawing/figures/img_20261028_113249_dqcasc8o.webp)
 
-![课件原图：两种系数对比](/course-materials/campus-engineering-drawing/figures/img_20261028_113312_tc27t8r6.png)
+![课件原图：两种系数对比](/course-materials/campus-engineering-drawing/figures/img_20261028_113312_tc27t8r6.webp)
 
-> 采用 $p=q=r=1$ 的理由：轴测图本身不用于量取尺寸，无需保留真实比例。三个方向同时乘以 $1/0.82\approx1.22$，三轴比例仍为 $1:1:1$，属等比放大，形状不变，仅整体放大 1.22 倍。简化的收益是各边直接取实长，省去乘 0.82 的计算；代价是图上长度不再等于实长。
+> 采用 $p=q=r=1$ 的理由：轴测图本身不用于量取尺寸，无需保留真实比例。三个方向同时乘以 $\dfrac{1}{0.82}\approx1.22$，三轴比例仍为 $1:1:1$，属等比放大，形状不变，仅整体放大 1.22 倍。简化的收益是各边直接取实长，省去乘 0.82 的计算；代价是图上长度不再等于实长。
 
 ### 四、坐标法（最基础的作图方法）
 
 **已知**：空间点 $A(x, y, z)$ 的正投影图， **求** $A$ 的正等轴测投影 $A_1$ （按 $p=q=r=1$ ）。
 
-![点的正等轴测投影](/course-materials/campus-engineering-drawing/figures/img_20261028_113314_4sl1vbni.png)
+![点的正等轴测投影](/course-materials/campus-engineering-drawing/figures/img_20261028_113314_4sl1vbni.webp)
 
-![坐标法三步走](/course-materials/campus-engineering-drawing/figures/img_20261028_113254_zy53ipd9.png)
+![坐标法三步走](/course-materials/campus-engineering-drawing/figures/img_20261028_113254_zy53ipd9.webp)
 
 **作图步骤（5 步）**：
 
@@ -152,7 +152,7 @@ $$
 4. 过 $A_x$ 作线段**平行于**轴测轴 $O_1Y_1$ ，在该线段上截取 $A_xA_{xy} = q \cdot y$ ，得点 $A_{xy}$ ；
 5. 过 $A_{xy}$ 作线段**平行于**轴测轴 $O_1Z_1$ ，截取 $A_{xy}A_1 = r \cdot z$ ，得 $A_1$ 。
 
-![坐标法三步走](/course-materials/campus-engineering-drawing/figures/img_20261028_113254_zy53ipd9.png)
+![坐标法三步走](/course-materials/campus-engineering-drawing/figures/img_20261028_113254_zy53ipd9.webp)
 
 #### 为什么这样画就对？
 
@@ -180,14 +180,14 @@ $
 
 平面立体 = 各面都是平面（长方体、六棱柱等）的立体。这类形体**直接用坐标法**画即可。
 
-![六棱柱的正等轴测图](/course-materials/campus-engineering-drawing/figures/img_20261028_113315_k7qg2umn.png)
+![六棱柱的正等轴测图](/course-materials/campus-engineering-drawing/figures/img_20261028_113315_k7qg2umn.webp)
 
 > **要点**：平面立体的外形的棱若平行于坐标轴，可沿相应轴测轴按伸缩系数量取。斜棱可先确定两个端点，再连线。  
 > 六棱柱的关键是—— **俯视图里那个六边形的六个顶点**，每个顶点都是空间点，各走一遍坐标法即可。
 
 ### 六、切割法（画被切过的形体）
 
-![切割法画立体的正等测图（例4-2）](/course-materials/campus-engineering-drawing/figures/img_20261028_113318_59uti0en.png)
+![切割法画立体的正等测图（例4-2）](/course-materials/campus-engineering-drawing/figures/img_20261028_113318_59uti0en.webp)
 
 **作图步骤（5 步）**：
 
@@ -197,7 +197,7 @@ $
 4. 确定**铅垂面**；
 5. 最终结果。
 
-![课件：切割法另一例](/course-materials/campus-engineering-drawing/figures/img_20261028_113317_d29yxjrt.png)
+![课件：切割法另一例](/course-materials/campus-engineering-drawing/figures/img_20261028_113317_d29yxjrt.webp)
 
 > 切割法先画出完整基本体的轴测图，再按切割顺序逐刀削去多余部分。坐标法须逐点定位、由点连线、由线成面，顶点越多越慢；切割体通常由基本体经数次切割得到，只在已有图上改动局部，作图量明显减少。
 >
@@ -205,11 +205,11 @@ $
 
 ### 七、形体分析法（画组合体）
 
-![形体分析法绘制正等轴测图](/course-materials/campus-engineering-drawing/figures/img_20261028_113631_64qrqg48.png)
+![形体分析法绘制正等轴测图](/course-materials/campus-engineering-drawing/figures/img_20261028_113631_64qrqg48.webp)
 
 思路：把组合体**拆成若干基本体** （长方体、圆柱等）， **分别**画出各基本体的轴测图，再按其**相对位置**拼合。
 
-![三种作图方法对比](/course-materials/campus-engineering-drawing/figures/img_20261028_113300_bfb378ug.png)
+![三种作图方法对比](/course-materials/campus-engineering-drawing/figures/img_20261028_113300_bfb378ug.webp)
 
 > **选方法的口诀**：
 > 
@@ -231,9 +231,9 @@ $
 | **正平圆** | ∥ **V**面 | ⟂ $O_1Y_1$ 轴 |
 | **侧平圆** | ∥ **W**面 | ⟂ $O_1X_1$ 轴 |
 
-![平行于坐标面的圆的正等测图](/course-materials/campus-engineering-drawing/figures/img_20261028_113321_dyzl11wd.png)
+![平行于坐标面的圆的正等测图](/course-materials/campus-engineering-drawing/figures/img_20261028_113321_dyzl11wd.webp)
 
-![三种坐标面圆的椭圆朝向](/course-materials/campus-engineering-drawing/figures/img_20261028_113251_t4sf8u28.png)
+![三种坐标面圆的椭圆朝向](/course-materials/campus-engineering-drawing/figures/img_20261028_113251_t4sf8u28.webp)
 
 > **长轴方向**　圆位于哪个坐标面，椭圆的长轴就垂直于该坐标面之外那根轴的轴测投影。例如 $XOY$ 面圆的长轴垂直于 $O_1Z_1$，在常用轴测轴配置下为水平方向。$XOZ$ 面和 $YOZ$ 面分别按 $O_1Y_1$ 和 $O_1X_1$ 判断。
 
@@ -243,7 +243,7 @@ $$
 \text{长轴} = 1.22\, d,\qquad \text{短轴} = 0.7\, d \quad(d = \text{圆的直径})
 $$
 
-> **易错**：这里的 $1.22$ 就是 4.2 第三节那个「放大 1.22 倍」的同一个数（因为 $1/0.82 \approx 1.22$ ）。  
+> **易错**：这里的 $1.22$ 就是 4.2 第三节那个「放大 1.22 倍」的同一个数（因为 $\dfrac{1}{0.82} \approx 1.22$ ）。  
 > 所以**长轴不是直径、也不是半径，而是直径的 1.22 倍** （简化画法下）。短轴 $0.7d$ 。  
 > 长短轴之比 $0.7 : 1.22 \approx 0.577$ 。
 
@@ -251,7 +251,7 @@ $$
 
 > 为了简化作图，通常采用**四段圆弧**组成的**扁圆**代替椭圆 —— **四心法近似画法**。
 
-![四心法画水平圆的正等轴测图](/course-materials/campus-engineering-drawing/figures/img_20261028_113322_mpjcs75t.png)
+![四心法画水平圆的正等轴测图](/course-materials/campus-engineering-drawing/figures/img_20261028_113322_mpjcs75t.webp)
 
 #### （1）先搞懂「菱形」从哪来
 
@@ -263,11 +263,11 @@ $$
 
 四段圆弧分别与菱形四边相切于边中点，用它们替代椭圆，得到近似扁圆。作图顺序因此是先定菱形，再定切点与圆心。
 
-![四心法原理图：圆心、半径、相切位置](/course-materials/campus-engineering-drawing/figures/img_20261028_113255_vvzbl9cw.png)
+![四心法原理图：圆心、半径、相切位置](/course-materials/campus-engineering-drawing/figures/img_20261028_113255_vvzbl9cw.webp)
 
 #### （2）作图步骤（4 步，以水平圆为例）
 
-![四心法作图步骤](/course-materials/campus-engineering-drawing/figures/img_20261028_113257_ym0kngm9.png)
+![四心法作图步骤](/course-materials/campus-engineering-drawing/figures/img_20261028_113257_ym0kngm9.webp)
 
 1. 画轴测轴，画出圆的外切正方形的轴测投影 —— **菱形** （长对角线水平，短对角线竖直沿 $O_1Z_1$ ）；
 2. 取菱形的**两个钝角顶点** $E$ 、 $G$ （即上下两个顶点）分别作圆心；再**连 $E$ 、 $G$ 与菱形对边中点**，交**长对角线**于 $1$ 、 $2$ 两点 —— **这 4 点就是四个圆心**；
@@ -298,7 +298,7 @@ $$
 | 扁圆与菱形 | 扁圆**内切**于菱形的四条边，菱形四角**露在扁圆之外** |
 | 整体形状 | 略「胖」一点，但**长轴两端略微超出**菱形的短对角线区 |
 
-![课件：圆柱的正等测图（含圆弧公切线）](/course-materials/campus-engineering-drawing/figures/img_20261028_113324_7jp1e969.png)
+![课件：圆柱的正等测图（含圆弧公切线）](/course-materials/campus-engineering-drawing/figures/img_20261028_113324_7jp1e969.webp)
 
 > **要点**：
 > 
@@ -307,9 +307,9 @@ $$
 
 ### 三、曲面立体的正等轴测图
 
-![圆角的正等测图](/course-materials/campus-engineering-drawing/figures/img_20261028_113325_i4wt96jt.png)
+![圆角的正等测图](/course-materials/campus-engineering-drawing/figures/img_20261028_113325_i4wt96jt.webp)
 
-![圆角板的正等轴测图](/course-materials/campus-engineering-drawing/figures/img_20261028_113327_zong32ab.png)
+![圆角板的正等轴测图](/course-materials/campus-engineering-drawing/figures/img_20261028_113327_zong32ab.webp)
 
 > 带圆角的平面立体按「先方后圆」作图：① 先按外接矩形（把圆角补成直角）画出该面的正等测图；② 按正投影确定各圆角圆心的位置；③ 用四心法在各角画扁圆，擦去多余弧段；④ 在圆弧与相邻直线之间补画公切线。第 ④ 步最易遗漏，缺公切线会使轮廓断开。
 
@@ -325,7 +325,7 @@ $$
 p = r = 1,\qquad q = 0.5
 $$
 
-![斜二轴测图的轴间角和轴向伸缩系数](/course-materials/campus-engineering-drawing/figures/img_20261028_113633_embgedt9.png)
+![斜二轴测图的轴间角和轴向伸缩系数](/course-materials/campus-engineering-drawing/figures/img_20261028_113633_embgedt9.webp)
 
 **作图记号**：$Z_1$ 竖直向上； $X_1$ **水平**； $Y_1$ 与水平线成**45°**。
 
@@ -345,9 +345,9 @@ $$
 > 因此凡**平行于正立投影面的平面图形**，它们的轴测投影**均反映实形**。  
 > 当物体上有**比较多平行于正立投影面的圆或曲线**时，选用斜二轴测图作图比较方便。
 
-![平行于坐标面的斜二轴测图](/course-materials/campus-engineering-drawing/figures/img_20261028_113330_vqk9ebhn.png)
+![平行于坐标面的斜二轴测图](/course-materials/campus-engineering-drawing/figures/img_20261028_113330_vqk9ebhn.webp)
 
-![正等测 vs 斜二测 对圆的处理](/course-materials/campus-engineering-drawing/figures/img_20261028_113258_cfzb9wcf.png)
+![正等测 vs 斜二测 对圆的处理](/course-materials/campus-engineering-drawing/figures/img_20261028_113258_cfzb9wcf.webp)
 
 **选用判据**：
 
@@ -363,9 +363,9 @@ $$
 
 作图思路与正等测**完全相同** （坐标法 / 切割法 / 形体分析法），只是把轴测轴换成 $X_1$ 水平、 $Z_1$ 竖直、 $Y_1$ 斜 45°，并且**沿 $Y_1$ 方向的长度取一半**。
 
-![例4-6：组合体的斜二轴测图](/course-materials/campus-engineering-drawing/figures/img_20261028_113635_3oi5ejkb.png)
+![例4-6：组合体的斜二轴测图](/course-materials/campus-engineering-drawing/figures/img_20261028_113635_3oi5ejkb.webp)
 
-![例4-7：由正投影图画斜二轴测图](/course-materials/campus-engineering-drawing/figures/img_20261028_113637_z96r78z7.png)
+![例4-7：由正投影图画斜二轴测图](/course-materials/campus-engineering-drawing/figures/img_20261028_113637_z96r78z7.webp)
 
 以轴承座为例，半圆孔平行于 V 面。在斜二测图中可以用圆规直接画出半圆。在正等测图中，半圆孔的投影为半椭圆，可用四心法近似。
 
@@ -406,7 +406,7 @@ $$
 
 | 步骤 | 动作 | 要点 |
 | --- | --- | --- |
-| ① | 画 $O_1X_1$、$O_1Y_1$、$O_1Z_1$ | 正等测三轴间角各 $120^\circ$；斜二测 $90^\circ/135^\circ/135^\circ$ |
+| ① | 画 $O_1X_1$、$O_1Y_1$、$O_1Z_1$ | 正等测三轴间角各 $120^\circ$；斜二测 $90^\circ/\dfrac{135^\circ}{135^\circ}$ |
 | ② | 确定原点位置 | 取形体后下角或对称面上，可使坐标多为正值 |
 | ③ | 先画最能代表形状的面 | 平面立体取底面或前面，组合体取底板顶面 |
 | ④ | 沿对应的第三轴量取厚度 | 依据平行性，各棱平行于对应轴测轴 |
@@ -488,7 +488,7 @@ $$
 | **轴测轴** | 坐标轴的投影： $O_1X_1$ 、 $O_1Y_1$ 、 $O_1Z_1$ |
 | **轴间角** | $\alpha=\angle X_1O_1Z_1$ 、 $\beta=\angle X_1O_1Y_1$ 、 $\gamma=\angle Y_1O_1Z_1$ |
 | **轴向伸缩系数** | $p=\frac{O_1X_1}{OX}$ 、 $q=\frac{O_1Y_1}{OY}$ 、 $r=\frac{O_1Z_1}{OZ}$ |
-| **正等轴测** | 轴间角**全 120°**；真实系数 $p=q=r\approx0.82$ ； **作图用 $p=q=r=1$** （放大 $1/0.82\approx1.22$ 倍，形状不变） |
+| **正等轴测** | 轴间角**全 120°**；真实系数 $p=q=r\approx0.82$ ； **作图用 $p=q=r=1$** （放大 $\dfrac{1}{0.82}\approx1.22$ 倍，形状不变） |
 | **正等测记号** | $Z_1$ 竖直向上； $X_1$ 左下 30°； $Y_1$ 右下 30° |
 | **坐标法口诀** | **先走 x，再走 y，再走 z** （每步**严格平行**对应轴测轴量真实长度， $p{=}q{=}r{=}1$ 时不打折） |
 | **三种作图法** | 坐标法（简单形体）／切割法（先画完整体再斜切）／形体分析法（拆成基本体再拼） |

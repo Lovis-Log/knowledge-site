@@ -69,7 +69,7 @@ val_1 = 10;
 val_2 = 20;
 ```
 
-![指针与所指对象的内存布局：iptr1 存放 val_1 的地址，iptr2 存放 val_2 的地址](/images/campus-cpp-programming/pointer-memory-layout.jpg)
+![指针与所指对象的内存布局：iptr1 存放 val_1 的地址，iptr2 存放 val_2 的地址](/images/campus-cpp-programming/pointer-memory-layout.webp)
 
 `iptr1` 自身占一块存储（示例地址 `0X0066FDE0`），里面存的是 `val_1` 的地址 `0X0066FDF4`；`iptr2` 在 `0X0066FDE4`，存 `val_2` 的地址 `0X0066FDF0`。所以 `val_1 = 10;` 与 `*iptr1 = 10;` 完全等价，`val_2 = 20;` 与 `*iptr2 = 20;` 完全等价。
 
@@ -1198,7 +1198,7 @@ c=200, p=200, *q=50
 
 这里的"函数地址"是一个地址表达式，可以是函数名，也可以是任何能表示函数入口地址的表达式，比如 `&simple`、`*&simple`，或者一个已经指向该函数的指针变量。
 
-![代码对象地址与数据对象地址](/images/campus-cpp-programming/function-code-data-address.jpg)
+![代码对象地址与数据对象地址](/images/campus-cpp-programming/function-code-data-address.webp)
 
 图中代码对象地址与 `int a` 的数据对象地址落在内存的不同区域：函数体在代码区，普通变量在数据区。地址的具体数值由编译器、链接方式和运行环境决定，图中和后面程序输出里的数字只作示例，换一台机器就不同。
 
@@ -1779,7 +1779,7 @@ a == &a[0];       a + 1 == &a[1];       a + i == &a[i];
 
 一般地，`a+i` 的字节地址是 `a` 的地址加上 $i \times \text{sizeof(int)}$。具体地址值由运行环境决定，不必背，但“按元素步进”这条规则必须记住。
 
-![数组名与首元素地址、元素步进的对应关系；a+i 按元素前进，每个 int 占 4 字节](/images/campus-cpp-programming/array-pointer-address.jpg)
+![数组名与首元素地址、元素步进的对应关系；a+i 按元素前进，每个 int 占 4 字节](/images/campus-cpp-programming/array-pointer-address.webp)
 
 **数组名到首元素指针的转换，适用场景与例外。**
 
@@ -2048,7 +2048,7 @@ Array 3: 7 8 9
 
 `ptrArray` 是含 3 个 `int*` 元素的数组。`ptrArray[0] = arr1;` 利用数组名到首元素指针的转换，把 `arr1[0]` 的地址存进第 0 个元素；`ptrArray[1]`、`ptrArray[2]` 分别指向 `arr2`、`arr3` 的首元素。于是 `ptrArray[i]` 是 `int*`，`ptrArray[i] + j` 按 `j` 个 `int` 前进，`*(ptrArray[i] + j)` 就是 `arr_i[j]`。
 
-![指针数组的每个元素存放一个数组首地址；元素类型是 int*，被指向的三个数组各自连续](/images/campus-cpp-programming/pointer-array-of-arrays.jpg)
+![指针数组的每个元素存放一个数组首地址；元素类型是 int*，被指向的三个数组各自连续](/images/campus-cpp-programming/pointer-array-of-arrays.webp)
 
 这里 `ptrArray` 自己的三个元素是连续的指针对象，但 `arr1`、`arr2`、`arr3` 是三块独立的数组；指针数组只负责“管理地址”，不把三个数组拼接成一块。`sizeof(ptrArray)` 是 3 个指针的大小，不是 3×3 个 `int` 的大小。
 
@@ -2090,7 +2090,7 @@ Array 3: 7 8 9
 
 声明 `int (*ptrArray[3])[3];` 要拆开读：`ptrArray` 先与 `[3]` 结合，是一个含 3 个元素的数组；每个元素的类型是 `int (*)[3]`，即“指向 `int[3]` 的指针”。所以它是**指向数组的指针数组**，元素仍然是指针，不是一行数组。
 
-![指向数组的指针数组：每个元素存放一个含 3 个 int 的数组的地址 &arr_i；被指向的三个数组各自连续](/images/campus-cpp-programming/pointer-array-of-array-pointers.jpg)
+![指向数组的指针数组：每个元素存放一个含 3 个 int 的数组的地址 &arr_i；被指向的三个数组各自连续](/images/campus-cpp-programming/pointer-array-of-array-pointers.webp)
 
 `&arr1` 的类型是 `int (*)[3]`，可以赋给元素；`arr1` 在表达式中转换成 `int*`，类型不匹配，赋值报错，错误信息就是“不能将 `int*` 类型的值分配到 `int (*)[3]` 类型的实体”。这是数组名转换与“取整个数组地址”的典型区别：`arr1` 的值和 `&arr1` 的地址值相同，但类型不同。
 
@@ -2162,7 +2162,7 @@ a[1][0], a[1][1], a[1][2], a[1][3],
 a[2][0], a[2][1], a[2][2], a[2][3]
 ```
 
-![3×4 的二维数组在逻辑上是三行四列，在内存中按行主序排成 12 个连续单元；右侧框中是示意地址](/images/campus-cpp-programming/array-2d-row-major.jpg)
+![3×4 的二维数组在逻辑上是三行四列，在内存中按行主序排成 12 个连续单元；右侧框中是示意地址](/images/campus-cpp-programming/array-2d-row-major.webp)
 
 设数组首字节地址的数值为 $p$（不是 C++ 指针表达式），元素类型占 $s$ 字节，则 `a[i][j]` 的地址是 $p+(i\times N+j)\times s$，其中 $N$ 是列数。这个式子说明两件事：列数 $N$ 决定了跨一行要走多少字节，所以定义时第二维不能省；行内元素相邻，跨行时也恰好接上前一行的末尾，中间没有空隙。
 
@@ -4486,7 +4486,7 @@ $$
 32768=327\times 100+68
 $$
 
-所以余数 `0`～`67` 各有 328 个原值对应，余数 `68`～`99` 各有 327 个原值对应。在假设 rand() 的各个原值等概率时，前 68 个余数出现的概率略高，相对偏差约为 $1/327\approx 0.3\%$。
+所以余数 `0`～`67` 各有 328 个原值对应，余数 `68`～`99` 各有 327 个原值对应。在假设 rand() 的各个原值等概率时，前 68 个余数出现的概率略高，相对偏差约为 $\dfrac{1}{327}\approx 0.3\%$。
 
 课程练习和一般测试可以忽略这个偏差；如果做高精度模拟或抽奖，就不能直接用 `%`，应使用 `<random>` 中的 `uniform_int_distribution`，它会在给定范围内做正确的均匀映射。加密场景需要专门的密码学随机源，`rand()` 本身不适合。
 

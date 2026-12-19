@@ -51,7 +51,7 @@ This was the most frequently asked question on the discussion board: which set m
 
 The answer: **$M$ only has to lie in the ambient set $S$; it need not belong to $A$.**
 
-Example: $A=(0,1)\subset\mathbb R$. Then $1$ is an upper bound and $0$ is a lower bound, yet neither belongs to $A$. In fact no element of $A$ is an upper bound for $A$: given $x\in A$, the point $(x+1)/2$ lies in $A$ and is larger. Bounds can only come from outside.
+Example: $A=(0,1)\subset\mathbb R$. Then $1$ is an upper bound and $0$ is a lower bound, yet neither belongs to $A$. In fact no element of $A$ is an upper bound for $A$: given $x\in A$, the point $\dfrac{x+1}{2}$ lies in $A$ and is larger. Bounds can only come from outside.
 
 In general, suprema and infima may also lie outside $A$. They may belong to $A$, but that is not required.
 
@@ -62,7 +62,7 @@ One move inside the definition is easy to miss: all bounds must be taken from $S
 Take $S=(0,\infty)$ and $A=(0,1)$, viewed as a subset of $S$.
 
 - $A$ is bounded above: $1$ is an upper bound, since $x<1$ for every $x\in A$ and $1\in S$.
-- $A$ has **no lower bound**. Any lower bound $m$ must lie in $S=(0,\infty)$, so $m>0$. Take $x=\min\{m/2,\,1/2\}\in A$; then $x<m$, contradicting that $m$ is a lower bound.
+- $A$ has **no lower bound**. Any lower bound $m$ must lie in $S=(0,\infty)$, so $m>0$. Take $x=\min\{\dfrac{m}{2},\,\dfrac{1}{2}\}\in A$; then $x<m$, contradicting that $m$ is a lower bound.
 
 The same $A$, viewed as a subset of $\mathbb R$, does have the lower bound $0$. The difference is not in $A$ but in which set supplies the bounds. Hence **one must always specify the ambient set $S$ before discussing bounds**.
 
@@ -277,23 +277,23 @@ The list above is increasing, $a_n<a_{n+1}$, and $\sqrt2=\lim_{n\to\infty}a_n$. 
 
 **1. Why need an upper bound $M$ not belong to $A$? Give an example where no element of $A$ is an upper bound.**
 
-Reference answer: The definition only requires $M\in S$ and $a\le M$ for all $a\in A$. Take $A=(0,1)\subset\mathbb R$; then $1$ is an upper bound but $1\notin A$. Moreover no element of $A$ bounds $A$: for any $x\in A$, let $y=(x+1)/2$, so $x<y<1$ and $y\in A$ with $y>x$. Bounds must come from outside.
+Reference answer: The definition only requires $M\in S$ and $a\le M$ for all $a\in A$. Take $A=(0,1)\subset\mathbb R$; then $1$ is an upper bound but $1\notin A$. Moreover no element of $A$ bounds $A$: for any $x\in A$, let $y=\dfrac{x+1}{2}$, so $x<y<1$ and $y\in A$ with $y>x$. Bounds must come from outside.
 
 **2. Let $S=(0,\infty)$ and $A=(0,1)$. Why does $A$ have no lower bound as a subset of $S$? How does this differ from viewing $A$ as a subset of $\mathbb R$?**
 
-Reference answer: A lower bound must lie in $S$, so any candidate $m$ satisfies $m>0$. Take $x=m/2$ (or $x=1/2$ if $m/2\ge1$); then $x\in A$ and $x<m$, so $m$ fails. Since $m$ was arbitrary, there is no lower bound. Viewed inside $\mathbb R$, $0\in\mathbb R$ and $0\le x$ for all $x\in A$, so $0$ is a lower bound. The difference lies in which set is allowed to supply bounds, not in $A$.
+Reference answer: A lower bound must lie in $S$, so any candidate $m$ satisfies $m>0$. Take $x=\dfrac{m}{2}$ (or $x=\dfrac{1}{2}$ if $\dfrac{m}{2}\ge1$); then $x\in A$ and $x<m$, so $m$ fails. Since $m$ was arbitrary, there is no lower bound. Viewed inside $\mathbb R$, $0\in\mathbb R$ and $0\le x$ for all $x\in A$, so $0$ is a lower bound. The difference lies in which set is allowed to supply bounds, not in $A$.
 
-**3. In the formal proof, $h=(\alpha^2-2)/(4\alpha)$ appears from nowhere. How was it found on scratch paper?**
+**3. In the formal proof, $h=\dfrac{\alpha^2-2}{4\alpha}$ appears from nowhere. How was it found on scratch paper?**
 
-Reference answer: The scratch goal is $h>0$ with $(\alpha-h)^2>2$. Expanding gives $\alpha^2-2\alpha h+h^2$; dropping $h^2$, it suffices that $\alpha^2-2\alpha h>2$, i.e. $h<(\alpha^2-2)/(2\alpha)$. Choosing a concrete small value — for instance doubling the denominator — gives $h=(\alpha^2-2)/(4\alpha)$, which satisfies the needed inequality and also yields the explicit bound $\alpha_1>\frac34\alpha$. The formal proof hides the search and keeps only the result.
+Reference answer: The scratch goal is $h>0$ with $(\alpha-h)^2>2$. Expanding gives $\alpha^2-2\alpha h+h^2$; dropping $h^2$, it suffices that $\alpha^2-2\alpha h>2$, i.e. $h<\dfrac{\alpha^2-2}{2\alpha}$. Choosing a concrete small value — for instance doubling the denominator — gives $h=\dfrac{\alpha^2-2}{4\alpha}$, which satisfies the needed inequality and also yields the explicit bound $\alpha_1>\frac34\alpha$. The formal proof hides the search and keeps only the result.
 
 **4. Why must part one verify $\alpha_1>0$ separately? Which later step would fail without it?**
 
-Reference answer: The later step "from $x^2<2<\alpha_1^2$ conclude $x<\alpha_1$" requires $\alpha_1>0$, since taking square roots preserves order only for nonnegative quantities. If $\alpha_1\le0$, a large square would not imply a large value. The verification is $h<\alpha/4$, hence $\alpha_1>\frac34\alpha>0$.
+Reference answer: The later step "from $x^2<2<\alpha_1^2$ conclude $x<\alpha_1$" requires $\alpha_1>0$, since taking square roots preserves order only for nonnegative quantities. If $\alpha_1\le0$, a large square would not imply a large value. The verification is $h<\dfrac{\alpha}{4}$, hence $\alpha_1>\frac34\alpha>0$.
 
 **5. In part two, where exactly is the known fact $\alpha\ge1$ used?**
 
-Reference answer: Twice. First, to bound $h$: $h=\dfrac{2-\alpha^2}{4\alpha}\le\dfrac{2-\alpha^2}{2}$, which needs $4\alpha\ge2$, i.e. $\alpha\ge1/2$; $\alpha\ge1$ is more than enough. Second, to obtain $h<1$ and hence $h^2<h$, which absorbs the quadratic term in $(\alpha+h)^2$. Without that bound the estimate $\alpha_2^2<2$ fails.
+Reference answer: Twice. First, to bound $h$: $h=\dfrac{2-\alpha^2}{4\alpha}\le\dfrac{2-\alpha^2}{2}$, which needs $4\alpha\ge2$, i.e. $\dfrac{\alpha\ge1}{2}$; $\alpha\ge1$ is more than enough. Second, to obtain $h<1$ and hence $h^2<h$, which absorbs the quadratic term in $(\alpha+h)^2$. Without that bound the estimate $\alpha_2^2<2$ fails.
 
 ## Relation to neighbouring lectures
 

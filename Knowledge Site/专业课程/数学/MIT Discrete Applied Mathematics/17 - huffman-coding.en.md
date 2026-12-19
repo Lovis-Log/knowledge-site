@@ -45,7 +45,7 @@ Two questions organize the lecture:
 | 51:07 | Walkthrough on the running example |
 | 1:01:07 | The Kraft inequality |
 | 1:06:07 | Theorem: $H\le L\le H+1$ |
-| 1:13:03 | Encoding pairs of symbols to amortize the $+1$ to $+1/n$ |
+| 1:13:03 | Encoding pairs of symbols to amortize the $+1$ to $+\dfrac{1}{n}$ |
 
 ## Prefix codes
 
@@ -235,7 +235,7 @@ $$
 
 ### Lower bound
 
-For any prefix code, Kraft's inequality gives $K=\sum_i2^{-\ell_i}\le1$. Set $q_i=2^{-\ell_i}/K$; then $q$ is a probability distribution. Gibbs' inequality (nonnegativity of relative entropy) gives
+For any prefix code, Kraft's inequality gives $K=\sum_i2^{-\ell_i}\le1$. Set $q_i=\dfrac{2^{-\ell_i}}{K}$; then $q$ is a probability distribution. Gibbs' inequality (nonnegativity of relative entropy) gives
 
 $$
 0\le D(p\parallel q)=\sum_i p_i\log_2\frac{p_i}{q_i}
@@ -292,9 +292,9 @@ H_2
 \end{aligned}
 $$
 
-Huffman on pairs gives $2H\le L_2\le2H+1$, i.e. $H\le L_2/2\le H+1/2$ per symbol. For blocks of length $n$: $nH\le L_n\le nH+1$, so the per-symbol gap is at most $1/n$.
+Huffman on pairs gives $2H\le L_2\le2H+1$, i.e. $H\le \dfrac{L_2}{2}\le H+\dfrac{1}{2}$ per symbol. For blocks of length $n$: $nH\le L_n\le nH+1$, so the per-symbol gap is at most $\dfrac{1}{n}$.
 
-This improves Shannon's bound: Shannon's error was $o(n)$ (possibly $n/\log n$ or $\sqrt n$), while blocked Huffman reduces it to the constant 1.
+This improves Shannon's bound: Shannon's error was $o(n)$ (possibly $\dfrac{n}{\log n}$ or $\sqrt n$), while blocked Huffman reduces it to the constant 1.
 
 ## What this lecture establishes
 
@@ -303,7 +303,7 @@ This improves Shannon's bound: Shannon's error was $o(n)$ (possibly $n/\log n$ o
 - Three exchange arguments fix the shape of an optimal tree: least likely and second least likely symbols are deepest, and can be made siblings.
 - Contracting that pair into a symbol with summed probability preserves optimality, which justifies greedy merging.
 - The Kraft inequality characterizes which length profiles are realizable.
-- Huffman satisfies $H\le L\le H+1$; blocking amortizes the $+1$ to $+1/n$.
+- Huffman satisfies $H\le L\le H+1$; blocking amortizes the $+1$ to $+\dfrac{1}{n}$.
 
 ## Comprehension check
 
@@ -378,9 +378,9 @@ $$
 H_2=-\sum_{i,j}p_ip_j\log_2(p_ip_j)=-\sum_ip_i\log_2p_i-\sum_jp_j\log_2p_j=2H,
 $$
 
-using $\sum p=1$ in each sum. Huffman on pairs gives $2H\le L_2\le2H+1$, so per symbol $H\le L_2/2\le H+1/2$.
+using $\sum p=1$ in each sum. Huffman on pairs gives $2H\le L_2\le2H+1$, so per symbol $H\le \dfrac{L_2}{2}\le H+\dfrac{1}{2}$.
 
-For blocks of length $n$, entropy is $nH$ and $nH\le L_n\le nH+1$, so the per-symbol error is at most $1/n$, tending to zero. This is how Shannon's $o(n)$ becomes a constant 1.
+For blocks of length $n$, entropy is $nH$ and $nH\le L_n\le nH+1$, so the per-symbol error is at most $\dfrac{1}{n}$, tending to zero. This is how Shannon's $o(n)$ becomes a constant 1.
 
 **8. Huffman's code is already optimal among prefix codes. Why might Shannon's theorem still be needed?**
 

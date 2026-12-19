@@ -160,7 +160,7 @@ $$
 \begin{bmatrix}
 -2\\
 0\\
-3/2\\
+\frac{3}{2}\\
 0
 \end{bmatrix}.
 $$
@@ -327,7 +327,7 @@ Reference answer: Elimination acts on the right-hand side as $b_2\leftarrow b_2-
 $$
 x_1+2x_2+2x_3+2x_4=1,\qquad 2x_3+4x_4=3 .
 $$
-Set the free variables $x_2=x_4=0$. The second equation gives $x_3=3/2$; back-substitution gives $x_1=1-2\cdot\frac32=-2$. So $\mathbf{x}_p=(-2,0,3/2,0)^T$.
+Set the free variables $x_2=x_4=0$. The second equation gives $x_3=\dfrac{3}{2}$; back-substitution gives $x_1=1-2\cdot\frac32=-2$. So $\mathbf{x}_p=(-2,0,\dfrac{3}{2},0)^T$.
 
 **2. Why does "particular plus nullspace" cover every solution? Prove both directions.**
 

@@ -223,7 +223,7 @@ Subtracting the first row from the second and third turns the first two columns 
 
 - $A^{-1} = \frac{1}{\det A}C^T$, where $C$ is the cofactor matrix.
 - The proof: diagonal entries are cofactor expansions; off-diagonal entries come from matrices with two equal rows.
-- Cramer's rule: $x_j = \det B_j / \det A$, with $B_j$ replacing column $j$ by $b$.
+- Cramer's rule: $x_j = \dfrac{\det B_j}{\det A}$, with $B_j$ replacing column $j$ by $b$.
 - The absolute determinant is the volume; the sign is orientation.
 - Volume satisfies the three defining properties, so it equals the determinant.
 - Vertex coordinates give area without lengths or angles.

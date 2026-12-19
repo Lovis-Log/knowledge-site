@@ -231,7 +231,7 @@ so $(x^*)^TCy^*=\frac59\cdot\frac13+\frac49\cdot\frac13=\frac13$.
 
 Two conclusions:
 
-- **The row player is favoured.** The positive game value means that under rational play Alice averages $1/3$ dollars per round. The live classroom game briefly favoured Bob, but that was before play converged to equilibrium.
+- **The row player is favoured.** The positive game value means that under rational play Alice averages $\dfrac{1}{3}$ dollars per round. The live classroom game briefly favoured Bob, but that was before play converged to equilibrium.
 - **Some strategies should never be played.** Alice's strategy 2 has probability $0$ and Bob's strategy 1 has probability $0$, even if both appeared in class; they are not part of optimal play.
 
 ### Reading it with complementary slackness
@@ -276,9 +276,9 @@ Reference answer: $\max_x\min_y x^TCy=\min_y\max_x x^TCy=\lambda^*$. The left si
 
 Reference answer: Scenario 2 is $\max\lambda$ subject to $x^TCe_j\ge\lambda$, $\sum x_i=1$, $x\ge0$. Scenario 1 is $\min\lambda$ subject to $e_i^TCy\le\lambda$, $\sum y_j=1$, $y\ge0$. They are dual: the constraint matrices transpose, objective and right-hand sides swap, and the free dual variables of the equalities are $\lambda$. Both are feasible (any distributions, with suitable $\lambda$), so strong duality makes the optimal values equal — the minimax theorem.
 
-**5. For the $3\times3$ example verify $x^*=(5/9,0,4/9)$, $y^*=(0,2/3,1/3)$ gives value $1/3$, and explain $y^*_1=0$ via complementary slackness.**
+**5. For the $3\times3$ example verify $x^*=(\dfrac{5}{9},0,\dfrac{4}{9})$, $y^*=(0,\dfrac{2}{3},\dfrac{1}{3})$ gives value $\dfrac{1}{3}$, and explain $y^*_1=0$ via complementary slackness.**
 
-Reference answer: $(x^*)^TC=\frac59(2,-1,3)+\frac49(-1,2,-3)=(2/3,1/3,1/3)$ and $Cy^*=\frac23(-1,2,2)+\frac13(3,-3,-3)=(1/3,1/3,1/3)$. Hence $(x^*)^TCy^*=\frac59\cdot\frac13+\frac49\cdot\frac13=\frac13$. Since the first component of $(x^*)^TC$ is $2/3>1/3$, that dual constraint is not tight, so complementary slackness forces $y^*_1=0$; otherwise Bob's weight on column 1 would raise Alice's payoff above the value.
+Reference answer: $(x^*)^TC=\frac59(2,-1,3)+\frac49(-1,2,-3)=(\dfrac{2}{3},\dfrac{1}{3},\dfrac{1}{3})$ and $Cy^*=\frac23(-1,2,2)+\frac13(3,-3,-3)=(\dfrac{1}{3},\dfrac{1}{3},\dfrac{1}{3})$. Hence $(x^*)^TCy^*=\frac59\cdot\frac13+\frac49\cdot\frac13=\frac13$. Since the first component of $(x^*)^TC$ is $\dfrac{2}{3}>\dfrac{1}{3}$, that dual constraint is not tight, so complementary slackness forces $y^*_1=0$; otherwise Bob's weight on column 1 would raise Alice's payoff above the value.
 
 ## Relation to neighbouring lectures
 

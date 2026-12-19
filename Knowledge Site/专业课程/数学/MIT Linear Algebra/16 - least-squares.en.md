@@ -58,7 +58,7 @@ $$
 | 15:06 | Two pictures: projection and best line |
 | 23:13 | The normal equations in numbers |
 | 24:32 | Partial derivatives in $C$ and $D$ |
-| 27:52 | Solving $C=2/3$, $D=1/2$ |
+| 27:52 | Solving $C=\dfrac{2}{3}$, $D=\dfrac{1}{2}$ |
 | 30:13 | The error and projection vectors |
 | 31:58 | The error is orthogonal to the column space |
 | 37:32 | Independence makes $A^{T}A$ invertible |
@@ -142,7 +142,7 @@ $$
 -
 \begin{bmatrix}7/6\\5/3\\13/6\end{bmatrix}
 =
-\begin{bmatrix}-1/6\\1/3\\-1/6\end{bmatrix}.
+\begin{bmatrix}-\frac{1}{6}\\1/3\\-\frac{1}{6}\end{bmatrix}.
 $$
 
 Check orthogonality:
@@ -266,7 +266,7 @@ The columns $(1,1,1)$ and $(1,2,3)$ are not multiples, so they are indeed indepe
 
 - A projection splits $\mathbf{b}$ into a column-space part $P\mathbf{b}$ and an orthogonal part $(I-P)\mathbf{b}$.
 - Least squares is given by the normal equations and is geometrically a projection.
-- The three-point fit is $b=2/3+t/2$, with an error vector orthogonal to the column space.
+- The three-point fit is $b=\dfrac{2}{3}+\dfrac{t}{2}$, with an error vector orthogonal to the column space.
 - The normal equations also follow by differentiating the squared error.
 - $A^\top A$ is invertible exactly when $A$ has independent columns, proved via $N(A^\top A)=N(A)$.
 
@@ -322,7 +322,7 @@ Reference answer: With
 $$
 \mathbf{p}=\begin{bmatrix}7/6\\5/3\\13/6\end{bmatrix},
 \qquad
-\mathbf{e}=\begin{bmatrix}-1/6\\1/3\\-1/6\end{bmatrix},
+\mathbf{e}=\begin{bmatrix}-\frac{1}{6}\\1/3\\-\frac{1}{6}\end{bmatrix},
 $$
 multiply term by term and add:
 $$

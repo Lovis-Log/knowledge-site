@@ -174,7 +174,7 @@ $$
 l(\theta)=\frac{a}{\sin\theta}+\frac{b}{\cos\theta},\qquad 0<\theta<\frac{\pi}{2}.
 $$
 
-![运河与河道相交，船身贴着拐角转动](/images/campus-mathematical-analysis/21-canal.png)
+![运河与河道相交，船身贴着拐角转动](/images/campus-mathematical-analysis/21-canal.webp)
 
 > **理解关键**：为什么最大船长等于 $l$ 的最小值：$l(\theta)$ 在 $\left(0,\dfrac{\pi}{2}\right)$ 内先减后增，只有一个最小值。船长 $L$ 要能通过拐角，就必须在每个角度 $\theta$ 下都不超过该角度允许的通道长度 $l(\theta)$，即 $L\leqslant l(\theta)$ 对一切 $\theta$ 成立；因此 $L\leqslant\min l$。而取 $L=\min l$ 时，船在 $l$ 最小的那个角度恰好卡住通过，所以最大船长正是 $l(\theta)$ 的最小值。
 
@@ -190,21 +190,21 @@ $$
 \ \Longrightarrow\ \tan^3\theta=\frac{a}{b}
 \ \Longrightarrow\ \tan\theta=\sqrt[3]{\frac{a}{b}}.
 $$
-当 $\theta\to 0^+$ 或 $\theta\to\dfrac{\pi}{2}^-$ 时 $l(\theta)\to+\infty$，而内部只有一个驻点，所以它是最小点。记 $S=a^{2/3}+b^{2/3}$，在驻点处
+当 $\theta\to 0^+$ 或 $\theta\to\dfrac{\pi}{2}^-$ 时 $l(\theta)\to+\infty$，而内部只有一个驻点，所以它是最小点。记 $S=a^{\frac{2}{3}}+b^{\frac{2}{3}}$，在驻点处
 
 $$
-\sin\theta=\frac{a^{1/3}}{\sqrt S},\qquad \cos\theta=\frac{b^{1/3}}{\sqrt S},
+\sin\theta=\frac{a^{\frac{1}{3}}}{\sqrt S},\qquad \cos\theta=\frac{b^{\frac{1}{3}}}{\sqrt S},
 $$
 代入得
 
 $$
 l_{\min}=\frac{a}{\sin\theta}+\frac{b}{\cos\theta}
-=a^{2/3}\sqrt S+b^{2/3}\sqrt S=S^{3/2}.
+=a^{\frac{2}{3}}\sqrt S+b^{\frac{2}{3}}\sqrt S=S^{\frac{3}{2}}.
 $$
 **结论**：
 
 $$
-L_{\max}=\left(a^{2/3}+b^{2/3}\right)^{3/2}.
+L_{\max}=\left(a^{\frac{2}{3}}+b^{\frac{2}{3}}\right)^{\frac{3}{2}}.
 $$
 
 ## 物理应用：用光行最速原理推出折射定律
@@ -217,7 +217,7 @@ $$
 T(x)=\frac{\sqrt{h^2+x^2}}{a}+\frac{\sqrt{k^2+(d-x)^2}}{b},\qquad x\in[0,d].
 $$
 
-![光从空气进入水中的路径](/images/campus-mathematical-analysis/21-refraction.png)
+![光从空气进入水中的路径](/images/campus-mathematical-analysis/21-refraction.webp)
 
 求导：
 

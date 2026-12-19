@@ -213,7 +213,7 @@ Only two ingredients are used: invertibility of $a$ (so $k$ exists) and Lagrange
 
 Fermat's little theorem is equivalent to $p\mid a^p-a$ (multiply both sides by $a$). Take $a=2$, $p=5$.
 
-String $5$ beads, each red or blue, and join the ends to form a necklace; rotations count as the same necklace. There are $2^5=32$ strings. A non-monochromatic necklace comes from exactly $5$ different strings, because $5$ is prime and a non-constant string has no nontrivial rotational symmetry. The only monochromatic necklaces are all-red and all-blue, each coming from a single string. So $32-2=30$ strings split into $30/5=6$ groups, proving $5\mid2^5-2$.
+String $5$ beads, each red or blue, and join the ends to form a necklace; rotations count as the same necklace. There are $2^5=32$ strings. A non-monochromatic necklace comes from exactly $5$ different strings, because $5$ is prime and a non-constant string has no nontrivial rotational symmetry. The only monochromatic necklaces are all-red and all-blue, each coming from a single string. So $32-2=30$ strings split into $\dfrac{30}{5}=6$ groups, proving $5\mid2^5-2$.
 
 In general, with $a$ bead colours and length $p$, there are $a^p$ strings, $a$ of them monochromatic, and the remaining $a^p-a$ group into blocks of $p$. Hence $p\mid a^p-a$ — the same theorem, proved combinatorially.
 

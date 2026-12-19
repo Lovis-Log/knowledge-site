@@ -16,7 +16,7 @@ sources:
 
 ## One-sentence orientation
 
-The previous lecture said what probability is; this one says how probability changes once something is known. Everything rests on two definitions — conditional probability and independence — yet their consequences keep colliding with intuition: doctors read $8\%$ as $75\%$, and an expectation that looks like $3$ is actually $3/2$.
+The previous lecture said what probability is; this one says how probability changes once something is known. Everything rests on two definitions — conditional probability and independence — yet their consequences keep colliding with intuition: doctors read $8\%$ as $75\%$, and an expectation that looks like $3$ is actually $\dfrac{3}{2}$.
 
 The collision is not caused by hard formulas. It is caused by **renormalising the sample space while leaving human intuition un-updated**. A single dartboard picture settles the matter.
 
@@ -33,10 +33,10 @@ The collision is not caused by hard formulas. It is caused by **renormalising th
 | 31:24 | Bayes' rule and its derivation |
 | 34:14 | Real data: mammography, $P(\text{cancer}\mid\text{positive})\approx 8\%$ |
 | 41:18 | Random variables and the definition of expectation |
-| 45:38 | Expected coin flips: $\sum k/2^k=2$ |
-| 50:33 | Mean time to failure: $E[T]=1/p$ |
+| 45:38 | Expected coin flips: $\sum \dfrac{k}{2^k}=2$ |
+| 50:33 | Mean time to failure: $E[T]=\dfrac{1}{p}$ |
 | 54:11 | Indicator functions and linearity of expectation |
-| 1:00:52 | Mossel's dice paradox: why the conditional expectation is $3/2$, not $3$ |
+| 1:00:52 | Mossel's dice paradox: why the conditional expectation is $\dfrac{3}{2}$, not $3$ |
 
 ## Review: four tools from last time
 
@@ -88,7 +88,7 @@ The two conditions are equivalent; use whichever is convenient. In words: **lear
 
 ### Example: two rolls of a die
 
-Roll a fair die twice. The sample space is the $36$ ordered pairs $(x_1,x_2)$, each with probability $1/36$.
+Roll a fair die twice. The sample space is the $36$ ordered pairs $(x_1,x_2)$, each with probability $\dfrac{1}{36}$.
 
 Let
 
@@ -118,7 +118,7 @@ $$
 (4,1),\ (5,2),\ (6,3),
 $$
 
-so $P(C)=3/36$. Now $A\cap C$ contains only $(5,2)$ (since $x_1=5$ is odd), so $P(A\cap C)=1/36$. But
+so $P(C)=\dfrac{3}{36}$. Now $A\cap C$ contains only $(5,2)$ (since $x_1=5$ is odd), so $P(A\cap C)=\dfrac{1}{36}$. But
 
 $$
 P(A)P(C)=\frac12\cdot\frac{3}{36}=\frac{3}{72}=\frac{1}{24}\ne\frac{1}{36}.
@@ -134,7 +134,7 @@ $$
 (5,1),\ (6,2),
 $$
 
-so $P(D)=2/36$, while $A\cap D=\{(5,1)\}$, so $P(A\cap D)=1/36$. Now
+so $P(D)=\dfrac{2}{36}$, while $A\cap D=\{(5,1)\}$, so $P(A\cap D)=\dfrac{1}{36}$. Now
 
 $$
 P(A)P(D)=\frac12\cdot\frac{2}{36}=\frac{1}{36}=P(A\cap D).
@@ -189,16 +189,16 @@ The leaves are outcomes; the first level is not "the final answer" but "which re
 
 Three doors, a car behind one and goats behind the others. You pick a door; the host, who knows the answer, opens a different door revealing a goat; then you may switch to the remaining unopened door.
 
-**Result: switching wins with probability $2/3$; staying wins with probability $1/3$.**
+**Result: switching wins with probability $\dfrac{2}{3}$; staying wins with probability $\dfrac{1}{3}$.**
 
 The tree makes it obvious. The prize is placed uniformly, so
 
-- your first pick is a goat with probability $2/3$;
-- your first pick is the car with probability $1/3$.
+- your first pick is a goat with probability $\dfrac{2}{3}$;
+- your first pick is the car with probability $\dfrac{1}{3}$.
 
-If your first pick is a goat (probability $2/3$), the host has **no choice**: he must open the only other goat door. The remaining door is then necessarily the car, so switching wins for sure.
+If your first pick is a goat (probability $\dfrac{2}{3}$), the host has **no choice**: he must open the only other goat door. The remaining door is then necessarily the car, so switching wins for sure.
 
-If your first pick is the car (probability $1/3$), the host may open either goat door, and switching loses.
+If your first pick is the car (probability $\dfrac{1}{3}$), the host may open either goat door, and switching loses.
 
 Fix the strategy "always switch". Then
 
@@ -218,7 +218,7 @@ $$
 P(B\mid A)=\frac{P(A\mid B)P(B)}{P(A)} .
 $$
 
-**Proof.** By definition $P(A\mid B)=P(A\cap B)/P(B)$. Multiply both sides by $P(B)/P(A)$:
+**Proof.** By definition $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$. Multiply both sides by $\dfrac{P(B)}{P(A)}$:
 
 $$
 P(A\mid B)\cdot\frac{P(B)}{P(A)}=\frac{P(A\cap B)}{P(A)} .
@@ -322,7 +322,7 @@ $$
 1+\frac12+\frac14+\cdots=2 .
 $$
 
-Hence the expected number of flips is $2$. The closed form $\sum_{k\ge1}k r^{k-1}=1/(1-r)^2$ with $r=1/2$ gives $4$, times $1/2$, again $2$.
+Hence the expected number of flips is $2$. The closed form $\sum_{k\ge1}k r^{k-1}=\dfrac{1}{(1-r)^2}$ with $r=\dfrac{1}{2}$ gives $4$, times $\dfrac{1}{2}$, again $2$.
 
 ### Example two: mean time to failure
 
@@ -353,7 +353,7 @@ p\,\mathbb{E}[T]=1
 \mathbb{E}[T]=\frac1p .
 $$
 
-This memorylessness is the heart of the geometric distribution: having survived so far does not make tomorrow more likely to fail. For the coin example $p=1/2$ gives $\mathbb{E}[f]=2$, matching the column sum.
+This memorylessness is the heart of the geometric distribution: having survived so far does not make tomorrow more likely to fail. For the coin example $p=\dfrac{1}{2}$ gives $\mathbb{E}[f]=2$, matching the column sum.
 
 ## Indicator functions and linearity
 
@@ -418,13 +418,13 @@ Roll a fair die until the first $6$ appears, and let $T$ be the number of rolls.
 
 ### The wrong intuition: $3$
 
-A natural argument: since every roll is even, only $2,4,6$ are possible; each roll shows $6$ with probability $1/3$; so the expected number of rolls is $1/(1/3)=3$.
+A natural argument: since every roll is even, only $2,4,6$ are possible; each roll shows $6$ with probability $\dfrac{1}{3}$; so the expected number of rolls is $\dfrac{1}{1/3}=3$.
 
 It sounds airtight. It is wrong.
 
-### The correct value: $3/2$
+### The correct value: $\dfrac{3}{2}$
 
-First compute the probability of the conditioning event. For the process to stop at roll $k$ with all rolls even, the first $k-1$ rolls must be $2$ or $4$ (probability $2/6=1/3$ each) and the last must be $6$ (probability $1/6$). Hence
+First compute the probability of the conditioning event. For the process to stop at roll $k$ with all rolls even, the first $k-1$ rolls must be $2$ or $4$ (probability $\dfrac{2}{6}=\dfrac{1}{3}$ each) and the last must be $6$ (probability $\dfrac{1}{6}$). Hence
 
 $$
 P(T=k,\ \text{all even})=\left(\frac13\right)^{k-1}\frac16 .
@@ -446,10 +446,10 @@ P(T=k\mid \text{all even})
 =\frac23\left(\frac13\right)^{k-1},
 $$
 
-a geometric distribution with success probability $2/3$, whose expectation is
+a geometric distribution with success probability $\dfrac{2}{3}$, whose expectation is
 
 $$
-\mathbb{E}[T\mid \text{all even}]=\frac{1}{2/3}=\frac32 .
+\mathbb{E}[T\mid \text{all even}]=\frac{1}{\frac{2}{3}}=\frac32 .
 $$
 
 As a check,
@@ -461,32 +461,32 @@ $$
 =\frac16\cdot\frac94=\frac38,
 $$
 
-and dividing by $P=1/4$ gives $3/2$.
+and dividing by $P=\dfrac{1}{4}$ gives $\dfrac{3}{2}$.
 
 ### What went wrong
 
-Conditioning is not "replace each roll's distribution by the uniform distribution on $\{2,4,6\}$". The event "all rolls are even" **biases the length of the sequence**: the probability of satisfying it decays like $(1/3)^{k-1}$, so long sequences are heavily down-weighted.
+Conditioning is not "replace each roll's distribution by the uniform distribution on $\{2,4,6\}$". The event "all rolls are even" **biases the length of the sequence**: the probability of satisfying it decays like $(\dfrac{1}{3})^{k-1}$, so long sequences are heavily down-weighted.
 
-The conditional law makes this plain: $\mathbb{E}[T\mid\text{all even}]=3/2<3$, and
+The conditional law makes this plain: $\mathbb{E}[T\mid\text{all even}]=\dfrac{3}{2}<3$, and
 
 $$
-P(T=1\mid \text{all even})=\frac{1/6}{1/4}=\frac23 .
+P(T=1\mid \text{all even})=\frac{\frac{1}{6}}{\frac{1}{4}}=\frac23 .
 $$
 
-That is, **given that all rolls were even, the first roll was a $6$ with probability $2/3$** — because a first roll of $6$ ends the experiment immediately and satisfies the condition automatically, whereas a first roll of $2$ or $4$ forces the process to continue and to stay even for longer and longer.
+That is, **given that all rolls were even, the first roll was a $6$ with probability $\dfrac{2}{3}$** — because a first roll of $6$ ends the experiment immediately and satisfies the condition automatically, whereas a first roll of $2$ or $4$ forces the process to continue and to stay even for longer and longer.
 
 The lesson: correctness of conditional probability can only be guaranteed by computing. Here intuition is systematically wrong.
 
 ## What this lecture establishes
 
-- Conditional probability $P(A\mid B)=P(A\cap B)/P(B)$ **renormalises onto $B$**; what matters is the share of $B$ occupied by $A\cap B$.
+- Conditional probability $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$ **renormalises onto $B$**; what matters is the share of $B$ occupied by $A\cap B$.
 - Independence has two equivalent forms: $P(A\cap B)=P(A)P(B)$ or $P(A\mid B)=P(A)$; it must be verified by definition, not by appearance.
 - The law of total probability splits $P(A)$ as $\sum_i P(A\mid B_i)P(B_i)$ over a partition; the tree diagram is its picture.
-- Bayes' rule $P(B\mid A)=P(A\mid B)P(B)/P(A)$ reverses the conditional; in the mammogram example a positive test implies disease with probability only about $8\%$, because the prior is $1\%$.
+- Bayes' rule $P(B\mid A)=\dfrac{P(A\mid B)P(B)}{P(A)}$ reverses the conditional; in the mammogram example a positive test implies disease with probability only about $8\%$, because the prior is $1\%$.
 - A random variable is a function $\Omega\to\mathbb R$; its expectation is $\sum p(x)f(x)$.
-- The geometric distribution has expectation $1/p$: $2$ flips on average to see a head, and $1/p$ days to failure.
+- The geometric distribution has expectation $\dfrac{1}{p}$: $2$ flips on average to see a head, and $\dfrac{1}{p}$ days to failure.
 - $\mathbb{E}[\mathbf{1}_A]=P(A)$; linearity is unconditional, but $\mathbf{1}_A+\mathbf{1}_B$ is not the indicator of a union — the intersection is double-counted.
-- Conditional expectation can depart sharply from naive intuition: Mossel's paradox gives $3/2$, not $3$.
+- Conditional expectation can depart sharply from naive intuition: Mossel's paradox gives $\dfrac{3}{2}$, not $3$.
 
 ## Comprehension check
 
@@ -500,8 +500,8 @@ Any part of $A$ lying outside $B$ is excluded and contributes nothing; conversel
 
 **2. Roll a fair die twice. Let $A=\{x_1\text{ odd}\}$, $C=\{x_1-x_2=3\}$, $D=\{x_1-x_2=4\}$. Verify that $A$ and $C$ are dependent while $A$ and $D$ are independent.**
 
-Reference answer: $A$ contains $18$ outcomes, $P(A)=1/2$. $C=\{(4,1),(5,2),(6,3)\}$ with $P(C)=3/36$; $A\cap C=\{(5,2)\}$ with $P(A\cap C)=1/36$. But $P(A)P(C)=\frac12\cdot\frac{3}{36}=\frac1{24}\ne\frac1{36}$, so they are dependent.
-$D=\{(5,1),(6,2)\}$ with $P(D)=2/36$; $A\cap D=\{(5,1)\}$ with $P(A\cap D)=1/36$. And $P(A)P(D)=\frac12\cdot\frac{2}{36}=\frac1{36}$, equal, so they are independent. Both events depend on $x_1$, yet independence holds — a computational property, not a causal one.
+Reference answer: $A$ contains $18$ outcomes, $P(A)=\dfrac{1}{2}$. $C=\{(4,1),(5,2),(6,3)\}$ with $P(C)=\dfrac{3}{36}$; $A\cap C=\{(5,2)\}$ with $P(A\cap C)=\dfrac{1}{36}$. But $P(A)P(C)=\frac12\cdot\frac{3}{36}=\frac1{24}\ne\frac1{36}$, so they are dependent.
+$D=\{(5,1),(6,2)\}$ with $P(D)=\dfrac{2}{36}$; $A\cap D=\{(5,1)\}$ with $P(A\cap D)=\dfrac{1}{36}$. And $P(A)P(D)=\frac12\cdot\frac{2}{36}=\frac1{36}$, equal, so they are independent. Both events depend on $x_1$, yet independence holds — a computational property, not a causal one.
 
 **3. State the general law of total probability and explain what each condition on the $B_i$ is needed for.**
 
@@ -527,13 +527,13 @@ P(A\cup B)=P(A)+P(B)-P(A\cap B),
 $$
 the inclusion–exclusion principle; the subtracted term is exactly the double-counted intersection.
 
-**6. In Mossel's paradox, why is "only $2,4,6$ remain, so the expectation is $3$" wrong, and what is the intuitive reading of $3/2$?**
+**6. In Mossel's paradox, why is "only $2,4,6$ remain, so the expectation is $3$" wrong, and what is the intuitive reading of $\dfrac{3}{2}$?**
 
-Reference answer: The error is treating conditioning as "each roll is independently uniform on $\{2,4,6\}$". The event is actually "the entire sequence is even", whose probability decays like $(1/3)^{k-1}$, so the conditional law heavily down-weights long sequences. Precisely,
+Reference answer: The error is treating conditioning as "each roll is independently uniform on $\{2,4,6\}$". The event is actually "the entire sequence is even", whose probability decays like $(\dfrac{1}{3})^{k-1}$, so the conditional law heavily down-weights long sequences. Precisely,
 $$
-P(T=k\mid\text{all even})=\frac{(1/3)^{k-1}(1/6)}{1/4}=\frac23\left(\frac13\right)^{k-1},
+P(T=k\mid\text{all even})=\frac{(\frac{1}{3})^{k-1}(\frac{1}{6})}{\frac{1}{4}}=\frac23\left(\frac13\right)^{k-1},
 $$
-a geometric law with success probability $2/3$, expectation $3/2$. Intuition: under the condition, the first roll is $6$ with probability $P(T=1)/P(\text{all even})=(1/6)/(1/4)=2/3$ — a first roll of $6$ ends the experiment at once and satisfies the condition for free, while a first roll of $2$ or $4$ forces a longer run that must stay even throughout. Conditioning systematically favours early stopping.
+a geometric law with success probability $\dfrac{2}{3}$, expectation $\dfrac{3}{2}$. Intuition: under the condition, the first roll is $6$ with probability $\dfrac{P(T=1)}{P(\text{all even})}=\dfrac{\dfrac{1}{6}}{1/4}=\dfrac{2}{3}$ — a first roll of $6$ ends the experiment at once and satisfies the condition for free, while a first roll of $2$ or $4$ forces a longer run that must stay even throughout. Conditioning systematically favours early stopping.
 
 ## Relation to neighbouring lectures
 

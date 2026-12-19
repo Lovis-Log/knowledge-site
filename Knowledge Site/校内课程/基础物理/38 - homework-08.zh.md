@@ -20,7 +20,7 @@ sources: [{"kind": "article", "title": "8 光的干涉习题 (1).pdf", "url": "h
 
 如图所示，在杨氏双缝干涉实验中，设屏到双缝的距离 $D=2.0\ \text{m}$，用波长 $\lambda=500\ \text{nm}$ 的单色光垂直入射，若双缝间距 $d$ 以 $0.2\ \text{mm}\cdot\text{s}^{-1}$ 的速率对称地增大（但仍满足 $d\ll D$），则在屏上距中心点 $x=5\ \text{cm}$ 处，每秒钟扫过的干涉亮纹的条数为［ ］
 
-![双缝、屏与 x 的几何关系](/course-materials/campus-basic-physics/figures/38-01.png)
+![双缝、屏与 x 的几何关系](/course-materials/campus-basic-physics/figures/38-01.webp)
 
 （A）1 条；（B）2 条；（C）5 条；（D）10 条。
 
@@ -42,7 +42,7 @@ $$
 
 在双缝干涉实验中，若单色光源 $S$ 到两缝 $S_1$、$S_2$ 距离相等，则观察屏上中央明纹中心位于图中 $O$ 处，现将光源 $S$ 向下移动到示意图中的 $S'$ 位置，则［ ］
 
-![光源 S 下移至 S'，S1、S2 与屏上 O](/course-materials/campus-basic-physics/figures/38-02.png)
+![光源 S 下移至 S'，S1、S2 与屏上 O](/course-materials/campus-basic-physics/figures/38-02.webp)
 
 （A）中央明条纹向下移动，且条纹间距不变；
 
@@ -66,7 +66,7 @@ $$
 
 ![三层介质 n1 / n2 / n3，膜厚 e](/course-materials/campus-basic-physics/figures/38-03.png)
 
-（A）$4\pi n_2e/\lambda$；（B）$2\pi n_2e/\lambda$；（C）$\pi+4\pi n_2e/\lambda$；（D）$-\pi+4\pi n_2e/\lambda$。
+（A）$\dfrac{4\pi n_2e}{\lambda}$；（B）$\dfrac{2\pi n_2e}{\lambda}$；（C）$\pi+\dfrac{4\pi n_2e}{\lambda}$；（D）$-\pi+\dfrac{4\pi n_2e}{\lambda}$。
 
 答案：A
 
@@ -208,9 +208,9 @@ $$
 
 （3）若用单色光波长 $\lambda$ 表示三个滚珠的直径之差，则 $\lvert d_A-d_B\rvert=$ ______；$\lvert d_B-d_C\rvert=$ ______；$\lvert d_A-d_C\rvert=$ ______。
 
-![图 a：三滚珠 C、A、B 支撑下的竖直等厚条纹](/course-materials/campus-basic-physics/figures/38-04.png)
+![图 a：三滚珠 C、A、B 支撑下的竖直等厚条纹](/course-materials/campus-basic-physics/figures/38-04.webp)
 
-![图 b：三个滚珠 C、B、A 置于两平板间，箭头向下压在 A 球上方的板上](/course-materials/campus-basic-physics/figures/answer08-01.png)
+![图 b：三个滚珠 C、B、A 置于两平板间，箭头向下压在 A 球上方的板上](/course-materials/campus-basic-physics/figures/answer08-01.webp)
 
 答案：（1）B；（2）最小；（3）$\lambda$；$\dfrac{\lambda}{2}$；$\dfrac{3\lambda}{2}$。
 
@@ -250,7 +250,7 @@ $$
 k=\frac{2d}{\lambda}=\frac{2\times1.0\ \text{mm}}{0.5\times10^{-3}\ \text{mm}}=4000\ \text{条}
 $$
 
-（2）根据迈克尔逊干涉仪的工作原理，视场中每移过一条明纹，则可动镜平移了 $\lambda/2$ 的距离，现视场中移过 2000 条明纹，则有
+（2）根据迈克尔逊干涉仪的工作原理，视场中每移过一条明纹，则可动镜平移了 $\dfrac{\lambda}{2}$ 的距离，现视场中移过 2000 条明纹，则有
 
 $$
 \Delta d=2000\times\frac{\lambda}{2}=0.5\ \text{mm}
@@ -307,7 +307,7 @@ $$
 解：（1）
 
 $$
-\Delta\theta=\frac{\Delta x}{D}=\frac{D\lambda/d}{D}=\frac{\lambda}{d}
+\Delta\theta=\frac{\Delta x}{D}=\frac{\frac{D\lambda}{d}}{D}=\frac{\lambda}{d}
 $$
 
 $$
@@ -326,7 +326,7 @@ $$
 
 如图所示，用白光垂直照射折射率 $n_2=1.4$ 的薄膜。（1）若薄膜的厚度为 $350\ \text{nm}$，且 $n_1>n_2$，$n_2<n_3$，问在反射光中哪些波长的可见光得到加强？（2）若薄膜厚度为 $400\ \text{nm}$，且 $n_1>n_2>n_3$，则在反射光中又有哪些波长的可见光得到加强？
 
-![薄膜 n2，厚 d，上下介质 n1、n3](/course-materials/campus-basic-physics/figures/38-06.png)
+![薄膜 n2，厚 d，上下介质 n1、n3](/course-materials/campus-basic-physics/figures/38-06.webp)
 
 答案：（1）$653.3\ \text{nm}$；（2）$560\ \text{nm}$。
 
@@ -466,7 +466,7 @@ $$
 
 如图 a 所示，光学平板玻璃 $A$ 与待测工件 $B$ 之间形成空气劈尖。用波长 $\lambda=500\,\mathrm{nm}$（$1\,\mathrm{nm}=10^{-9}\,\mathrm m$）的单色光垂直照射，看到的反射光干涉条纹如图 b 所示。有些条纹弯曲部分的顶点恰好与其右边条纹的直线部分的连线相切，则工件的上表面缺陷是［　］
 
-![空气劈尖向右变厚，干涉条纹局部向右弯曲一个条纹间距](/course-materials/campus-basic-physics/figures/answer08-02.png)
+![空气劈尖向右变厚，干涉条纹局部向右弯曲一个条纹间距](/course-materials/campus-basic-physics/figures/answer08-02.webp)
 
 （A）凸起，最大高度为 $500\,\mathrm{nm}$。
 

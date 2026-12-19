@@ -34,7 +34,7 @@ Other bases also have derivatives proportional to themselves, but the constant i
 | 1:39 | Over a full day, the gain equals the amount at the day's start |
 | 2:53 | But a derivative needs a much shorter timescale |
 | 4:14 | The key property: $2^{t+dt} = 2^t \cdot 2^{dt}$ |
-| 5:14 | $(2^{dt}-1)/dt$ tends to 0.6931, independent of $t$ |
+| 5:14 | $\dfrac{2^{dt}-1}{dt}$ tends to 0.6931, independent of $t$ |
 | 6:32 | Switch to base 3 and the constant becomes 1.0986 |
 | 6:58 | Base 8 gives 2.079, exactly three times 0.6931 |
 | 7:36 | Is there a base whose constant equals 1? |
@@ -50,7 +50,7 @@ Start with a concrete reading of $2^t$: $t$ is time in days, and $2^t$ is the **
 - $t=2$: mass 4;
 - doubling every day.
 
-Now ask for the derivative $dm/dt$: the rate at which the mass grows.
+Now ask for the derivative $\dfrac{dm}{dt}$: the rate at which the mass grows.
 
 Take a full-day scale first. From day 3 to day 4 the mass goes from 8 to 16, a gain of 8. And the mass at the start of day 3 was exactly 8.
 
@@ -246,7 +246,7 @@ In other words, $2^t$ and $e^{(\ln 2)t}$ describe the same curve and are fully e
 
 **1. Why is the reasoning "2^t doubles every day, so its derivative is itself" wrong?**
 
-Answer: it computes the difference quotient with step size 1, $(2^{t+1}-2^t)/1 = 2^t$, whereas a derivative takes the step to zero. That $2^t$ is the average growth rate over the whole day; since the instantaneous rate rises throughout the interval, the average sits above the value at the start. Shrinking the step stabilizes the ratio at $0.6931 \times 2^t$, somewhat smaller than the function itself.
+Answer: it computes the difference quotient with step size 1, $\dfrac{2^{t+1}-2^t}{1} = 2^t$, whereas a derivative takes the step to zero. That $2^t$ is the average growth rate over the whole day; since the instantaneous rate rises throughout the interval, the average sits above the value at the start. Shrinking the step stabilizes the ratio at $0.6931 \times 2^t$, somewhat smaller than the function itself.
 
 **2. What role does $a^{t+dt}=a^t \cdot a^{dt}$ play in the derivation?**
 

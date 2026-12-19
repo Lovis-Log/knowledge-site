@@ -51,7 +51,7 @@ $$
 
 （A）$1\ \mathrm{J}$；（B）$2\ \mathrm{J}$；（C）$3\ \mathrm{J}$；（D）$4\ \mathrm{J}$。
 
-![绳、弹簧与滑轮](/course-materials/campus-basic-physics/figures/34-01.png)
+![绳、弹簧与滑轮](/course-materials/campus-basic-physics/figures/34-01.webp)
 
 **答案：C**
 
@@ -89,9 +89,9 @@ $$
 
 （D）错，正确应为 $mgh=\dfrac12mu^{2}\left[1+\dfrac{Mm}{(M+m)^{2}}\right]$。
 
-![斜面上的 B 与可动的 A](/course-materials/campus-basic-physics/figures/34-02.png)
+![斜面上的 B 与可动的 A](/course-materials/campus-basic-physics/figures/34-02.webp)
 
-**答案：按图示的光滑水平面模型，四个选项均无正确公式。** 正确关系为 $mgh=\tfrac12mu^2[1-m\cos^2\theta/(M+m)]$。
+**答案：按图示的光滑水平面模型，四个选项均无正确公式。** 正确关系为 $mgh=\tfrac12mu^2[1-\dfrac{m\cos^2\theta}{M+m}]$。
 
 > 校注：题卷把“光滑水平面”误写成“光滑斜面”，图中楔块底面水平。原详解把 B 标为答案，其计算只把楔块动能加到物体相对楔块的动能上，等于默认 B 的对地速率就是 $u$。物体的对地动能应由对地速度求得，其中还含楔块速度项和速度的交叉项。
 
@@ -139,7 +139,7 @@ $$
 $$
 u=\sqrt{\frac{2gh(M+m)}{M+m\sin^{2}\theta}}.
 $$
-极限校验：$M\to\infty$ 时 $u\to\sqrt{2gh}$，退化为固定斜面；$M\to0$ 时 $u\to\sqrt{2gh}/\sin\theta$，$B$ 几乎竖直下落，均合理。
+极限校验：$M\to\infty$ 时 $u\to\sqrt{2gh}$，退化为固定斜面；$M\to0$ 时 $u\to\dfrac{\sqrt{2gh}}{\sin\theta}$，$B$ 几乎竖直下落，均合理。
 
 **为什么选项 B、D 的加号不对**：由 $v_B^2=V^2+u^2-2Vu\cos\theta$ 与 $V=\dfrac{mu\cos\theta}{M+m}<u\cos\theta$ 可得
 
@@ -195,7 +195,7 @@ $$
 \left[1-\frac{m}{m+M}\right]
 =\frac{Mm}{2(M+m)}v_0^{2}.
 $$
-> 上式的平均是按子弹对地位移 $l+S$ 加权的。用砂箱位移 $S$ 列式求的是按砂箱位移加权的平均作用力，按相对位移 $l$ 加权则得到 $\Delta E/l$。阻力随过程变化时，应明确所采用的平均定义。
+> 上式的平均是按子弹对地位移 $l+S$ 加权的。用砂箱位移 $S$ 列式求的是按砂箱位移加权的平均作用力，按相对位移 $l$ 加权则得到 $\dfrac{\Delta E}{l}$。阻力随过程变化时，应明确所采用的平均定义。
 
 ### 题目 5 · 填空题 2
 
@@ -203,7 +203,7 @@ $$
 
 一轻质弹簧的劲度系数为 $k=100\ \mathrm{N/m}$，用手推一质量 $m=0.1\ \mathrm{kg}$ 的物体 $A$ 把弹簧压缩到离平衡位置为 $x_1=0.02\ \mathrm{m}$，如图所示。放手后，物体沿水平面移动距离 $x_2=0.1\ \mathrm{m}$ 后停止。求物体与水平面间的滑动摩擦系数为 $\underline{\qquad}$。
 
-![压缩弹簧推动物体](/course-materials/campus-basic-physics/figures/34-03.png)
+![压缩弹簧推动物体](/course-materials/campus-basic-physics/figures/34-03.webp)
 
 **答案：$0.2$**
 
@@ -288,7 +288,7 @@ $$
 
 一质量为 $200\ \mathrm{g}$ 的砝码盘悬挂在劲度系数 $k=196\ \mathrm{N/m}$ 的弹簧下，现有质量为 $100\ \mathrm{g}$ 的砝码自 $30\ \mathrm{cm}$ 高处落入盘中且粘在盘上，求盘向下移动的最大距离（设砝码与盘的碰撞是完全非弹性碰撞）。
 
-![砝码落入盘中](/course-materials/campus-basic-physics/figures/34-04.png)
+![砝码落入盘中](/course-materials/campus-basic-physics/figures/34-04.webp)
 
 **答案：$0.037\ \mathrm{m}$。**
 
@@ -340,7 +340,7 @@ $$
 
 一匹马拉着货物沿着圆弧形路面极其缓慢地匀速移动。设圆弧路面半径为 $R$，马对货物的拉力总是平行于路面，货物质量为 $m$，与路面的滑动摩擦系数为 $\mu$。把货物由底端拉上 $45^\circ$ 圆弧位置时，马对货物做功多少？重力和摩擦力做功多少？
 
-![马拉货物沿圆弧上行](/course-materials/campus-basic-physics/figures/34-05.png)
+![马拉货物沿圆弧上行](/course-materials/campus-basic-physics/figures/34-05.webp)
 
 **答案：$A_F=mgR\left[\left(1-\dfrac{\sqrt2}{2}\right)+\dfrac{\sqrt2}{2}\mu\right]$；$A_g=mgR\left(\dfrac{\sqrt2}{2}-1\right)$；$A_f=-\dfrac{\sqrt2}{2}\mu mgR$。**
 
@@ -360,11 +360,11 @@ F=mg\sin\alpha+\mu mg\cos\alpha .
 $$
 货物沿圆弧移动 $\mathrm{d}s=R\,\mathrm{d}\alpha$，马做功
 $$
-A_F=\int_0^{\pi/4}\left(mg\sin\alpha+\mu mg\cos\alpha\right)R\,\mathrm{d}\alpha .
+A_F=\int_0^{\frac{\pi}{4}}\left(mg\sin\alpha+\mu mg\cos\alpha\right)R\,\mathrm{d}\alpha .
 $$
 计算得
 $$
-A_F=mgR\left[-\cos\alpha+\mu\sin\alpha\right]_0^{\pi/4}
+A_F=mgR\left[-\cos\alpha+\mu\sin\alpha\right]_0^{\frac{\pi}{4}}
 =mgR\left[\left(1-\frac{\sqrt2}{2}\right)+\frac{\sqrt2}{2}\mu\right].
 $$
 重力做功
@@ -374,7 +374,7 @@ A_g=-mgR\left(1-\cos\frac{\pi}{4}\right)
 $$
 摩擦力做功
 $$
-A_f=-\int_0^{\pi/4}\mu mg\cos\alpha\,R\,\mathrm{d}\alpha
+A_f=-\int_0^{\frac{\pi}{4}}\mu mg\cos\alpha\,R\,\mathrm{d}\alpha
 =-\frac{\sqrt2}{2}\mu mgR .
 $$
 校验：$A_F+A_g+A_f=0$，与“缓慢、动能不变”一致。

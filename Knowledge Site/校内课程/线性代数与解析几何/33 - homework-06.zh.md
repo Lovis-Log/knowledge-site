@@ -345,7 +345,7 @@ $$
 **验算**：$\frac19\boldsymbol\beta_1-\frac29\boldsymbol\beta_2+\frac49\boldsymbol\beta_3
 =\frac19\bigl[(1,2,3)-2(2,3,1)+4(3,1,2)\bigr]=\frac19(9,0,9)=(1,0,1)$ ✓。
 
-**补充说明**：同一向量在两基下的坐标由 $y=C^{-1}x$ 联系，也可用上式直接验算 $C y=x$：$C(1/9,-2/9,4/9)^{\mathrm T}=(1,-1,1)^{\mathrm T}$ ✓。
+**补充说明**：同一向量在两基下的坐标由 $y=C^{-1}x$ 联系，也可用上式直接验算 $C y=x$：$C(\dfrac{1}{9},-\dfrac{2}{9},\dfrac{4}{9})^{\mathrm T}=(1,-1,1)^{\mathrm T}$ ✓。
 
 ---
 

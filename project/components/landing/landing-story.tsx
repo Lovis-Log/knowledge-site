@@ -9,7 +9,7 @@ import styles from "./landing-redesign.module.css";
 function SceneImage({ index }: { index: number }) {
   const scene = landingScenes[index];
   return <>
-    <LandingPicture name={scene.image} width={1216} height={800} alt={scene.alt} />
+    <LandingPicture name={scene.image} width={1216} height={800} alt={scene.alt} eager={index === 0} />
     {scene.image === "mark" && <div className={styles.annotationDemo} data-story-panel>
       <LandingPicture name="panel" width={430} height={540}
         alt={{ zh: "批注预览，用点积解释投影的垂直条件", en: "A private note explaining perpendicularity using the dot product" }} />

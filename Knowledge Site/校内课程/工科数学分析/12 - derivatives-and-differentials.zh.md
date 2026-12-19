@@ -68,7 +68,7 @@ $$\mathrm dy=\mathrm d(x^2)=2x\,\mathrm dx.$$
 
 **解** 在 $x=0$ 处，
 
-$$\Delta y=f(\Delta x)-f(0)=\sqrt[3]{(\Delta x)^2}=|\Delta x|^{2/3}.$$
+$$\Delta y=f(\Delta x)-f(0)=\sqrt[3]{(\Delta x)^2}=|\Delta x|^{\frac{2}{3}}.$$
 
 若 $f$ 在 $0$ 处可微，则应存在常数 $g(0)$ 使 $\Delta y=g(0)\Delta x+o(\Delta x)$，两边除以 $\Delta x$ 得
 
@@ -76,7 +76,7 @@ $$\frac{\Delta y}{\Delta x}=g(0)+o(1),$$
 
 即差商应有有限极限。但实际上
 
-$$\frac{\Delta y}{\Delta x}=\frac{|\Delta x|^{2/3}}{\Delta x}=\operatorname{sgn}(\Delta x)\,|\Delta x|^{-1/3}\to\pm\infty,$$
+$$\frac{\Delta y}{\Delta x}=\frac{|\Delta x|^{\frac{2}{3}}}{\Delta x}=\operatorname{sgn}(\Delta x)\,|\Delta x|^{-\frac{1}{3}}\to\pm\infty,$$
 
 差商没有有限极限，矛盾。故 $f$ 在 $x=0$ 处不可微。几何上，曲线 $y=\sqrt[3]{x^2}$ 在原点有竖直切线，无法用斜率有限的直线近似。
 

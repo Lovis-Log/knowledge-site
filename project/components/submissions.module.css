@@ -199,8 +199,16 @@
 
 .attachmentAddress a {
   color: var(--accent-ink);
+  font-weight: 500;
   overflow-wrap: anywhere;
   text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.attachmentAddress a:hover {
+  color: var(--ink);
+  border-bottom-color: currentColor;
 }
 
 .attachmentAddress :global(.copy-control) button {

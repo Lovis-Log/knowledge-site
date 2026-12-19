@@ -245,7 +245,7 @@ $$
 
 A larger eigenvalue means a steeper direction, hence a shorter semi-axis.
 
-> Background: the lecture phrases this as "lengths, or half-lengths, or one over the eigenvalues". The exact statement follows by substituting $x=Qy$, which turns the form into $\sum\lambda_i y_i^2=1$; the largest $y_i$ is $1/\sqrt{\lambda_i}$.
+> Background: the lecture phrases this as "lengths, or half-lengths, or one over the eigenvalues". The exact statement follows by substituting $x=Qy$, which turns the form into $\sum\lambda_i y_i^2=1$; the largest $y_i$ is $\dfrac{1}{\sqrt{\lambda_i}}$.
 
 ## Common mistakes
 
@@ -270,7 +270,7 @@ Reference answer: The $2\times2$ determinant is $2\cdot18-6\cdot6=0$, while the 
 
 **2. Without computing eigenvalues, how do you know both eigenvalues of $\begin{bmatrix}2&6\\6&20\end{bmatrix}$ are positive?**
 
-Reference answer: Check the leading principal minors. The first is $2>0$; the second is $\det A=2\cdot20-6\cdot6=4>0$. Both are positive, so the matrix is positive definite and both eigenvalues are positive. Equivalently, the pivots are $2$ and $\det A/2=2$, both positive. Each criterion is equivalent to "all eigenvalues positive", so no quadratic formula is needed.
+Reference answer: Check the leading principal minors. The first is $2>0$; the second is $\det A=2\cdot20-6\cdot6=4>0$. Both are positive, so the matrix is positive definite and both eigenvalues are positive. Equivalently, the pivots are $2$ and $\dfrac{\det A}{2}=2$, both positive. Each criterion is equivalent to "all eigenvalues positive", so no quadratic formula is needed.
 
 **3. How do the pivots and multipliers of elimination correspond to the coefficients in the completed square?**
 
@@ -284,13 +284,13 @@ H=\begin{bmatrix}2&4\\4&2\end{bmatrix}.
 $$
 Its leading minor $2>0$, but its determinant $4-16=-12<0$, so $H$ is indefinite; the eigenvalues are $6$ and $-2$. At the unit vector along $(1,1)$ the quadratic form equals $6>0$, and along $(1,-1)$ it equals $-2<0$. The origin is therefore a **saddle point**, not an extremum.
 
-**5. Why is the semi-axis of $x^{\mathsf T}Ax=1$ equal to $1/\sqrt{\lambda}$ rather than $1/\lambda$?**
+**5. Why is the semi-axis of $x^{\mathsf T}Ax=1$ equal to $\dfrac{1}{\sqrt{\lambda}}$ rather than $\dfrac{1}{\lambda}$?**
 
 Reference answer: Set $x=Qy$, where the columns of $Q$ are orthonormal eigenvectors. Since $Q^{\mathsf T}Q=I$,
 $$
 x^{\mathsf T}Ax=y^{\mathsf T}Q^{\mathsf T}AQ\,y=y^{\mathsf T}\Lambda y=\sum_i\lambda_i y_i^2 .
 $$
-The level set becomes $\sum_i\lambda_i y_i^2=1$, an ellipsoid in $y$-coordinates whose $i$-th semi-axis satisfies $\lambda_i y_i^2=1$, i.e. $|y_i|=1/\sqrt{\lambda_i}$. Because $Q$ is orthogonal, $x=Qy$ preserves lengths, so the semi-axis in $x$-coordinates has the same length $1/\sqrt{\lambda_i}$. The expression $1/\lambda$ has the wrong dimension: the quadratic form is a squared length, so its eigenvalues must be square-rooted to yield a length.
+The level set becomes $\sum_i\lambda_i y_i^2=1$, an ellipsoid in $y$-coordinates whose $i$-th semi-axis satisfies $\lambda_i y_i^2=1$, i.e. $|y_i|=\dfrac{1}{\sqrt{\lambda_i}}$. Because $Q$ is orthogonal, $x=Qy$ preserves lengths, so the semi-axis in $x$-coordinates has the same length $\dfrac{1}{\sqrt{\lambda_i}}$. The expression $\dfrac{1}{\lambda}$ has the wrong dimension: the quadratic form is a squared length, so its eigenvalues must be square-rooted to yield a length.
 
 ## How this connects to the course
 

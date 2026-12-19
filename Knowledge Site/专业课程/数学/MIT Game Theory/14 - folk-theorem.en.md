@@ -18,13 +18,13 @@ sources:
 
 ## The shape of this lecture
 
-The previous lecture built a subgame perfect Nash equilibrium of the infinitely repeated prisoner's dilemma in which both players cooperate every period, provided the discount factor satisfies $\delta \ge 1/3$. Having built one such equilibrium, the obvious question is where the process stops. Can every outcome be sustained by some SPNE, or is there a fundamental barrier that rules some outcomes out?
+The previous lecture built a subgame perfect Nash equilibrium of the infinitely repeated prisoner's dilemma in which both players cooperate every period, provided the discount factor satisfies $\delta \ge \dfrac{1}{3}$. Having built one such equilibrium, the obvious question is where the process stops. Can every outcome be sustained by some SPNE, or is there a fundamental barrier that rules some outcomes out?
 
 The answer leans towards the first option: as long as players are patient enough, **any feasible and individually rational payoff vector** can be the average payoff of some SPNE. This is the folk theorem. The precise version of "anything can happen" is: any outcome can be induced by a subgame perfect Nash equilibrium, where "patient enough" means the discount factor is close enough to one.
 
 The name has a history. Through the 1950s and 1960s game theorists were convinced the result was true but nobody had a formal proof, so it circulated as folk wisdom; it was formalised in the 1970s and 1980s, and Ball notes that his MIT colleague Drew Fudenberg gave one version in a well-known 1986 paper. "Folk" is therefore an accident of history and says nothing about the content.
 
-Two preparations come before the statement. First, a change of units: switch from the discounted sum to the **average discounted payoff**, otherwise "2 every period" is recorded as $2/(1-\delta)$, which diverges as $\delta \to 1$ and stops being readable. Second, make "feasible" precise: each period delivers exactly one payoff vector of the stage game, so a long-run average can only be a weighted average of those vectors — their convex hull.
+Two preparations come before the statement. First, a change of units: switch from the discounted sum to the **average discounted payoff**, otherwise "2 every period" is recorded as $\dfrac{2}{1-\delta}$, which diverges as $\delta \to 1$ and stops being readable. Second, make "feasible" precise: each period delivers exactly one payoff vector of the stage game, so a long-run average can only be a weighted average of those vectors — their convex hull.
 
 The theorem itself is a **template** rather than a single result. Fix a stage game $G$ and a feasible vector $v$. Under certain assumptions there is a patience cutoff $\bar\delta \in (0,1)$ such that every infinitely repeated game $G(\delta)$ with $\delta > \bar\delta$ has an SPNE whose payoff is exactly $v$. The three versions differ only in "certain assumptions": stronger assumptions make the theorem easier to prove but cover fewer vectors; weaker assumptions make it stronger but harder. Ball takes them in that order, ending with the 1986 paper.
 
@@ -33,7 +33,7 @@ The theorem itself is a **template** rather than a single result. Fix a stage ga
 | Time | Topic |
 | --- | --- |
 | 0:00 | What "anything can happen" in infinitely repeated games actually means |
-| 1:38 | The prisoner's dilemma: last lecture's cooperative equilibrium needed $\delta \ge 1/3$ |
+| 1:38 | The prisoner's dilemma: last lecture's cooperative equilibrium needed $\delta \ge \dfrac{1}{3}$ |
 | 2:44 | Where the name comes from: 1950s–60s folk wisdom, formalised in 1986 |
 | 5:40 | The question: which payoff vectors can some SPNE deliver |
 | 7:48 | Average discounted payoffs: multiplying by $1-\delta$ to normalise |
@@ -58,7 +58,7 @@ $$
 u_i(a^0)+\delta\,u_i(a^1)+\delta^2 u_i(a^2)+\cdots
 $$
 
-The weights satisfy $1+\delta+\delta^2+\cdots = 1/(1-\delta)\neq 1$. So "2 every period" is recorded as $2/(1-\delta)$: at $\delta=0.9$ that is 20, an order of magnitude above the largest stage-game payoff of 2, and as $\delta\to1$ it diverges. The arithmetic is right, but the number no longer carries the intuition "2 every period".
+The weights satisfy $1+\delta+\delta^2+\cdots = \dfrac{1}{1-\delta}\neq 1$. So "2 every period" is recorded as $\dfrac{2}{1-\delta}$: at $\delta=0.9$ that is 20, an order of magnitude above the largest stage-game payoff of 2, and as $\delta\to1$ it diverges. The arithmetic is right, but the number no longer carries the intuition "2 every period".
 
 From here on the course uses the **average discounted payoff**:
 
@@ -66,7 +66,7 @@ $$
 U_i=(1-\delta)\sum_{t=0}^{\infty}\delta^{t}\,u_i(a^{t}).
 $$
 
-The leading $1-\delta$ cancels the $1/(1-\delta)$. Check it on a constant stream $\bar u_i$:
+The leading $1-\delta$ cancels the $\dfrac{1}{1-\delta}$. Check it on a constant stream $\bar u_i$:
 
 $$
 U_i=(1-\delta)\bar u_i\sum_{t=0}^{\infty}\delta^{t}
@@ -112,7 +112,7 @@ Two sanity checks. First, points outside the hull are unreachable: if a vector i
 
 The feasible set is not yet the answer. Ball asks the room for a point that is obviously impossible, and $(3,-1)$ is the natural candidate. Player 2 gets $-1$ there, yet player 2 has a simple fallback: defect every period. If the opponent cooperates he gets 3, if the opponent defects he gets 0 — either way no less than 0. So no equilibrium can give player 2 a long-run average below 0, because he could switch strategies and do better. The same argument applies to player 1, so the two pieces of the feasible set with $u_1<0$ and $u_2<0$ are cut away, leaving a smaller region. It is usually called the set of payoffs that are feasible and individually rational; Ball says he does not much like the term, but it is the standard one.
 
-The resulting shape is worth computing, because it shows how tight the constraint is. The upper edge of the hull runs from $(2,2)$ to $(-1,3)$, parametrised as $(2-3s,\,2+s)$; setting $u_1=0$ gives $s=2/3$, so the edge crosses the axis at $(0,8/3)$. The right edge runs from $(2,2)$ to $(3,-1)$, parametrised as $(2+t,\,2-3t)$; setting $u_2=0$ gives $t=2/3$, so it crosses at $(8/3,0)$. The darker region therefore has vertices $(0,0)$, $(0,8/3)$, $(2,2)$ and $(8/3,0)$ — two whole triangles smaller than the hull, and $(2,2)$ survives because $2+2=4>8/3$, lying outside the line joining the two intercepts.
+The resulting shape is worth computing, because it shows how tight the constraint is. The upper edge of the hull runs from $(2,2)$ to $(-1,3)$, parametrised as $(2-3s,\,2+s)$; setting $u_1=0$ gives $s=\dfrac{2}{3}$, so the edge crosses the axis at $(0,\dfrac{8}{3})$. The right edge runs from $(2,2)$ to $(3,-1)$, parametrised as $(2+t,\,2-3t)$; setting $u_2=0$ gives $t=\dfrac{2}{3}$, so it crosses at $(\dfrac{8}{3},0)$. The darker region therefore has vertices $(0,0)$, $(0,\dfrac{8}{3})$, $(2,2)$ and $(\dfrac{8}{3},0)$ — two whole triangles smaller than the hull, and $(2,2)$ survives because $2+2=4>\dfrac{8}{3}$, lying outside the line joining the two intercepts.
 
 Nothing is special about the number 0 here; it is simply the payoff from always defecting in this game. In another game the floor moves. The general floor is the **minmax value**:
 
@@ -132,7 +132,7 @@ Strip the three versions down to their shared skeleton:
 
 "Exactly $v$" means: the equilibrium path is a sequence of action profiles, and the average discounted payoff each player derives from that sequence equals $v_i$.
 
-Last lecture's result is an instance: $G$ is the prisoner's dilemma, $v=(2,2)$, $\bar\delta=1/3$. The folk theorem advances on two fronts — $v$ may be any feasible vector, not just $(2,2)$, and $G$ may be any game, not just the prisoner's dilemma.
+Last lecture's result is an instance: $G$ is the prisoner's dilemma, $v=(2,2)$, $\bar\delta=\dfrac{1}{3}$. The folk theorem advances on two fronts — $v$ may be any feasible vector, not just $(2,2)$, and $G$ may be any game, not just the prisoner's dilemma.
 
 The assumptions cannot be dropped. The previous section showed that some feasible points, such as $(3,-1)$, cannot be delivered by any SPNE. Since the theorem claims to deliver $v$, those bad points must violate the assumptions. The three versions are three increasingly weak sets of assumptions.
 
@@ -171,7 +171,7 @@ $$
 
 So the threshold is **gain over gain plus loss**. If $g\le 0$ — deviating does not even pay today — the condition holds automatically.
 
-Plugging in the prisoner's dilemma: $a^\ast=(C,C)$, $a^{NE}=(D,D)$, $g=3-2=1$, $l=2-0=2$, hence $\delta\ge1/3$, matching the previous lecture.
+Plugging in the prisoner's dilemma: $a^\ast=(C,C)$, $a^{NE}=(D,D)$, $g=3-2=1$, $l=2-0=2$, hence $\dfrac{\delta\ge1}{3}$, matching the previous lecture.
 
 Each pair $(i,a_i')$ yields a threshold $\bar\delta_i(a_i')$. The theorem needs a single cutoff, so take the maximum: once $\delta$ exceeds the largest threshold, no deviation pays. Ball notes that finiteness is doing real work here — only finitely many pairs exist, so the maximum exists. (Supplement: with continuous action sets this step needs extra compactness or continuity, and the maximum may have to be replaced by a supremum.)
 
@@ -231,14 +231,14 @@ A note on why the punishment is finite (supplement): an endless punishment would
 2. The **feasible set** is the convex hull of the stage game's payoff vectors. Points outside it are unreachable because each period produces a single vertex.
 3. **Individual rationality** requires each player's average payoff to be at least his minmax value $\underline{v}_i$; below that he can improve by switching strategy. In the prisoner's dilemma the line is 0, but 0 is not special.
 4. The folk theorem is a template: given a feasible $v$ and a set of assumptions, there is a cutoff $\bar\delta$ beyond which some SPNE delivers $v$. Weaker assumptions give a stronger theorem and a harder proof.
-5. The three versions punish with a common Nash equilibrium, with a deviator-specific Nash equilibrium, and with the minmax value. In the first two the threshold is $\delta\ge g/(g+l)$: one-shot gain over gain plus permanent loss; the third proof has no such form.
+5. The three versions punish with a common Nash equilibrium, with a deviator-specific Nash equilibrium, and with the minmax value. In the first two the threshold is $\delta\ge \dfrac{g}{g+l}$: one-shot gain over gain plus permanent loss; the third proof has no such form.
 6. The obstacle to harshest punishment is that the punisher would rather not execute it; rewarding the punisher, rather than punishing the non-punisher, cuts the infinite regress.
 
 ## Check your understanding
 
-**1. How does $\delta\ge1/3$ in the prisoner's dilemma come out of $g/(g+l)$?**
+**1. How does $\dfrac{\delta\ge1}{3}$ in the prisoner's dilemma come out of $\dfrac{g}{g+l}$?**
 
-$a^\ast=(C,C)$ pays 2, $a^{NE}=(D,D)$ pays 0, and the best deviation is to switch unilaterally to $D$ for 3. So the one-shot gain is $g=3-2=1$ and the per-period loss is $l=2-0=2$, giving $g/(g+l)=1/3$. Intuitively the deviation buys one extra unit today and costs two units every period afterwards; the future must weigh enough to cancel that.
+$a^\ast=(C,C)$ pays 2, $a^{NE}=(D,D)$ pays 0, and the best deviation is to switch unilaterally to $D$ for 3. So the one-shot gain is $g=3-2=1$ and the per-period loss is $l=2-0=2$, giving $\dfrac{g}{g+l}=\dfrac{1}{3}$. Intuitively the deviation buys one extra unit today and costs two units every period afterwards; the future must weigh enough to cancel that.
 
 **2. How is $(1,1)$ achieved inside the feasible set, and why is $(2.5,2.5)$ impossible?**
 

@@ -346,7 +346,7 @@ Apply it to the central binomial coefficient by substituting $2n$ and $n$:
 
 $$
 \binom{2n}{n}=\frac{(2n)!}{(n!)^2}
-\approx\frac{\sqrt{4\pi n}\,(2n/e)^{2n}}{2\pi n\,(n/e)^{2n}}
+\approx\frac{\sqrt{4\pi n}\,(\frac{2n}{e})^{2n}}{2\pi n\,(\frac{n}{e})^{2n}}
 =\frac{4^n}{\sqrt{\pi n}} .
 $$
 
@@ -354,10 +354,10 @@ Therefore
 
 $$
 c_n=\frac{1}{n+1}\binom{2n}{n}
-\approx\frac{4^n}{\sqrt{\pi}\,n^{3/2}} .
+\approx\frac{4^n}{\sqrt{\pi}\,n^{\frac{3}{2}}} .
 $$
 
-So $c_n$ grows exponentially at rate $4^n$, damped by $n^{3/2}$. The lecture does not prove Stirling's formula, only notes that everything except the constant $\sqrt\pi$ follows from elementary calculus or probability; that constant is the genuinely hard part.
+So $c_n$ grows exponentially at rate $4^n$, damped by $n^{\frac{3}{2}}$. The lecture does not prove Stirling's formula, only notes that everything except the constant $\sqrt\pi$ follows from elementary calculus or probability; that constant is the genuinely hard part.
 
 ## What this lecture establishes
 
@@ -369,7 +369,7 @@ So $c_n$ grows exponentially at rate $4^n$, damped by $n^{3/2}$. The lecture doe
 - Stars and bars: colouring $n$ balls with $j$ colours gives $\binom{n+j-1}{j-1}$ schemes.
 - Catalan numbers $c_n=1,2,5,14,42,\dots$ count Dyck paths, plane trees and full binary trees.
 - Catalan formula $c_n=\frac{1}{n+1}\binom{2n}{n}$, proved by reflecting bad paths to paths ending at $-2$.
-- Asymptotics: $\binom{2n}{n}\approx\frac{4^n}{\sqrt{\pi n}}$, $c_n\approx\frac{4^n}{\sqrt\pi\,n^{3/2}}$.
+- Asymptotics: $\binom{2n}{n}\approx\frac{4^n}{\sqrt{\pi n}}$, $c_n\approx\frac{4^n}{\sqrt\pi\,n^{\frac{3}{2}}}$.
 
 ## Comprehension check
 
@@ -409,7 +409,7 @@ Reference answer: From $\binom{2n}{n}\approx4^n/\sqrt{\pi n}$ with $n=10$,
 $$
 \binom{20}{10}\approx\frac{4^{10}}{\sqrt{10\pi}}=\frac{1\,048\,576}{\sqrt{31.416}}\approx\frac{1\,048\,576}{5.605}\approx187\,100 .
 $$
-The exact value is $184\,756$, a relative error of about $1.3\%$. The approximation is already accurate at moderate $n$ and reveals the exponential base $4$ together with the polynomial factor $n^{-1/2}$.
+The exact value is $184\,756$, a relative error of about $1.3\%$. The approximation is already accurate at moderate $n$ and reveals the exponential base $4$ together with the polynomial factor $n^{-\frac{1}{2}}$.
 
 ## Relation to neighbouring lectures
 

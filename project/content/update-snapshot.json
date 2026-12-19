@@ -1,59 +1,375 @@
 {
+  "campus-basic-physics/01-kinematics": {
+    "title": "质点运动学",
+    "hash": "6821b1de672c46047fc367ef0e54c6b890e59ec328e278a9198bed42df94956d"
+  },
+  "campus-basic-physics/02-newtonian-dynamics": {
+    "title": "牛顿运动定律与质点动力学",
+    "hash": "5ada18723d94196d2b79c52ea641e63fe9f767d9fece55f426269aa228c825ca"
+  },
+  "campus-basic-physics/03-momentum-and-angular-momentum": {
+    "title": "动量与角动量",
+    "hash": "fc5bb40e91106604c205e955e87c1a016a0f949c55784878968ff4f2ade18665"
+  },
+  "campus-basic-physics/04-work-and-energy": {
+    "title": "功与能",
+    "hash": "7b5410ac14d53a0da901bfb073474884ff4e751e5a8a198f5f8dc3b87861e790"
+  },
+  "campus-basic-physics/05-rigid-body-mechanics": {
+    "title": "刚体力学",
+    "hash": "a055cd89f95adc04d24fe6362fab3cdfaff4d6da25621334f33dcda35741a4cf"
+  },
+  "campus-basic-physics/06-oscillations": {
+    "title": "机械振动",
+    "hash": "6d4582aa0064488ea62ed862163b1c89dacc2448cdf97978261bbd76050002f5"
+  },
+  "campus-basic-physics/07-mechanical-waves": {
+    "title": "机械波",
+    "hash": "c77580c662f535cf9d910f8155a887a694d2f5bead5412247ac8f85bca890d78"
+  },
+  "campus-basic-physics/09-kinetic-theory-of-gases": {
+    "title": "温度的气体分子理论",
+    "hash": "2705a3a349ad3feb6005458fecc66bfed00cf4b0f4314828d2ae4e4c95a8aa94"
+  },
+  "campus-basic-physics/10-thermodynamics": {
+    "title": "热力学第一定律",
+    "hash": "4e9d64afffced5631e4a54498eede7a2cc899ba3f4e32dceb9a59e635974e584"
+  },
+  "campus-basic-physics/22-interference": {
+    "title": "光的干涉",
+    "hash": "4702b64e20ad46fdfa362145f0cb11263a495b1a21608de5cfcd1766d128b7ea"
+  },
+  "campus-basic-physics/23-diffraction": {
+    "title": "光的衍射",
+    "hash": "6355ad3757ac05d21446d1cef11a7b7859476524e1b8b8782ea5b4ba183a41e6"
+  },
+  "campus-basic-physics/24-polarization": {
+    "title": "光的偏振",
+    "hash": "40799ebc3504ea2792d39fcab119e8aeb810f188de0a30afc85005a53e85ec68"
+  },
+  "campus-basic-physics/homework-01": {
+    "title": "第 1 次作业（质点运动学）",
+    "hash": "5def4979f301af94396222dd03c8dff788891f3e4d214eb44cbd3ada4a1f46ee"
+  },
+  "campus-basic-physics/homework-02": {
+    "title": "第 2 次作业（质点动力学）",
+    "hash": "977d6af559335f1f6aef66ccd6d21f896f40a95d7fd5c88952749d26967bf3de"
+  },
+  "campus-basic-physics/homework-03": {
+    "title": "第 3 次作业（动量与角动量）",
+    "hash": "bdb4e6f64031026534c262ef65a47cbf5b61ba94aa90a0650ecd6aa6509d9b63"
+  },
+  "campus-basic-physics/homework-04": {
+    "title": "第 4 次作业（功和能）",
+    "hash": "0da5508d40f557a05aa55a9849bc593a0c78d7422f41e8b498d7a81431130e60"
+  },
+  "campus-basic-physics/homework-05": {
+    "title": "第 5 次作业（刚体力学）",
+    "hash": "7123cce8d93ee56866b65d5cac74d00185974f26779a8dec5c7fce75fcf67d76"
+  },
+  "campus-basic-physics/homework-06": {
+    "title": "第 6 次作业（机械振动）",
+    "hash": "d86d2e3a5894a57222c35c33cd9c5ce7ce481b40229c369b10e5a38c26ca78cf"
+  },
+  "campus-basic-physics/homework-07": {
+    "title": "第 7 次作业（机械波）",
+    "hash": "559a1883f045f5cb0f4025604ebfd5bbc3631bc58f41e6365c1c07989693fa9f"
+  },
+  "campus-basic-physics/homework-08": {
+    "title": "第 8 次作业（光的干涉）",
+    "hash": "af02a55c3e7bc5bf4a1f13838e984e84b9876ee0d2aa5e556ca53cd403c4c0c9"
+  },
+  "campus-basic-physics/homework-09": {
+    "title": "第 9 次作业（光的衍射）",
+    "hash": "bd9f7c950121cd3c12c60d62e2f8745038a90a212eec7ff4cbd2cdbce502aee5"
+  },
+  "campus-basic-physics/homework-10": {
+    "title": "第 10 次作业（光的偏振）",
+    "hash": "a62d77ae6242055b034408abb80782011351c7219cb9adb954238a4b1d25cb0b"
+  },
+  "campus-basic-physics/homework-11": {
+    "title": "第 11 次作业（气体动理论）",
+    "hash": "e005098a923faabc3aa217910f02e541e4cf0716000115faed3c2fb5cc27bd3b"
+  },
+  "campus-mathematical-analysis/00-course-introduction": {
+    "title": "课程介绍",
+    "hash": "bce8e8069456b80c95de1b91ee3ddf4edbdb269033fd14d8da02cafda9a9c52b"
+  },
+  "campus-mathematical-analysis/01-sets-and-real-numbers": {
+    "title": "集合与实数集",
+    "hash": "b33a89f1157cc02b2fa5dc2eb38103e69ed58be9433040ec83a29a8ed94074e2"
+  },
+  "campus-mathematical-analysis/02-mappings-and-functions": {
+    "title": "映射与函数",
+    "hash": "d5ec8cceca703dbba283b6e905873984edaac7775a9f6faf0d8aae2a9b8f0574"
+  },
+  "campus-mathematical-analysis/03-function-properties-and-elementary-functions": {
+    "title": "函数的几种特性与初等函数",
+    "hash": "c1cfb57fa3883aac103b26626d425df2198e276ba219c4f006dba31321407afb"
+  },
+  "campus-mathematical-analysis/04-sequences-and-limits": {
+    "title": "数列与数列极限",
+    "hash": "af696c558d54ec04eb382c34b1eee90c52cb448ac6f43b722119ccf1a267115b"
+  },
+  "campus-mathematical-analysis/05-completeness-of-real-numbers": {
+    "title": "实数基本定理",
+    "hash": "d546e876a7a5b7f891b52bf8591b7a4397cf4dd3e676a752d38198cb0772fcb8"
+  },
+  "campus-mathematical-analysis/06-limits-of-functions": {
+    "title": "函数极限",
+    "hash": "7c545f7782e343edc64b61c004c79055861a7cac5609100ceaafd309a81c7e8a"
+  },
+  "campus-mathematical-analysis/07-continuity-and-discontinuity": {
+    "title": "连续与间断",
+    "hash": "ded10f1b8e5e97f65570b82e549368cdc2dbe9e18c39b80a546e00d86777e492"
+  },
+  "campus-mathematical-analysis/08-properties-of-continuous-functions-on-closed-intervals": {
+    "title": "闭区间上连续函数的性质",
+    "hash": "4c83dcf9cdd1eec8b4efb56f900d2166fb0684aa3b6f7f58d79c36f52da66e2d"
+  },
+  "campus-mathematical-analysis/09-orders-of-infinitesimals": {
+    "title": "无穷小量与无穷大量的阶",
+    "hash": "46c7ea36efb5a8a36550e1ecfcbb3404e3e96daa38822b9b6c4d59d86e3fdb72"
+  },
+  "campus-mathematical-analysis/10-chapter-2-review": {
+    "title": "第二章 极限与连续复习",
+    "hash": "ccd3aedb0b0f1b4db7c05c57258748daa3a9fcc79efd74a206949bb0e713879e"
+  },
+  "campus-mathematical-analysis/11-derivatives-and-differentiation-rules": {
+    "title": "导数概念与求导法则",
+    "hash": "febf88e2dd48ea603445a0b5ca5566d9b9ae20617f0d5ff527dfbc58acdb8074"
+  },
+  "campus-mathematical-analysis/12-derivatives-and-differentials": {
+    "title": "导数和微分",
+    "hash": "a9c325f9f14541ce386205c3d44a3445dbcd7b8d09a64d638f567012f73c1a10"
+  },
+  "campus-mathematical-analysis/13-implicit-and-parametric-differentiation": {
+    "title": "隐函数的导数和参数式求导",
+    "hash": "7256c31fc04a9a3ab9c3515019d5412e7277617a32c088998e472654147157fb"
+  },
+  "campus-mathematical-analysis/14-higher-order-derivatives-and-differentials": {
+    "title": "高阶导数和高阶微分",
+    "hash": "0a9f1916a1f0b7ec8e1eaf6ab29470266aeadb893a7744ba824a9a5ede3877b0"
+  },
+  "campus-mathematical-analysis/15-mean-value-theorems-and-lhopital": {
+    "title": "微分中值定理与洛必达法则",
+    "hash": "2504969079f5fd06757777731580bf9c8a567599d53618db5b2284c3de63ef93"
+  },
+  "campus-mathematical-analysis/16-taylor-theorem-with-peano-remainder": {
+    "title": "带佩亚诺余项的泰勒定理",
+    "hash": "521e007bb001145a8446b2286b0f5e746e239c4f06ad766a9b3946b6300d3968"
+  },
+  "campus-mathematical-analysis/17-taylor-theorem-with-lagrange-remainder": {
+    "title": "带拉格朗日余项的泰勒定理",
+    "hash": "50028e175a2e29604716ccca3afea0e051ebd12dd5b59967bf8fc2ff8a9ff88e"
+  },
+  "campus-mathematical-analysis/18-extrema-of-functions": {
+    "title": "函数的极值和最值",
+    "hash": "1e8570a5288a318e0a045f636fe8ac516750f031d5ef534a782e9a1d1b6411dc"
+  },
+  "campus-mathematical-analysis/19-convexity-of-functions": {
+    "title": "函数的凸性",
+    "hash": "690d13fdd970edabbddef6831b75f8352ff3354eac09a3fc541f83767ff5152a"
+  },
+  "campus-mathematical-analysis/20-graphing-functions": {
+    "title": "函数作图",
+    "hash": "fad3768d02db9705f3d34487a2c53e155b602686a18248a64f4e972e57b18f0b"
+  },
+  "campus-mathematical-analysis/21-optimization-models": {
+    "title": "最优化问题数学模型",
+    "hash": "e07c8665c334c7ef0606f60f1e0558f85f5abb483f9e75c4f24f083aebb4a1e1"
+  },
+  "campus-mathematical-analysis/22-newton-iteration": {
+    "title": "牛顿迭代法",
+    "hash": "4760bd4a96b321e95b22c420d127f3858fd86c202dcba9ed25eaac1e59b878bf"
+  },
+  "campus-mathematical-analysis/23-indefinite-integrals": {
+    "title": "不定积分",
+    "hash": "fd78cc1999a8550eab4595656b35667426352c7cdf776cd22087f710735fb473"
+  },
+  "campus-mathematical-analysis/24-definite-integrals": {
+    "title": "定积分的定义、判别和性质",
+    "hash": "e62214868e30c81ef23d0242200e4fd4631045dad3d8535ac820ab09fb41d881"
+  },
+  "campus-mathematical-analysis/25-fundamental-theorem-of-calculus": {
+    "title": "定积分的计算与微积分基本定理",
+    "hash": "4a53e05c10a2e919a4d3217e74fe4c14f39939b902972577e9fbe90781dad2d8"
+  },
+  "campus-mathematical-analysis/26-improper-integrals": {
+    "title": "反常积分",
+    "hash": "78cf4a91508577353deff9a9458e443c132684f573cfb3cfa58f5eb20eb722f1"
+  },
+  "campus-mathematical-analysis/28-physical-applications": {
+    "title": "定积分的物理应用",
+    "hash": "ff775b08e706bd46fd6afd5a0b110f97a6287ac628d606f6b06a601c9b6b1342"
+  },
+  "campus-mathematical-analysis/29-numerical-integration": {
+    "title": "定积分的近似计算",
+    "hash": "9882f178ce7a634be272570db33e7ef75df7647604a8fb11fad28a11e5ac026f"
+  },
+  "campus-mathematical-analysis/24-homework-01": {
+    "title": "第 1 次作业（确界、函数性质与双射）",
+    "hash": "50fc4cc4fd186cb1d85e27ec81d3fd51e0be937699d4ac6792c28279a5c7d41f"
+  },
+  "campus-mathematical-analysis/25-homework-02": {
+    "title": "第 2 次作业（极限定义、夹逼与 e）",
+    "hash": "5b65e9ff191dbab2e749135f5feff4c1296765e3de451a1b08ff7d41a4dc1a7a"
+  },
+  "campus-mathematical-analysis/26-homework-03": {
+    "title": "第 3 次作业（数列收敛与函数极限）",
+    "hash": "44d3eabffe23a98930cf4fb9f037388f9a047b3a72d1d7df34973b68504f1d99"
+  },
+  "campus-mathematical-analysis/27-homework-04": {
+    "title": "第 4 次作业（极限、连续与一致连续）",
+    "hash": "a232a2af00279ad29637256290d8c912c6184b6dfb1e08d2a843c439e4151036"
+  },
+  "campus-mathematical-analysis/28-homework-05": {
+    "title": "第 5 次作业（导数、微分与相关变化率）",
+    "hash": "ce802da56310d5b88a7b11e8f7730a5f9bd510ec4b0f8160f036a9285c4671dd"
+  },
+  "campus-mathematical-analysis/29-homework-06": {
+    "title": "第 6 次作业（洛必达法则与中值定理）",
+    "hash": "3ff54a6e3804ed3c4df166ca0cae2bd73a037f57b9b6f3a5a72ec30de2e7a0c9"
+  },
+  "campus-mathematical-analysis/30-homework-07": {
+    "title": "第 7 次作业（泰勒公式与不等式证明）",
+    "hash": "9e1e3410a85bc727faa56a00baf8835191f88a29056ade860119ea2ad004fbeb"
+  },
+  "campus-mathematical-analysis/31-classroom-quiz": {
+    "title": "课堂测验（极限、连续与微分）",
+    "hash": "ae7899d01900b15f20553beab3f44d061f189e466a1a4b60682a2bbcd8791927"
+  },
+  "campus-mathematical-analysis/32-homework-08": {
+    "title": "第 8 次作业（第三章总习题与不定积分）",
+    "hash": "60effdc468e99ea9256e2df456fda0dc74e0b84cd75c098b5e4150896c15e19a"
+  },
+  "campus-mathematical-analysis/34-classroom-quiz-01": {
+    "title": "课堂测验 1（极限与连续）",
+    "hash": "fff07b86c886921ed936999d1852381038ab8b94a25135154051e5fd874e24ee"
+  },
+  "campus-mathematical-analysis/35-stage-assessment": {
+    "title": "数学分析阶段测试",
+    "hash": "39748dd4ba2046ed7da67aa91a5d4bcdfc65b52c212e1a84d677ce9d4afc340b"
+  },
+  "campus-mathematical-analysis/37-homework-09": {
+    "title": "第 9 次作业（不定积分、定积分与变限积分）",
+    "hash": "3077fffe446bf9d14c0e33c77c96f32a191bf4b4c97c4118534400adad619921"
+  },
+  "campus-discrete-mathematics/01-propositional-logic": {
+    "title": "命题逻辑",
+    "hash": "ea0af0d69d598fb66759d552c34b6fc540707c3d0fd978b29856a330cb444edb"
+  },
+  "campus-discrete-mathematics/02-predicate-logic": {
+    "title": "谓词逻辑",
+    "hash": "3b9083e26c244a16896e2459119d924c55ae99d46b1bbe7d55077eadd1ec3ac4"
+  },
+  "campus-discrete-mathematics/03-sets": {
+    "title": "集合",
+    "hash": "01ca04cb95f42c836c6007873167751af458b22c28b6442670076fe2f8e311ba"
+  },
+  "campus-discrete-mathematics/04-relations-and-functions": {
+    "title": "关系和函数",
+    "hash": "afd846c989caf106e16f597026912eae523670526fdffc085a2a766442cad385"
+  },
+  "campus-discrete-mathematics/07-graph-theory": {
+    "title": "图论",
+    "hash": "7187c08bd873b7a05240fecef2dc7cef53dbf3da9fe125ae315312eb44105ded"
+  },
+  "campus-discrete-mathematics/08-special-graphs": {
+    "title": "特殊图",
+    "hash": "8846f8f8367e56c9e49ee19ef5b3caa83ca79ad5edb0acc68122369f29a37600"
+  },
+  "campus-discrete-mathematics/09-trees": {
+    "title": "树",
+    "hash": "83973efc50be780d58eb093de6547964ec152cc5241481079b4b3b5c955f5774"
+  },
   "campus-cpp-programming/01-computer-fundamentals": {
     "title": "计算机基础",
-    "hash": "97955305280a2c0be81b24431b316f700360aec9e2b5a6e6e7976de6b7e1c6d7"
+    "hash": "b7001b97befabf0dd700380d5d961312817f30b882d35baf09077943f4e378b0"
   },
   "campus-cpp-programming/02-basic-syntax": {
     "title": "基本语法",
-    "hash": "11cc01acba0e052b10a6bf37808de46d1f1cb8fc2f37dad51650f8d48e4469f0"
+    "hash": "957818f0fdc7256a505951d713e42532e2d4efd3ba7448cd2918829d7b65cffe"
   },
   "campus-cpp-programming/03-control-flow": {
     "title": "流程控制",
-    "hash": "7f1ca7e1b9cb720f37de47005ec06fcc15c038a70e1156a18157757288db43ac"
+    "hash": "f7d4f02324ca99f5aa1b0f813dd9d0a96a34010e488dfcad1287fd80091cbff7"
   },
   "campus-cpp-programming/04-functions": {
     "title": "函数",
-    "hash": "f9b4c2b4d0b986c9f17ec8857c6354116db4534f8d5b5047811ad2c93a0ed7ef"
+    "hash": "ce8067fb9dfe207d821aed0b6993a455241709ef702417a3a1a756d985c63f8d"
   },
   "campus-cpp-programming/05-pointers": {
     "title": "指针",
-    "hash": "e91b9ca8696c60b7684cbfa4a3bade53aa2d52100a0b4465e6b048566ca277a6"
+    "hash": "b5811e418f816bc5893cddde7165f7c374b0af7053de47a7d93b239bc1e18528"
   },
-  "campus-engineering-drawing/01-drawing-fundamentals": {
-    "title": "制图基本知识",
-    "hash": "bac370d2d283f5d036c49afb90f7bc567823401187aac7f2c0c086e00cabacfa"
+  "campus-cpp-programming/06-bitwise-operations-and-structures": {
+    "title": "位运算与结构",
+    "hash": "ef3b0ad291c80cfa02229420cd9e6f059ed243730bc2d28f709591e049fc16f2"
   },
-  "campus-engineering-drawing/02-orthographic-projection": {
-    "title": "正投影的基本知识",
-    "hash": "cef18347295eb11a9cb01c92bd7e94c66c93187be459704f17e01f21420ce412"
+  "campus-cpp-programming/06-oj-homework-01": {
+    "title": "第一次作业（字符输出、基本运算与拆位）",
+    "hash": "a2004a543736d9b4ff5c8c4426d12793411a4c86f35214fb10cc1890611b7f64"
   },
-  "campus-engineering-drawing/03-solids-and-intersections": {
-    "title": "立体及其表面交线",
-    "hash": "15b17b1d17473abbb535442a4be94b8b0f4205d52f53a89bc78697d35d3e4c53"
+  "campus-cpp-programming/07-oj-lab-01": {
+    "title": "第一次线下实验（条件分支、分类与计费）",
+    "hash": "aa0296650815f83b69d244199021eba505d10b9f43d2db1026b265cb8c12f54a"
   },
-  "campus-engineering-drawing/04-axonometric-drawing": {
-    "title": "轴测图",
-    "hash": "3ef8095f3d855be55375a9503cdc5877cb7d4f99b76fa62163b44d71c6f2048d"
+  "campus-cpp-programming/08-oj-homework-03-supplement": {
+    "title": "第 3 次作业补充（日期、字符与过程模拟）",
+    "hash": "75f0ea782cc47f72bc304d7cfba0fc3f1df2ecf552a1e46475ede781e725bc00"
   },
-  "campus-engineering-drawing/05-composite-solids": {
-    "title": "组合体",
-    "hash": "317f8270acae8aa38b800c3469952a3e98ffb84e4f7af5c6b1d9219b15dd12a3"
+  "campus-cpp-programming/09-oj-homework-04-supplement": {
+    "title": "第四次作业补充（数位计数、递推与搜索）",
+    "hash": "90b37b26affac632f6b1486b6430e34e98ea95eda258ce9fc19e72862702260b"
   },
-  "campus-engineering-drawing/06-drawing-representation": {
-    "title": "工程图样的表达方法",
-    "hash": "fd1b77530ab396e0fcc15157a18321b109a06e2e99e45061e097d2b6cf57a83c"
+  "campus-cpp-programming/10-oj-practice-02": {
+    "title": "第二次 OJ 练习（分段函数与条件判断）",
+    "hash": "f936232dd93786e2313dc4ee96c355947f6fbedf89d888134c96729aef1e8e17"
   },
-  "campus-engineering-drawing/07-standard-and-common-parts": {
-    "title": "标准件和常用件",
-    "hash": "e8d99c9829aec12c284f594f916d443a7f5360965bee2f423492c56cfe35a0e9"
+  "campus-cpp-programming/11-oj-homework-03": {
+    "title": "第三次作业（函数、递推与搜索）",
+    "hash": "cde2bdbcd76824c330585f047ccc23837d36123fa13529a46fadeecb72916d61"
+  },
+  "campus-cpp-programming/12-oj-homework-05": {
+    "title": "第五次作业（数组、动态存储与矩阵）",
+    "hash": "5fbe8559d85a5346758d82e9ade02531fd8786d843089e80827903bf6d1b4ab3"
+  },
+  "campus-cpp-programming/13-oj-midterm-review": {
+    "title": "期中考试复盘（日期、数位与素数）",
+    "hash": "fde458e059344804a0773d016b63ef5773ef38def37df54f9b69750b9abd7c71"
+  },
+  "campus-cpp-programming/14-oj-homework-05-supplement": {
+    "title": "第五次作业补充（字符串、模拟与前后缀）",
+    "hash": "2fd5342aef769f71872ee26ff6d61d31408933a69c835d4912e2bb04395177ce"
+  },
+  "campus-cpp-programming/15-oj-homework-06": {
+    "title": "第六次作业（单链表、结构体与位运算）",
+    "hash": "e8256409b5f40dbee72e69111db40e7ec451d4095bc18bafb4570e61c931a785"
+  },
+  "campus-cpp-programming/16-final-review-classroom": {
+    "title": "总复习（一）· 课堂习题",
+    "hash": "afae61c739d6d1b8f4cf1fbf79c568c7109b8ab7239bffa07867bd5f17447f08"
+  },
+  "campus-cpp-programming/17-final-review-exam-a": {
+    "title": "总复习（一）· 2024–2025 学年第一学期期末 A 卷",
+    "hash": "7770cb73567ac579983dcdc98ba8134f893ea6302f39df074d0c797a9606fbc4"
+  },
+  "campus-cpp-programming/18-final-review-exercise-3": {
+    "title": "总复习（一）· 习题 3（流程控制）",
+    "hash": "90cce2dc5f77b5deb549ccc3e11942189cff76538206c33b191246f8940112a5"
+  },
+  "campus-cpp-programming/19-final-review-exercise-4": {
+    "title": "总复习（一）· 习题 4（函数）",
+    "hash": "8ba35fb9abc348d7818f16c2126a3f4180dae842ed80d42e70db5e1117e1439b"
   },
   "campus-linear-algebra-analytic-geometry/1-1-2-determinants-and-permutations": {
     "title": "1.1-1.2 二、三阶行列式、排列及其逆序数和对换",
-    "hash": "27078959ca83754d98b6cb0568a2626da79d4ba42987126915fcf8cb751df3dd"
+    "hash": "9418c9944e50a3c8540d679832d19b1c1d506b4a139ade4f7317d585b4ae7cd0"
   },
   "campus-linear-algebra-analytic-geometry/1-3-definition-of-nth-order-determinant": {
     "title": "1.3 n阶行列式的定义",
-    "hash": "2f8271cbca26444c8d919fb8c64a44d5f15f4630750d204babb9d5c746d1547b"
+    "hash": "b2665b0cf3ebb9dc41bf4487ce276497f7428f530c3a7871fe1e42570f5ac4f9"
   },
   "campus-linear-algebra-analytic-geometry/1-4-properties-and-computation-of-determinants": {
     "title": "1.4 n阶行列式的性质及计算",
@@ -61,7 +377,7 @@
   },
   "campus-linear-algebra-analytic-geometry/1-5-cofactor-expansion-and-cramers-rule": {
     "title": "1.5 行列式按一行展开及克拉默法则",
-    "hash": "741cb2f96fe688f497849ccab7eabce19c9a4abc6a9e6b5e7d53a773a641abab"
+    "hash": "f947efc720f82fc00a11d1d1e94cf942695b26456005ebae2aa41bc1f5379cb5"
   },
   "campus-linear-algebra-analytic-geometry/2-1-matrices-and-operations": {
     "title": "2.1 矩阵与矩阵的运算",
@@ -77,7 +393,7 @@
   },
   "campus-linear-algebra-analytic-geometry/2-4-inverse-of-a-matrix": {
     "title": "2.4 矩阵的逆",
-    "hash": "3aa480f74d60fc9881f1e5d9fcb2fa732ca347c6f23d2d8e43bd1ffa8ad0e62b"
+    "hash": "7507d770be75481bc92a3505c36a1a020b25a362a17bfba3d919ead37912756b"
   },
   "campus-linear-algebra-analytic-geometry/2-5-elementary-matrices": {
     "title": "2.5 初等矩阵",
@@ -97,11 +413,11 @@
   },
   "campus-linear-algebra-analytic-geometry/3-4-lines-in-space": {
     "title": "3.4 空间直线及其方程",
-    "hash": "348569e7ca537568564ce4262cea37790bd9c322bcdafdee1d6fdd2eb618b5fc"
+    "hash": "e90d2f9600711f0956793dc510e61ae53ff597ec1978a871b3be5efba7e883f5"
   },
   "campus-linear-algebra-analytic-geometry/4-1-elimination-method": {
     "title": "4.1 消元法",
-    "hash": "1c33afc9e2731293469cf544729617864441e1b9706414eb2de58cae9683c6e1"
+    "hash": "8106b32d5baf9950c755075ad336a2c1a7fe6488879c41dee1e81a6ad3449c0b"
   },
   "campus-linear-algebra-analytic-geometry/4-2-n-dimensional-vectors": {
     "title": "4.2 n维向量",
@@ -141,19 +457,23 @@
   },
   "campus-linear-algebra-analytic-geometry/6-2-positive-definite-quadratic-forms": {
     "title": "6.2 正定实二次型",
-    "hash": "b8f6820de1c4ddbfd55f64f4e695f161f3889d0d08572d1f87432d46ae69d1de"
+    "hash": "4eea92251d555988fc63b3e3f269727e4662f6bca971433f8b9d9f1333231571"
   },
   "campus-linear-algebra-analytic-geometry/6-3-surfaces-and-their-equations": {
     "title": "6.3 曲面及其方程",
-    "hash": "9f562f3cf6e59ee326ca788baec31395b551950ef20d2e6007f52483d827d782"
+    "hash": "bb7554ba69c77627c3632afffb8e28e2c3c397937fab0b2290362746829090f4"
   },
   "campus-linear-algebra-analytic-geometry/6-4-quadric-surfaces": {
     "title": "6.4 二次曲面",
-    "hash": "a404ee8d8fb3ce8eec8561a5cfbd9903ca3a6d25759825bb1b24aea9140ada37"
+    "hash": "189c2c6393bc81dc510d38bf2b663797794ad08a40061400efa95d73595f858b"
   },
   "campus-linear-algebra-analytic-geometry/exercise-slides": {
     "title": "课件习题",
-    "hash": "f0c0a20da99330ccc675d47f7213fc3d43745ce34c1bf1b34c202dd03c8f9a7b"
+    "hash": "22de746cadb4e6f3d6ca4318ba68c71a63051d6d4f06fbf9c2ae4ba11ff306f7"
+  },
+  "campus-linear-algebra-analytic-geometry/linear-algebra-review": {
+    "title": "2026 总复习",
+    "hash": "df26c95b6fd4888d0d2cbe7677c9510b25ccf375dd95d6503ae942adbf35a60d"
   },
   "campus-linear-algebra-analytic-geometry/homework-01": {
     "title": "第 1 次作业（行列式与逆序数）",
@@ -161,15 +481,15 @@
   },
   "campus-linear-algebra-analytic-geometry/homework-02": {
     "title": "第 2 次作业（行列式的性质与计算）",
-    "hash": "ea05b1c0000e9d6b3092dc1baca25834f543dfe29aa9561ed9219c303cc1c394"
+    "hash": "6bf1682ed88c0e2b45e3b74a0683a4533a0fd51cadcc6b328cdeec6c32a28f18"
   },
   "campus-linear-algebra-analytic-geometry/homework-03": {
     "title": "第 3 次作业（矩阵运算与秩）",
-    "hash": "759f6e092ef65e41c3d0a1e1ea554b1dcc5ff7b3614caecaf4dc830460fae94d"
+    "hash": "ff7e4167af898e2437d05b50a5b15fe84ae91dd57a2a95ed0e5ef710fb47022a"
   },
   "campus-linear-algebra-analytic-geometry/homework-04": {
     "title": "第 4 次作业（矩阵的逆与分块）",
-    "hash": "824b7e4fa15704f8b23f4cb68849125c0cc7125bb8d0f41427ddf622fc07a4c8"
+    "hash": "0eb2256399a7591d9f4c1cf7fd40764036a748de8a8f595f1fe41a773f03fe80"
   },
   "campus-linear-algebra-analytic-geometry/homework-05": {
     "title": "第 5 次作业（平面与直线）",
@@ -177,7 +497,7 @@
   },
   "campus-linear-algebra-analytic-geometry/homework-06": {
     "title": "第 6 次作业（线性方程组与向量组）",
-    "hash": "b81073e168e33ce07a958cbbe16b11e40bae809d9acd9b554c23fa82a195bada"
+    "hash": "a933291ad04fc7884873546ccff7128ce07189008d539caf31563bafcb551403"
   },
   "campus-linear-algebra-analytic-geometry/homework-07": {
     "title": "第 7 次作业（向量组的秩与解的结构）",
@@ -185,7 +505,7 @@
   },
   "campus-linear-algebra-analytic-geometry/homework-08": {
     "title": "第 8 次作业（特征值与相似对角化）",
-    "hash": "1e3b4fc426169c3bd17d62852aee11edcfdd9b7fdfffa099095ac66530afbf12"
+    "hash": "2e79a8dff82496c748e4274167973d0d5718d5c23d4ecdcebad61f7e5ebecbfd"
   },
   "campus-linear-algebra-analytic-geometry/homework-09": {
     "title": "第 9 次作业（正交对角化与特征值性质）",
@@ -193,179 +513,335 @@
   },
   "campus-linear-algebra-analytic-geometry/homework-10": {
     "title": "第 10 次作业（二次型与正定性）",
-    "hash": "3cb0016adac34f4d34ac38fcae21bc328c8f00a7ddd5073bf3d27896b512efc1"
+    "hash": "4a3a1fa5ec10b0cc053c12a720b5fa3a42bb1e5d9cc55448d7fa98a12d266dec"
   },
-  "campus-discrete-mathematics/01-propositional-logic": {
-    "title": "命题逻辑",
-    "hash": "92f155c4d4d9b2561dda7c38b23b06b5053d6dc08a585c8e60cc915943bdf892"
+  "campus-linear-algebra-analytic-geometry/final-exam-a-2025-2026": {
+    "title": "2025–2026 学年第一学期期末 A 卷",
+    "hash": "076712f12ae9db9e14868b8a46be6b97674106c32290a48a78befaec3b06073b"
   },
-  "campus-discrete-mathematics/02-predicate-logic": {
-    "title": "谓词逻辑",
-    "hash": "3b9083e26c244a16896e2459119d924c55ae99d46b1bbe7d55077eadd1ec3ac4"
+  "agent-engineering/01-skill-authoring": {
+    "title": "Skill 写作：让指令短、准、可验证",
+    "hash": "9a378e488017d5dc036f7f73d2684682cee3c8048d3a5591dbbcf999ed3d1fd2"
   },
-  "campus-discrete-mathematics/03-sets": {
-    "title": "集合",
-    "hash": "c3bc45d70d62cd1c889fba54b6b398584c85d55b019c58d473c7acccbaee7490"
+  "agent-engineering/02-codex-agent-loop": {
+    "title": "拆解 Codex 的 Agent 循环：prompt、缓存与压缩",
+    "hash": "fbbc144fa4e60d8bc83f41df89bf91be7cd494b0b5490a5b4b19c745a59e2300"
   },
-  "campus-discrete-mathematics/04-relations-and-functions": {
-    "title": "关系和函数",
-    "hash": "0d2f1dd728b285dbd58ab11bfe2118040e4ac7233e0da34a1c27d7271433719a"
+  "agent-engineering/03-super-agent-system-design": {
+    "title": "Super-agent 系统设计：连续交互、并发任务与持久运行",
+    "hash": "910ac6615cbe28ad68d349efd8ca9f029260cf08425dc990ce52eb47e4f84027"
   },
-  "campus-discrete-mathematics/07-graph-theory": {
-    "title": "图论",
-    "hash": "a3b9b64b23ab8dbfd3d4d6da9d549e4c1335d3c153f955753efe03bdd006c13b"
+  "agent-engineering/01-image-prompting": {
+    "title": "图像提示与编辑：把需求写成可验收的规格",
+    "hash": "d8ff8908885ee9ca3d8edcebda0378dff12a732902a1e23da37a1d57195c2b3d"
   },
-  "campus-mathematical-analysis/00-course-introduction": {
-    "title": "课程介绍",
-    "hash": "bce8e8069456b80c95de1b91ee3ddf4edbdb269033fd14d8da02cafda9a9c52b"
+  "agent-engineering/02-transparent-assets": {
+    "title": "透明素材：生成真 alpha 通道，再验证与复用",
+    "hash": "54ac2361d08f4486b24a5e0cfc9bc66ebf16b58d36b608d733e14abad7453c3f"
   },
-  "campus-mathematical-analysis/01-sets-and-real-numbers": {
-    "title": "集合与实数集",
-    "hash": "bedbbd712041f6aa993307c2f3bf0635a65131e5502651c4940119c390def742"
+  "agent-engineering/03-new-full-stack-designer": {
+    "title": "全栈设计师：原型比文档更快说服人",
+    "hash": "36aeb87b44daf8147694cad3c80f41c43f7566028ae354129d87b8ed606677df"
   },
-  "campus-mathematical-analysis/02-mappings-and-functions": {
-    "title": "映射与函数",
-    "hash": "d5ec8cceca703dbba283b6e905873984edaac7775a9f6faf0d8aae2a9b8f0574"
+  "agent-engineering/07-claude-code-review": {
+    "title": "Claude Code 团队如何做代码审查",
+    "hash": "a2bd980c8f3709d00f015a48e4d4134d43dd58a2f51560dd0857e92955320420"
   },
-  "campus-mathematical-analysis/03-function-properties-and-elementary-functions": {
-    "title": "函数的几种特性与初等函数",
-    "hash": "5d81cddf309074a5aa3e5a7603bc4a61a18d43ee64af1eefde199d461da45eaf"
+  "agent-engineering/08-all-code-is-slop": {
+    "title": "所有代码都是垃圾（除了我的）：Lauren Tan 谈 Agent 时代的代码质量",
+    "hash": "ec713238b9d8ae0cba5f54d75c5092c88358292806bafcb040af0eccd3723dcd"
   },
-  "campus-mathematical-analysis/04-sequences-and-limits": {
-    "title": "数列与数列极限",
-    "hash": "2da78efc38963db8d5533af43b503cdf1b9bc7c14e061e17b6005cf26fdb1ea7"
+  "agent-engineering/09-coding-agents-manager": {
+    "title": "你的编码 Agent 把你变成了管理者",
+    "hash": "4d5e03d18a7f45e97e3e4af295da332cef66d0be49f05db45a5b34cb01762665"
   },
-  "campus-mathematical-analysis/05-completeness-of-real-numbers": {
-    "title": "实数基本定理",
-    "hash": "d546e876a7a5b7f891b52bf8591b7a4397cf4dd3e676a752d38198cb0772fcb8"
+  "agent-engineering/10-claude-code-practical-workflow": {
+    "title": "Claude Code 实操：从一次对话到可重复的工作流",
+    "hash": "2265c93e67dc7f6d9d19a0765b95d9d1cff372a297a93ae52d0adb869c0b13c9"
   },
-  "campus-mathematical-analysis/06-limits-of-functions": {
-    "title": "函数极限",
-    "hash": "288ecd0d0aed90a12d86eeb1de43a01dfbc1661349932f9b99d19e7c48c028aa"
+  "vibe-coding/01-git-github-practical-guide": {
+    "title": "Git 与 GitHub 实战：从本地仓库到开源协作",
+    "hash": "e11ffe9ad577c4b8f231d6edc73b58deb9be27ca633681fc59bbfff3a9304647"
   },
-  "campus-mathematical-analysis/07-continuity-and-discontinuity": {
-    "title": "连续与间断",
-    "hash": "1bdf24bd335afeedc137068494401fc89d88b5aa6f807cd44a2ea6eccba3063a"
+  "vibe-coding/01-the-loop": {
+    "title": "从零到上线：用 AI 做一个能收款的 SaaS",
+    "hash": "edbbb0ae1240c8ae3df7764aae7187e963596559a4434d5a4891875bcc43b491"
   },
-  "campus-mathematical-analysis/08-properties-of-continuous-functions-on-closed-intervals": {
-    "title": "闭区间上连续函数的性质",
-    "hash": "4c83dcf9cdd1eec8b4efb56f900d2166fb0684aa3b6f7f58d79c36f52da66e2d"
+  "vibe-coding/02-my-ai-workflow": {
+    "title": "用 AI 稳定交付：五步流程与三条不能省的原则",
+    "hash": "1bd7d73d350f2eb5386ec8fdd88c5cf584e19b4eec7ab28a0df11292664191ff"
   },
-  "campus-mathematical-analysis/09-orders-of-infinitesimals": {
-    "title": "无穷小量与无穷大量的阶",
-    "hash": "1973bb8b05009a9838d5cd91a175899dccf78723af713c89967c7ae8c76922fe"
+  "vibe-coding/03-saas-ai-workflow": {
+    "title": "用 AI 交付一个完整 SaaS：从规划、界面、后端到自动排错",
+    "hash": "1b7925ffd10965bf1d2a2125ee52619b55cd40701f600c537ada2da91c383d18"
   },
-  "campus-mathematical-analysis/10-chapter-2-review": {
-    "title": "第二章 极限与连续复习",
-    "hash": "ccd3aedb0b0f1b4db7c05c57258748daa3a9fcc79efd74a206949bb0e713879e"
+  "vibe-coding/04-ai-mobile-apps": {
+    "title": "用 AI 做 iOS 与 Android 应用：计划、云端模拟器与代理自测",
+    "hash": "a16b5c75b8eb208ca5a53732370bf1835e17c81351d803cbf65bd5bd14f82058"
   },
-  "campus-mathematical-analysis/11-derivatives-and-differentiation-rules": {
-    "title": "导数概念与求导法则",
-    "hash": "eab80d888993fe32dbea82d68157ea3a0599ae48ed3a803f9c77396ec796a1d6"
+  "personal-selection/01-articulate-frameworks": {
+    "title": "把话说清楚：三个表达框架",
+    "hash": "727c5f9e8a10ce611441c552430b55a475b340f55fea9504d82c998e23eefaa2"
   },
-  "campus-mathematical-analysis/12-derivatives-and-differentials": {
-    "title": "导数和微分",
-    "hash": "eb6ed5b814931c1d9d06efba1b7356e585a35a4579676f2c7e6f706bd9934744"
+  "personal-selection/02-jensen-huang-mindset": {
+    "title": "黄仁勋：英伟达从错误中长出来的方法",
+    "hash": "864f2f72c36b159150be398f81d90b07f4bd84a9d535b928ab34d09e02311565"
   },
-  "campus-mathematical-analysis/13-implicit-and-parametric-differentiation": {
-    "title": "隐函数的导数和参数式求导",
-    "hash": "468dba1ef3a810e167a42c3be7efa00c12d9c1fc3ff2aaeabb25241b0d10f89b"
+  "personal-selection/01-cli-vs-gui": {
+    "title": "为什么总有人极力推荐命令行而非图形界面",
+    "hash": "072c58116d09d00a2ba60083e1fd4747c8755a52882fc64947ac1f509b7e8575"
   },
-  "campus-mathematical-analysis/14-higher-order-derivatives-and-differentials": {
-    "title": "高阶导数和高阶微分",
-    "hash": "bdd3c9ee43c7ab617ad03c40c5a6d671dd0e8dd31bd6aa594f2bfffe3f72c3f0"
+  "personal-selection/03-jensen-huang-cmu-commencement": {
+    "title": "黄仁勋 CMU 毕业演讲：在 AI 时代找到值得投入的工作",
+    "hash": "b744824f6b8bd845adf5ada3497dbc412dd44d5c0b09cb45ff3b1e48c3dbc9a1"
   },
-  "campus-mathematical-analysis/15-mean-value-theorems-and-lhopital": {
-    "title": "微分中值定理与洛必达法则",
-    "hash": "68b2fdaff4bf4374b7eb5291071ecac4ea429ad5912b071bb32ad4a3634854d4"
+  "personal-selection/04-taylor-swift-nyu-commencement": {
+    "title": "Taylor Swift 纽约大学毕业演讲：带着热情与不确定性做选择",
+    "hash": "defacdfa9403ac36edbeebbf741aefc77bf921d260d7cc3caca02ed76c3f9b8d"
   },
-  "campus-mathematical-analysis/16-taylor-theorem-with-peano-remainder": {
-    "title": "带佩亚诺余项的泰勒定理",
-    "hash": "f9d40bca612adbd5f2396faa88da0a8f00126fe741190f97a9d99f99eb5727a0"
+  "personal-selection/05-math-beyond-proof": {
+    "title": "If math is more than proof, we need to better celebrate the rest of it",
+    "hash": "8b095c47ee465ae18b3e77c7a076597a6faae43aee5ef9003db65dcaaede3555"
   },
-  "campus-mathematical-analysis/17-taylor-theorem-with-lagrange-remainder": {
-    "title": "带拉格朗日余项的泰勒定理",
-    "hash": "69b7410167c403f8f0c57f05ffb74ff66f0b9e37bfbc0b6da3b66aa02f0326d7"
+  "personal-selection/06-ai-and-the-future-of-math": {
+    "title": "Is AI the End of Math As We Know It?",
+    "hash": "c061d91dbe456ae12d067d1154c4d85a24ff296b322f73980340c2c5ce7a3d0a"
   },
-  "campus-mathematical-analysis/18-extrema-of-functions": {
-    "title": "函数的极值和最值",
-    "hash": "c435f365ea9d8fbc766bdf2a59b8bc0c5a6feca2b458b34b600b2bbe408a0fcc"
+  "personal-selection/07-how-to-talk-like-a-native-speaker": {
+    "title": "如何说得像母语者：口音、口语与文化习惯",
+    "hash": "dd0177b34c07854afc8341bcf756a650be6e846bcd37c9fc4f1f23fb5546958c"
   },
-  "campus-mathematical-analysis/19-convexity-of-functions": {
-    "title": "函数的凸性",
-    "hash": "690d13fdd970edabbddef6831b75f8352ff3354eac09a3fc541f83767ff5152a"
+  "personal-selection/08-ai-era-mathematics": {
+    "title": "AI 时代的数学：解题变便宜之后，什么更值钱",
+    "hash": "03dba56811e62020d133906735bf291fd4f4ab960ff9fa8e5441abd437cc48b2"
   },
-  "campus-mathematical-analysis/20-graphing-functions": {
-    "title": "函数作图",
-    "hash": "fb7e33b14e2f9a8bfa772faadfc42667edae3609e6fc78f4ee86fb7e17f5404f"
+  "personal-selection/09-better-time-to-go-into-math": {
+    "title": "现在是学数学最好的时候",
+    "hash": "afb3c3104128678a194a6f0e7b4072c86c89a695228d8bb933d32dacbc124703"
   },
-  "campus-mathematical-analysis/21-optimization-models": {
-    "title": "最优化问题数学模型",
-    "hash": "6741c7cb13ffffeebfca5ba8ea32b2f28a2bf3935dc288cef8c4ba5a1bff657e"
+  "personal-selection/11-active-self-education": {
+    "title": "主动自学的五个方法",
+    "hash": "aca0b3fb91bb7b08340a1cd6808da3c047f7e85e15d60acb78c4ecde40cf900e"
   },
-  "campus-mathematical-analysis/22-newton-iteration": {
-    "title": "牛顿迭代法",
-    "hash": "6ba4d35f551664d32567bcba438cd2613f818685bd6f15314e658af873768d71"
+  "society-and-reasoning/02-build-it-logic-trap": {
+    "title": "「觉得不好就去建设它」的逻辑陷阱",
+    "hash": "78039d4e4d607c5208c3f25f713ce92ac1d06bfe1ec9f92ef1e8bc5b2c638eee"
   },
-  "campus-mathematical-analysis/23-indefinite-integrals": {
-    "title": "不定积分",
-    "hash": "bf202b3495eb7694675dc68e05cff508f84c9b07a47c2024e43d34fb6837acd6"
+  "society-and-reasoning/03-undergrads-be-undergrads": {
+    "title": "让本科生做回本科生",
+    "hash": "3eed1391264e844bff0e04f7f7aa5d1c31c2cc9216ab5a1cc1396b3d0ea4fe2c"
   },
-  "campus-mathematical-analysis/24-homework-01": {
-    "title": "第 1 次作业（确界、函数性质与双射）",
-    "hash": "32756d62e807ecf3b86b0e2cab7ae75a1edf06572f24d8a7d079b0b249609fdd"
+  "society-and-reasoning/04-french-student-protests": {
+    "title": "法国学生抗议：教育诉求、组织动员与媒体框架",
+    "hash": "bd7b0345715ce3dbf3e68800a4b4755e782b472af1cbccbfe035bd697b9a3623"
   },
-  "campus-mathematical-analysis/25-homework-02": {
-    "title": "第 2 次作业（极限定义、夹逼与 e）",
-    "hash": "cd4db5120dcce5388128a30dccfd455a09100b939e7d3c1f10876a48de5a1b85"
+  "society-and-reasoning/05-trauma-narratives-platforms": {
+    "title": "创伤叙事与平台经济：承认、表演和社会问题",
+    "hash": "846f819ceea8079c82b6a167bb671bd93a632c516e1e3de11712421e2a9af62b"
   },
-  "campus-mathematical-analysis/26-homework-03": {
-    "title": "第 3 次作业（数列收敛与函数极限）",
-    "hash": "2bae2fd6fd9a5c659d0e9ecf696d6222a6fe8705f9a92f033095f0004dbf5fb8"
+  "society-and-reasoning/06-advice-for-chinese-undergraduates": {
+    "title": "Chat GPT给中国年轻人的信",
+    "hash": "07700422191ee72f651a7cc11c0109b4e6ed2698fde74831c259a94da9110473"
   },
-  "campus-mathematical-analysis/27-homework-04": {
-    "title": "第 4 次作业（极限、连续与一致连续）",
-    "hash": "96d603fbc00e7ef35b7c70009d8f8fce0ace21fc030955828597b3947c06131e"
+  "society-and-reasoning/07-human-nature": {
+    "title": "人性没你想的那么好，也没那么坏",
+    "hash": "50f274873aa4626e6435f1677f88426091fe42e9ee03ddc08a59652694459f19"
   },
-  "campus-mathematical-analysis/28-homework-05": {
-    "title": "第 5 次作业（导数、微分与相关变化率）",
-    "hash": "1ae0d03dd78321a403b49c012b9f4be30d49eee9176c0ec208f3fe5b611223d2"
+  "society-and-reasoning/08-dopamine-and-curiosity": {
+    "title": "为什么什么都不觉得有趣了",
+    "hash": "1baa830cbc5e54afd9985a399ccdfdb98e3f0ca225e9cc79c7b4bb93c676e9e3"
   },
-  "campus-mathematical-analysis/29-homework-06": {
-    "title": "第 6 次作业（洛必达法则与中值定理）",
-    "hash": "305addef8741f6945926572ba4dfbe7f34d1ca9ede919352b67e49f5c9cd9000"
+  "society-and-reasoning/09-meritocracy-and-credentials": {
+    "title": "聊聊优绩主义：东西方差异、如何摆脱、如何对高学历祛魅",
+    "hash": "0457a462d56ce076af3826bc5d6ae4eeb4c9b0c50ffebe5cd827097a66c7dca9"
   },
-  "campus-mathematical-analysis/30-homework-07": {
-    "title": "第 7 次作业（泰勒公式与不等式证明）",
-    "hash": "3969d8cdc945192dcff9383f0a48aaf6024109ca6c15dc5154a2ae90ae97cc6c"
+  "society-and-reasoning/10-idealizing-foreign-countries": {
+    "title": "为什么有人会理想化国外？",
+    "hash": "1dd0c19101466e87ffd65dffa76889917af64a42c4ad302fe5675ded6380b12d"
+  },
+  "society-and-reasoning/11-self-narrative-and-action": {
+    "title": "逢人就追求深度表达，本质是迷恋自我叙事",
+    "hash": "e16685e3c069a3acbd55c6d60ab5967a483b798d860b7c91953f0868d7b9abe4"
+  },
+  "society-and-reasoning/12-post-ai-era-question": {
+    "title": "后 AI 时代最重要的问题",
+    "hash": "28754d8309aa5dc2d2f6cdec090f35e8a7d68ffcd9eb0d874a1a49915ede26ab"
+  },
+  "campus-engineering-drawing/01-drawing-fundamentals": {
+    "title": "制图基本知识",
+    "hash": "9e011bcc3aa52c18fad9352c75d6d2ade078cb301769f7de154558c51b66ef24"
+  },
+  "campus-engineering-drawing/02-orthographic-projection": {
+    "title": "正投影的基本知识",
+    "hash": "386884b475212462156e0462dfe21cc8b7c119b2b337814ed541e6f084a5c1ec"
+  },
+  "campus-engineering-drawing/03-solids-and-intersections": {
+    "title": "立体及其表面交线",
+    "hash": "3ff5246adf612c6c658a46573817f5e81c83c1912b3839360602135710165e97"
+  },
+  "campus-engineering-drawing/04-axonometric-drawing": {
+    "title": "轴测图",
+    "hash": "e3e20327d56aaab8899959cffdfacfb67633f1345b52c92a0d43a91834006724"
+  },
+  "campus-engineering-drawing/05-composite-solids": {
+    "title": "组合体",
+    "hash": "59ba892ff5e9acec7a19cc7ed7259e33250b4fe0c613d5c39a781b05c2592ee3"
+  },
+  "campus-engineering-drawing/06-drawing-representation": {
+    "title": "工程图样的表达方法",
+    "hash": "eda4cc6deb99e5a771dc9902d2abf9df8440fcf0dd633c5b8b1cf427be21c90d"
+  },
+  "campus-engineering-drawing/07-standard-and-common-parts": {
+    "title": "标准件和常用件",
+    "hash": "303f70899f5eec7a44b8a9e4dee764fdf4481e97d2aa4ab5f1aa9d189e9b3c95"
+  },
+  "english-news-reading/01-us-tech-stocks-ai-spending": {
+    "title": "美科技股下跌与 AI 投资 雅思精读",
+    "hash": "10fea7c10aafe51143b8043c7c9cd097fdd1d2dbf372f88fb0655845dd33d0b8"
+  },
+  "english-news-reading/02-marco-rubio-peace-diplomacy": {
+    "title": "卢比奥手握和平筹码却选择不用 雅思精读",
+    "hash": "0b2c1a33f93698457544d13d96dfd6727e3055d7495939f4eb8b99654ece26f2"
+  },
+  "english-news-reading/03-guardian-view-global-inequality": {
+    "title": "极端财富如何威胁民主 雅思精读",
+    "hash": "f1e14235f0de85b131a1dac230623e857841733f4ad4eb9f1227368589679d92"
+  },
+  "english-news-reading/04-ai-hiring-tools-discrimination": {
+    "title": "AI 招聘工具与算法歧视 雅思精读",
+    "hash": "34e6486bc7e4128c6c9616390f33493d98a452f1a9c54a0b60bd707f98227ea0"
+  },
+  "english-news-reading/05-la-lakers-private-equity": {
+    "title": "湖人队如何变成私募基金的一笔押注 雅思精读",
+    "hash": "03da24d39d6d08f8c91fb495f1f13808e89f14e3741a3a75b04cc0bc7783915b"
+  },
+  "english-news-reading/06-new-start-after-60-grocer": {
+    "title": "六十岁重新开始：他成了蔬果采购员 雅思精读",
+    "hash": "ef1abb3c11f390bc8762cd7975e179e7d78f00f00130f828a46c8c9f56f5221a"
+  },
+  "english-news-reading/07-dolly-parton-best-recordings": {
+    "title": "多莉·帕顿十首代表作 雅思精读",
+    "hash": "c8960037a62bd2e361e12e0f50c30d11d5eff1626f8b78d930a2f531423c5804"
+  },
+  "english-news-reading/08-planetary-boundaries-breached": {
+    "title": "行星边界被大规模突破 雅思精读",
+    "hash": "39e829ef2c88e489807072e572b352b2a36144fbbd03a7d0dda0b18be4ff71ff"
+  },
+  "english-news-reading/09-paris-pickpocketing-clan-sentenced": {
+    "title": "巴黎扒窃团伙头目被判八年 雅思精读",
+    "hash": "ec8d19b96d9bc1ed2937a78ab68b18f9ed1c346355daf7047e30833a3629ca7e"
+  },
+  "english-news-reading/10-energy-of-thought": {
+    "title": "心智模型为何要考虑大脑代谢",
+    "hash": "f4a8ed293a75bf7fa9a11826c288fc28d54c3b173408b107804549bf962d9649"
+  },
+  "python-math-modeling/01-python-basics": {
+    "title": "Python语言快速入门",
+    "hash": "c41cd49bde610c09f85d339d970bebf0bbbdf2efbfeb991d9b0f75155f5b1a6a"
+  },
+  "python-math-modeling/02-data-processing-and-visualization": {
+    "title": "数据处理与可视化",
+    "hash": "64347069086ac1e6af77f5688e2f9049743fb7434b6791c30831d2e811e883f1"
+  },
+  "python-math-modeling/03-calculus-and-linear-algebra": {
+    "title": "Python在高等数学和线性代数中的应用",
+    "hash": "10954ffc32b08cee1983b19473860eb41486b879a8e98f02756f7a7c2fcefa8f"
+  },
+  "python-math-modeling/04-probability-and-statistics": {
+    "title": "概率论与数理统计",
+    "hash": "3f0fb6434c5aa630a9eb36bba9f26dd1c74d6d7519279f1d13390871fcf7fcf0"
+  },
+  "python-math-modeling/05-linear-programming": {
+    "title": "线性规划",
+    "hash": "432e4ffdd63939a11efc10a0bc2cd2c10b47e46b13a340450aed7b32cc664ffd"
+  },
+  "python-math-modeling/06-integer-and-nonlinear-programming": {
+    "title": "整数规划与非线性规划",
+    "hash": "4097351b9a33ca98cc663cffb1ac2962c38384bcae5698e58eae64bbde0cb940"
+  },
+  "python-math-modeling/07-interpolation-and-fitting": {
+    "title": "插值与拟合",
+    "hash": "1370ca4dc2887205d689c4abd35ae00e03887e2556ec4bececef18400897fdbf"
+  },
+  "python-math-modeling/08-differential-equation-models": {
+    "title": "微分方程模型",
+    "hash": "7d56ada5dd9f394d1ecf9de10ba0b3de31a63c411b69ad16570bf87b5e54c0e2"
+  },
+  "python-math-modeling/09-multicriteria-evaluation": {
+    "title": "综合评价方法",
+    "hash": "21741d72349c19c869a1a0080b4e1ddad0c3f38a0f4d6bef421abb8ef19313af"
+  },
+  "python-math-modeling/10-graph-models": {
+    "title": "图论模型",
+    "hash": "37480a01cf0d132f823b133d296870d3805ceaac295cf3369e806a132bfc0ad7"
+  },
+  "python-math-modeling/11-multivariate-analysis": {
+    "title": "多元分析",
+    "hash": "45ea0bb91a46ca09307a5f56112ad6836478b83f31052848b519f6e79b9eee16"
+  },
+  "python-math-modeling/12-regression-analysis": {
+    "title": "回归分析",
+    "hash": "f13c7a0ed543b72598ad2a39f257f95b4872d6e2a60566e568652a6b79226c91"
+  },
+  "python-math-modeling/13-difference-equation-models": {
+    "title": "差分方程模型",
+    "hash": "0588fd5dd70d82a468d10e7a2686c5e90a5e913680a0f679850d43fb330652c2"
+  },
+  "python-math-modeling/14-fuzzy-mathematics": {
+    "title": "模糊数学",
+    "hash": "8e47eeebf2466f22131574e608c492ef3dbd79d57bde08a1a899de2bef10de10"
+  },
+  "python-math-modeling/15-grey-system-forecasting": {
+    "title": "灰色系统预测",
+    "hash": "544054a6819c902ea963499595aefa92a286f4e1445a4854812fc9ea3f7b7649"
+  },
+  "python-math-modeling/16-monte-carlo-simulation": {
+    "title": "Monte Carlo模拟",
+    "hash": "6c4ab0358cf8062eeb869ef0c44ec013e53f7223463d935f4aff19cf8f4c1554"
+  },
+  "python-math-modeling/17-intelligent-algorithms": {
+    "title": "智能算法",
+    "hash": "aef95d78b2d46293fbfc5129c1176db444930f12f3958b0097a054efae10307b"
+  },
+  "python-math-modeling/18-time-series-analysis": {
+    "title": "时间序列分析",
+    "hash": "833f047df306a5cd17c39e8d7bd72a939e4e5092e6c5635f770eca28d0a3839a"
+  },
+  "python-math-modeling/19-support-vector-machines": {
+    "title": "支持向量机",
+    "hash": "c882c88bc3f5e1f2dfed96ad5eb092b12f089c2f597c726c6bc5f0106c0197fb"
+  },
+  "python-math-modeling/20-digital-image-processing": {
+    "title": "数字图像处理",
+    "hash": "378521bf2421f5a9c6b10cb2db3adacbc65ca3364c3d1f4a0fa62b13ee7bae2f"
   },
   "3b1b-essence-of-calculus/01-essence-of-calculus": {
     "title": "微积分的本质：从一个圆出发",
-    "hash": "590ae69104adbe9b53e60bbbb380a2d990b2b5de5a46741e6b7256a78fe48ac5"
+    "hash": "a2bb4901ce0acdb7119b98c00b4d0fbb7eeb31200dec7d726b4bf2d6dfe3b9aa"
   },
   "3b1b-essence-of-calculus/02-paradox-of-the-derivative": {
     "title": "导数的悖论：瞬时速度并不存在",
-    "hash": "deebc4ed0936641783b6227e6b0d9f1265c9ed93ab5eb01c853dbd526fb56015"
+    "hash": "82d2b00185e497bee6fb3e2d702e9be5d5a0173173cbb978069d2a747f242aa5"
   },
   "3b1b-essence-of-calculus/03-derivative-formulas-through-geometry": {
     "title": "用几何看懂求导公式",
-    "hash": "c70933f07127d5068894c9cdd5f3a93894c667ef871b92fcfabbe6155e811815"
+    "hash": "cb4c5a57802693fdf9ca86881bb3de6a1b223a07afd03a4f083add95551330e1"
   },
   "3b1b-essence-of-calculus/04-chain-rule-and-product-rule": {
     "title": "链式法则与乘积法则：三条数轴和一个可调的矩形",
-    "hash": "d58e25662b5cde31eaa61051c183c43644aa7dd3bd583b346d4cb0f1e70d9ab0"
+    "hash": "2c3226ead79fc8df017b0467b2b66258d8aff9ffc043c43ff96172b10d6aa075"
   },
   "3b1b-essence-of-calculus/05-eulers-number-e": {
     "title": "e 为什么特殊：让导数等于自己",
-    "hash": "2681dba5f5b32ff3a5edc30514d849c048ce8c503432f871c1b8f5d62554f1f5"
+    "hash": "cfe4bae77969b8804c91e1d81f98c40a656c0d0b9a346bc8142cab1b474aa087"
   },
   "3b1b-essence-of-calculus/06-implicit-differentiation": {
     "title": "隐函数求导：为什么可以对两边同时求导",
-    "hash": "768003bfc62198f883b740395539a228b3eee4ef759706a3ef6b0fec01873e2d"
+    "hash": "412ffa9bb5d1d09117e4051c7a25e241d5e5affd9072e1e2f70b3d00928a3cc4"
   },
   "3b1b-essence-of-calculus/07-limits-and-lhopital": {
     "title": "极限、洛必达与 ε-δ：把「趋近」说清楚",
-    "hash": "6739f2d505681605aaea28b1d961c069fcf73c2dc7850458dcb5f0f056e8f38e"
+    "hash": "b8824d6db3e94cb800ff1ed17aec709a617870adf4116346ebe53443792be023"
   },
   "3b1b-essence-of-calculus/08-integration-and-ftc": {
     "title": "积分与基本定理：只看仪表盘怎么算路程",
@@ -373,23 +849,23 @@
   },
   "3b1b-essence-of-calculus/09-average-value-and-slope": {
     "title": "平均值与斜率：为什么面积除以宽度",
-    "hash": "4ffa4271d3a88606ef5a0ad915ef4eafd6ee972991bde006aebccbd5275aff1a"
+    "hash": "6fc70ef310801ad482df8e20b6b6cd03bd369cdb8a9cec45d6fb85648d42580d"
   },
   "3b1b-essence-of-calculus/10-higher-order-derivatives": {
     "title": "高阶导数：斜率本身也在变",
-    "hash": "e95396152cd1a0c956fd8746ac370871dc63a80ac986a18a1d2d7aafca6b8a0b"
+    "hash": "1c82176302feabd879ffe8c045394e1f5404427b4b296d43356bf77788fea9a7"
   },
   "3b1b-essence-of-calculus/11-taylor-series": {
     "title": "泰勒级数：用多项式模仿一条曲线",
-    "hash": "7009436c424f28d5b3a91746e4b82f5398e31de3637a1f248865fb7669c56591"
+    "hash": "39af030ee081c13fcf2d14cd05d4b62d43edb751b78287929c471562daec800a"
   },
   "3b1b-essence-of-calculus/12-transformational-view-of-derivatives": {
     "title": "另一种看导数的方式：局部的伸缩率",
-    "hash": "17d9e13f1c2c47da07d08d313541b4b2e48256a5bf380c7621158d66dd7a8102"
+    "hash": "e6a56bd54669dc427f926c5b2985564ba61541a9ce78003e10065df333914c5d"
   },
   "3b1b-essence-of-linear-algebra/01-vectors": {
     "title": "向量：箭头与数字列表是同一件事",
-    "hash": "dfbf7948833174c9f89d59f61d01dc1b5da0d24818f637aac7207230517e42f4"
+    "hash": "0176cdce9a68af9a794cbd45e8cae7566ddcbd66cb56ff61f687997c8240c80a"
   },
   "3b1b-essence-of-linear-algebra/02-span-and-basis": {
     "title": "线性组合、张成与基：坐标到底在缩放什么",
@@ -437,15 +913,15 @@
   },
   "3b1b-essence-of-linear-algebra/13-change-of-basis": {
     "title": "基变换：同一件事，换一种说法",
-    "hash": "5bfa355bab5fb2cadb33c4ad9fc420ab2f5fdda8afaff578c7874aed37da1507"
+    "hash": "98c40552bd28f8e69776d6cdbd1e6b1efc14559042d1b0d971235c478f089284"
   },
   "3b1b-essence-of-linear-algebra/14-eigenvectors-and-eigenvalues": {
     "title": "特征向量与特征值：变换中不转向的方向",
-    "hash": "e2d89dad56a8a40589af45dd79d633cd739bbd670fab6e4df58cf1cdac745808"
+    "hash": "81c094dd39a3fdbe9963050e7b02b11a57d9459b45e46594ed868740021f3dac"
   },
   "3b1b-essence-of-linear-algebra/15-eigenvalue-trick": {
     "title": "二阶特征值的速算：均值与乘积",
-    "hash": "8c4a1f1007ef4feb8073fe775f943d265613632f23d964d7abfded6e3ba0babb"
+    "hash": "7e87052d48ddcaac824e008a8da9f7c87e760b07c1fb1cf135c79c3d09c96914"
   },
   "3b1b-essence-of-linear-algebra/16-abstract-vector-spaces": {
     "title": "抽象向量空间：向量到底是什么",
@@ -461,11 +937,11 @@
   },
   "finance-and-business/03-war-economy-costs": {
     "title": "俄乌战争的经济账：增长、通胀与谁在买单",
-    "hash": "7f9b24ba9f6b8a7ac21b97ed591dc3525d53b4f061e0496b8610be9e56f99433"
+    "hash": "873dfa7c3555eeaa486983cbc98844fa09dc3f76a54811a5eb2076d9e5428783"
   },
   "finance-and-business/04-paramount-warner-acquisition": {
     "title": "派拉蒙与华纳收购案：控制权、融资与成交确定性",
-    "hash": "b2542d184e171ade26330233a78d1d86ed1495d530e92dba146311a3798182f3"
+    "hash": "1947d7833af7d92d14fcfd818a5bf0604cd65502cdf590b1b6a9e3defdf7e3f1"
   },
   "finance-and-business/05-federal-reserve-explained": {
     "title": "一口气了解美联储",
@@ -481,31 +957,31 @@
   },
   "3b1b-differential-equations/02-heat-equation": {
     "title": "热方程：一个偏微分方程是怎么长出来的",
-    "hash": "611178fc9cadf09d7701be011c93f2671ed1ed774bfe05354a50a5d0fae0d83d"
+    "hash": "ffb897c47ecab4a8caa2c8ed8d28827b70cd8615a6cd38ac1f457ae5b5c45866"
   },
   "3b1b-differential-equations/03-solving-heat-equation": {
     "title": "解热方程：正弦波为什么这么听话",
-    "hash": "1979de20b40022384e03c6eec6fef8922a57520ab9bad80e8260e8a2432b008d"
+    "hash": "9e638576191734e55af9bba4b97a3e11e27d5a58d3c618397d3435dbc8042381"
   },
   "3b1b-differential-equations/04-fourier-series": {
     "title": "傅里叶级数：从热流到用圆圈画画",
-    "hash": "3e06e90e4722b4c77e8a7eec18364bd3fe37376b1beb524127dc66fb521bc4c1"
+    "hash": "22118bffd1ce41a79cc1161e3de11e060d40097747f727fd61babdb8de130d7d"
   },
   "3b1b-differential-equations/05-euler-formula-physics": {
     "title": "欧拉公式的物理意义：e^{st} 与 s 平面",
-    "hash": "8de6282b1640e33bee5e75cb0790767190985fd40f2c3276affd5bbd2be9d102"
+    "hash": "a9cca8647954e23472e02ddf2a7fb74e5c0c4a623e5295848a53149f8f895820"
   },
   "3b1b-differential-equations/06-laplace-transform": {
     "title": "拉普拉斯变换到底在做什么",
-    "hash": "0c1f4cc0e9c46a5ff589a47f095991cfdee6cc52d378cf7bd4b6b399c47e2df7"
+    "hash": "921dbd676e90ac2248ffbf062d50fcaf6483c922a262718d8c06ed471bc2ea4a"
   },
   "3b1b-differential-equations/07-why-laplace-useful": {
     "title": "拉普拉斯变换为什么好用：把微分方程变成代数",
-    "hash": "d31d4b37cf6cdaf7700cb7da0ff937960938681ab3ed8ecc0c93ad022d638f89"
+    "hash": "210f1c2e9ad564c221016f9cdce2c1ae03f82d1cc1cfc91a9cdb4a6157703e33"
   },
   "3b1b-differential-equations/08-matrix-exponential": {
     "title": "矩阵指数：把 e 抬到一个矩阵上",
-    "hash": "12c8a31fc646c87084edbfad99cd5fbb74c102615da4b591d6e2d66ef2ab3784"
+    "hash": "9caa1f67628952fd70d1dd812a7b6ba61dcef20bff7a7e74144259545fa5586b"
   },
   "mit-game-theory/01-individual-decision-making": {
     "title": "个体决策：从偏好到期望效用",
@@ -525,11 +1001,11 @@
   },
   "mit-game-theory/05-nash-equilibrium": {
     "title": "纳什均衡：把「说得通」升级成「猜得对」",
-    "hash": "b0942e8fa72ed96aae178c85e61dff473364295cd1cd933086ea4ba653f905f2"
+    "hash": "8dd4872eb3a7ec255e38ff2c7906b476d422030a1e5e9352046e431e70163d8e"
   },
   "mit-game-theory/06-imperfect-competition": {
     "title": "不完全竞争：垄断加价、古诺定量与伯特兰定价",
-    "hash": "88e23ccd683ec3ed4e0d1feecd056c3d9ae712c871de02e36ad7746481e0161d"
+    "hash": "f77a8b40f946085b8049cb1e9fa2ba5ea9a4e142b10aee5cba2eee1a14330ec4"
   },
   "mit-game-theory/07-zero-sum-games": {
     "title": "零和博弈：最坏情形保证与极小极大定理",
@@ -537,155 +1013,75 @@
   },
   "mit-game-theory/08-backward-induction": {
     "title": "逆向归纳：为什么纳什均衡允许「未到达处的错误」",
-    "hash": "664b4766ce2fe05395e9bc8698c14e3fb342e2a849932583822106322cd18014"
+    "hash": "5612718bd6ae37631e43d6075371c082d37c37a0a82f64a0ea04812fb6e197e3"
   },
   "mit-game-theory/09-negotiation": {
     "title": "谈判：交替报价、和解门槛与先出价的价值",
-    "hash": "d40e986d4a9dbb0abd165f8e30d0d55495246d9d3da171061b1bc3aa5aa480ad"
+    "hash": "979646be67c61a3b3b0e8dc8f65a34915953002fbf2b44f21bcf933c70f1965f"
   },
   "mit-game-theory/10-subgame-perfect-equilibrium": {
     "title": "子博弈完美均衡：把不可信的威胁逐出预测",
-    "hash": "b5e91a44f0716311a7f45d9094a719ae31f1405d393ed7465c18adf9fa1c26d7"
+    "hash": "66fdadd1226108e1ac2d1185b25d4615294dd862abbab9f94f270d4384224332"
   },
   "mit-game-theory/11-one-shot-deviation": {
     "title": "一次性偏离原则：把无限种偏离压缩成一种",
-    "hash": "7dd0dbaf6e0118198d503d127a7fe961ef39f2cc6ae9aedf8fdb6abd55c3034a"
+    "hash": "f31289b93f10a1580738da73c3d8e44c515b713f72cba271f99c646be0750f0f"
   },
   "mit-game-theory/12-finitely-repeated-games": {
     "title": "有限重复博弈：最后一期如何吃掉所有合作",
-    "hash": "1df34d94e5047bf41205a1320a4aa9b6f43a37c222fcfa37584955f9c94fe37a"
+    "hash": "ca968ff50bc9f79bd3ef182117499bd9e8273dd07a973914f589879f0b873439"
   },
   "mit-game-theory/13-infinitely-repeated-games": {
     "title": "无限重复博弈：贴现率决定合作能不能站住",
-    "hash": "647b1fc162128f674b629e384ce8f4157949efab713c5e65c7f52d02c937ae2b"
+    "hash": "a8b8ee5679bc114bcdd0a3620148693d0a6198c3d96b77198c197edefc8e330b"
   },
   "mit-game-theory/14-folk-theorem": {
     "title": "无名氏定理：只要足够有耐心，可行且个人理性的支付都能撑住",
-    "hash": "9a49a9c8c5f2dea95002513be59058b78b6a12bdeee0021295fa7f5fc8d9636d"
+    "hash": "0782353df70efc05960bb3321a7459a5b535da0651710d1ed1bfc7d871408602"
   },
   "mit-game-theory/15-implicit-cartels": {
     "title": "隐性卡特尔：让「少生产」自我执行的重复博弈",
-    "hash": "aaec555e87175b4192db2a2c069367acec5f33900bc2b149992931c663cf25de"
+    "hash": "9cd3c6034e696c101493e4de7e10b8d893aecb58d364dce0f2de51061afbdf82"
   },
   "mit-game-theory/16-bayesian-games": {
     "title": "贝叶斯博弈：把「我不知道你是谁」写成自然的一次出牌",
-    "hash": "82c9ba4ec86a6de6603b985597f99664979bd73cb6230e435b73d1ea228d2c93"
+    "hash": "5f351bfb3e4451a3e1e45fd614898345ef493983f034de6ac89cf2961efdb0d2"
   },
   "mit-game-theory/17-bayesian-nash-applications": {
     "title": "贝叶斯纳什均衡的应用：未知需求下的古诺与密封投标拍卖",
-    "hash": "597a55987fd7e4cf1a2cd582d41a5ff13452cc05b67c0e0a3f4fd4966a2d8bb1"
+    "hash": "ca39952ca26d935ea9203a5ae8b3539b9e3fb1d5a46dc6e1049789c7eb1d34a9"
   },
   "mit-game-theory/18-auctions": {
     "title": "拍卖（上）：第二价格为什么说真话，第一价格该压多少",
-    "hash": "412efc708b9e46f5fb2b6a55b56101e3b14d970609598d89e89d770729440e47"
+    "hash": "dd649a64a101c47c794a89855c67b370a25792ebd40b8da27071d16990b6013b"
   },
   "mit-game-theory/19-revenue-equivalence": {
     "title": "收入等价：为什么换一种拍卖规则，拍卖人还是赚同样多",
-    "hash": "0d99b075d5db1e3e87026c3bb107550f8ba46f96c184a4813b4ac458dc730512"
+    "hash": "cc0abd402a378d7271d481074e463d7cb5a2a7cce05971f5ba92673445aa5cd3"
   },
   "mit-game-theory/20-ad-auctions": {
     "title": "广告位拍卖：为什么 GSP 让人压价，VCG 让人说真话",
-    "hash": "1c84cc7e216862a7fb12fe3fba9bd233f3a7f8038633ca6b730265b0be34b09d"
+    "hash": "6c2103a6e0ee9e9c0e930f9ac602f82c14fb5cc7cde374d2e651b852f6559ee1"
   },
   "mit-game-theory/21-perfect-bayesian-equilibrium": {
     "title": "完美贝叶斯均衡：把信念写进均衡的定义",
-    "hash": "aca19494d127007c85f222978c03014a00ef1e162eeb2e24fdf390c33db94862"
+    "hash": "fef74e51b19a7910d1780ea64fdffb283a019c39da7e1628ef02be405615bbb1"
   },
   "mit-game-theory/22-signaling": {
     "title": "信号：把教育当成一张昂贵的证书",
-    "hash": "7781adcbcb60e14040a7bc0d83b4c5ee08b8d4fd101096059e83a84660456cc8"
+    "hash": "da03d2e761717b410ac7a64b2344393952455a44a016139b0f3aac71263d9a6b"
   },
   "mit-game-theory/23-bargaining-incomplete-info": {
     "title": "不完全信息下的讨价还价：为什么交易会拖、会崩",
-    "hash": "e2ebe2b7456ea432be902881b7ec398839a54b9bc4a3f2c6c79ce99827741d00"
+    "hash": "a1ade0f657c852b016fb80bdd9a1a965652e03a786c3a7c3b13b5c753bcc9050"
   },
   "mit-game-theory/24-cheap-talk": {
     "title": "廉价谈话：有利益冲突时，话还能信几分",
-    "hash": "703f890ef782afb3a245b0e8c912ef8bf370f1856f914fc814bee6c21e2995b1"
+    "hash": "9fb01f404a6662c9a5cb0d069992369b424bf6d0a1c9c8172077636b901a80f1"
   },
   "mit-game-theory/25-common-knowledge": {
     "title": "共同知识：为什么一句人人都知道的话仍然能改变结局",
     "hash": "5fe700c0601e75e3a7c703233fafa424c8c4d50311e3aaa2b3f6e4eb435fde63"
-  },
-  "personal-selection/01-articulate-frameworks": {
-    "title": "把话说清楚：三个表达框架",
-    "hash": "727c5f9e8a10ce611441c552430b55a475b340f55fea9504d82c998e23eefaa2"
-  },
-  "personal-selection/01-cli-vs-gui": {
-    "title": "为什么总有人极力推荐命令行而非图形界面",
-    "hash": "072c58116d09d00a2ba60083e1fd4747c8755a52882fc64947ac1f509b7e8575"
-  },
-  "personal-selection/02-jensen-huang-mindset": {
-    "title": "黄仁勋：英伟达从错误中长出来的方法",
-    "hash": "864f2f72c36b159150be398f81d90b07f4bd84a9d535b928ab34d09e02311565"
-  },
-  "personal-selection/03-jensen-huang-cmu-commencement": {
-    "title": "黄仁勋 CMU 毕业演讲：在 AI 时代找到值得投入的工作",
-    "hash": "1839491c2a0e7bdb7e12a73b5e6f5e6d3eff285a33ea22e8f3f011701e490610"
-  },
-  "personal-selection/04-taylor-swift-nyu-commencement": {
-    "title": "Taylor Swift 纽约大学毕业演讲：带着热情与不确定性做选择",
-    "hash": "22f067d42e1d252ad2faf5eafdb246a791178336f6709fce4cb861fec3bb0a04"
-  },
-  "personal-selection/05-math-beyond-proof": {
-    "title": "If math is more than proof, we need to better celebrate the rest of it",
-    "hash": "d1c6d6295c59fe940b1d2e776a8585fa7cb0dbf0b159110cbcf415cf873bfb69"
-  },
-  "personal-selection/06-ai-and-the-future-of-math": {
-    "title": "Is AI the End of Math As We Know It?",
-    "hash": "145ee7b2fcfc7556844ac1139da3e621c4b69f4a31a8d42ace300eafd03aefd0"
-  },
-  "personal-selection/07-how-to-talk-like-a-native-speaker": {
-    "title": "如何说得像母语者：口音、口语与文化习惯",
-    "hash": "5ba5c8b1faa83a92ba09eec70d731a4bdfbab25160a7830baa3f5fe626006ded"
-  },
-  "personal-selection/08-ai-era-mathematics": {
-    "title": "AI 时代的数学：解题变便宜之后，什么更值钱",
-    "hash": "ea93bbd540afbc7cca4b2e0126b8de1c30582aa5c00d5473350c9f7532df67a6"
-  },
-  "personal-selection/09-better-time-to-go-into-math": {
-    "title": "现在是学数学最好的时候",
-    "hash": "afb3c3104128678a194a6f0e7b4072c86c89a695228d8bb933d32dacbc124703"
-  },
-  "personal-selection/11-active-self-education": {
-    "title": "主动自学的五个方法",
-    "hash": "f5b38f81c90052637472d333ab4f468f0a6acd619786d138f6a3d01f9a8f2bbd"
-  },
-  "society-and-reasoning/02-build-it-logic-trap": {
-    "title": "「觉得不好就去建设它」的逻辑陷阱",
-    "hash": "78039d4e4d607c5208c3f25f713ce92ac1d06bfe1ec9f92ef1e8bc5b2c638eee"
-  },
-  "society-and-reasoning/03-undergrads-be-undergrads": {
-    "title": "让本科生做回本科生",
-    "hash": "3eed1391264e844bff0e04f7f7aa5d1c31c2cc9216ab5a1cc1396b3d0ea4fe2c"
-  },
-  "society-and-reasoning/04-french-student-protests": {
-    "title": "法国学生抗议：教育诉求、组织动员与媒体框架",
-    "hash": "38e81b69ca86c971cb828858d6615bfb90f58e4db34f695e93a4a024c5d8a14c"
-  },
-  "society-and-reasoning/05-trauma-narratives-platforms": {
-    "title": "创伤叙事与平台经济：承认、表演和社会问题",
-    "hash": "226c8e41dce56ad24b6a0750792ae699ab1528dcbb3c25e41900a14bffcada13"
-  },
-  "society-and-reasoning/06-advice-for-chinese-undergraduates": {
-    "title": "Chat GPT给中国年轻人的信",
-    "hash": "2510e735f3c10f3a7dc8cc672d04b8a394ed7d047a56c79178853c7b3a032b41"
-  },
-  "society-and-reasoning/07-human-nature": {
-    "title": "人性没你想的那么好，也没那么坏",
-    "hash": "9ea611d030f25a038047f58838777010c2d52e80a6ebcb75b1fcd5d141d4d243"
-  },
-  "society-and-reasoning/08-dopamine-and-curiosity": {
-    "title": "为什么什么都不觉得有趣了",
-    "hash": "1baa830cbc5e54afd9985a399ccdfdb98e3f0ca225e9cc79c7b4bb93c676e9e3"
-  },
-  "society-and-reasoning/11-self-narrative-and-action": {
-    "title": "逢人就追求深度表达，本质是迷恋自我叙事",
-    "hash": "e16685e3c069a3acbd55c6d60ab5967a483b798d860b7c91953f0868d7b9abe4"
-  },
-  "society-and-reasoning/12-post-ai-era-question": {
-    "title": "后 AI 时代最重要的问题",
-    "hash": "74c607a3804fbfcdd4320ba35d1c48a24287d114344c91b9bb0c89a4e04ec849"
   },
   "llm-knowledge-base/01-karpathy-llm-wiki": {
     "title": "Karpathy 的 LLM 知识库：让模型维护一份 Markdown wiki",
@@ -694,34 +1090,6 @@
   "llm-knowledge-base/03-ai-workflow-hacks": {
     "title": "把 AI 用成工作流：十一个常见问题",
     "hash": "3a5f34aab0fcf728473084764092c2a89fd2861a4908d8210112377eb100b006"
-  },
-  "agent-engineering/01-skill-authoring": {
-    "title": "Skill 写作：让指令短、准、可验证",
-    "hash": "9a378e488017d5dc036f7f73d2684682cee3c8048d3a5591dbbcf999ed3d1fd2"
-  },
-  "agent-engineering/02-codex-agent-loop": {
-    "title": "拆解 Codex 的 Agent 循环：prompt、缓存与压缩",
-    "hash": "fbbc144fa4e60d8bc83f41df89bf91be7cd494b0b5490a5b4b19c745a59e2300"
-  },
-  "agent-engineering/03-super-agent-system-design": {
-    "title": "Super-agent 系统设计：连续交互、并发任务与持久运行",
-    "hash": "ca050c6df21deedee1e5ca23b6774a5a10a6ca8d4f168c3add11156a0d08e8c1"
-  },
-  "agent-engineering/01-image-prompting": {
-    "title": "图像提示与编辑：把需求写成可验收的规格",
-    "hash": "d8ff8908885ee9ca3d8edcebda0378dff12a732902a1e23da37a1d57195c2b3d"
-  },
-  "agent-engineering/02-transparent-assets": {
-    "title": "透明素材：生成真 alpha 通道，再验证与复用",
-    "hash": "54ac2361d08f4486b24a5e0cfc9bc66ebf16b58d36b608d733e14abad7453c3f"
-  },
-  "agent-engineering/03-new-full-stack-designer": {
-    "title": "全栈设计师：原型比文档更快说服人",
-    "hash": "36aeb87b44daf8147694cad3c80f41c43f7566028ae354129d87b8ed606677df"
-  },
-  "agent-engineering/10-claude-code-practical-workflow": {
-    "title": "Claude Code 实操：从一次对话到可重复的工作流",
-    "hash": "7d482845571b68878c64f4ca139f9d74046de58a163a987032930ec4e6dcf9a9"
   },
   "llm-principles/01-attention-kv-cache": {
     "title": "注意力与 KV Cache：从逐词生成到上下文管理",
@@ -741,39 +1109,39 @@
   },
   "mit-discrete-applied-mathematics/01-pigeonhole-principle": {
     "title": "鸽巢原理：抽屉、碰撞与证明的写法",
-    "hash": "c1e4e24845ad0feb449c4f7a0dc48bc8cd2a5fbe2bf3e5ac75e46b0799450c9d"
+    "hash": "1ee09ef08fe109d54d7e94e9f80b26e53c5d650465345c165f577ac09e4b6c92"
   },
   "mit-discrete-applied-mathematics/02-independence-conditioning": {
     "title": "条件概率、独立性与期望：从贝叶斯到骰子悖论",
-    "hash": "b3c41023b1fc1f5d9e858a2c0aec02762de4cd85fee5489da95216380febc5e1"
+    "hash": "4ece9f09ccf47cf5b58ddde436c07cceb8ce38cb7b9c0c06c61e5c67dc4e78fb"
   },
   "mit-discrete-applied-mathematics/03-inclusion-exclusion": {
     "title": "容斥原理：从错排到 1/e",
-    "hash": "f6d409ac8681466fa32604eaccc48d353257832710214b46873334c45b545ca9"
+    "hash": "225603010f434f81d15422d3242ef1c38973af78c66ed7933d109b22a6db0166"
   },
   "mit-discrete-applied-mathematics/04-counting-catalan": {
     "title": "计数：二项式系数、双射与卡特兰数",
-    "hash": "1a516f2e3bc2ae740ef9aae3c3bded2a2645c7447a3893f9c915307cc1260676"
+    "hash": "9c76975ee917a0131f6f063e4cb4b20b7eb698ee8b17f84c75bdd19737ac5d2c"
   },
   "mit-discrete-applied-mathematics/05-generating-functions": {
     "title": "生成函数：从凯莱树定理到求和的机械化",
-    "hash": "9f1694cfa95e6e55dea993fd091928ee8588fcf690922d34fa7b2434f4509d4a"
+    "hash": "9ed754eb0c1eba3ebddbb68a2ef3fc58cdfc661ede6048ed0ac6e24c930c40fd"
   },
   "mit-discrete-applied-mathematics/06-fibonacci-generating-functions": {
     "title": "生成函数、Fibonacci 数与 Pascal 三角形",
-    "hash": "ec7b05883e0e11a0d33879ac83b7baa120b272411e2e896274650e38922eddef"
+    "hash": "96a1f0910b9e1a214a24d8fb6b811252ee2c602c64b764af6ade3343813560b9"
   },
   "mit-discrete-applied-mathematics/07-catalan-generating-function": {
     "title": "Catalan 数的生成函数",
-    "hash": "fe51b51c5396ff675cae70ea27a422428078fc906ed587a114f1ea544b9f9ff6"
+    "hash": "a0828437195d365974e70ba6d41d58278aed53703d7aab3ba8d3e64ec108a374"
   },
   "mit-discrete-applied-mathematics/08-tail-bounds": {
     "title": "尾界、大数定律与概率方法",
-    "hash": "7636d25cfa3b03b7ae461e5ead371ceb3e98a988849b14c972f5f3b1adfca804"
+    "hash": "009e1f78266988f6896c7b2413f919d21a126129dfab4ebe8e8dafb488511469"
   },
   "mit-discrete-applied-mathematics/09-chernoff-bounds": {
     "title": "Chernoff 界：用指数矩控制偏差",
-    "hash": "2be232689fe1c3237a39ca8abaaf699ed8242e69845a6f36352224f2394ad3a1"
+    "hash": "241f43f09295c1b6b171732ae33644f366ace69f9b18d85b9182438df6ca8cd1"
   },
   "mit-discrete-applied-mathematics/10-modular-arithmetic": {
     "title": "同余、欧几里得算法与中国剩余定理",
@@ -781,11 +1149,11 @@
   },
   "mit-discrete-applied-mathematics/11-group-theory": {
     "title": "群、Lagrange 定理与费马小定理",
-    "hash": "601d7f827ae39206a273e7cd137a260662c0efd9b86b68b969616f034a6b27a1"
+    "hash": "677f127cc55a6e9557bdaddc0bcf9b98fdb72c6ab4f54d8e56c2e1f38df83afe"
   },
   "mit-discrete-applied-mathematics/12-linear-programming": {
     "title": "线性规划入门：建模、标准形与对偶",
-    "hash": "be2a49c18b99c10b4e6d3beb17745c65e19aa8d796d966e34bc8a84625bc24cb"
+    "hash": "44b5caaf428bf47dc7e3b1e0cdebb804f058e7ea12d17e7be2eddeae28928599"
   },
   "mit-discrete-applied-mathematics/13-duality-complementary-slackness": {
     "title": "一般线性规划的对偶与互补松弛",
@@ -793,7 +1161,7 @@
   },
   "mit-discrete-applied-mathematics/14-zero-sum-games": {
     "title": "零和博弈、混合策略与极小极大定理",
-    "hash": "293493b1407ac2c9e1a192afe3a276b52df3755aafa4a4ffadad97e414494af8"
+    "hash": "c6ebc8d836876760db00c015d914bb1e2c7bd66de9ca0e9ad4e6002bf3c4982f"
   },
   "mit-discrete-applied-mathematics/15-max-flow-min-cut": {
     "title": "最大流最小割：对偶与增广路径",
@@ -801,87 +1169,87 @@
   },
   "mit-discrete-applied-mathematics/16-source-coding-entropy": {
     "title": "数据压缩与 Shannon 无噪声编码定理",
-    "hash": "7ba91abc372c8f45d7f8be9a42d44bef098a0f4e3ca69e01ac432bed14e7a5bf"
+    "hash": "9d22f5138b21fd93b9a3c12b0b23d4b402aca55cce0942c60c5e4232900779ba"
   },
   "mit-discrete-applied-mathematics/17-huffman-coding": {
     "title": "Huffman 编码：交换论证与最优前缀码",
-    "hash": "f821150cc2120195cc6c984c259181f1b63115829d37f32a32b7b26b4096e54f"
+    "hash": "37398f46fde61ce225e4f9cc6eaea4f183fc842fb0afa1b330a7ef5c37716664"
   },
   "mit-discrete-applied-mathematics/18-noisy-channel-coding": {
     "title": "噪声信道与 Shannon 编码定理",
-    "hash": "0b297979d802e279bb7a580db3d8b079ff364b285e9793db1e6613cc17302a52"
+    "hash": "a88124d5e4b879410f5880629ca13823ded080aaef476faad15b26f527725ab0"
   },
   "mit-discrete-applied-mathematics/19-hamming-codes": {
     "title": "线性码与 Hamming 码：从维恩图到综合解码",
-    "hash": "7dc7e61f3885f79655f66b4213c17b9b4065a3848cd066f6641c6efaad891c8c"
+    "hash": "7c6c17ea0d78991ef9f14e336e1a4074335c7e3fcb4f2735214111a7b0f7893e"
   },
   "mit-discrete-applied-mathematics/20-reed-solomon": {
     "title": "Reed–Solomon 码：多项式求值与错误定位",
-    "hash": "574c6fa7ba6f92248f53c163e449d74295bb4576346070cf9b24019a4baa1684"
+    "hash": "613a717389e8d8521a05cef604bfed5c04ff8b498cb0a45c622cba44f13da9a8"
   },
   "mit-real-analysis/01-real-numbers": {
     "title": "实数的起点：从介值定理到有序域",
-    "hash": "8ae004881aca2913d6eca02e9729e2eeedebc97d019dbc75ddd9db02b61d7439"
+    "hash": "6f4b7ea9dbdeebfa4671d61b31e8f8bb2e175e780a0056977f50b93388977188"
   },
   "mit-real-analysis/02-completeness": {
     "title": "完备性：最小上界与 √2 的存在",
-    "hash": "ead6c684777943a2c33ec2b36fd302104cddac2646d4f36c62464d47d710213e"
+    "hash": "59ec14d00d951e164b08a443a69f04cdeb190a1da95edad072cd0005cbcb8272"
   },
   "mit-real-analysis/03-writing-proofs": {
     "title": "怎样写证明：上确界、√2 与阿基米德性质",
-    "hash": "abb13936c660efdb637940eac023bc29cdfc574a3e7578b6d72473d80d4ac779"
+    "hash": "03c7ef8c0b586b3d51a62a4fbf9dca4fdbfe3ed5049196ff90f4746cad8707d9"
   },
   "mit-real-analysis/04-sequences-convergence": {
     "title": "数列与收敛：ε-N 定义、四则运算与子列",
-    "hash": "3f43b94f7afae1a6aa282f83ad04fb27dad29cc17dbd49877d887c568329d49a"
+    "hash": "c97b8e7386ac7eae6ccd0c07d613c2b68ccea5ab541f8bffcf26f9037e7fe691"
   },
   "mit-real-analysis/05-monotone-convergence": {
     "title": "单调收敛定理：有界加单调就够了",
-    "hash": "ddc1b82f45f147edb9e08f6f466f573681adfc28dd747d50c47f5753464f5786"
+    "hash": "b00591eeb903b63331cc6dd52d27fde2252cdabf77f7aa8066370f0f4b12822c"
   },
   "mit-real-analysis/06-cauchy-convergence": {
     "title": "柯西收敛定理：不用猜极限也能证明存在",
-    "hash": "892e4a36a296274b435606f1d0bcef47338cbba590295ba0584080eba16764e6"
+    "hash": "2d28f2dd06125ebc030d3e212fadfb6d174fac46cc467b8b6885fc6705c14bf9"
   },
   "mit-real-analysis/07-subsequences-and-series": {
     "title": "Bolzano–Weierstrass 定理与级数入门",
-    "hash": "0c6f3c9702d20f90da1167ceb92a22dad7e6f5661de3c2a12d59c4d4f47b68a8"
+    "hash": "69ddcb37cb411c01a5c5e10f5ab2679c43aade2f63f066d77b14b4205fdd8b32"
   },
   "mit-real-analysis/08-series-tests-power-series": {
     "title": "级数判别法：比较、比值、根值与幂级数",
-    "hash": "f7c76fa9e9928d85ba9bbc8dc2f6248f19d34ccd4605a7847ce9d9dadb6b41dc"
+    "hash": "8728ce426a17e40d4081ca49e41c3d157f559b29540f468a1ca0619226530590"
   },
   "mit-real-analysis/09-limsup-continuity": {
     "title": "limsup、收敛半径与连续函数",
-    "hash": "79c9cc94279a0ad1885a4858cb9ec495c32b1ed4e5504ab35fbdcc8f4ca53e06"
+    "hash": "7e0f31c9f2b82d52d83d6a99d085174c5f380fecad54a5a83b955c8806833131"
   },
   "mit-real-analysis/10-exponential-product": {
     "title": "级数乘积、指数加法公式与处处不连续的函数",
-    "hash": "ae072b33a9a699fe80f30554559325d16be5ba01e0a9c3a7f80d75630f93785a"
+    "hash": "a177c0fa3fdb9e24ea2f26b7b8ea187b04e61e8093f4d807942ed9c594628a44"
   },
   "mit-real-analysis/11-value-theorems-metric-spaces": {
     "title": "极值定理、介值定理与度量空间",
-    "hash": "63eeb675996224484d7284fd6051e26683be27ea7368de4b3eb923bbbd447bdd"
+    "hash": "4bd262c614d375b800022ca71e68b4ac98e05ac4156cc2ae949d1f1234149ec6"
   },
   "mit-real-analysis/12-midterm-review": {
     "title": "期中复习：从完备性到幂级数",
-    "hash": "f62251fa958b184069038ded513e6bcc171fa81faf7b8c64a9d85dadf04e39f2"
+    "hash": "e84a7255370a9b75d8ab3075276ba65b8c114216b64c0a6610e53bd2e23d3be9"
   },
   "mit-real-analysis/13-metric-convergence-sets": {
     "title": "度量空间：哪些结论能搬离实数轴",
-    "hash": "048e18e3c947a29f73eb6457f762c77b2f12ea88882837d056c8af719867912a"
+    "hash": "69ca8978b6a270d421c63d89e2df105be7d1d878e63d4e0a395973ce3dd9db27"
   },
   "mit-real-analysis/14-closed-sets-compactness": {
     "title": "闭集、开覆盖与紧性",
-    "hash": "f5052a5f803d455b999e77f9d1732ede73c2fc8c48261ab3131917e6eaee8692"
+    "hash": "7d10b1d11c45f1de64a296ce0c73cfc782fc56d0c745e0333c35c9cf02a9e961"
   },
   "mit-real-analysis/15-sequential-compactness": {
     "title": "紧性如何恢复 Bolzano–Weierstrass 定理",
-    "hash": "4f0a5ac781e2df89c1988d814e0cf0cb089270220899c7a8b6b69653233fb315"
+    "hash": "7744e8863029e23829dc20d532d0fd661d53c3c6d81f4a4e33c90d337f2f03ee"
   },
   "mit-real-analysis/16-derivatives-rules": {
     "title": "导数：从差商到链式法则",
-    "hash": "e387cd3d805b68ae6741a211b6c57f085a5e43c0162deb59792382ff7dae9f78"
+    "hash": "600f39a4a668bcbb631ea767b1eb6f86196cb5e90c01b69e4ab22aa6d521a7b8"
   },
   "mit-real-analysis/17-mean-value-taylor": {
     "title": "Rolle、中值定理与 Taylor 展开：把导数变成估计",
@@ -889,35 +1257,35 @@
   },
   "mit-real-analysis/18-taylor-riemann": {
     "title": "Taylor 余项与 Riemann 积分：从近似到面积",
-    "hash": "dae23b35799d35cfcccdb9730be22f29031000f5102f4559203cee3dec59bbfc"
+    "hash": "fb6b524cbc5716cfd45595e806e1f6778e1c561f5b92232d75f4df155c63057c"
   },
   "mit-real-analysis/19-integrable-functions": {
     "title": "哪些函数可积：判据、一致连续与连续函数",
-    "hash": "ccd5f3497c139de3c3e6a0a67184b9b9d8570b02bf4a2c4dc8b0f2238d9d2faf"
+    "hash": "5a29897b7922edc9e37e0e11593361a9f297027f9e715b57ec85bcb5cef6b725"
   },
   "mit-real-analysis/20-fundamental-theorem": {
     "title": "微积分基本定理：把积分变成求原函数",
-    "hash": "486fa31bf9c775ccf79a03106f6e10a23a6fb3820277a40adcd5a86432e13561"
+    "hash": "5a8ce370868bcf437e026f201335989877c4c722172ef4d6e451855752d7ae9c"
   },
   "mit-real-analysis/21-uniform-convergence": {
     "title": "弧长、逐点收敛与一致收敛",
-    "hash": "14533b849d0f016cd4f741cbc187acad0da464f5560a15a04436cbf7c4f7570c"
+    "hash": "6635ead6a2da5620988af2255f6c2469bd82868702cb6b8e6ea7f61e6f1997b3"
   },
   "mit-real-analysis/22-uniform-limits-integrals": {
     "title": "一致极限：连续性的保持、完备性与积分交换",
-    "hash": "147a581b2af09f54406bb2be8ec2941170dfae806a7856555b470029260290cf"
+    "hash": "5585e0c2f1454bfef3b5080d0b8faa1037bd7bfbb0fbe1cd5904466368d2c432"
   },
   "mit-real-analysis/23-power-series-odes": {
     "title": "逐项求导、逐项积分与常微分方程",
-    "hash": "fc289cfd866662b29b05b16f339ed00f429a790812fc6258fa6ba6d9f999428a"
+    "hash": "3517209f41b723cc16f550495d8bcfb77f727d5eaaaf250c6c5c2141283814cf"
   },
   "mit-real-analysis/24-picard-lindelof": {
     "title": "Picard–Lindelöf 定理：把微分方程变成不动点",
-    "hash": "508812ba4beed3e43ee7f38aaed1e5dcf041127db55dad7021b5001c0a65dfc9"
+    "hash": "1022e03788eae1276c54445a5610398540a1c8a37019dd0dbe0140471e2a0057"
   },
   "mit-real-analysis/25-final-review": {
     "title": "Picard–Lindelöf 的收尾：连通性、唯一性与爆破",
-    "hash": "e810308e0aa49b229452962dee92fb8bc947fc87292361903db99a72ca4f6370"
+    "hash": "78936c9eb349ee67c417350b492f2ee69b2f9789e3a005d9a5ae2afc926832ff"
   },
   "cpp-programming-course/01-intro-and-tools": {
     "title": "第 1 章：开发工具链与第一个 C++ 程序",
@@ -1083,46 +1451,6 @@
     "title": "密钥、代码风格与依赖：.env、Ruff 与 uv",
     "hash": "f40089a2b30b4be46dc51270a7f77810e188f220ad3da1d674ae639bcc86e74b"
   },
-  "english-news-reading/01-us-tech-stocks-ai-spending": {
-    "title": "美科技股下跌与 AI 投资 雅思精读",
-    "hash": "10fea7c10aafe51143b8043c7c9cd097fdd1d2dbf372f88fb0655845dd33d0b8"
-  },
-  "english-news-reading/02-marco-rubio-peace-diplomacy": {
-    "title": "卢比奥手握和平筹码却选择不用 雅思精读",
-    "hash": "0b2c1a33f93698457544d13d96dfd6727e3055d7495939f4eb8b99654ece26f2"
-  },
-  "english-news-reading/03-guardian-view-global-inequality": {
-    "title": "极端财富如何威胁民主 雅思精读",
-    "hash": "f1e14235f0de85b131a1dac230623e857841733f4ad4eb9f1227368589679d92"
-  },
-  "english-news-reading/04-ai-hiring-tools-discrimination": {
-    "title": "AI 招聘工具与算法歧视 雅思精读",
-    "hash": "34e6486bc7e4128c6c9616390f33493d98a452f1a9c54a0b60bd707f98227ea0"
-  },
-  "english-news-reading/05-la-lakers-private-equity": {
-    "title": "湖人队如何变成私募基金的一笔押注 雅思精读",
-    "hash": "03da24d39d6d08f8c91fb495f1f13808e89f14e3741a3a75b04cc0bc7783915b"
-  },
-  "english-news-reading/06-new-start-after-60-grocer": {
-    "title": "六十岁重新开始：他成了蔬果采购员 雅思精读",
-    "hash": "ef1abb3c11f390bc8762cd7975e179e7d78f00f00130f828a46c8c9f56f5221a"
-  },
-  "english-news-reading/07-dolly-parton-best-recordings": {
-    "title": "多莉·帕顿十首代表作 雅思精读",
-    "hash": "c8960037a62bd2e361e12e0f50c30d11d5eff1626f8b78d930a2f531423c5804"
-  },
-  "english-news-reading/08-planetary-boundaries-breached": {
-    "title": "行星边界被大规模突破 雅思精读",
-    "hash": "39e829ef2c88e489807072e572b352b2a36144fbbd03a7d0dda0b18be4ff71ff"
-  },
-  "english-news-reading/09-paris-pickpocketing-clan-sentenced": {
-    "title": "巴黎扒窃团伙头目被判八年 雅思精读",
-    "hash": "ec8d19b96d9bc1ed2937a78ab68b18f9ed1c346355daf7047e30833a3629ca7e"
-  },
-  "english-news-reading/10-energy-of-thought": {
-    "title": "心智模型为何要考虑大脑代谢",
-    "hash": "ffeff964d7ac96083731b05fb97ded8300801a84161bd9bc8a5648fa0853e9a2"
-  },
   "mit-linear-algebra/00-interview-teaching": {
     "title": "Strang 谈教学：把数学讲成人能想明白的东西",
     "hash": "2f2f7e24c537aad9a1f78eef5484ea550bbed07a7135d8ef2fac296f5fc76d38"
@@ -1133,7 +1461,7 @@
   },
   "mit-linear-algebra/02-elimination": {
     "title": "消元法：从方程组到上三角矩阵",
-    "hash": "c005814e421fbe69efa0217297d1a6ab65ce3c748b231c9e6cea43fed30b543a"
+    "hash": "72eae2a0c2b1a1a70f0aaef3656649f6b5c207798c570f9f0502c78f400bdf03"
   },
   "mit-linear-algebra/03-multiplication-and-inverses": {
     "title": "矩阵乘法与逆矩阵：五种算法与 Gauss-Jordan",
@@ -1141,11 +1469,11 @@
   },
   "mit-linear-algebra/04-lu-factorization": {
     "title": "A = LU：把消元写成一次分解",
-    "hash": "c2d92bc033212e998d3c3935fb3db7bd6ecf0f7d82ea503949bb3db3c36114b3"
+    "hash": "6eabfdb2c29b4a1c350a557455a97d93bdbbac382eb233627ceb7526f3586091"
   },
   "mit-linear-algebra/05-transposes-permutations-spaces": {
     "title": "转置、排列与向量空间 R^n",
-    "hash": "85ba4caf9559f129c8366c3af640e18249785d4c8e564d8ae687ce6348878f41"
+    "hash": "6ae277e272d1d1485ab8a03c7c56784c1c1598c43ae248f57e6dc7e4d0aeffbc"
   },
   "mit-linear-algebra/06-column-space-nullspace": {
     "title": "列空间与零空间：矩阵产生的两个子空间",
@@ -1153,11 +1481,11 @@
   },
   "mit-linear-algebra/07-ax-equals-zero": {
     "title": "解 Ax = 0：主元变量、自由变量与特殊解",
-    "hash": "a5449cb42c354f8083a730998a6e235ab011a91fa74180a4abe935825e8daab2"
+    "hash": "b115ea1b678d5f9dc9ebb172855e9efbf52ab6480e918c618d94b53a3b9d88b8"
   },
   "mit-linear-algebra/08-ax-equals-b": {
     "title": "解 Ax = b：特解加零空间，以及秩决定一切",
-    "hash": "85c68b071749bd488c2e3f319df443a36092014763555b47cfbe50b0b097ad6c"
+    "hash": "6c9a9516084cb4dd1ccd4cf1813b8ba2fbcff903123b44d01599bd0f82a1bed6"
   },
   "mit-linear-algebra/09-independence-basis-dimension": {
     "title": "线性无关、基与维数",
@@ -1173,7 +1501,7 @@
   },
   "mit-linear-algebra/12-graphs-networks-incidence": {
     "title": "图、网络与关联矩阵",
-    "hash": "c4662a03ac38b11ec27ecbda7a7895df9aa3e48689e7b0e20e46c25545248eb0"
+    "hash": "5e84046b3c3002bb24ab29b827e14c631e4bc5308d4d466f4fc8ecdfa444dcab"
   },
   "mit-linear-algebra/13-quiz-1-review": {
     "title": "第一次测验复习：按题型整理",
@@ -1185,11 +1513,11 @@
   },
   "mit-linear-algebra/15-projections": {
     "title": "投影到子空间",
-    "hash": "1ea46f1606eed44cf6e143a405884ec10ab7158239300bb8b5e59b8b9c178bc2"
+    "hash": "c3bb9d1189a8927b8c5579f01effdf319f729baba9c5d88dfe946ee3328a5244"
   },
   "mit-linear-algebra/16-least-squares": {
     "title": "投影矩阵与最小二乘",
-    "hash": "9650debabee33be2f04e750f784a650f1e81d3824e4c373509dcc34c2ac3305c"
+    "hash": "d7617fcb903fc0e2e2bd03a3f89573fa5e092010ed48151712fba250e2a391b5"
   },
   "mit-linear-algebra/17-gram-schmidt": {
     "title": "正交矩阵与 Gram-Schmidt",
@@ -1197,15 +1525,15 @@
   },
   "mit-linear-algebra/18-determinant-properties": {
     "title": "行列式的性质：用三条公理推出整个理论",
-    "hash": "36b64b9bb4c7e740dbd82c4df95882e824a3828623343e3518044fcffb65b61f"
+    "hash": "48493323ce36d77b87483f29e81ef6669f27efc6b1f10258c88a1d8580ea47c0"
   },
   "mit-linear-algebra/19-determinant-formulas": {
     "title": "行列式的显式公式：大公式与代数余子式",
-    "hash": "bbee45b2ada2c118c878a0b15e9379b29be69f806661e993fa11e18234a4e7e9"
+    "hash": "df42f72814c694b32d0fdf0aa98e375ba417c6625b3d9c734435626cacb2cac6"
   },
   "mit-linear-algebra/20-cramers-rule": {
     "title": "行列式的三个应用：逆矩阵、Cramer 法则与体积",
-    "hash": "b7e1f99e57fc25ab24fe714f3f7047ba52f9f2a17e152886078c60b61c2d247c"
+    "hash": "b81d287a098cc28305bc251b53aa60a6c79f77f96c6f63f4037d6aa1f35842df"
   },
   "mit-linear-algebra/21-eigenvalues": {
     "title": "特征值与特征向量：矩阵作用下方向不变的向量",
@@ -1213,11 +1541,11 @@
   },
   "mit-linear-algebra/22-diagonalization": {
     "title": "对角化与矩阵的幂：把演化拆成互不干扰的方向",
-    "hash": "9bbcdd6c7f545beb2e882a68da597e940f901fddfde4cd5f2a08126b24f9f8c6"
+    "hash": "18e70601bf90a105a18e6298b9b5321d30faf7a3f5a050e05d2be6637a75b86d"
   },
   "mit-linear-algebra/23-differential-equations": {
     "title": "微分方程与矩阵指数 e^{At}",
-    "hash": "6b75b40bae46b2c7a0cf886e62ba50752765905fcaf3a60fefdc68c645323a8f"
+    "hash": "67e05dea17c0ae14673c3cb2f935c1c5665b31f99231bdc93645f4f8758cae9c"
   },
   "mit-linear-algebra/24-markov-fourier": {
     "title": "Markov 矩阵与傅里叶级数：特征值的两个应用",
@@ -1225,27 +1553,27 @@
   },
   "mit-linear-algebra/24-quiz-2-review": {
     "title": "第二次测验复习：按题型串起正交、行列式与特征值",
-    "hash": "c1b01c11fd0f2c191b7a4f087172de1c791b3bf6cbc85783abf8e77fa119f94f"
+    "hash": "668520b8868862599967173856a77248260b4480e847c1f795d045007a75d492"
   },
   "mit-linear-algebra/25-symmetric-positive-definite": {
     "title": "对称矩阵与正定性：谱定理和三个等价判据",
-    "hash": "69ca8d5ab62b998500bf888e62aa7a5350ffe57418deb96516e43e5a03b6b582"
+    "hash": "da6518f8a49d7a2911d8055f00173f1c3ed5289b25269143e76f9ac69ac06178"
   },
   "mit-linear-algebra/26-complex-fft": {
     "title": "复矩阵与快速傅里叶变换：从 Hermitian 到 FFT",
-    "hash": "b35ea36ad2c4c272c2723607eaf03d982cd495dcca76bbaa3abf0e5a5804ca34"
+    "hash": "ac886f5f2507e607fa5ad609e8cc38e6f59489e3f1ab3eb3f2b86ca3a6cbffda"
   },
   "mit-linear-algebra/27-positive-definite-minima": {
     "title": "正定矩阵与极小值：四个判据与一个碗",
-    "hash": "591e9fd5b4152934b093e3c12eb6fbe4c91dabd2f904f800468bec2945371ff7"
+    "hash": "d2a481c64c94ed65ad29f143de5453fe342265d7f58db45d8c6fb7cf328b5cff"
   },
   "mit-linear-algebra/28-similar-jordan": {
     "title": "相似矩阵与 Jordan 形：同一特征值下的不同家族",
-    "hash": "7414aabf6b0fce9104b4df44dc42e58710e551b79bb887d4838d6898cfa2760e"
+    "hash": "ddbba5f6c76cd1a6fae5e6aaf1a3d07f53fdba0ac0bbb3958b1848792def8b92"
   },
   "mit-linear-algebra/29-svd": {
     "title": "奇异值分解：给四个子空间同时选对基",
-    "hash": "3234945634a6bf4f5b68d9befa6f34c9dc0858fb01f09b8d93695986e7a58713"
+    "hash": "5a9118cf0e9cf8a98b705aafe32f60922ab982a4921a92afa9e4c3b4051973da"
   },
   "mit-linear-algebra/30-linear-transformations": {
     "title": "线性变换与它的矩阵：先有变换，后有坐标",
@@ -1257,15 +1585,15 @@
   },
   "mit-linear-algebra/32-quiz-3-review": {
     "title": "第三次测验复习：按题型整理的特征值专题",
-    "hash": "57cff0d5e1048ca1474f69b55eef033a4234e12fbcdbc11a3db96f454c8c7061"
+    "hash": "c0b275207e8cb1feea3cdd7bfc30d99258dd4392d6b5d35330d7e058625388bb"
   },
   "mit-linear-algebra/33-pseudoinverse": {
     "title": "左逆、右逆与伪逆：按秩分类的四种「求逆」",
-    "hash": "175ad6f6027c58c73e64f8a8b7ccc80026e8d9f0b72c50fe5c52a71e9e394d49"
+    "hash": "4007dc94f96fc9baf25ca3db764b1c08df2b8e3bb1860f102facec80a3eaa3eb"
   },
   "mit-linear-algebra/34-final-review": {
     "title": "期末总复习：用六道旧题串起整门课",
-    "hash": "f3058f3a6673a3731feefe827535c37eb235fce76bd42c7da02ae1c975881c24"
+    "hash": "222e74c8b0d7d235ca65deea48a1a1fd743a8a9921841b55daedd385f4b5f153"
   },
   "cmu-ai-agents/01-what-is-an-agent": {
     "title": "什么是 AI Agent：把一个模型放进循环里",
@@ -1322,269 +1650,5 @@
   "cmu-ai-agents/14-openhands-lessons": {
     "title": "从 OpenHands 学到的：单 agent、技能、界面与自动化",
     "hash": "a497c1b5be096a63d9243cfe8025c6b486595c494df64cd441772ef62c4de041"
-  },
-  "vibe-coding/01-the-loop": {
-    "title": "从零到上线：用 AI 做一个能收款的 SaaS",
-    "hash": "edbbb0ae1240c8ae3df7764aae7187e963596559a4434d5a4891875bcc43b491"
-  },
-  "vibe-coding/02-my-ai-workflow": {
-    "title": "用 AI 稳定交付：五步流程与三条不能省的原则",
-    "hash": "1bd7d73d350f2eb5386ec8fdd88c5cf584e19b4eec7ab28a0df11292664191ff"
-  },
-  "vibe-coding/03-saas-ai-workflow": {
-    "title": "用 AI 交付一个完整 SaaS：从规划、界面、后端到自动排错",
-    "hash": "1b7925ffd10965bf1d2a2125ee52619b55cd40701f600c537ada2da91c383d18"
-  },
-  "vibe-coding/04-ai-mobile-apps": {
-    "title": "用 AI 做 iOS 与 Android 应用：计划、云端模拟器与代理自测",
-    "hash": "a16b5c75b8eb208ca5a53732370bf1835e17c81351d803cbf65bd5bd14f82058"
-  },
-  "vibe-coding/01-git-github-practical-guide": {
-    "title": "Git 与 GitHub 实战：从本地仓库到开源协作",
-    "hash": "e11ffe9ad577c4b8f231d6edc73b58deb9be27ca633681fc59bbfff3a9304647"
-  },
-  "campus-basic-physics/01-kinematics": {
-    "title": "质点运动学",
-    "hash": "072f2f06fbcf903bea72b893431587c7c81e5882d810b4f20292e8f3a7b9e04b"
-  },
-  "campus-basic-physics/02-newtonian-dynamics": {
-    "title": "牛顿运动定律与质点动力学",
-    "hash": "635f7e3a721ec626036b899f91145a07f30ade627fc2efc1ea0b92c04f56e36b"
-  },
-  "campus-basic-physics/03-momentum-and-angular-momentum": {
-    "title": "动量与角动量",
-    "hash": "577bf1c7802d645b4c949448e9ba67904fbc6bd5517a3cb489accf417f8c4304"
-  },
-  "campus-basic-physics/04-work-and-energy": {
-    "title": "功与能",
-    "hash": "062cfdca1361248ae888a2221ff19af29577b016b928a8f7de6b2ef61085cf9d"
-  },
-  "campus-basic-physics/05-rigid-body-mechanics": {
-    "title": "刚体力学",
-    "hash": "51741b5ecdb9d1487ad8f473a914ab4ef3a887b519fd02dddce6dc8c72d188c3"
-  },
-  "campus-basic-physics/06-oscillations": {
-    "title": "机械振动",
-    "hash": "c606bdff9228775221485033839d2316ee7bad16b525cc1f916d3765f87e7ec1"
-  },
-  "campus-basic-physics/07-mechanical-waves": {
-    "title": "机械波",
-    "hash": "e04aaa5a0598b3854266edf3b057d770969c8efb05fcfcf8684e52e24e77740f"
-  },
-  "campus-basic-physics/22-interference": {
-    "title": "光的干涉",
-    "hash": "8d10de132551c07f24b2c9abc4c7faca5dea13616fbca1923f7d4c201a378370"
-  },
-  "campus-basic-physics/23-diffraction": {
-    "title": "光的衍射",
-    "hash": "c71dac88d7ed0a31dad046f2eac964b16192b986abe39fbb6d04fdb68f90faae"
-  },
-  "campus-basic-physics/homework-01": {
-    "title": "第 1 次作业（质点运动学）",
-    "hash": "e5a57881ce8fd795ca36761b4e80627aed012fcdb971ea1723daef10035c9b4e"
-  },
-  "campus-basic-physics/homework-02": {
-    "title": "第 2 次作业（质点动力学）",
-    "hash": "21ff804ce0a4699ab998b6851d809802d071610e2aeeeb16525228649102cad3"
-  },
-  "campus-basic-physics/homework-03": {
-    "title": "第 3 次作业（动量与角动量）",
-    "hash": "7a96faa95271c33bbb5df59e620b5c9aa5a717c82bb01aee36a8b8cc537a8260"
-  },
-  "campus-basic-physics/homework-04": {
-    "title": "第 4 次作业（功和能）",
-    "hash": "f661e41984d0f5b38e0b13741c29ca3326a684663465584cb427cac8d93b7201"
-  },
-  "campus-basic-physics/homework-05": {
-    "title": "第 5 次作业（刚体力学）",
-    "hash": "06e4ac45355c4bfe2ef8c1a300c22324dff604c45c78c80d9cea4807c1b83508"
-  },
-  "campus-basic-physics/homework-06": {
-    "title": "第 6 次作业（机械振动）",
-    "hash": "b1baf899bfd942ca4d59f55ca2a807a9e16ee7f0dad127790328efbe40680fa1"
-  },
-  "campus-basic-physics/homework-07": {
-    "title": "第 7 次作业（机械波）",
-    "hash": "cb4192798d891d1b0eabd2ac9c1c4f2fe370d2f9951eea03326ecc8d9a94d842"
-  },
-  "campus-basic-physics/homework-08": {
-    "title": "第 8 次作业（光的干涉）",
-    "hash": "0f8d2fe3805be54641639431ac8623ec9d653774fea0ba198523d6ce37e2f897"
-  },
-  "campus-basic-physics/homework-09": {
-    "title": "第 9 次作业（光的衍射）",
-    "hash": "0847224f425dd0c96ec1684c2c759b6eae63c33aca5fde49f205f211eddcab1c"
-  },
-  "campus-cpp-programming/06-bitwise-operations-and-structures": {
-    "title": "位运算与结构",
-    "hash": "ac61732ecbef40ee5e0bf93dd784fd010eb12611df524518ea03805b85755b31"
-  },
-  "campus-cpp-programming/06-oj-homework-01": {
-    "title": "第一次作业（字符输出、基本运算与拆位）",
-    "hash": "2abd121975a9d5db6e4712d8670db62236f79844d6e0dd35eb004d796c2e6605"
-  },
-  "campus-cpp-programming/07-oj-lab-01": {
-    "title": "第一次线下实验（条件分支、分类与计费）",
-    "hash": "c29369bf6d9066523b39e588ee4edd1d277f13eeb69ce0b182919b7084f6ced6"
-  },
-  "campus-cpp-programming/08-oj-homework-03-supplement": {
-    "title": "第 3 次作业补充（日期、字符与过程模拟）",
-    "hash": "359bb5342ab2cf40d12fb2383f2eef9f8e517a4d2bdd285139021cd7ff9b6f3c"
-  },
-  "campus-cpp-programming/09-oj-homework-04-supplement": {
-    "title": "第四次作业补充（数位计数、递推与搜索）",
-    "hash": "cdda0a9232fc1ceb2a3323031bc507fa5e820c3e2f430aca9c3328d679856e68"
-  },
-  "campus-cpp-programming/10-oj-practice-02": {
-    "title": "第二次 OJ 练习（分段函数与条件判断）",
-    "hash": "ef3352022138e79845e9a0f9883140534078b7596a66792772d7cf8f1b282f4a"
-  },
-  "campus-cpp-programming/11-oj-homework-03": {
-    "title": "第三次作业（函数、递推与搜索）",
-    "hash": "ccab9c4d4c86f74face281858699cd216254d897ef0b11317ce9dc45b3e51ed8"
-  },
-  "campus-cpp-programming/12-oj-homework-05": {
-    "title": "第五次作业（数组、动态存储与矩阵）",
-    "hash": "12b0e585dea58bc03826d0b816a0a06fd35a7970b50707c3c97cc074638c15f1"
-  },
-  "campus-cpp-programming/13-oj-midterm-review": {
-    "title": "期中考试复盘（日期、数位与素数）",
-    "hash": "ca73eea7b481b56564f228bd49618a99769b6fe67ee7a393b2a5e1dc99a3cb31"
-  },
-  "campus-mathematical-analysis/31-classroom-quiz": {
-    "title": "课堂测验（极限、连续与微分）",
-    "hash": "b9aefee46ee37d2942b8134b80037d9b4317c22672c38be5c753356b85cdf4a5"
-  },
-  "campus-mathematical-analysis/32-homework-08": {
-    "title": "第 8 次作业（第三章总习题与不定积分）",
-    "hash": "fdd89f39efd54f58f9c93db42b8b577b283c6cefd799faa57844f0069fcf3cbb"
-  },
-  "campus-cpp-programming/14-oj-homework-05-supplement": {
-    "title": "第五次作业补充（字符串、模拟与前后缀）",
-    "hash": "c6e5f25a3b10abce4f75265ca3a381c4e12bb4261acfcae145921b623c1b7196"
-  },
-  "campus-cpp-programming/15-oj-homework-06": {
-    "title": "第六次作业（单链表、结构体与位运算）",
-    "hash": "ef373adfc7b4215880bbe6c7e1e3b38f549a49df0bf3d21344ee1870a649822d"
-  },
-  "campus-cpp-programming/16-final-review-classroom": {
-    "title": "总复习（一）· 课堂习题",
-    "hash": "1527c4cee7115297fd8fe1810d9b57b26fe911aba70f4f6102f6c944934430ed"
-  },
-  "campus-cpp-programming/17-final-review-exam-a": {
-    "title": "总复习（一）· 2024–2025 学年第一学期期末 A 卷",
-    "hash": "0cb640c6dabb9ac802bede948848604d7f79c568d0143695c481f9270e0e23ea"
-  },
-  "campus-cpp-programming/18-final-review-exercise-3": {
-    "title": "总复习（一）· 习题 3（流程控制）",
-    "hash": "2b21aaeaceb557ab70be2e1d874913e34f69a732e0d0b40d340472bcbed69337"
-  },
-  "campus-cpp-programming/19-final-review-exercise-4": {
-    "title": "总复习（一）· 习题 4（函数）",
-    "hash": "90b03922fb65d6b868ea9032639af78179c25b3c52e493e42d2a2248b0c7b0ff"
-  },
-  "python-math-modeling/01-python-basics": {
-    "title": "Python语言快速入门",
-    "hash": "37377d7171fce7c66a2ab4bbb218cabb4ffa4b74ec63823d869a039bd3e9279d"
-  },
-  "python-math-modeling/02-data-processing-and-visualization": {
-    "title": "数据处理与可视化",
-    "hash": "587f72b65896c54b0b01725def62d289356a7e775cfe5c7c65ef3190a7a3dfe5"
-  },
-  "python-math-modeling/03-calculus-and-linear-algebra": {
-    "title": "Python在高等数学和线性代数中的应用",
-    "hash": "6ba52d0082dbede6c937e06c6079d28f9de07f3cade36944a4ea2b635ad050ea"
-  },
-  "python-math-modeling/04-probability-and-statistics": {
-    "title": "概率论与数理统计",
-    "hash": "0ce6ab02b9501ad92ca6b9a0d04d40e448fb3b0817cd5180140e76f78f8178fb"
-  },
-  "python-math-modeling/05-linear-programming": {
-    "title": "线性规划",
-    "hash": "432e4ffdd63939a11efc10a0bc2cd2c10b47e46b13a340450aed7b32cc664ffd"
-  },
-  "python-math-modeling/06-integer-and-nonlinear-programming": {
-    "title": "整数规划与非线性规划",
-    "hash": "ed6991c99b2dbec12646db1b8263e4b7fe6beb10974568f4f63c2b0baaafaabb"
-  },
-  "python-math-modeling/07-interpolation-and-fitting": {
-    "title": "插值与拟合",
-    "hash": "210229f855cc1cc891160d17ddbe173f2ec9fac4f678c31073b1544fa6b6bd1b"
-  },
-  "python-math-modeling/08-differential-equation-models": {
-    "title": "微分方程模型",
-    "hash": "28996b5781f76cfa24527db2d3926e8d08a610499a505519d90aac2355c6a0bc"
-  },
-  "python-math-modeling/09-multicriteria-evaluation": {
-    "title": "综合评价方法",
-    "hash": "f271e89fe673392cfb7fcee8e202df3b7558a31449d40ea17c10ce26e9b74c4b"
-  },
-  "python-math-modeling/10-graph-models": {
-    "title": "图论模型",
-    "hash": "674d0dcdb5234314d5df03dcc5df2c4b837d1017d2b3243dfaaf7220f84fa54a"
-  },
-  "python-math-modeling/11-multivariate-analysis": {
-    "title": "多元分析",
-    "hash": "79346f01e4edf256091bec3cc214b10c787318ccae14c7aa9d8d3c4d6e70e2fa"
-  },
-  "python-math-modeling/12-regression-analysis": {
-    "title": "回归分析",
-    "hash": "8dcf26fd30c8131adaa78aab04808f518977ee2d19fafea54ae9c99eae81ba5b"
-  },
-  "python-math-modeling/13-difference-equation-models": {
-    "title": "差分方程模型",
-    "hash": "62cf96aa34c1647df75dc011e6a43842894e3086843a75c0f9c520764990ae2b"
-  },
-  "python-math-modeling/14-fuzzy-mathematics": {
-    "title": "模糊数学",
-    "hash": "8ac2d3848acb9efcf5575593da3c438655c5e727d212e29a4cd7bf1d6bda142d"
-  },
-  "python-math-modeling/15-grey-system-forecasting": {
-    "title": "灰色系统预测",
-    "hash": "a52d8e0962c9d4976e15aff0cb3a2bdb96d8706b24b24e3ea0bc8d9fa38e3580"
-  },
-  "python-math-modeling/16-monte-carlo-simulation": {
-    "title": "Monte Carlo模拟",
-    "hash": "d15812b048d86459830587fbcb8cb5a824f8a5f2249381496c59acde646f0aae"
-  },
-  "python-math-modeling/17-intelligent-algorithms": {
-    "title": "智能算法",
-    "hash": "0c20045328aff3d989312b89762ab99e5708c674c364c2a5f738b0e1303e06e9"
-  },
-  "python-math-modeling/18-time-series-analysis": {
-    "title": "时间序列分析",
-    "hash": "1d49188111c5af4d9ff50028862bb04d9605e9b88b98be30cb7bf9043fffe644"
-  },
-  "python-math-modeling/19-support-vector-machines": {
-    "title": "支持向量机",
-    "hash": "aafc9e77bb960fbc45dbd365fc660d75e4770f72fd22a87d26cfa95b0d704e0d"
-  },
-  "python-math-modeling/20-digital-image-processing": {
-    "title": "数字图像处理",
-    "hash": "378521bf2421f5a9c6b10cb2db3adacbc65ca3364c3d1f4a0fa62b13ee7bae2f"
-  },
-  "campus-basic-physics/24-polarization": {
-    "title": "光的偏振",
-    "hash": "dc1a830bfefb75a4f2309d32187f1d0ba8efc18ea30ec798d74be59229d0ff64"
-  },
-  "campus-basic-physics/homework-10": {
-    "title": "第 10 次作业（光的偏振）",
-    "hash": "8eec4e0619c89871a1ac4df30908fa8f6174f7d1f1357f36052edf56c65ec70a"
-  },
-  "campus-basic-physics/09-kinetic-theory-of-gases": {
-    "title": "温度的气体分子理论",
-    "hash": "6e93c39c701ce13a2800ccc497fedd113f9aa9ce4acd2ba9573bd4c12d599279"
-  },
-  "campus-mathematical-analysis/24-definite-integrals": {
-    "title": "定积分的定义、判别和性质",
-    "hash": "7a303c715f1cd90a3be2fb88bf5a41bc4adf515273ce9629370d378bdc9cc301"
-  },
-  "campus-mathematical-analysis/34-classroom-quiz-01": {
-    "title": "课堂测验 1（极限与连续）",
-    "hash": "799cc9890c7fae340a25ceaa2b3bb77b86767e694e1e0699f0f256325a4d5e0c"
-  },
-  "campus-mathematical-analysis/35-stage-assessment": {
-    "title": "数学分析阶段测试",
-    "hash": "c78509fcc279ffde94962beb060b0ed8d94dd63e48c31ff64e85f88591cb4f67"
   }
 }

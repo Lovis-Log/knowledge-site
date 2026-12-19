@@ -638,7 +638,7 @@ $$
 > \frac{d^2y}{dx^2}=\frac{2(x^2+y^2)}{(x-y)^3}.
 > $$
 >
-> **补充说明**：原式要求 $x\ne0$。对方程 $F(x,y)=\arctan(y/x)-\frac12\ln(x^2+y^2)=0$，有 $F_y=(x-y)/(x^2+y^2)$，故当 $x\ne y$ 时可局部解为 $y=y(x)$。
+> **补充说明**：原式要求 $x\ne0$。对方程 $F(x,y)=\arctan(\dfrac{y}{x})-\frac12\ln(x^2+y^2)=0$，有 $F_y=\dfrac{x-y}{x^2+y^2}$，故当 $x\ne y$ 时可局部解为 $y=y(x)$。
 >
 > **易错点**：$y''$ 是"对 $x$ 求导"，不是"对 $y$ 求导"；商法则里 $x+y$ 也含 $y$，必须整项求导，不能只对分子求导。
 
@@ -851,7 +851,7 @@ $$
 > **补充解答**
 >
 > $$
-> y'=\frac{x}{\sqrt{1+x^2}},\qquad y''=\frac{1}{(1+x^2)^{3/2}}.
+> y'=\frac{x}{\sqrt{1+x^2}},\qquad y''=\frac{1}{(1+x^2)^{\frac{3}{2}}}.
 > $$
 >
 > 在 $x=0$ 处 $y''(0)=1$，故
@@ -937,7 +937,7 @@ $$
 >
 > **补充说明**：分段点先用差商求出 $f'(0)$，再用 $x\ne0$ 时的公式检验 $f'$ 的极限。这里两次展开都可由 $g''(0)$ 存在得到，$g''$ 在 $0$ 处的连续性并非证明这一步所必需。
 >
-> **易错点**：$f'(0)$ 不能由 $x\neq0$ 的公式取 $x=0$ 得到（那个公式在 $0$ 处是 $0/0$）；必须回到差商定义。另外 $g(0)=1$、$g'(0)=-1$ 使 $g(x)-e^{-x}$ 的一次项恰好抵消，才留下 $x^2$ 阶主项，这是 $f$ 在 $0$ 处连续且可导的原因。
+> **易错点**：$f'(0)$ 不能由 $x\neq0$ 的公式取 $x=0$ 得到（那个公式在 $0$ 处是 $\dfrac{0}{0}$）；必须回到差商定义。另外 $g(0)=1$、$g'(0)=-1$ 使 $g(x)-e^{-x}$ 的一次项恰好抵消，才留下 $x^2$ 阶主项，这是 $f$ 在 $0$ 处连续且可导的原因。
 
 ### 教材第 10 题
 
@@ -1310,7 +1310,7 @@ $$
 > \frac{(1+x)^{\frac1x}-e}{x}=e\left(-\frac12+O(x)\right)\longrightarrow-\frac e2.
 > $$
 >
-> **易错点**：$(1+x)^{1/x}$ 的极限是 $e$，但本题要的是它偏离 $e$ 的**一阶**速率，必须把 $\ln(1+x)/x$ 展开到 $x$ 的一次项，只写极限 $e$ 就得不到答案。
+> **易错点**：$(1+x)^{\frac{1}{x}}$ 的极限是 $e$，但本题要的是它偏离 $e$ 的**一阶**速率，必须把 $\dfrac{\ln(1+x)}{x}$ 展开到 $x$ 的一次项，只写极限 $e$ 就得不到答案。
 
 **（3）** $\displaystyle\lim_{x\to0}\left(\frac{\sin x}{x}\right)^{\frac{1}{x^2}}$。
 
@@ -1330,7 +1330,7 @@ $$
 > \frac{\sin x}{x}=1-\frac{x^2}{6}+O(x^4),\qquad \ln\frac{\sin x}{x}=-\frac{x^2}{6}+O(x^4).
 > $$
 >
-> 故对数趋于 $-\dfrac16$，原极限为 $e^{-1/6}$。
+> 故对数趋于 $-\dfrac16$，原极限为 $e^{-\frac{1}{6}}$。
 >
 > **易错点**：$\ln(1+u)$ 中的 $u=-\dfrac{x^2}{6}+\cdots$，只保留首项即可，因为外面还要除以 $x^2$；若把 $\dfrac{\sin x}{x}$ 当成 $1$ 处理，对数就成 $0$。
 
@@ -1537,13 +1537,13 @@ $$
 > 定义域是全体实数（立方根对负数有定义）。先化简立方根内的结构：
 >
 > $$
-> y=\left[(2x-a)(a-x)^2\right]^{1/3}.
+> y=\left[(2x-a)(a-x)^2\right]^{\frac{1}{3}}.
 > $$
 >
-> 求导，外层 $\dfrac13u^{-2/3}$：
+> 求导，外层 $\dfrac13u^{-\frac{2}{3}}$：
 >
 > $$
-> y'=\frac13\left[(2x-a)(a-x)^2\right]^{-2/3}\cdot\left[2(a-x)^2+(2x-a)\cdot2(a-x)(-1)\right].
+> y'=\frac13\left[(2x-a)(a-x)^2\right]^{-\frac{2}{3}}\cdot\left[2(a-x)^2+(2x-a)\cdot2(a-x)(-1)\right].
 > $$
 >
 > 方括号内化简：
@@ -1555,10 +1555,10 @@ $$
 > 故
 >
 > $$
-> y'=\frac{2(a-x)(2a-3x)}{3\left[(2x-a)(a-x)^2\right]^{2/3}}.
+> y'=\frac{2(a-x)(2a-3x)}{3\left[(2x-a)(a-x)^2\right]^{\frac{2}{3}}}.
 > $$
 >
-> 分母中的 $u^{2/3}\geqslant0$，在 $x\neq\dfrac a2,\ a$ 时严格为正，所以 $y'$ 的符号就是 $(a-x)(2a-3x)$ 的符号。列表：
+> 分母中的 $u^{\frac{2}{3}}\geqslant0$，在 $x\neq\dfrac a2,\ a$ 时严格为正，所以 $y'$ 的符号就是 $(a-x)(2a-3x)$ 的符号。列表：
 >
 > | 区间 | $x<\dfrac a2$ | $\dfrac a2<x<\dfrac{2a}{3}$ | $\dfrac{2a}{3}<x<a$ | $x>a$ |
 > |---|---|---|---|---|
@@ -1569,7 +1569,7 @@ $$
 >
 > 与教材答案一致。$x=\dfrac a2$ 与 $x=a$ 处 $y'$ 不存在（切线竖直或尖点），$x=\dfrac{2a}{3}$ 是唯一的驻点，为极大值点。
 >
-> **易错点**：分母是 $u^{2/3}$ 而不是 $u$，所以立方根内的零点不会让导数变号，只是让导数不存在；把 $x=\frac a2$ 当成极值点会多出一个结论。
+> **易错点**：分母是 $u^{\frac{2}{3}}$ 而不是 $u$，所以立方根内的零点不会让导数变号，只是让导数不存在；把 $x=\frac a2$ 当成极值点会多出一个结论。
 
 ### 教材第 21 题
 
@@ -1841,7 +1841,7 @@ $$
 > - 左支（$x<0$）：$x\to-\infty$ 时 $y\to-\infty$ 并沿 $y=x$ 上方远去；随后单调上升，在 $x=-\sqrt[3]4$ 处穿过 $x$ 轴，继续上升，$x\to0^-$ 时 $y\to+\infty$。
 > - 右支（$x>0$）：$x\to0^+$ 时 $y\to+\infty$，单调下降到极小点 $(2,3)$，再单调上升，$x\to+\infty$ 时沿 $y=x$ 上方远去。
 >
-> ![y=(x^3+4)/x^2 的图形](/images/campus-mathematical-analysis/homework08-review-25-graph.png)
+> ![y=(x^3+4)/x^2 的图形](/images/campus-mathematical-analysis/homework08-review-25-graph.webp)
 >
 > 图 1：$y=\dfrac{x^3+4}{x^2}=x+\dfrac{4}{x^2}$ 的示意图（红色竖线为垂直渐近线 $x=0$，灰色虚线为斜渐近线 $y=x$，红点为极小值点 $(2,3)$）。
 >
@@ -2120,7 +2120,7 @@ $$
 **教师解答**
 
 $$
-\int[4^x+2(2/3)^x+9^{-x}]\,dx=\frac{4^x}{\ln4}+\frac{2(2/3)^x}{\ln(2/3)}-\frac{9^{-x}}{\ln9}+C.
+\int[4^x+2(\frac{2}{3})^x+9^{-x}]\,dx=\frac{4^x}{\ln4}+\frac{2(\frac{2}{3})^x}{\ln(\frac{2}{3})}-\frac{9^{-x}}{\ln9}+C.
 $$
 
 ### （3）$\displaystyle\int\frac{\cos2x}{\cos x-\sin x}\mathrm dx$
@@ -2223,7 +2223,7 @@ $$
 
 > **补充说明**
 >
-> 按 $n=-1,-2,-3$ 的顺序，三种原函数分别为 $\frac12t^2-2t+\ln|t|+C$、$t-2\ln|t|-1/t+C$、$\ln|t|+2/t-1/(2t^2)+C$。
+> 按 $n=-1,-2,-3$ 的顺序，三种原函数分别为 $\frac12t^2-2t+\ln|t|+C$、$t-2\ln|t|-\dfrac{1}{t}+C$、$\ln|t|+\dfrac{2}{t}-\dfrac{1}{2t^2}+C$。
 
 ### （2）$\displaystyle\int\frac{\mathrm dx}{x^4\sqrt{1+x^2}}$
 
@@ -2232,7 +2232,7 @@ $$
 令 $x=\tan t$，则 $\sqrt{1+x^2}=\sec t$，$dx=\sec^2t\,dt$。再令 $u=\sin t$。
 
 $$
-\int\frac{\sec t}{\tan^4t}\,dt=\int\frac{\cos^3t}{\sin^4t}\,dt=\frac{\sqrt{1+x^2}}x-\frac{(1+x^2)^{3/2}}{3x^3}+C.
+\int\frac{\sec t}{\tan^4t}\,dt=\int\frac{\cos^3t}{\sin^4t}\,dt=\frac{\sqrt{1+x^2}}x-\frac{(1+x^2)^{\frac{3}{2}}}{3x^3}+C.
 $$
 
 > **补充说明**
@@ -2253,7 +2253,7 @@ $$
 >
 > 教师的回代取 $x>3$。在 $x<-3$ 上应另取分支。两侧均可写成 $\sqrt{x^2-9}-3\arccos(3/|x|)+C$，常数分区间选取。
 
-### （4）$\displaystyle\int\frac{\mathrm dx}{\left(x^2+a^2\right)^{3/2}}$
+### （4）$\displaystyle\int\frac{\mathrm dx}{\left(x^2+a^2\right)^{\frac{3}{2}}}$
 
 **教师解答**
 
@@ -2265,7 +2265,7 @@ $$
 
 > **补充说明**
 >
-> 上述换元默认 $a>0$。若 $a<0$，用 $|a|$ 代替 $a$ 即可。若 $a=0$，在 $x\ne0$ 上原函数为 $-1/(2x|x|)+C$。
+> 上述换元默认 $a>0$。若 $a<0$，用 $|a|$ 代替 $a$ 即可。若 $a=0$，在 $x\ne0$ 上原函数为 $-\dfrac{1}{2x|x|}+C$。
 
 ### （5）$\displaystyle\int\frac{\mathrm dx}{1+\sqrt{1-x^2}}$
 
@@ -2279,7 +2279,7 @@ $$
 
 > **补充说明**
 >
-> 换元后 $\cos t/(1+\cos t)=1-\frac12\sec^2(t/2)$，积分得 $t-\tan(t/2)$。回代时将分式写成 $-x/(1+\sqrt{1-x^2})$，在 $x=0$ 也有意义。
+> 换元后 $\dfrac{\cos t}{1+\cos t}=1-\frac12\sec^2(\dfrac{t}{2})$，积分得 $t-\tan(\dfrac{t}{2})$。回代时将分式写成 $-\dfrac{x}{1+\sqrt{1-x^2}}$，在 $x=0$ 也有意义。
 
 ### （6）$\displaystyle\int\frac{x^{15}}{\left(x^4-1\right)^3}\,\mathrm dx$
 
@@ -2321,7 +2321,7 @@ $$
 
 **教师解答**
 
-分部积分，取 $u=\arcsin x$，$dv=dx/\sqrt{1-x}$，则 $v=-2\sqrt{1-x}$。
+分部积分，取 $u=\arcsin x$，$dv=\dfrac{dx}{\sqrt{1-x}}$，则 $v=-2\sqrt{1-x}$。
 
 $$
 \begin{aligned}&-2\sqrt{1-x}\arcsin x+2\int\frac{\sqrt{1-x}}{\sqrt{1-x^2}}\,dx\\&=-2\sqrt{1-x}\arcsin x+2\int\frac{dx}{\sqrt{1+x}}\\&=-2\sqrt{1-x}\arcsin x+4\sqrt{1+x}+C.\end{aligned}
@@ -2369,7 +2369,7 @@ $$
 
 **教师解答**
 
-分部积分，取 $u=\ln(x+\sqrt{1+x^2})$，$dv=dx$，注意 $du=dx/\sqrt{1+x^2}$。
+分部积分，取 $u=\ln(x+\sqrt{1+x^2})$，$dv=dx$，注意 $du=\dfrac{dx}{\sqrt{1+x^2}}$。
 
 $$
 x\ln(x+\sqrt{1+x^2})-\int\frac{x}{\sqrt{1+x^2}}\,dx=x\ln(x+\sqrt{1+x^2})-\sqrt{1+x^2}+C.
@@ -2407,7 +2407,7 @@ $$
 I_n=\frac{x^2}2\ln^nx-\frac n2\int x\ln^{n-1}x\,dx=\frac{x^2}2\ln^nx-\frac n2I_{n-1}\quad(n\ge1).
 $$
 
-其中 $I_0=x^2/2+C$。
+其中 $I_0=\dfrac{x^2}{2}+C$。
 
 ### （3）$I_n=\displaystyle\int\frac{\mathrm dx}{x^n\sqrt{1+x}}$
 
@@ -2423,7 +2423,7 @@ $$
 
 > **补充说明**
 >
-> **勘误**　上式第一项应取负号。为同时得到 $x^{-n}$ 和 $1/\sqrt{1+x}$，对 $F=x^{1-n}\sqrt{1+x}$ 求导。把分子中的 $1+x$ 拆开，得到
+> **勘误**　上式第一项应取负号。为同时得到 $x^{-n}$ 和 $\dfrac{1}{\sqrt{1+x}}$，对 $F=x^{1-n}\sqrt{1+x}$ 求导。把分子中的 $1+x$ 拆开，得到
 >
 > $$
 > F'=-\frac{n-1}{x^n\sqrt{1+x}}-\frac{2n-3}{2x^{n-1}\sqrt{1+x}}.
@@ -2435,7 +2435,7 @@ $$
 > \boxed{I_n=-\frac{2n-3}{2(n-1)}I_{n-1}-\frac{\sqrt{1+x}}{(n-1)x^{n-1}}}\quad(n\ge2).
 > $$
 >
-> 取 $n=2$，对 $-\tfrac12 I_1-\sqrt{1+x}/x$ 求导恰得 $1/(x^2\sqrt{1+x})$。初值 $I_1$ 可令 $t=\sqrt{1+x}$，积分变为 $\int 2\,dt/(t^2-1)$。另有 $I_0=2\sqrt{1+x}+C$。
+> 取 $n=2$，对 $-\tfrac12 I_1-\dfrac{\sqrt{1+x}}{x}$ 求导恰得 $\dfrac{1}{x^2\sqrt{1+x}}$。初值 $I_1$ 可令 $t=\sqrt{1+x}$，积分变为 $\int 2\,\dfrac{dt}{t^2-1}$。另有 $I_0=2\sqrt{1+x}+C$。
 
 ## 第 7 题
 
@@ -2465,7 +2465,7 @@ $$
 
 > **补充说明**
 >
-> 第一项的分子就是 $Q'$。第二项配成 $Q=(x+1/2)^2+3/4$，可直接套用根式积分公式。
+> 第一项的分子就是 $Q'$。第二项配成 $Q=(x+\dfrac{1}{2})^2+\dfrac{3}{4}$，可直接套用根式积分公式。
 
 ### （3）$\displaystyle\int(x-1)\sqrt{x^2+2x-5}\,\mathrm dx$
 
@@ -2474,9 +2474,9 @@ $$
 记 $Q=x^2+2x-5$，写成 $x-1=(x+1)-2$。其中 $Q=(x+1)^2-6$，于是
 
 $$
-\begin{aligned}\int(x-1)\sqrt Q\,dx&=\int(x+1)\sqrt Q\,dx-2\int\sqrt Q\,dx\\&=\frac13Q^{3/2}-(x+1)\sqrt Q+6\ln|x+1+\sqrt Q|+C.\end{aligned}
+\begin{aligned}\int(x-1)\sqrt Q\,dx&=\int(x+1)\sqrt Q\,dx-2\int\sqrt Q\,dx\\&=\frac13Q^{\frac{3}{2}}-(x+1)\sqrt Q+6\ln|x+1+\sqrt Q|+C.\end{aligned}
 $$
 
 > **补充说明**
 >
-> 拆出 $Q'/2$ 后，令 $u=x+1$，剩下的 $J=\int\sqrt{u^2-6}\,du$ 可分部积分。由 $J=u\sqrt{u^2-6}-\int u^2/\sqrt{u^2-6}\,du$ 得 $2J=u\sqrt{u^2-6}-6\ln|u+\sqrt{u^2-6}|+C$。
+> 拆出 $\dfrac{Q'}{2}$ 后，令 $u=x+1$，剩下的 $J=\int\sqrt{u^2-6}\,du$ 可分部积分。由 $J=u\sqrt{u^2-6}-\int \dfrac{u^2}{\sqrt{u^2-6}}\,du$ 得 $2J=u\sqrt{u^2-6}-6\ln|u+\sqrt{u^2-6}|+C$。

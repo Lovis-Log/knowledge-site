@@ -32,7 +32,7 @@ $$
 v(t)=\lim_{\Delta t\to 0}\frac{S(t+\Delta t)-S(t)}{\Delta t}.
 $$
 
-**细线的密度。** 一段长为 $\Delta x$ 的细线质量为 $\Delta m$，平均线密度是 $\Delta m/\Delta x$；令 $\Delta x\to 0$，得 $x$ 处的线密度
+**细线的密度。** 一段长为 $\Delta x$ 的细线质量为 $\Delta m$，平均线密度是 $\dfrac{\Delta m}{\Delta x}$；令 $\Delta x\to 0$，得 $x$ 处的线密度
 
 
 $$
@@ -187,21 +187,21 @@ $$
 
 
 $$
-(\sin x)'=\lim_{\Delta x\to0}\cos\left(x+\frac{\Delta x}{2}\right)\cdot\frac{\sin(\Delta x/2)}{\Delta x/2}=\cos x.
+(\sin x)'=\lim_{\Delta x\to0}\cos\left(x+\frac{\Delta x}{2}\right)\cdot\frac{\sin(\frac{\Delta x}{2})}{\frac{\Delta x}{2}}=\cos x.
 $$
 
 同理
 
 
 $$
-(\cos x)'=\lim_{\Delta x\to0}\frac{-2\sin(x+\Delta x/2)\sin(\Delta x/2)}{\Delta x}=-\sin x.
+(\cos x)'=\lim_{\Delta x\to0}\frac{-2\sin(x+\frac{\Delta x}{2})\sin(\frac{\Delta x}{2})}{\Delta x}=-\sin x.
 $$
 
 **对数函数。**
 
 
 $$
-(\ln x)'=\lim_{\Delta x\to0}\frac{\ln(1+\Delta x/x)}{\Delta x}=\lim_{\Delta x\to0}\frac{\Delta x/x}{\Delta x}=\frac1x,
+(\ln x)'=\lim_{\Delta x\to0}\frac{\ln(1+\frac{\Delta x}{x})}{\Delta x}=\lim_{\Delta x\to0}\frac{\frac{\Delta x}{x}}{\Delta x}=\frac1x,
 $$
 
 这里用了 $\ln(1+u)\sim u\ (u\to0)$。
@@ -242,8 +242,8 @@ $$
 
 - $y=x^n\ (n\in\mathbb N)$：定义域 $\mathbb R$，$y'=nx^{n-1}$ 在 $\mathbb R$ 上成立；
 - $y=\dfrac1{x^n}\ (n\in\mathbb N)$：定义域 $\mathbb R\setminus\{0\}$，$y'=-\dfrac{n}{x^{n+1}}$，$x\ne0$；
-- $y=x^{2/3}=\sqrt[3]{x^2}$：定义域 $\mathbb R$，$y'=\dfrac{2}{3\sqrt[3]{x}}$，$x\ne0$；在 $x=0$ 处差商为 $|\Delta x|^{-1/3}\operatorname{sgn}\Delta x$，趋于无穷，故不可导；
-- $y=x^{1/2}=\sqrt x$：定义域 $[0,+\infty)$，$y'=\dfrac1{2\sqrt x}$ 只在 $x>0$ 成立，在 $x=0$ 处右导数不存在（趋于 $+\infty$）。
+- $y=x^{\frac{2}{3}}=\sqrt[3]{x^2}$：定义域 $\mathbb R$，$y'=\dfrac{2}{3\sqrt[3]{x}}$，$x\ne0$；在 $x=0$ 处差商为 $|\Delta x|^{-\frac{1}{3}}\operatorname{sgn}\Delta x$，趋于无穷，故不可导；
+- $y=x^{\frac{1}{2}}=\sqrt x$：定义域 $[0,+\infty)$，$y'=\dfrac1{2\sqrt x}$ 只在 $x>0$ 成立，在 $x=0$ 处右导数不存在（趋于 $+\infty$）。
 
 ## 导数的几何意义
 
@@ -357,7 +357,7 @@ $$
 \left(\frac1{g(x)}\right)'=-\frac{g'(x)}{[g(x)]^2}.
 $$
 
-**证明** 记 $y=1/g(x)$，
+**证明** 记 $y=\dfrac{1}{g(x)}$，
 
 
 $$
@@ -492,7 +492,7 @@ $$
 > 例如 $f(x)=x^3$ 在 $\mathbb R$ 上连续、严格单调、可导，但 $f'(0)=0$。它的反函数 $f^{-1}(y)=\sqrt[3]{y}$ 在 $y=0$ 处的差商为
 >
 > $$
-> \frac{\sqrt[3]{0+h}-0}{h}=\frac{1}{h^{2/3}}\to+\infty,
+> \frac{\sqrt[3]{0+h}-0}{h}=\frac{1}{h^{\frac{2}{3}}}\to+\infty,
 > $$
 >
 > 故不可导。这说明 $f'\ne0$ 不是技术性条件，去掉它结论就不成立。
@@ -774,7 +774,7 @@ $$
 y'=x\sqrt{\frac{1-x}{1+x}}\cdot\frac{1-x-x^2}{x(1-x^2)}=\sqrt{\frac{1-x}{1+x}}\cdot\frac{1-x-x^2}{1-x^2}.
 $$
 
-如果直接对 $x\sqrt{(1-x)/(1+x)}$ 用乘积与商法则，根号内外要反复用链式法则，计算量明显更大。取对数之后，$\ln x$、$\ln(1-x)$、$\ln(1+x)$ 三项各自求导，一步到位。
+如果直接对 $x\sqrt{\dfrac{1-x}{1+x}}$ 用乘积与商法则，根号内外要反复用链式法则，计算量明显更大。取对数之后，$\ln x$、$\ln(1-x)$、$\ln(1+x)$ 三项各自求导，一步到位。
 
 ## 课堂小结
 
@@ -786,8 +786,8 @@ $$
 
 第二，$f'_-(x_0)$ 是左导数，$f'(x_0-)$ 是导函数的左极限，两者可以不同时存在。
 
-第三，可导必连续，连续不一定可导；$|x|$ 在 $0$ 处是尖角，$x^{2/3}$ 在 $0$ 处切线竖直，都是连续但不可导。
+第三，可导必连续，连续不一定可导；$|x|$ 在 $0$ 处是尖角，$x^{\frac{2}{3}}$ 在 $0$ 处切线竖直，都是连续但不可导。
 
 第四，链式法则要逐层乘到底，$\left(\mathrm e^{\sqrt{1+\cos x}}\right)'$ 有三层，漏一层就错；而 $(uv)'=u'v+uv'$ 不能写成 $u'v'$。
 
-第五，反函数求导公式 $\left(f^{-1}\right)'(y)=1/f'(x)$ 中，分母的导数在 $x$ 处取值，结果再用 $y=f(x)$ 换回 $y$ 表示。
+第五，反函数求导公式 $\left(f^{-1}\right)'(y)=\dfrac{1}{f'(x)}$ 中，分母的导数在 $x$ 处取值，结果再用 $y=f(x)$ 换回 $y$ 表示。

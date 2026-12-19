@@ -37,7 +37,7 @@ The difference looks technical but decides whether limits may be exchanged with 
 | 37:21 | Uniform convergence; uniform implies pointwise |
 | 41:22 | Counterexample: $x^n$ on $[0,1]$ is not uniformly convergent |
 | 49:48 | Weierstrass M-test and its proof |
-| 1:05:44 | Application: $\sum x^n/n!$ converges uniformly on $[-L,L]$ |
+| 1:05:44 | Application: $\sum \dfrac{x^n}{n!}$ converges uniformly on $[-L,L]$ |
 | 1:11:17 | Power series, radius of convergence, uniform convergence on compact subintervals |
 
 ## Arc length: the definition and its justification
@@ -229,7 +229,7 @@ $$
 f_n(x_n)=x_n^n=\frac12
 $$
 
-(explicitly $x_n=(1/2)^{1/n}$, and $x_n\to1$). Since $x_n<1$, $f(x_n)=0$, so
+(explicitly $x_n=(\dfrac{1}{2})^{\frac{1}{n}}$, and $x_n\to1$). Since $x_n<1$, $f(x_n)=0$, so
 
 $$
 |f_n(x_n)-f(x_n)|=\frac12 .
@@ -316,7 +316,7 @@ $$
 |f_n(x)|=\frac{|x|^n}{n!}\le\frac{L^n}{n!}=M_n .
 $$
 
-The series $\sum L^n/n!$ converges (ratio test: consecutive ratios are $L/(n+1)\to0$). By the M-test,
+The series $\sum \dfrac{L^n}{n!}$ converges (ratio test: consecutive ratios are $\dfrac{L}{n+1}\to0$). By the M-test,
 
 $$
 \sum_{n=0}^{\infty}\frac{x^n}{n!}
@@ -335,7 +335,7 @@ $$
 be a power series and set
 
 $$
-M=\limsup_{n\to\infty}|a_n|^{1/n},
+M=\limsup_{n\to\infty}|a_n|^{\frac{1}{n}},
 \qquad
 R=\frac1M,
 $$
@@ -356,16 +356,16 @@ $$
 |a_nx^n|\le|a_n|L^n .
 $$
 
-Since $M=\limsup|a_n|^{1/n}=1/R$,
+Since $M=\limsup|a_n|^{\frac{1}{n}}=\dfrac{1}{R}$,
 
 $$
-\limsup_{n\to\infty}\big(|a_n|L^n\big)^{1/n}
+\limsup_{n\to\infty}\big(|a_n|L^n\big)^{\frac{1}{n}}
 =ML=\frac{L}{R}<1 .
 $$
 
 The root test gives convergence of $\sum|a_n|L^n$. With $M_n=|a_n|L^n$, the M-test yields uniform convergence on $[-L,L]$. $\square$
 
-The hypothesis $L<R$ is strict. At the endpoints $\pm R$ convergence may or may not hold, and uniformity generally fails. For instance $\sum x^n$ has radius $1$; it converges uniformly on $[-L,L]$ for every $L<1$, but not on $[0,1)$: the gap between the $n$-th partial sum and $1/(1-x)$ is $x^{n+1}/(1-x)$, which at $x_n=1-1/n$ is about $n/e$ — unbounded, the same phenomenon as the $x^n$ counterexample.
+The hypothesis $L<R$ is strict. At the endpoints $\pm R$ convergence may or may not hold, and uniformity generally fails. For instance $\sum x^n$ has radius $1$; it converges uniformly on $[-L,L]$ for every $L<1$, but not on $[0,1)$: the gap between the $n$-th partial sum and $\dfrac{1}{1-x}$ is $\dfrac{x^{n+1}}{1-x}$, which at $x_n=1-\dfrac{1}{n}$ is about $\dfrac{n}{e}$ — unbounded, the same phenomenon as the $x^n$ counterexample.
 
 The lecture notes that uniformity matters because it permits **term-by-term integration and differentiation**: if $f_n\to f$ uniformly, then
 
@@ -381,9 +381,9 @@ and under suitable extra hypotheses also $\lim f_n'=f'$. That is the subject of 
 - The unit circle gives $\arccos x=\int_x^1\frac{ds}{\sqrt{1-s^2}}$, and the fundamental theorem gives $\arccos'(x)=-\frac{1}{\sqrt{1-x^2}}$.
 - Pointwise convergence: each fixed $x$ converges, with $N$ allowed to depend on $x$.
 - Uniform convergence: one $N$ for all $x$; it implies pointwise convergence.
-- $x^n$ on $[0,1]$ converges pointwise to a discontinuous function but not uniformly; the half-height points $x_n=(1/2)^{1/n}$ keep the error at $1/2$.
+- $x^n$ on $[0,1]$ converges pointwise to a discontinuous function but not uniformly; the half-height points $x_n=(\dfrac{1}{2})^{\frac{1}{n}}$ keep the error at $\dfrac{1}{2}$.
 - Weierstrass M-test: if $|f_n|\le M_n$ and $\sum M_n<\infty$, then $\sum f_n$ converges uniformly.
-- $\sum x^n/n!$ converges uniformly on every $[-L,L]$; a power series converges uniformly on $[-L,L]$ when $L<R$, with endpoints needing separate treatment.
+- $\sum \dfrac{x^n}{n!}$ converges uniformly on every $[-L,L]$; a power series converges uniformly on $[-L,L]$ when $L<R$, with endpoints needing separate treatment.
 
 ## Comprehension check
 
@@ -399,21 +399,21 @@ where $\xi_i,\eta_i$ come from the mean value theorem and lie in the same small 
 
 **2. Compute the arc length element of the upper unit circle and derive the integral representation and derivative of arccos.**
 
-Reference answer: With $f'=1$ and $g'=-s/\sqrt{1-s^2}$,
+Reference answer: With $f'=1$ and $g'=-\dfrac{s}{\sqrt{1-s^2}}$,
 
 $$
 f'^2+g'^2=1+\frac{s^2}{1-s^2}=\frac{1}{1-s^2},
 $$
 
-so the element is $ds/\sqrt{1-s^2}$. The arc from horizontal coordinate $x$ to $1$ has length $\theta=\int_x^1 ds/\sqrt{1-s^2}$; geometrically $x=\cos\theta$, hence $\theta=\arccos x$. For the derivative, write the integral as $\int_0^1-\int_0^x$: the first term is constant, the second differentiates to $1/\sqrt{1-x^2}$ by the fundamental theorem, so $\arccos'(x)=-1/\sqrt{1-x^2}$. The minus sign comes from the variable in the lower limit.
+so the element is $\dfrac{ds}{\sqrt{1-s^2}}$. The arc from horizontal coordinate $x$ to $1$ has length $\theta=\int_x^1 ds/\sqrt{1-s^2}$; geometrically $x=\cos\theta$, hence $\theta=\arccos x$. For the derivative, write the integral as $\int_0^1-\int_0^x$: the first term is constant, the second differentiates to $\dfrac{1}{\sqrt{1-x^2}}$ by the fundamental theorem, so $\arccos'(x)=-\dfrac{1}{\sqrt{1-x^2}}$. The minus sign comes from the variable in the lower limit.
 
 **3. Prove that $f_n(x)=x^n$ converges pointwise but not uniformly on $[0,1]$.**
 
-Reference answer: Pointwise, $x^n\to0$ for fixed $x<1$ and $x^n=1$ for $x=1$, so the limit is $f(x)=0$ for $x<1$ and $f(1)=1$. For non-uniformity, each $f_n$ is continuous with $f_n(0)=0<\frac12<1=f_n(1)$, so the intermediate value theorem gives $x_n\in(0,1)$ with $x_n^n=\frac12$. Then $f(x_n)=0$, so $|f_n(x_n)-f(x_n)|=\frac12$. Taking $\varepsilon=\frac14$, after any $N$ such an $x_n$ still violates the uniform bound, so no single $N$ works. Intuitively, the half-height point $x_n=(1/2)^{1/n}$ tends to $1$ and the error stays at $\frac12$.
+Reference answer: Pointwise, $x^n\to0$ for fixed $x<1$ and $x^n=1$ for $x=1$, so the limit is $f(x)=0$ for $x<1$ and $f(1)=1$. For non-uniformity, each $f_n$ is continuous with $f_n(0)=0<\frac12<1=f_n(1)$, so the intermediate value theorem gives $x_n\in(0,1)$ with $x_n^n=\frac12$. Then $f(x_n)=0$, so $|f_n(x_n)-f(x_n)|=\frac12$. Taking $\varepsilon=\frac14$, after any $N$ such an $x_n$ still violates the uniform bound, so no single $N$ works. Intuitively, the half-height point $x_n=(\dfrac{1}{2})^{\frac{1}{n}}$ tends to $1$ and the error stays at $\frac12$.
 
 **4. Prove that uniform convergence implies pointwise convergence, and contrast the two $N$'s.**
 
-Reference answer: Given $x\in I$ and $\varepsilon>0$, take $N$ from the uniform definition; it depends only on $\varepsilon$ and works for every $x$, hence for this $x$, so $n>N$ gives $|f_n(x)-f(x)|<\varepsilon$. The difference is that uniform convergence has $N=N(\varepsilon)$, while pointwise convergence allows $N=N(\varepsilon,x)$. In the $x^n$ example, $x^n<\varepsilon$ requires $n>\log\varepsilon/\log x$, and the required $n$ blows up as $x\to1$, so no uniform $N$ exists.
+Reference answer: Given $x\in I$ and $\varepsilon>0$, take $N$ from the uniform definition; it depends only on $\varepsilon$ and works for every $x$, hence for this $x$, so $n>N$ gives $|f_n(x)-f(x)|<\varepsilon$. The difference is that uniform convergence has $N=N(\varepsilon)$, while pointwise convergence allows $N=N(\varepsilon,x)$. In the $x^n$ example, $x^n<\varepsilon$ requires $n>\dfrac{\log\varepsilon}{\log x}$, and the required $n$ blows up as $x\to1$, so no uniform $N$ exists.
 
 **5. State and prove the Weierstrass M-test.**
 
@@ -425,12 +425,12 @@ $$
 
 Since $\sum M_k$ converges, for every $\varepsilon>0$ there is $N$ with tail below $\varepsilon$ once $m\ge N$. For each fixed $x$, $(S_n(x))$ is Cauchy, hence converges; call the limit $S(x)$. Letting $n\to\infty$ in the inequality gives $|S(x)-S_m(x)|\le\sum_{k=m+1}^\infty M_k<\varepsilon$ for all $x$, with a right side independent of $x$; this is uniform convergence.
 
-**6. Use the M-test to show $\sum x^n/n!$ converges uniformly on $[-L,L]$, and explain uniform convergence of a power series on $[-L,L]$ with $L<R$.**
+**6. Use the M-test to show $\sum \dfrac{x^n}{n!}$ converges uniformly on $[-L,L]$, and explain uniform convergence of a power series on $[-L,L]$ with $L<R$.**
 
-Reference answer: On $[-L,L]$, $|x^n/n!|\le L^n/n!$, and $\sum L^n/n!$ converges (ratio test, ratios $L/(n+1)\to0$), so the M-test applies. For $\sum a_nx^n$ with $L<R=1/M$ and $M=\limsup|a_n|^{1/n}$, we have $|a_nx^n|\le|a_n|L^n$ and
+Reference answer: On $[-L,L]$, $|\dfrac{x^n}{n!}|\le \dfrac{L^n}{n!}$, and $\sum \dfrac{L^n}{n!}$ converges (ratio test, ratios $\dfrac{L}{n+1}\to0$), so the M-test applies. For $\sum a_nx^n$ with $L<R=\dfrac{1}{M}$ and $M=\limsup|a_n|^{\frac{1}{n}}$, we have $|a_nx^n|\le|a_n|L^n$ and
 
 $$
-\limsup(|a_n|L^n)^{1/n}=ML=L/R<1,
+\limsup(|a_n|L^n)^{\frac{1}{n}}=ML=\frac{L}{R}<1,
 $$
 
 so the root test gives convergence of $\sum|a_n|L^n$, and the M-test gives uniformity. The inequality $L<R$ must be strict: at the endpoints the series may converge but uniformity generally fails, as with $\sum x^n$ on $[0,1)$.

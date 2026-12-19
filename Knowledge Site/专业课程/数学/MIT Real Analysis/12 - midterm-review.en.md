@@ -71,7 +71,7 @@ a_nb_n\to ab,
 \frac{1}{a_n}\to\frac1a\ (\text{for }a\ne0,\ a_n\ne0).
 $$
 
-The reciprocal needs the denominator to stay away from zero: from $a_n\to a\ne0$ we get $|a_n|>|a|/2$ eventually, hence
+The reciprocal needs the denominator to stay away from zero: from $a_n\to a\ne0$ we get $|a_n|>\dfrac{|a|}{2}$ eventually, hence
 
 $$
 \left|\frac1{a_n}-\frac1a\right|=\frac{|a_n-a|}{|a_n||a|}<\frac{2|a_n-a|}{|a|^2}\to0 .
@@ -134,7 +134,7 @@ This lemma translates function questions into sequence questions and is the brid
 
 ### Algebra of continuous functions
 
-If $f,g$ are continuous and $c$ is constant, then $f+cg$ and $fg$ are continuous; if $g$ never vanishes, so are $1/g$ and $f/g$.
+If $f,g$ are continuous and $c$ is constant, then $f+cg$ and $fg$ are continuous; if $g$ never vanishes, so are $\dfrac{1}{g}$ and $f/g$.
 
 With two starting points — constant functions are continuous, and $f(x)=x$ is continuous — induction gives:
 
@@ -159,7 +159,7 @@ Given $(a_n)$, the partial sums $S_n=\sum_{k=0}^{n}a_k$ form another sequence. *
 
 The first thing to check: if $\sum a_n$ converges, then $a_n\to0$, because $a_n=S_n-S_{n-1}$ and the difference of two convergent sequences tends to $0$.
 
-The converse fails: the harmonic series $\sum 1/n$ has terms tending to $0$ yet diverges. "Terms tend to zero" filters out obvious divergence; it is not a criterion.
+The converse fails: the harmonic series $\sum \dfrac{1}{n}$ has terms tending to $0$ yet diverges. "Terms tend to zero" filters out obvious divergence; it is not a criterion.
 
 ### Three series to memorise
 
@@ -180,7 +180,7 @@ Two details that cost marks:
 
 **Alternating harmonic series** $\sum_{n=1}^{\infty}\dfrac{(-1)^{n-1}}{n}$: convergent, but not absolutely convergent.
 
-Another useful convergent series is $\sum 1/n^2$, the yardstick for the comparison test.
+Another useful convergent series is $\sum \dfrac{1}{n^2}$, the yardstick for the comparison test.
 
 ### Absolute convergence
 
@@ -192,7 +192,7 @@ Absolute convergence buys two extra properties: the sum is unchanged under any r
 
 **Comparison test (version A).** If $0\le a_n\le b_n$ and $\sum b_n$ converges, then $\sum a_n$ converges; if $\sum a_n$ diverges, then $\sum b_n$ diverges.
 
-**Comparison test (version B).** If $a_n,b_n>0$ and $\lim a_n/b_n=L$ with $0<L<\infty$, the two series share their convergence behaviour.
+**Comparison test (version B).** If $a_n,b_n>0$ and $\lim \dfrac{a_n}{b_n}=L$ with $0<L<\infty$, the two series share their convergence behaviour.
 
 **Ratio test.** Suppose $a_n\ne0$ and $c=\lim\left|\dfrac{a_{n+1}}{a_n}\right|$ exists. If $c<1$ the series converges; if $c>1$ it diverges; if $c=1$ the test is inconclusive.
 
@@ -205,7 +205,7 @@ Both the ratio and root tests are descendants of the geometric series: the idea 
 A series $\sum a_nx^n$ is an ordinary series for each fixed $x$. Define
 
 $$
-R=\frac{1}{\limsup\sqrt[n]{|a_n|}}\quad(\text{with }1/0=\infty,\ 1/\infty=0).
+R=\frac{1}{\limsup\sqrt[n]{|a_n|}}\quad(\frac{\text{with }1}{0}=\infty,\ \frac{1}{\infty}=0).
 $$
 
 Then
@@ -268,9 +268,9 @@ The counterexample list that recurs throughout the review is worth memorising:
 | Claim | Counterexample |
 | --- | --- |
 | Bounded implies convergent | $(-1)^n$ |
-| Terms tend to 0 implies series converges | $\sum 1/n$ |
-| Convergent implies absolutely convergent | $\sum(-1)^{n-1}/n$ |
-| Cauchy implies convergent in a general metric space | $x_n=1/n$ in $X=(0,1]$ |
+| Terms tend to 0 implies series converges | $\sum \dfrac{1}{n}$ |
+| Convergent implies absolutely convergent | $\sum\dfrac{(-1)^{n-1}}{n}$ |
+| Cauchy implies convergent in a general metric space | $x_n=\dfrac{1}{n}$ in $X=(0,1]$ |
 | Bounded implies a convergent subsequence in a general metric space | same example |
 
 ### A recursive sequence
@@ -295,11 +295,11 @@ Listing the first few terms is not a proof; you must derive and verify the close
 
 ### A comparison test
 
-Suppose $0\le a_n<1/n^2$. Does $\sum a_n$ converge?
+Suppose $0\le a_n<\dfrac{1}{n^2}$. Does $\sum a_n$ converge?
 
-Since $0\le a_n<1/n^2$ and $\sum 1/n^2$ converges, the comparison test gives convergence immediately.
+Since $0\le a_n<\dfrac{1}{n^2}$ and $\sum \dfrac{1}{n^2}$ converges, the comparison test gives convergence immediately.
 
-The hypothesis $a_n\ge0$ is essential; without it, $a_n<1/n^2$ holds for divergent series too (take $a_n=-1$), and the claim is false.
+The hypothesis $a_n\ge0$ is essential; without it, $a_n<\dfrac{1}{n^2}$ holds for divergent series too (take $a_n=-1$), and the claim is false.
 
 ## What this lecture establishes
 
@@ -333,7 +333,7 @@ Reference answer: The theorem says "convergent $\iff$ bounded". Convergence impl
 
 **4. Determine whether $\sum_{n=1}^{\infty}\dfrac{(-1)^{n-1}}{n}$ converges, and whether it converges absolutely.**
 
-Reference answer: It converges by the alternating series test ($1/n$ decreases monotonically to $0$). It is not absolutely convergent, because $\sum 1/n$ is the harmonic series and diverges. So it is the standard example of "convergent but not absolutely convergent", showing absolute convergence is strictly stronger.
+Reference answer: It converges by the alternating series test ($\dfrac{1}{n}$ decreases monotonically to $0$). It is not absolutely convergent, because $\sum \dfrac{1}{n}$ is the harmonic series and diverges. So it is the standard example of "convergent but not absolutely convergent", showing absolute convergence is strictly stronger.
 
 **5. Find the radius of convergence of $\sum_{n=0}^{\infty} n^5 x^n$ and discuss the endpoints.**
 
@@ -347,11 +347,11 @@ so the series converges for $|x|<1$, diverges for $|x|>1$, and $R=1$. At $x=\pm1
 
 **6. Someone argues: "Since $a_n\to0$, the series $\sum a_n$ converges." What is wrong?**
 
-Reference answer: This mistakes a necessary condition for a sufficient one. Convergence of $\sum a_n$ does imply $a_n\to0$ (because $a_n=S_n-S_{n-1}$), but the converse fails. The harmonic series has $a_n=1/n\to0$ while its partial sums are unbounded: grouping terms in blocks of size $2^k$ gives at least $1/2$ per block, and infinitely many blocks diverge.
+Reference answer: This mistakes a necessary condition for a sufficient one. Convergence of $\sum a_n$ does imply $a_n\to0$ (because $a_n=S_n-S_{n-1}$), but the converse fails. The harmonic series has $a_n=\dfrac{1}{n}\to0$ while its partial sums are unbounded: grouping terms in blocks of size $2^k$ gives at least $\dfrac{1}{2}$ per block, and infinitely many blocks diverge.
 
 **7. Why does "Cauchy implies convergent" fail in a general metric space? Illustrate with $X=(0,1]$.**
 
-Reference answer: Cauchy-ness only says the tail bunches together; it does not say the point it is heading for belongs to the space. In $X=(0,1]$ take $x_n=1/n$. For any $\varepsilon>0$, choose $N>1/\varepsilon$; then $m,n\ge N$ gives $|1/m-1/n|<1/N<\varepsilon$, so the sequence is Cauchy. Its only candidate limit in $\mathbb R$ is $0$, which is not in $X$, so it does not converge in $X$. The Cauchy convergence theorem in $\mathbb R$ holds precisely because $\mathbb R$ is complete and has no such missing points.
+Reference answer: Cauchy-ness only says the tail bunches together; it does not say the point it is heading for belongs to the space. In $X=(0,1]$ take $x_n=\dfrac{1}{n}$. For any $\varepsilon>0$, choose $N>\dfrac{1}{\varepsilon}$; then $m,n\ge N$ gives $|\dfrac{1}{m}-\dfrac{1}{n}|<\dfrac{1}{N}<\varepsilon$, so the sequence is Cauchy. Its only candidate limit in $\mathbb R$ is $0$, which is not in $X$, so it does not converge in $X$. The Cauchy convergence theorem in $\mathbb R$ holds precisely because $\mathbb R$ is complete and has no such missing points.
 
 ## Relation to neighbouring lectures
 

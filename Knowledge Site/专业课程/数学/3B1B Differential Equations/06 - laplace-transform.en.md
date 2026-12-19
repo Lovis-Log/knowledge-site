@@ -36,7 +36,7 @@ The transform's answer is **poles**: plot the transformed function over the $s$-
 | 8:17 | The $\cos t$ example: at $s=i$ the exponent becomes zero |
 | 14:48 | Adding those average vectors tip to tail in the complex plane |
 | 20:43 | Analytic continuation: giving meaning beyond the convergence region |
-| 25:46 | The key result: the transform of $e^{at}$ is $1/(s-a)$ |
+| 25:46 | The key result: the transform of $e^{at}$ is $\dfrac{1}{s-a}$ |
 | 32:30 | Running the logic backwards with partial fractions |
 
 ## Why exponentials
@@ -99,7 +99,7 @@ The integrand is complex-valued, so what does its integral mean?
 
 Let $s$ be real and consider $\int_0^\infty e^{-st}dt$. With the familiar area reading: at $s=1$ the result is $1$, meaning the area under the curve is exactly $1$ — the infinite tail just fills out the unit square.
 
-Other values of $s$ squash the graph horizontally, and the area becomes $1/s$. **As $s$ shrinks toward $0$ the area grows, diverging quickly.**
+Other values of $s$ squash the graph horizontally, and the area becomes $\dfrac{1}{s}$. **As $s$ shrinks toward $0$ the area grows, diverging quickly.**
 
 But area is not the only reading. Here is one that generalizes: imagine the area over $[0,1]$ as a pool of water, allowed to level out. The water's height is the function's **average** over that interval. Since the interval has width $1$, area and height coincide numerically.
 
@@ -127,9 +127,9 @@ On the boundary — $s$ purely imaginary — it also fails to converge: $e^{-st}
 
 ## Analytic continuation
 
-For real $s$ we computed $\int_0^\infty e^{-st}dt=1/s$. The identity survives into the complex case, though that is not obvious. Check one point: as $s$ approaches $i$, the integral approaches $-i$, and indeed $1/i=-i$.
+For real $s$ we computed $\int_0^\infty e^{-st}dt=\dfrac{1}{s}$. The identity survives into the complex case, though that is not obvious. Check one point: as $s$ approaches $i$, the integral approaches $-i$, and indeed $\dfrac{1}{i}=-i$.
 
-The trouble is that the right-hand side, $1/s$, is defined everywhere except $s=0$, while the left side converges only on the right half-plane. At $s=-1$ the right side says $-1$, yet $\int_0^\infty e^{t}dt$ is plainly not $-1$.
+The trouble is that the right-hand side, $\dfrac{1}{s}$, is defined everywhere except $s=0$, while the left side converges only on the right half-plane. At $s=-1$ the right side says $-1$, yet $\int_0^\infty e^{t}dt$ is plainly not $-1$.
 
 This leads to **analytic continuation**, one of the sharpest differences between real and complex functions.
 
@@ -141,9 +141,9 @@ For our purposes: the defining integral usually converges only on a half-plane, 
 
 ## The transform of an exponential
 
-$1/s$ is the purest pole: it looks like division by zero at $s=0$, and the plot resembles a circus tent with a pole through that point.
+$\dfrac{1}{s}$ is the purest pole: it looks like division by zero at $s=0$, and the plot resembles a circus tent with a pole through that point.
 
-It is also the **Laplace transform of the constant function $1$**: the constant maps to $1/s$, with a pole at $0$.
+It is also the **Laplace transform of the constant function $1$**: the constant maps to $\dfrac{1}{s}$, with a pole at $0$.
 
 Almost for free this generalizes: **the transform of any exponential is again a simple pole**, just somewhere else.
 
@@ -161,7 +161,7 @@ $$
 
 with a pole at $s=a$.
 
-If you remember one fact from this lecture, make it this: **the transform of $e^{at}$ is $1/(s-a)$, with a simple pole at $s=a$. Poles expose the exponential pieces of the original.**
+If you remember one fact from this lecture, make it this: **the transform of $e^{at}$ is $\dfrac{1}{s-a}$, with a simple pole at $s=a$. Poles expose the exponential pieces of the original.**
 
 ## The full $\cos t$ example
 
@@ -170,7 +170,7 @@ Linearity does the rest: scaling and addition inside pass outside the transform.
 $$
 \mathcal{L}\{\cos t\}
 =\tfrac12\mathcal{L}\{e^{it}\}+\tfrac12\mathcal{L}\{e^{-it}\}
-=\frac{1/2}{s-i}+\frac{1/2}{s+i}.
+=\frac{\frac{1}{2}}{s-i}+\frac{\frac{1}{2}}{s+i}.
 $$
 
 The first term has a pole at $i$, the second at $-i$. Combining over a common denominator gives the form you would find in a table:
@@ -185,7 +185,7 @@ The picture agrees. The path of $\cos t\cdot e^{-st}$ is far messier, swinging l
 
 The reasoning can be reversed, and that direction is closer to actual practice:
 
-1. Compute $\int_0^\infty \cos t\,e^{-st}dt=s/(s^2+1)$ directly by parts;
+1. Compute $\int_0^\infty \cos t\,e^{-st}dt=\dfrac{s}{s^2+1}$ directly by parts;
 2. Split it with **partial fractions**;
 3. The poles at $i$ and $-i$ appear immediately, together with the coefficients $\tfrac12$;
 4. Hence the original contains $e^{it}$ and $e^{-it}$.
@@ -202,9 +202,9 @@ On the imaginary axis the Laplace transform is essentially the Fourier transform
 - A complex integral can be read as the limit of average vectors stacked tip to tail.
 - The integral converges only for sufficiently large $\mathrm{Re}(s)$; values on the left half-plane come from analytic continuation.
 - A differentiable complex function has at most one differentiable extension, which is the basis of analytic continuation.
-- $\mathcal{L}\{1\}=1/s$, with a pole at $0$.
-- $\mathcal{L}\{e^{at}\}=1/(s-a)$, with a pole at $a$ — the one fact to remember.
-- The transform is linear, so the transform of $\cos t$ is a sum of two pole terms, which combine to $s/(s^2+1)$.
+- $\mathcal{L}\{1\}=\dfrac{1}{s}$, with a pole at $0$.
+- $\mathcal{L}\{e^{at}\}=\dfrac{1}{s-a}$, with a pole at $a$ — the one fact to remember.
+- The transform is linear, so the transform of $\cos t$ is a sum of two pole terms, which combine to $\dfrac{s}{s^2+1}$.
 - On the imaginary axis the Laplace transform coincides in essence with the Fourier transform.
 - In practice the logic often runs backwards: integrate, apply partial fractions, read the poles.
 
@@ -220,11 +220,11 @@ Reference answer: the integral over a unit interval is the average (centre of ma
 
 **3. Why is the left half-plane not plotted, and do those values mean anything?**
 
-Reference answer: for $\mathrm{Re}(s)<0$, the modulus of $e^{-st}$ is $e^{-\sigma t}$ with $\sigma<0$, which grows exponentially, so the defining integral diverges and has no value. The analytic expression $1/s$ (or $F(s)$ in general) is still defined there and gives the analytic continuation of the integral. The continuation is not equal to the original integral, but it preserves structural information about the function, especially the location of poles, which is exactly what is needed.
+Reference answer: for $\mathrm{Re}(s)<0$, the modulus of $e^{-st}$ is $e^{-\sigma t}$ with $\sigma<0$, which grows exponentially, so the defining integral diverges and has no value. The analytic expression $\dfrac{1}{s}$ (or $F(s)$ in general) is still defined there and gives the analytic continuation of the integral. The continuation is not equal to the original integral, but it preserves structural information about the function, especially the location of poles, which is exactly what is needed.
 
 **4. Why do poles expose exponential pieces? Illustrate with $\cos t$.**
 
-Reference answer: since $\mathcal{L}\{e^{at}\}=1/(s-a)$ has a pole at $s=a$, each pole location corresponds to one exponential $e^{at}$ in the original. For $\cos t=\tfrac12e^{it}+\tfrac12e^{-it}$, the transform is $\tfrac12/(s-i)+\tfrac12/(s+i)$ with poles at $i$ and $-i$, matching the two exponentials; the coefficients $\tfrac12$ are read off the partial-fraction numerators. Pole positions give the frequencies, residues give the weights.
+Reference answer: since $\mathcal{L}\{e^{at}\}=\dfrac{1}{s-a}$ has a pole at $s=a$, each pole location corresponds to one exponential $e^{at}$ in the original. For $\cos t=\tfrac12e^{it}+\tfrac12e^{-it}$, the transform is $\dfrac{\tfrac12}{s-i}+\dfrac{\tfrac12}{s+i}$ with poles at $i$ and $-i$, matching the two exponentials; the coefficients $\tfrac12$ are read off the partial-fraction numerators. Pole positions give the frequencies, residues give the weights.
 
 **5. How does the Laplace transform on the imaginary axis differ from the Fourier transform?**
 

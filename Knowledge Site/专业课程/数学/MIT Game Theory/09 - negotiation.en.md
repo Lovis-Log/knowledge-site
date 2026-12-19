@@ -256,7 +256,7 @@ Writing out the payoffs makes the comparison exact: with the seller first the se
 
 *Figure: the first-mover advantage fades as patience rises. At δ→1 the two curves meet at v/2, because "tomorrow" is barely different from "today".*
 
-As $\delta\to1$ both curves converge to $v/2$ and the advantage **disappears**. Why? Because $\delta\to1$ means both sides are extremely patient, and "the other side proposes first tomorrow" is then almost indistinguishable from "I propose first today". Ball gives a second reading: $\delta\to1$ can also mean the interval between offers is tiny — if the two of you counter every millisecond, who speaks first really does not matter.
+As $\delta\to1$ both curves converge to $\dfrac{v}{2}$ and the advantage **disappears**. Why? Because $\delta\to1$ means both sides are extremely patient, and "the other side proposes first tomorrow" is then almost indistinguishable from "I propose first today". Ball gives a second reading: $\delta\to1$ can also mean the interval between offers is tiny — if the two of you counter every millisecond, who speaks first really does not matter.
 
 He closes with a **heuristic derivation** that avoids the full recursion, and it is worth memorising. With $n$ large, period 0 and period 2 are nearly identical situations (roughly a billion periods remain in both cases), so set $P_0^\ast\approx P_2^\ast$. The even-period recursion gives
 
@@ -291,7 +291,7 @@ Ball notes that this difference-of-squares factorisation is a trick worth rememb
 3. The recursion is $s^\ast_{2n-2}=s^\ast_{2n-1}+c_d$: the defendant pays more today to save one period of fees. In general, odd periods give $J-\hat C_p+(k-1)(c_d-c_p)$ and even periods $J-\hat C_p+k c_d-(k-1)c_p$.
 4. The equilibrium is **settlement in period 0** at $J-\hat C_p+n c_d-(n-1)c_p$: decreasing in the plaintiff's trial cost, increasing in the defendant's relative per-period cost and in the distance to trial. $\hat C_d$ is absent because the defendant proposes last; with an odd number of periods the roles flip.
 5. The absence of delay shows that **delay comes from incomplete information**: opening with a price only a soft opponent would accept is a way of buying information.
-6. Price haggling replaces additive costs with discounting; the recursions $v-p_t=\delta(v-p_{t+1})$ and $p_t=\delta p_{t+1}$ give the limits $P_0^\ast=\frac{v}{1+\delta}$ (seller first) and $\frac{\delta v}{1+\delta}$ (buyer first). As $\delta\to1$ the first-mover advantage vanishes and both get $v/2$.
+6. Price haggling replaces additive costs with discounting; the recursions $v-p_t=\delta(v-p_{t+1})$ and $p_t=\delta p_{t+1}$ give the limits $P_0^\ast=\frac{v}{1+\delta}$ (seller first) and $\frac{\delta v}{1+\delta}$ (buyer first). As $\delta\to1$ the first-mover advantage vanishes and both get $\dfrac{v}{2}$.
 
 ## Check your understanding
 
@@ -317,4 +317,4 @@ Because accepting and rejecting both happen "today", so both options carry the s
 
 **6. Why does the first-mover advantage vanish as $\delta\to1$?**
 
-Because $\delta\to1$ means waiting costs almost nothing, so "I propose first today" and "the other side proposes first tomorrow" become nearly equivalent. Formally, the seller-first price $\frac{v}{1+\delta}$ and the buyer-first price $\frac{\delta v}{1+\delta}$ both equal $v/2$ at $\delta=1$. Ball offers a second reading: $\delta\to1$ can mean offers follow each other in rapid succession, and if you counter every millisecond, who speaks first is genuinely irrelevant. Conversely, the smaller $\delta$ is (the more impatient the players), the more the first mover can extract and the wider the gap between the two curves.
+Because $\delta\to1$ means waiting costs almost nothing, so "I propose first today" and "the other side proposes first tomorrow" become nearly equivalent. Formally, the seller-first price $\frac{v}{1+\delta}$ and the buyer-first price $\frac{\delta v}{1+\delta}$ both equal $\dfrac{v}{2}$ at $\delta=1$. Ball offers a second reading: $\delta\to1$ can mean offers follow each other in rapid succession, and if you counter every millisecond, who speaks first is genuinely irrelevant. Conversely, the smaller $\delta$ is (the more impatient the players), the more the first mover can extract and the wider the gap between the two curves.

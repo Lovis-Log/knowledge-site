@@ -28,7 +28,7 @@ Ball's model is deliberately spare: $n$ advertisers, $m$ slots, slot $j$ has cli
 
 **GSP (generalised second price)** is the obvious generalisation: the $k$-th highest bid takes slot $k$ and pays the $(k+1)$-th highest bid. With one item it reduces to the second price, so it looks sensible. It has one fatal flaw: **it no longer rewards truthfulness**. Losing is now a milder punishment — you do not get nothing, you drop one slot. If two slots have similar click-through rates, shading pays well.
 
-**VCG** generalises along a different axis. Instead of asking "pay the next bid", it asks what the second price was really charging: the **externality**. By showing up, I push everyone else from "gets the object" to "gets nothing", and their loss is my payment. In the multi-slot version, occupying slot $j$ pushes everyone below me down one slot, so I should pay the total click-through loss I impose. The result is a weighted average of all lower bids, with weights $(\alpha^{k-1}-\alpha^k)/\alpha^j$ — nonnegative, summing to at most one. For the same nonnegative bids, this price is no higher than GSP’s. VCG’s truthfulness follows from its externality-based incentive argument.
+**VCG** generalises along a different axis. Instead of asking "pay the next bid", it asks what the second price was really charging: the **externality**. By showing up, I push everyone else from "gets the object" to "gets nothing", and their loss is my payment. In the multi-slot version, occupying slot $j$ pushes everyone below me down one slot, so I should pay the total click-through loss I impose. The result is a weighted average of all lower bids, with weights $\dfrac{\alpha^{k-1}-\alpha^k}{\alpha^j}$ — nonnegative, summing to at most one. For the same nonnegative bids, this price is no higher than GSP’s. VCG’s truthfulness follows from its externality-based incentive argument.
 
 The final fifteen minutes abstract the mechanism: a decision $x$ from some set $X$, each player's value a whole function $v_i:X\to\mathbb R$, reports elicited, the welfare-maximising $x$ chosen, and each player charged "how much better off others could have been" minus "how well off they actually are". That is VCG in general form.
 
@@ -77,13 +77,13 @@ Why is this not private values? Because "I know $\theta_1$" is not "I know what 
 
 ### Where the naive approach goes wrong
 
-A natural fix is to replace the unknown part with its expectation. Since $\theta_2$ is uniform on $[0,1]$ with mean $1/2$, my valuation is
+A natural fix is to replace the unknown part with its expectation. Since $\theta_2$ is uniform on $[0,1]$ with mean $\dfrac{1}{2}$, my valuation is
 
 $$
 \tilde v_1=\theta_1+\tfrac12 .
 $$
 
-Then treat this as an ordinary private-values auction and, in a second-price format, bid $\theta_1+1/2$ truthfully. The switch of format is deliberate: only in a second price is "bid your value" already optimal, so the private-values argument can be carried over intact and then watched for the point where it breaks.
+Then treat this as an ordinary private-values auction and, in a second-price format, bid $\theta_1+\dfrac{1}{2}$ truthfully. The switch of format is deliberate: only in a second price is "bid your value" already optimal, so the private-values argument can be carried over intact and then watched for the point where it breaks.
 
 Ball kills this with numbers. Let $\theta_1=0.4$ and $\theta_2=0.3$. The naive strategy has bidder 1 bid $0.4+0.5=0.9$ and bidder 2 bid $0.3+0.5=0.8$.
 
@@ -265,7 +265,7 @@ $$
 p^{j}_{VCG}\le b^{(j+1)}=p^{j}_{GSP}.
 $$
 
-**With the same nonnegative bids, the VCG price is no higher than GSP for each slot.** It is strictly lower if a later bid with positive weight is below the next bid. Check it on the earlier example: slot 1 has two lower bids, so $p^1_{VCG}=\big(7(\alpha^1-\alpha^2)+5\alpha^2\big)/\alpha^1=7-2\alpha^2/\alpha^1<7$, while slot 2 has only the bid 5 below it, the weights sum to exactly 1, and $p^2_{VCG}=5=p^2_{GSP}$. Thus the last slot in this example has the same price under both rules.
+**With the same nonnegative bids, the VCG price is no higher than GSP for each slot.** It is strictly lower if a later bid with positive weight is below the next bid. Check it on the earlier example: slot 1 has two lower bids, so $p^1_{VCG}=\big(7(\alpha^1-\alpha^2)+5\alpha^2\big)/\alpha^1=7-\dfrac{2\alpha^2}{\alpha^1}<7$, while slot 2 has only the bid 5 below it, the weights sum to exactly 1, and $p^2_{VCG}=5=p^2_{GSP}$. Thus the last slot in this example has the same price under both rules.
 
 That explains both phenomena at once. GSP charges too much, so shading pays; VCG shades on your behalf and then charges you, so there is nothing left to gain from shading — truthful bidding is weakly dominant.
 
@@ -280,7 +280,7 @@ Ball offers a sharp sanity check. Suppose there are $n$ advertisers and $n$ slot
 Now there is **no scarcity**: my slot does not matter, and nobody is competing for anything.
 
 - Under GSP, what happens? I shade all the way to 0, because bidding 0 still gets me an equally good slot. Shading is total.
-- Under VCG? All the $\alpha$ are equal, so every weight $(\alpha^{k-1}-\alpha^{k})/\alpha^{j}=0$, and the price is identically 0.
+- Under VCG? All the $\alpha$ are equal, so every weight $\dfrac{\alpha^{k-1}-\alpha^{k}}{\alpha^{j}}=0$, and the price is identically 0.
 
 Revenue is 0 either way, but for different reasons: GSP because everyone has a strong incentive to bid 0, VCG because the mechanism computes 0 directly. Ball's phrasing is neat: VCG shades on your behalf, shades all the way to zero, and therefore you are willing to tell the truth. There is no free lunch — the price is low because nothing should be charged, not because the mechanism is generous.
 
@@ -339,7 +339,7 @@ This also closes the arc: second price, then revenue equivalence, then GSP's fai
 2. In a wallet auction private values fail — another's information enters my valuation — so winning is itself bad news. That is the **winner's curse**, and treating an expectation as a valuation loses money systematically.
 3. Keyword advertising is a **multi-object, heterogeneous** auction, so single-item tools do not transfer; the primitives are slot click-through rates $\alpha_j$ and per-click values $v_i$.
 4. GSP gives slot $k$ to the $k$-th highest bid and charges the $(k+1)$-th. Because losing only costs you one slot, shading becomes attractive and truthful bidding is no longer an equilibrium.
-5. VCG charges the externality: the price is a weighted average of all lower bids with weights $w_k=(\alpha^{k-1}-\alpha^k)/\alpha^j$, nonnegative and summing to $(\alpha^j-\alpha^n)/\alpha^j\le 1$, hence no higher than GSP's price, and equal to it in the last slot.
+5. VCG charges the externality: the price is a weighted average of all lower bids with weights $w_k=\dfrac{\alpha^{k-1}-\alpha^k}{\alpha^j}$, nonnegative and summing to $\dfrac{\alpha^j-\alpha^n}{\alpha^j}\le 1$, hence no higher than GSP's price, and equal to it in the last slot.
 6. Abstract VCG works for any collective decision problem: choose the welfare-maximising $x$, charge "what others could have had minus what they got", and truthful reporting is weakly dominant.
 
 ## Check your understanding
@@ -358,11 +358,11 @@ Bidder 2, bidding 8, takes slot 1 and pays the second-highest bid, 7. Bidder 1, 
 
 **4. If bidder 2's true value is 8 in that example, when does she prefer shading to 6?**
 
-Bidding 8 truthfully gives $\alpha_1(8-7)=\alpha_1$. Shading to 6 drops her to slot 2 and makes her pay 5, giving $\alpha_2(8-5)=3\alpha_2$. Shading is better exactly when $3\alpha_2>\alpha_1$, i.e. $\alpha_2>\alpha_1/3$. The closer the two click-through rates, the more profitable the shading.
+Bidding 8 truthfully gives $\alpha_1(8-7)=\alpha_1$. Shading to 6 drops her to slot 2 and makes her pay 5, giving $\alpha_2(8-5)=3\alpha_2$. Shading is better exactly when $3\alpha_2>\alpha_1$, i.e. $\alpha_2>\dfrac{\alpha_1}{3}$. The closer the two click-through rates, the more profitable the shading.
 
 **5. Why do the VCG weights sum to at most one?**
 
-Because $w_k=(\alpha^{k-1}-\alpha^k)/\alpha^j$ forms a telescoping sum: interior terms cancel and only $(\alpha^j-\alpha^n)/\alpha^j=1-\alpha^n/\alpha^j$ survives, which is at most 1 with equality iff the last slot has click-through rate zero. A total below one means the price is strictly below what it would be if every lower bid equalled $b^{(j+1)}$ — that is, strictly below GSP.
+Because $w_k=\dfrac{\alpha^{k-1}-\alpha^k}{\alpha^j}$ forms a telescoping sum: interior terms cancel and only $\dfrac{\alpha^j-\alpha^n}{\alpha^j}=1-\dfrac{\alpha^n}{\alpha^j}$ survives, which is at most 1 with equality iff the last slot has click-through rate zero. A total below one means the price is strictly below what it would be if every lower bid equalled $b^{(j+1)}$ — that is, strictly below GSP.
 
 **6. When all slots are identical, both GSP and VCG raise zero. What is the difference?**
 

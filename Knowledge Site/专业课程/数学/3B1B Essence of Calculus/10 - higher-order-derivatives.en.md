@@ -87,7 +87,7 @@ $$
 \frac{ddf}{dx^2} ,
 $$
 
-with the square in the denominator because the numerator really is of order $dx^2$. Writing $d^2f/dx^2$ merely abbreviates $(dx)^2$, and the parentheses are conventionally dropped.
+with the square in the denominator because the numerator really is of order $dx^2$. Writing $\dfrac{d^2f}{dx^2}$ merely abbreviates $(dx)^2$, and the parentheses are conventionally dropped.
 
 The notation is not arbitrary typography; it records a fact: **the second derivative is the difference of two first differences divided by the square of the step**, and the orders balance to leave a finite number.
 
@@ -125,7 +125,7 @@ Beyond that, higher derivatives add no new concept; they repeat the same operati
 
 - The second derivative is the derivative of the derivative, describing how the slope changes.
 - Curving upward gives a positive second derivative, downward a negative one, and a straight stretch zero; the magnitude reflects how sharply it bends.
-- The notation $d^2f/dx^2$ comes from "difference of two first differences over the square of the step," since $ddf$ is proportional to $dx^2$.
+- The notation $\dfrac{d^2f}{dx^2}$ comes from "difference of two first differences over the square of the step," since $ddf$ is proportional to $dx^2$.
 - In motion, the first derivative of position is velocity and the second is acceleration.
 - The third derivative is the rate of change of acceleration, called jerk in physics.
 - Higher derivatives introduce no new concept, but they determine everything in Taylor series.

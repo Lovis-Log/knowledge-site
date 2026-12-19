@@ -22,7 +22,7 @@ sources: [{"kind": "article", "title": "第10章1-3节 热力学第一定律 准
 
 如活塞运动：快——非平衡过程，慢——准平衡。许多实际过程都可看作准静态过程。例如：气缸中气体的压强从不均匀到均匀只需约 $10^{-16}$ 秒。
 
-![活塞缓慢运动时气缸内气体处于准平衡态：紫色小球表示气体分子，绿色圆盘为活塞。](/course-materials/campus-basic-physics/figures/10-01.png)
+![活塞缓慢运动时气缸内气体处于准平衡态：紫色小球表示气体分子，绿色圆盘为活塞。](/course-materials/campus-basic-physics/figures/10-01.webp)
 
 *图：活塞在气缸中运动。过程足够慢时，任意时刻气缸内气体都可近似看作处于准平衡态。*
 
@@ -45,11 +45,11 @@ $P$—$V$ 图：一点代表一个状态，一条曲线就表示一系列平衡�
 - 循环过程——末态等于初态的过程。
 - 一般过程——不同于上述的任意过程。
 
-![p–V 图上的四条准静态过程曲线：竖直向上的等容线、水平向右的等压线、蓝色等温线 T=C、红色绝热线 Q=0。](/course-materials/campus-basic-physics/figures/10-02.png)
+![p–V 图上的四条准静态过程曲线：竖直向上的等容线、水平向右的等压线、蓝色等温线 T=C、红色绝热线 Q=0。](/course-materials/campus-basic-physics/figures/10-02.webp)
 
 *图：p–V 图上的等容过程（竖直线）、等压过程（水平线）、等温过程 $T=C$（蓝色曲线，红点为初始状态）与绝热过程 $Q=0$（红色曲线）。*
 
-![p–V 图上的线性过程（棕色斜直线）与循环过程（蓝色闭合曲线）。](/course-materials/campus-basic-physics/figures/10-03.png)
+![p–V 图上的线性过程（棕色斜直线）与循环过程（蓝色闭合曲线）。](/course-materials/campus-basic-physics/figures/10-03.webp)
 
 *图：左下方斜直线表示不限于上述四种的一般过程；右侧蓝色闭合曲线表示循环过程，沿曲线绕行一周回到初态。*
 
@@ -70,7 +70,7 @@ $P$—$V$ 图：一点代表一个状态，一条曲线就表示一系列平衡�
 - **做功**：通过物体宏观位移完成——将物体宏观运动的机械能转化成为分子的热运动能。
 - **传热**：通过微观分子间的相互作用（碰撞）来完成。
 
-![左侧两团气体温度分别为 T1、T2，中间隔板；经热传导后变为右侧温度均匀的 T。](/course-materials/campus-basic-physics/figures/10-04.png)
+![左侧两团气体温度分别为 T1、T2，中间隔板；经热传导后变为右侧温度均匀的 T。](/course-materials/campus-basic-physics/figures/10-04.webp)
 
 *图：温度不同的两部分气体通过微观分子碰撞交换能量，最终达到同一温度；传热不需要宏观位移。*
 
@@ -92,15 +92,15 @@ $$
 
 功等于 $p$–$V$ 图上从 $V_1\to V_2$ 过程曲线下面的面积。做功多少与具体过程相关。
 
-![气缸内准静态膨胀：活塞面积 S，气体压力 F 推动活塞向右移动 dl，体积增大 dV=S dl。](/course-materials/campus-basic-physics/figures/10-05.png)
+![气缸内准静态膨胀：活塞面积 S，气体压力 F 推动活塞向右移动 dl，体积增大 dV=S dl。](/course-materials/campus-basic-physics/figures/10-05.webp)
 
 *图：截面积为 $S$ 的气缸内，气体压力 $F$ 推动活塞移动 $dl$；扫过的体积 $dV=S\,dl$。*
 
-![p–V 图中从状态 a 到状态 b 的蓝色过程曲线，窄条面积标为 δA=p dV，横轴标 V1、V2。](/course-materials/campus-basic-physics/figures/10-06.png)
+![p–V 图中从状态 a 到状态 b 的蓝色过程曲线，窄条面积标为 δA=p dV，横轴标 V1、V2。](/course-materials/campus-basic-physics/figures/10-06.webp)
 
 *图：$p$–$V$ 图上过程曲线下的窄条面积 $\delta A=p\,dV$；从 $V_1$ 到 $V_2$ 积分得到过程曲线下方的总面积。*
 
-![p–V 图中同一对初末态 a、b 之间的两条不同路径：蓝色曲线 a→b，以及红绿折线（绿色竖直段与红色水平段）。](/course-materials/campus-basic-physics/figures/10-07.png)
+![p–V 图中同一对初末态 a、b 之间的两条不同路径：蓝色曲线 a→b，以及红绿折线（绿色竖直段与红色水平段）。](/course-materials/campus-basic-physics/figures/10-07.webp)
 
 *图：同一初态 $a$ 与末态 $b$ 之间的两条不同路径：蓝色曲线与红绿折线。两条路径下方的面积不同，说明功取决于具体过程。*
 
@@ -184,7 +184,7 @@ $$
 
 例：热力学系统经历如图所示过程后回到初态 $a$。设过程 $abc$ 中吸热 $600\ \mathrm{J}$；过程 $cda$ 向外放热 $450\ \mathrm{J}$，对外做功 $-150\ \mathrm{J}$，求系统在 $abc$ 过程中内能的增量及对外做功。
 
-![p–V 图上的循环：初态 a、末态 c 分别在 V1、V2 处，蓝色上支曲线 abc（a→c）与红色下支曲线 cda（c→a）组成闭合回路。](/course-materials/campus-basic-physics/figures/10-08.png)
+![p–V 图上的循环：初态 a、末态 c 分别在 V1、V2 处，蓝色上支曲线 abc（a→c）与红色下支曲线 cda（c→a）组成闭合回路。](/course-materials/campus-basic-physics/figures/10-08.webp)
 
 *图：过程 $abc$ 沿蓝色曲线由 $a$ 经 $b$ 到 $c$，过程 $cda$ 沿红色曲线由 $c$ 经 $d$ 回到 $a$，两过程组成循环 $abcda$；虚线投影为 $V_1$、$V_2$。*
 

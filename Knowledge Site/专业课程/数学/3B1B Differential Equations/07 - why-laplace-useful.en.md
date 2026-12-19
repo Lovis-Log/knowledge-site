@@ -49,7 +49,7 @@ Recap three established facts:
 
 - In $e^{st}$, $s$ is complex; a larger imaginary part means faster oscillation, a negative real part decay, a positive one growth.
 - Many functions decompose into exponential pieces, and poles on the $s$-plane mark those pieces.
-- Two basic properties: $\mathcal{L}\{e^{at}\}=1/(s-a)$, and the transform is linear.
+- Two basic properties: $\mathcal{L}\{e^{at}\}=\dfrac{1}{s-a}$, and the transform is linear.
 
 Those alone support qualitative analysis: poles with imaginary parts mean oscillation, negative real parts mean decay, positive real parts mean instability.
 
@@ -178,7 +178,7 @@ For the $\pm\omega i$ pair, the two complex exponentials combine into the steady
 
 ### First explanation: check it on an exponential
 
-Try the object we know best, $e^{at}$. Its derivative is $a e^{at}$, so by linearity the transform of the derivative is $a/(s-a)$.
+Try the object we know best, $e^{at}$. Its derivative is $a e^{at}$, so by linearity the transform of the derivative is $\dfrac{a}{s-a}$.
 
 That looks wrong: the factor is the constant $a$, not the new variable $s$.
 
@@ -222,7 +222,7 @@ That is the next lecture, which introduces contour integrals and reinvents the t
 - For the driven oscillator, the denominator of $X(s)$ has four roots: two from the spring (left half-plane, transient) and two from the forcing (imaginary axis, steady state).
 - Pole positions give the physics directly: real part for growth or decay, imaginary part for frequency.
 - The solution is a decaying natural oscillation plus a driven cosine; the messy startup is the transient still present.
-- Inversion uses partial fractions: $1/(s-s_k)$ maps to $e^{s_k t}$, poles into exponents, constants into coefficients.
+- Inversion uses partial fractions: $\dfrac{1}{s-s_k}$ maps to $e^{s_k t}$, poles into exponents, constants into coefficients.
 - The steady amplitude depends on the gap between the two frequencies — the heart of resonance and of bridge engineering.
 - Three explanations of the derivative property: checking an exponential (limited but vivid), integration by parts (clean but opaque), and inversion (deepest, deferred).
 
@@ -242,11 +242,11 @@ Reference answer: the transient and steady components have different frequencies
 
 **4. Verify $\mathcal{L}\{f'\}=sF(s)-f(0)$ on $e^{at}$ and state the limitation of that check.**
 
-Reference answer: the derivative of $e^{at}$ is $ae^{at}$, whose transform is $a/(s-a)$ by linearity. Meanwhile $sF(s)-f(0)=s/(s-a)-1=(s-(s-a))/(s-a)=a/(s-a)$, so the two agree. The limitation is that it verifies a single function; linearity extends it to finite combinations of exponentials but not to general functions, which require integration by parts or inversion theory.
+Reference answer: the derivative of $e^{at}$ is $ae^{at}$, whose transform is $\dfrac{a}{s-a}$ by linearity. Meanwhile $sF(s)-f(0)=\dfrac{s}{s-a}-1=\dfrac{s-(s-a)}{s-a}=\dfrac{a}{s-a}$, so the two agree. The limitation is that it verifies a single function; linearity extends it to finite combinations of exponentials but not to general functions, which require integration by parts or inversion theory.
 
 **5. Why does the dependence of the steady amplitude on the two frequencies matter?**
 
-Reference answer: in the limit of small damping the steady coefficient behaves like a factor proportional to $1/(\omega_0^2-\omega^2)$. As the driving frequency approaches the natural frequency the denominator shrinks and the amplitude grows sharply — resonance. In engineering, if an external excitation such as wind, earthquakes, or footsteps approaches a structure's natural frequency, the response can far exceed expectations, so design keeps natural frequencies away from likely excitation frequencies or adds damping to cap the peak. The 1940 Tacoma Narrows collapse is often cited here, but later analysis attributes it mainly to aeroelastic flutter — a self-excited oscillation — rather than simple resonance with the wind; it illustrates a related instability, not a direct consequence of this formula.
+Reference answer: in the limit of small damping the steady coefficient behaves like a factor proportional to $\dfrac{1}{\omega_0^2-\omega^2}$. As the driving frequency approaches the natural frequency the denominator shrinks and the amplitude grows sharply — resonance. In engineering, if an external excitation such as wind, earthquakes, or footsteps approaches a structure's natural frequency, the response can far exceed expectations, so design keeps natural frequencies away from likely excitation frequencies or adds damping to cap the peak. The 1940 Tacoma Narrows collapse is often cited here, but later analysis attributes it mainly to aeroelastic flutter — a self-excited oscillation — rather than simple resonance with the wind; it illustrates a related instability, not a direct consequence of this formula.
 
 ## How it connects
 

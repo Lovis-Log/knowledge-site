@@ -33,7 +33,7 @@ Then one step further: use open sets to define **covers**, and "every open cover
 | 3:13 | Union, intersection, complement |
 | 5:51 | Arbitrary unions of open sets are open (proof) |
 | 8:20 | Finite intersections of open sets are open (proof) |
-| 12:36 | The infinite-intersection counterexample $(-1/n,1/n)$ |
+| 12:36 | The infinite-intersection counterexample $(-\dfrac{1}{n},\dfrac{1}{n})$ |
 | 15:10 | Lemma: $\{y:d(y,x)>r\}$ is open (proof) |
 | 23:37 | Definition of a closed set |
 | 25:14 | Theorem: closed iff limits of convergent sequences stay inside (both directions) |
@@ -76,13 +76,13 @@ The index set may be arbitrarily large — even uncountable.
 
 ### The infinite-intersection counterexample
 
-In $\mathbb R$ take $O_n=(-1/n,1/n)$. Each is open, yet
+In $\mathbb R$ take $O_n=(-\dfrac{1}{n},\dfrac{1}{n})$. Each is open, yet
 
 $$
 \bigcap_{n=1}^{\infty}O_n=\{0\}
 $$
 
-is not open. The reason is sharp: $\inf_n 1/n=0$, there is no positive lower bound, and the `min` step has no infinite analogue.
+is not open. The reason is sharp: $\dfrac{\inf_n 1}{n}=0$, there is no positive lower bound, and the `min` step has no infinite analogue.
 
 The counterexample returns later — it also shows why "infinite intersection of open sets" and "infinite union of closed sets" both need a finiteness restriction.
 
@@ -138,13 +138,13 @@ But $x_n\to x$ means all sufficiently late terms lie in this ball, which sits en
 
 Assume $C$ has the property that limits of convergent sequences in $C$ stay in $C$; show $X\setminus C$ is open.
 
-Take $x\in X\setminus C$. Suppose no ball around $x$ lies in the complement, i.e. for every $n$ the ball $B_{1/n}(x)$ fails to be contained in the complement. Then we may choose
+Take $x\in X\setminus C$. Suppose no ball around $x$ lies in the complement, i.e. for every $n$ the ball $B_{\frac{1}{n}}(x)$ fails to be contained in the complement. Then we may choose
 
 $$
-x_n\in B_{1/n}(x)\cap C .
+x_n\in B_{\frac{1}{n}}(x)\cap C .
 $$
 
-Since $d(x_n,x)<1/n$, we get $x_n\to x$. By hypothesis the limit belongs to $C$ — but $x$ was chosen in the complement, a contradiction. So the complement is open and $C$ is closed. $\square$
+Since $d(x_n,x)<\dfrac{1}{n}$, we get $x_n\to x$. By hypothesis the limit belongs to $C$ — but $x$ was chosen in the complement, a contradiction. So the complement is open and $C$ is closed. $\square$
 
 Both directions rest on one translation: **"not in the open set" becomes "there is a ball entirely inside the set"**.
 
@@ -224,7 +224,7 @@ $$
 
 Recall the main line: in $\mathbb R$, the Cauchy convergence theorem is proved via Bolzano–Weierstrass, which says every bounded sequence has a convergent subsequence.
 
-In a general metric space BW fails (the previous lecture's $X=(0,1]$, $x_n=1/n$). The Cauchy convergence theorem then fails too.
+In a general metric space BW fails (the previous lecture's $X=(0,1]$, $x_n=\dfrac{1}{n}$). The Cauchy convergence theorem then fails too.
 
 Compactness is exactly the hypothesis that repairs this: **on a compact set every sequence has a convergent subsequence**. That is the metric-space BW theorem proved next lecture, and the main motivation for the definition.
 
@@ -266,7 +266,7 @@ $$
 E_n=\left\{y\in X : d(y,x)>\frac1n\right\}.
 $$
 
-Each $E_n$ is open by the lemma above, and $\bigcup_n E_n=X\setminus\{x\}$: if $y\ne x$, the Archimedean property ($\mathbb N$ is unbounded) supplies $n\in\mathbb N$ with $n>1/d(y,x)$. Since $x\notin A$,
+Each $E_n$ is open by the lemma above, and $\bigcup_n E_n=X\setminus\{x\}$: if $y\ne x$, the Archimedean property ($\mathbb N$ is unbounded) supplies $n\in\mathbb N$ with $n>\dfrac{1}{d(y,x)}$. Since $x\notin A$,
 
 $$
 A\subseteq X\setminus\{x\}=\bigcup_{n=1}^{\infty}E_n
@@ -274,21 +274,21 @@ $$
 
 is an open cover.
 
-By compactness there is a finite subcover. The sets $E_n$ increase with $n$ (as $1/n$ shrinks the condition loosens), so among finitely many $E_{n_1},\dots,E_{n_k}$ the one with the largest index, say $E_N$, contains all the others. Hence
+By compactness there is a finite subcover. The sets $E_n$ increase with $n$ (as $\dfrac{1}{n}$ shrinks the condition loosens), so among finitely many $E_{n_1},\dots,E_{n_k}$ the one with the largest index, say $E_N$, contains all the others. Hence
 
 $$
 A\subseteq E_N,\qquad\text{i.e.}\qquad \forall y\in A,\ d(y,x)>\frac1N .
 $$
 
-But $x_n\in A$ and $x_n\to x$, so eventually $d(x_n,x)<1/N$ — a contradiction. Therefore $x\in A$ and $A$ is closed. $\square$
+But $x_n\in A$ and $x_n\to x$, so eventually $d(x_n,x)<\dfrac{1}{N}$ — a contradiction. Therefore $x\in A$ and $A$ is closed. $\square$
 
-The structure is worth remembering: **to prove $A$ is closed, suppose $x\notin A$ and construct an increasing family of open sets "distance greater than $1/n$" that separates $x$ from $A$**. The same use of open covers returns at the end of this lecture, when closed subsets of compact sets are shown to be compact.
+The structure is worth remembering: **to prove $A$ is closed, suppose $x\notin A$ and construct an increasing family of open sets "distance greater than $\dfrac{1}{n}$" that separates $x$ from $A$**. The same use of open covers returns at the end of this lecture, when closed subsets of compact sets are shown to be compact.
 
 ### The converse fails
 
 In $\mathbb R^n$ with the Euclidean metric, **closed and bounded implies compact**. That is the theorem discussed next lecture, and the reason $\mathbb R^n$ is so convenient.
 
-In a general metric space it **fails**. The previous lecture's $X=(0,1]$: as a subset of itself it is closed and bounded, yet not compact — the open cover $\{(1/n,1]\}$ has no finite subcover.
+In a general metric space it **fails**. The previous lecture's $X=(0,1]$: as a subset of itself it is closed and bounded, yet not compact — the open cover $\{(\dfrac{1}{n},1]\}$ has no finite subcover.
 
 ## Closed subsets of compact sets are compact
 
@@ -337,7 +337,7 @@ Reference answer: Suppose $x\notin C$. Then $x$ lies in the open set $X\setminus
 
 **4. Give a family of closed sets whose union is not closed, and relate it to the failure of infinite intersections of open sets.**
 
-Reference answer: Take $C_n=[1/n,1]$; each is closed, but $\bigcup_n C_n=(0,1]$, which is not closed ($0$ is a limit point outside the set). Its complement is $(-\infty,0]\cup(1,\infty)$: it contains $0$, yet no ball about $0$ stays inside it, so it is not open. Taking complements turns this union into the intersection of the open sets $(-\infty,1/n)\cup(1,\infty)$, whose intersection is again $(-\infty,0]\cup(1,\infty)$ and is not open — the same failure of infinite intersections of open sets, and the two facts correspond exactly through De Morgan.
+Reference answer: Take $C_n=[\dfrac{1}{n},1]$; each is closed, but $\bigcup_n C_n=(0,1]$, which is not closed ($0$ is a limit point outside the set). Its complement is $(-\infty,0]\cup(1,\infty)$: it contains $0$, yet no ball about $0$ stays inside it, so it is not open. Taking complements turns this union into the intersection of the open sets $(-\infty,\dfrac{1}{n})\cup(1,\infty)$, whose intersection is again $(-\infty,0]\cup(1,\infty)$ and is not open — the same failure of infinite intersections of open sets, and the two facts correspond exactly through De Morgan.
 
 **5. Use compactness to prove that a compact set is bounded (show how $r$ is chosen).**
 
@@ -355,7 +355,7 @@ Reference answer: The open cover $\{O_\alpha\}$ covers only $C$ and need not cov
 
 **7. In $\mathbb R$, $[0,1]$ is compact but $(0,1]$ is not. Give an open cover of $(0,1]$ with no finite subcover.**
 
-Reference answer: Take $U_n=(1/n,1]$ for $n\in\mathbb N$. Each $U_n$ is open in $(0,1]$ (relative to that space). For any $x\in(0,1]$, choose $n>1/x$; then $1/n<x$, so $x\in U_n$, and the family covers $(0,1]$. Given finitely many $U_{n_1},\dots,U_{n_k}$, let $N=\max n_i$; their union is $U_N=(1/N,1]$, and $1/(N+1)\in(0,1]$ lies outside it. So no finite subcover exists.
+Reference answer: Take $U_n=(\dfrac{1}{n},1]$ for $n\in\mathbb N$. Each $U_n$ is open in $(0,1]$ (relative to that space). For any $x\in(0,1]$, choose $n>\dfrac{1}{x}$; then $\dfrac{1}{n}<x$, so $x\in U_n$, and the family covers $(0,1]$. Given finitely many $U_{n_1},\dots,U_{n_k}$, let $N=\max n_i$; their union is $U_N=(\dfrac{1}{N},1]$, and $\dfrac{1}{N+1}\in(0,1]$ lies outside it. So no finite subcover exists.
 
 ## Relation to neighbouring lectures
 

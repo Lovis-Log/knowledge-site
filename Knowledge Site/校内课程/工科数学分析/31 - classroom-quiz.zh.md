@@ -54,8 +54,8 @@ $$
 >
 > $$
 > \begin{aligned}
-> \lim_{x\to(\pi/2)^-}f(x)&=0,\\
-> \lim_{x\to(\pi/2)^+}f(x)&=0,\\
+> \lim_{x\to(\frac{\pi}{2})^-}f(x)&=0,\\
+> \lim_{x\to(\frac{\pi}{2})^+}f(x)&=0,\\
 > f\left(\frac{\pi}{2}\right)&=1.
 > \end{aligned}
 > $$
@@ -146,7 +146,7 @@ $$
 > =\exp\left(\frac{\ln(\sin^2 1)}{n}\right)\longrightarrow1.
 > $$
 >
-> 对上界，用 $\ln n/n\to0$，有
+> 对上界，用 $\dfrac{\ln n}{n}\to0$，有
 >
 > $$
 > \sqrt[n]{n}
@@ -169,10 +169,10 @@ $$
 
 **教师解答**
 
-记 $f(x)=\left[\dfrac{(1+x)^{1/x}}{e}\right]^{\dfrac1x}$，则
+记 $f(x)=\left[\dfrac{(1+x)^{\frac{1}{x}}}{e}\right]^{\dfrac1x}$，则
 
 $$
-\ln f(x)=\frac1x\ln\frac{(1+x)^{1/x}}{e}=\frac{\ln(1+x)-x}{x^2}.
+\ln f(x)=\frac1x\ln\frac{(1+x)^{\frac{1}{x}}}{e}=\frac{\ln(1+x)-x}{x^2}.
 $$
 
 用洛必达法则：
@@ -218,7 +218,7 @@ $$
 \end{aligned}
 $$
 
-给定 $\varepsilon>0$，取 $N=\left\lfloor1/\varepsilon\right\rfloor+1$。任意 $n>N$ 和 $p\ge1$ 都满足 $|x_{n+p}-x_n|<1/n<\varepsilon$，所以数列由 Cauchy 收敛准则收敛。
+给定 $\varepsilon>0$，取 $N=\left\lfloor1/\varepsilon\right\rfloor+1$。任意 $n>N$ 和 $p\ge1$ 都满足 $|x_{n+p}-x_n|<\dfrac{1}{n}<\varepsilon$，所以数列由 Cauchy 收敛准则收敛。
 
 > **易错点**：尾和分子从 $\cos(n+1)$ 开始。原答案印成了 $\cos1,\cos2,\ldots,\cos n$，这里按题干通项校正。
 
@@ -273,7 +273,7 @@ $$
 $$
 \begin{aligned}
 \lim_{n\to\infty}n a_n^2
-&=\lim_{n\to\infty}\frac{n}{1/a_n^2}\\
+&=\lim_{n\to\infty}\frac{n}{\frac{1}{a_n^2}}\\
 &=\lim_{n\to\infty}\frac{(n+1)-n}{\frac1{a_{n+1}^2}-\frac1{a_n^2}}\\
 &=\lim_{n\to\infty}\frac{a_n^2a_{n+1}^2}{a_n^2-a_{n+1}^2}\\
 &=\lim_{n\to\infty}\frac{a_n^2\sin^2a_n}{a_n^2-\sin^2a_n}\\

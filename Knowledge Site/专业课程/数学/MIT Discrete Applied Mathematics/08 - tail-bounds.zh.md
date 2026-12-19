@@ -22,8 +22,8 @@ sources:
 
 | 用到的信息 | 工具 | 尾部衰减 |
 | --- | --- | --- |
-| 非负 + 期望 | Markov | $1/C$ |
-| 期望 + 方差 | Chebyshev | $1/C^2$ |
+| 非负 + 期望 | Markov | $\dfrac{1}{C}$ |
+| 期望 + 方差 | Chebyshev | $\dfrac{1}{C^2}$ |
 | 独立同分布 | 弱大数定律 | 概率 $\to0$ |
 | 相互独立 + 全部矩 | Chernoff（下一讲） | 指数衰减 |
 
@@ -75,7 +75,7 @@ $$
 
 **只用在了「丢掉第二项」这一步**。若 $X$ 可以取负值，$\mathbb E[X\mid X<C]$ 可能为负，丢掉它就不再是下界，不等式不成立。
 
-反例：$X=1$ 与 $X=-1$ 各以 $1/2$ 的概率取值，则 $\mathbb E[X]=0$。取 $C=1$，则
+反例：$X=1$ 与 $X=-1$ 各以 $\dfrac{1}{2}$ 的概率取值，则 $\mathbb E[X]=0$。取 $C=1$，则
 
 $$
 \mathbb P(X\ge1)=\tfrac12>0=\frac{\mathbb E[X]}{C}.
@@ -91,7 +91,7 @@ $$
 \mathbb P\big(X\ge C'\,\mathbb E[X]\big)\le\frac{1}{C'}.
 $$
 
-最常用的是 $C'=2$：非负随机变量超过其期望两倍的概率不超过 $1/2$。
+最常用的是 $C'=2$：非负随机变量超过其期望两倍的概率不超过 $\dfrac{1}{2}$。
 
 ### 身高例子
 
@@ -144,11 +144,11 @@ $$
 \mathbb P\big(|X-\mathbb E[X]|\ge c\sigma(X)\big)\le\frac{1}{c^2}.
 $$
 
-$c=2$ 时：偏离两个标准差的概率不超过 $1/4$。
+$c=2$ 时：偏离两个标准差的概率不超过 $\dfrac{1}{4}$。
 
 ### 身高的第二个例子
 
-已知男性身高标准差约 $2.7$ 英寸，则 $69+2\times2.7=74.4$ 英寸（约 $6$ 英尺 $2.4$ 英寸）以上（或对称地，以下）的概率不超过 $1/4$。
+已知男性身高标准差约 $2.7$ 英寸，则 $69+2\times2.7=74.4$ 英寸（约 $6$ 英尺 $2.4$ 英寸）以上（或对称地，以下）的概率不超过 $\dfrac{1}{4}$。
 
 这个界仍然不紧，但至少不是「$11$ 英尺 $6$ 英寸」这种荒谬结论。信息越多，界越紧——这是全讲的主题。
 
@@ -236,15 +236,15 @@ $$
 
 ## 随机算法的失败概率
 
-设随机算法 $\mathcal A$ 每次运行有 $2/3$ 的概率给出正确答案，$1/3$ 的概率出错。想知道「重复多少次，错误率才能降到可接受的水平」。
+设随机算法 $\mathcal A$ 每次运行有 $\dfrac{2}{3}$ 的概率给出正确答案，$\dfrac{1}{3}$ 的概率出错。想知道「重复多少次，错误率才能降到可接受的水平」。
 
-把第 $i$ 次运行的结果记为 $X_i\in\{0,1\}$，$X_i=1$ 表示正确，$\mathbb E[X_i]=2/3$。取多数票，即看平均值 $S_n$ 是否低于 $1/2$。失败意味着
+把第 $i$ 次运行的结果记为 $X_i\in\{0,1\}$，$X_i=1$ 表示正确，$\mathbb E[X_i]=\dfrac{2}{3}$。取多数票，即看平均值 $S_n$ 是否低于 $\dfrac{1}{2}$。失败意味着
 
 $$
 \Big|S_n-\tfrac23\Big|\ge\tfrac16 .
 $$
 
-取 $\varepsilon=1/9<\tfrac16$，则失败事件包含在事件 $\{|S_n-\tfrac23|\ge\varepsilon\}$ 之中，所以对这个更大事件的上界也是失败概率的上界。
+取 $\varepsilon=\dfrac{1}{9}<\tfrac16$，则失败事件包含在事件 $\{|S_n-\tfrac23|\ge\varepsilon\}$ 之中，所以对这个更大事件的上界也是失败概率的上界。
 
 方差：
 
@@ -255,14 +255,14 @@ $$
 Chebyshev 给出
 
 $$
-\mathbb P(\text{出错})\le\frac{2/9}{n\cdot(1/9)^2}=\frac{2/9}{n/81}=\frac{18}{n}.
+\mathbb P(\text{出错})\le\frac{\frac{2}{9}}{n\cdot(\frac{1}{9})^2}=\frac{\frac{2}{9}}{\frac{n}{81}}=\frac{18}{n}.
 $$
 
-要让失败概率低于 $10^{-10}$，需要 $n\approx1.8\times10^{11}$ 次。这个数字在实际中不可接受——一台机器每秒跑十亿次也要跑几分钟到几小时。正是这个瓶颈促成了下一讲的 Chernoff 界：同样的目标只需 $n=O(\log(1/\delta))$ 次。
+要让失败概率低于 $10^{-10}$，需要 $n\approx1.8\times10^{11}$ 次。这个数字在实际中不可接受——一台机器每秒跑十亿次也要跑几分钟到几小时。正是这个瓶颈促成了下一讲的 Chernoff 界：同样的目标只需 $n=O(\log(\dfrac{1}{\delta}))$ 次。
 
 ### 具体场景：素性测试
 
-密码学中要判断一个大整数 $q$ 是否为素数。最好的算法是随机的，每次以 $2/3$ 的概率给出正确答案。若把合数误判为素数，加密方案可能被攻破，代价是敏感信息泄露；因此需要失败概率低到 $10^{-10}$ 甚至 $10^{-30}$。
+密码学中要判断一个大整数 $q$ 是否为素数。最好的算法是随机的，每次以 $\dfrac{2}{3}$ 的概率给出正确答案。若把合数误判为素数，加密方案可能被攻破，代价是敏感信息泄露；因此需要失败概率低到 $10^{-10}$ 甚至 $10^{-30}$。
 
 用 Chebyshev 需要 $10^{10}$ 到 $10^{30}$ 次重复，不现实；Chernoff 把次数降到对数级，这才让随机素性测试成为工程上可用的方案。
 
@@ -289,10 +289,10 @@ $$
 则对 $0<\delta<1$，
 
 $$
-\mathbb P\big(|X-\mu|\ge\delta\mu\big)\le2e^{-\mu\delta^2/3}.
+\mathbb P\big(|X-\mu|\ge\delta\mu\big)\le2e^{-\frac{\mu\delta^2}{3}}.
 $$
 
-右边随 $\mu$（也就是随 $n$）指数衰减，而不是 $1/n$ 这种多项式衰减。证明在下一讲。
+右边随 $\mu$（也就是随 $n$）指数衰减，而不是 $\dfrac{1}{n}$ 这种多项式衰减。证明在下一讲。
 
 ## 概率方法
 
@@ -348,10 +348,10 @@ $$
 **定理。** 对任意 $k\ge2$，
 
 $$
-W(k)\ge\sqrt{k-1}\cdot2^{(k-1)/2}.
+W(k)\ge\sqrt{k-1}\cdot2^{\frac{k-1}{2}}.
 $$
 
-**证明。** 取 $n<\sqrt{k-1}\cdot2^{(k-1)/2}$，对 $[n]$ 做独立均匀的随机红蓝染色。设 $X$ 为单色 $k$ 项等差数列的个数。
+**证明。** 取 $n<\sqrt{k-1}\cdot2^{\frac{k-1}{2}}$，对 $[n]$ 做独立均匀的随机红蓝染色。设 $X$ 为单色 $k$ 项等差数列的个数。
 
 对每一个具体的等差数列 $Q_{a,b}$，令 $I_{a,b}$ 为其单色指示变量。第一个元素颜色任意，其余 $k-1$ 个必须与它相同：
 
@@ -371,7 +371,7 @@ $$
 \mathbb E[X]\le\frac{n^2}{k-1}\cdot\frac{1}{2^{k-1}}.
 $$
 
-当 $n<\sqrt{k-1}\cdot2^{(k-1)/2}$ 时，
+当 $n<\sqrt{k-1}\cdot2^{\frac{k-1}{2}}$ 时，
 
 $$
 \mathbb E[X]<\frac{(k-1)2^{k-1}}{k-1}\cdot\frac{1}{2^{k-1}}=1 .
@@ -384,24 +384,24 @@ $$
 ## 本节结论
 
 - Markov：$X\ge0$ 时 $\mathbb P(X\ge C)\le\mathbb E[X]/C$；非负性用在丢掉第二项。
-- Chebyshev：$\mathbb P(|X-\mathbb E X|\ge C)\le\operatorname{Var}(X)/C^2$；平方造出非负变量。
+- Chebyshev：$\mathbb P(|X-\mathbb E X|\ge C)\le\dfrac{\operatorname{Var}(X)}{C^2}$；平方造出非负变量。
 - 弱大数定律：独立同分布、方差有限时，样本均值依概率收敛到期望；独立性用于方差相加。
-- 定量地，$n\ge\sigma^2/(\delta\varepsilon^2)$；精度提高 $k$ 倍需要样本量提高 $k^2$ 倍。
+- 定量地，$n\ge\dfrac{\sigma^2}{\delta\varepsilon^2}$；精度提高 $k$ 倍需要样本量提高 $k^2$ 倍。
 - 负期望游戏长期必输（赌徒破产）。
-- 随机算法重复 $n$ 次，Chebyshev 给出 $O(1/n)$ 的失败率，实际不够用。
+- 随机算法重复 $n$ 次，Chebyshev 给出 $O(\dfrac{1}{n})$ 的失败率，实际不够用。
 - 概率方法：$\mathbb E[X]<1$ 且 $X$ 非负整数值 $\Rightarrow$ 存在 $X=0$ 的对象。
-- van der Waerden：$W(k)\ge\sqrt{k-1}\,2^{(k-1)/2}$，随机染色证明。
+- van der Waerden：$W(k)\ge\sqrt{k-1}\,2^{\frac{k-1}{2}}$，随机染色证明。
 
 ## 理解检验
 
 **1. Markov 不等式的证明中，非负性用在哪一步？构造一个去掉非负性后不等式失效的例子。**
 
-参考答案：全期望分解 $\mathbb E[X]=\mathbb E[X\mid X\ge C]\mathbb P(X\ge C)+\mathbb E[X\mid X<C]\mathbb P(X<C)$ 之后，第一项至少是 $C\mathbb P(X\ge C)$，第二项被直接丢掉——只有在 $X\ge0$ 时第二项才非负，丢掉它才是「减小」。若 $X$ 可取负值，第二项可能为负，$\mathbb E[X]\ge C\mathbb P(X\ge C)$ 不成立。反例：$\mathbb P(X=1)=\mathbb P(X=-1)=1/2$，$\mathbb E[X]=0$；取 $C=1$，则 $\mathbb P(X\ge1)=1/2$，而 $\mathbb E[X]/C=0$，不等式失效。
+参考答案：全期望分解 $\mathbb E[X]=\mathbb E[X\mid X\ge C]\mathbb P(X\ge C)+\mathbb E[X\mid X<C]\mathbb P(X<C)$ 之后，第一项至少是 $C\mathbb P(X\ge C)$，第二项被直接丢掉——只有在 $X\ge0$ 时第二项才非负，丢掉它才是「减小」。若 $X$ 可取负值，第二项可能为负，$\mathbb E[X]\ge C\mathbb P(X\ge C)$ 不成立。反例：$\mathbb P(X=1)=\mathbb P(X=-1)=\dfrac{1}{2}$，$\mathbb E[X]=0$；取 $C=1$，则 $\mathbb P(X\ge1)=\dfrac{1}{2}$，而 $\mathbb E[X]/C=0$，不等式失效。
 
 **2. 完整写出 Chebyshev 的证明：事件等价是什么？新随机变量怎么定义？为什么可以用 Markov？**
 
 参考答案：事件 $\{|X-\mathbb E X|\ge C\}$ 与事件 $\{(X-\mathbb E X)^2\ge C^2\}$ 完全相同，因此概率相等。令 $Y=(X-\mathbb E X)^2$，它是平方，故 $Y\ge0$，满足 Markov 的非负性要求。对 $Y$ 在阈值 $C^2$ 处用 Markov：
-$\mathbb P(Y\ge C^2)\le\mathbb E[Y]/C^2=\operatorname{Var}(X)/C^2$。
+$\mathbb P(Y\ge C^2)\le\mathbb E[Y]/C^2=\dfrac{\operatorname{Var}(X)}{C^2}$。
 而左边就是原事件的概率，证毕。
 
 **3. 弱大数定律的证明中，独立性用在哪一步？为什么成对独立就够？**
@@ -412,9 +412,9 @@ $\operatorname{Var}(\sum_iX_i)=\sum_i\operatorname{Var}(X_i)+2\sum_{i<j}\operato
 
 **4. 用 Chebyshev 估计「重复运行 2/3 正确率的算法 n 次、多数投票」的失败率，并算出达到 $10^{-10}$ 所需的 $n$。**
 
-参考答案：$X_i$ 为第 $i$ 次是否正确，$\operatorname{Var}(X_i)=\frac23\cdot\frac13=\frac29$。多数投票失败意味着 $S_n<1/2$，即 $|S_n-\frac23|>1/6$。取 $\varepsilon=\frac19$，失败事件包含于 $\{|S_n-\frac23|\ge\frac19\}$，Chebyshev 给出
-$\mathbb P(\text{失败})\le\frac{2/9}{n\cdot(1/81)}=\frac{18}{n}$。
-令 $18/n\le10^{-10}$，得 $n\ge1.8\times10^{11}$，约 $10^{11}$ 量级，实践上不可行。
+参考答案：$X_i$ 为第 $i$ 次是否正确，$\operatorname{Var}(X_i)=\frac23\cdot\frac13=\frac29$。多数投票失败意味着 $S_n<\dfrac{1}{2}$，即 $|S_n-\frac23|>\dfrac{1}{6}$。取 $\varepsilon=\frac19$，失败事件包含于 $\{|S_n-\frac23|\ge\frac19\}$，Chebyshev 给出
+$\mathbb P(\text{失败})\le\frac{\dfrac{2}{9}}{n\cdot(\dfrac{1}{81})}=\frac{18}{n}$。
+令 $\dfrac{18}{n}\le10^{-10}$，得 $n\ge1.8\times10^{11}$，约 $10^{11}$ 量级，实践上不可行。
 
 **5. 证明概率方法引理：$X$ 非负整数值且 $\mathbb E[X]<1$，则 $\mathbb P(X=0)>0$。**
 
@@ -424,7 +424,7 @@ $\mathbb E[X]=\sum_{i\ge0}i\mathbb P(X=i)\ge\sum_{i\ge1}i\mathbb P(X=i)\ge\sum_{
 
 **6. 用随机染色证明 van der Waerden 的下界，写出期望计算的每一步。**
 
-参考答案：取 $n<\sqrt{k-1}\,2^{(k-1)/2}$，每个整数独立均匀染红或蓝。设 $X$ 为单色 $k$ 项等差数列的个数。对固定等差列，首项颜色有 $2$ 种选择，其余 $k-1$ 项必须同色，故单色概率为 $2/2^k=2^{-(k-1)}$。落在 $[n]$ 内的等差列个数至多 $n\cdot\frac{n}{k-1}$（起点至多 $n$ 种，公差至多 $n/(k-1)$ 种）。由线性期望，
+参考答案：取 $n<\sqrt{k-1}\,2^{\frac{k-1}{2}}$，每个整数独立均匀染红或蓝。设 $X$ 为单色 $k$ 项等差数列的个数。对固定等差列，首项颜色有 $2$ 种选择，其余 $k-1$ 项必须同色，故单色概率为 $\dfrac{2}{2^k}=2^{-(k-1)}$。落在 $[n]$ 内的等差列个数至多 $n\cdot\frac{n}{k-1}$（起点至多 $n$ 种，公差至多 $\dfrac{n}{k-1}$ 种）。由线性期望，
 $\mathbb E[X]\le\frac{n^2}{k-1}2^{-(k-1)}<\frac{(k-1)2^{k-1}}{k-1}2^{-(k-1)}=1$。
 由引理，存在一种染色使 $X=0$，即无单色 $k$ 项等差列，故 $W(k)>n$。
 

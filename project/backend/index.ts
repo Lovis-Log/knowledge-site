@@ -32,6 +32,29 @@ declare const RSC_PATHS: Record<string, string>;
 declare const CONTENT_VERSION: string;
 declare const RELEASE_COMMIT: string;
 
+function publicAssetCacheControl(path: string) {
+  if (path.startsWith("/_next/static/")) return "public, max-age=31536000, immutable";
+  if (
+    path.startsWith("/brand/") ||
+    path.startsWith("/images/") ||
+    path === "/favicon.ico" ||
+    path === "/icon.png"
+  ) {
+    return "public, max-age=604800, stale-while-revalidate=86400";
+  }
+  return null;
+}
+
+async function fetchPublicAsset(request: Request, env: { ASSETS: Fetcher }, path: string) {
+  const response = await fetchAsset(request, env, path);
+  const cacheControl = publicAssetCacheControl(path);
+  if (!cacheControl || !response.ok) return response;
+  const headers = new Headers(response.headers);
+  headers.set("Cache-Control", cacheControl);
+  headers.set("X-Content-Type-Options", "nosniff");
+  return new Response(response.body, { status: response.status, headers });
+}
+
 function fetchAsset(request: Request, env: { ASSETS: Fetcher }, path: string) {
   // Resolve only build-recorded aliases, after the caller's normal access check.
   const asset = Object.hasOwn(RSC_PATHS, path) ? RSC_PATHS[path] : undefined;
@@ -1588,7 +1611,7 @@ export default {
         )
       );
       if (!env.DB) {
-        if (publicPath) return fetchAsset(request, env, path);
+        if (publicPath) return fetchPublicAsset(request, env, path);
         return json(
           {
             code: "BACKEND_UNAVAILABLE",
@@ -1608,7 +1631,7 @@ export default {
       if (path.startsWith("/api/")) return await api(request, db, path, env, ctx);
       if (!["GET", "HEAD"].includes(request.method))
         return json({ code: "METHOD_NOT_ALLOWED" }, 405);
-      if (publicPath) return fetchAsset(request, env, path);
+      if (publicPath) return fetchPublicAsset(request, env, path);
       const emailAuth = env.AUTH_MODE === "email";
       const user = await session(request, db, false, false, emailAuth);
       if (!user) {
@@ -1645,8 +1668,16 @@ export default {
         return new Response(null, { status: 308, headers: { Location: "/admin/users/", "Cache-Control": "no-store" } });
       const response = await fetchAsset(request, env, path);
       const headers = new Headers(response.headers);
-      const coverThumbnail = /^\/covers\/[^/]+-(?:240|480)\.webp$/.test(path);
-      headers.set("Cache-Control", coverThumbnail ? "private, no-cache" : "private, no-store");
+      const protectedMedia =
+        /^\/(?:covers|images|course-materials)\/.*\.(?:webp|png|jpe?g|svg|gif|avif)$/i.test(path);
+      if (protectedMedia && response.ok) {
+        // Browser-only private cache eliminates repeat D1/network latency across
+        // chapter reads while keeping shared/CDN caches off and anonymous access blocked.
+        headers.set("Cache-Control", "private, max-age=86400, stale-while-revalidate=604800");
+        headers.set("Vary", "Cookie");
+      } else {
+        headers.set("Cache-Control", "private, no-store");
+      }
       headers.set("X-Content-Type-Options", "nosniff");
       return new Response(response.body, { status: response.status, headers });
     } catch (error) {

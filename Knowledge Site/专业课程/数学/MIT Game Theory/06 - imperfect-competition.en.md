@@ -168,7 +168,7 @@ $$
 
 Notice why this is a game: **my profit per unit depends on how much the rival ships**. Every extra ton the rival brings lowers the price and thins my margin. There is no such thing as "my optimal quantity", only "my optimal quantity given the rival's".
 
-A trick recurs here that is worth memorising: maximising $x(a-x)$ with $a>0$ always gives $x=a/2$, since the derivative is $a-2x$. Geometrically it is the square again — the two pieces $x$ and $a-x$ sum to a constant, and the product is largest when they are equal.
+A trick recurs here that is worth memorising: maximising $x(a-x)$ with $a>0$ always gives $x=\dfrac{a}{2}$, since the derivative is $a-2x$. Geometrically it is the square again — the two pieces $x$ and $a-x$ sum to a constant, and the product is largest when they are equal.
 
 Writing $\pi_1$ as $q_1\bigl[(1-q_2-c)-q_1\bigr]$ reveals $a=1-q_2-c$, so
 
@@ -179,7 +179,7 @@ $$
 
 Both best-response lines have slope $-\tfrac12$. The economic reading: **each extra unit the rival produces cuts my optimal output by half a unit**. Ball has the room explain the sign — the rival's extra output lowers the price, and at a lower price it is not worth producing as much.
 
-Both lines slope down, a relation called strategic substitutes: you do more, I do less. The sign matters, because it guarantees a single crossing. Written as $q_1$ against $q_2$, one line has slope $-1/2$ and the other $-2$; a shallow line and a steep line cross exactly once, so the equilibrium is unique.
+Both lines slope down, a relation called strategic substitutes: you do more, I do less. The sign matters, because it guarantees a single crossing. Written as $q_1$ against $q_2$, one line has slope $-\dfrac{1}{2}$ and the other $-2$; a shallow line and a steep line cross exactly once, so the equilibrium is unique.
 
 Equilibrium requires each to be best-responding to the other:
 
@@ -322,11 +322,11 @@ Because the rectangle's sides are $p-c$ (profit per unit) and $1-p$ (units sold)
 
 **3. What does the slope of the Cournot best response $\mathrm{BR}_1(q_2)=\frac{1-q_2-c}{2}$ mean?**
 
-The slope is $-\frac12$: each extra unit the rival produces lowers my optimal output by half a unit. The economics is output substitution — the rival's extra supply depresses the price, and at a lower price less of my own output is worth producing. Note the slope is less than one in absolute value, which is what makes the equilibrium unique: one line has slope $-1/2$, the other $-2$ when written as $q_1$ against $q_2$, so they cross exactly once.
+The slope is $-\frac12$: each extra unit the rival produces lowers my optimal output by half a unit. The economics is output substitution — the rival's extra supply depresses the price, and at a lower price less of my own output is worth producing. Note the slope is less than one in absolute value, which is what makes the equilibrium unique: one line has slope $-\dfrac{1}{2}$, the other $-2$ when written as $q_1$ against $q_2$, so they cross exactly once.
 
 **4. In Bertrand, why is there no best response when $c<p_2\le\frac{1+c}{2}$? What happens on a discrete price grid?**
 
-Because the best thing to do is undercut by as little as possible, and "as little as possible" has no minimum in the reals: any $\varepsilon>0$ can be replaced by $\varepsilon/2$. The set of optimal prices is therefore empty, though a supremum exists (namely $p_2$, which is not attained). Restrict prices to whole cents and the best response becomes "one cent below $p_2$", the set is non-empty, and the equilibrium is still $p_1=p_2=c$. So it is a technical artefact, not a hole in the economics.
+Because the best thing to do is undercut by as little as possible, and "as little as possible" has no minimum in the reals: any $\varepsilon>0$ can be replaced by $\dfrac{\varepsilon}{2}$. The set of optimal prices is therefore empty, though a supremum exists (namely $p_2$, which is not attained). Restrict prices to whole cents and the best response becomes "one cent below $p_2$", the set is non-empty, and the equilibrium is still $p_1=p_2=c$. So it is a technical artefact, not a hole in the economics.
 
 **5. Why does Cournot need $n\to\infty$ to approach marginal cost while Bertrand needs only two firms?**
 

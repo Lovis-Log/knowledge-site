@@ -103,7 +103,7 @@ The authors explicitly call the evidence preliminary. Each end-to-end run contai
 
 The neutral prompt never used subagents in five runs; the delegation-first prompt did so in four. In this workload, structural separation reduced dependence on an unstable delegation decision. It does not prove superiority over every possible optimized single-session design.
 
-Additional calculation: reducing cache reads from 31.8M to 23.2M saves about $(31.8-23.2)/31.8\approx27\%$ relative to the no-pass-through design. Conversely, 31.8M is about 37% higher than 23.2M. These are different denominators. Completion times are nearly unchanged between the two designs, so the measured gain from pass-through is reduced overhead rather than demonstrated latency improvement.
+Additional calculation: reducing cache reads from 31.8M to 23.2M saves about $\dfrac{31.8-23.2}{31.8}\approx27\%$ relative to the no-pass-through design. Conversely, 31.8M is about 37% higher than 23.2M. These are different denominators. Completion times are nearly unchanged between the two designs, so the measured gain from pass-through is reduced overhead rather than demonstrated latency improvement.
 
 A separate Router test uses a real routing model and mock Workers. As decision-requiring arrivals rise from approximately 1 to 40 per minute, average batches rise from 1.0 to 2.8. Time per request increases from 2.5 to 3.9 seconds, while amortized inference time per decision falls from 6.4 to 1.6 seconds. A decision may require several model requests, so the last metric cannot be derived simply by dividing request time by batch size.
 

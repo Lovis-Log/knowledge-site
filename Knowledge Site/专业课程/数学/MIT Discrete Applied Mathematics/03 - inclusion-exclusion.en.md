@@ -20,7 +20,7 @@ A class of $n$ students submits one problem set each. After grading, the sets ar
 
 What is the probability that **nobody receives their own problem set**?
 
-This is the classical derangement problem. Intuitively, when $n$ is large the probability should settle near some constant — and that constant turns out to be $1/e\approx0.368$.
+This is the classical derangement problem. Intuitively, when $n$ is large the probability should settle near some constant — and that constant turns out to be $\dfrac{1}{e}\approx0.368$.
 
 The tool that produces the answer is **inclusion–exclusion**. Its idea is as plain as can be: count in the crudest possible way, notice that you over-counted, subtract the excess, notice that you subtracted too much, add something back, and keep correcting until the count is exact.
 
@@ -34,9 +34,9 @@ The tool that produces the answer is **inclusion–exclusion**. Its idea is as p
 | 5:21 | $n=3$: why the triple intersection must be added back |
 | 8:20 | Concrete numbers in the small cases |
 | 12:34 | The general formula |
-| 15:49 | Back to the problem: $P(A_i)=1/n$, $P(A_i\cap A_j)=1/(n(n-1))$ |
+| 15:49 | Back to the problem: $P(A_i)=\dfrac{1}{n}$, $P(A_i\cap A_j)=\dfrac{1}{n(n-1)}$ |
 | 18:27 | Binomial coefficients and the number of terms |
-| 22:57 | Summing to $1-1/2!+1/3!-\cdots$ and $1/e$ |
+| 22:57 | Summing to $1-\dfrac{1}{2!}+\dfrac{1}{3!}-\cdots$ and $\dfrac{1}{e}$ |
 | 26:26 | Inductive proof of the formula |
 | 38:31 | Linearity of expectation: expected number of correct returns is $1$ |
 | 41:28 | Turning to variance; the birthday problem |
@@ -102,7 +102,7 @@ P(A_1\cup A_2)=\frac12+\frac12-\frac12=\frac12,
 P(\text{nobody correct})=1-\frac12=\frac12 .
 $$
 
-Note that $P(A_1\cap A_2)=1/2\ne1/4$: the events are **not independent**. Once the first student receives their own set, the remaining set is forced, so the second student is automatically correct. This is exactly why the problem cannot be handled by naive multiplication.
+Note that $P(A_1\cap A_2)=\dfrac{1}{2}\ne1/4$: the events are **not independent**. Once the first student receives their own set, the remaining set is forced, so the second student is automatically correct. This is exactly why the problem cannot be handled by naive multiplication.
 
 ### The case $n=3$
 
@@ -115,7 +115,7 @@ P(A_1\cup A_2\cup A_3)
 +P(A_1\cap A_2\cap A_3).
 $$
 
-Plug in: $P(A_i)=1/3$; if two students are correct, the third has no choice, so $P(A_i\cap A_j)=1/6$; and the triple intersection is again only the identity, $P(A_1\cap A_2\cap A_3)=1/6$. Hence
+Plug in: $P(A_i)=\dfrac{1}{3}$; if two students are correct, the third has no choice, so $P(A_i\cap A_j)=\dfrac{1}{6}$; and the triple intersection is again only the identity, $P(A_1\cap A_2\cap A_3)=\dfrac{1}{6}$. Hence
 
 $$
 P(\text{at least one correct})=3\cdot\frac13-3\cdot\frac16+\frac16
@@ -126,7 +126,7 @@ $$
 P(\text{nobody correct})=1-\frac23=\frac13 .
 $$
 
-This matches $D_3/3!=2/6=1/3$, where $D_3$ is the number of derangements.
+This matches $\dfrac{D_3}{3!}=\dfrac{2}{6}=\dfrac{1}{3}$, where $D_3$ is the number of derangements.
 
 ### The general formula
 
@@ -170,7 +170,7 @@ P(A_{i_1}\cap\cdots\cap A_{i_r})
 =\frac{1}{n(n-1)\cdots(n-r+1)} .
 $$
 
-This is the conditional-probability reading: the first student is correct with probability $1/n$; given that, the second is correct with probability $1/(n-1)$; and so on.
+This is the conditional-probability reading: the first student is correct with probability $\dfrac{1}{n}$; given that, the second is correct with probability $\dfrac{1}{n-1}$; and so on.
 
 ### Counting the terms: binomial coefficients
 
@@ -206,7 +206,7 @@ $$
 =\frac{1}{2!},
 $$
 
-and in general the $r$-th term equals $1/r!$. Therefore
+and in general the $r$-th term equals $\dfrac{1}{r!}$. Therefore
 
 $$
 P(\text{at least one correct})
@@ -233,11 +233,11 @@ $$
 \sum_{r=0}^{\infty}\frac{(-1)^r}{r!}=\frac1e\approx0.3679 .
 $$
 
-**The number $e$ emerges from a pure permutation-counting problem.** Numerically: $1/2$ for $n=2$, $1/3$ for $n=3$, $9/24=0.375$ for $n=4$, after which the values oscillate around $1/e$ and converge quickly.
+**The number $e$ emerges from a pure permutation-counting problem.** Numerically: $\dfrac{1}{2}$ for $n=2$, $\dfrac{1}{3}$ for $n=3$, $\dfrac{9}{24}=0.375$ for $n=4$, after which the values oscillate around $\dfrac{1}{e}$ and converge quickly.
 
 ### A useful heuristic
 
-Strictly, the $A_i$ are not independent. But for large $n$ they are "almost independent": whether the first student is correct changes the second student's chance by only about $1/n$. So the loose calculation
+Strictly, the $A_i$ are not independent. But for large $n$ they are "almost independent": whether the first student is correct changes the second student's chance by only about $\dfrac{1}{n}$. So the loose calculation
 
 $$
 P(\text{nobody correct})\approx\prod_{i=1}^{n}\left(1-\frac1n\right)
@@ -510,13 +510,13 @@ $$
 \operatorname{Var}(\hat p)=\frac{1}{n^2}\cdot n\,p(1-p)=\frac{p(1-p)}{n}.
 $$
 
-The variance decays like $1/n$, so the standard deviation decays like $1/\sqrt n$ — the origin of "quadruple the sample, halve the error". Later lectures turn this into rigorous confidence intervals via tail bounds.
+The variance decays like $\dfrac{1}{n}$, so the standard deviation decays like $1/\sqrt n$ — the origin of "quadruple the sample, halve the error". Later lectures turn this into rigorous confidence intervals via tail bounds.
 
 ## What this lecture establishes
 
 - Inclusion–exclusion: the probability of a union equals "singles − pairs + triples − …", with alternating signs.
 - Why signs alternate: an outcome in exactly $r$ events is counted $\sum_{k=1}^r(-1)^{k+1}\binom rk=1$ time.
-- Derangements: $P(\text{nobody correct})=\sum_{r=0}^{n}(-1)^r/r!\to1/e$.
+- Derangements: $P(\text{nobody correct})=\sum_{r=0}^{n}(-1)^r/r!\dfrac{\to1}{e}$.
 - Binomial coefficients $\binom nr=\frac{n(n-1)\cdots(n-r+1)}{r!}$ count the terms at level $r$.
 - Linearity of expectation needs no independence: the expected number of correct returns is always $1$.
 - Coupon collector: split into stages to get $\mathbb{E}[T]=nH_n\approx n\ln n$; about $2361$ for $n=365$.
@@ -526,9 +526,9 @@ The variance decays like $1/n$, so the standard deviation decays like $1/\sqrt n
 
 ## Comprehension check
 
-**1. For $n=2$, why is $P(A_1\cap A_2)=1/2$ rather than $1/4$?**
+**1. For $n=2$, why is $P(A_1\cap A_2)=\dfrac{1}{2}$ rather than $\dfrac{1}{4}$?**
 
-Reference answer: The sample space is the set of all permutations of two students, of which there are only two: both correct, or they swap. The event $A_1\cap A_2$ contains only the first, so its probability is $1/2$. Using independence to write $P(A_1)P(A_2)=1/2\cdot1/2=1/4$ is wrong: once the first student receives their own set, only one set remains, so the second must also be correct. In general $P(A_i\cap A_j)=1/(n(n-1))$, not $1/n^2$.
+Reference answer: The sample space is the set of all permutations of two students, of which there are only two: both correct, or they swap. The event $A_1\cap A_2$ contains only the first, so its probability is $\dfrac{1}{2}$. Using independence to write $P(A_1)P(A_2)=\dfrac{1}{2}\cdot1/2=\dfrac{1}{4}$ is wrong: once the first student receives their own set, only one set remains, so the second must also be correct. In general $P(A_i\cap A_j)=\dfrac{1}{n(n-1)}$, not $\dfrac{1}{n^2}$.
 
 **2. State inclusion–exclusion and explain why the signs must alternate.**
 
@@ -562,7 +562,7 @@ Reference answer: Linearity of expectation holds for arbitrary random variables:
 $$
 \mathbb{E}\Bigl[\sum_i \mathbf{1}_{A_i}\Bigr]=\sum_i \mathbb{E}[\mathbf{1}_{A_i}]=\sum_i P(A_i),
 $$
-using only "expectation of a sum is the sum of expectations", with no independence. Since $P(A_i)=1/n$ for every $i$, the sum is $n\cdot(1/n)=1$. The coupon collector splits $T=\sum_{i=0}^{n-1}T_i$ into stages; each $T_i$ is geometric with success probability $(n-i)/n$ and expectation $n/(n-i)$; summing gives $nH_n$. The splitting is justified by linearity alone, regardless of dependence between stages.
+using only "expectation of a sum is the sum of expectations", with no independence. Since $P(A_i)=\dfrac{1}{n}$ for every $i$, the sum is $n\cdot(\dfrac{1}{n})=1$. The coupon collector splits $T=\sum_{i=0}^{n-1}T_i$ into stages; each $T_i$ is geometric with success probability $\dfrac{n-i}{n}$ and expectation $\dfrac{n}{n-i}$; summing gives $nH_n$. The splitting is justified by linearity alone, regardless of dependence between stages.
 
 **5. Give a counterexample showing $\mathbb{E}[fg]=\mathbb{E}[f]\mathbb{E}[g]$ fails without independence.**
 
@@ -586,6 +586,6 @@ Without independence that step is invalid and the cross term is generally nonzer
 
 ## Relation to neighbouring lectures
 
-This lecture links three tools: inclusion–exclusion for exact counts of "at least one event", linearity of expectation for bypassing dependence, and additivity of variance as a preview of concentration. The next lecture begins the counting unit — permutations, combinations and binomial coefficients — and generating functions later place $1/e$, $nH_n$ and $\binom nr$ inside one algebraic framework.
+This lecture links three tools: inclusion–exclusion for exact counts of "at least one event", linearity of expectation for bypassing dependence, and additivity of variance as a preview of concentration. The next lecture begins the counting unit — permutations, combinations and binomial coefficients — and generating functions later place $\dfrac{1}{e}$, $nH_n$ and $\binom nr$ inside one algebraic framework.
 
 One sentence to keep: **once you can over-count and then correct, a union becomes a sum; once you can use indicators, counting becomes expectation.**

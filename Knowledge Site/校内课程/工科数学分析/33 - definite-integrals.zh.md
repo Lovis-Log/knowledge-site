@@ -24,7 +24,7 @@ sources: [{"kind": "article", "title": "24定积分的定义, 判别和性质.pd
 
 这句话说的是用圆内接正多边形逼近圆：边数越多，多边形越贴近圆；边数无限增加时，多边形“与圆周合体”，差距消失。阿基米德用穷竭法求抛物线弓形的面积，思路相同。
 
-![刘徽割圆术：圆内接正三角形、正四边形、正五边形逐步逼近圆](/images/campus-mathematical-analysis/lecture24-p03-polygons.png)
+![刘徽割圆术：圆内接正三角形、正四边形、正五边形逐步逼近圆](/images/campus-mathematical-analysis/lecture24-p03-polygons.webp)
 
 *图 1：刘徽的割圆术。内接正多边形的边数越多，越接近圆；这正是“分割、近似、求和、取极限”的雏形。*
 
@@ -34,7 +34,7 @@ sources: [{"kind": "article", "title": "24定积分的定义, 判别和性质.pd
 
 这里的“幂”指截面积，“势”指立体的高。意思是：两个同高的立体，如果在等高处的截面积相等，那么体积相等。
 
-![祖暅原理与卡瓦列利原理：等高处的截面积相等则体积相等](/images/campus-mathematical-analysis/lecture24-p03-cavalieri.png)
+![祖暅原理与卡瓦列利原理：等高处的截面积相等则体积相等](/images/campus-mathematical-analysis/lecture24-p03-cavalieri.webp)
 
 *图 2：斜棱柱、圆柱、长方体在同一高度处的截面积相等，因而体积相等。*
 
@@ -46,7 +46,7 @@ sources: [{"kind": "article", "title": "24定积分的定义, 判别和性质.pd
 2. 从太阳到行星的向径在相等的时间内扫过相等的面积。
 3. 行星绕太阳公转周期的平方与其椭圆轨道的半长轴的立方成正比。
 
-![开普勒第二定律：行星与太阳的连线在相等时间内扫过相等面积](/images/campus-mathematical-analysis/lecture24-p04-kepler.png)
+![开普勒第二定律：行星与太阳的连线在相等时间内扫过相等面积](/images/campus-mathematical-analysis/lecture24-p04-kepler.webp)
 
 *图 3：行星沿椭圆轨道运行，太阳位于一个焦点；图中两块阴影表示行星在相等时间内扫过的面积相等。*
 
@@ -86,7 +86,7 @@ S_n''=\sum_{i=1}^n h\,x_i^2
 =\frac1{n^3}\sum_{i=1}^n i^2.
 $$
 
-![曲边三角形面积的下和与上和：左图为左端点矩形，右图为右端点矩形](/images/campus-mathematical-analysis/lecture24-p05-upper-lower.png)
+![曲边三角形面积的下和与上和：左图为左端点矩形，右图为右端点矩形](/images/campus-mathematical-analysis/lecture24-p05-upper-lower.webp)
 
 *图 4：下和 $S_n'$ 用每个小区间左端点的高，上和 $S_n''$ 用右端点的高；两者都随分点变密而逼近同一块面积。*
 
@@ -160,7 +160,7 @@ $$
 
 为划分的**宽度**，也叫**分割范数**。它衡量的是“最长的小区间有多长”。
 
-![划分与 Riemann 和：在小区间上以 f(ξ_i) 为高作矩形](/images/campus-mathematical-analysis/lecture24-p06-riemann-sum.png)
+![划分与 Riemann 和：在小区间上以 f(ξ_i) 为高作矩形](/images/campus-mathematical-analysis/lecture24-p06-riemann-sum.webp)
 
 *图 5：划分 $P$ 把 $[a,b]$ 分成若干小区间，第 $i$ 个矩形的宽为 $\Delta x_i$、高为 $f(\xi_i)$，所有矩形面积之和就是 Riemann 和。*
 
@@ -206,7 +206,7 @@ $$
 
 当 $f(x)\ge0$ 时，Riemann 和是若干矩形面积之和，定积分是曲线 $y=f(x)$、直线 $x=a$、$x=b$ 与 $x$ 轴围成的曲边四边形的面积。
 
-![定积分的带符号面积：x 轴上方的面积取正号，下方的面积取负号](/images/campus-mathematical-analysis/lecture24-p07-signed-area.png)
+![定积分的带符号面积：x 轴上方的面积取正号，下方的面积取负号](/images/campus-mathematical-analysis/lecture24-p07-signed-area.webp)
 
 *图 6：$x$ 轴上方的面积记正号，下方的面积记负号；定积分是两者的代数和。*
 
@@ -321,7 +321,7 @@ $$
 
 ### 先看一个两小区间的例子
 
-![两小区间上的下和与上和：左图只涂下和矩形，右图涂满上和矩形](/images/campus-mathematical-analysis/lecture24-p10-lower-upper.png)
+![两小区间上的下和与上和：左图只涂下和矩形，右图涂满上和矩形](/images/campus-mathematical-analysis/lecture24-p10-lower-upper.webp)
 
 *图 7：$y=x^2$ 在 $[0,2]$ 上取划分 $0<1<2$。左图为下和，右图为上和；画面中的 Step=1/1 是动画帧上的标记。*
 
@@ -391,11 +391,11 @@ f\in\mathcal{R}[a,b]
 \lim_{\lambda\to0}\sum_{i=1}^n\omega_i\Delta x_i=0.
 $$
 
-![振幅判据的几何含义：上确界矩形与下确界矩形的差](/images/campus-mathematical-analysis/lecture24-p11-amplitude.png)
+![振幅判据的几何含义：上确界矩形与下确界矩形的差](/images/campus-mathematical-analysis/lecture24-p11-amplitude.webp)
 
 *图 8：深色矩形取每个小区间上的下确界，浅色部分标出上、下矩形的差；这些差的总面积就是 $\sum\omega_i\Delta x_i$。*
 
-![振幅不趋于零的跳跃函数：间断点附近的振幅需要单独处理](/images/campus-mathematical-analysis/lecture24-p11-jump-curve.png)
+![振幅不趋于零的跳跃函数：间断点附近的振幅需要单独处理](/images/campus-mathematical-analysis/lecture24-p11-jump-curve.webp)
 
 *图 9：图示课件中的跳跃函数：在间断点附近振幅不随 $\lambda\to0$ 趋于零，但可以把这些小区间的总长度压到任意小。*
 
@@ -838,7 +838,7 @@ $$
 \int_a^b f(x)\,\mathrm{d}x=f(\xi)(b-a).
 $$
 
-![积分中值定理：曲边梯形的面积等于以区间 a 到 b 为底、f(ξ) 为高的矩形面积](/images/campus-mathematical-analysis/lecture24-p21-mean-value.png)
+![积分中值定理：曲边梯形的面积等于以区间 a 到 b 为底、f(ξ) 为高的矩形面积](/images/campus-mathematical-analysis/lecture24-p21-mean-value.webp)
 
 *图 10：曲边梯形的面积等于以 $[a,b]$ 为底、以某个 $f(\xi)$ 为高的矩形面积。*
 
@@ -915,8 +915,8 @@ $$
 
 $$
 \int_a^b|f(x)g(x)|\,\mathrm{d}x
-\le\left(\int_a^b|f(x)|^p\,\mathrm{d}x\right)^{1/p}
-\left(\int_a^b|g(x)|^q\,\mathrm{d}x\right)^{1/q}.
+\le\left(\int_a^b|f(x)|^p\,\mathrm{d}x\right)^{\frac{1}{p}}
+\left(\int_a^b|g(x)|^q\,\mathrm{d}x\right)^{\frac{1}{q}}.
 $$
 
 特别地，当 $p=q=2$ 时，有 Cauchy–Schwarz 不等式：
@@ -988,7 +988,7 @@ $$
 ab\le\frac{a^2+b^2}{2}.
 $$
 
-![对数函数 y=ln x 的图像：在 (0,+∞) 上严格上凸](/images/campus-mathematical-analysis/lecture24-p24-log-curve.png)
+![对数函数 y=ln x 的图像：在 (0,+∞) 上严格上凸](/images/campus-mathematical-analysis/lecture24-p24-log-curve.webp)
 
 *图 11：$\ln x$ 在 $(0,+\infty)$ 上严格上凸，这是 Young 不等式的来源。*
 
@@ -1001,9 +1001,9 @@ $$
 **证明** 当 $f(x)\equiv0$ 或 $g(x)\equiv0$ 时，上式显然成立。下面假设函数 $f,g$ 均不恒为零。令
 
 $$
-A=\left(\int_a^b|f(x)|^p\,\mathrm{d}x\right)^{1/p},
+A=\left(\int_a^b|f(x)|^p\,\mathrm{d}x\right)^{\frac{1}{p}},
 \qquad
-B=\left(\int_a^b|g(x)|^q\,\mathrm{d}x\right)^{1/q}.
+B=\left(\int_a^b|g(x)|^q\,\mathrm{d}x\right)^{\frac{1}{q}}.
 $$
 
 由例 1 可知 $A$ 和 $B$ 均大于零。再令

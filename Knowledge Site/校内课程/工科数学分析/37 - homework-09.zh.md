@@ -204,13 +204,13 @@ sources:
 >
 > **回验**：对 $x$ 求导，链式因子为 $\dfrac{2}{\sqrt3}\cdot\dfrac{1}{1+\frac{(2t+1)^2}{3}}\cdot\dfrac{2}{\sqrt3}\cdot\dfrac12(1+t^2)$，化简得 $\dfrac{1+t^2}{2(t^2+t+1)}$，正是 $t=\tan\dfrac x2$ 时的 $\dfrac1{2+\sin x}$。
 >
-> > **易错点**：通分后分母是 $2(1+t^2)+2t$，两个 $2$ 都要保留；若漏掉一个，结果会差系数。另外 $\arctan$ 前的系数是 $\dfrac{2}{\sqrt3}$，来自配方后的 $\dfrac{1}{\sqrt3/2}$。
+> > **易错点**：通分后分母是 $2(1+t^2)+2t$，两个 $2$ 都要保留；若漏掉一个，结果会差系数。另外 $\arctan$ 前的系数是 $\dfrac{2}{\sqrt3}$，来自配方后的 $\dfrac{1}{\dfrac{\sqrt3}{2}}$。
 
 **（6）** $\displaystyle\int\frac{\mathrm dx}{(1+\sqrt[3]{x})\sqrt x}$
 
 > **补充解答**
 >
-> **思路**：被积函数同时含 $\sqrt x=x^{1/2}$ 与 $\sqrt[3]{x}=x^{1/3}$，两个根指数的最小公倍数是 $6$。令 $x=t^6$ 可以一次把两个根号都消掉。
+> **思路**：被积函数同时含 $\sqrt x=x^{\frac{1}{2}}$ 与 $\sqrt[3]{x}=x^{\frac{1}{3}}$，两个根指数的最小公倍数是 $6$。令 $x=t^6$ 可以一次把两个根号都消掉。
 >
 > 令 $x=t^6$，则 $\mathrm dx=6t^5\,\mathrm dt$，$\sqrt x=t^3$，$\sqrt[3]{x}=t^2$：
 >
@@ -253,18 +253,18 @@ sources:
 > $$
 > \int_1^4x\sqrt{x^2+4}\,\mathrm dx
 > =\frac12\int_1^4\sqrt{x^2+4}\,\mathrm d(x^2+4)
-> =\left.\frac12\cdot\frac23(x^2+4)^{3/2}\right|_1^4.
+> =\left.\frac12\cdot\frac23(x^2+4)^{\frac{3}{2}}\right|_1^4.
 > $$
 >
 > 代上下限：$x=4$ 时 $x^2+4=20$，$x=1$ 时 $x^2+4=5$，所以
 >
 > $$
-> =\frac13\left(20^{3/2}-5^{3/2}\right)
+> =\frac13\left(20^{\frac{3}{2}}-5^{\frac{3}{2}}\right)
 > =\frac13\left(40\sqrt5-5\sqrt5\right)
 > =\frac{35\sqrt5}{3}.
 > $$
 >
-> > **易错点**：$20^{3/2}=20\sqrt{20}=40\sqrt5$，不要写成 $20\sqrt5$；系数 $\dfrac13$ 来自 $\dfrac12\cdot\dfrac23$。
+> > **易错点**：$20^{\frac{3}{2}}=20\sqrt{20}=40\sqrt5$，不要写成 $20\sqrt5$；系数 $\dfrac13$ 来自 $\dfrac12\cdot\dfrac23$。
 
 **（2）** $\displaystyle\int_{-2}^{0}\frac{2x+4}{x^2+4x+5}\,\mathrm dx$
 
@@ -358,13 +358,13 @@ sources:
 > $$
 > 2\int_0^{\frac\pi2}\sin\theta\sqrt{\cos\theta}\,\mathrm d\theta
 > =2\int_1^0\sqrt u\,(-\mathrm du)
-> =2\int_0^1u^{1/2}\,\mathrm du
+> =2\int_0^1u^{\frac{1}{2}}\,\mathrm du
 > =2\cdot\frac23=\frac43.
 > $$
 >
-> > **易错点**：$\sqrt{\sin^2\theta}=|\sin\theta|$，在 $[-\pi/2,0]$ 上 $\sin\theta<0$，直接写成 $\sin\theta$ 会把左半段的贡献算成负的。先用偶性把区间折到 $[0,\pi/2]$，那里 $\sin\theta\ge0$，就不必再讨论符号。
+> > **易错点**：$\sqrt{\sin^2\theta}=|\sin\theta|$，在 $[-\dfrac{\pi}{2},0]$ 上 $\sin\theta<0$，直接写成 $\sin\theta$ 会把左半段的贡献算成负的。先用偶性把区间折到 $[0,\dfrac{\pi}{2}]$，那里 $\sin\theta\ge0$，就不必再讨论符号。
 
-**（6）** $\displaystyle\int_2^3\frac{e^{1/x}}{x^2}\,\mathrm dx$
+**（6）** $\displaystyle\int_2^3\frac{e^{\frac{1}{x}}}{x^2}\,\mathrm dx$
 
 > **补充解答**
 >
@@ -373,10 +373,10 @@ sources:
 > 令 $u=\dfrac1x$，则 $\mathrm du=-\dfrac{\mathrm dx}{x^2}$。$x=2$ 时 $u=\dfrac12$，$x=3$ 时 $u=\dfrac13$：
 >
 > $$
-> \int_2^3\frac{e^{1/x}}{x^2}\,\mathrm dx
+> \int_2^3\frac{e^{\frac{1}{x}}}{x^2}\,\mathrm dx
 > =\int_{\frac12}^{\frac13}e^u\,(-\mathrm du)
 > =\int_{\frac13}^{\frac12}e^u\,\mathrm du
-> =e^{1/2}-e^{1/3}=\sqrt e-\sqrt[3]{e}.
+> =e^{\frac{1}{2}}-e^{\frac{1}{3}}=\sqrt e-\sqrt[3]{e}.
 > $$
 >
 > > **易错点**：负号与上下限翻转要一起处理，最后区间应是 $\left[\dfrac13,\dfrac12\right]$，不是 $\left[\dfrac12,\dfrac13\right]$。
@@ -793,7 +793,7 @@ $$
 
 求导。
 
-**（1）** 设 $f(x)$ 连续，$F(x)=\displaystyle\int_{1/x}^{\ln x}f(t)\,\mathrm dt$，求 $F'(x)$
+**（1）** 设 $f(x)$ 连续，$F(x)=\displaystyle\int_{\frac{1}{x}}^{\ln x}f(t)\,\mathrm dt$，求 $F'(x)$
 
 > **补充解答**
 >
@@ -894,7 +894,7 @@ $$
 > =\frac23.
 > $$
 >
-> > **易错点**：$\left(x\sqrt x\right)'=\dfrac32\sqrt x$，不是 $\sqrt x$；系数 $\dfrac23$ 来自 $\dfrac{1}{3/2}$。
+> > **易错点**：$\left(x\sqrt x\right)'=\dfrac32\sqrt x$，不是 $\sqrt x$；系数 $\dfrac23$ 来自 $\dfrac{1}{\dfrac{3}{2}}$。
 
 **（3）** $\displaystyle\lim_{n\to\infty}\frac{1^p+2^p+\cdots+n^p}{n^{p+1}}$（$p\ge1$）
 

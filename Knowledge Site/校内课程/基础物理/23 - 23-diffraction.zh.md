@@ -12,7 +12,7 @@ sources: [{"kind": "article", "title": "第23章 1-3节 光的衍射 单缝衍�
 
 光通过有限孔径后，同一波面上各处发出的子波在观察点相干叠加，形成衍射图样。单缝衍射的包络决定光栅各级主极大的高低，圆孔衍射则限制成像系统的分辨能力。
 
-> 全章约定：$\theta$ 为**衍射角**（衍射光与入射方向的夹角）；$a$ 为缝宽，$d=a+b$ 为光栅常数，$D$ 为圆孔直径或仪器孔径；$\lambda$ 为真空中波长。狭缝衍射用 $\lambda/a$，圆孔衍射用 $1.22\lambda/D$，两者不可混用。
+> 全章约定：$\theta$ 为**衍射角**（衍射光与入射方向的夹角）；$a$ 为缝宽，$d=a+b$ 为光栅常数，$D$ 为圆孔直径或仪器孔径；$\lambda$ 为真空中波长。狭缝衍射用 $\dfrac{\lambda}{a}$，圆孔衍射用 $\dfrac{1.22\lambda}{D}$，两者不可混用。
 
 ---
 
@@ -67,13 +67,13 @@ $$
 
 则狭缝处的波面相应被等分为 $N$ 个窄长条，每个窄长条称一个**半波带**。
 
-- 相邻两个半波带对应点发出的光，到 $P$ 点的光程差恰为 $\lambda/2$，相位差 $\pi$，两两相消。
+- 相邻两个半波带对应点发出的光，到 $P$ 点的光程差恰为 $\dfrac{\lambda}{2}$，相位差 $\pi$，两两相消。
 - 所以某方向干涉叠加的结果，取决于该方向能被分成的波带数 $N$：$N$ 为偶数则全消，$N$ 为奇数则剩一个半波带的光。
 - **不同衍射方向被分成的波带数不同**——这就是"不同 $\theta$ 对应不同明暗"的来历。
 
-![单缝衍射的半波带划分](/course-materials/campus-basic-physics/figures/23-01.png)
+![单缝衍射的半波带划分](/course-materials/campus-basic-physics/figures/23-01.webp)
 
-*图 23-1　左：$\overline{BC}=2\cdot\lambda/2$，两个半波带两两相消，$P$ 为暗纹；右：$\overline{BC}=3\cdot\lambda/2$，剩一个半波带，$P$ 为亮纹*
+*图 23-1　左：$\overline{BC}=2\cdot\dfrac{\lambda}{2}$，两个半波带两两相消，$P$ 为暗纹；右：$\overline{BC}=3\cdot\dfrac{\lambda}{2}$，剩一个半波带，$P$ 为亮纹*
 
 ### 23.2.3 明暗纹条件（课件约定：$k=1,2,3\cdots$）
 
@@ -86,7 +86,7 @@ a\sin\theta=
 \end{cases}
 $$
 
-中央明纹记为零级。第一条旁瓣明纹位于第一、第二级暗纹之间，按半波带法取 $\lvert a\sin\theta\rvert\approx3\lambda/2$。$\lvert a\sin\theta\rvert=\lambda/2$ 还在中央明纹内。
+中央明纹记为零级。第一条旁瓣明纹位于第一、第二级暗纹之间，按半波带法取 $\lvert a\sin\theta\rvert\dfrac{\approx3\lambda}{2}$。$\lvert a\sin\theta\rvert=\dfrac{\lambda}{2}$ 还在中央明纹内。
 
 > 说明：由半波带法得出的**明纹中心位置是近似的**（它把"剩一个半波带"当成了整个亮纹的峰值），精确位置要由下面的光强分布公式求出；暗纹位置则是准确的。
 >
@@ -112,20 +112,20 @@ $$
 > E\propto a\,\mathrm e^{\mathrm i\alpha}\frac{\sin\alpha}{\alpha}.
 > $$
 >
-> 取模平方，即得 $I=I_0\left(\dfrac{\sin\alpha}{\alpha}\right)^2$。$\alpha=0$ 时 $\sin\alpha/\alpha\to1$，对应中央最大 $I_0$；$\alpha=\pm k\pi$（$k=1,2,\cdots$）时 $\sin\alpha=0$，对应暗纹 $a\sin\theta=\pm k\lambda$。
+> 取模平方，即得 $I=I_0\left(\dfrac{\sin\alpha}{\alpha}\right)^2$。$\alpha=0$ 时 $\dfrac{\sin\alpha}{\alpha}\to1$，对应中央最大 $I_0$；$\alpha=\pm k\pi$（$k=1,2,\cdots$）时 $\sin\alpha=0$，对应暗纹 $a\sin\theta=\pm k\lambda$。
 
 - 中央亮纹强度最大：$\theta=0\Rightarrow\alpha=0\Rightarrow I=I_0$。
 - 各级明纹光强随衍射角 $\theta$（即 $k$）的增加迅速减小。
-- 次极大的精确条件是 $\tan\alpha=\alpha$（由 $\mathrm dI/\mathrm d\alpha=0$ 得 $\alpha\cos\alpha=\sin\alpha$，剔除 $\alpha=0$ 与各暗纹零点）。它给出的峰位略偏离半波带法的 $(2k+1)\pi/2$：
+- 次极大的精确条件是 $\tan\alpha=\alpha$（由 $\mathrm dI/\mathrm d\alpha=0$ 得 $\alpha\cos\alpha=\sin\alpha$，剔除 $\alpha=0$ 与各暗纹零点）。它给出的峰位略偏离半波带法的 $\dfrac{(2k+1)\pi}{2}$：
 
-| 次极大 | $\alpha$ 精确值 | 半波带近似 $(2k+1)\pi/2$ | 相对光强 |
+| 次极大 | $\alpha$ 精确值 | 半波带近似 $\dfrac{(2k+1)\pi}{2}$ | 相对光强 |
 | --- | --- | --- | --- |
 | 第 1 级 | 4.493 | 4.712 | $4.7\%$ |
 | 第 2 级 | 7.725 | 7.854 | $1.6\%$ |
 | 第 3 级 | 10.904 | 10.996 | $0.8\%$ |
 | 第 4 级 | 14.066 | 14.137 | $0.5\%$ |
 
-级次越高，精确值越接近 $(k+\tfrac12)\pi$（误差 $\sim1/\alpha$），所以在只求条纹大致位置时用半波带近似完全够用；求"两波长明纹重合"这类精确问题时必须用 $\tan\alpha=\alpha$ 的根。
+级次越高，精确值越接近 $(k+\tfrac12)\pi$（误差 $\dfrac{\sim1}{\alpha}$），所以在只求条纹大致位置时用半波带近似完全够用；求"两波长明纹重合"这类精确问题时必须用 $\tan\alpha=\alpha$ 的根。
 
 ### 23.2.5 中央明纹的角宽度与线宽度
 
@@ -147,30 +147,30 @@ $$
 \Delta y=2y_1=2f\tan\theta_1\approx2f\sin\theta_1=2f\frac{\lambda}{a}
 $$
 
-![中央明纹的角宽度与线宽度](/course-materials/campus-basic-physics/figures/23-02.png)
+![中央明纹的角宽度与线宽度](/course-materials/campus-basic-physics/figures/23-02.webp)
 
-*图 23-2　$P_1$、$P_2$ 为 $\pm1$ 级暗纹，$\Delta\theta=2\lambda/a$，$\Delta y=2f\lambda/a$*
+*图 23-2　$P_1$、$P_2$ 为 $\pm1$ 级暗纹，$\Delta\theta=\dfrac{2\lambda}{a}$，$\Delta y=\dfrac{2f\lambda}{a}$*
 
 ### 23.2.6 各级明纹的角宽度与白光入射
 
-同侧旁瓣的近似峰位满足 $\lvert a\sin\theta_k\rvert\approx(2k+1)\lambda/2$。近轴条件下，相邻旁瓣的角间距为
+同侧旁瓣的近似峰位满足 $\lvert a\sin\theta_k\rvert\approx\dfrac{(2k+1)\lambda}{2}$。近轴条件下，相邻旁瓣的角间距为
 
 $$
 \Delta\theta=\theta_{k+1}-\theta_k\approx\sin\theta_{k+1}-\sin\theta_k=\frac{\lambda}{a}
 $$
 
-用相邻暗纹定义明纹宽度时，近轴旁瓣宽度约为 $\lambda/a$，正好是中央明纹宽度 $2\lambda/a$ 的一半。
+用相邻暗纹定义明纹宽度时，近轴旁瓣宽度约为 $\dfrac{\lambda}{a}$，正好是中央明纹宽度 $\dfrac{2\lambda}{a}$ 的一半。
 
 **白光入射**：$\theta$ 与 $\Delta\theta$ 都正比于 $\lambda$。除中央明纹仍为白色外，其余各级均为由紫到红排列的彩色条纹；级次越高，各色散开越宽、越易重叠。
 
 ### 23.2.7 讨论：缝宽与波长的相对大小
 
-由 $\sin\theta_k\propto\lambda/a$：
+由 $\sin\theta_k\propto\dfrac{\lambda}{a}$：
 
 - $a$ 越小、$\lambda$ 越大，各级衍射角越大，衍射现象越显著。
 - $a=\lambda$ 时 $\theta_1=\pm90^\circ$，中央亮纹占满整个屏幕，衍射条纹消失。
-- 反之 $a\gg\lambda$，即 $\lambda/a\ll1$，则 $\theta\approx\sin\theta\to0$，观察不到衍射现象，光沿直线传播。
-- 结论：**几何光学是波动光学在 $\lambda/a\to0$ 情况下的近似**。
+- 反之 $a\gg\lambda$，即 $\dfrac{\lambda}{a\ll}1$，则 $\theta\approx\sin\theta\to0$，观察不到衍射现象，光沿直线传播。
+- 结论：**几何光学是波动光学在 $\dfrac{\lambda}{a}\to0$ 情况下的近似**。
 
 波长相同时，缝宽从 $\lambda$ 增加到 $10\lambda$、$100\lambda$，中央峰变窄，两侧次极大向中央靠拢。
 
@@ -190,7 +190,7 @@ $$
 
 **例 23-1.** 用平行光垂直照射单缝而在屏上形成衍射条纹。若第 4 级明纹距中央明纹中心 $1.6\ \mathrm{mm}$，求：（1）入射光波长；（2）狭缝处的波面可分成的半波带数目。设单缝宽 $a=0.4\ \mathrm{mm}$，透镜焦距 $f=30\ \mathrm{cm}$。
 
-**为什么这样算**：屏上位置 $y$ 与衍射角由 $\sin\theta\approx y/f$ 联系（近轴），明纹条件给出 $\sin\theta$ 与 $\lambda$ 的关系，于是不必知道 $\theta$ 的绝对值也能求 $\lambda$。第二问直接用 $N=2k+1$。
+**为什么这样算**：屏上位置 $y$ 与衍射角由 $\sin\theta\approx \dfrac{y}{f}$ 联系（近轴），明纹条件给出 $\sin\theta$ 与 $\lambda$ 的关系，于是不必知道 $\theta$ 的绝对值也能求 $\lambda$。第二问直接用 $N=2k+1$。
 
 **解**（课件原解）：
 
@@ -223,14 +223,14 @@ $$
 艾里斑的**半角宽度**（第一暗环对应的角半径）
 
 $$
-\theta_1=\frac{d/2}{f}=1.22\frac{\lambda}{D}
+\theta_1=\frac{\frac{d}{2}}{f}=1.22\frac{\lambda}{D}
 $$
 
-$D$ 为圆孔直径（即光学仪器的孔径），$f$ 为透镜焦距。**1.22 这个因子是圆孔（而非单缝）的几何造成的**，与单缝的 $\lambda/a$ 不同，两者不可混用。
+$D$ 为圆孔直径（即光学仪器的孔径），$f$ 为透镜焦距。**1.22 这个因子是圆孔（而非单缝）的几何造成的**，与单缝的 $\dfrac{\lambda}{a}$ 不同，两者不可混用。
 
-![圆孔衍射图样与艾里斑](/course-materials/campus-basic-physics/figures/23-03.png)
+![圆孔衍射图样与艾里斑](/course-materials/campus-basic-physics/figures/23-03.webp)
 
-*图 23-3　圆孔衍射图样（中央亮斑即艾里斑），$\theta_1=1.22\lambda/D$*
+*图 23-3　圆孔衍射图样（中央亮斑即艾里斑），$\theta_1=\dfrac{1.22\lambda}{D}$*
 
 ### 23.3.2 分辨本领的物理含义
 
@@ -271,7 +271,7 @@ $$
 
 哈勃太空望远镜于 1990 年发射，主镜直径为 $2.4\\ \mathrm m$。NASA 给出的可见光角分辨能力约为 $0.05$ 弧秒。
 
-> 取 $\lambda=550\ \mathrm{nm}$，按理想圆孔估算 $1.22\lambda/D\approx2.8\times10^{-7}\ \mathrm{rad}$，约为 $0.058$ 弧秒。角分辨率与波长、仪器和测量条件有关。 [NASA 的哈勃光学说明](https://science.nasa.gov/mission/hubble/observatory/design/optics/)
+> 取 $\lambda=550\ \mathrm{nm}$，按理想圆孔估算 $\dfrac{1.22\lambda}{D}\approx2.8\times10^{-7}\ \mathrm{rad}$，约为 $0.058$ 弧秒。角分辨率与波长、仪器和测量条件有关。 [NASA 的哈勃光学说明](https://science.nasa.gov/mission/hubble/observatory/design/optics/)
 
 ### 23.3.7 例：人眼的分辨极限
 
@@ -341,7 +341,7 @@ $$
 - 受单缝衍射光强调制的各缝之间再产生多缝干涉，形成光栅衍射条纹。
 - 一句话：**光栅衍射 = 单缝衍射 + 多缝干涉**。
 
-![光栅衍射光强的合成](/course-materials/campus-basic-physics/figures/23-04.png)
+![光栅衍射光强的合成](/course-materials/campus-basic-physics/figures/23-04.webp)
 
 *图 23-4　左：无衍射效应的多缝干涉（等高等细）；中：单缝衍射包络；右：受单缝包络调制后的实际光栅衍射*
 
@@ -398,7 +398,7 @@ $$
 
 等价写法：$\dfrac{a+b}{a}=\dfrac{k}{k'}$。
 
-![缺级：b = 2a 时的光栅图样](/course-materials/campus-basic-physics/figures/23-05.png)
+![缺级：b = 2a 时的光栅图样](/course-materials/campus-basic-physics/figures/23-05.webp)
 
 *图 23-5　$b=2a$ 时 $k=\pm3,\pm6,\dots$ 缺级；$k'=\pm1,\pm2$ 标出对应的单缝极小位置*
 
@@ -415,10 +415,10 @@ $$
 ### 23.5.5 光栅条纹的特点：亮、细、疏
 
 - **亮**：$I=N^2I_a$，缝数 $N$ 很大，主极大光强极强。
-- **细**：明纹的半角宽度很小，$\Delta\theta\approx\dfrac{\lambda}{dN}$（相邻主极大的角间距约为 $\lambda/d$，每个主极大只占其 $1/N$）。
+- **细**：明纹的半角宽度很小，$\Delta\theta\approx\dfrac{\lambda}{dN}$（相邻主极大的角间距约为 $\dfrac{\lambda}{d}$，每个主极大只占其 $\dfrac{1}{N}$）。
 - **疏**：$N$ 很大时，相邻两主极大之间有 $N-1$ 个暗纹，主极大之间占据很大的角宽度。
 
-![不同缝数的光栅衍射图样](/course-materials/campus-basic-physics/figures/23-06.png)
+![不同缝数的光栅衍射图样](/course-materials/campus-basic-physics/figures/23-06.webp)
 
 *图 23-6　$N=3,5,8,15$ 时的图样：缝数越多，明纹越细越亮，暗区越宽*
 
@@ -430,7 +430,7 @@ $$
 \sin\theta_k=k\frac{\lambda}{d}
 $$
 
-**（2）相邻级次的正弦间隔为 $\lambda/d$，相邻角间距在近轴时可用此值近似**
+**（2）相邻级次的正弦间隔为 $\dfrac{\lambda}{d}$，相邻角间距在近轴时可用此值近似**
 
 $$
 \sin\theta_{k+1}-\sin\theta_k=\frac{\lambda}{d}
@@ -442,9 +442,9 @@ $$
 \theta<\frac{\pi}{2}\ \Longrightarrow\ k_{\max}=\left\lceil\frac{a+b}{\lambda}\right\rceil-1.
 $$
 
-这里取严格小于 $(a+b)/\lambda$ 的最大整数。若比值恰为整数，最高可见级次还要减一，因为 $\theta=\pi/2$ 的极大不落在屏上（掠射）。
+这里取严格小于 $\dfrac{a+b}{\lambda}$ 的最大整数。若比值恰为整数，最高可见级次还要减一，因为 $\theta=\dfrac{\pi}{2}$ 的极大不落在屏上（掠射）。
 
-> 举例：$d/\lambda=4.17$ → $k_{\max}=4$；$d/\lambda=4.00$ → $k_{\max}=3$。求"全部可见级次"时，还要再用缺级公式把被吃掉的级次去掉。
+> 举例：$\dfrac{d}{\lambda}=4.17$ → $k_{\max}=4$；$\dfrac{d}{\lambda}=4.00$ → $k_{\max}=3$。求"全部可见级次"时，还要再用缺级公式把被吃掉的级次去掉。
 
 ### 23.5.7 光强分布的定量分析（了解）
 
@@ -468,7 +468,7 @@ $$
 
 白光入射时，除中央亮纹仍是白色外，其余各级将产生彩色的衍射光谱，波长由紫到红排列（因 $\sin\theta\propto\lambda$，紫光偏折小、红光偏折大）。
 
-- **光谱宽度随 $k$ 增大而增加**：第 $k$ 级光谱在 $\sin\theta$ 轴上的宽度为 $\Delta\lambda/d$ 的 $k$ 倍（$\Delta\lambda=\lambda_r-\lambda_\nu$ 为可见光波段宽度）。
+- **光谱宽度随 $k$ 增大而增加**：第 $k$ 级光谱在 $\sin\theta$ 轴上的宽度为 $\dfrac{\Delta\lambda}{d}$ 的 $k$ 倍（$\Delta\lambda=\lambda_r-\lambda_\nu$ 为可见光波段宽度）。
 - **高级次光谱发生重叠**：$k$ 越大，相邻级次的光谱越容易交叠，这是光栅光谱必须限制级次的原因。
 
 ### 23.5.9 干涉与衍射的关系
@@ -506,7 +506,7 @@ $$
 a+b=4a=0.14\ \mathrm{mm}\ \Longrightarrow\ b=0.14-0.035=0.105\ \mathrm{mm}
 $$
 
-> 自洽检验：条纹间距 $\Delta y=f\lambda/(a+b)=1\times700\ \mathrm{nm}/0.14\ \mathrm{mm}\approx5\ \mathrm{mm}=0.5\ \mathrm{cm}$，与题给数据一致，说明 $a+b$ 的反推正确。
+> 自洽检验：条纹间距 $\Delta y=\dfrac{f\lambda}{a+b}=1\times700\ \dfrac{\mathrm{nm}}{0.14}\ \mathrm{mm}\approx5\ \mathrm{mm}=0.5\ \mathrm{cm}$，与题给数据一致，说明 $a+b$ 的反推正确。
 
 ---
 
@@ -514,13 +514,13 @@ $$
 
 白光（$400\sim760\ \mathrm{nm}$）垂直入射到透光缝宽 $a=10^{-4}\ \mathrm{cm}$ 的透射光栅上，第 3 级缺级，透镜焦距 $f=1\ \mathrm{m}$。求（1）光栅每厘米的缝数，（2）波长 $550\ \mathrm{nm}$ 的光在屏上呈现的各级谱线，（3）二级光谱的线宽度，（4）二级和三级光谱重叠的宽度。
 
-**解。** 第 3 级主极大与第 $k'$ 级单缝暗纹重合，因此 $3=(d/a)k'$。光栅有不透光间隔，所以 $d>a$，正整数 $k'$ 只能取 $1$ 或 $2$。原解取 $k'=1$，对应 $d=3a$。先按该取值解题，再看 $k'=2$ 的结果。
+**解。** 第 3 级主极大与第 $k'$ 级单缝暗纹重合，因此 $3=(\dfrac{d}{a})k'$。光栅有不透光间隔，所以 $d>a$，正整数 $k'$ 只能取 $1$ 或 $2$。原解取 $k'=1$，对应 $d=3a$。先按该取值解题，再看 $k'=2$ 的结果。
 
-**（1）每厘米缝数。** $d=3\times10^{-4}\ \mathrm{cm}$，故每厘米约有 $1/d=3333$ 条缝。
+**（1）每厘米缝数。** $d=3\times10^{-4}\ \mathrm{cm}$，故每厘米约有 $\dfrac{1}{d}=3333$ 条缝。
 
-**（2）谱线级次。** 由 $|k|\lambda/d<1$ 得 $|k|\le5$，剔除缺级的 $\pm3$ 后，谱线在 $k=0,\pm1,\pm2,\pm4,\pm5$，两侧合计 9 条。
+**（2）谱线级次。** 由 $|k|\dfrac{\lambda}{d}<1$ 得 $|k|\le5$，剔除缺级的 $\pm3$ 后，谱线在 $k=0,\pm1,\pm2,\pm4,\pm5$，两侧合计 9 条。
 
-**（3）二级光谱宽度。** 先用 $\sin\theta=k\lambda/d$ 找同一侧的紫端与红端，再用 $y=f\tan\theta$ 换算位置。对本题较大的角度，直接保留正切。
+**（3）二级光谱宽度。** 先用 $\sin\theta=\dfrac{k\lambda}{d}$ 找同一侧的紫端与红端，再用 $y=f\tan\theta$ 换算位置。对本题较大的角度，直接保留正切。
 
 $$
 \theta_{2,\text{紫}}
@@ -534,7 +534,7 @@ $$
 \approx0.31\ \mathrm m.
 $$
 
-**（4）二级和三级的重叠。** 原解先按光栅方程求三级紫端位置 $\theta_{3,\text{紫}}=\arcsin(3\times400/3000)\approx23.58^\circ$。它落在二级谱带内，从这里到二级红端的距离为
+**（4）二级和三级的重叠。** 原解先按光栅方程求三级紫端位置 $\theta_{3,\text{紫}}=\arcsin(\dfrac{3\times400}{3000})\approx23.58^\circ$。它落在二级谱带内，从这里到二级红端的距离为
 
 $$
 f\left(\tan\theta_{2,\text{红}}-\tan\theta_{3,\text{紫}}\right)
@@ -543,11 +543,11 @@ $$
 
 这是只按光栅方程计算的几何重叠。对所有波长，三级方向同时满足 $a\sin\theta=\lambda$，恰为单缝第一暗纹。理想光栅在这些位置没有第三级主极大，因此实际两级谱线的重叠宽度为 $0$。
 
-![忽略缺级时第二级与第三级光栅光谱的几何位置](/course-materials/campus-basic-physics/figures/23-07.png)
+![忽略缺级时第二级与第三级光栅光谱的几何位置](/course-materials/campus-basic-physics/figures/23-07.webp)
 
 *图 23-7　按光栅方程示意三级光谱的位置。原解中的 $0.15\ \mathrm m$ 是这些位置与二级光谱的几何重叠。*
 
-**若第 3 级与单缝第二暗纹重合。** 此时 $k'=2$，$d=1.5a=1500\ \mathrm{nm}$，每厘米约 $6667$ 条缝。对 $550\ \mathrm{nm}$ 光，$d/\lambda\simeq2.73$，屏上出现 $k=0,\pm1,\pm2$ 共 5 条。二级光谱的紫端在 $\sin\theta=800/1500$，而红端 $760\ \mathrm{nm}$ 已超过二级上限 $750\ \mathrm{nm}$。波长从下方趋近 $750\ \mathrm{nm}$ 时，$f\tan\theta$ 在理想几何模型中无界。实际收到的二级谱宽取决于透镜和屏的接收范围。三级主极大仍与单缝暗纹重合，实际两级谱线重叠宽度仍为 $0$。
+**若第 3 级与单缝第二暗纹重合。** 此时 $k'=2$，$d=1.5a=1500\ \mathrm{nm}$，每厘米约 $6667$ 条缝。对 $550\ \mathrm{nm}$ 光，$\dfrac{d}{\lambda\simeq}2.73$，屏上出现 $k=0,\pm1,\pm2$ 共 5 条。二级光谱的紫端在 $\sin\theta=\dfrac{800}{1500}$，而红端 $760\ \mathrm{nm}$ 已超过二级上限 $750\ \mathrm{nm}$。波长从下方趋近 $750\ \mathrm{nm}$ 时，$f\tan\theta$ 在理想几何模型中无界。实际收到的二级谱宽取决于透镜和屏的接收范围。三级主极大仍与单缝暗纹重合，实际两级谱线重叠宽度仍为 $0$。
 
 ---
 
@@ -569,7 +569,7 @@ X 射线的波长只有 **0.1 nm 量级**，比可见光短得多，也远小于
 
 1913 年，英国布拉格父子给出了一种简便可算的解释（1915 年父子二人共同获得诺贝尔物理学奖）：把晶体中一组平行的原子层看作间距为 $d$ 的**晶面**，每个原子都是子波源，向各方向散射；只有相邻晶面散射波相互加强的方向才出现强衍射。
 
-![布拉格公式的晶面散射与光程差](/course-materials/campus-basic-physics/figures/23-08.png)
+![布拉格公式的晶面散射与光程差](/course-materials/campus-basic-physics/figures/23-08.webp)
 
 *图 23-8　射线 $b$ 在第二层晶面的 $D$ 点散射（$D$ 在 $A$ 正下方，$AD=d$）。从 $A$ 向 $b$ 的入射段、出射段分别作垂线，垂足为 $B$、$C$；$b$ 比 $a$ 多走 $BD+DC$，两段各为 $d\sin\theta$*
 
@@ -605,21 +605,21 @@ $$
 
 正入射时，相邻两缝的光程差由出射方向决定，为 $d\sin\theta$。比起上一层晶面，下一层晶面的散射光在入射和出射两段各多走 $d\sin\theta$，所以布拉格公式带有因子 $2$。这里的 $\theta$ 从晶面量起。
 
-**能发生衍射的条件**：$\sin\theta\le1$ 要求 $2d\ge k\lambda$，所以第一级出现需 $d\ge\lambda/2$。
+**能发生衍射的条件**：$\sin\theta\le1$ 要求 $2d\ge k\lambda$，所以第一级出现需 $d\ge\dfrac{\lambda}{2}$。
 
 ---
 
 ## 本章要点
 
-1. **衍射的本质是同一波面上无穷多子波的相干叠加**（惠更斯-菲涅耳）。是否明显看 $\lambda$ 与障碍物线度之比；$\lambda/a\to0$ 时退化为几何光学。
-2. **单缝**第 $k$ 级暗纹满足 $a\sin\theta=\pm k\lambda$（$k=1,2\cdots$，$N=2k$）。第 $k$ 级旁瓣的近似峰位为 $\pm(2k+1)\lambda/2$（$k=1,2\cdots$，$N=2k+1$），精确峰位由 $\tan\alpha=\alpha$ 求得（$\alpha=4.493,7.725,10.904,\dots$）。中央明纹单独记为零级。
-3. **单缝光强** $I=I_0(\sin\alpha/\alpha)^2$，$\alpha=\pi a\sin\theta/\lambda$；一级明纹只有零级的约 4.7%，故可见条纹很少。半波带法给的明纹位置是近似值，暗纹位置才严格。
-4. **中央明纹**的近轴角宽度约为 $2\lambda/a$，线宽度约为 $2f\lambda/a$。按相邻暗纹划分的旁瓣宽度近似为中央明纹的一半（$\lambda/a$）。
-5. **圆孔换成艾里斑**：$\theta_1=1.22\lambda/D$，$1.22$ 只属于圆孔，不能与单缝的 $\lambda/a$ 混用。
-6. **分辨本领**：瑞利判据（一斑中心落在另一斑第一暗环上即"恰能分辨"），$\delta\theta_0=1.22\lambda/D$，$R=D/(1.22\lambda)$；提高靠"大口径"或"短波长"。
-7. **光栅方程** $d\sin\theta=\pm k\lambda$（$d=a+b$，$k=0,1,2\cdots$）；$\sin\theta_k=k\lambda/d$ 与波长成正比、与光栅常数成反比；级次上限 $k_{\max}<\left(a+b\right)/\lambda$，取严格小于该比值的最大整数。
-8. **缺级**是"光栅主极大"与"单缝极小"在同一方向重合：$k=k'(a+b)/a$，$k'=\pm1,\pm2\cdots$；判断缺级前先算清 $a$、$b$、$d$ 三者的比例，并核对被缺掉的那一级是否真的落在 $\lvert\sin\theta\rvert<1$ 内。
-9. **条纹三特点**亮（$N^2$）、细（$\Delta\theta\approx\lambda/(dN)$）、疏（$N-1$ 个暗纹）；光强是两个因子的乘积：多缝干涉因子给峰，单缝衍射因子给包络。
-10. **光栅光谱**：级次越高谱线越宽（$k\Delta\lambda/d$）、越易重叠；中央零级不分色（白色）。
-11. **布拉格**：$2d\sin\theta=m\lambda$（$m$ 为衍射级次），$\theta$ 为**掠射角**（与晶面夹角）；若给的是与法线的夹角 $i$，则写成 $2d\cos i=m\lambda$；散射角为 $2\theta$；能衍射要求 $d\ge\lambda/2$。
-12. **易错**：单缝的"第 $k$ 级"与光栅的"第 $k$ 级"数法不同（前者明纹从 $k=1$、中央另算，后者 $k=0$ 就是中央）；圆孔用 $1.22\lambda/D$，单缝用 $\lambda/a$；缺级不等于"看不见衍射"。
+1. **衍射的本质是同一波面上无穷多子波的相干叠加**（惠更斯-菲涅耳）。是否明显看 $\lambda$ 与障碍物线度之比；$\dfrac{\lambda}{a}\to0$ 时退化为几何光学。
+2. **单缝**第 $k$ 级暗纹满足 $a\sin\theta=\pm k\lambda$（$k=1,2\cdots$，$N=2k$）。第 $k$ 级旁瓣的近似峰位为 $\pm\dfrac{(2k+1)\lambda}{2}$（$k=1,2\cdots$，$N=2k+1$），精确峰位由 $\tan\alpha=\alpha$ 求得（$\alpha=4.493,7.725,10.904,\dots$）。中央明纹单独记为零级。
+3. **单缝光强** $I=I_0(\dfrac{\sin\alpha}{\alpha})^2$，$\alpha=\dfrac{\pi a\sin\theta}{\lambda}$；一级明纹只有零级的约 4.7%，故可见条纹很少。半波带法给的明纹位置是近似值，暗纹位置才严格。
+4. **中央明纹**的近轴角宽度约为 $\dfrac{2\lambda}{a}$，线宽度约为 $\dfrac{2f\lambda}{a}$。按相邻暗纹划分的旁瓣宽度近似为中央明纹的一半（$\dfrac{\lambda}{a}$）。
+5. **圆孔换成艾里斑**：$\theta_1=\dfrac{1.22\lambda}{D}$，$1.22$ 只属于圆孔，不能与单缝的 $\dfrac{\lambda}{a}$ 混用。
+6. **分辨本领**：瑞利判据（一斑中心落在另一斑第一暗环上即"恰能分辨"），$\delta\theta_0=\dfrac{1.22\lambda}{D}$，$R=\dfrac{D}{1.22\lambda}$；提高靠"大口径"或"短波长"。
+7. **光栅方程** $d\sin\theta=\pm k\lambda$（$d=a+b$，$k=0,1,2\cdots$）；$\sin\theta_k=\dfrac{k\lambda}{d}$ 与波长成正比、与光栅常数成反比；级次上限 $k_{\max}<\dfrac{a+b}{\lambda}$，取严格小于该比值的最大整数。
+8. **缺级**是"光栅主极大"与"单缝极小"在同一方向重合：$k=k'\dfrac{a+b}{a}$，$k'=\pm1,\pm2\cdots$；判断缺级前先算清 $a$、$b$、$d$ 三者的比例，并核对被缺掉的那一级是否真的落在 $\lvert\sin\theta\rvert<1$ 内。
+9. **条纹三特点**亮（$N^2$）、细（$\Delta\theta\approx\dfrac{\lambda}{dN}$）、疏（$N-1$ 个暗纹）；光强是两个因子的乘积：多缝干涉因子给峰，单缝衍射因子给包络。
+10. **光栅光谱**：级次越高谱线越宽（$\dfrac{k\Delta\lambda}{d}$）、越易重叠；中央零级不分色（白色）。
+11. **布拉格**：$2d\sin\theta=m\lambda$（$m$ 为衍射级次），$\theta$ 为**掠射角**（与晶面夹角）；若给的是与法线的夹角 $i$，则写成 $2d\cos i=m\lambda$；散射角为 $2\theta$；能衍射要求 $d\ge\dfrac{\lambda}{2}$。
+12. **易错**：单缝的"第 $k$ 级"与光栅的"第 $k$ 级"数法不同（前者明纹从 $k=1$、中央另算，后者 $k=0$ 就是中央）；圆孔用 $\dfrac{1.22\lambda}{D}$，单缝用 $\dfrac{\lambda}{a}$；缺级不等于"看不见衍射"。

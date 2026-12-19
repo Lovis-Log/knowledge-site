@@ -64,7 +64,7 @@ $$
 \bar y=\frac{\int_l y\,\mathrm ds}{\int_l\mathrm ds}.
 $$
 
-![光滑曲线分小段，Δsᵢ 上取点 (ξᵢ,ηᵢ)，质量近似集中在该点](/images/campus-mathematical-analysis/lecture28-p04-arc-centroid.png)
+![光滑曲线分小段，Δsᵢ 上取点 (ξᵢ,ηᵢ)，质量近似集中在该点](/images/campus-mathematical-analysis/lecture28-p04-arc-centroid.webp)
 
 *图 1：把弧段 $\Delta l_i$ 的质量 $\rho\Delta s_i$ 集中在 $(\xi_i,\eta_i)$，再用有限质点系的质心公式。*
 
@@ -99,7 +99,7 @@ $$
 =\frac{2r}{\pi}.
 $$
 
-![上半圆弧 y=√(r²-x²)，标出形心位置](/images/campus-mathematical-analysis/lecture28-p05-semicircle-centroid.png)
+![上半圆弧 y=√(r²-x²)，标出形心位置](/images/campus-mathematical-analysis/lecture28-p05-semicircle-centroid.webp)
 
 *图 2：半径为 $r$ 的上半圆弧，形心在 $y$ 轴上距圆心 $\dfrac{2r}{\pi}$ 处。*
 
@@ -154,14 +154,14 @@ $$
 所以，
 $$
 \begin{aligned}
-\bar P&=\frac{I_m^2R}{2\pi/\omega}\int_0^{2\pi/\omega}\sin^2(\omega t)\,\mathrm dt
-=\frac{I_m^2R\omega}{2\pi}\int_0^{2\pi/\omega}\sin^2(\omega t)\,\mathrm dt\\
-&=\frac{I_m^2R\omega}{2\pi}\int_0^{2\pi/\omega}\frac{1-\cos2\omega t}{2}\,\mathrm dt
+\bar P&=\frac{I_m^2R}{\frac{2\pi}{\omega}}\int_0^{\frac{2\pi}{\omega}}\sin^2(\omega t)\,\mathrm dt
+=\frac{I_m^2R\omega}{2\pi}\int_0^{\frac{2\pi}{\omega}}\sin^2(\omega t)\,\mathrm dt\\
+&=\frac{I_m^2R\omega}{2\pi}\int_0^{\frac{2\pi}{\omega}}\frac{1-\cos2\omega t}{2}\,\mathrm dt
 =\frac{I_m^2R}{2}.
 \end{aligned}
 $$
 
-> **补充说明**：最后一步利用了 $\displaystyle\int_0^{2\pi/\omega}\frac12\,\mathrm dt=\frac{\pi}{\omega}$，而 $\cos2\omega t$ 在一个周期内的积分为 $0$。也可以先令 $u=\omega t$，则 $\bar P=\dfrac{I_m^2R}{2\pi}\int_0^{2\pi}\sin^2u\,\mathrm du=\dfrac{I_m^2R}{2}$。这说明交流电的平均功率等于最大电流平方乘以电阻的一半；若用有效值 $I_{\text{rms}}=I_m/\sqrt2$，就是熟悉的 $P=I_{\text{rms}}^2R$。
+> **补充说明**：最后一步利用了 $\displaystyle\int_0^{\frac{2\pi}{\omega}}\frac12\,\mathrm dt=\frac{\pi}{\omega}$，而 $\cos2\omega t$ 在一个周期内的积分为 $0$。也可以先令 $u=\omega t$，则 $\bar P=\dfrac{I_m^2R}{2\pi}\int_0^{2\pi}\sin^2u\,\mathrm du=\dfrac{I_m^2R}{2}$。这说明交流电的平均功率等于最大电流平方乘以电阻的一半；若用有效值 $I_{\text{rms}}=I_m/\sqrt2$，就是熟悉的 $P=I_{\text{rms}}^2R$。
 
 ## 功
 
@@ -182,7 +182,7 @@ $$
 
 **例 4** 一根金属棒，其密度分布为 $\rho(x)=2x^2+3x+6\ (\mathrm{kg/m})$，求这根金属棒的质量 $m$。
 
-![金属棒占据 x 轴上从 0 到 6 的区间](/images/campus-mathematical-analysis/lecture28-p10-rod-mass.png)
+![金属棒占据 x 轴上从 0 到 6 的区间](/images/campus-mathematical-analysis/lecture28-p10-rod-mass.webp)
 
 *图 3：金属棒占据 $x$ 轴上的区间 $[0,6]$，密度随位置 $x$ 变化。*
 
@@ -216,7 +216,7 @@ $$
 F=2\rho g\int_{-1}^1(10+x)\sqrt{1-x^2}\,\mathrm dx=10\pi\rho g\ (\mathrm N).
 $$
 
-![圆形铁片圆心在水下 10 m，带域宽 dx，深度 10+x](/images/campus-mathematical-analysis/lecture28-p11-water-pressure.png)
+![圆形铁片圆心在水下 10 m，带域宽 dx，深度 10+x](/images/campus-mathematical-analysis/lecture28-p11-water-pressure.webp)
 
 *图 4：深度从水面往下量；圆心处深度 $10$，坐标 $x$ 向下为正，故带域深度为 $10+x$。*
 
@@ -251,7 +251,7 @@ $$
 Q=R^3\int_0^\pi\cos^2t\,\mathrm dt=\frac{\pi R^3}{2}.
 $$
 
-![上半圆环 x²+y²=R²，y≥0](/images/campus-mathematical-analysis/lecture28-p12-charged-ring.png)
+![上半圆环 x²+y²=R²，y≥0](/images/campus-mathematical-analysis/lecture28-p12-charged-ring.webp)
 
 *图 5：上半圆环，参数 $t$ 从 $0$ 到 $\pi$ 恰好走遍整个上半圆。*
 

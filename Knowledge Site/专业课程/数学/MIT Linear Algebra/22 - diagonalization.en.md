@@ -266,7 +266,7 @@ The last step uses $\lambda^2=\lambda+1$.
 - $A^k\to0$ exactly when every $|\lambda_i|<1$.
 - Distinct eigenvalues guarantee diagonalizability; repeats require checking multiplicities.
 - Difference equations: expand the initial vector in eigenvectors and let each component evolve independently.
-- Fibonacci growth equals the largest eigenvalue, $(1+\sqrt5)/2$.
+- Fibonacci growth equals the largest eigenvalue, $\dfrac{1+\sqrt5}{2}$.
 
 ## Common misconceptions
 
@@ -300,7 +300,7 @@ has nullspace $\operatorname{span}\{(1,0)\}$ of dimension 1, so the geometric mu
 
 **4. Why does the second Fibonacci eigenvalue ultimately stop mattering?**
 
-Reference answer: $\lambda_1=\frac{1+\sqrt5}{2}\approx1.618$ and $\lambda_2=\frac{1-\sqrt5}{2}\approx-0.618$. Since $|\lambda_2|<1$, $\lambda_2^k\to0$; the negative sign makes the term alternate, but its magnitude decays exponentially. Dividing $u_k=c_1\lambda_1^k x_1+c_2\lambda_2^k x_2$ by $\lambda_1^k$ leaves $c_2(\lambda_2/\lambda_1)^k x_2$, and $|\lambda_2/\lambda_1|<1$, so the relative contribution vanishes and growth is governed by $\lambda_1^k$.
+Reference answer: $\lambda_1=\frac{1+\sqrt5}{2}\approx1.618$ and $\lambda_2=\frac{1-\sqrt5}{2}\approx-0.618$. Since $|\lambda_2|<1$, $\lambda_2^k\to0$; the negative sign makes the term alternate, but its magnitude decays exponentially. Dividing $u_k=c_1\lambda_1^k x_1+c_2\lambda_2^k x_2$ by $\lambda_1^k$ leaves $c_2(\dfrac{\lambda_2}{\lambda_1})^k x_2$, and $|\dfrac{\lambda_2}{\lambda_1}|<1$, so the relative contribution vanishes and growth is governed by $\lambda_1^k$.
 
 **5. A $3\times3$ matrix has eigenvalues $1,1,1$. Can you conclude it is diagonalizable?**
 

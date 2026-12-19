@@ -10,12 +10,12 @@ tags: ["基础物理"]
 sources: [{"kind": "article", "title": "第7章1&2节 行波 简谐波.pdf", "url": "https://drive.google.com/file/d/1xkIbNWuOV5OvfRjtGOW6EVP0qolt2P3_/view?usp=drivesdk"}, {"kind": "article", "title": "第7章1&2节 行波 简谐波(2).pdf", "url": "https://drive.google.com/file/d/1A5DjLCSQht_mWIH52Diit6kzknOAg_ks/view?usp=drivesdk"}, {"kind": "article", "title": "第7章3-6节 弹性形变 波速 波的能量 惠更斯原理 波的反射与折射.pdf", "url": "https://drive.google.com/file/d/1CrAB8wXBlL3Rt8ybEeFBYf2WajUK1hFp/view?usp=drivesdk"}, {"kind": "article", "title": "第7章7节1 波的叠加.pdf", "url": "https://drive.google.com/file/d/1OBl3AGRTvWcvRGPwezIswH_vSQX6bmYh/view?usp=drivesdk"}, {"kind": "article", "title": "第7章7节2 驻波.pdf", "url": "https://drive.google.com/file/d/1vV-d8HTPYHODTPrL354Y-utKsxq7vqnd/view?usp=drivesdk"}, {"kind": "article", "title": "第7章7节2 驻波(2).pdf", "url": "https://drive.google.com/file/d/1IYCdg8CkBm7M1EbDaxOewzBytU0L2bI1/view?usp=drivesdk"}, {"kind": "article", "title": "第7章11节 多普勒效应.pdf", "url": "https://drive.google.com/file/d/1R2kIC5MGrGQ8Ry8ax3ROdmKzK5du4dl9/view?usp=drivesdk"}]
 ---
 
-机械波把振动状态和能量传到远处。在线性简谐波模型中，介质质点只在各自的平衡位置附近振动；沿 $+x$ 传播的平面简谐波可写成 $y=A\cos[\omega(t-x/u)+\varphi]$。
+机械波把振动状态和能量传到远处。在线性简谐波模型中，介质质点只在各自的平衡位置附近振动；沿 $+x$ 传播的平面简谐波可写成 $y=A\cos[\omega(t-\dfrac{x}{u})+\varphi]$。
 
 本章有两组量特别容易混，必须一开始就分开：
 
 - **波速 $u$ 与质点振动速度 $v$**：前者由媒质性质决定，是振动状态的传播速度；后者由质点自己的振动规律决定，随时间和位置变。
-- **波的频率 $\nu$、波速 $u$ 与波长 $\lambda$**：源和界面相对媒质静止时，频率由波源决定，穿过界面时保持不变。波长满足 $\lambda=u/\nu$。
+- **波的频率 $\nu$、波速 $u$ 与波长 $\lambda$**：源和界面相对媒质静止时，频率由波源决定，穿过界面时保持不变。波长满足 $\lambda=\dfrac{u}{\nu}$。
 
 下文采用 $\cos$ 形式。对同一列波、在同一时刻比较时，沿传播方向更下游的点相位滞后。若未指定参考点，初相 $\varphi$ 取在 $x=0$ 处。
 
@@ -42,7 +42,7 @@ sources: [{"kind": "article", "title": "第7章1&2节 行波 简谐波.pdf", "ur
 
 **纵波**：质点振动方向与波的传播方向平行。特征是具有交替出现的密部和疏部。
 
-![](/course-materials/campus-basic-physics/figures/07-01.png)
+![](/course-materials/campus-basic-physics/figures/07-01.webp)
 
 能传播哪种波，取决于媒质具有哪种弹性：
 
@@ -55,7 +55,7 @@ sources: [{"kind": "article", "title": "第7章1&2节 行波 简谐波.pdf", "ur
 
 **波阵面（波前）**：任一时刻在各方向上振动所传到的所有点组成的集合面，即由振动相位完全相同的质点联结而成的等相面。同一波面上各质点的振动状态完全相同。
 
-![](/course-materials/campus-basic-physics/figures/07-02.png)
+![](/course-materials/campus-basic-physics/figures/07-02.webp)
 
 按波面形状分为球面波（点波源）和平面波。点波源产生的波在远处的一小部分可视为平面波。在各向同性均匀媒质中，波线垂直于波面。
 
@@ -79,7 +79,7 @@ $$
 \lambda_1\nu=u_1,\qquad \lambda_2\nu=u_2\quad\Longrightarrow\quad \frac{\lambda_1}{\lambda_2}=\frac{u_1}{u_2}
 $$
 
-后面折射定律的 $\sin i/\sin r=u_1/u_2=\lambda_1/\lambda_2$ 就是由此而来。
+后面折射定律的 $\dfrac{\sin i}{\sin r}=\dfrac{u_1}{u_2}=\dfrac{\lambda_1}{\lambda_2}$ 就是由此而来。
 
 作为横波、纵波并存的实际例子：地震时，在地球内部出现的弹性波叫地震波，它像投入水中的石子激起的水波一样向四周扩散。地震波主要包含纵波和横波：振动方向与传播方向一致的为纵波，引起地面上下颠簸；振动方向与传播方向垂直的为横波，引起地面的水平晃动。横波是地震时造成建筑物破坏的主要原因。地震仪记录的就是两类波到达的时间差。
 
@@ -101,7 +101,7 @@ $$
 y_o=A\cos(\omega t+\varphi)
 $$
 
-$o$ 点的振动状态传到 $P$ 点（坐标 $x$）所需时间为 $\Delta t=x/u$。$t$ 时刻 $P$ 点的状态，就是 $o$ 点在 $t-x/u$ 时刻的状态，故
+$o$ 点的振动状态传到 $P$ 点（坐标 $x$）所需时间为 $\Delta t=\dfrac{x}{u}$。$t$ 时刻 $P$ 点的状态，就是 $o$ 点在 $t-\dfrac{x}{u}$ 时刻的状态，故
 
 $$
 y_P=A\cos\left[\omega\left(t-\frac{x}{u}\right)+\varphi\right]
@@ -113,7 +113,7 @@ $$
 y=A\cos\left[\omega\left(t-\frac{x}{u}\right)+\varphi\right]
 $$
 
-![](/course-materials/campus-basic-physics/figures/07-03.png)
+![](/course-materials/campus-basic-physics/figures/07-03.webp)
 
 $P$ 点的初相为
 
@@ -121,7 +121,7 @@ $$
 \varphi_P=\varphi-\frac{\omega x}{u}=\varphi-\frac{2\pi x}{\lambda}
 $$
 
-比波源落后 $\omega x/u$。这就是"沿传播方向相位依次落后"的定量表达，也是本章判断符号的唯一依据。
+比波源落后 $\dfrac{\omega x}{u}$。这就是"沿传播方向相位依次落后"的定量表达，也是本章判断符号的唯一依据。
 
 ### 7.2.3 波函数的物理意义
 
@@ -133,7 +133,7 @@ $$
 y=A\cos\left[\omega t+\left(\varphi-\frac{\omega x_1}{u}\right)\right]=A\cos(\omega t+\varphi_1)
 $$
 
-$x$ 为定值时，波函数代表该处质点的振动方程，初相 $\varphi_1=\varphi-\omega x_1/u$，比波源落后 $\omega x_1/u$。
+$x$ 为定值时，波函数代表该处质点的振动方程，初相 $\varphi_1=\varphi-\dfrac{\omega x_1}{u}$，比波源落后 $\dfrac{\omega x_1}{u}$。
 
 **2. 若 $t$ 不变（令 $t=t_1$）**，则 $y=y(x)$：
 
@@ -152,13 +152,13 @@ y&=A\cos\left\{\omega\left[(t+\Delta t)-\frac{x+u\Delta t}{u}\right]+\varphi\rig
 \end{aligned}
 $$
 
-![](/course-materials/campus-basic-physics/figures/07-04.png)
+![](/course-materials/campus-basic-physics/figures/07-04.webp)
 
 即 $t+\Delta t$ 时刻、$x+u\Delta t$ 处的振动位移，与 $t$ 时刻 $x$ 处的振动位移相同。经过 $\Delta t$，波向前传播了 $l=u\Delta t$ 的距离。
 
 ### 7.2.4 沿 $-x$ 方向传播
 
-波沿 $-x$ 方向传播时，$x>0$ 一侧质点的振动在时间上比 $o$ 点超前 $x/u$，故
+波沿 $-x$ 方向传播时，$x>0$ 一侧质点的振动在时间上比 $o$ 点超前 $\dfrac{x}{u}$，故
 
 $$
 y=A\cos\left[\omega\left(t+\frac{x}{u}\right)+\varphi\right]
@@ -216,7 +216,7 @@ y&=A\cos\left[\omega\left(t+\frac{x}{u}\right)+\varphi\right]\\
 \end{aligned}
 $$
 
-其中 $k=2\pi/\lambda$ 为角波数。判断符号只需问一句：$x$ 增大时相位是落后还是超前？落后取 $-$，超前取 $+$。
+其中 $k=\dfrac{2\pi}{\lambda}$ 为角波数。判断符号只需问一句：$x$ 增大时相位是落后还是超前？落后取 $-$，超前取 $+$。
 
 ### 7.2.6 判断波形图上各质点速度方向
 
@@ -232,9 +232,9 @@ $$
 \frac{\partial y}{\partial t}=-u\frac{\partial y}{\partial x}
 $$
 
-沿 $-x$ 传播时波形为 $f(x+ut)$，同理 $\partial y/\partial t=+u\,\partial y/\partial x$。于是：
+沿 $-x$ 传播时波形为 $f(x+ut)$，同理 $\dfrac{\partial y}{\partial t}=+u\,\dfrac{\partial y}{\partial x}$。于是：
 
-- 波沿 $+x$ 传播：曲线**上升段**（$\partial y/\partial x>0$）质点速度为负（向下），**下降段**质点速度为正（向上）；
+- 波沿 $+x$ 传播：曲线**上升段**（$\dfrac{\partial y}{\partial x}>0$）质点速度为负（向下），**下降段**质点速度为正（向上）；
 - 波沿 $-x$ 传播：上升段速度为正，下降段速度为负。
 
 口诀："上坡下、下坡上"（沿传播方向看波形）。也可用波形平移法：把整个波形沿传播方向平移一小段，同一 $x$ 处新旧曲线的高低差就是该质点的位移方向。
@@ -269,7 +269,7 @@ $$
 
 例：一平面简谐波在 $t=0$ 时的波形如图，振幅 $0.01\ \text{m}$，波长 $0.12\ \text{m}$，波速 $0.06\ \text{m/s}$，沿 $-x$ 方向传播。求波函数。
 
-![向左传播的波在 t=0 时的波形，波峰到波谷的距离为 0.06 m](/course-materials/campus-basic-physics/figures/07-05.png)
+![向左传播的波在 t=0 时的波形，波峰到波谷的距离为 0.06 m](/course-materials/campus-basic-physics/figures/07-05.webp)
 
 解（原题为单选，课件只给答案，以下为补解）：先算三个量。
 
@@ -290,34 +290,34 @@ $$
 A\cos\varphi=0\Rightarrow\varphi=\pm\frac{\pi}{2}
 $$
 
-再由 $t=0$ 时 $x=0$ 处波形上升（$\partial y/\partial x>0$）。此时
+再由 $t=0$ 时 $x=0$ 处波形上升（$\dfrac{\partial y}{\partial x}>0$）。此时
 
 $$
 \left.\frac{\partial y}{\partial x}\right|_{x=0}
 =-A\frac{2\pi}{\lambda}\sin\varphi>0
 $$
 
-故 $\sin\varphi<0$，取 $\varphi=-\pi/2$。于是
+故 $\sin\varphi<0$，取 $\varphi=-\dfrac{\pi}{2}$。于是
 
 $$
 y=0.01\cos\left(\pi t+\frac{\pi x}{0.06}-\frac{\pi}{2}\right)\ \text{m}
 $$
 
-要点：定初相要用两个条件——$y_0$ 定 $\cos\varphi$ 的符号，斜率（或速度）定 $\sin\varphi$ 的符号。只写 $\varphi=\pm\pi/2$ 就停，是这类题最常见的失分点。
+要点：定初相要用两个条件——$y_0$ 定 $\cos\varphi$ 的符号，斜率（或速度）定 $\sin\varphi$ 的符号。只写 $\varphi=\pm\dfrac{\pi}{2}$ 就停，是这类题最常见的失分点。
 
 ### 例 7.3 由波形图作某点的振动曲线
 
-例：一简谐波沿 $+x$ 方向传播，波速 $u$，振幅 $A$，波长 $\lambda$。已知 $t=0$ 时的波形如图，$P$ 点与 $o$ 点相距 $OP=\lambda/4$，且 $t=0$ 时 $y_P=0$。(1) 作出 $P$ 点的振动曲线；(2) 写出 $P$ 点的振动方程。
+例：一简谐波沿 $+x$ 方向传播，波速 $u$，振幅 $A$，波长 $\lambda$。已知 $t=0$ 时的波形如图，$P$ 点与 $o$ 点相距 $OP=\dfrac{\lambda}{4}$，且 $t=0$ 时 $y_P=0$。(1) 作出 $P$ 点的振动曲线；(2) 写出 $P$ 点的振动方程。
 
-![t=0 的实线波形向右平移四分之一波长，变为 t=T/4 的虚线](/course-materials/campus-basic-physics/figures/07-06.png)
+![t=0 的实线波形向右平移四分之一波长，变为 t=T/4 的虚线](/course-materials/campus-basic-physics/figures/07-06.webp)
 
-解：先看 $o$ 点。$t=0$ 时 $o$ 在正最大位移处，相位为 $0$。$P$ 在 $o$ 的右方 $\lambda/4$ 处，沿 $+x$ 传播时右方相位落后
+解：先看 $o$ 点。$t=0$ 时 $o$ 在正最大位移处，相位为 $0$。$P$ 在 $o$ 的右方 $\dfrac{\lambda}{4}$ 处，沿 $+x$ 传播时右方相位落后
 
 $$
 \Delta\varphi=\frac{2\pi}{\lambda}\cdot\frac{\lambda}{4}=\frac{\pi}{2}
 $$
 
-故 $t=0$ 时 $P$ 的相位为 $-\pi/2$，即 $y_P=0$ 且正向上运动。这也可以从"$o$ 的状态经 $T/4$ 传到 $P$"直接看出：$t=T/4$ 时 $P$ 到达正最大 $A$。
+故 $t=0$ 时 $P$ 的相位为 $-\dfrac{\pi}{2}$，即 $y_P=0$ 且正向上运动。这也可以从"$o$ 的状态经 $\dfrac{T}{4}$ 传到 $P$"直接看出：$t=\dfrac{T}{4}$ 时 $P$ 到达正最大 $A$。
 
 于是 $P$ 的振动方程为
 
@@ -325,15 +325,15 @@ $$
 y_P=A\cos\left(\frac{2\pi}{T}t-\frac{\pi}{2}\right)
 $$
 
-振动曲线从 $0$ 出发向上，经 $T/4$ 到 $+A$，再经 $T/4$ 回到 $0$，如此往复。
+振动曲线从 $0$ 出发向上，经 $\dfrac{T}{4}$ 到 $+A$，再经 $\dfrac{T}{4}$ 回到 $0$，如此往复。
 
-要点：波形图给的是"某一时刻各点的位置"，振动图给的是"某一点各时刻的位置"。两者转换的桥梁就是相位落后 $\omega x/u$ 这一个式子。
+要点：波形图给的是"某一时刻各点的位置"，振动图给的是"某一点各时刻的位置"。两者转换的桥梁就是相位落后 $\dfrac{\omega x}{u}$ 这一个式子。
 
-### 例 7.4 由 $t=T/4$ 的波形求各点初相
+### 例 7.4 由 $t=\dfrac{T}{4}$ 的波形求各点初相
 
-例：简谐波沿 $+x$ 方向传播，$t=T/4$ 时的波形如图，求 $o,a,b,c$ 各点的初相。
+例：简谐波沿 $+x$ 方向传播，$t=\dfrac{T}{4}$ 时的波形如图，求 $o,a,b,c$ 各点的初相。
 
-![t=T/4 的波形，o 和 b 分别标出波谷与波峰的横坐标](/course-materials/campus-basic-physics/figures/07-07.png)
+![t=T/4 的波形，o 和 b 分别标出波谷与波峰的横坐标](/course-materials/campus-basic-physics/figures/07-07.webp)
 
 解：设各点振动方程为 $y_i=A\cos(\omega t+\varphi_i)=A\cos\theta_i$，$\theta_i$ 为 $t$ 时刻的相位，则
 
@@ -341,21 +341,21 @@ $$
 \varphi_i=\theta_i-\omega t=\theta_i-\frac{2\pi}{T}t
 $$
 
-代入 $t=T/4$：
+代入 $t=\dfrac{T}{4}$：
 
 $$
 \varphi_i=\theta_i-\frac{\pi}{2}
 $$
 
-读波形在各横坐标处的高度。$b$ 在波峰，$\theta_b=0$。$o$ 处曲线最低，$\theta_o=\pi$。$a$ 处波形斜率为正、质点向下运动，$\theta_a=\pi/2$。$c$ 处波形斜率为负、质点向上运动，$\theta_c=3\pi/2$。于是
+读波形在各横坐标处的高度。$b$ 在波峰，$\theta_b=0$。$o$ 处曲线最低，$\theta_o=\pi$。$a$ 处波形斜率为正、质点向下运动，$\theta_a=\dfrac{\pi}{2}$。$c$ 处波形斜率为负、质点向上运动，$\theta_c=\dfrac{3\pi}{2}$。于是
 
 $$
 \varphi_o=\frac{\pi}{2},\qquad \varphi_a=0,\qquad \varphi_b=-\frac{\pi}{2},\qquad \varphi_c=\pi
 $$
 
-> 图文核对：图中小圆点 $o$ 画在横轴上，但曲线在 $x=0$ 处正好落在波谷（最低点），所以按 $\theta_o=\pi$ 取值；$a$、$c$ 是曲线过零点，与 $\pi/2$、$3\pi/2$ 对应。
+> 图文核对：图中小圆点 $o$ 画在横轴上，但曲线在 $x=0$ 处正好落在波谷（最低点），所以按 $\theta_o=\pi$ 取值；$a$、$c$ 是曲线过零点，与 $\dfrac{\pi}{2}$、$\dfrac{3\pi}{2}$ 对应。
 
-也可用解法 2：把 $t=T/4$ 的波形沿 $-x$ 方向移回 $\lambda/4$（即退回 $T/4$ 内波传播的距离），得到 $t=0$ 的波形，直接读出各点初相，结果相同。
+也可用解法 2：把 $t=\dfrac{T}{4}$ 的波形沿 $-x$ 方向移回 $\dfrac{\lambda}{4}$（即退回 $\dfrac{T}{4}$ 内波传播的距离），得到 $t=0$ 的波形，直接读出各点初相，结果相同。
 
 ### 例 7.5 由波函数读波参量并求最大振动速度
 
@@ -395,9 +395,9 @@ $$
 
 例：一平面简谐波在 $t=2\ \text{s}$ 时的波形如图，振幅 $0.2\ \text{m}$，周期 $4\ \text{s}$，波沿 $+x$ 传播。求 $P$ 点的振动方程。
 
-![t=2 s 的右行波波形，P 处曲线向上穿过横轴](/course-materials/campus-basic-physics/figures/07-08.png)
+![t=2 s 的右行波波形，P 处曲线向上穿过横轴](/course-materials/campus-basic-physics/figures/07-08.webp)
 
-解（原题为单选，以下为补解）：$T=4\ \text{s}$，故 $\omega=2\pi/T=\pi/2$。$t=2\ \text{s}$ 时 $P$ 在平衡位置且波形随 $x$ 增大而上升，即
+解（原题为单选，以下为补解）：$T=4\ \text{s}$，故 $\omega=\dfrac{2\pi}{T}=\dfrac{\pi}{2}$。$t=2\ \text{s}$ 时 $P$ 在平衡位置且波形随 $x$ 增大而上升，即
 
 $$
 y_P=0,\qquad \frac{\partial y}{\partial x}>0
@@ -409,7 +409,7 @@ $$
 \theta_P=\frac{\pi}{2}\times2+\varphi_P=\pi+\varphi_P
 $$
 
-平衡位置给出 $\cos\theta_P=0$，即 $\theta_P=\pm\pi/2$。这里要格外小心："上升"指**波形曲线随 $x$ 增大而上翘**（$\partial y/\partial x>0$），并不表示该质点正在向上运动。沿 $+x$ 传播时 $\partial y/\partial x=Ak\sin\theta_P$，斜率与 $\sin\theta_P$ 同号，故 $\sin\theta_P>0$，取 $\theta_P=\pi/2$（此时质点实际向下运动，与 $v_y=-u\,\partial y/\partial x<0$ 一致）。于是
+平衡位置给出 $\cos\theta_P=0$，即 $\theta_P=\pm\dfrac{\pi}{2}$。这里要格外小心："上升"指**波形曲线随 $x$ 增大而上翘**（$\dfrac{\partial y}{\partial x}>0$），并不表示该质点正在向上运动。沿 $+x$ 传播时 $\dfrac{\partial y}{\partial x}=Ak\sin\theta_P$，斜率与 $\sin\theta_P$ 同号，故 $\sin\theta_P>0$，取 $\theta_P=\dfrac{\pi}{2}$（此时质点实际向下运动，与 $v_y=-u\,\dfrac{\partial y}{\partial x}<0$ 一致）。于是
 
 $$
 \pi+\varphi_P=\frac{\pi}{2}\ \Rightarrow\ \varphi_P=-\frac{\pi}{2}
@@ -460,12 +460,12 @@ $$
 
 其中 $\rho$ 为媒质的质量体密度，$G$ 为切变模量，$E$ 为杨氏模量，$B$ 为体变模量。
 
-> 课件把 $\sqrt{E/\rho}$ 笼统称为"固体中的纵波"。严格说它是**细杆（侧向自由）**中的纵波：杆被拉伸时侧面可自由收缩，只有一个弹性模量 $E$ 起作用。若在固体的**体内部**传播，侧向被周围材料约束，须用 $u=\sqrt{(B+\frac43G)/\rho}$，数值比杆波大。地震纵波属于后者。
+> 课件把 $\sqrt{\dfrac{E}{\rho}}$ 笼统称为"固体中的纵波"。严格说它是**细杆（侧向自由）**中的纵波：杆被拉伸时侧面可自由收缩，只有一个弹性模量 $E$ 起作用。若在固体的**体内部**传播，侧向被周围材料约束，须用 $u=\sqrt{\dfrac{B+\frac43G}{\rho}}$，数值比杆波大。地震纵波属于后者。
 
 必须区分波速与质点振动速度：
 
 - **波速（相速）**：振动形式即振动状态在媒质中的传播速度，完全由媒质性质决定；
-- **振动速度**：质点位移的时间变化率，由质点的振动规律决定，$v=-\omega A\sin[\omega(t-x/u)+\varphi]$。
+- **振动速度**：质点位移的时间变化率，由质点的振动规律决定，$v=-\omega A\sin[\omega(t-\dfrac{x}{u})+\varphi]$。
 
 同一列波，波速处处相同，各质点振动速度却随相位不同而不同，最大值为 $\omega A$。两者数量级也可能相差很远（固体中声速约 $10^3\ \text{m/s}$，而质点振动速度通常很小）。
 
@@ -523,10 +523,10 @@ $$
 
 这是波的能量与单个振子最不一样的地方。对弹簧振子，动能最大时势能为零，二者此消彼长；对媒质中的体积元，动能和势能**同时达到最大、同时为零**。
 
-原因在于势能取决于形变 $\partial y/\partial x$ 而不是位移 $y$：
+原因在于势能取决于形变 $\dfrac{\partial y}{\partial x}$ 而不是位移 $y$：
 
-- 位移最大处（波峰、波谷），$\partial y/\partial x=0$，没有形变，势能为零；
-- 位移为零处（平衡位置），$\partial y/\partial x$ 最大，形变最大，势能最大。
+- 位移最大处（波峰、波谷），$\dfrac{\partial y}{\partial x}=0$，没有形变，势能为零；
+- 位移为零处（平衡位置），$\dfrac{\partial y}{\partial x}$ 最大，形变最大，势能最大。
 
 速度大小也在平衡位置达到最大，在波峰、波谷处为零，所以动能与势能同步涨落。能量密度的空间分布随这列行波一同传播，体积元的能量增减取决于两端的净能流。
 
@@ -538,7 +538,7 @@ $$
 w=\frac{\Delta E}{\Delta V}=\rho A^2\omega^2\sin^2\omega\left(t-\frac{x}{u}\right)
 $$
 
-**平均能量密度**是一个周期内的平均值（$\overline{\sin^2}=1/2$）：
+**平均能量密度**是一个周期内的平均值（$\overline{\sin^2}=\dfrac{1}{2}$）：
 
 $$
 \overline{w}=\frac{1}{T}\int_0^T w\,\mathrm{d}t=\frac{1}{2}\rho A^2\omega^2
@@ -582,9 +582,9 @@ $$
 \frac{A_1}{A_2}=\frac{r_2}{r_1}\quad\Longrightarrow\quad A_r\propto\frac{1}{r}
 $$
 
-![](/course-materials/campus-basic-physics/figures/07-09.png)
+![](/course-materials/campus-basic-physics/figures/07-09.webp)
 
-即球面波的振幅随距离按 $1/r$ 递减，强度按 $1/r^2$ 递减。这也是"点波源发出的波在远处可视为平面波"的定量依据：$r$ 很大时，一小块波面上 $1/r$ 几乎不变。
+即球面波的振幅随距离按 $\dfrac{1}{r}$ 递减，强度按 $\dfrac{1}{r^2}$ 递减。这也是"点波源发出的波在远处可视为平面波"的定量依据：$r$ 很大时，一小块波面上 $\dfrac{1}{r}$ 几乎不变。
 
 ### 7.5.5 简谐波能量的特点
 
@@ -599,13 +599,13 @@ $$
 
 > 媒质中波动传到的各点都可看作发射同频率子波的波源，在其后任一时刻，这些子波波面的包迹就是原波动在该时刻的波阵面。
 
-![](/course-materials/campus-basic-physics/figures/07-10.png)
+![](/course-materials/campus-basic-physics/figures/07-10.webp)
 
 依据是：在连续弹性媒质中，任何一点的振动都将引起邻近各点的振动，所以媒质中任何一点都可以看作新的波源。
 
 应用：求任一时刻的波面；解释波的反射、折射、衍射等现象。
 
-![](/course-materials/campus-basic-physics/figures/07-11.png)
+![](/course-materials/campus-basic-physics/figures/07-11.webp)
 
 作图要点：把已知波面上各点当作子波源，以 $u\Delta t$ 为半径画子波（球面波画圆），所有子波的公切面就是新波面。平面波传播时波面保持平面，球面波传播时波面仍是同心球面。
 
@@ -637,7 +637,7 @@ $$
 \frac{\sin i}{\sin r}=\frac{u_1}{u_2}
 $$
 
-![](/course-materials/campus-basic-physics/figures/07-12.png)
+![](/course-materials/campus-basic-physics/figures/07-12.webp)
 
 用惠更斯原理证明：设 $t$ 时刻波面与界面交于 $A$，波面另一端点 $B$ 在媒质 1 中。经过 $\Delta t$，$B$ 点的振动传到界面上的 $B_3$，走过
 
@@ -658,15 +658,15 @@ $$
 \sin r=\frac{\overline{AA_3}}{\overline{AB_3}}=\frac{u_2\Delta t}{\overline{AB_3}}
 $$
 
-两式相除即得 $\sin i/\sin r=u_1/u_2$。
+两式相除即得 $\dfrac{\sin i}{\sin r}=\dfrac{u_1}{u_2}$。
 
-结合 $\lambda=u/\nu$ 且 $\nu$ 不变，得到等价形式
+结合 $\lambda=\dfrac{u}{\nu}$ 且 $\nu$ 不变，得到等价形式
 
 $$
 \frac{\sin i}{\sin r}=\frac{u_1}{u_2}=\frac{\lambda_1}{\lambda_2}
 $$
 
-要点：折射时频率不变、波速改变、波长随之改变；"折射率" $n=c/u$ 的说法在光学中更常用，此处只需记住比值等于波速比。
+要点：折射时频率不变、波速改变、波长随之改变；"折射率" $n=\dfrac{c}{u}$ 的说法在光学中更常用，此处只需记住比值等于波速比。
 
 ## 7.7（一）波的叠加与干涉
 
@@ -713,7 +713,7 @@ $$
 y_{2P}=A_2\cos\left(\omega t-\frac{2\pi r_2}{\lambda}+\varphi_2\right)
 $$
 
-![](/course-materials/campus-basic-physics/figures/07-13.png)
+![](/course-materials/campus-basic-physics/figures/07-13.webp)
 
 $P$ 点的合振动仍为同频率的简谐振动 $y_P=A\cos(\omega t+\varphi)$，合振幅由余弦定理给出：
 
@@ -866,7 +866,7 @@ $$
 \end{aligned}
 $$
 
-代入 $\omega=2\pi\nu=160\pi$、$u=320$，得 $\omega/u=\pi/2$：
+代入 $\omega=2\pi\nu=160\pi$、$u=320$，得 $\dfrac{\omega}{u}=\dfrac{\pi}{2}$：
 
 $$
 \Delta\varphi=\pi+\frac{\pi}{2}(2x-20)=\pi x-9\pi
@@ -937,7 +937,7 @@ $$
 \varphi_2-\varphi_1=0
 $$
 
-要点：相邻两个加强点的相位差相差 $2\pi$，而相位差随位置的变化率是 $4\pi/\lambda$（因为两波相向传播，$x$ 增加一点，一路相位减少、另一路增加），所以相邻加强点间距是 $\lambda/2$。这个结论可直接用来快速定波长。
+要点：相邻两个加强点的相位差相差 $2\pi$，而相位差随位置的变化率是 $\dfrac{4\pi}{\lambda}$（因为两波相向传播，$x$ 增加一点，一路相位减少、另一路增加），所以相邻加强点间距是 $\dfrac{\lambda}{2}$。这个结论可直接用来快速定波长。
 
 ## 7.7（二）驻波
 
@@ -945,9 +945,9 @@ $$
 
 驻波是一种特殊的干涉现象：两列**振幅相同**的相干波在同一直线上沿**相反方向**传播时相遇叠加所产生。
 
-![](/course-materials/campus-basic-physics/figures/07-14.png)
+![](/course-materials/campus-basic-physics/figures/07-14.webp)
 
-形成的图景是：某些点始终不动（波节），某些点振幅始终最大（波腹），波形不再向前传播，只是各点在自己的平衡位置附近振动。相邻波节间距为 $\lambda/2$，波节到相邻波腹的距离为 $\lambda/4$。
+形成的图景是：某些点始终不动（波节），某些点振幅始终最大（波腹），波形不再向前传播，只是各点在自己的平衡位置附近振动。相邻波节间距为 $\dfrac{\lambda}{2}$，波节到相邻波腹的距离为 $\dfrac{\lambda}{4}$。
 
 ### 7.7.6 驻波方程
 
@@ -964,7 +964,7 @@ $$
 y=y_1+y_2=\left(2A\cos\frac{2\pi x}{\lambda}\right)\cos2\pi\nu t
 $$
 
-这就是驻波方程。它与行波 $A\cos(\omega t-kx)$ 的结构差别在于：$x$ 与 $t$ 被分离到两个因子里，**不再以 $t-x/u$ 的组合出现**，所以波形不移动。
+这就是驻波方程。它与行波 $A\cos(\omega t-kx)$ 的结构差别在于：$x$ 与 $t$ 被分离到两个因子里，**不再以 $t-\dfrac{x}{u}$ 的组合出现**，所以波形不移动。
 
 ### 7.7.7 驻波的特征
 
@@ -974,7 +974,7 @@ $$
 A_x=\left|2A\cos\frac{2\pi x}{\lambda}\right|,\qquad 0\le A_x\le2A
 $$
 
-**2. 以波节为界，分段作同相振动。** 两波节之间各质点同相；同一波节两侧质点反相。也就是说，驻波中各点的相位只有 $0$ 和 $\pi$ 两种，不像行波那样连续变化。原因就在 $\cos(2\pi x/\lambda)$ 这个因子：它只改变正负号，不改变时间项。
+**2. 以波节为界，分段作同相振动。** 两波节之间各质点同相；同一波节两侧质点反相。也就是说，驻波中各点的相位只有 $0$ 和 $\pi$ 两种，不像行波那样连续变化。原因就在 $\cos(\dfrac{2\pi x}{\lambda})$ 这个因子：它只改变正负号，不改变时间项。
 
 **3. 波腹与波节的位置。**
 
@@ -1027,7 +1027,7 @@ $$
 
 位移反射同相。理想自由端全反射时，两波等幅，端点为波腹。
 
-![](/course-materials/campus-basic-physics/figures/07-15.png)
+![](/course-materials/campus-basic-physics/figures/07-15.webp)
 
 **2. 波疏媒质中的波在波密媒质界面上反射**（$\rho_1u_1<\rho_2u_2$）：在反射点，反射波与入射波反相，
 
@@ -1051,7 +1051,7 @@ $$
 
 例：相干波源 $S_1$ 和 $S_2$ 发出的两列相干波经图示的传播过程而在 $P$ 点相遇。已知两波振幅相等，且 $M$ 点的反射存在半波损失，$\overline{S_1M}+\overline{MP}=7\lambda$、$\overline{S_2P}=2\lambda$。设两波源的振动方程分别为 $y_{10}=A\cos\pi t$、$y_{20}=A\cos\pi t$。求：(1) 两列波分别在 $P$ 点的振动方程；(2) $P$ 点的合振动。
 
-![](/course-materials/campus-basic-physics/figures/07-16.png)
+![](/course-materials/campus-basic-physics/figures/07-16.webp)
 
 解 (1)：$S_1$ 的波先传到 $M$，在 $M$ 反射（有半波损失），再传到 $P$。$S_1$ 波在 $M$ 点入射时的振动为
 
@@ -1065,7 +1065,7 @@ $$
 y_{1\text{反}}=A\cos\left(\pi t-\frac{2\pi}{\lambda}\overline{S_1M}-\pi\right)
 $$
 
-再传到 $P$，相位再落后 $2\pi\overline{MP}/\lambda$：
+再传到 $P$，相位再落后 $\dfrac{2\pi\overline{MP}}{\lambda}$：
 
 $$
 y_{1P}=A\cos\left(\pi t-\frac{2\pi}{\lambda}\overline{S_1M}-\frac{2\pi}{\lambda}\overline{MP}-\pi\right)
@@ -1092,13 +1092,13 @@ $$
 
 即 $P$ 点的振动相消，始终静止。
 
-要点：反射题只需沿路径逐段"扣相位"，每一段路程扣 $2\pi L/\lambda$，遇到半波损失再扣 $\pi$。不要试图先判断哪条路"多走半个波长"，路径关系一复杂就容易乱。
+要点：反射题只需沿路径逐段"扣相位"，每一段路程扣 $\dfrac{2\pi L}{\lambda}$，遇到半波损失再扣 $\pi$。不要试图先判断哪条路"多走半个波长"，路径关系一复杂就容易乱。
 
 ### 例 7.11 反射面平行于传播轴时的加强点
 
 例：反射面 $M$ 与 $ox$ 轴平行，由波源 $o$ 发出的波中，经反射面反射的波与直接沿 $x$ 轴传播的波在 $x$ 轴上相遇。设反射存在半波损失，求 $ox$ 轴上因干涉而加强的点。
 
-![从 o 发出的直达波和经平面 M 反射到 P 的路径](/course-materials/campus-basic-physics/figures/07-17.png)
+![从 o 发出的直达波和经平面 M 反射到 P 的路径](/course-materials/campus-basic-physics/figures/07-17.webp)
 
 解：设波源 $o$ 到反射面的垂直距离为 $h$，$x$ 轴上的 $P$ 点坐标为 $x$。由镜像对称，反射路径长等于镜像点 $o'$ 到 $P$ 的直线距离。$o'$ 是 $o$ 关于 $M$ 的镜像，在 $o$ 正上方、离 $x$ 轴 $2h$ 处，故
 
@@ -1111,13 +1111,13 @@ $$
 \end{aligned}
 $$
 
-直接传播的路程为 $oP=x$。反射存在半波损失，反射波多出 $\lambda/2$ 的等效路程，因此要相长，几何路程差须为半波长的奇数倍：
+直接传播的路程为 $oP=x$。反射存在半波损失，反射波多出 $\dfrac{\lambda}{2}$ 的等效路程，因此要相长，几何路程差须为半波长的奇数倍：
 
 $$
 2\sqrt{\left(\frac{x}{2}\right)^2+h^2}-x=\left(k+\frac{1}{2}\right)\lambda
 $$
 
-令 $a=(k+1/2)\lambda$，两边平方：
+令 $a=(k+\dfrac{1}{2})\lambda$，两边平方：
 
 $$
 2\sqrt{\left(\frac{x}{2}\right)^2+h^2}=x+a
@@ -1139,7 +1139,7 @@ $$
 k\ge 0,\qquad k<\frac{2h}{\lambda}-\frac{1}{2}
 $$
 
-几何路程差随 $x>0$ 从 $2h$ 单调趋近零，因而所有满足 $0<(k+\tfrac12)\lambda<2h$ 的级次都可出现。课件从 $k=1$ 起列，若 $h>\lambda/4$，$k=0$ 对应的路程差 $\lambda/2$ 也能产生加强点，应一并计入。
+几何路程差随 $x>0$ 从 $2h$ 单调趋近零，因而所有满足 $0<(k+\tfrac12)\lambda<2h$ 的级次都可出现。课件从 $k=1$ 起列，若 $h>\dfrac{\lambda}{4}$，$k=0$ 对应的路程差 $\dfrac{\lambda}{2}$ 也能产生加强点，应一并计入。
 
 > 现有资料在 §7.7 之后直接进入 §7.11，§7.8–§7.10 暂缺；驻波附件"驻波(2)"应有 4 页，实际只到 3 页，末页缺失。以上 §7.7 内容按已有页面整理，例 7.11 的完整答案清单无法与原件比对。
 
@@ -1206,7 +1206,7 @@ $$
 \nu'=\frac{u}{\lambda'}=\frac{u}{(u-V_S)T}=\frac{u}{u-V_S}\nu>\nu
 $$
 
-![](/course-materials/campus-basic-physics/figures/07-18.png)
+![](/course-materials/campus-basic-physics/figures/07-18.webp)
 
 **b. 波源背离观察者运动。** 波长被拉长：
 
@@ -1271,7 +1271,7 @@ $$
 
 当 $V_S=u$ 时，连续发出的波阵面在传播方向前端相切、彼此重合，波源始终处在自己的波阵面上，能量在正前方堆积，称为"声障"。此时马赫锥半顶角 $\alpha=90^\circ$，锥面退化为一个平面波前。
 
-![](/course-materials/campus-basic-physics/figures/07-19.png)
+![](/course-materials/campus-basic-physics/figures/07-19.webp)
 
 当 $V_S>u$ 时，波源总在波阵面前面，各时刻的波阵面在波源后方相互叠加，形成一个以波源为顶点的圆锥面，称为**马赫锥**，锥面半顶角 $\alpha$ 满足
 
@@ -1289,28 +1289,28 @@ $$
 
 ## 本章小结
 
-**主线**：波的形成（波源 + 弹性媒质）→ 用波长、频率、波速描述 → 波函数 $y=A\cos[\omega(t-x/u)+\varphi]$ → 相位随传播落后 → 波速由媒质定、能量随波传 → 惠更斯原理统一解释反射折射衍射 → 叠加与干涉（同频相干）→ 驻波（反向等幅）→ 多普勒效应（相对媒质运动）。
+**主线**：波的形成（波源 + 弹性媒质）→ 用波长、频率、波速描述 → 波函数 $y=A\cos[\omega(t-\dfrac{x}{u})+\varphi]$ → 相位随传播落后 → 波速由媒质定、能量随波传 → 惠更斯原理统一解释反射折射衍射 → 叠加与干涉（同频相干）→ 驻波（反向等幅）→ 多普勒效应（相对媒质运动）。
 
 必须记住的几条：
 
-1. 波传播的是相位和能量，不是物质。$\nu$ 由波源定、过界面不变；$u$ 由媒质定；$\lambda=u/\nu$ 随之变。
-2. 波函数符号只看"沿传播方向相位落后"：$+x$ 用 $t-x/u$，$-x$ 用 $t+x/u$。某点初相 $\varphi_P=\varphi-\omega x/u$（对 $+x$ 波）。
+1. 波传播的是相位和能量，不是物质。$\nu$ 由波源定、过界面不变；$u$ 由媒质定；$\lambda=\dfrac{u}{\nu}$ 随之变。
+2. 波函数符号只看"沿传播方向相位落后"：$+x$ 用 $t-\dfrac{x}{u}$，$-x$ 用 $t+\dfrac{x}{u}$。某点初相 $\varphi_P=\varphi-\dfrac{\omega x}{u}$（对 $+x$ 波）。
 3. 相位差大小为 $\dfrac{2\pi}{\lambda}\Delta x$；波程差一个 $\lambda$，相位差 $2\pi$。符号由传播方向决定，先振动的相位大。
-4. 波速 $u$ 与质点振动速度 $v=-\omega A\sin[\omega(t-x/u)+\varphi]$ 是两回事，$u$ 处处相同，$v$ 随相位变；且 $\partial y/\partial t=-u\,\partial y/\partial x$（$+x$ 波），据此可由波形斜率判断质点速度方向。
+4. 波速 $u$ 与质点振动速度 $v=-\omega A\sin[\omega(t-\dfrac{x}{u})+\varphi]$ 是两回事，$u$ 处处相同，$v$ 随相位变；且 $\dfrac{\partial y}{\partial t}=-u\,\dfrac{\partial y}{\partial x}$（$+x$ 波），据此可由波形斜率判断质点速度方向。
 5. 波的能量：动能与势能同相变化、数值相等（同在平衡位置最大），总能量周期为振动周期的一半。$\overline{w}=\frac12\rho A^2\omega^2$，$I=\frac12\rho A^2\omega^2u$。
 6. 干涉的实质是相位差：$\Delta\varphi=\varphi_2-\varphi_1-\frac{2\pi}{\lambda}(r_2-r_1)$。加强取 $2k\pi$，减弱取 $(2k+1)\pi$；同相波源时化为一句话——波程差是 $\lambda$ 的整数倍加强、半波长的奇数倍减弱。
 7. 同向、等幅的相干平面波按合振幅平方计算平均能流密度，最大值为单列的 4 倍。
-8. 等幅反向相干波叠加成理想驻波，相邻波节间距为 $\lambda/2$，相邻的波节与波腹相距 $\lambda/4$，周期平均能流为零。
+8. 等幅反向相干波叠加成理想驻波，相邻波节间距为 $\dfrac{\lambda}{2}$，相邻的波节与波腹相距 $\dfrac{\lambda}{4}$，周期平均能流为零。
 9. 理想固定端的位移反射反相，端点为波节。理想自由端的位移反射同相，端点为波腹。一般阻抗界面还需考虑透射。
-10. 机械波多普勒公式 $\nu'=(u-v_O)\nu/(u-v_S)$ 的两个速度都是相对媒质、沿传播方向为正的分量；斜向运动时取沿波线的分量。
+10. 机械波多普勒公式 $\nu'=\dfrac{(u-v_O)\nu}{u-v_S}$ 的两个速度都是相对媒质、沿传播方向为正的分量；斜向运动时取沿波线的分量。
 
 **易错点**：
 
-- 把波函数中的 $x/u$ 符号写反：先确定传播方向，再问"下游点落后还是超前"；
+- 把波函数中的 $\dfrac{x}{u}$ 符号写反：先确定传播方向，再问"下游点落后还是超前"；
 - 求某点初相时，把"某时刻的相位"直接当成初相（如例 7.6 的 $t=2\ \text{s}$）；
 - 把"波形上升"当成"质点向上运动"（两者恰好相反）；
 - 认为波的动能、势能此消彼长（那是单个振子，波中二者同相且等值）；
 - 干涉加强处把强度算成 $2I_0$；
-- 驻波中把"波节两侧反相"误记为"波节两侧同相"，或把节腹间距记成 $\lambda/2$；
+- 驻波中把"波节两侧反相"误记为"波节两侧同相"，或把节腹间距记成 $\dfrac{\lambda}{2}$；
 - 反射题不先判断波密/波疏就套用半波损失；
 - 多普勒公式中把 $V_S$、$V_O$ 当成二者相对速度，或忘记 $V_S<u$ 的前提。

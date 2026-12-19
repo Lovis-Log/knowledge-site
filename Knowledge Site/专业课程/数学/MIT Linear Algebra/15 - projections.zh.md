@@ -27,8 +27,8 @@ sources:
 
 | 时间 | 内容 |
 | --- | --- |
-| 0:10 | 投影公式 $\mathbf{a}^{T}\mathbf{b}/\mathbf{a}^{T}\mathbf{a}$ |
-| 2:03 | 一维投影矩阵 $\mathbf{a}\mathbf{a}^{T}/\mathbf{a}^{T}\mathbf{a}$ |
+| 0:10 | 投影公式 $\dfrac{\mathbf{a}^{T}\mathbf{b}}{\mathbf{a}^{T}\mathbf{a}}$ |
+| 2:03 | 一维投影矩阵 $\dfrac{\mathbf{a}\mathbf{a}^{T}}{\mathbf{a}^{T}\mathbf{a}}$ |
 | 5:45 | 线性性：向量加倍，投影也加倍 |
 | 10:52 | 投影矩阵的列空间与秩 |
 | 16:17 | 正交性是投影的关键 |
@@ -206,7 +206,7 @@ $$
 A^\top A\hat{\mathbf{x}}=A^\top\mathbf{b}.
 $$
 
-下一讲会把这个例子算完，得到 $C=2/3$、$D=1/2$，即最佳直线
+下一讲会把这个例子算完，得到 $C=\dfrac{2}{3}$、$D=\dfrac{1}{2}$，即最佳直线
 
 $$
 b=\frac{2}{3}+\frac{1}{2}t.
@@ -221,7 +221,7 @@ $$
 ## 本讲结论
 
 - 投影的唯一几何条件是误差向量垂直于目标子空间。
-- 一维：$x=\mathbf{a}^\top\mathbf{b}/\mathbf{a}^\top\mathbf{a}$，$P=\mathbf{a}\mathbf{a}^\top/\mathbf{a}^\top\mathbf{a}$。
+- 一维：$x=\mathbf{a}^\top\dfrac{\mathbf{b}}{\mathbf{a}^\top\mathbf{a}}$，$P=\dfrac{\mathbf{a}\mathbf{a}^\top}{\mathbf{a}^\top\mathbf{a}}$。
 - 多维：正规方程 $A^\top A\hat{\mathbf{x}}=A^\top\mathbf{b}$，$P=A(A^\top A)^{-1}A^\top$。
 - 投影矩阵对称且幂等：$P^\top=P$，$P^2=P$。
 - 误差向量属于左零空间，与列空间正交。

@@ -16,7 +16,7 @@ sources:
 
 ## What this lecture is for
 
-The previous lecture counted Catalan numbers with generating functions. This one turns the method into a **translation machine**: on one side sit combinatorial objects, on the other formal power series. Union, size-additive concatenation and sequences become addition, multiplication and $1/(1-A)$.
+The previous lecture counted Catalan numbers with generating functions. This one turns the method into a **translation machine**: on one side sit combinatorial objects, on the other formal power series. Union, size-additive concatenation and sequences become addition, multiplication and $\dfrac{1}{1-A}$.
 
 With the machine in hand we attack a classical question: how many dot-and-dash messages of length $n$ are there? The answer is a Fibonacci number. Then we push one step further — **how large is the $n$-th Fibonacci number?** The generating function yields a closed formula, and the formula yields an information rate.
 
@@ -25,7 +25,7 @@ With the machine in hand we attack a classical question: how many dot-and-dash m
 | Time | Topic |
 | --- | --- |
 | 0:00 | Recap: generating functions, disjoint union, product |
-| 3:39 | New operation: finite sequences, $S(x)=1/(1-A(x))$ |
+| 3:39 | New operation: finite sequences, $S(x)=\dfrac{1}{1-A(x)}$ |
 | 4:36 | Binary strings as an example |
 | 9:03 | Dot-and-dash messages and Fibonacci numbers |
 | 15:43 | Solving $F(x)-xF(x)-x^2F(x)=1$ |
@@ -208,7 +208,7 @@ $$
 f_n\approx\frac{\phi_+^{\,n+1}}{\sqrt5}.
 $$
 
-With $\phi_+=(1+\sqrt5)/2\approx1.618$, the number of messages of length $n$ grows like $\phi_+^n$. Hence the information carried per unit time is
+With $\phi_+=\dfrac{1+\sqrt5}{2}\approx1.618$, the number of messages of length $n$ grows like $\phi_+^n$. Hence the information carried per unit time is
 
 $$
 \frac{\log_2 f_n}{n}\to\log_2\phi_+\approx0.694\ \text{bits per time unit}.
@@ -328,30 +328,30 @@ $$
 Choose the $k$ positions of the dashes among $n-k$ slots; the rest are dots. This gives $\binom{n-k}{k}$ messages, and summing over $k$:
 
 $$
-f_n=\sum_{k=0}^{\lfloor n/2\rfloor}\binom{n-k}{k}.
+f_n=\sum_{k=0}^{\lfloor \frac{n}{2\rfloor}}\binom{n-k}{k}.
 $$
 
 Two independent routes meet at the same identity — a typical sanity check in combinatorics.
 
 ## What this lecture establishes
 
-- Three operations: disjoint union $\to$ add; size-additive product $\to$ multiply; sequences $\to 1/(1-A(x))$, with no size-zero objects.
-- Dot-and-dash counts satisfy $f_n=f_{n-1}+f_{n-2}$ with $f_0=1$, and $F(x)=1/(1-x-x^2)$.
+- Three operations: disjoint union $\to$ add; size-additive product $\to$ multiply; sequences $\to \dfrac{1}{1-A(x)}$, with no size-zero objects.
+- Dot-and-dash counts satisfy $f_n=f_{n-1}+f_{n-2}$ with $f_0=1$, and $F(x)=\dfrac{1}{1-x-x^2}$.
 - Partial fractions give Binet: $f_n=(\phi_+^{n+1}-\phi_-^{n+1})/\sqrt5$.
 - The growth rate is $\phi_+$, giving $\log_2\phi_+\approx0.694$ bits per time unit.
-- The tiling generating function is $(1-x^2)/(1-x^2-2x^3)$, i.e. $b_n=b_{n-2}+2b_{n-3}$.
-- Pascal's triangle has generating function $1/(1-x-y)$; setting $x=z^2,y=z$ gives Fibonacci.
+- The tiling generating function is $\dfrac{1-x^2}{1-x^2-2x^3}$, i.e. $b_n=b_{n-2}+2b_{n-3}$.
+- Pascal's triangle has generating function $\dfrac{1}{1-x-y}$; setting $x=z^2,y=z$ gives Fibonacci.
 - The identity $f_n=\sum_k\binom{n-k}{k}$ has both a generating-function proof and a double-counting proof.
 
 ## Comprehension check
 
-**1. Why is the generating function for finite sequences $1/(1-A(x))$? Why must $A$ contain no object of size zero?**
+**1. Why is the generating function for finite sequences $\dfrac{1}{1-A(x)}$? Why must $A$ contain no object of size zero?**
 
-Reference answer: A sequence $(\alpha_1,\dots,\alpha_k)$ has size equal to the sum of its parts. If all objects have size at least $1$, a sequence of size $n$ has length at most $n$, and the coefficient of $x^n$ in $A(x)^k$ counts the ways to choose $k$ objects whose sizes sum to $n$. Summing over $k$ gives $\sum_{k\ge0}A(x)^k=1/(1-A(x))$. If a size-zero object existed, it could be inserted arbitrarily often without changing the size, so every size would have infinitely many sequences and the coefficients would diverge.
+Reference answer: A sequence $(\alpha_1,\dots,\alpha_k)$ has size equal to the sum of its parts. If all objects have size at least $1$, a sequence of size $n$ has length at most $n$, and the coefficient of $x^n$ in $A(x)^k$ counts the ways to choose $k$ objects whose sizes sum to $n$. Summing over $k$ gives $\sum_{k\ge0}A(x)^k=\dfrac{1}{1-A(x)}$. If a size-zero object existed, it could be inserted arbitrarily often without changing the size, so every size would have infinitely many sequences and the coefficients would diverge.
 
 **2. Why does the lecture take $f_0=1$? What happens with the convention $F_0=0,F_1=1$?**
 
-Reference answer: $f_0=1$ counts the empty message — sending nothing is one way to send — and it makes the recurrence hold from $n=2$ with the clean equation $F(x)(1-x-x^2)=1$. With $F_0=0,F_1=1$ we have $F_n=f_{n-1}$, so the generating function becomes $xF(x)=x/(1-x-x^2)$: same denominator, numerator multiplied by $x$.
+Reference answer: $f_0=1$ counts the empty message — sending nothing is one way to send — and it makes the recurrence hold from $n=2$ with the clean equation $F(x)(1-x-x^2)=1$. With $F_0=0,F_1=1$ we have $F_n=f_{n-1}$, so the generating function becomes $xF(x)=\dfrac{x}{1-x-x^2}$: same denominator, numerator multiplied by $x$.
 
 **3. Solve for $A$ and $B$ in the partial fractions, and explain why $B$ carries a negative sign.**
 
@@ -366,13 +366,13 @@ Then $B=1-A=(\sqrt5-\phi_+)/\sqrt5$, and since $\sqrt5=\phi_+-\phi_-$, $B=-\phi_
 
 **4. Why is the growth rate $\phi_+$ rather than $\phi_-$? What does it say about bits per time unit?**
 
-Reference answer: $f_n=(\phi_+^{n+1}-\phi_-^{n+1})/\sqrt5$ and $|\phi_-|\approx0.618<1$, so $\phi_-^{n+1}\to0$ and the dominant term is $\phi_+^{n+1}/\sqrt5$. The number of messages of length $n$ is about $\phi_+^n$; the logarithm of the number of distinguishable messages is the information carried, so per unit time it is $\log_2 f_n/n\to\log_2\phi_+\approx0.694$ bits. The $\phi_-$ term only corrects lower-order behaviour.
+Reference answer: $f_n=(\phi_+^{n+1}-\phi_-^{n+1})/\sqrt5$ and $|\phi_-|\approx0.618<1$, so $\phi_-^{n+1}\to0$ and the dominant term is $\phi_+^{n+1}/\sqrt5$. The number of messages of length $n$ is about $\phi_+^n$; the logarithm of the number of distinguishable messages is the information carried, so per unit time it is $\dfrac{\log_2 f_n}{n}\to\log_2\phi_+\approx0.694$ bits. The $\phi_-$ term only corrects lower-order behaviour.
 
 **5. Prove $f_n=\sum_k\binom{n-k}{k}$ by counting the same set two ways.**
 
-Reference answer: On one hand, the number of dot-and-dash messages of length $n$ is $f_n$ by definition. On the other hand, classify by the number of dashes $k$: the dashes occupy $2k$ units, the remaining $n-2k$ units are dots, so there are $n-k$ symbols; choosing which $k$ of them are dashes gives $\binom{n-k}{k}$ messages. Summing over $0\le k\le\lfloor n/2\rfloor$ counts the same set, so the two expressions are equal.
+Reference answer: On one hand, the number of dot-and-dash messages of length $n$ is $f_n$ by definition. On the other hand, classify by the number of dashes $k$: the dashes occupy $2k$ units, the remaining $n-2k$ units are dots, so there are $n-k$ symbols; choosing which $k$ of them are dashes gives $\binom{n-k}{k}$ messages. Summing over $0\le k\le\lfloor \dfrac{n}{2\rfloor}$ counts the same set, so the two expressions are equal.
 
-**6. Read off the recurrence and initial values from $B(x)=(1-x^2)/(1-x^2-2x^3)$, and explain why $b_2=0$ while $b_0=1$.**
+**6. Read off the recurrence and initial values from $B(x)=\dfrac{1-x^2}{1-x^2-2x^3}$, and explain why $b_2=0$ while $b_0=1$.**
 
 Reference answer: Comparing coefficients in $B(x)(1-x^2-2x^3)=1-x^2$ gives $b_n-b_{n-2}-2b_{n-3}=0$ for $n\ne0,2$, i.e. $b_n=b_{n-2}+2b_{n-3}$; at $n=0$, $b_0=1$; at $n=2$, $b_2-b_0=-1$, so $b_2=0$. Combinatorially $b_0=1$ is the empty tiling, while a strip of length $2$ cannot be tiled by pieces of length at least $3$, hence $b_2=0$; the numerator term $-x^2$ records exactly this correction.
 
@@ -380,4 +380,4 @@ Reference answer: Comparing coefficients in $B(x)(1-x^2-2x^3)=1-x^2$ gives $b_n-
 
 The previous lecture obtained $C(x)=1+xC(x)^2$ twice for Catalan numbers, once by decomposing full binary trees and once by decomposing Dyck paths. This lecture pushes the same language to linear recurrences, extracting closed formulas and growth rates.
 
-The next lecture applies generating functions to Catalan numbers: solving the recurrence gives $C(x)=(1-\sqrt{1-4x})/(2x)$, and the binomial theorem turns it into $C_n=\frac{1}{n+1}\binom{2n}{n}$. After that the course turns to probability, where generating functions reappear as moment-generating functions.
+The next lecture applies generating functions to Catalan numbers: solving the recurrence gives $C(x)=\dfrac{1-\sqrt{1-4x}}{2x}$, and the binomial theorem turns it into $C_n=\frac{1}{n+1}\binom{2n}{n}$. After that the course turns to probability, where generating functions reappear as moment-generating functions.

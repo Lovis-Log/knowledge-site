@@ -33,7 +33,7 @@ The answer is to align layer by layer: first match the **value**, then the **slo
 | 2:45 | The constant term fixes the value: $c_0=1$ |
 | 3:46 | The linear term fixes the slope: $c_1=0$ |
 | 4:54 | The quadratic term fixes the second derivative: $c_2=-\tfrac12$ |
-| 7:27 | The fourth-order term: $c_4=1/24$ |
+| 7:27 | The fourth-order term: $c_4=\dfrac{1}{24}$ |
 | 8:30 | Why factorials appear naturally |
 | 10:22 | Expanding near another point means powers of $(x-a)$ |
 | 15:04 | Explaining the quadratic term with an area and a triangle |
@@ -119,7 +119,7 @@ $$
 \cos x \approx 1 - \frac{x^2}{2} .
 $$
 
-Check: $\cos 0.1 = 0.995004\ldots$, while $1 - 0.005 = 0.995$. The error is about $4 \times 10^{-6}$, coming from the discarded $x^4/24$ term.
+Check: $\cos 0.1 = 0.995004\ldots$, while $1 - 0.005 = 0.995$. The error is about $4 \times 10^{-6}$, coming from the discarded $\dfrac{x^4}{24}$ term.
 
 ### Three degrees of freedom, three jobs
 
@@ -145,7 +145,7 @@ $$
 
 Meanwhile the third derivative of $\cos x$ is $\sin x$, which is 0 at the origin. So $c_3 = 0$.
 
-Which means $1 - x^2/2$ is not merely the best quadratic approximation — it is also the best cubic one.
+Which means $1 - \dfrac{x^2}{2}$ is not merely the best quadratic approximation — it is also the best cubic one.
 
 Now add $c_4x^4$. The fourth derivative of cosine returns to cosine itself, which is 1 at 0. And $x^4$ differentiated four times gives
 
@@ -306,10 +306,10 @@ The largest distance over which it does propagate is called the **radius of conv
 
 - Taylor series approximate non-polynomial functions with polynomials near a point, because polynomials are easy to compute, differentiate, and integrate.
 - The construction matches layer by layer: constant term for value, linear for slope, quadratic for second derivative, and so on.
-- Near 0, $\cos x \approx 1 - x^2/2$; adding the fourth-order term gives $1 - x^2/2! + x^4/4!$.
+- Near 0, $\cos x \approx 1 - \dfrac{x^2}{2}$; adding the fourth-order term gives $1 - \dfrac{x^2}{2!} + \dfrac{x^4}{4!}$.
 - Coefficients are divided by factorials because the $n$-th derivative of $x^n$ is $n!$, cancelling the accumulation of repeated differentiation.
 - Adding higher-order terms leaves lower coefficients untouched, since terms containing $x$ vanish at the expansion point.
-- In general $c_n = f^{(n)}(a)/n!$, with the polynomial written in powers of $(x-a)$.
+- In general $c_n = \dfrac{f^{(n)}(a)}{n!}$, with the polynomial written in powers of $(x-a)$.
 - The quadratic term has a geometric reading: it is the triangle beyond the rectangle, $\tfrac12 A''(a)(x-a)^2$.
 - Infinitely many terms form a Taylor series, which approaches the function only inside its radius of convergence.
 - The series for $e^x$, $\sin$, and $\cos$ converge everywhere; the series for $\ln x$ around $x=1$ converges only on $(0,2]$.
@@ -322,7 +322,7 @@ Answer: because a function's behaviour near a point is determined order by order
 
 **2. Why divide coefficients by factorials? What goes wrong otherwise?**
 
-Answer: because differentiating $x^n$ $n$ times leaves $n!$, not 1. Setting the coefficient equal to the target derivative would make that term contribute $n!$ times too much, and the match would fail. Dividing by $n!$ cancels the factor: the $n$-th derivative of $c_nx^n$ at 0 is $c_n \cdot n!$, so choosing $c_n = f^{(n)}(0)/n!$ yields exactly $f^{(n)}(0)$. The factorial is an unavoidable product of the power rule.
+Answer: because differentiating $x^n$ $n$ times leaves $n!$, not 1. Setting the coefficient equal to the target derivative would make that term contribute $n!$ times too much, and the match would fail. Dividing by $n!$ cancels the factor: the $n$-th derivative of $c_nx^n$ at 0 is $c_n \cdot n!$, so choosing $c_n = \dfrac{f^{(n)}(0)}{n!}$ yields exactly $f^{(n)}(0)$. The factorial is an unavoidable product of the power rule.
 
 **3. Why does adding an $x^4$ term leave the $x^2$ coefficient unchanged?**
 

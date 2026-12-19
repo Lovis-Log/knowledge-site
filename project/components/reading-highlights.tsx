@@ -14,7 +14,8 @@ import { UiText } from "./ui-text";
 import { annotationIdsAt, AnnotationIcon, ReadingAnnotationMarks } from "./reading-annotation-marks";
 import { useChapterAnnotations } from "./use-chapter-annotations";
 
-const ReadingAnnotationPanel = dynamic(() => import("./reading-annotation-panel").then((module) => module.ReadingAnnotationPanel), { ssr: false });
+const loadAnnotationPanel = () => import("./reading-annotation-panel");
+const ReadingAnnotationPanel = dynamic(() => loadAnnotationPanel().then((module) => module.ReadingAnnotationPanel), { ssr: false });
 
 type Target = {
   mark: ReadingHighlight | null;
@@ -201,6 +202,35 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
   useEffect(() => {
     const article = root.current;
     if (!article) return;
+    // Preload the annotation panel bundle and pre-warm DOM indexes during idle
+    // time so mobile text selection and annotation opening feel instant.
+    const warm = () => {
+      void loadAnnotationPanel().catch(() => {});
+      const views = article.querySelectorAll<HTMLElement>("[data-highlight-view]");
+      for (const el of views) {
+        if (el.offsetParent !== null) {
+          getIndex(el);
+          annotationsRef.current.warmup(el);
+          break;
+        }
+      }
+    };
+    const idleId = typeof window.requestIdleCallback === "function"
+      ? window.requestIdleCallback(warm, { timeout: 1500 })
+      : window.setTimeout(warm, 320);
+    return () => {
+      if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idleId);
+      else window.clearTimeout(idleId);
+    };
+  }, [root, revision]);
+
+  useEffect(() => {
+    if (showToolbar) void loadAnnotationPanel().catch(() => {});
+  }, [showToolbar]);
+
+  useEffect(() => {
+    const article = root.current;
+    if (!article) return;
     const marks = new Map(savedHighlights?.map((mark) => [mark.id, mark]));
     for (const change of [...queue.confirmed, ...queue.pending.map((write) => write.change)]) {
       if (change.action === "highlight") marks.set(change.mark.id, change.mark);
@@ -337,10 +367,16 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       const range = raw.cloneRange();
       if (!start) range.setStart(element, 0);
       if (!end) range.setEnd(element, element.childNodes.length);
+      const current = targetRef.current;
+      const atStart = selection.focusNode === raw.startContainer && selection.focusOffset === raw.startOffset;
+      if (current && !current.remove && current.element === element && current.atStart === atStart &&
+          current.range.startContainer === range.startContainer && current.range.startOffset === range.startOffset &&
+          current.range.endContainer === range.endContainer && current.range.endOffset === range.endOffset) {
+        return;
+      }
       const index = getIndex(element);
       const mark = highlightSelection(index, range, element.dataset.highlightView as HighlightView);
       if (!mark && !range.toString().trim()) { clear(); return; }
-      const atStart = selection.focusNode === raw.startContainer && selection.focusOffset === raw.startOffset;
       showTarget(element, index, mark, range, atStart, range, touchSelection);
     };
     let pointer: number | null = null;
@@ -361,10 +397,11 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       });
     };
     const schedule = () => {
-      // Keyboard selections and touch handles get a quiet interval before anchoring.
+      // Keyboard selections and touch handles get a short quiet interval before anchoring.
       if (pointer !== null || queued) return;
       cancelSelection();
-      settle = window.setTimeout(queueSelection, touchSelection || matchMedia("(pointer: coarse)").matches ? 48 : 90);
+      const coarse = touchSelection || matchMedia("(pointer: coarse)").matches;
+      settle = window.setTimeout(queueSelection, coarse ? 20 : 65);
     };
     const clickMark = (event: MouseEvent) => {
       if (mathFinished || window.getSelection()?.isCollapsed === false || !(event.target instanceof Element) ||

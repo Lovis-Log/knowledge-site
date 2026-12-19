@@ -289,7 +289,7 @@ $$
 y=\frac{11}{3}-t.
 $$
 
-在 $t=0,1,2$ 处，直线给出 $11/3,\,8/3,\,5/3$，与实际值 $3,4,1$ 的误差平方和最小。
+在 $t=0,1,2$ 处，直线给出 $\dfrac{11}{3},\,\dfrac{8}{3},\,\dfrac{5}{3}$，与实际值 $3,4,1$ 的误差平方和最小。
 
 ### 4. 什么时候最小二乘解为零
 
@@ -345,7 +345,7 @@ $$
 $$
 \lambda_i\mathbf 1^{\mathsf T}x_i=\mathbf 1^{\mathsf T}Ax_i=\mathbf 1^{\mathsf T}x_i,
 $$
-所以 $(\lambda_i-1)\mathbf 1^{\mathsf T}x_i=0$。当 $\lambda_i\ne1$ 时必有 $\mathbf 1^{\mathsf T}x_i=0$，即分量和为零。求稳态系数时把 $u_0=\sum c_ix_i$ 两边取分量和：非 $1$ 项贡献为零，只剩 $c_2\mathbf 1^{\mathsf T}x_2=\mathbf 1^{\mathsf T}u_0$，于是 $c_2=\mathbf 1^{\mathsf T}u_0/\mathbf 1^{\mathsf T}x_2=10/10=1$。这避免了真正解方程组求系数。
+所以 $(\lambda_i-1)\mathbf 1^{\mathsf T}x_i=0$。当 $\lambda_i\ne1$ 时必有 $\mathbf 1^{\mathsf T}x_i=0$，即分量和为零。求稳态系数时把 $u_0=\sum c_ix_i$ 两边取分量和：非 $1$ 项贡献为零，只剩 $c_2\mathbf 1^{\mathsf T}x_2=\mathbf 1^{\mathsf T}u_0$，于是 $c_2=\mathbf 1^{\mathsf T}u_0/\mathbf 1^{\mathsf T}x_2=\dfrac{10}{10}=1$。这避免了真正解方程组求系数。
 
 **5. 最小二乘解为零的充要条件是什么？如何构造这样的 $b$？**
 

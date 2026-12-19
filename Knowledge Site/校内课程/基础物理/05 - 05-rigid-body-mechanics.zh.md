@@ -67,7 +67,7 @@ $$
 
 方向平行于转轴，与转动方向成右手螺旋关系时为正，反之为负。
 
-![](/course-materials/campus-basic-physics/figures/05-01.png)
+![](/course-materials/campus-basic-physics/figures/05-01.webp)
 
 图中 $\vec\omega$ 沿轴向上，四指由 $\vec r_i$ 转向 $\vec v_i$ 的方向即转动方向；质元 $\Delta m_i$ 的线速度 $\vec v_i=\vec\omega\times\vec r_i$，大小 $v_i=r_i\omega$，方向切于圆周。
 
@@ -77,15 +77,15 @@ $$
 \vec\alpha=\frac{d\vec\omega}{dt}
 $$
 
-方向也平行于转轴；$\omega$ 增大时取正值，反之取负值。定轴情形下 $\vec\omega$ 与 $\vec\alpha$ 共线，$\alpha=d\omega/dt=d^2\theta/dt^2$，不必再作矢量运算。
+方向也平行于转轴；$\omega$ 增大时取正值，反之取负值。定轴情形下 $\vec\omega$ 与 $\vec\alpha$ 共线，$\alpha=\dfrac{d\omega}{dt}=\dfrac{d^2\theta}{dt^2}$，不必再作矢量运算。
 
 定轴转动的运动学与质点直线运动完全同构：
 
 | 平动 | 定轴转动 |
 |---|---|
 | $x$ | $\theta$ |
-| $v=dx/dt$ | $\omega=d\theta/dt$ |
-| $a=dv/dt$ | $\alpha=d\omega/dt$ |
+| $v=\dfrac{dx}{dt}$ | $\omega=\dfrac{d\theta}{dt}$ |
+| $a=\dfrac{dv}{dt}$ | $\alpha=\dfrac{d\omega}{dt}$ |
 | $v=v_0+at$ | $\omega=\omega_0+\alpha t$ |
 | $x=x_0+v_0t+\frac12at^2$ | $\theta=\theta_0+\omega_0t+\frac12\alpha t^2$ |
 
@@ -267,18 +267,18 @@ $$
 dm=\lambda dx,\qquad \lambda=\frac{m}{l}
 $$
 
-![](/course-materials/campus-basic-physics/figures/05-02.png)
+![](/course-materials/campus-basic-physics/figures/05-02.webp)
 
-对 $o$ 轴，质元到轴的距离 $r=x$，积分限 $-l/2\to l/2$：
-
-$$
-J_o=\int r^2dm=\int_{-l/2}^{l/2}x^2\lambda dx=\frac{1}{12}ml^2
-$$
-
-对 $A$ 轴，$A$ 在 $x=-l/2$ 处，质元到轴的距离 $r=l/2+x$：
+对 $o$ 轴，质元到轴的距离 $r=x$，积分限 $-\dfrac{l}{2}\to \dfrac{l}{2}$：
 
 $$
-J_A=\int_{-l/2}^{l/2}\left(\frac{l}{2}+x\right)^2\lambda dx=\frac{1}{3}ml^2
+J_o=\int r^2dm=\int_{-\frac{l}{2}}^{\frac{l}{2}}x^2\lambda dx=\frac{1}{12}ml^2
+$$
+
+对 $A$ 轴，$A$ 在 $x=-\dfrac{l}{2}$ 处，质元到轴的距离 $r=\dfrac{l}{2}+x$：
+
+$$
+J_A=\int_{-\frac{l}{2}}^{\frac{l}{2}}\left(\frac{l}{2}+x\right)^2\lambda dx=\frac{1}{3}ml^2
 $$
 
 两个结果的关系值得单独看：
@@ -429,16 +429,16 @@ $$
 $$
 
 $$
-\omega=\frac{M_0}{k}\left(1-e^{-kt/J}\right)
+\omega=\frac{M_0}{k}\left(1-e^{-\frac{kt}{J}}\right)
 $$
 
-结果说明：$t\to\infty$ 时 $\omega\to M_0/k$，驱动力矩与阻力矩平衡，进入匀速转动。
+结果说明：$t\to\infty$ 时 $\omega\to \dfrac{M_0}{k}$，驱动力矩与阻力矩平衡，进入匀速转动。
 
 ### 例 5.3 有质量滑轮的阿特伍德机
 
 例：质量为 $m$、半径为 $r$ 的均质滑轮两端用轻绳挂有质量分别为 $m_1$ 和 $m_2$ 的物体。求两物体的加速度以及绳中的张力 $T_1$、$T_2$。
 
-![](/course-materials/campus-basic-physics/figures/05-03.png)
+![](/course-materials/campus-basic-physics/figures/05-03.webp)
 
 解：设 $m_1$ 向下、$m_2$ 向上，滑轮按图示方向转动，角加速度为 $\alpha$。绳与轮之间不打滑，故
 
@@ -468,12 +468,12 @@ $$
 联立解得
 
 $$
-a_1=a_2=\frac{(m_1-m_2)g}{m_1+m_2+m/2}
+a_1=a_2=\frac{(m_1-m_2)g}{m_1+m_2+\frac{m}{2}}
 $$
 
 $$
-T_1=\frac{2m_1m_2g+m_1mg/2}{m_1+m_2+m/2},\qquad
-T_2=\frac{2m_1m_2g+m_2mg/2}{m_1+m_2+m/2}
+T_1=\frac{2m_1m_2g+\frac{m_1mg}{2}}{m_1+m_2+\frac{m}{2}},\qquad
+T_2=\frac{2m_1m_2g+\frac{m_2mg}{2}}{m_1+m_2+\frac{m}{2}}
 $$
 
 分析：滑轮两端张力**不相等**，差值 $T_1-T_2$ 正是使滑轮转动的力矩来源。当忽略滑轮质量（$m\to0$）时，
@@ -532,7 +532,7 @@ $$
 
 ### 5.5.1 刚体定轴转动的角动量定理
 
-由 $M=dL/dt$ 得
+由 $M=\dfrac{dL}{dt}$ 得
 
 $$
 M\,dt=dL=J\,d\omega
@@ -737,7 +737,7 @@ $$
 
 例：质量为 $m$ 的均质细杆长为 $l$，可绕过一端的 $O$ 轴转动。设杆自水平静止释放，求杆与水平方向成 $\theta$ 角时的角速度和角加速度。
 
-![细杆下摆](/course-materials/campus-basic-physics/figures/05-04.png)
+![细杆下摆](/course-materials/campus-basic-physics/figures/05-04.webp)
 
 **解法 1：用转动定律。**
 
@@ -864,12 +864,12 @@ $$
 $$
 \Delta p
 \begin{cases}
-<0, & b<2l/3\\
->0, & b>2l/3
+<0, & b<\frac{2l}{3}\\
+>0, & b>\frac{2l}{3}
 \end{cases}
 $$
 
-动量不守恒，因为轴在碰撞瞬间对杆施加了水平冲量。这个冲量的大小与符号取决于撞击点高度：撞击点距悬点不足 $2l/3$（偏上）时，轴要"拉住"杆；超过 $2l/3$（偏下）时，轴要"推"杆。$b=2l/3$ 这一点称为**打击中心**。在本题的刚体模型中，打在这一点时，悬点的水平冲量为零。角动量守恒只要求外力矩为零，不要求外力为零，这正是两者的区别。
+动量不守恒，因为轴在碰撞瞬间对杆施加了水平冲量。这个冲量的大小与符号取决于撞击点高度：撞击点距悬点不足 $\dfrac{2l}{3}$（偏上）时，轴要"拉住"杆；超过 $\dfrac{2l}{3}$（偏下）时，轴要"推"杆。$b=\dfrac{2l}{3}$ 这一点称为**打击中心**。在本题的刚体模型中，打在这一点时，悬点的水平冲量为零。角动量守恒只要求外力矩为零，不要求外力为零，这正是两者的区别。
 
 解 (3)：嵌入前
 
@@ -984,7 +984,7 @@ $$
 
 两个阶段用不同的守恒量：碰撞瞬间用角动量守恒（机械能不守恒，嵌入是完全非弹性）；摆动过程用机械能守恒（无摩擦、只有重力）。把两段混用是这类题最常见的错误。
 
-校注：杆质心与嵌入物到转轴的距离分别为 $l/2$ 与 $l$，二者势能增量之和为 $(M/2+m)gl(1-\cos\theta)$，故中间式分母为 $(M+2m)gl$，与原解最终结果一致。
+校注：杆质心与嵌入物到转轴的距离分别为 $\dfrac{l}{2}$ 与 $l$，二者势能增量之和为 $(\dfrac{M}{2}+m)gl(1-\cos\theta)$，故中间式分母为 $(M+2m)gl$，与原解最终结果一致。
 
 ### 例 5.10 粗糙桌面上的杆
 

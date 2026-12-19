@@ -234,7 +234,7 @@ Concretely, consider $A_{\mathbb Q}=\{x\in\mathbb Q:x>0,x^2<2\}$. It has upper b
 Define
 
 $$
-q'=\frac{2/q+q}{2}=\frac{q^2+2}{2q}.
+q'=\frac{\frac{2}{q}+q}{2}=\frac{q^2+2}{2q}.
 $$
 
 Then $q'$ is rational and positive. Compare:
@@ -293,7 +293,7 @@ $$
 x<\frac mn<y .
 $$
 
-**Proof.** Let $\beta=y-x>0$. By the Archimedean property there is $n\in\mathbb N$ with $n>1/\beta$, equivalently
+**Proof.** Let $\beta=y-x>0$. By the Archimedean property there is $n\in\mathbb N$ with $n>\dfrac{1}{\beta}$, equivalently
 
 $$
 \frac1n<\beta .
@@ -315,7 +315,7 @@ $$
 
 With $m/n>x$, this gives $x<m/n<y$. $\square$
 
-Geometrically: choose a ruler of length $1/n$, shorter than the distance from $x$ to $y$. Walk rightward from $x$ in steps of that length; the first grid point past $x$ cannot yet have passed $y$.
+Geometrically: choose a ruler of length $\dfrac{1}{n}$, shorter than the distance from $x$ to $y$. Walk rightward from $x$ in steps of that length; the first grid point past $x$ cannot yet have passed $y$.
 
 ## What this lecture establishes
 
@@ -331,15 +331,15 @@ Geometrically: choose a ruler of length $1/n$, shorter than the distance from $x
 
 **1. When proving $\sqrt2$ irrational, why may we assume $m$ and $n$ are coprime? What role does it play?**
 
-Reference answer: A rational has many representations, since $m/n=(dm)/(dn)$. If $d>1$ divides both, divide both by $d$ and repeat until coprime; this does not change the rational, so "there is a rational $x$ with $x^2=2$" is equivalent to "there are coprime $m,n$ with $(m/n)^2=2$". The role is to create a contradiction: the argument forces $2$ to divide both $m$ and $n$, which directly contradicts coprimality. Without the reduction, multiplying a solution by $2$ in numerator and denominator still satisfies $m^2=2n^2$, so no contradiction would arise.
+Reference answer: A rational has many representations, since $m/n=\dfrac{dm}{dn}$. If $d>1$ divides both, divide both by $d$ and repeat until coprime; this does not change the rational, so "there is a rational $x$ with $x^2=2$" is equivalent to "there are coprime $m,n$ with $(m/n)^2=2$". The role is to create a contradiction: the argument forces $2$ to divide both $m$ and $n$, which directly contradicts coprimality. Without the reduction, multiplying a solution by $2$ in numerator and denominator still satisfies $m^2=2n^2$, so no contradiction would arise.
 
-**2. In the proof of $x^2\le2$, why does $h<(x^2-2)/(2x)$ make $x-h$ an upper bound? Complete the logic.**
+**2. In the proof of $x^2\le2$, why does $h<\dfrac{x^2-2}{2x}$ make $x-h$ an upper bound? Complete the logic.**
 
-Reference answer: The goal is $h>0$ with $(x-h)^2>2$. Expanding, $(x-h)^2=x^2-2xh+h^2\ge x^2-2xh$, so it suffices that $x^2-2xh>2$, i.e. $h<(x^2-2)/(2x)$ (the direction is unchanged because $x>0$). Then for any $a\in A$, $a^2<2<(x-h)^2$; with $a>0$ and $x-h>0$, taking roots gives $a<x-h$. So $x-h$ bounds $A$ above. But $x-h<x$, contradicting minimality of $x$. One must also keep $x-h>0$, i.e. $h<x$, which the choice of $\min\{x,(x^2-2)/(2x)\}$ guarantees.
+Reference answer: The goal is $h>0$ with $(x-h)^2>2$. Expanding, $(x-h)^2=x^2-2xh+h^2\ge x^2-2xh$, so it suffices that $x^2-2xh>2$, i.e. $h<\dfrac{x^2-2}{2x}$ (the direction is unchanged because $x>0$). Then for any $a\in A$, $a^2<2<(x-h)^2$; with $a>0$ and $x-h>0$, taking roots gives $a<x-h$. So $x-h$ bounds $A$ above. But $x-h<x$, contradicting minimality of $x$. One must also keep $x-h>0$, i.e. $h<x$, which the choice of $\min\{x,\dfrac{x^2-2}{2x}\}$ guarantees.
 
 **3. In the proof of $x^2\ge2$, why require $h<1$? Where would the argument break without it?**
 
-Reference answer: The goal is $x+h\in A$, i.e. $(x+h)^2<2$. Expanding gives $x^2+2xh+h^2$, and $h^2$ is not directly controlled. The condition $0<h<1$ gives $h^2<h$, hence $(x+h)^2<x^2+2xh+h=x^2+h(1+2x)$, replacing a quadratic term by a linear one. Choosing $h<(2-x^2)/(1+2x)$ then yields $(x+h)^2<2$. Without $h<1$ the inequality $h^2<h$ fails and $h^2$ cannot be absorbed into $h(1+2x)$, so the estimate collapses.
+Reference answer: The goal is $x+h\in A$, i.e. $(x+h)^2<2$. Expanding gives $x^2+2xh+h^2$, and $h^2$ is not directly controlled. The condition $0<h<1$ gives $h^2<h$, hence $(x+h)^2<x^2+2xh+h=x^2+h(1+2x)$, replacing a quadratic term by a linear one. Choosing $h<\dfrac{2-x^2}{1+2x}$ then yields $(x+h)^2<2$. Without $h<1$ the inequality $h^2<h$ fails and $h^2$ cannot be absorbed into $h(1+2x)$, so the estimate collapses.
 
 **4. In the Archimedean proof, why does "$y-1$ is also an upper bound" contradict something?**
 

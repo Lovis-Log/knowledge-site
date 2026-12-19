@@ -32,7 +32,7 @@ $$
 
 所表示的曲面称为**椭球面**，$a,b,c$ 称为椭球的**半轴**。
 
-![椭球面及其与坐标面的交线](</course-materials/campus-linear-algebra-analytic-geometry/figures/ellipsoid.jpg>)
+![椭球面及其与坐标面的交线](</course-materials/campus-linear-algebra-analytic-geometry/figures/ellipsoid.webp>)
 
 **（1）范围** 由方程得
 
@@ -77,7 +77,7 @@ z=z_1.
 \end{cases}
 $$
 
-因为 $1-z_1^2/c^2>0$，两个分母都为正。当 $|z_1|$ 从 $0$ 增大到 $c$ 时，截面椭圆逐渐缩小，到 $z_1=\pm c$ 时缩为一点 $(0,0,\pm c)$。同样，$y=y_1$（$|y_1|\le b$）及 $x=x_1$（$|x_1|\le a$）的截痕也都是椭圆。
+因为 $1-\dfrac{z_1^2}{c^2}>0$，两个分母都为正。当 $|z_1|$ 从 $0$ 增大到 $c$ 时，截面椭圆逐渐缩小，到 $z_1=\pm c$ 时缩为一点 $(0,0,\pm c)$。同样，$y=y_1$（$|y_1|\le b$）及 $x=x_1$（$|x_1|\le a$）的截痕也都是椭圆。
 
 **（4）特殊情形** 当 $a=b$ 时，
 
@@ -111,7 +111,7 @@ $$
 
 （$p,q$ 同号）表示**椭圆抛物面**。当 $p,q>0$ 时开口朝 $z$ 轴正向；当 $p,q<0$ 时开口朝负向。
 
-![椭圆抛物面（$p,q>0$）](</course-materials/campus-linear-algebra-analytic-geometry/figures/paraboloid.jpg>)
+![椭圆抛物面（$p,q>0$）](</course-materials/campus-linear-algebra-analytic-geometry/figures/paraboloid.webp>)
 
 用 $z=z_1$ 截，当 $z_1$ 与 $p$ 同号时截痕是椭圆
 
@@ -137,7 +137,7 @@ $$
 
 （$p,q$ 同号）表示**双曲抛物面**，也叫**鞍形曲面**。
 
-![双曲抛物面（鞍形曲面）](</course-materials/campus-linear-algebra-analytic-geometry/figures/saddle.jpg>)
+![双曲抛物面（鞍形曲面）](</course-materials/campus-linear-algebra-analytic-geometry/figures/saddle.webp>)
 
 设 $p,q>0$。用 $x=x_1$ 截，得
 
@@ -157,7 +157,7 @@ $$
 \frac{y^2}{2qz_1}-\frac{x^2}{2pz_1}=1;
 $$
 
-当 $z_1=0$ 时截痕退化为两条相交直线 $y=\pm\sqrt{q/p}\,x$。
+当 $z_1=0$ 时截痕退化为两条相交直线 $y=\pm\sqrt{\dfrac{q}{p}}\,x$。
 
 ## 双曲面
 
@@ -171,7 +171,7 @@ $$
 
 表示**单叶双曲面**。
 
-![单叶双曲面](</course-materials/campus-linear-algebra-analytic-geometry/figures/one-sheet.jpg>)
+![单叶双曲面](</course-materials/campus-linear-algebra-analytic-geometry/figures/one-sheet.webp>)
 
 用 $z=z_1$ 截，截痕是椭圆
 
@@ -224,7 +224,7 @@ $$
 
 表示**椭圆锥面**，顶点在原点。
 
-![椭圆锥面](</course-materials/campus-linear-algebra-analytic-geometry/figures/cone.jpg>)
+![椭圆锥面](</course-materials/campus-linear-algebra-analytic-geometry/figures/cone.webp>)
 
 用 $z=z_1$ 截，截痕是椭圆
 

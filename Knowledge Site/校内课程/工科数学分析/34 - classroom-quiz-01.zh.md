@@ -45,7 +45,7 @@ sources: [{"kind": "article", "title": "2026级工科数学分析（一）课堂
 > 当 $x\to0$ 时 $1-\cos x\sim\dfrac{x^{2}}{2}$，$x\sin x\sim x^{2}$，而 $\ln(1+u)\sim u$，故
 >
 > $$
-> \ln y\sim\frac{1}{x^{2}/2}\cdot\frac12\cdot x^{2}=1,
+> \ln y\sim\frac{1}{\frac{x^{2}}{2}}\cdot\frac12\cdot x^{2}=1,
 > $$
 >
 > 于是 $\lim\limits_{x\to0}y=e^{1}=e$。
@@ -128,12 +128,12 @@ sources: [{"kind": "article", "title": "2026级工科数学分析（一）课堂
 
 **原题**：求极限 $\displaystyle\lim_{x\to1}\left[\frac{\frac1m}{1-x^{\frac1m}}-\frac{\frac1n}{1-x^{\frac1n}}\right]$。
 
-**教师解答**　记 $S_k(x)=1+x^{1/k}+x^{2/k}+\cdots+x^{(k-1)/k}$，则 $x^{1/k}-1=(x-1)/S_k(x)$。于是
+**教师解答**　记 $S_k(x)=1+x^{\frac{1}{k}}+x^{\frac{2}{k}}+\cdots+x^{\frac{k-1}{k}}$，则 $x^{\frac{1}{k}}-1=\dfrac{x-1}{S_k(x)}$。于是
 
 $$
 \begin{aligned}
-\frac{1/m}{1-x^{1/m}}-\frac{1/n}{1-x^{1/n}}
-&=\frac{1/n}{x^{1/n}-1}-\frac{1/m}{x^{1/m}-1}\\
+\frac{\frac{1}{m}}{1-x^{\frac{1}{m}}}-\frac{\frac{1}{n}}{1-x^{\frac{1}{n}}}
+&=\frac{\frac{1}{n}}{x^{\frac{1}{n}}-1}-\frac{\frac{1}{m}}{x^{\frac{1}{m}}-1}\\
 &=\frac{S_n(x)}{n(x-1)}-\frac{S_m(x)}{m(x-1)}\\
 &=\frac1{mn}\frac{mS_n(x)-nS_m(x)}{x-1}\\
 &=\frac1{mn}\frac{m(S_n(x)-n)-n(S_m(x)-m)}{x-1}\\
@@ -154,7 +154,7 @@ $$
 
 > **补充解答**
 >
-> $x\to1$ 时两个分式各自都趋于无穷，属于"$\infty-\infty$"。用 $t=\ln x$ 换元，幂 $x^{1/m}$ 变成 $e^{t/m}$，指数上的参数就可以直接展开；并且能立刻看出两式的**主项完全相同、正好抵消**，因此必须展开到二阶而不能只留一阶。
+> $x\to1$ 时两个分式各自都趋于无穷，属于"$\infty-\infty$"。用 $t=\ln x$ 换元，幂 $x^{\frac{1}{m}}$ 变成 $e^{t/m}$，指数上的参数就可以直接展开；并且能立刻看出两式的**主项完全相同、正好抵消**，因此必须展开到二阶而不能只留一阶。
 >
 > 先准备一个展开式。由 $1-e^{u}=-u-\dfrac{u^{2}}{2}+O(u^{3})$，
 >
@@ -162,7 +162,7 @@ $$
 > \frac{1}{1-e^{u}}=-\frac1u\cdot\frac{1}{1+\frac u2+O(u^{2})}=-\frac1u\left(1-\frac u2+O(u^{2})\right)=-\frac1u+\frac12+O(u),\qquad u\to0 .
 > $$
 >
-> 令 $x=e^{t}$，则 $x\to1$ 等价于 $t\to0$，且 $x^{1/m}=e^{t/m}$、$x^{1/n}=e^{t/n}$。代入上式（取 $u=t/m$ 与 $u=t/n$）：
+> 令 $x=e^{t}$，则 $x\to1$ 等价于 $t\to0$，且 $x^{\frac{1}{m}}=e^{t/m}$、$x^{\frac{1}{n}}=e^{t/n}$。代入上式（取 $u=t/m$ 与 $u=t/n$）：
 >
 > $$
 > \frac{\frac1m}{1-x^{\frac1m}}=\frac1m\left(-\frac{m}{t}+\frac12+O(t)\right)=-\frac1t+\frac{1}{2m}+O(t),
@@ -202,7 +202,7 @@ $$
 \frac{t+1}{t^2-t+1}=\frac{t+1}{(t+1)^2-3(t+1)+3}.
 $$
 
-> **补充说明**　教师稿下一行左端写作 $\frac{t^2-t+1}{t+1}$。右端带有 $-1$ 次幂，代入 $t=1$ 时右端为 $2$，左端却为 $1/2$。沿用上一行的分式，推导如下。
+> **补充说明**　教师稿下一行左端写作 $\frac{t^2-t+1}{t+1}$。右端带有 $-1$ 次幂，代入 $t=1$ 时右端为 $2$，左端却为 $\dfrac{1}{2}$。沿用上一行的分式，推导如下。
 
 $$
 \begin{aligned}
@@ -251,9 +251,9 @@ $$
 
 **教师解答（$b_1=1$）**　教师答案给定 $b_1=1$，原卷未写明初值。先按教师答案求解。
 
-若 $\{b_n\}$ 有极限 $b$，则 $b^2-b-1=0$，两根为 $(1\pm\sqrt5)/2$。数列各项非负，故唯一可能的极限是黄金分割比 $b=(1+\sqrt5)/2\approx1.618$。
+若 $\{b_n\}$ 有极限 $b$，则 $b^2-b-1=0$，两根为 $\dfrac{1\pm\sqrt5}{2}$。数列各项非负，故唯一可能的极限是黄金分割比 $b=\dfrac{1+\sqrt5}{2}\approx1.618$。
 
-由归纳法易见 $b_n\ge1$。因 $b\ge1.5$，有 $1/(b_nb)\le2/3$。又 $b=1+1/b$，将递推式与这个等式相减：
+由归纳法易见 $b_n\ge1$。因 $b\ge1.5$，有 $\dfrac{1}{b_nb}\le2/3$。又 $b=1+\dfrac{1}{b}$，将递推式与这个等式相减：
 
 $$
 \begin{aligned}
@@ -263,7 +263,7 @@ $$
 \end{aligned}
 $$
 
-> **补充说明**　原稿记 $q=1/(b_nb)\le2/3$。为使每步都能使用同一个常数，上式统一取 $q=2/3$。
+> **补充说明**　原稿记 $q=\dfrac{1}{b_nb}\le2/3$。为使每步都能使用同一个常数，上式统一取 $q=\dfrac{2}{3}$。
 
 即 $|b_n-b|\le q^{n-1}|b_1-b|$（1）。令 $n\to\infty$，得到 $|b_n-b|\to0$，故 $b_n\to b$。
 
@@ -276,7 +276,7 @@ $$
 
 所以 $b_{n+2}-b_n$ 与 $b_n-b_{n-2}$ 同号。由 $b_1=1,b_2=2,b_3=1.5,b_4=1.666\ldots$，知奇数项单调增加有上界，偶数项单调减少有下界，故都收敛，进而得到数列的极限为 $b$。
 
-> **补充说明**　奇、偶子列的极限各自满足 $u=2-1/(1+u)$，即 $u^2-u-1=0$。两者都为正，只能取同一正根。
+> **补充说明**　奇、偶子列的极限各自满足 $u=2-\dfrac{1}{1+u}$，即 $u^2-u-1=0$。两者都为正，只能取同一正根。
 
 **教师注 1　压缩序列与 Cauchy 列**　由递推式，
 
@@ -285,13 +285,13 @@ $$
 =\frac1{b_nb_{n-1}}|b_n-b_{n-1}|.
 $$
 
-又 $b_nb_{n-1}=(1+1/b_{n-1})b_{n-1}=1+b_{n-1}>3/2$，故
+又 $b_nb_{n-1}=(1+\dfrac{1}{b_{n-1}})b_{n-1}=1+b_{n-1}>\dfrac{3}{2}$，故
 
 $$
 |b_{n+1}-b_n|\le\frac23|b_n-b_{n-1}|.\tag{2}
 $$
 
-满足（2）的序列称为压缩序列。令 $q=2/3$，则 $|b_{n+1}-b_n|\le q^{n-1}|b_2-b_1|$。对任意正整数 $m,n$，
+满足（2）的序列称为压缩序列。令 $q=\dfrac{2}{3}$，则 $|b_{n+1}-b_n|\le q^{n-1}|b_2-b_1|$。对任意正整数 $m,n$，
 
 $$
 \begin{aligned}
@@ -308,7 +308,7 @@ $$
 **教师注 2　Fibonacci 数列**　设 $F_1=F_2=1$，$F_{n+2}=F_{n+1}+F_n$（$n\in\mathbb N^+$），则
 
 $$
-\frac{F_{n+1}}{F_n}=\frac{F_n+F_{n-1}}{F_n}=1+\frac1{F_n/F_{n-1}}.
+\frac{F_{n+1}}{F_n}=\frac{F_n+F_{n-1}}{F_n}=1+\frac1{\frac{F_n}{F_{n-1}}}.
 $$
 
 由上例可知 $\displaystyle\lim_{n\to\infty}\frac{F_{n+1}}{F_n}=\frac{\sqrt5+1}{2}$。
@@ -349,7 +349,7 @@ $$
 > r_n=\left(\frac{\beta}{\alpha}\right)^{n-1}r_1\longrightarrow0,
 > $$
 >
-> 因为 $|\beta/\alpha|<1$。由 $b_n=\dfrac{\alpha-\beta r_n}{1-r_n}$，得到 $b_n\to\alpha$。
+> 因为 $|\dfrac{\beta}{\alpha}|<1$。由 $b_n=\dfrac{\alpha-\beta r_n}{1-r_n}$，得到 $b_n\to\alpha$。
 >
 > **结论**
 >

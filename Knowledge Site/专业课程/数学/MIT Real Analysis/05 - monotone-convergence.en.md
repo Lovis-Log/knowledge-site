@@ -47,7 +47,7 @@ $$
 a_n=\frac{1+\dfrac1{n^2}}{1+\dfrac1n+\dfrac1{n^2}} .
 $$
 
-We know $1/n\to0$, $1/n^2\to0$, and the constant sequence $1\to1$. By the sum rule the numerator tends to $1$ and the denominator to $1$. The denominator tends to $1\ne0$ and all its terms are positive, so the reciprocal rule applies; then the product rule gives
+We know $\dfrac{1}{n}\to0$, $\dfrac{1}{n^2}\to0$, and the constant sequence $1\to1$. By the sum rule the numerator tends to $1$ and the denominator to $1$. The denominator tends to $1\ne0$ and all its terms are positive, so the reciprocal rule applies; then the product rule gives
 
 $$
 a_n\to\frac{1}{1}=1 .
@@ -205,7 +205,7 @@ The sequence is increasing (proved above) and bounded above by $2$, so monotone 
 
 ### The limit squares to 2
 
-First, $a^2\le2$. Since $a_n^2\le2$ and $a_n^2\to a^2$ by the product rule, and limits preserve non-strict inequalities (if $x_n\to x$ and $x_n\le2$ then $x\le2$; otherwise with $\varepsilon=(x-2)/2>0$ we would eventually have $x_n>x-\varepsilon>2$), we get $a^2\le2$.
+First, $a^2\le2$. Since $a_n^2\le2$ and $a_n^2\to a^2$ by the product rule, and limits preserve non-strict inequalities (if $x_n\to x$ and $x_n\le2$ then $x\le2$; otherwise with $\varepsilon=\dfrac{x-2}{2}>0$ we would eventually have $x_n>x-\varepsilon>2$), we get $a^2\le2$.
 
 Second, $a^2\ge2$. By maximality of $b_n$, the number $b_n+1$ is not admissible:
 
@@ -260,7 +260,7 @@ for some constant $0<c<1$ and all $x,y$, then $T$ has a unique fixed point $x=T(
 - Monotone plus bounded implies convergence; the limit is the supremum (increasing) or infimum (decreasing).
 - The proof turns "the supremum is least" into "some term exceeds $a-\varepsilon$", then uses monotonicity.
 - Any bounded sequence yields $b_n=\sup_{k\ge n}a_k$ (decreasing) and $c_n=\inf_{k\ge n}a_k$ (increasing), converging with $c\le b$ — the liminf and limsup.
-- $\sqrt2$ is the limit of the increasing bounded truncations $a_n=b_n/10^{n-1}$, and its square is $2$.
+- $\sqrt2$ is the limit of the increasing bounded truncations $a_n=\dfrac{b_n}{10^{n-1}}$, and its square is $2$.
 - Termwise strict inequalities give only non-strict inequalities in the limit.
 - Cauchy sequences avoid the limit value and are equivalent to convergence in $\mathbb R$; the contraction mapping theorem is a major application.
 
@@ -276,11 +276,11 @@ Reference answer: $b_n$ is the supremum over $\{a_k:k\ge n\}$, while $\{a_k:k\ge
 
 **3. In the construction of $\sqrt2$, why is $a_n\le a_{n+1}$ equivalent to $10b_n\le b_{n+1}$? Write out the verification that $10b_n$ is admissible.**
 
-Reference answer: With $a_n=b_n/10^{n-1}$ and $a_{n+1}=b_{n+1}/10^n$, multiplying by $10^n$ gives the equivalence. Verification: from $b_n^2\le2\cdot10^{2n-2}$, multiplying by $100$ gives $(10b_n)^2\le2\cdot10^{2n}=2\cdot10^{2(n+1)-2}$, so $10b_n$ is an admissible natural number at step $n+1$; since $b_{n+1}$ is the largest admissible one, $10b_n\le b_{n+1}$.
+Reference answer: With $a_n=\dfrac{b_n}{10^{n-1}}$ and $a_{n+1}=\dfrac{b_{n+1}}{10^n}$, multiplying by $10^n$ gives the equivalence. Verification: from $b_n^2\le2\cdot10^{2n-2}$, multiplying by $100$ gives $(10b_n)^2\le2\cdot10^{2n}=2\cdot10^{2(n+1)-2}$, so $10b_n$ is an admissible natural number at step $n+1$; since $b_{n+1}$ is the largest admissible one, $10b_n\le b_{n+1}$.
 
 **4. Why do the strict inequalities $s_n^2>2$ yield only $a^2\ge2$ rather than $a^2>2$? Give an example where strictness is lost.**
 
-Reference answer: Limits preserve only non-strict inequalities. If $x_n\to x$ and $x_n>2$, one can only conclude $x\ge2$; for instance $x_n=2+1/n>2$ but the limit is $2$. In the construction, $s_n=a_n+10^{-(n-1)}$ does satisfy $s_n^2>2$ for every $n$, yet $s_n\to a$ and $a^2$ may equal $2$ — and it does. A strict conclusion would require an additional quantitative estimate, not merely a passage to the limit.
+Reference answer: Limits preserve only non-strict inequalities. If $x_n\to x$ and $x_n>2$, one can only conclude $x\ge2$; for instance $x_n=2+\dfrac{1}{n}>2$ but the limit is $2$. In the construction, $s_n=a_n+10^{-(n-1)}$ does satisfy $s_n^2>2$ for every $n$, yet $s_n\to a$ and $a^2$ may equal $2$ — and it does. A strict conclusion would require an additional quantitative estimate, not merely a passage to the limit.
 
 **5. What is the essential difference between Cauchy and convergent? Why is the Cauchy condition insufficient in $\mathbb Q$?**
 

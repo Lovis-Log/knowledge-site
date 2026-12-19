@@ -24,7 +24,7 @@ With that step filled in, he abstracts the class of games involved and calls the
 
 Inside this framework sits a theorem, the **one-shot deviation principle**: a profile is subgame perfect if and only if at every history no player can gain by changing their action at that single history and following the original strategy everywhere else. On its face this only replaces "all deviations" with "one kind of deviation", but the replacement is substantive: a general deviation can pull levers at hundreds of histories at once, while a one-shot deviation pulls exactly one.
 
-With the theorem in hand, the problem last lecture dodged becomes tractable: **infinite-horizon** alternating-offer bargaining. The earlier model needed an artificial deadline, because without a last period there is nowhere for backward induction to start — and the deadline itself distorted the answer, handing almost everything to whoever held the last offer. Remove the deadline and the answer becomes a clean formula: the proposer keeps $1/(1+\delta)$ and offers $\delta/(1+\delta)$, where $\delta$ is the per-period discount factor. As $\delta\to 0$ the first mover takes all; as $\delta\to 1$ the split approaches even.
+With the theorem in hand, the problem last lecture dodged becomes tractable: **infinite-horizon** alternating-offer bargaining. The earlier model needed an artificial deadline, because without a last period there is nowhere for backward induction to start — and the deadline itself distorted the answer, handing almost everything to whoever held the last offer. Remove the deadline and the answer becomes a clean formula: the proposer keeps $\dfrac{1}{1+\delta}$ and offers $\dfrac{\delta}{1+\delta}$, where $\delta$ is the per-period discount factor. As $\delta\to 0$ the first mover takes all; as $\delta\to 1$ the split approaches even.
 
 ## Timeline
 
@@ -45,7 +45,7 @@ With the theorem in hand, the problem last lecture dodged becomes tractable: **i
 | 46:03 | Price haggling is the triangle $x_1+x_2=1$ |
 | 49:48 | Delay is costly: agreement at date $t$ is discounted by $\delta^t$ |
 | 51:30 | Player 1 offers in even periods, player 2 in odd periods |
-| 1:03:19 | The candidate equilibrium: $1/(1+\delta)$ and $\delta/(1+\delta)$ |
+| 1:03:19 | The candidate equilibrium: $\dfrac{1}{1+\delta}$ and $\dfrac{\delta}{1+\delta}$ |
 | 1:08:18 | Checking the proposer: too stingy gets rejected, too generous gives value away |
 | 1:13:56 | Checking the responder: the accept/reject threshold matches exactly |
 
@@ -156,11 +156,11 @@ $$
 \text{proposer keeps } \frac{1}{1+\delta},\qquad \text{offers } \frac{\delta}{1+\delta} \text{ to the other player.}
 $$
 
-The two sum to 1, so the point lies on the segment. The responder's strategy: **accept anything giving at least $\delta/(1+\delta)$, reject otherwise.**
+The two sum to 1, so the point lies on the segment. The responder's strategy: **accept anything giving at least $\dfrac{\delta}{1+\delta}$, reject otherwise.**
 
-Worth reading the two numbers immediately. As $\delta\to 0$ the proposer keeps $1/(1+0)=1$ and gives nothing — the first mover takes all. As $\delta\to 1$ both tend to $1/2$ — an even split. In between, say $\delta=1/2$, the proposer keeps $2/3$ and offers $1/3$.
+Worth reading the two numbers immediately. As $\delta\to 0$ the proposer keeps $\dfrac{1}{1+0}=1$ and gives nothing — the first mover takes all. As $\delta\to 1$ both tend to $\dfrac{1}{2}$ — an even split. In between, say $\delta=\dfrac{1}{2}$, the proposer keeps $\dfrac{2}{3}$ and offers $\dfrac{1}{3}$.
 
-**Where the number comes from.** If the responder rejects, next period they propose and, by the strategy, keep $1/(1+\delta)$ — but that is one period away, so discounted it is worth
+**Where the number comes from.** If the responder rejects, next period they propose and, by the strategy, keep $\dfrac{1}{1+\delta}$ — but that is one period away, so discounted it is worth
 
 $$
 \delta\cdot\frac{1}{1+\delta}=\frac{\delta}{1+\delta}.
@@ -168,9 +168,9 @@ $$
 
 That is their reservation value. Offer exactly that and the responder is indifferent; offer less and the offer is rejected; offer more and value is thrown away. So the equilibrium offers exactly that.
 
-**Checking the proposer.** Suppose player 1 is proposing at some history, on path for $1/(1+\delta)$. Two kinds of one-shot deviation:
+**Checking the proposer.** Suppose player 1 is proposing at some history, on path for $\dfrac{1}{1+\delta}$. Two kinds of one-shot deviation:
 
-- **Too stingy** (offering $y<\delta/(1+\delta)$): by the responder's strategy the offer is rejected. Next period the other player proposes and, by the strategy, gives player 1 $\delta/(1+\delta)$, which player 1 accepts. Discounted to today:
+- **Too stingy** (offering $y<\dfrac{\delta}{1+\delta}$): by the responder's strategy the offer is rejected. Next period the other player proposes and, by the strategy, gives player 1 $\dfrac{\delta}{1+\delta}$, which player 1 accepts. Discounted to today:
 
 $$
 \delta\cdot\frac{\delta}{1+\delta}=\frac{\delta^2}{1+\delta}<\frac{1}{1+\delta},
@@ -178,7 +178,7 @@ $$
 
 since $\delta^2<1$. Strictly worse.
 
-- **Too generous** (offering $y>\delta/(1+\delta)$): the offer is accepted and player 1 keeps $1-y<1-\delta/(1+\delta)=1/(1+\delta)$. Also worse.
+- **Too generous** (offering $y>\dfrac{\delta}{1+\delta}$): the offer is accepted and player 1 keeps $1-y<1-\dfrac{\delta}{1+\delta}=\dfrac{1}{1+\delta}$. Also worse.
 
 So the proposer has no profitable one-shot deviation.
 
@@ -186,8 +186,8 @@ One detail is easy to miss: whether being stingy today pays depends on what I wi
 
 **Checking the responder.** Suppose player 1 is responding to an offer of $y$.
 
-- If $y\ge\delta/(1+\delta)$: accept, getting $y$. Rejecting means proposing next period for $1/(1+\delta)$, worth $\delta/(1+\delta)\le y$. Accepting is no worse.
-- If $y<\delta/(1+\delta)$: reject, propose next period, get $1/(1+\delta)$ worth $\delta/(1+\delta)>y$. Accepting instead gives $y$ immediately, strictly worse.
+- If $y\ge\dfrac{\delta}{1+\delta}$: accept, getting $y$. Rejecting means proposing next period for $\dfrac{1}{1+\delta}$, worth $\dfrac{\delta}{1+\delta}\le y$. Accepting is no worse.
+- If $y<\dfrac{\delta}{1+\delta}$: reject, propose next period, get $\dfrac{1}{1+\delta}$ worth $\dfrac{\delta}{1+\delta}>y$. Accepting instead gives $y$ immediately, strictly worse.
 
 Both checks pass, so the profile is an SPNE. Ball notes one can also show it is the **unique** SPNE, but the argument is more involved and is deferred.
 
@@ -210,7 +210,7 @@ No delay, no breakdown. Ball stresses this is not assumed but follows from compl
 3. In a multistage game, **subgames correspond one-to-one with histories**, so "for every subgame" becomes "for every history".
 4. The **one-shot deviation principle**: SPNE is equivalent to "no profitable one-shot deviation at any history". It saves the enumeration of deviations; it does not save the quantifier over histories.
 5. Changing one history can change the entire path, because histories accumulate: one altered input changes every later input.
-6. The SPNE of infinite-horizon alternating-offer bargaining gives the proposer $1/(1+\delta)$ and the responder $\delta/(1+\delta)$, accepted at once. As $\delta\to0$ the first mover takes all; as $\delta\to1$ the split approaches even.
+6. The SPNE of infinite-horizon alternating-offer bargaining gives the proposer $\dfrac{1}{1+\delta}$ and the responder $\dfrac{\delta}{1+\delta}$, accepted at once. As $\delta\to0$ the first mover takes all; as $\delta\to1$ the split approaches even.
 
 ## Check your understanding
 
@@ -226,13 +226,13 @@ Histories accumulate: what happens in period $t$ becomes part of the period $t+1
 
 The substance is "no profitable one-shot deviation implies no profitable deviation". 1 and 2 merely replace "subgame" with "history", which is legitimate because the two correspond one-to-one in a multistage game; 2 and 3 merely expand "Nash equilibrium" into "no profitable unilateral deviation"; 3 implies 4 by plain logic, since a one-shot deviation is a special case of a deviation and if none pays, the special case cannot. The converse is not obvious: why should checking one kind of deviation settle all of them?
 
-**4. In the bargaining model, why is the responder's threshold exactly $\delta/(1+\delta)$?**
+**4. In the bargaining model, why is the responder's threshold exactly $\dfrac{\delta}{1+\delta}$?**
 
-Because rejecting means proposing next period and, by the strategy, keeping $1/(1+\delta)$ — one period away, hence worth $\delta/(1+\delta)$ today. That is what rejection guarantees. Offer exactly that and the responder is indifferent; offer less and rejection is better; offer more and the proposer loses value. So the equilibrium offers exactly that.
+Because rejecting means proposing next period and, by the strategy, keeping $\dfrac{1}{1+\delta}$ — one period away, hence worth $\dfrac{\delta}{1+\delta}$ today. That is what rejection guarantees. Offer exactly that and the responder is indifferent; offer less and rejection is better; offer more and the proposer loses value. So the equilibrium offers exactly that.
 
 **5. Where is the agreement if $\delta=0$? What if $\delta=1$?**
 
-At $\delta=0$ the proposer keeps $1/(1+0)=1$ and the responder gets 0, so the deal is $(1,0)$ — the first mover takes everything, because "the world ends tomorrow" leaves the responder no room to refuse. As $\delta\to1$ both shares tend to $1/2$ and the deal tends to $(1/2,1/2)$, but only in the limit; Ball says $\delta=1$ needs separate treatment, where multiple equilibria can appear, and is not covered.
+At $\delta=0$ the proposer keeps $\dfrac{1}{1+0}=1$ and the responder gets 0, so the deal is $(1,0)$ — the first mover takes everything, because "the world ends tomorrow" leaves the responder no room to refuse. As $\delta\to1$ both shares tend to $\dfrac{1}{2}$ and the deal tends to $(\dfrac{1}{2},\dfrac{1}{2})$, but only in the limit; Ball says $\delta=1$ needs separate treatment, where multiple equilibria can appear, and is not covered.
 
 **6. Why does agreement happen in the first period here, while real negotiations drag on?**
 

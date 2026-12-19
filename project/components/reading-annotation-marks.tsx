@@ -7,12 +7,100 @@ import { uiLabel } from "@/lib/ui-language";
 
 export type AnnotationLocation = { id: string; ranges: readonly Range[]; draft?: boolean };
 type Box = { left: number; right: number; top: number; bottom: number };
-type Marker = { left: number; top: number; ids: string[]; block: HTMLElement };
+type MarkerKind = "formula" | "code";
+type Marker = { left: number; top: number; ids: string[]; block: HTMLElement; kind: MarkerKind };
 type HitArea = { id: string; box: Box; underline: number };
 type Geometry = { lines: AnnotationLine[]; areas: HitArea[]; formulas: Marker[] };
+export type CodeAnnotationBounds = { id: string; draft: boolean; top: number; bottom: number };
+export type PlacedCodeMarker = { ids: string[]; left: number; top: number };
+
+export const ANNOTATION_MARKER_SIZE = 44;
+export const CODE_MARKER_MERGE_DISTANCE = 28;
 
 const empty: Geometry = { lines: [], areas: [], formulas: [] };
 const textBlock = "p,li,dt,dd,td,th,pre,blockquote,h1,h2,h3,h4,h5,h6";
+
+/**
+ * Place annotation buttons beside the annotated lines of one code block.
+ * Ranges of the same annotation share one icon; different annotations close
+ * together on adjacent lines merge, while annotations far apart in a long
+ * block each get an icon beside their own lines. Coordinates stay in viewport
+ * space, matching `block` and `viewportWidth`.
+ */
+export function layoutCodeMarkers(
+  annotations: readonly CodeAnnotationBounds[],
+  block: Box,
+  viewportWidth: number,
+): PlacedCodeMarker[] {
+  if (!annotations.length) return [];
+  const size = ANNOTATION_MARKER_SIZE;
+  const lowestTop = Math.max(block.top, block.bottom - size);
+  const iconTop = (top: number, bottom: number) =>
+    Math.min(lowestTop, Math.max(block.top, (top + bottom) / 2 - size / 2));
+
+  const edge = block.right;
+  const gutter = edge + size <= viewportWidth - 4;
+  const left = gutter ? edge : Math.min(edge, viewportWidth - 4) - size;
+
+  // One annotation can resolve to several text spans in the same block.
+  const byId = new Map<string, CodeAnnotationBounds>();
+  for (const annotation of annotations) {
+    const existing = byId.get(annotation.id);
+    if (!existing) {
+      byId.set(annotation.id, { ...annotation });
+      continue;
+    }
+    existing.top = Math.min(existing.top, annotation.top);
+    existing.bottom = Math.max(existing.bottom, annotation.bottom);
+    existing.draft = existing.draft && annotation.draft;
+  }
+
+  const sorted = [...byId.values()].sort((a, b) => (a.top + a.bottom) - (b.top + b.bottom) || a.top - b.top);
+  const groups: Array<{ top: number; bottom: number; icon: number; ids: string[] }> = [];
+  for (const item of sorted) {
+    const target = iconTop(item.top, item.bottom);
+    const last = groups.at(-1);
+    const overlaps = Boolean(last && item.top < last.bottom && last.top < item.bottom);
+    const nearby = Boolean(last && Math.abs(target - last.icon) <= CODE_MARKER_MERGE_DISTANCE);
+    if (last && (overlaps || nearby)) {
+      last.top = Math.min(last.top, item.top);
+      last.bottom = Math.max(last.bottom, item.bottom);
+      last.icon = iconTop(last.top, last.bottom);
+      if (!item.draft) last.ids.push(item.id);
+      continue;
+    }
+    groups.push({ top: item.top, bottom: item.bottom, icon: target, ids: item.draft ? [] : [item.id] });
+  }
+
+  const markers = groups.map((group) => ({ left, top: group.icon, ids: group.ids }));
+  for (let index = 1; index < markers.length; index++) {
+    const previous = markers[index - 1];
+    const marker = markers[index];
+    if (Math.abs(previous.left - marker.left) < size) {
+      marker.top = Math.max(marker.top, previous.top + size);
+    }
+  }
+  return markers;
+}
+
+function codeRangeBounds(range: Range, box: DOMRect): { top: number; bottom: number } {
+  const rects = Array.from(range.getClientRects()).filter((rect) =>
+    rect.width > 0 && rect.height > 0 && rect.bottom > box.top && rect.top < box.bottom);
+  if (rects.length) {
+    return {
+      top: Math.max(box.top, Math.min(...rects.map((rect) => rect.top))),
+      bottom: Math.min(box.bottom, Math.max(...rects.map((rect) => rect.bottom))),
+    };
+  }
+  const fallback = range.getBoundingClientRect();
+  if (fallback.height > 0 && fallback.bottom > box.top && fallback.top < box.bottom) {
+    return {
+      top: Math.max(box.top, fallback.top),
+      bottom: Math.min(box.bottom, fallback.bottom),
+    };
+  }
+  return { top: box.top, bottom: box.bottom };
+}
 
 function measure(article: HTMLElement, locations: readonly AnnotationLocation[]): Geometry {
   const origin = article.getBoundingClientRect();
@@ -21,6 +109,7 @@ function measure(article: HTMLElement, locations: readonly AnnotationLocation[])
   const viewportWidth = document.documentElement.clientWidth;
   const blocks = new Map<Element, AnnotationFragment[]>();
   const formulas = new Map<HTMLElement, Marker>();
+  const codeAnnotations = new Map<HTMLElement, CodeAnnotationBounds[]>();
   const visibility = new Map<Element, boolean>();
   const bounds = new Map<Element, DOMRect>();
   const fonts = new Map<Element, number>();
@@ -68,6 +157,14 @@ function measure(article: HTMLElement, locations: readonly AnnotationLocation[])
       const block = display ?? element.closest(textBlock) ?? element.closest(".prose") ?? article;
       if (!visible(block)) continue;
       if (display) {
+        if (display.matches(".code-block")) {
+          const bounds = codeRangeBounds(range, rect(display));
+          const entry: CodeAnnotationBounds = { id, draft, top: bounds.top, bottom: bounds.bottom };
+          const entries = codeAnnotations.get(display);
+          if (entries) entries.push(entry);
+          else codeAnnotations.set(display, [entry]);
+          continue;
+        }
         if (!formulas.has(display)) {
           const box = rect(display);
           const edge = display === formula ? rect(display.closest(textBlock) ?? article).right : box.right;
@@ -90,7 +187,7 @@ function measure(article: HTMLElement, locations: readonly AnnotationLocation[])
           }
           formulas.set(display, {
             left: left - x, top: top - y,
-            ids: [], block: display,
+            ids: [], block: display, kind: "formula",
           });
         }
         const { ids } = formulas.get(display)!;
@@ -129,8 +226,19 @@ function measure(article: HTMLElement, locations: readonly AnnotationLocation[])
   const lines = Array.from(blocks.values()).flatMap(annotationLines);
   const areas = lines.flatMap((line) => line.fragments.flatMap(({ id, draft, ...box }) =>
     draft ? [] : [{ id, box, underline: line.top }]));
-  // Adjacent equations can share a gutter. Keep both touch targets usable.
-  const markers = [...formulas.values()].sort((a, b) => a.top - b.top);
+  const codeMarkers: Marker[] = [];
+  for (const [block, entries] of codeAnnotations) {
+    const box = rect(block);
+    for (const placed of layoutCodeMarkers(entries, box, viewportWidth)) {
+      codeMarkers.push({
+        left: placed.left - x, top: placed.top - y,
+        ids: placed.ids, block, kind: "code",
+      });
+    }
+  }
+  // Adjacent equations and code annotations can share a gutter. Keep both
+  // touch targets usable.
+  const markers = [...formulas.values(), ...codeMarkers].sort((a, b) => a.top - b.top);
   for (let i = 1; i < markers.length; i++) {
     const previous = markers[i - 1], marker = markers[i];
     if (Math.abs(previous.left - marker.left) < 44) marker.top = Math.max(marker.top, previous.top + 44);
@@ -215,9 +323,11 @@ export function ReadingAnnotationMarks({ root, locations, onOpen, hitAreas }: {
             onOpen(matches.length ? matches : ids, event.currentTarget);
           }} />;
     })}
-    {geometry.formulas.map(({ ids, left, top }, i) => (
-      <button key={i} type="button" className="reading-annotation-formula" style={{ left, top }} disabled={!ids.length}
-        {...uiLabel("查看公式批注", "Read formula annotation")}
+    {geometry.formulas.map(({ ids, left, top, kind }, i) => (
+      <button key={i} type="button" className="reading-annotation-formula" data-annotation-kind={kind} style={{ left, top }} disabled={!ids.length}
+        {...(kind === "code"
+          ? uiLabel("查看代码批注", "Read code annotation")
+          : uiLabel("查看公式批注", "Read formula annotation"))}
         onClick={(event) => onOpen(ids, event.currentTarget)}>
         <AnnotationIcon size={25} weight={2.25} />
       </button>

@@ -1311,3 +1311,25 @@ test("old submissions links redirect authenticated readers to the library dialog
     assert.equal(response.headers.get("Location"), "/library/?submit=1");
   }
 });
+
+test("static asset caching accelerates public and authenticated images without exposing protected files", async () => {
+  const anonymous = client();
+  const nextStatic = await anonymous.call("/_next/static/chunks/main.js");
+  assert.equal(nextStatic.status, 200);
+  assert.equal(nextStatic.headers.get("Cache-Control"), "public, max-age=31536000, immutable");
+
+  const publicLanding = await anonymous.call("/images/landing/campus-en-light.webp");
+  assert.equal(publicLanding.status, 200);
+  assert.equal(publicLanding.headers.get("Cache-Control"), "public, max-age=604800, stale-while-revalidate=86400");
+
+  const protectedPath = "/images/campus-cpp-programming/sample.webp";
+  assert.equal((await anonymous.call(protectedPath)).status, 401);
+  const authenticatedImage = await admin.call(protectedPath);
+  assert.equal(authenticatedImage.status, 200);
+  assert.equal(authenticatedImage.headers.get("Cache-Control"), "private, max-age=86400, stale-while-revalidate=604800");
+  assert.equal(authenticatedImage.headers.get("Vary"), "Cookie");
+
+  const protectedHtml = await admin.call("/library/");
+  assert.equal(protectedHtml.status, 200);
+  assert.equal(protectedHtml.headers.get("Cache-Control"), "private, no-store");
+});

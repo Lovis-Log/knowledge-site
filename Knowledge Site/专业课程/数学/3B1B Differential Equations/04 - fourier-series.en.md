@@ -70,7 +70,7 @@ Fourier asked a question that sounds absurd: **how do you write a step function 
 
 Take two rods at temperatures $1$ and $-1$, joined into a rod of length $L=1$. The initial profile is a step function — flat almost everywhere, not remotely wavy, and **discontinuous**.
 
-The constraints are even tighter than that: the waves must satisfy the boundary condition, so only cosines at integer multiples of $\pi/L$ are allowed. Change the boundary condition — say, fixed endpoints — and the toolkit becomes sines instead. The tools change; the strategy does not.
+The constraints are even tighter than that: the waves must satisfy the boundary condition, so only cosines at integer multiples of $\dfrac{\pi}{L}$ are allowed. Change the boundary condition — say, fixed endpoints — and the toolkit becomes sines instead. The tools change; the strategy does not.
 
 Progress in mathematics often looks less like answering old questions than like asking new ones. Fourier's name has become essentially synonymous with decomposing functions and patterns into simple oscillations, and the source of it all is a piece of physics with no obvious connection to frequency.
 

@@ -53,11 +53,11 @@ This lecture demonstrates three habits while proving things:
 
 **Pigeonhole principle (basic form).** Let $n$ pigeons be placed in $m$ holes. If $n>m$, then some hole contains at least two pigeons.
 
-**Pigeonhole principle (quantitative form).** If $n$ pigeons are placed in $m$ holes, then some hole contains at least $\lceil n/m\rceil$ pigeons.
+**Pigeonhole principle (quantitative form).** If $n$ pigeons are placed in $m$ holes, then some hole contains at least $\lceil \dfrac{n}{m\rceil}$ pigeons.
 
 ### Proof of the quantitative form
 
-Suppose the claim fails: every hole contains at most $\lceil n/m\rceil-1$ pigeons. Let $N_h$ be the number in hole $h$. Since $\lceil n/m\rceil-1<n/m$,
+Suppose the claim fails: every hole contains at most $\lceil \dfrac{n}{m\rceil}-1$ pigeons. Let $N_h$ be the number in hole $h$. Since $\lceil \dfrac{n}{m\rceil}-1<n/m$,
 
 $$
 N_h\le \left\lceil \frac{n}{m}\right\rceil-1<\frac{n}{m}
@@ -69,7 +69,7 @@ $$
 n=\sum_{h=1}^{m}N_h<\sum_{h=1}^{m}\frac{n}{m}=n .
 $$
 
-This gives $n<n$, a contradiction. Hence some hole holds at least $\lceil n/m\rceil$ pigeons. $\square$
+This gives $n<n$, a contradiction. Hence some hole holds at least $\lceil \dfrac{n}{m\rceil}$ pigeons. $\square$
 
 Only one idea is at work: **count the same pigeons two ways** — once hole by hole, once by knowing the total is $n$. This double-counting pattern returns throughout the course.
 
@@ -275,7 +275,7 @@ p(x)\ge 0\quad\text{for all }x\in\Omega,
 \sum_{x\in\Omega}p(x)=1 .
 $$
 
-A fair die takes $p(x)=1/6$. Infinite sample spaces satisfy the axioms too: for example
+A fair die takes $p(x)=\dfrac{1}{6}$. Infinite sample spaces satisfy the axioms too: for example
 
 $$
 p(k)=2^{-k}\quad(k=1,2,3,\dots),
@@ -293,7 +293,7 @@ $$
 P(E)=\sum_{x\in E}p(x).
 $$
 
-Rolling an even number corresponds to $E=\{2,4,6\}$, with probability $1/2$.
+Rolling an even number corresponds to $E=\{2,4,6\}$, with probability $\dfrac{1}{2}$.
 
 The **complement** $\overline{E}$ (also written $\neg E$) consists of everything in $\Omega$ outside $E$. Since $E$ and $\overline{E}$ are disjoint and together cover $\Omega$,
 
@@ -311,7 +311,7 @@ This simple identity will be used constantly: **when the event itself is hard to
 
 ## What this lecture establishes
 
-- Pigeonhole principle: $n$ pigeons in $m$ holes with $n>m$ force a repeat; the quantitative form gives $\lceil n/m\rceil$.
+- Pigeonhole principle: $n$ pigeons in $m$ holes with $n>m$ force a repeat; the quantitative form gives $\lceil \dfrac{n}{m\rceil}$.
 - The proof is double counting: summing by hole must agree with the known total.
 - The work is always in choosing pigeons and holes:
   - Party problem: vertices are pigeons, degrees are holes, and "$0$ and $n-1$ are exclusive" removes one hole.
@@ -325,15 +325,15 @@ This simple identity will be used constantly: **when the event itself is hard to
 
 **1. With socks in 5 colours, why do 6 socks guarantee a pair? How many are needed to guarantee three socks of one colour?**
 
-Reference answer: In the worst case the first 5 socks are one of each colour, so the 6th must match one of them — a direct application with $n=6>m=5$. For three of one colour use the quantitative form: we need $\lceil n/5\rceil\ge3$, i.e. $n/5>2$, so the least integer is $n=11$. Check: two socks of each colour give $10$ socks with no colour reaching three; the 11th forces some colour to three.
+Reference answer: In the worst case the first 5 socks are one of each colour, so the 6th must match one of them — a direct application with $n=6>m=5$. For three of one colour use the quantitative form: we need $\lceil \dfrac{n}{5\rceil}\ge3$, i.e. $\dfrac{n}{5}>2$, so the least integer is $n=11$. Check: two socks of each colour give $10$ socks with no colour reaching three; the 11th forces some colour to three.
 
-**2. Prove the quantitative pigeonhole principle: $n$ pigeons in $m$ holes force some hole to hold at least $\lceil n/m\rceil$ pigeons.**
+**2. Prove the quantitative pigeonhole principle: $n$ pigeons in $m$ holes force some hole to hold at least $\lceil \dfrac{n}{m\rceil}$ pigeons.**
 
-Reference answer: Suppose every hole holds at most $\lceil n/m\rceil-1$. Since $\lceil n/m\rceil-1<n/m$, every hole holds strictly fewer than $n/m$ pigeons. With $N_h$ pigeons in hole $h$,
+Reference answer: Suppose every hole holds at most $\lceil \dfrac{n}{m\rceil}-1$. Since $\lceil \dfrac{n}{m\rceil}-1<n/m$, every hole holds strictly fewer than $n/m$ pigeons. With $N_h$ pigeons in hole $h$,
 $$
 n=\sum_{h=1}^{m}N_h<\sum_{h=1}^{m}\frac{n}{m}=n,
 $$
-so $n<n$, a contradiction. (The step uses integrality: $N_h\le\lceil n/m\rceil-1$ is the integer version of $N_h<n/m$.)
+so $n<n$, a contradiction. (The step uses integrality: $N_h\le\lceil \dfrac{n}{m\rceil}-1$ is the integer version of $N_h<n/m$.)
 
 **3. In the party problem, why can we not simply use the $n$ possible degrees $0,\dots,n-1$ as holes?**
 

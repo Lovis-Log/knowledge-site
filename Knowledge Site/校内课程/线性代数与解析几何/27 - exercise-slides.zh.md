@@ -134,7 +134,7 @@ $$
 
 **补充解答（验算与说明）**
 
-(5) 的算式核对：$\vec a\cdot\overrightarrow{PQ}=2(-3)+2\cdot8+1\cdot2=-6+16+2=12$，$|\vec a|=\sqrt{4+4+1}=3$，故投影 $=12/3=4$ ✓。
+(5) 的算式核对：$\vec a\cdot\overrightarrow{PQ}=2(-3)+2\cdot8+1\cdot2=-6+16+2=12$，$|\vec a|=\sqrt{4+4+1}=3$，故投影 $=\dfrac{12}{3}=4$ ✓。
 
 (4) 需注意：与 $\overrightarrow{PQ}$ 平行的单位向量有**两个**，$\pm\frac{1}{\sqrt{77}}\{-3,8,2\}$；课件给出的是与 $\overrightarrow{PQ}$ 同向的那个。若题目问「单位向量」而不限定方向，两者都应写出。
 
@@ -196,7 +196,7 @@ $$
 \end{aligned}
 $$
 
-所以 $|\overrightarrow{AD}|=3\sqrt2$，与课件结论一致。也可直接用 $|AD|=2S/|BC|=12/(2\sqrt2)=3\sqrt2$ 核对。
+所以 $|\overrightarrow{AD}|=3\sqrt2$，与课件结论一致。也可直接用 $|AD|=2S/|BC|=\dfrac{12}{2\sqrt2}=3\sqrt2$ 核对。
 
 (2) 叉积核对：按分量展开，$\{-4,-8,-8\}$ 的模为 $\sqrt{16+64+64}=12$，故面积为 $6$ ✓；这也与 (3) 的 $S=\frac12|BC|\cdot|AD|=\frac12\cdot2\sqrt2\cdot3\sqrt2=6$ 相互印证。
 
@@ -293,9 +293,9 @@ $$
 
 **补充解答（验算与说明）**
 
-两条路径互相印证，结果一致，说明第 (1) 问算出的 $\theta$ 与直接用叉积算面积等价——这本身就是一次独立验算：由 $2/\sqrt7$ 得 $\sin\theta=\sqrt{3/7}$，乘 $\sqrt7\cdot1$ 恰为 $\sqrt3$ ✓。
+两条路径互相印证，结果一致，说明第 (1) 问算出的 $\theta$ 与直接用叉积算面积等价——这本身就是一次独立验算：由 $2/\sqrt7$ 得 $\sin\theta=\sqrt{\dfrac{3}{7}}$，乘 $\sqrt7\cdot1$ 恰为 $\sqrt3$ ✓。
 
-另可注意 $(\vec a+\vec b)\cdot(\vec a-\vec b)=|\vec a|^2-|\vec b|^2=2$ 与夹角无关，这是平方差公式在数量积中的对应形式；而两对角线的长度差 $|\vec a+\vec b|^2-|\vec a-\vec b|^2=4\vec a\cdot\vec b=6$，也印证了 $\vec a\cdot\vec b=3/2$。
+另可注意 $(\vec a+\vec b)\cdot(\vec a-\vec b)=|\vec a|^2-|\vec b|^2=2$ 与夹角无关，这是平方差公式在数量积中的对应形式；而两对角线的长度差 $|\vec a+\vec b|^2-|\vec a-\vec b|^2=4\vec a\cdot\vec b=6$，也印证了 $\vec a\cdot\vec b=\dfrac{3}{2}$。
 
 **边界提示**：若 $\vec a\cdot\vec b=|\vec a||\vec b|$（同向），则 $|\vec a-\vec b|=|\vec a|-|\vec b|$，平行四边形退化，面积为 $0$——本题 $\vec a\cdot\vec b$ 取到中间值，故面积非零。
 

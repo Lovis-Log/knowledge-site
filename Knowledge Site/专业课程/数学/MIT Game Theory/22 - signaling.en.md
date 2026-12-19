@@ -38,16 +38,16 @@ There are two layers to the conclusion. The first is possibility: in a world wit
 | 6:09 | Spence 1973 and the college wage premium |
 | 8:00 | Causal stories versus selection |
 | 13:34 | The formal model: type $t\in\lbrace l,h\rbrace$, education $e\in[0,1]$ |
-| 16:09 | Sender payoff $w-e^2/t$: type affects cost only, not the taste for wages |
+| 16:09 | Sender payoff $w-\dfrac{e^2}{t}$: type affects cost only, not the taste for wages |
 | 17:25 | Receiver payoff $-(w-t)^2$, so the optimal wage is the expected type |
 | 20:08 | An assessment is a strategy profile plus a belief system, written out |
 | 32:25 | Separating ($e_l\neq e_h$) versus pooling ($e_l=e_h$) |
 | 38:30 | Pooling: the on-path wage is pinned at $\mu$; off-path wages can only range over $[l,h]$ |
 | 41:43 | Building the step function: pay $l$ below $e^\ast$, pay $\mu$ at or above it |
 | 47:25 | Sender optimality reduces to a single deviation, $e=0$ |
-| 53:16 | The key condition $\mu-l\ge e^{\ast 2}/l$: the premium must cover the cost |
+| 53:16 | The key condition $\mu-l\ge \dfrac{e^{\ast 2}}{l}$: the premium must cover the cost |
 | 59:47 | In any separating equilibrium the low type must choose $e_l=0$ |
-| 1:09:08 | The high type's constraint $h-l\ge e_h^2/h$ and the low type's |
+| 1:09:08 | The high type's constraint $h-l\ge \dfrac{e_h^2}{h}$ and the low type's |
 | 1:15:10 | Indifference curves draw the feasible interval for $e_h$ |
 
 ## Why a degree might be a signal
@@ -107,7 +107,7 @@ $$
 u_S(e,w;t)=w-\frac{1}{t}e^{2}.
 $$
 
-Wages are good; schooling is costly, with marginal cost $2e/t$. The type sits in the denominator, so a larger $t$ means a smaller coefficient $1/t$ and a **lower marginal cost**. That is the formal version of "ability makes school cheaper".
+Wages are good; schooling is costly, with marginal cost $\dfrac{2e}{t}$. The type sits in the denominator, so a larger $t$ means a smaller coefficient $\dfrac{1}{t}$ and a **lower marginal cost**. That is the formal version of "ability makes school cheaper".
 
 Note that this is the mirror image of the previous lecture. There, the type affected how badly you wanted the outcome (keen students wanted the slot more) but not the cost of the essay. Here the type does not affect how much anyone wants a high wage — everybody does — only how costly schooling is. Ball suggests this fits labor markets better: almost everyone wants a higher wage, so that is not the dimension along which people differ.
 
@@ -281,7 +281,7 @@ $$
 l(h-l)\;\le\;e_h^{2}\;\le\;h(h-l).
 $$
 
-The two inequalities can hold at once only because of the **single-crossing** (Spence–Mirrlees) condition: the marginal cost of a unit of schooling is $2e/l$ for the low type and $2e/h$ for the high type, larger for the low type at every $e$, so the two indifference curves cross only once. In the inequalities the condition shows up as the different coefficients on the same $e_h$ — $\frac{1}{l}e_h^{2}$ for the low type, $\frac{1}{h}e_h^{2}$ for the high type — which is why the two bounds differ by $(h-l)^{2}>0$ and the interval is nonempty: every $e_h$ inside it separates the types.
+The two inequalities can hold at once only because of the **single-crossing** (Spence–Mirrlees) condition: the marginal cost of a unit of schooling is $\dfrac{2e}{l}$ for the low type and $\dfrac{2e}{h}$ for the high type, larger for the low type at every $e$, so the two indifference curves cross only once. In the inequalities the condition shows up as the different coefficients on the same $e_h$ — $\frac{1}{l}e_h^{2}$ for the low type, $\frac{1}{h}e_h^{2}$ for the high type — which is why the two bounds differ by $(h-l)^{2}>0$ and the interval is nonempty: every $e_h$ inside it separates the types.
 
 The constant on the right is $h$, not $\mu$: the separating premium is $h-l$, larger than the pooling premium $\mu-l$, because high education now **fully reveals** the high type and the market pays $h$.
 
@@ -322,7 +322,7 @@ $$
 
 This is an upward-opening parabola, and **higher curves mean higher utility** (same $e$, higher wage).
 
-Which type's curve is steeper? At the margin, how much extra wage is needed to compensate one more unit of schooling? The compensation rate is $2e/t$, which is smaller when $t$ is larger. So **the high type's indifference curves are flatter**. Intuition: someone who finds school easy needs only a little extra pay to stay two more years; someone who finds it hard needs a lot.
+Which type's curve is steeper? At the margin, how much extra wage is needed to compensate one more unit of schooling? The compensation rate is $\dfrac{2e}{t}$, which is smaller when $t$ is larger. So **the high type's indifference curves are flatter**. Intuition: someone who finds school easy needs only a little extra pay to stay two more years; someone who finds it hard needs a lot.
 
 Draw both types' curves through the point $(0,l)$. They meet only there, and to the right the high type's curve lies below the low type's, because it demands less compensation.
 
@@ -344,13 +344,13 @@ Supplementary: the figure takes $l=1$, $h=1.5$, $\pi=\tfrac12$, so $\mu=1.25$, $
 1. The skeleton of a signaling game is "informed player moves first, uninformed player sees only the action". Credibility requires the action's **cost to vary with type**; if everyone can afford it, a luxury good conveys nothing.
 2. Spence's model assumes education raises no productivity and is priced by type alone. Even in that extreme setting a degree can carry a positive return, because it is credible evidence about ability.
 3. The receiver's quadratic loss makes the optimal wage the **conditional expectation** of the type, collapsing the entire receiver side into one formula.
-4. In pooling, the threshold need only satisfy $\mu-l\ge e^{\ast 2}/l$: the premium must cover the low type's cost. Pooling equilibria therefore form a family, not a point.
+4. In pooling, the threshold need only satisfy $\mu-l\ge \dfrac{e^{\ast 2}}{l}$: the premium must cover the low type's cost. Pooling equilibria therefore form a family, not a point.
 5. In separation, the low type must choose $e_l=0$ (paying a cost to be identified as the worst type is never worth it), and $e_h$ is squeezed between $\sqrt{l(h-l)}$ and $\sqrt{h(h-l)}$: high enough that the low type will not follow, low enough that the high type will.
 6. The two kinds of equilibrium coexist, with $e^\ast<e_h$. Given the same technology, education can be a universal hurdle or a hurdle only a few clear, depending on which belief the market holds.
 
 ## Check your understanding
 
-**1. If schooling cost the same for both types (no $1/t$ in the payoff), would signaling still work?**
+**1. If schooling cost the same for both types (no $\dfrac{1}{t}$ in the payoff), would signaling still work?**
 
 No. With a cost $c(e)$ independent of type, the calculation "study $e$ for a higher wage" is identical for everyone: either both types want to go or neither does, and the choice cannot separate them. Separation needs a single-crossing condition — flatter indifference curves for the high type, so the two curves cross once — which is what creates an interval that only the high type is willing to clear. The luxury good and the peacock's tail share this feature: what is expensive is not the action but the action **for a particular kind of person**.
 
@@ -368,8 +368,8 @@ Then $\mu=h$, and the condition $e^{\ast 2}\le l(\mu-l)$ becomes $e^{\ast 2}\le 
 
 **5. Why is the low type's indifference curve steeper in the figure?**
 
-Differentiate $w=\bar u+e^{2}/t$ to get slope $2e/t$. Since $l<h$, we have $1/l>1/h$, so at any given point the low type's curve is steeper. The economic reading is the marginal compensation rate: one more unit of schooling requires a larger wage increase to keep the low type indifferent, because school hurts more. That slope gap is the geometric basis for separation — the curves touch only at $(0,l)$ and diverge to the right.
+Differentiate $w=\bar u+\dfrac{e^{2}}{t}$ to get slope $\dfrac{2e}{t}$. Since $l<h$, we have $\dfrac{1}{l}>\dfrac{1}{h}$, so at any given point the low type's curve is steeper. The economic reading is the marginal compensation rate: one more unit of schooling requires a larger wage increase to keep the low type indifferent, because school hurts more. That slope gap is the geometric basis for separation — the curves touch only at $(0,l)$ and diverge to the right.
 
 **6. Can this model speak to grade inflation or "the diploma is worth less"?**
 
-Within the model one can say something directional: if $\pi$ rises (more high types), $\mu$ rises, the pooling bound $\sqrt{l(\mu-l)}$ rises, and a higher threshold can still be sustained; conversely, if schooling becomes cheaper (higher $l$), the premium $\mu-l=\pi(h-l)$ shrinks at the same time; for the usual case $l>h/2$ (in the figure, $l=1$, $h=1.5$) the bound $\sqrt{l(\mu-l)}$ falls rather than rises, so the highest sustainable threshold drops and the diploma is less of a hurdle. But these comparative statics depend entirely on which parameter moves, and the model has no endogenous human capital and no feedback from diploma expansion to beliefs. Treat them as directional hints, not as a quantitative account of credential inflation.
+Within the model one can say something directional: if $\pi$ rises (more high types), $\mu$ rises, the pooling bound $\sqrt{l(\mu-l)}$ rises, and a higher threshold can still be sustained; conversely, if schooling becomes cheaper (higher $l$), the premium $\mu-l=\pi(h-l)$ shrinks at the same time; for the usual case $l>\dfrac{h}{2}$ (in the figure, $l=1$, $h=1.5$) the bound $\sqrt{l(\mu-l)}$ falls rather than rises, so the highest sustainable threshold drops and the diploma is less of a hurdle. But these comparative statics depend entirely on which parameter moves, and the model has no endogenous human capital and no feedback from diploma expansion to beliefs. Treat them as directional hints, not as a quantitative account of credential inflation.

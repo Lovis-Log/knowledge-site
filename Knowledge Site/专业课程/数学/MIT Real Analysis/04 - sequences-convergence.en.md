@@ -54,9 +54,9 @@ Geometrically, draw the interval $(a-\varepsilon,a+\varepsilon)$ around $a$. The
 
 ### $a_n=(-1)^n$ diverges
 
-The sequence jumps between $-1$ and $1$. No candidate $a$ can capture it: for $\varepsilon=1/2$, the interval around $a$ cannot contain both $-1$ and $1$, and both values recur in every long tail.
+The sequence jumps between $-1$ and $1$. No candidate $a$ can capture it: for $\varepsilon=\dfrac{1}{2}$, the interval around $a$ cannot contain both $-1$ and $1$, and both values recur in every long tail.
 
-Formally: suppose $a_n\to a$ and take $\varepsilon=1/2$, giving $N$. For even $n\ge N$, $|1-a|<1/2$; for odd $m\ge N$, $|-1-a|<1/2$. Then
+Formally: suppose $a_n\to a$ and take $\varepsilon=\dfrac{1}{2}$, giving $N$. For even $n\ge N$, $|1-a|<\dfrac{1}{2}$; for odd $m\ge N$, $|-1-a|<\dfrac{1}{2}$. Then
 
 $$
 2=|1-(-1)|\le|1-a|+|a-(-1)|<\frac12+\frac12=1,
@@ -64,15 +64,15 @@ $$
 
 a contradiction.
 
-### $a_n=1/n\to0$
+### $a_n=\dfrac{1}{n}\to0$
 
-Given $\varepsilon>0$, the Archimedean property provides $N\in\mathbb N$ with $N>1/\varepsilon$, i.e. $1/N<\varepsilon$. For $n\ge N$,
+Given $\varepsilon>0$, the Archimedean property provides $N\in\mathbb N$ with $N>\dfrac{1}{\varepsilon}$, i.e. $\dfrac{1}{N}<\varepsilon$. For $n\ge N$,
 
 $$
 \left|\frac1n-0\right|=\frac1n\le\frac1N<\varepsilon .
 $$
 
-So $1/n\to0$. This is the standard pattern: **build $N$ from the Archimedean property, then verify**.
+So $\dfrac{1}{n}\to0$. This is the standard pattern: **build $N$ from the Archimedean property, then verify**.
 
 ### $0.999\ldots=1$
 
@@ -82,7 +82,7 @@ $$
 a_n=\underbrace{0.999\ldots9}_{n\text{ nines}}=1-10^{-n}.
 $$
 
-Given $\varepsilon>0$, choose $N$ with $1/N<\varepsilon$. For $n\ge N$,
+Given $\varepsilon>0$, choose $N$ with $\dfrac{1}{N}<\varepsilon$. For $n\ge N$,
 
 $$
 |a_n-1|=10^{-n}\le\frac1n\le\frac1N<\varepsilon .
@@ -127,7 +127,7 @@ Suppose $a_n\to a$ and $b_n\to b$. Then
 1. $ca_n\to ca$ for $c\in\mathbb R$;
 2. $a_n+b_n\to a+b$;
 3. $a_nb_n\to ab$;
-4. if all $a_n\ne0$ and $a\ne0$, then $1/a_n\to1/a$.
+4. if all $a_n\ne0$ and $a\ne0$, then $\dfrac{1}{a_n}\to1/a$.
 
 The lecture writes (1) and (2) as formal proofs and gives detailed outlines for (3) and (4).
 
@@ -145,7 +145,7 @@ The key move: **convert the given $\varepsilon$ into the accuracy you need**, $\
 
 ### (2) Sums
 
-Given $\varepsilon>0$. Since $a_n\to a$ there is $N_a$ with $|a_n-a|<\varepsilon/2$ for $n\ge N_a$; since $b_n\to b$ there is $N_b$ with $|b_n-b|<\varepsilon/2$ for $n\ge N_b$.
+Given $\varepsilon>0$. Since $a_n\to a$ there is $N_a$ with $|a_n-a|<\dfrac{\varepsilon}{2}$ for $n\ge N_a$; since $b_n\to b$ there is $N_b$ with $|b_n-b|<\dfrac{\varepsilon}{2}$ for $n\ge N_b$.
 
 Set $N=\max\{N_a,N_b\}$. For $n\ge N$ both inequalities hold, so
 
@@ -199,7 +199,7 @@ The denominators $C+1$ and $|b|+1$ rather than $C$ and $|b|$ avoid division by z
 
 ### (4) Reciprocals: the denominator stays away from zero
 
-We want $1/a_n\to1/a$. First put over a common denominator:
+We want $\dfrac{1}{a_n}\to1/a$. First put over a common denominator:
 
 $$
 \left|\frac1{a_n}-\frac1a\right|
@@ -209,7 +209,7 @@ $$
 
 The numerator tends to $0$; the danger is the denominator, since a small $|a_n|$ inflates the quotient. So we must show that **eventually $|a_n|$ is not small**.
 
-Since $a\ne0$, $|a|/2>0$. Because $a_n\to a$, there is $N_1$ with
+Since $a\ne0$, $\dfrac{|a|}{2}>0$. Because $a_n\to a$, there is $N_1$ with
 
 $$
 |a_n-a|<\frac{|a|}{2}\quad (n\ge N_1).
@@ -226,7 +226,7 @@ Thus for $n\ge N_1$,
 $$
 \left|\frac1{a_n}-\frac1a\right|
 =\frac{|a_n-a|}{|a_n|\,|a|}
-<\frac{|a_n-a|}{(|a|/2)\cdot|a|}
+<\frac{|a_n-a|}{(\frac{|a|}{2})\cdot|a|}
 =\frac{2|a_n-a|}{|a|^2}.
 $$
 
@@ -236,9 +236,9 @@ $$
 \left|\frac1{a_n}-\frac1a\right|<\varepsilon .
 $$
 
-Hence $1/a_n\to1/a$.
+Hence $\dfrac{1}{a_n}\to1/a$.
 
-The core fact is one sentence: **a nonzero limit eventually pushes the sequence at least $|a|/2$ away from zero**. Every division argument rests on it. The two hypotheses also do different jobs: $a_n\ne0$ for all $n$ only makes each $1/a_n$ meaningful, whereas the bound actually used, $|a_n|>|a|/2$, is only eventual and comes from $a\ne0$.
+The core fact is one sentence: **a nonzero limit eventually pushes the sequence at least $\dfrac{|a|}{2}$ away from zero**. Every division argument rests on it. The two hypotheses also do different jobs: $a_n\ne0$ for all $n$ only makes each $\dfrac{1}{a_n}$ meaningful, whereas the bound actually used, $|a_n|>\dfrac{|a|}{2}$, is only eventual and comes from $a\ne0$.
 
 ## Subsequences
 
@@ -284,7 +284,7 @@ Note that a single convergent subsequence does **not** imply convergence of the 
 - $a_n\to a$ means: $\forall\varepsilon>0\ \exists N\ \forall n\ge N$, $|a_n-a|<\varepsilon$; $N$ may depend on $\varepsilon$, not on $n$.
 - Convergence constrains only the tail; finitely many exceptions are irrelevant, and the limit need not be a term.
 - Convergent implies bounded; bounded does not imply convergent.
-- Limit laws: scale $\varepsilon$ by $|c|$; split $\varepsilon/2$ and take the maximum threshold for sums; insert $ab_n$ and use boundedness for products; use $|a_n|>|a|/2$ for reciprocals.
+- Limit laws: scale $\varepsilon$ by $|c|$; split $\dfrac{\varepsilon}{2}$ and take the maximum threshold for sums; insert $ab_n$ and use boundedness for products; use $|a_n|>\dfrac{|a|}{2}$ for reciprocals.
 - A subsequence comes from a strictly increasing index map; it preserves order and never repeats.
 - Convergence is equivalent to every subsequence converging to the same limit; two different subsequential limits prove divergence.
 
@@ -296,7 +296,7 @@ Reference answer: Fix $\varepsilon$, choose one threshold $N$, and then require 
 
 **2. Prove from the definition that $a_n=\dfrac{2n+1}{n}\to2$.**
 
-Reference answer: Simplify first: $|a_n-2|=\left|\frac{2n+1-2n}{n}\right|=\frac1n$. Given $\varepsilon>0$, the Archimedean property gives $N\in\mathbb N$ with $N>1/\varepsilon$. For $n\ge N$, $|a_n-2|=\frac1n\le\frac1N<\varepsilon$. Hence $a_n\to2$.
+Reference answer: Simplify first: $|a_n-2|=\left|\frac{2n+1-2n}{n}\right|=\frac1n$. Given $\varepsilon>0$, the Archimedean property gives $N\in\mathbb N$ with $N>\dfrac{1}{\varepsilon}$. For $n\ge N$, $|a_n-2|=\frac1n\le\frac1N<\varepsilon$. Hence $a_n\to2$.
 
 **3. Why must the boundedness proof split the sequence into the first $N_0-1$ terms and the tail? What does using only $\varepsilon=1$ miss?**
 
@@ -304,7 +304,7 @@ Reference answer: Taking $\varepsilon=1$ yields $|a_n|<|a|+1$ only for $n\ge N_0
 
 **4. In the product proof, why insert $ab_n$, and why prove boundedness of $(a_n)$ first?**
 
-Reference answer: Directly estimating $|a_nb_n-ab|$ leaves two varying factors that cannot be separated. Inserting $ab_n$ splits it into $a_n(b_n-b)+b(a_n-a)$: the first piece has only $b_n-b$ varying, the second only $a_n-a$ varying, with $b$ constant. Controlling the first piece requires replacing $|a_n|$ by a constant $C$, which is exactly what boundedness supplies. Without it the bound for the first piece would itself vary with $n$ and could not be made uniformly less than $\varepsilon/2$.
+Reference answer: Directly estimating $|a_nb_n-ab|$ leaves two varying factors that cannot be separated. Inserting $ab_n$ splits it into $a_n(b_n-b)+b(a_n-a)$: the first piece has only $b_n-b$ varying, the second only $a_n-a$ varying, with $b$ constant. Controlling the first piece requires replacing $|a_n|$ by a constant $C$, which is exactly what boundedness supplies. Without it the bound for the first piece would itself vary with $n$ and could not be made uniformly less than $\dfrac{\varepsilon}{2}$.
 
 **5. If two subsequences converge to different limits, does the original sequence converge? Conversely, does one convergent subsequence imply convergence?**
 

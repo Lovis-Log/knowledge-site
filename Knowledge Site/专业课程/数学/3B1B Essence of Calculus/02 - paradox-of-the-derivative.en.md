@@ -28,7 +28,7 @@ The answer: it is not a ratio but the number a family of ratios approaches. That
 | 1:07 | The central example: 100 metres in 10 seconds, speeding up then slowing |
 | 3:26 | The paradox: speed at a single instant is meaningless |
 | 4:37 | What a speedometer does: measure the distance from 3.00 s to 3.01 s |
-| 5:31 | $ds/dt$ is rise over run on the zoomed-in graph |
+| 5:31 | $\dfrac{ds}{dt}$ is rise over run on the zoomed-in graph |
 | 8:17 | As the two points close in, the secant's slope approaches the tangent's |
 | 9:30 | The healthier reading: the best constant approximation nearby |
 | 10:38 | Working one out: the derivative of $t^3$ at $t=2$ |
@@ -72,17 +72,17 @@ $$
 v \approx \frac{ds}{dt}.
 $$
 
-On the graph this has a clean geometric reading. Zoom in near $t = 3$: $dt$ is a small step right (time is horizontal), $ds$ is the resulting change in height (distance is vertical). So $ds/dt$ is **the slope between two very close points on the graph** — rise over run.
+On the graph this has a clean geometric reading. Zoom in near $t = 3$: $dt$ is a small step right (time is horizontal), $ds$ is the resulting change in height (distance is vertical). So $\dfrac{ds}{dt}$ is **the slope between two very close points on the graph** — rise over run.
 
-Nothing is special about $t = 3$. The same computation works at every moment, so $ds/dt$ is itself a function: hand it a $t$, it returns the speed there.
+Nothing is special about $t = 3$. The same computation works at every moment, so $\dfrac{ds}{dt}$ is itself a function: hand it a $t$, it returns the speed there.
 
 That is exactly what the computer did when it drew the bump. Pick $dt = 0.01$; for every $t$ between 0 and 10, compute $s(t+dt) - s(t)$ and divide by $dt$. Feed it any distance curve and it hands back the corresponding velocity curve.
 
 ## From secant to tangent
 
-So far $ds/dt$ is only an approximation. What is the real derivative?
+So far $\dfrac{ds}{dt}$ is only an approximation. What is the real derivative?
 
-For a specific $dt$, $ds/dt$ is the slope of a line through two distinct points on the graph — a **secant**. As $dt$ shrinks, the two points slide together and the secant pivots. It pivots toward one definite direction, where it just grazes the curve: the **tangent**.
+For a specific $dt$, $\dfrac{ds}{dt}$ is the slope of a line through two distinct points on the graph — a **secant**. As $dt$ shrinks, the two points slide together and the secant pivots. It pivots toward one definite direction, where it just grazes the curve: the **tangent**.
 
 So the honest-to-goodness mathematical derivative is not the slope between two nearby points. It is **the slope of the tangent at a single point**.
 
@@ -98,7 +98,7 @@ The step is easy to misread in three ways, each worth ruling out:
 2. **Not "substitute 0 for $dt$."** That makes the denominator zero and the expression meaningless.
 3. **Not "pick a very small $dt$ and you're done."** $dt = 0.01$ gives an approximation, not the derivative. The derivative is the **target** of the approximation, not any stop along the way.
 
-So how is it defined? As the limit of $ds/dt$ as $dt \to 0$. That phrasing is clever precisely because it never arrives at $dt = 0$: it says only that as $dt$ gets smaller, the ratio gets closer to some number, and that number is named the derivative.
+So how is it defined? As the limit of $\dfrac{ds}{dt}$ as $dt \to 0$. That phrasing is clever precisely because it never arrives at $dt = 0$: it says only that as $dt$ gets smaller, the ratio gets closer to some number, and that number is named the derivative.
 
 That is how the paradox is dodged — **it flirts with the paradox without ever touching it**.
 
@@ -181,8 +181,8 @@ So the car has always been moving, just extremely slowly. Treating its motion as
 ## What this lecture establishes
 
 - "Instantaneous speed" is contradictory on its face: speed needs two moments, an instant has one.
-- A speedometer dodges the paradox by measuring distance over a short interval and forming $ds/dt$.
-- Geometrically, $ds/dt$ is the slope of a secant; as $dt \to 0$ the secant becomes the tangent, and the derivative is the tangent's slope.
+- A speedometer dodges the paradox by measuring distance over a short interval and forming $\dfrac{ds}{dt}$.
+- Geometrically, $\dfrac{ds}{dt}$ is the slope of a secant; as $dt \to 0$ the secant becomes the tangent, and the derivative is the tangent's slope.
 - The derivative is not a ratio of infinitesimals, not a substitution of 0, and not the approximation from some small $dt$ — it is the limit of the ratio.
 - The safer reading: the derivative is the best constant approximation to the rate of change near that point.
 - $(t^3)' = 3t^2$; terms carrying $dt$ vanish under the limit, which is why the limit makes computation easier.
@@ -192,7 +192,7 @@ So the car has always been moving, just extremely slowly. Treating its motion as
 
 **1. Why is "instantaneous speed" contradictory, and how does the derivative avoid the contradiction?**
 
-Answer: speed is defined as change in distance divided by change in time, which needs two moments; "instantaneous" supplies only one, so the interval has zero length and the ratio is undefined. The derivative never defines speed at an instant. It considers a family of average speeds $ds/dt$ over ever-shorter intervals and asks what that ratio approaches as the interval contracts. Every member of the family has $dt \neq 0$; only the limit is taken, so "displacement over zero time" is never computed.
+Answer: speed is defined as change in distance divided by change in time, which needs two moments; "instantaneous" supplies only one, so the interval has zero length and the ratio is undefined. The derivative never defines speed at an instant. It considers a family of average speeds $\dfrac{ds}{dt}$ over ever-shorter intervals and asks what that ratio approaches as the interval contracts. Every member of the family has $dt \neq 0$; only the limit is taken, so "displacement over zero time" is never computed.
 
 **2. When computing the derivative of $t^3$ at $t=2$, why do $6\,dt$ and $dt^2$ disappear? Is that "ignoring error"?**
 
@@ -208,4 +208,4 @@ Answer: the derivative is the best constant approximation nearby, not the actual
 
 **5. Why does taking the limit make the computation simpler rather than harder?**
 
-Answer: at a fixed $dt$, the expression for $ds/dt$ keeps every order — $12 + 6dt + dt^2$ — because each term contributes. After the limit, every term containing a positive power of $dt$ vanishes, leaving only the $dt$-independent part. The limit collapses the infinitely many possible choices of $dt$ into a single definite number, and legally discards whatever varied with $dt$. That is why every derivative formula later in the series can be written in such compact form.
+Answer: at a fixed $dt$, the expression for $\dfrac{ds}{dt}$ keeps every order — $12 + 6dt + dt^2$ — because each term contributes. After the limit, every term containing a positive power of $dt$ vanishes, leaving only the $dt$-independent part. The limit collapses the infinitely many possible choices of $dt$ into a single definite number, and legally discards whatever varied with $dt$. That is why every derivative formula later in the series can be written in such compact form.

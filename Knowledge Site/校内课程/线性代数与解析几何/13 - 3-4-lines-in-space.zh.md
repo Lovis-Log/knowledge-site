@@ -490,7 +490,7 @@ $$
 
 求这两条直线的公垂线 $L$ 的方程。
 
-![两异面直线的公垂线 L 与两张辅助平面 π₁、π₂](</course-materials/campus-linear-algebra-analytic-geometry/figures/common-perpendicular.jpg>)
+![两异面直线的公垂线 L 与两张辅助平面 π₁、π₂](</course-materials/campus-linear-algebra-analytic-geometry/figures/common-perpendicular.webp>)
 
 **思路** 公垂线 $L$ 与 $L_1$、$L_2$ 都垂直，所以 $L$ 的方向向量同时垂直于两条直线的方向向量，可直接用外积求出。但只知道方向还不够，$L$ 上一个点也不知道，无法立即写点向式方程。于是把 $L$ 看成两张平面的交线：$L_1$ 与 $L$ 张成平面 $\pi_1$，$L_2$ 与 $L$ 张成平面 $\pi_2$，$L=\pi_1\cap\pi_2$。这两张平面都经过 $L$，且分别包含已知直线，平面上的已知点可以直接使用。求 $\pi_1$ 的法向量时，它要同时垂直于 $L_1$ 的方向与 $L$ 的方向，仍用外积。
 

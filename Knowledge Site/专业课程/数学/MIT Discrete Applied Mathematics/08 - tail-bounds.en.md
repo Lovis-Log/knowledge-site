@@ -22,8 +22,8 @@ A tail bound answers: **how likely is a random variable to be far from its expec
 
 | Information used | Tool | Tail decay |
 | --- | --- | --- |
-| Non-negativity and expectation | Markov | $1/C$ |
-| Expectation and variance | Chebyshev | $1/C^2$ |
+| Non-negativity and expectation | Markov | $\dfrac{1}{C}$ |
+| Expectation and variance | Chebyshev | $\dfrac{1}{C^2}$ |
 | Independent, identically distributed | Weak law | probability $\to0$ |
 | Mutual independence, all moments | Chernoff (next lecture) | exponential |
 
@@ -75,7 +75,7 @@ and dividing by $C$ completes the proof. $\square$
 
 **Only in dropping the second term.** If $X$ can be negative, $\mathbb E[X\mid X<C]$ may be negative, and discarding it is no longer a lower bound.
 
-Counterexample: let $X=1$ and $X=-1$ each with probability $1/2$, so $\mathbb E[X]=0$. With $C=1$,
+Counterexample: let $X=1$ and $X=-1$ each with probability $\dfrac{1}{2}$, so $\mathbb E[X]=0$. With $C=1$,
 
 $$
 \mathbb P(X\ge1)=\tfrac12>0=\frac{\mathbb E[X]}{C}.
@@ -91,7 +91,7 @@ $$
 \mathbb P\big(X\ge C'\,\mathbb E[X]\big)\le\frac{1}{C'}.
 $$
 
-The most quoted case is $C'=2$: a non-negative variable exceeds twice its expectation with probability at most $1/2$.
+The most quoted case is $C'=2$: a non-negative variable exceeds twice its expectation with probability at most $\dfrac{1}{2}$.
 
 ### The height example
 
@@ -144,11 +144,11 @@ $$
 \mathbb P\big(|X-\mathbb E[X]|\ge c\sigma(X)\big)\le\frac{1}{c^2}.
 $$
 
-For $c=2$: the probability of straying two standard deviations is at most $1/4$.
+For $c=2$: the probability of straying two standard deviations is at most $\dfrac{1}{4}$.
 
 ### The second height example
 
-Male height has standard deviation about $2.7$ inches, so the probability of exceeding $69+2\times2.7=74.4$ inches (about $6$ feet $2.4$ inches), or symmetrically falling below, is at most $1/4$.
+Male height has standard deviation about $2.7$ inches, so the probability of exceeding $69+2\times2.7=74.4$ inches (about $6$ feet $2.4$ inches), or symmetrically falling below, is at most $\dfrac{1}{4}$.
 
 Still loose, but no longer absurd — nothing like the $11$-foot-$6$ answer. More information yields tighter bounds, the theme of the lecture.
 
@@ -236,15 +236,15 @@ By the weak law, for large $n$ the average gain per round approaches $-0.0142$ w
 
 ## Failure probability of randomized algorithms
 
-Suppose a randomized algorithm $\mathcal A$ returns the correct answer with probability $2/3$ and an incorrect one with probability $1/3$. How many repetitions are needed to make the error rate acceptable?
+Suppose a randomized algorithm $\mathcal A$ returns the correct answer with probability $\dfrac{2}{3}$ and an incorrect one with probability $\dfrac{1}{3}$. How many repetitions are needed to make the error rate acceptable?
 
-Let $X_i\in\{0,1\}$ indicate a correct run, so $\mathbb E[X_i]=2/3$. Take a majority vote, i.e. check whether the average $S_n$ falls below $1/2$. Failure implies
+Let $X_i\in\{0,1\}$ indicate a correct run, so $\mathbb E[X_i]=\dfrac{2}{3}$. Take a majority vote, i.e. check whether the average $S_n$ falls below $\dfrac{1}{2}$. Failure implies
 
 $$
 \Big|S_n-\tfrac23\Big|\ge\tfrac16 .
 $$
 
-Choose $\varepsilon=1/9<\tfrac16$; then the failure event is contained in $\{|S_n-\tfrac23|\ge\varepsilon\}$, so a bound on the larger event bounds the failure probability. Since
+Choose $\varepsilon=\dfrac{1}{9}<\tfrac16$; then the failure event is contained in $\{|S_n-\tfrac23|\ge\varepsilon\}$, so a bound on the larger event bounds the failure probability. Since
 
 $$
 \operatorname{Var}(X_i)=\tfrac23\cdot\tfrac13=\tfrac29 ,
@@ -253,14 +253,14 @@ $$
 Chebyshev gives
 
 $$
-\mathbb P(\text{failure})\le\frac{2/9}{n\cdot(1/9)^2}=\frac{2/9}{n/81}=\frac{18}{n}.
+\mathbb P(\text{failure})\le\frac{\frac{2}{9}}{n\cdot(\frac{1}{9})^2}=\frac{\frac{2}{9}}{\frac{n}{81}}=\frac{18}{n}.
 $$
 
-To push the failure probability below $10^{-10}$ requires $n\approx1.8\times10^{11}$ repetitions — impractical. This bottleneck motivates the Chernoff bound of the next lecture, which achieves the same target with $n=O(\log(1/\delta))$.
+To push the failure probability below $10^{-10}$ requires $n\approx1.8\times10^{11}$ repetitions — impractical. This bottleneck motivates the Chernoff bound of the next lecture, which achieves the same target with $n=O(\log(\dfrac{1}{\delta}))$.
 
 ### A concrete setting: primality testing
 
-Cryptography needs to decide whether a large integer $q$ is prime. The best algorithms are randomized and answer correctly with probability $2/3$. Mistaking a composite for a prime can break the scheme and leak sensitive data, so failure probabilities of $10^{-10}$ or even $10^{-30}$ are wanted.
+Cryptography needs to decide whether a large integer $q$ is prime. The best algorithms are randomized and answer correctly with probability $\dfrac{2}{3}$. Mistaking a composite for a prime can break the scheme and leak sensitive data, so failure probabilities of $10^{-10}$ or even $10^{-30}$ are wanted.
 
 Chebyshev demands $10^{10}$ to $10^{30}$ repetitions, which is hopeless; Chernoff reduces the count to a logarithmic factor, making randomized primality testing practical.
 
@@ -287,10 +287,10 @@ $$
 Then for $0<\delta<1$,
 
 $$
-\mathbb P\big(|X-\mu|\ge\delta\mu\big)\le2e^{-\mu\delta^2/3}.
+\mathbb P\big(|X-\mu|\ge\delta\mu\big)\le2e^{-\frac{\mu\delta^2}{3}}.
 $$
 
-The right side decays exponentially in $\mu$ (hence in $n$), not polynomially like $1/n$. The proof is the subject of the next lecture.
+The right side decays exponentially in $\mu$ (hence in $n$), not polynomially like $\dfrac{1}{n}$. The proof is the subject of the next lecture.
 
 ## The probabilistic method
 
@@ -344,10 +344,10 @@ One checks all progressions with common difference $b=1,2,3$. Proving that $1,\d
 **Theorem.** For every $k\ge2$,
 
 $$
-W(k)\ge\sqrt{k-1}\cdot2^{(k-1)/2}.
+W(k)\ge\sqrt{k-1}\cdot2^{\frac{k-1}{2}}.
 $$
 
-**Proof.** Take $n<\sqrt{k-1}\cdot2^{(k-1)/2}$ and colour $[n]$ independently and uniformly red or blue. Let $X$ count monochromatic $k$-term progressions.
+**Proof.** Take $n<\sqrt{k-1}\cdot2^{\frac{k-1}{2}}$ and colour $[n]$ independently and uniformly red or blue. Let $X$ count monochromatic $k$-term progressions.
 
 For a fixed progression $Q_{a,b}$, let $I_{a,b}$ indicate that it is monochromatic. The first element may have either colour and the other $k-1$ must match it:
 
@@ -367,7 +367,7 @@ $$
 \mathbb E[X]\le\frac{n^2}{k-1}\cdot\frac{1}{2^{k-1}}.
 $$
 
-For $n<\sqrt{k-1}\cdot2^{(k-1)/2}$,
+For $n<\sqrt{k-1}\cdot2^{\frac{k-1}{2}}$,
 
 $$
 \mathbb E[X]<\frac{(k-1)2^{k-1}}{k-1}\cdot\frac{1}{2^{k-1}}=1 .
@@ -380,24 +380,24 @@ The remarkable feature: **we never learn what that colouring looks like, only th
 ## What this lecture establishes
 
 - Markov: for $X\ge0$, $\mathbb P(X\ge C)\le\mathbb E[X]/C$; non-negativity is used to drop the second term.
-- Chebyshev: $\mathbb P(|X-\mathbb E X|\ge C)\le\operatorname{Var}(X)/C^2$; squaring creates a non-negative variable.
+- Chebyshev: $\mathbb P(|X-\mathbb E X|\ge C)\le\dfrac{\operatorname{Var}(X)}{C^2}$; squaring creates a non-negative variable.
 - Weak law: with i.i.d. finite-variance variables, the sample mean converges in probability to the expectation; independence is used to add variances.
-- Quantitatively $n\ge\sigma^2/(\delta\varepsilon^2)$: a $k$-fold accuracy gain costs $k^2$ times the samples.
+- Quantitatively $n\ge\dfrac{\sigma^2}{\delta\varepsilon^2}$: a $k$-fold accuracy gain costs $k^2$ times the samples.
 - Negative-expectation games ruin the player in the long run.
-- Repeating a randomized algorithm $n$ times, Chebyshev gives an $O(1/n)$ failure rate — insufficient in practice.
+- Repeating a randomized algorithm $n$ times, Chebyshev gives an $O(\dfrac{1}{n})$ failure rate — insufficient in practice.
 - Probabilistic method: if $X\ge0$ is integer-valued with $\mathbb E[X]<1$, some outcome has $X=0$.
-- van der Waerden: $W(k)\ge\sqrt{k-1}\,2^{(k-1)/2}$, proved by random colouring.
+- van der Waerden: $W(k)\ge\sqrt{k-1}\,2^{\frac{k-1}{2}}$, proved by random colouring.
 
 ## Comprehension check
 
 **1. Where does the proof of Markov's inequality use non-negativity? Give a counterexample showing the inequality fails without it.**
 
-Reference answer: After the total-expectation split $\mathbb E[X]=\mathbb E[X\mid X\ge C]\mathbb P(X\ge C)+\mathbb E[X\mid X<C]\mathbb P(X<C)$, the first term is at least $C\mathbb P(X\ge C)$ and the second is discarded — discarding is only a lowering step when the second term is non-negative, which requires $X\ge0$. Without non-negativity the inequality $\mathbb E[X]\ge C\mathbb P(X\ge C)$ can fail. Counterexample: $\mathbb P(X=1)=\mathbb P(X=-1)=1/2$, so $\mathbb E[X]=0$; with $C=1$, $\mathbb P(X\ge1)=1/2$ while $\mathbb E[X]/C=0$.
+Reference answer: After the total-expectation split $\mathbb E[X]=\mathbb E[X\mid X\ge C]\mathbb P(X\ge C)+\mathbb E[X\mid X<C]\mathbb P(X<C)$, the first term is at least $C\mathbb P(X\ge C)$ and the second is discarded — discarding is only a lowering step when the second term is non-negative, which requires $X\ge0$. Without non-negativity the inequality $\mathbb E[X]\ge C\mathbb P(X\ge C)$ can fail. Counterexample: $\mathbb P(X=1)=\mathbb P(X=-1)=\dfrac{1}{2}$, so $\mathbb E[X]=0$; with $C=1$, $\mathbb P(X\ge1)=\dfrac{1}{2}$ while $\mathbb E[X]/C=0$.
 
 **2. Write out the proof of Chebyshev: what is the event equivalence, what is the new variable, and why may Markov be applied?**
 
 Reference answer: The events $\{|X-\mathbb E X|\ge C\}$ and $\{(X-\mathbb E X)^2\ge C^2\}$ are identical, hence have equal probability. Set $Y=(X-\mathbb E X)^2$, which is a square and therefore non-negative, so Markov applies. Applying Markov to $Y$ at threshold $C^2$,
-$\mathbb P(Y\ge C^2)\le\mathbb E[Y]/C^2=\operatorname{Var}(X)/C^2$.
+$\mathbb P(Y\ge C^2)\le\mathbb E[Y]/C^2=\dfrac{\operatorname{Var}(X)}{C^2}$.
 The left side is the original event, completing the proof.
 
 **3. Where does the proof of the weak law use independence? Why is pairwise independence enough?**
@@ -406,11 +406,11 @@ Reference answer: Independence is used only in $\operatorname{Var}(\sum_iX_i)=\s
 $\operatorname{Var}(\sum_iX_i)=\sum_i\operatorname{Var}(X_i)+2\sum_{i<j}\operatorname{Cov}(X_i,X_j)$,
 and pairwise independence makes every covariance zero, so variances still add. Triple or higher-order independence is never used.
 
-**4. Use Chebyshev to bound the failure probability of majority vote over $n$ runs of a $2/3$-correct algorithm, and compute the $n$ needed for $10^{-10}$.**
+**4. Use Chebyshev to bound the failure probability of majority vote over $n$ runs of a $\dfrac{2}{3}$-correct algorithm, and compute the $n$ needed for $10^{-10}$.**
 
-Reference answer: Let $X_i$ indicate a correct run, so $\operatorname{Var}(X_i)=\frac23\cdot\frac13=\frac29$. Majority vote fails when $S_n<1/2$, i.e. $|S_n-\frac23|>1/6$. Taking $\varepsilon=\frac19$, the failure event lies inside $\{|S_n-\frac23|\ge\frac19\}$, so Chebyshev gives
-$\mathbb P(\text{failure})\le\frac{2/9}{n\cdot(1/81)}=\frac{18}{n}$.
-Requiring $18/n\le10^{-10}$ gives $n\ge1.8\times10^{11}$ — impractical.
+Reference answer: Let $X_i$ indicate a correct run, so $\operatorname{Var}(X_i)=\frac23\cdot\frac13=\frac29$. Majority vote fails when $S_n<\dfrac{1}{2}$, i.e. $|S_n-\frac23|>\dfrac{1}{6}$. Taking $\varepsilon=\frac19$, the failure event lies inside $\{|S_n-\frac23|\ge\frac19\}$, so Chebyshev gives
+$\mathbb P(\text{failure})\le\frac{\dfrac{2}{9}}{n\cdot(\dfrac{1}{81})}=\frac{18}{n}$.
+Requiring $\dfrac{18}{n}\le10^{-10}$ gives $n\ge1.8\times10^{11}$ — impractical.
 
 **5. Prove the probabilistic-method lemma: if $X\ge0$ is integer-valued and $\mathbb E[X]<1$, then $\mathbb P(X=0)>0$.**
 
@@ -420,7 +420,7 @@ Hence $\mathbb P(X=0)\ge1-\mathbb E[X]>0$. Intuitively, if $X=0$ were almost imp
 
 **6. Prove the van der Waerden lower bound by random colouring, showing each step of the expectation computation.**
 
-Reference answer: Take $n<\sqrt{k-1}\,2^{(k-1)/2}$ and colour each integer independently red or blue with probability $1/2$. Let $X$ count monochromatic $k$-term progressions. For a fixed progression, the first term has $2$ colour choices and the remaining $k-1$ must match, so the monochromatic probability is $2/2^k=2^{-(k-1)}$. The number of progressions inside $[n]$ is at most $n\cdot\frac{n}{k-1}$ (at most $n$ starting points, at most $n/(k-1)$ common differences). Linearity of expectation gives
+Reference answer: Take $n<\sqrt{k-1}\,2^{\frac{k-1}{2}}$ and colour each integer independently red or blue with probability $\dfrac{1}{2}$. Let $X$ count monochromatic $k$-term progressions. For a fixed progression, the first term has $2$ colour choices and the remaining $k-1$ must match, so the monochromatic probability is $\dfrac{2}{2^k}=2^{-(k-1)}$. The number of progressions inside $[n]$ is at most $n\cdot\frac{n}{k-1}$ (at most $n$ starting points, at most $\dfrac{n}{k-1}$ common differences). Linearity of expectation gives
 $\mathbb E[X]\le\frac{n^2}{k-1}2^{-(k-1)}<\frac{(k-1)2^{k-1}}{k-1}2^{-(k-1)}=1$.
 The lemma then guarantees a colouring with $X=0$, i.e. no monochromatic $k$-term progression, so $W(k)>n$.
 

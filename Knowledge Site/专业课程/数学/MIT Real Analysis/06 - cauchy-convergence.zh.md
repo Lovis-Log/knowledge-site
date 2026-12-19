@@ -68,7 +68,7 @@ $$
 
 **定理。** 在 $\mathbb R$ 中，数列收敛当且仅当它是柯西数列。
 
-「收敛 ⇒ 柯西」容易：若 $x_n\to x$，给定 $\varepsilon>0$，取 $N$ 使 $n\ge N$ 时 $|x_n-x|<\varepsilon/2$。则 $n,m\ge N$ 时
+「收敛 ⇒ 柯西」容易：若 $x_n\to x$，给定 $\varepsilon>0$，取 $N$ 使 $n\ge N$ 时 $|x_n-x|<\dfrac{\varepsilon}{2}$。则 $n,m\ge N$ 时
 
 $$
 |x_n-x_m|\le|x_n-x|+|x-x_m|<\frac\varepsilon2+\frac\varepsilon2=\varepsilon .
@@ -84,8 +84,8 @@ $$
 
 现在证明整条数列也收敛到 $x$。给定 $\varepsilon>0$。
 
-- 由柯西性，存在 $N_1$，使 $n,m\ge N_1$ 时 $|x_n-x_m|<\varepsilon/2$。
-- 由子列收敛，存在 $N_2$，使 $k\ge N_2$ 时 $|x_{n_k}-x|<\varepsilon/2$。
+- 由柯西性，存在 $N_1$，使 $n,m\ge N_1$ 时 $|x_n-x_m|<\dfrac{\varepsilon}{2}$。
+- 由子列收敛，存在 $N_2$，使 $k\ge N_2$ 时 $|x_{n_k}-x|<\dfrac{\varepsilon}{2}$。
 
 取 $k\ge N_2$ 使 $n_k\ge N_1$（这样的 $k$ 存在，因为 $n_k$ 严格递增趋于无穷）。令 $N=\max\{N_1,n_k\}$。当 $n\ge N$ 时，
 
@@ -233,7 +233,7 @@ $$
 
 $T$ 就是压缩映射，牛顿迭代收敛到唯一的零点。
 
-「好的初值」由此有了精确含义：起点附近 $|ff''|/(f')^2$ 要小。但课程也提醒，牛顿法本身只保证「在一个压缩区域内」收敛，还必须另外论证迭代不会跑出这个区域——这一步定理并不自动提供。
+「好的初值」由此有了精确含义：起点附近 $\dfrac{|ff''|}{(f')^2}$ 要小。但课程也提醒，牛顿法本身只保证「在一个压缩区域内」收敛，还必须另外论证迭代不会跑出这个区域——这一步定理并不自动提供。
 
 ## Bolzano–Weierstrass 定理
 
@@ -275,7 +275,7 @@ $$
 f(x_n)\to S .
 $$
 
-（取 $\varepsilon=1/n$：因 $S-1/n$ 不是上界，存在 $x_n$ 使 $f(x_n)>S-1/n$；若 $S=+\infty$，改为取 $x_n$ 使 $f(x_n)>n$ 即可。）
+（取 $\varepsilon=\dfrac{1}{n}$：因 $S-\dfrac{1}{n}$ 不是上界，存在 $x_n$ 使 $f(x_n)>S-\dfrac{1}{n}$；若 $S=+\infty$，改为取 $x_n$ 使 $f(x_n)>n$ 即可。）
 
 因为 $a\le x_n\le b$，$(x_n)$ 有界。由 Bolzano–Weierstrass 定理，存在子列 $x_{n_k}\to X$。由于 $[a,b]$ 是闭区间，$X\in[a,b]$（极限保持非严格不等式：$a\le x_{n_k}\le b$ 推出 $a\le X\le b$）。
 
@@ -295,7 +295,7 @@ $$
 - 在 $\mathbb R$ 中柯西 ⇔ 收敛；证明借助 Bolzano–Weierstrass 定理。
 - 压缩映射：同一个 $c<1$ 控制所有点对；至多一个不动点，因为 $(1-c)|x-y|\le0$。
 - 迭代序列满足 $|a_m-a_n|\le\dfrac{c^n}{1-c}|a_1-a_0|$，故为柯西列；由此得到不动点存在。
-- 牛顿法把 $f(x)=0$ 化成 $T(x)=x-f(x)/f'(x)$ 的不动点问题。若 $f'$ 在闭区间 $I$ 上不为零、$T(I)\subseteq I$，且 $|T'|\le c<1$，则从 $I$ 内出发的迭代收敛到该区间内唯一的零点。
+- 牛顿法把 $f(x)=0$ 化成 $T(x)=x-\dfrac{f(x)}{f'(x)}$ 的不动点问题。若 $f'$ 在闭区间 $I$ 上不为零、$T(I)\subseteq I$，且 $|T'|\le c<1$，则从 $I$ 内出发的迭代收敛到该区间内唯一的零点。
 - 连续 ⇔ 可与数列极限交换；由此推出闭区间上连续函数取得最值。
 
 ## 理解检验

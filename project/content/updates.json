@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-12-19",
+    "version": "1.14.1",
+    "features": [
+      {
+        "zh": "大幅优化首页与站内配图加载速度，切换深浅色与中英文时首页配图即时更新；修复投稿邮箱等非按钮元素的悬停样式，提升手机端选词高亮与批注打开流畅度。",
+        "en": "Significantly sped up homepage and in-article image loading, made homepage screenshots switch immediately with theme and language, refined hover styles on non-button elements, and improved mobile highlight and annotation responsiveness."
+      },
+      {
+        "zh": "站内数学分式统一采用清晰水平分数线并优化行内大运算符排版；校内课程作业返回直接回到作业目录；代码块批注图标就近排在对应行旁；文章配图灯箱新增手机双指缩放、指针中心滚轮缩放与点击空白退出。",
+        "en": "Standardized math fractions to horizontal bars with roomier inline large operators, returned homework chapters directly to the homework contents tab, aligned code-block annotation icons beside the annotated lines, and added pinch zoom, cursor-centered wheel zoom, and tap-outside-to-close to the image viewer."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-19",
     "version": "1.14.0",
     "features": [
       {

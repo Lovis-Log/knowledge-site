@@ -68,7 +68,7 @@ The device is identical to "convergent implies bounded" from Lecture 4: **fix a 
 
 **Theorem.** In $\mathbb R$, a sequence converges if and only if it is Cauchy.
 
-"Convergent ⇒ Cauchy" is easy: if $x_n\to x$, given $\varepsilon>0$ choose $N$ with $|x_n-x|<\varepsilon/2$ for $n\ge N$. Then for $n,m\ge N$,
+"Convergent ⇒ Cauchy" is easy: if $x_n\to x$, given $\varepsilon>0$ choose $N$ with $|x_n-x|<\dfrac{\varepsilon}{2}$ for $n\ge N$. Then for $n,m\ge N$,
 
 $$
 |x_n-x_m|\le|x_n-x|+|x-x_m|<\frac\varepsilon2+\frac\varepsilon2=\varepsilon .
@@ -84,8 +84,8 @@ By the previous theorem it is bounded. By Bolzano–Weierstrass there is a subse
 
 We show the whole sequence converges to $x$. Given $\varepsilon>0$:
 
-- Cauchy gives $N_1$ with $|x_n-x_m|<\varepsilon/2$ for $n,m\ge N_1$.
-- Subsequence convergence gives $N_2$ with $|x_{n_k}-x|<\varepsilon/2$ for $k\ge N_2$.
+- Cauchy gives $N_1$ with $|x_n-x_m|<\dfrac{\varepsilon}{2}$ for $n,m\ge N_1$.
+- Subsequence convergence gives $N_2$ with $|x_{n_k}-x|<\dfrac{\varepsilon}{2}$ for $k\ge N_2$.
 
 Choose $k\ge N_2$ with $n_k\ge N_1$ (possible since $n_k$ strictly increases to infinity). Let $N=\max\{N_1,n_k\}$. For $n\ge N$,
 
@@ -233,7 +233,7 @@ $$
 
 then $T$ is a contraction on that interval. If it is a closed interval $I$ on which $f'$ is nonzero and $T(I)\subseteq I$, Newton’s iteration from any point in $I$ converges to the unique zero in $I$.
 
-A "good initial guess" now has a precise meaning: near the starting point, $|ff''|/(f')^2$ must be small. But the lecture warns that Newton's method only guarantees convergence inside a contracting region; one must also argue that the iterates never leave it, which the theorem alone does not supply.
+A "good initial guess" now has a precise meaning: near the starting point, $\dfrac{|ff''|}{(f')^2}$ must be small. But the lecture warns that Newton's method only guarantees convergence inside a contracting region; one must also argue that the iterates never leave it, which the theorem alone does not supply.
 
 ## The Bolzano–Weierstrass theorem
 
@@ -275,7 +275,7 @@ $$
 f(x_n)\to S .
 $$
 
-(Take $\varepsilon=1/n$: since $S-1/n$ is not an upper bound, some $x_n$ has $f(x_n)>S-1/n$; if $S=+\infty$, take $x_n$ with $f(x_n)>n$ instead.)
+(Take $\varepsilon=\dfrac{1}{n}$: since $S-\dfrac{1}{n}$ is not an upper bound, some $x_n$ has $f(x_n)>S-\dfrac{1}{n}$; if $S=+\infty$, take $x_n$ with $f(x_n)>n$ instead.)
 
 Because $a\le x_n\le b$, the sequence $(x_n)$ is bounded. Bolzano–Weierstrass gives a subsequence $x_{n_k}\to X$. Since $[a,b]$ is closed, $X\in[a,b]$ (limits preserve non-strict inequalities: $a\le x_{n_k}\le b$ gives $a\le X\le b$).
 
@@ -295,7 +295,7 @@ Thus $S$ is a finite real number attained by $f$: the supremum is a maximum. The
 - In $\mathbb R$, Cauchy ⇔ convergent, via Bolzano–Weierstrass.
 - A contraction uses one $c<1$ for all pairs; it has at most one fixed point since $(1-c)|x-y|\le0$.
 - The iteration satisfies $|a_m-a_n|\le\dfrac{c^n}{1-c}|a_1-a_0|$, hence is Cauchy, yielding existence of a fixed point.
-- Newton's method turns $f(x)=0$ into the fixed-point equation $T(x)=x-f/f'$, contracting when $\left|T'\right|=\left|\dfrac{ff''}{(f')^2}\right|\le c<1$ on the interval.
+- Newton's method turns $f(x)=0$ into the fixed-point equation $T(x)=x-\dfrac{f}{f'}$, contracting when $\left|T'\right|=\left|\dfrac{ff''}{(f')^2}\right|\le c<1$ on the interval.
 - Continuity ⇔ limits may pass through $f$; hence a continuous function on a closed interval attains its extrema.
 
 ## Comprehension check

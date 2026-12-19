@@ -102,7 +102,7 @@ $$
 
 一个周期内，$\omega t+\varphi$ 从 $\varphi$ 单调增到 $\varphi+2\pi$，每个值只取一次，所以物体经历的运动状态各不相同、不会重复；同一周期内找不到 $x$、$v$、$a$ 三者全同的两个时刻。两个相同的运动状态之间的相位差必为 $2\pi$ 的整数倍。
 
-![](/course-materials/campus-basic-physics/figures/06-01.png)
+![](/course-materials/campus-basic-physics/figures/06-01.webp)
 
 从图中可直接读出：$x$ 取极值时 $v=0$、$|a|$ 最大；$x=0$ 时 $|v|$ 最大、$a=0$。三条曲线的"错位"就是相位差。
 
@@ -141,7 +141,7 @@ $$
 a=-A\omega^2\cos(\omega t+\varphi)=A\omega^2\cos(\omega t+\varphi+\pi)
 $$
 
-所以 $v$ 比 $x$ 超前 $\pi/2$，$a$ 比 $x$ 超前 $\pi$，即 $a$ 与 $x$ 反相。
+所以 $v$ 比 $x$ 超前 $\dfrac{\pi}{2}$，$a$ 比 $x$ 超前 $\pi$，即 $a$ 与 $x$ 反相。
 
 > 注意"超前"的基准：这里比较的是**同一个**振动的三个量，各自写成标准余弦后比相位。若比较两个振动的同一物理量，则按 $\varphi_2-\varphi_1$ 定谁超前。
 
@@ -169,10 +169,10 @@ $$
 
 | $x_0$ | $v_0$ | 象限 | $\varphi$ 范围 |
 |---|---|---|---|
-| $>0$ | $>0$ | 第四象限 | $-\pi/2<\varphi<0$ |
-| $<0$ | $>0$ | 第三象限 | $-\pi<\varphi<-\pi/2$ |
-| $<0$ | $<0$ | 第二象限 | $\pi/2<\varphi<\pi$ |
-| $>0$ | $<0$ | 第一象限 | $0<\varphi<\pi/2$ |
+| $>0$ | $>0$ | 第四象限 | $-\dfrac{\pi}{2}<\varphi<0$ |
+| $<0$ | $>0$ | 第三象限 | $-\pi<\varphi<-\dfrac{\pi}{2}$ |
+| $<0$ | $<0$ | 第二象限 | $\dfrac{\pi}{2}<\varphi<\pi$ |
+| $>0$ | $<0$ | 第一象限 | $0<\varphi<\dfrac{\pi}{2}$ |
 
 判据来源就是 $x_0=A\cos\varphi$（定 $\cos\varphi$ 的符号）与 $v_0=-A\omega\sin\varphi$（定 $\sin\varphi$ 的符号，注意那个负号）。四个象限之所以"反着来"，正是 $v_0$ 表达式里的负号造成的。
 
@@ -219,7 +219,7 @@ $$
 
 例：单摆的小角度摆动为简谐运动，求其固有角频率。
 
-![](/course-materials/campus-basic-physics/figures/06-02.png)
+![](/course-materials/campus-basic-physics/figures/06-02.webp)
 
 解：摆球受重力 $mg$ 与绳张力。张力沿绳、对悬点 $o$ 不产生力矩，所以只有重力矩起作用。取悬点 $o$ 为轴，重力沿切向的分量为 $f_\tau=-mg\sin\theta$，故
 
@@ -259,7 +259,7 @@ $$
 
 例：如图系统初始时平衡静止。若给物体一个向下的初速度 $v_0$，证明物体作简谐振动，并写出振动方程。设 $v_0=1.2\ \text{m/s}$，$m=2\ \text{kg}$，$M=1\ \text{kg}$，$k=60\ \text{N/m}$。
 
-![](/course-materials/campus-basic-physics/figures/06-03.png)
+![](/course-materials/campus-basic-physics/figures/06-03.webp)
 
 解：设平衡位置 $o$ 时弹簧伸长 $l_0$，此时
 
@@ -303,7 +303,7 @@ $$
 \frac{\mathrm{d}^2x}{\mathrm{d}t^2}+\frac{k}{m+\frac{1}{2}M}x=0
 $$
 
-这是简谐振动方程。滑轮转动惯量在绳的位移坐标中等效为 $J/R^2=M/2$，故等效质量为 $m+M/2$。
+这是简谐振动方程。滑轮转动惯量在绳的位移坐标中等效为 $\dfrac{J}{R^2}=\dfrac{M}{2}$，故等效质量为 $m+\dfrac{M}{2}$。
 
 $$
 \omega=\sqrt{\frac{k}{m+\frac{1}{2}M}}
@@ -324,7 +324,7 @@ $$
 x_0=A\cos\varphi=0,\qquad v_0=-A\omega\sin\varphi>0
 $$
 
-由第一式 $\cos\varphi=0$，$\varphi=\pm\pi/2$；由第二式 $\sin\varphi<0$，取 $\varphi=-\pi/2$。振动方程为
+由第一式 $\cos\varphi=0$，$\varphi=\pm\dfrac{\pi}{2}$；由第二式 $\sin\varphi<0$，取 $\varphi=-\dfrac{\pi}{2}$。振动方程为
 
 $$
 x=0.24\cos\left(4.9t-\frac{\pi}{2}\right)\ \text{m}
@@ -336,7 +336,7 @@ $$
 
 例：边长为 $l$ 的方木块浮于水中静止时，没入水中部分的高度为 $h$。若将木块下压后放手让其运动，试证明当忽略水的阻力时，木块作谐振动。
 
-![浮块振动](/course-materials/campus-basic-physics/figures/06-04.png)
+![浮块振动](/course-materials/campus-basic-physics/figures/06-04.webp)
 
 解：以水面为原点、竖直向下为 $x$ 轴正方向。平衡时浮力与重力平衡：
 
@@ -426,7 +426,7 @@ $$
 - $x=0$（平衡位置）：$|v|=A\omega$ 最大，$E_p=0$，$E_k=E$ 最大，全部能量以动能形式出现；
 - 其他位置：动能与势能按 $\sin^2$、$\cos^2$ 互补，此消彼长。
 
-一个周期内的平均值（$\overline{\sin^2}=\overline{\cos^2}=1/2$）：
+一个周期内的平均值（$\overline{\sin^2}=\overline{\cos^2}=\dfrac{1}{2}$）：
 
 $$
 \overline{E_k}=\overline{E_p}=\frac{1}{4}kA^2=\frac{E}{2}
@@ -511,20 +511,20 @@ $$
 \varphi=-45^\circ=-\frac{\pi}{4}
 $$
 
-解 (2)：正向最大位移对应相位 $0$（矢量转到 $x$ 轴正向）。从 $-\pi/4$ 转到 $0$，转过
+解 (2)：正向最大位移对应相位 $0$（矢量转到 $x$ 轴正向）。从 $-\dfrac{\pi}{4}$ 转到 $0$，转过
 
 $$
 \Delta\varphi=\frac{\pi}{4}
 $$
 
 $$
-t=\frac{\Delta\varphi}{\omega}=\frac{\pi/4}{10}=\frac{\pi}{40}\approx0.079\ \text{s}
+t=\frac{\Delta\varphi}{\omega}=\frac{\frac{\pi}{4}}{10}=\frac{\pi}{40}\approx0.079\ \text{s}
 $$
 
-解 (3)：平衡位置 $x=0$ 对应相位 $\pi/2$ 或 $3\pi/2$。第一次到达的是 $\pi/2$（此时速度为负，正越过平衡位置向负方向），从 $-\pi/4$ 转到 $\pi/2$ 转过 $3\pi/4$：
+解 (3)：平衡位置 $x=0$ 对应相位 $\dfrac{\pi}{2}$ 或 $\dfrac{3\pi}{2}$。第一次到达的是 $\dfrac{\pi}{2}$（此时速度为负，正越过平衡位置向负方向），从 $-\dfrac{\pi}{4}$ 转到 $\dfrac{\pi}{2}$ 转过 $\dfrac{3\pi}{4}$：
 
 $$
-t=\frac{3\pi/4}{10}=\frac{3\pi}{40}\approx0.236\ \text{s}
+t=\frac{\frac{3\pi}{4}}{10}=\frac{3\pi}{40}\approx0.236\ \text{s}
 $$
 
 用旋转矢量法，这类"从某状态到某状态要多久"的问题就是算夹角除以 $\omega$，不需要解三角方程。注意夹角一律取"沿逆时针方向、从初矢量转到末矢量"的那个角，且只取小于 $2\pi$ 的最小正角。
@@ -537,9 +537,9 @@ $$
 
 1. 简谐振动的判据是 $a=-\omega^2x$（或 $\ddot x+\omega^2x=0$），不只是"看起来像正弦"。
 2. $\omega$ 由系统参数决定（弹簧振子 $\sqrt{k/m}$、单摆 $\sqrt{g/l}$），$A$、$\varphi$ 由初始条件决定。两者不能混。
-3. $v$ 比 $x$ 超前 $\pi/2$，$a$ 比 $x$ 超前 $\pi$；同相为 $2k\pi$，反相为 $(2k+1)\pi$。
+3. $v$ 比 $x$ 超前 $\dfrac{\pi}{2}$，$a$ 比 $x$ 超前 $\pi$；同相为 $2k\pi$，反相为 $(2k+1)\pi$。
 4. 由 $x_0$、$v_0$ 定 $\varphi$ 时，$\arctan$ 只给候选值，必须用符号定象限（$v_0$ 的表达式带负号，象限要"反着"判）。
-5. 总能量 $E=\frac12kA^2=\frac12m\omega^2A^2$ 守恒；动能、势能一个周期内平均值各为 $E/2$。
+5. 总能量 $E=\frac12kA^2=\frac12m\omega^2A^2$ 守恒；动能、势能一个周期内平均值各为 $\dfrac{E}{2}$。
 6. 旋转矢量把相位变成角度：投影是位移，夹角是相位差，转一圈是一个周期。
 
 **易错点**：

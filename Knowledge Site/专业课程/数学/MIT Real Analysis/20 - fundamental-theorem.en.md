@@ -35,7 +35,7 @@ The lecture then extends the integral to two "illegal" situations — unbounded 
 | 35:46 | Corollary: $\left|\int_a^b f\right|\le\int_a^b|f|$ |
 | 40:27 | Fundamental theorem, version 1, with proof |
 | 53:38 | Version 2 (proof in the notes) |
-| 56:19 | Example: $\int_0^1x^2\,dx=1/3$ |
+| 56:19 | Example: $\int_0^1x^2\,dx=\dfrac{1}{3}$ |
 | 58:49 | Improper integrals with unbounded intervals |
 | 1:06:47 | $\int_1^\infty \frac{dx}{x^2}=1$ |
 | 1:10:15 | $\int_1^\infty \frac{dx}{x}$ diverges |
@@ -289,7 +289,7 @@ $$
 \int_0^1 x^2\,dx .
 $$
 
-Take $F(x)=x^3/3$, so $F'=x^2$ and $x^2$ is continuous, hence integrable. Version 2 gives
+Take $F(x)=\dfrac{x^3}{3}$, so $F'=x^2$ and $x^2$ is continuous, hence integrable. Version 2 gives
 
 $$
 \int_0^1 x^2\,dx=F(1)-F(0)=\frac13-0=\frac13 .
@@ -323,13 +323,13 @@ $$
 \int_1^\infty\frac{dx}{x^2}.
 $$
 
-Take $F(x)=-1/x$, so $F'=1/x^2$. For finite $b$,
+Take $F(x)=-\dfrac{1}{x}$, so $F'=\dfrac{1}{x^2}$. For finite $b$,
 
 $$
 \int_1^b\frac{dx}{x^2}=F(b)-F(1)=-\frac1b+1 .
 $$
 
-As $b\to\infty$, $-1/b\to0$, so
+As $b\to\infty$, $-\dfrac{1}{b}\to0$, so
 
 $$
 \int_1^\infty\frac{dx}{x^2}=1 .
@@ -349,7 +349,7 @@ $$
 \int_1^b\frac{dx}{x}=\log b-\log1=\log b\to\infty .
 $$
 
-Divergent. Both functions tend to $0$, but $1/x^2$ decays fast enough and $1/x$ does not — the same boundary that recurs in series tests.
+Divergent. Both functions tend to $0$, but $\dfrac{1}{x^2}$ decays fast enough and $\dfrac{1}{x}$ does not — the same boundary that recurs in series tests.
 
 ### Type 2: unbounded function
 
@@ -397,7 +397,7 @@ $$
 \int_a^1\frac{dx}{x}=\log1-\log a=-\log a\to+\infty .
 $$
 
-Divergent. The singularity of $1/\sqrt x$ is mild; the singularity of $1/x$ is too strong.
+Divergent. The singularity of $1/\sqrt x$ is mild; the singularity of $\dfrac{1}{x}$ is too strong.
 
 ## Arc length
 
@@ -429,14 +429,14 @@ Adding all these small pieces gives the integral. It is still only a definition;
 - $\left|\int_a^b f\right|\le\int_a^b|f|$.
 - Version 1: $F(x)=\int_a^x f$ is differentiable with $F'=f$, proved by squeezing.
 - Version 2: if $F'=f$ and $f$ is integrable, then $\int_a^b f=F(b)-F(a)$, proved by the mean value theorem and a telescoping sum.
-- Improper integrals are limits, for unbounded intervals or unbounded functions: $\int_1^\infty x^{-2}=1$, $\int_1^\infty x^{-1}$ diverges, $\int_0^1 x^{-1/2}=2$, $\int_0^1 x^{-1}$ diverges.
+- Improper integrals are limits, for unbounded intervals or unbounded functions: $\int_1^\infty x^{-2}=1$, $\int_1^\infty x^{-1}$ diverges, $\int_0^1 x^{-\frac{1}{2}}=2$, $\int_0^1 x^{-1}$ diverges.
 - Arc length is $\int_a^b\sqrt{f'^2+g'^2}\,ds$.
 
 ## Comprehension check
 
 **1. Prove that $f+g$ is integrable with $\int(f+g)=\int f+\int g$. Why is $\sup(f+g)\le\sup f+\sup g$ usually strict?**
 
-Reference answer: Given $\varepsilon>0$, choose a partition $P$ making both $U(f,P)-L(f,P)<\varepsilon/2$ and $U(g,P)-L(g,P)<\varepsilon/2$ (take partitions for each function, then their common refinement). On every subinterval $\sup(f+g)\le\sup f+\sup g$ and $\inf(f+g)\ge\inf f+\inf g$, so $U(f+g,P)-L(f+g,P)\le[U(f,P)-L(f,P)]+[U(g,P)-L(g,P)]<\varepsilon$, and the criterion gives integrability. The equality follows by squeezing: $L(f,P)+L(g,P)\le L(f+g,P)\le U(f+g,P)\le U(f,P)+U(g,P)$, then taking suprema and infima. The supremum inequality is usually strict: if $g=-f$, then $f+g\equiv0$ and $\sup(f+g)=0$, while $\sup f+\sup g$ can be positive because $f$ takes both signs on the interval.
+Reference answer: Given $\varepsilon>0$, choose a partition $P$ making both $U(f,P)-L(f,P)<\dfrac{\varepsilon}{2}$ and $U(g,P)-L(g,P)<\dfrac{\varepsilon}{2}$ (take partitions for each function, then their common refinement). On every subinterval $\sup(f+g)\le\sup f+\sup g$ and $\inf(f+g)\ge\inf f+\inf g$, so $U(f+g,P)-L(f+g,P)\le[U(f,P)-L(f,P)]+[U(g,P)-L(g,P)]<\varepsilon$, and the criterion gives integrability. The equality follows by squeezing: $L(f,P)+L(g,P)\le L(f+g,P)\le U(f+g,P)\le U(f,P)+U(g,P)$, then taking suprema and infima. The supremum inequality is usually strict: if $g=-f$, then $f+g\equiv0$ and $\sup(f+g)=0$, while $\sup f+\sup g$ can be positive because $f$ takes both signs on the interval.
 
 **2. Prove that integrability on $[a,b]$ implies integrability on $[a,c]$. What role does refinement play?**
 
@@ -462,7 +462,7 @@ Reference answer: For any partition $P$, the mean value theorem on each subinter
 
 **6. Determine convergence of $\int_1^\infty x^{-2}\,dx$ and $\int_1^\infty x^{-1}\,dx$, and explain the difference.**
 
-Reference answer: $\int_1^b x^{-2}\,dx=[-1/x]_1^b=1-1/b\to1$, convergent; $\int_1^b x^{-1}\,dx=[\log x]_1^b=\log b\to\infty$, divergent. Both integrands tend to $0$; the difference is speed. The tail area of $x^{-2}$ decays like $1/b$ and has finite total; the logarithm grows without bound, slowly but surely. In partition language, $x^{-1}$ contributes roughly $1/k$ on the unit interval far out, and the harmonic series $\sum1/k$ diverges — the integral and the series draw the same boundary.
+Reference answer: $\int_1^b x^{-2}\,dx=[-\dfrac{1}{x}]_1^b=1-\dfrac{1}{b}\to1$, convergent; $\int_1^b x^{-1}\,dx=[\log x]_1^b=\log b\to\infty$, divergent. Both integrands tend to $0$; the difference is speed. The tail area of $x^{-2}$ decays like $\dfrac{1}{b}$ and has finite total; the logarithm grows without bound, slowly but surely. In partition language, $x^{-1}$ contributes roughly $1/k$ on the unit interval far out, and the harmonic series $\dfrac{\sum1}{k}$ diverges — the integral and the series draw the same boundary.
 
 ## Relation to neighbouring lectures
 

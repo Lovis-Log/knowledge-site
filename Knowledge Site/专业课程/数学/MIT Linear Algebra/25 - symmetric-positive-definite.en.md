@@ -140,7 +140,7 @@ The "good matrix" condition becomes $A^H=A$ (a Hermitian matrix), which again gi
 
 This is special to symmetric matrices: **the number of positive pivots equals the number of positive eigenvalues**.
 
-It does not say pivots equal eigenvalues. For a $2\times2$ matrix the pivots are $a$ and $\det A/a$, while the eigenvalues are roots of a quadratic and usually irrational.
+It does not say pivots equal eigenvalues. For a $2\times2$ matrix the pivots are $a$ and $\dfrac{\det A}{a}$, while the eigenvalues are roots of a quadratic and usually irrational.
 
 The practical value: finding fifty eigenvalues of a $50\times50$ matrix numerically is slow and unstable, while elimination for pivots is fast and stable. Knowing the sign counts, you can also shift by $7I$, count pivots again, and learn how many eigenvalues lie above and below 7.
 
@@ -183,7 +183,7 @@ $$
 The pivots:
 
 - the first pivot is $5$;
-- the second follows from "pivot product equals determinant": $\det A=10-9=1$, so the second pivot is $1/5$.
+- the second follows from "pivot product equals determinant": $\det A=10-9=1$, so the second pivot is $\dfrac{1}{5}$.
 
 Both pivots are positive, so both eigenvalues are positive. Check:
 
@@ -236,7 +236,7 @@ Reference answer: Let $Ax=\lambda x$ with $x\ne0$, allowing complex $\lambda$ an
 
 **2. Find the pivots of $A=\begin{bmatrix}2&2\\2&5\end{bmatrix}$ and decide whether it is positive definite.**
 
-Reference answer: The first pivot is $2$. Since $\det A=2\cdot5-2\cdot2=6$ and the product of pivots equals the determinant, the second pivot is $6/2=3$. Both pivots are positive, so $A$ is positive definite. The leading principal minors confirm it: $2>0$ and $6>0$. The eigenvalues solve $\lambda^2-7\lambda+6=0$, giving $1$ and $6$, both positive.
+Reference answer: The first pivot is $2$. Since $\det A=2\cdot5-2\cdot2=6$ and the product of pivots equals the determinant, the second pivot is $\dfrac{6}{2}=3$. Both pivots are positive, so $A$ is positive definite. The leading principal minors confirm it: $2>0$ and $6>0$. The eigenvalues solve $\lambda^2-7\lambda+6=0$, giving $1$ and $6$, both positive.
 
 **3. In the projection form of the spectral theorem, what is the coefficient of each projection?**
 

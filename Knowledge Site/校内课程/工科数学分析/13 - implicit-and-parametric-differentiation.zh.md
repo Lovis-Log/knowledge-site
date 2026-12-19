@@ -282,7 +282,7 @@ $$\frac{\mathrm dy}{\mathrm dt}=\frac{4A}{\pi R^2}.$$
 
 结果可以用微元法直接验证：在极短时间 $\mathrm dt$ 内，水面上升 $\mathrm dy$，增加的体积近似为一层薄圆柱，$A\,\mathrm dt\approx\pi r^2\,\mathrm dy$，故 $\dfrac{\mathrm dy}{\mathrm dt}=\dfrac{A}{\pi r^2}$。当 $y=\frac h2$ 时 $r=\frac R2$，$\pi r^2=\frac{\pi R^2}{4}$，同样得到 $\dfrac{4A}{\pi R^2}$。
 
-这个结果说明：水位越低，水面越大，上升越慢；水位到一半时水面半径只剩 $R/2$，上升速度是初始时刻（若从空容器开始）的四倍。
+这个结果说明：水位越低，水面越大，上升越慢；水位到一半时水面半径只剩 $\dfrac{R}{2}$，上升速度是初始时刻（若从空容器开始）的四倍。
 
 ## 课堂小结
 

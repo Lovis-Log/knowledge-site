@@ -22,7 +22,7 @@ The lecture spends its first ten minutes closing three loose ends.
 
 ### Is the inverse of a positive definite matrix positive definite?
 
-Yes. Eigenvalues give the shortest proof: if $A$ has eigenvalues $\lambda_1,\dots,\lambda_n>0$, then $A^{-1}$ has eigenvalues $1/\lambda_1,\dots,1/\lambda_n$, still positive. The inverse is symmetric, so it is positive definite.
+Yes. Eigenvalues give the shortest proof: if $A$ has eigenvalues $\lambda_1,\dots,\lambda_n>0$, then $A^{-1}$ has eigenvalues $\dfrac{1}{\lambda_1},\dots,\dfrac{1}{\lambda_n}$, still positive. The inverse is symmetric, so it is positive definite.
 
 ### Is the sum of two positive definite matrices positive definite?
 

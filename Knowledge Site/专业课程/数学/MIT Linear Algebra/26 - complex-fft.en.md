@@ -113,10 +113,10 @@ The diagonal entries of a Hermitian matrix must be real: transposition leaves th
 Let
 
 $$
-W=e^{2\pi i/n}
+W=e^{\frac{2\pi i}{n}}
 $$
 
-an $n$-th root of unity on the unit circle at angle $2\pi/n$. The $(i,j)$ entry of the $n\times n$ Fourier matrix, with $i,j$ from 0 to $n-1$, is
+an $n$-th root of unity on the unit circle at angle $\dfrac{2\pi}{n}$. The $(i,j)$ entry of the $n\times n$ Fourier matrix, with $i,j$ from 0 to $n-1$, is
 
 $$
 (F_n)_{ij}=W^{ij}
@@ -129,7 +129,7 @@ The exponent is the row index times the column index.
 For $n=4$,
 
 $$
-W=e^{2\pi i/4}=e^{i\pi/2}=i
+W=e^{\frac{2\pi i}{4}}=e^{\frac{i\pi}{2}}=i
 $$
 
 so
@@ -211,7 +211,7 @@ $$
 W_{64}^2=W_{32}
 $$
 
-because doubling the angle $2\pi/64$ gives $2\pi/32$. Hence $F_{64}$ factors as
+because doubling the angle $\dfrac{2\pi}{64}$ gives $\dfrac{2\pi}{32}$. Hence $F_{64}$ factors as
 
 $$
 F_{64}=
@@ -240,7 +240,7 @@ $$
 
 Break each $F_{32}$ the same way, producing four $F_{16}$ plus a size-32 permutation and fix-up. Continue down to size 1.
 
-There are $\log_2 64=6$ levels. Each level costs $n/2$ multiplications in its fix-up, so the total is
+There are $\log_2 64=6$ levels. Each level costs $\dfrac{n}{2}$ multiplications in its fix-up, so the total is
 
 $$
 \frac n2\log_2 n
@@ -259,7 +259,7 @@ About a 200-fold speedup. That is why the FFT changed entire industries.
 
 - Complex length uses $z^Hz$; the inner product is $y^Hx$; conjugation is mandatory.
 - Symmetry generalizes to Hermitian ($A=A^H$), orthogonality to unitary ($Q^HQ=I$).
-- The Fourier matrix is $(F_n)_{ij}=W^{ij}$ with $W=e^{2\pi i/n}$.
+- The Fourier matrix is $(F_n)_{ij}=W^{ij}$ with $W=e^{\frac{2\pi i}{n}}$.
 - Its columns are orthogonal with squared length $n$, and $F_n^{-1}=\frac1nF_n^H$.
 - The FFT uses $W_{2n}^2=W_n$ to recurse, cutting $n^2$ to $\frac n2\log_2 n$.
 
@@ -279,7 +279,7 @@ Reference answer: The squared length is $\bar z^Tz=|z_1|^2+|z_2|^2+|z_3|^2$. Ter
 
 **2. Write $F_4$ and verify that columns 2 and 3 are orthogonal, remembering the conjugate.**
 
-Reference answer: With $W=e^{2\pi i/4}=i$,
+Reference answer: With $W=e^{\frac{2\pi i}{4}}=i$,
 $$
 F_4=\begin{bmatrix}1&1&1&1\\1&i&-1&-i\\1&-1&1&-1\\1&-i&-1&i\end{bmatrix}.
 $$
@@ -295,11 +295,11 @@ Reference answer: Hermitian means $A=A^H$, i.e. $a_{ij}=\overline{a_{ji}}$. Sett
 
 **4. In the factorization of $F_{64}$, which factor carries most of the work?**
 
-Reference answer: The diagonal correction matrix $D=\operatorname{diag}(1,W,\dots,W^{31})$, which costs $32=n/2$ multiplications. The permutation $P$ only reorders entries and costs no multiplications, $I$ and $-D$ cost only cheap additions, and the two $F_{32}$ blocks are handled recursively. Each level spends $n/2$ multiplications and there are $\log_2 n$ levels, giving $\frac n2\log_2 n$ overall.
+Reference answer: The diagonal correction matrix $D=\operatorname{diag}(1,W,\dots,W^{31})$, which costs $32=\dfrac{n}{2}$ multiplications. The permutation $P$ only reorders entries and costs no multiplications, $I$ and $-D$ cost only cheap additions, and the two $F_{32}$ blocks are handled recursively. Each level spends $\dfrac{n}{2}$ multiplications and there are $\log_2 n$ levels, giving $\frac n2\log_2 n$ overall.
 
 **5. For $n=1024$, how many times faster is the FFT than direct multiplication?**
 
-Reference answer: Direct multiplication costs $n^2=1024^2=1{,}048{,}576$ multiplications; the FFT costs $\frac n2\log_2 n=512\times10=5120$. The ratio is $1{,}048{,}576/5120=204.8$, about 200 times faster. The FFT is not an approximation — it is an exact factorization that reorders the same multiplications so that repeated work is eliminated.
+Reference answer: Direct multiplication costs $n^2=1024^2=1{,}048{,}576$ multiplications; the FFT costs $\frac n2\log_2 n=512\times10=5120$. The ratio is $\dfrac{1{,}048{,}576}{5120}=204.8$, about 200 times faster. The FFT is not an approximation — it is an exact factorization that reorders the same multiplications so that repeated work is eliminated.
 
 ## How this connects
 

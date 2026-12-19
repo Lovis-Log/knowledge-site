@@ -260,7 +260,7 @@ Reference answer: A subspace must contain the zero vector. Take any $\mathbf{v}\
 
 **5. For $A=\begin{bmatrix}1&3\\2&3\\4&1\end{bmatrix}$, explain why its column space is a plane rather than all of $R^3$.**
 
-Reference answer: $A$ has only two columns, $\mathbf{c}_1=[1,2,4]^T$ and $\mathbf{c}_2=[3,3,1]^T$, and they are not multiples of each other (the ratios $3,\ 3/2,\ 1/4$ differ), so they are independent. Two independent vectors in $R^3$ span a two-dimensional subspace, a plane through the origin. It cannot be all of $R^3$: reaching every point needs three directions, while $x_1\mathbf{c}_1+x_2\mathbf{c}_2$ has only two degrees of freedom, so vectors off the plane are unreachable.
+Reference answer: $A$ has only two columns, $\mathbf{c}_1=[1,2,4]^T$ and $\mathbf{c}_2=[3,3,1]^T$, and they are not multiples of each other (the ratios $3,\ \dfrac{3}{2},\ \dfrac{1}{4}$ differ), so they are independent. Two independent vectors in $R^3$ span a two-dimensional subspace, a plane through the origin. It cannot be all of $R^3$: reaching every point needs three directions, while $x_1\mathbf{c}_1+x_2\mathbf{c}_2$ has only two degrees of freedom, so vectors off the plane are unreachable.
 
 ## How it connects
 

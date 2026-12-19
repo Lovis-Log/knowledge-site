@@ -22,7 +22,7 @@ The previous lecture solved a first-price auction in the special case of two bid
 
 The first step turns "bid truthfully" in a second-price auction from an intuition into a full argument. Ball's method is plain: fix your valuation $v_1$ and an alternative bid $b_1'$ on a number line, then treat the opponent's bid $b_2$ as a parameter you can slide left and right, comparing the two bids in each of three regions. Two regions show no difference at all; one shows a difference, and that difference always punishes the deviation. The conclusion is therefore stronger than "this is an equilibrium": truthful bidding is a **weakly dominant strategy**, optimal no matter what the opponent does.
 
-The second step asks the question an auctioneer actually cares about: which format raises more money? The first price collects the higher of the two bids, but everyone shades; the second price collects the lower bid, but everyone tells the truth. The two effects offset, and expected revenue is $1/3$ either way. Ball explains $E[\max]=2/3$ by bending the unit interval into a circle, and in passing hands over the tidy structure of uniform order statistics.
+The second step asks the question an auctioneer actually cares about: which format raises more money? The first price collects the higher of the two bids, but everyone shades; the second price collects the lower bid, but everyone tells the truth. The two effects offset, and expected revenue is $\dfrac{1}{3}$ either way. Ball explains $E[\max]=\dfrac{2}{3}$ by bending the unit interval into a circle, and in passing hands over the tidy structure of uniform order statistics.
 
 The third step generalises. SIPV — symmetric, independent, private values — replaces two bidders with $n$ and the uniform distribution with an arbitrary $F$. Inside that model we guess a symmetric, increasing, differentiable bid function $\beta$, write the first-order condition, and obtain a differential equation whose left side, $\beta'(v)G(v)+\beta(v)g(v)$, happens to be the derivative of the product $\beta G$. One integration finishes it.
 
@@ -32,16 +32,16 @@ The solution then admits a striking reading: $\beta(v)$ is the expected value of
 
 | Time | Topic |
 | --- | --- |
-| 0:00 | Review: two bidders, uniform values, $b=v/2$ |
+| 0:00 | Review: two bidders, uniform values, $b=\dfrac{v}{2}$ |
 | 2:27 | The second-price payment rule: the winner pays the opponent's bid |
 | 3:18 | Graphical argument: cutting the opponent's bid into three regions |
 | 5:54 | Bidding above value: the middle region turns a win into a loss |
 | 7:54 | Bidding below value: the middle region forfeits a profitable win |
 | 10:07 | Conclusion: truthful bidding is weakly dominant |
 | 11:58 | Turning to a comparison of the two formats' revenue |
-| 14:34 | The circle argument for $E[\max]=2/3$ |
-| 17:01 | Second-price revenue is $\min\{v_1,v_2\}$, also $1/3$ in expectation |
-| 20:13 | Generalisation: the $k$-th highest has expectation $(n+1-k)/(n+1)$ |
+| 14:34 | The circle argument for $E[\max]=\dfrac{2}{3}$ |
+| 17:01 | Second-price revenue is $\min\{v_1,v_2\}$, also $\dfrac{1}{3}$ in expectation |
+| 20:13 | Generalisation: the $k$-th highest has expectation $\dfrac{n+1-k}{n+1}$ |
 | 21:21 | The four words of SIPV: symmetric, independent, private, interval |
 | 27:21 | What "private values" rules out: resale and common values |
 | 31:34 | Guessing a symmetric, strictly increasing, differentiable $\beta$ |
@@ -113,7 +113,7 @@ Note also that the argument uses neither the uniform distribution nor any partic
 
 Let the auctioneer be risk neutral and care only about expected revenue $\Pi$.
 
-Under the first price, both bidders bid $v_i/2$, so revenue is the higher bid:
+Under the first price, both bidders bid $\dfrac{v_i}{2}$, so revenue is the higher bid:
 
 $$
 \Pi^{FPA}(v_1,v_2)=\max\left\{\tfrac{v_1}{2},\,\tfrac{v_2}{2}\right\}=\tfrac12\max\{v_1,v_2\},
@@ -135,14 +135,14 @@ $$
 
 We need $E[\max]$ and $E[\min]$. Ball's geometric argument: glue the two ends of $[0,1]$ together to form a circle of circumference one, identifying $0$ and $1$. The circle now carries three points — $v_1$, $v_2$, and the glued point.
 
-Three points cut the circle into three arcs. Since the valuations are dropped uniformly, the arcs are equal in expectation, each of length $1/3$. Therefore:
+Three points cut the circle into three arcs. Since the valuations are dropped uniformly, the arcs are equal in expectation, each of length $\dfrac{1}{3}$. Therefore:
 
-- $\min\{v_1,v_2\}$ is the arc from the glued point to the nearer of the two, with expectation $1/3$.
-- $\max\{v_1,v_2\}$ is the sum of the remaining two arcs, with expectation $2/3$.
+- $\min\{v_1,v_2\}$ is the arc from the glued point to the nearer of the two, with expectation $\dfrac{1}{3}$.
+- $\max\{v_1,v_2\}$ is the sum of the remaining two arcs, with expectation $\dfrac{2}{3}$.
 
 Substituting, $E[\Pi^{FPA}]=\tfrac12\cdot\tfrac23=\tfrac13$ and $E[\Pi^{SPA}]=\tfrac13$.
 
-Ball concedes the argument is "maybe not quite rigorous". Supplement: the rigorous route is direct integration. The maximum has CDF $F_{\max}(v)=v^2$ and density $2v$, so $E[\max]=\int_0^1 v\cdot 2v\,dv=2/3$. The circle's value is not rigour but simultaneity — it delivers $\min$ and $\max$ at once, and generalises by inspection to $n$ points.
+Ball concedes the argument is "maybe not quite rigorous". Supplement: the rigorous route is direct integration. The maximum has CDF $F_{\max}(v)=v^2$ and density $2v$, so $E[\max]=\int_0^1 v\cdot 2v\,dv=\dfrac{2}{3}$. The circle's value is not rigour but simultaneity — it delivers $\min$ and $\max$ at once, and generalises by inspection to $n$ points.
 
 ### The general pattern: equally spaced order statistics
 
@@ -152,13 +152,13 @@ $$
 E\big[v^{(k)}\big]=\frac{n+1-k}{n+1}.
 $$
 
-The maximum is $n/(n+1)$, the minimum is $1/(n+1)$, and consecutive order statistics differ by exactly $1/(n+1)$. On the circle this is $n+1$ equal arcs, with the $k$-th highest equal to the length of $n+1-k$ of them.
+The maximum is $\dfrac{n}{n+1}$, the minimum is $\dfrac{1}{n+1}$, and consecutive order statistics differ by exactly $\dfrac{1}{n+1}$. On the circle this is $n+1$ equal arcs, with the $k$-th highest equal to the length of $n+1-k$ of them.
 
-Worth memorising, because it turns "how much does one more bidder earn the auctioneer" into a single line: $E[\max]$ climbs from $2/3$ to $3/4$ to $4/5$, always rising, always with diminishing increments.
+Worth memorising, because it turns "how much does one more bidder earn the auctioneer" into a single line: $E[\max]$ climbs from $\dfrac{2}{3}$ to $\dfrac{3}{4}$ to $\dfrac{4}{5}$, always rising, always with diminishing increments.
 
 ### The two effects offset
 
-Ball's summary: the first price collects the higher bid but everyone shades; the second price collects the lower bid but everyone tells the truth. The two effects offset exactly, and revenue is $1/3$ either way.
+Ball's summary: the first price collects the higher bid but everyone shades; the second price collects the lower bid but everyone tells the truth. The two effects offset exactly, and revenue is $\dfrac{1}{3}$ either way.
 
 One point is easy to misread: **the offset is exact, not approximate**. If bidders behaved identically in the two formats, revenue would certainly differ — the first price always collects more, since $\max\ge\min$. It is precisely because bidders re-optimise against the rule that the effects cancel. Format and equilibrium behaviour have to be read together; the rules alone tell you nothing.
 
@@ -168,7 +168,7 @@ $$
 \beta(v)=\frac{n-1}{n}\,v ,
 $$
 
-so the shading fraction $1/n$ falls with the number of bidders. Two bidders shade half, three shade a third, ten shade a tenth. The intuition is clean: with more bidders the highest opponent value sits closer to my own, so the gap between the conditional expectation and my valuation narrows, and there is less room to shade. Competition does the auctioneer's shading for her.
+so the shading fraction $\dfrac{1}{n}$ falls with the number of bidders. Two bidders shade half, three shade a third, ten shade a tenth. The intuition is clean: with more bidders the highest opponent value sits closer to my own, so the gap between the conditional expectation and my valuation narrows, and there is less room to shade. Competition does the auctioneer's shading for her.
 
 Ball stresses that none of this is an artefact of the uniform assumption: "many different auction formats will generate the same expected revenue for the auctioneer", a phenomenon the course returns to later.
 
@@ -265,7 +265,7 @@ The trade-off is unchanged: raising $b_1$ lowers the first factor (less surplus 
 
 ### The first-order condition
 
-Differentiate with respect to $b_1$, using the chain rule and the inverse-function rule $(\beta^{-1})'=1/\beta'$:
+Differentiate with respect to $b_1$, using the chain rule and the inverse-function rule $(\beta^{-1})'=\dfrac{1}{\beta'}$:
 
 $$
 \frac{\partial U_1}{\partial b_1}
@@ -341,7 +341,7 @@ This matches the guess from the previous lecture. The check matters: if a genera
 
 ### What the formula says
 
-The expression $\beta(v)=\dfrac{\int_{\underline v}^{v}x\,g(x)\,dx}{G(v)}$ is a conditional expectation. Recall the conditional density: given that the highest opponent valuation is at most $v$, the density is $g(x)/G(v)$ — the denominator is the normalising constant that makes it integrate to one over $[\underline v,v]$. Hence
+The expression $\beta(v)=\dfrac{\int_{\underline v}^{v}x\,g(x)\,dx}{G(v)}$ is a conditional expectation. Recall the conditional density: given that the highest opponent valuation is at most $v$, the density is $\dfrac{g(x)}{G(v)}$ — the denominator is the normalising constant that makes it integrate to one over $[\underline v,v]$. Hence
 
 $$
 \beta(v)=E\Big[\max_{j\neq 1}v_j\ \Big|\ \max_{j\neq 1}v_j\le v\Big].
@@ -373,14 +373,14 @@ Two layers of averaging deserve separating, because conflating them yields false
 
 Payment and revenue also deserve separating. A bidder's payment is revenue, but revenue is not only the winner's payment: losers pay zero, so "expected payment" already weights by the probability of winning. In the first price the winner pays $\beta(v_1)$ with probability $G(v_1)$; in the second price the winner pays $\max_{j\neq1}v_j$ with the same probability $G(v_1)$, since the allocation rule is the same. Equal win probabilities plus equal conditional payments give equal unconditional payments.
 
-Ball's phrasing: the bidding is completely different, the distribution of payments is completely different — in the second price it can be any number below $v_1$, in the first it is always $v_1/2$ — yet the conditional expectations coincide. That does not look like coincidence. The next lecture turns it into a theorem resting on two conditions, and shows when those conditions fail.
+Ball's phrasing: the bidding is completely different, the distribution of payments is completely different — in the second price it can be any number below $v_1$, in the first it is always $\dfrac{v_1}{2}$ — yet the conditional expectations coincide. That does not look like coincidence. The next lecture turns it into a theorem resting on two conditions, and shows when those conditions fail.
 
 ## What this lecture establishes
 
 1. In a second-price auction, truthful bidding is **weakly dominant**: splitting the opponent's bid into three regions yields two with no difference and one that strictly punishes any deviation.
 2. The argument uses a single structural property: **the bid affects whether you win, not what you pay when you win**. That is precisely why it fails in a first-price auction.
-3. With two bidders and uniform values, both formats raise $1/3$ in expectation: the first price collects the higher bid but everyone shades, the second collects the lower bid but everyone tells the truth, and the two effects offset exactly.
-4. Uniform order statistics are equally spaced: $E[v^{(k)}]=(n+1-k)/(n+1)$, with consecutive gaps of $1/(n+1)$, which the circle argument makes visible at a glance.
+3. With two bidders and uniform values, both formats raise $\dfrac{1}{3}$ in expectation: the first price collects the higher bid but everyone shades, the second collects the lower bid but everyone tells the truth, and the two effects offset exactly.
+4. Uniform order statistics are equally spaced: $E[v^{(k)}]=\dfrac{n+1-k}{n+1}$, with consecutive gaps of $\dfrac{1}{n+1}$, which the circle argument makes visible at a glance.
 5. SIPV pins down the environment — symmetric, independent, private values, values on an interval — and forces the object of study to be a bid *function* rather than a number.
 6. The symmetric first-price equilibrium satisfies $\beta(v)G(v)=\int_{\underline v}^{v}x\,g(x)\,dx$, so $\beta(v)$ is the expected highest opponent value conditional on being below $v$; the second price's conditional payment is the same object, which is the first hint of revenue equivalence.
 
@@ -392,7 +392,7 @@ It cannot raise your payment — when you win you pay the opponent's bid, indepe
 
 **2. With three bidders and uniform $[0,1]$ values, what is the first-price equilibrium bid function?**
 
-$G(v)=F(v)^2=v^2$ and $g(v)=2v$. Then $\beta(v)=\frac{1}{v^2}\int_0^v x\cdot 2x\,dx=\frac{1}{v^2}\cdot\frac{2v^3}{3}=\frac{2v}{3}$. Shading is milder with three bidders ($2v/3$ rather than $v/2$): more competition leaves less room to shade.
+$G(v)=F(v)^2=v^2$ and $g(v)=2v$. Then $\beta(v)=\frac{1}{v^2}\int_0^v x\cdot 2x\,dx=\frac{1}{v^2}\cdot\frac{2v^3}{3}=\frac{2v}{3}$. Shading is milder with three bidders ($\dfrac{2v}{3}$ rather than $\dfrac{v}{2}$): more competition leaves less room to shade.
 
 **3. Why is $G(v)=F(v)^{n-1}$, and why does $g(v)$ carry an extra factor $(n-1)$?**
 
@@ -406,6 +406,6 @@ Because the event "the highest opponent value equals $v$ exactly" has probabilit
 
 Zero. Winning means paying exactly her valuation, for a net of $0$; losing pays $0$. Bidding $v$ is therefore never strictly better and forfeits all positive surplus. This is why the equilibrium must have $\beta(v)<v$ for $v>\underline v$: any surplus has to be squeezed out by shading.
 
-**6. Both formats raise $1/3$ here — does that mean the choice of format does not matter?**
+**6. Both formats raise $\dfrac{1}{3}$ here — does that mean the choice of format does not matter?**
 
 It does in this example and for these two equilibria, but the conclusion does not generalise freely. Equality relies on symmetry, independence, private values, values on a continuum, risk-neutral bidders, and both sides playing the equilibrium. The next lecture makes the point sharp: revenue equivalence compares *an equilibrium* of one auction with *an equilibrium* of another, not one format with another, and different equilibria of the same format can raise very different revenue.

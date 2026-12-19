@@ -18,7 +18,7 @@ sources:
 
 上一讲用 Chebyshev 估计随机算法的失败率，得到了 $\mathbb P(\text{失败})\le18/n$。要把失败率压到 $10^{-10}$，需要重复 $10^{11}$ 次——工程上不可行。
 
-问题出在信息量：Chebyshev 只用了方差。本讲用**全部矩**，把尾部衰减从 $1/n$ 提升到 $e^{-cn}$。工具是三点：
+问题出在信息量：Chebyshev 只用了方差。本讲用**全部矩**，把尾部衰减从 $\dfrac{1}{n}$ 提升到 $e^{-cn}$。工具是三点：
 
 1. 指数变换：把「$X$ 很大」变成「$e^{bX}$ 很大」，从而得到一个非负随机变量；
 2. 矩母函数：$\mathbb E[e^{bX}]$ 的 Taylor 展开编码了 $X$ 的所有矩；
@@ -71,7 +71,7 @@ $$
 对 $0<\delta<1$，把两边的界加起来：
 
 $$
-\mathbb P\big(|X-\mu|\ge\delta\mu\big)\le2e^{-\mu\delta^2/3}.
+\mathbb P\big(|X-\mu|\ge\delta\mu\big)\le2e^{-\frac{\mu\delta^2}{3}}.
 $$
 
 合并形式牺牲了 $\delta$ 的精确依赖，换来一个容易记忆、容易引用的式子。三种形式都体现同一件事：**失败概率随 $\mu$（也就是随 $n$）指数下降**。
@@ -214,7 +214,7 @@ $$
 
 ### 引理 3：把式子收紧成指数
 
-要得到 $e^{-\mu\delta^2/3}$，需要估计
+要得到 $e^{-\frac{\mu\delta^2}{3}}$，需要估计
 
 $$
 L=\left[\frac{e^{\delta}}{(1+\delta)^{1+\delta}}\right]^{\mu}.
@@ -253,7 +253,7 @@ $$
 最后一步因为 $2+\delta\le3$。于是
 
 $$
-\mathbb P\big(X\ge(1+\delta)\mu\big)\le e^{-\mu\delta^2/3}.
+\mathbb P\big(X\ge(1+\delta)\mu\big)\le e^{-\frac{\mu\delta^2}{3}}.
 $$
 
 这就是上尾。$\square$
@@ -264,25 +264,25 @@ $$
 
 $$
 \mathbb P\big(X\le(1-\delta)\mu\big)
-\le e^{-\mu\delta^2/2}\le e^{-\mu\delta^2/3}.
+\le e^{-\frac{\mu\delta^2}{2}}\le e^{-\frac{\mu\delta^2}{3}}.
 $$
 
 把上尾与下尾相加，即得合并界
 
 $$
-\mathbb P\big(|X-\mu|\ge\delta\mu\big)\le2e^{-\mu\delta^2/3}.
+\mathbb P\big(|X-\mu|\ge\delta\mu\big)\le2e^{-\frac{\mu\delta^2}{3}}.
 $$
 
 细节在课程讲义里；关键结构与上尾相同，只是常数从 $2+\delta$ 变成 $2$。
 
 ## 应用：把重复次数从多项式降到对数
 
-回到随机算法。每次正确率 $2/3$，取 $p_i=2/3$，$\mu=2n/3$。失败意味着偏离超过 $\delta\mu$，其中 $\delta\approx1/4$（因为 $1/2$ 是 $\frac34\cdot\frac23$，偏离为 $\frac14\mu$）。合并界给出
+回到随机算法。每次正确率 $\dfrac{2}{3}$，取 $p_i=\dfrac{2}{3}$，$\mu=\dfrac{2n}{3}$。失败意味着偏离超过 $\delta\mu$，其中 $\dfrac{\delta\approx1}{4}$（因为 $\dfrac{1}{2}$ 是 $\frac34\cdot\frac23$，偏离为 $\frac14\mu$）。合并界给出
 
 $$
-\mathbb P(\text{失败})\le2e^{-\mu\delta^2/3}
+\mathbb P(\text{失败})\le2e^{-\frac{\mu\delta^2}{3}}
 =2\exp\!\left(-\frac{2n}{3}\cdot\frac{1}{16}\cdot\frac13\right)
-=2e^{-n/72}.
+=2e^{-\frac{n}{72}}.
 $$
 
 要让失败概率低于 $\varepsilon$，只需
@@ -291,7 +291,7 @@ $$
 n\ge72\ln\frac{2}{\varepsilon}.
 $$
 
-对比 Chebyshev 的 $n\approx18/\varepsilon$：$\varepsilon=10^{-10}$ 时，前者约 $1.8\times10^{11}$，后者约 $1.7\times10^{3}$。差距是八个数量级。
+对比 Chebyshev 的 $\dfrac{n\approx18}{\varepsilon}$：$\varepsilon=10^{-10}$ 时，前者约 $1.8\times10^{11}$，后者约 $1.7\times10^{3}$。差距是八个数量级。
 
 这就是随机素性测试能在工程中使用的原因：重复几千次而不是几千亿次。**指数衰减的尾部，是把「理论上可行」变成「实践上可行」的关键。**
 
@@ -321,10 +321,10 @@ Chernoff 界威力巨大，但它的全部力量来自**相互独立**。忘了�
 
 - 上尾：$\mathbb P(X\ge(1+\delta)\mu)\le\left(\frac{e^\delta}{(1+\delta)^{1+\delta}}\right)^\mu$。
 - 下尾：$\mathbb P(X\le(1-\delta)\mu)\le\left(\frac{e^{-\delta}}{(1-\delta)^{1-\delta}}\right)^\mu$，$0<\delta<1$。
-- 合并：$\mathbb P(|X-\mu|\ge\delta\mu)\le2e^{-\mu\delta^2/3}$。
+- 合并：$\mathbb P(|X-\mu|\ge\delta\mu)\le2e^{-\frac{\mu\delta^2}{3}}$。
 - 证明三件套：事件等价 $\{X\ge a\}=\{e^{bX}\ge e^{ba}\}$；Markov 给出 $\mathbb E[e^{bX}]/e^{ba}$；相互独立把矩母函数拆成乘积。
 - 关键不等式：$1+y\le e^y$、$\ln(1+x)\ge\frac{2x}{2+x}$。
-- 应用：重复次数从 $O(1/\varepsilon)$ 降到 $O(\log(1/\varepsilon))$。
+- 应用：重复次数从 $O(\dfrac{1}{\varepsilon})$ 降到 $O(\log(\dfrac{1}{\varepsilon}))$。
 - 前提是相互独立；条件不成立时（如 2008 年的相关违约），界完全失效。
 
 ## 理解检验
@@ -344,18 +344,18 @@ $M_X(b)=\mathbb E[e^{b\sum_iX_i}]=\mathbb E[\prod_ie^{bX_i}]$。相互独立保�
 
 **4. 取 $a=(1+\delta)\mu$、$b=\ln(1+\delta)$，推出上尾的表达式。**
 
-参考答案：代入 $\mathbb P(X\ge a)\le e^{\mu(e^b-1)}/e^{ba}$。由 $b=\ln(1+\delta)$ 得 $e^b=1+\delta$，故 $e^b-1=\delta$，分子是 $e^{\delta\mu}$；分母 $e^{ba}=e^{b(1+\delta)\mu}=\left(e^b\right)^{(1+\delta)\mu}=(1+\delta)^{(1+\delta)\mu}$。于是
+参考答案：代入 $\mathbb P(X\ge a)\le \dfrac{e^{\mu(e^b-1)}}{e^{ba}}$。由 $b=\ln(1+\delta)$ 得 $e^b=1+\delta$，故 $e^b-1=\delta$，分子是 $e^{\delta\mu}$；分母 $e^{ba}=e^{b(1+\delta)\mu}=\left(e^b\right)^{(1+\delta)\mu}=(1+\delta)^{(1+\delta)\mu}$。于是
 $\mathbb P(X\ge(1+\delta)\mu)\le\left[\frac{e^\delta}{(1+\delta)^{1+\delta}}\right]^\mu$。
 
 **5. 用 $\ln(1+x)\ge\frac{2x}{2+x}$ 完成引理 3，说明每一步代数。**
 
 参考答案：取对数得 $\ln L=\mu[\delta-(1+\delta)\ln(1+\delta)]$。用不等式放缩 $\ln(1+\delta)\ge\frac{2\delta}{2+\delta}$：
 $\delta-(1+\delta)\ln(1+\delta)\le\delta-(1+\delta)\frac{2\delta}{2+\delta}=\delta\cdot\frac{2+\delta-2-2\delta}{2+\delta}=-\frac{\delta^2}{2+\delta}$。
-因此 $\ln L\le-\frac{\mu\delta^2}{2+\delta}$；当 $0<\delta\le1$ 时 $2+\delta\le3$，故 $\ln L\le-\frac{\mu\delta^2}{3}$，取指数得 $L\le e^{-\mu\delta^2/3}$。
+因此 $\ln L\le-\frac{\mu\delta^2}{2+\delta}$；当 $0<\delta\le1$ 时 $2+\delta\le3$，故 $\ln L\le-\frac{\mu\delta^2}{3}$，取指数得 $L\le e^{-\frac{\mu\delta^2}{3}}$。
 
 **6. Chernoff 界比 Chebyshev 强在哪里？这份强度依赖什么假设？**
 
-参考答案：Chebyshev 给出 $O(1/n)$ 的多项式衰减，Chernoff 给出 $e^{-cn}$ 的指数衰减；前者把失败率降到 $10^{-10}$ 需要约 $10^{11}$ 次重复，后者只需约 $10^3$ 次。强度来自两点：一是使用了全部矩（矩母函数），二是相互独立使得矩母函数分解为乘积。代价是假设更强：相互独立（而非成对独立）是必需的，且 Bernoulli 结构用于计算矩母函数。
+参考答案：Chebyshev 给出 $O(\dfrac{1}{n})$ 的多项式衰减，Chernoff 给出 $e^{-cn}$ 的指数衰减；前者把失败率降到 $10^{-10}$ 需要约 $10^{11}$ 次重复，后者只需约 $10^3$ 次。强度来自两点：一是使用了全部矩（矩母函数），二是相互独立使得矩母函数分解为乘积。代价是假设更强：相互独立（而非成对独立）是必需的，且 Bernoulli 结构用于计算矩母函数。
 
 **7. 2008 年的 CMO 评级为什么是对 Chernoff 界的误用？**
 
@@ -363,6 +363,6 @@ $\delta-(1+\delta)\ln(1+\delta)\le\delta-(1+\delta)\frac{2\delta}{2+\delta}=\del
 
 ## 与前后课的关系
 
-上一讲用 Markov 与 Chebyshev 建立尾界，并把随机算法的失败率压到 $18/n$；本讲用矩母函数把同样的量压到 $e^{-n/72}$，代价是要求相互独立。
+上一讲用 Markov 与 Chebyshev 建立尾界，并把随机算法的失败率压到 $\dfrac{18}{n}$；本讲用矩母函数把同样的量压到 $e^{-\frac{n}{72}}$，代价是要求相互独立。
 
 下一讲转入模运算。概率工具在本课程后面仍会出现：编码理论中的随机编码、哈希与算法分析都要用到集中不等式。矩母函数与组合生成函数的对应关系，也会在后续的概率分析中反复出现。

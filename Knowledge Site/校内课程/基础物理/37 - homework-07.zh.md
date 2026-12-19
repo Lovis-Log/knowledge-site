@@ -22,13 +22,13 @@ sources: [{"kind": "article", "title": "7 机械波习题 (1).pdf", "url": "http
 
 （A）波的频率为 $a$；（B）波的传播速度为 $b/a$；
 
-（C）波长为 $\pi/b$；（D）波的周期为 $2\pi/a$。
+（C）波长为 $\dfrac{\pi}{b}$；（D）波的周期为 $\dfrac{2\pi}{a}$。
 
 答案：D
 
-解：由 $y=A\cos(at-bx)=A\cos\left(\dfrac{2\pi}{2\pi/a}t-\dfrac{2\pi}{2\pi/b}x\right)$，可知周期 $T=\dfrac{2\pi}{a}$，波长为 $\dfrac{2\pi}{b}$。
+解：由 $y=A\cos(at-bx)=A\cos\left(\dfrac{2\pi}{\dfrac{2\pi}{a}}t-\dfrac{2\pi}{\dfrac{2\pi}{b}}x\right)$，可知周期 $T=\dfrac{2\pi}{a}$，波长为 $\dfrac{2\pi}{b}$。
 
-> **补充说明**：逐项核对：频率 $\nu=\dfrac{a}{2\pi}$（不是 $a$），波速 $u=\dfrac{\omega}{k}=\dfrac{a}{b}$（不是 $b/a$），波长 $\lambda=\dfrac{2\pi}{b}$（不是 $\pi/b$），只有周期 $2\pi/a$ 正确，选 D。
+> **补充说明**：逐项核对：频率 $\nu=\dfrac{a}{2\pi}$（不是 $a$），波速 $u=\dfrac{\omega}{k}=\dfrac{a}{b}$（不是 $b/a$），波长 $\lambda=\dfrac{2\pi}{b}$（不是 $\dfrac{\pi}{b}$），只有周期 $\dfrac{2\pi}{a}$ 正确，选 D。
 
 ### 题目 2 · 选择题 2
 
@@ -38,17 +38,17 @@ sources: [{"kind": "article", "title": "7 机械波习题 (1).pdf", "url": "http
 
 ![O、P、C 三点与波速 u 方向](/course-materials/campus-basic-physics/figures/37-01.png)
 
-（A）$O$ 点的振动方程为 $y=A\cos[\omega(t-l/u)]$；
+（A）$O$ 点的振动方程为 $y=A\cos[\omega(t-\dfrac{l}{u})]$；
 
-（B）波的表达式为 $y=A\cos\{\omega[t-(l/u)-(x/u)]\}$；
+（B）波的表达式为 $y=A\cos\{\omega[t-(\dfrac{l}{u})-(\dfrac{x}{u})]\}$；
 
-（C）波的表达式为 $y=A\cos\{\omega[t+(l/u)-(x/u)]\}$；
+（C）波的表达式为 $y=A\cos\{\omega[t+(\dfrac{l}{u})-(\dfrac{x}{u})]\}$；
 
-（D）$C$ 点的振动方程为 $y=A\cos[\omega(t-3l/u)]$。
+（D）$C$ 点的振动方程为 $y=A\cos[\omega(t-\dfrac{3l}{u})]$。
 
 答案：C
 
-解：波向右传播，原点 $O$ 的振动相位要超前 $P$ 点 $\omega l/u$，所以原点 $O$ 的振动方程为 $y=A\cos\{\omega[t+(l/u)+\varphi_0]\}$（$P$ 点初相为 $0$，故 $\varphi_0=0$），因而波方程为
+解：波向右传播，原点 $O$ 的振动相位要超前 $P$ 点 $\dfrac{\omega l}{u}$，所以原点 $O$ 的振动方程为 $y=A\cos\{\omega[t+(\dfrac{l}{u})+\varphi_0]\}$（$P$ 点初相为 $0$，故 $\varphi_0=0$），因而波方程为
 
 $$
 y=A\cos\left\{\omega\left[t-\frac{x}{u}+\frac{l}{u}\right]\right\}
@@ -56,7 +56,7 @@ $$
 
 可得答案为 C。
 
-> **补充说明**：把 $x=l$ 代入波方程得 $y=A\cos\omega t$，与 $P$ 点振动方程一致；$O$ 点（$x=0$）为 $A\cos[\omega(t+l/u)]$，比 $P$ 点早振动 $l/u$。
+> **补充说明**：把 $x=l$ 代入波方程得 $y=A\cos\omega t$，与 $P$ 点振动方程一致；$O$ 点（$x=0$）为 $A\cos[\omega(t+\dfrac{l}{u})]$，比 $P$ 点早振动 $\dfrac{l}{u}$。
 
 ### 题目 3 · 选择题 3
 
@@ -64,7 +64,7 @@ $$
 
 一平面简谐波以速度 $u$ 沿 $x$ 轴正方向传播，在 $t=t'$ 时波形曲线如图所示。则坐标原点 $O$ 的振动方程为［ ］
 
-![t=t' 时刻波形，b 标出半个波长](/course-materials/campus-basic-physics/figures/37-02.png)
+![t=t' 时刻波形，b 标出半个波长](/course-materials/campus-basic-physics/figures/37-02.webp)
 
 （A）$y=a\cos\left[\dfrac{u}{b}(t-t')+\dfrac{\pi}{2}\right]$；
 
@@ -180,7 +180,7 @@ $$
 
 图示为一平面简谐波在 $t=0$ 时刻的波形图，则该波的波动表达式 ______；$P$ 处质点的振动方程为 ______。
 
-![t=0 波形，u=0.08 m/s，P 在 x=0.20 m 处](/course-materials/campus-basic-physics/figures/37-04.png)
+![t=0 波形，u=0.08 m/s，P 在 x=0.20 m 处](/course-materials/campus-basic-physics/figures/37-04.webp)
 
 答案：$y=0.04\cos\left[2\pi\left(\dfrac{t}{5}-\dfrac{x}{0.4}\right)-\dfrac{\pi}{2}\right]$（SI）；$y_P=0.04\cos\left(0.4\pi t-\dfrac{3\pi}{2}\right)$（SI）
 
@@ -238,7 +238,7 @@ $$
 
 如图所示，两列相干波在 $P$ 点相遇。一列波在 $B$ 点引起的振动是 $y_{10}=3\times10^{-3}\cos2\pi t$；另一列波在 $C$ 点引起的振动是 $y_{20}=3\times10^{-3}\cos\left(2\pi t+\dfrac{1}{2}\pi\right)$；令 $\overline{BP}=0.45\ \text{m}$，$\overline{CP}=0.30\ \text{m}$，两波的传播速度 $u=0.20\ \text{m/s}$。若不考虑传播途中振幅的减小，则 $P$ 点的合振动的振动方程为 ______。
 
-![B、C 到 P 的两条传播路径](/course-materials/campus-basic-physics/figures/37-05.png)
+![B、C 到 P 的两条传播路径](/course-materials/campus-basic-physics/figures/37-05.webp)
 
 答案：$y=6\times10^{-3}\cos\left(2\pi t-\dfrac{1}{2}\pi\right)$（SI）。
 
@@ -260,7 +260,7 @@ $$
 y=y_1+y_2=6\times10^{-3}\cos\left(2\pi t-\frac{1}{2}\pi\right)
 $$
 
-> **补充说明**：由 $\omega=2\pi$ 得 $\nu=1\ \text{Hz}$，$\lambda=u/\nu=0.20\ \text{m}$。第一列波程 $BP=0.45\ \text{m}=2.25\lambda$，滞后 $4.5\pi$，在 $P$ 点相位为 $0-4.5\pi\equiv-\dfrac{\pi}{2}$；第二列波程 $CP=0.30\ \text{m}=1.5\lambda$，滞后 $3\pi$，在 $P$ 点相位为 $\dfrac{\pi}{2}-3\pi=-2.5\pi\equiv-\dfrac{\pi}{2}$。两波同相叠加，振幅相加为 $6\times10^{-3}\ \text{m}$。
+> **补充说明**：由 $\omega=2\pi$ 得 $\nu=1\ \text{Hz}$，$\lambda=\dfrac{u}{\nu}=0.20\ \text{m}$。第一列波程 $BP=0.45\ \text{m}=2.25\lambda$，滞后 $4.5\pi$，在 $P$ 点相位为 $0-4.5\pi\equiv-\dfrac{\pi}{2}$；第二列波程 $CP=0.30\ \text{m}=1.5\lambda$，滞后 $3\pi$，在 $P$ 点相位为 $\dfrac{\pi}{2}-3\pi=-2.5\pi\equiv-\dfrac{\pi}{2}$。两波同相叠加，振幅相加为 $6\times10^{-3}\ \text{m}$。
 
 ## 三、计算题
 
@@ -310,7 +310,7 @@ $$
 
 （3）若图中 $d=\dfrac{1}{2}\lambda$，求坐标原点 $O$ 处质点的振动方程。
 
-![yP–t 曲线与 O、P 及间距 d](/course-materials/campus-basic-physics/figures/37-06.png)
+![yP–t 曲线与 O、P 及间距 d](/course-materials/campus-basic-physics/figures/37-06.webp)
 
 答案：（1）$y_P=A\cos\left(\dfrac{\pi}{2}t+\pi\right)$；（2）$y=A\cos\left[2\pi\left(\dfrac{t}{4}+\dfrac{x-d}{\lambda}\right)+\pi\right]$；（3）$y_O=A\cos\left(\dfrac{1}{2}\pi t\right)$。
 
@@ -452,7 +452,7 @@ $$
 
 其中 $\varphi$ 应取哪个值？
 
-（A）$\pi/3$　（B）$2\pi/3$　（C）$4\pi/3$　（D）$-\pi/3$。
+（A）$\dfrac{\pi}{3}$　（B）$\dfrac{2\pi}{3}$　（C）$\dfrac{4\pi}{3}$　（D）$-\dfrac{\pi}{3}$。
 
 **教师解答　C**
 
@@ -460,4 +460,4 @@ $$
 
 > **补充说明**
 >
-> 波节在任何时刻的位移都为零。令 $x=0$，两个等振幅余弦项要始终抵消，相位差须为 $\pi$ 的奇数倍。因此 $\varphi=\pi/3+\pi=4\pi/3$（模 $2\pi$）。
+> 波节在任何时刻的位移都为零。令 $x=0$，两个等振幅余弦项要始终抵消，相位差须为 $\pi$ 的奇数倍。因此 $\varphi=\dfrac{\pi}{3}+\pi=\dfrac{4\pi}{3}$（模 $2\pi$）。

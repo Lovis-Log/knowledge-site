@@ -26,7 +26,7 @@ sources:
 | **1.3** | **作图方法与例题** |
 | 补充 | 制图工具及其使用方法 |
 
-![章节结构](/course-materials/campus-engineering-drawing/figures/img_20261028_113639_4fr1m9gb.png)
+![章节结构](/course-materials/campus-engineering-drawing/figures/img_20261028_113639_4fr1m9gb.webp)
 
 **学习目标**：了解并掌握国家标准中工程制图必须遵循的基本规定，掌握基本几何作图方法。
 
@@ -37,7 +37,7 @@ sources:
 - 平面图形的尺寸分析和绘制方法及步骤；
 - 徒手绘制平面图形的一些方法。
 
-![学习目标](/course-materials/campus-engineering-drawing/figures/img_20261028_113640_r4eghpqe.png)
+![学习目标](/course-materials/campus-engineering-drawing/figures/img_20261028_113640_r4eghpqe.webp)
 
 工程图样用于表达设计意图和传递技术信息。制图时，幅面、图线和尺寸标注等应遵循统一的技术制图和机械制图规范。
 
@@ -50,7 +50,7 @@ sources:
 - `14689` —— 标准编号
 - `1993` —— 颁布的年号
 
-![标准号识读](/course-materials/campus-engineering-drawing/figures/img_20261028_113642_x1jdo993.png)
+![标准号识读](/course-materials/campus-engineering-drawing/figures/img_20261028_113642_x1jdo993.webp)
 
 ### 本章涉及的国标一览（重点背）
 
@@ -77,13 +77,13 @@ sources:
 | **c** | 10 | 10 | 5 | 5 | 5 |
 | **a** | 25 | 25 | 25 | 25 | 25 |
 
-![图纸幅面尺寸表](/course-materials/campus-engineering-drawing/figures/img_20261028_113644_8uawdydl.png)
+![图纸幅面尺寸表](/course-materials/campus-engineering-drawing/figures/img_20261028_113644_8uawdydl.webp)
 
 > 记忆点： **a（装订边）永远是 25**；A0/A1 的 e=20、c=10，A2 及以下 e=10、c=5。幅面尺寸规律是后一号由前一号对半裁开（长边对折）。
 
 #### 2. 图框格式
 
-![图框格式（装订格式 / 不装订格式）](/course-materials/campus-engineering-drawing/figures/img_20261028_113646_9ic64n8r.png)
+![图框格式（装订格式 / 不装订格式）](/course-materials/campus-engineering-drawing/figures/img_20261028_113646_9ic64n8r.webp)
 
 - **装订格式**：左边留装订边 a，其余三边为周边 e，图框线用粗实线画出。
 - **不装订格式**：四边均为 e，不留装订边。
@@ -93,24 +93,24 @@ sources:
 
 幅面的尺寸由**基本幅面的短边乘整数倍**增加后得出，如 A3×3、A3×4、A4×3、A4×4、A4×5 等。
 
-![加长幅面](/course-materials/campus-engineering-drawing/figures/img_20261028_113647_66k9lng6.png)
+![加长幅面](/course-materials/campus-engineering-drawing/figures/img_20261028_113647_66k9lng6.webp)
 
 ### 二、标题栏（GB/T 10609.1—1989）
 
 标题栏一般配置在图框的右下角，用来填写图名、图号、比例、设计/审核人、日期等。
 
-![标题栏](/course-materials/campus-engineering-drawing/figures/img_20261028_113649_plg5b3rz.png)
+![标题栏](/course-materials/campus-engineering-drawing/figures/img_20261028_113649_plg5b3rz.webp)
 
 > 制图练习可采用图示的简化标题栏。
 
-![学生作业推荐标题栏格式](/course-materials/campus-engineering-drawing/figures/img_20261028_113651_qar2lb4w.png)
+![学生作业推荐标题栏格式](/course-materials/campus-engineering-drawing/figures/img_20261028_113651_qar2lb4w.webp)
 
 ### 三、明细栏（GB/T 10609.2—1989）
 
 - 装配图中明细栏应配置在**标题栏的上方**，由下而上顺序填写（序号自下往上递增）；
 - 若往上延伸位置不够时，可紧靠标题栏**左边**再自下而上延续。
 
-![明细栏](/course-materials/campus-engineering-drawing/figures/img_20261028_113653_auox5dqf.png)
+![明细栏](/course-materials/campus-engineering-drawing/figures/img_20261028_113653_auox5dqf.webp)
 
 ### 四、比例（GB/T 14690—1993）
 
@@ -120,7 +120,7 @@ sources:
 - 比值大于 1 —— **放大比例** （如 2:1）；
 - 比值小于 1 —— **缩小比例** （如 1:2）。
 
-![比例概念](/course-materials/campus-engineering-drawing/figures/img_20261028_113654_cd5yyqvr.png)
+![比例概念](/course-materials/campus-engineering-drawing/figures/img_20261028_113654_cd5yyqvr.webp)
 
 **优先采用的比例**：
 
@@ -137,7 +137,7 @@ sources:
 | 缩小比例 | 1:1.5、1:2.5、1:3、1:4、1:6 及各自的 ×10ⁿ 形式 |
 | 放大比例 | 4:1、2.5:1 及各自的 ×10ⁿ 形式 |
 
-![比例系列](/course-materials/campus-engineering-drawing/figures/img_20261028_113347_v32a3a38.png)
+![比例系列](/course-materials/campus-engineering-drawing/figures/img_20261028_113347_v32a3a38.webp)
 
 ### 五、字体（GB/T 14691—1993）
 
@@ -147,20 +147,20 @@ sources:
 2. 字体高度（用 h 表示）的公称尺寸系列： **1.8、2.5、3.5、5、7、10、14、20 mm**；若需更大字体，字高按**√2**的比率递增。字体的号数即代表字体的高度；
 3. **汉字应写成长仿宋字**，并采用国家正式公布的简化字；汉字高度不应小于**3.5 mm**，字宽一般约为**h/√2**。
 
-![字体基本要求](/course-materials/campus-engineering-drawing/figures/img_20261028_113656_59ay6s8l.png)
+![字体基本要求](/course-materials/campus-engineering-drawing/figures/img_20261028_113656_59ay6s8l.webp)
 
 **字母与数字**：
 
 - 分为**A 型（线宽 = 字高/14）**与**B 型（线宽 = 字高/10）**；
 - 可写成**斜体**或**直体**。斜体字字头向右倾斜，与水平基准线成**75°**。
 
-![斜体大写字母与汉字](/course-materials/campus-engineering-drawing/figures/img_20261028_113658_bim8aw9m.png)
+![斜体大写字母与汉字](/course-materials/campus-engineering-drawing/figures/img_20261028_113658_bim8aw9m.webp)
 
-![字体样式汇总（直体/斜体、数字/罗马数字/字母）](/course-materials/campus-engineering-drawing/figures/img_20261028_113351_oyv6nafe.png)
+![字体样式汇总（直体/斜体、数字/罗马数字/字母）](/course-materials/campus-engineering-drawing/figures/img_20261028_113351_oyv6nafe.webp)
 
 > **综合应用规定**：用作指数、分数、极限偏差、注脚等的数字及字母，一般应采用**小一号**的字体。
 
-![综合应用规定](/course-materials/campus-engineering-drawing/figures/img_20261028_113352_ddjfifp8.png)
+![综合应用规定](/course-materials/campus-engineering-drawing/figures/img_20261028_113352_ddjfifp8.webp)
 
 ### 六、图线（GB/T 4457.4—2002）
 
@@ -181,11 +181,11 @@ sources:
 
 > **粗、细线宽**　图例取粗线 0.7 mm、细线约 0.3 mm。按粗细线宽 $2:1$ 选取成对规格时，0.7 mm 对应 0.35 mm。常见线宽系列为 0.13、0.18、0.25、0.35、0.5、0.7、1.0、1.4、2.0 mm。
 
-![粗实线与细实线](/course-materials/campus-engineering-drawing/figures/img_20261028_113412_o2by0755.png)
+![粗实线与细实线](/course-materials/campus-engineering-drawing/figures/img_20261028_113412_o2by0755.webp)
 
-![细虚线与细点画线](/course-materials/campus-engineering-drawing/figures/img_20261028_113413_xx50wxsh.png)
+![细虚线与细点画线](/course-materials/campus-engineering-drawing/figures/img_20261028_113413_xx50wxsh.webp)
 
-![波浪线、双折线、细双点画线](/course-materials/campus-engineering-drawing/figures/img_20261028_113414_uejpzet0.png)
+![波浪线、双折线、细双点画线](/course-materials/campus-engineering-drawing/figures/img_20261028_113414_uejpzet0.webp)
 
 #### 2. 图线的画法和要求
 
@@ -194,9 +194,9 @@ sources:
 3. 细点画线用作对称中心线、轴线时，其**超出机件最外轮廓线应在 3~5 mm**范围内；
 4. 在较小的图形上绘细点画线、细双点画线有困难时， **可用细实线代替**。
 
-![图线画法和要求](/course-materials/campus-engineering-drawing/figures/img_20261028_113416_moeff8tc.png)
+![图线画法和要求](/course-materials/campus-engineering-drawing/figures/img_20261028_113416_moeff8tc.webp)
 
-![中心线与点画线的画法](/course-materials/campus-engineering-drawing/figures/img_20261028_113705_gtptozzs.png)
+![中心线与点画线的画法](/course-materials/campus-engineering-drawing/figures/img_20261028_113705_gtptozzs.webp)
 
 ### 七、尺寸标注（GB 4458.4—1984）
 
@@ -207,7 +207,7 @@ sources:
 3. 图样所标尺寸为所示机件**最后完工尺寸**，否则应另加说明；
 4. 机件的**每一尺寸在图样中只标注一次**，并应标在该结构**最清晰**的视图上。
 
-![尺寸标注基本规则](/course-materials/campus-engineering-drawing/figures/img_20261028_113700_ym7dum0i.png)
+![尺寸标注基本规则](/course-materials/campus-engineering-drawing/figures/img_20261028_113700_ym7dum0i.webp)
 
 #### 2. 常用符号和缩写词（必背）
 
@@ -220,7 +220,7 @@ sources:
 | 厚度 | t | 埋头孔 | ∨（埋头孔符号） |
 | 45° 倒角 | C |  |  |
 
-![尺寸标注常用符号和缩写词](/course-materials/campus-engineering-drawing/figures/img_20261028_113355_oebdefzl.png)
+![尺寸标注常用符号和缩写词](/course-materials/campus-engineering-drawing/figures/img_20261028_113355_oebdefzl.webp)
 
 #### 3. 尺寸的组成
 
@@ -236,9 +236,9 @@ sources:
 - 标注线性尺寸时，尺寸线必须与被标注线段**平行**；
 - 尺寸线不能用其它图线代替，也不得与其它图线重合或画在其延长线上。
 
-![尺寸界线与尺寸线](/course-materials/campus-engineering-drawing/figures/img_20261028_113356_4yrrpqx6.png)
+![尺寸界线与尺寸线](/course-materials/campus-engineering-drawing/figures/img_20261028_113356_4yrrpqx6.webp)
 
-![尺寸线终端（箭头）画法](/course-materials/campus-engineering-drawing/figures/img_20261028_113357_h26wqzt3.png)
+![尺寸线终端（箭头）画法](/course-materials/campus-engineering-drawing/figures/img_20261028_113357_h26wqzt3.webp)
 
 **(3) 尺寸数字**
 
@@ -247,9 +247,9 @@ sources:
 - 尺寸数字不可被任何图线通过，否则必须将该图线**断开**；
 - 线性尺寸数字一般按图示方向注写，应**尽量避免在图示 30° 范围内标注尺寸**，无法避免时应引出标注。
 
-![尺寸数字的注写](/course-materials/campus-engineering-drawing/figures/img_20261028_113359_4opdwmh8.png)
+![尺寸数字的注写](/course-materials/campus-engineering-drawing/figures/img_20261028_113359_4opdwmh8.webp)
 
-![尺寸数字方向与图线断开](/course-materials/campus-engineering-drawing/figures/img_20261028_113400_0is25788.png)
+![尺寸数字方向与图线断开](/course-materials/campus-engineering-drawing/figures/img_20261028_113400_0is25788.webp)
 
 > **三个关键间距**：尺寸线与轮廓线之间的间距**\> 7 mm**，最好**不超过 10 mm**；尺寸界线超出箭头约**2 mm**。
 
@@ -260,7 +260,7 @@ sources:
 - 尺寸界线沿**径向**引出，尺寸线画成**圆弧**，其圆心是该角的顶点；
 - 角度数字**一律水平书写**，通常写在尺寸线的中断处，必要时允许写在尺寸线外面或引出标注。
 
-![角度尺寸](/course-materials/campus-engineering-drawing/figures/img_20261028_113401_57euqhj1.png)
+![角度尺寸](/course-materials/campus-engineering-drawing/figures/img_20261028_113401_57euqhj1.webp)
 
 **(2) 直径尺寸**
 
@@ -268,7 +268,7 @@ sources:
 - 标注**球面直径**时，在 φ 前加注符号**S** （即 Sφ）；
 - 注：直径尺寸**可以标注在非圆视图上**。
 
-![直径尺寸](/course-materials/campus-engineering-drawing/figures/img_20261028_113403_jtftx07w.png)
+![直径尺寸](/course-materials/campus-engineering-drawing/figures/img_20261028_113403_jtftx07w.webp)
 
 **(3) 半径尺寸**
 
@@ -276,11 +276,11 @@ sources:
 - 应标注在**有圆弧的视图上**；
 - 标注**球面半径**时，在 R 前加注符号**S** （即 SR）。
 
-![半径尺寸](/course-materials/campus-engineering-drawing/figures/img_20261028_113404_pmvjfymg.png)
+![半径尺寸](/course-materials/campus-engineering-drawing/figures/img_20261028_113404_pmvjfymg.webp)
 
 **(4) 狭小部位尺寸的标注**：包括尺寸线终端用小圆点或斜线替代、尺寸数字引出标注、以及**圆弧半径过大或图纸范围内无法注出圆心位置**时的折线标注方法。
 
-![狭小部位尺寸的标注](/course-materials/campus-engineering-drawing/figures/img_20261028_113405_t4f6pzup.png)
+![狭小部位尺寸的标注](/course-materials/campus-engineering-drawing/figures/img_20261028_113405_t4f6pzup.webp)
 
 #### 5. 均匀分布的孔的标注（补充）
 
@@ -288,14 +288,14 @@ sources:
 - **沿圆周均匀分布**：如 `8×φ6 EQS` （EQS 表示均布）；
 - 当图中孔的**定位与分布已明确**时，可**省略 EQS**。
 
-![均匀分布的孔的标注](/course-materials/campus-engineering-drawing/figures/img_20261028_113407_isez5zts.png)
+![均匀分布的孔的标注](/course-materials/campus-engineering-drawing/figures/img_20261028_113407_isez5zts.webp)
 
 #### 6. 断面为正方形结构与均匀厚度板状零件
 
 - **断面为正方形**：可注成 `18×18` 、 `16×16` 的形式；
 - **均匀厚度的板状零件**：用厚度符号**t**标注（如 `t2` ）， **不必另画视图表示厚度**。
 
-![正方形结构与板厚标注](/course-materials/campus-engineering-drawing/figures/img_20261028_113408_vkv3e6g5.png)
+![正方形结构与板厚标注](/course-materials/campus-engineering-drawing/figures/img_20261028_113408_vkv3e6g5.webp)
 
 #### 7. 注意事项（图线正误对比）
 
@@ -303,9 +303,9 @@ sources:
 2. 尺寸线不能用其它图线代替，一般也不得与其它图线重合或画在其延长线上；
 3. 应**避免尺寸线相交**。
 
-![注意事项（一）](/course-materials/campus-engineering-drawing/figures/img_20261028_113701_57zwaxev.png)
+![注意事项（一）](/course-materials/campus-engineering-drawing/figures/img_20261028_113701_57zwaxev.webp)
 
-![注意事项（二）：避免尺寸线相交](/course-materials/campus-engineering-drawing/figures/img_20261028_113703_k9r2mqjp.png)
+![注意事项（二）：避免尺寸线相交](/course-materials/campus-engineering-drawing/figures/img_20261028_113703_k9r2mqjp.webp)
 
 ## 1.2 几何作图
 
@@ -321,13 +321,13 @@ $$
 
 通常写成**1:n**的形式（ $n = L/H$ ）。
 
-![斜度的概念](/course-materials/campus-engineering-drawing/figures/img_20261028_113418_hruwbdhm.png)
+![斜度的概念](/course-materials/campus-engineering-drawing/figures/img_20261028_113418_hruwbdhm.webp)
 
 **斜度符号画法**：以 h（= 字高）为基准的直角三角形符号，夹角**30°**，符号方向必须与**斜线方向一致**。
 
 **标注示例**：如 `∠1:5` ，配合 80、10 等定形尺寸画出斜度图形。
 
-![有斜度图形的画法与标注](/course-materials/campus-engineering-drawing/figures/img_20261028_113707_yriilcdk.png)
+![有斜度图形的画法与标注](/course-materials/campus-engineering-drawing/figures/img_20261028_113707_yriilcdk.webp)
 
 > 特别注意：斜度图形符号要与零件**斜面的方向一致**。
 
@@ -335,13 +335,13 @@ $$
 
 **定义**：锥度是指圆锥的**底面直径与高度之比 D:L**，或是圆锥台的**底圆直径与顶圆直径之差与高度之比**，通常写成**1:n**的形式。
 
-![锥度的概念](/course-materials/campus-engineering-drawing/figures/img_20261028_113421_zkx9nej9.png)
+![锥度的概念](/course-materials/campus-engineering-drawing/figures/img_20261028_113421_zkx9nej9.webp)
 
 **锥度符号画法**：符号为等腰三角形，底边长**2.5h**、高**1.4h** （h = 字高），符号方向与锥度方向一致。
 
 **标注示例**：如 `▷1:5` ，配合 φ20、25 等尺寸标注。
 
-![锥度的画法与标注](/course-materials/campus-engineering-drawing/figures/img_20261028_113422_h3u3bjtr.png)
+![锥度的画法与标注](/course-materials/campus-engineering-drawing/figures/img_20261028_113422_h3u3bjtr.webp)
 
 > 特别注意：锥度图形符号要与**圆锥的倾斜方向一致**。
 
@@ -354,7 +354,7 @@ $$
 - 与已知圆**外切**的圆，其**圆心轨迹**为已知圆的同心圆，半径 = 两圆半径之和；
 - 与已知圆内切时，圆心轨迹半径 = 两圆半径之差。
 
-![圆弧连接的原理：圆心轨迹](/course-materials/campus-engineering-drawing/figures/img_20261028_113428_shjlu4tq.png)
+![圆弧连接的原理：圆心轨迹](/course-materials/campus-engineering-drawing/figures/img_20261028_113428_shjlu4tq.webp)
 
 #### 基本作图（切线的画法）
 
@@ -365,7 +365,7 @@ $$
 3. 以 OA 为直径作圆，交圆 1 于点 C₁、C₂；
 4. 连接 AC₁、AC₂ 即为所求切线。
 
-![过圆外一点作圆的切线](/course-materials/campus-engineering-drawing/figures/img_20261028_113708_pduuqttz.png)
+![过圆外一点作圆的切线](/course-materials/campus-engineering-drawing/figures/img_20261028_113708_pduuqttz.webp)
 
 **② 作两圆的外公切线**：
 
@@ -375,7 +375,7 @@ $$
 4. 过 O₁ 作 O₂C₂ 的平行线；
 5. 连接 C₁C₂ 即为两圆的外公切线。
 
-![作两圆的外公切线](/course-materials/campus-engineering-drawing/figures/img_20261028_113425_luxsh4pb.png)
+![作两圆的外公切线](/course-materials/campus-engineering-drawing/figures/img_20261028_113425_luxsh4pb.webp)
 
 **③ 作两圆的内公切线**：
 
@@ -385,7 +385,7 @@ $$
 4. 过 O₁ 作 O₂C₂ 的平行线；
 5. 连接 C₁C₂ 即为两圆的内公切线。
 
-![作两圆的内公切线](/course-materials/campus-engineering-drawing/figures/img_20261028_113426_gxvehq6m.png)
+![作两圆的内公切线](/course-materials/campus-engineering-drawing/figures/img_20261028_113426_gxvehq6m.webp)
 
 #### 圆弧连接的四种基本类型
 
@@ -396,15 +396,15 @@ $$
 | (3) 用圆弧连接直线和圆弧（内切） | 以 r 为半径画弧，与直线及已知弧**内切** |
 | (4) 用圆弧连接两圆弧（外切 / 内切） | 分别以两已知圆圆心为圆心、R+r 或 R−r 作弧交得连接弧圆心 |
 
-![用圆弧连接两直线](/course-materials/campus-engineering-drawing/figures/img_20261028_113710_y7j256ai.png)
+![用圆弧连接两直线](/course-materials/campus-engineering-drawing/figures/img_20261028_113710_y7j256ai.webp)
 
-![用圆弧连接直线和圆弧（外切）](/course-materials/campus-engineering-drawing/figures/img_20261028_113712_cr9d9tdv.png)
+![用圆弧连接直线和圆弧（外切）](/course-materials/campus-engineering-drawing/figures/img_20261028_113712_cr9d9tdv.webp)
 
-![用圆弧连接直线和圆弧（内切）](/course-materials/campus-engineering-drawing/figures/img_20261028_113714_j83z0oj5.png)
+![用圆弧连接直线和圆弧（内切）](/course-materials/campus-engineering-drawing/figures/img_20261028_113714_j83z0oj5.webp)
 
-![用圆弧连接两圆弧（外切）](/course-materials/campus-engineering-drawing/figures/img_20261028_113716_wtt6woyz.png)
+![用圆弧连接两圆弧（外切）](/course-materials/campus-engineering-drawing/figures/img_20261028_113716_wtt6woyz.webp)
 
-![用圆弧连接两圆弧（内切）](/course-materials/campus-engineering-drawing/figures/img_20261028_113717_sw9likiu.png)
+![用圆弧连接两圆弧（内切）](/course-materials/campus-engineering-drawing/figures/img_20261028_113717_sw9likiu.webp)
 
 ### 四、平面图形作图方法及尺寸标注
 
@@ -417,7 +417,7 @@ $$
 | **定形尺寸** | 确定图形中各部分几何形状**大小**的尺寸；它的改变只引起**形状大小**的改变 |
 | **定位尺寸** | 确定各几何形状之间**相对位置**的尺寸；它的改变只引起**相对位置**的改变 |
 
-![尺寸分析](/course-materials/campus-engineering-drawing/figures/img_20261028_113719_7u7f1aqi.png)
+![尺寸分析](/course-materials/campus-engineering-drawing/figures/img_20261028_113719_7u7f1aqi.webp)
 
 #### 2. 平面图形的线段分析（三类线段）
 
@@ -427,7 +427,7 @@ $$
 | **中间线段** | 只有定形尺寸， **定位尺寸不全** | 需根据它与**一端**相邻线段的连接关系，用作图方法确定位置 |
 | **连接线段** | 只有定形尺寸， **没有定位尺寸** | 需根据它与**两端**相邻线段的连接关系，用作图方法确定位置 |
 
-![线段分析](/course-materials/campus-engineering-drawing/figures/img_20261028_113721_iwtlyupi.png)
+![线段分析](/course-materials/campus-engineering-drawing/figures/img_20261028_113721_iwtlyupi.webp)
 
 #### 3. 平面图形的作图步骤
 
@@ -437,17 +437,17 @@ $$
 4. 绘制中间线段、连接线段；
 5. 按国标的线型要求，整理线型、加粗轮廓线。
 
-![作图步骤](/course-materials/campus-engineering-drawing/figures/img_20261028_113723_cuknpx2o.png)
+![作图步骤](/course-materials/campus-engineering-drawing/figures/img_20261028_113723_cuknpx2o.webp)
 
 课件以同一个平面图形为例，逐帧演示了下面四步：
 
-![(1) 平面图形的尺寸分析](/course-materials/campus-engineering-drawing/figures/img_20261028_113724_jc4xw1r4.png)
+![(1) 平面图形的尺寸分析](/course-materials/campus-engineering-drawing/figures/img_20261028_113724_jc4xw1r4.webp)
 
-![(2) 画已知线段](/course-materials/campus-engineering-drawing/figures/img_20261028_113726_d2s6xh50.png)
+![(2) 画已知线段](/course-materials/campus-engineering-drawing/figures/img_20261028_113726_d2s6xh50.webp)
 
-![(3) 画中间线段](/course-materials/campus-engineering-drawing/figures/img_20261028_113728_ml30geqa.png)
+![(3) 画中间线段](/course-materials/campus-engineering-drawing/figures/img_20261028_113728_ml30geqa.webp)
 
-![(4) 画连接线段](/course-materials/campus-engineering-drawing/figures/img_20261028_113729_exriupy0.png)
+![(4) 画连接线段](/course-materials/campus-engineering-drawing/figures/img_20261028_113729_exriupy0.webp)
 
 #### 4. 平面图形的尺寸标注步骤
 
@@ -455,11 +455,11 @@ $$
 2. 标注已知线段的定形尺寸和定位尺寸；
 3. 标出中间线段、连接线段的尺寸。
 
-![尺寸标注步骤](/course-materials/campus-engineering-drawing/figures/img_20261028_113731_qr8pfax1.png)
+![尺寸标注步骤](/course-materials/campus-engineering-drawing/figures/img_20261028_113731_qr8pfax1.webp)
 
-![标注中间线段与连接线段](/course-materials/campus-engineering-drawing/figures/img_20261028_113446_bghbi541.png)
+![标注中间线段与连接线段](/course-materials/campus-engineering-drawing/figures/img_20261028_113446_bghbi541.webp)
 
-![课本例题](/course-materials/campus-engineering-drawing/figures/img_20261028_113733_719iwboi.png)
+![课本例题](/course-materials/campus-engineering-drawing/figures/img_20261028_113733_719iwboi.webp)
 
 ## 1.3 作图方法与例题
 
@@ -538,7 +538,7 @@ $$
 
 > 手工绘图是工程技术人员必须掌握的基本技能，正确使用制图工具能有效提高手工绘图的质量和速度。
 
-![补充章节](/course-materials/campus-engineering-drawing/figures/img_20261028_113735_zqyewjs0.png)
+![补充章节](/course-materials/campus-engineering-drawing/figures/img_20261028_113735_zqyewjs0.webp)
 
 ### 1. 铅笔
 
@@ -551,41 +551,41 @@ $$
 | B 或 2B | 描深粗实线 |
 | HB 或 H | 画中线或书写字体 |
 
-![铅笔画法](/course-materials/campus-engineering-drawing/figures/img_20261028_113450_0cpcwsb6.png)
+![铅笔画法](/course-materials/campus-engineering-drawing/figures/img_20261028_113450_0cpcwsb6.webp)
 
 ### 2. 图板、丁字尺
 
 - **图板**：手工绘图时用来铺放图纸的垫板，四周为硬木镶边， **较短的两边为导向边** （要求平直），中间板面为平整、稍有弹性的软木材料；有不同规格可选。
 - **丁字尺**：由尺头和尺身组成， **尺身正面上方那条边为工作边**。
 
-![图板与丁字尺](/course-materials/campus-engineering-drawing/figures/img_20261028_113737_zyyblnr4.png)
+![图板与丁字尺](/course-materials/campus-engineering-drawing/figures/img_20261028_113737_zyyblnr4.webp)
 
-![丁字尺的使用](/course-materials/campus-engineering-drawing/figures/img_20261028_113452_tyeqoxx2.png)
+![丁字尺的使用](/course-materials/campus-engineering-drawing/figures/img_20261028_113452_tyeqoxx2.webp)
 
 ### 3. 三角板
 
 三角板与丁字尺配合，可画垂直线、15° 及其倍数角的斜线。
 
-![三角板](/course-materials/campus-engineering-drawing/figures/img_20261028_113738_4gdjvypj.png)
+![三角板](/course-materials/campus-engineering-drawing/figures/img_20261028_113738_4gdjvypj.webp)
 
 ### 4. 圆规和分规
 
 - **圆规**：画圆和圆弧的工具。一脚装钢针（针脚，定圆心），另一脚装铅芯（笔脚，画线）。使用前应先调整针脚，使**针尖略长于铅芯**；笔脚上的铅芯应削成**楔形**，以便画出粗细均匀的圆弧。
 - **分规**：用于**等分和量取线段**的工具。
 
-![圆规和分规](/course-materials/campus-engineering-drawing/figures/img_20261028_113455_ekjkwxnk.png)
+![圆规和分规](/course-materials/campus-engineering-drawing/figures/img_20261028_113455_ekjkwxnk.webp)
 
-![分规](/course-materials/campus-engineering-drawing/figures/img_20261028_113456_s1m0p61v.png)
+![分规](/course-materials/campus-engineering-drawing/figures/img_20261028_113456_s1m0p61v.webp)
 
 ### 5. 曲线板
 
 曲线板是用来描绘**非圆曲线**的常用工具。
 
-![曲线板](/course-materials/campus-engineering-drawing/figures/img_20261028_113457_lf6lsbtu.png)
+![曲线板](/course-materials/campus-engineering-drawing/figures/img_20261028_113457_lf6lsbtu.webp)
 
 ### 6. 其他制图用品
 
-![其他制图用品](/course-materials/campus-engineering-drawing/figures/img_20261028_113459_q7pk7577.png)
+![其他制图用品](/course-materials/campus-engineering-drawing/figures/img_20261028_113459_q7pk7577.webp)
 
 ## 课堂小结
 

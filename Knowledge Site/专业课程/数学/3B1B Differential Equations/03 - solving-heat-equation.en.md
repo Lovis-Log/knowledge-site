@@ -198,7 +198,7 @@ These are the building blocks from which the general solution will be assembled.
 - A rate proportional to the value itself implies an exponential — the hinge of the whole derivation.
 - The PDE alone is insufficient: an insulated rod must stay flat at both ends, so $\partial_x T=0$ there.
 - A boundary point has only one neighbour, which is the physical origin of the special endpoint behaviour; slope is proportional to heat flow.
-- Cosine handles the $x=0$ end; tuning the frequency to $\omega=n\pi/L$ handles the other.
+- Cosine handles the $x=0$ end; tuning the frequency to $\omega=\dfrac{n\pi}{L}$ handles the other.
 - The $\omega^2$ from the second derivative makes high frequencies decay faster — double the frequency, quadruple the rate.
 - The result is a family of modes $T_n$, ready to be superposed in the next lecture.
 
@@ -220,9 +220,9 @@ Reference answer: its second spatial derivative is zero and its time derivative 
 
 Reference answer: differentiating $\cos(\omega x)$ twice in space produces a factor $\omega^2$, so the right-hand side becomes $-\alpha\omega^2\cos(\omega x)$ and the decay rate is $\alpha\omega^2$. Intuitively, a higher frequency means sharper curvature over the same length, larger temperature differences between neighbours, and therefore faster heat exchange. The quadratic dependence comes from the second derivative itself.
 
-**5. Why are the admissible frequencies integer multiples of $\pi/L$, and what does $n=0$ correspond to?**
+**5. Why are the admissible frequencies integer multiples of $\dfrac{\pi}{L}$, and what does $n=0$ correspond to?**
 
-Reference answer: $\cos(\omega x)$ already has zero slope at $x=0$; zero slope at $x=L$ requires $\sin(\omega L)=0$, hence $\omega L=n\pi$ and $\omega=n\pi/L$. At $n=0$ the function is constant, with zero second derivative and zero time derivative, satisfying both the PDE and the boundary conditions — physically, a rod at uniform temperature that no longer changes.
+Reference answer: $\cos(\omega x)$ already has zero slope at $x=0$; zero slope at $x=L$ requires $\sin(\omega L)=0$, hence $\omega L=n\pi$ and $\omega=\dfrac{n\pi}{L}$. At $n=0$ the function is constant, with zero second derivative and zero time derivative, satisfying both the PDE and the boundary conditions — physically, a rod at uniform temperature that no longer changes.
 
 ## How it connects
 

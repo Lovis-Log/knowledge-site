@@ -16,14 +16,14 @@ sources: [{"kind": "article", "title": "5 刚体力学习题.pdf", "url": "https
 
 <!-- homework-topic: 子弹穿过悬挂棒后棒偏转 $90^\circ$，求子弹初速 -->
 
-一根长为 $l$、质量为 $M$ 的匀质棒自由悬挂于通过其上端的光滑水平轴上。现有一质量为 $m$ 的子弹以水平速度 $v_0$ 射向棒的中心，并以 $v_0/2$ 的水平速度穿出棒，此后棒的最大偏转角恰为 $90^\circ$，则 $v_0$ 的大小为
+一根长为 $l$、质量为 $M$ 的匀质棒自由悬挂于通过其上端的光滑水平轴上。现有一质量为 $m$ 的子弹以水平速度 $v_0$ 射向棒的中心，并以 $\dfrac{v_0}{2}$ 的水平速度穿出棒，此后棒的最大偏转角恰为 $90^\circ$，则 $v_0$ 的大小为
 
 （A）$\dfrac{4M}{m}\sqrt{\dfrac{gl}{3}}$；
 （B）$\sqrt{\dfrac{gl}{2}}$；
 （C）$\dfrac{2M}{m}\sqrt{gl}$；
 （D）$\dfrac{16M^{2}gl}{3m^{2}}$。
 
-![子弹穿过悬挂棒](/course-materials/campus-basic-physics/figures/35-01.png)
+![子弹穿过悬挂棒](/course-materials/campus-basic-physics/figures/35-01.webp)
 
 **答案：A**
 
@@ -31,7 +31,7 @@ sources: [{"kind": "article", "title": "5 刚体力学习题.pdf", "url": "https
 $$
 J=\frac13Ml^{2}.
 $$
-子弹射入点和穿出点均在棒的中点，距 $O$ 为 $l/2$。角动量守恒：
+子弹射入点和穿出点均在棒的中点，距 $O$ 为 $\dfrac{l}{2}$。角动量守恒：
 $$
 mv_0\frac l2=m\frac{v_0}{2}\frac l2+J\omega .
 $$
@@ -41,7 +41,7 @@ $$
 \ \Longrightarrow\
 \omega=\frac{3mv_0}{4Ml}.
 $$
-棒偏转到 $90^\circ$ 时，质心升高 $l/2$，由机械能守恒：
+棒偏转到 $90^\circ$ 时，质心升高 $\dfrac{l}{2}$，由机械能守恒：
 $$
 \frac12J\omega^{2}=Mg\frac l2
 \ \Longrightarrow\
@@ -93,13 +93,13 @@ $$
 
 一个转动惯量为 $J$ 的圆盘绕一固定轴转动，初角速度为 $\omega_0$。设它所受阻力矩与转动角速度成正比 $M=-k\omega$（$k$ 为正常数）。
 
-（1）它的角速度从 $\omega_0$ 变为 $\omega_0/2$ 所需时间是
+（1）它的角速度从 $\omega_0$ 变为 $\dfrac{\omega_0}{2}$ 所需时间是
 
-（A）$J/2$；（B）$J/k$；（C）$(J/k)\ln2$；（D）$J/(2k)$。
+（A）$\dfrac{J}{2}$；（B）$J/k$；（C）$(J/k)\ln2$；（D）$\dfrac{J}{2k}$。
 
 （2）在上述过程中阻力矩所做的功为
 
-（A）$J\omega_0^{2}/4$；（B）$-3J\omega_0^{2}/8$；（C）$-J\omega_0^{2}/4$；（D）$-J\omega_0^{2}/8$。
+（A）$\dfrac{J\omega_0^{2}}{4}$；（B）$-\dfrac{3J\omega_0^{2}}{8}$；（C）$-\dfrac{J\omega_0^{2}}{4}$；（D）$-\dfrac{J\omega_0^{2}}{8}$。
 
 **答案：（1）C；（2）B。**
 
@@ -111,9 +111,9 @@ $$
 $$
 \frac{\mathrm{d}\omega}{\omega}=-\frac{k}{J}\mathrm{d}t .
 $$
-从 $\omega_0$ 积分到 $\omega_0/2$：
+从 $\omega_0$ 积分到 $\dfrac{\omega_0}{2}$：
 $$
-\ln\frac{\omega_0/2}{\omega_0}=-\frac{k}{J}t
+\ln\frac{\frac{\omega_0}{2}}{\omega_0}=-\frac{k}{J}t
 \ \Longrightarrow\
 t=\frac{J}{k}\ln2 .
 $$
@@ -134,7 +134,7 @@ $$
 
 （A）$\alpha_1>\alpha_2$；（B）$\alpha_1=\alpha_2$；（C）$\alpha_1<\alpha_2$；（D）不能确定。
 
-![两种施力方式的定滑轮](/course-materials/campus-basic-physics/figures/35-02.png)
+![两种施力方式的定滑轮](/course-materials/campus-basic-physics/figures/35-02.webp)
 
 **答案：A**
 
@@ -152,7 +152,7 @@ $$
 $$
 TR=J\alpha_2,\qquad a=R\alpha_2 .
 $$
-由 $T=J\alpha_2/R$ 代入重物方程：
+由 $T=\dfrac{J\alpha_2}{R}$ 代入重物方程：
 $$
 mg-\frac{J\alpha_2}{R}=mR\alpha_2
 \ \Longrightarrow\
@@ -178,7 +178,7 @@ $$
 
 > 原卷选项 (C) 的公式与“不变”字样互相矛盾，按原卷保留。
 
-![两子弹射入转盘](/course-materials/campus-basic-physics/figures/35-03.png)
+![两子弹射入转盘](/course-materials/campus-basic-physics/figures/35-03.webp)
 
 **答案：B**
 
@@ -186,7 +186,7 @@ $$
 $$
 J_1\omega_1+J\omega_0-J_2\omega_2=(J_1+J_2+J)\omega .
 $$
-其中 $J_1=J_2=mr^{2}$，$\omega_1=\omega_2=v/r$，故左边只剩 $J\omega_0$：
+其中 $J_1=J_2=mr^{2}$，$\omega_1=\omega_2=\dfrac{v}{r}$，故左边只剩 $J\omega_0$：
 $$
 J\omega_0=(2J_1+J)\omega
 \ \Longrightarrow\
@@ -204,7 +204,7 @@ $$
 
 **答案：C**
 
-**解：** 碰撞过程对转轴的角动量守恒。小球击中杆的一端，距轴 $l/2$；碰后小球与杆一起转动。完全非弹性碰撞有动能损失，这里用角动量守恒求 $\omega$。系统转动惯量
+**解：** 碰撞过程对转轴的角动量守恒。小球击中杆的一端，距轴 $\dfrac{l}{2}$；碰后小球与杆一起转动。完全非弹性碰撞有动能损失，这里用角动量守恒求 $\omega$。系统转动惯量
 $$
 J=J_0+m\left(\frac l2\right)^{2}
 =\frac{1}{12}ml^{2}+\frac14ml^{2}
@@ -278,7 +278,7 @@ $$
 棒的转动惯量 $J=\dfrac13mL^{2}$，角加速度大小
 $$
 \alpha=\frac{M_f}{J}
-=\frac{\mu mgL/2}{mL^{2}/3}
+=\frac{\frac{\mu mgL}{2}}{\frac{mL^{2}}{3}}
 =\frac{3\mu g}{2L}.
 $$
 停止所需时间
@@ -326,7 +326,7 @@ $\Delta E_k>0$，说明人走近盘心时靠自身内力做功，使系统转动
 
 <!-- homework-topic: 砂粒落到转台上使角速度减半所需时间 -->
 
-如图所示，转台绕中心竖直轴以角速度 $\omega_0$ 作匀速转动，转台对该轴的转动惯量 $J=5\times10^{-5}\ \mathrm{kg\cdot m^{2}}$。现有砂粒以 $1\ \mathrm{g/s}$ 的流量落到转台，并粘在台面形成一半径 $r=0.1\ \mathrm{m}$ 的圆。则使转台角速度变为 $\omega_0/2$ 所花的时间为 $\underline{\qquad}$。
+如图所示，转台绕中心竖直轴以角速度 $\omega_0$ 作匀速转动，转台对该轴的转动惯量 $J=5\times10^{-5}\ \mathrm{kg\cdot m^{2}}$。现有砂粒以 $1\ \mathrm{g/s}$ 的流量落到转台，并粘在台面形成一半径 $r=0.1\ \mathrm{m}$ 的圆。则使转台角速度变为 $\dfrac{\omega_0}{2}$ 所花的时间为 $\underline{\qquad}$。
 
 **答案：$5\ \mathrm{s}$。**
 
@@ -359,7 +359,7 @@ $$
 
 如图所示，一轻绳跨过两个质量均为 $m$、半径均为 $R$ 的匀质圆盘状定滑轮。绳的两端分别系着质量分别为 $m$ 和 $2m$ 的重物，不计滑轮转轴的摩擦。将系统由静止释放，且绳与两滑轮间均无相对滑动，则两滑轮之间绳的张力为 $\underline{\qquad}$。
 
-![两滑轮与 m、2m 重物](/course-materials/campus-basic-physics/figures/35-04.png)
+![两滑轮与 m、2m 重物](/course-materials/campus-basic-physics/figures/35-04.webp)
 
 **答案：$T=\dfrac{11}{8}mg$。**
 
@@ -369,7 +369,7 @@ $$
 $$
 2mg-T_1=2ma,\qquad T_2-mg=ma .
 $$
-两滑轮均为匀质圆盘，$J=\dfrac12mR^{2}$，角加速度 $\alpha=a/R$。对右滑轮：
+两滑轮均为匀质圆盘，$J=\dfrac12mR^{2}$，角加速度 $\alpha=\dfrac{a}{R}$。对右滑轮：
 $$
 (T_1-T)R=J\alpha=\frac12mR^{2}\cdot\frac aR
 \ \Longrightarrow\
@@ -414,12 +414,12 @@ $$
 
 <!-- homework-topic: 斜面上物体经绳带动飞轮时的加速度与绳中张力 -->
 
-一物体质量为 $m=20\ \mathrm{kg}$，沿一和水平面成 $30^\circ$ 角的斜面下滑，如图三 1 所示，滑动摩擦因数为 $1/(2\sqrt3)$，绳的一端系于物体上，另一端绕在匀质飞轮上，飞轮可绕中心轴转动，质量为 $M=10\ \mathrm{kg}$，半径为 $0.1\ \mathrm{m}$。求：
+一物体质量为 $m=20\ \mathrm{kg}$，沿一和水平面成 $30^\circ$ 角的斜面下滑，如图三 1 所示，滑动摩擦因数为 $\dfrac{1}{2\sqrt3}$，绳的一端系于物体上，另一端绕在匀质飞轮上，飞轮可绕中心轴转动，质量为 $M=10\ \mathrm{kg}$，半径为 $0.1\ \mathrm{m}$。求：
 
 （1）物体的加速度；
 （2）绳中的张力。
 
-![斜面、绳与飞轮](/course-materials/campus-basic-physics/figures/35-05.png)
+![斜面、绳与飞轮](/course-materials/campus-basic-physics/figures/35-05.webp)
 
 **答案：（1）$a=1.96\ \mathrm{m/s^{2}}$，沿斜面向下；（2）$T=9.8\ \mathrm{N}$。**
 
@@ -438,7 +438,7 @@ $$
 代入 $J$：
 $$
 T=\frac{J\alpha}{r}
-=\frac{\frac12Mr^{2}\cdot(a/r)}{r}
+=\frac{\frac12Mr^{2}\cdot(\frac{a}{r})}{r}
 =\frac12Ma .
 $$
 将 $T=\frac12Ma$ 代入物体方程：
@@ -455,8 +455,8 @@ $$
 $$
 故
 $$
-a=\frac{mg/4}{m+M/2}
-=\frac{20\times9.8/4}{20+5}
+a=\frac{\frac{mg}{4}}{m+\frac{M}{2}}
+=\frac{\frac{20\times9.8}{4}}{20+5}
 =\frac{49}{25}
 =1.96\ \mathrm{m/s^{2}}.
 $$
@@ -494,7 +494,7 @@ T_1=\frac{m_1\left(m_2+\dfrac{J}{r^{2}}\right)}{D}g,\qquad
 T_2=\frac{m_1m_2}{D}g .
 $$
 
-**解：** （1）设物体 1 向下运动、物体 2 向右运动，加速度大小均为 $a$；绳中张力分别为 $T_1$（竖直段）与 $T_2$（水平段）。滑轮角加速度 $\alpha=a/r$，取转动方向与运动一致。
+**解：** （1）设物体 1 向下运动、物体 2 向右运动，加速度大小均为 $a$；绳中张力分别为 $T_1$（竖直段）与 $T_2$（水平段）。滑轮角加速度 $\alpha=\dfrac{a}{r}$，取转动方向与运动一致。
 
 对物体 1：
 $$
@@ -525,25 +525,25 @@ $$
 $$
 故
 $$
-a=\frac{m_1-\mu m_2}{m_1+m_2+J/r^{2}}g .
+a=\frac{m_1-\mu m_2}{m_1+m_2+\frac{J}{r^{2}}}g .
 $$
 于是
 $$
 T_1=m_1(g-a)
-=\frac{m_1\left[m_2(1+\mu)+J/r^{2}\right]}{m_1+m_2+J/r^{2}}g,
+=\frac{m_1\left[m_2(1+\mu)+\frac{J}{r^{2}}\right]}{m_1+m_2+\frac{J}{r^{2}}}g,
 $$
 $$
 T_2=m_2(a+\mu g)
-=\frac{m_2\left[m_1(1+\mu)+\mu J/r^{2}\right]}{m_1+m_2+J/r^{2}}g .
+=\frac{m_2\left[m_1(1+\mu)+\frac{\mu J}{r^{2}}\right]}{m_1+m_2+\frac{J}{r^{2}}}g .
 $$
 
 （2）$\mu=0$ 时，将上式中的 $\mu$ 置零：
 $$
-a=\frac{m_1}{m_1+m_2+J/r^{2}}g,
+a=\frac{m_1}{m_1+m_2+\frac{J}{r^{2}}}g,
 $$
 $$
-T_1=\frac{m_1\left(m_2+J/r^{2}\right)}{m_1+m_2+J/r^{2}}g,\qquad
-T_2=\frac{m_1m_2}{m_1+m_2+J/r^{2}}g .
+T_1=\frac{m_1\left(m_2+\frac{J}{r^{2}}\right)}{m_1+m_2+\frac{J}{r^{2}}}g,\qquad
+T_2=\frac{m_1m_2}{m_1+m_2+\frac{J}{r^{2}}}g .
 $$
 校验：$J=0$ 且 $\mu=0$ 时，$a=\dfrac{m_1g}{m_1+m_2}$，$T_1=T_2=\dfrac{m_1m_2g}{m_1+m_2}$，退化为理想轻绳结果。
 
@@ -555,7 +555,7 @@ $$
 
 **答案：$E_k=0.98\ \mathrm{J}$；$\omega=8.57\ \mathrm{rad/s}$。**
 
-**解：** 杆绕端点转动，$J=\dfrac13ml^{2}$。从水平到铅直，质心下降 $l/2$，重力势能转化为转动动能：
+**解：** 杆绕端点转动，$J=\dfrac13ml^{2}$。从水平到铅直，质心下降 $\dfrac{l}{2}$，重力势能转化为转动动能：
 $$
 E_k=mg\frac l2
 =0.5\times9.8\times0.2
@@ -564,7 +564,7 @@ $$
 由 $E_k=\dfrac12J\omega^{2}$：
 $$
 \omega=\sqrt{\frac{2E_k}{J}}
-=\sqrt{\frac{2mg(l/2)}{ml^{2}/3}}
+=\sqrt{\frac{2mg(\frac{l}{2})}{\frac{ml^{2}}{3}}}
 =\sqrt{\frac{3g}{l}}
 =\sqrt{\frac{3\times9.8}{0.4}}
 =8.57\ \mathrm{rad/s}.
@@ -576,7 +576,7 @@ $$
 
 如图所示，滑轮的转动惯量 $J=0.5\ \mathrm{kg\cdot m^{2}}$，半径 $r=30\ \mathrm{cm}$，弹簧的劲度系数 $k=2.0\ \mathrm{N/m}$，重物的质量 $m=2.0\ \mathrm{kg}$。当此滑轮—重物系统从静止开始启动，开始时弹簧没有伸长。滑轮与绳子间无相对滑动，其它部分摩擦忽略不计。问物体能沿斜面下滑多远？当物体沿斜面下滑 $1.00\ \mathrm{m}$ 时，它的速率有多大？
 
-![斜面、弹簧与滑轮](/course-materials/campus-basic-physics/figures/35-07.png)
+![斜面、弹簧与滑轮](/course-materials/campus-basic-physics/figures/35-07.webp)
 
 **答案：（1）$x_{\max}=11.8\ \mathrm{m}$；（2）下滑 $1.00\ \mathrm{m}$ 时 $v=1.7\ \mathrm{m/s}$。**
 
@@ -585,7 +585,7 @@ $$
 mgx\sin37^\circ
 =\frac12kx^{2}+\frac12mv^{2}+\frac12J\omega^{2}.
 $$
-代入 $\omega=v/r$：
+代入 $\omega=\dfrac{v}{r}$：
 $$
 mgx\sin37^\circ
 =\frac12kx^{2}+\frac12\left(m+\frac{J}{r^{2}}\right)v^{2}.
@@ -604,7 +604,7 @@ $$
 $$
 v^{2}
 =\frac{2mgx\sin37^\circ-kx^{2}}
-{m+J/r^{2}}.
+{m+\frac{J}{r^{2}}}.
 $$
 计算分子：
 $$
@@ -628,12 +628,12 @@ $$
 
 <!-- homework-topic: 子弹射入悬挂木棒后的角速度与最大偏转角 -->
 
-长 $l=0.40\ \mathrm{m}$、质量 $M=1.00\ \mathrm{kg}$ 的匀质木棒，可绕水平轴 $O$ 在竖直平面内转动，开始时棒自然竖直悬垂。现有质量 $m=8\ \mathrm{g}$ 的子弹以 $v=200\ \mathrm{m/s}$ 的速率从 $A$ 点射入棒中，$A$、$O$ 点的距离为 $3l/4$，如图所示。求：
+长 $l=0.40\ \mathrm{m}$、质量 $M=1.00\ \mathrm{kg}$ 的匀质木棒，可绕水平轴 $O$ 在竖直平面内转动，开始时棒自然竖直悬垂。现有质量 $m=8\ \mathrm{g}$ 的子弹以 $v=200\ \mathrm{m/s}$ 的速率从 $A$ 点射入棒中，$A$、$O$ 点的距离为 $\dfrac{3l}{4}$，如图所示。求：
 
 （1）棒开始运动时的角速度；
 （2）棒的最大偏转角。
 
-![子弹射入木棒](/course-materials/campus-basic-physics/figures/35-08.png)
+![子弹射入木棒](/course-materials/campus-basic-physics/figures/35-08.webp)
 
 **答案：（1）$\omega\approx8.9\ \mathrm{rad/s}$，（2）$\theta\approx94.3^\circ$。**
 
@@ -641,7 +641,7 @@ $$
 $$
 J_{\text{rod}}=\frac13Ml^{2}.
 $$
-子弹击中点距 $O$ 为 $3l/4$，碰后与棒一起转动，系统转动惯量
+子弹击中点距 $O$ 为 $\dfrac{3l}{4}$，碰后与棒一起转动，系统转动惯量
 $$
 J=J_{\text{rod}}+m\left(\frac{3l}{4}\right)^{2}
 =\frac13Ml^{2}+\frac{9}{16}ml^{2}.
@@ -700,7 +700,7 @@ $$
 （1）这碰撞设为弹性碰撞，试计算小球初速 $v_0$ 的值；
 （2）相撞时，小球受到多大的冲量？
 
-![弹性小球撞击木棒](/course-materials/campus-basic-physics/figures/35-09.png)
+![弹性小球撞击木棒](/course-materials/campus-basic-physics/figures/35-09.webp)
 
 **答案：**
 

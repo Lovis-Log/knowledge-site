@@ -109,7 +109,7 @@ f(x_k)=f'(x_k)(x_k-x_{k+1})
 $$
 中令 $k\to\infty$：左端 $f(x_k)\to f(L)$；而 $\{x_k\}$ 收敛，故 $x_k-x_{k+1}\to0$，又 $f'$ 在 $[x^*,x_0]$ 上连续从而有界，所以右端 $f'(x_k)(x_k-x_{k+1})\to0$。于是 $f(L)=0$，即 $L=x^*$。
 
-![牛顿切线法：切线与 $x$ 轴的交点逼近根](/images/campus-mathematical-analysis/22-newton-tangent.png)
+![牛顿切线法：切线与 $x$ 轴的交点逼近根](/images/campus-mathematical-analysis/22-newton-tangent.webp)
 
 ## 例 1：用牛顿法开平方
 
@@ -226,7 +226,7 @@ $$
 **初值太远，迭代发散** 对 $f(x)=\arctan x$ 取 $x_0=3$：
 
 $$
-x_1=3-\frac{\arctan3}{1/(1+3^2)}=3-10\arctan3\approx-9.49,
+x_1=3-\frac{\arctan3}{\frac{1}{1+3^2}}=3-10\arctan3\approx-9.49,
 $$
 下一步会跳到更远的地方，序列不收敛。
 

@@ -26,7 +26,7 @@ The auction part begins with why auctions exist at all. Most things are sold at 
 
 Then the model: a first-price sealed-bid auction, actually played in class on MobLab. The results are striking — allocation was highly efficient (three groups at 100%, two more at 93% and 82%), but almost everyone bid too high. Repeating the exercise as a second-price auction, bids landed almost exactly on valuations. The contrast between the two experiments puts the incentive difference between the formats on the table.
 
-The lecture closes by solving the simplest first-price equilibrium: two bidders with valuations drawn independently and uniformly from $[0,1]$. Guess a symmetric linear strategy $b=\alpha v$, compute the expected payoff, and the first-order condition delivers $b=v/2$, hence $\alpha=1/2$.
+The lecture closes by solving the simplest first-price equilibrium: two bidders with valuations drawn independently and uniformly from $[0,1]$. Guess a symmetric linear strategy $b=\alpha v$, compute the expected payoff, and the first-order condition delivers $b=\dfrac{v}{2}$, hence $\alpha=\dfrac{1}{2}$.
 
 ## Timeline
 
@@ -48,11 +48,11 @@ The lecture closes by solving the simplest first-price equilibrium: two bidders 
 | 46:15 | Writing the payoff function in three cases |
 | 55:18 | Guessing a symmetric linear equilibrium $b=\alpha v$ |
 | 1:04:19 | Expected payoff and the win-more versus earn-more trade-off |
-| 1:08:15 | The optimal bid is $v/2$, so $\alpha=1/2$ |
+| 1:08:15 | The optimal bid is $\dfrac{v}{2}$, so $\alpha=\dfrac{1}{2}$ |
 
 ## Cournot under unknown demand
 
-The model: two firms, inverse demand $P=\theta-Q$ with $Q=q_1+q_2$, and zero marginal cost to keep the algebra clean. (Supplement: with a positive cost the form is unchanged; replace each $\theta$ by $\theta-c$ and the first-order condition becomes $q_1=(\theta-c-q_2)/2$, with the averaging result intact.) The intercept takes two values $\theta_L<\theta_H$ with probability $1/2$ each, and this distribution is common knowledge.
+The model: two firms, inverse demand $P=\theta-Q$ with $Q=q_1+q_2$, and zero marginal cost to keep the algebra clean. (Supplement: with a positive cost the form is unchanged; replace each $\theta$ by $\theta-c$ and the first-order condition becomes $q_1=\dfrac{\theta-c-q_2}{2}$, with the averaging result intact.) The intercept takes two values $\theta_L<\theta_H$ with probability $\dfrac{1}{2}$ each, and this distribution is common knowledge.
 
 Firm 1 observes $\theta$; firm 2 does not. The type spaces are
 
@@ -87,9 +87,9 @@ $$
 
 The first two are transparent: knowing the state is $\theta_L$, price is computed with $\theta_L$; knowing it is $\theta_H$, with $\theta_H$. Ball stresses that $q_1'$ is just a number, not a function evaluated somewhere, and the prime is not a derivative.
 
-The third deserves a closer look. Firm 2 does not know the state, so he takes an expectation with weights $1/2$ and $1/2$. And the state affects his payoff through **two channels**: it shifts the intercept directly (high demand means a higher price, which helps him), and it shifts firm 1's output (high demand makes firm 1 produce more, which lowers the price and hurts him). The two effects point in opposite directions, which is the most interesting feature of the model. Note also that $q_2'$ inside the brackets is **the same number** in both states: firm 2 cannot observe the state, so he cannot produce more in the high state and less in the low one.
+The third deserves a closer look. Firm 2 does not know the state, so he takes an expectation with weights $\dfrac{1}{2}$ and $\dfrac{1}{2}$. And the state affects his payoff through **two channels**: it shifts the intercept directly (high demand means a higher price, which helps him), and it shifts firm 1's output (high demand makes firm 1 produce more, which lowers the price and hurts him). The two effects point in opposite directions, which is the most interesting feature of the model. Note also that $q_2'$ inside the brackets is **the same number** in both states: firm 2 cannot observe the state, so he cannot produce more in the high state and less in the low one.
 
-**Step three: first-order conditions.** All three objectives are downward-opening quadratics of the form $q(A-q)$, so the first-order conditions give global maxima and second-order conditions are automatic. For the first two, use the familiar "$q(A-q)$ is maximised at $q=A/2$":
+**Step three: first-order conditions.** All three objectives are downward-opening quadratics of the form $q(A-q)$, so the first-order conditions give global maxima and second-order conditions are automatic. For the first two, use the familiar "$q(A-q)$ is maximised at $q=\dfrac{A}{2}$":
 
 $$
 q_1(\theta_L)=\frac{\theta_L-q_2}{2},\qquad
@@ -98,7 +98,7 @@ $$
 
 One fact is immediate: $q_1(\theta_H)>q_1(\theta_L)$, since the right-hand sides differ only in $\theta$ while $q_2$ is common. Higher demand means more output, as intuition suggests.
 
-For the third, expand first. The factor $1/2$ does not affect the location of the maximum (just as maximising $3x^2$ and $2x^2$ have the same maximiser), so it can be dropped, and the two pieces combined:
+For the third, expand first. The factor $\dfrac{1}{2}$ does not affect the location of the maximum (just as maximising $3x^2$ and $2x^2$ have the same maximiser), so it can be dropped, and the two pieces combined:
 
 $$
 q_2'\big(\theta_H-q_2'-q_1(\theta_H)\big)+q_2'\big(\theta_L-q_2'-q_1(\theta_L)\big).
@@ -145,7 +145,7 @@ $$
 
 which is exactly Ball's remark in class: **the uninformed firm produces the average of the informed firm's two type-contingent outputs**. This matches the ex ante intuition — I face high demand with probability one half and low demand with probability one half, so I plan for the average.
 
-One coincidence is worth recording: in a complete-information game with the intercept set to the mean $\bar\theta=(\theta_L+\theta_H)/2$ and known to both, the symmetric Cournot equilibrium ($n=2$, $c=0$) is $\bar\theta/3=(\theta_L+\theta_H)/6$, precisely $q_2$. Ball calls this a detail, but it shows that "take expectations" here coincides with "run the complete-information analysis at the average parameter".
+One coincidence is worth recording: in a complete-information game with the intercept set to the mean $\bar\theta=\dfrac{\theta_L+\theta_H}{2}$ and known to both, the symmetric Cournot equilibrium ($n=2$, $c=0$) is $\dfrac{\bar\theta}{3}=\dfrac{\theta_L+\theta_H}{6}$, precisely $q_2$. Ball calls this a detail, but it shows that "take expectations" here coincides with "run the complete-information analysis at the average parameter".
 
 The ordering is always determined:
 
@@ -153,7 +153,7 @@ $$
 q_1(\theta_L)<q_2<q_1(\theta_H).
 $$
 
-On the left: $q_1(\theta_L)<q_2\iff(\theta_L-q_2)/2<q_2\iff\theta_L<3q_2=(\theta_L+\theta_H)/2\iff\theta_L<\theta_H$. The right-hand inequality is identical. So "the uninformed firm's output lies between the informed firm's two" is not an artefact of the parameterisation but a necessity. All of this presumes an interior solution: if $\theta_H>5\theta_L$, then $q_1(\theta_L)=(\theta_L-q_2)/2$ comes out negative, the constraint $q_1\ge0$ binds, the low type produces nothing, and both the first-order conditions and the averaging result have to be redone.
+On the left: $q_1(\theta_L)<q_2\iff\dfrac{\theta_L-q_2}{2}<q_2\iff\theta_L<3q_2=\dfrac{\theta_L+\theta_H}{2}\iff\theta_L<\theta_H$. The right-hand inequality is identical. So "the uninformed firm's output lies between the informed firm's two" is not an artefact of the parameterisation but a necessity. All of this presumes an interior solution: if $\theta_H>5\theta_L$, then $q_1(\theta_L)=\dfrac{\theta_L-q_2}{2}$ comes out negative, the constraint $q_1\ge0$ binds, the low type produces nothing, and both the first-order conditions and the averaging result have to be redone.
 
 ## Why auctions
 
@@ -237,7 +237,7 @@ $$
 =(v_1-b_1)\cdot\Pr\big[b_1>\alpha v_2\big].
 $$
 
-Losing pays zero, so only the winning branch matters; the tie branch drops out as well, since $v_2$ is continuous and $\alpha v_2$ equals the fixed number $b_1$ with probability zero — the point made when the payoff function was written down. And $\Pr[b_1>\alpha v_2]=\Pr[v_2<b_1/\alpha]$, which under uniformity equals $b_1/\alpha$, provided $b_1\le\alpha$ — that is, provided I do not bid above the highest bid my opponent could make. That proviso is safe: bidding above $\alpha$ guarantees a win, so raising the bid further only raises the price paid.
+Losing pays zero, so only the winning branch matters; the tie branch drops out as well, since $v_2$ is continuous and $\alpha v_2$ equals the fixed number $b_1$ with probability zero — the point made when the payoff function was written down. And $\Pr[b_1>\alpha v_2]=\Pr[v_2<\dfrac{b_1}{\alpha}]$, which under uniformity equals $\dfrac{b_1}{\alpha}$, provided $b_1\le\alpha$ — that is, provided I do not bid above the highest bid my opponent could make. That proviso is safe: bidding above $\alpha$ guarantees a win, so raising the bid further only raises the price paid.
 
 Hence
 
@@ -245,15 +245,15 @@ $$
 \max_{b_1}\ (v_1-b_1)\frac{b_1}{\alpha}.
 $$
 
-Since $\alpha$ is a constant it does not affect the maximiser, and $b_1(v_1-b_1)$ has the familiar $q(A-q)$ shape, maximised at $b_1=v_1/2$. So
+Since $\alpha$ is a constant it does not affect the maximiser, and $b_1(v_1-b_1)$ has the familiar $q(A-q)$ shape, maximised at $b_1=\dfrac{v_1}{2}$. So
 
 $$
 b_1^\ast=\frac{v_1}{2}.
 $$
 
-One check remains on the proviso used above: at $\alpha=1/2$ the solution satisfies $b_1^\ast=v_1/2\le 1/2=\alpha$ for every $v_1\in[0,1]$, so no type falls into the $b_1>\alpha$ case and $\Pr[b_1>\alpha v_2]=b_1/\alpha$ is valid across the whole type space.
+One check remains on the proviso used above: at $\alpha=\dfrac{1}{2}$ the solution satisfies $b_1^\ast=\dfrac{v_1}{2}\le \dfrac{1}{2}=\alpha$ for every $v_1\in[0,1]$, so no type falls into the $b_1>\alpha$ case and $\Pr[b_1>\alpha v_2]=\dfrac{b_1}{\alpha}$ is valid across the whole type space.
 
-**Matching coefficients.** The guess was $b=\alpha v$ and the best response is $b=v/2$, which is indeed in the linear family with coefficient $1/2$. Consistency requires $\alpha=1/2$, so
+**Matching coefficients.** The guess was $b=\alpha v$ and the best response is $b=\dfrac{v}{2}$, which is indeed in the linear family with coefficient $\dfrac{1}{2}$. Consistency requires $\alpha=\dfrac{1}{2}$, so
 
 $$
 b^\ast(v)=\frac{v}{2}
@@ -263,20 +263,20 @@ is the symmetric linear equilibrium: both bidders bid half their valuation.
 
 ![Left: a triangle between the equilibrium bid line b = v/2 and the 45-degree line where bid equals valuation, showing the shaded surplus; right: with the valuation fixed at 0.8, expected payoff rises then falls, peaking at 0.32 when b = 0.4](/images/bayesian-nash-applications-bid-shading-en.svg)
 
-*Figure: what shading actually gives up. The triangle between the two lines on the left is the part one could have bid but chose not to; on the right, with the valuation fixed, expected payoff is a downward parabola whose peak sits exactly at $v/2$.*
+*Figure: what shading actually gives up. The triangle between the two lines on the left is the part one could have bid but chose not to; on the right, with the valuation fixed, expected payoff is a downward parabola whose peak sits exactly at $\dfrac{v}{2}$.*
 
-The trade-off behind the result deserves its own paragraph. **Bid higher**: you earn less when you win, but you win more often. **Bid lower**: you earn more when you win, but you win less often. The optimal bid balances the two. The derivative makes it concrete: differentiating $b_1(v_1-b_1)$ gives $v_1-2b_1$, zero at $b_1=v_1/2$, and the second derivative is $-2<0$, so this is a maximum. The expression $v_1-2b_1$ reads as "the marginal benefit of one more unit of bid (a higher chance of winning) minus the marginal cost (less profit when winning)"; the two are equal at $b_1=v_1/2$. Note that the objective is not to win but to earn a lot when winning — bidding the valuation would win more often and earn exactly nothing.
+The trade-off behind the result deserves its own paragraph. **Bid higher**: you earn less when you win, but you win more often. **Bid lower**: you earn more when you win, but you win less often. The optimal bid balances the two. The derivative makes it concrete: differentiating $b_1(v_1-b_1)$ gives $v_1-2b_1$, zero at $b_1=\dfrac{v_1}{2}$, and the second derivative is $-2<0$, so this is a maximum. The expression $v_1-2b_1$ reads as "the marginal benefit of one more unit of bid (a higher chance of winning) minus the marginal cost (less profit when winning)"; the two are equal at $b_1=\dfrac{v_1}{2}$. Note that the objective is not to win but to earn a lot when winning — bidding the valuation would win more often and earn exactly nothing.
 
-Finally, back to the methodological point: we have only shown that within the linear family the best response is $v/2$. Strictly, one must also rule out nonlinear deviations. Here the objective $(v_1-b_1)b_1/\alpha$ is concave in $b_1$, so the first-order condition identifies the global maximum and the worry dissolves. Ball leaves the verification as an exercise.
+Finally, back to the methodological point: we have only shown that within the linear family the best response is $\dfrac{v}{2}$. Strictly, one must also rule out nonlinear deviations. Here the objective $\dfrac{(v_1-b_1)b_1}{\alpha}$ is concave in $b_1$, so the first-order condition identifies the global maximum and the worry dissolves. Ball leaves the verification as an exercise.
 
 ## What this lecture establishes
 
 1. The first step in any BNE problem is to work out what a strategy is. Firm 1 has two types, so its strategy must specify two outputs; writing a single number is the commonest mistake.
 2. The number of BNE conditions equals the total number of types across all players, not the number of players. In the Cournot example there are three: two for firm 1's types, one for firm 2.
 3. The uninformed player optimises against an expectation over the state, and must recognise that the state enters through two channels — the intercept directly, and the informed player's behaviour. The two point in opposite directions.
-4. In the Cournot example $q_2=(q_1(\theta_L)+q_1(\theta_H))/2$: the uninformed firm produces the average of the informed firm's two type-contingent outputs, and that average necessarily lies between them.
+4. In the Cournot example $q_2=\dfrac{q_1(\theta_L)+q_1(\theta_H)}{2}$: the uninformed firm produces the average of the informed firm's two type-contingent outputs, and that average necessarily lies between them.
 5. In a first-price sealed-bid auction the bid determines both whether you win and how much you earn if you do; in a second-price auction it determines only whether you win. That is why bidding your valuation is optimal under second price and why shading is required under first price.
-6. With two bidders and valuations uniform on $[0,1]$, the symmetric linear equilibrium is $b(v)=v/2$. The verification must allow nonlinear deviations rather than comparing only linear strategies.
+6. With two bidders and valuations uniform on $[0,1]$, the symmetric linear equilibrium is $b(v)=\dfrac{v}{2}$. The verification must allow nonlinear deviations rather than comparing only linear strategies.
 
 ## Check your understanding
 
@@ -294,7 +294,7 @@ First the intercept: higher demand raises the price directly, which helps firm 2
 
 **4. Why must $q_1(\theta_L)<q_2<q_1(\theta_H)$ hold?**
 
-Use the first-order conditions. $q_1(\theta_L)<q_2$ is equivalent to $(\theta_L-q_2)/2<q_2$, i.e. $\theta_L<3q_2$; since $3q_2=(\theta_L+\theta_H)/2$, this is equivalent to $\theta_L<\theta_H$, which holds. The right-hand inequality is the same argument: $q_2<(\theta_H-q_2)/2$ is equivalent to $3q_2<\theta_H$, again $\theta_L<\theta_H$. So the ordering does not depend on particular numbers.
+Use the first-order conditions. $q_1(\theta_L)<q_2$ is equivalent to $\dfrac{\theta_L-q_2}{2}<q_2$, i.e. $\theta_L<3q_2$; since $3q_2=\dfrac{\theta_L+\theta_H}{2}$, this is equivalent to $\theta_L<\theta_H$, which holds. The right-hand inequality is the same argument: $q_2<\dfrac{\theta_H-q_2}{2}$ is equivalent to $3q_2<\theta_H$, again $\theta_L<\theta_H$. So the ordering does not depend on particular numbers.
 
 **5. Which line of the payoff function captures the difference between first and second price?**
 
@@ -302,4 +302,4 @@ The second case ($b_1>b_2$): under first price the winner pays $b_1$ and receive
 
 **6. Why can't the verification of $b=\alpha v$ be confined to linear strategies?**
 
-Because equilibrium requires optimality against **all** deviations, including nonlinear ones. Comparing only linear strategies proves merely that this is the best linear strategy, and does not exclude a better nonlinear one. The correct procedure allows an arbitrary $b_1$, derives the best response $b_1=v_1/2$, observes that it happens to lie in the linear family, and matches coefficients to get $\alpha=1/2$.
+Because equilibrium requires optimality against **all** deviations, including nonlinear ones. Comparing only linear strategies proves merely that this is the best linear strategy, and does not exclude a better nonlinear one. The correct procedure allows an arbitrary $b_1$, derives the best response $b_1=\dfrac{v_1}{2}$, observes that it happens to lie in the linear family, and matches coefficients to get $\alpha=\dfrac{1}{2}$.

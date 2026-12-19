@@ -23,7 +23,7 @@ sources: [{"kind": "article", "title": "2 质点动力学习题.pdf", "url": "ht
 （C）$a_A=2g$，$a_B=0$；
 （D）$a_A=g$，$a_B=0$。
 
-![弹簧连接的 A、B](/course-materials/campus-basic-physics/figures/32-01.png)
+![弹簧连接的 A、B](/course-materials/campus-basic-physics/figures/32-01.webp)
 
 **答案：C**
 
@@ -81,24 +81,24 @@ $$
 
 <!-- homework-topic: 加速上升升降机内系统的绳中张力 -->
 
-如图所示，系统置于以 $g/2$ 加速度上升的升降机内，$A$、$B$ 两物块质量均为 $m$，$A$ 所处桌面是水平的，绳子和定滑轮质量忽略不计。
+如图所示，系统置于以 $\dfrac{g}{2}$ 加速度上升的升降机内，$A$、$B$ 两物块质量均为 $m$，$A$ 所处桌面是水平的，绳子和定滑轮质量忽略不计。
 
 （1）若忽略一切摩擦，则绳中张力为
 
-（A）$mg$；（B）$mg/2$；（C）$2mg$；（D）$3mg/4$。
+（A）$mg$；（B）$\dfrac{mg}{2}$；（C）$2mg$；（D）$\dfrac{3mg}{4}$。
 
 （2）若 $A$ 与桌面间的摩擦系数为 $\mu$（系统仍加速滑动），则绳中张力为
 
-（A）$\mu mg$；（B）$3\mu mg/4$；
-（C）$3(1+\mu)mg/4$；（D）$3(1-\mu)mg/4$。
+（A）$\mu mg$；（B）$\dfrac{3\mu mg}{4}$；
+（C）$\dfrac{3(1+\mu)mg}{4}$；（D）$\dfrac{3(1-\mu)mg}{4}$。
 
 > 原卷此处第二个“(C)”应为“(D)”，上列已按选项顺序更正。
 
-![升降机内的 A、B 系统](/course-materials/campus-basic-physics/figures/32-02.png)
+![升降机内的 A、B 系统](/course-materials/campus-basic-physics/figures/32-02.webp)
 
 **答案：（1）D；（2）C。**
 
-**解：** 取升降机为非惯性参考系，其向上加速度为 $a=g/2$，故等效重力加速度
+**解：** 取升降机为非惯性参考系，其向上加速度为 $a=\dfrac{g}{2}$，故等效重力加速度
 $$
 g_{\text{eff}}=g+a=\frac32g,
 $$
@@ -153,7 +153,7 @@ $$
 
 沿半球型碗的光滑内面，质量为 $m$ 的小球以角速度 $\omega$ 在一水平面内作匀速圆周运动，碗的半径为 $R$，如图二 1a 所示。则该小球作圆周运动的水平面离碗底的高度 $H=\underline{\qquad}$。
 
-![半球碗内的小球](/course-materials/campus-basic-physics/figures/32-03.png)
+![半球碗内的小球](/course-materials/campus-basic-physics/figures/32-03.webp)
 
 **答案：$H=R\left(1-\dfrac{g}{\omega^{2}R}\right)$（需 $\omega^{2}R>g$）。**
 
@@ -220,7 +220,7 @@ $$
 （1）细绳作用于物体上的力；
 （2）绳上离左端点 $x$ 处的张力 $T$。
 
-![桌面上的物体与细绳](/course-materials/campus-basic-physics/figures/32-04.png)
+![桌面上的物体与细绳](/course-materials/campus-basic-physics/figures/32-04.webp)
 
 **答案：（1）$T_0=\dfrac{M}{m+M}F$；（2）$T(x)=\dfrac{F}{m+M}\left(M+\dfrac{m}{L}x\right)$。**
 
@@ -251,7 +251,7 @@ $$
 
 如图三 2a，把质量 $m=10\ \mathrm{kg}$ 的物体放在倾角为 $\alpha$ 的斜面上，$\tan\alpha=0.1$，物体与斜面的静摩擦系数为 $\mu_s=0.4$。求要把物体往上拉动所需的最小拉力 $\vec F$ 的大小与方向满足的条件。（假设拉力与斜面的夹角为 $\theta$）
 
-![斜面上的拉力](/course-materials/campus-basic-physics/figures/32-05.png)
+![斜面上的拉力](/course-materials/campus-basic-physics/figures/32-05.webp)
 
 **答案：$F\ge45.3\ \mathrm{N}$，方向与斜面成 $\theta=21.8^\circ$ 向上（在斜面与法线之间）。**
 

@@ -29,7 +29,7 @@ sources:
 
 例如下图中，(a) 是一棵无向树，(b) 是由 3 棵无向树组成的森林：
 
-![无向树与森林示例](/images/campus-discrete-mathematics/ch09-01.png)
+![无向树与森林示例](/images/campus-discrete-mathematics/ch09-01.webp)
 
 > **补充说明**：图 (a) 有 8 个结点、7 条边，连通且无回路，其中有 5 片树叶、3 个分支点；图 (b) 有 3 个连通分支，依次含 3、5、4 个结点，各自都是无向树，合起来构成森林。若把单个孤立点也视为平凡树，则任意无回路无向图要么是树、要么是森林；注意本课件将“森林”限定为“不连通”的无回路无向图，做题时按本定义区分即可。
 
@@ -46,7 +46,7 @@ sources:
 5. 在 $T$ 的每一对结点之间有唯一的一条简单路。
 6. $T$ 中无回路，但在任意两个结点间增加一条边，得到一条且仅一条回路。
 
-![无向树性质示意图（n=8, e=7）](/images/campus-discrete-mathematics/ch09-02.png)
+![无向树性质示意图（n=8, e=7）](/images/campus-discrete-mathematics/ch09-02.webp)
 
 > **补充说明**：定理 9.1.1 实际给出的是**无向图 $T$ 成为无向树的六个等价条件**（课件题设写作“无向树 $T$”，严格应表述为“无向图 $T$”，否则前提已先假定 $T$ 为树）。这六条从“连通性”“无圈性”“边数 $e=n-1$”三个维度刻画树：任意两条（连通 + 无回路、连通 + $e=n-1$、无回路 + $e=n-1$）都足以推出第三条。
 
@@ -139,7 +139,7 @@ $$
 
 解得 $x\ge 2$。
 
-![至少有两片树叶的无向树示例](/images/campus-discrete-mathematics/ch09-03.png)
+![至少有两片树叶的无向树示例](/images/campus-discrete-mathematics/ch09-03.webp)
 
 > **补充说明**：
 >
@@ -159,7 +159,7 @@ $$
 4. $1,1,1,2,2,3$
 5. $1,1,2,2,2,2$
 
-![6阶非同构的无向树（共6棵）](/images/campus-discrete-mathematics/ch09-04.png)
+![6阶非同构的无向树（共6棵）](/images/campus-discrete-mathematics/ch09-04.webp)
 
 > **补充说明（如何不重不漏地列出所有非同构无向树）**：
 >
@@ -189,7 +189,7 @@ $$
 
 $T$ 的度数列为 $1,1,1,2,2,2,3$。
 
-![例9.1.3满足要求的三棵非同构无向树](/images/campus-discrete-mathematics/ch09-05.png)
+![例9.1.3满足要求的三棵非同构无向树](/images/campus-discrete-mathematics/ch09-05.webp)
 
 > **补充说明**：解出 $x=3$ 后，整棵树共有 $n=1+3+3=7$ 个结点、$e=6$ 条边，且只有 1 个 3 度顶点，其余内点全是 2 度点。从唯一的 3 度顶点出发，向外伸出 3 条互不相交的路径，其长度（边数）之和为 $6$。把 $6$ 写成 3 个正整数的无序和，恰好只有 3 种分拆：
 >
@@ -211,7 +211,7 @@ $T$ 的度数列为 $1,1,1,2,2,2,3$。
 
 例如，下图中黑边构成生成树，红边构成余树：
 
-![生成树（黑边）与余树（红边）示例](/images/campus-discrete-mathematics/ch09-06.png)
+![生成树（黑边）与余树（红边）示例](/images/campus-discrete-mathematics/ch09-06.webp)
 
 **注意**：余树一般不是树。
 
@@ -222,7 +222,7 @@ $T$ 的度数列为 $1,1,1,2,2,2,3$。
 
 **例 9.2.1** 在图 9.2.1 中，哪些是图 9.2.1(1) 的生成树？
 
-![图9.2.1 生成树判别例题](/images/campus-discrete-mathematics/ch09-07.png)
+![图9.2.1 生成树判别例题](/images/campus-discrete-mathematics/ch09-07.webp)
 
 **解** (2)、(5) 是 (1) 的生成树。(3)、(4)、(6) 不是 (1) 的生成树。
 
@@ -261,7 +261,7 @@ $T$ 的度数列为 $1,1,1,2,2,2,3$。
 
 **例 3** 如下图所示的无向图 $G$，用避圈法求生成树。
 
-![例3 避圈法求生成树](/images/campus-discrete-mathematics/ch09-08.png)
+![例3 避圈法求生成树](/images/campus-discrete-mathematics/ch09-08.webp)
 
 **解** 对无向图 $G$，依次取边 $(a,b)$，$(b,c)$，$(b,e)$ 和 $(d,e)$，就得到 $G$ 的一棵生成树，如上面右图所示。
 
@@ -271,7 +271,7 @@ $T$ 的度数列为 $1,1,1,2,2,2,3$。
 
 **解** 依次在图 $G$ 中删去边 $(a,d)$，$(d,e)$，$(b,c)$，如 (1)、(2)、(3) 所示，使得图 $G$ 没有回路，就得到 $G$ 的一棵生成树。
 
-![例4 破圈法求生成树](/images/campus-discrete-mathematics/ch09-09.png)
+![例4 破圈法求生成树](/images/campus-discrete-mathematics/ch09-09.webp)
 
 > **补充说明**：原图有 $7$ 条边、$5$ 个顶点，故破圈法恰好需要删去 $m-(n-1)=7-4=3$ 条边：
 >
@@ -303,7 +303,7 @@ $T$ 的度数列为 $1,1,1,2,2,2,3$。
 
 **例 5** 求图的一棵最小生成树。
 
-![例5 Kruskal算法求最小生成树（W(T)=38）](/images/campus-discrete-mathematics/ch09-10.png)
+![例5 Kruskal算法求最小生成树（W(T)=38）](/images/campus-discrete-mathematics/ch09-10.webp)
 
 > **补充说明（例 5 的 Kruskal 逐步推演）**：该图共有 $n=8$ 个顶点（外圈 5 个、内部三角形 3 个），因此最小生成树需要选出 $n-1=7$ 条边。把所有边按权值从小到大排列并依次检验：
 >
@@ -370,7 +370,7 @@ $$
 
 一个有向图 $G$，如果略去有向边的方向所得无向图为一棵无向树，则称 $G$ 为**有向树**。
 
-![有向树判别对比三图](/images/campus-discrete-mathematics/ch09-11.png)
+![有向树判别对比三图](/images/campus-discrete-mathematics/ch09-11.webp)
 
 > **补充说明（上方三图的判别）**：
 >
@@ -393,7 +393,7 @@ $$
 
 根树的画法：树根放最上方，省去所有有向边上的箭头（默认所有边由上指向下）。
 
-![以a为根、高度为4的根树实例](/images/campus-discrete-mathematics/ch09-12.png)
+![以a为根、高度为4的根树实例](/images/campus-discrete-mathematics/ch09-12.webp)
 
 上图中：
 
@@ -415,7 +415,7 @@ $$
 
 设 $T$ 为一棵根树，$v_i$ 为 $T$ 中一个结点，且 $v_i$ 不是树根，称 $v_i$ 及其后代的导出子图为 $T$ 的以 $v_i$ 为根的子树，简称**根子树**。
 
-![祖先、后代、父子、兄弟与根子树示意图](/images/campus-discrete-mathematics/ch09-13.png)
+![祖先、后代、父子、兄弟与根子树示意图](/images/campus-discrete-mathematics/ch09-13.webp)
 
 > **补充说明**：结合上图，$a$ 是所有结点的祖先（按第 7 章定义，若采用长度 $\ge 1$ 的可达则 $a$ 是其余各点的真祖先；定义 9.3.4 中“$v_i$ 及其后代”把 $v_i$ 自身也包含在内）；$b$ 是 $e,f$ 的父亲，$e,f$ 互为兄弟，$c,b,d$ 互为兄弟；以 $b$ 为根的根子树包含结点 $\{b,e,f,g,h\}$ 及其间的 4 条边。
 
@@ -423,7 +423,7 @@ $$
 
 在根树中，如果每个结点的出度小于或等于 $m$，则称这棵树为 **$m$ 元树**。$m=2$ 时称为**二元树**或**二叉树**。如果每个分支点的出度都等于 $m$，则称这棵树为 **$m$ 元正则树**。所有树叶级（层）数相同的 $m$ 元正则树称为**完全 $m$ 元正则树**。
 
-![三元树、三元正则树与完全三元正则树对比](/images/campus-discrete-mathematics/ch09-14.png)
+![三元树、三元正则树与完全三元正则树对比](/images/campus-discrete-mathematics/ch09-14.webp)
 
 > **易错点（术语辨析）**：
 >
@@ -442,13 +442,13 @@ $$
 
 一个 $m$ 元正则树 $T$：
 
-1. 若 $T$ 有 $n$ 个结点，则有 $i=(n-1)/m$ 个分支点和 $l=[(m-1)n+1]/m$ 片树叶；
+1. 若 $T$ 有 $n$ 个结点，则有 $i=\dfrac{n-1}{m}$ 个分支点和 $l=\dfrac{[(m-1)n+1]}{m}$ 片树叶；
 2. 若 $T$ 有 $i$ 个分支点，则有 $n=mi+1$ 个结点和 $l=(m-1)i+1$ 片树叶；
-3. 若 $T$ 有 $l$ 片树叶，则有 $n=(ml-1)/(m-1)$ 个结点和 $i=(l-1)/(m-1)$ 个分支点。
+3. 若 $T$ 有 $l$ 片树叶，则有 $n=\dfrac{ml-1}{m-1}$ 个结点和 $i=\dfrac{l-1}{m-1}$ 个分支点。
 
 **证明**
 
-1. 若 $T$ 有 $n$ 个结点，利用定理 9.3.1，$n=mi+1$，则分支点 $i=(n-1)/m$，树叶数 $l=n-i$，将 $i$ 的表达式代入 $l=n-i$，得
+1. 若 $T$ 有 $n$ 个结点，利用定理 9.3.1，$n=mi+1$，则分支点 $i=\dfrac{n-1}{m}$，树叶数 $l=n-i$，将 $i$ 的表达式代入 $l=n-i$，得
 
 $$
 l=n-\frac{n-1}{m}=\frac{(m-1)n+1}{m}.
@@ -525,7 +525,7 @@ $$
 
 在有序根树中，每一层上的结点按从左到右的次序排序。如二元有序树的一个分支点有两个子结点，则从左到右称这两个子结点为**左儿子**和**右儿子**。以这两个子结点为根所产生的根子树分别称为**左子树**和**右子树**。
 
-![有序根树及其左子树与右子树](/images/campus-discrete-mathematics/ch09-15.png)
+![有序根树及其左子树与右子树](/images/campus-discrete-mathematics/ch09-15.webp)
 
 > **补充说明**：在二元有序根树中，如果某个分支点只有一个子结点（如上图中的结点 $g$ 只有子结点 $j$），在做遍历（尤其是中序遍历）时必须明确它是**左儿子**还是**右儿子**，二者得到的遍历序列不同。
 
@@ -547,7 +547,7 @@ $$
 
 **例（遍历例 1）**
 
-![遍历例1二元有序根树](/images/campus-discrete-mathematics/ch09-16.png)
+![遍历例1二元有序根树](/images/campus-discrete-mathematics/ch09-16.webp)
 
 - 中序遍历：$b\,\underline{a}\,((f\,\underline{d}\,g)\,\underline{c}\,e)$
 - 前序遍历：$\underline{a}\,b\,(\underline{c}\,(\underline{d}\,f\,g)\,e)$
@@ -559,7 +559,7 @@ $$
 
 **例（遍历例 2）** 写出用三种遍历算法遍历下列二元树的结果。
 
-![遍历例2二元树及后序遍历路径标注](/images/campus-discrete-mathematics/ch09-17.png)
+![遍历例2二元树及后序遍历路径标注](/images/campus-discrete-mathematics/ch09-17.webp)
 
 - 前序遍历：$a\,b\,d\,h\,i\,e\,j\,c\,f\,k\,g$
 - 中序遍历：$h\,d\,i\,b\,j\,e\,a\,f\,k\,c\,g$
@@ -576,7 +576,7 @@ $$
 
 **例 2** 下图表示算式 $((b+(c+d))*a)\div((e*f)-(g+h)*(i*j))$。
 
-![例2 算术表达式对应的2元有序根树](/images/campus-discrete-mathematics/ch09-18.png)
+![例2 算术表达式对应的2元有序根树](/images/campus-discrete-mathematics/ch09-18.webp)
 
 - **前序遍历**：$\div\ *\ +\ b\ +\ c\ d\ a\ -\ *\ e\ f\ *\ +\ g\ h\ *\ i\ j$
 - **后序遍历**：$b\ c\ d\ +\ +\ a\ *\ e\ f\ *\ g\ h\ +\ i\ j\ *\ *\ -\ \div$
@@ -613,7 +613,7 @@ $$
 
 **解** 由底向上构造二元有序树。首先构造 $p\wedge q$，$p$ 和 $\neg q$ 的子树，然后构造 $\neg(p\wedge q)$，$p\vee\neg q$ 的子树，最后用这两个子树分别作为左子树和右子树，以 $\leftrightarrow$ 为根结点的二元有序树就是所求的表示命题公式 $\neg(p\wedge q)\leftrightarrow(p\vee\neg q)$ 的有序树。
 
-![命题公式对应的二元有序树](/images/campus-discrete-mathematics/ch09-19.png)
+![命题公式对应的二元有序树](/images/campus-discrete-mathematics/ch09-19.webp)
 
 - 前序遍历得波兰记法：$\leftrightarrow \neg \wedge p q \vee p \neg q$
 - 后序遍历得逆波兰记法：$p q \wedge \neg p q \neg \vee \leftrightarrow$
@@ -650,7 +650,7 @@ $$
 
 **例** 下图所示二元树对应的前缀码为 $\{00,11,011,0100\}$：
 
-![二元树对应前缀码{00, 11, 011, 0100}](/images/campus-discrete-mathematics/ch09-20.png)
+![二元树对应前缀码{00, 11, 011, 0100}](/images/campus-discrete-mathematics/ch09-20.webp)
 
 **定理 9.4.2**
 
@@ -723,7 +723,7 @@ $$
 
 例如，对于叶权 $1,3,4,5,6$，下面三棵二元树的权分别为 $W(T_1)=47$、$W(T_2)=54$、$W(T_3)=43$：
 
-![三棵带权二元树的权值对比](/images/campus-discrete-mathematics/ch09-23.png)
+![三棵带权二元树的权值对比](/images/campus-discrete-mathematics/ch09-23.webp)
 
 > **补充说明**：
 >
@@ -751,7 +751,7 @@ $$
 
 **解**
 
-![例9.4.3 Huffman算法逐步构造过程](/images/campus-discrete-mathematics/ch09-24.png)
+![例9.4.3 Huffman算法逐步构造过程](/images/campus-discrete-mathematics/ch09-24.webp)
 
 $$
 W(T)=4+8+11+19=42.
@@ -781,7 +781,7 @@ $$
 w_0=25,\ w_1=20,\ w_2=15,\ w_3=10,\ w_4=10,\ w_5=10,\ w_6=5,\ w_7=5.
 $$
 
-![例9.4.4 八进制数字的Huffman最优编码树](/images/campus-discrete-mathematics/ch09-25.png)
+![例9.4.4 八进制数字的Huffman最优编码树](/images/campus-discrete-mathematics/ch09-25.webp)
 
 编码：
 
@@ -820,7 +820,7 @@ $$
 
 下图是排序 3 个不同数的决策树，用根树表示对 3 个不同数排序的比较判断过程：
 
-![排序3个不同数的决策树](/images/campus-discrete-mathematics/ch09-26.png)
+![排序3个不同数的决策树](/images/campus-discrete-mathematics/ch09-26.webp)
 
 > **补充说明（决策树与下界定理的联系）**：
 >
@@ -834,7 +834,7 @@ $$
 
 设 4 枚硬币为 $A,B,C,D$，用 $A:B$ 表示将 $A$ 和 $B$ 放在天平上称重，“$=$”表示平衡，“$\neq$”表示不平衡。
 
-![例9.4.5 4枚硬币找伪币的二元决策树](/images/campus-discrete-mathematics/ch09-27.png)
+![例9.4.5 4枚硬币找伪币的二元决策树](/images/campus-discrete-mathematics/ch09-27.webp)
 
 决策树是有 4 片树叶的二元树，用天平秤 2 次可以找出伪币。
 

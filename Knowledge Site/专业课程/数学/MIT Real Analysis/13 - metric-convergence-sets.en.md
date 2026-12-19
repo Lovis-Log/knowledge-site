@@ -149,9 +149,9 @@ One line of triangle inequality, but it displays the central technique: **to bou
 
 In $\mathbb R$ every Cauchy sequence converges (the Cauchy convergence theorem), but that depends on completeness. Change the space and it fails.
 
-**Counterexample.** Let $X=(0,1]$ with $d(x,y)=|x-y|$ and $x_n=1/n$.
+**Counterexample.** Let $X=(0,1]$ with $d(x,y)=|x-y|$ and $x_n=\dfrac{1}{n}$.
 
-- It is Cauchy: given $\varepsilon>0$, choose $N>1/\varepsilon$; for $m,n\ge N$,
+- It is Cauchy: given $\varepsilon>0$, choose $N>\dfrac{1}{\varepsilon}$; for $m,n\ge N$,
 
 $$
 \left|\frac1m-\frac1n\right|<\frac1N<\varepsilon .
@@ -186,7 +186,7 @@ $A\subseteq X$ is bounded if there exist $x\in X$ and $D>0$ with $A\subseteq B_D
 Three easy-to-miss points:
 
 - The empty set is bounded (it is contained in every set).
-- **The whole space may be bounded.** For $X=(0,1]$ with the usual distance, centre $1/2$ and radius $1$ contain everything.
+- **The whole space may be bounded.** For $X=(0,1]$ with the usual distance, centre $\dfrac{1}{2}$ and radius $1$ contain everything.
 - Boundedness is not the vague "distances between elements are finite"; it must exhibit a single ball containing the set.
 
 ### Lemma: Cauchy sequences are bounded
@@ -220,7 +220,7 @@ Combining with the previous theorem: **convergent ⟹ Cauchy ⟹ bounded**. Neit
 
 In $\mathbb R$ every bounded sequence has a convergent subsequence. In a general metric space this **fails**.
 
-The same counterexample works: in $X=(0,1]$ the sequence $x_n=1/n$ is bounded and Cauchy, yet has no convergent subsequence in $X$ (every subsequence can only head for $0\notin X$).
+The same counterexample works: in $X=(0,1]$ the sequence $x_n=\dfrac{1}{n}$ is bounded and Cauchy, yet has no convergent subsequence in $X$ (every subsequence can only head for $0\notin X$).
 
 The course notes that BW is restored in **compact** metric spaces. That is precisely the motivation for introducing compactness next.
 
@@ -354,7 +354,7 @@ $$
 
 and a singleton is not open (every ball around $0$ contains nonzero points).
 
-The failure is concrete: the infimum of $r_n=1/n$ is $0$, and a positive minimum does not exist. **The sentence "the minimum of finitely many positive numbers is positive" has no infinite analogue.**
+The failure is concrete: the infimum of $r_n=\dfrac{1}{n}$ is $0$, and a positive minimum does not exist. **The sentence "the minimum of finitely many positive numbers is positive" has no infinite analogue.**
 
 Contrast this with unions: arbitrary unions are fine, intersections only finitely many. The next lecture proves the mirror-image statements for closed sets.
 
@@ -363,7 +363,7 @@ Contrast this with unions: arbitrary unions are fine, intersections only finitel
 - A metric space is a set plus a distance satisfying positive definiteness, symmetry and the triangle inequality; general spaces have no order and no arithmetic, so series are meaningless.
 - Convergence, subsequences, Cauchy sequences and boundedness all transfer from $\mathbb R$; the proofs use almost nothing but the triangle inequality.
 - Convergent ⟹ Cauchy ⟹ bounded; neither arrow reverses: it is completeness that makes Cauchy sequences converge, and compactness that restores Bolzano–Weierstrass for bounded sequences.
-- A Cauchy sequence that fails to converge reflects a missing cluster point; $(0,1]$ with $x_n=1/n$ is the standard example.
+- A Cauchy sequence that fails to converge reflects a missing cluster point; $(0,1]$ with $x_n=\dfrac{1}{n}$ is the standard example.
 - Open balls are open; arbitrary unions of open sets are open, finite intersections are open, infinite intersections need not be.
 - A closed set is one whose complement is open; open and closed are not opposites.
 - De Morgan's laws exchange unions and intersections and are the technical source of open/closed duality.
@@ -374,9 +374,9 @@ Contrast this with unions: arbitrary unions are fine, intersections only finitel
 
 Reference answer: Convergence only compares the distance $d(x_n,x)$ between two points, and a distance function suffices. A series requires adding infinitely many terms, i.e. algebraic operations such as addition and scalar multiplication, which a general metric space does not carry. $\mathbb R$ happens to be both an ordered field and a metric space, so both notions exist there; keeping only the distance destroys summation.
 
-**2. Prove that a convergent sequence is Cauchy (show the $\varepsilon/2$ choice).**
+**2. Prove that a convergent sequence is Cauchy (show the $\dfrac{\varepsilon}{2}$ choice).**
 
-Reference answer: Let $x_n\to x$. Given $\varepsilon>0$, choose $N$ such that $n\ge N$ implies $d(x_n,x)<\varepsilon/2$. For $m,n\ge N$,
+Reference answer: Let $x_n\to x$. Given $\varepsilon>0$, choose $N$ such that $n\ge N$ implies $d(x_n,x)<\dfrac{\varepsilon}{2}$. For $m,n\ge N$,
 
 $$
 d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon .
@@ -384,9 +384,9 @@ $$
 
 Symmetry is used to convert both distances into the ones already estimated.
 
-**3. In $X=(0,1]$, the sequence $x_n=1/n$ is Cauchy but not convergent. Does it have a convergent subsequence? Explain.**
+**3. In $X=(0,1]$, the sequence $x_n=\dfrac{1}{n}$ is Cauchy but not convergent. Does it have a convergent subsequence? Explain.**
 
-Reference answer: No. If a subsequence $x_{n_k}\to L\in(0,1]$, then $L>0$; but $x_{n_k}\to0$ in $\mathbb R$, and limits are unique, a contradiction. More directly, the distance from any subsequence to $0$ tends to $0$, while its distance to any fixed $L>0$ is eventually at least $L/2$; so it cannot converge to $L$. The example simultaneously shows that BW fails in a general metric space.
+Reference answer: No. If a subsequence $x_{n_k}\to L\in(0,1]$, then $L>0$; but $x_{n_k}\to0$ in $\mathbb R$, and limits are unique, a contradiction. More directly, the distance from any subsequence to $0$ tends to $0$, while its distance to any fixed $L>0$ is eventually at least $\dfrac{L}{2}$; so it cannot converge to $L$. The example simultaneously shows that BW fails in a general metric space.
 
 **4. Prove that an open ball is open. Why take $s=r-d(x,y)$ rather than $r$?**
 
@@ -394,7 +394,7 @@ Reference answer: See the proof above. The choice $s=r-d(x,y)$ is exactly the re
 
 **5. Give a family of open sets whose intersection is not open, and explain why the "minimum" argument breaks.**
 
-Reference answer: Take $O_n=(-1/n,1/n)$; each is open, and the intersection is $\{0\}$, which is not open. The finite-intersection proof uses $r=\min\{r_1,\dots,r_n\}>0$, relying on the fact that finitely many positive numbers have a positive minimum. For an infinite family the corresponding quantity is $\inf_n r_n$, which may be $0$; then no uniform $r>0$ exists. Here $\inf 1/n=0$, so the argument collapses.
+Reference answer: Take $O_n=(-\dfrac{1}{n},\dfrac{1}{n})$; each is open, and the intersection is $\{0\}$, which is not open. The finite-intersection proof uses $r=\min\{r_1,\dots,r_n\}>0$, relying on the fact that finitely many positive numbers have a positive minimum. For an infinite family the corresponding quantity is $\inf_n r_n$, which may be $0$; then no uniform $r>0$ exists. Here $\inf \dfrac{1}{n}=0$, so the argument collapses.
 
 **6. Use De Morgan's laws to show that "arbitrary unions of open sets are open" is equivalent to "arbitrary intersections of closed sets are closed".**
 

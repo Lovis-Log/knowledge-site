@@ -27,7 +27,7 @@ $$
 =\frac13.
 $$
 
-![函数 y=x² 在 [0,1] 上的图形，曲线下方与 x 轴、x=1 围成曲边三角形](/images/campus-mathematical-analysis/lecture25-p02-x2-area.png)
+![函数 y=x² 在 [0,1] 上的图形，曲线下方与 x 轴、x=1 围成曲边三角形](/images/campus-mathematical-analysis/lecture25-p02-x2-area.webp)
 
 *图 1：引例 1 所求的面积，就是 $y=x^2$ 在 $[0,1]$ 下方那块曲边三角形。*
 
@@ -37,7 +37,7 @@ $$
 \int_0^1\sqrt x\,\mathrm dx=1-\int_0^1 y^2\,\mathrm dy=1-\frac13=\frac23.
 $$
 
-![函数 y=√x 在 [0,1] 上的图形，与 y=x² 互为反函数](/images/campus-mathematical-analysis/lecture25-p02-sqrt-area.png)
+![函数 y=√x 在 [0,1] 上的图形，与 y=x² 互为反函数](/images/campus-mathematical-analysis/lecture25-p02-sqrt-area.webp)
 
 *图 2：引例 2 把 $y=\sqrt x$ 下方的面积换成 $y=x^2$ 上方的面积，用单位正方形减掉后者。*
 
@@ -53,7 +53,7 @@ $$
 \int_{t_0}^{t_1}v(t)\,\mathrm dt=\lim_{\lambda\to0}\sum_{i=1}^n v(\xi_i)\Delta t_i .
 $$
 
-三个结果分别是 $\dfrac13$、$\dfrac23$、$S(t_1)-S(t_0)$。前两个恰好等于对应原函数在端点的差：$x^2$ 的原函数是 $\dfrac{x^3}{3}$，$\sqrt x$ 的原函数是 $\dfrac23x^{3/2}$；第三个则直接把“原函数端点差”写在了等号右边。这就提示：对一般的连续函数 $f$，只要找到 $F$ 使 $F'=f$，就应当有
+三个结果分别是 $\dfrac13$、$\dfrac23$、$S(t_1)-S(t_0)$。前两个恰好等于对应原函数在端点的差：$x^2$ 的原函数是 $\dfrac{x^3}{3}$，$\sqrt x$ 的原函数是 $\dfrac23x^{\frac{3}{2}}$；第三个则直接把“原函数端点差”写在了等号右边。这就提示：对一般的连续函数 $f$，只要找到 $F$ 使 $F'=f$，就应当有
 
 $$
 \int_a^b f(x)\,\mathrm dx=F(b)-F(a).
@@ -96,7 +96,7 @@ $$
 
 最后一个等号是因为中间的和逐项相消，只剩首尾两项。
 
-![Riemann 和的矩形近似：每个小区间上以 f(ξᵢ) 为高、Δxᵢ 为宽的矩形逼近曲边梯形](/images/campus-mathematical-analysis/lecture25-p03-riemann-sum.png)
+![Riemann 和的矩形近似：每个小区间上以 f(ξᵢ) 为高、Δxᵢ 为宽的矩形逼近曲边梯形](/images/campus-mathematical-analysis/lecture25-p03-riemann-sum.webp)
 
 *图 3：$f(\xi_i)\Delta x_i$ 是第 $i$ 个矩形的面积；证明把每个矩形的高 $f(\xi_i)$ 换成 $F'(\xi_i)$，矩形面积就成了原函数的增量。*
 
@@ -197,7 +197,7 @@ $$
 \int_a^b f(x)\,\mathrm dx=F(b)-F(a)=\Bigl.F(x)\Bigr|_a^b.
 $$
 
-![牛顿（英国，1642–1727）与莱布尼兹（德国，1646–1716）的肖像；右侧卡片为莱布尼兹生平简介](/images/campus-mathematical-analysis/lecture25-p07-newton-leibniz.png)
+![牛顿（英国，1642–1727）与莱布尼兹（德国，1646–1716）的肖像；右侧卡片为莱布尼兹生平简介](/images/campus-mathematical-analysis/lecture25-p07-newton-leibniz.webp)
 
 *图 4：牛顿（Newton，英国，1642–1727）与莱布尼兹（Leibniz，德国，1646–1716）。原图卡片称戈特弗里德·威廉·莱布尼茨为德国数学家、哲学家，涉及法学、力学、光学、语言学等四十多个范畴，被誉为十七世纪的亚里士多德。卡片列出牛顿生卒日期为 1643 年 1 月 4 日至 1727 年 3 月 31 日，并称二人同为微积分的创建人。*
 
@@ -301,7 +301,7 @@ $$
 
 按定义还需求和并取极限；用牛顿–莱布尼兹公式只需找原函数并代入端点。课件把按定义这条路写成「$=\cdots?$」，留作对照。
 
-![正弦曲线，标出 x=0、π/2、π 三个取样点](/images/campus-mathematical-analysis/lecture25-p12-sine-riemann.png)
+![正弦曲线，标出 x=0、π/2、π 三个取样点](/images/campus-mathematical-analysis/lecture25-p12-sine-riemann.webp)
 
 *图 5：课件在例 3 旁附的正弦曲线，标出 $x=0,\dfrac\pi2,\pi$ 三个取样点；$[0,\pi]$ 上曲线全在 $x$ 轴上方，面积就是积分值。*
 
@@ -323,7 +323,7 @@ $$
 =\frac{a^2}{2}\arcsin1=\frac{\pi a^2}{4}.
 $$
 
-![半径为 a 的圆，第一象限部分涂色](/images/campus-mathematical-analysis/lecture25-p13-quarter-circle.png)
+![半径为 a 的圆，第一象限部分涂色](/images/campus-mathematical-analysis/lecture25-p13-quarter-circle.webp)
 
 *图 6：被积函数 $y=\sqrt{a^2-x^2}$ 是上半圆周，在 $[0,a]$ 上的积分就是第一象限那块四分之一圆的面积。*
 
@@ -382,7 +382,7 @@ $$
 
 代上限 $\pi$ 时 $-x\cos x=\pi$，代下限 $0$ 时为 $0$；后面那个积分 $\displaystyle\int_0^\pi\cos x\,\mathrm dx=0$。所以面积是 $\pi$。
 
-![曲线 y=x·sin x 在 [0,π] 上与 x 轴围成的区域](/images/campus-mathematical-analysis/lecture25-p16-xsinx-area.png)
+![曲线 y=x·sin x 在 [0,π] 上与 x 轴围成的区域](/images/campus-mathematical-analysis/lecture25-p16-xsinx-area.webp)
 
 *图 7：例 6 要算的面积。曲线在 $[0,\pi]$ 上始终非负，因此面积等于积分值，不需要分段处理。*
 
@@ -481,7 +481,7 @@ $$
 
 > **补充说明**（两种换元其实是同一件事）
 >
-> 先令 $x=t^{1/4}$，等价于令 $t=x^4$：$x>0$ 时 $x=t^{1/4}$，$\mathrm dx=\frac14t^{-3/4}\,\mathrm dt$。前一种写法让分子 $\mathrm dx$ 中的 $t^{-3/4}$ 除以分母的 $x=t^{1/4}$，指数相减得 $t^{-1}$，根式一次消掉；后一种写法把 $4x^3\,\mathrm dx$ 直接凑成 $\mathrm d(x^4)$，一步到位。
+> 先令 $x=t^{\frac{1}{4}}$，等价于令 $t=x^4$：$x>0$ 时 $x=t^{\frac{1}{4}}$，$\mathrm dx=\frac14t^{-\frac{3}{4}}\,\mathrm dt$。前一种写法让分子 $\mathrm dx$ 中的 $t^{-\frac{3}{4}}$ 除以分母的 $x=t^{\frac{1}{4}}$，指数相减得 $t^{-1}$，根式一次消掉；后一种写法把 $4x^3\,\mathrm dx$ 直接凑成 $\mathrm d(x^4)$，一步到位。
 >
 > 两种写法都必须把 $x$ 的区间 $[1,2]$ 换成 $t$ 的区间 $[1,16]$。被积函数换成了 $t$、积分限还留着 $x$ 的数值，是换元法最常见的失误。
 
@@ -572,7 +572,7 @@ $$
 
 **解** 设圆的方程为 $x^2+y^2=a^2$，利用对称性，只需求它在第一象限部分的面积（如图）。在第一象限，它的方程是 $y=\sqrt{a^2-x^2}$，$x\in[0,a]$，因此，相应的面积应为 $\displaystyle\int_0^a\sqrt{a^2-x^2}\,\mathrm dx$。
 
-![半径为 a 的圆，第一象限部分以黄色标出](/images/campus-mathematical-analysis/lecture25-p22-circle-area.png)
+![半径为 a 的圆，第一象限部分以黄色标出](/images/campus-mathematical-analysis/lecture25-p22-circle-area.webp)
 
 *图 8：半径为 $a$ 的圆。黄色区域为整圆面积的四分之一。*
 
@@ -590,7 +590,7 @@ $$
 \frac{a^2}{2}\left(a+\frac{\sin2t}{2}\right)\Big|_0^{\frac\pi2}=\frac{\pi a^2}{4}.
 $$
 
-> **补充说明**：这行计算的原函数有两处笔误。括号中的 $a$ 应为积分变量 $t$，加号应为减号。由 $\sin^2t=(1-\cos2t)/2$ 可得
+> **补充说明**：这行计算的原函数有两处笔误。括号中的 $a$ 应为积分变量 $t$，加号应为减号。由 $\sin^2t=\dfrac{1-\cos2t}{2}$ 可得
 >
 > $$
 > a^2\int_0^{\frac\pi2}\sin^2t\,\mathrm dt

@@ -54,14 +54,14 @@ This error does not shrink with $n$; hence $\sup_x|f_n(x)-f(x)|\ge\tfrac12$ and 
 | --- | --- |
 | 0:00 | Review of pointwise and uniform convergence; the $x^n$ example |
 | 6:29 | Theorem: a uniform limit of continuous functions is continuous |
-| 9:07 | Proof by splitting into three $\varepsilon/3$ pieces |
+| 9:07 | Proof by splitting into three $\dfrac{\varepsilon}{3}$ pieces |
 | 16:24 | Example: the exponential series converges uniformly on bounded intervals, hence is continuous |
 | 19:02 | Uniform convergence as convergence in the sup metric |
 | 25:36 | Theorem: $C([a,b])$ is complete in the sup metric |
 | 28:31 | First construct a candidate limit $f$ pointwise |
 | 35:11 | Then upgrade pointwise convergence to uniform convergence |
 | 40:30 | Theorem: integration commutes with uniform limits |
-| 46:46 | Proof with upper and lower sums and $\varepsilon/3(b-a)$ |
+| 46:46 | Proof with upper and lower sums and $\dfrac{\varepsilon}{3(b-a)}$ |
 | 1:13:28 | Application to term-by-term integration of power series |
 | 1:18:36 | Preview: differentiation and uniform limits |
 
@@ -123,7 +123,7 @@ E_n(x)=\sum_{k=0}^{n}\frac{x^k}{k!},
 E(x)=\sum_{k=0}^{\infty}\frac{x^k}{k!}.
 $$
 
-Each $E_n$ is a polynomial, hence continuous. By the Weierstrass $M$-test (proved in the previous lecture), on any fixed interval $[-L,L]$ the series is dominated by $\sum L^k/k!<\infty$, so $E_n\to E$ uniformly on $[-L,L]$. The theorem then gives continuity of $E$ on every $[-L,L]$, hence on all of $\mathbb R$.
+Each $E_n$ is a polynomial, hence continuous. By the Weierstrass $M$-test (proved in the previous lecture), on any fixed interval $[-L,L]$ the series is dominated by $\sum \dfrac{L^k}{k!}<\infty$, so $E_n\to E$ uniformly on $[-L,L]$. The theorem then gives continuity of $E$ on every $[-L,L]$, hence on all of $\mathbb R$.
 
 Watch the scope: the convergence is not uniform on $\mathbb R$, only on each bounded interval. This is usually called locally uniform convergence.
 
@@ -199,7 +199,7 @@ $$
 \quad\text{for all }x .
 $$
 
-Only "at most $\varepsilon/2$" survives, because limits preserve non-strict inequalities. Taking the supremum over $x$,
+Only "at most $\dfrac{\varepsilon}{2}$" survives, because limits preserve non-strict inequalities. Taking the supremum over $x$,
 
 $$
 \sup_{x}|f_n(x)-f(x)|\le\frac{\varepsilon}{2}<\varepsilon .
@@ -232,7 +232,7 @@ $$
 U(f,P)-L(f,P)<\varepsilon ,
 $$
 
-where $U,L$ are the upper and lower sums. The plan is to squeeze the upper and lower sums of $f$ between those of some $f_n$ with $n$ large, with an error of $\pm\varepsilon/3$, and then choose for that $f_n$ a partition whose upper and lower sums are close.
+where $U,L$ are the upper and lower sums. The plan is to squeeze the upper and lower sums of $f$ between those of some $f_n$ with $n$ large, with an error of $\pm\dfrac{\varepsilon}{3}$, and then choose for that $f_n$ a partition whose upper and lower sums are close.
 
 ### Estimating the upper and lower sums
 
@@ -310,7 +310,7 @@ $$
 L(f,P)\le\int_a^b f\le U(f,P).
 $$
 
-Take the partition $P$ for which $U(f_N,P)-L(f_N,P)<\varepsilon/3$. The squeezing estimates give
+Take the partition $P$ for which $U(f_N,P)-L(f_N,P)<\dfrac{\varepsilon}{3}$. The squeezing estimates give
 
 $$
 L(f_N,P)-\frac{\varepsilon}{3}\le\int_a^b f\le U(f_N,P)+\frac{\varepsilon}{3},
@@ -346,7 +346,7 @@ $$
 
 and the last step is exactly the bound independent of $x$ that uniform convergence provides. Since $\varepsilon>0$ was arbitrary, $\int_a^b f_n\to\int_a^b f$. $\square$
 
-At the end of the lecture a student asked about strict versus non-strict inequalities. The lecturer's answer: it does not matter, because $\varepsilon$ is arbitrary; choosing constants like $\varepsilon/4$ produces strict inequalities whenever desired.
+At the end of the lecture a student asked about strict versus non-strict inequalities. The lecturer's answer: it does not matter, because $\varepsilon$ is arbitrary; choosing constants like $\dfrac{\varepsilon}{4}$ produces strict inequalities whenever desired.
 
 ## Integrating a power series term by term
 
@@ -384,7 +384,7 @@ So uniform convergence licenses swapping an infinite sum with an integral. Finit
 ## What this lecture establishes
 
 - Uniform limits of continuous functions are continuous; pointwise limits need not be ($x^n$ is the counterexample).
-- The proof freezes one $f_N$ and uses a three-part $\varepsilon/3$ estimate.
+- The proof freezes one $f_N$ and uses a three-part $\dfrac{\varepsilon}{3}$ estimate.
 - Uniform convergence is convergence in the sup metric; the $\sup$ versus $\max$ distinction tracks whether the limit is known to be continuous.
 - $C([a,b])$ is Cauchy complete in the sup metric.
 - Uniform limits of integrable functions are integrable, and integration commutes with the limit.
@@ -394,7 +394,7 @@ So uniform convergence licenses swapping an infinite sum with an integral. Finit
 
 **1. Use $f_n(x)=x^n$ to explain why pointwise convergence does not preserve continuity. Write down the points that make uniform convergence fail.**
 
-Reference answer: The pointwise limit is $f(0\le x<1)=0$, $f(1)=1$, which is discontinuous at $1$, although every $f_n$ is continuous. Take $x_n=2^{-1/n}\in(0,1)$; then $f_n(x_n)=1/2$ while $f(x_n)=0$, so $|f_n(x_n)-f(x_n)|=1/2$. Hence $\sup_x|f_n(x)-f(x)|\ge1/2$ for every $n$, which does not tend to $0$; uniform convergence fails.
+Reference answer: The pointwise limit is $f(0\le x<1)=0$, $f(1)=1$, which is discontinuous at $1$, although every $f_n$ is continuous. Take $x_n=2^{-\frac{1}{n}}\in(0,1)$; then $f_n(x_n)=\dfrac{1}{2}$ while $f(x_n)=0$, so $|f_n(x_n)-f(x_n)|=\dfrac{1}{2}$. Hence $\sup_x|f_n(x)-f(x)|\dfrac{\ge1}{2}$ for every $n$, which does not tend to $0$; uniform convergence fails.
 
 **2. Prove that $f_n\to f$ uniformly if and only if $d(f_n,f)\to0$, and identify where the proof uses "for all $x$ simultaneously".**
 
@@ -404,9 +404,9 @@ Reference answer: Both directions merely rewrite the definition. If convergence 
 
 Reference answer: Pointwise convergence only controls each point separately. It does not ensure that $f$ is continuous, nor that $(f_n)$ converges in the metric $d$. Completeness requires convergence in **that metric** to a point of the space, and $d$ measures the supremum of the error over all points. Only upgrading to $\sup_x|f_n-f|\to0$ gives $d(f_n,f)\to0$; and only applying "uniform limits preserve continuity" once more confirms $f\in C([a,b])$, i.e. that the limit has not left the space.
 
-**4. In the integration theorem, what roles do the $3$ and the $(b-a)$ in $\varepsilon/(3(b-a))$ play?**
+**4. In the integration theorem, what roles do the $3$ and the $(b-a)$ in $\dfrac{\varepsilon}{3(b-a)}$ play?**
 
-Reference answer: $(b-a)$ cancels the total length produced by summing: a constant error of $\varepsilon/(3(b-a))$ integrated over an interval of length $b-a$ totals $\varepsilon/3$, so each of the upper and lower sums shifts by $\varepsilon/3$. The $3$ splits the total error budget: the two shifts between $f$ and $f_n$ cost $2\varepsilon/3$, leaving $\varepsilon/3$ for the gap $U(f_n,P)-L(f_n,P)$ supplied by integrability, for a total below $\varepsilon$. Any constants that split the budget the same way — quarters, say — work just as well, as long as the three parts sum to less than $\varepsilon$.
+Reference answer: $(b-a)$ cancels the total length produced by summing: a constant error of $\dfrac{\varepsilon}{3(b-a)}$ integrated over an interval of length $b-a$ totals $\dfrac{\varepsilon}{3}$, so each of the upper and lower sums shifts by $\dfrac{\varepsilon}{3}$. The $3$ splits the total error budget: the two shifts between $f$ and $f_n$ cost $\dfrac{2\varepsilon}{3}$, leaving $\dfrac{\varepsilon}{3}$ for the gap $U(f_n,P)-L(f_n,P)$ supplied by integrability, for a total below $\varepsilon$. Any constants that split the budget the same way — quarters, say — work just as well, as long as the three parts sum to less than $\varepsilon$.
 
 **5. The theorem assumes only that $f_n$ is integrable, not continuous. Why can we not simply say "the limit of continuous functions is integrable"?**
 
@@ -414,6 +414,6 @@ Reference answer: Because a uniform limit of continuous functions is continuous,
 
 ## Relation to neighbouring lectures
 
-The previous lecture established the Weierstrass $M$-test and the pointwise/uniform distinction; this lecture turns them into a toolkit: preservation of continuity, the metric viewpoint, completeness, and interchange with integrals. The next lecture handles the remaining piece — **whether differentiation commutes with limits** — which needs a stronger hypothesis: $f_n$ must converge at one point, and the derivatives $f_n'$ must converge uniformly. Uniform convergence of $f_n$ alone is not enough: $f_n(x)=x^n/n$ converges uniformly to $0$ on $[0,1]$, while $f_n'(x)=x^{n-1}$ does not converge uniformly (for every $n$, $f_n'(1)=1$, whereas the derivative of the limit is identically $0$). With that theorem, power series can be differentiated term by term arbitrarily often, and the exponential satisfies $E'=E$.
+The previous lecture established the Weierstrass $M$-test and the pointwise/uniform distinction; this lecture turns them into a toolkit: preservation of continuity, the metric viewpoint, completeness, and interchange with integrals. The next lecture handles the remaining piece — **whether differentiation commutes with limits** — which needs a stronger hypothesis: $f_n$ must converge at one point, and the derivatives $f_n'$ must converge uniformly. Uniform convergence of $f_n$ alone is not enough: $f_n(x)=\dfrac{x^n}{n}$ converges uniformly to $0$ on $[0,1]$, while $f_n'(x)=x^{n-1}$ does not converge uniformly (for every $n$, $f_n'(1)=1$, whereas the derivative of the limit is identically $0$). With that theorem, power series can be differentiated term by term arbitrarily often, and the exponential satisfies $E'=E$.
 
 Further on, the completeness of $C([a,b])$ in the sup metric is used directly to prove the Picard–Lindelöf theorem, by writing the solution of a differential equation as a fixed point of an integral operator. The abstract three-step proof in this lecture is the foundation of that line.

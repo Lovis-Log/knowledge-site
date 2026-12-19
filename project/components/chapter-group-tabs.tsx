@@ -1,11 +1,32 @@
 "use client";
 
-import { useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useState, type KeyboardEvent, type ReactNode } from "react";
 import type { Book, Chapter, ChapterGroup } from "@/content/types";
+import { bookGroupStorageKey, bookGroupUrl, resolveBookGroupId } from "@/lib/crumbs";
 import { ChapterList } from "./chapter-list";
 import { UiText } from "./ui-text";
 
 type Group = ChapterGroup & { chapters: Chapter[] };
+
+// Layout effect on the client avoids a visible flash of the first tab before
+// syncing with ?group=; the server build has no window and renders the default.
+const useClientLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+function readStoredGroup(bookSlug: string) {
+  try {
+    return window.sessionStorage.getItem(bookGroupStorageKey(bookSlug));
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredGroup(bookSlug: string, groupId: string) {
+  try {
+    window.sessionStorage.setItem(bookGroupStorageKey(bookSlug), groupId);
+  } catch {
+    // Storage may be unavailable; the URL parameter still selects the tab.
+  }
+}
 
 export function ChapterGroupTabs({ book, groups, progress, summaries }: {
   book: Book;
@@ -15,9 +36,33 @@ export function ChapterGroupTabs({ book, groups, progress, summaries }: {
 }) {
   const [selection, setSelection] = useState({ book: book.slug, group: groups[0]?.id });
   const active = groups.find((group) => selection.book === book.slug && group.id === selection.group) ?? groups[0];
+
+  useClientLayoutEffect(() => {
+    const sync = () => {
+      const groupId = resolveBookGroupId(groups, window.location.search, readStoredGroup(book.slug));
+      if (!groupId) return;
+      setSelection((current) =>
+        current.book === book.slug && current.group === groupId ? current : { book: book.slug, group: groupId });
+      writeStoredGroup(book.slug, groupId);
+    };
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, [book.slug, groups]);
+
   if (!active) return null;
 
-  const choose = (index: number) => setSelection({ book: book.slug, group: groups[index].id });
+  const choose = (index: number) => {
+    const group = groups[index];
+    if (!group) return;
+    setSelection({ book: book.slug, group: group.id });
+    writeStoredGroup(book.slug, group.id);
+    try {
+      window.history.replaceState(window.history.state, "", bookGroupUrl(window.location.href, group.id));
+    } catch {
+      // History updates may be blocked; the tab selection still switches.
+    }
+  };
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let next: number;
     if (event.key === "ArrowRight") next = (index + 1) % groups.length;

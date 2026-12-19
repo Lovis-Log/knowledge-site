@@ -280,7 +280,8 @@ button {
   color: var(--muted);
 }
 
-.site-nav a {
+.site-nav > a,
+.site-nav .site-nav__destination {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -295,7 +296,8 @@ button {
   flex: 0 0 auto;
 }
 
-.site-nav a:hover {
+.site-nav > a:hover,
+.site-nav .site-nav__destination:hover {
   color: var(--ink);
   background: var(--hover);
 }
@@ -2110,6 +2112,20 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
   letter-spacing: normal;
   overflow-wrap: normal;
   word-break: normal;
+}
+
+/* Give tall inline fractions (\dfrac) and stacked large operators (\sum\limits)
+   comfortable vertical breathing room without altering ordinary prose rhythm. */
+.prose :is(p, li, blockquote, td):has(.katex .mfrac),
+.prose :is(p, li, blockquote, td):has(.katex .op-limits) {
+  line-height: 2.25;
+}
+
+.prose :not(.katex-display) > .katex:has(.mfrac),
+.prose :not(.katex-display) > .katex:has(.op-limits) {
+  display: inline-block;
+  vertical-align: middle;
+  padding-block: 0.12em;
 }
 
 .prose .katex-display,

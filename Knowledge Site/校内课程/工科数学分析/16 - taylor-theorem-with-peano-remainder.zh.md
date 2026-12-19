@@ -74,7 +74,7 @@ C
 \frac{f(x_0+h)-f(x_0)-f'(x_0)h}{h^2}.
 $$
 
-这是一个 $0/0$ 型极限。用一次 L'Hospital 法则，
+这是一个 $\dfrac{0}{0}$ 型极限。用一次 L'Hospital 法则，
 
 $$
 C
@@ -196,7 +196,7 @@ $$
 Q(0)=Q'(0)=\cdots=Q^{(n)}(0)=0.
 $$
 
-对商 $Q(h)/h^n$ 连续使用 $n-1$ 次 L'Hospital 法则。每次都是 $0/0$ 型，且分母的导数在去心邻域内不为零。得到
+对商 $\dfrac{Q(h)}{h^n}$ 连续使用 $n-1$ 次 L'Hospital 法则。每次都是 $\dfrac{0}{0}$ 型，且分母的导数在去心邻域内不为零。得到
 
 $$
 \lim_{h\to0}\frac{Q(h)}{h^n}
@@ -548,7 +548,7 @@ $$
 \lim_{x\to\infty}\left(x-x^2\ln\left(1+\frac1x\right)\right).
 $$
 
-**思路**：$x\to\infty$ 时 $\dfrac1x\to0$，把 $\ln\left(1+\dfrac1x\right)$ 在 $0$ 处展开。分母不是分式，先把 $x^2\ln(1+1/x)$ 展开，再看它与 $x$ 的差。
+**思路**：$x\to\infty$ 时 $\dfrac1x\to0$，把 $\ln\left(1+\dfrac1x\right)$ 在 $0$ 处展开。分母不是分式，先把 $x^2\ln(1+\dfrac{1}{x})$ 展开，再看它与 $x$ 的差。
 
 解：令 $t=\dfrac1x$，则 $t\to0^+$，且
 

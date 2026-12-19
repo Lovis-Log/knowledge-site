@@ -216,7 +216,7 @@ $$
 | 问题 | 答案 | 依据 |
 | --- | --- | --- |
 | $A$ 可逆的条件 | 所有 $\lambda_i\ne0$ | 零特征值 $\iff$ 奇异 |
-| $\det(A^{-1})$ | $\dfrac{1}{\lambda_1\lambda_2\lambda_3\lambda_4}$ | $A^{-1}$ 的特征值是 $1/\lambda_i$ |
+| $\det(A^{-1})$ | $\dfrac{1}{\lambda_1\lambda_2\lambda_3\lambda_4}$ | $A^{-1}$ 的特征值是 $\dfrac{1}{\lambda_i}$ |
 | $\operatorname{tr}(A+I)$ | $\lambda_1+\lambda_2+\lambda_3+\lambda_4+4$ | 加 $I$ 使每个特征值加 1 |
 
 这些关系都来自两条恒等式：特征值之和等于迹，之积等于行列式。
@@ -261,7 +261,7 @@ $$
 解得
 
 $$
-\lambda=\frac{1\pm i\sqrt3}{2}=e^{\pm i\pi/3}
+\lambda=\frac{1\pm i\sqrt3}{2}=e^{\pm \frac{i\pi}{3}}
 $$
 
 两个特征值的模都是 1，所以 $D_n$ 不收敛也不发散，而是周期变化。又因为 $\lambda^6=1$，矩阵的六次方是单位矩阵，序列周期为 6。
@@ -309,7 +309,7 @@ $$
 
 ## 核心回顾
 
-- 投影到直线：$P=aa^T/a^Ta$，秩 1，特征值 1 与 0。
+- 投影到直线：$P=\dfrac{aa^T}{a^Ta}$，秩 1，特征值 1 与 0。
 - 投影型差分方程：一次投影后就到达不动点。
 - 最小二乘：正规方程 $A^TA\hat x=A^Tb$；投影发生在 $b$ 所在空间。
 - Gram-Schmidt：减去在已有方向上的投影。

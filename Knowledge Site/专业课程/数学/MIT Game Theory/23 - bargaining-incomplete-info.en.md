@@ -49,11 +49,11 @@ One payoff structure, four very different conclusions. That is the elegance of t
 | 16:14 | The seller posts $p=v$ and takes all the gains from trade |
 | 20:47 | Case two: $c$ public, $v$ uniform on $[0,1]$ |
 | 23:50 | The buyer buys when $v\ge p$, so the sale probability is $1-p$ |
-| 25:05 | Optimal price $p^\ast=(1+c)/2$, and the profit box is a square |
+| 25:05 | Optimal price $p^\ast=\dfrac{1+c}{2}$, and the profit box is a square |
 | 31:53 | Case three: interdependent values, the buyer's signal moves $v$ and $c$ |
 | 33:10 | Health insurance: healthy people value cover less and cost less to cover |
 | 40:28 | Adverse selection: the price selects the costliest customers |
-| 52:20 | When $\beta<1/2$ profit falls in price, leaving only "cover everyone" or "exit" |
+| 52:20 | When $\beta<\dfrac{1}{2}$ profit falls in price, leaving only "cover everyone" or "exit" |
 | 1:00:02 | Case four: the seller is informed, used cars and the market for lemons |
 | 1:11:19 | Pooling: $p^\ast\le v^\ast$ together with $p^\ast\ge c_H$ |
 | 1:16:18 | Three inequalities pin the pooling price |
@@ -318,7 +318,7 @@ So a separating equilibrium requires the buyer to buy at $p_H$ only **with some 
 2. Offers carry information. In plea bargaining a generous defendant reveals strong evidence, and a generous prosecutor reveals a weak case — that is where delay and breakdown come from.
 3. **Signaling** is private information in the first mover; **screening** is private information in the second. Screening uses "post a price, observe accept or reject" to sort the population.
 4. In the baseline case the seller posts $p=v$ and takes the entire surplus $v-c$; the buyer gets zero.
-5. Screening yields $p^\ast=(1+c)/2$ with a square profit box, and the shape of the demand curve is the distribution of values.
+5. Screening yields $p^\ast=\dfrac{1+c}{2}$ with a square profit box, and the shape of the demand curve is the distribution of values.
 6. Under interdependent values the price selects the costliest customers (adverse selection), and the coefficient of price on profit drops from 1 to $1-\frac{1}{2\beta}$; when $\beta<\tfrac12$ screening is impossible and only universal coverage or exit remains.
 
 ## Check your understanding
@@ -329,7 +329,7 @@ Because the offer is information. A defendant willing to accept a heavy sentence
 
 **2. In the screening model with $c=0.2$, what is the optimal price and the profit?**
 
-$p^\ast=(1+0.2)/2=0.6$. Then $p^\ast-c=0.4$, sale probability $1-0.6=0.4$, profit $0.16$. The box is a square: height $0.4$, width $0.4$. Check the neighbours: at $p=0.5$ profit is $(0.5-0.2)\times0.5=0.15$; at $p=0.7$ it is $0.5\times0.3=0.15$. So $0.6$ is an interior optimum.
+$p^\ast=\dfrac{1+0.2}{2}=0.6$. Then $p^\ast-c=0.4$, sale probability $1-0.6=0.4$, profit $0.16$. The box is a square: height $0.4$, width $0.4$. Check the neighbours: at $p=0.5$ profit is $(0.5-0.2)\times0.5=0.15$; at $p=0.7$ it is $0.5\times0.3=0.15$. So $0.6$ is an interior optimum.
 
 **3. Why can't the adverse-selection model use the population's average cost?**
 

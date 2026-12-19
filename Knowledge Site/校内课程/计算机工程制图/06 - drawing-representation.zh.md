@@ -24,9 +24,9 @@ sources:
 3. 掌握**断面图**的表达方法；
 4. 了解常见的**规定画法**。
 
-![本章结构](/course-materials/campus-engineering-drawing/figures/img_20261118_090229_25zj0nw2.png)
+![本章结构](/course-materials/campus-engineering-drawing/figures/img_20261118_090229_25zj0nw2.webp)
 
-![学习目标](/course-materials/campus-engineering-drawing/figures/img_20261118_090231_2am8v9cq.png)
+![学习目标](/course-materials/campus-engineering-drawing/figures/img_20261118_090231_2am8v9cq.webp)
 
 **内容框架**：
 
@@ -43,14 +43,14 @@ sources:
 
 > 本节的内容： **在三视图的基础上，进一步讨论采用基本视图、向视图、局部视图等方法表达机件。**
 
-![本章学习内容](/course-materials/campus-engineering-drawing/figures/img_20261118_090232_zj9fmmdc.png)
+![本章学习内容](/course-materials/campus-engineering-drawing/figures/img_20261118_090232_zj9fmmdc.webp)
 
 ### 一、基本视图（六个）
 
 > **机件向基本投影面投射所得的视图称为基本视图。**  
 > 除了**主视图、俯视图和左视图**之外，还有**右视图、仰视图、后视图**。
 
-![基本视图：六个投影面](/course-materials/campus-engineering-drawing/figures/img_20261118_090234_ppf4wp2b.png)
+![基本视图：六个投影面](/course-materials/campus-engineering-drawing/figures/img_20261118_090234_ppf4wp2b.webp)
 
 | 视图 | 投射方向（从哪往哪看） | 投影面 |
 | --- | --- | --- |
@@ -66,9 +66,9 @@ sources:
 > 六个投影面展开后各视图都有**固定的位置**，并且各视图之间的位置应符合「**长对正、高平齐、宽相等** 」的投影规律。  
 > **各个视图在同一张图纸内按照以上规定位置配置视图时，可不标注视图的名称。**
 
-![六个基本视图的展开配置](/course-materials/campus-engineering-drawing/figures/img_20261118_090236_avb1rf8h.png)
+![六个基本视图的展开配置](/course-materials/campus-engineering-drawing/figures/img_20261118_090236_avb1rf8h.webp)
 
-![六视图配置](/course-materials/campus-engineering-drawing/figures/img_20261118_090227_au0zw835.png)
+![六视图配置](/course-materials/campus-engineering-drawing/figures/img_20261118_090227_au0zw835.webp)
 
 第一角法下，仰视图在主视图上方，俯视图在下方，右视图在左方，左视图在右方。按图示配置，后视图排列在左视图右侧。
 
@@ -81,7 +81,7 @@ sources:
 > **可以自由配置的视图称为向视图。**  
 > 通常应在**视图上方用大写字母**标出名称，并在**相应视图附近用箭头指明投射方向，注上同样的字母**。
 
-![向视图](/course-materials/campus-engineering-drawing/figures/img_20261118_090238_fi9a4ohm.png)
+![向视图](/course-materials/campus-engineering-drawing/figures/img_20261118_090238_fi9a4ohm.webp)
 
 向视图可以按图纸空间自由配置，箭头和字母用来指明投射方向并标识对应视图。
 > 基本视图的位置是固定的，但有时候图纸排不下、或者想凑得更紧凑，就可以把它挪到别处。  
@@ -98,16 +98,16 @@ sources:
 
 > **将机件的某一部分向基本投影面投射所得到的视图称为局部视图。**
 
-![局部视图](/course-materials/campus-engineering-drawing/figures/img_20261118_090240_kmui94mi.png)
+![局部视图](/course-materials/campus-engineering-drawing/figures/img_20261118_090240_kmui94mi.webp)
 
 > 局部视图一般要用**字母及箭头**指明投影部位及投射方向，并在局部视图上方标出对应的字母。  
 > 局部视图的范围用**波浪线**表示。 **如果需要表示的结构是完整的且外轮廓为封闭图形时，波浪线可以省略。**
 
-![局部视图的画法与标注](/course-materials/campus-engineering-drawing/figures/img_20261118_090242_6vh5wmtq.png)
+![局部视图的画法与标注](/course-materials/campus-engineering-drawing/figures/img_20261118_090242_6vh5wmtq.webp)
 
 **对称结构的局部视图可简化绘制**：
 
-![对称结构局部视图的简化画法](/course-materials/campus-engineering-drawing/figures/img_20261118_090243_akrmfoi4.png)
+![对称结构局部视图的简化画法](/course-materials/campus-engineering-drawing/figures/img_20261118_090243_akrmfoi4.webp)
 
 > **局部视图的三个要点**：
 > 
@@ -121,12 +121,12 @@ sources:
 
 > **当机件上倾斜表面的形状在基本视图上不能反映实形时，可增加平行于倾斜表面的辅助投影面，将倾斜部分向该面投射，所得到的视图称为斜视图。**
 
-![斜视图](/course-materials/campus-engineering-drawing/figures/img_20261118_090245_3bz61et7.png)
+![斜视图](/course-materials/campus-engineering-drawing/figures/img_20261118_090245_3bz61et7.webp)
 
 > 斜视图一般按**投影关系**配置，必要时也可配置在其它适当位置。  
 > 在不致引起误解时， **允许将图形旋转**，但需要在视图上方**标注旋转方向符号**。
 
-![斜视图的配置与旋转符号](/course-materials/campus-engineering-drawing/figures/img_20261118_090247_snbiki6a.png)
+![斜视图的配置与旋转符号](/course-materials/campus-engineering-drawing/figures/img_20261118_090247_snbiki6a.webp)
 
 > **斜视图的关键理解**：
 > 斜面上的圆/斜面上的实际形状，在正视图上会被"压扁"（不反映实形）。  
@@ -156,7 +156,7 @@ sources:
 > **问题**：当机件的内部形状较复杂时，视图上将出现**大量虚线**，不便于看图和标注尺寸。  
 > **解决方法**：采用**剖视图**。
 
-![剖视图要解决的问题](/course-materials/campus-engineering-drawing/figures/img_20261118_090250_8sjijevp.png)
+![剖视图要解决的问题](/course-materials/campus-engineering-drawing/figures/img_20261118_090250_8sjijevp.webp)
 
 剖开后，原来被外部结构遮挡的棱边可直接显露，按可见轮廓画出。剖面线则标明剖切面经过的实体部位。
 
@@ -164,12 +164,12 @@ sources:
 
 > **假想用剖切面剖开机件，移去观察者和剖切面之间的部分，将剩余部分向投影面投射，所得到的图形称为剖视图。**
 
-![剖视图的概念](/course-materials/campus-engineering-drawing/figures/img_20261118_090252_joxhl4gn.png)
+![剖视图的概念](/course-materials/campus-engineering-drawing/figures/img_20261118_090252_joxhl4gn.webp)
 
 > **剖视图可简称为剖视，主要用来表达机件的内部结构。**  
 > 采用剖视后，原有的**虚线变成实线**，再加上**剖面线**的作用，使内部结构的表达清晰、具有层次感，有利于画图、看图和标注尺寸。
 
-![剖视的作用](/course-materials/campus-engineering-drawing/figures/img_20261118_090254_g4ooecva.png)
+![剖视的作用](/course-materials/campus-engineering-drawing/figures/img_20261118_090254_g4ooecva.webp)
 
 > **易错点**　剖切只作用于当前剖视图的表达。其他视图仍按完整机件绘制。
 
@@ -177,22 +177,22 @@ sources:
 
 > 画剖视图时，应在**剖切面剖到的机件实体部分**画上**剖面符号**。剖面符号随机件所用材料类别的不同而有所不同。
 
-![剖面符号的画法](/course-materials/campus-engineering-drawing/figures/img_20261118_090255_hpndhnw0.png)
+![剖面符号的画法](/course-materials/campus-engineering-drawing/figures/img_20261118_090255_hpndhnw0.webp)
 
 > 当**不需要在剖面区域中表示材料的类别**时，可采用**通用剖面线**来表示。  
 > 通用剖面线一般采用与**主要轮廓或剖面区域的对称线成 45° 角的等距细实线**表示。
 
-![通用剖面线](/course-materials/campus-engineering-drawing/figures/img_20261118_090257_v34n63p7.png)
+![通用剖面线](/course-materials/campus-engineering-drawing/figures/img_20261118_090257_v34n63p7.webp)
 
 **通用剖面线的两条规定画法**：
 
 > **1\. 同一机件各视图中剖面线应画成方向相同、间隔相等的平行线。**
 
-![剖面线规定（1）：同向等距](/course-materials/campus-engineering-drawing/figures/img_20261118_090259_x6fdaeh7.png)
+![剖面线规定（1）：同向等距](/course-materials/campus-engineering-drawing/figures/img_20261118_090259_x6fdaeh7.webp)
 
 > **2\. 如果图形中的主要轮廓线与水平方向成 45°，剖面线应画成与水平方向成 30° 或 60° 的平行线，但倾斜方向应与原图剖面线方向一致。**
 
-![剖面线规定（2）：遇 45° 主线改 30°/60°](/course-materials/campus-engineering-drawing/figures/img_20261118_090301_rdcxz7vd.png)
+![剖面线规定（2）：遇 45° 主线改 30°/60°](/course-materials/campus-engineering-drawing/figures/img_20261118_090301_rdcxz7vd.webp)
 
 > **要点**：
 > **「45° 起步；碰到 45° 的斜轮廓，就让一让，改成 30° 或 60°」**。  
@@ -207,7 +207,7 @@ sources:
 
 > **剖切面一般应通过机件内部结构的对称面或孔的轴线，并平行于相应的投影面。**
 
-![剖切面位置](/course-materials/campus-engineering-drawing/figures/img_20261118_090303_fj7l87gj.png)
+![剖切面位置](/course-materials/campus-engineering-drawing/figures/img_20261118_090303_fj7l87gj.webp)
 
 以具有圆柱孔的机件为例，剖切面通过孔轴线时，能直接表达孔径及其轴向轮廓，便于标注。
 > 如果斜着切孔，切出来的截面是椭圆，又难画又没意义。
@@ -216,28 +216,28 @@ sources:
 
 > **由于剖切是假想的，所以一个视图取剖视后，其它视图仍应完整画出。**
 
-![一个视图剖切后，其它视图仍完整画出](/course-materials/campus-engineering-drawing/figures/img_20261118_090305_3bwxf8xe.png)
+![一个视图剖切后，其它视图仍完整画出](/course-materials/campus-engineering-drawing/figures/img_20261118_090305_3bwxf8xe.webp)
 
 > **课件原话："不能只画一半！"** —— 这是新手最常犯的错。  
 > 俯视图剖了，主视图还是完整的；不要因为"已经切掉了"就把别的视图也画成只剩一半。
 
 #### (3) 剖切面后面的可见轮廓线，应全部画出
 
-![剖切面后面的可见轮廓线要全部画出](/course-materials/campus-engineering-drawing/figures/img_20261118_090307_cdz1wj75.png)
+![剖切面后面的可见轮廓线要全部画出](/course-materials/campus-engineering-drawing/figures/img_20261118_090307_cdz1wj75.webp)
 
 > **易错点**　剖切面后的可见轮廓仍需画出，包括台阶、孔口和退刀槽。
 > 剖视图的"视"，本质上就是**站在切口处往里看**，看到的全部轮廓都要画。
 
 #### (4) 剖切面后面的不可见轮廓线，一般不画出
 
-![后面的不可见轮廓线一般不画](/course-materials/campus-engineering-drawing/figures/img_20261118_090309_gewwwxti.png)
+![后面的不可见轮廓线一般不画](/course-materials/campus-engineering-drawing/figures/img_20261118_090309_gewwwxti.webp)
 
 > **为什么可以不画**：剖视的目的就是**消灭虚线**。如果剖完还是一堆虚线，那就白剖了。  
 > 所以在剖视图里， **看不见的结构一般省略** （因为已经有别的视图表达它了）。
 
 #### (5) 有助于读图的虚线，也可以画出
 
-![有助于读图的虚线可以画](/course-materials/campus-engineering-drawing/figures/img_20261118_090311_bq35u9qt.png)
+![有助于读图的虚线可以画](/course-materials/campus-engineering-drawing/figures/img_20261118_090311_bq35u9qt.webp)
 
 > 这是一条**灵活条款**：如果某个虚线**不画出来会引起误解**，那就画。  
 > 判据： **画了能帮助看懂 → 画；画了只是添乱 → 不画**。
@@ -246,13 +246,13 @@ sources:
 
 > **特别注意对一些内孔结构进行剖切的时候，不要漏线也不要多线。**
 
-![内孔剖切：不要漏线也不要多线](/course-materials/campus-engineering-drawing/figures/img_20261118_090312_7ij9ovyt.png)
+![内孔剖切：不要漏线也不要多线](/course-materials/campus-engineering-drawing/figures/img_20261118_090312_7ij9ovyt.webp)
 
 **孔、槽剖视图常见错误**
 
-![找错误（1）](/course-materials/campus-engineering-drawing/figures/img_20261118_090314_7d4igx5f.png)
+![找错误（1）](/course-materials/campus-engineering-drawing/figures/img_20261118_090314_7d4igx5f.webp)
 
-![找错误（2）](/course-materials/campus-engineering-drawing/figures/img_20261118_090316_9l3u23kq.png)
+![找错误（2）](/course-materials/campus-engineering-drawing/figures/img_20261118_090316_9l3u23kq.webp)
 
 > **改错题的四步查法**：
 > ① **查剖面线**：方向对不对？间隔匀不匀？有没有画到孔里（孔里是空的，不能画）？  
@@ -262,14 +262,14 @@ sources:
 
 ### 五、剖视图的种类（三种）
 
-![三种剖视图对比](/course-materials/campus-engineering-drawing/figures/img_20261118_090225_v896vkd8.png)
+![三种剖视图对比](/course-materials/campus-engineering-drawing/figures/img_20261118_090225_v896vkd8.webp)
 
 #### 1. 全剖视图
 
 > **用剖切面完全剖开机件后所得到的剖视图称为全剖视图。**  
 > **全剖视图主要用于外形简单、内部结构复杂的机件。**
 
-![全剖视图](/course-materials/campus-engineering-drawing/figures/img_20261118_090318_w600ynxa.png)
+![全剖视图](/course-materials/campus-engineering-drawing/figures/img_20261118_090318_w600ynxa.webp)
 
 **全剖视图的标注（四件事）**：
 
@@ -277,14 +277,14 @@ sources:
 > 2. 用**箭头**表示投射方向；
 > 3. 在剖切符号附近标出**字母**，并在剖视图上方标出相应字母。
 
-![全剖视图的标注](/course-materials/campus-engineering-drawing/figures/img_20261118_090320_zl8rxnmr.png)
+![全剖视图的标注](/course-materials/campus-engineering-drawing/figures/img_20261118_090320_zl8rxnmr.webp)
 
 > **4) 当剖切面通过机件的对称平面，且剖视图按投影关系配置，中间又没有其它图形隔开时，可以省略标注。**  
 > （另外： **视图按投影关系配置时，箭头可省略**。）
 
-![可省略标注的情形](/course-materials/campus-engineering-drawing/figures/img_20261118_090322_g32klgu6.png)
+![可省略标注的情形](/course-materials/campus-engineering-drawing/figures/img_20261118_090322_g32klgu6.webp)
 
-![剖视图标注方法](/course-materials/campus-engineering-drawing/figures/img_20261118_090223_72bs6ejd.png)
+![剖视图标注方法](/course-materials/campus-engineering-drawing/figures/img_20261118_090223_72bs6ejd.webp)
 
 > **标注"能不能省"的判断树**：
 > 
@@ -300,32 +300,32 @@ sources:
 > **对具有对称平面的机件进行剖切时，以对称平面为界，将投影图形的一半画成剖视图，另一半画成视图，这种方法获得的剖视图称为半剖视图。**  
 > **半剖视图适用于内、外形都需要表达，而形状对称的机件。**
 
-![半剖视图](/course-materials/campus-engineering-drawing/figures/img_20261118_090324_bq76ubz3.png)
+![半剖视图](/course-materials/campus-engineering-drawing/figures/img_20261118_090324_bq76ubz3.webp)
 
 **半剖视图的标注**：
 
 > 1. 剖切位置若为**对称平面**，可**不必标注**；
 > 2. 剖切位置若**不是**对称平面，则需注明**剖切符号和字母**。
 
-![半剖视图的标注](/course-materials/campus-engineering-drawing/figures/img_20261118_090325_f9jw1z6r.png)
+![半剖视图的标注](/course-materials/campus-engineering-drawing/figures/img_20261118_090325_f9jw1z6r.webp)
 
 **画半剖视图需要注意的两个问题（）**：
 
 > **1\. 剖视图与视图的分界处应画成中心线，不可画成粗实线；**  
 > **2\. 内部形状已表达清楚的，视图中虚线不再画出。**
 
-![半剖的注意事项](/course-materials/campus-engineering-drawing/figures/img_20261118_090327_2xcynilo.png)
+![半剖的注意事项](/course-materials/campus-engineering-drawing/figures/img_20261118_090327_2xcynilo.webp)
 
 半剖用一半视图表达外形，另一半剖视表达内部，分界线为表示对称位置的细点画线。内部结构如果已表达清楚，视图一侧可省略相应虚线。仍需借虚线表达的结构应保留，例如剖视中未显示的小孔。
 
 > 补充： **当机件形状接近于对称，且其不对称部分已另有视图表达清楚时，也允许画成半剖视图。**
 
-![接近对称时的半剖](/course-materials/campus-engineering-drawing/figures/img_20261118_090329_thabu91o.png)
+![接近对称时的半剖](/course-materials/campus-engineering-drawing/figures/img_20261118_090329_thabu91o.webp)
 
 > 还可以**将投射方向一致的几个对称图形各取一半（或四分之一）合并成一个图形**，  
 > 此时应在剖视图附近标出相应的剖视图名称。
 
-![合并图形](/course-materials/campus-engineering-drawing/figures/img_20261118_090331_33f2h0gs.png)
+![合并图形](/course-materials/campus-engineering-drawing/figures/img_20261118_090331_33f2h0gs.webp)
 
 | 页码 | 内容 |
 | --- | --- |
@@ -337,23 +337,23 @@ sources:
 > **用剖切面局部剖开机件，所得的剖视图称为局部剖视图。**  
 > 局部剖视图具有**同时表达机件内、外结构**的优点，适用于**不宜采用全剖、半剖视**的情况。
 
-![局部剖视图](/course-materials/campus-engineering-drawing/figures/img_20261118_090333_bkk14xzl.png)
+![局部剖视图](/course-materials/campus-engineering-drawing/figures/img_20261118_090333_bkk14xzl.webp)
 
 **画局部剖视图时应注意的三个问题（）**：
 
 > **（1）波浪线不能与轮廓线重合，也不能画在其他图线的延长线上。**
 
-![波浪线注意（1）](/course-materials/campus-engineering-drawing/figures/img_20261118_090335_101pd4q3.png)
+![波浪线注意（1）](/course-materials/campus-engineering-drawing/figures/img_20261118_090335_101pd4q3.webp)
 
 > **（2）波浪线不能穿空而过，也不能超出视图的轮廓线。**
 
-![波浪线注意（2）：不能穿空而过、不能超出轮廓](/course-materials/campus-engineering-drawing/figures/img_20261118_090337_w1mgkoxg.png)
+![波浪线注意（2）：不能穿空而过、不能超出轮廓](/course-materials/campus-engineering-drawing/figures/img_20261118_090337_w1mgkoxg.webp)
 
-![波浪线注意（2）续](/course-materials/campus-engineering-drawing/figures/img_20261118_090339_7ugza4z2.png)
+![波浪线注意（2）续](/course-materials/campus-engineering-drawing/figures/img_20261118_090339_7ugza4z2.webp)
 
 > **（3）当被剖结构为回转体时，允许将其中线作局部剖的分界线。**
 
-![波浪线注意（3）：回转体可用中心线分界](/course-materials/campus-engineering-drawing/figures/img_20261118_090341_omphncsh.png)
+![波浪线注意（3）：回转体可用中心线分界](/course-materials/campus-engineering-drawing/figures/img_20261118_090341_omphncsh.webp)
 
 > **一句话理解波浪线的本质**：
 > **波浪线 = "假想的断裂线"，它必须走在"实实在在的材料"上。**
@@ -373,19 +373,19 @@ sources:
 
 > **全剖视图、半剖视图和局部剖视图都是单一剖切平面剖切的图例，并且剖切平面都平行于某一个基本投影面。**
 
-![单一剖切平面（平行于基本投影面）](/course-materials/campus-engineering-drawing/figures/img_20261118_090343_qzr1dl1x.png)
+![单一剖切平面（平行于基本投影面）](/course-materials/campus-engineering-drawing/figures/img_20261118_090343_qzr1dl1x.webp)
 
 **（2）用不平行于任何基本投影面的剖切平面剖切 —— 斜剖视图**
 
 > 为了表达机件上倾斜部分的内部结构，可以用不平行于任何基本投影面的剖切面剖开机件，  
 > 从而**真实地反映机件倾斜部分的内部结构**，这种剖视常称为**斜剖视图**。
 
-![斜剖视图](/course-materials/campus-engineering-drawing/figures/img_20261118_090345_sstnc620.png)
+![斜剖视图](/course-materials/campus-engineering-drawing/figures/img_20261118_090345_sstnc620.webp)
 
 > 这种剖视图一般按**投影关系配置并标注**，但也可以**平移到其他适当的地方**；  
 > 在不致引起误解的情况下，也允许将图形**旋转配置**，但必须在剖视图上方**标注出旋转符号**。
 
-![斜剖视图的配置与旋转](/course-materials/campus-engineering-drawing/figures/img_20261118_090346_5s4o97io.png)
+![斜剖视图的配置与旋转](/course-materials/campus-engineering-drawing/figures/img_20261118_090346_5s4o97io.webp)
 
 #### 2. 几个平行的剖切平面
 
@@ -393,17 +393,17 @@ sources:
 > 剖切平面**起、迄、转折处**应画出剖切符号并加注字母，剖视图上方应注明相应字母。  
 > **各剖切平面的转折处必须为直角，并且剖切平面不得相互重叠。**
 
-![几个平行的剖切平面](/course-materials/campus-engineering-drawing/figures/img_20261118_090348_bzokdqe3.png)
+![几个平行的剖切平面](/course-materials/campus-engineering-drawing/figures/img_20261118_090348_bzokdqe3.webp)
 
 **两条硬规定（易错）**：
 
 > **剖视中剖切平面转折处不画任何图线，并且转折部位不应与机件原有轮廓重合。**
 
-![转折处不画线](/course-materials/campus-engineering-drawing/figures/img_20261118_090350_jilnha2m.png)
+![转折处不画线](/course-materials/campus-engineering-drawing/figures/img_20261118_090350_jilnha2m.webp)
 
 > **剖视图内不应出现不完整要素。**如孔、槽、凸台、筋板等结构，不应一部分剖去、一部分保留。
 
-![不应出现不完整要素](/course-materials/campus-engineering-drawing/figures/img_20261118_090352_oiziwpbz.png)
+![不应出现不完整要素](/course-materials/campus-engineering-drawing/figures/img_20261118_090352_oiziwpbz.webp)
 
 > **为什么"转折处不画线"？**  
 > 因为**剖切是假想的**，那个"转折"只是作图时为了"拐个弯去切另一个孔"，它在零件上**并不存在**。  
@@ -424,17 +424,17 @@ sources:
 > 画图时要注意将**正垂面剖切到的结构绕交线（轴线）旋转到与侧立投影面平行后**再进行投射。  
 > 还应在剖切平面起、迄、转折处画上剖切符号，注写字母，在剖视图上方注明对应字母。
 
-![两个相交的剖切平面](/course-materials/campus-engineering-drawing/figures/img_20261118_090354_dyrny28z.png)
+![两个相交的剖切平面](/course-materials/campus-engineering-drawing/figures/img_20261118_090354_dyrny28z.webp)
 
 **两个注意事项**：
 
 > **① 位于剖切平面后的其它结构一般仍按原来的位置进行投影。**
 
-![后面的结构按原位投影](/course-materials/campus-engineering-drawing/figures/img_20261118_090356_o7knwdyq.png)
+![后面的结构按原位投影](/course-materials/campus-engineering-drawing/figures/img_20261118_090356_o7knwdyq.webp)
 
 > **② 当剖切后产生不完整要素时，此部分按不剖绘制。**
 
-![不完整要素按不剖绘制](/course-materials/campus-engineering-drawing/figures/img_20261118_090358_60rlhq0z.png)
+![不完整要素按不剖绘制](/course-materials/campus-engineering-drawing/figures/img_20261118_090358_60rlhq0z.webp)
 
 > **理解「旋转到与投影面平行」**：
 > 相交剖切面往往是"一个横着切、一个斜着切"（比如切轮辐上的孔）。  
@@ -447,11 +447,11 @@ sources:
 
 > 当机件单靠上述某一种剖视方法都不能同时表达出机件上多处结构的时候，可以采用将**几种剖切面组合**起来进行表达。
 
-![组合的剖切面](/course-materials/campus-engineering-drawing/figures/img_20261118_090400_2vhdgknp.png)
+![组合的剖切面](/course-materials/campus-engineering-drawing/figures/img_20261118_090400_2vhdgknp.webp)
 
 > 在必要时可以采用**柱面**对机件进行剖切。
 
-![柱面剖切](/course-materials/campus-engineering-drawing/figures/img_20261118_090402_npyr6frr.png)
+![柱面剖切](/course-materials/campus-engineering-drawing/figures/img_20261118_090402_npyr6frr.webp)
 
 #### 4. 其他形式的规定画法（肋、轮辐、薄壁）
 
@@ -459,20 +459,20 @@ sources:
 
 > **对于机件的肋板，如按纵向剖切，肋板不画剖面符号，而用粗实线将它与其邻接部分分开。**
 
-![肋板的画法](/course-materials/campus-engineering-drawing/figures/img_20261118_090403_8c13udmv.png)
+![肋板的画法](/course-materials/campus-engineering-drawing/figures/img_20261118_090403_8c13udmv.webp)
 
 > 对于机件上的**肋、轮辐及薄壁**等：
 > 
 > - 如**横向剖切**，仍应**画出剖面符号**；
 > - 如**纵向剖切**，这些结构都**不画剖面符号**，并用**粗实线**将它与邻接部分分开。
 
-![肋、轮辐、薄壁的纵横剖切](/course-materials/campus-engineering-drawing/figures/img_20261118_090405_wnfx11fg.png)
+![肋、轮辐、薄壁的纵横剖切](/course-materials/campus-engineering-drawing/figures/img_20261118_090405_wnfx11fg.webp)
 
 **（2）回转体上均匀分布的孔、肋、轮辐结构**
 
 > 当回转体上均匀分布的肋、轮辐、孔等结构**不处于剖切面上时**，可将这些结构**沿回转轴旋转到剖切面上画出**， **不作任何标注**。
 
-![均匀分布结构的旋转画法](/course-materials/campus-engineering-drawing/figures/img_20261118_090407_9e7rvuyz.png)
+![均匀分布结构的旋转画法](/course-materials/campus-engineering-drawing/figures/img_20261118_090407_9e7rvuyz.webp)
 
 例如，带均布孔的圆盘可将原来不在剖切面上的孔绕回转轴转到剖切面内再画出，便于表达该类孔的形状。按此规定画法处理时，无须另加旋转标记。
 > 

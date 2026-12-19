@@ -42,7 +42,7 @@ Strang deliberately refuses to start with the formula. The general $n \times n$ 
 | 26:28 | Row-exchange count and why the sign is well defined |
 | 28:28 | $\det A=0$ exactly when $A$ is singular |
 | 32:48 | A zero pivot forces a row exchange |
-| 35:01 | $\det(A^{-1})=1/\det A$ |
+| 35:01 | $\det(A^{-1})=\dfrac{1}{\det A}$ |
 | 37:32 | $\det(AB)=\det A\det B$ |
 | 39:46 | $\det(2A)=2^n\det A$ |
 | 44:07 | Determinants through $LU$ |
@@ -206,7 +206,7 @@ Reference answer: It is multiplied by $3^5=243$. Scaling the whole matrix by 3 s
 
 **4. If $\det A = 2$, find $\det(A^{-1})$ and $\det(A^2)$.**
 
-Reference answer: From $\det(AB)=\det A\det B$ with $B=A^{-1}$, $1=\det I=\det A\det(A^{-1})$, so $\det(A^{-1})=1/2$. Likewise $\det(A^2)=(\det A)^2=4$.
+Reference answer: From $\det(AB)=\det A\det B$ with $B=A^{-1}$, $1=\det I=\det A\det(A^{-1})$, so $\det(A^{-1})=\dfrac{1}{2}$. Likewise $\det(A^2)=(\det A)^2=4$.
 
 **5. Why does property 10 imply that exchanging two columns also flips the sign?**
 

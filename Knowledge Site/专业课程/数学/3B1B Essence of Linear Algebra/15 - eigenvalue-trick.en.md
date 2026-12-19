@@ -123,7 +123,7 @@ $$
 A = \begin{bmatrix} 2 & 7 \\ 1 & 8 \end{bmatrix}.
 $$
 
-Mean $m = (2+8)/2 = 5$.
+Mean $m = \dfrac{2+8}{2} = 5$.
 
 Determinant $p = 2\cdot8 - 7\cdot1 = 9$.
 
@@ -179,7 +179,7 @@ $$
 x^2 + bx + c = 0,
 $$
 
-the roots sum to $-b$, so their mean is $-b/2$; their product is $c$. Hence the roots are
+the roots sum to $-b$, so their mean is $-\dfrac{b}{2}$; their product is $c$. Hence the roots are
 
 $$
 -\frac{b}{2} \pm \sqrt{\frac{b^2}{4} - c}.

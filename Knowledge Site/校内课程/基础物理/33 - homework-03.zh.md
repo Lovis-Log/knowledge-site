@@ -23,7 +23,7 @@ sources: [{"kind": "article", "title": "3 动量与角动量.pdf", "url": "https
 （C）$\dfrac{mg}{\cos\theta}\dfrac{2\pi R}{v}$；
 （D）$mg\dfrac{2\pi R}{v}$。
 
-![圆锥摆](/course-materials/campus-basic-physics/figures/33-01.png)
+![圆锥摆](/course-materials/campus-basic-physics/figures/33-01.webp)
 
 **答案：D**
 
@@ -140,7 +140,7 @@ $$
 
 如图二 2a 所示，质量为 $M$ 的小球，自距离斜面高度为 $h$ 处自由下落到倾角为 $30^\circ$ 的光滑固定斜面上，设碰撞是完全弹性的，则小球对斜面的冲量的大小为 $\underline{\qquad}$，方向为 $\underline{\qquad}$。
 
-![小球落到斜面上](/course-materials/campus-basic-physics/figures/33-02.png)
+![小球落到斜面上](/course-materials/campus-basic-physics/figures/33-02.webp)
 
 **答案：$I'=M\sqrt{6gh}$，方向垂直于斜面指向斜面下方。**
 
@@ -236,7 +236,7 @@ $$
 （1）每个物体的加速度；
 （2）两根绳子的张力 $T_1$ 与 $T_2$。
 
-![定滑轮与动滑轮系统](/course-materials/campus-basic-physics/figures/33-03.png)
+![定滑轮与动滑轮系统](/course-materials/campus-basic-physics/figures/33-03.webp)
 
 **答案：$a_1=\dfrac{g}{5}$（向下），$a_2=\dfrac{g}{5}$（向下），$a_3=\dfrac{3g}{5}$（向上）；$T_1=0.16g=1.568\ \mathrm{N}$，$T_2=0.08g=0.784\ \mathrm{N}$。**
 
@@ -319,7 +319,7 @@ $$
 
 <!-- homework-topic: 弹力在四分之一周期内施于小球的冲量 -->
 
-一小球在弹簧的作用下振动（如图所示），弹力 $F=-kx$，而位移 $x=A\cos\omega t$，其中 $k$、$A$、$\omega$ 都是常量。求在 $t=0$ 到 $t=\pi/(2\omega)$ 的时间间隔内弹力施于小球的冲量。
+一小球在弹簧的作用下振动（如图所示），弹力 $F=-kx$，而位移 $x=A\cos\omega t$，其中 $k$、$A$、$\omega$ 都是常量。求在 $t=0$ 到 $t=\dfrac{\pi}{2\omega}$ 的时间间隔内弹力施于小球的冲量。
 
 ![弹簧振子](/course-materials/campus-basic-physics/figures/33-04.png)
 
@@ -327,9 +327,9 @@ $$
 
 **解：** 解法一（按冲量定义）：
 $$
-I=\int_0^{\pi/(2\omega)}F\,\mathrm{d}t
-=\int_0^{\pi/(2\omega)}(-kA\cos\omega t)\,\mathrm{d}t
-=-\frac{kA}{\omega}\left.\sin\omega t\right|_0^{\pi/(2\omega)}
+I=\int_0^{\frac{\pi}{2\omega}}F\,\mathrm{d}t
+=\int_0^{\frac{\pi}{2\omega}}(-kA\cos\omega t)\,\mathrm{d}t
+=-\frac{kA}{\omega}\left.\sin\omega t\right|_0^{\frac{\pi}{2\omega}}
 =-\frac{kA}{\omega}.
 $$
 负号表示冲量方向与 $x$ 轴正方向相反。
@@ -338,7 +338,7 @@ $$
 $$
 v=\frac{\mathrm{d}x}{\mathrm{d}t}=-A\omega\sin\omega t .
 $$
-$t=0$ 时 $v_0=0$；$t=\pi/(2\omega)$ 时
+$t=0$ 时 $v_0=0$；$t=\dfrac{\pi}{2\omega}$ 时
 $$
 v=-A\omega\sin\frac{\pi}{2}=-A\omega .
 $$

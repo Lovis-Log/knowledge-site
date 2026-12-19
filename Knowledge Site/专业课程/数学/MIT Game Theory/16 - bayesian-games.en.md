@@ -133,7 +133,7 @@ $$
 
 Why are the middle two zero? Because "player 1 knows $\theta$" means his belief must be correct: if the project really is hard, he cannot believe he is facing an easy one. If $P(\theta_H,t_E,t_0)>0$ were allowed, player 1 would merely be guessing, not knowing. "Knowing" is thus written directly as a restriction on the support of the prior.
 
-**Example two (a noisy signal)**: realistically player 1 cannot see the difficulty at a glance, he only has an impression. Suppose he receives a signal with accuracy $q\in[1/2,1]$: when the project is hard he receives the "hard" signal with probability $q$ and is misled with probability $1-q$, symmetrically when it is easy. The type space is unchanged but the interpretation shifts: $t_H$ no longer means "certainly hard" but "looks more like hard". The prior becomes
+**Example two (a noisy signal)**: realistically player 1 cannot see the difficulty at a glance, he only has an impression. Suppose he receives a signal with accuracy $q\in[\dfrac{1}{2},1]$: when the project is hard he receives the "hard" signal with probability $q$ and is misled with probability $1-q$, symmetrically when it is easy. The type space is unchanged but the interpretation shifts: $t_H$ no longer means "certainly hard" but "looks more like hard". The prior becomes
 
 $$
 P(\theta_H,t_H,t_0)=\tfrac{q}{2},\quad
@@ -144,7 +144,7 @@ $$
 
 A check: the first two terms sum to $\tfrac{q}{2}+\tfrac{1-q}{2}=\tfrac12$, which is exactly $P(\theta=\theta_H)$. Summing over types given the physical state recovers the marginal on the physical state, as it must.
 
-Two extremes are worth remembering. At $q=1$ the middle rows vanish and we are back to example one: perfect observation. At $q=1/2$ all four cells are $1/4$: the distribution of the signal is the same whichever state obtains, so the signal carries no information and player 1's hunch is useless. Ball remarks that this is a rather good model of how retail stock traders operate.
+Two extremes are worth remembering. At $q=1$ the middle rows vanish and we are back to example one: perfect observation. At $q=\dfrac{1}{2}$ all four cells are $\dfrac{1}{4}$: the distribution of the signal is the same whichever state obtains, so the signal carries no information and player 1's hunch is useless. Ball remarks that this is a rather good model of how retail stock traders operate.
 
 ![A 2x2 prior matrix: rows are the physical states θH and θE, columns are player 1's types tH and tE, with cells q/2, (1−q)/2, (1−q)/2 and q/2, row and column sums 1/2; on the right the same table at q=1 and q=1/2](/images/bayesian-games-types-en.svg)
 
@@ -173,7 +173,7 @@ $$
 =\frac{P(\theta,t_i,t_{-i})}{\displaystyle\sum_{\theta'\in\Theta}\ \sum_{t'_{-i}\in T_{-i}}P(\theta',t_i,t'_{-i})}.
 $$
 
-The numerator is the joint probability that the world is exactly this; the denominator is the marginal probability of my type. The formula turns the public prior $P$ into a private map. Plug example two in and the weights become visible: $\pi_1(\theta_H\mid t_H)=\frac{q/2}{q/2+(1-q)/2}=q$ — the prior $\tfrac12$ times the likelihood $q$, divided by the sum of that product over the two states — while $t_E$ gives $1-q$. Player 2 has a single type, and conditioning gives $\pi_2(t_H\mid t_0)=\frac{q/2+(1-q)/2}{1}=\tfrac12$ regardless of $q$, since the prior is even and the signal symmetric; when he takes an expectation he uses the four joint probabilities themselves, because $\theta$ and $t_1$ are correlated and $\mathbb{E}[\theta e_1]$ does not factor into a product of marginal expectations.
+The numerator is the joint probability that the world is exactly this; the denominator is the marginal probability of my type. The formula turns the public prior $P$ into a private map. Plug example two in and the weights become visible: $\pi_1(\theta_H\mid t_H)=\frac{\dfrac{q}{2}}{\dfrac{q}{2}+\dfrac{1-q}{2}}=q$ — the prior $\tfrac12$ times the likelihood $q$, divided by the sum of that product over the two states — while $t_E$ gives $1-q$. Player 2 has a single type, and conditioning gives $\pi_2(t_H\mid t_0)=\frac{\dfrac{q}{2}+\dfrac{1-q}{2}}{1}=\tfrac12$ regardless of $q$, since the prior is even and the signal symmetric; when he takes an expectation he uses the four joint probabilities themselves, because $\theta$ and $t_1$ are correlated and $\mathbb{E}[\theta e_1]$ does not factor into a product of marginal expectations.
 
 Why do I care about $\theta$? Because it enters my payoff directly — if the project is hard, effort may not be worth it. Why do I care about others' types? **Not because their mental states affect my payoff directly, but because their types affect their actions, and their actions affect my payoff.** That chain is the key to reading Bayesian games: I form beliefs about your type, then use the equilibrium strategy to translate your type into an action.
 
@@ -231,9 +231,9 @@ Imperfect but complete. When betting you cannot see the opponent's cards, so som
 
 Because player 1 is assumed to **know** $\theta$, and knowing means believing correctly: if the project really is hard, he cannot hold the belief that it is easy. If that cell had positive probability, player 1 would sometimes believe he faces an easy project when it is hard — that is guessing, not knowing. "Knowing" is thus encoded as a restriction on the support of the prior.
 
-**3. What does $q=1/2$ mean in example two, and why are all four cells $1/4$?**
+**3. What does $q=\dfrac{1}{2}$ mean in example two, and why are all four cells $\dfrac{1}{4}$?**
 
-At $q=1/2$ the probability of receiving the "hard" signal is one half whichever state obtains. The signal's distribution does not depend on the state, so it carries no information. Substituting: each cell is $\tfrac12\cdot\tfrac12=\tfrac14$. Player 1's posterior then equals the prior and his hunch is worthless.
+At $q=\dfrac{1}{2}$ the probability of receiving the "hard" signal is one half whichever state obtains. The signal's distribution does not depend on the state, so it carries no information. Substituting: each cell is $\tfrac12\cdot\tfrac12=\tfrac14$. Player 1's posterior then equals the prior and his hunch is worthless.
 
 **4. Why is a strategy's domain only the player's own type?**
 

@@ -116,7 +116,7 @@ $$
 
 欲使波长为 $\lambda$（设为已知）的 X 射线被晶体衍射，则该晶体的晶面间距最小应为［ ］。
 
-（A）$\lambda/4$；（B）$2\lambda$；（C）$\lambda$；（D）$\lambda/2$。
+（A）$\dfrac{\lambda}{4}$；（B）$2\lambda$；（C）$\lambda$；（D）$\dfrac{\lambda}{2}$。
 
 答案：D
 
@@ -366,7 +366,7 @@ $$
 
 所以在屏上出现的光谱级数为 $0,\pm1,\pm2,\pm3,\pm5,\pm6,\pm7$，可看到共 13 条明纹。
 
-> **补充说明**：若误取 $k'=2$ 会得 $a+b=2a=2.5\times10^{-6}\ \text{m}$，此时 $k_{\max}=d/\lambda=3.68$，第 4 级并不存在，谈不上缺级，故只能取 $k'=1$、$a+b=4a$。
+> **补充说明**：若误取 $k'=2$ 会得 $a+b=2a=2.5\times10^{-6}\ \text{m}$，此时 $k_{\max}=\dfrac{d}{\lambda}=3.68$，第 4 级并不存在，谈不上缺级，故只能取 $k'=1$、$a+b=4a$。
 
 ### 题目 14 · 计算题 4
 
@@ -427,7 +427,7 @@ $$
 可得
 
 $$
-\tan\theta_{k\max}=\frac{A}{\sqrt{1-A^2}}=\frac{1}{\sqrt{1/A^2-1}},\qquad \tan\theta_{k\min}=\frac{B}{\sqrt{1-B^2}}=\frac{1}{\sqrt{1/B^2-1}}
+\tan\theta_{k\max}=\frac{A}{\sqrt{1-A^2}}=\frac{1}{\sqrt{\frac{1}{A^2}-1}},\qquad \tan\theta_{k\min}=\frac{B}{\sqrt{1-B^2}}=\frac{1}{\sqrt{\frac{1}{B^2}-1}}
 $$
 
 ### 题目 15 · 计算题 5

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ChapterPager } from "@/components/chapter-pager";
 import { InlineMarkdown, Markdown } from "@/components/markdown";
 import { ReadingLayout } from "@/components/reading-layout";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useReadingState } from "@/lib/reading-state-client";
 import { useHighlightQueue } from "@/lib/reading-highlight-queue";
 import { ReadingHighlights } from "@/components/reading-highlights";
@@ -20,6 +20,7 @@ import type { Lang } from "@/content/types";
 import { contentTypeLabel } from "@/lib/content-labels";
 import { tagLabel } from "@/lib/tag-labels";
 import { formatDate, paddedNumber } from "@/lib/format";
+import { bookGroupStorageKey } from "@/lib/crumbs";
 import { chapterGroupOf, chapterHeading } from "@/lib/chapter-label";
 import { studyPeriodLabel } from "@/lib/study-period";
 import type { buildChapterOutline } from "@/lib/toc";
@@ -45,10 +46,20 @@ export default function ChapterView({
   const book = useContent().books.find(item => item.slug === bookSlug);
   const index = book?.chapters.findIndex(item => item.slug === chapterSlug) ?? -1;
   const chapter = book?.chapters[index];
+  const group = book && chapter ? chapterGroupOf(chapter, book.groups) : undefined;
+  const groupId = group?.id;
+  useEffect(() => {
+    if (!groupId) return;
+    try {
+      window.sessionStorage.setItem(bookGroupStorageKey(bookSlug), groupId);
+    } catch {
+      // Storage may be unavailable; returning links still carry ?group=.
+    }
+  }, [bookSlug, groupId]);
   if (!book || !chapter || !outline.langs.length) notFound();
   const { langs, bilingual, hasTranslation, tocs, translationToc } = outline;
 
-  const grouped = Boolean(chapterGroupOf(chapter, book.groups));
+  const grouped = Boolean(group);
   const heading = chapterHeading(chapter, book.groups);
   const campusReading = book.category === "campus-courses";
   const numberedParagraphs = book.slug === "english-news-reading";
@@ -227,6 +238,7 @@ export default function ChapterView({
         <ChapterPager
           bookSlug={book.slug}
           groups={book.groups}
+          group={groupId}
           prev={book.chapters[index - 1]}
           next={book.chapters[index + 1]}
         />

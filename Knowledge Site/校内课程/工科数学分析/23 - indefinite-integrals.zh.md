@@ -189,22 +189,22 @@ $$
 
 **例 6** 求 $\displaystyle\int\frac{(\sqrt x+x)(x-2\sqrt x)^2}{\sqrt x}\,\mathrm{d}x$。
 
-先展开分子。由 $(x-2\sqrt x)^2=x^2-4x^{3/2}+4x$，
+先展开分子。由 $(x-2\sqrt x)^2=x^2-4x^{\frac{3}{2}}+4x$，
 
 $$
-(\sqrt x+x)(x^2-4x^{3/2}+4x)
-=x^3-3x^{5/2}+4x^{3/2}.
+(\sqrt x+x)(x^2-4x^{\frac{3}{2}}+4x)
+=x^3-3x^{\frac{5}{2}}+4x^{\frac{3}{2}}.
 $$
-除以 $\sqrt x=x^{1/2}$，被积函数化为
+除以 $\sqrt x=x^{\frac{1}{2}}$，被积函数化为
 
 $$
-x^{5/2}-3x^2+4x.
+x^{\frac{5}{2}}-3x^2+4x.
 $$
 逐项积分：
 
 $$
-\int\left(x^{5/2}-3x^2+4x\right)\mathrm{d}x
-=\frac27x^{7/2}-x^3+2x^2+C.
+\int\left(x^{\frac{5}{2}}-3x^2+4x\right)\mathrm{d}x
+=\frac27x^{\frac{7}{2}}-x^3+2x^2+C.
 $$
 
 **例 7** 求 $\displaystyle\int\frac{x^4}{1+x^2}\,\mathrm{d}x$。
@@ -529,7 +529,7 @@ $$
 $$
 由 $\sin t=\dfrac{x}{\sqrt{1+x^2}}$ 回代，仍得 $-\dfrac{\sqrt{1+x^2}}{x}+C$。
 
-三种做法结果相同。看到 $\sqrt{1+x^2}$ 与 $x^2$ 同时出现时，倒代换 $x=1/t$ 往往最省事。
+三种做法结果相同。看到 $\sqrt{1+x^2}$ 与 $x^2$ 同时出现时，倒代换 $x=\dfrac{1}{t}$ 往往最省事。
 
 ## 分部积分法
 
@@ -769,7 +769,7 @@ $$
 由 $\sec t=\dfrac{\sqrt{x^2-2x+5}}{2}$，$\tan t=\dfrac{x-1}{2}$，最终
 
 $$
-I=\frac13(x^2-2x+5)^{3/2}+(x-1)\sqrt{x^2-2x+5}
+I=\frac13(x^2-2x+5)^{\frac{3}{2}}+(x-1)\sqrt{x^2-2x+5}
 +4\ln\left|x-1+\sqrt{x^2-2x+5}\right|+C.
 $$
 
@@ -781,7 +781,7 @@ I&=\frac12\int(2x-2)\sqrt{x^2-2x+5}\,\mathrm{d}x
 +2\int\sqrt{(x-1)^2+4}\,\mathrm{d}x\\
 &=\frac12\int\sqrt{x^2-2x+5}\,\mathrm{d}(x^2-2x+5)
 +2\int\sqrt{(x-1)^2+4}\,\mathrm{d}x\\
-&=\frac13(x^2-2x+5)^{3/2}
+&=\frac13(x^2-2x+5)^{\frac{3}{2}}
 +(x-1)\sqrt{x^2-2x+5}
 +4\ln\left|x-1+\sqrt{x^2-2x+5}\right|+C.
 \end{aligned}
@@ -1023,11 +1023,11 @@ $$
 6\left(\ln|t|-\frac1t-\frac{1}{2t^2}-\ln|1-t|\right)+C
 =6\ln\left|\frac{t}{1-t}\right|-\frac6t-\frac3{t^2}+C.
 $$
-回代 $t=x^{1/6}$：
+回代 $t=x^{\frac{1}{6}}$：
 
 $$
 \int\frac{\mathrm{d}x}{x(\sqrt[3]{x}-\sqrt x)}
-=6\ln\frac{x^{1/6}}{|x^{1/6}-1|}-\frac{6}{x^{1/6}}-\frac{3}{x^{1/3}}+C.
+=6\ln\frac{x^{\frac{1}{6}}}{|x^{\frac{1}{6}}-1|}-\frac{6}{x^{\frac{1}{6}}}-\frac{3}{x^{\frac{1}{3}}}+C.
 $$
 
 **例 5** 求 $\displaystyle\int\frac{1}{x}\sqrt{\frac{1+x}{1-x}}\,\mathrm{d}x$。
@@ -1091,7 +1091,7 @@ $$
 
 > **补充解答**
 >
-> 例 6 的代换不是凭空想出来的。被积函数是 $(x-1)^{-2/3}(x+1)^{-4/3}$，两个因式的指数分母都是 $3$，而 $(x+1)$ 的指数 $-4/3$ 比 $-1$ 还小，说明它“多出来”一个平方因子。把 $(x+1)^{-4/3}$ 拆成 $(x+1)^{-2}\cdot(x+1)^{2/3}$，就得到
+> 例 6 的代换不是凭空想出来的。被积函数是 $(x-1)^{-\frac{2}{3}}(x+1)^{-\frac{4}{3}}$，两个因式的指数分母都是 $3$，而 $(x+1)$ 的指数 $-\dfrac{4}{3}$ 比 $-1$ 还小，说明它“多出来”一个平方因子。把 $(x+1)^{-\frac{4}{3}}$ 拆成 $(x+1)^{-2}\cdot(x+1)^{\frac{2}{3}}$，就得到
 >
 > $$
 > \frac{1}{\sqrt[3]{(x-1)^2(x+1)^4}}
@@ -1182,7 +1182,7 @@ $$
 >
 > **（1）$\displaystyle\int\sin^4 x\,\mathrm dx$**
 >
-> 偶数次幂用半角公式降幂。先把 $\sin^2 x$ 换成 $(1-\cos 2x)/2$，平方后再对 $\cos^2 2x$ 降幂，得到
+> 偶数次幂用半角公式降幂。先把 $\sin^2 x$ 换成 $\dfrac{1-\cos 2x}{2}$，平方后再对 $\cos^2 2x$ 降幂，得到
 >
 > $$
 > \sin^4x=\frac38-\frac12\cos 2x+\frac18\cos 4x.
@@ -1224,7 +1224,7 @@ $$
 > \sin x+\cos x=\sqrt2\sin\left(x+\frac\pi4\right).
 > $$
 >
-> 令 $u=x+\pi/4$，由 $(\ln|\tan(u/2)|)'=1/\sin u$ 得
+> 令 $u=x+\dfrac{\pi}{4}$，由 $(\ln|\tan(\dfrac{u}{2})|)'=\dfrac{1}{\sin u}$ 得
 >
 > $$
 > \frac{\sin x-\cos x}{2}
@@ -1233,7 +1233,7 @@ $$
 >
 > **（5）$\displaystyle\int\frac{\mathrm dx}{\sin^3 x\cos^5 x}$**
 >
-> 取 $t=\tan x$。先写 $\sin^3x\cos^5x=t^3\cos^8x$，再将 $\cos^{-2}x=1+t^2$ 和 $\mathrm dx=\mathrm dt/(1+t^2)$ 代入：
+> 取 $t=\tan x$。先写 $\sin^3x\cos^5x=t^3\cos^8x$，再将 $\cos^{-2}x=1+t^2$ 和 $\mathrm dx=\dfrac{\mathrm dt}{1+t^2}$ 代入：
 >
 > $$
 > \begin{aligned}

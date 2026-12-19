@@ -18,7 +18,7 @@ sources:
 
 ## The shape of this lecture
 
-The previous lecture ended on an unexplained coincidence: with two bidders and uniform values, first-price and second-price auctions both raise $1/3$ in expectation, and once the argument is generalised to $n$ bidders and an arbitrary distribution, each type's **expected payment** still matches term by term. Ball opens by naming this a puzzle. The rules differ, the bidding differs, so why is the money the same?
+The previous lecture ended on an unexplained coincidence: with two bidders and uniform values, first-price and second-price auctions both raise $\dfrac{1}{3}$ in expectation, and once the argument is generalised to $n$ bidders and an arbitrary distribution, each type's **expected payment** still matches term by term. Ball opens by naming this a puzzle. The rules differ, the bidding differs, so why is the money the same?
 
 This lecture dissolves the puzzle and then marks out its boundaries.
 
@@ -47,11 +47,11 @@ Ball closes by using the formula backwards to solve two equilibria (the all-pay 
 | 0:00 | Revenue equivalence: a coincidence not yet explained |
 | 2:27 | First-price expected payment is bid times win probability |
 | 4:24 | The second price needs win probability times the conditional payment |
-| 6:20 | Conditional uniformity: given a win, the opponent's expected value is $v_i/2$ |
+| 6:20 | Conditional uniformity: given a win, the opponent's expected value is $\dfrac{v_i}{2}$ |
 | 7:37 | Generalising to $n$ bidders and an arbitrary distribution |
 | 8:51 | Notation: the distribution $G$ and density $g$ of the highest opponent value |
 | 10:56 | The second price's expected payment as an integral |
-| 15:35 | The conditional density $g(x)/G(v_i)$ and its normalisation |
+| 15:35 | The conditional density $\dfrac{g(x)}{G(v_i)}$ and its normalisation |
 | 17:02 | The first price produces the same integral |
 | 23:36 | What an auction is: bid sets, allocation rule, transfer rule |
 | 26:38 | Allocation as a subprobability: the auctioneer may keep the object |
@@ -60,14 +60,14 @@ Ball closes by using the formula backwards to solve two equilibria (the all-pay 
 | 43:08 | The key observation: pretending to be type $v'$ cannot help |
 | 54:40 | The first-order condition $v\hat Q'(v)=\hat T'(v)$ |
 | 1:02:06 | Two conditions: the lowest type pays zero, the object goes to the highest value |
-| 1:08:30 | Application: the all-pay equilibrium bid is $v^2/2$ |
+| 1:08:30 | Application: the all-pay equilibrium bid is $\dfrac{v^2}{2}$ |
 | 1:18:28 | Caveat: the comparison is between equilibria, not formats |
 
 ## Putting the two formats side by side
 
 ### First-price expected payment
 
-Two bidders, uniform values on $[0,1]$, first-price equilibrium $b_i=v_i/2$.
+Two bidders, uniform values on $[0,1]$, first-price equilibrium $b_i=\dfrac{v_i}{2}$.
 
 Expected payment equals bid times win probability. You pay only when you win, and nothing when you lose:
 
@@ -179,9 +179,9 @@ Identical.
 
 Ball's reading: if the bidding were the same in both formats, revenue would differ; if the rules were the same, revenue would trivially be the same. Both differ, yet the number matches — so something else must be doing the work.
 
-Check on the uniform two-bidder case: $g(x)=1$, $\underline v=0$, so the integral is $\int_0^{v_i}x\,dx=v_i^2/2$, matching the hand calculation. The check is not decoration; a general formula that fails its own special case contains an error.
+Check on the uniform two-bidder case: $g(x)=1$, $\underline v=0$, so the integral is $\int_0^{v_i}x\,dx=\dfrac{v_i^2}{2}$, matching the hand calculation. The check is not decoration; a general formula that fails its own special case contains an error.
 
-One distinction matters here: **equal expectations do not mean equal risk**. In the second price the winner's payment is random — it could be $0.01$ or $0.99$. In the first price it is always $v_i/2$, perfectly certain. For risk-neutral bidders the two payments are equivalent; for risk-averse bidders they are not. Ball assumes risk neutrality throughout, and that assumption later becomes a hidden hypothesis of revenue equivalence. The auctioneer, likewise, is assumed to care only about expected revenue, not its variance.
+One distinction matters here: **equal expectations do not mean equal risk**. In the second price the winner's payment is random — it could be $0.01$ or $0.99$. In the first price it is always $\dfrac{v_i}{2}$, perfectly certain. For risk-neutral bidders the two payments are equivalent; for risk-averse bidders they are not. Ball assumes risk neutrality throughout, and that assumption later becomes a hidden hypothesis of revenue equivalence. The auctioneer, likewise, is assumed to care only about expected revenue, not its variance.
 
 ![Left: the three formats' equilibrium bid functions differ completely — the second price is the 45-degree line, the first price is v/2, the all-pay auction is v-squared over 2. Right: the expected payment of each type coincides across all three, at v-squared over 2](/images/revenue-equivalence-bids-vs-payment-en.svg)
 
@@ -462,12 +462,12 @@ This is also why the theorem cannot be read as "auction design does not matter".
 
 ## What this lecture establishes
 
-1. With two bidders and uniform values, both formats give every type an expected payment of $v_i^2/2$: the first price as "bid times win probability", the second as "win probability times the conditional payment". Two routes, one destination.
+1. With two bidders and uniform values, both formats give every type an expected payment of $\dfrac{v_i^2}{2}$: the first price as "bid times win probability", the second as "win probability times the conditional payment". Two routes, one destination.
 2. In general, the second price's expected payment is $\int_{\underline v}^{v_i}x\,g(x)\,dx$, while the first price's is $\beta(v_i)G(v_i)$ — and the previous lecture already showed that product equals the same integral.
 3. An auction decomposes into bid sets, an allocation rule, and a transfer rule; allocation is a subprobability, letting the auctioneer keep the object; transfers need not be paid only by winners.
 4. The revenue formula $\hat T(v)=\hat T(\underline v)+\int_{\underline v}^{v}x\hat Q'(x)\,dx$ depends only on the equilibrium win-probability curve and the lowest type's payment, and on nothing else about the rules.
 5. Adding "the lowest type pays nothing" and "the object goes to the highest valuation" reduces it to $\int x\,g(x)\,dx$; both are properties of the **equilibrium**, not of the format.
-6. Revenue equivalence works as a tool: the all-pay equilibrium $\beta(v)=v^2/2$ and the first-price $\beta(v)=v/2$ both fall out in one step.
+6. Revenue equivalence works as a tool: the all-pay equilibrium $\beta(v)=\dfrac{v^2}{2}$ and the first-price $\beta(v)=\dfrac{v}{2}$ both fall out in one step.
 
 ## Check your understanding
 
@@ -475,7 +475,7 @@ This is also why the theorem cannot be read as "auction design does not matter".
 
 Because in a second-price auction "what I pay" is not a constant when I win: it equals the highest opponent bid and varies with their valuation. In the first price a win always costs $\beta(v_i)$, so the multiplication is immediate; in the second price one needs "win probability times the expected payment conditional on winning", with the conditional expectation computed separately. Different forms, same answer.
 
-**2. Why must the denominator in the conditional density $g(x)/G(v)$ be $G(v)$?**
+**2. Why must the denominator in the conditional density $\dfrac{g(x)}{G(v)}$ be $G(v)$?**
 
 Because a conditional distribution must integrate to one over the conditioning region. Since $\int_{\underline v}^{v}g(x)\,dx=G(v)$, dividing by $G(v)$ normalises it. It is not an arbitrary constant but the necessary factor for redistributing the mass onto $[\underline v,v]$.
 
