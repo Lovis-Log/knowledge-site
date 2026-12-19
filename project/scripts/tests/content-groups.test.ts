@@ -13,15 +13,15 @@ test("campus course keeps explicit course and homework groups with independent n
     book.groups?.map((group) => group.heading),
     ["课程目录", "作业目录"],
   );
-  assert.equal(book.chapters.length, 41);
+  assert.equal(book.chapters.length, 42);
 
   const courses = book.chapters.filter((chapter) => chapter.group === "course");
   const homework = book.chapters.filter((chapter) => chapter.group === "homework");
-  assert.equal(courses.length, 29);
+  assert.equal(courses.length, 30);
   assert.equal(homework.length, 12);
   assert.equal(courses[0].slug, "00-course-introduction");
-  assert.deepEqual(courses.slice(-4).map(({ slug }) => slug), [
-    "25-fundamental-theorem-of-calculus", "26-improper-integrals", "28-physical-applications", "29-numerical-integration",
+  assert.deepEqual(courses.slice(-5).map(({ slug }) => slug), [
+    "25-fundamental-theorem-of-calculus", "26-improper-integrals", "27-geometric-applications", "28-physical-applications", "29-numerical-integration",
   ]);
   assert.equal(chapterNumberLabel(courses.at(-1)!), "29");
   assert.equal(getAdjacentChapters(book.slug, "23-indefinite-integrals").next?.slug, "24-definite-integrals");

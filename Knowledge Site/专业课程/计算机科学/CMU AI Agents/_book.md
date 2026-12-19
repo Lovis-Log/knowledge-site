@@ -10,6 +10,6 @@ links:
   - label: "CMU AI Agents 2026: 1. What are Agents and How Do They Work?"
     url: "https://www.youtube.com/watch?v=UwfjzyLnvMg"
 category: "computer-science"
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-19"
 ---
 

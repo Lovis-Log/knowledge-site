@@ -1,95 +1,131 @@
 {
-  "campus-basic-physics/01-kinematics": {
-    "title": "质点运动学",
-    "hash": "6821b1de672c46047fc367ef0e54c6b890e59ec328e278a9198bed42df94956d"
+  "vibe-coding/01-git-github-practical-guide": {
+    "title": "Git 与 GitHub 实战：从本地仓库到开源协作",
+    "hash": "e11ffe9ad577c4b8f231d6edc73b58deb9be27ca633681fc59bbfff3a9304647"
   },
-  "campus-basic-physics/02-newtonian-dynamics": {
-    "title": "牛顿运动定律与质点动力学",
-    "hash": "5ada18723d94196d2b79c52ea641e63fe9f767d9fece55f426269aa228c825ca"
+  "vibe-coding/01-the-loop": {
+    "title": "从零到上线：用 AI 做一个能收款的 SaaS",
+    "hash": "edbbb0ae1240c8ae3df7764aae7187e963596559a4434d5a4891875bcc43b491"
   },
-  "campus-basic-physics/03-momentum-and-angular-momentum": {
-    "title": "动量与角动量",
-    "hash": "fc5bb40e91106604c205e955e87c1a016a0f949c55784878968ff4f2ade18665"
+  "vibe-coding/02-my-ai-workflow": {
+    "title": "用 AI 稳定交付：五步流程与三条不能省的原则",
+    "hash": "1bd7d73d350f2eb5386ec8fdd88c5cf584e19b4eec7ab28a0df11292664191ff"
   },
-  "campus-basic-physics/04-work-and-energy": {
-    "title": "功与能",
-    "hash": "7b5410ac14d53a0da901bfb073474884ff4e751e5a8a198f5f8dc3b87861e790"
+  "vibe-coding/03-saas-ai-workflow": {
+    "title": "用 AI 交付一个完整 SaaS：从规划、界面、后端到自动排错",
+    "hash": "1b7925ffd10965bf1d2a2125ee52619b55cd40701f600c537ada2da91c383d18"
   },
-  "campus-basic-physics/05-rigid-body-mechanics": {
-    "title": "刚体力学",
-    "hash": "a055cd89f95adc04d24fe6362fab3cdfaff4d6da25621334f33dcda35741a4cf"
+  "vibe-coding/04-ai-mobile-apps": {
+    "title": "用 AI 做 iOS 与 Android 应用：计划、云端模拟器与代理自测",
+    "hash": "a16b5c75b8eb208ca5a53732370bf1835e17c81351d803cbf65bd5bd14f82058"
   },
-  "campus-basic-physics/06-oscillations": {
-    "title": "机械振动",
-    "hash": "6d4582aa0064488ea62ed862163b1c89dacc2448cdf97978261bbd76050002f5"
+  "vibe-coding/06-building-apps-with-claude-code": {
+    "title": "How I use Claude Code to build apps",
+    "hash": "2c73e2c6179f555bc393be019ff635e13d9b2eea2774af44571a5f53804278f7"
   },
-  "campus-basic-physics/07-mechanical-waves": {
-    "title": "机械波",
-    "hash": "c77580c662f535cf9d910f8155a887a694d2f5bead5412247ac8f85bca890d78"
+  "llm-principles/01-attention-kv-cache": {
+    "title": "注意力与 KV Cache：从逐词生成到上下文管理",
+    "hash": "9698cdf521390a68b72ad416dead526b01e561fdd3868fa2c66c5b7df3ec4ec0"
   },
-  "campus-basic-physics/09-kinetic-theory-of-gases": {
-    "title": "温度的气体分子理论",
-    "hash": "2705a3a349ad3feb6005458fecc66bfed00cf4b0f4314828d2ae4e4c95a8aa94"
+  "llm-principles/02-deep-dive-llms": {
+    "title": "大语言模型全流程：预训练、后训练与强化学习",
+    "hash": "97c11406477c77ac90328bb974ef42386896b0f13d4d9dd5ff0404d2dec7cdec"
   },
-  "campus-basic-physics/10-thermodynamics": {
-    "title": "热力学第一定律",
-    "hash": "4e9d64afffced5631e4a54498eede7a2cc899ba3f4e32dceb9a59e635974e584"
+  "llm-principles/03-how-i-use-llms": {
+    "title": "如何使用大模型：从聊天框到工具箱",
+    "hash": "0c5d45492af6eed12793622b27502d212df5e150d3d22abc94395941069baf9d"
   },
-  "campus-basic-physics/22-interference": {
-    "title": "光的干涉",
-    "hash": "4702b64e20ad46fdfa362145f0cb11263a495b1a21608de5cfcd1766d128b7ea"
+  "llm-principles/04-critical-thinking-agents": {
+    "title": "当智能体替你做事：把批判性思维留在流程里",
+    "hash": "38db65cc460bfa72dc40d4635264844037aad47c68c084545d37855b5192adc7"
   },
-  "campus-basic-physics/23-diffraction": {
-    "title": "光的衍射",
-    "hash": "6355ad3757ac05d21446d1cef11a7b7859476524e1b8b8782ea5b4ba183a41e6"
+  "llm-principles/05-agent-ambition": {
+    "title": "Your Ambition is your Agent's Bottleneck.",
+    "hash": "af4ec8c1c14fd050a2b3888f86931033b92c940b84522cc502807ed8a581cfae"
   },
-  "campus-basic-physics/24-polarization": {
-    "title": "光的偏振",
-    "hash": "40799ebc3504ea2792d39fcab119e8aeb810f188de0a30afc85005a53e85ec68"
+  "cmu-ai-agents/01-what-is-an-agent": {
+    "title": "什么是 AI Agent：把一个模型放进循环里",
+    "hash": "19a1f0ad52a6755a4a6b6ba04cf830d6f7260b6627e03d3b3f368f699cc8f470"
   },
-  "campus-basic-physics/homework-01": {
-    "title": "第 1 次作业（质点运动学）",
-    "hash": "5def4979f301af94396222dd03c8dff788891f3e4d214eb44cbd3ada4a1f46ee"
+  "cmu-ai-agents/02-tool-use": {
+    "title": "工具调用：把语言模型接到外部世界",
+    "hash": "14ae9d00ef23e0b5cacd13174c85756c0a603f78b77b056c4cd92c164da6fd4e"
   },
-  "campus-basic-physics/homework-02": {
-    "title": "第 2 次作业（质点动力学）",
-    "hash": "977d6af559335f1f6aef66ccd6d21f896f40a95d7fd5c88952749d26967bf3de"
+  "cmu-ai-agents/03-long-context": {
+    "title": "长上下文：容量、效率与压缩",
+    "hash": "75cdff0cd44dab0d5ee1be842125c0abc9727de415799014c3d71d4caa5b1739"
   },
-  "campus-basic-physics/homework-03": {
-    "title": "第 3 次作业（动量与角动量）",
-    "hash": "bdb4e6f64031026534c262ef65a47cbf5b61ba94aa90a0650ecd6aa6509d9b63"
+  "cmu-ai-agents/04-memory-and-skills": {
+    "title": "记忆与技能：把经验留在上下文之外",
+    "hash": "b4f156110158322262d5c090e5004ce4987b5f2063a25a0efccd101ff24ddb46"
   },
-  "campus-basic-physics/homework-04": {
-    "title": "第 4 次作业（功和能）",
-    "hash": "0da5508d40f557a05aa55a9849bc593a0c78d7422f41e8b498d7a81431130e60"
+  "cmu-ai-agents/05-planning-and-multi-agent": {
+    "title": "规划、任务分解与多智能体协作",
+    "hash": "d819278bef4c405a24595178ec818f79ff8820819e9cc3af1b964b10283ad734"
   },
-  "campus-basic-physics/homework-05": {
-    "title": "第 5 次作业（刚体力学）",
-    "hash": "7123cce8d93ee56866b65d5cac74d00185974f26779a8dec5c7fce75fcf67d76"
+  "cmu-ai-agents/06-coding-agents": {
+    "title": "编码 Agent：从会写代码到会改仓库",
+    "hash": "bb0ea3a4d99f56a0beb6d2d0264b0f465d21cf3cd650c3de9a94bbf52ae37365"
   },
-  "campus-basic-physics/homework-06": {
-    "title": "第 6 次作业（机械振动）",
-    "hash": "d86d2e3a5894a57222c35c33cd9c5ce7ce481b40229c369b10e5a38c26ca78cf"
+  "cmu-ai-agents/07-computer-use": {
+    "title": "计算机使用 Agent：像人一样操作图形界面",
+    "hash": "137f99adf5faff40f29fc2da5e8c7381582ce4c97ab2ca0a3e903edb45dadc0a"
   },
-  "campus-basic-physics/homework-07": {
-    "title": "第 7 次作业（机械波）",
-    "hash": "559a1883f045f5cb0f4025604ebfd5bbc3631bc58f41e6365c1c07989693fa9f"
+  "cmu-ai-agents/08-supervised-fine-tuning": {
+    "title": "Agent 的监督微调：把轨迹变成可训练的信号",
+    "hash": "7f2fbec291ec6515665c1a4239461e90f08684740b698fd1071f4736691f9583"
   },
-  "campus-basic-physics/homework-08": {
-    "title": "第 8 次作业（光的干涉）",
-    "hash": "af02a55c3e7bc5bf4a1f13838e984e84b9876ee0d2aa5e556ca53cd403c4c0c9"
+  "cmu-ai-agents/09-rl-basics": {
+    "title": "强化学习基础：从策略梯度到 GRPO",
+    "hash": "524ca228993f8ae8cb7cd17fb89e62e10f4f4e2828e7d4f31a09e3fe911ff652"
   },
-  "campus-basic-physics/homework-09": {
-    "title": "第 9 次作业（光的衍射）",
-    "hash": "bd9f7c950121cd3c12c60d62e2f8745038a90a212eec7ff4cbd2cdbce502aee5"
+  "cmu-ai-agents/10-deep-research": {
+    "title": "深度研究 Agent：复杂信息需求的检索、评估与训练",
+    "hash": "fe23b29dfe870e38974ed5c3a91bba0c830d7df100fc5aefd61932b2f522eb7f"
   },
-  "campus-basic-physics/homework-10": {
-    "title": "第 10 次作业（光的偏振）",
-    "hash": "a62d77ae6242055b034408abb80782011351c7219cb9adb954238a4b1d25cb0b"
+  "cmu-ai-agents/11-advanced-rl": {
+    "title": "Agentic RL 的进阶算法：把稀疏奖励变成可学的信号",
+    "hash": "894b62561415ebf2d18a0cf3747a8ed90cd0d395694001efd91d91efa39305f3"
   },
-  "campus-basic-physics/homework-11": {
-    "title": "第 11 次作业（气体动理论）",
-    "hash": "e005098a923faabc3aa217910f02e541e4cf0716000115faed3c2fb5cc27bd3b"
+  "cmu-ai-agents/12-rl-systems": {
+    "title": "RL 系统：推理引擎与训练引擎为什么必须分开",
+    "hash": "b32b4b1ffd0414f40fb158c701bb4717b18ddd4b3c1b38f28646072110587b57"
+  },
+  "cmu-ai-agents/13-agentic-safety": {
+    "title": "Agent 安全：威胁模型、沙箱、凭据与监控",
+    "hash": "717dffdcb625f14ad2072ebfe214998da74c35712e04a8d97d7d9f17c6ec0a38"
+  },
+  "cmu-ai-agents/14-openhands-lessons": {
+    "title": "从 OpenHands 学到的：单 agent、技能、界面与自动化",
+    "hash": "a497c1b5be096a63d9243cfe8025c6b486595c494df64cd441772ef62c4de041"
+  },
+  "cmu-ai-agents/15-orchestration-and-monitoring": {
+    "title": "编排与监控：工作流图、LangGraph 与大规模行为调查",
+    "hash": "30e9145c6f5a21de334ad2150c16dc6a4da1913dd347c79eba19c47f01c2e211"
+  },
+  "cmu-ai-agents/17-ai-agents-for-human-work": {
+    "title": "面向人类工作的 AI Agent：任务、环境、评测与工作的未来",
+    "hash": "c78e88dfc2aee7bc59521c714c409dca00988f5d016fe6d71a66b369148b6b2b"
+  },
+  "cmu-ai-agents/18-multi-agent-interaction": {
+    "title": "多 agent 交互：测试时计算、与其他实体互动，以及训练与评估环境",
+    "hash": "7dca218399759c76000e7859c58d311408651c40f9fc99f4e5d676359ab5e54b"
+  },
+  "cmu-ai-agents/19-rethinking-human-ai-collaboration": {
+    "title": "重新思考 agent 时代的人机协作",
+    "hash": "cd1d292e985fe536e6de924eb19e0bbc52c8f3c9b172a52c8ea7a5717a4ca1a0"
+  },
+  "cmu-ai-agents/20-reranking-and-critic-models": {
+    "title": "重排与评判模型：轨迹级的测试时扩展",
+    "hash": "15b80f1dcb88511e182d7a88398a3a78e5ec601aa42e35965a3bac801a42debd"
+  },
+  "cmu-ai-agents/21-search-and-planning": {
+    "title": "搜索、世界模型与结构化规划",
+    "hash": "435f407366ce90ee7bed3559ea31138cf2fc288d444ef1a1c930588948f50445"
+  },
+  "cmu-ai-agents/22-how-to-trust-your-ai-agents": {
+    "title": "如何信任你的 AI Agent：验证阶梯、可靠性与校准信任",
+    "hash": "83c3cc8afbb9adda8111b84bb1dc545fe919afc74cced07645a2d944656c6ba8"
   },
   "campus-mathematical-analysis/00-course-introduction": {
     "title": "课程介绍",
@@ -199,6 +235,10 @@
     "title": "反常积分",
     "hash": "78cf4a91508577353deff9a9458e443c132684f573cfb3cfa58f5eb20eb722f1"
   },
+  "campus-mathematical-analysis/27-geometric-applications": {
+    "title": "定积分的几何应用",
+    "hash": "f8fab42a1096da785db966f8dde2d3b3abf64b73ccb041b5c3585afa4bee283c"
+  },
   "campus-mathematical-analysis/28-physical-applications": {
     "title": "定积分的物理应用",
     "hash": "ff775b08e706bd46fd6afd5a0b110f97a6287ac628d606f6b06a601c9b6b1342"
@@ -254,6 +294,98 @@
   "campus-mathematical-analysis/37-homework-09": {
     "title": "第 9 次作业（不定积分、定积分与变限积分）",
     "hash": "3077fffe446bf9d14c0e33c77c96f32a191bf4b4c97c4118534400adad619921"
+  },
+  "campus-basic-physics/01-kinematics": {
+    "title": "质点运动学",
+    "hash": "6821b1de672c46047fc367ef0e54c6b890e59ec328e278a9198bed42df94956d"
+  },
+  "campus-basic-physics/02-newtonian-dynamics": {
+    "title": "牛顿运动定律与质点动力学",
+    "hash": "5ada18723d94196d2b79c52ea641e63fe9f767d9fece55f426269aa228c825ca"
+  },
+  "campus-basic-physics/03-momentum-and-angular-momentum": {
+    "title": "动量与角动量",
+    "hash": "fc5bb40e91106604c205e955e87c1a016a0f949c55784878968ff4f2ade18665"
+  },
+  "campus-basic-physics/04-work-and-energy": {
+    "title": "功与能",
+    "hash": "7b5410ac14d53a0da901bfb073474884ff4e751e5a8a198f5f8dc3b87861e790"
+  },
+  "campus-basic-physics/05-rigid-body-mechanics": {
+    "title": "刚体力学",
+    "hash": "a055cd89f95adc04d24fe6362fab3cdfaff4d6da25621334f33dcda35741a4cf"
+  },
+  "campus-basic-physics/06-oscillations": {
+    "title": "机械振动",
+    "hash": "6d4582aa0064488ea62ed862163b1c89dacc2448cdf97978261bbd76050002f5"
+  },
+  "campus-basic-physics/07-mechanical-waves": {
+    "title": "机械波",
+    "hash": "c77580c662f535cf9d910f8155a887a694d2f5bead5412247ac8f85bca890d78"
+  },
+  "campus-basic-physics/09-kinetic-theory-of-gases": {
+    "title": "温度的气体分子理论",
+    "hash": "2705a3a349ad3feb6005458fecc66bfed00cf4b0f4314828d2ae4e4c95a8aa94"
+  },
+  "campus-basic-physics/10-thermodynamics": {
+    "title": "热力学第一定律",
+    "hash": "4e9d64afffced5631e4a54498eede7a2cc899ba3f4e32dceb9a59e635974e584"
+  },
+  "campus-basic-physics/22-interference": {
+    "title": "光的干涉",
+    "hash": "4702b64e20ad46fdfa362145f0cb11263a495b1a21608de5cfcd1766d128b7ea"
+  },
+  "campus-basic-physics/23-diffraction": {
+    "title": "光的衍射",
+    "hash": "6355ad3757ac05d21446d1cef11a7b7859476524e1b8b8782ea5b4ba183a41e6"
+  },
+  "campus-basic-physics/24-polarization": {
+    "title": "光的偏振",
+    "hash": "40799ebc3504ea2792d39fcab119e8aeb810f188de0a30afc85005a53e85ec68"
+  },
+  "campus-basic-physics/homework-01": {
+    "title": "第 1 次作业（质点运动学）",
+    "hash": "5def4979f301af94396222dd03c8dff788891f3e4d214eb44cbd3ada4a1f46ee"
+  },
+  "campus-basic-physics/homework-02": {
+    "title": "第 2 次作业（质点动力学）",
+    "hash": "977d6af559335f1f6aef66ccd6d21f896f40a95d7fd5c88952749d26967bf3de"
+  },
+  "campus-basic-physics/homework-03": {
+    "title": "第 3 次作业（动量与角动量）",
+    "hash": "bdb4e6f64031026534c262ef65a47cbf5b61ba94aa90a0650ecd6aa6509d9b63"
+  },
+  "campus-basic-physics/homework-04": {
+    "title": "第 4 次作业（功和能）",
+    "hash": "0da5508d40f557a05aa55a9849bc593a0c78d7422f41e8b498d7a81431130e60"
+  },
+  "campus-basic-physics/homework-05": {
+    "title": "第 5 次作业（刚体力学）",
+    "hash": "7123cce8d93ee56866b65d5cac74d00185974f26779a8dec5c7fce75fcf67d76"
+  },
+  "campus-basic-physics/homework-06": {
+    "title": "第 6 次作业（机械振动）",
+    "hash": "d86d2e3a5894a57222c35c33cd9c5ce7ce481b40229c369b10e5a38c26ca78cf"
+  },
+  "campus-basic-physics/homework-07": {
+    "title": "第 7 次作业（机械波）",
+    "hash": "559a1883f045f5cb0f4025604ebfd5bbc3631bc58f41e6365c1c07989693fa9f"
+  },
+  "campus-basic-physics/homework-08": {
+    "title": "第 8 次作业（光的干涉）",
+    "hash": "af02a55c3e7bc5bf4a1f13838e984e84b9876ee0d2aa5e556ca53cd403c4c0c9"
+  },
+  "campus-basic-physics/homework-09": {
+    "title": "第 9 次作业（光的衍射）",
+    "hash": "bd9f7c950121cd3c12c60d62e2f8745038a90a212eec7ff4cbd2cdbce502aee5"
+  },
+  "campus-basic-physics/homework-10": {
+    "title": "第 10 次作业（光的偏振）",
+    "hash": "a62d77ae6242055b034408abb80782011351c7219cb9adb954238a4b1d25cb0b"
+  },
+  "campus-basic-physics/homework-11": {
+    "title": "第 11 次作业（气体动理论）",
+    "hash": "e005098a923faabc3aa217910f02e541e4cf0716000115faed3c2fb5cc27bd3b"
   },
   "campus-discrete-mathematics/01-propositional-logic": {
     "title": "命题逻辑",
@@ -558,26 +690,6 @@
   "agent-engineering/10-claude-code-practical-workflow": {
     "title": "Claude Code 实操：从一次对话到可重复的工作流",
     "hash": "2265c93e67dc7f6d9d19a0765b95d9d1cff372a297a93ae52d0adb869c0b13c9"
-  },
-  "vibe-coding/01-git-github-practical-guide": {
-    "title": "Git 与 GitHub 实战：从本地仓库到开源协作",
-    "hash": "e11ffe9ad577c4b8f231d6edc73b58deb9be27ca633681fc59bbfff3a9304647"
-  },
-  "vibe-coding/01-the-loop": {
-    "title": "从零到上线：用 AI 做一个能收款的 SaaS",
-    "hash": "edbbb0ae1240c8ae3df7764aae7187e963596559a4434d5a4891875bcc43b491"
-  },
-  "vibe-coding/02-my-ai-workflow": {
-    "title": "用 AI 稳定交付：五步流程与三条不能省的原则",
-    "hash": "1bd7d73d350f2eb5386ec8fdd88c5cf584e19b4eec7ab28a0df11292664191ff"
-  },
-  "vibe-coding/03-saas-ai-workflow": {
-    "title": "用 AI 交付一个完整 SaaS：从规划、界面、后端到自动排错",
-    "hash": "1b7925ffd10965bf1d2a2125ee52619b55cd40701f600c537ada2da91c383d18"
-  },
-  "vibe-coding/04-ai-mobile-apps": {
-    "title": "用 AI 做 iOS 与 Android 应用：计划、云端模拟器与代理自测",
-    "hash": "a16b5c75b8eb208ca5a53732370bf1835e17c81351d803cbf65bd5bd14f82058"
   },
   "personal-selection/01-articulate-frameworks": {
     "title": "把话说清楚：三个表达框架",
@@ -1091,22 +1203,6 @@
     "title": "把 AI 用成工作流：十一个常见问题",
     "hash": "3a5f34aab0fcf728473084764092c2a89fd2861a4908d8210112377eb100b006"
   },
-  "llm-principles/01-attention-kv-cache": {
-    "title": "注意力与 KV Cache：从逐词生成到上下文管理",
-    "hash": "9698cdf521390a68b72ad416dead526b01e561fdd3868fa2c66c5b7df3ec4ec0"
-  },
-  "llm-principles/02-deep-dive-llms": {
-    "title": "大语言模型全流程：预训练、后训练与强化学习",
-    "hash": "97c11406477c77ac90328bb974ef42386896b0f13d4d9dd5ff0404d2dec7cdec"
-  },
-  "llm-principles/03-how-i-use-llms": {
-    "title": "如何使用大模型：从聊天框到工具箱",
-    "hash": "0c5d45492af6eed12793622b27502d212df5e150d3d22abc94395941069baf9d"
-  },
-  "llm-principles/04-critical-thinking-agents": {
-    "title": "当智能体替你做事：把批判性思维留在流程里",
-    "hash": "38db65cc460bfa72dc40d4635264844037aad47c68c084545d37855b5192adc7"
-  },
   "mit-discrete-applied-mathematics/01-pigeonhole-principle": {
     "title": "鸽巢原理：抽屉、碰撞与证明的写法",
     "hash": "1ee09ef08fe109d54d7e94e9f80b26e53c5d650465345c165f577ac09e4b6c92"
@@ -1594,61 +1690,5 @@
   "mit-linear-algebra/34-final-review": {
     "title": "期末总复习：用六道旧题串起整门课",
     "hash": "222e74c8b0d7d235ca65deea48a1a1fd743a8a9921841b55daedd385f4b5f153"
-  },
-  "cmu-ai-agents/01-what-is-an-agent": {
-    "title": "什么是 AI Agent：把一个模型放进循环里",
-    "hash": "19a1f0ad52a6755a4a6b6ba04cf830d6f7260b6627e03d3b3f368f699cc8f470"
-  },
-  "cmu-ai-agents/02-tool-use": {
-    "title": "工具调用：把语言模型接到外部世界",
-    "hash": "14ae9d00ef23e0b5cacd13174c85756c0a603f78b77b056c4cd92c164da6fd4e"
-  },
-  "cmu-ai-agents/03-long-context": {
-    "title": "长上下文：容量、效率与压缩",
-    "hash": "75cdff0cd44dab0d5ee1be842125c0abc9727de415799014c3d71d4caa5b1739"
-  },
-  "cmu-ai-agents/04-memory-and-skills": {
-    "title": "记忆与技能：把经验留在上下文之外",
-    "hash": "b4f156110158322262d5c090e5004ce4987b5f2063a25a0efccd101ff24ddb46"
-  },
-  "cmu-ai-agents/05-planning-and-multi-agent": {
-    "title": "规划、任务分解与多智能体协作",
-    "hash": "d819278bef4c405a24595178ec818f79ff8820819e9cc3af1b964b10283ad734"
-  },
-  "cmu-ai-agents/06-coding-agents": {
-    "title": "编码 Agent：从会写代码到会改仓库",
-    "hash": "bb0ea3a4d99f56a0beb6d2d0264b0f465d21cf3cd650c3de9a94bbf52ae37365"
-  },
-  "cmu-ai-agents/07-computer-use": {
-    "title": "计算机使用 Agent：像人一样操作图形界面",
-    "hash": "137f99adf5faff40f29fc2da5e8c7381582ce4c97ab2ca0a3e903edb45dadc0a"
-  },
-  "cmu-ai-agents/08-supervised-fine-tuning": {
-    "title": "Agent 的监督微调：把轨迹变成可训练的信号",
-    "hash": "7f2fbec291ec6515665c1a4239461e90f08684740b698fd1071f4736691f9583"
-  },
-  "cmu-ai-agents/09-rl-basics": {
-    "title": "强化学习基础：从策略梯度到 GRPO",
-    "hash": "524ca228993f8ae8cb7cd17fb89e62e10f4f4e2828e7d4f31a09e3fe911ff652"
-  },
-  "cmu-ai-agents/10-deep-research": {
-    "title": "深度研究 Agent：复杂信息需求的检索、评估与训练",
-    "hash": "fe23b29dfe870e38974ed5c3a91bba0c830d7df100fc5aefd61932b2f522eb7f"
-  },
-  "cmu-ai-agents/11-advanced-rl": {
-    "title": "Agentic RL 的进阶算法：把稀疏奖励变成可学的信号",
-    "hash": "894b62561415ebf2d18a0cf3747a8ed90cd0d395694001efd91d91efa39305f3"
-  },
-  "cmu-ai-agents/12-rl-systems": {
-    "title": "RL 系统：推理引擎与训练引擎为什么必须分开",
-    "hash": "b32b4b1ffd0414f40fb158c701bb4717b18ddd4b3c1b38f28646072110587b57"
-  },
-  "cmu-ai-agents/13-agentic-safety": {
-    "title": "Agent 安全：威胁模型、沙箱、凭据与监控",
-    "hash": "717dffdcb625f14ad2072ebfe214998da74c35712e04a8d97d7d9f17c6ec0a38"
-  },
-  "cmu-ai-agents/14-openhands-lessons": {
-    "title": "从 OpenHands 学到的：单 agent、技能、界面与自动化",
-    "hash": "a497c1b5be096a63d9243cfe8025c6b486595c494df64cd441772ef62c4de041"
   }
 }

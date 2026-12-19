@@ -599,6 +599,20 @@ export const zhLabels: Record<string, string> = {
   "mergers-acquisitions": "并购",
   "corporate-control": "公司控制权",
   "deal-financing": "交易融资",
+  "critic-models": "评判模型",
+  "harness-optimization": "Harness 优化",
+  "human-agent-interaction": "人机代理交互",
+  "human-ai-collaboration": "人机协作",
+  "monitoring": "监控",
+  "multi-agent-systems": "多智能体系统",
+  "orchestration": "编排",
+  "reliability": "可靠性",
+  "reranking": "重排",
+  "search": "搜索",
+  "test-time-compute": "测试时计算",
+  "test-time-scaling": "测试时扩展",
+  "trust": "信任",
+  "world-models": "世界模型",
 };
 
 // Chinese tags already read correctly under the Chinese interface; these give them an English label.

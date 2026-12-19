@@ -17,6 +17,6 @@ links:
   - label: "How to Build iOS & Android Apps with AI (Full Tutorial)"
     url: "https://www.youtube.com/watch?v=MPQ9EkOZfmA"
 category: ai-era
-updatedAt: "2026-12-09"
+updatedAt: "2026-12-19"
 ---
 

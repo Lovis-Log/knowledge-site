@@ -1,6 +1,33 @@
 [
   {
     "date": "2026-12-19",
+    "version": "1.14.2",
+    "features": [],
+    "content": [
+      {
+        "title": "工科数学分析新增第 27 讲《定积分的几何应用》 / Added Lecture 27 of Calculus: Geometric Applications of Definite Integrals",
+        "href": "/books/campus-mathematical-analysis/",
+        "kind": "新增 / Added"
+      },
+      {
+        "title": "CMU AI Agents 补全第 15 及 17–22 讲中英文笔记 / Added CMU AI Agents Lectures 15 and 17–22 in Chinese and English",
+        "href": "/books/cmu-ai-agents/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "Vibe Coding Tutorials 原文收录《How I use Claude Code to build apps》 / Archived original article: How I use Claude Code to build apps",
+        "href": "/books/vibe-coding/",
+        "kind": "新增 / Added"
+      },
+      {
+        "title": "大模型原理与使用原文收录《Your Ambition is your Agent's Bottleneck.》 / Archived original essay: Your Ambition is your Agent's Bottleneck.",
+        "href": "/books/llm-principles/",
+        "kind": "新增 / Added"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-19",
     "version": "1.14.1",
     "features": [
       {
