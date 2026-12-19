@@ -6,22 +6,16 @@ import { UiText } from "./ui-text";
 
 export function UiLanguageToggle() {
   useEffect(() => {
-    const applyToElement = (el: HTMLElement, lang: "zh" | "en") => {
-      if (el.hasAttribute("data-ui-aria-en")) {
-        el.setAttribute("aria-label", (lang === "en" ? el.dataset.uiAriaEn : el.dataset.uiAriaZh) ?? "");
-      }
-      if (el instanceof HTMLImageElement && el.hasAttribute("data-ui-alt-en")) {
-        el.alt = (lang === "en" ? el.dataset.uiAltEn : el.dataset.uiAltZh) ?? "";
-      }
-      if ((el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) && el.hasAttribute("data-ui-placeholder-en")) {
-        el.placeholder = (lang === "en" ? el.dataset.uiPlaceholderEn : el.dataset.uiPlaceholderZh) ?? "";
-      }
-    };
     const syncScope = (scope: Document | Element) => {
       const lang = document.documentElement.dataset.uiLang === "en" ? "en" : "zh";
-      if (scope instanceof HTMLElement) applyToElement(scope, lang);
-      scope.querySelectorAll<HTMLElement>("[data-ui-aria-en], [data-ui-alt-en], [data-ui-placeholder-en]")
-        .forEach(node => applyToElement(node, lang));
+      const sync = (el: Element) => {
+        for (const key of ["aria", "alt", "placeholder"]) {
+          if (el.hasAttribute("data-ui-" + key + "-en"))
+            el.setAttribute(key === "aria" ? "aria-label" : key, el.getAttribute("data-ui-" + key + "-" + lang) ?? "");
+        }
+      };
+      if ("hasAttribute" in scope) sync(scope);
+      scope.querySelectorAll("[data-ui-aria-en], [data-ui-alt-en], [data-ui-placeholder-en]").forEach(sync);
     };
     const syncAll = () => {
       const lang = document.documentElement.dataset.uiLang === "en" ? "en" : "zh";
@@ -33,7 +27,7 @@ export function UiLanguageToggle() {
     const contentObserver = new MutationObserver((records) => {
       for (const record of records) {
         for (const node of record.addedNodes) {
-          if (node instanceof Element) syncScope(node);
+          if (node.nodeType === 1) syncScope(node as Element);
         }
       }
     });
