@@ -20,15 +20,8 @@ export function UiLanguageToggle() {
     const syncScope = (scope: Document | Element) => {
       const lang = document.documentElement.dataset.uiLang === "en" ? "en" : "zh";
       if (scope instanceof HTMLElement) applyToElement(scope, lang);
-      scope.querySelectorAll<HTMLElement>("[data-ui-aria-en]").forEach((node) => {
-        node.setAttribute("aria-label", (lang === "en" ? node.dataset.uiAriaEn : node.dataset.uiAriaZh) ?? "");
-      });
-      scope.querySelectorAll<HTMLImageElement>("[data-ui-alt-en]").forEach((node) => {
-        node.alt = (lang === "en" ? node.dataset.uiAltEn : node.dataset.uiAltZh) ?? "";
-      });
-      scope.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-ui-placeholder-en]").forEach((node) => {
-        node.placeholder = (lang === "en" ? node.dataset.uiPlaceholderEn : node.dataset.uiPlaceholderZh) ?? "";
-      });
+      scope.querySelectorAll<HTMLElement>("[data-ui-aria-en], [data-ui-alt-en], [data-ui-placeholder-en]")
+        .forEach(node => applyToElement(node, lang));
     };
     const syncAll = () => {
       const lang = document.documentElement.dataset.uiLang === "en" ? "en" : "zh";

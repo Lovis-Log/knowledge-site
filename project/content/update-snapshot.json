@@ -101,31 +101,31 @@
   },
   "cmu-ai-agents/15-orchestration-and-monitoring": {
     "title": "编排与监控：工作流图、LangGraph 与大规模行为调查",
-    "hash": "30e9145c6f5a21de334ad2150c16dc6a4da1913dd347c79eba19c47f01c2e211"
+    "hash": "8cc2d29766f5860a8cd8db5db6334c94879136993bbf84dcbb2e1fb24d8f22f2"
   },
   "cmu-ai-agents/17-ai-agents-for-human-work": {
     "title": "面向人类工作的 AI Agent：任务、环境、评测与工作的未来",
-    "hash": "c78e88dfc2aee7bc59521c714c409dca00988f5d016fe6d71a66b369148b6b2b"
+    "hash": "f00659fe0003ae64b89d10ca2db90721c897c8f7baea281431145fe802dcb72f"
   },
   "cmu-ai-agents/18-multi-agent-interaction": {
     "title": "多 agent 交互：测试时计算、与其他实体互动，以及训练与评估环境",
-    "hash": "7dca218399759c76000e7859c58d311408651c40f9fc99f4e5d676359ab5e54b"
+    "hash": "96734ae3753c402d255d3b36995c596af450695c0dd1bd150387dd37997cacf8"
   },
   "cmu-ai-agents/19-rethinking-human-ai-collaboration": {
     "title": "重新思考 agent 时代的人机协作",
-    "hash": "cd1d292e985fe536e6de924eb19e0bbc52c8f3c9b172a52c8ea7a5717a4ca1a0"
+    "hash": "077a0e82463dc068535871ec42a72e5b9b2aca5b44f6df6eaa3fc9db843c2f54"
   },
   "cmu-ai-agents/20-reranking-and-critic-models": {
     "title": "重排与评判模型：轨迹级的测试时扩展",
-    "hash": "15b80f1dcb88511e182d7a88398a3a78e5ec601aa42e35965a3bac801a42debd"
+    "hash": "37ad7cdab45edba8ce7296d3cde110b66bf068a7df6c60a7e5a407e10ff01d78"
   },
   "cmu-ai-agents/21-search-and-planning": {
     "title": "搜索、世界模型与结构化规划",
-    "hash": "435f407366ce90ee7bed3559ea31138cf2fc288d444ef1a1c930588948f50445"
+    "hash": "0bd1a4db1d441aafefc50c649d0e97cf042605a3bc80fe455cf83918f320783f"
   },
   "cmu-ai-agents/22-how-to-trust-your-ai-agents": {
     "title": "如何信任你的 AI Agent：验证阶梯、可靠性与校准信任",
-    "hash": "83c3cc8afbb9adda8111b84bb1dc545fe919afc74cced07645a2d944656c6ba8"
+    "hash": "8f079c6c978175a0ce9031d0c08c99667fcb29880cea4d92e8b0bdeafc655e29"
   },
   "campus-mathematical-analysis/00-course-introduction": {
     "title": "课程介绍",

@@ -367,13 +367,24 @@ body:has(.account-settings[data-bind-only]) .site-header .site-nav {
 }
 
 .donate-modal {
-  position: fixed;
   inset: 0;
-  z-index: 120;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.donate-modal[open] {
+  display: grid;
+  place-items: center;
+}
+
+.donate-modal::backdrop {
   background: rgba(27, 43, 69, 0.3);
   backdrop-filter: blur(6px);
   animation: donate-fade var(--dur-base) var(--ease);
@@ -381,7 +392,8 @@ body:has(.account-settings[data-bind-only]) .site-header .site-nav {
 
 .donate-modal__panel {
   position: relative;
-  width: min(400px, 100%);
+  width: min(580px, 100%);
+  min-width: 0;
   max-height: calc(100dvh - 48px);
   overflow-y: auto;
   padding: 34px 30px 30px;
@@ -444,57 +456,33 @@ body:has(.account-settings[data-bind-only]) .site-header .site-nav {
   line-height: 1.85;
 }
 
-.donate-modal__pay {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  padding: 10px 22px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
-  font: inherit;
-  font-size: 0.86rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  transition:
-    background var(--dur-fast) var(--ease),
-    transform var(--dur-fast) var(--ease);
-}
-
-.donate-modal__pay:hover {
-  background: #24375a;
-  transform: translateY(-1px);
+.donate-codes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 3vw, 18px);
+  margin: 18px auto;
 }
 
 .donate-modal__qr {
-  margin: 18px auto 0;
-  width: min(240px, 100%);
-  padding: 10px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  margin: 0;
+  padding: 4px 4px 10px;
   border: 1px solid var(--rule);
   border-radius: 14px;
-  background: #fff;
-  box-shadow: var(--lift-1);
-}
-
-.donate-modal__qr[hidden] {
-  display: none;
+  background: white;
+  color: #191919;
+  font: 700 .85rem/1.5 var(--sans);
 }
 
 .donate-modal__qr img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
-}
-
-.donate-modal__qr-note {
-  margin: 8px 0 0;
-  color: var(--faint);
-  font-size: 0.72rem;
-  letter-spacing: 0.02em;
+  max-height: 34dvh;
+  object-fit: contain;
+  border-radius: 10px;
 }
 
 @media (max-width: 767px) {
@@ -514,12 +502,10 @@ body:has(.account-settings[data-bind-only]) .site-header .site-nav {
 
 @media (max-width: 480px) {
   .donate-modal__panel {
-    padding: 28px 22px 24px;
+    padding: 30px 12px 20px;
   }
 
-  .donate-modal__qr {
-    width: min(190px, 100%);
-  }
+  .donate-modal__copy { line-height: 1.6; }
 }
 
 @keyframes donate-fade {
@@ -536,7 +522,7 @@ body:has(.account-settings[data-bind-only]) .site-header .site-nav {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .donate-modal,
+  .donate-modal::backdrop,
   .donate-modal__panel {
     animation: none;
   }
@@ -2148,8 +2134,9 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
 .zoomable {
   position: relative;
   display: block;
-  width: 100%;
-  margin: 1.8em 0;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.8em auto;
   padding: 0;
   border: 1px solid var(--line-strong);
   border-radius: 12px;
@@ -2165,7 +2152,11 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
 .zoomable img {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
+  max-height: 62vh;
+  max-height: 62svh;
+  object-fit: contain;
 }
 
 .zoomable__icon {
@@ -2208,11 +2199,13 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
   display: flex; gap: 4px; padding: 5px; border: 1px solid #ffffff30;
   border-radius: 14px; background: var(--page-sheet); box-shadow: 0 8px 28px #0004;
 }
+.lightbox__controls a,
 .lightbox__controls button {
   display: grid; place-items: center; min-width: 42px; height: 42px;
   padding: 8px; border: 0; border-radius: 9px; background: transparent;
   color: var(--ink); font: 600 .82rem/1 var(--sans);
 }
+.lightbox__controls a:hover,
 .lightbox__controls button:hover { background: var(--accent-soft); }
 
 /* ---------- sources / pager ---------- */

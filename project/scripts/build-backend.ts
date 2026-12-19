@@ -1,5 +1,5 @@
 import { build } from "esbuild";
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pickVersion } from "../lib/language";
 import { execFileSync } from "node:child_process";
@@ -8,6 +8,11 @@ import { bookTitle } from "../lib/book-titles";
 import { preloadChapterFonts } from "./chapter-fonts";
 
 const { version, books } = await exportContent();
+const previews = await readFile(".backend-build/reading-images.json", "utf8");
+const names = new Set(previews.match(/[a-f0-9]{24}\.webp/g));
+await mkdir("out/images/reading-previews", { recursive: true });
+await Promise.all([...names].map(name =>
+  copyFile(".backend-build/reading-previews/" + name, "out/images/reading-previews/" + name)));
 const commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
 
 const titles: Record<string, { zh: string; en: string }> = {};

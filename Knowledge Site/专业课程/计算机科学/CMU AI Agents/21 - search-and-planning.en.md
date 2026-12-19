@@ -35,16 +35,16 @@ The speaker opens with an unusually candid thesis: **classical search does not w
 
 | Time | Topic |
 | --- | --- |
-| [0:00](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=0s) | Opening thesis: why search is appealing yet rarely central in frontier LLMs, and lecture roadmap |
-| [4:34](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=274s) | Classical search recap: DFS (LIFO), BFS (FIFO), MCTS, expert iteration, and AlphaGo Zero self-play |
-| [10:19](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=619s) | Why the AlphaGo Zero loop fails to transfer cleanly to LLMs and agents |
-| [11:32](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=692s) | Search for LLMs: Tree of Thoughts on Game of 24 and Graph of Thoughts with aggregation |
-| [20:04](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=1204s) | Stream of Search: linearizing search and backtracking into token space via expert iteration and RL |
-| [27:05](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=1625s) | Environment-grounded search: DeepSeek-Prover with Lean, LATS, and web/computer-use tree search |
-| [32:26](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=1946s) | Real-world bottlenecks of grounded search: side effects, latency, and irreversible actions |
-| [35:38](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=2138s) | World models: VizDoom, RAP, WebDreamer (1-step gain vs. multi-step drift), and Code World Models |
-| [53:18](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=3198s) | Recursive decomposition: RLM (prompt as Python variable) and RL-trained async sub-agent delegation |
-| [59:52](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=3592s) | DAG planner-executors for computer use and Git worktrees, critical-path bounds, and swarms vs. graphs |
+| 0:00 | Opening thesis: why search is appealing yet rarely central in frontier LLMs, and lecture roadmap |
+| 4:34 | Classical search recap: DFS (LIFO), BFS (FIFO), MCTS, expert iteration, and AlphaGo Zero self-play |
+| 10:19 | Why the AlphaGo Zero loop fails to transfer cleanly to LLMs and agents |
+| 11:32 | Search for LLMs: Tree of Thoughts on Game of 24 and Graph of Thoughts with aggregation |
+| 20:04 | Stream of Search: linearizing search and backtracking into token space via expert iteration and RL |
+| 27:05 | Environment-grounded search: DeepSeek-Prover with Lean, LATS, and web/computer-use tree search |
+| 32:26 | Real-world bottlenecks of grounded search: side effects, latency, and irreversible actions |
+| 35:38 | World models: VizDoom, RAP, WebDreamer (1-step gain vs. multi-step drift), and Code World Models |
+| 53:18 | Recursive decomposition: RLM (prompt as Python variable) and RL-trained async sub-agent delegation |
+| 59:52 | DAG planner-executors for computer use and Git worktrees, critical-path bounds, and swarms vs. graphs |
 
 ## Classical search and why AlphaGo Zero does not directly transfer
 

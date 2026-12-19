@@ -12,6 +12,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: { default: site.title, template: `%s · ${site.name}` },
   description: site.description,
+  icons: { icon: { url: "/brand/lovismind-mark-144.webp", type: "image/webp", sizes: "144x144" } },
 };
 
 export const viewport: Viewport = {

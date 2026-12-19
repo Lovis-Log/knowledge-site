@@ -62,7 +62,7 @@ export function LandingPage() {
     const resume = (event: PageTransitionEvent) => { if (event.persisted) refresh(); };
     window.addEventListener("pageshow", resume);
     // Warm alternate theme/language screenshots after first paint so toggling swaps in one frame.
-    const scheduleWarm = () => warmLandingVariants("opposite");
+    const scheduleWarm = () => warmLandingVariants();
     const idleId = typeof window.requestIdleCallback === "function"
       ? window.requestIdleCallback(scheduleWarm, { timeout: 1200 })
       : window.setTimeout(scheduleWarm, 350);
@@ -147,7 +147,7 @@ export function LandingPage() {
             <a href="#reflection"><UiText zh="关于本站" en="About this site" /></a>
           </nav>
           <div className={styles.headerActions}>
-            <div className={styles.headerToggles} onPointerEnter={() => warmLandingVariants("opposite")} onFocus={() => warmLandingVariants("opposite")}>{hydrated && <><ThemeToggle /><UiLanguageToggle /></>}</div>
+            <div className={styles.headerToggles} onPointerEnter={() => warmLandingVariants(true)} onFocus={() => warmLandingVariants(true)}>{hydrated && <><ThemeToggle /><UiLanguageToggle /></>}</div>
             <LandingLibraryLink id="landing-account-entry" className={styles.account} signedIn={signedIn} onOpen={openLibraryLogin}>
               <AccountIcon /><UiText zh={signedIn ? "书库" : "登录"} en={signedIn ? "Library" : "Sign in"} />
             </LandingLibraryLink>

@@ -1,4 +1,4 @@
-import ReactMarkdown, { type ExtraProps, type Options } from "react-markdown";
+import ReactMarkdown, { defaultUrlTransform, type ExtraProps, type Options } from "react-markdown";
 import { memo, type ReactNode } from "react";
 import katex from "katex";
 import remarkGfm from "remark-gfm";
@@ -25,7 +25,7 @@ function codeText(node?: CodeTextNode): string {
  * 给标题 id 加语言前缀：双语章节两版正文同时在 DOM 中，
  * 不加前缀会出现重复锚点。
  */
-function rehypeLangIds(options: { lang: string }) {
+function rehypeArticleElements(options: { lang: string }) {
   return (tree: unknown) => {
     const prefix = `${options.lang}-`;
     const walk = (node: unknown) => {
@@ -44,6 +44,15 @@ function rehypeLangIds(options: { lang: string }) {
         typeof element.properties.id === "string"
       ) {
         element.properties.id = `${prefix}${element.properties.id}`;
+      }
+      // An image-only Markdown link belongs in the lightbox, never around a button.
+      if (element.tagName === "a" && element.children?.length === 1) {
+        const child = element.children[0] as typeof element;
+        if (child.tagName === "img" && child.properties) {
+          element.tagName = "img";
+          element.properties = { ...child.properties, "data-source": element.properties?.href };
+          element.children = [];
+        }
       }
       if (Array.isArray(element.children)) element.children.forEach(walk);
     };
@@ -131,8 +140,9 @@ const components: Options["components"] = {
     );
   },
   pre: ({ node, children, ...props }) => displayMath(node) ?? <CodeBlock code={codeText(node)} {...props}>{children}</CodeBlock>,
-  img: ({ node: _node, src, alt, title }) => (
-    <ZoomImage src={typeof src === "string" ? src : undefined} alt={alt} title={title} />
+  img: ({ node, src, alt, title }) => (
+    <ZoomImage src={typeof src === "string" ? src : undefined} alt={alt} title={title}
+      href={defaultUrlTransform(String(node?.properties["data-source"] ?? ""))} />
   ),
   a: ({ node: _node, href, children, ...props }) => {
     const external = typeof href === "string" && /^https?:\/\//.test(href);
@@ -229,7 +239,7 @@ export const Markdown = memo(function Markdown({ markdown, lang, numberedParagra
   const rehypePlugins: Options["rehypePlugins"] = [
     rehypeDropHomeworkTopics,
     rehypeSlug,
-    [rehypeLangIds, { lang }],
+    [rehypeArticleElements, { lang }],
     [rehypeHighlight, { detect: false, ignoreMissing: true }],
   ];
 

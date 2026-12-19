@@ -1,13 +1,21 @@
 "use client";
 
 import { uiLabel } from "@/lib/ui-language";
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 interface ZoomImageProps {
   src?: string;
   alt?: string;
   title?: string;
+  href?: string;
+}
+
+export type ReadingImages = Record<string, { width: number; height: number; srcSet?: string }>;
+const ReadingImageContext = createContext<ReadingImages>({});
+
+export function ReadingImageProvider({ images, children }: { images: ReadingImages; children: React.ReactNode }) {
+  return <ReadingImageContext value={images}>{children}</ReadingImageContext>;
 }
 
 export type ImageView = { scale: number; x: number; y: number };
@@ -74,8 +82,9 @@ function pinchMetrics(points: readonly { x: number; y: number }[]): PinchPoint |
   };
 }
 
-export function ZoomImage({ src, alt, title }: ZoomImageProps) {
-  const [open, setOpen] = useState(false);
+export function ZoomImage({ src, alt, title, href }: ZoomImageProps) {
+  const preview = useContext(ReadingImageContext)[src ?? ""];
+  const [displayed, setDisplayed] = useState<string>();
   const dialog = useRef<HTMLDialogElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const image = useRef<HTMLImageElement>(null);
@@ -93,7 +102,7 @@ export function ZoomImage({ src, alt, title }: ZoomImageProps) {
   function reset() { view.current = { scale: 1, x: 0, y: 0 }; paint(); }
 
   useEffect(() => {
-    if (!open) return;
+    if (!displayed) return;
     const panel = dialog.current;
     const canvas = stage.current;
     if (!panel || !canvas) return;
@@ -186,7 +195,7 @@ export function ZoomImage({ src, alt, title }: ZoomImageProps) {
         delete canvas.dataset.dragging;
         if (event.type === "pointerup" && tap && tap.id === event.pointerId && !tap.moved && !tap.multi) {
           const rect = imageRect();
-          if (!rect || !pointInImage(event.clientX, event.clientY, rect)) setOpen(false);
+          if (!rect || !pointInImage(event.clientX, event.clientY, rect)) setDisplayed(undefined);
         }
         tap = null;
       } else if (tap) {
@@ -201,13 +210,6 @@ export function ZoomImage({ src, alt, title }: ZoomImageProps) {
       else zoomAt(2 / view.current.scale, event.clientX, event.clientY);
     };
 
-    const onBackdropClick = (event: MouseEvent) => {
-      if (event.target !== panel) return;
-      const rect = imageRect();
-      if (rect && pointInImage(event.clientX, event.clientY, rect)) return;
-      setOpen(false);
-    };
-
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "+" || event.key === "=") { event.preventDefault(); zoom(1.2); }
       if (event.key === "-") { event.preventDefault(); zoom(1 / 1.2); }
@@ -215,31 +217,22 @@ export function ZoomImage({ src, alt, title }: ZoomImageProps) {
     };
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    panel.addEventListener("wheel", onWheel, { passive: false });
-    panel.addEventListener("keydown", onKey);
-    panel.addEventListener("click", onBackdropClick);
-    canvas.addEventListener("pointerdown", onDown);
-    canvas.addEventListener("pointermove", onMove);
-    canvas.addEventListener("pointerup", onUp);
-    canvas.addEventListener("pointercancel", onUp);
-    canvas.addEventListener("lostpointercapture", onUp);
-    canvas.addEventListener("dblclick", onDoubleClick);
+    const listeners = new AbortController();
+    const { signal } = listeners;
+    panel.addEventListener("wheel", onWheel, { passive: false, signal });
+    panel.addEventListener("keydown", onKey, { signal });
+    canvas.addEventListener("pointerdown", onDown, { signal });
+    canvas.addEventListener("pointermove", onMove, { signal });
+    for (const type of ["pointerup", "pointercancel", "lostpointercapture"] as const)
+      canvas.addEventListener(type, onUp, { signal });
+    canvas.addEventListener("dblclick", onDoubleClick, { signal });
     return () => {
+      listeners.abort();
       panel.close();
       document.body.style.overflow = previousOverflow;
-      panel.removeEventListener("wheel", onWheel);
-      panel.removeEventListener("keydown", onKey);
-      panel.removeEventListener("click", onBackdropClick);
-      canvas.removeEventListener("pointerdown", onDown);
-      canvas.removeEventListener("pointermove", onMove);
-      canvas.removeEventListener("pointerup", onUp);
-      canvas.removeEventListener("pointercancel", onUp);
-      canvas.removeEventListener("lostpointercapture", onUp);
-      canvas.removeEventListener("dblclick", onDoubleClick);
-      delete canvas.dataset.dragging;
       trigger.current?.focus({ preventScroll: true });
     };
-  }, [open]);
+  }, [displayed]);
 
   if (!src) return null;
 
@@ -249,27 +242,47 @@ export function ZoomImage({ src, alt, title }: ZoomImageProps) {
         ref={trigger}
         type="button"
         className="zoomable"
-        onClick={() => setOpen(true)}
+        style={preview ? { width: `min(${preview.width}px, ${62 * preview.width / preview.height}svh)` } : undefined}
+        onClick={event => {
+          event.preventDefault();
+          const thumbnail = event.currentTarget.querySelector("img");
+          setDisplayed(thumbnail?.naturalWidth && thumbnail.srcset ? thumbnail.currentSrc : src);
+        }}
         aria-haspopup="dialog"
         {...uiLabel(alt ? `放大图片：${alt}` : "放大图片", alt ? `Enlarge image: ${alt}` : "Enlarge image")}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt ?? ""} title={title} loading="lazy" />
+        <img src={src} alt={alt ?? ""} title={title} loading="lazy" decoding="async"
+          {...preview} sizes={preview?.srcSet ? "auto, (max-width: 767px) 90vw, 850px" : undefined}
+          onError={event => { event.currentTarget.removeAttribute("srcset"); }} />
         <span className="zoomable__icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5M7.5 10.5h6m-3-3v6" /></svg>
         </span>
       </button>
-      {open
+      {displayed
         ? createPortal(
             <dialog
               ref={dialog}
               className="lightbox"
               {...uiLabel(alt || "图片预览", alt || "Image preview")}
-              onCancel={event => { event.preventDefault(); setOpen(false); }}
+              onClick={event => { if (event.target === event.currentTarget) setDisplayed(undefined); }}
+              onCancel={event => { event.preventDefault(); setDisplayed(undefined); }}
             >
               <div ref={stage} className="lightbox__stage">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img ref={image} src={src} alt={alt ?? ""} draggable={false} style={{ willChange: "transform" }} />
+                <img ref={image} src={displayed} alt={alt ?? ""} draggable={false} style={{ willChange: "transform" }}
+                  onError={event => {
+                    if (displayed !== src && event.currentTarget.getAttribute("src") === src)
+                      event.currentTarget.src = displayed;
+                  }}
+                  onLoad={event => {
+                    // Keep the decoded thumbnail visible until the original is ready.
+                    const img = event.currentTarget;
+                    if (img.getAttribute("src") !== src && !img.dataset.requested) {
+                      img.dataset.requested = "true";
+                      img.src = src;
+                    }
+                  }} />
               </div>
               <div className="lightbox__controls">
                 <button type="button" onClick={() => zoom(1 / 1.2)} {...uiLabel("缩小", "Zoom out")}>
@@ -281,7 +294,10 @@ export function ZoomImage({ src, alt, title }: ZoomImageProps) {
                 <button type="button" onClick={() => zoom(1.2)} {...uiLabel("放大", "Zoom in")}>
                   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M5 12h14M12 5v14" /></svg>
                 </button>
-                <button type="button" autoFocus onClick={() => setOpen(false)} {...uiLabel("关闭图片", "Close image")}>
+                {href && <a href={href} target="_blank" rel="noopener noreferrer" {...uiLabel("打开图片来源", "Open image source")}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M14 4h6v6M20 4 9 15M10 5H4v15h15v-6" /></svg>
+                </a>}
+                <button type="button" autoFocus onClick={() => setDisplayed(undefined)} {...uiLabel("关闭图片", "Close image")}>
                   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg>
                 </button>
               </div>

@@ -77,7 +77,15 @@ export function useLongChapterLayout(root: RefObject<HTMLDivElement | null>, boo
     settings.observe(document.documentElement, {
       attributes: true, attributeFilter: ["data-font-size", "data-lang", "data-reading-view"],
     });
-    article.addEventListener("load", schedule, true);
+    // A lazy illustration changes its own block, not every formula in the chapter.
+    const imageLoaded = (event: Event) => {
+      if (!(event.target instanceof HTMLImageElement)) return;
+      const block = event.target.closest<HTMLElement>(".prose > :is(p, blockquote)");
+      if (!block || !article.hasAttribute(prepared)) return;
+      block.setAttribute(measuring, "");
+      measure([block]);
+    };
+    article.addEventListener("load", imageLoaded, true);
     void document.fonts.ready.then(schedule);
 
     return () => {
@@ -85,7 +93,7 @@ export function useLongChapterLayout(root: RefObject<HTMLDivElement | null>, boo
       cancelAnimationFrame(frame);
       resize.disconnect();
       settings.disconnect();
-      article.removeEventListener("load", schedule, true);
+      article.removeEventListener("load", imageLoaded, true);
       article.removeAttribute(prepared);
       for (const block of blocks) {
         block.removeAttribute(sized);

@@ -8,7 +8,7 @@
     "release:check": "tsx scripts/release.ts --check",
     "test:release": "tsx --test scripts/tests/*.test.ts",
     "dev": "next dev",
-    "build": "next build && tsx scripts/build-backend.ts",
+    "build": "tsx scripts/reading-images.ts && next build && tsx scripts/build-backend.ts",
     "start": "wrangler pages dev out --port 8788",
     "verify": "tsx scripts/verify-protected-export.ts && node scripts/verify-ui-language.mjs && tsx scripts/verify-campus-publication.ts",
     "verify:ui": "node scripts/verify-ui-language.mjs",
@@ -60,6 +60,7 @@
     "fast-check": "4.8.0",
     "happy-dom": "21.0.4",
     "miniflare": "^5.20261103.0-beta",
+    "sharp": "0.35.5",
     "tsx": "^4.23.15",
     "typescript": "5.9.3",
     "wrangler": "^4.157.0"

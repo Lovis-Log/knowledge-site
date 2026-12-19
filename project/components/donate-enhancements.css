@@ -1,10 +1,4 @@
-.donate-modal { overflow-y: auto; align-items: start; padding-block: max(24px, 6vh); }
-.donate-modal__panel { max-height: calc(100dvh - 48px); overflow-y: auto; }
-.donate-modal__qr img { max-height: 42dvh; width: auto; max-width: 100%; height: auto; object-fit: contain; margin-inline: auto; }
-.donate-methods { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
-.donate-methods button, .donate-note-toggle, .donate-note button { font: inherit; font-weight: 700; padding: 10px 16px; border: 1px solid var(--rule); border-radius: 9px; cursor: pointer; background: var(--paper); color: var(--ink); }
-.donate-methods button[aria-pressed="true"] { background: var(--ink); color: white; }
-.donate-modal__actions { display: flex; justify-content: center; align-items: stretch; gap: 8px; margin-top: 22px; }
+.donate-note-toggle, .donate-note button { font: inherit; font-weight: 700; padding: 10px 16px; border: 1px solid var(--rule); border-radius: 9px; cursor: pointer; background: var(--paper); color: var(--ink); }
 .donate-note-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; font-size: .86rem; }
 .donate-note-toggle svg { flex: none; }
 .donate-note { margin-top: 16px; text-align: left; }

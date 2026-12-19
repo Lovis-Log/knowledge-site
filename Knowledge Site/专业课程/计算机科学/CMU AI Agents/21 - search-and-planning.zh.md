@@ -35,16 +35,16 @@ sources:
 
 | 时间 | 内容 |
 | --- | --- |
-| [0:00](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=0s) | 开场判断：为什么搜索很迷人，但在前沿 LLM 里并不好用，以及全讲路线图 |
-| [4:34](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=274s) | 经典搜索回顾：DFS（LIFO）、BFS（FIFO）、MCTS、专家迭代与 AlphaGo Zero 自我博弈 |
-| [10:19](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=619s) | 为什么 AlphaGo Zero 的搜索—训练闭环难以直接迁移到 LLM 与 agent |
-| [11:32](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=692s) | 面向 LLM 的搜索：Tree of Thoughts（24 点）与带聚合算子的 Graph of Thoughts |
-| [20:04](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=1204s) | Stream of Search：把探索与回溯编码进 token 序列，用专家迭代加 RL 训练 |
-| [27:05](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=1625s) | 环境落地搜索：DeepSeek-Prover（Lean）、LATS 与网页/电脑操作树搜索 |
-| [32:26](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=1946s) | 真实环境搜索的三大瓶颈：世界副作用、高延迟与不可逆动作（如电商下单） |
-| [35:38](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=2138s) | 世界模型：VizDoom、RAP、WebDreamer（单步有效与多步漂移）及 Code World Models |
-| [53:18](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=3198s) | 递归分解与学习派发：RLM（把 prompt 当 Python 变量）与 RL 训练异步子 agent 委派 |
-| [59:52](https://www.youtube.com/watch?v=ynZna2zE-Dk&t=3592s) | 依赖图规划执行器（电脑操作与 Git worktree 编码）、关键路径上限与集群 vs. 规划图 |
+| 0:00 | 开场判断：为什么搜索很迷人，但在前沿 LLM 里并不好用，以及全讲路线图 |
+| 4:34 | 经典搜索回顾：DFS（LIFO）、BFS（FIFO）、MCTS、专家迭代与 AlphaGo Zero 自我博弈 |
+| 10:19 | 为什么 AlphaGo Zero 的搜索—训练闭环难以直接迁移到 LLM 与 agent |
+| 11:32 | 面向 LLM 的搜索：Tree of Thoughts（24 点）与带聚合算子的 Graph of Thoughts |
+| 20:04 | Stream of Search：把探索与回溯编码进 token 序列，用专家迭代加 RL 训练 |
+| 27:05 | 环境落地搜索：DeepSeek-Prover（Lean）、LATS 与网页/电脑操作树搜索 |
+| 32:26 | 真实环境搜索的三大瓶颈：世界副作用、高延迟与不可逆动作（如电商下单） |
+| 35:38 | 世界模型：VizDoom、RAP、WebDreamer（单步有效与多步漂移）及 Code World Models |
+| 53:18 | 递归分解与学习派发：RLM（把 prompt 当 Python 变量）与 RL 训练异步子 agent 委派 |
+| 59:52 | 依赖图规划执行器（电脑操作与 Git worktree 编码）、关键路径上限与集群 vs. 规划图 |
 
 ## 经典搜索与 AlphaGo Zero 为何难以迁移
 

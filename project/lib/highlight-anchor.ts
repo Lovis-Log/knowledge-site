@@ -27,35 +27,30 @@ export function indexHighlightText(
   mode: HighlightIndex["mode"] = "rendered",
   formulaText?: (source: string) => string,
 ): HighlightIndex {
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
-    acceptNode: (node) => {
-      const element = node instanceof Element ? node : node.parentElement;
-      if (!element || element.closest("button, svg, .reader-sr-only, [hidden]"))
-        return NodeFilter.FILTER_REJECT;
-      const formula = element.closest(".katex");
-      if (formula) {
-        if (mode === "legacy") return NodeFilter.FILTER_REJECT;
-        if (mode === "formula" || mode === "annotation")
-          return node === formula ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
-        // KaTeX keeps a clipped MathML copy for screen readers and rendered glyphs in
-        // .katex-html. Index only the visible glyphs, otherwise every formula would be
-        // selected twice and a partial selection would still become a whole formula.
-        if (mode === "visual" && element.closest(".vlist-s")) return NodeFilter.FILTER_REJECT;
-        if (element.closest(".katex-html"))
-          return node instanceof Text ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
-        return node === formula ? NodeFilter.FILTER_SKIP : NodeFilter.FILTER_REJECT;
-      }
-      if (element.closest("[aria-hidden=true]")) return NodeFilter.FILTER_REJECT;
-      return node instanceof Text ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
-    },
-  });
+  // Skip entire hidden subtrees once. Repeating closest() on every KaTeX
+  // descendant is particularly expensive on long chapters and touch devices.
   const nodes: Segment["node"][] = [];
-  for (let node = walker.nextNode(); node; node = walker.nextNode())
-    nodes.push(node as Segment["node"]);
+  function collect(parent: Element, math = false) {
+    for (let node = parent.firstChild; node; node = node.nextSibling) {
+      if (node instanceof Text) { nodes.push(node); continue; }
+      if (!(node instanceof Element) || node.matches("button, svg, .reader-sr-only, [hidden]")) continue;
+      if (node.classList.contains("katex")) {
+        if (mode === "formula" || mode === "annotation") nodes.push(node);
+        else if (mode !== "legacy") {
+          const rendered = node.querySelector(".katex-html");
+          if (rendered) collect(rendered, true);
+        }
+        continue;
+      }
+      if (math ? mode === "visual" && node.classList.contains("vlist-s") : node.getAttribute("aria-hidden") === "true") continue;
+      collect(node, math);
+    }
+  }
+  collect(root);
   const segments: Segment[] = [];
   const byNode = new Map<Node, Segment>();
   let text = "";
-  for (const node of mode === "visual" ? visualOrder(nodes) : nodes) {
+  for (const node of mode === "visual" && root.querySelector(".katex-display .mtable") ? visualOrder(nodes) : nodes) {
     const source = node instanceof Text ? node.data
       : node.querySelector('annotation[encoding="application/x-tex"]')?.textContent ?? node.textContent ?? "";
     const value = node instanceof Text ? source
@@ -135,7 +130,14 @@ export function highlightAnchor(
 
 // Search text in DOM order to locate even element boundary points. The same
 // segments carry their visual offsets, so crossing columns stays on this row.
-export function selectionSpan({ domSegments }: HighlightIndex, range: Range) {
+export function selectionSpan({ domSegments, byNode }: HighlightIndex, range: Range) {
+  if (range.startContainer instanceof Text && range.endContainer instanceof Text) {
+    const from = byNode.get(range.startContainer), to = byNode.get(range.endContainer);
+    if (from && to) {
+      const a = from.start + range.startOffset, b = to.start + range.endOffset;
+      return { start: Math.min(a, b), end: Math.max(a, b) };
+    }
+  }
   let low = 0, high = domSegments.length;
   while (low < high) {
     const mid = (low + high) >>> 1;

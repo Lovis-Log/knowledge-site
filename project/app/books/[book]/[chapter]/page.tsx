@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { ReadingImageProvider, type ReadingImages } from "@/components/zoom-image";
 import { getPackedPageCatalog } from "@/content/catalog";
 import { getAllBooks, getChapter } from "@/content";
 import { ProtectedContent } from "@/content/client";
@@ -6,6 +8,9 @@ import { buildChapterOutline } from "@/lib/toc";
 import { notFound } from "next/navigation";
 import "highlight.js/styles/github.css";
 import "@/app/campus-notes.css";
+const previews: Record<string, ReadingImages> = process.env.LOVISMIND_STATIC_EXPORT === "1"
+  ? JSON.parse(readFileSync(".backend-build/reading-images.json", "utf8")) : {};
+
 export const dynamicParams = false;
 export function generateStaticParams() {
   return getAllBooks().flatMap((b) =>
@@ -22,7 +27,9 @@ export default async function Page({
   if (!entry) notFound();
   return (
     <ProtectedContent catalog={getPackedPageCatalog({ book, chapter })} recoverSessionInPage>
-      <ChapterView bookSlug={book} chapterSlug={chapter} outline={buildChapterOutline(book, entry)} />
+      <ReadingImageProvider images={previews[book + "/" + chapter] ?? {}}>
+        <ChapterView bookSlug={book} chapterSlug={chapter} outline={buildChapterOutline(book, entry)} />
+      </ReadingImageProvider>
     </ProtectedContent>
   );
 }

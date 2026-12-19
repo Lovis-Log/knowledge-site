@@ -177,12 +177,11 @@ html[data-theme="dark"] .site-header {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
-html[data-theme="dark"] .donate-methods button[aria-pressed="true"],
 html[data-theme="dark"] .donate-note button {
   color: var(--paper);
 }
 
-html[data-theme="dark"] .donate-modal {
+html[data-theme="dark"] .donate-modal::backdrop {
   background: var(--theme-overlay);
 }
 
@@ -190,20 +189,6 @@ html[data-theme="dark"] .donate-modal__panel {
   box-shadow:
     0 30px 60px rgba(0, 0, 0, 0.5),
     0 2px 6px rgba(0, 0, 0, 0.35);
-}
-
-html[data-theme="dark"] .donate-modal__pay {
-  color: var(--paper);
-}
-
-html[data-theme="dark"] .donate-modal__pay:hover {
-  background: var(--accent);
-  color: #1d1810;
-}
-
-/* A scannable payment code must stay on white paper. */
-html[data-theme="dark"] .donate-modal__qr {
-  background: #fff;
 }
 
 /* ---------- cards, paper edges and controls ---------- */

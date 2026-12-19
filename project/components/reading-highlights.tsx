@@ -168,7 +168,8 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
   const indexes = useRef(new WeakMap<HTMLElement, Map<HighlightIndexMode, HighlightIndex>>());
   const savedHighlights = state?.highlights;
   const activeElement = target?.element;
-  const activeRanges = target?.remove ? undefined : target?.ranges;
+  // Keep native touch handles and selection feedback alive while dragging.
+  const activeRanges = target?.remove || target?.touch ? undefined : target?.ranges;
   const showToolbar = typeof window !== "undefined" && target && annotations.panel?.mode !== "edit";
 
   useLayoutEffect(() => setSlots([annotationSlot.current, railAnnotationSlot.current]), [annotationSlot, railAnnotationSlot]);
@@ -202,26 +203,25 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
   useEffect(() => {
     const article = root.current;
     if (!article) return;
-    // Preload the annotation panel bundle and pre-warm DOM indexes during idle
-    // time so mobile text selection and annotation opening feel instant.
-    const warm = () => {
-      void loadAnnotationPanel().catch(() => {});
-      const views = article.querySelectorAll<HTMLElement>("[data-highlight-view]");
-      for (const el of views) {
-        if (el.offsetParent !== null) {
-          getIndex(el);
-          annotationsRef.current.warmup(el);
-          break;
-        }
-      }
+    const views = article.querySelectorAll<HTMLElement>("[data-highlight-view]");
+    const element = Array.from(views).find(view => view.offsetParent !== null);
+    if (!element) return;
+    // Give native selection and scrolling a chance to run between idle jobs.
+    const jobs = [
+      () => getIndex(element),
+      () => annotationsRef.current.warmup(element),
+      () => loadAnnotationPanel().catch(() => {}),
+    ];
+    let id: number;
+    const run = () => {
+      jobs.shift()?.();
+      if (jobs.length) schedule();
     };
-    const idleId = typeof window.requestIdleCallback === "function"
-      ? window.requestIdleCallback(warm, { timeout: 1500 })
-      : window.setTimeout(warm, 320);
-    return () => {
-      if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idleId);
-      else window.clearTimeout(idleId);
+    const schedule = () => {
+      id = window.requestIdleCallback ? window.requestIdleCallback(run, { timeout: 1500 }) : window.setTimeout(run, 160);
     };
+    schedule();
+    return () => window.cancelIdleCallback ? window.cancelIdleCallback(id) : window.clearTimeout(id);
   }, [root, revision]);
 
   useEffect(() => {
@@ -343,7 +343,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
     };
     const showTarget = (element: HTMLElement, index: HighlightIndex, mark: ReadingHighlight | null, range: Range,
       atStart: boolean, annotationRange: Range, touch = false) => {
-      const ranges = mark ? highlightRanges(index, mark) : [];
+      const ranges = mark && (!touch || painted.current.length) ? highlightRanges(index, mark) : [];
       const existing = mark && painted.current.find((item) => item.element === element &&
         (sameAnchor(item.mark, mark) || sameRanges(item.ranges, ranges)));
       const rect = visibleSelectionRect(range, atStart);
@@ -377,13 +377,12 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       const index = getIndex(element);
       const mark = highlightSelection(index, range, element.dataset.highlightView as HighlightView);
       if (!mark && !range.toString().trim()) { clear(); return; }
-      showTarget(element, index, mark, range, atStart, range, touchSelection);
+      showTarget(element, index, mark, range, atStart, range, touchSelection || matchMedia("(pointer: coarse)").matches);
     };
     let pointer: number | null = null;
     let touchSelection = false;
     let queued = 0;
     let settle = 0;
-    let warmup = 0;
     const cancelSelection = () => {
       window.clearTimeout(settle);
       cancelAnimationFrame(queued);
@@ -393,15 +392,18 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       cancelSelection();
       queued = requestAnimationFrame(() => {
         queued = 0;
-        if (pointer === null) selected();
+        if (pointer === null || touchSelection) selected();
       });
     };
     const schedule = () => {
       // Keyboard selections and touch handles get a short quiet interval before anchoring.
-      if (pointer !== null || queued) return;
+      if (pointer !== null && !touchSelection) return;
       cancelSelection();
       const coarse = touchSelection || matchMedia("(pointer: coarse)").matches;
-      settle = window.setTimeout(queueSelection, coarse ? 20 : 65);
+      // Some mobile browsers hand long presses to the native selection UI
+      // without sending pointerup. A stable selection must still get actions.
+      if (coarse && targetRef.current?.touch && !targetRef.current.remove && !toolbar.current?.contains(document.activeElement)) clear();
+      settle = window.setTimeout(queueSelection, coarse ? 30 : 65);
     };
     const clickMark = (event: MouseEvent) => {
       if (mathFinished || window.getSelection()?.isCollapsed === false || !(event.target instanceof Element) ||
@@ -467,15 +469,6 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       if (event.isPrimary && event.button === 0 && article.contains(event.target as Node)) {
         pointer = event.pointerId;
         touchSelection = event.pointerType === "touch";
-        // Prepare the chapter index during a long press. A tap or swipe
-        // cancels the work before we walk the article.
-        if (touchSelection) {
-          const element = viewFor(event.target as Node);
-          if (element && !indexes.current.get(element)?.has("visual"))
-            warmup = window.setTimeout(() => {
-              if (pointer === event.pointerId && element.isConnected) getIndex(element);
-            }, 180);
-        }
         const formula = event.pointerType === "mouse" && event.target instanceof Element
           ? event.target.closest(".katex-display .katex-html")
           : null;
@@ -501,7 +494,6 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
     };
     const onPointerUp = (event: PointerEvent) => {
       if (event.pointerId !== pointer) return;
-      window.clearTimeout(warmup);
       pointer = null;
       cancelAnimationFrame(mathFrame);
       clearMathPreview();
@@ -519,7 +511,6 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       showTarget(selection.element, selection.index, selection.mark, range, selection.atStart, annotationRange);
     };
     const onBlur = () => {
-      window.clearTimeout(warmup);
       pointer = null;
       drag = undefined;
       cancelSelection();
@@ -528,7 +519,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
     };
     let frame = 0;
     const reposition = () => {
-      if (frame) return;
+      if (frame || !targetRef.current) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
         setTarget((value) => {
@@ -542,6 +533,8 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       });
     };
     document.addEventListener("selectionchange", schedule);
+    window.visualViewport?.addEventListener("resize", reposition);
+    window.visualViewport?.addEventListener("scroll", reposition);
     document.addEventListener("pointermove", onPointerMove, { capture: true, passive: true });
     document.addEventListener("pointerup", onPointerUp, true);
     document.addEventListener("pointercancel", onPointerUp, true);
@@ -570,7 +563,8 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
     content.observe(article, { childList: true, characterData: true, subtree: true });
     return () => {
       document.removeEventListener("selectionchange", schedule);
-      window.clearTimeout(warmup);
+      window.visualViewport?.removeEventListener("resize", reposition);
+      window.visualViewport?.removeEventListener("scroll", reposition);
       document.removeEventListener("pointermove", onPointerMove, true);
       document.removeEventListener("pointerup", onPointerUp, true);
       document.removeEventListener("pointercancel", onPointerUp, true);

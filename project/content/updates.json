@@ -1,6 +1,27 @@
 [
   {
     "date": "2026-12-19",
+    "version": "1.14.3",
+    "features": [
+      {
+        "zh": "首页和书库优先加载眼前的图片。正文长图按屏幕高度缩放，点图放大，原图链接可在预览中打开。",
+        "en": "The home page and library prioritize visible images. Tall illustrations fit the screen. Tap to zoom and open the source link from the viewer."
+      },
+      {
+        "zh": "手机选词保留系统选择手柄。打开「支持本站」即可看到微信和支付宝收款码，下方可捎信。",
+        "en": "Text selection on phones keeps the native handles. Support this site now shows both payment codes, with an optional note below."
+      }
+    ],
+    "content": [
+      {
+        "title": "CMU AI Agents 中英文讲义去除正文时间链接 / Removed inline timestamp links from the CMU AI Agents notes in both languages",
+        "href": "/books/cmu-ai-agents/",
+        "kind": "更新 / Updated"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-19",
     "version": "1.14.2",
     "features": [],
     "content": [

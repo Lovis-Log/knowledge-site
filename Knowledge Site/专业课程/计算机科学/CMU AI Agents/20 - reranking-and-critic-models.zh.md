@@ -36,16 +36,16 @@ sources:
 
 | 时间 | 内容 |
 | --- | --- |
-| [0:00](https://www.youtube.com/watch?v=0ju3yJP47JM&t=0s) | 定位：轨迹级搜索与重排（对比下一讲的单轨迹内部搜索） |
-| [0:55](https://www.youtube.com/watch?v=0ju3yJP47JM&t=55s) | 重复并行采样：多环境副本批处理、softmax 温度与近年 RL 模型固定 $T = 1.0$ |
-| [4:48](https://www.youtube.com/watch?v=0ju3yJP47JM&t=288s) | 用 $\text{pass}@k$ 度量候选池覆盖率、概率公式及其三项实用价值 |
-| [11:40](https://www.youtube.com/watch?v=0ju3yJP47JM&t=700s) | 覆盖率与选择准确率的鸿沟：Codex（2021）与 Large Language Monkeys |
-| [13:10](https://www.youtube.com/watch?v=0ju3yJP47JM&t=790s) | 候选选择：精确验证器、生成测试（CodeT）、微调评判器（SWE-Gym）与 Best-of-$N$ |
-| [18:42](https://www.youtube.com/watch?v=0ju3yJP47JM&t=1122s) | 自洽性与最小贝叶斯风险（MBR）：从推理路径到程序执行聚类 |
-| [21:31](https://www.youtube.com/watch?v=0ju3yJP47JM&t=1291s) | 不完美评判器的代价：真阳性率 $Q$ 与假阳性率 $R$ 如何拉低 Best-of-$N$ |
-| [23:34](https://www.youtube.com/watch?v=0ju3yJP47JM&t=1414s) | 迭代轨迹精修（Reflexion、Self-Debugging、Self-Refine）、翻转误差与 oracle 拆解诊断 |
-| [30:51](https://www.youtube.com/watch?v=0ju3yJP47JM&t=1851s) | 广度加深度：Parallel-Distill-Refine（PDR）、结构化轨迹摘要与递归锦标赛投票（RTV） |
-| [41:41](https://www.youtube.com/watch?v=0ju3yJP47JM&t=2501s) | Harness 自动优化（Meta-Harness）与 harness—权重交替联合优化 |
+| 0:00 | 定位：轨迹级搜索与重排（对比下一讲的单轨迹内部搜索） |
+| 0:55 | 重复并行采样：多环境副本批处理、softmax 温度与近年 RL 模型固定 $T = 1.0$ |
+| 4:48 | 用 $\text{pass}@k$ 度量候选池覆盖率、概率公式及其三项实用价值 |
+| 11:40 | 覆盖率与选择准确率的鸿沟：Codex（2021）与 Large Language Monkeys |
+| 13:10 | 候选选择：精确验证器、生成测试（CodeT）、微调评判器（SWE-Gym）与 Best-of-$N$ |
+| 18:42 | 自洽性与最小贝叶斯风险（MBR）：从推理路径到程序执行聚类 |
+| 21:31 | 不完美评判器的代价：真阳性率 $Q$ 与假阳性率 $R$ 如何拉低 Best-of-$N$ |
+| 23:34 | 迭代轨迹精修（Reflexion、Self-Debugging、Self-Refine）、翻转误差与 oracle 拆解诊断 |
+| 30:51 | 广度加深度：Parallel-Distill-Refine（PDR）、结构化轨迹摘要与递归锦标赛投票（RTV） |
+| 41:41 | Harness 自动优化（Meta-Harness）与 harness—权重交替联合优化 |
 
 ## 并行采样与覆盖率
 

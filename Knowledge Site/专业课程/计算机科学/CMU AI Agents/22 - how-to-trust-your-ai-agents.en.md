@@ -36,16 +36,16 @@ The central thesis of the lecture is stark: **generation has become extremely ch
 
 | Time | Topic |
 | --- | --- |
-| [0:00](https://www.youtube.com/watch?v=Npwta2MZFEk&t=0s) | Speaker intro, classroom poll (line-by-line review vs. YOLO mode), and the cheap-generation / expensive-verification gap |
-| [5:19](https://www.youtube.com/watch?v=Npwta2MZFEk&t=319s) | From the demo era (SHRDLU, ELIZA) to static human-labeled benchmarks (MNIST, ImageNet, GLUE) and accelerating saturation |
-| [13:32](https://www.youtube.com/watch?v=Npwta2MZFEk&t=812s) | WebShop: realistic e-commerce navigation with hidden-attribute matching as a scalable reward proxy |
-| [18:14](https://www.youtube.com/watch?v=Npwta2MZFEk&t=1094s) | SWE-bench: sourcing both tasks and unit-test verifiers from real GitHub data, and its non-interactive gap |
-| [22:40](https://www.youtube.com/watch?v=Npwta2MZFEk&t=1360s) | $\tau$-bench (Tool-Agent-User): LLM user simulators, deterministic database checks, and the $\text{pass}^k$ reliability metric |
-| [31:14](https://www.youtube.com/watch?v=Npwta2MZFEk&t=1874s) | The long-horizon verification bottleneck: days-to-weeks trajectories and subtle errors outrunning human review |
-| [33:38](https://www.youtube.com/watch?v=Npwta2MZFEk&t=2018s) | Pillar 1 (Reliability): continuous evals, $\text{pass}^k$, large-scale simulation, and full-trajectory scoring |
-| [42:31](https://www.youtube.com/watch?v=Npwta2MZFEk&t=2551s) | Pillar 2 (Calibrated Trust): verifiable evidence, targeted review pointers, and graduated autonomy rungs |
-| [48:19](https://www.youtube.com/watch?v=Npwta2MZFEk&t=2899s) | Q&A: measuring trust with humans, judging open-ended long tasks, and user-simulator fidelity and personas |
-| [1:01:56](https://www.youtube.com/watch?v=Npwta2MZFEk&t=3716s) | Q&A: scaling simulation cost, sparse robotics/VLA verification, scarce human attention, and multi-axis benchmarks |
+| 0:00 | Speaker intro, classroom poll (line-by-line review vs. YOLO mode), and the cheap-generation / expensive-verification gap |
+| 5:19 | From the demo era (SHRDLU, ELIZA) to static human-labeled benchmarks (MNIST, ImageNet, GLUE) and accelerating saturation |
+| 13:32 | WebShop: realistic e-commerce navigation with hidden-attribute matching as a scalable reward proxy |
+| 18:14 | SWE-bench: sourcing both tasks and unit-test verifiers from real GitHub data, and its non-interactive gap |
+| 22:40 | $\tau$-bench (Tool-Agent-User): LLM user simulators, deterministic database checks, and the $\text{pass}^k$ reliability metric |
+| 31:14 | The long-horizon verification bottleneck: days-to-weeks trajectories and subtle errors outrunning human review |
+| 33:38 | Pillar 1 (Reliability): continuous evals, $\text{pass}^k$, large-scale simulation, and full-trajectory scoring |
+| 42:31 | Pillar 2 (Calibrated Trust): verifiable evidence, targeted review pointers, and graduated autonomy rungs |
+| 48:19 | Q&A: measuring trust with humans, judging open-ended long tasks, and user-simulator fidelity and personas |
+| 1:01:56 | Q&A: scaling simulation cost, sparse robotics/VLA verification, scarce human attention, and multi-axis benchmarks |
 
 ## The verification ladder: from demos to interactive agents
 

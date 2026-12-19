@@ -36,16 +36,16 @@ sources:
 
 | 时间 | 内容 |
 | --- | --- |
-| [0:00](https://www.youtube.com/watch?v=Npwta2MZFEk&t=0s) | 讲者介绍、课堂投票（逐行审查 vs. YOLO 模式）与「生成廉价、验证昂贵」的核心矛盾 |
-| [5:19](https://www.youtube.com/watch?v=Npwta2MZFEk&t=319s) | 从演示时代（SHRDLU、ELIZA）到静态人工标注基准（MNIST、ImageNet、GLUE）及加速饱和 |
-| [13:32](https://www.youtube.com/watch?v=Npwta2MZFEk&t=812s) | WebShop：超百万亚马逊商品的仿真购物环境，用隐藏属性匹配作为可扩展奖励代理 |
-| [18:14](https://www.youtube.com/watch?v=Npwta2MZFEk&t=1094s) | SWE-bench：任务与单元测试验证都来自真实 GitHub，以及非交互单轮设定的局限 |
-| [22:40](https://www.youtube.com/watch?v=Npwta2MZFEk&t=1360s) | $\tau$-bench（Tool-Agent-User）：LLM 用户模拟器、确定性数据库状态检查与 $\text{pass}^k$ 可靠性指标 |
-| [31:14](https://www.youtube.com/watch?v=Npwta2MZFEk&t=1874s) | 长视野验证危机：运行数天乃至数周的轨迹与极其隐蔽的错误击穿人类审查带宽 |
-| [33:38](https://www.youtube.com/watch?v=Npwta2MZFEk&t=2018s) | 支柱一（可靠性）：持续更新评测、把 $\text{pass}^k$ 当一等公民、大规模仿真测试与全轨迹评分 |
-| [42:31](https://www.youtube.com/watch?v=Npwta2MZFEk&t=2551s) | 支柱二（校准信任）：可核查证据、精准审查指针与分级渐进自治阶梯 |
-| [48:19](https://www.youtube.com/watch?v=Npwta2MZFEk&t=2899s) | 问答：如何度量信任本身、开放式长任务的判断力评估，以及用户模拟器的误差与人设 |
-| [1:01:56](https://www.youtube.com/watch?v=Npwta2MZFEk&t=3716s) | 问答：百万次仿真的成本破解、机器人/VLA 稀疏输出验证、稀缺的人类注意力与多轴基准 |
+| 0:00 | 讲者介绍、课堂投票（逐行审查 vs. YOLO 模式）与「生成廉价、验证昂贵」的核心矛盾 |
+| 5:19 | 从演示时代（SHRDLU、ELIZA）到静态人工标注基准（MNIST、ImageNet、GLUE）及加速饱和 |
+| 13:32 | WebShop：超百万亚马逊商品的仿真购物环境，用隐藏属性匹配作为可扩展奖励代理 |
+| 18:14 | SWE-bench：任务与单元测试验证都来自真实 GitHub，以及非交互单轮设定的局限 |
+| 22:40 | $\tau$-bench（Tool-Agent-User）：LLM 用户模拟器、确定性数据库状态检查与 $\text{pass}^k$ 可靠性指标 |
+| 31:14 | 长视野验证危机：运行数天乃至数周的轨迹与极其隐蔽的错误击穿人类审查带宽 |
+| 33:38 | 支柱一（可靠性）：持续更新评测、把 $\text{pass}^k$ 当一等公民、大规模仿真测试与全轨迹评分 |
+| 42:31 | 支柱二（校准信任）：可核查证据、精准审查指针与分级渐进自治阶梯 |
+| 48:19 | 问答：如何度量信任本身、开放式长任务的判断力评估，以及用户模拟器的误差与人设 |
+| 1:01:56 | 问答：百万次仿真的成本破解、机器人/VLA 稀疏输出验证、稀缺的人类注意力与多轴基准 |
 
 ## 验证阶梯：从静态标注到交互式 Agent
 

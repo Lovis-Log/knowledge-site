@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import fc from "fast-check";
+import { getBook } from "../../content";
 import { getPackedPageCatalog, getPageCatalog } from "../../content/catalog";
 import { packCatalog, unpackCatalog } from "../../content/catalog-storage";
 import { LandingLibraryLink } from "../../components/landing/library-entry";
@@ -136,4 +137,20 @@ test("only dense chapters preload their available KaTeX fonts once", () => {
     assert.deepEqual(hints, count < 100 ? [] : [main, ...(useAms ? [ams] : []), ...(useSmall ? [small] : [])]);
     assert.equal(preloadChapterFonts(result, files), result);
   }));
+});
+
+test("linked illustrations open the viewer without nesting a button in a link", () => {
+  const markdown = "[![Race results](/images/graph.png)](https://example.org/source) [text](https://example.org/text)";
+  const html = renderToStaticMarkup(createElement(Markdown, { markdown, lang: "en" }));
+  assert.match(html, /<button[^>]+class="zoomable"[^>]*><img[^>]+loading="lazy"/);
+  assert.doesNotMatch(html, /<a[^>]*><button|href="https:\/\/example.org\/source"/);
+  assert.match(html, /href="https:\/\/example.org\/text"/);
+});
+
+test("CMU lecture timelines stay plain and prose carries no timestamp links", () => {
+  const book = getBook("cmu-ai-agents");
+  assert.ok(book?.chapters.length);
+  for (const chapter of book.chapters) for (const version of Object.values(chapter.versions)) {
+    assert.doesNotMatch(version.body, /\[\d+(?::\d\d){1,2}\]\(|(?:youtube\.com|youtu\.be)\/[^\s)]*[?&](?:t|start)=\d/i, chapter.slug);
+  }
 });

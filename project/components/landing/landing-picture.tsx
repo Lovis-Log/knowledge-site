@@ -1,36 +1,31 @@
 ﻿"use client";
 
-import { Fragment, useEffect, useSyncExternalStore } from "react";
+import { Fragment, useSyncExternalStore } from "react";
 import { hasMobile, screenshotUrl, variants, type Screenshot } from "@/lib/landing-assets";
 
-const warmedImages = new Map<string, HTMLImageElement>();
-const heroNames: readonly Screenshot[] = ["campus", "phone", "excerpt"];
-const storyNames: readonly Screenshot[] = ["shelf", "read", "mark", "panel"];
+const warmed = new Set<string>();
 
-function warmUrl(url: string) {
-  if (typeof window === "undefined" || typeof Image === "undefined" || warmedImages.has(url)) return;
-  const img = new Image();
-  img.decoding = "async";
-  img.src = url;
-  warmedImages.set(url, img);
-  void img.decode?.().catch(() => {});
-}
-
-export function warmLandingVariants(mode: "opposite" | "all" = "opposite") {
+export function warmLandingVariants(intent = false) {
   if (typeof window === "undefined") return;
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (!intent && (connection?.saveData || connection?.effectiveType?.includes("2g"))) return;
   const mobile = window.matchMedia?.("(max-width: 760px)").matches ?? false;
-  const { uiLang = "en", theme = "light" } = document.documentElement.dataset;
-  const lang = uiLang === "zh" ? "zh" : "en";
-  const color = theme === "dark" ? "dark" : "light";
-  const otherLang = lang === "zh" ? "en" : "zh";
-  const otherColor = color === "dark" ? "light" : "dark";
-  const targets: (typeof variants)[number][] = mode === "all"
-    ? [...variants]
-    : [`${lang}-${otherColor}`, `${otherLang}-${color}`, `${otherLang}-${otherColor}`];
-  const names = [...heroNames, ...storyNames];
-  for (const variant of targets) {
-    for (const name of names) {
-      warmUrl(screenshotUrl(name, variant, mobile && hasMobile(name)));
+  const { uiLang, theme } = document.documentElement.dataset;
+  // Preload the two possible next switches. Defer offscreen scenes until the reader approaches them.
+  for (const variant of variants) {
+    const [lang, color] = variant.split("-");
+    if ((lang === uiLang) === (color === theme)) continue;
+    for (const img of document.querySelectorAll<HTMLImageElement>("img[data-landing-picture]")) {
+      if (!intent && img.loading === "lazy" && img.getBoundingClientRect().top > innerHeight) continue;
+      const name = img.dataset.landingPicture as Screenshot;
+      const url = screenshotUrl(name, variant, mobile && hasMobile(name));
+      if (warmed.has(url)) continue;
+      const preload = new Image();
+      preload.decoding = "async";
+      preload.fetchPriority = "low";
+      preload.onerror = () => warmed.delete(url);
+      warmed.add(url);
+      preload.src = url;
     }
   }
 }
@@ -55,14 +50,6 @@ export function LandingPicture({ name, alt, width, height, priority, eager }: {
   eager?: boolean;
 }) {
   const current = useSyncExternalStore(subscribe, preference, () => "en-light");
-  useEffect(() => {
-    const mobile = window.matchMedia?.("(max-width: 760px)").matches ?? false;
-    const activeVariant = (variants as readonly string[]).includes(current)
-      ? (current as (typeof variants)[number])
-      : "en-light";
-    // Keep the currently visible asset warm in the decoded cache as well.
-    warmUrl(screenshotUrl(name, activeVariant, mobile && hasMobile(name)));
-  }, [current, name]);
   return <picture>
     {variants.map(variant => {
       const active = variant === current;
@@ -71,7 +58,7 @@ export function LandingPicture({ name, alt, width, height, priority, eager }: {
         {variant !== "en-light" && <source media={active ? "all" : "not all"} srcSet={screenshotUrl(name, variant)} />}
       </Fragment>;
     })}
-    <img src={screenshotUrl(name, "en-light")} width={width} height={height}
+    <img data-landing-picture={name} src={screenshotUrl(name, "en-light")} width={width} height={height}
       loading={priority || eager ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async"
       alt={alt?.en ?? ""} suppressHydrationWarning data-ui-alt-zh={alt?.zh} data-ui-alt-en={alt?.en} />
   </picture>;

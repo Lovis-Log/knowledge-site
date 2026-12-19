@@ -18,7 +18,7 @@ export const uiEnglish: Record<string, string> = {
   "正文字号": "Text size", "字号": "Text size", "小": "Small", "中": "Medium", "大": "Large",
   "目录显示": "Table of contents visibility", "显示": "Show", "隐藏": "Hide",
   "支持本站": "Support this site", "感谢你的支持": "Buy me a coffee",
-  "支持一下": "Support", "关闭": "Close", "打开微信扫一扫": "Scan with WeChat",
+  "关闭": "Close",
   "微信支付收款码": "WeChat Pay QR code",
   "本站笔记内容将会持续更新与完善。制作不易，如果这些内容对你有帮助，欢迎打赏支持。谢谢！":
     "I’ll keep updating and improving these notes. Creating and maintaining this site takes time and effort. If you find it useful, your support is welcome. Thank you!",

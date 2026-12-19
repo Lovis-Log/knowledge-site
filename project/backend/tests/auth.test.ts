@@ -1322,6 +1322,7 @@ test("static asset caching accelerates public and authenticated images without e
   assert.equal(publicLanding.status, 200);
   assert.equal(publicLanding.headers.get("Cache-Control"), "public, max-age=604800, stale-while-revalidate=86400");
 
+  assert.equal((await anonymous.call("/images/reading-previews/preview.webp")).status, 401);
   const protectedPath = "/images/campus-cpp-programming/sample.webp";
   assert.equal((await anonymous.call(protectedPath)).status, 401);
   const authenticatedImage = await admin.call(protectedPath);

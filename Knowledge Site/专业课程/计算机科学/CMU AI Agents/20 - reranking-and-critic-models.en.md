@@ -36,16 +36,16 @@ The recurring engineering theme is that test-time scaling is a **multi-component
 
 | Time | Topic |
 | --- | --- |
-| [0:00](https://www.youtube.com/watch?v=0ju3yJP47JM&t=0s) | Trajectory-level search vs. within-trajectory search in the next lecture |
-| [0:55](https://www.youtube.com/watch?v=0ju3yJP47JM&t=55s) | Repeated parallel sampling across environment copies, softmax temperature, and fixed $T = 1.0$ |
-| [4:48](https://www.youtube.com/watch?v=0ju3yJP47JM&t=288s) | Measuring candidate coverage with $\text{pass}@k$, its formula, and why an idealized metric is still useful |
-| [11:40](https://www.youtube.com/watch?v=0ju3yJP47JM&t=700s) | The coverage-versus-selection gap in Codex (2021) and Large Language Monkeys |
-| [13:10](https://www.youtube.com/watch?v=0ju3yJP47JM&t=790s) | Candidate selection: exact verifiers, generated tests (CodeT), fine-tuned judges (SWE-Gym), and Best-of-$N$ |
-| [18:42](https://www.youtube.com/watch?v=0ju3yJP47JM&t=1122s) | Self-consistency and Minimum Bayes Risk across reasoning traces and execution outputs |
-| [21:31](https://www.youtube.com/watch?v=0ju3yJP47JM&t=1291s) | How an imperfect verifier ($Q$ and $R$) pulls Best-of-$N$ far below $\text{pass}@k$ |
-| [23:34](https://www.youtube.com/watch?v=0ju3yJP47JM&t=1414s) | Iterative refinement (Reflexion, Self-Debugging, Self-Refine), flip errors, and oracle diagnostics |
-| [30:51](https://www.youtube.com/watch?v=0ju3yJP47JM&t=1851s) | Combining breadth and depth: Parallel-Distill-Refine (PDR), trajectory summaries, and Recursive Tournament Voting |
-| [41:41](https://www.youtube.com/watch?v=0ju3yJP47JM&t=2501s) | Automated harness optimization (Meta-Harness) and alternating weight-and-harness co-optimization |
+| 0:00 | Trajectory-level search vs. within-trajectory search in the next lecture |
+| 0:55 | Repeated parallel sampling across environment copies, softmax temperature, and fixed $T = 1.0$ |
+| 4:48 | Measuring candidate coverage with $\text{pass}@k$, its formula, and why an idealized metric is still useful |
+| 11:40 | The coverage-versus-selection gap in Codex (2021) and Large Language Monkeys |
+| 13:10 | Candidate selection: exact verifiers, generated tests (CodeT), fine-tuned judges (SWE-Gym), and Best-of-$N$ |
+| 18:42 | Self-consistency and Minimum Bayes Risk across reasoning traces and execution outputs |
+| 21:31 | How an imperfect verifier ($Q$ and $R$) pulls Best-of-$N$ far below $\text{pass}@k$ |
+| 23:34 | Iterative refinement (Reflexion, Self-Debugging, Self-Refine), flip errors, and oracle diagnostics |
+| 30:51 | Combining breadth and depth: Parallel-Distill-Refine (PDR), trajectory summaries, and Recursive Tournament Voting |
+| 41:41 | Automated harness optimization (Meta-Harness) and alternating weight-and-harness co-optimization |
 
 ## Parallel sampling and coverage
 
