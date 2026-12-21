@@ -7,7 +7,7 @@ description: "大一工科数学分析课程的课堂笔记。"
 longDescription: "整理工科数学分析第一学期的课堂内容，从集合与实数集讲到极限、连续、一元微分、定积分及其应用与反常积分，保留课堂例题、证明、作业和测验解析。原始课件与作业可从各篇开头的「来源」打开。"
 category: "campus-courses"
 studyPeriod: "大一"
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-21"
 content_type: "reference"
 groups:
   - id: "course"

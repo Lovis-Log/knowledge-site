@@ -1,5 +1,27 @@
 [
   {
+    "date": "2026-12-21",
+    "version": "1.14.4",
+    "features": [],
+    "content": [
+      {
+        "title": "C++ 新增期末复习题 1 和第一次期末考试复盘，共 15 题 / Added 15 C++ problems from the first final review set and exam",
+        "href": "/books/campus-cpp-programming/",
+        "kind": "新增 / Added"
+      },
+      {
+        "title": "基础物理第 10 章补充等值过程、摩尔热容与绝热过程方程 / Expanded Physics Chapter 10 with molar heat capacity and the equations for adiabatic processes",
+        "href": "/books/campus-basic-physics/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "工科数学分析新增第 10 次作业与解析 / Added Calculus Assignment 10 with worked solutions",
+        "href": "/books/campus-mathematical-analysis/",
+        "kind": "新增 / Added"
+      }
+    ]
+  },
+  {
     "date": "2026-12-19",
     "version": "1.14.3",
     "features": [
