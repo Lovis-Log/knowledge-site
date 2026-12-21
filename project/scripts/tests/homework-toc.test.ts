@@ -19,7 +19,7 @@ function stripTopics(markdown: string): string {
 test("math homework outlines show each topic at its original question anchor", () => {
   const book = getAllBooks().find((item) => item.slug === "campus-mathematical-analysis")!;
   const homework = book.chapters.filter((chapter) => chapter.group === "homework" && /^\d+-homework-/.test(chapter.slug));
-  assert.equal(homework.length, 9);
+  assert.equal(homework.length, 10);
   for (const chapter of homework) {
     const body = chapter.versions.zh!.body;
     const originalIds = new Set(buildToc(body, "zh").map((item) => item.id));
@@ -34,6 +34,9 @@ test("math homework outlines show each topic at its original question anchor", (
   assert.equal(buildHomeworkToc(homework[2].versions.zh!.body, "zh").length, 9);
   assert.equal(buildHomeworkToc(homework[6].versions.zh!.body, "zh").length, 15);
   assert.equal(buildHomeworkToc(homework[7].versions.zh!.body, "zh").length, 7);
+  const homework10 = homework.find((chapter) => chapter.slug === "42-homework-10");
+  assert.ok(homework10);
+  assert.equal(buildHomeworkToc(homework10.versions.zh!.body, "zh").length, 10);
   const homework9 = homework.find((chapter) => chapter.slug === "37-homework-09");
   assert.ok(homework9);
   assert.equal(buildHomeworkToc(homework9.versions.zh!.body, "zh").length, 10);
@@ -104,7 +107,7 @@ test("ordinary course outlines retain their detailed headings", () => {
 test("C++ OJ and final review outlines retain their question anchors", () => {
   const book = getAllBooks().find((item) => item.slug === "campus-cpp-programming")!;
   const homework = book.chapters.filter((chapter) => chapter.group === "homework" && /^\d+-oj-/.test(chapter.slug));
-  const counts = [6, 8, 6, 7, 6, 10, 10, 6, 6, 10];
+  const counts = [6, 8, 6, 7, 6, 10, 10, 6, 6, 10, 9, 6];
   assert.equal(homework.length, counts.length);
 
   for (const chapter of book.chapters.filter(item => item.group === "homework")) {
@@ -136,7 +139,8 @@ test("C++ OJ and final review outlines retain their question anchors", () => {
         chapter.slug + " question " + letters[questionIndex],
       );
     }
-    assert.match(body, /\*\*来源\*\*　课后作业/);
+    const source = chapter.slug === "21-oj-final-exam-01" ? "期末第一次考试" : "课后作业";
+    assert.ok(body.includes(`**来源**　${source}`), chapter.slug);
   }
 
   for (const chapter of homework) {
