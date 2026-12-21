@@ -6,7 +6,7 @@ description: 大一基础物理的课堂笔记与作业解析。
 longDescription: 十二章课堂笔记涵盖质点力学、刚体力学、机械振动、机械波、气体动理论、热力学和波动光学，附十一份作业的原题与解析。
 category: campus-courses
 coverImage: /covers/editorial-campus-basic-physics-v1.webp
-updatedAt: "2026-12-18"
+updatedAt: "2026-12-21"
 studyPeriod: 大一
 content_type: reference
 groups:
