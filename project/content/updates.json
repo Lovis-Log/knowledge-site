@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-21",
+    "version": "1.14.5",
+    "features": [],
+    "content": [
+      {
+        "title": "精修 C++ 课程和习题解析，新增算法过程图，更新期末考试复盘代码 / Revised C++ notes and solutions with step-by-step diagrams and updated final exam code",
+        "href": "/books/campus-cpp-programming/",
+        "kind": "更新 / Updated"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-21",
     "version": "1.14.4",
     "features": [],
     "content": [
