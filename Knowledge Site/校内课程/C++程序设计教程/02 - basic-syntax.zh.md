@@ -2,7 +2,7 @@
 slug: "02-basic-syntax"
 title: "基本语法"
 summary: "字符集、数据类型、表达式、运算符与输入输出。"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-21"
 content_type: "reference"
 group: "course"
 displayNumber: "2"
@@ -235,8 +235,7 @@ C++ 语言处理的数据是有类型的。不同类型的数据占据的存储�
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     cout << "int 型字节数：" << sizeof(int) << endl;
     cout << "long 型字节数：" << sizeof(long) << endl;
     cout << "short 型字节数：" << sizeof(short) << endl;
@@ -311,13 +310,12 @@ bool 型字节数：1
 #include <iostream>
 using namespace std;
 
-int main()
-{
-    int year = 2024;              // 用十进制数初始化整型变量
-    short month = 012;            // 用八进制数初始化整型变量
-    short day = 0X12;             // 用十六进制数初始化整型变量
-    short week = 0b1011;          // 用二进制数初始化整型变量
-    unsigned long long id = 440104200812265039UL; // 无符号长整数初始化变量
+int main() {
+    int year = 2024;                               // 用十进制数初始化整型变量
+    short month = 012;                             // 用八进制数初始化整型变量
+    short day = 0X12;                              // 用十六进制数初始化整型变量
+    short week = 0b1011;                           // 用二进制数初始化整型变量
+    unsigned long long id = 440104200812265039UL;  // 无符号长整数初始化变量
     cout << "year = " << year << endl;
     cout << "month = " << month << endl;
     cout << "day = " << day << endl;
@@ -403,8 +401,7 @@ e-7        // 没有尾数
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     float pi = 31415926789.0f;
     float pi1 = 3.141599f;
     double PI = 31415926789.0;
@@ -466,9 +463,9 @@ C++ 中的字符型主要用于表示单个字符，如字母、数字或符号�
 `char` 是最基本的字符型，通常用于存储单个字符。`char` 类型以整数形式存储字符的 ASCII 码，通常占 1 个字节（8 位）。例如：
 
 ```cpp
-char ch = 'A';    // 定义字符变量，并初始化为 'A'
-char ch2 = 66;    // 用 ASCII 码为 66 的字符初始化 ch2，即 'B'
-char ch3 = '9';   // 定义字符变量，并初始化为字符 '9'
+char ch = 'A';   // 定义字符变量，并初始化为 'A'
+char ch2 = 66;   // 用 ASCII 码为 66 的字符初始化 ch2，即 'B'
+char ch3 = '9';  // 定义字符变量，并初始化为字符 '9'
 ```
 
 字符 `'A'` 的 ASCII 码是 65，`'B'` 是 66，`'9'` 是 57。`char` 在内存中存的是这些整数编码，所以字符可以和整数互相转换。
@@ -517,8 +514,7 @@ char ch3 = '9';   // 定义字符变量，并初始化为字符 '9'
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     char letter = 'A';
     cout << letter << endl;
     cout << "Hello*China!\n";
@@ -570,14 +566,14 @@ D. `'\101'`
 宽字符类型用于存储宽字符集（如 Unicode）中的字符。`wchar_t` 的大小依赖编译器和平台：在 Windows 上通常为 16 位，用于存储 UTF-16 编码的字符；在大多数 Unix/Linux 系统上为 32 位，用于存储 UTF-32 编码的字符。它的字面量加前缀 `L`：
 
 ```cpp
-wchar_t wc = L'中';   // Windows 下内存中存 2 字节 UTF-16 码
+wchar_t wc = L'中';  // Windows 下内存中存 2 字节 UTF-16 码
 ```
 
 C++11 引入了 `char16_t` 和 `char32_t`，分别用于存储 UTF-16 和 UTF-32 编码的字符：
 
 ```cpp
-char16_t utf16 = u'字';   // 前缀 u，内存中存 2 字节 UTF-16 码
-char32_t utf32 = U'符';   // 前缀 U，内存中存 4 字节 UTF-32 码
+char16_t utf16 = u'字';  // 前缀 u，内存中存 2 字节 UTF-16 码
+char32_t utf32 = U'符';  // 前缀 U，内存中存 4 字节 UTF-32 码
 ```
 
 `char16_t` 占 2 个字节，`char32_t` 占 4 个字节。宽字符的输入输出需要用宽流 `wcout`、`wcin`，并涉及本地化设置，本课程不展开。
@@ -594,8 +590,7 @@ char32_t utf32 = U'符';   // 前缀 U，内存中存 4 字节 UTF-32 码
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     bool b;
     b = false;
     cout << "b = " << b << endl;
@@ -639,8 +634,7 @@ cin >> a >> s;
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     long long code;
     int age;
     char gender;
@@ -667,10 +661,10 @@ int main()
 `auto` 允许编译器根据初始化表达式自动推断变量的类型，从而避免显式写出类型名称：
 
 ```cpp
-auto x = 42;        // 推断 x 的类型是 int
-auto y = 3.14;      // 推断 y 的类型是 double
-auto z = 'a';       // 推断 z 的类型是 char
-auto str = "hello"; // 推断 str 的类型是 const char*
+auto x = 42;         // 推断 x 的类型是 int
+auto y = 3.14;       // 推断 y 的类型是 double
+auto z = 'a';        // 推断 z 的类型是 char
+auto str = "hello";  // 推断 str 的类型是 const char*
 ```
 
 使用 `auto` 声明的变量必须在声明时初始化，因为编译器需要根据初始化表达式推断类型；`auto x;` 无法推断，不合法。
@@ -785,8 +779,7 @@ C++ 的运算符种类很多，按功能可以分成以下几类：
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     unsigned int gdp2022 = 0xffffff11;
     unsigned int temp = 0xff;
     unsigned int sum = gdp2022 + temp;
@@ -839,7 +832,7 @@ gdp2022 + gdp2023 = 1.26064e+14
 
 ```cpp
 i++;
-++i;    // 两者都使 i 增加 1
+++i;  // 两者都使 i 增加 1
 ```
 
 但当它们作为表达式右值参与其他运算时，区别就出现了：
@@ -853,8 +846,7 @@ i++;
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int count1 = 0, count2 = 5;
     int total = 0;
     total = count1++ + count2++;
@@ -916,19 +908,18 @@ A. 1　B. 2　C. 3　D. 4
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int a;
     char c;
     double x;
-    a = 2.0 / 4;      // 把 0.5 转换成整型数赋给整型变量 a
-    x = 2.0 / 4;      // 把 0.5 赋给浮点型变量 x
+    a = 2.0 / 4;  // 把 0.5 转换成整型数赋给整型变量 a
+    x = 2.0 / 4;  // 把 0.5 赋给浮点型变量 x
     cout << a << '\t' << x << endl;
 
-    a = 3 + 'A';      // 把 68 赋给整型变量 a
-    c = 3 + 'A';      // 把 68 转换为字符 'D'，赋给字符变量 c
+    a = 3 + 'A';              // 把 68 赋给整型变量 a
+    c = 3 + 'A';              // 把 68 转换为字符 'D'，赋给字符变量 c
     cout << a << '\t' << c << endl;
-    cout << 3 + 'A' << endl;   // 表达式值为整型
+    cout << 3 + 'A' << endl;  // 表达式值为整型
 }
 ```
 
@@ -1006,8 +997,7 @@ a <= x && x <= b
 
 ```cpp
 int excellent = 0;
-excellent = int(score1 >= 85) + int(score2 >= 85) + int(score3 >= 85)
-          + int(score4 >= 85) + int(score5 >= 85);
+excellent = int(score1 >= 85) + int(score2 >= 85) + int(score3 >= 85) + int(score4 >= 85) + int(score5 >= 85);
 ```
 
 每个 `score >= 85` 得到 `true` 或 `false`，转换成 `int` 后就是 1 或 0，相加即符合条件的个数。
@@ -1034,8 +1024,7 @@ fabs(x - y) < 1e-5
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int n1 = 1, n2 = 2, n3;
     n3 = n1;
     cout << "n1 = " << n1 << '\x20' << "n2 = " << n2 << '\x20' << "n3 = " << n3 << endl;
@@ -1107,14 +1096,15 @@ x++ && y++;
 
 > **易错点**　**补充说明**　内建 `&&` 在左侧为假时跳过右侧，内建 `||` 在左侧为真时跳过右侧。`&` 和 `|` 都会求值两侧。把 `p != nullptr && p->x > 0` 中的 `&&` 换成 `&`，就会失去空指针保护。
 
+![短路求值：E1 为假时 && 直接得 false 并跳过 E2，E1 为真时 || 直接得 true 并跳过 E2；例中 x++ && y++ 使 x 变为 1、y 仍为 0](/images/cpp-course-rework/02-short-circuit-evaluation.webp)
+
 **例 2.11** 逻辑运算示例。
 
 ```cpp
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int n1 = 0, n2 = 0, n3 = 0;
     bool r1, r2, r3;
     r1 = n1++ && n2++;
@@ -1158,8 +1148,7 @@ r3 = 1 n1 = 1 n2= 0 n3= 0
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int x, y, z, f;
     x = y = z = 1;
     f = --x || y-- && z++;
@@ -1202,13 +1191,13 @@ b = a + 5;
 赋值表达式本身也有值，它的值就是赋进去的值。因此赋值可以连续进行：
 
 ```cpp
-a = b = 10;      // 等价于 a = (b = 10)
+a = b = 10;  // 等价于 a = (b = 10)
 ```
 
 赋值运算符 `=` 是右结合的，先算 `b = 10`，这个子表达式的值为 10，再赋给 `a`。由于赋值表达式的结果仍然可以放在赋值号左边，下面的写法也合法：
 
 ```cpp
-(a = b) = 50;    // 先把 b 的值赋给 a，再把 50 赋给 a
+(a = b) = 50;  // 先把 b 的值赋给 a，再把 50 赋给 a
 ```
 
 但 `z + 2 = x = a;` 是错误的，因为 `z + 2` 不是可以修改的变量（不是左值）。
@@ -1231,8 +1220,7 @@ C++ 还有一批复合赋值运算符，用于简化代码：
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int a, b;
     a = b = 10;
     cout << a << '\t' << b << endl;
@@ -1277,8 +1265,8 @@ int main()
 条件运算符是右结合的，所以嵌套的条件表达式从右向左结合。例如：
 
 ```cpp
-max = a > b ? a : b;                  // 求 a、b 中的较大值
-sig = a > 0 ? 1 : (a < 0 ? -1 : 0);   // 求 a 的符号
+max = a > b ? a : b;                             // 求 a、b 中的较大值
+sig = a > 0 ? 1 : (a < 0 ? -1 : 0);              // 求 a 的符号
 ch = (ch >= 'A' && ch <= 'Z') ? (ch + 32) : ch;  // 大写字母转小写
 ```
 
@@ -1290,10 +1278,9 @@ ch = (ch >= 'A' && ch <= 'Z') ? (ch + 32) : ch;  // 大写字母转小写
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int n1 = 10, n2 = 20, max1;
-    max1 = n1 >= n2 ? n1++ : n2++;   // 求 n1 和 n2 中较大的，并将较大的那个自增
+    max1 = n1 >= n2 ? n1++ : n2++;  // 求 n1 和 n2 中较大的，并将较大的那个自增
     cout << "n1=" << n1 << "  n2=" << n2 << endl;
     cout << "max1: " << max1 << endl;
 
@@ -1331,13 +1318,11 @@ max: 65
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     double a, b;
     cout << "Input 2 reals please:\n";
     cin >> a >> b;
-    cout << a << " + |" << b << "| = "
-         << (b >= 0 ? a + b : a - b) << endl;
+    cout << a << " + |" << b << "| = " << (b >= 0 ? a + b : a - b) << endl;
 }
 ```
 
@@ -1410,8 +1395,8 @@ cout << a > b ? a : b;  // 错误
 `<<` 的优先级高于 `=` 和 `?:`。`cout << a = b` 被解析成 `(cout << a) = b`，而 `(cout << a)` 是流对象，不能作为赋值号左边被修改；`cout << a > b ? a : b` 被解析成 `((cout << a) > b) ? a : b`，同样不符合原意。可以通过添加括号改变优先级：
 
 ```cpp
-cout << (a = b);         // 正确：先赋值，再输出赋值表达式的值
-cout << (a > b ? a : b); // 正确：先算条件表达式，再输出
+cout << (a = b);          // 正确：先赋值，再输出赋值表达式的值
+cout << (a > b ? a : b);  // 正确：先算条件表达式，再输出
 ```
 
 #### 常用输出格式控制符
@@ -1440,23 +1425,28 @@ I/O 流提供了一批数据输出格式控制符，它们作为独立的输出�
 
 ```cpp
 #include <iostream>
-#include <iomanip>   // 包含格式输出控制符
+#include <iomanip>  // 包含格式输出控制符
 using namespace std;
 
-int main()
-{
+int main() {
     int a, b, s;
     cout.setf(ios::showbase);  // 设置输出显示基数符
 
-    a = 01137;  b = 023362;  s = a + b;   // 计算两个八进制数的和
+    a = 01137;
+    b = 023362;
+    s = a + b;  // 计算两个八进制数的和
     cout << "八进制数: ";
     cout << oct << a << " + " << b << " = " << s << endl;
 
-    a = 239;  b = 5618;  s = a + b;       // 计算两个十进制数的和
+    a = 239;
+    b = 5618;
+    s = a + b;  // 计算两个十进制数的和
     cout << "十进制数: ";
     cout << dec << a << " + " << b << " = " << s << endl;
 
-    a = 0x1a3e;  b = 0x4bf;  s = a + b;   // 计算两个十六进制数的和
+    a = 0x1a3e;
+    b = 0x4bf;
+    s = a + b;  // 计算两个十六进制数的和
     cout << "十六进制数: ";
     cout << hex << a << " + " << b << " = " << s << endl;
 
@@ -1499,8 +1489,7 @@ C++ 标准库的 `<bitset>` 可以把一个整数按固定长度的二进制位�
 #include <bitset>
 using namespace std;
 
-int main()
-{
+int main() {
     int num = 65;
     cout << "二进制表示: " << bitset<8>(num) << endl;
     cout << "二进制表示: " << bitset<32>(num) << endl;
@@ -1527,8 +1516,7 @@ int main()
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int a = 1, b = 2;
     bool x, y;
     cout << (a++) + (++b) << endl;
@@ -1564,8 +1552,7 @@ int main()
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int n1 = 'a';
     unsigned short n2 = 0xffff;
     int n3 = n2;
@@ -1607,8 +1594,7 @@ f	1	65535	1
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     double total1, total2, total3;
     double moral, intellectual, physical, ability;
 
@@ -1630,13 +1616,13 @@ int main()
     total3 >= 90 ? (cout << "优秀\n") : (total3 >= 80 ? (cout << "良好\n") : (cout << "一般\n"));
 
     cout << "总分从高到低的顺序为：";
-    total1 >= total2 ?
-        (total2 >= total3 ? (cout << total1 << '\t' << total2 << '\t' << total3 << endl) :
-         (total1 >= total3 ? (cout << total1 << '\t' << total3 << '\t' << total2 << endl) :
-          (cout << total3 << '\t' << total1 << '\t' << total2 << endl))) :
-        (total2 <= total3 ? (cout << total3 << '\t' << total2 << '\t' << total1 << endl) :
-         (total1 <= total3 ? (cout << total2 << '\t' << total3 << '\t' << total1 << endl) :
-          (cout << total2 << '\t' << total1 << '\t' << total3 << endl)));
+    total1 >= total2
+        ? (total2 >= total3 ? (cout << total1 << '\t' << total2 << '\t' << total3 << endl)
+                            : (total1 >= total3 ? (cout << total1 << '\t' << total3 << '\t' << total2 << endl)
+                                                : (cout << total3 << '\t' << total1 << '\t' << total2 << endl)))
+        : (total2 <= total3 ? (cout << total3 << '\t' << total2 << '\t' << total1 << endl)
+                            : (total1 <= total3 ? (cout << total2 << '\t' << total3 << '\t' << total1 << endl)
+                                                : (cout << total2 << '\t' << total1 << '\t' << total3 << endl)));
 }
 ```
 

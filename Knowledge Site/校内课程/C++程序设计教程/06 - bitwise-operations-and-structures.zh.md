@@ -2,7 +2,7 @@
 slug: "06-bitwise-operations-and-structures"
 title: "位运算与结构"
 summary: "位运算、集合的位串表示、结构体与链表，附完整代码与综合例题。"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-21"
 content_type: "reference"
 group: "course"
 displayNumber: "6"
@@ -125,8 +125,8 @@ value << shift
 `value` 是要操作的整数，`shift` 是移动的位数。每左移一位，相当于把原数乘以 2（只要结果不溢出）；左移 2 位相当于乘以 4。例如 `27 << 2` 等于 `27 * 4 = 108`。
 
 ```cpp
-x = x << 2;   // 把 x 左移 2 位
-y <<= 2;      // 等价于 y = y << 2
+x = x << 2;  // 把 x 左移 2 位
+y <<= 2;     // 等价于 y = y << 2
 ```
 
 左移后右边空出的位补 0。需要记住两个边界：
@@ -147,7 +147,7 @@ value >> shift
 
 ```cpp
 int q = 43;
-q = q >> 2;    // 43 / 4 取整，得 10
+q = q >> 2;  // 43 / 4 取整，得 10
 ```
 
 对正数，右移 `k` 位相当于除以 $2^k$ 后向下取整；对负数，算术右移也趋向负无穷，C++20 起这一行为由标准保证，旧标准下则由实现决定。
@@ -159,11 +159,11 @@ q = q >> 2;    // 43 / 4 取整，得 10
 5 个位运算复合赋值运算符与其他复合赋值运算符形式一致。若有 `int a, b;`，则：
 
 ```cpp
-a &= b;    // 等价于 a = a & b
-a |= b;    // 等价于 a = a | b
-a ^= b;    // 等价于 a = a ^ b
-a <<= b;   // 等价于 a = a << b
-a >>= b;   // 等价于 a = a >> b
+a &= b;   // 等价于 a = a & b
+a |= b;   // 等价于 a = a | b
+a ^= b;   // 等价于 a = a ^ b
+a <<= b;  // 等价于 a = a << b
+a >>= b;  // 等价于 a = a >> b
 ```
 
 复合赋值只写一次左操作数，避免 `a = a & b` 里重复书写和可能的副作用；但优先级仍然是赋值类最低，右边先算完再写回。
@@ -194,7 +194,7 @@ if ((a & 2) == 2)    // 正确：先取次低位，再与 2 比较
 掩码是一个“某些位为 1、其他位为 0”的特殊值。把数据与掩码做 `&`，就能只保留掩码为 1 的那些位，或者检查某一位是否为 1。
 
 ```cpp
-unsigned bitMask = 1u << 31;    // 只有最高位为 1
+unsigned bitMask = 1u << 31;  // 只有最高位为 1
 cout << (value & bitMask ? '1' : '0');
 ```
 
@@ -203,10 +203,10 @@ cout << (value & bitMask ? '1' : '0');
 **补充示例**　下面演示对 `unsigned int x` 的第 `k` 位执行置位、清位、翻转和读取。`k` 从 0 起算，且需小于 `unsigned int` 的位宽。
 
 ```cpp
-x |=  (1u << k);            // 第 k 位置 1
-x &= ~(1u << k);            // 第 k 位清 0
-x ^=  (1u << k);            // 第 k 位翻转
-bool on = ((x >> k) & 1u) != 0;   // 读第 k 位
+x |= (1u << k);                  // 第 k 位置 1
+x &= ~(1u << k);                 // 第 k 位清 0
+x ^= (1u << k);                  // 第 k 位翻转
+bool on = ((x >> k) & 1u) != 0;  // 读第 k 位
 ```
 
 清位时，`~(1u << k)` 的第 `k` 位为 0，其余位为 1。若误写成逻辑非 `!(1u << k)`，掩码会变成 `false`，`x &= 0` 会清空全部位。
@@ -219,10 +219,9 @@ bool on = ((x >> k) & 1u) != 0;   // 读第 k 位
 #include <iostream>
 using namespace std;
 
-void bitDisplay(unsigned int number);   // 函数声明
+void bitDisplay(unsigned int number);  // 函数声明
 
-int main()
-{
+int main() {
     unsigned int number;
     cout << "Enter an unsigned integer: ";
     cin >> number;
@@ -231,16 +230,15 @@ int main()
     cout << endl;
 }
 
-void bitDisplay(unsigned value)
-{
+void bitDisplay(unsigned value) {
     unsigned c;
-    unsigned bitMask = 1u << 31;        // 掩码，最高位置 1
+    unsigned bitMask = 1u << 31;  // 掩码，最高位置 1
     cout << value << '=';
-    for (c = 1; c <= 32; c++)
-    {
-        cout << (value & bitMask ? '1' : '0');   // 输出 value 的最高位
-        value <<= 1;                             // value 左移 1 位
-        if (c % 8 == 0) cout << ' ';             // 每 8 位加一个空格
+    for (c = 1; c <= 32; c++) {
+        cout << (value & bitMask ? '1' : '0');  // 输出 value 的最高位
+        value <<= 1;                            // value 左移 1 位
+        if (c % 8 == 0)
+            cout << ' ';                        // 每 8 位加一个空格
     }
     cout << endl;
 }
@@ -268,31 +266,38 @@ using namespace std;
 
 void bitDisplay(unsigned value);
 
-int main()
-{
+int main() {
     unsigned n1, n2;
-    n1 = 214;   n2 = 5;
+    n1 = 214;
+    n2 = 5;
 
-    cout << n1 << "=\t";        bitDisplay(n1);
-    cout << n2 << "=\t";        bitDisplay(n2);
-    cout << n1 << '&' << n2 << "=\t";   bitDisplay(n1 & n2);
-    cout << n1 << '|' << n2 << "=\t";   bitDisplay(n1 | n2);
-    cout << n1 << '^' << n2 << "=\t";   bitDisplay(n1 ^ n2);
-    cout << n1 << "<<" << n2 << "=\t";  bitDisplay(n1 << n2);
-    cout << n1 << ">>" << n2 << "=\t";  bitDisplay(n1 >> n2);
-    cout << '~' << n1 << "=\t";         bitDisplay(~n1);
+    cout << n1 << "=\t";
+    bitDisplay(n1);
+    cout << n2 << "=\t";
+    bitDisplay(n2);
+    cout << n1 << '&' << n2 << "=\t";
+    bitDisplay(n1 & n2);
+    cout << n1 << '|' << n2 << "=\t";
+    bitDisplay(n1 | n2);
+    cout << n1 << '^' << n2 << "=\t";
+    bitDisplay(n1 ^ n2);
+    cout << n1 << "<<" << n2 << "=\t";
+    bitDisplay(n1 << n2);
+    cout << n1 << ">>" << n2 << "=\t";
+    bitDisplay(n1 >> n2);
+    cout << '~' << n1 << "=\t";
+    bitDisplay(~n1);
 }
 
-void bitDisplay(unsigned value)
-{
+void bitDisplay(unsigned value) {
     unsigned c;
     unsigned bitMask = 1u << 31;
     cout << value << '=';
-    for (c = 1; c <= 32; c++)
-    {
+    for (c = 1; c <= 32; c++) {
         cout << (value & bitMask ? '1' : '0');
         value <<= 1;
-        if (c % 8 == 0) cout << ' ';
+        if (c % 8 == 0)
+            cout << ' ';
     }
     cout << endl;
 }
@@ -328,24 +333,20 @@ void bitDisplay(unsigned value)
 #include <iostream>
 using namespace std;
 
-int countOnes(unsigned int number)
-{
+int countOnes(unsigned int number) {
     int count = 0;
-    while (number)
-    {
+    while (number) {
         count += number & 1;
         number >>= 1;
     }
     return count;
 }
 
-int main()
-{
+int main() {
     unsigned int number;
     cout << "Enter a number: ";
     cin >> number;
-    cout << "Number of 1s in binary representation: "
-         << countOnes(number) << endl;
+    cout << "Number of 1s in binary representation: " << countOnes(number) << endl;
 }
 ```
 
@@ -367,34 +368,30 @@ Number of 1s in binary representation: 5
 #include <iostream>
 using namespace std;
 
-unsigned int reverseBits(unsigned int n)
-{
+unsigned int reverseBits(unsigned int n) {
     unsigned int result = 0;
-    for (int i = 0; i < 32; i++)       // 固定处理 32 位
-    {
-        result <<= 1;                  // 为下一位腾出最低位
-        result |= (n & 1);             // 把 n 的最低位放到 result 的最低位
-        n >>= 1;                       // n 右移，准备处理下一位
+    for (int i = 0; i < 32; i++) {  // 固定处理 32 位
+        result <<= 1;               // 为下一位腾出最低位
+        result |= (n & 1);          // 把 n 的最低位放到 result 的最低位
+        n >>= 1;                    // n 右移，准备处理下一位
     }
     return result;
 }
 
-void bitDisplay(unsigned value)
-{
+void bitDisplay(unsigned value) {
     unsigned c;
     unsigned bitMask = 1u << 31;
     cout << value << '=';
-    for (c = 1; c <= 32; c++)
-    {
+    for (c = 1; c <= 32; c++) {
         cout << (value & bitMask ? '1' : '0');
         value <<= 1;
-        if (c % 8 == 0) cout << ' ';
+        if (c % 8 == 0)
+            cout << ' ';
     }
     cout << endl;
 }
 
-int main()
-{
+int main() {
     unsigned int number;
     cout << "Enter an unsigned integer: ";
     cin >> number;
@@ -429,21 +426,18 @@ Reversed binary representation: 1795162112
 using namespace std;
 
 // 加密函数，使用异或运算符
-int encrypt(int data, int key)
-{
+int encrypt(int data, int key) {
     return data ^ key;
 }
 
 // 解密函数，使用异或运算符恢复原始数据
-int decrypt(int encryptedData, int key)
-{
-    return encryptedData ^ key;   // 因为 (a ^ b) ^ b = a
+int decrypt(int encryptedData, int key) {
+    return encryptedData ^ key;  // 因为 (a ^ b) ^ b = a
 }
 
-int main()
-{
-    int originalData = 123;    // 原始数据
-    int key = 42;              // 异或密钥
+int main() {
+    int originalData = 123;  // 原始数据
+    int key = 42;            // 异或密钥
 
     int encryptedData = encrypt(originalData, key);
     cout << "Original Data: " << originalData << endl;
@@ -472,14 +466,13 @@ Decrypted Data: 123
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int a = 123, b = 456;
     cout << "Before swap: a = " << a << ", b = " << b << endl;
 
     a = a ^ b;
-    b = a ^ b;    // 此时 b 是 a 的原始值
-    a = a ^ b;    // 此时 a 是 b 的原始值
+    b = a ^ b;  // 此时 b 是 a 的原始值
+    a = a ^ b;  // 此时 a 是 b 的原始值
 
     cout << "After swap: a = " << a << ", b = " << b << endl;
 }
@@ -562,15 +555,15 @@ $$
 #include <iostream>
 using namespace std;
 
-unsigned putX(unsigned& S, unsigned x);   // 元素 x 并入集合 S
-void setPut(unsigned& S);                 // 输入集合 S 的元素
-void setDisplay(unsigned S);              // 输出集合 S 中的全部元素
-unsigned Com(unsigned A, unsigned B);     // 求并集 A ∪ B
-unsigned setInt(unsigned A, unsigned B);  // 求交集 A ∩ B
-unsigned setDiff(unsigned A, unsigned B); // 求差集 A - B
-bool Inc(unsigned A, unsigned B);         // 判蕴含 A ⊆ B
-bool In(unsigned S, unsigned x);          // 判属于 x ∈ S
-bool Null(unsigned S);                    // 判空集
+unsigned putX(unsigned &S, unsigned x);    // 元素 x 并入集合 S
+void setPut(unsigned &S);                  // 输入集合 S 的元素
+void setDisplay(unsigned S);               // 输出集合 S 中的全部元素
+unsigned Com(unsigned A, unsigned B);      // 求并集 A ∪ B
+unsigned setInt(unsigned A, unsigned B);   // 求交集 A ∩ B
+unsigned setDiff(unsigned A, unsigned B);  // 求差集 A - B
+bool Inc(unsigned A, unsigned B);          // 判蕴含 A ⊆ B
+bool In(unsigned S, unsigned x);           // 判属于 x ∈ S
+bool Null(unsigned S);                     // 判空集
 ```
 
 函数实现：
@@ -579,68 +572,57 @@ bool Null(unsigned S);                    // 判空集
 // setOperate.cpp
 #include "setH.h"
 
-void setPut(unsigned& S)          // 输入集合元素，输入 0 结束
-{
+void setPut(unsigned &S) {  // 输入集合元素，输入 0 结束
     unsigned x;
     cin >> x;
-    while (x)
-    {
+    while (x) {
         putX(S, x);
         cin >> x;
     }
 }
 
-void setDisplay(unsigned S)       // 输出集合 S 中的全部元素
-{
+void setDisplay(unsigned S) {  // 输出集合 S 中的全部元素
     unsigned c;
     unsigned bitMask = 1;
-    if (Null(S))
-    {
+    if (Null(S)) {
         cout << "{  }\n";
         return;
     }
     cout << "{ ";
-    for (c = 1; c <= 32; c++)
-    {
+    for (c = 1; c <= 32; c++) {
         if (S & bitMask)
             cout << c << ", ";
         bitMask <<= 1;
     }
-    cout << "\b\b }\n";           // 擦除最后一个逗号
+    cout << "\b\b }\n";  // 擦除最后一个逗号
 }
 
-unsigned putX(unsigned& S, unsigned x)   // 元素 x 并入集合 S
-{
+unsigned putX(unsigned &S, unsigned x) {  // 元素 x 并入集合 S
     unsigned bitMask = 1;
     bitMask <<= x - 1;
     S |= bitMask;
     return S;
 }
 
-unsigned Com(unsigned A, unsigned B)     // 求并集 A ∪ B
-{
+unsigned Com(unsigned A, unsigned B) {  // 求并集 A ∪ B
     return A | B;
 }
 
-unsigned setInt(unsigned A, unsigned B)  // 求交集 A ∩ B
-{
+unsigned setInt(unsigned A, unsigned B) {  // 求交集 A ∩ B
     return A & B;
 }
 
-unsigned setDiff(unsigned A, unsigned B) // 求差集 A - B
-{
+unsigned setDiff(unsigned A, unsigned B) {  // 求差集 A - B
     return A & (~(A & B));
 }
 
-bool Inc(unsigned A, unsigned B)         // 判蕴含 A ⊆ B
-{
+bool Inc(unsigned A, unsigned B) {  // 判蕴含 A ⊆ B
     if ((A | B) == B)
         return true;
     return false;
 }
 
-bool In(unsigned S, unsigned x)          // 判属于 x ∈ S
-{
+bool In(unsigned S, unsigned x) {  // 判属于 x ∈ S
     unsigned bitMask = 1;
     bitMask <<= x - 1;
     if (S & bitMask)
@@ -648,8 +630,7 @@ bool In(unsigned S, unsigned x)          // 判属于 x ∈ S
     return false;
 }
 
-bool Null(unsigned S)                    // 判空集
-{
+bool Null(unsigned S) {  // 判空集
     if (S == 0)
         return true;
     return false;
@@ -662,8 +643,7 @@ bool Null(unsigned S)                    // 判空集
 // main.cpp
 #include "setH.h"
 
-int main()
-{
+int main() {
     unsigned A = 0, B = 0;
     unsigned x;
 
@@ -672,17 +652,22 @@ int main()
     cout << "Input the elements of set B, 1-32, until input 0 :\n";
     setPut(B);
 
-    cout << "A = ";  setDisplay(A);
-    cout << "B = ";  setDisplay(B);
+    cout << "A = ";
+    setDisplay(A);
+    cout << "B = ";
+    setDisplay(B);
 
     cout << "Input x: ";
     cin >> x;
     cout << "Put " << x << " in A = ";
     setDisplay(putX(A, x));
 
-    cout << "A+B = ";  setDisplay(Com(A, B));
-    cout << "A*B = ";  setDisplay(setInt(A, B));
-    cout << "A-B = ";  setDisplay(setDiff(A, B));
+    cout << "A+B = ";
+    setDisplay(Com(A, B));
+    cout << "A*B = ";
+    setDisplay(setInt(A, B));
+    cout << "A-B = ";
+    setDisplay(setDiff(A, B));
 
     if (Inc(A, B))
         cout << "A <= B\n";
@@ -719,18 +704,18 @@ int main()
 #include <iostream>
 using namespace std;
 
-const unsigned N = 4;                 // 数组长度，全集为 1..128
-typedef unsigned setType[N];          // setType 是“长度为 N 的无符号整数数组”
+const unsigned N = 4;                                       // 数组长度，全集为 1..128
+typedef unsigned setType[N];                                // setType 是“长度为 N 的无符号整数数组”
 
-void setPut(setType S);               // 输入集合 S 的元素
-void setDisplay(const setType S);     // 输出集合 S 中的全部元素
-void putX(setType S, unsigned x);     // 元素 x 并入集合 S
-void Com(setType C, const setType A, const setType B);     // C = A ∪ B
-void setInt(setType C, const setType A, const setType B);  // C = A ∩ B
-void setDiff(setType C, const setType A, const setType B); // C = A - B
-bool Inc(const setType A, const setType B);                // 判蕴含
-bool In(const setType S, unsigned x);                      // 判属于
-bool Null(const setType S);                                // 判空集
+void setPut(setType S);                                     // 输入集合 S 的元素
+void setDisplay(const setType S);                           // 输出集合 S 中的全部元素
+void putX(setType S, unsigned x);                           // 元素 x 并入集合 S
+void Com(setType C, const setType A, const setType B);      // C = A ∪ B
+void setInt(setType C, const setType A, const setType B);   // C = A ∩ B
+void setDiff(setType C, const setType A, const setType B);  // C = A - B
+bool Inc(const setType A, const setType B);                 // 判蕴含
+bool In(const setType S, unsigned x);                       // 判属于
+bool Null(const setType S);                                 // 判空集
 ```
 
 函数实现：
@@ -739,78 +724,65 @@ bool Null(const setType S);                                // 判空集
 // setOperate.cpp
 #include "setH.h"
 
-void setPut(setType S)                 // 输入集合元素，输入 0 结束
-{
+void setPut(setType S) {  // 输入集合元素，输入 0 结束
     unsigned x;
     cin >> x;
-    while (x)
-    {
+    while (x) {
         putX(S, x);
         cin >> x;
     }
 }
 
-void setDisplay(const setType S)       // 输出集合 S 中的全部元素
-{
+void setDisplay(const setType S) {  // 输出集合 S 中的全部元素
     unsigned c, i;
     unsigned bitMask;
-    if (Null(S))
-    {
+    if (Null(S)) {
         cout << "{    }\n";
         return;
     }
     cout << "{ ";
-    for (i = 0; i < N; i++)            // 处理每个数组元素
-    {
-        bitMask = 1;                   // 每个元素都从最低位开始
-        for (c = 1; c <= 32; c++)      // 按位处理
-        {
+    for (i = 0; i < N; i++) {        // 处理每个数组元素
+        bitMask = 1;                 // 每个元素都从最低位开始
+        for (c = 1; c <= 32; c++) {  // 按位处理
             if (S[i] & bitMask)
                 cout << i * 32 + c << ", ";
             bitMask <<= 1;
         }
     }
-    cout << "\b\b }\n";                // 擦除最后的逗号
+    cout << "\b\b }\n";  // 擦除最后的逗号
 }
 
-void putX(setType S, unsigned x)       // 元素 x 并入集合 S
-{
+void putX(setType S, unsigned x) {  // 元素 x 并入集合 S
     unsigned bitMask = 1;
     bitMask <<= ((x - 1) % 32);
     S[(x - 1) / 32] |= bitMask;
 }
 
-void Com(setType C, const setType A, const setType B)   // C = A ∪ B
-{
+void Com(setType C, const setType A, const setType B) {  // C = A ∪ B
     for (int i = 0; i < N; i++)
         C[i] = A[i] | B[i];
 }
 
-void setInt(setType C, const setType A, const setType B) // C = A ∩ B
-{
+void setInt(setType C, const setType A, const setType B) {  // C = A ∩ B
     for (int i = 0; i < N; i++)
         C[i] = A[i] & B[i];
 }
 
-void setDiff(setType C, const setType A, const setType B) // C = A - B
-{
+void setDiff(setType C, const setType A, const setType B) {  // C = A - B
     for (int i = 0; i < N; i++)
         C[i] = A[i] & (~(A[i] & B[i]));
 }
 
-bool Inc(const setType A, const setType B)   // 判蕴含 A ⊆ B
-{
+bool Inc(const setType A, const setType B) {  // 判蕴含 A ⊆ B
     bool t = true;
-    for (int i = 0; i < N; i++)
-    {
+    for (int i = 0; i < N; i++) {
         if ((A[i] | B[i]) != B[i])
             t = false;
     }
     return t;
 }
 
-bool In(const setType S, unsigned x)         // 判属于 x ∈ S
-{
+bool In(const setType S, unsigned x) {  // 判属于 x ∈ S
     unsigned bitMask = 1;
     bitMask <<= ((x - 1) % 32);
     if (S[(x - 1) / 32] & bitMask)
@@ -818,11 +790,9 @@ bool In(const setType S, unsigned x)         // 判属于 x ∈ S
     return false;
 }
 
-bool Null(const setType S)                   // 判空集
-{
+bool Null(const setType S) {  // 判空集
     bool t = true;
-    for (int i = 0; i < N; i++)
-    {
+    for (int i = 0; i < N; i++) {
         if (S[i])
             t = false;
     }
@@ -836,20 +806,19 @@ bool Null(const setType S)                   // 判空集
 // main.cpp
 #include "setH.h"
 
-int main()
-{
-    setType A = { 0 }, B = { 0 }, C = { 0 };
+int main() {
+    setType A = {0}, B = {0}, C = {0};
     unsigned x;
 
-    cout << "Input the elements of set A, 1-" << 32 * N
-         << " , until input 0 :\n";
+    cout << "Input the elements of set A, 1-" << 32 * N << " , until input 0 :\n";
     setPut(A);
-    cout << "Input the elements of set B, 1-" << 32 * N
-         << " , until input 0 :\n";
+    cout << "Input the elements of set B, 1-" << 32 * N << " , until input 0 :\n";
     setPut(B);
 
-    cout << "A = ";  setDisplay(A);
-    cout << "B = ";  setDisplay(B);
+    cout << "A = ";
+    setDisplay(A);
+    cout << "B = ";
+    setDisplay(B);
 
     cout << "Input x: ";
     cin >> x;
@@ -857,9 +826,15 @@ int main()
     cout << "Put " << x << " in A = ";
     setDisplay(A);
 
-    cout << "C = A+B = ";  Com(C, A, B);      setDisplay(C);
-    cout << "C = A*B = ";  setInt(C, A, B);   setDisplay(C);
-    cout << "C = A-B = ";  setDiff(C, A, B);  setDisplay(C);
+    cout << "C = A+B = ";
+    Com(C, A, B);
+    setDisplay(C);
+    cout << "C = A*B = ";
+    setInt(C, A, B);
+    setDisplay(C);
+    cout << "C = A-B = ";
+    setDiff(C, A, B);
+    setDisplay(C);
 
     if (Inc(A, B))
         cout << "A <= B\n";
@@ -914,8 +889,7 @@ int main()
 结构类型的定义形式：
 
 ```cpp
-struct 标识符
-{
+struct 标识符 {
     类型 成员1;
     类型 成员2;
     ...
@@ -926,8 +900,7 @@ struct 标识符
 例如：
 
 ```cpp
-struct student
-{
+struct student {
     char name[50];
     int studentNo;
     int age;
@@ -941,16 +914,14 @@ struct student
 结构的成员可以是基本类型、数组、指针、其他已定义的结构，甚至指向自身类型的指针；但**不能是自身类型的对象**。例如：
 
 ```cpp
-struct node
-{
+struct node {
     int data;
-    node* next;    // 合法：指向自身类型的指针
+    node *next;  // 合法：指向自身类型的指针
 };
 
-struct bad
-{
+struct bad {
     int data;
-    bad inner;     // 非法：成员不能是自身类型的对象
+    bad inner;  // 非法：成员不能是自身类型的对象
 };
 ```
 
@@ -961,8 +932,7 @@ struct bad
 **（1）定义类型的同时声明变量**
 
 ```cpp
-struct student
-{
+struct student {
     char name[50];
     int studentNo;
     int age;
@@ -995,7 +965,7 @@ student student1 = {"zhangsan", 20240001, 18, "Guangzhou", "13876543210"};
 
 ```cpp
 student student1 = {"Wang Li", 231083456, 19, "guangzhou", "87111111"};
-student* pStu = &student1;
+student *pStu = &student1;
 ```
 
 `student1` 是整块结构对象，`pStu` 存放这块对象的起始地址。通过 `pStu` 可以访问整个结构，也可以访问其中的成员。
@@ -1010,19 +980,17 @@ student* pStu = &student1;
 #### 用变量名访问
 
 ```cpp
-struct date
-{
+struct date {
     int year;
     int month;
     int day;
 };
 
-struct student
-{
+struct student {
     char name[50];
     int studentNo;
     int age;
-    date birth;          // 成员可以是另一个已定义的结构类型
+    date birth;  // 成员可以是另一个已定义的结构类型
     char *address;
     char phone[20];
 };
@@ -1066,39 +1034,35 @@ pStu->name
 
 ```cpp
 #include <iostream>
-#include <cstring>          // 课件未列出；MSVC 下 strcpy_s 需要
+#include <cstring>  // 课件未列出；MSVC 下 strcpy_s 需要
 using namespace std;
 
-struct Student
-{
+struct Student {
     char name[50];
     int score;
 };
 
-int main()
-{
+int main() {
     // 使用变量访问结构成员
     Student student1;
-    const char* name1 = "Li Lei";
+    const char *name1 = "Li Lei";
     int score1 = 95;
-    strcpy_s(student1.name, name1);   // 复制名字到结构
+    strcpy_s(student1.name, name1);  // 复制名字到结构
     student1.score = score1;
 
     cout << "Using variable:\n";
-    cout << "Student1 Name: " << student1.name
-         << ", Score: " << student1.score << endl;
+    cout << "Student1 Name: " << student1.name << ", Score: " << student1.score << endl;
 
     // 使用指针访问结构成员
     Student student2;
-    Student* ptr = &student2;
-    const char* name2 = "Wang Fang";
+    Student *ptr = &student2;
+    const char *name2 = "Wang Fang";
     int score2 = 88;
-    strcpy_s(ptr->name, name2);       // 通过指针复制名字
+    strcpy_s(ptr->name, name2);  // 通过指针复制名字
     ptr->score = score2;
 
     cout << "Using pointer:\n";
-    cout << "Student2 Name: " << ptr->name
-         << ", Score: " << ptr->score << endl;
+    cout << "Student2 Name: " << ptr->name << ", Score: " << ptr->score << endl;
 }
 ```
 
@@ -1121,18 +1085,16 @@ Student2 Name: Wang Fang, Score: 88
 #include <iostream>
 using namespace std;
 
-struct weather
-{
+struct weather {
     double temp;
     double wind;
 } yesterday;
 
-int main()
-{
+int main() {
     weather today;
     yesterday.temp = 23.5;
     yesterday.wind = 3.1;
-    today = yesterday;       // 结构变量整体赋值
+    today = yesterday;  // 结构变量整体赋值
     cout << "Temp = " << today.temp << endl;
     cout << "Wind = " << today.wind << endl;
 }
@@ -1155,8 +1117,16 @@ today.wind = yesterday.wind;
 “同类型”指用同一个类型标识符说明的变量。下面两个结构即使成员完全一样，也不是同一类型，不能整体赋值：
 
 ```cpp
-struct weather1 { double temp; double wind; } yesterday;
-struct weather2 { double temp; double wind; } today;
+struct weather1 {
+    double temp;
+    double wind;
+} yesterday;
+
+struct weather2 {
+    double temp;
+    double wind;
+} today;
+
 // today = yesterday;   // 错误：weather1 与 weather2 是不同类型
 ```
 
@@ -1169,8 +1139,7 @@ struct weather2 { double temp; double wind; } today;
 数组的元素类型是结构类型时，称为结构数组。定义和访问遵循数组与结构两套规则：
 
 ```cpp
-struct S_type
-{
+struct S_type {
     int a;
     double x;
 };
@@ -1194,8 +1163,7 @@ S_ary[9].a    S_ary[9].x
 可以在声明时初始化：
 
 ```cpp
-struct Point
-{
+struct Point {
     int x;
     int y;
 };
@@ -1226,14 +1194,12 @@ points[0].y = 0;
 #include <iostream>
 using namespace std;
 
-struct Point
-{
+struct Point {
     int x;
     int y;
 };
 
-int main()
-{
+int main() {
     Point points[5] = {
         {0, 0},
         {1, 1},
@@ -1243,10 +1209,8 @@ int main()
     };
 
     // 遍历数组并打印每个点的坐标
-    for (int i = 0; i < 5; ++i)
-    {
-        cout << "Point " << i << ": ("
-             << points[i].x << ", " << points[i].y << ")\n";
+    for (int i = 0; i < 5; ++i) {
+        cout << "Point " << i << ": (" << points[i].x << ", " << points[i].y << ")\n";
     }
 
     // 更新数组中的一个点
@@ -1254,10 +1218,8 @@ int main()
     points[2].y = 100;
 
     cout << "After update:\n";
-    for (int i = 0; i < 5; ++i)
-    {
-        cout << "Point " << i << ": ("
-             << points[i].x << ", " << points[i].y << ")\n";
+    for (int i = 0; i < 5; ++i) {
+        cout << "Point " << i << ": (" << points[i].x << ", " << points[i].y << ")\n";
     }
 }
 ```
@@ -1297,37 +1259,32 @@ Point 4: (4, 4)
 
 ```cpp
 #include <iostream>
-#include <cmath>          // sqrt、atan2
+#include <cmath>  // sqrt、atan2
 using namespace std;
 
 const double PI = 3.14;
 
 // 极坐标结构体
-struct PolarCoord
-{
-    double r;          // 极径
-    double theta;      // 极角，弧度
+struct PolarCoord {
+    double r;      // 极径
+    double theta;  // 极角，弧度
 };
 
 // 直角坐标到极坐标的转换函数
-PolarCoord cartesianToPolar(double x, double y)
-{
+PolarCoord cartesianToPolar(double x, double y) {
     PolarCoord polar;
-    polar.r = sqrt(x * x + y * y);   // 极径
-    polar.theta = atan2(y, x);       // 极角，atan2 返回弧度
+    polar.r = sqrt(x * x + y * y);  // 极径
+    polar.theta = atan2(y, x);      // 极角，atan2 返回弧度
     return polar;
 }
 
 // 展示极坐标
-void displayPolarCoord(const PolarCoord& polar)
-{
-    double thetaDegrees = polar.theta * 180.0 / PI;   // 弧度转角度
-    cout << "Polar coordinates: (r = " << polar.r
-         << ", theta = " << thetaDegrees << " degrees)" << endl;
+void displayPolarCoord(const PolarCoord &polar) {
+    double thetaDegrees = polar.theta * 180.0 / PI;  // 弧度转角度
+    cout << "Polar coordinates: (r = " << polar.r << ", theta = " << thetaDegrees << " degrees)" << endl;
 }
 
-int main()
-{
+int main() {
     double x, y;
     cout << "Enter the Cartesian coordinates (x and y): ";
     cin >> x >> y;
@@ -1362,35 +1319,30 @@ using namespace std;
 
 const double PI = 3.14;
 
-struct PolarCoord
-{
+struct PolarCoord {
     double r;
     double theta;
 };
 
 // 通过指针把结果写回调用方的结构
-void cartesianToPolar(double x, double y, PolarCoord* polar)
-{
+void cartesianToPolar(double x, double y, PolarCoord *polar) {
     polar->r = sqrt(x * x + y * y);
     polar->theta = atan2(y, x);
 }
 
 // 展示极坐标，参数为结构指针
-void displayPolarCoord(PolarCoord* polar)
-{
+void displayPolarCoord(PolarCoord *polar) {
     double thetaDegrees = polar->theta * 180.0 / PI;
-    cout << "Polar coordinates: (r = " << polar->r
-         << ", theta = " << thetaDegrees << " degrees)" << endl;
+    cout << "Polar coordinates: (r = " << polar->r << ", theta = " << thetaDegrees << " degrees)" << endl;
 }
 
-int main()
-{
+int main() {
     double x, y;
     cout << "Enter the Cartesian coordinates (x and y): ";
     cin >> x >> y;
 
-    PolarCoord polar;                  // 由调用方分配结构对象
-    cartesianToPolar(x, y, &polar);    // 传入地址
+    PolarCoord polar;                // 由调用方分配结构对象
+    cartesianToPolar(x, y, &polar);  // 传入地址
     displayPolarCoord(&polar);
 }
 ```
@@ -1428,21 +1380,19 @@ int main()
 单向链表的结点类型：
 
 ```cpp
-struct node
-{
+struct node {
     char name[20];
     double salary;
-    node* next;
+    node *next;
 };
 ```
 
 更一般的写法：
 
 ```cpp
-struct node
-{
-    dataType data;    // 数据成员，类型可以是任意 C++ 类型
-    node* next;       // 指向下一个同类型结点
+struct node {
+    dataType data;  // 数据成员，类型可以是任意 C++ 类型
+    node *next;     // 指向下一个同类型结点
 };
 ```
 
@@ -1476,56 +1426,47 @@ while（未结束）
 using namespace std;
 
 // 链表结点结构体
-struct node
-{
+struct node {
     int data;
-    node* next;
+    node *next;
 };
 
-node* head = nullptr;      // 全局头指针
+node *head = nullptr;  // 全局头指针
 
-node* CreateList()
-{
-    node* s = nullptr;
-    node* p = nullptr;     // p 始终指向当前链表尾结点
+node *CreateList() {
+    node *s = nullptr;
+    node *p = nullptr;  // p 始终指向当前链表尾结点
     int data;
 
     cout << "Enter the elements of the list (enter 0 to stop): ";
-    while (cin >> data && data != 0)
-    {
+    while (cin >> data && data != 0) {
         s = new node;
         s->data = data;
         s->next = nullptr;
 
-        if (head == nullptr)       // 第一个结点
-        {
+        if (head == nullptr) {  // 第一个结点
             head = s;
             p = s;
-        }
-        else                       // 后续结点接到表尾
-        {
+        } else {  // 后续结点接到表尾
             p->next = s;
             p = s;
         }
     }
     if (p != nullptr)
-        p->next = nullptr;         // 尾结点的 next 置空
+        p->next = nullptr;  // 尾结点的 next 置空
 
     return head;
 }
 
-void PrintList(node* ptr)
-{
-    while (ptr != nullptr)
-    {
+void PrintList(node *ptr) {
+    while (ptr != nullptr) {
         cout << ptr->data << " ";
         ptr = ptr->next;
     }
     cout << endl;
 }
 
-int main()
-{
+int main() {
     head = CreateList();
     cout << "The created list is: ";
     PrintList(head);
@@ -1579,6 +1520,8 @@ p->next = s;
 
 这两条语句是链表插入的核心。可以记成“先接后断”：新结点先接上后面的链，再让前驱指向新结点。
 
+![在 p 所指结点之后插入新结点 s：初始时 p->next 指向原后继 C；先执行 s->next = p->next 让 s 接管 C，再执行 p->next = s 得到 p → s → C](/images/cpp-course-rework/06-linked-list-insert-after-node.webp)
+
 #### 在 `*p` 之前插入 `*s`
 
 单向链表只能沿 `next` 前进，不能从 `p` 直接找到它的前驱。方法有两种。
@@ -1619,32 +1562,28 @@ s->data = t;
 #include <iostream>
 using namespace std;
 
-struct list
-{
+struct list {
     int data;
-    list* next;
+    list *next;
 };
 
 // 头指针用引用传递，函数内可以直接修改调用方的 head
-void insert(list*& head, int num)
-{
-    list* s = new list;
+void insert(list *&head, int num) {
+    list *s = new list;
     s->data = num;
     s->next = nullptr;
 
     // 空表，或新值比当前最小值还小/相等：插到表头
-    if (head == nullptr || head->data >= s->data)
-    {
+    if (head == nullptr || head->data >= s->data) {
         s->next = head;
         head = s;
         return;
     }
 
     // 找第一个大于等于 num 的结点 curr，prev 是它的前驱
-    list* prev = nullptr;
-    list* curr = head;
-    while (curr != nullptr && curr->data < s->data)
-    {
+    list *prev = nullptr;
+    list *curr = head;
+    while (curr != nullptr && curr->data < s->data) {
         prev = curr;
         curr = curr->next;
     }
@@ -1652,31 +1591,27 @@ void insert(list*& head, int num)
     // 把 s 插到 curr 之前
     s->next = curr;
     if (prev == nullptr)
-        head = s;          // 防御性分支；正常流程已在上面 return
+        head = s;  // 防御性分支；正常流程已在上面 return
     else
         prev->next = s;
 }
 
-void showlist(list* head)
-{
+void showlist(list *head) {
     cout << "Now the items of list are:\n";
-    list* current = head;
-    while (current != nullptr)
-    {
+    list *current = head;
+    while (current != nullptr) {
         cout << current->data << '\t';
         current = current->next;
     }
     cout << endl;
 }
 
-int main()
-{
+int main() {
     int k;
-    list* head = nullptr;      // 局部头指针
+    list *head = nullptr;  // 局部头指针
     cin >> k;
-    while (k != 0)
-    {
-        insert(head, k);       // 传头指针的引用
+    while (k != 0) {
+        insert(head, k);  // 传头指针的引用
         cin >> k;
     }
     showlist(head);
@@ -1713,9 +1648,8 @@ Now the items of list are:
 #### 删除头结点
 
 ```cpp
-if (head != nullptr)
-{
-    node* p = head;
+if (head != nullptr) {
+    node *p = head;
     head = head->next;
     delete p;
 }
@@ -1734,14 +1668,15 @@ delete p;
 
 先让前驱绕过 `p`，再释放 `p`。如果 `p` 是头结点，没有前驱，应改为 `head = p->next; delete p;`。
 
+![删除结点 p：q 是 p 的前驱，r 是 p 的后继；先执行 q->next = p->next 让 q 直接指向 r，再 delete p 释放结点，链变成 q → r](/images/cpp-course-rework/06-linked-list-delete-node.webp)
+
 #### 只给 `p`，不给前驱
 
 单向链表没有指向前驱的指针，只给 `p` 时，常规做法是“把后继的数据抄过来，再删后继”：
 
 ```cpp
-if (p->next != nullptr)
-{
-    node* temp = p->next;
+if (p->next != nullptr) {
+    node *temp = p->next;
     p->data = temp->data;
     p->next = temp->next;
     delete temp;
@@ -1761,9 +1696,8 @@ if (p->next != nullptr)
 #### 释放整条链表
 
 ```cpp
-node* temp;
-while (head != nullptr)
-{
+node *temp;
+while (head != nullptr) {
     temp = head;
     head = head->next;
     delete temp;
@@ -1778,33 +1712,27 @@ while (head != nullptr)
 #include <iostream>
 using namespace std;
 
-struct Node
-{
+struct Node {
     int data;
-    Node* next;
+    Node *next;
 };
 
-Node* createList()
-{
-    Node* head = nullptr;
-    Node* tail = nullptr;
-    Node* newNode;
+Node *createList() {
+    Node *head = nullptr;
+    Node *tail = nullptr;
+    Node *newNode;
     int data;
 
     cout << "Enter the elements of the list (enter 0 to stop): ";
-    while (cin >> data && data != 0)
-    {
+    while (cin >> data && data != 0) {
         newNode = new Node;
         newNode->data = data;
         newNode->next = nullptr;
 
-        if (head == nullptr)
-        {
+        if (head == nullptr) {
             head = newNode;
             tail = newNode;
-        }
-        else
-        {
+        } else {
             tail->next = newNode;
             tail = newNode;
         }
@@ -1812,25 +1740,19 @@ Node* createList()
     return head;
 }
 
-Node* removeDuplicates(Node* head)
-{
+Node *removeDuplicates(Node *head) {
     if (head == nullptr || head->next == nullptr)
         return head;
 
-    Node* current = head;
-    while (current != nullptr)
-    {
-        Node* runner = current;
-        while (runner->next != nullptr)
-        {
-            if (current->data == runner->next->data)
-            {
-                Node* temp = runner->next;
+    Node *current = head;
+    while (current != nullptr) {
+        Node *runner = current;
+        while (runner->next != nullptr) {
+            if (current->data == runner->next->data) {
+                Node *temp = runner->next;
                 runner->next = temp->next;
                 delete temp;
-            }
-            else
-            {
+            } else {
                 runner = runner->next;
             }
         }
@@ -1839,20 +1761,17 @@ Node* removeDuplicates(Node* head)
     return head;
 }
 
-void printList(Node* head)
-{
-    Node* current = head;
-    while (current != nullptr)
-    {
+void printList(Node *head) {
+    Node *current = head;
+    while (current != nullptr) {
         cout << current->data << " ";
         current = current->next;
     }
     cout << endl;
 }
 
-int main()
-{
-    Node* head = createList();
+int main() {
+    Node *head = createList();
     cout << "The original list is: ";
     printList(head);
 
@@ -1861,9 +1780,8 @@ int main()
     printList(head);
 
     // 释放链表内存
-    Node* temp;
-    while (head != nullptr)
-    {
+    Node *temp;
+    while (head != nullptr) {
         temp = head;
         head = head->next;
         delete temp;
@@ -1886,7 +1804,7 @@ The list after removing duplicates is: 1 2 3
 如果相同，就删除 `runner->next`：
 
 ```cpp
-Node* temp = runner->next;
+Node *temp = runner->next;
 runner->next = temp->next;
 delete temp;
 ```
@@ -1920,14 +1838,13 @@ delete temp;
 
 ```cpp
 #include <iostream>
-#include <iomanip>          // setw、setprecision
+#include <iomanip>  // setw、setprecision
 using namespace std;
 
-struct Student
-{
-    char name[20];          // 姓名
-    unsigned int id;        // 学号
-    double score;           // 成绩
+struct Student {
+    char name[20];    // 姓名
+    unsigned int id;  // 学号
+    double score;     // 成绩
 };
 
 const int SIZE = 6;
@@ -1935,13 +1852,11 @@ Student allone[SIZE];
 
 void sortStudentsByScore(Student students[], int size);
 
-void inputStudents(Student students[], int size)
-{
-    for (int i = 0; i < size; i++)
-    {
+void inputStudents(Student students[], int size) {
+    for (int i = 0; i < size; i++) {
         cout << i << ": Name: ";
         cin.ignore();                       // 忽略上一次输入留下的换行符
-        cin.getline(students[i].name, 10);   // 读取姓名
+        cin.getline(students[i].name, 10);  // 读取姓名
         cout << "ID: ";
         cin >> students[i].id;
         cout << "Score: ";
@@ -1950,33 +1865,25 @@ void inputStudents(Student students[], int size)
     }
 }
 
-void outputStudents(const Student students[], int size)
-{
+void outputStudents(const Student students[], int size) {
     cout << "Sorted by score:\n";
     for (int i = 0; i < size; i++)
-        cout << left << setw(10) << students[i].name
-             << right << setw(5) << students[i].id
-             << setw(10) << fixed << setprecision(2) << students[i].score
-             << endl;
+        cout << left << setw(10) << students[i].name << right << setw(5) << students[i].id << setw(10) << fixed
+             << setprecision(2) << students[i].score << endl;
 }
 
-int main()
-{
+int main() {
     inputStudents(allone, SIZE);
     cout << "Sort by score:\n";
     sortStudentsByScore(allone, SIZE);
     outputStudents(allone, SIZE);
 }
 
-void sortStudentsByScore(Student students[], int size)
-{
-    for (int i = 1; i < size; i++)
-    {
-        for (int j = 0; j < size - i; j++)
-        {
-            if (students[j].score > students[j + 1].score)
-            {
-                Student temp = students[j];      // 结构变量整体交换
+void sortStudentsByScore(Student students[], int size) {
+    for (int i = 1; i < size; i++) {
+        for (int j = 0; j < size - i; j++) {
+            if (students[j].score > students[j + 1].score) {
+                Student temp = students[j];  // 结构变量整体交换
                 students[j] = students[j + 1];
                 students[j + 1] = temp;
             }
@@ -2000,7 +1907,7 @@ void sortStudentsByScore(Student students[], int size)
 ```cpp
 cin >> students[i].id;
 cin >> students[i].score;
-cin.ignore(numeric_limits<streamsize>::max(), '\n');   // 清到行尾，需包含 <limits>
+cin.ignore(numeric_limits<streamsize>::max(), '\n');  // 清到行尾，需包含 <limits>
 ```
 
 并在循环第一轮之前不要调用 `ignore()`。如果姓名不允许有空格，也可以直接用 `cin >> students[i].name`，就不需要处理换行符；但这样只能读一个单词。
@@ -2027,21 +1934,19 @@ cin.ignore(numeric_limits<streamsize>::max(), '\n');   // 清到行尾，需包�
 #include <iostream>
 using namespace std;
 
-struct Student
-{
+struct Student {
     char name[10];
     unsigned int id;
     double score;
 };
 
 void Input(Student all[], const int n);
-void Sort(Student* pi[], const int n);
-void Output(Student* pi[], const int n);
+void Sort(Student *pi[], const int n);
+void Output(Student *pi[], const int n);
 
-int main()
-{
-    Student allone[100];        // 结构数组
-    Student* index[100];        // 索引数组：元素是结构指针
+int main() {
+    Student allone[100];  // 结构数组
+    Student *index[100];  // 索引数组：元素是结构指针
     int total;
 
     for (int i = 0; i < 100; i++)
@@ -2059,10 +1964,8 @@ int main()
     Output(index, total);
 }
 
-void Input(Student all[], const int n)
-{
-    for (int i = 0; i < n; i++)
-    {
+void Input(Student all[], const int n) {
+    for (int i = 0; i < n; i++) {
         cout << i << "姓名：";
         cin >> all[i].name;
         cout << "学号：";
@@ -2072,17 +1975,13 @@ void Input(Student all[], const int n)
     }
 }
 
-void Sort(Student* pi[], const int n)
-{
+void Sort(Student *pi[], const int n) {
     int i, j;
-    Student* temp;
-    for (i = 1; i < n; i++)
-    {
-        for (j = 0; j < n - i; j++)     // 课件写 n-1-i，会少比较一次
-        {
-            if (pi[j]->score > pi[j + 1]->score)
-            {
-                temp = pi[j];           // 只交换指针
+    Student *temp;
+    for (i = 1; i < n; i++) {
+        for (j = 0; j < n - i; j++) {  // 课件写 n-1-i，会少比较一次
+            if (pi[j]->score > pi[j + 1]->score) {
+                temp = pi[j];          // 只交换指针
                 pi[j] = pi[j + 1];
                 pi[j + 1] = temp;
             }
@@ -2090,12 +1989,9 @@ void Sort(Student* pi[], const int n)
     }
 }
 
-void Output(Student* pi[], const int n)
-{
+void Output(Student *pi[], const int n) {
     for (int i = 0; i < n; i++)
-        cout << pi[i]->name << '\t'
-             << pi[i]->id << '\t'
-             << pi[i]->score << endl;
+        cout << pi[i]->name << '\t' << pi[i]->id << '\t' << pi[i]->score << endl;
 }
 ```
 
@@ -2114,17 +2010,13 @@ void Output(Student* pi[], const int n)
 如果索引数组不存指针，而存结构数组的下标，也可以达到同样效果：
 
 ```cpp
-void Sort(Student all[], int index[], const int n)
-{
+void Sort(Student all[], int index[], const int n) {
     int i, j;
-    int temp;                  // 现在交换的是下标，不是指针
-    for (i = 1; i < n; i++)
-    {
-        for (j = 0; j < n - i; j++)
-        {
+    int temp;  // 现在交换的是下标，不是指针
+    for (i = 1; i < n; i++) {
+        for (j = 0; j < n - i; j++) {
             // all[index[j]] 才是对应的学生
-            if (all[index[j]].score > all[index[j + 1]].score)
-            {
+            if (all[index[j]].score > all[index[j + 1]].score) {
                 temp = index[j];
                 index[j] = index[j + 1];
                 index[j + 1] = temp;
@@ -2133,12 +2025,9 @@ void Sort(Student all[], int index[], const int n)
     }
 }
 
-void Output(Student all[], int index[], const int n)
-{
+void Output(Student all[], int index[], const int n) {
     for (int i = 0; i < n; i++)
-        cout << all[index[i]].name << '\t'
-             << all[index[i]].id << '\t'
-             << all[index[i]].score << endl;
+        cout << all[index[i]].name << '\t' << all[index[i]].id << '\t' << all[index[i]].score << endl;
 }
 ```
 
@@ -2167,35 +2056,29 @@ void Output(Student all[], int index[], const int n)
 
 ```cpp
 #include <iostream>
-#include <cstring>          // strlen
+#include <cstring>  // strlen
 using namespace std;
 
-struct CharNode
-{
+struct CharNode {
     char data;
-    CharNode* next;
+    CharNode *next;
 };
 
-CharNode* create(const char* str)
-{
-    CharNode* head = nullptr;
-    CharNode* tail = nullptr;
-    CharNode* newNode = nullptr;
+CharNode *create(const char *str) {
+    CharNode *head = nullptr;
+    CharNode *tail = nullptr;
+    CharNode *newNode = nullptr;
     int length = strlen(str);
 
-    for (int i = length - 1; i >= 0; --i)
-    {
+    for (int i = length - 1; i >= 0; --i) {
         newNode = new CharNode;
         newNode->data = str[i];
         newNode->next = nullptr;
 
-        if (head == nullptr)
-        {
+        if (head == nullptr) {
             head = newNode;
             tail = newNode;
-        }
-        else
-        {
+        } else {
             tail->next = newNode;
             tail = newNode;
         }
@@ -2203,11 +2086,9 @@ CharNode* create(const char* str)
     return head;
 }
 
-void show(CharNode* head)
-{
-    CharNode* current = head;
-    while (current != nullptr)
-    {
+void show(CharNode *head) {
+    CharNode *current = head;
+    while (current != nullptr) {
         if (current->data >= 'A' && current->data <= 'Z')
             cout << current->data;
         current = current->next;
@@ -2215,21 +2096,19 @@ void show(CharNode* head)
     cout << endl;
 }
 
-int main()
-{
+int main() {
     char input[100];
     cout << "Please input a line of characters:";
     cin.getline(input, 100);
 
-    CharNode* list = create(input);
+    CharNode *list = create(input);
     cout << "The uppercase letters in the list are:";
     show(list);
 
     // 释放链表
-    CharNode* current = list;
-    while (current != nullptr)
-    {
-        CharNode* temp = current;
+    CharNode *current = list;
+    while (current != nullptr) {
+        CharNode *temp = current;
         current = current->next;
         delete temp;
     }
@@ -2266,36 +2145,30 @@ The uppercase letters in the list are:WH
 #include <iostream>
 using namespace std;
 
-struct Jonse
-{
-    int code;          // 结点编号
-    Jonse* next;       // 指向下一个结点
+struct Jonse {
+    int code;     // 结点编号
+    Jonse *next;  // 指向下一个结点
 };
 
 // 创建包含 n 个结点的循环链表
-Jonse* Create(int n)
-{
-    Jonse* h = new Jonse;
-    Jonse* p = h;
-    for (int i = 1; i <= n; i++)
-    {
+Jonse *Create(int n) {
+    Jonse *h = new Jonse;
+    Jonse *p = h;
+    for (int i = 1; i <= n; i++) {
         p->code = i;
-        if (i < n)
-        {
+        if (i < n) {
             p->next = new Jonse;
             p = p->next;
         }
     }
-    p->next = h;       // 尾结点指回头结点，形成环
+    p->next = h;  // 尾结点指回头结点，形成环
     return h;
 }
 
 // 显示循环链表中的所有结点
-void ShowList(Jonse* h)
-{
-    Jonse* p = h;
-    do
-    {
+void ShowList(Jonse *h) {
+    Jonse *p = h;
+    do {
         cout << p->code << '\t';
         p = p->next;
     } while (p != h);
@@ -2303,10 +2176,9 @@ void ShowList(Jonse* h)
 }
 
 // 约瑟夫处理：从第 i 个开始，每数到第 d 个出列
-void Out(Jonse* h, int i, int d)
-{
-    Jonse* p;
-    Jonse* prev;
+void Out(Jonse *h, int i, int d) {
+    Jonse *p;
+    Jonse *prev;
     int k;
 
     p = h;
@@ -2315,28 +2187,25 @@ void Out(Jonse* h, int i, int d)
         ;
 
     // 移动到开始报数的位置：第 i 个结点
-    for (k = 1; k < i; k++)
-    {
+    for (k = 1; k < i; k++) {
         prev = p;
         p = p->next;
     }
 
     // 环中多于一个结点时继续
-    while (p != p->next)
-    {
+    while (p != p->next) {
         // 从当前 p 开始数 d 个，p 停在出列者
-        for (k = 1; k < d; k++)
-        {
+        for (k = 1; k < d; k++) {
             prev = p;
             p = p->next;
         }
 
-        cout << p->code << '\t';       // 输出出列者
+        cout << p->code << '\t';  // 输出出列者
 
-        prev->next = p->next;          // 前驱绕过 p
-        Jonse* temp = p;
-        p = p->next;                   // p 移到下一个人
-        delete temp;                   // 释放出列结点
+        prev->next = p->next;     // 前驱绕过 p
+        Jonse *temp = p;
+        p = p->next;              // p 移到下一个人
+        delete temp;              // 释放出列结点
     }
 
     // 只剩最后一个结点
@@ -2344,9 +2213,8 @@ void Out(Jonse* h, int i, int d)
     delete p;
 }
 
-int main()
-{
-    Jonse* head;
+int main() {
+    Jonse *head;
     int num, val, beg;
 
     cout << "\nplease input the number of total:\n";
@@ -2383,6 +2251,8 @@ int main()
 5. 输出 `p->code`，执行 `prev->next = p->next` 把 `p` 从环中摘掉；保存 `temp = p`，先让 `p = p->next`（下一个人），再 `delete temp`。顺序不能反：如果先 `delete p`，再读 `p->next` 就是访问已释放内存。
 6. 删除后，`prev->next` 正好等于新的 `p`，所以下一轮 `prev` 仍是 `p` 的前驱，不需要重新找。
 
+![约瑟夫环 n=8、i=1、interval=3 的第一轮：p 从 1 数到 3，prev = 2 是 p 的前驱；输出 3 后执行 prev->next = p->next 让 2 直接指向 4，p 移到 4，再 delete 释放 3；出列序列为 3、6、1、5、2、8、4、7](/images/cpp-course-rework/06-josephus-remove-step.webp)
+
 `i` 和 `d` 都是 1 基的：`i=1` 表示从第 1 个人开始，`d=3` 表示数到第 3 个人出列。若 `i` 超出 `1..n`，或 `d < 1`，这套代码没有做参数检查，可能死循环或提前删除；实际使用时应先校验。
 
 边界情况：
@@ -2403,23 +2273,23 @@ int main()
 前三组全为零，最后一组是二进制的 $15$。原程序的 ends 写入空字符，并不输出空格。下面用空格使分组可见，并用无符号常量构造最高位掩码。
 
 ```cpp
-#include<iostream>
+#include <iostream>
 using namespace std;
 void anonyf(unsigned value);
-int main()
-{
+
+int main() {
     unsigned x = 15;
     anonyf(x);
 }
-void anonyf(unsigned value)
-{
+
+void anonyf(unsigned value) {
     unsigned c;
-    unsigned bitmask = 1u << 31;   // 最高位掩码；1u 是无符号数，避免左移溢出
-    for (c = 1; c <= 32; c++)
-    {
+    unsigned bitmask = 1u << 31;  // 最高位掩码；1u 是无符号数，避免左移溢出
+    for (c = 1; c <= 32; c++) {
         cout << (value & bitmask ? '1' : '0');
-        value <<= 1;               // 左移一位，下一轮检查原数的下一位
-        if (c % 8 == 0)  cout << ' ';   // 每 8 位分组，便于阅读
+        value <<= 1;      // 左移一位，下一轮检查原数的下一位
+        if (c % 8 == 0)
+            cout << ' ';  // 每 8 位分组，便于阅读
     }
     cout << endl;
 }
@@ -2440,34 +2310,34 @@ void anonyf(unsigned value)
 原程序按 32 位无符号整数计数。$3$ 的有效位对应计数 30、31，$5$ 对应 29、30、31，$17$ 对应 27–31。此处约定输入为正整数；零没有最高的 1，原寻找循环会一直继续。
 
 ```cpp
-#include<iostream>
+#include <iostream>
 using namespace std;
 void BitEncryption(unsigned value);
-int main()
-{
-    unsigned message[3] = { 3,5,17 };
+
+int main() {
+    unsigned message[3] = {3, 5, 17};
     for (int i = 0; i < 3; i++)
         BitEncryption(message[i]);
     return 0;
 }
-void BitEncryption(unsigned value)
-{
+
+void BitEncryption(unsigned value) {
     unsigned count, temp, flag;
     unsigned bitMask = 1u << 31;
-    flag = 1; count = 0; temp = value;
-    while (flag)
-    {
+    flag = 1;
+    count = 0;
+    temp = value;
+    while (flag) {
         flag = (temp & bitMask ? 0 : 1);  // 找到最高位的 1 后 flag 变 0，循环结束
-        temp <<= 1; count++;
+        temp <<= 1;
+        count++;
     }
-    count--;                              // 循环在最高位 1 移到 bit31 时多计一次，要减回
-    value = value << count;               // 把最高位对齐到 bit31，之后逐位输出
-    for (; count <= 31; count++)
-    {
-        switch (count % 2)                // 计数奇偶决定该位输出双字符还是单字符
-        {
-        case 0:    cout << (value & bitMask ? "xx" : "zz"); break;
-        case 1:    cout << (value & bitMask ? 'x' : 'z'); break;
+    count--;                  // 循环在最高位 1 移到 bit31 时多计一次，要减回
+    value = value << count;   // 把最高位对齐到 bit31，之后逐位输出
+    for (; count <= 31; count++) {
+        switch (count % 2) {  // 计数奇偶决定该位输出双字符还是单字符
+        case 0: cout << (value & bitMask ? "xx" : "zz"); break;
+        case 1: cout << (value & bitMask ? 'x' : 'z'); break;
         }
         value <<= 1;
     }
@@ -2494,16 +2364,18 @@ xzzzzzx
 ```cpp
 #include <iostream>
 using namespace std;
-struct Data
-{  int n;
-   double score;
+
+struct Data {
+    int n;
+    double score;
 };
-int main()
-{  Data a[3] = { 1001,87,1002,72,1003,90 }, *p = a;
-   cout << (p++)->n << endl;   // 先取 p 所指元素的 n，再让 p 后移：输出 1001
-   cout << (p++)->n << endl;   // 同理输出 1002，此后 p 指向 a[2]
-   cout << p->n++ << endl;     // 先输出 a[2].n 的旧值 1003，再把该成员加 1
-   cout << (*p).n++ << endl;   // 与上一行是同一元素，此时输出 1004
+
+int main() {
+    Data a[3] = {1001, 87, 1002, 72, 1003, 90}, *p = a;
+    cout << (p++)->n << endl;  // 先取 p 所指元素的 n，再让 p 后移：输出 1001
+    cout << (p++)->n << endl;  // 同理输出 1002，此后 p 指向 a[2]
+    cout << p->n++ << endl;    // 先输出 a[2].n 的旧值 1003，再把该成员加 1
+    cout << (*p).n++ << endl;  // 与上一行是同一元素，此时输出 1004
 }
 ```
 
@@ -2528,25 +2400,26 @@ int main()
 #include <iostream>
 #include <cmath>
 using namespace std;
+
 struct Vec {
     double u;
     double v;
 };
-Vec addVec(Vec v1, Vec v2)
-{
+
+Vec addVec(Vec v1, Vec v2) {
     Vec sum;
-    sum.u = v1.u + v2.v;   // 题目代码交叉取分量：u 加的是 v2.v
-    sum.v = v1.v + v2.u;   // v 加的是 v2.u，不是通常的向量加法
+    sum.u = v1.u + v2.v;  // 题目代码交叉取分量：u 加的是 v2.v
+    sum.v = v1.v + v2.u;  // v 加的是 v2.u，不是通常的向量加法
     return sum;
 }
-void printVec(Vec v)
-{
+
+void printVec(Vec v) {
     cout << "vec: " << v.u << "," << v.v << endl;
 }
-int main()
-{
-    Vec a = { 1, 2 };
-    Vec b = { 10, 20 };
+
+int main() {
+    Vec a = {1, 2};
+    Vec b = {10, 20};
     Vec c = addVec(a, b);
     printVec(c);
     return 0;
@@ -2568,27 +2441,27 @@ vec: 21,12
 相邻成绩逆序时交换整个结构体，学号随成绩一起移动。每一趟把尚未排好部分的最大成绩移到右端，最终学号顺序为 104、102、101、103。
 
 ```cpp
-#include<iostream>
+#include <iostream>
 using namespace std;
-struct Student
-{int id;
-    int score;};
-int main()
-{
-    Student st[4] = { {101,82},{102,75},{103,91},{104,68} };
+
+struct Student {
+    int id;
+    int score;
+};
+
+int main() {
+    Student st[4] = {{101, 82}, {102, 75}, {103, 91}, {104, 68}};
     int i, j;
-    for (i = 0; i < 3; i++)
-    {
-        for (j = 0; j < 3 - i; j++)
-        {
-            if (st[j].score > st[j + 1].score)
-            {  Student temp = st[j];       // 整体交换结构体，学号随成绩一起移动
-                 st[j] = st[j + 1];
-                st[j + 1] = temp; }
-          }
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 3 - i; j++) {
+            if (st[j].score > st[j + 1].score) {
+                Student temp = st[j];  // 整体交换结构体，学号随成绩一起移动
+                st[j] = st[j + 1];
+                st[j + 1] = temp;
+            }
+        }
     }
-    for (i = 0; i < 4; i++)
-    {
+    for (i = 0; i < 4; i++) {
         cout << st[i].id << "," << st[i].score << "\n";
     }
     cout << endl;
@@ -2615,16 +2488,16 @@ a[0] 指向 a[1]，a[1] 指向 a[2]，a[2] 指回 a[0]，第四次访问回到 C
 ```cpp
 #include <iostream>
 using namespace std;
-struct Node
-{
-    const char* s;
-    Node* q;
+
+struct Node {
+    const char *s;
+    Node *q;
 };
-int main()
-{
+
+int main() {
     // a 的地址在初始化时已经确定，成员指针可以直接指向数组中的其他元素
-    Node a[] = { { "C++", a + 1 }, { "Java", a + 2 }, { "PHP", a } };
-    Node* p = a;                    // 从 a[0] 开始，沿成员 q 逐个访问
+    Node a[] = {{"C++", a + 1}, {"Java", a + 2}, {"PHP", a}};
+    Node *p = a;  // 从 a[0] 开始，沿成员 q 逐个访问
     cout << p->s << endl;
     cout << p->q->s << endl;
     cout << p->q->q->s << endl;
@@ -2650,25 +2523,32 @@ C++
 q->next 指向第三个结点，所加的值为 8，所以 $sum=4+8=12$。下面采用标准的 int main 并释放动态结点。若要三个结点之和，需要遍历链表，结果为 18。
 
 ```cpp
-#include<iostream>
+#include <iostream>
 using namespace std;
-# include <math.h>
+#include <math.h>
 #include <stdlib.h>
-struct NODE{
-            int num;
-            struct NODE *next;
-           };
-int main( )
-{   struct NODE *p,*q,*r;
-    int sum=0;
-    p=new NODE;
-    q=new NODE;
-    r=new NODE;
-    p->num=4;q->num=6;r->num=8;
-    p->next=q;q->next=r;r->next=NULL;   // 串成 p → q → r 的单链表
-    sum+=p->num;sum+=q->next->num;      // p->num 是 4，q->next->num 是 8，中间的 6 不计入
-    cout<<"sum="<<sum<<endl;
-    delete r;                           // 从尾到头释放动态结点
+
+struct NODE {
+    int num;
+    struct NODE *next;
+};
+
+int main() {
+    struct NODE *p, *q, *r;
+    int sum = 0;
+    p = new NODE;
+    q = new NODE;
+    r = new NODE;
+    p->num = 4;
+    q->num = 6;
+    r->num = 8;
+    p->next = q;
+    q->next = r;
+    r->next = NULL;       // 串成 p → q → r 的单链表
+    sum += p->num;
+    sum += q->next->num;  // p->num 是 4，q->next->num 是 8，中间的 6 不计入
+    cout << "sum=" << sum << endl;
+    delete r;             // 从尾到头释放动态结点
     delete q;
     delete p;
 }

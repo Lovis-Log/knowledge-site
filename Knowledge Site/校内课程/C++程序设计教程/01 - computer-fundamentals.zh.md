@@ -2,7 +2,7 @@
 slug: "01-computer-fundamentals"
 title: "计算机基础"
 summary: "数制、编码、存储与计算机系统的基础知识。"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-21"
 content_type: "reference"
 group: "course"
 displayNumber: "附录A"
@@ -161,6 +161,8 @@ $$
 $$
 (13.625)_{10}=(1101.101)_2.
 $$
+
+![十进制转二进制：82 不断除 2 取余、余数从下往上读得 1010010；0.625 不断乘 2 取整、整数从上往下写得到 0.101](/images/cpp-course-rework/01-radix-conversion-process.webp)
 
 **例** 将 $(300)_{10}$ 转换为十六进制。
 

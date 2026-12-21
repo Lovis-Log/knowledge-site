@@ -2,7 +2,7 @@
 slug: "04-functions"
 title: "函数"
 summary: "函数定义与调用、参数传递、作用域、递归与课堂习题。"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-21"
 content_type: "reference"
 group: "course"
 displayNumber: "4"
@@ -25,8 +25,7 @@ sources:
 一个函数定义由**函数头**和**函数体**组成：
 
 ```cpp
-返回类型 函数名(形式参数表)
-{
+返回类型 函数名(形式参数表) {
     语句;
     return (返回值);
 }
@@ -55,10 +54,9 @@ sources:
 > **补充说明**：下面的片段默认文件前面已经有 `#include <iostream>` 和 `using namespace std;`。单独抄写时要补上这两行，否则 `cout`、`endl` 没有声明。
 
 ```cpp
-void printHello()  // 定义函数，没有形式参数，返回类型为 void
-{
+void printHello() {  // 定义函数，没有形式参数，返回类型为 void
     cout << "Hello, world!" << endl;
-    return;        // 可选：void 函数执行到 } 也会自动返回
+    return;          // 可选：void 函数执行到 } 也会自动返回
 }
 ```
 
@@ -67,8 +65,7 @@ void printHello()  // 定义函数，没有形式参数，返回类型为 void
 - 即使没有参数，`printHello()` 的圆括号也不能省。
 
 ```cpp
-void printNumber(int number)  // 定义一个函数，带一个参数，返回 void
-{
+void printNumber(int number) {  // 定义一个函数，带一个参数，返回 void
     cout << "The number is: " << number << endl;
 }
 ```
@@ -79,8 +76,7 @@ void printNumber(int number)  // 定义一个函数，带一个参数，返回 v
 **带返回值的例子**
 
 ```cpp
-double max(double num1, double num2)
-{
+double max(double num1, double num2) {
     if (num1 > num2)
         return num1;
     else
@@ -172,29 +168,25 @@ cout << max(Max_n, 50) << endl;  // 表达式调用：返回值直接参与输�
 #include <iostream>
 using namespace std;
 
-void printHello()              // 定义函数，不带参数，返回 void
-{
+void printHello() {  // 定义函数，不带参数，返回 void
     cout << "Hello, world!" << endl;
 }
 
-void printNumber(int number)   // 定义函数，带一个参数，返回 void
-{
+void printNumber(int number) {  // 定义函数，带一个参数，返回 void
     cout << "The number is: " << number << endl;
 }
 
-double max(double num1, double num2)  // 定义函数，带两个参数，返回 double 类型的值
-{
+double max(double num1, double num2) {  // 定义函数，带两个参数，返回 double 类型的值
     if (num1 > num2)
         return num1;
     else
         return num2;
 }
 
-int main()
-{
-    printHello();                       // 调用不带参数的函数
-    printNumber(30);                    // 调用带参数的函数
-    double Max_n = max(30, 40);         // 调用带两个参数的函数，并接收返回值
+int main() {
+    printHello();                // 调用不带参数的函数
+    printNumber(30);             // 调用带参数的函数
+    double Max_n = max(30, 40);  // 调用带两个参数的函数，并接收返回值
     cout << "The max number is: " << Max_n << endl;
 }  // 程序结束
 ```
@@ -302,26 +294,22 @@ void printHello();                     // 函数原型声明
 void printNumber(int number);          // 函数原型声明
 double max(double num1, double num2);  // 函数原型声明
 
-int main()
-{
-    printHello();                      // 函数调用
-    printNumber(30);                   // 函数调用
-    double Max_n = max(30, 40);        // 函数调用
+int main() {
+    printHello();                // 函数调用
+    printNumber(30);             // 函数调用
+    double Max_n = max(30, 40);  // 函数调用
     cout << "The max number is: " << Max_n << endl;
 }
 
-void printHello()                      // 函数定义
-{
+void printHello() {  // 函数定义
     cout << "Hello, world!" << endl;
 }
 
-void printNumber(int number)           // 函数定义
-{
+void printNumber(int number) {  // 函数定义
     cout << "The number is: " << number << endl;
 }
 
-double max(double num1, double num2)   // 函数定义
-{
+double max(double num1, double num2) {  // 函数定义
     if (num1 > num2)
         return num1;
     else
@@ -374,18 +362,17 @@ The max number is: 40
 
 ```cpp
 #include <iostream>
-#include <cmath>   // 引入 cmath 库
+#include <cmath>  // 引入 cmath 库
 using namespace std;
 
-int main()
-{
+int main() {
     const double PI = 3.14;
     double radius = 10.0;
-    double area = PI * pow(radius, 2);   // 调用 pow 函数计算半径的平方
+    double area = PI * pow(radius, 2);  // 调用 pow 函数计算半径的平方
     cout << "The area of the circle is: " << area << endl;
-    double sqrtValue = sqrt(radius);     // 调用 sqrt 计算平方根
+    double sqrtValue = sqrt(radius);    // 调用 sqrt 计算平方根
     cout << "The square root of " << radius << " is " << sqrtValue << endl;
-    double sinValue = sin(PI);           // 调用 sin 计算正弦值
+    double sinValue = sin(PI);          // 调用 sin 计算正弦值
     cout << "The sine of " << PI << " is " << sinValue << endl;
     return 0;
 }  // 程序结束
@@ -454,9 +441,9 @@ The sine of 3.14 is 0.00159265
 函数定义首部列出的参数称为**形式参数**（简称形参），调用函数时写在括号里的参数称为**实际参数**（简称实参）。例如：
 
 ```cpp
-double cylinderVolume(double radius, double height); // radius、height 是形参
+double cylinderVolume(double radius, double height);  // radius、height 是形参
 
-c_volume = cylinderVolume(c_radius, c_height);      // c_radius、c_height 是实参
+c_volume = cylinderVolume(c_radius, c_height);        // c_radius、c_height 是实参
 ```
 
 调用发生时，实参表达式先求值，再把值复制到对应的形参对象中。此后函数体里读写的 `radius`、`height` 都是形参对象，和调用者的 `c_radius`、`c_height` 不是同一块存储。函数返回时，形参对象随函数的局部变量一起撤销；对形参的任何修改都不会回传给实参。这种“只把值复制进来、不把修改带出去”的方式称为**值传递**。
@@ -476,15 +463,13 @@ C++ 还有另一条通道——引用形参。把形参声明成 `T&`，形参�
 ```cpp
 #include <iostream>
 
-void exchangeValues(int& a, int& b)
-{
+void exchangeValues(int &a, int &b) {
     int temp = a;
     a = b;
     b = temp;
 }
 
-int main()
-{
+int main() {
     int x = 10, y = 20;
     exchangeValues(x, y);
     std::cout << x << ' ' << y << '\n';  // 输出 20 10
@@ -514,10 +499,9 @@ $$
 const double PI = 3.14;
 using namespace std;
 
-double cylinderVolume(double radius, double height); // 函数原型声明
+double cylinderVolume(double radius, double height);  // 函数原型声明
 
-int main()
-{
+int main() {
     double c_radius, c_height, c_volume;
 
     cout << "请输入圆柱体的半径:";
@@ -525,12 +509,11 @@ int main()
     cout << "请输入圆柱体的高:";
     cin >> c_height;
 
-    c_volume = cylinderVolume(c_radius, c_height); // 调用函数
-    cout << "圆柱体的体积是：" << c_volume << endl; // 输出结果
+    c_volume = cylinderVolume(c_radius, c_height);   // 调用函数
+    cout << "圆柱体的体积是：" << c_volume << endl;  // 输出结果
 }
 
-double cylinderVolume(double radius, double height) // 函数定义，计算圆柱体的体积
-{
+double cylinderVolume(double radius, double height) {  // 函数定义，计算圆柱体的体积
     return PI * pow(radius, 2) * height;
 }
 ```
@@ -567,20 +550,18 @@ $$
 #include <iostream>
 using namespace std;
 
-void swap(int a, int b); // 函数原型声明
+void swap(int a, int b);  // 函数原型声明
 
-int main()
-{
+int main() {
     int x = 10;
     int y = 20;
 
     cout << "Before swap: x = " << x << ", y = " << y << endl;
-    swap(x, y); // 调用 swap 函数
+    swap(x, y);  // 调用 swap 函数
     cout << "After swap: x = " << x << ", y = " << y << endl;
 }
 
-void swap(int a, int b) // 函数定义
-{
+void swap(int a, int b) {  // 函数定义
     int temp = a;
     a = b;
     b = temp;
@@ -626,31 +607,28 @@ After swap: x = 10, y = 20
 #include <iostream>
 using namespace std;
 
-double addDoubles(double x, double y); // 函数原型声明
-int addInts(int x, int y);             // 函数原型声明
+double addDoubles(double x, double y);  // 函数原型声明
+int addInts(int x, int y);              // 函数原型声明
 
-int main()
-{
+int main() {
     double a = 3.5;
     double b = 2.5;
     int c;
 
-    double sum1 = addDoubles(a, b); // 调用 addDoubles 函数，不需要类型转换
+    double sum1 = addDoubles(a, b);  // 调用 addDoubles 函数，不需要类型转换
     cout << "Sum of doubles: " << sum1 << endl;
 
-    c = addInts(a, b); // 调用 addInts 函数，需要将 double 转换为 int
+    c = addInts(a, b);  // 调用 addInts 函数，需要将 double 转换为 int
     cout << "Sum of ints: " << c << endl;
 }
 
 // addDoubles 函数定义
-double addDoubles(double x, double y)
-{
+double addDoubles(double x, double y) {
     return x + y;
 }
 
 // addInts 函数定义
-int addInts(int x, int y)
-{
+int addInts(int x, int y) {
     return x + y;
 }
 ```
@@ -684,26 +662,22 @@ using namespace std;
 
 const int Max_N = 20;
 
-unsigned long long factorialSum(int num)
-{
+unsigned long long factorialSum(int num) {
     unsigned long long sum = 0;
     unsigned long long factorial = 1;
 
-    for (int i = 1; i <= num; ++i)
-    {
-        factorial *= i; // 利用前一个阶乘的结果计算下一个阶乘
+    for (int i = 1; i <= num; ++i) {
+        factorial *= i;  // 利用前一个阶乘的结果计算下一个阶乘
         sum += factorial;
     }
     return sum;
 }
 
-int main()
-{
+int main() {
     int N;
     cout << "Enter N: ";
     cin >> N;
-    if (N < 0 || N > Max_N)
-    {
+    if (N < 0 || N > Max_N) {
         cout << "Invalid input!" << endl;
         return 1;
     }
@@ -769,17 +743,15 @@ $$
 ```cpp
 #include <iostream>
 
-void printAll(int a[], int n)   // 等价于 int* a
-{
+void printAll(int a[], int n) {  // 等价于 int* a
     for (int i = 0; i < n; ++i)
         std::cout << a[i] << ' ';
     std::cout << '\n';
 }
 
-int main()
-{
+int main() {
     int data[5] = {1, 2, 3, 4, 5};
-    printAll(data, 5);          // 数组名退化为指向首元素的指针
+    printAll(data, 5);  // 数组名退化为指向首元素的指针
 }
 ```
 
@@ -792,21 +764,19 @@ int main()
 阅读下面的程序，写出运行结果。
 
 ```cpp
-#include<iostream>
+#include <iostream>
 using namespace std;
-#include<cmath>
+#include <cmath>
 
-int f( int );
+int f(int);
 
-int main()
-{
+int main() {
     int i;
     for (i = 0; i < 3; i++)
         cout << f(i) << endl;
 }
 
-int f(int a)
-{
+int f(int a) {
     int b = 0, c = 1;
     b++;
     c++;
@@ -839,8 +809,8 @@ C++ 允许在函数声明中给传值形参指定默认值。调用时如果省�
 **第一，默认参数必须从右向左连续排列。** 一旦某个形参有默认值，它右边的所有形参都必须有默认值；不能出现“左边有默认值、右边没有”的情况。例如：
 
 ```cpp
-double distance(double x1, double y1, double x2 = 0, double y2 = 0); // 合法
-double distance(double x1, double y1, double x2 = 0, double y2);     // 非法
+double distance(double x1, double y1, double x2 = 0, double y2 = 0);  // 合法
+double distance(double x1, double y1, double x2 = 0, double y2);      // 非法
 ```
 
 第二行非法，是因为 `x2` 有默认值而它右边的 `y2` 没有。从调用角度看，实参是按位置从左向右匹配的；如果允许跳过中间的 `x2` 直接给 `y2`，编译器无法判断某个实参到底对应谁，所以语言要求默认值只能出现在参数表的尾部。
@@ -848,9 +818,9 @@ double distance(double x1, double y1, double x2 = 0, double y2);     // 非法
 **第二，默认值通常写在第一次声明（原型）中；原型已经写了，定义中就不能重复写。** 例如：
 
 ```cpp
-double distance(double x1, double y1, double x2 = 0, double y2 = 0); // 原型中给默认值
-double distance(double x1, double y1, double x2, double y2)           // 定义中不再重复
-{
+double distance(double x1, double y1, double x2 = 0, double y2 = 0);  // 原型中给默认值
+
+double distance(double x1, double y1, double x2, double y2) {         // 定义中不再重复
     return sqrt(pow(x1 - x2, 2) + pow(y1 - y2, 2));
 }
 ```
@@ -863,9 +833,8 @@ double distance(double x1, double y1, double x2, double y2)           // 定义�
 void ferror2(int x, int y = 0);
 void ferror2(int x);
 
-void test()
-{
-    ferror2(3); // 调用哪个？
+void test() {
+    ferror2(3);  // 调用哪个？
 }
 ```
 
@@ -885,13 +854,11 @@ void test()
 using namespace std;
 
 // 函数定义，具有两个默认参数
-double distance(double x1, double y1, double x2 = 0, double y2 = 0)
-{
+double distance(double x1, double y1, double x2 = 0, double y2 = 0) {
     return sqrt(pow(x1 - x2, 2) + pow(y1 - y2, 2));
 }
 
-int main()
-{
+int main() {
     double x1, y1, x2, y2;
 
     cout << "Enter coordinates of the first point (x1, y1): ";
@@ -899,15 +866,15 @@ int main()
     cout << "Enter coordinates of the second point (x2, y2): ";
     cin >> x2 >> y2;
 
-    double dist = distance(x1, y1, x2, y2); // 函数调用，不用默认参数
-    cout << "The distance between the points (" << x1 << ", " << y1 << ") and (" << x2 << ", " << y2 << ") is: "
-         << dist << endl;
+    double dist = distance(x1, y1, x2, y2);  // 函数调用，不用默认参数
+    cout << "The distance between the points (" << x1 << ", " << y1 << ") and (" << x2 << ", " << y2 << ") is: " << dist
+         << endl;
 
-    cout << "The distance between the points (" << x1 << ", " << y1 << ") and (" << 0 << ", " << 0 << ") is: "
-         << distance(x1, y1) << endl; // 函数调用，使用两个默认参数
+    cout << "The distance between the points (" << x1 << ", " << y1 << ") and (" << 0 << ", " << 0
+         << ") is: " << distance(x1, y1) << endl;  // 函数调用，使用两个默认参数
 
-    cout << "The distance between the points (" << x1 << ", " << y1 << ") and (" << x2 << ", " << 0 << ") is: "
-         << distance(x1, y1, x2) << endl; // 函数调用，使用一个默认参数
+    cout << "The distance between the points (" << x1 << ", " << y1 << ") and (" << x2 << ", " << 0
+         << ") is: " << distance(x1, y1, x2) << endl;  // 函数调用，使用一个默认参数
 }
 ```
 
@@ -977,20 +944,18 @@ D 还说明默认值不限于字面常量：它可以是任意在声明处可见
 阅读程序，写出运行结果。
 
 ```cpp
-#include<iostream>
+#include <iostream>
 using namespace std;
 
 void func(int a, int b, int c = 3, int d = 4);
 
-int main()
-{
+int main() {
     func(10, 15, 20, 30);
     func(10, 11, 12);
     func(12, 12);
 }
 
-void func(int a, int b, int c, int d)
-{
+void func(int a, int b, int c, int d) {
     cout << a << '\t' << b << '\t' << c << '\t' << d << endl;
 }
 ```
@@ -1018,8 +983,7 @@ void func(int a, int b, int c, int d)
 函数执行完 `return` 语句后，要把结果交给调用点。这里用“匿名对象”来描述按值返回的过程：函数通过一个没有名字的对象返回结果值，函数值的类型就是这个匿名对象的类型，`return` 语句把表达式的值赋给匿名对象。
 
 ```cpp
-Type FunctionName()
-{
+Type FunctionName() {
     // statements
     return expression;
 }
@@ -1042,16 +1006,14 @@ using namespace std;
 
 double volume(double, double);
 
-int main()
-{
+int main() {
     double vol, r, h;
     cin >> r >> h;
     vol = volume(r, h);
     cout << "Volume = " << vol << endl;
 }
 
-double volume(double radius, double height)
-{
+double volume(double radius, double height) {
     return 3.14 * radius * radius * height;
 }
 ```
@@ -1113,16 +1075,14 @@ double volume(double radius, double height)
 #include <iostream>
 using namespace std;
 
-double max(double a, double b)
-{
+double max(double a, double b) {
     if (a > b)
         return a;
     else
         return b;
 }
 
-int main()
-{
+int main() {
     int m = 5, n = 6;
     double result = 0;
     result = max(m, n);
@@ -1147,28 +1107,24 @@ int main()
 #include <iostream>
 using namespace std;
 
-void funcC()
-{
+void funcC() {
     cout << "this is a funcC" << endl;
     cout << "return funcC" << endl;
 }
 
-void funcB()
-{
+void funcB() {
     cout << "this is a funcB" << endl;
     funcC();
     cout << "return funcB" << endl;
 }
 
-void funcA()
-{
+void funcA() {
     cout << "this is a funcA" << endl;
     funcB();
     cout << "return funcA" << endl;
 }
 
-int main()
-{
+int main() {
     funcA();
     return 0;
 }
@@ -1207,24 +1163,21 @@ return funcA
 #include <iostream>
 using namespace std;
 
-int add(int a, int b)  // add 函数定义
-{
+int add(int a, int b) {  // add 函数定义
     cout << "Entering function: add" << endl;
     int result = a + b;
     cout << "Leaving function: add" << endl;
     return result;
 }
 
-int multiply(int a, int b)  // multiply 函数定义
-{
+int multiply(int a, int b) {  // multiply 函数定义
     cout << "Entering function: multiply" << endl;
-    int sum = add(a, b);  // 调用 add 函数，是嵌套调用
+    int sum = add(a, b);      // 调用 add 函数，是嵌套调用
     cout << "Leaving function: multiply" << endl;
     return sum * sum;
 }
 
-int main()
-{
+int main() {
     cout << "Entering function: main" << endl;
     int result = multiply(10, 30);
     cout << "The result of multiplying 10 and 30 is: " << result << endl;
@@ -1283,8 +1236,7 @@ $$
 #include <iostream>
 using namespace std;
 
-unsigned long long factorial(int n)  // 函数定义：求阶乘
-{
+unsigned long long factorial(int n) {  // 函数定义：求阶乘
     unsigned long long fact = 1;
     for (int i = 1; i <= n; ++i) {
         fact *= i;
@@ -1292,16 +1244,14 @@ unsigned long long factorial(int n)  // 函数定义：求阶乘
     return fact;
 }
 
-unsigned long long combination(int n, int k)  // 函数定义：求组合数
-{
+unsigned long long combination(int n, int k) {  // 函数定义：求组合数
     if (k > n) {
-        return 0;  // 如果 k 大于 n，则没有组合
+        return 0;                               // 如果 k 大于 n，则没有组合
     }
     return factorial(n) / (factorial(k) * factorial(n - k));
 }
 
-int main()
-{
+int main() {
     int n, k;
     // 获取用户输入的 n 和 k 值
     cout << "Enter n: ";
@@ -1311,8 +1261,7 @@ int main()
 
     // 计算组合数
     unsigned long long result = combination(n, k);
-    cout << "The number of combinations of " << n
-         << " items taken " << k << " at a time is: " << result << endl;
+    cout << "The number of combinations of " << n << " items taken " << k << " at a time is: " << result << endl;
 }
 ```
 
@@ -1353,8 +1302,7 @@ using namespace std;
 
 int f2(int, int);  // f2 在 f1 之后定义，先声明原型
 
-int f1(int a, int b)
-{
+int f1(int a, int b) {
     int c;
     a += a;
     b += b;
@@ -1362,15 +1310,13 @@ int f1(int a, int b)
     return c;
 }
 
-int f2(int a, int b)
-{
+int f2(int a, int b) {
     int c;
     c = b % 2;
     return a + c;
 }
 
-int main()
-{
+int main() {
     int a = 3, b = 4;
     cout << f1(a, b) << endl;
 }
@@ -1398,23 +1344,20 @@ using namespace std;
 
 int f2(int a, int b);
 
-int f1(int m, int n)
-{
+int f1(int m, int n) {
     m *= 2;
     n = n + m;
     return f2(m, n);
 }
 
-int f2(int a, int b)
-{
+int f2(int a, int b) {
     if (b % 2 == 0)
         return a + b / 2;
     else
         return a - b / 2;
 }
 
-int main()
-{
+int main() {
     cout << f1(3, 4);
 }
 ```
@@ -1483,24 +1426,21 @@ $$
 #include <iostream>
 using namespace std;
 
-long long factorial(int n)  // 函数定义
-{
-    if (n == 0)  // 基本情况即递归终止条件
+long long factorial(int n) {  // 函数定义
+    if (n == 0)               // 基本情况即递归终止条件
         return 1;
     else
         return n * factorial(n - 1);  // 递归调用
 }
 
-int main()
-{
+int main() {
     int number;
     cout << "Enter a positive integer: ";
     cin >> number;
 
     if (number < 0) {
         cout << "Factorial of a negative number doesn't exist.";
-    }
-    else {
+    } else {
         long long result = factorial(number);  // 函数调用
         cout << "Factorial of " << number << " = " << result << endl;
     }
@@ -1535,6 +1475,8 @@ F(3) = 3 * 2 = 6
 
 展开阶段，每一层都停在自己的 `return n * factorial(n - 1);` 上，等待下一层的结果；`F(0)` 返回 1 后，`F(1)` 才能完成乘法，接着 `F(2)`、`F(3)` 依次完成。这就是 4.3.1 的栈帧模型在递归中的表现：每层调用都有自己的 `n` 和一个“待完成的乘法”。用输出中的 4 验证：$4! = 4 \times 3! = 4 \times 6 = 24$。
 
+![递归调用栈：main 调用 factorial(3)，依次压入 factorial(2)、factorial(1)、factorial(0)；到达基例返回 1 后，F(1)=1、F(2)=2、F(3)=6 逐层回代](/images/cpp-course-rework/04-recursion-stack-factorial.webp)
+
 > **补充说明**　递归调用返回后，控制回到调用它的那一层，继续执行调用后面的语句。例 4.12 的 `Exiting` 行正好把这一顺序打印出来。搜索算法中的回溯还常在返回时恢复当前选择，例如撤销刚加入路径的元素，再尝试下一种选择。
 
 实现边界：最终代码用 `long long` 保存阶乘。在常见的 64 位 `long long` 环境中，$20!$ 还在范围内，$21!$ 就会溢出；如果返回类型写成 `int`（常见为 32 位），$13!$ 就已经超出范围。阶乘增长极快，递归深度和结果范围都要考虑。
@@ -1547,19 +1489,15 @@ F(3) = 3 * 2 = 6
 #include <iostream>
 using namespace std;
 
-void recursiveFunction(int n)  // 函数定义
-{
-    cout << "Entering function at: " << recursiveFunction
-         << '\t' << &n << ", value: " << n << endl;
+void recursiveFunction(int n) {  // 函数定义
+    cout << "Entering function at: " << recursiveFunction << '\t' << &n << ", value: " << n << endl;
     if (n > 0) {
         recursiveFunction(n - 1);  // 递归调用
     }
-    cout << "Exiting function at: " << recursiveFunction
-         << '\t' << &n << ", value: " << n << endl;
+    cout << "Exiting function at: " << recursiveFunction << '\t' << &n << ", value: " << n << endl;
 }
 
-int main()
-{
+int main() {
     recursiveFunction(5);  // 函数调用
 }
 ```
@@ -1622,19 +1560,17 @@ $$
 #include <iostream>
 using namespace std;
 
-int fib(int n)  // fib 函数定义
-{
+int fib(int n) {   // fib 函数定义
     if (n == 0) {
         return 0;  // fib(0) = 0
     }
     if (n == 1) {
-        return 1;  // fib(1) = 1
+        return 1;                    // fib(1) = 1
     }
     return fib(n - 1) + fib(n - 2);  // 递归调用 fib
 }
 
-int main()
-{
+int main() {
     int n;
     cout << "Enter the number of terms in the Fibonacci sequence: ";
     cin >> n;
@@ -1690,18 +1626,15 @@ using namespace std;
 
 int sumOfDivisors(int n, int divisor = 1);  // 函数原型声明，具有一个默认参数
 
-int main()
-{
+int main() {
     int number;
     cout << "Enter a positive integer: ";
     cin >> number;
-    cout << "Sum of divisors of " << number << " is: "
-         << sumOfDivisors(number) << endl;  // 函数调用
+    cout << "Sum of divisors of " << number << " is: " << sumOfDivisors(number) << endl;  // 函数调用
     return 0;
 }
 
-int sumOfDivisors(int n, int divisor)  // 函数定义
-{
+int sumOfDivisors(int n, int divisor) {  // 函数定义
     // 基本情况：如果除数大于 n 的平方根，所有除数已经检查完毕
     if (divisor > sqrt(n)) {
         return 0;  // 没有更多的除数，返回 0
@@ -1711,13 +1644,11 @@ int sumOfDivisors(int n, int divisor)  // 函数定义
         if (divisor == n / divisor) {
             // 只加一次（比如 4 的除数 2，只加 2）
             return divisor + sumOfDivisors(n, divisor + 1);
-        }
-        else {
+        } else {
             // 否则加两个（比如 6 的除数 1 和 6，2 和 3）
             return divisor + (n / divisor) + sumOfDivisors(n, divisor + 1);
         }
-    }
-    else {
+    } else {
         // 否则，继续检查下一个除数
         return sumOfDivisors(n, divisor + 1);
     }
@@ -1778,17 +1709,15 @@ Sum of divisors of 16 is: 31
 #include <iostream>
 using namespace std;
 
-void reverse()
-{
-    char ch;          // 局部量
+void reverse() {
+    char ch;  // 局部量
     cin >> ch;
     if (ch != '!')
         reverse();
     cout << ch;
 }
 
-int main()
-{
+int main() {
     cout << "Input a string : " << endl;
     reverse();
     cout << endl;
@@ -1825,15 +1754,13 @@ int main()
 #include <iostream>
 using namespace std;
 
-void reverse(int n)
-{
-    cout << n % 10;        // 输出最右一位数字
+void reverse(int n) {
+    cout << n % 10;       // 输出最右一位数字
     if (n / 10 != 0)
-        reverse(n / 10);   // 求商，递归
+        reverse(n / 10);  // 求商，递归
 }
 
-int main()
-{
+int main() {
     int k;
     cout << "Input a integer n: ";
     cin >> k;
@@ -1849,8 +1776,7 @@ int main()
 幻灯片问“可以直接取消递归，用循环代替吗？”答案是可以：
 
 ```cpp
-void reverse(int n)
-{
+void reverse(int n) {
     do {
         cout << n % 10;
         n /= 10;
@@ -1868,8 +1794,7 @@ void reverse(int n)
 #include <iostream>
 using namespace std;
 
-int age(int n)
-{
+int age(int n) {
     int f;
     if (n == 1)
         f = 10;
@@ -1878,8 +1803,7 @@ int age(int n)
     return f;
 }
 
-int main()
-{
+int main() {
     cout << "age : " << age(5) << endl;
 }
 ```
@@ -1901,13 +1825,12 @@ $$
 using namespace std;
 
 int rec(int n, int base = 4);
-int main()
-{
+
+int main() {
     cout << rec(3);
 }
 
-int rec(int n, int base)
-{
+int rec(int n, int base) {
     if (n == 1)
         return base;
     return rec(n - 1, base + 2) + n;
@@ -1931,13 +1854,12 @@ $$
 using namespace std;
 
 void draw(int n);
-int main()
-{
+
+int main() {
     draw(3);
 }
 
-void draw(int n)
-{
+void draw(int n) {
     if (n <= 0)
         return;
     cout << n << " ";
@@ -1993,15 +1915,13 @@ inline 返回类型 函数名(形式参数表);
 ```cpp
 inline int smallf();
 
-int main()
-{
+int main() {
     // ...
     a = smallf();
     // ...
 }
 
-int smallf()
-{
+int smallf() {
     // ...
 }
 ```
@@ -2009,13 +1929,11 @@ int smallf()
 形式二：没有单独原型，在定义处写 `inline`，且定义出现在使用之前：
 
 ```cpp
-inline int smallf()
-{
+inline int smallf() {
     // ...
 }
 
-int main()
-{
+int main() {
     // ...
     a = smallf();
     // ...
@@ -2029,15 +1947,13 @@ int main()
 ```cpp
 inline int smallf();
 
-int main()
-{
+int main() {
     // ...
     a = smallf();
     // ...
 }
 
-inline int smallf()
-{
+inline int smallf() {
     // ...
 }
 ```
@@ -2049,15 +1965,13 @@ inline int smallf()
 ```cpp
 int smallf();
 
-int main()
-{
+int main() {
     // ...
     a = smallf();
     // ...
 }
 
-inline int smallf()
-{
+inline int smallf() {
     // ...
 }
 ```
@@ -2072,18 +1986,15 @@ inline int smallf()
 #include <iostream>
 using namespace std;
 
-inline int add(int a, int b) // 内联函数定义
-{
+inline int add(int a, int b) {  // 内联函数定义
     return a + b;
 }
 
-inline int multiply(int a, int b) // 内联函数定义
-{
+inline int multiply(int a, int b) {  // 内联函数定义
     return a * b;
 }
 
-int main()
-{
+int main() {
     int sum = add(10, 20);
     int product = multiply(10, 30);
     cout << "10 + 20 = " << sum << endl;
@@ -2116,15 +2027,15 @@ int product = 10 * 30;
 函数重载让一组功能相似、但处理不同类型或个数参数的函数共用同一个名字。编译器根据**函数参数表**（也称函数特征标）进行调用匹配：参数的类型和个数不同，就是不同的重载版本。
 
 ```cpp
-void print(const char* str, int len); // #1
-void print(double d, int len);        // #2
-void print(int i, int len);           // #3
-void print(const char* str);          // #4
+void print(const char *str, int len);  // #1
+void print(double d, int len);         // #2
+void print(int i, int len);            // #3
+void print(const char *str);           // #4
 
-print("hello", 10); // 匹配 #1
-print(2024, 12);    // 匹配 #3
-print("student");   // 匹配 #4
-print(2024.0, 10);  // 匹配 #2
+print("hello", 10);                    // 匹配 #1
+print(2024, 12);                       // 匹配 #3
+print("student");                      // 匹配 #4
+print(2024.0, 10);                     // 匹配 #2
 ```
 
 匹配时优先选择不需要转换或转换最少的那一版。`2024` 是 `int`，直接匹配 #3；`2024.0` 是 `double`，直接匹配 #2；`"hello"` 是字符串字面量，传给 `const char*`。
@@ -2137,28 +2048,23 @@ print(2024.0, 10);  // 匹配 #2
 #include <iostream>
 using namespace std;
 
-void print(int i) // 重载函数：打印整数
-{
+void print(int i) {  // 重载函数：打印整数
     cout << "Printing int: " << i << endl;
 }
 
-void print(double f) // 重载函数：打印浮点数
-{
+void print(double f) {  // 重载函数：打印浮点数
     cout << "Printing double: " << f << endl;
 }
 
-void print(char c) // 重载函数：打印字符
-{
+void print(char c) {  // 重载函数：打印字符
     cout << "Printing char: " << c << endl;
 }
 
-void print(int i1, int i2) // 重载函数：打印两个整数
-{
+void print(int i1, int i2) {  // 重载函数：打印两个整数
     cout << "Printing two int: " << i1 << " " << i2 << endl;
 }
 
-int main()
-{
+int main() {
     print(5);     // 调用 int 版本的 print
     print(5.5);   // 调用 double 版本的 print
     print('A');   // 调用 char 版本的 print
@@ -2185,7 +2091,7 @@ Printing two int: 5 5
 
 ```cpp
 int average(int, int);
-double average(int, int); // 错误：函数重复声明
+double average(int, int);  // 错误：函数重复声明
 ```
 
 调用 `average(1, 2)` 时，编译器无法只凭实参决定选哪一个返回类型，因此这两个声明被视为同一函数。
@@ -2194,7 +2100,7 @@ double average(int, int); // 错误：函数重复声明
 
 ```cpp
 double circle_area(double r);
-double circle_area(double& r);
+double circle_area(double &r);
 ```
 
 常见规则把这对声明直接称为“重复说明”；更准确地说，声明本身可以存在，问题在调用匹配。不能靠它实现“按值/按引用”的重载。
@@ -2205,7 +2111,7 @@ double circle_area(double& r);
 void print(int, int);
 void print(int, int, int = 10);
 
-print(5, 3); // 错误：与两个 print 函数都匹配
+print(5, 3);  // 错误：与两个 print 函数都匹配
 ```
 
 `print(5, 3)` 既可调用两个参数的版本，也可调用第三个参数取默认值的版本，编译器无法抉择。
@@ -2217,7 +2123,7 @@ void print(int);
 void print(long);
 
 char c = '5';
-print(c); // 可能误认为两者都匹配
+print(c);  // 可能误认为两者都匹配
 ```
 
 按现代重载决议，`char→int` 是整型提升，`char→long` 是转换，`int` 版本的转换等级更好，实际会选 `int` 版本，并不构成二义。这个例子想提醒的是：重载时不要依赖隐式转换；如果确实需要区分，应提供精确匹配的版本，或在调用处显式转换。
@@ -2278,14 +2184,12 @@ A 只有返回类型不同，不是重载；B 两个声明完全相同，是重�
 #include <iostream>
 using namespace std;
 
-void function()
-{
-    int localVariable = 10; // 自动存储期，局部变量
+void function() {
+    int localVariable = 10;  // 自动存储期，局部变量
     cout << "Inside function: " << localVariable << endl;
 }
 
-int main()
-{
+int main() {
     function();
     // localVariable 在这里不可访问，因为它是局部变量
 }
@@ -2322,15 +2226,13 @@ Inside function: 10
 #include <iostream>
 using namespace std;
 
-static int globalVariable = 20; // 静态存储期，全局变量
+static int globalVariable = 20;  // 静态存储期，全局变量
 
-void function()
-{
+void function() {
     cout << "Inside function: " << globalVariable << endl;
 }
 
-int main()
-{
+int main() {
     cout << "Inside main: " << globalVariable << endl;
     function();
     return 0;
@@ -2356,15 +2258,13 @@ Inside function: 20
 #include <iostream>
 using namespace std;
 
-void function()
-{
-    static int staticLocalVariable = 30; // 静态存储期，静态局部变量
+void function() {
+    static int staticLocalVariable = 30;  // 静态存储期，静态局部变量
     staticLocalVariable += 1;
     cout << "Inside function: " << staticLocalVariable << endl;
 }
 
-int main()
-{
+int main() {
     function();
     function();
 }
@@ -2395,30 +2295,29 @@ using namespace std;
 
 int password(const int key);
 
-int main()
-{
-    if (password(123456)) // 调用函数，测试用户输入密码
+int main() {
+    if (password(123456))  // 调用函数，测试用户输入密码
         cout << "Welcome!" << endl;
     else
         cout << "Sorry, you are wrong!" << endl;
 }
 
-int password(const int key)
-{
-    static int n = 0; // 静态变量
+int password(const int key) {
+    static int n = 0;  // 静态变量
     int k;
     cout << "Please input your password: ";
-    cin >> k; // 输入密码
-    n++;      // 记录输入次数，即函数调用次数
-    if (n < 3) // 输入次数合法
-    {
-        if (k == key) return 1; // 密码正确
-        else password(key);     // 递归，重新输入
-    }
-    else // 连续输入3次
-    {
-        if (k == key) return 1; // 第3次正确
-        else return 0;
+    cin >> k;               // 输入密码
+    n++;                    // 记录输入次数，即函数调用次数
+    if (n < 3) {            // 输入次数合法
+        if (k == key)
+            return 1;       // 密码正确
+        else
+            password(key);  // 递归，重新输入
+    } else {                // 连续输入3次
+        if (k == key)
+            return 1;       // 第3次正确
+        else
+            return 0;
     }
 }
 ```
@@ -2437,7 +2336,7 @@ int password(const int key)
 第一，递归分支写的是 `else password(key);`，没有把内层调用的返回值传出来。这样第二层、第一层调用执行完 `if/else` 后会走到函数末尾，而有返回值的函数走到末尾属于未定义行为，`main` 得到的值不可靠。要正确传递结果，应写成：
 
 ```cpp
-else return password(key); // 把内层结果返回给外层
+else return password(key);  // 把内层结果返回给外层
 ```
 
 第二，`static n` 的生命周期是整个程序，不是一次登录。三次尝试用完后，如果再次调用 `password`，`n` 不会重新从 0 开始，而是继续累加；也就是说，“三次机会”是程序级的，不是每次登录重置。这个例子用来说明静态局部变量的跨调用保持，实际登录逻辑应把计数放在每次会话的对象里，并在新会话开始时重置。
@@ -2447,9 +2346,9 @@ else return password(key); // 把内层结果返回给外层
 用 `new` 和 `delete` 分配、释放的变量具有动态存储期，存放在堆区。它的生命周期由程序员控制：`new` 时开始，`delete` 时结束；忘记 `delete` 会造成内存泄漏，重复 `delete` 或使用已释放的指针会造成未定义行为。这部分内容在第5章详细展开。
 
 ```cpp
-int* p = new int(10); // 动态分配，堆区
+int *p = new int(10);  // 动态分配，堆区
 // 使用 *p
-delete p;             // 手动释放
+delete p;  // 手动释放
 p = nullptr;
 ```
 
@@ -2465,9 +2364,8 @@ p = nullptr;
 #include <iostream>
 using namespace std;
 
-int main()
-{
-    register int registerVariable = 50; // 历史寄存器提示，仍具有自动存储期
+int main() {
+    register int registerVariable = 50;  // 历史寄存器提示，仍具有自动存储期
     cout << "Inside main: " << registerVariable << endl;
 }
 ```
@@ -2497,15 +2395,13 @@ Inside main: 50
 #include <thread>
 using namespace std;
 
-thread_local int threadVariable = 60; // 线程存储
+thread_local int threadVariable = 60;  // 线程存储
 
-void threadFunction()
-{
+void threadFunction() {
     cout << "Inside thread: " << threadVariable << endl;
 }
 
-int main()
-{
+int main() {
     thread t1(threadFunction);
     thread t2(threadFunction);
     t1.join();
@@ -2539,17 +2435,15 @@ Inside thread: 60
 #include <iostream>
 using namespace std;
 
-extern int externalVariable; // 声明外部链接变量，该变量在文件2中定义
+extern int externalVariable;  // 声明外部链接变量，该变量在文件2中定义
 extern void function1();
 
-void function()
-{
+void function() {
     externalVariable = 70;
     cout << "Inside function: " << externalVariable << endl;
 }
 
-int main()
-{
+int main() {
     function();
     function1();
 }
@@ -2562,10 +2456,9 @@ int main()
 #include <iostream>
 using namespace std;
 
-int externalVariable = 80; // 定义外部链接变量
+int externalVariable = 80;  // 定义外部链接变量
 
-void function1()
-{
+void function1() {
     cout << "Inside function1: " << externalVariable << endl;
 }
 ```
@@ -2606,23 +2499,21 @@ g++ file1.cpp file2.cpp -o extern_demo
 阅读程序，写出输出结果。
 
 ```cpp
-#include<iostream>
+#include <iostream>
 using namespace std;
 
-int sub( int, int );
+int sub(int, int);
 int a = 1;
 
-int main()
-{
+int main() {
     int m = 1, n = 2, f;
-    f = sub( m, n );
+    f = sub(m, n);
     cout << a << '\t' << f << endl;
-    f = sub( m, n );
+    f = sub(m, n);
     cout << a << '\t' << f << endl;
 }
 
-int sub( int c, int d )
-{
+int sub(int c, int d) {
     static int m = 2, n = 5;
     cout << m << '\t' << n << '\t' << endl;
     a = ++a;
@@ -2674,9 +2565,8 @@ int sub( int c, int d )
 局部作用域通常存在于函数、代码块或循环内部。在其中声明的变量称为局部变量，只在该作用域内可见；离开作用域，**自动存储期**的局部变量就被销毁（`static` 局部变量是例外，它的对象继续存在）。
 
 ```cpp
-void function()
-{
-    int localVar = 10; // 局部作用域
+void function() {
+    int localVar = 10;  // 局部作用域
 }
 ```
 
@@ -2687,11 +2577,10 @@ void function()
 块作用域由一对花括号定义。块内声明的变量只在该块内可见；块可以嵌套，内层块的变量会隐藏同名的外层变量。
 
 ```cpp
-void function()
-{
-    int blockVar = 20; // 块作用域
+void function() {
+    int blockVar = 20;   // 块作用域
     {
-        int inner = 30; // 只在这个内层块可见
+        int inner = 30;  // 只在这个内层块可见
     }
     // 这里不能访问 inner
 }
@@ -2703,16 +2592,15 @@ void function()
 #include <iostream>
 using namespace std;
 
-int main()
-{
-    int a = 1; // 外层的 a
+int main() {
+    int a = 1;      // 外层的 a
     {
-        int a = 1; // 内层的 a
+        int a = 1;  // 内层的 a
         a++;
         cout << "inside a = " << a << endl;
-    } // 内层的 a 作用域结束
+    }  // 内层的 a 作用域结束
     cout << "outside a = " << a << endl;
-} // 外层的 a 作用域结束
+}  // 外层的 a 作用域结束
 ```
 
 **运行结果。**
@@ -2731,9 +2619,8 @@ outside a = 1
 函数作用域是整个函数内的区域。在函数作用域中声明的变量（包括函数参数）在整个函数内都是可见的。
 
 ```cpp
-void function(int param)
-{
-    int funcVar = 30; // 函数作用域
+void function(int param) {
+    int funcVar = 30;  // 函数作用域
 }
 ```
 
@@ -2744,7 +2631,7 @@ void function(int param)
 用 `static` 定义在文件作用域的变量，在程序整个运行期间都存在，但只在定义它的文件中可见。
 
 ```cpp
-static int staticVar = 40; // 文件作用域，内部链接
+static int staticVar = 40;  // 文件作用域，内部链接
 ```
 
 这就是前面说的**内部链接**：其他源文件不能通过 `extern` 访问它。称为“静态作用域”是一种方便说法；更准确的描述是“文件作用域 + 内部链接 + 静态存储期”。不要把文件作用域的 `static` 和函数内的 `static` 混为一谈：前者改链接性，后者改存储期。
@@ -2754,7 +2641,7 @@ static int staticVar = 40; // 文件作用域，内部链接
 全局作用域是所有函数之外的区域（更准确地说，是全局命名空间作用域）。全局变量从定义的位置开始，到本翻译单元（源文件）末尾都可见，除非被其他作用域中的同名变量隐藏；其他源文件要通过 `extern` 声明才能访问同一个对象。
 
 ```cpp
-int globalVar = 50; // 全局作用域
+int globalVar = 50;  // 全局作用域
 ```
 
 **例：全局变量 a、b、c 的可见性**
@@ -2765,25 +2652,22 @@ int globalVar = 50; // 全局作用域
 #include <iostream>
 using namespace std;
 
-int a = 1, b = 1; // a、b 的作用域从这里开始
+int a = 1, b = 1;  // a、b 的作用域从这里开始
 
-void f1(int x) // f1 可以访问 a、b
-{
+void f1(int x) {   // f1 可以访问 a、b
     a = x * x;
     b = a * x;
 }
 
-int c; // c 的作用域从这里开始，默认初始值为 0
+int c;                   // c 的作用域从这里开始，默认初始值为 0
 
-void f2(int x, int y) // f2 可以访问 a、b、c
-{
+void f2(int x, int y) {  // f2 可以访问 a、b、c
     a = x > y ? x : y;
     b = x < y ? x : y;
     c = x + y;
 }
 
-int main() // main 可以访问 a、b、c
-{
+int main() {  // main 可以访问 a、b、c
     f1(4);
     cout << "call function f1 :\n";
     cout << "a = " << a << ", b = " << b << endl;
@@ -2817,11 +2701,10 @@ a = 23 , b = 10 , c = 33
 #include <iostream>
 using namespace std;
 
-int x; // 全局变量，零初始化为 0
+int x;  // 全局变量，零初始化为 0
 
-int main()
-{
-    int x = 256; // 局部变量，屏蔽同名的全局 x
+int main() {
+    int x = 256;  // 局部变量，屏蔽同名的全局 x
     cout << "global variable x = " << ::x << endl;
     cout << "local variable x = " << x << endl;
 }
@@ -2843,9 +2726,8 @@ local variable x = 256
 命名空间用于组织代码、避免名称冲突。在命名空间中声明的标识符只在该命名空间内可见，除非使用 `using` 声明、`using namespace` 或命名空间别名访问。具体用法在 4.7 节展开。
 
 ```cpp
-namespace MyNamespace
-{
-    int namespaceVar = 60; // 命名空间作用域
+namespace MyNamespace {
+int namespaceVar = 60;  // 命名空间作用域
 }
 ```
 
@@ -2861,11 +2743,9 @@ using namespace std;
 
 int a = 1;
 
-int main()
-{
+int main() {
     int a = 5;
-    if (a > 0)
-    {
+    if (a > 0) {
         int a = 10;
         cout << a << " ";
     }
@@ -2894,8 +2774,7 @@ using namespace std;
 
 int x = 100;
 
-void fun()
-{
+void fun() {
     int x = 20;
     static int y = 10;
     x++;
@@ -2903,8 +2782,7 @@ void fun()
     cout << x << "," << y << " ";
 }
 
-int main()
-{
+int main() {
     fun();
     fun();
     cout << x << endl;
@@ -2956,10 +2834,10 @@ int main()
 `#define` 用来定义宏。宏可以是一个符号常量，也可以是一段带参数的替换文本。`#undef` 用来取消一个宏的定义。
 
 ```cpp
-#define PI 3.14159          // 定义符号常量
-#define SQUARE(x) (x * x)   // 定义宏函数
+#define PI 3.14159         // 定义符号常量
+#define SQUARE(x) (x * x)  // 定义宏函数
 #define MAX 100
-#undef MAX                  // 取消 MAX 的定义
+#undef MAX                 // 取消 MAX 的定义
 ```
 
 - **符号常量宏**：把一个标识符定义为一个值。预处理时，程序正文中出现的 `PI` 会被替换成 `3.14159`。
@@ -3002,10 +2880,9 @@ using namespace std;
 // 不带参数宏替换。在程序正文中，用 3.1415926 代替 PI
 #define PI 3.1415926
 // 带参数宏替换。在程序正文中，PI*r*r 代替 area(x)，r 是参数
-#define area(r) PI*r*r
+#define area(r) PI * r * r
 
-int main()
-{
+int main() {
     double x, s;
     x = 3.6;
     s = area(x);
@@ -3029,11 +2906,13 @@ using namespace std;
 
 // 不带参数的宏替换，在 C++ 中使用常量定义：
 const double PI = 3.1415926;
-// 带参数宏替换，C++ 使用内联函数：
-inline double area(double r) { return PI * r * r; }
 
-int main()
-{
+// 带参数宏替换，C++ 使用内联函数：
+inline double area(double r) {
+    return PI * r * r;
+}
+
+int main() {
     double x, s;
     x = 3.6;
     s = area(x);
@@ -3108,11 +2987,11 @@ int main()
 
 ```cpp
 #ifdef DEBUG
-    cout << "Debug mode" << endl;
+cout << "Debug mode" << endl;
 #elif defined(RELEASE)
-    cout << "Release mode" << endl;
+cout << "Release mode" << endl;
 #else
-    cout << "Unknown mode" << endl;
+cout << "Unknown mode" << endl;
 #endif
 ```
 
@@ -3129,8 +3008,7 @@ int main()
 #ifndef CALCULATE_H
 #define CALCULATE_H
 
-double circle(double radius)
-{
+double circle(double radius) {
     const double pi = 3.14159;
     return pi * radius * radius;
 }
@@ -3150,8 +3028,7 @@ using namespace std;
 
 //#define TEST
 
-int main()
-{
+int main() {
 #ifdef TEST
     cout << "TEST已定义" << endl;
 #else
@@ -3247,7 +3124,7 @@ int main() {
 
 int add(int a, int b);
 
-#endif // FUNCTIONS_H
+#endif  // FUNCTIONS_H
 ```
 
 **`config.h`**
@@ -3259,7 +3136,7 @@ int add(int a, int b);
 
 #define VERSION "1.0.0"
 
-#endif // CONFIG_H
+#endif  // CONFIG_H
 ```
 
 **`functions.cpp`**
@@ -3337,8 +3214,7 @@ C++ 标准库的所有实体，包括函数、对象、类型定义等，都放�
 #include <iostream>  // 包含头文件
 using namespace std;
 
-int main()
-{
+int main() {
     int a, b;
     cin >> a;
     cin >> b;
@@ -3356,8 +3232,7 @@ int main()
 using std::cin;
 using std::cout;
 
-int main()
-{
+int main() {
     int a, b;
     cin >> a;
     cin >> b;
@@ -3375,8 +3250,7 @@ int main()
 // 方法三：
 #include <iostream>
 
-int main()
-{
+int main() {
     int a, b;
     std::cin >> a;
     std::cin >> b;
@@ -3408,14 +3282,12 @@ namespace 标识符 {
 ```cpp
 #include <iostream>
 
-namespace MyNamespace
-{
-    int value = 10;
+namespace MyNamespace {
+int value = 10;
 
-    void function()
-    {
-        std::cout << "Inside MyNamespace" << std::endl;
-    }
+void function() {
+    std::cout << "Inside MyNamespace" << std::endl;
+}
 }
 ```
 
@@ -3431,25 +3303,21 @@ std::cout << MyNamespace::value << std::endl;
 命名空间实际上是一个作用域，可以嵌套。一个命名空间中可以定义多个其他命名空间：
 
 ```cpp
-namespace A
-{
-    void f();
-    void g();
+namespace A {
+void f();
+void g();
 }
 
-namespace B
-{
-    void h();
+namespace B {
+void h();
 
-    namespace C
-    {
-        void i();
-    }
+namespace C {
+void i();
+}
 }
 
-namespace A   // 为 namespace A 追加说明
-{
-    void j();
+namespace A {  // 为 namespace A 追加说明
+void j();
 }
 ```
 
@@ -3477,7 +3345,7 @@ std::cout << MyNamespace::value << std::endl;
 
 ```cpp
 using MyNamespace::value;
-std::cout << value << std::endl;   // 直接使用 value
+std::cout << value << std::endl;  // 直接使用 value
 ```
 
 这条 `using` 只引入 `value`，没有引入 `function`；如果还要直接调用 `function`，需要再写 `using MyNamespace::function;`，或者继续写 `MyNamespace::function()`。
@@ -3486,8 +3354,8 @@ std::cout << value << std::endl;   // 直接使用 value
 
 ```cpp
 using namespace MyNamespace;
-function();                        // 直接使用 function
-std::cout << value << std::endl;   // 直接使用 value
+function();                       // 直接使用 function
+std::cout << value << std::endl;  // 直接使用 value
 ```
 
 `using namespace MyNamespace;` 让 `MyNamespace` 中的所有名字在当前作用域内都可以不加限定地使用。
@@ -3514,20 +3382,17 @@ std::cout << value << std::endl;   // 直接使用 value
 命名空间可以嵌套定义，以提供更细粒度的代码组织：
 
 ```cpp
-namespace MyNamespace
-{
-    namespace NestedNamespace
-    {
-        int nestedValue = 20;
-    }
+namespace MyNamespace {
+namespace NestedNamespace {
+int nestedValue = 20;
+}
 }
 
-namespace MN = MyNamespace::NestedNamespace; // MN 是 MyNamespace::NestedNamespace 的别名
+namespace MN = MyNamespace::NestedNamespace;  // MN 是 MyNamespace::NestedNamespace 的别名
 
-int main()
-{
-    MyNamespace::NestedNamespace::nestedValue = 40; // 访问嵌套命名空间中的变量
-    MN::nestedValue = 40;                           // 使用别名访问命名空间中的实体
+int main() {
+    MyNamespace::NestedNamespace::nestedValue = 40;  // 访问嵌套命名空间中的变量
+    MN::nestedValue = 40;                            // 使用别名访问命名空间中的实体
 }
 ```
 
@@ -3548,14 +3413,14 @@ int main()
 
 #include <iostream>
 
-namespace MyLibrary { // 定义命名空间 MyLibrary
-    void libraryFunction()
-    {
-        std::cout << "Function from MyLibrary" << std::endl;
-    }
+namespace MyLibrary {  // 定义命名空间 MyLibrary
+
+void libraryFunction() {
+    std::cout << "Function from MyLibrary" << std::endl;
+}
 }
 
-#endif // MY_HEADER_H
+#endif  // MY_HEADER_H
 ```
 
 `main.cpp`：
@@ -3563,7 +3428,7 @@ namespace MyLibrary { // 定义命名空间 MyLibrary
 ```cpp
 // main.cpp
 #include "my_header.h"
-using namespace MyLibrary; // 使用命名空间 MyLibrary
+using namespace MyLibrary;  // 使用命名空间 MyLibrary
 
 int main() {
     libraryFunction();
@@ -3590,34 +3455,33 @@ Function from MyLibrary
 #include <iostream>
 using namespace std;
 
-namespace A
-{
-    void f()
-    { cout << "f() : from namespace A\n"; }
-
-    void g()
-    { cout << "g() : from namespace A\n"; }
-
-    namespace B
-    {
-        void f()
-        { cout << "f() : from namespace B\n"; }
-
-        namespace C
-        {
-            void f()
-            { cout << "f() : from namespace C\n"; }
-        }
-    }
+namespace A {
+void f() {
+    cout << "f() : from namespace A\n";
 }
 
-void g()
-{
+void g() {
+    cout << "g() : from namespace A\n";
+}
+
+namespace B {
+void f() {
+    cout << "f() : from namespace B\n";
+}
+
+namespace C {
+void f() {
+    cout << "f() : from namespace C\n";
+}
+}
+}
+}
+
+void g() {
     cout << "g() : from global namespace" << endl;
 }
 
-int main()
-{
+int main() {
     // 调用全局命名空间中的 g 函数
     g();
     // 调用命名空间 A 中的 f 和 g 函数
@@ -3690,20 +3554,19 @@ $$
 #include <iostream>
 using namespace std;
 
-int gcd(int x1, int x2); // 声明求最大公约数的函数
-int lcm(int x1, int x2); // 声明求最小公倍数的函数
+int gcd(int x1, int x2);  // 声明求最大公约数的函数
+int lcm(int x1, int x2);  // 声明求最小公倍数的函数
 
-int main()
-{
+int main() {
     int a1, a2;
     cout << "Enter two positive integers: ";
-    cin >> a1 >> a2; // 用户输入两个参数
-    cout << "The GCD of " << a1 << " and " << a2 << " is " << gcd(a1, a2) << endl; // gcd函数调用
-    cout << "The LCM of " << a1 << " and " << a2 << " is " << lcm(a1, a2) << endl; // lcm函数调用
+    cin >> a1 >> a2;                                                                // 用户输入两个参数
+    cout << "The GCD of " << a1 << " and " << a2 << " is " << gcd(a1, a2) << endl;  // gcd函数调用
+    cout << "The LCM of " << a1 << " and " << a2 << " is " << lcm(a1, a2) << endl;  // lcm函数调用
     return 0;
 }
 
-int gcd(int x1, int x2) { // 求最大公约数函数定义
+int gcd(int x1, int x2) {  // 求最大公约数函数定义
     while (x2 != 0) {
         int temp = x2;
         x2 = x1 % x2;
@@ -3712,7 +3575,7 @@ int gcd(int x1, int x2) { // 求最大公约数函数定义
     return x1;
 }
 
-int lcm(int x1, int x2) { // 求最小公倍数函数定义
+int lcm(int x1, int x2) {  // 求最小公倍数函数定义
     return (x1 * x2) / gcd(x1, x2);
 }
 ```
@@ -3787,8 +3650,9 @@ num != reverseInt(num)
 #include <cmath>
 using namespace std;
 
-bool isPrime(int k) { // 判断素数
-    if (k < 2) return false;
+bool isPrime(int k) {  // 判断素数
+    if (k < 2)
+        return false;
     int bound = sqrt(k);
     for (int i = 2; i <= bound; i++) {
         if (k % i == 0) {
@@ -3798,7 +3662,7 @@ bool isPrime(int k) { // 判断素数
     return true;
 }
 
-int reverseInt(int n) { // 整数反转函数
+int reverseInt(int n) {  // 整数反转函数
     int res = 0;
     while (n) {
         res = res * 10 + n % 10;
@@ -3811,7 +3675,7 @@ int main() {
     int n, cnt = 0;
     cout << "Enter the number of emirps to generate: ";
     cin >> n;
-    int num = 2; // 从2开始检查每个数
+    int num = 2;  // 从2开始检查每个数
     while (cnt < n) {
         if (isPrime(num) && isPrime(reverseInt(num)) && num != reverseInt(num)) {
             cout << num << " ";
@@ -3915,7 +3779,7 @@ void hanoi(int n, char from_rod, char aux_rod, char to_rod);
 int main() {
     int n;
     cout << "Enter the number of disks: ";
-    cin >> n;  // 用户输入圆盘的数量
+    cin >> n;                 // 用户输入圆盘的数量
     hanoi(n, 'A', 'B', 'C');  // 将 n 个圆盘从 A 柱移动到 C 柱，B 柱作为辅助
 }
 
@@ -4024,8 +3888,7 @@ int main() {
     int n;
     cout << "Enter the number of steps: ";
     cin >> n;  // 用户输入台阶数
-    cout << "Total number of ways to jump " << n << " steps is: "
-         << frogJump(n) << endl;
+    cout << "Total number of ways to jump " << n << " steps is: " << frogJump(n) << endl;
 }
 
 int frogJump(int n) {  // 递归函数定义：计算青蛙跳 n 个台阶的跳法数量
@@ -4066,23 +3929,19 @@ using namespace std;
 
 double Hermit(double x, int n);
 
-int main()
-{
+int main() {
     int n = 3;
     double x = 2.0;
-    cout << "Hermit(" << fixed << setprecision(1) << x << "," << n << ")="
-         << Hermit(x, n);
+    cout << "Hermit(" << fixed << setprecision(1) << x << "," << n << ")=" << Hermit(x, n);
 }
 
-double Hermit(double x, int n)
-{
+double Hermit(double x, int n) {
     if (n == 0)
         return 1;
+    else if (n == 1)
+        return 2 * x;
     else
-        if (n == 1)
-            return 2 * x;
-        else
-            return 2 * x * Hermit(x, n - 1) - 2 * (n - 1) * Hermit(x, n - 2);
+        return 2 * x * Hermit(x, n - 1) - 2 * (n - 1) * Hermit(x, n - 2);
 }
 ```
 
@@ -4118,11 +3977,9 @@ Hermit(2.0,3)=40.0
 #include <iostream>
 using namespace std;
 
-void print(int x, int y, char ch)
-{
+void print(int x, int y, char ch) {
     int i;
-    if (x)
-    {
+    if (x) {
         for (i = 0; i < y; i++)
             cout << " ";
         for (i = 0; i < 2 * x - 1; i++)
@@ -4132,8 +3989,7 @@ void print(int x, int y, char ch)
     }
 }
 
-int main()
-{
+int main() {
     print(3, 0, '*');
 }
 ```

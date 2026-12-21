@@ -2,7 +2,7 @@
 slug: "03-control-flow"
 title: "流程控制"
 summary: "选择、循环与流程转向语句，以及课堂例题和练习。"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-21"
 content_type: "reference"
 group: "course"
 displayNumber: "3"
@@ -59,14 +59,13 @@ $$
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int n, absn;
     cout << "请输入一个整数：";
     cin >> n;
-    absn = n;              // 先假设 n 非负
+    absn = n;       // 先假设 n 非负
     if (n <= 0)
-        absn = -n;         // n 为负（或 0）时取相反数
+        absn = -n;  // n 为负（或 0）时取相反数
     cout << "n的绝对值为：" << absn << endl;
     return 0;
 }
@@ -98,8 +97,7 @@ else {
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int n;
     cout << "请输入一个整数：";
     cin >> n;
@@ -122,8 +120,7 @@ int main()
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     double num1, num2, num3, max;
     cout << "请输入三个学生的综合测评分：";
     cin >> num1 >> num2 >> num3;
@@ -147,8 +144,10 @@ C++ 规定：**`else` 默认与前面离它最近、并且还没有与其他 `el
 
 ```cpp
 if (E1)
-    if (E2) S1;
-    else S2;
+    if (E2)
+        S1;
+    else
+        S2;
 ```
 
 这里的 `else` 与内层的 `if (E2)` 配对，执行条件是：
@@ -161,9 +160,10 @@ if (E1)
 
 ```cpp
 if (E1) {
-    if (E2) S1;
-}
-else S2;
+    if (E2)
+        S1;
+} else
+    S2;
 ```
 
 > **易错点**：此时 `S2` 的执行条件是 `!E1`。**缩进不决定配对关系，花括号才决定。**
@@ -175,8 +175,7 @@ else S2;
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int num;
     cout << "请输入综合测评分：";
     cin >> num;
@@ -217,8 +216,7 @@ $$
 #include <iomanip>
 using namespace std;
 
-int main()
-{
+int main() {
     double t, p, w, s;
     cout << "Please input weight (ton): ";
     cin >> w;
@@ -251,16 +249,14 @@ int main()
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int Inta;
     cout << "请输入一个整数：";
     cin >> Inta;
     if (Inta >= 0) {
         if (Inta > 0)
             cout << "正数\n";
-    }
-    else
+    } else
         cout << "负数\n";
     return 0;
 }
@@ -277,8 +273,7 @@ int main()
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int num1, num2, num3;
     cout << "请输入三个同学的综合测评分：";
     cin >> num1 >> num2 >> num3;
@@ -290,13 +285,12 @@ int main()
             cout << num3 << '\t' << num1 << '\t' << num2 << endl;
         else
             cout << num1 << '\t' << num3 << '\t' << num2 << endl;
+    else if (num2 <= num3)
+        cout << num3 << '\t' << num2 << '\t' << num1 << endl;
+    else if (num3 >= num1)
+        cout << num2 << '\t' << num3 << '\t' << num1 << endl;
     else
-        if (num2 <= num3)
-            cout << num3 << '\t' << num2 << '\t' << num1 << endl;
-        else if (num3 >= num1)
-            cout << num2 << '\t' << num3 << '\t' << num1 << endl;
-        else
-            cout << num2 << '\t' << num1 << '\t' << num3 << endl;
+        cout << num2 << '\t' << num1 << '\t' << num3 << endl;
     return 0;
 }
 ```
@@ -324,25 +318,21 @@ $$
 #include <cmath>
 using namespace std;
 
-int main()
-{
+int main() {
     double a, b, c, d, x1, x2, rp, ip;
     cout << "a, b, c = ";
     cin >> a >> b >> c;
     if (fabs(a) <= 1e-8) {
         cout << "It is not quadratic." << endl;
-    }
-    else {
+    } else {
         d = b * b - 4 * a * c;
         if (fabs(d) <= 1e-8) {
             cout << "It has two equal real roots: " << -b / (2 * a) << endl;
-        }
-        else if (d > 1e-8) {
+        } else if (d > 1e-8) {
             x1 = (-b + sqrt(d)) / (2 * a);
             x2 = (-b - sqrt(d)) / (2 * a);
             cout << "It has two distinct real roots: " << x1 << " and " << x2 << endl;
-        }
-        else {
+        } else {
             rp = -b / (2 * a);
             ip = sqrt(-d) / (2 * a);
             cout << "It has two complex roots: " << endl;
@@ -384,8 +374,7 @@ C 中内层 `if (x < 0)` 的 `else` 与它自己配对，外层的 `else` 与 `i
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int a, b, c, d, x;
     a = c = 0;
     b = 1;
@@ -445,22 +434,16 @@ default:
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int x;
     cout << "请输入一个整数：";
     cin >> x;
     switch (x) {
-    case 1:
-        cout << "红楼梦" << endl;
-    case 2:
-        cout << "西游记" << endl;
-    case 3:
-        cout << "三国演义" << endl;
-    case 4:
-        cout << "水浒传" << endl;
-    default:
-        cout << "输入错误" << endl;
+    case 1: cout << "红楼梦" << endl;
+    case 2: cout << "西游记" << endl;
+    case 3: cout << "三国演义" << endl;
+    case 4: cout << "水浒传" << endl;
+    default: cout << "输入错误" << endl;
     }
     cout << "程序运行结束！" << endl;
     return 0;
@@ -473,20 +456,11 @@ int main()
 
 ```cpp
 switch (x) {
-case 1:
-    cout << "红楼梦" << endl;
-    break;
-case 2:
-    cout << "西游记" << endl;
-    break;
-case 3:
-    cout << "三国演义" << endl;
-    break;
-case 4:
-    cout << "水浒传" << endl;
-    break;
-default:
-    cout << "输入错误" << endl;
+case 1: cout << "红楼梦" << endl; break;
+case 2: cout << "西游记" << endl; break;
+case 3: cout << "三国演义" << endl; break;
+case 4: cout << "水浒传" << endl; break;
+default: cout << "输入错误" << endl;
 }
 ```
 
@@ -508,28 +482,31 @@ default:
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int year, month, days;
     cout << "输入年份：";
     cin >> year;
     cout << "输入月份：";
     cin >> month;
     switch (month) {
-    case 1: case 3: case 5: case 7: case 8: case 10: case 12:
-        days = 31;
-        break;
-    case 4: case 6: case 9: case 11:
-        days = 30;
-        break;
+    case 1:
+    case 3:
+    case 5:
+    case 7:
+    case 8:
+    case 10:
+    case 12: days = 31; break;
+    case 4:
+    case 6:
+    case 9:
+    case 11: days = 30; break;
     case 2:
         if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0)
             days = 29;
         else
             days = 28;
         break;
-    default:
-        days = 0;
+    default: days = 0;
     }
     if (days != 0)
         cout << "本月的天数为：" << days << endl;
@@ -548,8 +525,7 @@ int main()
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     double num1, num2, result;
     bool ok = true;
     char op;
@@ -594,8 +570,7 @@ default: i++;
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int a = 0, b = 1;
     switch (a) {
     case 0:
@@ -667,9 +642,8 @@ $$
 #include <iostream>
 using namespace std;
 
-int main()
-{
-    int n, sum = 0, i = 1;   // i 为循环控制变量
+int main() {
+    int n, sum = 0, i = 1;  // i 为循环控制变量
     cout << "请输入n的值：";
     cin >> n;
     while (i <= n) {
@@ -690,20 +664,18 @@ int main()
 #include <iostream>
 using namespace std;
 
-const int Maxint = 2147483647;   // 32 位 int 的最大值
+const int Maxint = 2147483647;  // 32 位 int 的最大值
 
-int main()
-{
+int main() {
     int n, sum = 0, i = 1;
-    bool overflow = false;       // 未溢出为 false，溢出为 true
+    bool overflow = false;  // 未溢出为 false，溢出为 true
     cout << "请输入n的值：";
     cin >> n;
     while (i <= n) {
-        if (sum <= Maxint - i) { // 加之前先判断
+        if (sum <= Maxint - i) {  // 加之前先判断
             sum = sum + i;
             i++;
-        }
-        else {
+        } else {
             overflow = true;
             break;
         }
@@ -725,11 +697,10 @@ int main()
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     const int ListSize = 5;
-    int processed = 0;       // 已处理个数
-    double sum = 0;          // 累加器
+    int processed = 0;  // 已处理个数
+    double sum = 0;     // 累加器
     cout << "Please enter " << ListSize << " numbers" << endl;
     while (processed < ListSize) {
         double value;
@@ -752,8 +723,7 @@ int main()
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int processed = 0;
     double sum = 0, value;
     cout << "Please enter list of numbers" << endl;
@@ -764,8 +734,7 @@ int main()
     if (processed > 0) {
         double average = sum / processed;
         cout << "Average: " << average << endl;
-    }
-    else {
+    } else {
         cout << "No list to average" << endl;
     }
     return 0;
@@ -801,8 +770,7 @@ using namespace std;
 
 const double EPS = 0.0001;
 
-int main()
-{
+int main() {
     double a, x1, x2;
     cout << "请输入一个正数：";
     cin >> a;
@@ -841,8 +809,7 @@ $$
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int m, n, a, b, r;
     cout << "input two integers:\n";
     cout << "? ";
@@ -852,12 +819,11 @@ int main()
     if (m > n) {
         a = m;
         b = n;
-    }
-    else {
+    } else {
         a = n;
         b = m;
     }
-    r = b;                 // 余数初值，保证第一次进入循环
+    r = b;  // 余数初值，保证第一次进入循环
     while (r != 0) {
         r = a % b;
         a = b;
@@ -963,22 +929,22 @@ $$
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int Dec = 0;
     char ch = '\0';
     cout << "Binary = ";
     do {
-        if (!cin.get(ch)) {            // 读到文件结束
+        if (!cin.get(ch)) {  // 读到文件结束
             cout << "No binary digits.\n";
             return 0;
         }
-    } while (ch != '0' && ch != '1');   // 跳过前导符号，直到第一个 0 或 1
+    } while (ch != '0' && ch != '1');  // 跳过前导符号，直到第一个 0 或 1
     do {
-        Dec += ch - '0';               // 把字符转换为数字并累加
-        if (!cin.get(ch)) break;       // 没有下一位，结束
+        Dec += ch - '0';  // 把字符转换为数字并累加
+        if (!cin.get(ch))
+            break;        // 没有下一位，结束
         if (ch == '0' || ch == '1')
-            Dec *= 2;                  // 还有下一位，已转换部分左移一位
+            Dec *= 2;     // 还有下一位，已转换部分左移一位
     } while (ch == '0' || ch == '1');
     cout << "Decimal = " << Dec << '\n';
     return 0;
@@ -1002,15 +968,14 @@ $$
 #include <cmath>
 using namespace std;
 
-int main()
-{
+int main() {
     long int i;
     double sum, term, pi;
     sum = 1;
     i = 1;
     do {
         i += 1;
-        term = 1.0 / (double(i) * i);   // 用 double 避免 i*i 在 32 位 long 上溢出
+        term = 1.0 / (double(i) * i);  // 用 double 避免 i*i 在 32 位 long 上溢出
         sum += term;
     } while (term >= 1.0e-12);
     pi = sqrt(sum * 6);
@@ -1049,16 +1014,14 @@ $$
 #include <cmath>
 using namespace std;
 
-int main()
-{
+int main() {
     double x0, x1, epsilon;
     cout << "Input test root, x0 = ";
     cin >> x0;
     cout << "Input precision, epsilon = ";
     cin >> epsilon;
     do {
-        x1 = x0 - (pow(x0, 3) + 2 * pow(x0, 2) + 10 * x0 - 20)
-                  / (3 * pow(x0, 2) + 4 * x0 + 10);
+        x1 = x0 - (pow(x0, 3) + 2 * pow(x0, 2) + 10 * x0 - 20) / (3 * pow(x0, 2) + 4 * x0 + 10);
         x0 = x1;
     } while (fabs(pow(x1, 3) + 2 * pow(x1, 2) + 10 * x1 - 20) > epsilon);
     cout << "The root is : " << x0 << endl;
@@ -1099,18 +1062,17 @@ $$
 #include <cmath>
 using namespace std;
 
-int main()
-{
+int main() {
     long int n;
     double x, term, sinx;
     cout << "x = ";
     cin >> x;
-    n = 1;          // 当前项 x 的指数
-    sinx = x;       // 累加器初值
-    term = x;       // 当前项
+    n = 1;                               // 当前项 x 的指数
+    sinx = x;                            // 累加器初值
+    term = x;                            // 当前项
     do {
-        n += 2;                                  // 指数加 2
-        term *= (-x * x) / (n - 1) / n;          // 由前一项递推当前项
+        n += 2;                          // 指数加 2
+        term *= (-x * x) / (n - 1) / n;  // 由前一项递推当前项
         sinx += term;
     } while (fabs(term) >= 1e-8);
     cout << "sin(" << x << ") = " << sinx << endl;
@@ -1139,8 +1101,7 @@ do {
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int i = 0, j = 5;
     do {
         i++;
@@ -1207,13 +1168,14 @@ for (; i <= 100; i++)
     sum += i;
 
 // 2. 省略表达式2：在循环体中用 break 退出
-for (i = 1; ; i++) {
+for (i = 1;; i++) {
     sum += i;
-    if (i > 100) break;
+    if (i > 100)
+        break;
 }
 
 // 3. 省略表达式3：把更新放进循环体
-for (i = 1; i <= 100; ) {
+for (i = 1; i <= 100;) {
     sum += i;
     i++;
 }
@@ -1236,8 +1198,7 @@ using namespace std;
 
 const int Maxint = 2147483647;
 
-int main()
-{
+int main() {
     int i, n;
     long int t;
     bool overflow = false;
@@ -1245,10 +1206,9 @@ int main()
     cin >> n;
     t = 1;
     for (i = 1; i <= n; i++) {
-        if (t <= Maxint / i) {   // 乘之前判断
+        if (t <= Maxint / i) {  // 乘之前判断
             t *= i;
-        }
-        else {
+        } else {
             overflow = true;
             break;
         }
@@ -1270,8 +1230,7 @@ $12! = 479001600$，在 32 位 `int` 范围内；$13! = 6227020800$，超过 `Ma
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int i, n, n1 = 0, n2 = 0, n3 = 0;
     double score;
     cout << "请输入学生人数：";
@@ -1311,8 +1270,7 @@ using namespace std;
 
 const int MaxInt = 2147483647;
 
-int main()
-{
+int main() {
     int n, i, a0 = 0, a1 = 1, a2;
     cout << "输入需列出的项数：";
     cin >> n;
@@ -1322,11 +1280,10 @@ int main()
             a2 = a0 + a1;
             cout << a2 << '\t';
             if (i % 10 == 0)
-                cout << endl;       // 每行显示 10 项
+                cout << endl;  // 每行显示 10 项
             a0 = a1;
             a1 = a2;
-        }
-        else {
+        } else {
             cout << "\n第" << i << "项开始溢出！";
             break;
         }
@@ -1341,7 +1298,7 @@ int main()
 
 ```cpp
 int i, j;
-for (i = 0, j = 5; i = j; ) {
+for (i = 0, j = 5; i = j;) {
     cout << i << j << endl;
     i++;
     j--;
@@ -1358,8 +1315,7 @@ for (i = 0, j = 5; i = j; ) {
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int i, j;
     for (i = 1, j = 5; i < j; i++) {
         j--;
@@ -1386,8 +1342,7 @@ int main()
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     cout << "i\tj\n";
     for (int i = 1; i <= 3; i++) {
         cout << i;
@@ -1425,8 +1380,7 @@ i	j
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int n, m, i, j;
     int total = 0;
     cin >> n >> m;
@@ -1452,8 +1406,7 @@ int main()
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int x, y, z;
     cout << "公鸡\t母鸡\t小鸡\t" << endl;
     for (x = 0; x <= 20; x++) {
@@ -1488,19 +1441,18 @@ int main()
 #include <cmath>
 using namespace std;
 
-int main()
-{
+int main() {
     int m, i, k, n = 0;
     int a, b, t;
     cin >> a >> b;
-    if (a > b) {          // 确保 a <= b
+    if (a > b) {  // 确保 a <= b
         t = a;
         a = b;
         b = t;
     }
     for (m = a; m <= b; m++) {
         if (m < 2)
-            continue;     // 0 和 1 不是素数
+            continue;  // 0 和 1 不是素数
         k = int(sqrt((double)m));
         i = 2;
         while (m % i && i <= k)
@@ -1509,7 +1461,7 @@ int main()
             cout << m << '\t';
             n++;
             if (n % 5 == 0)
-                cout << endl;   // 每行 5 个
+                cout << endl;  // 每行 5 个
         }
     }
     return 0;
@@ -1545,20 +1497,19 @@ break;
 #include <cmath>
 using namespace std;
 
-int main()
-{
+int main() {
     int i;
     long m;
     cout << "Please input a number:\n";
     cin >> m;
-    if (m < 2) {                 // 补充：0、1 和负数不是素数
+    if (m < 2) {  // 补充：0、1 和负数不是素数
         cout << m << " 不是素数." << endl;
         return 0;
     }
     double sqrtm = sqrt((double)m);
     for (i = 2; i <= sqrtm; i++)
         if (m % i == 0)
-            break;               // 找到因子，立即退出 for 循环
+            break;  // 找到因子，立即退出 for 循环
     if (sqrtm < i)
         cout << m << " 是素数." << endl;
     else
@@ -1578,25 +1529,23 @@ int main()
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int m, n;
     int a, b, i, j;
     cin >> m >> n;
-    a = n + 1;      // 哨兵：比任何可能的弟数都大
-    b = n + 1;      // 哨兵：比任何可能的兄数都大
-    for (i = m; i < n; i++) {              // 取弟数
+    a = n + 1;                           // 哨兵：比任何可能的弟数都大
+    b = n + 1;                           // 哨兵：比任何可能的兄数都大
+    for (i = m; i < n; i++) {            // 取弟数
         if (i > (a + b) / 2 + 1)
-            break;                          // 后面的和不可能更小
-        for (j = i + 1; j <= n; j++) {      // 取兄数
+            break;                       // 后面的和不可能更小
+        for (j = i + 1; j <= n; j++) {   // 取兄数
             if (i + j > a + b)
-                break;                      // j 再大，和只会更大
-            if (i * j % (i + j) == 0) {     // 找到一对兄弟数
+                break;                   // j 再大，和只会更大
+            if (i * j % (i + j) == 0) {  // 找到一对兄弟数
                 if (i + j < a + b) {
                     a = i;
                     b = j;
-                }
-                else if (i + j == a + b && i < a) {
+                } else if (i + j == a + b && i < a) {
                     a = i;
                     b = j;
                 }
@@ -1637,11 +1586,10 @@ continue;
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     for (int number = 1; number <= 100; number++) {
         if (number % 7 == 0 || number / 10 == 7 || number % 10 == 7)
-            continue;              // 满足条件，跳过本次输出
+            continue;  // 满足条件，跳过本次输出
         cout << number << "\t";
     }
     return 0;
@@ -1656,6 +1604,8 @@ int main()
 |---|---|---|
 | `break` | 立即跳出当前循环或 `switch` | 循环提前结束 |
 | `continue` | 跳过本次循环剩余语句 | 循环继续，是否结束仍看条件 |
+
+![break 只跳出直接包含它的内层循环，外层继续执行 i++；continue 跳过本轮剩余语句，在 for 中直接跳到表达式 3（i++）再判断条件](/images/cpp-course-rework/03-break-continue-flow.webp)
 
 **课堂练习 12** 以下程序段输出结果是（ ）。
 
@@ -1713,8 +1663,7 @@ for (i = 0; i <= 3; i++) {
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int i, s = 0;
     for (i = 0; i < 5; i++)
         switch (i) {
@@ -1738,8 +1687,7 @@ int main()
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int i, j, x = 0;
     for (i = 0; i <= 3; i++) {
         x++;
@@ -1765,8 +1713,7 @@ int main()
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int i = 1;
     while (i <= 10) {
         if (++i % 3 != 1)
@@ -1809,8 +1756,7 @@ goto 标号;
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int m, n, i, j;
     cin >> m >> n;
     for (i = m; i < n; i++)
@@ -1856,8 +1802,7 @@ for (i = 0; i < 10; i++) {
         goto out;
     n++;
 }
-out:
-cout << n << endl;
+out : cout << n << endl;
 ```
 
 **答案：3（C）。**
@@ -1880,8 +1825,7 @@ $$
 #include <iomanip>
 using namespace std;
 
-int main()
-{
+int main() {
     int num, count = 0, max, min;
     double ave = 0;
     int mor, inte, phys, abil;
@@ -1892,10 +1836,10 @@ int main()
     for (i = 1; i <= num; i++) {
         cin >> mor >> inte >> phys >> abil;
         t = mor * 0.2 + inte * 0.5 + phys * 0.2 + abil * 0.1;
-        if (t >= 90)                 // 统计 90 分以上人数
+        if (t >= 90)  // 统计 90 分以上人数
             count++;
         if (i == 1)
-            max = min = t;           // 用第一个学生初始化
+            max = min = t;  // 用第一个学生初始化
         else {
             if (max < t)
                 max = t;
@@ -1905,12 +1849,10 @@ int main()
         sum += t;
     }
     if (num >= 1) {
-        ave = sum * 1.0 / num;       // 强制浮点除法
-        cout << num << "个参加综合测评学生中优秀学生有：" << count
-             << "人，最高分：" << max << "分，最低分：" << min
+        ave = sum * 1.0 / num;  // 强制浮点除法
+        cout << num << "个参加综合测评学生中优秀学生有：" << count << "人，最高分：" << max << "分，最低分：" << min
              << "分，平均分：" << fixed << setprecision(1) << ave << "分。" << endl;
-    }
-    else {
+    } else {
         cout << "输入的人数不合法！" << endl;
     }
     return 0;

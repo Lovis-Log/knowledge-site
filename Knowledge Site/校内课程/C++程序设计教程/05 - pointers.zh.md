@@ -2,7 +2,7 @@
 slug: "05-pointers"
 title: "指针"
 summary: "指针、数组、字符串、动态存储与综合程序设计例题。"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-21"
 content_type: "reference"
 group: "course"
 displayNumber: "5"
@@ -23,16 +23,16 @@ sources:
 指针类型变量是**能够存放对象地址的变量**，简称"指针变量"。定义形式为
 
 ```cpp
-类型* 标识符;
+类型 *标识符;
 ```
 
 其中 `类型` 叫指针类型说明符，它说明这个指针所关联的数据类型。关联类型可以是任何类型：基本数据类型（`int`、`float`、`char` 等）、复合数据类型，或自定义数据类型（数组、结构体、类等）。
 
 ```cpp
-int *iptr1, *iptr2;   // iptr1、iptr2 是指向 int 型对象的指针
-double *dptr;         // dptr 是指向 double 型对象的指针
-float *fptr;          // fptr 是指向 float 型对象的指针
-char *cptr;           // cptr 是指向 char 型对象的指针
+int *iptr1, *iptr2;  // iptr1、iptr2 是指向 int 型对象的指针
+double *dptr;        // dptr 是指向 double 型对象的指针
+float *fptr;         // fptr 是指向 float 型对象的指针
+char *cptr;          // cptr 是指向 char 型对象的指针
 ```
 
 `*` 在定义语句里只跟它后面那一个变量名结合，所以 `int *iptr1, *iptr2;` 两个都是指针，而 `int *p1, p2;` 中只有 `p1` 是指针，`p2` 是普通 `int`。要定义多个指针就逐个写 `*`。
@@ -43,10 +43,10 @@ char *cptr;           // cptr 是指向 char 型对象的指针
 
 ```cpp
 int var = 18;
-int *iptr = &var;   // iptr 指向 int 型变量 var，存放 var 的地址
-int *iptr1;         // 定义指针 iptr1
-iptr1 = iptr;       // 把 iptr 中 var 的地址赋给 iptr1，iptr1 也指向 var
-iptr1 = var;        // 非法：不能把 int 型变量赋给指针
+int *iptr = &var;  // iptr 指向 int 型变量 var，存放 var 的地址
+int *iptr1;        // 定义指针 iptr1
+iptr1 = iptr;      // 把 iptr 中 var 的地址赋给 iptr1，iptr1 也指向 var
+iptr1 = var;       // 非法：不能把 int 型变量赋给指针
 ```
 
 > **易错点**：最后一行是初学最常见的错：`iptr1 = var` 想把变量的**值**塞进指针，类型不匹配；取地址要写 `&var`。
@@ -89,16 +89,16 @@ val_2 = 20;
 ```cpp
 #include <iostream>
 using namespace std;
-int main()
-{
+
+int main() {
     int val_1 = 10;
     int val_2 = 20;
-    int* ptr1 = &val_1;   // 将指针 ptr1 指向变量 val_1
-    int* ptr2 = &val_2;   // 将指针 ptr2 指向变量 val_2
-    *ptr1 = *ptr1 + *ptr2;              // 间址访问 val_1 和 val_2
-    cout << "Val_1: " << val_1 << endl; // 名访问 val_1
+    int *ptr1 = &val_1;                  // 将指针 ptr1 指向变量 val_1
+    int *ptr2 = &val_2;                  // 将指针 ptr2 指向变量 val_2
+    *ptr1 = *ptr1 + *ptr2;               // 间址访问 val_1 和 val_2
+    cout << "Val_1: " << val_1 << endl;  // 名访问 val_1
     cout << "The Address of Val_1: " << ptr1 << endl;
-    cout << "Val_2: " << val_2 << endl; // 名访问 val_2
+    cout << "Val_2: " << val_2 << endl;  // 名访问 val_2
     cout << "The Address of Val_2: " << ptr2 << endl;
 }
 ```
@@ -126,10 +126,10 @@ The Address of Val_2: 0x61ff00
 
 ```cpp
 double dval_1;
-double *dptr1 = &dval_1;   // 合法：用 double 型变量地址初始化 dptr1
-double *dptr2 = dptr1;     // 合法：用 double 型指针初始化 dptr2
-int *iptr = dptr1;         // 非法：iptr 和 dptr1 所指向对象的类型不同
-iptr = &dval_1;            // 非法：试图将 double 型变量的地址赋给 int 型指针
+double *dptr1 = &dval_1;  // 合法：用 double 型变量地址初始化 dptr1
+double *dptr2 = dptr1;    // 合法：用 double 型指针初始化 dptr2
+int *iptr = dptr1;        // 非法：iptr 和 dptr1 所指向对象的类型不同
+iptr = &dval_1;           // 非法：试图将 double 型变量的地址赋给 int 型指针
 ```
 
 原因不只是"编译器挑剔"：解引用时要按关联类型决定读几个字节、怎样解释这段二进制，类型错了读出的就是无意义的值。确需跨类型解释要显式转换，并自己保证语义正确（见 5.1.3 的 `void*`）。
@@ -139,26 +139,26 @@ iptr = &dval_1;            // 非法：试图将 double 型变量的地址赋给
 指针最容易出错的地方不是语法，而是"指针里到底有没有一个有效对象"。按初始化方式分四类看：
 
 ```cpp
-int a;              // 变量 a 未初始化，值是随机垃圾值
-int *p = NULL;      // 指针 p 被初始化为空指针
-*p = a;             // 错误：间址访问空指针 p
+int a;          // 变量 a 未初始化，值是随机垃圾值
+int *p = NULL;  // 指针 p 被初始化为空指针
+*p = a;         // 错误：间址访问空指针 p
 ```
 
 ```cpp
-int *p = NULL;      // 空指针初始化（安全）
-*p = 40;            // 错误：NULL 指针不能间址访问
+int *p = NULL;  // 空指针初始化（安全）
+*p = 40;        // 错误：NULL 指针不能间址访问
 ```
 
 ```cpp
-int a = 10;        // 先初始化变量 a（避免垃圾值）
-int *p = &a;       // 指针 p 初始化：指向 a 的内存地址
-*p = 20;           // 正确：通过 p 修改 a 的值，此时 a = 20
+int a = 10;   // 先初始化变量 a（避免垃圾值）
+int *p = &a;  // 指针 p 初始化：指向 a 的内存地址
+*p = 20;      // 正确：通过 p 修改 a 的值，此时 a = 20
 ```
 
 ```cpp
-int a;             // 定义变量 a，但未初始化（a 的值是随机垃圾值）
-int *p;            // 定义指针 p，但未初始化（p 的值是随机内存地址）
-*p = a;            // 错误：间址访问未初始化的指针 p
+int a;   // 定义变量 a，但未初始化（a 的值是随机垃圾值）
+int *p;  // 定义指针 p，但未初始化（p 的值是随机内存地址）
+*p = a;  // 错误：间址访问未初始化的指针 p
 ```
 
 三条规则要分清：
@@ -182,13 +182,13 @@ int *p;            // 定义指针 p，但未初始化（p 的值是随机内存
 动态内存的写法把后两条连起来：
 
 ```cpp
-#include <stdlib.h>   // 包含 malloc/free 的头文件
+#include <stdlib.h>                   // 包含 malloc/free 的头文件
 int a = 5;
-int *p = (int *)malloc(sizeof(int));   // 申请 1 个 int 大小的合法内存
-if (p != NULL) {        // 必须检查 malloc 是否成功（失败返回 NULL）
-    *p = a;             // 正确：向动态内存写入 a 的值（此时 *p = 5）
-    free(p);            // 用完释放内存，避免内存泄漏
-    p = NULL;           // 释放后让 p 变回空指针，避免野指针
+int *p = (int *)malloc(sizeof(int));  // 申请 1 个 int 大小的合法内存
+if (p != NULL) {                      // 必须检查 malloc 是否成功（失败返回 NULL）
+    *p = a;                           // 正确：向动态内存写入 a 的值（此时 *p = 5）
+    free(p);                          // 用完释放内存，避免内存泄漏
+    p = NULL;                         // 释放后让 p 变回空指针，避免野指针
 }
 ```
 
@@ -203,21 +203,19 @@ if (p != NULL) {        // 必须检查 malloc 是否成功（失败返回 NULL�
 ```cpp
 #include <iostream>
 using namespace std;
-int main()
-{
-    int* ptr = nullptr;          // 定义空指针
+
+int main() {
+    int *ptr = nullptr;  // 定义空指针
     if (ptr == nullptr) {
         cout << "The pointer is null." << endl;
-    }
-    else {
+    } else {
         cout << "The pointer is not null." << endl;
     }
     int value = 10;
-    ptr = &value;                // 为空指针赋值
+    ptr = &value;  // 为空指针赋值
     if (ptr != nullptr) {
         cout << "Value pointed by ptr: " << *ptr << endl;
-    }
-    else {
+    } else {
         cout << "The pointer is null." << endl;
     }
 }
@@ -247,16 +245,16 @@ Value pointed by ptr: 10
 ```cpp
 #include <iostream>
 using namespace std;
-int main()
-{
+
+int main() {
     int intValue = 100;
     double doubleValue = 3.14;
-    void *ptr = nullptr;      // 定义一个 void* 指针
-    ptr = &intValue;          // 指向 int 变量
+    void *ptr = nullptr;  // 定义一个 void* 指针
+    ptr = &intValue;      // 指向 int 变量
     cout << "As int: " << *(int *)ptr << endl;
-    ptr = &doubleValue;       // 指向 double 变量
+    ptr = &doubleValue;   // 指向 double 变量
     cout << "As double: " << *(double *)ptr << endl;
-    ptr = nullptr;            // 再次将 void* 指针设置为 nullptr
+    ptr = nullptr;        // 再次将 void* 指针设置为 nullptr
 }
 ```
 
@@ -283,11 +281,11 @@ As double: 3.14
 指针用来存储变量的地址，而指向指针的指针，就是**存储指针变量地址的指针**。把指针看作指向数据存储位置的箭头，那么指向指针的指针就是指向这个箭头的另一个箭头；层数由定义中 `*` 的个数决定。
 
 ```cpp
-int **iptr2;      // 声明一个指向 int* 类型的指针，即指向指针的指针
-int *iptr1;       // 声明一个指向 int 类型的指针
-int i = 3;        // 声明一个整型变量 i，并初始化为 3
-iptr1 = &i;       // 将 i 的地址赋给 iptr1，此时 iptr1 指向 i
-iptr2 = &iptr1;   // 将 iptr1 的地址赋给 iptr2，此时 iptr2 指向 iptr1
+int **iptr2;     // 声明一个指向 int* 类型的指针，即指向指针的指针
+int *iptr1;      // 声明一个指向 int 类型的指针
+int i = 3;       // 声明一个整型变量 i，并初始化为 3
+iptr1 = &i;      // 将 i 的地址赋给 iptr1，此时 iptr1 指向 i
+iptr2 = &iptr1;  // 将 iptr1 的地址赋给 iptr2，此时 iptr2 指向 iptr1
 ```
 
 #### 例5.4 测试多级指针
@@ -295,15 +293,15 @@ iptr2 = &iptr1;   // 将 iptr1 的地址赋给 iptr2，此时 iptr2 指向 iptr1
 ```cpp
 #include <iostream>
 using namespace std;
-int main()
-{
+
+int main() {
     // 声明四个指针变量和一个整型变量 i，并初始化 i 为 3
     int ****p4, ***p3, **p2, *p1, i = 3;
-    p4 = &p3;   // p4 指向 p3
-    p3 = &p2;   // p3 指向 p2
-    p2 = &p1;   // p2 指向 p1
-    p1 = &i;    // p1 指向 i
-    cout << ****p4 << endl;   // 间址访问 i，打印出 i 的值
+    p4 = &p3;                // p4 指向 p3
+    p3 = &p2;                // p3 指向 p2
+    p2 = &p1;                // p2 指向 p1
+    p1 = &i;                 // p1 指向 i
+    cout << ****p4 << endl;  // 间址访问 i，打印出 i 的值
 }
 ```
 
@@ -336,16 +334,16 @@ int main()
 定义形式：
 
 ```cpp
-const 类型 * 指针;
+const 类型 *指针;
 // 或
-类型 const * 指针;
+类型 const *指针;
 ```
 
 这种指针**不能通过它修改所指对象**（间址访问只读），但指针本身可以改指向别的对象。
 
 ```cpp
-const int *ptr1;   // 指向 const int 的指针，*ptr1 只读
-int const *ptr2;   // 与上一行等价
+const int *ptr1;  // 指向 const int 的指针，*ptr1 只读
+int const *ptr2;  // 与上一行等价
 ```
 
 注意：把一个 `const` 对象的地址赋给一个普通的、非 `const` 对象的指针，会导致编译错误。因为那样就绕开了 `const` 的保护，能用 `*p` 改掉本该只读的对象。
@@ -355,16 +353,16 @@ int const *ptr2;   // 与上一行等价
 ```cpp
 #include <iostream>
 using namespace std;
-int main()
-{
+
+int main() {
     const int val_1 = 10;
     int val_2 = 15;
-    const int *ptr1 = &val_1;   // 定义常量指针，指向常量
-    const int *ptr2 = &val_2;   // 定义常量指针，指向变量
+    const int *ptr1 = &val_1;  // 定义常量指针，指向常量
+    const int *ptr2 = &val_2;  // 定义常量指针，指向变量
     // int* ptr3 = &val_1;      // 错误，不能用普通指针指向常量 val_1
     // *ptr1 = 20;              // 错误：不能通过指向常量的指针修改常量 val_1
     // *ptr2 = 20;              // 错误：不能通过指向常量的指针修改变量 val_2
-    val_2 = 20;                 // 可以直接修改变量值
+    val_2 = 20;  // 可以直接修改变量值
     cout << "Val_1: " << *ptr1 << endl;
     cout << "Val_2: " << *ptr2 << endl;
 }
@@ -388,7 +386,7 @@ Val_2: 20
 定义形式：
 
 ```cpp
-类型 * const 指针;
+类型 *const 指针;
 ```
 
 指针常量的值（即它保存的地址）只能在定义的时候初始化，之后**不能改指向**；但间址访问没有额外约束，可以通过它修改所指对象。
@@ -398,13 +396,13 @@ Val_2: 20
 ```cpp
 #include <iostream>
 using namespace std;
-int main()
-{
+
+int main() {
     int val_1 = 10;
     int val_2 = 20;
-    int* const ptr = &val_1;   // 定义指针常量
+    int *const ptr = &val_1;  // 定义指针常量
     // ptr = &val_2;           // 错误：不能改变指针常量的指向
-    *ptr = 30;                 // 间址访问 val_1
+    *ptr = 30;  // 间址访问 val_1
     cout << "Val_1: " << val_1 << endl;
 }
 ```
@@ -426,7 +424,7 @@ Val_1: 30
 定义形式：
 
 ```cpp
-const 类型 * const 指针;
+const 类型 *const 指针;
 ```
 
 指针本身和所指对象的值在定义之后**都限制为只读**：既不能改指向，也不能经它改对象。
@@ -436,17 +434,17 @@ const 类型 * const 指针;
 ```cpp
 #include <iostream>
 using namespace std;
-int main()
-{
+
+int main() {
     const int MIN = 10;
     int max;
     // 定义指向常量的指针常量 pmax，初始化为 max 的地址
-    const int* const pmax = &max;
+    const int *const pmax = &max;
     // *pmax = 1000;   // 非法：间址访问约束为只读
-    max = 1000;        // 合法：修改变量值
+    max = 1000;  // 合法：修改变量值
     cout << "max = " << *pmax << endl;
     // 定义指向常量的指针常量 pmin，初始化为 MIN 的地址
-    const int* const pmin = &MIN;
+    const int *const pmin = &MIN;
     // pmin = &max;    // 非法：不能修改指针常量
     // *pmin = 0;      // 非法：间址访问约束为只读
     cout << "MIN = " << *pmin << endl;
@@ -490,7 +488,7 @@ MIN = 10
 引用说明为对象建立**引用名**，即别名。定义形式：
 
 ```cpp
-类型 & 引用名 = 对象名;
+类型 &引用名 = 对象名;
 ```
 
 `&` 在这里是引用说明符。
@@ -498,8 +496,8 @@ MIN = 10
 ```cpp
 int a;
 int *ptr;
-int &refToA = a;   // refToA 是 a 的引用，只能在定义时初始化
-ptr = &a;          // ptr 指向 a
+int &refToA = a;  // refToA 是 a 的引用，只能在定义时初始化
+ptr = &a;         // ptr 指向 a
 ```
 
 三条性质决定了引用的用法：
@@ -517,14 +515,14 @@ ptr = &a;          // ptr 指向 a
 定义常引用：
 
 ```cpp
-const 类型 & 引用名 = 对象名;
+const 类型 &引用名 = 对象名;
 ```
 
 ```cpp
 int val = 356;
-const int &refval = val;   // refval 是 val 的常引用
-refval = 450;              // 非法：不能通过常引用修改对象 val 的值
-val = 450;                 // 合法：可以直接修改变量的值
+const int &refval = val;  // refval 是 val 的常引用
+refval = 450;             // 非法：不能通过常引用修改对象 val 的值
+val = 450;                // 合法：可以直接修改变量的值
 ```
 
 常引用限制的同样是"经这条路不能写"，`val` 本身不是常量，仍可直接赋值。常引用在参数传递中很重要：既能避免拷贝，又保证函数不改实参。
@@ -536,17 +534,17 @@ val = 450;                 // 合法：可以直接修改变量的值
 ```cpp
 #include <iostream>
 using namespace std;
-int main()
-{
+
+int main() {
     int a = 10;
     int b = 20;
-    int& refToA = a;    // refToA 是 a 的别名
-    int& refToB = b;    // refToB 是 b 的别名
-    refToA = 100;       // 通过引用修改变量
-    refToB = 200;       // 通过引用修改变量
-    cout << "a: " << a << endl;   // 输出 100，因为 refToA 是 a 的别名
-    cout << "b: " << b << endl;   // 输出 200，因为 refToB 是 b 的别名
-    const int& constRefToA = a;   // 定义一个常引用
+    int &refToA = a;             // refToA 是 a 的别名
+    int &refToB = b;             // refToB 是 b 的别名
+    refToA = 100;                // 通过引用修改变量
+    refToB = 200;                // 通过引用修改变量
+    cout << "a: " << a << endl;  // 输出 100，因为 refToA 是 a 的别名
+    cout << "b: " << b << endl;  // 输出 200，因为 refToB 是 b 的别名
+    const int &constRefToA = a;  // 定义一个常引用
     // constRefToA = 1000;        // 尝试修改常引用绑定的值（编译错误）
 }
 ```
@@ -563,6 +561,8 @@ b: 200
 `refToA` 绑定 `a` 后，`refToA = 100;` 与 `a = 100;` 是同一条语句的两种写法，所以输出 `a: 100`；`refToB` 同理把 `b` 改成 200。这验证了"引用在使用上与对象名等价"。
 
 `const int& constRefToA = a;` 建立的是常引用，`constRefToA = 1000;` 被编译器拒绝。要看清它拒绝的是"通过 `constRefToA` 写"，而不是"`a` 不能改"：本行注释掉之后，`a = 1000;` 仍然合法。
+
+![引用 refToA 与 a 是同一个对象的两个名字，&refToA == &a；指针 ptr 是独立变量，存放 a 的地址，&ptr 是它自己的地址](/images/cpp-course-rework/05-reference-binding.webp)
 
 ### 引用与指针的差别
 
@@ -620,13 +620,13 @@ D. 代码编译报错，不能通过编译
 ```cpp
 #include <iostream>
 using namespace std;
-int main()
-{
+
+int main() {
     double d1 = 3.14, d2 = 2;
-    double & r_d1 = d1;
-    double * p_d1 = &d1, *p_d2 = &d2;
+    double &r_d1 = d1;
+    double *p_d1 = &d1, *p_d2 = &d2;
     *p_d1 = *p_d1 * *p_d2;
-    double *& rt = p_d2;
+    double *&rt = p_d2;
     *rt = 10;
     cout << "r_d1=" << r_d1 << "\t*p_d2=" << *p_d2 << "\n*p_d2=" << *p_d2 << "\t*rt=" << *rt << endl;
 }
@@ -661,15 +661,15 @@ r_d1=6.28	*p_d2=10
 ```cpp
 #include <iostream>
 using namespace std;
-int main()
-{
+
+int main() {
     int a = 5, b = 8;
-    int& ra = a;
-    int* p = &a, * q = &b;
+    int &ra = a;
+    int *p = &a, *q = &b;
 
     ra = ra + *q;
 
-    int*& rq = q;
+    int *&rq = q;
     *rq = *p + *q;
 
     cout << "a=" << a << "\tb=" << b << endl;
@@ -724,16 +724,14 @@ a=13	b=21
 #include <iostream>
 using namespace std;
 
-void swapByValue(int a, int b)          // 值传递
-{
+void swapByValue(int a, int b) {  // 值传递
     int temp = a;
     a = b;
     b = temp;
     cout << "Inside swapByValue: a = " << a << ", b = " << b << endl;
 }
 
-int main()
-{
+int main() {
     int x = 10;
     int y = 20;
     cout << "Before swap: x = " << x << ", y = " << y << endl;
@@ -756,16 +754,14 @@ After swap by swapByValue: x = 10, y = 20
 #include <iostream>
 using namespace std;
 
-void swapByPointer(int* a, int* b)      // 指针传递
-{
+void swapByPointer(int *a, int *b) {  // 指针传递
     int temp = *a;
     *a = *b;
     *b = temp;
     cout << "Inside swapByPointer: a = " << *a << ", b = " << *b << endl;
 }
 
-int main()
-{
+int main() {
     int x = 10;
     int y = 20;
     cout << "Before swap: x = " << x << ", y = " << y << endl;
@@ -788,16 +784,14 @@ After swap by swapByPointer: x = 20, y = 10
 #include <iostream>
 using namespace std;
 
-void swapByReference(int& a, int& b)    // 引用传递
-{
+void swapByReference(int &a, int &b) {  // 引用传递
     int temp = a;
     a = b;
     b = temp;
     cout << "Inside swapByReference: a = " << a << ", b = " << b << endl;
 }
 
-int main()
-{
+int main() {
     int x = 10;
     int y = 20;
     cout << "Before swap: x = " << x << ", y = " << y << endl;
@@ -822,14 +816,24 @@ After swap by swapByReference: x = 20, y = 10
 | `swapByPointer` | `int* a, int* b` | `*a`、`*b` | `x=20, y=10` | — |
 | `swapByReference` | `int& a, int& b` | `a`、`b`（即 x、y） | `x=20, y=10` | — |
 
+![三种参数传递对比：值传递把 x、y 复制给副本 a、b，调用后 x、y 不变；指针传递的 a、b 存放 &x、&y，交换所指对象使 x、y 交换；引用传递的 a、b 就是 x、y 的别名](/images/cpp-course-rework/05-parameter-passing-three-ways.webp)
+
 **指针参数本身仍然是值传递。**
 
 这一点最容易混。`swapByPointer` 的形参 `a` 是一个独立的指针变量，函数调用时把 `&x` 复制给它；`a` 自己占一块存储，`*a` 才是 `x`。于是有两件完全不同的事：
 
 ```cpp
-void reassign(int* p)   { p = nullptr; }    // 只改形参这个副本，调用方指针不变
-void reassign2(int*& p) { p = nullptr; }    // 形参是指针的引用，改的是调用方指针
-void reassign3(int** p) { *p = nullptr; }   // 通过二级指针改调用方指针
+void reassign(int *p) {
+    p = nullptr;
+}  // 只改形参这个副本，调用方指针不变
+
+void reassign2(int *&p) {
+    p = nullptr;
+}  // 形参是指针的引用，改的是调用方指针
+
+void reassign3(int **p) {
+    *p = nullptr;
+}  // 通过二级指针改调用方指针
 ```
 
 `reassign` 返回后，调用方的指针还指向原来的对象，因为 `p = nullptr` 改的是那块复制的存储，和调用方指针无关；`reassign2` 的形参绑定到调用方指针本身，赋值才落到调用方；`reassign3` 先用 `*p` 找到调用方指针，再改它。要让函数改"调用方的指针指向谁"，形参必须是"指针的引用"（`int*&`）或"指向指针的指针"（`int**`），单写 `int*` 做不到。
@@ -852,9 +856,9 @@ void reassign3(int** p) { *p = nullptr; }   // 通过二级指针改调用方指
 #include <iostream>
 using namespace std;
 
-void processValue(int* ptr, int count) {
+void processValue(int *ptr, int count) {
     int localSum = 0;
-    *ptr = 20;                       // 修改 ptr 所指的对象
+    *ptr = 20;  // 修改 ptr 所指的对象
     for (int i = 0; i < count; ++i) {
         cout << "Value: " << *ptr << ", Sum so far: " << localSum << endl;
         localSum += *ptr;
@@ -886,7 +890,7 @@ Final sum after accumulating 5 times: 100
 #include <iostream>
 using namespace std;
 
-void processValue(const int* ptr, int count) {
+void processValue(const int *ptr, int count) {
     int localSum = 0;
     // *ptr = 20;  // 错误：ptr 是指向常量的指针，不能通过它修改所指对象的值
     for (int i = 0; i < count; ++i) {
@@ -928,12 +932,12 @@ Final sum after accumulating 5 times: 50
 using namespace std;
 
 // 通过引用传递整数，用 const 保护它不被修改
-void processValue(const int& value) {
+void processValue(const int &value) {
     cout << "Value: " << value << endl;
     // value = 20;  // 错误：value 是 const 引用，不能通过它修改值
 }
 
-void processExpression(const int& value) {
+void processExpression(const int &value) {
     cout << "Expression Value: " << value << endl;
 }
 
@@ -982,19 +986,18 @@ Value: 40
 #include <iostream>
 using namespace std;
 
-int * maxPoint(int * x, int * y);       // 返回 int* 类型
+int *maxPoint(int *x, int *y);  // 返回 int* 类型
 
-int main()
-{
+int main() {
     int a, b;
     cout << "Input a, b : ";
     cin >> a >> b;
     cout << *maxPoint(&a, &b) << endl;
 }
 
-int * maxPoint(int * x, int * y)
-{
-    if (*x > *y) return x;
+int *maxPoint(int *x, int *y) {
+    if (*x > *y)
+        return x;
     return y;
 }
 ```
@@ -1006,7 +1009,7 @@ int * maxPoint(int * x, int * y)
 比较的是 `*x`、`*y`，返回的是"较大值所在对象的地址"，而不是较大值本身。调用方拿到地址后既能读也能写，例如
 
 ```cpp
-*maxPoint(&a, &b) = 0;   // 把较大的那个变量清零
+*maxPoint(&a, &b) = 0;  // 把较大的那个变量清零
 ```
 
 会把较大的变量置 0。返回指针把"选中了哪个对象"这件事交给调用方继续使用，这是返回值版本做不到的。
@@ -1021,14 +1024,12 @@ int * maxPoint(int * x, int * y)
 #include <iostream>
 using namespace std;
 
-int * f1Warning()
-{
+int *f1Warning() {
     int temp = 100;
-    return &temp;      // 错误：temp 随函数返回销毁
+    return &temp;  // 错误：temp 随函数返回销毁
 }
 
-int main()
-{
+int main() {
     cout << "temp=" << *f1Warning() << endl;
 }
 ```
@@ -1047,19 +1048,18 @@ C++ 函数返回对象引用时，不复制所引用的对象；调用表达式�
 #include <iostream>
 using namespace std;
 
-int & maxRef(int &, int &);
+int &maxRef(int &, int &);
 
-int main()
-{
+int main() {
     int a, b;
     cout << "Input a, b : ";
     cin >> a >> b;
     cout << maxRef(a, b) << endl;
 }
 
-int & maxRef(int & x, int & y)
-{
-    if (x > y) return x;
+int &maxRef(int &x, int &y) {
+    if (x > y)
+        return x;
     return y;
 }
 ```
@@ -1071,7 +1071,7 @@ int & maxRef(int & x, int & y)
 对照三个问题：返回类型是 `int&`；结果正确，因为被引用的 `a`、`b` 是 `main` 中的对象，函数返回后仍然存在；与返回值版本的机制差别在于没有副本——如果把返回类型改成 `int`，`return x;` 会复制一份 `x` 的值，调用方拿到的是副本，改它不会影响 `a`。正因为返回的是别名，调用表达式本身是左值，可以继续被赋值：
 
 ```cpp
-maxRef(a, b) = 0;   // 把较大的那个变量置 0
+maxRef(a, b) = 0;  // 把较大的那个变量置 0
 ```
 
 返回引用适合"把调用方的对象或容器元素暴露出去"的场景；代价是调用方必须知道这个别名指向谁，接口不能返回一个即将消失的对象。
@@ -1082,14 +1082,12 @@ maxRef(a, b) = 0;   // 把较大的那个变量置 0
 #include <iostream>
 using namespace std;
 
-int & f2Warning()
-{
+int &f2Warning() {
     int temp = 100;
-    return temp;       // 错误：返回局部变量的引用
+    return temp;  // 错误：返回局部变量的引用
 }
 
-int main()
-{
+int main() {
     cout << "temp=" << f2Warning() << endl;
 }
 ```
@@ -1113,15 +1111,13 @@ int main()
 #include <iostream>
 using namespace std;
 
-void f1(int x, int& y, int *z)
-{
+void f1(int x, int &y, int *z) {
     x++;
     y++;
     (*z)++;
 }
 
-int main()
-{
+int main() {
     int i = 1, j = 1, k = 1;
     f1(i, j, &k);
     cout << "i is " << i << endl;
@@ -1148,8 +1144,7 @@ using namespace std;
 
 void func(int &, int *, int *&);
 
-int main()
-{
+int main() {
     int a = 2, b = 5;
     int &c = a;
     int *p = &a, *q = &b;
@@ -1157,8 +1152,7 @@ int main()
     cout << "c=" << c << ", p=" << *p << ", *q=" << *q << endl;
 }
 
-void func(int &t1, int *t2, int *& rt)
-{
+void func(int &t1, int *t2, int *&rt) {
     t1 = t1 * 10;
     *t2 = *t2 * 10;
     rt = &t1;
@@ -1222,21 +1216,19 @@ c=200, p=200, *q=50
 #include <iostream>
 using namespace std;
 
-void simple()
-{
+void simple() {
     cout << "This is a simple program." << endl;
 }
 
-int main()
-{
+int main() {
     cout << "Call function:" << endl;
-    simple();          // 名方式调用
-    (&simple)();       // 地址方式调用
-    (*&simple)();      // 间址方式调用
+    simple();                  // 名方式调用
+    (&simple)();               // 地址方式调用
+    (*&simple)();              // 间址方式调用
     cout << "Address of function:" << endl;
-    cout << simple << endl;     // 函数名是地址
-    cout << &simple << endl;    // 取函数地址
-    cout << *&simple << endl;   // 函数地址所指对象
+    cout << simple << endl;    // 函数名是地址
+    cout << &simple << endl;   // 取函数地址
+    cout << *&simple << endl;  // 函数地址所指对象
 }
 ```
 
@@ -1288,9 +1280,9 @@ typedef double functionType(double, double);
 形式是 `typedef 返回类型 函数类型名(形式参数表);`。`typedef` 是关键字，`double` 是函数返回值类型，`functionType` 是用户定义的标识符，括号里是参数表。它与 `typedef int integer;`（让 `integer` 成为 `int` 的同义词）是同一套机制，只不过这次被命名的类型是"函数类型"：
 
 ```cpp
-typedef int integer;                              // integer 是 int 的同义词
-typedef double real;                              // real 是 double 的同义词
-typedef double functionType(double, double);      // functionType 是 double(double,double) 的同义词
+typedef int integer;                          // integer 是 int 的同义词
+typedef double real;                          // real 是 double 的同义词
+typedef double functionType(double, double);  // functionType 是 double(double,double) 的同义词
 ```
 
 #### 函数指针的定义
@@ -1320,9 +1312,9 @@ double *fp(double, double);
 多个指针变量要逐个写 `*`：
 
 ```cpp
-functionType *fp1, *fp2;     // fp1、fp2 都是函数指针
+functionType *fp1, *fp2;  // fp1、fp2 都是函数指针
 
-functionType *fa, fa2;       // 不是两个指针：fa2 前面没有 *
+functionType *fa, fa2;    // 不是两个指针：fa2 前面没有 *
 ```
 
 后一行里 `fa2` 前面没有 `*`，`functionType fa2;` 单独看就是一条函数声明，编译器会认为这里声明了一个返回 `double`、接受两个 `double` 的函数 `fa2`。等到给 `fa2` 赋值时才报错，而错误位置离真正的笔误已经很远。
@@ -1338,9 +1330,9 @@ typedef double (*pType)(double, double);
 此后 `pType` 就是"指向 `double(double,double)` 的指针"这个类型的名字，声明变量时不必再写 `*`：
 
 ```cpp
-pType pf1, pf2;    // 定义了两个 pType 类型的指针变量 pf1 和 pf2
-pf1 = max;         // pf1 指向函数 max
-pf2 = min;         // pf2 指向函数 min
+pType pf1, pf2;  // 定义了两个 pType 类型的指针变量 pf1 和 pf2
+pf1 = max;       // pf1 指向函数 max
+pf2 = min;       // pf2 指向函数 min
 ```
 
 等价的写法是先定义函数类型再取指针：`typedef functionType *pType;`。两种 `typedef` 的差别只在"名字代表什么"：`functionType` 代表函数类型，声明变量还要加 `*`；`pType` 代表指针类型，声明变量不加 `*`。混用这两个名字是后面选择题的主要失分点。
@@ -1359,9 +1351,9 @@ pf2 = min;         // pf2 指向函数 min
 函数指针的初始化就是让"函数的地址"进入这个变量：
 
 ```cpp
-double (*pf)(double, double) = max;   // 定义时初始化
-pf = max;                             // 赋值：函数名自动转成地址
-pf = &max;                            // 赋值：显式取地址，与上一行等价
+double (*pf)(double, double) = max;  // 定义时初始化
+pf = max;                            // 赋值：函数名自动转成地址
+pf = &max;                           // 赋值：显式取地址，与上一行等价
 ```
 
 这里和普通指针不同：`int *p = a;` 是错的，必须写 `&a`；而函数名本身就会转换成指针，所以 `max` 和 `&max` 都能用。
@@ -1369,8 +1361,8 @@ pf = &max;                            // 赋值：显式取地址，与上一行
 调用有两种写法，效果相同：
 
 ```cpp
-double r1 = pf(3, 4);        // 直接用指针调用
-double r2 = (*pf)(3, 4);     // 先解引用再调用
+double r1 = pf(3, 4);     // 直接用指针调用
+double r2 = (*pf)(3, 4);  // 先解引用再调用
 ```
 
 `*pf` 得到函数指示符，作为调用表达式的操作数时又自动转回指针，绕了一圈仍回到 `pf` 所存的地址。所以两种写法不必纠结，但要能读懂别人写的 `(*pf)(...)`。
@@ -1386,24 +1378,26 @@ using namespace std;
 int add(int a, int b) {
     return a + b;
 }
+
 int substract(int a, int b) {
     return a - b;
 }
+
 int multiply(int a, int b) {
     return a * b;
 }
-typedef int functionType(int, int);   // 定义函数类型
-functionType *operatorp;              // 函数指针声明
 
-int main()
-{
+typedef int functionType(int, int);  // 定义函数类型
+functionType *operatorp;             // 函数指针声明
+
+int main() {
     int num1 = 10, num2 = 5;
-    operatorp = add;      // 函数指针指向add函数
-    cout << "Add: " << operatorp(num1, num2) << endl;         // 使用函数指针调用add函数
-    operatorp = substract; // 函数指针指向substract函数
-    cout << "Substract: " << operatorp(num1, num2) << endl;   // 使用函数指针调用substract函数
-    operatorp = multiply;  // 函数指针指向multiply函数
-    cout << "Multiply: " << operatorp(num1, num2) << endl;    // 使用函数指针调用multiply函数
+    operatorp = add;                                         // 函数指针指向add函数
+    cout << "Add: " << operatorp(num1, num2) << endl;        // 使用函数指针调用add函数
+    operatorp = substract;                                   // 函数指针指向substract函数
+    cout << "Substract: " << operatorp(num1, num2) << endl;  // 使用函数指针调用substract函数
+    operatorp = multiply;                                    // 函数指针指向multiply函数
+    cout << "Multiply: " << operatorp(num1, num2) << endl;   // 使用函数指针调用multiply函数
 }
 ```
 
@@ -1442,25 +1436,26 @@ using namespace std;
 int add(int a, int b) {
     return a + b;
 }
+
 int substract(int a, int b) {
     return a - b;
 }
+
 int multiply(int a, int b) {
     return a * b;
 }
-typedef int functionType(int, int);   // 定义函数类型
 
-int operate(int a, int b, functionType *operatorp)  // 定义一个函数，使用函数指针operatorp作为参数
-{
+typedef int functionType(int, int);                   // 定义函数类型
+
+int operate(int a, int b, functionType *operatorp) {  // 定义一个函数，使用函数指针operatorp作为参数
     return operatorp(a, b);
 }
 
-int main()
-{
+int main() {
     int num1 = 10, num2 = 5;
-    cout << "Add: " << operate(num1, num2, add) << endl;            // 函数指针调用add函数
-    cout << "Substract: " << operate(num1, num2, substract) << endl; // 函数指针调用substract函数
-    cout << "Multiply: " << operate(num1, num2, multiply) << endl;   // 函数指针调用multiply函数
+    cout << "Add: " << operate(num1, num2, add) << endl;              // 函数指针调用add函数
+    cout << "Substract: " << operate(num1, num2, substract) << endl;  // 函数指针调用substract函数
+    cout << "Multiply: " << operate(num1, num2, multiply) << endl;    // 函数指针调用multiply函数
 }
 ```
 
@@ -1564,15 +1559,19 @@ D. `fun13=fun14;`
 #include <iostream>
 using namespace std;
 
-int f1(int a, int b)
-{ return a + b; }
-int f2(int a, int b)
-{ return a - b; }
-int f3(int (*t)(int, int), int a, int b)
-{ return (*t)(a, b); }
+int f1(int a, int b) {
+    return a + b;
+}
 
-int main()
-{
+int f2(int a, int b) {
+    return a - b;
+}
+
+int f3(int (*t)(int, int), int a, int b) {
+    return (*t)(a, b);
+}
+
+int main() {
     int (*p)(int, int);
     p = f1;
     cout << f3(p, 4, 8) << endl;
@@ -1629,10 +1628,10 @@ const int M = 40;
 const int MaxStringSize = 80;
 const int MaxListSize = 1000;
 
-int A[10];                     // 10 个 int，下标 0～9
-char B[MaxStringSize];         // 80 个 char，下标 0～79
-double C[M * N];               // 800 个 double，下标 0～799
-int Values[MaxListSize];       // 1000 个 int，下标 0～999
+int A[10];                // 10 个 int，下标 0～9
+char B[MaxStringSize];    // 80 个 char，下标 0～79
+double C[M * N];          // 800 个 double，下标 0～799
+int Values[MaxListSize];  // 1000 个 int，下标 0～999
 ```
 
 `M * N` 是常量表达式，所以可以做长度；`MaxStringSize`、`MaxListSize` 是 `const int`，也可以在常量表达式中使用。
@@ -1640,15 +1639,15 @@ int Values[MaxListSize];       // 1000 个 int，下标 0～999
 长度是否合法，关键看“是不是编译期常量”，而不是看“有没有用 `const`”：
 
 ```cpp
-const int max_size = 512, min_size = 20;   // 定义常量 max_size 和 min_size
-int arr_size = 30;                         // 定义变量 arr_size
-const int brr_size = get_size();           // 值要运行时由函数返回
+const int max_size = 512, min_size = 20;  // 定义常量 max_size 和 min_size
+int arr_size = 30;                        // 定义变量 arr_size
+const int brr_size = get_size();          // 值要运行时由函数返回
 
-char in_buffer[max_size];        // 合法：max_size 为常量
-float out_buffer[min_size + 1];  // 合法：常量表达式
-double salaries[arr_size];       // 非法：arr_size 不是常量
-int test_values[brr_size];       // 非法：brr_size 的值运行时才给出
-int buf_size[get_size()];        // 非法：不是常量表达式
+char in_buffer[max_size];                 // 合法：max_size 为常量
+float out_buffer[min_size + 1];           // 合法：常量表达式
+double salaries[arr_size];                // 非法：arr_size 不是常量
+int test_values[brr_size];                // 非法：brr_size 的值运行时才给出
+int buf_size[get_size()];                 // 非法：不是常量表达式
 ```
 
 `const int brr_size = get_size();` 虽然变量本身只读，但初值来自普通函数调用，编译期算不出来，因此不是常量表达式；用它做数组长度不合法。`arr_size` 是普通变量，更不行。部分编译器把变长数组当扩展支持，但标准 C++ 不保证，写课程代码不要依赖。
@@ -1658,12 +1657,12 @@ int buf_size[get_size()];        // 非法：不是常量表达式
 定义数组时可以用花括号给出初始值：
 
 ```cpp
-int arr_1[3] = {0, 1, 2};        // 三个元素分别初始化为 0、1 和 2
-int arr_2[3] = {2};              // 第一个元素初始化为 2，剩余元素初始化为 0
-int arr_3[] = {1, 2, 3};         // 合法：编译器根据列出的元素个数确定数组长度为 3
-int arr_4[10] = {0};             // 合法：将全部元素初始化为 0
-int arr_5[3] = {1, 2, 3, 4};     // 非法：初始化元素个数超出数组长度
-static int arr_8[6];             // 合法：自动把静态数组各元素值初始化为 0
+int arr_1[3] = {0, 1, 2};               // 三个元素分别初始化为 0、1 和 2
+int arr_2[3] = {2};                     // 第一个元素初始化为 2，剩余元素初始化为 0
+int arr_3[] = {1, 2, 3};                // 合法：编译器根据列出的元素个数确定数组长度为 3
+int arr_4[10] = {0};                    // 合法：将全部元素初始化为 0
+int arr_5[3] = {1, 2, 3, 4};            // 非法：初始化元素个数超出数组长度
+static int arr_8[6];                    // 合法：自动把静态数组各元素值初始化为 0
 const int arr_9[5] = {2, 4, 6, 8, 10};  // 数组元素约束为只读
 ```
 
@@ -1695,12 +1694,10 @@ C++ 不检查下标是否越界。`a[-1]`、`a[10]`（对 `int a[10]`）都能�
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     const int array_size = 10;
     int ia[array_size];
-    for (int i = 0; i < array_size; i++)
-    {
+    for (int i = 0; i < array_size; i++) {
         ia[i] = i;
         cout << ia[i] << " ";
     }
@@ -1723,17 +1720,14 @@ int main()
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int arr1[5] = {1, 2, 3, 4, 5};
     int arr2[5];
     // arr2 = arr1;   // 非法：不能将一个数组直接赋值给另一个数组
-    for (int i = 0; i < 5; ++i)   // 使用循环复制初始化数组
-    {
+    for (int i = 0; i < 5; ++i) {  // 使用循环复制初始化数组
         arr2[i] = arr1[i];
     }
-    for (int i = 0; i < 5; ++i)
-    {
+    for (int i = 0; i < 5; ++i) {
         cout << "arr2[" << i << "]: " << arr2[i] << " ";
     }
 }
@@ -1748,8 +1742,8 @@ arr2[0]: 1 arr2[1]: 2 arr2[2]: 3 arr2[3]: 4 arr2[4]: 5
 数组不能用另一个数组初始化，也不能直接赋值：
 
 ```cpp
-int arr2[5] = arr1;   // 非法：不能用另一个数组初始化
-arr2 = arr1;          // 非法：不能把数组整体赋给另一个数组
+int arr2[5] = arr1;  // 非法：不能用另一个数组初始化
+arr2 = arr1;         // 非法：不能把数组整体赋给另一个数组
 ```
 
 原因有两层：数组类型本身没有整体赋值；数组名在表达式中转换成指向首元素的指针，但 `arr2` 不是可赋值的指针变量，`arr2 = arr1` 既不是“复制元素”，也不是合法的指针赋值。正确做法是用循环逐个元素复制，如本例。
@@ -1771,8 +1765,12 @@ int a[10] = {1, 3, 5, 7, 9};
 有：
 
 ```cpp
-a == &a[0];       a + 1 == &a[1];       a + i == &a[i];
-*a == a[0];       *(a + 1) == a[1];     *(a + i) == a[i];
+a == &a[0];
+a + 1 == &a[1];
+a + i == &a[i];
+*a == a[0];
+*(a + 1) == a[1];
+*(a + i) == a[i];
 ```
 
 `a+i` 不是“地址加 $i$ 个字节”，而是加 $i$ 个**元素**。若 `int` 占 4 字节，`a` 的值是 `0x0065FDE4`，则 `a+1` 是 `0x0065FDE8`，`a+2` 是 `0x0065FDEC`；每加 1 前进 `sizeof(int)` 字节。
@@ -1798,10 +1796,10 @@ a == &a[0];       a + 1 == &a[1];       a + i == &a[i];
 
 ```cpp
 int a[10], b[10];
-int* p = a;
-a = p;      // 非法：数组名不是指针变量，不能赋值
-a++;        // 非法：数组名不能自增
-p = b;      // 合法：p 是指针变量，可以改指向
+int *p = a;
+a = p;  // 非法：数组名不是指针变量，不能赋值
+a++;    // 非法：数组名不能自增
+p = b;  // 合法：p 是指针变量，可以改指向
 ```
 
 `a` 是数组名，代表整个数组对象；转换成指针后得到的是右值，不能作为赋值目标。`p` 是指针变量，本身有存储空间，可以重新赋值。
@@ -1812,7 +1810,7 @@ p = b;      // 合法：p 是指针变量，可以改指向
 
 ```cpp
 int a[10];
-int* p = a;
+int *p = a;
 cout << sizeof(a) << " " << sizeof(p);
 ```
 
@@ -1834,11 +1832,11 @@ cout << sizeof(a) << " " << sizeof(p);
 
 ```cpp
 int arr1[] = {0, 2, 4, 6, 8};
-int* ip = arr1;          // ip 指向 arr1[0]
-ip = &arr1[4];           // ip 指向 arr1 的最后一个元素
-ip = arr1;               // 合法：ip 重新指向 arr1[0]
-int* ip2 = ip + 4;       // 合法：ip2 指向 arr1[4]
-int* ip3 = arr1 + 10;    // 非法：越过数组允许的范围，arr1+10 不是有效地址
+int *ip = arr1;        // ip 指向 arr1[0]
+ip = &arr1[4];         // ip 指向 arr1 的最后一个元素
+ip = arr1;             // 合法：ip 重新指向 arr1[0]
+int *ip2 = ip + 4;     // 合法：ip2 指向 arr1[4]
+int *ip3 = arr1 + 10;  // 非法：越过数组允许的范围，arr1+10 不是有效地址
 ```
 
 `arr1` 只有 5 个元素，下标 0～4，一过尾位置是 `arr1+5`；`arr1+10` 已远超这个范围。原题注释写“数组的长度只有 4”，按上下文应理解为“最大下标只有 4”（元素仍是 5 个）。这类越界指针即使能算出一个数值，也不能解引用，标准不保证其行为。
@@ -1849,23 +1847,22 @@ int* ip3 = arr1 + 10;    // 非法：越过数组允许的范围，arr1+10 不�
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int arr[] = {10, 20, 30, 40, 50};
-    int* ptr = arr;   // 指针指向数组的首元素 arr[0]
+    int *ptr = arr;                                      // 指针指向数组的首元素 arr[0]
     for (int i = 0; i < 5; ++i, ptr++) {
-        cout << "Element " << i << ": " << *ptr << " ";   // 使用指针的间址方式遍历数组
+        cout << "Element " << i << ": " << *ptr << " ";  // 使用指针的间址方式遍历数组
     }
     cout << endl;
 
-    ptr = &arr[0];   // 指针重新指向数组的首元素
+    ptr = &arr[0];                                         // 指针重新指向数组的首元素
     for (int i = 0; i < 5; ++i) {
-        cout << "Element " << i << ": " << ptr[i] << " "; // 使用指针的下标方式访问数组
+        cout << "Element " << i << ": " << ptr[i] << " ";  // 使用指针的下标方式访问数组
     }
     cout << endl;
 
     for (int i = 0; i < 5; ++i) {
-        cout << "Element " << i << ": " << *(ptr + i) << endl; // 使用指针的间址方式访问数组
+        cout << "Element " << i << ": " << *(ptr + i) << endl;  // 使用指针的间址方式访问数组
     }
     cout << endl;
 }
@@ -1923,10 +1920,9 @@ A. `*(p++)`　B. `*(++p)`　C. `*(p--)`　D. `*(--p)`
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int a[9] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
-    int* p = a, sum = 0;
+    int *p = a, sum = 0;
     for (; p < a + 9; p++)
         if (*p % 2 == 0)
             sum += *p;
@@ -1953,9 +1949,9 @@ sum = 20
 例如：
 
 ```cpp
-int* pi[3];       // 数组元素是关联类型为 int 的指针
-double* pf[5];    // 数组元素是关联类型为 double 的指针
-char* ps[7];      // 数组元素是关联类型为 char 的指针
+int *pi[3];     // 数组元素是关联类型为 int 的指针
+double *pf[5];  // 数组元素是关联类型为 double 的指针
+char *ps[7];    // 数组元素是关联类型为 char 的指针
 ```
 
 `int* pi[3]` 要读成“`pi` 是含 3 个元素的数组，每个元素是 `int*`”，不能读成“指向数组的指针”。原因是 `[]` 的优先级高于 `*`：`pi` 先与 `[3]` 结合成数组，`*` 再说明元素类型。
@@ -1978,9 +1974,8 @@ char* ps[7];      // 数组元素是关联类型为 char 的指针
 #include <iostream>
 using namespace std;
 
-int main()
-{
-    int* ptrArray[5];
+int main() {
+    int *ptrArray[5];
     int a = 10;
     int b = 20;
     int c = 30;
@@ -2019,9 +2014,8 @@ Value at ptrArray[4]: 50
 #include <iostream>
 using namespace std;
 
-int main()
-{
-    int* ptrArray[3];
+int main() {
+    int *ptrArray[3];
     int arr1[3] = {1, 2, 3};
     int arr2[3] = {4, 5, 6};
     int arr3[3] = {7, 8, 9};
@@ -2060,8 +2054,7 @@ Array 3: 7 8 9
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int (*ptrArray[3])[3];
     int arr1[3] = {1, 2, 3};
     int arr2[3] = {4, 5, 6};
@@ -2147,9 +2140,9 @@ D. `cout << (*pary[1] + *pary[2] + *pary[3]);`
 例如：
 
 ```cpp
-int arr1[3][4];       // 3 行 4 列的 int 类型数组
-double arr2[5][5];    // 5 行 5 列的 double 类型数组
-char arr3[20][20];    // 20 行 20 列的 char 类型数组
+int arr1[3][4];     // 3 行 4 列的 int 类型数组
+double arr2[5][5];  // 5 行 5 列的 double 类型数组
+char arr3[20][20];  // 20 行 20 列的 char 类型数组
 ```
 
 `arr1` 有 $3\times 4=12$ 个元素，行下标取 $0\sim 2$，列下标取 $0\sim 3$。它的类型是“含 3 个元素的数组，每个元素是含 4 个 `int` 的数组”，即 `int[3][4]`；长度是类型的一部分，`int[3][4]` 和 `int[4][3]` 是不同类型，虽然元素总数相同。
@@ -2172,9 +2165,9 @@ a[2][0], a[2][1], a[2][2], a[2][3]
 
 ```cpp
 int arr1[3][4] = {
-    {0, 1, 2, 3},     // 初始化第 0 行
-    {4, 5, 6, 7},     // 初始化第 1 行
-    {8, 9, 10, 11}    // 初始化第 2 行
+    {0, 1, 2, 3},   // 初始化第 0 行
+    {4, 5, 6, 7},   // 初始化第 1 行
+    {8, 9, 10, 11}  // 初始化第 2 行
 };
 ```
 
@@ -2187,8 +2180,8 @@ int arr1[3][4] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
 省略行花括号后，编译器按“每 $N$ 个初值一行”自动分组，所以初值个数不必是列数的整数倍：
 
 ```cpp
-int arr1[3][4] = {{0}, {1}, {2}};   // 每行只初始化第一个元素，其余元素补 0
-int arr1[3][4] = {1, 2, 3, 4};      // 只填满第 0 行，其余 8 个元素补 0
+int arr1[3][4] = {{0}, {1}, {2}};  // 每行只初始化第一个元素，其余元素补 0
+int arr1[3][4] = {1, 2, 3, 4};     // 只填满第 0 行，其余 8 个元素补 0
 ```
 
 `{{0}, {1}, {2}}` 得到的是第 0 列依次为 `0`、`1`、`2`、其余位置全 `0` 的数组，而不是“前三个元素为 0、1、2”。补零规则与一维数组一致：显式给出的初值填完后，剩余元素一律零初始化。
@@ -2220,18 +2213,18 @@ int c[2][3] = {{0, 1}, {2, 3}, {4, 5}};         // 非法：3 组行初值给了
 ```cpp
 #include <iostream>
 using namespace std;
-int main()
-{
-    int arr[3][4] = {          // 定义一个 3 行 4 列的二维数组
+
+int main() {
+    int arr[3][4] = {  // 定义一个 3 行 4 列的二维数组
         {1, 2, 3, 4},
         {5, 6, 7, 8},
         {9, 10, 11, 12}
     };
-    for (int i = 0; i < 3; i++) {          // 遍历行
-        for (int j = 0; j < 4; j++) {      // 遍历列
-            cout << arr[i][j] << " ";      // 访问并输出二维数组的所有元素
+    for (int i = 0; i < 3; i++) {      // 遍历行
+        for (int j = 0; j < 4; j++) {  // 遍历列
+            cout << arr[i][j] << " ";  // 访问并输出二维数组的所有元素
         }
-        cout << endl;                      // 每打印完一行后换行
+        cout << endl;                  // 每打印完一行后换行
     }
     cout << "Accessing an individual element:" << endl;
     cout << "The value of arr[1][2] is: " << arr[1][2] << endl;  // 访问输出第二行第三列的元素
@@ -2290,14 +2283,13 @@ A. 0　B. 2　C. 6　D. 7
 #include <iomanip>
 using namespace std;
 const int N = 5;
-int main()
-{
-    int a[N][N] = { 0 }, i, j, k;
+
+int main() {
+    int a[N][N] = {0}, i, j, k;
     for (k = 1, i = 0; i < N; i++)
         for (j = i; j >= 0; j--, k++)
             a[j][i - j] = k;
-    for (i = 0; i < N; i++)
-    {
+    for (i = 0; i < N; i++) {
         for (j = 0; j < N; j++)
             cout << setw(3) << a[i][j];
         cout << endl;
@@ -2358,8 +2350,8 @@ a[0] == &a[0][0]          a[0] + 1 == &a[0][1]
 
 ```cpp
 int a[3][4];
-int (*p)[4] = a;              // p 指向第 0 行，p+1 跨一整行
-int x = (*(p + 1))[2];        // 等价于 a[1][2]
+int (*p)[4] = a;        // p 指向第 0 行，p+1 跨一整行
+int x = (*(p + 1))[2];  // 等价于 a[1][2]
 ```
 
 `int (*p)[N]` 的步长由 `N` 决定：`p + 1` 前进 `N` 个 `int`，正好一整行，所以 `p + 1` 与 `a + 1` 类型相同、指向同一行；而 `int*` 的 `+1` 只前进一个 `int`。读声明时先看括号：`int (*p)[N]` 是“`p` 为指针，指向 `int[N]`”，`int *p[N]` 去掉括号后变成“`N` 个 `int*` 组成的数组”，步长和存储都不同，两者不能互相赋值。
@@ -2370,7 +2362,7 @@ int x = (*(p + 1))[2];        // 等价于 a[1][2]
 
 ```cpp
 int arr[3][4];
-int val = *(*(arr + 3) + 4);   // 错误：访问了不存在的元素，即越界访问
+int val = *(*(arr + 3) + 4);  // 错误：访问了不存在的元素，即越界访问
 ```
 
 `arr + 3` 已经是“最后一行之后”的位置，解引用它属于未定义行为；即使侥幸得到一个地址，再 `+4` 又越出了行尾。这类代码可能崩溃，也可能读到别的变量，不能给出确定输出。
@@ -2382,8 +2374,8 @@ int val = *(*(arr + 3) + 4);   // 错误：访问了不存在的元素，即越�
 ```cpp
 #include <iostream>
 using namespace std;
-int main()
-{
+
+int main() {
     int arr[3][4] = {
         {1, 2, 3, 4},
         {5, 6, 7, 8},
@@ -2391,10 +2383,10 @@ int main()
     };
     int rows = 3;
     int cols = 4;
-    cout << "Accessing elements using pointers:" << endl;   // 使用指针访问输出所有元素
+    cout << "Accessing elements using pointers:" << endl;  // 使用指针访问输出所有元素
     for (int i = 0; i < rows; i++) {
         for (int j = 0; j < cols; j++) {
-            cout << *(arr[i] + j) << " ";                   // 访问元素 arr[i][j]
+            cout << *(arr[i] + j) << " ";  // 访问元素 arr[i][j]
         }
         cout << endl;
     }
@@ -2429,10 +2421,10 @@ Accessing elements using pointers (another way):
 
 ```cpp
 int a[3][5], **p2, *p1;
-p1 = *a;      // OK：*a 就是 a[0]，类型 int*，指向 a[0][0]
-p1 = a[0];    // OK：同上
-p2 = a;       // Error：a 的类型是 int (*)[5]，不是 int**
-p1 = a;       // Error：行指针不能赋给元素指针
+p1 = *a;    // OK：*a 就是 a[0]，类型 int*，指向 a[0][0]
+p1 = a[0];  // OK：同上
+p2 = a;     // Error：a 的类型是 int (*)[5]，不是 int**
+p1 = a;     // Error：行指针不能赋给元素指针
 ```
 
 > **易混点**：原因是两种类型的机器含义不同。`int**` 表示“指向一个指针变量”，用它做 `p2[i]` 时，程序要先到 `p2` 所指的地址**读出一个指针值**，再按这个值去取 `int`；而二维数组里根本没有存放这些指针，只有连续的 `int`。`a[i]` 的地址是编译期按“首地址 + $i$ 个行宽”算出来的，不是从内存里读出来的。所以 `int**` 与二维数组名不等价，`int**` 的合法用法是二级指针指向一个真实存在的指针变量，例如 `int *p = &x; int **q = &p;`。
@@ -2440,8 +2432,8 @@ p1 = a;       // Error：行指针不能赋给元素指针
 行指针与指针数组也只差一对括号，但语义相反：
 
 ```cpp
-int (*row)[3];   // 行指针：一个指针，指向含 3 个 int 的数组，row+1 跨一行
-int *arr[3];     // 指针数组：3 个 int* 元素，每个元素可指向不同的 int
+int (*row)[3];  // 行指针：一个指针，指向含 3 个 int 的数组，row+1 跨一行
+int *arr[3];    // 指针数组：3 个 int* 元素，每个元素可指向不同的 int
 ```
 
 `row = a;`（`a` 为 `int a[2][3]`）合法，因为类型匹配；`arr = a;` 非法，数组名不能整体赋值，且 `arr` 的元素是 `int*`，要逐个赋成像 `arr[0] = a[0];` 这样。指针数组的元素彼此独立，可以指向大小不同、位置不相邻的数组；行指针只能指向“长度固定为 3 的 `int` 数组”，被指向的行必须连续排列。判断时看 `+1` 的落点：跨一行的是行指针，跨一个 `int` 的是指针数组的元素。
@@ -2453,18 +2445,17 @@ int *arr[3];     // 指针数组：3 个 int* 元素，每个元素可指向不�
 ```cpp
 #include <iostream>
 using namespace std;
-int main()
-{
+
+int main() {
     int a[3][5] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
     int *p;
-    for (p = a[0]; p < a[0] + 15; p++)      // 取第 0 行元素的首地址
+    for (p = a[0]; p < a[0] + 15; p++)  // 取第 0 行元素的首地址
         cout << *p << " ";
     cout << endl;
-    for (p = *a; p < *a + 15; p++)          // *a 与 a[0] 等价
+    for (p = *a; p < *a + 15; p++)  // *a 与 a[0] 等价
         cout << *p << " ";
     cout << endl;
-    for (int i = 0; i < 3; i++)
-    {
+    for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 5; j++)
             cout << *(a[i] + j) << " ";
         cout << endl;
@@ -2552,10 +2543,10 @@ C++ 从 C 继承下来的 C 风格字符串（C-style character string）是**�
 先用四种写法对照字符数组的初始化：
 
 ```cpp
-char str0[] = {'H', 'e', 'l', 'l', 'o'};          // 逐个字符初始化，没有结束符
-char str1[] = {'H', 'e', 'l', 'l', 'o', '\0'};    // 逐个字符初始化，显式加结束符
-char str2[] = {"Hello"};                          // 用串常量初始化，自动添加结束符
-char str3[] = "Hello";                            // 省略 {}，直接用串常量初始化
+char str0[] = {'H', 'e', 'l', 'l', 'o'};        // 逐个字符初始化，没有结束符
+char str1[] = {'H', 'e', 'l', 'l', 'o', '\0'};  // 逐个字符初始化，显式加结束符
+char str2[] = {"Hello"};                        // 用串常量初始化，自动添加结束符
+char str3[] = "Hello";                          // 省略 {}，直接用串常量初始化
 ```
 
 - `str0` 的长度由初始化列表推出，是 5。五个元素全是普通字符，末尾没有 `'\0'`，所以它只是一个字符数组，**不是合法的 C 风格字符串**。对它做 `cout << str0`、`strlen(str0)`，或任何按字符串处理的函数调用，都会越过数组边界继续读，属于未定义行为。
@@ -2566,11 +2557,11 @@ char str3[] = "Hello";                            // 省略 {}，直接用串常
 数组容量与字符串长度是两件事。下面几种写法要分清：
 
 ```cpp
-char a[] = "Hello";              // 长度 6：5 个字符 + '\0'
-char b[10] = "Hello";            // 长度 10：前 6 个元素初始化，其余补 0
-char c[5] = "Hello";             // 非法：5 个位置放不下 5 个字符和 '\0'
-char d[5] = {'H','e','l','l','o'};  // 合法数组，长度 5，但没有 '\0'，不是字符串
-char e[6] = {'H','e','l','l','o'};  // 合法：e[5] 被补 0，是字符串
+char a[] = "Hello";                     // 长度 6：5 个字符 + '\0'
+char b[10] = "Hello";                   // 长度 10：前 6 个元素初始化，其余补 0
+char c[5] = "Hello";                    // 非法：5 个位置放不下 5 个字符和 '\0'
+char d[5] = {'H', 'e', 'l', 'l', 'o'};  // 合法数组，长度 5，但没有 '\0'，不是字符串
+char e[6] = {'H', 'e', 'l', 'l', 'o'};  // 合法：e[5] 被补 0，是字符串
 ```
 
 标准 C++ 不允许 `char c[5] = "Hello";` 这种写法：用字符串常量初始化字符数组时，数组必须至少能容纳“字符个数 + 1 个结束符”。`d` 是合法的字符数组，但它的五个元素都被显式初始化，没有剩余位置自动补 0，所以不能当字符串用；`e` 只显式给了五个字符，第六个元素由初始化规则补 0，反而成了合法的字符串。
@@ -2584,7 +2575,7 @@ char e[6] = {'H','e','l','l','o'};  // 合法：e[5] 被补 0，是字符串
 ```cpp
 char a[] = "Hello";
 char b[10] = "Hello";
-const char* p = "Hello";
+const char *p = "Hello";
 ```
 
 有：
@@ -2609,9 +2600,9 @@ const char* p = "Hello";
 ```cpp
 char str1[] = "Hello";
 char str2[] = "World";
-char* pstr1 = str1;             // 指向 str1[0]，可读可写
-char* pstr2 = str2;             // 指向 str2[0]
-const char* pstr3 = "Hello";    // 指向字符串常量，只读
+char *pstr1 = str1;           // 指向 str1[0]，可读可写
+char *pstr2 = str2;           // 指向 str2[0]
+const char *pstr3 = "Hello";  // 指向字符串常量，只读
 ```
 
 - `pstr1` 保存的是 `&str1[0]`，即 `str1` 首字符的地址；`*pstr1` 是 `'H'`，`pstr1 + 1` 指向 `'e'`。因为 `str1` 是可写的字符数组，通过 `pstr1` 改字符是合法的。`pstr2` 与 `pstr1` 同理，指向 `str2` 的首字符。
@@ -2634,13 +2625,12 @@ const char* pstr3 = "Hello";    // 指向字符串常量，只读
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     char ca[5] = {'a', 'b', 'c', 'd', 'e'};
     for (int i = 0; i < 5; i++)
-        cout << ca[i];       // 逐个数组元素输出
+        cout << ca[i];   // 逐个数组元素输出
     cout << endl;
-    cout << ca << endl;      // 整体输出字符数组
+    cout << ca << endl;  // 整体输出字符数组
 }
 ```
 
@@ -2660,8 +2650,7 @@ abcde
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     static char cb[10] = {'a', 'b', 'c', 'd', 'e'};
     for (int i = 0; i < 5; i++)
         cout << cb[i];
@@ -2687,8 +2676,7 @@ abcde
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     char cc[] = {'i', 'j', 'k', 'l', 'm', '\0'};
     for (int i = 0; i < sizeof(cc) / sizeof(char) - 1; i++)
         cout << cc[i];
@@ -2712,8 +2700,7 @@ ijklm
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     char cd[] = "I am a student.";
     for (int i = 0; cd[i] != '\0'; i++)
         cout << cd[i];
@@ -2737,8 +2724,7 @@ I am a student.
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     char ce[10];
     cin >> ce;
     cout << ce << endl;
@@ -2769,9 +2755,8 @@ Simple
 #include <iostream>
 using namespace std;
 
-int main()
-{
-    const char* s = "program";
+int main() {
+    const char *s = "program";
     for (int i = 0; i < 7; i++)
         cout << *(s + i);
     cout << endl;
@@ -2822,10 +2807,8 @@ m
 #include <iostream>
 using namespace std;
 
-int main()
-{
-    const char* name[5] =
-        {"Li Hua", "He Xiao Ming", "Zhang Li", "Sun Fei", "Chen Bao"};
+int main() {
+    const char *name[5] = {"Li Hua", "He Xiao Ming", "Zhang Li", "Sun Fei", "Chen Bao"};
     for (int i = 0; i < 5; i++)
         cout << name[i] << endl;
 }
@@ -2867,29 +2850,26 @@ Chen Bao
 #include <iostream>
 using namespace std;
 
-int main()
-{
-    char str1[100];  // 定义一个字符串变量str1
+int main() {
+    char str1[100];                           // 定义一个字符串变量str1
     cout << "Enter a string without spaces: ";
-    cin >> str1;  // 使用cin读取用户输入的字符串，不包括空格
+    cin >> str1;                              // 使用cin读取用户输入的字符串，不包括空格
     cout << "You entered: " << str1 << '\n';  // 输出str1整个字符串
 
-    char str2[] = "Hello, C++ world!";  // 定义一个C风格字符串
-    char* ptr;
-    for (ptr = str2; *ptr != '\0'; ptr++)  // 访问字符串中的每个字符
-    {
+    char str2[] = "Hello, C++ world!";        // 定义一个C风格字符串
+    char *ptr;
+    for (ptr = str2; *ptr != '\0'; ptr++) {   // 访问字符串中的每个字符
         cout << *ptr;
     }
     cout << '\n';
 
     int length = 0;
-    for (ptr = str2; *ptr != '\0'; ptr++)  // 计算字符串长度
-    {
+    for (ptr = str2; *ptr != '\0'; ptr++) {  // 计算字符串长度
         length++;
     }
     cout << "String length is :" << length << endl;
 
-    char firstChar = str2[0];  // 访问特定位置的字符：第一个字符
+    char firstChar = str2[0];          // 访问特定位置的字符：第一个字符
     char lastChar = str2[length - 1];  // 访问特定位置的字符：最后一个字符
     cout << "First character: " << firstChar << '\n';
     cout << "Last character: " << lastChar << '\n';
@@ -2934,7 +2914,7 @@ Modified string: Hello, c++ world!
 字符数组可以像数值型数组一样，用循环语句把一个字符数组的各个元素赋值给另一个字符数组的对应元素，从而实现字符串的赋值。但数组本身不能整体赋值，也不能在定义之后再用字符串常量赋值：
 
 ```cpp
-char a[10] = "Hello";   // 合法：定义时用字符串常量初始化
+char a[10] = "Hello";  // 合法：定义时用字符串常量初始化
 char b[10];
 // b = a;               // 非法：数组不能整体赋值
 // b = "Hello";         // 非法：定义之后不能再用字符串常量赋值
@@ -2947,7 +2927,7 @@ int len = 0;
 while (a[len] != '\0')
     len++;
 for (int i = 0; i <= len; ++i)
-    b[i] = a[i];   // 连同 '\0' 一起复制
+    b[i] = a[i];  // 连同 '\0' 一起复制
 ```
 
 循环条件写成 `i <= len` 而不是 `i < len`，就是为了把 `a[len]` 的 `'\0'` 也复制过去。目标数组的容量至少要能放下 `len + 1` 个字符；若 `b` 只有 `len` 个位置，最后写入 `b[len]` 就会越界。
@@ -2955,9 +2935,9 @@ for (int i = 0; i <= len; ++i)
 指针赋值则是另一回事：
 
 ```cpp
-char* p = a;
-char* q = p;   // 只复制地址，p 和 q 指向同一个数组
-q[0] = 'h';    // 改的是 a[0]
+char *p = a;
+char *q = p;  // 只复制地址，p 和 q 指向同一个数组
+q[0] = 'h';   // 改的是 a[0]
 ```
 
 `q = p` 复制的是指针值，不是字符串内容。复制后 `p` 和 `q` 指向同一块内存，通过任一指针修改字符都会影响另一个。若要得到独立的副本，必须复制字符本身，或者使用后面介绍的 `strcpy_s`。
@@ -2977,17 +2957,14 @@ q[0] = 'h';    // 改的是 a[0]
 #include <cstring>
 using namespace std;
 
-int main()
-{
+int main() {
     char str1[] = "Hello";
     int len = 0;
-    while (str1[len] != '\0')  // 计算str1的长度
-    {
+    while (str1[len] != '\0') {  // 计算str1的长度
         len++;
     }
-    char str2[256];  // 创建一个足够大的数组str2来存储str1的副本
-    for (int i = 0; i < len; ++i)  // 手动赋值
-    {
+    char str2[256];                  // 创建一个足够大的数组str2来存储str1的副本
+    for (int i = 0; i < len; ++i) {  // 手动赋值
         str2[i] = str1[i];
     }
     str2[len] = '\0';  // 在str2的末尾添加结束符
@@ -3051,12 +3028,11 @@ C 语言标准库提供了一组处理 C 风格字符串的函数。要使用它
 
 ```cpp
 #include <iostream>
-#include <cstring>   // 包含C风格字符串操作函数
+#include <cstring>  // 包含C风格字符串操作函数
 using namespace std;
 
-int main()
-{
-    char str1[50] = "Hello";   // 定义C风格字符串
+int main() {
+    char str1[50] = "Hello";  // 定义C风格字符串
     char str2[50] = "C++ World";
     char str3[100];
     char str4[50];
@@ -3065,40 +3041,35 @@ int main()
     result = strcpy_s(str3, sizeof(str3), str1);  // 使用strcpy_s复制字符串
     if (result == 0) {
         cout << "After strcpy_s: " << str3 << endl;
-    }
-    else {
+    } else {
         cout << "Error occurred during strcpy_s." << endl;
     }
 
     result = strncpy_s(str4, sizeof(str4), str2, 3);  // 使用strncpy_s安全复制字符串
     if (result == 0) {
         cout << "After strncpy_s: " << str4 << endl;
-    }
-    else {
+    } else {
         cout << "Error occurred during strncpy_s." << endl;
     }
 
     result = strcat_s(str3, sizeof(str3), " ");  // 在str3的末尾添加一个空格
     if (result == 0) {
         cout << "After strcat_s (adding space): " << str3 << endl;
-    }
-    else {
+    } else {
         cout << "Error occurred during strcat_s (adding space)." << endl;
     }
 
     result = strcat_s(str3, sizeof(str3), str2);  // 使用strcat_s连接字符串
     if (result == 0) {
         cout << "After strcat_s: " << str3 << endl;
-    }
-    else {
+    } else {
         cout << "Error occurred during strcat_s." << endl;
     }
 
     result = strcmp(str1, str3);
     if (result == 0) {
         cout << "strcmp: str1 and str3 are equal." << endl;
-    }
-    else {
+    } else {
         cout << "strcmp: str1 and str3 are not equal." << endl;
     }
 }
@@ -3141,14 +3112,14 @@ strcmp: str1 and str3 are not equal.
 
 ```cpp
 char buf[8];
-strcpy(buf, "Hello, world!");   // 危险：源串 13 个字符加 '\0'，buf 只有 8 个字节
+strcpy(buf, "Hello, world!");  // 危险：源串 13 个字符加 '\0'，buf 只有 8 个字节
 ```
 
 这段代码的行为是未定义的，不能写出“它会输出什么”或“它一定会崩溃”的确定结论。正确做法是保证目标容量足够，或使用带容量参数的 `strcpy_s`：
 
 ```cpp
 char buf[16];
-strcpy_s(buf, sizeof(buf), "Hello, world!");   // 目标容量 16，足够
+strcpy_s(buf, sizeof(buf), "Hello, world!");  // 目标容量 16，足够
 ```
 
 其他常见陷阱可以集中记成一张表：
@@ -3192,15 +3163,13 @@ A. 6　B. 5　C. 4　D. 1
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     char s[] = "ababcdc";
-    int i; char c;
+    int i;
+    char c;
     cout << *s << endl;
-    for (i = 1; (c = s[i]) != '\0'; i++)
-    {
-        switch (c)
-        {
+    for (i = 1; (c = s[i]) != '\0'; i++) {
+        switch (c) {
         case 'a': s[i] = s[i] + 2; break;
         case 'b': s[i] = s[i] + 4; break;
         case 'c': s[i] = s[i] + 1; break;
@@ -3243,17 +3212,18 @@ afcfdbd
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     char s1[] = "element", s2[] = "elephant";
     char *p, *q;
     cout << s1 << endl;
     cout << s2 << endl;
-    p = s1; q = s2;
-    while (*p && *q)
-    {
-        if (*p == *q)
-            { (*p)--; (*q)++; }
+    p = s1;
+    q = s2;
+    while (*p && *q) {
+        if (*p == *q) {
+            (*p)--;
+            (*q)++;
+        }
         p++;
         q++;
     }
@@ -3302,8 +3272,7 @@ fmfphant
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     char str[][10] = {"Python", "Java", "C++"}, s[10];
     strcpy_s(s, (strcmp(str[0], str[1]) < 0 ? str[0] : str[1]));
     if (strcmp(str[2], s) < 0)
@@ -3329,8 +3298,7 @@ C++
 这里两次 `strcpy_s` 都只传了两个实参。原因是实现为数组提供了一个模板重载（Visual Studio 的 `<cstring>`、MinGW-w64 的 UCRT 版本都有）：
 
 ```cpp
-template <size_t size>
-errno_t strcpy_s(char (&dest)[size], const char *src);
+template <size_t size> errno_t strcpy_s(char (&dest)[size], const char *src);
 ```
 
 编译器能从 `char s[10]` 推出 `size = 10`，所以 `strcpy_s(s, src)` 在 MSVC 和 MinGW-w64 上都能通过（本机 MinGW GCC 16.1 实测可编译）。这个重载不是标准 C++ 的一部分，glibc 的 GCC/Clang 通常连 `strcpy_s` 本身都不提供，所以两参写法不能跨平台依赖。实现提供 `strcpy_s` 时，显式传入容量可以避开模板重载；但三参版本本身也不是 ISO C++ 必须提供的接口，同样不能据此保证 GCC/Clang 可用：
@@ -3368,23 +3336,21 @@ if (strcmp(str[2], s) < 0)
 ```cpp
 #include <iostream>
 using namespace std;
-double calculateAverage(double scores[], int size); // 函数声明，计算平均值
+double calculateAverage(double scores[], int size);  // 函数声明，计算平均值
 
-int main()
-{
-    double C1_scores[] = { 85.5, 90.0, 78.2, 92.5, 88.0 };
-    int size = sizeof(C1_scores) / sizeof(C1_scores[0]); // 计算数组中元素的数量
-    double average = calculateAverage(C1_scores, size);  // 计算平均值
-    cout << "The average C1_score is: " << average << endl; // 输出平均值
+int main() {
+    double C1_scores[] = {85.5, 90.0, 78.2, 92.5, 88.0};
+    int size = sizeof(C1_scores) / sizeof(C1_scores[0]);     // 计算数组中元素的数量
+    double average = calculateAverage(C1_scores, size);      // 计算平均值
+    cout << "The average C1_score is: " << average << endl;  // 输出平均值
 }
 
-double calculateAverage(double scores[], int size)
-{
-    double sum = 0.0; // 用于累加成绩的变量
+double calculateAverage(double scores[], int size) {
+    double sum = 0.0;      // 用于累加成绩的变量
     for (int i = 0; i < size; ++i) {
-        sum += scores[i]; // 累加数组中的成绩
+        sum += scores[i];  // 累加数组中的成绩
     }
-    return sum / size; // 计算平均值并返回
+    return sum / size;     // 计算平均值并返回
 }
 ```
 
@@ -3407,24 +3373,22 @@ The average C1_score is: 86.84
 ```cpp
 #include <iostream>
 using namespace std;
-double calculateAverage(double *scores, int size); // 函数声明，计算平均值
+double calculateAverage(double *scores, int size);  // 函数声明，计算平均值
 
-int main()
-{
-    double C1_scores[] = { 85.5, 90.0, 78.2, 92.5, 88.0 };
-    int size = sizeof(C1_scores) / sizeof(C1_scores[0]); // 计算数组中元素的数量
-    double average = calculateAverage(C1_scores, size);  // 计算平均值
-    cout << "The average C1_score is: " << average << endl; // 输出平均值
+int main() {
+    double C1_scores[] = {85.5, 90.0, 78.2, 92.5, 88.0};
+    int size = sizeof(C1_scores) / sizeof(C1_scores[0]);     // 计算数组中元素的数量
+    double average = calculateAverage(C1_scores, size);      // 计算平均值
+    cout << "The average C1_score is: " << average << endl;  // 输出平均值
 }
 
-double calculateAverage(double *scores, int size)
-{
-    double sum = 0.0; // 用于累加成绩的变量
+double calculateAverage(double *scores, int size) {
+    double sum = 0.0;    // 用于累加成绩的变量
     for (int i = 0; i < size; ++i) {
-        sum += *scores; // 累加数组中的成绩
-        scores++;       // 指向数组的下一个元素
+        sum += *scores;  // 累加数组中的成绩
+        scores++;        // 指向数组的下一个元素
     }
-    return sum / size; // 计算平均值并返回
+    return sum / size;   // 计算平均值并返回
 }
 ```
 
@@ -3443,16 +3407,17 @@ The average C1_score is: 86.84
 ```cpp
 #include <iostream>
 using namespace std;
+
 void test(int ap[], double bp[], char cp[]) {
-    cout << "sizeof (ap) = " << sizeof(ap) << endl; // 输出整数数组指针的大小
-    cout << "sizeof (bp) = " << sizeof(bp) << endl; // 输出双精度浮点数数组指针的大小
-    cout << "sizeof (cp) = " << sizeof(cp) << endl; // 输出字符数组指针的大小
+    cout << "sizeof (ap) = " << sizeof(ap) << endl;  // 输出整数数组指针的大小
+    cout << "sizeof (bp) = " << sizeof(bp) << endl;  // 输出双精度浮点数数组指针的大小
+    cout << "sizeof (cp) = " << sizeof(cp) << endl;  // 输出字符数组指针的大小
 }
 
 int main() {
-    int intArray[10] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };                            // 整数数组
-    double doubleArray[10] = { 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0 };   // 双精度浮点数数组
-    char charArray[10] = { 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j' };         // 字符数组
+    int intArray[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};                           // 整数数组
+    double doubleArray[10] = {0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0};  // 双精度浮点数数组
+    char charArray[10] = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'};      // 字符数组
     cout << "sizeof (intArray) = " << sizeof(intArray) << endl;
     cout << "sizeof (doubleArray) = " << sizeof(doubleArray) << endl;
     cout << "sizeof (charArray) = " << sizeof(charArray) << endl;
@@ -3482,7 +3447,7 @@ void test(int *ap, double *bp, char *cp)
 它与 `int ap[]` 是同一类型，改后输出不变，所以页面上问"有区别吗"——没有区别。但调用处不能跟着改：
 
 ```cpp
-int *intArray = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }; // 错误
+int *intArray = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};  // 错误
 ```
 
 指针只能用地址（另一个指针或 `nullptr`）初始化，花括号列表是数组的初始化形式，不能拿来初始化指针，编译报错。要动态得到同样的数组，得用 `new int[10]{...}`（见 5.5 动态存储）。
@@ -3494,16 +3459,16 @@ int *intArray = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }; // 错误
 ```cpp
 #include <iostream>
 using namespace std;
-void printScores(const double scores[], int size);              // 函数声明，打印成绩
-void scaleScores(double scores[], int size, double factor);     // 函数声明，修改学生成绩并输出
+void printScores(const double scores[], int size);           // 函数声明，打印成绩
+void scaleScores(double scores[], int size, double factor);  // 函数声明，修改学生成绩并输出
 
 int main() {
-    double C1_scores[] = { 85.5, 90.0, 78.2, 92.5, 88.0 };       // 学生成绩数组
-    int size = sizeof(C1_scores) / sizeof(C1_scores[0]);         // 计算数组中元素的数量
-    cout << "Original scores: ";                                 // 输出原始成绩
+    double C1_scores[] = {85.5, 90.0, 78.2, 92.5, 88.0};  // 学生成绩数组
+    int size = sizeof(C1_scores) / sizeof(C1_scores[0]);  // 计算数组中元素的数量
+    cout << "Original scores: ";                          // 输出原始成绩
     printScores(C1_scores, size);
-    scaleScores(C1_scores, size, 1.05);                          // 修改成绩，每个成绩乘以 1.05 的系数
-    cout << "Scaled scores: ";                                   // 输出修改后的成绩
+    scaleScores(C1_scores, size, 1.05);                   // 修改成绩，每个成绩乘以 1.05 的系数
+    cout << "Scaled scores: ";                            // 输出修改后的成绩
     printScores(C1_scores, size);
 }
 
@@ -3518,7 +3483,7 @@ void printScores(const double scores[], int size) {
 // 函数定义，修改学生成绩
 void scaleScores(double scores[], int size, double factor) {
     for (int i = 0; i < size; ++i) {
-        scores[i] *= factor; // 将每个成绩乘以系数
+        scores[i] *= factor;  // 将每个成绩乘以系数
     }
 }
 ```
@@ -3541,7 +3506,7 @@ Scaled scores: 89.775 94.5 82.11 97.125 92.4
 二维数组名退化为指向第一行的指针。以 3 行 4 列为例：
 
 ```cpp
-int myArray[3][4] = { {1,2,3,4}, {6,7,8,9}, {2,4,6,7} };
+int myArray[3][4] = {{1, 2, 3, 4}, {6, 7, 8, 9}, {2, 4, 6, 7}};
 int total = sum(myArray, 3);
 ```
 
@@ -3573,8 +3538,7 @@ int sum(int arr[][4], int size);
 #include <iostream>
 using namespace std;
 
-int sumOfArray(int arr[][10], int rows)
-{
+int sumOfArray(int arr[][10], int rows) {
     int sum = 0;
     for (int i = 0; i < rows; ++i) {
         for (int j = 0; j < 10; ++j) {
@@ -3584,8 +3548,7 @@ int sumOfArray(int arr[][10], int rows)
     return sum;
 }
 
-void printArray(const int arr[][10], int rows)
-{
+void printArray(const int arr[][10], int rows) {
     for (int i = 0; i < rows; ++i) {
         for (int j = 0; j < 10; ++j) {
             cout << arr[i][j] << " ";
@@ -3594,8 +3557,7 @@ void printArray(const int arr[][10], int rows)
     }
 }
 
-int main()
-{
+int main() {
     // 定义一个 3x10 的二维数组
     int myArray[3][10] = {
         {1, 2, 3, 4, 5, 6, 7, 8, 9, 10},
@@ -3636,12 +3598,12 @@ The elements of the array are:
 ```cpp
 #include <iostream>
 using namespace std;
+
 // 函数用于求第 i 行到第 j 行元素的和（通过一维数组模拟二维数组存储来计算）
-int sumRows(int* oneDArray, int cols, int i, int j)
-{
+int sumRows(int *oneDArray, int cols, int i, int j) {
     if (i < 0 || j >= cols || i > j) {
         cout << "Invalid row indices." << endl;
-        return 0; // 返回 0 或者可以抛出异常
+        return 0;  // 返回 0 或者可以抛出异常
     }
     int sum = 0;
     for (int row = i; row <= j; ++row) {
@@ -3652,8 +3614,7 @@ int sumRows(int* oneDArray, int cols, int i, int j)
     return sum;
 }
 
-int main()
-{
+int main() {
     const int Rows = 3;
     const int Cols = 4;
 
@@ -3664,8 +3625,8 @@ int main()
         {9, 10, 11, 12}
     };
 
-    int i = 0; // 起始行
-    int j = 2; // 结束行
+    int i = 0;  // 起始行
+    int j = 2;  // 结束行
 
     // 求第 i 行到第 j 行元素的和
     int result = sumRows(&twoDArray[0][0], Cols, i, j);
@@ -3694,22 +3655,33 @@ The sum from row 0 to row 2 is: 78
 ```cpp
 #include <iostream>
 using namespace std;
-const double PI = 3.1415;                                  // 使用 const 定义常量 PI
-double Square_Girth(double l) { return 4 * l; }             // 计算正方形的周长
-double Square_Area(double l) { return l * l; }              // 计算正方形的面积
-double Round_Girth(double r) { return 2 * PI * r; }         // 计算圆的周长
-double Round_Area(double r) { return PI * r * r; }          // 计算圆的面积
-typedef double (*ft)(double);                               // 定义函数类型
+const double PI = 3.1415;  // 使用 const 定义常量 PI
 
-int main()
-{
+double Square_Girth(double l) {
+    return 4 * l;
+}  // 计算正方形的周长
+
+double Square_Area(double l) {
+    return l * l;
+}  // 计算正方形的面积
+
+double Round_Girth(double r) {
+    return 2 * PI * r;
+}  // 计算圆的周长
+
+double Round_Area(double r) {
+    return PI * r * r;
+}                              // 计算圆的面积
+
+typedef double (*ft)(double);  // 定义函数类型
+
+int main() {
     double x = 1.23;
-    ft pfun[4] = { Square_Girth, Square_Area, Round_Girth, Round_Area }; // 函数指针数组
+    ft pfun[4] = {Square_Girth, Square_Area, Round_Girth, Round_Area};  // 函数指针数组
     for (int i = 0; i < 4; i++) {
-        if (pfun[i]) { // 检查函数指针是否为 nullptr
+        if (pfun[i]) {                                                  // 检查函数指针是否为 nullptr
             cout << (*pfun[i])(x) << endl;
-        }
-        else {
+        } else {
             cout << "Function pointer is null." << endl;
         }
     }
@@ -3732,9 +3704,9 @@ int main()
 调用形式有三种等价写法：
 
 ```cpp
-cout << (*pfun[i])(x) << endl;   // 先解引用再调用
-cout << pfun[i](x) << endl;      // 函数指针可直接当函数名用
-cout << (pfun[i])(x) << endl;    // 括号只起分组作用
+cout << (*pfun[i])(x) << endl;  // 先解引用再调用
+cout << pfun[i](x) << endl;     // 函数指针可直接当函数名用
+cout << (pfun[i])(x) << endl;   // 括号只起分组作用
 ```
 
 但不能写 `(&pfun[i])(x)`。`pfun[i]` 本身就是函数指针，`&pfun[i]` 取的是"这个指针变量的地址"，类型是 `ft*`，也就是 `double (**)(double)`，它指向内存里存放函数地址的那个变量，而不是函数代码。用它调用会编译失败——指针变量的地址不是函数地址。
@@ -3790,28 +3762,26 @@ A. `fun(b, 20);`　　B. `fun(b[0], 20);`　　C. `fun(b[0][0], 20);`　　D. `f
 ```cpp
 #include <iostream>
 using namespace std;
-int f( int [][3], int, int );
+int f(int[][3], int, int);
 
-int main()
-{
-    int a[][3] = { 0, 1, 2, 3, 4, 5, 6, 7, 8 };
-    cout << f( a, 3, 3 ) << endl;
+int main() {
+    int a[][3] = {0, 1, 2, 3, 4, 5, 6, 7, 8};
+    cout << f(a, 3, 3) << endl;
 }
 
-int f( int a[][3], int row, int col )
-{
-    int i, j, t=0, s=0;
-    for( i=0; i<row; i ++)
-    {
-        for(j=0; j<col; j++)
-        {
-            a[i][j] ++;
-            if( j%2 ) t += a[i][j];
-            else s = s + a[i][j];
+int f(int a[][3], int row, int col) {
+    int i, j, t = 0, s = 0;
+    for (i = 0; i < row; i++) {
+        for (j = 0; j < col; j++) {
+            a[i][j]++;
+            if (j % 2)
+                t += a[i][j];
+            else
+                s = s + a[i][j];
         }
         cout << t << endl;
     }
-    return s ;
+    return s;
 }
 ```
 
@@ -3841,11 +3811,11 @@ int f( int a[][3], int row, int col )
 常用形式如下：
 
 ```cpp
-类型* p = new 类型(初始值);  // 建立一个对象，返回指向它的指针
-类型* a = new 类型[长度];    // 建立数组，长度可在运行时确定
+类型 *p = new 类型(初始值);  // 建立一个对象，返回指向它的指针
+类型 *a = new 类型[长度];    // 建立数组，长度可在运行时确定
 
-delete p;                  // 释放单个对象
-delete[] a;                // 释放数组
+delete p;                    // 释放单个对象
+delete[] a;                  // 释放数组
 ```
 
 初始值不要求是字面常量，可以是类型允许的表达式。数组长度也不必是编译期常量，这正是动态数组与普通局部定长数组的重要区别。
@@ -3866,10 +3836,10 @@ delete[] a;                // 释放数组
 对应的分配与释放必须配对：
 
 ```cpp
-int* pvalue1 = new int(10);
-char* pvalue2 = new char;
-double* pvalue3 = new double;
-int* pvalue4 = new int[4];
+int *pvalue1 = new int(10);
+char *pvalue2 = new char;
+double *pvalue3 = new double;
+int *pvalue4 = new int[4];
 
 // pvalue2、pvalue3 和 pvalue4 的元素必须先赋值，才能读取。
 
@@ -3893,14 +3863,13 @@ delete[] pvalue4;
 #include <iostream>
 using namespace std;
 
-int main()
-{
-    int* ptr = new int(10);
+int main() {
+    int *ptr = new int(10);
     cout << *ptr << endl;
     *ptr = 20;
     cout << *ptr << endl;
 
-    int* arr = new int[5];
+    int *arr = new int[5];
     for (int i = 0; i < 5; ++i) {
         arr[i] = i * i;
     }
@@ -3935,7 +3904,7 @@ int main()
 ```cpp
 #include <new>
 
-int* p = new (std::nothrow) int[10];
+int *p = new (std::nothrow) int[10];
 if (p == nullptr) {
     // 分配失败，不得访问 p[i]。
 } else {
@@ -3949,10 +3918,10 @@ if (p == nullptr) {
 释放以后，指针变量不会自动变成空指针：
 
 ```cpp
-int* p = new int(10);
-int* q = p;        // 两个指针指向同一个动态对象
+int *p = new int(10);
+int *q = p;   // 两个指针指向同一个动态对象
 delete p;
-p = nullptr;       // 只清空 p，不能修复 q
+p = nullptr;  // 只清空 p，不能修复 q
 // cout << *q;     // 错误：q 已悬空，解引用属于未定义行为
 // delete q;       // 错误：同一对象被重复释放
 ```
@@ -3969,10 +3938,9 @@ p = nullptr;       // 只清空 p，不能修复 q
 #include <iostream>
 using namespace std;
 
-int main()
-{
-    int* p = NULL;
-    int* t;
+int main() {
+    int *p = NULL;
+    int *t;
     int i;
 
     p = new int[10];
@@ -4039,11 +4007,10 @@ delete[] p;  // 错误：p 已不是原分配地址
 #include <iostream>
 using namespace std;
 
-void App(int*& pa, int n);
+void App(int *&pa, int n);
 
-int main()
-{
-    int* ary = NULL;
+int main() {
+    int *ary = NULL;
     int i, n;
     cout << "n=";
     cin >> n;
@@ -4055,8 +4022,7 @@ int main()
     delete[] ary;
 }
 
-void App(int*& pa, int len)
-{
+void App(int *&pa, int len) {
     pa = new int[len];
     if (pa == NULL) {
         cout << "allocation failure\n";
@@ -4077,8 +4043,7 @@ void App(int*& pa, int len)
 #### 讨论：把 int*& 改成 int* 会怎样
 
 ```cpp
-void App(int* pa, int len)
-{
+void App(int *pa, int len) {
     pa = new int[len];
     for (int i = 0; i < len; i++) {
         pa[i] = 0;
@@ -4105,9 +4070,9 @@ void App(int* pa, int len)
 ```cpp
 int rows, cols;
 cin >> rows >> cols;
-int** arr = new int*[rows];          // 第一级：rows 个 int* 的数组
+int **arr = new int *[rows];  // 第一级：rows 个 int* 的数组
 for (int i = 0; i < rows; ++i) {
-    arr[i] = new int[cols];          // 第二级：每一行单独申请 cols 个 int
+    arr[i] = new int[cols];   // 第二级：每一行单独申请 cols 个 int
 }
 ```
 
@@ -4124,7 +4089,7 @@ for (int i = 0; i < rows; ++i) {
 这一点与行指针模型必须分开。若列数在编译期已知，例如 5 列，可以写
 
 ```cpp
-int (*p)[5] = new int[rows][5];   // 一整块 rows*5 个 int，p 是行指针
+int (*p)[5] = new int[rows][5];  // 一整块 rows*5 个 int，p 是行指针
 ```
 
 此时 `p + i` 跳过整整一行（$5$ 个 `int`），`p[i][j]` 落在一块连续内存里，释放只需 `delete[] p`。
@@ -4137,16 +4102,15 @@ int (*p)[5] = new int[rows][5];   // 一整块 rows*5 个 int，p 是行指针
 #include <iostream>
 using namespace std;
 
-int main()
-{
+int main() {
     int rows, cols;
     cout << "Enter the number of rows and columns: ";
     cin >> rows >> cols;
-    int** arr = new int*[rows];  // 分配指针数组的内存，每个元素指向二维数组的一行
+    int **arr = new int *[rows];      // 分配指针数组的内存，每个元素指向二维数组的一行
     for (int i = 0; i < rows; ++i) {  // 分配每行的内存，行的起始地址由指针数组元素保存
         arr[i] = new int[cols];
     }
-    for (int i = 0; i < rows; ++i) {  // 访问内存，给动态数组各元素赋值
+    for (int i = 0; i < rows; ++i) {   // 访问内存，给动态数组各元素赋值
         for (int j = 0; j < cols; ++j) {
             arr[i][j] = i * cols + j;  // 赋值
         }
@@ -4158,9 +4122,9 @@ int main()
         cout << endl;
     }
     for (int i = 0; i < rows; ++i) {  // 释放二维动态数组的内存
-        delete[] arr[i];  // 释放每行的内存
+        delete[] arr[i];              // 释放每行的内存
     }
-    delete[] arr;  // 释放指向行的指针数组的内存
+    delete[] arr;                     // 释放指向行的指针数组的内存
 }
 ```
 
@@ -4183,9 +4147,9 @@ Enter the number of rows and columns: 3 5
 
 ```cpp
 for (int i = 0; i < rows; ++i) {
-    delete[] arr[i];   // 先归还每一行的 cols 个 int
+    delete[] arr[i];  // 先归还每一行的 cols 个 int
 }
-delete[] arr;          // 再归还存放 rows 个 int* 的指针数组
+delete[] arr;         // 再归还存放 rows 个 int* 的指针数组
 ```
 
 > **关键结论**：外层 `arr` 里保存的是各行的首地址，是释放行内存的唯一线索。如果先执行 `delete[] arr`，指针数组本身被归还，`arr[i]` 中保存的行地址随之丢失，各行内存再也无法释放，形成内存泄漏；此后再写 `delete[] arr[i]` 还会访问已经失效的指针。反过来，先逐行释放、最后释放外层，顺序才是安全的。
@@ -4208,18 +4172,17 @@ C 风格字符串以 `'\0'` 作为结束标志。`strlen(s)` 数的是 `'\0'` �
 #include <cstring>
 using namespace std;
 
-int main()
-{
-    const char* source = "Hello, China!";
-    char* str;
+int main() {
+    const char *source = "Hello, China!";
+    char *str;
     str = new char[strlen(source) + 1];  // 动态分配内存
     if (str == nullptr) {
         cerr << "Memory allocation failed.\n";
         return 1;
     }
     strcpy_s(str, strlen(source) + 1, source);  // 复制字符串
-    cout << "Copied string: " << str << endl;  // 使用字符串
-    delete[] str;  // 释放内存
+    cout << "Copied string: " << str << endl;   // 使用字符串
+    delete[] str;                               // 释放内存
 }
 ```
 
@@ -4250,20 +4213,17 @@ Copied string: Hello, China!
 #include <iostream>
 using namespace std;
 
-void newvar1(int *a1)
-{
+void newvar1(int *a1) {
     *a1 *= 20;
     cout << "*a1 = " << *a1 << endl;
 }
 
-void newvar2(int * & a2)
-{
+void newvar2(int *&a2) {
     a2 = new int(10);
     cout << "*a2 = " << *a2 << endl;
 }
 
-int main()
-{
+int main() {
     int a = 9, *p = &a;
     cout << *p << endl;
     newvar1(p);
@@ -4346,8 +4306,7 @@ using namespace std;
 
 void sort(int[], int);
 
-int main()
-{
+int main() {
     int i, a[10];
     srand((int)(time(0)));  // 设置随机数种子，使用当前时间
     // 使用随机函数初始化数组a
@@ -4366,16 +4325,15 @@ int main()
     cout << endl;
 }
 
-void sort(int x[], int n)
-{
-    for (int i = 0; i < n - 1; i++) {  // 对数组进行排序
-        int min_idx = i;  // 初始化最小元素索引为当前索引
+void sort(int x[], int n) {
+    for (int i = 0; i < n - 1; i++) {      // 对数组进行排序
+        int min_idx = i;                   // 初始化最小元素索引为当前索引
         for (int j = i + 1; j < n; j++) {  // 寻找最小元素
-            if (x[j] < x[min_idx]) {  // 找到更小的元素，更新最小元素索引
+            if (x[j] < x[min_idx]) {       // 找到更小的元素，更新最小元素索引
                 min_idx = j;
             }
         }
-        if (min_idx != i) {  // 如果最小元素不在当前位置
+        if (min_idx != i) {   // 如果最小元素不在当前位置
             int temp = x[i];  // 使用临时变量交换当前位置和最小元素位置的值
             x[i] = x[min_idx];
             x[min_idx] = temp;
@@ -4406,6 +4364,8 @@ Ordered:
 | 3 | `a[3..4]` | 3（44），`a[4]` 的 47 更大 | 不交换 | 3, 5, 38, 44, 47 |
 
 第 0 趟先假定 47 最小，遇到 44 改成下标 1，遇到 5 改成下标 2，38 没有更小，最后遇到 3 改成下标 4；扫描结束才把 3 换到最前面。后三趟同理。第 3 趟时 `min_idx` 仍为 3，说明 `a[3]` 已经是剩余部分的最小值，`if (min_idx != i)` 为假，跳过交换。
+
+![选择排序第 0 趟：在 47、44、5、38、3 中扫描，min_idx 从 0 依次更新为 1、2、4；扫描结束交换首尾两个元素，得到 3、44、5、38、47，最小值就位](/images/cpp-course-rework/05-selection-sort-pass.webp)
 
 #### 循环不变式与效率
 
@@ -4532,9 +4492,8 @@ for (int i = 0; i < n; i++) {
 #include <ctime>
 using namespace std;
 
-void bubbleSort(int* arr, int size)
-{
-    bool wasSwapped;  // 局部变量，用于监控是否发生了交换
+void bubbleSort(int *arr, int size) {
+    bool wasSwapped;         // 局部变量，用于监控是否发生了交换
     for (int i = 0; i < size - 1; i++) {
         wasSwapped = false;  // 每轮开始时重置wasSwapped为false
         for (int j = 0; j < size - i - 1; j++) {
@@ -4551,20 +4510,19 @@ void bubbleSort(int* arr, int size)
     }
 }
 
-int main()
-{
-    const int ARRAY_SIZE = 10;  // 定义数组大小
-    int* arr = new int[ARRAY_SIZE];  // 使用new动态申请数组空间
-    srand((int)(time(nullptr)));  // 使用当前时间作为随机数种子
+int main() {
+    const int ARRAY_SIZE = 10;              // 定义数组大小
+    int *arr = new int[ARRAY_SIZE];         // 使用new动态申请数组空间
+    srand((int)(time(nullptr)));            // 使用当前时间作为随机数种子
     for (int i = 0; i < ARRAY_SIZE; i++) {  // 动态生成随机数组
-        arr[i] = rand() % 100;  // 生成0到99之间的随机数
+        arr[i] = rand() % 100;              // 生成0到99之间的随机数
     }
-    cout << "Original array:" << endl;  // 输出原始数组
+    cout << "Original array:" << endl;      // 输出原始数组
     for (int i = 0; i < ARRAY_SIZE; i++) {
         cout << arr[i] << " ";
     }
     cout << endl;
-    bubbleSort(arr, ARRAY_SIZE);  // 调用冒泡排序函数
+    bubbleSort(arr, ARRAY_SIZE);      // 调用冒泡排序函数
     cout << "Sorted array:" << endl;  // 输出排序后的数组
     for (int i = 0; i < ARRAY_SIZE; i++) {
         cout << arr[i] << " ";
@@ -4610,6 +4568,8 @@ Sorted array:
 ```
 
 第 6 趟仍会比较 `13` 与 `27`、`27` 与 `38`、`38` 与 `49`，但一次交换都没有发生，说明数组已经有序，`wasSwapped` 保持 `false`，`break` 直接结束外层循环。如果没有提前结束，程序还会继续执行第 7 趟，做无用的比较。
+
+![冒泡排序第 1 趟：对 49、38、65、97、76、13、27、52 相邻比较七次，97 每次逆序就右移一格，最终停在末尾，其余元素变为 38、49、65、76、13、27、52](/images/cpp-course-rework/05-bubble-sort-pass.webp)
 
 #### 内外层边界与提前结束
 
@@ -4665,7 +4625,7 @@ $C$ 的第 $i$ 行第 $j$ 列，是 $A$ 的第 $i$ 行与 $B$ 的第 $j$ 列对�
 程序里用二维数组表示矩阵，下标从 0 起，公式随之写成
 
 ```cpp
-c[i][j] += a[i][k] * b[k][j];   // k = 0 .. p-1
+c[i][j] += a[i][k] * b[k][j];  // k = 0 .. p-1
 ```
 
 题面中提到 $3\times3$ 的 $A$ 乘 $3\times2$ 的 $B$ 得 $3\times2$ 的 $C$，这符合“左列等于右行”的规则；下面先用另一组 $3\times2$ 乘 $2\times3$ 的数据把下标走一遍，再看完整程序的 $4\times3$ 乘 $3\times2$。规模不同，循环的构造相同。
@@ -4722,33 +4682,31 @@ using namespace std;
 const int m = 4, p = 3, n = 2;
 int a[m][p], b[p][n], c[m][n];
 
-bool multimatrix(const int a[m][p], const int arow, const int acol,
-                 const int b[p][n], const int brow, const int bcol,
+bool multimatrix(const int a[m][p], const int arow, const int acol, const int b[p][n], const int brow, const int bcol,
                  int c[m][n], const int crow, const int ccol);
 
-int main()
-{
+int main() {
     int i, j;
-    cout << "Please input A:\n";           // 输入矩阵 A 元素
+    cout << "Please input A:\n";  // 输入矩阵 A 元素
     for (i = 0; i < m; i++) {
         for (j = 0; j < p; j++) {
             cin >> a[i][j];
         }
     }
-    cout << "\nPlease input B:\n";         // 输入矩阵 B 元素
+    cout << "\nPlease input B:\n";  // 输入矩阵 B 元素
     for (i = 0; i < p; i++) {
         for (j = 0; j < n; j++) {
             cin >> b[i][j];
         }
     }
-    cout << "\nMatrix A:\n";               // 输出矩阵 A
+    cout << "\nMatrix A:\n";  // 输出矩阵 A
     for (i = 0; i < m; i++) {
         for (j = 0; j < p; j++) {
             cout << setw(5) << a[i][j];
         }
         cout << endl;
     }
-    cout << "\nMatrix B:\n";               // 输出矩阵 B
+    cout << "\nMatrix B:\n";  // 输出矩阵 B
     for (i = 0; i < p; i++) {
         for (j = 0; j < n; j++) {
             cout << setw(5) << b[i][j];
@@ -4757,9 +4715,9 @@ int main()
     }
     if (!multimatrix(a, m, p, b, p, n, c, m, n)) {
         cout << "Illegal matrix multiply.\n";
-        return 1;                          // 返回非 0 值表示错误
+        return 1;                             // 返回非 0 值表示错误
     }
-    cout << "\nMatrix C (Result of A*B):\n"; // 输出结果矩阵 C
+    cout << "\nMatrix C (Result of A*B):\n";  // 输出结果矩阵 C
     for (i = 0; i < m; i++) {
         for (j = 0; j < n; j++) {
             cout << setw(5) << c[i][j];
@@ -4769,15 +4727,13 @@ int main()
     return 0;
 }
 
-bool multimatrix(const int a[m][p], const int arow, const int acol,
-                 const int b[p][n], const int brow, const int bcol,
-                 int c[m][n], const int crow, const int ccol)
-{
+bool multimatrix(const int a[m][p], const int arow, const int acol, const int b[p][n], const int brow, const int bcol,
+                 int c[m][n], const int crow, const int ccol) {
     if (acol != brow || crow != arow || ccol != bcol)
         return false;
     for (int i = 0; i < crow; i++) {
         for (int j = 0; j < ccol; j++) {
-            c[i][j] = 0;                   // 累加前清零
+            c[i][j] = 0;  // 累加前清零
             for (int k = 0; k < acol; k++) {
                 c[i][j] += a[i][k] * b[k][j];
             }
@@ -4837,18 +4793,13 @@ Matrix C (Result of A*B):
 若把函数头改成
 
 ```cpp
-bool multimatrix(const int* a, int arow, int acol,
-                 const int* b, int brow, int bcol,
-                 int* c, int crow, int ccol)
+bool multimatrix(const int *a, int arow, int acol, const int *b, int brow, int bcol, int *c, int crow, int ccol)
 ```
 
 函数体就不能再写 `a[i][k]`，因为 `a` 现在只是指向首元素的 `const int*`，没有“每行有多少列”的类型信息。二维数组在内存中按行连续存放，元素 $(i,k)$ 的地址是 `a + i * acol + k`，于是
 
 ```cpp
-bool multimatrix(const int* a, int arow, int acol,
-                 const int* b, int brow, int bcol,
-                 int* c, int crow, int ccol)
-{
+bool multimatrix(const int *a, int arow, int acol, const int *b, int brow, int bcol, int *c, int crow, int ccol) {
     if (acol != brow || crow != arow || ccol != bcol)
         return false;
     for (int i = 0; i < crow; i++) {
@@ -4868,7 +4819,7 @@ bool multimatrix(const int* a, int arow, int acol,
 调用时传的是首元素地址：
 
 ```cpp
-multimatrix(*a, m, p, *b, p, n, *c, m, n);   // *a 先得到首行，再退化为首元素地址
+multimatrix(*a, m, p, *b, p, n, *c, m, n);  // *a 先得到首行，再退化为首元素地址
 ```
 
 `a` 是 `int[4][3]`，在表达式中退化为指向第一行的 `int(*)[3]`；对行指针解引用得到第一行 `int[3]`，它再退化为指向 `a[0][0]` 的 `int*`。所以 `*a`、`a[0]`、`&a[0][0]` 三种写法等价。
@@ -4929,12 +4880,11 @@ j=1: yh[1] = yh[0] + yh[1] = 1 + 3 = 4
 using namespace std;
 
 // 函数用于输出杨辉三角形的前 n 行
-void yhtriangle(int* yh, int n)
-{
+void yhtriangle(int *yh, int n) {
     for (int i = 0; i < n; i++) {
-        yh[i] = 1;                         // 每行的最后一个元素为 1
+        yh[i] = 1;                      // 每行的最后一个元素为 1
         for (int j = i - 1; j > 0; j--) {
-            yh[j] = yh[j - 1] + yh[j];     // 中间元素是上一行相邻两元素之和
+            yh[j] = yh[j - 1] + yh[j];  // 中间元素是上一行相邻两元素之和
         }
         // 输出 i 次幂二项式系数表
         for (int k = 0; k <= i; k++) {
@@ -4944,17 +4894,16 @@ void yhtriangle(int* yh, int n)
     }
 }
 
-int main()
-{
+int main() {
     int n;
     cout << "Please input power (0 < n <= 20):\n";
     do {
         cin >> n;
     } while (n < 0 || n > 20);
-    int* yh = new int[n + 1];              // 申请内存
-    yh[0] = 1;                              // 初始化第一行的第一个元素为 1
-    yhtriangle(yh, n);                      // 调用函数，输出杨辉三角形
-    delete[] yh;                            // 释放内存
+    int *yh = new int[n + 1];  // 申请内存
+    yh[0] = 1;                 // 初始化第一行的第一个元素为 1
+    yhtriangle(yh, n);         // 调用函数，输出杨辉三角形
+    delete[] yh;               // 释放内存
     return 0;
 }
 ```
@@ -5028,15 +4977,14 @@ j=2: yh[2] = yh[1] + yh[2] = 3 + 1 = 4   → [1, 3, 4, 1]
 
 ```cpp
 #include <iostream>
-#include <cstring>                          // 用于 strcmp
+#include <cstring>  // 用于 strcmp
 using namespace std;
 
-void bubbleSort(const char* arr[], int n)   // 对 C 风格字符串数组排序
-{
+void bubbleSort(const char *arr[], int n) {  // 对 C 风格字符串数组排序
     for (int i = 0; i < n - 1; ++i) {
         for (int j = 0; j < n - i - 1; ++j) {
             if (strcmp(arr[j], arr[j + 1]) > 0) {
-                const char* temp = arr[j];  // 交换 arr[j] 和 arr[j+1]
+                const char *temp = arr[j];  // 交换 arr[j] 和 arr[j+1]
                 arr[j] = arr[j + 1];
                 arr[j + 1] = temp;
             }
@@ -5044,14 +4992,12 @@ void bubbleSort(const char* arr[], int n)   // 对 C 风格字符串数组排序
     }
 }
 
-int main()
-{
+int main() {
     // 创建一个 C 风格字符串数组
-    const char* name[] = {"Li Hua", "Zhang Ming", "Liu Lei",
-                          "Sun Fei", "He Xiaoming"};
-    int n = sizeof(name) / sizeof(name[0]); // 数组长度只能在真数组上这样算
-    bubbleSort(name, n);                    // 使用冒泡排序对数组进行排序
-    cout << "Sorted names:" << endl;        // 输出排序后的数组
+    const char *name[] = {"Li Hua", "Zhang Ming", "Liu Lei", "Sun Fei", "He Xiaoming"};
+    int n = sizeof(name) / sizeof(name[0]);  // 数组长度只能在真数组上这样算
+    bubbleSort(name, n);                     // 使用冒泡排序对数组进行排序
+    cout << "Sorted names:" << endl;         // 输出排序后的数组
     for (int i = 0; i < n; ++i) {
         cout << name[i] << endl;
     }
@@ -5129,7 +5075,7 @@ cin >> a;
 
 ```cpp
 char ch;
-ch = cin.get();          // 也可以写 cin.get(ch);
+ch = cin.get();  // 也可以写 cin.get(ch);
 ```
 
 输入 `jkljkljkl`，输出 `j`。`cin.get()` 不跳过空白，空格、制表符、换行都会被当作普通字符读走。它返回的是 `int_type`，赋给 `char` 会丢掉 `EOF` 的信息；若需要判断输入结束，写成 `int ch = cin.get();`，再与 `EOF` 比较。
@@ -5168,14 +5114,14 @@ getline(cin, str);
 
 ```cpp
 char m[20];
-gets(m);          // 不能写成 m = gets();
+gets(m);  // 不能写成 m = gets();
 ```
 
 `gets` 从标准输入读一行，读到换行停止，丢弃换行并补 `'\0'`。它**没有容量参数**，无法知道 `m` 有多大，输入超过 19 个字符就会越界写内存，行为未定义。`gets` 在 C++11 被弃用，C++14 起已从 C++ 标准库移除，现行标准中不应再使用；它也不靠 `<string>`，而是 C 的 `<cstdio>`/`<stdio.h>` 接口。替代写法是 `getline(cin, str)`；必须用字符数组时，用 `fgets(m, sizeof m, stdin)`，它最多读 `sizeof m - 1` 个字符，若读到了换行会保留在数组中，需要时再去掉。
 
 ```cpp
 char ch;
-ch = getchar();   // 不能写成 getchar(ch);
+ch = getchar();  // 不能写成 getchar(ch);
 ```
 
 `getchar()` 从标准输入读一个字符，空格和换行也读；返回 `int`，输入结束返回 `EOF`。它属于 C 标准库 `<cstdio>`，通常等价于 `getc(stdin)`；标准把它描述为函数，具体实现可能用宏。用 `char ch = getchar()` 时，若 `char` 是有符号的，`EOF` 可能与某个合法字符的编码混淆；要判断结束就用 `int ch`。
@@ -5188,7 +5134,7 @@ ch = getchar();   // 不能写成 getchar(ch);
 int n;
 string s;
 cin >> n;
-getline(cin, s);        // s 为空，读到的是 n 后面的换行
+getline(cin, s);  // s 为空，读到的是 n 后面的换行
 ```
 
 若下一行确实要读一整行，应在两者之间清掉换行：
@@ -5223,10 +5169,10 @@ vector<typeName> vt(n_element);
 ```cpp
 #include <vector>
 
-vector<int> vi;          // 空的 int 序列
+vector<int> vi;  // 空的 int 序列
 int n;
 cin >> n;
-vector<double> vd(n);    // n 个 double，元素值初始化
+vector<double> vd(n);  // n 个 double，元素值初始化
 ```
 
 #### 构造与常用操作
@@ -5260,28 +5206,27 @@ vector<double> vd(n);    // n 个 double，元素值初始化
 #include <vector>
 using namespace std;
 
-int main()
-{
-    vector<int> vec;                        // 初始化一个空的 vector
-    vec.push_back(10);                      // 添加元素
+int main() {
+    vector<int> vec;    // 初始化一个空的 vector
+    vec.push_back(10);  // 添加元素
     vec.push_back(20);
     vec.push_back(30);
-    cout << "第一个元素：" << vec.front() << endl;   // 访问元素
+    cout << "第一个元素：" << vec.front() << endl;  // 访问元素
     cout << "最后一个元素：" << vec.back() << endl;
-    cout << "Vector elements: ";            // 遍历 vector
+    cout << "Vector elements: ";                    // 遍历 vector
     for (int i = 0; i < vec.size(); ++i) {
         cout << vec[i] << " ";
     }
     cout << endl;
 
-    vec.insert(vec.begin() + 1, 25);        // 在第二个位置插入 25
-    cout << "Vector after insertion: ";     // 访问插入后的 vector
+    vec.insert(vec.begin() + 1, 25);     // 在第二个位置插入 25
+    cout << "Vector after insertion: ";  // 访问插入后的 vector
     for (int i = 0; i < vec.size(); ++i) {
         cout << vec[i] << " ";
     }
     cout << endl;
 
-    vec.erase(vec.begin() + 1);             // 删除第二个元素
+    vec.erase(vec.begin() + 1);  // 删除第二个元素
     cout << "Vector after erasing an element: ";
     for (int i = 0; i < vec.size(); ++i) {
         cout << vec[i] << " ";
@@ -5348,8 +5293,7 @@ Vector after erasing an element: 10 20 30
 #include <string>
 using namespace std;
 
-int main()
-{
+int main() {
     string str1 = "Hello";
     string str2 = " World";
     str2 = str1;
@@ -5390,11 +5334,10 @@ C 风格版本要写 `strcmp`、交换 `const char*` 指针，还要自己保证
 ```cpp
 #include <iostream>
 #include <string>
-#include <utility>                          // 用于 swap
+#include <utility>  // 用于 swap
 using namespace std;
 
-void bubbleSort(string arr[], int n)
-{
+void bubbleSort(string arr[], int n) {
     bool swapped;
     for (int i = 0; i < n - 1; i++) {
         swapped = false;
@@ -5410,12 +5353,11 @@ void bubbleSort(string arr[], int n)
     }
 }
 
-int main()
-{
+int main() {
     string strings[] = {"Banana", "Orange", "Apple", "Mango", "Pineapple"};
-    int n = sizeof(strings) / sizeof(strings[0]); // 计算数组中字符串的数量
-    bubbleSort(strings, n);                       // 使用冒泡排序对数组排序
-    cout << "Sorted strings:" << endl;            // 输出排序后的字符串
+    int n = sizeof(strings) / sizeof(strings[0]);  // 计算数组中字符串的数量
+    bubbleSort(strings, n);                        // 使用冒泡排序对数组排序
+    cout << "Sorted strings:" << endl;             // 输出排序后的字符串
     for (int i = 0; i < n; i++) {
         cout << strings[i] << endl;
     }
@@ -5443,17 +5385,15 @@ Pineapple
 ```cpp
 #include <iostream>
 #include <string>
-#include <algorithm>                    // 包含 sort
+#include <algorithm>  // 包含 sort
 using namespace std;
 
-int main()
-{
+int main() {
     // 创建一个字符串数组
-    string strings[] = {"Banana", "Orange", "Apple",
-                        "Mango", "Pineapple"};
-    int n = sizeof(strings) / sizeof(strings[0]); // 计算数组中字符串的数量
-    sort(strings, strings + n);                   // 使用 sort 对数组排序
-    cout << "Sorted strings:" << endl;            // 输出排序后的字符串
+    string strings[] = {"Banana", "Orange", "Apple", "Mango", "Pineapple"};
+    int n = sizeof(strings) / sizeof(strings[0]);  // 计算数组中字符串的数量
+    sort(strings, strings + n);                    // 使用 sort 对数组排序
+    cout << "Sorted strings:" << endl;             // 输出排序后的字符串
     for (int i = 0; i < n; i++) {
         cout << strings[i] << endl;
     }
