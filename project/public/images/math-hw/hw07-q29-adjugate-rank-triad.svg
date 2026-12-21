@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 684" width="1120" height="684" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="684" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 29　伴随矩阵秩的三分法：r(A*) ∈ {n, 1, 0}</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#57534c" text-anchor="start">按 r(A) 的三种取值分类；最关键的是中间情形 r(A) = n−1，必须同时证上界 ≤ 1 与下界 ≥ 1</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="328" height="414" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="40" height="36" rx="10" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<text x="78" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#46633a" text-anchor="middle">①</text>
+<text x="110" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">r(A) = n</text>
+<line x1="54" y1="180" x2="346" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="56" y="212" width="288" height="82" rx="12" fill="#fffdf9" stroke="#46633a" stroke-width="2"/>
+<text x="200" y="245.64" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1b2b45" text-anchor="middle">|A| ≠ 0，A 可逆</text>
+<text x="200" y="276" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1b2b45" text-anchor="middle">A* = |A| A⁻¹ 也可逆</text>
+<line x1="200" y1="298" x2="200" y2="336" stroke="#46633a" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<rect x="56" y="340" width="288" height="74" rx="12" fill="#e7eee2" stroke="#46633a" stroke-width="2"/>
+<text x="200" y="386.86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="29" font-weight="700" fill="#46633a" text-anchor="middle">r(A*) = n</text>
+<text x="200" y="470" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#57534c" text-anchor="middle">满秩伴随仍满秩</text>
+<rect x="396" y="122" width="328" height="414" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="418" y="136" width="40" height="36" rx="10" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<text x="438" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9c4a2f" text-anchor="middle">②</text>
+<text x="470" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#1b2b45" text-anchor="start">r(A) = n − 1（核心）</text>
+<line x1="414" y1="180" x2="706" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="414" y="206" width="292" height="76" rx="12" fill="#e4eaf2" stroke="#24527a" stroke-width="2"/>
+<text x="560" y="237.6" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1b2b45" text-anchor="middle">上界：AA* = 0 ⇒ 列 ⊆ ker(A)</text>
+<text x="560" y="264" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1b2b45" text-anchor="middle">r(A*) ≤ dim ker(A) = 1</text>
+<rect x="414" y="294" width="292" height="76" rx="12" fill="#faf4e9" stroke="#7d5a1e" stroke-width="2"/>
+<text x="560" y="325.6" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1b2b45" text-anchor="middle">下界：存在非零 (n−1) 阶子式</text>
+<text x="560" y="352" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1b2b45" text-anchor="middle">A* ≠ 0 ⇒ r(A*) ≥ 1</text>
+<line x1="560" y1="374" x2="560" y2="404" stroke="#9c4a2f" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+<rect x="414" y="408" width="292" height="72" rx="12" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="560" y="451.82" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#9c4a2f" text-anchor="middle">1 ≤ r(A*) ≤ 1 ⇒ r(A*) = 1</text>
+<text x="560" y="514" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#9c4a2f" text-anchor="middle">两头缺一不可！</text>
+<rect x="756" y="122" width="328" height="414" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="778" y="136" width="40" height="36" rx="10" fill="#e4eaf2" stroke="none" stroke-width="0"/>
+<text x="798" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#24527a" text-anchor="middle">③</text>
+<text x="830" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">r(A) &lt; n − 1</text>
+<line x1="774" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="776" y="212" width="288" height="82" rx="12" fill="#fffdf9" stroke="#24527a" stroke-width="2"/>
+<text x="920" y="245.96" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1b2b45" text-anchor="middle">所有 (n−1) 阶子式全为 0</text>
+<text x="920" y="275" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1b2b45" text-anchor="middle">A* 的每个元素都是 0</text>
+<line x1="920" y1="298" x2="920" y2="336" stroke="#24527a" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<rect x="776" y="340" width="288" height="74" rx="12" fill="#e4eaf2" stroke="#24527a" stroke-width="2"/>
+<text x="920" y="385.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#24527a" text-anchor="middle">A* = 0 ⇒ r(A*) = 0</text>
+<text x="920" y="470" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">降秩 ≥ 2 则伴随坍塌为零</text>
+<rect x="36" y="554" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="569" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="595" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="595" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">断层现象：n ≥ 3 时伴随矩阵的秩绝不可能取 2, 3, …, n−1，只会在 n → 1 → 0 之</text>
+<text x="146" y="629" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">间发生跳变。</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 724" width="1120" height="724" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="724" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 3　三维空间里的线性相关与无关：平面内落点 vs 跳出平面</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#57534c" text-anchor="start">α₃ = α₁ − 2α₂ 落在张成平面 span{α₁, α₂} 内部；α₄ 跃出该平面，三者张出体积 |det| = 8 &gt; 0</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="620" height="444" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="53.68" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="84.84" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">3D</text>
+<text x="123.68" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">R³ 中的几何位置对照</text>
+<line x1="54" y1="180" x2="638" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="284.25,292.8 634.25,376.8 415.75,487.2 65.75,403.2" fill="#e4eaf2" fill-opacity="0.42" stroke="#24527a" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="371.75" y1="313.8" x2="153.25" y2="424.2" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="229.62" y1="320.4" x2="579.62" y2="404.4" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="459.25" y1="334.8" x2="240.75" y2="445.2" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="175" y1="348" x2="525" y2="432" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="546.75" y1="355.8" x2="328.25" y2="466.2" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="120.38" y1="375.6" x2="470.38" y2="459.6" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="350" y1="390" x2="481.25" y2="421.5" stroke="#24527a" stroke-width="4" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<line x1="350" y1="390" x2="300.6" y2="414.96" stroke="#46633a" stroke-width="4" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<line x1="481.25" y1="421.5" x2="580.05" y2="371.58" stroke="#7d5a1e" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="350" y1="390" x2="580.05" y2="371.58" stroke="#7d5a1e" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#arr-accent)"/>
+<line x1="350" y1="390" x2="403.75" y2="265.6" stroke="#9c4a2f" stroke-width="4.4" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+<line x1="403.75" y1="265.6" x2="403.75" y2="420.6" stroke="#9c4a2f" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 4"/>
+<polyline points="403.75,403.6 421.25,407.8 421.25,424.8" fill="none" stroke="#9c4a2f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="350" cy="390" r="5.5" fill="#fffdf9" stroke="#1b2b45" stroke-width="3.2"/>
+<circle cx="350" cy="390" r="2.5" fill="#1b2b45" stroke="none" stroke-width="0"/>
+<text x="338" y="416" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#1b2b45" text-anchor="end">O</text>
+<rect x="483.25" y="430.8" width="145.28" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="487.25" y="451.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#24527a" text-anchor="start">α₁=(3,−1,1)</text>
+<rect x="158.28" y="426.26" width="130.32" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="284.6" y="446.96" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#46633a" text-anchor="end">α₂=(1,1,2)</text>
+<rect x="319.73" y="335.73" width="258.32" height="27.52" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="574.05" y="355.58" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="end">α₃ = α₁−2α₂（面内）</text>
+<rect x="413.75" y="248.9" width="221.84" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="417.75" y="269.6" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#9c4a2f" text-anchor="start">α₄=(4,0,5)（面外）</text>
+<rect x="251.43" y="327.25" width="90.32" height="27.52" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="337.75" y="347.1" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#9c4a2f" text-anchor="end">高 h &gt; 0</text>
+<text x="72" y="530" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#24527a" text-anchor="start">平面 span{α₁, α₂}</text>
+<rect x="678" y="122" width="406" height="444" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="700" y="136" width="46.96" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="723.48" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">解</text>
+<text x="758.96" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b2b45" text-anchor="start">两小题的代数与几何对应</text>
+<line x1="696" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="700" y="206" width="362" height="146" rx="12" fill="#faf4e9" stroke="#7d5a1e" stroke-width="2"/>
+<text x="881" y="242.92" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1b2b45" text-anchor="middle">(1) 四个三维向量必相关</text>
+<text x="881" y="271.96" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1b2b45" text-anchor="middle">秩 ≤ 3 &lt; 4，且显式有：</text>
+<text x="881" y="301" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1b2b45" text-anchor="middle">α₁ − 2α₂ − α₃ = 0</text>
+<text x="881" y="330.04" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1b2b45" text-anchor="middle">（α₃ 落在蓝平面内）</text>
+<rect x="700" y="374" width="362" height="166" rx="12" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="881" y="420.92" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="middle">(2) {α₁, α₂, α₄} 线性无关</text>
+<text x="881" y="449.96" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="middle">det(α₁, α₂, α₄) = 8 ≠ 0</text>
+<text x="881" y="479" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="middle">平行六面体有非零体积</text>
+<text x="881" y="508.04" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="middle">⇒ 极大无关组，秩 = 3</text>
+<rect x="36" y="594" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="609" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="635" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="635" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">几何判据：三个三维向量线性无关 ⇔ 它们不共面 ⇔ 组成的 3×3 行列式（有向体积</text>
+<text x="146" y="669" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">）非零。</text>
+</svg>

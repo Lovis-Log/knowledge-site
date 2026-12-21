@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 674" width="1120" height="674" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="674" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">题 11　含参矩阵的二重特征值检验：区分“关于 t 的重根”与“关于 λ 的重根”</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#57534c" text-anchor="start">|A−E| = −(t−1)² = 0 只是 t 的重根，必须代回 t = 1 重算特征多项式并核查几何重数</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="328" height="404" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="40" height="36" rx="10" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<text x="78" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9c4a2f" text-anchor="middle">①</text>
+<text x="110" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">定唯一候选 t</text>
+<line x1="54" y1="180" x2="346" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="54" y="206" width="292" height="114" rx="12" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="200" y="255.64" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#9c4a2f" text-anchor="middle">|A − E| = −(t − 1)² = 0</text>
+<text x="200" y="286" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#9c4a2f" text-anchor="middle">⇒ t = 1（唯一候选）</text>
+<rect x="54" y="340" width="292" height="152" rx="12" fill="#faf4e9" stroke="#7d5a1e" stroke-width="2"/>
+<text x="200" y="381.56" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#1b2b45" text-anchor="middle">⚠ 易错陷阱：</text>
+<text x="200" y="409.28" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#1b2b45" text-anchor="middle">(t−1)² 是关于 t 的重根，</text>
+<text x="200" y="437" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#1b2b45" text-anchor="middle">不能直接断言 λ = 1</text>
+<text x="200" y="464.72" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#1b2b45" text-anchor="middle">是特征多项式的二重根！</text>
+<line x1="368" y1="324" x2="392" y2="324" stroke="#7d5a1e" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arr-accent)"/>
+<rect x="396" y="122" width="328" height="404" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="418" y="136" width="40" height="36" rx="10" fill="#e4eaf2" stroke="none" stroke-width="0"/>
+<text x="438" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#24527a" text-anchor="middle">②</text>
+<text x="470" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#1b2b45" text-anchor="start">代回 t = 1 验重数</text>
+<line x1="414" y1="180" x2="706" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="414" y="206" width="292" height="120" rx="12" fill="#e4eaf2" stroke="#24527a" stroke-width="2"/>
+<text x="560" y="242.48" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#24527a" text-anchor="middle">t = 1 时：</text>
+<text x="560" y="274.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#24527a" text-anchor="middle">A = E + e eᵀ</text>
+<text x="560" y="305.84" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#24527a" text-anchor="middle">e = (1, 1, 1)ᵀ</text>
+<rect x="414" y="344" width="292" height="148" rx="12" fill="#fffdf9" stroke="#24527a" stroke-width="2"/>
+<text x="560" y="396.44" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="middle">|λE − A| = (λ−1)²(λ−4)</text>
+<text x="560" y="425.48" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="middle">✓ 确认 λ = 1 确为二重</text>
+<text x="560" y="454.52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="middle">另一特征值 λ = 4（一重）</text>
+<line x1="728" y1="324" x2="752" y2="324" stroke="#7d5a1e" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arr-accent)"/>
+<rect x="756" y="122" width="328" height="404" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="778" y="136" width="40" height="36" rx="10" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<text x="798" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#46633a" text-anchor="middle">③</text>
+<text x="830" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">查可对角化并造 T</text>
+<line x1="774" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="774" y="206" width="292" height="98" rx="12" fill="#e7eee2" stroke="#46633a" stroke-width="2"/>
+<text x="920" y="247.96" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#46633a" text-anchor="middle">A 实对称且 r(A−E) = 1</text>
+<text x="920" y="277" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#46633a" text-anchor="middle">⇒ dim E₁ = 2 = 代数重数</text>
+<text x="810" y="412" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b2b45" text-anchor="start">T =</text>
+<rect x="867" y="331" width="58" height="146" rx="8" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<rect x="931" y="331" width="58" height="146" rx="8" fill="#e4eaf2" stroke="none" stroke-width="0"/>
+<rect x="995" y="331" width="58" height="146" rx="8" fill="#e4eaf2" stroke="none" stroke-width="0"/>
+<text x="896" y="366.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">1</text>
+<text x="960" y="366.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">1</text>
+<text x="1024" y="366.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">1</text>
+<text x="896" y="412.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">1</text>
+<text x="960" y="412.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">−1</text>
+<text x="1024" y="412.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="896" y="458.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">1</text>
+<text x="960" y="458.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="1024" y="458.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">−1</text>
+<path d="M 860 325 Q 846 404 860 483" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1060 325 Q 1074 404 1060 483" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="920" y="502" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#46633a" text-anchor="middle">T⁻¹AT = diag(4, 1, 1)</text>
+<rect x="36" y="544" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="559" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="585" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="585" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">完整闭环：先由 |A−E|=0 锁出唯一候选 t=1，再验证 λ=1 代数重数=2 且几何重</text>
+<text x="146" y="619" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">数=2，最后拼出可逆阵 T（|T|=3）。</text>
+</svg>

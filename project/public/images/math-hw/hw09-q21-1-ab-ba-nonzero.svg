@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 644" width="1120" height="644" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="644" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 21.(1)　AB 与 BA 的非零特征值传递：Bx 映射环路</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#57534c" text-anchor="start">已知 ABx = λx（λ ≠ 0, x ≠ 0），必须先证 Bx ≠ 0，才能把 Bx 合法交给 BA 作为特征向量</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="1048" height="366" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<text x="58" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">特征向量双向传递闭环（λ ≠ 0 是 Bx ≠ 0 的通行证）</text>
+<line x1="54" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="74" y="240" width="290" height="128" rx="12" fill="#e4eaf2" stroke="#24527a" stroke-width="2"/>
+<text x="219" y="280.48" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2b45" text-anchor="middle">AB 的特征向量 x ≠ 0</text>
+<text x="219" y="312.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2b45" text-anchor="middle">AB x = λ x</text>
+<text x="219" y="343.84" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2b45" text-anchor="middle">（λ ≠ 0）</text>
+<rect x="756" y="240" width="290" height="128" rx="12" fill="#e7eee2" stroke="#46633a" stroke-width="2"/>
+<text x="901" y="280.48" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2b45" text-anchor="middle">BA 的特征向量 y = Bx</text>
+<text x="901" y="312.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2b45" text-anchor="middle">BA(Bx) = B(ABx)</text>
+<text x="901" y="343.84" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2b45" text-anchor="middle">= λ (Bx)</text>
+<path d="M 368 274 Q 560 198 752 274" fill="none" stroke="#9c4a2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-rust)"/>
+<rect x="327.6" y="203" width="464.8" height="42" rx="21" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="560" y="231.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#9c4a2f" text-anchor="middle">左乘 B：因 ABx = λx ≠ 0 ⇒ 必有 Bx ≠ 0 ✓</text>
+<path d="M 752 344 Q 560 422 368 344" fill="none" stroke="#7d5a1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#arr-accent)"/>
+<rect x="261.2" y="375" width="597.6" height="42" rx="21" fill="#faf4e9" stroke="#7d5a1e" stroke-width="2"/>
+<text x="560" y="402.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#7d5a1e" text-anchor="middle">反向同理：若 BAy = μy (μ≠0)，则 Ay ≠ 0 为 AB 特征向量</text>
+<text x="560" y="464" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b2b45" text-anchor="middle">双向打通 ⇒ AB 与 BA 拥有完全相同的非零特征值</text>
+<rect x="36" y="514" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="529" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="555" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="555" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">严防漏步：特征向量定义强制非零；若不先用“λ ≠ 0 ⇒ Bx ≠ 0”排零，直接写</text>
+<text x="146" y="589" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">BA(Bx)=λ(Bx) 属于逻辑缺口。</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 694" width="1120" height="694" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="694" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 20　过两点且平行于 x 轴的平面：n = v × i 与方程不含 x</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#57534c" text-anchor="start">平面平行于 x 轴 ⇔ 法向量 n 垂直于 i = (1,0,0)（即 nₓ = 0），平面沿 x 轴方向平推形成</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="600" height="434" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="53.68" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="84.84" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">3D</text>
+<text x="123.68" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">空间结构：母线平行于 x 轴的平面</text>
+<line x1="54" y1="180" x2="618" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="254,260 570,320 406,440 90,380" fill="#e4eaf2" fill-opacity="0.46" stroke="#24527a" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="333" y1="275" x2="169" y2="395" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="213" y1="290" x2="529" y2="350" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="412" y1="290" x2="248" y2="410" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="172" y1="320" x2="488" y2="380" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="491" y1="305" x2="327" y2="425" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="131" y1="350" x2="447" y2="410" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="246.84" y1="279.8" x2="412.74" y2="311.3" stroke="#46633a" stroke-width="3.8" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<rect x="420" y="243.3" width="116.24" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="424" y="264" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#46633a" text-anchor="start">i = (1,0,0)</text>
+<line x1="214.4" y1="354.5" x2="388.16" y2="368.6" stroke="#24527a" stroke-width="3.8" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<circle cx="214.4" cy="354.5" r="6.5" fill="#fffdf9" stroke="#1b2b45" stroke-width="3.2"/>
+<circle cx="214.4" cy="354.5" r="3.5" fill="#1b2b45" stroke="none" stroke-width="0"/>
+<circle cx="388.16" cy="368.6" r="6.5" fill="#fffdf9" stroke="#1b2b45" stroke-width="3.2"/>
+<circle cx="388.16" cy="368.6" r="3.5" fill="#1b2b45" stroke="none" stroke-width="0"/>
+<rect x="94.32" y="367.8" width="110.08" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="200.4" y="388.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="end">A(4,0,−2)</text>
+<rect x="398.16" y="355.9" width="95.12" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="402.16" y="376.6" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="start">B(5,1,7)</text>
+<rect x="214.12" y="325.7" width="174.32" height="27.52" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="301.28" y="345.55" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#24527a" text-anchor="middle">v = AB = (1,1,9)</text>
+<line x1="330" y1="350" x2="300" y2="228" stroke="#9c4a2f" stroke-width="3.8" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+<polyline points="325.94,333.49 342.64,336.66 346.7,353.17" fill="none" stroke="#9c4a2f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="330" cy="350" r="5.5" fill="#fffdf9" stroke="#9c4a2f" stroke-width="3.2"/>
+<circle cx="330" cy="350" r="2.5" fill="#9c4a2f" stroke="none" stroke-width="0"/>
+<rect x="308" y="200.45" width="235.24" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="312" y="222" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#9c4a2f" text-anchor="start">n = v×i = (0, 9, −1)</text>
+<rect x="192.14" y="476.45" width="275.72" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="330" y="498" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#24527a" text-anchor="middle">平面 π：9y − z − 2 = 0</text>
+<rect x="658" y="122" width="426" height="434" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="680" y="136" width="46.96" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="703.48" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">式</text>
+<text x="738.96" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">叉积求法向量与双重复核</text>
+<line x1="676" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="682" y="206" width="378" height="74" rx="12" fill="#e4eaf2" stroke="#24527a" stroke-width="2"/>
+<text x="871" y="250.82" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#1b2b45" text-anchor="middle">两已知点连线：v = AB = (1, 1, 9)</text>
+<rect x="682" y="294" width="378" height="78" rx="12" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="871" y="325.64" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#9c4a2f" text-anchor="middle">平行 x 轴 ⇒ 含 i = (1, 0, 0)</text>
+<text x="871" y="356" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#9c4a2f" text-anchor="middle">n = v × i = (0, 9, −1)</text>
+<rect x="682" y="386" width="378" height="72" rx="12" fill="#e7eee2" stroke="#46633a" stroke-width="2"/>
+<text x="871" y="430.84" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#46633a" text-anchor="middle">平面方程：9y − z − 2 = 0</text>
+<rect x="682" y="472" width="378" height="66" rx="12" fill="#faf4e9" stroke="#7d5a1e" stroke-width="2"/>
+<text x="871" y="512.82" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#7d5a1e" text-anchor="middle">复核：方程不含 x ⇔ n·i = 0 ✓</text>
+<rect x="36" y="564" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="579" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="605" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="605" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">常见误区：平行于 x 轴不是“n ∥ i”，而是“n ⊥ i”，所以法向量第一分量为 0、平</text>
+<text x="146" y="639" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">面方程缺 x 项。</text>
+</svg>

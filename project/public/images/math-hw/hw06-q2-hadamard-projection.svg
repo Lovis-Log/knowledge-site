@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 714" width="1120" height="714" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="714" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 2　Hadamard 正交基：用内积投影直读线性组合系数</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="start">四个基向量符号两两抵消（正交且模长平方同为 4），直接算 β·αⱼ/4 即可，不必解 4×4 方程组</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="466" height="444" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="40" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="78" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">①</text>
+<text x="110" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#1b2b45" text-anchor="start">符号格局（任意两行 2 同 2 反 ⇒ 正交）</text>
+<line x1="54" y1="180" x2="484" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<text x="187" y="220" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#57534c" text-anchor="middle">分量1</text>
+<text x="265" y="220" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#57534c" text-anchor="middle">分量2</text>
+<text x="343" y="220" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#57534c" text-anchor="middle">分量3</text>
+<text x="421" y="220" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#57534c" text-anchor="middle">分量4</text>
+<text x="130" y="274" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#1b2b45" text-anchor="end">α₁</text>
+<rect x="152" y="236" width="70" height="58" rx="10" fill="#e4eaf2" stroke="#24527a" stroke-width="1.8"/>
+<text x="187" y="275" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#24527a" text-anchor="middle">+1</text>
+<rect x="230" y="236" width="70" height="58" rx="10" fill="#e4eaf2" stroke="#24527a" stroke-width="1.8"/>
+<text x="265" y="275" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#24527a" text-anchor="middle">+1</text>
+<rect x="308" y="236" width="70" height="58" rx="10" fill="#e4eaf2" stroke="#24527a" stroke-width="1.8"/>
+<text x="343" y="275" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#24527a" text-anchor="middle">+1</text>
+<rect x="386" y="236" width="70" height="58" rx="10" fill="#e4eaf2" stroke="#24527a" stroke-width="1.8"/>
+<text x="421" y="275" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#24527a" text-anchor="middle">+1</text>
+<text x="130" y="340" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#1b2b45" text-anchor="end">α₂</text>
+<rect x="152" y="302" width="70" height="58" rx="10" fill="#e4eaf2" stroke="#24527a" stroke-width="1.8"/>
+<text x="187" y="341" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#24527a" text-anchor="middle">+1</text>
+<rect x="230" y="302" width="70" height="58" rx="10" fill="#e4eaf2" stroke="#24527a" stroke-width="1.8"/>
+<text x="265" y="341" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#24527a" text-anchor="middle">+1</text>
+<rect x="308" y="302" width="70" height="58" rx="10" fill="#f5e6df" stroke="#9c4a2f" stroke-width="1.8"/>
+<text x="343" y="341" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#9c4a2f" text-anchor="middle">−1</text>
+<rect x="386" y="302" width="70" height="58" rx="10" fill="#f5e6df" stroke="#9c4a2f" stroke-width="1.8"/>
+<text x="421" y="341" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#9c4a2f" text-anchor="middle">−1</text>
+<text x="130" y="406" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#1b2b45" text-anchor="end">α₃</text>
+<rect x="152" y="368" width="70" height="58" rx="10" fill="#e4eaf2" stroke="#24527a" stroke-width="1.8"/>
+<text x="187" y="407" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#24527a" text-anchor="middle">+1</text>
+<rect x="230" y="368" width="70" height="58" rx="10" fill="#f5e6df" stroke="#9c4a2f" stroke-width="1.8"/>
+<text x="265" y="407" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#9c4a2f" text-anchor="middle">−1</text>
+<rect x="308" y="368" width="70" height="58" rx="10" fill="#e4eaf2" stroke="#24527a" stroke-width="1.8"/>
+<text x="343" y="407" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#24527a" text-anchor="middle">+1</text>
+<rect x="386" y="368" width="70" height="58" rx="10" fill="#f5e6df" stroke="#9c4a2f" stroke-width="1.8"/>
+<text x="421" y="407" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#9c4a2f" text-anchor="middle">−1</text>
+<text x="130" y="472" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#1b2b45" text-anchor="end">α₄</text>
+<rect x="152" y="434" width="70" height="58" rx="10" fill="#e4eaf2" stroke="#24527a" stroke-width="1.8"/>
+<text x="187" y="473" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#24527a" text-anchor="middle">+1</text>
+<rect x="230" y="434" width="70" height="58" rx="10" fill="#f5e6df" stroke="#9c4a2f" stroke-width="1.8"/>
+<text x="265" y="473" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#9c4a2f" text-anchor="middle">−1</text>
+<rect x="308" y="434" width="70" height="58" rx="10" fill="#f5e6df" stroke="#9c4a2f" stroke-width="1.8"/>
+<text x="343" y="473" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#9c4a2f" text-anchor="middle">−1</text>
+<rect x="386" y="434" width="70" height="58" rx="10" fill="#e4eaf2" stroke="#24527a" stroke-width="1.8"/>
+<text x="421" y="473" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#24527a" text-anchor="middle">+1</text>
+<text x="269" y="536" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#7d5a1e" text-anchor="middle">αᵢ · αⱼ = 0 (i ≠ j)，‖αⱼ‖² = 4</text>
+<rect x="524" y="122" width="560" height="444" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="546" y="136" width="40" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="566" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">②</text>
+<text x="598" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b2b45" text-anchor="start">四路独立投影：cⱼ = (β · αⱼ) / 4</text>
+<line x1="542" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<text x="804" y="224" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#1b2b45" text-anchor="middle">β = (1, 2, 1, 1)</text>
+<rect x="548" y="250" width="326" height="56" rx="10" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.8"/>
+<text x="564" y="287" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#1b2b45" text-anchor="start">β·α₁ = 1 + 2 + 1 + 1 = 5</text>
+<line x1="878" y1="278" x2="916" y2="278" stroke="#24527a" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<rect x="922" y="250" width="140" height="56" rx="10" fill="#e4eaf2" stroke="#24527a" stroke-width="2"/>
+<text x="992" y="287" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#24527a" text-anchor="middle">c₁ = 5/4</text>
+<rect x="548" y="324" width="326" height="56" rx="10" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.8"/>
+<text x="564" y="361" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#1b2b45" text-anchor="start">β·α₂ = 1 + 2 − 1 − 1 = 1</text>
+<line x1="878" y1="352" x2="916" y2="352" stroke="#46633a" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<rect x="922" y="324" width="140" height="56" rx="10" fill="#e7eee2" stroke="#46633a" stroke-width="2"/>
+<text x="992" y="361" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#46633a" text-anchor="middle">c₂ = 1/4</text>
+<rect x="548" y="398" width="326" height="56" rx="10" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.8"/>
+<text x="564" y="435" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#1b2b45" text-anchor="start">β·α₃ = 1 − 2 + 1 − 1 = −1</text>
+<line x1="878" y1="426" x2="916" y2="426" stroke="#9c4a2f" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+<rect x="922" y="398" width="140" height="56" rx="10" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="992" y="435" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9c4a2f" text-anchor="middle">c₃ = −1/4</text>
+<rect x="548" y="472" width="326" height="56" rx="10" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.8"/>
+<text x="564" y="509" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#1b2b45" text-anchor="start">β·α₄ = 1 − 2 − 1 + 1 = −1</text>
+<line x1="878" y1="500" x2="916" y2="500" stroke="#9c4a2f" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+<rect x="922" y="472" width="140" height="56" rx="10" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="992" y="509" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9c4a2f" text-anchor="middle">c₄ = −1/4</text>
+<rect x="36" y="584" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="599" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="625" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="625" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">结果：β = (5/4)α₁ + (1/4)α₂ − (1/4)α₃ − (1/4)α₄。正交基的最大威力在于</text>
+<text x="146" y="659" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">每个坐标互不耦合、可逐个投影直出。</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 694" width="1120" height="694" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="694" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 16　过定点 M₀(2, 9, −6) 且垂直于向径 OM₀ 的平面</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#57534c" text-anchor="start">向径 OM₀ 直接充当平面法向量 n = (2, 9, −6)，原点到平面的垂足就是 M₀ 本身</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="600" height="426" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="53.68" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="84.84" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">3D</text>
+<text x="123.68" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">空间几何关系（向径即法向量）</text>
+<line x1="54" y1="180" x2="618" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="292,246 592,314 408,430 108,362" fill="#e4eaf2" fill-opacity="0.5" stroke="#24527a" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="367" y1="263" x2="183" y2="379" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="246" y1="275" x2="546" y2="343" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="442" y1="280" x2="258" y2="396" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="200" y1="304" x2="500" y2="372" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="517" y1="297" x2="333" y2="413" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="154" y1="333" x2="454" y2="401" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="285" y1="480" x2="350" y2="338" stroke="#9c4a2f" stroke-width="4.2" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+<line x1="350" y1="338" x2="388" y2="242" stroke="#7d5a1e" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="7 4" marker-end="url(#arr-accent)"/>
+<line x1="350" y1="338" x2="391.1" y2="382.8" stroke="#24527a" stroke-width="3.4" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<polyline points="342.92,353.46 359.5,357.22 366.58,341.76" fill="none" stroke="#9c4a2f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="350" cy="338" r="7" fill="#fffdf9" stroke="#9c4a2f" stroke-width="3.2"/>
+<circle cx="350" cy="338" r="4" fill="#9c4a2f" stroke="none" stroke-width="0"/>
+<circle cx="391.1" cy="382.8" r="6" fill="#fffdf9" stroke="#24527a" stroke-width="3.2"/>
+<circle cx="391.1" cy="382.8" r="3" fill="#24527a" stroke="none" stroke-width="0"/>
+<circle cx="285" cy="480" r="5.5" fill="#fffdf9" stroke="#1b2b45" stroke-width="3.2"/>
+<circle cx="285" cy="480" r="2.5" fill="#1b2b45" stroke="none" stroke-width="0"/>
+<rect x="205.04" y="290.45" width="134.96" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="336" y="312" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#9c4a2f" text-anchor="end">M₀(2,9,−6)</text>
+<rect x="399.1" y="384.1" width="99.52" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="403.1" y="404.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#24527a" text-anchor="start">M(x,y,z)</text>
+<rect x="396" y="226.45" width="105.52" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="400" y="248" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#7d5a1e" text-anchor="start">n = OM₀</text>
+<text x="273" y="506" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2b45" text-anchor="end">O</text>
+<rect x="472.48" y="183.6" width="91.52" height="30.88" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="560" y="206" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#24527a" text-anchor="end">平面 π</text>
+<rect x="658" y="122" width="426" height="426" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="680" y="136" width="46.96" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="703.48" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">式</text>
+<text x="738.96" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">点法式推导与核验</text>
+<line x1="676" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="682" y="206" width="378" height="86" rx="12" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="871" y="241.32" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2b45" text-anchor="middle">法向量：n = OM₀ = (2, 9, −6)</text>
+<text x="871" y="273" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2b45" text-anchor="middle">长度：|OM₀| = √121 = 11</text>
+<rect x="682" y="312" width="378" height="92" rx="12" fill="#e4eaf2" stroke="#24527a" stroke-width="2"/>
+<text x="871" y="350.64" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1b2b45" text-anchor="middle">垂直条件：n · M₀M = 0</text>
+<text x="871" y="381" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1b2b45" text-anchor="middle">2(x−2)+9(y−9)−6(z+6) = 0</text>
+<rect x="682" y="424" width="378" height="98" rx="12" fill="#e7eee2" stroke="#46633a" stroke-width="2"/>
+<text x="871" y="465" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#46633a" text-anchor="middle">化简得平面方程：</text>
+<text x="871" y="498" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#46633a" text-anchor="middle">2x + 9y − 6z − 121 = 0</text>
+<rect x="36" y="564" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="579" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="605" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="605" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">几何直觉：该平面是以原点为球心、半径 11 的球面在点 M₀ 处的切平面；代入 M</text>
+<text x="146" y="639" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">₀ 得 4+81+36−121 = 0。</text>
+</svg>

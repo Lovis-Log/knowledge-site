@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 704" width="1120" height="704" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="704" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 2.(1)　秩 1 修正矩阵 J = e eᵀ − E 的几何谱分解</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#57534c" text-anchor="start">把全 1 矩阵拆成沿方向 e = (1,…,1)ᵀ 的投影与正交超平面 eᵀv = 0，直接读出全部 n 个特征值</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="594" height="434" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="53.68" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="84.84" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">3D</text>
+<text x="123.68" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">正交分解（以 n = 3 为直观示意）</text>
+<line x1="54" y1="180" x2="612" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="259.4,280.8 623.4,364.8 420.6,479.2 56.6,395.2" fill="#e4eaf2" fill-opacity="0.48" stroke="#24527a" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="350.4" y1="301.8" x2="147.6" y2="416.2" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="208.7" y1="309.4" x2="572.7" y2="393.4" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="441.4" y1="322.8" x2="238.6" y2="437.2" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="158" y1="338" x2="522" y2="422" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="532.4" y1="343.8" x2="329.6" y2="458.2" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="107.3" y1="366.6" x2="471.3" y2="450.6" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="340" y1="380" x2="340" y2="284" stroke="#9c4a2f" stroke-width="4.2" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+<line x1="340" y1="284" x2="340" y2="228" stroke="#9c4a2f" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#arr-rust)"/>
+<polyline points="340,364 355.59,367.6 355.59,383.6" fill="none" stroke="#9c4a2f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="350" y="292.45" width="152.44" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="354" y="314" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#9c4a2f" text-anchor="start">e = (1,…,1)ᵀ</text>
+<rect x="350" y="214.45" width="142.32" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="354" y="236" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#9c4a2f" text-anchor="start">Je = (n−1)e</text>
+<line x1="340" y1="380" x2="515.5" y2="420.5" stroke="#24527a" stroke-width="3.8" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<line x1="340" y1="380" x2="164.5" y2="339.5" stroke="#46633a" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="7 4" marker-end="url(#arr-olive)"/>
+<circle cx="340" cy="380" r="6" fill="#fffdf9" stroke="#1b2b45" stroke-width="3.2"/>
+<circle cx="340" cy="380" r="3" fill="#1b2b45" stroke="none" stroke-width="0"/>
+<text x="328" y="406" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#1b2b45" text-anchor="end">O</text>
+<rect x="442.26" y="433.8" width="158.48" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="521.5" y="454.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#24527a" text-anchor="middle">v（eᵀv = 0）</text>
+<rect x="66.26" y="304.8" width="94.24" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="156.5" y="325.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#46633a" text-anchor="end">Jv = −v</text>
+<rect x="60" y="503.3" width="273.76" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="64" y="524" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#24527a" text-anchor="start">(n−1) 维超平面 Σvᵢ = 0</text>
+<rect x="652" y="122" width="432" height="434" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="674" y="136" width="46.96" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="697.48" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">谱</text>
+<text x="732.96" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#1b2b45" text-anchor="start">秩 1 矩阵 e eᵀ 减去 E 的谱平移</text>
+<line x1="670" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="674" y="206" width="388" height="134" rx="12" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="868" y="236.92" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="middle">沿 e 方向（1 维）：</text>
+<text x="868" y="265.96" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="middle">(e eᵀ) e = n e</text>
+<text x="868" y="295" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="middle">J e = (e eᵀ − E) e = (n−1) e</text>
+<text x="868" y="324.04" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="middle">⇒ λ₁ = n − 1（一重）</text>
+<rect x="674" y="360" width="388" height="152" rx="12" fill="#e4eaf2" stroke="#24527a" stroke-width="2"/>
+<text x="868" y="399.92" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="middle">垂直于 e（n−1 维超平面）：</text>
+<text x="868" y="428.96" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="middle">(e eᵀ) v = e (eᵀ v) = 0</text>
+<text x="868" y="458" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="middle">J v = 0 − v = −v</text>
+<text x="868" y="487.04" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="middle">⇒ λ₂ = −1（n−1 重）</text>
+<rect x="36" y="574" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="589" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="615" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="615" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">凡遇“主对角相同、其余全同”矩阵 aE + b·eeᵀ，一律拆成 e 方向 (a+nb) 与正</text>
+<text x="146" y="649" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">交补 (a，n−1 重)，一步出谱。</text>
+</svg>

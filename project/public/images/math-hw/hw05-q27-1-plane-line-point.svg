@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 694" width="1120" height="694" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="694" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 27.(1)　过已知直线 l 与线外一点 Q 唯一确定平面</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#57534c" text-anchor="start">取直线上定点 P₀ 与方向 s，连出面内第二向量 P₀Q，叉积 n = s × P₀Q 即平面法向量</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="600" height="426" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="53.68" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="84.84" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">3D</text>
+<text x="123.68" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">面内两不共线向量定唯一法向</text>
+<line x1="54" y1="180" x2="618" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="260,286 524,342 352,458 88,402" fill="#e4eaf2" fill-opacity="0" stroke="#24527a" stroke-width="0" stroke-linejoin="round"/>
+<polygon points="229.32,300.84 546.12,368.04 396.48,468.96 79.68,401.76" fill="#e4eaf2" fill-opacity="0.46" stroke="#24527a" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="308.52" y1="317.64" x2="158.88" y2="418.56" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="191.91" y1="326.07" x2="508.71" y2="393.27" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="387.72" y1="334.44" x2="238.08" y2="435.36" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="154.5" y1="351.3" x2="471.3" y2="418.5" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="466.92" y1="351.24" x2="317.28" y2="452.16" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="117.09" y1="376.53" x2="433.89" y2="443.73" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.22"/>
+<line x1="167.4" y1="342.6" x2="484.2" y2="409.8" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 5"/>
+<line x1="306" y1="372" x2="438" y2="400" stroke="#24527a" stroke-width="4" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<line x1="306" y1="372" x2="220" y2="430" stroke="#46633a" stroke-width="4" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<line x1="306" y1="372" x2="280" y2="250" stroke="#9c4a2f" stroke-width="4.2" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+<polyline points="302.67,356.35 318.32,359.67 321.65,375.32" fill="none" stroke="#9c4a2f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="302.67,356.35 289.4,365.3 292.73,380.95" fill="none" stroke="#9c4a2f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="306" cy="372" r="6.5" fill="#fffdf9" stroke="#1b2b45" stroke-width="3.2"/>
+<circle cx="306" cy="372" r="3.5" fill="#1b2b45" stroke="none" stroke-width="0"/>
+<circle cx="220" cy="430" r="6.5" fill="#fffdf9" stroke="#46633a" stroke-width="3.2"/>
+<circle cx="220" cy="430" r="3.5" fill="#46633a" stroke="none" stroke-width="0"/>
+<rect x="187.92" y="335.3" width="110.08" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="294" y="356" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="end">P₀(2,2,1)</text>
+<rect x="226" y="435.3" width="110.08" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="230" y="456" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#46633a" text-anchor="start">Q(1,2,−1)</text>
+<rect x="146" y="480.15" width="176.84" height="27.52" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="150" y="500" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#46633a" text-anchor="start">P₀Q = (−1,0,−2)</text>
+<rect x="388.6" y="368.7" width="121.52" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="392.6" y="389.4" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#24527a" text-anchor="start">s = (3,1,2)</text>
+<rect x="290" y="226.45" width="259.16" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="294" y="248" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#9c4a2f" text-anchor="start">n = s×P₀Q = (−2,4,1)</text>
+<rect x="66" y="278.45" width="72.4" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="70" y="300" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#1b2b45" text-anchor="start">直线 l</text>
+<rect x="658" y="122" width="426" height="426" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="680" y="136" width="46.96" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="703.48" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">式</text>
+<text x="738.96" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">唯一性条件与平面方程</text>
+<line x1="676" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="682" y="206" width="378" height="86" rx="12" fill="#faf4e9" stroke="#7d5a1e" stroke-width="2"/>
+<text x="871" y="241.96" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1b2b45" text-anchor="middle">先查 Q ∉ l（s 与 P₀Q 不共线）</text>
+<text x="871" y="271" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1b2b45" text-anchor="middle">⇒ s × P₀Q ≠ 0，平面唯一</text>
+<rect x="682" y="310" width="378" height="82" rx="12" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="871" y="343.64" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#9c4a2f" text-anchor="middle">n = (−2, 4, 1) ∥ (2, −4, −1)</text>
+<text x="871" y="374" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#9c4a2f" text-anchor="middle">过 P₀(2, 2, 1) 代入点法式</text>
+<rect x="682" y="412" width="378" height="106" rx="12" fill="#e7eee2" stroke="#46633a" stroke-width="2"/>
+<text x="871" y="457.64" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#46633a" text-anchor="middle">结果：2x − 4y − z + 5 = 0</text>
+<text x="871" y="488" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#46633a" text-anchor="middle">验：P₀, Q 均满足且 n·s = 0 ✓</text>
+<rect x="36" y="564" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="579" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="605" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="605" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">边界提醒：若 Q 恰在直线 l 上，则 P₀Q ∥ s 导致叉积为零，过该直线的平面有无</text>
+<text x="146" y="639" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">穷多张（变成平面束）。</text>
+</svg>

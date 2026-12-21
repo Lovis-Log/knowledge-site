@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 714" width="1120" height="714" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="714" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 22　分块矩阵 D = (0 A; B C) 求逆的依赖链与左右顺序</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#57534c" text-anchor="start">按 DD⁻¹ = E 展开 4 个分块方程，从含零最多的左上、右上块起逐步反解，严守左/右乘顺序</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="470" height="446" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="40" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="78" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">①</text>
+<text x="110" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">分块乘法对照单位阵</text>
+<line x1="54" y1="180" x2="488" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="158" y="224" width="64" height="48" rx="8" fill="#e4eaf2" stroke="none" stroke-width="0"/>
+<rect x="86" y="280" width="64" height="48" rx="8" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<rect x="158" y="280" width="64" height="48" rx="8" fill="#f6e7c8" stroke="none" stroke-width="0"/>
+<text x="118" y="257.52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="190" y="257.52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#1b2b45" text-anchor="middle">A</text>
+<text x="118" y="313.52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#1b2b45" text-anchor="middle">B</text>
+<text x="190" y="313.52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#1b2b45" text-anchor="middle">C</text>
+<path d="M 78 210 Q 64 276 78 342" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 230 210 Q 244 276 230 342" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="315" y="256.84" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="500" fill="#1b2b45" text-anchor="middle">X₁₁</text>
+<text x="397" y="256.84" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="500" fill="#1b2b45" text-anchor="middle">X₁₂</text>
+<text x="315" y="312.84" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="500" fill="#1b2b45" text-anchor="middle">X₂₁</text>
+<text x="397" y="312.84" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="500" fill="#1b2b45" text-anchor="middle">X₂₂</text>
+<path d="M 270 210 Q 256 276 270 342" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 442 210 Q 456 276 442 342" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="271" y="368" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#57534c" text-anchor="middle">等于</text>
+<rect x="69" y="402" width="198" height="48" rx="8" fill="#e4eaf2" stroke="none" stroke-width="0"/>
+<rect x="275" y="402" width="198" height="48" rx="8" fill="#e4eaf2" stroke="none" stroke-width="0"/>
+<rect x="275" y="458" width="198" height="48" rx="8" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<rect x="69" y="458" width="198" height="48" rx="8" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<text x="168" y="433.48" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1b2b45" text-anchor="middle">A X₂₁ = E</text>
+<text x="374" y="433.48" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1b2b45" text-anchor="middle">A X₂₂ = 0</text>
+<text x="168" y="489.48" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1b2b45" text-anchor="middle">B X₁₁ + C X₂₁ = 0</text>
+<text x="374" y="489.48" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1b2b45" text-anchor="middle">B X₁₂ + C X₂₂ = E</text>
+<path d="M 61 388 Q 47 454 61 520" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 481 388 Q 495 454 481 520" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="528" y="122" width="556" height="446" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="550" y="136" width="40" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="570" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">②</text>
+<text x="602" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">四步反解顺序（不可互换左右乘）</text>
+<line x1="546" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="552" y="204" width="244" height="50" rx="10" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.8"/>
+<text x="566" y="238" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#1b2b45" text-anchor="start">1. A X₂₁ = E</text>
+<line x1="802" y1="229" x2="836" y2="229" stroke="#24527a" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<rect x="842" y="204" width="218" height="50" rx="10" fill="#e4eaf2" stroke="#24527a" stroke-width="2"/>
+<text x="951" y="238" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#24527a" text-anchor="middle">X₂₁ = A⁻¹</text>
+<rect x="552" y="268" width="244" height="50" rx="10" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.8"/>
+<text x="566" y="302" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#1b2b45" text-anchor="start">2. A X₂₂ = 0（A 可逆）</text>
+<line x1="802" y1="293" x2="836" y2="293" stroke="#24527a" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<rect x="842" y="268" width="218" height="50" rx="10" fill="#e4eaf2" stroke="#24527a" stroke-width="2"/>
+<text x="951" y="302" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#24527a" text-anchor="middle">X₂₂ = 0</text>
+<rect x="552" y="332" width="244" height="50" rx="10" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.8"/>
+<text x="566" y="366" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#1b2b45" text-anchor="start">3. B X₁₂ + C·0 = E</text>
+<line x1="802" y1="357" x2="836" y2="357" stroke="#46633a" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<rect x="842" y="332" width="218" height="50" rx="10" fill="#e7eee2" stroke="#46633a" stroke-width="2"/>
+<text x="951" y="366" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#46633a" text-anchor="middle">X₁₂ = B⁻¹</text>
+<rect x="552" y="396" width="244" height="50" rx="10" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.8"/>
+<text x="566" y="430" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#1b2b45" text-anchor="start">4. B X₁₁ = −C A⁻¹</text>
+<line x1="802" y1="421" x2="836" y2="421" stroke="#9c4a2f" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+<rect x="842" y="396" width="218" height="50" rx="10" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="951" y="430" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9c4a2f" text-anchor="middle">X₁₁ = −B⁻¹ C A⁻¹</text>
+<text x="650" y="514" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="end">D⁻¹ =</text>
+<rect x="678" y="464" width="152" height="38" rx="8" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<rect x="838" y="464" width="152" height="38" rx="8" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<rect x="678" y="510" width="152" height="38" rx="8" fill="#e4eaf2" stroke="none" stroke-width="0"/>
+<text x="754" y="491.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#9c4a2f" text-anchor="middle">−B⁻¹ C A⁻¹</text>
+<text x="914" y="491.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#46633a" text-anchor="middle">B⁻¹</text>
+<text x="754" y="537.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#24527a" text-anchor="middle">A⁻¹</text>
+<text x="914" y="537.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<path d="M 670 450 Q 656 506 670 562" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 998 450 Q 1012 506 998 562" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="584" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="599" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="625" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="625" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">关键细节：左乘 B⁻¹ 得到 −B⁻¹CA⁻¹（绝非 −A⁻¹CB⁻¹）；全程只需 A, B</text>
+<text x="146" y="659" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">可逆，C 是否可逆无关。</text>
+</svg>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 644" width="1120" height="644" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="644" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 11.(5)　副对角线行列式：列反序转主对角再消元</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#57534c" text-anchor="start">首尾对换 ⌊n/2⌋ 次与相邻对换 n(n−1)/2 次奇偶相同，先把副对角翻成主对角</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="276" height="360" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="40" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="78" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">①</text>
+<text x="110" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">原副对角结构</text>
+<line x1="54" y1="180" x2="294" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="230" y="222" width="44" height="44" rx="8" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<rect x="178" y="274" width="44" height="44" rx="8" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<rect x="74" y="378" width="44" height="44" rx="8" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<text x="96" y="252.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">x</text>
+<text x="148" y="252.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">…</text>
+<text x="200" y="252.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">x</text>
+<text x="252" y="252.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#9c4a2f" text-anchor="middle">a</text>
+<text x="96" y="304.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">x</text>
+<text x="148" y="304.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">…</text>
+<text x="200" y="304.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#9c4a2f" text-anchor="middle">a</text>
+<text x="252" y="304.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">x</text>
+<text x="96" y="356.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">⋮</text>
+<text x="148" y="356.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">⋰</text>
+<text x="200" y="356.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">⋮</text>
+<text x="252" y="356.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">⋮</text>
+<text x="96" y="408.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#9c4a2f" text-anchor="middle">a</text>
+<text x="148" y="408.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">…</text>
+<text x="200" y="408.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">x</text>
+<text x="252" y="408.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">x</text>
+<line x1="60" y1="208" x2="60" y2="436" stroke="#1b2b45" stroke-width="3" stroke-linecap="round"/>
+<line x1="288" y1="208" x2="288" y2="436" stroke="#1b2b45" stroke-width="3" stroke-linecap="round"/>
+<text x="174" y="462" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#9c4a2f" text-anchor="middle">a 沿副对角线分布</text>
+<rect x="400" y="122" width="300" height="360" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="422" y="136" width="40" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="442" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">②</text>
+<text x="474" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">列反序化为 Δₙ</text>
+<line x1="418" y1="180" x2="682" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<text x="550" y="222" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#7d5a1e" text-anchor="middle">符号：(−1)^(n(n−1)/2)</text>
+<rect x="454" y="246" width="42" height="38" rx="8" fill="#e4eaf2" stroke="none" stroke-width="0"/>
+<rect x="504" y="292" width="42" height="38" rx="8" fill="#e4eaf2" stroke="none" stroke-width="0"/>
+<rect x="604" y="384" width="42" height="38" rx="8" fill="#e4eaf2" stroke="none" stroke-width="0"/>
+<text x="475" y="273.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#24527a" text-anchor="middle">a</text>
+<text x="525" y="273.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">x</text>
+<text x="575" y="273.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">…</text>
+<text x="625" y="273.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">x</text>
+<text x="475" y="319.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">x</text>
+<text x="525" y="319.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#24527a" text-anchor="middle">a</text>
+<text x="575" y="319.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">…</text>
+<text x="625" y="319.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">x</text>
+<text x="475" y="365.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">⋮</text>
+<text x="525" y="365.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">⋮</text>
+<text x="575" y="365.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">⋱</text>
+<text x="625" y="365.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">⋮</text>
+<text x="475" y="411.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">x</text>
+<text x="525" y="411.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">x</text>
+<text x="575" y="411.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1b2b45" text-anchor="middle">…</text>
+<text x="625" y="411.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#24527a" text-anchor="middle">a</text>
+<line x1="440" y1="232" x2="440" y2="436" stroke="#1b2b45" stroke-width="3" stroke-linecap="round"/>
+<line x1="660" y1="232" x2="660" y2="436" stroke="#1b2b45" stroke-width="3" stroke-linecap="round"/>
+<text x="550" y="462" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#24527a" text-anchor="middle">每行之和 = a+(n−1)x</text>
+<rect x="788" y="122" width="296" height="360" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="810" y="136" width="40" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="830" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">③</text>
+<text x="862" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">化为上三角</text>
+<line x1="806" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<text x="936" y="222" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#9c4a2f" text-anchor="middle">× [a + (n−1)x]</text>
+<rect x="828" y="246" width="48" height="38" rx="8" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<rect x="884" y="292" width="48" height="38" rx="8" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<rect x="996" y="384" width="48" height="38" rx="8" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<text x="852" y="272.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#46633a" text-anchor="middle">1</text>
+<text x="908" y="272.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#1b2b45" text-anchor="middle">1</text>
+<text x="964" y="272.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#1b2b45" text-anchor="middle">…</text>
+<text x="1020" y="272.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#1b2b45" text-anchor="middle">1</text>
+<text x="852" y="318.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="908" y="318.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#46633a" text-anchor="middle">a−x</text>
+<text x="964" y="318.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#1b2b45" text-anchor="middle">…</text>
+<text x="1020" y="318.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="852" y="364.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#1b2b45" text-anchor="middle">⋮</text>
+<text x="908" y="364.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#1b2b45" text-anchor="middle">⋮</text>
+<text x="964" y="364.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#1b2b45" text-anchor="middle">⋱</text>
+<text x="1020" y="364.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#1b2b45" text-anchor="middle">⋮</text>
+<text x="852" y="410.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="908" y="410.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="964" y="410.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#1b2b45" text-anchor="middle">…</text>
+<text x="1020" y="410.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#46633a" text-anchor="middle">a−x</text>
+<line x1="814" y1="232" x2="814" y2="436" stroke="#1b2b45" stroke-width="3" stroke-linecap="round"/>
+<line x1="1058" y1="232" x2="1058" y2="436" stroke="#1b2b45" stroke-width="3" stroke-linecap="round"/>
+<text x="936" y="462" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#46633a" text-anchor="middle">对角积 = (a−x)ⁿ⁻¹</text>
+<line x1="318" y1="334" x2="394" y2="334" stroke="#7d5a1e" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arr-accent)"/>
+<rect x="319.24" y="268.15" width="73.52" height="27.52" rx="6" fill="#fbf9f5" fill-opacity="0.92"/>
+<text x="356" y="288" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">列反序</text>
+<rect x="308.68" y="359.85" width="94.64" height="25.28" rx="6" fill="#fbf9f5" fill-opacity="0.92"/>
+<text x="356" y="378" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#57534c" text-anchor="middle">⌊n/2⌋ 次</text>
+<line x1="706" y1="334" x2="782" y2="334" stroke="#7d5a1e" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arr-accent)"/>
+<rect x="707.24" y="266.15" width="73.52" height="27.52" rx="6" fill="#fbf9f5" fill-opacity="0.92"/>
+<text x="744" y="286" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">行相加</text>
+<rect x="708.8" y="355" width="70.4" height="26.4" rx="6" fill="#fbf9f5" fill-opacity="0.92"/>
+<text x="744" y="374" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#7d5a1e" text-anchor="middle">提因子</text>
+<rect x="696.68" y="381.85" width="94.64" height="25.28" rx="6" fill="#fbf9f5" fill-opacity="0.92"/>
+<text x="744" y="400" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#7d5a1e" text-anchor="middle">rᵢ−x r₁</text>
+<rect x="36" y="514" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="529" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="555" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="555" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">Dₙ = (−1)^(n(n−1)/2) [a + (n−1)x] (a−x)ⁿ⁻¹。首尾逐对对换需 ⌊n/2⌋ 次，与</text>
+<text x="146" y="589" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">相邻对换 n(n−1)/2 次同奇偶。</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 684" width="1120" height="684" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="684" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 10　相似矩阵三组不变量联立求参：为何 |A| 与 a 无关</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#57534c" text-anchor="start">相似 ⇒ 特征多项式三系数 (tr, s₂, det) 逐项相等；|A| 中 a 恰好消去，先单独锁死 b = 2</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="1048" height="414" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<text x="58" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">三条相似必要条件构成闭环求解与交叉验算</text>
+<line x1="54" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="58" y="208" width="236" height="76" rx="12" fill="#faf4e9" stroke="#7d5a1e" stroke-width="2"/>
+<text x="176" y="252.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#7d5a1e" text-anchor="middle">不变量 ① 迹 tr</text>
+<rect x="304" y="208" width="462" height="76" rx="12" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<text x="535" y="252.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1b2b45" text-anchor="middle">tr A = a + 2  =  tr B = b − 2</text>
+<line x1="774" y1="246" x2="800" y2="246" stroke="#46633a" stroke-width="3.4" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<rect x="806" y="208" width="258" height="76" rx="12" fill="#e7eee2" stroke="#46633a" stroke-width="2"/>
+<text x="935" y="253.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#46633a" text-anchor="middle">a − b = −4（校核）</text>
+<rect x="58" y="310" width="236" height="76" rx="12" fill="#faf4e9" stroke="#7d5a1e" stroke-width="2"/>
+<text x="176" y="354.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#7d5a1e" text-anchor="middle">不变量 ② 主子式和 s₂</text>
+<rect x="304" y="310" width="462" height="76" rx="12" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<text x="535" y="354.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1b2b45" text-anchor="middle">s₂(A) = 2a − 8  =  s₂(B) = −2b − 8</text>
+<line x1="774" y1="348" x2="800" y2="348" stroke="#24527a" stroke-width="3.4" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<rect x="806" y="310" width="258" height="76" rx="12" fill="#e4eaf2" stroke="#24527a" stroke-width="2"/>
+<text x="935" y="355.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#24527a" text-anchor="middle">a = −b  ⇒  a = −2</text>
+<rect x="58" y="412" width="236" height="76" rx="12" fill="#faf4e9" stroke="#7d5a1e" stroke-width="2"/>
+<text x="176" y="456.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#7d5a1e" text-anchor="middle">不变量 ③ 行列式 det</text>
+<rect x="304" y="412" width="462" height="76" rx="12" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<text x="535" y="456.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1b2b45" text-anchor="middle">|A| = −3a + 3a − 16 = −16  =  |B| = −8b</text>
+<line x1="774" y1="450" x2="800" y2="450" stroke="#9c4a2f" stroke-width="3.4" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+<rect x="806" y="412" width="258" height="76" rx="12" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="935" y="457.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#9c4a2f" text-anchor="middle">−8b = −16 ⇒ b = 2</text>
+<path d="M 1068 446 C 1086 410 1086 378 1068 350" fill="none" stroke="#9c4a2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-rust)"/>
+<path d="M 1068 344 C 1086 308 1086 276 1068 248" fill="none" stroke="#24527a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<rect x="36" y="554" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="569" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="595" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="595" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">解得 a = −2, b = 2 后，A 恰化为题 1.(2) 矩阵，特征值为 2, 2, −4 且可对角化，</text>
+<text x="146" y="629" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">故 A 与 B = diag(−4,2,2) 确实相似。</text>
+</svg>

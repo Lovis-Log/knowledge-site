@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 644" width="1120" height="644" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="644" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 5.(1)　实轴谱分布定位：由特征值符号直读正、负惯性指数</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="start">利用一二坐标对称性先看出 λ₁ = −1（对应 (1,−1,0)ᵀ），再解二次因子得 3−√2、3+√2 均在正半轴</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="1048" height="366" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<text x="58" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">三个实特征值在数轴上的精确位置（tr A = 5，|A| = −7）</text>
+<line x1="54" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="90" y="232" width="272.2" height="196" rx="10" fill="#f5e6df" stroke="none" stroke-width="0" fill-opacity="0.58"/>
+<rect x="362.2" y="232" width="657.8" height="196" rx="10" fill="#e7eee2" stroke="none" stroke-width="0" fill-opacity="0.55"/>
+<line x1="82" y1="330" x2="1036" y2="330" stroke="#1b2b45" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<text x="1044" y="339" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">λ</text>
+<line x1="362.2" y1="220" x2="362.2" y2="438" stroke="#1b2b45" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="7 5"/>
+<line x1="135.37" y1="323" x2="135.37" y2="337" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round"/>
+<text x="135.37" y="364" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">−2</text>
+<line x1="248.78" y1="323" x2="248.78" y2="337" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round"/>
+<text x="248.78" y="364" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">−1</text>
+<line x1="362.2" y1="323" x2="362.2" y2="337" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round"/>
+<text x="362.2" y="364" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">0</text>
+<line x1="475.61" y1="323" x2="475.61" y2="337" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round"/>
+<text x="475.61" y="364" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">1</text>
+<line x1="589.02" y1="323" x2="589.02" y2="337" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round"/>
+<text x="589.02" y="364" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">2</text>
+<line x1="702.44" y1="323" x2="702.44" y2="337" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round"/>
+<text x="702.44" y="364" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">3</text>
+<line x1="815.85" y1="323" x2="815.85" y2="337" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round"/>
+<text x="815.85" y="364" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">4</text>
+<line x1="929.27" y1="323" x2="929.27" y2="337" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round"/>
+<text x="929.27" y="364" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">5</text>
+<text x="226.1" y="266" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#9c4a2f" text-anchor="middle">负半轴：q = 1</text>
+<text x="691.1" y="266" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#46633a" text-anchor="middle">正半轴：p = 2</text>
+<circle cx="248.78" cy="330" r="11" fill="#9c4a2f" stroke="#fffdf9" stroke-width="3"/>
+<rect x="192.94" y="285.6" width="111.68" height="30.88" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="248.78" y="308" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9c4a2f" text-anchor="middle">λ₁ = −1</text>
+<text x="248.78" y="398" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#9c4a2f" text-anchor="middle">v=(1,−1,0)ᵀ</text>
+<circle cx="542.05" cy="330" r="11" fill="#46633a" stroke="#fffdf9" stroke-width="3"/>
+<rect x="428.13" y="285.6" width="227.84" height="30.88" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="542.05" y="308" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#46633a" text-anchor="middle">λ₂ = 3−√2 ≈ 1.59</text>
+<text x="542.05" y="398" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#46633a" text-anchor="middle">正根</text>
+<circle cx="862.83" cy="330" r="11" fill="#46633a" stroke="#fffdf9" stroke-width="3"/>
+<rect x="749.87" y="285.6" width="225.92" height="30.88" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="862.83" y="308" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#46633a" text-anchor="middle">λ₃ = 3+√2 ≈ 4.41</text>
+<text x="862.83" y="398" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#46633a" text-anchor="middle">正根</text>
+<line x1="702.44" y1="318" x2="702.44" y2="342" stroke="#7d5a1e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="702.44" y="456" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#7d5a1e" text-anchor="middle">二次因子 t²−6t+7 对称轴 t = 3，两根 3 ± √2 均 &gt; 0（因 3 &gt; √2）</text>
+<rect x="36" y="514" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="529" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="555" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="555" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">惯性定理：正交对角化后平方项系数即特征值，不需算出具体正交矩阵 P，数正负</text>
+<text x="146" y="589" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">特征值个数即得 p = 2, q = 1。</text>
+</svg>

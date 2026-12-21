@@ -125,6 +125,10 @@ $\forall xF(x)$ 表示个体域中所有个体都有性质 $F$；$\exists xF(x)$
 
 使用全称量词时，特性谓词和表示个体性质的谓词构成条件关系式；使用存在量词时，特性谓词和表示个体性质的谓词构成合取关系式。这一点是符号化中最容易出错的地方：$\forall x(S(x)\land F(x))$ 表示“所有人都是这个班的学生且都选修离散数学”，与原意不符；$\exists x(S(x)\to F(x))$ 在存在非本班学生时也可能为真，同样不符合“这个班有些学生”的意思。
 
+![全总个体域下特性谓词搭配：设 S(x) 为本班同学、F(x) 为选修离散数学，全称命题写作 ∀x(S(x)→F(x))，域外个体自动使蕴涵为真；存在命题写作 ∃x(S(x)∧F(x))，需要 S 与 F 同时成立的见证；误用 ∃x(S(x)→F(x)) 会被非本班对象 b 满足](/images/math-dm/ch02-domain-characteristic-predicate.svg)
+
+*图：个体域为全总个体域时，为什么全称量词配蕴涵、存在量词配合取？*
+
 **例** 在个体域分别为（a）自然数集合、（b）实数集合时，将下列命题符号化，并给出真值：
 
 1. 对于任意的 $x$，均有 $x^2-3x+2=(x-1)(x-2)$；
@@ -213,11 +217,19 @@ $$
 $$
 $P(4)$ 即“$4^2>10$”，为真，所以 $\exists xP(x)$ 为真。
 
+![D={1,2,3,4} 上 P(x):x²>10 的逐点真值为 P(1)=0、P(2)=0、P(3)=0、P(4)=1；全称 ∀xP(x) 展开为 0∧0∧0∧1=0 为假，存在 ∃xP(x) 展开为 0∨0∨0∨1=1 为真](/images/math-dm/ch02-finite-domain-expansion.svg)
+
+*图：有限个体域上的全称量词与存在量词怎样展开成合取和析取并求真值？*
+
 **例** 设 $P(x,y)$ 表示“$x+y>10$”，论述域为实数，$\forall x\exists yP(x,y)$ 和 $\exists y\forall xP(x,y)$ 的真值是什么？
 
 **解** $\forall x\exists yP(x,y)$ 表示“对每一个实数 $x$，都存在实数 $y$，使得 $x+y>10$”。对任意 $x$，取 $y=11-x$ 即可，真值为 1。
 
 $\exists y\forall xP(x,y)$ 表示“存在实数 $y$，对每一个实数 $x$，都有 $x+y>10$”。无论固定怎样的 $y$，取 $x$ 足够小都会使 $x+y\le10$，所以真值为 0。
+
+![实数域上 P(x,y):x+y>10 的真值区域：∀x∃y 为真，每个 x 可选取 y=11−x 使点落入阴影区；∃y∀x 为假，固定 y0=7 时反例 (−1,7) 满足 −1+7=6≤10 落在真区外](/images/math-dm/ch02-quantifier-order-matrix.svg)
+
+*图：∀x∃y 与 ∃y∀x 在 x+y>10 的真值区域上为什么真值相反？*
 
 #### 量词顺序不可随意交换
 
@@ -286,6 +298,10 @@ $$
 \forall x(P(x,t)\land Q(t,z))\land\exists uR(u,t)\land\forall yS(y).
 $$
 
+![公式 ∀x∀y(P(x,y)∧Q(y,z))∧∃xR(x,y) 的辖域嵌套：z 在 Q(y,z) 中自由，右侧 R(x,y) 的 y 也自由；换名与代入后得到 ∀x(P(x,t)∧Q(t,z))∧∃uR(u,t)∧∀yS(y)，约束变元 ∃x 改为 ∃u，三处自由 y 全改为 t](/images/math-dm/ch02-scope-binding-renaming.svg)
+
+*图：怎样划分量词辖域、辨认约束与自由变元，并正确完成换名与代入？*
+
 ### 2.2.4 闭式
 
 **定义2.2.3（闭式）**
@@ -336,6 +352,10 @@ $$
 
 （3）$\forall x\forall y\exists zF(f(x,y),z)\Leftrightarrow\forall x\forall y\exists z(x+y=z)$。对任意自然数 $x,y$，取 $z=x+y$ 即可，真值为 1。
 
+![解释 I 由个体域 ℕ、常元 a=0、函数 f(x,y)=x+y、g(x,y)=xy、谓词 F(x,y):x=y 组成；∀x(0=x)→(x=y) 中前件恒假故全式为真但含自由 x、y，而 ∀x((0=x)→(x=y)) 约束全部 x，仅在 y=0 时为真](/images/math-dm/ch02-interpretation-structure.svg)
+
+*图：同一个解释下，量词辖域不同为什么会把公式的真值和约束情况完全改变？*
+
 **定理2.3.1**
 
 封闭的谓词公式在任何解释下都变成命题。
@@ -371,6 +391,10 @@ $$
 再设个体域为自然数集合，$A(x,y)$ 表示 $x>y$。此时 $\forall y\exists xA(x,y)$ 为真（对每个 $y$ 取 $x=y+1$），但 $\exists x\forall yA(x,y)$ 为假（不存在比所有自然数都大的自然数）。所以该等价式在此解释下真值为 0。
 
 因此该公式不是永真式，但存在解释使其为真，是可满足式。
+
+![公式 ∃x∀yA(x,y)↔∀y∃xA(x,y) 在 ℕ 上的两种解释：A 为 x·y=y 时取 x=1 得两边都真，真值为 1；A 为 x>y 时 ∀y∃x 取 x=y+1 为真而 ∃x∀y 为假（无最大自然数），真值为 0，故公式可满足但非永真](/images/math-dm/ch02-classification-two-interpretations.svg)
+
+*图：同一公式在两种解释下真值从 1 变成 0，为什么它是可满足式而不是永真式？*
 
 **定义2.3.3（代换实例）**
 
@@ -489,6 +513,10 @@ $$
 >
 > **条件不可省的反例**：取 $D=\{0,1\}$，$A(x)$ 表示 $x=0$，$B(x)$ 表示 $x=1$。此时 $\forall x(A(x)\lor B(x))$ 为真（$x=0$ 时 $A$ 真，$x=1$ 时 $B$ 真），而把 $B(x)$ 移到辖域外得到的 $\forall xA(x)\lor B(x)$ 在 $x=0$ 处为假（$\forall x(x=0)$ 假，$0=1$ 也假）。所以 $B$ 含 $x$ 时（2）不再等值。
 
+![量词否定转换 ¬∀xA⇔∃x¬A、¬∃xA⇔∀x¬A；前件提量词翻转：∀xA→B⇔∃x(A→B)、∃xA→B⇔∀x(A→B)；后件与 ∧/∨ 提量词不翻转；反例 D={0,1} 中 ∀x(A(x)∨B(x)) 为真而 ∀xA(x)∨B(x) 在 x=0 时为假，说明 B 不含 x 不可省](/images/math-dm/ch02-quantifier-negation-scope-laws.svg)
+
+*图：否定符穿过量词、蕴涵前件提出量词时为什么必须翻转 ∀ 与 ∃，而「B 不含 x」又为什么不可省？*
+
 ### 2.4.3 量词分配律
 
 **定理2.4.3（量词分配律）**
@@ -567,6 +595,10 @@ $$
 \end{aligned}
 $$
 最后一步中 $B(x)$ 不含 $y$，所以可以放进 $\exists y$ 的辖域。
+
+![量词分配律：∀x(A∧B)⇔∀xA∧∀xB 与 ∃x(A∨B)⇔∃xA∨∃xB 双向成立；反向只有 ∀xA∨∀xB⇒∀x(A∨B) 与 ∃x(A∧B)⇒∃xA∧∃xB；在 D={0,1}、A(x):x=0、B(x):x=1 下，∀x(A∨B)=1 而 ∀xA∨∀xB=0，∃xA∧∃xB=1 而 ∃x(A∧B)=0](/images/math-dm/ch02-distribution-and-counterexamples.svg)
+
+*图：哪些量词分配方向恒成立，∀xA∨∀xB 与 ∃xA∧∃xB 的反向为什么不成立？*
 
 ### 2.4.4 谓词逻辑的蕴含式
 
@@ -660,6 +692,10 @@ $$
 >
 > **结论**：第 2—8 条都成立。反向一般不成立：取 $D=\mathbb{N}$，$A(x,y)$ 表示 $x<y$，则 $\forall x\exists y(x<y)$ 为真（取 $y=x+1$），而 $\exists y\forall x(x<y)$ 为假（没有比所有自然数都大的自然数），所以第 5 条的反向不成立；其余几条的反向同样可用“存在”与“任意”的次序构造反例。
 
+![二元谓词量词蕴涵全图：顶层 ∀x∀yA(x,y) 可推出 ∃y∀xA、∀xA(x,x)、∃x∀yA 等，经 ∀x∃y 与 ∀y∃x 汇合到最弱的 ∃x∃yA(x,y)；编号 (1)–(8) 对应定理 2.4.6 八条蕴涵式，反例 A(x,y):x<y 在 ℕ 上说明 (5) ∃y∀x⇒∀x∃y 不可逆](/images/math-dm/ch02-quantifier-implication-lattice.svg)
+
+*图：定理 2.4.6 的八条量词蕴涵式怎样排成一张强弱阶梯，哪两条不可逆？*
+
 ## 2.5 前束范式
 
 **定义2.5.1（前束范式）**
@@ -714,6 +750,10 @@ $$
 &\Leftrightarrow\exists x\exists y(\neg A(x)\lor B(y)) &&\text{定理2.4.2 第 4 条，用两次}
 \end{aligned}
 $$
+
+![前束范式变换：∀xA(x)→∃xB(x) 先化为 ¬∀xA(x)∨∃xB(x)，再用量词否定律得 ∃x¬A(x)∨∃xB(x)；方法一用同量词分配得 ∃x(¬A(x)∨B(x))，方法二先换名再两次扩辖域得 ∃x∃y(¬A(x)∨B(y))，说明前束范式不唯一](/images/math-dm/ch02-prenex-normal-form-flow.svg)
+
+*图：同一个公式的两条合法变换路径，为什么得到两个不同的前束范式？*
 
 ## 2.6 谓词演算的推理
 
@@ -786,6 +826,10 @@ $$
 2. 取代 $c$ 的 $x$ 不能在 $A(c)$ 中出现过。
 
 例如在实数集上 $F(x,y)$：$x>y$，若 $A(2)\Leftrightarrow\exists xF(x,2)$，则 $A(2)$ 为真。用 EG 规则，用 $x$ 取代 2，得 $\exists xF(x,x)$，这是假命题。原因是违背了条件 2：$x$ 已在 $A(2)$ 中出现。
+
+![量词四规则与条件：UI ∀xA⇒A(c) 要求替换变元不在 A(x) 中约束出现，否则 ∀x∃yF(x,y) 会被错换成 ∃y(y<y)；EI ∃xA⇒A(c) 要求 c 全新且 A(x) 无其他自由变元，否则会犯两次 EI 共用 c 或对含自由 z 的 ∃yF(z,y) 用 EI 的错误；UG 要求 x 不在 A(y) 中约束，EG 要求 x 不在 A(c) 中出现](/images/math-dm/ch02-quantifier-rules-conditions.svg)
+
+*图：UI、EI、UG、EG 四条量词规则各自附带什么条件，越界替换为什么会推出假结论？*
 
 ### 2.6.2 推理问题的证明
 
@@ -920,6 +964,10 @@ $$
 4. $\forall xF(x,b)$，(3) UG。
 
 **解** 不正确。错在第（3）步：$\exists yF(z,y)$ 中 $z$ 是自由变元，不满足 EI 规则的条件 3，不能使用 EI 规则。
+
+![EI 与 UI 顺序对比：例 2.6.5 正确顺序是先 EI 得 P(c)，再 UI 得 P(c)→Q(c)，假言推理得 Q(c)；错误顺序是先 UI 引入 c 再 EI 复用 c；例 2.6.4 两次 EI 共用 c 推出 P(c)∧Q(c) 错，正解是 P(c)∧Q(d) 得 ∃x∃y(P(x)∧Q(y))；例 2.6.6 ∀x∃yF(x,y) 经 UI 得含自由 z 的 ∃yF(z,y)，再用 EI 得 F(z,b) 违反条件 3](/images/math-dm/ch02-ui-ei-order-pitfalls.svg)
+
+*图：先 EI 后 UI 为什么是安全顺序，两次 EI 共用常元与对含自由变元公式用 EI 又错在哪里？*
 
 #### 例2.6.7
 

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 644" width="1120" height="644" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="644" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 23　幂零矩阵的裂项相消：(E − A)(E + A + … + Aᵏ⁻¹) = E</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#57534c" text-anchor="start">把乘积拆成“1·S”与“−A·S”上下两排错位对齐，中间 k−1 对项逐列抵消，只剩首尾两项</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="1048" height="366" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<text x="58" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">错位抵消视图（以 k = 4，A⁴ = 0 为例）</text>
+<line x1="54" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<text x="64" y="260" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#24527a" text-anchor="start">E · S：</text>
+<text x="64" y="376" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#9c4a2f" text-anchor="start">−A · S：</text>
+<rect x="100" y="220" width="112" height="62" rx="12" fill="#e7eee2" stroke="#46633a" stroke-width="2"/>
+<text x="174.0" y="260.52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#46633a" text-anchor="middle">+E</text>
+<rect x="268" y="220" width="112" height="62" rx="12" fill="#e4eaf2" stroke="#24527a" stroke-width="2"/>
+<text x="324" y="260.52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#24527a" text-anchor="middle">+A</text>
+<rect x="268" y="336" width="112" height="62" rx="12" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="324" y="376.52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#9c4a2f" text-anchor="middle">−A</text>
+<line x1="324" y1="286" x2="324" y2="332" stroke="#57534c" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+<rect x="274" y="294" width="100" height="30" rx="15" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<text x="324" y="315.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#57534c" text-anchor="middle">抵消 = 0</text>
+<rect x="436" y="220" width="112" height="62" rx="12" fill="#e4eaf2" stroke="#24527a" stroke-width="2"/>
+<text x="492" y="260.52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#24527a" text-anchor="middle">+A²</text>
+<rect x="436" y="336" width="112" height="62" rx="12" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="492" y="376.52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#9c4a2f" text-anchor="middle">−A²</text>
+<line x1="492" y1="286" x2="492" y2="332" stroke="#57534c" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+<rect x="442" y="294" width="100" height="30" rx="15" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<text x="492" y="315.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#57534c" text-anchor="middle">抵消 = 0</text>
+<rect x="604" y="220" width="112" height="62" rx="12" fill="#e4eaf2" stroke="#24527a" stroke-width="2"/>
+<text x="660" y="260.52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#24527a" text-anchor="middle">+A³</text>
+<rect x="604" y="336" width="112" height="62" rx="12" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="660" y="376.52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#9c4a2f" text-anchor="middle">−A³</text>
+<line x1="660" y1="286" x2="660" y2="332" stroke="#57534c" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+<rect x="610" y="294" width="100" height="30" rx="15" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<text x="660" y="315.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#57534c" text-anchor="middle">抵消 = 0</text>
+<rect x="772" y="336" width="112" height="62" rx="12" fill="#faf4e9" stroke="#7d5a1e" stroke-width="2"/>
+<text x="828" y="376.52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#7d5a1e" text-anchor="middle">−A⁴</text>
+<text x="156" y="444" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#46633a" text-anchor="middle">保留：E</text>
+<text x="828" y="444" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#7d5a1e" text-anchor="middle">题设 Aᵏ = 0 → 消失</text>
+<text x="978" y="316" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#46633a" text-anchor="middle">合计 = E</text>
+<line x1="896" y1="308" x2="922" y2="308" stroke="#46633a" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<rect x="36" y="514" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="529" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="555" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="555" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">同理 S(E−A) = E − Aᵏ = E；直接构造出双侧逆，自然同时证明 E−A 可逆，无需</text>
+<text x="146" y="589" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">事先讨论 |E−A| ≠ 0。</text>
+</svg>

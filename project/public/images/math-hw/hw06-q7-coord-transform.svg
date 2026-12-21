@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 694" width="1120" height="694" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="694" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 7　基变换与坐标变换的反向关系：β = αC  ↔  y = C⁻¹x</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#57534c" text-anchor="start">同一向量 α = (1, 0, 1) 几何位置不变：基按 C 变大/旋转时，坐标必须按 C⁻¹ 反向补偿</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="434" height="424" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="46.96" height="36" rx="10" fill="#e4eaf2" stroke="none" stroke-width="0"/>
+<text x="81.48" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#24527a" text-anchor="middle">α</text>
+<text x="116.96" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">在旧基 {αᵢ} 下</text>
+<line x1="54" y1="180" x2="452" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<text x="253" y="224" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#24527a" text-anchor="middle">α = 1·α₁ − 1·α₂ + 1·α₃</text>
+<text x="170" y="354" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b2b45" text-anchor="end">坐标 x =</text>
+<rect x="228" y="264" width="76" height="164" rx="8" fill="#e4eaf2" stroke="none" stroke-width="0"/>
+<text x="266" y="303.18" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="500" fill="#24527a" text-anchor="middle">1</text>
+<text x="266" y="355.18" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="500" fill="#24527a" text-anchor="middle">−1</text>
+<text x="266" y="407.18" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="500" fill="#24527a" text-anchor="middle">1</text>
+<path d="M 221 258 Q 207 346 221 434" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 311 258 Q 325 346 311 434" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="253" y="476" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">由 Ax = (1, 0, 1)ᵀ 直接回代</text>
+<text x="253" y="514" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">A 为上三角全 1 阵，A⁻¹ = E−N</text>
+<line x1="478" y1="256" x2="642" y2="256" stroke="#7d5a1e" stroke-width="3.8" stroke-linecap="round" marker-end="url(#arr-accent)"/>
+<rect x="475.84" y="203" width="168.32" height="38" rx="19" fill="#f3ead9" stroke="#7d5a1e" stroke-width="2"/>
+<text x="560" y="229.48" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#7d5a1e" text-anchor="middle">基：β = α C</text>
+<line x1="642" y1="356" x2="478" y2="356" stroke="#9c4a2f" stroke-width="3.8" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+<rect x="474.08" y="303" width="171.84" height="38" rx="19" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="560" y="329.48" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#9c4a2f" text-anchor="middle">坐标：x = C y</text>
+<line x1="478" y1="456" x2="642" y2="456" stroke="#46633a" stroke-width="3.8" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<rect x="455.16" y="403" width="209.68" height="38" rx="19" fill="#e7eee2" stroke="#46633a" stroke-width="2"/>
+<text x="560" y="429.48" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#46633a" text-anchor="middle">坐标：y = C⁻¹ x</text>
+<rect x="650" y="122" width="434" height="424" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="672" y="136" width="46.96" height="36" rx="10" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<text x="695.48" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#46633a" text-anchor="middle">β</text>
+<text x="730.96" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">在新基 {βᵢ} 下</text>
+<line x1="668" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<text x="867" y="224" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#46633a" text-anchor="middle">α = (1/9)β₁ − (2/9)β₂ + (4/9)β₃</text>
+<text x="776" y="354" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b2b45" text-anchor="end">坐标 y =</text>
+<rect x="843" y="264" width="90" height="164" rx="8" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<text x="888" y="302.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#46633a" text-anchor="middle">1/9</text>
+<text x="888" y="354.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#46633a" text-anchor="middle">−2/9</text>
+<text x="888" y="406.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#46633a" text-anchor="middle">4/9</text>
+<path d="M 836 258 Q 822 346 836 434" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 940 258 Q 954 346 940 434" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="867" y="476" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9c4a2f" text-anchor="middle">验算：C y = x</text>
+<text x="867" y="514" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">1/9·(9, −9, 9)ᵀ = (1, −1, 1)ᵀ ✓</text>
+<rect x="36" y="564" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="579" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="605" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="605" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">核心恒等式：α = (α₁,α₂,α₃)x = (β₁,β₂,β₃)y = (α₁,α₂,α₃)Cy ⇒ x = Cy</text>
+<text x="146" y="639" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">，所以坐标变换与基变换恰好互逆。</text>
+</svg>

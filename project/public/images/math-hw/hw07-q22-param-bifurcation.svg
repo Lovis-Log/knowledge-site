@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 734" width="1120" height="734" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="734" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 22　含参方程组的两层分岔：先由 t 判有解，再由 p 判自由度</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="start">行变换把参数集中在末尾两行：(0,0,p+8,0 | 0) 与 (0,0,0,0 | t+2)；全平面恒有 |A|=0，绝无唯一解</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="540" height="466" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="40" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="78" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">①</text>
+<text x="110" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">(p, t) 参数平面分区图</text>
+<line x1="54" y1="180" x2="558" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="139.75" y1="206" x2="139.75" y2="542" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="242.75" y1="206" x2="242.75" y2="542" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="345.75" y1="206" x2="345.75" y2="542" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="448.75" y1="206" x2="448.75" y2="542" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="114" y1="467.33" x2="526" y2="467.33" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="114" y1="392.67" x2="526" y2="392.67" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="114" y1="318" x2="526" y2="318" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="114" y1="243.33" x2="526" y2="243.33" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="114" y1="318" x2="534" y2="318" stroke="#1b2b45" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<text x="540" y="326" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b2b45" text-anchor="start">p</text>
+<line x1="448.75" y1="542" x2="448.75" y2="198" stroke="#1b2b45" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<text x="458.75" y="198" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b2b45" text-anchor="start">t</text>
+<line x1="139.75" y1="313" x2="139.75" y2="323" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="139.75" y="346" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#57534c" text-anchor="middle">−12</text>
+<line x1="242.75" y1="313" x2="242.75" y2="323" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="242.75" y="346" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#57534c" text-anchor="middle">−8</text>
+<line x1="345.75" y1="313" x2="345.75" y2="323" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="345.75" y="346" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#57534c" text-anchor="middle">−4</text>
+<line x1="443.75" y1="467.33" x2="453.75" y2="467.33" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="437.75" y="474.47" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#57534c" text-anchor="end">−4</text>
+<line x1="443.75" y1="392.67" x2="453.75" y2="392.67" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="437.75" y="399.81" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#57534c" text-anchor="end">−2</text>
+<line x1="443.75" y1="243.33" x2="453.75" y2="243.33" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="437.75" y="250.47" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#57534c" text-anchor="end">2</text>
+<rect x="114" y="206" width="412" height="336" rx="0" fill="#f5e6df" stroke="none" stroke-width="0" fill-opacity="0.52"/>
+<line x1="114" y1="392.67" x2="526" y2="392.67" stroke="#24527a" stroke-width="5.5" stroke-linecap="round"/>
+<circle cx="242.75" cy="392.67" r="11" fill="#46633a" stroke="#fffdf9" stroke-width="3"/>
+<rect x="230.85" y="244.35" width="168" height="32" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="314.85" y="267.6" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#9c4a2f" text-anchor="middle">t ≠ −2：无解</text>
+<rect x="231.65" y="278.47" width="166.4" height="26.4" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="314.85" y="297.47" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#9c4a2f" text-anchor="middle">矛盾行 0 = t + 2</text>
+<rect x="261" y="356.82" width="159.2" height="27.52" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="340.6" y="376.67" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#24527a" text-anchor="middle">t = −2, p ≠ −8</text>
+<rect x="245.46" y="404.82" width="190.28" height="27.52" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="340.6" y="424.67" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#24527a" text-anchor="middle">r = 3（1 维解线）</text>
+<rect x="138.75" y="352.82" width="92" height="27.52" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="226.75" y="372.67" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#46633a" text-anchor="end">(−8, −2)</text>
+<line x1="240.75" y1="406.67" x2="240.75" y2="438.67" stroke="#46633a" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 3"/>
+<rect x="151.95" y="449.67" width="181.6" height="26.4" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="242.75" y="468.67" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#46633a" text-anchor="middle">r = 2（2 维解面）</text>
+<rect x="598" y="122" width="486" height="466" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="620" y="136" width="40" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="640" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">②</text>
+<text x="672" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">两层判定树与通解公式</text>
+<line x1="616" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="622" y="204" width="438" height="58" rx="12" fill="#faf4e9" stroke="#7d5a1e" stroke-width="2"/>
+<text x="841" y="240.82" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#7d5a1e" text-anchor="middle">第 1 层：查末行常数项 t + 2</text>
+<rect x="622" y="276" width="438" height="58" rx="12" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="841" y="312.48" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#9c4a2f" text-anchor="middle">t ≠ −2  ⇒  r(A) &lt; r(Ā)  ⇒  无解</text>
+<rect x="622" y="350" width="438" height="92" rx="12" fill="#e4eaf2" stroke="#24527a" stroke-width="2"/>
+<text x="841" y="389.6" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1b2b45" text-anchor="middle">t = −2 且 p ≠ −8 ⇒ r = 3（1 个自由元）</text>
+<text x="841" y="416" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1b2b45" text-anchor="middle">x = (−1,1,0,0)ᵀ + c(−1,−2,0,1)ᵀ</text>
+<rect x="622" y="458" width="438" height="116" rx="12" fill="#e7eee2" stroke="#46633a" stroke-width="2"/>
+<text x="841" y="496.4" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1b2b45" text-anchor="middle">t = −2 且 p = −8 ⇒ r = 2（2 个自由元）</text>
+<text x="841" y="522.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1b2b45" text-anchor="middle">x = (−1,1,0,0)ᵀ + c₁(4,−2,1,0)ᵀ</text>
+<text x="841" y="549.2" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1b2b45" text-anchor="middle">　　　　　　　 + c₂(−1,−2,0,1)ᵀ</text>
+<rect x="36" y="604" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="619" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="645" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="645" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">关键结构：第 4 行恒可由前两行消成全零，故 |A| ≡ 0，有解必无穷多解；最易漏</text>
+<text x="146" y="679" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">掉单点 (p,t)=(−8,−2) 处自由度升至 2。</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 694" width="1120" height="694" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="694" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 22　两平面“平行”与“重合”的参数界限（C 与 D）</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#57534c" text-anchor="start">法向量成比例（n₂ = −2n₁）只定出 C = −6；能否重合还取决于常数项是否同比例（D = −3 vs D ≠ −3）</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="506" height="426" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="40" height="36" rx="10" fill="#e4eaf2" stroke="none" stroke-width="0"/>
+<text x="78" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#24527a" text-anchor="middle">∥</text>
+<text x="110" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#1b2b45" text-anchor="start">(1) 平行不重合：C = −6 且 D ≠ −3</text>
+<line x1="54" y1="180" x2="524" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="282.23,353.53 169.33,427.61 287.77,403.67 400.67,329.59" fill="#f6e7c8" fill-opacity="0.65" stroke="#7d5a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="244.6" y1="378.22" x2="363.04" y2="354.28" stroke="#7d5a1e" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<line x1="321.71" y1="345.55" x2="208.81" y2="419.63" stroke="#7d5a1e" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<line x1="206.96" y1="402.92" x2="325.4" y2="378.98" stroke="#7d5a1e" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<line x1="361.19" y1="337.57" x2="248.29" y2="411.65" stroke="#7d5a1e" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<polygon points="282.23,271.63 169.33,345.71 287.77,321.77 400.67,247.69" fill="#e4eaf2" fill-opacity="0.62" stroke="#24527a" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="244.6" y1="296.32" x2="363.04" y2="272.38" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<line x1="321.71" y1="263.65" x2="208.81" y2="337.73" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<line x1="206.96" y1="321.02" x2="325.4" y2="297.08" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<line x1="361.19" y1="255.67" x2="248.29" y2="329.75" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<line x1="285" y1="296.7" x2="269.21" y2="243.61" stroke="#24527a" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<line x1="285" y1="378.6" x2="306.71" y2="447.4" stroke="#7d5a1e" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arr-accent)"/>
+<line x1="281.39" y1="334.96" x2="281.39" y2="416.86" stroke="#9c4a2f" stroke-width="3" stroke-linecap="round" marker-start="url(#arr-rust)" marker-end="url(#arr-rust)"/>
+<rect x="101" y="219.3" width="211.28" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="105" y="240" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#24527a" text-anchor="start">π₁: x−2y+3z+D=0</text>
+<rect x="101" y="399.3" width="210.4" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="105" y="420" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#7d5a1e" text-anchor="start">π₂: x−2y+3z−3=0</text>
+<text x="320" y="224" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#24527a" text-anchor="start">n₁</text>
+<text x="335" y="456" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#7d5a1e" text-anchor="start">n₂ = −2n₁</text>
+<rect x="291.39" y="363.21" width="96" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="295.39" y="383.91" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#9c4a2f" text-anchor="start">间距 &gt; 0</text>
+<text x="289" y="526" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#24527a" text-anchor="middle">无公共点：D ≠ −3</text>
+<rect x="578" y="122" width="506" height="426" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="600" y="136" width="40" height="36" rx="10" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<text x="620" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#46633a" text-anchor="middle">=</text>
+<text x="652" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#1b2b45" text-anchor="start">(2) 两平面重合：C = −6 且 D = −3</text>
+<line x1="596" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="826.6,313.14 711.01,389 833.4,364.26 948.99,288.4" fill="#e7eee2" fill-opacity="0.72" stroke="#46633a" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="797.7" y1="332.11" x2="920.09" y2="307.37" stroke="#46633a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<line x1="857.2" y1="306.96" x2="741.61" y2="382.81" stroke="#46633a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<line x1="768.81" y1="351.07" x2="891.19" y2="326.33" stroke="#46633a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<line x1="887.79" y1="300.77" x2="772.21" y2="376.63" stroke="#46633a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<line x1="739.91" y1="370.03" x2="862.3" y2="345.29" stroke="#46633a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<line x1="918.39" y1="294.59" x2="802.8" y2="370.44" stroke="#46633a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<line x1="830" y1="338.7" x2="814.21" y2="281.41" stroke="#24527a" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<line x1="830" y1="338.7" x2="851.71" y2="409.6" stroke="#7d5a1e" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arr-accent)"/>
+<rect x="654.42" y="210.45" width="351.16" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="830" y="232" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#46633a" text-anchor="middle">π₁ 与 π₂ 完全重叠为同一平面</text>
+<text x="830" y="474" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#1b2b45" text-anchor="middle">化简后同为 x − 2y + 3z − 3 = 0</text>
+<text x="830" y="526" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#46633a" text-anchor="middle">常数项同比例：6 / (−2) = −3 = D</text>
+<rect x="36" y="564" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="579" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="605" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="605" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">判断两平面平行时务必写成“法向量成比例且常数项不成同一比例”，漏写 D ≠ −3</text>
+<text x="146" y="639" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">会把重合误算为平行。</text>
+</svg>

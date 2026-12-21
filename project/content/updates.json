@@ -1,6 +1,23 @@
 [
   {
     "date": "2026-12-21",
+    "version": "1.14.6",
+    "features": [],
+    "content": [
+      {
+        "title": "为线性代数与解析几何的讲义、作业和复习题补充图解 / Added diagrams to linear algebra and analytic geometry lessons, homework and exam review",
+        "href": "/books/campus-linear-algebra-analytic-geometry/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "为离散数学补充逻辑、集合、关系和图论图解 / Added diagrams for logic, sets, relations and graph theory in discrete mathematics",
+        "href": "/books/campus-discrete-mathematics/",
+        "kind": "更新 / Updated"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-21",
     "version": "1.14.5",
     "features": [],
     "content": [

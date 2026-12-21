@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 734" width="1120" height="734" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="734" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 12　正定阵的伴随矩阵 A* 正定：谱链条证明与原件笔误纠偏</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#57534c" text-anchor="start">把 A* 写成 (det A) A⁻¹ 后，由特征值全正同步推出 det A &gt; 0 与 A⁻¹ 正定；顺手纠正 A* = |A|Aᵀ 笔误</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="1048" height="286" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="40" height="36" rx="10" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<text x="78" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#46633a" text-anchor="middle">✓</text>
+<text x="110" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">正确证明链条：通过特征值 λᵢ &gt; 0 双路汇合</text>
+<line x1="54" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="60" y="222" width="220" height="126" rx="12" fill="#e4eaf2" stroke="#24527a" stroke-width="2"/>
+<text x="170" y="264.42" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#1b2b45" text-anchor="middle">A 正定（实对称）</text>
+<text x="170" y="292.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#1b2b45" text-anchor="middle">特征值全正：</text>
+<text x="170" y="319.86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#1b2b45" text-anchor="middle">λ₁, …, λₙ &gt; 0</text>
+<rect x="330" y="204" width="330" height="76" rx="12" fill="#faf4e9" stroke="#7d5a1e" stroke-width="2"/>
+<text x="495" y="235.6" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1b2b45" text-anchor="middle">路一：det A = λ₁…λₙ &gt; 0</text>
+<text x="495" y="262" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1b2b45" text-anchor="middle">（正标量系数）</text>
+<rect x="330" y="300" width="330" height="98" rx="12" fill="#faf4e9" stroke="#7d5a1e" stroke-width="2"/>
+<text x="495" y="329.4" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1b2b45" text-anchor="middle">路二：A⁻¹ 实对称</text>
+<text x="495" y="355.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1b2b45" text-anchor="middle">特征值 1/λᵢ &gt; 0</text>
+<text x="495" y="382.2" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1b2b45" text-anchor="middle">⇒ A⁻¹ 正定</text>
+<rect x="730" y="212" width="330" height="142" rx="12" fill="#e7eee2" stroke="#46633a" stroke-width="2"/>
+<text x="895" y="262.42" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#46633a" text-anchor="middle">A* = (det A) A⁻¹</text>
+<text x="895" y="290.14" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#46633a" text-anchor="middle">特征值：(det A)/λᵢ &gt; 0</text>
+<text x="895" y="317.86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#46633a" text-anchor="middle">⇒ A* 实对称且正定 ✓</text>
+<line x1="284" y1="266" x2="326" y2="240" stroke="#46633a" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<line x1="284" y1="312" x2="326" y2="342" stroke="#46633a" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<line x1="664" y1="240" x2="726" y2="268" stroke="#46633a" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<line x1="664" y1="350" x2="726" y2="308" stroke="#46633a" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<rect x="36" y="426" width="1048" height="150" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="440" width="40" height="36" rx="10" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<text x="78" y="466" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9c4a2f" text-anchor="middle">!</text>
+<text x="110" y="467" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">纠偏提示：区分 A⁻¹ 与 Aᵀ（原件参考答案笔误）</text>
+<line x1="54" y1="484" x2="1066" y2="484" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="56" y="500" width="460" height="58" rx="12" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="286" y="522.28" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#9c4a2f" text-anchor="middle">原件笔误：A* = |A| Aᵀ</text>
+<text x="286" y="550" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#9c4a2f" text-anchor="middle">（仅当 A 正交才成立！）</text>
+<line x1="524" y1="528" x2="556" y2="528" stroke="#7d5a1e" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-accent)"/>
+<rect x="566" y="500" width="498" height="58" rx="12" fill="#e7eee2" stroke="#46633a" stroke-width="2"/>
+<text x="815" y="522.28" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#46633a" text-anchor="middle">正确关系：A* = |A| A⁻¹</text>
+<text x="815" y="550" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#46633a" text-anchor="middle">= |A|(A⁻¹)ᵀ（因 A 对称）</text>
+<rect x="36" y="604" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="619" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="645" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="645" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">小题 (1) 也同步成立：本课程中正定矩阵默认实对称，故 Aᵀ = A 直接正定；小题</text>
+<text x="146" y="679" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">(2) 必须走 A⁻¹ 而非 Aᵀ。</text>
+</svg>

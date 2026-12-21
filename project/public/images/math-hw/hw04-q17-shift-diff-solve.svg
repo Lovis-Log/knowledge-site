@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 704" width="1120" height="704" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="704" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 17　上三角全 1 阵求逆：前缀和的逆是相邻行差分（n = 5）</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#57534c" text-anchor="start">A = E + N + … + Nⁿ⁻¹ 对应“从当前行累加到底”，故 A⁻¹ = E − N 就是“当前行减下一行”</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="460" height="434" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="40" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="78" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">①</text>
+<text x="110" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#1b2b45" text-anchor="start">逆算子 A⁻¹ = E − N 的行操作</text>
+<line x1="54" y1="180" x2="478" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="100" y="203" width="60" height="38" rx="8" fill="#e4eaf2" stroke="none" stroke-width="0"/>
+<rect x="168" y="249" width="60" height="38" rx="8" fill="#e4eaf2" stroke="none" stroke-width="0"/>
+<rect x="236" y="295" width="60" height="38" rx="8" fill="#e4eaf2" stroke="none" stroke-width="0"/>
+<rect x="304" y="341" width="60" height="38" rx="8" fill="#e4eaf2" stroke="none" stroke-width="0"/>
+<rect x="372" y="387" width="60" height="38" rx="8" fill="#e4eaf2" stroke="none" stroke-width="0"/>
+<rect x="168" y="203" width="60" height="38" rx="8" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<rect x="236" y="249" width="60" height="38" rx="8" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<rect x="304" y="295" width="60" height="38" rx="8" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<rect x="372" y="341" width="60" height="38" rx="8" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<text x="130" y="230.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#24527a" text-anchor="middle">1</text>
+<text x="198" y="230.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#9c4a2f" text-anchor="middle">−1</text>
+<text x="266" y="230.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="334" y="230.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="402" y="230.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="130" y="276.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="198" y="276.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#24527a" text-anchor="middle">1</text>
+<text x="266" y="276.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#9c4a2f" text-anchor="middle">−1</text>
+<text x="334" y="276.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="402" y="276.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="130" y="322.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="198" y="322.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="266" y="322.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#24527a" text-anchor="middle">1</text>
+<text x="334" y="322.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#9c4a2f" text-anchor="middle">−1</text>
+<text x="402" y="322.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="130" y="368.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="198" y="368.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="266" y="368.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="334" y="368.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#24527a" text-anchor="middle">1</text>
+<text x="402" y="368.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#9c4a2f" text-anchor="middle">−1</text>
+<text x="130" y="414.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="198" y="414.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="266" y="414.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="334" y="414.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="402" y="414.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#24527a" text-anchor="middle">1</text>
+<path d="M 92 189 Q 78 314 92 439" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 440 189 Q 454 314 440 439" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="266" y="480" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="middle">第 i 行 ← B 的第 i 行 − 第 i+1 行</text>
+<text x="266" y="520" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">末行不动（无第 n+1 行可减）</text>
+<rect x="584" y="122" width="500" height="434" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="606" y="136" width="40" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="626" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">②</text>
+<text x="658" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#1b2b45" text-anchor="start">解矩阵 X = B − NB（四条带状结构）</text>
+<line x1="602" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="663" y="203" width="62" height="38" rx="8" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<rect x="733" y="203" width="62" height="38" rx="8" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<rect x="803" y="203" width="62" height="38" rx="8" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<rect x="663" y="249" width="62" height="38" rx="8" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<rect x="733" y="249" width="62" height="38" rx="8" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<rect x="803" y="249" width="62" height="38" rx="8" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<rect x="873" y="249" width="62" height="38" rx="8" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<rect x="733" y="295" width="62" height="38" rx="8" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<rect x="803" y="295" width="62" height="38" rx="8" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<rect x="873" y="295" width="62" height="38" rx="8" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<rect x="943" y="295" width="62" height="38" rx="8" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<rect x="803" y="341" width="62" height="38" rx="8" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<rect x="873" y="341" width="62" height="38" rx="8" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<rect x="943" y="341" width="62" height="38" rx="8" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<rect x="873" y="387" width="62" height="38" rx="8" fill="#f6e7c8" stroke="none" stroke-width="0"/>
+<rect x="943" y="387" width="62" height="38" rx="8" fill="#f6e7c8" stroke="none" stroke-width="0"/>
+<text x="694" y="230.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#46633a" text-anchor="middle">1</text>
+<text x="764" y="230.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#9c4a2f" text-anchor="middle">−1</text>
+<text x="834" y="230.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#9c4a2f" text-anchor="middle">−1</text>
+<text x="904" y="230.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#746e64" text-anchor="middle">0</text>
+<text x="974" y="230.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#746e64" text-anchor="middle">0</text>
+<text x="694" y="276.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#46633a" text-anchor="middle">1</text>
+<text x="764" y="276.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#46633a" text-anchor="middle">1</text>
+<text x="834" y="276.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#9c4a2f" text-anchor="middle">−1</text>
+<text x="904" y="276.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#9c4a2f" text-anchor="middle">−1</text>
+<text x="974" y="276.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#746e64" text-anchor="middle">0</text>
+<text x="694" y="322.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#746e64" text-anchor="middle">0</text>
+<text x="764" y="322.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#46633a" text-anchor="middle">1</text>
+<text x="834" y="322.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#46633a" text-anchor="middle">1</text>
+<text x="904" y="322.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#9c4a2f" text-anchor="middle">−1</text>
+<text x="974" y="322.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#9c4a2f" text-anchor="middle">−1</text>
+<text x="694" y="368.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#746e64" text-anchor="middle">0</text>
+<text x="764" y="368.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#746e64" text-anchor="middle">0</text>
+<text x="834" y="368.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#46633a" text-anchor="middle">1</text>
+<text x="904" y="368.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#46633a" text-anchor="middle">1</text>
+<text x="974" y="368.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#9c4a2f" text-anchor="middle">−1</text>
+<text x="694" y="414.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#746e64" text-anchor="middle">0</text>
+<text x="764" y="414.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#746e64" text-anchor="middle">0</text>
+<text x="834" y="414.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#746e64" text-anchor="middle">0</text>
+<text x="904" y="414.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#7d5a1e" text-anchor="middle">1</text>
+<text x="974" y="414.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#7d5a1e" text-anchor="middle">2</text>
+<path d="M 655 189 Q 641 314 655 439" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1013 189 Q 1027 314 1013 439" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="834" y="480" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#1b2b45" text-anchor="middle">绿格 (+1)：第 i−1, i 列　红格 (−1)：第 i+1, i+2 列</text>
+<text x="834" y="520" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#7d5a1e" text-anchor="middle">末行保留 B 的 (0, …, 0, 1, 2)</text>
+<line x1="502" y1="338" x2="578" y2="338" stroke="#7d5a1e" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arr-accent)"/>
+<rect x="501.24" y="283.3" width="77.52" height="28.64" rx="6" fill="#fbf9f5" fill-opacity="0.92"/>
+<text x="540" y="304" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#7d5a1e" text-anchor="middle">左乘 B</text>
+<rect x="36" y="574" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="589" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="615" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="615" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">因 (E−N)(E+N+…+Nⁿ⁻¹) = E−Nⁿ = E，无需高斯消元即可写出任意阶 n 的通解 X</text>
+<text x="146" y="649" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">= B − NB。</text>
+</svg>

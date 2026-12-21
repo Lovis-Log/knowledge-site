@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 704" width="1120" height="704" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="704" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 2.(1)　二阶行列式按单列拆分的几何意义</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#57534c" text-anchor="start">固定第一列 v₁=(a, c)，第二列拆成 v₂+v₃ 时，有向平行四边形面积恰为两块之和</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="650" height="425" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="40" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="78" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">①</text>
+<text x="110" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">几何视图：固定第一列，拆分第二列</text>
+<line x1="54" y1="180" x2="668" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="141.52" y1="200" x2="141.52" y2="515" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="220.3" y1="200" x2="220.3" y2="515" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="299.09" y1="200" x2="299.09" y2="515" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="377.88" y1="200" x2="377.88" y2="515" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="456.67" y1="200" x2="456.67" y2="515" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="535.45" y1="200" x2="535.45" y2="515" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="614.24" y1="200" x2="614.24" y2="515" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="110" y1="489.8" x2="630" y2="489.8" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="110" y1="426.8" x2="630" y2="426.8" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="110" y1="363.8" x2="630" y2="363.8" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="110" y1="300.8" x2="630" y2="300.8" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="110" y1="237.8" x2="630" y2="237.8" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="110" y1="489.8" x2="638" y2="489.8" stroke="#1b2b45" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<text x="644" y="497.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b2b45" text-anchor="start">x</text>
+<line x1="141.52" y1="515" x2="141.52" y2="192" stroke="#1b2b45" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<text x="179.52" y="209.0" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b2b45" text-anchor="start">y</text>
+<line x1="220.3" y1="484.8" x2="220.3" y2="494.8" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="220.3" y="518.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">1</text>
+<line x1="299.09" y1="484.8" x2="299.09" y2="494.8" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="299.09" y="518.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">2</text>
+<line x1="377.88" y1="484.8" x2="377.88" y2="494.8" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="377.88" y="518.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">3</text>
+<line x1="456.67" y1="484.8" x2="456.67" y2="494.8" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="456.67" y="518.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">4</text>
+<line x1="535.45" y1="484.8" x2="535.45" y2="494.8" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="535.45" y="518.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">5</text>
+<line x1="614.24" y1="484.8" x2="614.24" y2="494.8" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="614.24" y="518.8" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">6</text>
+<line x1="136.52" y1="426.8" x2="146.52" y2="426.8" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="130.52" y="434.28" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="end">1</text>
+<line x1="136.52" y1="363.8" x2="146.52" y2="363.8" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="130.52" y="371.28" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="end">2</text>
+<line x1="136.52" y1="300.8" x2="146.52" y2="300.8" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="130.52" y="308.28" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="end">3</text>
+<line x1="136.52" y1="237.8" x2="146.52" y2="237.8" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="130.52" y="245.28" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="end">4</text>
+<polygon points="141.52,489.8 377.88,426.8 440.91,300.8 204.55,363.8" fill="#e4eaf2" fill-opacity="0.65" stroke="#24527a" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="204.55,363.8 440.91,300.8 574.85,206.3 338.48,269.3" fill="#f6e7c8" fill-opacity="0.72" stroke="#7d5a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="141.52,489.8 377.88,426.8 574.85,206.3 338.48,269.3" fill="none" fill-opacity="1" stroke="#9c4a2f" stroke-width="3" stroke-linejoin="round" stroke-dasharray="10 6"/>
+<line x1="141.52" y1="489.8" x2="377.88" y2="426.8" stroke="#1b2b45" stroke-width="4" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<line x1="141.52" y1="489.8" x2="204.55" y2="363.8" stroke="#24527a" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<line x1="204.55" y1="363.8" x2="338.48" y2="269.3" stroke="#7d5a1e" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arr-accent)"/>
+<line x1="141.52" y1="489.8" x2="338.48" y2="269.3" stroke="#9c4a2f" stroke-width="3.8" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+<rect x="295.09" y="449.95" width="144.24" height="33.12" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="299.09" y="474.05" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b2b45" text-anchor="start">v₁ = (a, c)</text>
+<rect x="141.45" y="380.65" width="41.28" height="33.12" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="145.45" y="404.75" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#24527a" text-anchor="start">v₂</text>
+<rect x="224.18" y="273.55" width="41.28" height="33.12" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="228.18" y="297.65" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#7d5a1e" text-anchor="start">v₃</text>
+<rect x="346.3" y="221.26" width="108.88" height="33.12" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="350.3" y="245.36" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#9c4a2f" text-anchor="start">v₂ + v₃</text>
+<text x="303.03" y="396.56" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#24527a" text-anchor="middle">面积 D₁</text>
+<text x="421.21" y="291.35" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">面积 D₂</text>
+<rect x="710" y="122" width="374" height="425" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="732" y="136" width="40" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="752" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">②</text>
+<text x="784" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">多线性对照（防混）</text>
+<line x1="728" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="734" y="206" width="326" height="136" rx="12" fill="#e7eee2" stroke="#46633a" stroke-width="2"/>
+<text x="897" y="249.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#1b2b45" text-anchor="middle">只拆一列 → 2 项</text>
+<text x="897" y="282.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#1b2b45" text-anchor="middle">|v₁, v₂+v₃|</text>
+<text x="897" y="315.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#1b2b45" text-anchor="middle">= |v₁, v₂| + |v₁, v₃|</text>
+<rect x="734" y="370" width="326" height="152" rx="12" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="897" y="422.48" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9c4a2f" text-anchor="middle">两列同时拆 → 4 项！</text>
+<text x="897" y="454.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9c4a2f" text-anchor="middle">|u₁+u₂, v₁+v₂| 含 2 个</text>
+<text x="897" y="485.84" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9c4a2f" text-anchor="middle">交叉项，≠ |u₁,v₁|+|u₂,v₂|</text>
+<rect x="36" y="574" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="589" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="615" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="615" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">两块蓝、沙平行四边形共底边 v₁，沿平行于 v₁ 的高直接相加，故 det(v₁,</text>
+<text x="146" y="649" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">v₂+v₃) = det(v₁, v₂) + det(v₁, v₃)。</text>
+</svg>

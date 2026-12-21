@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 774" width="1120" height="774" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="774" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 1.(5)　旋转矩阵 Aⁿ 的几何累加（以 α = π/6 = 30° 为例）</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#57534c" text-anchor="start">每左乘一次 A 就把列向量逆时针旋转 α：转 k 次再转 1 次，总转角必为 (k+1)α</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="570" height="504" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="40" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="78" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">①</text>
+<text x="110" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">单位圆上的逐次旋转（α = 30°）</text>
+<line x1="54" y1="180" x2="588" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="178.4" y1="224" x2="178.4" y2="584" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="321.5" y1="224" x2="321.5" y2="584" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="464.6" y1="224" x2="464.6" y2="584" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="114" y1="514" x2="529" y2="514" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="114" y1="314" x2="529" y2="314" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="114" y1="514" x2="537" y2="514" stroke="#1b2b45" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<text x="543" y="522" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b2b45" text-anchor="start">x</text>
+<line x1="321.5" y1="584" x2="321.5" y2="216" stroke="#1b2b45" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<text x="331.5" y="216" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b2b45" text-anchor="start">y</text>
+<line x1="178.4" y1="509" x2="178.4" y2="519" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="178.4" y="543" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">−1</text>
+<line x1="464.6" y1="509" x2="464.6" y2="519" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="464.6" y="543" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="middle">1</text>
+<line x1="316.5" y1="314" x2="326.5" y2="314" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="310.5" y="321.48" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#57534c" text-anchor="end">1</text>
+<polyline points="461.48,555.58 462.84,545.29 463.82,534.91 464.41,524.47 464.6,514 464.41,503.53 463.82,493.09 462.84,482.71 461.48,472.42 459.73,462.24 457.6,452.2 455.1,442.33 452.23,432.65 449.01,423.2 445.43,414 441.52,405.07 437.27,396.44 432.71,388.14 427.85,380.17 422.69,372.58 417.25,365.37 411.56,358.57 405.61,352.2 399.44,346.27 393.05,340.79 386.47,335.8 379.71,331.29 372.78,327.28 365.72,323.79 358.54,320.81 351.25,318.37 343.89,316.46 336.46,315.1 328.99,314.27 321.5,314 314.01,314.27 306.54,315.1 299.11,316.46 291.75,318.37 284.46,320.81 277.28,323.79 270.22,327.28 263.29,331.29 256.53,335.8 249.95,340.79 243.56,346.27 237.39,352.2 231.44,358.57 225.75,365.37 220.31,372.58 215.15,380.17 210.29,388.14 205.73,396.44 201.48,405.07 197.57,414 193.99,423.2 190.77,432.65 187.9,442.33 185.4,452.2 183.27,462.24 181.52,472.42 180.16,482.71 179.18,493.09 178.59,503.53 178.4,514 178.59,524.47 179.18,534.91 180.16,545.29 181.52,555.58" fill="none" stroke="#d8d0c1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<line x1="321.5" y1="514" x2="464.6" y2="514" stroke="#1b2b45" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<circle cx="464.6" cy="514" r="5.5" fill="#1b2b45" stroke="#fffdf9" stroke-width="2.5"/>
+<rect x="466.6" y="477.6" width="38.72" height="30.88" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="470.6" y="500" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2b45" text-anchor="start">e₁</text>
+<line x1="321.5" y1="514" x2="445.43" y2="414" stroke="#24527a" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<circle cx="445.43" cy="414" r="5.5" fill="#24527a" stroke="#fffdf9" stroke-width="2.5"/>
+<rect x="453.43" y="397.6" width="144.32" height="30.88" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="457.43" y="420" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#24527a" text-anchor="start">A e₁ (30°)</text>
+<line x1="321.5" y1="514" x2="393.05" y2="340.79" stroke="#46633a" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<circle cx="393.05" cy="340.79" r="5.5" fill="#46633a" stroke="#fffdf9" stroke-width="2.5"/>
+<rect x="401.05" y="310.39" width="169.28" height="30.88" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="405.05" y="332.79" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#46633a" text-anchor="start">A² e₁ (60°)</text>
+<line x1="321.5" y1="514" x2="321.5" y2="314" stroke="#9c4a2f" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+<circle cx="321.5" cy="314" r="5.5" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2.5"/>
+<rect x="331.5" y="279.6" width="169.28" height="30.88" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="335.5" y="302" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9c4a2f" text-anchor="start">A³ e₁ (90°)</text>
+<line x1="321.5" y1="514" x2="178.4" y2="514" stroke="#7d5a1e" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="7 4" marker-end="url(#arr-accent)"/>
+<rect x="78.08" y="474.45" width="184.64" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="170.4" y="496" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#7d5a1e" text-anchor="middle">A³ e₂ = (−1,0)</text>
+<polyline points="385.9,514 385.81,509.29 385.54,504.59 385.1,499.92 384.49,495.29 383.7,490.71 382.74,486.19 381.62,481.75 380.33,477.39 378.88,473.14 377.27,469" fill="none" stroke="#7d5a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="401.64" y="486" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="start">α</text>
+<rect x="628" y="122" width="456" height="504" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="650" y="136" width="40" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="670" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">②</text>
+<text x="702" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">归纳步与 n = 3 数值验算</text>
+<line x1="646" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="648" y="200" width="416" height="128" rx="12" fill="#e4eaf2" stroke="#24527a" stroke-width="2"/>
+<text x="856" y="242.44" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1b2b45" text-anchor="middle">几何直觉：Aᵏ⁺¹ = Aᵏ · A</text>
+<text x="856" y="271.48" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1b2b45" text-anchor="middle">两列是 e₁, e₂ 旋转 (k+1)α 后的像</text>
+<text x="856" y="300.52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1b2b45" text-anchor="middle">代数证明：逐元展开用和角公式</text>
+<text x="856" y="366" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#1b2b45" text-anchor="middle">α = π/6，n = 3 验算：</text>
+<text x="712" y="444" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#9c4a2f" text-anchor="end">A³ =</text>
+<text x="811" y="418.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">cos 90°</text>
+<text x="945" y="418.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">−sin 90°</text>
+<text x="811" y="466.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">sin 90°</text>
+<text x="945" y="466.16" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#1b2b45" text-anchor="middle">cos 90°</text>
+<path d="M 740 376 Q 726 434 740 492" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1016 376 Q 1030 434 1016 492" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="775" y="566" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="end">=</text>
+<rect x="882" y="518" width="64" height="36" rx="8" fill="#f6e7c8" stroke="none" stroke-width="0"/>
+<rect x="810" y="562" width="64" height="36" rx="8" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<text x="842" y="544.84" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<text x="914" y="544.84" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#1b2b45" text-anchor="middle">−1</text>
+<text x="842" y="588.84" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#1b2b45" text-anchor="middle">1</text>
+<text x="914" y="588.84" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="500" fill="#1b2b45" text-anchor="middle">0</text>
+<path d="M 802 504 Q 788 558 802 612" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 954 504 Q 968 558 954 612" fill="none" stroke="#1b2b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="644" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="659" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="685" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="685" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">Aⁿ 的第一列 (cos nα, sin nα)ᵀ 与第二列 (−sin nα, cos nα)ᵀ 正是标准基</text>
+<text x="146" y="719" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">e₁, e₂ 逆时针转 nα 后的像。</text>
+</svg>

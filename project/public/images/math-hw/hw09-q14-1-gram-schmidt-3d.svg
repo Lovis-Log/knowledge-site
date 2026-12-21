@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 714" width="1120" height="714" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="714" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="33" font-weight="700" fill="#1b2b45" text-anchor="start">题 14.(1)　三阶实对称阵正交对角化：重特征平面内的施密特正交化</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#57534c" text-anchor="start">不同特征值 λ=11 与 λ=2 自动正交；只需在 λ=2 的二维特征平面内把斜交基 {ξ₂, ξ₃} 掰成正交基 {β₂, β₃}</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="506" height="444" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="40" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="78" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">①</text>
+<text x="110" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">全局：λ=11 轴 ⊥ λ=2 平面</text>
+<line x1="54" y1="180" x2="524" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="282.46,334.93 152.92,419.94 293.54,443.87 423.08,358.86" fill="#e4eaf2" fill-opacity="0.45" stroke="#24527a" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="250.07" y1="356.18" x2="390.7" y2="380.12" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<line x1="317.61" y1="340.91" x2="188.08" y2="425.92" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<line x1="217.69" y1="377.43" x2="358.31" y2="401.37" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<line x1="352.77" y1="346.9" x2="223.23" y2="431.9" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<line x1="185.3" y1="398.68" x2="325.93" y2="422.62" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<line x1="387.92" y1="352.88" x2="258.39" y2="437.89" stroke="#24527a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+<line x1="288" y1="389.4" x2="288" y2="286" stroke="#9c4a2f" stroke-width="4.2" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+<polyline points="288,371.8 276.74,379.19 276.74,396.79" fill="none" stroke="#9c4a2f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="288,371.8 304.54,374.62 304.54,392.22" fill="none" stroke="#9c4a2f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="288" y1="389.4" x2="242.94" y2="418.97" stroke="#24527a" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<line x1="288" y1="389.4" x2="350.04" y2="399.96" stroke="#46633a" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<polyline points="277.3,396.42 293.02,399.1 303.72,392.08" fill="none" stroke="#46633a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="296" y="272.45" width="226.04" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="300" y="294" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#9c4a2f" text-anchor="start">η₁ = 1/3 (2,1,2)ᵀ</text>
+<rect x="296" y="302.15" width="140.72" height="27.52" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="300" y="322" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#9c4a2f" text-anchor="start">（λ₁ = 11）</text>
+<rect x="153.5" y="426.27" width="162.88" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="234.94" y="446.97" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#24527a" text-anchor="middle">η₂ ∥ (1,0,−1)</text>
+<rect x="356.04" y="383.26" width="162.88" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="360.04" y="403.96" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#46633a" text-anchor="start">η₃ ∥ (1,−4,1)</text>
+<text x="289" y="536" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#57534c" text-anchor="middle">自动正交：不同特征值无需施密特</text>
+<rect x="564" y="122" width="520" height="444" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="586" y="136" width="40" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="606" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">②</text>
+<text x="638" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#1b2b45" text-anchor="start">平面内施密特：减投影得 β₃ ⊥ β₂</text>
+<line x1="582" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="681.78" y1="206" x2="681.78" y2="510" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="796.22" y1="206" x2="796.22" y2="510" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="910.67" y1="206" x2="910.67" y2="510" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="1025.11" y1="206" x2="1025.11" y2="510" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="636" y1="469.47" x2="1048" y2="469.47" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="636" y1="368.13" x2="1048" y2="368.13" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="636" y1="266.8" x2="1048" y2="266.8" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="636" y1="469.47" x2="1056" y2="469.47" stroke="#1b2b45" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<text x="1062" y="477.47" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b2b45" text-anchor="start"></text>
+<line x1="796.22" y1="510" x2="796.22" y2="198" stroke="#1b2b45" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<text x="806.22" y="198" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b2b45" text-anchor="start"></text>
+<line x1="681.78" y1="464.47" x2="681.78" y2="474.47" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="681.78" y="495.47" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#57534c" text-anchor="middle">−1</text>
+<line x1="910.67" y1="464.47" x2="910.67" y2="474.47" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="910.67" y="495.47" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#57534c" text-anchor="middle">1</text>
+<line x1="1025.11" y1="464.47" x2="1025.11" y2="474.47" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="1025.11" y="495.47" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#57534c" text-anchor="middle">2</text>
+<line x1="791.22" y1="368.13" x2="801.22" y2="368.13" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="785.22" y="374.59" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#57534c" text-anchor="end">1</text>
+<line x1="791.22" y1="266.8" x2="801.22" y2="266.8" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="785.22" y="273.26" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#57534c" text-anchor="end">2</text>
+<line x1="715.31" y1="254.54" x2="715.31" y2="469.47" stroke="#57534c" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 4"/>
+<line x1="715.31" y1="254.54" x2="796.22" y2="254.54" stroke="#7d5a1e" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#arr-accent)"/>
+<line x1="796.22" y1="469.47" x2="958.05" y2="469.47" stroke="#24527a" stroke-width="4" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<line x1="796.22" y1="469.47" x2="715.31" y2="254.54" stroke="#9c4a2f" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+<line x1="796.22" y1="469.47" x2="715.31" y2="469.47" stroke="#7d5a1e" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-accent)"/>
+<line x1="796.22" y1="469.47" x2="796.22" y2="254.54" stroke="#46633a" stroke-width="4.2" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<polyline points="814.22,469.47 814.22,451.47 796.22,451.47" fill="none" stroke="#46633a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="903.43" y="422.58" width="117.48" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="962.17" y="444.13" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#24527a" text-anchor="middle">β₂ = ξ₂</text>
+<rect x="633.7" y="215.7" width="137.36" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="702.38" y="236.4" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#9c4a2f" text-anchor="middle">ξ₃（斜交）</text>
+<rect x="863.18" y="219.75" width="213.92" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="867.18" y="240.45" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#46633a" text-anchor="start">β₃ = (1/2,−2,1/2)</text>
+<rect x="647.42" y="482.89" width="132.8" height="26.4" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="713.82" y="421.89" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#7d5a1e" text-anchor="middle">投影 −½ β₂</text>
+<text x="824" y="540" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#1b2b45" text-anchor="middle">去分母取 (1,−4,1) 再单位化 ⇒ TᵀAT = diag(11,2,2)</text>
+<rect x="36" y="584" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="599" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="625" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="625" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">施密特正交化只在重特征值 λ=2 内部执行一次；所得单位基 (η₁, η₂, η₃) 排列</text>
+<text x="146" y="659" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">次序必须与 diag(11, 2, 2) 严格对应。</text>
+</svg>

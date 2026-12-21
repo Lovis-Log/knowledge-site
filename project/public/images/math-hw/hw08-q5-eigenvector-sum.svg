@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 714" width="1120" height="714" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="714" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="33" font-weight="700" fill="#1b2b45" text-anchor="start">题 5　为何不同特征值的特征向量之和 α₁ + α₂ 必不再是特征向量</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#57534c" text-anchor="start">各特征方向按不同倍率 λ₁ ≠ λ₂ 伸缩时，平行四边形对角线被“掰弯”偏离原射线；唯有 λ₁ = λ₂ 才共线</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="536" height="444" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="40" height="36" rx="10" fill="#f5e6df" stroke="none" stroke-width="0"/>
+<text x="78" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9c4a2f" text-anchor="middle">✗</text>
+<text x="110" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#1b2b45" text-anchor="start">λ₁ ≠ λ₂（例：λ₁=2，λ₂=0.5）：方向偏转</text>
+<line x1="54" y1="180" x2="554" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="119.92" y1="206" x2="119.92" y2="532" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="209.5" y1="206" x2="209.5" y2="532" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="299.08" y1="206" x2="299.08" y2="532" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="388.67" y1="206" x2="388.67" y2="532" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="478.25" y1="206" x2="478.25" y2="532" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="102" y1="512.82" x2="532" y2="512.82" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="102" y1="416.94" x2="532" y2="416.94" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="102" y1="321.06" x2="532" y2="321.06" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="102" y1="225.18" x2="532" y2="225.18" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="102" y1="512.82" x2="540" y2="512.82" stroke="#1b2b45" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<text x="546" y="520.82" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b2b45" text-anchor="start"></text>
+<line x1="119.92" y1="532" x2="119.92" y2="198" stroke="#1b2b45" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<text x="129.92" y="198" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b2b45" text-anchor="start"></text>
+<line x1="209.5" y1="507.82" x2="209.5" y2="517.82" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="209.5" y="539.82" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#57534c" text-anchor="middle">1</text>
+<line x1="299.08" y1="507.82" x2="299.08" y2="517.82" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="299.08" y="539.82" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#57534c" text-anchor="middle">2</text>
+<line x1="388.67" y1="507.82" x2="388.67" y2="517.82" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="388.67" y="539.82" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#57534c" text-anchor="middle">3</text>
+<line x1="478.25" y1="507.82" x2="478.25" y2="517.82" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="478.25" y="539.82" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#57534c" text-anchor="middle">4</text>
+<line x1="114.92" y1="416.94" x2="124.92" y2="416.94" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="108.92" y="423.74" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#57534c" text-anchor="end">1</text>
+<line x1="114.92" y1="321.06" x2="124.92" y2="321.06" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="108.92" y="327.86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#57534c" text-anchor="end">2</text>
+<line x1="114.92" y1="225.18" x2="124.92" y2="225.18" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="108.92" y="231.98" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#57534c" text-anchor="end">3</text>
+<line x1="119.92" y1="512.82" x2="392.7" y2="248.67" stroke="#1b2b45" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polygon points="119.92,512.82 272.21,484.06 308.04,330.65 155.75,359.41" fill="#e4eaf2" fill-opacity="0.4" stroke="#c9d5e6" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="119.92,512.82 424.5,455.29 442.42,378.59 137.83,436.12" fill="#f5e6df" fill-opacity="0.35" stroke="#9c4a2f" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<line x1="119.92" y1="512.82" x2="272.21" y2="484.06" stroke="#24527a" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<line x1="119.92" y1="512.82" x2="155.75" y2="359.41" stroke="#46633a" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<line x1="119.92" y1="512.82" x2="308.04" y2="330.65" stroke="#1b2b45" stroke-width="4" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<line x1="119.92" y1="512.82" x2="424.5" y2="455.29" stroke="#24527a" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#arr-blue)"/>
+<line x1="119.92" y1="512.82" x2="137.83" y2="436.12" stroke="#46633a" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#arr-olive)"/>
+<line x1="119.92" y1="512.82" x2="442.42" y2="378.59" stroke="#9c4a2f" stroke-width="4.2" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+<rect x="259.25" y="489.36" width="47.56" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="263.25" y="510.91" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#24527a" text-anchor="start">α₁</text>
+<rect x="121.29" y="323.48" width="47.56" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="125.29" y="345.03" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#46633a" text-anchor="start">α₂</text>
+<rect x="290.6" y="274.69" width="104.96" height="30.88" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="294.6" y="297.09" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2b45" text-anchor="start">α₁+α₂</text>
+<rect x="433.94" y="458.56" width="59.04" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="437.94" y="479.26" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#24527a" text-anchor="start">2α₁</text>
+<rect x="398.1" y="319.75" width="139.52" height="30.88" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="402.1" y="342.15" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9c4a2f" text-anchor="start">A(α₁+α₂)</text>
+<rect x="332.3" y="234.31" width="175.44" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="420.02" y="255.86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#9c4a2f" text-anchor="middle">不在原射线上！</text>
+<rect x="594" y="122" width="490" height="444" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="616" y="136" width="40" height="36" rx="10" fill="#e7eee2" stroke="none" stroke-width="0"/>
+<text x="636" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#46633a" text-anchor="middle">✓</text>
+<text x="668" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#1b2b45" text-anchor="start">对照 λ₁ = λ₂（例：1.5）：仍共线</text>
+<line x1="612" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="676.38" y1="206" x2="676.38" y2="532" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="768.29" y1="206" x2="768.29" y2="532" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="860.19" y1="206" x2="860.19" y2="532" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="952.1" y1="206" x2="952.1" y2="532" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="658" y1="513.89" x2="1044" y2="513.89" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="658" y1="423.33" x2="1044" y2="423.33" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="658" y1="332.78" x2="1044" y2="332.78" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="658" y1="242.22" x2="1044" y2="242.22" stroke="#e7e1d6" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="658" y1="513.89" x2="1052" y2="513.89" stroke="#1b2b45" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<text x="1058" y="521.89" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b2b45" text-anchor="start"></text>
+<line x1="676.38" y1="532" x2="676.38" y2="198" stroke="#1b2b45" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<text x="686.38" y="198" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b2b45" text-anchor="start"></text>
+<line x1="768.29" y1="508.89" x2="768.29" y2="518.89" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="768.29" y="540.89" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#57534c" text-anchor="middle">1</text>
+<line x1="860.19" y1="508.89" x2="860.19" y2="518.89" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="860.19" y="540.89" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#57534c" text-anchor="middle">2</text>
+<line x1="952.1" y1="508.89" x2="952.1" y2="518.89" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="952.1" y="540.89" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#57534c" text-anchor="middle">3</text>
+<line x1="671.38" y1="423.33" x2="681.38" y2="423.33" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="665.38" y="430.13" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#57534c" text-anchor="end">1</text>
+<line x1="671.38" y1="332.78" x2="681.38" y2="332.78" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="665.38" y="339.58" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#57534c" text-anchor="end">2</text>
+<line x1="671.38" y1="242.22" x2="681.38" y2="242.22" stroke="#1b2b45" stroke-width="2" stroke-linecap="round"/>
+<text x="665.38" y="249.02" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#57534c" text-anchor="end">3</text>
+<line x1="676.38" y1="513.89" x2="988.86" y2="236.79" stroke="#46633a" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polygon points="676.38,513.89 823.43,486.72 860.19,350.89 713.14,378.06" fill="#e4eaf2" fill-opacity="0.4" stroke="#c9d5e6" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="676.38" y1="513.89" x2="823.43" y2="486.72" stroke="#24527a" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<line x1="676.38" y1="513.89" x2="713.14" y2="378.06" stroke="#46633a" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<line x1="676.38" y1="513.89" x2="952.1" y2="269.39" stroke="#46633a" stroke-width="4.2" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<line x1="676.38" y1="513.89" x2="860.19" y2="350.89" stroke="#1b2b45" stroke-width="4" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<rect x="847" y="361.03" width="100.92" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="851" y="382.58" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#1b2b45" text-anchor="start">α₁+α₂</text>
+<rect x="781.92" y="219.71" width="285.2" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="924.52" y="240.41" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#46633a" text-anchor="middle">A(α₁+α₂) = λ(α₁+α₂)</text>
+<rect x="819.81" y="443.38" width="191.04" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="915.33" y="464.08" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#46633a" text-anchor="middle">等比缩放保持共线</text>
+<rect x="36" y="584" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="599" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="625" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="625" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">代数证明：若 A(α₁+α₂) = μ(α₁+α₂)，移项得 (λ₁−μ)α₁ + (λ₂−μ)α₂ =</text>
+<text x="146" y="659" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">0，由 α₁, α₂ 线性无关逼出 λ₁ = μ = λ₂，矛盾。</text>
+</svg>

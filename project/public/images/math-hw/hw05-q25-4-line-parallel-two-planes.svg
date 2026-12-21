@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 694" width="1120" height="694" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="694" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 25.(4)　平行于两已知平面的直线方向：s = n₁ × n₂</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#57534c" text-anchor="start">直线同时平行于 π₁、π₂ ⇔ 方向向量 s 同时垂直于两法向量 n₁, n₂（即平行于两平面交线）</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="610" height="434" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="53.68" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="84.84" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">3D</text>
+<text x="123.68" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">空间几何：两平面交线方向平移过 P₀</text>
+<line x1="54" y1="180" x2="628" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="254.9,256.9 579.9,311.9 405.1,403.1 80.1,348.1" fill="#e4eaf2" fill-opacity="0.42" stroke="#24527a" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="170.66,393.26 469.66,443.86 489.34,266.74 190.34,216.14" fill="#f6e7c8" fill-opacity="0.42" stroke="#7d5a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="115.5" y1="293.7" x2="544.5" y2="366.3" stroke="#1b2b45" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="8 5"/>
+<line x1="330" y1="330" x2="342.6" y2="216.6" stroke="#24527a" stroke-width="3.8" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<line x1="330" y1="330" x2="226.96" y2="383.76" stroke="#9c4a2f" stroke-width="3.8" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+<line x1="216" y1="477.69" x2="456" y2="518.31" stroke="#9c4a2f" stroke-width="3.4" stroke-linecap="round"/>
+<line x1="336" y1="498" x2="436" y2="514.92" stroke="#9c4a2f" stroke-width="4" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+<circle cx="336" cy="498" r="7" fill="#fffdf9" stroke="#9c4a2f" stroke-width="3.2"/>
+<circle cx="336" cy="498" r="4" fill="#9c4a2f" stroke="none" stroke-width="0"/>
+<rect x="464" y="488.45" width="114.72" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="468" y="510" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#9c4a2f" text-anchor="start">P₀(3,1,2)</text>
+<rect x="60" y="513.3" width="244.72" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="64" y="534" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#9c4a2f" text-anchor="start">s = n₁×n₂ = (−2,1,1)</text>
+<rect x="350.6" y="197.9" width="120.64" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="354.6" y="218.6" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#24527a" text-anchor="start">n₁=(1,1,1)</text>
+<rect x="83.36" y="369.06" width="135.6" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="214.96" y="389.76" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#9c4a2f" text-anchor="end">n₂=(0,1,−1)</text>
+<rect x="60" y="367.9" width="52.72" height="33.12" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="64.0" y="425.0" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#24527a" text-anchor="start">π₁</text>
+<rect x="516" y="219.9" width="52.72" height="33.12" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="520" y="244" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#7d5a1e" text-anchor="start">π₂</text>
+<rect x="668" y="122" width="416" height="434" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="690" y="136" width="46.96" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="713.48" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">式</text>
+<text x="748.96" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#1b2b45" text-anchor="start">叉积定方向与对称式方程</text>
+<line x1="686" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="692" y="206" width="368" height="84" rx="12" fill="#e4eaf2" stroke="#24527a" stroke-width="2"/>
+<text x="876" y="240.64" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1b2b45" text-anchor="middle">n₁ = (1, 1, 1)，n₂ = (0, 1, −1)</text>
+<text x="876" y="271" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1b2b45" text-anchor="middle">s ⊥ n₁ 且 s ⊥ n₂</text>
+<rect x="692" y="308" width="368" height="76" rx="12" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="876" y="354.5" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#9c4a2f" text-anchor="middle">s = n₁ × n₂ = (−2, 1, 1)</text>
+<rect x="692" y="402" width="368" height="122" rx="12" fill="#e7eee2" stroke="#46633a" stroke-width="2"/>
+<text x="876" y="438" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="middle">过 P₀(3, 1, 2) 的对称式：</text>
+<text x="760" y="478" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2b45" text-anchor="middle">x−3</text>
+<line x1="730" y1="486" x2="790" y2="486" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round"/>
+<text x="760" y="514" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">−2</text>
+<text x="856" y="478" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2b45" text-anchor="middle">y−1</text>
+<line x1="826" y1="486" x2="886" y2="486" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round"/>
+<text x="856" y="514" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">1</text>
+<text x="952" y="478" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2b45" text-anchor="middle">z−2</text>
+<line x1="922" y1="486" x2="982" y2="486" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round"/>
+<text x="952" y="514" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">1</text>
+<text x="808" y="496" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#1b2b45" text-anchor="middle">=</text>
+<text x="904" y="496" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#1b2b45" text-anchor="middle">=</text>
+<rect x="36" y="564" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="579" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="605" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="605" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">验证内积：s·n₁ = −2+1+1 = 0，s·n₂ = 0+1−1 = 0；直线与两平面交线严格平</text>
+<text x="146" y="639" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">行且经过指定点 P₀。</text>
+</svg>

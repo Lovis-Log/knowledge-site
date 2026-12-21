@@ -50,6 +50,10 @@ $$
    \cos\langle\vec a,\vec b\rangle=\frac{\vec a\cdot\vec b}{|\vec a|\,|\vec b|}.
    $$
 
+![内积的几何意义：作功、投影与为何不能消去](/images/math-la2/11-dot-product-work-proj.svg)
+
+*图：a·b = |a||b|cos θ = a₁b₁+a₂b₂+a₃b₃；内积相等只保证投影相同，不保证向量相等。*
+
 ### 内积的性质
 
 对任意向量 $\vec a,\vec b,\vec c$ 和实数 $\lambda$：
@@ -100,6 +104,10 @@ $$
 4. $\vec i\times\vec j=\vec k$，$\vec j\times\vec k=\vec i$，$\vec k\times\vec i=\vec j$。
 
 第 3 条对共线向量也成立：$\theta=0$ 或 $\pi$ 时 $\sin\theta=0$，外积为零向量。
+
+![外积的几何意义：面积法向量、右手系与反交换律](/images/math-la2/11-cross-product-geometry.svg)
+
+*图：a × b 垂直于 a 与 b 所定平面，模长等于平行四边形面积；交换次序向量反向。*
 
 ### 外积的性质
 
@@ -184,6 +192,10 @@ $$
 
 **为什么这样算**：$\triangle ABC$ 的两边 $\overrightarrow{CA},\overrightarrow{CB}$ 张成一个平行四边形，其面积为 $|\vec a\times\vec b|$，三角形面积正好是它的一半。选从同一点出发的两边很关键；若取 $\overrightarrow{AB}$ 与 $\overrightarrow{AC}$，同样可以，但两条边必须共起点，否则叉积不表示该三角形的面积。
 
+![例题核算：用同起点外积求 △ABC 的面积](/images/math-la2/11-triangle-area-example.svg)
+
+*图：A(1,2,3)、B(3,4,5)、C(2,4,7)：先从公共起点 C 构造 CA 与 CB，面积取平行四边形的一半。*
+
 ## 三个向量的混合积
 
 ### 定义与几何意义
@@ -236,6 +248,10 @@ $$
 但交换任意两个向量会变号，例如 $(\vec b,\vec a,\vec c)=-(\vec a,\vec b,\vec c)$。
 
 > **补充证明**：把混合积写成行列式 $(\vec a,\vec b,\vec c)=\begin{vmatrix}a_1&a_2&a_3\\ b_1&b_2&b_3\\ c_1&c_2&c_3\end{vmatrix}$。轮换 $(\vec a,\vec b,\vec c)\to(\vec b,\vec c,\vec a)$ 相当于对三行作一个 $3$-轮换，而 $3$-轮换可分解为两次对换、是偶置换，故行列式不变；交换任意两行是一次对换、是奇置换，故行列式变号。这就是“轮换不变、对换变号”的由来。
+
+![混合积 (a, b, c) = (a × b)·c：体积与四点共面](/images/math-la2/11-mixed-product-volume.svg)
+
+*图：绝对值是平行六面体体积；体积压扁为零 ⇔ 三向量共面（四点须先化成同起点三向量）。*
 
 ### 例：求平行六面体体积
 

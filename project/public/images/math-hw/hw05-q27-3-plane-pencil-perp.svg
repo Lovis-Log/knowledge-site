@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 694" width="1120" height="694" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="694" fill="#fbf9f5" rx="0"/>
+<text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 27.(3)　过已知直线的平面束：用垂直条件锁定 λ = 1/3</text>
+<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#57534c" text-anchor="start">绕交线 l 旋转的整族平面 (x+3y−z) + λ(x−y+z+1) = 0 中，挑出与 π₃ 垂直的唯一一张</text>
+<line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="122" width="604" height="434" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="58" y="136" width="53.68" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="84.84" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">3D</text>
+<text x="123.68" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">绕直线 l 旋转的平面束（三维示意）</text>
+<line x1="54" y1="180" x2="622" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="270,382 550,462 410,522 130,442" fill="#faf4e9" fill-opacity="0.62" stroke="#7d5a1e" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="160,402 384,458 468,278 244,222" fill="#e4eaf2" fill-opacity="0.45" stroke="#c9d5e6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="248,398 472,454 380,282 156,226" fill="#e4eaf2" fill-opacity="0.45" stroke="#c9d5e6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="202,416 426,472 426,264 202,208" fill="#e7eee2" fill-opacity="0.62" stroke="#46633a" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="258" y1="430" x2="258" y2="222" stroke="#46633a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.28"/>
+<line x1="314" y1="444" x2="314" y2="236" stroke="#46633a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.28"/>
+<line x1="370" y1="458" x2="370" y2="250" stroke="#46633a" stroke-width="1" stroke-linecap="round" stroke-opacity="0.28"/>
+<line x1="114.64" y1="290.16" x2="513.36" y2="389.84" stroke="#1b2b45" stroke-width="3.8" stroke-linecap="round"/>
+<circle cx="314" cy="340" r="5.5" fill="#fffdf9" stroke="#1b2b45" stroke-width="3.2"/>
+<circle cx="314" cy="340" r="2.5" fill="#1b2b45" stroke="none" stroke-width="0"/>
+<line x1="314" y1="340" x2="434" y2="340" stroke="#46633a" stroke-width="3.8" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+<rect x="436" y="308.45" width="62.28" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="440" y="330" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#46633a" text-anchor="start">n(λ)</text>
+<line x1="478" y1="470" x2="478" y2="358" stroke="#9c4a2f" stroke-width="3.8" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+<circle cx="478" cy="470" r="5.5" fill="#fffdf9" stroke="#9c4a2f" stroke-width="3.2"/>
+<circle cx="478" cy="470" r="2.5" fill="#9c4a2f" stroke="none" stroke-width="0"/>
+<rect x="486" y="355.3" width="120.64" height="28.64" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="490" y="376" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#9c4a2f" text-anchor="start">n₃=(1,0,2)</text>
+<rect x="58" y="206.45" width="245.36" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="62" y="228" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#46633a" text-anchor="start">选中 π*（λ = 1/3）</text>
+<rect x="60" y="498.45" width="151.52" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="64" y="520" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#7d5a1e" text-anchor="start">已知平面 π₃</text>
+<line x1="214" y1="512" x2="268" y2="476" stroke="#7d5a1e" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 3"/>
+<rect x="60" y="270.45" width="72.4" height="29.76" rx="6" fill="#fffdf9" fill-opacity="0.92"/>
+<text x="64" y="292" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#1b2b45" text-anchor="start">交线 l</text>
+<rect x="662" y="122" width="422" height="434" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="684" y="136" width="46.96" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="707.48" y="162" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">式</text>
+<text x="742.96" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">平面束一步求解</text>
+<line x1="680" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="684" y="206" width="378" height="88" rx="12" fill="#e4eaf2" stroke="#24527a" stroke-width="2"/>
+<text x="873" y="242.64" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1b2b45" text-anchor="middle">平面束：π₁ + λ π₂ = 0</text>
+<text x="873" y="273" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1b2b45" text-anchor="middle">n(λ) = (1+λ, 3−λ, −1+λ)</text>
+<rect x="684" y="312" width="378" height="92" rx="12" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2"/>
+<text x="873" y="350.32" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9c4a2f" text-anchor="middle">垂直条件：n(λ) · (1, 0, 2) = 0</text>
+<text x="873" y="382" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9c4a2f" text-anchor="middle">3λ − 1 = 0  ⇒  λ = 1/3</text>
+<rect x="684" y="422" width="378" height="104" rx="12" fill="#e7eee2" stroke="#46633a" stroke-width="2"/>
+<text x="873" y="465.68" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#46633a" text-anchor="middle">代回整理得：</text>
+<text x="873" y="500" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#46633a" text-anchor="middle">4x + 8y − 2z + 1 = 0</text>
+<rect x="36" y="564" width="1048" height="94" rx="14" fill="#faf4e9" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="579" width="76" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
+<text x="90" y="605" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7d5a1e" text-anchor="middle">要点</text>
+<text x="146" y="605" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">易错提醒：单参数平面束 π₁+λπ₂=0 漏掉了 π₂ 本身；本题解出有限值 λ=1/3</text>
+<text x="146" y="639" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1b2b45" text-anchor="start">，且 n=(4,8,−2) 满足 n·n₃=0。</text>
+</svg>
