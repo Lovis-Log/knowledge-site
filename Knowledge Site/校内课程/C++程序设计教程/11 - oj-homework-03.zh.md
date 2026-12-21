@@ -2,7 +2,7 @@
 slug: "11-oj-homework-03"
 title: "第三次作业（函数、递推与搜索）"
 summary: "函数、递推、组合数、搜索与字典序。"
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-21"
 content_type: "reference"
 group: "homework"
 displayNumber: "06"
@@ -11,8 +11,6 @@ sources:
     title: "本组作业原件"
     url: "https://drive.google.com/drive/folders/1IxOINXTMFDM_CtI5aqu5UYuMuAXhxbj8"
 ---
-
-**来源**　课后作业
 
 A–J 共 10 题。
 
@@ -54,40 +52,31 @@ A–J 共 10 题。
 
 ```cpp
 #include <iostream>
-using namespace std;
 #include <cmath>
+using namespace std;
 
 inline double sh(double t) {
-    return (exp(t)-exp(-t))/2;
+    return (exp(t) - exp(-t)) / 2;
 }
 
 int main() {
     double x;
-    while(cin>>x) {
+
+    while (cin >> x) {
         double y;
-        y=sh(1+sh(x))/(sh(2*x)+sh(3*x));
-        cout<<y<<endl;
+        y = sh(1 + sh(x)) / (sh(2 * x) + sh(3 * x));
+        cout << y << endl;
     }
 }
 ```
 
 **解析**
 
-题目直接给出了函数式，输入 `x` 后逐组代入即可；没有跨组状态，所以把双曲正弦 `sh` 单独写成 `inline` 函数，主程序循环读入并计算。
+题目给出显式解析式且各组测试相互独立，把双曲正弦单独封装成函数 `sh`，主程序循环读入 `x` 后直接代入即可。加上 `inline` 只是建议编译器内联展开，不会改变计算精度或行为。
 
-**步骤**　`sh(t)` 按定义用 `(exp(t) - exp(-t)) / 2` 计算。`main` 用 `while (cin >> x)` 处理多组输入：先算 `sh(x)`，把 `1 + sh(x)` 作为分子的自变量传给 `sh`；分母是 `sh(2 * x) + sh(3 * x)`；最后 `cout << y` 按默认浮点格式输出（通常为 6 位有效数字）。
+编写表达式时要看清嵌套层级：分子是先算出 $\mathrm{sh}(x)$，加 $1$ 后再整体送入 `sh`；分母则是两个函数值相加，而不是把 $2x$ 与 $3x$ 合并后再求一次双曲正弦。输出沿用默认浮点格式（通常保留 6 位有效数字），输入 $0.5$ 时输出约 `0.659523`。
 
-`inline` 只是建议编译器内联展开，不改变计算结果。
-
-**边界**　`x = 0.5` 时程序输出约 `0.659523`。`x = 0` 时分子为 `sh(1) > 0`，分母 `sh(0) + sh(0) = 0`，输出 `inf`。
-
-分母只在 `x = 0` 处为零：`sh` 是奇函数且严格递增，`sh(2x) + sh(3x) = 0` 等价于 `sh(2x) = sh(-3x)`，从而 `2x = -3x`，即 `x = 0`。
-
-**易错点**　公式的括号和自变量不能拆错：分子是 `sh(1 + sh(x))`，不是 `sh(1) + sh(x)`；分母是 `sh(2*x) + sh(3*x)`，不是 `sh(2*x + 3*x)`。
-
-浮点溢出的临界值比想象中低：`sh(x) ≈ e^x / 2`，`x = 8` 时 `1 + sh(8) ≈ 1491`，`exp(1491)` 已超过 `double` 上限，分子变为 `inf` 且分母仍有限，输出 `inf`；`x = 300` 时分母中的 `sh(900)` 也溢出，`inf / inf` 得到 `nan`；负数侧 `x = -8` 输出 `inf`，`x = -300` 输出 `nan`。
-
-若题目要求固定小数位数，需要在 `cout` 上另行设置格式。
+需要留意两类数值边界。一是分母零点：由于 $\mathrm{sh}$ 是严格递增的奇函数，$\mathrm{sh}(2x) + \mathrm{sh}(3x) = 0$ 仅在 $x = 0$ 处成立，此时分子为 $\mathrm{sh}(1) > 0$，除法得到 `inf`。二是指数溢出：分子嵌套了两层指数，增长极快，到 $x = 8$ 时 $1 + \mathrm{sh}(8) \approx 1491$，$e^{1491}$ 已超出 `double` 上限，结果为 `inf`；当 $|x|$ 大到 $300$ 时分母也同时溢出，出现 `inf / inf` 即 `nan`。
 
 ## B
 
@@ -131,55 +120,55 @@ int main() {
 
 ```cpp
 #include <iostream>
-using namespace std;
 #include <iomanip>
-#include<climits>
+#include <climits>
+using namespace std;
 
-long long sum1(int m) {       //防止在加的过程中溢出，直接定义long long
-    long long sum=0;          //sum要定义在for循环之外，加法一定要初始化sum为0！！！
-    for (int i=1;i<=m;i++) {
-        sum+=(long long)i;
+long long sum1(int m) {        // 防止在加的过程中溢出，直接定义 long long
+    long long sum = 0;         // sum 要定义在 for 循环之外，加法一定要初始化 sum 为 0！！！
+    for (int i = 1; i <= m; i++) {
+        sum += (long long)i;
     }
-        return sum;        //return放在for循环之外
+    return sum;                // return 放在 for 循环之外
 }
 
 long long sum3(int n) {
-    long long sum=0;
-    for(int i=1;i<=n;i++) {
-        sum+=(long long)i*i*i;         //3个 int 相乘，结果还是 int，不会自动变成 long long。过程中可能溢出
+    long long sum = 0;
+    for (int i = 1; i <= n; i++) {
+        sum += (long long)i * i * i;    // 3 个 int 相乘，结果还是 int，不会自动变成 long long，过程中可能溢出
     }
-        return sum;
+    return sum;
 }
 
 long long sum5(int p) {
-     long long sum=0;
-    for(int long long i=1;i<=p;i++) {
-        sum+=(long long)i*i*i*i*i;
+    long long sum = 0;
+    for (int long long i = 1; i <= p; i++) {
+        sum += (long long)i * i * i * i * i;
     }
-        return sum;
+    return sum;
 }
 
 int main() {
-    int a,b,c;
-    while(cin>>a>>b>>c) {
-        long long x,y,z,s;
-        double res;
-        x=sum1(a);
-        y=sum3(b);
-        z=sum5(c);
-        s=x+y;
+    int a, b, c;
 
-        if (x>INT_MAX || y>INT_MAX || z>INT_MAX|| s>INT_MAX) {   //一次性枚举出所有溢出情况，使代码更简洁
+    while (cin >> a >> b >> c) {
+        long long x, y, z, s;
+        double res;
+
+        x = sum1(a);
+        y = sum3(b);
+        z = sum5(c);
+        s = x + y;
+
+        if (x > INT_MAX || y > INT_MAX || z > INT_MAX || s > INT_MAX) {    // 一次性枚举出所有溢出情况，使代码更简洁
             cout << "Overflow" << endl;
             continue;
         }
-            res=(double)s/z;    //s and t都是int，会先做整数除法，所以需要做类型转换
 
-        cout<<fixed<<setprecision(4)<<res<<endl;
+        res = (double)s / z;    // s 和 z 都是整型，直接相除会先做整数除法，所以需要做类型转换
+        cout << fixed << setprecision(4) << res << endl;
     }
 }
-
-
 
 /*
 #include <iostream>
@@ -251,28 +240,20 @@ int main() {
 
 **解析**
 
-公式由三个非负和式组成。代码把 `Σi`、`Σi³`、`Σi⁵` 分别封装成 `sum1`、`sum3`、`sum5`，用 `long long` 累加以尽量推迟溢出，最后再用 `INT_MAX` 判断结果是否超出 `int` 范围。
+核心难点在于**溢出判断不能等 `int` 真的溢出后再测**——有符号 `int` 溢出后结果未定义，无法可靠检测。因此程序先把三段求和拆成 `sum1`、`sum3`、`sum5`，全部升格为 `long long` 计算，再与 `INT_MAX` 比较。
 
-**步骤**　三个函数和主流程如下：
+在 `sum3` 与 `sum5` 里，必须在乘法发生之前就把第一个因子强转为 `long long`，让整串连乘都在 64 位下完成；否则几个 `int` 相乘会先在 32 位里截断溢出。相除时同理，先把分子 `s` 转为 `double` 再除以 `z`，避免整数除法直接丢弃小数部分。
 
-- `sum1(m)` 累加 `(long long)i`；`sum3(n)` 累加 `(long long)i * i * i`；`sum5(p)` 累加 `(long long)i * i * i * i * i`。先把 `i` 转成 `long long`，后面的乘法才会按 `long long` 计算。
-- `main` 在 `while (cin >> a >> b >> c)` 中计算 `x = sum1(a)`、`y = sum3(b)`、`z = sum5(c)`、`s = x + y`。
-- 如果 `x`、`y`、`z`、`s` 中任何一个大于 `INT_MAX`，输出 `Overflow` 并 `continue` 处理下一组。
-- 否则用 `(double)s / z` 做浮点除法，再以 `fixed << setprecision(4)` 输出四位小数。
+| 样例输入 | `x`（一次和） | `y`（立方和） | `s = x + y` | `z`（五次和） | 输出 |
+| --- | --- | --- | --- | --- | --- |
+| `1 2 3` | $1$ | $9$ | $10$ | $276$ | `0.0362` |
+| `2 3 4` | $3$ | $36$ | $39$ | $1300$ | `0.0300` |
+| `65535 19 1` | $2147450880$ | $36100$ | $2147486980 > \text{INT\_MAX}$ | $1$ | `Overflow` |
+| `1 200 300` | $1$ | $404010000$ | $404010001$ | 远超 $\text{INT\_MAX}$ | `Overflow` |
 
-**边界**　`1 2 3`：`x = 1`，`y = 1 + 8 = 9`，`z = 1 + 32 + 243 = 276`，`10 / 276 ≈ 0.036231`，输出 `0.0362`。
+第三行是一组容易忽略的边界：`x` 与 `y` 各自都没超过 `INT_MAX`，但相加后的 `s` 越界了，正是靠把 `s > INT_MAX` 一并纳入判定才拦住错误。若 `p = 0`，分母 `z` 为 $0$ 且不触发溢出，浮点除零会输出 `inf` 或 `nan`。
 
-`2 3 4`：`x = 3`，`y = 36`，`z = 1300`，输出 `0.0300`。`1 200 300`：`z = sum5(300)` 远大于 `INT_MAX`，输出 `Overflow`。
-
-`65535 19 1`：`x = 2147450880`、`y = 36100`、`z = 1` 各自都不超过 `INT_MAX`，但 `s = 2147486980 > INT_MAX`，正是靠 `s > INT_MAX` 这一项才判出 `Overflow`。
-
-`p = 0` 时 `z = 0`，不触发溢出判断，`(double)s / z` 输出 `inf`（若 `s` 也为 0，则 `0 / 0` 得到 `nan`）。
-
-**易错点**　`(double)s / z` 的类型转换不能省，否则 `s / z` 会做整数除法，小数部分直接丢失。`long long` 也会溢出：代码在三个函数都算完才检查，若 `p` 很大导致 `sum5(p)` 超过 `long long` 上限，会在判断之前发生有符号溢出并回绕；由于每一项非负，可以在累加时就检查并提前返回 `Overflow`，检查某次乘法可用 `power > LLONG_MAX / i`。
-
-`sum5` 中 `for (int long long i = 1; ...)` 与 `long long i` 等价，但类型说明符顺序不常见，写成 `long long i` 更清楚。
-
-`while (cin >> ...)` 负责多组输入到文件结束。
+主程序是把三个函数全部算完再统一检查；如果输入极大的 `p`，`sum5` 内部连 `long long` 也会在检查前溢出回绕。下方注释里的写法改成了「每累加一项就判一次 `> INT_MAX` 并立刻 `break`」，对大输入更稳妥。另外 `sum5` 中的 `int long long` 虽合法，习惯上直接写 `long long` 更清晰。
 
 ## C
 
@@ -419,8 +400,9 @@ int main() {
         cout << "Start now? (Y or N)" << endl;
         cin >> start;
 
-        if (start == 'N' || start == 'n')
+        if (start == 'N' || start == 'n') {
             continue;
+        }
 
         cout << "Please enter difficulty (1 or 2):" << endl;
         cin >> difficulty;
@@ -433,23 +415,19 @@ int main() {
         cout << "Please enter type of operation (+, -, *, /):" << endl;
         cin >> op;
 
-        while (op != '+' && op != '-' &&
-               op != '*' && op != '/') {
+        while (op != '+' && op != '-' && op != '*' && op != '/') {
             cout << "Input error, please re-enter!" << endl;
             cin >> op;
         }
 
         for (int i = 1; i <= 10; i++) {
-
             while (true) {
-
                 // 生成第一个符合难度的随机数
                 do {
                     r = (25173 * r + 13849) % 65536;
                 } while ((difficulty == 1 && r > 9) ||
                          (difficulty == 2 && r < 10) ||
                          (difficulty == 2 && r > 99));
-
                 a = r;
 
                 // 生成第二个符合难度的随机数
@@ -458,25 +436,21 @@ int main() {
                 } while ((difficulty == 1 && r > 9) ||
                          (difficulty == 2 && r < 10) ||
                          (difficulty == 2 && r > 99));
-
                 b = r;
 
                 if (op == '+') {
                     answer = a + b;
-                }
-                else if (op == '-') {
-                    if (a <= b)
+                } else if (op == '-') {
+                    if (a <= b) {
                         continue;
-
+                    }
                     answer = a - b;
-                }
-                else if (op == '*') {
+                } else if (op == '*') {
                     answer = a * b;
-                }
-                else {
-                    if (b == 0 || a % b != 0)
+                } else {
+                    if (b == 0 || a % b != 0) {
                         continue;
-
+                    }
                     answer = a / b;
                 }
 
@@ -489,8 +463,7 @@ int main() {
             if (input == answer) {
                 cout << "You're right, get 10 points." << endl;
                 score += 10;
-            }
-            else {
+            } else {
                 cout << "answer incorrectly." << endl;
             }
         }
@@ -504,32 +477,24 @@ int main() {
 
 **解析**
 
-用线性同余公式产生伪随机数，按输入难度筛出操作数，并保证减法结果非负、除法整除且除数不为 0；随机状态 `r` 由所有题、所有轮共用，持续递推不重置。
+程序把线性同余发生器的状态变量 `r` 放在所有循环之外，确保多道题和多轮练习共用同一条伪随机序列而不重置。每轮先校验是否开始（`N` 直接跳过本轮且不输出成绩），再通过两个 `while` 拦截非法的难度和运算符，最后出 10 道题。
 
-**步骤**　流程如下：
+![线性同余随机数与两层循环控制流](/images/cpp-oj11/oj11-c-lcg-loop.webp)
 
-- `r` 定义在所有循环之外，初值 0。每取一个操作数，先执行 `r = (25173 * r + 13849) % 65536`，再用 `do...while` 反复生成，直到 `r` 落在难度范围：难度 1 要求 `r <= 9`，难度 2 要求 `10 <= r <= 99`（代码用 `r < 10` 和 `r > 99` 排除范围外的值）。
-- 每轮先输出 `Start now? (Y or N)` 并读入 `start`，若是 `N` 或 `n` 就 `continue` 跳过本轮；否则依次读入难度和运算符，不合法时输出 `Input error, please re-enter!` 并重新读入，直到合法。
-- 共 10 题，每题先取 `a` 再取 `b`，然后按运算符检查合法性并计算 `answer`：
+每道题内部嵌套了一层 `while (true)`，用来做「抽数 + 合法性拒收重抽」：先用两个 `do...while` 依次筛出落入指定位数区间的 `a` 与 `b`，再按运算符检验条件。
 
-| 运算符 | 合法条件 | `answer` |
-| --- | --- | --- |
-| `+` | 无条件 | `a + b` |
-| `-` | `a > b` | `a - b` |
-| `*` | 无条件 | `a * b` |
-| `/` | `b != 0 && a % b == 0` | `a / b` |
+| 运算符 | 合法条件 | 拒收重抽条件 | `answer` |
+| --- | --- | --- | --- |
+| `+` | 无限制 | 无 | `a + b` |
+| `-` | 被减数严格大于减数 | `a <= b` | `a - b` |
+| `*` | 无限制 | 无 | `a * b` |
+| `/` | 除数非零且整除 | `b == 0 \|\| a % b != 0` | `a / b` |
 
-不满足合法性时执行 `continue`，回到 `while (true)` 开头重新抽取一对操作数；合法时 `break` 跳出该循环，输出 `a op b =`，读入作答，答对加 10 分，最后输出 `Your grades are: score`。
+读懂控制流的关键是分清 `continue` 的归属：减法和除法分支里的 `continue` 属于内层的 `while (true)`，它会回到抽数起点重新生成本题的一对操作数，并不会跳过外层 10 题循环的当前题号。合法时执行 `break` 离开内层循环，再打印题目并判分。
 
-**边界**　输入轮数 `1`，随后依次输入 `Y`、难度 `1`、运算符 `+`，程序出 10 道一位数加法题，全对时最后输出 `Your grades are: 100`；输入 `N` 则跳过该轮且不输出成绩。
+> **易错点**：除法条件必须把 `b == 0` 写在 `a % b != 0` 前面，靠逻辑或短路挡住除零崩溃；一级难度允许操作数为 $0$，这一步绝不能省。
 
-难度 1 时 0 是合法操作数；除法条件 `b == 0 || a % b != 0` 排除了除数为 0 的情况。这个发生器的参数满足满周期条件（模数 `65536 = 2^16`，增量 `13849` 为奇数，乘数减 1 能被 4 整除），一个周期恰好遍历 `0..65535`，所以筛选一定会结束；但难度 1 时单次抽到 `0..9` 的概率只有 `10 / 65536`，平均一个操作数要约 6554 次递推，若选 `-` 或 `/` 还要叠加合法配对比例，平均单题可达上亿次递推，会明显变慢。
-
-**易错点**　`r` 不能放进每轮或每题的循环里重新置 0，否则随机序列会重复；每次必须先更新 `r` 再使用。多个 `continue` 位于 `while (true)` 内，执行后回到的是这个内层循环（重新抽同一题的操作数），而不是外层的 10 题循环，看清它属于哪一层很关键。
-
-除法条件中 `b == 0 ||` 必须放在 `a % b` 前面，利用短路避免模 0 崩溃。`r` 用 `long long` 保存，`25173 * r + 13849` 最大约 `1.65×10^9`，仍在 `int` 范围内，但用 64 位更稳；难度 2 的 `a * b` 最大 `99 * 99 = 9801`，`int` 足够。
-
-若在难度或运算符输入处读到非数字导致 `cin` 失败，重输循环可能无法继续，这是代码没有处理的边界。
+这个线性同余参数满足满周期条件（模数 $65536 = 2^{16}$、增量为奇数、乘数减 $1$ 是 $4$ 的倍数），因此单周期必然遍历 $0 \sim 65535$，筛选一定终止。不过一级难度单次命中 $0 \sim 9$ 的概率仅 $\dfrac{10}{65536}$，若再叠减法或整除筛选，递推次数会偏大；此外 `r` 使用 `long long` 承接中间乘积，避免接近 32 位上限的隐患。
 
 ## D
 
@@ -575,16 +540,16 @@ int main() {
 
 ```cpp
 #include <iostream>
+#include <iomanip>
 using namespace std;
-#include<iomanip>
 
-float legendre(float x,int n) {
-    if(n==0) {
-        return 1.0;    //初始化为浮点数，加上小数点,下方同理
-    } else if(n==1) {
+float legendre(float x, int n) {
+    if (n == 0) {
+        return 1.0;    // 初始化为浮点数，加上小数点，下方同理
+    } else if (n == 1) {
         return x;
     } else {
-        return ((2.0*n-1.0)*legendre(x,n-1)-(n-1.0)*legendre(x,n-2))/n;
+        return ((2.0 * n - 1.0) * legendre(x, n - 1) - (n - 1.0) * legendre(x, n - 2)) / n;
     }
 }
 
@@ -592,31 +557,23 @@ int main() {
     float x;
     int n;
 
-    while(cin>>x>>n) {
+    while (cin >> x >> n) {
         float res;
-        res=legendre(x,n);
-        cout<<fixed<<setprecision(2)<<res<<endl;
+        res = legendre(x, n);
+        cout << fixed << setprecision(2) << res << endl;
     }
 }
 ```
 
 **解析**
 
-题目要求用递归计算勒让德多项式，代码直接把三项递推写成递归函数：`n == 0` 和 `n == 1` 作为递归基，`n >= 2` 时递归求前两阶再按公式组合。
+程序把三项递推直接译成递归函数：`n == 0` 返回 `1.0`、`n == 1` 返回 `x` 作为两个递归出口，`n >= 2` 时调用自身求前两阶并按公式组合。系数写成 `2.0 * n - 1.0` 与 `n - 1.0`，确保整条表达式始终按浮点运算求值，避免整数除法截断。
 
-**步骤**　`legendre(x, n)` 中：`n == 0` 返回 `1.0`；`n == 1` 返回 `x`；否则返回
+![legendre(x, 5) 递归调用树与重复子问题](/images/cpp-oj11/oj11-d-legendre-recursion.webp)
 
-`((2.0 * n - 1.0) * legendre(x, n - 1) - (n - 1.0) * legendre(x, n - 2)) / n`。
+像上图展示的那样，直接递归会反复展开同一阶子问题：算 $p(x, 5)$ 要调两次 $p(x, 3)$、三次 $p(x, 2)$，总调用次数达 15 次，且 $n$ 每增 $1$ 调用规模按指数级膨胀。题目数据阶数较小可以直接通过，若阶数较大则应改用记忆化或自底向上递推把时间降到 $O(n)$。
 
-表达式里有 `2.0`、`n - 1.0` 等浮点量，`x` 是 `float`，乘除按浮点运算进行，不会做整数截断。`main` 用 `while (cin >> x >> n)` 处理多组，结果用 `fixed << setprecision(2)` 保留两位小数。
-
-**边界**　`x = 2, n = 2`：代码计算 `(3 × 2 - 1 × 1) / 2 = 2.5`，输出 `2.50`；`x = 0.5, n = 2`：`(3 × 0.5 - 1) / 2 = 0.25`，输出 `0.25`。
-
-`n = 0` 时输出 `1.00`；`n = 1` 时返回 `x`，如输入 `2 1` 输出 `2.00`。
-
-**注意题面公式**　原图和程序的第一项都没有额外乘 $x$，这和标准勒让德多项式的递推式有区别。取 $x=2$、$n=2$，按本题得到 $\dfrac{3×2-1}{2}=2.5$，标准定义则得到 $\dfrac{3×2×2-1}{2}=5.5$。核对 OJ 样例时应以图中公式为准。
-
-**重复计算**　求第 5 阶要用第 4 阶和第 3 阶，而第 4 阶又要用第 3 阶。同一阶被反复展开，阶数增大时，记录已经求出的值可以省去这些重复调用。
+> **注意**：原题与本程序递推式第一项都没有再额外乘以 $x$，这与数学教材中标准勒让德多项式 $\dfrac{(2n-1)x\,P_{n-1}(x)-(n-1)P_{n-2}(x)}{n}$ 不同。例如 $x = 2, n = 2$ 时，按本题公式算出 $\dfrac{3 \times 2 - 1}{2} = 2.50$，而标准定义得到 $5.50$；提交 OJ 时须以题面公式为准。
 
 ## E
 
@@ -678,25 +635,28 @@ int main() {
 using namespace std;
 
 int main() {
-    int low=1,high=1000;
+    int low = 1, high = 1000;
     int k;
-    int count=0;
-    cout<<"请你想好一个 1～1000 之内的整数，别告诉我，让我来猜猜！"<<endl;
-    cout<<"猜中了，请输入0；若猜的数小了， 请输入-1；若猜的数大了，请输入1"<<endl;
-    cout<<"开始猜了……"<<endl;
-    while(low<=high) {                    //循环条件不好想！！！
-        int guess=(low+high)/2;           //二分法，后面动态调整low and high
+    int count = 0;
+
+    cout << "请你想好一个 1～1000 之内的整数，别告诉我，让我来猜猜！" << endl;
+    cout << "猜中了，请输入0；若猜的数小了， 请输入-1；若猜的数大了，请输入1" << endl;
+    cout << "开始猜了……" << endl;
+
+    while (low <= high) {                 // 循环条件不好想！！！
+        int guess = (low + high) / 2;     // 二分法，后面动态调整 low 和 high
         count++;
-        cout<<"是 "<<guess<<" 吗？"<<endl;
-        cin>>k;
-        if(k==1) {
-            high=guess-1;
-                                        //continue;没有必要加，因为该代码执行完后，循环内已经没有剩余代码需要执行
-        } else if(k==-1) {
-            low=guess+1;
-        } else if(k==0) {
-            cout<<"我猜中啦！只猜了 "<<count<<" 次，很强吧！"<<endl;
-            break;            //猜对了立马退出循环
+        cout << "是 " << guess << " 吗？" << endl;
+        cin >> k;
+
+        if (k == 1) {
+            high = guess - 1;
+            // continue; 没有必要加，因为该代码执行完后，循环内已经没有剩余代码需要执行
+        } else if (k == -1) {
+            low = guess + 1;
+        } else if (k == 0) {
+            cout << "我猜中啦！只猜了 " << count << " 次，很强吧！" << endl;
+            break;                        // 猜对了立马退出循环
         }
     }
 }
@@ -704,29 +664,13 @@ int main() {
 
 **解析**
 
-在有序区间 `1..1000` 中猜数，用二分查找：每次猜当前区间的中点，根据玩家反馈丢掉不可能的一半，直到猜中。
+程序维护闭区间 $[low, high]$ 表示目标数所有可能的位置，初始为 $[1, 1000]$。只要区间非空（`low <= high`），就猜中点 `guess`，依据玩家反馈淘汰掉不可能的一半并累记猜测次数 `count`。
 
-**步骤**　`low = 1`、`high = 1000` 表示当前可能的范围，循环条件为 `while (low <= high)`。每轮取 `guess = (low + high) / 2`，`count++` 并输出 `是 guess 吗？`，然后读入玩家反馈 `k`：
+![猜数游戏：二分查找区间收缩（目标 125）](/images/cpp-oj11/oj11-e-binary-search.webp)
 
-| 输入 `k` | 含义 | 区间更新 |
-| --- | --- | --- |
-| `1` | 猜的数大了 | `high = guess - 1` |
-| `-1` | 猜的数小了 | `low = guess + 1` |
-| `0` | 猜中了 | 输出次数并 `break` |
+每轮的区间更新必须严格跳过已经猜过的中点：猜大了改为 `high = guess - 1`，猜小了改为 `low = guess + 1`。若漏掉加一或减一，当区间缩成相邻两数时中点会卡在原地，造成重复猜测甚至死循环。
 
-循环开始前输出三行固定开场白，`count` 记录已经猜过的次数。
-
-**边界**　心里数为 `125` 时：猜 `500`，输入 `1` 后 `high = 499`；猜 `250`，输入 `1` 后 `high = 249`；猜 `125`，输入 `0`，输出包含 `只猜了 3 次`。
-
-区间长度从 1000 开始，每次失败后最多缩小为 500、250、125、62、31、15、7、3、1，所以最多 10 次必中；例如目标 `2` 要猜 10 次，目标 `1` 要 9 次。
-
-**易错点**　反馈更新边界必须用 `guess - 1` 和 `guess + 1`，写成 `high = guess` 或 `low = guess` 会重复猜同一个数甚至死循环；猜中后要立即 `break`，否则循环会继续。
-
-若玩家回答自相矛盾（例如目标为 1 却一直回答 `1` 表示猜大了），区间会变成 `low > high` 后直接结束，不会再输出猜中提示；若输入不是 `-1`、`0`、`1`，三个分支都不执行，`low`、`high` 不变，下一次会重复输出同一个猜测并让 `count` 增加。
-
-`(low + high) / 2` 在 `low + high <= 2000` 时不会溢出；若把范围扩大到接近 `INT_MAX`，应写成 `low + (high - low) / 2`。
-
-开场白和结果提示里的空格、全角标点是代码直接输出的固定字符，需要逐字符保持一致。
+每次失败后候选区间至少砍半，最多 10 次必然命中（如目标 $2$ 猜 10 次、目标 $1$ 猜 9 次）。猜中后须立刻 `break` 结束循环；若玩家给出了自相矛盾的反馈，区间最终缩空（`low > high`）并静默退出。另外题面中的中英文空格、全角标点都属于比对内容，须逐字符保持一致；若未来把查找上界扩大到接近 `INT_MAX`，中点应改写为 `low + (high - low) / 2` 以防求和溢出。
 
 ## F
 
@@ -767,45 +711,42 @@ int main() {
 
 ```cpp
 #include <iostream>
+#include <algorithm>    // 为了使用 max 函数
 using namespace std;
-#include <algorithm>         //为了使用max函数
 
 int main() {
     int T;
-    cin>>T;
-    while(T--) {
+    cin >> T;
+
+    while (T--) {
         int price;
-        unsigned int minprice=999999999;   //第一个输入的price必然被赋进minprice
-        int maxprofit=0;                  //如果没获利输出0，重要思想：一旦获利就替换掉初始值
-        for(int i=1;i<=7;i++) {
-        cin>>price;                       //一次for循环读取一个price,实现读取一周中每一天价格
-            if(price<=minprice) {
-                minprice=price;           //从左往右一次找比前一个数小的price
+        unsigned int minprice = 999999999;    // 第一个输入的 price 必然被赋进 minprice
+        int maxprofit = 0;                    // 如果没获利输出 0，重要思想：一旦获利就替换掉初始值
+
+        for (int i = 1; i <= 7; i++) {
+            cin >> price;                     // 一次 for 循环读取一个 price，实现读取一周中每一天价格
+            if (price <= minprice) {
+                minprice = price;             // 从左往右依次找比前一个数小的 price
             } else {
-            int profit=price-minprice;
-            maxprofit=max(maxprofit,profit);
+                int profit = price - minprice;
+                maxprofit = max(maxprofit, profit);
             }
         }
-        cout<<maxprofit<<endl;
+
+        cout << maxprofit << endl;
     }
 }
 ```
 
 **解析**
 
-只允许一次先买后卖，最大利润是 `max(p[j] - p[i])`（`i < j`）。从左到右扫描，维护此前出现过的最低价 `minprice`，当天价格减去它就是「以当天卖出」能得到的最大利润。
+题目只允许先买后卖一次，不必枚举所有买卖日期对。从第 1 天扫到第 7 天，随时记下此前见过的最低价 `minprice`；如果在第 $j$ 天卖出，能赚到的最大差价一定是当天价格减去此前最低价。
 
-**步骤**　对每组 7 天数据：`minprice` 初值 `999999999`，`maxprofit` 初值 0。`for (int i = 1; i <= 7; i++)` 读入当天 `price`：若 `price <= minprice`，更新 `minprice = price`（把当天记为未来某天的买入候选）；否则计算 `profit = price - minprice`，并令 `maxprofit = max(maxprofit, profit)`。
+![股票单次买卖：一次扫描维护历史最低价](/images/cpp-oj11/oj11-f-stock-scan.webp)
 
-只有 `price > minprice` 才会计算利润，所以 `minprice` 一定来自更早的日子，满足先买后卖。最后输出 `maxprofit`。
+只有当当天价格高于 `minprice` 时才会进入 `else` 算利润，所以 `minprice` 必然来自更早的日子，天然满足「先买后卖」。`maxprofit` 初值设为 $0$，单调下跌或七天同价时永远不进入盈利分支，直接输出 $0$，时间复杂度 $O(T)$、额外空间 $O(1)$。
 
-**边界**　`10 7 5 8 11 9 6`：最低价降到 5，第 5 天 `11 - 5 = 6`，输出 `6`；单调下跌 `7 6 5 4 3 2 1` 每天都不超过 `minprice`，`maxprofit` 保持 0；单调上涨 `1 2 3 4 5 6 7` 输出 `6`；七天价格都相等时输出 `0`。
-
-**易错点**　`minprice` 用 `unsigned int` 哨兵 `999999999`：若七天价格都是 `1000000000`，第一天的 `price <= minprice` 不成立，程序会把 `price - 999999999 = 1` 当作利润，且 `minprice` 一直不更新，最终输出 `1` 而不是 `0`。
-
-更稳妥的做法是先读第一天的价格作为初始最低价，再从第二天开始循环。`price` 是 `int`、`minprice` 是 `unsigned int`，比较和相减时会发生有符号到无符号的隐式转换；价格非负且小于哨兵时结果正常，但这是一种容易出错的混用。
-
-`maxprofit` 初值 0 正好对应「没有获利机会输出 0」，不需要额外判断。时间 `O(7T)`，空间 `O(1)`。
+> **易错点**：程序把 `minprice` 设成固定哨兵 `999999999` 且类型为 `unsigned int`。一旦七天价格全是 `1000000000`，第一天不会更新最低价，反而把差值 `1` 错算成利润；并且有符号 `int` 与无符号 `unsigned int` 混用比较也会触发隐式转换。更稳妥的写法是先读入第 1 天价格作为初始 `minprice`，再循环处理其余 6 天。
 
 ## G
 
@@ -857,33 +798,33 @@ int main() {
 #include <iostream>
 using namespace std;
 
-long long multi(int m,int n) {
-    long long product=1;
-    for(n;n<=m;n++) {
-        product*=(long long)n;
-     }
+long long multi(int m, int n) {
+    long long product = 1;
+    for (n; n <= m; n++) {
+        product *= (long long)n;
+    }
     return product;
 }
 
-long long fabricate(int a,int b) {
-    long long c,d;
-    c=multi(a,(a-b+1));
-    d=multi(b,1);
-    return c/d;
+long long fabricate(int a, int b) {
+    long long c, d;
+    c = multi(a, (a - b + 1));
+    d = multi(b, 1);
+    return c / d;
 }
 
 int main() {
-    int in1,in2;
-    while(cin>>in1>>in2) {
-        if(in2>(in1-in2)) {
-            in2=in1-in2;
+    int in1, in2;
+
+    while (cin >> in1 >> in2) {
+        if (in2 > (in1 - in2)) {
+            in2 = in1 - in2;
         }
         int res;
-        res=(int)fabricate(in1,in2);
-        cout<<res<<endl;
+        res = (int)fabricate(in1, in2);
+        cout << res << endl;
     }
 }
-
 
 /*
 #include <iostream>
@@ -903,14 +844,14 @@ int main() {
 
 // 计算组合数 C(m, n)
 int Fabricate(int m, int n) {
-    // 优化1：利用对称性 C(m, n) = C(m, m-n)，让 n 尽可能小
+    // 优化 1：利用对称性 C(m, n) = C(m, m - n)，让 n 尽可能小
     if (n > m - n) {
         n = m - n;
     }
 
     int result = 1;
-    // 优化2：边乘边除，防止中间结果溢出
-    // 公式：C(m, n) = (m * (m-1) * ... * (m-n+1)) / n!
+    // 优化 2：边乘边除，防止中间结果溢出
+    // 公式：C(m, n) = (m * (m - 1) * ... * (m - n + 1)) / n!
     // 我们循环 n 次，每次乘一个分子上的数，同时除以一个分母上的数
     for (int i = 1; i <= n; ++i) {
         result = result * (m - i + 1) / i;
@@ -922,27 +863,16 @@ int Fabricate(int m, int n) {
 
 **解析**
 
-按阶乘公式计算组合数，先利用对称性 `C(m, n) = C(m, m - n)` 把 `n` 换小（保证 `n <= m - n`），再让两个函数分别算出分子乘积和 `n!`，相除得到结果。
+直接按定义算三个阶乘极易溢出，程序做了两步化简：先在主函数利用对称性 $C_m^n = C_m^{m-n}$ 把较小的那一半赋给 `in2`，把连乘项数压缩到不超过 $\lfloor m / 2 \rfloor$；再把约去 $(m-n)!$ 后的分子乘积 $\prod_{k=m-n+1}^{m} k$ 与分母 $n!$ 分别交给 `multi` 计算，最后相除。
 
-**步骤**　`main` 在 `while (cin >> in1 >> in2)` 中先判断 `if (in2 > in1 - in2) in2 = in1 - in2;`，把参数换成对称位置中较小的那个，然后调用 `fabricate(in1, in2)` 并把返回值转成 `int` 输出。
+当 $n = 0$ 或 $n = m$ 时，对称变换后 `b` 变为 $0$，两次调用 `multi` 的循环条件一开始就不满足，均返回 $1$，结果为 $1$，边界自然成立。
 
-`multi(m, n)` 从 `n` 连乘到 `m`（循环变量就是形参 `n`），所以：
+| 写法 | 原理 | 以 $C_{33}^{16} = 1166803110$ 为例 |
+| --- | --- | --- |
+| 主程序（先乘后除） | 先算分子连乘，再整体除以 $n!$ | 分子高达 $2.44 \times 10^{22}$，超过 `long long` 上限溢出 |
+| 注释版（边乘边除） | 第 $i$ 步先乘 $(m - i + 1)$ 再除以 $i$ | 中间值始终贴近最终答案，不提前溢出 |
 
-- `multi(a, a - b + 1)` 计算 `a × (a - 1) × … × (a - b + 1) = a! / (a - b)!`；
-- `multi(b, 1)` 计算 `b!`；
-- `fabricate(a, b)` 返回两者之商 `a! / (b! (a - b)!)`。
-
-例如 `5 2`：`multi(5, 4) = 20`、`multi(2, 1) = 2`，输出 `10`；`10 3`：`720 / 6 = 120`。
-
-**边界**　`n = 0` 或 `m = n` 时，对称变换后 `b = 0`：`multi(m, m + 1)` 与 `multi(0, 1)` 的循环条件一开始就不成立，都返回 1，输出 `1`（`5 0`、`5 5` 都输出 1）。
-
-输入不满足 `0 <= n <= m` 时（如 `n > m` 或负数），对称变换和乘法上下界会算出无意义的结果。
-
-**易错点**　先把两个大乘积完整算出来再相除，分子非常容易超出 `long long`。例如 `C(33, 16) = 1166803110` 小于 `INT_MAX`，但分子 `33 × 32 × … × 18 ≈ 2.44 × 10^22` 已超过 `long long` 上限约 `9.22 × 10^18`，发生有符号溢出，此时不能依赖某一次运行的结果；`C(67, 33)` 连最终结果也超过 `long long`。
-
-要避免中间溢出，可以边乘边除：每一步乘一个因子后立即除以对应的分母因子，保证每一步都是整数。`int res = (int)fabricate(...)` 还要求结果本身落在 `int` 范围内，否则转换会出错。
-
-`for (n; n <= m; n++)` 直接修改形参 `n` 虽不影响实参，但可读性差；函数名与返回类型（小写 `fabricate`、`multi`，返回 `long long`）同题面要求的 `int Fabricate(int, int)`、`int Multi(int, int)` 不一致，提交时需按指定接口实现。
+边乘边除之所以每步都能整除，是因为连续 $i$ 个整数的乘积必然能被 $i!$ 整除。另外注意主程序的函数名和返回类型是小写 `fabricate`/`multi`（返回 `long long`），与题面指定的 `int Fabricate(int, int)`、`int Multi(int, int)` 存在差异；如果评测机单独调用指定函数名，提交前需按题面签名对齐。
 
 ## H
 
@@ -984,46 +914,47 @@ int Fabricate(int m, int n) {
 using namespace std;
 
 bool prime(int n) {
-    if(n<=1) {             //注意排除1不是素数
+    if (n <= 1) {               // 注意排除 1 不是素数
         return 0;
     }
-    for(int i=2;i*i<=n;i++) {    //注意i从2开始
-        if(n%i==0) {
+    for (int i = 2; i * i <= n; i++) {    // 注意 i 从 2 开始
+        if (n % i == 0) {
             return 0;
         }
     }
-            return 1;
-
- }
-
+    return 1;
+}
 
 int digitsum(int n) {
-    int sum=0;           //注意sum要定义在while循环外部。不然第二次循环后sum清零
-    while(n>0) {
+    int sum = 0;                // 注意 sum 要定义在 while 循环外部，不然第二次循环后 sum 清零
+    while (n > 0) {
         int x;
-        x=n%10;
-        n=n/10;
-        sum+=x;
+        x = n % 10;
+        n = n / 10;
+        sum += x;
     }
     return sum;
 }
 
 int main() {
     int T;
-    if(cin>>T) {
-        for(int i=1;i<=T;i++) {
-             int L,R;
-             cin>>L>>R;
-             int count=0;              //从0开始加
-             for(int k=L;k<=R;k++) {
-                if(prime(k)==1) {
-                    int sum=digitsum(k);
-                    if(prime(sum)==1) {
+
+    if (cin >> T) {
+        for (int i = 1; i <= T; i++) {
+            int L, R;
+            cin >> L >> R;
+
+            int count = 0;      // 从 0 开始加
+            for (int k = L; k <= R; k++) {
+                if (prime(k) == 1) {
+                    int sum = digitsum(k);
+                    if (prime(sum) == 1) {
                         count++;
                     }
-                 }
-             }
-             cout<<"Case #"<<i<<": "<<count<<endl;
+                }
+            }
+
+            cout << "Case #" << i << ": " << count << endl;
         }
     }
 }
@@ -1031,21 +962,11 @@ int main() {
 
 **解析**
 
-对区间内每个数先判断自身是否为素数，如果是再求各位数字之和并判断是否为素数；把 `prime(k)` 放在前面，能让大多数合数在第一步就被排除，省去数位和计算。
+程序把「判素数」和「求数位和」拆成 `prime` 与 `digitsum` 两个辅助函数。枚举区间 $[L, R]$ 时先判 `k` 本身是否为素数，通过后再算它的数位和并再判一次素数；这样可以先挡掉绝大多数合数，少做不少拆位运算。
 
-**步骤**　`prime(n)` 先返回 `n <= 1` 时的 `0`，再从 `i = 2` 试除到 `i * i <= n`，能整除返回 0，否则返回 1。`digitsum(n)` 的 `sum` 定义在 `while` 外并只清零一次，每次取 `n % 10` 累加、再 `n /= 10`，直到 `n` 为 0。
+`prime` 必须先把 `n <= 1` 判假，否则 $1$ 在循环不执行时会直接落到末尾返回真；试除循环只需检查到 $\sqrt{n}$。`digitsum` 的累加器 `sum` 定义在 `while` 循环外，每组查询的计数器 `count` 则放在每组循环内清零，防止跨组污染。
 
-`main` 先读 `T`，对第 `i` 组读 `L, R`，`count` 每组清零，`for (int k = L; k <= R; k++)` 中若 `prime(k) == 1` 且 `prime(digitsum(k)) == 1` 就 `count++`，按 `Case #i: count` 输出。
-
-**边界**　`1 100` 中有 14 个美素数：`2、3、5、7、11、23、29、41、43、47、61、67、83、89`，输出 `Case #1: 14`。`2 2` 中 2 是素数、数位和也是 2（素数），作为第一组时输出 `Case #1: 1`。
-
-`1 1` 中 1 不是素数，输出 0；`0` 的数位和返回 0，`prime(0)` 返回假。`L > R` 时循环不执行，输出 `Case #i: 0`。
-
-**易错点**　`prime` 的 `n <= 1` 不能漏，否则 1 会被判成素数；试除必须从 2 开始；`return 1` 要放在循环外。`digitsum` 的 `sum = 0` 若写进 `while` 里，每一轮都会清零，最后只剩一位数字。
-
-`i * i <= n` 在 `n` 接近 `INT_MAX` 时可能溢出，写成 `i <= n / i` 更安全。每组查询时间是 `O((R - L + 1)√R)`，区间大、组数多时会偏慢；可以先按上限筛素数并预处理美素数的前缀和，把每组查询降到 `O(1)`。
-
-`if (cin >> T)` 保证没有输入时不会继续执行。
+以 $[1, 100]$ 为例，满足条件的 14 个美素数是 $2, 3, 5, 7, 11, 23, 29, 41, 43, 47, 61, 67, 83, 89$；$[2, 2]$ 输出 $1$，$[1, 1]$ 输出 $0$。注意当前写法每组都是现查现算，单组复杂度 $O((R - L + 1)\sqrt{R})$；若遇到题面最大规模（$T \le 10000$ 且区间长达 $10^6$），会明显超时，需要预先筛出 $10^6$ 以内的素数并构造美素数前缀和数组，把每组查询降为 $O(1)$。另外当 `n` 接近 `INT_MAX` 时，`i * i <= n` 宜改写为 `i <= n / i`。
 
 ## I
 
@@ -1082,32 +1003,33 @@ int main() {
 **解答**
 
 ```cpp
-#include <iostream>                       //容易被题目误导去用总数减有相同数字的数总数
+#include <iostream>                       // 容易被题目误导去用总数减有相同数字的数总数
 using namespace std;
 
-long long A(int m,int n) {                //定义排列数
-    long long product=1;
-    for(int i=m;i>=(m-n+1);i--) {
-        product*=i;
+long long A(int m, int n) {               // 定义排列数
+    long long product = 1;
+    for (int i = m; i >= (m - n + 1); i--) {
+        product *= i;
     }
     return product;
 }
 
 int main() {
     int n;
-    while(cin>>n) {
-        if(n>=11) {
-            cout<<0<<endl;
-        } else if(n==0) {
-            cout<<1<<endl;
-        } else if(n>1&&n<=10) {
-            int res=10;
-            for(int i=2;i<=n;i++) {
-                res+=(9*A(9,(i-1)));    //首位不能为0
-             }
-             cout<<res<<endl;
-        } else if(n==1) {
-                cout<<10<<endl;
+
+    while (cin >> n) {
+        if (n >= 11) {
+            cout << 0 << endl;
+        } else if (n == 0) {
+            cout << 1 << endl;
+        } else if (n > 1 && n <= 10) {
+            int res = 10;
+            for (int i = 2; i <= n; i++) {
+                res += (9 * A(9, (i - 1)));    // 首位不能为 0
+            }
+            cout << res << endl;
+        } else if (n == 1) {
+            cout << 10 << endl;
         }
     }
 }
@@ -1115,25 +1037,20 @@ int main() {
 
 **解析**
 
-按位数直接构造各位数字互不相同的数：首位不选 0，后面每一位从还没用过的数字里选，乘法过程自动保证互异，不必枚举或做容斥。
+与其反着去扣掉有重复数字的数，不如按位数直接计数。对于恰好 $i$ 位（$2 \le i \le 10$）的整数：最高位不能取 $0$，有 $9$ 种选法；剩下的 $i - 1$ 位从其余 $9$ 个未用过的数字（此时包含 $0$）里有序选取，方案数是排列数 $A_9^{i-1}$。
 
-**步骤**　`A(m, k)` 计算排列数 `m·(m - 1)·…·(m - k + 1)`，代码用循环 `for (int i = m; i >= m - n + 1; i--) product *= i;` 实现。
+| 位数 $i$ | 各位互异的 $i$ 位数个数 | 累计结果（$0 \le x < 10^i$） |
+| --- | --- | --- |
+| $0$（仅 $x=0$） | $1$ | $1$ |
+| $1$（$0 \sim 9$） | $10$ | $10$ |
+| $2$ | $9 \times A_9^1 = 81$ | $91$ |
+| $3$ | $9 \times A_9^2 = 648$ | $739$ |
+| $\cdots$ | $\cdots$ | $\cdots$ |
+| $10$ | $9 \times A_9^9 = 3265920$ | $8877691$ |
 
-`main` 分四种情况：`n == 0` 输出 1（`[0, 1)` 中只有 0）；`n == 1` 输出 10；`2 <= n <= 10` 时 `res` 从 10（一位数）开始，对 `i = 2..n` 累加 `9 * A(9, i - 1)`（首位 9 种非零选择，其余 `i - 1` 位从剩下 9 个数字中有序选择）；`n >= 11` 直接输出 0。
+程序把 $n = 0$ 和 $n = 1$ 单独处理，对 $2 \le n \le 10$ 从一位数的 10 个开始逐位累加 `9 * A(9, i - 1)`，最大值 $8877691$ 远小于 `int` 上限，时间复杂度仅 $O(n^2)$。
 
-按位数拆开，`n = 10` 的累计为：
-
-$$
-10 + 81 + 648 + 4536 + 27216 + 136080 + 544320 + 1632960 + 3265920 + 3265920 = 8877691.
-$$
-
-**边界**　`n = 2` 时 `10 + 9 × A(9, 1) = 10 + 81 = 91`；`n = 10` 输出 `8877691`；`n = 11` 时程序进入 `n >= 11` 分支输出 `0`，但 `[0, 10^11)` 中不超过 10 位的合法数仍然存在，十进制只有 10 个数字也不存在 11 位各位互异的数，按定义答案应停在 `8877691`。
-
-负数不命中任何分支，不会输出。
-
-**易错点**　`A(9, i - 1)` 的参数不要传错，若把 `i` 传进去会多乘一项；`n = 0` 和 `n = 1` 必须单独处理；`n >= 11` 直接输出 `0` 是逻辑缺陷，不能用来兜底 `A(9, 10)`（循环下界到 0，会把 0 乘进去）。
-
-`long long` 用于排列数乘法，`res` 的最大值 `8877691` 仍在 `int` 范围内。复杂度只有 `O(n²)`，实际 `n ≤ 10`。
+> **注意**：当 $n \ge 11$ 时，主程序直接输出 `0`，这与题意存在偏差。十进制虽然只有 10 个不同数字、不存在 11 位各位互异的整数，但区间 $[0, 10^n)$ 依然完整包含所有不超过 10 位的合法数，按定义答案应稳定在 `8877691` 而非归零。
 
 同题的另一份源文件见 [第四次作业补充 E](/books/campus-cpp-programming/09-oj-homework-04-supplement/#zh-e)。
 
@@ -1174,44 +1091,47 @@ $$
 **解答**
 
 ```cpp
-#include<iostream>
+#include <iostream>
+#include <algorithm>
 using namespace std;
-#include<algorithm>
 
-int getcount(int prefix,int n) {       //计算前缀数字为x时，小于等于n的数有多少个
-    int count=0;
-    int first=prefix;
-    int last=prefix;
-    while(first<=n) {
-        count+=min(n,last)-first+1;;
-        first*=10;
-        last=last*10+9;
+int getcount(int prefix, int n) {       // 计算前缀数字为 prefix 时，小于等于 n 的数有多少个
+    int count = 0;
+    int first = prefix;
+    int last = prefix;
+
+    while (first <= n) {
+        count += min(n, last) - first + 1;
+        first *= 10;
+        last = last * 10 + 9;
     }
+
     return count;
 }
 
 int main() {
-    int n,k;
-    while(cin>>n>>k){
-        int prefix=1;
-        while(true) {
-            int count=getcount(prefix,n);
-            if(k<=count) {
-                if(k==1) {
-                cout<<prefix<<endl;
-                break;
+    int n, k;
+
+    while (cin >> n >> k) {
+        int prefix = 1;
+
+        while (true) {
+            int count = getcount(prefix, n);
+
+            if (k <= count) {
+                if (k == 1) {
+                    cout << prefix << endl;
+                    break;
                 }
-                prefix*=10;
-                k-=1;
-            } else{
-                k-=count;
-                prefix+=1;
+                prefix *= 10;
+                k -= 1;
+            } else {
+                k -= count;
+                prefix += 1;
             }
         }
     }
 }
-
-
 
 /*
 #include <iostream>
@@ -1270,28 +1190,23 @@ int main() {
 
 **解析**
 
-把 `1..n` 看成十叉前缀树，按字典序的第 `k` 个数就是这棵树先序遍历的第 `k` 个节点。逐个数移动太慢时，先统计以 `prefix` 为根的子树节点数 `getcount`，整棵子树可以一次跳过。
+把 $1 \sim n$ 想象成一棵十叉前缀树：第一层是 $1 \sim 9$，每个节点往下长出 $0 \sim 9$ 十个孩子。字典序排列恰好就是这棵树的**先序遍历**。逐个数字往后数太慢，因此先算出以 `prefix` 为根的子树里不超过 $n$ 的节点总数 `count`，就能决定一次跳过整棵子树还是深入下一层。
 
-**步骤**　`getcount(prefix, n)` 按层统计前缀子树：第 0 层区间是 `[prefix, prefix]`；下一层是 `[prefix*10, prefix*10 + 9]`；再下一层是 `[prefix*100, prefix*100 + 99]`……用 `first`、`last` 表示当前层两端，只要 `first <= n`，这一层的贡献是 `min(n, last) - first + 1`，然后 `first *= 10`、`last = last * 10 + 9` 进入下一层。
+![字典序第 k 个数：十叉前缀树子树跳跃](/images/cpp-oj11/oj11-j-lex-trie.webp)
 
-主程序从 `prefix = 1` 开始循环：
+`getcount` 按层累加节点数：第 0 层是 `[prefix, prefix]`，之后每深入一层左端点乘 10、右端点乘 10 加 9；只要左端点 `first <= n`，当前层落在 $n$ 以内的节点数就是 `min(n, last) - first + 1`。主循环从 `prefix = 1` 出发，根据 `k` 与 `count` 的大小二选一：
 
-- 若 `k <= count`：目标在当前子树里。`k == 1` 就是根节点 `prefix`，输出并结束；否则扣掉根节点（`k -= 1`），下降到第一个孩子 `prefix *= 10`。
-- 若 `k > count`：整棵子树跳过，`k -= count`，移动到下一个兄弟 `prefix += 1`。
+- 若 `k <= count`，说明目标就在当前子树内。如果 `k == 1`，根节点 `prefix` 本身就是答案；否则扣掉根节点占用的 1 个名额，令 `prefix *= 10` 下潜到最左孩子。
+- 若 `k > count`，说明整棵子树都在答案之前，直接扣掉整棵子树的 `count`，令 `prefix += 1` 横跳到下一个兄弟节点。
 
-**边界**　`n = 13, k = 2`：`getcount(1, 13) = 1 + (13 - 10 + 1) = 5`，`k = 2 > 1`，下降得 `prefix = 10, k = 1`；下一轮 `getcount(10, 13) = 1`，`k == 1`，输出 `10`。
+每步要么向下走一层、要么在同一层向右最多走 9 步，总时间复杂度仅 $O((\log_{10} n)^2)$。
 
-`n = 13, k = 13` 输出 `9`；`n = 1, k = 1` 输出 `1`；`n = 9, k = 9` 输出 `9`。
+> **易错点**：主程序用 `int` 保存 `first` 和 `last`。当 $n$ 达到 $10^9$ 量级时，最后一次进入下一层执行 `first *= 10` 或 `last = last * 10 + 9` 会在循环判停前就发生 32 位溢出。注释版把相关变量统一升为 `long long` 即可彻底避开。另外程序默认输入合法（$1 \le k \le n$），若 $k$ 越界会陷入死循环。
 
-**易错点**　`k` 必须满足 `1 <= k <= n`：`k = 0` 时 `k <= count` 且 `k != 1` 会不停下降，`k > n` 时会不停右移，最终 `prefix` 溢出并陷入死循环。
-
-`first`、`last` 用 `int` 保存时，`n` 较大时下一层 `first *= 10` 或 `last * 10 + 9` 会在循环判断前就溢出（例如 `n = 10^9` 再进一层会到 `10^10`），应改用 `long long` 保存层级端点（代码下方注释里的版本已这样写）。
-
-每个 `getcount` 最多循环十进制位数次，主循环每步下降或右移一次，总时间约为 `O((log n)²)` 且常数很小。逐个求后继的入门写法见 [第四次作业补充 G](/books/campus-cpp-programming/09-oj-homework-04-supplement/#zh-g)。
+逐个求后继的入门写法见 [第四次作业补充 G](/books/campus-cpp-programming/09-oj-homework-04-supplement/#zh-g)。
 
 ## 方法小结
 
-- 先写清公式，再决定用 `int`、`long long` 还是 `double`；乘方和连乘要在运算前转类型。
-- 需要判断溢出时，「先判后算」比「算完再比」可靠；上界比较可以写成 `a > MAX / b`。
-- 递归题先分清递归基与递推式，再考虑是否记忆化；能写成迭代且不丢状态时，`O(1)` 额外空间更稳。
-- 搜索与计数先想数据结构：区间折半是二分，前缀计数是十叉树，区间查询可以预处理成前缀和。
+- 涉及乘方、阶乘或高次求和时，先评估中间量上界并在运算前转换类型；溢出的稳妥做法是边算边判，或通过边乘边除压低中间值。
+- 直接递归写起来简洁，但多分支递推会产生大量重复子问题；规模稍大时改用记忆化或自底向上递推。
+- 在有序范围或树形结构里定位目标时，优先用二分折半或按子树规模整块跳跃，避免逐个枚举。

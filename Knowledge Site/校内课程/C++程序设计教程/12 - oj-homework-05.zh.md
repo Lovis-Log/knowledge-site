@@ -2,7 +2,7 @@
 slug: "12-oj-homework-05"
 title: "第五次作业（数组、动态存储与矩阵）"
 summary: "数组排序与归并、动态存储、矩阵与鞍点。"
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-21"
 content_type: "reference"
 group: "homework"
 displayNumber: "07"
@@ -11,8 +11,6 @@ sources:
     title: "本组作业原件"
     url: "https://drive.google.com/drive/folders/1KkKRH6uBEC-yIzV04jIfNRK5ctMOstri"
 ---
-
-**来源**　课后作业
 
 A–J 共 10 题。
 
@@ -49,64 +47,54 @@ A–J 共 10 题。
 **解答**
 
 ```cpp
- #include <iostream>
- using namespace std;
+#include <iostream>
+using namespace std;
 
- void swap(int& a,int& b) {
+void swap(int& a, int& b) {
     int temp;
-    temp=a;           //出错：写了a=temp
-    a=b;
-    b=temp;
- }
+    temp = a;           // 出错：写了 a = temp
+    a = b;
+    b = temp;
+}
 
- int main() {
+int main() {
     int n;
-    while(cin>>n) {
+
+    while (cin >> n) {
         int arr[20];
         int index[20];
-        for(int i=0;i<n;i++) {
-            cin>>arr[i];
-            index[i]=i;
+
+        for (int i = 0; i < n; i++) {
+            cin >> arr[i];
+            index[i] = i;
         }
 
-        for(int i=0;i<n;i++) {       //优化：i<n-1  因为i=n-1时内层循环不会执行
-            for(int j=i+1;j<n;j++) {
-                if(arr[i]<arr[j]) {
-                    swap(arr[i],arr[j]);
-                    swap(index[i],index[j]);
+        for (int i = 0; i < n; i++) {       // 优化：i < n - 1，因为 i = n - 1 时内层循环不会执行
+            for (int j = i + 1; j < n; j++) {
+                if (arr[i] < arr[j]) {
+                    swap(arr[i], arr[j]);
+                    swap(index[i], index[j]);
                 }
             }
         }
-        for(int i=0;i<n;i++) {
-            cout<<arr[i]<<" "<<index[i]<<"  ";
+
+        for (int i = 0; i < n; i++) {
+            cout << arr[i] << " " << index[i] << "  ";
         }
-        cout<<endl;
+        cout << endl;
     }
- }
+}
 ```
 
 **解析**
 
-排序后还要输出每个元素的原始下标，最省事的办法是让下标跟着值一起换：另开一个 `index` 数组，与 `arr` 同步交换，避免排序后按值回原数组查找（遇到重复值会定位错）。
+如果排完序再拿数值回原数组查找下标，遇到重复元素就会永远撞到第一个出现的位置。程序用平行数组 `index` 在读入时记下初始编号，排序过程中每次交换 `arr[i]` 与 `arr[j]`，立刻同步交换对应的 `index[i]` 与 `index[j]`，让原下标始终跟着数值走。
 
-**步骤**　读入 `n` 个数的同时令 `index[i] = i`；函数 `swap(int& a, int& b)` 通过引用交换两个变量。双层循环中 `i` 从 0 到 `n-1`，`j` 从 `i+1` 到 `n-1`；只要 `arr[i] < arr[j]`，就交换 `arr[i], arr[j]`，同时交换 `index[i], index[j]`。
+![同步交换：让原下标跟着数值一起移动](/images/cpp-oj11/oj12-a-parallel-sort.webp)
 
-内层结束后 `arr[i]` 是后缀 `i..n-1` 中的最大值，所以最终数组降序。输出循环用 `cout << arr[i] << " " << index[i] << "  ";`：值和原下标之间一个空格，每对后面两个空格，最后换行。
+双层循环采用简单交换排序，每轮把后缀中的最大值换到位置 `i`，时间复杂度 $O(n^2)$。注意这种跨距交换不是稳定排序：上图中两个相等的 $1$，原本在下标 $1$ 和 $3$，排序后次序倒成了 $3$ 在前、$1$ 在后。如果题目要求相等元素按原下标升序排列，需要把比较条件扩充为「值大优先，值相等时原下标小优先」。
 
-外层条件 `i < n` 可以缩成 `i < n - 1`，因为 `i = n - 1` 时内层为空。
-
-**边界**　`5` 个数 `3 1 4 2 5` 输出 `5 4  4 2  3 0  2 3  1 1  `。`5` 个数 `3 1 4 1 5` 输出 `5 4  4 2  3 0  1 3  1 1  `：两个 `1` 分别带着原下标 `3` 和 `1`，不会像事后查找那样都指向第一个 `1`。
-
-`n = 1` 输出一对；`n = 0` 时循环不输出元素，只输出一个空行。
-
-**易错点**　`swap(arr[i], arr[j])` 与 `swap(index[i], index[j])` 必须成对出现，漏掉后者下标就会和值错位；自定义 `swap` 的三句 `temp = a; a = b; b = temp;` 顺序写错（如先写 `a = temp`）会把值弄丢。
-
-交换条件 `<` 只在严格逆序时交换，但这不是稳定排序：`3 1 4 1 5` 中两个相等元素 `1` 的先后被改变，若要求相等值保持原下标顺序，需要按「值降序、下标升序」比较或使用稳定排序。
-
-数组定长 `arr[20]`、`index[20]`，`n > 20` 会越界。两层循环固定比较 `n(n-1)/2` 次，时间 `O(n²)`，额外空间 `O(n)`。
-
-
-**输出格式**　这段程序在每行最后一项后也会输出空格。严格对照样例时，只在相邻项之间输出分隔符。
+> **注意**：原题要求行末不要有空格，而这段输出循环会在最后一对元素后面仍然打印两个空格。在严格判空的评测环境中，应改为仅在相邻两对之间输出分隔空格。另外数组长度写死为 20，依赖输入满足 $n \le 20$。
 
 ## B
 
@@ -147,51 +135,52 @@ A–J 共 10 题。
 #include <iostream>
 using namespace std;
 
-void swap(int& a,int& b) {
+void swap(int& a, int& b) {
     int temp;
-    temp=a;
-    a=b;
-    b=temp;
+    temp = a;
+    a = b;
+    b = temp;
 }
 
 int main() {
     int n;
-    cin>>n;
-    while(n--) {
-        int a[10],b[10],c[20];
+    cin >> n;
+
+    while (n--) {
+        int a[10], b[10], c[20];
 
         int m;
-        cin>>m;
-        for(int i=0;i<m;i++) {
-            cin>>a[i];
+        cin >> m;
+        for (int i = 0; i < m; i++) {
+            cin >> a[i];
         }
 
         int n;
-        cin>>n;
-        for(int i=0;i<n;i++) {
-            cin>>b[i];
+        cin >> n;
+        for (int i = 0; i < n; i++) {
+            cin >> b[i];
         }
 
-        for(int i=0;i<m;i++) {
-            c[i]=a[i];
+        for (int i = 0; i < m; i++) {
+            c[i] = a[i];
         }
-        for(int i=0;i<n;i++) {
-            c[m+i]=b[i];
+        for (int i = 0; i < n; i++) {
+            c[m + i] = b[i];
         }
 
-        for(int i=0;i<m+n-1;i++) {
-            for(int j=i+1;j<m+n;j++) {
-                if(c[i]>c[j]) {
-                    swap(c[i],c[j]);
+        for (int i = 0; i < m + n - 1; i++) {
+            for (int j = i + 1; j < m + n; j++) {
+                if (c[i] > c[j]) {
+                    swap(c[i], c[j]);
                 }
             }
         }
 
-        cout<<m+n<<" ";
-        for(int i=0;i<m+n;i++) {
-            cout<<c[i]<<" ";
+        cout << m + n << " ";
+        for (int i = 0; i < m + n; i++) {
+            cout << c[i] << " ";
         }
-        cout<<endl;
+        cout << endl;
     }
 }
 
@@ -249,30 +238,18 @@ int main() {
 
     return 0;
 }
-
 */
 ```
 
 **解析**
 
-题目要把两个数组合并成升序数组。这份主程序采用最直接的写法：把两段复制到 `c` 后对整体做双层交换排序；结果正确，但没有利用两段数组本身已经升序的条件。
+主程序走的是最朴素的路线：把两段数组依次拷进 `c` 之后，对整个数组做一趟 $O((m+n)^2)$ 的交换排序。结果虽然正确，却完全浪费了「`a` 和 `b` 各自已经升序」这一条件。
 
-**步骤**　先读测试组数到外层 `n`，用 `while (n--)` 处理每组。组内读 `m` 和 `a[0..m-1]`，再声明同名的局部变量 `int n` 读第二段长度和 `b[0..n-1]`。
+代码下方注释里的双指针归并法才是题目想考察的高效算法：用 `i` 和 `j` 分别盯着两段当前最小的未处理元素，每轮挑较小的放进 `C[k]` 并推进对应游标，任一段扫完后把另一段剩余元素直接接在末尾，总复杂度降到线性的 $O(m + n)$。
 
-复制阶段把 `a` 放到 `c[0..m-1]`、把 `b` 放到 `c[m..m+n-1]`。排序阶段 `i` 从 0 到 `m+n-2`，`j` 从 `i+1` 到 `m+n-1`，若 `c[i] > c[j]` 就交换，最终 `c` 非降序。
+![合并两个升序数组：拼接重排 vs 双指针归并](/images/cpp-oj11/oj12-b-merge-arrays.webp)
 
-输出先打印 `m+n` 和一个空格，再依次打印 `c[i]` 和空格，最后换行。
-
-**边界**　输入 1 组：`3 / 1 4 7` 和 `2 / 2 5`，合并结果是 `1 2 4 5 7`，程序输出 `5 1 2 4 5 7 `（末尾有一个空格）。若 `m = 0` 或 `n = 0`，只剩另一段直接输出；但 `a[10]`、`b[10]`、`c[20]` 是定长数组，任一段超过 10 个或总长度超过 20 都会越界。
-
-**易错点**　循环体内声明的 `int n` 遮蔽了外层表示组数的 `n`：`while (n--)` 的条件在进入循环体前求值，循环体里使用的是内层 `n`（第二段长度），所以行为仍然正确，但同名变量很容易看错，内层改叫 `len` 更清楚。
-
-输出格式是「总数 + 一个空格 + 每个元素后跟一个空格」，和代码下方注释中双指针版本「每个元素前加空格」的写法不同，对照样例时要注意主程序多出的行末空格。双层交换排序固定约 `(m+n)²/2` 次比较，复杂度 `O((m+n)²)`；注释中保留的双指针版本利用两段各自升序，每次比较两段队首取较小者，时间可降到 `O(m+n)`，主程序没有采用。
-
-条件 `>` 只在严格逆序时交换，但交换排序本身不是稳定排序。
-
-
-**输出格式**　这段程序在每行最后一项后也会输出空格。严格对照样例时，只在相邻项之间输出分隔符。
+阅读主程序时要留意两处细节。一是变量遮蔽：外层 `n` 表示测试组数，`while` 循环体内又声明了一个同名 `int n` 表示数组 `b` 的长度。因为循环条件在进入循环体前求值，运行结果没出错，但可读性很差，平时应区分命名。二是行末空格：主程序在每个元素后都输出空格，末尾会多出一个空格；注释版改为在每个元素前输出空格，与样例格式完全贴合。
 
 ## C
 
@@ -313,35 +290,34 @@ int main() {
 **解答**
 
 ```cpp
- #include <iostream>
- using namespace std;
+#include <iostream>
+using namespace std;
 
- int main() {
-    const char* week[7]={"monday","tuesday","wednesday","thursday","friday","saturday","sunday"};    //const 指针只能读取字符，不能修改字符
+int main() {
+    const char* week[7] = {
+        "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"
+    };    // const 指针只能读取字符，不能修改字符
     int n;
-    while(cin>>n) {
-        if(n>7||n<1) {
-            cout<<"input error!"<<endl;
+
+    while (cin >> n) {
+        if (n > 7 || n < 1) {
+            cout << "input error!" << endl;
         } else {
-        cout<<week[n-1]<<endl;
+            cout << week[n - 1] << endl;
         }
     }
- }
+}
 ```
 
 **解析**
 
-星期名称是一组固定字符串，用指针数组 `const char* week[7]` 保存 7 个字符串字面量的地址，按输入数字直接取对应项即可，不必用二维字符数组逐个拷贝字符。
+7 个英文单词长度不一且内容固定，与其开二维字符数组浪费填充空间，不如声明指针数组 `const char* week[7]`，只保存 7 个字符串字面量的首地址。
 
-**步骤**　`week[0]` 到 `week[6]` 依次指向 `"monday"`、`"tuesday"`、…、`"sunday"`。`while (cin >> n)` 处理多组输入：若 `n > 7 || n < 1`，输出 `input error!`；否则输出 `week[n - 1]`，用 `n - 1` 把 1 基编号转换成 0 基下标。
+![指针数组 const char* week 的内存布局](/images/cpp-oj11/oj12-c-pointer-array.webp)
 
-**边界**　`1` 输出 `monday`，`7` 输出 `sunday`，`0` 和 `8` 都输出 `input error!`，负数也一样。输入不是整数时 `cin` 进入失败状态，`while` 循环结束。
+读入数字 `n` 后先拦住非法范围（小于 $1$ 或大于 $7$），合法时把 1 基编号换算成 0 基下标 `n - 1`。`cout` 遇到 `const char*` 时不会打印地址值，而是从该地址起连续输出字符直到遇到结束符 `'\0'`。
 
-**易错点**　`const char*` 修饰的是所指向的字符：指针本身可以改指向，但不能通过它修改字符；`char* const` 则是「常量指针」，指针本身不可改，指向的内容仍可写。
-
-字符串字面量存放在只读区域，C++ 中不能把字符串字面量转换成 `char*` 去修改。判断越界写成 `n > 7 || n < 1`，若误写成 `n >= 7` 会漏掉 Sunday，若写成 `n < 0` 会让 0 通过并访问 `week[-1]`；用 `week[n]` 则整体错一位。
-
-`week` 的每个元素只占一个指针大小，七个单词共享静态存储；`cout << week[n - 1]` 输出的是从该地址开始直到 `'\0'` 的完整 C 字符串。
+注意区分两种 `const` 修饰：这里 `const char*` 表示**指向常量的指针**，不允许通过指针改写只读区里的字符，符合 C++ 对字符串字面量的安全要求；而 `char* const` 才是指针本身不能改指向。判断越界时别把 `n < 1` 误写成 `n < 0`（否则输入 $0$ 会越界访问 `week[-1]`），也别漏掉 `n - 1` 偏移。
 
 ## D
 
@@ -387,84 +363,60 @@ using namespace std;
 
 int main() {
     int n;
-    while(cin>>n) {
 
-        int** arr=new int*[n];       //动态储存
-        for(int i=0;i<n;i++) {
-            arr[i]=new int[n];
+    while (cin >> n) {
+        int** arr = new int*[n];       // 动态储存
+        for (int i = 0; i < n; i++) {
+            arr[i] = new int[n];
         }
 
-        for(int i=0;i<n;i++) {
-            for(int j=0;j<n;j++) {
-                if(j>=i) {
-                    arr[i][j]=1;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                if (j >= i) {
+                    arr[i][j] = 1;
                 } else {
-                    arr[i][j]=i-j+1;  //加1
+                    arr[i][j] = i - j + 1;    // 加 1
                 }
             }
         }
 
-        for(int i=0;i<n;i++) {
-            for(int j=0;j<n;j++) {
-                cout<<arr[i][j]<<" ";
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                cout << arr[i][j] << " ";
             }
-            cout<<endl;
+            cout << endl;
         }
 
-        int sum=0;
-        for(int i=0;i<n;i++) {
-            sum+=arr[i][n-1-i];
+        int sum = 0;
+        for (int i = 0; i < n; i++) {
+            sum += arr[i][n - 1 - i];
         }
-        cout<<sum<<endl;
+        cout << sum << endl;
 
-        for(int i=1;i<n-1;i++) {
-            for(int j=1;j<n-1;j++) {
-                cout<<arr[i][j]<<" ";
+        for (int i = 1; i < n - 1; i++) {
+            for (int j = 1; j < n - 1; j++) {
+                cout << arr[i][j] << " ";
             }
-            cout<<endl;
+            cout << endl;
         }
 
-        for(int i=0;i<n;i++) {
+        for (int i = 0; i < n; i++) {
             delete[] arr[i];
         }
         delete[] arr;
-
     }
 }
 ```
 
 **解析**
 
-题目有三个小任务，都围绕同一张矩阵：先生成再复用，求出副对角线和，最后输出去掉最外层的子矩阵。输入只有阶数 `n`，所以用动态二维数组按 `n` 分配 `n×n` 空间。
+三个输出都基于同一张 $n \times n$ 矩阵，阶数 $n$ 在运行时才确定，因此程序先按两级动态分配建立 `int** arr`，生成矩阵后复用它完成求和与裁边。
 
-**步骤**　流程如下：
+![n 阶矩阵分区规则与动态二维数组结构（n = 5）](/images/cpp-oj11/oj12-d-matrix-regions.webp)
 
-- 生成：`arr[i][j]` 在 `j >= i`（主对角线及其上方）时为 `1`；在 `j < i`（主对角线下方）时为 `i - j + 1`。离主对角线越远值越大，紧邻主对角线下方是 2，左下角是 `n`。
-- 输出原矩阵：每行每个数后跟一个空格，行末换行。
-- 副对角线和：副对角线满足 `i + j = n - 1`，用 `i = 0..n-1` 累加 `arr[i][n - 1 - i]` 后输出。
-- 去外层：输出 `i = 1..n-2`、`j = 1..n-2` 的子矩阵，尺寸为 `(n - 2)×(n - 2)`。
-- 释放：先逐行 `delete[] arr[i]`，再 `delete[] arr`。
+填数规律由行列下标之差决定：主对角线及其上方满足 `j >= i`，一律填 $1$；主对角线下方满足 `j < i`，离主对角线越远数值越大，为 `i - j + 1`（漏写 `+ 1` 会让紧邻对角线下方的元素错成 $0$）。
 
-`n = 4` 时的原矩阵与去外层结果：
-
-```text
-1 1 1 1          1 1
-2 1 1 1          2 1
-3 2 1 1
-4 3 2 1
-```
-
-副对角线和为 `arr[0][3] + arr[1][2] + arr[2][1] + arr[3][0] = 1 + 1 + 2 + 4 = 8`。
-
-**边界**　`n = 1` 时矩阵只有 `1`，副对角线和为 `1`，`i = 1; i < 0` 不执行，不输出子矩阵；`n = 2` 时矩阵为 `1 1 / 2 1`，和为 `1 + 2 = 3`，也没有子矩阵；`n = 3` 时和为 `1 + 1 + 3 = 5`，去外层只剩 `arr[1][1] = 1`。
-
-副对角线上半段全为 1，越过主对角线后沿副对角线每向下一行数值增加 2。
-
-**易错点**　生成公式里的 `+1` 不能漏，否则紧邻主对角线下方会变成 0；条件 `j >= i` 的等号不能丢，主对角线应为 1。副对角线用单层循环按下标 `i` 遍历一遍即可，写双重循环会把交叉点重复累加。
-
-`n < 3` 时子矩阵循环不执行；`n` 应为正整数，否则 `new` 的规模或下标会出问题。动态二维数组必须先逐行 `delete[]` 再释放指针数组，只 `delete[] arr` 会泄漏每一行；且 `new[]` 必须配 `delete[]`。
-
-时间与空间复杂度都是 `O(n²)`。
+副对角线上的每个格子都满足 `i + j == n - 1`，只需一层循环按行累加 `arr[i][n - 1 - i]` 即可。去外层则把行列范围同时收缩为 `1` 到 `n - 2`；当 $n = 1$ 或 $2$ 时循环条件自然不成立，不会输出空子矩阵。每组结束前必须反序释放内存：先逐行 `delete[] arr[i]`，最后再 `delete[] arr`，只删外层指针数组会造成整张矩阵的数据内存泄漏。
 
 ## E
 
@@ -504,28 +456,29 @@ int main() {
 #include <iostream>
 using namespace std;
 
-void search(int a[],int n,int& min,int& index) {
-    min=a[0];
-    index=0;
-    for(int i=1;i<n;i++) {
-        if(a[i]<min) {
-            min=a[i];
-            index=i;
+void search(int a[], int n, int& min, int& index) {
+    min = a[0];
+    index = 0;
+    for (int i = 1; i < n; i++) {
+        if (a[i] < min) {
+            min = a[i];
+            index = i;
         }
     }
 }
 
 int main() {
     int n;
-     int* a=new int[n];
+    int* a = new int[n];
 
-    while(cin>>n) {
-        for(int i=0;i<n;i++) {
-            cin>>a[i];
+    while (cin >> n) {
+        for (int i = 0; i < n; i++) {
+            cin >> a[i];
         }
-        int min,index;
-        search(a,n,min,index);
-        cout<<min<<" "<<index<<endl;
+
+        int min, index;
+        search(a, n, min, index);
+        cout << min << " " << index << endl;
 
         delete[] a;
     }
@@ -534,19 +487,11 @@ int main() {
 
 **解析**
 
-要同时返回最小值和它的下标，函数 `search` 通过引用参数 `int& min, int& index` 把两个结果带回主函数。遍历时只在严格小于当前最小值时更新，这样重复的最小值会保留第一次出现的位置。
+函数需要同时带回「最小值」和「下标」两个结果，因此用引用参数 `min` 与 `index` 传出。遍历前先用首元素 `a[0]` 初始化，随后从下标 $1$ 扫到 $n - 1$，且只在严格小于（`a[i] < min`）时更新。
 
-**步骤**　`search(a, n, min, index)` 用 `a[0]` 初始化 `min = a[0]`、`index = 0`，然后 `for (int i = 1; i < n; i++)`：只有当 `a[i] < min` 时，才把 `min` 改成 `a[i]`、`index` 改成 `i`；遇到相等元素不更新。
+坚持用严格 `<` 是保留首次出现位置的关键：例如输入 `3 1 4 1 5`，扫到下标 $1$ 时 `min` 更新为 $1$、`index` 为 $1$；后面再遇到下标 $3$ 的 $1$ 时不触发更新，结果保持 `1 1`。若误写成 `<=`，输出就会变成最后一次出现的位置 `1 3`。
 
-`main` 依次读取 `n`、`a[0..n-1]`，调用 `search` 并输出 `min` 和 `index`。
-
-**边界**　`5` 个数 `3 1 4 1 5`：最小值 1 第一次出现在下标 1，输出 `1 1`；若判断写成 `a[i] <= min`，同样的输入会输出 `1 3`，变成最后一次出现的位置。`n = 1` 时循环不执行，输出该元素本身和下标 0。
-
-**易错点**　这段 `main` 有两处内存错误：`int* a = new int[n];` 写在 `cin >> n` 之前，`n` 未初始化，分配大小是随机值（未定义行为），之后按读入的 `n` 写入还可能越界；必须先读入 `n`，再在这一组内分配。
-
-`delete[] a` 放在 `while` 循环体内：第一组释放后 `a` 成为悬空指针，第二组继续向已释放的内存写入，循环末尾又对同一指针再次 `delete[]`（重复释放），同样属于未定义行为；应当在每组内重新分配、组末释放，或用 `std::vector<int>` 管理数组。
-
-另外 `n == 0` 时 `search` 会读取 `a[0]`，需要在调用前处理空数组。
+> **注意**：这段主函数的动态内存生命周期有两处严重错误，均属于未定义行为。第一，`new int[n]` 写在了 `cin >> n` 之前，此时 `n` 尚未初始化，分配出的堆空间长度是随机垃圾值，读入数据时极易越界；第二，`delete[] a` 位于 `while` 循环体内部，第一组结束后 `a` 就成了悬空指针，第二组既会向已释放内存写入，又会对同一地址二次释放。正确做法是把 `int* a = new int[n]` 放进 `while` 循环内，做到每组现分配、组末释放（或改用 `vector<int>`）。
 
 ## F
 
@@ -584,58 +529,51 @@ int main() {
 #include <iostream>
 using namespace std;
 
-void insert(int a[],int n,int k) {
+void insert(int a[], int n, int k) {
     int i;
-    for(i=0;i<n;i++) {
-        if(a[i]>=k) {
+    for (i = 0; i < n; i++) {
+        if (a[i] >= k) {
             break;
         }
     }
-    for(int j=n-1;j>i;j--) {  //去掉最后一位,j-1包括i
-        a[j]=a[j-1];
+
+    for (int j = n - 1; j > i; j--) {    // 去掉最后一位，j - 1 包括 i
+        a[j] = a[j - 1];
     }
-    if(i<n) {
-        a[i]=k;
+
+    if (i < n) {
+        a[i] = k;
     }
 }
 
 int main() {
-    int n,k;
-    cin>>n;
-    int* a=new int[n];
-    for(int i=0;i<n;i++) {
-        cin>>a[i];
+    int n, k;
+    cin >> n;
+
+    int* a = new int[n];
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
     }
-    cin>>k;
-    insert(a,n,k);
-    for(int i=0;i<n;i++) {
-        cout<<a[i]<<" ";
+
+    cin >> k;
+    insert(a, n, k);
+
+    for (int i = 0; i < n; i++) {
+        cout << a[i] << " ";
     }
-    cout<<endl;
+    cout << endl;
 }
 ```
 
 **解析**
 
-数组已经升序、长度固定为 `n`。插入 `k` 后仍要保持有序且总长度不变，就找到第一个不小于 `k` 的位置，把该位置及其后的元素整体右移一格，最右端的最大元素自然被挤出。
+数组已升序且总长度固定为 $n$。插入 `k` 的过程分三步：先从左往右找到第一个不小于 `k` 的位置 `i`；再把 `[i, n - 2]` 这一段整体右移一格，顺势覆盖掉原本位于最右端的最大值 `a[n - 1]`；最后把 `k` 写入空出的 `a[i]`。
 
-**步骤**　`insert(a, n, k)` 先执行 `for (i = 0; i < n; i++) if (a[i] >= k) break;`，找到第一个 `>= k` 的下标 `i`。
+![有序数组插入并挤出最大数：为何必须倒序右移](/images/cpp-oj11/oj12-f-array-shift.webp)
 
-再从尾部倒序右移：`for (int j = n - 1; j > i; j--) a[j] = a[j - 1];`，把 `a[i..n-2]` 依次移到 `a[i+1..n-1]`，原来的 `a[n-1]` 被覆盖。
+右移循环的方向是最容易写反的地方：必须从尾部 `n - 1` 往左倒着搬运，先把 `a[n - 2]` 放进 `a[n - 1]`，依次腾位直到 `i`；一旦顺着从左往右赋值，`a[i]` 会连环盖掉后面尚未搬走的元素，整段变成同一个数。
 
-最后 `if (i < n) a[i] = k;` 把 `k` 放入空出的位置。`main` 读入一组 `n`、数组元素和 `k`，调用 `insert` 后输出数组，每个元素后跟一个空格。
-
-**边界**　`5` 个数 `1 3 5 7 9` 插入 `4`：`i = 2`（`a[2] = 5 >= 4`），倒序右移后数组为 `1 3 4 5 7`，输出 `1 3 4 5 7 `。
-
-插入 `0` 时 `i = 0`，所有元素右移一位并挤掉 9；插入已有的 `3` 时 `i = 1`（`a[1] = 3 >= 3`），先右移再写入 `3`，结果为 `1 3 3 5 7`。
-
-若 `k` 大于所有元素，`i` 走到 `n`，移位循环不执行且 `if (i < n)` 为假，`k` 被丢弃、数组不变。
-
-**易错点**　右移必须从右向左进行；若写成 `for (j = i; j < n - 1; j++) a[j + 1] = a[j];`，后一个尚未移动的原值会被前一个覆盖，整段变成同一个数。
-
-查找用 `>=` 而不是 `>`，相等时插在已有相等元素前面，数组仍非降序。`main` 在读完 `n` 后才 `new int[n]`，顺序正确，但没有 `delete[] a`，单组运行结束时系统回收，规范上应释放；程序只处理一组输入。
-
-时间是 `O(n)`，额外空间 `O(1)`。
+边界情况也都覆盖得比较干净：插入比所有数都小的元素时 `i = 0`，全体右移挤掉最大值；插入已存在的相等值时因判断用的是 `>=`，仍保持非降序；若 `k` 大于全部元素，`i` 会走到 `n`，移位和写入都被跳过，数组不变。整体时间 $O(n)$、额外空间 $O(1)$；规范起见，主函数结束前应补上 `delete[] a`。
 
 ## G
 
@@ -675,32 +613,32 @@ int main() {
 **解答**
 
 ```cpp
- #include <iostream>
- using namespace std;
+#include <iostream>
+using namespace std;
 
- int main() {
+int main() {
     int n;
-    int r=0;           //题目要求下一组测试数据的随机数接着上一组继续生成，不能每次重新从 0 开始
-    while(cin>>n) {
+    int r = 0;           // 题目要求下一组测试数据的随机数接着上一组继续生成，不能每次重新从 0 开始
+
+    while (cin >> n) {
         int a[7];
-        for(int i=0;i<n;i++) {
-            r=(25173*r+13849)%65536;
-            a[i]=r;
-            cout<<a[i]<<" ";
+        for (int i = 0; i < n; i++) {
+            r = (25173 * r + 13849) % 65536;
+            a[i] = r;
+            cout << a[i] << " ";
         }
-        cout<<endl;
+        cout << endl;
 
         int b[7];
-        for(int i=0;i<n;i++) {
-            b[i]=a[n-i-1];
-            cout<<b[i]<<" ";
+        for (int i = 0; i < n; i++) {
+            b[i] = a[n - i - 1];
+            cout << b[i] << " ";
         }
-        cout<<endl;
+        cout << endl;
     }
- }
+}
 
-
- /*
+/*
 #include <iostream>
 using namespace std;
 
@@ -723,34 +661,39 @@ int main() {
             a[i] = num;
 
             cout << a[i];
-            if (i != n - 1) cout << " ";
+            if (i != n - 1) {
+                cout << " ";
+            }
         }
         cout << endl;
 
         for (int i = n - 1; i >= 0; i--) {
             cout << a[i];
-            if (i != 0) cout << " ";
+            if (i != 0) {
+                cout << " ";
+            }
         }
         cout << endl;
     }
+
     return 0;
 }
- */
+*/
 ```
 
 **解析**
 
-**先看逆置。** 长度为 5 时，位置 0 对应 4，位置 1 对应 3，中间的 2 保持不动。一般地，第 `i` 个位置取原数组的第 `n - 1 - i` 项。减去 1 是因为下标从 0 开始。
+数组逆置的下标对应非常直接：下标从 $0$ 开始、长度为 $n$ 时，新数组位置 `i` 对应原数组对称位置 `n - 1 - i`（例如 $n = 5$ 时 $0 \leftrightarrow 4$、$1 \leftrightarrow 3$、$2$ 不动）。随机状态 `r` 放在 `while` 外面，确保多组输入顺着上一组继续生成。
 
-**为什么程序输出和样例不同？** 原程序把每次更新的 `r` 直接存入数组，所以第一项就是 `13849`。题面没有写清筛选条件。实测从 0 开始连续递推，只接收 10 到 99 之间的状态，就能得到截图里的五个数。
+> **注意**：这段主程序与样例输出并不一致，原因在于题面提示中说「不符合要求继续往后算」，却漏写了筛选范围。按原状态 $r_0 = 0$ 连续递推实测，不同取法得到的前 5 项如下：
 
-| 取值方式 | 前五项 |
-| --- | --- |
-| 直接保留每个状态 | 13849、48742、31223、17180、13925 |
-| 仅接收两位数 | 19、24、16、45、74 |
-| 把样例逆置 | 74、45、16、24、19 |
+| 取值方式 | 前五项 | 说明 |
+| --- | --- | --- |
+| 主程序直接存入每次 `r` | `13849 48742 31223 17180 13925` | 未做范围筛选 |
+| 仅接收落在 $10 \sim 99$ 的 `r` | `19 24 16 45 74` | 与原题样例完全一致 |
+| 注释版取 `r % 100` 判两位数 | `49 42 23 80 25` | 对末两位取模，与样例不同 |
 
-**易错点**　丢弃某次结果时，下一步仍要用它递推。取余 `13849 % 100` 会得到 49，和筛选两位数的结果不同。跨组也要保留 `r`。题目要求动态数组，主程序使用的是长度为 7 的定长数组。
+可见原题评测实际筛的是「状态 `r` 本身处于两位整数 $10 \sim 99$」（和第三次作业 C 题二级难度一致），被丢弃的状态仍要参与下一步递推。另外题目要求使用动态数组，而主程序用了定长 `a[7]`、`b[7]`，并且行末会多输出一个空格。
 
 ## H
 
@@ -787,11 +730,11 @@ int main() {
 using namespace std;
 
 bool isprime(int n) {
-    if(n<2) {
+    if (n < 2) {
         return 0;
     }
-    for(int i=2;i*i<=n;i++) {
-        if(n%i==0) {
+    for (int i = 2; i * i <= n; i++) {
+        if (n % i == 0) {
             return 0;
         }
     }
@@ -800,36 +743,36 @@ bool isprime(int n) {
 
 int main() {
     int n;
-    while(cin>>n) {
-        int* a=new int[n];
-        a[0]=1;
-        a[1]=1;
-        for(int i=2;i<n;i++) {
-            a[i]=a[i-1]+a[i-2];
+
+    while (cin >> n) {
+        int* a = new int[n];
+        a[0] = 1;
+        a[1] = 1;
+
+        for (int i = 2; i < n; i++) {
+            a[i] = a[i - 1] + a[i - 2];
         }
-        for(int i=0;i<n;i++) {
-            if(isprime(a[i])==1) {
-                cout<<a[i]<<" ";
+
+        for (int i = 0; i < n; i++) {
+            if (isprime(a[i]) == 1) {
+                cout << a[i] << " ";
             }
         }
-        cout<<endl;
+        cout << endl;
     }
 }
 ```
 
 **解析**
 
-把任务拆开：`isprime` 只负责判断一个整数是不是素数，`main` 先生成前 `n` 项 Fibonacci 数列存入动态数组，再逐项筛选输出素数。
+程序先生成前 $n$ 项 Fibonacci 数列（从 `1, 1, 2, 3, 5, 8, ...` 起递推）并存入动态数组 `a`，再遍历数组调用 `isprime` 逐个筛选素数输出。因为数列开头有两个 $1$，`isprime` 必须先排除 `n < 2`，再试除到 $\sqrt{n}$。
 
-**步骤**　`isprime(n)` 先排除 `n < 2`，再试除 `i = 2..√n`（条件 `i * i <= n`），能整除返回 0，否则返回 1。`main` 对每组 `n`：`int* a = new int[n];`，令 `a[0] = 1; a[1] = 1;`，`for (int i = 2; i < n; i++) a[i] = a[i - 1] + a[i - 2];` 得到 `1, 1, 2, 3, 5, 8, …`；然后遍历 `i = 0..n-1`，遇到 `isprime(a[i]) == 1` 就输出 `a[i]` 和一个空格，最后输出换行。
+对照题目要求和数据范围（$1 \le n \le 50$），这段代码存在四处需要注意的隐患：
 
-**边界**　`n = 6` 时数列为 `1 1 2 3 5 8`，其中的素数输出 `2 3 5 `（每个数后跟空格，末尾也有）；`n = 3` 输出 `2 `；`n = 2` 时数列 `1 1` 没有素数，只输出一个空行。
-
-**易错点**　`n < 2` 时 `a[1] = 1` 越界写：`n = 0` 时 `new int[0]` 后再写 `a[0]`、`a[1]` 都越界，`n = 1` 时写 `a[1]` 越界；应在 `n >= 1` 时只写 `a[0]`、`n >= 2` 时再写 `a[1]`。
-
-`isprime` 的 `n < 2` 判断不能省，数列开头有两个 1。32 位 `int` 下第 47 项（`a[46] = 2971215073`）已经超过 `INT_MAX`，会发生有符号溢出，若 `n` 可能更大要用 `long long` 保存数列；此时 `i * i <= n` 也可能溢出，宜写成 `i <= n / i`。
-
-每组 `new` 的数组没有 `delete[]`，多组输入会持续泄漏内存。题面提到用 `fibonacci` 生成、用 `isPrime` 判断，而本文件只定义了 `isprime`，数列在 `main` 内生成，提交时需按题目要求的函数接口补齐或改名。
+1. **小规模越界**：当 $n = 1$ 时只分配了 1 个元素，随后直接写 `a[1] = 1` 会越界；应在赋值前判断 `n >= 1` 和 `n >= 2`。
+2. **32 位整型溢出**：Fibonacci 第 47 项（`a[46] = 2971215073`）就已超过 `int` 最大值，而题目允许 $n \le 50$（第 50 项超过 $1.25 \times 10^{10}$），应把数组与 `isprime` 参数改为 `long long`，并将试除条件改为 `i <= n / i`。
+3. **内存泄漏**：每组循环内 `new int[n]` 之后未执行 `delete[] a`。
+4. **函数接口偏差**：题面要求定义 `fibonacci` 和 `isPrime`，原代码只写了小写的 `isprime` 且把数列生成直接放进了主函数。
 
 ## I
 
@@ -873,42 +816,37 @@ using namespace std;
 int main() {
     int a[3][4];
     int b[3][4];
-    for(int i=0;i<3;i++) {
-        for(int j=0;j<4;j++) {
-            cin>>a[i][j];
-        }
-    }
-    for(int i=0;i<3;i++) {
-        for(int j=0;j<4;j++) {
-            cin>>b[i][j];
+
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 4; j++) {
+            cin >> a[i][j];
         }
     }
 
-    int count=0;
-    for(int i=0;i<3;i++) {
-        for(int j=0;j<4;j++) {
-            if(a[i][j]==b[i][j]) {
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 4; j++) {
+            cin >> b[i][j];
+        }
+    }
+
+    int count = 0;
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 4; j++) {
+            if (a[i][j] == b[i][j]) {
                 count++;
             }
         }
     }
-    cout<<count<<endl;
+
+    cout << count << endl;
 }
 ```
 
 **解析**
 
-两个矩阵都是 3 行 4 列，要比较同一行列位置上的值。代码先把两张矩阵完整读入 `a[3][4]` 和 `b[3][4]`，再按相同的 `(i, j)` 双重循环逐格比较。
+两张 3 行 4 列的矩阵都按「先行后列」读入，再用同一对坐标 `(i, j)` 逐格比对，相等则计数加一。关键在于两次读入和一次比较的行列上界（外层 3 行、内层 4 列）必须保持完全一致，不能把行列顺序写颠倒，也不要误写成转置位置 `a[i][j] == b[j][i]`。
 
-**步骤**　两个输入循环都写成 `for (int i = 0; i < 3; i++) for (int j = 0; j < 4; j++) cin >> ...`，读取顺序都是先行后列：`(0,0), (0,1), …, (0,3), (1,0), …, (2,3)`。
-
-比较阶段 `count` 从 0 开始，若 `a[i][j] == b[i][j]` 就 `count++`，最后输出 `count`。两个矩阵使用同一套下标，对应位置就是相同 `i` 且相同 `j` 的格子。
-
-**边界**　两个矩阵 12 个位置完全相同，输出 `12`；全部不同，输出 `0`；只有一个位置相等，输出 `1`。即使 `a[0][1]` 与 `b[1][0]` 数值相同，只要下标不同就不计入。程序只读一组数据，多余的输入不会被读取。
-
-**易错点**　读入第二张矩阵时若改成先列后行，数据会被放到不同坐标上，比较的就不再是原来的对应位置；两个矩阵的读取循环顺序必须一致。比较时不要写成 `a[i][j] == b[j][i]`，那是交换行列后的对称位置，不是对应位置；数组是 3 行 4 列，两个循环的上界不能互换。
-
-时间固定为 12 次比较，空间为两个 3×4 数组。也可以在读入 `b[i][j]` 时立即与 `a[i][j]` 比较，只保留第一张矩阵。
+所有 12 个元素全等时输出 $12$，全不等时输出 $0$；仅当行列下标完全相同时才算对应位置，交叉位置数值相同不计入。程序只处理单组输入；若想省空间，也可以在读入第二张矩阵时当场与 `a[i][j]` 比较，无需开数组 `b`。
 
 ## J
 
@@ -947,20 +885,20 @@ int main() {
 #include <iostream>
 using namespace std;
 
-bool is_row_max(int** a,int k,int m,int n) {
+bool is_row_max(int** a, int k, int m, int n) {
     int j;
-    for(j=0;j<k;j++) {
-        if(a[m][n]<a[m][j]) {      //注意不要加=
+    for (j = 0; j < k; j++) {
+        if (a[m][n] < a[m][j]) {      // 注意不要加 =
             return 0;
         }
     }
     return 1;
 }
 
-bool is_col_min(int** a,int k,int m,int n) {
+bool is_col_min(int** a, int k, int m, int n) {
     int i;
-    for(i=0;i<k;i++) {
-        if(a[m][n]>a[i][n]) {
+    for (i = 0; i < k; i++) {
+        if (a[m][n] > a[i][n]) {
             return 0;
         }
     }
@@ -969,59 +907,56 @@ bool is_col_min(int** a,int k,int m,int n) {
 
 int main() {
     int n;
-    while(cin>>n) {
-        int** a=new int* [n];
-        for(int i=0;i<n;i++) {
-            a[i]=new int [n];
+
+    while (cin >> n) {
+        int** a = new int*[n];
+        for (int i = 0; i < n; i++) {
+            a[i] = new int[n];
         }
 
-        for(int i=0;i<n;i++) {
-            for(int j=0;j<n;j++) {
-                cin>>a[i][j];
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                cin >> a[i][j];
             }
         }
 
-        int count=0;
-        for(int i=0;i<n;i++) {
-            for(int j=0;j<n;j++) {
-                if(is_row_max(a,n,i,j)==1&&is_col_min(a,n,i,j)==1) {
-                    cout<<i<<" "<<j<<endl;
+        int count = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                if (is_row_max(a, n, i, j) == 1 && is_col_min(a, n, i, j) == 1) {
+                    cout << i << " " << j << endl;
                     count++;
                 }
             }
         }
 
-        if(count==0) {
-            cout<<"没有鞍点"<<endl;
+        if (count == 0) {
+            cout << "没有鞍点" << endl;
         }
 
-        for(int i=0;i<n;i++) {
+        for (int i = 0; i < n; i++) {
             delete[] a[i];
         }
         delete[] a;
     }
 }
 
-
-
-
 /*
-
 #include <iostream>
 using namespace std;
 
-bool is_row_max(int a[][100],int k,int m,int n) {
-    for(int j=0;j<k;j++) {
-        if(a[m][n]<a[m][j]) {
+bool is_row_max(int a[][100], int k, int m, int n) {
+    for (int j = 0; j < k; j++) {
+        if (a[m][n] < a[m][j]) {
             return 0;
         }
     }
     return 1;
 }
 
-bool is_col_min(int a[][100],int k,int m,int n) {
-    for(int i=0;i<k;i++) {
-        if(a[m][n]>a[i][n]) {
+bool is_col_min(int a[][100], int k, int m, int n) {
+    for (int i = 0; i < k; i++) {
+        if (a[m][n] > a[i][n]) {
             return 0;
         }
     }
@@ -1030,59 +965,54 @@ bool is_col_min(int a[][100],int k,int m,int n) {
 
 int main() {
     int n;
-    while(cin>>n) {
+
+    while (cin >> n) {
         int a[100][100];
 
-        for(int i=0;i<n;i++) {
-            for(int j=0;j<n;j++) {
-                cin>>a[i][j];
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                cin >> a[i][j];
             }
         }
 
-        int count=0;
-        for(int i=0;i<n;i++) {
-            for(int j=0;j<n;j++) {
-                if(is_row_max(a,n,i,j)==1 &&
-                   is_col_min(a,n,i,j)==1) {
-                    cout<<i<<" "<<j<<endl;
+        int count = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                if (is_row_max(a, n, i, j) == 1 &&
+                    is_col_min(a, n, i, j) == 1) {
+                    cout << i << " " << j << endl;
                     count++;
                     break;
                 }
             }
-            if(count>0) {
+            if (count > 0) {
                 break;
             }
         }
 
-        if(count==0) {
-            cout<<"没有鞍点"<<endl;
+        if (count == 0) {
+            cout << "没有鞍点" << endl;
         }
     }
+
     return 0;
 }
-
 */
 ```
 
 **解析**
 
-鞍点是「所在行最大、所在列最小」的元素。把两个条件拆成 `is_row_max` 和 `is_col_min`，逐格检查；主函数按行优先扫描并输出所有满足条件的坐标。
+程序把鞍点的两个条件拆成 `is_row_max` 和 `is_col_min` 两个反证式检查函数：只要同行里存在更大的数，或者同列里存在更小的数，就立刻否决并返回假；整行整列扫完都没找到反例，说明该位置正是鞍点。
 
-**步骤**　`is_row_max(a, k, m, n)` 检查第 `m` 行：`for (j = 0; j < k; j++) if (a[m][n] < a[m][j]) return 0;`，只要同行有元素比当前大就否决，返回 1 表示当前元素不小于同行所有元素。
+![矩阵鞍点：所在行最大 ∩ 所在列最小](/images/cpp-oj11/oj12-j-saddle-point.webp)
 
-`is_col_min` 检查第 `n` 列：`if (a[m][n] > a[i][n]) return 0;`，只要同列有元素比当前小就否决。`main` 读入 `n` 后动态分配 `n×n` 矩阵并读入，然后 `for (i = 0; i < n; i++) for (j = 0; j < n; j++)`，若两个函数都返回 1，就输出 `i j` 并让 `count++`；扫描结束若 `count == 0`，输出 `没有鞍点`，最后释放两维内存。
+两个函数内部都必须使用严格不等号 `<` 和 `>`。原因很简单：循环从 `0` 扫到 `k - 1` 时一定会经过当前元素自身，一旦加上等号，元素和自己比较就会触发否决，导致任何矩阵都找不到鞍点。同理，严格比较也允许同一行或同一列出现并列极值。
 
-**边界**　`3` 阶矩阵 `5 6 7 / 4 5 6 / 3 4 5`：只有 `(2, 2)` 的值 5 同时是第 3 行最大值和第 3 列最小值，输出 `2 2`。全 1 的 3 阶矩阵每个位置都满足「所在行最大且所在列最小」，主程序会输出全部 9 个坐标（从 `0 0` 到 `2 2`）。
-
-**易错点**　函数里的 `<`、`>` 不能改成 `<=`、`>=`：循环会扫描到当前元素自身（`j == n`、`i == m`），加上等号会把每个位置都判为不满足，代码注释「注意不要加=」说的就是这个。
-
-主版本找到鞍点后不停止，会输出所有鞍点；如果只要第一个，应在输出后跳出内层并结束外层循环，代码下方注释的二维数组版本用 `break` 和 `count > 0` 做到了这一点。每个位置最坏都要检查行和列，时间是 `O(n³)`；可以先扫一遍记录每行最大值和每列最小值，再做到 `O(n²)` 判定。
-
-函数形参名 `k, m, n` 分别表示阶数、行、列，和 `main` 中的 `n` 含义不同，读代码时不要混淆。多组输入时每组都正确释放了动态数组。
+> **注意**：题面要求只输出「第一个」鞍点，而主程序找到后没有跳出循环，遇到全 1 矩阵会把全部 9 个坐标都打印出来。代码末尾的注释版本在首次命中后同时跳出了内外两层循环，更贴合题意。另外逐格扫描的时间复杂度为 $O(n^3)$，若先各扫一遍预存每行最大值与每列最小值，即可降到 $O(n^2)$。
 
 ## 方法小结
 
-- 值和下标要一起动，就用「同步交换」或 `pair`；不要事后再回原数组查找。
-- 两段有序数据的合并用双指针；先拼接再排序虽然正确，但丢掉了「有序」这一前提。
-- 动态分配的顺序永远是「先读长度、再分配、组内使用、组末释放」，释放要放在循环体内。
-- 矩阵题先想清下标与几何位置的关系（主对角线 `i==j`、副对角线 `i+j==n-1`），再用一次扫描代替重复扫描。
+- 需要追踪元素原位置时，用同步数组或结构体把值与下标绑在一起移动，不要排完序再回原数组按值查找。
+- 数组移位插入时先画清覆写方向：向后腾位必须从右向左倒序拷贝；两段有序数组合并优先用双指针线性归并。
+- 动态内存遵循「先读入大小 → 循环内分配 → 组末反序释放」的生命周期，二维动态数组务必先逐行 `delete[]` 再释放外层指针数组。
+- 矩阵类题目先建立下标几何关系（主对角线 $i = j$、副对角线 $i + j = n - 1$），并在判定函数里特别留心自身比较带来的等号边界。
