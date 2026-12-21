@@ -2,7 +2,7 @@
 slug: "19-final-review-exercise-4"
 title: "总复习（一）· 习题 4（函数）"
 summary: "37 道题，复习函数原型、重载、存储期、递归和多文件程序，附逐题解析。"
-updatedAt: "2026-12-14"
+updatedAt: "2026-12-21"
 content_type: "reference"
 group: "homework"
 displayNumber: "14"
@@ -17,7 +17,7 @@ sources: [{"kind": "article", "title": "习题 4 原题与参考答案", "url": 
 **答案速查**
 
 | 题号 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 答案 | D | B | B | A | C | D | B | C | A | C | D | B | C | C | B | A | A |
 
 ### 1. 正确的函数原型
@@ -31,7 +31,9 @@ sources: [{"kind": "article", "title": "习题 4 原题与参考答案", "url": 
 
 > **补充说明**
 >
-> **答案：D。** 函数原型由返回类型、函数名和参数类型列表组成，参数名可以省略。D 的两个参数都写明了类型 `int`，正确。A 用分号分隔参数，语法错误；B 的参数没有类型；C 的第二个参数 `y` 没有类型。
+> **答案：D。** 函数原型必须指明返回类型、函数名和每个形参的类型，形参名可以省略，参数之间用逗号分隔。D 的写法规范完整。
+>
+> A 缺少返回类型且误用分号分隔参数；B 两个参数都缺少类型；C 的第二个参数 `y` 没有类型（函数形参表不能像变量声明那样共用一个 `int`）。
 
 ### 2. 函数调用语句
 
@@ -44,9 +46,11 @@ sources: [{"kind": "article", "title": "习题 4 原题与参考答案", "url": 
 
 > **补充说明**
 >
-> **答案：B。** `f2` 需要两个 `int` 实参，B 提供 `3,4`，且返回值可以输出。A 只给一个实参；C 只给一个实参且 `fun` 未声明；D 只给一个实参（`3+4` 是一个值）。
+> **答案：B。** 原型要求传入两个 `int` 实参并返回一个 `int` 值。B 提供了两个实参 3 和 4，并把返回值送入 `cout`，实参个数与用法均匹配。
+>
+> A、D 只传了一个实参（`3 + 4` 算完仍是一个值 7）；C 的两个调用都只给了一个实参，且 `fun` 从未声明。
 
-> **易错点**：原题原型写的是 `f2`，四个选项却写成了 `fun2`，这是原资料的排版不一致。按命题意图，选项中的 `fun2` 应理解为 `f2`，答案 B。若严格按字面，`fun2` 未声明，B 也会编译失败；考试时应按“函数名为 f2”来理解。
+> **易错点**：原题原型写作 `f2`，但四个选项全部写作 `fun2`，属于原资料排版笔误。按命题意图将选项中的 `fun2` 视为 `f2` 则选 B；若按字面直接编译，`fun2` 未声明也会报错。
 
 ### 3. 返回 `void` 的函数调用
 
@@ -59,7 +63,7 @@ sources: [{"kind": "article", "title": "习题 4 原题与参考答案", "url": 
 
 > **补充说明**
 >
-> **答案：B。** `fun3` 返回 `void`，不能把返回值赋给 `double`，也不能参与算术运算或输出。B 只是调用，正确。A、C、D 都试图使用 `void` 值；C 还使用了未声明的 `f3`。
+> **答案：B。** 返回类型为 `void` 的函数没有返回值，只能作为独立语句调用（如 B）。A 试图赋值、C 试图做加法（还调用了未声明的 `f3`）、D 试图输出，都会因使用 `void` 表达式而编译失败。
 
 ### 4. 正确的函数定义
 
@@ -72,7 +76,7 @@ sources: [{"kind": "article", "title": "习题 4 原题与参考答案", "url": 
 
 > **补充说明**
 >
-> **答案：A。** A 的返回类型是 `int`，`return a+b;` 类型匹配。B 的返回类型是 `void`，却 `return` 一个 `int` 值，错误。C、D 把函数名 `fun4` 当成变量赋值，函数名不是可修改的左值，错误。
+> **答案：A。** A 声明返回 `int` 并用 `return a + b;` 返回整型结果，完全合法。B 声明返回 `void` 却返回了一个值；C、D 试图直接给函数名赋值（某些旧语言如 Pascal 的写法），在 C++ 中非法。
 
 ### 5. 正确的函数定义（无返回值）
 
@@ -85,7 +89,7 @@ sources: [{"kind": "article", "title": "习题 4 原题与参考答案", "url": 
 
 > **补充说明**
 >
-> **答案：C。** C 的定义完整，函数体输出字符串，返回类型 `void` 与没有返回值匹配。A 在函数头后多了一个分号，变成声明，后面的 `{...}` 是命名空间作用域中的孤立语句块，非法。B 返回函数名 `f5`，类型不匹配；D 在 `void` 函数中返回 `5`，错误。
+> **答案：C。** C 的函数头后直接接函数体且不返回值，与 `void` 一致。A 在函数头后多写了一个分号，把函数头截断成了声明，后面的花括号成了全局作用域里的非法孤立语句块；B、D 在 `void` 函数里返回了值，均非法。
 
 ### 6. 正确的重载函数
 
@@ -98,7 +102,9 @@ sources: [{"kind": "article", "title": "习题 4 原题与参考答案", "url": 
 
 > **补充说明**
 >
-> **答案：D。** 函数重载要求同名函数的**参数列表**不同（参数个数、类型或顺序不同），仅返回类型不同不算重载。A、B 的参数列表完全相同，只是返回类型不同（A）或完全相同（B），不能构成重载；C 中默认参数不改变函数签名，两个声明仍是同一个 `int fun(int)`，属于重复声明；D 的参数个数不同，是合法重载。
+> **答案：D。** 函数重载要求同名函数的**形参列表**不同（个数、类型或类型顺序至少有一项不同），仅返回类型不同无法构成重载。D 的形参个数分别为 2 和 3，构成合法重载。
+>
+> A 仅返回类型不同，编译报错；B 是同一声明的重复；C 中默认实参不参与函数签名区分，两个声明指向同一个 `int fun(int)`，并非重载。
 
 ### 7. 默认参数的定义
 
@@ -111,7 +117,7 @@ sources: [{"kind": "article", "title": "习题 4 原题与参考答案", "url": 
 
 > **补充说明**
 >
-> **答案：B。** 默认参数必须从右向左连续给出：如果一个参数有默认值，它右边的所有参数都必须有默认值。B 中 `x` 有默认值而右边的 `y` 没有，错误。A、C 的默认参数都在参数列表末尾；D 的默认值可以是已声明函数的调用，合法。
+> **答案：B。** C++ 规定默认参数必须**从右向左连续设置**：一旦某个形参指定了默认值，它右边的所有形参都必须有默认值。B 中左侧 `x` 有默认值而右侧 `y` 没有，非法。D 说明默认实参不必是常量，调用已声明函数 `f()` 也是允许的（原题四项均省略了返回类型，考点集中在默认参数顺序）。
 
 ### 8. 函数定义与调用
 
@@ -124,7 +130,7 @@ sources: [{"kind": "article", "title": "习题 4 原题与参考答案", "url": 
 
 > **补充说明**
 >
-> **答案：C。** C++ 不允许在一个函数体内部再定义另一个函数（不能嵌套定义），但函数之间可以互相调用（可以嵌套调用）。
+> **答案：C。** C++ 中所有普通函数处于平级位置，不能在一个函数体内部再定义另一个普通函数（不能嵌套定义），但函数内部可以调用其他函数或自身（可以嵌套调用）。
 
 ### 9. 多个函数之间的关系
 
@@ -137,7 +143,7 @@ sources: [{"kind": "article", "title": "习题 4 原题与参考答案", "url": 
 
 > **补充说明**
 >
-> **答案：A。** 每个函数都是独立定义的，函数之间通过调用建立关系；定义时并不需要按调用顺序排列，只要在使用前有声明即可。
+> **答案：A。** 各个函数彼此独立定义，彼此之间的书写先后顺序不限——只要在调用点之前提供了函数原型声明，函数定义放在后面甚至放在其他 `.cpp` 文件中都能正常链接。
 
 ### 10. 项目中只能有一个的函数
 
@@ -150,7 +156,7 @@ sources: [{"kind": "article", "title": "习题 4 原题与参考答案", "url": 
 
 > **补充说明**
 >
-> **答案：C。** 一个程序只能有一个 `main` 函数作为入口；库函数、自定义函数都可以有多个。
+> **答案：C。** 每个可执行程序有且只有一个全局 `main` 函数作为程序入口，其余库函数、自定义函数和跨文件函数均可有任意多个。
 
 ### 11. 不正确的调用
 
@@ -163,7 +169,7 @@ sources: [{"kind": "article", "title": "习题 4 原题与参考答案", "url": 
 
 > **补充说明**
 >
-> **答案：D。** `main` 是程序入口，标准 C++ 规定 `main` 不应在程序中被调用；在 `fb` 中调用 `main` 是不正确的。A、B 是普通函数调用；C 是递归调用，都是允许的。
+> **答案：D。** C++ 标准明确禁止程序自行调用 `main` 函数（`main` 只能由运行时环境启动调用）。普通函数之间相互调用（A、B）和自身递归调用（C）都完全合法。
 
 ### 12. 函数调用的信息管理
 
@@ -176,7 +182,7 @@ sources: [{"kind": "article", "title": "习题 4 原题与参考答案", "url": 
 
 > **补充说明**
 >
-> **答案：B。** 函数调用时，返回地址、参数、局部变量等信息保存在栈帧中，函数返回时按后进先出的顺序恢复，所以用堆栈。
+> **答案：B。** 后调用的函数必须先返回（后进先出，LIFO），系统通过调用栈为每次函数调用分配栈帧，依次保存返回地址、实参和局部变量，返回时按相反顺序弹出恢复。
 
 ### 13. 递归调用的描述
 
@@ -189,7 +195,7 @@ sources: [{"kind": "article", "title": "习题 4 原题与参考答案", "url": 
 
 > **补充说明**
 >
-> **答案：C。** 递归的终止条件可以是任何能判断递归结束的条件，不一定是“参数等于 0”；例如按范围递归时可以是 `low > high`，按字符串递归时可以是空串。A、B、D 都是递归的正确描述。
+> **答案：C。** 递归基准条件只要能保证递归有限步停止即可，形式不限——例如 `n == 1`、区间为空 `low > high`、指针为 `nullptr` 或字符为 `'\0'`，并不要求必须等于 0。
 
 ### 14. 自动存储变量
 
@@ -202,7 +208,7 @@ sources: [{"kind": "article", "title": "习题 4 原题与参考答案", "url": 
 
 > **补充说明**
 >
-> **答案：C。** 自动存储变量（局部变量）在进入其作用域时创建，离开作用域时释放，通常分配在栈上。D 描述的是静态存储期。
+> **答案：C。** 函数或语句块内未加 `static` 修饰的普通局部变量具有自动存储期，进入所在块时在栈上创建，离开该块时自动销毁。D 描述的是静态存储期。
 
 ### 15. 函数中的静态变量
 
@@ -215,7 +221,13 @@ sources: [{"kind": "article", "title": "习题 4 原题与参考答案", "url": 
 
 > **补充说明**
 >
-> **答案：B。** 函数内的 `static` 局部变量作用域仍限于函数体（在函数体中可见），但存储期是静态的，从程序开始到程序结束一直存在，不会在函数返回时释放。
+> **答案：B。** 下表对照第 14～16 题涉及的三类变量：
+>
+> | 变量类别 | 作用域（可见范围） | 存储期（生存周期） |
+> | --- | --- | --- |
+> | 自动局部变量 | 仅当前语句块 / 函数体 | 进块创建、出块释放 |
+> | `static` 局部变量 | 仅当前函数体 | 首次执行时初始化，程序结束才释放 |
+> | 全局变量（非 `static`） | 整个项目（他文件用 `extern`） | 程序启动创建、程序结束释放 |
 
 ### 16. 全局变量
 
@@ -228,7 +240,7 @@ sources: [{"kind": "article", "title": "习题 4 原题与参考答案", "url": 
 
 > **补充说明**
 >
-> **答案：A。** 全局变量定义在所有函数之外，具有外部链接时可以被项目中的其他文件通过 `extern` 声明访问。B、D 描述的是文件作用域（例如 `static` 全局变量），不是“全局”的完整含义；C 不是定义。
+> **答案：A。** 定义在所有函数之外且未用 `static` 限制链接性的全局变量具有外部链接，项目中的其他源文件可通过 `extern` 声明访问它。B、D 描述的是仅限当前编译单元的文件作用域（如 `static` 全局变量），缩小了范围。
 
 ### 17. 访问被局部变量遮蔽的全局变量
 
@@ -241,30 +253,35 @@ sources: [{"kind": "article", "title": "习题 4 原题与参考答案", "url": 
 
 > **补充说明**
 >
-> **答案：A。** 作用域解析运算符 `::` 前面不加类名或命名空间名时，表示全局作用域，例如 `::x` 访问全局变量 `x`。`.` 用于对象成员，`->` 用于指针成员，`:` 不是这个用途。
+> **答案：A。** 一元作用域解析运算符 `::`（左侧不写类名或命名空间名）显式指代全局作用域，例如局部块内存在同名 `x` 时，`::x` 访问的是全局变量 `x`。
 
 ## 二、写出程序的运行结果（7 题）
 
 > **补充说明**
 >
-> 本节各题的「输出」为原资料纸面运行结果的转录，保留原文；各题解析为补充说明。
+> 本节各题的「输出」为原资料纸面运行结果的转录，保留原文；各题解析放在下方引用块中。
 
 ### 1. 局部变量与 `pow`
 
 ```cpp
-#include<iostream>
+#include <iostream>
+#include <cmath>
 using namespace std;
-#include<cmath>
-int f( int );
-int main()
-{ int i;
-for( i = 0; i < 3; i ++ )
-      cout << f( i ) << endl;
+
+int f(int);
+
+int main() {
+    int i;
+    for (i = 0; i < 3; i++) {
+        cout << f(i) << endl;
+    }
 }
-int f( int a )
-{ int b = 0, c = 1;
-b++; c++;
-return int( a + pow( double(b), 2 ) + c );
+
+int f(int a) {
+    int b = 0, c = 1;
+    b++;
+    c++;
+    return int(a + pow(double(b), 2) + c);
 }
 ```
 
@@ -278,21 +295,25 @@ return int( a + pow( double(b), 2 ) + c );
 
 > **补充说明**
 >
-> **解析：** `f` 的局部变量 `b`、`c` 每次调用都重新初始化：`b` 从 0 变 1，`c` 从 1 变 2。`pow(double(b), 2)` 是 $1^2=1$，所以返回 `a + 1 + 2 = a + 3`。`i=0,1,2` 时分别输出 3、4、5。
+> `f` 中的 b 和 c 都是普通局部变量（非 `static`），每次调用都会重新初始化为 0 和 1，自增后固定变成 b = 1、c = 2。因此函数返回值恒为 $a + 1^2 + 2 = a + 3$，当 i 依次取 0、1、2 时输出 3、4、5。
 
 ### 2. 默认参数
 
 ```cpp
-#include<iostream>
+#include <iostream>
 using namespace std;
-void func(int a, int b, int c = 3, int d = 4 );
-int main()
-{ func( 10, 15, 20, 30 );
-func( 10, 11, 12 );
-func( 12, 12 );
+
+void func(int a, int b, int c = 3, int d = 4);
+
+int main() {
+    func(10, 15, 20, 30);
+    func(10, 11, 12);
+    func(12, 12);
 }
-void func( int a, int b, int c, int d )
-{ cout<<a<<'\t'<<b<<'\t'<<c<<'\t'<<d<< endl;      }
+
+void func(int a, int b, int c, int d) {
+    cout << a << '\t' << b << '\t' << c << '\t' << d << endl;
+}
 ```
 
 **输出（各项之间为制表符）：**
@@ -305,28 +326,39 @@ void func( int a, int b, int c, int d )
 
 > **补充说明**
 >
-> **解析：** 默认参数从右向左匹配。第一次四个实参都给出；第二次只给三个，`d` 用默认值 4；第三次只给两个，`c`、`d` 都用默认值 3、4。
+> 实参按从左向右依次绑定形参，未提供的尾部形参自动采用原型声明中的默认值：
+>
+> | 调用语句 | a | b | c | d |
+> | --- | --- | --- | --- | --- |
+> | `func(10, 15, 20, 30)` | 10 | 15 | 20 | 30 |
+> | `func(10, 11, 12)` | 10 | 11 | 12 | 4（默认） |
+> | `func(12, 12)` | 12 | 12 | 3（默认） | 4（默认） |
 
 ### 3. 值传递与函数调用
 
 ```cpp
-#include<iostream>
+#include <iostream>
 using namespace std;
-int f2( int, int );
-int f1( int a, int b )
-{ int c;
-a += a; b += b;
-c = f2( a+b, b+1 );
-return c;
+
+int f2(int, int);
+
+int f1(int a, int b) {
+    int c;
+    a += a;
+    b += b;
+    c = f2(a + b, b + 1);
+    return c;
 }
-int f2( int a, int b )
-{ int c;
-c = b % 2;
-return a + c;
+
+int f2(int a, int b) {
+    int c;
+    c = b % 2;
+    return a + c;
 }
-int main()
-{ int a = 3, b = 4;
-cout << f1( a, b ) << endl;
+
+int main() {
+    int a = 3, b = 4;
+    cout << f1(a, b) << endl;
 }
 ```
 
@@ -338,32 +370,38 @@ cout << f1( a, b ) << endl;
 
 > **补充说明**
 >
-> **解析：** `f1` 的参数是值传递，`a`、`b` 是 `main` 中实参的副本。进入 `f1` 时 `a=3,b=4`；`a += a` 得 6，`b += b` 得 8；调用 `f2(6+8, 8+1)` 即 `f2(14,9)`。`f2` 中 `c = 9 % 2 = 1`，返回 `14 + 1 = 15`。`main` 中的 `a,b` 不受影响。
+> `f1` 与 `f2` 均采用值传递，各函数的形参 a、b 各自独立：
+>
+> 1. `main` 调用 `f1(3, 4)`；
+> 2. `f1` 内执行 `a += a` 得 6、`b += b` 得 8，随后调用 `f2(6 + 8, 8 + 1)`，即 `f2(14, 9)`；
+> 3. `f2` 计算 `c = 9 % 2 = 1`，返回 $14 + 1 = 15$，经 `f1` 原样返回给 `main` 输出。
 
 ### 4. 递归打印三角形
 
 ```cpp
-#include<iostream>
+#include <iostream>
 using namespace std;
-void print(int x,int y,char ch)
-{ int i;
-   if(x )
-      {
 
-      for( i=0; i<y; i++ )
-            cout <<" ";
-      for(i=0;i<2*x-1;i++)
-            cout<<ch;
-        cout <<endl;
-        print( x-1,y+1 ,ch);
-      }
+void print(int x, int y, char ch) {
+    int i;
+    if (x) {
+        for (i = 0; i < y; i++) {
+            cout << " ";
+        }
+        for (i = 0; i < 2 * x - 1; i++) {
+            cout << ch;
+        }
+        cout << endl;
+        print(x - 1, y + 1, ch);
+    }
 }
-int main()
-{ print( 3,0,'*' );
+
+int main() {
+    print(3, 0, '*');
 }
 ```
 
-**输出（注意前两行的前导空格）：**
+**输出（注意后两行的前导空格）：**
 
 ```text
 *****
@@ -373,31 +411,33 @@ int main()
 
 > **补充说明**
 >
-> **解析：** `print(3,0,'*')` 先输出 0 个空格和 $2\times3-1=5$ 个星号，换行；递归 `print(2,1,'*')` 输出 1 个空格和 3 个星号；再递归 `print(1,2,'*')` 输出 2 个空格和 1 个星号；`print(0,3,'*')` 因 `x==0` 停止。每层 `y` 增加 1，所以形成右对齐的倒三角形。
+> 函数每次先打印当前行（y 个前导空格加上 $2x - 1$ 个字符），再递归调用 `print(x - 1, y + 1, ch)`。从 `(3, 0)` 出发，星号数量依次为 5、3、1，前导空格依次为 0、1、2，直到 `x == 0` 停止，形成居中对齐的倒三角形。
+
+![递归打印倒三角形过程：print(3, 0, '*') 每层先输出当前行再令 x 减 1、y 加 1，至 x=0 终止](/images/cpp-review-rework/19-ii04-recursive-triangle.webp)
 
 ### 5. Hermite 多项式（递归）
 
 ```cpp
-#include<iostream>
-#include<iomanip>
+#include <iostream>
+#include <iomanip>
 using namespace std;
-double Hermit( double x,int n );
-int main()
-{
-int n=3;
-     double x=2.0;
-     cout << "Hermit(" << fixed<<setprecision(1)<<x<< "," << n << ")=" << Hermit(x,n);
+
+double Hermit(double x, int n);
+
+int main() {
+    int n = 3;
+    double x = 2.0;
+    cout << "Hermit(" << fixed << setprecision(1) << x << "," << n << ")=" << Hermit(x, n);
 }
 
-double Hermit( double x,int n )
-{
-if( n == 0 )
-          return 1;
-      else
-           if( n == 1 )
-                 return 2*x ;
-           else
-                 return 2*x*Hermit( x, n-1 )- 2*(n-1)*Hermit( x, n-2 );
+double Hermit(double x, int n) {
+    if (n == 0) {
+        return 1;
+    } else if (n == 1) {
+        return 2 * x;
+    } else {
+        return 2 * x * Hermit(x, n - 1) - 2 * (n - 1) * Hermit(x, n - 2);
+    }
 }
 ```
 
@@ -409,23 +449,35 @@ Hermit(2.0,3)=40.0
 
 > **补充说明**
 >
-> **解析：** 这是 Hermite 多项式的递推：$H_0(x)=1$，$H_1(x)=2x$，$H_n(x)=2xH_{n-1}(x)-2(n-1)H_{n-2}(x)$。当 `x=2.0` 时：$H_2=2\times2\times4-2\times1\times1=14$；$H_3=2\times2\times14-2\times2\times4=56-16=40$。`fixed<<setprecision(1)` 让 `x` 和结果都保留一位小数，所以输出 `2.0` 和 `40.0`。
+> 函数实现 Hermite 多项式递推 $H_0(x) = 1$、$H_1(x) = 2x$、$H_n(x) = 2x H_{n-1}(x) - 2(n - 1) H_{n-2}(x)$。代入 $x = 2.0$：
+>
+> - $H_0(2.0) = 1$，$H_1(2.0) = 4.0$；
+> - $H_2(2.0) = 4 \times 4 - 2 \times 1 = 14.0$；
+> - $H_3(2.0) = 4 \times 14 - 4 \times 4 = 56 - 16 = 40.0$。
+>
+> 流操纵符 `fixed << setprecision(1)` 对后续所有浮点数持续有效，因此 `x` 和 `Hermit(x, n)` 都按 1 位小数打印（整型 `n` 不受影响）。
+
+![Hermite 多项式递归求值树：Hermit(2.0, 3) 展开计算 H2=14.0、H1=4.0 并回传合并得 40.0](/images/cpp-review-rework/19-ii05-hermite-tree.webp)
 
 ### 6. 递归求年龄
 
 ```cpp
-#include<iostream>
+#include <iostream>
 using namespace std;
-int age( int n )
-{ int f;
-if( n == 1 )
-     f = 10;
-else
-     f = age( n-1 ) + 2;
-return f;
+
+int age(int n) {
+    int f;
+    if (n == 1) {
+        f = 10;
+    } else {
+        f = age(n - 1) + 2;
+    }
+    return f;
 }
-int main()
-{ cout << "age : " << age( 5 ) << endl;   }
+
+int main() {
+    cout << "age : " << age(5) << endl;
+}
 ```
 
 **输出：**
@@ -436,27 +488,34 @@ age : 18
 
 > **补充说明**
 >
-> **解析：** 递归关系是 `age(1)=10`，`age(n)=age(n-1)+2`。展开：`age(5)=age(4)+2=age(3)+4=age(2)+6=age(1)+8=18`。
+> 递推式为首项 $a_1 = 10$、公差为 2 的等差数列。`age(5)` 沿线性链向下展开至基准 `age(1) = 10`，回溯时连续加 4 次 2，得 $10 + 4 \times 2 = 18$。注意输出字符串 `"age : "` 中冒号左右各有一个空格。
 
 ### 7. 全局变量与静态局部变量
 
 ```cpp
-#include<iostream>
+#include <iostream>
 using namespace std;
-int sub( int, int );
+
+int sub(int, int);
 int a = 1;
-int main()
-{ int m = 1, n = 2, f;
-f = sub( m, n );
-cout << a << '\t' << f << endl;
-f = sub( m, n );
-cout << a << '\t' << f << endl;
+
+int main() {
+    int m = 1, n = 2, f;
+
+    f = sub(m, n);
+    cout << a << '\t' << f << endl;
+
+    f = sub(m, n);
+    cout << a << '\t' << f << endl;
 }
-int sub( int c, int d )
-{ static int m = 2, n = 5;
-cout << m << '\t' << n << '\t' << endl;
-a = ++a; c = m++; d = n++;
-return c + d;
+
+int sub(int c, int d) {
+    static int m = 2, n = 5;
+    cout << m << '\t' << n << '\t' << endl;
+    a = ++a;
+    c = m++;
+    d = n++;
+    return c + d;
 }
 ```
 
@@ -471,13 +530,13 @@ return c + d;
 
 > **补充说明**
 >
-> **解析：** 全局变量 `a` 初值为 1；`sub` 内的 `static int m=2,n=5` 是静态局部变量，只在第一次调用时初始化，之后保留上次的值，并且会遮蔽 `main` 中的 `m,n`。
+> 本题同时涉及三种存储区：全局变量 a（初值 1）、`sub` 内的静态局部变量 m 与 n（仅首次进入时初始化为 2 和 5，之后持久保留）、以及 `main` 中的局部变量 m 与 n（传入形参 c、d 后立刻被 `c = m++`、`d = n++` 覆盖，并未参与最终返回）。
 >
-> 第一次 `sub(1,2)`：输出静态 `m=2,n=5`；`a = ++a` 使全局 `a` 变为 2；`c = m++` 使 `c=2`、静态 `m=3`；`d = n++` 使 `d=5`、静态 `n=6`；返回 `c+d=7`。`main` 输出 `2` 和 `7`，即第一组 `2 5`（`sub` 内）和 `2 7`（`main`）。
->
-> 第二次 `sub(1,2)`：输出静态 `m=3,n=6`；`a = ++a` 使 `a=3`；`c = m++` 得 `c=3`、`m=4`；`d = n++` 得 `d=6`、`n=7`；返回 9。`main` 输出 `3` 和 `9`。
+> 第 1 次调用 `sub(1, 2)` 时，先输出静态 m = 2、n = 5；全局 a 增至 2；后置自增把旧值 2、5 分别赋给 c、d（静态 m、n 随之变为 3、6），返回 $2 + 5 = 7$，于是 `main` 输出 `2	7`。第 2 次调用沿用静态变量 3、6，先输出 `3	6`，全局 a 增至 3，返回 $3 + 6 = 9$，`main` 输出 `3	9`。
 
-> **理解关键**：现代 C++ 的求值顺序规则保证这里先自增再赋值，结果是确定的；但 `a = ++a;` 这种自赋值写法可读性差，旧教材/旧编译器上也容易引起争议，工程中应直接写 `++a;`。
+![全局变量与静态局部变量存储区分布及两次调用追踪过程](/images/cpp-review-rework/19-ii07-global-static-scope.webp)
+
+> **理解关键**：虽然现代 C++（C++17 起）明确了赋值的求值顺序使 `a = ++a;` 结果确定，但在旧标准（C++98/11）中同一标量在无序点之间被两次修改曾属未定义行为，且可读性极差；自己写代码时应直接写成 `++a;`。
 
 ## 三、程序填空（3 题）
 
@@ -496,43 +555,45 @@ $$
 编写程序，从键盘输入 `x` 和 `n`，使用递归函数求 $p_n(x)$。
 
 ```cpp
-#include<iostream>
+#include <iostream>
 using namespace std;
-double p( double x,int n );
-int main()
-{ int n;
+
+double p(double x, int n);
+
+int main() {
+    int n;
     double x;
     cout << "please input x and n:";
     cin >> x >> n;
-    cout << "p(" << x << "," << n << ")=" << p( x,n ) <<endl;
+    cout << "p(" << x << "," << n << ")=" << p(x, n) << endl;
 }
-double p( double x,int n )
-{
-    double t1,t2;
-    if( n == 0 )
-            ____(1)____ ; // return 1;
-    else
-          if( n == 1 )
-                ____(2)____ ; // return x;
-          else
-                {
-                 ____(3)____ ; // t1 = 3*p( x,n-1 );
-                  ____(4)____ ; // t2 = 2*p( x,n-2 );
-                     return t1-t2;
-                }
+
+double p(double x, int n) {
+    double t1, t2;
+    if (n == 0) {
+        ____(1)____; // return 1;
+    } else if (n == 1) {
+        ____(2)____; // return x;
+    } else {
+        ____(3)____; // t1 = 3*p( x,n-1 );
+        ____(4)____; // t2 = 2*p( x,n-2 );
+        return t1 - t2;
+    }
 }
 ```
 
 **答案：**
 
-1. `return 1;`
-2. `return x;`
-3. `t1 = 3 * p(x, n - 1);`
-4. `t2 = 2 * p(x, n - 2);`
+1. `return 1`
+2. `return x`
+3. `t1 = 3 * p(x, n - 1)`
+4. `t2 = 2 * p(x, n - 2)`
 
 > **补充说明**
 >
-> **解析：** 两个基准情形分别对应 $n=0$ 和 $n=1$；$n>1$ 时先递归求 $p_{n-1}$ 和 $p_{n-2}$，分别乘 3 和 2，再相减。注意递归调用必须使用 `n-1`、`n-2`，规模逐步缩小。
+> 本题与课堂习题 11 同源：空 (1)、(2) 对应 $n = 0$ 与 $n = 1$ 的递归基；因为最后一行固定为 `return t1 - t2;`，空 (3)、(4) 必须把系数 3 与 2 分别乘入 `t1` 和 `t2`（横线外已有分号，填语句主体即可；填带分号版本在考试中也常被接受，实际编译会多出一个无害空语句）。
+
+![二阶递推 p(x, 4) 的递归调用树：左支乘 3、右支乘 -2，展示基准终止与重叠子问题](/images/cpp-review-rework/16-q11-pn-recursion-tree.webp)
 
 ### 2. 验证哥德巴赫猜想
 
@@ -543,44 +604,52 @@ double p( double x,int n )
 ```
 
 ```cpp
-#include<iostream>
-#include<cmath>
+#include <iostream>
+#include <cmath>
 using namespace std;
-int fun1(int n)
-{ int i,mark=1;
-      if(n==1||n%2==0) mark =0;
-      for(i=3;i<=sqrt(n);i+=2)
-      {         if(n%i==0)
-{               ____(1)____ ;       }    } // mark =0
-      return mark;}
-void fun2(int m)
-{ int i;
-      for(i=2;i<=m/2;i++)
-      {         if( ____(2)____ ) // fun1(i)&&fun1(m-i)
-           {
-                cout<<i<<"+"<<m-i<<" ";
-                return;       }    }
+
+int fun1(int n) {
+    int i, mark = 1;
+    if (n == 1 || n % 2 == 0) {
+        mark = 0;
+    }
+    for (i = 3; i <= sqrt(n); i += 2) {
+        if (n % i == 0) {
+            ____(1)____; // mark = 0
+        }
+    }
+    return mark;
 }
-int main()
-{
-     int x=20;
-            ____(3)____ ; // fun2(x)
-     cout<<endl;
-     return 0;
+
+void fun2(int m) {
+    int i;
+    for (i = 2; i <= m / 2; i++) {
+        if (____(2)____) { // fun1(i) && fun1(m - i)
+            cout << i << "+" << m - i << " ";
+            return;
+        }
+    }
+}
+
+int main() {
+    int x = 20;
+    ____(3)____; // fun2(x)
+    cout << endl;
+    return 0;
 }
 ```
 
 **答案：**
 
-1. `mark = 0;`
+1. `mark = 0`
 2. `fun1(i) && fun1(m - i)`
-3. `fun2(x);`
+3. `fun2(x)`
 
 > **补充说明**
 >
-> **解析：** `fun1(n)` 判断 `n` 是否为素数：先把 1 和偶数标记为非素数，然后从 3 开始只检查奇数因子，发现因子就把 `mark` 置 0。`fun2(m)` 枚举 `i=2..m/2`，若 `i` 与 `m-i` 都是素数，输出这一对并返回。`main` 中 `x=20`，调用 `fun2(20)`，第一对满足条件的是 3 和 17，所以输出 `3+17`。
+> `fun1(n)` 先将 1 和偶数判为非素数，再用奇数从 3 试除到 $\sqrt{n}$，发现因子即把标记置 0（空 1）。`fun2(m)` 从 2 枚举到 $\lfloor m / 2 \rfloor$，检查 i 与 $m - i$ 是否同为素数（空 2），命中第一组解即输出并返回。`main` 中调用 `fun2(x)`（空 3），当 x = 20 时检验到 i = 3 命中 `3+17`。
 
-> **易错点**：`fun1` 把 2 也当成非素数（`n%2==0`），所以 `fun2` 不会使用 2 作为加数。若不小于 6 的偶数能拆成两个素数，两项必定都是奇数。用 2 作一项，另一项就是不小于 4 的偶数。程序实际只对 $20$ 搜索，找到 $3+17$。另有 `fun1(0)` 会返回 1（0 不是素数），但本题的 `i>=2`，不会传入 0。
+> **易错点**：原 `fun1` 存在两处边界瑕疵——`n % 2 == 0` 会把素数 2 误判为非素数，且传入 0 会返回 1。在本题不小于 6 的偶数拆分中，`i` 从 2 起步不会传入 0，且 2 加任何不小于 4 的偶数都不满足两素数之和，因此不影响 20 得出 `3+17`；但若把 `fun1` 复用到其他素数题，必须特判 `n == 2` 与 `n < 2`。
 
 ### 3. 整数反向输出
 
@@ -596,25 +665,26 @@ int main()
 ```
 
 ```cpp
-#include<iostream>
-#include<cmath>
-using namespace std ;
-void fun1(int) ;
-int main ()
-{
-       int i_num ;
-       while(cin >> i_num)
-       {
-       if(i_num<0)   ____(1)____ ; // cout<<'-'
-       fun1( ____(2)____ ) ; // abs(i_num)
-       cout << endl ;
-       }
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+void fun1(int);
+
+int main() {
+    int i_num;
+    while (cin >> i_num) {
+        if (i_num < 0) ____(1)____; // cout << '-'
+        fun1(____(2)____);          // abs(i_num)
+        cout << endl;
+    }
 }
-void fun1 ( int num )
-{
-     cout << num % 10 ;
-     if ( num/10 != 0 )
-                fun1( ____(3)____ ) ; // num/10
+
+void fun1(int num) {
+    cout << num % 10;
+    if (num / 10 != 0) {
+        fun1(____(3)____);          // num / 10
+    }
 }
 ```
 
@@ -626,9 +696,11 @@ void fun1 ( int num )
 
 > **补充说明**
 >
-> **解析：** 负数先输出负号，再用绝对值反转，避免 `%` 和 `/` 对负数的符号问题。`fun1` 先输出当前数的个位 `num % 10`，如果去掉个位后还不为 0，就递归处理 `num / 10`。因为先输出个位再递归，所以结果是逆序。例如 234567：输出 7、6、5、4、3、2，得到 765432；-12：先输出 `-`，再反转 12 得 21，结果是 -21。
+> 负数先单独输出负号（空 1）并取绝对值 `abs(i_num)`（空 2），从而避免负数取余带负号的干扰。进入 `fun1` 后采用**先输出、后递归**的顺序：先打印当前最低位 `num % 10`，只要去掉个位后的商 `num / 10` 不为 0，就继续递归处理 `num / 10`（空 3）。这样边压栈边打印，自然按从低位到高位的逆序输出；输入 0 时也会先输出 0 再因 `0 / 10 == 0` 终止。
 
-> **易错点**：`abs(INT_MIN)` 在补码下可能溢出，因为 `INT_MIN` 的绝对值无法用 `int` 表示；题目数据通常不会取到这个值。
+![先输出后递归实现整数反转过程：以 -3456 为例先输出负号，再依次边压栈边打印 6、5、4、3](/images/cpp-review-rework/19-iii03-reverse-int-recursion.webp)
+
+> **易错点**：补码下最小负数 `INT_MIN`（$-2^{31}$）的绝对值超出 32 位 `int` 上界，调用 `abs(INT_MIN)` 会溢出；常规考试输入不会落到该极端边界。
 
 ## 四、程序设计（10 题）
 
@@ -652,19 +724,19 @@ $$
 **参考程序：**
 
 ```cpp
-#include<iostream>
-#include<cmath>
+#include <iostream>
+#include <cmath>
 using namespace std;
 
 double sh(double x) {
-   return (exp(x) - exp(-x)) / 2;
+    return (exp(x) - exp(-x)) / 2;
 }
 
 int main() {
     double x, y;
     while (cin >> x) {
-         y = sh(1 + sh(x)) / (sh(2 * x) + sh(3 * x));
-         cout << y << endl;
+        y = sh(1 + sh(x)) / (sh(2 * x) + sh(3 * x));
+        cout << y << endl;
     }
     return 0;
 }
@@ -672,7 +744,11 @@ int main() {
 
 > **补充说明**
 >
-> **解析：** 先写双曲正弦函数 `sh`，再用它组合出分子和分母。`while(cin>>x)` 支持多组输入。代入 $x=1$：$\operatorname{sh}1\approx1.1752$，分子 $\operatorname{sh}(2.1752)\approx4.345$，分母 $\operatorname{sh}2+\operatorname{sh}3\approx3.627+10.018=13.645$，商约为 0.318451。
+> 把公共子运算封装成 `sh(double x)`，主函数即可直接按数学公式嵌套调用，代码结构与原式一一对应。代入样例 $x = 1.0$：
+>
+> - $\operatorname{sh}(1) \approx 1.175201$，分子 $\operatorname{sh}(1 + \operatorname{sh}1) \approx 4.345184$；
+> - 分母 $\operatorname{sh}(2) + \operatorname{sh}(3) \approx 3.626860 + 10.017875 = 13.644735$；
+> - 商约为 `0.318451`（按 `cout` 默认 6 位有效数字输出，与样例一致；注意若输入 $x = 0$，分母为 0 会产生除零无穷大）。
 
 ### 2. 幂和之比与溢出判断
 
@@ -698,46 +774,57 @@ Overflow
 **参考程序：**
 
 ```cpp
-#include<iostream>
-#include<cmath>
-#include<iomanip>
+#include <iostream>
+#include <cmath>
+#include <iomanip>
 using namespace std;
-double f( long k,long num );
-int main()
-{
+
+double f(long k, long num);
+
+int main() {
     long m, n, p;
     double s, f1, f2, f3;
-    while(cin>>m>>n>>p){
-         f1=f( 1, m );
-         f2=f( 3, n );
-         f3=f( 5, p );
-         if ( f1&&f2&&f3 )
-         {
-               s = ( f1 + f2) /f3;
-               cout << fixed << setprecision(4) << s << endl;
-         }
-         else
-               cout<<"Overflow"<<endl;
-      }
+
+    while (cin >> m >> n >> p) {
+        f1 = f(1, m);
+        f2 = f(3, n);
+        f3 = f(5, p);
+
+        if (f1 && f2 && f3) {
+            s = (f1 + f2) / f3;
+            cout << fixed << setprecision(4) << s << endl;
+        } else {
+            cout << "Overflow" << endl;
+        }
+    }
     return 0;
 }
-double f( long k,long num )
-{
+
+double f(long k, long num) {
     long i;
-    double sum=0;
-    for( i=1; i<=num && sum<2147483647; i++ )
-         sum = sum + pow( double (i),double (k) );
-    if (i<=num)
-         return 0; //溢出时返回
+    double sum = 0;
+
+    for (i = 1; i <= num && sum < 2147483647; i++) {
+        sum = sum + pow(double(i), double(k));
+    }
+    if (i <= num) {
+        return 0; // 溢出时返回
+    }
     return sum;
 }
 ```
 
 > **补充说明**
 >
-> **解析：** `f(k,num)` 计算 $\sum_{i=1}^{num} i^k$，用 `pow` 求幂。循环条件里加了 `sum < 2147483647`（`INT_MAX`），一旦累加和达到 int 上限就提前停止；如果停止时 `i <= num`，说明还没加完，返回 0 表示“溢出”。`main` 分别求 $k=1,m$、$k=3,n$、$k=5,p$ 的三段和，任意一段为 0 就输出 `Overflow`；否则按公式相除，保留 4 位小数。
+> 函数 `f(k, num)` 统一计算幂和 $\sum\limits_{i=1}^{\text{num}} i^k$。循环在累加和达到 `2147483647`（32 位有符号 `int` 上界 `INT_MAX`）时提前退出；若退出时仍有 `i <= num`（说明尚未加完），就返回 0 作为溢出哨兵。主函数只要发现三段和中任意一段为 0，即输出 `Overflow`。
+>
+> | 样例 `(m, n, p)` | `f1`（一次幂和） | `f2`（三次幂和） | `f3`（五次幂和） | 结果 |
+> | --- | --- | --- | --- | --- |
+> | `1 2 3` | $1$ | $1 + 8 = 9$ | $1 + 32 + 243 = 276$ | $\dfrac{10}{276} \approx 0.0362$ |
+> | `2 3 4` | $3$ | $1 + 8 + 27 = 36$ | $276 + 1024 = 1300$ | $\dfrac{39}{1300} = 0.0300$ |
+> | `1 200 300` | $1$ | 未超限 | 累加中途超 `INT_MAX`，返回 0 | `Overflow` |
 
-> **理解关键**：这里的“溢出”是按 `int` 范围判断的，不是 `double` 真正的溢出。`sum` 是 `double`，本身能表示更大的数；参考程序用 `INT_MAX` 作为题目约定的上限。另外在 Windows 上 `long` 是 32 位，和 `int` 范围相同；若在 64 位 Linux 上，`long` 是 64 位，但这个 `sum` 判断仍然按 int 上限执行。样例 1 2 3：$\dfrac{1+1+8}{1+32+243}=\dfrac{10}{276}\approx0.0362$；2 3 4：$\dfrac{3+36}{1+32+243+1024}=\dfrac{39}{1300}=0.0300$；1 200 300 时，`f(5,300)` 的 `sum` 在累加过程中超过 `2147483647`（`INT_MAX`）后，循环条件不再成立，而 `i` 仍不超过 300，`f` 返回 0；`main` 的 `if (f1&&f2&&f3)` 因 `f3` 为 0 而不成立，输出 `Overflow`。
+> **理解关键**：这里的“溢出”是题目约定的 `INT_MAX` 阈值判断（并非 `double` 本身溢出）。若刚好在最后一项 `i == num` 累加后才超过 `INT_MAX`，循环结束时 `i == num + 1`，`if (i <= num)` 不会触发——这是该哨兵写法的一处细微边界。
 
 ### 3. 线性同余随机数与四则运算练习
 
@@ -791,91 +878,102 @@ Your grades are: 80
 **参考程序：**
 
 ```cpp
-#include<iostream>
+#include <iostream>
 using namespace std;
-int Rand(int,int);            // 生成指定范围的随机数
 
-int main()
-{
-    int w,i,r,t = 0;
-    char op,answer;
-    int a,b,d;
-    while(1)         // 练习开始
-    {
-         cout<<"Start now? (Y or N)\n" ;
-         cin>>answer;
-         if (answer=='N'||answer=='n') break;
-         while(1)
-         {
-              cout << "Please enter difficulty (1 or 2):";
-              cin >> w;
-              if ( w != 1 && w != 2 )
-                    cout << "Input error, please re-enter!" << endl;
-              else break ;
-         }
-         while(1)
-         {
-              cout << "Please enter the type of operation (+, -, *, /):" ;
-              cin >> op;
-              if ( op != '+' && op != '-' && op != '*' && op != '/' )
-                    cout << "Input error, please re-enter!" << endl;
-              else
-                    break;
-         }
-         // 出 10 道题，每题 10 分
-         t=0;
-         for( i=1; i<=10; i++ )
-         {
-              while(1)
-              {
-                    if( w == 1 )
-                          { a = Rand(0,10); b = Rand(0,10); }
-                    else
-                          if( w == 2 )
-                                { a = Rand(10,100); b = Rand(10,100); }
-                    if ( op == '-' )
-                          if ( a<b ) continue ;                  // 使被减数大于减数
-                    if ( op == '/' )
-                          if ( int( a/b ) != (a / b) ) continue;    // 只做结果为整数的除法
-                    break;
-              }
-              cout << a << op << b << '=';
-              cin >> d;
-              switch ( op )
-              {
-                    case '+': r = a + b; break;
-                    case '-': r = a - b; break;
-                    case '*': r = a * b; break;
-                    case '/': r = a / b; break;
-              }
-              if ( r == d )
-              {
-                    cout << "You're right, get 10 points." << endl;
-                    t = t + 10;
-              }
-              else
-                    cout << "answer incorrectly." << endl;
-         }
-         cout << "Your grades are: " << t << endl;
+int Rand(int, int);            // 生成指定范围的随机数
+
+int main() {
+    int w, i, r, t = 0;
+    char op, answer;
+    int a, b, d;
+
+    while (1) {                // 练习开始
+        cout << "Start now? (Y or N)\n";
+        cin >> answer;
+        if (answer == 'N' || answer == 'n') break;
+
+        while (1) {
+            cout << "Please enter difficulty (1 or 2):";
+            cin >> w;
+            if (w != 1 && w != 2) {
+                cout << "Input error, please re-enter!" << endl;
+            } else {
+                break;
+            }
+        }
+
+        while (1) {
+            cout << "Please enter the type of operation (+, -, *, /):";
+            cin >> op;
+            if (op != '+' && op != '-' && op != '*' && op != '/') {
+                cout << "Input error, please re-enter!" << endl;
+            } else {
+                break;
+            }
+        }
+
+        // 出 10 道题，每题 10 分
+        t = 0;
+        for (i = 1; i <= 10; i++) {
+            while (1) {
+                if (w == 1) {
+                    a = Rand(0, 10);
+                    b = Rand(0, 10);
+                } else if (w == 2) {
+                    a = Rand(10, 100);
+                    b = Rand(10, 100);
+                }
+                if (op == '-') {
+                    if (a < b) continue;                  // 使被减数大于减数
+                }
+                if (op == '/') {
+                    if (int(a / b) != (a / b)) continue;  // 只做结果为整数的除法
+                }
+                break;
+            }
+
+            cout << a << op << b << '=';
+            cin >> d;
+
+            switch (op) {
+                case '+': r = a + b; break;
+                case '-': r = a - b; break;
+                case '*': r = a * b; break;
+                case '/': r = a / b; break;
+            }
+
+            if (r == d) {
+                cout << "You're right, get 10 points." << endl;
+                t = t + 10;
+            } else {
+                cout << "answer incorrectly." << endl;
+            }
+        }
+
+        cout << "Your grades are: " << t << endl;
     }
 }
 
-int Rand(int m, int n)
-{
-    static int r;         // 静态变量保留上一个随机数
-    do
-    {
-         r = ( 25173*r + 13849 ) % 65536 ;
-    } while (r<m||r>=n);
+int Rand(int m, int n) {
+    static int r;              // 静态变量保留上一个随机数
+    do {
+        r = (25173 * r + 13849) % 65536;
+    } while (r < m || r >= n);
     return r;
 }
 ```
 
 > **补充说明**
 >
-> **解析：** `Rand(m,n)` 用线性同余公式更新静态变量 `r`，并用 `do-while` 反复取数，直到落在 `[m,n)` 区间。`main` 先询问是否开始；`N/n` 退出。难度只接受 1 或 2，运算类型只接受四个符号，非法输入会提示并重新输入。每轮出 10 题：一级取 `Rand(0,10)`（0～9），二级取 `Rand(10,100)`（10～99）；减法要求 `a>=b`，除法要求 `a/b` 是整数（用 `int(a/b) != a/b` 判断），不满足就重新取数。每题 10 分，最后输出总分。样例输入中 `8` 是非法难度、`k` 是非法运算符，程序各提示一次后读到 1 和 `+`；10 个答案中第 4 个和第 10 个错误，得分 80。
+> `Rand(m, n)` 借助静态局部变量 `r`（默认零初始化）保存上一次的同余状态，通过拒绝采样循环不断推进，直到生成落在左闭右开区间 $[m, n)$ 内的数。
+>
+> `main` 分三阶段组织交互：首先确认是否开始；随后用两个带重试的 `while (1)` 校验难度（1 或 2）与运算符（加减乘除），样例中的 `8` 和 `k` 各触发一次错误提示；最后连出 10 题，每答对一题加 10 分。样例中第 4 题与第 10 题答错，最终得 80 分。
 
-> **易错点**：第一，`a`、`b` 都是 `int`，`a/b` 本身就是整数除法，所以 `int(a/b) != (a/b)` 恒为假，根本过滤不掉“除不尽”的除法题；若要按题意只出整除题，应改为 `if (a % b != 0) continue;`（并先保证 `b != 0`）。第二，当 `w==1` 时 `Rand(0,10)` 可能返回 0；如果 `op=='/'` 且 `b==0`，`int(a/b)` 会除零，参考程序没有防护。样例只用 `+`，所以这两处问题没有暴露。
+> **易错点**：原参考程序在除法分支存在两处真实 Bug（因样例只测了加法而未暴露）：
+>
+> 1. **整除过滤失效**：a 和 b 均为 `int`，`a / b` 本身已是整数除法，`int(a / b) != (a / b)` 恒为假，根本筛不掉不能整除的题目；正确写法应是 `if (a % b != 0) continue;`。
+> 2. **除零风险**：一级难度 `Rand(0, 10)` 可能返回 0，若 `op == '/'` 且 `b == 0` 会直接触发除零崩溃，须先判断 `if (b == 0 || a % b != 0) continue;`。
 
 ### 4. 勒让德多项式
 
@@ -903,41 +1001,52 @@ $$
 **参考程序：**
 
 ```cpp
-#include<iostream>
-#include<iomanip>
+#include <iostream>
+#include <iomanip>
 using namespace std;
-double p( double x,int n );
 
-int main()
-{
+double p(double x, int n);
+
+int main() {
     int n;
     double x;
-    while(cin >> x >> n){
-         cout << fixed<<setprecision(2)<< p( x,n ) <<endl;
+
+    while (cin >> x >> n) {
+        cout << fixed << setprecision(2) << p(x, n) << endl;
     }
     return 0;
 }
 
-double p( double x,int n )
-{
-   double t1,t2;
-   if( n == 0 )
+double p(double x, int n) {
+    double t1, t2;
+    if (n == 0) {
         return 1;
-   else
-        if( n == 1 )
-             return x;
-        else
-             {
-                  t1 = ( 2*n-1 )*p( x,n-1 );
-                  t2 = ( n-1 )*p( x,n-2 );
-                  return ( t1-t2 )/n;
-             }
+    } else if (n == 1) {
+        return x;
+    } else {
+        t1 = (2 * n - 1) * p(x, n - 1);
+        t2 = (n - 1) * p(x, n - 2);
+        return (t1 - t2) / n;
+    }
 }
 ```
 
 > **补充说明**
 >
-> **解析：** 两个基准情形是 $p_0=1$、$p_1=x$；$n>1$ 时递归求 $p_{n-1}$、$p_{n-2}$，按公式组合。注意 `(t1-t2)/n` 中 `n` 是整数，但 `t1`、`t2` 是 `double`，所以做的是浮点除法。`fixed<<setprecision(2)` 保留两位小数。样例 $x=1.5,n=5$ 得 33.08；$x=3.1,n=4$ 得 368.38。
+> 代码直接按三段递推式实现，因为 `t1` 与 `t2` 都是 `double`，末尾 `(t1 - t2) / n` 自动执行浮点除法而不会截断。以样例一 `x = 1.5, n = 5` 为例，逐阶递推值如下：
+>
+> | 阶数 n | $p_n(1.5)$ 的计算 | 约值 |
+> | --- | --- | --- |
+> | 0 | $1$ | `1.00` |
+> | 1 | $1.5$ | `1.50` |
+> | 2 | $\dfrac{3 \times 1.5 - 1 \times 1}{2}$ | `1.75` |
+> | 3 | $\dfrac{5 \times 1.75 - 2 \times 1.5}{3}$ | `1.92` |
+> | 4 | $\dfrac{7 \times 1.9167 - 3 \times 1.75}{4}$ | `2.04` |
+> | 5 | $\dfrac{9 \times 2.0417 - 4 \times 1.9167}{5}$ | `2.14` |
+>
+> 按题面印出的公式 $\dfrac{(2n-1)p_{n-1}(x)-(n-1)p_{n-2}(x)}{n}$ 计算，`x = 1.5, n = 5` 得到的是 `2.14`（`x = 3.1, n = 4` 得到 `5.38`），而不是样例中的 `33.08` 与 `368.38`。原因在于标准勒让德多项式递推式在第一项里**乘了因子 $x$**：$p_n(x) = \dfrac{(2n-1)x\,p_{n-1}(x) - (n-1)p_{n-2}(x)}{n}$。代入含 $x$ 的标准公式时：$p_2(1.5) = 2.875$、$p_3(1.5) = 6.1875$、$p_4(1.5) = 14.0859$、$p_5(1.5) = 33.0820 \approx 33.08$，$p_4(3.1) = 368.3779 \approx 368.38$，与样例完全吻合。
+
+> **关键结论**：原资料的题面公式与参考代码均**漏乘了一个因子 `x`**（`t1` 写成了 `(2 * n - 1) * p(x, n - 1)`，而标准勒让德多项式及题面样例 `33.08`、`368.38` 对应的是 `(2 * n - 1) * x * p(x, n - 1)`）。上文保持原参考代码不变；若要得到样例输出 `33.08` 与 `368.38`，必须把 `t1` 补成 `(2 * n - 1) * x * p(x, n - 1)`。
 
 ### 5. 猜数游戏
 
@@ -946,45 +1055,47 @@ double p( double x,int n )
 **参考程序：**
 
 ```cpp
-#include<iostream>
+#include <iostream>
 using namespace std;
+
 int guess(int k = 0);
-int main()
-{
+
+int main() {
     int answer;
+
     // 首次猜测，输出 500
     cout << guess() << endl;
-    while (true)
-    {
-         cin >> answer;
-         if (answer == 0)
-         {
-               // 猜中了，结束循环
-               break;
-         }
-         // 根据用户输入继续猜测并输出结果
-         cout << guess(answer) << endl;
+
+    while (true) {
+        cin >> answer;
+        if (answer == 0) {
+            // 猜中了，结束循环
+            break;
+        }
+        // 根据用户输入继续猜测并输出结果
+        cout << guess(answer) << endl;
     }
     return 0;
 }
-int guess(int k)
-{
+
+int guess(int k) {
     static int min = 1;
     static int max = 1000;
     static int g = 500; // 初始猜测值
-    switch (k)
-    {
-    case 0: // 首次调用，不改变范围
-          break;
-    case 1: // 猜测值太大，调整上限
-          max = g - 1;
-          break;
-    case -1: // 猜测值太小，调整下限
-          min = g + 1;
-          break;
-    default: // 无效输入
-          return g;
+
+    switch (k) {
+        case 0: // 首次调用，不改变范围
+            break;
+        case 1: // 猜测值太大，调整上限
+            max = g - 1;
+            break;
+        case -1: // 猜测值太小，调整下限
+            min = g + 1;
+            break;
+        default: // 无效输入
+            return g;
     }
+
     // 计算新的猜测值（二分法）
     g = (min + max) / 2;
     return g;
@@ -993,7 +1104,9 @@ int guess(int k)
 
 > **补充说明**
 >
-> **解析：** `min`、`max`、`g` 都是静态变量，跨调用保留。第一次 `guess()` 的参数用默认值 0，不改变范围，计算 `g=(1+1000)/2=500` 并返回。之后每读一个反馈：1 表示猜大了，`max=g-1`；-1 表示猜小了，`min=g+1`；然后重新取中点。猜中时输入 0，`main` 退出。若输入不是 1、-1、0，`default` 直接返回当前 `g`，范围不变。
+> `guess` 通过三个 `static` 变量在多次调用间记住当前候选闭区间 `[min, max]` 与上一次猜测值 `g`。首次以默认参数 `guess()`（即 `k = 0`）调用，区间保持 `[1, 1000]`，返回中点 `500`；此后依据玩家反馈收窄右端（`max = g - 1`）或左端（`min = g + 1`），每次至少把区间缩小一半，最多 10 次即可锁定 1～1000 中的任意目标。非法反馈走 `default` 返回原值，不破坏区间。
+
+![静态变量驱动的二分猜数过程：以目标值 312 为例展示候选区间随反馈逐轮折半收缩](/images/cpp-review-rework/19-iv05-binary-search-guess.webp)
 
 ### 6. 股票一次交易的最大利润
 
@@ -1023,18 +1136,18 @@ using namespace std;
 int maxProfit(int prices[]) {
     int maxPro = 0;
     int minPrice = 9999999;
+
     for (int i = 0; i < 7; i++) {
-         minPrice = minPrice>prices[i] ? prices[i] : minPrice;
-         maxPro = maxPro> (prices[i] - minPrice) ? maxPro : (prices[i]-minPrice);
+        minPrice = minPrice > prices[i] ? prices[i] : minPrice;
+        maxPro = maxPro > (prices[i] - minPrice) ? maxPro : (prices[i] - minPrice);
     }
     return maxPro;
 }
-int main()
-{
+
+int main() {
     int x[7];
-    while (cin >> x[0] >> x[1] >> x[2] >> x[3] >> x[4] >> x[5] >> x[6])
-    {
-         cout << maxProfit(x) << endl;
+    while (cin >> x[0] >> x[1] >> x[2] >> x[3] >> x[4] >> x[5] >> x[6]) {
+        cout << maxProfit(x) << endl;
     }
     return 0;
 }
@@ -1042,9 +1155,11 @@ int main()
 
 > **补充说明**
 >
-> **解析：** 只允许一次买卖，所以遍历价格时维护“到目前为止的最低买入价”`minPrice`，并用当前价格减去 `minPrice` 更新最大利润 `maxPro`。这样一次遍历就能保证卖出日在买入日之后。样例第一条 `7 1 3 5 6 4 1`：最低价 1，之后最高价 6，利润 5；第二条最低 3、最高 12，利润 9；第三条最低 4、最高 7，利润 3；第四条最低 2、最高 8，利润 6。
+> 交易必须先买后卖，因此在第 i 天卖出所能拿到的最高利润，等于当天价格减去“截至第 i 天的历史最低价”。函数仅需一次线性扫描，同步维护 `minPrice` 与 `maxPro`，即可在 $O(n)$ 时间求得最优解。四组样例的最优买卖点分别为 `1→6`（利 5）、`3→12`（利 9）、`4→7`（利 3）和 `2→8`（利 6）。
 
-> **易错点**：输入格式有一处不一致：样例第一行的 `4` 应是样例个数 $N$，题目也说“输入包含多个样例 N”；但参考程序没有读取 $N$，而是每 7 个整数直接处理一个样例。若把样例首行 `4` 原样输入，程序会把它当成第一个价格，导致后面错位（实测输出 5、11、20、7）；若评测数据不含 $N$（从 `7 1 3 ...` 开始），程序输出才与样例一致（5、9、3、6）。按题面应先读 $N$，再循环 $N$ 次，每次读 7 个价格。这里保留原参考程序并指出问题。
+![一次买卖股票最大利润单遍扫描过程：以样例 7, 1, 3, 5, 6, 4, 1 展示 minPrice 与 maxPro 的同步更新](/images/cpp-review-rework/19-iv06-stock-max-profit.webp)
+
+> **易错点**：样例首行的 `4` 表示共有 4 组测试数据，但参考程序没有先读组数 `N`，而是直接每读 7 个整数算一组。若把样例全文照抄喂给参考程序，首行 `4` 会被当成第一组第 1 天股价导致后续全部错位（输出 5、11、20、7）；按题面应先读 `int N; cin >> N;` 再循环 `N` 次。另注：若股价持续下跌，`maxPro` 保持 0（不交易）。
 
 ### 7. 组合数（多文件）
 
@@ -1075,51 +1190,57 @@ $$
 // Fabricate.h
 #ifndef FABRICATE_H
 #define FABRICATE_H
-int Fabricate( int m,int n );
-int Multi( int m, int n );
+
+int Fabricate(int m, int n);
+int Multi(int m, int n);
+
 #endif
 ```
 
 ```cpp
 // main.cpp
-#include<iostream>
-using namespace std;
+#include <iostream>
 #include "Fabricate.h"
-int main()
-{
-    int m ,n;
+using namespace std;
+
+int main() {
+    int m, n;
     cout << "input m and n:";
     cin >> m >> n;
-    cout << "Fabricate(" << m << "," << n << ")=" << Fabricate( m, n ) << endl;
-     return 0;
+    cout << "Fabricate(" << m << "," << n << ")=" << Fabricate(m, n) << endl;
+    return 0;
 }
 ```
 
 ```cpp
 // Fabricate.cpp
 #include "Fabricate.h"
-int Fabricate( int m, int n )
-{
-    return Multi( m, m-n + 1 ) / Multi( n, 1 );
+
+int Fabricate(int m, int n) {
+    return Multi(m, m - n + 1) / Multi(n, 1);
 }
 ```
 
 ```cpp
 // Multi.cpp
-int Multi( int m, int n )
-{
+int Multi(int m, int n) {
     int i, t = 1;
-    for( i=n; i<=m; i++ )
-    t = t * i;
+    for (i = n; i <= m; i++) {
+        t = t * i;
+    }
     return t;
 }
 ```
 
 > **补充说明**
 >
-> **解析：** `Multi(m,n)` 返回 $m\times(m-1)\times\cdots\times n$。`Fabricate(m,n)` 用 $\frac{m(m-1)\cdots(m-n+1)}{n!}$ 计算 $C_m^n$：分子是 $P(m,n)$，分母是 $n!$，两者相除正好是组合数。头文件用 `#ifndef/#define/#endif` 防止重复包含，`main.cpp` 和 `Fabricate.cpp` 都包含它。
+> 多文件项目的标准拆分方式是“头文件放声明，源文件放定义”。`Fabricate.h` 用 `#ifndef / #define / #endif` 防止重复包含，`main.cpp` 与 `Fabricate.cpp` 各自 `#include "Fabricate.h"` 以获知函数签名，编译后由链接器把三个目标文件合并。
+>
+> 算法上，`Fabricate(m, n)` 化简掉了 $(m - n)!$，用 $\dfrac{m(m - 1)\cdots(m - n + 1)}{n!}$ 计算组合数。
 
-> **关键结论**：样例 `15 12` 的正确结果是 455。参考程序会先计算分子 $\dfrac{15!}{3!}=217\,945\,728\,000$，在 32 位 `int` 中发生有符号溢出，程序行为未定义。利用 $C_m^n=C_m^{m-n}$，先取 `n = min(n, m - n)`，该组样例就只需计算 $\dfrac{15\times14\times13}{3\times2\times1}$。更大的输入还须检查中间运算和最终结果是否超出类型范围。
+![组合数多文件编译链接结构与中间溢出优化对比：展示四文件包含链接及 C(15, 12)=C(15, 3) 的防溢出效果](/images/cpp-review-rework/19-iv07-multifile-comb.webp)
+
+> **关键结论**：原参考代码对第一组样例 `15 12` 实际会**溢出出错**——它先算分子 $\dfrac{15!}{3!} = 217\,945\,728\,000$，远超 32 位 `int` 上界 `2,147,483,647`，触发有符号整数溢出。利用对称性 $C_m^n = C_m^{m - n}$，在 `Fabricate` 开头令 `n = (n > m - n) ? (m - n) : n;` 后，`15 12` 立即可转化为 $\dfrac{15 \times 14 \times 13}{3 \times 2 \times 1} = 455$；面对更大规模输入还可进一步采用 `long long` 或“边乘边除”策略。
 
 ### 8. 美素数
 
@@ -1140,43 +1261,42 @@ Case #3: 4
 **参考程序：**
 
 ```cpp
-#include<iostream>
-#include<cmath>
+#include <iostream>
+#include <cmath>
 using namespace std;
 
-int prime(int x)
-{
-    if (x == 1)return 0;
+int prime(int x) {
+    if (x == 1) return 0;
     int i, k = sqrt((double)x);
-    for (i = 2; i <= k; i++)if (x%i == 0)return 0;
-    return 1;
-}
-int b_prime(int x)
-{
-    int y = 0;
-    if (!prime(x))return 0;
-    while (x)
-    {
-          y += (x % 10);
-          x /= 10;
+    for (i = 2; i <= k; i++) {
+        if (x % i == 0) return 0;
     }
-    if (!prime(y))return 0;
     return 1;
 }
-int main()
-{
+
+int b_prime(int x) {
+    int y = 0;
+    if (!prime(x)) return 0;
+    while (x) {
+        y += (x % 10);
+        x /= 10;
+    }
+    if (!prime(y)) return 0;
+    return 1;
+}
+
+int main() {
     int T, L, R, s, i, t;
     cin >> T;
     t = T;
-    while (T--)
-    {
-         s = 0;
-         cin>>L>>R;
-         for (i = L; i <= R; i++)
-         {
-              if (b_prime(i))s++;
-         }
-         cout<<"Case #"<<t-T<<": "<<s<<endl;
+
+    while (T--) {
+        s = 0;
+        cin >> L >> R;
+        for (i = L; i <= R; i++) {
+            if (b_prime(i)) s++;
+        }
+        cout << "Case #" << t - T << ": " << s << endl;
     }
     return 0;
 }
@@ -1184,9 +1304,9 @@ int main()
 
 > **补充说明**
 >
-> **解析：** `prime(x)` 用试除法判断素数：1 不是素数；从 2 试到 $\lfloor\sqrt{x}\rfloor$，发现因子就返回 0。`b_prime(x)` 先判断 `x` 本身，再逐位求数字和 `y`，判断 `y` 是否素数；`x` 是值传递，函数内修改不影响调用者。`main` 读 `T`，用 `t=T` 保存总数，`while(T--)` 处理每组，`Case #` 后面的编号是 `t-T`，从 1 开始。
+> 程序分两层抽象：`prime(x)` 试除到 $\lfloor\sqrt{x}\rfloor$ 判素；`b_prime(x)` 先检验 `x` 本身是否素数（若否立即短路返回），再拆解各位求和 `y` 并复检 `prime(y)`（因 `x` 是值传递，循环修改不影响外层循环变量 `i`）。主函数用 `t` 备份总组数，在 `while (T--)` 中以 `t - T` 生成从 1 递增的组号。
 
-> **理解关键**：按最大约束 $T=10000$、$R=10^6$，每组都从 $L$ 扫到 $R$ 并逐个试除，最坏约 $10^{10}$ 次判断，可能超时。更稳的做法是先筛出 $10^6$ 以内的素数，再预处理“美素数”的前缀和，每组用前缀和 $O(1)$ 查询。参考程序是直观写法，适合小数据。
+> **理解关键**：在题目上限 $T = 10\,000$、$R = 10^6$ 下，每组查询都暴力扫描 $[L, R]$ 并逐个试除会严重超时。若在 OJ 上处理满数据，应先用埃氏筛/欧拉筛预处理 $10^6$ 以内的素数表，再构造美素数个数的前缀和数组 `prefix[i]`，每次询问只需 $O(1)$ 输出 `prefix[R] - prefix[L - 1]`。
 
 ### 9. 各位数字不重复的整数个数
 
@@ -1206,35 +1326,32 @@ int main()
 ```cpp
 #include <iostream>
 using namespace std;
-int permutation(int n, int r)
+
 // 计算排列组合数 P(n, r) = n * (n - 1) * ... * (n - r + 1)
-{
-    if (r == 0)
-    {
-          return 1;
-    }
-    else {
-          return n * permutation(n - 1, r - 1);
+int permutation(int n, int r) {
+    if (r == 0) {
+        return 1;
+    } else {
+        return n * permutation(n - 1, r - 1);
     }
 }
+
 int countNumbersWithUniqueDigits(int n) {
     // 计算每个数字长度下排列组合数的累加和
     int sum = 1;
-    if (n > 0)
-    {
-         int end = (n > 10) ? 10 : n;
-         for (int i = 0; i < end; i++)
-         {
-              sum += 9 * permutation(9, i);
-         }
+    if (n > 0) {
+        int end = (n > 10) ? 10 : n;
+        for (int i = 0; i < end; i++) {
+            sum += 9 * permutation(9, i);
+        }
     }
     return sum;
 }
-int main()
-{
+
+int main() {
     int n;
     while (cin >> n) {
-         cout << countNumbersWithUniqueDigits(n) << endl;
+        cout << countNumbersWithUniqueDigits(n) << endl;
     }
     return 0;
 }
@@ -1242,9 +1359,16 @@ int main()
 
 > **补充说明**
 >
-> **解析：** 按位数统计。`sum` 先计 1 个数：0。对于长度为 `i+1` 的数：第一位可取 1～9，共 9 种；后面 `i` 位从剩下的 9 个数字（包括 0）中依次选，方案数是 $P(9,i)$；所以长度为 `i+1` 的贡献是 $9\times P(9,i)$。`i` 从 0 到 `end-1`，`end=min(n,10)`，因为超过 10 位必然有重复数字。`n=1`：1+9=10；`n=2`：1+9+81=91。
-
-> **理解关键**：题面写“0 到 $10^n$ 之间”，参考程序按标准的 $[0,10^n)$ 计数（即小于 $10^n$）。对 `n=1`、`n=2` 的样例两种理解结果相同；`n=0` 时程序返回 1（只计 0）。
+> 按位数分类计数。先把单独的 `0` 计入初值 `sum = 1`；对于正整数，最高位有 1～9 共 9 种选择，剩下的 `i` 位从剩余 9 个数字（包含 0）中不重复选取，方案数为 $P(9, i)$：
+>
+> | 位数 $i + 1$ | 最高位选择 | 其余位排列 $P(9, i)$ | 该位数贡献 | 累计总数 `sum` |
+> | --- | --- | --- | --- | --- |
+> | 特例 `0` | — | — | 1 | 1（对应 $n = 0$） |
+> | 1 位（$i = 0$） | 9 | $P(9, 0) = 1$ | 9 | 10（对应 $n = 1$） |
+> | 2 位（$i = 1$） | 9 | $P(9, 1) = 9$ | 81 | 91（对应 $n = 2$） |
+> | 3 位（$i = 2$） | 9 | $P(9, 2) = 72$ | 648 | 739（对应 $n = 3$） |
+>
+> 十进制数字总共只有 0～9 共 10 个，超过 10 位按抽屉原理必然出现重复数字，因此 `end = (n > 10) ? 10 : n` 在 10 处截断。程序按标准半开区间 $[0, 10^n)$ 计数，$n = 0$ 时返回 1。
 
 ### 10. 字典序第 k 个数
 
@@ -1268,43 +1392,45 @@ int main()
 #include <stdio.h>
 using namespace std;
 
-int numbersBeginWith(int n, int prefix) // 返回多少个数字以前缀开始并在 N 内
-{
+// 返回多少个数字以前缀开始并在 N 内
+int numbersBeginWith(int n, int prefix) {
     int fac = 1;
     int count = 0;
+
     for (int digit = 1; digit <= 9; digit++) {
-         int min = prefix*fac;
-         int max = prefix*fac + fac - 1;
-         if (n < min)
-              break;
-         else if (min <= n && n <= max) {
-              count += (n - min + 1);
-              break;
-         }
-         else
-              count += fac;
-         fac *= 10;
+        int min = prefix * fac;
+        int max = prefix * fac + fac - 1;
+
+        if (n < min) {
+            break;
+        } else if (min <= n && n <= max) {
+            count += (n - min + 1);
+            break;
+        } else {
+            count += fac;
+        }
+        fac *= 10;
     }
     return count;
 }
+
 int findKthNumber(int n, int k, int start = 0) {
-     if (k > 0) {
-          for (int i = (start == 0) ? 1 : 0; i <= 9; i++) { // 追加 0-9 到前缀
-               int count = numbersBeginWith(n, 10 * start + i);
-               if (k <= count) // 如果 k <= count，则答案以前缀开头
-                     return findKthNumber(n, k - 1, 10 * start + i);
-               k -= count; // 如果答案不以前缀开头，则删除以此前缀开头的所有数字
-          }
-     }
-     return start;
+    if (k > 0) {
+        for (int i = (start == 0) ? 1 : 0; i <= 9; i++) { // 追加 0-9 到前缀
+            int count = numbersBeginWith(n, 10 * start + i);
+            if (k <= count) { // 如果 k <= count，则答案以前缀开头
+                return findKthNumber(n, k - 1, 10 * start + i);
+            }
+            k -= count; // 如果答案不以前缀开头，则删除以此前缀开头的所有数字
+        }
+    }
+    return start;
 }
 
-int main()
-{
+int main() {
     int n, k;
-    while (cin >> n >> k)
-    {
-         cout << findKthNumber(n, k, 0) << endl;
+    while (cin >> n >> k) {
+        cout << findKthNumber(n, k, 0) << endl;
     }
     return 0;
 }
@@ -1312,10 +1438,19 @@ int main()
 
 > **补充说明**
 >
-> **解析：** 把 1～n 按字典序看成一棵前缀树：根下是 1～9，每个结点下接 0～9。`numbersBeginWith(n,prefix)` 统计以 `prefix` 为前缀、且不超过 `n` 的整数个数：按位数从短到长，`fac` 是当前位的权值，区间 `[prefix*fac, prefix*fac+fac-1]` 是该前缀在这一层的完整范围；若 `n` 小于区间左端，后面的更长数字也不会存在，直接 `break`；若 `n` 落在区间内，只取到 `n`，加 `n-min+1` 后结束；否则整层有 `fac` 个数，继续下一层。`findKthNumber` 从最高层开始，依次尝试每个前缀：如果 `k` 不超过该前缀子树的个数，说明答案在这个子树里，递归时 `k-1` 跳过前缀本身；否则 `k` 减去整个子树，试下一个前缀。`k` 是 1 起的序号。样例 `18 5`：字典序前几个是 1、10、11、12、13，第 5 个是 13。
+> 若把 1～n 真正排序会消耗 $O(n \log n)$ 时间；高效做法是把 1～n 视作一棵**十叉前缀树**（根下挂 1～9，每个结点下挂 0～9），字典序正好对应这棵树的前序遍历。
+>
+> - **`numbersBeginWith(n, prefix)`**：按十进制位数由短到长逐层统计以 `prefix` 开头的合法数字个数。当前层权值 `fac` 覆盖区间 `[prefix * fac, prefix * fac + fac - 1]`：若 `n < min` 说明已超出上界直接结束；若 `n` 落在区间内，累加截断长度 `n - min + 1` 后结束；否则整层满员，加上 `fac` 再把 `fac` 乘 10 进入下一层。
+> - **`findKthNumber(n, k, start)`**：枚举当前前缀的后继数字 `i`（顶层无前导零从 1 起，其余层从 0 起）。若剩余目标 `k <= count`，说明第 k 个数就在这棵子树内，递归深入 `10 * start + i`，并令 `k - 1` 跳过该前缀本身；否则直接 `k -= count` 跳过整棵子树。当 `k == 0` 时，`start` 就是最终答案。
+
+![十叉前缀树查找字典序第 k 个数过程：以 n=18, k=5 为例展示分层计数与子树剪枝路径，定位到 13](/images/cpp-review-rework/19-iv10-lex-prefix-tree.webp)
+
+> **易错点**：当 `n` 接近 $10^9$（`int` 上限）时，`numbersBeginWith` 里的 `prefix * fac` 和 `fac *= 10` 在 32 位 `int` 下可能溢出，大范围数据应将 `min`、`max`、`fac` 改为 `long long`。
 
 ## 小结
 
-> **补充说明**
+> **关键结论**
 >
-> 习题 4 的主线是函数：原型与定义、参数传递、默认参数、重载、作用域与存储期、递归，以及多文件组织和头文件保护。选择题主要考语法细节；读程序题要关注局部变量是否每次调用重新初始化、静态变量是否跨调用保留、默认参数如何从右向左匹配；程序填空题集中在递归的基准情形和递归步；程序设计题则把函数复用到数学公式、随机数、二分搜索、动态规划和前缀统计等问题中。参考程序中几处与样例不一致的地方（组合数溢出、股票输入中的 N、除零边界）已在对应题目中标明，复习时既要会写直观版本，也要知道这些边界为什么需要处理。
+> - **声明、重载与默认参数**：原型可省参数名但不能省类型；函数重载只看形参列表不看返回类型；默认参数必须从右向左连续设置；禁止在程序内调用 `main`。
+> - **作用域与存储期**：普通局部变量每次调用重新初始化，`static` 局部变量只初始化一次且跨调用保留，同名局部遮蔽全局时用 `::` 访问全局对象。
+> - **递归与工程边界**：先定基准再区分“先处理后递归”与“先递归后处理”，警惕二阶递归的指数重复计算；多文件项目用头文件保护隔离声明与定义，并留心原资料中勒让德公式漏乘 `x`、组合数中间溢出、股票未读组数 `N` 及四则运算除零等边界细节。

@@ -2,7 +2,7 @@
 slug: "17-final-review-exam-a"
 title: "总复习（一）· 2024–2025 学年第一学期期末 A 卷"
 summary: "31 道期末试题，附答题纸参考答案与解析，涵盖基础语法、指针、递归和链表。"
-updatedAt: "2026-12-14"
+updatedAt: "2026-12-21"
 content_type: "reference"
 group: "homework"
 displayNumber: "12"
@@ -17,11 +17,11 @@ sources: [{"kind": "article", "title": "期末 A 卷原题", "url": "https://dri
 **答案速查**
 
 | 题号 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 答案 | D | A | C | B | B | B | B | A | C | D |
 
 | 题号 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
-|---|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 答案 | D | B | A | C | B | A | B | C | C | D |
 
 **评分标准**：该大题为客观题，每答对一道得1分，答错得0分。
@@ -37,7 +37,11 @@ sources: [{"kind": "article", "title": "期末 A 卷原题", "url": "https://dri
 
 **答案：D。**
 
-> **补充说明**　`variable2` 以字母开头，后续可包含数字。`2variable` 不能作为标识符，`switch` 是关键字。`int$` 中的 `$` 只在某些编译器扩展下可用。
+> **补充说明**
+>
+> C++ 标识符只能由字母、数字和下划线组成，且首字符不能是数字，也不能与关键字重名。`variable2` 满足全部要求。
+>
+> A 以数字开头非法；C 中的 `switch` 是语言关键字；B 中的 `$` 不属于标准字符集，仅在部分编译器扩展中放行。
 
 ### 2. 枚举类型声明
 
@@ -50,9 +54,11 @@ sources: [{"kind": "article", "title": "期末 A 卷原题", "url": "https://dri
 
 **答案：A。**
 
-> **补充说明**　A 声明了一个名为 `Color` 的枚举类型，枚举项默认从 0 开始，语法正确。B 把枚举项写成变量初始化的形式，语法错误。D 在枚举项前加数字，语法错误。
+> **补充说明**
 >
-> C 也符合标准 C++ 语法，声明匿名枚举并定义变量 `color`。若要求声明**具名**枚举类型，则选 A。答题纸给出的答案为 A。
+> A 声明了一个具名枚举类型 `Color`，三个枚举项默认依次取值 0、1、2，写法规范。B 缺少花括号定义体并误按变量初始化书写，D 把数字放在枚举名之前，二者均为语法错误。
+>
+> C 在标准 C++ 中也合法，表示定义一个匿名枚举类型并同时声明变量 `color`；题目侧重声明**具名枚举类型**，答题纸参考答案为 A。
 
 ### 3. 不返回任何值的函数声明
 
@@ -65,7 +71,9 @@ sources: [{"kind": "article", "title": "期末 A 卷原题", "url": "https://dri
 
 **答案：C。**
 
-> **补充说明**　返回类型为 `void` 表示不返回值；A 的返回类型写法本身非法；B、D 分别返回 `int`、`char`。
+> **补充说明**
+>
+> 函数头的最左侧写返回类型，`void` 表示不返回值；参数表里的 `(void)` 表示不接收参数（在 C++ 中与空括号 `()` 等价）。A 在末尾多写 `void` 语法错误，B 与 D 分别返回 `int` 和 `char`。
 
 ### 4. 结构体数组声明
 
@@ -78,7 +86,11 @@ sources: [{"kind": "article", "title": "期末 A 卷原题", "url": "https://dri
 
 **答案：B。**
 
-> **补充说明**　B 定义结构体类型的同时声明数组 `students[5]`。A 和 D 把方括号写在变量名之前。C 若要成立，须先定义 `Student` 类型。
+> **补充说明**
+>
+> B 在定义结构体 `Student` 的同时声明了含 5 个元素的数组 `students[5]`，写法完整合法。
+>
+> C++ 中数组维度的方括号必须紧跟变量名之后，A、D 错把方括号放在类型名后（属 Java/C# 风格）；C 缺少前置的 `Student` 类型定义，不能独立成立。
 
 ### 5. 整数除法与浮点除法
 
@@ -98,7 +110,12 @@ int d = 5.0 / 2;
 
 **答案：B。**
 
-> **易错点**　**补充说明**　`5 / 2` 的两个操作数都是 `int`，先做整数除法得 2，再转换成 `double`，所以 `a` 是 2.0；`5.0 / 2` 是浮点除法，`b` 是 2.5；`c` 是整数除法，得 2；`d` 把 2.5 赋给 `int`，向零截断得 2。
+> **补充说明**
+>
+> 除法种类由**运算符两侧操作数的类型**决定，而不是由左侧接收变量的类型决定：
+>
+> - `5 / 2` 两侧都是 `int`，先做整数除法得 2，再隐式转为 `double` 存入 a（值为 2.0），直接存入 c 得 2；
+> - `5.0 / 2` 含浮点操作数，做浮点除法得 2.5，存入 b 为 2.5；存入 `int` 变量 d 时直接**向零截断**小数部分，得 2 而非四舍五入的 3。
 
 ### 6. `if` 后的分号
 
@@ -106,8 +123,8 @@ int d = 5.0 / 2;
 
 ```cpp
 int grade = 100;
-if ( grade >= 60 );
-       cout << "Passed";
+if (grade >= 60);
+    cout << "Passed";
 cout << " Failed";
 ```
 
@@ -118,17 +135,20 @@ cout << " Failed";
 
 **答案：B。**
 
-> **易错点**　**补充说明**　`if (grade >= 60);` 中的分号是空语句，`if` 的条件成立时只执行这个空语句；后面的 `cout << "Passed";` 与 `if` 无关，总会执行；再输出 `" Failed"`。实际输出是 `Passed Failed`（中间有一个空格），选项 B 写作 `PassedFailed` 是排版省略了空格，按题意选 B。
+> **补充说明**
+>
+> `if (grade >= 60);` 末尾多出的分号代表一条**空语句**，`if` 仅控制这个分号。下一行的 `cout << "Passed";` 已经处于 `if` 之外，无论成绩是否及格都会无条件执行，接着再执行 `cout << " Failed";`。
+>
+> 严格按字符串字面量运行，屏幕实际输出 `Passed Failed`（两词之间有一个空格）；试卷选项 B 写成 `PassedFailed` 是排版省去了空格，按题意选 B。
 
 ### 7. `switch` 的贯穿
 
 **原题**　已知 `char grade = 'A';`，执行以下语句则输出（ ）。
 
 ```cpp
-switch ( grade )
-{
-    case 'A' : cout << "A";
-    case 'B' : cout << "B"; break;
+switch (grade) {
+    case 'A': cout << "A";
+    case 'B': cout << "B"; break;
 }
 ```
 
@@ -139,7 +159,9 @@ switch ( grade )
 
 **答案：B。**
 
-> **易错点**　**补充说明**　`case 'A'` 后没有 `break`，执行完 `cout << "A"` 会继续执行 `case 'B'` 的语句，输出 `B`，然后遇到 `break` 退出。
+> **补充说明**
+>
+> `grade` 为 `'A'`，从 `case 'A'` 进入并输出 A。因为该分支末尾没有 `break`，控制流会直接向下贯穿进入 `case 'B'`，继续输出 B，遇到 `break` 后才跳出 `switch`，最终输出 `AB`。
 
 ### 8. 空循环体与随后的语句块
 
@@ -148,15 +170,17 @@ switch ( grade )
 ```cpp
 #include <iostream>
 using namespace std;
-int main()
-{
+
+int main() {
     int i = 2024, j = 12, sum1 = 0, sum2 = 0;
-    while (--i) ;
+
+    while (--i);
     {
         sum1 += ++i;
     }
     cout << sum1;
-    while (j--) ;
+
+    while (j--);
     {
         sum2 += ++j;
     }
@@ -171,7 +195,16 @@ int main()
 
 **答案：A。**
 
-> **补充说明**　`while (--i) ;` 的循环体是空语句，`i` 从 2024 递减到 0 时条件为假，循环结束，此时 `i == 0`；紧随其后的 `{ sum1 += ++i; }` 是一个普通语句块，只执行一次，`++i` 使 `i` 变为 1，`sum1` 变为 1。接着 `while (j--) ;` 让 `j` 从 12 递减到 -1 时条件为假（`j--` 先用 0 判断，再自减），循环结束；后面的语句块执行一次，`++j` 使 `j` 变为 0，`sum2` 仍为 0。因此输出 `1` 和 `0`，连起来是 `10`。
+> **补充说明**
+>
+> 两个 `while` 条件括号后面都紧跟分号，循环体都是空语句，下面各自缩进的花括号只是普通复合语句，只执行一次。两段代码的真正差异在于前置与后置自减退出循环时的终值不同：
+>
+> - 第一段 `while (--i);` 先把 i 减 1 再判断，减到 0 时条件为假立即退出，此时 i = 0；随后的 `sum1 += ++i` 先将 i 增至 1 再累加，输出 1。
+> - 第二段 `while (j--);` 先用旧值判断再减 1，当 j 为 0 时判定为假，但自减副作用仍会执行，退出时 j 变成 -1；随后的 `sum2 += ++j` 先将 j 增至 0 再累加，输出 0。
+>
+> 两次输出之间没有空格，合起来显示 `10`。
+
+![空循环体分号陷阱：while(--i); 退出时 i=0，while(j--); 退出时 j=-1，拼接输出 10](/images/cpp-review-rework/17-i08-empty-while-trace.webp)
 
 ### 9. 结构体初始化
 
@@ -184,7 +217,11 @@ int main()
 
 **答案：C。**
 
-> **补充说明**　`{1, "Alice"}` 按成员顺序分别初始化 `id` 和 `name`。B 和 D 都试图用字符串字面量初始化 `int id`。A 也合法，省略的 `name` 会初始化为空字符串。答题纸选 C，C 显式给出了两个成员的初值。
+> **补充说明**
+>
+> 聚合初始化按成员声明顺序一一对应：C 将 1 赋给 `id`、`"Alice"` 赋给 `name`，完全匹配。B 和 D 都试图把字符串字面量赋给首成员 `int id`，无法编译。
+>
+> 从语言标准看，A 也合法（未提供的 `name` 会默认初始化为空串）；答题纸选 C，因其完整显式地给出了全部成员初值。
 
 ### 10. 多维数组声明
 
@@ -197,7 +234,11 @@ int main()
 
 **答案：D。**
 
-> **补充说明**　D 正好 3 行 2 列。A 给了 7 个初值，超过 6 个元素；B 第二维不能省略；C 第一行给了 3 个初值，超过每行 2 个元素。
+> **补充说明**
+>
+> 声明并初始化二维数组时，只有第一维长度可以省略，第二维必须显式给出，且初值个数不得超过对应维度容量。D 恰好为 3 行 2 列，合法。
+>
+> A 给出了 7 个初值，超出总容量 6；B 省略了第二维长度；C 第一行给了 3 个初值，超出每行 2 列的上限。
 
 ### 11. 逗号运算符
 
@@ -214,7 +255,9 @@ cout << "（x，y，z）= " << (2024, 12, 26) << endl;
 
 **答案：D。**
 
-> **补充说明**　括号中的 `(2024, 12, 26)` 是逗号表达式，从左到右计算，整个表达式的值是最后一个值 26；字符串本身是 `（x，y，z）= `，所以输出 `（x，y，z）= 26`。
+> **补充说明**
+>
+> 括号里的 `(2024, 12, 26)` 是逗号表达式，从左向右依次求值，整个表达式的结果取最右侧子表达式的值 26。前缀字符串原样打印，因此最终输出 `（x，y，z）= 26`。
 
 ### 12. 左移与输出流
 
@@ -227,7 +270,9 @@ cout << "（x，y，z）= " << (2024, 12, 26) << endl;
 
 **答案：B。**
 
-> **补充说明**　`(4 << 2)` 把 4 左移 2 位，得 16；随后依次输出整数 16 和 2，结果是 `16162`。
+> **补充说明**
+>
+> 括号内的 `4 << 2` 是按位左移运算，相当于 $4 \times 2^2 = 16$；括号外的 `<<` 是输出流插入运算符，依次紧连着打印 16、16、2（无空格分隔），得到 `16162`。
 
 ### 13. `sizeof` 指针
 
@@ -240,9 +285,11 @@ cout << "（x，y，z）= " << (2024, 12, 26) << endl;
 
 **答案：A。**
 
-> **关键结论**　**补充说明**　`sizeof(c)` 取指针类型的大小，具体字节数由目标平台决定。常见的 32 位环境取 4，常见的 64 位环境取 8。题中八进制转义 `\103`、制表符 `\t` 和空字符 `\0` 都属于字符串字面量的内容。
+> **补充说明**
 >
-> 字符串字面量的元素类型是 `const char`。早期 C++ 曾允许一种已弃用的隐式转换，可用 `char *` 接收，C++11 删除了该转换。按现行规则应声明为 `const char *c`，再观察目标平台上的指针大小。
+> 变量 c 的类型是指针 `char *`，而不是字符数组。`sizeof(c)` 计算的是指针本身占用的字节数，与后面字符串有多长、包含多少转义字符（八进制 `\103`、制表符 `\t`、空字符 `\0`）毫无关系。
+>
+> 指针大小取决于目标平台：传统 32 位环境为 4 字节（本题选项据此选 A），现代 64 位环境为 8 字节。另外，字符串字面量元素类型为 `const char`，C++11 起已废止向非 const `char *` 的隐式转换，新代码应写作 `const char *c`。
 
 ### 14. 空 `for` 循环体
 
@@ -250,8 +297,8 @@ cout << "（x，y，z）= " << (2024, 12, 26) << endl;
 
 ```cpp
 int i, sum = 0;
-for ( i = 1; i <= 1000; i++ ) ;
-      sum += i;
+for (i = 1; i <= 1000; i++);
+    sum += i;
 cout << sum << endl;
 ```
 
@@ -262,7 +309,9 @@ cout << sum << endl;
 
 **答案：C。**
 
-> **易错点**　**补充说明**　`for` 后面的分号表示循环体是空语句，循环只做 `i++`，结束时 `i == 1001`；后面的 `sum += i;` 只执行一次，`sum` 从 0 变成 1001。
+> **补充说明**
+>
+> `for` 头部末尾的分号使循环体变成空语句，循环反复把 i 从 1 递增到 1001 才因 `i <= 1000` 为假退出。下一行缩进的 `sum += i;` 并不在循环体内，只在循环结束后执行一次，将 1001 加到 0 上，输出 1001。
 
 ### 15. 取地址与解引用
 
@@ -275,7 +324,11 @@ cout << sum << endl;
 
 **答案：B。**
 
-> **补充说明**　`f` 是 `float` 变量，不是指针，不能对它做解引用 `*f`；`&*f` 先算 `*f`，因此编译错误。`&f` 取 `f` 的地址；`*&f` 先取地址再解引用，等价于 `f`。
+> **补充说明**
+>
+> 一元前缀运算符 `&` 与 `*` 从右向左结合。B 中的 `&*f` 会先对 `float` 变量 f 执行解引用 `*f`，但 f 不是指针，直接编译失败。
+>
+> 相反，D 中的 `*&f` 先取地址 `&f`（类型为 `float *`），再解引用还原为 f 本身，完全合法；C 则打印 f 的内存地址。
 
 ### 16. 函数指针与 `void` 函数
 
@@ -288,7 +341,11 @@ cout << sum << endl;
 
 **答案：A。**
 
-> **关键结论**　**补充说明**　`mythFunc()` 返回 `void`，对 `void` 值做 `*` 解引用是非法的，所以 A 错。B 先取函数地址再解引用，得到函数本身；C 中函数名会转换为函数指针，`*mythFunc` 又得到函数；D 先 `*mythFunc` 得到函数，再 `&` 取地址——这些形式最终都能调用函数。C、D 虽然写法绕，但符合 C++ 的函数指针规则。
+> **补充说明**
+>
+> 函数调用运算符 `()` 的优先级高于解引用 `*`。A 等价于 `*(mythFunc())`：先调用函数得到 `void` 返回值，再对 `void` 做解引用，必然编译报错。
+>
+> B、C、D 都先用括号把对函数名/函数指针的变换包起来，再施加 `()`。在 C++ 中，函数名在需要指针处会自动退化为函数指针，解引用函数指针又得到函数本身，因此 `*&mythFunc`、`*mythFunc`、`&*mythFunc` 最终都能正确调用该函数。
 
 ### 17. 递归函数
 
@@ -301,14 +358,22 @@ cout << sum << endl;
 
 **答案：B。**
 
-> **补充说明**　B 有终止条件 `n == 0`，递归规模每次减 1，能正常结束。A 没有终止条件，会无限递归；C 规模递增，也停不下来；D 把函数名当值参与乘法，类型错误。
+> **补充说明**
+>
+> 正确的递归函数必须同时具备**基准终止条件**和**向基准收缩的递推步**。B 在 `n == 0` 时返回 1，对正整数每次将规模减 1，能正常终止（若要更严谨可防负数输入）。
+>
+> A 缺少终止条件，C 的参数反向增大且无终止条件，两者都会无限递归导致栈溢出；D 漏写调用参数，试图把函数指针与整数相乘，编译报错。
 
 ### 18. 删除单链表结点
 
 **原题**　有说明语句：
 
 ```cpp
-struct Node { int data; Node * next; };
+struct Node {
+    int data;
+    Node *next;
+};
+
 Node *h, *p, *q, *s;
 ```
 
@@ -321,7 +386,13 @@ Node *h, *p, *q, *s;
 
 **答案：C。**
 
-> **补充说明**　删除 `*p` 要先把前驱 `q` 的 `next` 指向 `p` 的后继，即 `q->next = p->next`，再释放 `p`。A 只删除了 `p`，没有修改前驱指针，链表会断；B、D 删除的是 `q`，不是 `p`。
+> **补充说明**
+>
+> 单链表删除中间结点 `*p` 必须严格分两步：先让前驱结点 `*q` 的 `next` 指针跳过 `*p`、直接指向 `p->next`（即 `q->next = p->next;`），再释放 `*p` 所占堆内存（`delete p;`）。
+>
+> A 没有修改前驱的 `next` 字段，删除后链表在 q 处断裂；B 和 D 都错删了前驱结点 `*q`。
+
+![删除单链表结点 *p 的两步顺序：先令 q->next = p->next 绕过待删结点，再 delete p 释放内存](/images/cpp-review-rework/17-i18-list-delete-node.webp)
 
 ### 19. 集合运算与位运算
 
@@ -341,7 +412,18 @@ unsigned x;      // 表示集合元素
 
 **答案：C。**
 
-> **理解关键**　**补充说明**　并集为 `M | N`，交集为 `M & N`。差集保留 `M` 中为 1 且 `N` 中为 0 的位，因此是 `M & (~N)`。D 中 `==` 优先于 `|`，表达式实际分组为 `M | (N == N)`。
+> **补充说明**
+>
+> 用无符号整数的每一个二进制位表示集合中对应元素是否存在（1 表示属于、0 表示不属于）时，按位或 `M | N` 对应并集，按位与 `M & N` 对应交集。差集 $M - N$ 要求元素“在 M 中且不在 N 中”，逐位对应 `M & (~N)`：
+>
+> | 某一位在 M 中 | 某一位在 N 中 | `~N` | `M & (~N)` | 集合含义 |
+> | --- | --- | --- | --- | --- |
+> | 1 | 0 | 1 | 1 | 仅在 M 中（保留） |
+> | 1 | 1 | 0 | 0 | 同时在 M、N 中（剔除） |
+> | 0 | 0 | 1 | 0 | 均不在 |
+> | 0 | 1 | 0 | 0 | 仅在 N 中 |
+>
+> 顺带注意，D 中 `==` 优先级高于 `|`，实际按 `M | (N == N)` 分组，并非集合运算。
 
 ### 20. 二维数组声明
 
@@ -354,7 +436,11 @@ unsigned x;      // 表示集合元素
 
 **答案：D。**
 
-> **补充说明**　D 声明 5 行 10 列的二维数组，空初始化列表使元素全部为 0。A 的数组界限不能直接写逗号表达式。在逗号表达式外加括号，即 `int array[(5, 10)];`，才会得到长度为 10 的一维数组。B 缺少第二维长度，C 是一维数组。
+> **补充说明**
+>
+> D 声明了 5 行 10 列的二维数组，空初始化列表 `{}` 会将全部 50 个元素零初始化为 0。
+>
+> A 不能在单对方括号里用逗号分隔维度（即使加括号写成 `int array[(5, 10)];` 也只会得到长度为 10 的一维数组）；B 缺少第二维长度；C 是一维数组。
 
 ## 二、写出下列程序的执行结果（6 小题，每小题 5 分，共 30 分）
 
@@ -388,11 +474,14 @@ void mysteriousFunction(int arr[], int n) {
 int main() {
     const int n = 10;
     int data[n] = {9, 8, 5, 2, 1, 1, 3, 1, 6, 0};
+
     for (int i = 0; i < n; i++) {
         cout << setw(4) << data[i];
     }
     cout << endl;
+
     mysteriousFunction(data, n);
+
     for (int i = 0; i < n; i++) {
         cout << setw(4) << data[i];
     }
@@ -410,7 +499,13 @@ int main() {
 
 **评分标准**：每答对一行得3分，所有行完全正确得5分；输出正确，缺或多换行的扣1分；其他酌情给分。
 
-> **补充说明**　`mysteriousFunction` 是选择排序：每一轮在未排序区间找最小值，与区间首元素交换。第一行按原顺序输出，每个数占 4 个字符宽；排序后第二行升序。重复的 1 保持相对顺序不影响结果。
+> **补充说明**
+>
+> `mysteriousFunction` 是标准的**选择排序**：外层每轮在未排序后缀 `arr[i..n-1]` 中找出最小元素的下标 `minIndex`，再通过引用交换把它放到位置 i。
+>
+> 主函数先按原始顺序打印一行，排序后再按升序打印一行。`setw(4)` 只对紧跟其后的输出项生效，使每个一位数右对齐占 4 列（数字前留 3 个空格）。数组里有三个重复的 1，升序排好后紧挨在一起，不影响输出结果。
+
+![选择排序执行过程：每轮选出未排序区间最小值下标 minIndex 与首元素交换，最终得到升序序列](/images/cpp-review-rework/17-ii01-selection-sort.webp)
 
 ### 2. 结构体数组与指针后置自增
 
@@ -424,7 +519,10 @@ struct Student {
 };
 
 int main() {
-    Student students[5] = { {1, 85}, {2, 92}, {3, 78}, {4, 94}, {5, 88} }, * ptr = students;
+    Student students[5] = {
+        {1, 85}, {2, 92}, {3, 78}, {4, 94}, {5, 88}
+    };
+    Student *ptr = students;
 
     for (int i = 0; i < 5; ++i) {
         if ((ptr++)->id == 3) {
@@ -454,7 +552,15 @@ Student 5: 88
 
 **评分标准**：每答对一行得1分，所有行完全正确得5分；输出正确，缺或多换行的扣1分；其他酌情给分。
 
-> **补充说明**　`(ptr++)->id` 先用当前 `ptr` 访问 `id`，再让 `ptr` 后移。当访问到 `id == 3` 时，`ptr` 已经指向第 4 个元素，所以用 `(ptr - 1)->score = 95` 修改第 3 个学生的成绩，然后 `break`。第二个循环重新把 `ptr` 指向数组首元素，按同样方式输出；此时第 3 个学生的成绩已经是 95。
+> **补充说明**
+>
+> 理解本题的关键是 `(ptr++)->id` 的两步动作：表达式先返回 `ptr` 原先指向元素的 `id`，同时把 `ptr` 向后移动一个结构体单元。
+>
+> 因此，当第一个循环判断到 `id == 3`（即 `students[2]`）时，`ptr` 已经指向下一个元素 `students[3]`，必须用 `(ptr - 1)->score = 95` 回退一格才能修改 3 号学生的成绩，随后 `break` 退出查找。第二个循环将 `ptr` 重置回数组首地址，利用同样机制逐个输出五名学生信息。
+
+![指针后置自增访问结构体：命中 id 等于 3 时 ptr 已指向第 4 个元素，需由 ptr-1 回写第 3 个元素](/images/cpp-review-rework/17-ii02-ptr-postinc-struct.webp)
+
+> **易错点**：第二个循环的 `cout << ... << (ptr++)->id << ": " << (ptr - 1)->score` 依赖 `<<` 运算符自左向右的求值顺序（C++17 起已明确规定 `<<` 左操作数先于右操作数完成求值与副作用，因此在现代 C++ 中结果完全确定；但在早期的 C++98/11 标准中属于未指明求值顺序，工程代码应拆分成清晰的两步）。
 
 ### 3. 结构体指针、指针引用与动态内存
 
@@ -467,36 +573,37 @@ struct Employee {
     double salary;
 };
 
-void modifySalary(Employee* emp, double newSalary) {
+void modifySalary(Employee *emp, double newSalary) {
     if (emp != nullptr) {
         emp->salary = newSalary;
     }
 }
 
-void printEmployeeInfo(const Employee* emp) {
+void printEmployeeInfo(const Employee *emp) {
     if (emp == nullptr) {
         cout << "Employee info is invalid." << endl;
-    }
-    else {
+    } else {
         cout << "Employee ID: " << emp->id << ", Salary: " << emp->salary << endl;
     }
 }
 
-void modifyEmployee(Employee*& empRef, int newId) {
+void modifyEmployee(Employee *&empRef, int newId) {
     if (empRef != nullptr) {
         empRef->id = newId;
     }
 }
 
 int main() {
-    Employee* employee = new Employee{ 101, 50000 };
+    Employee *employee = new Employee{101, 50000};
     printEmployeeInfo(employee);
+
     modifySalary(employee, 55000);
     printEmployeeInfo(employee);
+
     modifyEmployee(employee, 102);
     printEmployeeInfo(employee);
-    delete employee;
 
+    delete employee;
     return 0;
 }
 ```
@@ -511,7 +618,13 @@ Employee ID: 102, Salary: 55000
 
 **评分标准**：每答对一行得2分，所有行完全正确得5分；输出正确，缺或多换行的扣1分；其他酌情给分。
 
-> **补充说明**　`new Employee{101, 50000}` 动态创建一个对象；`modifySalary` 通过指针修改 `salary`；`modifyEmployee` 的参数是“指针的引用”`Employee*&`，但函数体只修改 `empRef->id`，并没有改变指针本身。三次输出依次反映这些修改。最后 `delete employee` 释放动态对象。
+> **补充说明**
+>
+> `new Employee{101, 50000}` 在堆区分配并初始化了一个 `Employee` 对象，此后全部操作都指向这同一个堆对象。
+>
+> `modifySalary` 接收指针值副本，通过 `emp->salary` 直接改写堆对象的薪水为 55000；`modifyEmployee` 接收指针引用 `Employee *&`，函数体内同样只是改写堆对象的 `id` 为 102，并未修改指针 `employee` 本身的指向。三次打印依次反映对象状态的演变，程序末尾用 `delete employee` 释放堆内存。
+
+![堆对象生命周期与指针传参：三个函数中的指针均指向堆区同一个 Employee 对象](/images/cpp-review-rework/17-ii03-heap-struct-ref.webp)
 
 ### 4. 函数指针
 
@@ -537,12 +650,16 @@ int calculate(int (*op)(int, int), int a, int b) {
 
 int main() {
     int (*p)(int, int);
+
     p = &add;
     cout << calculate(p, 2023, 1) << endl;
+
     p = *subtract;
     cout << calculate(p, 2025, 1) << endl;
+
     p = *&multiply;
     cout << calculate(p, 1012, 2) << endl;
+
     return 0;
 }
 ```
@@ -557,7 +674,15 @@ int main() {
 
 **评分标准**：每答对一行得2分，所有行完全正确得5分；输出正确，缺或多换行的扣1分；其他酌情给分。
 
-> **补充说明**　`p` 是函数指针。`p = &add` 取 `add` 的地址；`p = *subtract` 中函数名先转换为函数指针，再解引用得到函数，赋给 `p` 后仍指向 `subtract`；`p = *&multiply` 先取地址再解引用，等价于 `multiply`。三次调用分别计算 `2023 + 1`、`2025 - 1`、`1012 * 2`，都得 2024。
+> **补充说明**
+>
+> 变量 p 是指向“接收两个 `int` 并返回 `int` 的函数”的函数指针。C++ 允许函数名在赋值处自动转换为函数指针，对函数指针解引用后仍可再次退化为同一函数地址，因此三种看似花哨的写法都指向对应函数：
+>
+> | 赋值语句 | 等价指向 | 调用计算 | 输出 |
+> | --- | --- | --- | --- |
+> | `p = &add;` | `add` 的地址 | $2023 + 1$ | `2024` |
+> | `p = *subtract;` | 退化为指针后解引用，再退化为 `subtract` 地址 | $2025 - 1$ | `2024` |
+> | `p = *&multiply;` | 取地址再解引用，再退化为 `multiply` 地址 | $1012 \times 2$ | `2024` |
 
 ### 5. 静态局部变量
 
@@ -565,20 +690,21 @@ int main() {
 #include <iostream>
 using namespace std;
 
-int add(int&, int&);
+int add(int &, int &);
 void printSumAndProduct(int, int);
 
 int main() {
     int x = 1, y = 2;
     int sum = add(x, y);
     cout << "Sum: " << sum << endl;
+
     printSumAndProduct(x, y);
     printSumAndProduct(x, y);
     printSumAndProduct(x, y);
     return 0;
 }
 
-int add(int& a, int& b) {
+int add(int &a, int &b) {
     static int count = 0;
     cout << "Function add called " << ++count << " times." << endl;
     return a + b;
@@ -604,7 +730,17 @@ Sum: 9, Product: 8
 
 **评分标准**：每答对一行得1分，所有行完全正确得5分；输出正确，缺或多换行的扣1分；其他酌情给分。
 
-> **补充说明**　`add` 只被调用一次，静态局部变量 `count` 从 0 变成 1，输出 `1 times.`，并返回 `1 + 2 = 3`，所以 `main` 先输出 `Sum: 3`。`printSumAndProduct` 被调用三次，它的静态局部变量 `sum`、`product` 在函数返回后仍然保留：每次 `sum += 3`，`product *= 2`，于是依次得到 `3/2`、`6/4`、`9/8`。
+> **补充说明**
+>
+> 函数内的 `static` 局部变量只在第一次进入函数时初始化，函数返回后不会销毁，而是把最新数值保留到下一次调用。
+>
+> `add(x, y)` 仅调用一次：静态变量 `count` 先自增为 1 并打印提示，返回 $1 + 2 = 3$，随后 `main` 打印 `Sum: 3`。接着三次调用 `printSumAndProduct(1, 2)`，每轮都让静态 `sum` 增加 $1 + 2 = 3$、静态 `product` 乘以 $1 \times 2 = 2$：
+>
+> | 调用次序 | 静态 `sum` | 静态 `product` | 输出行 |
+> | --- | --- | --- | --- |
+> | 第 1 次 | $0 + 3 = 3$ | $1 \times 2 = 2$ | `Sum: 3, Product: 2` |
+> | 第 2 次 | $3 + 3 = 6$ | $2 \times 2 = 4$ | `Sum: 6, Product: 4` |
+> | 第 3 次 | $6 + 3 = 9$ | $4 \times 2 = 8$ | `Sum: 9, Product: 8` |
 
 ### 6. 嵌套循环与条件累加
 
@@ -614,13 +750,13 @@ using namespace std;
 
 int main() {
     int count = 0;
+
     for (int i = 1; i <= 5; ++i) {
         int temp = 0;
         for (int j = 1; j <= i; ++j) {
             if (j % 2 == 0) {
                 temp += 2;
-            }
-            else {
+            } else {
                 temp += 3;
             }
         }
@@ -629,6 +765,7 @@ int main() {
             count -= 1;
         }
     }
+
     cout << "Total count: " << count << endl;
     return 0;
 }
@@ -642,24 +779,26 @@ Total count: 37
 
 **评分标准**：回答完全正确得 5 分，不正确为 0 分。
 
-> **补充说明**　内层循环对 `j = 1..i` 累加：奇数位置加 3，偶数位置加 2。逐个 `i` 计算：
+> **补充说明**
 >
-> | `i` | `temp` | 累加后 `count` | 偶数修正后 `count` |
-> |---|---|---|---|
-> | 1 | 3 | 3 | 3 |
-> | 2 | 3 + 2 = 5 | 8 | 7 |
-> | 3 | 3 + 2 + 3 = 8 | 15 | 15 |
-> | 4 | 3 + 2 + 3 + 2 = 10 | 25 | 24 |
-> | 5 | 3 + 2 + 3 + 2 + 3 = 13 | 37 | 37 |
+> 外层每轮都会把 `temp` 重置为 0；内层按 `j = 1..i` 累加（j 为奇数加 3、为偶数加 2），累加进 `count` 后，若外层行号 i 是偶数再把 `count` 减 1。
 >
-> 所以最后输出 37。
+> | 外层 i | 内层 `temp` 各项累加 | `count += temp` | 偶数修正后 `count` |
+> | --- | --- | --- | --- |
+> | 1 | $3$ | 3 | 3 |
+> | 2 | $3 + 2 = 5$ | 8 | 7（减 1） |
+> | 3 | $3 + 2 + 3 = 8$ | 15 | 15 |
+> | 4 | $3 + 2 + 3 + 2 = 10$ | 25 | 24（减 1） |
+> | 5 | $3 + 2 + 3 + 2 + 3 = 13$ | 37 | 37 |
+>
+> 最终输出 `Total count: 37`。
 
 ## 三、根据题目要求填空（15 空，每空 2 分，共 30 分）
 
 **答案速查**
 
 | 空号 | 答案 |
-|---|---|
+| --- | --- |
 | (1) | `int findMax(int arr[], int index, int size, int currentMax)` |
 | (2) | `arr = new int[n]` |
 | (3) | `cin >> arr[i]` |
@@ -693,20 +832,22 @@ The maximum value in the array is: 9
 ```cpp
 #include <iostream>
 using namespace std;
+
 ____(1)____; // No hint.
 
-int main()
-{
+int main() {
     int n;
     cout << "Enter the number of the elements of the array: ";
     cin >> n;
-    int* arr;
+
+    int *arr;
     ____(2)____; // 开辟动态数组
+
     cout << "Enter the elements of the array: ";
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         ____(3)____; // No hint.
     }
+
     // Assume the first element is the max initially
     int maxVal = findMax(arr, 1, n, arr[0]);
     cout << "The maximum value in the array is: " << maxVal << endl;
@@ -714,14 +855,10 @@ int main()
     return 0;
 }
 
-int findMax(int arr[], int index, int size, int currentMax)
-{
-    if (index >= size)
-    {
+int findMax(int arr[], int index, int size, int currentMax) {
+    if (index >= size) {
         ____(4)____; // No hint.
-    }
-    else
-    {
+    } else {
         int tempMax = (arr[index] > currentMax) ? arr[index] : currentMax;
         ____(5)____; // No hint.
     }
@@ -736,9 +873,15 @@ int findMax(int arr[], int index, int size, int currentMax)
 4. `return currentMax`
 5. `return findMax(arr, index + 1, size, tempMax)`
 
-> **补充说明**　空 (1) 是函数声明，`findMax` 在 `main` 之前被调用，必须先声明；原卷横线后已有分号，所以答案本身不再写分号。空 (2) 用 `new int[n]` 按输入规模分配动态数组。空 (3) 读入第 `i` 个元素。递归函数从 `index = 1` 开始，因为 `arr[0]` 已经作为初始最大值传入；当 `index >= size` 时，所有元素都比较完，返回当前最大值；否则比较 `arr[index]` 与 `currentMax`，把较大者作为新的 `currentMax`，递归处理 `index + 1`。
+> **补充说明**
+>
+> `findMax` 的定义位于 `main` 之后，因此空 (1) 必须提前给出函数原型声明（横线后已有分号，答案不再重复写分号）。空 (2) 用 `new int[n]` 按运行期输入的 n 动态开辟数组，空 (3) 逐个读入元素。
+>
+> 递归设计上，主函数先把首元素 `arr[0]` 当作初始最大值传入，再从下标 `index = 1` 开始向右推进：每层先比较 `arr[index]` 与 `currentMax` 得到 `tempMax`，再把 `index + 1` 和 `tempMax` 传给下一层（空 5）；当 `index >= size` 说明全部元素已扫描完毕，直接返回 `currentMax`（空 4）。
 
-> **易错点**　程序假定 `n >= 1`；如果输入 `n = 0`，`arr[0]` 会越界访问。题面没有要求处理空数组。
+![递归求数组最大值过程：从 index=1 携带 currentMax 逐项向右比较，至 index==10 直接返回 9](/images/cpp-review-rework/17-iii01-findmax-recursion.webp)
+
+> **易错点**：主函数直接读取 `arr[0]`，隐含前提为 $n \ge 1$；若输入 $n = 0$ 会越界访问。另外原程序在结束前未写 `delete[] arr;`，实际工程中动态数组应配对释放。
 
 ### 2. 回文数与各位数字之和
 
@@ -760,18 +903,15 @@ bool isPalindrome(long n);
 // Function to calculate the sum of digits of a number
 long sumOfDigits(long n);
 
-int main()
-{
+int main() {
     long num;
     cout << "Enter a number: ";
     cin >> num;
+
     bool result = ____(6)____;
-    if (result)
-    {
+    if (result) {
         cout << num << " is a palindrome." << endl;
-    }
-    else
-    {
+    } else {
         cout << num << " is not a palindrome." << endl;
     }
 
@@ -781,15 +921,13 @@ int main()
     return 0;
 }
 
-bool isPalindrome(long n)
-{
+bool isPalindrome(long n) {
     if (n < 0) return false; // Negative numbers cannot be palindromes
     if (n <= 9) return true; // Single digit numbers are always palindromes
 
     long reversed = 0;
     long original = n;
-    while (n > 0)
-    {
+    while (n > 0) {
         reversed = reversed * 10 + n % 10;
         n /= 10;
     }
@@ -797,10 +935,10 @@ bool isPalindrome(long n)
     ____(8)____; // return statements
 }
 
-long sumOfDigits(long n)
-{
-    if (n == 0)
+long sumOfDigits(long n) {
+    if (n == 0) {
         ____(9)____;
+    }
 
     return ____(10)____;
 }
@@ -814,7 +952,13 @@ long sumOfDigits(long n)
 9. `return 0`
 10. `n % 10 + sumOfDigits(n / 10)`
 
-> **补充说明**　空 (6) 调用回文判断函数，结果存入 `bool result`。空 (7) 调用求各位数字和的函数。`isPalindrome` 先用 `original` 保存原数，循环把 `n` 的各位逆序拼成 `reversed`，最后比较 `original == reversed`。`sumOfDigits` 的递归基是 `n == 0` 时返回 0；否则返回个位数 `n % 10` 加上 `n / 10` 的各位和。例如 `123454321` 的各位和是 25，逆序后仍是自身，因此是回文数。
+> **补充说明**
+>
+> 空 (6) 与空 (7) 分别在 `main` 中调用两个已声明函数。
+>
+> `isPalindrome` 先排除负数并直接放行一位数，随后用 `original` 备份原值，循环剥离 n 的最低位拼接到 `reversed` 末尾；循环结束时 n 已归零，因此空 (8) 必须拿 `original` 与 `reversed` 比较。`sumOfDigits` 则按递归拆分：基准 `n == 0` 返回 0（空 9），其余情形返回个位 `n % 10` 加上剩余高位之和 `sumOfDigits(n / 10)`（空 10）。
+
+![回文数判定与递归求各位和双过程：左为循环逆序拼数，右为递归剥离末位累加](/images/cpp-review-rework/17-iii02-palindrome-digits.webp)
 
 ### 3. 合并两个有序链表
 
@@ -831,36 +975,29 @@ Merged List: 1 1 2 3 4 4 7 9 10 17 88 90
 using namespace std;
 
 // Define the node structure for the linked list
-struct ListNode
-{
+struct ListNode {
     int val;
-    ListNode* next;
+    ListNode *next;
 };
 
 // Function to create a new node
-ListNode* createNode(int value)
-{
-    ListNode* newNode = ____(11)____;
+ListNode *createNode(int value) {
+    ListNode *newNode = ____(11)____;
     newNode->val = value;
     newNode->next = nullptr;
     return newNode;
 }
 
 // Function to create a linked list from an array
-ListNode* createList(int arr[], int size)
-{
-    ListNode* head = nullptr;
-    ListNode* tail = nullptr;
-    for (int i = 0; i < size; i++)
-    {
-        ListNode* newNode = createNode(arr[i]);
-        if (head == nullptr)
-        {
+ListNode *createList(int arr[], int size) {
+    ListNode *head = nullptr;
+    ListNode *tail = nullptr;
+    for (int i = 0; i < size; i++) {
+        ListNode *newNode = createNode(arr[i]);
+        if (head == nullptr) {
             head = newNode;
             tail = newNode;
-        }
-        else
-        {
+        } else {
             tail->next = newNode;
             tail = newNode;
         }
@@ -869,32 +1006,24 @@ ListNode* createList(int arr[], int size)
 }
 
 // Function to merge two sorted lists
-ListNode* mergeTwoLists(ListNode* list1, ListNode* list2)
-{
+ListNode *mergeTwoLists(ListNode *list1, ListNode *list2) {
     ListNode dummy;
-    ListNode* tail = &dummy;
+    ListNode *tail = &dummy;
 
-    while (list1 && list2)
-    {
-        if (list1->val < list2->val)
-        {
+    while (list1 && list2) {
+        if (list1->val < list2->val) {
             tail->next = list1;
             list1 = list1->next;
-        }
-        else
-        {
+        } else {
             tail->next = list2;
             list2 = list2->next;
         }
         tail = tail->next;
     }
 
-    if (list1)
-    {
+    if (list1) {
         tail->next = list1;
-    }
-    else
-    {
+    } else {
         ____(13)____;
     }
 
@@ -902,10 +1031,8 @@ ListNode* mergeTwoLists(ListNode* list1, ListNode* list2)
 }
 
 // Function to print the linked list
-void printList(ListNode* head)
-{
-    while (head)
-    {
+void printList(ListNode *head) {
+    while (head) {
         cout << head->val << " ";
         head = head->next;
     }
@@ -913,38 +1040,34 @@ void printList(ListNode* head)
 }
 
 // Function to delete the linked list and free memory
-void deleteList(ListNode* head)
-{
-    while (head)
-    {
-        ListNode* temp = head;
+void deleteList(ListNode *head) {
+    while (head) {
+        ListNode *temp = head;
         ____(14)____;
         delete temp;
     }
 }
 
-int main()
-{
-    int list1Array[] = { 1, 2, 4, 7, 9, 88 };
-    int list2Array[] = { 1, 3, 4, 10, 17, 90 };
+int main() {
+    int list1Array[] = {1, 2, 4, 7, 9, 88};
+    int list2Array[] = {1, 3, 4, 10, 17, 90};
     int list1Size = sizeof(list1Array) / sizeof(list1Array[0]);
     int list2Size = sizeof(list2Array) / sizeof(list2Array[0]);
 
-    ListNode* list1 = createList(list1Array, list1Size);
-    ListNode* list2 = createList(list2Array, list2Size);
+    ListNode *list1 = createList(list1Array, list1Size);
+    ListNode *list2 = createList(list2Array, list2Size);
 
     cout << "List 1: ";
     printList(list1);
     cout << "List 2: ";
     printList(list2);
 
-    ListNode* mergedList = mergeTwoLists(list1, list2);
+    ListNode *mergedList = mergeTwoLists(list1, list2);
 
     cout << "Merged List: ";
     ____(15)____;
 
     deleteList(mergedList);
-
     return 0;
 }
 ```
@@ -957,9 +1080,17 @@ int main()
 14. `head = head->next`
 15. `printList(mergedList)`
 
-> **补充说明**　空 (11) 创建结点，随后给 `val` 和 `next` 赋值。空 (12) 返回头指针。合并时让 `tail` 从哑结点 `dummy` 开始，每次把较小的表头接到 `tail` 后面，再推进该表。当第一条链表耗尽时，空 (13) 接上第二条链表的剩余部分。空 (14) 在释放当前结点前先记录后继，空 (15) 输出合并结果。
+> **补充说明**
+>
+> 五个空分别落在链表全生命周期的五个关键环节：
+>
+> - **建结点与建表**：空 (11) 在堆上分配新结点 `new ListNode`，随后填充字段；空 (12) 在尾插法循环结束后返回链表头指针 `head`。
+> - **哑结点归并**：`mergeTwoLists` 用栈上的哑结点 `dummy` 省去对空结果表的特判，`tail` 始终指向结果链尾；`while` 退出时至少有一条链表走完，若 `list1` 已空，空 (13) 一次性将 `list2` 剩余部分整段接到 `tail->next`。
+> - **释放与输出**：空 (14) 必须在 `delete temp` 之前先执行 `head = head->next` 保存后继地址，否则释放后再读 `head->next` 会出错；空 (15) 调用 `printList(mergedList)` 输出合并后的链表。
 
-> **理解关键**　题干写「保留任意一个」，样例和参考程序均保留重复值。两表头相等时，程序这一轮选第二条链表，第一条链表的同值结点还能在后续轮次接入，所以样例的 1 和 4 均各有两个。若要求一对相等结点只保留一个，须同时推进两条链表并妥善释放被丢弃的结点。
+![哑结点合并两个有序链表过程：双指针逐一比较接入 tail->next，循环结束后整段接上剩余链表](/images/cpp-review-rework/17-iii03-merge-lists.webp)
+
+> **理解关键**：题干虽写“元素相等则保留任意一个”，但运行示例与参考代码实际上**保留了全部重复值**（1 和 4 在合并结果中均出现两次）。原因在于相等时 `list1->val < list2->val` 为假，本轮只推进了 `list2`，`list1` 中的同值结点会在下一轮被接进结果链。若真要去重，需同时推进两条链表并释放被舍弃的结点。
 
 ## 四、按题目要求编写程序（2 小题，每小题 10 分，共 20 分）
 
@@ -989,14 +1120,15 @@ int main()
 ```cpp
 #include <iostream>
 using namespace std;
+
 const int m = 3; // 矩阵的行数
 const int n = 4; // 矩阵的列数
+
 void inputMatrix(int matrix[m][n], int m, int n);
 void outputMatrix(const int matrix[m][n], int m, int n);
 void addMatrices(const int A[m][n], const int B[m][n], int result[m][n], int m, int n);
 
-int main()
-{
+int main() {
     int A[m][n], B[m][n], result[m][n]; // 定义两个m by n的矩阵和一个结果矩阵
 
     cout << "矩阵A:" << endl;
@@ -1018,13 +1150,10 @@ int main()
 ```cpp
 // 请在此处完成输入矩阵的函数inputMatrix的定义
 // 以下行正确给 3 分，其他酌情给分。
-void inputMatrix(int matrix[m][n], int m, int n)
-{
+void inputMatrix(int matrix[m][n], int m, int n) {
     cout << "输入矩阵，共" << m << "行" << n << "列：" << endl;
-    for (int i = 0; i < m; i++)
-    {
-        for (int j = 0; j < n; j++)
-        {
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
             cin >> matrix[i][j];
         }
     }
@@ -1032,13 +1161,10 @@ void inputMatrix(int matrix[m][n], int m, int n)
 
 // 请在此处完成输出矩阵的函数outputMatrix的定义
 // 以下行正确给 3 分，其他酌情给分。
-void outputMatrix(const int matrix[m][n], int m, int n)
-{
+void outputMatrix(const int matrix[m][n], int m, int n) {
     cout << "输出矩阵：" << endl;
-    for (int i = 0; i < m; i++)
-    {
-        for (int j = 0; j < n; j++)
-        {
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
             cout << matrix[i][j] << " ";
         }
         cout << endl;
@@ -1047,12 +1173,9 @@ void outputMatrix(const int matrix[m][n], int m, int n)
 
 // 请在此处完成矩阵加法的函数addMatrices的定义
 // 以下行正确给 4 分，其他酌情给分。
-void addMatrices(const int A[m][n], const int B[m][n], int result[m][n], int m, int n)
-{
-    for (int i = 0; i < m; i++)
-    {
-        for (int j = 0; j < n; j++)
-        {
+void addMatrices(const int A[m][n], const int B[m][n], int result[m][n], int m, int n) {
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
             result[i][j] = A[i][j] + B[i][j];
         }
     }
@@ -1061,11 +1184,11 @@ void addMatrices(const int A[m][n], const int B[m][n], int result[m][n], int m, 
 
 **评分标准**：具体评分标准如程序内的注释所示，其他情况可酌情给分。（注意：本类题目的答案具有多样性，只要符合题意即可给分，这里仅给出了其中一份可能的答案，其他答案可由阅卷老师依据实际代码综合给出评分。）
 
-> **补充说明**　运行示例是原卷截图，图中「矩阵A:」「输入矩阵，共3行4列:」「输出矩阵:」的冒号都是半角；答题纸代码里对应的提示字符串写作全角「：」。两处分别按各自原件保留，字形略有差别，不影响运行结果。
+> **补充说明**
+>
+> 三个函数都以双重循环按行主序遍历二维数组：`inputMatrix` 逐行读入元素；`outputMatrix` 在每行末尾换行；`addMatrices` 对同位置元素求和写入 `result[i][j]`。只读矩阵形参均带 `const` 修饰，防止函数内部误改输入数据；需要写入的 `matrix` 与 `result` 则不加 `const`。
 
-> **补充说明**　三个函数都是对二维数组做双重循环。`inputMatrix` 逐行逐列读入；`outputMatrix` 每输出一行后换行；`addMatrices` 对应位置相加。`const` 修饰输入矩阵，表示函数不会修改它们；`result` 不是 `const`，因为要写入。
-
-> **补充说明**　题目正文写的是“补充函数 `inputMatrix`、`outputMatrix`、`mergeArrays` 的定义”，但给出的声明和参考答案中的函数名是 `addMatrices`。这是题面的一处笔误，答题时应以声明和 `main` 中的调用 `addMatrices` 为准。
+> **关键结论**：原卷存在两处微小差异，答题时需留意。第一，题干正文误将第三个函数写作 `mergeArrays`，但已给出的函数声明与 `main` 调用均使用 `addMatrices`，实现时必须以 `addMatrices` 为准。第二，运行示例截图中的提示冒号为半角 `:`，答题纸参考代码里写作全角 `：`，两处均按原件保留，不影响逻辑。
 
 ### 2. 志愿服务时数统计
 
@@ -1092,20 +1215,17 @@ Total service hours: 180
 using namespace std;
 
 // Define the structure for a volunteer
-struct Volunteer
-{
+struct Volunteer {
     string name;
     int serviceHours;
 };
 
-void addServiceHours(Volunteer& volunteer, int hours);
-void printVolunteerService(const Volunteer& volunteer);
+void addServiceHours(Volunteer &volunteer, int hours);
+void printVolunteerService(const Volunteer &volunteer);
 
-int main()
-{
+int main() {
     // Create an array of volunteers
-    Volunteer volunteers[3] =
-    {
+    Volunteer volunteers[3] = {
         {"小明", 0},
         {"小军", 0},
         {"小华", 0}
@@ -1118,15 +1238,13 @@ int main()
     addServiceHours(volunteers[1], 20);
 
     // Print each volunteer's service information
-    for (int i = 0; i < 3; ++i)
-    {
+    for (int i = 0; i < 3; ++i) {
         printVolunteerService(volunteers[i]);
     }
 
     // Calculate and print the total service hours
     int totalServiceHours = 0;
-    for (int i = 0; i < 3; ++i)
-    {
+    for (int i = 0; i < 3; ++i) {
         totalServiceHours += volunteers[i].serviceHours;
     }
     cout << "Total service hours: " << totalServiceHours << endl;
@@ -1140,23 +1258,30 @@ int main()
 ```cpp
 // 请在此处给出函数void addServiceHours(Volunteer& volunteer, int hours)的定义，用于为指定志愿者增加服务时数。
 // 以下行正确给 5 分，其他酌情给分。
-void addServiceHours(Volunteer& volunteer, int hours)
-{
+void addServiceHours(Volunteer &volunteer, int hours) {
     volunteer.serviceHours += hours;
 }
 
 // 请在此处给出函数void printVolunteerService(const Volunteer& volunteer)的定义，用于打印志愿者的服务信息。
 // 以下行正确给 5 分，其他酌情给分。
-void printVolunteerService(const Volunteer& volunteer)
-{
+void printVolunteerService(const Volunteer &volunteer) {
     cout << "Volunteer: " << volunteer.name << ", Service Hours: " << volunteer.serviceHours << endl;
 }
 ```
 
 **评分标准**：具体评分标准如程序内的注释所示，其他情况可酌情给分。（注意：本类题目的答案具有多样性，只要符合题意即可给分，这里仅给出了其中一份可能的答案，其他答案可由阅卷老师依据实际代码综合给出评分。）
 
-> **补充说明**　`addServiceHours` 的参数是引用，函数内对 `volunteer.serviceHours` 的修改会直接影响数组中的元素；`printVolunteerService` 用 `const` 引用，避免拷贝，同时保证不修改志愿者信息。小军先加 80 再加 20，累计 100；总时数 50 + 100 + 30 = 180。
+> **补充说明**
+>
+> `addServiceHours` 采用非 `const` 引用形参，才能让 `volunteer.serviceHours += hours` 直接修改数组中的原结构体对象（若漏写 `&` 变成值传递，修改只落在副本上，打印出来全为 0）。`printVolunteerService` 采用 `const` 引用，既避免拷贝 `string` 成员的开销，又保证只读安全。
+>
+> | 志愿者 | 累加记录 | 最终时数 |
+> | --- | --- | --- |
+> | 小明 | $+50$ | 50 |
+> | 小军 | $+80, +20$ | 100 |
+> | 小华 | $+30$ | 30 |
+> | **合计** | $50 + 100 + 30$ | **180** |
 
 ## 小结
 
-这份卷子覆盖了 C++ 基础语法中最容易出错的几类点：整数除法与类型转换、`if`/`while`/`for` 后面多写一个分号造成的空语句、`switch` 忘记 `break` 的贯穿、逗号表达式、函数指针的多种等价写法、静态局部变量的生命周期，以及递归的终止条件和链表删除结点的先后顺序。程序填空部分要特别注意“函数先声明后使用”、动态数组的 `new`、递归的基准情形，以及链表操作中“先改指针、再释放结点”的顺序。
+这份卷子集中考查了 C++ 基础中最易失分的几类细节：整数除法与截断、`if`/`while`/`for` 后面误加分号构成的空语句、`switch` 缺失 `break` 引发的贯穿、逗号表达式、函数指针的等价写法、静态局部变量的持久存储期，以及指针后置自增后的回退访问。填空与编程题则围绕递归基准、动态数组、结构体引用传递和单链表操作（哑结点归并与“先保后继再 `delete`”）展开，复习时应结合各题图示把指针流向和边界条件一并理清。
