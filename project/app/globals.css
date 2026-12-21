@@ -2020,6 +2020,23 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
   font-weight: 600;
 }
 
+/* Standalone solution labels stay outside the question outline. */
+[data-cpp-exercises] .prose > blockquote + p:has(> strong:first-child) {
+  margin-block: 1.8em 0.75em;
+}
+
+[data-cpp-exercises] .prose > p + .code-block {
+  margin-block-start: 0.85em;
+}
+
+[data-cpp-exercises] .prose li + li {
+  margin-block-start: 0.65em;
+}
+
+[data-cpp-exercises] .prose > .code-block + p {
+  margin-block-start: 2em;
+}
+
 .news-paragraph-number {
   margin-inline-end: .14em;
 }

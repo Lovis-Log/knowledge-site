@@ -107,6 +107,10 @@ test("ordinary course outlines retain their detailed headings", () => {
 test("C++ OJ and final review outlines retain their question anchors", () => {
   const book = getAllBooks().find((item) => item.slug === "campus-cpp-programming")!;
   const homework = book.chapters.filter((chapter) => chapter.group === "homework" && /^\d+-oj-/.test(chapter.slug));
+  for (const chapter of book.chapters) {
+    assert.ok(chapter.sources.length > 0, chapter.slug);
+    assert.doesNotMatch(chapter.versions.zh!.body, /^(?:#{1,6}\s*|\*\*)来源(?:\*\*|[：:\s]|$)/m, chapter.slug);
+  }
   const counts = [6, 8, 6, 7, 6, 10, 10, 6, 6, 10, 9, 6];
   assert.equal(homework.length, counts.length);
 
@@ -139,8 +143,6 @@ test("C++ OJ and final review outlines retain their question anchors", () => {
         chapter.slug + " question " + letters[questionIndex],
       );
     }
-    const source = chapter.slug === "21-oj-final-exam-01" ? "期末第一次考试" : "课后作业";
-    assert.ok(body.includes(`**来源**　${source}`), chapter.slug);
   }
 
   for (const chapter of homework) {
