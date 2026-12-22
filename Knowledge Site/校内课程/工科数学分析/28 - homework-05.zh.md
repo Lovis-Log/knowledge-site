@@ -131,7 +131,11 @@ $$
 y-\frac14=-\left(x+\frac12\right),\qquad \text{即}\quad y=-x-\frac14 .
 $$
 
-验证：与 $f$ 联立得 $x^2=-x-\frac14$，即 $\left(x+\frac12\right)^2=0$，只有一个交点；与 $g$ 联立得 $x^2-2x=-x-\frac14$，即 $\left(x-\frac12\right)^2=0$，也只有一个交点。两条曲线开口相同、顶点相差 $(1,-1)$，公切线正好夹在两者之间。
+> **补充说明**：几何上，两条抛物线开口相同，将 $y=x^2$ 平移 $(1,-1)$ 就得到 $y=(x-1)^2-1=x^2-2x$，因此公切线斜率必然等于平移方向斜率 $-1$。
+>
+> ![抛物线 y = x² 与 y = x² − 2x 的公切线 y = −x − 1/4](/images/campus-mathematical-analysis/hw05-q02-common-tangent.svg)
+>
+> *读图说明：红色直线同时相切于左抛物线的 $A\left(-\dfrac12,\dfrac14\right)$ 与右抛物线的 $B\left(\dfrac12,-\dfrac34\right)$，切点连线斜率恰为 $-1$。*
 
 ---
 
@@ -195,7 +199,7 @@ $$
 y''(0)=\frac{2\cdot1\cdot(\mathrm e+0)-\mathrm e\cdot1^2}{(\mathrm e+0)^3}=\frac{2\mathrm e-\mathrm e}{\mathrm e^3}=\frac{1}{\mathrm e^2}.
 $$
 
-也可以直接把 $x=0,y=1,y'=-1/\mathrm e$ 代入 (3) 求 $y''(0)$，结果相同。先代值再算通常比先化简整式更省事。
+也可以直接把 $x=0$、$y=1$、$y'=-\dfrac{1}{\mathrm e}$ 代入 (3) 求 $y''(0)$，结果相同。先代值再算通常比先化简整式更省事。
 
 ---
 
@@ -287,6 +291,20 @@ $$
 $$
 y-a=1\cdot(x-0),\qquad \text{即}\quad y=x+a .
 $$
+
+> **补充说明**：第 (1) 问的和差化积细节为：
+>
+> $$
+> \frac{\cos\theta+\cos2\theta}{\sin\theta+\sin2\theta}
+> =\frac{2\cos\dfrac{3\theta}{2}\cos\dfrac{\theta}{2}}{2\sin\dfrac{3\theta}{2}\cos\dfrac{\theta}{2}}
+> =\cot\frac{3\theta}{2},
+> $$
+>
+> 约去公因子 $2\cos\dfrac{\theta}{2}$ 后即得 $\dfrac{\mathrm dy}{\mathrm dx}=-\cot\dfrac{3\theta}{2}$。
+>
+> ![心脏线 r = a(1 + cos θ) 在 θ = π/2 处的切线 y = x + a 与特征点](/images/campus-mathematical-analysis/hw05-q05-cardioid-tangent.svg)
+>
+> *读图说明：注意 $(0,a)$ 在曲线向左上方攀升的过程中（最高点在 $\theta=\dfrac{\pi}{3}$ 处），因此切线斜率为正数 $k=1$；$\theta=\pi$ 为原点尖点，其余三处 $x'=0$ 对应竖直切线。*
 
 ---
 
@@ -395,7 +413,11 @@ $$
 S\le\frac18\cdot\frac{64}{27}=\frac{8}{27},
 $$
 
-最大值在 $x=\dfrac23$ 取到。用均值不等式时，凑出"和为常数"的三个因子是关键；这里把 $x$ 写成 $\frac12\cdot2x$，正是为了让 $2x$ 与两个 $2-x$ 的和消去 $x$。
+最大值在 $x=\dfrac23$ 取到。用均值不等式时，凑出"和为常数"的三个因子是关键；这里把 $x$ 写成 $\dfrac12\cdot2x$，正是为了让 $2x$ 与两个 $2-x$ 的和消去 $x$。
+
+![抛物线 y = x² 切线与 x 轴、x = 1 围成三角形面积最大化的几何与函数对照图](/images/campus-mathematical-analysis/hw05-q07-tangent-triangle-max.svg)
+
+*读图说明：左图画出最优切点 $P\left(\dfrac23,\dfrac49\right)$ 围成的金色直角三角形 $\triangle ABC$；右图画出面积曲线 $S(x)=\dfrac14 x(2-x)^2$ 在 $(0,1]$ 上的单峰走势，清晰显示极大值 $\dfrac{8}{27}$ 高于右端点 $S(1)=\dfrac14$。*
 
 ---
 
@@ -430,7 +452,7 @@ $$
 \sqrt3\approx1.732 .
 $$
 
-与真值 $1.73205\cdots$ 相比，误差约为 $3\times10^{-4}$。误差的主要来源是忽略了二阶项 $\frac12f''(x_0)(x-x_0)^2$，其中 $f''(x)=-\frac14x^{-\frac{3}{2}}$，在 $x_0=2.89$ 附近很小。
+> **补充说明**：线性微分近似本质上是在 $x_0=2.89$ 处取一阶 Taylor 多项式，所忽略的主误差为二阶项 $\dfrac12 f''(x_0)(x-x_0)^2=-\dfrac{1}{8}x_0^{-\frac{3}{2}}(0.11)^2$，因 $|x-x_0|=0.11$ 很小，误差被压在 $10^{-3}$ 量级以内。
 
 ---
 
@@ -466,7 +488,11 @@ $$
 v=10\pi\cdot\frac43=\frac{40\pi}{3}\approx41.9\ \mathrm{km/min}.
 $$
 
-速度为正表示光斑沿一个方向移动，反方向同理。数值看起来很大，是因为光斑的移动由光束的转动几何关系决定，光束每分钟就转一整圈；当光束接近与海岸平行时，$\alpha\to90^\circ$，$\sec^2\alpha\to\infty$，光斑速度趋于无穷。
+速度为正表示光斑沿一个方向移动，反方向同理。当光束接近与海岸平行时，$\alpha\to90^\circ$，$\sec^2\alpha\to\infty$，光斑速度趋于无穷。
+
+![灯塔光束以 60° 角扫过海岸线的相关变化率几何图](/images/campus-mathematical-analysis/hw05-q09-lighthouse-rate.svg)
+
+*读图说明：先分清两个互余角——光束与海岸线夹角为 $60^\circ$，而直角三角形 $\triangle LOP$ 中 $y=5\tan\alpha$ 使用的是光束与垂线 $LO$ 的夹角 $\alpha=30^\circ$，切勿代入 $\alpha=60^\circ$。*
 
 ---
 

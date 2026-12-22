@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 576" width="1120" height="576" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-gold" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="576" fill="#fbf9f5"/>
+<text x="36" y="50" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="31" font-weight="700" fill="#1b2b45" text-anchor="start">题 2　集合对称变换 E⁻ = {x | −x ∈ E} 与 inf E⁻ = −sup E</text>
+<text x="36" y="84" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21.5" font-weight="400" fill="#57534c" text-anchor="start">关于原点对称把上界翻成下界，把逼近上确界的点 x₀ 翻成逼近下确界的点 y₀ = −x₀</text>
+<line x1="36" y1="100" x2="1084" y2="100" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="120" width="1048" height="300" fill="#fffdf9" rx="16" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="56" y="134" width="66.88" height="34" fill="#f3ead9" rx="10"/>
+<text x="89.44" y="158" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">数轴</text>
+<text x="136.88" y="159" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2b45" text-anchor="start">反射对应：x ↦ −x 把 E 映成 E⁻，不等号全部反向</text>
+<line x1="54" y1="178" x2="1066" y2="178" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="76" y1="290" x2="1044" y2="290" stroke="#1b2b45" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<text x="1054" y="297" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2b45" text-anchor="start">ℝ</text>
+<line x1="560" y1="200" x2="560" y2="376" stroke="#57534c" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="560" cy="290" r="7" fill="#fffdf9" stroke="#1b2b45" stroke-width="2.6"/>
+<circle cx="560" cy="290" r="3.5" fill="#1b2b45"/>
+<rect x="546.62" y="298.64" width="26.76" height="33.96" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="560" y="322" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="middle">0</text>
+<rect x="660" y="279" width="250" height="22" fill="#e4eaf2" rx="8" stroke="#24527a" stroke-width="2.4"/>
+<rect x="703.73" y="239.76" width="82.54" height="35.14" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="745" y="264" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#24527a" text-anchor="middle">集合 E</text>
+<rect x="210" y="279" width="250" height="22" fill="#f5e6df" rx="8" stroke="#9c4a2f" stroke-width="2.4"/>
+<rect x="322" y="239.76" width="106" height="35.14" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="375" y="264" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#9c4a2f" text-anchor="middle">集合 E⁻</text>
+<circle cx="910" cy="290" r="6" fill="#fffdf9" stroke="#24527a" stroke-width="3"/>
+<rect x="863.12" y="301.52" width="109.76" height="32.78" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="918" y="324" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#24527a" text-anchor="middle">α = sup E</text>
+<circle cx="210" cy="290" r="6" fill="#fffdf9" stroke="#9c4a2f" stroke-width="3"/>
+<rect x="132.63" y="301.52" width="138.74" height="32.78" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="202" y="324" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#9c4a2f" text-anchor="middle">−α = inf E⁻</text>
+<line x1="835" y1="272" x2="835" y2="308" stroke="#7d5a1e" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="797.4" y="332.4" width="63.2" height="31.6" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="829" y="354" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#7d5a1e" text-anchor="middle">α − ε</text>
+<line x1="285" y1="272" x2="285" y2="308" stroke="#7d5a1e" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="253.6" y="332.4" width="74.8" height="31.6" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="291" y="354" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#7d5a1e" text-anchor="middle">−α + ε</text>
+<circle cx="876" cy="290" r="8" fill="#fffdf9" stroke="#46633a" stroke-width="2.6"/>
+<circle cx="876" cy="290" r="4.5" fill="#46633a"/>
+<rect x="834.2" y="226.4" width="83.6" height="31.6" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="876" y="248" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#46633a" text-anchor="middle">x₀ ∈ E</text>
+<circle cx="244" cy="290" r="8" fill="#fffdf9" stroke="#46633a" stroke-width="2.6"/>
+<circle cx="244" cy="290" r="4.5" fill="#46633a"/>
+<rect x="161.6" y="226.4" width="164.8" height="31.6" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="244" y="248" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#46633a" text-anchor="middle">y₀ = −x₀ ∈ E⁻</text>
+<path d="M 876 226 Q 560 166 244 226" fill="none" stroke="#7d5a1e" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#arr-gold)"/>
+<rect x="336.4" y="184.4" width="447.2" height="31.6" fill="#faf4e9" rx="6" fill-opacity="0.93"/>
+<text x="560" y="206" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#7d5a1e" text-anchor="middle">乘 −1 翻转：x₀ &gt; α − ε  ⇔  y₀ = −x₀ &lt; −α + ε</text>
+<rect x="36" y="438" width="1048" height="116" fill="#faf4e9" rx="14" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="452" width="76" height="34" fill="#f3ead9" rx="10"/>
+<text x="90" y="476" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">读图</text>
+<text x="146" y="477" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">先证是下界：任意 y ∈ E⁻ 有 −y ∈ E，故 −y ≤ α ⇒ y ≥ −α（整块 E⁻ 都在 −α 右侧）。</text>
+<text x="146" y="507" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">再证最大下界：E 在 (α−ε, α] 内必有 x₀，翻转后 y₀ = −x₀ 落在 [−α, −α+ε) 内，故 −α+ε 不是下</text>
+<text x="146" y="537" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">界。</text>
+</svg>

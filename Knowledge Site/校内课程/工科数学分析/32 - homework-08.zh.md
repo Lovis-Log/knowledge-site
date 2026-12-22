@@ -486,7 +486,11 @@ $$
 >
 > 两条切线斜率之积为 $1\cdot(-1)=-1$，故互相垂直。
 >
-> **补充说明**：结论与 $p$ 无关，原因是焦点弦位置 $x=\frac p2$ 与交点纵坐标 $\pm p$ 之比固定，切线斜率恰为 $\pm1$。若抛物线开口方向不同（如 $x^2=2py$），只需把 $x,y$ 互换，论证完全平行。
+> **补充说明**：结论与 $p$ 无关，原因是焦点弦位置 $x=\dfrac{p}{2}$ 与交点纵坐标 $\pm p$ 之比固定，切线斜率恰为 $\pm1$。若抛物线开口方向不同（如 $x^2=2py$），只需把 $x,y$ 互换，论证完全平行。
+>
+> ![抛物线 y² = 2px 通径两端切线垂直并交于准线的几何图](/images/campus-mathematical-analysis/hw08-r06-parabola-focal-tangents.svg)
+>
+> *读图说明：焦点弦 $AB$ 垂直于对称轴，切线 $y=x+\dfrac{p}{2}$（红）与 $y=-x-\dfrac{p}{2}$（绿）斜率之积为 $-1$，且恰好在准线 $x=-\dfrac{p}{2}$ 上垂直相交。*
 
 ### 教材第 7 题
 
@@ -510,7 +514,7 @@ $$
 > y'=2\sin v\cos v\cdot v'=\sin 2v\cdot v'=\frac{\ln x-2}{x^2}\sin\frac{2(1-\ln x)}{x}.
 > $$
 >
-> 定义域 $x>0$。回验：对结果再求导可还原被求导函数，量纲与符号均一致（$x=1$ 时 $v=1$，$y'=(-1)\sin2$）。
+> 定义域 $x>0$。
 >
 > **易错点**：$2\sin v\cos v$ 合并成 $\sin2v$ 时不要漏掉内层导数 $v'$；$v'$ 的分子是 $\ln x-2$，不是 $2-\ln x$。
 
@@ -544,7 +548,7 @@ $$
 > y'=1+x^x(1+\ln x)+x^{x^x}\left[x^x(1+\ln x)\ln x+x^{x-1}\right].
 > $$
 >
-> 定义域 $x>0$。回验：取 $x=1$，各项分别为 $1$、$1$、$1\cdot[1\cdot1\cdot0+1]=1$，故 $y'(1)=3$，与直接算 $y=x+x^x+x^{x^x}$ 在 $1$ 处的切线斜率一致（三项导数在 $1$ 处都是 $1$）。
+> 定义域 $x>0$。
 >
 > **易错点**：$x^{x^x}$ 不是 $(x^x)^x$。前者是右结合的幂塔，对数化后是 $x^x\ln x$；后者等于 $x^{x^2}$，求导结果完全不同。
 
@@ -1067,9 +1071,9 @@ $$
 >
 > 不等号同样来自 $u+b\geqslant u$ 与 $f'$ 递减。
 >
-> **补充说明**：$a\leqslant b$ 这个条件在法一中并未直接使用，它的作用是保证 $b\leqslant a+b$，使积分区间 $[b,a+b]$ 与非负；整个证明真正用到的是 $a+b\leqslant c$（定义域）和 $f'$ 递减。
+> **补充说明**：$a\leqslant b$ 这个条件在法一中并未直接使用，它的作用是保证 $b\leqslant a+b\leqslant c$，使区间 $[b,a+b]$ 落在 $[0,c]$ 内且两端有序；整个证明真正用到的是 $a+b\leqslant c$（定义域）和 $f'$ 递减。
 >
-> **易错点**：题目说的是 $f'$ **递减**，不是 $f$ 递减。若 $f'$ 递减且 $f'\geqslant0$，则 $f$ 是凸函数，本不等式正是凸性的一种"超加性"表现；不要把它与 $f(a+b)\geqslant f(a)+f(b)$ 的凸函数典型不等式混淆。
+> **易错点**：题目说的是 $f'$ **递减**，不是 $f$ 递减。当 $f'$ 递减时 $f$ 是上凸函数，满足次可加性 $f(a+b)\leqslant f(a)+f(b)$；不要与下凸函数（$f'$ 递增）的超可加性 $f(a+b)\geqslant f(a)+f(b)$ 混淆。
 
 ### 教材第 13 题
 
@@ -1618,6 +1622,10 @@ $$
 > **补充说明**：极大值只要求"$f(x_0)$ 比附近的值都大"，不要求两侧分别单调——单调性需要导数在整个区间保持符号，而这里导数在任意小邻域内都改号。
 >
 > **易错点**：可导函数的极大值点必有 $f'(x_0)=0$，但 $f'(x_0)=0$ 并不能推出两侧导数的符号固定。
+>
+> ![反例 f(x) = −x²(2 + sin(1/x)) 在原点取严格极大值但两侧无限振荡的图像](/images/campus-mathematical-analysis/hw08-r21-2-oscillating-max.svg)
+>
+> *读图说明：蓝线夹在两条开口向下的抛物线 $-x^2$（绿）与 $-3x^2$（金）之间，保证 $x=0$ 为严格极大值点，但靠近原点时高频上下反弹，左右任何小邻域都不单调。*
 
 **（3）** 若 $f(x)\in C[a,b]$，且只有一个极值点，则它必是 $f(x)$ 在 $[a,b]$ 的最大或最小点。
 
@@ -1702,7 +1710,11 @@ $$
 > y(\pi)=\cos\pi+\frac12\cos2\pi=-1+\frac12=-\frac12.
 > $$
 >
-> **易错点**：$y(\pi)=-\frac12$ 是**极大值**而不是最大值——本题函数在 $(0,2\pi)$ 内整体为负，$-\frac12$ 比两个极小值 $-\frac34$ 大，所以是极大。极值是局部的，别拿"负得少"误当成"不是极大"。
+> **易错点**：$y(\pi)=-\dfrac12$ 是**极大值**而不是最大值——本题函数在 $(0,2\pi)$ 内三个极值都为负，$-\dfrac12$ 比两侧的 $-\dfrac34$ 大，所以是局部极大值。极值是局部概念，不取决于函数值的正负。
+>
+> ![函数 y = cos x + (1/2) cos 2x 在 (0, 2π) 上的三个极值点图像](/images/campus-mathematical-analysis/hw08-r22-2-trig-extrema.svg)
+>
+> *读图说明：在开区间 $(0,2\pi)$ 内，图像呈“W”形，两个绿点 $\left(\dfrac{2\pi}{3},-\dfrac34\right)$ 与 $\left(\dfrac{4\pi}{3},-\dfrac34\right)$ 为极小值，中间红点 $\left(\pi,-\dfrac12\right)$ 为局部极大值。*
 
 ### 教材第 23 题
 
@@ -1775,9 +1787,7 @@ $$
 > b=-3,\qquad c=-24,\qquad d=26\cdot1-10=16.
 > $$
 >
-> 回验：$y=x^3-3x^2-24x+16$。$y'=3x^2-6x-24=3(x-4)(x+2)$，确有 $y'(-2)=0$；$y(-2)=-8-12+48+16=44$。$y''=6x-6$，在 $x=1$ 处为零且变号；$y(1)=1-3-24+16=-10$。
->
-> **补充说明**：$x=1$ 处 $y''$ 由负变正，确实是拐点；若只要求 $y''(1)=0$ 而不检验变号，还需额外确认，本题 $a=1>0$ 自动满足。
+> **充分性确认（必要条件）**：此时 $y''(x)=6x-6=6(x-1)$，在 $x=1$ 左侧为负、右侧为正，二阶导数确实在 $x=1$ 处变号，因此 $(1,-10)$ 确为拐点（仅解出 $y''(1)=0$ 不足以保证是拐点，必须确认变号）。
 >
 > **易错点**：把"临界点"当成"极值点"会多加一个符号条件；本题只要求 $y'(-2)=0$，而 $x=-2$ 恰好是极大值点（$y''(-2)=-18<0$），但这一条并非必需。
 
@@ -1904,6 +1914,10 @@ $$
 > **补充说明**：为什么用"面积 = 半周长 × 内切圆半径"？因为轴截面三角形的内切圆就是球的大圆截面，半径恰为 $r$；这条关系把 $R$ 与 $h$ 用一个方程联系起来，比设角变量更直接。
 >
 > **易错点**：$h>2r$ 是硬性约束（否则 $R^2<0$，球放不进圆锥）；求导后还要确认 $h=4r$ 落在可行区间内，并说明两端体积都趋于 $+\infty$，否则只能得到"驻点"而不是"最小值点"。
+>
+> ![半径为 r 的球的外切最小体积圆锥轴截面几何图](/images/campus-mathematical-analysis/hw08-r26-cone-sphere-section.svg)
+>
+> *读图说明：左图画出最优比例 $h=4r$、$R=\sqrt2\,r$ 时的轴截面，等腰三角形面积 $Rh$ 等于半周长 $R+\sqrt{R^2+h^2}$ 乘以内切圆半径 $r$；右图按四步把 $R$ 消去化为一元体积函数 $V(h)$。*
 
 ### 教材第 27 题
 
@@ -2073,7 +2087,7 @@ $$
 > f''(x)\leqslant1,\qquad x\geqslant0.
 > $$
 >
-> **验证 $k=\dfrac12$ 可行。** 令
+> **第一步：证明 $k=\dfrac12$ 满足要求。** 令
 >
 > $$
 > g(x)=\frac{x^2}{2}-f(x),\qquad x\geqslant0.
@@ -2085,7 +2099,7 @@ $$
 > f(x)\leqslant\frac{x^2}{2}.
 > $$
 >
-> **验证 $k$ 不能再小。** 设 $k<\dfrac12$，令 $h(x)=kx^2-f(x)$。则 $h(0)=0$、$h'(0)=0$，而
+> **第二步：证明 $k$ 不能更小。** 设 $k<\dfrac12$，令 $h(x)=kx^2-f(x)$。则 $h(0)=0$、$h'(0)=0$，而
 >
 > $$
 > h''(0)=2k-f''(0)=2k-1<0.
@@ -2237,7 +2251,27 @@ $$
 
 > **补充说明**
 >
-> 拆出 $\cos t\,dt$ 后，剩下的 $\cos^2t=1-u^2$，只需求 $\int(u^{-4}-u^{-2})\,du$。
+> **思路与完整步骤**：看到 $\sqrt{1+x^2}$ 首先想到正切代换 $x=\tan t$（$-\dfrac{\pi}{2}<t<\dfrac{\pi}{2}$），利用 $1+\tan^2 t=\sec^2 t$ 消去根号，得 $\sqrt{1+x^2}=\sec t$、$\mathrm dx=\sec^2 t\,\mathrm dt$。代入并统一化成 $\sin t,\cos t$：
+>
+> $$
+> \int\frac{\sec^2 t\,\mathrm dt}{\tan^4 t\cdot\sec t}
+> =\int\frac{\sec t}{\tan^4 t}\,\mathrm dt
+> =\int\frac{\cos^3 t}{\sin^4 t}\,\mathrm dt.
+> $$
+>
+> 分子 $\cos^3 t$ 为奇次幂，拆出一个 $\cos t\,\mathrm dt=\mathrm d(\sin t)$，其余 $\cos^2 t=1-\sin^2 t$，令 $u=\sin t$：
+>
+> $$
+> \int\frac{1-u^2}{u^4}\,\mathrm du
+> =\int\left(u^{-4}-u^{-2}\right)\mathrm du
+> =-\frac{1}{3u^3}+\frac{1}{u}+C.
+> $$
+>
+> 由 $x=\tan t$ 作直角三角形（见第 4 题（4）下方配图），读出 $\sin t=\dfrac{x}{\sqrt{1+x^2}}$，故 $\dfrac{1}{u}=\dfrac{\sqrt{1+x^2}}{x}$，代入即得
+>
+> $$
+> \frac{\sqrt{1+x^2}}{x}-\frac{(1+x^2)^{\frac{3}{2}}}{3x^3}+C.
+> $$
 
 ### （3）$\displaystyle\int\frac{\sqrt{x^2-9}}{x}\,\mathrm dx$
 
@@ -2251,7 +2285,16 @@ $$
 
 > **补充说明**
 >
-> 教师的回代取 $x>3$。在 $x<-3$ 上应另取分支。两侧均可写成 $\sqrt{x^2-9}-3\arccos(3/|x|)+C$，常数分区间选取。
+> **思路与回代**：看到 $\sqrt{x^2-9}$ 想到正割代换 $x=3\sec t$（$x>3$ 时取 $t\in\left(0,\dfrac{\pi}{2}\right)$），此时 $\sqrt{x^2-9}=3\tan t$、$\mathrm dx=3\sec t\tan t\,\mathrm dt$。代入化简后：
+>
+> $$
+> \int\frac{3\tan t}{3\sec t}\cdot 3\sec t\tan t\,\mathrm dt
+> =3\int\tan^2 t\,\mathrm dt
+> =3\int(\sec^2 t-1)\,\mathrm dt
+> =3\tan t-3t+C.
+> $$
+>
+> 由 $x=3\sec t$ 得 $\cos t=\dfrac{3}{x}$，在 $t\in\left(0,\dfrac{\pi}{2}\right)$ 上 $t=\arccos\dfrac{3}{x}$、$3\tan t=\sqrt{x^2-9}$，即得教师解答。在 $x<-3$ 上应另取分支，两侧可统一写为 $\sqrt{x^2-9}-3\arccos\dfrac{3}{|x|}+C$（常数分区间选取）。
 
 ### （4）$\displaystyle\int\frac{\mathrm dx}{\left(x^2+a^2\right)^{\frac{3}{2}}}$
 
@@ -2265,7 +2308,20 @@ $$
 
 > **补充说明**
 >
-> 上述换元默认 $a>0$。若 $a<0$，用 $|a|$ 代替 $a$ 即可。若 $a=0$，在 $x\ne0$ 上原函数为 $-\dfrac{1}{2x|x|}+C$。
+> **展开与回代**：设 $a>0$，令 $x=a\tan t$，则 $\mathrm dx=a\sec^2 t\,\mathrm dt$、$(x^2+a^2)^{\frac{3}{2}}=a^3\sec^3 t$，代入得
+>
+> $$
+> \int\frac{a\sec^2 t\,\mathrm dt}{a^3\sec^3 t}
+> =\frac{1}{a^2}\int\frac{\mathrm dt}{\sec t}
+> =\frac{1}{a^2}\int\cos t\,\mathrm dt
+> =\frac{1}{a^2}\sin t+C.
+> $$
+>
+> 由直角三角形读出 $\sin t=\dfrac{x}{\sqrt{x^2+a^2}}$，回代即得 $\dfrac{x}{a^2\sqrt{x^2+a^2}}+C$。若 $a<0$，用 $|a|$ 代替 $a$ 即可（因 $a^2=|a|^2$，结果不变）；若 $a=0$，在 $x\ne0$ 上原函数为 $-\dfrac{1}{2x|x|}+C$。
+>
+> ![三类根式的三角换元与直角三角形回代示意图](/images/campus-mathematical-analysis/hw08-q04-trig-subst-triangles.svg)
+>
+> *读图说明：积分结束后不必死记回代公式——按换元定义在直角三角形上标出两条已知边，再用勾股定理补出第三边（恰为原题根式），即可直接读出 $\sin t$、$\cos t$、$\tan t$ 的代数表达式。*
 
 ### （5）$\displaystyle\int\frac{\mathrm dx}{1+\sqrt{1-x^2}}$
 
@@ -2279,7 +2335,17 @@ $$
 
 > **补充说明**
 >
-> 换元后 $\dfrac{\cos t}{1+\cos t}=1-\frac12\sec^2(\dfrac{t}{2})$，积分得 $t-\tan(\dfrac{t}{2})$。回代时将分式写成 $-\dfrac{x}{1+\sqrt{1-x^2}}$，在 $x=0$ 也有意义。
+> **两条完整路径**：
+>
+> 1. **直接三角换元**（更短）：令 $x=\sin t$（$-\dfrac{\pi}{2}<t<\dfrac{\pi}{2}$），则 $\sqrt{1-x^2}=\cos t$、$\mathrm dx=\cos t\,\mathrm dt$。先把分子凑出分母，再用半角公式 $1+\cos t=2\cos^2\dfrac{t}{2}$：
+>    $$
+>    \int\frac{\cos t}{1+\cos t}\,\mathrm dt
+>    =\int\left(1-\frac{1}{1+\cos t}\right)\mathrm dt
+>    =\int\left(1-\frac{1}{2}\sec^2\frac{t}{2}\right)\mathrm dt
+>    =t-\tan\frac{t}{2}+C.
+>    $$
+>    回代时利用半角恒等式 $\tan\dfrac{t}{2}=\dfrac{1-\cos t}{\sin t}=\dfrac{1-\sqrt{1-x^2}}{x}$，即得 $\arcsin x+\dfrac{\sqrt{1-x^2}-1}{x}+C$（写成 $\arcsin x-\dfrac{x}{1+\sqrt{1-x^2}}+C$ 在 $x=0$ 处也有意义）。
+> 2. **先分母有理化再拆项**：分子分母同乘 $1-\sqrt{1-x^2}$ 得 $\displaystyle\int\frac{1-\sqrt{1-x^2}}{x^2}\,\mathrm dx=-\frac{1}{x}-\int\frac{\sqrt{1-x^2}}{x^2}\,\mathrm dx$；后项令 $x=\sin t$ 得 $\displaystyle\int\frac{\cos^2 t}{\sin^2 t}\,\mathrm dt=\int(\csc^2 t-1)\,\mathrm dt=-\cot t-t=-\frac{\sqrt{1-x^2}}{x}-\arcsin x$，两项相减即与上式一致。
 
 ### （6）$\displaystyle\int\frac{x^{15}}{\left(x^4-1\right)^3}\,\mathrm dx$
 
@@ -2307,6 +2373,33 @@ $$
 x\ln^2x-2\int\ln x\,dx=x\ln^2x-2x\ln x+2x+C.
 $$
 
+> **补充说明**
+>
+> **怎么想到与逐步展开**：$\ln^2 x$ 没有现成原函数，但每求一次导对数次数就降一阶，同时多出的 $\dfrac{1}{x}$ 会被 $v=x$ 约掉。
+>
+> **第一次分部积分**：设 $u=\ln^2 x$，则 $\mathrm du=\dfrac{2\ln x}{x}\,\mathrm dx$；设 $\mathrm dv=\mathrm dx$，则 $v=x$。代入 $\displaystyle\int u\,\mathrm dv=uv-\int v\,\mathrm du$：
+>
+> $$
+> \int\ln^2 x\,\mathrm dx
+> =x\ln^2 x-\int x\cdot\frac{2\ln x}{x}\,\mathrm dx
+> =x\ln^2 x-2\int\ln x\,\mathrm dx.
+> $$
+>
+> **第二次分部积分**（算 $\displaystyle\int\ln x\,\mathrm dx$）：设 $u=\ln x$（$\mathrm du=\dfrac{\mathrm dx}{x}$）、$\mathrm dv=\mathrm dx$（$v=x$）：
+>
+> $$
+> \int\ln x\,\mathrm dx
+> =x\ln x-\int x\cdot\frac{\mathrm dx}{x}
+> =x\ln x-\int 1\,\mathrm dx
+> =x\ln x-x+C_1.
+> $$
+>
+> 代回并注意分配前面的 $-2$（负负得正）：
+>
+> $$
+> x\ln^2 x-2(x\ln x-x)+C=x\ln^2 x-2x\ln x+2x+C.
+> $$
+
 ### （2）$\displaystyle\int x^2\sin(3x)\,\mathrm dx$
 
 **教师解答**
@@ -2316,6 +2409,38 @@ $$
 $$
 -\frac{x^2\cos3x}3+\frac23\int x\cos3x\,dx=-\frac{x^2\cos3x}3+\frac{2x\sin3x}9+\frac{2\cos3x}{27}+C.
 $$
+
+> **补充说明**
+>
+> **怎么想到与逐步展开**：被积函数是“幂函数 × 三角函数”。幂函数 $x^2$ 求两次导就能降成常数，而 $\sin(3x)$ 无论怎么积分都只在正弦、余弦之间循环，因此始终把多项式留在 $u$、三角函数凑进 $\mathrm dv$。
+>
+> **第一次分部积分**：取 $u=x^2$（$\mathrm du=2x\,\mathrm dx$）、$\mathrm dv=\sin(3x)\,\mathrm dx$（积分得 $v=-\dfrac{1}{3}\cos 3x$）。代入公式，特别注意减号与 $v$ 自带的负号相消：
+>
+> $$
+> \begin{aligned}
+> \int x^2\sin(3x)\,\mathrm dx
+> &=x^2\left(-\frac{1}{3}\cos 3x\right)-\int\left(-\frac{1}{3}\cos 3x\right)\cdot 2x\,\mathrm dx\\
+> &=-\frac{x^2\cos 3x}{3}+\frac{2}{3}\int x\cos 3x\,\mathrm dx.
+> \end{aligned}
+> $$
+>
+> **第二次分部积分**（算 $\displaystyle\int x\cos 3x\,\mathrm dx$）：取 $u=x$（$\mathrm du=\mathrm dx$）、$\mathrm dv=\cos 3x\,\mathrm dx$（积分得 $v=\dfrac{1}{3}\sin 3x$）：
+>
+> $$
+> \begin{aligned}
+> \int x\cos 3x\,\mathrm dx
+> &=\frac{x\sin 3x}{3}-\int\frac{1}{3}\sin 3x\,\mathrm dx\\
+> &=\frac{x\sin 3x}{3}-\frac{1}{3}\left(-\frac{1}{3}\cos 3x\right)+C_1
+> =\frac{x\sin 3x}{3}+\frac{\cos 3x}{9}+C_1.
+> \end{aligned}
+> $$
+>
+> 乘以外面的系数 $\dfrac{2}{3}$ 并代回：
+>
+> $$
+> -\frac{x^2\cos 3x}{3}+\frac{2}{3}\left(\frac{x\sin 3x}{3}+\frac{\cos 3x}{9}\right)+C
+> =-\frac{x^2\cos 3x}{3}+\frac{2x\sin 3x}{9}+\frac{2\cos 3x}{27}+C.
+> $$
 
 ### （3）$\displaystyle\int\frac{\arcsin x}{\sqrt{1-x}}\,\mathrm dx$
 
@@ -2329,7 +2454,13 @@ $$
 
 > **补充说明**
 >
-> 把反正弦放在求导的一侧，产生的根式中恰好有 $\sqrt{1-x}$ 可约去。
+> **怎么想到与关键符号**：$\arcsin x$ 无法直接积分，但求导后变成代数式 $\dfrac{1}{\sqrt{1-x^2}}=\dfrac{1}{\sqrt{1-x}\sqrt{1+x}}$；而另一部分 $(1-x)^{-\frac{1}{2}}$ 容易凑微分积分：
+>
+> $$
+> v=\int(1-x)^{-\frac{1}{2}}\,\mathrm dx=-\int(1-x)^{-\frac{1}{2}}\,\mathrm d(1-x)=-2\sqrt{1-x}
+> $$
+>
+> （注意 $\mathrm d(1-x)=-\mathrm dx$ 带来的负号）。代入 $uv-\displaystyle\int v\,\mathrm du$ 后，减号与 $-2$ 相消变成 $+2$，且 $\sqrt{1-x}$ 恰好把分母里的 $\sqrt{1-x}$ 约掉，剩下 $2\displaystyle\int(1+x)^{-\frac{1}{2}}\,\mathrm dx=4\sqrt{1+x}+C$。
 
 ### （4）$\displaystyle\int e^{-x}\sin(5x)\,\mathrm dx$
 
@@ -2343,13 +2474,30 @@ $$
 
 > **补充解答**
 >
-> 若不记得公式，记 $I=\int e^{-x}\sin5x\,dx$，$J=\int e^{-x}\cos5x\,dx$。两次分部积分都取 $dv=e^{-x}\,dx$，则
+> **不背公式时的循环分部积分步骤**：记 $I=\displaystyle\int e^{-x}\sin 5x\,\mathrm dx$。指数与三角相乘时，两步分部积分必须**保持同一方向**（都把指数凑进 $\mathrm dv$，或者都把三角凑进 $\mathrm dv$），否则第二步会退回原式。这里统一把 $e^{-x}\,\mathrm dx$ 作为 $\mathrm dv$（积分得 $v=-e^{-x}$）：
+>
+> **第一步**：取 $u=\sin 5x$（$\mathrm du=5\cos 5x\,\mathrm dx$），$v=-e^{-x}$：
 >
 > $$
-> I=-e^{-x}\sin5x+5J,\qquad J=-e^{-x}\cos5x-5I.
+> I=-e^{-x}\sin 5x-\int(-e^{-x})\cdot 5\cos 5x\,\mathrm dx
+> =-e^{-x}\sin 5x+5\int e^{-x}\cos 5x\,\mathrm dx.
 > $$
 >
-> 把第二式代入第一式，得到 $26I=-e^{-x}(\sin5x+5\cos5x)+C$。这里的 $26$ 来自把 $-25I$ 移到左边。
+> **第二步**：对新积分 $J=\displaystyle\int e^{-x}\cos 5x\,\mathrm dx$ 沿同一方向取 $u=\cos 5x$（$\mathrm du=-5\sin 5x\,\mathrm dx$）、$v=-e^{-x}$：
+>
+> $$
+> J=-e^{-x}\cos 5x-\int(-e^{-x})(-5\sin 5x)\,\mathrm dx
+> =-e^{-x}\cos 5x-5I.
+> $$
+>
+> 注意括号里有两个负号相乘为正，前面再带公式的减号，因此系数是 $-5I$。把 $J$ 代回 $I$：
+>
+> $$
+> I=-e^{-x}\sin 5x+5\bigl(-e^{-x}\cos 5x-5I\bigr)
+> =-e^{-x}(\sin 5x+5\cos 5x)-25I.
+> $$
+>
+> 把 $-25I$ 移到左端得 $26I=-e^{-x}(\sin 5x+5\cos 5x)+C_1$，两边除以 $26$ 即得最终结果。
 
 ### （5）$\displaystyle\int\cos(\ln x)\,\mathrm dx$
 
@@ -2363,7 +2511,24 @@ $$
 
 > **补充说明**
 >
-> 第一次得 $I=x\cos(\ln x)+\int\sin(\ln x)\,dx$。后一个积分为 $x\sin(\ln x)-I$，把 $-I$ 移到左边就得到系数 $2$。
+> **怎么想到与完整步骤**：$\cos(\ln x)$ 求导会出现 $\dfrac{1}{x}$，正好能与 $\mathrm dv=\mathrm dx$ 积出的 $v=x$ 抵消；而且求导两次后 $\cos\to-\sin\to-\cos$ 会回到原积分 $I$，形成循环方程。
+>
+> **第一步**：取 $u=\cos(\ln x)$（$\mathrm du=-\sin(\ln x)\cdot\dfrac{\mathrm dx}{x}$）、$\mathrm dv=\mathrm dx$（$v=x$）：
+>
+> $$
+> I=x\cos(\ln x)-\int x\cdot\left(-\frac{\sin(\ln x)}{x}\right)\mathrm dx
+> =x\cos(\ln x)+\int\sin(\ln x)\,\mathrm dx.
+> $$
+>
+> **第二步**：对 $\displaystyle\int\sin(\ln x)\,\mathrm dx$ 沿同一方向取 $u=\sin(\ln x)$（$\mathrm du=\cos(\ln x)\cdot\dfrac{\mathrm dx}{x}$）、$v=x$：
+>
+> $$
+> \int\sin(\ln x)\,\mathrm dx
+> =x\sin(\ln x)-\int x\cdot\frac{\cos(\ln x)}{x}\,\mathrm dx
+> =x\sin(\ln x)-I.
+> $$
+>
+> 代回第一步得 $I=x\cos(\ln x)+x\sin(\ln x)-I$，移项得 $2I=x\bigl[\cos(\ln x)+\sin(\ln x)\bigr]+C_1$，两边除以 $2$ 即得答案。（也可先作换元 $t=\ln x$，把原式变成 $\displaystyle\int e^t\cos t\,\mathrm dt$，与上题完全同类。）
 
 ### （6）$\displaystyle\int\ln\left(x+\sqrt{1+x^2}\right)\mathrm dx$
 
@@ -2374,6 +2539,25 @@ $$
 $$
 x\ln(x+\sqrt{1+x^2})-\int\frac{x}{\sqrt{1+x^2}}\,dx=x\ln(x+\sqrt{1+x^2})-\sqrt{1+x^2}+C.
 $$
+
+> **补充说明**
+>
+> **关键运算展开**：对数求导时先把分子通分，公因子会直接约掉：
+>
+> $$
+> u'=\frac{1+\dfrac{x}{\sqrt{1+x^2}}}{x+\sqrt{1+x^2}}
+> =\frac{\dfrac{\sqrt{1+x^2}+x}{\sqrt{1+x^2}}}{x+\sqrt{1+x^2}}
+> =\frac{1}{\sqrt{1+x^2}}.
+> $$
+>
+> 剩余积分用凑微分 $\mathrm d(1+x^2)=2x\,\mathrm dx$：
+>
+> $$
+> \int\frac{x}{\sqrt{1+x^2}}\,\mathrm dx
+> =\frac{1}{2}\int(1+x^2)^{-\frac{1}{2}}\,\mathrm d(1+x^2)
+> =\frac{1}{2}\cdot 2(1+x^2)^{\frac{1}{2}}+C_1
+> =\sqrt{1+x^2}+C_1.
+> $$
 
 ## 第 6 题
 
@@ -2395,7 +2579,23 @@ $$
 
 > **补充说明**
 >
-> 留出 $\sin x\,dx$ 作微分，分部积分后余项为 $(n-1)\int\sin^{n-2}x\cos^2x\,dx$。用 $\cos^2x=1-\sin^2x$ 得 $(n-1)(I_{n-2}-I_n)$，移项后除以 $n$。
+> **分部积分完整推导**：想把 $\sin^n x$ 降阶，就拆出一个 $\sin x\,\mathrm dx$ 凑进微分，取 $u=\sin^{n-1}x$（$\mathrm du=(n-1)\sin^{n-2}x\cos x\,\mathrm dx$）、$\mathrm dv=\sin x\,\mathrm dx$（$v=-\cos x$）：
+>
+> $$
+> \begin{aligned}
+> I_n
+> &=-\sin^{n-1}x\cos x-\int(-\cos x)(n-1)\sin^{n-2}x\cos x\,\mathrm dx\\
+> &=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\cos^2 x\,\mathrm dx.
+> \end{aligned}
+> $$
+>
+> 把 $\cos^2 x$ 换成 $1-\sin^2 x$，使余项完全回到 $I_k$ 族：
+>
+> $$
+> I_n=-\sin^{n-1}x\cos x+(n-1)(I_{n-2}-I_n).
+> $$
+>
+> 把右端的 $-(n-1)I_n$ 移到左边合并得 $nI_n=-\sin^{n-1}x\cos x+(n-1)I_{n-2}$，两边同除以 $n$ 即得递推式。
 
 ### （2）$I_n=\displaystyle\int x\ln^n x\,\mathrm dx$
 
@@ -2408,6 +2608,10 @@ I_n=\frac{x^2}2\ln^nx-\frac n2\int x\ln^{n-1}x\,dx=\frac{x^2}2\ln^nx-\frac n2I_{
 $$
 
 其中 $I_0=\dfrac{x^2}{2}+C$。
+
+> **补充说明**
+>
+> **逐步展开**：取 $u=\ln^n x$ 得 $\mathrm du=n\ln^{n-1}x\cdot\dfrac{\mathrm dx}{x}$，取 $\mathrm dv=x\,\mathrm dx$ 得 $v=\dfrac{x^2}{2}$。代入 $uv-\displaystyle\int v\,\mathrm du$ 时，$\dfrac{x^2}{2}$ 与 $\dfrac{1}{x}$ 约去一个 $x$，剩下 $\dfrac{n}{2}\displaystyle\int x\ln^{n-1}x\,\mathrm dx=\dfrac{n}{2}I_{n-1}$，对数次数正好降 $1$。
 
 ### （3）$I_n=\displaystyle\int\frac{\mathrm dx}{x^n\sqrt{1+x}}$
 
@@ -2423,19 +2627,33 @@ $$
 
 > **补充说明**
 >
-> **勘误**　上式第一项应取负号。为同时得到 $x^{-n}$ 和 $\dfrac{1}{\sqrt{1+x}}$，对 $F=x^{1-n}\sqrt{1+x}$ 求导。把分子中的 $1+x$ 拆开，得到
+> **勘误与完整推导**：教师原式第一项的符号应为**负号**。怎么想到对 $F(x)=\dfrac{\sqrt{1+x}}{x^{n-1}}=x^{1-n}(1+x)^{\frac{1}{2}}$ 求导？因为 $I_n$ 的分母有 $x^n$ 和 $\sqrt{1+x}$，想把 $x^{-n}$ 降成 $x^{-(n-1)}$，反向看 $x^{1-n}$ 求导恰会出现 $x^{-n}$，配上一个 $(1+x)^{\frac{1}{2}}$ 求导又恰会出现 $\dfrac{1}{\sqrt{1+x}}$。
+>
+> 逐步按乘积法则求导并通分到公分母 $2x^n\sqrt{1+x}$：
 >
 > $$
-> F'=-\frac{n-1}{x^n\sqrt{1+x}}-\frac{2n-3}{2x^{n-1}\sqrt{1+x}}.
+> \begin{aligned}
+> F'(x)
+> &=(1-n)x^{-n}\sqrt{1+x}+x^{1-n}\cdot\frac{1}{2\sqrt{1+x}}\\
+> &=\frac{2(1-n)(1+x)+x}{2x^n\sqrt{1+x}}\\
+> &=\frac{2(1-n)+(3-2n)x}{2x^n\sqrt{1+x}}\\
+> &=-\frac{n-1}{x^n\sqrt{1+x}}-\frac{2n-3}{2x^{n-1}\sqrt{1+x}}.
+> \end{aligned}
 > $$
 >
-> 两边积分再移项，正确的递推式是
+> 两边对 $x$ 积分：
+>
+> $$
+> \frac{\sqrt{1+x}}{x^{n-1}}=-(n-1)I_n-\frac{2n-3}{2}I_{n-1}.
+> $$
+>
+> 把 $-(n-1)I_n$ 移到左端、$\dfrac{\sqrt{1+x}}{x^{n-1}}$ 移到右端，两边同除以 $n-1$，得到正确的递推式：
 >
 > $$
 > \boxed{I_n=-\frac{2n-3}{2(n-1)}I_{n-1}-\frac{\sqrt{1+x}}{(n-1)x^{n-1}}}\quad(n\ge2).
 > $$
 >
-> 取 $n=2$，对 $-\tfrac12 I_1-\dfrac{\sqrt{1+x}}{x}$ 求导恰得 $\dfrac{1}{x^2\sqrt{1+x}}$。初值 $I_1$ 可令 $t=\sqrt{1+x}$，积分变为 $\int 2\,\dfrac{dt}{t^2-1}$。另有 $I_0=2\sqrt{1+x}+C$。
+> 初值 $I_1$ 可令 $t=\sqrt{1+x}$（$x=t^2-1$，$\mathrm dx=2t\,\mathrm dt$），化为 $\displaystyle\int\frac{2t\,\mathrm dt}{(t^2-1)t}=\int\left(\frac{1}{t-1}-\frac{1}{t+1}\right)\mathrm dt=\ln\left|\frac{t-1}{t+1}\right|+C$；另有 $I_0=2\sqrt{1+x}+C$。
 
 ## 第 7 题
 
@@ -2465,7 +2683,9 @@ $$
 
 > **补充说明**
 >
-> 第一项的分子就是 $Q'$。第二项配成 $Q=(x+\dfrac{1}{2})^2+\dfrac{3}{4}$，可直接套用根式积分公式。
+> **怎么想到拆成 $\dfrac{1}{2}(2x+1)-\dfrac{3}{2}$**：形如 $\displaystyle\int\frac{px+q}{\sqrt{ax^2+bx+c}}\,\mathrm dx$ 的固定套路是把分子写成“$k\cdot Q'(x)+\text{常数}$”。这里 $Q'=2x+1$，先配一次项系数得 $\dfrac12(2x+1)=x+\dfrac12$，再减去 $\dfrac32$ 补回 $x-1$。
+>
+> 第一项直接凑微分 $\dfrac{1}{2}\displaystyle\int Q^{-\frac{1}{2}}\,\mathrm dQ=\sqrt Q$；第二项把 $Q$ 配方成 $\left(x+\dfrac{1}{2}\right)^2+\dfrac{3}{4}$，令 $u=x+\dfrac{1}{2}$ 套公式 $\displaystyle\int\frac{\mathrm du}{\sqrt{u^2+a^2}}=\ln\bigl|u+\sqrt{u^2+a^2}\bigr|+C$，即得 $-\dfrac{3}{2}\ln\left|x+\dfrac{1}{2}+\sqrt{x^2+x+1}\right|+C$。
 
 ### （3）$\displaystyle\int(x-1)\sqrt{x^2+2x-5}\,\mathrm dx$
 
@@ -2479,4 +2699,21 @@ $$
 
 > **补充说明**
 >
-> 拆出 $\dfrac{Q'}{2}$ 后，令 $u=x+1$，剩下的 $J=\int\sqrt{u^2-6}\,du$ 可分部积分。由 $J=u\sqrt{u^2-6}-\int \dfrac{u^2}{\sqrt{u^2-6}}\,du$ 得 $2J=u\sqrt{u^2-6}-6\ln|u+\sqrt{u^2-6}|+C$。
+> **逐步展开**：与上题同样先按 $Q'=2(x+1)$ 拆分子：$x-1=(x+1)-2$。
+>
+> 1. 第一项直接凑微分：$\displaystyle\int(x+1)\sqrt Q\,\mathrm dx=\frac{1}{2}\int Q^{\frac{1}{2}}\,\mathrm dQ=\frac{1}{3}Q^{\frac{3}{2}}$。
+> 2. 第二项令 $u=x+1$，记 $J=\displaystyle\int\sqrt{u^2-6}\,\mathrm du$。用分部积分，取 $U=\sqrt{u^2-6}$（$\mathrm dU=\dfrac{u}{\sqrt{u^2-6}}\,\mathrm du$）、$\mathrm dV=\mathrm du$（$V=u$）：
+>    $$
+>    J=u\sqrt{u^2-6}-\int\frac{u^2}{\sqrt{u^2-6}}\,\mathrm du.
+>    $$
+>    分子写成 $u^2=(u^2-6)+6$ 拆项，让原积分 $J$ 重新出现：
+>    $$
+>    \int\frac{u^2}{\sqrt{u^2-6}}\,\mathrm du
+>    =\int\sqrt{u^2-6}\,\mathrm du+6\int\frac{\mathrm du}{\sqrt{u^2-6}}
+>    =J+6\ln\bigl|u+\sqrt{u^2-6}\bigr|.
+>    $$
+>    代回上式得 $J=u\sqrt{u^2-6}-J-6\ln\bigl|u+\sqrt{u^2-6}\bigr|$，移项整理：
+>    $$
+>    2J=u\sqrt{u^2-6}-6\ln\bigl|u+\sqrt{u^2-6}\bigr|+C_1.
+>    $$
+>    原式里正好是 $-2J$，直接取负号并回代 $u=x+1$，即得教师解答中的 $-(x+1)\sqrt Q+6\ln|x+1+\sqrt Q|+C$。

@@ -36,30 +36,25 @@ sources:
 > \mathrm dx=\frac{2t\,\mathrm dt}{t^2-1}.
 > $$
 >
-> 代入：
+> 代入并把 $\dfrac{2}{t^2-1}$ 拆成部分分式 $\dfrac{1}{t-1}-\dfrac{1}{t+1}$：
 >
 > $$
+> \begin{aligned}
 > \int\frac{\mathrm dx}{\sqrt{1+e^x}}
-> =\int\frac{1}{t}\cdot\frac{2t\,\mathrm dt}{t^2-1}
-> =2\int\frac{\mathrm dt}{t^2-1}
+> &=\int\frac{1}{t}\cdot\frac{2t\,\mathrm dt}{t^2-1}
+> =\int\frac{2\,\mathrm dt}{(t-1)(t+1)}\\
+> &=\int\left(\frac{1}{t-1}-\frac{1}{t+1}\right)\mathrm dt
+> =\ln|t-1|-\ln|t+1|+C
 > =\ln\left|\frac{t-1}{t+1}\right|+C.
+> \end{aligned}
 > $$
 >
-> 回代 $t=\sqrt{1+e^x}$：
+> 因为 $t=\sqrt{1+e^x}>1$，恒有 $t-1>0$、$t+1>0$，绝对值可以去掉。回代 $t=\sqrt{1+e^x}$ 得
 >
 > $$
 > \int\frac{\mathrm dx}{\sqrt{1+e^x}}
 > =\ln\frac{\sqrt{1+e^x}-1}{\sqrt{1+e^x}+1}+C.
 > $$
->
-> **回验**：记 $t=\sqrt{1+e^x}$，$t'=\dfrac{e^x}{2t}$，则
->
-> $$
-> \left[\ln(t-1)-\ln(t+1)\right]'=t'\left(\frac1{t-1}-\frac1{t+1}\right)
-> =\frac{e^x}{2t}\cdot\frac{2}{t^2-1}=\frac1t.
-> $$
->
-> **定义域**：$t=\sqrt{1+e^x}>1$，所以 $t-1>0$、$t+1>0$，绝对值可以去掉。
 >
 > > **易错点**：$2\displaystyle\int\dfrac{\mathrm dt}{t^2-1}$ 的标准结果是 $\ln\left|\dfrac{t-1}{t+1}\right|$，不是 $\arctan$ 型。分界点在分母能否分解：$t^2-1=(t-1)(t+1)$ 用部分分式，$t^2+1$ 才用 $\arctan$。
 
@@ -67,33 +62,39 @@ sources:
 
 > **补充解答**
 >
-> **思路**：分母用半角公式降成单项：$1+\cos x=2\cos^2\dfrac x2$。这样被积函数变成 $x$ 乘 $\sec^2\dfrac x2$，正是分部积分的标准形态——$x$ 求导变 $1$，$\sec^2$ 积分变 $\tan$。
+> **思路**：分母 $1+\cos x$ 是两项和，用半角公式 $1+\cos x=2\cos^2\dfrac x2$ 合成单项，被积式就变成 $\dfrac12 x\sec^2\dfrac x2$。这是典型的“多项式 × 易积三角函数”结构，适合分部积分：把 $x$ 留在 $u$（求导降成 $1$），把 $\dfrac12\sec^2\dfrac x2\,\mathrm dx$ 凑进 $\mathrm dv$（它恰好是 $\mathrm d\left(\tan\dfrac x2\right)$）。
+>
+> 先降成单项：
 >
 > $$
 > \int\frac{x}{1+\cos x}\,\mathrm dx
-> =\frac12\int x\sec^2\frac x2\,\mathrm dx.
+> =\int x\cdot\frac12\sec^2\frac x2\,\mathrm dx.
 > $$
 >
-> 取 $u=x$、$\mathrm dv=\dfrac12\sec^2\dfrac x2\,\mathrm dx$，则 $v=\tan\dfrac x2$（因为 $\left(\tan\dfrac x2\right)'=\dfrac12\sec^2\dfrac x2$）：
+> 设 $u=x$，则 $\mathrm du=\mathrm dx$；设 $\mathrm dv=\dfrac12\sec^2\dfrac x2\,\mathrm dx$，因 $\left(\tan\dfrac x2\right)'=\dfrac12\sec^2\dfrac x2$，故 $v=\tan\dfrac x2$。代入 $\displaystyle\int u\,\mathrm dv=uv-\int v\,\mathrm du$：
 >
 > $$
-> \frac12\int x\sec^2\frac x2\,\mathrm dx
-> =x\tan\frac x2-\int\tan\frac x2\,\mathrm dx
-> =x\tan\frac x2+2\ln\left|\cos\frac x2\right|+C.
+> \int\frac{x}{1+\cos x}\,\mathrm dx
+> =x\tan\frac x2-\int\tan\frac x2\,\mathrm dx.
 > $$
 >
-> **回验**：
+> 单独展开后一个积分，把 $\tan\dfrac x2$ 写成 $\dfrac{\sin\frac x2}{\cos\frac x2}$ 并凑微分 $\mathrm d\left(\cos\dfrac x2\right)=-\dfrac12\sin\dfrac x2\,\mathrm dx$：
 >
 > $$
-> \left(x\tan\frac x2\right)'=\tan\frac x2+\frac x2\sec^2\frac x2,\qquad
-> \left(2\ln\cos\frac x2\right)'=-\tan\frac x2,
+> \int\tan\frac x2\,\mathrm dx
+> =\int\frac{\sin\frac x2}{\cos\frac x2}\,\mathrm dx
+> =-2\int\frac{\mathrm d\left(\cos\frac x2\right)}{\cos\frac x2}
+> =-2\ln\left|\cos\frac x2\right|+C_1.
 > $$
 >
-> 相加正是 $\dfrac x2\sec^2\dfrac x2=\dfrac{x}{1+\cos x}$。
+> 代回上式（减去负号变加号），得
 >
-> **定义域**：$\cos\dfrac x2\ne0$，即 $x\ne(2k+1)\pi$。
+> $$
+> \int\frac{x}{1+\cos x}\,\mathrm dx
+> =x\tan\frac x2+2\ln\left|\cos\frac x2\right|+C\qquad\left(x\ne(2k+1)\pi\right).
+> $$
 >
-> > **易错点**：$v$ 是 $\tan\dfrac x2$，不是 $2\tan\dfrac x2$。系数 $\dfrac12$ 已经被 $\mathrm dv$ 吸收进 $v$，再乘 $2$ 会把结果放大一倍。
+> > **易错点**：$v$ 是 $\tan\dfrac x2$，不是 $2\tan\dfrac x2$——系数 $\dfrac12$ 已经被 $\mathrm dv$ 吸收进 $v$；另外计算 $\displaystyle\int\tan\frac x2\,\mathrm dx$ 时不要漏掉 $\mathrm d\left(\cos\dfrac x2\right)$ 带出的因子 $-2$。
 
 **（3）** $\displaystyle\int\frac{\mathrm dx}{(x^2+1)(x^2+x)}$
 
@@ -113,12 +114,10 @@ sources:
 > 1=A(x+1)(x^2+1)+Bx(x^2+1)+(Cx+D)x(x+1).
 > $$
 >
-> 取 $x=0$ 得 $A=1$；取 $x=-1$ 得 $1=B\cdot(-1)\cdot2$，即 $B=-\dfrac12$。再比较最高次与二次项系数：
+> 取 $x=0$ 得 $A\cdot1\cdot1=1$，即 $A=1$；取 $x=-1$ 得 $B\cdot(-1)\cdot2=1$，即 $B=-\dfrac12$。把右端按幂次展开最高两项：
 >
-> $$
-> x^3:\ 1-\frac12+C=0\Rightarrow C=-\frac12,\qquad
-> x^2:\ 1+C+D=0\Rightarrow D=-\frac12.
-> $$
+> - $x^3$ 系数：$A+B+C=0\implies 1-\dfrac12+C=0\implies C=-\dfrac12$；
+> - $x^2$ 系数：$A+C+D=0\implies 1-\dfrac12+D=0\implies D=-\dfrac12$。
 >
 > 于是
 >
@@ -127,14 +126,20 @@ sources:
 > =\int\frac{\mathrm dx}{x}-\frac12\int\frac{\mathrm dx}{x+1}-\frac12\int\frac{x+1}{x^2+1}\,\mathrm dx.
 > $$
 >
-> 最后一个积分拆成两项：$-\dfrac12\displaystyle\int\frac{x}{x^2+1}\,\mathrm dx=-\dfrac14\ln(x^2+1)$，$-\dfrac12\displaystyle\int\frac{\mathrm dx}{x^2+1}=-\dfrac12\arctan x$。合并：
+> 把最后一个积分拆成可凑微分的 $\dfrac{x}{x^2+1}$ 与标准 $\arctan$ 项 $\dfrac{1}{x^2+1}$：
+>
+> $$
+> \int\frac{x+1}{x^2+1}\,\mathrm dx
+> =\frac12\int\frac{\mathrm d(x^2+1)}{x^2+1}+\int\frac{\mathrm dx}{x^2+1}
+> =\frac12\ln(x^2+1)+\arctan x+C_1.
+> $$
+>
+> 乘以 $-\dfrac12$ 并合并各项：
 >
 > $$
 > \int\frac{\mathrm dx}{(x^2+1)(x^2+x)}
 > =\ln|x|-\frac12\ln|x+1|-\frac14\ln(x^2+1)-\frac12\arctan x+C.
 > $$
->
-> **回验**：在 $x=1$ 处，右端导数为 $1-\dfrac14-\dfrac14-\dfrac14=\dfrac14$，而被积函数为 $\dfrac{1}{2\cdot2}=\dfrac14$，一致。
 >
 > > **易错点**：部分分式的个数必须等于分母（按不可约因子计）的次数之和。这里三个因子共四次，就要设四项；漏掉 $Cx+D$ 中的 $x$ 项，比较系数时会对不上。
 
@@ -145,20 +150,13 @@ sources:
 > **思路**：正切奇次幂的固定套路——拆出一个 $\tan x\sec^2x$ 凑成 $\mathrm d(\tan x)$，剩下的 $\tan^2x$ 用 $\tan^2x=\sec^2x-1$ 降成常数。
 >
 > $$
-> \int\tan^3x\,\mathrm dx=\int\tan x\,(\sec^2x-1)\,\mathrm dx
-> =\int\tan x\,\mathrm d(\tan x)-\int\tan x\,\mathrm dx.
-> $$
->
-> 于是
->
-> $$
-> \int\tan^3x\,\mathrm dx=\frac12\tan^2x+\ln|\cos x|+C.
-> $$
->
-> **回验**：
->
-> $$
-> \left(\frac12\tan^2x+\ln\cos x\right)'=\tan x\sec^2x-\tan x=\tan x(\sec^2x-1)=\tan^3x.
+> \begin{aligned}
+> \int\tan^3x\,\mathrm dx
+> &=\int\tan x\,(\sec^2x-1)\,\mathrm dx\\
+> &=\int\tan x\,\mathrm d(\tan x)-\int\frac{\sin x}{\cos x}\,\mathrm dx\\
+> &=\frac12\tan^2x+\int\frac{\mathrm d(\cos x)}{\cos x}\\
+> &=\frac12\tan^2x+\ln|\cos x|+C.
+> \end{aligned}
 > $$
 >
 > > **易错点**：$\displaystyle\int\tan x\,\mathrm dx=-\ln|\cos x|$，前面有负号；减去它才变成 $+\ln|\cos x|$。写成 $-\ln|\cos x|$ 是最常见的符号错误。
@@ -182,17 +180,15 @@ sources:
 > =\int\frac{\mathrm dt}{t^2+t+1}.
 > $$
 >
-> 配方：
+> 配方并套用 $\displaystyle\int\frac{\mathrm du}{u^2+a^2}=\frac1a\arctan\frac ua+C$（其中 $u=t+\dfrac12$、$a=\dfrac{\sqrt3}{2}$）：
 >
 > $$
-> t^2+t+1=\left(t+\frac12\right)^2+\frac34,
-> $$
->
-> 所以
->
-> $$
+> \begin{aligned}
 > \int\frac{\mathrm dt}{t^2+t+1}
+> &=\int\frac{\mathrm dt}{\left(t+\frac12\right)^2+\left(\frac{\sqrt3}{2}\right)^2}\\
+> &=\frac{1}{\frac{\sqrt3}{2}}\arctan\frac{t+\frac12}{\frac{\sqrt3}{2}}+C
 > =\frac{2}{\sqrt3}\arctan\frac{2t+1}{\sqrt3}+C.
+> \end{aligned}
 > $$
 >
 > 回代 $t=\tan\dfrac x2$：
@@ -202,9 +198,7 @@ sources:
 > =\frac{2}{\sqrt3}\arctan\left(\frac{2\tan\frac x2+1}{\sqrt3}\right)+C.
 > $$
 >
-> **回验**：对 $x$ 求导，链式因子为 $\dfrac{2}{\sqrt3}\cdot\dfrac{1}{1+\frac{(2t+1)^2}{3}}\cdot\dfrac{2}{\sqrt3}\cdot\dfrac12(1+t^2)$，化简得 $\dfrac{1+t^2}{2(t^2+t+1)}$，正是 $t=\tan\dfrac x2$ 时的 $\dfrac1{2+\sin x}$。
->
-> > **易错点**：通分后分母是 $2(1+t^2)+2t$，两个 $2$ 都要保留；若漏掉一个，结果会差系数。另外 $\arctan$ 前的系数是 $\dfrac{2}{\sqrt3}$，来自配方后的 $\dfrac{1}{\dfrac{\sqrt3}{2}}$。
+> > **易错点**：通分后分母是 $2(1+t^2)+2t$，两个 $2$ 都要保留；若漏掉一个，结果会差系数。另外 $\arctan$ 前的系数是 $\dfrac{2}{\sqrt3}$，来自配方后的 $\dfrac{1}{\frac{\sqrt3}{2}}$。
 
 **（6）** $\displaystyle\int\frac{\mathrm dx}{(1+\sqrt[3]{x})\sqrt x}$
 
@@ -224,16 +218,9 @@ sources:
 > 于是
 >
 > $$
+> \int\frac{\mathrm dx}{(1+\sqrt[3]{x})\sqrt x}
 > =6t-6\arctan t+C
 > =6\sqrt[6]{x}-6\arctan\sqrt[6]{x}+C.
-> $$
->
-> **回验**：记 $t=\sqrt[6]{x}$，$t'=\dfrac{1}{6t^5}$，
->
-> $$
-> \left(6t-6\arctan t\right)'=6t'\left(1-\frac1{1+t^2}\right)
-> =\frac1{t^5}\cdot\frac{t^2}{1+t^2}=\frac1{t^3(1+t^2)}
-> =\frac1{\sqrt x\,(1+\sqrt[3]{x})}.
 > $$
 >
 > > **易错点**：只令 $t=\sqrt x$ 或只令 $t=\sqrt[3]{x}$ 都消不干净；必须取公分母 $6$。回代时 $\sqrt[6]{x}$ 不能再写成 $\sqrt x$。
@@ -296,12 +283,13 @@ sources:
 > =-3\int_0^{-2}(t^3-t^6)\,\mathrm dt.
 > $$
 >
-> 计算：
+> 计算（把下限 $0$ 和上限 $-2$ 依次代入，注意 $(-2)^4=16$、$(-2)^7=-128$）：
 >
 > $$
 > \int_0^{-2}(t^3-t^6)\,\mathrm dt
 > =\left.\left(\frac{t^4}{4}-\frac{t^7}{7}\right)\right|_0^{-2}
-> =4-\left(-\frac{128}{7}\right)=\frac{156}{7}.
+> =\left(\frac{16}{4}-\frac{-128}{7}\right)-0
+> =4+\frac{128}{7}=\frac{156}{7}.
 > $$
 >
 > 所以
@@ -309,8 +297,6 @@ sources:
 > $$
 > \int_1^9x\sqrt[3]{1-x}\,\mathrm dx=-3\cdot\frac{156}{7}=-\frac{468}{7}.
 > $$
->
-> **符号检查**：在 $(1,9)$ 上 $1-x<0$，立方根为负，$x>0$，所以被积函数为负，积分值应为负；$-\dfrac{468}{7}\approx-66.9$，与函数取值的符号一致。
 >
 > 立方根在负数处也有实值。换元后积分从 $0$ 到 $-2$，上下限的方向要与微分中的负号一起处理。
 
@@ -399,14 +385,13 @@ sources:
 > =64\cdot\frac{9!!}{10!!}\cdot\frac\pi2.
 > $$
 >
-> 其中 $9!!=9\cdot7\cdot5\cdot3\cdot1=945$，$10!!=10\cdot8\cdot6\cdot4\cdot2=3840$，所以
+> 其中 $9!!=9\cdot7\cdot5\cdot3\cdot1=945$，$10!!=10\cdot8\cdot6\cdot4\cdot2=3840$，约去公因子 $15$ 得 $\dfrac{945}{3840}=\dfrac{63}{256}$，再与 $64$ 和 $\dfrac12$ 约分：
 >
 > $$
-> =64\cdot\frac{945}{3840}\cdot\frac\pi2
+> \int_0^\pi(\cos\theta+1)^5\,\mathrm d\theta
+> =64\cdot\frac{63}{256}\cdot\frac\pi2
 > =\frac{63\pi}{8}.
 > $$
->
-> **数值检查**：$\dfrac{63\pi}{8}\approx24.7$。被积函数在 $\theta=0$ 取最大值 $32$，在 $\theta=\dfrac\pi2$ 降为 $1$，在 $\theta=\pi$ 为 $0$，平均值约 $7.9$，乘区间长 $\pi$ 与 $24.7$ 相符。
 >
 > > **易错点**：$10!!=3840$，不是 $1024$；$1024=2^{10}$ 是另一个常数，混淆会把结果放大近四倍。系数 $32$ 与换元带来的 $2$ 相乘是 $64$，也不能漏。
 
@@ -422,10 +407,10 @@ sources:
 >
 > 与原来的 $\dfrac{e^x}{1+e^x}$ 相加恰好等于 $1$。而 $\sin^4x$ 是偶函数，所以原积分与它的“镜像”相加，正好把指数因子消掉。
 >
-> 记 $I$ 为所求积分。对 $I$ 作代换 $x=-t$：
+> 记 $I$ 为所求积分。对 $I$ 作代换 $x=-t$，则 $\mathrm dx=-\mathrm dt$，积分限从 $\left[-\dfrac\pi2,\dfrac\pi2\right]$ 翻成 $\left[\dfrac\pi2,-\dfrac\pi2\right]$，与负号相消后区间不变：
 >
 > $$
-> I=\int_{-\frac\pi2}^{\frac\pi2}\frac{e^{-t}}{1+e^{-t}}\sin^4t\,\mathrm dt
+> I=\int_{\frac\pi2}^{-\frac\pi2}\frac{e^{-t}}{1+e^{-t}}\sin^4(-t)\,(-\mathrm dt)
 > =\int_{-\frac\pi2}^{\frac\pi2}\frac{1}{1+e^t}\sin^4t\,\mathrm dt.
 > $$
 >
@@ -444,6 +429,10 @@ sources:
 > =\frac{3!!}{4!!}\cdot\frac\pi2=\frac{3\pi}{16}.
 > $$
 >
+> ![对称区间上 g(x) 与镜像 g(−x) 上下叠合为 sin⁴x 的面积示意图](/images/campus-mathematical-analysis/hw09-q02-8-mirror-symmetry.svg)
+>
+> *读图说明：蓝线 $g(x)$ 与红线镜像 $g(-x)$ 的下方阴影面积完全相等（都等于 $I$）；在每个横坐标 $x$ 处把两者高度相加，恰好贴合绿色虚线 $\sin^4 x$，因此 $2I=\displaystyle\int_{-\frac\pi2}^{\frac\pi2}\sin^4 x\,\mathrm dx$。*
+>
 > > **易错点**：直接把 $\dfrac{e^x}{1+e^x}$ 当成奇函数或偶函数都不对；它的对称性质是“镜像之和为 $1$”，要先把 $I$ 与镜像相加，不能逐点判断。
 
 **（9）** $\displaystyle\int_0^a\sqrt{\frac{a-x}{a+x}}\,\mathrm dx$（$x=a\sin t$）
@@ -452,10 +441,13 @@ sources:
 >
 > **思路**：按题目提示作正弦换元。根号内的分式在 $x=a\sin t$ 下变成 $\dfrac{1-\sin t}{1+\sin t}$，开方后分子分母同时出现 $\cos t$，与 $\mathrm dx=a\cos t\,\mathrm dt$ 约掉。
 >
-> 设 $a\ne0$，令 $x=a\sin t$，$t\in\left[0,\dfrac\pi2\right]$，$\mathrm dx=a\cos t\,\mathrm dt$。当 $0\le t<\dfrac\pi2$ 时，
+> 设 $a\ne0$，令 $x=a\sin t$，$t\in\left[0,\dfrac\pi2\right]$，$\mathrm dx=a\cos t\,\mathrm dt$。当 $0\le t<\dfrac\pi2$ 时，分子分母同乘 $1-\sin t$ 化简根号：
 >
 > $$
-> \sqrt{\frac{a-x}{a+x}}=\sqrt{\frac{1-\sin t}{1+\sin t}}
+> \sqrt{\frac{a-x}{a+x}}
+> =\sqrt{\frac{1-\sin t}{1+\sin t}}
+> =\sqrt{\frac{(1-\sin t)^2}{1-\sin^2 t}}
+> =\sqrt{\frac{(1-\sin t)^2}{\cos^2 t}}
 > =\frac{1-\sin t}{\cos t},
 > $$
 >
@@ -484,46 +476,57 @@ sources:
 
 > **补充解答**
 >
-> **思路**：对数函数求导会变有理式，$(2-x)^{-2}$ 容易积分，适合分部。取 $u=\ln(1+x)$、$\mathrm dv=\dfrac{\mathrm dx}{(2-x)^2}$，则 $v=\dfrac{1}{2-x}$。
+> **思路**：被积函数是“对数 × 有理分式”。对数无法直接积分，但求导后立刻变成简单有理式 $\dfrac{1}{1+x}$；同时分母 $(2-x)^2$ 可以直接积出原函数。因此自然走分部积分：设 $u=\ln(1+x)$、$\mathrm dv=\dfrac{\mathrm dx}{(2-x)^2}$。
+>
+> 先分别算出 $\mathrm du$ 和 $v$（注意 $\mathrm d(2-x)=-\mathrm dx$，两个负号相消）：
+>
+> $$
+> \mathrm du=\frac{\mathrm dx}{1+x},\qquad
+> v=\int(2-x)^{-2}\,\mathrm dx=-\int(2-x)^{-2}\,\mathrm d(2-x)=\frac{1}{2-x}.
+> $$
+>
+> 套用定积分分部公式 $\displaystyle\int_0^1 u\,\mathrm dv=\Bigl.uv\Bigr|_0^1-\int_0^1 v\,\mathrm du$：
 >
 > $$
 > \int_0^1\frac{\ln(1+x)}{(2-x)^2}\,\mathrm dx
 > =\left.\frac{\ln(1+x)}{2-x}\right|_0^1-\int_0^1\frac{\mathrm dx}{(1+x)(2-x)}.
 > $$
 >
-> 第一项：$x=1$ 时为 $\ln2$，$x=0$ 时为 $0$，所以是 $\ln2$。第二项用部分分式：
+> 分别计算两项：
 >
-> $$
-> \frac{1}{(1+x)(2-x)}=\frac13\left(\frac{1}{1+x}+\frac{1}{2-x}\right),
-> $$
+> - 边界项：代入 $x=1$ 得 $\dfrac{\ln 2}{1}=\ln 2$，代入 $x=0$ 得 $\dfrac{\ln 1}{2}=0$，差为 $\ln 2$。
+> - 剩余有理积分：注意到 $(2-x)+(1+x)=3$，直接拆成部分分式 $\dfrac{1}{(1+x)(2-x)}=\dfrac13\left(\dfrac{1}{1+x}+\dfrac{1}{2-x}\right)$。逐项积分时注意 $\displaystyle\int\frac{\mathrm dx}{2-x}=-\ln(2-x)$：
+>   $$
+>   \begin{aligned}
+>   \int_0^1\frac{\mathrm dx}{(1+x)(2-x)}
+>   &=\frac13\Bigl[\ln(1+x)-\ln(2-x)\Bigr]_0^1\\
+>   &=\frac13\bigl[(\ln2-\ln1)-(\ln1-\ln2)\bigr]
+>   =\frac23\ln2.
+>   \end{aligned}
+>   $$
 >
-> 因此
->
-> $$
-> \int_0^1\frac{\mathrm dx}{(1+x)(2-x)}
-> =\frac13\Bigl[\ln(1+x)-\ln(2-x)\Bigr]_0^1
-> =\frac13(2\ln2)=\frac23\ln2.
-> $$
->
-> 合并：
+> 两项相减：
 >
 > $$
 > \int_0^1\frac{\ln(1+x)}{(2-x)^2}\,\mathrm dx=\ln2-\frac23\ln2=\frac13\ln2.
 > $$
 >
-> > **易错点**：$v=\dfrac{1}{2-x}$ 的导数是 $\dfrac{1}{(2-x)^2}$（两个负号相消），不是 $-\dfrac{1}{(2-x)^2}$。第二项前面的负号容易漏，漏掉会得到 $\dfrac53\ln2$。
+> > **易错点**：求 $v=\displaystyle\int\frac{\mathrm dx}{(2-x)^2}$ 和求 $\displaystyle\int\frac{\mathrm dx}{2-x}$ 都要配凑 $\mathrm d(2-x)=-\mathrm dx$；前者的两个负号抵消得 $+\dfrac{1}{2-x}$，后者带出一个负号得 $-\ln(2-x)$，这两处符号最容易错。
 
 **（11）** $\displaystyle\int_0^{\frac12}x\ln\frac{1+x}{1-x}\,\mathrm dx$
 
 > **补充解答**
 >
-> **思路**：$\ln\dfrac{1+x}{1-x}$ 求导后是有理式，$x\,\mathrm dx$ 容易积分，所以取 $u=\ln\dfrac{1+x}{1-x}$、$\mathrm dv=x\,\mathrm dx$。
+> **思路**：仍是“多项式 × 对数”结构，把对数留在 $u$ 求导消掉 $\ln$，把 $x\,\mathrm dx$ 凑进 $\mathrm dv$。先把 $\ln\dfrac{1+x}{1-x}$ 拆成 $\ln(1+x)-\ln(1-x)$，求导更不易错符号。
+>
+> 设 $u=\ln(1+x)-\ln(1-x)$、$\mathrm dv=x\,\mathrm dx$，则
 >
 > $$
-> u'=\frac{1}{1+x}+\frac{1}{1-x}=\frac{2}{1-x^2},\qquad v=\frac{x^2}{2}.
+> \mathrm du=\left(\frac{1}{1+x}-\frac{-1}{1-x}\right)\mathrm dx=\frac{2}{1-x^2}\,\mathrm dx,\qquad
+> v=\frac{x^2}{2}.
 > $$
 >
-> 分部：
+> 代入定积分分部公式 $\Bigl.uv\Bigr|_0^{\frac12}-\displaystyle\int_0^{\frac12}v\,\mathrm du$（$\dfrac{x^2}{2}$ 与 $2$ 约去）：
 >
 > $$
 > \int_0^{\frac12}x\ln\frac{1+x}{1-x}\,\mathrm dx
@@ -531,21 +534,23 @@ sources:
 > -\int_0^{\frac12}\frac{x^2}{1-x^2}\,\mathrm dx.
 > $$
 >
-> 第一项在 $x=\dfrac12$ 时为 $\dfrac18\ln3$，在 $x=0$ 时为 $0$。第二项先拆：
+> 分别计算两项：
 >
-> $$
-> \frac{x^2}{1-x^2}=-1+\frac{1}{1-x^2},
-> $$
+> - 边界项：$x=\dfrac12$ 时 $\dfrac{x^2}{2}=\dfrac18$、$\dfrac{1+x}{1-x}=3$，得 $\dfrac18\ln3$；$x=0$ 时为 $0$。
+> - 剩余有理积分：分子次数与分母相同，先凑出分母做假分式拆项，再拆部分分式：
+>   $$
+>   \frac{x^2}{1-x^2}=\frac{-(1-x^2)+1}{1-x^2}=-1+\frac{1}{1-x^2}
+>   =-1+\frac12\left(\frac{1}{1+x}+\frac{1}{1-x}\right).
+>   $$
+>   逐项积分（注意 $\displaystyle\int\frac{\mathrm dx}{1-x}=-\ln(1-x)$）并代入上下限：
+>   $$
+>   \int_0^{\frac12}\frac{x^2}{1-x^2}\,\mathrm dx
+>   =\left[-x+\frac12\ln\frac{1+x}{1-x}\right]_0^{\frac12}
+>   =\left(-\frac12+\frac12\ln3\right)-0
+>   =-\frac12+\frac12\ln3.
+>   $$
 >
-> 所以
->
-> $$
-> \int_0^{\frac12}\frac{x^2}{1-x^2}\,\mathrm dx
-> =\left[-x+\frac12\ln\frac{1+x}{1-x}\right]_0^{\frac12}
-> =-\frac12+\frac12\ln3.
-> $$
->
-> 代回：
+> 代回相减（注意去掉括号里的负号）：
 >
 > $$
 > \int_0^{\frac12}x\ln\frac{1+x}{1-x}\,\mathrm dx
@@ -553,7 +558,7 @@ sources:
 > =\frac12-\frac38\ln3.
 > $$
 >
-> > **易错点**：$\dfrac{x^2}{1-x^2}=-1+\dfrac{1}{1-x^2}$ 中的 $-1$ 不能丢。若只积 $\dfrac{1}{1-x^2}$，会得到 $\dfrac12\ln3\approx0.549$；而正确值是 $-\dfrac12+\dfrac12\ln3\approx0.049$。两者相差 $0.5$，最终答案会从 $\dfrac12-\dfrac38\ln3$ 变成 $-\dfrac38\ln3$。
+> > **易错点**：$\dfrac{x^2}{1-x^2}=-1+\dfrac{1}{1-x^2}$ 中的 $-1$ 不能丢，最后一步减去 $\left(-\dfrac12+\dfrac12\ln3\right)$ 时两项都要变号。
 
 **（12）** $\displaystyle\int_0^2\frac{\mathrm dx}{\sqrt{|x^2-1|}}$
 
@@ -585,6 +590,10 @@ sources:
 > $$
 > \int_0^2\frac{\mathrm dx}{\sqrt{|x^2-1|}}=\frac\pi2+\ln(2+\sqrt3).
 > $$
+>
+> ![被积函数 1/√|x² − 1| 在内部奇点 x = 1 处拆分为两段反常积分的图像](/images/campus-mathematical-analysis/hw09-q02-12-singularity-split.svg)
+>
+> *读图说明：虚线 $x=1$ 两侧函数值均趋于 $+\infty$，且绝对值符号相反——蓝色左段按 $\dfrac{1}{\sqrt{1-x^2}}$ 积得 $\dfrac{\pi}{2}$，红色右段按 $\dfrac{1}{\sqrt{x^2-1}}$ 积得 $\ln(2+\sqrt3)$，两片无界区域的面积都有限收敛。*
 >
 > > **易错点**：不拆区间就整段套 $\arcsin$ 的原函数行不通，因为 $[1,2]$ 上 $\sqrt{1-x^2}$ 没有定义；反过来，用 $\ln\left(x+\sqrt{x^2-1}\right)$ 去算 $[0,1]$ 也会遇到 $\sqrt{x^2-1}$ 无定义。两段在 $x=1$ 处的极限都存在（$\arcsin1=\dfrac\pi2$，$\ln1=0$），所以反常积分收敛。
 
@@ -693,6 +702,10 @@ sources:
 >
 > 所以 $G$ 是常数，即与 $a$ 无关。
 >
+> ![周期函数在区间 (a, a + T) 与 (0, T) 上等面积平移拼合示意图](/images/campus-mathematical-analysis/hw09-q04-periodic-integral.svg)
+>
+> *读图说明：周期平移 $x=t+T$ 把右侧红区 Ⅱ（$[T,a+T]$）原封不动搬回左侧红区 Ⅰ（$[0,a]$），一加一减恰好抵消，只剩标准周期 $[0,T]$ 上的面积。*
+>
 > > **易错点**：拆区间时第一段的上限是 $0$ 而不是 $T$；换成 $[a,T]$ 会多出一段无法抵消。平移那一步要同时用上“周期”与“积分变量可改名”两件事。
 
 ## 第 5 题
@@ -741,6 +754,10 @@ $$
 >
 > **等号情形**：当 $f$ 是一次函数（直线）时等号成立。
 >
+> ![下凸函数积分下界与中点高度矩形的面积几何对照图](/images/campus-mathematical-analysis/hw09-q05-convex-midpoint-area.svg)
+>
+> *读图说明：任取一对关于中点 $m$ 对称的点 $m\pm t$，红弦中点始终高于曲线上的金点 $f(m)$；把所有对称对在 $[0,h]$ 上积分，即得蓝色曲边面积不小于金色矩形面积 $f(m)(b-a)$。*
+>
 > > **易错点**：不能只对 $t=0$ 用凸性；必须把“每一对对称点”的不等式积分，才能从中点值过渡到区间平均值。$f$ 连续保证所有积分存在。
 
 ## 第 6 题
@@ -784,6 +801,10 @@ $$
 > $$
 > \int_a^bxf(x)\,\mathrm dx\ge m\int_a^bf(x)\,\mathrm dx=\frac{a+b}{2}\int_a^bf(x)\,\mathrm dx.
 > $$
+>
+> ![单调增函数积分不等式关于中点 m 对折配对的几何示意图](/images/campus-mathematical-analysis/hw09-q06-monotone-folding.svg)
+>
+> *读图说明：关于中点虚线 $m$ 对折后，每个左半点 $2m-x$（负权重）与右半点 $x$（正权重）配成一对，右侧绿柱比左侧红柱高出的部分 $f(x)-f(2m-x)\ge0$ 乘正权重 $x-m\ge0$，逐点非负。*
 >
 > > **易错点**：左半段代换后，$x=a$ 对应 $t=b$、$x=m$ 对应 $t=m$，区间方向是 $[b,m]$，负号翻转后才成为 $\displaystyle\int_m^b$；这一步符号错了，整个不等式方向就会反过来。
 
@@ -840,17 +861,38 @@ $$
 
 > **补充解答**
 >
-> 令 $u=t-x$，把 $x$ 从 $f(t-x)$ 的参数中移到积分限和乘数上。展开 $t=u+x$ 后，可对两个变限积分分别用基本定理，所需条件是 $f$ 连续。
+> **思路**：变限积分求导公式要求被积函数里**不能含求导变量 $x$**，而本题被积函数里既有 $f(t-x)$ 又带因子 $t$。因此先作换元 $u=t-x$ 把 $x$ 从 $f$ 内部赶到积分限和外层因子上，再拆成两个标准的变限积分分别求导（$f$ 连续保证微积分基本定理成立）。
+>
+> 令 $u=t-x$，则 $t=u+x$、$\mathrm dt=\mathrm du$；当 $t=0$ 时 $u=-x$，当 $t=x^2$ 时 $u=x^2-x$。记原积分为 $G(x)$，代入并拆成两项（把与 $u$ 无关的 $x$ 提到积分号外）：
 >
 > $$
 > \begin{aligned}
 > G(x)
 > &=\int_{-x}^{x^2-x}(u+x)f(u)\,\mathrm du\\
-> &=\int_{-x}^{x^2-x}u f(u)\,\mathrm du+x\int_{-x}^{x^2-x}f(u)\,\mathrm du.
+> &=\int_{-x}^{x^2-x}uf(u)\,\mathrm du+x\int_{-x}^{x^2-x}f(u)\,\mathrm du.
 > \end{aligned}
 > $$
 >
-> 第一项用变限求导，第二项再用乘积法则。下限项合并后为 $(-x+x)f(-x)=0$，所以
+> 分别对两项求导（上限导数为 $(x^2-x)'=2x-1$，下限导数为 $(-x)'=-1$）：
+>
+> - 第一项直接用变限积分求导公式：
+>   $$
+>   \begin{aligned}
+>   \frac{\mathrm d}{\mathrm dx}\int_{-x}^{x^2-x}uf(u)\,\mathrm du
+>   &=(x^2-x)f(x^2-x)\cdot(2x-1)-(-x)f(-x)\cdot(-1)\\
+>   &=(x^2-x)(2x-1)f(x^2-x)-xf(-x).
+>   \end{aligned}
+>   $$
+> - 第二项用乘积求导法则：
+>   $$
+>   \begin{aligned}
+>   \frac{\mathrm d}{\mathrm dx}\left(x\int_{-x}^{x^2-x}f(u)\,\mathrm du\right)
+>   &=\int_{-x}^{x^2-x}f(u)\,\mathrm du+x\Bigl[f(x^2-x)\cdot(2x-1)-f(-x)\cdot(-1)\Bigr]\\
+>   &=\int_{-x}^{x^2-x}f(u)\,\mathrm du+x(2x-1)f(x^2-x)+xf(-x).
+>   \end{aligned}
+>   $$
+>
+> 两项相加时，$-xf(-x)$ 与 $+xf(-x)$ 相互抵消，而 $(x^2-x)+x=x^2$，于是
 >
 > $$
 > G'(x)=x^2(2x-1)f(x^2-x)+\int_{-x}^{x^2-x}f(u)\,\mathrm du.

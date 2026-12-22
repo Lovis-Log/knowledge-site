@@ -37,45 +37,83 @@ sources:
 
 ### (1)
 
-> **补充解答** 先算差并通分：
+> **补充解答**
 >
-> $$\left|\frac{2n^2+6n+1}{n^2+2n+4}-2\right|=\frac{|2n^2+6n+1-2n^2-4n-8|}{n^2+2n+4}=\frac{|2n-7|}{n^2+2n+4}.$$
+> **思路**：按 $\varepsilon$-$N$ 定义，先算出通项与极限 $2$ 的差，再把它放大成一个形如 $\dfrac{C}{n}$ 的简单上界，这样反解 $N$ 就不必解二次不等式。
 >
-> 分子用三角不等式放大：$|2n-7|\le2n+7\le9n$（$n\ge1$ 时 $7\le7n$）；分母去掉正项使它变小：$n^2+2n+4>n^2$。于是
+> 先通分求差：
 >
-> $$\left|\frac{2n^2+6n+1}{n^2+2n+4}-2\right|<\frac{9n}{n^2}=\frac9n .$$
+> $$
+> \left|\frac{2n^2+6n+1}{n^2+2n+4}-2\right|
+> =\frac{|(2n^2+6n+1)-2(n^2+2n+4)|}{n^2+2n+4}
+> =\frac{|2n-7|}{n^2+2n+4}.
+> $$
 >
-> 对任意 $\varepsilon>0$，取 $N=\left[\dfrac9\varepsilon\right]+1$，当 $n>N$ 时 $\dfrac9n<\varepsilon$，故原式与 $2$ 的差小于 $\varepsilon$，极限为 $2$。
+> 为了避免分类讨论 $2n-7$ 的正负，分子用三角不等式放大：当 $n\ge1$ 时 $|2n-7|\le 2n+7\le 2n+7n=9n$；分母去掉正项 $2n+4$ 变小，使分式进一步变大：$n^2+2n+4>n^2$。于是
 >
-> 分母只留 $n^2$ 是有意为之：把分母改小，整个分式变大，放大后的式子仍然趋于 $0$，证明就成立。分子里常数项直接并进 $2n$ 的系数，是为了避免讨论 $n\ge4$ 时 $2n-7$ 的符号。
+> $$
+> \left|\frac{2n^2+6n+1}{n^2+2n+4}-2\right|<\frac{9n}{n^2}=\frac{9}{n}.
+> $$
+>
+> 对任意 $\varepsilon>0$，取 $N=\left[\dfrac{9}{\varepsilon}\right]+1$。当 $n>N$ 时，$n>\dfrac{9}{\varepsilon}$，即 $\dfrac{9}{n}<\varepsilon$，从而
+>
+> $$
+> \left|\frac{2n^2+6n+1}{n^2+2n+4}-2\right|<\frac{9}{n}<\varepsilon.
+> $$
+>
+> 故 $\lim\limits_{n\to\infty}\dfrac{2n^2+6n+1}{n^2+2n+4}=2$。
 >
 ### (2)
 
-> **补充解答** 用反向三角不等式：
+> **补充解答**
 >
-> $$\big||x_n|-|a|\big|\le|x_n-a| .$$
+> **思路**：要估计 $\big||x_n|-|a|\big|$，希望用已知的 $|x_n-a|$ 把它压住，正好对应反向三角不等式（几何上“两点到原点距离之差不超过两点间距离”）。
 >
-> 任给 $\varepsilon>0$，由 $x_n\to a$ 存在 $N$，当 $n>N$ 时 $|x_n-a|<\varepsilon$，于是 $\big||x_n|-|a|\big|<\varepsilon$，即 $|x_n|\to|a|$。
+> 由反向三角不等式，对一切 $n$ 有
 >
-> 这条不等式的几何含义是"两点到原点的距离之差不超过两点之间的距离"，凡是估计绝对值之差都先想到它。
+> $$
+> \big||x_n|-|a|\big|\le|x_n-a|.
+> $$
+>
+> 任给 $\varepsilon>0$，由 $\lim\limits_{n\to\infty}x_n=a$，存在正整数 $N$，当 $n>N$ 时 $|x_n-a|<\varepsilon$。于是当 $n>N$ 时也有
+>
+> $$
+> \big||x_n|-|a|\big|\le|x_n-a|<\varepsilon,
+> $$
+>
+> 即 $\lim\limits_{n\to\infty}|x_n|=|a|$。
 >
 ### (3)
 
-> **补充解答** 先确定 $a\ge0$。由 $x_n\ge0$ 及保序性（$x_n\ge0$ 与常数列 $0$ 比较）得 $a\ge0$。
+> **补充解答**
 >
-> **情形一：$a=0$。** 任给 $\varepsilon>0$，由 $x_n\to0$ 存在 $N$，当 $n>N$ 时 $0\le x_n<\varepsilon^2$，于是
+> **思路**：先确认 $\sqrt a$ 有意义——由非负性 $x_n\ge0$ 和极限保序性得 $a\ge0$。接下来想把 $|\sqrt{x_n}-\sqrt a|$ 变成含 $|x_n-a|$ 的式子，最自然的是分子有理化 $\dfrac{|x_n-a|}{\sqrt{x_n}+\sqrt a}$；但分母在 $a=0$ 时没有正下界，所以必须把 $a=0$ 与 $a>0$ 分开处理。
 >
-> $$0\le\sqrt{x_n}<\varepsilon,$$
+> 由 $x_n\ge0$ 及极限保序性，先得 $a\ge0$。
 >
-> 即 $\sqrt{x_n}\to0=\sqrt a$。
+> **情形一：$a=0$。** 任给 $\varepsilon>0$，要使 $\sqrt{x_n}<\varepsilon$，只需 $x_n<\varepsilon^2$。由 $x_n\to0$，对正数 $\varepsilon^2$ 存在 $N$，当 $n>N$ 时 $0\le x_n<\varepsilon^2$，两边开方得
 >
-> **情形二：$a>0$。** 由局部保序性，存在 $N_1$，当 $n>N_1$ 时 $x_n>\dfrac a2$，从而 $\sqrt{x_n}>\sqrt{\dfrac a2}$，分母有正下界。对 $n>N_1$ 有理化：
+> $$
+> 0\le\sqrt{x_n}<\varepsilon,
+> $$
 >
-> $$\left|\sqrt{x_n}-\sqrt a\right|=\frac{|x_n-a|}{\sqrt{x_n}+\sqrt a}<\frac{|x_n-a|}{\sqrt a}.$$
+> 即 $\lim\limits_{n\to\infty}\sqrt{x_n}=0=\sqrt a$。
 >
-> 任给 $\varepsilon>0$，取 $N\ge N_1$ 使 $n>N$ 时 $|x_n-a|<\varepsilon\sqrt a$，则 $|\sqrt{x_n}-\sqrt a|<\varepsilon$。
+> **情形二：$a>0$。** 因为 $x_n\ge0$，有 $\sqrt{x_n}\ge0$，从而分母满足 $\sqrt{x_n}+\sqrt a\ge\sqrt a>0$。直接分子有理化：
 >
-> 必须分情形，是因为 $a=0$ 时分子分母同乘 $\sqrt{x_n}+\sqrt a$ 得到的分母没有正下界，有理化失效。$a>0$ 时先证 $x_n$ 与 $0$ 保持距离，正是为了给分母一个正下界。
+> $$
+> \left|\sqrt{x_n}-\sqrt a\right|
+> =\frac{|x_n-a|}{\sqrt{x_n}+\sqrt a}
+> \le\frac{|x_n-a|}{\sqrt a}.
+> $$
+>
+> 任给 $\varepsilon>0$，由 $x_n\to a$，对正数 $\varepsilon\sqrt a$ 存在 $N$，当 $n>N$ 时 $|x_n-a|<\varepsilon\sqrt a$，于是
+>
+> $$
+> \left|\sqrt{x_n}-\sqrt a\right|\le\frac{|x_n-a|}{\sqrt a}<\varepsilon.
+> $$
+>
+> 综上，$\lim\limits_{n\to\infty}\sqrt{x_n}=\sqrt a$。
 >
 ---
 
@@ -93,49 +131,75 @@ sources:
 
 ### (1)
 
-> **补充解答** 令 $\sqrt[n]{n}=1+h_n$，则 $h_n\ge0$（因为 $n\ge1$）。对 $n\ge2$ 用二项式展开，只保留含 $h_n^2$ 的项：
+> **补充解答**
 >
-> $$n=(1+h_n)^n=1+nh_n+\frac{n(n-1)}{2}h_n^2+\cdots\ge\frac{n(n-1)}{2}h_n^2 .$$
+> **思路**：要证 $\sqrt[n]{n}\to1$，自然设差值 $h_n=\sqrt[n]{n}-1\ge0$，再两边 $n$ 次方消掉根号：$n=(1+h_n)^n$。二项式展开时，若只留一阶项 $n\ge1+nh_n$，只能得出 $h_n\le\dfrac{n-1}{n}<1$，压不到 $0$；必须多留一项到二阶 $\dfrac{n(n-1)}{2}h_n^2$，消去一个 $n$ 后分母还剩 $n-1\to\infty$，才能把 $h_n$ 夹到 $0$。
 >
-> 于是
+> 令 $\sqrt[n]{n}=1+h_n$，则当 $n\ge1$ 时 $h_n\ge0$。对 $n\ge2$ 用二项式展开，舍去其余非负项、只保留 $h_n^2$ 项：
 >
-> $$0\le h_n\le\sqrt{\frac{2}{n-1}},$$
+> $$
+> n=(1+h_n)^n=1+nh_n+\frac{n(n-1)}{2}h_n^2+\cdots\ge\frac{n(n-1)}{2}h_n^2.
+> $$
 >
-> 右端趋于 $0$，故 $h_n\to0$，即 $1\le\sqrt[n]{n}\le1+\sqrt{\dfrac{2}{n-1}}\to1$，由两边夹得 $\sqrt[n]{n}\to1$。
+> 两边同除以正数 $\dfrac{n(n-1)}{2}$ 并开方，得
 >
-> 关键是要展开到二阶。只留一阶项 $n\ge1+nh_n$ 只能得到 $h_n\le\frac{n-1}{n}$，压不到 $0$；二阶项带来分母 $n(n-1)$，才真正随 $n$ 增大而变小。
+> $$
+> 0\le h_n\le\sqrt{\frac{2}{n-1}},
+> $$
+>
+> 即
+>
+> $$
+> 1\le\sqrt[n]{n}\le1+\sqrt{\frac{2}{n-1}}.
+> $$
+>
+> 当 $n\to\infty$ 时右端趋于 $1$，由两边夹定理得 $\lim\limits_{n\to\infty}\sqrt[n]{n}=1$。
 >
 ### (2)
 
-> **补充解答** 把乘积按 $k\le6$ 与 $k\ge7$ 拆开：
+> **补充解答**
 >
-> $$\frac{3^n}{n!}=\frac{3^6}{6!}\cdot\frac{3}{7}\cdot\frac{3}{8}\cdots\frac{3}{n}\qquad(n\ge7).$$
+> **思路**：把 $\dfrac{3^n}{n!}$ 写成 $\dfrac{3}{1}\cdot\dfrac{3}{2}\cdot\dfrac{3}{3}\cdot\dfrac{3}{4}\cdots\dfrac{3}{n}$。前 $3$ 项都不小于 $1$，从第 $4$ 项起每个因子都满足 $\dfrac{3}{k}\le\dfrac{3}{4}<1$。于是把前 $3$ 项打包成固定常数，后面 $n-3$ 个因子统一放大成 $\dfrac{3}{4}$，就能用收敛的等比数列压住它。
 >
-> 当 $k\ge7$ 时 $\dfrac3k\le\dfrac37<\dfrac12$，故
+> 当 $n\ge4$ 时，按 $k\le3$ 与 $k\ge4$ 拆开：
 >
-> $$0<\frac{3^n}{n!}\le\frac{3^6}{6!}\left(\frac12\right)^{n-6}.$$
+> $$
+> \frac{3^n}{n!}=\frac{3^3}{3!}\cdot\frac{3}{4}\cdot\frac{3}{5}\cdots\frac{3}{n}.
+> $$
 >
-> 右端是常数乘等比数列，由 $0<\frac12<1$ 得 $\left(\frac12\right)^{n-6}\to0$，故 $\dfrac{3^n}{n!}\to0$。
+> 因为 $k\ge4$ 时有 $\dfrac{3}{k}\le\dfrac{3}{4}$，所以
 >
-> 拆点是这类"阶乘分之一乘指数"题目的固定套路：前面有限项合成一个常数，后面的每一项都小于一个小于 $1$ 的固定数，于是整体被等比数列压住。$\dfrac{3^6}{6!}=\dfrac{729}{720}$ 恰好略大于 $1$，不影响结论。
+> $$
+> 0<\frac{3^n}{n!}\le\frac{9}{2}\left(\frac{3}{4}\right)^{n-3}.
+> $$
+>
+> 由于 $0<\dfrac{3}{4}<1$，右端当 $n\to\infty$ 时趋于 $0$。由两边夹定理得 $\lim\limits_{n\to\infty}\dfrac{3^n}{n!}=0$。
 >
 ### (3)
 
-> **补充解答** 记 $p_n=\prod\limits_{k=1}^{n}\dfrac{2k-1}{2k}$。直接放大不好做，因为每项都小于 $1$ 却都不趋于 $0$。造一个"配对"的数列：
+> **补充解答**
 >
-> $$q_n=\prod_{k=1}^{n}\frac{2k}{2k+1}.$$
+> **思路**：记 $p_n=\prod\limits_{k=1}^{n}\dfrac{2k-1}{2k}$。每个因子都略小于 $1$，直接放缩很难压到 $0$。观察分子是奇数、分母是偶数，若补上一个“偶数除以更大奇数”的配对乘积 $q_n=\prod\limits_{k=1}^{n}\dfrac{2k}{2k+1}$，两式相乘就会首尾相消，只剩 $\dfrac{1}{2n+1}$；再比较每对因子的大小，就能把 $p_n^2$ 夹住。
 >
-> 因为 $(2k-1)(2k+1)=4k^2-1<4k^2$，所以 $\dfrac{2k-1}{2k}<\dfrac{2k}{2k+1}$，逐项相乘得 $p_n<q_n$。于是
+> 记 $p_n=\prod\limits_{k=1}^{n}\dfrac{2k-1}{2k}$，构造配对数列
 >
-> $$0<p_n^2<p_nq_n=\prod_{k=1}^{n}\frac{2k-1}{2k+1}=\frac{1}{3}\cdot\frac{3}{5}\cdot\frac{5}{7}\cdots\frac{2n-1}{2n+1}=\frac{1}{2n+1},$$
+> $$
+> q_n=\prod_{k=1}^{n}\frac{2k}{2k+1}.
+> $$
 >
-> 中间的分子分母全部相消，只剩首尾。故
+> 对每个 $k\ge1$，由 $(2k-1)(2k+1)=4k^2-1<4k^2$，两边同除以 $2k(2k+1)>0$ 得 $\dfrac{2k-1}{2k}<\dfrac{2k}{2k+1}$。逐项相乘，有 $0<p_n<q_n$，于是
 >
-> $$0<p_n<\frac{1}{\sqrt{2n+1}}\to0,$$
+> $$
+> 0<p_n^2<p_nq_n=\prod_{k=1}^{n}\left(\frac{2k-1}{2k}\cdot\frac{2k}{2k+1}\right)=\frac{1}{3}\cdot\frac{3}{5}\cdot\frac{5}{7}\cdots\frac{2n-1}{2n+1}=\frac{1}{2n+1}.
+> $$
 >
-> 由两边夹得 $p_n\to0$。
+> 开方得
 >
-> 这个技巧值得记住：当每项都略小于 $1$、直接估计只能得到 $p_n<1$ 时，就找它的"镜像" $q_n$（把 $\frac{2k-1}{2k}$ 换成 $\frac{2k}{2k+1}$），两式相乘会大面积相消。$p_n<q_n$ 保证 $p_n^2<p_nq_n$，从而把 $p_n$ 夹住。
+> $$
+> 0<p_n<\frac{1}{\sqrt{2n+1}}.
+> $$
+>
+> 当 $n\to\infty$ 时右端趋于 $0$，由两边夹定理得 $\lim\limits_{n\to\infty}p_n=0$。
 >
 ---
 
@@ -211,19 +275,29 @@ sources:
 >
 ### (4)
 
-> **补充解答** 先看单调性。由 (3) 的右半，$\ln\left(1+\frac1n\right)<\dfrac1n$，而 $1+\frac1n=\dfrac{n+1}{n}$，故
+> **补充解答**
 >
-> $$x_{n+1}-x_n=\frac{1}{n+1}-\ln\left(1+\frac1n\right)<0,$$
+> **思路**：单调有界定理需要“单调性 + 有界性”，而第 (3) 问刚证完的双侧不等式 $\dfrac{1}{n+1}<\ln\left(1+\dfrac{1}{n}\right)<\dfrac{1}{n}$ 恰好一侧管单调、一侧管下界。
 >
-> 即 $\{x_n\}$ 单调减少。
+> 先看单调性。由 $x_{n+1}-x_n=\dfrac{1}{n+1}-\bigl[\ln(n+1)-\ln n\bigr]=\dfrac{1}{n+1}-\ln\left(1+\dfrac{1}{n}\right)$ 及 (3) 的左半 $\dfrac{1}{n+1}<\ln\left(1+\dfrac{1}{n}\right)$，得
 >
-> 再找下界。由 (3) 的左半，$\dfrac1k>\ln\left(1+\dfrac1k\right)=\ln(k+1)-\ln k$，对 $k=1,2,\cdots,n$ 求和：
+> $$
+> x_{n+1}-x_n=\frac{1}{n+1}-\ln\left(1+\frac1n\right)<0,
+> $$
 >
-> $$x_n=\sum_{k=1}^{n}\frac1k-\ln n>\sum_{k=1}^{n}\big[\ln(k+1)-\ln k\big]-\ln n=\ln(n+1)-\ln n>0 .$$
+> 即 $\{x_n\}$ 严格单调减少。
 >
-> 故 $\{x_n\}$ 单调减少有下界 $0$，由单调有界定理收敛。
+> 再找下界。由 (3) 的右半，$\dfrac{1}{k}>\ln\left(1+\dfrac{1}{k}\right)=\ln(k+1)-\ln k$，对 $k=1,2,\cdots,n$ 累加裂项：
 >
-> 这个极限就是欧拉常数 $\gamma\approx0.5772$。它的存在性完全依赖 (3) 给出的双侧估计：右侧不等式给单调性，左侧不等式给下界，两条缺一不可。
+> $$
+> x_n=\sum_{k=1}^{n}\frac{1}{k}-\ln n>\sum_{k=1}^{n}\bigl[\ln(k+1)-\ln k\bigr]-\ln n=\ln(n+1)-\ln n>0.
+> $$
+>
+> 故 $\{x_n\}$ 单调减少且有下界 $0$，由单调有界定理收敛（极限即欧拉常数 $\gamma\approx0.5772$）。
+>
+> ![e 的双侧单调夹逼与欧拉常数 xₙ 面积差几何图](/images/campus-mathematical-analysis/hw02-q03-e-bounds-euler-gamma.svg)
+>
+> *读图说明：左图展示 $a_n\nearrow e\swarrow b_n$，取对数立刻得到 (3) 的双侧不等式；右图把 $\sum\dfrac{1}{k}-\ln n$ 解释为阶梯矩形与曲线 $y=\dfrac{1}{t}$ 下方之间的金色曲边三角之和，随 $n$ 增大不断补全但始终有正下界。*
 >
 ---
 
@@ -247,7 +321,11 @@ sources:
 >
 > 方程 $t=\sin t$ 只有 $t=0$ 一个解：$t>0$ 时 $\sin t<t$，$t<0$ 时 $\sin t>t$。故 $L=0$，即 $\{x_n\}$ 是无穷小量。
 >
-> 这里容易出的错是直接对 $x_n=\sin x_{n-1}$ 取极限就断言"$L=\sin L$ 所以 $L=0$"，却忘了先证收敛。取极限这一步只在极限存在时才有意义，而存在性是靠单调有界定理提供的。另外要注意 $x_1=2$ 并不在 $(0,\frac\pi2)$ 内，单调性只能从第二、三项开始说，这不影响结论。
+> 这里容易出的错是直接对 $x_n=\sin x_{n-1}$ 取极限就断言"$L=\sin L$ 所以 $L=0$"，却忘了先证收敛。取极限这一步只在极限存在时才有意义，而存在性是靠单调有界定理提供的。另外要注意 $x_1=2$ 并不在 $\left(0,\dfrac{\pi}{2}\right)$ 内，单调性只能从第二项起算，这不影响极限。
+>
+> ![递推数列 x₁ = 2, xₙ = sin xₙ₋₁ 的蛛网迭代图](/images/campus-mathematical-analysis/hw02-q04-sin-cobweb.svg)
+>
+> *读图说明：红线展示第一步如何把 $x_1=2$ 从 $\left(\dfrac{\pi}{2},\pi\right)$ 映射进 $(0,1)$；此后绿色阶梯始终夹在 $y=\sin x$ 与 $y=x$ 之间，沿对角线单调收缩至原点 $(0,0)$。*
 >
 ---
 
@@ -259,19 +337,26 @@ sources:
 
 $$\lim_{n\to\infty}\frac{1+\dfrac{1}{\sqrt2}+\cdots+\dfrac{1}{\sqrt n}}{\sqrt n}.$$
 
-> **补充解答** 分子是求和、分母是 $\sqrt n$，属于 $\frac{\infty}{\infty}$ 型，且分子没有简单的求和公式，这类结构直接用 Stolz 定理。
+> **补充解答**
 >
-> 取 $x_n=\sum\limits_{k=1}^{n}\dfrac{1}{\sqrt k}$，$y_n=\sqrt n$。$\{y_n\}$ 严格单调增加且趋于 $+\infty$，满足 Stolz 定理的条件。差分之比为
+> **思路**：分子是无法写成封闭公式的和式、分母是严格递增趋于 $+\infty$ 的 $\sqrt n$，属于 $\dfrac{\infty}{\infty}$ 型。遇到“和式除以递增发散数列”，首先想到 Stolz 定理——做一次差分就能把分子的整串求和削成只剩最后一项 $\dfrac{1}{\sqrt n}$。
 >
-> $$\frac{x_n-x_{n-1}}{y_n-y_{n-1}}=\frac{\dfrac{1}{\sqrt n}}{\sqrt n-\sqrt{n-1}} .$$
+> 取 $x_n=\sum\limits_{k=1}^{n}\dfrac{1}{\sqrt k}$，$y_n=\sqrt n$。$\{y_n\}$ 严格单调增加且 $\lim\limits_{n\to\infty}y_n=+\infty$，满足 Stolz 定理的条件。计算差分之比：
 >
-> 把分母有理化：$\sqrt n-\sqrt{n-1}=\dfrac{1}{\sqrt n+\sqrt{n-1}}$，于是
+> $$
+> \frac{x_n-x_{n-1}}{y_n-y_{n-1}}=\frac{\dfrac{1}{\sqrt n}}{\sqrt n-\sqrt{n-1}}.
+> $$
 >
-> $$\frac{x_n-x_{n-1}}{y_n-y_{n-1}}=\frac{1}{\sqrt n}\left(\sqrt n+\sqrt{n-1}\right)=1+\sqrt{1-\frac1n}\longrightarrow2 .$$
+> 分母 $\sqrt n-\sqrt{n-1}$ 是 $\infty-\infty$ 型，分子分母同乘 $\sqrt n+\sqrt{n-1}$ 有理化：
+>
+> $$
+> \frac{x_n-x_{n-1}}{y_n-y_{n-1}}
+> =\frac{1}{\sqrt n}\cdot\frac{\sqrt n+\sqrt{n-1}}{(\sqrt n)^2-(\sqrt{n-1})^2}
+> =\frac{\sqrt n+\sqrt{n-1}}{\sqrt n}
+> =1+\sqrt{1-\frac{1}{n}}\longrightarrow 1+1=2.
+> $$
 >
 > 由 Stolz 定理，原极限为 $2$。
->
-> 分母有理化是关键一步：$\sqrt n-\sqrt{n-1}$ 单独看趋于 $0$，比值像是 $\frac{0}{0}$，但有理化之后 $1/\sqrt n$ 与 $\sqrt n+\sqrt{n-1}$ 相乘，$n$ 的幂次正好抵消，剩下的 $1+\sqrt{1-\dfrac{1}{n}}$ 有确定的极限。
 >
 ---
 

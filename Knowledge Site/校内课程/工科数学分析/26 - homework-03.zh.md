@@ -24,23 +24,33 @@ sources:
 
 设 $x_1=10$，$x_{n+1}=\sqrt{6+x_n}\ (n=1,2,\cdots)$，证明 $\{x_n\}$ 极限存在，并求此极限。
 
-> **补充解答** 递推式右边是平方根，只要 $6+x_n\ge0$ 就有定义；又 $x_1=10>0$，故各项都为正。
+> **补充解答**
 >
-> **第一步：证明 $x_n>3$ 对一切 $n$ 成立。** $x_1=10>3$。若 $x_n>3$，则 $x_{n+1}=\sqrt{6+x_n}>\sqrt9=3$。由归纳法，$x_n>3$ 恒成立。
+> **思路**：怎么想到先证 $x_n>3$？草稿纸上先假定极限 $L$ 存在，代入 $L=\sqrt{6+L}$ 解得 $L^2-L-6=0$，正根为 $L=3$；再算前几项 $x_1=10$、$x_2=4$、$x_3=\sqrt{10}\approx3.16$，就能看出数列是从上方单调下降逼近 $3$。正式证明时顺序不能反：因为 $x_{n+1}<x_n$ 等价于 $(x_n-3)(x_n+2)>0$，必须先证 $x_n>3$ 才能推出单调减少。
 >
-> **第二步：证明单调减少。** 对 $x_n>3$，
+> 递推式右边是算术平方根，且 $x_1=10>0$，由归纳法各项均有定义且为正。
 >
-> $$x_{n+1}<x_n\iff 6+x_n<x_n^2\iff x_n^2-x_n-6>0\iff (x_n-3)(x_n+2)>0,$$
+> **第一步：证明 $x_n>3$ 对一切 $n$ 成立。** $x_1=10>3$。若 $x_n>3$，则 $x_{n+1}=\sqrt{6+x_n}>\sqrt9=3$。由数学归纳法，$x_n>3$ 恒成立。
 >
-> 而 $x_n>3$ 时右端确实为正。故 $x_n>x_{n+1}$。
+> **第二步：证明单调减少。** 因为 $x_n>0$ 且 $x_{n+1}>0$，
 >
-> **第三步：取极限。** $\{x_n\}$ 单调减少有下界 $3$，由单调有界定理收敛，设 $x_n\to L$，则 $L\ge3$。在 $x_{n+1}=\sqrt{6+x_n}$ 两边取极限，得
+> $$
+> x_{n+1}<x_n\iff 6+x_n<x_n^2\iff x_n^2-x_n-6>0\iff (x_n-3)(x_n+2)>0.
+> $$
 >
-> $$L=\sqrt{6+L}\iff L^2-L-6=0\iff L=3\ \text{或}\ L=-2 .$$
+> 由第一步 $x_n>3$，有 $x_n-3>0$ 且 $x_n+2>0$，故 $x_{n+1}<x_n$ 对一切 $n\ge1$ 成立。
 >
-> 由 $L\ge3$ 舍去 $-2$，故 $\lim\limits_{n\to\infty}x_n=3$。
+> **第三步：求极限。** $\{x_n\}$ 单调减少且有下界 $3$，由单调有界定理收敛。设 $\lim\limits_{n\to\infty}x_n=L$，由保序性得 $L\ge3$。在 $x_{n+1}=\sqrt{6+x_n}$ 两边令 $n\to\infty$，得
 >
-> 先证 $x_n>3$ 再证单调，顺序不能颠倒：$x_{n+1}<x_n$ 的等价条件 $(x_n-3)(x_n+2)>0$ 正好需要 $x_n>3$ 才成立。这类"先猜下界（或上界）、再用它证单调"的做法，是处理由递推式给出的数列的标准路线。极限值也可以直接从方程看出：$-2$ 与 $3$ 是 $L=\sqrt{6+L}$ 的两个根，其中只有 $3$ 在各项所在的范围 $[3,10]$ 内。
+> $$
+> L=\sqrt{6+L}\iff L^2-L-6=0\iff (L-3)(L+2)=0,
+> $$
+>
+> 解得 $L=3$ 或 $L=-2$。由 $L\ge3$ 舍去 $-2$，故 $\lim\limits_{n\to\infty}x_n=3$。
+>
+> ![递推数列 x₁ = 10, xₙ₊₁ = √(6 + xₙ) 的蛛网收敛过程](/images/campus-mathematical-analysis/hw03-q01-sqrt-cobweb.svg)
+>
+> *读图说明：在交点 $(3,3)$ 右侧，蓝线 $y=\sqrt{6+x}$ 始终位于虚线 $y=x$ 下方，因此从 $x_1=10$ 出发的阶梯一路向左下收拢，但被交点 $(3,3)$ 挡住，单调趋于 $3$。*
 >
 ---
 
@@ -74,26 +84,29 @@ sources:
 
 证明数列 $x_n=\dfrac{\sin1}{2}+\dfrac{\sin2}{2^2}+\cdots+\dfrac{\sin n}{2^n}$，$n\ge1$ 收敛。
 
-> **补充解答** 通项里含 $\sin k$，没有简单的求和公式，但每项都被几何级数控制，用柯西收敛原理最直接。
+> **补充解答**
 >
-> 对任意正整数 $m>n$，
+> **思路**：通项含 $\sin k$，既不正负恒定也无求和公式，但 $|\sin k|\le1$ 使后段尾部能被公比为 $\dfrac12$ 的等比数列压住，所以直接用柯西收敛原理。
+>
+> 对任意正整数 $m>n$，先用三角不等式和 $|\sin k|\le1$ 放大，再用等比数列求和公式（首项 $\dfrac{1}{2^{n+1}}$、公比 $\dfrac12$）：
 >
 > $$
 > \begin{aligned}
 > |x_m-x_n|
-> &=\left|\frac{\sin(n+1)}{2^{n+1}}+\cdots+\frac{\sin m}{2^m}\right|\\
+> &=\left|\frac{\sin(n+1)}{2^{n+1}}+\frac{\sin(n+2)}{2^{n+2}}+\cdots+\frac{\sin m}{2^m}\right|\\
 > &\le\frac{1}{2^{n+1}}+\frac{1}{2^{n+2}}+\cdots+\frac{1}{2^{m}}\\
-> &<\frac{1}{2^{n+1}}\cdot\frac{1}{1-\frac12}=\frac{1}{2^n}.
+> &=\frac{1}{2^{n+1}}\cdot\frac{1-\left(\frac12\right)^{m-n}}{1-\frac12}
+> <\frac{1}{2^{n+1}}\cdot2=\frac{1}{2^n}.
 > \end{aligned}
 > $$
 >
-> 任给 $\varepsilon>0$，取 $N=\left[\log_2\dfrac1\varepsilon\right]+1$，当 $m>n>N$ 时
+> 任给 $\varepsilon>0$，取正整数 $N=\max\left\{1,\left[\log_2\dfrac{1}{\varepsilon}\right]+1\right\}$。当 $m>n>N$ 时，$2^n>2^{\log_2\frac{1}{\varepsilon}}=\dfrac{1}{\varepsilon}$，于是
 >
-> $$|x_m-x_n|<\frac{1}{2^n}<\varepsilon .$$
+> $$
+> |x_m-x_n|<\frac{1}{2^n}<\varepsilon.
+> $$
 >
 > 故 $\{x_n\}$ 是基本数列，由柯西收敛原理收敛。
->
-> 这类题的判断依据是"后段尾部能被一个收敛的等比级数压住"。$\sin$ 的具体取值无关紧要，只要有界（$|\sin k|\le1$）就够；把 $|\sin k|$ 换成任何有界因子，结论不变。
 >
 ---
 
@@ -137,7 +150,11 @@ sources:
 >
 > 这道题最容易卡在"怎么保证有整数落进去"。$n$ 取整数值，而 $\sin n$ 的取值由 $n\bmod 2\pi$ 决定，$n$ 的间距是 $1$，所以只要角度区间长度大于 $1$，就一定有整数落入——这正是条件 $\frac\pi2>1$ 的作用。
 >
-> 若把 $\frac{\sqrt2}{2}$ 换成 $\sin 1.6\approx0.9996$ 这类更靠近 $1$ 的值，区间长度会小于 $1$，这个论证就失效了，需要更精细的数论工具。
+> 若把 $\dfrac{\sqrt2}{2}$ 换成 $\sin 1.6\approx0.9996$ 这类更靠近 $1$ 的值，区间长度会小于 $1$，这个论证就失效了，需要更精细的数论工具。
+>
+> ![宽度为 π/2 > 1 的角度带必然捕获整数点 (n, sin n) 使数列振荡发散](/images/campus-mathematical-analysis/hw03-q04-sin-n-bands.svg)
+>
+> *读图说明：每隔 $2\pi$ 出现一次绿带 $I_k$（$\sin t>\dfrac{\sqrt2}{2}$）和红带 $J_k$（$\sin t<-\dfrac{\sqrt2}{2}$），带宽均为 $\dfrac{\pi}{2}\approx1.57>1$，间距为 $1$ 的整数步长无法跨过任何一条带，因此绿点与红点反复交替出现。*
 >
 ---
 
@@ -147,21 +164,23 @@ sources:
 
 证明：若 $0<\delta<1$，且 $|x-4|<\delta$，则 $|\sqrt x-2|<\dfrac\delta2$，并进一步证明 $\lim\limits_{x\to4}\sqrt x=2$。
 
-> **补充解答** 有理化：
+> **补充解答**
 >
-> $$|\sqrt x-2|=\frac{|x-4|}{\sqrt x+2}<\frac{\delta}{\sqrt x+2}.$$
+> **思路**：要从 $|x-4|<\delta$ 推出 $|\sqrt x-2|$ 的界，先分子有理化把 $|x-4|$ 显露出来；限制 $\delta<1$ 的作用是保证 $x>3>0$（使 $\sqrt x$ 有定义且为正），于是分母 $\sqrt x+2>2$。
 >
-> 由 $|x-4|<\delta<1$ 得 $x>3$，故 $\sqrt x>\sqrt3>1$，从而 $\sqrt x+2>2$，于是
+> 由 $0<\delta<1$ 及 $|x-4|<\delta$，得 $3<x<5$，故 $\sqrt x>\sqrt3>0$，从而 $\sqrt x+2>2$。有理化：
 >
-> $$|\sqrt x-2|<\frac{\delta}{2}.$$
+> $$
+> |\sqrt x-2|=\frac{|x-4|}{\sqrt x+2}<\frac{\delta}{2}.
+> $$
 >
-> 下面按定义证明极限。任给 $\varepsilon>0$，取
+> 下面按 $\varepsilon$-$\delta$ 定义证明极限。任给 $\varepsilon>0$，要使 $\dfrac{\delta}{2}\le\varepsilon$ 且满足前提 $\delta<1$，可取
 >
-> $$\delta=\min\{1,\ 2\varepsilon\},$$
+> $$
+> \delta=\min\left\{\frac{1}{2},\ 2\varepsilon\right\}\qquad\text{（或任意满足 }0<\delta<1\text{ 且 }\delta\le2\varepsilon\text{ 的正数）}.
+> $$
 >
-> 当 $0<|x-4|<\delta$ 时，由上面的结论 $|\sqrt x-2|<\dfrac\delta2\le\varepsilon$，故 $\lim\limits_{x\to4}\sqrt x=2$。
->
-> 前半段的作用正是给后半段提供 $\delta$ 的可用形式：一般情形下 $\delta$ 要同时满足"足够小以保证 $\sqrt x+2$ 有正下界"和"足够小以保证误差不超过 $\varepsilon$"，这里把两件事分别交给 $1$ 与 $2\varepsilon$，取 $\min$ 即可。
+> 当 $0<|x-4|<\delta$ 时，由前半段结论立得 $|\sqrt x-2|<\dfrac{\delta}{2}\le\varepsilon$，故 $\lim\limits_{x\to4}\sqrt x=2$。
 >
 ---
 
@@ -313,6 +332,10 @@ sources:
 >
 > 这类题的结构是"先除、再比系数"：把函数拆成"一次式 + 余项"，余项趋于零，则一次式必须与 $ax+b$ 完全一致，否则差会跑到无穷。若直接通分再令分子次数不足，也能得到同样的方程，但拆开写更清楚各个系数各自负责什么。
 >
+> ![曲线 y = (x² + 1)/(x + 1) 的斜渐近线 y = x − 1 与铅直渐近线 x = −1](/images/campus-mathematical-analysis/hw03-q08-oblique-asymptote.svg)
+>
+> *读图说明：竖直绿段标出曲线与斜渐近线 $y=x-1$ 的差值 $\dfrac{2}{x+1}$，当 $|x|\to\infty$ 时该差距趋于 $0$；右侧分支从上方贴近，左侧分支从下方贴近。*
+>
 ---
 
 ## 第 9 题
@@ -358,6 +381,10 @@ sources:
 > $$f(x_0^-)\le f(x_0)\le f(x_0^+),$$
 >
 > 中间的等号是否成立，正是判断 $x_0$ 处是否连续的依据，这一点下一讲会用到。
+>
+> ![单调增函数在 x₀ 处用确界原理锁定左、右极限的几何构造图](/images/campus-mathematical-analysis/hw03-q09-monotone-onesided-limits.svg)
+>
+> *读图说明：先看横向金色 $\varepsilon$-带 $(L-\varepsilon,L]$，由上确界性质必能在左侧曲线上抓到一点 $(x_1,f(x_1))$；再看绿色 $\delta$-带 $(x_1,x_0)$，单调递增把该区间上的曲线全部托在 $f(x_1)$ 与 $L$ 之间。*
 >
 
 > **补充说明**：原件第 9 题的括号提示印作 $f(x_0^-)=\sup\{f(x):a\le x<f(x_0)\}$，把上界条件写成了 $x<f(x_0)$；按题意应为 $a\le x<x_0$。若照原写法，集合可能为空集，确界就无从谈起，所以这里按 $a\le x<x_0$ 处理。

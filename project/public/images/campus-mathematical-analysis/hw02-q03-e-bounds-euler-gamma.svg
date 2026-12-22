@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 730" width="1120" height="730" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-gold" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+  <marker id="arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#25666b"/></marker>
+  <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
+  <clipPath id="clip-1"><rect x="102" y="200" width="412" height="304" rx="0"/></clipPath>
+  <clipPath id="clip-2"><rect x="636" y="200" width="412" height="304" rx="0"/></clipPath>
+</defs>
+<rect x="0" y="0" width="1120" height="730" fill="#fbf9f5"/>
+<text x="36" y="50" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="31" font-weight="700" fill="#1b2b45" text-anchor="start">题 3　e 的双侧单调夹逼与欧拉常数 xₙ = ∑(1/k) − ln n 的面积几何</text>
+<text x="36" y="84" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21.5" font-weight="400" fill="#57534c" text-anchor="start">左图：aₙ = (1+1/n)ⁿ 严格增、bₙ = (1+1/n)ⁿ⁺¹ 严格减同趋于 e；右图：调和矩形减去曲线下面积</text>
+<line x1="36" y1="100" x2="1084" y2="100" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
+<rect x="36" y="120" width="512" height="424" fill="#fffdf9" rx="16" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="56" y="134" width="66.88" height="34" fill="#f3ead9" rx="10"/>
+<text x="89.44" y="158" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">夹逼</text>
+<text x="136.88" y="159" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2b45" text-anchor="start">aₙ ↗ e ↙ bₙ（n = 1, …, 8）</text>
+<line x1="54" y1="178" x2="530" y2="178" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="127.43" y1="200" x2="127.43" y2="504" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="178.3" y1="200" x2="178.3" y2="504" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="229.16" y1="200" x2="229.16" y2="504" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="280.02" y1="200" x2="280.02" y2="504" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="330.89" y1="200" x2="330.89" y2="504" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="381.75" y1="200" x2="381.75" y2="504" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="432.62" y1="200" x2="432.62" y2="504" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="483.48" y1="200" x2="483.48" y2="504" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="102" y1="479.18" x2="514" y2="479.18" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="102" y1="417.14" x2="514" y2="417.14" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="102" y1="355.1" x2="514" y2="355.1" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="102" y1="293.06" x2="514" y2="293.06" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="102" y1="231.02" x2="514" y2="231.02" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="102" y1="504" x2="522" y2="504" stroke="#1b2b45" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<text x="528" y="510" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="start">n</text>
+<line x1="102" y1="504" x2="102" y2="192" stroke="#1b2b45" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<text x="114" y="198" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="start"></text>
+<line x1="127.43" y1="499" x2="127.43" y2="509" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="120.01" y="513.28" width="14.84" height="24.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="127.43" y="531" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#57534c" text-anchor="middle">1</text>
+<line x1="178.3" y1="499" x2="178.3" y2="509" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="168.79" y="513.28" width="19.02" height="24.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="178.3" y="531" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#57534c" text-anchor="middle">2</text>
+<line x1="280.02" y1="499" x2="280.02" y2="509" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="270.51" y="513.28" width="19.02" height="24.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="280.02" y="531" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#57534c" text-anchor="middle">4</text>
+<line x1="381.75" y1="499" x2="381.75" y2="509" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="372.24" y="513.28" width="19.02" height="24.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="381.75" y="531" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#57534c" text-anchor="middle">6</text>
+<line x1="483.48" y1="499" x2="483.48" y2="509" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="473.97" y="513.28" width="19.02" height="24.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="483.48" y="531" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#57534c" text-anchor="middle">8</text>
+<line x1="97" y1="479.18" x2="107" y2="479.18" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="76.98" y="468.46" width="19.02" height="24.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="92" y="486.18" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#57534c" text-anchor="end">2</text>
+<line x1="97" y1="355.1" x2="107" y2="355.1" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="76.98" y="344.38" width="19.02" height="24.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="92" y="362.1" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#57534c" text-anchor="end">3</text>
+<line x1="97" y1="231.02" x2="107" y2="231.02" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="76.98" y="220.3" width="19.02" height="24.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="92" y="238.02" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#57534c" text-anchor="end">4</text>
+<line x1="102" y1="390.06" x2="514" y2="390.06" stroke="#7d5a1e" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 5"/>
+<rect x="171.3" y="359.34" width="132.18" height="30.42" fill="#faf4e9" rx="6" fill-opacity="0.93"/>
+<text x="178.3" y="380.06" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#7d5a1e" text-anchor="start">y = e ≈ 2.718</text>
+<polyline points="127.43,479.18 178.3,448.16 229.16,433.23 280.02,424.41 330.89,418.59 381.75,414.46 432.62,411.37 483.48,408.98" fill="none" stroke="#24527a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="127.43,231.02 178.3,308.57 229.16,335.19 280.02,348.68 330.89,356.84 381.75,362.31 432.62,366.23 483.48,369.18" fill="none" stroke="#9c4a2f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="127.43" cy="479.18" r="7" fill="#fffdf9" stroke="#24527a" stroke-width="2.6"/>
+<circle cx="127.43" cy="479.18" r="3.5" fill="#24527a"/>
+<circle cx="178.3" cy="448.16" r="7" fill="#fffdf9" stroke="#24527a" stroke-width="2.6"/>
+<circle cx="178.3" cy="448.16" r="3.5" fill="#24527a"/>
+<circle cx="229.16" cy="433.23" r="7" fill="#fffdf9" stroke="#24527a" stroke-width="2.6"/>
+<circle cx="229.16" cy="433.23" r="3.5" fill="#24527a"/>
+<circle cx="280.02" cy="424.41" r="7" fill="#fffdf9" stroke="#24527a" stroke-width="2.6"/>
+<circle cx="280.02" cy="424.41" r="3.5" fill="#24527a"/>
+<circle cx="330.89" cy="418.59" r="7" fill="#fffdf9" stroke="#24527a" stroke-width="2.6"/>
+<circle cx="330.89" cy="418.59" r="3.5" fill="#24527a"/>
+<circle cx="381.75" cy="414.46" r="7" fill="#fffdf9" stroke="#24527a" stroke-width="2.6"/>
+<circle cx="381.75" cy="414.46" r="3.5" fill="#24527a"/>
+<circle cx="432.62" cy="411.37" r="7" fill="#fffdf9" stroke="#24527a" stroke-width="2.6"/>
+<circle cx="432.62" cy="411.37" r="3.5" fill="#24527a"/>
+<circle cx="483.48" cy="408.98" r="7" fill="#fffdf9" stroke="#24527a" stroke-width="2.6"/>
+<circle cx="483.48" cy="408.98" r="3.5" fill="#24527a"/>
+<circle cx="127.43" cy="231.02" r="7" fill="#fffdf9" stroke="#9c4a2f" stroke-width="2.6"/>
+<circle cx="127.43" cy="231.02" r="3.5" fill="#9c4a2f"/>
+<circle cx="178.3" cy="308.57" r="7" fill="#fffdf9" stroke="#9c4a2f" stroke-width="2.6"/>
+<circle cx="178.3" cy="308.57" r="3.5" fill="#9c4a2f"/>
+<circle cx="229.16" cy="335.19" r="7" fill="#fffdf9" stroke="#9c4a2f" stroke-width="2.6"/>
+<circle cx="229.16" cy="335.19" r="3.5" fill="#9c4a2f"/>
+<circle cx="280.02" cy="348.68" r="7" fill="#fffdf9" stroke="#9c4a2f" stroke-width="2.6"/>
+<circle cx="280.02" cy="348.68" r="3.5" fill="#9c4a2f"/>
+<circle cx="330.89" cy="356.84" r="7" fill="#fffdf9" stroke="#9c4a2f" stroke-width="2.6"/>
+<circle cx="330.89" cy="356.84" r="3.5" fill="#9c4a2f"/>
+<circle cx="381.75" cy="362.31" r="7" fill="#fffdf9" stroke="#9c4a2f" stroke-width="2.6"/>
+<circle cx="381.75" cy="362.31" r="3.5" fill="#9c4a2f"/>
+<circle cx="432.62" cy="366.23" r="7" fill="#fffdf9" stroke="#9c4a2f" stroke-width="2.6"/>
+<circle cx="432.62" cy="366.23" r="3.5" fill="#9c4a2f"/>
+<circle cx="483.48" cy="369.18" r="7" fill="#fffdf9" stroke="#9c4a2f" stroke-width="2.6"/>
+<circle cx="483.48" cy="369.18" r="3.5" fill="#9c4a2f"/>
+<rect x="227.25" y="247.52" width="241.24" height="30.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="234.25" y="268.24" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#9c4a2f" text-anchor="start">bₙ = (1 + 1/n)ⁿ⁺¹ ↓ e</text>
+<rect x="191.64" y="452.26" width="202.48" height="30.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="198.64" y="472.98" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#24527a" text-anchor="start">aₙ = (1 + 1/n)ⁿ ↑ e</text>
+<rect x="572" y="120" width="512" height="424" fill="#fffdf9" rx="16" stroke="#d8d0c1" stroke-width="2"/>
+<rect x="592" y="134" width="66.88" height="34" fill="#f3ead9" rx="10"/>
+<text x="625.44" y="158" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">面积</text>
+<text x="672.88" y="159" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="start">1/(k+1) &lt; ln(1+1/k) &lt; 1/k 与 xₙ 面积差</text>
+<line x1="590" y1="178" x2="1066" y2="178" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="658.07" y1="200" x2="658.07" y2="504" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="731.64" y1="200" x2="731.64" y2="504" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="805.21" y1="200" x2="805.21" y2="504" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="878.79" y1="200" x2="878.79" y2="504" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="952.36" y1="200" x2="952.36" y2="504" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="1025.93" y1="200" x2="1025.93" y2="504" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="636" y1="437.91" x2="1048" y2="437.91" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="636" y1="371.83" x2="1048" y2="371.83" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="636" y1="305.74" x2="1048" y2="305.74" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="636" y1="239.65" x2="1048" y2="239.65" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="632" y1="504" x2="1058" y2="504" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<text x="1064" y="511" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="start">t</text>
+<line x1="636" y1="504" x2="636" y2="192" stroke="#1b2b45" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<text x="648" y="198" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2b45" text-anchor="start">1/t</text>
+<line x1="658.07" y1="499" x2="658.07" y2="509" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="650.65" y="513.28" width="14.84" height="24.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="658.07" y="531" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#57534c" text-anchor="middle">1</text>
+<line x1="731.64" y1="499" x2="731.64" y2="509" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="722.13" y="513.28" width="19.02" height="24.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="731.64" y="531" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#57534c" text-anchor="middle">2</text>
+<line x1="805.21" y1="499" x2="805.21" y2="509" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="795.7" y="513.28" width="19.02" height="24.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="805.21" y="531" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#57534c" text-anchor="middle">3</text>
+<line x1="878.79" y1="499" x2="878.79" y2="509" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="869.28" y="513.28" width="19.02" height="24.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="878.79" y="531" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#57534c" text-anchor="middle">4</text>
+<line x1="952.36" y1="499" x2="952.36" y2="509" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="942.85" y="513.28" width="19.02" height="24.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="952.36" y="531" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#57534c" text-anchor="middle">5</text>
+<line x1="1025.93" y1="499" x2="1025.93" y2="509" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="1016.42" y="513.28" width="19.02" height="24.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="1025.93" y="531" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#57534c" text-anchor="middle">6</text>
+<line x1="631" y1="371.83" x2="641" y2="371.83" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="593.12" y="361.11" width="36.88" height="24.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="626" y="378.83" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#57534c" text-anchor="end">0.5</text>
+<line x1="631" y1="239.65" x2="641" y2="239.65" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="615.16" y="228.93" width="14.84" height="24.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="626" y="246.65" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#57534c" text-anchor="end">1</text>
+<rect x="658.07" y="239.65" width="73.57" height="264.35" fill="#e4eaf2" stroke="#24527a" stroke-width="1.8" fill-opacity="0.32"/>
+<polygon points="658.07,239.65 731.64,239.65 731.64,371.83 728.7,369.13 725.76,366.32 722.81,363.39 719.87,360.33 716.93,357.14 713.99,353.8 711.04,350.31 708.1,346.65 705.16,342.81 702.21,338.78 699.27,334.55 696.33,330.09 693.39,325.39 690.44,320.43 687.5,315.18 684.56,309.63 681.61,303.74 678.67,297.48 675.73,290.82 672.79,283.71 669.84,276.11 666.9,267.98 663.96,259.23 661.01,249.82 658.07,239.65" fill="#f3ead9" fill-opacity="0.92" clip-path="url(#clip-2)"/>
+<rect x="731.64" y="371.83" width="73.57" height="132.17" fill="#e4eaf2" stroke="#24527a" stroke-width="1.8" fill-opacity="0.32"/>
+<polygon points="731.64,371.83 805.21,371.83 805.21,415.88 802.27,414.69 799.33,413.47 796.39,412.21 793.44,410.92 790.5,409.59 787.56,408.22 784.61,406.81 781.67,405.36 778.73,403.87 775.79,402.33 772.84,400.74 769.9,399.1 766.96,397.41 764.01,395.66 761.07,393.86 758.13,391.99 755.19,390.06 752.24,388.06 749.3,385.99 746.36,383.84 743.41,381.62 740.47,379.31 737.53,376.91 734.59,374.42 731.64,371.83" fill="#f3ead9" fill-opacity="0.92" clip-path="url(#clip-2)"/>
+<rect x="805.21" y="415.88" width="73.57" height="88.12" fill="#e4eaf2" stroke="#24527a" stroke-width="1.8" fill-opacity="0.32"/>
+<polygon points="805.21,415.88 878.79,415.88 878.79,437.91 875.84,437.25 872.9,436.56 869.96,435.87 867.01,435.16 864.07,434.43 861.13,433.69 858.19,432.94 855.24,432.17 852.3,431.38 849.36,430.57 846.41,429.74 843.47,428.9 840.53,428.04 837.59,427.15 834.64,426.25 831.7,425.33 828.76,424.38 825.81,423.41 822.87,422.41 819.93,421.39 816.99,420.35 814.04,419.27 811.1,418.17 808.16,417.04 805.21,415.88" fill="#f3ead9" fill-opacity="0.92" clip-path="url(#clip-2)"/>
+<rect x="878.79" y="437.91" width="73.57" height="66.09" fill="#e4eaf2" stroke="#24527a" stroke-width="1.8" fill-opacity="0.32"/>
+<polygon points="878.79,437.91 952.36,437.91 952.36,451.13 949.41,450.7 946.47,450.27 943.53,449.83 940.59,449.38 937.64,448.93 934.7,448.46 931.76,447.99 928.81,447.52 925.87,447.03 922.93,446.53 919.99,446.03 917.04,445.52 914.1,444.99 911.16,444.46 908.21,443.92 905.27,443.37 902.33,442.81 899.39,442.24 896.44,441.65 893.5,441.06 890.56,440.45 887.61,439.84 884.67,439.21 881.73,438.57 878.79,437.91" fill="#f3ead9" fill-opacity="0.92" clip-path="url(#clip-2)"/>
+<polyline points="649.24,203.6 651.02,211.64 652.8,219.25 654.58,226.48 656.36,233.35 658.14,239.89 659.92,246.12 661.7,252.07 663.48,257.74 665.25,263.17 667.03,268.36 668.81,273.33 670.59,278.1 672.37,282.67 674.15,287.06 675.93,291.28 677.71,295.34 679.49,299.25 681.27,303.02 683.05,306.65 684.82,310.14 686.6,313.52 688.38,316.78 690.16,319.94 691.94,322.98 693.72,325.93 695.5,328.79 697.28,331.55 699.06,334.23 700.84,336.83 702.62,339.34 704.39,341.79 706.17,344.16 707.95,346.46 709.73,348.7 711.51,350.88 713.29,352.99 715.07,355.05 716.85,357.05 718.63,359 720.41,360.9 722.19,362.75 723.96,364.55 725.74,366.31 727.52,368.02 729.3,369.69 731.08,371.32 732.86,372.91 734.64,374.46 736.42,375.98 738.2,377.46 739.98,378.91 741.76,380.33 743.53,381.71 745.31,383.06 747.09,384.39 748.87,385.68 750.65,386.95 752.43,388.19 754.21,389.4 755.99,390.59 757.77,391.75 759.55,392.9 761.33,394.01 763.1,395.11 764.88,396.18 766.66,397.24 768.44,398.27 770.22,399.28 772,400.28 773.78,401.25 775.56,402.21 777.34,403.15 779.12,404.07 780.9,404.97 782.67,405.86 784.45,406.74 786.23,407.59 788.01,408.44 789.79,409.26 791.57,410.08 793.35,410.88 795.13,411.66 796.91,412.44 798.69,413.2 800.47,413.95 802.24,414.68 804.02,415.41 805.8,416.12 807.58,416.82 809.36,417.51 811.14,418.19 812.92,418.86 814.7,419.51 816.48,420.16 818.26,420.8 820.04,421.43 821.81,422.05 823.59,422.66 825.37,423.26 827.15,423.85 828.93,424.43 830.71,425.01 832.49,425.58 834.27,426.13 836.05,426.68 837.83,427.23 839.61,427.76 841.38,428.29 843.16,428.81 844.94,429.33 846.72,429.83 848.5,430.33 850.28,430.83 852.06,431.31 853.84,431.79 855.62,432.27 857.4,432.73 859.18,433.19 860.95,433.65 862.73,434.1 864.51,434.54 866.29,434.98 868.07,435.42 869.85,435.84 871.63,436.27 873.41,436.68 875.19,437.09 876.97,437.5 878.75,437.9 880.52,438.3 882.3,438.69 884.08,439.08 885.86,439.46 887.64,439.84 889.42,440.22 891.2,440.59 892.98,440.95 894.76,441.32 896.54,441.67 898.32,442.03 900.09,442.38 901.87,442.72 903.65,443.06 905.43,443.4 907.21,443.73 908.99,444.06 910.77,444.39 912.55,444.71 914.33,445.03 916.11,445.35 917.89,445.66 919.66,445.97 921.44,446.28 923.22,446.58 925,446.88 926.78,447.18 928.56,447.47 930.34,447.76 932.12,448.05 933.9,448.34 935.68,448.62 937.46,448.9 939.23,449.17 941.01,449.45 942.79,449.72 944.57,449.99 946.35,450.25 948.13,450.52 949.91,450.78 951.69,451.03 953.47,451.29 955.25,451.54 957.03,451.79 958.8,452.04 960.58,452.29 962.36,452.53 964.14,452.77 965.92,453.01 967.7,453.25 969.48,453.48 971.26,453.71 973.04,453.94 974.82,454.17 976.6,454.4 978.37,454.62 980.15,454.84 981.93,455.06 983.71,455.28 985.49,455.5 987.27,455.71 989.05,455.93 990.83,456.14 992.61,456.34 994.39,456.55 996.17,456.76 997.94,456.96 999.72,457.16 1001.5,457.36 1003.28,457.56 1005.06,457.76 1006.84,457.95 1008.62,458.14 1010.4,458.34 1012.18,458.53 1013.96,458.71 1015.74,458.9 1017.51,459.09 1019.29,459.27 1021.07,459.45 1022.85,459.63 1024.63,459.81 1026.41,459.99 1028.19,460.17 1029.97,460.34 1031.75,460.52 1033.53,460.69 1035.31,460.86 1037.08,461.03 1038.86,461.2 1040.64,461.36" fill="none" stroke="#9c4a2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#clip-2)"/>
+<rect x="761.43" y="232.15" width="215.4" height="30.42" fill="#faf4e9" rx="6" fill-opacity="0.93"/>
+<text x="768.43" y="252.87" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#7d5a1e" text-anchor="start">阴影总面积 = xₙ − 1/n</text>
+<rect x="857.07" y="387.23" width="77.6" height="31.6" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<text x="864.07" y="408.83" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#9c4a2f" text-anchor="start">y = 1/t</text>
+<rect x="36" y="562" width="1048" height="146" fill="#faf4e9" rx="14" stroke="#e0b878" stroke-width="2"/>
+<rect x="52" y="576" width="76" height="34" fill="#f3ead9" rx="10"/>
+<text x="90" y="600" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">读图</text>
+<text x="146" y="601" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">左图取对数直接得到 1/(n+1) &lt; ln(1+1/n) &lt; 1/n：右侧给 xₙ₊₁ − xₙ &lt; 0（递减），左侧给 xₙ &gt; 0</text>
+<text x="146" y="631" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">（有下界）。</text>
+<text x="146" y="661" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">右图直观显示：每个宽 1、高 1/k 的矩形都比曲线 1/t 下方的 ln((k+1)/k) 多出一小块金色曲边三角</text>
+<text x="146" y="691" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">，总和收敛到 γ ≈ 0.5772。</text>
+</svg>
