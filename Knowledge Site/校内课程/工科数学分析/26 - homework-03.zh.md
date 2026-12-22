@@ -2,7 +2,7 @@
 slug: "26-homework-03"
 title: "第 3 次作业（数列收敛与函数极限）"
 summary: "第 3 次作业的原题与解析。"
-updatedAt: "2026-11-15"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "homework"
 displayNumber: "03"
@@ -86,7 +86,7 @@ sources:
 
 > **补充解答**
 >
-> **思路**：通项含 $\sin k$，既不正负恒定也无求和公式，但 $|\sin k|\le1$ 使后段尾部能被公比为 $\dfrac12$ 的等比数列压住，所以直接用柯西收敛原理。
+> **思路**：通项含 $\sin k$，有正有负，直接求和不方便，但 $|\sin k|\le1$ 使尾和能被公比为 $\dfrac12$ 的等比数列压住，所以直接用柯西收敛原理。
 >
 > 对任意正整数 $m>n$，先用三角不等式和 $|\sin k|\le1$ 放大，再用等比数列求和公式（首项 $\dfrac{1}{2^{n+1}}$、公比 $\dfrac12$）：
 >

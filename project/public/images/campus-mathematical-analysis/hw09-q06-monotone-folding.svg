@@ -73,7 +73,7 @@
 <rect x="36" y="542" width="1048" height="116" fill="#faf4e9" rx="14" stroke="#e0b878" stroke-width="2"/>
 <rect x="52" y="556" width="76" height="34" fill="#f3ead9" rx="10"/>
 <text x="90" y="580" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">读图</text>
-<text x="146" y="581" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">读图：把 [a, b] 看成支点在正中 m 的杠杆，右侧的柱子更高（f(x) ≥ f(2m−x)），因而右侧正力矩</text>
-<text x="146" y="611" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">总压过左侧负力矩。</text>
+<text x="146" y="581" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">把 [a, b] 看成支点在正中 m 的杠杆，右侧的柱子更高（f(x) ≥ f(2m−x)），</text>
+<text x="146" y="611" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">因而右侧正力矩总压过左侧负力矩。</text>
 <text x="146" y="641" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">这就是“在 m 处切开 + 作对称代换 x = 2m − t 把左右成对相消”的完整思考来源。</text>
 </svg>

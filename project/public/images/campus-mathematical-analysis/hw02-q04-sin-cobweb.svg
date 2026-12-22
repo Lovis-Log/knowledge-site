@@ -98,6 +98,6 @@
 <rect x="36" y="552" width="1048" height="86" fill="#faf4e9" rx="14" stroke="#e0b878" stroke-width="2"/>
 <rect x="52" y="566" width="76" height="34" fill="#f3ead9" rx="10"/>
 <text x="90" y="590" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">读图</text>
-<text x="146" y="591" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">读图：红色折线先从 x₁ = 2 垂直上到 sin 2 ≈ 0.909，再水平移到 y = x 上完成“回代”。</text>
+<text x="146" y="591" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">红色折线先从 x₁ = 2 垂直上到 sin 2 ≈ 0.909，再水平移到 y = x 上完成“回代”。</text>
 <text x="146" y="621" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">绿色阶梯全程夹在 y = sin x（下）与 y = x（上）之间，不断向左下收缩到唯一交点 (0, 0)。</text>
 </svg>

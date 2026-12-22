@@ -91,7 +91,7 @@
 <rect x="36" y="562" width="1048" height="116" fill="#faf4e9" rx="14" stroke="#e0b878" stroke-width="2"/>
 <rect x="52" y="576" width="76" height="34" fill="#f3ead9" rx="10"/>
 <text x="90" y="600" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">读图</text>
-<text x="146" y="601" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">读图：原点附近切线斜率恒为 fₙ&#x27;(0) = 1，但 x 越大，分母 √(1+nx²) 把曲线越快压平到 ±1/√n。</text>
-<text x="146" y="631" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">迭代一次把 y = x/√(1+kx²) 代入 f，分母里多出一个 x²，于是 k → k+1，定义域始终为全实轴 ℝ</text>
-<text x="146" y="661" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">。</text>
+<text x="146" y="601" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">原点附近切线斜率恒为 fₙ&#x27;(0) = 1，但 x 越大，分母 √(1+nx²) 把曲线越快压平到 ±1/√n。</text>
+<text x="146" y="631" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">迭代一次把 y = x/√(1+kx²) 代入 f，分母里多出一个 x²，</text>
+<text x="146" y="661" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">于是 k → k+1，定义域始终为全实轴 ℝ。</text>
 </svg>

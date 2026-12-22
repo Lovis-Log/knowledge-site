@@ -57,6 +57,6 @@
 <rect x="52" y="452" width="76" height="34" fill="#f3ead9" rx="10"/>
 <text x="90" y="476" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">读图</text>
 <text x="146" y="477" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">先证是下界：任意 y ∈ E⁻ 有 −y ∈ E，故 −y ≤ α ⇒ y ≥ −α（整块 E⁻ 都在 −α 右侧）。</text>
-<text x="146" y="507" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">再证最大下界：E 在 (α−ε, α] 内必有 x₀，翻转后 y₀ = −x₀ 落在 [−α, −α+ε) 内，故 −α+ε 不是下</text>
-<text x="146" y="537" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">界。</text>
+<text x="146" y="507" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">再证最大下界：E 在 (α−ε, α] 内必有 x₀，</text>
+<text x="146" y="537" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">翻转后 y₀ = −x₀ 落在 [−α, −α+ε) 内，故 −α+ε 不是下界。</text>
 </svg>

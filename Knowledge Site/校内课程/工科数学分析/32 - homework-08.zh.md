@@ -2,7 +2,7 @@
 slug: "32-homework-08"
 title: "第 8 次作业（第三章总习题与不定积分）"
 summary: "第 8 次作业的原题与解析：第三章《总习题（3）》第 1–28 题自测，另附 27 道不定积分的教师解答与重点推导。"
-updatedAt: "2026-12-18"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "homework"
 displayNumber: "08"
@@ -472,7 +472,7 @@ $$
 
 > **补充解答**
 >
-> **构造怎么想到**：把抛物线写成标准形 $y^2=2px$（$p>0$），轴就是 $x$ 轴，焦点是 $\left(\frac p2,0\right)$。垂直于轴的弦只能是直线 $x=\frac p2$，代入即可得两个交点，不必设一般弦。切线用"以代半"公式：在点 $(x_1,y_1)$ 处的切线为 $yy_1=p(x+x_1)$。
+> **构造怎么想到**：把抛物线写成标准形 $y^2=2px$（$p>0$），轴就是 $x$ 轴，焦点是 $\left(\frac p2,0\right)$。过焦点且垂直于轴的弦所在直线是直线 $x=\frac p2$，代入即可得两个交点，不必设一般弦。切线用"以代半"公式：在点 $(x_1,y_1)$ 处的切线为 $yy_1=p(x+x_1)$。
 >
 > 取 $x=\frac p2$，得 $y^2=p^2$，两个交点为
 >
@@ -2251,7 +2251,7 @@ $$
 
 > **补充说明**
 >
-> **思路与完整步骤**：看到 $\sqrt{1+x^2}$ 首先想到正切代换 $x=\tan t$（$-\dfrac{\pi}{2}<t<\dfrac{\pi}{2}$），利用 $1+\tan^2 t=\sec^2 t$ 消去根号，得 $\sqrt{1+x^2}=\sec t$、$\mathrm dx=\sec^2 t\,\mathrm dt$。代入并统一化成 $\sin t,\cos t$：
+> 看到 $\sqrt{1+x^2}$ 首先想到正切代换 $x=\tan t$（$-\dfrac{\pi}{2}<t<\dfrac{\pi}{2}$），利用 $1+\tan^2 t=\sec^2 t$ 消去根号，得 $\sqrt{1+x^2}=\sec t$、$\mathrm dx=\sec^2 t\,\mathrm dt$。代入并统一化成 $\sin t,\cos t$：
 >
 > $$
 > \int\frac{\sec^2 t\,\mathrm dt}{\tan^4 t\cdot\sec t}
@@ -2375,7 +2375,7 @@ $$
 
 > **补充说明**
 >
-> **怎么想到与逐步展开**：$\ln^2 x$ 没有现成原函数，但每求一次导对数次数就降一阶，同时多出的 $\dfrac{1}{x}$ 会被 $v=x$ 约掉。
+> $\ln^2 x$ 没有现成原函数，但每求一次导对数次数就降一阶，同时多出的 $\dfrac{1}{x}$ 会被 $v=x$ 约掉。
 >
 > **第一次分部积分**：设 $u=\ln^2 x$，则 $\mathrm du=\dfrac{2\ln x}{x}\,\mathrm dx$；设 $\mathrm dv=\mathrm dx$，则 $v=x$。代入 $\displaystyle\int u\,\mathrm dv=uv-\int v\,\mathrm du$：
 >
@@ -2412,7 +2412,7 @@ $$
 
 > **补充说明**
 >
-> **怎么想到与逐步展开**：被积函数是“幂函数 × 三角函数”。幂函数 $x^2$ 求两次导就能降成常数，而 $\sin(3x)$ 无论怎么积分都只在正弦、余弦之间循环，因此始终把多项式留在 $u$、三角函数凑进 $\mathrm dv$。
+> 幂函数 $x^2$ 求两次导就能降成常数，而 $\sin(3x)$ 无论怎么积分都只在正弦、余弦之间循环，因此两次都把多项式放在 $u$，把三角函数连同微分放在 $\mathrm dv$。
 >
 > **第一次分部积分**：取 $u=x^2$（$\mathrm du=2x\,\mathrm dx$）、$\mathrm dv=\sin(3x)\,\mathrm dx$（积分得 $v=-\dfrac{1}{3}\cos 3x$）。代入公式，特别注意减号与 $v$ 自带的负号相消：
 >
@@ -2454,7 +2454,7 @@ $$
 
 > **补充说明**
 >
-> **怎么想到与关键符号**：$\arcsin x$ 无法直接积分，但求导后变成代数式 $\dfrac{1}{\sqrt{1-x^2}}=\dfrac{1}{\sqrt{1-x}\sqrt{1+x}}$；而另一部分 $(1-x)^{-\frac{1}{2}}$ 容易凑微分积分：
+> 选 $\arcsin x$ 做 $u$，因为求导后就能和另一项约分。它的导数是 $\dfrac{1}{\sqrt{1-x^2}}=\dfrac{1}{\sqrt{1-x}\sqrt{1+x}}$；而另一部分 $(1-x)^{-\frac{1}{2}}$ 可以直接积分：
 >
 > $$
 > v=\int(1-x)^{-\frac{1}{2}}\,\mathrm dx=-\int(1-x)^{-\frac{1}{2}}\,\mathrm d(1-x)=-2\sqrt{1-x}
@@ -2511,7 +2511,7 @@ $$
 
 > **补充说明**
 >
-> **怎么想到与完整步骤**：$\cos(\ln x)$ 求导会出现 $\dfrac{1}{x}$，正好能与 $\mathrm dv=\mathrm dx$ 积出的 $v=x$ 抵消；而且求导两次后 $\cos\to-\sin\to-\cos$ 会回到原积分 $I$，形成循环方程。
+> $\cos(\ln x)$ 求导会出现 $\dfrac{1}{x}$，正好能与 $\mathrm dv=\mathrm dx$ 积出的 $v=x$ 抵消；第一次分部积分留下正弦，第二次再对正弦用同样的方法，就能在右边凑出 $-I$。
 >
 > **第一步**：取 $u=\cos(\ln x)$（$\mathrm du=-\sin(\ln x)\cdot\dfrac{\mathrm dx}{x}$）、$\mathrm dv=\mathrm dx$（$v=x$）：
 >
@@ -2579,7 +2579,7 @@ $$
 
 > **补充说明**
 >
-> **分部积分完整推导**：想把 $\sin^n x$ 降阶，就拆出一个 $\sin x\,\mathrm dx$ 凑进微分，取 $u=\sin^{n-1}x$（$\mathrm du=(n-1)\sin^{n-2}x\cos x\,\mathrm dx$）、$\mathrm dv=\sin x\,\mathrm dx$（$v=-\cos x$）：
+> 想把 $\sin^n x$ 降阶，就拆出一个 $\sin x\,\mathrm dx$ 凑进微分，取 $u=\sin^{n-1}x$（$\mathrm du=(n-1)\sin^{n-2}x\cos x\,\mathrm dx$）、$\mathrm dv=\sin x\,\mathrm dx$（$v=-\cos x$）：
 >
 > $$
 > \begin{aligned}
@@ -2611,7 +2611,7 @@ $$
 
 > **补充说明**
 >
-> **逐步展开**：取 $u=\ln^n x$ 得 $\mathrm du=n\ln^{n-1}x\cdot\dfrac{\mathrm dx}{x}$，取 $\mathrm dv=x\,\mathrm dx$ 得 $v=\dfrac{x^2}{2}$。代入 $uv-\displaystyle\int v\,\mathrm du$ 时，$\dfrac{x^2}{2}$ 与 $\dfrac{1}{x}$ 约去一个 $x$，剩下 $\dfrac{n}{2}\displaystyle\int x\ln^{n-1}x\,\mathrm dx=\dfrac{n}{2}I_{n-1}$，对数次数正好降 $1$。
+> 取 $u=\ln^n x$ 得 $\mathrm du=n\ln^{n-1}x\cdot\dfrac{\mathrm dx}{x}$，取 $\mathrm dv=x\,\mathrm dx$ 得 $v=\dfrac{x^2}{2}$。代入 $uv-\displaystyle\int v\,\mathrm du$ 时，$\dfrac{x^2}{2}$ 与 $\dfrac{1}{x}$ 约去一个 $x$，剩下 $\dfrac{n}{2}\displaystyle\int x\ln^{n-1}x\,\mathrm dx=\dfrac{n}{2}I_{n-1}$，对数次数正好降 $1$。
 
 ### （3）$I_n=\displaystyle\int\frac{\mathrm dx}{x^n\sqrt{1+x}}$
 
@@ -2627,7 +2627,7 @@ $$
 
 > **补充说明**
 >
-> **勘误与完整推导**：教师原式第一项的符号应为**负号**。怎么想到对 $F(x)=\dfrac{\sqrt{1+x}}{x^{n-1}}=x^{1-n}(1+x)^{\frac{1}{2}}$ 求导？因为 $I_n$ 的分母有 $x^n$ 和 $\sqrt{1+x}$，想把 $x^{-n}$ 降成 $x^{-(n-1)}$，反向看 $x^{1-n}$ 求导恰会出现 $x^{-n}$，配上一个 $(1+x)^{\frac{1}{2}}$ 求导又恰会出现 $\dfrac{1}{\sqrt{1+x}}$。
+> **勘误**：教师原式第一项的符号应为**负号**。怎么想到对 $F(x)=\dfrac{\sqrt{1+x}}{x^{n-1}}=x^{1-n}(1+x)^{\frac{1}{2}}$ 求导？因为 $I_n$ 的分母有 $x^n$ 和 $\sqrt{1+x}$，想把 $x^{-n}$ 降成 $x^{-(n-1)}$，反向看 $x^{1-n}$ 求导恰会出现 $x^{-n}$，配上一个 $(1+x)^{\frac{1}{2}}$ 求导又恰会出现 $\dfrac{1}{\sqrt{1+x}}$。
 >
 > 逐步按乘积法则求导并通分到公分母 $2x^n\sqrt{1+x}$：
 >
@@ -2683,7 +2683,7 @@ $$
 
 > **补充说明**
 >
-> **怎么想到拆成 $\dfrac{1}{2}(2x+1)-\dfrac{3}{2}$**：形如 $\displaystyle\int\frac{px+q}{\sqrt{ax^2+bx+c}}\,\mathrm dx$ 的固定套路是把分子写成“$k\cdot Q'(x)+\text{常数}$”。这里 $Q'=2x+1$，先配一次项系数得 $\dfrac12(2x+1)=x+\dfrac12$，再减去 $\dfrac32$ 补回 $x-1$。
+> 形如 $\displaystyle\int\frac{px+q}{\sqrt{ax^2+bx+c}}\,\mathrm dx$ 的固定套路是把分子写成“$k\cdot Q'(x)+\text{常数}$”。这里 $Q'=2x+1$，先配一次项系数得 $\dfrac12(2x+1)=x+\dfrac12$，再减去 $\dfrac32$ 补回 $x-1$。
 >
 > 第一项直接凑微分 $\dfrac{1}{2}\displaystyle\int Q^{-\frac{1}{2}}\,\mathrm dQ=\sqrt Q$；第二项把 $Q$ 配方成 $\left(x+\dfrac{1}{2}\right)^2+\dfrac{3}{4}$，令 $u=x+\dfrac{1}{2}$ 套公式 $\displaystyle\int\frac{\mathrm du}{\sqrt{u^2+a^2}}=\ln\bigl|u+\sqrt{u^2+a^2}\bigr|+C$，即得 $-\dfrac{3}{2}\ln\left|x+\dfrac{1}{2}+\sqrt{x^2+x+1}\right|+C$。
 
@@ -2699,7 +2699,7 @@ $$
 
 > **补充说明**
 >
-> **逐步展开**：与上题同样先按 $Q'=2(x+1)$ 拆分子：$x-1=(x+1)-2$。
+> 与上题同样先按 $Q'=2(x+1)$ 拆分子：$x-1=(x+1)-2$。
 >
 > 1. 第一项直接凑微分：$\displaystyle\int(x+1)\sqrt Q\,\mathrm dx=\frac{1}{2}\int Q^{\frac{1}{2}}\,\mathrm dQ=\frac{1}{3}Q^{\frac{3}{2}}$。
 > 2. 第二项令 $u=x+1$，记 $J=\displaystyle\int\sqrt{u^2-6}\,\mathrm du$。用分部积分，取 $U=\sqrt{u^2-6}$（$\mathrm dU=\dfrac{u}{\sqrt{u^2-6}}\,\mathrm du$）、$\mathrm dV=\mathrm du$（$V=u$）：

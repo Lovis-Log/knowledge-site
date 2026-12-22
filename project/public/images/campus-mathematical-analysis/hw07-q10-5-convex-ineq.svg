@@ -100,7 +100,7 @@
 <rect x="36" y="534" width="1048" height="116" fill="#faf4e9" rx="14" stroke="#e0b878" stroke-width="2"/>
 <rect x="52" y="548" width="76" height="34" fill="#f3ead9" rx="10"/>
 <text x="90" y="572" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">读图</text>
-<text x="146" y="573" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">读图：直接解 f&#x27;(x) = 2x − 2ˣ ln 2 = 0 找不到初等驻点，但转用第 9 题的“严格下凸函数最大值</text>
-<text x="146" y="603" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">只在端点”立刻绕过求驻点。</text>
+<text x="146" y="573" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">直接解 f&#x27;(x) = 2x − 2ˣ ln 2 = 0 找不到初等驻点，</text>
+<text x="146" y="603" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">但转用第 9 题的“严格下凸函数最大值只在端点”立刻绕过求驻点。</text>
 <text x="146" y="633" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">两个端点恰有 f(0) = f(1) = 0，因此整条凸弧必然下垂在 x 轴下方。</text>
 </svg>

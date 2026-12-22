@@ -58,7 +58,7 @@
 <rect x="36" y="522" width="1048" height="116" fill="#faf4e9" rx="14" stroke="#e0b878" stroke-width="2"/>
 <rect x="52" y="536" width="76" height="34" fill="#f3ead9" rx="10"/>
 <text x="90" y="560" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">读图</text>
-<text x="146" y="561" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">读图：无论起点 a 在何处，按有向区间拆成 [a, 0]、[0, T] 与 [T, a+T] 三段；[a, 0] 扣掉红区 Ⅰ，</text>
-<text x="146" y="591" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">[T, a+T] 补回红区 Ⅱ。</text>
+<text x="146" y="561" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">无论起点 a 在何处，按有向区间拆成 [a, 0]、[0, T] 与 [T, a+T] 三段；</text>
+<text x="146" y="591" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">[a, 0] 扣掉红区 Ⅰ，[T, a+T] 补回红区 Ⅱ。</text>
 <text x="146" y="621" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">两块红色区域一减一加正好完全抵消，所以积分值恒等于 ∫₀ᵀ f(x) dx，与起点 a 无关。</text>
 </svg>

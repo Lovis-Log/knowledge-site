@@ -2,7 +2,7 @@
 slug: "27-homework-04"
 title: "第 4 次作业（极限、连续与一致连续）"
 summary: "第 4 次作业的原题与解析。"
-updatedAt: "2026-11-15"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "homework"
 displayNumber: "04"

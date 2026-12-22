@@ -160,8 +160,8 @@
 <rect x="36" y="562" width="1048" height="146" fill="#faf4e9" rx="14" stroke="#e0b878" stroke-width="2"/>
 <rect x="52" y="576" width="76" height="34" fill="#f3ead9" rx="10"/>
 <text x="90" y="600" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">读图</text>
-<text x="146" y="601" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">左图取对数直接得到 1/(n+1) &lt; ln(1+1/n) &lt; 1/n：右侧给 xₙ₊₁ − xₙ &lt; 0（递减），左侧给 xₙ &gt; 0</text>
-<text x="146" y="631" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">（有下界）。</text>
+<text x="146" y="601" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">左图取对数直接得到 1/(n+1) &lt; ln(1+1/n) &lt; 1/n：</text>
+<text x="146" y="631" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">左侧给 xₙ₊₁ − xₙ &lt; 0（递减），右侧给 xₙ &gt; 0（有下界）。</text>
 <text x="146" y="661" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">右图直观显示：每个宽 1、高 1/k 的矩形都比曲线 1/t 下方的 ln((k+1)/k) 多出一小块金色曲边三角</text>
 <text x="146" y="691" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">，总和收敛到 γ ≈ 0.5772。</text>
 </svg>

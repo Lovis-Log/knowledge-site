@@ -2,7 +2,7 @@
 slug: "37-homework-09"
 title: "第 9 次作业（不定积分、定积分与变限积分）"
 summary: "第 9 次作业的原题与补充解答：6 道不定积分、12 道定积分、对称性与周期性、凸性与单调性、变限求导、极限与不等式。"
-updatedAt: "2026-12-14"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "homework"
 displayNumber: "09"
@@ -62,9 +62,7 @@ sources:
 
 > **补充解答**
 >
-> **思路**：分母 $1+\cos x$ 是两项和，用半角公式 $1+\cos x=2\cos^2\dfrac x2$ 合成单项，被积式就变成 $\dfrac12 x\sec^2\dfrac x2$。这是典型的“多项式 × 易积三角函数”结构，适合分部积分：把 $x$ 留在 $u$（求导降成 $1$），把 $\dfrac12\sec^2\dfrac x2\,\mathrm dx$ 凑进 $\mathrm dv$（它恰好是 $\mathrm d\left(\tan\dfrac x2\right)$）。
->
-> 先降成单项：
+> 分子 $x$ 求导就变成 $1$，所以先看看剩下的因子能不能直接积分。用半角公式把 $1+\cos x$ 写成 $2\cos^2\dfrac x2$，就能认出 $\tan\dfrac x2$ 的导数：
 >
 > $$
 > \int\frac{x}{1+\cos x}\,\mathrm dx
@@ -78,7 +76,7 @@ sources:
 > =x\tan\frac x2-\int\tan\frac x2\,\mathrm dx.
 > $$
 >
-> 单独展开后一个积分，把 $\tan\dfrac x2$ 写成 $\dfrac{\sin\frac x2}{\cos\frac x2}$ 并凑微分 $\mathrm d\left(\cos\dfrac x2\right)=-\dfrac12\sin\dfrac x2\,\mathrm dx$：
+> 要算剩下的积分，先把 $\tan\dfrac x2$ 写成 $\dfrac{\sin\frac x2}{\cos\frac x2}$ 并凑微分 $\mathrm d\left(\cos\dfrac x2\right)=-\dfrac12\sin\dfrac x2\,\mathrm dx$：
 >
 > $$
 > \int\tan\frac x2\,\mathrm dx
@@ -439,8 +437,6 @@ sources:
 
 > **补充解答**
 >
-> **思路**：按题目提示作正弦换元。根号内的分式在 $x=a\sin t$ 下变成 $\dfrac{1-\sin t}{1+\sin t}$，开方后分子分母同时出现 $\cos t$，与 $\mathrm dx=a\cos t\,\mathrm dt$ 约掉。
->
 > 设 $a\ne0$，令 $x=a\sin t$，$t\in\left[0,\dfrac\pi2\right]$，$\mathrm dx=a\cos t\,\mathrm dt$。当 $0\le t<\dfrac\pi2$ 时，分子分母同乘 $1-\sin t$ 化简根号：
 >
 > $$
@@ -460,23 +456,11 @@ sources:
 > =a\left(\frac\pi2-1\right).
 > $$
 >
-> **另解（有理化）**：当 $a>0$ 且 $0\le x<a$ 时，分子分母同乘 $a-x$，得 $\sqrt{\dfrac{a-x}{a+x}}=\dfrac{a-x}{\sqrt{a^2-x^2}}$，于是
->
-> $$
-> \int_0^a\frac{a-x}{\sqrt{a^2-x^2}}\,\mathrm dx
-> =\left(a\arcsin\frac xa\right)\Big|_0^a-\int_0^a\frac{x\,\mathrm dx}{\sqrt{a^2-x^2}}
-> =\frac{\pi a}{2}-a,
-> $$
->
-> 其中 $\displaystyle\int_0^a\frac{x\,\mathrm dx}{\sqrt{a^2-x^2}}=a$，所以结果与上面一致。
->
-> > **易错点**：开方后 $\sqrt{(1-\sin t)^2}=1-\sin t$（不是 $\sin t-1$），因为 $1-\sin t\ge0$。这一点决定了结果的符号。
-
 **（10）** $\displaystyle\int_0^1\frac{\ln(1+x)}{(2-x)^2}\,\mathrm dx$
 
 > **补充解答**
 >
-> **思路**：被积函数是“对数 × 有理分式”。对数无法直接积分，但求导后立刻变成简单有理式 $\dfrac{1}{1+x}$；同时分母 $(2-x)^2$ 可以直接积出原函数。因此自然走分部积分：设 $u=\ln(1+x)$、$\mathrm dv=\dfrac{\mathrm dx}{(2-x)^2}$。
+> 若对 $\ln(1+x)$ 求导，剩下的积分就只含有理式。为此，设 $u=\ln(1+x)$、$\mathrm dv=\dfrac{\mathrm dx}{(2-x)^2}$。
 >
 > 先分别算出 $\mathrm du$ 和 $v$（注意 $\mathrm d(2-x)=-\mathrm dx$，两个负号相消）：
 >
@@ -593,7 +577,7 @@ sources:
 >
 > ![被积函数 1/√|x² − 1| 在内部奇点 x = 1 处拆分为两段反常积分的图像](/images/campus-mathematical-analysis/hw09-q02-12-singularity-split.svg)
 >
-> *读图说明：虚线 $x=1$ 两侧函数值均趋于 $+\infty$，且绝对值符号相反——蓝色左段按 $\dfrac{1}{\sqrt{1-x^2}}$ 积得 $\dfrac{\pi}{2}$，红色右段按 $\dfrac{1}{\sqrt{x^2-1}}$ 积得 $\ln(2+\sqrt3)$，两片无界区域的面积都有限收敛。*
+> *读图说明：虚线 $x=1$ 两侧函数值均趋于 $+\infty$，而绝对值内的表达式变号——蓝色左段按 $\dfrac{1}{\sqrt{1-x^2}}$ 积得 $\dfrac{\pi}{2}$，红色右段按 $\dfrac{1}{\sqrt{x^2-1}}$ 积得 $\ln(2+\sqrt3)$，两片无界区域的面积都有限。*
 >
 > > **易错点**：不拆区间就整段套 $\arcsin$ 的原函数行不通，因为 $[1,2]$ 上 $\sqrt{1-x^2}$ 没有定义；反过来，用 $\ln\left(x+\sqrt{x^2-1}\right)$ 去算 $[0,1]$ 也会遇到 $\sqrt{x^2-1}$ 无定义。两段在 $x=1$ 处的极限都存在（$\arcsin1=\dfrac\pi2$，$\ln1=0$），所以反常积分收敛。
 
@@ -756,7 +740,7 @@ $$
 >
 > ![下凸函数积分下界与中点高度矩形的面积几何对照图](/images/campus-mathematical-analysis/hw09-q05-convex-midpoint-area.svg)
 >
-> *读图说明：任取一对关于中点 $m$ 对称的点 $m\pm t$，红弦中点始终高于曲线上的金点 $f(m)$；把所有对称对在 $[0,h]$ 上积分，即得蓝色曲边面积不小于金色矩形面积 $f(m)(b-a)$。*
+> *读图说明：任取一对关于中点 $m$ 对称的点 $m\pm t$，红弦中点不低于曲线上的金点 $f(m)$；把所有对称对在 $[0,h]$ 上积分，即得蓝色曲边面积不小于金色矩形面积 $f(m)(b-a)$。*
 >
 > > **易错点**：不能只对 $t=0$ 用凸性；必须把“每一对对称点”的不等式积分，才能从中点值过渡到区间平均值。$f$ 连续保证所有积分存在。
 

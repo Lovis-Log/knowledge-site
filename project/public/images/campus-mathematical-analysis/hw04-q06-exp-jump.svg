@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 690" width="1120" height="690" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660" role="img">
 <defs>
   <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
   <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
@@ -9,7 +9,7 @@
   <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
   <clipPath id="clip-1"><rect x="110" y="198" width="630" height="286" rx="0"/></clipPath>
 </defs>
-<rect x="0" y="0" width="1120" height="690" fill="#fbf9f5"/>
+<rect x="0" y="0" width="1120" height="660" fill="#fbf9f5"/>
 <text x="36" y="50" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="31" font-weight="700" fill="#1b2b45" text-anchor="start">题 6　f(x) = (e^(1/x) + 1) / (e^(1/x) − 1) 在 x = 0 处的跳跃间断点</text>
 <text x="36" y="84" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21.5" font-weight="400" fill="#57534c" text-anchor="start">x → 0⁺ 时 e^(1/x) → +∞ 给出右极限 +1；x → 0⁻ 时 e^(1/x) → 0 给出左极限 −1，跃度为 2</text>
 <line x1="36" y1="100" x2="1084" y2="100" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
@@ -80,11 +80,10 @@
 <text x="790" y="392" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#9c4a2f" text-anchor="start">x → 0⁻ ⇒ 1/x → −∞</text>
 <text x="790" y="422" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#57534c" text-anchor="start">  e^(1/x) → 0，直接代入</text>
 <text x="790" y="450" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#9c4a2f" text-anchor="start">  得 (0+1)/(0−1) = −1</text>
-<rect x="36" y="522" width="1048" height="146" fill="#faf4e9" rx="14" stroke="#e0b878" stroke-width="2"/>
+<rect x="36" y="522" width="1048" height="116" fill="#faf4e9" rx="14" stroke="#e0b878" stroke-width="2"/>
 <rect x="52" y="536" width="76" height="34" fill="#f3ead9" rx="10"/>
 <text x="90" y="560" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">读图</text>
-<text x="146" y="561" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">读图：原点处两个空心圆 (0, +1) 与 (0, −1) 标出左右极限，金色实心点 (0, 0) 是题目给定的点值 f(</text>
-<text x="146" y="591" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">0)。</text>
-<text x="146" y="621" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">只要看到 e^(1/x)、arctan(1/x) 或 |x|/x 在 x = 0 附近，必须第一时间拆开 x → 0⁺ 与 x → 0⁻</text>
-<text x="146" y="651" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">。</text>
+<text x="146" y="561" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">原点处两个空心圆 (0, +1) 与 (0, −1) 标出左右极限，金色实心点 (0, 0) 是题目给定的点值 f(0)。</text>
+<text x="146" y="591" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">只要看到 e^(1/x)、arctan(1/x) 或 |x|/x 在 x = 0 附近，</text>
+<text x="146" y="621" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">必须第一时间拆开 x → 0⁺ 与 x → 0⁻。</text>
 </svg>

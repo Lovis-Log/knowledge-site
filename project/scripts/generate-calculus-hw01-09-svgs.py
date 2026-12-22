@@ -83,6 +83,16 @@ def wrap_text(text: str, max_width: float, font_size: float) -> list[str]:
             cur = cand
     if cur:
         lines.append(cur.rstrip())
+    # Keep short tails with the preceding clause, without splitting a formula.
+    if len(lines) >= 2 and estimate_text_width(lines[-1], font_size) < max_width * .38:
+        a, b = lines[-2:]
+        for i in range(len(a) - 1, 0, -1):
+            if a[i - 1] not in "，、。；：）":
+                continue
+            width = estimate_text_width(a[i:] + b, font_size)
+            if .36 * max_width <= width <= max_width:
+                lines[-2:] = [a[:i], (a[i:] + b).strip()]
+                break
     return lines
 
 
@@ -360,7 +370,7 @@ class SvgCanvas:
         max_w = self.width - 36 - 146 - 20
         wrapped: list[str] = []
         for line in lines:
-            wrapped.extend(wrap_text(line, max_w, fs))
+            wrapped.extend(wrap_text(line.removeprefix("读图："), max_w, fs))
         line_h = 30
         h = 26 + line_h * len(wrapped)
         needed_h = int(math.ceil(y + h + 22))
@@ -922,7 +932,7 @@ def gen_hw02_q03() -> SvgCanvas:
     c.pill_label(pb2.sx(3.8), pb2.sy(0.36), "y = 1/t", size=20, fill=RUST, anchor="start")
 
     c.footer_note(562, [
-        "左图取对数直接得到 1/(n+1) < ln(1+1/n) < 1/n：右侧给 xₙ₊₁ − xₙ < 0（递减），左侧给 xₙ > 0（有下界）。",
+        "左图取对数直接得到 1/(n+1) < ln(1+1/n) < 1/n：左侧给 xₙ₊₁ − xₙ < 0（递减），右侧给 xₙ > 0（有下界）。",
         "右图直观显示：每个宽 1、高 1/k 的矩形都比曲线 1/t 下方的 ln((k+1)/k) 多出一小块金色曲边三角，总和收敛到 γ ≈ 0.5772。",
     ])
     return c
@@ -1508,7 +1518,7 @@ def gen_hw05_q05() -> SvgCanvas:
     c.text(708, 486, "θ = π 为尖点；0, 2π/3, 4π/3 切线竖直", size=18, weight="600", fill=INK)
 
     c.footer_note(552, [
-        "读图：在 y 轴正半轴交点 (0, a) 处曲线仍在向右上攀升，直到 θ = π/3 才达最高点，因此切线斜率 k = +1 为正。",
+        "读图：沿 θ 增大的方向，曲线在 θ = π/3 到达最高点，随后向左下经过 (0, a)，此处切线斜率为 1。",
         "化简关键：x' = −a sin θ(1+2cos θ) = −a(sin θ + sin 2θ)，与 y' = a(cos θ + cos 2θ) 同时和差化积约去 cos(θ/2)。",
     ])
     return c
@@ -2444,7 +2454,7 @@ def gen_hw09_q02_12() -> SvgCanvas:
     c = SvgCanvas(
         1120, 650,
         "题 2(12)　被积函数 1/√|x² − 1| 在内部奇点 x = 1 处拆分反常积分",
-        "x = 1 左右两侧绝对值去法相反，原函数分别为 arcsin x 与 ln(x + √(x² − 1))，但两段面积都有限收敛",
+        "x = 1 左右两侧绝对值去法相反，原函数分别为 arcsin x 与 ln(x + √(x² − 1))，但两段面积都有限",
     )
     c.card(36, 120, 1048, 396, "奇点", "在 [0, 2] 上拆成 [0, 1) 与 (1, 2] 两段瑕积分")
     pb = PlotBox(c, 106, 198, 636, 294, -0.08, 2.15, -0.1, 4.4)
@@ -2589,7 +2599,7 @@ def gen_hw09_q05() -> SvgCanvas:
     c.text(rx + 18, 464, "• 拼合即得整段积分下界", size=19, weight="700", fill=OLIVE)
 
     c.footer_note(542, [
-        "读图：在图中红点（弦中点）始终高于金点（曲线中点 f(m)）；把所有对称对 t ∈ [0, h] 叠起来就是整块蓝色面积 ≥ 金色矩形面积。",
+        "读图：在图中红点（弦中点）不低于金点（曲线中点 f(m)）；把所有对称对 t ∈ [0, h] 叠起来就是整块蓝色面积 ≥ 金色矩形面积。",
         "注：若 f 可导，过中点的切线在曲线下方，该切线围成的梯形面积也恰好等于 f(m)(b−a)，给出同一几何直觉。",
     ])
     return c

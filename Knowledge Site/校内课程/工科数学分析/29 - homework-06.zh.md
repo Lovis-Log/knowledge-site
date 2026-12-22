@@ -2,7 +2,7 @@
 slug: "29-homework-06"
 title: "第 6 次作业（洛必达法则与中值定理）"
 summary: "第 6 次作业的原题与解析。"
-updatedAt: "2026-11-15"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "homework"
 displayNumber: "06"

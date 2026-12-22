@@ -2,7 +2,7 @@
 slug: "25-homework-02"
 title: "第 2 次作业（极限定义、夹逼与 e）"
 summary: "第 2 次作业的原题与解析。"
-updatedAt: "2026-11-15"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "homework"
 displayNumber: "02"
@@ -297,7 +297,7 @@ sources:
 >
 > ![e 的双侧单调夹逼与欧拉常数 xₙ 面积差几何图](/images/campus-mathematical-analysis/hw02-q03-e-bounds-euler-gamma.svg)
 >
-> *读图说明：左图展示 $a_n\nearrow e\swarrow b_n$，取对数立刻得到 (3) 的双侧不等式；右图把 $\sum\dfrac{1}{k}-\ln n$ 解释为阶梯矩形与曲线 $y=\dfrac{1}{t}$ 下方之间的金色曲边三角之和，随 $n$ 增大不断补全但始终有正下界。*
+> *读图说明：左图中 $a_n$ 从下方、$b_n$ 从上方趋近 $e$。右图从 $1$ 到 $n$ 的金色面积是 $\displaystyle\sum_{k=1}^{n-1}\dfrac1k-\ln n$，再加上 $\dfrac1n$ 才是 $x_n$。*
 >
 ---
 

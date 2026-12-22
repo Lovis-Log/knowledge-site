@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 710" width="1120" height="710" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img">
 <defs>
   <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1b2b45"/></marker>
   <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#24527a"/></marker>
@@ -9,7 +9,7 @@
   <marker id="arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#57534c"/></marker>
   <clipPath id="clip-1"><rect x="110" y="198" width="934" height="306" rx="0"/></clipPath>
 </defs>
-<rect x="0" y="0" width="1120" height="710" fill="#fbf9f5"/>
+<rect x="0" y="0" width="1120" height="680" fill="#fbf9f5"/>
 <text x="36" y="50" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#1b2b45" text-anchor="start">教材第 21(2) 题　反例 f(x) = −x²(2 + sin(1/x))：严格极大值但两侧均不单调</text>
 <text x="36" y="84" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21.5" font-weight="400" fill="#57534c" text-anchor="start">曲线被夹在两条开口向下的抛物线 −x² 与 −3x² 之间，在原点任意小邻域内无限次上下抖动</text>
 <line x1="36" y1="100" x2="1084" y2="100" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
@@ -75,11 +75,10 @@
 <text x="953.19" y="463.2" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#7d5a1e" text-anchor="middle">下包络 y = −3x²</text>
 <rect x="132.8" y="388.08" width="317.62" height="30.42" fill="#e4eaf2" rx="6" fill-opacity="0.93"/>
 <text x="291.61" y="408.8" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#24527a" text-anchor="middle">导数含 cos(1/x)，在 ±1 间无限变号</text>
-<rect x="36" y="542" width="1048" height="146" fill="#faf4e9" rx="14" stroke="#e0b878" stroke-width="2"/>
+<rect x="36" y="542" width="1048" height="116" fill="#faf4e9" rx="14" stroke="#e0b878" stroke-width="2"/>
 <rect x="52" y="556" width="76" height="34" fill="#f3ead9" rx="10"/>
 <text x="90" y="580" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">读图</text>
-<text x="146" y="581" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">读图：上包络 −x² 保证了所有 x ≠ 0 处都有 f(x) ≤ −x² &lt; 0 = f(0)，因此 0 货真价实是严格极大</text>
-<text x="146" y="611" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">值点。</text>
-<text x="146" y="641" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">但蓝线在两条包络之间来回反弹，靠近原点越震越密，所以根本找不到任何“左侧单增、右侧单减</text>
-<text x="146" y="671" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">”的小邻域。</text>
+<text x="146" y="581" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">上包络 −x² 保证了所有 x ≠ 0 处都有 f(x) ≤ −x² &lt; 0 = f(0)，因此 0 货真价实是严格极大值点。</text>
+<text x="146" y="611" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">但蓝线在两条包络之间来回反弹，靠近原点越震越密，</text>
+<text x="146" y="641" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">所以根本找不到任何“左侧单增、右侧单减”的小邻域。</text>
 </svg>

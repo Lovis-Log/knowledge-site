@@ -2,7 +2,7 @@
 slug: "30-homework-07"
 title: "第 7 次作业（泰勒公式与不等式证明）"
 summary: "第 7 次作业的原题与解析，以教师解答为主，保留不同思路的补充证明。"
-updatedAt: "2026-12-01"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "homework"
 displayNumber: "07"

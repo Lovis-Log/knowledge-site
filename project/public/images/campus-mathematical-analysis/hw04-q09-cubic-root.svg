@@ -84,6 +84,6 @@
 <rect x="36" y="522" width="1048" height="86" fill="#faf4e9" rx="14" stroke="#e0b878" stroke-width="2"/>
 <rect x="52" y="536" width="76" height="34" fill="#f3ead9" rx="10"/>
 <text x="90" y="560" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">读图</text>
-<text x="146" y="561" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">读图：黄色竖带 [−1, −1/2] 内曲线从 x 轴下方 (−1, −1) 连续升到上方 (−1/2, 3/8)，必有交点 ξ。</text>
+<text x="146" y="561" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">黄色竖带 [−1, −1/2] 内曲线从 x 轴下方 (−1, −1) 连续升到上方 (−1/2, 3/8)，必有交点 ξ。</text>
 <text x="146" y="591" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">由于全实轴上严格单调上升，曲线穿过 x 轴后不会回头，因此零点全局唯一。</text>
 </svg>

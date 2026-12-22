@@ -2,7 +2,7 @@
 slug: "28-homework-05"
 title: "第 5 次作业（导数、微分与相关变化率）"
 summary: "第 5 次作业的原题与解析。"
-updatedAt: "2026-11-15"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "homework"
 displayNumber: "05"
@@ -304,7 +304,7 @@ $$
 >
 > ![心脏线 r = a(1 + cos θ) 在 θ = π/2 处的切线 y = x + a 与特征点](/images/campus-mathematical-analysis/hw05-q05-cardioid-tangent.svg)
 >
-> *读图说明：注意 $(0,a)$ 在曲线向左上方攀升的过程中（最高点在 $\theta=\dfrac{\pi}{3}$ 处），因此切线斜率为正数 $k=1$；$\theta=\pi$ 为原点尖点，其余三处 $x'=0$ 对应竖直切线。*
+> *读图说明：当 $\theta$ 增大到 $\dfrac{\pi}{2}$ 时，曲线已经过最高点，正向左下方穿过 $(0,a)$。此处 $x^\prime=y^\prime=-a$，故切线斜率为 $1$；$\theta=\pi$ 为原点尖点，其余三处 $x'=0$ 对应竖直切线。*
 
 ---
 

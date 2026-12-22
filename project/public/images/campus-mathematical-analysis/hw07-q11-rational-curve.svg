@@ -98,6 +98,6 @@
 <rect x="36" y="572" width="1048" height="86" fill="#faf4e9" rx="14" stroke="#e0b878" stroke-width="2"/>
 <rect x="52" y="586" width="76" height="34" fill="#f3ead9" rx="10"/>
 <text x="90" y="610" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">读图</text>
-<text x="146" y="611" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">读图：注意极大值 −4 竟然小于极小值 0，因为两者被铅直渐近线 x = −1 隔在互不连通的两支上。</text>
+<text x="146" y="611" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">注意极大值 −4 竟然小于极小值 0，因为两者被铅直渐近线 x = −1 隔在互不连通的两支上。</text>
 <text x="146" y="641" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400" fill="#1b2b45" text-anchor="start">斜渐近线与曲线之差为 1/(x+1)：右支恒在 y = x−1 上方，左支恒在 y = x−1 下方，且无拐点。</text>
 </svg>
