@@ -2,7 +2,7 @@
 slug: "01-kinematics"
 title: "质点运动学"
 summary: "参考系、位矢、速度和加速度，以及圆周运动与相对运动。"
-updatedAt: "2026-11-19"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "course"
 displayNumber: "01"
@@ -355,7 +355,7 @@ $$
 
 ![例 1.4 的两幅图：左图 x=6+3t−3t² 从 t=0 的 6 m 升到 t=0.5 s 的 6.75 m 再回到 t=1 s 的 6 m，t=0.5 s 处 v=0；右图在 x 轴上标出 6 与 6.75 两处位置，往返路程 0.75+0.75，而位移为 0](/images/basic-physics/01-example-reversal.svg)
 
-*图：左图先找速度变号点 t=0.5 s；右图把位移（只看首末）与路程（两段往返相加）分开算，得到 Δx=0、s=1.5 m。*
+*图：沿左图读出 $t=0.5\,\mathrm s$ 时速度变号。右图两段路程各为 $0.75\,\mathrm m$，方向相反，所以位移为零，路程为 $1.5\,\mathrm m$。*
 
 ### 例 1.5 拉船靠岸（几何约束型运动学）
 

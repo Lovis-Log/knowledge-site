@@ -2,7 +2,7 @@
 slug: "homework-05"
 title: "第 5 次作业（刚体力学）"
 summary: "刚体力学的原题与解析。"
-updatedAt: "2026-11-19"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "homework"
 displayNumber: "05"
@@ -252,7 +252,7 @@ $$
 
 ![飞轮匀减速再反转两幅图：左图 ω–t 直线从 t=0 的 +10 rad/s 降到 t=2 s 的 0，再降到 t=4 s 的 −10 rad/s；0–2 s 绿色三角形面积 +10 rad，2–4 s 红色三角形面积 −10 rad；右图 θ–t 为开口向下抛物线，t=2 s 时最高 10 rad，t=4 s 回到 0](/images/basic-physics/hw05-flywheel-reversal.svg)
 
-*图：ω–t 图线与横轴所围有向面积就是角位移；正负面积相等，4 s 时 θ 回到零，而 ω=−10 rad/s 已反向，边缘线速度 v=ωr=−15 m/s。*
+*图：左图角速度曲线与横轴围出的正、负面积相等，故 $4\,\mathrm s$ 时角位移回到零。此时角速度为 $-10\,\mathrm{rad/s}$，飞轮已反向转动。*
 
 ### 题目 8 · 填空题 2
 
@@ -293,7 +293,7 @@ $$
 
 ![粗糙桌面上的旋转杆俯视图：均匀细棒长 L 绕左端 O 逆时针转动，标出距 O 为 r、宽 dr 的质元 dx；该质元速度为 rω 向上，所受摩擦力 df=μ dm g 向下；右栏列出摩擦力矩积分 M_f=μmgL÷2 与停止时间](/images/basic-physics/hw05-rod-table-friction.svg)
 
-*图：每个质元的摩擦力大小随 dm 分布，但力矩还乘力臂 r；从 0 到 L 积分得总力矩 μmgL÷2，再配 J=mL²÷3 得角减速度 3μg÷(2L)。*
+*图：在距轴 $r$ 处取一段质量为 $\mathrm dm$ 的杆，摩擦力矩大小为 $\mu gr\,\mathrm dm$。从轴端积到杆端，得到总力矩大小 $\dfrac{\mu mgL}{2}$。*
 
 ### 题目 9 · 填空题 3
 

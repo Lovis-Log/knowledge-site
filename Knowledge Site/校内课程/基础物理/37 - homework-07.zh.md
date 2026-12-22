@@ -2,7 +2,7 @@
 slug: "homework-07"
 title: "第 7 次作业（机械波）"
 summary: "机械波原题与教师解答。"
-updatedAt: "2026-12-18"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "homework"
 displayNumber: "07"
@@ -400,7 +400,7 @@ $$
 
 ![固定端反射驻波图：左端 x=0 为固定端波节 N；蓝线为某时刻波形，金色虚线为上下包络 ±2A sin(2πx÷λ)；节点 N 在 x=0、λ÷2、λ、3λ÷2、2λ，波腹 A 在 λ÷4、3λ÷4、5λ÷4、7λ÷4；右上方标出入射波向左、反射波向右且反射带 π 相移](/images/basic-physics/hw07-fixed-end-standing.svg)
 
-*图：固定端 x=0 始终为波节；从波节开始每隔 λ÷2 一个波节，相邻波节中间是波腹，波节与相邻波腹相距 λ÷4。*
+*图：从固定端 $x=0$ 起，每隔 $\dfrac\lambda2$ 有一个波节。波腹位于两相邻波节正中，距最近的波节 $\dfrac\lambda4$。*
 
 ### 题目 14 · 计算题 5
 

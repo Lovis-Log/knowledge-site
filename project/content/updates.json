@@ -1,5 +1,31 @@
 [
   {
+    "date": "2026-12-22",
+    "version": "1.15.0",
+    "features": [
+      {
+        "zh": "批注支持粘贴表格，预览保留空格和空行。编辑后可返回列表，也能一键收起全部批注。",
+        "en": "Paste tables into annotations and keep spaces and blank lines in previews. Return to the list after editing or collapse all annotations at once."
+      },
+      {
+        "zh": "从书库打开课程时先看课程目录，从作业返回时仍回到作业目录。捎信的发送按钮移到了右侧。",
+        "en": "Books open to course contents from the library. Returning from an assignment takes you back to homework. The Send button in the support dialog now sits on the right."
+      }
+    ],
+    "content": [
+      {
+        "title": "细化工科数学分析作业的推导，补充讲义与作业图解 / Expanded homework solutions and added diagrams to mathematical analysis",
+        "href": "/books/campus-mathematical-analysis/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "为基础物理讲义和作业补充图解 / Added diagrams to basic physics lessons and homework",
+        "href": "/books/campus-basic-physics/",
+        "kind": "更新 / Updated"
+      }
+    ]
+  },
+  {
     "date": "2026-12-21",
     "version": "1.14.6",
     "features": [],

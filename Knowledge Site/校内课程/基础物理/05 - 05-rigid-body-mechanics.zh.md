@@ -2,7 +2,7 @@
 slug: "05-rigid-body-mechanics"
 title: "刚体力学"
 summary: "刚体定轴转动、转动惯量、角动量与转动能量。"
-updatedAt: "2026-11-19"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "course"
 displayNumber: "05"
@@ -133,7 +133,7 @@ $$
 
 ![力矩与力臂图：转轴上 O 点通过位矢 r 指向力作用点 P，力 F 斜向左上与 r 成钝角 α；从 O 向 F 的作用线作垂线得力臂 r⊥=r sinα；F 在 P 点分解为切向分量 F_t=F sinα 与沿 r 的径向分量 F_r，只有 F_t 产生力矩](/images/basic-physics/05-torque-lever-arm.svg)
 
-*图：力臂是从轴 O 到力作用线的垂直距离，不是 OP 段本身；把 F 投影到切向后，只有 F sinα 乘 r 进入 M=rF sinα。*
+*图：从轴 $O$ 向力的作用线作垂线，垂线长为 $r\sin\alpha$。也可以沿切向分解力，两种方法都得到力矩大小 $rF\sin\alpha$。*
 
 ### 5.2.2 角动量与转动惯量
 
@@ -877,7 +877,7 @@ $$
 
 ![例 5.7 悬杆受子弹撞击图：杆长 l 竖直悬挂于 O，子弹在距 O 为 b=2l÷3 的 P 点水平射入，碰后杆绕 O 以角速度 ω 转动；右栏按 b<2l÷3、b=2l÷3、b>2l÷3 列出系统动量变化与轴对杆冲量方向](/images/basic-physics/05-center-of-percussion.svg)
 
-*图：碰撞瞬间对 O 轴角动量守恒，但系统总动量是否守恒取决于轴的水平冲量：b<2l÷3 时轴向左拉，b>2l÷3 时轴向右推，b=2l÷3 为打击中心。*
+*图：碰撞时对 $O$ 轴的角动量守恒。以子弹入射方向为正，比较右侧三行，撞击点距悬点 $b=\dfrac{2l}{3}$ 时，悬点的水平冲量恰为零。*
 
 解 (3)：嵌入前
 

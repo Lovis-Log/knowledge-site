@@ -2,7 +2,7 @@
 slug: "03-momentum-and-angular-momentum"
 title: "动量与角动量"
 summary: "冲量、动量与角动量守恒，以及质心运动。"
-updatedAt: "2026-11-19"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "course"
 displayNumber: "03"
@@ -315,7 +315,7 @@ $\dfrac{M_i}{M_f}$ 称**质量比**。要点：速度增量与质量比成**对�
 
 ![火箭喷气前后动量对比：喷气前质量 M、速度 v；喷出 dm 后火箭质量 M−dm、速度 v+dv，向后喷出的气体速度 v+dv−u；右栏展开动量守恒式得 M dv=u dm](/images/basic-physics/03-rocket-momentum.svg)
 
-*图：把火箭和喷出的气体一起取作系统，按正方向列前后动量；dm 是喷出的正质量，故火箭质量减少 dM=−dm，积分得到速度增量 u ln(Mᵢ÷M_f)。*
+*图：对照喷气前后的动量，喷出的气体质量 $\mathrm dm$ 为正，火箭质量变化为 $\mathrm dM=-\mathrm dm$。积分后得到增速 $u\ln\dfrac{M_i}{M_f}$。*
 
 **多级火箭**：设各级质量比 $N_1,N_2,N_3,\dots$，逐级点火、抛掉空壳：
 

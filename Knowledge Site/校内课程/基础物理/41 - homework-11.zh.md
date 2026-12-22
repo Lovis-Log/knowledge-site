@@ -2,7 +2,7 @@
 slug: "homework-11"
 title: "第 11 次作业（气体动理论）"
 summary: "14 道气体动理论原题与补充解答，涵盖速率分布、均分定理、碰撞频率与费米电子气。"
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "homework"
 displayNumber: "11"
@@ -312,7 +312,7 @@ sources: [{"kind": "article", "title": "11 气体动理论习题.pdf", "url": "h
 
 ![分子斜撞器壁示意图：器壁竖直，水平虚线为法线；分子以 45° 入射，速度 v 可分解为沿法线向右的 v cos45° 与沿切向向上的 v sin45°；弹性反射后切向分量不变、法向分量反向，反射速度 v′ 向左上；每个分子给器壁的冲量沿法线向右，大小 2mv cos45°](/images/basic-physics/hw11-molecule-wall.svg)
 
-*图：只有与器壁垂直的法向速度分量在碰撞中反向，切向分量不变；因此单个分子冲量是 2mv cos45°，不是 2mv。*
+*图：沿器壁法线看，碰撞前后法向速度分量反向，切向分量不变。单个分子给器壁的冲量大小为 $2mv\cos45^\circ$。*
 
 ### 题目 11 · 计算题 2
 
@@ -429,7 +429,7 @@ $$
 
 ![费米速率分布图：横轴 v 从 0 到大于 v_f，纵轴 f(v)=dN÷dv；0 到 v_f 区间 f(v)=4πA v² 为过原点开口向上抛物线，在 v_f 达峰值 3N÷v_f 后骤降为零，曲线下面积标为总电子数 N](/images/basic-physics/hw11-fermi-distribution.svg)
 
-*图：f(v) 是电子数按速率的分布，所以曲线下面积等于 N；由 4πA v_f³÷3=N 得 A=3N÷(4πv_f³)，再对 ½mv² 加权积分得平均动能 3mv_f²÷10。*
+*图：曲线下面积是电子总数 $N$，由此确定 $A=\dfrac{3N}{4\pi v_f^3}$。用每个速率对应的动能 $\dfrac12mv^2$ 加权，再除以 $N$，得到平均动能 $\dfrac{3mv_f^2}{10}$。*
 
 ### 题目 13 · 计算题 4
 

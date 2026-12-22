@@ -142,7 +142,6 @@ def arc_arrow(cx, cy, r, a1, a2, color=INK, sw=3.0, head=11, n=42):
     res = path(d, stroke=color, sw=sw)
     # arrow head at end, tangent direction
     a = math.radians(a2)
-    tx = -(a2 - a1) and (-math.sin(a) if a2 > a1 else math.sin(a))
     # derivative with respect to angle (ccw math -> svg): dx/dθ=-r sinθ, dy/dθ=-r cosθ
     sign = 1 if a2 > a1 else -1
     dx = -math.sin(a) * sign
@@ -532,7 +531,7 @@ def f_04_semicircle():
         b.append(T(620, yy + 94, res, 22, col, True))
         yy += 132
     b.append(T(606, 636, "三种力分别依赖 t、位置 r、速度 v；", 20, INK, True))
-    b.append(T(606, 664, "F₂ 可写成 −b/2·d(x²+y²)，与路径无关。", 20, MUTED))
+    b.append(T(606, 664, "F₂ 的元功为 −½b d(x²+y²)，与路径无关。", 20, MUTED))
     return doc2(
         "例 4.1：沿半圆路径，三种力各做多少功？",
         "质点以匀速率 v 从 (0,0) 沿上半圆顺时针到 (2R,0)；参数 x = R − R cosωt，y = R sinωt",
@@ -583,7 +582,7 @@ def f_04_spring():
     b.append(arrow(xc + 16, 270, xc - 78, 270, GOLD, 2.8, 11))
     b.append(T(xc + 24, 276, "μmg", 20, GOLD, True))
     b.append(T(66, 584, "启动条件 F > μ_s mg；滑动阶段摩擦恒为 μmg。", 20, INK, True))
-    b.append(T(66, 614, "越过最远点后速度反向，摩擦力随之反向。", 20, MUTED))
+    b.append(T(66, 614, "若物体反向滑动，摩擦力也随之反向。", 20, MUTED))
     n_left = len(b)
     def Y(f): return 392 - f * 1.95
     b.append(arrow(626, Y(0), 1054, Y(0), GRAY, 2.2, 10))
@@ -703,7 +702,7 @@ def f_05_percussion():
     b.append(T(ox + 18, oy + L + 8, "杆长 l", 21, INK, True))
     py = oy + 2 * L / 3
     b.append(circle(ox, py, 6, fill=RED, stroke=RED, sw=1))
-    b.append(T(ox + 20, py + 4, "P：b = 2l/3", 20, RED, True))
+    b.append(T(ox + 20, py + 4, "P：b = ⅔ l", 20, RED, True))
     b.append(arrow(58, py, ox - 14, py, RED, 3.4, 13))
     b.append(T(40, py - 16, "m, v₀", 20, RED, True))
     b.append(line(ox - 48, oy, ox - 48, py, GRAY, 1.6, dash="4 4"))
@@ -719,9 +718,9 @@ def f_05_percussion():
     b.append(T(68, 616, "但轴对杆的水平冲量不一定为零。", 20, MUTED))
     n1 = len(b)
     rows = [
-        ("b < 2l/3（撞击点偏上）", "Δp < 0", "轴对杆的冲量向左：轴要「拉住」杆", BLUE, BLUE_BG),
-        ("b = 2l/3（打击中心）", "Δp = 0", "悬点水平冲量为零，只有转动被激发", GREEN, GREEN_BG),
-        ("b > 2l/3（撞击点偏下）", "Δp > 0", "轴对杆的冲量向右：轴要「推」杆", RED, RED_BG),
+        ("b < ⅔ l（撞击点偏上）", "Δp < 0", "轴对杆的冲量向左：轴要「拉住」杆", BLUE, BLUE_BG),
+        ("b = ⅔ l（打击中心）", "Δp = 0", "悬点水平冲量为零，系统水平动量守恒", GREEN, GREEN_BG),
+        ("b > ⅔ l（撞击点偏下）", "Δp > 0", "轴对杆的冲量向右：轴要「推」杆", RED, RED_BG),
     ]
     yy = 224
     for title, val, note, col, bg in rows:
@@ -817,7 +816,7 @@ def f_06_phasor():
     # axes
     b.append(arrow(cx - R - 28, cy, cx + R + 48, cy, GRAY, 2.0, 10))
     b.append(arrow(cx, cy + R + 16, cx, cy - R - 28, GRAY, 2.0, 10))
-    b.append(circle(cx, cy, R, fill="white", stroke=LINE, sw=2))
+    b.append(circle(cx, cy, R, fill="none", stroke=LINE, sw=2))
     b.append(T(cx + R + 50, cy + 28, "x", 22, GRAY, True))
     b.append(T(cx + 14, cy - R - 24, "y", 22, GRAY, True))
     alpha = math.radians(52)
@@ -831,7 +830,7 @@ def f_06_phasor():
     b.append(T((cx + px) / 2, cy + 32, "x = A cos(ωt + φ)", 21, GREEN, True, "middle"))
     b.append(polyline(arc_pts(cx, cy, 62, 0, 52, 30), RED, 2.4))
     b.append(T(cx + 80, cy - 20, "α = ωt + φ", 21, RED, True))
-    b.append(arc_arrow(cx, cy, R + 26, 148, 118, RED, 2.8, 11))
+    b.append(arc_arrow(cx, cy, R + 26, 118, 148, RED, 2.8, 11))
     b.append(T(cx - 128, cy - R + 12, "ω", 24, RED, True))
     b.append(T(70, 222, "长度 = 振幅 A；夹角 = 相位 α", 20, INK, True))
     b.append(T(70, 630, "端点在 x 轴上的投影位置，就是简谐运动的位移 x。", 20, MUTED, True))
@@ -868,7 +867,7 @@ def f_06_phasor65():
     cx, cy, R = 300, 418, 176
     b.append(arrow(cx - R - 26, cy, cx + R + 48, cy, GRAY, 2.0, 10))
     b.append(arrow(cx, cy + R + 18, cx, cy - R - 28, GRAY, 2.0, 10))
-    b.append(circle(cx, cy, R, fill="white", stroke=LINE, sw=2))
+    b.append(circle(cx, cy, R, fill="none", stroke=LINE, sw=2))
     b.append(T(cx + R + 50, cy + 28, "x", 22, GRAY, True))
     b.append(T(cx + 14, cy - R - 24, "y", 22, GRAY, True))
     # initial vector at -45 deg
@@ -893,12 +892,12 @@ def f_06_phasor65():
     b.append(T(cx + 116, cy + 40, "π/4", 21, GREEN, True))
     b.append(polyline(arc_pts(cx, cy, 108, 0, 90, 36), RED, 3.0))
     b.append(arrow_head(cx, cy - 108, -1, 0, RED, 11))
-    b.append(T(cx + 74, cy - 102, "3π/4", 21, RED, True))
+    b.append(T(cx + 74, cy - 102, "π/2", 21, RED, True))
     # projection marker x0=0.3 when A=0.42 => 0.3/0.42*R = 126
     x0pix = cx + R * (0.3 / 0.42)
     b.append(circle(x0pix, cy, 5, fill=BLUE, stroke=BLUE, sw=1))
     b.append(T(70, 226, "A = 0.42 cm，ω = 10 rad/s；逆时针转动", 20, INK, True))
-    b.append(T(70, 634, "π/4 → 0.079 s；再转 3π/4，共 0.236 s 到平衡位置。", 19, MUTED, True))
+    b.append(T(70, 634, "先转 π/4，再转 π/2，共 0.236 s 到平衡位置。", 19, MUTED, True))
     n1 = len(b)
     steps = [
         ("① 初态", "φ₀ = −45°，x₀ = 0.3 cm > 0", "位于第四象限，向 +x 运动", BLUE, BLUE_BG),
@@ -1000,7 +999,7 @@ def f_07_waveenergy():
         b.append(line(xh, 292, xh, 526, col, 1.8, dash="5 4"))
         b.append(circle(xh, yh, 8, fill="white", stroke=col, sw=2.4))
         b.append(T(xh, 280, title, 21, col, True, "middle"))
-    b.append(T(68, 232, "实线为 y(x, t) 波形；体积元随波形一起运动", 19, INK, True))
+    b.append(T(68, 232, "波形向前传播，质点在平衡位置附近振动", 19, INK, True))
     b.append(T(70, 566, "红线：波峰处无形变、无速度 → 能量为零", 20, RED, True))
     b.append(T(70, 596, "绿线：平衡位置形变最大、速度最大 → 能量最大", 20, GREEN, True))
     b.append(T(70, 626, "与弹簧振子「动能最大时势能为零」正好不同！", 19, MUTED, True))
@@ -1030,7 +1029,7 @@ def f_07_waveenergy():
     b.append(T(606, 614, "注意：能量变化周期是 T/2（sin²），不是 T。", 20, RED, True))
     return svg_doc(
         "行波的能量：为什么动能和势能同相？",
-        "纵波体积元的势能来自形变 ∂y/∂x（不是位移 y），所以平衡位置处形变和速度同时最大",
+        "简谐行波中势能取决于形变，质点经过平衡位置时形变和速率都最大",
         720,
         "".join(b),
     )
@@ -1339,7 +1338,7 @@ def f_hw01_q5():
     b.append(rect(604, 506, 448, 62, BLUE_BG, BLUE_ST, 12))
     b.append(T(622, 532, "v风地 = v风人 + v人地", 22, BLUE, True))
     b.append(T(622, 556, "x：Wₓ − 4 = 0；第二次 Wₓ − 8 = W_y", 18, MUTED))
-    b.append(T(604, 612, "W = (4, −4)，|W| = 4√2 km/h，方向西北。", 21, INK, True))
+    b.append(T(604, 612, "W = (4, −4)，|W| = 4√2 km/h，来自西北。", 21, INK, True))
     b.append(T(604, 642, "两次观察共用同一个实际风速矢量 W。", 19, MUTED))
     return svg_doc(
         "相对风速：两次观察如何锁定同一个实际风矢量？",
@@ -1354,7 +1353,7 @@ def f_hw01_q5():
 @fig("hw01-projectile-P.svg")
 def f_hw01_q6():
     b = []
-    b.append(panel(36, 148, 510, 510, "P 点的重力分解", "1"))
+    b.append(panel(36, 148, 510, 510, "P 点的加速度分解", "1"))
     ox, oy = 100, 560
     def PX(u): return ox + 320 * u
     def PY(u): return oy - 900 * (u - u * u)
@@ -1394,7 +1393,7 @@ def f_hw01_q6():
     # right angle mark
     b.append(polyline([(px + 24 * ux, py + 24 * uy), (px + 24 * ux + 24 * nx, py + 24 * uy + 24 * ny), (px + 24 * nx, py + 24 * ny)], GRAY, 1.6))
     b.append(T(70, 226, "抛物线轨迹；P 点速度 v 与水平成 30°", 19, INK, True))
-    b.append(T(70, 626, "加速度只有重力 g，沿切向、法向分解即可。", 19, MUTED, True))
+    b.append(T(70, 626, "将重力加速度 g 分解到切向和法向。", 19, MUTED, True))
     n1 = len(b)
     b.append(rect(600, 216, 456, 104, RED_BG, "none", 12))
     b.append(T(622, 252, "只受重力：a = g 竖直向下", 23, RED, True))
@@ -1559,7 +1558,7 @@ def f_hw03_q3():
     b.append(circle(250, 286, 8, fill=RED, stroke=RED, sw=1.5))
     b.append(T(236, 276, "沙子", 20, RED, True, "end"))
     b.append(arrow(274, 300, 274, 402, RED, 3.0, 12))
-    b.append(T(288, 356, "v_y = √(2gh) = 4 m/s", 20, RED, True))
+    b.append(T(288, 356, "|v_y| = √(2gh) = 4 m/s", 20, RED, True))
     b.append(T(70, 226, "h = 0.8 m；落在带上后水平速度变为 3 m/s", 19, INK, True))
     b.append(T(72, 512, "竖直速度 4 m/s → 0；水平速度 0 → 3 m/s。", 20, MUTED, True))
     b.append(T(72, 542, "传送带对沙子的平均作用力提供这个速度变化。", 19, MUTED, True))
@@ -1578,8 +1577,8 @@ def f_hw03_q3():
     b.append(T(ox + 3 * sc + 12, oy + 4 * sc + 36, "Δv = (3, 4)", 21, BLUE, True))
     b.append(line(ox + 3 * sc, oy, ox + 3 * sc, oy + 4 * sc, GRAY, 1.6, dash="5 4"))
     b.append(line(ox, oy + 4 * sc, ox + 3 * sc, oy + 4 * sc, GRAY, 1.6, dash="5 4"))
-    b.append(polyline(arc_pts(ox + 3 * sc, oy + 4 * sc, 48, 90, 53, 24), BLUE, 2.2))
-    b.append(T(ox + 3 * sc + 14, oy + 4 * sc - 30, "α = 53°", 19, BLUE, True))
+    b.append(polyline(arc_pts(ox, oy + 4 * sc, 48, 0, math.degrees(math.atan2(4, 3)), 24), BLUE, 2.2))
+    b.append(T(ox + 3 * sc + 14, oy + 4 * sc - 14, "α = 53°", 19, BLUE, True))
     b.append(rect(600, 562, 456, 70, BLUE_BG, BLUE_ST, 12))
     b.append(T(620, 590, "平均作用力方向与 Δv 相同：右上方 53°", 21, BLUE, True))
     b.append(T(620, 618, "取向右、向上为正；忽略短暂碰撞中重力的冲量。", 18, MUTED))
@@ -1902,7 +1901,7 @@ def f_hw06_q3():
     b.append(rect(600, 350, 456, 110, BLUE_BG, BLUE_ST, 12))
     b.append(T(620, 386, "M = J d²θ ÷ dt²", 22, BLUE, True))
     b.append(T(620, 424, "d²θ ÷ dt² + (3g ÷ 2l) θ = 0", 22, BLUE, True))
-    b.append(T(604, 512, "T = 2π √(2l ÷ 3g)", 27, INK, True))
+    b.append(T(604, 512, "T = 2π √(2l ÷ (3g))", 27, INK, True))
     b.append(T(604, 560, "等效单摆摆长 = 2l ÷ 3，略大于 l ÷ 2。", 20, MUTED))
     b.append(T(604, 594, "质量分布越分散，转动惯量越大，周期越长。", 19, MUTED))
     b.append(T(604, 628, "轴过端点且光滑：轴力过 O，对 O 无力矩。", 19, MUTED))
@@ -1977,7 +1976,7 @@ def f_hw06_q15():
     b.append(panel(36, 148, 510, 510, "旋转矢量：反相的两个分振动", "1"))
     cx, cy, sc = 296, 420, 34
     R = 5 * sc
-    b.append(circle(cx, cy, R, fill="white", stroke=LINE, sw=2))
+    b.append(circle(cx, cy, R, fill="none", stroke=LINE, sw=2))
     b.append(arrow(cx - R - 34, cy, cx + R + 30, cy, GRAY, 1.8, 9))
     b.append(arrow(cx, cy + 62, cx, cy - R - 26, GRAY, 1.8, 9))
     a1 = math.radians(60)
@@ -2096,7 +2095,7 @@ def f_hw08_q5():
     b.append(T(xL + 92, 426, "重力排液", 20, GREEN, True))
     b.append(T(xL + 92, 460, "薄膜变薄", 20, GREEN, True))
     b.append(T(70, 226, "厚度 d 向下增大；楔角 θ 决定条纹疏密", 19, INK, True))
-    b.append(T(70, 604, "相邻条纹厚度差 λ ÷ 2n；间距 l = λ ÷ (2nθ)。", 19, INK, True))
+    b.append(T(70, 604, "相邻条纹厚度差 λ ÷ (2n)；间距 l = λ ÷ (2nθ)。", 19, INK, True))
     b.append(T(70, 634, "θ 减小 → 间距变大；膜变薄 → 同一条纹向下移。", 19, MUTED))
     n1 = len(b)
     b.append(panel(574, 148, 510, 510, "正视条纹：早期密、后期疏且下移", "2"))
@@ -2320,7 +2319,7 @@ def f_hw10_q2():
     n1 = len(b)
     b.append(panel(574, 148, 510, 510, "俯视透振方向：中间片至少转 45°", "2"))
     cx, cy, R = 834, 400, 120
-    b.append(circle(cx, cy, R, fill="white", stroke=LINE, sw=2))
+    b.append(circle(cx, cy, R, fill="none", stroke=LINE, sw=2))
     # axes P1 vertical 90, P3 horizontal 0, P2 45
     for ang, col, label, lr in [(90, BLUE, "P₁", 1.05), (0, BLUE, "P₃", 1.05), (45, RED, "P₂", 0.75)]:
         rad = math.radians(ang)
