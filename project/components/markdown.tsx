@@ -69,6 +69,28 @@ function rehypeDropHomeworkTopics() {
   return (tree: unknown) => dropHomeworkTopicComments(tree);
 }
 
+/**
+ * mdast-util-to-hast emits a newline text node after every `<br>` for readable
+ * HTML. Annotation paragraphs preserve spaces with `white-space: pre-wrap`,
+ * where that node would become a second line break. Drop it beside `<br>`.
+ */
+function rehypeTrimBreakNewlines() {
+  return (tree: unknown) => {
+    const walk = (node: unknown) => {
+      if (!node || typeof node !== "object") return;
+      const parent = node as { children?: unknown[] };
+      if (!Array.isArray(parent.children)) return;
+      parent.children = parent.children.filter((child, index, children) => {
+        const next = child as { type?: string; value?: string } | null;
+        const previous = children[index - 1] as { type?: string; tagName?: string } | undefined;
+        return !(next?.type === "text" && next.value === "\n" && previous?.type === "element" && previous.tagName === "br");
+      });
+      parent.children.forEach(walk);
+    };
+    walk(tree);
+  };
+}
+
 export function MathFormula({ tex, display = false }: { tex: string; display?: boolean }) {
   const name = display ? "katex-display" : "katex";
   const opening = `<span class="${name}">`;
@@ -199,7 +221,7 @@ export const AnnotationMarkdown = memo(function AnnotationMarkdown({ markdown }:
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm, remarkMath, remarkAnnotationFormat, remarkBreaks]}
-      rehypePlugins={[[rehypeHighlight, { detect: false, ignoreMissing: true }]]}
+      rehypePlugins={[rehypeTrimBreakNewlines, [rehypeHighlight, { detect: false, ignoreMissing: true }]]}
       components={annotationComponents}
     >
       {recoverUnfencedCode(markdown)}

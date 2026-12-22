@@ -1,6 +1,6 @@
 import { EditorState, StateEffect, StateField, type Range, type Transaction } from "@codemirror/state";
 import { Decoration, EditorView, WidgetType } from "@codemirror/view";
-import type { RootContent, Root } from "mdast";
+import type { RootContent, Root, PhrasingContent, Table, TableRow } from "mdast";
 import katex from "katex";
 import { mathEdgeRuns } from "@/lib/annotation-math";
 import { annotationFlags, formatClasses, parseAnnotation } from "@/lib/annotation-format";
@@ -47,6 +47,138 @@ class Formula extends WidgetType {
       view.focus();
     };
     return element;
+  }
+  ignoreEvent() { return false; }
+}
+
+function appendInline(parent: Node, children: readonly PhrasingContent[]) {
+  for (const child of children) {
+    switch (child.type) {
+      case "text":
+        parent.appendChild(document.createTextNode(child.value));
+        break;
+      case "break":
+        parent.appendChild(document.createElement("br"));
+        break;
+      case "inlineMath": {
+        const span = document.createElement("span");
+        span.className = "annotation-table-formula";
+        try {
+          span.innerHTML = katex.renderToString(child.value,
+            { displayMode: false, throwOnError: false, trust: false, strict: "ignore" });
+        } catch {
+          span.textContent = child.value;
+        }
+        parent.appendChild(span);
+        break;
+      }
+      case "strong": {
+        const strong = document.createElement("strong");
+        appendInline(strong, child.children);
+        parent.appendChild(strong);
+        break;
+      }
+      case "emphasis": {
+        const flags = annotationFlags(child as RootContent);
+        const element = document.createElement(flags ? "span" : "em");
+        if (flags) element.className = formatClasses(flags).join(" ");
+        appendInline(element, child.children);
+        parent.appendChild(element);
+        break;
+      }
+      case "inlineCode": {
+        const code = document.createElement("code");
+        code.textContent = child.value;
+        parent.appendChild(code);
+        break;
+      }
+      case "delete": {
+        const element = document.createElement("del");
+        appendInline(element, child.children);
+        parent.appendChild(element);
+        break;
+      }
+      case "link": {
+        const element = document.createElement("span");
+        element.className = "annotation-link";
+        appendInline(element, child.children);
+        parent.appendChild(element);
+        break;
+      }
+      case "image": {
+        const element = document.createElement("span");
+        element.className = "annotation-md-image";
+        element.textContent = child.alt?.trim() || "Image";
+        parent.appendChild(element);
+        break;
+      }
+      case "html":
+        parent.appendChild(document.createTextNode(child.value));
+        break;
+      default:
+        if ("children" in child) appendInline(parent, child.children as PhrasingContent[]);
+        else if ("value" in child && typeof child.value === "string")
+          parent.appendChild(document.createTextNode(child.value));
+    }
+  }
+}
+
+function tableRowElement(row: TableRow, tag: "th" | "td", align: readonly (string | null | undefined)[]) {
+  const tr = document.createElement("tr");
+  row.children.forEach((cell, index) => {
+    const element = document.createElement(tag);
+    const position = align[index];
+    if (position === "left" || position === "center" || position === "right")
+      element.style.textAlign = position;
+    const offset = cell.position?.start.offset;
+    if (offset != null) element.dataset.annotationPos = String(offset);
+    appendInline(element, cell.children);
+    tr.appendChild(element);
+  });
+  return tr;
+}
+
+/**
+ * A Markdown table rendered while the caret is outside it. Clicking a cell
+ * reveals the source at that cell so the table stays editable as Markdown.
+ */
+class TableWidget extends WidgetType {
+  constructor(readonly node: Table, readonly start: number, readonly end: number, readonly source: string) {
+    super();
+  }
+  eq(other: TableWidget) {
+    return other.source === this.source && other.start === this.start && other.end === this.end;
+  }
+  toDOM(view: EditorView) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "table-wrap annotation-table-widget";
+    wrapper.contentEditable = "false";
+    const table = document.createElement("table");
+    const align = this.node.align ?? [];
+    const [header, ...body] = this.node.children;
+    if (header) {
+      const thead = document.createElement("thead");
+      thead.appendChild(tableRowElement(header, "th", align));
+      table.appendChild(thead);
+    }
+    if (body.length) {
+      const tbody = document.createElement("tbody");
+      for (const row of body) tbody.appendChild(tableRowElement(row, "td", align));
+      table.appendChild(tbody);
+    }
+    wrapper.appendChild(table);
+    wrapper.addEventListener("click", (event) => {
+      const selection = view.state.selection.main;
+      if (!selection.empty || event.shiftKey || event.button !== 0) return;
+      const cell = (event.target as Element | null)?.closest<HTMLElement>("[data-annotation-pos]");
+      const offset = Number(cell?.dataset.annotationPos);
+      const pos = Number.isFinite(offset) ? Math.min(Math.max(offset, this.start), this.end) : this.start;
+      event.preventDefault();
+      event.stopPropagation();
+      view.focus();
+      view.dispatch({ selection: { anchor: pos } });
+    });
+    return wrapper;
   }
   ignoreEvent() { return false; }
 }
@@ -123,6 +255,19 @@ function render(state: EditorState, tree: Root, focused: boolean, editing?: numb
             !(from === to && from >= row.from && from <= row.to)) hide(row.from, row.to);
         }
         return;
+      }
+      case "table": {
+        const first = doc.lineAt(a), last = doc.lineAt(b);
+        const fullLines = a === first.from && b === last.to;
+        const editingSource = focused && from < b && to > a;
+        if (fullLines && !editingSource) {
+          const widget = new TableWidget(node, a, b, doc.sliceString(a, b));
+          parts.push(Decoration.replace({ widget, block: true }).range(a, b));
+          return;
+        }
+        for (let number = first.number; number <= last.number; number++)
+          line(doc.line(number).from, "annotation-table-source");
+        break;
       }
       case "link":
       case "strong":

@@ -12,15 +12,35 @@ export function formatClasses(flags: string) {
   return formats.filter((name) => flags.includes(name[0])).map((name) => "annotation-" + name);
 }
 
+// GFM table cells escape array column-spec pipes as `\|`; restore them inside
+// math before KaTeX parses the column specification.
+const arrayMathSpec = /(\\begin\{(?:array|tabular)\}(?:\[[^\]]*\])?\s*\{)([^}]*)(\})/g;
+function restoreArrayPipes(value: string) {
+  return value.includes("\\|")
+    ? value.replace(arrayMathSpec, (_match, open: string, spec: string, close: string) =>
+      open + spec.replace(/\\\|/g, "|") + close)
+    : value;
+}
+
 // Recognize only paired, attribute-free annotation markers. Never enable raw HTML.
+// A bare <br> is the one inline HTML token pasted table cells need; treat it
+// as Markdown's own break node instead of allowing arbitrary HTML through.
 export function remarkAnnotationFormat() {
   function visit(node: Root | RootContent) {
+    if (node.type === "inlineMath" || node.type === "math") {
+      node.value = restoreArrayPipes(node.value);
+      return;
+    }
     if (!("children" in node)) return;
     const children: RootContent[] = node.children;
     const stack: { start: number; flags: string }[] = [];
     for (let i = 0; i < children.length; i++) {
       const child = children[i];
       if (child.type !== "html") { visit(child); continue; }
+      if (/^<br\s*\/?>$/i.test(child.value)) {
+        children[i] = { type: "break", position: child.position } as RootContent;
+        continue;
+      }
       const match = /^<(\/?)lm-([lbr]{1,3})>$/.exec(child.value);
       if (!match) continue;
       const flags = match[2];

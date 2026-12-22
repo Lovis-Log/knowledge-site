@@ -101,3 +101,17 @@ test("typing across a formula boundary keeps both delimiters of the remaining ma
     assert.equal(state.update({ ...state.replaceSelection("新"), userEvent: "input.type" }).newDoc.toString(), expected);
   }
 });
+
+test("formatting a run inside a Markdown table cell keeps the table structure", () => {
+  const source = "| 项目 | 说明 |\n| --- | --- |\n| 重点 | 保留 |";
+  const start = source.indexOf("重点");
+  const bold = toggle(source, "bold", start, start + 2);
+  assert.equal(bold, "| 项目 | 说明 |\n| --- | --- |\n| <lm-b>重点</lm-b> | 保留 |");
+  const tree = parseAnnotation(bold);
+  assert.ok(tree.children.some((node) => node.type === "table"));
+  const json = JSON.stringify(tree);
+  assert.ok(json.includes("annotation-bold"));
+  assert.ok(json.includes('"type":"tableCell"'));
+  const again = bold.indexOf("重点");
+  assert.equal(toggle(bold, "bold", again, again + 2), source);
+});

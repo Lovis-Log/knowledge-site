@@ -26,7 +26,8 @@ function normalizeNewlines(value: string) {
 }
 
 function collapseWhitespace(value: string) {
-  return value.replace(/\s+/g, " ");
+  // HTML collapses ASCII whitespace but keeps non-breaking spaces intact.
+  return value.replace(/[ \t\n\r\f\v]+/g, " ");
 }
 
 function longestRun(value: string) {
@@ -75,9 +76,10 @@ export function annotationPaste(plain: string, html: string): string {
 
 /* ------------------------------------------------------------------ blocks */
 
-function block(value: string) {
+function block(value: string, cell = false) {
   const content = value.trim();
-  return content ? `\n\n${content}\n\n` : "";
+  if (!content) return "";
+  return cell ? content : `\n\n${content}\n\n`;
 }
 
 function indent(value: string, size: number) {
@@ -101,27 +103,189 @@ function codeLanguage(pre: Element, code: Element | null) {
   return "";
 }
 
-function renderCode(pre: Element) {
+/* ----------------------------------------------------------------- tables */
+
+/** Escape literal pipes so GFM does not read them as cell boundaries. */
+function escapeTextPipes(value: string) {
+  // An odd backslash run before a pipe would otherwise split the cell.
+  return value.replace(/(\\*)\|/g, (_, slashes: string) => "\\".repeat(slashes.length * 2 + 1) + "|");
+}
+
+function escapeCodePipes(source: string) {
+  return source.replace(/\|/g, "\\|");
+}
+
+function hasOddPipeEscape(source: string) {
+  let slashes = 0;
+  for (const char of source) {
+    if (char === "\\") { slashes++; continue; }
+    if (char === "|" && slashes % 2 === 1) return true;
+    slashes = 0;
+  }
+  return false;
+}
+
+function renderCellCode(source: string) {
+  if (!source) return "";
+  if (!hasOddPipeEscape(source)) return inlineCodeSource(escapeCodePipes(source));
+  // A pipe after an odd backslash run cannot carry the extra escape. Keep
+  // those pipes as escaped text between the code spans instead.
+  let result = "";
+  let start = 0;
+  let slashes = 0;
+  for (let index = 0; index < source.length; index++) {
+    const char = source[index];
+    if (char === "\\") { slashes++; continue; }
+    if (char === "|" && slashes % 2 === 1) {
+      result += inlineCodeSource(escapeCodePipes(source.slice(start, index))) + "\\|";
+      start = index + 1;
+    }
+    slashes = 0;
+  }
+  return result + inlineCodeSource(escapeCodePipes(source.slice(start)));
+}
+
+/**
+ * GFM splits table rows at every pipe, even inside `$...$`. Keep TeX's meaning:
+ * `\|` is the double-bar command and a bare `|` is `\vert`. Array column specs
+ * are the one place where TeX needs a literal pipe, so those are escaped for
+ * GFM and restored while parsing the math node.
+ */
+const arraySpecPattern = /\\begin\{(?:array|tabular)\}(?:\[[^\]]*\])?\s*\{[^}]*\}/g;
+
+function cellMathPipes(tex: string) {
+  let result = "";
+  for (let index = 0; index < tex.length; index++) {
+    const char = tex[index];
+    if (char !== "|") { result += char; continue; }
+    let slashes = 0;
+    for (let cursor = result.length - 1; cursor >= 0 && result[cursor] === "\\"; cursor--) slashes++;
+    result = slashes % 2 ? result.slice(0, -1) + "\\Vert" : result + "\\vert";
+    if (/[A-Za-z]/.test(tex[index + 1] ?? "")) result += " ";
+  }
+  return result;
+}
+
+function cellMath(tex: string) {
+  let result = "";
+  let last = 0;
+  for (const match of tex.matchAll(arraySpecPattern)) {
+    const start = match.index ?? 0;
+    result += cellMathPipes(tex.slice(last, start));
+    const full = match[0];
+    const open = full.lastIndexOf("{");
+    result += full.slice(0, open + 1) + full.slice(open + 1).replace(/\\?\|/g, "\\|");
+    last = start + full.length;
+  }
+  result += cellMathPipes(tex.slice(last));
+  return result;
+}
+
+type CellValue = { text: string; align: "" | "left" | "center" | "right" };
+
+const cellBlockTags = new Set(["p", "div", "section", "article", "header", "footer", "figure",
+  "figcaption", "aside", "nav", "dl", "dt", "dd", "details", "summary", "address", "form",
+  "fieldset", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "ul", "ol", "pre"]);
+
+/** Flatten a table cell to one line while keeping its inline Markdown. */
+function serializeCellContainer(element: Element): string {
+  const parts: string[] = [];
+  let inline = "";
+  const flush = () => {
+    const content = inline.replace(/[ \t\n\r\f\v]+/g, " ").trim();
+    if (content) parts.push(content);
+    inline = "";
+  };
+  for (const child of Array.from(element.childNodes)) {
+    if (child.nodeType === 1 && cellBlockTags.has((child as Element).tagName.toLowerCase())) {
+      flush();
+      const value = serializeNode(child, true).trim();
+      if (value) parts.push(value);
+      continue;
+    }
+    inline += serializeNode(child, true);
+  }
+  flush();
+  return parts.join("<br>");
+}
+
+function cellAlign(element: Element): CellValue["align"] {
+  const raw = (element.getAttribute("align") ??
+    /text-align\s*:\s*(left|center|right)/i.exec(element.getAttribute("style") ?? "")?.[1] ?? "").toLowerCase();
+  return raw === "left" || raw === "center" || raw === "right" ? raw : "";
+}
+
+function tableRows(table: Element) {
+  const rows: Element[] = [];
+  const visit = (parent: Element) => {
+    for (const child of Array.from(parent.children)) {
+      const tag = child.tagName.toLowerCase();
+      if (tag === "tr") rows.push(child);
+      else if (tag === "thead" || tag === "tbody" || tag === "tfoot") visit(child);
+    }
+  };
+  visit(table);
+  return rows;
+}
+
+function renderTable(element: Element, cell = false) {
+  const grid: CellValue[][] = [];
+  for (const row of tableRows(element)) {
+    const values: CellValue[] = [];
+    for (const child of Array.from(row.children)) {
+      const tag = child.tagName.toLowerCase();
+      if (tag !== "td" && tag !== "th") continue;
+      values.push({ text: serializeCellContainer(child).replace(/\n+/g, "<br>").trim(), align: cellAlign(child) });
+      const colspan = Math.min(50, Math.max(1, Number.parseInt(child.getAttribute("colspan") ?? "1", 10) || 1));
+      for (let extra = 1; extra < colspan; extra++) values.push({ text: "", align: "" });
+    }
+    if (values.length) grid.push(values);
+  }
+  if (!grid.length) return "";
+  if (cell) return grid.map((row) => row.map((item) => item.text).join(" / ")).join("<br>");
+
+  const columns = Math.max(...grid.map((row) => row.length));
+  for (const row of grid) while (row.length < columns) row.push({ text: "", align: "" });
+  const header = grid[0];
+  const line = (row: CellValue[]) => `| ${row.map((item) => item.text).join(" | ")} |`;
+  const aligns = header.map((item, index) => item.align || grid.find((row) => row[index]?.align)?.[index].align || "");
+  const separator = `| ${aligns.map((align) => align === "center" ? ":---:"
+    : align === "right" ? "---:" : align === "left" ? ":---" : "---").join(" | ")} |`;
+  return [line(header), separator, ...grid.slice(1).map(line)].join("\n");
+}
+
+function renderCode(pre: Element, cell = false) {
   const code = pre.querySelector("code");
   const source = normalizeNewlines((code ?? pre).textContent ?? "").replace(/^\n+/, "").replace(/\n+$/, "");
   if (!source.trim()) return "";
+  if (cell) return source.split("\n").map((line) => line.trim() ? renderCellCode(line.trim()) : "").join("<br>");
   const fence = "`".repeat(Math.max(3, longestRun(source) + 1));
   return `${fence}${codeLanguage(pre, code)}\n${source}\n${fence}`;
 }
 
-function renderInlineCode(element: Element) {
-  const source = normalizeNewlines(element.textContent ?? "");
+function inlineCodeSource(source: string) {
   if (!source) return "";
   const fence = "`".repeat(Math.max(1, longestRun(source) + 1));
   const padded = source.startsWith("`") || source.endsWith("`") || source.startsWith(" ") || source.endsWith(" ");
   return padded ? `${fence} ${source} ${fence}` : `${fence}${source}${fence}`;
 }
 
-function renderList(element: Element) {
+function renderInlineCode(element: Element, cell = false) {
+  let source = normalizeNewlines(element.textContent ?? "");
+  if (cell) return renderCellCode(source.replace(/\s*\n\s*/g, " "));
+  return inlineCodeSource(source);
+}
+
+function renderList(element: Element, cell = false) {
   const ordered = element.tagName.toLowerCase() === "ol";
   const start = ordered ? Math.max(1, Number.parseInt(element.getAttribute("start") ?? "1", 10) || 1) : 1;
   const items = Array.from(element.children).filter((child) => child.tagName.toLowerCase() === "li");
-  if (!items.length) return serializeChildren(element).trim();
+  if (!items.length) return serializeChildren(element, cell).trim();
+  if (cell) return items.map((item, index) => {
+    const marker = ordered ? `${start + index}. ` : "- ";
+    const body = serializeCellContainer(item);
+    return body ? marker + body : "";
+  }).filter(Boolean).join("<br>");
   return items.map((item, index) => {
     const marker = ordered ? `${start + index}. ` : "- ";
     let body = "";
@@ -134,7 +298,7 @@ function renderList(element: Element) {
           continue;
         }
       }
-      body += serializeNode(child);
+      body += serializeNode(child, cell);
     }
     return marker + body.trim().replace(/\n{2,}/g, "\n") + nested;
   }).join("\n");
@@ -282,7 +446,7 @@ function mathML(element: Element): string {
  * the annotation once and skip both layers, so no character is duplicated.
  * Without a source the visual layer is rebuilt, then flattened if unsure.
  */
-function renderMath(element: Element) {
+function renderMath(element: Element, cell = false) {
   let math: Element | null = ["math", "m:omath"].includes(element.tagName.toLowerCase()) ? element : element.querySelector("math");
   const embedded = element.getAttribute("data-mathml");
   if (!math && embedded) {
@@ -292,19 +456,24 @@ function renderMath(element: Element) {
   }
   const tex = mathSource(element) || (math ? mathML(math) : "");
   const display = isDisplayMath(element);
-  if (tex) return display ? block(`$$\n${tex}\n$$`) : `$${tex}$`;
+  if (tex) {
+    if (cell) return `$${cellMath(tex)}$`;
+    return display ? block(`$$\n${tex}\n$$`) : `$${tex}$`;
+  }
   const visual = element.classList.contains("katex-html")
     ? element : element.querySelector(".katex-html");
   if (visual) {
     const state: Rebuild = { text: "", structured: false };
     state.text = visualText(visual, state);
     if (state.text) {
+      if (cell) return state.structured ? `$${cellMath(state.text)}$` : escapeTextPipes(state.text);
       if (state.structured) return display ? block(`$$\n${state.text}\n$$`) : `$${state.text}$`;
       return display ? block(state.text) : state.text;
     }
   }
   const mathml = element.tagName.toLowerCase() === "math" ? element : element.querySelector("math, .katex-mathml");
   const fallback = collapseWhitespace((mathml ?? element).textContent ?? "").trim();
+  if (cell) return escapeTextPipes(fallback);
   return display ? block(fallback) : fallback;
 }
 
@@ -383,14 +552,17 @@ function convertDelimiters(text: string) {
 
 /* --------------------------------------------------------------- serialize */
 
-function serializeChildren(parent: Node) {
+function serializeChildren(parent: Node, cell = false) {
   let result = "";
-  for (const child of Array.from(parent.childNodes)) result += serializeNode(child);
+  for (const child of Array.from(parent.childNodes)) result += serializeNode(child, cell);
   return result;
 }
 
-function serializeNode(node: Node): string {
-  if (node.nodeType === 3) return collapseWhitespace(node.nodeValue ?? "");
+function serializeNode(node: Node, cell = false): string {
+  if (node.nodeType === 3) {
+    const text = collapseWhitespace(node.nodeValue ?? "");
+    return cell ? escapeTextPipes(text) : text;
+  }
   if (node.nodeType !== 1) return "";
   const element = node as Element;
   const tag = element.tagName.toLowerCase();
@@ -399,52 +571,67 @@ function serializeNode(node: Node): string {
   // The visual KaTeX layer duplicates the MathML text; the `.katex` unit
   // above already handled it. A lone layer with no wrapper is kept once.
   if (element.classList.contains("katex-html") && element.closest(".katex")) return "";
-  if (isMathUnit(element)) return renderMath(element);
+  if (isMathUnit(element)) return renderMath(element, cell);
 
   switch (tag) {
-    case "br": return "\n";
+    case "br": return cell ? "<br>" : "\n";
     case "sup":
     case "sub": {
       const value = element.textContent?.trim();
-      return value ? "$" + scripted(tag === "sup" ? "^" : "_", value) + "$" : "";
+      if (!value) return "";
+      const script = scripted(tag === "sup" ? "^" : "_", value);
+      return cell ? `$${cellMath(script)}$` : "$" + script + "$";
     }
     case "a": {
-      const label = serializeChildren(element);
+      const label = serializeChildren(element, cell);
       const href = element.getAttribute("href");
       return href && /^https?:\/\/[^<>\s]+$/i.test(href) && label && label !== href
-        ? `[${label}](<${href}>)` : label;
+        ? `[${label}](<${cell ? href.replace(/\|/g, "%7C") : href}>)` : label;
     }
-    case "pre": return block(renderCode(element));
-    case "code": return renderInlineCode(element);
+    case "pre": return block(renderCode(element, cell), cell);
+    case "code": return renderInlineCode(element, cell);
     case "strong":
-    case "b": return wrap("**", serializeChildren(element));
+    case "b": return wrap("**", serializeChildren(element, cell));
     case "em":
-    case "i": return wrap("*", serializeChildren(element));
+    case "i": return wrap("*", serializeChildren(element, cell));
     case "del":
-    case "s": return wrap("~~", serializeChildren(element));
-    case "p": return block(serializeChildren(element).trim());
+    case "s": return wrap("~~", serializeChildren(element, cell));
+    case "p": return cell ? serializeChildren(element, true).trim() : block(serializeChildren(element).trim());
     case "blockquote": {
+      if (cell) return serializeChildren(element, true).trim();
       const quote = serializeChildren(element).trim().split("\n").map((line) => `> ${line}`.trimEnd());
       return block(quote.join("\n"));
     }
     case "ul":
-    case "ol": return block(renderList(element));
-    case "li": return serializeChildren(element);
+    case "ol": return block(renderList(element, cell), cell);
+    case "li": return cell ? serializeCellContainer(element) : serializeChildren(element);
     case "h1":
     case "h2":
     case "h3":
     case "h4":
     case "h5":
-    case "h6": return block(`${"#".repeat(Number(tag[1]))} ${serializeChildren(element).trim()}`);
-    case "hr": return block("---");
-    case "img": return element.getAttribute("alt") ?? "";
-    case "tr": return `\n${serializeChildren(element)}\n`;
-    case "td":
-    case "th": return `${serializeChildren(element).trim()} `;
+    case "h6": {
+      const content = serializeChildren(element, cell).trim();
+      return cell ? content : block(`${"#".repeat(Number(tag[1]))} ${content}`);
+    }
+    case "hr": return cell ? "" : block("---");
+    case "img": {
+      const alt = element.getAttribute("alt") ?? "";
+      return cell ? escapeTextPipes(alt) : alt;
+    }
+    case "table": {
+      const caption = Array.from(element.children)
+        .find((child) => child.tagName.toLowerCase() === "caption");
+      const table = renderTable(element, cell);
+      if (!table) return "";
+      if (cell) return table;
+      const title = caption ? serializeCellContainer(caption).replace(/\n+/g, " ").trim() : "";
+      return block(`${title ? `${title}\n\n` : ""}${table}`);
+    }
     default: break;
   }
-  if (blockTags.has(tag)) return block(serializeChildren(element).trim());
-  return serializeChildren(element);
+  if (blockTags.has(tag)) return block(serializeChildren(element, cell).trim(), cell);
+  return serializeChildren(element, cell);
 }
 
 /* ------------------------------------------------------------------- clean */

@@ -3,8 +3,11 @@ import assert from "node:assert/strict";
 import { Window } from "happy-dom";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
+import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
+import { renderToString as renderKatex } from "katex";
 import { annotationPaste } from "../../lib/annotation-paste";
+import { parseAnnotation } from "../../lib/annotation-format";
 
 const window = new Window();
 Object.defineProperty(globalThis, "document", { configurable: true, value: window.document });
@@ -12,9 +15,8 @@ test.after(() => { Reflect.deleteProperty(globalThis, "document"); void window.c
 
 type Node = { type: string; value?: string; children?: Node[] };
 
-function parse(markdown: string): Node {
-  return unified().use(remarkParse).use(remarkMath).parse(markdown) as unknown as Node;
-}
+const parse = (markdown: string): Node =>
+  unified().use(remarkParse).use(remarkGfm).use(remarkMath).parse(markdown) as unknown as Node;
 
 function walk(node: Node, type: string): Node[] {
   const found: Node[] = [];
@@ -179,4 +181,87 @@ test("scripts, event handlers and images never become markup", () => {
   assert.match(markdown, /安全/);
   assert.match(markdown, /```\n<div>\n```/);
   assert.doesNotMatch(markdown, /<script|onerror|<img|<p>/i);
+});
+
+test("HTML tables become GFM tables with header, body rows and formatting", () => {
+  const html = "<table><caption>价格表</caption><thead><tr><th>项目</th><th>值</th></tr></thead>"
+    + `<tbody><tr><td><strong>苹果</strong></td><td>${katex("E=mc^2", "E=mc2")}</td></tr>`
+    + "<tr><td><code>a || b</code></td><td>第二行</td></tr></tbody></table>";
+  const markdown = annotationPaste("价格表\n项目 值\n苹果 E=mc^2E=mc2\na || b 第二行", html);
+
+  assert.match(markdown, /^价格表$/m);
+  assert.match(markdown, /^\| 项目 \| 值 \|$/m);
+  assert.match(markdown, /^\| --- \| --- \|$/m);
+  assert.match(markdown, /^\| \*\*苹果\*\* \| \$E=mc\^2\$ \|$/m);
+  assert.match(markdown, /^\| `a \\\|\\\| b` \| 第二行 \|$/m);
+  assert.doesNotMatch(markdown, /<table|<thead|<tr|<td/i);
+
+  const table = walk(parse(markdown), "table")[0]!;
+  assert.equal(walk(table, "tableRow").length, 3);
+  assert.equal(walk(table, "tableCell").length, 6);
+  assert.equal(walk(table, "inlineMath")[0]?.value, "E=mc^2");
+  assert.equal(walk(table, "inlineCode")[0]?.value, "a || b");
+});
+
+test("table cells keep formulas, pipes, spaces and empty cells aligned", () => {
+  const html = "<table><thead><tr><th>表达式</th><th>说明</th><th>代码</th><th>备注</th></tr></thead><tbody>"
+    + `<tr><td>${katex("|x|", "∣x∣")}</td><td>a | b</td><td><code>x || y</code></td><td> </td></tr>`
+    + `<tr><td>${katex("\\|v\\|", "‖v‖")}</td><td>&nbsp;</td><td></td><td>末尾</td></tr>`
+    + "</tbody></table>";
+  const markdown = annotationPaste("表达式 说明 代码 备注\n|x| a | b x || y\n‖v‖ 末尾", html);
+
+  assert.match(markdown, /^\| 表达式 \| 说明 \| 代码 \| 备注 \|$/m);
+  assert.match(markdown, /^\| --- \| --- \| --- \| --- \|$/m);
+  const tree = parse(markdown);
+  const rows = walk(tree, "tableRow");
+  assert.equal(rows.length, 3);
+  for (const row of rows) assert.equal(walk(row, "tableCell").length, 4);
+  const body = rows.slice(1);
+  const first = body[0]!.children!;
+  assert.equal(first[0]!.children![0]?.type, "inlineMath");
+  assert.equal(first[0]!.children![0]?.value, "\\vert x\\vert");
+  assert.doesNotThrow(() => renderKatex(first[0]!.children![0]!.value!));
+  assert.equal(first[1]!.children!.map((node) => node.value).join(""), "a | b");
+  assert.equal(first[2]!.children![0]?.type, "inlineCode");
+  assert.equal(first[2]!.children![0]?.value, "x || y");
+  assert.equal(first[3]!.children!.length, 0);
+  const second = body[1]!.children!;
+  assert.equal(second[0]!.children![0]?.value, "\\Vert v\\Vert");
+  assert.doesNotThrow(() => renderKatex(second[0]!.children![0]!.value!));
+  assert.equal(second[1]!.children!.length, 0);
+  assert.equal(second[2]!.children!.length, 0);
+  assert.equal(second[3]!.children!.map((node) => node.value).join(""), "末尾");
+});
+
+test("a headerless table uses its first row and keeps br and safe text in cells", () => {
+  const html = "<table><tbody>"
+    + "<tr><td>名称</td><td>说明</td></tr>"
+    + "<tr><td><p>第一行</p><p>第二行</p></td>"
+    + "<td><br>x<script>alert(1)</script><img src=x onerror=alert(2)></td></tr>"
+    + "</tbody></table>";
+  const markdown = annotationPaste("名称 说明\n第一行 第二行 x", html);
+
+  assert.equal(markdown, "| 名称 | 说明 |\n| --- | --- |\n| 第一行<br>第二行 | <br>x |");
+  assert.doesNotMatch(markdown, /<script|onerror|<img|onclick/i);
+  const cells = walk(parse(markdown), "tableCell");
+  assert.equal(cells.length, 4);
+});
+
+test("HTML table column alignment becomes a GFM alignment row", () => {
+  const html = "<table><tr><th align=\"left\">左</th><th align=\"center\">中</th><th style=\"text-align:right\">右</th></tr>"
+    + "<tr><td>1</td><td>2</td><td>3</td></tr></table>";
+  assert.equal(annotationPaste("左 中 右 1 2 3", html), "| 左 | 中 | 右 |\n| :--- | :---: | ---: |\n| 1 | 2 | 3 |");
+});
+
+test("array column pipes inside a table formula keep one cell and stay valid TeX", () => {
+  const tex = "\\begin{array}{c|c} a & b \\end{array}";
+  const html = `<table><tr><th>矩阵</th><th>说明</th></tr><tr><td>${katex(tex, "a b")}</td><td>ok</td></tr></table>`;
+  const markdown = annotationPaste("矩阵 说明 a b ok", html);
+
+  assert.match(markdown, /\$\\begin\{array\}\{c\\\|c\} a & b \\end\{array\}\$/);
+  const rows = walk(parse(markdown), "tableRow");
+  assert.equal(walk(rows[1]!, "tableCell").length, 2);
+  const restored = parseAnnotation(markdown);
+  assert.equal(walk(restored as unknown as Node, "inlineMath")[0]?.value, tex);
+  assert.doesNotThrow(() => renderKatex(tex));
 });

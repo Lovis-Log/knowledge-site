@@ -928,3 +928,120 @@
 @media print {
   .panel { display: none; }
 }
+
+/* Annotation typography and tables: keep preview, saved list and the live
+   editor aligned on spaces, single breaks, blank lines and wide tables.
+   Only inline-level containers get pre-wrap; block containers hold formatting
+   newlines between Markdown blocks that must keep collapsing. */
+.markdownBody p {
+  white-space: pre-wrap;
+  /* Editor line-height is 1.85em; a blank line between paragraphs therefore
+     leaves one full line box, not the compact 0.85em paragraph gap. */
+  margin-bottom: 1.85em;
+}
+
+.markdownBody th,
+.markdownBody td {
+  white-space: pre-wrap;
+}
+
+.markdownBody :global(.table-wrap) {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.markdownBody table {
+  width: auto;
+  min-width: 100%;
+  max-width: none;
+  border-collapse: collapse;
+  overflow-wrap: break-word;
+}
+
+.markdownBody th,
+.markdownBody td {
+  min-width: 3.5em;
+  padding: 6px 9px;
+  border: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.markdownBody th {
+  background: var(--hover);
+  font-weight: 700;
+}
+
+.markdownBody :global(.katex) {
+  letter-spacing: normal;
+}
+
+/* Live Markdown table widget inside the CodeMirror editor. */
+.textarea :global(.table-wrap) {
+  max-width: calc(100% - 24px);
+  margin: 4px 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.textarea :global(.table-wrap) table {
+  width: auto;
+  min-width: 100%;
+  max-width: none;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  overflow-wrap: break-word;
+}
+
+.textarea :global(.table-wrap) th,
+.textarea :global(.table-wrap) td {
+  min-width: 3.5em;
+  padding: 6px 9px;
+  border: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.textarea :global(.table-wrap) th {
+  background: var(--hover);
+  font-weight: 700;
+}
+
+.textarea :global(.table-wrap) :not(pre) > code {
+  padding: 0.12em 0.36em;
+  border-radius: 4px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-family: var(--mono);
+  font-size: 0.86em;
+}
+
+.textarea :global(.annotation-table-widget) {
+  cursor: text;
+}
+
+.textarea :global(.annotation-table-formula) {
+  display: inline-block;
+  max-width: 100%;
+  text-indent: 0;
+}
+
+.textarea :global(.annotation-table-formula .katex) {
+  letter-spacing: normal;
+}
+
+.textarea :global(.annotation-table-source) {
+  font-variant-numeric: tabular-nums;
+}
