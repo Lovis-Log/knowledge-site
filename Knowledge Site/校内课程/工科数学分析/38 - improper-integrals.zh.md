@@ -376,6 +376,10 @@ $$
 >
 > 性质 4 中取 $t=0$ 得 $\displaystyle\int_0^{+\infty}e^{-u^2}\,\mathrm du=\frac12\Gamma\!\left(\frac12\right)$，乘以 $2$ 即 $\Gamma\!\left(\frac12\right)=2\int_0^{+\infty}e^{-u^2}\,\mathrm du=\sqrt\pi$。由此也得到概率积分 $\displaystyle\int_0^{+\infty}e^{-u^2}\,\mathrm du=\frac{\sqrt\pi}{2}$。而 $\Gamma(\dfrac{3}{2})=\frac12\Gamma(\dfrac{1}{2})=\frac{\sqrt\pi}{2}$，例 4.8 马上会用到。
 
+![两类 p 积分收敛方向对照与 Γ(p) 函数曲线图：左栏在 0 到 1 与 1 到正无穷两段同图绘制 1/x^(1/2)、1/x、1/x² 三条曲线，直观展示 x=1 交叉后两侧收敛条件 p<1 与 p>1 正好相反；右栏绘制 Γ(p) 在 p>0 的精确曲线，标出 Γ(1/2)=√π 及阶乘点 (1,0!)、(2,1!)、(3,2!)、(4,3!)](/images/math-ma-lectures/38-p-integral-and-gamma.svg)
+
+*图：左栏紧盯三条曲线在 (1,1) 交叉后的上下易位，牢记“奇点看 p<1、无穷远看 p>1，混合型全发散”；右栏核对 Γ(p) 穿过全部阶乘点且在 p→0⁺ 时趋于 +∞。*
+
 ## 一个重要无界函数积分：B 函数
 
 可以证明当 $m>0$，$n>0$ 时反常积分 $\displaystyle\int_0^1 x^{m-1}(1-x)^{n-1}\,\mathrm dx$ 收敛，于是这个积分在 $m>0$，$n>0$ 的范围内定义了一个以 $m$ 和 $n$ 为自变量的二元函数，称为 B 函数（Beta 函数），记为

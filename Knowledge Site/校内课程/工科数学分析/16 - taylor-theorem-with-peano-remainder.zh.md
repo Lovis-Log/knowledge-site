@@ -370,6 +370,10 @@ $$
 1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots+(-1)^n\frac{x^{2n}}{(2n)!}+o(x^{2n+1}),\qquad x\to0.
 $$
 
+![泰勒多项式逐阶贴合曲线图：左栏绘制 sin x 与其 Maclaurin 多项式 T₁=x、T₃=x−x³/6、T₅ 在原点附近逐步拓宽的贴合过程；右栏绘制 eˣ 与 T₁、T₂、T₃ 从切线到三次多项式的逼近对照](/images/math-ma-lectures/16-taylor-poly-approximation.svg)
+
+*图：从低次到高次依次对比各多项式与原曲线分离的位置，直观理解“多匹配一阶导数，高阶贴合区间就更宽、局部余项更小”。*
+
 ### 例 4：$\ln(1+x)$
 
 求导：
