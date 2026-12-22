@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
 import { test } from "node:test";
 import { act, createElement, type ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { getPackedPageCatalog } from "../../content/catalog";
 import { createRoot } from "react-dom/client";
 import { Window } from "happy-dom";
 import { getAllBooks, getLibrarySections } from "../../content/index";
@@ -40,9 +42,11 @@ const hooks = registerHooks({
     return next(url, context);
   },
 });
-const [{ ChapterGroupTabs }, { ChapterPager }] = await Promise.all([
+const [{ ChapterGroupTabs }, { ChapterPager }, { BookCard }, { ProtectedContent }] = await Promise.all([
   import("../../components/chapter-group-tabs"),
   import("../../components/chapter-pager"),
+  import("../../components/book-card"),
+  import("../../content/client"),
 ]);
 hooks.deregister();
 
@@ -167,6 +171,28 @@ test("group tab helpers read the query parameter, memory and first group in orde
     bookGroupUrl("https://lovismind.example/books/campus-test/?from=library", "homework"),
     "/books/campus-test/?from=library&group=homework",
   );
+});
+
+test("library covers and titles override a remembered homework tab for courses only", async () => {
+  const catalog = getPackedPageCatalog();
+  for (const sample of [book, { ...book, groups: undefined }]) {
+    const html = renderToStaticMarkup(createElement(ProtectedContent, {
+      catalog, children: createElement(BookCard, { book: sample }),
+    }));
+    await withDom("https://lovismind.example/library/", async (window, render) => {
+      const card = window.document.createElement("div");
+      card.innerHTML = html;
+      const cover = card.querySelector(".book-card__cover")!;
+      const href = cover.getAttribute("href");
+      assert.equal(card.querySelector(".book-card__title a")?.getAttribute("href"), href);
+      if (sample.groups) {
+        window.sessionStorage.setItem(bookGroupStorageKey(book.slug), "homework");
+        window.history.replaceState(null, "", href!);
+        await renderTabs(window, render);
+        assert.equal(activeTab(window), "campus-test-tab-course");
+      } else assert.equal(href, "/books/campus-test/");
+    });
+  }
 });
 
 test("book tabs restore the homework tab from the URL and stay in sync with history", async () => {

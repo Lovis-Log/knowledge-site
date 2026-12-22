@@ -5,6 +5,6 @@
 .donate-note label { display: block; font-weight: 700; margin-bottom: 8px; }
 .donate-note textarea { width: 100%; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 10px; padding: 12px; font: inherit; resize: vertical; }
 .donate-note p { font-size: 13px; line-height: 1.7; }
-.donate-note button { background: var(--ink); color: white; }
+.donate-note button { display: block; margin: 8px 0 0 auto; background: var(--ink); color: white; }
 .donate-note button:disabled { opacity: .55; cursor: default; }
 .site-nav__submission { display: inline-flex; align-items: center; gap: 6px; }

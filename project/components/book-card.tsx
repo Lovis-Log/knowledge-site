@@ -6,6 +6,7 @@ import { BookCover } from "@/components/book-cover";
 import type { Book } from "@/content/types";
 import { contentTypeLabel } from "@/lib/content-labels";
 import { formatAuthors } from "@/lib/format";
+import { bookGroupHref, validChapterGroup } from "@/lib/crumbs";
 import { bookTitle } from "@/lib/book-titles";
 import { studyPeriodLabel } from "@/lib/study-period";
 import { uiLabel } from "@/lib/ui-language";
@@ -46,7 +47,7 @@ function PenIcon() {
 
 export function BookCard({ book, index = 0, priority = false }: { book: Book; index?: number; priority?: boolean }) {
   const {bookEnglish}=useContent();
-  const href = `/books/${book.slug}/`;
+  const href = bookGroupHref(book.slug, validChapterGroup(book.groups, "course")?.id);
   const title = bookTitle(book);
   const isCollection = book.collection && !book.submission;
   const badge = book.submission

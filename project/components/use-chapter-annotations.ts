@@ -199,9 +199,9 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
   }
 
   const entry = selection && entries.get(selection.id);
-  const value = draft?.markdown.trim() ?? "";
+  const value = draft?.markdown ?? "";
   const title = draft?.title.trim() ?? "";
-  const valid = Boolean(value) && encoder.encode(draft?.markdown ?? "").length <= annotationMarkdownLimit;
+  const valid = Boolean(value.trim()) && encoder.encode(value).length <= annotationMarkdownLimit;
   const saved = lastWrite.current?.editor === draft?.editor ? lastWrite.current : undefined;
   const changedElsewhere = Boolean(saved && !entry?.status &&
     (entry?.remote?.markdown !== saved.markdown || (entry?.remote?.title ?? "") !== saved.title));
@@ -247,7 +247,7 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
   }
 
   const flush = useRef<() => boolean>(() => true);
-  flush.current = () => !autosave || !dirty || !value || (valid && save(true));
+  flush.current = () => !autosave || !dirty || !value.trim() || (valid && save(true));
   const dirtySince = useRef(0);
   useLayoutEffect(() => {
     if (!autosave || !dirty || !valid || problem || disabled) {
@@ -320,6 +320,7 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
           return { mode: "list", ids: [...current.ids, id], active: id };
         });
       },
+      onCollapseAll: () => setPanel({ mode: "list", ids: [] }),
       onEdit: edit,
       onDelete: remove,
       onGoTo: goTo,
@@ -340,11 +341,16 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
       },
       onSave: () => save(),
       onCancel: () => {
-        if (draft?.editing) {
-          setPanel({ mode: "list", ids: [...(draft.listIds ?? [draft.selection.id])], active: draft.selection.id });
-          setEditorNotice(undefined);
-          setReveal((value) => value + 1);
-        } else close();
+        if (!draft) return;
+        if (!flush.current()) {
+          setEditorNotice(valid ? "error" : "limit");
+          return;
+        }
+        const id = draft.selection.id;
+        const include = draft.editing || !!entry || lastWrite.current?.editor === draft.editor;
+        setPanel({ mode: "list", ids: draft.listIds ? [...draft.listIds] : include ? [id] : [], active: include ? id : undefined });
+        setEditorNotice(undefined);
+        setReveal((value) => value + 1);
       },
       onClose: () => {
         if (!flush.current()) {

@@ -112,7 +112,7 @@ const AnnotationTitle = memo(function AnnotationTitle({ item }: { item: Annotati
 });
 
 export function ReadingAnnotationPanel({
-  mode, items, openIds, activeId, draft, notice, reveal, onSelect, onEdit, onDelete, onGoTo,
+  mode, items, openIds, activeId, draft, notice, reveal, onSelect, onCollapseAll, onEdit, onDelete, onGoTo,
   onChange, onTitleChange, onSave, onCancel, onClose, onRetry, original, autosave, onAutosave, saving,
 }: {
   mode: AnnotationPanelMode;
@@ -123,6 +123,7 @@ export function ReadingAnnotationPanel({
   original?: readonly AnnotationExcerptPart[];
   notice?: AnnotationPanelNotice;
   reveal: number;
+  onCollapseAll: () => void;
   onSelect: (id: string) => void;
   onEdit: (id: string) => void;
   onDelete: (id: string) => void;
@@ -246,11 +247,18 @@ export function ReadingAnnotationPanel({
   useLayoutEffect(() => {
     const body = bodyRef.current;
     const active = activeRef.current;
-    if (!body || isEdit) return;
+    if (!body) return;
+    if (isEdit) {
+      body.style.removeProperty("--tail-space");
+      return;
+    }
     const fresh = lastReveal.current !== reveal;
     lastReveal.current = reveal;
     if (!active) {
-      if (fresh) body.scrollTop = 0;
+      // Release the spacer with the closing row so the browser doesn't
+      // clamp scrollTop before the first frame of the transition.
+      body.style.removeProperty("--tail-space");
+      body.scrollTo({ top: fresh ? 0 : body.scrollTop, behavior: "instant" });
       return;
     }
     const list = active.closest("ul")!;
@@ -267,7 +275,7 @@ export function ReadingAnnotationPanel({
     const observer = new ResizeObserver(space);
     observer.observe(list);
     observer.observe(body);
-    return () => { observer.disconnect(); body.style.removeProperty("--tail-space"); };
+    return () => observer.disconnect();
   }, [ready, isEdit, reveal, activeId]);
 
   useEffect(() => {
@@ -393,6 +401,16 @@ export function ReadingAnnotationPanel({
       )}
       <header className={styles.header} onPointerDown={mobile ? undefined : (event) => startDrag(event, "move")} {...dragEvents}>
         <h2 className={styles.title} id={titleId}><UiText zh={heading[0]} en={heading[1]} /></h2>
+        {!isEdit && (
+          <button type="button" className={[styles.close, styles.collapse].join(" ")}
+            aria-disabled={!openIds.length} {...uiLabel("全部收起", "Collapse all")}
+            onClick={() => { if (openIds.length) onCollapseAll(); }}>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m7 5 5 5 5-5M7 19l5-5 5 5" />
+            </svg>
+          </button>
+        )}
         {mobile && !keyboard && <button type="button" className={`${styles.close} ${styles.expand}`}
           aria-expanded={maximized} onClick={() => toggleHeight(maximized)}
           {...uiLabel(maximized ? "恢复半屏" : "展开至全屏", maximized ? "Restore half height" : "Expand to full height")}>
@@ -403,7 +421,7 @@ export function ReadingAnnotationPanel({
             strokeWidth="1.8" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
       </header>
-      <div ref={bodyRef} className={styles.body}>
+      <div ref={bodyRef} className={styles.body} data-aligned={activeId || undefined}>
         {noticeCopy && (
           <div className={styles.notice} data-tone={notice}
             role={notice === "error" || notice === "conflict" ? "alert" : "status"}>
@@ -501,7 +519,7 @@ export function ReadingAnnotationPanel({
               ))}
               <div className={styles.field} hidden={previewing}>
                 <span className={styles.label} id={markdownId}>
-                  <UiText zh="批注内容（支持 Markdown 与公式）" en="Annotation (Markdown and math supported)" />
+                  <UiText zh="批注内容（支持 Markdown、表格与公式）" en="Annotation (Markdown, tables and math)" />
                 </span>
                 <AnnotationEditor value={markdown} label={markdownId} counter={counterId} invalid={overLimit}
                   autoFocus={!mobile} onFocus={recordUnoccludedHeight} onChange={onChange}
@@ -517,11 +535,9 @@ export function ReadingAnnotationPanel({
       </div>
       {isEdit && (
         <footer className={styles.actions}>
-          <button type="button" className={styles.button} onClick={() => {
-            if (autosave) dismiss(onClose);
-            else if (draft?.editing) onCancel();
-            else dismiss(onCancel);
-          }}>{autosave ? <UiText zh="关闭" en="Close" /> : <UiText zh="取消" en="Cancel" />}</button>
+          <button type="button" className={styles.button} onClick={onCancel}>
+            {autosave ? <UiText zh="返回" en="Back" /> : <UiText zh="取消" en="Cancel" />}
+          </button>
           <button type="button" className={`${styles.button} ${styles.primary}`} onClick={() => {
             if (canSave) { onSave(); setPreviewing(false); }
           }} disabled={!canSave}><UiText zh="保存" en="Save" /></button>
