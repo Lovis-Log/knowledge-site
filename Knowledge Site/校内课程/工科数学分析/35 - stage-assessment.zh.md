@@ -2,7 +2,7 @@
 slug: "35-stage-assessment"
 title: "数学分析阶段测试"
 summary: "13 道题涵盖数列与函数极限、连续和求导，附参考答案与评分要点。"
-updatedAt: "2026-12-14"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "homework"
 displayNumber: "阶段测试"
@@ -96,7 +96,7 @@ $$
 >
 > 分母是 $x^{3}$，分子两项各自只展开到一阶，直接拆开会出现 $\dfrac{\tan x}{x^{3}}$ 发散，必须先做三角恒等变形，把公因子 $\sin x$ 提出来：$1-\cos x$ 贡献 $x^{2}$、$\sin x$ 贡献 $x$，合计正好是 $x^{3}$，与分母同阶。
 >
-> 用泰勒更快，$\tan x=x+\dfrac{x^{3}}{3}+o(x^{3})$、$\sin x=x-\dfrac{x^{3}}{6}+o(x^{3})$，相减即 $\dfrac{x^{3}}{2}+o(x^{3})$，极限为 $\dfrac12$。两种做法可互相验算。
+> 用泰勒更快，$\tan x=x+\dfrac{x^{3}}{3}+o(x^{3})$、$\sin x=x-\dfrac{x^{3}}{6}+o(x^{3})$，相减即 $\dfrac{x^{3}}{2}+o(x^{3})$，极限为 $\dfrac12$。
 
 ### 第 8 题（8 分）
 

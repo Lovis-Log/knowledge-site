@@ -184,12 +184,21 @@ export default function AnnotationEditor(props: Props) {
             if (!data) return false;
             const plain = data.getData("text/plain").replace(/\r\n?/g, "\n");
             if (plain && !plain.includes("\n") && replaceMathSelection(view, plain)) return true;
-            const { from } = view.state.selection.main;
+            const { from, to } = view.state.selection.main;
             const code = view.state.field(liveMarkdown).tree.children.some(node =>
               node.type === "code" && from >= (node.position?.start.offset ?? Infinity) && from <= (node.position?.end.offset ?? -1));
             const value = code ? plain : annotationPaste(plain, data.getData("text/html"));
             if (!value) return false;
-            view.dispatch({ ...view.state.replaceSelection(value), userEvent: "input.paste", scrollIntoView: true });
+            // A pasted table must start on its own line, and any following
+            // prose must not be interpreted as another table row.
+            let inserted = value;
+            if (!code && /^\|.*\|\n\|[ :|-]+\|/m.test(value)) {
+              const before = view.state.sliceDoc(0, from);
+              const after = view.state.sliceDoc(to);
+              if (before && !before.endsWith("\n\n")) inserted = (before.endsWith("\n") ? "\n" : "\n\n") + inserted;
+              if (after && !after.startsWith("\n\n")) inserted += after.startsWith("\n") ? "\n" : "\n\n";
+            }
+            view.dispatch({ ...view.state.replaceSelection(inserted), userEvent: "input.paste", scrollIntoView: true });
             return true;
           },
         }),

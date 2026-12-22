@@ -230,15 +230,29 @@ function tableRows(table: Element) {
 
 function renderTable(element: Element, cell = false) {
   const grid: CellValue[][] = [];
-  for (const row of tableRows(element)) {
+  // Markdown has no merged cells. Keep the top-left value and fill the
+  // other positions with blanks so later rows keep their column headers.
+  const rows = tableRows(element);
+  const occupiedUntil: number[] = [];
+  for (const [index, row] of rows.entries()) {
     const values: CellValue[] = [];
+    const skipSpans = () => {
+      while (occupiedUntil[values.length] > index) values.push({ text: "", align: "" });
+    };
     for (const child of Array.from(row.children)) {
       const tag = child.tagName.toLowerCase();
       if (tag !== "td" && tag !== "th") continue;
-      values.push({ text: serializeCellContainer(child).replace(/\n+/g, "<br>").trim(), align: cellAlign(child) });
+      skipSpans();
       const colspan = Math.min(50, Math.max(1, Number.parseInt(child.getAttribute("colspan") ?? "1", 10) || 1));
-      for (let extra = 1; extra < colspan; extra++) values.push({ text: "", align: "" });
+      const rowspan = Number.parseInt(child.getAttribute("rowspan") ?? "1", 10);
+      const end = rowspan === 0 ? rows.length : index + Math.max(1, rowspan || 1);
+      const text = serializeCellContainer(child).replace(/\n+/g, "<br>").trim();
+      for (let col = 0; col < colspan; col++) {
+        occupiedUntil[values.length] = end;
+        values.push({ text: col ? "" : text, align: cellAlign(child) });
+      }
     }
+    skipSpans();
     if (values.length) grid.push(values);
   }
   if (!grid.length) return "";

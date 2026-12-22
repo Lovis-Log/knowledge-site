@@ -265,3 +265,9 @@ test("array column pipes inside a table formula keep one cell and stay valid TeX
   assert.equal(walk(restored as unknown as Node, "inlineMath")[0]?.value, tex);
   assert.doesNotThrow(() => renderKatex(tex));
 });
+
+test("row and column spans leave blank cells instead of shifting formulas left", () => {
+  const html = '<table><tr><th rowspan="2">轴</th><th colspan="2">曲线</th></tr>'
+    + '<tr><th>原式</th><th>结果</th></tr><tr><td>x</td><td>y</td><td>z</td></tr></table>';
+  assert.equal(annotationPaste("", html), "| 轴 | 曲线 |  |\n| --- | --- | --- |\n|  | 原式 | 结果 |\n| x | y | z |");
+});

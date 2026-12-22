@@ -48,9 +48,12 @@ test("ordinary paragraphs keep multiple spaces, single line breaks and paragraph
 test("annotation table styles preserve whitespace and allow narrow-screen scrolling", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../../components/reading-annotation-panel.module.css", import.meta.url), "utf8");
-  const appended = css.slice(css.indexOf("/* Annotation typography and tables"));
-  assert.match(appended, /\.markdownBody p\s*\{[^}]*white-space:\s*pre-wrap;[^}]*margin-bottom:\s*1\.85em/);
-  assert.match(appended, /\.markdownBody th,\s*\.markdownBody td\s*\{[^}]*white-space:\s*pre-wrap;/);
-  assert.match(appended, /\.markdownBody :global\(\.table-wrap\)\s*\{[^}]*overflow-x:\s*auto/);
-  assert.match(appended, /\.textarea :global\(\.table-wrap\)\s*\{[^}]*overflow-x:\s*auto/);
+  assert.match(css, /\.markdownBody p\s*\{[^}]*1\.85em;[^}]*white-space:\s*pre-wrap;/);
+  assert.match(css, /\.markdownBody th,\s*\.markdownBody td,[^}]*white-space:\s*pre-wrap;/);
+  assert.match(css, /\.markdownBody :global\(\.table-wrap\),\s*\.textarea :global\(\.table-wrap\)\s*\{[^}]*overflow-x:\s*auto/);
+});
+
+test("paragraphs retain additional blank lines and ordinary line indentation", () => {
+  const html = render("  甲\n  乙\n\n\n\n丙");
+  assert.match(html, /<p>  甲<br\/>  乙<\/p>\s*<p><br\/><br\/>丙<\/p>/);
 });

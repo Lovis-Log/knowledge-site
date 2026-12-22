@@ -2,7 +2,7 @@
 slug: "31-classroom-quiz"
 title: "课堂测验（极限、连续与微分）"
 summary: "2026 年 11 月课堂测验，共 9 题，附教师解答和关键推导。"
-updatedAt: "2026-11-21"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "homework"
 displayNumber: "测验"

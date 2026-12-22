@@ -2,7 +2,7 @@
 slug: "25-fundamental-theorem-of-calculus"
 title: "定积分的计算与微积分基本定理"
 summary: "从变上限积分函数到牛顿–莱布尼兹公式，整理定积分的直接计算、分部积分、换元法，以及对称性、周期性与三角函数的正交性。"
-updatedAt: "2026-12-14"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "course"
 displayNumber: "25"

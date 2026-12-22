@@ -2,7 +2,7 @@
 slug: "19-convexity-of-functions"
 title: "函数的凸性"
 summary: "第 19 讲：函数的凸性。"
-updatedAt: "2026-11-15"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "course"
 displayNumber: "19"

@@ -2,7 +2,7 @@
 slug: "04-sequences-and-limits"
 title: "数列与数列极限"
 summary: "第 4 讲：数列与数列极限。"
-updatedAt: "2026-11-15"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "course"
 displayNumber: "04"

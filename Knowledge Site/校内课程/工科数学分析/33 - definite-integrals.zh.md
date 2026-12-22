@@ -2,7 +2,7 @@
 slug: "24-definite-integrals"
 title: "定积分的定义、判别和性质"
 summary: "从面积问题与黎曼和出发定义定积分，讨论可积函数类与振幅判据，整理定积分的基本性质和例题。"
-updatedAt: "2026-12-14"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "course"
 displayNumber: "24"

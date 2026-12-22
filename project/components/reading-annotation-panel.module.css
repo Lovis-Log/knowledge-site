@@ -434,8 +434,10 @@
   cursor: pointer;
 }
 
+.textarea,
 .markdownBody {
   color: var(--ink);
+  font-family: var(--sans, sans-serif);
   font-size: 0.94rem;
   line-height: 1.85;
   overflow-wrap: anywhere;
@@ -444,7 +446,10 @@
 .markdownBody > :first-child { margin-top: 0; }
 .markdownBody > :last-child { margin-bottom: 0; }
 
-.markdownBody p { margin: 0 0 0.85em; }
+.markdownBody p {
+  margin: 0 0 1.85em;
+  white-space: pre-wrap;
+}
 
 .markdownBody ul,
 .markdownBody ol {
@@ -534,26 +539,6 @@
 
 .markdownBody :global(.katex) {
   letter-spacing: normal;
-}
-
-.markdownBody :global(.table-wrap) {
-  max-width: 100%;
-  margin: 0 0 0.9em;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-}
-
-.markdownBody table {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: 0.86rem;
-}
-
-.markdownBody th,
-.markdownBody td {
-  padding: 6px 8px;
-  border: 1px solid var(--rule);
-  text-align: left;
 }
 
 .markdownBody hr {
@@ -693,7 +678,6 @@
   border-radius: 11px;
   background: var(--paper);
   color: var(--ink);
-  font: 0.94rem/1.85 var(--sans);
   outline: none;
   transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
 }
@@ -711,7 +695,7 @@
 :global(html[data-theme="dark"]) .panel { --note-red: #ff8286; }
 .textarea :global(.cm-editor) { width: 100%; min-height: 0; outline: none; }
 .textarea :global(.cm-scroller) { font: inherit; overscroll-behavior: contain; scrollbar-width: thin; }
-.textarea :global(.cm-content) { padding: 10px 0; caret-color: var(--ink); }
+.textarea :global(.cm-content) { min-width: 0; width: 100%; padding: 10px 0; caret-color: var(--ink); }
 .textarea :global(.cm-line) { padding: 0 12px; }
 .textarea :global(.cm-cursor) { border-left-color: var(--ink); }
 .textarea :global(.cm-editor .cm-selectionBackground) { background: var(--accent-soft) !important; }
@@ -804,7 +788,8 @@
   padding-bottom: calc(12px + env(safe-area-inset-bottom));
 }
 
-.sheet .textarea { font-size: max(16px, .9rem); resize: none; }
+.sheet .textarea,
+.sheet .markdownBody { font-size: max(16px, .94rem); }
 .sheet .body { padding-block-start: 10px; }
 .sheet[data-keyboard] .actions { padding-block: 6px; }
 .sheet[data-keyboard] .quoteLabel { padding-block: 2px; }
@@ -929,24 +914,9 @@
   .panel { display: none; }
 }
 
-/* Annotation typography and tables: keep preview, saved list and the live
-   editor aligned on spaces, single breaks, blank lines and wide tables.
-   Only inline-level containers get pre-wrap; block containers hold formatting
-   newlines between Markdown blocks that must keep collapsing. */
-.markdownBody p {
-  white-space: pre-wrap;
-  /* Editor line-height is 1.85em; a blank line between paragraphs therefore
-     leaves one full line box, not the compact 0.85em paragraph gap. */
-  margin-bottom: 1.85em;
-}
-
-.markdownBody th,
-.markdownBody td {
-  white-space: pre-wrap;
-}
-
-.markdownBody :global(.table-wrap) {
-  width: 100%;
+/* The preview and CodeMirror widget use the same cell geometry. */
+.markdownBody :global(.table-wrap),
+.textarea :global(.table-wrap) {
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
@@ -955,66 +925,32 @@
   scrollbar-width: thin;
 }
 
-.markdownBody table {
-  width: auto;
-  min-width: 100%;
-  max-width: none;
-  border-collapse: collapse;
-  overflow-wrap: break-word;
-}
+.markdownBody :global(.table-wrap) { margin: 0 0 .9em; }
+.textarea :global(.table-wrap) { max-width: calc(100% - 24px); margin: 4px 12px; }
 
-.markdownBody th,
-.markdownBody td {
-  min-width: 3.5em;
-  padding: 6px 9px;
-  border: 1px solid var(--rule);
-  text-align: left;
-  vertical-align: top;
-  white-space: pre-wrap;
-  overflow-wrap: break-word;
-}
-
-.markdownBody th {
-  background: var(--hover);
-  font-weight: 700;
-}
-
-.markdownBody :global(.katex) {
-  letter-spacing: normal;
-}
-
-/* Live Markdown table widget inside the CodeMirror editor. */
-.textarea :global(.table-wrap) {
-  max-width: calc(100% - 24px);
-  margin: 4px 12px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-}
-
+.markdownBody table,
 .textarea :global(.table-wrap) table {
   width: auto;
   min-width: 100%;
   max-width: none;
   border-collapse: collapse;
-  font-size: 0.86rem;
+  font-size: .86rem;
   overflow-wrap: break-word;
 }
 
-.textarea :global(.table-wrap) th,
-.textarea :global(.table-wrap) td {
-  min-width: 3.5em;
+.markdownBody th, .markdownBody td,
+.textarea :global(.table-wrap) th, .textarea :global(.table-wrap) td {
+  min-width: 5em;
+  word-break: normal;
   padding: 6px 9px;
   border: 1px solid var(--rule);
   text-align: left;
   vertical-align: top;
   white-space: pre-wrap;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
-.textarea :global(.table-wrap) th {
+.markdownBody th, .textarea :global(.table-wrap) th {
   background: var(--hover);
   font-weight: 700;
 }

@@ -130,7 +130,7 @@ function tableRowElement(row: TableRow, tag: "th" | "td", align: readonly (strin
     const position = align[index];
     if (position === "left" || position === "center" || position === "right")
       element.style.textAlign = position;
-    const offset = cell.position?.start.offset;
+    const offset = cell.children[0]?.position?.start.offset ?? cell.position?.start.offset;
     if (offset != null) element.dataset.annotationPos = String(offset);
     appendInline(element, cell.children);
     tr.appendChild(element);
@@ -180,7 +180,7 @@ class TableWidget extends WidgetType {
     });
     return wrapper;
   }
-  ignoreEvent() { return false; }
+  ignoreEvent() { return true; }
 }
 
 function render(state: EditorState, tree: Root, focused: boolean, editing?: number) {

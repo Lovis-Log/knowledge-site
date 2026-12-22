@@ -2,7 +2,7 @@
 slug: "26-improper-integrals"
 title: "反常积分"
 summary: "讨论无穷区间与无界函数两类反常积分，建立收敛与发散的定义，得到 p 积分的判别结论，并介绍 Γ 函数与 B 函数。"
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-22"
 content_type: "reference"
 group: "course"
 displayNumber: "26"

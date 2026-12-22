@@ -1,3 +1,4 @@
+import type { Root as HtmlRoot, Element as HtmlElement } from "hast";
 import ReactMarkdown, { defaultUrlTransform, type ExtraProps, type Options } from "react-markdown";
 import { memo, type ReactNode } from "react";
 import katex from "katex";
@@ -69,25 +70,49 @@ function rehypeDropHomeworkTopics() {
   return (tree: unknown) => dropHomeworkTopicComments(tree);
 }
 
-/**
- * mdast-util-to-hast emits a newline text node after every `<br>` for readable
- * HTML. Annotation paragraphs preserve spaces with `white-space: pre-wrap`,
- * where that node would become a second line break. Drop it beside `<br>`.
- */
-function rehypeTrimBreakNewlines() {
-  return (tree: unknown) => {
-    const walk = (node: unknown) => {
-      if (!node || typeof node !== "object") return;
-      const parent = node as { children?: unknown[] };
-      if (!Array.isArray(parent.children)) return;
-      parent.children = parent.children.filter((child, index, children) => {
-        const next = child as { type?: string; value?: string } | null;
-        const previous = children[index - 1] as { type?: string; tagName?: string } | undefined;
-        return !(next?.type === "text" && next.value === "\n" && previous?.type === "element" && previous.tagName === "br");
-      });
-      parent.children.forEach(walk);
-    };
-    walk(tree);
+// Keep Markdown parsing intact, then restore whitespace in ordinary paragraphs
+// from the source line numbers. Leave lists, quotes and code indentation alone.
+function rehypeAnnotationSpacing() {
+  return (tree: HtmlRoot, file: { value: unknown }) => {
+    const lines = String(file.value).split(/\r?\n/);
+    function trimBreaks(parent: HtmlRoot | HtmlElement) {
+      // mdast adds a formatting newline after <br>. With pre-wrap this
+      // would create a second visible line break.
+      for (let i = parent.children.length - 1; i >= 0; i--) {
+        const child = parent.children[i], prev = parent.children[i - 1];
+        if (child.type === "element") trimBreaks(child);
+        else if (child.type === "text" && child.value === "\n" &&
+            prev?.type === "element" && prev.tagName === "br") parent.children.splice(i, 1);
+      }
+    }
+    trimBreaks(tree);
+    const blocks = tree.children.filter(node => node.type === "element");
+    const br = (): HtmlElement => ({ type: "element", tagName: "br", properties: {}, children: [] });
+    blocks.forEach((block, index) => {
+      if (block.tagName !== "p" || !block.position) return;
+      const { start, end } = block.position;
+      const last = blocks[index - 1]?.position?.end.line;
+      // The paragraph margin already accounts for one blank line.
+      const extra = last ? Math.max(0, start.line - last - 2) : start.line - 1;
+      const content: HtmlElement["children"] = Array.from({ length: extra }, br);
+      let line = start.line;
+      function indent() {
+        const spaces = lines[line - 1]?.match(/^[ \t]+/)?.[0];
+        if (spaces) content.push({ type: "text", value: spaces });
+      }
+      indent();
+      for (const child of block.children) {
+        content.push(child);
+        if (child.type === "element" && child.tagName === "br" && line < end.line) {
+          line++;
+          indent();
+        }
+      }
+      if (index === blocks.length - 1) {
+        for (let i = end.line; i < lines.length; i++) content.push(br());
+      }
+      block.children = content;
+    });
   };
 }
 
@@ -221,7 +246,7 @@ export const AnnotationMarkdown = memo(function AnnotationMarkdown({ markdown }:
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm, remarkMath, remarkAnnotationFormat, remarkBreaks]}
-      rehypePlugins={[rehypeTrimBreakNewlines, [rehypeHighlight, { detect: false, ignoreMissing: true }]]}
+      rehypePlugins={[rehypeAnnotationSpacing, [rehypeHighlight, { detect: false, ignoreMissing: true }]]}
       components={annotationComponents}
     >
       {recoverUnfencedCode(markdown)}
