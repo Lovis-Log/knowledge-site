@@ -87,6 +87,14 @@
     "title": "期末第一次考试复盘（数位、矩阵、温度、分数、区间与二分）",
     "hash": "26b2b628bc38ce82d94059151e84afd98e5abd18f20a9de506623a6ec37ae256"
   },
+  "campus-cpp-programming/22-final-review-exercise-5": {
+    "title": "总复习（一）· 习题 5（数组、指针与动态存储）",
+    "hash": "3b69c27aa9d385ffa8238e2437a456382e07ccea455e1706c7a2a66e09172d34"
+  },
+  "campus-cpp-programming/23-oj-final-review-02": {
+    "title": "期末复习题 2（回文数、链表、位运算与动态规划）",
+    "hash": "a4fb2095e3aaa064c047d1eae18b63c3b847751b1be6c79bc70e0ecf42576a8f"
+  },
   "campus-basic-physics/01-kinematics": {
     "title": "质点运动学",
     "hash": "f3bcb77e080d02260007cbd31cedd415de83c3eafdbd11d1a0868911461038dd"
@@ -121,7 +129,7 @@
   },
   "campus-basic-physics/10-thermodynamics": {
     "title": "热力学第一定律",
-    "hash": "52501fa3b74bfb1ff591420226fd5ee84df0d94bdf549aba789279cabf9f2204"
+    "hash": "25f7711c4210316a1e947b445e9ff9a02915d7064b246cd590e99c403b925999"
   },
   "campus-basic-physics/22-interference": {
     "title": "光的干涉",
@@ -178,6 +186,90 @@
   "campus-basic-physics/homework-11": {
     "title": "第 11 次作业（气体动理论）",
     "hash": "5af0800a8bce3fd77acaf3bfbed2efda26400a67f40b08103d528ce713628954"
+  },
+  "campus-basic-physics/homework-12": {
+    "title": "第 12 次作业（热力学第一定律）",
+    "hash": "f89179a80430210e1f3c23639e6fc5589a601b381f8092c765816f14201f566d"
+  },
+  "campus-discrete-mathematics/01-propositional-logic": {
+    "title": "命题逻辑",
+    "hash": "e2fbf7b4dc4b610d451fc0907eda721e124764f1e44ee4f133c605a9eff4ce9c"
+  },
+  "campus-discrete-mathematics/02-predicate-logic": {
+    "title": "谓词逻辑",
+    "hash": "2e89b2ea4d7e1bfadec2e4dbcfbab9b0ee074343018e90bff16ed8070780afb6"
+  },
+  "campus-discrete-mathematics/03-sets": {
+    "title": "集合",
+    "hash": "1f9273a9fea812427e1b351ae729ca3c0f42a845de5544b7f264f2d825b90aca"
+  },
+  "campus-discrete-mathematics/04-relations-and-functions": {
+    "title": "关系和函数",
+    "hash": "7f10ad619c892013417686a88d395d83c08c9db951d24f03298f918b4edc5ffa"
+  },
+  "campus-discrete-mathematics/07-graph-theory": {
+    "title": "图论",
+    "hash": "906a83678904d937a20c3f0e4c70c23e61d7e4fe679ebef34125c5d514ce473e"
+  },
+  "campus-discrete-mathematics/08-special-graphs": {
+    "title": "特殊图",
+    "hash": "07f6e0ab35f2c077d0aa049a6c926086495ce64a3c28641cb88358c1a1e91cc2"
+  },
+  "campus-discrete-mathematics/09-trees": {
+    "title": "树",
+    "hash": "928c7c08de2f2c4a3f45806e32c9c2839a796ea5d2553a2c2f66d646f7101237"
+  },
+  "campus-discrete-mathematics/10-final-review": {
+    "title": "期末复习：逻辑、集合、关系与图论",
+    "hash": "dbe65126902fea976ffb6d33782f7a3b5f519138d5a22574a671ac4a1e720ebd"
+  },
+  "society-and-reasoning/02-build-it-logic-trap": {
+    "title": "「觉得不好就去建设它」的逻辑陷阱",
+    "hash": "78039d4e4d607c5208c3f25f713ce92ac1d06bfe1ec9f92ef1e8bc5b2c638eee"
+  },
+  "society-and-reasoning/03-undergrads-be-undergrads": {
+    "title": "让本科生做回本科生",
+    "hash": "3eed1391264e844bff0e04f7f7aa5d1c31c2cc9216ab5a1cc1396b3d0ea4fe2c"
+  },
+  "society-and-reasoning/04-french-student-protests": {
+    "title": "法国学生抗议：教育诉求、组织动员与媒体框架",
+    "hash": "bd7b0345715ce3dbf3e68800a4b4755e782b472af1cbccbfe035bd697b9a3623"
+  },
+  "society-and-reasoning/05-trauma-narratives-platforms": {
+    "title": "创伤叙事与平台经济：承认、表演和社会问题",
+    "hash": "846f819ceea8079c82b6a167bb671bd93a632c516e1e3de11712421e2a9af62b"
+  },
+  "society-and-reasoning/06-advice-for-chinese-undergraduates": {
+    "title": "Chat GPT给中国年轻人的信",
+    "hash": "07700422191ee72f651a7cc11c0109b4e6ed2698fde74831c259a94da9110473"
+  },
+  "society-and-reasoning/07-human-nature": {
+    "title": "人性没你想的那么好，也没那么坏",
+    "hash": "50f274873aa4626e6435f1677f88426091fe42e9ee03ddc08a59652694459f19"
+  },
+  "society-and-reasoning/08-dopamine-and-curiosity": {
+    "title": "为什么什么都不觉得有趣了",
+    "hash": "1baa830cbc5e54afd9985a399ccdfdb98e3f0ca225e9cc79c7b4bb93c676e9e3"
+  },
+  "society-and-reasoning/09-meritocracy-and-credentials": {
+    "title": "聊聊优绩主义：东西方差异、如何摆脱、如何对高学历祛魅",
+    "hash": "0457a462d56ce076af3826bc5d6ae4eeb4c9b0c50ffebe5cd827097a66c7dca9"
+  },
+  "society-and-reasoning/10-idealizing-foreign-countries": {
+    "title": "为什么有人会理想化国外？",
+    "hash": "1dd0c19101466e87ffd65dffa76889917af64a42c4ad302fe5675ded6380b12d"
+  },
+  "society-and-reasoning/11-self-narrative-and-action": {
+    "title": "逢人就追求深度表达，本质是迷恋自我叙事",
+    "hash": "e16685e3c069a3acbd55c6d60ab5967a483b798d860b7c91953f0868d7b9abe4"
+  },
+  "society-and-reasoning/12-post-ai-era-question": {
+    "title": "后 AI 时代最重要的问题",
+    "hash": "28754d8309aa5dc2d2f6cdec090f35e8a7d68ffcd9eb0d874a1a49915ede26ab"
+  },
+  "society-and-reasoning/13-ai-10x-acceleration-2027": {
+    "title": "AI 10X acceleration in 2027",
+    "hash": "91ddc077b32f1a5370127a33b013344bc1442c94c79c8f6da9284f6d2ad21532"
   },
   "campus-mathematical-analysis/00-course-introduction": {
     "title": "课程介绍",
@@ -479,34 +571,6 @@
     "title": "如何信任你的 AI Agent：验证阶梯、可靠性与校准信任",
     "hash": "8f079c6c978175a0ce9031d0c08c99667fcb29880cea4d92e8b0bdeafc655e29"
   },
-  "campus-discrete-mathematics/01-propositional-logic": {
-    "title": "命题逻辑",
-    "hash": "e2fbf7b4dc4b610d451fc0907eda721e124764f1e44ee4f133c605a9eff4ce9c"
-  },
-  "campus-discrete-mathematics/02-predicate-logic": {
-    "title": "谓词逻辑",
-    "hash": "2e89b2ea4d7e1bfadec2e4dbcfbab9b0ee074343018e90bff16ed8070780afb6"
-  },
-  "campus-discrete-mathematics/03-sets": {
-    "title": "集合",
-    "hash": "1f9273a9fea812427e1b351ae729ca3c0f42a845de5544b7f264f2d825b90aca"
-  },
-  "campus-discrete-mathematics/04-relations-and-functions": {
-    "title": "关系和函数",
-    "hash": "7f10ad619c892013417686a88d395d83c08c9db951d24f03298f918b4edc5ffa"
-  },
-  "campus-discrete-mathematics/07-graph-theory": {
-    "title": "图论",
-    "hash": "906a83678904d937a20c3f0e4c70c23e61d7e4fe679ebef34125c5d514ce473e"
-  },
-  "campus-discrete-mathematics/08-special-graphs": {
-    "title": "特殊图",
-    "hash": "07f6e0ab35f2c077d0aa049a6c926086495ce64a3c28641cb88358c1a1e91cc2"
-  },
-  "campus-discrete-mathematics/09-trees": {
-    "title": "树",
-    "hash": "928c7c08de2f2c4a3f45806e32c9c2839a796ea5d2553a2c2f66d646f7101237"
-  },
   "campus-linear-algebra-analytic-geometry/1-1-2-determinants-and-permutations": {
     "title": "1.1-1.2 二、三阶行列式、排列及其逆序数和对换",
     "hash": "be692a57ca981c80db33f9305aadc633a1f2cb5b3e473cc001f4171b97f72b5b"
@@ -746,50 +810,6 @@
   "personal-selection/11-active-self-education": {
     "title": "主动自学的五个方法",
     "hash": "aca0b3fb91bb7b08340a1cd6808da3c047f7e85e15d60acb78c4ecde40cf900e"
-  },
-  "society-and-reasoning/02-build-it-logic-trap": {
-    "title": "「觉得不好就去建设它」的逻辑陷阱",
-    "hash": "78039d4e4d607c5208c3f25f713ce92ac1d06bfe1ec9f92ef1e8bc5b2c638eee"
-  },
-  "society-and-reasoning/03-undergrads-be-undergrads": {
-    "title": "让本科生做回本科生",
-    "hash": "3eed1391264e844bff0e04f7f7aa5d1c31c2cc9216ab5a1cc1396b3d0ea4fe2c"
-  },
-  "society-and-reasoning/04-french-student-protests": {
-    "title": "法国学生抗议：教育诉求、组织动员与媒体框架",
-    "hash": "bd7b0345715ce3dbf3e68800a4b4755e782b472af1cbccbfe035bd697b9a3623"
-  },
-  "society-and-reasoning/05-trauma-narratives-platforms": {
-    "title": "创伤叙事与平台经济：承认、表演和社会问题",
-    "hash": "846f819ceea8079c82b6a167bb671bd93a632c516e1e3de11712421e2a9af62b"
-  },
-  "society-and-reasoning/06-advice-for-chinese-undergraduates": {
-    "title": "Chat GPT给中国年轻人的信",
-    "hash": "07700422191ee72f651a7cc11c0109b4e6ed2698fde74831c259a94da9110473"
-  },
-  "society-and-reasoning/07-human-nature": {
-    "title": "人性没你想的那么好，也没那么坏",
-    "hash": "50f274873aa4626e6435f1677f88426091fe42e9ee03ddc08a59652694459f19"
-  },
-  "society-and-reasoning/08-dopamine-and-curiosity": {
-    "title": "为什么什么都不觉得有趣了",
-    "hash": "1baa830cbc5e54afd9985a399ccdfdb98e3f0ca225e9cc79c7b4bb93c676e9e3"
-  },
-  "society-and-reasoning/09-meritocracy-and-credentials": {
-    "title": "聊聊优绩主义：东西方差异、如何摆脱、如何对高学历祛魅",
-    "hash": "0457a462d56ce076af3826bc5d6ae4eeb4c9b0c50ffebe5cd827097a66c7dca9"
-  },
-  "society-and-reasoning/10-idealizing-foreign-countries": {
-    "title": "为什么有人会理想化国外？",
-    "hash": "1dd0c19101466e87ffd65dffa76889917af64a42c4ad302fe5675ded6380b12d"
-  },
-  "society-and-reasoning/11-self-narrative-and-action": {
-    "title": "逢人就追求深度表达，本质是迷恋自我叙事",
-    "hash": "e16685e3c069a3acbd55c6d60ab5967a483b798d860b7c91953f0868d7b9abe4"
-  },
-  "society-and-reasoning/12-post-ai-era-question": {
-    "title": "后 AI 时代最重要的问题",
-    "hash": "28754d8309aa5dc2d2f6cdec090f35e8a7d68ffcd9eb0d874a1a49915ede26ab"
   },
   "campus-engineering-drawing/01-drawing-fundamentals": {
     "title": "制图基本知识",
