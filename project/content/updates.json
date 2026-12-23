@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-23",
+    "version": "1.15.1",
+    "features": [],
+    "content": [
+      {
+        "title": "合编离散数学期末复习题，补充解题思路与证明 / Combined discrete mathematics review questions with solutions and proofs",
+        "href": "/books/campus-discrete-mathematics/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "新增 C++ 总复习习题 5 和第二组 OJ 期末复习题解析 / Added C++ review exercise 5 and the second OJ exam practice set",
+        "href": "/books/campus-cpp-programming/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "补全绝热过程、循环过程与卡诺循环讲义，新增热力学第一定律作业解析 / Expanded thermodynamics notes and added first-law homework solutions",
+        "href": "/books/campus-basic-physics/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "收录 Elad Gil 英文原文《AI 10X acceleration in 2027》 / Added Elad Gil’s original essay “AI 10X acceleration in 2027”",
+        "href": "/books/society-and-reasoning/13-ai-10x-acceleration-2027/",
+        "kind": "新增 / New"
+      }
+    ]
+  },
+  {
     "date": "2026-12-22",
     "version": "1.15.0",
     "features": [
