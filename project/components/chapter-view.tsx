@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { ChapterPager } from "@/components/chapter-pager";
 import { InlineMarkdown, Markdown } from "@/components/markdown";
 import { ReadingLayout } from "@/components/reading-layout";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 import { useReadingState } from "@/lib/reading-state-client";
+import { smartScrollToElement } from "@/lib/reading-scroll";
 import { useHighlightQueue } from "@/lib/reading-highlight-queue";
 import { ReadingHighlights } from "@/components/reading-highlights";
 import { useLongChapterLayout } from "@/components/long-chapter-layout";
@@ -69,6 +70,20 @@ export default function ChapterView({
     bilingual
       ? { "data-lang-block": lang, lang: lang === "zh" ? "zh-CN" : "en" }
       : { lang: lang === "zh" ? "zh-CN" : "en" };
+
+  function handleInlineTocClick(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    const hash = `#${id}`;
+    if (window.location.hash !== hash) {
+      history.pushState(history.state, "", hash);
+    }
+    smartScrollToElement(target);
+  }
 
   return (
     <div
@@ -186,6 +201,7 @@ export default function ChapterView({
                       <a
                         href={`#${item.id}`}
                         aria-label={item.text}
+                        onClick={(event) => handleInlineTocClick(event, item.id)}
                         dangerouslySetInnerHTML={{ __html: item.html }}
                       />
                     </li>
@@ -202,6 +218,7 @@ export default function ChapterView({
                     <a
                       href={`#${item.id}`}
                       aria-label={item.text}
+                      onClick={(event) => handleInlineTocClick(event, item.id)}
                       dangerouslySetInnerHTML={{ __html: item.html }}
                     />
                   </li>

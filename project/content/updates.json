@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-12-23",
+    "version": "1.15.2",
+    "features": [
+      {
+        "zh": "批注编辑器在桌面端将「编辑 / 预览」与「实时保存」移至正文左侧窄栏，标题与正文说明改为输入框占位符、字节数并入底栏居中，显著增大正文写作空间；修复再次选中含公式或粗体文字时无法取消加大、加粗或标红的问题。",
+        "en": "Moved Edit/Preview and Autosave into a compact left rail on desktop, turned title and body labels into placeholders, and centered the byte count in the footer to give the annotation editor more room. Re-selecting formatted text, formulas, or Markdown bold now toggles styles cleanly."
+      },
+      {
+        "zh": "优化长章节「继续上次阅读」和目录跳转：远距离跳转先定位到目标附近再平滑收尾并校准落点，不再停在上方小节；修复调整浏览器窗口大小时的页面剧烈抖动与偶发卡顿。",
+        "en": "Improved Resume reading and outline jumps in long chapters: distant jumps land near the target, finish smoothly, and calibrate so headings align accurately. Also fixed page jitter and brief stalls when resizing the browser window."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-23",
     "version": "1.15.1",
     "features": [],
     "content": [

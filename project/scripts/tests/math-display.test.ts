@@ -22,6 +22,10 @@ test("Markdown inline MathFormula renders dfrac and op-limits while preserving o
   const html = renderToStaticMarkup(createElement(Markdown, { markdown: `求和 $${formula}$ 如下。`, lang: "zh" }));
   assert.match(html, /class="[^"]*\bop-limits\b/);
   assert.match(html, /class="[^"]*\bmfrac\b/);
+  assert.match(html, /class="katex"[^>]*data-tall-math=""/);
   const annotation = /<annotation encoding="application\/x-tex">([^<]+)<\/annotation>/.exec(html)?.[1];
   assert.equal(annotation?.trim(), formula);
+
+  const tagged = renderToStaticMarkup(createElement(Markdown, { markdown: "$$\nx = 1 \\tag{1}\n$$", lang: "zh" }));
+  assert.match(tagged, /class="katex-display"[^>]*data-math-tagged=""/);
 });

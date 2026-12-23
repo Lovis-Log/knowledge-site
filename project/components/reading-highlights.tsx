@@ -255,12 +255,21 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
     renderLayers();
     const registered = paint(savedPaint, ranges);
     let active = true;
-    const resize = layers.size ? new ResizeObserver(renderLayers) : null;
+    let layerFrame = 0;
+    const scheduleLayers = () => {
+      if (!active || layerFrame) return;
+      layerFrame = requestAnimationFrame(() => {
+        layerFrame = 0;
+        if (active) renderLayers();
+      });
+    };
+    const resize = layers.size ? new ResizeObserver(scheduleLayers) : null;
     if (layers.size && document.fonts.status === "loading")
-      void document.fonts.ready.then(() => { if (active) renderLayers(); });
+      void document.fonts.ready.then(() => { if (active) scheduleLayers(); });
     for (const block of layers.keys()) resize?.observe(block);
     return () => {
       active = false;
+      cancelAnimationFrame(layerFrame);
       resize?.disconnect();
       drawMathHighlights(layers, []);
       if (registered) CSS.highlights.delete(savedPaint);

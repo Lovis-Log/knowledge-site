@@ -2,12 +2,15 @@
 
 import { UiText } from "@/components/ui-text";
 import { uiLabel } from "@/lib/ui-language";
+import { isReadingJumping, READING_JUMP_DONE_EVENT, smartScrollToElement } from "@/lib/reading-scroll";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { TocItem } from "@/lib/toc";
 
 export function TableOfContents({ items }: { items: TocItem[] }) {
   const [activeId, setActiveId] = useState("");
+  const lockedId = useRef<string | null>(null);
+  const updateRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const headings = items
@@ -16,39 +19,111 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
     if (!headings.length) return;
 
     let frame = 0;
+    let resizeTimer = 0;
+    let visible: HTMLElement[] = [];
+
+    const refreshVisible = () => {
+      // 双语页面两版正文同时在 DOM 中，只缓存当前可见的那一版，避免每次滚动全量查布局
+      visible = headings.filter((heading) => heading.getClientRects().length > 0);
+    };
 
     const update = () => {
       frame = 0;
-      // 双语页面两版正文同时在 DOM 中，只统计当前可见的那一版
-      const visible = headings.filter((heading) => heading.getClientRects().length > 0);
+      if (lockedId.current || isReadingJumping()) return;
+      if (!visible.length) refreshVisible();
       if (!visible.length) return;
 
       let current = "";
       for (const heading of visible) {
         if (heading.getBoundingClientRect().top <= 120) current = heading.id;
       }
-      setActiveId(current || visible[0].id);
+      const next = current || visible[0].id;
+      setActiveId((prev) => (prev === next ? prev : next));
     };
 
+    updateRef.current = update;
+
     const onScroll = () => {
+      if (lockedId.current || isReadingJumping()) return;
       if (!frame) frame = requestAnimationFrame(update);
     };
 
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        refreshVisible();
+        onScroll();
+      }, 90);
+    };
+
+    const onJumpDone = () => {
+      if (lockedId.current) return;
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    const onHashChange = () => {
+      const raw = window.location.hash.slice(1);
+      if (!raw) return;
+      let id = raw;
+      try { id = decodeURIComponent(raw); } catch { return; }
+      const target = document.getElementById(id);
+      if (!target || !headings.includes(target)) return;
+      lockedId.current = id;
+      setActiveId(id);
+      smartScrollToElement(target, {
+        onDone(cancelled) {
+          if (lockedId.current === id) lockedId.current = null;
+          if (cancelled) updateRef.current?.();
+        },
+      });
+    };
+
+    refreshVisible();
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize, { passive: true });
+    window.addEventListener(READING_JUMP_DONE_EVENT, onJumpDone);
+    window.addEventListener("hashchange", onHashChange);
 
-    const observer = new MutationObserver(onScroll);
+    const observer = new MutationObserver(() => {
+      refreshVisible();
+      onScroll();
+    });
     // Switching the translation view hides one set of headings and reveals another.
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang", "data-reading-view"] });
 
     return () => {
+      updateRef.current = null;
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener(READING_JUMP_DONE_EVENT, onJumpDone);
+      window.removeEventListener("hashchange", onHashChange);
       observer.disconnect();
+      window.clearTimeout(resizeTimer);
       if (frame) cancelAnimationFrame(frame);
     };
   }, [items]);
+
+  function onItemClick(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    const hash = `#${id}`;
+    if (window.location.hash !== hash) {
+      history.pushState(history.state, "", hash);
+    }
+    lockedId.current = id;
+    setActiveId(id);
+    smartScrollToElement(target, {
+      onDone(cancelled) {
+        if (lockedId.current === id) lockedId.current = null;
+        if (cancelled) updateRef.current?.();
+      },
+    });
+  }
 
   if (!items.length) return null;
 
@@ -62,6 +137,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
               href={`#${item.id}`}
               aria-label={item.text}
               className={activeId === item.id ? "toc__link is-active" : "toc__link"}
+              onClick={(event) => onItemClick(event, item.id)}
               dangerouslySetInnerHTML={{ __html: item.html }}
             />
           </li>

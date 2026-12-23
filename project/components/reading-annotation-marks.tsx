@@ -3,6 +3,7 @@
 import { useLayoutEffect, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { annotationLines, type AnnotationFragment, type AnnotationLine } from "@/lib/annotation-line-geometry";
+import { isReadingJumping, READING_JUMP_DONE_EVENT } from "@/lib/reading-scroll";
 import { uiLabel } from "@/lib/ui-language";
 
 export type AnnotationLocation = { id: string; ranges: readonly Range[]; draft?: boolean };
@@ -279,6 +280,7 @@ export function ReadingAnnotationMarks({ root, locations, onOpen, hitAreas }: {
     }
     let active = true;
     let frame = 0;
+    let resizeTimer = 0;
     function update() {
       frame = 0;
       const next = measure(article!, locations);
@@ -288,24 +290,37 @@ export function ReadingAnnotationMarks({ root, locations, onOpen, hitAreas }: {
     function schedule() {
       if (active && !frame) frame = requestAnimationFrame(update);
     }
+    function scheduleSettled() {
+      if (!active) return;
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(schedule, 90);
+    }
+    function onContentVisibility() {
+      // Skip intermediate blocks flying past during a programmatic jump;
+      // measure once when the jump finishes at the destination.
+      if (!isReadingJumping()) schedule();
+    }
     update();
-    const observer = new ResizeObserver(schedule);
+    const observer = new ResizeObserver(scheduleSettled);
     observer.observe(article);
     // Page scroll is handled by the browser. Only nested scrollports change
     // the position or clipping of a selection relative to this layer.
     article.addEventListener("scroll", schedule, { capture: true, passive: true });
-    article.addEventListener("contentvisibilityautostatechange", schedule, true);
+    article.addEventListener("contentvisibilityautostatechange", onContentVisibility, true);
     article.addEventListener("load", schedule, true);
-    window.addEventListener("resize", schedule);
+    window.addEventListener("resize", scheduleSettled, { passive: true });
+    window.addEventListener(READING_JUMP_DONE_EVENT, schedule);
     void document.fonts.ready.then(schedule);
     return () => {
       active = false;
       cancelAnimationFrame(frame);
+      window.clearTimeout(resizeTimer);
       observer.disconnect();
       article.removeEventListener("scroll", schedule, true);
-      article.removeEventListener("contentvisibilityautostatechange", schedule, true);
+      article.removeEventListener("contentvisibilityautostatechange", onContentVisibility, true);
       article.removeEventListener("load", schedule, true);
-      window.removeEventListener("resize", schedule);
+      window.removeEventListener("resize", scheduleSettled);
+      window.removeEventListener(READING_JUMP_DONE_EVENT, schedule);
     };
   }, [root, locations, hitAreas]);
 

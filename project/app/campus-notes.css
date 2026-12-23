@@ -94,7 +94,7 @@ html[data-theme="dark"] [data-reading-preset="campus-notes"] .prose blockquote[d
 
 /* KaTeX emits inline chunks at outer operators. Wrap between those chunks,
    and keep the scroll area for any chunk wider than the reading column. */
-[data-reading-preset="campus-notes"] .prose .katex-display > .katex:not(:has(> .katex-html > .tag)) {
+[data-reading-preset="campus-notes"] .prose .katex-display:not([data-math-tagged]) > .katex {
   width: min-content;
   min-width: 100%;
   white-space: normal;

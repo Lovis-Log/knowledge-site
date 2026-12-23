@@ -1959,9 +1959,10 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
 }
 
 @media screen {
-  [data-reading-blocks-prepared] .prose > [data-reading-block-sized]:not([data-reading-block-measuring]) {
+  [data-reading-blocks-prepared] .prose > [data-reading-block-sized] {
     content-visibility: auto;
     contain-intrinsic-block-size: var(--reading-block-height);
+    contain-intrinsic-block-size: auto var(--reading-block-height);
   }
 }
 
@@ -2119,13 +2120,11 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
 
 /* Give tall inline fractions (\dfrac) and stacked large operators (\sum\limits)
    comfortable vertical breathing room without altering ordinary prose rhythm. */
-.prose :is(p, li, blockquote, td):has(.katex .mfrac),
-.prose :is(p, li, blockquote, td):has(.katex .op-limits) {
+.prose :is(p, li, blockquote, td):has(.katex[data-tall-math]) {
   line-height: 2.25;
 }
 
-.prose :not(.katex-display) > .katex:has(.mfrac),
-.prose :not(.katex-display) > .katex:has(.op-limits) {
+.prose :not(.katex-display) > .katex[data-tall-math] {
   display: inline-block;
   vertical-align: middle;
   padding-block: 0.12em;

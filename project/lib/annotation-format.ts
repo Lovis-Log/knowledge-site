@@ -3,7 +3,7 @@ import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
-import { mathEdgeRuns, mathStyleRun, wrapMath } from "./annotation-math";
+import { canonicalFlags, planMathFormat, stripMathFlag, type MathFormatPlan } from "./annotation-math";
 
 export const formats = ["large", "bold", "red"] as const;
 export type AnnotationFormat = typeof formats[number];
@@ -73,56 +73,436 @@ export function annotationFlags(node: RootContent) {
     .map(name => name[0]).join("");
 }
 
-function wrap(body: string, flags: string) {
-  return body && flags ? `<lm-${flags}>${body}</lm-${flags}>` : body;
+function wrapLm(body: string, flags: string) {
+  const normalized = canonicalFlags(flags);
+  return body && normalized ? `<lm-${normalized}>${body}</lm-${normalized}>` : body;
 }
+
+function canUseStrongMarker(body: string, marker: string) {
+  if (!body || !body.trim()) return false;
+  if (body !== body.trim()) return false;
+  if (body.includes("\n") || body.includes(marker)) return false;
+  // Leading or trailing punctuation can fail CommonMark flanking when adjacent
+  // to CJK or Latin characters; fall back to <lm-b> in those cases.
+  if (/^[\p{P}\p{S}]|[\p{P}\p{S}]$/u.test(body)) return false;
+  return true;
+}
+
+function wrapInlinePiece(body: string, lmFlags: string, strongMarker: string, preserveRaw?: string) {
+  if (!body) return { insert: "", inner: 0, length: 0 };
+  const normalizedLm = canonicalFlags(lmFlags);
+  if (!normalizedLm && !strongMarker) return { insert: body, inner: 0, length: body.length };
+  if (preserveRaw !== undefined && !normalizedLm && strongMarker) {
+    return { insert: preserveRaw, inner: strongMarker.length, length: body.length };
+  }
+  if (strongMarker && !normalizedLm) {
+    const lead = /^\s*/.exec(body)![0];
+    const trail = /\s*$/.exec(body)![0];
+    const core = body.slice(lead.length, body.length - trail.length);
+    if (!core) return { insert: body, inner: 0, length: body.length };
+    if (canUseStrongMarker(core, strongMarker)) {
+      const insert = lead + strongMarker + core + strongMarker + trail;
+      return { insert, inner: lead.length + strongMarker.length, length: core.length };
+    }
+    const wrapped = wrapLm(core, "b");
+    return { insert: lead + wrapped + trail, inner: lead.length + 6, length: core.length };
+  }
+  const combined = strongMarker ? canonicalFlags(normalizedLm + "b") : normalizedLm;
+  const insert = wrapLm(body, combined);
+  return { insert, inner: combined.length + 5, length: body.length };
+}
+
+function mathBounds(source: string, node: RootContent & { type: "inlineMath" | "math"; value: string }) {
+  const start = node.position?.start.offset;
+  const end = node.position?.end.offset;
+  if (start == null || end == null) return undefined;
+  const raw = source.slice(start, end);
+  if (node.type === "math") {
+    const openMatch = /^\$\$+/.exec(raw);
+    const closeMatch = /\$\$+$/.exec(raw);
+    if (!openMatch || !closeMatch) return undefined;
+    const openDelim = openMatch[0];
+    const closeDelim = closeMatch[0];
+    const innerStart = start + openDelim.length;
+    const innerEnd = end - closeDelim.length;
+    if (innerStart >= innerEnd) return undefined;
+    return { start, end, openDelim, closeDelim, innerStart, innerEnd, tex: source.slice(innerStart, innerEnd) };
+  }
+  const openMatch = /^\$+/.exec(raw);
+  const closeMatch = /\$+$/.exec(raw);
+  if (!openMatch || !closeMatch) return undefined;
+  const openDelim = openMatch[0];
+  const closeDelim = closeMatch[0];
+  const innerStart = start + openDelim.length;
+  const innerEnd = end - closeDelim.length;
+  if (innerStart >= innerEnd) return undefined;
+  return { start, end, openDelim, closeDelim, innerStart, innerEnd, tex: source.slice(innerStart, innerEnd) };
+}
+
+function isEditableWrapper(node: RootContent, source: string) {
+  const start = node.position?.start.offset;
+  const end = node.position?.end.offset;
+  if (start == null || end == null || source.slice(start, end).includes("\n")) return false;
+  return Boolean(annotationFlags(node) || node.type === "strong");
+}
+
+function strongMarkerOf(node: RootContent, source: string) {
+  if (node.type !== "strong") return "";
+  const start = node.position?.start.offset;
+  if (start == null) return "";
+  const pair = source.slice(start, start + 2);
+  return pair === "**" || pair === "__" ? pair : "";
+}
+
+export type FormatRun = {
+  start: number;
+  end: number;
+  left: number;
+  right: number;
+  flags: string;
+  math?: boolean;
+  /** @internal */
+  _kind: "inline" | "math" | "wrapper";
+  /** @internal */
+  _selFrom: number;
+  /** @internal */
+  _selTo: number;
+  /** @internal */
+  _wrapper?: RootContent;
+  /** @internal */
+  _math?: {
+    openDelim: string;
+    closeDelim: string;
+    innerStart: number;
+    innerEnd: number;
+    tex: string;
+    display: boolean;
+    plan: MathFormatPlan;
+    lmFlags: string;
+    strongMarker: string;
+  };
+};
 
 // Format inline runs independently. Markdown block markers, link destinations,
 // equation internals and fenced source must survive even a multi-line selection.
-export function formatRuns(tree: Root, source: string, from: number, to: number) {
-  const runs: { start: number; end: number; left: number; right: number; flags: string; math?: boolean }[] = [];
-  function visit(node: RootContent, wrapper?: RootContent) {
-    const start = node.position?.start.offset, end = node.position?.end.offset;
+export function formatRuns(tree: Root, source: string, from: number, to: number): FormatRun[] {
+  const runs: FormatRun[] = [];
+
+  function visit(node: RootContent, lmFlags = "", strongMarker = "", outerWrapper?: RootContent) {
+    const start = node.position?.start.offset;
+    const end = node.position?.end.offset;
     if (start == null || end == null || start >= to || end <= from) return;
-    if ("children" in node) {
-      const single = annotationFlags(node) && node.children.length === 1 && !source.slice(start, end).includes("\n");
-      for (const child of node.children) visit(child, single ? node : undefined);
+
+    if (node.type === "inlineMath" || node.type === "math") {
+      const bounds = mathBounds(source, node);
+      if (!bounds) return;
+      const inherited = canonicalFlags(lmFlags + (strongMarker ? "b" : ""));
+      const selFrom = Math.max(0, from - bounds.innerStart);
+      const selTo = Math.min(bounds.tex.length, to - bounds.innerStart);
+      const plan = planMathFormat(bounds.tex, selFrom, selTo, inherited);
+      if (!plan.hasContent) return;
+
+      const wrapperStart = outerWrapper?.position?.start.offset ?? start;
+      const wrapperEnd = outerWrapper?.position?.end.offset ?? end;
+      runs.push({
+        start: wrapperStart,
+        end: wrapperEnd,
+        left: Math.max(bounds.innerStart, from),
+        right: Math.min(bounds.innerEnd, to),
+        flags: plan.activeFlags,
+        math: node.type === "math" || !plan.coversAll,
+        _kind: outerWrapper ? "wrapper" : "math",
+        _selFrom: from,
+        _selTo: to,
+        _wrapper: outerWrapper,
+        _math: {
+          openDelim: bounds.openDelim,
+          closeDelim: bounds.closeDelim,
+          innerStart: bounds.innerStart,
+          innerEnd: bounds.innerEnd,
+          tex: bounds.tex,
+          display: node.type === "math",
+          plan,
+          lmFlags,
+          strongMarker,
+        },
+      });
       return;
     }
-    if (node.type === "inlineMath" || node.type === "math") {
-      if (from > start && to < end) {
-        runs.push(mathStyleRun(source, from, to));
-        return;
-      }
-      if (from > start || to < end) {
-        const offset = source.slice(start, end).indexOf(node.value, 1);
-        if (offset > 0) runs.push(...mathEdgeRuns(source, start + offset, start + offset + node.value.length, from, to));
-        return;
-      }
+
+    if ("children" in node) {
+      const ownLm = annotationFlags(node);
+      const ownStrong = strongMarkerOf(node, source);
+      const nextLm = ownLm ? canonicalFlags(lmFlags + ownLm) : lmFlags;
+      const nextStrong = ownStrong || strongMarker;
+      const nextOuter = outerWrapper ?? (isEditableWrapper(node, source) ? node : undefined);
+      for (const child of node.children) visit(child, nextLm, nextStrong, nextOuter);
+      return;
     }
-    if (node.type !== "text" && node.type !== "inlineMath" && node.type !== "inlineCode") return;
+
+    if (node.type !== "text" && node.type !== "inlineCode") return;
     const lo = node.type === "text" ? Math.max(from, start) : start;
     const hi = node.type === "text" ? Math.min(to, end) : end;
+    const combinedFlags = canonicalFlags(lmFlags + (strongMarker ? "b" : ""));
     for (const match of source.slice(lo, hi).matchAll(/[^\n]+/g)) {
       if (!match[0].trim()) continue;
-      const left = lo + match.index, right = left + match[0].length;
-      runs.push({ start: wrapper?.position?.start.offset ?? left, end: wrapper?.position?.end.offset ?? right,
-        left, right, flags: wrapper ? annotationFlags(wrapper) : "" });
+      const left = lo + match.index;
+      const right = left + match[0].length;
+      runs.push({
+        start: outerWrapper?.position?.start.offset ?? left,
+        end: outerWrapper?.position?.end.offset ?? right,
+        left,
+        right,
+        flags: combinedFlags,
+        _kind: outerWrapper ? "wrapper" : "inline",
+        _selFrom: from,
+        _selTo: to,
+        _wrapper: outerWrapper,
+      });
     }
   }
-  tree.children.forEach(child => visit(child));
+
+  tree.children.forEach((child) => visit(child));
   return runs;
 }
 
-export function formatChanges(source: string, runs: ReturnType<typeof formatRuns>, format: AnnotationFormat) {
+type RewriteResult = {
+  insert: string;
+  selStart: number;
+  selEnd: number;
+};
+
+function toggleInlineFlags(lmFlags: string, strongMarker: string, format: AnnotationFormat, remove: boolean) {
   const key = format[0];
-  const remove = runs.every(run => run.flags.includes(key));
-  return runs.map(({ start, end, left, right, flags, math }) => {
-    const next = remove ? flags.replace(key, "") : flags.includes(key) ? flags : flags + key;
-    if (math) return { from: start, to: end, ...wrapMath(source.slice(left, right), next), length: right - left };
-    const before = flags ? wrap(source.slice(start + flags.length + 5, left), flags) : "";
-    const after = flags ? wrap(source.slice(right, end - flags.length - 6), flags) : "";
-    const insert = before + wrap(source.slice(left, right), next) + after;
-    return { from: start, to: end, insert, inner: before.length + (next ? next.length + 5 : 0), length: right - left };
-  });
+  if (key === "b") {
+    if (remove) {
+      return { lmFlags: canonicalFlags(lmFlags.replaceAll("b", "")), strongMarker: "" };
+    }
+    if (strongMarker) {
+      return { lmFlags, strongMarker };
+    }
+    return { lmFlags: canonicalFlags(lmFlags + "b"), strongMarker: "" };
+  }
+  const nextLm = remove ? canonicalFlags(lmFlags.replaceAll(key, "")) : canonicalFlags(lmFlags + key);
+  return { lmFlags: nextLm, strongMarker };
+}
+
+function rewriteNode(
+  node: RootContent,
+  source: string,
+  from: number,
+  to: number,
+  lmFlags: string,
+  strongMarker: string,
+  format: AnnotationFormat,
+  remove: boolean,
+): RewriteResult {
+  const start = node.position?.start.offset ?? 0;
+  const end = node.position?.end.offset ?? 0;
+  const key = format[0];
+
+  if (node.type === "text") {
+    const raw = source.slice(start, end);
+    if (end <= from || start >= to) {
+      const wrapped = wrapInlinePiece(raw, lmFlags, strongMarker);
+      return { insert: wrapped.insert, selStart: -1, selEnd: -1 };
+    }
+    const lo = Math.max(start, from);
+    const hi = Math.min(end, to);
+    const before = source.slice(start, lo);
+    const middle = source.slice(lo, hi);
+    const after = source.slice(hi, end);
+    const next = toggleInlineFlags(lmFlags, strongMarker, format, remove);
+    const beforePart = wrapInlinePiece(before, lmFlags, strongMarker);
+    const middlePart = middle.trim()
+      ? wrapInlinePiece(middle, next.lmFlags, next.strongMarker)
+      : wrapInlinePiece(middle, lmFlags, strongMarker);
+    const afterPart = wrapInlinePiece(after, lmFlags, strongMarker);
+    const insert = beforePart.insert + middlePart.insert + afterPart.insert;
+    if (!middle.trim()) return { insert, selStart: -1, selEnd: -1 };
+    return {
+      insert,
+      selStart: beforePart.insert.length + middlePart.inner,
+      selEnd: beforePart.insert.length + middlePart.inner + middlePart.length,
+    };
+  }
+
+  if (node.type === "inlineCode") {
+    const raw = source.slice(start, end);
+    if (end <= from || start >= to) {
+      const wrapped = wrapInlinePiece(raw, lmFlags, strongMarker);
+      return { insert: wrapped.insert, selStart: -1, selEnd: -1 };
+    }
+    const next = toggleInlineFlags(lmFlags, strongMarker, format, remove);
+    const part = wrapInlinePiece(raw, next.lmFlags, next.strongMarker);
+    return { insert: part.insert, selStart: part.inner, selEnd: part.inner + part.length };
+  }
+
+  if (node.type === "inlineMath") {
+    const bounds = mathBounds(source, node);
+    const raw = source.slice(start, end);
+    if (!bounds || end <= from || start >= to) {
+      const wrapped = wrapInlinePiece(raw, lmFlags, strongMarker);
+      return { insert: wrapped.insert, selStart: -1, selEnd: -1 };
+    }
+    const inherited = canonicalFlags(lmFlags + (strongMarker ? "b" : ""));
+    const plan = planMathFormat(bounds.tex, from - bounds.innerStart, to - bounds.innerStart, inherited);
+    if (!plan.hasContent) {
+      const wrapped = wrapInlinePiece(raw, lmFlags, strongMarker);
+      return { insert: wrapped.insert, selStart: -1, selEnd: -1 };
+    }
+    if (plan.coversAll) {
+      const next = toggleInlineFlags(lmFlags, strongMarker, format, remove);
+      const cleanTex = stripMathFlag(bounds.tex, format);
+      const mathRaw = bounds.openDelim + cleanTex + bounds.closeDelim;
+      const part = wrapInlinePiece(mathRaw, next.lmFlags, next.strongMarker);
+      return { insert: part.insert, selStart: part.inner, selEnd: part.inner + part.length };
+    }
+    // Partial math inside an inline wrapper.
+    const applied = plan.apply(format, remove);
+    const mathRaw = bounds.openDelim + applied.tex + bounds.closeDelim;
+    const outerHadKey = remove && (lmFlags.includes(key) || (key === "b" && Boolean(strongMarker)));
+    const nextLm = outerHadKey ? canonicalFlags(lmFlags.replaceAll(key, "")) : lmFlags;
+    const nextStrong = outerHadKey && key === "b" ? "" : strongMarker;
+    const part = wrapInlinePiece(mathRaw, nextLm, nextStrong);
+    const mathOffset = part.inner + bounds.openDelim.length;
+    return {
+      insert: part.insert,
+      selStart: mathOffset + applied.selStart,
+      selEnd: mathOffset + applied.selEnd,
+    };
+  }
+
+  if ("children" in node) {
+    const ownLm = annotationFlags(node);
+    const ownStrong = strongMarkerOf(node, source);
+    // Keep an already-bold Markdown strong node verbatim when adding bold.
+    if (
+      ownStrong &&
+      !lmFlags &&
+      !remove &&
+      format === "bold" &&
+      from <= start &&
+      to >= end
+    ) {
+      const raw = source.slice(start, end);
+      return {
+        insert: raw,
+        selStart: ownStrong.length,
+        selEnd: raw.length - ownStrong.length,
+      };
+    }
+
+    if (ownLm || ownStrong) {
+      const nextLm = ownLm ? canonicalFlags(lmFlags + ownLm) : lmFlags;
+      const nextStrong = ownStrong || strongMarker;
+      let out = "";
+      let selStart = -1;
+      let selEnd = -1;
+      for (const child of node.children) {
+        const res = rewriteNode(child, source, from, to, nextLm, nextStrong, format, remove);
+        const base = out.length;
+        out += res.insert;
+        if (res.selStart >= 0 && res.selEnd >= res.selStart) {
+          if (selStart < 0) selStart = base + res.selStart;
+          selEnd = base + res.selEnd;
+        }
+      }
+      return { insert: out, selStart, selEnd };
+    }
+
+    // Ordinary Markdown inline container (emphasis, delete, link): keep its syntax intact.
+    const first = node.children[0]?.position?.start.offset;
+    const last = node.children.at(-1)?.position?.end.offset;
+    if (first == null || last == null) {
+      const raw = source.slice(start, end);
+      const part = wrapInlinePiece(raw, lmFlags, strongMarker);
+      return { insert: part.insert, selStart: -1, selEnd: -1 };
+    }
+    const prefix = source.slice(start, first);
+    const suffix = source.slice(last, end);
+    let innerOut = "";
+    let selStart = -1;
+    let selEnd = -1;
+    for (const child of node.children) {
+      const res = rewriteNode(child, source, from, to, lmFlags, strongMarker, format, remove);
+      const base = innerOut.length;
+      innerOut += res.insert;
+      if (res.selStart >= 0 && res.selEnd >= res.selStart) {
+        if (selStart < 0) selStart = prefix.length + base + res.selStart;
+        selEnd = prefix.length + base + res.selEnd;
+      }
+    }
+    return { insert: prefix + innerOut + suffix, selStart, selEnd };
+  }
+
+  const raw = source.slice(start, end);
+  const part = wrapInlinePiece(raw, lmFlags, strongMarker);
+  return { insert: part.insert, selStart: -1, selEnd: -1 };
+}
+
+export function formatChanges(source: string, runs: FormatRun[], format: AnnotationFormat) {
+  if (!runs.length) return [];
+  const key = format[0];
+  const remove = runs.every((run) => run.flags.includes(key));
+  const changes: { from: number; to: number; insert: string; inner: number; length: number }[] = [];
+  const handledWrappers = new Set<RootContent>();
+
+  for (const run of runs) {
+    if (run._kind === "wrapper" && run._wrapper) {
+      if (handledWrappers.has(run._wrapper)) continue;
+      handledWrappers.add(run._wrapper);
+      const wStart = run._wrapper.position?.start.offset ?? run.start;
+      const wEnd = run._wrapper.position?.end.offset ?? run.end;
+      const rewritten = rewriteNode(run._wrapper, source, run._selFrom, run._selTo, "", "", format, remove);
+      const inner = rewritten.selStart >= 0 ? rewritten.selStart : 0;
+      const length = rewritten.selStart >= 0 && rewritten.selEnd >= rewritten.selStart
+        ? rewritten.selEnd - rewritten.selStart
+        : rewritten.insert.length;
+      changes.push({ from: wStart, to: wEnd, insert: rewritten.insert, inner, length });
+      continue;
+    }
+
+    if (run._kind === "math" && run._math) {
+      const info = run._math;
+      if (!info.display && info.plan.coversAll) {
+        const next = toggleInlineFlags(info.lmFlags, info.strongMarker, format, remove);
+        const cleanTex = stripMathFlag(info.tex, format);
+        const mathRaw = info.openDelim + cleanTex + info.closeDelim;
+        const part = wrapInlinePiece(mathRaw, next.lmFlags, next.strongMarker);
+        changes.push({
+          from: run.start,
+          to: run.end,
+          insert: part.insert,
+          inner: part.inner,
+          length: part.length,
+        });
+      } else {
+        const applied = info.plan.apply(format, remove);
+        changes.push({
+          from: info.innerStart,
+          to: info.innerEnd,
+          insert: applied.tex,
+          inner: applied.selStart,
+          length: Math.max(0, applied.selEnd - applied.selStart),
+        });
+      }
+      continue;
+    }
+
+    const body = source.slice(run.left, run.right);
+    const next = remove
+      ? canonicalFlags(run.flags.replaceAll(key, ""))
+      : canonicalFlags(run.flags + key);
+    const insert = wrapLm(body, next);
+    changes.push({
+      from: run.left,
+      to: run.right,
+      insert,
+      inner: next ? next.length + 5 : 0,
+      length: body.length,
+    });
+  }
+
+  return changes;
 }

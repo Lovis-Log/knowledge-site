@@ -13,7 +13,7 @@ import {
 import { createPortal } from "react-dom";
 import { annotationMarkdownLimit, annotationTitleLimit } from "@/lib/reading-annotation-types";
 import type { AnnotationExcerptPart } from "@/lib/reading-annotation-anchor";
-import { uiLabel } from "@/lib/ui-language";
+import { uiLabel, uiPlaceholder } from "@/lib/ui-language";
 import { AnnotationMarkdown, MathFormula } from "./markdown";
 import AnnotationEditor from "./annotation-editor";
 import { trackAnnotationSelection } from "./annotation-selection";
@@ -495,39 +495,48 @@ export function ReadingAnnotationPanel({
               <summary className={styles.quoteLabel}><UiText zh="原文" en="Source text" /></summary>
               <SourceQuote parts={original} excerpt={draft?.excerpt} />
             </details>
-            <label className={styles.label} htmlFor={inputTitleId}>
-              <UiText zh="批注标题（选填）" en="Annotation title (optional)" />
-            </label>
             <input id={inputTitleId} className={styles.titleInput} type="text" value={draft?.title ?? ""}
-              maxLength={annotationTitleLimit} onFocus={recordUnoccludedHeight} onChange={(event) => onTitleChange(event.target.value)} />
-            <div className={styles.editorBar}>
-              <div className={styles.segmented} role="group" {...uiLabel("编辑或预览批注", "Edit or preview annotation")}>
-                <button type="button" aria-pressed={!previewing} onClick={() => setPreviewing(false)}><UiText zh="编辑" en="Edit" /></button>
-                <button type="button" aria-pressed={previewing} onClick={() => setPreviewing(true)}><UiText zh="预览" en="Preview" /></button>
+              maxLength={annotationTitleLimit} onFocus={recordUnoccludedHeight} onChange={(event) => onTitleChange(event.target.value)}
+              {...uiLabel("批注标题（选填）", "Annotation title (optional)")}
+              {...uiPlaceholder("批注标题（选填）", "Annotation title (optional)")} />
+            <div className={styles.editorWorkspace}>
+              <div className={styles.editorRail}>
+                <div className={styles.segmented} role="group" {...uiLabel("编辑或预览批注", "Edit or preview annotation")}>
+                  <button type="button" aria-pressed={!previewing} onClick={() => setPreviewing(false)}>
+                    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 20h9" />
+                      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                    </svg>
+                    <span><UiText zh="编辑" en="Edit" /></span>
+                  </button>
+                  <button type="button" aria-pressed={previewing} onClick={() => setPreviewing(true)}>
+                    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <span><UiText zh="预览" en="Preview" /></span>
+                  </button>
+                </div>
+                <button type="button" className={styles.autosave} role="switch" aria-checked={autosave}
+                  onClick={() => onAutosave(!autosave)}>
+                  <span aria-hidden="true" className={styles.track} />
+                  <span className={styles.autosaveLabel}><UiText zh="实时保存" en="Autosave" /></span>
+                </button>
               </div>
-              <button type="button" className={styles.autosave} role="switch" aria-checked={autosave}
-                onClick={() => onAutosave(!autosave)}>
-                <span aria-hidden="true" className={styles.track} />
-                <UiText zh="实时保存" en="Autosave" />
-              </button>
-            </div>
-            <div className={styles.editor}>
-              {previewing && (markdown.trim() ? (
-                <div className={`${styles.markdownBody} ${styles.previewBody}`}><AnnotationMarkdown markdown={markdown} /></div>
-              ) : (
-                <p className={styles.empty}><UiText zh="还没有内容可预览。" en="Nothing to preview yet." /></p>
-              ))}
-              <div className={styles.field} hidden={previewing}>
-                <span className={styles.label} id={markdownId}>
-                  <UiText zh="批注内容（支持 Markdown、表格与公式）" en="Annotation (Markdown, tables and math)" />
-                </span>
-                <AnnotationEditor value={markdown} label={markdownId} counter={counterId} invalid={overLimit}
-                  autoFocus={!mobile} onFocus={recordUnoccludedHeight} onChange={onChange}
-                  onSave={() => { if (canSave) { onSave(); setPreviewing(false); } }} />
-              </div>
-              <div className={overLimit ? styles.counterOver : styles.counter} id={counterId} aria-live={overLimit ? "polite" : undefined}>
-                <UiText zh={`${bytes} / ${annotationMarkdownLimit} 字节`} en={`${bytes} / ${annotationMarkdownLimit} bytes`} />
-                {autosave && saving && <span role="status"><UiText zh=" · 保存中…" en=" · Saving…" /></span>}
+              <div className={styles.editor}>
+                {previewing && (markdown.trim() ? (
+                  <div className={`${styles.markdownBody} ${styles.previewBody}`}><AnnotationMarkdown markdown={markdown} /></div>
+                ) : (
+                  <p className={styles.empty}><UiText zh="还没有内容可预览。" en="Nothing to preview yet." /></p>
+                ))}
+                <div className={styles.field} hidden={previewing}>
+                  <span className={styles.srOnly} id={markdownId}>
+                    <UiText zh="批注内容（支持 Markdown、表格与公式）" en="Annotation (Markdown, tables and math)" />
+                  </span>
+                  <AnnotationEditor value={markdown} label={markdownId} counter={counterId} invalid={overLimit}
+                    autoFocus={!mobile} onFocus={recordUnoccludedHeight} onChange={onChange}
+                    onSave={() => { if (canSave) { onSave(); setPreviewing(false); } }} />
+                </div>
               </div>
             </div>
           </>
@@ -538,6 +547,10 @@ export function ReadingAnnotationPanel({
           <button type="button" className={styles.button} onClick={onCancel}>
             {autosave ? <UiText zh="返回" en="Back" /> : <UiText zh="取消" en="Cancel" />}
           </button>
+          <div className={overLimit ? styles.counterOver : styles.counter} id={counterId} aria-live={overLimit ? "polite" : undefined}>
+            <UiText zh={`${bytes} / ${annotationMarkdownLimit} 字节`} en={`${bytes} / ${annotationMarkdownLimit} bytes`} />
+            {autosave && saving && <span role="status"><UiText zh=" · 保存中…" en=" · Saving…" /></span>}
+          </div>
           <button type="button" className={`${styles.button} ${styles.primary}`} onClick={() => {
             if (canSave) { onSave(); setPreviewing(false); }
           }} disabled={!canSave}><UiText zh="保存" en="Save" /></button>

@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "re
 import { createPortal } from "react-dom";
 import { queueReadingWrite } from "@/lib/reading-state-client";
 import { nextObservedAt } from "@/lib/reading-queue-policy";
+import { cancelReadingJump, isReadingJumping, READING_JUMP_DONE_EVENT, smartScrollToArticlePercent } from "@/lib/reading-scroll";
 import type { ReadingProgressEntry } from "@/lib/reading-state-types";
 import { uiLabel } from "@/lib/ui-language";
 import { UiText } from "./ui-text";
@@ -18,6 +19,10 @@ function currentPercent(max: number) {
   return Math.min(100, Math.max(0, window.scrollY / max * 100));
 }
 
+function displayPercent(value: number) {
+  return value >= 100 ? 100 : Math.floor(value);
+}
+
 type SyncProgress = (account: string | undefined, saved: ReadingProgressEntry | undefined) => void;
 
 export function ReadingProgress({ book, chapter, account, entry, resumeSlot, topSlot, mobileTopSlot }: {
@@ -29,7 +34,7 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot, top
   topSlot: RefObject<HTMLDivElement | null>;
   mobileTopSlot: RefObject<HTMLDivElement | null>;
 }) {
-  const [percent, setPercent] = useState(0);
+  const [shown, setShown] = useState(0);
   const [canResume, setCanResume] = useState(false);
   const [slots, setSlots] = useState<(HTMLDivElement | null)[]>([]);
   const syncProgress = useRef<SyncProgress | null>(null);
@@ -46,13 +51,14 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot, top
     let canOpen = false;
     let opened = false;
     let resumePoint: number | undefined;
-    let restorePercent: number | undefined;
-    let restoreTarget: number | undefined;
+    let restoring = false;
     let lastScrollY = window.scrollY;
     let furthest = 0;
     let observedAt = 0;
     let dirty: ReadingProgressEntry | undefined;
     let saveTimer = 0;
+    let scrollFrame = 0;
+    let layoutTimer = 0;
 
     const isCurrentArticle = () => article.isConnected && window.location.pathname === pathname;
     const flush = () => {
@@ -63,27 +69,34 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot, top
       dirty = undefined;
     };
 
-    const updateLayout = () => {
+    const syncDisplayedPercent = () => {
       if (!isCurrentArticle()) return;
-      const max = scrollMax(article);
-      if (restorePercent !== undefined && document.visibilityState === "visible") {
-        const target = max * restorePercent / 100;
-        if (restoreTarget === undefined || Math.abs(restoreTarget - target) > 1) {
-          restoreTarget = target;
-          // Use the same CSS scroll behavior as outline links, including reduced motion.
-          if (Math.abs(window.scrollY - target) > 1) window.scrollTo({ top: target });
-        }
-      }
-      setPercent(currentPercent(max));
+      const next = displayPercent(currentPercent(scrollMax(article)));
+      setShown((prev) => (prev === next ? prev : next));
+    };
+
+    const scheduleLayoutSync = () => {
+      window.clearTimeout(layoutTimer);
+      layoutTimer = window.setTimeout(() => {
+        if (!scrollFrame) scrollFrame = requestAnimationFrame(() => {
+          scrollFrame = 0;
+          syncDisplayedPercent();
+        });
+      }, 90);
     };
 
     navigateProgress.current = (action) => {
       const target = action === "top" ? 0 : resumePoint;
       if (target === undefined || !isCurrentArticle()) return;
       if (window.location.hash) history.replaceState(history.state, "", window.location.pathname + window.location.search);
-      restoreTarget = undefined;
-      restorePercent = target;
-      updateLayout();
+      restoring = true;
+      smartScrollToArticlePercent(article, target, {
+        onDone() {
+          restoring = false;
+          lastScrollY = window.scrollY;
+          syncDisplayedPercent();
+        },
+      });
     };
 
     function open() {
@@ -92,42 +105,36 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot, top
       queueReadingWrite(owner, { book, chapter, openedAt: Date.now() });
     }
 
-    function stopRestoring() {
-      restorePercent = undefined;
-      restoreTarget = undefined;
-    }
-
-    function interruptRestore() {
-      if (restoreTarget !== undefined && Math.abs(window.scrollY - restoreTarget) > 1) {
-        lastScrollY = window.scrollY;
-        window.scrollTo({ top: lastScrollY, behavior: "instant" });
-      }
-      stopRestoring();
-    }
-
-    const onScroll = () => {
+    const handleScrollFrame = () => {
+      scrollFrame = 0;
       if (!isCurrentArticle() || document.visibilityState !== "visible") return;
       const y = window.scrollY;
       const position = currentPercent(scrollMax(article));
-      setPercent(position);
+      const next = displayPercent(position);
+      setShown((prev) => (prev === next ? prev : next));
       if (y === lastScrollY) return;
       lastScrollY = y;
-      // Layout growth and scroll anchoring must not replace the saved resume point.
-      if (restorePercent !== undefined) return;
-      stopRestoring();
+      // Programmatic jumps must not overwrite the saved resume point mid-flight.
+      if (restoring || isReadingJumping()) return;
       furthest = Math.max(furthest, position);
       observedAt = nextObservedAt(observedAt);
       dirty = { book, chapter, resume: position, furthest, observedAt, lastReadAt: Date.now() };
       if (!saveTimer) saveTimer = window.setTimeout(flush, 3500);
     };
 
-    const onKey = (event: KeyboardEvent) => {
-      if (/^(Arrow|Page|Home$|End$| $)/.test(event.key)) interruptRestore();
+    const onScroll = () => {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(handleScrollFrame);
     };
+
+    const onJumpDone = () => {
+      lastScrollY = window.scrollY;
+      syncDisplayedPercent();
+    };
+
     const onVisibility = () => {
       if (document.visibilityState === "visible") {
         open();
-        updateLayout();
+        syncDisplayedPercent();
       } else flush();
     };
 
@@ -139,7 +146,8 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot, top
         opened = false;
         furthest = 0;
         observedAt = 0;
-        interruptRestore();
+        restoring = false;
+        cancelReadingJump(false);
         resumePoint = undefined;
         setCanResume(false);
         lastScrollY = window.scrollY;
@@ -159,39 +167,33 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot, top
       flush();
     };
 
-    const observer = new ResizeObserver(updateLayout);
+    const observer = new ResizeObserver(scheduleLayoutSync);
     observer.observe(article);
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", updateLayout);
+    window.addEventListener("resize", scheduleLayoutSync, { passive: true });
     window.addEventListener("pagehide", flush);
-    window.addEventListener("wheel", interruptRestore, { passive: true });
-    window.addEventListener("touchstart", interruptRestore, { passive: true });
-    window.addEventListener("pointerdown", interruptRestore, { passive: true });
-    window.addEventListener("keydown", onKey);
-    window.addEventListener("hashchange", stopRestoring);
+    window.addEventListener(READING_JUMP_DONE_EVENT, onJumpDone);
     document.addEventListener("visibilitychange", onVisibility);
-    updateLayout();
+    syncDisplayedPercent();
     return () => {
       syncProgress.current = null;
       navigateProgress.current = null;
+      if (restoring) cancelReadingJump(false);
       // Routing may already have moved the viewport or detached the chapter.
       flush();
       observer.disconnect();
+      cancelAnimationFrame(scrollFrame);
+      window.clearTimeout(layoutTimer);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", updateLayout);
+      window.removeEventListener("resize", scheduleLayoutSync);
       window.removeEventListener("pagehide", flush);
-      window.removeEventListener("wheel", interruptRestore);
-      window.removeEventListener("touchstart", interruptRestore);
-      window.removeEventListener("pointerdown", interruptRestore);
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("hashchange", stopRestoring);
+      window.removeEventListener(READING_JUMP_DONE_EVENT, onJumpDone);
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [book, chapter]);
 
   useEffect(() => { syncProgress.current?.(account, entry); }, [account, entry, book, chapter]);
 
-  const shown = percent >= 100 ? 100 : Math.floor(percent);
   return (
     <><div className="chapter-progress">
       <div className="chapter-progress__label" aria-hidden="true">

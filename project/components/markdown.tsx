@@ -138,7 +138,17 @@ export function MathFormula({ tex, display = false }: { tex: string; display?: b
   // Use both visual glyphs and MathML directly, keeping the outer element
   // available to reading controls.
   if (html.startsWith(opening) && html.endsWith("</span>")) {
-    return <span className={name} dangerouslySetInnerHTML={{ __html: html.slice(opening.length, -7) }} />;
+    const inner = html.slice(opening.length, -7);
+    const tall = !display && /class="[^"]*\b(?:mfrac|op-limits)\b/.test(inner);
+    const tagged = display && /class="[^"]*\btag\b/.test(inner);
+    return (
+      <span
+        className={name}
+        data-tall-math={tall ? "" : undefined}
+        data-math-tagged={tagged ? "" : undefined}
+        dangerouslySetInnerHTML={{ __html: inner }}
+      />
+    );
   }
   return <span className="katex-error" style={{ color: "#cc0000" }} title={errorMessage}>{tex}</span>;
 }

@@ -4,6 +4,7 @@ import { useCallback, useLayoutEffect, useMemo, useRef, useState, type RefObject
 import { annotationExcerpt, createAnnotationAnchor, indexAnnotations, resolveAnnotation, type AnnotationIndex } from "@/lib/reading-annotation-anchor";
 import { annotationEntries, useReadingAnnotations } from "@/lib/reading-annotations-client";
 import { annotationMarkdownLimit, type NewAnnotation } from "@/lib/reading-annotation-types";
+import { smartScroll } from "@/lib/reading-scroll";
 import type { HighlightView } from "@/lib/reading-state-types";
 import { setLanguage } from "./language-toggle";
 import { setReadingView } from "./reading-toolbar";
@@ -190,11 +191,14 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
     }
     if (mobile) close(false);
     requestAnimationFrame(() => {
-      const display = element.closest(".katex-display");
-      const box = display?.getBoundingClientRect() ?? range.getClientRects()[0] ?? element.getBoundingClientRect();
-      const header = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
-      const offset = Math.max(header, 0) + Math.min(100, window.innerHeight * 0.12);
-      window.scrollTo({ top: window.scrollY + box.top - offset });
+      smartScroll(() => {
+        if (!element.isConnected) return null;
+        const display = element.closest(".katex-display");
+        const box = display?.getBoundingClientRect() ?? range.getClientRects()[0] ?? element.getBoundingClientRect();
+        const header = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+        const offset = Math.max(header, 0) + Math.min(100, window.innerHeight * 0.12);
+        return Math.max(0, window.scrollY + box.top - offset);
+      });
     });
   }
 

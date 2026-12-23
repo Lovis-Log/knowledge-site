@@ -110,7 +110,14 @@ export function Segmented<T extends string>({
     if (selected === null) return;
     const element = container.current;
     if (!element) return;
-    const observer = new ResizeObserver(measure);
+    let frame = 0;
+    const scheduleMeasure = () => {
+      if (!frame) frame = requestAnimationFrame(() => {
+        frame = 0;
+        measure();
+      });
+    };
+    const observer = new ResizeObserver(scheduleMeasure);
     observer.observe(element);
     element
       .querySelectorAll<HTMLElement>(".segmented__btn")
@@ -121,14 +128,15 @@ export function Segmented<T extends string>({
     };
     const rootObserver = new MutationObserver(sync);
     rootObserver.observe(document.documentElement, { attributes: true, attributeFilter: [attribute] });
-    window.addEventListener("resize", measure);
+    window.addEventListener("resize", scheduleMeasure, { passive: true });
     let live = true;
-    document.fonts?.ready.then(() => { if (live) measure(); }).catch(() => {});
+    document.fonts?.ready.then(() => { if (live) scheduleMeasure(); }).catch(() => {});
     return () => {
       live = false;
+      cancelAnimationFrame(frame);
       observer.disconnect();
       rootObserver.disconnect();
-      window.removeEventListener("resize", measure);
+      window.removeEventListener("resize", scheduleMeasure);
     };
   }, [selected, measure, preference, fallback, attribute, values]);
 

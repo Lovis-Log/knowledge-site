@@ -2,9 +2,10 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { EditorSelection, EditorState } from "@codemirror/state";
-import { EditorView, drawSelection, keymap } from "@codemirror/view";
+import { EditorView, drawSelection, keymap, placeholder } from "@codemirror/view";
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { formatChanges, formatRuns, formats, type AnnotationFormat } from "@/lib/annotation-format";
+import { balanceStyleReplacement } from "@/lib/annotation-math";
 import { annotationPaste } from "@/lib/annotation-paste";
 import { uiLabel } from "@/lib/ui-language";
 import { editAdjacentFormula, liveMarkdown } from "./annotation-live-markdown";
@@ -17,6 +18,20 @@ const labels = {
   red: uiLabel("标红", "Red text"),
 };
 
+function buildEditorPlaceholder() {
+  const wrap = document.createElement("span");
+  const zh = document.createElement("span");
+  zh.dataset.uiBlock = "zh";
+  zh.lang = "zh-CN";
+  zh.textContent = "批注内容（支持 Markdown、表格与公式）";
+  const en = document.createElement("span");
+  en.dataset.uiBlock = "en";
+  en.lang = "en";
+  en.textContent = "Annotation (Markdown, tables and math)";
+  wrap.append(zh, en);
+  return wrap;
+}
+
 function selectedRuns(view: EditorView) {
   const { from, to } = view.state.selection.main;
   return formatRuns(view.state.field(liveMarkdown).tree, view.state.doc.toString(), from, to);
@@ -27,10 +42,14 @@ function selectedRuns(view: EditorView) {
 function replaceMathSelection(view: EditorView, input: string, forward = false) {
   let { from, to, empty } = view.state.selection.main;
   let partial = false, mixed = false;
+  let formulaStart = 0, formulaEnd = 0;
   view.state.field(liveMarkdown).atoms.between(from, to, (a, b, deco) => {
     if (!deco.spec.widget) return;
-    if (from > a && to < b) partial = true;
-    else if ((from > a && from < b) || (to > a && to < b)) mixed = true;
+    if (from > a && to < b) {
+      partial = true;
+      formulaStart = a;
+      formulaEnd = b;
+    } else if ((from > a && from < b) || (to > a && to < b)) mixed = true;
   });
   if (mixed) {
     view.dispatch({ ...view.state.replaceSelection(input), userEvent: input ? "input.type" : "delete.selection" });
@@ -46,9 +65,14 @@ function replaceMathSelection(view: EditorView, input: string, forward = false) 
     else from -= adjacent.length;
   }
   const script = from !== to && /[_^]/.test(view.state.sliceDoc(from - 1, from));
-  const insert = script ? "{" + input + "}" : input;
-  view.dispatch({ changes: { from, to, insert }, selection: { anchor: from + insert.length - Number(script) },
-    userEvent: input ? "input.type" : "delete.selection" });
+  const rawInsert = script ? "{" + input + "}" : input;
+  const formula = view.state.sliceDoc(formulaStart, formulaEnd);
+  const balanced = balanceStyleReplacement(formula, from - formulaStart, to - formulaStart, rawInsert);
+  view.dispatch({
+    changes: { from: formulaStart + balanced.from, to: formulaStart + balanced.to, insert: balanced.insert },
+    selection: { anchor: formulaStart + balanced.cursor - Number(script) },
+    userEvent: input ? "input.type" : "delete.selection",
+  });
   return true;
 }
 
@@ -58,7 +82,11 @@ function format(view: EditorView, name: AnnotationFormat) {
   const first = changes[0], last = changes[changes.length - 1];
   const set = view.state.changes(changes);
   const start = first.from + first.inner;
-  const end = set.mapPos(last.from, -1) + last.inner + last.length;
+  let shift = 0;
+  for (let i = 0; i < changes.length - 1; i++) {
+    shift += changes[i].insert.length - (changes[i].to - changes[i].from);
+  }
+  const end = last.from + shift + last.inner + last.length;
   const backwards = view.state.selection.main.head === view.state.selection.main.from;
   view.dispatch({ changes: set, selection: EditorSelection.single(backwards ? end : start, backwards ? start : end),
     userEvent: "input.format" });
@@ -154,7 +182,8 @@ export default function AnnotationEditor(props: Props) {
     const view = new EditorView({
       parent: container, doc: current.current.value,
       extensions: [
-        EditorState.allowMultipleSelections.of(false), EditorView.lineWrapping, history(), drawSelection(), liveMarkdown,
+        EditorState.allowMultipleSelections.of(false), EditorView.lineWrapping, history(), drawSelection(),
+        placeholder(buildEditorPlaceholder), liveMarkdown,
         EditorView.contentAttributes.of({ role: "textbox", "aria-multiline": "true", spellcheck: "true",
           "aria-labelledby": current.current.label, "aria-describedby": current.current.counter,
           "aria-keyshortcuts": "F2 Alt+F10" }),

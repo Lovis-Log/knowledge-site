@@ -23,6 +23,46 @@ function letters(root: Element, visit: (text: Text, offset: number, char: string
   }
 }
 
+const mappableCommand = new Set([
+  // Greek letters (lowercase, uppercase, variants)
+  "\\alpha", "\\beta", "\\gamma", "\\delta", "\\epsilon", "\\varepsilon", "\\zeta", "\\eta",
+  "\\theta", "\\vartheta", "\\iota", "\\kappa", "\\lambda", "\\mu", "\\nu", "\\xi", "\\pi", "\\varpi",
+  "\\rho", "\\varrho", "\\sigma", "\\varsigma", "\\tau", "\\upsilon", "\\phi", "\\varphi", "\\chi", "\\psi", "\\omega",
+  "\\Gamma", "\\Delta", "\\Theta", "\\Lambda", "\\Xi", "\\Pi", "\\Sigma", "\\Upsilon", "\\Phi", "\\Psi", "\\Omega",
+  // Relations, logic, arrows
+  "\\le", "\\leq", "\\leqslant", "\\ge", "\\geq", "\\geqslant", "\\ne", "\\neq", "\\equiv", "\\approx",
+  "\\sim", "\\simeq", "\\cong", "\\propto", "\\in", "\\notin", "\\ni", "\\subset", "\\subseteq", "\\supset", "\\supseteq",
+  "\\subsetneq", "\\supsetneq", "\\prec", "\\succ", "\\preceq", "\\succeq", "\\parallel", "\\perp", "\\mid", "\\nmid",
+  "\\vdash", "\\models", "\\iff", "\\implies", "\\impliedby", "\\Rightarrow", "\\Leftarrow", "\\Leftrightarrow",
+  "\\to", "\\rightarrow", "\\leftarrow", "\\leftrightarrow", "\\mapsto", "\\longmapsto",
+  "\\longrightarrow", "\\longleftarrow", "\\longleftrightarrow", "\\uparrow", "\\downarrow",
+  "\\forall", "\\exists", "\\nexists", "\\neg", "\\lnot", "\\land", "\\lor", "\\wedge", "\\vee",
+  "\\top", "\\bot", "\\therefore", "\\because",
+  // Binary & big operators, sets
+  "\\pm", "\\mp", "\\times", "\\div", "\\cdot", "\\ast", "\\star", "\\circ", "\\bullet",
+  "\\oplus", "\\ominus", "\\otimes", "\\odot", "\\cup", "\\cap", "\\setminus", "\\uplus", "\\sqcap", "\\sqcup",
+  "\\triangle", "\\triangledown", "\\diamond", "\\dagger", "\\ddagger",
+  "\\sum", "\\prod", "\\coprod", "\\int", "\\iint", "\\iiint", "\\oint",
+  "\\bigcup", "\\bigcap", "\\bigoplus", "\\bigotimes", "\\bigvee", "\\bigwedge",
+  // Named math functions
+  "\\lim", "\\limsup", "\\liminf", "\\sup", "\\inf", "\\max", "\\min", "\\arg", "\\deg", "\\det", "\\dim",
+  "\\exp", "\\gcd", "\\hom", "\\ker", "\\lg", "\\ln", "\\log", "\\Pr",
+  "\\sin", "\\cos", "\\tan", "\\cot", "\\sec", "\\csc", "\\arcsin", "\\arccos", "\\arctan", "\\sinh", "\\cosh", "\\tanh",
+  // Misc symbols & escaped visible delimiters
+  "\\infty", "\\partial", "\\nabla", "\\emptyset", "\\varnothing", "\\aleph", "\\hbar", "\\ell", "\\wp",
+  "\\Re", "\\Im", "\\angle", "\\measuredangle", "\\square", "\\blacksquare",
+  "\\cdots", "\\ldots", "\\dots", "\\vdots", "\\ddots", "\\prime",
+  "\\{", "\\}", "\\|", "\\%", "\\$", "\\&", "\\#", "\\_",
+]);
+
+function parseColorCode(color: string | undefined) {
+  if (!color) return 0;
+  const hex = /^#([0-9a-f]{6})$/i.exec(color.trim());
+  if (hex) return parseInt(hex[1], 16);
+  const rgb = color.match(/\d+/g)?.map(Number);
+  return rgb && rgb.length === 3 ? rgb[0] * 65536 + rgb[1] * 256 + rgb[2] : 0;
+}
+
 // A fraction's HTML stores the denominator first. Match glyphs against an
 // off-screen KaTeX render with a distinct colour per source token, never by
 // guessing a character offset from the width or the order in the input.
@@ -31,10 +71,12 @@ function mapGlyphs(dom: HTMLElement, info: FormulaInfo): Glyph[] {
   if (!visible) return [];
   const tokens: MathSpan[] = [];
   const input = info.source.replace(
-    /\\(?:left|right|middle|[bB]igg?[lr]?)\b\s*(?:\\[a-zA-Z]+|\\.|.)|\\(?:begin|end|textcolor|color|operatorname|text)\s*\{[^{}]*\}|\\[a-zA-Z]+|\\.|[^\s{}^_&]/gu,
+    /\\(?:left|right|middle|[bB]igg?[lr]?)\b\s*(?:\\[a-zA-Z]+|\\.|.)|\\(?:begin|end|textcolor|color)\s*\{[^{}]*\}|\\(?:operatorname|text)\s*\{[^{}]*\}|\\[a-zA-Z]+|\\.|[^\s{}^_&]/gu,
     (token, index: number) => {
-      if (token.startsWith("\\") &&
-          !/^\\(?:alpha|beta|gamma|delta|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|rho|sigma|tau|upsilon|phi|chi|psi|omega|pi|infty|times|cdot|pm|leq?|geq?|neq|to|rightarrow|partial|nabla|Delta|Omega|Sigma)$/.test(token)) return token;
+      const mappable = !token.startsWith("\\")
+        || mappableCommand.has(token)
+        || /^\\(?:operatorname|text)\s*\{[^{}]*\}$/.test(token);
+      if (!mappable) return token;
       tokens.push({ from: index + info.start, to: index + info.start + token.length });
       return "{\\textcolor{#" + (0x100000 + tokens.length).toString(16) + "}{" + token + "}}";
     });
@@ -45,8 +87,7 @@ function mapGlyphs(dom: HTMLElement, info: FormulaInfo): Glyph[] {
   const marks: { char: string; span?: MathSpan }[] = [];
   letters(scratch, (node, _, char) => {
     const color = node.parentElement?.closest<HTMLElement>('[style*="color:"]')?.style.color;
-    const rgb = color?.match(/\d+/g)?.map(Number);
-    const code = rgb && rgb.length === 3 ? rgb[0] * 65536 + rgb[1] * 256 + rgb[2] : 0;
+    const code = parseColorCode(color);
     marks.push({ char, span: tokens[code - 0x100001] });
   });
   const glyphs: Glyph[] = [];
@@ -132,9 +173,8 @@ export function mathCoords(dom: HTMLElement, pos: number, side: number) {
   const info = formulas.get(dom);
   if (!info || pos < info.start || pos > info.start + info.source.length) return null;
   const glyphs = info.glyphs ??= mapGlyphs(dom, info);
-  const after = glyphs.find(g => g.from === pos);
-  const before = glyphs.find(g => g.to === pos) ?? glyphs.find(g => g.to < pos &&
-    /^}+$/.test(info.source.slice(g.to - info.start, pos - info.start)));
+  const after = glyphs.find(g => g.from === pos) ?? glyphs.find(g => g.from > pos);
+  const before = glyphs.find(g => g.to === pos) ?? glyphs.findLast(g => g.to < pos);
   const glyph = side > 0 ? after ?? before : before ?? after;
   if (!glyph) return null;
   const box = glyph.range.getBoundingClientRect();

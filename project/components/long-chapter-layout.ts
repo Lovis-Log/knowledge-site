@@ -3,11 +3,10 @@
 import { useEffect, type RefObject } from "react";
 
 const largeChapterElements = 12_000;
-const blocksPerFrame = 16;
+const blockSelector = ".prose > :is(blockquote, p, ul, ol, .katex-display, .table-wrap, .code-block)";
 const blockHeight = "--reading-block-height";
 const prepared = "data-reading-blocks-prepared";
 const sized = "data-reading-block-sized";
-const measuring = "data-reading-block-measuring";
 
 export function useLongChapterLayout(root: RefObject<HTMLDivElement | null>, book: string, chapter: string) {
   useEffect(() => {
@@ -15,85 +14,66 @@ export function useLongChapterLayout(root: RefObject<HTMLDivElement | null>, boo
     if (!article || !CSS.supports("content-visibility", "auto") ||
         article.getElementsByTagName("*").length < largeChapterElements) return;
 
-    const blocks = [...article.querySelectorAll<HTMLElement>(
-      ".prose > :is(blockquote, p, .katex-display)",
-    )];
+    const blocks = [...article.querySelectorAll<HTMLElement>(blockSelector)];
     if (!blocks.length) return;
 
     let active = true;
     let frame = 0;
-    let nextBlock = 0;
-    let width = article.clientWidth;
 
-    function measure(blocksToMeasure: HTMLElement[]) {
-      const heights = blocksToMeasure.map((block) => {
+    function seedUnsized() {
+      frame = 0;
+      if (!active) return;
+      const unsized = blocks.filter((block) => !block.hasAttribute(sized));
+      if (!unsized.length) {
+        if (!article!.hasAttribute(prepared)) article!.setAttribute(prepared, "");
+        return;
+      }
+      // Read all layout boxes in one pass before writing styles to avoid layout thrashing.
+      // Combined with `contain-intrinsic-block-size: auto <height>`, the browser remembers
+      // each block's actual height automatically whenever it renders (including after resize
+      // or font-size changes), eliminating multi-frame offscreen re-measurement tremors.
+      const heights = unsized.map((block) => {
+        const rectHeight = block.getBoundingClientRect().height;
+        if (rectHeight <= 0) return 0;
         const style = getComputedStyle(block);
-        return block.getBoundingClientRect().height -
-          parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) -
-          parseFloat(style.borderTopWidth) - parseFloat(style.borderBottomWidth);
+        return Math.max(
+          0,
+          rectHeight -
+            parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) -
+            parseFloat(style.borderTopWidth) - parseFloat(style.borderBottomWidth),
+        );
       });
-      for (const [i, block] of blocksToMeasure.entries()) {
+      for (const [i, block] of unsized.entries()) {
         const height = heights[i];
         if (height > 0) {
           block.setAttribute(sized, "");
-          block.style.setProperty(blockHeight, `${height}px`);
+          block.style.setProperty(blockHeight, `${Math.round(height)}px`);
         }
-        block.removeAttribute(measuring);
       }
+      if (!article!.hasAttribute(prepared)) article!.setAttribute(prepared, "");
     }
 
-    const prepare = () => {
-      frame = 0;
-      if (!article.hasAttribute(prepared)) {
-        // Seed exact heights for deep links and saved progress on chapter load.
-        measure(blocks);
-        article.setAttribute(prepared, "");
-        return;
-      }
-
-      // Keep other offscreen blocks skipped while refreshing their heights.
-      // Visible content reflows normally as soon as the preference changes.
-      const batch = blocks.slice(nextBlock, nextBlock + blocksPerFrame);
-      for (const block of batch) block.setAttribute(measuring, "");
-      measure(batch);
-      nextBlock += batch.length;
-      if (nextBlock < blocks.length) frame = requestAnimationFrame(prepare);
-    };
-
-    function schedule() {
-      if (!active) return;
-      nextBlock = 0;
-      if (!frame) frame = requestAnimationFrame(prepare);
+    function scheduleSeed() {
+      if (!active || frame) return;
+      frame = requestAnimationFrame(seedUnsized);
     }
 
-    const resize = new ResizeObserver(() => {
-      if (article.clientWidth === width) return;
-      width = article.clientWidth;
-      schedule();
-    });
-    resize.observe(article);
+    // Seed immediately on the first animation frame after paint so offscreen blocks
+    // are virtualized before any window resize or scroll interaction.
+    scheduleSeed();
 
-    const settings = new MutationObserver(schedule);
-    settings.observe(document.documentElement, {
-      attributes: true, attributeFilter: ["data-font-size", "data-lang", "data-reading-view"],
+    // Switching bilingual language or translation view reveals a previously display:none
+    // block tree whose blocks were not yet measured; seed only those newly visible blocks.
+    const viewObserver = new MutationObserver(scheduleSeed);
+    viewObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-lang", "data-reading-view"],
     });
-    // A lazy illustration changes its own block, not every formula in the chapter.
-    const imageLoaded = (event: Event) => {
-      if (!(event.target instanceof HTMLImageElement)) return;
-      const block = event.target.closest<HTMLElement>(".prose > :is(p, blockquote)");
-      if (!block || !article.hasAttribute(prepared)) return;
-      block.setAttribute(measuring, "");
-      measure([block]);
-    };
-    article.addEventListener("load", imageLoaded, true);
-    void document.fonts.ready.then(schedule);
 
     return () => {
       active = false;
       cancelAnimationFrame(frame);
-      resize.disconnect();
-      settings.disconnect();
-      article.removeEventListener("load", imageLoaded, true);
+      viewObserver.disconnect();
       article.removeAttribute(prepared);
       for (const block of blocks) {
         block.removeAttribute(sized);
