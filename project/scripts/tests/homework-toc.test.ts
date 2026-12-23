@@ -111,7 +111,7 @@ test("C++ OJ and final review outlines retain their question anchors", () => {
     assert.ok(chapter.sources.length > 0, chapter.slug);
     assert.doesNotMatch(chapter.versions.zh!.body, /^(?:#{1,6}\s*|\*\*)来源(?:\*\*|[：:\s]|$)/m, chapter.slug);
   }
-  const counts = [6, 8, 6, 7, 6, 10, 10, 6, 6, 10, 9, 6];
+  const counts = [6, 8, 6, 7, 6, 10, 10, 6, 6, 10, 9, 6, 6];
   assert.equal(homework.length, counts.length);
 
   for (const chapter of book.chapters.filter(item => item.group === "homework")) {
@@ -158,13 +158,14 @@ test("C++ OJ and final review outlines retain their question anchors", () => {
     ["17-final-review-exam-a", "12"],
     ["18-final-review-exercise-3", "13"],
     ["19-final-review-exercise-4", "14"],
+    ["22-final-review-exercise-5", "17"],
   ]);
   for (const [index, chapter] of review.entries()) {
     const body = chapter.versions.zh!.body;
     const originalIds = new Set(buildToc(body, "zh").map((item) => item.id));
     const items = buildHomeworkToc(body, "zh");
     const questions = items.filter((item) => /^题目 \d+$/.test(item.text));
-    assert.equal(questions.length, [14, 31, 36, 37][index], chapter.slug);
+    assert.equal(questions.length, [14, 31, 36, 37, 53][index], chapter.slug);
     assert.equal(items.length - questions.length, index === 0 ? 0 : 4, chapter.slug);
     assert.equal(new Set(items.map((item) => item.id)).size, items.length, chapter.slug);
     assert.ok(items.every((item) => originalIds.has(item.id)), chapter.slug);
@@ -174,7 +175,7 @@ test("C++ OJ and final review outlines retain their question anchors", () => {
 test("physics homework groups questions with topics and retains every body anchor", () => {
   const book = getAllBooks().find((item) => item.slug === "campus-basic-physics")!;
   const homework = book.chapters.filter((chapter) => chapter.group === "homework");
-  const counts = [15, 8, 12, 9, 17, 16, 15, 16, 15, 14, 14];
+  const counts = [15, 8, 12, 9, 17, 16, 15, 16, 15, 14, 14, 15];
   assert.equal(homework.length, counts.length);
   for (const [index, chapter] of homework.entries()) {
     const body = chapter.versions.zh!.body;

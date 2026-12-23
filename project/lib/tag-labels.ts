@@ -13,6 +13,7 @@ export const zhLabels: Record<string, string> = {
   "metacognition": "元认知",
   "deliberate-practice": "刻意练习",
   "self-narrative": "自我叙事",
+  "technology": "科技",
   "ai-and-society": "AI 与社会",
   "human-value": "人的价值",
   "distribution": "分配",

@@ -131,7 +131,7 @@ test("discrete mathematics preserves the supplied chapter numbers and has no hom
   assert.ok(book);
   assert.equal(book.studyPeriod, "大一");
   assert.deepEqual(book.groups?.map((group) => group.id), ["course"]);
-  assert.deepEqual(book.chapters.map((chapter) => chapter.number), [1, 2, 3, 4, 7, 8, 9]);
-  assert.deepEqual(book.chapters.map(chapterNumberLabel), ["01", "02", "03", "04", "07", "08", "09"]);
+  assert.deepEqual(book.chapters.map((chapter) => chapter.number), [1, 2, 3, 4, 7, 8, 9, 10]);
+  assert.deepEqual(book.chapters.map(chapterNumberLabel), ["01", "02", "03", "04", "07", "08", "09", "复习"]);
   assert.ok(book.chapters.every((chapter) => chapter.group === "course" && chapter.versions.zh?.body));
 });
