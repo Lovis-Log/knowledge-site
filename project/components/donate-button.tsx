@@ -9,6 +9,49 @@ import './donate-enhancements.css';
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+const QR_CODES = [
+  {
+    src: "/images/wechat-pay.png",
+    alt: "微信支付收款码 / WeChat Pay QR code",
+    width: 876,
+    height: 985,
+    zh: "微信支付",
+    en: "WeChat Pay",
+  },
+  {
+    src: "/images/alipay.jpg",
+    alt: "支付宝收款码 / Alipay QR code",
+    width: 1024,
+    height: 1164,
+    zh: "支付宝",
+    en: "Alipay",
+  },
+] as const;
+
+const warmedQrCodes = new Map<string, HTMLImageElement>();
+
+// Warm the two original payment codes after idle or as soon as the reader shows
+// intent, so the dialog opens with its images already cached and decoded.
+export function warmQrCodes(intent = false) {
+  if (typeof window === "undefined") return;
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (!intent && (connection?.saveData || connection?.effectiveType?.includes("2g"))) return;
+  for (const { src } of QR_CODES) {
+    const ready = warmedQrCodes.get(src);
+    if (ready) {
+      if (intent && !ready.complete) ready.fetchPriority = "high";
+      continue;
+    }
+    const preload = new Image();
+    preload.decoding = "async";
+    preload.fetchPriority = intent ? "high" : "low";
+    preload.onerror = () => warmedQrCodes.delete(src);
+    warmedQrCodes.set(src, preload);
+    preload.src = src;
+    if (typeof preload.decode === "function") preload.decode().catch(() => {});
+  }
+}
+
 export function DonateButton({ account }: { account?: string }) {
   const [open, setOpen] = useState(false);
   const [showNote, setShowNote] = useState(false);
@@ -22,6 +65,16 @@ export function DonateButton({ account }: { account?: string }) {
   const panelRef = useRef<HTMLDialogElement>(null);
 
   const close = () => panelRef.current?.close();
+
+  useEffect(() => {
+    const idleId = typeof window.requestIdleCallback === "function"
+      ? window.requestIdleCallback(() => warmQrCodes(), { timeout: 1500 })
+      : window.setTimeout(() => warmQrCodes(), 500);
+    return () => {
+      if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idleId);
+      else window.clearTimeout(idleId);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -48,7 +101,10 @@ export function DonateButton({ account }: { account?: string }) {
         className="donate__trigger"
         {...uiLabel("支持本站")}
         aria-haspopup="dialog"
-        onClick={() => setOpen(true)}
+        onPointerEnter={() => warmQrCodes(true)}
+        onPointerDown={() => warmQrCodes(true)}
+        onFocus={() => warmQrCodes(true)}
+        onClick={() => { warmQrCodes(true); setOpen(true); }}
       >
         <svg
           width="16"
@@ -104,14 +160,20 @@ export function DonateButton({ account }: { account?: string }) {
                 </p>
 
                 <div className="donate-codes">
-                  <figure className="donate-modal__qr">
-                    <img src="/images/wechat-pay.png" alt="微信支付收款码 / WeChat Pay QR code" width={876} height={985} />
-                    <figcaption><UiText zh="微信支付" en="WeChat Pay" /></figcaption>
-                  </figure>
-                  <figure className="donate-modal__qr">
-                    <img src="/images/alipay.jpg" alt="支付宝收款码 / Alipay QR code" width={1024} height={1164} />
-                    <figcaption><UiText zh="支付宝" en="Alipay" /></figcaption>
-                  </figure>
+                  {QR_CODES.map((code) => (
+                    <figure key={code.src} className="donate-modal__qr">
+                      <img
+                        src={code.src}
+                        alt={code.alt}
+                        width={code.width}
+                        height={code.height}
+                        loading="eager"
+                        decoding="async"
+                        fetchPriority="high"
+                      />
+                      <figcaption><UiText zh={code.zh} en={code.en} /></figcaption>
+                    </figure>
+                  ))}
                 </div>
 
                 <button className="donate-note-toggle" type="button" aria-expanded={showNote} aria-controls="donate-note" onClick={() => setShowNote(value => !value)}>

@@ -87,6 +87,15 @@ const thumbSources = new Set([
   "/covers/editorial-society-and-reasoning-v1.webp"
 ]);
 
+type CoverPhase = "thumb" | "thumb-retry" | "full" | "failed";
+type CoverLoad = { src: string; phase: CoverPhase };
+
+// The illustration fills its paper plate at its intrinsic ratio, so its layout
+// width follows the cover column (not the old fixed 92% image box). Keep the
+// source sizes explicit instead of `auto`, which cannot resolve against a
+// width derived from the image itself and would stretch the label.
+const COVER_SIZES = "(max-width: 767px) calc((100vw - 56px) * 0.34), (max-width: 1023px) calc(19vw - 27px), 195px";
+
 export function BookCover({
   book,
   size = "md",
@@ -99,15 +108,38 @@ export function BookCover({
   const english = bookTitle(book).en;
   const long = english.length > 24;
   const src = book.coverImage || COVER_ART[book.slug];
-  const [failed, setFailed] = useState<string | null>(null);
+  const thumbs = Boolean(src && thumbSources.has(src));
+  const [load, setLoad] = useState<CoverLoad | null>(null);
+  const phase: CoverPhase = !src ? "failed" : load?.src === src ? load.phase : thumbs ? "thumb" : "full";
   const image = useRef<HTMLImageElement>(null);
-  useEffect(() => {
-    // A failed request may finish before the client attaches the error handler.
-    if (src && image.current?.complete && image.current.naturalWidth === 0)
-      setFailed(src);
-  }, [src]);
-  const thumbs = src && thumbSources.has(src);
   const thumbnail = (width: number) => src.replace(/\.webp$/, `-${width}.webp`);
+
+  function advance(from: CoverPhase) {
+    if (!src) return;
+    setLoad((current) => {
+      const active = current?.src === src ? current.phase : thumbs ? "thumb" : "full";
+      if (active !== from) return current;
+      // Responsive thumbnails get one fresh retry before the original illustration is requested.
+      const next: CoverPhase =
+        from === "thumb" ? "thumb-retry" :
+        from === "thumb-retry" ? "full" : "failed";
+      return { src, phase: next };
+    });
+  }
+
+  useEffect(() => {
+    const node = image.current;
+    if (!node || phase === "failed") return;
+    const onError = () => advance(phase);
+    node.addEventListener("error", onError);
+    // A failed request may finish before hydration attaches the listener.
+    if (node.complete && node.naturalWidth === 0) onError();
+    return () => node.removeEventListener("error", onError);
+  }, [src, phase]);
+
+  const showImage = Boolean(src && phase !== "failed");
+  const responsive = showImage && (phase === "thumb" || phase === "thumb-retry");
+  const sizes = responsive ? (size === "sm" ? "120px" : COVER_SIZES) : undefined;
 
   return (
     <div className={`book-cover book-cover--${size}`} data-book={book.slug}>
@@ -119,19 +151,19 @@ export function BookCover({
           {english}
         </span>
       </span>
-      <span className="book-cover__plate">
-        {src && failed !== src ? (
+      <span className={`book-cover__plate${showImage ? "" : " book-cover__plate--fallback"}`}>
+        {showImage ? (
           <img
+            key={`${src}:${phase}`}
             ref={image}
             className="book-cover__img"
-            src={thumbs ? thumbnail(240) : src}
-            srcSet={thumbs ? `${thumbnail(240)} 240w, ${thumbnail(480)} 480w` : undefined}
-            sizes={thumbs ? (size === "sm" ? "120px" : priority ? "(max-width: 767px) 36vw, 210px" : "auto, 210px") : undefined}
+            src={responsive ? thumbnail(240) : src}
+            srcSet={responsive ? `${thumbnail(240)} 240w, ${thumbnail(480)} 480w` : undefined}
+            sizes={sizes}
             alt=""
             decoding="async"
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : undefined}
-            onError={() => setFailed(src)}
           />
         ) : (
           <CoverArt slug={book.slug} />
