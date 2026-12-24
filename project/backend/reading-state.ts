@@ -1,4 +1,9 @@
-﻿import type { ReadingHighlight, ReadingProgressEntry } from "../lib/reading-state-types";
+﻿import type {
+  ReadingHighlight,
+  ReadingHistoryBookCount,
+  ReadingHistoryPage,
+  ReadingProgressEntry,
+} from "../lib/reading-state-types";
 
 type Target = { book: string; chapter: string };
 type Fail = (status: number, code: string, message: string) => never;
@@ -13,13 +18,32 @@ export async function getReadingState(
   account: string,
   target: Target | null,
   availableChapters?: string,
+  chapterBuckets?: string,
 ) {
   if (!target) {
-    const positions = await db.prepare(`
-      SELECT ${progressColumns} FROM reading_progress WHERE user_id=?
-        AND book||'/'||chapter IN (SELECT value FROM json_each(?))
-      ORDER BY last_read_at DESC, observed_at DESC, book, chapter LIMIT ${recentLimit}
-    `).bind(account, availableChapters ?? "[]").all<ReadingProgressEntry>();
+    const positions = chapterBuckets
+      ? await db.prepare(`
+        WITH avail AS (SELECT key, value FROM json_each(?)),
+        ranked AS (
+          SELECT book, chapter, resume, furthest, observed_at, last_read_at,
+            ROW_NUMBER() OVER (PARTITION BY avail.value ORDER BY last_read_at DESC, observed_at DESC, book, chapter) AS rn
+          FROM reading_progress
+          JOIN avail ON reading_progress.book || '/' || reading_progress.chapter = avail.key
+          WHERE user_id=?
+        )
+        SELECT ${progressColumns} FROM ranked WHERE rn=1
+        ORDER BY last_read_at DESC, observed_at DESC, book, chapter LIMIT ${recentLimit}
+      `).bind(chapterBuckets, account).all<ReadingProgressEntry>()
+      : await db.prepare(`
+        WITH ranked AS (
+          SELECT book, chapter, resume, furthest, observed_at, last_read_at,
+            ROW_NUMBER() OVER (PARTITION BY book ORDER BY last_read_at DESC, observed_at DESC, chapter) AS rn
+          FROM reading_progress WHERE user_id=?
+            AND book||'/'||chapter IN (SELECT value FROM json_each(?))
+        )
+        SELECT ${progressColumns} FROM ranked WHERE rn=1
+        ORDER BY last_read_at DESC, observed_at DESC, book, chapter LIMIT ${recentLimit}
+      `).bind(account, availableChapters ?? "[]").all<ReadingProgressEntry>();
     return { account, progress: positions.results, highlights: [] };
   }
   const progress = db.prepare(
@@ -36,6 +60,75 @@ export async function getReadingState(
     progress: positions.results,
     highlights: marks.results.map(({ format, ...mark }) => format === 1 ? { ...mark, format } : mark),
   };
+}
+
+export async function getReadingHistory(
+  db: D1DatabaseSession,
+  account: string,
+  availableChapters: string,
+  options: { before?: string | null; book?: string | null; limit?: number },
+  fail: Fail,
+): Promise<ReadingHistoryPage> {
+  const limit = options.limit ?? 20;
+  if (!Number.isSafeInteger(limit) || limit < 1 || limit > 50)
+    fail(400, "INVALID_READING_STATE", "分页参数无效 / Invalid pagination");
+  const before = options.before ?? "";
+  const parseCursor = (value: string): { ts: number; book?: string; chapter?: string } | null => {
+    const composite = /^(\d+):([^\s/]+)\/([^\s/]+)$/.exec(value);
+    if (composite) {
+      const ts = Number(composite[1]);
+      if (!Number.isSafeInteger(ts) || ts < 0) return null;
+      return { ts, book: composite[2], chapter: composite[3] };
+    }
+    if (/^\d+$/.test(value)) {
+      const ts = Number(value);
+      if (!Number.isSafeInteger(ts) || ts < 0) return null;
+      return { ts };
+    }
+    return null;
+  };
+  const cursor = before ? parseCursor(before) : null;
+  if (before && !cursor) fail(400, "INVALID_CURSOR", "分页参数无效 / Invalid cursor");
+
+  const where = ["user_id=?", "book||'/'||chapter IN (SELECT value FROM json_each(?))"];
+  const parameters: (string | number)[] = [account, availableChapters];
+  if (options.book) {
+    where.push("book=?");
+    parameters.push(options.book);
+  }
+  if (cursor) {
+    if (cursor.book !== undefined && cursor.chapter !== undefined) {
+      where.push("(last_read_at < ? OR (last_read_at = ? AND (book > ? OR (book = ? AND chapter > ?))))");
+      parameters.push(cursor.ts, cursor.ts, cursor.book, cursor.book, cursor.chapter);
+    } else {
+      where.push("last_read_at < ?");
+      parameters.push(cursor.ts);
+    }
+  }
+  const rows = (await db.prepare(`
+    SELECT ${progressColumns} FROM reading_progress
+    WHERE ${where.join(" AND ")}
+    ORDER BY last_read_at DESC, book ASC, chapter ASC LIMIT ?
+  `).bind(...parameters, limit + 1).all<ReadingProgressEntry>()).results;
+  const items = rows.slice(0, limit);
+  const last = items[items.length - 1];
+  const next = rows.length > limit && last ? `${last.lastReadAt}:${last.book}/${last.chapter}` : null;
+
+  if (!before && !options.book) {
+    const counts = (await db.prepare(`
+      SELECT book, COUNT(*) AS count, MAX(last_read_at) AS latestAt FROM reading_progress
+      WHERE user_id=? AND book||'/'||chapter IN (SELECT value FROM json_each(?))
+      GROUP BY book ORDER BY latestAt DESC, book ASC
+    `).bind(account, availableChapters).all<ReadingHistoryBookCount>()).results;
+    const books = counts.map((entry) => ({
+      book: entry.book,
+      count: Number(entry.count),
+      latestAt: Number(entry.latestAt),
+    }));
+    const total = books.reduce((sum, entry) => sum + entry.count, 0);
+    return { account, items, next, total, books };
+  }
+  return { account, items, next };
 }
 
 export async function importReadingProgress(

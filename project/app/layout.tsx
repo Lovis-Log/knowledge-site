@@ -5,8 +5,10 @@ import "./fonts/plus-jakarta-sans/font.css";
 import "./globals.css";
 import "./reader-refinements.css";
 import "./theme.css";
+import "./elastic-grid.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { ElasticGrid } from "@/components/elastic-grid";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -45,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <div className="atmosphere" aria-hidden="true">
-          <div className="atmosphere__grid" />
+          <ElasticGrid />
           <div className="atmosphere__glow" />
           <i className="atmosphere__blob atmosphere__blob--a" />
           <i className="atmosphere__blob atmosphere__blob--b" />

@@ -9,6 +9,12 @@ import { UiText } from "@/components/ui-text";
 import { AccountIcon } from "@/components/account-icon";
 import { AccountAvatar } from "@/components/account-avatar";
 import { DestinationIcon } from "@/components/page-heading";
+import {
+  ELASTIC_GRID_EVENT,
+  ELASTIC_GRID_STORAGE_KEY,
+  readElasticGridEnabled,
+  writeElasticGridEnabled,
+} from "@/components/elastic-grid";
 import { RocketLoader } from "@/components/rocket-loader";
 import { accountSessionChange, api } from "@/lib/api";
 import { uiLabel } from "@/lib/ui-language";
@@ -42,6 +48,49 @@ function PendingDestination({ kind }: { kind: "guestbook" | "submit" }) {
         <path d="m3 6 9 7 9-7" />
       </svg>
     </span>
+  );
+}
+
+function ElasticGridToggle() {
+  const [enabled, setEnabled] = useState<boolean>(() => readElasticGridEnabled());
+
+  useEffect(() => {
+    const sync = () => setEnabled(readElasticGridEnabled());
+    const onChange = (event: Event) => {
+      const detail = (event as CustomEvent<boolean>).detail;
+      setEnabled(typeof detail === "boolean" ? detail : readElasticGridEnabled());
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== ELASTIC_GRID_STORAGE_KEY) return;
+      sync();
+    };
+    window.addEventListener(ELASTIC_GRID_EVENT, onChange);
+    window.addEventListener("storage", onStorage);
+    sync();
+    return () => {
+      window.removeEventListener(ELASTIC_GRID_EVENT, onChange);
+      window.removeEventListener("storage", onStorage);
+    };
+  }, []);
+
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={enabled}
+      data-flat-control=""
+      className="account-pop__grid-toggle"
+      onClick={() => writeElasticGridEnabled(!enabled)}
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
+      </svg>
+      <span className="account-pop__toggle-label"><UiText zh="弹性网格" en="Elastic grid" /></span>
+      <span className="account-pop__toggle-state" aria-hidden="true">
+        <UiText zh={enabled ? "开" : "关"} en={enabled ? "On" : "Off"} />
+      </span>
+    </button>
   );
 }
 
@@ -167,6 +216,7 @@ function AccountControls({ pathname, children }: { pathname: string; children?: 
         {open && ready && !user && (
           <div className="account-pop" role="dialog" {...uiLabel("账号菜单", "Account menu")}>
             <Link href={"/login/?next=" + encodeURIComponent(window.location.pathname + window.location.search)} onClick={() => setOpen(false)}><UiText zh="登录" en="Sign in" /></Link>
+            <ElasticGridToggle />
             <Link href="/about/" onClick={() => setOpen(false)}><UiText zh="关于" en="About" /></Link>
           </div>
         )}
@@ -190,6 +240,7 @@ function AccountControls({ pathname, children }: { pathname: string; children?: 
               </Link>
             )}
             <Link href="/settings/" prefetch={false} onClick={() => setOpen(false)}><DestinationIcon kind="settings" /><UiText zh="账号设置" en="Account settings" /></Link>
+            <ElasticGridToggle />
             <Link href="/about/" onClick={() => setOpen(false)}><DestinationIcon kind="about" /><UiText zh="关于" en="About" /></Link>
           </div>
         )}

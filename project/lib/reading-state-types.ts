@@ -19,6 +19,16 @@ export type ReadingHighlight = {
   format?: 0 | 1;
 };
 
+export type ReadingHistoryBookCount = { book: string; count: number; latestAt: number };
+
+export type ReadingHistoryPage = {
+  account: string;
+  items: ReadingProgressEntry[];
+  next: string | null;
+  total?: number;
+  books?: ReadingHistoryBookCount[];
+};
+
 export type ReadingState = {
   account: string;
   progress: ReadingProgressEntry[];

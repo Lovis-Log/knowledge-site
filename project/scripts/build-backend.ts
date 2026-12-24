@@ -36,10 +36,12 @@ async function collectRscPaths(directory: string, relative = "") {
 }
 await collectRscPaths("out");
 const mediaFiles = (await readdir("out/_next/static/media")).sort();
+const chapterBuckets: Record<string, string> = {};
 for (const book of books) {
   const href = `/books/${book.slug}/`;
   titles[href] = bookTitle(book);
   for (const chapter of book.chapters) {
+    chapterBuckets[`${book.slug}/${chapter.slug}`] = `${book.slug}:${chapter.group ?? "default"}`;
     const zh = pickVersion(chapter.versions).title;
     titles[href + chapter.slug + "/"] = { zh, en: chapter.versions.en?.title ?? chapter.translation?.title ?? zh };
     const file = join("out", "books", book.slug, chapter.slug, "index.html");
@@ -54,7 +56,7 @@ for (const [href, title] of Object.entries(titles)) {
     titles[href.replace('/books/agent-engineering/', '/books/image-generation-workflows/')] = title;
 }
 await build({
-  define: { FAVORITE_TITLES: JSON.stringify(titles), RSC_PATHS: JSON.stringify(rscPaths), CONTENT_VERSION: JSON.stringify(version), RELEASE_COMMIT: JSON.stringify(commit) },
+  define: { FAVORITE_TITLES: JSON.stringify(titles), READING_CHAPTER_BUCKETS: JSON.stringify(chapterBuckets), RSC_PATHS: JSON.stringify(rscPaths), CONTENT_VERSION: JSON.stringify(version), RELEASE_COMMIT: JSON.stringify(commit) },
   entryPoints: ["backend/index.ts"],
   outfile: "out/_worker.js",
   bundle: true,

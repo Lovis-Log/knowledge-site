@@ -155,8 +155,15 @@ html[data-theme="dark"] ::selection {
 
 html[data-theme="dark"] .atmosphere__grid {
   background-image:
-    linear-gradient(rgba(235, 235, 235, 0.035) 1px, transparent 0),
-    linear-gradient(90deg, rgba(235, 235, 235, 0.03) 1px, transparent 0);
+    linear-gradient(rgba(217, 184, 120, 0.1) 1px, transparent 0),
+    linear-gradient(90deg, rgba(217, 184, 120, 0.1) 1px, transparent 0),
+    linear-gradient(rgba(242, 242, 239, 0.055) 1px, transparent 0),
+    linear-gradient(90deg, rgba(242, 242, 239, 0.05) 1px, transparent 0);
+  background-size:
+    176px 176px,
+    176px 176px,
+    44px 44px,
+    44px 44px;
 }
 
 /* Neutral charcoal: no warm ambient light behind the dark surfaces. */

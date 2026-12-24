@@ -22,8 +22,8 @@ export function BookShelf({ children, headingId }: { children: ReactNode; headin
       const maxOffset = total - visible;
       const offset = Math.max(0, Math.min(shelf.scrollLeft, maxOffset));
       hint.dataset.overflow = String(visible > 0 && maxOffset > 1);
-      thumb.style.width = `${total > 0 ? visible / total * 100 : 100}%`;
-      thumb.style.transform = `translateX(${visible > 0 ? offset / visible * 100 : 0}%)`;
+      thumb.style.width = `${total > 0 ? (visible / total) * 100 : 100}%`;
+      thumb.style.transform = `translateX(${visible > 0 ? (offset / visible) * 100 : 0}%)`;
     };
     const scheduleUpdate = () => {
       if (frame === undefined) frame = requestAnimationFrame(update);
@@ -43,11 +43,20 @@ export function BookShelf({ children, headingId }: { children: ReactNode; headin
 
   return (
     <>
-      <div ref={shelfRef} className="library__grid book-shelf" role="region" aria-labelledby={headingId} tabIndex={0}>
+      <div
+        ref={shelfRef}
+        className="library__grid book-shelf book-shelf--ledge"
+        role="region"
+        aria-labelledby={headingId}
+        tabIndex={0}
+      >
         {children}
       </div>
       <div ref={hintRef} className="book-shelf__hint" data-overflow="false">
-        <p><UiText zh="左右滑动选书" /><span aria-hidden="true"> ↔</span></p>
+        <p>
+          <UiText zh="左右滑动选书" />
+          <span aria-hidden="true"> ↔</span>
+        </p>
         <div className="book-shelf__track" aria-hidden="true">
           <span ref={thumbRef} className="book-shelf__thumb" />
         </div>

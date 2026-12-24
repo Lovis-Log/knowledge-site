@@ -11,7 +11,7 @@ import {
 } from "../../lib/reading-queue-policy";
 import { enqueueHighlight, replayHighlightWrites } from "../../lib/reading-highlight-queue";
 import { queueReadingWrite } from "../../lib/reading-state-client";
-import { getReadingState } from "../reading-state";
+import { getReadingHistory, getReadingState } from "../reading-state";
 import type { ReadingProgressEntry } from "../../lib/reading-state-types";
 
 test("highlight and progress failures separate auth, account, terminal and transient", () => {
@@ -38,6 +38,18 @@ test("observed time stays monotonic when the device clock runs behind", () => {
   assert.equal(nextObservedAt(5000, 9000), 9000);
 });
 
+function sqliteDb(sqlite: DatabaseSync) {
+  return {
+    prepare(sql: string) {
+      return {
+        bind(...parameters: SQLInputValue[]) {
+          return { async all() { return { results: sqlite.prepare(sql).all(...parameters) }; } };
+        },
+      };
+    },
+  };
+}
+
 test("recent reading filters retired chapters before limiting the list", async () => {
   const sqlite = new DatabaseSync(":memory:");
   try {
@@ -48,21 +60,181 @@ test("recent reading filters retired chapters before limiting the list", async (
     for (let i = 0; i < 50; i++) insert.run("account", "retired-" + i, i + 100, i + 100);
     for (let i = 0; i < 10; i++) insert.run("account", "available-" + i, i, i);
     insert.run("other", "available-9", 500, 500);
-    const db = {
-      prepare(sql: string) {
-        return {
-          bind(...parameters: SQLInputValue[]) {
-            return { async all() { return { results: sqlite.prepare(sql).all(...parameters) }; } };
-          },
-        };
-      },
-    };
+    const db = sqliteDb(sqlite);
     const paths = JSON.stringify(Array.from({ length: 10 }, (_, i) => "book/available-" + i));
-    const state = await getReadingState(db as never, "account", null, paths);
+    const buckets = JSON.stringify(Object.fromEntries(
+      Array.from({ length: 10 }, (_, i) => ["book/available-" + i, "book:group-" + i]),
+    ));
+    const state = await getReadingState(db as never, "account", null, paths, buckets);
     assert.equal(state.progress.length, 8);
     assert.equal(state.progress[0]?.chapter, "available-9");
     assert.equal(state.progress[0]?.lastReadAt, 9);
     assert.equal(state.progress.at(-1)?.chapter, "available-2");
+  } finally {
+    sqlite.close();
+  }
+});
+
+test("recent reading deduplicates by book group while keeping course and homework apart", async () => {
+  const sqlite = new DatabaseSync(":memory:");
+  try {
+    sqlite.exec(`CREATE TABLE reading_progress (
+      user_id TEXT, book TEXT, chapter TEXT, resume REAL, furthest REAL, observed_at INTEGER, last_read_at INTEGER
+    )`);
+    const insert = sqlite.prepare("INSERT INTO reading_progress VALUES(?, ?, ?, 10, 20, ?, ?)");
+    insert.run("account", "campus", "c1", 100, 100);
+    insert.run("account", "campus", "c2", 90, 90);
+    insert.run("account", "campus", "h1", 80, 80);
+    insert.run("account", "campus", "h2", 70, 70);
+    insert.run("account", "other", "o1", 50, 50);
+    insert.run("account", "campus", "retired", 200, 200);
+    const db = sqliteDb(sqlite);
+    const paths = JSON.stringify(["campus/c1", "campus/c2", "campus/h1", "campus/h2", "other/o1"]);
+    const buckets = JSON.stringify({
+      "campus/c1": "campus:course",
+      "campus/c2": "campus:course",
+      "campus/h1": "campus:homework",
+      "campus/h2": "campus:homework",
+      "other/o1": "other:default",
+    });
+    // Retired chapter is filtered before bucket ranking even though it is newest.
+    const state = await getReadingState(db as never, "account", null, paths, buckets);
+    assert.deepEqual(state.progress.map((entry) => entry.chapter), ["c1", "h1", "o1"]);
+    // Without explicit buckets, fallback partitions by book.
+    const fallback = await getReadingState(db as never, "account", null, paths);
+    assert.deepEqual(fallback.progress.map((entry) => entry.chapter), ["c1", "o1"]);
+  } finally {
+    sqlite.close();
+  }
+});
+
+function historyFixture() {
+  const sqlite = new DatabaseSync(":memory:");
+  sqlite.exec(`CREATE TABLE reading_progress (
+    user_id TEXT, book TEXT, chapter TEXT, resume REAL, furthest REAL, observed_at INTEGER, last_read_at INTEGER
+  )`);
+  return sqlite;
+}
+
+function historyDb(sqlite: DatabaseSync) {
+  return {
+    prepare(sql: string) {
+      const prepared = sqlite.prepare(sql);
+      return {
+        bind(...parameters: SQLInputValue[]) {
+          return { async all() { return { results: prepared.all(...parameters) as Record<string, unknown>[] }; } };
+        },
+      };
+    },
+  };
+}
+
+const historyFail = (status: number, code: string, message: string): never => {
+  throw new ApiError(status, code, message);
+};
+
+test("reading history paginates stably across identical timestamps", async () => {
+  const sqlite = historyFixture();
+  try {
+    const insert = sqlite.prepare("INSERT INTO reading_progress VALUES(?, ?, ?, 10, 20, ?, ?)");
+    // Identical timestamps across books and chapters plus older rows.
+    insert.run("account", "alpha", "c0", 300, 300);
+    insert.run("account", "alpha", "c1", 100, 100);
+    insert.run("account", "alpha", "c2", 100, 100);
+    insert.run("account", "beta", "c1", 100, 100);
+    insert.run("account", "beta", "c2", 100, 100);
+    insert.run("account", "gamma", "c1", 50, 50);
+    insert.run("account", "alpha", "gone", 400, 400);
+    insert.run("other", "alpha", "c1", 500, 500);
+    const db = historyDb(sqlite);
+    const available = JSON.stringify([
+      "alpha/c0", "alpha/c1", "alpha/c2", "beta/c1", "beta/c2", "gamma/c1", "alpha/c0",
+    ]);
+    const seen: string[] = [];
+    let before: string | null = null;
+    let pages = 0;
+    const expectedOrder = [
+      "alpha/c0", "alpha/c1", "alpha/c2", "beta/c1", "beta/c2", "gamma/c1",
+    ];
+    while (true) {
+      const page = await getReadingHistory(db as never, "account", available, { before, limit: 2 }, historyFail);
+      if (!before) {
+        assert.equal(page.total, 6);
+        assert.deepEqual(page.books?.map(({ book, count }) => ({ book, count })), [
+          { book: "alpha", count: 3 },
+          { book: "beta", count: 2 },
+          { book: "gamma", count: 1 },
+        ]);
+        assert.equal(page.books?.[0]?.latestAt, 300);
+      } else {
+        assert.equal(page.books, undefined);
+        assert.equal(page.total, undefined);
+      }
+      seen.push(...page.items.map((entry) => `${entry.book}/${entry.chapter}`));
+      pages++;
+      if (!page.next) break;
+      before = page.next;
+      assert.ok(pages < 10);
+    }
+    assert.deepEqual(seen, expectedOrder);
+    assert.equal(new Set(seen).size, seen.length);
+  } finally {
+    sqlite.close();
+  }
+});
+
+test("reading history filters retired chapters, books and plain cursors", async () => {
+  const sqlite = historyFixture();
+  try {
+    const insert = sqlite.prepare("INSERT INTO reading_progress VALUES(?, ?, ?, 10, 20, ?, ?)");
+    insert.run("account", "alpha", "c1", 100, 100);
+    insert.run("account", "alpha", "c2", 90, 90);
+    insert.run("account", "beta", "c1", 80, 80);
+    insert.run("account", "alpha", "retired", 200, 200);
+    const db = historyDb(sqlite);
+    const available = JSON.stringify(["alpha/c1", "alpha/c2", "beta/c1"]);
+    const all = await getReadingHistory(db as never, "account", available, { limit: 20 }, historyFail);
+    assert.deepEqual(all.items.map((entry) => `${entry.book}/${entry.chapter}`), ["alpha/c1", "alpha/c2", "beta/c1"]);
+    assert.equal(all.next, null);
+    assert.equal(all.total, 3);
+
+    const filtered = await getReadingHistory(db as never, "account", available, { book: "alpha", limit: 20 }, historyFail);
+    assert.deepEqual(filtered.items.map((entry) => `${entry.book}/${entry.chapter}`), ["alpha/c1", "alpha/c2"]);
+    assert.equal(filtered.books, undefined);
+    assert.equal(filtered.total, undefined);
+
+    const plain = await getReadingHistory(db as never, "account", available, { before: "100", limit: 1 }, historyFail);
+    assert.deepEqual(plain.items.map((entry) => `${entry.book}/${entry.chapter}`), ["alpha/c2"]);
+    assert.equal(plain.next, "90:alpha/c2");
+    assert.equal(plain.books, undefined);
+
+    const page = await getReadingHistory(db as never, "account", available, { before: "90:alpha/c2", limit: 20 }, historyFail);
+    assert.deepEqual(page.items.map((entry) => `${entry.book}/${entry.chapter}`), ["beta/c1"]);
+    assert.equal(page.next, null);
+  } finally {
+    sqlite.close();
+  }
+});
+
+test("reading history rejects invalid cursors and pagination limits", async () => {
+  const sqlite = historyFixture();
+  try {
+    const db = historyDb(sqlite);
+    const available = JSON.stringify(["alpha/c1"]);
+    for (const before of ["abc", "1:alpha", "1:alpha/", "1:/c1", "1:alpha /c1", "-1", "1.5", "99999999999999999999"]) {
+      await assert.rejects(
+        () => getReadingHistory(db as never, "account", available, { before, limit: 20 }, historyFail),
+        (error: unknown) => error instanceof ApiError && error.status === 400 && error.code === "INVALID_CURSOR",
+        before,
+      );
+    }
+    for (const limit of [0, 51, -1, 2.5, Number.NaN]) {
+      await assert.rejects(
+        () => getReadingHistory(db as never, "account", available, { limit }, historyFail),
+        (error: unknown) => error instanceof ApiError && error.status === 400 && error.code === "INVALID_READING_STATE",
+        String(limit),
+      );
+    }
   } finally {
     sqlite.close();
   }

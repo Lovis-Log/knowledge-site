@@ -1,4 +1,4 @@
-import { getReadingState, importReadingProgress, saveReadingState } from "./reading-state";
+import { getReadingHistory, getReadingState, importReadingProgress, saveReadingState } from "./reading-state";
 import { annotationPage, getReadingAnnotations, saveReadingAnnotation } from "./reading-annotations";
 import { migrateChapterMoves } from "./chapter-moves";
 import { chapterTarget, legacyChapterRedirect } from "../lib/chapter-moves";
@@ -428,6 +428,8 @@ async function content(db: DB, key: string) {
 }
 type FavoriteTitle = { zh: string; en: string };
 declare const FAVORITE_TITLES: Record<string, FavoriteTitle>;
+declare const READING_CHAPTER_BUCKETS: Record<string, string>;
+const readingChapterBuckets = JSON.stringify(typeof READING_CHAPTER_BUCKETS === "object" && READING_CHAPTER_BUCKETS ? READING_CHAPTER_BUCKETS : {});
 const availableReadingChapters = JSON.stringify(Object.keys(FAVORITE_TITLES)
   .filter((path) => /^\/books\/[^/]+\/[^/]+\/$/.test(path))
   .map((path) => path.slice("/books/".length, -1)));
@@ -998,9 +1000,22 @@ async function api(request: Request, db: DB, path: string, env: AppEnv, ctx: Exe
     const user = await requireUser(request, db);
     const query = new URL(request.url).searchParams;
     if (method === "GET") {
+      if (query.get("history") === "1") {
+        await migrateChapterMoves(db, user.id);
+        const before = query.get("before");
+        const rawBook = query.get("book");
+        let book: string | null = null;
+        if (rawBook) {
+          const requested = favoriteTarget(rawBook, "");
+          book = canonicalTarget(requested.book, "").book;
+        }
+        const rawLimit = query.get("limit");
+        const limit = rawLimit === null || rawLimit === "" ? undefined : Number(rawLimit);
+        return json(await getReadingHistory(db, user.id, availableReadingChapters, { before, book, limit }, fail));
+      }
       if (!query.has("book") && !query.has("chapter")) {
         await migrateChapterMoves(db, user.id);
-        return json(await getReadingState(db, user.id, null, availableReadingChapters));
+        return json(await getReadingState(db, user.id, null, availableReadingChapters, readingChapterBuckets));
       }
       const requested = favoriteTarget(query.get("book"), query.get("chapter") ?? "");
       const target = canonicalTarget(requested.book, requested.chapter);
