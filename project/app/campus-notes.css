@@ -1,4 +1,19 @@
 /* Campus course chapters opt in through ChapterView; other categories retain their styles. */
+/* Keep the magnifier clear of edge labels on compact, full-bleed diagrams. */
+[data-reading-preset="campus-notes"] .zoomable img:is([src^="/images/cpp1223/"], [src^="/images/dm23-"])[src$=".svg"] + .zoomable__icon {
+  position: static;
+  margin: 0 6px 2px auto;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  box-shadow: none;
+  color: var(--muted);
+}
+[data-reading-preset="campus-notes"] .zoomable img:is([src^="/images/cpp1223/"], [src^="/images/dm23-"])[src$=".svg"] + .zoomable__icon svg {
+  width: 17px;
+  height: 17px;
+}
+
 [data-reading-preset="campus-notes"] .prose {
   line-height: 1.95;
 }

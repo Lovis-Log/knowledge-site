@@ -1,5 +1,5 @@
 import { getReadingState, importReadingProgress, saveReadingState } from "./reading-state";
-import { getReadingAnnotations, saveReadingAnnotation } from "./reading-annotations";
+import { annotationPage, getReadingAnnotations, saveReadingAnnotation } from "./reading-annotations";
 import { migrateChapterMoves } from "./chapter-moves";
 import { chapterTarget, legacyChapterRedirect } from "../lib/chapter-moves";
 import {
@@ -1037,6 +1037,20 @@ async function api(request: Request, db: DB, path: string, env: AppEnv, ctx: Exe
     }
     fail(405, "METHOD_NOT_ALLOWED", "不支持此操作 / Method not allowed");
   }
+  if (path === "/api/reading-annotations/all" && method === "GET") {
+    const user = await requireUser(request, db);
+    const before = Number(new URL(request.url).searchParams.get("before") ?? Number.MAX_SAFE_INTEGER);
+    if (!Number.isSafeInteger(before) || before <= 0)
+      fail(400, "INVALID_CURSOR", "分页参数无效 / Invalid cursor");
+    const { next, rows } = await annotationPage(db, user.id, before);
+    const items = rows.map(({ cursor, book, chapter, ...note }) => {
+      const target = canonicalTarget(book, chapter);
+      const path = favoritePath(target.book, target.chapter);
+      const article = FAVORITE_TITLES[path] ?? null;
+      return { ...target, ...note, article, href: article ? path : null };
+    });
+    return json({ account: user.id, next, items });
+  }
   if (path === "/api/reading-annotations") {
     const user = await requireUser(request, db);
     const query = new URL(request.url).searchParams;
@@ -1054,7 +1068,7 @@ async function api(request: Request, db: DB, path: string, env: AppEnv, ctx: Exe
       const data = await body(request);
       const requested = favoriteTarget(data.book, data.chapter);
       const target = canonicalTarget(requested.book, requested.chapter);
-      if (!target.chapter || !Object.hasOwn(FAVORITE_TITLES, favoritePath(target.book, target.chapter)))
+      if (!target.chapter || (data.action !== "delete" && !Object.hasOwn(FAVORITE_TITLES, favoritePath(target.book, target.chapter))))
         fail(404, "NOT_FOUND", "内容已下架 / Content unavailable");
       await migrateChapterMoves(db, user.id, target);
       await limit(db, `annotations:${user.id}`, 240, 60, {

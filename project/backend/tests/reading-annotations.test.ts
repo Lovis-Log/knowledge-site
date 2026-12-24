@@ -353,6 +353,33 @@ test("annotation fields enforce byte, character and request-size limits", async 
   }
 });
 
+test("the library follows chapter moves, keeps unavailable notes readable and supports owner removal", async () => {
+  const f = await fixture();
+  try {
+    const oldId = crypto.randomUUID();
+    const removedId = crypto.randomUUID();
+    for (const [slug, id] of [["image-generation-workflows", oldId], ["retired-course", removedId]]) {
+      await f.db.prepare(`
+        INSERT INTO reading_annotations(user_id,book,chapter,id,view,start,quote,prefix,suffix,anchor_format,
+          excerpt,source_version,markdown,revision,created_at,updated_at,deleted,last_operation_id)
+        VALUES('reader',?,?,?,'zh',0,'original','','',1,'quote','v1','saved',1,1,1,0,?)
+      `).bind(slug, chapter, id, crypto.randomUUID()).run();
+    }
+    const response = await f.reader.call("/api/reading-annotations/all");
+    assert.equal(response.headers.get("Cache-Control"), "private, no-store");
+    const { items } = await response.json() as { items: { id: string; href: string | null; markdown: string }[] };
+    assert.equal(items.length, 2);
+    assert.equal(items.find(item => item.id === oldId)?.href, `/books/${book}/${chapter}/`);
+    assert.equal(items.find(item => item.id === removedId)?.href, null);
+    assert.equal(items.find(item => item.id === removedId)?.markdown, "saved");
+    const remove = { ...deletePayload(removedId, 1), book: "retired-course" };
+    assert.equal((await f.other.call("/api/reading-annotations", { ...remove, account: "other" })).status, 404);
+    assert.equal((await f.reader.call("/api/reading-annotations", remove)).status, 200);
+    const after = await (await f.reader.call("/api/reading-annotations/all")).json() as { items: { id: string }[] };
+    assert.deepEqual(after.items.map(item => item.id), [oldId]);
+  } finally { await f.mf.dispose(); }
+});
+
 test("active annotations are bounded per chapter and deletion frees capacity", async () => {
   const f = await fixture();
   try {
@@ -376,6 +403,20 @@ test("active annotations are bounded per chapter and deletion frees capacity", a
     assert.equal((await f.reader.call("/api/reading-annotations", createPayload())).status, 200);
     assert.equal((await f.other.call("/api/reading-annotations", createPayload({ account: "other" }))).status, 200);
 
+    const all = "/api/reading-annotations/all";
+    type Page = { account: string; items: { id: string; href: string }[]; next: number | null };
+    const first = await (await f.reader.call(all)).json() as Page;
+    assert.equal(first.account, "reader");
+    assert.ok(first.next);
+    const second = await (await f.reader.call(all + "?before=" + first.next)).json() as Page;
+    assert.equal(second.next, null);
+    const notes = [...first.items, ...second.items];
+    assert.equal(new Set(notes.map(note => note.id)).size, 100);
+    assert.equal(notes.length, 100);
+    assert.ok(notes.every(note => note.id !== seeded.id && note.href === `/books/${book}/${chapter}/`));
+    assert.equal(((await (await f.other.call(all + "?account=reader")).json()) as Page).items.length, 1);
+    assert.equal((await f.reader.call(all + "?before=-1")).status, 400);
+    assert.equal((await f.mf.dispatchFetch(origin + all)).status, 401);
     const active = await f.db.prepare(
       "SELECT count(*) AS n FROM reading_annotations WHERE user_id='reader' AND book=? AND chapter=? AND deleted=0",
     ).bind(book, chapter).first<{ n: number }>();

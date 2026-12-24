@@ -1,5 +1,6 @@
 import { FavoritesView } from "@/components/favorites";
+import { personalShelves } from "@/content/personal-shelves";
 
 export default function Page() {
-  return <FavoritesView />;
+  return <FavoritesView shelves={personalShelves()} />;
 }

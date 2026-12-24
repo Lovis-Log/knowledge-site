@@ -202,6 +202,32 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
     });
   }
 
+  // Resolve only after both the chapter and the account's anchors are ready.
+  const followed = useRef("");
+  useLayoutEffect(() => {
+    if (!sync.loaded || disabled || !root.current || !location.hash.startsWith("#annotation-")) return;
+    const id = location.hash.slice("#annotation-".length);
+    if (!id || followed.current === id || !entries.has(id)) return;
+    const frame = requestAnimationFrame(() => {
+      followed.current = id;
+      const ranges = located.get(id);
+      if (!ranges?.length) {
+        open([id], null);
+        return;
+      }
+      goTo(id, false);
+      if (typeof Highlight !== "undefined" && CSS.highlights) {
+        const mark = new Highlight(...ranges);
+        CSS.highlights.set("lovismind-annotation-target", mark);
+        window.setTimeout(() => {
+          if (CSS.highlights.get("lovismind-annotation-target") === mark)
+            CSS.highlights.delete("lovismind-annotation-target");
+        }, 3200);
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [sync.loaded, disabled, root, entries, located, revision]);
+
   const entry = selection && entries.get(selection.id);
   const value = draft?.markdown ?? "";
   const title = draft?.title.trim() ?? "";
@@ -293,6 +319,7 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
   }
 
   return {
+    edit, entries, loaded: sync.loaded, failed: sync.failed,
     entryButton, disabled, authExpired: sync.auth, locations, selectionTooLong,
     opened: Boolean(panel && !disabled),
     open, start,

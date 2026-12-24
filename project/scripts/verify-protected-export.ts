@@ -19,7 +19,7 @@ async function files(directory: string): Promise<string[]> {
 const books = getAllBooks();
 const paths = await files("out");
 // These pages, including the about-page changelog, require Worker authorization.
-const privatePage = /^(?:books|categories|library|search|about)\/.*\.(?:html|txt)$/;
+const privatePage = /^(?:books|categories|library|search|about|favorites|annotations)\/.*\.(?:html|txt)$/;
 // Deliberately public landing showcase titles and scene alt text may appear only in landing assets.
 const landingAsset = /^(?:index\.(?:html|txt)|_next\/static\/chunks\/.*\.js)$/;
 const publicLandingCopy = [
@@ -87,6 +87,7 @@ for (const route of [
   "reset-password/index.html",
   "guestbook/index.html",
   "favorites/index.html",
+  "annotations/index.html",
   "admin/users/index.html",
   "admin/invites/index.html",
   "admin/submissions/index.html",

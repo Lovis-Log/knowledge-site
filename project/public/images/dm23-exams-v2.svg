@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 370" width="540" height="555" role="img" lang="zh" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+<title>七门课的冲突图与四个考试时段</title>
+<rect width="360" height="370" fill="#fbf9f5"/>
+<text x="180" y="25" font-size="18" fill="#1b2b45" font-weight="bold" text-anchor="middle">冲突的课程必须错开</text>
+<path d="M180 56 L287 102" stroke="#1b2b45" stroke-width="3"/>
+<path d="M180 56 L313 188" stroke="#1b2b45" stroke-width="3"/>
+<path d="M180 56 L255 263" stroke="#1b2b45" stroke-width="3"/>
+<path d="M180 56 L73 102" stroke="#a89f90" stroke-width="1.8"/>
+<path d="M287 102 L313 188" stroke="#1b2b45" stroke-width="3"/>
+<path d="M287 102 L255 263" stroke="#1b2b45" stroke-width="3"/>
+<path d="M287 102 L105 263" stroke="#a89f90" stroke-width="1.8"/>
+<path d="M287 102 L73 102" stroke="#a89f90" stroke-width="1.8"/>
+<path d="M313 188 L255 263" stroke="#1b2b45" stroke-width="3"/>
+<path d="M313 188 L47 188" stroke="#a89f90" stroke-width="1.8"/>
+<path d="M313 188 L73 102" stroke="#a89f90" stroke-width="1.8"/>
+<path d="M255 263 L105 263" stroke="#a89f90" stroke-width="1.8"/>
+<path d="M255 263 L47 188" stroke="#a89f90" stroke-width="1.8"/>
+<path d="M105 263 L47 188" stroke="#a89f90" stroke-width="1.8"/>
+<path d="M105 263 L73 102" stroke="#a89f90" stroke-width="1.8"/>
+<circle cx="180" cy="56" r="18" fill="#a54135"/>
+<text x="180" y="63" font-size="20" fill="#fff" font-weight="bold" text-anchor="middle">1</text>
+<circle cx="287" cy="102" r="18" fill="#235c87"/>
+<text x="287" y="109" font-size="20" fill="#fff" font-weight="bold" text-anchor="middle">2</text>
+<circle cx="313" cy="188" r="18" fill="#8c5810"/>
+<text x="313" y="195" font-size="20" fill="#fff" font-weight="bold" text-anchor="middle">3</text>
+<circle cx="255" cy="263" r="18" fill="#22634f"/>
+<text x="255" y="270" font-size="20" fill="#fff" font-weight="bold" text-anchor="middle">4</text>
+<circle cx="105" cy="263" r="18" fill="#8c5810"/>
+<text x="105" y="270" font-size="20" fill="#fff" font-weight="bold" text-anchor="middle">5</text>
+<circle cx="47" cy="188" r="18" fill="#a54135"/>
+<text x="47" y="195" font-size="20" fill="#fff" font-weight="bold" text-anchor="middle">6</text>
+<circle cx="73" cy="102" r="18" fill="#22634f"/>
+<text x="73" y="109" font-size="20" fill="#fff" font-weight="bold" text-anchor="middle">7</text>
+<text x="48" y="318" font-size="16" fill="#57534c" font-weight="normal" text-anchor="middle">时段 1</text>
+<text x="48" y="350" font-size="20" fill="#a54135" font-weight="bold" text-anchor="middle">1、6</text>
+<text x="136" y="318" font-size="16" fill="#57534c" font-weight="normal" text-anchor="middle">时段 2</text>
+<text x="136" y="350" font-size="20" fill="#235c87" font-weight="bold" text-anchor="middle">2</text>
+<text x="224" y="318" font-size="16" fill="#57534c" font-weight="normal" text-anchor="middle">时段 3</text>
+<text x="224" y="350" font-size="20" fill="#8c5810" font-weight="bold" text-anchor="middle">3、5</text>
+<text x="312" y="318" font-size="16" fill="#57534c" font-weight="normal" text-anchor="middle">时段 4</text>
+<text x="312" y="350" font-size="20" fill="#22634f" font-weight="bold" text-anchor="middle">4、7</text>
+</svg>

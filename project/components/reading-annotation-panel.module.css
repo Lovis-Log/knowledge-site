@@ -582,7 +582,7 @@
   flex-direction: column;
   align-items: stretch;
   gap: 8px;
-  width: 66px;
+  width: 40px;
 }
 
 .sheet .editorRail {
@@ -639,9 +639,31 @@
   background: transparent;
 }
 
-.autosaveLabel {
+.editorRail button { position: relative; }
+.editorRail .autosave { padding-inline: 2px; }
+.railTip {
+  position: absolute;
+  z-index: 5;
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translate(-3px, -50%);
+  opacity: 0;
+  pointer-events: none;
   white-space: nowrap;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 .8rem/1.4 var(--sans);
+  transition: opacity 140ms var(--ease), transform 140ms var(--ease);
 }
+.sheet .railTip { left: 0; top: calc(100% + 18px); }
+.sheet .autosave .railTip { left: auto; right: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .editorRail button:hover .railTip { opacity: 1; transform: translate(0,-50%); }
+}
+.editorRail button:focus-visible .railTip { opacity: 1; transform: translate(0,-50%); }
+@media (prefers-reduced-motion: reduce) { .railTip { transition: none; } }
 
 .track {
   display: block;
@@ -686,7 +708,7 @@
   align-items: center;
   justify-content: center;
   gap: 3px;
-  min-height: 44px;
+  min-height: 34px;
   padding: 6px 4px;
   border: 0;
   border-radius: 6px;

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 436" width="540" height="654" role="img" lang="zh" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+<title>并、交、差、补、对称差的文氏图：金色为运算结果</title>
+<rect width="360" height="436" fill="#fbf9f5"/>
+<rect x="10" y="10" width="165" height="132" rx="10" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1"/>
+<text x="22" y="33" font-size="16" fill="#1b2b45" font-weight="bold" text-anchor="start">并集 A∪B</text>
+<rect x="19" y="44" width="147" height="88" rx="8" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1"/>
+<circle cx="69" cy="88" r="30" fill="#e7b96b"/>
+<circle cx="113" cy="88" r="30" fill="#e7b96b"/>
+<circle cx="69" cy="88" r="30" fill="none" stroke="#1b2b45" stroke-width="1.8"/>
+<circle cx="113" cy="88" r="30" fill="none" stroke="#1b2b45" stroke-width="1.8"/>
+<text x="52" y="76" font-size="14" fill="#1b2b45" font-weight="bold" text-anchor="middle">A</text>
+<text x="130" y="76" font-size="14" fill="#1b2b45" font-weight="bold" text-anchor="middle">B</text>
+<text x="161" y="61" font-size="14" fill="#57534c" font-weight="normal" text-anchor="end">E</text>
+<rect x="185" y="10" width="165" height="132" rx="10" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1"/>
+<text x="197" y="33" font-size="16" fill="#1b2b45" font-weight="bold" text-anchor="start">交集 A∩B</text>
+<rect x="194" y="44" width="147" height="88" rx="8" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1"/>
+<defs><clipPath id="venn-clip-a-1"><circle cx="244" cy="88" r="30"/></clipPath></defs>
+<circle cx="288" cy="88" r="30" fill="#e7b96b" clip-path="url(#venn-clip-a-1)"/>
+<circle cx="244" cy="88" r="30" fill="none" stroke="#1b2b45" stroke-width="1.8"/>
+<circle cx="288" cy="88" r="30" fill="none" stroke="#1b2b45" stroke-width="1.8"/>
+<text x="227" y="76" font-size="14" fill="#1b2b45" font-weight="bold" text-anchor="middle">A</text>
+<text x="305" y="76" font-size="14" fill="#1b2b45" font-weight="bold" text-anchor="middle">B</text>
+<text x="336" y="61" font-size="14" fill="#57534c" font-weight="normal" text-anchor="end">E</text>
+<rect x="10" y="152" width="165" height="132" rx="10" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1"/>
+<text x="22" y="175" font-size="16" fill="#1b2b45" font-weight="bold" text-anchor="start">差集 A−B</text>
+<rect x="19" y="186" width="147" height="88" rx="8" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1"/>
+<circle cx="69" cy="230" r="30" fill="#e7b96b"/>
+<circle cx="113" cy="230" r="30" fill="#faf4e9"/>
+<circle cx="69" cy="230" r="30" fill="none" stroke="#1b2b45" stroke-width="1.8"/>
+<circle cx="113" cy="230" r="30" fill="none" stroke="#1b2b45" stroke-width="1.8"/>
+<text x="52" y="218" font-size="14" fill="#1b2b45" font-weight="bold" text-anchor="middle">A</text>
+<text x="130" y="218" font-size="14" fill="#1b2b45" font-weight="bold" text-anchor="middle">B</text>
+<text x="161" y="203" font-size="14" fill="#57534c" font-weight="normal" text-anchor="end">E</text>
+<rect x="185" y="152" width="165" height="132" rx="10" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1"/>
+<text x="197" y="175" font-size="16" fill="#1b2b45" font-weight="bold" text-anchor="start">补集 ~A</text>
+<rect x="194" y="186" width="147" height="88" rx="8" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1"/>
+<rect x="195" y="187" width="145" height="86" rx="7" fill="#e7b96b"/>
+<circle cx="244" cy="230" r="30" fill="#faf4e9"/>
+<circle cx="244" cy="230" r="30" fill="none" stroke="#1b2b45" stroke-width="1.8"/>
+<circle cx="288" cy="230" r="30" fill="none" stroke="#1b2b45" stroke-width="1.8"/>
+<text x="227" y="218" font-size="14" fill="#1b2b45" font-weight="bold" text-anchor="middle">A</text>
+<text x="305" y="218" font-size="14" fill="#1b2b45" font-weight="bold" text-anchor="middle">B</text>
+<text x="336" y="203" font-size="14" fill="#57534c" font-weight="normal" text-anchor="end">E</text>
+<rect x="10" y="294" width="165" height="132" rx="10" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1"/>
+<text x="22" y="317" font-size="16" fill="#1b2b45" font-weight="bold" text-anchor="start">对称差 A⊕B</text>
+<rect x="19" y="328" width="147" height="88" rx="8" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1"/>
+<circle cx="69" cy="372" r="30" fill="#e7b96b"/>
+<circle cx="113" cy="372" r="30" fill="#e7b96b"/>
+<defs><clipPath id="venn-clip-a-2"><circle cx="69" cy="372" r="30"/></clipPath></defs>
+<circle cx="113" cy="372" r="30" fill="#faf4e9" clip-path="url(#venn-clip-a-2)"/>
+<circle cx="69" cy="372" r="30" fill="none" stroke="#1b2b45" stroke-width="1.8"/>
+<circle cx="113" cy="372" r="30" fill="none" stroke="#1b2b45" stroke-width="1.8"/>
+<text x="52" y="360" font-size="14" fill="#1b2b45" font-weight="bold" text-anchor="middle">A</text>
+<text x="130" y="360" font-size="14" fill="#1b2b45" font-weight="bold" text-anchor="middle">B</text>
+<text x="161" y="345" font-size="14" fill="#57534c" font-weight="normal" text-anchor="end">E</text>
+<rect x="185" y="294" width="165" height="132" rx="10" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1"/>
+<text x="197" y="317" font-size="16" fill="#1b2b45" font-weight="bold" text-anchor="start">图例</text>
+<rect x="203" y="348" width="34" height="22" rx="5" fill="#e7b96b" stroke="#b98a45" stroke-width="1"/>
+<text x="247" y="365" font-size="15" fill="#1b2b45" font-weight="bold" text-anchor="start">金色 = 结果</text>
+<text x="203" y="396" font-size="13.5" fill="#57534c" font-weight="normal" text-anchor="start">两圆为 A、B</text>
+<text x="203" y="414" font-size="13.5" fill="#57534c" font-weight="normal" text-anchor="start">外框为全集 E</text>
+</svg>

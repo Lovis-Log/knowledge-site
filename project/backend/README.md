@@ -67,7 +67,7 @@ CPU 优化：重复用户名注册会在执行 scrypt 前返回，最终仍依�
 | 路由 | 访问条件 |
 | --- | --- |
 | `/`、`/login/`、`/register/`、`/reset-password/` | 公开；重置必须另持有效凭据 |
-| `/library/`、`/categories/*`、`/books/*`、`/about/`、`/guestbook/`、`/favorites/` | 已通过账号 |
+| `/library/`、`/categories/*`、`/books/*`、`/about/`、`/guestbook/`、`/favorites/`、`/annotations/` | 已通过账号 |
 | `/admin/users/`、`/admin/invites/` | 已通过管理员 |
 
 旧 `/account/` 跳转到 `/library/`。原有书籍和章节 URL 保留；书库、分类、书页和章节在构建时预生成。Worker 校验会话和审核状态后直接返回 HTML 或导航数据。受保护页面、内容接口及附件响应不允许共享缓存。公开目录仅含通用框架代码、品牌、字体、首页装饰和收款码。
@@ -98,6 +98,7 @@ CPU 优化：重复用户名注册会在执行 scrypt 前返回，最终仍依�
 | `GET /api/admin/invites?page=1` | 每页 30 条，管理员可查看 `code:string\|null`；旧码为 null，不返回哈希或密文，禁止缓存 |
 | `POST /api/admin/invites` | maxUses（1–1000）、expiresAt（Unix 秒，至多一年） |
 | `PATCH /api/admin/invites/:id` | action:revoke |
+| `GET /api/reading-annotations/all?before=...` | 当前账号未删除的批注，首次省略 before，按 next 游标继续 |
 | `GET /api/favorites`、`GET /api/favorites/status?book=...&chapter=...` | 当前账号的收藏列表及收藏状态 |
 | `POST /api/favorites` | book、可选 chapter、saved；添加或取消本人收藏 |
 | `GET /api/guestbook?before=...` | 分页读取可见留言，需已通过账号 |

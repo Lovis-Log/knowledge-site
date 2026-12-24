@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 442" width="540" height="663" role="img" lang="zh" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+<title>谓词推理：先 EI 后 UI 有效，先用 UI 再 EI 会断链</title>
+<rect width="360" height="442" fill="#fbf9f5"/>
+<rect x="10" y="10" width="340" height="200" rx="12" fill="#f3f7ec" stroke="#b8c5a2" stroke-width="1.4"/>
+<text x="24" y="38" font-size="17" fill="#3c6b45" font-weight="bold" text-anchor="start">✓ 先 EI，再 UI：落到同一个 c</text>
+<text x="24" y="70" font-size="16" fill="#1b2b45" font-weight="bold" text-anchor="start">① ∃x(P(x)∧R(x)) —EI→ P(c)∧R(c)</text>
+<text x="24" y="90" font-size="14" fill="#57534c" font-weight="normal" text-anchor="start">c 必须是首次出现的新常元</text>
+<text x="24" y="120" font-size="16" fill="#1b2b45" font-weight="bold" text-anchor="start">② 全称前提 —UI→ 都取同一个 c</text>
+<text x="24" y="140" font-size="14" fill="#57534c" font-weight="normal" text-anchor="start">得 P(c)→Q(c) 和 P(c)∧Q(c)∧R(c)→S(c)</text>
+<text x="24" y="170" font-size="16" fill="#1b2b45" font-weight="bold" text-anchor="start">③ 得 S(c) 与 P(c) —EG→ ∃x(P(x)∧S(x))</text>
+<text x="24" y="190" font-size="14" fill="#57534c" font-weight="normal" text-anchor="start">P(c)、Q(c)、R(c) 汇合，结论成立</text>
+<rect x="10" y="220" width="340" height="212" rx="12" fill="#fbf0e8" stroke="#e0bda7" stroke-width="1.4"/>
+<text x="24" y="248" font-size="17" fill="#a2441f" font-weight="bold" text-anchor="start">✕ 先用 UI，再 EI：常元对不上</text>
+<text x="24" y="280" font-size="16" fill="#1b2b45" font-weight="bold" text-anchor="start">① ∀x(P(x)→Q(x)) —UI→ P(c)→Q(c)</text>
+<text x="24" y="300" font-size="14" fill="#57534c" font-weight="normal" text-anchor="start">c 已经在此处出现</text>
+<text x="24" y="330" font-size="16" fill="#1b2b45" font-weight="bold" text-anchor="start">② ∃x(P(x)∧R(x)) —EI→ P(d)∧R(d)</text>
+<text x="24" y="350" font-size="14" fill="#57534c" font-weight="normal" text-anchor="start">EI 只能用新常元 d ≠ c</text>
+<text x="24" y="380" font-size="16" fill="#1b2b45" font-weight="bold" text-anchor="start">③ P(d) 与 P(c)→Q(c) 配不上 → 断链</text>
+<text x="24" y="400" font-size="14" fill="#57534c" font-weight="normal" text-anchor="start">补救：对全称前提再 UI(d)</text>
+</svg>

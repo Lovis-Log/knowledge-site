@@ -326,6 +326,19 @@ async function remove(
   return writeFailure(db, account, target, id, "delete", operationId, fail);
 }
 
+// Stable cursor even when an edit changes the sort order while the library loads.
+export async function annotationPage(db: D1DatabaseSession, account: string, before: number) {
+  const limit = 64;
+  const { results } = await db.prepare(
+    `SELECT rowid AS cursor, book, chapter, id, title, excerpt, markdown, updated_at AS updatedAt,
+            revision, start, view FROM reading_annotations
+     WHERE user_id=? AND deleted=0 AND rowid < ? ORDER BY rowid DESC LIMIT ?`,
+  ).bind(account, before, limit + 1).all<Pick<AnnotationRow,
+    "id" | "title" | "excerpt" | "markdown" | "updatedAt" | "revision" | "start" | "view"> & Target & { cursor: number }>();
+  const next = results.length > limit ? results[limit - 1].cursor : null;
+  return { next, rows: results.slice(0, limit) };
+}
+
 export async function getReadingAnnotations(
   db: D1DatabaseSession,
   account: string,

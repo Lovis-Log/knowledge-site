@@ -389,6 +389,8 @@ test("anonymous website, payloads, attachments and content API enforce the publi
     "/submissions/",
     "/submissions/index.html",
     "/favorites/",
+    "/annotations/",
+    "/annotations/index.txt",
     "/admin/users/",
   ])
     assert.equal((await c.call(path)).status, 401, path);

@@ -95,7 +95,7 @@ const SourceQuote = memo(function SourceQuote({ parts, excerpt }: { parts?: read
   }) : excerpt?.trim() || "…"}</blockquote>;
 });
 
-const AnnotationTitle = memo(function AnnotationTitle({ item }: { item: AnnotationPanelItem }) {
+export const AnnotationTitle = memo(function AnnotationTitle({ item }: { item: Pick<AnnotationPanelItem, "original" | "title" | "excerpt"> }) {
   if (!item.title && item.original?.length) {
     return item.original.map((part, i) => part.kind === "math"
       ? <MathFormula key={i} tex={part.text} /> : part.text);
@@ -502,25 +502,25 @@ export function ReadingAnnotationPanel({
             <div className={styles.editorWorkspace}>
               <div className={styles.editorRail}>
                 <div className={styles.segmented} role="group" {...uiLabel("编辑或预览批注", "Edit or preview annotation")}>
-                  <button type="button" aria-pressed={!previewing} onClick={() => setPreviewing(false)}>
+                  <button type="button" aria-pressed={!previewing} {...uiLabel("编辑", "Edit")} onClick={() => setPreviewing(false)}>
                     <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M12 20h9" />
                       <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
                     </svg>
-                    <span><UiText zh="编辑" en="Edit" /></span>
+                    <span className={styles.railTip} aria-hidden="true"><UiText zh="编辑" en="Edit" /></span>
                   </button>
-                  <button type="button" aria-pressed={previewing} onClick={() => setPreviewing(true)}>
+                  <button type="button" aria-pressed={previewing} {...uiLabel("预览", "Preview")} onClick={() => setPreviewing(true)}>
                     <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
                       <circle cx="12" cy="12" r="3" />
                     </svg>
-                    <span><UiText zh="预览" en="Preview" /></span>
+                    <span className={styles.railTip} aria-hidden="true"><UiText zh="预览" en="Preview" /></span>
                   </button>
                 </div>
-                <button type="button" className={styles.autosave} role="switch" aria-checked={autosave}
+                <button type="button" className={styles.autosave} role="switch" aria-checked={autosave} {...uiLabel("实时保存", "Autosave")}
                   onClick={() => onAutosave(!autosave)}>
                   <span aria-hidden="true" className={styles.track} />
-                  <span className={styles.autosaveLabel}><UiText zh="实时保存" en="Autosave" /></span>
+                  <span className={styles.railTip} aria-hidden="true"><UiText zh="实时保存" en="Autosave" /></span>
                 </button>
               </div>
               <div className={styles.editor}>

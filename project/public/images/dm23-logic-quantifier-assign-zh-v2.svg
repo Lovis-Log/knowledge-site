@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 390" width="540" height="585" role="img" lang="zh" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+<title>量词分配与顺序蕴含：双向等价与仅单向蕴含对照</title>
+<rect width="360" height="390" fill="#fbf9f5"/>
+<rect x="12" y="10" width="112" height="26" rx="13" fill="#e9ecdf" stroke="#cdd5bd" stroke-width="1"/>
+<text x="68" y="28" font-size="15" fill="#3f6b35" font-weight="bold" text-anchor="middle">双向等价 ⇔</text>
+<rect x="12" y="44" width="336" height="38" rx="8" fill="#eef2e6" stroke="#cdd5bd" stroke-width="1"/>
+<text x="180" y="69" font-size="16.5" fill="#1b2b45" font-weight="bold" text-anchor="middle">∀x(A(x)∧B(x)) <tspan fill="#3f6b35">⇔</tspan> ∀xA(x)∧∀xB(x)</text>
+<rect x="12" y="86" width="336" height="38" rx="8" fill="#eef2e6" stroke="#cdd5bd" stroke-width="1"/>
+<text x="180" y="111" font-size="16.5" fill="#1b2b45" font-weight="bold" text-anchor="middle">∃x(A(x)∨B(x)) <tspan fill="#3f6b35">⇔</tspan> ∃xA(x)∨∃xB(x)</text>
+<rect x="12" y="128" width="336" height="38" rx="8" fill="#eef2e6" stroke="#cdd5bd" stroke-width="1"/>
+<text x="180" y="153" font-size="16.5" fill="#1b2b45" font-weight="bold" text-anchor="middle">∃x(A(x)→B(x)) <tspan fill="#3f6b35">⇔</tspan> ∀xA(x)→∃xB(x)</text>
+<rect x="12" y="180" width="130" height="26" rx="13" fill="#f7e5d9" stroke="#e4c8b4" stroke-width="1"/>
+<text x="77" y="198" font-size="15" fill="#a2441f" font-weight="bold" text-anchor="middle">仅单向蕴含 ⇒</text>
+<rect x="12" y="214" width="336" height="38" rx="8" fill="#f8ece3" stroke="#e4c8b4" stroke-width="1"/>
+<text x="180" y="239" font-size="16.5" fill="#1b2b45" font-weight="bold" text-anchor="middle">∀xA(x)∨∀xB(x) <tspan fill="#a2441f">⇒</tspan> ∀x(A(x)∨B(x))</text>
+<rect x="12" y="256" width="336" height="38" rx="8" fill="#f8ece3" stroke="#e4c8b4" stroke-width="1"/>
+<text x="180" y="281" font-size="16.5" fill="#1b2b45" font-weight="bold" text-anchor="middle">∃x(A(x)∧B(x)) <tspan fill="#a2441f">⇒</tspan> ∃xA(x)∧∃xB(x)</text>
+<rect x="12" y="298" width="336" height="38" rx="8" fill="#f8ece3" stroke="#e4c8b4" stroke-width="1"/>
+<text x="180" y="323" font-size="16.5" fill="#1b2b45" font-weight="bold" text-anchor="middle">∀x(A(x)→B(x)) <tspan fill="#a2441f">⇒</tspan> ∀xA(x)→∀xB(x)</text>
+<rect x="12" y="340" width="336" height="38" rx="8" fill="#f8ece3" stroke="#e4c8b4" stroke-width="1"/>
+<text x="180" y="365" font-size="16.5" fill="#1b2b45" font-weight="bold" text-anchor="middle">∃x∀yA(x,y) <tspan fill="#a2441f">⇒</tspan> ∀y∃xA(x,y)</text>
+</svg>

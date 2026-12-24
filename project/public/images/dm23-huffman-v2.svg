@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 370" width="540" height="555" role="img" lang="zh" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+<title>Huffman 树：根 100，左边记 0，右边记 1</title>
+<rect width="360" height="370" fill="#fbf9f5"/>
+<line x1="190" y1="62" x2="113" y2="122" stroke="#486073" stroke-width="2.4"/>
+<text x="133.35" y="98" font-size="16" fill="#963d1a" font-weight="bold" text-anchor="middle">0</text>
+<line x1="190" y1="62" x2="267" y2="122" stroke="#486073" stroke-width="2.4"/>
+<text x="246.65" y="98" font-size="16" fill="#963d1a" font-weight="bold" text-anchor="middle">1</text>
+<line x1="113" y1="158" x2="67" y2="218" stroke="#486073" stroke-width="2.4"/>
+<text x="71.85" y="194" font-size="16" fill="#963d1a" font-weight="bold" text-anchor="middle">0</text>
+<line x1="113" y1="158" x2="158" y2="218" stroke="#486073" stroke-width="2.4"/>
+<text x="153.65" y="194" font-size="16" fill="#963d1a" font-weight="bold" text-anchor="middle">1</text>
+<line x1="267" y1="158" x2="231" y2="218" stroke="#486073" stroke-width="2.4"/>
+<text x="230.85" y="194" font-size="16" fill="#963d1a" font-weight="bold" text-anchor="middle">0</text>
+<line x1="267" y1="158" x2="302" y2="218" stroke="#486073" stroke-width="2.4"/>
+<text x="302.65" y="194" font-size="16" fill="#963d1a" font-weight="bold" text-anchor="middle">1</text>
+<line x1="67" y1="254" x2="34" y2="314" stroke="#486073" stroke-width="2.4"/>
+<text x="32.35" y="290" font-size="16" fill="#963d1a" font-weight="bold" text-anchor="middle">0</text>
+<line x1="67" y1="254" x2="100" y2="314" stroke="#486073" stroke-width="2.4"/>
+<text x="101.65" y="290" font-size="16" fill="#963d1a" font-weight="bold" text-anchor="middle">1</text>
+<line x1="231" y1="254" x2="196" y2="314" stroke="#486073" stroke-width="2.4"/>
+<text x="195.35" y="290" font-size="16" fill="#963d1a" font-weight="bold" text-anchor="middle">0</text>
+<line x1="231" y1="254" x2="266" y2="314" stroke="#486073" stroke-width="2.4"/>
+<text x="266.65" y="290" font-size="16" fill="#963d1a" font-weight="bold" text-anchor="middle">1</text>
+<rect x="161" y="26" width="58" height="36" rx="10" fill="#26465e"/>
+<text x="190" y="50" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">100</text>
+<rect x="84" y="122" width="58" height="36" rx="10" fill="#26465e"/>
+<text x="113" y="146" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">35</text>
+<rect x="238" y="122" width="58" height="36" rx="10" fill="#26465e"/>
+<text x="267" y="146" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">65</text>
+<rect x="38" y="218" width="58" height="36" rx="10" fill="#26465e"/>
+<text x="67" y="242" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">15</text>
+<rect x="129" y="218" width="58" height="36" rx="10" fill="#16645d"/>
+<text x="158" y="242" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">c·20</text>
+<rect x="202" y="218" width="58" height="36" rx="10" fill="#26465e"/>
+<text x="231" y="242" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">30</text>
+<rect x="273" y="218" width="58" height="36" rx="10" fill="#16645d"/>
+<text x="302" y="242" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">a·35</text>
+<rect x="5" y="314" width="58" height="36" rx="10" fill="#16645d"/>
+<text x="34" y="338" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">f·5</text>
+<rect x="71" y="314" width="58" height="36" rx="10" fill="#16645d"/>
+<text x="100" y="338" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">d·10</text>
+<rect x="167" y="314" width="58" height="36" rx="10" fill="#16645d"/>
+<text x="196" y="338" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">b·15</text>
+<rect x="237" y="314" width="58" height="36" rx="10" fill="#16645d"/>
+<text x="266" y="338" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">e·15</text>
+</svg>

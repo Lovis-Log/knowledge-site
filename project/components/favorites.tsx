@@ -2,10 +2,13 @@
 
 import { ReaderLink as Link } from "@/components/navigation-feedback";
 import { useEffect, useRef, useState } from "react";
-import { api } from "@/lib/api";
+import { accountSessionChange, api } from "@/lib/api";
 import { isAuthError, SessionRecovery, toError } from "./session-recovery";
 import { UiText } from "./ui-text";
-import { PageHeading } from "./page-heading";
+import { uiLabel } from "@/lib/ui-language";
+import { groupLibrary, LibraryGroup, Volume, type Shelf } from "./personal-library";
+import styles from "./personal-library.module.css";
+import { DestinationIcon, PageHeading } from "./page-heading";
 import { RocketLoader } from "./rocket-loader";
 
 type Target = { book: string; chapter?: string };
@@ -72,22 +75,26 @@ function FavoriteToggle({ book, chapter }: Required<Target>) {
 
   return (
     <div className="favorite-control">
-      <button className="reader-action" type="button" aria-pressed={saved ?? undefined}
-        disabled={busy || authExpired || (saved === null && !error)}
-        onClick={saved === null ? retryStatus : toggle}>
-        <span aria-hidden="true">{saved ? "★" : "☆"} </span>
-        {busy ? <UiText zh="保存中…" en="Saving…" /> : authExpired ? <UiText zh="需要重新登录" en="Sign in again" /> :
-          saved === null && error ? <UiText zh="重试" en="Retry" /> :
-          saved === null ? <UiText zh="读取收藏中…" en="Checking favorite…" /> :
-          saved ? <UiText zh="已收藏" en="Saved" /> : <UiText zh="收藏" en="Save" />}
-      </button>
+      <Star saved={saved} busy={busy} disabled={authExpired || (saved === null && !error)}
+        retry={saved === null && !!error} onClick={saved === null ? retryStatus : toggle} />
       {error && !authExpired && <small role="alert">{error.message}</small>}
       {authExpired && <SessionRecovery error={error?.message} onRetry={retryStatus} />}
     </div>
   );
 }
 
-export function FavoritesView() {
+function Star({ saved, busy, disabled, retry, onClick }: {
+  saved: boolean | null; busy: boolean; disabled: boolean; retry?: boolean; onClick: () => void;
+}) {
+  return <button type="button" className={styles.star} aria-pressed={saved ?? undefined} aria-busy={busy}
+    disabled={busy || disabled} onClick={onClick}
+    {...(retry ? uiLabel("重试", "Retry") : saved ? uiLabel("取消收藏", "Remove from favorites") : uiLabel("收藏", "Add to favorites"))}>
+    <DestinationIcon kind="favorites" />
+  </button>;
+}
+
+export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
+  const [filter, setFilter] = useState<"all" | "books" | "articles">("all");
   const [items, setItems] = useState<Favorite[] | null>(null);
   const [error, setError] = useState<Error | null>(null);
   const [authExpired, setAuthExpired] = useState(false);
@@ -98,6 +105,17 @@ export function FavoritesView() {
 
   useEffect(() => {
     let active = true;
+    const reset = () => {
+      active = false;
+      setItems(null);
+      setFailed(null);
+      retry(value => value + 1);
+    };
+    const storage = (event: StorageEvent) => { if (event.key === accountSessionChange) reset(); };
+    const restore = (event: PageTransitionEvent) => { if (event.persisted) reset(); };
+    window.addEventListener("storage", storage);
+    window.addEventListener("account:updated", reset);
+    window.addEventListener("pageshow", restore);
     api<{ items: Favorite[] }>("/api/favorites")
       .then((value) => {
         if (!active) return;
@@ -110,7 +128,12 @@ export function FavoritesView() {
         setError(toError(caught));
         setAuthExpired(isAuthError(caught));
       });
-    return () => { active = false; };
+    return () => {
+      active = false;
+      window.removeEventListener("storage", storage);
+      window.removeEventListener("account:updated", reset);
+      window.removeEventListener("pageshow", restore);
+    };
   }, [attempt]);
 
   async function remove(item: Favorite) {
@@ -142,37 +165,48 @@ export function FavoritesView() {
     }
   }
 
+  const books = items?.filter(item => !item.chapter).length ?? 0;
+  const total = items?.length ?? 0;
+  const visible = (items ?? []).filter(item => filter === "all" || Boolean(item.chapter) === (filter === "articles"));
+  const groups = groupLibrary(shelves, visible);
+  const star = (item: Favorite) => <Star saved busy={busy === item.book + "/" + item.chapter}
+    disabled={!!busy || authExpired} onClick={() => void remove(item)} />;
   return (
-    <div className="shell reader-interactions">
+    <div className={`shell reader-interactions ${styles.page}`}>
       <PageHeading kind="favorites" zh="我的收藏" en="My favorites" />
       {error && authExpired ? <SessionRecovery error={error.message} onRetry={retryFailed} /> :
         error && <p role="alert">{error.message}{failed && <>{" "}
-          <button type="button" className="reader-action" onClick={retryFailed}><UiText zh="重试取消收藏" en="Retry removal" /></button>
+          <button type="button" className="reader-action" onClick={retryFailed}><UiText zh="重试" en="Retry" /></button>
         </>}</p>}
       {!items && (error ? (authExpired ? null :
         <button type="button" className="reader-action" onClick={retryFailed}><UiText zh="重试" en="Retry" /></button>) :
         <RocketLoader />)}
-      {items && [false, true].map((chapters) => {
-        const entries = items.filter((item) => Boolean(item.chapter) === chapters);
-        return (
-          <section key={String(chapters)}>
-            <h2>{chapters ? <UiText zh="文章" en="Articles" /> : <UiText zh="书籍" en="Books" />}</h2>
-            {entries.length === 0 ? <p><UiText zh="暂无收藏" en="No favorites yet" /></p> :
-              <ul className="reader-items">
-                {entries.map((item) => (
-                  <li key={item.book + "/" + item.chapter} className="reader-item reader-item--favorite">
-                    {item.href && item.title ?
-                      <Link className="favorite-title-link" href={item.href} prefetch={false}><UiText {...item.title} /><span aria-hidden="true"> →</span></Link> :
-                      <span><UiText zh="内容已下架" en="Content unavailable" /> · {item.chapter || item.book}</span>}
-                    <button type="button" className="reader-action" disabled={Boolean(busy) || authExpired} onClick={() => void remove(item)}>
-                      {busy === item.book + "/" + item.chapter ? <UiText zh="取消中…" en="Removing…" /> : <UiText zh="取消收藏" en="Remove" />}
-                    </button>
-                  </li>
-                ))}
-              </ul>}
-          </section>
-        );
-      })}
+      {items && <>
+        <div className={styles.tabs} role="group" {...uiLabel("收藏类型", "Favorite type")}>
+          {([["all", "全部", "All", total], ["books", "书籍", "Books", books],
+            ["articles", "文章", "Articles", total - books]] as const).map(([key, zh, en, count]) =>
+            <button type="button" key={key} aria-pressed={filter === key} onClick={() => setFilter(key)}>
+              <UiText zh={zh} en={en} /><small>{count}</small>
+            </button>)}
+        </div>
+        <div key={filter} className={styles.results}>
+          {!groups.length && <p className={styles.empty}><UiText zh="暂无收藏" en="No favorites yet" /></p>}
+          {groups.map(({ slug, label, books }) => <LibraryGroup key={slug} label={label}>
+            {[...books].map(([key, { book, items }]) => {
+              const savedBook = items.find(item => !item.chapter);
+              return <Volume key={key} book={book} slug={key} action={savedBook && star(savedBook)}>
+                {items.filter(item => item.chapter).map(item =>
+                  <div className={styles.row} key={item.chapter}>
+                    {item.href && item.title
+                      ? <Link prefetch={false} href={item.href}><UiText {...item.title} /></Link>
+                      : <span><UiText zh="内容已下架" en="Content unavailable" /> · {item.chapter}</span>}
+                    {star(item)}
+                  </div>)}
+              </Volume>;
+            })}
+          </LibraryGroup>)}
+        </div>
+      </>}
     </div>
   );
 }

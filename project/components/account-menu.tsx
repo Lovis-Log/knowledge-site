@@ -179,6 +179,10 @@ function AccountControls({ pathname, children }: { pathname: string; children?: 
               <DestinationIcon kind="favorites" />
               <UiText zh="我的收藏" en="My favorites" />
             </Link>
+            <Link href="/annotations/" prefetch={false} onClick={() => setOpen(false)}>
+              <DestinationIcon kind="annotations" />
+              <UiText zh="我的批注" en="My annotations" />
+            </Link>
             {user.role === "admin" && (
               <Link href="/admin/users/" onClick={() => setOpen(false)}>
                 <DestinationIcon kind="users" />

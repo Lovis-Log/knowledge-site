@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 306" width="540" height="459" role="img" lang="zh" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">
+<title>量词跨蕴含移出：前件翻转，后件不变</title>
+<rect width="360" height="306" fill="#fbf9f5"/>
+<rect x="12" y="10" width="174" height="26" rx="13" fill="#f7e5d9" stroke="#e4c8b4" stroke-width="1"/>
+<text x="99" y="28" font-size="15" fill="#a2441f" font-weight="bold" text-anchor="middle">前件移出：量词翻转</text>
+<rect x="12" y="44" width="336" height="38" rx="8" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1"/>
+<text x="180" y="69" font-size="17" fill="#1b2b45" font-weight="bold" text-anchor="middle"><tspan>∃xA(x)→B </tspan><tspan fill="#3f6b35">⇔</tspan><tspan> ∀x(A(x)→B)</tspan></text>
+<rect x="12" y="86" width="336" height="38" rx="8" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1"/>
+<text x="180" y="111" font-size="17" fill="#1b2b45" font-weight="bold" text-anchor="middle"><tspan>∀xA(x)→B </tspan><tspan fill="#3f6b35">⇔</tspan><tspan> ∃x(A(x)→B)</tspan></text>
+<rect x="12" y="136" width="174" height="26" rx="13" fill="#e3efe9" stroke="#b9d3c6" stroke-width="1"/>
+<text x="99" y="154" font-size="15" fill="#1c6656" font-weight="bold" text-anchor="middle">后件移出：量词不变</text>
+<rect x="12" y="170" width="336" height="38" rx="8" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1"/>
+<text x="180" y="195" font-size="17" fill="#1b2b45" font-weight="bold" text-anchor="middle"><tspan>B→∀xA(x) </tspan><tspan fill="#3f6b35">⇔</tspan><tspan> ∀x(B→A(x))</tspan></text>
+<rect x="12" y="212" width="336" height="38" rx="8" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1"/>
+<text x="180" y="237" font-size="17" fill="#1b2b45" font-weight="bold" text-anchor="middle"><tspan>B→∃xA(x) </tspan><tspan fill="#3f6b35">⇔</tspan><tspan> ∃x(B→A(x))</tspan></text>
+<text x="180" y="278" font-size="14" fill="#57534c" font-weight="normal" text-anchor="middle">前提：B 中不含自由变元 x</text>
+</svg>
