@@ -86,7 +86,7 @@ function FavoriteToggle({ book, chapter }: Required<Target>) {
 function Star({ saved, busy, disabled, retry, onClick }: {
   saved: boolean | null; busy: boolean; disabled: boolean; retry?: boolean; onClick: () => void;
 }) {
-  return <button type="button" className={styles.star} aria-pressed={saved ?? undefined} aria-busy={busy}
+  return <button type="button" data-flat-control="" className={styles.star} aria-pressed={saved ?? undefined} aria-busy={busy}
     disabled={busy || disabled} onClick={onClick}
     {...(retry ? uiLabel("重试", "Retry") : saved ? uiLabel("取消收藏", "Remove from favorites") : uiLabel("收藏", "Add to favorites"))}>
     <DestinationIcon kind="favorites" />
@@ -185,7 +185,7 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
         <div className={styles.tabs} role="group" {...uiLabel("收藏类型", "Favorite type")}>
           {([["all", "全部", "All", total], ["books", "书籍", "Books", books],
             ["articles", "文章", "Articles", total - books]] as const).map(([key, zh, en, count]) =>
-            <button type="button" key={key} aria-pressed={filter === key} onClick={() => setFilter(key)}>
+            <button type="button" key={key} data-flat-control="" aria-pressed={filter === key} onClick={() => setFilter(key)}>
               <UiText zh={zh} en={en} /><small>{count}</small>
             </button>)}
         </div>

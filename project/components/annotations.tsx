@@ -188,8 +188,8 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
     {!data && !error && <RocketLoader />}
     {data && <>
       <div className={styles.tabs}>
-        <button type="button" aria-pressed={!recent} onClick={() => setRecent(false)}><UiText zh="按分类" en="By category" /></button>
-        <button type="button" aria-pressed={recent} onClick={() => setRecent(true)}><UiText zh="最近修改" en="Recently edited" /></button>
+        <button type="button" data-flat-control="" aria-pressed={!recent} onClick={() => setRecent(false)}><UiText zh="按分类" en="By category" /></button>
+        <button type="button" data-flat-control="" aria-pressed={recent} onClick={() => setRecent(true)}><UiText zh="最近修改" en="Recently edited" /></button>
         <input type="search" value={query} onChange={event => setQuery(event.target.value)}
           {...uiLabel("搜索批注", "Search annotations")} {...uiPlaceholder("搜索书名、文章、原文或批注", "Search books, articles, quotes or notes")} />
       </div>

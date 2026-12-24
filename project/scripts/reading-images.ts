@@ -12,7 +12,8 @@ for (const book of getAllBooks()) {
   for (const chapter of book.chapters) {
     const page: ReadingImages = {};
     for (const version of [...Object.values(chapter.versions), chapter.translation]) {
-      for (const [, src] of version?.body.matchAll(/!\[[^\]\n]*\]\((\/(?:images|course-materials)\/[\w./-]+\.(?:png|jpe?g|webp|svg))(?=[ )])/gi) ?? []) {
+      // C++ array indices such as dp[3] can occur inside image descriptions.
+      for (const [, src] of version?.body.matchAll(/!\[(?:[^\]\n]|\](?!\())*\]\((\/(?:images|course-materials)\/[\w./-]+\.(?:png|jpe?g|webp|svg))(?=[ )])/gi) ?? []) {
         if (src.includes("..")) continue;
         pages[book.slug + "/" + chapter.slug] = page;
         if (!references.has(src)) references.set(src, []);

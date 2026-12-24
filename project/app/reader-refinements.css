@@ -219,7 +219,7 @@ html body .guestbook-page :is(textarea, input) {
     input[type="submit"],
     input[type="button"],
     .reader-action,
-    button:not(.zoomable):not([role="tab"]):not([role="switch"]):not([aria-expanded]):not(.theme-toggle):not(.ui-language-toggle):not(.donate__trigger):not(.site-nav__destination):not(.site-nav__account):not(.reading-annotation-line):not(.reading-annotation-formula):not(.chapter-tabs__button)
+    button:not(.zoomable):not([data-flat-control]):not([role="tab"]):not([role="switch"]):not([aria-expanded]):not(.theme-toggle):not(.ui-language-toggle):not(.donate__trigger):not(.site-nav__destination):not(.site-nav__account):not(.reading-annotation-line):not(.reading-annotation-formula):not(.chapter-tabs__button)
   ):not(:disabled):not([aria-disabled="true"]):hover {
     translate: 0 -1px; box-shadow: 0 4px 12px #1b2b4516;
   }

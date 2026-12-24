@@ -6,7 +6,7 @@ import { UiText } from "./ui-text";
 
 export function UiLanguageToggle() {
   useEffect(() => {
-    const syncScope = (scope: Document | Element) => {
+    const syncScope = (scope: Document | Element, descendants = true) => {
       const lang = document.documentElement.dataset.uiLang === "en" ? "en" : "zh";
       const sync = (el: Element) => {
         for (const key of ["aria", "alt", "placeholder"]) {
@@ -15,7 +15,7 @@ export function UiLanguageToggle() {
         }
       };
       if ("hasAttribute" in scope) sync(scope);
-      scope.querySelectorAll("[data-ui-aria-en], [data-ui-alt-en], [data-ui-placeholder-en]").forEach(sync);
+      if (descendants) scope.querySelectorAll("[data-ui-aria-en], [data-ui-alt-en], [data-ui-placeholder-en]").forEach(sync);
     };
     const syncAll = () => {
       const lang = document.documentElement.dataset.uiLang === "en" ? "en" : "zh";
@@ -26,12 +26,20 @@ export function UiLanguageToggle() {
     rootObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-ui-lang"] });
     const contentObserver = new MutationObserver((records) => {
       for (const record of records) {
+        // A toggle can change its accessible name without replacing the button.
+        if (record.type === "attributes") {
+          syncScope(record.target as Element, false);
+          continue;
+        }
         for (const node of record.addedNodes) {
           if (node.nodeType === 1) syncScope(node as Element);
         }
       }
     });
-    contentObserver.observe(document.body, { childList: true, subtree: true });
+    contentObserver.observe(document.body, {
+      childList: true, subtree: true, attributes: true,
+      attributeFilter: ["data-ui-aria-en", "data-ui-aria-zh"],
+    });
     const onStorage = (event: StorageEvent) => {
       if (event.key === UI_LANG_STORAGE_KEY && (event.newValue === "zh" || event.newValue === "en")) {
         document.documentElement.dataset.uiLang = event.newValue;
