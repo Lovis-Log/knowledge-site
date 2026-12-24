@@ -1,5 +1,35 @@
 [
   {
+    "date": "2026-12-24",
+    "version": "1.16.0",
+    "features": [
+      {
+        "zh": "从头像菜单打开「我的批注」，按课程和文章浏览、搜索、编辑或删除批注，也可以跳回原文。批注编辑栏改用图标，悬停时显示说明。",
+        "en": "Open My annotations from the account menu to browse by book and article, search, edit, delete or jump to the source. Hover over the compact editor icons for labels."
+      },
+      {
+        "zh": "「我的收藏」按书库分类展示书封和文章，可筛选书籍或文章。点击五角星即可添加或取消收藏。",
+        "en": "My favorites groups covers and articles by library category. Filter by books or articles and tap a star to save or remove an item."
+      },
+      {
+        "zh": "收窄吸顶导航栏，调整书封插画与书壳的衔接，加快书封和「支持本站」收款码的加载。",
+        "en": "The slimmer header leaves more room for reading. Cover art blends into the binding, and book covers and support QR codes load faster."
+      }
+    ],
+    "content": [
+      {
+        "title": "重绘 C++ 总复习习题 5 和第二组 OJ 题解配图 / Redrawn diagrams for C++ review set 5 and OJ set 2",
+        "href": "/books/campus-cpp-programming/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "放大并拆分离散数学期末复习图解 / Larger, clearer diagrams for discrete mathematics review",
+        "href": "/books/campus-discrete-mathematics/",
+        "kind": "更新 / Updated"
+      }
+    ]
+  },
+  {
     "date": "2026-12-23",
     "version": "1.15.2",
     "features": [
