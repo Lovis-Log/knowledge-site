@@ -18,9 +18,28 @@ export async function getReadingState(
   account: string,
   target: Target | null,
   availableChapters?: string,
-  chapterBuckets?: string,
+  chapterBuckets?: string | Readonly<Record<string, string>>,
 ) {
   if (!target) {
+    if (chapterBuckets && typeof chapterBuckets === "object") {
+      // Fast Worker path: single indexed scan by user_id without sending a 30KB
+      // JSON parameter over Worker<->D1 RPC or invoking json_each() in SQLite.
+      const rows = await db.prepare(`
+        SELECT ${progressColumns} FROM reading_progress
+        WHERE user_id=?
+        ORDER BY last_read_at DESC, observed_at DESC, book, chapter
+      `).bind(account).all<ReadingProgressEntry>();
+      const seen = new Set<string>();
+      const progress: ReadingProgressEntry[] = [];
+      for (const row of rows.results) {
+        const bucket = chapterBuckets[`${row.book}/${row.chapter}`];
+        if (!bucket || seen.has(bucket)) continue;
+        seen.add(bucket);
+        progress.push(row);
+        if (progress.length >= recentLimit) break;
+      }
+      return { account, progress, highlights: [] };
+    }
     const positions = chapterBuckets
       ? await db.prepare(`
         WITH avail AS (SELECT key, value FROM json_each(?)),
@@ -65,7 +84,7 @@ export async function getReadingState(
 export async function getReadingHistory(
   db: D1DatabaseSession,
   account: string,
-  availableChapters: string,
+  availableChapters: string | ReadonlySet<string>,
   options: { before?: string | null; book?: string | null; limit?: number },
   fail: Fail,
 ): Promise<ReadingHistoryPage> {
@@ -89,6 +108,54 @@ export async function getReadingHistory(
   };
   const cursor = before ? parseCursor(before) : null;
   if (before && !cursor) fail(400, "INVALID_CURSOR", "分页参数无效 / Invalid cursor");
+
+  if (typeof availableChapters !== "string") {
+    // Fast Worker path: one tiny indexed scan without 15KB JSON parameter or
+    // second GROUP BY query on D1.
+    const where = ["user_id=?"];
+    const parameters: (string | number)[] = [account];
+    if (options.book) {
+      where.push("book=?");
+      parameters.push(options.book);
+    }
+    if (cursor) {
+      if (cursor.book !== undefined && cursor.chapter !== undefined) {
+        where.push("(last_read_at < ? OR (last_read_at = ? AND (book > ? OR (book = ? AND chapter > ?))))");
+        parameters.push(cursor.ts, cursor.ts, cursor.book, cursor.book, cursor.chapter);
+      } else {
+        where.push("last_read_at < ?");
+        parameters.push(cursor.ts);
+      }
+    }
+    const raw = await db.prepare(`
+      SELECT ${progressColumns} FROM reading_progress
+      WHERE ${where.join(" AND ")}
+      ORDER BY last_read_at DESC, book ASC, chapter ASC
+    `).bind(...parameters).all<ReadingProgressEntry>();
+
+    const valid = raw.results.filter((entry) => availableChapters.has(`${entry.book}/${entry.chapter}`));
+    const items = valid.slice(0, limit);
+    const last = items.at(-1);
+    const next = valid.length > limit && last ? `${last.lastReadAt}:${last.book}/${last.chapter}` : null;
+
+    if (!before && !options.book) {
+      const byBook = new Map<string, ReadingHistoryBookCount>();
+      for (const entry of valid) {
+        const current = byBook.get(entry.book);
+        if (current) {
+          current.count += 1;
+          if (entry.lastReadAt > current.latestAt) current.latestAt = entry.lastReadAt;
+        } else {
+          byBook.set(entry.book, { book: entry.book, count: 1, latestAt: entry.lastReadAt });
+        }
+      }
+      const books = [...byBook.values()].sort(
+        (a, b) => b.latestAt - a.latestAt || (a.book < b.book ? -1 : a.book > b.book ? 1 : 0),
+      );
+      return { account, items, next, total: valid.length, books };
+    }
+    return { account, items, next };
+  }
 
   const where = ["user_id=?", "book||'/'||chapter IN (SELECT value FROM json_each(?))"];
   const parameters: (string | number)[] = [account, availableChapters];

@@ -1,7 +1,7 @@
 ﻿"use client";
 
-import { useEffect, useState } from "react";
-import { api, ApiError } from "./api";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { accountSessionChange, api, ApiError } from "./api";
 import { readLastRead, readProgress } from "./progress";
 import { flushAccountHighlights } from "./reading-highlight-queue";
 import { flushAccountAnnotations } from "./reading-annotations-client";
@@ -10,8 +10,10 @@ import type { ReadingProgressEntry, ReadingState } from "./reading-state-types";
 
 const endpoint = "/api/reading-state";
 const positionSavedEvent = "lovismind:reading-position-saved";
+const recentCacheKey = "shufang:reading-recent-cache-v1";
 const legacyOwnerKey = "shufang:reading-state-import-owner";
 const migratedKey = "shufang:reading-state-imported";
+const useClientLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 type ReadingOpen = Pick<ReadingProgressEntry, "book" | "chapter"> & { openedAt: number };
 type ReadingWrite = ReadingProgressEntry | ReadingOpen;
 const pending = new Map<string, ReadingWrite>();
@@ -19,6 +21,78 @@ const writes = new Map<string, Promise<void>>();
 const progressAttempts = new Map<string, number>();
 const progressTimers = new Map<string, ReturnType<typeof setTimeout>>();
 let migration: Promise<boolean> | undefined;
+
+function readRecentCache(): ReadingState | null {
+  try {
+    if (typeof window === "undefined") return null;
+    const raw = window.localStorage.getItem(recentCacheKey);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed.account !== "string" || !Array.isArray(parsed.progress)) return null;
+    const progress = parsed.progress.filter(
+      (item: unknown): item is ReadingProgressEntry =>
+        Boolean(item) &&
+        typeof item === "object" &&
+        typeof (item as ReadingProgressEntry).book === "string" &&
+        typeof (item as ReadingProgressEntry).chapter === "string" &&
+        Number.isFinite((item as ReadingProgressEntry).resume) &&
+        Number.isFinite((item as ReadingProgressEntry).furthest) &&
+        Number.isFinite((item as ReadingProgressEntry).observedAt) &&
+        Number.isFinite((item as ReadingProgressEntry).lastReadAt),
+    );
+    return { account: parsed.account, progress, highlights: [] };
+  } catch {
+    return null;
+  }
+}
+
+function writeRecentCache(account: string, progress: ReadingProgressEntry[]) {
+  try {
+    if (typeof window === "undefined") return;
+    window.localStorage.setItem(
+      recentCacheKey,
+      JSON.stringify({ account, progress: progress.slice(0, 12) }),
+    );
+  } catch {
+    /* Storage is optional. */
+  }
+}
+
+export function clearReadingRecentCache() {
+  try {
+    if (typeof window === "undefined") return;
+    window.localStorage.removeItem(recentCacheKey);
+  } catch {
+    /* Storage is optional. */
+  }
+}
+
+function upsertRecentCache(account: string, entry: ReadingWrite) {
+  const cached = readRecentCache();
+  const base = cached && cached.account === account ? cached.progress : [];
+  const entries = new Map(base.map((item) => [keyOf(item), item]));
+  const existing = entries.get(keyOf(entry));
+  if ("openedAt" in entry) {
+    entries.set(keyOf(entry), {
+      ...(existing ?? {
+        book: entry.book,
+        chapter: entry.chapter,
+        resume: 0,
+        furthest: 0,
+        observedAt: 0,
+      }),
+      lastReadAt: Math.max(entry.openedAt, existing?.lastReadAt ?? 0),
+    });
+  } else {
+    entries.set(keyOf(entry), {
+      ...(!existing || entry.observedAt >= existing.observedAt ? entry : existing),
+      furthest: Math.max(entry.furthest, existing?.furthest ?? 0),
+      lastReadAt: Math.max(entry.lastReadAt, existing?.lastReadAt ?? 0),
+    });
+  }
+  const sorted = [...entries.values()].sort((a, b) => b.lastReadAt - a.lastReadAt);
+  writeRecentCache(account, sorted);
+}
 
 function keyOf({ book, chapter }: { book: string; chapter: string }) {
   return book + "/" + chapter;
@@ -78,6 +152,7 @@ export function queueReadingWrite(account: string, entry: ReadingWrite) {
   }
   pending.set(key, next);
   try { localStorage.setItem(key, JSON.stringify(next)); } catch { /* In-memory requests still work. */ }
+  upsertRecentCache(account, next);
   flushReadingWrite(account, next, true);
 }
 
@@ -199,6 +274,20 @@ export function useReadingState(book?: string, chapter?: string) {
     authExpired?: boolean;
   }>();
   const [revision, setRevision] = useState(0);
+
+  // Seed recent-reading cards synchronously before first browser paint so
+  // /library/ renders immediately without a layout-shifting flash.
+  useClientLayoutEffect(() => {
+    if (book || chapter) return;
+    const cached = readRecentCache();
+    if (!cached) return;
+    setSnapshot((current) =>
+      current?.key === key && current.value
+        ? current
+        : { key, value: mergePending(cached), account: cached.account },
+    );
+  }, [book, chapter, key]);
+
   useEffect(() => {
     let active = true;
     let requestId = 0;
@@ -221,12 +310,15 @@ export function useReadingState(book?: string, chapter?: string) {
         attempts = 0;
         if (await migrateLegacy(value.account)) value = await api<ReadingState>(path);
         if (!active || requestId !== id) return;
-        setSnapshot({ key, value: mergePending(value, book, chapter), account: value.account });
+        const merged = mergePending(value, book, chapter);
+        if (!book && !chapter) writeRecentCache(value.account, merged.progress);
+        setSnapshot({ key, value: merged, account: value.account });
         flushAccountHighlights(value.account);
         flushAccountAnnotations(value.account);
       } catch (error) {
         if (!active || requestId !== id) return;
         if (classifyReadingFailure(error) === "auth") {
+          clearReadingRecentCache();
           setSnapshot({ key, value: null, failed: true, authExpired: true });
           return;
         }
@@ -245,6 +337,7 @@ export function useReadingState(book?: string, chapter?: string) {
           if (!active || requestId !== id) return;
           if (!user) {
             clearRetry();
+            clearReadingRecentCache();
             setSnapshot({ key, value: null, failed: true, authExpired: true });
             return;
           }
@@ -264,15 +357,27 @@ export function useReadingState(book?: string, chapter?: string) {
       // The contents request can finish before the chapter's exit write.
       if (!book || (event as CustomEvent<string>).detail === book) void refresh();
     };
+    const onAccountReset = () => {
+      clearReadingRecentCache();
+      setSnapshot({ key, value: null });
+      void refresh();
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === accountSessionChange) onAccountReset();
+    };
     void refresh();
     document.addEventListener("visibilitychange", onVisible);
     window.addEventListener("online", refresh);
+    window.addEventListener("account:updated", onAccountReset);
+    window.addEventListener("storage", onStorage);
     if (!chapter) window.addEventListener(positionSavedEvent, onPositionSaved);
     return () => {
       active = false;
       clearRetry();
       document.removeEventListener("visibilitychange", onVisible);
       window.removeEventListener("online", refresh);
+      window.removeEventListener("account:updated", onAccountReset);
+      window.removeEventListener("storage", onStorage);
       window.removeEventListener(positionSavedEvent, onPositionSaved);
     };
   }, [book, chapter, key, revision]);

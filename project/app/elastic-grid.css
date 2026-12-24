@@ -1,4 +1,4 @@
-/* Elastic desktop coordinate grid: canvas layer plus account-menu toggle. */
+/* Elastic desktop coordinate grid: always active on fine-pointer desktop. */
 
 .atmosphere__canvas {
   position: absolute;
@@ -6,74 +6,9 @@
   width: 100%;
   height: 100%;
   display: block;
+  contain: strict;
 }
 
 .atmosphere__grid[data-elastic-active="1"] {
-  opacity: 0;
-}
-
-.account-pop .account-pop__grid-toggle {
-  justify-content: flex-start;
-  margin-top: 4px;
-  padding-top: 12px;
-  border-top: 1px solid var(--rule-soft);
-  border-radius: 0 0 7px 7px;
-  box-shadow: none;
-  translate: none;
-}
-
-.account-pop .account-pop__grid-toggle:hover,
-.account-pop .account-pop__grid-toggle:active {
-  translate: none;
-  box-shadow: none;
-}
-
-.account-pop__toggle-label {
-  display: inline-flex;
-  align-items: center;
-  min-width: 0;
-}
-
-.account-pop .account-pop__toggle-state {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: auto;
-  min-width: 36px;
-  padding: 2px 8px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--faint);
-  font-family: var(--sans);
-  font-size: 0.7rem;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0.02em;
-  transition:
-    color 180ms var(--ease),
-    border-color 180ms var(--ease),
-    background-color 180ms var(--ease);
-}
-
-.account-pop .account-pop__grid-toggle[aria-checked="true"] {
-  color: var(--ink);
-}
-
-.account-pop .account-pop__grid-toggle[aria-checked="true"] .account-pop__toggle-state {
-  border-color: color-mix(in srgb, var(--accent) 48%, transparent);
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-}
-
-html[data-theme="dark"] .account-pop .account-pop__grid-toggle[aria-checked="true"] .account-pop__toggle-state {
-  border-color: rgba(217, 184, 120, 0.42);
-  background: rgba(216, 184, 120, 0.16);
-  color: var(--accent-ink);
-}
-
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .account-pop button.account-pop__grid-toggle {
-    display: none;
-  }
+  display: none;
 }

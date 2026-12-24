@@ -66,6 +66,7 @@ export function BookCard({
       >
         <div className="book3d-slot">
           <span className="book3d" data-book={book.slug}>
+            <i className="book3d-ribbon" aria-hidden="true" />
             <span className="book3d-cover">
               <BookCover book={book} priority={priority} />
             </span>

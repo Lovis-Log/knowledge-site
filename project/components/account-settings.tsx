@@ -9,6 +9,7 @@ import { PasswordInput } from '@/components/password-input';
 import { EmailCodeFields } from '@/components/email-code-fields';
 import { RocketLoader } from '@/components/rocket-loader';
 import { navigateDocument } from '@/components/navigation-feedback';
+import { clearReadingRecentCache } from '@/lib/reading-state-client';
 
 type Settings = { username: string; email?: string | null; role: string; features: { changePassword: boolean; deleteAccount: boolean } };
 type Action = 'profile' | 'password' | 'delete';
@@ -73,6 +74,7 @@ export function AccountSettings() {
     setSignOutError('');
     try {
       await api('/api/auth/logout', 'POST', {});
+      clearReadingRecentCache();
       navigateDocument('/');
     } catch (caught) {
       setSignOutError(caught instanceof Error ? caught.message : '退出失败 / Unable to sign out');
@@ -110,6 +112,7 @@ export function AccountSettings() {
         });
       } else {
         await api('/api/account/delete', 'POST', values);
+        clearReadingRecentCache();
         try { localStorage.removeItem('shufang:progress'); localStorage.removeItem('shufang:last-read'); } catch { /* Storage may be unavailable. */ }
       }
       navigateDocument('/login/');

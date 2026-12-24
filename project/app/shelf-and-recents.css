@@ -10,7 +10,7 @@
   display: inline-flex;
   align-items: center;
   flex: none;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 600;
   line-height: 1.3;
   padding: 2px 8px;
@@ -28,7 +28,7 @@
   color: var(--ink);
   border-radius: 999px;
   padding: 6px 13px;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-family: var(--sans);
   font-weight: 500;
   line-height: 1.3;
@@ -100,7 +100,7 @@ html[data-theme="dark"] .lm-pill-btn--primary:hover:not(:disabled) {
   background: transparent;
   color: var(--muted);
   font-family: var(--sans);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 500;
   padding: 4px 2px;
   transition: color 0.18s var(--ease);
@@ -131,7 +131,7 @@ html[data-theme="dark"] .lm-pill-btn--primary:hover:not(:disabled) {
 }
 
 /* ============================================================================
-   3D Hardcover Book Shell (wraps LovisMind's real <BookCover>)
+   3D Hardcover Book Shell (demo-style full-bleed illustration + gold ribbon)
    ============================================================================ */
 
 .book3d-slot {
@@ -146,15 +146,14 @@ html[data-theme="dark"] .lm-pill-btn--primary:hover:not(:disabled) {
   position: absolute;
   inset: auto -3% -3% -3%;
   height: 6%;
-  background: radial-gradient(rgba(24, 32, 55, 0.44), transparent 70%);
-  filter: blur(1.6px);
-  transform: skew(-30deg);
-  transition: opacity 0.32s var(--ease);
+  background: radial-gradient(ellipse at center, rgba(24, 32, 55, 0.34), transparent 72%);
+  transform: skew(-28deg);
+  transition: opacity 0.28s var(--ease);
   pointer-events: none;
 }
 
 html[data-theme="dark"] .book3d-slot::before {
-  background: radial-gradient(rgba(0, 0, 0, 0.72), transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.68), transparent 72%);
 }
 
 .book3d {
@@ -164,11 +163,11 @@ html[data-theme="dark"] .book3d-slot::before {
   display: block;
   position: relative;
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 0.735;
   transform-origin: 30% center;
   transform-style: preserve-3d;
   transform: rotateY(-9deg);
-  transition: transform 0.46s var(--ease);
+  transition: transform 0.42s var(--ease);
 }
 
 .book3d::before {
@@ -182,11 +181,8 @@ html[data-theme="dark"] .book3d-slot::before {
   box-shadow:
     1px 1px 0 var(--edge-ink),
     2px 1px 0 var(--jacket),
-    1px 5px 5px -3px rgba(21, 29, 44, 0.36),
-    7px 9px 14px -4px rgba(31, 41, 60, 0.2),
-    10px 13px 24px -8px rgba(22, 35, 65, 0.16);
-  clip-path: inset(-1px -45% -35% 0);
-  transition: inset 0.3s var(--ease), box-shadow 0.38s var(--ease);
+    6px 10px 18px -6px rgba(22, 35, 65, 0.24);
+  transition: box-shadow 0.34s var(--ease);
 }
 
 html[data-theme="dark"] .book3d::before {
@@ -197,8 +193,7 @@ html[data-theme="dark"] .book3d::before {
   box-shadow:
     1px 1px 0 #0a0b0c,
     2px 1px 0 var(--jacket),
-    1px 5px 6px -2px rgba(0, 0, 0, 0.65),
-    8px 10px 16px -4px rgba(0, 0, 0, 0.52);
+    7px 10px 18px -4px rgba(0, 0, 0, 0.58);
 }
 
 .book3d::after {
@@ -208,8 +203,20 @@ html[data-theme="dark"] .book3d::before {
   bottom: 0;
   width: 99%;
   height: 1px;
-  background: rgba(5, 9, 25, 0.18);
-  box-shadow: 0 1px 2px rgba(14, 20, 31, 0.3);
+  background: rgba(5, 9, 25, 0.16);
+  pointer-events: none;
+}
+
+/* Golden bookmark ribbon peeking out above top-right (from demo) */
+.book3d-ribbon {
+  position: absolute;
+  top: -6.2%;
+  right: 14%;
+  width: 11%;
+  height: 11%;
+  clip-path: polygon(0 0, 50% 24%, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(90deg, #9f6a1f, #ecc684 30%, #d49f4c 72%, #8e5a16);
+  transform: rotate(2deg) translateZ(-0.25px);
   pointer-events: none;
 }
 
@@ -217,21 +224,16 @@ html[data-theme="dark"] .book3d::before {
   display: block;
   position: absolute;
   inset: 0;
-  border-radius: 3px 6px 6px 3px;
+  border-radius: 3px 5px 5px 2px;
   overflow: hidden;
-  background: var(--jacket);
+  background: var(--cover-plate, #f3ebdc);
   transform-origin: 0 center;
   transform: translateZ(0.25px);
-  transition: transform 0.44s var(--ease), box-shadow 0.44s var(--ease);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.38),
-    inset 1px 0 1px rgba(255, 255, 255, 0.24),
-    inset 0 -2px 2px rgba(19, 37, 51, 0.2),
-    1px 1px 2px rgba(28, 35, 50, 0.24);
+  transition: transform 0.42s var(--ease), box-shadow 0.42s var(--ease);
+  box-shadow: 1px 1px 2px rgba(28, 35, 50, 0.22);
   isolation: isolate;
 }
 
-/* Real <BookCover> fills the 3D cover face cleanly without double shadow */
 .book3d-cover > .book-cover {
   width: 100%;
   height: 100%;
@@ -241,38 +243,16 @@ html[data-theme="dark"] .book3d::before {
   transition: none;
 }
 
-/* Subtle book-hinge sheen layered over the real cover */
-.book3d-cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 6;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.14), transparent 50%, rgba(17, 24, 46, 0.08)),
-    linear-gradient(
-      90deg,
-      rgba(23, 19, 13, 0.2) 0%,
-      transparent 1.4%,
-      rgba(255, 255, 255, 0.28) 3.4%,
-      rgba(23, 27, 40, 0.08) 5.6%,
-      rgba(17, 20, 33, 0.2) 6.8%,
-      rgba(255, 255, 255, 0.24) 7.9%,
-      transparent 9.8% 97.6%,
-      rgba(255, 255, 255, 0.22) 99%,
-      rgba(17, 17, 17, 0.12) 100%
-    );
-}
-
 /* ============================================================================
-   Module 2: Minimalist 4-per-row 3D Bookshelf + Paper Ledge
+   Module 2: Minimalist 4-per-row 3D Bookshelf + Non-overlapping Paper Ledge
    ============================================================================ */
 
 .book-shelf--ledge,
 .category-shelf-row {
+  --shelf-label-h: 58px;
   position: relative;
   isolation: isolate;
-  padding: 12px 16px 20px;
+  padding: 22px 16px 14px;
 }
 
 @media (min-width: 768px) {
@@ -284,7 +264,7 @@ html[data-theme="dark"] .book3d::before {
 }
 
 .category-shelf-row + .category-shelf-row {
-  margin-top: 34px;
+  margin-top: 26px;
 }
 
 .book-shelf--ledge::before,
@@ -299,29 +279,29 @@ html[data-theme="dark"] .book3d::before {
   pointer-events: none;
 }
 
-/* Paper/wood shelf top surface sitting under the book bottoms */
+/* Ledge sits directly beneath the 3D book bottoms and cleanly ABOVE the book titles:
+   card bottom padding (14px) + fixed label zone (58px) + gap above title (12px) = 84px. */
 .book-shelf--ledge::before,
 .category-shelf-row::before {
-  bottom: 58px;
-  height: 20px;
+  bottom: calc(14px + var(--shelf-label-h) + 18px);
+  height: 18px;
   clip-path: polygon(1.6% 0, 98.4% 0, 100% 100%, 0 100%);
   background: linear-gradient(
     rgba(216, 208, 193, 0.72) 0%,
-    rgba(237, 230, 216, 0.88) 74%,
+    rgba(237, 230, 216, 0.9) 74%,
     var(--paper) 100%
   );
 }
 
 .book-shelf--ledge::after,
 .category-shelf-row::after {
-  bottom: 48px;
-  height: 10px;
+  bottom: calc(14px + var(--shelf-label-h) + 10px);
+  height: 9px;
   border-radius: 0 0 4px 4px;
   background: linear-gradient(#fbf8f2, #e5dccb 25%, #d9ceb9 80%, #cbbeaa);
   box-shadow:
     0 2px 3px rgba(27, 43, 69, 0.06),
-    0 8px 14px -2px rgba(27, 43, 69, 0.14),
-    0 18px 28px -8px rgba(27, 43, 69, 0.1);
+    0 7px 14px -3px rgba(27, 43, 69, 0.14);
 }
 
 html[data-theme="dark"] .book-shelf--ledge::before,
@@ -332,10 +312,10 @@ html[data-theme="dark"] .category-shelf-row::before {
 html[data-theme="dark"] .book-shelf--ledge::after,
 html[data-theme="dark"] .category-shelf-row::after {
   background: linear-gradient(#2c2e32, #222326 30%, #1a1b1d 85%, #141517);
-  box-shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.65);
 }
 
-/* Minimalist book card: 3D hardcover + title + single compact meta line */
+/* Minimalist book card: 3D hardcover + generous ledge gap + larger title + submeta */
 .book-card--shelf {
   display: flex;
   flex-direction: column;
@@ -346,12 +326,11 @@ html[data-theme="dark"] .category-shelf-row::after {
 .book-card--shelf .book-card__cover {
   display: block;
   container-type: inline-size;
-  border-radius: 3px 6px 6px 3px;
-  margin-bottom: 22px;
+  border-radius: 3px 5px 5px 2px;
+  margin-bottom: 30px;
   outline-offset: 8px;
 }
 
-/* Keep the book cover hover handled by .book3d instead of flat .book-cover lift */
 .book-card--shelf:hover .book-cover {
   transform: none;
   box-shadow: none;
@@ -369,7 +348,7 @@ html[data-theme="dark"] .category-shelf-row::after {
 @media (hover: hover) and (pointer: fine) {
   .book-card--shelf:hover .book3d-slot::before,
   .book-card--shelf:focus-within .book3d-slot::before {
-    opacity: 0.42;
+    opacity: 0.4;
   }
 
   .book-card--shelf:hover .book3d,
@@ -382,16 +361,13 @@ html[data-theme="dark"] .category-shelf-row::after {
     box-shadow:
       2px 1px 0 var(--edge-ink),
       3px 1px 0 var(--jacket),
-      2px 8px 8px -4px rgba(21, 29, 44, 0.34),
-      10px 18px 26px -5px rgba(31, 41, 60, 0.28);
+      10px 18px 24px -6px rgba(31, 41, 60, 0.3);
   }
 
   .book-card--shelf:hover .book3d-cover,
   .book-card--shelf:focus-within .book3d-cover {
     transform: translateZ(0.25px) rotateY(-19deg);
-    box-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 0.5),
-      4px 8px 18px -4px rgba(17, 22, 34, 0.36);
+    box-shadow: 4px 8px 18px -4px rgba(17, 22, 34, 0.34);
   }
 
   .book-card--shelf:hover .book-card__title,
@@ -407,13 +383,17 @@ html[data-theme="dark"] .category-shelf-row::after {
 .book-card--shelf .book-card__body {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  min-height: 44px;
+  justify-content: flex-start;
+  gap: 4px;
+  height: var(--shelf-label-h);
+  min-height: var(--shelf-label-h);
 }
 
 .book-card--shelf .book-card__title {
-  font-size: 0.96rem;
-  line-height: 1.35;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -426,7 +406,7 @@ html[data-theme="dark"] .category-shelf-row::after {
 
 .book-card__submeta {
   margin: 0;
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -453,7 +433,7 @@ html[data-theme="dark"] .category-shelf-row::after {
 .recents-section__title {
   margin: 0;
   font-family: var(--serif);
-  font-size: 1.18rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -481,9 +461,9 @@ html[data-theme="dark"] .category-shelf-row::after {
   text-decoration: none;
   min-width: 0;
   transition:
-    transform 0.26s var(--ease),
-    box-shadow 0.26s var(--ease),
-    border-color 0.22s var(--ease);
+    transform 0.24s var(--ease),
+    box-shadow 0.24s var(--ease),
+    border-color 0.2s var(--ease);
 }
 
 html[data-theme="dark"] .recent-card {
@@ -523,10 +503,9 @@ html[data-theme="dark"] .recent-card {
   position: absolute;
   inset: auto -4% -3% -3%;
   height: 7%;
-  background: radial-gradient(rgba(24, 32, 55, 0.42), transparent 70%);
-  filter: blur(1.4px);
-  transform: skew(-33deg);
-  transition: opacity 0.3s;
+  background: radial-gradient(ellipse at center, rgba(24, 32, 55, 0.34), transparent 72%);
+  transform: skew(-30deg);
+  transition: opacity 0.28s;
   pointer-events: none;
 }
 
@@ -535,37 +514,13 @@ html[data-theme="dark"] .recent-card {
   transform: rotateY(-14deg) rotate(-2deg);
 }
 
-/* Mini BookCover typography inside 58px recent card */
 .recent-cover-wrap .book-cover--sm {
   width: 100%;
-  --cover-pad-x: 8%;
-  --cover-pad-t: 7%;
-  --cover-pad-b: 5%;
-}
-
-.recent-cover-wrap .book-cover--sm .book-cover__title {
-  font-size: 0.38rem;
-  line-height: 1.18;
-  -webkit-line-clamp: 2;
-}
-
-.recent-cover-wrap .book-cover--sm .book-cover__title--long {
-  font-size: 0.34rem;
-}
-
-.recent-cover-wrap .book-cover--sm .book-cover__type::after {
-  width: 10px;
-  margin-top: 3px;
-}
-
-.recent-cover-wrap .book-cover--sm .book-cover__imprint {
-  font-size: 0.26rem;
-  letter-spacing: 0.12em;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .recent-card:hover .recent-cover-wrap::before {
-    opacity: 0.45;
+    opacity: 0.42;
   }
 
   .recent-card:hover .book3d {
@@ -595,9 +550,10 @@ html[data-theme="dark"] .recent-card {
 
 .recent-book {
   font-family: var(--serif);
-  font-size: 0.92rem;
+  font-size: 0.96rem;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.32;
+  color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -605,7 +561,7 @@ html[data-theme="dark"] .recent-card {
 }
 
 .recent-chapter {
-  font-size: 0.77rem;
+  font-size: 0.8rem;
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -621,7 +577,7 @@ html[data-theme="dark"] .recent-card {
 
 .recent-bar {
   flex: 1;
-  height: 3px;
+  height: 3.5px;
   border-radius: 99px;
   background: var(--rule);
   overflow: hidden;
@@ -637,7 +593,7 @@ html[data-theme="dark"] .recent-card {
 .recent-pct {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
-  font-size: 0.69rem;
+  font-size: 0.72rem;
   color: var(--faint);
   min-width: 2.5em;
   text-align: right;
@@ -652,7 +608,7 @@ html[data-theme="dark"] .recent-card {
 }
 
 .recent-go {
-  font-size: 0.73rem;
+  font-size: 0.75rem;
   color: var(--accent);
   font-weight: 600;
   display: inline-flex;
@@ -713,11 +669,10 @@ html[data-theme="dark"] dialog.history-dialog::backdrop {
 .history-dialog__title {
   margin: 0;
   font-family: var(--serif);
-  font-size: 1.06rem;
+  font-size: 1.08rem;
   font-weight: 700;
 }
 
-/* Book filter capsules: vertical scrollbar when many books exist */
 .history-dialog__filters {
   flex: none;
   display: flex;
@@ -737,10 +692,9 @@ html[data-theme="dark"] dialog.history-dialog::backdrop {
   white-space: nowrap;
   flex: none;
   padding: 5px 11px;
-  font-size: 0.77rem;
+  font-size: 0.78rem;
 }
 
-/* Reading records list: fills remaining fixed height with vertical scrollbar */
 .history-dialog__body {
   flex: 1 1 auto;
   min-height: 0;
@@ -752,7 +706,7 @@ html[data-theme="dark"] dialog.history-dialog::backdrop {
 }
 
 .history-group-title {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -806,13 +760,13 @@ html[data-theme="dark"] dialog.history-dialog::backdrop {
 
 .history-row__book {
   font-family: var(--serif);
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--ink);
 }
 
 .history-row__chapter {
-  font-size: 0.77rem;
+  font-size: 0.8rem;
   color: var(--muted);
   display: block;
   margin-top: 2px;
@@ -832,12 +786,12 @@ html[data-theme="dark"] dialog.history-dialog::backdrop {
 }
 
 .history-row__time {
-  font-size: 0.73rem;
+  font-size: 0.74rem;
   color: var(--faint);
 }
 
 .history-row__pct {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   color: var(--accent-ink);
   font-weight: 600;
 }
@@ -915,7 +869,6 @@ dialog.book-dialog.is-diving .book-scene {
   grid-template-columns: 1fr 1fr;
   transform-style: preserve-3d;
   pointer-events: auto;
-  will-change: transform, opacity;
 }
 
 .spread-block {
@@ -1015,7 +968,7 @@ html[data-theme="dark"] .spread-block {
 
 .spread-flap-front {
   border-radius: 0 6px 6px 0;
-  background: var(--jacket);
+  background: var(--cover-plate, #f3ebdc);
   box-shadow: var(--book-shadow);
 }
 
@@ -1077,7 +1030,7 @@ html[data-theme="dark"] .spread-block {
 }
 
 .spread-eyebrow {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   color: var(--accent);
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -1085,7 +1038,7 @@ html[data-theme="dark"] .spread-block {
 
 .spread-title {
   font-family: var(--serif);
-  font-size: 1.26rem;
+  font-size: 1.32rem;
   margin: 4px 0 6px;
   line-height: 1.3;
   color: var(--ink);
@@ -1099,7 +1052,7 @@ html[data-theme="dark"] .spread-block {
 }
 
 .spread-chip {
-  font-size: 0.71rem;
+  font-size: 0.72rem;
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--pill);
@@ -1115,9 +1068,9 @@ html[data-theme="dark"] .spread-block {
 }
 
 .spread-desc {
-  font-size: 0.85rem;
+  font-size: 0.87rem;
   color: var(--muted);
-  line-height: 1.76;
+  line-height: 1.78;
   margin: 0;
 }
 
@@ -1128,7 +1081,7 @@ html[data-theme="dark"] .spread-block {
 }
 
 .spread-tag {
-  font-size: 0.71rem;
+  font-size: 0.72rem;
   padding: 2px 9px;
   border-radius: 999px;
   background: var(--surface);
@@ -1151,7 +1104,7 @@ html[data-theme="dark"] .spread-block {
   justify-content: space-between;
   align-items: baseline;
   gap: 8px;
-  font-size: 0.77rem;
+  font-size: 0.79rem;
   color: var(--muted);
 }
 
@@ -1162,7 +1115,7 @@ html[data-theme="dark"] .spread-block {
 }
 
 .spread-last-read {
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   color: var(--faint);
   white-space: nowrap;
   overflow: hidden;
@@ -1170,9 +1123,9 @@ html[data-theme="dark"] .spread-block {
 }
 
 .spread-source-note {
-  font-size: 0.75rem;
+  font-size: 0.77rem;
   color: var(--faint);
-  line-height: 1.6;
+  line-height: 1.62;
   border-left: 2px solid var(--rule);
   padding-left: 10px;
 }
@@ -1185,7 +1138,7 @@ html[data-theme="dark"] .spread-block {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   color: var(--faint);
 }
 
@@ -1205,7 +1158,7 @@ html[data-theme="dark"] .spread-block {
 .spread-right-heading {
   margin: 0;
   font-family: var(--serif);
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: var(--ink);
 }
@@ -1298,13 +1251,13 @@ html[data-theme="dark"] .spread-block {
 .spread-ch-num {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   color: var(--accent);
   flex: none;
 }
 
 .spread-ch-name {
-  font-size: 0.85rem;
+  font-size: 0.87rem;
   color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
@@ -1314,7 +1267,7 @@ html[data-theme="dark"] .spread-block {
 .spread-ch-pct {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   color: var(--faint);
   flex: none;
 }
@@ -1336,7 +1289,7 @@ html[data-theme="dark"] .spread-block {
 }
 
 .spread-pagefoot-hint {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   color: var(--faint);
 }
 
@@ -1378,7 +1331,8 @@ html[data-theme="dark"] .spread-block {
 @media (max-width: 767px) {
   .book-shelf--ledge,
   .category-shelf-row {
-    padding: 10px 6px 20px;
+    --shelf-label-h: auto;
+    padding: 18px 6px 20px;
   }
 
   .category-shelf-row {
@@ -1401,8 +1355,13 @@ html[data-theme="dark"] .spread-block {
     margin-bottom: 10px;
   }
 
+  .book-card--shelf .book-card__body {
+    height: auto;
+    min-height: 0;
+  }
+
   .book-card--shelf .book-card__title {
-    font-size: 0.9rem;
+    font-size: 0.98rem;
   }
 
   .book-card--shelf .book3d {
@@ -1450,7 +1409,7 @@ html[data-theme="dark"] .spread-block {
   .spread-mobile-head__title {
     margin: 0;
     font-family: var(--serif);
-    font-size: 1.04rem;
+    font-size: 1.06rem;
     font-weight: 700;
     white-space: nowrap;
     overflow: hidden;

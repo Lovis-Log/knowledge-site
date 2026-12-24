@@ -240,6 +240,46 @@ test("reading history rejects invalid cursors and pagination limits", async () =
   }
 });
 
+test("in-memory bucket map and chapter set fast paths match SQL deduplication and pagination", async () => {
+  const sqlite = historyFixture();
+  try {
+    const insert = sqlite.prepare("INSERT INTO reading_progress VALUES(?, ?, ?, 15, 30, ?, ?)");
+    insert.run("account", "math", "ch-01", 10, 10);
+    insert.run("account", "math", "ch-02", 40, 40);
+    insert.run("account", "math", "hw-01", 30, 30);
+    insert.run("account", "math", "retired", 99, 99);
+    insert.run("account", "cs", "ch-01", 30, 30);
+    const db = historyDb(sqlite);
+    const buckets = {
+      "math/ch-01": "math:course",
+      "math/ch-02": "math:course",
+      "math/hw-01": "math:homework",
+      "cs/ch-01": "cs:default",
+    };
+    const recent = await getReadingState(db as never, "account", null, undefined, buckets);
+    assert.deepEqual(
+      recent.progress.map((entry) => `${entry.book}/${entry.chapter}`),
+      ["math/ch-02", "cs/ch-01", "math/hw-01"],
+    );
+
+    const availableSet = new Set(Object.keys(buckets));
+    const page1 = await getReadingHistory(db as never, "account", availableSet, { limit: 2 }, historyFail);
+    assert.deepEqual(page1.items.map((entry) => `${entry.book}/${entry.chapter}`), ["math/ch-02", "cs/ch-01"]);
+    assert.equal(page1.total, 4);
+    assert.deepEqual(page1.books, [
+      { book: "math", count: 3, latestAt: 40 },
+      { book: "cs", count: 1, latestAt: 30 },
+    ]);
+    assert.equal(page1.next, "30:cs/ch-01");
+
+    const page2 = await getReadingHistory(db as never, "account", availableSet, { before: page1.next, limit: 2 }, historyFail);
+    assert.deepEqual(page2.items.map((entry) => `${entry.book}/${entry.chapter}`), ["math/hw-01", "math/ch-01"]);
+    assert.equal(page2.next, null);
+  } finally {
+    sqlite.close();
+  }
+});
+
 test("a chapter target is not replaced by recent fallback candidates", async () => {
   const rows: ReadingProgressEntry[] = [{
     book: "book", chapter: "open", resume: 40, furthest: 60, observedAt: 10, lastReadAt: 10,

@@ -429,10 +429,13 @@ async function content(db: DB, key: string) {
 type FavoriteTitle = { zh: string; en: string };
 declare const FAVORITE_TITLES: Record<string, FavoriteTitle>;
 declare const READING_CHAPTER_BUCKETS: Record<string, string>;
-const readingChapterBuckets = JSON.stringify(typeof READING_CHAPTER_BUCKETS === "object" && READING_CHAPTER_BUCKETS ? READING_CHAPTER_BUCKETS : {});
-const availableReadingChapters = JSON.stringify(Object.keys(FAVORITE_TITLES)
-  .filter((path) => /^\/books\/[^/]+\/[^/]+\/$/.test(path))
-  .map((path) => path.slice("/books/".length, -1)));
+const readingChapterBucketMap: Readonly<Record<string, string>> =
+  typeof READING_CHAPTER_BUCKETS === "object" && READING_CHAPTER_BUCKETS ? READING_CHAPTER_BUCKETS : {};
+const availableReadingChapterSet = new Set(
+  Object.keys(FAVORITE_TITLES)
+    .filter((path) => /^\/books\/[^/]+\/[^/]+\/$/.test(path))
+    .map((path) => path.slice("/books/".length, -1)),
+);
 
 const BOOK_ALIASES: Record<string, string> = {
   "image-generation-workflows": "agent-engineering",
@@ -1011,11 +1014,11 @@ async function api(request: Request, db: DB, path: string, env: AppEnv, ctx: Exe
         }
         const rawLimit = query.get("limit");
         const limit = rawLimit === null || rawLimit === "" ? undefined : Number(rawLimit);
-        return json(await getReadingHistory(db, user.id, availableReadingChapters, { before, book, limit }, fail));
+        return json(await getReadingHistory(db, user.id, availableReadingChapterSet, { before, book, limit }, fail));
       }
       if (!query.has("book") && !query.has("chapter")) {
         await migrateChapterMoves(db, user.id);
-        return json(await getReadingState(db, user.id, null, availableReadingChapters, readingChapterBuckets));
+        return json(await getReadingState(db, user.id, null, undefined, readingChapterBucketMap));
       }
       const requested = favoriteTarget(query.get("book"), query.get("chapter") ?? "");
       const target = canonicalTarget(requested.book, requested.chapter);
