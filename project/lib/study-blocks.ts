@@ -1,13 +1,14 @@
 import type { Chapter } from "../content/types";
 
-const courses = new Set([
+export const STUDY_BOOKS = [
   "campus-mathematical-analysis",
   "campus-linear-algebra-analytic-geometry",
   "campus-basic-physics",
   "campus-discrete-mathematics",
   "campus-cpp-programming",
-]);
+] as const;
 
+const courses = new Set<string>(STUDY_BOOKS);
 export function supportsStudyBlocks(slug: string) {
   return courses.has(slug);
 }

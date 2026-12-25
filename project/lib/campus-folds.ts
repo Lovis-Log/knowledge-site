@@ -10,19 +10,7 @@ import {
  * The five campus courses with interactive folding & knowledge cards
  * (lectures + homework). Engineering Drawing is intentionally excluded.
  */
-export const CAMPUS_INTERACTIVE_BOOKS = [
-  "campus-mathematical-analysis",
-  "campus-linear-algebra-analytic-geometry",
-  "campus-basic-physics",
-  "campus-discrete-mathematics",
-  "campus-cpp-programming",
-] as const;
-
-const CAMPUS_INTERACTIVE_SET = new Set<string>(CAMPUS_INTERACTIVE_BOOKS);
-
-export function isCampusInteractiveBook(bookSlug: string): boolean {
-  return CAMPUS_INTERACTIVE_SET.has(bookSlug);
-}
+export { STUDY_BOOKS as CAMPUS_INTERACTIVE_BOOKS, supportsStudyBlocks as isCampusInteractiveBook } from "./study-blocks";
 
 export const FOLD_OPEN_EVENT = "lovismind:fold-open";
 

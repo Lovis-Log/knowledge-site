@@ -6,13 +6,8 @@
  * cleanly under both `tsconfig.build.json` and `backend/tsconfig.json`.
  */
 
-export const CARD_FAVORITE_BOOKS = [
-  "campus-mathematical-analysis",
-  "campus-linear-algebra-analytic-geometry",
-  "campus-basic-physics",
-  "campus-discrete-mathematics",
-  "campus-cpp-programming",
-] as const;
+import { STUDY_BOOKS } from "./study-blocks";
+export const CARD_FAVORITE_BOOKS = STUDY_BOOKS;
 
 export const CARD_FAVORITE_EXCLUDED_BOOKS = [
   "campus-engineering-drawing",

@@ -264,7 +264,7 @@ export default function ChapterView({
             </div>
           )}
         </div>
-        {campusInteractive && <CardFavorites key={book.slug + "/" + chapter.slug + "/" + (account ?? "")}
+        {campusInteractive && <CardFavorites root={article} key={book.slug + "/" + chapter.slug + "/" + (account ?? "")}
           book={book.slug} chapter={chapter.slug} />}
         <ReadingHighlights key={book.slug + "/" + chapter.slug + "/" + (account ?? "")} root={article}
           annotationSlot={annotationSlot} railAnnotationSlot={railAnnotationSlot} book={book.slug} chapter={chapter.slug}

@@ -13,7 +13,7 @@ import { recoverUnfencedCode } from "@/lib/annotation-code-recovery";
 import { dropHomeworkTopicComments } from "@/lib/homework-topic";
 import { enhanceInlineMath, escapeXmlText } from "@/lib/math-display";
 import { rehypeCampusInteractive } from "@/lib/campus-folds";
-import { classifyBlockquote } from "@/lib/note-emphasis";
+import { classifyBlockquote, defaultNoteEmphasis as noteEmphasis } from "@/lib/note-emphasis";
 import { FoldProof } from "./fold-proof";
 import { ZoomImage } from "./zoom-image";
 import { parseScene } from "@/lib/study-blocks";
@@ -191,8 +191,8 @@ const components: Options["components"] = {
       /^(?:definition|theorem|lemma|proposition|corollary|proof(?: idea| sketch)?|example|solution|note|remark)(?=$|[\d\s.:。(（,])/i.test(label);
     return <strong {...props} data-reading-cue={cue ? "" : undefined}>{children}</strong>;
   },
-  blockquote: ({ node, children, className, ...props }) => {
-    // Explicit editorial labels distinguish key takeaways, pitfalls, theorems, and proofs.
+  blockquote: ({ node, children, ...props }) => {
+    // Explicit editorial labels distinguish key takeaways from ordinary quotes.
     const paragraph = node?.children.find(
       (child) => child.type === "element" && child.tagName === "p",
     );
@@ -202,21 +202,13 @@ const components: Options["components"] = {
     const label = first?.type === "element" && first.tagName === "strong"
       ? codeText(first)
       : "";
-    const meta = classifyBlockquote(label);
-    const mergedClass = [className, meta.className].filter(Boolean).join(" ") || undefined;
     return (
-      <blockquote
-        {...props}
-        className={mergedClass}
-        data-note-emphasis={meta.emphasis}
-        data-card-kind={meta.cardKind}
-        data-card-label={meta.cardLabel}
-      >
+      <blockquote {...props} data-note-emphasis={noteEmphasis(label)}>
         {children}
       </blockquote>
     );
   },
-  pre: ({ node, children, ...props }) => studyScene(node) ?? displayMath(node) ?? <CodeBlock code={codeText(node)} {...props}>{children}</CodeBlock>,
+  pre: ({ node, children, ...props }) => displayMath(node) ?? <CodeBlock code={codeText(node)} {...props}>{children}</CodeBlock>,
   img: ({ node, src, alt, title }) => (
     <ZoomImage src={typeof src === "string" ? src : undefined} alt={alt} title={title}
       href={defaultUrlTransform(String(node?.properties["data-source"] ?? ""))} />
@@ -329,14 +321,44 @@ const campusFoldDiv: NonNullable<MarkdownComponents["div"]> = ({ node, children,
   return <div {...props}>{children}</div>;
 };
 
+const campusOverrides: MarkdownComponents = {
+  blockquote: ({ node, children, className, ...props }) => {
+    // Explicit editorial labels distinguish key takeaways, pitfalls, theorems, and proofs.
+    const paragraph = node?.children.find(
+      (child) => child.type === "element" && child.tagName === "p",
+    );
+    const first = paragraph?.type === "element"
+      ? paragraph.children.find((child) => child.type !== "text" || child.value.trim())
+      : undefined;
+    const label = first?.type === "element" && first.tagName === "strong"
+      ? codeText(first)
+      : "";
+    const meta = classifyBlockquote(label);
+    const mergedClass = [className, meta.className].filter(Boolean).join(" ") || undefined;
+    return (
+      <blockquote
+        {...props}
+        className={mergedClass}
+        data-note-emphasis={meta.emphasis}
+        data-card-kind={meta.cardKind}
+        data-card-label={meta.cardLabel}
+      >
+        {children}
+      </blockquote>
+    );
+  },
+  pre: ({ node, children, ...props }) => studyScene(node) ?? displayMath(node) ?? <CodeBlock code={codeText(node)} {...props}>{children}</CodeBlock>,
+  div: campusFoldDiv,
+};
+
 const campusInteractiveComponents: Options["components"] = {
   ...components,
-  div: campusFoldDiv,
+  ...campusOverrides,
 };
 
 const numberedCampusInteractiveComponents: Options["components"] = {
   ...numberedParagraphComponents,
-  div: campusFoldDiv,
+  ...campusOverrides,
 };
 
 export const Markdown = memo(function Markdown({ markdown, lang, numberedParagraphs, campusInteractive }: {
