@@ -1,5 +1,6 @@
 import { getReadingHistory, getReadingState, importReadingProgress, saveReadingState } from "./reading-state";
 import { annotationPage, getReadingAnnotations, saveReadingAnnotation } from "./reading-annotations";
+import { deleteFavoriteCard, listFavoriteCards, upsertFavoriteCard, type CardTargetResolver } from "./favorite-cards";
 import { migrateChapterMoves } from "./chapter-moves";
 import { chapterTarget, legacyChapterRedirect } from "../lib/chapter-moves";
 import {
@@ -557,6 +558,78 @@ async function favoritesApi(request: Request, db: DB, path: string) {
     return json({ saved: data.saved });
   }
   return fail(404, "NOT_FOUND", "接口不存在 / Endpoint not found");
+}
+
+const favoriteCardResolver: CardTargetResolver = {
+  canonicalTarget,
+  bookKeys: favoriteBookKeys,
+  chapterPath: favoritePath,
+  chapterTitle: (path) => (Object.hasOwn(FAVORITE_TITLES, path) ? FAVORITE_TITLES[path] : undefined),
+};
+
+async function favoriteCardsApi(request: Request, db: DB) {
+  const user = await requireUser(request, db);
+  const method = request.method;
+  const query = new URL(request.url).searchParams;
+
+  if (method === "GET") {
+    if (query.has("account") && query.get("account") !== user.id)
+      fail(409, "ACCOUNT_CHANGED", "账号已切换 / Account changed");
+    const rawBook = query.get("book");
+    const rawChapter = query.get("chapter");
+    let book: string | null = null;
+    let chapter: string | null = null;
+    if (rawBook !== null && rawBook !== "") {
+      const requested = favoriteTarget(rawBook, rawChapter ?? "");
+      book = requested.book;
+      chapter = requested.chapter || null;
+    } else if (rawChapter !== null && rawChapter !== "") {
+      fail(400, "INVALID_TARGET", "按章节筛选时必须指定书籍 / Book is required when filtering by chapter");
+    }
+    return json(
+      await listFavoriteCards(
+        db,
+        user.id,
+        { book, chapter, kind: query.get("kind") || null },
+        favoriteCardResolver,
+        fail,
+      ),
+    );
+  }
+
+  if (method === "PUT") {
+    const data = await body(request);
+    if (data.account !== undefined && data.account !== user.id)
+      fail(409, "ACCOUNT_CHANGED", "账号已切换，请刷新页面 / Account changed; refresh the page");
+    const requested = favoriteTarget(data.book, data.chapter);
+    const target = canonicalTarget(requested.book, requested.chapter);
+    await limit(db, `favorite-cards:${user.id}`, 180, 60, {
+      code: "FAVORITE_CARDS_RATE_LIMITED",
+      message: "操作较频繁，请稍后再试 / Too many requests; please try again shortly",
+    });
+    return json(await upsertFavoriteCard(db, user.id, target, data, favoriteCardResolver, fail));
+  }
+
+  if (method === "DELETE") {
+    const isJson = request.headers.get("Content-Type")?.startsWith("application/json");
+    const data = isJson ? await body(request) : null;
+    const account = data ? data.account : query.get("account") ?? undefined;
+    if (account !== undefined && account !== user.id)
+      fail(409, "ACCOUNT_CHANGED", "账号已切换，请刷新页面 / Account changed; refresh the page");
+    const requested = favoriteTarget(
+      data ? data.book : query.get("book"),
+      data ? data.chapter : query.get("chapter"),
+    );
+    const target = canonicalTarget(requested.book, requested.chapter);
+    const cardKey = data ? data.cardKey : query.get("cardKey");
+    await limit(db, `favorite-cards:${user.id}`, 180, 60, {
+      code: "FAVORITE_CARDS_RATE_LIMITED",
+      message: "操作较频繁，请稍后再试 / Too many requests; please try again shortly",
+    });
+    return json(await deleteFavoriteCard(db, user.id, target, cardKey, favoriteCardResolver, fail));
+  }
+
+  return fail(405, "METHOD_NOT_ALLOWED", "不支持此操作 / Method not allowed");
 }
 
 type GuestbookRow = {
@@ -1121,6 +1194,8 @@ async function api(request: Request, db: DB, path: string, env: AppEnv, ctx: Exe
     return guestbookApi(request, db, path);
   if (path === "/api/favorites" || path === "/api/favorites/status")
     return favoritesApi(request, db, path);
+  if (path === "/api/favorite-cards")
+    return favoriteCardsApi(request, db);
   const ip = request.headers.get("CF-Connecting-IP") ?? "local";
   if (method === "POST" && path === "/api/auth/register") {
     if (emailAuth) return registerWithEmail(request, db, env, await body(request));

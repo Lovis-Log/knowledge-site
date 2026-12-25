@@ -1,21 +1,38 @@
 "use client";
 
 import { ReaderLink as Link } from "@/components/navigation-feedback";
-import { useEffect, useRef, useState } from "react";
-import { accountSessionChange, api } from "@/lib/api";
-import { isAuthError, SessionRecovery, toError } from "./session-recovery";
-import { UiText } from "./ui-text";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { api } from "@/lib/api";
+import { bookTitle } from "@/lib/book-titles";
+import { FAVORITE_CARD_KIND_LABELS, type FavoriteCardItem } from "@/lib/favorite-cards";
+import {
+  cardCompositeKey,
+  fetchFavoriteCards,
+  removeFavoriteCard,
+  subscribeFavoriteCardsSync,
+} from "@/lib/favorite-cards-client";
 import { uiLabel } from "@/lib/ui-language";
+import { InlineMarkdown } from "./markdown";
+import { DestinationIcon, PageHeading } from "./page-heading";
 import { groupLibrary, LibraryGroup, Volume, type Shelf } from "./personal-library";
 import styles from "./personal-library.module.css";
-import { DestinationIcon, PageHeading } from "./page-heading";
 import { RocketLoader } from "./rocket-loader";
+import { isAuthError, SessionRecovery, toError } from "./session-recovery";
+import { UiText } from "./ui-text";
 
 type Target = { book: string; chapter?: string };
 type Favorite = Required<Target> & {
   href: string | null;
   title: { zh: string; en: string } | null;
 };
+
+type FailedAction =
+  | { kind: "favorite"; item: Favorite }
+  | { kind: "card"; item: FavoriteCardItem };
+
+type LibraryEntry =
+  | { kind: "favorite"; book: string; item: Favorite }
+  | { kind: "card"; book: string; item: FavoriteCardItem };
 
 export function FavoriteButton({ book, chapter = "" }: Target) {
   return <FavoriteToggle key={book + "/" + chapter} book={book} chapter={chapter} />;
@@ -75,71 +92,157 @@ function FavoriteToggle({ book, chapter }: Required<Target>) {
 
   return (
     <div className="favorite-control">
-      <Star saved={saved} busy={busy} disabled={authExpired || (saved === null && !error)}
-        retry={saved === null && !!error} onClick={saved === null ? retryStatus : toggle} />
+      <Star
+        saved={saved}
+        busy={busy}
+        disabled={authExpired || (saved === null && !error)}
+        retry={saved === null && !!error}
+        onClick={saved === null ? retryStatus : toggle}
+      />
       {error && !authExpired && <small role="alert">{error.message}</small>}
       {authExpired && <SessionRecovery error={error?.message} onRetry={retryStatus} />}
     </div>
   );
 }
 
-function Star({ saved, busy, disabled, retry, onClick }: {
-  saved: boolean | null; busy: boolean; disabled: boolean; retry?: boolean; onClick: () => void;
+function Star({
+  saved,
+  busy,
+  disabled,
+  retry,
+  labelZh,
+  labelEn,
+  onClick,
+}: {
+  saved: boolean | null;
+  busy: boolean;
+  disabled: boolean;
+  retry?: boolean;
+  labelZh?: string;
+  labelEn?: string;
+  onClick: () => void;
 }) {
-  return <button type="button" data-flat-control="" className={styles.star} aria-pressed={saved ?? undefined} aria-busy={busy}
-    disabled={busy || disabled} onClick={onClick}
-    {...(retry ? uiLabel("重试", "Retry") : saved ? uiLabel("取消收藏", "Remove from favorites") : uiLabel("收藏", "Add to favorites"))}>
-    <DestinationIcon kind="favorites" />
-  </button>;
+  const accessible = retry
+    ? uiLabel("重试", "Retry")
+    : saved
+      ? uiLabel(labelZh ?? "取消收藏", labelEn ?? "Remove from favorites")
+      : uiLabel("收藏", "Add to favorites");
+  return (
+    <button
+      type="button"
+      data-flat-control=""
+      className={styles.star}
+      aria-pressed={saved ?? undefined}
+      aria-busy={busy}
+      disabled={busy || disabled}
+      onClick={onClick}
+      {...accessible}
+    >
+      <DestinationIcon kind="favorites" />
+    </button>
+  );
 }
 
 export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
-  const [filter, setFilter] = useState<"all" | "books" | "articles">("all");
+  const [filter, setFilter] = useState<"all" | "books" | "articles" | "cards">("all");
+  const [bookFilter, setBookFilter] = useState<string>("all");
   const [items, setItems] = useState<Favorite[] | null>(null);
+  const [cards, setCards] = useState<FavoriteCardItem[] | null>(null);
+  const [account, setAccount] = useState<string | null>(null);
   const [error, setError] = useState<Error | null>(null);
   const [authExpired, setAuthExpired] = useState(false);
-  const [failed, setFailed] = useState<Favorite | null>(null);
+  const [failed, setFailed] = useState<FailedAction | null>(null);
   const [busy, setBusy] = useState("");
   const [attempt, retry] = useState(0);
   const writing = useRef(false);
 
   useEffect(() => {
     let active = true;
-    const reset = () => {
+    const resetAccount = () => {
       active = false;
       setItems(null);
+      setCards(null);
+      setAccount(null);
       setFailed(null);
-      retry(value => value + 1);
+      setBookFilter("all");
+      retry((value) => value + 1);
     };
-    const storage = (event: StorageEvent) => { if (event.key === accountSessionChange) reset(); };
-    const restore = (event: PageTransitionEvent) => { if (event.persisted) reset(); };
-    window.addEventListener("storage", storage);
-    window.addEventListener("account:updated", reset);
-    window.addEventListener("pageshow", restore);
-    api<{ items: Favorite[] }>("/api/favorites")
-      .then((value) => {
+    const refreshCardsOnly = () => {
+      if (!active) return;
+      void fetchFavoriteCards()
+        .then((result) => {
+          if (!active) return;
+          setAccount(result.account);
+          setCards(result.items);
+        })
+        .catch(() => {
+          /* Handled on full reload if auth changed. */
+        });
+    };
+
+    const unsubscribe = subscribeFavoriteCardsSync(refreshCardsOnly, resetAccount);
+
+    Promise.all([
+      api<{ items: Favorite[] }>("/api/favorites"),
+      fetchFavoriteCards(),
+    ])
+      .then(([favResult, cardResult]) => {
         if (!active) return;
-        setItems(value.items);
+        setItems(favResult.items);
+        setCards(cardResult.items);
+        setAccount(cardResult.account);
         setError(null);
         setAuthExpired(false);
       })
       .catch((caught: unknown) => {
         if (!active) return;
+        if (isAuthError(caught)) {
+          setItems(null);
+          setCards(null);
+          setAccount(null);
+        }
         setError(toError(caught));
         setAuthExpired(isAuthError(caught));
       });
+
     return () => {
       active = false;
-      window.removeEventListener("storage", storage);
-      window.removeEventListener("account:updated", reset);
-      window.removeEventListener("pageshow", restore);
+      unsubscribe();
     };
   }, [attempt]);
 
-  async function remove(item: Favorite) {
+  const cardBooks = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const card of cards ?? []) {
+      counts.set(card.book, (counts.get(card.book) ?? 0) + 1);
+    }
+    const ordered: Array<{ slug: string; label: { zh: string; en: string }; count: number }> = [];
+    const seen = new Set<string>();
+    for (const shelf of shelves) {
+      for (const book of shelf.books) {
+        const count = counts.get(book.slug);
+        if (!count) continue;
+        seen.add(book.slug);
+        ordered.push({ slug: book.slug, label: bookTitle(book), count });
+      }
+    }
+    for (const [slug, count] of counts) {
+      if (seen.has(slug)) continue;
+      ordered.push({ slug, label: { zh: slug, en: slug }, count });
+    }
+    return ordered;
+  }, [cards, shelves]);
+
+  useEffect(() => {
+    if (bookFilter !== "all" && !cardBooks.some((entry) => entry.slug === bookFilter)) {
+      setBookFilter("all");
+    }
+  }, [bookFilter, cardBooks]);
+
+  async function removeFavorite(item: Favorite) {
     if (writing.current) return;
     writing.current = true;
-    setBusy(item.book + "/" + item.chapter);
+    setBusy("fav:" + item.book + "/" + item.chapter);
     setError(null);
     setAuthExpired(false);
     setFailed(null);
@@ -149,7 +252,34 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
     } catch (caught: unknown) {
       setError(toError(caught));
       setAuthExpired(isAuthError(caught));
-      setFailed(item);
+      setFailed({ kind: "favorite", item });
+    } finally {
+      writing.current = false;
+      setBusy("");
+    }
+  }
+
+  async function removeCard(item: FavoriteCardItem) {
+    if (writing.current || !account) return;
+    writing.current = true;
+    const key = cardCompositeKey(item.book, item.chapter, item.cardKey);
+    setBusy("card:" + key);
+    setError(null);
+    setAuthExpired(false);
+    setFailed(null);
+    try {
+      await removeFavoriteCard(account, {
+        book: item.book,
+        chapter: item.chapter,
+        cardKey: item.cardKey,
+      });
+      setCards((current) =>
+        current?.filter((entry) => cardCompositeKey(entry.book, entry.chapter, entry.cardKey) !== key) ?? null,
+      );
+    } catch (caught: unknown) {
+      setError(toError(caught));
+      setAuthExpired(isAuthError(caught));
+      setFailed({ kind: "card", item });
     } finally {
       writing.current = false;
       setBusy("");
@@ -157,7 +287,8 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
   }
 
   function retryFailed() {
-    if (failed) void remove(failed);
+    if (failed?.kind === "favorite") void removeFavorite(failed.item);
+    else if (failed?.kind === "card") void removeCard(failed.item);
     else {
       setError(null);
       setAuthExpired(false);
@@ -165,48 +296,220 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
     }
   }
 
-  const books = items?.filter(item => !item.chapter).length ?? 0;
-  const total = items?.length ?? 0;
-  const visible = (items ?? []).filter(item => filter === "all" || Boolean(item.chapter) === (filter === "articles"));
-  const groups = groupLibrary(shelves, visible);
-  const star = (item: Favorite) => <Star saved busy={busy === item.book + "/" + item.chapter}
-    disabled={!!busy || authExpired} onClick={() => void remove(item)} />;
+  const loaded = items !== null && cards !== null;
+  const bookCount = items?.filter((item) => !item.chapter).length ?? 0;
+  const articleCount = (items?.length ?? 0) - bookCount;
+  const cardCount = cards?.length ?? 0;
+  const total = bookCount + articleCount + cardCount;
+
+  const visibleEntries: LibraryEntry[] = [];
+  if (items && (filter === "all" || filter === "books" || filter === "articles")) {
+    for (const item of items) {
+      if (filter === "books" && item.chapter) continue;
+      if (filter === "articles" && !item.chapter) continue;
+      visibleEntries.push({ kind: "favorite", book: item.book, item });
+    }
+  }
+  if (cards && (filter === "all" || filter === "cards")) {
+    for (const card of cards) {
+      if (filter === "cards" && bookFilter !== "all" && card.book !== bookFilter) continue;
+      visibleEntries.push({ kind: "card", book: card.book, item: card });
+    }
+  }
+
+  const groups = groupLibrary(shelves, visibleEntries);
+  const starFavorite = (item: Favorite) => (
+    <Star
+      saved
+      busy={busy === "fav:" + item.book + "/" + item.chapter}
+      disabled={!!busy || authExpired}
+      onClick={() => void removeFavorite(item)}
+    />
+  );
+  const starCard = (item: FavoriteCardItem) => (
+    <Star
+      saved
+      busy={busy === "card:" + cardCompositeKey(item.book, item.chapter, item.cardKey)}
+      disabled={!!busy || authExpired}
+      labelZh="取消收藏知识卡片"
+      labelEn="Remove knowledge card from favorites"
+      onClick={() => void removeCard(item)}
+    />
+  );
+
   return (
     <div className={`shell reader-interactions ${styles.page}`}>
       <PageHeading kind="favorites" zh="我的收藏" en="My favorites" />
-      {error && authExpired ? <SessionRecovery error={error.message} onRetry={retryFailed} /> :
-        error && <p role="alert">{error.message}{failed && <>{" "}
-          <button type="button" className="reader-action" onClick={retryFailed}><UiText zh="重试" en="Retry" /></button>
-        </>}</p>}
-      {!items && (error ? (authExpired ? null :
-        <button type="button" className="reader-action" onClick={retryFailed}><UiText zh="重试" en="Retry" /></button>) :
-        <RocketLoader />)}
-      {items && <>
-        <div className={styles.tabs} role="group" {...uiLabel("收藏类型", "Favorite type")}>
-          {([["all", "全部", "All", total], ["books", "书籍", "Books", books],
-            ["articles", "文章", "Articles", total - books]] as const).map(([key, zh, en, count]) =>
-            <button type="button" key={key} data-flat-control="" aria-pressed={filter === key} onClick={() => setFilter(key)}>
-              <UiText zh={zh} en={en} /><small>{count}</small>
-            </button>)}
-        </div>
-        <div key={filter} className={styles.results}>
-          {!groups.length && <p className={styles.empty}><UiText zh="暂无收藏" en="No favorites yet" /></p>}
-          {groups.map(({ slug, label, books }) => <LibraryGroup key={slug} label={label}>
-            {[...books].map(([key, { book, items }]) => {
-              const savedBook = items.find(item => !item.chapter);
-              return <Volume key={key} book={book} slug={key} action={savedBook && star(savedBook)}>
-                {items.filter(item => item.chapter).map(item =>
-                  <div className={styles.row} key={item.chapter}>
-                    {item.href && item.title
-                      ? <Link prefetch={false} href={item.href}><UiText {...item.title} /></Link>
-                      : <span><UiText zh="内容已下架" en="Content unavailable" /> · {item.chapter}</span>}
-                    {star(item)}
-                  </div>)}
-              </Volume>;
-            })}
-          </LibraryGroup>)}
-        </div>
-      </>}
+      {error && authExpired ? (
+        <SessionRecovery error={error.message} onRetry={retryFailed} />
+      ) : (
+        error && (
+          <p role="alert">
+            {error.message}
+            {failed && (
+              <>
+                {" "}
+                <button type="button" className="reader-action" onClick={retryFailed}>
+                  <UiText zh="重试" en="Retry" />
+                </button>
+              </>
+            )}
+          </p>
+        )
+      )}
+      {!loaded &&
+        (error ? (
+          authExpired ? null : (
+            <button type="button" className="reader-action" onClick={retryFailed}>
+              <UiText zh="重试" en="Retry" />
+            </button>
+          )
+        ) : (
+          <RocketLoader />
+        ))}
+      {loaded && (
+        <>
+          <div className={styles.tabs} role="group" {...uiLabel("收藏类型", "Favorite type")}>
+            {(
+              [
+                ["all", "全部", "All", total],
+                ["books", "书籍", "Books", bookCount],
+                ["articles", "文章", "Articles", articleCount],
+                ["cards", "知识卡片", "Knowledge cards", cardCount],
+              ] as const
+            ).map(([key, zh, en, count]) => (
+              <button
+                type="button"
+                key={key}
+                data-flat-control=""
+                aria-pressed={filter === key}
+                onClick={() => setFilter(key)}
+              >
+                <UiText zh={zh} en={en} />
+                <small>{count}</small>
+              </button>
+            ))}
+          </div>
+
+          {filter === "cards" && cardBooks.length > 0 && (
+            <div className={styles.bookFilters} role="group" {...uiLabel("按书目筛选", "Filter by book")}>
+              <button
+                type="button"
+                data-flat-control=""
+                className={styles.filterPill}
+                aria-pressed={bookFilter === "all"}
+                onClick={() => setBookFilter("all")}
+              >
+                <UiText zh="全部课程" en="All courses" />
+                <small>{cardCount}</small>
+              </button>
+              {cardBooks.map((entry) => (
+                <button
+                  type="button"
+                  key={entry.slug}
+                  data-flat-control=""
+                  className={styles.filterPill}
+                  aria-pressed={bookFilter === entry.slug}
+                  onClick={() => setBookFilter(entry.slug)}
+                >
+                  <UiText {...entry.label} />
+                  <small>{entry.count}</small>
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div key={`${filter}:${bookFilter}`} className={styles.results}>
+            {!groups.length && (
+              <p className={styles.empty}>
+                {filter === "cards" ? (
+                  <UiText zh="暂无收藏的知识卡片" en="No saved knowledge cards yet" />
+                ) : (
+                  <UiText zh="暂无收藏" en="No favorites yet" />
+                )}
+              </p>
+            )}
+            {groups.map(({ slug, label, books }) => (
+              <LibraryGroup key={slug} label={label}>
+                {[...books].map(([key, { book, items: entries }]) => {
+                  const favorites = entries.filter(
+                    (entry): entry is Extract<LibraryEntry, { kind: "favorite" }> => entry.kind === "favorite",
+                  );
+                  const volumeCards = entries.filter(
+                    (entry): entry is Extract<LibraryEntry, { kind: "card" }> => entry.kind === "card",
+                  );
+                  const savedBook = favorites.find((entry) => !entry.item.chapter)?.item;
+                  const savedArticles = favorites.filter((entry) => entry.item.chapter).map((entry) => entry.item);
+
+                  return (
+                    <Volume key={key} book={book} slug={key} action={savedBook && starFavorite(savedBook)}>
+                      {savedArticles.map((item) => (
+                        <div className={styles.row} key={`art:${item.chapter}`}>
+                          {item.href && item.title ? (
+                            <Link prefetch={false} href={item.href}>
+                              <UiText {...item.title} />
+                            </Link>
+                          ) : (
+                            <span>
+                              <UiText zh="内容已下架" en="Content unavailable" /> · {item.chapter}
+                            </span>
+                          )}
+                          {starFavorite(item)}
+                        </div>
+                      ))}
+                      {volumeCards.map(({ item: card }) => {
+                        const kindLabel = FAVORITE_CARD_KIND_LABELS[card.cardKind] ?? FAVORITE_CARD_KIND_LABELS.card;
+                        const cardKeyId = cardCompositeKey(card.book, card.chapter, card.cardKey);
+                        const showExcerpt = Boolean(card.excerpt && card.excerpt !== card.cardTitle);
+
+                        const bodyContent = (
+                          <>
+                            <div className={styles.cardMeta}>
+                              <span className={styles.cardPill}>
+                                <UiText {...kindLabel} />
+                              </span>
+                              {card.chapterTitle ? (
+                                <span className={styles.cardChapter}>
+                                  <UiText {...card.chapterTitle} />
+                                </span>
+                              ) : (
+                                <span className={styles.cardUnavailable}>
+                                  <UiText zh="内容已下架" en="Content unavailable" /> · {card.chapter}
+                                </span>
+                              )}
+                            </div>
+                            <div className={styles.cardTitle}>
+                              <InlineMarkdown>{card.cardTitle}</InlineMarkdown>
+                            </div>
+                            {showExcerpt && (
+                              <p className={styles.cardExcerpt}>
+                                <InlineMarkdown>{card.excerpt}</InlineMarkdown>
+                              </p>
+                            )}
+                          </>
+                        );
+
+                        return (
+                          <div className={`${styles.row} ${styles.cardRow}`} key={`card:${cardKeyId}`}>
+                            {card.href ? (
+                              <Link prefetch={false} href={card.href} className={styles.cardLink}>
+                                {bodyContent}
+                              </Link>
+                            ) : (
+                              <div className={styles.cardStatic}>{bodyContent}</div>
+                            )}
+                            {starCard(card)}
+                          </div>
+                        );
+                      })}
+                    </Volume>
+                  );
+                })}
+              </LibraryGroup>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }

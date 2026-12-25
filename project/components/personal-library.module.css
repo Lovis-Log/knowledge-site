@@ -148,6 +148,129 @@ button.star:hover, button.star:focus-visible, button.star:active { background: v
 .actions button.danger { color: var(--danger, #bf5344); }
 .notice { position: sticky; top: 80px; padding: 15px; background: var(--paper); z-index: 3; }
 .notice button { margin-left: 12px; }
+
+.bookFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.filterPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--muted);
+  font: 500 0.84rem/1.3 var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: color 160ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.filterPill:hover,
+.filterPill:focus-visible {
+  color: var(--ink);
+  background: var(--hover);
+  border-color: var(--line-strong);
+}
+
+.filterPill[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--gold) 65%, var(--rule));
+}
+
+.filterPill small {
+  margin-left: 2px;
+  font-size: 0.76rem;
+}
+
+.cardRow {
+  align-items: flex-start;
+  padding-block: 10px;
+}
+
+.cardLink,
+.cardStatic {
+  flex: 1;
+  min-width: 0;
+  padding-block: 4px;
+}
+
+.cardLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cardLink:hover {
+  text-decoration: none;
+  color: inherit;
+}
+
+.cardLink:hover .cardTitle {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.cardPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 600 0.72rem/1.35 var(--sans);
+  white-space: nowrap;
+}
+
+:global(html[data-theme="dark"]) .cardPill {
+  color: var(--gold);
+}
+
+.cardChapter {
+  color: var(--muted);
+}
+
+.cardUnavailable {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.cardTitle {
+  font: 600 0.96rem/1.55 var(--serif);
+  color: var(--ink);
+  transition: color 160ms var(--ease);
+}
+
+.cardExcerpt {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font: 400 0.86rem/1.6 var(--sans);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 @media(max-width: 640px) {
   .tabs input { flex-basis: 100%; max-width: none; order: -1; font-size: 16px; }
   .group { margin: 26px 0 36px; }
@@ -158,11 +281,13 @@ button.star:hover, button.star:focus-visible, button.star:active { background: v
   .row { gap: 4px; align-items: flex-start; }
   .row h3 { font-size: 1.03rem; }
   .row > a { font-size: .88rem; }
+  .cardTitle { font-size: 0.92rem; }
+  .cardExcerpt { font-size: 0.82rem; }
   .fold[data-level="4"] { margin-left: 0; }
   .note { padding: 14px 12px 4px; }
   .actions { gap: 0 12px; }
 }
 @media(prefers-reduced-motion: reduce) {
   .results { animation: none; }
-  .reveal, .disclosure svg, .tabs button::after { transition: none; }
+  .reveal, .disclosure svg, .tabs button::after, .filterPill, .cardTitle { transition: none; }
 }

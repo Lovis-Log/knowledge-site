@@ -16,6 +16,7 @@ const migrationFiles = [
   "0007_reading_state.sql", "0008_account_thread_and_review_safety.sql",
   "0009_highlight_anchors_and_donation_records.sql", "0010_password_change_challenges.sql",
   "0011_reading_annotations.sql", "0012_reading_annotation_titles.sql", "0014_donation_message.sql",
+  "0015_favorite_cards.sql",
 ];
 
 type Client = { call(path: string, data?: unknown): Promise<Response> };
