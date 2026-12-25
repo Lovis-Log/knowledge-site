@@ -237,27 +237,32 @@ export function TaylorApproxScene({ sceneId }: SceneComponentProps) {
       ctx.save();
       ctx.font = "600 11.5px system-ui, -apple-system, sans-serif";
       ctx.fillStyle = P.blue;
-      ctx.fillText(`— f(x) = ${st.preset.label}`, padL + 4, 17);
+      const compact = w < 430;
+      ctx.fillText(`— f(x) = ${st.preset.label}`, compact ? 10 : padL + 4, 17, w * 0.39);
       ctx.fillStyle = P.accentInk;
       ctx.fillText(
         `--- T_${st.order}(x)`,
-        padL + 132,
+        compact ? w * 0.44 : padL + 132,
         17,
+        w * 0.25,
       );
       ctx.fillStyle = P.danger;
+      ctx.textAlign = "right";
       ctx.fillText(
-        curLang === "en" ? "|Rₙ(x)|" : "红段 = 余项 |Rₙ(x)|",
-        Math.min(w - 118, padL + 220),
+        compact || curLang === "en" ? "|Rₙ(x)|" : "红段 = 余项 |Rₙ(x)|",
+        w - 12,
         17,
+        w * 0.25,
       );
 
+      ctx.textAlign = "left";
       ctx.font = "11px ui-monospace, monospace";
       ctx.fillStyle = P.muted;
       for (let gx = Math.ceil(xmin); gx <= Math.floor(xmax); gx++) {
         ctx.fillText(String(gx), X(gx) - 4, padT + ph + 17);
       }
-      ctx.fillText(String(Math.round(ymax)), 10, padT + 8);
-      ctx.fillText(String(Math.round(ymin)), 10, padT + ph);
+      ctx.fillText(String(ymax), 6, padT + 8);
+      ctx.fillText(String(ymin), 6, padT + ph);
       ctx.restore();
 
       return moving;
