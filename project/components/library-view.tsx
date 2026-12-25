@@ -51,6 +51,20 @@ export default function LibraryView() {
 
   useEffect(() => warmBookCovers(books), [books]);
 
+  useEffect(() => {
+    const onReset = () => {
+      setActiveSection("all");
+      setDiscipline("all");
+      setSearchQuery("");
+      setViewMode("shelf");
+      setGraphDomain("all");
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    };
+    window.addEventListener("lovismind:library-reset", onReset);
+    return () => window.removeEventListener("lovismind:library-reset", onReset);
+  }, []);
+
   const matchedBookSlugs = useMemo(() => {
     const q = searchQuery.trim();
     if (!q && discipline === "all") return null;

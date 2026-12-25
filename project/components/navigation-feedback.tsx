@@ -55,8 +55,23 @@ export function navigateDocument(href: string, mode: "assign" | "replace" = "ass
   window.location[mode](href);
 }
 
-export function ReaderLink({ href, onNavigate, scroll, ...props }: Omit<ComponentProps<typeof Link>, "href"> & { href: string }) {
-  return <Link {...props} href={href} scroll={scroll ?? false} onNavigate={(event) => {
+export function ReaderLink({ href, onNavigate, onClick, scroll, ...props }: Omit<ComponentProps<typeof Link>, "href"> & { href: string }) {
+  return <Link {...props} href={href} scroll={scroll ?? false} onClick={(event) => {
+    onClick?.(event);
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    try {
+      const target = new URL(href, location.href);
+      if (
+        target.origin === location.origin &&
+        pagePath(target.pathname) === "/library" &&
+        pagePath(location.pathname) === "/library" &&
+        !target.search &&
+        !target.hash
+      ) {
+        window.dispatchEvent(new CustomEvent("lovismind:library-reset"));
+      }
+    } catch { /* ignore invalid URLs */ }
+  }} onNavigate={(event) => {
     let cancelled = false;
     onNavigate?.({ preventDefault() { cancelled = true; event.preventDefault(); } });
     if (cancelled) return;
