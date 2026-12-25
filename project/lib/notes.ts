@@ -4,10 +4,16 @@ import matter from "gray-matter";
 import { bookDisplayTitles } from "@/lib/book-title-translations";
 import type {
   Book,
+  BookDiscipline,
   BookLink,
   Chapter,
   ChapterGroup,
   ChapterVersion,
+  CourseRelation,
+  CourseRelationKind,
+  GraphDomain,
+  GraphNodeConfig,
+  GraphTrack,
   Lang,
   Source,
   SourceKind,
@@ -482,12 +488,79 @@ export function loadBooks(): Book[] {
   return books;
 }
 
+const RELATION_KINDS: CourseRelationKind[] = ["prereq", "companion", "extends", "bridge"];
+const DISCIPLINES: BookDiscipline[] = ["math", "cs", "ai", "other"];
+const GRAPH_DOMAINS: GraphDomain[] = ["all", "math", "csai", "other"];
+const NODE_DOMAINS: Array<"math" | "csai" | "other"> = ["math", "csai", "other"];
+const GRAPH_TRACKS: GraphTrack[] = ["math", "cs", "ai", "other"];
+
+function toCourseRelations(value: unknown): CourseRelation[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((item) => {
+    if (!item || typeof item !== "object") return [];
+    const record = item as Record<string, unknown>;
+    const from = typeof record.from === "string" ? record.from.trim() : "";
+    const to = typeof record.to === "string" ? record.to.trim() : "";
+    const kind = record.kind as CourseRelationKind;
+    if (!from || !to || from === to || !RELATION_KINDS.includes(kind)) return [];
+    return [{ from, to, kind }];
+  });
+}
+
+function toGraphNodes(value: unknown): GraphNodeConfig[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((item) => {
+    if (!item || typeof item !== "object") return [];
+    const record = item as Record<string, unknown>;
+    const slug = typeof record.slug === "string" ? record.slug.trim() : "";
+    const discipline = record.discipline as BookDiscipline;
+    const domain = record.domain as "math" | "csai" | "other";
+    const track = record.track as GraphTrack;
+    if (
+      !slug ||
+      !DISCIPLINES.includes(discipline) ||
+      !NODE_DOMAINS.includes(domain) ||
+      !GRAPH_TRACKS.includes(track)
+    ) {
+      return [];
+    }
+    const rawPos = record.pos && typeof record.pos === "object" ? (record.pos as Record<string, unknown>) : {};
+    const pos: Partial<Record<GraphDomain, [number, number]>> = {};
+    for (const key of GRAPH_DOMAINS) {
+      const pair = rawPos[key];
+      if (
+        Array.isArray(pair) &&
+        pair.length === 2 &&
+        typeof pair[0] === "number" &&
+        typeof pair[1] === "number"
+      ) {
+        pos[key] = [pair[0], pair[1]];
+      }
+    }
+    const rawLabel =
+      record.shortLabel && typeof record.shortLabel === "object"
+        ? (record.shortLabel as Record<string, unknown>)
+        : null;
+    const shortLabel =
+      rawLabel && typeof rawLabel.zh === "string" && typeof rawLabel.en === "string"
+        ? { zh: rawLabel.zh, en: rawLabel.en }
+        : undefined;
+    return [{ slug, discipline, domain, track, hub: record.hub === true, shortLabel, pos }];
+  });
+}
+
 export function readTaxonomy() {
   const file = path.join(siteDir(), "taxonomy.json");
-  const parsed: { categories?: TaxonomyCategory[]; sections?: TaxonomySection[] } =
-    fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
+  const parsed: {
+    categories?: TaxonomyCategory[];
+    sections?: TaxonomySection[];
+    relations?: unknown;
+    graphNodes?: unknown;
+  } = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
   return {
     categories: Array.isArray(parsed.categories) ? parsed.categories : [],
     sections: Array.isArray(parsed.sections) ? parsed.sections : [],
+    relations: toCourseRelations(parsed.relations),
+    graphNodes: toGraphNodes(parsed.graphNodes),
   };
 }

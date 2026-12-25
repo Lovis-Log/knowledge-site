@@ -1,23 +1,95 @@
 "use client";
 
-import { useEffect } from "react";
-import { UiText, UiCount } from "@/components/ui-text";
-import { uiLabel } from "@/lib/ui-language";
+import "@/app/shelf-and-recents.css";
+import { useEffect, useMemo, useState } from "react";
 import { BookCard } from "@/components/book-card";
 import { warmBookCovers } from "@/components/book-cover";
-import { BookShelf } from "@/components/book-shelf";
 import { BookSpreadProvider } from "@/components/book-spread-dialog";
-import { ReaderLink as Link } from "@/components/navigation-feedback";
-import { LibraryNav } from "@/components/library-nav";
 import { ContinueReading } from "@/components/continue-reading";
-import { useContent } from "@/content/client";
+import { KnowledgeGraph } from "@/components/knowledge-graph";
+import { LibraryToolbar } from "@/components/library-toolbar";
+import { ReaderLink as Link } from "@/components/navigation-feedback";
 import { PageEntry } from "@/components/page-entry";
-import { LibrarySearch } from "@/components/library-search";
+import { UiCount, UiText } from "@/components/ui-text";
+import { useContent } from "@/content/client";
+import type { Book, LibrarySection } from "@/content/types";
+import {
+  chunkBooksFirstFourThenFive,
+  getBookDiscipline,
+  type DisciplineKey,
+  type GraphDomain,
+} from "@/lib/knowledge-graph";
+import { matchBookByQuery } from "@/lib/search";
+import { uiLabel } from "@/lib/ui-language";
+
+function orderedSectionBooks(section: LibrarySection): Book[] {
+  const seen = new Set(section.preview.map((b) => b.slug));
+  return [...section.preview, ...section.books.filter((b) => !seen.has(b.slug))];
+}
 
 export default function LibraryView() {
-  const { books, sections, taxonomyEnglish } = useContent();
+  const { books, sections, relations = [], graphNodes = [], taxonomyEnglish } = useContent();
+  const [activeSection, setActiveSection] = useState<string>("all");
+  const [discipline, setDiscipline] = useState<DisciplineKey>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [viewMode, setViewMode] = useState<"shelf" | "graph">("shelf");
+  const [graphDomain, setGraphDomain] = useState<GraphDomain>("all");
 
   useEffect(() => warmBookCovers(books), [books]);
+
+  const matchedBookSlugs = useMemo(() => {
+    const q = searchQuery.trim();
+    if (!q && discipline === "all") return null;
+    const set = new Set<string>();
+    for (const book of books) {
+      if (discipline !== "all" && getBookDiscipline(book, graphNodes) !== discipline) continue;
+      if (q && !matchBookByQuery(book, q)) continue;
+      set.add(book.slug);
+    }
+    return set;
+  }, [books, discipline, graphNodes, searchQuery]);
+
+  const matchedBooks = useMemo(() => {
+    if (!matchedBookSlugs) return books;
+    return books.filter((book) => matchedBookSlugs.has(book.slug));
+  }, [books, matchedBookSlugs]);
+
+  const visibleSections = useMemo(() => {
+    return sections
+      .filter((section) => activeSection === "all" || section.slug === activeSection)
+      .map((section) => {
+        const ordered = orderedSectionBooks(section).filter((book) =>
+          matchedBookSlugs ? matchedBookSlugs.has(book.slug) : true,
+        );
+        return { section, books: ordered };
+      })
+      .filter((entry) => entry.books.length > 0);
+  }, [sections, activeSection, matchedBookSlugs]);
+
+  const handleSectionChange = (slug: string) => {
+    setActiveSection(slug);
+    if (viewMode === "graph") {
+      if (slug === "ai-era") setGraphDomain("csai");
+      else if (slug === "curated") setGraphDomain("other");
+      else if (slug === "all") setGraphDomain("all");
+    }
+  };
+
+  const handleDisciplineChange = (next: DisciplineKey) => {
+    setDiscipline(next);
+    if (viewMode === "graph") {
+      if (next === "math") setGraphDomain("math");
+      else if (next === "cs" || next === "ai") setGraphDomain("csai");
+      else if (next === "other") setGraphDomain("other");
+      else setGraphDomain("all");
+    }
+  };
+
+  const handleResetFilters = () => {
+    setActiveSection("all");
+    setDiscipline("all");
+    setSearchQuery("");
+  };
 
   return (
     <BookSpreadProvider>
@@ -25,72 +97,106 @@ export default function LibraryView() {
         <h1 className="reader-sr-only">
           <UiText zh="书库" en="Library" />
         </h1>
-        <LibraryNav />
 
-        <LibrarySearch />
         <ContinueReading />
 
-        <div className="library">
-          {sections.map((section, sectionIndex) => (
-            <section
-              key={section.slug}
-              className="library-preview"
-              data-library-section={section.slug}
-              {...uiLabel(section.name, taxonomyEnglish[section.slug]?.name)}
-            >
-              <PageEntry className="section-head library-preview__head">
-                <div>
-                  <h2
-                    id={`section-${section.slug}`}
-                    className="section-heading"
-                    {...uiLabel(section.name, taxonomyEnglish[section.slug]?.name)}
-                  >
-                    <Link href={`/categories/${section.slug}/`}>
-                      <UiText zh={section.name} en={taxonomyEnglish[section.slug]?.name} />
-                    </Link>
-                  </h2>
-                  <p className="library-preview__desc">
-                    <UiText
-                      zh={section.description}
-                      en={taxonomyEnglish[section.slug]?.description}
-                    />
-                  </p>
-                </div>
-                <div className="library-preview__actions">
-                  <span className="section-count">
-                    <UiCount count={section.books.length} total />
-                  </span>
-                  <Link
-                    className="view-all"
-                    href={`/categories/${section.slug}/`}
-                    {...uiLabel(
-                      `查看全部${section.name}`,
-                      `View all ${taxonomyEnglish[section.slug]?.name ?? section.name}`,
-                    )}
-                  >
-                    <UiText zh="查看全部" /> <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
-              </PageEntry>
-              <BookShelf headingId={`section-${section.slug}`}>
-                {[
-                  ...section.preview,
-                  ...section.books.filter(
-                    (book) => !section.preview.some((item) => item.slug === book.slug),
-                  ),
-                ].map((book, index) => (
-                  <BookCard
-                    key={book.slug}
-                    book={book}
-                    index={index}
-                    priority={sectionIndex === 0 && index < 4}
-                    eager={sectionIndex === 0 || (sectionIndex === 1 && index < 4)}
-                  />
-                ))}
-              </BookShelf>
-            </section>
-          ))}
-        </div>
+        <LibraryToolbar
+          books={books}
+          sections={sections}
+          taxonomyEnglish={taxonomyEnglish}
+          activeSection={activeSection}
+          onSectionChange={handleSectionChange}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          discipline={discipline}
+          onDisciplineChange={handleDisciplineChange}
+          viewMode={viewMode}
+          onToggleGraph={() => setViewMode((prev) => (prev === "graph" ? "shelf" : "graph"))}
+          matchedBooks={matchedBooks}
+        />
+
+        {viewMode === "graph" ? (
+          <KnowledgeGraph
+            books={books}
+            relations={relations}
+            graphNodes={graphNodes}
+            domain={graphDomain}
+            onDomainChange={setGraphDomain}
+            searchQuery={searchQuery}
+            matchedSlugs={matchedBookSlugs}
+            onBackToShelf={() => setViewMode("shelf")}
+          />
+        ) : visibleSections.length === 0 ? (
+          <div className="shelf-empty-state">
+            <p>
+              <UiText
+                zh="没有找到符合当前筛选条件的书籍。"
+                en="No books match the current filters."
+              />
+            </p>
+            <button type="button" className="lm-pill-btn" onClick={handleResetFilters}>
+              <UiText zh="重置筛选条件" en="Reset filters" />
+            </button>
+          </div>
+        ) : (
+          <div className="shelf-sections">
+            {visibleSections.map(({ section, books: sectionBooks }, sectionIndex) => {
+              const rows = chunkBooksFirstFourThenFive(sectionBooks);
+              return (
+                <section
+                  key={section.slug}
+                  className="shelf-group"
+                  data-library-section={section.slug}
+                  {...uiLabel(section.name, taxonomyEnglish[section.slug]?.name)}
+                >
+                  <PageEntry className="section-head shelf-group__head">
+                    <div>
+                      <h2
+                        id={`section-${section.slug}`}
+                        className="section-heading"
+                        {...uiLabel(section.name, taxonomyEnglish[section.slug]?.name)}
+                      >
+                        <Link href={`/categories/${section.slug}/`}>
+                          <UiText zh={section.name} en={taxonomyEnglish[section.slug]?.name} />
+                        </Link>
+                      </h2>
+                      <p className="library-preview__desc">
+                        <UiText
+                          zh={section.description}
+                          en={taxonomyEnglish[section.slug]?.description}
+                        />
+                      </p>
+                    </div>
+                    <div className="library-preview__actions">
+                      <span className="shelf-count-badge">
+                        <UiCount count={sectionBooks.length} total />
+                      </span>
+                    </div>
+                  </PageEntry>
+
+                  <div className="shelf-rows-stack" role="region" aria-labelledby={`section-${section.slug}`}>
+                    {rows.map((row, rowIndex) => (
+                      <div
+                        key={row[0]?.slug ?? rowIndex}
+                        className={`shelf-rail ${rowIndex === 0 ? "shelf-rail--first" : "shelf-rail--rest"}`}
+                      >
+                        {row.map((book, colIndex) => (
+                          <BookCard
+                            key={book.slug}
+                            book={book}
+                            index={rowIndex === 0 ? colIndex : 4 + (rowIndex - 1) * 5 + colIndex}
+                            priority={sectionIndex === 0 && rowIndex === 0}
+                            eager={sectionIndex === 0 && rowIndex <= 1}
+                          />
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        )}
       </div>
     </BookSpreadProvider>
   );

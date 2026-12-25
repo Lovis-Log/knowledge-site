@@ -60,21 +60,21 @@ test("responsive cover thumbnails retry once, then fall back to the full image a
 
     const first = document.querySelector<DomImage>(".book-cover__img");
     assert.ok(first);
-    assert.equal(first.getAttribute("src"), "/covers/editorial-news-240.webp");
+    assert.equal(first.getAttribute("src"), "/covers/editorial-news-480.webp");
     assert.equal(
       first.getAttribute("srcset"),
       "/covers/editorial-news-240.webp 240w, /covers/editorial-news-480.webp 480w",
     );
-    assert.equal(first.getAttribute("sizes"), "(max-width: 767px) calc((100vw - 56px) * 0.34), (max-width: 1023px) calc(19vw - 27px), 195px");
+    assert.equal(first.getAttribute("sizes"), "(max-width: 767px) calc((100vw - 48px) * 0.45), (max-width: 1023px) 22vw, 240px");
     assert.equal(first.getAttribute("loading"), "lazy");
-    assert.equal(document.querySelector(".book-cover__plate--fallback"), null);
+    assert.equal(document.querySelector(".book-cover--fallback"), null);
 
     // First failure: remount the responsive thumbnail once.
     await act(async () => { first.dispatchEvent(new window.Event("error")); });
     const retried = document.querySelector<DomImage>(".book-cover__img");
     assert.ok(retried);
     assert.notEqual(retried, first);
-    assert.equal(retried.getAttribute("src"), "/covers/editorial-news-240.webp");
+    assert.equal(retried.getAttribute("src"), "/covers/editorial-news-480.webp");
     assert.match(retried.getAttribute("srcset") ?? "", /editorial-news-480\.webp 480w$/);
 
     // Second failure: request the original illustration without srcset.
@@ -84,13 +84,13 @@ test("responsive cover thumbnails retry once, then fall back to the full image a
     assert.equal(full.getAttribute("src"), "/covers/editorial-news.webp");
     assert.equal(full.hasAttribute("srcset"), false);
     assert.equal(full.hasAttribute("sizes"), false);
-    assert.equal(document.querySelector(".book-cover__plate--fallback"), null);
+    assert.equal(document.querySelector(".book-cover--fallback"), null);
 
-    // Final failure: keep the local vector art inside the paper plate.
+    // Final failure: keep the local vector art inside the fallback cover.
     await act(async () => { full.dispatchEvent(new window.Event("error")); });
     assert.equal(document.querySelector(".book-cover__img"), null);
     assert.ok(document.querySelector(".book-cover__art"));
-    assert.ok(document.querySelector(".book-cover__plate--fallback"));
+    assert.ok(document.querySelector(".book-cover--fallback"));
   });
 });
 
@@ -110,6 +110,6 @@ test("an unregistered cover source skips thumbnails and falls back to local art 
     await act(async () => { image.dispatchEvent(new window.Event("error")); });
     assert.equal(document.querySelector(".book-cover__img"), null);
     assert.ok(document.querySelector(".book-cover__art"));
-    assert.ok(document.querySelector(".book-cover__plate--fallback"));
+    assert.ok(document.querySelector(".book-cover--fallback"));
   });
 });

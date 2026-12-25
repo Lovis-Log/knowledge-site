@@ -1,4 +1,4 @@
-import type { Book, CategoryGroup, Chapter, LibrarySection } from "@/content/types";
+import type { Book, CategoryGroup, Chapter, CourseRelation, GraphNodeConfig, LibrarySection } from "@/content/types";
 import { cache } from "react";
 import { loadBooks, readTaxonomy, type TaxonomyCategory } from "@/lib/notes";
 
@@ -98,4 +98,12 @@ export function getLibrarySections(sortedBooks = getAllBooks()): LibrarySection[
       preview: [...featured, ...sectionBooks.filter((book) => !featuredSlugs.has(book.slug))].slice(0, 4),
     };
   });
+}
+
+export function getCourseRelations(): CourseRelation[] {
+  return readTaxonomy().relations;
+}
+
+export function getGraphNodes(): GraphNodeConfig[] {
+  return readTaxonomy().graphNodes;
 }

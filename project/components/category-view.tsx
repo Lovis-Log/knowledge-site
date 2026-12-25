@@ -10,14 +10,7 @@ import { BookSpreadProvider } from "@/components/book-spread-dialog";
 import { LibraryNav } from "@/components/library-nav";
 import { useContent } from "@/content/client";
 import type { Book } from "@/content/types";
-
-function chunkBooks(books: Book[], size: number): Book[][] {
-  const rows: Book[][] = [];
-  for (let i = 0; i < books.length; i += size) {
-    rows.push(books.slice(i, i + size));
-  }
-  return rows;
-}
+import { chunkBooksFirstFourThenFive } from "@/lib/knowledge-graph";
 
 export default function CategoryView({ category }: { category: string }) {
   const { sections, taxonomyEnglish } = useContent();
@@ -25,20 +18,26 @@ export default function CategoryView({ category }: { category: string }) {
   useEffect(() => (section ? warmBookCovers(section.books) : undefined), [section]);
   if (!section) notFound();
 
-  const renderShelfRows = (books: Book[], priorityFirstRow: boolean) =>
-    chunkBooks(books, 4).map((row, rowIndex) => (
-      <div key={row[0]?.slug ?? rowIndex} className="library__grid category-shelf-row">
-        {row.map((book, colIndex) => (
-          <BookCard
-            key={book.slug}
-            book={book}
-            index={rowIndex * 4 + colIndex}
-            priority={priorityFirstRow && rowIndex === 0}
-            eager={priorityFirstRow && rowIndex <= 1}
-          />
-        ))}
-      </div>
-    ));
+  const renderShelfRows = (books: Book[], priorityFirstRow: boolean) => (
+    <div className="shelf-rows-stack">
+      {chunkBooksFirstFourThenFive(books).map((row, rowIndex) => (
+        <div
+          key={row[0]?.slug ?? rowIndex}
+          className={`shelf-rail ${rowIndex === 0 ? "shelf-rail--first" : "shelf-rail--rest"}`}
+        >
+          {row.map((book, colIndex) => (
+            <BookCard
+              key={book.slug}
+              book={book}
+              index={rowIndex === 0 ? colIndex : 4 + (rowIndex - 1) * 5 + colIndex}
+              priority={priorityFirstRow && rowIndex === 0}
+              eager={priorityFirstRow && rowIndex <= 1}
+            />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
 
   return (
     <BookSpreadProvider>

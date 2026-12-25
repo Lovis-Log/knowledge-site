@@ -1,4 +1,4 @@
-import { getAllBooks, getLibrarySections } from "./index";
+import { getAllBooks, getCourseRelations, getGraphNodes, getLibrarySections } from "./index";
 import type { Catalog, Chapter } from "./types";
 import { packCatalog } from "./catalog-storage";
 import { bookEnglish, taxonomyEnglish } from "@/lib/content-translations";
@@ -49,6 +49,8 @@ export function getPageCatalog({
         books: pickBooks(group.books),
       })),
     })),
+    relations: book ? [] : getCourseRelations(),
+    graphNodes: book ? [] : getGraphNodes(),
     taxonomyEnglish,
     bookEnglish: Object.fromEntries(
       books.flatMap(({ slug }) => bookEnglish[slug] ? [[slug, bookEnglish[slug]]] : []),

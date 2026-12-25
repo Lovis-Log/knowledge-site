@@ -19,6 +19,9 @@ import {
 
 const hooks = registerHooks({
   load(url, context, next) {
+    if (/\.css(?:\?|$)/.test(url)) {
+      return { format: "module", shortCircuit: true, source: "export default {};" };
+    }
     if (/[\\/]node_modules[\\/]next[\\/]navigation\.js$/.test(url)) {
       return {
         format: "module", shortCircuit: true,

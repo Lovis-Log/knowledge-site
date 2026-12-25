@@ -1,0 +1,473 @@
+/* ============================================================================
+   Knowledge Graph (Module 5.2 + Section 5.4)
+   Dual-band math + CS/AI topology + standalone "Other" band, obstacle-avoiding
+   cubic Bezier curves, and first-frame rAF pulse animation.
+   ============================================================================ */
+
+.atlas-shell {
+  --chart: #faf7f1;
+  --type: #18253d;
+  --muted-ink: #5a6475;
+  --grid: rgba(125, 90, 30, 0.105);
+  --atlas-rule: #d5ccbc;
+  --c-math: #385a98;
+  --c-cs: #267b70;
+  --c-ai: #b26128;
+  --c-other: #7d6c56;
+  --c-prior: #24789c;
+  --c-next: #b4771f;
+  --c-comp: #c58f36;
+  --c-bridge: #7e66a8;
+
+  border-radius: 14px;
+  border: 1px solid var(--atlas-rule);
+  background: var(--chart);
+  color: var(--type);
+  overflow: hidden;
+  transition: background-color 0.28s var(--ease), color 0.28s var(--ease), border-color 0.28s var(--ease);
+}
+
+html[data-theme="dark"] .atlas-shell,
+.atlas-shell.is-night {
+  --chart: #0f1727;
+  --type: #f5f2e9;
+  --muted-ink: #a9bbd4;
+  --grid: rgba(154, 188, 236, 0.115);
+  --atlas-rule: #2a3952;
+  --c-math: #8fb8f0;
+  --c-cs: #78d2bf;
+  --c-ai: #f0b67a;
+  --c-other: #c5b69f;
+  --c-prior: #7fd4f7;
+  --c-next: #f5c36c;
+  --c-comp: #ecc376;
+  --c-bridge: #bda4eb;
+}
+
+.atlas-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--atlas-rule);
+}
+
+.atlas-domain-filters,
+.atlas-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.atlas-btn {
+  appearance: none;
+  border: 1px solid var(--atlas-rule);
+  background: transparent;
+  color: var(--muted-ink);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.79rem;
+  font-family: var(--sans);
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+
+.atlas-btn:hover:not(:disabled),
+.atlas-btn:focus-visible:not(:disabled) {
+  color: var(--type);
+  border-color: var(--c-comp);
+}
+
+.atlas-btn[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--c-comp) 16%, transparent);
+  border-color: var(--c-comp);
+  color: var(--type);
+  font-weight: 600;
+}
+
+.atlas-btn:disabled {
+  opacity: 0.62;
+}
+
+.atlas-stages {
+  display: grid;
+  grid-template-columns: 31fr 36fr 33fr;
+  padding: 13px 0 4px;
+}
+
+.atlas-stages--single {
+  grid-template-columns: 1fr;
+}
+
+.atlas-stage-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 22px;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--muted-ink);
+  white-space: nowrap;
+}
+
+.atlas-stage-label::before,
+.atlas-stage-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--atlas-rule);
+}
+
+.atlas-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--atlas-rule) transparent;
+}
+
+.atlas-canvas {
+  position: relative;
+  min-width: 960px;
+  user-select: none;
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(31% - 0.5px),
+      var(--grid) 31%,
+      transparent calc(31% + 1px),
+      transparent calc(67% - 0.5px),
+      var(--grid) 67%,
+      transparent calc(67% + 1px)
+    ),
+    radial-gradient(circle, var(--grid) 0.9px, transparent 1px) center / 24px 24px;
+}
+
+.atlas-canvas--plain {
+  background: radial-gradient(circle, var(--grid) 0.9px, transparent 1px) center / 24px 24px;
+}
+
+.atlas-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.atlas-graticule {
+  stroke: var(--grid);
+  stroke-width: 1px;
+  fill: none;
+}
+
+.atlas-band-divider {
+  stroke: var(--atlas-rule);
+  stroke-width: 1px;
+  stroke-dasharray: 5 6;
+  opacity: 0.68;
+}
+
+.atlas-band-tag {
+  position: absolute;
+  left: 18px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-ink);
+  opacity: 0.78;
+  pointer-events: none;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--atlas-rule);
+  background: color-mix(in srgb, var(--chart) 88%, transparent);
+}
+
+.atlas-stardust circle {
+  fill: var(--muted-ink);
+  opacity: 0.28;
+}
+
+html[data-theme="dark"] .atlas-stardust circle,
+.atlas-shell.is-night .atlas-stardust circle {
+  opacity: 0.58;
+}
+
+.atlas-stardust path {
+  fill: var(--c-comp);
+  opacity: 0.62;
+}
+
+.atlas-route {
+  opacity: 0.5;
+  transition: opacity 0.22s var(--ease);
+}
+
+.atlas-route path {
+  fill: none;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.atlas-route.is-companion path {
+  stroke-dasharray: 5 4;
+}
+
+.atlas-route.is-bridge path {
+  stroke-dasharray: 2.5 5;
+  opacity: 0.72;
+}
+
+.atlas-route.is-distant {
+  opacity: 0.2;
+}
+
+.atlas-route.is-dim {
+  opacity: 0.08;
+}
+
+.atlas-route.is-prior,
+.atlas-route.is-next,
+.atlas-route.is-comp-hi,
+.atlas-route.is-bridge-hi {
+  opacity: 1;
+}
+
+.atlas-route.is-prior path {
+  stroke: var(--c-prior);
+  stroke-width: 2.3px;
+}
+
+.atlas-route.is-next path {
+  stroke: var(--c-next);
+  stroke-width: 2.3px;
+}
+
+.atlas-route.is-comp-hi path {
+  stroke: var(--c-comp);
+  stroke-width: 2.3px;
+}
+
+.atlas-route.is-bridge-hi path {
+  stroke: var(--c-bridge);
+  stroke-width: 2.2px;
+}
+
+.atlas-pulse {
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.course-orb {
+  --size: 54px;
+  --tone: var(--c-math);
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.22s var(--ease);
+  color: var(--type);
+  outline-offset: 6px;
+}
+
+.course-orb.is-hub {
+  --size: 62px;
+}
+
+.course-orb.track-cs {
+  --tone: var(--c-cs);
+}
+
+.course-orb.track-ai {
+  --tone: var(--c-ai);
+}
+
+.course-orb.track-other {
+  --tone: var(--c-other);
+}
+
+.course-orb.is-dim {
+  opacity: 0.24;
+}
+
+.course-orb.is-active,
+.course-orb.is-match,
+.course-orb:focus-visible {
+  z-index: 5;
+}
+
+.course-orb.is-prior {
+  --tone: var(--c-prior);
+  z-index: 4;
+}
+
+.course-orb.is-next {
+  --tone: var(--c-next);
+  z-index: 4;
+}
+
+.course-orb.is-comp {
+  --tone: var(--c-comp);
+  z-index: 4;
+}
+
+.course-orb.is-bridge {
+  --tone: var(--c-bridge);
+  z-index: 4;
+}
+
+.orb-planet {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid color-mix(in srgb, var(--tone) 64%, var(--atlas-rule));
+  background: var(--cover-plate, #26282a);
+  box-shadow:
+    0 4px 14px rgba(10, 16, 28, 0.28),
+    0 0 0 3.5px var(--chart);
+  transition: transform 0.26s var(--ease), box-shadow 0.26s var(--ease);
+}
+
+.orb-planet > .book-cover {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 0;
+  box-shadow: none;
+}
+
+.orb-planet > .book-cover::before,
+.orb-planet > .book-cover::after {
+  display: none;
+}
+
+.orb-planet .book-cover__img {
+  transform: scale(1.06);
+}
+
+.orb-planet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 10px rgba(12, 18, 30, 0.25);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.orb-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid var(--tone);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s var(--ease), transform 0.26s var(--ease);
+}
+
+.course-orb.is-hub .orb-ring {
+  opacity: 0.56;
+}
+
+.course-orb:is(.is-active, .is-match) .orb-planet {
+  transform: scale(1.1);
+  box-shadow:
+    0 0 0 4px var(--chart),
+    0 0 0 9px color-mix(in srgb, var(--tone) 24%, transparent);
+}
+
+.course-orb:is(.is-active, .is-match, .is-prior, .is-next, .is-comp, .is-bridge) .orb-ring {
+  opacity: 1;
+  border-width: 1.8px;
+  transform: scale(1.06);
+}
+
+.orb-label {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--chart) 94%, transparent);
+  border: 1px solid color-mix(in srgb, var(--atlas-rule) 55%, transparent);
+  font-family: var(--serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--type);
+  line-height: 1.35;
+}
+
+.course-orb:is(.is-active, .is-match, .is-prior, .is-next, .is-comp, .is-bridge) .orb-label {
+  color: var(--tone);
+  border-color: color-mix(in srgb, var(--tone) 55%, transparent);
+}
+
+.atlas-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--atlas-rule);
+  font-size: 0.78rem;
+  color: var(--muted-ink);
+}
+
+.atlas-legend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.atlas-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.atlas-legend i {
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.atlas-hint {
+  color: var(--muted-ink);
+}
+
+@media (max-width: 767px) {
+  .atlas-topbar,
+  .atlas-foot {
+    padding: 10px 14px;
+  }
+
+  .atlas-stage-label {
+    padding: 2px 12px;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-shell,
+  .atlas-route,
+  .course-orb,
+  .orb-planet,
+  .orb-ring {
+    transition: none !important;
+  }
+}

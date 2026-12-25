@@ -1072,9 +1072,21 @@ body:has(.account-settings[data-bind-only]) .site-header .site-nav {
 
 .book-cover--bleed {
   padding: 0;
-  background: var(--cover-plate, #f3ebdc);
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--cover-bg, #3c4d66) 28%, var(--cover-plate, #f3ebdc)),
+    var(--cover-plate, #f3ebdc)
+  );
   border: 1px solid rgba(43, 35, 24, 0.18);
   border-radius: 3px 6px 6px 3px;
+}
+
+html[data-theme="dark"] .book-cover--bleed {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--cover-bg, #3c4d66) 36%, #202225),
+    #1c1d20
+  );
 }
 
 .book-cover--bleed::before {
@@ -1117,9 +1129,9 @@ body:has(.account-settings[data-bind-only]) .site-header .site-nav {
   background:
     linear-gradient(
       110deg,
-      color-mix(in srgb, var(--cover-plate, #f3ebdc) 94%, var(--ink) 6%) 22%,
-      color-mix(in srgb, var(--cover-plate, #f3ebdc) 84%, #fff 16%) 48%,
-      color-mix(in srgb, var(--cover-plate, #f3ebdc) 94%, var(--ink) 6%) 74%
+      color-mix(in srgb, var(--cover-bg, #3c4d66) 24%, var(--cover-plate, #f3ebdc)) 22%,
+      color-mix(in srgb, var(--cover-bg, #3c4d66) 14%, #fff) 48%,
+      color-mix(in srgb, var(--cover-bg, #3c4d66) 24%, var(--cover-plate, #f3ebdc)) 74%
     );
   background-size: 220% 100%;
   animation: book-cover-sheen 1.45s ease-in-out infinite;
@@ -1129,9 +1141,9 @@ html[data-theme="dark"] .book-cover--loading {
   background:
     linear-gradient(
       110deg,
-      #1f2023 22%,
-      #2b2d31 48%,
-      #1f2023 74%
+      color-mix(in srgb, var(--cover-bg, #3c4d66) 34%, #1f2023) 22%,
+      color-mix(in srgb, var(--cover-bg, #3c4d66) 44%, #2b2d31) 48%,
+      color-mix(in srgb, var(--cover-bg, #3c4d66) 34%, #1f2023) 74%
     );
   background-size: 220% 100%;
 }
@@ -1451,11 +1463,6 @@ html[data-theme="dark"] .book-cover--loading {
   margin: 0;
   font-size: 0.74rem;
   color: var(--faint);
-}
-
-/* 桌面书架每组只预览四本；第五本起留给小屏横滑 */
-.library-preview .book-shelf > .book-card:nth-child(n + 5) {
-  display: none;
 }
 
 @media (hover: hover) {

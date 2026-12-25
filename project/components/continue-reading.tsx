@@ -123,12 +123,24 @@ export function ContinueReading() {
         </h2>
         <button
           type="button"
-          className="lm-pill-btn"
+          className="recents-more-link"
           onClick={() => setHistoryOpen(true)}
           {...uiLabel("查看全部阅读记录", "View all reading history")}
         >
           <UiText zh="全部记录" en="All history" />
-          <span aria-hidden="true">→</span>
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 6 6 6-6 6" />
+          </svg>
         </button>
       </div>
 
@@ -145,7 +157,7 @@ export function ContinueReading() {
               <div className="recent-cover-wrap">
                 <span className="book3d" data-book={book.slug}>
                   <span className="book3d-cover">
-                    <BookCover book={book} size="sm" />
+                    <BookCover book={book} size="sm" priority />
                   </span>
                 </span>
               </div>

@@ -100,9 +100,33 @@ export interface LibrarySection extends TaxonomySection {
   preview: Book[];
 }
 
+export type CourseRelationKind = "prereq" | "companion" | "extends" | "bridge";
+
+export interface CourseRelation {
+  from: string;
+  to: string;
+  kind: CourseRelationKind;
+}
+
+export type BookDiscipline = "math" | "cs" | "ai" | "other";
+export type GraphDomain = "all" | "math" | "csai" | "other";
+export type GraphTrack = "math" | "cs" | "ai" | "other";
+
+export interface GraphNodeConfig {
+  slug: string;
+  discipline: BookDiscipline;
+  domain: "math" | "csai" | "other";
+  track: GraphTrack;
+  hub: boolean;
+  shortLabel?: { zh: string; en: string };
+  pos: Partial<Record<GraphDomain, [number, number]>>;
+}
+
 export interface Catalog {
   books: Book[];
   sections: LibrarySection[];
+  relations?: CourseRelation[];
+  graphNodes?: GraphNodeConfig[];
   taxonomyEnglish: Record<string, { name: string; description: string }>;
   bookEnglish: Record<string, { description: string; longDescription: string }>;
 }
