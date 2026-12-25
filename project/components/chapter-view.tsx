@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { supportsStudyBlocks } from "@/lib/study-blocks";
 import { CardFavorites } from "./card-favorites";
+import { openAncestorFolds } from "@/lib/campus-folds";
 import { UiText } from "@/components/ui-text";
 import { notFound } from "next/navigation";
 import { ChapterPager } from "@/components/chapter-pager";
@@ -86,6 +87,7 @@ export default function ChapterView({
     if (window.location.hash !== hash) {
       history.pushState(history.state, "", hash);
     }
+    openAncestorFolds(target);
     smartScrollToElement(target);
   }
 
@@ -264,7 +266,7 @@ export default function ChapterView({
             </div>
           )}
         </div>
-        {campusInteractive && <CardFavorites root={article} key={"cards/" + book.slug + "/" + chapter.slug + "/" + (account ?? "")}
+        {campusInteractive && <CardFavorites root={article} key={"cards/" + book.slug + "/" + chapter.slug}
           book={book.slug} chapter={chapter.slug} />}
         <ReadingHighlights key={book.slug + "/" + chapter.slug + "/" + (account ?? "")} root={article}
           annotationSlot={annotationSlot} railAnnotationSlot={railAnnotationSlot} book={book.slug} chapter={chapter.slug}

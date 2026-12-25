@@ -289,6 +289,26 @@ test("folding & cards preserve exact highlight and annotation text offsets acros
   }
 });
 
+test("examples keep their prompt while later topics and takeaway cards stay outside solutions", () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const markdown = [
+      "### 例 4.26", "**题目。**", "求函数值。", "**解析。** 代入。",
+      "**重载的约束**", "正文。", "**解析。** 另一解。", "**3. 作用域**",
+      "### 证明", "计算得证。", "> **关键结论** 独立结论。",
+    ].join("\n\n");
+    const article = win.document.createElement("div");
+    article.innerHTML = renderToStaticMarkup(React.createElement(Markdown,
+      { markdown, lang: "zh", campusInteractive: true }));
+    assert.match(article.querySelector(".math-item-card")?.textContent ?? "", /求函数值/);
+    const folds = article.querySelectorAll(".fold-proof");
+    assert.equal(folds.length, 3);
+    for (const fold of folds) assert.doesNotMatch(fold.textContent, /重载的约束|作用域|独立结论/);
+  } finally {
+    cleanup();
+  }
+});
+
 test("ReadingLayout toggles all folds, supports Ctrl+F / external data-open / keyboard tabindex, and falls back when no folds exist", async () => {
   const { win, cleanup } = setupDom();
   const container = win.document.createElement("div");

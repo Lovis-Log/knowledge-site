@@ -199,7 +199,7 @@ function isContinuationBold(label: string): boolean {
   const value = label.trim();
   if (CONTINUATION_BOLD.test(value)) return true;
   // Sub-case headers like `1.` or `(1)` or `a = 0` or `当 ... 时`
-  if (/^\d+\s*[.．、)]/.test(value)) return true;
+  if (/^\d+\s*[.．、)]$/.test(value)) return true;
   return false;
 }
 
@@ -208,6 +208,7 @@ function isStandaloneTopicBold(p: HtmlElement): boolean {
   if (!info) return false;
   if (HARD_STOP_BOLD.test(info.label)) return true;
   if (isContinuationBold(info.label)) return false;
+  if (!info.hasRest || /^\d+\s*[.．、]\s*\S/.test(info.label)) return true;
   // Bold inline section lead ending with sentence punctuation or colon (e.g. **无穷大量的四则运算。**, **应用一：重证例 5。**)
   if (/[。：:]$/.test(info.label) && info.label.length >= 4) return true;
   return false;
@@ -334,14 +335,8 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
           const nextDepth = headingDepth(next);
           if (nextDepth !== undefined && nextDepth <= depth) break;
           if (next.tagName === "hr") break;
-          if (next.tagName === "blockquote") {
-            const { label } = blockquoteLeadLabel(next);
-            if (/^题目\s*[：:]?$/.test(label)) break;
-          }
-          if (next.tagName === "p") {
-            const info = leadingStrongInfo(next);
-            if (info && HARD_STOP_BOLD.test(info.label)) break;
-          }
+          if (next.tagName === "blockquote") break;
+          if (next.tagName === "p" && isStandaloneTopicBold(next)) break;
         }
         group.push(next);
         j += 1;
@@ -551,7 +546,8 @@ function groupCards(nodes: RootContent[]): RootContent[] {
         const nextStrong = leadingStrongInfo(next);
         if (nextStrong) {
           // Stop on any new card, definition, problem, or unrelated section header.
-          if (campusCardStarter(nextStrong.label) || isStandaloneTopicBold(next)) break;
+          const prompt = isHeadingCard && !statementBlocks && /^题目[。．：:]?$/.test(nextStrong.label);
+          if (!prompt && (campusCardStarter(nextStrong.label) || isStandaloneTopicBold(next))) break;
         }
         // Keep statement diagrams + captions if they appear inside the problem prompt before its fold,
         // but don't swallow trailing lecture commentary after a theorem/example without a fold.

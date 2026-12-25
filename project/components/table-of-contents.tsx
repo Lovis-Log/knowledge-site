@@ -1,5 +1,6 @@
 "use client";
 
+import { openAncestorFolds } from "@/lib/campus-folds";
 import { UiText } from "@/components/ui-text";
 import { uiLabel } from "@/lib/ui-language";
 import { isReadingJumping, READING_JUMP_DONE_EVENT, smartScrollToElement } from "@/lib/reading-scroll";
@@ -70,6 +71,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
       if (!target || !headings.includes(target)) return;
       lockedId.current = id;
       setActiveId(id);
+      openAncestorFolds(target);
       smartScrollToElement(target, {
         onDone(cancelled) {
           if (lockedId.current === id) lockedId.current = null;
@@ -117,6 +119,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
     }
     lockedId.current = id;
     setActiveId(id);
+    openAncestorFolds(target);
     smartScrollToElement(target, {
       onDone(cancelled) {
         if (lockedId.current === id) lockedId.current = null;

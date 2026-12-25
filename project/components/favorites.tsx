@@ -167,11 +167,15 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
       setBookFilter("all");
       retry((value) => value + 1);
     };
+    let cardRequest = 0;
+    let receivedRefresh = false;
     const refreshCardsOnly = () => {
+      const current = ++cardRequest;
       if (!active) return;
       void fetchFavoriteCards()
         .then((result) => {
-          if (!active) return;
+          if (!active || current !== cardRequest || writing.current) return;
+          receivedRefresh = true;
           setAccount(result.account);
           setCards(result.items);
         })
@@ -189,8 +193,10 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
       .then(([favResult, cardResult]) => {
         if (!active) return;
         setItems(favResult.items);
-        setCards(cardResult.items);
-        setAccount(cardResult.account);
+        if (!receivedRefresh) {
+          setCards(cardResult.items);
+          setAccount(cardResult.account);
+        }
         setError(null);
         setAuthExpired(false);
       })

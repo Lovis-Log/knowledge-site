@@ -3,6 +3,7 @@
   scroll-margin-top: calc(var(--header-h, 64px) + 24px);
 }
 
+.positionedCard:has(> .floatingHost),
 .keyCard {
   position: relative;
   padding-right: 46px !important;

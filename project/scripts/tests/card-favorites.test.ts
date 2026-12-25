@@ -18,6 +18,7 @@ import {
   applyPendingCardOps,
   clearLocalCardCache,
   enqueuePendingCardOp,
+  fetchFavoriteCards,
   optimisticCardItem,
   readLocalCardCache,
   readPendingCardOps,
@@ -226,6 +227,32 @@ test("expandFoldProofAncestors expands collapsed outer and inner folds without c
     assert.equal(expandFoldProofAncestors(target), false);
     assert.deepEqual(clicked, ["middle-closed", "inner-closed"]);
   });
+});
+
+test("card fallback checks the current account and fails closed when offline", async () => {
+  const previous = globalThis.fetch;
+  const oldWindow = globalThis.window;
+  const win = new Window();
+  Object.assign(globalThis, { window: win });
+  try {
+    win.sessionStorage.setItem("shufang:favorite-cards-session-account", "alice");
+    writeLocalCardCache("alice", [optimisticCardItem({
+      book: "campus-mathematical-analysis", chapter: "04-sequences",
+      cardKey: "card-ex-1", cardKind: "example", cardTitle: "Private", excerpt: "Private",
+    }, 1000)]);
+    globalThis.fetch = async path => path === "/api/auth/me"
+      ? Response.json({ user: { id: "bob" } })
+      : Response.json({}, { status: 503 });
+    const result = await fetchFavoriteCards();
+    assert.equal(result.account, "bob");
+    assert.deepEqual(result.items, []);
+    globalThis.fetch = async () => { throw new Error("offline"); };
+    await assert.rejects(fetchFavoriteCards(), /offline/);
+  } finally {
+    globalThis.fetch = previous;
+    Object.assign(globalThis, { window: oldWindow });
+    await win.happyDOM.close();
+  }
 });
 
 test("local card cache and pending offline queue isolate accounts and apply optimistic merges", () => {

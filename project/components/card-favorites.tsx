@@ -99,6 +99,7 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
   const [reloadTick, setReloadTick] = useState(0);
 
   const accountRef = useRef<string | null>(null);
+  const writeRevision = useRef(0);
   const savedKeysRef = useRef<Set<string>>(savedKeys);
   savedKeysRef.current = savedKeys;
 
@@ -110,6 +111,8 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
   const pendingHashRef = useRef<string>("");
   const handledHashRef = useRef<string>("");
   const toastTimerRef = useRef<number>(0);
+  const jumpTimer = useRef(0);
+  const jumpFrame = useRef(0);
   const flashTimerRef = useRef<number>(0);
   const missingTimerRef = useRef<number>(0);
 
@@ -142,6 +145,8 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
       pendingHashRef.current = "";
       window.clearTimeout(missingTimerRef.current);
 
+      cancelAnimationFrame(jumpFrame.current);
+      window.clearTimeout(jumpTimer.current);
       const expanded = expandFoldProofAncestors(card.element, template);
       const scrollNow = () => {
         if (!card.element.isConnected) return;
@@ -150,15 +155,15 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
       };
 
       if (expanded) {
-        requestAnimationFrame(() => {
+        jumpFrame.current = requestAnimationFrame(() => {
           scrollNow();
           // Recalibrate once CSS grid-template-rows reveal settles.
-          window.setTimeout(() => {
+          jumpTimer.current = window.setTimeout(() => {
             if (card.element.isConnected) smartScrollToElement(card.element);
-          }, 240);
+          }, 320);
         });
       } else {
-        requestAnimationFrame(scrollNow);
+        jumpFrame.current = requestAnimationFrame(scrollNow);
       }
     },
     [flashCard, template],
@@ -175,18 +180,28 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
     setAuthExpired(false);
     setAuthErrorMessage(undefined);
 
+    let requestId = 0;
     const load = () => {
+      const current = ++requestId;
+      const revision = writeRevision.current;
       void fetchFavoriteCards({ book, chapter })
         .then(({ account, items }) => {
-          if (!active) return;
+          if (!active || current !== requestId || revision !== writeRevision.current) return;
           accountRef.current = account;
-          setSavedKeys(new Set(items.map((item: FavoriteCardItem) => item.cardKey)));
+          setSavedKeys(previous => {
+            const keys = new Set(items.map((item: FavoriteCardItem) => item.cardKey));
+            for (const key of inFlightRef.current) {
+              if (previous.has(key)) keys.add(key);
+              else keys.delete(key);
+            }
+            return keys;
+          });
           setLoaded(true);
           setAuthExpired(false);
           setAuthErrorMessage(undefined);
         })
         .catch((caught: unknown) => {
-          if (!active) return;
+          if (!active || current !== requestId) return;
           if (isAuthError(caught)) {
             accountRef.current = null;
             setSavedKeys(new Set());
@@ -225,6 +240,7 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
       },
       () => {
         if (!active) return;
+        ++requestId;
         accountRef.current = null;
         setSavedKeys(new Set());
         setReloadTick((v) => v + 1);
@@ -234,6 +250,7 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
 
     return () => {
       active = false;
+      accountRef.current = null;
       unsubscribe();
       window.removeEventListener("online", handleOnline);
     };
@@ -404,6 +421,8 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
     return () => {
       disposed = true;
       cancelAnimationFrame(rafId);
+      cancelAnimationFrame(jumpFrame.current);
+      window.clearTimeout(jumpTimer.current);
       window.clearTimeout(missingTimerRef.current);
       window.clearTimeout(flashTimerRef.current);
       articleObserver?.disconnect();
@@ -432,6 +451,7 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
       }
 
       const currentlySaved = savedKeysRef.current.has(card.key);
+      writeRevision.current++;
       const nextSaved = !currentlySaved;
 
       // Optimistically update star immediately.
@@ -447,7 +467,7 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
       inFlightRef.current.add(card.key);
 
       try {
-        while (desiredStateRef.current.has(card.key)) {
+        while (accountRef.current === account && desiredStateRef.current.has(card.key)) {
           const targetSaved = desiredStateRef.current.get(card.key)!;
           desiredStateRef.current.delete(card.key);
 
@@ -489,6 +509,7 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
               }
             }
           } catch (caught: unknown) {
+            if (accountRef.current !== account) return;
             const failure = classifyCardFavoriteError(caught);
             // Roll back optimistic state on rejection.
             desiredStateRef.current.delete(card.key);
@@ -521,7 +542,10 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
           }
         }
       } finally {
-        inFlightRef.current.delete(card.key);
+        if (accountRef.current === account) {
+          writeRevision.current++;
+          inFlightRef.current.delete(card.key);
+        }
       }
     },
     [authExpired, book, chapter, showToast, template],

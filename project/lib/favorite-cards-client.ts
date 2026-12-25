@@ -14,7 +14,7 @@ export const FAVORITE_CARDS_CHANGED_EVENT = "lovismind:favorite-cards-changed";
 
 const CACHE_PREFIX = "shufang:favorite-cards:v1:";
 const PENDING_PREFIX = "shufang:favorite-cards-pending:v1:";
-const SESSION_ACCOUNT_KEY = "shufang:favorite-cards-session-account";
+const sender = typeof window === "undefined" ? "" : crypto.randomUUID();
 
 export type PendingCardOp =
   | { action: "put"; payload: FavoriteCardPayload; queuedAt: number }
@@ -34,26 +34,6 @@ export function classifyCardFavoriteError(error: unknown): FavoriteCardFailureKi
 
 export function cardCompositeKey(book: string, chapter: string, cardKey: string): string {
   return `${book}\u0000${chapter}\u0000${cardKey}`;
-}
-
-export function rememberSessionAccount(account: string | null) {
-  try {
-    if (typeof window === "undefined") return;
-    if (account) window.sessionStorage.setItem(SESSION_ACCOUNT_KEY, account);
-    else window.sessionStorage.removeItem(SESSION_ACCOUNT_KEY);
-  } catch {
-    /* Session storage is optional. */
-  }
-}
-
-export function readSessionAccount(): string | null {
-  try {
-    if (typeof window === "undefined") return null;
-    const value = window.sessionStorage.getItem(SESSION_ACCOUNT_KEY);
-    return value && value.trim() ? value : null;
-  } catch {
-    return null;
-  }
 }
 
 function isStoredItem(value: unknown): value is FavoriteCardItem {
@@ -236,11 +216,11 @@ export function applyPendingCardOps(
 
 export function notifyFavoriteCardsChanged() {
   if (typeof window === "undefined") return;
-  window.dispatchEvent(new Event(FAVORITE_CARDS_CHANGED_EVENT));
+
   try {
     if (typeof BroadcastChannel === "function") {
       const channel = new BroadcastChannel(FAVORITE_CARDS_CHANGED_EVENT);
-      channel.postMessage(null);
+      channel.postMessage(sender);
       channel.close();
     }
   } catch {
@@ -252,7 +232,7 @@ export function subscribeFavoriteCardsSync(onChange: () => void, onAccountChange
   if (typeof window === "undefined") return () => {};
   const handleStorage = (event: StorageEvent) => {
     if (event.key === accountSessionChange) onAccountChange();
-    else if (event.key?.startsWith(CACHE_PREFIX) || event.key?.startsWith(PENDING_PREFIX)) onChange();
+    else if (event.key?.startsWith(PENDING_PREFIX)) onChange();
   };
   const handlePageshow = (event: PageTransitionEvent) => {
     if (event.persisted) onAccountChange();
@@ -263,10 +243,11 @@ export function subscribeFavoriteCardsSync(onChange: () => void, onAccountChange
     typeof BroadcastChannel === "function" ? new BroadcastChannel(FAVORITE_CARDS_CHANGED_EVENT) : undefined;
 
   sessionChannel?.addEventListener("message", onAccountChange);
-  cardsChannel?.addEventListener("message", onChange);
+  cardsChannel?.addEventListener("message", event => {
+    if (event.data !== sender) onChange();
+  });
   window.addEventListener("storage", handleStorage);
   window.addEventListener("account:updated", onAccountChange);
-  window.addEventListener(FAVORITE_CARDS_CHANGED_EVENT, onChange);
   window.addEventListener("pageshow", handlePageshow);
 
   return () => {
@@ -274,7 +255,6 @@ export function subscribeFavoriteCardsSync(onChange: () => void, onAccountChange
     cardsChannel?.close();
     window.removeEventListener("storage", handleStorage);
     window.removeEventListener("account:updated", onAccountChange);
-    window.removeEventListener(FAVORITE_CARDS_CHANGED_EVENT, onChange);
     window.removeEventListener("pageshow", handlePageshow);
   };
 }
@@ -304,7 +284,6 @@ export async function flushPendingFavoriteCards(account: string) {
     } catch (error) {
       const kind = classifyCardFavoriteError(error);
       if (kind === "auth") {
-        rememberSessionAccount(null);
         return {
           flushed,
           remaining: readPendingCardOps(account).length,
@@ -313,7 +292,6 @@ export async function flushPendingFavoriteCards(account: string) {
         };
       }
       if (kind === "account") {
-        rememberSessionAccount(null);
         return {
           flushed,
           remaining: readPendingCardOps(account).length,
@@ -359,14 +337,16 @@ export async function fetchFavoriteCards(filter?: {
   try {
     const response = await api<{ account: string; items: FavoriteCardItem[] }>(url);
     const { account } = response;
-    rememberSessionAccount(account);
 
     let items = response.items;
     const pendingBefore = readPendingCardOps(account);
     if (pendingBefore.length) {
       const flushed = await flushPendingFavoriteCards(account);
-      if (flushed.flushed > 0 && !flushed.authExpired && !flushed.accountChanged) {
+      if (flushed.authExpired) throw new ApiError(401, "UNAUTHORIZED", "Session expired");
+      if (flushed.accountChanged) throw new ApiError(409, "ACCOUNT_CHANGED", "Account changed");
+      if (flushed.flushed > 0) {
         const refreshed = await api<{ account: string; items: FavoriteCardItem[] }>(url);
+        if (refreshed.account !== account) throw new ApiError(409, "ACCOUNT_CHANGED", "Account changed");
         items = refreshed.items;
       }
     }
@@ -381,10 +361,12 @@ export async function fetchFavoriteCards(filter?: {
   } catch (error) {
     const kind = classifyCardFavoriteError(error);
     if (kind === "auth" || kind === "account") {
-      rememberSessionAccount(null);
       throw error;
     }
-    const cachedAccount = readSessionAccount();
+    // A previous session on this device cannot establish the current identity.
+    const cachedAccount = kind === "transient"
+      ? (await api<{ user: { id: string } | null }>("/api/auth/me")).user?.id
+      : undefined;
     if (kind === "transient" && cachedAccount) {
       const cached = applyPendingCardOps(
         readLocalCardCache(cachedAccount),
@@ -428,7 +410,6 @@ export async function saveFavoriteCard(
       notifyFavoriteCardsChanged();
       return { status: "queued", item };
     }
-    if (kind === "auth" || kind === "account") rememberSessionAccount(null);
     throw error;
   }
 }
@@ -459,7 +440,6 @@ export async function removeFavoriteCard(
       notifyFavoriteCardsChanged();
       return { status: "queued" };
     }
-    if (kind === "auth" || kind === "account") rememberSessionAccount(null);
     throw error;
   }
 }
