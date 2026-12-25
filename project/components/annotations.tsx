@@ -8,7 +8,7 @@ import { bookTitle } from "@/lib/book-titles";
 import { ReaderLink } from "./navigation-feedback";
 import { UiText } from "./ui-text";
 import { PageHeading } from "./page-heading";
-import { Fold, groupLibrary, LibraryGroup, type Shelf } from "./personal-library";
+import { Fold, groupLibrary, LibraryGroup, VolumeFold, type Shelf } from "./personal-library";
 import { isAuthError, SessionRecovery, toError } from "./session-recovery";
 import { RocketLoader } from "./rocket-loader";
 import { AnnotationMarkdown } from "./markdown";
@@ -237,16 +237,29 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
         {!visible.length && <p className={styles.empty}>{query.trim()
           ? <UiText zh="没有匹配的批注" en="No matching annotations" />
           : <UiText zh="还没有批注。选中正文即可添加。" en="Select text in an article to add your first annotation." />}</p>}
-        {recent ? visible.map(note) : groupLibrary(shelves, visible).map(({ slug, label, books }) =>
-          <LibraryGroup key={slug} label={label}>
-            {[...books].map(([key, { items }]) =>
-              <Fold key={key}
+        {recent ? visible.map(note) : groupLibrary(shelves, visible).map(({ slug, label, books }, groupIndex) => {
+          const groupCount = [...books.values()].reduce((sum, entry) => sum + entry.items.length, 0);
+          return <LibraryGroup key={slug} label={label} count={groupCount} defaultOpen={true} forceOpen={searching}>
+            {[...books].map(([key, { book, items }], bookIndex) => {
+              const chapterGroups = articles(items);
+              const chapterCount = chapterGroups.length;
+              return <VolumeFold
+                key={key}
+                book={book}
+                slug={key}
+                eager={groupIndex === 0 && bookIndex < 4}
                 defaultOpen={false}
                 forceOpen={searching}
                 collapseSignal={collapseSignal}
                 onOpenChange={open => reportOpen(`book:${key}`, open)}
-                heading={<>{titles.get(key) ?? key}<small>{items.length}</small></>}>
-                {articles(items).map(([chapter, notes]) =>
+                meta={
+                  <UiText
+                    zh={`${chapterCount} 篇文章 · ${items.length} 条批注`}
+                    en={`${chapterCount} ${chapterCount === 1 ? "article" : "articles"} · ${items.length} ${items.length === 1 ? "note" : "notes"}`}
+                  />
+                }
+              >
+                {chapterGroups.map(([chapter, notes]) =>
                   <Fold key={chapter} level={4}
                     defaultOpen={false}
                     forceOpen={searching}
@@ -255,10 +268,12 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
                     heading={<>
                       {notes[0].article ? <UiText {...notes[0].article} /> : chapter}<small>{notes.length}</small>
                     </>}>
-                    {notes.sort((a,b) => a.start - b.start).map(note)}
+                    {[...notes].sort((a, b) => a.start - b.start).map(note)}
                   </Fold>)}
-              </Fold>)}
-          </LibraryGroup>)}
+              </VolumeFold>;
+            })}
+          </LibraryGroup>;
+        })}
       </div>
     </>}
   </div>;

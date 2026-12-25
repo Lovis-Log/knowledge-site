@@ -117,7 +117,7 @@ export function ContinueReading() {
           const pct = Math.max(0, Math.min(100, Math.floor(entry.resume)));
           const href = `/books/${book.slug}/${chapter.slug}/`;
           return (
-            <Link key={bucket} prefetch={false} href={href} className="recent-card">
+            <Link key={bucket} prefetch={false} intentPrefetch href={href} className="recent-card">
               <div className="recent-cover-wrap">
                 <span className="book3d" data-book={book.slug}>
                   <span className="book3d-cover">

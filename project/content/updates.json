@@ -1,6 +1,25 @@
 [
   {
     "date": "2026-12-25",
+    "version": "1.19.0",
+    "features": [
+      {
+        "zh": "五门校内核心课程补全漏网的具名定理、定律、公式与性质知识卡片（如握手定理、惯性定理、动量与能量守恒定律、热力学第一定律等），并新增 4 个交互式可视化实验：二维实二次型主轴旋转、握手定理与欧拉回路交互建图、定积分黎曼和逼近、杨氏双缝干涉条纹与光强分布。",
+        "en": "Completed remaining named theorem, law, formula, and property study cards across the five core campus courses and added four new interactive visualizations: 2D quadratic form principal axes, handshaking lemma & Eulerian trail lab, Riemann sum convergence, and Young’s double-slit interference."
+      },
+      {
+        "zh": "全面升级「我的收藏」与「我的批注」：收藏页大类支持折叠、各项标注「书籍 / 文章 / 知识卡片」标签，知识卡片改用大字带框卡片并配备「前往」按钮；批注页换为与收藏页一致的 3D 书封卡片布局（书封悬停支持 3D 浮动），并修复批注原文中数学公式的排版还原。",
+        "en": "Redesigned My favorites and My annotations: favorites now feature collapsible category groups, explicit Book / Article / Card tags, larger framed knowledge cards with Go to buttons, and 3D floating cover hover; My annotations adopts the matching book-cover layout and restores proper math rendering in quoted passages."
+      },
+      {
+        "zh": "刷新首页与「关于」页的界面展示及文案，新增可视化交互与知识卡片收藏演示；同步优化全站加载与响应速度（接口合并去重、按需懒加载、单次批量查询与悬停意图预取）。",
+        "en": "Refreshed the homepage and About page copy and screenshots to showcase interactive visuals and study-card bookmarks, and improved site-wide loading speed with request deduplication, lazy-loaded dialogs, batched database reads, and intent prefetching."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-25",
     "version": "1.18.1",
     "features": [
       {

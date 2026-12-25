@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, readdir, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { getAllBooks } from "../content/index";
-import { landingScenes, landingVolumes } from "../components/landing/landing-copy";
+import { landingScenes, landingStoryCourse, landingVolumes } from "../components/landing/landing-copy";
 import { bookEnglish } from "../lib/content-translations";
 async function files(directory: string): Promise<string[]> {
   const items = await readdir(directory, { withFileTypes: true });
@@ -27,6 +27,7 @@ const publicLandingCopy = [
     [
       ...landingVolumes.flatMap((volume) => Object.values(volume.title)),
       ...landingScenes.flatMap((scene) => Object.values(scene.alt)),
+      ...Object.values(landingStoryCourse),
     ].flatMap((value) => [value, JSON.stringify(value).slice(1, -1)]),
   ),
 ].sort((a, b) => b.length - a.length);

@@ -109,7 +109,7 @@
   },
   "campus-cpp-programming/04-functions": {
     "title": "函数",
-    "hash": "8b2beed204c96640299b0df5c800244c985e989d472609d7186891b2b0ac432b"
+    "hash": "9efb1c55d46019d7f2675911da143e5d2c205e5b88b06461e558df4f2d800638"
   },
   "campus-cpp-programming/05-pointers": {
     "title": "指针",
@@ -117,7 +117,7 @@
   },
   "campus-cpp-programming/06-bitwise-operations-and-structures": {
     "title": "位运算与结构",
-    "hash": "8f13ec8a11bbbfad0ac869171dd38b5a0ece3a321c81dd5cbdb3fc12cbb8827d"
+    "hash": "fd0e7482ad4da0a33105860b76d0156ee473c749e061fddba01703d0fc17f2bf"
   },
   "campus-cpp-programming/06-oj-homework-01": {
     "title": "第一次作业（字符输出、基本运算与拆位）",
@@ -213,11 +213,11 @@
   },
   "campus-basic-physics/06-oscillations": {
     "title": "机械振动",
-    "hash": "f48492d43ccb280ec8cf5ae53aabe283a1288d8157d6a64ccbc96d6d9fbecf27"
+    "hash": "70cd02da9f65122e1c013e0bf75a65b4bda13fe2286e60a813fba904503c0f92"
   },
   "campus-basic-physics/07-mechanical-waves": {
     "title": "机械波",
-    "hash": "4f9d27f333494e6ea5596c3cee8747b51295ef8a97cdaefc1320906ca17809ed"
+    "hash": "3e1e6d74692e391f18c4549fedb5d62f3d9c27614c0d8e9f50d5ce2e55d310d4"
   },
   "campus-basic-physics/09-kinetic-theory-of-gases": {
     "title": "温度的气体分子理论",
@@ -229,7 +229,7 @@
   },
   "campus-basic-physics/22-interference": {
     "title": "光的干涉",
-    "hash": "ffad9ba4686f2321cc74e0a72871f37f51226931f43998b53e1df4f4af53b250"
+    "hash": "9aeece96c72ec21916ea86b2006bd0da41d611af08a3fc44f084695a0dca7048"
   },
   "campus-basic-physics/23-diffraction": {
     "title": "光的衍射",
@@ -305,11 +305,11 @@
   },
   "campus-discrete-mathematics/07-graph-theory": {
     "title": "图论",
-    "hash": "906a83678904d937a20c3f0e4c70c23e61d7e4fe679ebef34125c5d514ce473e"
+    "hash": "11ce4a51fa7e5aa339eb235ccb77522f19a0a0ff7707bf83d81a43d9ae4c0b30"
   },
   "campus-discrete-mathematics/08-special-graphs": {
     "title": "特殊图",
-    "hash": "07f6e0ab35f2c077d0aa049a6c926086495ce64a3c28641cb88358c1a1e91cc2"
+    "hash": "412cc1975ccb157524d4e919b8e798921ca659998e44974a8d8cb1221032ede6"
   },
   "campus-discrete-mathematics/09-trees": {
     "title": "树",
@@ -385,7 +385,7 @@
   },
   "campus-mathematical-analysis/04-sequences-and-limits": {
     "title": "数列与数列极限",
-    "hash": "b0faec0c70caf22cb0549e55d8cb2c7d08f5f1d26879cb60966f2d12e94dab96"
+    "hash": "fd44dac2509bd12e58e84033ed9fb5fea1d9047acd9bd99a4e91177a1d9e5eb2"
   },
   "campus-mathematical-analysis/05-completeness-of-real-numbers": {
     "title": "实数基本定理",
@@ -433,7 +433,7 @@
   },
   "campus-mathematical-analysis/16-taylor-theorem-with-peano-remainder": {
     "title": "带佩亚诺余项的泰勒定理",
-    "hash": "893a9c574d4334ced9933bf0206ba83d92ce706d4a5941804bafbe913a0f3083"
+    "hash": "99365e35b5daab559e48ea34f2cbd115436f63bee7fec88a0fe0c74462734506"
   },
   "campus-mathematical-analysis/17-taylor-theorem-with-lagrange-remainder": {
     "title": "带拉格朗日余项的泰勒定理",
@@ -465,7 +465,7 @@
   },
   "campus-mathematical-analysis/24-definite-integrals": {
     "title": "定积分的定义、判别和性质",
-    "hash": "82f16daa14a4d9f298638c66cb507f96f8a2d9d869a35393507d2cc164874d8a"
+    "hash": "5963e3e30312a5a2f21a1f6b7a0896012760139382a2c72ffb8eb41a196adcb7"
   },
   "campus-mathematical-analysis/25-fundamental-theorem-of-calculus": {
     "title": "定积分的计算与微积分基本定理",
@@ -725,7 +725,7 @@
   },
   "campus-linear-algebra-analytic-geometry/5-1-eigenvalues-and-eigenvectors": {
     "title": "5.1 矩阵特征值与特征向量",
-    "hash": "a7051427091a4e59bc30adcb2fd7b8ab09b5e63f53dfe0e50addcdc09278d4c0"
+    "hash": "08b056a534f1b4d2eb648f22dd8d87588c2633e57b9c1f27699d0af43160226c"
   },
   "campus-linear-algebra-analytic-geometry/5-2-similar-matrices-and-diagonalization": {
     "title": "5.2 相似矩阵及矩阵可对角化的条件",
@@ -737,7 +737,7 @@
   },
   "campus-linear-algebra-analytic-geometry/6-1-quadratic-forms-and-standard-forms": {
     "title": "6.1 二次型及其标准形",
-    "hash": "fc9a29a7b00434b42aad1ce698d195ae868c666ebcc4a95e2f845f4946218cdf"
+    "hash": "4701ff719ab77da7fc5d1175f09e643ef7253d3758b19d6473dfb16ae2707002"
   },
   "campus-linear-algebra-analytic-geometry/6-2-positive-definite-quadratic-forms": {
     "title": "6.2 正定实二次型",

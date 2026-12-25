@@ -1,9 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 
 import { hashPassword } from "../password";
+import { extractMarkdownMathFingerprints, recoverExcerptFromQuote } from "../reading-annotations";
 import type { ReadingAnnotation } from "../../lib/reading-annotation-types";
 
 const origin = "https://annotations.test";
@@ -422,6 +424,119 @@ test("active annotations are bounded per chapter and deletion frees capacity", a
       "SELECT count(*) AS n FROM reading_annotations WHERE user_id='reader' AND book=? AND chapter=? AND deleted=0",
     ).bind(book, chapter).first<{ n: number }>();
     assert.equal(active!.n, 100);
+  } finally {
+    await f.mf.dispose();
+  }
+});
+
+test("markdown math extraction matches reader fingerprints for inline, display, blockquote, and skipped code math", () => {
+  const hash = (value: string) => createHash("sha256").update(value).digest("hex");
+  const markdown = [
+    "**（5）** $\\displaystyle\\int_{0}^{+\\infty}\\dfrac{x\\ln x}{(1+x^2)^2}\\,\\mathrm dx$．",
+    "",
+    "> **补充证明**",
+    ">",
+    "> $$",
+    "> a &= b \\\\",
+    "> c &= d",
+    "> $$",
+    "",
+    "```cpp",
+    "// $not math$",
+    "```",
+    "",
+    "`$inline code$` and \\$5 and $ x^2 \\ge 0 $ end",
+  ].join("\n");
+  const map = extractMarkdownMathFingerprints(markdown);
+  const inline = "\\displaystyle\\int_{0}^{+\\infty}\\dfrac{x\\ln x}{(1+x^2)^2}\\,\\mathrm dx";
+  const display = "a &= b \\\\\nc &= d";
+  const padded = "x^2 \\ge 0";
+  assert.equal(map.get(hash(inline)), inline);
+  assert.equal(map.get(hash(display)), display);
+  assert.equal(map.get(hash(padded)), padded);
+  assert.equal(map.has(hash("not math")), false);
+  assert.equal(map.has(hash("inline code")), false);
+  assert.equal(map.has(hash("5 and ")), false);
+});
+
+test("recoverExcerptFromQuote restores TeX or falls back cleanly", () => {
+  const tex = "x^2+1";
+  const hash = createHash("sha256").update(tex).digest("hex");
+  const map = new Map([[hash, tex]]);
+  const quote = `设 \ufffc${hash}\ufffc 连续`;
+  assert.equal(recoverExcerptFromQuote("设 x2+1 连续", quote, map), "设 $x^2+1$ 连续");
+  // Existing TeX excerpts are left untouched.
+  assert.equal(recoverExcerptFromQuote("设 $x^2+1$ 连续", quote, map), "设 $x^2+1$ 连续");
+  // Unknown fingerprints fall back to the stored excerpt.
+  const unknown = `设 \ufffc${"0".repeat(64)}\ufffc 连续`;
+  assert.equal(recoverExcerptFromQuote("设 x2+1 连续", unknown, map), "设 x2+1 连续");
+  // Prose-only anchors are left untouched.
+  assert.equal(recoverExcerptFromQuote("原文摘录", "原文摘录", map), "原文摘录");
+});
+
+test("annotation library recovers TeX excerpts for existing flattened-math annotations", async () => {
+  const f = await fixture();
+  try {
+    const { version } = JSON.parse(await readFile(".backend-build/content-manifest.json", "utf8")) as {
+      version: string;
+    };
+    const inlineTex = "\\displaystyle\\int_{0}^{+\\infty}\\dfrac{x\\ln x}{(1+x^2)^2}\\,\\mathrm dx";
+    const displayTex = "Q=U_2-U_1+A";
+    const englishTex = "E=mc^2";
+    const hash = (value: string) => createHash("sha256").update(value).digest("hex");
+    const zhBody = [
+      `**（5）** $${inlineTex}$．`,
+      "",
+      "**热力学第一定律**：系统吸热等于内能增量与对外做功之和，即",
+      "",
+      "$$",
+      displayTex,
+      "$$",
+    ].join("\n");
+    const enBody = `Energy relation $${englishTex}$.`;
+    const chapterContent = {
+      versions: { zh: { title: "热力学", body: zhBody }, en: { title: "Thermodynamics", body: enBody } },
+      translation: { title: "译文", body: "无公式正文。" },
+    };
+    await f.db.batch([
+      f.db.prepare("INSERT OR IGNORE INTO content_versions(id,created_at) VALUES(?,unixepoch())").bind(version),
+      f.db.prepare("INSERT OR REPLACE INTO content_entries(version_id,key,json) VALUES(?,?,?)").bind(
+        version,
+        `chapters/${book}/${chapter}`,
+        JSON.stringify(chapterContent),
+      ),
+    ]);
+    const insert = (id: string, targetBook: string, targetChapter: string, view: string, quote: string, excerpt: string) =>
+      f.db.prepare(`
+        INSERT INTO reading_annotations(user_id,book,chapter,id,view,start,quote,prefix,suffix,anchor_format,
+          excerpt,source_version,markdown,revision,created_at,updated_at,deleted,last_operation_id)
+        VALUES('reader',?,?,?,?,?,?,?,?,1,?,'v1','note',1,1,1,0,?)
+      `).bind(targetBook, targetChapter, id, view, 0, quote, "", "", excerpt, crypto.randomUUID());
+    const inlineId = crypto.randomUUID();
+    const displayId = crypto.randomUUID();
+    const englishId = crypto.randomUUID();
+    const unresolvedId = crypto.randomUUID();
+    const completeId = crypto.randomUUID();
+    const missingContentId = crypto.randomUUID();
+    await f.db.batch([
+      insert(inlineId, book, chapter, "zh", `（5） \ufffc${hash(inlineTex)}\ufffc．`, "（5） ∫0+∞xlnx(1+x2)2dx．"),
+      insert(displayId, book, chapter, "zh", `\ufffc${hash(displayTex)}\ufffc`, "Q=U2−U1+A"),
+      insert(englishId, book, chapter, "en", `\ufffc${hash(englishTex)}\ufffc`, "E=mc2"),
+      insert(unresolvedId, book, chapter, "zh", `\ufffc${"f".repeat(64)}\ufffc`, "x2+1"),
+      insert(completeId, book, chapter, "zh", `设 \ufffc${hash(inlineTex)}\ufffc 连续`, `设 $${inlineTex}$ 连续`),
+      insert(missingContentId, "retired-course", chapter, "zh", `\ufffc${hash(displayTex)}\ufffc`, "Q=U2−U1+A"),
+    ]);
+    const response = await f.reader.call("/api/reading-annotations/all");
+    assert.equal(response.status, 200);
+    const { items } = await response.json() as { items: Record<string, unknown>[] };
+    const byId = new Map(items.map((item) => [item.id as string, item]));
+    assert.equal(byId.get(inlineId)?.excerpt, `（5） $${inlineTex}$．`);
+    assert.equal(byId.get(displayId)?.excerpt, `$${displayTex}$`);
+    assert.equal(byId.get(englishId)?.excerpt, `$${englishTex}$`);
+    assert.equal(byId.get(unresolvedId)?.excerpt, "x2+1");
+    assert.equal(byId.get(completeId)?.excerpt, `设 $${inlineTex}$ 连续`);
+    assert.equal(byId.get(missingContentId)?.excerpt, "Q=U2−U1+A");
+    assert.ok(items.every((item) => !("quote" in item)), "raw anchor quotes must not leak into the library response");
   } finally {
     await f.mf.dispose();
   }

@@ -435,9 +435,11 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                 )}
               </p>
             )}
-            {groups.map(({ slug, label, books }) => (
-              <LibraryGroup key={slug} label={label}>
-                {[...books].map(([key, { book, items: entries }]) => {
+            {groups.map(({ slug, label, books }, groupIndex) => {
+              const groupCount = [...books.values()].reduce((sum, entry) => sum + entry.items.length, 0);
+              return (
+              <LibraryGroup key={slug} label={label} count={groupCount} defaultOpen={true}>
+                {[...books].map(([key, { book, items: entries }], bookIndex) => {
                   const favorites = entries.filter(
                     (entry): entry is Extract<LibraryEntry, { kind: "favorite" }> => entry.kind === "favorite",
                   );
@@ -448,71 +450,94 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                   const savedArticles = favorites.filter((entry) => entry.item.chapter).map((entry) => entry.item);
 
                   return (
-                    <Volume key={key} book={book} slug={key} action={savedBook && starFavorite(savedBook)}>
+                    <Volume
+                      key={key}
+                      book={book}
+                      slug={key}
+                      eager={groupIndex === 0 && bookIndex < 4}
+                      titlePrefix={savedBook ? <span className={styles.typeTag}><UiText zh="书籍" en="Book" /></span> : undefined}
+                      action={savedBook && starFavorite(savedBook)}
+                    >
                       {savedArticles.map((item) => (
-                        <div className={styles.row} key={`art:${item.chapter}`}>
-                          {item.href && item.title ? (
-                            <Link prefetch={false} href={item.href}>
-                              <UiText {...item.title} />
-                            </Link>
-                          ) : (
-                            <span>
-                              <UiText zh="内容已下架" en="Content unavailable" /> · {item.chapter}
-                            </span>
-                          )}
+                        <div className={`${styles.row} ${styles.articleRow}`} key={`art:${item.chapter}`}>
+                          <div className={styles.articleMain}>
+                            <span className={styles.typeTag}><UiText zh="文章" en="Article" /></span>
+                            {item.href && item.title ? (
+                              <Link prefetch={false} href={item.href} className={styles.articleLink}>
+                                <UiText {...item.title} />
+                              </Link>
+                            ) : (
+                              <span className={styles.articleUnavailable}>
+                                <UiText zh="内容已下架" en="Content unavailable" /> · {item.chapter}
+                              </span>
+                            )}
+                          </div>
                           {starFavorite(item)}
                         </div>
                       ))}
-                      {volumeCards.map(({ item: card }) => {
-                        const kindLabel = FAVORITE_CARD_KIND_LABELS[card.cardKind] ?? FAVORITE_CARD_KIND_LABELS.card;
-                        const cardKeyId = cardCompositeKey(card.book, card.chapter, card.cardKey);
-                        const showExcerpt = Boolean(card.excerpt && card.excerpt !== card.cardTitle);
+                      {volumeCards.length > 0 && (
+                        <div className={styles.savedCardList}>
+                          {volumeCards.map(({ item: card }) => {
+                            const kindLabel = FAVORITE_CARD_KIND_LABELS[card.cardKind] ?? FAVORITE_CARD_KIND_LABELS.card;
+                            const cardKeyId = cardCompositeKey(card.book, card.chapter, card.cardKey);
+                            const showExcerpt = Boolean(card.excerpt && card.excerpt !== card.cardTitle);
+                            const showSubKind = card.cardKind !== "card";
 
-                        const bodyContent = (
-                          <>
-                            <div className={styles.cardMeta}>
-                              <span className={styles.cardPill}>
-                                <UiText {...kindLabel} />
-                              </span>
-                              {card.chapterTitle ? (
-                                <span className={styles.cardChapter}>
-                                  <UiText {...card.chapterTitle} />
-                                </span>
-                              ) : (
-                                <span className={styles.cardUnavailable}>
-                                  <UiText zh="内容已下架" en="Content unavailable" /> · {card.chapter}
-                                </span>
-                              )}
-                            </div>
-                            <div className={styles.cardTitle}>
-                              <InlineMarkdown>{card.cardTitle}</InlineMarkdown>
-                            </div>
-                            {showExcerpt && (
-                              <p className={styles.cardExcerpt}>
-                                <InlineMarkdown>{card.excerpt}</InlineMarkdown>
-                              </p>
-                            )}
-                          </>
-                        );
-
-                        return (
-                          <div className={`${styles.row} ${styles.cardRow}`} key={`card:${cardKeyId}`}>
-                            {card.href ? (
-                              <Link prefetch={false} href={card.href} className={styles.cardLink}>
-                                {bodyContent}
-                              </Link>
-                            ) : (
-                              <div className={styles.cardStatic}>{bodyContent}</div>
-                            )}
-                            {starCard(card)}
-                          </div>
-                        );
-                      })}
+                            return (
+                              <article className={styles.savedCard} key={`card:${cardKeyId}`}>
+                                <div className={styles.savedCardHead}>
+                                  <div className={styles.cardMeta}>
+                                    <span className={styles.typeTag}>
+                                      <UiText zh="知识卡片" en="Card" />
+                                    </span>
+                                    {showSubKind && (
+                                      <span className={styles.cardPill}>
+                                        <UiText {...kindLabel} />
+                                      </span>
+                                    )}
+                                    {card.chapterTitle ? (
+                                      <span className={styles.cardChapter}>
+                                        <UiText {...card.chapterTitle} />
+                                      </span>
+                                    ) : (
+                                      <span className={styles.cardUnavailable}>
+                                        <UiText zh="内容已下架" en="Content unavailable" /> · {card.chapter}
+                                      </span>
+                                    )}
+                                  </div>
+                                  {starCard(card)}
+                                </div>
+                                <div className={styles.cardTitle}>
+                                  <InlineMarkdown>{card.cardTitle}</InlineMarkdown>
+                                </div>
+                                {showExcerpt && (
+                                  <p className={styles.cardExcerpt}>
+                                    <InlineMarkdown>{card.excerpt}</InlineMarkdown>
+                                  </p>
+                                )}
+                                <div className={styles.savedCardFoot}>
+                                  {card.href ? (
+                                    <Link prefetch={false} href={card.href} className={styles.goButton}>
+                                      <UiText zh="前往" en="Go to" />
+                                      <span aria-hidden="true">↗</span>
+                                    </Link>
+                                  ) : (
+                                    <span className={styles.cardUnavailable}>
+                                      <UiText zh="原内容已下架" en="Source unavailable" />
+                                    </span>
+                                  )}
+                                </div>
+                              </article>
+                            );
+                          })}
+                        </div>
+                      )}
                     </Volume>
                   );
                 })}
               </LibraryGroup>
-            ))}
+              );
+            })}
           </div>
         </>
       )}

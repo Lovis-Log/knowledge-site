@@ -1,7 +1,15 @@
 "use client";
 
 import { useCallback, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { annotationExcerpt, createAnnotationAnchor, indexAnnotations, resolveAnnotation, type AnnotationIndex } from "@/lib/reading-annotation-anchor";
+import {
+  annotationExcerpt,
+  createAnnotationAnchor,
+  indexAnnotations,
+  resolveAnnotation,
+  selectionExcerpt,
+  serializeAnnotationExcerpt,
+  type AnnotationIndex,
+} from "@/lib/reading-annotation-anchor";
 import { annotationEntries, useReadingAnnotations } from "@/lib/reading-annotations-client";
 import { annotationMarkdownLimit, type NewAnnotation } from "@/lib/reading-annotation-types";
 import { smartScroll } from "@/lib/reading-scroll";
@@ -30,14 +38,7 @@ function rangeElement(range: Range) {
 }
 
 function fullExcerpt(ranges: readonly Range[]) {
-  let lastBlock: Element | null | undefined;
-  return ranges.map((range) => {
-    const element = rangeElement(range);
-    const block = element?.closest("p,li,dt,dd,td,th,pre,blockquote,h1,h2,h3,h4,h5,h6,.katex-display");
-    const separator = lastBlock && block !== lastBlock ? "\n" : "";
-    lastBlock = block;
-    return separator + range.toString();
-  }).join("").trim();
+  return serializeAnnotationExcerpt(annotationExcerpt(ranges));
 }
 
 export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, account: string | undefined,
@@ -151,9 +152,10 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
     });
   }
 
-  function start(element: HTMLElement, view: HighlightView, range: Range, excerpt: string, trigger: HTMLElement | null) {
+  function start(element: HTMLElement, view: HighlightView, range: Range, trigger: HTMLElement | null) {
     if (disabled || draft) return false;
-    const anchored = createAnnotationAnchor(indexOf(element), view, range, excerpt);
+    const index = indexOf(element);
+    const anchored = createAnnotationAnchor(index, view, range, selectionExcerpt(index, range));
     if (!anchored) {
       setSelectionTooLong(true);
       return false;

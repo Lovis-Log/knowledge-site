@@ -25,11 +25,113 @@ export function groupLibrary<T extends { book: string }>(shelves: Shelf[], items
   return [...groups.values()];
 }
 
-export function LibraryGroup({ label, children }: { label: Label; children: ReactNode }) {
-  return <section className={styles.group}>
-    <h2><UiText {...label} /></h2>
-    {children}
-  </section>;
+function useCollapsible({
+  defaultOpen,
+  forceOpen,
+  collapseSignal,
+  onOpenChange,
+}: {
+  defaultOpen: boolean;
+  forceOpen?: boolean;
+  collapseSignal?: number;
+  onOpenChange?: (open: boolean) => void;
+}) {
+  const [open, setOpen] = useState(() => (forceOpen ? true : defaultOpen));
+  const prevForceOpen = useRef(Boolean(forceOpen));
+  const prevCollapse = useRef(collapseSignal);
+  const onOpenChangeRef = useRef(onOpenChange);
+  onOpenChangeRef.current = onOpenChange;
+
+  useEffect(() => {
+    if (forceOpen && !prevForceOpen.current) {
+      setOpen(true);
+    } else if (!forceOpen && prevForceOpen.current) {
+      setOpen(defaultOpen);
+    }
+    prevForceOpen.current = Boolean(forceOpen);
+  }, [forceOpen, defaultOpen]);
+
+  useEffect(() => {
+    if (collapseSignal !== undefined && collapseSignal !== prevCollapse.current) {
+      prevCollapse.current = collapseSignal;
+      setOpen(false);
+    }
+  }, [collapseSignal]);
+
+  useEffect(() => {
+    onOpenChangeRef.current?.(open);
+  }, [open]);
+
+  useEffect(() => () => { onOpenChangeRef.current?.(false); }, []);
+
+  return [open, setOpen] as const;
+}
+
+export function BookCover3D({ book, eager = false }: { book: Book; eager?: boolean }) {
+  return (
+    <span className={styles.book3dSlot} data-book={book.slug}>
+      <span className={styles.book3d}>
+        <span className={styles.book3dCover}>
+          <BookCover book={book} size="sm" eager={eager} />
+        </span>
+      </span>
+    </span>
+  );
+}
+
+export function LibraryGroup({
+  label,
+  count,
+  defaultOpen = true,
+  forceOpen,
+  collapseSignal,
+  onOpenChange,
+  children,
+}: {
+  label: Label;
+  count?: number;
+  defaultOpen?: boolean;
+  forceOpen?: boolean;
+  collapseSignal?: number;
+  onOpenChange?: (open: boolean) => void;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useCollapsible({ defaultOpen, forceOpen, collapseSignal, onOpenChange });
+  return (
+    <section className={styles.group}>
+      <h2 className={styles.groupHeading}>
+        <button
+          type="button"
+          data-flat-control=""
+          className={styles.groupToggle}
+          aria-expanded={open}
+          onClick={() => setOpen((prev) => !prev)}
+        >
+          <span className={styles.groupBar} aria-hidden="true" />
+          <span className={styles.groupLabel}><UiText {...label} /></span>
+          {typeof count === "number" && <small className={styles.groupCount}>{count}</small>}
+          <svg
+            className={styles.groupChevron}
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m5 2 6 6-6 6" />
+          </svg>
+          <span className={styles.groupRule} aria-hidden="true" />
+        </button>
+      </h2>
+      <div className={styles.groupReveal} inert={!open} data-open={open}>
+        <div className={styles.groupRevealInner}>
+          <div className={styles.groupBody}>{children}</div>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export function Fold({
@@ -49,33 +151,11 @@ export function Fold({
   collapseSignal?: number;
   onOpenChange?: (open: boolean) => void;
 }) {
-  const [open, setOpen] = useState(() => (forceOpen ? true : defaultOpen));
-  const prevForceOpen = useRef(Boolean(forceOpen));
-  const onOpenChangeRef = useRef(onOpenChange);
-  onOpenChangeRef.current = onOpenChange;
-
-  useEffect(() => {
-    if (forceOpen && !prevForceOpen.current) {
-      setOpen(true);
-    } else if (!forceOpen && prevForceOpen.current) {
-      setOpen(defaultOpen);
-    }
-    prevForceOpen.current = Boolean(forceOpen);
-  }, [forceOpen, defaultOpen]);
-
-  useEffect(() => {
-    if (collapseSignal) setOpen(false);
-  }, [collapseSignal]);
-
-  useEffect(() => {
-    onOpenChangeRef.current?.(open);
-  }, [open]);
-
-  useEffect(() => () => { onOpenChangeRef.current?.(false); }, []);
+  const [open, setOpen] = useCollapsible({ defaultOpen, forceOpen, collapseSignal, onOpenChange });
 
   return <div className={styles.fold} data-level={level}>
     <div role="heading" aria-level={level}>
-      <button className={styles.disclosure} type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
+      <button className={styles.disclosure} type="button" data-flat-control="" aria-expanded={open} onClick={() => setOpen(!open)}>
         <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="m5 2 6 6-6 6" /></svg>
         <span>{heading}</span>
       </button>
@@ -84,20 +164,113 @@ export function Fold({
   </div>;
 }
 
-export function Volume({ book, slug, action, children }: {
-  book?: Book; slug: string; action?: ReactNode; children?: ReactNode;
+export function Volume({
+  book,
+  slug,
+  eager = false,
+  titlePrefix,
+  action,
+  children,
+}: {
+  book?: Book;
+  slug: string;
+  eager?: boolean;
+  titlePrefix?: ReactNode;
+  action?: ReactNode;
+  children?: ReactNode;
 }) {
   const title = book ? <UiText {...bookTitle(book)} /> : slug;
   return <div className={styles.volume}>
     {book && <ReaderLink href={`/books/${slug}/`} prefetch={false} className={styles.cover} aria-hidden="true" tabIndex={-1}>
-      <BookCover book={book} size="sm" />
+      <BookCover3D book={book} eager={eager} />
     </ReaderLink>}
     <div className={styles.content}>
-      <div className={styles.row}>
-        <h3>{book ? <ReaderLink prefetch={false} href={`/books/${slug}/`}>{title}</ReaderLink> : title}</h3>
+      <div className={`${styles.row} ${styles.volumeHeader}`}>
+        <h3 className={styles.volumeTitle}>
+          {titlePrefix}
+          {book ? (
+            <ReaderLink prefetch={false} href={`/books/${slug}/`} className={styles.volumeTitleLink}>
+              {title}
+            </ReaderLink>
+          ) : (
+            <span>{title}</span>
+          )}
+        </h3>
         {action}
       </div>
       {children}
     </div>
   </div>;
+}
+
+export function VolumeFold({
+  book,
+  slug,
+  eager = false,
+  meta,
+  defaultOpen = false,
+  forceOpen,
+  collapseSignal,
+  onOpenChange,
+  children,
+}: {
+  book?: Book;
+  slug: string;
+  eager?: boolean;
+  meta?: ReactNode;
+  defaultOpen?: boolean;
+  forceOpen?: boolean;
+  collapseSignal?: number;
+  onOpenChange?: (open: boolean) => void;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useCollapsible({ defaultOpen, forceOpen, collapseSignal, onOpenChange });
+  const title = book ? <UiText {...bookTitle(book)} /> : slug;
+
+  return (
+    <div className={styles.bookVolume} data-open={open}>
+      <div className={styles.bookVolumeHead}>
+        {book && (
+          <div
+            className={`${styles.cover} ${styles.bookCoverHit}`}
+            aria-hidden="true"
+            onClick={() => setOpen((prev) => !prev)}
+          >
+            <BookCover3D book={book} eager={eager} />
+          </div>
+        )}
+        <div role="heading" aria-level={3} className={styles.bookHeadingSlot}>
+          <button
+            type="button"
+            data-flat-control=""
+            className={styles.bookToggle}
+            aria-expanded={open}
+            onClick={() => setOpen((prev) => !prev)}
+          >
+            <span className={styles.bookToggleText}>
+              <span className={styles.bookToggleTitle}>{title}</span>
+              {meta && <span className={styles.bookToggleMeta}>{meta}</span>}
+            </span>
+            <svg
+              className={styles.bookChevron}
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="m5 2 6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div className={styles.bookReveal} inert={!open} data-open={open}>
+        <div className={styles.bookRevealInner}>
+          <div className={styles.bookArticles}>{children}</div>
+        </div>
+      </div>
+    </div>
+  );
 }

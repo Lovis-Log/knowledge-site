@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LandingPicture } from "./landing-picture";
 import { UiText } from "@/components/ui-text";
-import { landingCopy, landingScenes } from "./landing-copy";
+import { landingCopy, landingScenes, landingStoryCourse } from "./landing-copy";
 import styles from "./landing-redesign.module.css";
 
 function SceneImage({ index }: { index: number }) {
@@ -12,7 +12,7 @@ function SceneImage({ index }: { index: number }) {
     <LandingPicture name={scene.image} width={1216} height={800} alt={scene.alt} />
     {scene.image === "mark" && <div className={styles.annotationDemo} data-story-panel>
       <LandingPicture name="panel" width={430} height={540}
-        alt={{ zh: "批注预览，用点积解释投影的垂直条件", en: "A private note explaining perpendicularity using the dot product" }} />
+        alt={{ zh: "批注预览，记录佩亚诺余项阶数与泰勒逼近的理解", en: "A private note explaining the Peano remainder and local Taylor approximation" }} />
     </div>}
   </>;
 }
@@ -150,7 +150,7 @@ export function LandingStory({ paused, loadMotion = loadStoryMotion }: {
             <div className={styles.storyIndicators} aria-hidden="true">{landingScenes.map((s, i) => <i data-story-indicator data-current={i === 0} key={s.image} />)}</div>
           </div>
           <figure className={styles.storyScreen}>
-            <div className={styles.screenBar} aria-hidden="true"><span>LovisMind</span><span><UiText zh="MIT 线性代数 · 第 15 讲" en="MIT Linear Algebra · Lecture 15" /></span></div>
+            <div className={styles.screenBar} aria-hidden="true"><span>LovisMind</span><span><UiText {...landingStoryCourse} /></span></div>
             <div className={styles.screenImage}>{landingScenes.map((s, i) => <div data-story-image key={s.image}><SceneImage index={i} /></div>)}</div>
           </figure>
         </div>

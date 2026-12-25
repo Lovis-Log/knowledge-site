@@ -1,13 +1,21 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { uiLabel } from "@/lib/ui-language";
-import { Submissions } from "./submissions";
 import { RocketLoader } from "./rocket-loader";
 import { SessionRecovery } from "./session-recovery";
 import { UiText } from "./ui-text";
 import styles from "./submissions.module.css";
+
+const loadSubmissions = () =>
+  import("./submissions").then((mod) => mod.Submissions);
+
+const Submissions = dynamic(loadSubmissions, {
+  ssr: false,
+  loading: () => <RocketLoader compact />,
+});
 
 export function SubmissionDialog({ account, verified, ready, lookupError, onRetry }: {
   account: string;
@@ -65,6 +73,8 @@ export function SubmissionDialog({ account, verified, ready, lookupError, onRetr
         aria-haspopup="dialog"
         aria-expanded={open}
         style={verified ? undefined : { display: "none" }}
+        onPointerEnter={() => void loadSubmissions()}
+        onFocus={() => void loadSubmissions()}
         onClick={show}
         {...uiLabel("投稿", "Submit")}
       >

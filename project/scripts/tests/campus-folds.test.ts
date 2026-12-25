@@ -509,6 +509,217 @@ test("display math stays inside theorem and example card statements and folds st
   }
 });
 
+test("named theorems, laws, formulas, and properties become cards while solution openers stay ordinary", () => {
+  const { win, cleanup } = setupDom();
+  try {
+    for (const label of [
+      "握手定理",
+      "Stolz 定理",
+      "惯性定理",
+      "判定定理",
+      "动量守恒定律",
+      "质心运动定理",
+      "质点的角动量定理",
+      "角动量守恒定律",
+      "质点系角动量定理",
+      "质点系动能定理",
+      "机械能守恒定律",
+      "道尔顿分压定律",
+      "热力学第一定律",
+      "牛顿第一定律（惯性定律）",
+      "迈耶公式",
+      "辛普森法近似计算公式",
+      "复合运算相关定理",
+      "函数相关定理",
+      "一个常用推论",
+      "逆命题",
+      "判别法",
+      "等价判据",
+      "瑞利判据",
+      "递推公式",
+      "一般公式",
+      "定理 2''（Heine 定理）",
+    ]) {
+      assert.equal(campusCardStarter(label)?.kind, "theorem", label);
+      assert.equal(campusCardStarter(label)?.label, label, label);
+    }
+    for (const label of [
+      "笛卡儿积的基本性质",
+      "合同的性质",
+      "集合的性质",
+      "逆关系的性质",
+      "由定义直接得到的性质",
+    ]) {
+      assert.equal(campusCardStarter(label)?.kind, "property", label);
+      assert.equal(campusCardStarter(label)?.label, label, label);
+    }
+    for (const label of [
+      "（2）解法一：对链条用动能定理",
+      "解法 1：用转动定律。",
+      "解法 2：用动能定理。",
+      "答案：动量守恒定律",
+      "用动能定理",
+      "对链条用动能定理",
+      "四、可导是逐点的性质。",
+      "无穷大量的运算性质。",
+      "单调有界定理的进一步应用：",
+      "性质 4.1 的意义",
+      "为什么用克拉默法则",
+      "热力学第一定律的另一种表述",
+      "性质与结论",
+    ]) {
+      assert.equal(campusCardStarter(label), undefined, label);
+    }
+    assert.equal(classifyBlockquote("握手定理").cardKind, "theorem");
+    assert.equal(classifyBlockquote("握手定理").className, "em-key math-item-card");
+    assert.equal(classifyBlockquote("笛卡儿积的基本性质").cardKind, "property");
+    assert.equal(noteEmphasis("动量守恒定律"), "key");
+    assert.equal(noteEmphasis("为什么用克拉默法则"), undefined);
+
+    const markdown = [
+      "**握手定理**",
+      "",
+      "设图 $G=(V,E)$ 为无向图，则",
+      "",
+      "$$",
+      "\\sum_{i=1}^{n} d(v_i) = 2e.",
+      "$$",
+      "",
+      "**证明** 每条边贡献 2 度。",
+      "",
+      "**推论** 奇度顶点个数为偶数。",
+      "",
+      "**证明** 总度数为偶数。",
+      "",
+      "**热力学第一定律**：系统吸热等于内能增量与对外做功之和，即",
+      "",
+      "$$",
+      "Q = U_2 - U_1 + A.",
+      "$$",
+      "",
+      "**笛卡儿积的基本性质**：",
+      "",
+      "1. $A \\times B \\ne B \\times A$。",
+      "2. $|A \\times B| = |A| \\cdot |B|$。",
+      "",
+      "**例 1** 求链条刚离开平台时的速率。",
+      "",
+      "**分析**：用动能定理。",
+      "",
+      "**（2）解法一：对链条用动能定理** 重力做功等于动能增量。",
+      "",
+      "**解** 由动能定理求解。",
+      "",
+      "**动量守恒定律**：若合外力为零，则总动量不变。",
+      "",
+      "$$",
+      "\\vec p = \\text{const}.",
+      "$$",
+    ].join("\n");
+    const root = renderCampusMarkdown(win, markdown);
+    const cards = Array.from(root.querySelectorAll("div.math-item-card"));
+    assert.equal(cards.length, 6, "five statement cards plus one example card");
+    const byLabel = (label: string) =>
+      cards.find((card) => card.getAttribute("data-card-label") === label);
+
+    const handshake = byLabel("握手定理")!;
+    assert.equal(handshake.getAttribute("data-card-kind"), "theorem");
+    assert.ok(handshake.querySelector(".katex-display"), "display math stays inside the named theorem card");
+    assert.deepEqual(foldLabels(handshake), ["证明"]);
+    assert.match(handshake.querySelector(".fold-proof")?.textContent ?? "", /每条边贡献/);
+
+    const corollary = byLabel("推论")!;
+    assert.deepEqual(foldLabels(corollary), ["证明"]);
+    assert.match(corollary.querySelector(".fold-proof")?.textContent ?? "", /总度数为偶数/);
+
+    const firstLaw = byLabel("热力学第一定律")!;
+    assert.ok(firstLaw.querySelector(".katex-display"));
+    assert.doesNotMatch(firstLaw.textContent ?? "", /笛卡儿积/);
+
+    const productProperties = byLabel("笛卡儿积的基本性质")!;
+    assert.equal(productProperties.getAttribute("data-card-kind"), "property");
+    assert.equal(productProperties.querySelectorAll("li").length, 2);
+    assert.equal(productProperties.querySelector(".fold-proof"), null);
+
+    const example = byLabel("例 1")!;
+    assert.deepEqual(foldLabels(example), ["解答"]);
+    assert.match(example.querySelector(".fold-proof")?.textContent ?? "", /对链条用动能定理/);
+    assert.match(example.querySelector(".fold-proof")?.textContent ?? "", /由动能定理求解/);
+
+    // The solution opener mentioning a theorem stays inside the example fold, not a card of its own.
+    assert.equal(byLabel("（2）解法一：对链条用动能定理"), undefined);
+    assert.ok(cards.every((card) => card.getAttribute("data-card-label") !== "（2）解法一：对链条用动能定理"));
+
+    // A named theorem right after a solution fold closes that fold and starts a fresh card.
+    const momentum = byLabel("动量守恒定律")!;
+    assert.equal(momentum.getAttribute("data-card-kind"), "theorem");
+    assert.ok(momentum.querySelector(".katex-display"));
+    for (const fold of Array.from(root.querySelectorAll(".fold-proof"))) {
+      assert.doesNotMatch(fold.textContent ?? "", /动量守恒定律/);
+    }
+  } finally {
+    cleanup();
+  }
+});
+
+test("standalone theorem and property headings become cards without double-wrapping bold statements", () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const markdown = [
+      "### 定理 1（有界性定理）",
+      "",
+      "> 若函数 $f(x)$ 在闭区间 $[a,b]$ 上连续，则它在 $[a,b]$ 上有界。",
+      "",
+      "也就是说，存在常数 $M>0$。",
+      "",
+      "### 证明",
+      "",
+      "用反证法。",
+      "",
+      "### 性质 1.1：转置不改变特征值",
+      "",
+      "$n$ 阶方阵 $A$ 与其转置 $A^T$ 有相同的特征值。",
+      "",
+      "**证明** 两者的特征多项式相同。",
+      "",
+      "### 定理 2",
+      "",
+      "> **定理 2** 构造块中的定理陈述。",
+      "",
+      "### 1.2 性质",
+      "",
+      "普通小节。",
+    ].join("\n");
+    const root = renderCampusMarkdown(win, markdown);
+    const cards = Array.from(root.querySelectorAll("div.math-item-card"));
+    assert.equal(cards.length, 2, "heading theorem and heading property cards");
+    const bounded = cards.find((c) => c.getAttribute("data-card-label") === "定理 1（有界性定理）")!;
+    assert.ok(bounded);
+    assert.equal(bounded.getAttribute("data-card-kind"), "theorem");
+    assert.equal(bounded.querySelector("h3")?.textContent?.trim(), "定理 1（有界性定理）");
+    assert.match(bounded.querySelector("blockquote")?.textContent ?? "", /有界/);
+    assert.deepEqual(foldLabels(bounded), ["证明"]);
+    assert.match(bounded.querySelector(".fold-proof")?.textContent ?? "", /用反证法/);
+    const property = cards.find((c) => c.getAttribute("data-card-label") === "性质 1.1：转置不改变特征值")!;
+    assert.ok(property);
+    assert.equal(property.getAttribute("data-card-kind"), "property");
+    assert.deepEqual(foldLabels(property), ["证明"]);
+    // Headings that only introduce a bold theorem statement stay ordinary and never double-wrap it.
+    const blockquoteCard = root.querySelector("blockquote.math-item-card");
+    assert.equal(blockquoteCard?.getAttribute("data-card-label"), "定理 2");
+    assert.equal(root.querySelectorAll("blockquote.math-item-card").length, 1);
+    assert.equal(root.querySelectorAll("div.math-item-card div.math-item-card, div.math-item-card blockquote.math-item-card").length, 0);
+    // `### 1.2 性质` is a topic heading, not a property card.
+    assert.ok(
+      Array.from(root.querySelectorAll("h3")).some(
+        (heading) => heading.textContent?.trim() === "1.2 性质" && !heading.closest(".math-item-card"),
+      ),
+    );
+  } finally {
+    cleanup();
+  }
+});
+
 test("思路 and 分析 fold without spoilers and merge with a following 解 or 证明", () => {
   const { win, cleanup } = setupDom();
   try {

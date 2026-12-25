@@ -1,5 +1,5 @@
 import { getReadingHistory, getReadingState, importReadingProgress, saveReadingState } from "./reading-state";
-import { annotationPage, getReadingAnnotations, saveReadingAnnotation } from "./reading-annotations";
+import { annotationPage, annotationPageExcerpts, getReadingAnnotations, saveReadingAnnotation } from "./reading-annotations";
 import { deleteFavoriteCard, listFavoriteCards, upsertFavoriteCard, type CardTargetResolver } from "./favorite-cards";
 import { migrateChapterMoves } from "./chapter-moves";
 import { chapterTarget, legacyChapterRedirect } from "../lib/chapter-moves";
@@ -411,14 +411,18 @@ async function bindAccountEmail(request: Request, db: DB, env: AppEnv) {
   }
   return json({ ok: true }, 200, { "Set-Cookie": setCookie(SESSION, "", 0) });
 }
-// Immutable build-hashed content entries cached per Worker isolate after auth.
+// Immutable build-hashed content entries cached per Worker isolate after auth (LRU).
 const contentEntryCache = new Map<string, string>();
-const CONTENT_CACHE_LIMIT = 32;
+const CONTENT_CACHE_LIMIT = 64;
 
 async function content(db: DB, key: string) {
   const cacheKey = `${CONTENT_VERSION}:${key}`;
   let payload = contentEntryCache.get(cacheKey);
-  if (payload === undefined) {
+  if (payload !== undefined) {
+    // Promote hot entries to most-recently-used.
+    contentEntryCache.delete(cacheKey);
+    contentEntryCache.set(cacheKey, payload);
+  } else {
     const entry = await db
       .prepare(
         "SELECT json FROM content_entries WHERE version_id=? AND key=?",
@@ -1153,11 +1157,12 @@ async function api(request: Request, db: DB, path: string, env: AppEnv, ctx: Exe
     if (!Number.isSafeInteger(before) || before <= 0)
       fail(400, "INVALID_CURSOR", "分页参数无效 / Invalid cursor");
     const { next, rows } = await annotationPage(db, user.id, before);
-    const items = rows.map(({ cursor, book, chapter, ...note }) => {
+    const excerpts = await annotationPageExcerpts(db, CONTENT_VERSION, rows, canonicalTarget);
+    const items = rows.map(({ cursor, book, chapter, quote: _quote, ...note }, index) => {
       const target = canonicalTarget(book, chapter);
       const path = favoritePath(target.book, target.chapter);
       const article = FAVORITE_TITLES[path] ?? null;
-      return { ...target, ...note, article, href: article ? path : null };
+      return { ...target, ...note, excerpt: excerpts[index], article, href: article ? path : null };
     });
     return json({ account: user.id, next, items });
   }

@@ -25,9 +25,38 @@ export interface BlockquoteCardMeta {
 const KEY_TAKEAWAY_LABELS = /^(关键结论|理解关键|核心结论|核心要点|要点|参数题的通用原则)(?:$|\s*[：:]|\s*[（(])/;
 const PITFALL_LABELS = /^(易错点|易混点|注意|原参考程序与题意不符之处)(?:$|\s*[：:]|\s*[（(])/;
 const STANDALONE_PROBLEM = /^题目\s*[：:]?$/;
-const QUOTED_THEOREM = /^(定理|推论|引理|命题)(?:\s*\d+(?:\.\d+)*['’]?)?(?:$|\s*[：:.。]$|\s*[（(])/;
-const QUOTED_PROPERTY = /^性质(?:\s*\d+(?:\.\d+)*)?(?:$|\s*[：:.。]$|\s*[（(])/;
+// Numbered labels (`定理 1`, `推论 1.1`, `定理 2''`) and named ones
+// (`握手定理`, `Stolz 定理`, `动量守恒定律`, `迈耶公式`, `惯性定理`).
+const NUMBERED_THEOREM =
+  /^(?:定理|推论|引理|命题)(?:\s*\d+(?:\.\d+)*['′’]*)?(?:$|\s*[：:.。]$|\s*[（(])/;
+const NUMBERED_PROPERTY = /^性质(?:\s*\d+(?:\.\d+)*)?(?:$|\s*[：:.。]$|\s*[（(])/;
+const NAMED_THEOREM_SUFFIX =
+  /(?:定理|定律|推论|引理|命题|公式|法则|准则|判据|判别法)(?:\s*[（(][^）)]*[）)])?$/;
+const NAMED_PROPERTY_SUFFIX = /性质(?:\s*[（(][^）)]*[）)])?$/;
+// Named labels that are prose headings, solution openers, questions, or
+// sentences merely mentioning a theorem must stay ordinary paragraphs.
+const NAMED_REJECT_PUNCT = /[：:。！？!?；;，,]/;
+const NAMED_REJECT_LEAD =
+  /^(?:[（(]\s*(?:\d+|[一二三四五六七八九十]+)\s*[）)]|\d+\s*[.．、)）]|[一二三四五六七八九十]+\s*、|为什么|为何|怎样|如何|什么|何时|哪些|哪|关于|浅谈|例题?|习题|练习|证明|分析|思路|方法|步骤|补充|变体|普通版|提示|总结|小结|拓展|延伸|利用|使用|运用|应用|借助|通过|根据|依据|按照|用|解(?=$|[\s\d（(：:.。])|证(?=$|[\s\d（(：:.。])|答(?=$|[\s：:])|法(?=$|[\s\d（(：:.。]))/;
+const NAMED_REJECT_WORDS =
+  /(?:解法|做法|证法|[对将把][^，。；：:]{0,12}用|^由.+?(?:定理|定律|推论|引理|命题|公式|法则|准则|判据|判别法))/;
 const NOTE_LABELS = /^(补充说明|说明|适用条件|条件核对)(?:$|\s*[：:]|\s*[（(])/;
+
+function theoremPropertyKind(value: string): "theorem" | "property" | undefined {
+  if (!value) return undefined;
+  if (NUMBERED_THEOREM.test(value)) return "theorem";
+  if (NUMBERED_PROPERTY.test(value)) return "property";
+  if (
+    NAMED_REJECT_PUNCT.test(value) ||
+    NAMED_REJECT_LEAD.test(value) ||
+    NAMED_REJECT_WORDS.test(value)
+  ) {
+    return undefined;
+  }
+  if (NAMED_PROPERTY_SUFFIX.test(value)) return "property";
+  if (NAMED_THEOREM_SUFFIX.test(value)) return "theorem";
+  return undefined;
+}
 
 // Proof blockquotes (`补充证明` / `另证`, optionally followed by punctuation or parenthetical note).
 // Deliberately does NOT match `证明` or `补充证明与说明`.
@@ -41,8 +70,7 @@ export function noteEmphasis(label: string): NoteEmphasis | undefined {
     STANDALONE_PROBLEM.test(value) ||
     KEY_TAKEAWAY_LABELS.test(value) ||
     PITFALL_LABELS.test(value) ||
-    QUOTED_THEOREM.test(value) ||
-    QUOTED_PROPERTY.test(value)
+    theoremPropertyKind(value) !== undefined
   ) {
     return "key";
   }
@@ -67,7 +95,8 @@ export function classifyBlockquote(label: string): BlockquoteCardMeta {
   if (STANDALONE_PROBLEM.test(value)) {
     return { emphasis: "key", cardKind: "problem", cardLabel: cleanCardLabel(value) };
   }
-  if (QUOTED_THEOREM.test(value)) {
+  const theoremKind = theoremPropertyKind(value);
+  if (theoremKind === "theorem") {
     return {
       emphasis: "key",
       className: "em-key math-item-card",
@@ -75,7 +104,7 @@ export function classifyBlockquote(label: string): BlockquoteCardMeta {
       cardLabel: cleanCardLabel(value),
     };
   }
-  if (QUOTED_PROPERTY.test(value)) {
+  if (theoremKind === "property") {
     return {
       emphasis: "key",
       className: "em-key math-item-card",
@@ -302,11 +331,9 @@ export function campusCardStarter(
 ): { kind: Extract<CampusCardKind, "theorem" | "property" | "example">; label: string } | undefined {
   const value = label.trim();
   if (!value) return undefined;
-  if (/^(?:定理|推论|引理|命题)(?:\s*\d+(?:\.\d+)*['’]?)?(?:$|\s*[：:.。]$|\s*[（(])/.test(value)) {
-    return { kind: "theorem", label: cleanCardLabel(value) };
-  }
-  if (/^性质(?:\s*\d+(?:\.\d+)*)?(?:$|\s*[：:.。]$|\s*[（(])/.test(value)) {
-    return { kind: "property", label: cleanCardLabel(value) };
+  const kind = theoremPropertyKind(value);
+  if (kind) {
+    return { kind, label: cleanCardLabel(value) };
   }
   const exampleStarter =
     /^(?:例题|课堂例题)(?:$|\s*[：:.．。]|\s*[（(])/.test(value) ||

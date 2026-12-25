@@ -26,7 +26,6 @@ type Target = {
   ranges: Range[];
   atStart: boolean;
   annotationRange?: Range;
-  excerpt?: string;
   touch?: boolean;
 };
 type PaintedMark = { mark: ReadingHighlight; ranges: Range[]; element: HTMLElement; math: MathHighlightArea[] };
@@ -375,7 +374,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       const rect = visibleSelectionRect(range, atStart);
       if (!rect) { clear(); return; }
       setTarget({ mark: existing?.mark ?? mark, remove: Boolean(existing), rect, range, element, ranges, atStart,
-        annotationRange, excerpt: mark?.quote ?? annotationRange.toString(), touch });
+        annotationRange, touch });
     };
     const selected = () => {
       if (mathFinished || toolbar.current?.contains(document.activeElement) ||
@@ -633,7 +632,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
   function startAnnotation(trigger: HTMLElement) {
     if (!target?.annotationRange) return;
     if (annotations.start(target.element, target.element.dataset.highlightView as HighlightView,
-      target.annotationRange, target.excerpt ?? "", trigger)) {
+      target.annotationRange, trigger)) {
       window.getSelection()?.removeAllRanges();
       setTarget(null);
     }

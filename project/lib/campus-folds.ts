@@ -165,6 +165,24 @@ function headingExampleStarter(el: HtmlElement): { label: string } | undefined {
   return { label };
 }
 
+// Standalone theorem / property headings such as `### 定理 1（有界性定理）`,
+// `### 定理 4：导数为零则函数为常数`, `### 性质 1.1：转置不改变特征值`.
+// Topic headings (`### 1.2 性质`, `### 长度的性质与柯西不等式`) stay headings.
+function headingTheoremStarter(
+  el: HtmlElement,
+): { kind: "theorem" | "property"; label: string } | undefined {
+  const depth = headingDepth(el);
+  if (depth !== 3 && depth !== 4) return undefined;
+  const text = plainText(el).trim().replace(/^\d+(?:\.\d+)*\s+/, "");
+  if (/^(?:定理|推论|引理|命题)(?:\s*\d+(?:\.\d+)*['′’]*)?(?:$|\s*[：:]|\s*[（(])/.test(text)) {
+    return { kind: "theorem", label: text };
+  }
+  if (/^性质(?:\s*\d+(?:\.\d+)*)?(?:\s*[：:]|\s*[（(])/.test(text)) {
+    return { kind: "property", label: text };
+  }
+  return undefined;
+}
+
 function blockquoteLeadLabel(bq: HtmlElement): { label: string; firstP?: HtmlElement; hasRest: boolean } {
   const firstP = bq.children.find(
     (child): child is HtmlElement => child.type === "element" && child.tagName === "p",
@@ -249,7 +267,7 @@ const INLINE_LEAD_BOLD =
 function isStandaloneTopicBold(p: HtmlElement): boolean {
   const info = leadingStrongInfo(p);
   if (!info) return false;
-  if (HARD_STOP_BOLD.test(info.label)) return true;
+  if (HARD_STOP_BOLD.test(info.label) || campusCardStarter(info.label)) return true;
   if (isContinuationBold(info.label)) return false;
   if (INLINE_LEAD_BOLD.test(info.label)) return false;
   if (/[：:]/.test(info.label) && !/^\d+\s*[.．、]/.test(info.label)) return false;
@@ -441,6 +459,7 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
           if (nextDepth !== undefined && nextDepth <= depth) break;
           if (next.tagName === "hr") break;
           if (next.tagName === "blockquote") break;
+          if (isInteractivePre(next)) break;
           if (next.tagName === "p" && isStandaloneTopicBold(next)) break;
         }
         group.push(next);
@@ -490,7 +509,7 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
             j += 1;
             continue;
           }
-          if (headingDepth(next) !== undefined || next.tagName === "hr") break;
+          if (headingDepth(next) !== undefined || next.tagName === "hr" || isInteractivePre(next)) break;
 
           if (next.tagName === "blockquote") {
             // Multiple-choice answers (`**答案：D。**`) followed immediately by `> **补充说明**`.
@@ -700,8 +719,13 @@ function groupCards(nodes: RootContent[]): RootContent[] {
       }
     } else {
       const hEx = headingExampleStarter(node);
+      const hTheorem = hEx ? undefined : headingTheoremStarter(node);
       if (hEx) {
         cardInfo = { kind: "example", label: hEx.label };
+        isHeadingCard = true;
+        startDepth = headingDepth(node);
+      } else if (hTheorem) {
+        cardInfo = hTheorem;
         isHeadingCard = true;
         startDepth = headingDepth(node);
       }
@@ -762,7 +786,7 @@ function groupCards(nodes: RootContent[]): RootContent[] {
         group.push(next);
         j += 1;
         // A leading blockquote right after an example heading is its quoted problem statement.
-        if (isHeadingCard && wasEmpty) promptEnd = group.length;
+        if (isHeadingCard && cardInfo.kind === "example" && wasEmpty) promptEnd = group.length;
         continue;
       }
       // Interactive canvas blocks and their lecture figures stay visible outside folds.
@@ -776,13 +800,14 @@ function groupCards(nodes: RootContent[]): RootContent[] {
           // Stop on any new card, definition, problem, or unrelated section header.
           const mergedExamplePrompt =
             isHeadingCard &&
+            cardInfo.kind === "example" &&
             contentBlocks === 0 &&
             statementBlocks === 0 &&
             paragraphBlocks === 0 &&
             !isBareExampleHeading(node) &&
             campusCardStarter(nextStrong.label)?.kind === "example";
           const prompt =
-            (isHeadingCard && !statementBlocks && /^题目[。．：:]?$/.test(nextStrong.label)) ||
+            (isHeadingCard && cardInfo.kind === "example" && !statementBlocks && /^题目[。．：:]?$/.test(nextStrong.label)) ||
             mergedExamplePrompt;
           promptBlock = Boolean(prompt);
           const boundaryBold =

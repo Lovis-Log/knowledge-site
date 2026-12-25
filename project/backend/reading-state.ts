@@ -73,11 +73,15 @@ export async function getReadingState(
       .bind(account, target.book, target.chapter)
     : null;
   if (!highlights) return { account, progress: (await progress.all<ReadingProgressEntry>()).results, highlights: [] };
-  const [positions, marks] = await Promise.all([progress.all<ReadingProgressEntry>(), highlights.all<ReadingHighlight>()]);
+  const [positions, marks] = typeof db.batch === "function"
+    ? await db.batch([progress, highlights])
+    : await Promise.all([progress.all<ReadingProgressEntry>(), highlights.all<ReadingHighlight>()]);
   return {
     account,
-    progress: positions.results,
-    highlights: marks.results.map(({ format, ...mark }) => format === 1 ? { ...mark, format } : mark),
+    progress: (positions.results ?? []) as ReadingProgressEntry[],
+    highlights: ((marks.results ?? []) as ReadingHighlight[]).map(({ format, ...mark }) =>
+      format === 1 ? { ...mark, format } : mark,
+    ),
   };
 }
 

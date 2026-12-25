@@ -1,3 +1,4 @@
+import "katex/dist/katex.min.css";
 import { FavoritesView } from "@/components/favorites";
 import { personalShelves } from "@/content/personal-shelves";
 

@@ -15,30 +15,35 @@ export const landingCopy = {
   closingDescription: { zh: "验证邮箱并注册，登录即可进入书库。", en: "Verify your email to create an account, then sign in to enter the library." },
 } as const;
 
+export const landingStoryCourse = {
+  zh: "工科数学分析 · 第 16 讲",
+  en: "Mathematical Analysis · Lecture 16",
+} as const;
+
 export const landingScenes = [
   {
     name: { zh: "01　选书", en: "01　Browse" },
-    title: { zh: "找到感兴趣的内容", en: "Find a course" },
-    description: { zh: "课程与专题分门别类，按章节有序编排。既可以从头学习，也可以直接翻到想了解的部分。", en: "Browse by subject. Start at the beginning or go straight to the chapter that interests you." },
-    detail: { zh: "主题书架 · 章节目录 · 原始资料", en: "Subjects · Chapters · Sources" },
+    title: { zh: "找到想学习的内容", en: "Find what you want to learn" },
+    description: { zh: "课程与专题分门别类，按章节有序编排。支持 3D 书架预览与知识图谱，既可以从头系统学习，也可以直接翻到想了解的部分。", en: "Browse by subject with 3D shelves and a knowledge graph. Start at the beginning or go straight to the chapter you want to learn." },
+    detail: { zh: "3D 书架 · 知识图谱 · 章节目录", en: "3D shelves · Knowledge graph · Chapters" },
     image: "shelf",
-    alt: { zh: "专业课程书架上的 MIT 线性代数与其他课程", en: "MIT Linear Algebra on the course shelf" },
+    alt: { zh: "校内课程 3D 书架上的工科数学分析与其他课程", en: "Engineering Mathematical Analysis and other courses on the 3D library shelf" },
   },
   {
     name: { zh: "02　阅读", en: "02　Read" },
-    title: { zh: "理解每一步推导", en: "Follow the reasoning" },
-    description: { zh: "结合文字、公式与图示，从直观认识到严谨推导，梳理概念之间的联系。", en: "Read the explanation alongside the diagram. See how a geometric idea leads to each step in the derivation." },
-    detail: { zh: "几何直观 · 公式推导 · 例题解析", en: "Diagrams · Derivations · Worked examples" },
+    title: { zh: "理解每一步推导", en: "Follow every derivation" },
+    description: { zh: "结合文字、公式、折叠证明与交互式可视化图，拖动参数直观观察变化过程，梳理概念之间的联系。", en: "Read explanations alongside collapsible proofs and interactive visualizations—adjust parameters directly to see how each step works." },
+    detail: { zh: "交互可视化 · 公式推导 · 折叠证明", en: "Interactive visuals · Derivations · Collapsible proofs" },
     image: "read",
-    alt: { zh: "MIT 线性代数第 15 讲，向量投影到直线的示意图与公式", en: "Lecture 15 of MIT Linear Algebra, with a diagram and equations for projection onto a line" },
+    alt: { zh: "工科数学分析第 16 讲，带佩亚诺余项的泰勒定理与交互式泰勒逼近图", en: "Lecture 16 of Mathematical Analysis, showing Taylor’s theorem with an interactive approximation figure" },
   },
   {
     name: { zh: "03　批注", en: "03　Annotate" },
-    title: { zh: "留下自己的思考", en: "Add your own thoughts" },
-    description: { zh: "标记重要的段落，在文字与公式旁写下疑问和理解，留待日后重读。", en: "Highlight a passage and leave a question or an explanation beside the text or equation for your next reading." },
-    detail: { zh: "高亮标记 · 私人批注 · 实时保存", en: "Highlights · Private notes · Autosave" },
+    title: { zh: "留下自己的思考", en: "Capture your own insights" },
+    description: { zh: "标记重要段落、在文字与公式旁写下疑问和理解，还能一键收藏定理、性质与例题知识卡片，留待日后复习。", en: "Highlight passages, leave private notes beside text or equations, and bookmark theorem or example knowledge cards for later review." },
+    detail: { zh: "高亮标记 · 私人批注 · 收藏知识卡片", en: "Highlights · Private notes · Saved study cards" },
     image: "mark",
-    alt: { zh: "同一段推导中高亮的误差向量垂直条件", en: "The perpendicularity condition highlighted in the same derivation" },
+    alt: { zh: "同一讲中收藏泰勒定理知识卡片并高亮批注余项公式", en: "Bookmarking the Taylor theorem knowledge card and annotating the same lecture" },
   },
 ] as const;
 
@@ -64,9 +69,9 @@ export const landingVolumes = [
 ] as const;
 
 export const landingFeatures = [
-  { title: { zh: "高亮与批注", en: "Highlights and notes" }, description: { zh: "选中文字或公式，标记重点，随时添加私人批注。支持 Markdown、数学公式与代码。", en: "Highlight text or equations and add private notes with Markdown, math and code." } },
-  { title: { zh: "阅读进度", en: "Reading progress" }, description: { zh: "自动记录阅读位置，下次打开时，可以从篇首重读，也可以接着上次的进度继续。", en: "Your place is saved automatically. Start again from the top or choose Resume reading to return to the passage." } },
-  { title: { zh: "阅读偏好", en: "Reading preferences" }, description: { zh: "自由调整字号、主题与篇内目录。部分文章提供中英文版本，方便对照阅读。", en: "Adjust the text size, theme and outline. For bilingual articles, switch between Chinese and English." } },
+  { title: { zh: "高亮、批注与知识卡片", en: "Highlights, notes & study cards" }, description: { zh: "选中文字或公式标记重点、添加私人批注（支持 Markdown、公式与代码），还可一键收藏核心知识卡片。", en: "Highlight text or equations, add private notes with Markdown, math and code, and bookmark core study cards." } },
+  { title: { zh: "阅读进度与最近学习", en: "Reading progress & recents" }, description: { zh: "自动记录阅读位置与学习历史，随时从书库续读，也可以在章节内回到上次停留处。", en: "Your place and history are saved automatically. Resume from recent cards or return right to where you left off." } },
+  { title: { zh: "交互图解与阅读偏好", en: "Interactive visuals & preferences" }, description: { zh: "核心课程配有折叠证明与交互式可视化图，支持自由调整字号、主题、目录与双语对照阅读。", en: "Core courses include collapsible proofs and interactive figures, plus customizable text size, theme, outline and bilingual view." } },
 ] as const;
 
 export const landingQuestions = [

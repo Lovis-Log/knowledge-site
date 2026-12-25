@@ -1,7 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Window } from "happy-dom";
-import { createAnnotationAnchor, indexAnnotations, resolveAnnotation } from "../../lib/reading-annotation-anchor";
+import {
+  createAnnotationAnchor,
+  indexAnnotations,
+  resolveAnnotation,
+  selectionExcerpt,
+  serializeAnnotationExcerpt,
+} from "../../lib/reading-annotation-anchor";
 
 function withDocument(run: (root: HTMLElement) => void) {
   const window = new Window();
@@ -65,4 +71,76 @@ test("identical formulas with identical surrounding text are only placed at offs
   assert.equal(resolveAnnotation(index, mark)[0]?.startContainer, second);
   root.innerHTML = `<h2 id="proof">Proof</h2>${repeated}`;
   assert.deepEqual(resolveAnnotation(indexAnnotations(root), mark), []);
+}));
+
+test("serializeAnnotationExcerpt preserves inline and display TeX for quote titles", () => {
+  assert.equal(
+    serializeAnnotationExcerpt([
+      { kind: "text", text: "（5） " },
+      {
+        kind: "math",
+        text: "  \\displaystyle\\int_{0}^{+\\infty}\n \\dfrac{x\\ln x}{(1+x^2)^2}\\,\\mathrm dx ",
+        display: true,
+      },
+      { kind: "text", text: "．" },
+    ]),
+    "（5） $\\displaystyle\\int_{0}^{+\\infty} \\dfrac{x\\ln x}{(1+x^2)^2}\\,\\mathrm dx$．",
+  );
+  assert.equal(
+    serializeAnnotationExcerpt([
+      { kind: "inline-code", text: "int main()" },
+      { kind: "text", text: "\n   " },
+      { kind: "math", text: "x^2 \\ge 0", display: false },
+    ]),
+    "int main() $x^2 \\ge 0$",
+  );
+  assert.equal(
+    serializeAnnotationExcerpt([
+      { kind: "math", text: "   ", display: false },
+      { kind: "text", text: "plain" },
+    ]),
+    "plain",
+  );
+  const long = serializeAnnotationExcerpt([
+    { kind: "text", text: "A " },
+    { kind: "math", text: "x+".repeat(600), display: false },
+    { kind: "text", text: " B" },
+  ]);
+  assert.ok(long.length <= 1000);
+  assert.equal((long.match(/(?<!\\)\$/g) ?? []).length % 2, 0, "truncation must not split a formula");
+});
+
+test("selection excerpts keep formula TeX while anchor quotes stay hash-compatible", () => withDocument((root) => {
+  root.innerHTML = `<p>Before <span class="katex"><span class="katex-mathml"><annotation encoding="application/x-tex">x^2</annotation></span><span class="katex-html">x2</span></span> and after.</p>`;
+  const p = root.querySelector("p")!;
+  const range = new Range();
+  range.setStart(p.firstChild!, 0);
+  range.setEnd(p.lastChild!, p.lastChild!.textContent!.length);
+  const index = indexAnnotations(root);
+  const excerpt = selectionExcerpt(index, range);
+  assert.equal(excerpt, "Before $x^2$ and after.");
+  const mark = createAnnotationAnchor(index, "zh", range, excerpt);
+  assert.ok(mark);
+  assert.equal(mark.excerpt, excerpt);
+  assert.match(mark.anchor.quote, /^Before \ufffc[0-9a-f]{64}\ufffc and after\.$/);
+  assert.equal(resolveAnnotation(index, mark).length, 3);
+}));
+
+test("selection excerpts collapse multi-line display TeX into one delimited formula", () => withDocument((root) => {
+  root.innerHTML = `<p>Then</p>${formula("A\n=\\frac{1}{2}", "A=12")}`;
+  const range = new Range();
+  range.selectNodeContents(root);
+  const index = indexAnnotations(root);
+  assert.equal(selectionExcerpt(index, range), "Then $A =\\frac{1}{2}$");
+}));
+
+test("long supplied excerpts are truncated without splitting TeX delimiters", () => withDocument((root) => {
+  root.innerHTML = `<p>${"x".repeat(10)}</p>`;
+  const range = new Range();
+  range.selectNodeContents(root.firstElementChild!);
+  const index = indexAnnotations(root);
+  const mark = createAnnotationAnchor(index, "zh", range, `start $${"a".repeat(2000)}$`);
+  assert.ok(mark);
+  assert.ok(mark.excerpt.length <= 1000);
+  assert.equal((mark.excerpt.match(/(?<!\\)\$/g) ?? []).length % 2, 0);
 }));

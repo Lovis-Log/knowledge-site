@@ -1,3 +1,6 @@
+import { sha256 } from "@noble/hashes/sha2.js";
+import { bytesToHex } from "@noble/hashes/utils.js";
+import { truncateSafeMathText } from "../lib/favorite-cards";
 import { annotationMarkdownLimit, annotationTitleLimit, type AnnotationAnchor, type ReadingAnnotation } from "../lib/reading-annotation-types";
 
 type Target = { book: string; chapter: string };
@@ -36,6 +39,9 @@ const headingLimit = 250;
 const sourceVersionLimit = 128;
 const uuidPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const encoder = new TextEncoder();
+const formulaBoundary = "\ufffc";
+const formulaTokenPattern = /\ufffc([^\ufffc]*)\ufffc/g;
+const formulaFingerprintPattern = /^[0-9a-f]{64}$/;
 const annotationColumns =
   "id,view,start,quote,prefix,suffix,anchor_format AS format,heading,excerpt," +
   "source_version AS sourceVersion,markdown,title,revision,created_at AS createdAt,updated_at AS updatedAt";
@@ -326,17 +332,301 @@ async function remove(
   return writeFailure(db, account, target, id, "delete", operationId, fail);
 }
 
+const mathFingerprintEncoder = new TextEncoder();
+function mathFingerprint(value: string) {
+  return bytesToHex(sha256(mathFingerprintEncoder.encode(value)));
+}
+
+function mathFingerprintIndex(): Map<string, string> {
+  return new Map<string, string>();
+}
+
+/**
+ * Extract every inline and display formula from chapter Markdown, keyed by the
+ * same SHA-256 fingerprint that the reader's annotation index embeds inside
+ * `reading_annotations.quote`. Mirrors remark-math's delimiter handling
+ * (fenced/inline code, escaped dollars, blockquote-prefixed display math,
+ * `$$...$$` inline math, and leading/trailing padding).
+ */
+export function extractMarkdownMathFingerprints(markdown: string): Map<string, string> {
+  const fingerprints = mathFingerprintIndex();
+  const add = (tex: string) => {
+    if (!tex) return;
+    fingerprints.set(mathFingerprint(tex), tex);
+    if (tex.includes("\n")) fingerprints.set(mathFingerprint(tex.replace(/\n/g, "\r\n")), tex);
+  };
+  const lines = markdown.replace(/\r\n?/g, "\n").split("\n");
+  const quoteMarker = /^ {0,3}> ?/;
+  const quotePrefixInfo = (line: string) => {
+    let length = 0;
+    let markers = 0;
+    while (true) {
+      const match = quoteMarker.exec(line.slice(length));
+      if (!match) break;
+      length += match[0].length;
+      markers++;
+    }
+    return { length, markers };
+  };
+  const stripQuoteMarkers = (line: string, markers: number) => {
+    let index = 0;
+    for (let count = 0; count < markers; count++) {
+      const match = quoteMarker.exec(line.slice(index));
+      if (!match) break;
+      index += match[0].length;
+    }
+    return line.slice(index);
+  };
+  const listMarker = (rest: string) => {
+    const match = /^ {0,3}(?:[-+*]|\d{1,9}[.)])([ \t]+)/.exec(rest);
+    return match ? match[0].length : 0;
+  };
+  const closesMarker = (rest: string, marker: string, min: number) => {
+    const trimmed = rest.replace(/^ {0,3}/, "");
+    let count = 0;
+    while (trimmed[count] === marker) count++;
+    return count >= min && !trimmed.slice(count).trim();
+  };
+
+  let i = 0;
+  while (i < lines.length) {
+    const raw = lines[i];
+    const quoteInfo = quotePrefixInfo(raw);
+    const afterQuote = raw.slice(quoteInfo.length);
+    const leadingList = listMarker(afterQuote);
+    const fence = /^ {0,3}(`{3,}|~{3,})/.exec(afterQuote.slice(leadingList));
+    if (fence) {
+      const marker = fence[1][0];
+      const length = fence[1].length;
+      i++;
+      while (i < lines.length) {
+        const rest = lines[i].slice(quotePrefixInfo(lines[i]).length);
+        i++;
+        if (closesMarker(rest, marker, length)) break;
+      }
+      continue;
+    }
+
+    const flowRest = afterQuote.slice(leadingList);
+    const listIndent = leadingList;
+    const open = /^([ \t]*)(\${2,})[ \t]*$/.exec(flowRest);
+    if (open) {
+      const fenceLength = open[2].length;
+      const indent = open[1].length;
+      const content: string[] = [];
+      let j = i + 1;
+      while (j < lines.length) {
+        const rest = stripQuoteMarkers(lines[j], quoteInfo.markers);
+        let cut = 0;
+        while (cut < indent && rest[cut] === " ") cut++;
+        let line = rest.slice(cut);
+        if (listIndent) {
+          let spaces = 0;
+          while (spaces < listIndent && line[spaces] === " ") spaces++;
+          line = line.slice(spaces);
+        }
+        if (closesMarker(line, "$", fenceLength)) {
+          j++;
+          break;
+        }
+        content.push(line);
+        j++;
+      }
+      add(content.join("\n"));
+      i = j;
+      continue;
+    }
+
+    const chunkLines: string[] = [];
+    let j = i;
+    while (j < lines.length) {
+      const rest = lines[j].slice(quotePrefixInfo(lines[j]).length);
+      if (!rest.trim()) break;
+      if (/^ {0,3}(`{3,}|~{3,})/.test(rest)) break;
+      if (/^ {0,3}#{1,6}(?:\s|$)/.test(rest) && chunkLines.length > 0) break;
+      if (/^[ \t]*\${2,}[ \t]*$/.test(rest) && j > i) break;
+      chunkLines.push(rest);
+      j++;
+    }
+    if (!chunkLines.length) {
+      i++;
+      continue;
+    }
+    scanInlineMath(chunkLines.join("\n"), add);
+    i = j;
+  }
+  return fingerprints;
+}
+
+function scanInlineMath(chunk: string, add: (tex: string) => void) {
+  let pos = 0;
+  while (pos < chunk.length) {
+    const char = chunk[pos];
+    if (char === "\\") {
+      pos += Math.min(2, chunk.length - pos);
+      continue;
+    }
+    if (char === "`") {
+      let ticks = 0;
+      while (chunk[pos + ticks] === "`") ticks++;
+      let cursor = pos + ticks;
+      let end = -1;
+      while (cursor < chunk.length) {
+        if (chunk[cursor] === "`") {
+          let close = 0;
+          while (chunk[cursor + close] === "`") close++;
+          if (close === ticks) {
+            end = cursor + close;
+            break;
+          }
+          cursor += close;
+        } else cursor++;
+      }
+      pos = end === -1 ? pos + ticks : end;
+      continue;
+    }
+    if (char !== "$") {
+      pos++;
+      continue;
+    }
+    let open = 0;
+    while (chunk[pos + open] === "$") open++;
+    const start = pos + open;
+    let cursor = start;
+    let close = -1;
+    while (cursor < chunk.length) {
+      if (chunk[cursor] === "$") {
+        let run = 0;
+        while (chunk[cursor + run] === "$") run++;
+        if (run === open) {
+          close = cursor;
+          break;
+        }
+        cursor += run;
+      } else cursor++;
+    }
+    if (close === -1) {
+      pos = start;
+      continue;
+    }
+    let tex = chunk.slice(start, close);
+    const padStart = tex[0] === " " || tex[0] === "\n";
+    const padEnd = tex.length > 0 && (tex[tex.length - 1] === " " || tex[tex.length - 1] === "\n");
+    if (padStart && padEnd && tex.slice(1, -1).length > 0) tex = tex.slice(1, -1);
+    add(tex);
+    pos = close + open;
+  }
+}
+
+/** True when a stored excerpt lacks math delimiters but its anchor quote contains formulas. */
+export function needsExcerptRecovery(excerpt: string, quote: string) {
+  return Boolean(quote) && quote.includes(formulaBoundary) && !excerpt.includes("$");
+}
+
+/**
+ * Replace formula fingerprints in an anchor quote with `$...$` TeX from the
+ * chapter's formulas, or fall back to the stored excerpt when any formula
+ * cannot be resolved.
+ */
+export function recoverExcerptFromQuote(
+  excerpt: string,
+  quote: string,
+  fingerprints: ReadonlyMap<string, string>,
+): string {
+  if (!needsExcerptRecovery(excerpt, quote)) return excerpt;
+  let resolved = true;
+  const recovered = quote.replace(formulaTokenPattern, (match, inner: string) => {
+    const tex = fingerprints.get(inner);
+    if (tex !== undefined) return `$${tex.replace(/\s+/gu, " ").trim()}$`;
+    // Older anchors may carry raw TeX between formula boundaries.
+    if (inner && !formulaFingerprintPattern.test(inner)) {
+      return `$${inner.replace(/\s+/gu, " ").trim()}$`;
+    }
+    resolved = false;
+    return match;
+  });
+  if (!resolved || recovered === quote) return excerpt;
+  const normalized = recovered.replace(/\s+/gu, " ").trim();
+  return normalized ? truncateSafeMathText(normalized, excerptLimit) : excerpt;
+}
+
+type ChapterContent = {
+  versions?: Partial<Record<string, { body?: unknown }>>;
+  translation?: { body?: unknown };
+};
+
+function chapterBodies(json: string): Partial<Record<AnnotationAnchor["view"], string>> {
+  try {
+    const chapter = JSON.parse(json) as ChapterContent;
+    const body = (value: unknown) => (typeof value === "string" ? value : undefined);
+    return {
+      zh: body(chapter.versions?.zh?.body),
+      en: body(chapter.versions?.en?.body),
+      translation: body(chapter.translation?.body),
+    };
+  } catch {
+    return {};
+  }
+}
+
+export type AnnotationPageRow = Pick<AnnotationRow,
+  "id" | "title" | "excerpt" | "quote" | "markdown" | "updatedAt" | "revision" | "start" | "view"> &
+  Target & { cursor: number };
+
 // Stable cursor even when an edit changes the sort order while the library loads.
 export async function annotationPage(db: D1DatabaseSession, account: string, before: number) {
   const limit = 64;
   const { results } = await db.prepare(
-    `SELECT rowid AS cursor, book, chapter, id, title, excerpt, markdown, updated_at AS updatedAt,
+    `SELECT rowid AS cursor, book, chapter, id, title, excerpt, quote, markdown, updated_at AS updatedAt,
             revision, start, view FROM reading_annotations
      WHERE user_id=? AND deleted=0 AND rowid < ? ORDER BY rowid DESC LIMIT ?`,
-  ).bind(account, before, limit + 1).all<Pick<AnnotationRow,
-    "id" | "title" | "excerpt" | "markdown" | "updatedAt" | "revision" | "start" | "view"> & Target & { cursor: number }>();
+  ).bind(account, before, limit + 1).all<AnnotationPageRow>();
   const next = results.length > limit ? results[limit - 1].cursor : null;
   return { next, rows: results.slice(0, limit) };
+}
+
+/**
+ * Recover TeX-bearing excerpts for existing annotation rows whose stored
+ * excerpt flattened KaTeX output. Chapter Markdown is batch-fetched once per
+ * unique chapter in the page and each chapter is scanned at most once.
+ */
+export async function annotationPageExcerpts(
+  db: D1DatabaseSession,
+  contentVersion: string,
+  rows: readonly AnnotationPageRow[],
+  resolveTarget: (book: string, chapter: string) => Target,
+): Promise<string[]> {
+  const excerpts = rows.map((row) => row.excerpt);
+  const pending = rows
+    .map((row, index) => ({ row, index, target: resolveTarget(row.book, row.chapter) }))
+    .filter(({ row }) => needsExcerptRecovery(row.excerpt, row.quote));
+  if (!pending.length) return excerpts;
+  const keys = new Map<string, Target>();
+  for (const { target } of pending) {
+    if (target.book && target.chapter) keys.set(`chapters/${target.book}/${target.chapter}`, target);
+  }
+  if (!keys.size) return excerpts;
+  const keyList = [...keys.keys()];
+  const placeholders = keyList.map(() => "?").join(",");
+  const { results } = await db.prepare(
+    `SELECT key, json FROM content_entries WHERE version_id=? AND key IN (${placeholders})`,
+  ).bind(contentVersion, ...keyList).all<{ key: string; json: string }>();
+  const bodies = new Map<string, Partial<Record<AnnotationAnchor["view"], string>>>();
+  for (const entry of results) bodies.set(entry.key, chapterBodies(entry.json));
+  const fingerprintIndexes = new Map<string, Map<string, string>>();
+  for (const { row, index, target } of pending) {
+    const key = `chapters/${target.book}/${target.chapter}`;
+    const body = bodies.get(key)?.[row.view];
+    if (!body) continue;
+    const cacheKey = `${key}\u0000${row.view}`;
+    let fingerprints = fingerprintIndexes.get(cacheKey);
+    if (!fingerprints) {
+      fingerprints = extractMarkdownMathFingerprints(body);
+      fingerprintIndexes.set(cacheKey, fingerprints);
+    }
+    excerpts[index] = recoverExcerptFromQuote(row.excerpt, row.quote, fingerprints);
+  }
+  return excerpts;
 }
 
 export async function getReadingAnnotations(

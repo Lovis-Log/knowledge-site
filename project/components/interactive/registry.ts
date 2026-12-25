@@ -10,6 +10,10 @@ const StandingWaveScene = lazy(() => import("./scenes/standing-wave").then(modul
 const DijkstraStepScene = lazy(() => import("./scenes/dijkstra-step").then(module => ({ default: module.DijkstraStepScene })));
 const RecursionStackScene = lazy(() => import("./scenes/recursion-stack").then(module => ({ default: module.RecursionStackScene })));
 const LinkedListInsertScene = lazy(() => import("./scenes/linked-list-insert").then(module => ({ default: module.LinkedListInsertScene })));
+const QuadraticPrincipalAxesScene = lazy(() => import("./scenes/quadratic-principal-axes").then(module => ({ default: module.QuadraticPrincipalAxesScene })));
+const EulerHandshakeScene = lazy(() => import("./scenes/euler-handshake").then(module => ({ default: module.EulerHandshakeScene })));
+const RiemannSumIntegralScene = lazy(() => import("./scenes/riemann-sum-integral").then(module => ({ default: module.RiemannSumIntegralScene })));
+const YoungInterferenceScene = lazy(() => import("./scenes/young-interference").then(module => ({ default: module.YoungInterferenceScene })));
 
 const BUILTIN_SCENES: readonly SceneDefinition[] = [
   {
@@ -115,6 +119,58 @@ const BUILTIN_SCENES: readonly SceneDefinition[] = [
       en: "Compare safe vs reversed pointer assignment order to see node leak and self-loop bugs.",
     },
     Component: LinkedListInsertScene,
+  },
+  {
+    id: "quadratic-principal-axes",
+    course: "campus-linear-algebra-analytic-geometry",
+    title: {
+      zh: "二维实二次型等高线与主轴旋转",
+      en: "2D Real Quadratic Form Contours & Principal Axes",
+    },
+    summary: {
+      zh: "调节对称矩阵 a、b、c 或切换预设，观察等高线形态、特征值、主轴旋转角与惯性指数。",
+      en: "Tune a, b, c or pick presets to inspect level curves, eigenvalues, principal-axis rotation, and inertia.",
+    },
+    Component: QuadraticPrincipalAxesScene,
+  },
+  {
+    id: "euler-handshake",
+    course: "campus-discrete-mathematics",
+    title: {
+      zh: "握手定理与欧拉回路交互实验",
+      en: "Handshaking Lemma & Eulerian Trail Lab",
+    },
+    summary: {
+      zh: "点选顶点增删边，实时核对度数和 2e 与奇度顶点个数，并按 Hierholzer 逐步回放欧拉迹。",
+      en: "Toggle edges by tapping vertices, verify Σd(v)=2e and odd counts, and step through Hierholzer's Euler trail.",
+    },
+    Component: EulerHandshakeScene,
+  },
+  {
+    id: "riemann-sum-integral",
+    course: "campus-mathematical-analysis",
+    title: {
+      zh: "定积分黎曼和与分割逼近",
+      en: "Definite Integral Riemann Sum & Partition Convergence",
+    },
+    summary: {
+      zh: "切换函数与左端点、右端点、中点或梯形取法，调节分割数 n 观察矩形与误差收敛。",
+      en: "Switch functions and left, right, midpoint or trapezoid rules; tune n to watch sums and errors converge.",
+    },
+    Component: RiemannSumIntegralScene,
+  },
+  {
+    id: "young-interference",
+    course: "campus-basic-physics",
+    title: {
+      zh: "杨氏双缝干涉条纹与光强分布",
+      en: "Young's Double-Slit Interference Fringes & Intensity",
+    },
+    summary: {
+      zh: "联动波长、缝距与屏距，拖动探测点 P 核对光程差、相位差、真实颜色条纹与光强曲线。",
+      en: "Link wavelength, slit spacing and screen distance; drag probe P to inspect path/phase difference, true-color fringes and intensity.",
+    },
+    Component: YoungInterferenceScene,
   },
 ];
 

@@ -63,6 +63,14 @@ function getCsrf() {
   });
 }
 
+// Deduplicate concurrent in-flight /api/auth/me checks (e.g. header + protected shell
+// on tab resume) without caching settled responses across subsequent fail-closed checks.
+let authMeInflight: Promise<unknown> | undefined;
+
+export function clearAuthMeCache() {
+  authMeInflight = undefined;
+}
+
 async function send<T>(
   path: string,
   method: string,
@@ -102,6 +110,7 @@ async function send<T>(
         ? Math.ceil(Number(response.headers.get("Retry-After"))) : undefined,
     );
   if (method === "POST" && sessionMutations.has(path) && typeof window !== "undefined") {
+    clearAuthMeCache();
     window.dispatchEvent(new Event("account:updated"));
     try {
       if (typeof BroadcastChannel === "undefined") {
@@ -121,7 +130,18 @@ export async function api<T>(
   data?: unknown,
   options?: { keepalive?: boolean },
 ): Promise<T> {
-  if (method === "GET") return send<T>(path, method, data);
+  if (method === "GET") {
+    if (path === "/api/auth/me" && typeof window !== "undefined") {
+      if (!authMeInflight) {
+        const request = send<T>(path, method, data).finally(() => {
+          if (authMeInflight === request) authMeInflight = undefined;
+        });
+        authMeInflight = request;
+      }
+      return authMeInflight as Promise<T>;
+    }
+    return send<T>(path, method, data);
+  }
   const token = getCsrf();
   try {
     return await send<T>(path, method, data, await token, options?.keepalive);

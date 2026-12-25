@@ -55,8 +55,40 @@ export function navigateDocument(href: string, mode: "assign" | "replace" = "ass
   window.location[mode](href);
 }
 
-export function ReaderLink({ href, onNavigate, onClick, scroll, ...props }: Omit<ComponentProps<typeof Link>, "href"> & { href: string }) {
-  return <Link {...props} href={href} scroll={scroll ?? false} onClick={(event) => {
+export function ReaderLink({
+  href,
+  onNavigate,
+  onClick,
+  onPointerEnter,
+  onFocus,
+  scroll,
+  prefetch,
+  intentPrefetch = false,
+  ...props
+}: Omit<ComponentProps<typeof Link>, "href"> & { href: string; intentPrefetch?: boolean }) {
+  const [armed, setArmed] = useState(false);
+  const warm = () => {
+    if (!intentPrefetch || armed) return;
+    if (typeof navigator !== "undefined") {
+      const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+      if (conn?.saveData) return;
+    }
+    setArmed(true);
+  };
+  return <Link
+    {...props}
+    href={href}
+    prefetch={armed ? undefined : prefetch}
+    scroll={scroll ?? false}
+    onPointerEnter={(event) => {
+      warm();
+      onPointerEnter?.(event);
+    }}
+    onFocus={(event) => {
+      warm();
+      onFocus?.(event);
+    }}
+    onClick={(event) => {
     onClick?.(event);
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     try {

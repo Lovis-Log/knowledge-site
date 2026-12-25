@@ -1,11 +1,13 @@
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
+import { truncateSafeMathText } from "./favorite-cards";
 import { indexHighlightText, rangesForSpan, selectionSpan, type HighlightIndex } from "./highlight-anchor";
 import type { AnnotationAnchor, NewAnnotation } from "./reading-annotation-types";
 import type { HighlightView } from "./reading-state-types";
 
 const encoder = new TextEncoder();
 const formulaBoundary = "\ufffc";
+const excerptLimit = 1000;
 const fingerprint = (value: string) => bytesToHex(sha256(encoder.encode(value)));
 
 export function indexAnnotations(element: HTMLElement) {
@@ -44,6 +46,27 @@ export function annotationExcerpt(ranges: readonly Range[]): AnnotationExcerptPa
     previousCode = code;
   }
   return parts;
+}
+
+/**
+ * Serialize excerpt parts into a single-line string that preserves each
+ * formula as `$...$` TeX so `AnnotationTitle` and exports render real math,
+ * bounded to the stored excerpt limit without cutting a formula in half.
+ */
+export function serializeAnnotationExcerpt(parts: readonly AnnotationExcerptPart[]): string {
+  const raw = parts.map((part) => {
+    if (part.kind !== "math") return part.text;
+    const tex = part.text.replace(/\s+/gu, " ").trim();
+    return tex ? `$${tex}$` : "";
+  }).join("").replace(/\s+/gu, " ").trim();
+  return truncateSafeMathText(raw, excerptLimit);
+}
+
+/** Build a TeX-preserving excerpt from the anchored span of a DOM selection. */
+export function selectionExcerpt(info: AnnotationIndex, range: Range): string {
+  const span = selectionSpan(info.index, range);
+  if (!span) return "";
+  return serializeAnnotationExcerpt(annotationExcerpt(rangesForSpan(info.index, span.start, span.end)));
 }
 
 function nodeAt(index: HighlightIndex, offset: number) {
@@ -100,7 +123,7 @@ export function createAnnotationAnchor(info: AnnotationIndex, view: HighlightVie
   const ambiguous = quote.includes(formulaBoundary) && occurrences(text, quote).some((at) =>
     at !== start && headingAt(info, at) === heading && matchContext(text, anchor, at));
   const original = excerpt.trim().replace(/\s+/gu, " ");
-  return { anchor, sourceVersion: info.version + (ambiguous ? ":ambiguous" : ""), excerpt: original.slice(0, 1000) };
+  return { anchor, sourceVersion: info.version + (ambiguous ? ":ambiguous" : ""), excerpt: truncateSafeMathText(original, excerptLimit) };
 }
 
 export function resolveAnnotation(info: AnnotationIndex, { anchor, sourceVersion }: Pick<NewAnnotation, "anchor" | "sourceVersion">) {
