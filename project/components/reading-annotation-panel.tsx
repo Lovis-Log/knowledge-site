@@ -502,14 +502,14 @@ export function ReadingAnnotationPanel({
             <div className={styles.editorWorkspace}>
               <div className={styles.editorRail}>
                 <div className={styles.segmented} role="group" {...uiLabel("编辑或预览批注", "Edit or preview annotation")}>
-                  <button type="button" aria-pressed={!previewing} {...uiLabel("编辑", "Edit")} onClick={() => setPreviewing(false)}>
+                  <button type="button" data-flat-control="" aria-pressed={!previewing} {...uiLabel("编辑", "Edit")} onClick={() => setPreviewing(false)}>
                     <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M12 20h9" />
                       <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
                     </svg>
                     <span className={styles.railTip} aria-hidden="true"><UiText zh="编辑" en="Edit" /></span>
                   </button>
-                  <button type="button" aria-pressed={previewing} {...uiLabel("预览", "Preview")} onClick={() => setPreviewing(true)}>
+                  <button type="button" data-flat-control="" aria-pressed={previewing} {...uiLabel("预览", "Preview")} onClick={() => setPreviewing(true)}>
                     <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
                       <circle cx="12" cy="12" r="3" />

@@ -1655,7 +1655,9 @@ export default {
       if ((path === "/account" || path === "/account/index.html") && ["GET", "HEAD"].includes(request.method)) {
         return new Response(null, { status: 308, headers: { Location: "/library/", "Cache-Control": "no-store" } });
       }
-      const db = env.DB.withSession("first-primary");
+      const protectedMedia =
+        /^\/(?:covers|images|course-materials)\/.*\.(?:webp|png|jpe?g|svg|gif|avif)$/i.test(path);
+      const db = env.DB.withSession(protectedMedia ? "first-unconstrained" : "first-primary");
       if (path === "/api/release" && ["GET", "HEAD"].includes(request.method)) {
         const ready = await releaseReady(db, CONTENT_VERSION, env.AUTH_MODE === "email");
         return json({ commit: RELEASE_COMMIT, contentVersion: CONTENT_VERSION, ready }, ready ? 200 : 503);
@@ -1665,7 +1667,11 @@ export default {
         return json({ code: "METHOD_NOT_ALLOWED" }, 405);
       if (publicPath) return fetchPublicAsset(request, env, path);
       const emailAuth = env.AUTH_MODE === "email";
-      const user = await session(request, db, false, false, emailAuth);
+      let user = await session(request, db, false, false, emailAuth);
+      // If a read replica lags right after login, re-check primary once before rejecting media.
+      if (!user && protectedMedia && /^[a-f0-9]{64}$/.test(cookie(request, SESSION))) {
+        user = await session(request, env.DB.withSession("first-primary"), false, false, emailAuth);
+      }
       if (!user) {
         if (request.headers.get("Accept")?.includes("text/html"))
           return new Response(null, {
@@ -1700,8 +1706,6 @@ export default {
         return new Response(null, { status: 308, headers: { Location: "/admin/users/", "Cache-Control": "no-store" } });
       const response = await fetchAsset(request, env, path);
       const headers = new Headers(response.headers);
-      const protectedMedia =
-        /^\/(?:covers|images|course-materials)\/.*\.(?:webp|png|jpe?g|svg|gif|avif)$/i.test(path);
       if (protectedMedia && response.ok) {
         // Browser-only private cache eliminates repeat D1/network latency across
         // chapter reads while keeping shared/CDN caches off and anonymous access blocked.

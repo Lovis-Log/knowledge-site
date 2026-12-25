@@ -7,6 +7,7 @@ import { BookCover } from "@/components/book-cover";
 import { ChapterList } from "@/components/chapter-list";
 import { ChapterGroupTabs } from "@/components/chapter-group-tabs";
 import { FavoriteButton } from "@/components/favorites";
+import { PageEntry } from "@/components/page-entry";
 import { useContent } from "@/content/client";
 import { useReadingState } from "@/lib/reading-state-client";
 import { bookTitle } from "@/lib/book-titles";
@@ -44,9 +45,9 @@ export default function BookView({ slug, summaries }: { slug: string; summaries:
     : [];
 
   return (
-    <div className="shell">
+    <PageEntry className="shell" stagger>
       {section && (
-        <Link className="book-back" href={`/categories/${section.slug}/`}>
+        <Link className="book-back" href={`/categories/${section.slug}/`} data-entry-item>
           <span aria-hidden="true">←</span>
           <UiText
             zh={`返回${section.name}`}
@@ -54,7 +55,7 @@ export default function BookView({ slug, summaries }: { slug: string; summaries:
           />
         </Link>
       )}
-      <header className="book-header">
+      <header className="book-header" data-entry-item>
         <BookCover book={book} size="sm" priority />
         <div className="book-header__heading">
           {grade ? (
@@ -82,7 +83,7 @@ export default function BookView({ slug, summaries }: { slug: string; summaries:
         </div>
       </header>
 
-      <section className="book-chapters" {...uiLabel("目录")}>
+      <section className="book-chapters" data-entry-item {...uiLabel("目录")}>
         <h2
           id="chapters-heading"
           className="section-heading"
@@ -103,6 +104,6 @@ export default function BookView({ slug, summaries }: { slug: string; summaries:
           <ChapterList book={book} progress={progress} summaries={summaries} />
         )}
       </section>
-    </div>
+    </PageEntry>
   );
 }

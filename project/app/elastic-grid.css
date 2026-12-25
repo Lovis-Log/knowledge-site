@@ -12,3 +12,20 @@
 .atmosphere__grid[data-elastic-active="1"] {
   display: none;
 }
+
+.elastic-grid-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.atmosphere__grid--dark {
+  background-image:
+    linear-gradient(rgba(223, 189, 133, 0.085) 1px, transparent 0),
+    linear-gradient(90deg, rgba(223, 189, 133, 0.085) 1px, transparent 0);
+  background-size:
+    44px 44px,
+    44px 44px;
+}

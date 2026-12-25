@@ -19,7 +19,7 @@ import type { Book, Chapter } from "@/content/types";
 import { useContent } from "@/content/client";
 import { BookCover } from "@/components/book-cover";
 import { FavoriteButton } from "@/components/favorites";
-import { ReaderLink as Link } from "@/components/navigation-feedback";
+import { ReaderLink as Link, startNavigation } from "@/components/navigation-feedback";
 import { UiCount, UiText } from "@/components/ui-text";
 import { bookTitle } from "@/lib/book-titles";
 import { chapterNumberLabel } from "@/lib/chapter-label";
@@ -254,7 +254,7 @@ function BookSpreadDialog({
       const dy = srcCover
         ? srcCover.top + srcCover.height / 2 - spreadRect.top - spreadRect.height / 2
         : 20;
-      const dur = reduced ? 1 : mobile ? 220 : closing ? 420 : 680;
+      const dur = reduced ? 1 : mobile ? 220 : closing ? 380 : 540;
       const t0 = performance.now();
 
       const tick = (now: number) => {
@@ -266,23 +266,39 @@ function BookSpreadDialog({
           backdrop.style.opacity = String(p);
           spread.style.transform = `translateY(${(1 - p) * 18}px) scale(${0.96 + p * 0.04})`;
         } else {
-          const fly = 1 - Math.pow(1 - Math.min(p / 0.72, 1), 3);
-          const ft = Math.max(0, (p - 0.18) / 0.82);
+          const fly = 1 - Math.pow(1 - Math.min(p / 0.68, 1), 3);
+          const ft = Math.max(0, (p - 0.08) / 0.92);
           const fold = ft * ft * (3 - 2 * ft);
           const arc = Math.sin(Math.PI * fold);
           const tx = dx * (1 - fly);
-          const ty = dy * (1 - fly) - 6 * Math.sin(Math.PI * p);
-          const scX = sx + (1 - sx) * fly - 0.06 * arc;
-          const scY = sy + (1 - sy) * fly - 0.06 * arc;
+          const ty = dy * (1 - fly) - 5 * Math.sin(Math.PI * p);
+          const scX = sx + (1 - sx) * fly - 0.05 * arc;
+          const scY = sy + (1 - sy) * fly - 0.05 * arc;
 
           spread.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scX}, ${scY})`;
-          flap.style.display = p >= 0.999 ? "none" : "block";
-          flap.style.transform = `translateZ(2px) rotateY(${-180 * fold}deg)`;
-          flap.style.setProperty("--shade", (0.27 * arc).toFixed(3));
-          const leftVis = String(Math.max(0, (fold - 0.84) / 0.16));
-          leftPage.style.opacity = leftVis;
-          leftBlock.style.opacity = leftVis;
-          backdrop.style.opacity = String(Math.min(1, Math.max(0, (p - 0.65) * 3.8)));
+          if (fold < 0.5) {
+            flap.style.display = "block";
+            flap.style.transform = `translateZ(2px) rotateY(${-180 * fold}deg)`;
+            flap.style.setProperty("--shade", (0.24 * arc).toFixed(3));
+            leftPage.style.visibility = "hidden";
+            leftPage.style.opacity = "0";
+            leftPage.style.transform = "rotateY(90deg)";
+            leftBlock.style.visibility = "hidden";
+            leftBlock.style.opacity = "0";
+            leftBlock.style.transform = "rotateY(90deg)";
+          } else {
+            const backProgress = (fold - 0.5) * 2;
+            const backAngle = 90 * (1 - backProgress);
+            flap.style.display = "none";
+            leftPage.style.visibility = "visible";
+            leftPage.style.opacity = "1";
+            leftPage.style.transform = `translateZ(1px) rotateY(${backAngle}deg)`;
+            leftPage.style.setProperty("--left-shade", (0.22 * (1 - backProgress)).toFixed(3));
+            leftBlock.style.visibility = "visible";
+            leftBlock.style.opacity = "1";
+            leftBlock.style.transform = `rotateY(${backAngle}deg)`;
+          }
+          backdrop.style.opacity = String(Math.min(1, Math.max(0, p * 1.45)));
           spread.style.opacity = srcCover ? "1" : String(Math.min(1, p * 5));
         }
 
@@ -297,14 +313,23 @@ function BookSpreadDialog({
           spread.style.transform = "none";
           spread.style.opacity = "1";
           flap.style.display = "none";
+          leftPage.style.visibility = "visible";
           leftPage.style.opacity = "1";
+          leftPage.style.transform = "none";
+          leftPage.style.setProperty("--left-shade", "0");
+          leftBlock.style.visibility = "visible";
           leftBlock.style.opacity = "1";
+          leftBlock.style.transform = "none";
           backdrop.style.opacity = "1";
           syncTabLine();
         }
       };
 
-      rafRef.current = requestAnimationFrame(tick);
+      if (reduced) {
+        tick(t0 + dur);
+      } else {
+        tick(t0);
+      }
     },
     [onClosed, restoreTrigger, syncTabLine, trigger],
   );
@@ -337,16 +362,17 @@ function BookSpreadDialog({
       event.preventDefault();
       if (closingRef.current) return;
       closingRef.current = true;
-      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
       setDiving(true);
+      startNavigation(href, { resetScroll: true });
+      router.push(href, { scroll: false });
+      // Keep the softened transition veil up until the new route unmounts this dialog.
+      // Fallback cleanup only triggers if navigation is aborted and the page never changes.
       diveTimerRef.current = window.setTimeout(() => {
-        if (dialogRef.current?.open) dialogRef.current.close();
-        restoreTrigger();
-        onClosed();
-        router.push(href);
-      }, reduced ? 0 : 170);
+        closingRef.current = false;
+        setDiving(false);
+      }, 6000);
     },
-    [onClosed, restoreTrigger, router],
+    [router],
   );
 
   const section = sections.find((item) => item.books.some((b) => b.slug === book.slug));
@@ -385,6 +411,15 @@ function BookSpreadDialog({
 
   const fullCatalogHref = bookGroupHref(book.slug, validChapterGroup(book.groups, activeGroupId || "course")?.id);
   const tags = useMemo(() => collectBookTags(book), [book]);
+
+  useEffect(() => {
+    router.prefetch(fullCatalogHref);
+  }, [router, fullCatalogHref]);
+
+  useEffect(() => {
+    if (!resumeInView) return;
+    router.prefetch(`/books/${book.slug}/${resumeInView.slug}/`);
+  }, [router, book.slug, resumeInView]);
 
   const dialogNode = (
     <dialog
@@ -609,6 +644,8 @@ function BookSpreadDialog({
                         prefetch={false}
                         href={href}
                         className={`spread-ch-link${isResume ? " is-resume" : ""}`}
+                        onPointerEnter={() => router.prefetch(href)}
+                        onFocus={() => router.prefetch(href)}
                         onClick={(event) => navigateWithDive(event, href)}
                       >
                         <span className="spread-ch-left">

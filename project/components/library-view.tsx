@@ -1,8 +1,10 @@
 "use client";
 
+import { useEffect } from "react";
 import { UiText, UiCount } from "@/components/ui-text";
 import { uiLabel } from "@/lib/ui-language";
 import { BookCard } from "@/components/book-card";
+import { warmBookCovers } from "@/components/book-cover";
 import { BookShelf } from "@/components/book-shelf";
 import { BookSpreadProvider } from "@/components/book-spread-dialog";
 import { ReaderLink as Link } from "@/components/navigation-feedback";
@@ -13,7 +15,9 @@ import { PageEntry } from "@/components/page-entry";
 import { LibrarySearch } from "@/components/library-search";
 
 export default function LibraryView() {
-  const { sections, taxonomyEnglish } = useContent();
+  const { books, sections, taxonomyEnglish } = useContent();
+
+  useEffect(() => warmBookCovers(books), [books]);
 
   return (
     <BookSpreadProvider>
@@ -79,7 +83,8 @@ export default function LibraryView() {
                     key={book.slug}
                     book={book}
                     index={index}
-                    priority={sectionIndex === 0 && index < 2}
+                    priority={sectionIndex === 0 && index < 4}
+                    eager={sectionIndex === 0 || (sectionIndex === 1 && index < 4)}
                   />
                 ))}
               </BookShelf>

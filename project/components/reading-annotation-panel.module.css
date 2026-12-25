@@ -577,6 +577,8 @@
 }
 
 .editorRail {
+  position: relative;
+  z-index: 12;
   display: flex;
   flex: none;
   flex-direction: column;
@@ -640,20 +642,23 @@
 }
 
 .editorRail button { position: relative; }
+.editorRail button:hover,
+.editorRail button:focus-visible { z-index: 2; }
 .editorRail .autosave { padding-inline: 2px; }
 .railTip {
   position: absolute;
-  z-index: 5;
-  left: calc(100% + 8px);
+  z-index: 20;
+  left: calc(100% + 10px);
   top: 50%;
   transform: translate(-3px, -50%);
   opacity: 0;
   pointer-events: none;
   white-space: nowrap;
-  padding: 6px 10px;
+  padding: 5px 10px;
   border-radius: 6px;
   background: var(--ink);
   color: var(--paper);
+  box-shadow: var(--lift-1);
   font: 500 .8rem/1.4 var(--sans);
   transition: opacity 140ms var(--ease), transform 140ms var(--ease);
 }
@@ -755,6 +760,8 @@
 }
 
 .editor {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;

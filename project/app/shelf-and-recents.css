@@ -131,7 +131,7 @@ html[data-theme="dark"] .lm-pill-btn--primary:hover:not(:disabled) {
 }
 
 /* ============================================================================
-   3D Hardcover Book Shell (demo-style full-bleed illustration + gold ribbon)
+   3D Hardcover Book Shell (full-bleed illustration)
    ============================================================================ */
 
 .book3d-slot {
@@ -204,19 +204,6 @@ html[data-theme="dark"] .book3d::before {
   width: 99%;
   height: 1px;
   background: rgba(5, 9, 25, 0.16);
-  pointer-events: none;
-}
-
-/* Golden bookmark ribbon peeking out above top-right (from demo) */
-.book3d-ribbon {
-  position: absolute;
-  top: -6.2%;
-  right: 14%;
-  width: 11%;
-  height: 11%;
-  clip-path: polygon(0 0, 50% 24%, 100% 0, 100% 100%, 0 100%);
-  background: linear-gradient(90deg, #9f6a1f, #ecc684 30%, #d49f4c 72%, #8e5a16);
-  transform: rotate(2deg) translateZ(-0.25px);
   pointer-events: none;
 }
 
@@ -856,8 +843,16 @@ html[data-theme="dark"] .book-backdrop {
 }
 
 dialog.book-dialog.is-diving .book-scene {
-  transform: scale(1.04);
+  transform: scale(1.03);
   opacity: 0;
+  transition: transform 200ms var(--ease), opacity 180ms ease;
+}
+
+dialog.book-dialog.is-diving .book-backdrop {
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 200ms ease, opacity 200ms ease;
 }
 
 .book-spread {
@@ -907,6 +902,8 @@ html[data-theme="dark"] .spread-block {
   left: -1.4%;
   border-right: 0;
   border-radius: 6px 0 0 6px;
+  transform-origin: right center;
+  backface-visibility: hidden;
 }
 
 .spread-block.right {
@@ -935,6 +932,18 @@ html[data-theme="dark"] .spread-block {
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
+  transform-origin: right center;
+  backface-visibility: hidden;
+}
+
+.spread-page.left::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(30, 22, 13, var(--left-shade, 0));
+  pointer-events: none;
+  z-index: 10;
 }
 
 .spread-page.right {

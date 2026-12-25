@@ -26,10 +26,12 @@ export function BookCard({
   book,
   index = 0,
   priority = false,
+  eager = false,
 }: {
   book: Book;
   index?: number;
   priority?: boolean;
+  eager?: boolean;
 }) {
   const spread = useBookSpread();
   const cardRef = useRef<HTMLElement>(null);
@@ -66,9 +68,8 @@ export function BookCard({
       >
         <div className="book3d-slot">
           <span className="book3d" data-book={book.slug}>
-            <i className="book3d-ribbon" aria-hidden="true" />
             <span className="book3d-cover">
-              <BookCover book={book} priority={priority} />
+              <BookCover book={book} priority={priority} eager={eager} />
             </span>
           </span>
         </div>

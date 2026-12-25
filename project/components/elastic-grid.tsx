@@ -15,7 +15,14 @@ const MAX_RIPPLES = 3;
 const CLICK_IGNORE_SELECTOR =
   'button, a, input, textarea, select, label, summary, dialog, [role="button"], [contenteditable="true"]';
 
-export function ElasticGrid() {
+export function ElasticGrid({
+  tone = "auto",
+  contained = false,
+}: {
+  tone?: "auto" | "dark";
+  contained?: boolean;
+}) {
+  const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [active, setActive] = useState(false);
 
@@ -43,20 +50,28 @@ export function ElasticGrid() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
+    const host = contained ? hostRef.current : null;
 
     let w = 0;
     let h = 0;
     let raf = 0;
     let last = 0;
-    let dark = document.documentElement.dataset.theme === "dark";
+    let inView = !contained;
+    let dark = tone === "dark" || document.documentElement.dataset.theme === "dark";
     const ptr = { x: -9999, y: -9999, sx: -9999, sy: -9999, k: 0, inside: false };
     const ripples: Ripple[] = [];
 
     const resize = () => {
       // Cap DPR at 1.5 for crisp hairlines at ~2x lower GPU fill cost on HiDPI screens.
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      w = window.innerWidth;
-      h = window.innerHeight;
+      if (contained && host) {
+        const rect = host.getBoundingClientRect();
+        w = Math.max(1, Math.round(rect.width));
+        h = Math.max(1, Math.round(rect.height));
+      } else {
+        w = window.innerWidth;
+        h = window.innerHeight;
+      }
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -162,13 +177,13 @@ export function ElasticGrid() {
 
     const draw = (now: number) => {
       raf = 0;
-      if (document.hidden) return;
+      if (document.hidden || !inView) return;
       if (!last) last = now - 1000 / 60;
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
 
       ctx.clearRect(0, 0, w, h);
-      const scrollOff = (window.scrollY * 0.28) % (CELL * 4);
+      const scrollOff = contained ? 0 : (window.scrollY * 0.28) % (CELL * 4);
       for (let i = ripples.length - 1; i >= 0; i--) {
         if (now - ripples[i].t0 > RIPPLE_LIFETIME) ripples.splice(i, 1);
       }
@@ -184,13 +199,18 @@ export function ElasticGrid() {
       const rows = Math.ceil((h + CELL * 4) / CELL) + 1;
 
       for (const isMajor of [false, true]) {
-        ctx.strokeStyle = dark
-          ? isMajor
-            ? "rgba(217, 184, 120, 0.13)"
-            : "rgba(242, 242, 239, 0.055)"
-          : isMajor
-            ? "rgba(115, 84, 30, 0.11)"
-            : "rgba(140, 122, 96, 0.062)";
+        ctx.strokeStyle =
+          tone === "dark"
+            ? isMajor
+              ? "rgba(223, 189, 133, 0.13)"
+              : "rgba(248, 245, 239, 0.045)"
+            : dark
+              ? isMajor
+                ? "rgba(217, 184, 120, 0.13)"
+                : "rgba(242, 242, 239, 0.055)"
+              : isMajor
+                ? "rgba(115, 84, 30, 0.11)"
+                : "rgba(140, 122, 96, 0.062)";
         ctx.lineWidth = 1;
         ctx.beginPath();
         for (let c = 0; c <= cols; c++) {
@@ -252,7 +272,7 @@ export function ElasticGrid() {
         Math.abs(ptr.x - ptr.sx) > 0.4 ||
         Math.abs(ptr.y - ptr.sy) > 0.4 ||
         Math.abs((ptr.inside ? 1 : 0) - ptr.k) > 0.01;
-      if (moving && !document.hidden) {
+      if (moving && !document.hidden && inView) {
         raf = requestAnimationFrame(draw);
       } else {
         last = 0;
@@ -260,8 +280,17 @@ export function ElasticGrid() {
     };
 
     const kick = () => {
-      if (raf || document.hidden) return;
+      if (raf || document.hidden || !inView) return;
       raf = requestAnimationFrame(draw);
+    };
+
+    const toLocal = (clientX: number, clientY: number): [number, number, boolean] => {
+      if (!contained || !host) return [clientX, clientY, true];
+      const rect = host.getBoundingClientRect();
+      const lx = clientX - rect.left;
+      const ly = clientY - rect.top;
+      const inside = lx >= -WARP_RADIUS && lx <= rect.width + WARP_RADIUS && ly >= -WARP_RADIUS && ly <= rect.height + WARP_RADIUS;
+      return [lx, ly, inside];
     };
 
     const onResize = () => {
@@ -269,8 +298,17 @@ export function ElasticGrid() {
       kick();
     };
     const onPointerMove = (event: PointerEvent) => {
-      ptr.x = event.clientX;
-      ptr.y = event.clientY;
+      if (!inView) return;
+      const [lx, ly, inside] = toLocal(event.clientX, event.clientY);
+      if (!inside) {
+        if (ptr.inside) {
+          ptr.inside = false;
+          kick();
+        }
+        return;
+      }
+      ptr.x = lx;
+      ptr.y = ly;
       if (!ptr.inside) {
         ptr.sx = ptr.x;
         ptr.sy = ptr.y;
@@ -279,9 +317,12 @@ export function ElasticGrid() {
       kick();
     };
     const onPointerDown = (event: PointerEvent) => {
+      if (!inView) return;
       const target = event.target;
       if (target instanceof Element && target.closest(CLICK_IGNORE_SELECTOR)) return;
-      ripples.push({ x: event.clientX, y: event.clientY, t0: performance.now() });
+      const [lx, ly] = toLocal(event.clientX, event.clientY);
+      if (contained && (lx < 0 || lx > w || ly < 0 || ly > h)) return;
+      ripples.push({ x: lx, y: ly, t0: performance.now() });
       while (ripples.length > MAX_RIPPLES) ripples.shift();
       kick();
     };
@@ -302,7 +343,7 @@ export function ElasticGrid() {
     };
 
     const themeObserver = new MutationObserver(() => {
-      dark = document.documentElement.dataset.theme === "dark";
+      dark = tone === "dark" || document.documentElement.dataset.theme === "dark";
       kick();
     });
     themeObserver.observe(document.documentElement, {
@@ -310,8 +351,30 @@ export function ElasticGrid() {
       attributeFilter: ["data-theme"],
     });
 
+    let resizeObserver: ResizeObserver | undefined;
+    let intersectionObserver: IntersectionObserver | undefined;
+    if (contained && host) {
+      resizeObserver = new ResizeObserver(onResize);
+      resizeObserver.observe(host);
+      intersectionObserver = new IntersectionObserver(
+        (entries) => {
+          inView = Boolean(entries[0]?.isIntersecting);
+          if (inView) {
+            resize();
+            last = 0;
+            kick();
+          } else if (raf) {
+            cancelAnimationFrame(raf);
+            raf = 0;
+          }
+        },
+        { rootMargin: "120px 0px" },
+      );
+      intersectionObserver.observe(host);
+    }
+
     window.addEventListener("resize", onResize);
-    window.addEventListener("scroll", kick, { passive: true });
+    if (!contained) window.addEventListener("scroll", kick, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
     document.addEventListener("pointerleave", onPointerLeave);
@@ -323,19 +386,33 @@ export function ElasticGrid() {
     return () => {
       if (raf) cancelAnimationFrame(raf);
       themeObserver.disconnect();
+      resizeObserver?.disconnect();
+      intersectionObserver?.disconnect();
       window.removeEventListener("resize", onResize);
-      window.removeEventListener("scroll", kick);
+      if (!contained) window.removeEventListener("scroll", kick);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("pointerleave", onPointerLeave);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, [active]);
+  }, [active, contained, tone]);
 
-  return (
+  const inner = (
     <>
-      <div className="atmosphere__grid" data-elastic-active={active ? "1" : "0"} />
+      <div
+        className={`atmosphere__grid${tone === "dark" ? " atmosphere__grid--dark" : ""}`}
+        data-elastic-active={active ? "1" : "0"}
+      />
       {active && <canvas ref={canvasRef} className="atmosphere__canvas" aria-hidden="true" />}
     </>
   );
+
+  if (contained) {
+    return (
+      <div ref={hostRef} className="elastic-grid-layer" aria-hidden="true">
+        {inner}
+      </div>
+    );
+  }
+  return inner;
 }

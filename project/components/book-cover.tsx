@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Book } from "@/content/types";
 
 // Keep a local fallback even when both network and cache are unavailable.
@@ -149,6 +149,82 @@ const thumbSources = new Set([
   "/covers/editorial-society-and-reasoning-v1.webp",
 ]);
 
+// Cache decoded cover URLs in memory so opening the 3D spread, switching views,
+// or mounting small thumbnails reuses already-decoded covers with zero blank flash.
+const loadedCoverCache = new Map<string, string>();
+const warmingCoverUrls = new Set<string>();
+
+function thumbnailUrl(src: string, width: 240 | 480) {
+  return src.replace(/\.webp$/, `-${width}.webp`);
+}
+
+function preferredShelfUrl(src: string): string {
+  if (!thumbSources.has(src)) return src;
+  const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 2;
+  const width: 240 | 480 = dpr > 1.15 ? 480 : 240;
+  return thumbnailUrl(src, width);
+}
+
+/** Warm remaining book covers in gentle batches after initial paint so scrolling feels instant. */
+export function warmBookCovers(books: readonly Book[]): () => void {
+  if (typeof window === "undefined") return () => {};
+  const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+  if (nav.connection?.saveData) return () => {};
+
+  const queue: Array<{ src: string; url: string }> = [];
+  const seen = new Set<string>();
+  for (const book of books) {
+    const src = book.coverImage || COVER_ART[book.slug];
+    if (!src || seen.has(src) || loadedCoverCache.has(src)) continue;
+    seen.add(src);
+    const url = preferredShelfUrl(src);
+    if (warmingCoverUrls.has(url)) continue;
+    queue.push({ src, url });
+  }
+  if (!queue.length) return () => {};
+
+  let cancelled = false;
+  let idleId: number | undefined;
+  let timerId: number | undefined;
+  let cursor = 0;
+  let inflight = 0;
+  const concurrency = 4;
+
+  const pump = () => {
+    while (!cancelled && inflight < concurrency && cursor < queue.length) {
+      const item = queue[cursor++];
+      if (loadedCoverCache.has(item.src) || warmingCoverUrls.has(item.url)) continue;
+      warmingCoverUrls.add(item.url);
+      inflight++;
+      const img = new Image();
+      img.decoding = "async";
+      const done = (ok: boolean) => {
+        warmingCoverUrls.delete(item.url);
+        if (ok) loadedCoverCache.set(item.src, item.url);
+        inflight--;
+        if (!cancelled) pump();
+      };
+      img.onload = () => done(true);
+      img.onerror = () => done(false);
+      img.src = item.url;
+    }
+  };
+
+  if (typeof window.requestIdleCallback === "function") {
+    idleId = window.requestIdleCallback(pump, { timeout: 600 });
+  } else {
+    timerId = window.setTimeout(pump, 180);
+  }
+
+  return () => {
+    cancelled = true;
+    if (idleId !== undefined && typeof window.cancelIdleCallback === "function") {
+      window.cancelIdleCallback(idleId);
+    }
+    if (timerId !== undefined) window.clearTimeout(timerId);
+  };
+}
+
 type CoverPhase = "thumb" | "thumb-retry" | "full" | "failed";
 type CoverLoad = { src: string; phase: CoverPhase };
 
@@ -159,14 +235,18 @@ export function BookCover({
   book,
   size = "md",
   priority = false,
+  eager = false,
 }: {
   book: Book;
   size?: "sm" | "md";
   priority?: boolean;
+  eager?: boolean;
 }) {
   const src = book.coverImage || COVER_ART[book.slug];
   const thumbs = Boolean(src && thumbSources.has(src));
+  const cachedUrl = src ? loadedCoverCache.get(src) : undefined;
   const [load, setLoad] = useState<CoverLoad | null>(null);
+  const [ready, setReady] = useState<boolean>(() => Boolean(cachedUrl));
   const phase: CoverPhase = !src
     ? "failed"
     : load?.src === src
@@ -175,10 +255,11 @@ export function BookCover({
         ? "thumb"
         : "full";
   const image = useRef<HTMLImageElement>(null);
-  const thumbnail = (width: number) => src.replace(/\.webp$/, `-${width}.webp`);
 
   function advance(from: CoverPhase) {
     if (!src) return;
+    loadedCoverCache.delete(src);
+    setReady(false);
     setLoad((current) => {
       const active = current?.src === src ? current.phase : thumbs ? "thumb" : "full";
       if (active !== from) return current;
@@ -188,37 +269,67 @@ export function BookCover({
     });
   }
 
+  useLayoutEffect(() => {
+    const node = image.current;
+    if (!src || !node || phase === "failed") return;
+    if (node.complete && node.naturalWidth > 0) {
+      loadedCoverCache.set(src, node.currentSrc || node.src);
+      setReady(true);
+    }
+  }, [src, phase, cachedUrl]);
+
   useEffect(() => {
     const node = image.current;
-    if (!node || phase === "failed") return;
+    if (!src || !node || phase === "failed") return;
+    const onLoad = () => {
+      loadedCoverCache.set(src, node.currentSrc || node.src);
+      setReady(true);
+    };
     const onError = () => advance(phase);
+    node.addEventListener("load", onLoad);
     node.addEventListener("error", onError);
-    if (node.complete && node.naturalWidth === 0) onError();
-    return () => node.removeEventListener("error", onError);
+    if (node.complete) {
+      if (node.naturalWidth > 0) onLoad();
+      else onError();
+    }
+    return () => {
+      node.removeEventListener("load", onLoad);
+      node.removeEventListener("error", onError);
+    };
   }, [src, phase]);
 
   const showImage = Boolean(src && phase !== "failed");
-  const responsive = showImage && (phase === "thumb" || phase === "thumb-retry");
+  // When a book's cover is already decoded in memory (e.g. -480.webp from the shelf),
+  // reuse that exact URL on small thumbnails or spread flaps to avoid duplicate network fetches.
+  const useCachedDirect = Boolean(showImage && cachedUrl && phase === "thumb");
+  const responsive = showImage && !useCachedDirect && (phase === "thumb" || phase === "thumb-retry");
   const sizes = responsive ? (size === "sm" ? "120px" : COVER_SIZES) : undefined;
+  const imgSrc = useCachedDirect
+    ? cachedUrl
+    : responsive
+      ? thumbnailUrl(src!, 480)
+      : src;
 
   return (
     <div
-      className={`book-cover book-cover--${size} book-cover--bleed${showImage ? "" : " book-cover--fallback"}`}
+      className={`book-cover book-cover--${size} book-cover--bleed${showImage ? "" : " book-cover--fallback"}${showImage && !ready ? " book-cover--loading" : ""}`}
       data-book={book.slug}
     >
       {showImage ? (
         <img
           key={`${src}:${phase}`}
           ref={image}
-          className="book-cover__img book-cover__img--bleed"
-          src={responsive ? thumbnail(480) : src}
+          className={`book-cover__img book-cover__img--bleed${ready ? " is-ready" : ""}`}
+          src={imgSrc}
           srcSet={
-            responsive ? `${thumbnail(240)} 240w, ${thumbnail(480)} 480w` : undefined
+            responsive
+              ? `${thumbnailUrl(src!, 240)} 240w, ${thumbnailUrl(src!, 480)} 480w`
+              : undefined
           }
           sizes={sizes}
           alt=""
-          decoding="async"
-          loading={priority ? "eager" : "lazy"}
+          decoding={priority || useCachedDirect ? "sync" : "async"}
+          loading={priority || eager || useCachedDirect ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : undefined}
         />
       ) : (

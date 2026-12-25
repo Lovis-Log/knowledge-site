@@ -161,7 +161,8 @@ export function NavigationFeedback() {
         setRocket(false);
       }
     }
-    const hasPageEntry = ["/about/", "/guestbook/", "/library/"].includes(pathname);
+    const hasPageEntry = ["/about/", "/guestbook/", "/library/"].includes(pathname) ||
+      Boolean(document.querySelector("#main [data-page-entry]"));
     if (!hasPageEntry && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const animation = document.querySelector("#main")?.animate([{ opacity: 0.86 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
       return () => animation?.cancel();

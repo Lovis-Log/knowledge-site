@@ -9,7 +9,7 @@
   --lm-line: #ded5c6;
   --lm-serif: var(--serif);
   --lm-sans: var(--sans);
-  color: var(--lm-navy); background: var(--lm-paper); position: relative; isolation: isolate; font-family: var(--sans);
+  color: var(--lm-navy); background: transparent; position: relative; isolation: isolate; font-family: var(--sans);
 }
 .landing a { color: inherit; text-decoration: none; }
 .landing button, .landing input, .landing textarea { font: inherit; }
@@ -84,14 +84,15 @@
 .volume p { color: var(--lm-ink); font-size: .875rem; line-height: 1.8; max-width: 28em; margin: 0; }
 .landing .collectionLink { display: flex; align-items: center; gap: 24px; width: fit-content; margin: 40px 0 0 auto; padding: 0 0 8px; border: 0; border-bottom: 1px solid #c7b89f; background: transparent; color: inherit; font-size: .9375rem; }
 .collectionLink svg { width: 19px; height: 19px; }
-.reflection { position: relative; overflow: clip; background: #eee6d8; }
+.reflection { position: relative; overflow: clip; background: rgba(238, 230, 216, 0.56); }
 .reflectionInner { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 8%; min-height: 650px; padding-block: 80px; }
 .reflectionArt { margin-left: -22%; }
 .reflectionArt img { width: 125%; height: auto; max-width: none; display: block; filter: drop-shadow(0 20px 20px #79634122); }
 .reflectionCopy { position: relative; }
 .reflection h2 { font: 500 clamp(34px, 3.6vw, 57px)/1.45 var(--serif); letter-spacing: -.05em; margin: 0 0 27px; text-wrap: balance; }
 .handwritten { display: inline-block; color: #825d35; border-bottom: 1px solid #bda77f; font: italic 19px/1.8 var(--serif); transform: rotate(-4deg); margin-top: 28px; }
-.entrance { background: #1d2d49; color: #f8f5ef; padding-top: 100px; overflow: clip; }
+.entrance { position: relative; background: #1d2d49; color: #f8f5ef; padding-top: 100px; overflow: clip; }
+.entrance > .shell { position: relative; z-index: 1; }
 .entranceTop { display: flex; align-items: center; justify-content: space-between; gap: 50px; }
 .entrance h2 { font: 500 clamp(43px, 5.8vw, 88px)/1.25 var(--serif); letter-spacing: -.04em; margin: 0 0 21px; max-width: 10em; text-wrap: balance; }
 .entranceTop p { color: #cdc8bd; font-size: .9375rem; line-height: 1.8; margin: 0; }
@@ -415,7 +416,7 @@
 
 /* The story now lives on the same paper as the sections around it, and its
    canvas sits lower than the viewport so the next section can rise beneath. */
-.story { background: var(--lm-paper); padding-top: 92px; }
+.story { background: transparent; padding-top: 92px; }
 .storyIntro { padding-bottom: 22px; }
 .story[data-animated="true"] .storyTrack { height: 250svh; }
 .story[data-animated="true"] .storyStage {
@@ -548,7 +549,7 @@
   --lm-paper: #191a1c;
   --lm-line: #3a3b3e;
   color: #f1f1ee;
-  background: var(--lm-paper);
+  background: transparent;
 }
 :global(html[data-theme="dark"]) .landing a:focus-visible,
 :global(html[data-theme="dark"]) .landing button:focus-visible { outline-color: #d9b878; }
@@ -565,7 +566,7 @@
   border-color: #35363a;
   box-shadow: 0 13px 30px #00000055;
 }
-:global(html[data-theme="dark"]) .story { background: #222326; }
+:global(html[data-theme="dark"]) .story { background: rgba(34, 35, 38, 0.42); }
 :global(html[data-theme="dark"]) .storyScreen {
   background: #2b2c2f;
   border-color: var(--lm-line);
@@ -579,7 +580,7 @@
 :global(html[data-theme="dark"]) .featureWorkbench { border-top-color: var(--lm-line); }
 :global(html[data-theme="dark"]) .featureWorkbench li:last-child { background: #252628; }
 :global(html[data-theme="dark"]) .featureSymbol { color: #d9b878; }
-:global(html[data-theme="dark"]) .collectionSection { background: #212224; }
+:global(html[data-theme="dark"]) .collectionSection { background: rgba(33, 34, 36, 0.44); }
 :global(html[data-theme="dark"]) .collectionWell { background: #303034; }
 :global(html[data-theme="dark"]) .volumes > .collectionCard:nth-child(2) .collectionWell { background: #2c302e; }
 :global(html[data-theme="dark"]) .volumes > .collectionCard:nth-child(3) .collectionWell { background: #2c3036; }
@@ -587,7 +588,7 @@
 :global(html[data-theme="dark"]) .collectionCard:hover .collectionWell { box-shadow: 0 18px 34px #00000055; }
 :global(html[data-theme="dark"]) .collectionCard:hover .collectionWell img { box-shadow: 0 30px 44px -18px #00000099; }
 :global(html[data-theme="dark"]) .collectionLink { border-bottom-color: #3a3b3d; }
-:global(html[data-theme="dark"]) .reflection { background: #2a2b2d; }
+:global(html[data-theme="dark"]) .reflection { background: rgba(42, 43, 45, 0.48); }
 :global(html[data-theme="dark"]) .reflectionArt img { filter: drop-shadow(0 20px 20px #00000055); }
 :global(html[data-theme="dark"]) .handwritten { color: #d9b878; border-bottom-color: #5a4a2e; }
 :global(html[data-theme="dark"]) .questions > div > p { color: var(--lm-muted); }

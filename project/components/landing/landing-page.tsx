@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import localFont from "next/font/local";
 import { AccountIcon } from "@/components/account-icon";
+import { ElasticGrid } from "@/components/elastic-grid";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UiLanguageToggle } from "@/components/ui-language-toggle";
 import { UiText } from "@/components/ui-text";
@@ -239,6 +240,7 @@ export function LandingPage() {
       </section>
 
       <footer id="entrance" className={styles.entrance}>
+        <ElasticGrid tone="dark" contained />
         <div className={styles.shell}>
           <div className={styles.entranceTop}>
             <div><h2><UiText {...copy.closingTitle} /></h2><p><UiText {...copy.closingDescription} /></p></div>

@@ -1,9 +1,11 @@
 "use client";
 
+import { useEffect } from "react";
 import { UiText, UiCount } from "@/components/ui-text";
 import { uiLabel } from "@/lib/ui-language";
 import { notFound } from "next/navigation";
 import { BookCard } from "@/components/book-card";
+import { warmBookCovers } from "@/components/book-cover";
 import { BookSpreadProvider } from "@/components/book-spread-dialog";
 import { LibraryNav } from "@/components/library-nav";
 import { useContent } from "@/content/client";
@@ -20,6 +22,7 @@ function chunkBooks(books: Book[], size: number): Book[][] {
 export default function CategoryView({ category }: { category: string }) {
   const { sections, taxonomyEnglish } = useContent();
   const section = sections.find((item) => item.slug === category);
+  useEffect(() => (section ? warmBookCovers(section.books) : undefined), [section]);
   if (!section) notFound();
 
   const renderShelfRows = (books: Book[], priorityFirstRow: boolean) =>
@@ -30,7 +33,8 @@ export default function CategoryView({ category }: { category: string }) {
             key={book.slug}
             book={book}
             index={rowIndex * 4 + colIndex}
-            priority={priorityFirstRow && rowIndex === 0 && colIndex < 2}
+            priority={priorityFirstRow && rowIndex === 0}
+            eager={priorityFirstRow && rowIndex <= 1}
           />
         ))}
       </div>
