@@ -8,12 +8,38 @@ import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { constants, createBrotliCompress, createBrotliDecompress } from "node:zlib";
 
-const production = "https://lovismind.pages.dev";
 const driveFolder = "19-1W7vkvjwPnRFFP63Pf43KBTDZ6qvF5";
 const directory = ".backend-build/content-backups";
 const releaseId = /^(?:[0-9a-f]{32}|[0-9a-f]{16}-[0-9a-f]{8})$/;
-const deploymentUrl = /^https:\/\/[0-9a-f]{8}\.lovismind\.pages\.dev$/;
 const quote = (value: string) => "'" + value.replaceAll("'", "''") + "'";
+
+type TargetEnv = "production" | "preview";
+type EnvConfig = {
+  env: TargetEnv;
+  project: string;
+  liveUrl: string;
+  deploymentUrl: RegExp;
+  archivePrefix: string;
+};
+
+const ENV_CONFIGS: Record<TargetEnv, EnvConfig> = {
+  production: {
+    env: "production",
+    project: "lovismind",
+    liveUrl: "https://lovismind.pages.dev",
+    deploymentUrl: /^https:\/\/[0-9a-f]{8}\.lovismind\.pages\.dev$/,
+    archivePrefix: "lovismind-content",
+  },
+  preview: {
+    env: "preview",
+    project: "lovismind-preview",
+    liveUrl: "https://codex-backend-auth.lovismind-preview.pages.dev",
+    deploymentUrl: /^https:\/\/[0-9a-f]{8}\.lovismind-preview\.pages\.dev$/,
+    archivePrefix: "lovismind-preview-content",
+  },
+};
+
+let activeConfig: EnvConfig = ENV_CONFIGS.production;
 
 type Version = { id: string; created_at: number; entries: number; bytes: number };
 type Entry = { key: string; json: string };
@@ -28,13 +54,13 @@ function wrangler(...args: string[]) {
       encoding: "utf8", maxBuffer: 64 * 1024 * 1024, timeout: 120_000, stdio: ["ignore", "pipe", "pipe"],
     });
   } catch {
-    throw new Error(`Wrangler ${args[0]} ${args[1]} failed while processing production content`);
+    throw new Error(`Wrangler ${args[0]} ${args[1]} failed while processing ${activeConfig.env} content`);
   }
 }
 
 function query<T>(sql: string): T[] {
-  const result = JSON.parse(wrangler("d1", "execute", "DB", "--remote", "--env", "production", "--command", sql)) as { success: boolean; results: T[] }[];
-  if (!result.length || result.some((part) => !part.success)) throw new Error("Production D1 query failed");
+  const result = JSON.parse(wrangler("d1", "execute", "DB", "--remote", "--env", activeConfig.env, "--command", sql)) as { success: boolean; results: T[] }[];
+  if (!result.length || result.some((part) => !part.success)) throw new Error(`${activeConfig.env} D1 query failed`);
   return result.flatMap((part) => part.results);
 }
 
@@ -54,29 +80,34 @@ function inventory() {
 }
 
 async function assertActive(live: Release) {
-  const deployed = await getRelease(production);
-  const remote = execFileSync("git", ["ls-remote", "--exit-code", "origin", "refs/heads/main"], { encoding: "utf8", timeout: 15000 }).split(/\s/)[0];
-  const [pointer] = query<{ version_id: string }>("SELECT version_id FROM content_current WHERE id=1");
-  if (deployed?.commit !== live.commit || deployed.contentVersion !== live.contentVersion || remote !== live.commit || pointer?.version_id !== live.contentVersion)
-    throw new Error("Production, origin/main and the D1 content pointer changed or do not agree; finish the release before pruning");
+  const deployed = await getRelease(activeConfig.liveUrl);
+  if (activeConfig.env === "production") {
+    const remote = execFileSync("git", ["ls-remote", "--exit-code", "origin", "refs/heads/main"], { encoding: "utf8", timeout: 15000 }).split(/\s/)[0];
+    const [pointer] = query<{ version_id: string }>("SELECT version_id FROM content_current WHERE id=1");
+    if (deployed?.commit !== live.commit || deployed.contentVersion !== live.contentVersion || remote !== live.commit || pointer?.version_id !== live.contentVersion)
+      throw new Error("Production, origin/main and the D1 content pointer changed or do not agree; finish the release before pruning");
+    return;
+  }
+  if (deployed?.commit !== live.commit || deployed.contentVersion !== live.contentVersion)
+    throw new Error("Preview deployment changed or is unhealthy; re-verify preview before pruning");
 }
 
 async function findPrevious(live: Release, url?: string) {
   if (url) {
-    if (!deploymentUrl.test(url)) throw new Error("Supply a Lovismind Pages deployment URL for the prior release");
+    if (!activeConfig.deploymentUrl.test(url)) throw new Error(`Supply a ${activeConfig.project} Pages deployment URL for the prior release`);
     const previous = await getRelease(url);
     if (!previous || previous.contentVersion === live.contentVersion) throw new Error("Prior deployment must be healthy and use different content");
     return previous;
   }
-  const deployments = JSON.parse(wrangler("pages", "deployment", "list", "--project-name", "lovismind", "--environment", "production")) as Deployment[];
+  const deployments = JSON.parse(wrangler("pages", "deployment", "list", "--project-name", activeConfig.project, "--environment", activeConfig.env)) as Deployment[];
   const active = deployments.findIndex((deployment) => deployment.Source && live.commit.startsWith(deployment.Source));
-  if (active < 0) throw new Error("Active build was not found in the production deployment list");
+  if (active < 0) throw new Error(`Active build was not found in the ${activeConfig.env} deployment list`);
   for (const deployment of deployments.slice(active + 1)) {
-    if (!deploymentUrl.test(deployment.Deployment)) continue;
+    if (!activeConfig.deploymentUrl.test(deployment.Deployment)) continue;
     const previous = await getRelease(deployment.Deployment);
     if (previous && previous.commit.startsWith(deployment.Source) && previous.contentVersion !== live.contentVersion) return previous;
   }
-  throw new Error("No healthy prior content version found; pass its verified production deployment URL");
+  throw new Error(`No healthy prior content version found; pass its verified ${activeConfig.env} deployment URL`);
 }
 
 async function digest(path: string) {
@@ -128,12 +159,12 @@ async function readArchive(path: string, onRow?: (id: string, entry: Entry) => v
 }
 
 async function prepare(previousUrl?: string) {
-  const live = await getRelease(production);
-  if (!live) throw new Error("Could not verify the active production release");
+  const live = await getRelease(activeConfig.liveUrl);
+  if (!live) throw new Error(`Could not verify the active ${activeConfig.env} release`);
   await assertActive(live);
   const all = inventory();
   if (all.length <= 2) {
-    console.log("Production already retains at most two content release versions");
+    console.log(`${activeConfig.env} already retains at most two content release versions`);
     return;
   }
   const previous = await findPrevious(live, previousUrl);
@@ -162,7 +193,7 @@ async function prepare(previousUrl?: string) {
     await pipeline(Readable.from(rows()), createBrotliCompress({ params: { [constants.BROTLI_PARAM_QUALITY]: 7, [constants.BROTLI_PARAM_LGWIN]: 24 } }), createWriteStream(working));
     await readArchive(working);
     const file = await digest(working);
-    const path = join(directory, `lovismind-content-${base}-${file.sha256.slice(0, 16)}.jsonl.br`);
+    const path = join(directory, `${activeConfig.archivePrefix}-${base}-${file.sha256.slice(0, 16)}.jsonl.br`);
     await rename(working, path);
     console.log(JSON.stringify({ path, ...file, versions: versions.length, retained: [live.contentVersion, previous.contentVersion], driveFolder }));
   } finally {
@@ -179,19 +210,25 @@ async function prune(path: string, receiptPath: string) {
   const before = inventory();
   const retained = [plan.live.contentVersion, plan.previous.contentVersion];
   if (!retained.every((id) => before.some((version) => version.id === id && version.entries > 0))) throw new Error("A retained version is missing from D1");
+  if (activeConfig.env === "preview") {
+    // Keep preview's legacy content_current pointer on the active live version before deleting older rows.
+    query(`INSERT INTO content_current(id,version_id) VALUES(1,${quote(plan.live.contentVersion)}) ON CONFLICT(id) DO UPDATE SET version_id=excluded.version_id`);
+  }
   const pending = before.filter((version) => plan.versions.some((archived) => archived.id === version.id));
   if (pending.some((version) => !plan.versions.some((archived) => archived.id === version.id && archived.created_at === version.created_at && archived.entries === version.entries && archived.bytes === version.bytes)))
     throw new Error("A historical version changed after it was backed up");
   for (let i = 0; i < pending.length; i += 6) {
     await assertActive(plan.live);
     const batch = pending.slice(i, i + 6);
+    const pointerGuard = activeConfig.env === "production"
+      ? ` AND (SELECT version_id FROM content_current WHERE id=1)=${quote(plan.live.contentVersion)}`
+      : "";
     const removed = query<{ id: string }>(batch.map((version) => `DELETE FROM content_versions
-      WHERE id=${quote(version.id)} AND created_at=${version.created_at}
-      AND (SELECT version_id FROM content_current WHERE id=1)=${quote(plan.live.contentVersion)}
+      WHERE id=${quote(version.id)} AND created_at=${version.created_at}${pointerGuard}
       AND (SELECT count(*) FROM content_entries WHERE version_id=${quote(version.id)})=${version.entries}
       AND (SELECT coalesce(sum(length(CAST(json AS BLOB))),0) FROM content_entries WHERE version_id=${quote(version.id)})=${version.bytes}
       RETURNING id`).join(";"));
-    if (removed.length !== batch.length) throw new Error("D1 changed while pruning; rerun with the verified backup after checking production");
+    if (removed.length !== batch.length) throw new Error(`D1 changed while pruning; rerun with the verified backup after checking ${activeConfig.env}`);
     console.log(`Removed ${Math.min(i + batch.length, pending.length)}/${pending.length} archived versions`);
   }
   await assertActive(plan.live);
@@ -219,10 +256,29 @@ async function restore(path: string, versionId: string, output: string) {
 }
 
 async function main() {
-  const [command, ...args] = process.argv.slice(2);
+  const rawArgs = process.argv.slice(2);
+  let targetEnv: TargetEnv = "production";
+  const positional: string[] = [];
+  for (let i = 0; i < rawArgs.length; i++) {
+    const arg = rawArgs[i];
+    if (arg === "--env" && rawArgs[i + 1]) {
+      const value = rawArgs[++i];
+      if (value !== "production" && value !== "preview") throw new Error(`Unsupported --env value: ${value}`);
+      targetEnv = value;
+    } else if (arg.startsWith("--env=")) {
+      const value = arg.slice("--env=".length);
+      if (value !== "production" && value !== "preview") throw new Error(`Unsupported --env value: ${value}`);
+      targetEnv = value;
+    } else {
+      positional.push(arg);
+    }
+  }
+  activeConfig = ENV_CONFIGS[targetEnv];
+
+  const [command, ...args] = positional;
   if (command === "restore" && args.length === 3) return restore(args[0], args[1], args[2]);
   if (!((command === "prepare" && args.length <= 1) || (command === "prune" && args.length === 2)))
-    throw new Error("Usage: content:retention -- prepare [previous-deployment-url] | prune <archive> <drive-receipt.json> | restore <archive> <version> <output.sql>");
+    throw new Error("Usage: content:retention -- [--env=production|preview] prepare [previous-deployment-url] | prune <archive> <drive-receipt.json> | restore <archive> <version> <output.sql>");
   await mkdir(directory, { recursive: true });
   const lockPath = join(dirname(directory), "release.lock");
   const lock = await open(lockPath, "wx");
