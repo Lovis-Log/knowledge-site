@@ -1,4 +1,4 @@
-import { readPrereqs, supportsStudyBlocks } from "./study-blocks";
+import { readPrereqs, supportsStudyBlocks, validatePrereqs } from "./study-blocks";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -494,13 +494,12 @@ export function loadBooks(): Book[] {
     }
   }
   visit(root);
-  const targets = new Set(books.flatMap(book => book.chapters.map(chapter => book.slug + "/" + chapter.slug)));
+  const edges = new Map<string, string[]>();
   for (const book of books) for (const chapter of book.chapters) {
     const source = book.slug + "/" + chapter.slug;
-    for (const { target } of chapter.prereqs ?? []) {
-      if (source === target || !targets.has(target)) throw new Error(`Invalid prerequisite: ${source} → ${target}`);
-    }
+    edges.set(source, chapter.prereqs?.map(link => link.target) ?? []);
   }
+  validatePrereqs(edges);
   return books;
 }
 

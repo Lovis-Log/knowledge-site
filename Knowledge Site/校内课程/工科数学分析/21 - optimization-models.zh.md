@@ -1,6 +1,9 @@
 ---
 slug: "21-optimization-models"
 title: "最优化问题数学模型"
+prereqs:
+  - target: "campus-mathematical-analysis/18-extrema-of-functions"
+    label: "函数的极值和最值"
 summary: "第 21 讲：最优化问题数学模型。"
 updatedAt: "2026-12-22"
 content_type: "reference"

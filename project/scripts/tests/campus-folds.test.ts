@@ -221,8 +221,12 @@ test("folding & cards preserve exact highlight and annotation text offsets acros
       const raw = await readFile(join(REPO_ROOT, sample.file), "utf8");
       const { content } = matter(raw);
 
+      // Compare with a static illustration at the same block boundary. The
+      // interactive declaration itself is metadata, never selectable prose.
+      const staticContent = content.replace(/^```interactive\r?\n[\s\S]*?^```\r?$/gm,
+        "![](/images/static-reference.svg)");
       const plainHtml = renderToStaticMarkup(
-        React.createElement(Markdown, { markdown: content, lang: "zh" }),
+        React.createElement(Markdown, { markdown: staticContent, lang: "zh" }),
       );
       const interactiveHtml = renderToStaticMarkup(
         React.createElement(Markdown, { markdown: content, lang: "zh", campusInteractive: true }),

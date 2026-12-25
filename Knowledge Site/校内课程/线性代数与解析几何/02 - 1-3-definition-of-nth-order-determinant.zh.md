@@ -1,6 +1,9 @@
 ---
 slug: "1-3-definition-of-nth-order-determinant"
 title: "1.3 n阶行列式的定义"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/1-1-2-determinants-and-permutations"
+    label: "1.1-1.2 二、三阶行列式、排列及其逆序数和对换"
 summary: "n 阶行列式的统一定义、等价写法与几类特殊行列式。"
 updatedAt: "2026-11-25"
 content_type: "reference"

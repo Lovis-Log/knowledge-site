@@ -26,8 +26,8 @@ export function StudyScene({ scene, fallback }: { scene: string; fallback?: stri
     observer.observe(frame.current);
     return () => observer.disconnect();
   }, []);
-  const image = fallback && <ZoomImage src={fallback} alt={scene} />;
-  const pending = image || <UiText zh="正在载入交互图…" en="Loading interactive figure…" />;
+  const image = fallback && <ZoomImage src={fallback} alt="交互图的静态示意图 / Static illustration" />;
+  const pending = <UiText zh="正在载入交互图…" en="Loading interactive figure…" />;
   return (
     <div ref={frame} data-highlight-ignore="true" data-study-scene={scene}>
       {ready ? (

@@ -153,29 +153,29 @@ export function FoldProof({
 
   const boxRef = useRef<HTMLDivElement>(null);
   const clipRef = useRef<HTMLDivElement>(null);
-  const registry = useCampusFolds();
+  const { register, notify } = useCampusFolds() ?? {};
 
   const updateOpen = useCallback(
     (next: boolean) => {
       if (openRef.current === next) return;
       openRef.current = next;
       setOpenState(next);
-      registry?.notify();
+      notify?.();
     },
-    [registry],
+    [notify],
   );
 
   // Register with ReadingLayout so the right-rail Expand All / Collapse All stays in sync.
   useEffect(() => {
-    if (!registry) return;
-    return registry.register(reactId, {
+    if (!register) return;
+    return register(reactId, {
       getOpen: () => openRef.current,
       setOpen: (next) => {
         openRef.current = next;
         setOpenState(next);
       },
     });
-  }, [registry, reactId]);
+  }, [register, reactId]);
 
   // Keep closed body descendants out of the Tab sequence without using `inert` or `[hidden]`,
   // preserving native Ctrl+F find-in-page and highlight/annotation text-node indexing.
@@ -225,6 +225,8 @@ export function FoldProof({
     window.addEventListener("hashchange", onHashCheck);
     document.addEventListener("selectionchange", onSelectionChange);
     onHashCheck();
+    // A find operation can finish between hydration and passive effects.
+    onSelectionChange();
 
     return () => {
       observer.disconnect();

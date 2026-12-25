@@ -1,6 +1,12 @@
 ﻿import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseScene, readPrereqs, supportsStudyBlocks } from "../../lib/study-blocks";
+import { existsSync } from "node:fs";
+import { parseScene, readPrereqs, supportsStudyBlocks, validatePrereqs } from "../../lib/study-blocks";
+
+test("prerequisites reject broken links and cycles", () => {
+  assert.throws(() => validatePrereqs(new Map([["a", ["b"]]])), /Invalid prerequisite/);
+  assert.throws(() => validatePrereqs(new Map([["a", ["b"]], ["b", ["a"]]])), /Circular/);
+});
 
 test("study blocks are opt-in by book", () => {
   assert.equal(supportsStudyBlocks("campus-mathematical-analysis"), true);
@@ -36,6 +42,7 @@ test("real lesson fences resolve to a scene in the correct course", () => {
       for (const [, body] of version.body.matchAll(/^```interactive\s*\n([\s\S]*?)^```/gm)) {
         const spec = parseScene(body);
         assert.ok(spec, chapter.slug);
+        if (spec.fallback) assert.ok(existsSync("public" + spec.fallback), spec.fallback);
         assert.equal(scenes.find(item => item.id === spec.scene)?.course, book.slug);
         used.add(book.slug);
       }

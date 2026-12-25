@@ -128,8 +128,8 @@ const sceneRegistry = new Map<string, SceneDefinition>(
  */
 export function registerInteractiveScene(definition: SceneDefinition): void {
   const key = definition.id.trim();
-  if (!key) {
-    throw new Error("Interactive scene id must be a non-empty string.");
+  if (!/^[a-z][a-z0-9-]*$/.test(key) || sceneRegistry.has(key)) {
+    throw new Error(`Invalid or duplicate interactive scene id: ${key}`);
   }
   sceneRegistry.set(key, { ...definition, id: key });
 }

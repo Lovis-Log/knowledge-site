@@ -175,7 +175,7 @@ export function EpsilonNCompareScene({ sceneId }: SceneComponentProps) {
         ctx.font = "11px ui-monospace, monospace";
         ctx.fillStyle = P.muted;
         ctx.fillText("1/3", leftBox.x + 12, yMid + 4);
-        ctx.fillText("n", x0 + pw - 8, y0 + ph + 16);
+        ctx.fillText("n", x0 - 16, y0 + ph + 16);
         for (const tick of [5, 10, 15, 20, 25, 30]) {
           const tx = X(tick);
           ctx.fillText(String(tick), tx - 6, y0 + ph + 16);
@@ -344,8 +344,8 @@ export function EpsilonNCompareScene({ sceneId }: SceneComponentProps) {
         ? `n = ${hoverN}: xₙ = ${probeVal.toFixed(4)}, |xₙ − 1/3| = ${probeErr.toFixed(4)} ${probeErr < eps ? "< ε ✓" : "≥ ε"}`
         : `n = ${hoverN}：xₙ = ${probeVal.toFixed(4)}，|xₙ − 1/3| = ${probeErr.toFixed(4)} ${probeErr < eps ? "< ε ✓" : "≥ ε"}`
       : lang === "en"
-        ? "Hover or tap the left sequence to inspect |xₙ − 1/3|; arrow keys adjust ε."
-        : "悬停或点按左图点列查看精确误差 |xₙ − 1/3|；方向键可微调 ε。";
+        ? "Hover or tap a point in the first plot to inspect |xₙ − 1/3|. Arrow keys adjust ε."
+        : "悬停或点按第一幅图中的点，查看误差 |xₙ − 1/3|。用方向键微调 ε。";
 
   return (
     <InteractiveFrame

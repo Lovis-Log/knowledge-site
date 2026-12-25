@@ -28,6 +28,23 @@ export function readPrereqs(value: unknown, source: string): Chapter["prereqs"] 
   });
 }
 
+export function validatePrereqs(edges: ReadonlyMap<string, readonly string[]>) {
+  const done = new Set<string>();
+  const visiting = new Set<string>();
+  function visit(source: string) {
+    if (done.has(source)) return;
+    if (visiting.has(source)) throw new Error(`Circular prerequisite: ${source}`);
+    visiting.add(source);
+    for (const target of edges.get(source) ?? []) {
+      if (!edges.has(target)) throw new Error(`Invalid prerequisite: ${source} → ${target}`);
+      visit(target);
+    }
+    visiting.delete(source);
+    done.add(source);
+  }
+  for (const source of edges.keys()) visit(source);
+}
+
 export function parseScene(text: string) {
   const fields = new Map<string, string>();
   for (const line of text.trim().split(/\r?\n/)) {
