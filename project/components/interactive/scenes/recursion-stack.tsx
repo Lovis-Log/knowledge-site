@@ -61,21 +61,29 @@ export function RecursionStackScene({ sceneId }: SceneComponentProps) {
       ctx.fillRect(0, 0, w, h);
 
       const stacked = w < 520;
-      const leftW = stacked ? w : Math.floor(w * 0.56);
-      const rightX = stacked ? 0 : leftW + 10;
+      const leftRatio = w < 640 ? 0.45 : 0.52;
+      const leftW = stacked ? w : Math.floor(w * leftRatio);
+      const rightX = stacked ? 0 : leftW + 6;
       const rightW = stacked ? w : w - rightX;
-      const stackAreaH = stacked ? Math.floor(h * 0.6) : h;
+      const stackAreaH = stacked ? Math.floor(h * 0.59) : h;
 
       // ---- Left: Call Stack Frames (growing upward visually from bottom) ----
       {
-        const padL = 16;
-        const padR = 16;
+        const padL = stacked ? 14 : 14;
+        const padR = stacked ? 14 : 8;
         const boxW = Math.max(120, leftW - padL - padR);
         const maxFrames = st.inputN + 1;
-        const availH = stackAreaH - 42;
-        const slotH = Math.min(44, Math.floor(availH / Math.max(4, maxFrames)) - 4);
-        const gap = 5;
-        const baseBottom = stackAreaH - 12;
+        const containerTop = 28;
+        const containerBottom = stackAreaH - 8;
+        const containerH = Math.max(60, containerBottom - containerTop);
+        const innerPad = stacked ? 5 : 6;
+        const gap = stacked && maxFrames >= 6 ? 4 : 5;
+        const innerH = Math.max(40, containerH - innerPad * 2);
+        const slotH = Math.min(
+          44,
+          Math.max(16, Math.floor((innerH - (maxFrames - 1) * gap) / Math.max(4, maxFrames))),
+        );
+        const baseBottom = containerBottom - innerPad;
 
         ctx.save();
         ctx.font = "600 11.5px system-ui, -apple-system, sans-serif";
@@ -91,15 +99,21 @@ export function RecursionStackScene({ sceneId }: SceneComponentProps) {
         // Faint stack container outline
         ctx.strokeStyle = P.rule;
         ctx.setLineDash([4, 4]);
-        ctx.strokeRect(padL, 28, boxW, stackAreaH - 36);
+        ctx.strokeRect(padL, containerTop, boxW, containerH);
         ctx.setLineDash([]);
+
+        // Clip inside container so spring overshoot never escapes y = containerTop
+        ctx.beginPath();
+        ctx.rect(padL + 1, containerTop + 1, boxW - 2, containerH - 2);
+        ctx.clip();
 
         step.frames.forEach((frame, idx) => {
           const isTop = idx === step.frames.length - 1;
           const animOffset = isTop
             ? (step.frames.length - st.depthSpring.value) * (slotH + gap)
             : 0;
-          const y = baseBottom - (idx + 1) * (slotH + gap) + animOffset;
+          const y = baseBottom - (idx + 1) * slotH - idx * gap + animOffset;
+          const midY = y + slotH / 2;
 
           ctx.fillStyle =
             frame.status === "base"
@@ -124,14 +138,15 @@ export function RecursionStackScene({ sceneId }: SceneComponentProps) {
           ctx.fill();
           ctx.stroke();
 
-          ctx.font = "700 12px ui-monospace, monospace";
+          ctx.textBaseline = "middle";
+          ctx.font = `700 ${slotH < 26 ? 11 : 12}px ui-monospace, monospace`;
           ctx.fillStyle = P.ink;
-          ctx.fillText(`F(${frame.n})`, padL + 16, y + slotH * 0.56);
+          ctx.fillText(`F(${frame.n})`, padL + 14, midY);
 
-          ctx.font = "11px ui-monospace, monospace";
+          ctx.font = `${slotH < 26 ? 10 : 11}px ui-monospace, monospace`;
           ctx.fillStyle = P.faint;
-          if (boxW > 240) {
-            ctx.fillText(frame.addrHex, padL + 64, y + slotH * 0.56);
+          if (boxW >= 245) {
+            ctx.fillText(frame.addrHex, padL + 60, midY);
           }
 
           ctx.textAlign = "right";
@@ -147,7 +162,7 @@ export function RecursionStackScene({ sceneId }: SceneComponentProps) {
               : frame.status === "returning" && frame.returnVal !== undefined
                 ? `= ${frame.returnVal}`
                 : `${frame.n} * F(${frame.n - 1})`;
-          ctx.fillText(statusStr, padL + boxW - 16, y + slotH * 0.56);
+          ctx.fillText(statusStr, padL + boxW - 14, midY);
           ctx.textAlign = "left";
         });
         ctx.restore();
@@ -155,9 +170,10 @@ export function RecursionStackScene({ sceneId }: SceneComponentProps) {
 
       // ---- Right / Bottom: Code Trace & Return Arrow ----
       {
-        const topY = stacked ? stackAreaH + 6 : 20;
-        const padL = stacked ? 16 : rightX + 8;
-        const boxW = Math.max(120, rightW - (stacked ? 32 : 24));
+        const topY = stacked ? stackAreaH + 12 : 20;
+        const padL = stacked ? 14 : rightX + 4;
+        const padR = 14;
+        const boxW = Math.max(120, rightW - (stacked ? padL + padR : 4 + padR));
 
         ctx.save();
         ctx.font = "600 11.5px system-ui, -apple-system, sans-serif";
@@ -168,8 +184,22 @@ export function RecursionStackScene({ sceneId }: SceneComponentProps) {
           topY,
         );
 
-        const codeTop = topY + 12;
+        const codeTop = topY + 10;
         const lineH = stacked ? 22 : 26;
+        const codePadX = 9;
+        const availCodeW = Math.max(80, boxW - codePadX * 2);
+
+        // Auto-fit monospace font size so code never overflows boxW at 520-620px
+        let codeFontSize = 11.5;
+        ctx.font = `700 ${codeFontSize}px ui-monospace, monospace`;
+        const maxLineW = Math.max(...CODE_LINES.map((l) => ctx.measureText(l).width));
+        if (maxLineW > availCodeW) {
+          codeFontSize = Math.max(
+            9,
+            Math.floor(((availCodeW / maxLineW) * codeFontSize) * 2) / 2,
+          );
+        }
+
         ctx.fillStyle = P.codeBg;
         ctx.strokeStyle = P.rule;
         ctx.lineWidth = 1;
@@ -178,6 +208,7 @@ export function RecursionStackScene({ sceneId }: SceneComponentProps) {
         ctx.fill();
         ctx.stroke();
 
+        ctx.textBaseline = "middle";
         CODE_LINES.forEach((line, i) => {
           const lineNum = (i + 1) as 1 | 2 | 3 | 4;
           const isActive = step.activeLine === lineNum;
@@ -186,15 +217,16 @@ export function RecursionStackScene({ sceneId }: SceneComponentProps) {
             ctx.fillStyle = P.accentSoft;
             ctx.fillRect(padL + 4, ly, boxW - 8, lineH);
           }
-          ctx.font = `${isActive ? "700" : "400"} 11.5px ui-monospace, monospace`;
+          ctx.font = `${isActive ? "700" : "400"} ${codeFontSize}px ui-monospace, monospace`;
           ctx.fillStyle = isActive ? P.accentInk : P.ink;
-          ctx.fillText(line, padL + 10, ly + lineH * 0.66);
+          ctx.fillText(line, padL + codePadX, ly + lineH / 2, availCodeW);
         });
+        ctx.textBaseline = "alphabetic";
 
         // Phase pill below code (desktop)
         if (!stacked) {
           const badgeY = codeTop + CODE_LINES.length * lineH + 34;
-          ctx.font = "600 12px system-ui, -apple-system, sans-serif";
+          ctx.font = "600 11.5px system-ui, -apple-system, sans-serif";
           ctx.fillStyle =
             step.phase === "call"
               ? P.blue
@@ -204,7 +236,7 @@ export function RecursionStackScene({ sceneId }: SceneComponentProps) {
           const phaseLabel =
             step.phase === "call"
               ? curLang === "en"
-                ? "▼ Unwinding down (pushing frames)"
+                ? "▼ Recursing down (pushing frames)"
                 : "▼ 递推展开（逐层压栈）"
               : step.phase === "base"
                 ? curLang === "en"
@@ -213,7 +245,7 @@ export function RecursionStackScene({ sceneId }: SceneComponentProps) {
                 : curLang === "en"
                   ? "▲ Returning up (popping frames)"
                   : "▲ 逐层回代（乘积出栈）";
-          ctx.fillText(phaseLabel, padL, badgeY);
+          ctx.fillText(phaseLabel, padL, badgeY, boxW);
 
           if (step.returnedFrom) {
             ctx.font = "11.5px ui-monospace, monospace";
@@ -222,6 +254,7 @@ export function RecursionStackScene({ sceneId }: SceneComponentProps) {
               `F(${step.returnedFrom.n}) → ${step.returnedFrom.value}`,
               padL,
               badgeY + 22,
+              boxW,
             );
           }
         }

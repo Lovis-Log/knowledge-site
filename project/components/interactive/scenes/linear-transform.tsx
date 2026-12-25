@@ -366,14 +366,14 @@ export function LinearTransformScene({ sceneId }: SceneComponentProps) {
     loopRef.current?.kick();
   };
 
-  const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
+  const clearDrag = (e?: React.PointerEvent<HTMLCanvasElement>) => {
     if (stateRef.current.dragHandle) {
       stateRef.current.dragHandle = null;
       setActiveHandle(null);
-      if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-        e.currentTarget.releasePointerCapture(e.pointerId);
-      }
       loopRef.current?.kick();
+    }
+    if (e && e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
     }
   };
 
@@ -494,7 +494,9 @@ export function LinearTransformScene({ sceneId }: SceneComponentProps) {
         className={`${styles.canvas} ${styles.canvasInteractive}`}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
+        onPointerUp={clearDrag}
+        onPointerCancel={clearDrag}
+        onLostPointerCapture={() => clearDrag()}
         onKeyDown={handleKeyDown}
         {...uiLabel(
           "二维线性变换交互画布，拖动基向量 î' 和 ĵ'，或按 1/2 选基向量并用方向键微调",

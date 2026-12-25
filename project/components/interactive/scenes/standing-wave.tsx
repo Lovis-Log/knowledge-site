@@ -47,6 +47,7 @@ export function StandingWaveScene({ sceneId }: SceneComponentProps) {
       width: w,
       height: h,
       dt,
+      rawDt,
       palette: P,
       lang: curLang,
       reducedMotion,
@@ -54,8 +55,9 @@ export function StandingWaveScene({ sceneId }: SceneComponentProps) {
       const st = stateRef.current;
       let moving = false;
 
-      if (st.playing && !reducedMotion) {
-        st.targetT = (st.targetT + dt * 0.38) % 1;
+      if (st.playing) {
+        const speed = reducedMotion ? 0.22 : 0.38;
+        st.targetT = (st.targetT + rawDt * speed) % 1;
         st.dispT = st.targetT;
         moving = true;
         const now = performance.now();
@@ -72,8 +74,57 @@ export function StandingWaveScene({ sceneId }: SceneComponentProps) {
 
       const padL = 40;
       const padR = 16;
-      const padT = 28;
       const padB = 30;
+
+      // Measure and wrap legend so it never clips on 390px/560px screens
+      const legendFont =
+        w < 420
+          ? "600 10.5px system-ui, -apple-system, sans-serif"
+          : "600 11px system-ui, -apple-system, sans-serif";
+      const legendItems: Array<{ text: string; color: string }> = [
+        {
+          text: curLang === "en" ? "— Standing y=y₁+y₂" : "— 驻波 y=y₁+y₂",
+          color: P.accentInk,
+        },
+        ...(st.showComponents
+          ? [
+              {
+                text: curLang === "en" ? "--- y₁ (+x)" : "--- y₁(+x)",
+                color: P.blue,
+              },
+              {
+                text: curLang === "en" ? "--- y₂ (−x)" : "--- y₂(−x)",
+                color: P.purple,
+              },
+            ]
+          : []),
+        {
+          text: curLang === "en" ? "● Node" : "● 波节",
+          color: P.danger,
+        },
+      ];
+
+      ctx.save();
+      ctx.font = legendFont;
+      const legendGap = w < 420 ? 10 : 14;
+      const legendLeft = w < 440 ? 12 : padL + 4;
+      const legendMaxX = w - 12;
+      const legendRows: Array<Array<{ text: string; color: string; x: number }>> = [[]];
+      let curLegendX = legendLeft;
+      for (const item of legendItems) {
+        const itemW = ctx.measureText(item.text).width;
+        const row = legendRows[legendRows.length - 1];
+        if (row.length > 0 && curLegendX + itemW > legendMaxX) {
+          legendRows.push([{ text: item.text, color: item.color, x: legendLeft }]);
+          curLegendX = legendLeft + itemW + legendGap;
+        } else {
+          row.push({ text: item.text, color: item.color, x: curLegendX });
+          curLegendX += itemW + legendGap;
+        }
+      }
+      ctx.restore();
+
+      const padT = legendRows.length > 1 ? 42 : 28;
       const pw = Math.max(40, w - padL - padR);
       const ph = Math.max(40, h - padT - padB);
       const X = (xl: number) => padL + (xl / MAX_LAMBDA) * pw;
@@ -123,9 +174,9 @@ export function StandingWaveScene({ sceneId }: SceneComponentProps) {
       if (st.showComponents) {
         const drawComp = (which: "y1" | "y2", color: string) => {
           ctx.strokeStyle = color;
-          ctx.globalAlpha = 0.6;
+          ctx.globalAlpha = 0.72;
           ctx.setLineDash([5, 4]);
-          ctx.lineWidth = 1.4;
+          ctx.lineWidth = 1.45;
           ctx.beginPath();
           for (let i = 0; i <= 160; i++) {
             const xl = (MAX_LAMBDA * i) / 160;
@@ -138,7 +189,7 @@ export function StandingWaveScene({ sceneId }: SceneComponentProps) {
           ctx.stroke();
         };
         drawComp("y1", P.blue);
-        drawComp("y2", P.gold);
+        drawComp("y2", P.purple);
         ctx.setLineDash([]);
         ctx.globalAlpha = 1;
       }
@@ -201,21 +252,15 @@ export function StandingWaveScene({ sceneId }: SceneComponentProps) {
       }
 
       // Legend & ticks
-      ctx.font = "600 11px system-ui, -apple-system, sans-serif";
-      ctx.fillStyle = P.accentInk;
-      ctx.fillText(curLang === "en" ? "— Standing y=y₁+y₂" : "— 驻波 y=y₁+y₂", padL + 4, 17);
-      if (st.showComponents) {
-        ctx.fillStyle = P.blue;
-        ctx.fillText(curLang === "en" ? "--- y₁ (+x)" : "--- y₁(+x)", padL + 130, 17);
-        ctx.fillStyle = P.muted;
-        ctx.fillText(curLang === "en" ? "--- y₂ (−x)" : "--- y₂(−x)", padL + 205, 17);
-      }
-      ctx.fillStyle = P.danger;
-      ctx.fillText(
-        curLang === "en" ? "● Node" : "● 波节",
-        Math.max(padL + 272, w - 72),
-        17,
-      );
+      ctx.font = legendFont;
+      const legendStartY = legendRows.length > 1 ? 15 : 17;
+      legendRows.forEach((row, rIdx) => {
+        const ly = legendStartY + rIdx * 15;
+        for (const item of row) {
+          ctx.fillStyle = item.color;
+          ctx.fillText(item.text, item.x, ly);
+        }
+      });
 
       ctx.font = "11px ui-monospace, monospace";
       ctx.fillStyle = P.muted;
@@ -224,8 +269,10 @@ export function StandingWaveScene({ sceneId }: SceneComponentProps) {
       ctx.fillText("-2A", 6, Y(-2) + 4);
       for (const tick of [0, 0.5, 1, 1.5, 2]) {
         const label = tick === 0 ? "0" : tick === 1 ? "λ" : `${tick}λ`;
-        ctx.fillText(label, X(tick) - 8, padT + ph + 17);
+        ctx.textAlign = tick === 0 ? "left" : tick === 2 ? "right" : "center";
+        ctx.fillText(label, X(tick), padT + ph + 17);
       }
+      ctx.textAlign = "left";
       ctx.restore();
 
       return moving;
@@ -250,6 +297,9 @@ export function StandingWaveScene({ sceneId }: SceneComponentProps) {
     const next = !playing;
     setPlaying(next);
     stateRef.current.playing = next;
+    if (!next) {
+      setTOverT(Number(stateRef.current.targetT.toFixed(2)));
+    }
     loopRef.current?.kick();
   };
 

@@ -13,7 +13,7 @@ import { uiLabel } from "@/lib/ui-language";
 import { InteractiveFrame } from "../interactive-frame";
 import { useUiLang } from "../use-ui-lang";
 import type { SceneComponentProps } from "../types";
-import { evalShm } from "./scene-math";
+import { evalShm, normalizeAngle } from "./scene-math";
 import styles from "../interactive.module.css";
 
 const DEFAULT_PHI_DEG = -45; // Matches Ex 6.5 (x0 > 0, v0 > 0 -> Quadrant IV)
@@ -47,6 +47,7 @@ export function ShmPhasorScene({ sceneId }: SceneComponentProps) {
       width: w,
       height: h,
       dt,
+      rawDt,
       palette: P,
       lang: curLang,
       reducedMotion,
@@ -56,13 +57,14 @@ export function ShmPhasorScene({ sceneId }: SceneComponentProps) {
 
       if (expDecay(st, "phiDispRad", st.phiTargetRad, dt, 18)) moving = true;
 
-      if (st.playing && !reducedMotion) {
-        st.timeT = (st.timeT + dt * 0.9) % (Math.PI * 2);
+      if (st.playing) {
+        const speed = reducedMotion ? 0.55 : 0.9;
+        st.timeT = (st.timeT + rawDt * speed) % (Math.PI * 2);
         moving = true;
         const now = performance.now();
         if (now - st.lastUiSync > 90) {
           st.lastUiSync = now;
-          setTimeT(Number(st.timeT.toFixed(2)));
+          setTimeT(st.timeT);
         }
       }
 
@@ -121,14 +123,15 @@ export function ShmPhasorScene({ sceneId }: SceneComponentProps) {
         const tipX = cx + R * cosP;
         const tipY = cy - R * sinP;
 
-        // Angle arc
-        ctx.strokeStyle = P.gold;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        const startA = 0;
-        const endA = -phase;
-        ctx.arc(cx, cy, Math.min(26, R * 0.35), startA, endA, phase > 0);
-        ctx.stroke();
+        // Angle arc (normalized to (-pi, pi] so multi-period rotation never draws a full circle)
+        const arcPhase = normalizeAngle(phase);
+        if (Math.abs(arcPhase) > 1e-4) {
+          ctx.strokeStyle = P.gold;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, Math.min(26, R * 0.35), 0, -arcPhase, arcPhase > 0);
+          ctx.stroke();
+        }
 
         // Projection drop line to x-axis
         ctx.strokeStyle = P.blue;
@@ -293,6 +296,9 @@ export function ShmPhasorScene({ sceneId }: SceneComponentProps) {
     const next = !playing;
     setPlaying(next);
     stateRef.current.playing = next;
+    if (!next) {
+      setTimeT(stateRef.current.timeT);
+    }
     loopRef.current?.kick();
   };
 
@@ -306,15 +312,32 @@ export function ShmPhasorScene({ sceneId }: SceneComponentProps) {
     loopRef.current?.kick();
   };
 
-  const dragToPhasorAngle = (clientX: number, clientY: number) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
+  const getPhasorCircleMetrics = (rect: DOMRect) => {
     const stacked = rect.width < 520;
     const leftW = stacked ? rect.width : Math.floor(rect.width * 0.44);
     const leftH = stacked ? Math.floor(rect.height * 0.52) : rect.height;
     const cx = leftW / 2;
     const cy = leftH / 2 + 6;
+    const R = Math.max(46, Math.min(leftW * 0.36, leftH * 0.35));
+    return { leftW, leftH, cx, cy, R };
+  };
+
+  const isInsidePhasorHotZone = (clientX: number, clientY: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return false;
+    const rect = canvas.getBoundingClientRect();
+    const { leftW, leftH, cx, cy, R } = getPhasorCircleMetrics(rect);
+    const px = clientX - rect.left;
+    const py = clientY - rect.top;
+    if (px < 0 || px > leftW || py < 0 || py > leftH) return false;
+    return Math.hypot(px - cx, py - cy) <= R + 24;
+  };
+
+  const dragToPhasorAngle = (clientX: number, clientY: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const { cx, cy } = getPhasorCircleMetrics(rect);
     const dx = clientX - rect.left - cx;
     const dy = -(clientY - rect.top - cy);
     if (Math.hypot(dx, dy) < 8) return;
@@ -324,6 +347,13 @@ export function ShmPhasorScene({ sceneId }: SceneComponentProps) {
     while (deg > 180) deg -= 360;
     while (deg <= -180) deg += 360;
     updatePhiDeg(deg);
+  };
+
+  const endDrag = (e?: React.PointerEvent<HTMLCanvasElement>) => {
+    stateRef.current.dragging = false;
+    if (e && e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLCanvasElement>) => {
@@ -345,6 +375,11 @@ export function ShmPhasorScene({ sceneId }: SceneComponentProps) {
   const snap = evalShm(AMP, OMEGA, (phiDeg * Math.PI) / 180, timeT);
   const quadNames = ["I", "II", "III", "IV"] as const;
   const pct = ((phiDeg + 180) / 360) * 100;
+  const xNormRaw = snap.x / AMP;
+  const vNormRaw = -Math.sin(snap.phaseRad);
+  const xDisp = Math.abs(xNormRaw) < 0.005 ? 0 : xNormRaw;
+  const vDisp = Math.abs(vNormRaw) < 0.005 ? 0 : vNormRaw;
+  const vSign = vDisp > 0 ? "+" : "";
 
   return (
     <InteractiveFrame
@@ -386,7 +421,9 @@ export function ShmPhasorScene({ sceneId }: SceneComponentProps) {
             type="button"
             className={styles.btn}
             onClick={() => {
-              const nextT = Number(((stateRef.current.timeT + Math.PI / 8) % (Math.PI * 2)).toFixed(2));
+              const twoPi = Math.PI * 2;
+              const rawNext = (stateRef.current.timeT + Math.PI / 8) % twoPi;
+              const nextT = Math.abs(rawNext - twoPi) < 1e-9 || rawNext < 1e-9 ? 0 : rawNext;
               stateRef.current.timeT = nextT;
               setTimeT(nextT);
               loopRef.current?.kick();
@@ -412,8 +449,8 @@ export function ShmPhasorScene({ sceneId }: SceneComponentProps) {
       }
       probe={
         lang === "en"
-          ? `Quadrant ${quadNames[snap.quadrant - 1]} · x = ${snap.x.toFixed(2)}A, v = ${snap.v.toFixed(2)}Aω/2 (drag phasor tip or Space to play)`
-          : `第 ${quadNames[snap.quadrant - 1]} 象限 · x = ${snap.x.toFixed(2)}A，v = ${snap.v >= 0 ? "+" : ""}${snap.v.toFixed(2)}（可拖矢量端点，空格键启停）`
+          ? `Quadrant ${quadNames[snap.quadrant - 1]} · x = ${xDisp.toFixed(2)}A, v = ${vSign}${vDisp.toFixed(2)}Aω (drag phasor tip or Space to play)`
+          : `第 ${quadNames[snap.quadrant - 1]} 象限 · x = ${xDisp.toFixed(2)}A，v = ${vSign}${vDisp.toFixed(2)}Aω（可拖矢量端点，空格键启停）`
       }
       readout={`φ₀ = ${phiDeg}° · t/T = ${(timeT / Math.PI).toFixed(2)}`}
     >
@@ -422,6 +459,7 @@ export function ShmPhasorScene({ sceneId }: SceneComponentProps) {
         tabIndex={0}
         className={`${styles.canvas} ${styles.canvasInteractive}`}
         onPointerDown={(e) => {
+          if (!isInsidePhasorHotZone(e.clientX, e.clientY)) return;
           stateRef.current.dragging = true;
           e.currentTarget.setPointerCapture(e.pointerId);
           dragToPhasorAngle(e.clientX, e.clientY);
@@ -429,11 +467,10 @@ export function ShmPhasorScene({ sceneId }: SceneComponentProps) {
         onPointerMove={(e) => {
           if (stateRef.current.dragging) dragToPhasorAngle(e.clientX, e.clientY);
         }}
-        onPointerUp={(e) => {
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onLostPointerCapture={() => {
           stateRef.current.dragging = false;
-          if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-            e.currentTarget.releasePointerCapture(e.pointerId);
-          }
         }}
         onKeyDown={handleKeyDown}
         {...uiLabel(

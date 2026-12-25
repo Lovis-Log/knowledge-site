@@ -405,6 +405,15 @@ export function TaylorApproxScene({ sceneId }: SceneComponentProps) {
             e.currentTarget.releasePointerCapture(e.pointerId);
           }
         }}
+        onPointerCancel={(e) => {
+          stateRef.current.dragging = false;
+          if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+            e.currentTarget.releasePointerCapture(e.pointerId);
+          }
+        }}
+        onLostPointerCapture={() => {
+          stateRef.current.dragging = false;
+        }}
         onKeyDown={handleKeyDown}
         {...uiLabel(
           "泰勒多项式逐阶逼近交互画布，左右键移动探测点 x，上下键调整阶数 n",

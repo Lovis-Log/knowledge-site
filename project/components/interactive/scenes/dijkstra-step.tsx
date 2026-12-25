@@ -50,6 +50,7 @@ export function DijkstraStepScene({ sceneId }: SceneComponentProps) {
     snap: currentSnap,
     pulse: 1,
     selectedVertex: null as DijkstraVertexId | null,
+    graphH: 248,
   });
 
   stateRef.current.cdWeight = cdWeight;
@@ -71,7 +72,24 @@ export function DijkstraStepScene({ sceneId }: SceneComponentProps) {
       ctx.fillRect(0, 0, w, h);
 
       const padX = w < 440 ? 28 : 44;
-      const graphH = h - 52;
+      const sFont = "600 11.5px ui-monospace, monospace";
+      const hintFont = "11px system-ui, -apple-system, sans-serif";
+      const sText = `S = { ${snap.settled.join(", ")} }`;
+      const hintText =
+        curLang === "en" ? "Click node to inspect · ←/→ step" : "点击结点查详情 · 方向键步进";
+
+      ctx.save();
+      ctx.font = sFont;
+      const sTextW = ctx.measureText(sText).width;
+      ctx.font = hintFont;
+      const hintTextW = ctx.measureText(hintText).width;
+      ctx.restore();
+
+      const stackFooter = 16 + sTextW + 16 + hintTextW > w - 16;
+      const footerH = stackFooter ? 56 : 44;
+      const graphH = h - footerH;
+      st.graphH = graphH;
+
       const posOf = (id: DijkstraVertexId): [number, number] => {
         const [nx, ny] = NODE_POS[id];
         return [padX + nx * (w - padX * 2), 20 + ny * (graphH - 30)];
@@ -188,29 +206,35 @@ export function DijkstraStepScene({ sceneId }: SceneComponentProps) {
         ctx.restore();
       }
 
-      // 3. Compact status strip at bottom of canvas (S set)
+      // 3. Compact status strip at bottom of canvas (S set + interaction hint)
       ctx.save();
       ctx.strokeStyle = P.rule;
       ctx.beginPath();
-      ctx.moveTo(14, graphH + 6);
-      ctx.lineTo(w - 14, graphH + 6);
+      ctx.moveTo(14, graphH + 4);
+      ctx.lineTo(w - 14, graphH + 4);
       ctx.stroke();
 
-      ctx.font = "600 11.5px ui-monospace, monospace";
-      ctx.fillStyle = P.muted;
-      ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      const sText = `S = { ${snap.settled.join(", ")} }`;
-      ctx.fillText(sText, 16, graphH + 28);
+      if (stackFooter) {
+        ctx.font = sFont;
+        ctx.fillStyle = P.muted;
+        ctx.textAlign = "left";
+        ctx.fillText(sText, 16, graphH + 21);
 
-      ctx.textAlign = "right";
-      ctx.fillStyle = P.faint;
-      ctx.font = "11px system-ui, -apple-system, sans-serif";
-      ctx.fillText(
-        curLang === "en" ? "Click node to inspect · ←/→ step" : "点击结点查详情 · 方向键步进",
-        w - 16,
-        graphH + 28,
-      );
+        ctx.font = hintFont;
+        ctx.fillStyle = P.faint;
+        ctx.fillText(hintText, 16, graphH + 40);
+      } else {
+        ctx.font = sFont;
+        ctx.fillStyle = P.muted;
+        ctx.textAlign = "left";
+        ctx.fillText(sText, 16, graphH + 24);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = P.faint;
+        ctx.font = hintFont;
+        ctx.fillText(hintText, w - 16, graphH + 24);
+      }
       ctx.restore();
 
       return moving;
@@ -246,7 +270,7 @@ export function DijkstraStepScene({ sceneId }: SceneComponentProps) {
     const px = e.clientX - rect.left;
     const py = e.clientY - rect.top;
     const padX = rect.width < 440 ? 28 : 44;
-    const graphH = rect.height - 52;
+    const graphH = stateRef.current.graphH;
 
     let hit: DijkstraVertexId | null = null;
     for (const id of DIJKSTRA_VERTICES) {

@@ -41,7 +41,10 @@ export interface CanvasDrawFrame {
   ctx: CanvasRenderingContext2D;
   width: number;
   height: number;
+  /** Transition dt: snaps to 1 under prefers-reduced-motion so springs/decays settle immediately. */
   dt: number;
+  /** Real elapsed frame time in seconds (clamped to [0.001, 0.05]), unaffected by reducedMotion. */
+  rawDt: number;
   palette: InteractivePalette;
   lang: UiLang;
   reducedMotion: boolean;
@@ -308,14 +311,15 @@ export function createCanvasLoop(
       return;
     }
     if (width <= 1 || height <= 1) resize();
-    const dt = lastTs ? Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000)) : 0.016;
+    const rawDt = lastTs ? Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000)) : 0.016;
     lastTs = ts;
 
     const keepGoing = draw({
       ctx,
       width,
       height,
-      dt: reducedMotion ? 1 : dt,
+      dt: reducedMotion ? 1 : rawDt,
+      rawDt,
       palette,
       lang,
       reducedMotion,

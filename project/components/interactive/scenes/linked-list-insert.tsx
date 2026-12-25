@@ -30,11 +30,12 @@ export function LinkedListInsertScene({ sceneId }: SceneComponentProps) {
 
   const snap = getLinkedListInsertState(mode, step);
 
-  // Smoothly interpolate pointer arrow endpoints (bTargetX/Y, sTargetX/Y)
+  // Smoothly interpolate pointer arrow states independently so wrong mode never crosses S->C
   const stateRef = useRef({
     snap,
     bToS: 0, // 0 = B->C, 1 = B->S
-    sMode: 0, // 0 = null, 1 = S->C, 2 = S->S self-loop
+    sToC: 0, // 0..1 (only used in correct mode)
+    sToSelf: 0, // 0..1 (only used in wrong mode)
   });
 
   stateRef.current.snap = snap;
@@ -62,24 +63,89 @@ export function LinkedListInsertScene({ sceneId }: SceneComponentProps) {
       ctx.restore();
     };
 
+    const wrapBannerText = (
+      ctx: CanvasRenderingContext2D,
+      text: string,
+      maxWidth: number,
+    ): string[] => {
+      if (ctx.measureText(text).width <= maxWidth) return [text];
+
+      const commentIdx = text.indexOf(" //");
+      if (commentIdx > 0) {
+        const first = text.slice(0, commentIdx).trimEnd();
+        const second = text.slice(commentIdx).trimStart();
+        if (
+          ctx.measureText(first).width <= maxWidth &&
+          ctx.measureText(second).width <= maxWidth
+        ) {
+          return [first, second];
+        }
+      }
+
+      const lines: string[] = [];
+      let rest = text.trim();
+      while (rest.length > 0 && lines.length < 3) {
+        if (ctx.measureText(rest).width <= maxWidth) {
+          lines.push(rest);
+          break;
+        }
+        let splitAt = -1;
+        for (let i = 1; i <= rest.length; i++) {
+          if (ctx.measureText(rest.slice(0, i)).width > maxWidth) break;
+          const ch = rest[i - 1];
+          if (ch === " " || ch === "，" || ch === "," || ch === "：" || ch === ";" || ch === "；") {
+            splitAt = i;
+          }
+        }
+        if (splitAt <= 0) {
+          let fit = 1;
+          while (fit < rest.length && ctx.measureText(rest.slice(0, fit + 1)).width <= maxWidth) {
+            fit++;
+          }
+          splitAt = fit;
+        }
+        lines.push(rest.slice(0, splitAt).trimEnd());
+        rest = rest.slice(splitAt).trimStart();
+      }
+      return lines;
+    };
+
     const draw = ({ ctx, width: w, height: h, dt, palette: P, lang: curLang }: CanvasDrawFrame) => {
       const st = stateRef.current;
       const cur = st.snap;
       const targetBToS = cur.nextOf.B === "S" ? 1 : 0;
-      const targetSMode = cur.nextOf.S === "C" ? 1 : cur.nextOf.S === "S" ? 2 : 0;
+      const targetSToC = cur.mode === "correct" && cur.nextOf.S === "C" ? 1 : 0;
+      const targetSToSelf = cur.mode === "wrong" && cur.nextOf.S === "S" ? 1 : 0;
 
       let moving = false;
       if (expDecay(st, "bToS", targetBToS, dt, 14)) moving = true;
-      if (expDecay(st, "sMode", targetSMode, dt, 14)) moving = true;
+      if (expDecay(st, "sToC", targetSToC, dt, 14)) moving = true;
+      if (expDecay(st, "sToSelf", targetSToSelf, dt, 14)) moving = true;
 
       ctx.fillStyle = P.pageSheet;
       ctx.fillRect(0, 0, w, h);
 
       const nodeW = w < 440 ? 68 : 88;
       const nodeH = 38;
-      const rowTop = Math.round(h * 0.3);
-      const rowBot = Math.round(h * 0.72);
       const margin = w < 440 ? 14 : 30;
+      const bannerFont =
+        w < 440 ? "600 11px ui-monospace, monospace" : "600 12px ui-monospace, monospace";
+      const bannerText = curLang === "en" ? cur.codeLineEn : cur.codeLineZh;
+
+      ctx.save();
+      ctx.font = bannerFont;
+      const bannerLines = wrapBannerText(ctx, bannerText, Math.max(120, w - margin * 2));
+      const bannerLineH = w < 440 ? 15 : 16;
+      const bannerFirstY = bannerLines.length > 1 ? 18 : 22;
+      const bannerBottom = bannerFirstY + (bannerLines.length - 1) * bannerLineH + 4;
+      ctx.fillStyle = cur.mode === "wrong" && cur.step > 0 ? P.danger : P.accentInk;
+      bannerLines.forEach((line, i) => {
+        ctx.fillText(line, margin, bannerFirstY + i * bannerLineH);
+      });
+      ctx.restore();
+
+      const rowTop = Math.max(Math.round(h * 0.31), bannerBottom + 42);
+      const rowBot = Math.min(h - 38, Math.max(Math.round(h * 0.74), rowTop + 88));
       const span = Math.max(180, w - margin * 2 - nodeW);
 
       const pos: Record<ListNodeId, { x: number; y: number }> = {
@@ -148,13 +214,6 @@ export function LinkedListInsertScene({ sceneId }: SceneComponentProps) {
         ctx.restore();
       };
 
-      // Code banner at top-left
-      ctx.save();
-      ctx.font = "600 12px ui-monospace, monospace";
-      ctx.fillStyle = cur.mode === "wrong" && cur.step > 0 ? P.danger : P.accentInk;
-      ctx.fillText(curLang === "en" ? cur.codeLineEn : cur.codeLineZh, margin, 22);
-      ctx.restore();
-
       // Draw nodes
       drawNode("A", "A", "head", false, false);
       drawNode("B", "B", "p", false, true);
@@ -207,20 +266,17 @@ export function LinkedListInsertScene({ sceneId }: SceneComponentProps) {
         ctx.restore();
       }
 
-      // 3. Dynamic S->next arrow (nullptr vs S->C vs S->S self-loop!)
+      // 3. Dynamic S->next arrow (nullptr vs S->C in correct mode vs S->S self-loop in wrong mode)
       {
         const sx = pos.S.x + nodeW;
         const sy = pos.S.y;
         ctx.save();
-        if (cur.nextOf.S === null && st.sMode < 0.25) {
-          ctx.font = "11px ui-monospace, monospace";
-          ctx.fillStyle = P.faint;
-          ctx.fillText("→ nullptr", sx + 6, sy + 4);
-        } else if (cur.nextOf.S === "C" || (st.sMode >= 0.25 && st.sMode < 1.35)) {
+        if (cur.mode === "correct" && (cur.nextOf.S === "C" || st.sToC > 0.25)) {
           const ex = pos.C.x + nodeW * 0.35;
           const ey = pos.C.y + nodeH / 2 + 2;
           const cpx = sx + 22;
           const cpy = sy;
+          ctx.globalAlpha = clamp(st.sToC, 0.2, 1);
           ctx.strokeStyle = P.blue;
           ctx.lineWidth = 2.2;
           ctx.beginPath();
@@ -228,10 +284,11 @@ export function LinkedListInsertScene({ sceneId }: SceneComponentProps) {
           ctx.quadraticCurveTo(cpx, cpy, ex, ey);
           ctx.stroke();
           drawArrowHead(ctx, ex, ey, Math.atan2(ey - cpy, ex - cpx), P.blue);
-        } else {
+        } else if (cur.mode === "wrong" && (cur.nextOf.S === "S" || st.sToSelf > 0.25)) {
           // Self-loop S -> S!
           const ex = pos.S.x + nodeW * 0.5;
           const ey = pos.S.y - nodeH / 2 - 2;
+          ctx.globalAlpha = clamp(st.sToSelf, 0.2, 1);
           ctx.strokeStyle = P.danger;
           ctx.lineWidth = 2.4;
           ctx.beginPath();
@@ -253,6 +310,10 @@ export function LinkedListInsertScene({ sceneId }: SceneComponentProps) {
             sx + 10,
             sy - 26,
           );
+        } else {
+          ctx.font = "11px ui-monospace, monospace";
+          ctx.fillStyle = P.faint;
+          ctx.fillText("→ nullptr", sx + 6, sy + 4);
         }
         ctx.restore();
       }
