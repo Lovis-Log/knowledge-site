@@ -14,6 +14,14 @@ export const chapterMoves: readonly ChapterMove[] = [
     from: { book: "society-and-reasoning", chapter: "01-cli-vs-gui" },
     to: { book: "personal-selection", chapter: "01-cli-vs-gui" },
   },
+  {
+    from: { book: "llm-knowledge-base", chapter: "01-karpathy-llm-wiki" },
+    to: { book: "llm-principles", chapter: "01-karpathy-llm-wiki" },
+  },
+  {
+    from: { book: "llm-knowledge-base", chapter: "03-ai-workflow-hacks" },
+    to: { book: "agent-engineering", chapter: "03-ai-workflow-hacks" },
+  },
 ];
 
 export function chapterTarget(book: string, chapter: string): ChapterTarget {

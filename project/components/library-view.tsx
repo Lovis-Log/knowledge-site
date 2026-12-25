@@ -1,16 +1,17 @@
 "use client";
 
 import "@/app/shelf-and-recents.css";
-import { useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { BookCard } from "@/components/book-card";
 import { warmBookCovers } from "@/components/book-cover";
 import { BookShelf } from "@/components/book-shelf";
 import { BookSpreadProvider } from "@/components/book-spread-dialog";
 import { ContinueReading } from "@/components/continue-reading";
-import { KnowledgeGraph } from "@/components/knowledge-graph";
 import { LibraryToolbar } from "@/components/library-toolbar";
 import { ReaderLink as Link } from "@/components/navigation-feedback";
 import { PageEntry } from "@/components/page-entry";
+import { RocketLoader } from "@/components/rocket-loader";
 import { UiCount, UiText } from "@/components/ui-text";
 import { useContent } from "@/content/client";
 import type { Book, LibrarySection } from "@/content/types";
@@ -22,6 +23,18 @@ import {
 } from "@/lib/knowledge-graph";
 import { matchBookByQuery } from "@/lib/search";
 import { uiLabel } from "@/lib/ui-language";
+
+const loadKnowledgeGraph = () =>
+  import("@/components/knowledge-graph").then((mod) => mod.KnowledgeGraph);
+
+const KnowledgeGraph = dynamic(loadKnowledgeGraph, {
+  ssr: false,
+  loading: () => (
+    <div style={{ padding: "56px 0" }}>
+      <RocketLoader />
+    </div>
+  ),
+});
 
 function orderedSectionBooks(section: LibrarySection): Book[] {
   const seen = new Set(section.preview.map((b) => b.slug));
@@ -119,6 +132,10 @@ export default function LibraryView() {
     setSearchQuery("");
   };
 
+  const handlePrefetchGraph = useCallback(() => {
+    void loadKnowledgeGraph();
+  }, []);
+
   return (
     <BookSpreadProvider>
       <div className="shell library-page">
@@ -140,6 +157,7 @@ export default function LibraryView() {
           onDisciplineChange={handleDisciplineChange}
           viewMode={viewMode}
           onToggleGraph={() => setViewMode((prev) => (prev === "graph" ? "shelf" : "graph"))}
+          onPrefetchGraph={handlePrefetchGraph}
           matchedBooks={matchedBooks}
         />
 

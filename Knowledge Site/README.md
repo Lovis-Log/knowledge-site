@@ -31,14 +31,13 @@ Knowledge Site/
 │  │  ├─ MIT Discrete Applied Mathematics/
 │  │  └─ MIT Linear Algebra/
 │  ├─ 计算机科学/
-│  │  ├─ C++ Programming/
 │  │  ├─ Harvard Python Programming/
 │  │  ├─ Python for AI/
+│  │  ├─ Python数学实验与建模/
 │  │  └─ CMU AI Agents/
 ├─ AI Era/
 │  ├─ AI 工程与设计/
 │  ├─ 大模型原理与使用/
-│  ├─ LLM Wiki Workflow/
 │  └─ Vibe Coding Tutorials/
 └─ 精选收录/
    ├─ 外刊精读/
@@ -53,7 +52,7 @@ Knowledge Site/
 - 章节文件用 `NN - 标题` 命名，序号两位补零。新章节的 `slug` 前缀与初始序号一致；已发布章节合并或重排时保留原 `slug`，以免旧链接失效。
 - 中英双版用 `.zh` / `.en` 后缀配对；同一章的两种语言使用一致的文件序号与 `slug`。
 - 校内课程、AI Era 与精选收录直接展示书籍；专业课程保留子分类。网站排序由 `taxonomy.json` 的 sections 决定，依次为校内课程、专业课程、AI Era、精选收录。
-- 封面固定使用英文展示名，封面下方的加粗书名跟随界面语言；展示译名集中在服务端的 `project/lib/book-title-translations.ts`，随受保护目录下发，不替换其他正式书名。
+- 书封采用满版全出血纯插画（封面画布不叠加文字），封面下方的加粗书名跟随界面语言；展示译名集中在服务端的 `project/lib/book-title-translations.ts`，随受保护目录下发，不替换其他正式书名。
 - 只有一种语言也可以，站点不会显示语言切换。
 
 ## 语言规则
@@ -97,9 +96,9 @@ collection: true                      # 可选：多来源汇编，卡片显示�
 
 ### 校内课程封面与原始资料
 
-- 课程封面必须使用同书架邻居的复古纸本、黄铜器具学术插画风格，不用 SVG 几何线稿或临时占位图；文件为 `webp`、`png` 或 `jpeg` 栅格图，放在 `project/public/covers/`。若注册了响应式缩略图，必须同时提供 `-240.webp` 和 `-480.webp`。
-- 封面插画与书壳直接衔接，避免比例差异产生宽窄不一的浅色衬边，不拉伸或裁掉主体。核对缩略图失败时的原图回退。
-- 版式统一，但书壳颜色要区分：每本课程在 `project/app/globals.css` 有独立的 `[data-book="<slug>"]` 配色，背景色互不重复，正文色与背景对比度不低于 4.5。发布前查看整排书架、详情页小封面和手机宽度。
+- 课程封面必须使用统一的干净浅米白纸底复古学术器物插画风格，采用满版全出血 3D 精装排版且画布不叠加文字，不用 SVG 几何线稿或临时占位图；文件为 `webp`、`png` 或 `jpeg` 栅格图，放在 `project/public/covers/`。若注册了响应式缩略图，必须同时提供 `-240.webp` 和 `-480.webp`。
+- 封面插画满版填满书封，避免比例差异产生宽窄不一的浅色衬边，不拉伸或裁掉主体。核对缩略图失败时的原图回退。
+- 书脊装帧色与回退配色要区分：每本课程在 `project/app/globals.css` 有独立的 `[data-book="<slug>"]` 配色，背景色互不重复，正文色与背景对比度不低于 4.5。发布前查看整排书架、详情页小封面和手机宽度。
 - 课件、作业原图等原始资料先查云盘去重，保留原格式上传。回读文件身份和预览 URL 后，将 `drive.google.com/file/d/<id>/view` 或 `docs.google.com` 预览入口回填章节 `sources` 或正文。课程文件夹入口用 `drive.google.com/drive/folders/<id>`，写入 `_book.md` 的 `links`。用户负责共享和匿名可见性确认。共享待处理时使用已核实的预览入口发布，交付时注明权限状态。
 - 不要用站内 `/course-materials/.../lectures`、`/homework`、`file://`、本机路径或 Google `uc?export=download` 等下载直链代替 Drive 预览；仅构建通过或链接格式存在都不算核验完成，必须实际点开确认不是自动下载。云盘受阻时不要降级成站内下载并宣布发布完成。
 - 正文插图仍可使用 `/course-materials/.../figures/...` 或 `/images/...`；普通外部文献、官网和公开课程页面链接不受 Drive 规则限制。

@@ -410,16 +410,30 @@ async function bindAccountEmail(request: Request, db: DB, env: AppEnv) {
   }
   return json({ ok: true }, 200, { "Set-Cookie": setCookie(SESSION, "", 0) });
 }
+// Immutable build-hashed content entries cached per Worker isolate after auth.
+const contentEntryCache = new Map<string, string>();
+const CONTENT_CACHE_LIMIT = 32;
+
 async function content(db: DB, key: string) {
-  const entry = await db
-    .prepare(
-      "SELECT json FROM content_entries WHERE version_id=? AND key=?",
-    )
-    .bind(CONTENT_VERSION, key)
-    .first<{ json: string }>();
-  if (!entry)
-    fail(404, "NOT_FOUND", "内容不存在或尚未导入 / Content not found");
-  return new Response(key === "catalog" ? catalogResponseBody(entry.json) : entry.json, {
+  const cacheKey = `${CONTENT_VERSION}:${key}`;
+  let payload = contentEntryCache.get(cacheKey);
+  if (payload === undefined) {
+    const entry = await db
+      .prepare(
+        "SELECT json FROM content_entries WHERE version_id=? AND key=?",
+      )
+      .bind(CONTENT_VERSION, key)
+      .first<{ json: string }>();
+    if (!entry)
+      fail(404, "NOT_FOUND", "内容不存在或尚未导入 / Content not found");
+    payload = key === "catalog" ? catalogResponseBody(entry.json) : entry.json;
+    if (contentEntryCache.size >= CONTENT_CACHE_LIMIT) {
+      const oldest = contentEntryCache.keys().next().value;
+      if (oldest !== undefined) contentEntryCache.delete(oldest);
+    }
+    contentEntryCache.set(cacheKey, payload);
+  }
+  return new Response(payload, {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "private, no-store",
@@ -462,13 +476,18 @@ function favoritePath(book: string, chapter: string) {
 
 function legacyBookRedirect(path: string) {
   const from = "/books/image-generation-workflows";
-  if (path !== from && !path.startsWith(from + "/")) return null;
-  const rest = path.slice(from.length).replace(/^\/+/, "");
-  if (!rest) return "/books/agent-engineering/";
-  const target = "/books/agent-engineering/" + rest;
-  // Directory routes keep the export's trailing slash; file-like suffixes
-  // (index.html, index.txt, prefetch payloads) stay untouched.
-  return /\.[a-z0-9]+$/i.test(rest) ? target : target + "/";
+  if (path === from || path.startsWith(from + "/")) {
+    const rest = path.slice(from.length).replace(/^\/+/, "");
+    if (!rest) return "/books/agent-engineering/";
+    const target = "/books/agent-engineering/" + rest;
+    // Directory routes keep the export's trailing slash; file-like suffixes
+    // (index.html, index.txt, prefetch payloads) stay untouched.
+    return /\.[a-z0-9]+$/i.test(rest) ? target : target + "/";
+  }
+  if (path === "/books/llm-knowledge-base" || path === "/books/llm-knowledge-base/index.html") {
+    return "/categories/ai-era/";
+  }
+  return null;
 }
 
 function favoriteTarget(book: unknown, chapter: unknown) {

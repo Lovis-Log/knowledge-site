@@ -1207,7 +1207,7 @@ test("favorites are account scoped, idempotent and removable after content is un
   assert.equal((await deviceA.call("/api/auth/register", "POST", registration("favorite_reader", access.code))).status, 201);
   for (const device of [deviceA, deviceB])
     assert.equal((await device.call("/api/auth/login", "POST", { username: "favorite_reader", password })).status, 200);
-  const book = "llm-knowledge-base", chapter = "01-karpathy-llm-wiki";
+  const book = "llm-principles", chapter = "01-karpathy-llm-wiki";
   const save = (target: { book: string; chapter?: string; saved: boolean }) =>
     deviceA.call("/api/favorites", "POST", target);
   const results = await Promise.all([save({ book, saved: true }), save({ book, saved: true })]);
@@ -1263,7 +1263,7 @@ test("reading state syncs across sessions, keeps furthest progress and protects 
   for (const device of [first, second])
     assert.equal((await device.call("/api/auth/login", "POST", { username, password })).status, 200);
   const account = (await user(username))!.id;
-  const book = "llm-knowledge-base";
+  const book = "llm-principles";
   const chapter = "01-karpathy-llm-wiki";
   const endpoint = "/api/reading-state";
   const detail = endpoint + "?book=" + book + "&chapter=" + chapter;

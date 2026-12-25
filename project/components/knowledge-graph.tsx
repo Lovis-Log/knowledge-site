@@ -154,6 +154,8 @@ export function KnowledgeGraph({
     const t0 = performance.now();
 
     const tick = (now: number) => {
+      rafId = 0;
+      if (document.hidden) return;
       const elapsed = now - t0;
       for (const p of pulses) {
         const frac = (elapsed % p.dur) / p.dur;
@@ -168,11 +170,24 @@ export function KnowledgeGraph({
       rafId = requestAnimationFrame(tick);
     };
 
+    const onVisibility = () => {
+      if (document.hidden) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else if (!rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
     // Synchronously paint frame 0 so the pulse begins moving at 0ms.
-    tick(t0);
+    if (!document.hidden) tick(t0);
+    document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
+      document.removeEventListener("visibilitychange", onVisibility);
       layer.replaceChildren();
     };
   }, [activeId, edges]);

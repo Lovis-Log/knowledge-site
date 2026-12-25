@@ -41,9 +41,7 @@
   transition:
     background-color 0.16s var(--ease),
     border-color 0.16s var(--ease),
-    color 0.16s var(--ease),
-    transform 0.16s var(--ease),
-    box-shadow 0.16s var(--ease);
+    color 0.16s var(--ease);
 }
 
 .lm-pill-btn:hover:not(:disabled) {
@@ -591,6 +589,7 @@ html[data-theme="dark"] .shelf-rail::after {
   appearance: none;
   border: 0;
   background: transparent;
+  box-shadow: none;
   padding: 4px 2px;
   color: var(--muted);
   font-size: 0.84rem;
@@ -601,9 +600,21 @@ html[data-theme="dark"] .shelf-rail::after {
   transition: color 0.16s var(--ease);
 }
 
+.recents-more-link svg {
+  transition: transform 0.2s var(--ease);
+}
+
 .recents-more-link:hover,
 .recents-more-link:focus-visible {
   color: var(--accent-ink);
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .recents-more-link:hover svg {
+    transform: translateX(3px);
+  }
 }
 
 .recents-grid {

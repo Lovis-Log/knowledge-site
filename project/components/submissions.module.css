@@ -246,7 +246,6 @@
 .submit:hover:not(:disabled),
 :global(.admin-shell) .form .submit:hover:not(:disabled) {
   background: color-mix(in srgb, var(--ink) 88%, var(--surface));
-  box-shadow: var(--lift-1);
 }
 
 .submit:disabled {

@@ -30,8 +30,8 @@
 .composer .close { display: grid; place-items: center; flex: none; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; }
 .composer .close:hover:not(:disabled) { background: var(--hover); color: var(--ink); }
 .composerForm { display: grid; gap: 16px; }
-.inputArea { position: relative; border: 1px solid var(--line-strong); border-radius: 13px; background: var(--paper); transition: translate 180ms var(--ease), box-shadow 180ms var(--ease), border-color 180ms var(--ease); }
-.inputArea:focus-within { translate: 0 -2px; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.inputArea { position: relative; border: 1px solid var(--line-strong); border-radius: 13px; background: var(--paper); transition: box-shadow 180ms var(--ease), border-color 180ms var(--ease); }
+.inputArea:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .inputArea textarea { display: block; box-sizing: border-box; field-sizing: content; width: 100%; min-height: 190px; max-height: 42dvh; padding: 16px 16px 40px; border: 0; border-radius: inherit; outline: none; background: transparent; color: var(--ink); font: inherit; line-height: 1.8; resize: vertical; }
 .inputArea textarea::placeholder { color: var(--faint); }
 .counter { position: absolute; right: 14px; bottom: 10px; color: var(--muted); font: 600 .75rem/1.4 var(--sans); font-variant-numeric: tabular-nums; pointer-events: none; }
@@ -88,5 +88,5 @@
   .composer { width: calc(100% - 24px); max-height: calc(100dvh - 24px); padding: 20px; }
   .inputArea textarea { min-height: 160px; }
 }
-@media (hover: hover) { .thread:hover { border-color: var(--action-border); } .inputArea:hover { translate: 0 -2px; border-color: var(--action-border); box-shadow: var(--lift-1); } }
-@media (prefers-reduced-motion: reduce) { .thread, .inputArea { transition: none; } .inputArea:hover, .inputArea:focus-within { translate: none; } .composer[open] { animation: none; } }
+@media (hover: hover) { .thread:hover { border-color: var(--action-border); } .inputArea:hover { border-color: var(--action-border); } }
+@media (prefers-reduced-motion: reduce) { .thread, .inputArea { transition: none; } .composer[open] { animation: none; } }

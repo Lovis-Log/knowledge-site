@@ -19,8 +19,8 @@
       "featuredBooks": [
         "mit-linear-algebra",
         "cmu-ai-agents",
-        "cpp-programming-course",
-        "cs50-python"
+        "cs50-python",
+        "python-for-ai"
       ]
     },
     {
@@ -30,8 +30,7 @@
       "featuredBooks": [
         "agent-engineering",
         "llm-principles",
-        "vibe-coding",
-        "llm-knowledge-base"
+        "vibe-coding"
       ],
       "groupByCategory": false
     },
@@ -88,7 +87,6 @@
     { "from": "campus-linear-algebra-analytic-geometry", "to": "python-math-modeling", "kind": "prereq" },
     { "from": "3b1b-differential-equations", "to": "python-math-modeling", "kind": "extends" },
     { "from": "campus-discrete-mathematics", "to": "mit-discrete-applied-mathematics", "kind": "companion" },
-    { "from": "campus-cpp-programming", "to": "cpp-programming-course", "kind": "companion" },
     { "from": "cs50-python", "to": "python-for-ai", "kind": "extends" },
     { "from": "python-for-ai", "to": "llm-principles", "kind": "prereq" },
     { "from": "llm-principles", "to": "cmu-ai-agents", "kind": "prereq" },
@@ -96,8 +94,6 @@
     { "from": "cmu-ai-agents", "to": "agent-engineering", "kind": "extends" },
     { "from": "cmu-ai-agents", "to": "vibe-coding", "kind": "extends" },
     { "from": "agent-engineering", "to": "vibe-coding", "kind": "companion" },
-    { "from": "llm-principles", "to": "llm-knowledge-base", "kind": "extends" },
-    { "from": "agent-engineering", "to": "llm-knowledge-base", "kind": "companion" },
     { "from": "mit-linear-algebra", "to": "llm-principles", "kind": "bridge" },
     { "from": "campus-linear-algebra-analytic-geometry", "to": "llm-principles", "kind": "bridge" },
     { "from": "cs50-python", "to": "python-math-modeling", "kind": "bridge" },
@@ -117,14 +113,12 @@
     { "slug": "campus-discrete-mathematics", "discipline": "cs", "domain": "csai", "track": "cs", "hub": false, "shortLabel": { "zh": "离散数学", "en": "Discrete Math" }, "pos": { "all": [15, 52], "csai": [15, 19] } },
     { "slug": "campus-cpp-programming", "discipline": "cs", "domain": "csai", "track": "cs", "hub": false, "shortLabel": { "zh": "C++ 程序设计", "en": "Campus C++" }, "pos": { "all": [15, 64.5], "csai": [15, 50] } },
     { "slug": "cs50-python", "discipline": "cs", "domain": "csai", "track": "cs", "hub": false, "shortLabel": { "zh": "Harvard Python", "en": "Harvard Python" }, "pos": { "all": [15, 77], "csai": [15, 81] } },
-    { "slug": "mit-discrete-applied-mathematics", "discipline": "cs", "domain": "csai", "track": "cs", "hub": false, "shortLabel": { "zh": "MIT 离散应用数学", "en": "MIT Discrete Math" }, "pos": { "all": [49, 48.5], "csai": [49, 14] } },
-    { "slug": "cpp-programming-course", "discipline": "cs", "domain": "csai", "track": "cs", "hub": false, "shortLabel": { "zh": "C++ Programming", "en": "C++ Programming" }, "pos": { "all": [49, 59], "csai": [49, 38] } },
-    { "slug": "python-for-ai", "discipline": "ai", "domain": "csai", "track": "ai", "hub": false, "shortLabel": { "zh": "Python for AI", "en": "Python for AI" }, "pos": { "all": [49, 69.5], "csai": [49, 62] } },
-    { "slug": "llm-principles", "discipline": "ai", "domain": "csai", "track": "ai", "hub": true, "shortLabel": { "zh": "大模型原理与使用", "en": "LLM Principles" }, "pos": { "all": [49, 80], "csai": [49, 85] } },
-    { "slug": "cmu-ai-agents", "discipline": "ai", "domain": "csai", "track": "ai", "hub": true, "shortLabel": { "zh": "CMU AI Agents", "en": "CMU AI Agents" }, "pos": { "all": [84, 48.8], "csai": [84, 16] } },
-    { "slug": "agent-engineering", "discipline": "ai", "domain": "csai", "track": "ai", "hub": true, "shortLabel": { "zh": "AI 工程与设计", "en": "AI Engineering" }, "pos": { "all": [84, 59.3], "csai": [84, 40] } },
-    { "slug": "vibe-coding", "discipline": "ai", "domain": "csai", "track": "ai", "hub": false, "shortLabel": { "zh": "Vibe Coding", "en": "Vibe Coding" }, "pos": { "all": [84, 69.8], "csai": [84, 64] } },
-    { "slug": "llm-knowledge-base", "discipline": "ai", "domain": "csai", "track": "ai", "hub": false, "shortLabel": { "zh": "AI/LLM Workflow", "en": "AI/LLM Workflow" }, "pos": { "all": [84, 80.3], "csai": [84, 86] } },
+    { "slug": "mit-discrete-applied-mathematics", "discipline": "cs", "domain": "csai", "track": "cs", "hub": false, "shortLabel": { "zh": "MIT 离散应用数学", "en": "MIT Discrete Math" }, "pos": { "all": [49, 52], "csai": [49, 19] } },
+    { "slug": "python-for-ai", "discipline": "ai", "domain": "csai", "track": "ai", "hub": false, "shortLabel": { "zh": "Python for AI", "en": "Python for AI" }, "pos": { "all": [49, 64.5], "csai": [49, 50] } },
+    { "slug": "llm-principles", "discipline": "ai", "domain": "csai", "track": "ai", "hub": true, "shortLabel": { "zh": "大模型原理与使用", "en": "LLM Principles" }, "pos": { "all": [49, 77], "csai": [49, 81] } },
+    { "slug": "cmu-ai-agents", "discipline": "ai", "domain": "csai", "track": "ai", "hub": true, "shortLabel": { "zh": "CMU AI Agents", "en": "CMU AI Agents" }, "pos": { "all": [84, 52], "csai": [84, 19] } },
+    { "slug": "agent-engineering", "discipline": "ai", "domain": "csai", "track": "ai", "hub": true, "shortLabel": { "zh": "AI 工程与设计", "en": "AI Engineering" }, "pos": { "all": [84, 64.5], "csai": [84, 50] } },
+    { "slug": "vibe-coding", "discipline": "ai", "domain": "csai", "track": "ai", "hub": false, "shortLabel": { "zh": "Vibe Coding", "en": "Vibe Coding" }, "pos": { "all": [84, 77], "csai": [84, 81] } },
     { "slug": "campus-engineering-drawing", "discipline": "other", "domain": "other", "track": "other", "hub": false, "shortLabel": { "zh": "计算机工程制图", "en": "Eng. Drawing" }, "pos": { "all": [12, 93], "other": [12, 48] } },
     { "slug": "english-news-reading", "discipline": "other", "domain": "other", "track": "other", "hub": false, "shortLabel": { "zh": "外刊精读", "en": "English Reading" }, "pos": { "all": [31, 93], "other": [31, 48] } },
     { "slug": "finance-and-business", "discipline": "other", "domain": "other", "track": "other", "hub": false, "shortLabel": { "zh": "金融财经", "en": "Finance & Biz" }, "pos": { "all": [50, 93], "other": [50, 48] } },

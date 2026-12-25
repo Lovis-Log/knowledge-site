@@ -23,6 +23,7 @@ export function LibraryToolbar({
   onDisciplineChange,
   viewMode,
   onToggleGraph,
+  onPrefetchGraph,
   matchedBooks,
 }: {
   books: readonly Book[];
@@ -36,6 +37,7 @@ export function LibraryToolbar({
   onDisciplineChange: (discipline: DisciplineKey) => void;
   viewMode: "shelf" | "graph";
   onToggleGraph: () => void;
+  onPrefetchGraph?: () => void;
   matchedBooks: readonly Book[];
 }) {
   const router = useRouter();
@@ -50,37 +52,55 @@ export function LibraryToolbar({
   const searchInputRef = useRef<HTMLInputElement>(null);
   const suggestionsListRef = useRef<HTMLUListElement>(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchReady, setSearchReady] = useState(false);
   const [activeResult, setActiveResult] = useState(-1);
 
   // Discipline filter menu state
   const filterWrapRef = useRef<HTMLDivElement>(null);
   const [filterOpen, setFilterOpen] = useState(false);
 
-  const chapterSearch = useMemo(
-    () =>
-      createSearchIndex(
-        books.flatMap((book) => {
-          const titles = bookTitle(book);
-          return book.chapters.map(({ slug, versions, tags }) => ({
-            book: book.slug,
-            bookTitle: `${titles.zh} ${titles.en}`,
-            bookTitles: titles,
-            category: book.category,
-            chapter: slug,
-            titles: [
-              versions.zh?.title ?? versions.en?.title ?? "",
-              versions.en?.title ?? versions.zh?.title ?? "",
-            ],
-            summaries: Object.values(versions).map((version) => version?.summary ?? ""),
-            tags: tags ?? [],
-          }));
-        }),
-      ),
-    [books],
-  );
+  // Warm the chapter search index after first paint so initial /library/ render
+  // does not run regex normalization over every chapter synchronously.
+  useEffect(() => {
+    if (searchReady) return;
+    if (searchOpen || searchQuery.trim()) {
+      setSearchReady(true);
+      return;
+    }
+    const warm = () => setSearchReady(true);
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(warm, { timeout: 1500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = window.setTimeout(warm, 500);
+    return () => window.clearTimeout(timer);
+  }, [searchOpen, searchQuery, searchReady]);
+
+  const shouldIndex = searchReady || searchOpen || searchQuery.trim().length > 0;
+  const chapterSearch = useMemo(() => {
+    if (!shouldIndex) return null;
+    return createSearchIndex(
+      books.flatMap((book) => {
+        const titles = bookTitle(book);
+        return book.chapters.map(({ slug, versions, tags }) => ({
+          book: book.slug,
+          bookTitle: `${titles.zh} ${titles.en}`,
+          bookTitles: titles,
+          category: book.category,
+          chapter: slug,
+          titles: [
+            versions.zh?.title ?? versions.en?.title ?? "",
+            versions.en?.title ?? versions.zh?.title ?? "",
+          ],
+          summaries: Object.values(versions).map((version) => version?.summary ?? ""),
+          tags: tags ?? [],
+        }));
+      }),
+    );
+  }, [books, shouldIndex]);
 
   const chapterResults = useMemo(
-    () => (searchQuery.trim() ? chapterSearch(searchQuery).slice(0, 18) : []),
+    () => (chapterSearch && searchQuery.trim() ? chapterSearch(searchQuery).slice(0, 18) : []),
     [chapterSearch, searchQuery],
   );
 
@@ -114,7 +134,8 @@ export function LibraryToolbar({
     }
   }, [activeResult, searchExpanded]);
 
-  // Sync sliding golden underline under active category tab
+  // Sync sliding golden underline under active category tab, including on
+  // UI language toggles where tab labels resize inside a full-width container.
   useLayoutEffect(() => {
     const tabsEl = tabsRef.current;
     const lineEl = lineRef.current;
@@ -134,7 +155,16 @@ export function LibraryToolbar({
     sync();
     const observer = new ResizeObserver(sync);
     observer.observe(tabsEl);
-    return () => observer.disconnect();
+    for (const btn of tabBtnRefs.current.values()) observer.observe(btn);
+    const langObserver = new MutationObserver(sync);
+    langObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-ui-lang"],
+    });
+    return () => {
+      observer.disconnect();
+      langObserver.disconnect();
+    };
   }, [activeSection, sections]);
 
   // Close discipline dropdown on outside click or Escape
@@ -447,6 +477,8 @@ export function LibraryToolbar({
           type="button"
           className="graph-toggle-btn"
           aria-pressed={viewMode === "graph"}
+          onPointerEnter={onPrefetchGraph}
+          onFocus={onPrefetchGraph}
           onClick={onToggleGraph}
           {...uiLabel("切换知识图谱", "Toggle Knowledge Graph")}
         >

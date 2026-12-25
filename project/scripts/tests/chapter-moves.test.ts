@@ -39,6 +39,35 @@ test("cli-vs-gui moves to the third personal-selection chapter without changing 
   );
 });
 
+test("llm-knowledge-base chapters relocate into llm-principles and agent-engineering without changing slugs", () => {
+  const books = getAllBooks();
+  const llm = books.find((book) => book.slug === "llm-principles");
+  const agent = books.find((book) => book.slug === "agent-engineering");
+  assert.ok(llm);
+  assert.ok(agent);
+  assert.equal(books.some((book) => book.slug === "llm-knowledge-base"), false);
+  assert.equal(books.some((book) => book.slug === "cpp-programming-course"), false);
+  assert.equal(llm.chapters.some((chapter) => chapter.slug === "01-karpathy-llm-wiki"), true);
+  assert.equal(agent.chapters.some((chapter) => chapter.slug === "03-ai-workflow-hacks"), true);
+
+  assert.deepEqual(chapterTarget("llm-knowledge-base", "01-karpathy-llm-wiki"), {
+    book: "llm-principles",
+    chapter: "01-karpathy-llm-wiki",
+  });
+  assert.deepEqual(chapterTarget("llm-knowledge-base", "03-ai-workflow-hacks"), {
+    book: "agent-engineering",
+    chapter: "03-ai-workflow-hacks",
+  });
+  assert.equal(
+    legacyChapterRedirect("/books/llm-knowledge-base/01-karpathy-llm-wiki/"),
+    "/books/llm-principles/01-karpathy-llm-wiki/",
+  );
+  assert.equal(
+    legacyChapterRedirect("/books/llm-knowledge-base/03-ai-workflow-hacks/index.html"),
+    "/books/agent-engineering/03-ai-workflow-hacks/index.html",
+  );
+});
+
 test("chapter aliases only match the moved chapter", () => {
   assert.deepEqual(chapterTarget("society-and-reasoning", "01-cli-vs-gui"), {
     book: "personal-selection",

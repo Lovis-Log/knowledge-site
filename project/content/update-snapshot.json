@@ -1,4 +1,100 @@
 {
+  "agent-engineering/01-skill-authoring": {
+    "title": "Skill 写作：让指令短、准、可验证",
+    "hash": "9a378e488017d5dc036f7f73d2684682cee3c8048d3a5591dbbcf999ed3d1fd2"
+  },
+  "agent-engineering/02-codex-agent-loop": {
+    "title": "拆解 Codex 的 Agent 循环：prompt、缓存与压缩",
+    "hash": "fbbc144fa4e60d8bc83f41df89bf91be7cd494b0b5490a5b4b19c745a59e2300"
+  },
+  "agent-engineering/03-super-agent-system-design": {
+    "title": "Super-agent 系统设计：连续交互、并发任务与持久运行",
+    "hash": "910ac6615cbe28ad68d349efd8ca9f029260cf08425dc990ce52eb47e4f84027"
+  },
+  "agent-engineering/01-image-prompting": {
+    "title": "图像提示与编辑：把需求写成可验收的规格",
+    "hash": "d8ff8908885ee9ca3d8edcebda0378dff12a732902a1e23da37a1d57195c2b3d"
+  },
+  "agent-engineering/02-transparent-assets": {
+    "title": "透明素材：生成真 alpha 通道，再验证与复用",
+    "hash": "54ac2361d08f4486b24a5e0cfc9bc66ebf16b58d36b608d733e14abad7453c3f"
+  },
+  "agent-engineering/03-new-full-stack-designer": {
+    "title": "全栈设计师：原型比文档更快说服人",
+    "hash": "36aeb87b44daf8147694cad3c80f41c43f7566028ae354129d87b8ed606677df"
+  },
+  "agent-engineering/07-claude-code-review": {
+    "title": "Claude Code 团队如何做代码审查",
+    "hash": "a2bd980c8f3709d00f015a48e4d4134d43dd58a2f51560dd0857e92955320420"
+  },
+  "agent-engineering/08-all-code-is-slop": {
+    "title": "所有代码都是垃圾（除了我的）：Lauren Tan 谈 Agent 时代的代码质量",
+    "hash": "ec713238b9d8ae0cba5f54d75c5092c88358292806bafcb040af0eccd3723dcd"
+  },
+  "agent-engineering/09-coding-agents-manager": {
+    "title": "你的编码 Agent 把你变成了管理者",
+    "hash": "4d5e03d18a7f45e97e3e4af295da332cef66d0be49f05db45a5b34cb01762665"
+  },
+  "agent-engineering/10-claude-code-practical-workflow": {
+    "title": "Claude Code 实操：从一次对话到可重复的工作流",
+    "hash": "2265c93e67dc7f6d9d19a0765b95d9d1cff372a297a93ae52d0adb869c0b13c9"
+  },
+  "agent-engineering/03-ai-workflow-hacks": {
+    "title": "把 AI 用成工作流：十一个常见问题",
+    "hash": "3a5f34aab0fcf728473084764092c2a89fd2861a4908d8210112377eb100b006"
+  },
+  "llm-principles/01-attention-kv-cache": {
+    "title": "注意力与 KV Cache：从逐词生成到上下文管理",
+    "hash": "9698cdf521390a68b72ad416dead526b01e561fdd3868fa2c66c5b7df3ec4ec0"
+  },
+  "llm-principles/02-deep-dive-llms": {
+    "title": "大语言模型全流程：预训练、后训练与强化学习",
+    "hash": "97c11406477c77ac90328bb974ef42386896b0f13d4d9dd5ff0404d2dec7cdec"
+  },
+  "llm-principles/03-how-i-use-llms": {
+    "title": "如何使用大模型：从聊天框到工具箱",
+    "hash": "0c5d45492af6eed12793622b27502d212df5e150d3d22abc94395941069baf9d"
+  },
+  "llm-principles/04-critical-thinking-agents": {
+    "title": "当智能体替你做事：把批判性思维留在流程里",
+    "hash": "38db65cc460bfa72dc40d4635264844037aad47c68c084545d37855b5192adc7"
+  },
+  "llm-principles/05-agent-ambition": {
+    "title": "Your Ambition is your Agent's Bottleneck.",
+    "hash": "af4ec8c1c14fd050a2b3888f86931033b92c940b84522cc502807ed8a581cfae"
+  },
+  "llm-principles/01-karpathy-llm-wiki": {
+    "title": "Karpathy 的 LLM 知识库：让模型维护一份 Markdown wiki",
+    "hash": "40451b7f8a5e3d104022aa581e29add65a284c6f2c9d3380b171709fc3e686b3"
+  },
+  "campus-engineering-drawing/01-drawing-fundamentals": {
+    "title": "制图基本知识",
+    "hash": "9e011bcc3aa52c18fad9352c75d6d2ade078cb301769f7de154558c51b66ef24"
+  },
+  "campus-engineering-drawing/02-orthographic-projection": {
+    "title": "正投影的基本知识",
+    "hash": "386884b475212462156e0462dfe21cc8b7c119b2b337814ed541e6f084a5c1ec"
+  },
+  "campus-engineering-drawing/03-solids-and-intersections": {
+    "title": "立体及其表面交线",
+    "hash": "3ff5246adf612c6c658a46573817f5e81c83c1912b3839360602135710165e97"
+  },
+  "campus-engineering-drawing/04-axonometric-drawing": {
+    "title": "轴测图",
+    "hash": "e3e20327d56aaab8899959cffdfacfb67633f1345b52c92a0d43a91834006724"
+  },
+  "campus-engineering-drawing/05-composite-solids": {
+    "title": "组合体",
+    "hash": "59ba892ff5e9acec7a19cc7ed7259e33250b4fe0c613d5c39a781b05c2592ee3"
+  },
+  "campus-engineering-drawing/06-drawing-representation": {
+    "title": "工程图样的表达方法",
+    "hash": "eda4cc6deb99e5a771dc9902d2abf9df8440fcf0dd633c5b8b1cf427be21c90d"
+  },
+  "campus-engineering-drawing/07-standard-and-common-parts": {
+    "title": "标准件和常用件",
+    "hash": "303f70899f5eec7a44b8a9e4dee764fdf4481e97d2aa4ab5f1aa9d189e9b3c95"
+  },
   "campus-cpp-programming/01-computer-fundamentals": {
     "title": "计算机基础",
     "hash": "1a4d0a003c909c68b606e2e4aca4a1b7170a587b46dbc1cdc4da4dec5baa4a04"
@@ -467,26 +563,6 @@
     "title": "How I use Claude Code to build apps",
     "hash": "2c73e2c6179f555bc393be019ff635e13d9b2eea2774af44571a5f53804278f7"
   },
-  "llm-principles/01-attention-kv-cache": {
-    "title": "注意力与 KV Cache：从逐词生成到上下文管理",
-    "hash": "9698cdf521390a68b72ad416dead526b01e561fdd3868fa2c66c5b7df3ec4ec0"
-  },
-  "llm-principles/02-deep-dive-llms": {
-    "title": "大语言模型全流程：预训练、后训练与强化学习",
-    "hash": "97c11406477c77ac90328bb974ef42386896b0f13d4d9dd5ff0404d2dec7cdec"
-  },
-  "llm-principles/03-how-i-use-llms": {
-    "title": "如何使用大模型：从聊天框到工具箱",
-    "hash": "0c5d45492af6eed12793622b27502d212df5e150d3d22abc94395941069baf9d"
-  },
-  "llm-principles/04-critical-thinking-agents": {
-    "title": "当智能体替你做事：把批判性思维留在流程里",
-    "hash": "38db65cc460bfa72dc40d4635264844037aad47c68c084545d37855b5192adc7"
-  },
-  "llm-principles/05-agent-ambition": {
-    "title": "Your Ambition is your Agent's Bottleneck.",
-    "hash": "af4ec8c1c14fd050a2b3888f86931033b92c940b84522cc502807ed8a581cfae"
-  },
   "cmu-ai-agents/01-what-is-an-agent": {
     "title": "什么是 AI Agent：把一个模型放进循环里",
     "hash": "19a1f0ad52a6755a4a6b6ba04cf830d6f7260b6627e03d3b3f368f699cc8f470"
@@ -727,46 +803,6 @@
     "title": "2025–2026 学年第一学期期末 A 卷",
     "hash": "08ba3c481dd88b0f56109fa3623dba7a09ff433a698a2709ec596fcfe3b221b2"
   },
-  "agent-engineering/01-skill-authoring": {
-    "title": "Skill 写作：让指令短、准、可验证",
-    "hash": "9a378e488017d5dc036f7f73d2684682cee3c8048d3a5591dbbcf999ed3d1fd2"
-  },
-  "agent-engineering/02-codex-agent-loop": {
-    "title": "拆解 Codex 的 Agent 循环：prompt、缓存与压缩",
-    "hash": "fbbc144fa4e60d8bc83f41df89bf91be7cd494b0b5490a5b4b19c745a59e2300"
-  },
-  "agent-engineering/03-super-agent-system-design": {
-    "title": "Super-agent 系统设计：连续交互、并发任务与持久运行",
-    "hash": "910ac6615cbe28ad68d349efd8ca9f029260cf08425dc990ce52eb47e4f84027"
-  },
-  "agent-engineering/01-image-prompting": {
-    "title": "图像提示与编辑：把需求写成可验收的规格",
-    "hash": "d8ff8908885ee9ca3d8edcebda0378dff12a732902a1e23da37a1d57195c2b3d"
-  },
-  "agent-engineering/02-transparent-assets": {
-    "title": "透明素材：生成真 alpha 通道，再验证与复用",
-    "hash": "54ac2361d08f4486b24a5e0cfc9bc66ebf16b58d36b608d733e14abad7453c3f"
-  },
-  "agent-engineering/03-new-full-stack-designer": {
-    "title": "全栈设计师：原型比文档更快说服人",
-    "hash": "36aeb87b44daf8147694cad3c80f41c43f7566028ae354129d87b8ed606677df"
-  },
-  "agent-engineering/07-claude-code-review": {
-    "title": "Claude Code 团队如何做代码审查",
-    "hash": "a2bd980c8f3709d00f015a48e4d4134d43dd58a2f51560dd0857e92955320420"
-  },
-  "agent-engineering/08-all-code-is-slop": {
-    "title": "所有代码都是垃圾（除了我的）：Lauren Tan 谈 Agent 时代的代码质量",
-    "hash": "ec713238b9d8ae0cba5f54d75c5092c88358292806bafcb040af0eccd3723dcd"
-  },
-  "agent-engineering/09-coding-agents-manager": {
-    "title": "你的编码 Agent 把你变成了管理者",
-    "hash": "4d5e03d18a7f45e97e3e4af295da332cef66d0be49f05db45a5b34cb01762665"
-  },
-  "agent-engineering/10-claude-code-practical-workflow": {
-    "title": "Claude Code 实操：从一次对话到可重复的工作流",
-    "hash": "2265c93e67dc7f6d9d19a0765b95d9d1cff372a297a93ae52d0adb869c0b13c9"
-  },
   "personal-selection/01-articulate-frameworks": {
     "title": "把话说清楚：三个表达框架",
     "hash": "727c5f9e8a10ce611441c552430b55a475b340f55fea9504d82c998e23eefaa2"
@@ -810,34 +846,6 @@
   "personal-selection/11-active-self-education": {
     "title": "主动自学的五个方法",
     "hash": "aca0b3fb91bb7b08340a1cd6808da3c047f7e85e15d60acb78c4ecde40cf900e"
-  },
-  "campus-engineering-drawing/01-drawing-fundamentals": {
-    "title": "制图基本知识",
-    "hash": "9e011bcc3aa52c18fad9352c75d6d2ade078cb301769f7de154558c51b66ef24"
-  },
-  "campus-engineering-drawing/02-orthographic-projection": {
-    "title": "正投影的基本知识",
-    "hash": "386884b475212462156e0462dfe21cc8b7c119b2b337814ed541e6f084a5c1ec"
-  },
-  "campus-engineering-drawing/03-solids-and-intersections": {
-    "title": "立体及其表面交线",
-    "hash": "3ff5246adf612c6c658a46573817f5e81c83c1912b3839360602135710165e97"
-  },
-  "campus-engineering-drawing/04-axonometric-drawing": {
-    "title": "轴测图",
-    "hash": "e3e20327d56aaab8899959cffdfacfb67633f1345b52c92a0d43a91834006724"
-  },
-  "campus-engineering-drawing/05-composite-solids": {
-    "title": "组合体",
-    "hash": "59ba892ff5e9acec7a19cc7ed7259e33250b4fe0c613d5c39a781b05c2592ee3"
-  },
-  "campus-engineering-drawing/06-drawing-representation": {
-    "title": "工程图样的表达方法",
-    "hash": "eda4cc6deb99e5a771dc9902d2abf9df8440fcf0dd633c5b8b1cf427be21c90d"
-  },
-  "campus-engineering-drawing/07-standard-and-common-parts": {
-    "title": "标准件和常用件",
-    "hash": "303f70899f5eec7a44b8a9e4dee764fdf4481e97d2aa4ab5f1aa9d189e9b3c95"
   },
   "english-news-reading/01-us-tech-stocks-ai-spending": {
     "title": "美科技股下跌与 AI 投资 雅思精读",
@@ -1227,14 +1235,6 @@
     "title": "共同知识：为什么一句人人都知道的话仍然能改变结局",
     "hash": "5fe700c0601e75e3a7c703233fafa424c8c4d50311e3aaa2b3f6e4eb435fde63"
   },
-  "llm-knowledge-base/01-karpathy-llm-wiki": {
-    "title": "Karpathy 的 LLM 知识库：让模型维护一份 Markdown wiki",
-    "hash": "40451b7f8a5e3d104022aa581e29add65a284c6f2c9d3380b171709fc3e686b3"
-  },
-  "llm-knowledge-base/03-ai-workflow-hacks": {
-    "title": "把 AI 用成工作流：十一个常见问题",
-    "hash": "3a5f34aab0fcf728473084764092c2a89fd2861a4908d8210112377eb100b006"
-  },
   "mit-discrete-applied-mathematics/01-pigeonhole-principle": {
     "title": "鸽巢原理：抽屉、碰撞与证明的写法",
     "hash": "1ee09ef08fe109d54d7e94e9f80b26e53c5d650465345c165f577ac09e4b6c92"
@@ -1414,94 +1414,6 @@
   "mit-real-analysis/25-final-review": {
     "title": "Picard–Lindelöf 的收尾：连通性、唯一性与爆破",
     "hash": "78936c9eb349ee67c417350b492f2ee69b2f9789e3a005d9a5ae2afc926832ff"
-  },
-  "cpp-programming-course/01-intro-and-tools": {
-    "title": "第 1 章：开发工具链与第一个 C++ 程序",
-    "hash": "f5619463f58968083ac9d44e133c2041f869a73d3c78f6db666aa6c38f746055"
-  },
-  "cpp-programming-course/02-first-program-and-workflow": {
-    "title": "第 2 章：注释、错误、语句与函数",
-    "hash": "f8e6811b88ec8df601dc9a03c7636ed84d2705986729e75fecc4daf40208d238"
-  },
-  "cpp-programming-course/03-variables-and-types": {
-    "title": "第 3 章：变量、数据类型与进制",
-    "hash": "a61536dcc3ef4501b43983db8356ee07b98d58e709497297ce96a34210645730"
-  },
-  "cpp-programming-course/04-booleans-chars-auto": {
-    "title": "第 4 章：布尔、字符与 auto",
-    "hash": "2a00c6e99d4aacb1cd41f4eaded5087ee0c486164936e4195d2e48f92630f93b"
-  },
-  "cpp-programming-course/05-operators-and-precedence": {
-    "title": "第 5 章：算术、优先级与逻辑运算",
-    "hash": "b00fd2d39acb0260acb733f1f7e887431f25a20a1cfd773083b74dbb975d126b"
-  },
-  "cpp-programming-course/06-output-formatting-and-math": {
-    "title": "第 6 章：输出格式化、数值范围与数学函数",
-    "hash": "247c22c1ab02cafae42aba1ee7934de3201397b49709373d7cb84aa01c9dd749"
-  },
-  "cpp-programming-course/07-conditionals": {
-    "title": "条件分支：if、else if、switch 与三元运算符",
-    "hash": "1267623679501ba751d17d961841c6892445d2e5338209fe404ec37a56da47f0"
-  },
-  "cpp-programming-course/08-loops": {
-    "title": "循环：for、while、do-while 的五个组成部分",
-    "hash": "99deaf44a2408bf837cbbc1abfe3bb7f8c624ebf174a08bdc0d132cc1b26198f"
-  },
-  "cpp-programming-course/09-arrays": {
-    "title": "数组：连续内存、零索引与 C 字符串",
-    "hash": "59f9b8320783e34fae533355a5b94d3eed53088a12a8c35f10c210894cace013"
-  },
-  "cpp-programming-course/10-pointers": {
-    "title": "指针、字符指针与程序内存模型",
-    "hash": "322d5107c1d6f28693de7c65cc282d8345d5bf080075a4e1ebbfe41aaf336a67"
-  },
-  "cpp-programming-course/11-dynamic-memory-and-ownership": {
-    "title": "动态内存：悬空指针、分配失败、泄漏与动态数组",
-    "hash": "150cd78466672e7e7bc181e611437a2562a561f4a3589c898311d6920bcf3cae"
-  },
-  "cpp-programming-course/12-references": {
-    "title": "引用：不能为空的别名，以及它与指针的分工",
-    "hash": "7490d8ad41d2af35282421b6a8cc2abfcd388706b9bbc291da5d7fc828426980"
-  },
-  "cpp-programming-course/13-strings-and-c-strings": {
-    "title": "字符与字符串：cctype、cstring 与 std::string",
-    "hash": "3e0914e2f2c6cec00d5dff9476894a20fe65347977306d56a41e46745f178746"
-  },
-  "cpp-programming-course/14-odr-linkage-declarations": {
-    "title": "程序如何组装：单一定义规则、函数声明与分离编译",
-    "hash": "4125e42e9c95b13d85f64a1e9739116f563a892ad79bc5f45d57ce65e2b22447"
-  },
-  "cpp-programming-course/15-function-parameters": {
-    "title": "函数参数与返回值：值、指针、引用与输出参数",
-    "hash": "723027f15fff38867ae2b573074fe56794d0e9a9c28f1adec3122e5e9dd7c969"
-  },
-  "cpp-programming-course/16-overloading-and-lambdas": {
-    "title": "函数重载与 Lambda：同名函数的挑选规则与匿名函数",
-    "hash": "27a8ed5f86f33bcf0ead7e27fced952e0a940cef7eb91731004c68f82d720aef"
-  },
-  "cpp-programming-course/17-templates-and-concepts": {
-    "title": "模板与 Concepts：从函数蓝图到编译期约束",
-    "hash": "2cc234e5feb00664780b3240c423faa1945af9c42c25eabea6bd49f63ef244fe"
-  },
-  "cpp-programming-course/18-classes-constructors-methods": {
-    "title": "类、构造与析构：从圆柱体到 this 指针",
-    "hash": "7f32bb65fb8339c29bead37cb3f8494aed895a3e7195618dccf84477151f7ec9"
-  },
-  "cpp-programming-course/19-structs-sizes-inheritance-basics": {
-    "title": "struct、对象大小与继承入门",
-    "hash": "8c8f991e0fa21b3221f6de5b2560dd48a9535705219e71eaf7ef5e7c710850fe"
-  },
-  "cpp-programming-course/20-inheritance-constructors-scope": {
-    "title": "继承中的构造、拷贝与名称遮蔽",
-    "hash": "6babf58cfdc83fd90099ab1112d8c6bba8aec5f4a82c53204d395122d1381a95"
-  },
-  "cpp-programming-course/21-virtual-functions-polymorphism": {
-    "title": "虚函数与多态：动态绑定、切片与 override",
-    "hash": "b0a231473566c2b149d3439e3b4ae6093906e0bf68d509eb511c4d3d9fb6d908"
-  },
-  "cpp-programming-course/22-dynamic-cast-abstract-classes": {
-    "title": "dynamic_cast、抽象类与接口",
-    "hash": "ed29ac036f4d7354d8e28731ec6770dd9d611f18bd12c83a51b0da7f8343bef4"
   },
   "cs50-python/01-functions-and-variables": {
     "title": "函数与变量：从 hello, world 到自己的函数",

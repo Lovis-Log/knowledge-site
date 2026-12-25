@@ -1,5 +1,35 @@
 [
   {
+    "date": "2026-12-25",
+    "version": "1.17.0",
+    "features": [
+      {
+        "zh": "书库全面升级：顶部新增「最近学习」多卡片与「全部记录」阅读历史弹窗（支持按书籍筛选与时段分组）；书架改用满版全出血 3D 精装硬壳与深浅主题搁板，点击书封即可 3D 翻开双页目录预览。",
+        "en": "Upgraded the library with multi-card Recent reading and an All history dialog supporting book filters and time periods. Shelves now show full-bleed 3D hardcover books on themed ledges and open a 3D double-page preview on click."
+      },
+      {
+        "zh": "新增统一书库工具栏与交互式「知识图谱」：支持分类标签切换、智能纠错/子序列搜索与领域筛选，也可一键切入知识图谱查看课程脉络与先修/进阶关系（浅色主题支持切换夜空视图）。",
+        "en": "Added a unified library toolbar with category tabs, typo-tolerant/subsequence search, field filters, and an interactive Knowledge Graph visualizing course tracks and prerequisites (with an optional night-sky view)."
+      },
+      {
+        "zh": "桌面端新增弹性方格纸背景与翻页书本加载动效；统一修正全站按钮悬停效果（去掉透明按钮的背景阴影浮动），并优化书库加载与阅读状态响应速度。",
+        "en": "Added an elastic graph-paper backdrop and open-book loader on desktop, cleaned up button hover styles site-wide to remove unwanted floating background shadows, and sped up library and reading-state loading."
+      }
+    ],
+    "content": [
+      {
+        "title": "重绘《C++程序设计教程》《CMU AI 智能体》《Python数学实验与建模》《面向 AI 的 Python》《大模型原理与使用》五本封面，并为《计算机工程制图》换上工程齿轮蓝图封面 / Refreshed five course covers and updated Computer Engineering Drawing with the mechanical blueprint cover",
+        "href": "/library/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "精简书目：下架专业课程《C++ 程序设计》并撤除《AI/LLM 工作流》，原两篇笔记分别并入《大模型原理与使用》与《AI 工程与设计》（旧链接与个人记录自动迁移） / Streamlined the catalog: retired public C++ Programming and AI/LLM Workflow, moving its two notes into LLM Principles and AI Engineering & Design (old links and reader records migrate automatically)",
+        "href": "/categories/ai-era/",
+        "kind": "整理 / Reorganized"
+      }
+    ]
+  },
+  {
     "date": "2026-12-24",
     "version": "1.16.0",
     "features": [

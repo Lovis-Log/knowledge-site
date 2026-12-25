@@ -114,7 +114,7 @@ function CoverArt({ slug }: { slug: string }) {
 
 const COVER_ART: Record<string, string> = {
   "english-news-reading": "/covers/editorial-news.webp",
-  "cmu-ai-agents": "/covers/editorial-agents.webp",
+  "cmu-ai-agents": "/covers/editorial-cmu-ai-agents-v2.webp",
   "mit-linear-algebra": "/covers/editorial-math.webp",
   "vibe-coding": "/covers/editorial-coding.webp",
   "llm-knowledge-base": "/covers/editorial-knowledge.webp",
@@ -126,10 +126,13 @@ const thumbSources = new Set([
   "/covers/editorial-3b1b-linear-algebra-v1.webp",
   "/covers/editorial-agent-engineering-v1.webp",
   "/covers/editorial-agents.webp",
+  "/covers/editorial-cmu-ai-agents-v2.webp",
   "/covers/editorial-campus-basic-physics-v1.webp",
+  "/covers/editorial-campus-cpp-programming-v1.webp",
   "/covers/editorial-campus-mathematical-analysis-v1.webp",
   "/covers/editorial-campus-discrete-mathematics-v1.webp",
   "/covers/editorial-campus-engineering-drawing-v1.webp",
+  "/covers/editorial-campus-engineering-drawing-v2.webp",
   "/covers/editorial-campus-linear-algebra-analytic-geometry-v2.webp",
   "/covers/editorial-coding.webp",
   "/covers/editorial-cpp-programming-v2.webp",
@@ -137,6 +140,7 @@ const thumbSources = new Set([
   "/covers/editorial-harvard-python-v3.webp",
   "/covers/editorial-knowledge.webp",
   "/covers/editorial-llm-principles-v1.webp",
+  "/covers/editorial-llm-principles-v2.webp",
   "/covers/editorial-math.webp",
   "/covers/editorial-mit-discrete-mathematics-v2.webp",
   "/covers/editorial-mit-game-theory-v1.webp",
@@ -145,7 +149,9 @@ const thumbSources = new Set([
   "/covers/editorial-personal-selection-v1.webp",
   "/covers/editorial-product-design-v1.webp",
   "/covers/editorial-python-ai-v3.webp",
+  "/covers/editorial-python-ai-v4.webp",
   "/covers/editorial-python-math-modeling-v1.webp",
+  "/covers/editorial-python-math-modeling-v2.webp",
   "/covers/editorial-society-and-reasoning-v1.webp",
 ]);
 
@@ -246,7 +252,8 @@ export function BookCover({
   const thumbs = Boolean(src && thumbSources.has(src));
   const cachedUrl = src ? loadedCoverCache.get(src) : undefined;
   const [load, setLoad] = useState<CoverLoad | null>(null);
-  const [ready, setReady] = useState<boolean>(() => Boolean(cachedUrl));
+  const [readySrc, setReadySrc] = useState<string | null>(() => (cachedUrl && src ? src : null));
+  const ready = Boolean(src && (readySrc === src || cachedUrl));
   const phase: CoverPhase = !src
     ? "failed"
     : load?.src === src
@@ -259,7 +266,7 @@ export function BookCover({
   function advance(from: CoverPhase) {
     if (!src) return;
     loadedCoverCache.delete(src);
-    setReady(false);
+    setReadySrc((prev) => (prev === src ? null : prev));
     setLoad((current) => {
       const active = current?.src === src ? current.phase : thumbs ? "thumb" : "full";
       if (active !== from) return current;
@@ -274,7 +281,7 @@ export function BookCover({
     if (!src || !node || phase === "failed") return;
     if (node.complete && node.naturalWidth > 0) {
       loadedCoverCache.set(src, node.currentSrc || node.src);
-      setReady(true);
+      setReadySrc(src);
     }
   }, [src, phase, cachedUrl]);
 
@@ -283,7 +290,7 @@ export function BookCover({
     if (!src || !node || phase === "failed") return;
     const onLoad = () => {
       loadedCoverCache.set(src, node.currentSrc || node.src);
-      setReady(true);
+      setReadySrc(src);
     };
     const onError = () => advance(phase);
     node.addEventListener("load", onLoad);

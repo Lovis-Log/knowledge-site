@@ -21,6 +21,11 @@
   white-space: nowrap;
 }
 
+.codeRow button:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: var(--accent);
+}
+
 .codeRow button:disabled {
   opacity: 0.6;
 }

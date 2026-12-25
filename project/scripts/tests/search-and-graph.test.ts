@@ -77,21 +77,21 @@ test("matchBookByQuery matches real books using term normalization", () => {
   assert.equal(matchBookByQuery(la, "不存在的量子恐龙词"), false);
 });
 
-test("all 26 real books are classified cleanly and graph layouts have zero overlap across all 4 modes", () => {
+test("all 24 real books are classified cleanly and graph layouts have zero overlap across all 4 modes", () => {
   const books = loadBooks();
   const { relations, graphNodes } = readTaxonomy();
-  assert.equal(books.length, 26, "Expected 26 books in Knowledge Site");
+  assert.equal(books.length, 24, "Expected 24 books in Knowledge Site");
 
   const counts = { math: 0, cs: 0, ai: 0, other: 0 };
   for (const book of books) {
     counts[getBookDiscipline(book, graphNodes)]++;
   }
-  assert.deepEqual(counts, { math: 10, cs: 5, ai: 6, other: 5 });
+  assert.deepEqual(counts, { math: 10, cs: 4, ai: 5, other: 5 });
 
   const expectations = [
-    { domain: "all" as const, expectedNodes: 26, allowEdges: true },
+    { domain: "all" as const, expectedNodes: 24, allowEdges: true },
     { domain: "math" as const, expectedNodes: 10, allowEdges: true },
-    { domain: "csai" as const, expectedNodes: 11, allowEdges: true },
+    { domain: "csai" as const, expectedNodes: 9, allowEdges: true },
     { domain: "other" as const, expectedNodes: 5, allowEdges: false },
   ];
 

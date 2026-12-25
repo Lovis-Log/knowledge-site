@@ -56,6 +56,7 @@ export function ElasticGrid({
     let h = 0;
     let raf = 0;
     let last = 0;
+    let lastScrollY = -1;
     let inView = !contained;
     let dark = tone === "dark" || document.documentElement.dataset.theme === "dark";
     const ptr = { x: -9999, y: -9999, sx: -9999, sy: -9999, k: 0, inside: false };
@@ -226,12 +227,15 @@ export function ElasticGrid({
         ctx.stroke();
       }
 
-      // Subtle grid-intersection dots near the mouse pointer (bounded local neighborhood only).
+      // Subtle grid-intersection dots near the mouse pointer, batched into 4
+      // opacity buckets per tone (at most 8 fill() calls instead of 100+ per frame).
       if (ptr.k > 0.015) {
         const minC = Math.max(0, Math.floor((ptr.sx - DOT_RADIUS) / CELL));
         const maxC = Math.min(cols, Math.ceil((ptr.sx + DOT_RADIUS) / CELL));
         const minR = Math.max(0, Math.floor((ptr.sy + scrollOff - DOT_RADIUS) / CELL));
         const maxR = Math.min(rows, Math.ceil((ptr.sy + scrollOff + DOT_RADIUS) / CELL));
+        const majorBuckets: [number, number][][] = [[], [], [], []];
+        const minorBuckets: [number, number][][] = [[], [], [], []];
 
         for (let c = minC; c <= maxC; c++) {
           const x = c * CELL + 0.5;
@@ -247,21 +251,40 @@ export function ElasticGrid({
             if (d2 > DOT_RADIUS * DOT_RADIUS) continue;
             const falloff = Math.exp(-d2 / DOT_SIGMA_SQ_2) * ptr.k;
             if (falloff < 0.05) continue;
+            const bucket = Math.min(3, Math.floor(falloff * 4));
+            const pt = warp(x, y, now);
+            if (majorC && r % 4 === 0) majorBuckets[bucket].push(pt);
+            else minorBuckets[bucket].push(pt);
+          }
+        }
 
-            const isMajorNode = majorC && r % 4 === 0;
-            const alpha = (isMajorNode ? (dark ? 0.42 : 0.34) : dark ? 0.24 : 0.2) * falloff;
-            const radius = isMajorNode ? 2.05 : 1.3;
-            const [wx, wy] = warp(x, y, now);
+        const bucketScale = [0.16, 0.38, 0.65, 0.92];
+        const majorBase = dark ? "217, 184, 120" : "20, 34, 56";
+        const minorBase = dark ? "242, 242, 239" : "74, 64, 50";
+        const majorMax = dark ? 0.42 : 0.34;
+        const minorMax = dark ? 0.24 : 0.2;
 
-            ctx.fillStyle = dark
-              ? isMajorNode
-                ? `rgba(217, 184, 120, ${alpha.toFixed(3)})`
-                : `rgba(242, 242, 239, ${alpha.toFixed(3)})`
-              : isMajorNode
-                ? `rgba(20, 34, 56, ${alpha.toFixed(3)})`
-                : `rgba(74, 64, 50, ${alpha.toFixed(3)})`;
+        for (let b = 0; b < 4; b++) {
+          const majorPts = majorBuckets[b];
+          if (majorPts.length) {
+            ctx.fillStyle = `rgba(${majorBase}, ${(majorMax * bucketScale[b]).toFixed(3)})`;
             ctx.beginPath();
-            ctx.arc(wx, wy, radius, 0, Math.PI * 2);
+            for (let i = 0; i < majorPts.length; i++) {
+              const [wx, wy] = majorPts[i];
+              ctx.moveTo(wx + 2.05, wy);
+              ctx.arc(wx, wy, 2.05, 0, Math.PI * 2);
+            }
+            ctx.fill();
+          }
+          const minorPts = minorBuckets[b];
+          if (minorPts.length) {
+            ctx.fillStyle = `rgba(${minorBase}, ${(minorMax * bucketScale[b]).toFixed(3)})`;
+            ctx.beginPath();
+            for (let i = 0; i < minorPts.length; i++) {
+              const [wx, wy] = minorPts[i];
+              ctx.moveTo(wx + 1.3, wy);
+              ctx.arc(wx, wy, 1.3, 0, Math.PI * 2);
+            }
             ctx.fill();
           }
         }
@@ -373,8 +396,14 @@ export function ElasticGrid({
       intersectionObserver.observe(host);
     }
 
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastScrollY) < 1) return;
+      lastScrollY = y;
+      kick();
+    };
     window.addEventListener("resize", onResize);
-    if (!contained) window.addEventListener("scroll", kick, { passive: true });
+    if (!contained) window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
     document.addEventListener("pointerleave", onPointerLeave);
@@ -389,7 +418,7 @@ export function ElasticGrid({
       resizeObserver?.disconnect();
       intersectionObserver?.disconnect();
       window.removeEventListener("resize", onResize);
-      if (!contained) window.removeEventListener("scroll", kick);
+      if (!contained) window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("pointerleave", onPointerLeave);

@@ -220,7 +220,15 @@ function BookSpreadDialog({
     if (!container) return;
     const observer = new ResizeObserver(syncTabLine);
     observer.observe(container);
-    return () => observer.disconnect();
+    const langObserver = new MutationObserver(syncTabLine);
+    langObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-ui-lang"],
+    });
+    return () => {
+      observer.disconnect();
+      langObserver.disconnect();
+    };
   }, [activeGroupId, groups, syncTabLine]);
 
   const restoreTrigger = useCallback(() => {

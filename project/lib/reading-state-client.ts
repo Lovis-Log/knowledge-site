@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useState } from "react";
 import { accountSessionChange, api, ApiError } from "./api";
+import { chapterTarget } from "./chapter-moves";
 import { readLastRead, readProgress } from "./progress";
 import { flushAccountHighlights } from "./reading-highlight-queue";
 import { flushAccountAnnotations } from "./reading-annotations-client";
@@ -29,17 +30,24 @@ function readRecentCache(): ReadingState | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed.account !== "string" || !Array.isArray(parsed.progress)) return null;
-    const progress = parsed.progress.filter(
-      (item: unknown): item is ReadingProgressEntry =>
-        Boolean(item) &&
-        typeof item === "object" &&
-        typeof (item as ReadingProgressEntry).book === "string" &&
-        typeof (item as ReadingProgressEntry).chapter === "string" &&
-        Number.isFinite((item as ReadingProgressEntry).resume) &&
-        Number.isFinite((item as ReadingProgressEntry).furthest) &&
-        Number.isFinite((item as ReadingProgressEntry).observedAt) &&
-        Number.isFinite((item as ReadingProgressEntry).lastReadAt),
-    );
+    const progress = parsed.progress
+      .filter(
+        (item: unknown): item is ReadingProgressEntry =>
+          Boolean(item) &&
+          typeof item === "object" &&
+          typeof (item as ReadingProgressEntry).book === "string" &&
+          typeof (item as ReadingProgressEntry).chapter === "string" &&
+          Number.isFinite((item as ReadingProgressEntry).resume) &&
+          Number.isFinite((item as ReadingProgressEntry).furthest) &&
+          Number.isFinite((item as ReadingProgressEntry).observedAt) &&
+          Number.isFinite((item as ReadingProgressEntry).lastReadAt),
+      )
+      .map((item: ReadingProgressEntry) => {
+        const target = chapterTarget(item.book, item.chapter);
+        return target.book === item.book && target.chapter === item.chapter
+          ? item
+          : { ...item, book: target.book, chapter: target.chapter };
+      });
     return { account: parsed.account, progress, highlights: [] };
   } catch {
     return null;
