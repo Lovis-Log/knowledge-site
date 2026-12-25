@@ -6,10 +6,9 @@ test("the compact header keeps control sizes and moves reading offsets with --he
   const css = await readFile("app/globals.css", "utf8");
   const campus = await readFile("app/campus-notes.css", "utf8");
 
-  assert.match(css, /:root \{[^}]*--header-h:\s*54px;/s);
-  assert.match(css, /@media \(max-width: 767px\) \{\s*:root \{\s*--header-h:\s*52px;/);
-  assert.match(css, /--header-h:\s*3\.125rem/);
-  assert.doesNotMatch(css, /--header-h:\s*(?:62px|58px|3\.875rem)/);
+  assert.match(css, /:root \{[^}]*--header-h:\s*64px;/s);
+  assert.match(css, /@media \(max-width: 767px\) \{\s*:root \{\s*--header-h:\s*58px;/);
+  assert.match(css, /--header-h:\s*3\.75rem/);
   assert.match(css, /body \{[^}]*padding-top: var\(--header-h\);/s);
   assert.match(css, /\.site-header \{[^}]*height: var\(--header-h\);/s);
 

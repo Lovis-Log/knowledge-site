@@ -255,7 +255,7 @@ export function LibraryToolbar({
               autoComplete="off"
               value={searchQuery}
               {...uiLabel("搜索书籍、章节或标签", "Search books, chapters or tags")}
-              {...uiPlaceholder("搜索书籍、章节或标签…", "Search books, chapters or tags…")}
+              {...uiPlaceholder("搜索书籍、章节…", "Search books, chapters…")}
               aria-autocomplete="list"
               aria-expanded={searchExpanded}
               aria-controls="catalog-search-options"

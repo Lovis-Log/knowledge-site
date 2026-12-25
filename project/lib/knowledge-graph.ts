@@ -51,7 +51,7 @@ export const DISCIPLINE_OPTIONS: ReadonlyArray<{ id: DisciplineKey; zh: string; 
   { id: "math", zh: "数学与物理", en: "Math & Physics" },
   { id: "cs", zh: "计算机基础", en: "Computer Science" },
   { id: "ai", zh: "AI 与智能体", en: "AI & Agents" },
-  { id: "other", zh: "工程与精选阅读", en: "Engineering & Curated" },
+  { id: "other", zh: "其他", en: "Other" },
 ];
 
 export function getBookDiscipline(

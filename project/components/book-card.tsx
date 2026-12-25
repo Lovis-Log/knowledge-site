@@ -80,20 +80,20 @@ export function BookCard({
             <UiText zh={title.zh} en={title.en} />
           </Link>
         </h3>
-        <p className="book-card__submeta">
+        <div className="book-card__submeta">
           {grade ? (
-            <>
+            <span className="book-card__tag-pill">
               <UiText zh={grade.zh} en={grade.en} />
-              {" · "}
-            </>
+            </span>
           ) : badge ? (
-            <>
+            <span className="book-card__tag-pill">
               <UiText zh={badge.zh} en={badge.en} />
-              {" · "}
-            </>
+            </span>
           ) : null}
-          <UiCount count={book.chapters.length} kind="chapters" />
-        </p>
+          <span className="book-card__chapter-count">
+            <UiCount count={book.chapters.length} kind="chapters" />
+          </span>
+        </div>
       </div>
     </article>
   );

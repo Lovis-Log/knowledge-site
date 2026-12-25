@@ -1,8 +1,8 @@
 export const taxonomyEnglish: Record<string, { name: string; description: string }> = {
-  "campus-courses": { name: "Campus Courses", description: "Class notes and homework solutions for university courses, recording the concepts, theorems, worked examples and proofs covered in class, with links to the original slides and assignments for preview, review and exam preparation." },
-  "ai-era": { name: "AI Era", description: "Learning materials on language models, agent engineering and AI-assisted programming and creation, covering tool use, context management, knowledge bases and image generation. Notes from talks, articles and practical tutorials document methods, applications and limitations, with original sources for further study and hands-on work." },
-  "courses": { name: "Courses", description: "Course-based notes on mathematics, computing and AI, covering linear algebra, real analysis, discrete mathematics, programming and agents. Follow each course through concepts, derivations, proofs and code examples, with review questions and original sources for studying from the beginning, revisiting key ideas and preparing for research and projects." },
-  "curated": { name: "Selected Reading", description: "Articles, news, videos, interviews and speeches worth keeping, on society, mathematics, finance, communication and personal growth. The collection includes original texts and study notes, with source links for further reading, and grows with my interests and discoveries." },
+  "campus-courses": { name: "Campus Courses", description: "Class notes and homework solutions for university courses, with original slides and assignments." },
+  "ai-era": { name: "AI Era", description: "Practical notes on LLMs, agent engineering, and AI-assisted building, with original sources." },
+  "courses": { name: "Courses", description: "Structured notes on math, computing, and AI covering derivations, proofs, code, and sources." },
+  "curated": { name: "Selected Reading", description: "Curated articles, English news, talks, and interviews on society, finance, and ideas." },
   "ai-principles-applications": { name: "AI Principles & Applications", description: "Language models, agent engineering and AI-assisted knowledge management" },
   "ai-coding": { name: "AI Coding & Creation", description: "Software development, image generation and creative workflows with AI" },
   "mathematics": { name: "Mathematics", description: "Linear algebra, calculus, probability and proofs" },

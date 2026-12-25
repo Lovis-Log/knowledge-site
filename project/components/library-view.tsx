@@ -4,6 +4,7 @@ import "@/app/shelf-and-recents.css";
 import { useEffect, useMemo, useState } from "react";
 import { BookCard } from "@/components/book-card";
 import { warmBookCovers } from "@/components/book-cover";
+import { BookShelf } from "@/components/book-shelf";
 import { BookSpreadProvider } from "@/components/book-spread-dialog";
 import { ContinueReading } from "@/components/continue-reading";
 import { KnowledgeGraph } from "@/components/knowledge-graph";
@@ -27,8 +28,21 @@ function orderedSectionBooks(section: LibrarySection): Book[] {
   return [...section.preview, ...section.books.filter((b) => !seen.has(b.slug))];
 }
 
+function useMobileShelf() {
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 767px)");
+    const sync = () => setMobile(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+  return mobile;
+}
+
 export default function LibraryView() {
   const { books, sections, relations = [], graphNodes = [], taxonomyEnglish } = useContent();
+  const isMobile = useMobileShelf();
   const [activeSection, setActiveSection] = useState<string>("all");
   const [discipline, setDiscipline] = useState<DisciplineKey>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -150,7 +164,7 @@ export default function LibraryView() {
                   {...uiLabel(section.name, taxonomyEnglish[section.slug]?.name)}
                 >
                   <PageEntry className="section-head shelf-group__head">
-                    <div>
+                    <div className="shelf-group__intro">
                       <h2
                         id={`section-${section.slug}`}
                         className="section-heading"
@@ -167,31 +181,45 @@ export default function LibraryView() {
                         />
                       </p>
                     </div>
-                    <div className="library-preview__actions">
+                    <div className="shelf-group__actions">
                       <span className="shelf-count-badge">
                         <UiCount count={sectionBooks.length} total />
                       </span>
                     </div>
                   </PageEntry>
 
-                  <div className="shelf-rows-stack" role="region" aria-labelledby={`section-${section.slug}`}>
-                    {rows.map((row, rowIndex) => (
-                      <div
-                        key={row[0]?.slug ?? rowIndex}
-                        className={`shelf-rail ${rowIndex === 0 ? "shelf-rail--first" : "shelf-rail--rest"}`}
-                      >
-                        {row.map((book, colIndex) => (
-                          <BookCard
-                            key={book.slug}
-                            book={book}
-                            index={rowIndex === 0 ? colIndex : 4 + (rowIndex - 1) * 5 + colIndex}
-                            priority={sectionIndex === 0 && rowIndex === 0}
-                            eager={sectionIndex === 0 && rowIndex <= 1}
-                          />
-                        ))}
-                      </div>
-                    ))}
-                  </div>
+                  {isMobile ? (
+                    <BookShelf headingId={`section-${section.slug}`}>
+                      {sectionBooks.map((book, index) => (
+                        <BookCard
+                          key={book.slug}
+                          book={book}
+                          index={index}
+                          priority={sectionIndex === 0 && index < 2}
+                          eager={sectionIndex === 0 && index < 4}
+                        />
+                      ))}
+                    </BookShelf>
+                  ) : (
+                    <div className="shelf-rows-stack" role="region" aria-labelledby={`section-${section.slug}`}>
+                      {rows.map((row, rowIndex) => (
+                        <div
+                          key={row[0]?.slug ?? rowIndex}
+                          className={`shelf-rail ${rowIndex === 0 ? "shelf-rail--first" : "shelf-rail--rest"}`}
+                        >
+                          {row.map((book, colIndex) => (
+                            <BookCard
+                              key={book.slug}
+                              book={book}
+                              index={rowIndex === 0 ? colIndex : 4 + (rowIndex - 1) * 5 + colIndex}
+                              priority={sectionIndex === 0 && rowIndex === 0}
+                              eager={sectionIndex === 0 && rowIndex <= 1}
+                            />
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </section>
               );
             })}

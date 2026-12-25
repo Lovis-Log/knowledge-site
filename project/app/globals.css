@@ -39,7 +39,7 @@
   --body-leading: 1.9;
   --shell: 1080px;
   --reading: 1320px;
-  --header-h: 54px;
+  --header-h: 64px;
 
   --ease: cubic-bezier(0.19, 1, 0.22, 1);
   --dur-fast: 0.18s;
@@ -79,6 +79,7 @@ html[data-font-size="lg"] .prose {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -2519,7 +2520,7 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
 
 @media (max-width: 767px) {
   :root {
-    --header-h: 52px;
+    --header-h: 58px;
   }
 
   .site-header__inner {
@@ -2563,7 +2564,8 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
   }
 
   /* Match the existing two-column cover width while scrolling one row. */
-  .library-preview > .library__grid {
+  .library-preview > .library__grid,
+  .shelf-group > .book-shelf {
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: calc((100% - 20px) / 2);
@@ -2586,7 +2588,8 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
     display: none;
   }
 
-  .library-preview .book-card {
+  .library-preview .book-card,
+  .shelf-group > .book-shelf .book-card {
     min-width: 0;
     scroll-snap-align: start;
   }
@@ -3606,7 +3609,7 @@ html body .about__email+.copy-control button{background:var(--action-bg)}
 @media(min-width:1024px){
   html{font-size:108%}
   body{font-size:1rem}
-  :root{--shell:67.5rem;--reading:82.5rem;--header-h:3.125rem}
+  :root{--shell:67.5rem;--reading:82.5rem;--header-h:3.75rem}
   .prose{font-size:calc(var(--body-size) * 1.08)}
   .shell.account-settings,.shell.reader-interactions{max-width:47.5rem}
   .shell.feature-page:not(.account-settings){max-width:56.25rem}
