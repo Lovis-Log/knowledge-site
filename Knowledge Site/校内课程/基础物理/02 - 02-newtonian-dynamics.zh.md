@@ -8,6 +8,9 @@ group: "course"
 displayNumber: "02"
 tags: ["基础物理"]
 sources: [{"kind": "article", "title": "第2章1节 牛顿运动定律.pdf", "url": "https://drive.google.com/file/d/1tV00qIBfsMsOZIoXOaAc6XY3eiJG0Rk0/view?usp=drivesdk"}, {"kind": "article", "title": "第2章2节 几种常见的力.pdf", "url": "https://drive.google.com/file/d/10VHoBAB-edBBWDKeKI3mdiQ6No4AcUkU/view?usp=drivesdk"}, {"kind": "article", "title": "第2章-4节 应用牛顿力学解题.pdf", "url": "https://drive.google.com/file/d/13JH8NluRSXRkRBT5jirLCwJVSMJZcqjg/view?usp=drivesdk"}, {"kind": "article", "title": "第2章-4节 应用牛顿力学解题(2).pdf", "url": "https://drive.google.com/file/d/1H_C7K935NccAZX9davmKF5RxI53K55W_/view?usp=drivesdk"}, {"kind": "article", "title": "第2章-4节 应用牛顿力学解题(3).pdf", "url": "https://drive.google.com/file/d/13WjUsS_skVKNeMOLBE4eTqU2rMqtBg8E/view?usp=drivesdk"}]
+prereqs:
+  - target: "campus-basic-physics/01-kinematics"
+    label: "质点运动学"
 ---
 
 ## 2.1 牛顿运动定律

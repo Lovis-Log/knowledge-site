@@ -12,6 +12,9 @@ sources:
   - kind: article
     title: "6.1二次型及其标准形 (1).pptx"
     url: "https://docs.google.com/presentation/d/1ev9NfKd3K-_B--DKK0LmxZCHjwjHOnrm/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/5-3-diagonalization-of-real-symmetric-matrices"
+    label: "5.3 实对称矩阵的对角化"
 ---
 
 二次型讨论的对象是多元二次齐次函数。这类函数在物理、统计、规划和极值问题中经常出现；在三维几何中，一般的二次曲面方程就是三元二次函数，讨论二次型并把它化成标准形，正是给二次曲面分类的工具。

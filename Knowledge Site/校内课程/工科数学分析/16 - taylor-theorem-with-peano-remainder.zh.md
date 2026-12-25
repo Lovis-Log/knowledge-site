@@ -12,6 +12,13 @@ sources:
   - kind: article
     title: "16带佩亚诺余项的泰勒定理.pdf"
     url: "https://drive.google.com/file/d/1CWosQB7h1gJAvl15nAqAvQCi9wwT11lS/view?usp=drivesdk"
+prereqs:
+  - target: "campus-mathematical-analysis/09-orders-of-infinitesimals"
+    label: "无穷小量与无穷大量的阶"
+  - target: "campus-mathematical-analysis/14-higher-order-derivatives-and-differentials"
+    label: "高阶导数和高阶微分"
+  - target: "campus-mathematical-analysis/15-mean-value-theorems-and-lhopital"
+    label: "微分中值定理与洛必达法则"
 ---
 
 用多项式逼近函数，是微分学的一条主线。函数在一点连续，可以用常数逼近；在一点可微，可以用一次多项式逼近；如果函数在一点有更高阶的导数，自然希望用更高次的多项式逼近，并且让误差的阶数尽可能高。下面把这件事说清楚，得到的工具就是带 Peano 余项的 Taylor 定理。
@@ -373,6 +380,13 @@ $$
 ![泰勒多项式逐阶贴合曲线图：左栏绘制 sin x 与其 Maclaurin 多项式 T₁=x、T₃=x−x³/6、T₅ 在原点附近逐步拓宽的贴合过程；右栏绘制 eˣ 与 T₁、T₂、T₃ 从切线到三次多项式的逼近对照](/images/math-ma-lectures/16-taylor-poly-approximation.svg)
 
 *图：从低次到高次依次对比各多项式与原曲线分离的位置，直观理解“多匹配一阶导数，高阶贴合区间就更宽、局部余项更小”。*
+
+```interactive
+scene: taylor-approx
+fallback: /images/math-ma-lectures/16-taylor-poly-approximation.svg
+```
+
+*读图说明：切换 $\sin x$、$\cos x$、$e^x$ 与 $\ln(1+x)$ 并提高阶数 $n$，观察虚线多项式 $T_n(x)$ 在原点邻域内如何逐阶贴合蓝线原函数；在画布上左右拖动探测点 $x$，可直接读出红段余项 $|R_n(x)|=|f(x)-T_n(x)|$ 的数量级变化，切换到 $\ln(1+x)$ 时注意 $x>1$ 处提高阶数反而偏离的收敛边界。*
 
 ### 例 4：$\ln(1+x)$
 

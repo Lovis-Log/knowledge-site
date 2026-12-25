@@ -12,6 +12,11 @@ sources:
   - kind: article
     title: "15微分中值定理.pdf"
     url: "https://drive.google.com/file/d/1dXV9c4dyPsljgpFj7dk1WWlVjN9jUPev/view?usp=drivesdk"
+prereqs:
+  - target: "campus-mathematical-analysis/08-properties-of-continuous-functions-on-closed-intervals"
+    label: "闭区间上连续函数的性质"
+  - target: "campus-mathematical-analysis/11-derivatives-and-differentiation-rules"
+    label: "导数概念与求导法则"
 ---
 
 本讲讨论极值、中值定理与洛必达法则，重点理解定理的条件、辅助函数的构造和极限的计算方法。

@@ -12,6 +12,11 @@ sources:
   - kind: article
     title: "4.5 向量组的秩 (1).pptx"
     url: "https://docs.google.com/presentation/d/16J0qR1w9ihShADQEEn0NFSl14jXHFwoM/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/2-3-rank-of-a-matrix"
+    label: "2.3 矩阵的秩"
+  - target: "campus-linear-algebra-analytic-geometry/4-3-linear-dependence-of-vector-sets"
+    label: "4.3 向量组的线性相关性"
 ---
 
 一个向量组里"真正独立的信息"有多少？4.3 节用"线性相关"判断有没有冗余，本节给出定量的答案：从向量组中挑出个数最多的线性无关部分组，这个个数就是向量组的**秩**。它与矩阵的秩是同一个量：把向量按列排成矩阵，向量组的秩就是矩阵的秩。于是求秩、找极大无关组都可以用初等行变换一次完成。

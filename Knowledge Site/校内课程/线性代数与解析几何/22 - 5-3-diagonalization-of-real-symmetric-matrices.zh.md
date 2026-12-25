@@ -12,6 +12,9 @@ sources:
   - kind: article
     title: "5.3 实对称矩阵的对角化 (1).pptx"
     url: "https://docs.google.com/presentation/d/1bbDgDMjNysdcFCQpD5C4cFc9mwldQZM_/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/5-2-similar-matrices-and-diagonalization"
+    label: "5.2 相似矩阵及矩阵可对角化的条件"
 ---
 
 并非所有方阵都可对角化，但**实对称矩阵一定可以对角化**，而且可以用正交矩阵来完成对角化。这条结论是二次型化简为标准形的理论基础，也是解析几何中化二次曲面方程为标准形的工具。

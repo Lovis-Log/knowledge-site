@@ -12,6 +12,11 @@ sources:
   - kind: article
     title: "6函数极限.pdf"
     url: "https://drive.google.com/file/d/1xJXvGSsiikyRMeEFEu1_PahjOdFks_gR/view?usp=drivesdk"
+prereqs:
+  - target: "campus-mathematical-analysis/03-function-properties-and-elementary-functions"
+    label: "函数的几种特性与初等函数"
+  - target: "campus-mathematical-analysis/04-sequences-and-limits"
+    label: "数列与数列极限"
 ---
 
 数列极限只研究"$n\to\infty$"这一种过程。函数极限要研究的是自变量趋近某个点的过程：$x\to x_0$、$x\to x_0^+$、$x\to x_0^-$、$x\to\infty$、$x\to+\infty$、$x\to-\infty$，再加上函数值本身趋于 $A$、$\infty$、$+\infty$、$-\infty$ 的四种情况。所以定义的写法会变，但"先给精度、再找门限"的结构完全不变。

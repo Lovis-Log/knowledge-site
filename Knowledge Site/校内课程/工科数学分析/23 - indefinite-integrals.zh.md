@@ -12,6 +12,9 @@ sources:
   - kind: article
     title: "23不定积分.pdf"
     url: "https://drive.google.com/file/d/1xTwHcfuqj4DQCpiTyIJbolHUGGRI--ma/view?usp=drivesdk"
+prereqs:
+  - target: "campus-mathematical-analysis/12-derivatives-and-differentials"
+    label: "导数和微分"
 ---
 
 ## 从求导的逆运算说起

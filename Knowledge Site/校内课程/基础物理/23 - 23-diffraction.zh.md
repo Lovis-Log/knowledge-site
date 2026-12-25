@@ -8,6 +8,9 @@ group: "course"
 displayNumber: "23"
 tags: ["基础物理"]
 sources: [{"kind": "article", "title": "第23章 1-3节 光的衍射 单缝衍射 光学仪器分辨率.pdf", "url": "https://drive.google.com/file/d/1oeVhZ1n9enPGIlLUj3fXexo7_stpAfS9/view?usp=drivesdk"}, {"kind": "article", "title": "第23章 1-3节 光的衍射 单缝衍射 光学仪器分辨率(1).pdf", "url": "https://drive.google.com/file/d/1_JP3iyA8l9yhInvc5ObLhdwvPAhQPZZL/view?usp=drivesdk"}, {"kind": "article", "title": "第23章 5&7节 光栅衍射、晶体的X射线衍射.pdf", "url": "https://drive.google.com/file/d/1KRNMmrctLEZNkeg4Ty_ILcbMl2bSG-yT/view?usp=drivesdk"}, {"kind": "article", "title": "第23章 5&7节 光栅衍射、晶体的X射线衍射2.pdf", "url": "https://drive.google.com/file/d/1Tb_4MUsRIA6eEx1J3PAog2mZazme915-/view?usp=drivesdk"}]
+prereqs:
+  - target: "campus-basic-physics/22-interference"
+    label: "光的干涉"
 ---
 
 光通过有限孔径后，同一波面上各处发出的子波在观察点相干叠加，形成衍射图样。单缝衍射的包络决定光栅各级主极大的高低，圆孔衍射则限制成像系统的分辨能力。

@@ -12,6 +12,9 @@ sources:
   - kind: article
     title: "12导数和微分.pdf"
     url: "https://drive.google.com/file/d/1db9iqFF__E3xz4GoCUg_i_0cJa4uo__s/view?usp=drivesdk"
+prereqs:
+  - target: "campus-mathematical-analysis/11-derivatives-and-differentiation-rules"
+    label: "导数概念与求导法则"
 ---
 
 导数刻画的是"函数变化相对于自变量变化有多快"，微分刻画的是"函数的变化量能不能用自变量的变化量线性地近似"。两者是同一件事的两种说法：可导与可微等价，导数就是微分的系数。把这一点说清楚，后面用微分做近似计算、用微分形式做隐函数求导、以及把导数写成微商，才有依据。

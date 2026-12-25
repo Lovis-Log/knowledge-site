@@ -12,6 +12,9 @@ sources:
   - kind: article
     title: "7连续与间断.pdf"
     url: "https://drive.google.com/file/d/1ubT0Yuxkz2RePTbDVZCOQ7peoOtNO99T/view?usp=drivesdk"
+prereqs:
+  - target: "campus-mathematical-analysis/06-limits-of-functions"
+    label: "函数极限"
 ---
 
 连续性是把“极限存在”进一步升级为“极限值恰好等于函数值”。这一讲先给出点连续与区间连续的精确定义，再讨论连续函数的运算、间断点的分类，以及反函数、复合函数和初等函数的连续性，最后用连续性处理 $1^\infty$ 型极限。

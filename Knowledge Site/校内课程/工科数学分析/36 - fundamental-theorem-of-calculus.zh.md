@@ -8,6 +8,11 @@ group: "course"
 displayNumber: "25"
 tags: ["数学分析"]
 sources: [{"kind": "article", "title": "25定积分的计算-微积分基本定理.pdf", "url": "https://drive.google.com/file/d/1FwvSzS9dHz89BhiCUUF43lKB6aLws5Ab/view?usp=drivesdk"}]
+prereqs:
+  - target: "campus-mathematical-analysis/23-indefinite-integrals"
+    label: "不定积分"
+  - target: "campus-mathematical-analysis/24-definite-integrals"
+    label: "定积分的定义、判别和性质"
 ---
 
 第四章「一元函数积分学」的 4.3 节讲「定积分的计算——微积分基本定理」，它要回答的问题很直接：如何计算定积分？

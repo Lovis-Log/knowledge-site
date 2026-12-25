@@ -8,6 +8,9 @@ group: "course"
 displayNumber: "10"
 tags: ["基础物理", "热力学", "热力学第一定律", "摩尔热容", "绝热过程", "卡诺循环", "制冷机"]
 sources: [{"kind": "article", "title": "第10章1-3节 热力学第一定律 准静态过程 摩尔热容（1）.pdf", "url": "https://drive.google.com/file/d/1-DkdQGSCNuUtLjpB3UNk_WG5YdjS0xNM/view?usp=drivesdk"}, {"kind": "article", "title": "第10章4-7节 绝热过程 循环过程 卡诺循环 (多方过程).pdf", "url": "https://drive.google.com/file/d/13BZnGYpHtXHzcjgcyv7fjCm0g2irJa7a/view?usp=drivesdk"}, {"kind": "article", "title": "第10章4-7节 绝热过程 循环过程 卡诺循环 (多方过程)（1）.pdf", "url": "https://drive.google.com/file/d/1_GhfI-xmYQ3xG1ovOKoq1BCs0dnKEZ3r/view?usp=drivesdk"}]
+prereqs:
+  - target: "campus-basic-physics/09-kinetic-theory-of-gases"
+    label: "温度的气体分子理论"
 ---
 
 第 10 章围绕热力学第一定律展开，依次讨论准静态过程、功与热量、热力学第一定律对理想气体等值过程（等温、等容、等压）的应用、理想气体的摩尔热容与迈耶公式，再用绝热过程与泊松公式分析热机、卡诺循环和制冷机。随后从绝热线和等温线的斜率差异入手，分析热机、卡诺循环和制冷机的能量收支。

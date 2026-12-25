@@ -12,6 +12,11 @@ sources:
   - kind: article
     title: "11导数概念与求导法则.pdf"
     url: "https://drive.google.com/file/d/1Qeldw5H7bbVVAaBLfH2rnR-KZh8gdYCv/view?usp=drivesdk"
+prereqs:
+  - target: "campus-mathematical-analysis/06-limits-of-functions"
+    label: "函数极限"
+  - target: "campus-mathematical-analysis/07-continuity-and-discontinuity"
+    label: "连续与间断"
 ---
 
 导数回答的是一个很具体的问题：函数在一点附近变化得有多快。把"变化得快慢"写成可计算的形式，就是差商的极限；此后所有的求导公式，都是把这个极限在各类函数上算出来的结果。这一讲先把定义立住，再用定义算出基本初等函数的导数，然后建立四则运算、反函数、复合函数三条法则，使求导从"每次算极限"变成"套公式加链式法则"。

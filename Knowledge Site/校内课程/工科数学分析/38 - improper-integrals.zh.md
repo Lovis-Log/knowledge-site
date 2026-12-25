@@ -8,6 +8,9 @@ group: "course"
 displayNumber: "26"
 tags: ["数学分析"]
 sources: [{"kind": "article", "title": "26反常积分.pdf", "url": "https://drive.google.com/file/d/1QzQzkotYuV0XG2VFWpQTdUIJLcIUI4Yh/view?usp=drivesdk"}]
+prereqs:
+  - target: "campus-mathematical-analysis/25-fundamental-theorem-of-calculus"
+    label: "定积分的计算与微积分基本定理"
 ---
 
 第四章「一元函数积分学」的 4.4 节讲「反常积分」。定积分要求积分区间有界、被积函数有界，但实际问题中经常遇到区间伸向无穷远、或者被积函数在端点附近无界的积分。这一讲把这两类情形都纳入定积分的框架：先在有界区间上取普通定积分，再对积分限取极限，用极限是否存在来定义收敛与发散。

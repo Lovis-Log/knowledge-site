@@ -12,6 +12,9 @@ sources:
   - kind: article
     title: "3.2 向量的内积、外积及混合积 (1).pptx"
     url: "https://docs.google.com/presentation/d/173b8yZ-2gcXXE0DZwxq2plHSFZ9e2ouK/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/3-1-space-rectangular-coordinates"
+    label: "3.1 空间直角坐标系"
 ---
 
 本节引入三种乘积：内积把两个向量变成一个数，外积把两个向量变成一个向量，混合积再与第三个向量做内积得到一个数。三者的几何意义分别是投影、面积与体积，也是后面求平面方程、直线方程和判断共面、垂直、平行的主要工具。

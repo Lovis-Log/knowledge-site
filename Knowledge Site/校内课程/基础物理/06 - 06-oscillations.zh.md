@@ -8,6 +8,13 @@ group: "course"
 displayNumber: "06"
 tags: ["基础物理"]
 sources: [{"kind": "article", "title": "第6章1-3节 简谐运动的描述 动力学 能量 旋转矢量法.pdf", "url": "https://drive.google.com/file/d/1uGrLb6wpxyAkqH5yhx3PR0yNS_S39_SC/view?usp=drivesdk"}]
+prereqs:
+  - target: "campus-basic-physics/02-newtonian-dynamics"
+    label: "牛顿运动定律与质点动力学"
+  - target: "campus-basic-physics/04-work-and-energy"
+    label: "功与能"
+  - target: "campus-basic-physics/05-rigid-body-mechanics"
+    label: "刚体力学"
 ---
 
 本章只研究一种运动：物体在平衡位置附近的往复运动。整章的链条很短——把"回复力正比于位移"写成微分方程，从方程里读出振幅、周期、相位三个要素，再用初始条件把其中两个定下来。振动是波动的源头：第 7 章的简谐波，就是简谐振动在空间中的传播。
@@ -497,6 +504,13 @@ $$
 ![旋转矢量法示意图：圆半径 A 绕 O 逆时针以 ω 转动，矢量 A 与 x 轴夹角 α=ωt+φ；从矢量端点向 x 轴作垂线得投影 x=A cos(ωt+φ)；右栏列出长度、角速度、夹角、转一圈时间和投影的五个对应关系](/images/basic-physics/06-rotating-vector-basic.svg)
 
 *图：从旋转矢量的端点向 $x$ 轴作投影，投影坐标就是振子的位移。矢量长度给出振幅，与正向横轴的夹角给出相位。*
+
+```interactive
+scene: shm-phasor
+fallback: /images/basic-physics/06-rotating-vector-basic.svg
+```
+
+*读图说明：拖动左侧旋转矢量端点或调节 $\varphi_0$ 滑块（可一键切至例 6.5 的 $\varphi_0=-45^\circ$），点击播放或按 $+T/8$ 步进，对照左圆矢量在 $x$ 轴上的投影与右侧 $x(t)=A\cos(\omega t+\varphi_0)$ 曲线同步运动，并核对各象限对应的 $x_0$、$v_0$ 正负号。*
 
 ### 6.4.2 用旋转矢量定初相位
 

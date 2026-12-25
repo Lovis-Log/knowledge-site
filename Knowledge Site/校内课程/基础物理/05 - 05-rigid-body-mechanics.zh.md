@@ -8,6 +8,11 @@ group: "course"
 displayNumber: "05"
 tags: ["基础物理"]
 sources: [{"kind": "article", "title": "第5章 1~4节-刚体运动学 刚体定轴转动定律.pdf", "url": "https://drive.google.com/file/d/1I7jqe8ZSVzmeDXIl41Ooa9NF_reHhvLN/view?usp=drivesdk"}, {"kind": "article", "title": "第5章5&6节- 角动量守恒定律 转动中的功和能.pdf", "url": "https://drive.google.com/file/d/1AzXvjOBRLOzTWUHw-rQ5t4Wdvj3jyLbo/view?usp=drivesdk"}]
+prereqs:
+  - target: "campus-basic-physics/03-momentum-and-angular-momentum"
+    label: "动量与角动量"
+  - target: "campus-basic-physics/04-work-and-energy"
+    label: "功与能"
 ---
 
 本章把质点力学搬到"有大小、形状不变的物体"上。主线只有一条：先用角量描述定轴转动，再由质点牛顿定律推出转动定律 $M=J\alpha$，然后把动量、功和能的一套结论逐一对应到转动情形。学完应能独立处理"滑轮有质量""杆下摆""子弹嵌入"三类问题。

@@ -8,6 +8,9 @@ group: "course"
 displayNumber: "24"
 tags: ["基础物理"]
 sources: [{"kind": "article", "title": "第24章 1-3节 自然光和偏振光 马吕斯定律 布儒斯特定律.pdf", "url": "https://drive.google.com/file/d/1vI7IBzWJ4LVT4ahAvah53qhKvRCtcm0x/view?usp=drivesdk"}]
+prereqs:
+  - target: "campus-basic-physics/07-mechanical-waves"
+    label: "机械波"
 ---
 
 任何波都有干涉和衍射，只有横波才有偏振。偏振问的是：振动方向相对传播方向是否对称。光矢量 $\vec{E}$（电场强度矢量）垂直于传播方向振动，这一横向性就是全章的出发点——一旦光通过某种"只放行一个方向"的器件，方向上的不对称就变成可测的光强变化。

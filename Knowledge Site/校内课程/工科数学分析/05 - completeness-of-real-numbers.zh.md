@@ -12,6 +12,11 @@ sources:
   - kind: article
     title: "5实数基本定理.pdf"
     url: "https://drive.google.com/file/d/1VFeSY-upg2lEBoNCBR8VfBBxPetVPti2/view?usp=drivesdk"
+prereqs:
+  - target: "campus-mathematical-analysis/01-sets-and-real-numbers"
+    label: "集合与实数集"
+  - target: "campus-mathematical-analysis/04-sequences-and-limits"
+    label: "数列与数列极限"
 ---
 
 上一讲证明单调有界收敛定理时，用到了"有上界的数集有上确界"这个事实。它无法由四则运算推出，是整个实数理论的地基。这一讲把它作为出发点，把极限理论中几个彼此等价的基本定理串起来：确界原理、单调有界收敛定理、闭区间套定理、致密性定理（Bolzano–Weierstrass）、柯西收敛原理。它们的共同主题是**实数系的连续性与完备性**——实数轴上没有"空隙"，凡是"应该收敛"的数列都真的收敛到了一个实数。

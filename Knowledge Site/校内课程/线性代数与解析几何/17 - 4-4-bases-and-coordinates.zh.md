@@ -12,6 +12,11 @@ sources:
   - kind: article
     title: "4.4 Rⁿ的基、向量在基下的坐标 (1).pptx"
     url: "https://docs.google.com/presentation/d/1U3IjT-NAugyNKvO6gurF8uhkDeNAD6pd/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/2-4-inverse-of-a-matrix"
+    label: "2.4 矩阵的逆"
+  - target: "campus-linear-algebra-analytic-geometry/4-3-linear-dependence-of-vector-sets"
+    label: "4.3 向量组的线性相关性"
 ---
 
 同一栋楼可以用不同的坐标系测量，换一套坐标轴，点的"坐标"变了，点本身没变。向量空间也一样：选定一组基，每个向量就有了唯一的坐标；换一组基，坐标按一个可逆矩阵变换。本节把"基""坐标""过渡矩阵""坐标变换公式"这四件事说清楚。

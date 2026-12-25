@@ -8,6 +8,9 @@ group: "course"
 displayNumber: "24"
 tags: ["数学分析"]
 sources: [{"kind": "article", "title": "24定积分的定义, 判别和性质.pdf", "url": "https://drive.google.com/file/d/133dETTY-hL53OP_LvsYdYQhQ1I89bIe8/view?usp=drivesdk"}]
+prereqs:
+  - target: "campus-mathematical-analysis/08-properties-of-continuous-functions-on-closed-intervals"
+    label: "闭区间上连续函数的性质"
 ---
 
 上一讲的不定积分是求导的逆运算，得到的是一族函数。这一讲换一条线索：求曲边图形的面积。变速运动的路程、非均匀细杆的质量、曲线下方的面积，最后都归结为同一个做法——把整体切成许多小段，在每一小段上近似，再让分割越来越细。定积分就是这个极限过程的严格化。

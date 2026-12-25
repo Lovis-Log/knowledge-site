@@ -12,6 +12,11 @@ sources:
   - kind: article
     title: "3.4 空间直线及其方程 (1).pptx"
     url: "https://docs.google.com/presentation/d/11gGFzwABrsjnxfCjjrP90IEPGMzPw30O/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/3-2-dot-cross-and-mixed-products"
+    label: "3.2 向量的内积、外积及混合积"
+  - target: "campus-linear-algebra-analytic-geometry/3-3-planes-in-space"
+    label: "3.3 空间平面及其方程"
 ---
 
 空间直线可以由"一个点 + 一个方向"确定，得到点向式（对称式）与参数式；也可以看成两个不平行的平面的交线，得到一般方程。本节还讨论直线与平面、两条直线之间的位置关系，以及夹角和距离。

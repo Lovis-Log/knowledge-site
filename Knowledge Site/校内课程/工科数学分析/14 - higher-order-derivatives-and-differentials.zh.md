@@ -12,6 +12,9 @@ sources:
   - kind: article
     title: "14高阶导数和高阶微分.pdf"
     url: "https://drive.google.com/file/d/1w-zxonwxUwuA5gUANhx90LGlNhQ6RTGc/view?usp=drivesdk"
+prereqs:
+  - target: "campus-mathematical-analysis/12-derivatives-and-differentials"
+    label: "导数和微分"
 ---
 
 导数还是函数，可以再求导。再求一次得到二阶导数，如此继续得到 $n$ 阶导数。物理上，位置对时间的一阶导数是速度，二阶导数是加速度；这也是高阶导数最早出现的地方。高阶微分则要把"对微分再微分"这件事做清楚，这里会看到一个重要现象：一阶微分的形式不变性，到二阶就失效了。

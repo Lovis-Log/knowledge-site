@@ -12,6 +12,9 @@ sources:
   - kind: article
     title: "1.5 行列式按一行展开及克拉默法则.pptx"
     url: "https://docs.google.com/presentation/d/1fMm3k7X_JMFGn6CPMqypvSEESMOQXkew/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/1-4-properties-and-computation-of-determinants"
+    label: "1.4 n阶行列式的性质及计算"
 ---
 
 低阶行列式比高阶行列式容易算，于是自然想用低阶行列式表示高阶行列式。本节先引入余子式和代数余子式，证明“按任意一行（列）展开”的定理，把 $n$ 阶降成 $n-1$ 阶；再用它建立克拉默法则，把“方程个数等于未知量个数、系数行列式非零”的线性方程组的解写成行列式之比。

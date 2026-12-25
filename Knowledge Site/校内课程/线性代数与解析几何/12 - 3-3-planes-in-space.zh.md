@@ -12,6 +12,9 @@ sources:
   - kind: article
     title: "3.3 空间平面及其方程 (1).pptx"
     url: "https://docs.google.com/presentation/d/14lgTyid0uvPrIbnb0jkIR6xi1ipUvqhz/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/3-2-dot-cross-and-mixed-products"
+    label: "3.2 向量的内积、外积及混合积"
 ---
 
 平面是空间中最简单的曲面。确定一个平面最自然的方式是"一个点 + 一个垂直于平面的方向"，这就是点法式方程；把它展开得到一般式，再根据系数是否为零判断平面的特殊位置。本节还给出截距式、三点式、两平面位置关系与平面束。

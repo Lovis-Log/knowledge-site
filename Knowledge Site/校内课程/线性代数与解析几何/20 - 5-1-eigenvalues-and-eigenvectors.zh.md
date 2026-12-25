@@ -12,6 +12,11 @@ sources:
   - kind: article
     title: "5.1 矩阵特征值与特征向量 (1).pptx"
     url: "https://docs.google.com/presentation/d/14QoRBYXp65h8sJFeuykf8mKjBCbHXaHu/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/1-4-properties-and-computation-of-determinants"
+    label: "1.4 n阶行列式的性质及计算"
+  - target: "campus-linear-algebra-analytic-geometry/4-6-structure-of-solution-sets"
+    label: "4.6 线性方程组解的结构"
 ---
 
 本章讨论方阵的特征值、特征向量，以及矩阵在相似意义下能否化为对角形。特征值与特征向量把矩阵、行列式、线性方程组联系起来：求特征值归结为解特征方程，求特征向量归结为解齐次线性方程组。
@@ -95,6 +100,13 @@ $$
 ![特征向量的几何意义：只伸缩，不偏转](/images/math-la3/20-eigen-geometry-zh.svg)
 
 *图：对比 A = [[3, 1], [1, 3]] 的两个实特征方向与 90° 旋转矩阵（无实特征方向）。*
+
+```interactive
+scene: linear-transform
+fallback: /images/math-la3/20-eigen-geometry-zh.svg
+```
+
+*读图说明：直接拖动绿色基向量 $\hat{\imath}'$（矩阵第 1 列）与红色基向量 $\hat{\jmath}'$（第 2 列），或切换上方预设对照例题 $\begin{pmatrix}3&1\\1&3\end{pmatrix}$、$90^\circ$ 旋转、剪切与奇异压缩。观察阴影平行四边形面积即 $|\det A|$（负值变红表示定向翻转），以及虚线标出的实特征方向如何在变换下保持所在直线不变、仅按特征值 $\lambda$ 伸缩。*
 
 ### 例：二阶矩阵
 

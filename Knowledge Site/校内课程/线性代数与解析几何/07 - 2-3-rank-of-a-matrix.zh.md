@@ -12,6 +12,9 @@ sources:
   - kind: article
     title: "2.3 矩阵的秩 (1).pptx"
     url: "https://docs.google.com/presentation/d/1U9EGVedqidzfyxgCpq1Jq3bWRVZH1m-x/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/2-1-matrices-and-operations"
+    label: "2.1 矩阵与矩阵的运算"
 ---
 
 矩阵的秩衡量一张数表"真正含有多少条独立的信息"。它由子式的非零性定义，但实际计算靠初等变换化阶梯形：变换不改变秩，阶梯形的非零行数就是秩。本节先建立初等变换与等价，再给出秩的定义、性质和求法。

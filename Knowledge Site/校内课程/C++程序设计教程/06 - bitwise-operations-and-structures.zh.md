@@ -12,6 +12,11 @@ sources:
   - kind: article
     title: "第六章位运算与结构.pptx"
     url: "https://docs.google.com/presentation/d/1Jcjk1rVuvj7cUwVDVTLVVQiLvOG5z5OK/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-cpp-programming/01-computer-fundamentals"
+    label: "计算机基础"
+  - target: "campus-cpp-programming/05-pointers"
+    label: "指针"
 ---
 
 # 第 6 章 位运算与结构
@@ -1521,6 +1526,13 @@ p->next = s;
 这两条语句是链表插入的核心。可以记成“先接后断”：新结点先接上后面的链，再让前驱指向新结点。
 
 ![在 p 所指结点之后插入新结点 s：初始时 p->next 指向原后继 C；先执行 s->next = p->next 让 s 接管 C，再执行 p->next = s 得到 p → s → C](/images/cpp-course-rework/06-linked-list-insert-after-node.webp)
+
+```interactive
+scene: linked-list-insert
+fallback: /images/cpp-course-rework/06-linked-list-insert-after-node.webp
+```
+
+*读图说明：先在「正确顺序（先接后断）」下逐步执行，观察 `s->next` 先接管原后继 `C`、`p->next` 再改指 `s`；随后切换至「错误顺序（先断后接）」，单步查看为何先改 `p->next = s` 会使 `C` 失去入口断链，并让下一句 `s->next = p->next` 形成 `s->next == s` 自环死循环。*
 
 #### 在 `*p` 之前插入 `*s`
 

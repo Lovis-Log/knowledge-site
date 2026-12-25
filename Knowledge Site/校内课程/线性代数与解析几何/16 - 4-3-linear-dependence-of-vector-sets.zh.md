@@ -12,6 +12,11 @@ sources:
   - kind: article
     title: "4.3 向量组的线性相关性 (1).pptx"
     url: "https://docs.google.com/presentation/d/14hnaGBsC8TLSUxrIFBkRFMJXFiDeIBiv/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/4-1-elimination-method"
+    label: "4.1 消元法"
+  - target: "campus-linear-algebra-analytic-geometry/4-2-n-dimensional-vectors"
+    label: "4.2 n维向量"
 ---
 
 线性表示回答"一个向量能否由一组向量拼出来"，线性相关回答"这组向量里有没有多余的"。两者最终都归结为解线性方程组，因而都可以用秩来判定。本节的定义、定理是第 4 章后续内容（基、秩、解的结构）的全部基础。

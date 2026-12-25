@@ -12,6 +12,11 @@ sources:
   - kind: article
     title: "8闭区间上连续函数的性质.pdf"
     url: "https://drive.google.com/file/d/1b83Gqfuhz_qyAxPZ2RzZi6q1IPw3_NnZ/view?usp=drivesdk"
+prereqs:
+  - target: "campus-mathematical-analysis/05-completeness-of-real-numbers"
+    label: "实数基本定理"
+  - target: "campus-mathematical-analysis/07-continuity-and-discontinuity"
+    label: "连续与间断"
 ---
 
 闭区间上的连续函数具有一组很强的整体性质：有界、能取到最大值和最小值、能取到最大值与最小值之间的任何值，并且在闭区间上一定一致连续。这一讲的核心，是理解这些性质为什么必须依赖“闭区间”和“连续”这两个条件，以及怎样用它们证明方程有解、函数有不动点。

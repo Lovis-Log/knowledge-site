@@ -12,6 +12,11 @@ sources:
   - kind: article
     title: "22牛顿迭代法.pdf"
     url: "https://drive.google.com/file/d/122RVnElM-FwFOXklbkvFm_4Vcpu8PjS_/view?usp=drivesdk"
+prereqs:
+  - target: "campus-mathematical-analysis/08-properties-of-continuous-functions-on-closed-intervals"
+    label: "闭区间上连续函数的性质"
+  - target: "campus-mathematical-analysis/17-taylor-theorem-with-lagrange-remainder"
+    label: "带拉格朗日余项的泰勒定理"
 ---
 
 ## 为什么需要近似求根

@@ -12,6 +12,11 @@ sources:
   - kind: article
     title: "2.4 矩阵的逆 (1).pptx"
     url: "https://docs.google.com/presentation/d/1Hre4HlmcgchVQJwmNsbv9TadOYLD6I-Y/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/1-5-cofactor-expansion-and-cramers-rule"
+    label: "1.5 行列式按一行展开及克拉默法则"
+  - target: "campus-linear-algebra-analytic-geometry/2-1-matrices-and-operations"
+    label: "2.1 矩阵与矩阵的运算"
 ---
 
 数和矩阵的一个根本差别是：非零数总有倒数，方阵却未必可逆。本节回答三个问题：逆矩阵是什么、方阵在什么条件下可逆、可逆时怎样求出来。核心结论是 $n$ 阶方阵 $A$ 可逆当且仅当 $\lvert A\rvert\neq 0$，且此时

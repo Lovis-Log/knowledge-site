@@ -8,6 +8,11 @@ group: "course"
 displayNumber: "03"
 tags: ["基础物理"]
 sources: [{"kind": "article", "title": "第3章1-5节 动量 动量守恒 质心运动定理.pdf", "url": "https://drive.google.com/file/d/1eH0oSMIO2EgVSKMF8DSPeusoIWXWrUID/view?usp=drivesdk"}, {"kind": "article", "title": "第3章6-9节 角动量 角动量定理 角动量守恒.pdf", "url": "https://drive.google.com/file/d/1XkohwAVURnyfAu9vyab_-Y-pcsp2XDr2/view?usp=drivesdk"}]
+prereqs:
+  - target: "campus-basic-physics/02-newtonian-dynamics"
+    label: "牛顿运动定律与质点动力学"
+  - target: "campus-linear-algebra-analytic-geometry/3-2-dot-cross-and-mixed-products"
+    label: "3.2 向量的内积、外积及混合积"
 ---
 
 ## 3.0 为什么要讲守恒定律

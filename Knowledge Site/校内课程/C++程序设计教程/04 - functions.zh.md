@@ -10,6 +10,9 @@ sources:
   - kind: article
     title: "第四章函数-雨.pptx"
     url: "https://docs.google.com/presentation/d/1mpmriGVVb6_szBLbdJjAwY54ME5tzPyc/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-cpp-programming/03-control-flow"
+    label: "流程控制"
 ---
 
 ## 4.1 函数的定义、声明与调用
@@ -1476,6 +1479,13 @@ F(3) = 3 * 2 = 6
 展开阶段，每一层都停在自己的 `return n * factorial(n - 1);` 上，等待下一层的结果；`F(0)` 返回 1 后，`F(1)` 才能完成乘法，接着 `F(2)`、`F(3)` 依次完成。这就是 4.3.1 的栈帧模型在递归中的表现：每层调用都有自己的 `n` 和一个“待完成的乘法”。用输出中的 4 验证：$4! = 4 \times 3! = 4 \times 6 = 24$。
 
 ![递归调用栈：main 调用 factorial(3)，依次压入 factorial(2)、factorial(1)、factorial(0)；到达基例返回 1 后，F(1)=1、F(2)=2、F(3)=6 逐层回代](/images/cpp-course-rework/04-recursion-stack-factorial.webp)
+
+```interactive
+scene: recursion-stack
+fallback: /images/cpp-course-rework/04-recursion-stack-factorial.webp
+```
+
+*读图说明：点击「下一步 / 上一步」或切换 `factorial(2)`～`factorial(5)`，左侧观察每层调用独立占用的栈帧地址、形参 `n` 与待完成乘法，右侧同步高亮当前执行语句；注意压栈到基例 `F(0)=1` 之后，乘积才按后进先出顺序逐层回代并释放栈帧。*
 
 > **补充说明**　递归调用返回后，控制回到调用它的那一层，继续执行调用后面的语句。例 4.12 的 `Exiting` 行正好把这一顺序打印出来。搜索算法中的回溯还常在返回时恢复当前选择，例如撤销刚加入路径的元素，再尝试下一种选择。
 

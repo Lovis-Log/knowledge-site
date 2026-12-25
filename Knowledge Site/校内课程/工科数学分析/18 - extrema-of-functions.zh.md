@@ -12,6 +12,9 @@ sources:
   - kind: article
     title: "18函数的极值和最值.pdf"
     url: "https://drive.google.com/file/d/1An18bBEIGVH2DYYaUbvkzcbu8gwylcO8/view?usp=drivesdk"
+prereqs:
+  - target: "campus-mathematical-analysis/15-mean-value-theorems-and-lhopital"
+    label: "微分中值定理与洛必达法则"
 ---
 
 这一节把导数用于研究函数的性态。先回顾单调性与导数的关系，再用一阶、二阶导数判别极值点，最后讨论闭区间上连续函数的最值。核心思想是：导数刻画函数在一点附近的变化方向，变化方向改变的地方就是极值点的候选；而闭区间上的最值，只需要在端点、驻点和不可导点中比较。

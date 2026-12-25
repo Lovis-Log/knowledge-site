@@ -12,6 +12,9 @@ sources:
   - kind: article
     title: "9无穷小量与无穷大量的阶.pdf"
     url: "https://drive.google.com/file/d/1apFmGpbniHvaz6L6i37-b6jF_fLIXFXJ/view?usp=drivesdk"
+prereqs:
+  - target: "campus-mathematical-analysis/06-limits-of-functions"
+    label: "函数极限"
 ---
 
 计算极限时，常常遇到

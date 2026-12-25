@@ -12,6 +12,11 @@ sources:
   - kind: article
     title: "17带拉格朗日余项的泰勒定理.pdf"
     url: "https://drive.google.com/file/d/1D6LGXF0v5rrjM2idTU3mKXlVowx17Z5M/view?usp=drivesdk"
+prereqs:
+  - target: "campus-mathematical-analysis/15-mean-value-theorems-and-lhopital"
+    label: "微分中值定理与洛必达法则"
+  - target: "campus-mathematical-analysis/16-taylor-theorem-with-peano-remainder"
+    label: "带佩亚诺余项的泰勒定理"
 ---
 
 带 Peano 余项的 Taylor 公式擅长处理 $x\to x_0$ 时的局部极限问题，但余项只是一个 $o(\cdot)$，不能用来估计误差的大小。如果函数在整个区间上有 $n+1$ 阶导数，就可以把余项写成某个中间点处 $f^{(n+1)}$ 的表达式，这就是带 Lagrange 余项的 Taylor 定理。它既能做近似计算，也能给出误差界，还能用来证明一些整体的不等式和导数估计。

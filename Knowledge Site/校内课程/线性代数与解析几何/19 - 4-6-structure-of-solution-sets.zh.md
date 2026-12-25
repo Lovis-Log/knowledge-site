@@ -12,6 +12,11 @@ sources:
   - kind: article
     title: "4.6 线性方程组解的结构 (1).pptx"
     url: "https://docs.google.com/presentation/d/1tLqOmccVE8KsOwoFCsF24DXnDT66ZsX6/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/4-1-elimination-method"
+    label: "4.1 消元法"
+  - target: "campus-linear-algebra-analytic-geometry/4-5-rank-of-a-vector-set"
+    label: "4.5 向量组的秩"
 ---
 
 4.1 节解决了"有没有解、有多少解"，本节回答最后一个问题：**无穷多解时，这些解之间是什么关系？** 结论很整齐：齐次方程组的解集是一个"向量空间"，由有限个线性无关的解（基础解系）张成；非齐次方程组的通解等于"一个特解 + 导出组的通解"。于是所有解都可以用 $n-r$ 个自由参数写出。

@@ -8,6 +8,9 @@ group: "course"
 displayNumber: "22"
 tags: ["基础物理"]
 sources: [{"kind": "article", "title": "第22章1&2节 杨氏双缝干涉实验 相干光.pdf", "url": "https://drive.google.com/file/d/128uY0XydnHkGc9q6j-rW9lLvygpvFDFC/view?usp=drivesdk"}, {"kind": "article", "title": "第22章1&2节 杨氏双缝干涉实验 相干光(2).pdf", "url": "https://drive.google.com/file/d/1V_qnfrvlG6Ib8hkPOCvwhSMfqp_O4yuq/view?usp=drivesdk"}, {"kind": "article", "title": "第22章5&6节 光程 薄膜干涉.pdf", "url": "https://drive.google.com/file/d/1GcBFIRw0Z_ZPSHGC4YfydGUlzbOPY8kp/view?usp=drivesdk"}, {"kind": "article", "title": "第22章5&6节 光程 薄膜干涉(2).pdf", "url": "https://drive.google.com/file/d/19FCyELIrXXpCfEUsOcfa1KEa_S-64DOy/view?usp=drivesdk"}, {"kind": "article", "title": "第22章5&6节 光程 薄膜干涉(3).pdf", "url": "https://drive.google.com/file/d/12Ds4yRKIenOHfUDJHgUiwmscv-R0irPO/view?usp=drivesdk"}, {"kind": "article", "title": "第22章8节 迈克尔干涉仪.pdf", "url": "https://drive.google.com/file/d/12mkYO0cylRnZyVooM8oj9r6Dxk772ixr/view?usp=drivesdk"}]
+prereqs:
+  - target: "campus-basic-physics/07-mechanical-waves"
+    label: "机械波"
 ---
 
 本章只有一条主线：把"两束光叠成明暗条纹"统一归结为**光程差**。先用杨氏双缝把现象做实（22.1），补上相干条件与洛埃镜（22.2）；再把几何路程折算成光程（22.5），进入分振幅干涉——薄膜等厚（22.6）、等倾（22.7）、迈克尔孙（22.8）；最后用时间相干性说明条纹为什么只在光程差不太大时才出现（22.9）。

@@ -12,6 +12,11 @@ sources:
   - kind: article
     title: "6.4 二次曲面 (1).pptx"
     url: "https://docs.google.com/presentation/d/1tjk1DkJSw2UhUsk-25HHD8sxLpPqCNmw/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/6-1-quadratic-forms-and-standard-forms"
+    label: "6.1 二次型及其标准形"
+  - target: "campus-linear-algebra-analytic-geometry/6-3-surfaces-and-their-equations"
+    label: "6.3 曲面及其方程"
 ---
 
 三元二次方程

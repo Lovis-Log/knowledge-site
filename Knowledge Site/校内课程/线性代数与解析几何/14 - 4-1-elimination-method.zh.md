@@ -12,6 +12,9 @@ sources:
   - kind: article
     title: "4.1 消元法 (1).pptx"
     url: "https://docs.google.com/presentation/d/1bdYiRF-AszsYkJPrRCrOhoMFebjZVZT-/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/2-3-rank-of-a-matrix"
+    label: "2.3 矩阵的秩"
 ---
 
 第 1 章的克莱姆法则要求方程个数等于未知量个数、且系数行列式非零，遇到方程个数不等或行列式为零就失效。消元法（高斯消元法）没有这些限制：它只做"交换方程、乘非零数、把一方程的倍数加到另一方程"三类同解变形，把方程组化成阶梯形，再由秩判断解的存在性与个数。由于方程组的全部信息都在增广矩阵里，这一过程等价于对矩阵作初等行变换。

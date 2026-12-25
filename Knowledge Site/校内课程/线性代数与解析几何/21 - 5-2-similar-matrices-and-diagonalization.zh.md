@@ -12,6 +12,11 @@ sources:
   - kind: article
     title: "5.2 相似矩阵及矩阵可对角化的条件 (1).pptx"
     url: "https://docs.google.com/presentation/d/1j4RYaY13jyQGgYXf2HIYvnQH5xPK1OWi/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/4-4-bases-and-coordinates"
+    label: "4.4 Rⁿ的基、向量在基下的坐标"
+  - target: "campus-linear-algebra-analytic-geometry/5-1-eigenvalues-and-eigenvectors"
+    label: "5.1 矩阵特征值与特征向量"
 ---
 
 相似矩阵表示同一个线性变换在不同基下的矩阵。$n$ 阶方阵能否对角化，取决于在所选数域上能否找到 $n$ 个线性无关的特征向量。当特征多项式在该数域上完全分解时，只需比较每个特征值的几何重数和代数重数。对角化可把矩阵的高次幂、矩阵多项式化为对角元的运算。

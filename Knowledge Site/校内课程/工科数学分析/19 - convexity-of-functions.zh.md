@@ -12,6 +12,11 @@ sources:
   - kind: article
     title: "19函数的凸性.pdf"
     url: "https://drive.google.com/file/d/1cV-1_o0-5y1Z0wJdHzid6I4ZU4fGzFWP/view?usp=drivesdk"
+prereqs:
+  - target: "campus-mathematical-analysis/15-mean-value-theorems-and-lhopital"
+    label: "微分中值定理与洛必达法则"
+  - target: "campus-mathematical-analysis/18-extrema-of-functions"
+    label: "函数的极值和最值"
 ---
 
 单调性刻画函数是上升还是下降，凸性则刻画曲线弯曲的方向。直观上，下凸函数的曲线在弦的下方，上凸函数的曲线在弦的上方。凸性可以用弦的斜率、一阶导数的单调性、二阶导数的符号来描述，由此还能得到 Jensen 不等式，并推出平均值不等式和 Young 不等式。

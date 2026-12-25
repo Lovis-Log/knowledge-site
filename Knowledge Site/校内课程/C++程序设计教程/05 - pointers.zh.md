@@ -10,6 +10,9 @@ sources:
   - kind: article
     title: "第五章指针-雨.pptx"
     url: "https://docs.google.com/presentation/d/1ajoa3fDX4yliBHgixOWf3XWg6VjfiRQU/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-cpp-programming/04-functions"
+    label: "函数"
 ---
 
 # 第 5 章 指针

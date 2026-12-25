@@ -12,6 +12,9 @@ sources:
   - kind: article
     title: "4数列与数列极限.pdf"
     url: "https://drive.google.com/file/d/1hKb_9kvTo66taRZDSRlFHwi9SLYL7ayD/view?usp=drivesdk"
+prereqs:
+  - target: "campus-mathematical-analysis/01-sets-and-real-numbers"
+    label: "集合与实数集"
 ---
 
 数列极限是整门课的第一块基石。后面所有的极限（函数极限、连续、导数、积分）都在重复同一套语言：先固定一个精度，再找一个门限，越过门限之后误差就一直小于这个精度。把这一讲的 $\varepsilon$-$N$ 说透，后面只是把"门限"换成 $\delta$、$X$ 而已。
@@ -116,6 +119,13 @@ $$\left|x_n-\frac13\right|<\frac{5n}{9n^2}=\frac{5}{9n}.$$
 ![数列极限 ε–N 带状几何意义与发散对照图：左栏绘制例 1 数列 xₙ=(n²−n+2)/(3n²+2n−4) 在 ε=0.05 邻域带内的点列分布，n>11 后全部落入 (1/3−ε,1/3+ε)；右栏绘制 (−1)ⁿ 在 ±1 间跳动，任意 ε<1 窄带外恒有无穷多项](/images/math-ma-lectures/04-epsilon-n-strip.svg)
 
 *图：先在左栏看蓝带 (1/3−ε, 1/3+ε) 与红线门限 N=11（有限项可在带外），再对照右栏理解“有无穷多项落入带内”不能代替“某项后全落入”。*
+
+```interactive
+scene: epsilon-n-compare
+fallback: /images/math-ma-lectures/04-epsilon-n-strip.svg
+```
+
+*读图说明：拖动 $\varepsilon$ 滑块收窄邻域带，观察左栏红色门限 $N=\max\left\{2,\left\lfloor\dfrac{5}{9\varepsilon}\right\rfloor+1\right\}$ 如何右移，并悬停或点按点列核对 $n>N$ 之后的每一项都满足 $\left|x_n-\dfrac{1}{3}\right|<\varepsilon$；同时对照右栏 $(-1)^n$ 在 $\pm 1$ 间跳动，体会发散数列为何无法用任何门限 $N$ 框进窄带。*
 
 **例 2** 设 $0<|q|<1$，证明 $\lim\limits_{n\to\infty}q^n=0$。
 

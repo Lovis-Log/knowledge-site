@@ -8,6 +8,11 @@ group: "course"
 displayNumber: "04"
 tags: ["基础物理"]
 sources: [{"kind": "article", "title": "第4章1&2节 功 动能和动能定理.pdf", "url": "https://drive.google.com/file/d/1jnZx89x6e1tbAIFISHhAOK5SKnVr0PZm/view?usp=drivesdk"}, {"kind": "article", "title": "第4章1&2节 功 动能和动能定理(2).pdf", "url": "https://drive.google.com/file/d/11BnZPgdjPe7B1gh85BtqIctOFffCpe_W/view?usp=drivesdk"}, {"kind": "article", "title": "第4章3~7节 势能 功能原理 机械能守恒.pdf", "url": "https://drive.google.com/file/d/1v5GV-pz_rvrHxc4UbYAkKVmJBP9VjXSU/view?usp=drivesdk"}, {"kind": "article", "title": "第4章8质点力学的综合运用(章节末).pdf", "url": "https://drive.google.com/file/d/1x0YeHWQZ04jle4wQBiOh1WzCEliCh_11/view?usp=drivesdk"}]
+prereqs:
+  - target: "campus-basic-physics/02-newtonian-dynamics"
+    label: "牛顿运动定律与质点动力学"
+  - target: "campus-mathematical-analysis/25-fundamental-theorem-of-calculus"
+    label: "定积分的计算与微积分基本定理"
 ---
 
 ## 4.0 本章主线

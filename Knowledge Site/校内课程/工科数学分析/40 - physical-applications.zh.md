@@ -8,6 +8,9 @@ group: "course"
 displayNumber: "28"
 tags: ["数学分析"]
 sources: [{"kind": "article", "title": "28定积分的物理应用.pdf", "url": "https://drive.google.com/file/d/1DV6SWvkVqZ7oJFJvzC6SR2eUIaGXifYD/view?usp=drivesdk"}]
+prereqs:
+  - target: "campus-mathematical-analysis/25-fundamental-theorem-of-calculus"
+    label: "定积分的计算与微积分基本定理"
 ---
 
 第四章「一元函数积分学」的 4.6 节讲「定积分的物理应用」。前面的几讲把定积分当作面积或 Riemann 和的极限来处理，这一讲回到物理背景：当某个量沿一段区间连续分布时，先写出它在小区间上的近似值——微元，再求和取极限得到定积分。质心、平均值、功、水压力、电荷总量都可以用同一套流程计算。

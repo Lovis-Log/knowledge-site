@@ -11,6 +11,9 @@ sources:
   - kind: article
     title: "第2章谓词逻辑.pdf"
     url: "https://drive.google.com/file/d/1SpvzWRCqaCTPda-sp141bEazV5wVyQuD/view?usp=drivesdk"
+prereqs:
+  - target: "campus-discrete-mathematics/01-propositional-logic"
+    label: "命题逻辑"
 ---
 
 命题逻辑把简单命题当作不可再分的整体，因此无法刻画命题内部的个体、性质和数量关系。“所有人都是会死的，苏格拉底是人，所以苏格拉底会死”这个推理，若只把它符号化为 $p\land q\to r$，并不是重言式；命题逻辑看不出“所有人”与“苏格拉底”之间的联系。

@@ -8,6 +8,9 @@ group: "course"
 displayNumber: "29"
 tags: ["数学分析"]
 sources: [{"kind": "article", "title": "29定积分的近似计算.pdf", "url": "https://drive.google.com/file/d/1Nd61LVXuV7Wnof6OerARnrKfy-cA-3-f/view?usp=drivesdk"}]
+prereqs:
+  - target: "campus-mathematical-analysis/24-definite-integrals"
+    label: "定积分的定义、判别和性质"
 ---
 
 第四章「一元函数积分学」的 4.7 节讲「定积分的近似计算」。Newton–Leibniz 公式要求先求出原函数，但有些被积函数的原函数不是初等函数，有些问题只给出离散表格数据，此时只能绕过原函数，直接用区间上的函数值近似积分值。这一讲介绍矩形法、梯形法和辛普森抛物线法三种基本方法，并给出误差估计。

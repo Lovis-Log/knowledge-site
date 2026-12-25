@@ -11,6 +11,11 @@ sources:
   - kind: article
     title: "第9章树.pdf"
     url: "https://drive.google.com/file/d/1IluqgkYxE4sG0fJhNxRSUnowwMKgEnvC/view?usp=drivesdk"
+prereqs:
+  - target: "campus-discrete-mathematics/07-graph-theory"
+    label: "图论"
+  - target: "campus-discrete-mathematics/08-special-graphs"
+    label: "特殊图"
 ---
 
 把几个城市连起来，怎样判断哪条路可以省掉？给常用符号分配较短的编码，怎样保证解码时不会混淆？前一个问题用生成树描述，后一个问题用有序二元树描述。两者都用到了树的一个基本性质：任意两点之间恰有一条简单路。

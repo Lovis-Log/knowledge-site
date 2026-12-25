@@ -12,6 +12,9 @@ sources:
   - kind: article
     title: "13隐函数的导数和参数式求导.pdf"
     url: "https://drive.google.com/file/d/1srUBmxgCHBzozP2MIAUOnnEkPOv4nt-5/view?usp=drivesdk"
+prereqs:
+  - target: "campus-mathematical-analysis/11-derivatives-and-differentiation-rules"
+    label: "导数概念与求导法则"
 ---
 
 函数不一定总写成 $y=f(x)$。有时它由一个方程 $F(x,y)=0$ 确定，有时由一对参数方程 $x=\varphi(t),y=\psi(t)$ 给出，有时用极坐标 $r=r(\theta)$ 描述。这些形式大多无法或不必化成显函数，但导数照样能求：办法是把 $y$ 始终看作 $x$ 的函数，用链式法则对等式两边求导，再解出 $y'$。

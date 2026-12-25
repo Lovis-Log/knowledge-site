@@ -12,6 +12,9 @@ sources:
   - kind: article
     title: "1.4 n阶行列式的性质及计算.pptx"
     url: "https://docs.google.com/presentation/d/1SPT8NjxVQ7djlY9FVFE16M9XpZ8fiprv/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/1-3-definition-of-nth-order-determinant"
+    label: "1.3 n阶行列式的定义"
 ---
 
 当 $n\ge 4$ 时，按定义展开 $n$ 阶行列式要处理 $n!$ 项，计算量迅速增大，实际上很难直接算。本节用行列式的性质把一般行列式化成三角形行列式，使计算变成“主对角线元素相乘”。性质本身不难，关键是记准每条性质改变了什么、不改变什么，并在具体行列式中看出该用哪一条。

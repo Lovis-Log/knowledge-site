@@ -8,6 +8,9 @@ group: "course"
 displayNumber: "07"
 tags: ["基础物理"]
 sources: [{"kind": "article", "title": "第7章1&2节 行波 简谐波.pdf", "url": "https://drive.google.com/file/d/1xkIbNWuOV5OvfRjtGOW6EVP0qolt2P3_/view?usp=drivesdk"}, {"kind": "article", "title": "第7章1&2节 行波 简谐波(2).pdf", "url": "https://drive.google.com/file/d/1A5DjLCSQht_mWIH52Diit6kzknOAg_ks/view?usp=drivesdk"}, {"kind": "article", "title": "第7章3-6节 弹性形变 波速 波的能量 惠更斯原理 波的反射与折射.pdf", "url": "https://drive.google.com/file/d/1CrAB8wXBlL3Rt8ybEeFBYf2WajUK1hFp/view?usp=drivesdk"}, {"kind": "article", "title": "第7章7节1 波的叠加.pdf", "url": "https://drive.google.com/file/d/1OBl3AGRTvWcvRGPwezIswH_vSQX6bmYh/view?usp=drivesdk"}, {"kind": "article", "title": "第7章7节2 驻波.pdf", "url": "https://drive.google.com/file/d/1vV-d8HTPYHODTPrL354Y-utKsxq7vqnd/view?usp=drivesdk"}, {"kind": "article", "title": "第7章7节2 驻波(2).pdf", "url": "https://drive.google.com/file/d/1IYCdg8CkBm7M1EbDaxOewzBytU0L2bI1/view?usp=drivesdk"}, {"kind": "article", "title": "第7章11节 多普勒效应.pdf", "url": "https://drive.google.com/file/d/1R2kIC5MGrGQ8Ry8ax3ROdmKzK5du4dl9/view?usp=drivesdk"}]
+prereqs:
+  - target: "campus-basic-physics/06-oscillations"
+    label: "机械振动"
 ---
 
 机械波把振动状态和能量传到远处。在线性简谐波模型中，介质质点只在各自的平衡位置附近振动；沿 $+x$ 传播的平面简谐波可写成 $y=A\cos[\omega(t-\dfrac{x}{u})+\varphi]$。
@@ -973,6 +976,13 @@ y=y_1+y_2=\left(2A\cos\frac{2\pi x}{\lambda}\right)\cos2\pi\nu t
 $$
 
 这就是驻波方程。它与行波 $A\cos(\omega t-kx)$ 的结构差别在于：$x$ 与 $t$ 被分离到两个因子里，**不再以 $t-\dfrac{x}{u}$ 的组合出现**，所以波形不移动。
+
+```interactive
+scene: standing-wave
+fallback: /course-materials/campus-basic-physics/figures/07-14.webp
+```
+
+*读图说明：播放或拖动 $t/T$ 滑块，对照两列反向行波 $y_1(+x)$、$y_2(-x)$（虚线）如何叠加为原地上下振动的驻波 $y$（实线）。注意红点波节在任意时刻位移恒为零、相邻波节间距为 $\dfrac{\lambda}{2}$；悬停或点按波形可读取各处局部振幅 $A_x=\left|2A\cos\dfrac{2\pi x}{\lambda}\right|$，点选 $t=T/4$ 可观察全波形瞬时拉平的时刻。*
 
 ### 7.7.7 驻波的特征
 

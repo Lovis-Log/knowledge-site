@@ -10,6 +10,9 @@ sources:
   - kind: article
     title: "第三章流程控制.pptx"
     url: "https://drive.google.com/file/d/1lct1mumo1_dZrO-8SjB6WlFEYrHunYjE/view"
+prereqs:
+  - target: "campus-cpp-programming/02-basic-syntax"
+    label: "基本语法"
 ---
 
 # 第 3 章 流程控制

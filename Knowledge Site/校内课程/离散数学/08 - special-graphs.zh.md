@@ -11,6 +11,9 @@ sources:
   - kind: article
     title: "第8章特殊图.pdf"
     url: "https://drive.google.com/file/d/1mpPSQ7L8m0rUXnBplEAR2jxBrrVXqSkX/view?usp=drivesdk"
+prereqs:
+  - target: "campus-discrete-mathematics/07-graph-theory"
+    label: "图论"
 ---
 
 一条路线要走遍每条边，还是访问每个顶点？前者对应欧拉问题，后者对应哈密顿问题。若路线上还标有距离，就要比较不同走法的总长。后两节转向分配问题，分别用匹配安排岗位、用着色安排考试。
@@ -405,6 +408,13 @@ $$
 ![Dijkstra 六步过程图：带权图各边为 u-a=2、u-c=1、a-d=1、c-d=3、a-b=3、b-v=2、d-v=2；依次选入 u(0)、c(1)、a(2)、d(3)、v(5)，最短路径 u→a→d→v，长度 2+1+2=5](/images/math-graph/dm08-dijkstra-process-zh.svg)
 
 *图：左图红棕色边标出最终最短路树，右栏六行对应每轮选点与松弛：先由 c 得到 L(d)=1+3=4，再由 a 松弛为 L(d)=2+1=3，最后选 d 得到 L(v)=5；注意边 c–d 的权值是 3 而不是原图第 (6) 幅误印的 1。*
+
+```interactive
+scene: dijkstra-step
+fallback: /images/math-graph/dm08-dijkstra-process-zh.svg
+```
+
+*读图说明：使用「下一步 / 上一步」逐步推进 Dijkstra 六步松弛过程，观察集合 $S$ 扩张、各顶点标号 $L(\cdot)$ 与前驱边更新（重点看第 4 步由 $a$ 将 $L(d)$ 从 $4$ 改写为 $3$）。点击任意顶点可查当前最短路径；切换顶栏「若按误印 $c\text{–}d=1$」可直接验证权值改动如何把最短路径改为 $u\to c\to d\to v$（总长 $4$）。*
 
 > **易错点**：Dijkstra 算法要求图中所有边的权值**非负**（$W(e)\ge 0$）。一旦存在负权边，“当前 $S$ 外标号最小的点不可能再经由其它未确定点变短”的贪心性质就会失效。
 

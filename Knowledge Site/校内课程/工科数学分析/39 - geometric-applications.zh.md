@@ -11,6 +11,9 @@ sources:
   - kind: "article"
     title: "27定积分的几何应用.pdf"
     url: "https://drive.google.com/file/d/1fdpB1GwWDwxtYKecoej6YQEyhK4ARrDY/view?usp=drivesdk"
+prereqs:
+  - target: "campus-mathematical-analysis/25-fundamental-theorem-of-calculus"
+    label: "定积分的计算与微积分基本定理"
 ---
 
 第四章「一元函数积分学」第 4.4 节。同一拱摆线与横轴围成的区域有多大？让它绕横轴转一周，所得立体占多少空间，外表面又有多大？这三个问题都可以用同一组参数方程来算。区别在于每次取出的一小片是什么。

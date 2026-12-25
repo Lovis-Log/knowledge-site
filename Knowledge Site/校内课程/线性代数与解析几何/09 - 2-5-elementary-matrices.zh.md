@@ -12,6 +12,11 @@ sources:
   - kind: article
     title: "2.5 初等矩阵 (1).pptx"
     url: "https://docs.google.com/presentation/d/1KRd3NA2RBoey_ZC2nCKqScPtql8hJ58X/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/2-3-rank-of-a-matrix"
+    label: "2.3 矩阵的秩"
+  - target: "campus-linear-algebra-analytic-geometry/2-4-inverse-of-a-matrix"
+    label: "2.4 矩阵的逆"
 ---
 
 初等变换是对矩阵"做动作"，初等矩阵则是把这些动作本身写成矩阵。这样一来，"对 $A$ 作一次行变换"就变成"用某个矩阵左乘 $A$"，变换的复合也就变成矩阵的乘法。由此得到本节最实用的结论：$A$ 可逆时，用行变换把 $(A,E)$ 化成 $(E,A^{-1})$，即可同时求出逆矩阵。

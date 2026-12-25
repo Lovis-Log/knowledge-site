@@ -10,6 +10,9 @@ sources:
   - kind: article
     title: "第二章基本语法.pptx"
     url: "https://drive.google.com/file/d/18qDuANRbiJHLpwpun8bipheKVO-oZiGh/view"
+prereqs:
+  - target: "campus-cpp-programming/01-computer-fundamentals"
+    label: "计算机基础"
 ---
 
 # 第2章 基本语法

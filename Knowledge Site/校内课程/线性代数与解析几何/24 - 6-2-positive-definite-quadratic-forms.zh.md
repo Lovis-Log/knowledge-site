@@ -12,6 +12,9 @@ sources:
   - kind: article
     title: "6.2 正定实二次型 (1).pptx"
     url: "https://docs.google.com/presentation/d/1RU-5jOxy9QKFBuqePKnN_9fnBJT6V32i/edit?usp=drivesdk&ouid=109132636810390340175&rtpof=true&sd=true"
+prereqs:
+  - target: "campus-linear-algebra-analytic-geometry/6-1-quadratic-forms-and-standard-forms"
+    label: "6.1 二次型及其标准形"
 ---
 
 对实二次型，除了用合同关系分类，还有一种特别重要的分类方式：看它在 $X\ne0$ 时取值的符号。其中**正定**是最有用的一类，它把二次型、实对称矩阵的特征值、顺序主子式和合同于单位矩阵这几件事统一起来。
