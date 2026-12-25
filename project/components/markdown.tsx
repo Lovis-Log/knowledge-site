@@ -12,7 +12,9 @@ import type { Lang } from "@/content/types";
 import { recoverUnfencedCode } from "@/lib/annotation-code-recovery";
 import { dropHomeworkTopicComments } from "@/lib/homework-topic";
 import { enhanceInlineMath, escapeXmlText } from "@/lib/math-display";
-import { noteEmphasis } from "@/lib/note-emphasis";
+import { rehypeCampusInteractive } from "@/lib/campus-folds";
+import { classifyBlockquote } from "@/lib/note-emphasis";
+import { FoldProof } from "./fold-proof";
 import { ZoomImage } from "./zoom-image";
 import { parseScene } from "@/lib/study-blocks";
 import { StudyScene } from "./study-scene";
@@ -189,8 +191,8 @@ const components: Options["components"] = {
       /^(?:definition|theorem|lemma|proposition|corollary|proof(?: idea| sketch)?|example|solution|note|remark)(?=$|[\d\s.:。(（,])/i.test(label);
     return <strong {...props} data-reading-cue={cue ? "" : undefined}>{children}</strong>;
   },
-  blockquote: ({ node, children, ...props }) => {
-    // Explicit editorial labels distinguish key takeaways from ordinary quotes.
+  blockquote: ({ node, children, className, ...props }) => {
+    // Explicit editorial labels distinguish key takeaways, pitfalls, theorems, and proofs.
     const paragraph = node?.children.find(
       (child) => child.type === "element" && child.tagName === "p",
     );
@@ -200,8 +202,16 @@ const components: Options["components"] = {
     const label = first?.type === "element" && first.tagName === "strong"
       ? codeText(first)
       : "";
+    const meta = classifyBlockquote(label);
+    const mergedClass = [className, meta.className].filter(Boolean).join(" ") || undefined;
     return (
-      <blockquote {...props} data-note-emphasis={noteEmphasis(label)}>
+      <blockquote
+        {...props}
+        className={mergedClass}
+        data-note-emphasis={meta.emphasis}
+        data-card-kind={meta.cardKind}
+        data-card-label={meta.cardLabel}
+      >
         {children}
       </blockquote>
     );
@@ -300,21 +310,55 @@ export function InlineMarkdown({ children }: { children: string }) {
   );
 }
 
-export const Markdown = memo(function Markdown({ markdown, lang, numberedParagraphs }: {
-  markdown: string; lang: Lang; numberedParagraphs?: boolean;
+const campusFoldDiv: NonNullable<MarkdownComponents["div"]> = ({ node, children, ...props }) => {
+  const properties = node?.properties;
+  if (properties && (properties["data-campus-fold"] === "true" || properties.dataCampusFold === "true")) {
+    const label = String(properties["data-fold-label"] ?? properties.dataFoldLabel ?? "证明");
+    const labelEnRaw = properties["data-fold-en"] ?? properties.dataFoldEn;
+    const kindRaw = properties["data-fold-kind"] ?? properties.dataFoldKind;
+    return (
+      <FoldProof
+        label={label}
+        labelEn={typeof labelEnRaw === "string" ? labelEnRaw : undefined}
+        kind={typeof kindRaw === "string" ? kindRaw : undefined}
+      >
+        {children}
+      </FoldProof>
+    );
+  }
+  return <div {...props}>{children}</div>;
+};
+
+const campusInteractiveComponents: Options["components"] = {
+  ...components,
+  div: campusFoldDiv,
+};
+
+const numberedCampusInteractiveComponents: Options["components"] = {
+  ...numberedParagraphComponents,
+  div: campusFoldDiv,
+};
+
+export const Markdown = memo(function Markdown({ markdown, lang, numberedParagraphs, campusInteractive }: {
+  markdown: string; lang: Lang; numberedParagraphs?: boolean; campusInteractive?: boolean;
 }) {
   const rehypePlugins: Options["rehypePlugins"] = [
     rehypeDropHomeworkTopics,
     rehypeSlug,
     [rehypeArticleElements, { lang }],
     [rehypeHighlight, { detect: false, ignoreMissing: true }],
+    ...(campusInteractive ? [rehypeCampusInteractive] : []),
   ];
+
+  const activeComponents = campusInteractive
+    ? (numberedParagraphs ? numberedCampusInteractiveComponents : campusInteractiveComponents)
+    : (numberedParagraphs ? numberedParagraphComponents : components);
 
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm, remarkMath]}
       rehypePlugins={rehypePlugins}
-      components={numberedParagraphs ? numberedParagraphComponents : components}
+      components={activeComponents}
     >
       {markdown}
     </ReactMarkdown>

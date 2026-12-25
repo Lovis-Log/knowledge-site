@@ -75,12 +75,15 @@
 }
 
 /* Use the warm fill for labelled problems, takeaways, and pitfalls. */
-[data-reading-preset="campus-notes"] .prose blockquote[data-note-emphasis="key"] {
+[data-reading-preset="campus-notes"] .prose blockquote[data-note-emphasis="key"],
+[data-reading-preset="campus-notes"] .prose blockquote.em-key {
+  position: relative;
   padding: 14px 20px;
   border-left: 3px solid var(--gold);
   border-radius: 0 10px 10px 0;
   background: var(--accent-soft);
   color: var(--ink);
+  scroll-margin-top: calc(var(--header-h) + 28px);
 }
 
 /* Supplemental proofs use a double vertical rule instead of the key card, so
@@ -93,13 +96,210 @@
   color: var(--ink);
 }
 
-html[data-theme="dark"] [data-reading-preset="campus-notes"] .prose blockquote[data-note-emphasis="key"] {
+html[data-theme="dark"] [data-reading-preset="campus-notes"] .prose blockquote[data-note-emphasis="key"],
+html[data-theme="dark"] [data-reading-preset="campus-notes"] .prose blockquote.em-key {
   background: color-mix(in srgb, var(--accent) 19%, var(--page-sheet));
 }
 
 html[data-theme="dark"] [data-reading-preset="campus-notes"] .prose blockquote[data-note-emphasis="proof"] {
   border-left-color: color-mix(in srgb, var(--accent) 82%, var(--line-strong));
   background: color-mix(in srgb, var(--accent) 12%, var(--page-sheet));
+}
+
+/* Knowledge cards for theorems, properties, corollaries, and examples. */
+[data-reading-preset="campus-notes"] .prose .math-item-card:not(blockquote) {
+  position: relative;
+  margin: 1.55em 0;
+  padding: 16px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+  scroll-margin-top: calc(var(--header-h) + 28px);
+}
+
+html[data-theme="dark"] [data-reading-preset="campus-notes"] .prose .math-item-card:not(blockquote) {
+  background: color-mix(in srgb, var(--surface) 92%, var(--page-sheet));
+  border-color: var(--rule);
+}
+
+[data-reading-preset="campus-notes"] .prose .math-item-card:not(blockquote) > :first-child {
+  margin-top: 0;
+}
+
+[data-reading-preset="campus-notes"] .prose .math-item-card:not(blockquote) > :last-child {
+  margin-bottom: 0;
+}
+
+/* Full-width clickable fold blocks for proofs, solutions, and homework analyses.
+   Uses CSS grid-template-rows so text nodes stay mounted for Ctrl+F and anchor offsets. */
+[data-reading-preset="campus-notes"] .prose .fold-proof {
+  margin: 1.2em 0;
+  border-left: 3px double color-mix(in srgb, var(--accent) 68%, var(--gold));
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--accent-soft) 40%, transparent);
+}
+
+[data-reading-preset="campus-notes"] .prose .math-item-card > .fold-proof {
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+[data-reading-preset="campus-notes"] .prose .math-item-card > .fold-proof + .fold-proof {
+  margin-top: 10px;
+}
+
+html[data-theme="dark"] [data-reading-preset="campus-notes"] .prose .fold-proof {
+  border-left-color: color-mix(in srgb, var(--accent) 82%, var(--line-strong));
+  background: color-mix(in srgb, var(--accent) 11%, var(--page-sheet));
+}
+
+[data-reading-preset="campus-notes"] .prose .fold-proof-btn {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 0 8px 8px 0;
+  background: transparent;
+  color: var(--accent-ink);
+  font-family: var(--sans);
+  font-size: 0.87rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+  box-shadow: none;
+  translate: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-reading-preset="campus-notes"] .prose .fold-proof-btn:hover {
+    background: color-mix(in srgb, var(--accent-soft) 68%, transparent);
+    color: var(--ink);
+    box-shadow: none;
+    translate: none;
+  }
+}
+
+[data-reading-preset="campus-notes"] .prose .fold-proof-btn:active {
+  opacity: 0.86;
+  box-shadow: none;
+  translate: none;
+}
+
+[data-reading-preset="campus-notes"] .prose .fold-proof-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+[data-reading-preset="campus-notes"] .prose .fold-proof-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+[data-reading-preset="campus-notes"] .prose .fold-chev {
+  display: inline-block;
+  flex: none;
+  transition: transform 240ms var(--ease);
+}
+
+[data-reading-preset="campus-notes"] .prose .fold-proof[data-open="true"] .fold-chev {
+  transform: rotate(90deg);
+}
+
+[data-reading-preset="campus-notes"] .prose .fold-proof-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms var(--ease);
+}
+
+[data-reading-preset="campus-notes"] .prose .fold-proof[data-open="true"] .fold-proof-body {
+  grid-template-rows: 1fr;
+}
+
+[data-reading-preset="campus-notes"] .prose .fold-proof-clip {
+  overflow: hidden;
+  min-height: 0;
+}
+
+[data-reading-preset="campus-notes"] .prose .fold-proof-inner {
+  position: relative;
+  padding: 2px 16px 14px;
+  font-size: 0.96em;
+  color: var(--ink);
+}
+
+[data-reading-preset="campus-notes"] .prose .fold-proof-inner > :first-child {
+  margin-top: 0;
+}
+
+[data-reading-preset="campus-notes"] .prose .fold-proof-inner > :last-child {
+  margin-bottom: 0;
+}
+
+/* Prevent double left border / double tint when a blockquote proof is wrapped inside .fold-proof. */
+[data-reading-preset="campus-notes"] .prose .fold-proof-inner > blockquote,
+html[data-theme="dark"] [data-reading-preset="campus-notes"] .prose .fold-proof-inner > blockquote {
+  margin: 0;
+  padding: 0;
+  border-left: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Tuck redundant solo cue paragraphs (`**解答**`, `### 解`) out of view while keeping their text
+   nodes in flow for highlight/annotation offset stability. */
+[data-reading-preset="campus-notes"] .prose .fold-proof-inner [data-fold-lead="solo"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Right-rail Expand All / Collapse All replaces Back-to-top only when the chapter has folds. */
+.toc-rail[data-has-folds="true"] .chapter-rail-actions > div:has(> .chapter-position-action),
+.toc-rail[data-has-folds="true"] .chapter-rail-actions .chapter-position-action {
+  display: none;
+}
+
+.chapter-fold-toggle {
+  white-space: nowrap;
+}
+
+.chapter-fold-toggle[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--gold);
+  color: var(--accent-ink);
+}
+
+.chapter-fold-mobile {
+  display: none;
+}
+
+html[data-toc="closed"] .chapter-fold-mobile {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 1199px) {
+  .chapter-fold-mobile {
+    display: inline-flex;
+    align-items: center;
+  }
 }
 
 [data-reading-preset="campus-notes"] .prose .katex-display {
@@ -147,5 +347,48 @@ html[data-theme="dark"] [data-reading-preset="campus-notes"] .prose blockquote[d
 
   [data-reading-preset="campus-notes"] .prose blockquote > :last-child {
     margin-bottom: 0;
+  }
+
+  [data-reading-preset="campus-notes"] .prose .math-item-card:not(blockquote) {
+    padding: 14px 14px;
+  }
+
+  [data-reading-preset="campus-notes"] .prose .fold-proof-btn {
+    min-height: 44px;
+    padding: 11px 12px;
+  }
+
+  [data-reading-preset="campus-notes"] .prose .fold-proof-inner {
+    padding: 2px 12px 12px;
+  }
+
+  .chapter-fold-mobile {
+    display: flex;
+    width: 100%;
+  }
+
+  .chapter-fold-mobile .chapter-fold-toggle {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reading-preset="campus-notes"] .prose .fold-proof-body,
+  [data-reading-preset="campus-notes"] .prose .fold-chev,
+  [data-reading-preset="campus-notes"] .prose .fold-proof-btn {
+    transition: none !important;
+  }
+}
+
+@media print {
+  [data-reading-preset="campus-notes"] .prose .fold-proof-body {
+    grid-template-rows: 1fr;
+  }
+
+  .chapter-fold-toggle,
+  .chapter-fold-mobile {
+    display: none;
   }
 }
