@@ -11,6 +11,7 @@ import { PageEntry } from "@/components/page-entry";
 import { useContent } from "@/content/client";
 import { useReadingState } from "@/lib/reading-state-client";
 import { bookTitle } from "@/lib/book-titles";
+import { librarySectionHref } from "@/lib/crumbs";
 import { studyPeriodLabel } from "@/lib/study-period";
 import type { ReactNode } from "react";
 
@@ -47,7 +48,7 @@ export default function BookView({ slug, summaries }: { slug: string; summaries:
   return (
     <PageEntry className="shell" stagger>
       {section && (
-        <Link className="book-back" href={`/categories/${section.slug}/`} data-entry-item>
+        <Link className="book-back" href={librarySectionHref(section.slug)} data-entry-item>
           <span aria-hidden="true">←</span>
           <UiText
             zh={`返回${section.name}`}

@@ -11,8 +11,11 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { FOLD_OPEN_EVENT } from "@/lib/campus-folds";
+import { flushSync } from "react-dom";
+import { FOLD_OPEN_EVENT, openAncestorFolds } from "@/lib/campus-folds";
 import { UiText } from "./ui-text";
+
+export const BULK_FOLD_DONE_EVENT = "lovismind:bulk-fold-done";
 
 interface FoldEntry {
   getOpen: () => boolean;
@@ -29,9 +32,47 @@ interface CampusFoldContextValue {
 
 const CampusFoldContext = createContext<CampusFoldContextValue | null>(null);
 
+function findViewportReadingAnchor(): { element: HTMLElement; top: number } | null {
+  if (typeof window === "undefined") return null;
+  const article = document.querySelector<HTMLElement>(".reading-main .prose");
+  if (!article) return null;
+  const headerBottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+  const anchorLine = Math.max(0, headerBottom) + 16;
+
+  // Prefer stable top-level blocks/headings/cards or fold trigger buttons — never an element
+  // inside `.fold-proof-body` that could collapse to 0 height during "Collapse all".
+  const candidates = article.querySelectorAll<HTMLElement>(
+    ":scope > h2, :scope > h3, :scope > h4, :scope > p, :scope > ul, :scope > ol, :scope > blockquote, :scope > .katex-display, :scope > .table-wrap, :scope > .code-block, :scope > .math-item-card, :scope > .fold-proof > .fold-proof-btn",
+  );
+
+  let best: { element: HTMLElement; top: number } | null = null;
+  for (const el of candidates) {
+    const rect = el.getBoundingClientRect();
+    if (rect.height <= 0) continue;
+    if (rect.bottom >= anchorLine) {
+      // If we are inside a tall card, try to anchor on a visible heading/statement/fold-button inside it.
+      if (el.classList.contains("math-item-card") && rect.top < anchorLine - 40) {
+        const inner = el.querySelectorAll<HTMLElement>(
+          ":scope > h3, :scope > h4, :scope > p, :scope > ul, :scope > ol, :scope > .katex-display, :scope > .fold-proof > .fold-proof-btn",
+        );
+        for (const child of inner) {
+          const childRect = child.getBoundingClientRect();
+          if (childRect.height > 0 && childRect.bottom >= anchorLine) {
+            return { element: child, top: childRect.top };
+          }
+        }
+      }
+      best = { element: el, top: rect.top };
+      break;
+    }
+  }
+  return best;
+}
+
 export function CampusFoldProvider({ children }: { children: ReactNode }) {
   const entriesRef = useRef<Map<string, FoldEntry>>(new Map());
   const [summary, setSummary] = useState({ count: 0, allOpen: false });
+  const bulkClearFrame = useRef(0);
 
   const recompute = useCallback(() => {
     const entries = entriesRef.current;
@@ -58,6 +99,53 @@ export function CampusFoldProvider({ children }: { children: ReactNode }) {
     [recompute],
   );
 
+  // Single shared listener for hash jumps and selection inside closed folds (avoids O(N)
+  // document `selectionchange` listeners when a chapter has dozens of foldable blocks).
+  useEffect(() => {
+    const checkHash = () => {
+      const rawHash = window.location.hash;
+      if (!rawHash || rawHash.length <= 1) return;
+      let id: string;
+      try {
+        id = decodeURIComponent(rawHash.slice(1));
+      } catch {
+        id = rawHash.slice(1);
+      }
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (target?.closest('.fold-proof[data-open="false"]')) {
+        openAncestorFolds(target);
+      }
+    };
+
+    const checkSelection = () => {
+      const selection = window.getSelection();
+      if (!selection || !selection.rangeCount) return;
+      const anchor = selection.anchorNode;
+      const focus = selection.focusNode;
+      const anchorEl = anchor instanceof Element ? anchor : anchor?.parentElement;
+      const focusEl = focus instanceof Element ? focus : focus?.parentElement;
+      if (anchorEl?.closest('.fold-proof[data-open="false"]')) {
+        openAncestorFolds(anchorEl);
+      }
+      if (focusEl && focusEl !== anchorEl && focusEl.closest('.fold-proof[data-open="false"]')) {
+        openAncestorFolds(focusEl);
+      }
+    };
+
+    window.addEventListener("hashchange", checkHash);
+    document.addEventListener("selectionchange", checkSelection);
+    checkHash();
+    checkSelection();
+
+    return () => {
+      window.removeEventListener("hashchange", checkHash);
+      document.removeEventListener("selectionchange", checkSelection);
+      if (bulkClearFrame.current) window.cancelAnimationFrame?.(bulkClearFrame.current);
+      delete document.documentElement.dataset.bulkFolding;
+    };
+  }, []);
+
   const toggleAll = useCallback(() => {
     const entries = entriesRef.current;
     if (!entries.size) return;
@@ -69,10 +157,44 @@ export function CampusFoldProvider({ children }: { children: ReactNode }) {
       }
     }
     const target = !everyOpen;
-    for (const entry of entries.values()) {
-      entry.setOpen(target);
+    const anchor = window.scrollY > 24 ? findViewportReadingAnchor() : null;
+
+    if (bulkClearFrame.current) window.cancelAnimationFrame?.(bulkClearFrame.current);
+    document.documentElement.dataset.bulkFolding = "1";
+
+    flushSync(() => {
+      for (const entry of entries.values()) {
+        entry.setOpen(target);
+      }
+      recompute();
+    });
+
+    const alignAnchor = () => {
+      if (!anchor || !anchor.element.isConnected) return;
+      const afterTop = anchor.element.getBoundingClientRect().top;
+      const delta = afterTop - anchor.top;
+      if (Math.abs(delta) > 1) {
+        window.scrollTo({
+          top: Math.max(0, window.scrollY + delta),
+          behavior: "instant",
+        });
+      }
+    };
+
+    alignAnchor();
+
+    const finishBulk = () => {
+      bulkClearFrame.current = 0;
+      alignAnchor();
+      delete document.documentElement.dataset.bulkFolding;
+      window.dispatchEvent(new CustomEvent(BULK_FOLD_DONE_EVENT));
+    };
+
+    if (typeof window.requestAnimationFrame === "function") {
+      bulkClearFrame.current = window.requestAnimationFrame(finishBulk);
+    } else {
+      finishBulk();
     }
-    recompute();
   }, [recompute]);
 
   const value = useMemo<CampusFoldContextValue>(
@@ -113,21 +235,6 @@ function setDescendantsTabbable(container: HTMLElement, tabbable: boolean) {
     if (prev === null || prev === "none") el.removeAttribute("tabindex");
     else el.setAttribute("tabindex", prev);
   }
-}
-
-function hashTargetsElement(container: HTMLElement): boolean {
-  if (typeof window === "undefined") return false;
-  const rawHash = window.location.hash;
-  if (!rawHash || rawHash.length <= 1) return false;
-  let id: string;
-  try {
-    id = decodeURIComponent(rawHash.slice(1));
-  } catch {
-    id = rawHash.slice(1);
-  }
-  if (!id) return false;
-  const target = document.getElementById(id);
-  return Boolean(target && container.contains(target));
 }
 
 export interface FoldProofProps {
@@ -189,11 +296,11 @@ export function FoldProof({
     }
   }, [open]);
 
-  // Sync external `data-open` DOM mutations (e.g., annotation back-jump) and `beforematch` / hash jumps.
+  // Sync external `data-open` DOM mutations (e.g., annotation back-jump) and `beforematch`.
+  // Shared `hashchange` and `selectionchange` handling lives in CampusFoldProvider.
   useEffect(() => {
     const box = boxRef.current;
-    const clip = clipRef.current;
-    if (!box || !clip) return;
+    if (!box) return;
 
     const syncFromAttribute = () => {
       const attr = box.getAttribute("data-open");
@@ -206,34 +313,14 @@ export function FoldProof({
 
     const onCustomOpen = () => updateOpen(true);
     const onBeforeMatch = () => updateOpen(true);
-    const onHashCheck = () => {
-      if (!openRef.current && hashTargetsElement(clip)) updateOpen(true);
-    };
-    const onSelectionChange = () => {
-      if (openRef.current) return;
-      const selection = window.getSelection();
-      if (!selection || !selection.rangeCount) return;
-      const anchor = selection.anchorNode;
-      const focus = selection.focusNode;
-      if ((anchor && clip.contains(anchor)) || (focus && clip.contains(focus))) {
-        updateOpen(true);
-      }
-    };
 
     box.addEventListener(FOLD_OPEN_EVENT, onCustomOpen);
     box.addEventListener("beforematch", onBeforeMatch);
-    window.addEventListener("hashchange", onHashCheck);
-    document.addEventListener("selectionchange", onSelectionChange);
-    onHashCheck();
-    // A find operation can finish between hydration and passive effects.
-    onSelectionChange();
 
     return () => {
       observer.disconnect();
       box.removeEventListener(FOLD_OPEN_EVENT, onCustomOpen);
       box.removeEventListener("beforematch", onBeforeMatch);
-      window.removeEventListener("hashchange", onHashCheck);
-      document.removeEventListener("selectionchange", onSelectionChange);
     };
   }, [updateOpen]);
 

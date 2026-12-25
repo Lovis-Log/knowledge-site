@@ -300,10 +300,21 @@ export function ReadingAnnotationMarks({ root, locations, onOpen, hitAreas }: {
       // measure once when the jump finishes at the destination.
       if (!isReadingJumping()) schedule();
     }
+    function onFoldChange() {
+      if (!active) return;
+      if (document.documentElement.dataset.bulkFolding === "1") {
+        schedule();
+        return;
+      }
+      // Wait for the 280ms CSS grid-template-rows fold transition to settle
+      // instead of forcing repeated full-article layout mid-animation.
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(schedule, 320);
+    }
     update();
     const observer = new ResizeObserver(scheduleSettled);
     observer.observe(article);
-    const folds = new MutationObserver(schedule);
+    const folds = new MutationObserver(onFoldChange);
     folds.observe(article, { subtree: true, attributes: true, attributeFilter: ["data-open"] });
     // Page scroll is handled by the browser. Only nested scrollports change
     // the position or clipping of a selection relative to this layer.

@@ -15,6 +15,7 @@ import {
 import {
   campusBlockquoteFold,
   campusCardStarter,
+  campusPlainProseFold,
   campusProseFold,
   classifyBlockquote,
   noteEmphasis,
@@ -427,5 +428,480 @@ test("campus-notes.css defines grid fold animation, dark mode, mobile target, an
   assert.match(css, /html\[data-theme="dark"\][\s\S]*\.fold-proof/);
   assert.match(css, /@media\s*\(max-width:\s*767px\)[\s\S]*\.fold-proof-btn[\s\S]*min-height:\s*44px/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*\.fold-proof-body/);
-  assert.match(css, /\.toc-rail\[data-has-folds="true"\]/);
+  assert.match(css, /html\[data-bulk-folding="1"\][\s\S]*\.fold-proof-body/);
+});
+
+test("light-mode knowledge cards have a legible warm outline while dark mode stays quiet", async () => {
+  const css = await readFile(join(REPO_ROOT, "project/app/campus-notes.css"), "utf8");
+  const lightCard = /\.math-item-card:not\(blockquote\)\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
+  assert.match(lightCard, /border:\s*1px solid color-mix\(in srgb, var\(--line-strong\)/);
+  assert.match(lightCard, /box-shadow:\s*[\s\S]*rgba\(27, 43, 69/);
+  const darkCard =
+    /html\[data-theme="dark"\]\s+\[data-reading-preset="campus-notes"\]\s+\.prose\s+\.math-item-card:not\(blockquote\)\s*\{([^}]*)\}/.exec(
+      css,
+    )?.[1] ?? "";
+  assert.match(darkCard, /border-color:\s*var\(--rule\)/);
+  assert.match(darkCard, /box-shadow:\s*none/);
+});
+
+function renderCampusMarkdown(win: Window, markdown: string) {
+  const root = win.document.createElement("div");
+  root.className = "prose";
+  root.innerHTML = renderToStaticMarkup(
+    React.createElement(Markdown, { markdown, lang: "zh", campusInteractive: true }),
+  );
+  return root;
+}
+
+function foldLabels(root: {
+  querySelectorAll: (selector: string) => ArrayLike<{ textContent?: string | null }>;
+}): string[] {
+  return Array.from(root.querySelectorAll(".fold-proof-label [data-ui-block='zh']")).map(
+    (el) => el.textContent?.trim() ?? "",
+  );
+}
+
+test("display math stays inside theorem and example card statements and folds still attach", () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const markdown = [
+      "**定理 1** 对任意实数 $x$，有",
+      "$$",
+      "x^2\\ge 0.",
+      "$$",
+      "",
+      "**证明** 由平方非负即得。",
+      "",
+      "**例** 求解方程组",
+      "",
+      "$$",
+      "\\begin{cases}x+y=1,\\\\x-y=0.\\end{cases}",
+      "$$",
+      "",
+      "**解** 两式相加得 $x=\\dfrac12$，$y=\\dfrac12$。",
+      "",
+      "**性质 4.1** 行列式与转置行列式相等，即",
+      "",
+      "$$",
+      "D=D^{T}.",
+      "$$",
+      "",
+      "证明的思路是看通项。",
+    ].join("\n");
+    const root = renderCampusMarkdown(win, markdown);
+    const cards = Array.from(root.querySelectorAll("div.math-item-card"));
+    assert.equal(cards.length, 3, "theorem, example, and property cards should all be created");
+
+    const theorem = cards[0];
+    assert.ok(theorem.querySelector(".katex-display"), "theorem display math must stay inside the card");
+    assert.deepEqual(foldLabels(theorem), ["证明"]);
+
+    const example = cards[1];
+    assert.ok(example.querySelector(".katex-display"), "example display math must stay inside the card");
+    assert.deepEqual(foldLabels(example), ["解答"]);
+    assert.match(example.querySelector(".fold-proof")?.textContent ?? "", /x=\\dfrac12|两式相加/);
+
+    const property = cards[2];
+    assert.ok(property.querySelector(".katex-display"), "property display math must stay inside the card");
+    assert.doesNotMatch(property.textContent ?? "", /证明的思路是看通项/);
+  } finally {
+    cleanup();
+  }
+});
+
+test("思路 and 分析 fold without spoilers and merge with a following 解 or 证明", () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const markdown = [
+      "### 例 7",
+      "求极限。",
+      "",
+      "$$",
+      "L=1.",
+      "$$",
+      "",
+      "**思路**：先展开。",
+      "",
+      "解：展开得结论。",
+      "",
+      "### 例 8",
+      "求证命题。",
+      "",
+      "**分析**：从定义出发。",
+      "",
+      "**证明** 由定义直接得到。",
+      "",
+      "**例 4.4** 求深度。",
+      "",
+      "**分析**：用动能定理。",
+      "",
+      "**解法 1（动能定理）** 积分得 $d$。",
+      "",
+      "**解法 2（牛顿定律）** 另法。",
+    ].join("\n");
+    const root = renderCampusMarkdown(win, markdown);
+    const cards = Array.from(root.querySelectorAll("div.math-item-card"));
+    assert.equal(cards.length, 3);
+
+    const ex7 = cards[0];
+    const folds7 = Array.from(ex7.querySelectorAll(".fold-proof"));
+    assert.equal(folds7.length, 1, "思路 and 解 must merge into one fold");
+    assert.deepEqual(foldLabels(ex7), ["解答"]);
+    assert.match(folds7[0].textContent ?? "", /思路/);
+    assert.match(folds7[0].textContent ?? "", /展开得结论/);
+    // The idea must not be exposed as a direct unstyled paragraph inside the card.
+    for (const child of Array.from(ex7.children)) {
+      if (child.classList.contains("fold-proof")) continue;
+      assert.doesNotMatch(child.textContent ?? "", /先展开/);
+    }
+
+    const ex8 = cards[1];
+    assert.deepEqual(foldLabels(ex8), ["证明"]);
+    assert.match(ex8.querySelector(".fold-proof")?.textContent ?? "", /从定义出发/);
+    assert.match(ex8.querySelector(".fold-proof")?.textContent ?? "", /直接得到/);
+
+    const ex44 = cards[2];
+    assert.deepEqual(foldLabels(ex44), ["分析", "解法 1（动能定理）", "解法 2（牛顿定律）"]);
+  } finally {
+    cleanup();
+  }
+});
+
+test("solution and proof label variants fold, including spaces, methods, and sub-numbers", () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const markdown = [
+      "**例 1** 求值。",
+      "",
+      "**解法 1** 第一法。",
+      "",
+      "**解法 2（换元）** 第二法。",
+      "",
+      "**方法一** 甲法。",
+      "",
+      "**方法 2** 乙法。",
+      "",
+      "**证法一（元素法）** 丙法。",
+      "",
+      "**证法二** 丁法。",
+      "",
+      "**例 2** 求两问。",
+      "",
+      "**解 (1)** 第一问答案。",
+      "",
+      "**解 (2)** 第二问答案。",
+      "",
+      "**例 3** 求两问。",
+      "",
+      "解 (1)：第一问。",
+      "",
+      "解 (2)：第二问。",
+      "",
+      "**例 4** 题面。",
+      "",
+      "解 1：甲。",
+      "",
+      "解 2：乙。",
+      "",
+      "**定理 1** 结论。",
+      "",
+      "证明（1）对 $n$ 归纳。",
+      "",
+      "证明（2）同理。",
+    ].join("\n");
+    const root = renderCampusMarkdown(win, markdown);
+    const cards = Array.from(root.querySelectorAll("div.math-item-card"));
+    assert.equal(cards.length, 5);
+    assert.deepEqual(foldLabels(cards[0]), [
+      "解法 1",
+      "解法 2（换元）",
+      "方法一",
+      "方法 2",
+      "证法一（元素法）",
+      "证法二",
+    ]);
+    assert.deepEqual(foldLabels(cards[1]), ["解答"]);
+    assert.match(cards[1].querySelector(".fold-proof")?.textContent ?? "", /第一问答案/);
+    assert.match(cards[1].querySelector(".fold-proof")?.textContent ?? "", /第二问答案/);
+    assert.deepEqual(foldLabels(cards[2]), ["解答"]);
+    assert.match(cards[2].querySelector(".fold-proof")?.textContent ?? "", /第二问/);
+    assert.deepEqual(foldLabels(cards[3]), ["解答"]);
+    assert.match(cards[3].querySelector(".fold-proof")?.textContent ?? "", /乙/);
+    assert.deepEqual(foldLabels(cards[4]), ["证明"]);
+    assert.match(cards[4].querySelector(".fold-proof")?.textContent ?? "", /同理/);
+
+    assert.equal(campusProseFold("解法 1")?.zh, "解法 1");
+    assert.equal(campusProseFold("解法 2（换元）")?.zh, "解法 2（换元）");
+    assert.equal(campusProseFold("方法一")?.zh, "方法一");
+    assert.equal(campusProseFold("证法一（元素法）")?.zh, "证法一（元素法）");
+    assert.equal(campusProseFold("方法二不需要找前驱，但有几个限制："), undefined);
+    assert.equal(campusPlainProseFold("证明（1）对 $n$ 归纳。")?.meta.zh, "证明");
+    assert.equal(campusPlainProseFold("解 (2)：第二问。")?.meta.zh, "解答");
+    assert.equal(campusPlainProseFold("答：不能。")?.meta.zh, "解答");
+  } finally {
+    cleanup();
+  }
+});
+
+test("narrative prose is never falsely folded or turned into example cards", () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const markdown = [
+      "证明中真正要照顾的是端点。",
+      "",
+      "证明分两步。",
+      "",
+      "解题顺序固定为：选坐标系。",
+      "",
+      "方法二不需要找前驱，但有几个限制：",
+      "",
+      "**例 3、例 4 的手法一样**",
+      "",
+      "**例 8 之所以可以那样做**",
+      "",
+      "**例** 在 $1,2,3$ 的全排列中，",
+      "",
+      "有 $3$ 个偶排列：$123$，$231$，$312$；",
+      "",
+      "有 $3$ 个奇排列：$132$，$213$，$321$。",
+      "",
+      "一般地，当 $n>1$ 时，奇偶排列各占一半。",
+    ].join("\n");
+    const root = renderCampusMarkdown(win, markdown);
+    const folds = root.querySelectorAll(".fold-proof");
+    assert.equal(folds.length, 0, "narrative commentary must not fold");
+    const illustrative = root.querySelector("div.math-item-card");
+    assert.ok(illustrative, "the illustrative example is still a card");
+    assert.equal(illustrative.querySelector(".fold-proof"), null, "no empty fold for an inline illustration");
+    assert.match(illustrative.textContent ?? "", /偶排列/);
+    assert.match(illustrative.textContent ?? "", /奇排列/);
+    assert.doesNotMatch(illustrative.textContent ?? "", /一般地/);
+    assert.equal(root.querySelectorAll("div.math-item-card").length, 1);
+
+    assert.equal(campusCardStarter("例 3、例 4 的手法一样"), undefined);
+    assert.equal(campusCardStarter("例 8 之所以可以那样做"), undefined);
+    assert.equal(campusProseFold("证明中真正要照顾的是端点"), undefined);
+    assert.equal(campusProseFold("证明分两步"), undefined);
+    assert.equal(campusProseFold("解题顺序固定为：选坐标系"), undefined);
+    assert.equal(campusPlainProseFold("证明中真正要照顾的是端点。"), undefined);
+    assert.equal(campusPlainProseFold("证明分两步。"), undefined);
+    assert.equal(campusPlainProseFold("解题顺序固定为：选坐标系。"), undefined);
+  } finally {
+    cleanup();
+  }
+});
+
+test("numbered proof and derivation headings fold, while topic headings stay ordinary", () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const markdown = [
+      "### 2.2 证明（邻域内有 $n$ 阶导数）",
+      "",
+      "由定义可得。",
+      "",
+      "### 1.4 极限的存在性证明与计算",
+      "",
+      "一般性讨论。",
+      "",
+      "### 4.2.1 推导",
+      "",
+      "逐项相消得结论。",
+      "",
+      "### 5.2.3 转动定律的推导",
+      "",
+      "另一段讨论。",
+    ].join("\n");
+    const root = renderCampusMarkdown(win, markdown);
+    assert.deepEqual(foldLabels(root), ["证明", "推导"]);
+    const folds = Array.from(root.querySelectorAll(".fold-proof"));
+    assert.match(folds[0].textContent ?? "", /由定义可得/);
+    assert.match(folds[1].textContent ?? "", /逐项相消/);
+    assert.doesNotMatch(folds[0].textContent ?? "", /一般性讨论/);
+    assert.doesNotMatch(folds[1].textContent ?? "", /另一段讨论/);
+  } finally {
+    cleanup();
+  }
+});
+
+test("heading and bold-title example starters wrap their derivation into an implicit 解答 fold", () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const markdown = [
+      "### 例 A",
+      "",
+      "已知条件，求证结论。",
+      "",
+      "### 例 B",
+      "",
+      "另一题，求值。",
+      "",
+      "### 例：求三角形面积",
+      "",
+      "已知两边与夹角，求面积。",
+      "",
+      "### 5.3.2 例：均匀细棒的转动惯量",
+      "",
+      "对 $J=\\int r^2dm$ 积分。",
+      "",
+      "### 6.4.1 例6.17 学生成绩表按关键字排序",
+      "",
+      "排序并输出。",
+      "",
+      "#### 课堂例题：用一级指针遍历二维数组",
+      "",
+      "逐行遍历。",
+      "",
+      "### 例 1.2 匀加速直线运动",
+      "",
+      "由 $v=v_0+at$ 积分得位移。",
+      "",
+      "**例 2.1 质点与均匀杆的引力**",
+      "",
+      "一质点旁边放置均匀杆，求引力。",
+      "",
+      "$$",
+      "F=G\\frac{mM}{l(l+L)}.",
+      "$$",
+      "",
+      "**例 4.1 定义和调用函数**",
+      "",
+      "```cpp",
+      "int main() { return 0; }",
+      "```",
+      "",
+      "**例4.4 计算圆柱体的体积**",
+      "",
+      "求体积。",
+    ].join("\n");
+    const root = renderCampusMarkdown(win, markdown);
+    const cards = Array.from(root.querySelectorAll("div.math-item-card"));
+    assert.equal(cards.length, 10, "all heading and bold-title example starters should become cards");
+    for (const card of cards) {
+      assert.ok(card.querySelector(".fold-proof"), "example derivation should be folded");
+      assert.deepEqual(foldLabels(card), ["解答"]);
+    }
+    assert.equal(cards[0].querySelector("h3")?.textContent?.trim(), "例 A");
+    assert.match(cards[3].querySelector("h3")?.textContent ?? "", /5\.3\.2 例/);
+    assert.equal(cards[5].querySelector("h4")?.textContent?.trim(), "课堂例题：用一级指针遍历二维数组");
+    assert.match(cards[6].querySelector("h3")?.textContent ?? "", /例 1\.2/);
+    assert.match(cards[7].textContent ?? "", /例 2\.1 质点与均匀杆的引力/);
+    assert.match(cards[8].textContent ?? "", /int main/);
+    assert.match(cards[9].textContent ?? "", /例4\.4 计算圆柱体的体积/);
+    assert.equal(campusCardStarter("例 2.1 质点与均匀杆的引力")?.kind, "example");
+    assert.equal(campusCardStarter("例4.4 计算圆柱体的体积")?.kind, "example");
+    assert.equal(campusCardStarter("例1.4.5 判断")?.kind, "example");
+    assert.equal(campusCardStarter("例 2.1 质点与均匀杆的引力")?.label, "例 2.1 质点与均匀杆的引力");
+  } finally {
+    cleanup();
+  }
+});
+
+test("implicit heading-example folds keep interactive canvases and their figures outside", () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const markdown = [
+      "### 例 5：$(1+x)^{\\lambda}$",
+      "",
+      "设 $\\lambda\\in\\mathbb R$。逐次求导：",
+      "",
+      "$$",
+      "f'(x)=\\lambda(1+x)^{\\lambda-1}.",
+      "$$",
+      "",
+      "![示意图](/images/example.svg)",
+      "",
+      "*图：说明文字。*",
+      "",
+      "```interactive",
+      "scene: taylor-approx",
+      "fallback: /images/example.svg",
+      "```",
+      "",
+      "*读图说明：拖动观察。*",
+      "",
+      "### 例 6：$\\arctan x$",
+      "",
+      "先算低阶导数：",
+      "",
+      "$$",
+      "f'(x)=\\frac{1}{1+x^2}.",
+      "$$",
+    ].join("\n");
+    const root = renderCampusMarkdown(win, markdown);
+    const cards = Array.from(root.querySelectorAll("div.math-item-card"));
+    assert.equal(cards.length, 2);
+    assert.deepEqual(foldLabels(cards[0]), ["解答"]);
+    assert.match(cards[0].querySelector(".fold-proof")?.textContent ?? "", /逐次求导/);
+    assert.equal(cards[0].querySelector("img"), null, "figure stays outside the example card and fold");
+    assert.ok(root.querySelector("img"), "figure remains visible outside");
+    assert.match(cards[1].textContent ?? "", /例 6/);
+    assert.deepEqual(foldLabels(cards[1]), ["解答"]);
+  } finally {
+    cleanup();
+  }
+});
+
+test("C++ prompt paragraphs keep their prompt visible while tables and code fold as 解答", () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const markdown = [
+      "**例** 将 $(82)_{10}$ 转换为二进制。",
+      "",
+      "| 除法 | 商 | 余数 |",
+      "|:---|:---:|:---:|",
+      "| $82/2$ | 41 | 0 |",
+      "",
+      "**例 2.1** 编写程序，输出各种类型所占内存单元的字节数。",
+      "",
+      "```cpp",
+      "int main() { return 0; }",
+      "```",
+    ].join("\n");
+    const root = renderCampusMarkdown(win, markdown);
+    const cards = Array.from(root.querySelectorAll("div.math-item-card"));
+    assert.equal(cards.length, 2);
+    const firstChildren = Array.from(cards[0].children).filter((c) => c.classList.contains("fold-proof"));
+    assert.equal(firstChildren.length, 1);
+    assert.match(cards[0].children[0].textContent ?? "", /转换为二进制/);
+    assert.match(firstChildren[0].textContent ?? "", /82\/2/);
+    const secondFold = cards[1].querySelector(".fold-proof");
+    assert.ok(secondFold);
+    assert.match(cards[1].children[0].textContent ?? "", /编写程序/);
+    assert.match(secondFold.textContent ?? "", /int main/);
+    assert.deepEqual(foldLabels(cards[0]), ["解答"]);
+    assert.deepEqual(foldLabels(cards[1]), ["解答"]);
+  } finally {
+    cleanup();
+  }
+});
+
+test("heading examples with a quoted statement keep it visible and attach explicit proof folds", () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const markdown = [
+      "### 例 11",
+      "",
+      "> 例 11 设 $f$ 满足条件，证明结论。",
+      "",
+      "关键是构造辅助函数：",
+      "",
+      "> 利用乘积求导。",
+      "",
+      "### 22.5.5 例：薄膜插入双缝光路",
+      "",
+      "**例 22-1.** 已知双缝距離，求条纹移动。",
+      "",
+      "**解**：由光程差得 $k=\\dfrac{(1-n)t}{\\lambda}$。",
+    ].join("\n");
+    const root = renderCampusMarkdown(win, markdown);
+    const cards = Array.from(root.querySelectorAll("div.math-item-card"));
+    assert.equal(cards.length, 2);
+    assert.match(cards[0].querySelector("blockquote")?.textContent ?? "", /证明结论/);
+    assert.match(cards[0].querySelector(".fold-proof")?.textContent ?? "", /利用乘积求导/);
+    assert.match(cards[1].textContent ?? "", /22\.5\.5 例/);
+    assert.match(cards[1].textContent ?? "", /例 22-1/);
+    assert.deepEqual(foldLabels(cards[1]), ["解答"]);
+  } finally {
+    cleanup();
+  }
 });

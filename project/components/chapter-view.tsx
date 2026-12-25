@@ -43,8 +43,6 @@ export default function ChapterView({
   const annotationSlot = useRef<HTMLDivElement>(null);
   const railAnnotationSlot = useRef<HTMLDivElement>(null);
   const resumeSlot = useRef<HTMLDivElement>(null);
-  const topSlot = useRef<HTMLDivElement>(null);
-  const mobileTopSlot = useRef<HTMLDivElement>(null);
   useLongChapterLayout(article, bookSlug, chapterSlug);
   const { state, account, authExpired, failed, refresh } = useReadingState(bookSlug, chapterSlug);
   const queue = useHighlightQueue(account, bookSlug, chapterSlug);
@@ -99,9 +97,9 @@ export default function ChapterView({
     >
       <ReadingLayout
         progress={<>
-          <div className="chapter-rail-actions"><div ref={railAnnotationSlot} /><div ref={topSlot} /></div>
+          <div className="chapter-rail-actions"><div ref={railAnnotationSlot} /></div>
           <ReadingProgress key={book.slug + "/" + chapter.slug} book={book.slug} chapter={chapter.slug}
-            account={account} entry={state?.progress[0]} resumeSlot={resumeSlot} topSlot={topSlot} mobileTopSlot={mobileTopSlot} />
+            account={account} entry={state?.progress[0]} resumeSlot={resumeSlot} />
         </>}
         aside={
           <>
@@ -272,7 +270,6 @@ export default function ChapterView({
           annotationSlot={annotationSlot} railAnnotationSlot={railAnnotationSlot} book={book.slug} chapter={chapter.slug}
           account={account} queue={queue} state={state} failed={failed}
           authExpired={authExpired || queue.problem === "auth"} refresh={refresh} />
-        <div ref={mobileTopSlot} className="chapter-mobile-top" />
         <ChapterPager
           bookSlug={book.slug}
           groups={book.groups}

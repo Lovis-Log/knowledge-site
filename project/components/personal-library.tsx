@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Book } from "@/content/types";
 import { bookTitle } from "@/lib/book-titles";
 import { ReaderLink } from "./navigation-feedback";
@@ -32,8 +32,47 @@ export function LibraryGroup({ label, children }: { label: Label; children: Reac
   </section>;
 }
 
-export function Fold({ heading, children, level = 3 }: { heading: ReactNode; children: ReactNode; level?: number }) {
-  const [open, setOpen] = useState(true);
+export function Fold({
+  heading,
+  children,
+  level = 3,
+  defaultOpen = true,
+  forceOpen,
+  collapseSignal,
+  onOpenChange,
+}: {
+  heading: ReactNode;
+  children: ReactNode;
+  level?: number;
+  defaultOpen?: boolean;
+  forceOpen?: boolean;
+  collapseSignal?: number;
+  onOpenChange?: (open: boolean) => void;
+}) {
+  const [open, setOpen] = useState(() => (forceOpen ? true : defaultOpen));
+  const prevForceOpen = useRef(Boolean(forceOpen));
+  const onOpenChangeRef = useRef(onOpenChange);
+  onOpenChangeRef.current = onOpenChange;
+
+  useEffect(() => {
+    if (forceOpen && !prevForceOpen.current) {
+      setOpen(true);
+    } else if (!forceOpen && prevForceOpen.current) {
+      setOpen(defaultOpen);
+    }
+    prevForceOpen.current = Boolean(forceOpen);
+  }, [forceOpen, defaultOpen]);
+
+  useEffect(() => {
+    if (collapseSignal) setOpen(false);
+  }, [collapseSignal]);
+
+  useEffect(() => {
+    onOpenChangeRef.current?.(open);
+  }, [open]);
+
+  useEffect(() => () => { onOpenChangeRef.current?.(false); }, []);
+
   return <div className={styles.fold} data-level={level}>
     <div role="heading" aria-level={level}>
       <button className={styles.disclosure} type="button" aria-expanded={open} onClick={() => setOpen(!open)}>

@@ -13,6 +13,7 @@ import {
   bookGroupStorageKey,
   bookGroupUrl,
   buildBreadcrumbs,
+  librarySectionHref,
   resolveBookGroupId,
   validChapterGroup,
 } from "../../lib/crumbs";
@@ -127,6 +128,13 @@ test("grouped chapters point back to their own contents tab in breadcrumbs", () 
   const course = physics.chapters.find((item) => item.group === "course")!;
 
   const crumbs = buildBreadcrumbs(books, sections, {});
+  const physicsSection = sections.find((section) =>
+    section.books.some((item) => item.slug === physics.slug),
+  )!;
+  assert.equal(librarySectionHref(physicsSection.slug), `/library/?section=${physicsSection.slug}`);
+  assert.equal(librarySectionHref("a/b c"), "/library/?section=a%2Fb%20c");
+  assert.equal(crumbs[`/categories/${physicsSection.slug}`].at(-1)!.href, `/library/?section=${physicsSection.slug}`);
+  assert.equal(crumbs[`/books/${physics.slug}`].at(-2)!.href, `/library/?section=${physicsSection.slug}`);
   assert.equal(crumbs[`/books/${physics.slug}`].at(-1)!.href, `/books/${physics.slug}/`);
   assert.equal(crumbs[`/books/${physics.slug}/${homework.slug}`].at(-2)!.href, `/books/${physics.slug}/?group=homework`);
   assert.equal(crumbs[`/books/${physics.slug}/${course.slug}`].at(-2)!.href, `/books/${physics.slug}/?group=course`);

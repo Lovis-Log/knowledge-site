@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { accountSessionChange, api } from "@/lib/api";
 import { annotationEndpoint, type ReadingAnnotation } from "@/lib/reading-annotation-types";
 import { uiLabel, uiPlaceholder } from "@/lib/ui-language";
@@ -63,7 +63,18 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
   const [editing, setEditing] = useState<Item>();
   const [confirming, confirm] = useState("");
   const [busy, setBusy] = useState(false);
+  const [collapseSignal, setCollapseSignal] = useState(0);
+  const [openKeys, setOpenKeys] = useState<Set<string>>(() => new Set());
   const opener = useRef<HTMLButtonElement>(null);
+  const reportOpen = useCallback((key: string, open: boolean) => {
+    setOpenKeys((prev) => {
+      if (open ? prev.has(key) : !prev.has(key)) return prev;
+      const next = new Set(prev);
+      if (open) next.add(key);
+      else next.delete(key);
+      return next;
+    });
+  }, []);
   const reload = () => refresh(value => value + 1);
   useEffect(() => {
     let active = true;
@@ -181,6 +192,8 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
   }
 
   const titles = new Map(shelves.flatMap(s => s.books.map(b => [b.slug, <UiText key={b.slug} {...bookTitle(b)} />] as const)));
+  const searching = query.trim().length > 0;
+  const hasOpen = openKeys.size > 0;
   return <div className={`shell reader-interactions ${styles.page}`}>
     <PageHeading kind="annotations" zh="我的批注" en="My annotations" />
     {error && (isAuthError(error) ? <SessionRecovery error={error.message} onRetry={reload} /> :
@@ -190,8 +203,30 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
       <div className={styles.tabs}>
         <button type="button" data-flat-control="" aria-pressed={!recent} onClick={() => setRecent(false)}><UiText zh="按分类" en="By category" /></button>
         <button type="button" data-flat-control="" aria-pressed={recent} onClick={() => setRecent(true)}><UiText zh="最近修改" en="Recently edited" /></button>
-        <input type="search" value={query} onChange={event => setQuery(event.target.value)}
-          {...uiLabel("搜索批注", "Search annotations")} {...uiPlaceholder("搜索书名、文章、原文或批注", "Search books, articles, quotes or notes")} />
+        <div className={styles.tabTools}>
+          {!recent && (
+            <button
+              type="button"
+              className={styles.collapseAll}
+              data-flat-control=""
+              aria-disabled={!hasOpen}
+              {...uiLabel("全部收起", "Collapse all")}
+              onClick={() => { if (hasOpen) setCollapseSignal(value => value + 1); }}
+            >
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m7 5 5 5 5-5M7 19l5-5 5 5" />
+              </svg>
+            </button>
+          )}
+          <div className={styles.searchWrap}>
+            <svg className={styles.searchIcon} aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input type="search" value={query} onChange={event => setQuery(event.target.value)}
+              {...uiLabel("搜索批注", "Search annotations")} {...uiPlaceholder("搜索书名、文章、原文或批注", "Search books, articles, quotes or notes")} />
+          </div>
+        </div>
       </div>
       {editing && <EditNote account={data.account} item={editing} finish={() => {
         setEditing(undefined);
@@ -205,11 +240,21 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
         {recent ? visible.map(note) : groupLibrary(shelves, visible).map(({ slug, label, books }) =>
           <LibraryGroup key={slug} label={label}>
             {[...books].map(([key, { items }]) =>
-              <Fold key={key} heading={<>{titles.get(key) ?? key}<small>{items.length}</small></>}>
+              <Fold key={key}
+                defaultOpen={false}
+                forceOpen={searching}
+                collapseSignal={collapseSignal}
+                onOpenChange={open => reportOpen(`book:${key}`, open)}
+                heading={<>{titles.get(key) ?? key}<small>{items.length}</small></>}>
                 {articles(items).map(([chapter, notes]) =>
-                  <Fold key={chapter} level={4} heading={<>
-                    {notes[0].article ? <UiText {...notes[0].article} /> : chapter}<small>{notes.length}</small>
-                  </>}>
+                  <Fold key={chapter} level={4}
+                    defaultOpen={false}
+                    forceOpen={searching}
+                    collapseSignal={collapseSignal}
+                    onOpenChange={open => reportOpen(`chapter:${key}/${chapter}`, open)}
+                    heading={<>
+                      {notes[0].article ? <UiText {...notes[0].article} /> : chapter}<small>{notes.length}</small>
+                    </>}>
                     {notes.sort((a,b) => a.start - b.start).map(note)}
                   </Fold>)}
               </Fold>)}

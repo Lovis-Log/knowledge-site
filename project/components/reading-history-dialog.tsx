@@ -134,6 +134,59 @@ export function ReadingHistoryDialog({
     };
   }, [fetchPage]);
 
+  useEffect(() => {
+    const root = document.documentElement;
+    const body = document.body;
+    const previousRootOverflow = root.style.overflow;
+    const previousBodyOverflow = body.style.overflow;
+    const previousBodyPaddingRight = body.style.paddingRight;
+    const scrollbarWidth = Math.max(0, window.innerWidth - root.clientWidth);
+    root.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      const paddingRight = parseFloat(window.getComputedStyle(body).paddingRight) || 0;
+      body.style.paddingRight = `${paddingRight + scrollbarWidth}px`;
+    }
+    return () => {
+      root.style.overflow = previousRootOverflow;
+      body.style.overflow = previousBodyOverflow;
+      body.style.paddingRight = previousBodyPaddingRight;
+    };
+  }, []);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const onWheel = (event: WheelEvent) => {
+      let scroller: HTMLElement | null = null;
+      let node: Element | null = event.target instanceof Element ? event.target : null;
+      while (node && node !== dialog) {
+        if (node instanceof HTMLElement) {
+          const style = window.getComputedStyle(node);
+          const scrollableY = style.overflowY === "auto" || style.overflowY === "scroll";
+          if (scrollableY && node.scrollHeight > node.clientHeight + 1) {
+            scroller = node;
+            break;
+          }
+        }
+        node = node.parentElement;
+      }
+      if (!scroller) {
+        event.preventDefault();
+        return;
+      }
+      const delta = event.deltaY;
+      if (delta === 0) return;
+      const atTop = scroller.scrollTop <= 0;
+      const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+      if ((delta < 0 && atTop) || (delta > 0 && atBottom)) {
+        event.preventDefault();
+      }
+    };
+    dialog.addEventListener("wheel", onWheel, { passive: false });
+    return () => dialog.removeEventListener("wheel", onWheel);
+  }, []);
+
   const handleSelectBook = (slug: string) => {
     if (slug === selectedBook) return;
     setSelectedBook(slug);

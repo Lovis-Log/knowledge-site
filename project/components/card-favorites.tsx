@@ -74,14 +74,19 @@ function locateArticleRoot(
 function isOwnHostMutation(records: readonly MutationRecord[]): boolean {
   return records.every((record) => {
     if (record.type !== "childList") return false;
-    if (record.target instanceof Element && record.target.closest("[data-card-favorite-host]")) {
+    if (
+      record.target instanceof Element &&
+      record.target.closest("[data-card-favorite-host], .reading-annotation-marks, .reading-math-highlight, [data-highlight-ignore]")
+    ) {
       return true;
     }
     const touched = [...record.addedNodes, ...record.removedNodes];
     return (
       touched.length > 0 &&
       touched.every(
-        (node) => node instanceof Element && node.hasAttribute("data-card-favorite-host"),
+        (node) =>
+          node instanceof Element &&
+          node.matches("[data-card-favorite-host], .reading-math-highlight, .reading-annotation-marks, [data-highlight-ignore]"),
       )
     );
   });
@@ -378,7 +383,17 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
         nextSlots.push({ card, host });
       }
 
-      setSlots(nextSlots);
+      setSlots((prev) =>
+        prev.length === nextSlots.length &&
+        prev.every(
+          (slot, idx) =>
+            slot.card.element === nextSlots[idx].card.element &&
+            slot.card.key === nextSlots[idx].card.key &&
+            slot.host === nextSlots[idx].host,
+        )
+          ? prev
+          : nextSlots,
+      );
       tryResolvePendingHash(discovered);
     };
 

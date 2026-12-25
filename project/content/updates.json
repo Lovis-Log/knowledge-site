@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-12-25",
+    "version": "1.18.1",
+    "features": [
+      {
+        "zh": "完善五门校内课程的知识卡片与折叠拆分：块级公式不再截断卡片，「思路」与纯推导例题统一折入解答并强化浅色模式边框；大幅优化展开折叠后的高亮/批注流畅度，点击「展开全部」时锁定当前阅读位置不乱跳。",
+        "en": "Refined study cards and folding across the five campus courses: display equations stay inside cards, solution approaches and derivation-only examples fold cleanly with crisper light-mode outlines, highlighting and annotating after expanding folds is much smoother, and Expand all keeps your current reading position anchored."
+      },
+      {
+        "zh": "全站右下角新增圆形「回到顶部」悬浮按钮；「我的批注」默认折叠分组、新增搜索图标与仅图标「全部收起」按钮；面包屑大类统一跳回新版书库对应标签，并修复「全部阅读记录」弹窗滚动穿透背景的问题。",
+        "en": "Added a global circular Back-to-top button at the bottom right, updated My annotations to start collapsed with an icon-only Collapse all control and search icon, unified category breadcrumbs to the new Library tabs, and prevented scroll bleed behind the All reading history dialog."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-25",
     "version": "1.18.0",
     "features": [
       {

@@ -111,15 +111,19 @@ html[data-theme="dark"] [data-reading-preset="campus-notes"] .prose blockquote[d
   position: relative;
   margin: 1.55em 0;
   padding: 16px 20px;
-  border: 1px solid var(--rule);
+  border: 1px solid color-mix(in srgb, var(--line-strong) 78%, var(--accent) 22%);
   border-radius: 10px;
   background: var(--surface);
+  box-shadow:
+    0 1px 3px rgba(27, 43, 69, 0.06),
+    0 4px 12px rgba(27, 43, 69, 0.03);
   scroll-margin-top: calc(var(--header-h) + 28px);
 }
 
 html[data-theme="dark"] [data-reading-preset="campus-notes"] .prose .math-item-card:not(blockquote) {
   background: color-mix(in srgb, var(--surface) 92%, var(--page-sheet));
   border-color: var(--rule);
+  box-shadow: none;
 }
 
 [data-reading-preset="campus-notes"] .prose .math-item-card:not(blockquote) > :first-child {
@@ -225,9 +229,15 @@ html[data-theme="dark"] [data-reading-preset="campus-notes"] .prose .fold-proof 
   grid-template-rows: 1fr;
 }
 
+html[data-bulk-folding="1"] [data-reading-preset="campus-notes"] .prose .fold-proof-body,
+html[data-bulk-folding="1"] [data-reading-preset="campus-notes"] .prose .fold-chev {
+  transition: none !important;
+}
+
 [data-reading-preset="campus-notes"] .prose .fold-proof-clip {
   overflow: hidden;
   min-height: 0;
+  contain: style;
 }
 
 [data-reading-preset="campus-notes"] .prose .fold-proof-inner {
@@ -268,12 +278,6 @@ html[data-theme="dark"] [data-reading-preset="campus-notes"] .prose .fold-proof-
   clip-path: inset(50%);
   white-space: nowrap;
   pointer-events: none;
-}
-
-/* Right-rail Expand All / Collapse All replaces Back-to-top only when the chapter has folds. */
-.toc-rail[data-has-folds="true"] .chapter-rail-actions > div:has(> .chapter-position-action),
-.toc-rail[data-has-folds="true"] .chapter-rail-actions .chapter-position-action {
-  display: none;
 }
 
 .chapter-fold-toggle {

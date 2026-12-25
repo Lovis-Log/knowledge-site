@@ -7,6 +7,7 @@ import { nextObservedAt } from "@/lib/reading-queue-policy";
 import { cancelReadingJump, isReadingJumping, READING_JUMP_DONE_EVENT, smartScrollToArticlePercent } from "@/lib/reading-scroll";
 import type { ReadingProgressEntry } from "@/lib/reading-state-types";
 import { uiLabel } from "@/lib/ui-language";
+import { BULK_FOLD_DONE_EVENT } from "./fold-proof";
 import { UiText } from "./ui-text";
 
 function scrollMax(article: Element) {
@@ -25,23 +26,20 @@ function displayPercent(value: number) {
 
 type SyncProgress = (account: string | undefined, saved: ReadingProgressEntry | undefined) => void;
 
-export function ReadingProgress({ book, chapter, account, entry, resumeSlot, topSlot, mobileTopSlot }: {
+export function ReadingProgress({ book, chapter, account, entry, resumeSlot }: {
   book: string;
   chapter: string;
   account?: string;
   entry?: ReadingProgressEntry;
   resumeSlot: RefObject<HTMLDivElement | null>;
-  topSlot: RefObject<HTMLDivElement | null>;
-  mobileTopSlot: RefObject<HTMLDivElement | null>;
 }) {
   const [shown, setShown] = useState(0);
   const [canResume, setCanResume] = useState(false);
-  const [slots, setSlots] = useState<(HTMLDivElement | null)[]>([]);
+  const [slot, setSlot] = useState<HTMLDivElement | null>(null);
   const syncProgress = useRef<SyncProgress | null>(null);
-  const navigateProgress = useRef<((action: "resume" | "top") => void) | null>(null);
+  const navigateProgress = useRef<(() => void) | null>(null);
 
-  useLayoutEffect(() => setSlots([resumeSlot.current, topSlot.current, mobileTopSlot.current]),
-    [resumeSlot, topSlot, mobileTopSlot]);
+  useLayoutEffect(() => setSlot(resumeSlot.current), [resumeSlot]);
 
   useEffect(() => {
     const article = document.querySelector(".reading-main");
@@ -85,8 +83,8 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot, top
       }, 90);
     };
 
-    navigateProgress.current = (action) => {
-      const target = action === "top" ? 0 : resumePoint;
+    navigateProgress.current = () => {
+      const target = resumePoint;
       if (target === undefined || !isCurrentArticle()) return;
       if (window.location.hash) history.replaceState(history.state, "", window.location.pathname + window.location.search);
       restoring = true;
@@ -108,6 +106,10 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot, top
     const handleScrollFrame = () => {
       scrollFrame = 0;
       if (!isCurrentArticle() || document.visibilityState !== "visible") return;
+      if (document.documentElement.dataset.bulkFolding === "1") {
+        lastScrollY = window.scrollY;
+        return;
+      }
       const y = window.scrollY;
       const position = currentPercent(scrollMax(article));
       const next = displayPercent(position);
@@ -128,6 +130,13 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot, top
 
     const onJumpDone = () => {
       lastScrollY = window.scrollY;
+      syncDisplayedPercent();
+    };
+
+    const onBulkFoldDone = () => {
+      lastScrollY = window.scrollY;
+      // Keep the reading progress aligned to the anchored paragraph without
+      // overwriting the saved resume point or jumping erratically.
       syncDisplayedPercent();
     };
 
@@ -173,6 +182,7 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot, top
     window.addEventListener("resize", scheduleLayoutSync, { passive: true });
     window.addEventListener("pagehide", flush);
     window.addEventListener(READING_JUMP_DONE_EVENT, onJumpDone);
+    window.addEventListener(BULK_FOLD_DONE_EVENT, onBulkFoldDone);
     document.addEventListener("visibilitychange", onVisibility);
     syncDisplayedPercent();
     return () => {
@@ -188,6 +198,7 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot, top
       window.removeEventListener("resize", scheduleLayoutSync);
       window.removeEventListener("pagehide", flush);
       window.removeEventListener(READING_JUMP_DONE_EVENT, onJumpDone);
+      window.removeEventListener(BULK_FOLD_DONE_EVENT, onBulkFoldDone);
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [book, chapter]);
@@ -210,9 +221,9 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot, top
         <span style={{ width: shown + "%" }} />
       </div>
     </div>
-    {slots.map((slot, index) => slot && (index !== 0 || (canResume && account)) && createPortal(
-      <button type="button" className="reader-action chapter-position-action" onClick={() => navigateProgress.current?.(index ? "top" : "resume")}>
-        {index ? <UiText zh="回到顶部" en="Back to top" /> : <UiText zh="继续上次阅读" en="Resume reading" />}
-      </button>, slot, index))}</>
+    {slot && canResume && account && createPortal(
+      <button type="button" className="reader-action chapter-position-action" onClick={() => navigateProgress.current?.()}>
+        <UiText zh="继续上次阅读" en="Resume reading" />
+      </button>, slot)}</>
   );
 }

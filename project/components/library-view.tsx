@@ -15,6 +15,7 @@ import { RocketLoader } from "@/components/rocket-loader";
 import { UiCount, UiText } from "@/components/ui-text";
 import { useContent } from "@/content/client";
 import type { Book, LibrarySection } from "@/content/types";
+import { librarySectionHref } from "@/lib/crumbs";
 import {
   chunkBooksFirstFourThenFive,
   getBookDiscipline,
@@ -53,10 +54,50 @@ function useMobileShelf() {
   return mobile;
 }
 
-export default function LibraryView() {
+function validSectionSlug(sections: readonly LibrarySection[], candidate: string | null | undefined) {
+  return candidate && sections.some((section) => section.slug === candidate) ? candidate : null;
+}
+
+function sectionFromLocation(
+  sections: readonly LibrarySection[],
+  search: string,
+  fallback?: string,
+) {
+  let params: URLSearchParams | null = null;
+  try {
+    params = new URLSearchParams(search);
+  } catch {
+    params = null;
+  }
+  const requested = params?.get("section") ?? params?.get("category");
+  return validSectionSlug(sections, requested) ?? validSectionSlug(sections, fallback) ?? "all";
+}
+
+function isLibraryPath(pathname: string) {
+  return pathname.replace(/\/+$/, "") === "/library";
+}
+
+function replaceLibrarySectionQuery(slug: string) {
+  if (!isLibraryPath(window.location.pathname)) return;
+  const url = new URL(window.location.href);
+  if (slug === "all") {
+    url.searchParams.delete("section");
+    url.searchParams.delete("category");
+  } else {
+    url.searchParams.set("section", slug);
+    url.searchParams.delete("category");
+  }
+  const next = `${url.pathname}${url.search}${url.hash}`;
+  const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (next !== current) window.history.replaceState(window.history.state, "", next);
+}
+
+export default function LibraryView({ initialSection = "all" }: { initialSection?: string }) {
   const { books, sections, relations = [], graphNodes = [], taxonomyEnglish } = useContent();
   const isMobile = useMobileShelf();
-  const [activeSection, setActiveSection] = useState<string>("all");
+  const [activeSection, setActiveSection] = useState<string>(() =>
+    validSectionSlug(sections, initialSection) ?? "all",
+  );
   const [discipline, setDiscipline] = useState<DisciplineKey>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [viewMode, setViewMode] = useState<"shelf" | "graph">("shelf");
@@ -65,12 +106,22 @@ export default function LibraryView() {
   useEffect(() => warmBookCovers(books), [books]);
 
   useEffect(() => {
+    const syncFromLocation = () => {
+      setActiveSection(sectionFromLocation(sections, window.location.search, initialSection));
+    };
+    syncFromLocation();
+    window.addEventListener("popstate", syncFromLocation);
+    return () => window.removeEventListener("popstate", syncFromLocation);
+  }, [sections, initialSection]);
+
+  useEffect(() => {
     const onReset = () => {
       setActiveSection("all");
       setDiscipline("all");
       setSearchQuery("");
       setViewMode("shelf");
       setGraphDomain("all");
+      replaceLibrarySectionQuery("all");
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
     };
@@ -109,6 +160,16 @@ export default function LibraryView() {
 
   const handleSectionChange = (slug: string) => {
     setActiveSection(slug);
+    const onLibrary = isLibraryPath(window.location.pathname);
+    if (onLibrary) {
+      replaceLibrarySectionQuery(slug);
+    } else {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        slug === "all" ? "/library/" : librarySectionHref(slug),
+      );
+    }
     if (viewMode === "graph") {
       if (slug === "ai-era") setGraphDomain("csai");
       else if (slug === "curated") setGraphDomain("other");
@@ -202,7 +263,22 @@ export default function LibraryView() {
                         className="section-heading"
                         {...uiLabel(section.name, taxonomyEnglish[section.slug]?.name)}
                       >
-                        <Link href={`/categories/${section.slug}/`}>
+                        <Link
+                          href={librarySectionHref(section.slug)}
+                          onClick={(event) => {
+                            if (
+                              event.button !== 0 ||
+                              event.metaKey ||
+                              event.ctrlKey ||
+                              event.shiftKey ||
+                              event.altKey
+                            ) {
+                              return;
+                            }
+                            event.preventDefault();
+                            handleSectionChange(section.slug);
+                          }}
+                        >
                           <UiText zh={section.name} en={taxonomyEnglish[section.slug]?.name} />
                         </Link>
                       </h2>

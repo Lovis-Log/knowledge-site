@@ -9,6 +9,7 @@ import "./elastic-grid.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ElasticGrid } from "@/components/elastic-grid";
+import { BackToTop } from "@/components/back-to-top";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <SiteFooter />
+        <BackToTop />
       </body>
     </html>
   );

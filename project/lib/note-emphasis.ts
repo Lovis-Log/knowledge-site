@@ -138,9 +138,33 @@ export function campusBlockquoteFold(label: string): CampusFoldMeta | undefined 
   return undefined;
 }
 
+const VARIANT_FOLD_PREFIX =
+  /^(?:解法|方法|证法|法)\s*(?:[一二三四五六七八九十]+|\d+)?(?:\s*[（(][^）)]*[）)])?/;
+
+function variantFold(value: string, wholeLabel: boolean): { meta: CampusFoldMeta; label: string } | undefined {
+  const match = VARIANT_FOLD_PREFIX.exec(value);
+  if (!match) return undefined;
+  const rest = value.slice(match[0].length);
+  // Reject narrative prose such as 「方法二不需要找前驱…」.
+  if (rest && !/^(?:$|\s|[：:.。]|[（(])/.test(rest)) return undefined;
+  const prefix = match[0].trim();
+  if (!prefix) return undefined;
+  // Require a qualifier or punctuation; bare words like 「法线」 never reach here.
+  const isProof = /^证法/.test(prefix);
+  return {
+    meta: {
+      zh: (wholeLabel ? cleanCardLabel(value) : prefix) || prefix,
+      en: isProof ? "Proof" : "Solution",
+      kind: isProof ? "proof" : "solution",
+    },
+    label: prefix,
+  };
+}
+
 /**
- * Classifies prose-level proof, solution, or homework analysis openers.
- * Deliberately rejects compound nouns like "证明思路" / "解空间" / "答案速查".
+ * Classifies prose-level proof, solution, homework analysis, and hint openers.
+ * Deliberately rejects compound nouns like "证明思路" / "解空间" / "答案速查" and
+ * narrative prose like "证明中真正要照顾的是…" / "解题顺序固定为…".
  */
 export function campusProseFold(label: string): CampusFoldMeta | undefined {
   const value = label.trim();
@@ -153,6 +177,9 @@ export function campusProseFold(label: string): CampusFoldMeta | undefined {
   }
   if (/^(?:原证明|证明要点|证明|证)(?:$|\s*[：:.。]|\s*[（(])/.test(value)) {
     return { zh: "证明", en: "Proof", kind: "proof" };
+  }
+  if (/^推导(?:$|\s*[：:.。]|\s*[（(])/.test(value)) {
+    return { zh: "推导", en: "Derivation", kind: "proof" };
   }
   if (/^补充解答(?:$|\s*[：:.。]|\s*[（(])/.test(value)) {
     return { zh: "补充解答", en: "Supplemental solution", kind: "solution" };
@@ -172,23 +199,98 @@ export function campusProseFold(label: string): CampusFoldMeta | undefined {
   if (/^参考程序(?:$|\s*[：:.。]|\s*[（(])/.test(value)) {
     return { zh: "参考程序", en: "Reference code", kind: "solution" };
   }
-  if (/^(?:解答|求解)(?:$|\s*[：:.。]|\s*[（(])/.test(value)) {
+  if (/^(?:解答|求解)(?:$|\s*[：:.。]|\s*[（(]|\s)/.test(value)) {
     return { zh: "解答", en: "Solution", kind: "solution" };
   }
-  if (/^解法(?:[一二三四五六七八九十\d]+)?(?:$|\s*[：:.。]|\s*[（(])/.test(value)) {
-    const clean = cleanCardLabel(value);
-    return { zh: clean, en: "Solution", kind: "solution" };
-  }
-  if (/^解(?:$|\s*[：:.。]|\s*[（(])/.test(value)) {
+  const variant = variantFold(value, true);
+  if (variant) return variant.meta;
+  if (/^解(?:$|\s*[：:.。]|\s*[（(]|\s*\d+)/.test(value)) {
     return { zh: "解答", en: "Solution", kind: "solution" };
   }
   if (/^(?:解析|补充解析)(?:$|\s*[：:.。]|\s*[（(])/.test(value)) {
     return { zh: "解析", en: "Analysis", kind: "analysis" };
   }
+  if (/^思路(?:$|\s*[：:.。]|\s*[（(])/.test(value)) {
+    return { zh: "思路", en: "Approach", kind: "analysis" };
+  }
+  if (/^分析(?:$|\s*[：:.。]|\s*[（(])/.test(value)) {
+    return { zh: "分析", en: "Analysis", kind: "analysis" };
+  }
   if (/^答案\s*[：:]/.test(value)) {
     return { zh: "答案", en: "Answer", kind: "solution" };
   }
+  if (/^答(?:$|\s*[：:])/.test(value)) {
+    return { zh: "解答", en: "Solution", kind: "solution" };
+  }
   return undefined;
+}
+
+/**
+ * Plain-paragraph opener detection. Returns both the fold metadata and the
+ * matched leading label (needed to tell sub-numbered continuations apart).
+ */
+export function campusPlainProseFold(
+  text: string,
+): { meta: CampusFoldMeta; label: string } | undefined {
+  const value = text.trimStart();
+  if (!value) return undefined;
+  const keyword = (
+    re: RegExp,
+    meta: CampusFoldMeta,
+  ): { meta: CampusFoldMeta; label: string } | undefined => {
+    const match = re.exec(value);
+    return match ? { meta, label: match[0].trim() } : undefined;
+  };
+  const parenthetical = (): { meta: CampusFoldMeta; label: string } | undefined => {
+    const match = /^(补充证明|另证|原证明|证明要点|证明|证)\s*[（(][^）)]*[）)]/.exec(value);
+    if (!match) return undefined;
+    const head = match[1];
+    const label = match[0].trim();
+    if (head === "补充证明") return { meta: { zh: "补充证明", en: "Supplemental proof", kind: "proof" }, label };
+    if (head === "另证") return { meta: { zh: "另证", en: "Alternative proof", kind: "proof" }, label };
+    return { meta: { zh: "证明", en: "Proof", kind: "proof" }, label };
+  };
+  return (
+    keyword(/^补充证明(?=$|\s*[：:.。]|\s*[（(])/, { zh: "补充证明", en: "Supplemental proof", kind: "proof" }) ??
+    keyword(/^另证(?=$|\s*[：:.。]|\s*[（(])/, { zh: "另证", en: "Alternative proof", kind: "proof" }) ??
+    parenthetical() ??
+    keyword(/^(?:原证明|证明要点|证明|证)(?=$|\s*[：:.。]|\s*[（(])/, { zh: "证明", en: "Proof", kind: "proof" }) ??
+    keyword(/^推导(?=$|\s*[：:.。]|\s*[（(])/, { zh: "推导", en: "Derivation", kind: "proof" }) ??
+    keyword(/^补充解答(?=$|\s*[：:.。]|\s*[（(])/, { zh: "补充解答", en: "Supplemental solution", kind: "solution" }) ??
+    keyword(/^(?:教师解答|教师答案)(?=$|[\s　A-Da-d（(：:.。])/, { zh: "教师解答", en: "Instructor solution", kind: "solution" }) ??
+    keyword(/^课件解答(?=$|\s*[：:.。]|\s*[（(])/, { zh: "课件解答", en: "Slide solution", kind: "solution" }) ??
+    keyword(/^教材答案(?=$|\s*[：:.。]|\s*[（(])/, { zh: "教材答案", en: "Textbook answer", kind: "solution" }) ??
+    keyword(/^参考答案(?=$|\s*[：:.。]|\s*[（(])/, { zh: "参考答案", en: "Reference answer", kind: "solution" }) ??
+    keyword(/^参考程序(?=$|\s*[：:.。]|\s*[（(])/, { zh: "参考程序", en: "Reference code", kind: "solution" }) ??
+    (() => {
+      const variant = variantFold(value, false);
+      if (variant) return { meta: variant.meta, label: variant.meta.zh };
+      return undefined;
+    })() ??
+    keyword(/^(?:解答|求解)(?=$|\s*[：:.。]|\s*[（(]|\s)/, { zh: "解答", en: "Solution", kind: "solution" }) ??
+    (() => {
+      const sub = /^解\s*(?:[（(]\s*(?:\d+|[一二三四五六七八九十]+)\s*[）)]|\d+)/.exec(value);
+      if (sub) {
+        const rest = value.slice(sub[0].length);
+        if (!rest || /^(?:$|\s|[：:.。]|[（(])/.test(rest)) {
+          return { meta: { zh: "解答", en: "Solution", kind: "solution" } as CampusFoldMeta, label: sub[0].trim() };
+        }
+      }
+      return keyword(/^解(?=$|\s*[：:.。]|\s*[（(])/, { zh: "解答", en: "Solution", kind: "solution" });
+    })() ??
+    keyword(/^(?:解析|补充解析)(?=$|\s*[：:.。]|\s*[（(])/, { zh: "解析", en: "Analysis", kind: "analysis" }) ??
+    (() => {
+      const hint = /^(思路|分析)(?=$|\s*[：:.。]|\s*[（(])/.exec(value);
+      if (!hint) return undefined;
+      const meta: CampusFoldMeta =
+        hint[1] === "思路"
+          ? { zh: "思路", en: "Approach", kind: "analysis" }
+          : { zh: "分析", en: "Analysis", kind: "analysis" };
+      return { meta, label: hint[1] };
+    })() ??
+    keyword(/^答案\s*[：:]/, { zh: "答案", en: "Answer", kind: "solution" }) ??
+    keyword(/^答(?=$|\s*[：:])/, { zh: "解答", en: "Solution", kind: "solution" })
+  );
 }
 
 /**
@@ -206,7 +308,13 @@ export function campusCardStarter(
   if (/^性质(?:\s*\d+(?:\.\d+)*)?(?:$|\s*[：:.。]$|\s*[（(])/.test(value)) {
     return { kind: "property", label: cleanCardLabel(value) };
   }
-  if (/^(?:例题|例)(?:\s*\d+(?:[.\-—]\d+)*)?(?:$|\s*[：:.．。]$|\s*[（(])/.test(value)) {
+  const exampleStarter =
+    /^(?:例题|课堂例题)(?:$|\s*[：:.．。]|\s*[（(])/.test(value) ||
+    /^例\s*[：:]\s*\S/.test(value) ||
+    // Title inside bold: `**例 2.1 质点与均匀杆的引力**`, `**例4.4 计算圆柱体的体积**`.
+    /^例\s*\d+(?:\.\d+)+\s+\S/.test(value) ||
+    /^例(?:\s*\d+(?:[.\-—]\d+)*)?(?:$|\s*[：:.．。]$|\s*[（(])/.test(value);
+  if (exampleStarter) {
     return { kind: "example", label: cleanCardLabel(value) };
   }
   return undefined;

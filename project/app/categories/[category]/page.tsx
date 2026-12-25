@@ -13,7 +13,7 @@ export default async function Page({
 }) {
   const { category } = await params;
   return (
-    <ProtectedContent catalog={getPackedPageCatalog({ category })}>
+    <ProtectedContent catalog={getPackedPageCatalog()}>
       <CategoryView category={category} />
     </ProtectedContent>
   );

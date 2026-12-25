@@ -43,6 +43,11 @@ export function resolveBookGroupId(
   return groups[0]?.id;
 }
 
+/** 书库分类页统一入口：新书库页面按 section 参数切换分类页签 */
+export function librarySectionHref(sectionSlug: string) {
+  return `/library/?section=${encodeURIComponent(sectionSlug)}`;
+}
+
 /** 切换页签时更新地址里的 group 参数，保留其余参数与锚点 */
 export function bookGroupUrl(currentHref: string, groupId: string) {
   const url = new URL(currentHref);
@@ -67,7 +72,7 @@ export function buildBreadcrumbs(
       {
         label: section.name,
         labelEn: taxonomyEnglish[section.slug]?.name,
-        href: `/categories/${section.slug}/`,
+        href: librarySectionHref(section.slug),
       },
     ];
   }

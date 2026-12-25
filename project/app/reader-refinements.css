@@ -63,13 +63,10 @@ html body button.ui-language-toggle {
   margin-block-end: 12px;
 }
 .chapter-rail-actions .reader-action { border-radius: 999px; font-size: .8rem; }
-.chapter-mobile-top { display: none; }
 html[data-toc="closed"] .chapter-rail-actions { display: none; }
-html[data-toc="closed"] .chapter-mobile-top { display: flex; justify-content: flex-end; margin-top: 24px; }
 
 @media (max-width: 1199px) {
   .chapter-rail-actions { display: none; }
-  .chapter-mobile-top { display: flex; justify-content: flex-end; margin-top: 24px; }
 }
 
 .reading-selection-tools { display: flex; align-items: flex-start; gap: 4px; }

@@ -46,16 +46,72 @@
   margin-left: .6em;
   font-variant-numeric: tabular-nums;
 }
-.tabs input {
-  flex: 1 1 260px;
-  max-width: 340px;
+.tabTools {
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex: 1 1 260px;
+  max-width: 384px;
+  min-width: 0;
+}
+.tabs .collapseAll {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  min-height: 0;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--muted);
+  background: transparent;
+}
+.tabs .collapseAll::after { content: none; }
+.tabs .collapseAll svg { width: 18px; height: 18px; }
+.tabs .collapseAll:not([aria-disabled="true"]):hover,
+.tabs .collapseAll:not([aria-disabled="true"]):focus-visible {
+  color: var(--ink);
+  background: var(--hover);
+}
+.tabs .collapseAll[aria-disabled="true"] {
+  opacity: .42;
+  cursor: default;
+}
+.tabs .collapseAll[aria-disabled="true"]:hover,
+.tabs .collapseAll[aria-disabled="true"]:focus-visible {
+  color: var(--muted);
+  background: transparent;
+}
+.tabs .collapseAll:focus-visible { border-radius: 50%; }
+.searchWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 340px;
+}
+.searchIcon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.searchWrap input {
+  flex: 1 1 auto;
+  width: 100%;
   min-width: 0;
   background: var(--surface);
   color: var(--ink);
   border-radius: 8px;
   border: 1px solid var(--rule);
-  padding: 9px 13px;
+  padding: 9px 13px 9px 34px;
   font: inherit;
   font-size: .9rem;
 }
@@ -272,7 +328,9 @@ button.star:hover, button.star:focus-visible, button.star:active { background: v
 }
 
 @media(max-width: 640px) {
-  .tabs input { flex-basis: 100%; max-width: none; order: -1; font-size: 16px; }
+  .tabTools { order: -1; flex: 1 1 100%; max-width: none; }
+  .searchWrap { max-width: none; }
+  .searchWrap input { font-size: 16px; }
   .group { margin: 26px 0 36px; }
   .volume { gap: 14px; }
   .cover { width: 78px; }
