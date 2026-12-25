@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-12-25",
+    "version": "1.18.0",
+    "features": [
+      {
+        "zh": "工科数学分析、线代与解几、基础物理、离散数学和 C++ 课程支持折叠证明与解答、收藏知识卡片。部分章节新增交互图和前置知识链接。",
+        "en": "In Mathematical Analysis, Linear Algebra and Analytic Geometry, Physics, Discrete Mathematics and C++, you can collapse proofs and solutions and save study cards. Selected chapters now include interactive figures and links to prerequisites."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-25",
     "version": "1.17.0",
     "features": [
       {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useState, type KeyboardEvent, type ReactNode } from "react";
+import { supportsStudyBlocks } from "@/lib/study-blocks";
 import type { Book, Chapter, ChapterGroup } from "@/content/types";
 import { bookGroupStorageKey, bookGroupUrl, resolveBookGroupId } from "@/lib/crumbs";
 import { ChapterList } from "./chapter-list";
@@ -77,7 +78,15 @@ export function ChapterGroupTabs({ book, groups, progress, summaries }: {
 
   return (
     <>
-      <div className="chapter-tabs" role="tablist" aria-label="课程目录 / Course contents">
+      <div className="chapter-tabs"
+        data-study-tabs={supportsStudyBlocks(book.slug) || undefined}
+        style={supportsStudyBlocks(book.slug) ? { gridTemplateColumns: `repeat(${groups.length}, minmax(0, 1fr))` } : undefined}
+        role="tablist" aria-label="课程目录 / Course contents">
+        {supportsStudyBlocks(book.slug) && (
+          <span aria-hidden="true" className="chapter-tabs__line" style={{
+            width: `${100 / groups.length}%`, transform: `translateX(${groups.indexOf(active) * 100}%)`,
+          }} />
+        )}
         {groups.map((group, index) => (
           <button
             type="button"

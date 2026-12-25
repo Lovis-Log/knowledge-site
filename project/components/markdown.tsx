@@ -14,6 +14,8 @@ import { dropHomeworkTopicComments } from "@/lib/homework-topic";
 import { enhanceInlineMath, escapeXmlText } from "@/lib/math-display";
 import { noteEmphasis } from "@/lib/note-emphasis";
 import { ZoomImage } from "./zoom-image";
+import { parseScene } from "@/lib/study-blocks";
+import { StudyScene } from "./study-scene";
 import { CodeBlock } from "./code-block";
 
 // Read highlighted HAST text, preserving indentation and trailing newlines.
@@ -171,6 +173,14 @@ function displayMath(node: ExtraProps["node"]) {
     : undefined;
 }
 
+function studyScene(node: ExtraProps["node"]) {
+  const child = node?.children[0];
+  const classes = child?.type === "element" && child.properties.className;
+  if (!Array.isArray(classes) || !classes.includes("language-interactive")) return;
+  const config = parseScene(codeText(node));
+  return config && <StudyScene {...config} />;
+}
+
 const components: Options["components"] = {
   code: inlineCode,
   strong: ({ node, children, ...props }) => {
@@ -196,7 +206,7 @@ const components: Options["components"] = {
       </blockquote>
     );
   },
-  pre: ({ node, children, ...props }) => displayMath(node) ?? <CodeBlock code={codeText(node)} {...props}>{children}</CodeBlock>,
+  pre: ({ node, children, ...props }) => studyScene(node) ?? displayMath(node) ?? <CodeBlock code={codeText(node)} {...props}>{children}</CodeBlock>,
   img: ({ node, src, alt, title }) => (
     <ZoomImage src={typeof src === "string" ? src : undefined} alt={alt} title={title}
       href={defaultUrlTransform(String(node?.properties["data-source"] ?? ""))} />

@@ -404,3 +404,78 @@ html:has(#main .route-loading .rocket-loader) .navigation-feedback__rocket { dis
   }
   .navigation-feedback__rocket { animation: none; }
 }
+
+.chapter-prereqs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-block: 14px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.chapter-prereqs a {
+  max-width: 100%;
+  padding: 6px 12px;
+  border-radius: 1.25rem;
+  border: 1px solid var(--rule);
+  color: var(--accent);
+  overflow-wrap: anywhere;
+  transition: background-color .16s ease;
+}
+.chapter-prereqs a:is(:hover, :focus-visible, :active) {
+  background: var(--accent-soft);
+}
+[data-study-scene] {
+  min-height: min(22rem, 70vw);
+  margin-block: 1.5em;
+  user-select: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-prereqs a { transition: none; }
+}
+
+/* Only the opted-in course directories and article language control use the gold rule. */
+.chapter-tabs[data-study-tabs] {
+  position: relative;
+  display: grid;
+  width: fit-content;
+  max-width: 100%;
+  gap: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.chapter-tabs[data-study-tabs] .chapter-tabs__button,
+.chapter-tabs[data-study-tabs] .chapter-tabs__button:hover {
+  border: 0;
+  background: transparent;
+  padding: 12px clamp(8px, 3vw, 22px);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.chapter-tabs__line {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--gold);
+  pointer-events: none;
+  transition: transform 220ms var(--ease);
+}
+[data-study-blocks] .segmented:has([data-lang]) {
+  background: transparent;
+  border-color: transparent;
+}
+[data-study-blocks] .segmented:has([data-lang]) .segmented__pill {
+  top: calc(var(--segmented-pill-h) - 2px);
+  height: 2px;
+  background: var(--gold);
+}
+html body [data-study-blocks] .segmented[data-pill] > .segmented__btn[data-lang][aria-pressed="true"] {
+  color: var(--accent);
+}
+[data-study-blocks] :is(.chapter-meta, .reading-toolbar, .chapter-rail-actions) {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-tabs__line { transition: none; }
+}

@@ -189,6 +189,10 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
       if (document.documentElement.dataset.readingView === "translation") setReadingView("notes");
       if (element.closest("[data-lang-block]")) setLanguage(view);
     }
+    // Open every enclosing solution before measuring the saved text range.
+    for (let fold = element.closest(".fold-proof"); fold; fold = fold.parentElement?.closest(".fold-proof") ?? null) {
+      if (fold.getAttribute("data-open") !== "true") fold.querySelector<HTMLElement>(".fold-proof-btn")?.click();
+    }
     if (mobile) close(false);
     requestAnimationFrame(() => {
       smartScroll(() => {

@@ -420,7 +420,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       const view = viewFor(event.target);
       if (!view) return;
       const hitElement = event.target;
-      if (hitElement.closest("a")) return;
+      if (hitElement.closest("a, [data-highlight-ignore]")) return;
       const annotations = annotationsRef.current;
       const notes = annotationIdsAt(hitAreas.current, article, event.clientX, event.clientY);
       if (notes.length && annotations.open(notes, null)) {
@@ -432,6 +432,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       for (const { mark, ranges, element, math } of ordered) {
         const { clientX, clientY } = event;
         const range = mathHighlightAt(math, hitElement, clientX, clientY) ?? ranges.find((part) =>
+          !part.startContainer.parentElement?.closest('.fold-proof[data-open="false"]') &&
           Array.from(part.getClientRects()).some((box) => box.width > 0 && box.height > 0 &&
             clientX >= box.left && clientX <= box.right && clientY >= box.top && clientY <= box.bottom));
         if (!range) continue;
@@ -560,10 +561,14 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
     });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang", "data-reading-view", "data-font-size"] });
     const content = new MutationObserver((changes) => {
-      if (changes.every((change) => change.type === "childList" &&
+      if (changes.every((change) => {
+        const owner = change.target instanceof Element ? change.target : change.target.parentElement;
+        if (owner?.closest("[data-highlight-ignore]")) return true;
+        return change.type === "childList" &&
         ((change.target instanceof Element && change.target.closest(".reading-annotation-marks")) ||
           [...change.addedNodes, ...change.removedNodes].every((node) =>
-            node instanceof Element && node.matches(".reading-math-highlight, .reading-annotation-marks"))))) return;
+            node instanceof Element && node.matches(".reading-math-highlight, .reading-annotation-marks, [data-highlight-ignore]")));
+      })) return;
       indexes.current = new WeakMap();
       annotationsRef.current.resetIndexes();
       clear();

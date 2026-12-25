@@ -146,7 +146,7 @@ function measure(article: HTMLElement, locations: readonly AnnotationLocation[])
     for (const range of ranges) {
       const node = range.startContainer;
       const element = node instanceof Element ? node : node.parentElement;
-      if (!element?.isConnected) continue;
+      if (!element?.isConnected || element.closest('.fold-proof[data-open="false"]')) continue;
 
       const formula = element.closest<HTMLElement>(".katex");
       // Numbered exercises often use $\displaystyle ...$ alongside the
@@ -303,6 +303,8 @@ export function ReadingAnnotationMarks({ root, locations, onOpen, hitAreas }: {
     update();
     const observer = new ResizeObserver(scheduleSettled);
     observer.observe(article);
+    const folds = new MutationObserver(schedule);
+    folds.observe(article, { subtree: true, attributes: true, attributeFilter: ["data-open"] });
     // Page scroll is handled by the browser. Only nested scrollports change
     // the position or clipping of a selection relative to this layer.
     article.addEventListener("scroll", schedule, { capture: true, passive: true });
@@ -316,6 +318,7 @@ export function ReadingAnnotationMarks({ root, locations, onOpen, hitAreas }: {
       cancelAnimationFrame(frame);
       window.clearTimeout(resizeTimer);
       observer.disconnect();
+      folds.disconnect();
       article.removeEventListener("scroll", schedule, true);
       article.removeEventListener("contentvisibilityautostatechange", onContentVisibility, true);
       article.removeEventListener("load", schedule, true);

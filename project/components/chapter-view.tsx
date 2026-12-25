@@ -1,4 +1,7 @@
 "use client";
+import Link from "next/link";
+import { supportsStudyBlocks } from "@/lib/study-blocks";
+import { CardFavorites } from "./card-favorites";
 import { UiText } from "@/components/ui-text";
 import { notFound } from "next/navigation";
 import { ChapterPager } from "@/components/chapter-pager";
@@ -63,6 +66,7 @@ export default function ChapterView({
   const grouped = Boolean(group);
   const heading = chapterHeading(chapter, book.groups);
   const campusReading = book.category === "campus-courses";
+  const campusInteractive = campusReading && supportsStudyBlocks(book.slug);
   const numberedParagraphs = book.slug === "english-news-reading";
   const grade = studyPeriodLabel(book);
 
@@ -88,6 +92,7 @@ export default function ChapterView({
   return (
     <div
       className="shell shell--reading"
+      data-study-blocks={campusInteractive || undefined}
       data-reading-preset={campusReading ? "campus-notes" : undefined}
     >
       <ReadingLayout
@@ -174,6 +179,14 @@ export default function ChapterView({
             </div>
           )}
           <SourceList sources={chapter.sources} />
+          {campusInteractive && !!chapter.prereqs?.length && (
+            <div className="chapter-prereqs">
+              <span><UiText zh="前置知识" en="Prerequisites" /></span>
+              {chapter.prereqs.map(({ target, label }) => (
+                <Link key={target} prefetch={false} href={`/books/${target}/`}>{label}</Link>
+              ))}
+            </div>
+          )}
           <div className="chapter-controls">
             <ReadingToolbar langs={langs} hasTranslation={hasTranslation} />
             <div className="chapter-personal-controls">
@@ -236,7 +249,7 @@ export default function ChapterView({
           <div data-reading-block="notes">
             {langs.map((lang) => (
               <div key={lang} className="prose lang-block" data-highlight-view={lang} {...langBlock(lang)}>
-                <Markdown markdown={chapter.versions[lang]!.body} lang={lang} numberedParagraphs={numberedParagraphs} />
+                <Markdown campusInteractive={campusInteractive} markdown={chapter.versions[lang]!.body} lang={lang} numberedParagraphs={numberedParagraphs} />
               </div>
             ))}
           </div>
@@ -251,6 +264,8 @@ export default function ChapterView({
             </div>
           )}
         </div>
+        {campusInteractive && <CardFavorites key={book.slug + "/" + chapter.slug + "/" + (account ?? "")}
+          book={book.slug} chapter={chapter.slug} />}
         <ReadingHighlights key={book.slug + "/" + chapter.slug + "/" + (account ?? "")} root={article}
           annotationSlot={annotationSlot} railAnnotationSlot={railAnnotationSlot} book={book.slug} chapter={chapter.slug}
           account={account} queue={queue} state={state} failed={failed}
