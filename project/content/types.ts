@@ -29,6 +29,7 @@ export interface Chapter {
   number: number;
   /** 目录与章节页展示的编号；缺省时用 number，作业等分组可独立编号 */
   displayNumber?: string;
+  prereqs?: { target: string; label: string }[];
   /** 所属分组 id，对应书籍 _book.md 的 groups；缺省时沿用单组目录 */
   group?: string;
   versions: Partial<Record<Lang, ChapterVersion>>;

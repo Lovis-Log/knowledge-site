@@ -1,3 +1,4 @@
+import { readPrereqs, supportsStudyBlocks } from "./study-blocks";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -347,6 +348,7 @@ function loadBook(bookDir: string, folder: string): Book | null {
     slug: string;
     number: number;
     displayNumber?: string;
+    prereqs?: Chapter["prereqs"];
     group?: string;
     updatedAt: string;
     publishedAt: string;
@@ -390,6 +392,12 @@ function loadBook(bookDir: string, folder: string): Book | null {
     }
 
     acc.number = Math.min(acc.number, number);
+    if (supportsStudyBlocks(String(bookMeta.slug)) && data.prereqs != null) {
+      const links = readPrereqs(data.prereqs, entry.name);
+      if (acc.prereqs && JSON.stringify(acc.prereqs) !== JSON.stringify(links))
+        throw new Error(`Conflicting prerequisites in ${entry.name}`);
+      acc.prereqs = links;
+    }
     if (!acc.displayNumber && data.displayNumber) acc.displayNumber = String(data.displayNumber);
     if (!acc.group && data.group) acc.group = String(data.group);
     if (updatedAt > acc.updatedAt) acc.updatedAt = updatedAt;
@@ -413,6 +421,7 @@ function loadBook(bookDir: string, folder: string): Book | null {
       slug: chapter.slug,
       number: chapter.number,
       displayNumber: chapter.displayNumber,
+      prereqs: chapter.prereqs,
       group: chapter.group,
       updatedAt: chapter.updatedAt,
       publishedAt:
@@ -485,6 +494,13 @@ export function loadBooks(): Book[] {
     }
   }
   visit(root);
+  const targets = new Set(books.flatMap(book => book.chapters.map(chapter => book.slug + "/" + chapter.slug)));
+  for (const book of books) for (const chapter of book.chapters) {
+    const source = book.slug + "/" + chapter.slug;
+    for (const { target } of chapter.prereqs ?? []) {
+      if (source === target || !targets.has(target)) throw new Error(`Invalid prerequisite: ${source} → ${target}`);
+    }
+  }
   return books;
 }
 

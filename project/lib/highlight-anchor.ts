@@ -33,7 +33,7 @@ export function indexHighlightText(
   function collect(parent: Element, math = false) {
     for (let node = parent.firstChild; node; node = node.nextSibling) {
       if (node instanceof Text) { nodes.push(node); continue; }
-      if (!(node instanceof Element) || node.matches("button, svg, .reader-sr-only, [hidden]")) continue;
+      if (!(node instanceof Element) || node.matches("button, svg, .reader-sr-only, [hidden], [data-highlight-ignore='true']")) continue;
       if (node.classList.contains("katex")) {
         if (mode === "formula" || mode === "annotation") nodes.push(node);
         else if (mode !== "legacy") {

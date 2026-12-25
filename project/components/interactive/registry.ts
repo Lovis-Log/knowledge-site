@@ -1,14 +1,15 @@
 "use client";
 
+import { lazy } from "react";
 import type { SceneDefinition } from "./types";
-import { EpsilonNCompareScene } from "./scenes/epsilon-n-compare";
-import { TaylorApproxScene } from "./scenes/taylor-approx";
-import { LinearTransformScene } from "./scenes/linear-transform";
-import { ShmPhasorScene } from "./scenes/shm-phasor";
-import { StandingWaveScene } from "./scenes/standing-wave";
-import { DijkstraStepScene } from "./scenes/dijkstra-step";
-import { RecursionStackScene } from "./scenes/recursion-stack";
-import { LinkedListInsertScene } from "./scenes/linked-list-insert";
+const EpsilonNCompareScene = lazy(() => import("./scenes/epsilon-n-compare").then(module => ({ default: module.EpsilonNCompareScene })));
+const TaylorApproxScene = lazy(() => import("./scenes/taylor-approx").then(module => ({ default: module.TaylorApproxScene })));
+const LinearTransformScene = lazy(() => import("./scenes/linear-transform").then(module => ({ default: module.LinearTransformScene })));
+const ShmPhasorScene = lazy(() => import("./scenes/shm-phasor").then(module => ({ default: module.ShmPhasorScene })));
+const StandingWaveScene = lazy(() => import("./scenes/standing-wave").then(module => ({ default: module.StandingWaveScene })));
+const DijkstraStepScene = lazy(() => import("./scenes/dijkstra-step").then(module => ({ default: module.DijkstraStepScene })));
+const RecursionStackScene = lazy(() => import("./scenes/recursion-stack").then(module => ({ default: module.RecursionStackScene })));
+const LinkedListInsertScene = lazy(() => import("./scenes/linked-list-insert").then(module => ({ default: module.LinkedListInsertScene })));
 
 const BUILTIN_SCENES: readonly SceneDefinition[] = [
   {
