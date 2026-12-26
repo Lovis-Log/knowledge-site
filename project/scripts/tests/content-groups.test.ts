@@ -13,12 +13,12 @@ test("campus course keeps explicit course and homework groups with independent n
     book.groups?.map((group) => group.heading),
     ["课程目录", "作业目录"],
   );
-  assert.equal(book.chapters.length, 43);
+  assert.equal(book.chapters.length, 45);
 
   const courses = book.chapters.filter((chapter) => chapter.group === "course");
   const homework = book.chapters.filter((chapter) => chapter.group === "homework");
   assert.equal(courses.length, 30);
-  assert.equal(homework.length, 13);
+  assert.equal(homework.length, 15);
   assert.equal(courses[0].slug, "00-course-introduction");
   assert.deepEqual(courses.slice(-5).map(({ slug }) => slug), [
     "25-fundamental-theorem-of-calculus", "26-improper-integrals", "27-geometric-applications", "28-physical-applications", "29-numerical-integration",
@@ -29,20 +29,23 @@ test("campus course keeps explicit course and homework groups with independent n
   assert.equal(chapterNumberLabel(courses[0]), "00");
   assert.deepEqual(
     homework.map((chapter) => chapterNumberLabel(chapter)),
-    ["01", "02", "03", "04", "05", "06", "07", "测验", "08", "测验 1", "阶段测试", "09", "10"],
+    ["01", "02", "03", "04", "05", "06", "07", "测验", "08", "测验 1", "阶段测试", "09", "10", "总习题二", "总习题四"],
   );
   // The file order stays stable in `number`, but homework never reads as chapter 24.
   assert.deepEqual(
     homework.map((chapter) => chapter.number),
-    [24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 35, 37, 42],
+    [24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 35, 37, 42, 43, 44],
   );
   assert.equal(homework[7].slug, "31-classroom-quiz");
   assert.equal(homework[8].slug, "32-homework-08");
   assert.equal(chapterHeading(homework[8], book.groups), "作业 08");
-  const homework10 = homework.at(-1)!;
+  assert.deepEqual(homework.slice(-2).map(({ slug }) => slug), [
+    "43-chapter-02-exercises", "44-chapter-04-exercises",
+  ]);
+  const homework10 = homework[12];
   assert.equal(homework10.slug, "42-homework-10");
   assert.equal(chapterHeading(homework10, book.groups), "作业 10");
-  const homework9 = homework.at(-2)!;
+  const homework9 = homework[11];
   assert.equal(homework9.slug, "37-homework-09");
   assert.equal(chapterHeading(homework9, book.groups), "作业 09");
   assert.equal(chapterHeading(homework[0], book.groups), "作业 01");
