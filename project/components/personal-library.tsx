@@ -29,16 +29,19 @@ function useCollapsible({
   defaultOpen,
   forceOpen,
   collapseSignal,
+  expandSignal,
   onOpenChange,
 }: {
   defaultOpen: boolean;
   forceOpen?: boolean;
   collapseSignal?: number;
+  expandSignal?: number;
   onOpenChange?: (open: boolean) => void;
 }) {
   const [open, setOpen] = useState(() => (forceOpen ? true : defaultOpen));
   const prevForceOpen = useRef(Boolean(forceOpen));
   const prevCollapse = useRef(collapseSignal);
+  const prevExpand = useRef(expandSignal);
   const onOpenChangeRef = useRef(onOpenChange);
   onOpenChangeRef.current = onOpenChange;
 
@@ -57,6 +60,13 @@ function useCollapsible({
       setOpen(false);
     }
   }, [collapseSignal]);
+
+  useEffect(() => {
+    if (expandSignal !== undefined && expandSignal !== prevExpand.current) {
+      prevExpand.current = expandSignal;
+      setOpen(true);
+    }
+  }, [expandSignal]);
 
   useEffect(() => {
     onOpenChangeRef.current?.(open);
@@ -85,6 +95,7 @@ export function LibraryGroup({
   defaultOpen = true,
   forceOpen,
   collapseSignal,
+  expandSignal,
   onOpenChange,
   children,
 }: {
@@ -93,10 +104,11 @@ export function LibraryGroup({
   defaultOpen?: boolean;
   forceOpen?: boolean;
   collapseSignal?: number;
+  expandSignal?: number;
   onOpenChange?: (open: boolean) => void;
   children: ReactNode;
 }) {
-  const [open, setOpen] = useCollapsible({ defaultOpen, forceOpen, collapseSignal, onOpenChange });
+  const [open, setOpen] = useCollapsible({ defaultOpen, forceOpen, collapseSignal, expandSignal, onOpenChange });
   return (
     <section className={styles.group}>
       <h2 className={styles.groupHeading}>
@@ -141,6 +153,7 @@ export function Fold({
   defaultOpen = true,
   forceOpen,
   collapseSignal,
+  expandSignal,
   onOpenChange,
 }: {
   heading: ReactNode;
@@ -149,9 +162,10 @@ export function Fold({
   defaultOpen?: boolean;
   forceOpen?: boolean;
   collapseSignal?: number;
+  expandSignal?: number;
   onOpenChange?: (open: boolean) => void;
 }) {
-  const [open, setOpen] = useCollapsible({ defaultOpen, forceOpen, collapseSignal, onOpenChange });
+  const [open, setOpen] = useCollapsible({ defaultOpen, forceOpen, collapseSignal, expandSignal, onOpenChange });
 
   return <div className={styles.fold} data-level={level}>
     <div role="heading" aria-level={level}>
@@ -211,6 +225,7 @@ export function VolumeFold({
   defaultOpen = false,
   forceOpen,
   collapseSignal,
+  expandSignal,
   onOpenChange,
   children,
 }: {
@@ -221,10 +236,11 @@ export function VolumeFold({
   defaultOpen?: boolean;
   forceOpen?: boolean;
   collapseSignal?: number;
+  expandSignal?: number;
   onOpenChange?: (open: boolean) => void;
   children: ReactNode;
 }) {
-  const [open, setOpen] = useCollapsible({ defaultOpen, forceOpen, collapseSignal, onOpenChange });
+  const [open, setOpen] = useCollapsible({ defaultOpen, forceOpen, collapseSignal, expandSignal, onOpenChange });
   const title = book ? <UiText {...bookTitle(book)} /> : slug;
 
   return (

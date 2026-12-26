@@ -4,8 +4,7 @@ import { getPackedPageCatalog } from "@/content/catalog";
 import { getAllBooks, getBook, getChapter } from "@/content";
 import { ProtectedContent } from "@/content/client";
 import ChapterView from "@/components/chapter-view";
-import { chapterNumberLabel } from "@/lib/chapter-label";
-import { buildChapterOutline } from "@/lib/toc";
+import { buildBookDirectory, buildChapterOutline } from "@/lib/toc";
 import { notFound } from "next/navigation";
 import "highlight.js/styles/github.css";
 import "@/app/campus-notes.css";
@@ -28,10 +27,7 @@ export default async function Page({
   const entry = getChapter(book, chapter);
   const volume = getBook(book);
   if (!entry || !volume) notFound();
-  const directory = volume.chapters.map(item => ({
-    slug: item.slug, number: chapterNumberLabel(item), group: item.group,
-    zh: item.versions.zh?.title, en: item.versions.en?.title,
-  }));
+  const directory = buildBookDirectory(volume);
   return (
     <ProtectedContent catalog={getPackedPageCatalog({ book, chapter })} recoverSessionInPage>
       <link rel="preload" as="fetch" crossOrigin="anonymous"

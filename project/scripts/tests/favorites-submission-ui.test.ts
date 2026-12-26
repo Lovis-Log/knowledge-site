@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
 import { test } from "node:test";
 import { act, createElement, type ReactNode } from "react";
-import { createRoot } from "react-dom/client";
 import { Window } from "happy-dom";
 
 const hooks = registerHooks({
@@ -39,10 +38,12 @@ const hooks = registerHooks({
     return next(url, context);
   },
 });
-const [{ FavoritesView }, { Submissions }, { SubmissionDialog }] = await Promise.all([
+const [{ FavoritesView }, { AnnotationsView }, { Submissions }, { SubmissionDialog }, { MobileContents }] = await Promise.all([
   import("../../components/favorites"),
+  import("../../components/annotations"),
   import("../../components/submissions"),
   import("../../components/submission-dialog"),
+  import("../../components/mobile-contents"),
 ]);
 hooks.deregister();
 
@@ -66,6 +67,7 @@ async function withDom(
   for (const [key, value] of Object.entries(globals)) Object.defineProperty(globalThis, key, { configurable: true, value });
   const container = window.document.createElement("main");
   window.document.body.append(container);
+  const { createRoot } = await import("react-dom/client");
   const root = createRoot(container as unknown as HTMLElement);
   const flush = async () => {
     await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
@@ -82,7 +84,7 @@ async function withDom(
   }
 }
 
-test("favorites collapse-all icon collapses groups, restores them, and keeps category filters working", async () => {
+test("favorites collapse/expand-all icon toggles groups in both directions and keeps category filters working", async () => {
   const fetchMock = (async (input: RequestInfo | URL) => {
     const url = String(input);
     if (url === "/api/favorites") {
@@ -102,25 +104,30 @@ test("favorites collapse-all icon collapses groups, restores them, and keeps cat
       await flush();
       const { document } = window;
 
-      const collapse = document.querySelector('button[aria-label="Collapse all"]') as unknown as HTMLButtonElement;
-      assert.ok(collapse, "collapse-all button should exist");
-      assert.equal(collapse.getAttribute("data-ui-aria-zh"), "全部收起");
-      assert.equal(collapse.textContent?.trim(), "", "collapse-all should be icon-only");
-      assert.equal(collapse.querySelector("svg")?.getAttribute("aria-hidden"), "true");
-      assert.equal(collapse.getAttribute("aria-disabled"), "false");
+      const toggleAll = () =>
+        document.querySelector('button[aria-label="Collapse all"], button[aria-label="Expand all"]') as unknown as HTMLButtonElement;
+      assert.ok(toggleAll(), "toggle-all button should exist");
+      assert.equal(toggleAll().getAttribute("aria-label"), "Collapse all");
+      assert.equal(toggleAll().getAttribute("data-ui-aria-zh"), "全部收起");
+      assert.equal(toggleAll().textContent?.trim(), "", "toggle-all should be icon-only");
+      assert.equal(toggleAll().querySelector("svg")?.getAttribute("aria-hidden"), "true");
+      assert.equal(toggleAll().getAttribute("aria-disabled"), "false");
 
       const group = document.querySelector('button[aria-expanded]') as unknown as HTMLButtonElement;
       assert.equal(group.getAttribute("aria-expanded"), "true");
 
-      await act(async () => { collapse.click(); });
+      await act(async () => { toggleAll().click(); });
       await flush();
       assert.equal(group.getAttribute("aria-expanded"), "false");
-      assert.equal(collapse.getAttribute("aria-disabled"), "true");
+      assert.equal(toggleAll().getAttribute("aria-label"), "Expand all");
+      assert.equal(toggleAll().getAttribute("data-ui-aria-zh"), "全部展开");
+      assert.equal(toggleAll().getAttribute("aria-disabled"), "false");
 
-      await act(async () => { group.click(); });
+      await act(async () => { toggleAll().click(); });
       await flush();
       assert.equal(group.getAttribute("aria-expanded"), "true");
-      assert.equal(collapse.getAttribute("aria-disabled"), "false");
+      assert.equal(toggleAll().getAttribute("aria-label"), "Collapse all");
+      assert.equal(toggleAll().getAttribute("aria-disabled"), "false");
 
       const filters = [...document.querySelectorAll('button[aria-pressed]')] as unknown as HTMLButtonElement[];
       const books = filters.find((button) => button.textContent?.includes("书籍"))!;
@@ -129,10 +136,7 @@ test("favorites collapse-all icon collapses groups, restores them, and keeps cat
       await flush();
       assert.equal(books.getAttribute("aria-pressed"), "true");
       assert.equal(document.querySelector('button[aria-expanded]')?.getAttribute("aria-expanded"), "true");
-      assert.equal(
-        document.querySelector('button[aria-label="Collapse all"]')?.getAttribute("aria-disabled"),
-        "false",
-      );
+      assert.equal(toggleAll().getAttribute("aria-disabled"), "false");
       assert.ok(document.body.textContent?.includes("unknown-book"));
 
       const articles = [...document.querySelectorAll('button[aria-pressed]')]
@@ -140,23 +144,168 @@ test("favorites collapse-all icon collapses groups, restores them, and keeps cat
       await act(async () => { articles.click(); });
       await flush();
       assert.ok(document.body.textContent?.includes("暂无收藏"));
-      assert.equal(
-        document.querySelector('button[aria-label="Collapse all"]')?.getAttribute("aria-disabled"),
-        "true",
-      );
+      assert.equal(toggleAll().getAttribute("aria-disabled"), "true");
 
       const all = filters.find((button) => button.textContent?.includes("全部"))!;
       await act(async () => { all.click(); });
       await flush();
       assert.equal(document.querySelector('button[aria-expanded]')?.getAttribute("aria-expanded"), "true");
-      assert.equal(
-        document.querySelector('button[aria-label="Collapse all"]')?.getAttribute("aria-disabled"),
-        "false",
-      );
+      assert.equal(toggleAll().getAttribute("aria-disabled"), "false");
     });
   } finally {
     globalThis.fetch = previousFetch;
   }
+});
+
+test("annotations expand/collapse-all opens categories, books and articles, then collapses books and articles while keeping categories open", async () => {
+  const fetchMock = (async (input: RequestInfo | URL) => {
+    const url = String(input);
+    if (url.startsWith("/api/reading-annotations/all")) {
+      return json({
+        account: "u1",
+        next: null,
+        items: [{
+          id: "n1",
+          book: "unknown-book",
+          chapter: "01-intro",
+          title: "关键结论",
+          excerpt: "原文摘录",
+          markdown: "我的笔记",
+          revision: 1,
+          updatedAt: 1766700000000,
+          start: 0,
+          article: { zh: "第一章", en: "Chapter 1" },
+          href: "/books/unknown-book/01-intro/",
+        }],
+      });
+    }
+    throw new Error(`unexpected request ${url}`);
+  }) as typeof fetch;
+  const previousFetch = globalThis.fetch;
+  globalThis.fetch = fetchMock;
+  try {
+    await withDom(async (window, render, flush) => {
+      await render(createElement(AnnotationsView, { shelves: [] }));
+      await flush();
+      const { document } = window;
+
+      const toggleAll = () =>
+        document.querySelector('button[aria-label="Collapse all"], button[aria-label="Expand all"]') as unknown as HTMLButtonElement;
+      const expandedButtons = () =>
+        [...document.querySelectorAll('button[aria-expanded]')] as unknown as HTMLButtonElement[];
+
+      // Default: category open, book & article closed -> button offers Expand all.
+      assert.equal(toggleAll().getAttribute("aria-label"), "Expand all");
+      assert.equal(toggleAll().getAttribute("data-ui-aria-zh"), "全部展开");
+      assert.equal(toggleAll().getAttribute("aria-disabled"), "false");
+      assert.deepEqual(expandedButtons().map((btn) => btn.getAttribute("aria-expanded")), ["true", "false", "false"]);
+
+      // Manually collapse category first, then click Expand all -> category, book & article all open.
+      await act(async () => { expandedButtons()[0].click(); });
+      await flush();
+      assert.equal(expandedButtons()[0].getAttribute("aria-expanded"), "false");
+
+      await act(async () => { toggleAll().click(); });
+      await flush();
+      assert.deepEqual(expandedButtons().map((btn) => btn.getAttribute("aria-expanded")), ["true", "true", "true"]);
+      assert.equal(toggleAll().getAttribute("aria-label"), "Collapse all");
+      assert.equal(toggleAll().getAttribute("data-ui-aria-zh"), "全部收起");
+
+      // Click Collapse all -> books & articles collapse, category remains open.
+      await act(async () => { toggleAll().click(); });
+      await flush();
+      assert.deepEqual(expandedButtons().map((btn) => btn.getAttribute("aria-expanded")), ["true", "false", "false"]);
+      assert.equal(toggleAll().getAttribute("aria-label"), "Expand all");
+    });
+  } finally {
+    globalThis.fetch = previousFetch;
+  }
+});
+
+test("mobile directory defaults to expanding only the current chapter and allows expanding other chapters and searching all sections", async () => {
+  const book = {
+    slug: "test-book",
+    title: "测试书",
+    displayTitle: { zh: "测试书", en: "Test Book" },
+    description: "",
+    category: "campus-courses",
+    updatedAt: "2026-12-26",
+    chapters: [],
+  } as any;
+  const directory = [
+    {
+      slug: "01-limits",
+      number: "01",
+      zh: "极限与连续",
+      en: "Limits",
+      sections: { zh: [{ id: "zh-eps", text: "ε-δ 定义", depth: 2 as const }] },
+    },
+    {
+      slug: "02-derivatives",
+      number: "02",
+      zh: "导数与微分",
+      en: "Derivatives",
+      sections: { zh: [{ id: "zh-chain", text: "链式法则", depth: 2 as const }] },
+    },
+  ];
+  const outline = {
+    langs: ["zh" as const],
+    bilingual: false,
+    hasTranslation: false,
+    tocs: [{ lang: "zh" as const, items: [{ id: "zh-chain", text: "链式法则", html: "链式法则", depth: 2 as const }] }],
+    translationToc: [],
+  };
+  await withDom(async (window, render, flush) => {
+    const media = () => Object.assign(new window.EventTarget(), {
+      matches: true,
+      addEventListener() {},
+      removeEventListener() {},
+    });
+    Object.defineProperty(globalThis, "matchMedia", { configurable: true, value: media });
+    const dialogProto = window.HTMLDialogElement.prototype as unknown as {
+      showModal?: () => void;
+      close?: () => void;
+    };
+    if (!dialogProto.showModal) dialogProto.showModal = function showModal() { (this as unknown as HTMLElement).setAttribute("open", ""); };
+    if (!dialogProto.close) dialogProto.close = function close() { (this as unknown as HTMLElement).removeAttribute("open"); };
+    try {
+      await render(createElement(MobileContents, { book, chapter: "02-derivatives", directory, outline }));
+      await flush();
+      const trigger = window.document.querySelector(".mobile-directory-trigger") as unknown as HTMLButtonElement;
+      await act(async () => { trigger.click(); });
+      await flush();
+
+      const toggles = [...window.document.querySelectorAll(".mobile-directory-toggle")] as unknown as HTMLButtonElement[];
+      assert.equal(toggles.length, 2);
+      assert.equal(toggles[0].getAttribute("aria-expanded"), "false");
+      assert.equal(toggles[1].getAttribute("aria-expanded"), "true");
+
+      // Expanding chapter 01 reveals its subsection link pointing directly to chapter#id.
+      await act(async () => { toggles[0].click(); });
+      await flush();
+      assert.equal(toggles[0].getAttribute("aria-expanded"), "true");
+      const crossLink = window.document.querySelector('a[href="/books/test-book/01-limits/#zh-eps"]');
+      assert.ok(crossLink, "other chapter subsection link should include chapter path and anchor");
+
+      // Collapsing chapter 01 hides it again.
+      await act(async () => { toggles[0].click(); });
+      await flush();
+      assert.equal(toggles[0].getAttribute("aria-expanded"), "false");
+
+      // Searching for a section in another chapter auto-expands that chapter.
+      const search = window.document.querySelector('input[type="search"]') as unknown as HTMLInputElement;
+      await act(async () => {
+        Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")!.set!.call(search, "ε-δ");
+        search.dispatchEvent(new window.Event("input", { bubbles: true }) as unknown as Event);
+      });
+      await flush();
+      const matchedToggle = window.document.querySelector(".mobile-directory-toggle") as unknown as HTMLButtonElement;
+      assert.equal(matchedToggle.getAttribute("aria-expanded"), "true");
+      assert.ok(window.document.querySelector('a[href="/books/test-book/01-limits/#zh-eps"]'));
+    } finally {
+      Reflect.deleteProperty(globalThis, "matchMedia");
+    }
+  });
 });
 
 test("member submissions start collapsed with a smooth disclosure, while admin lists stay open", async () => {

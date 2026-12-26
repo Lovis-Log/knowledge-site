@@ -82,6 +82,17 @@ html[data-font-size="lg"] .prose {
   --body-size: 19px;
 }
 
+@media screen and (max-width: 767px) {
+  html .prose,
+  html[data-font-size] .prose {
+    --body-size: 16px;
+  }
+
+  .font-size-toggle {
+    display: none;
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -1737,33 +1748,48 @@ html[data-theme="dark"] .book-cover--loading {
   vertical-align: middle;
 }
 
+.chapter-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 14px;
+  max-width: 100%;
+  font: 500 .8125rem/1.5 var(--sans);
+  color: var(--muted);
+}
 .chapter-header :is(.chapter-meta, .chapter-tags) {
   display: inline-flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
-  margin: 14px 12px 0 0;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0;
   max-width: 100%;
-  font: 500 .8125rem/1.65 var(--sans);
-  color: var(--muted);
+  font: inherit;
+  color: inherit;
 }
-.chapter-header .chapter-meta .badge { margin-left: 0; }
-.chapter-header .chapter-tags { margin-inline-end: 0; }
+.chapter-header .chapter-meta > span,
+.chapter-tags .tag {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.chapter-header .chapter-meta .badge {
+  margin-left: 0;
+  line-height: 1.25;
+}
 .chapter-meta + .chapter-tags::before {
   content: "";
-  align-self: center;
+  flex: none;
   width: 3px;
   height: 3px;
   border-radius: 50%;
   background: var(--faint);
 }
-.chapter-tags .tag {
-  display: inline-flex;
-  align-items: center;
-  overflow-wrap: anywhere;
-}
 .chapter-tags .tag + .tag::before {
   content: "";
+  flex: none;
   width: 3px;
   height: 3px;
   border-radius: 50%;

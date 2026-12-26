@@ -6,7 +6,8 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { dropHomeworkTopicComments, parseHomeworkTopic } from "./homework-topic";
-import type { Chapter } from "@/content/types";
+import type { Book, Chapter, Lang } from "@/content/types";
+import { chapterNumberLabel } from "./chapter-label";
 import { availableLangs } from "./language";
 
 const headingParser = unified().use(remarkParse).use(remarkGfm).use(remarkMath)
@@ -18,6 +19,22 @@ export interface TocItem {
   text: string;
   html: string;
   depth: 2 | 3;
+}
+
+export interface DirectorySection {
+  id: string;
+  text: string;
+  html?: string;
+  depth: 2 | 3;
+}
+
+export interface DirectoryItem {
+  slug: string;
+  number: string;
+  group?: string;
+  zh?: string;
+  en?: string;
+  sections?: Partial<Record<Lang, DirectorySection[]>>;
 }
 
 interface ScannedTocItem extends TocItem {
@@ -181,6 +198,13 @@ function plainInline(raw: string): string {
   return raw.replace(INLINE_MATH_STRIP, "$1");
 }
 
+function compactMathHtml(html: string): string | undefined {
+  if (!html.includes("katex")) return undefined;
+  // Strip MathML from cross-chapter directory entries to keep page HTML compact
+  // while preserving visual KaTeX rendering; plain text stays in `text`.
+  return html.replace(/<span class="katex-mathml">[\s\S]*?<\/span>/g, "");
+}
+
 /**
  * 从 Markdown 中提取 h2 / h3，并按 rehype-slug 的规则生成 id。
  * 双语章节在 id 前加语言前缀，避免两版正文出现重复锚点。
@@ -208,4 +232,34 @@ export function buildChapterOutline(book: string, chapter: Chapter) {
     tocs: langs.map((lang) => ({ lang, items: toc(chapter.versions[lang]!.body, lang) })),
     translationToc: translation ? toc(translation.body, "en") : [],
   };
+}
+
+const bookDirectoryCache = new WeakMap<Book, DirectoryItem[]>();
+
+export function buildBookDirectory(book: Book): DirectoryItem[] {
+  const cached = bookDirectoryCache.get(book);
+  if (cached) return cached;
+  const entries: DirectoryItem[] = book.chapters.map((chapter) => {
+    const outline = buildChapterOutline(book.slug, chapter);
+    const sections: Partial<Record<Lang, DirectorySection[]>> = {};
+    for (const { lang, items } of outline.tocs) {
+      if (!items.length) continue;
+      sections[lang] = items.map((item) => {
+        const html = compactMathHtml(item.html);
+        return html
+          ? { id: item.id, text: item.text, html, depth: item.depth }
+          : { id: item.id, text: item.text, depth: item.depth };
+      });
+    }
+    return {
+      slug: chapter.slug,
+      number: chapterNumberLabel(chapter),
+      group: chapter.group,
+      zh: chapter.versions.zh?.title,
+      en: chapter.versions.en?.title,
+      sections: Object.keys(sections).length ? sections : undefined,
+    };
+  });
+  bookDirectoryCache.set(book, entries);
+  return entries;
 }

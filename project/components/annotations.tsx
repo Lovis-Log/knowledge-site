@@ -64,6 +64,7 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
   const [confirming, confirm] = useState("");
   const [busy, setBusy] = useState(false);
   const [collapseSignal, setCollapseSignal] = useState(0);
+  const [expandSignal, setExpandSignal] = useState(0);
   const [openKeys, setOpenKeys] = useState<Set<string>>(() => new Set());
   const opener = useRef<HTMLButtonElement>(null);
   const reportOpen = useCallback((key: string, open: boolean) => {
@@ -193,6 +194,8 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
 
   const titles = new Map(shelves.flatMap(s => s.books.map(b => [b.slug, <UiText key={b.slug} {...bookTitle(b)} />] as const)));
   const searching = query.trim().length > 0;
+  const groups = recent ? [] : groupLibrary(shelves, visible);
+  const hasGroups = groups.length > 0;
   const hasOpen = openKeys.size > 0;
   return <div className={`shell reader-interactions ${styles.page}`}>
     <PageHeading kind="annotations" zh="我的批注" en="My annotations" />
@@ -209,12 +212,16 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
               type="button"
               className={styles.collapseAll}
               data-flat-control=""
-              aria-disabled={!hasOpen}
-              {...uiLabel("全部收起", "Collapse all")}
-              onClick={() => { if (hasOpen) setCollapseSignal(value => value + 1); }}
+              aria-disabled={!hasGroups}
+              {...uiLabel(hasOpen ? "全部收起" : "全部展开", hasOpen ? "Collapse all" : "Expand all")}
+              onClick={() => {
+                if (!hasGroups) return;
+                if (hasOpen) setCollapseSignal(value => value + 1);
+                else setExpandSignal(value => value + 1);
+              }}
             >
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="m7 5 5 5 5-5M7 19l5-5 5 5" />
+                <path d={hasOpen ? "m7 5 5 5 5-5M7 19l5-5 5 5" : "m7 9 5-5 5 5M7 15l5 5 5-5"} />
               </svg>
             </button>
           )}
@@ -237,9 +244,9 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
         {!visible.length && <p className={styles.empty}>{query.trim()
           ? <UiText zh="没有匹配的批注" en="No matching annotations" />
           : <UiText zh="还没有批注。选中正文即可添加。" en="Select text in an article to add your first annotation." />}</p>}
-        {recent ? visible.map(note) : groupLibrary(shelves, visible).map(({ slug, label, books }, groupIndex) => {
+        {recent ? visible.map(note) : groups.map(({ slug, label, books }, groupIndex) => {
           const groupCount = [...books.values()].reduce((sum, entry) => sum + entry.items.length, 0);
-          return <LibraryGroup key={slug} label={label} count={groupCount} defaultOpen={true} forceOpen={searching}>
+          return <LibraryGroup key={slug} label={label} count={groupCount} defaultOpen={true} forceOpen={searching} expandSignal={expandSignal}>
             {[...books].map(([key, { book, items }], bookIndex) => {
               const chapterGroups = articles(items);
               const chapterCount = chapterGroups.length;
@@ -251,6 +258,7 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
                 defaultOpen={false}
                 forceOpen={searching}
                 collapseSignal={collapseSignal}
+                expandSignal={expandSignal}
                 onOpenChange={open => reportOpen(`book:${key}`, open)}
                 meta={
                   <UiText
@@ -264,6 +272,7 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
                     defaultOpen={false}
                     forceOpen={searching}
                     collapseSignal={collapseSignal}
+                    expandSignal={expandSignal}
                     onOpenChange={open => reportOpen(`chapter:${key}/${chapter}`, open)}
                     heading={<>
                       {notes[0].article ? <UiText {...notes[0].article} /> : chapter}<small>{notes.length}</small>

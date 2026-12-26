@@ -234,8 +234,8 @@
 .staticStory .storyStep { gap: 5vw; padding-block: 50px; }
 .staticStory .storyScreen { padding: 12px; }
 
-.reveal { transition: opacity var(--dur-enter) var(--ease), transform var(--dur-enter) var(--ease); }
-.reveal[data-landing-reveal="pending"] { opacity: 0; transform: translateY(10px); transition: none; }
+.reveal { transition: opacity .85s cubic-bezier(.2, .7, .2, 1), transform .95s cubic-bezier(.2, .7, .2, 1), filter .85s; }
+.reveal[data-landing-reveal="pending"] { opacity: 0; transform: translateY(36px); filter: blur(3px); transition: none; }
 .reveal[data-landing-reveal="visible"] { opacity: 1; transform: none; filter: none; }
 .reflection { overflow: visible; }
 .reflectionInner { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 7%; min-height: 570px; padding-block: 95px; }
@@ -326,9 +326,9 @@
 .heroMobileLayer img { transform: rotate(5deg); }
 .heroResumeLayer img { transform: rotate(2deg); }
 @media (prefers-reduced-motion: no-preference) {
-  .landing[data-intro="ready"][data-motion="on"] [data-landing-entry] { animation: opening-arrive var(--dur-enter) var(--ease) backwards; }
+  .landing[data-intro="ready"][data-motion="on"] [data-landing-entry] { animation: opening-arrive .56s cubic-bezier(.2, .7, .2, 1) both; }
 }
-@keyframes opening-arrive { from { opacity: .68; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes opening-arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @media (hover: hover) and (pointer: fine) {
   .sectionNav a { transition: color var(--dur-fast) var(--ease); }
 }
@@ -439,14 +439,14 @@
   background: #ece3d3;
   clip-path: inset(0 0 0 0);
   transition:
-    clip-path var(--dur-enter) var(--ease),
-    translate var(--dur-enter) var(--ease),
-    transform var(--dur-base) var(--ease),
+    clip-path .78s cubic-bezier(.2, .7, .2, 1),
+    translate .78s cubic-bezier(.2, .7, .2, 1),
+    transform .6s cubic-bezier(.2, .7, .2, 1),
     box-shadow .45s,
     background .45s;
 }
-.volumes > .collectionCard:nth-child(2) .collectionWell { background: #e5eae2; transition-delay: 36ms, 36ms, 0s, 0s, 0s; }
-.volumes > .collectionCard:nth-child(3) .collectionWell { background: #e5e9ed; transition-delay: 72ms, 72ms, 0s, 0s, 0s; }
+.volumes > .collectionCard:nth-child(2) .collectionWell { background: #e5eae2; transition-delay: 70ms, 70ms, 0s, 0s, 0s; }
+.volumes > .collectionCard:nth-child(3) .collectionWell { background: #e5e9ed; transition-delay: 140ms, 140ms, 0s, 0s, 0s; }
 /* Applying the closed state must not animate: browsers do not start
    transitions on off-screen elements, so a transition here would replay as a
    reverse wipe when the card first enters the viewport. Snap closed instead,
@@ -466,7 +466,7 @@
   aspect-ratio: 3 / 4;
   transform-style: preserve-3d;
   transform: perspective(950px) rotateY(-17deg) rotateX(4deg);
-  transition: transform var(--dur-base) var(--ease);
+  transition: transform .42s cubic-bezier(.2, .7, .2, 1);
   border-radius: 3px 7px 7px 3px;
   box-shadow: 5px 19px 22px -10px #14100c66;
 }
@@ -525,16 +525,16 @@
 .lineReveal {
   opacity: 1;
   translate: 0 0;
-  transition: opacity var(--dur-enter) var(--ease), translate var(--dur-enter) var(--ease);
+  transition: opacity .65s ease, translate .8s cubic-bezier(.2, .7, .2, 1);
 }
-.lineReveal[data-landing-reveal="pending"] { opacity: 0; translate: 0 12px; }
+.lineReveal[data-landing-reveal="pending"] { opacity: 0; translate: 0 12px; transition: none; }
 .lineReveal[data-landing-reveal="visible"] { opacity: 1; translate: 0 0; }
 .titleLine { display: block; }
-.fadePart { opacity: 1; transition: opacity var(--dur-enter) var(--ease); }
-.fadePart[data-landing-reveal="pending"] { opacity: 0; }
+.fadePart { opacity: 1; transition: opacity .65s ease; }
+.fadePart[data-landing-reveal="pending"] { opacity: 0; transition: none; }
 .fadePart[data-landing-reveal="visible"] { opacity: 1; }
-.handwrittenReveal { transition: opacity var(--dur-enter) var(--ease), translate var(--dur-enter) var(--ease); }
-.handwrittenReveal[data-landing-reveal="pending"] { opacity: 0; translate: 0 12px; }
+.handwrittenReveal { transition: opacity .65s ease, translate .8s cubic-bezier(.2, .7, .2, 1); }
+.handwrittenReveal[data-landing-reveal="pending"] { opacity: 0; translate: 0 12px; transition: none; }
 .handwrittenReveal[data-landing-reveal="visible"] { opacity: 1; translate: 0 0; }
 
 @media (prefers-reduced-motion: reduce) {

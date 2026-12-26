@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-12-26",
+    "version": "1.22.3",
+    "features": [
+      {
+        "zh": "恢复首页阅读功能与书架一角等区块的顺滑舒展入场过渡；手机阅读页固定为清晰舒适的小号字号并简化顶栏，同时修复文章首部元信息行对齐。",
+        "en": "Restored the smooth editorial entrance motion on the homepage, locked mobile reading to the compact text size with a cleaner header, and aligned the article metadata row."
+      },
+      {
+        "zh": "手机目录升级为全书可折叠结构，可随时展开任意章节查看并直达各小节，全书搜索自动展开命中章节；「我的收藏」与「我的批注」顶部一键按钮现支持在全部收起与全部展开之间切换。",
+        "en": "Upgraded the mobile directory into a collapsible full-book outline to browse and jump to sections across any chapter with auto-expanding search, and made the top toggle in My favorites and My annotations both collapse and expand all."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-26",
     "version": "1.22.2",
     "features": [
       {

@@ -53,20 +53,9 @@ const READING_VIEW_OPTIONS: SegmentedOption<ReadingView>[] = [
   { value: "translation", label: <UiText zh="原文翻译" />, attrs: { "data-view": "translation" } },
 ];
 
-const COMPACT_FONT_EN: Record<FontSize, string> = {
-  sm: "S",
-  md: "M",
-  lg: "L",
-};
-
 const FONT_OPTIONS: SegmentedOption<FontSize>[] = FONT_SIZES.map((item) => ({
   value: item.value,
-  label: (
-    <>
-      <span className="segmented__full"><UiText zh={item.label} /></span>
-      <span className="segmented__compact" aria-hidden="true">{COMPACT_FONT_EN[item.value]}</span>
-    </>
-  ),
+  label: <UiText zh={item.label} />,
   attrs: { "data-size": item.value, ...uiLabel(item.label) },
 }));
 
@@ -86,7 +75,7 @@ export function ReadingToolbar({ langs, hasTranslation = false }: { langs: Lang[
   return (
     <div className="reading-toolbar">
       {hasTranslation ? (
-        <div className="control-group" role="group" {...uiLabel("阅读视图")}>
+        <div className="control-group reading-view-toggle" role="group" {...uiLabel("阅读视图")}>
           <span className="control-label"><UiText zh="阅读" /></span>
           <Segmented
             preference="readingView"
@@ -96,7 +85,7 @@ export function ReadingToolbar({ langs, hasTranslation = false }: { langs: Lang[
           />
         </div>
       ) : <LanguageToggle langs={langs} />}
-      <div className="control-group" role="group" {...uiLabel("正文字号")}>
+      <div className="control-group font-size-toggle" role="group" {...uiLabel("正文字号")}>
         <span className="control-label"><UiText zh="字号" /></span>
         <Segmented
           preference="fontSize"

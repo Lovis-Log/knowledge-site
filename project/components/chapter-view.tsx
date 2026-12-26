@@ -156,44 +156,48 @@ export default function ChapterView({
               </div>
             );
           })}
-          {(chapter.publishedAt || bilingual || grade || book.studyPeriod) && (
-            <div className="chapter-meta">
-              {grade ? (
-                <span>
-                  <UiText zh={grade.zh} en={grade.en} />
-                </span>
-              ) : book.studyPeriod ? (
-                <span>
-                  <UiText zh={book.studyPeriod} en={book.studyPeriod} />
-                </span>
-              ) : (
-                chapter.publishedAt && (
-                  <span>
-                    <UiText
-                      zh={`首发于 ${formatDate(chapter.publishedAt)}`}
-                      en={`Published ${formatDate(chapter.publishedAt)}`}
-                    />
-                  </span>
-                )
+          {(chapter.publishedAt || bilingual || grade || book.studyPeriod || chapter.contentType || chapter.tags?.length) && (
+            <div className="chapter-meta-row">
+              {(chapter.publishedAt || bilingual || grade || book.studyPeriod) && (
+                <div className="chapter-meta">
+                  {grade ? (
+                    <span>
+                      <UiText zh={grade.zh} en={grade.en} />
+                    </span>
+                  ) : book.studyPeriod ? (
+                    <span>
+                      <UiText zh={book.studyPeriod} en={book.studyPeriod} />
+                    </span>
+                  ) : (
+                    chapter.publishedAt && (
+                      <span>
+                        <UiText
+                          zh={`首发于 ${formatDate(chapter.publishedAt)}`}
+                          en={`Published ${formatDate(chapter.publishedAt)}`}
+                        />
+                      </span>
+                    )
+                  )}
+                  {bilingual && <span className="badge">中 / EN</span>}
+                </div>
               )}
-              {bilingual && <span className="badge">中 / EN</span>}
-            </div>
-          )}
-          {(chapter.contentType || chapter.tags?.length) && (
-            <div className="chapter-tags">
-              {chapter.contentType && (
-                <span className="tag tag--type">
-                  <UiText zh={contentTypeLabel(chapter.contentType)} />
-                </span>
+              {(chapter.contentType || chapter.tags?.length) && (
+                <div className="chapter-tags">
+                  {chapter.contentType && (
+                    <span className="tag tag--type">
+                      <UiText zh={contentTypeLabel(chapter.contentType)} />
+                    </span>
+                  )}
+                  {chapter.tags?.map((tag) => {
+                    const label = tagLabel(tag);
+                    return (
+                      <span key={tag} className="tag">
+                        <UiText zh={label.zh} en={label.en} />
+                      </span>
+                    );
+                  })}
+                </div>
               )}
-              {chapter.tags?.map((tag) => {
-                const label = tagLabel(tag);
-                return (
-                  <span key={tag} className="tag">
-                    <UiText zh={label.zh} en={label.en} />
-                  </span>
-                );
-              })}
             </div>
           )}
           <SourceList sources={chapter.sources} />

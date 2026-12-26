@@ -156,6 +156,7 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
   const [busy, setBusy] = useState("");
   const [attempt, retry] = useState(0);
   const [collapseSignal, setCollapseSignal] = useState(0);
+  const [expandSignal, setExpandSignal] = useState(0);
   const [openKeys, setOpenKeys] = useState<Set<string>>(() => new Set());
   const writing = useRef(false);
   const reportOpen = useCallback((key: string, open: boolean) => {
@@ -353,6 +354,7 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
   }
 
   const groups = groupLibrary(shelves, visibleEntries);
+  const hasGroups = groups.length > 0;
   const hasOpen = openKeys.size > 0;
   const starFavorite = (item: Favorite) => (
     <Star
@@ -430,12 +432,16 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                 type="button"
                 className={styles.collapseAll}
                 data-flat-control=""
-                aria-disabled={!hasOpen}
-                {...uiLabel("全部收起", "Collapse all")}
-                onClick={() => { if (hasOpen) setCollapseSignal((value) => value + 1); }}
+                aria-disabled={!hasGroups}
+                {...uiLabel(hasOpen ? "全部收起" : "全部展开", hasOpen ? "Collapse all" : "Expand all")}
+                onClick={() => {
+                  if (!hasGroups) return;
+                  if (hasOpen) setCollapseSignal((value) => value + 1);
+                  else setExpandSignal((value) => value + 1);
+                }}
               >
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="m7 5 5 5 5-5M7 19l5-5 5 5" />
+                  <path d={hasOpen ? "m7 5 5 5 5-5M7 19l5-5 5 5" : "m7 9 5-5 5 5M7 15l5 5 5-5"} />
                 </svg>
               </button>
               <div className={styles.searchWrap}>
@@ -504,6 +510,7 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                 defaultOpen={true}
                 forceOpen={searching}
                 collapseSignal={collapseSignal}
+                expandSignal={expandSignal}
                 onOpenChange={(open) => reportOpen(`${filter}:${bookFilter}:${slug}`, open)}
               >
                 {[...books].map(([key, { book, items: entries }], bookIndex) => {

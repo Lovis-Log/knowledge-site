@@ -131,6 +131,15 @@ test("light-mode ink deepens while dark tokens stay intact and language pill ret
     refinements,
     /@media \(min-width: 1200px\) \{\s*html:not\(\[data-toc="closed"\]\) \.chapter-personal-controls \.reading-annotation-entry \{\s*display: none;\s*\}\s*\}/,
   );
+
+  // Mobile fixes prose body size to 16px and hides the font-size control; article meta aligns on a single centered row.
+  assert.match(globals, /@media screen and \(max-width: 767px\) \{\s*html \.prose,\s*html\[data-font-size\] \.prose \{\s*--body-size: 16px;\s*\}\s*\.font-size-toggle \{\s*display: none;\s*\}\s*\}/);
+  assert.match(globals, /\.chapter-meta-row \{\s*display: flex;\s*flex-wrap: wrap;\s*align-items: center;/);
+
+  // Landing editorial reveals preserve smooth long curves distinct from short UI utility transitions.
+  const landingCss = await readFile("components/landing/landing-redesign.module.css", "utf8");
+  assert.match(landingCss, /\.reveal \{ transition: opacity \.85s cubic-bezier\(\.2, \.7, \.2, 1\), transform \.95s cubic-bezier\(\.2, \.7, \.2, 1\), filter \.85s; \}/);
+  assert.match(landingCss, /clip-path \.78s cubic-bezier\(\.2, \.7, \.2, 1\)/);
 });
 
 test("submission dialog and form use 投稿与反馈 / Submissions & feedback copy while lists stay 投稿", async () => {

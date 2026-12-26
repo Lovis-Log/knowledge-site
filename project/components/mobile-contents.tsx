@@ -4,8 +4,8 @@ import { animateUi, exit } from "@/lib/ui-motion";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import type { Book } from "@/content/types";
-import type { buildChapterOutline } from "@/lib/toc";
+import type { Book, Lang } from "@/content/types";
+import type { buildChapterOutline, DirectoryItem, DirectorySection } from "@/lib/toc";
 import { bookTitle } from "@/lib/book-titles";
 import { openAncestorFolds } from "@/lib/campus-folds";
 import { bookGroupHref } from "@/lib/crumbs";
@@ -15,13 +15,7 @@ import { uiLabel, uiPlaceholder } from "@/lib/ui-language";
 import { ReaderLink } from "./navigation-feedback";
 import { UiText } from "./ui-text";
 
-export interface DirectoryItem {
-  slug: string;
-  number: string;
-  group?: string;
-  zh?: string;
-  en?: string;
-}
+export type { DirectoryItem, DirectorySection };
 
 type Props = {
   book: Book;
@@ -32,21 +26,48 @@ type Props = {
 
 const normalize = (value: string) => value.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
 
+function ChapterChevron() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m6 3 5 5-5 5" />
+    </svg>
+  );
+}
+
+function SectionChevron() {
+  return (
+    <svg className="mobile-section-arrow" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m6 3 5 5-5 5" />
+    </svg>
+  );
+}
+
 export function MobileContents({ book, chapter, directory, outline }: Props) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [active, setActive] = useState("");
-  const [lang, setLang] = useState("zh");
+  const [lang, setLang] = useState<Lang>("zh");
   const [translation, setTranslation] = useState(false);
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set([chapter]));
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const closing = useRef(false);
   const current = directory.find(item => item.slug === chapter);
-  const sections = translation ? outline.translationToc :
+  const currentSections: DirectorySection[] = translation ? outline.translationToc :
     (outline.tocs.find(toc => toc.lang === lang) ?? outline.tocs[0])?.items ?? [];
   const title = (item: DirectoryItem) => (lang === "en" ? item.en : item.zh) ?? item.zh ?? item.en ?? "";
-  const here = sections.find(section => section.id === active);
+  const here = currentSections.find(section => section.id === active);
   const term = normalize(search);
+
+  const sectionsFor = (item: DirectoryItem): DirectorySection[] => {
+    if (item.slug === chapter) return currentSections;
+    if (!item.sections) return [];
+    return item.sections[lang] ?? item.sections.zh ?? item.sections.en ?? [];
+  };
+
+  useEffect(() => {
+    setExpanded(new Set([chapter]));
+  }, [chapter]);
 
   useEffect(() => {
     // Reuse the rail's current heading. Do not scan the article again on scroll.
@@ -54,11 +75,12 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
     const media = matchMedia("(max-width: 767px)");
     const sync = () => {
       if (!media.matches) { setOpen(false); return; }
-      const { lang = "zh", readingView } = document.documentElement.dataset;
+      const { lang: rawLang = "zh", readingView } = document.documentElement.dataset;
+      const nextLang: Lang = rawLang === "en" ? "en" : "zh";
       const translated = outline.hasTranslation && readingView === "translation";
       const scope = translated ? '[data-reading-block="translation"]' :
-        '[data-reading-block="notes"]' + (outline.bilingual ? ' [data-lang-block="' + lang + '"]' : "");
-      setLang(lang);
+        '[data-reading-block="notes"]' + (outline.bilingual ? ' [data-lang-block="' + nextLang + '"]' : "");
+      setLang(nextLang);
       setTranslation(translated);
       setActive(rail?.querySelector(scope + " .toc__link.is-active")?.getAttribute("href")?.slice(1) ?? "");
     };
@@ -79,8 +101,12 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
     closing.current = false;
     sheet.showModal();
     const body = sheet.querySelector<HTMLElement>(".mobile-directory-list");
-    const selected = sheet.querySelector<HTMLElement>('[aria-current="location"],[aria-current="page"]');
-    if (body && selected) body.scrollTop = selected.offsetTop - Math.round(body.clientHeight * .28);
+    const selected = sheet.querySelector<HTMLElement>('[aria-current="location"],[aria-current="page"],.mobile-directory-chapter[data-current]');
+    if (body && selected) {
+      const bodyRect = body.getBoundingClientRect();
+      const targetRect = selected.getBoundingClientRect();
+      body.scrollTop += targetRect.top - bodyRect.top - Math.round(body.clientHeight * .26);
+    }
     return () => {
       root.style.overflow = previous;
       sheet.close();
@@ -101,14 +127,37 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
     void animation.finished.then(finish, finish);
   }
 
-  const hits = !open || !term ? sections : sections.filter(section => normalize(section.text).includes(term));
-  const results = open ? directory.filter(item =>
-    !term || (item.slug === chapter && hits.length) ||
-    normalize([item.number, item.zh, item.en].join(" ")).includes(term)) : [];
+  function toggleChapter(slug: string) {
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(slug)) next.delete(slug);
+      else next.add(slug);
+      return next;
+    });
+  }
+
+  const results = open
+    ? directory
+        .map((item) => {
+          const allSections = sectionsFor(item);
+          const matchedSections = term
+            ? allSections.filter((section) => normalize(section.text).includes(term))
+            : allSections;
+          const chapterMatches =
+            !term || normalize([item.number, item.zh, item.en].join(" ")).includes(term);
+          if (!chapterMatches && !matchedSections.length) return null;
+          return {
+            item,
+            sections: term && matchedSections.length ? matchedSections : allSections,
+            autoExpand: Boolean(term && matchedSections.length),
+          };
+        })
+        .filter((entry): entry is NonNullable<typeof entry> => entry !== null)
+    : [];
 
   return <>
     <button type="button" className="mobile-directory-trigger" ref={trigger} aria-haspopup="dialog" aria-expanded={open}
-      {...uiLabel("目录", "Contents")} onClick={() => { setSearch(""); setOpen(true); }}>
+      {...uiLabel("目录", "Contents")} onClick={() => { setSearch(""); setExpanded(new Set([chapter])); setOpen(true); }}>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
         <path d="M4 6h16M4 12h12M4 18h16" />
       </svg>
@@ -127,34 +176,110 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
           setSearch(event.currentTarget.value);
           const list = dialog.current?.querySelector(".mobile-directory-list");
           if (list) list.scrollTop = 0;
-        }} {...uiLabel("搜索目录", "Search contents")} {...uiPlaceholder("搜索本书章节和本文小节", "Search chapters and sections")} />
+        }} {...uiLabel("搜索目录", "Search contents")} {...uiPlaceholder("搜索本书章节和全部小节", "Search chapters and sections")} />
         <nav className="mobile-directory-list" {...uiLabel("目录", "Contents")}>
-          {!results.length && <p role="status"><UiText zh="没有匹配的章节或小节" en="No matching chapters or sections" /></p>}
-          {results.map((item, i) => {
+          {!results.length && <p className="mobile-directory-empty" role="status"><UiText zh="没有匹配的章节或小节" en="No matching chapters or sections" /></p>}
+          {results.map(({ item, sections, autoExpand }, i) => {
             const group = book.groups?.find(g => g.id === item.group);
             const selected = item.slug === chapter;
-            const label = <><small>{item.number}</small><span>{title(item)}</span></>;
-            return <div key={item.slug}>
-              {group && group.id !== results[i-1]?.group && <h3><UiText zh={group.heading}
+            const hasSections = sections.length > 0;
+            const isExpanded = hasSections && (autoExpand || expanded.has(item.slug));
+            const chapterTitle = title(item);
+            const panelId = `mobile-dir-${item.slug}`;
+            const label = <><small>{item.number}</small><span>{chapterTitle}</span></>;
+            return <div key={item.slug} className="mobile-directory-chapter" data-current={selected ? "" : undefined} data-expanded={isExpanded ? "" : undefined}>
+              {group && group.id !== results[i - 1]?.item.group && <h3><UiText zh={group.heading}
                 en={group.id === "homework" ? "Homework" : group.id === "course" ? "Course" : group.heading} /></h3>}
-              {selected ? <button type="button" aria-current={here ? undefined : "page"} onClick={() => {
-                close();
-                history.replaceState(history.state, "", location.pathname + location.search);
-                smartScrollToElement(document.querySelector<HTMLElement>(".chapter-header")!);
-              }}>{label}</button> :
-                <ReaderLink href={chapterPath(book.slug, item.slug)} prefetch={false} onNavigate={close}>{label}</ReaderLink>}
-              {selected && hits.map(section => <a key={section.id} className="mobile-section" data-depth={section.depth}
-                href={"#" + section.id} aria-current={active === section.id ? "location" : undefined}
-                onClick={event => {
-                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                  const target = document.getElementById(section.id);
-                  if (!target) return;
-                  event.preventDefault();
-                  close();
-                  if (location.hash !== "#" + section.id) history.pushState(history.state, "", "#" + section.id);
-                  openAncestorFolds(target);
-                  smartScrollToElement(target);
-                }} dangerouslySetInnerHTML={{ __html: section.html }} />)}
+              <div className="mobile-directory-chapter-row">
+                {hasSections ? (
+                  <button
+                    type="button"
+                    className="mobile-directory-toggle"
+                    aria-expanded={isExpanded}
+                    aria-controls={panelId}
+                    {...uiLabel(
+                      isExpanded ? `收起 ${chapterTitle}` : `展开 ${chapterTitle}`,
+                      isExpanded ? `Collapse ${chapterTitle}` : `Expand ${chapterTitle}`,
+                    )}
+                    onClick={() => toggleChapter(item.slug)}
+                  >
+                    <ChapterChevron />
+                  </button>
+                ) : (
+                  <span className="mobile-directory-toggle-spacer" aria-hidden="true" />
+                )}
+                {selected ? (
+                  <button
+                    type="button"
+                    className="mobile-directory-chapter-link"
+                    aria-current={here ? undefined : "page"}
+                    onClick={() => {
+                      close();
+                      history.replaceState(history.state, "", location.pathname + location.search);
+                      smartScrollToElement(document.querySelector<HTMLElement>(".chapter-header")!);
+                    }}
+                  >
+                    {label}
+                  </button>
+                ) : (
+                  <ReaderLink
+                    href={chapterPath(book.slug, item.slug)}
+                    prefetch={false}
+                    className="mobile-directory-chapter-link"
+                    onNavigate={close}
+                  >
+                    {label}
+                  </ReaderLink>
+                )}
+              </div>
+              {hasSections && (
+                <div id={panelId} className="mobile-directory-sections" data-open={isExpanded} inert={!isExpanded}>
+                  <div className="mobile-directory-sections-inner">
+                    {sections.map((section) => {
+                      const content = section.html
+                        ? <span className="mobile-section-text" dangerouslySetInnerHTML={{ __html: section.html }} />
+                        : <span className="mobile-section-text">{section.text}</span>;
+                      if (selected) {
+                        return (
+                          <a
+                            key={section.id}
+                            className="mobile-section"
+                            data-depth={section.depth}
+                            href={"#" + section.id}
+                            aria-current={active === section.id ? "location" : undefined}
+                            onClick={(event) => {
+                              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                              const target = document.getElementById(section.id);
+                              if (!target) return;
+                              event.preventDefault();
+                              close();
+                              if (location.hash !== "#" + section.id) history.pushState(history.state, "", "#" + section.id);
+                              openAncestorFolds(target);
+                              smartScrollToElement(target);
+                            }}
+                          >
+                            {content}
+                            <SectionChevron />
+                          </a>
+                        );
+                      }
+                      return (
+                        <ReaderLink
+                          key={section.id}
+                          className="mobile-section"
+                          data-depth={section.depth}
+                          href={`${chapterPath(book.slug, item.slug)}#${section.id}`}
+                          prefetch={false}
+                          onNavigate={close}
+                        >
+                          {content}
+                          <SectionChevron />
+                        </ReaderLink>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>;
           })}
         </nav>

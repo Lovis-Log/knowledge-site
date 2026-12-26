@@ -293,6 +293,9 @@ html body .guestbook-page :is(textarea, input) {
   .library-preview .book-card { scroll-snap-align: none; }
   .book-shelf .book-cover { transition: none; }
   .chapter-controls { gap: 6px 10px; margin-top: 12px; }
+  .chapter-controls:not(:has(.control-group:not(.font-size-toggle):not(.toc-toggle), .chapter-resume-slot:not(:empty))) {
+    margin-top: 0;
+  }
   /* Let each preference wrap as a unit alongside the resume action.
      The fixed mobile bar stays outside this flex layout. */
   .chapter-controls .reading-toolbar { display: contents; }
@@ -371,11 +374,6 @@ html body .guestbook-page :is(textarea, input) {
   align-items: center;
   justify-content: center;
   transition: translate 180ms var(--ease);
-}
-.segmented__compact { display: none; }
-@media (max-width: 520px) {
-  html[data-ui-lang="en"] .segmented__full { display: none; }
-  html[data-ui-lang="en"] .segmented__compact { display: inline; }
 }
 @media (hover: hover) and (pointer: fine) {
   html body .segmented__btn:hover:not(:disabled) .segmented__label { translate: 0 -2px; }

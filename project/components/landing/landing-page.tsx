@@ -158,9 +158,9 @@ export function LandingPage() {
 
       <section id="top" className={`${styles.hero} ${styles.shell}`} aria-labelledby="landing-title">
         <div className={styles.heroCopy}>
-          <h1 id="landing-title"><span className={styles.heroLine} data-landing-entry><UiText {...copy.heroTitle} /></span><span className={`${styles.heroLine} ${styles.heroAccent}`} data-landing-entry style={{ animationDelay: "36ms" }}><UiText {...copy.heroAccent} /></span></h1>
-          <p className={styles.heroDescription} data-landing-entry style={{ animationDelay: "64ms" }}><UiText {...copy.heroDescription} /></p>
-          <div className={styles.actions} data-landing-entry style={{ animationDelay: "88ms" }}>
+          <h1 id="landing-title"><span className={styles.heroLine} data-landing-entry><UiText {...copy.heroTitle} /></span><span className={`${styles.heroLine} ${styles.heroAccent}`} data-landing-entry style={{ animationDelay: "90ms" }}><UiText {...copy.heroAccent} /></span></h1>
+          <p className={styles.heroDescription} data-landing-entry style={{ animationDelay: "160ms" }}><UiText {...copy.heroDescription} /></p>
+          <div className={styles.actions} data-landing-entry style={{ animationDelay: "220ms" }}>
             {entrance(styles.primary)}
             <LandingLibraryLink href="/register/" className={styles.registerLink} onOpen={(_, trigger) => {
               setAuth({ view: "register", trigger, next: "/library/" });
@@ -170,9 +170,9 @@ export function LandingPage() {
         </div>
         <div className={styles.heroArt} aria-hidden="true">
           <div className={styles.heroStageNote}><UiText zh="学习、阅读与思考的记录。" en="Notes on learning, reading and reflection." /></div>
-          <div className={styles.heroDesktopLayer} data-landing-entry style={{ animationDelay: "60ms" }}><LandingPicture name="campus" width={1216} height={385} priority /></div>
-          <div className={styles.heroMobileLayer} data-landing-entry style={{ animationDelay: "84ms" }}><LandingPicture name="phone" width={420} height={900} eager /></div>
-          <div className={styles.heroResumeLayer} data-landing-entry style={{ animationDelay: "108ms" }}><LandingPicture name="excerpt" width={410} height={138} eager /></div>
+          <div className={styles.heroDesktopLayer} data-landing-entry style={{ animationDelay: "150ms" }}><LandingPicture name="campus" width={1216} height={385} priority /></div>
+          <div className={styles.heroMobileLayer} data-landing-entry style={{ animationDelay: "210ms" }}><LandingPicture name="phone" width={420} height={900} eager /></div>
+          <div className={styles.heroResumeLayer} data-landing-entry style={{ animationDelay: "270ms" }}><LandingPicture name="excerpt" width={410} height={138} eager /></div>
         </div>
       </section>
 
@@ -186,7 +186,7 @@ export function LandingPage() {
         </div>
         <div className={styles.featureWorkbench}>
           <div className={styles.featureWorkbenchHead}><UiText zh="阅读功能" en="Reading features" /></div>
-          <ul>{landingFeatures.map((item, index) => <li key={item.title.en} className={styles.reveal} data-landing-reveal="visible" style={{ transitionDelay: `${index * 32}ms` }}><span className={styles.featureSymbol} aria-hidden="true"><FeatureIcon index={index} /></span><div><h3><UiText {...item.title} /></h3><p><UiText {...item.description} /></p></div><span className={styles.featureNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span></li>)}</ul>
+          <ul>{landingFeatures.map((item, index) => <li key={item.title.en} className={styles.reveal} data-landing-reveal="visible" style={{ transitionDelay: `${index * 75}ms` }}><span className={styles.featureSymbol} aria-hidden="true"><FeatureIcon index={index} /></span><div><h3><UiText {...item.title} /></h3><p><UiText {...item.description} /></p></div><span className={styles.featureNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span></li>)}</ul>
         </div>
       </section>
 
@@ -222,16 +222,16 @@ export function LandingPage() {
           <div className={styles.reflectionCopy}>
             <h2 id="reflection-title">
               <span className={`${styles.titleLine} ${styles.lineReveal}`} data-landing-reveal="visible"><UiText zh="记录学习过程，" en="Write it down." /></span>
-              <span className={`${styles.titleLine} ${styles.lineReveal}`} data-landing-reveal="visible" style={{ transitionDelay: "36ms" }}><UiText zh="加深理解" en="Understand it better." /></span>
+              <span className={`${styles.titleLine} ${styles.lineReveal}`} data-landing-reveal="visible" style={{ transitionDelay: "90ms" }}><UiText zh="加深理解" en="Understand it better." /></span>
             </h2>
-            <p className={styles.fadePart} data-landing-reveal="visible" style={{ transitionDelay: "64ms" }}>
+            <p className={styles.fadePart} data-landing-reveal="visible" style={{ transitionDelay: "160ms" }}>
               <UiText zh="学过的知识会渐渐淡忘，而整理笔记的过程，往往也是重新理解的过程。" en="What I’ve learned can fade with time. Writing up my notes often helps me see it more clearly." />
             </p>
-            <p className={styles.fadePart} data-landing-reveal="visible" style={{ transitionDelay: "96ms" }}>
+            <p className={styles.fadePart} data-landing-reveal="visible" style={{ transitionDelay: "240ms" }}>
               <UiText zh="我把学过的课程、读过的文章和零散的思考收录在这里，随着学习不断补充与修订。方便自己日后查阅，也" en="I keep my course notes, reading and scattered thoughts here, revising them as I learn. I can return to them later and " />
               <strong><UiText zh="分享给志同道合的朋友" en="share them with friends who have similar interests" /></strong><UiText zh="。" en="." />
             </p>
-            <span className={`${styles.handwritten} ${styles.handwrittenReveal}`} data-landing-reveal="visible" style={{ transitionDelay: "144ms" }}><UiText zh="积累，沉淀" en="Gather and reflect" /></span>
+            <span className={`${styles.handwritten} ${styles.handwrittenReveal}`} data-landing-reveal="visible" style={{ transitionDelay: "360ms" }}><UiText zh="积累，沉淀" en="Gather and reflect" /></span>
           </div>
         </div>
       </section>
