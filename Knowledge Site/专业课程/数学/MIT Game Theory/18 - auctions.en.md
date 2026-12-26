@@ -91,10 +91,6 @@ so truthful bidding weakly dominates every other bid.
 
 Boundary cases: when $b_2$ equals $v_1$ or $b_1'$ exactly, the tie-breaking rule decides the winner. But a single point carries probability zero and does not affect the expectation; Ball says these points "just add some complications" and skips them. This is also one reason for assuming $\beta$ strictly increasing later — strict monotonicity makes ties a probability-zero event, so they never need discussing.
 
-![Left: when bidding above value, only the region where the opponent's bid falls between v1 and b1-prime makes the deviation worse. Right: when bidding below value, only the region between b1-prime and v1 does](/images/auctions-second-price-deviation-en.svg)
-
-*Figure: cut the opponent's bid into three regions; only the middle one differs, and there the deviation always loses. That is the whole content of weak dominance here.*
-
 ### The one property the argument uses
 
 A student asks why raising the bid when the opponent bids very low is not profitable. Ball's answer isolates the key: in a second-price auction, **my bid can affect whether I win, but not how much I pay if I win**. Payment depends only on the opponent's bid.

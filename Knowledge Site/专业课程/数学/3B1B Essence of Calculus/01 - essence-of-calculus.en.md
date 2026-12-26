@@ -74,10 +74,6 @@ The approximation drops $\pi (dr)^2$. At $r=3$ with $dr = 0.1$ that term is $0.0
 
 ## Standing the rings upright
 
-![A radius-3 circle cut into concentric rings, one ring marked with inner radius r and thickness dr; on the right the same rings are unwrapped into rectangles whose tops land on the line 2πr, summing to the area 9π of a triangle with base 3 and height 6π](/images/01-essence-of-calculus-rings-en.svg)
-
-*Figure: each ring's area is about $2\pi r \cdot dr$; stood upright and summed, the rectangles give the triangle's area — which is where $\pi r^2$ comes from.*
-
 You now have a pile of areas: for every inner radius from $0$ up to just under $3$, spaced $dr$ apart, the area is roughly $2\pi r \cdot dr$. Adding them all up should approximate the area of the whole circle.
 
 Here comes a lovely translation. **Stand those rectangles side by side**: each is $dr$ wide and $2\pi r$ tall, starting at $r=0$ and marching right.

@@ -31,9 +31,6 @@ Review also moves in time. It used to be a gate at the end of the road: write th
 
 ## The path of a change
 
-![A change passes self-verification, PR checks, risk-based approvals and merge-queue checks before monitored rollout](/images/claude-code-review-flow-en.svg)
-*Figure. Where checks happen from the first working change to production.*
-
 | Stage | Check | Executed by | What it mainly catches |
 | --- | --- | --- | --- |
 | Before the PR | Tests, build, linter, screenshot comparison; a fresh-context subagent reads the diff | Agent | Errors the author can already see |

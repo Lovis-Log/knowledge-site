@@ -206,10 +206,6 @@ So $e^{Mt}$ acquires a concrete meaning: **flow every possible initial condition
 
 For the rotation matrix the field circles the origin, and the flow is circular — consistent with everything above.
 
-![Left: the vector field of the rotation matrix with circular trajectories. Right: the field of a saddle matrix, diverging along one diagonal and decaying along the other](/images/08-flow-en.svg)
-
-*Figure: one equation, different fields, different fates — rotation or stretching is decided entirely by the matrix.*
-
 ### A second example: a saddle
 
 Try a more Shakespearean pair of equations, symmetric, each carried away by the other's feelings:

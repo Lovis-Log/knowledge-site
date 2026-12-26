@@ -95,10 +95,6 @@ Fix $b$ instead and the same happens.
 
 ## Span
 
-![Left: two non-collinear vectors v and w, with the lattice of their scaled sums filling the whole plane; right: two collinear vectors whose combinations all land on a single line](/images/la02-span-en.svg)
-
-*Figure: how far you can reach depends on how many independent directions you have; with collinear vectors only one remains, and the span degenerates to a line.*
-
 Let both scalars vary freely; the set of all vectors you can reach is the **span** of the two vectors.
 
 In two dimensions there are only three possibilities:

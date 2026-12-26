@@ -249,10 +249,6 @@ The rule is slightly more involved than Nash reversion but compresses into one s
 
 Note the arrow out of $s$: as soon as the punishment is carried out properly, it ends. That is where the limited duration comes from — not a rule of "punish for two periods" but a rule of "punish until it is done".
 
-![Four transitions between two states: complying in C stays in C while deviating moves to S; complying in S returns to C while deviating stays in S, with the value functions v_C and v_S shown below](/images/implicit-cartels-automaton-en.svg)
-
-*Figure: one rule governs everything — comply and go to C, deviate and go to S — so punishment in S lasts only as long as it takes to carry out. The δ·v_C term inside v_S is what makes the stick credible.*
-
 The value functions solve a system:
 
 $$

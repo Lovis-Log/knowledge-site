@@ -96,10 +96,6 @@ Both properties say the cross product is linear in each argument — which is ex
 
 Strictly speaking, that number is not "the" cross product. The real one takes two **3D** vectors and returns a **3D vector**.
 
-![Left: the parallelogram spanned by v=(3,1) and w=(1,2), area 5; right: the square spanned by v=(0,0,2) and w=(0,2,0), with the cross product pointing along −x and length 4](/images/la10-cross-product-en.svg)
-
-*Figure: the 2D cross product is a signed area; the 3D one packs that area into a vector perpendicular to the plane.*
-
 The rules:
 
 1. Still look at the parallelogram spanned by the two vectors;

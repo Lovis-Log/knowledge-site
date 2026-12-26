@@ -146,10 +146,6 @@ $$
 
 That explains the opening simulation: during startup the two frequencies compete and the transient has not yet died out, producing the wobble; once it fades, only the pure cosine remains and the system has found its stride.
 
-![Left: two pairs of poles on the s-plane, the pair in the left half-plane being the transient and the pair on the imaginary axis the steady state. Right: three curves showing the decaying transient, the constant-amplitude steady state, and their sum with its beats](/images/07-transient-steady-en.svg)
-
-*Figure: where a pole sits decides how long that term lives; the three curves are "transient + steady = actual trajectory".*
-
 Pushing a child on a swing is the right analogy: your pushes need not match the swing's natural frequency, but in the end the swing moves at **your** frequency, after a messy transition.
 
 ## Inversion by partial fractions

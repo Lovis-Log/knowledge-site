@@ -116,10 +116,6 @@ matching the $3\cdot 2^2 = 12$ computed in the previous lecture.
 
 Take $f(x)=x^2$ near $x=2$. If the output must stay between 3 and 5, the dashed lines mark $\sqrt{3}$ and $\sqrt{5}$, about 1.73 and 2.24. Tightening the output band to $4\pm0.4$ moves those boundaries to about 1.90 and 2.10. The definition uses an input window centred at 2, so choose a radius that fits on both sides. For example, $\delta=0.23$ works for $\varepsilon=1$, and $\delta=0.09$ works for $\varepsilon=0.4$.
 
-![Left: with ε=1 the output band runs from 3 to 5 and the input window is about 1.73 to 2.24; right: with ε=0.4 the band narrows and the input window shrinks to 1.90 to 2.10](/images/07-epsilon-delta-en.svg)
-
-*Figure: the dashed lines mark the input boundaries for each output band. A δ window centred at 2 must fit between those boundaries.*
-
 Suppose someone objects: "what precisely do you mean by *approach*?"
 
 Start with an operational description:

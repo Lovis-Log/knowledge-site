@@ -191,10 +191,6 @@ $$
 
 **Only people whose cost exceeds the threshold buy.** This is **adverse selection**: you post a price and the customers who show up are exactly the ones most expensive to cover. (The figure uses $\alpha=0.1$ and $\beta=2$, the same numbers used again below.)
 
-![At a price of 1 only buyers with cost above 0.45 purchase, and their mean cost is 0.725, far above the 0.45 threshold; each unit of price moves the threshold by 0.5 and lifts mean buyer cost by 0.25](/images/bargaining-adverse-selection-en.svg)
-
-*Figure: buyers are not a random sample but the costliest 55%, which is adverse selection and the reason a price rise moves profit by less than one for one.*
-
 Ball tells the story he tells every year: in the 1990s an airline offered a lifetime unlimited-flying pass, roughly \$200,000 in today's money. The company's arithmetic was that most people do not fly that much. The product was a disaster — one customer bought it and then flew first class around the world almost every day for the rest of his life. The airline ended up in court trying to void the contract.
 
 The logic is adverse selection: the person willing to pay \$200,000 for unlimited flying is not the average traveller but someone who **loves flying**, which is exactly the person for whom the product is most expensive. For Ball himself the airline would probably have made money; for that customer it lost a fortune.

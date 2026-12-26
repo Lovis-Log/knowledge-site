@@ -11,6 +11,7 @@ import {
   CAMPUS_INTERACTIVE_BOOKS,
   isCampusInteractiveBook,
   openAncestorFolds,
+  parseNumberedTranslations,
 } from "../../lib/campus-folds";
 import {
   campusBlockquoteFold,
@@ -66,7 +67,7 @@ function setupDom(html = "<!doctype html><html><body></body></html>") {
   };
 }
 
-test("campus interactive book scope includes the five courses and excludes engineering drawing", () => {
+test("study interactive book scope includes all 23 books across four sections and excludes engineering drawing", () => {
   assert.equal(CAMPUS_INTERACTIVE_BOOKS.length, 5);
   for (const slug of [
     "campus-mathematical-analysis",
@@ -74,12 +75,15 @@ test("campus interactive book scope includes the five courses and excludes engin
     "campus-basic-physics",
     "campus-discrete-mathematics",
     "campus-cpp-programming",
+    "mit-linear-algebra",
+    "agent-engineering",
+    "english-news-reading",
+    "personal-selection",
   ]) {
     assert.equal(isCampusInteractiveBook(slug), true, slug);
   }
   assert.equal(isCampusInteractiveBook("campus-engineering-drawing"), false);
-  assert.equal(isCampusInteractiveBook("mit-linear-algebra"), false);
-  assert.equal(isCampusInteractiveBook("english-news-reading"), false);
+  assert.equal(isCampusInteractiveBook("nonexistent-book"), false);
 });
 
 test("semantic emphasis covers five-course variants while rejecting false positives", () => {
@@ -445,7 +449,7 @@ test("light-mode knowledge cards have a legible warm outline while dark mode sta
   assert.match(lightCard, /border:\s*1px solid color-mix\(in srgb, var\(--line-strong\)/);
   assert.match(lightCard, /box-shadow:\s*[\s\S]*rgba\(27, 43, 69/);
   const darkCard =
-    /html\[data-theme="dark"\]\s+\[data-reading-preset="campus-notes"\]\s+\.prose\s+\.math-item-card:not\(blockquote\)\s*\{([^}]*)\}/.exec(
+    /html\[data-theme="dark"\]\s+\[data-study-blocks\]\s+\.prose\s+\.math-item-card:not\(blockquote\)\s*\{([^}]*)\}/.exec(
       css,
     )?.[1] ?? "";
   assert.match(darkCard, /border-color:\s*var\(--rule\)/);
@@ -1252,6 +1256,127 @@ test("inline 补充说明 stays inside a proof only before explicit proof contin
     );
     assert.ok(thm2, "定理 2 stays a visible card outside folds");
     assert.equal(thm2.closest(".fold-proof"), null);
+  } finally {
+    cleanup();
+  }
+});
+
+test("english-news profile injects inline paragraph translations, sentence cards, and reading answer folds", () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const translationMd = [
+      "[1] 科技股连续第二天下跌。",
+      "",
+      "[2] 英特尔股价重挫。",
+    ].join("\n");
+    const markdown = [
+      "## 英语原文",
+      "",
+      "[1] Tech stocks tumbled for the second day.",
+      "",
+      "[2] Shares in Intel plummeted.",
+      "",
+      "## 文章脉络",
+      "",
+      "> **阅读提醒**：不要把个别公司的下跌读成全行业结论。",
+      "",
+      "## 长难句拆解",
+      "",
+      "### 让步状语从句叠加分词结果状语",
+      "",
+      "**原句**：[1] While tech firms spend big, earnings lag.",
+      "",
+      "**主干**：earnings lag。",
+      "",
+      "**写作迁移**：*While budgets grow, outcomes lag.*",
+      "",
+      "## 雅思迁移",
+      "",
+      "**阅读**",
+      "",
+      "1. 为什么英特尔下跌？",
+      "   定位：[2]",
+      '   依据："Shares in Intel plummeted."',
+      "   答案：电脑需求走弱且支出大增。",
+    ].join("\n");
+
+    const inlineTranslations = parseNumberedTranslations(translationMd);
+    assert.equal(inlineTranslations.size, 2);
+
+    const root = win.document.createElement("div");
+    root.className = "prose";
+    root.innerHTML = renderToStaticMarkup(
+      React.createElement(Markdown, {
+        markdown,
+        lang: "zh",
+        numberedParagraphs: true,
+        studyProfile: "english-news",
+        inlineTranslations,
+      }),
+    );
+
+    const translationFolds = Array.from(root.querySelectorAll('.fold-proof[data-fold-kind="translation"]'));
+    assert.equal(translationFolds.length, 2);
+    assert.match(translationFolds[0].textContent ?? "", /\[1\] 中文译文/);
+    assert.match(translationFolds[0].textContent ?? "", /科技股连续第二天下跌/);
+
+    const sentenceCards = Array.from(root.querySelectorAll('div.math-item-card[data-card-kind="expression"]'));
+    assert.equal(sentenceCards.length, 1);
+    assert.match(sentenceCards[0].textContent ?? "", /While tech firms spend big/);
+    const sentenceFold = sentenceCards[0].querySelector(".fold-proof");
+    assert.ok(sentenceFold, "Sentence card should fold breakdown");
+    assert.match(sentenceFold.textContent ?? "", /结构剖析与写作迁移/);
+
+    const readingFold = Array.from(root.querySelectorAll("ol li .fold-proof"));
+    assert.equal(readingFold.length, 1);
+    assert.match(readingFold[0].textContent ?? "", /答案与定位/);
+
+    const reminderCard = root.querySelector('blockquote.em-key[data-card-kind="key"]');
+    assert.ok(reminderCard, "阅读提醒 becomes a bookmarkable key card");
+  } finally {
+    cleanup();
+  }
+});
+
+test("ai-engineering profile keeps main prose fluid while supporting pattern cards and custom appendix folds", () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const markdown = [
+      "## 记忆架构",
+      "",
+      "证明这套设计有效的方法不是堆上下文，而是分层存储。",
+      "",
+      "> **架构对比：Agent 三层记忆设计**",
+      ">",
+      "> | 层级 | 载体 |",
+      "> | --- | --- |",
+      "> | 工作记忆 | 上下文窗口 |",
+      "",
+      "> **附录：记忆检索 Tool Schema（JSON）**",
+      ">",
+      "> ```json",
+      '> {"name":"recall_memory"}',
+      "> ```",
+    ].join("\n");
+
+    const root = win.document.createElement("div");
+    root.className = "prose";
+    root.innerHTML = renderToStaticMarkup(
+      React.createElement(Markdown, {
+        markdown,
+        lang: "zh",
+        studyProfile: "ai-engineering",
+      }),
+    );
+
+    // Ordinary prose starting with 证明 is NOT folded in ai-engineering.
+    const folds = Array.from(root.querySelectorAll(".fold-proof"));
+    assert.equal(folds.length, 1);
+    assert.match(folds[0].textContent ?? "", /附录：记忆检索 Tool Schema（JSON）/);
+
+    const patternCard = root.querySelector('blockquote.em-key.math-item-card[data-card-kind="pattern"]');
+    assert.ok(patternCard, "架构对比 blockquote becomes a pattern card with table");
+    assert.ok(patternCard.querySelector("table"), "Table stays rendered inside the card");
   } finally {
     cleanup();
   }

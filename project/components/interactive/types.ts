@@ -16,8 +16,10 @@ export interface SceneComponentProps {
 export interface SceneDefinition {
   /** Stable kebab-case identifier referenced by ```interactive\nscene: <id>\n``` */
   id: string;
-  /** Course / discipline grouping for documentation and inspection. */
+  /** Primary course / discipline grouping for documentation and inspection. */
   course: string;
+  /** Optional additional courses permitted to embed this interactive scene. */
+  courses?: readonly string[];
   title: BilingualText;
   summary: BilingualText;
   Component: ComponentType<SceneComponentProps>;

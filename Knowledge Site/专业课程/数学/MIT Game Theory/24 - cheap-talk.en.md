@@ -179,10 +179,6 @@ $$
 t_1=\frac12-2\beta .
 $$
 
-![The state space is cut into two cells whose decisions are 0.15 and 0.65; the sender's payoff peaks at t₁+β=0.4, equidistant from both decisions, so the sender is indifferent exactly at the threshold](/images/cheap-talk-partition-en.svg)
-
-*Figure: decisions are cell midpoints, and indifference forces the two midpoints to straddle t₁+β — that single condition fixes the threshold.*
-
 Supplementary: the figure takes $\beta=0.1$, giving $t_1=0.3$, $y(L)=0.15$, $y(H)=0.65$ and $t_1+\beta=0.4$. One can check that $0.4$ is exactly the average of $0.15$ and $0.65$.
 
 The check at $t=t_1$ alone covers every state: the payoff difference between the two messages is $\big(y(H)-y(L)\big)\cdot 2(t_1-t)$, linear and decreasing in $t$ and zero exactly at $t_1$, so every $t<t_1$ prefers low and every $t>t_1$ prefers high.

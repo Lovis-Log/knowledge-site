@@ -107,10 +107,6 @@ The pointed question is: which player would you rather be? The answer given is p
 
 And if player 2 cannot see? Then a dotted line joins the two nodes, declaring them one information set. The tree still has player 1 moving first, but the effect is that of **simultaneous play**.
 
-![Two information structures for the BoS game: on the left player 2 observes player 1's choice, so the first mover can lock in the outcome; on the right a dotted line merges player 2's two decision nodes into one information set, making the game effectively simultaneous](/images/bos-information-sets-en.svg)
-
-*Figure: one tree, one dotted line, and the nature of the game changes. On the left the first mover holds the initiative; on the right the two are effectively choosing at once.*
-
 ## The formal definition of an extensive form game
 
 ### Rooted trees
@@ -188,10 +184,6 @@ Formally, a strategy assigns an action at **every information set**.
 So the first move with any extensive form game is to count: **how many information sets does this player have?** That count is the dimension of the strategy vector, and each slot is filled with an action feasible at that information set. The total number of strategies is the product of the action counts across information sets.
 
 Feasibility can be attached to an information set rather than a node only because of the first restriction above — all nodes in a set share the same feasible actions.
-
-![Converting extensive form to strategic form: count each player's information sets, write the strategy sets accordingly, then let each profile walk the tree to induce a lottery over consequences whose expectation gives the payoff](/images/extensive-to-strategic-en.svg)
-
-*Figure: the three steps of the conversion. Counting information sets is the easy part; the hard part is that a profile is not a consequence — it must first be resolved into a lottery before an expectation can be taken.*
 
 ## The strategic form
 

@@ -45,10 +45,6 @@ The first two let you read "mean" and "product" off the matrix; the third turns 
 
 **Fact one: trace = sum of eigenvalues.**
 
-![The parabola λ²−10λ+9 meets the λ-axis at 1 and 9 with vertex (5,−16); a dashed line marks the mean m=5 and a bracket marks d=4](/images/la15-eigenvalue-trick-en.svg)
-
-*Figure: the two roots sit symmetrically about the mean m at distance d=√(m²−p), so λ=m±d.*
-
 $$
 \operatorname{tr}(A) = a + d = \lambda_1 + \lambda_2 .
 $$

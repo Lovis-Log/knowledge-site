@@ -56,10 +56,6 @@ The danger is right there: **this material degenerates into recitation very easi
 
 Asking for the derivative of $f(x)=x^2$ is asking: starting from some $x$, increase it by a tiny $dx$; how much does $f$ grow? Call that growth $dF$. The derivative is $\dfrac{dF}{dx}$.
 
-![Left: a square of side x grows by dx, giving two strips of area x·dx and a corner dx²; middle: the right triangle inside the unit circle with legs cosθ and sinθ; right: the similar triangle at the circle, hypotenuse dθ and adjacent side cosθ·dθ](/images/03-derivative-formulas-en.svg)
-
-*Figure: growing a square gives d(x²)=2x·dx; the little triangle at the circle is similar to the big one, giving d(sinθ)=cosθ·dθ.*
-
 The graph gives a first impression. The parabola's tangent gets steeper as $x$ grows: flat at $x=0$ with slope 0, steeper at $x=1$, steeper still at $x=2$. That tells you the derivative is increasing, but **no amount of staring at a graph yields the exact formula**.
 
 For the formula, return to what $x^2$ literally means: the area of a square with side $x$.

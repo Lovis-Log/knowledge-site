@@ -333,10 +333,6 @@ Now overlay the separating wage step: pay $l$ below $e_h$ and $h$ at or above it
 
 Inside the interval the high type goes and the low type does not, and separation holds.
 
-![Left: pooling, the wage steps from 1 to 1.25 at e*=0.5 and the low type's indifference curve passes exactly through that point; right: separation, the wage steps from 1 to 1.5 at e_h and the two indifference curves bracket the feasible interval for e_h](/images/signaling-wage-ladder-en.svg)
-
-*Figure: one step function plus two indifference curves explain why the pooling threshold has only an upper bound while the separating threshold has an interval.*
-
 Supplementary: the figure takes $l=1$, $h=1.5$, $\pi=\tfrac12$, so $\mu=1.25$, $e^\ast=0.5$ (at its upper bound) and $e_h\in[0.71,\,0.87]$. In the pooling panel the low type's curve passes exactly through $(0.5,\,1.25)$, which is what makes that $e^\ast$ the highest threshold that can be sustained; any higher and the low type prefers to take $l$ and skip school.
 
 ## What this lecture establishes

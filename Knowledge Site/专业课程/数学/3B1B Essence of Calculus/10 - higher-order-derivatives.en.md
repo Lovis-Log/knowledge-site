@@ -95,10 +95,6 @@ The notation is not arbitrary typography; it records a fact: **the second deriva
 
 The second derivative's most personal meaning comes from motion.
 
-![Three panels: the parabola s=5t−t², the falling line v=5−2t, and the horizontal line a=−2; a dashed line marks t=1.5](/images/10-higher-derivatives-en.svg)
-
-*Figure: the slope of position gives velocity, the slope of velocity gives acceleration; each derivative is another reading.*
-
 Let $s(t)$ be the distance travelled over time. The first derivative $s'(t)$ is velocity — the slope at each instant tells you how fast you are going.
 
 Then the second derivative $s''(t)$ is the rate at which velocity changes: **acceleration**.

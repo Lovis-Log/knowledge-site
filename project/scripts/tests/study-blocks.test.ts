@@ -1,15 +1,21 @@
 ﻿import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { parseScene, readPrereqs, supportsStudyBlocks, validatePrereqs } from "../../lib/study-blocks";
+import { parseScene, readPrereqs, studyBlockProfile, supportsStudyBlocks, validatePrereqs } from "../../lib/study-blocks";
 
 test("prerequisites reject broken links and cycles", () => {
   assert.throws(() => validatePrereqs(new Map([["a", ["b"]]])), /Invalid prerequisite/);
   assert.throws(() => validatePrereqs(new Map([["a", ["b"]], ["b", ["a"]]])), /Circular/);
 });
 
-test("study blocks are opt-in by book", () => {
+test("study blocks classify all enabled sections and exclude engineering drawing and originals", () => {
   assert.equal(supportsStudyBlocks("campus-mathematical-analysis"), true);
+  assert.equal(studyBlockProfile("campus-mathematical-analysis"), "campus-stem");
+  assert.equal(studyBlockProfile("mit-linear-algebra"), "pro-stem");
+  assert.equal(studyBlockProfile("agent-engineering"), "ai-engineering");
+  assert.equal(studyBlockProfile("english-news-reading"), "english-news");
+  assert.equal(studyBlockProfile("personal-selection"), "curated-notes");
+  assert.equal(studyBlockProfile("personal-selection", { isOriginal: true }), null);
   assert.equal(supportsStudyBlocks("campus-engineering-drawing"), false);
   assert.equal(supportsStudyBlocks("campus-other"), false);
 });
@@ -34,7 +40,7 @@ import { getAllBooks } from "../../content/index";
 import { listInteractiveScenes } from "../../components/interactive/registry";
 import * as model from "../../components/interactive/scenes/scene-math";
 
-test("real lesson fences resolve to a scene in the correct course", () => {
+test("real lesson fences resolve to a scene permitted for that course", () => {
   const scenes = listInteractiveScenes();
   const used = new Set<string>();
   for (const book of getAllBooks()) for (const chapter of book.chapters) {
@@ -43,12 +49,15 @@ test("real lesson fences resolve to a scene in the correct course", () => {
         const spec = parseScene(body);
         assert.ok(spec, chapter.slug);
         if (spec.fallback) assert.ok(existsSync("public" + spec.fallback), spec.fallback);
-        assert.equal(scenes.find(item => item.id === spec.scene)?.course, book.slug);
+        const def = scenes.find(item => item.id === spec.scene);
+        assert.ok(def, `Unknown scene: ${spec.scene}`);
+        const allowed = def.courses ?? [def.course];
+        assert.ok(allowed.includes(book.slug), `${spec.scene} not permitted in ${book.slug}`);
         used.add(book.slug);
       }
     }
   }
-  assert.equal(used.size, 5);
+  assert.ok(used.size >= 5);
 });
 
 test("course models reproduce reference values and boundary cases", () => {

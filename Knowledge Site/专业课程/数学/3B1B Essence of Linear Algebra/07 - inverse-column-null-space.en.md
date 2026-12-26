@@ -97,10 +97,6 @@ Geometrically this is still "rewind the transformation and follow $\vec{v}$ back
 
 If $\det A = 0$, the transformation crushes space into a lower dimension.
 
-![Left: an invertible shear turns the square grid into a slanted one, with v and Av still in the plane; right: a projection collapses the whole plane onto the x-axis, the dashed y-axis marking the null space](/images/la07-column-null-space-en.svg)
-
-*Figure: an invertible map keeps the plane, a singular one crushes a line to the origin — that line is the null space.*
-
 Then there is **no inverse**, for a hard reason:
 
 - Flattening destroys information. You cannot un-squash a line into a plane.

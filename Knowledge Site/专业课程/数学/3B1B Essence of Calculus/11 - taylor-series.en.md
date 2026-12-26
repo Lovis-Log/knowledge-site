@@ -51,10 +51,6 @@ To anyone who has not seen this before, the substitution looks like magic. Plot 
 
 ## Imitating a curve with a polynomial
 
-![cos x plotted with its quadratic, quartic, and eighth-order Taylor polynomials: the dashed curves coincide with cosine near the origin, and the higher the order the wider the overlap, while low-order polynomials peel away sooner](/images/11-taylor-cos-en.svg)
-
-*Figure: higher order hugs the curve further out, but every polynomial eventually departs — a Taylor expansion is a local tool.*
-
 State the goal precisely: among all quadratics of the form
 
 $$

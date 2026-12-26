@@ -19,6 +19,7 @@ const BUILTIN_SCENES: readonly SceneDefinition[] = [
   {
     id: "epsilon-n-compare",
     course: "campus-mathematical-analysis",
+    courses: ["campus-mathematical-analysis", "3b1b-essence-of-calculus", "mit-real-analysis"],
     title: {
       zh: "例 1 收敛带 vs (−1)ⁿ 发散对照",
       en: "Ex. 1 ε–N Band vs (−1)ⁿ Divergence",
@@ -32,6 +33,7 @@ const BUILTIN_SCENES: readonly SceneDefinition[] = [
   {
     id: "taylor-approx",
     course: "campus-mathematical-analysis",
+    courses: ["campus-mathematical-analysis", "3b1b-essence-of-calculus", "mit-real-analysis"],
     title: {
       zh: "Maclaurin 泰勒多项式逐阶逼近与余项",
       en: "Maclaurin Polynomial Approximation & Remainder",
@@ -45,6 +47,11 @@ const BUILTIN_SCENES: readonly SceneDefinition[] = [
   {
     id: "linear-transform",
     course: "campus-linear-algebra-analytic-geometry",
+    courses: [
+      "campus-linear-algebra-analytic-geometry",
+      "3b1b-essence-of-linear-algebra",
+      "mit-linear-algebra",
+    ],
     title: {
       zh: "二维线性变换、行列式面积与特征方向",
       en: "2D Linear Transform, Determinant Area & Eigendirections",
@@ -58,6 +65,7 @@ const BUILTIN_SCENES: readonly SceneDefinition[] = [
   {
     id: "shm-phasor",
     course: "campus-basic-physics",
+    courses: ["campus-basic-physics", "3b1b-differential-equations"],
     title: {
       zh: "简谐振动与旋转矢量法",
       en: "Simple Harmonic Motion & Rotating Phasor",
@@ -71,6 +79,7 @@ const BUILTIN_SCENES: readonly SceneDefinition[] = [
   {
     id: "standing-wave",
     course: "campus-basic-physics",
+    courses: ["campus-basic-physics", "3b1b-differential-equations"],
     title: {
       zh: "反向行波叠加与驻波（波节 / 波腹）",
       en: "Counter-Propagating Waves & Standing Wave",
@@ -84,6 +93,7 @@ const BUILTIN_SCENES: readonly SceneDefinition[] = [
   {
     id: "dijkstra-step",
     course: "campus-discrete-mathematics",
+    courses: ["campus-discrete-mathematics", "mit-discrete-applied-mathematics", "python-math-modeling"],
     title: {
       zh: "Dijkstra 最短路径六步松弛演示",
       en: "Dijkstra Shortest Path Step-by-Step Relaxation",
@@ -97,6 +107,7 @@ const BUILTIN_SCENES: readonly SceneDefinition[] = [
   {
     id: "recursion-stack",
     course: "campus-cpp-programming",
+    courses: ["campus-cpp-programming", "cs50-python"],
     title: {
       zh: "递归调用栈：factorial(n) 展开与回代",
       en: "Recursion Call Stack: factorial(n) Push & Unwind",
@@ -110,6 +121,7 @@ const BUILTIN_SCENES: readonly SceneDefinition[] = [
   {
     id: "linked-list-insert",
     course: "campus-cpp-programming",
+    courses: ["campus-cpp-programming"],
     title: {
       zh: "单链表在 *p 后插入 *s：先接后断 vs 自环陷阱",
       en: "Singly Linked List Insert After *p: Safe vs Self-Loop",
@@ -123,6 +135,7 @@ const BUILTIN_SCENES: readonly SceneDefinition[] = [
   {
     id: "quadratic-principal-axes",
     course: "campus-linear-algebra-analytic-geometry",
+    courses: ["campus-linear-algebra-analytic-geometry", "mit-linear-algebra"],
     title: {
       zh: "二维实二次型等高线与主轴旋转",
       en: "2D Real Quadratic Form Contours & Principal Axes",
@@ -136,6 +149,7 @@ const BUILTIN_SCENES: readonly SceneDefinition[] = [
   {
     id: "euler-handshake",
     course: "campus-discrete-mathematics",
+    courses: ["campus-discrete-mathematics", "mit-discrete-applied-mathematics", "python-math-modeling"],
     title: {
       zh: "握手定理与欧拉回路交互实验",
       en: "Handshaking Lemma & Eulerian Trail Lab",
@@ -149,6 +163,7 @@ const BUILTIN_SCENES: readonly SceneDefinition[] = [
   {
     id: "riemann-sum-integral",
     course: "campus-mathematical-analysis",
+    courses: ["campus-mathematical-analysis", "3b1b-essence-of-calculus", "mit-real-analysis"],
     title: {
       zh: "定积分黎曼和与分割逼近",
       en: "Definite Integral Riemann Sum & Partition Convergence",
@@ -162,6 +177,7 @@ const BUILTIN_SCENES: readonly SceneDefinition[] = [
   {
     id: "young-interference",
     course: "campus-basic-physics",
+    courses: ["campus-basic-physics"],
     title: {
       zh: "杨氏双缝干涉条纹与光强分布",
       en: "Young's Double-Slit Interference Fringes & Intensity",

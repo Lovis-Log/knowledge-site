@@ -75,10 +75,6 @@ The recurring prop is a complex plane whose horizontal axis is the real part of 
 - The **imaginary part** $\omega$ (angular frequency) sets how fast and in which direction it rotates;
 - The **real part** decides whether the magnitude grows or shrinks: positive grows, negative decays.
 
-![The s-plane: the right half is the growth region, the left half the decay region; points on the imaginary axis oscillate steadily, points inside the left half decay while oscillating, and points on the real axis grow or decay monotonically](/images/05-s-plane-en.svg)
-
-*Figure: one point settles two things at once — how the envelope changes and how fast it spins.*
-
 At $s=2i$ the velocity is the position rotated 90 degrees and stretched to length 2 — twice the rotation rate.
 
 At $s=-0.5+i$ the exponential splits: one factor handles decay, the other rotation. It can also be read geometrically: moving $1$ to $s$ takes a rotation plus a stretch, and that same combination is the constant relation between velocity and position. The decisive point is that the rotation exceeds 90 degrees, so velocity always carries a component pointing back toward the origin — the radius can only shrink, and the trajectory spirals inward.

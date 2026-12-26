@@ -120,10 +120,6 @@ This can feel like a strange way to think about a sine wave, since we are used t
 
 Likewise, frequencies $2$ and $-2$ contribute another sine component, and so on. **The sine waves we were looking for correspond to pairs of counter-rotating vectors.**
 
-![A counter-rotating pair on the unit circle: the imaginary parts cancel, the sum oscillates along the real axis, and the matching cosine is traced on the right](/images/04-counter-rotating-en.svg)
-
-*Figure: a sine wave is not one spinning arrow but the sum of two mirrored ones.*
-
 ### What $e^{it}$ is
 
 The central object is the complex exponential $e^{it}$: as $t$ advances, it walks around the unit circle at a steady rate.

@@ -26,11 +26,11 @@ test("proof block CSS keeps a theme-aware vertical rule", async () => {
   const css = await readFile(new URL("../../app/campus-notes.css", import.meta.url), "utf8");
   assert.match(
     css,
-    /\[data-reading-preset="campus-notes"\] \.prose blockquote\[data-note-emphasis="proof"\] \{/,
+    /\[data-study-blocks\] \.prose blockquote\[data-note-emphasis="proof"\] \{/,
   );
   assert.match(css, /border-left: 3px double/);
   assert.match(
     css,
-    /html\[data-theme="dark"\] \[data-reading-preset="campus-notes"\] \.prose blockquote\[data-note-emphasis="proof"\] \{/,
+    /html\[data-theme="dark"\] \[data-study-blocks\] \.prose blockquote\[data-note-emphasis="proof"\] \{/,
   );
 });

@@ -180,10 +180,6 @@ $$
 
 the same condition read differently. Ball notes this reading is useful in exams: if you derive something like $\delta\le 3$, the sign has gone wrong — the threshold must have the form "$\delta$ at least something", because more patience can only help sustain cooperation.
 
-![The grim trigger threshold: the value of cooperating, 2/(1−δ), rises with δ and crosses the one-shot gain from defecting, 3, at δ=1/3; only the shaded region δ≥1/3 is an equilibrium](/images/infinitely-repeated-games-grim-trigger-en.svg)
-
-*Figure: the two lines cross at $\delta=\dfrac{1}{3}$ — defection pays to the left, cooperation to the right, and the crossing point is the threshold.*
-
 **Outcome and strategy must be separated.** A student asks whether, since the equilibrium has us cooperating forever, one may say "the equilibrium is cooperate forever". Ball says no. The **outcome** is $(C,C),(C,C),\dots$, the path the profile generates; the **strategy** is the piecewise function above, which prescribes very different behaviour at histories that would follow a deviation. And the profile's **outcome** is permanent cooperation for every $\delta$; it is an **equilibrium** only when $\dfrac{\delta\ge1}{3}$. The two statements must be kept apart.
 
 ## Tit for tat: why a gentler punishment fails

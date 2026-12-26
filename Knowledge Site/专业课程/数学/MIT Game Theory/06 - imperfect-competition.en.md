@@ -293,10 +293,6 @@ $$
 
 Verify it: given a rival at $c$, charging more sells nothing (profit 0), charging less loses money on every unit (negative profit), charging $c$ earns 0. Nothing is strictly better, so it is a Nash equilibrium. Uniqueness takes longer: if both are above $c$ but unequal, the higher-priced firm sells nothing and can take the whole market by pricing below $\min\{p_2,1\}$; if they are equal and above $c$, each wants to shave a hair and take everything; if one sits exactly at $c$ and the other is higher, the low one can raise its price slightly, stay under the rival, and earn a positive profit; if either is below $c$, that firm is losing money and prefers to move to $c$. Every other configuration is eliminated.
 
-![Cournot price falls slowly from the monopoly price 0.6 toward marginal cost 0.2 as firms are added, while Bertrand reaches 0.2 with only two firms](/images/imperfect-competition-markup-en.svg)
-
-*Figure: with the same demand and cost, Cournot needs the number of firms to grow without bound before reaching $c$; Bertrand needs two. Both paths end at the same place, an order of magnitude apart in speed.*
-
 The second substantive conclusion follows: **the competitive outcome that Cournot reaches only in the limit, Bertrand reaches with two firms**. The motive to "cut by a hair and take the entire market" is extremely strong, and it pushes the price all the way to cost. Model choice is therefore not a technicality — with the same two firms, one model predicts a markup of $\frac{1-c}{3}$ and the other predicts zero.
 
 Finally, the boundaries. Bertrand's conclusion rests on three assumptions: perfectly homogeneous products, no capacity constraints, and fully informed consumers. None of the three holds for mobile plans, airlines, or coffee, so observing prices above marginal cost is not a refutation. Ball's stance: both models are reasonable and they disagree sharply, so the intellectual work is deciding which one the market in front of you resembles.

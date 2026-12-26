@@ -186,10 +186,6 @@ $$
 
 These are the building blocks from which the general solution will be assembled.
 
-![Four mode curves, all flat at both ends of the rod: n=0 is a constant that never decays, while n=1, 2 and 3 oscillate faster and decay at 1×, 4× and 9× respectively](/images/03-heat-modes-en.svg)
-
-*Figure: one family of building blocks differing only in frequency — the denser the wave, the faster it is flattened.*
-
 ## Takeaways
 
 - "Solving the heat equation" means satisfying three constraints at once: the PDE, the boundary conditions, and the initial condition; the last two carry the difficulty.

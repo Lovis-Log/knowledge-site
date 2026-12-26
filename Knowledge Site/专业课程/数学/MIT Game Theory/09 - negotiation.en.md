@@ -252,10 +252,6 @@ The two differ by a factor $\delta$, so **the first mover has an advantage**. Th
 
 Writing out the payoffs makes the comparison exact: with the seller first the seller keeps $\frac{v}{1+\delta}$ and the buyer keeps $v-\frac{v}{1+\delta}=\frac{\delta v}{1+\delta}$; with the buyer first the buyer pays $\frac{\delta v}{1+\delta}$ and keeps $\frac{v}{1+\delta}$, while the seller keeps only $\frac{\delta v}{1+\delta}$. So **the first proposer always takes $\frac{v}{1+\delta}$ of the surplus $v$ and the second takes $\frac{\delta v}{1+\delta}$**; the factor $\delta$ between the two prices is just that split seen from the two sides.
 
-![With the seller proposing first the price v/(1+δ) always exceeds the buyer-first price δv/(1+δ), and both converge to v/2 as δ approaches 1](/images/negotiation-first-mover-en.svg)
-
-*Figure: the first-mover advantage fades as patience rises. At δ→1 the two curves meet at v/2, because "tomorrow" is barely different from "today".*
-
 As $\delta\to1$ both curves converge to $\dfrac{v}{2}$ and the advantage **disappears**. Why? Because $\delta\to1$ means both sides are extremely patient, and "the other side proposes first tomorrow" is then almost indistinguishable from "I propose first today". Ball gives a second reading: $\delta\to1$ can also mean the interval between offers is tiny — if the two of you counter every millisecond, who speaks first really does not matter.
 
 He closes with a **heuristic derivation** that avoids the full recursion, and it is worth memorising. With $n$ large, period 0 and period 2 are nearly identical situations (roughly a billion periods remain in both cases), so set $P_0^\ast\approx P_2^\ast$. The even-period recursion gives

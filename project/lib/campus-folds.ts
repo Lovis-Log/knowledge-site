@@ -7,12 +7,39 @@ import {
   classifyBlockquote,
   type CampusFoldMeta,
 } from "./note-emphasis";
+import {
+  CAMPUS_STUDY_BOOKS,
+  supportsStudyBlocks,
+  type StudyBlockProfile,
+} from "./study-blocks";
 
 /**
- * The five campus courses with interactive folding & knowledge cards
- * (lectures + homework). Engineering Drawing is intentionally excluded.
+ * Interactive study books with folding & knowledge cards.
+ * Engineering Drawing and `原文` chapters are excluded.
  */
-export { STUDY_BOOKS as CAMPUS_INTERACTIVE_BOOKS, supportsStudyBlocks as isCampusInteractiveBook } from "./study-blocks";
+export { CAMPUS_STUDY_BOOKS as CAMPUS_INTERACTIVE_BOOKS };
+export { supportsStudyBlocks as isCampusInteractiveBook };
+
+/**
+ * Extract numbered `[N] ...` paragraphs from a paired `.translation.md` body
+ * for inline per-paragraph collapsible translations in `english-news-reading`.
+ */
+export function parseNumberedTranslations(markdown?: string): Map<number, string> {
+  const map = new Map<number, string>();
+  if (!markdown) return map;
+  const blocks = markdown.trim().split(/\r?\n\s*\r?\n/);
+  for (const raw of blocks) {
+    const block = raw.trim();
+    const match = /^\[(\d+)\]\s+([\s\S]+)$/.exec(block);
+    if (!match) continue;
+    const num = Number(match[1]);
+    const text = match[2].replace(/\r?\n/g, " ").trim();
+    if (Number.isFinite(num) && text) {
+      map.set(num, text);
+    }
+  }
+  return map;
+}
 
 export const FOLD_OPEN_EVENT = "lovismind:fold-open";
 
@@ -982,15 +1009,337 @@ function groupCards(nodes: RootContent[]): RootContent[] {
   return out;
 }
 
+function groupExplicitBlockquoteFolds(nodes: RootContent[]): RootContent[] {
+  const out: RootContent[] = [];
+  let inSelfCheck = false;
+  let i = 0;
+
+  while (i < nodes.length) {
+    const node = nodes[i];
+    if (!isElement(node)) {
+      out.push(node);
+      i += 1;
+      continue;
+    }
+
+    const depth = headingDepth(node);
+    if (depth === 2) {
+      const title = plainText(node).trim();
+      inSelfCheck = /^(?:理解检验|自测|课后思考|思考题|Check Your Understanding|Self-Check)/i.test(title);
+    }
+
+    if (node.tagName === "blockquote") {
+      const { label, firstP, hasRest } = blockquoteLeadLabel(node);
+      const meta = campusBlockquoteFold(label);
+      if (meta) {
+        if (firstP && !hasRest) markSoloLead(firstP);
+        out.push(makeFoldWrapper(meta, [node]));
+        i += 1;
+        continue;
+      }
+    }
+
+    // Inside a self-check section, allow bold `**参考答案**` / `**Answer**` paragraphs to fold.
+    if (inSelfCheck && node.tagName === "p") {
+      const info = leadingStrongInfo(node);
+      if (info && /^(?:参考答案|答案|自测答案|解答|解析|Reference answer|Answer|Solution)(?:$|\s*[：:.。]|\s*[（(])/i.test(info.label)) {
+        const meta = campusProseFold(info.label) ?? { zh: "参考答案", en: "Reference answer", kind: "solution" as const };
+        const group: RootContent[] = [node];
+        let j = i + 1;
+        while (j < nodes.length) {
+          const next = nodes[j];
+          if (isWhitespaceText(next)) {
+            group.push(next);
+            j += 1;
+            continue;
+          }
+          if (!isElement(next)) {
+            group.push(next);
+            j += 1;
+            continue;
+          }
+          if (headingDepth(next) !== undefined || next.tagName === "hr" || next.tagName === "blockquote") break;
+          if (next.tagName === "p") {
+            const nextInfo = leadingStrongInfo(next);
+            if (nextInfo && !isContinuationBold(nextInfo.label)) break;
+            if (/^\d+\s*[.．、]/.test(plainText(next).trimStart())) break;
+          }
+          group.push(next);
+          j += 1;
+        }
+        while (group.length > 1 && isWhitespaceText(group[group.length - 1])) {
+          group.pop();
+          j -= 1;
+        }
+        if (!info.hasRest && group.length > 1) markSoloLead(node);
+        out.push(makeFoldWrapper(meta, group));
+        i = j;
+        continue;
+      }
+    }
+
+    out.push(node);
+    i += 1;
+  }
+
+  return out;
+}
+
+function paragraphNumberOf(el: HtmlElement): number | null {
+  if (el.tagName !== "p") return null;
+  const first = el.children.find((child) => child.type !== "text" || Boolean(child.value && child.value.trim()));
+  if (!first || first.type !== "text" || typeof first.value !== "string") return null;
+  const match = /^\[(\d+)\](?=\s)/.exec(first.value);
+  return match ? Number(match[1]) : null;
+}
+
+function splitReadingQuestionItem(li: HtmlElement): HtmlElement {
+  // Reading comprehension items in `## 雅思迁移` look like:
+  // `1. Question?\n定位：[6]–[12]\n依据：...\n答案：...`
+  // Keep the question visible and fold `定位 / 依据 / 答案` inside `.fold-proof`.
+  const children = li.children as RootContent[];
+  if (!children.length) return li;
+
+  const splitInlineNodes = (inlineChildren: HtmlElement["children"]): [HtmlElement, HtmlElement] | null => {
+    const splitIndex = inlineChildren.findIndex(
+      (child) => child.type === "text" && /\r?\n\s*定位\s*[：:]/.test(child.value),
+    );
+    if (splitIndex < 0) return null;
+    const targetNode = inlineChildren[splitIndex] as { type: "text"; value: string };
+    const match = /(\r?\n\s*)(定位\s*[：:][\s\S]*)$/.exec(targetNode.value);
+    if (!match) return null;
+    const beforeText = targetNode.value.slice(0, match.index);
+    const afterText = match[2];
+    const questionChildren = [
+      ...inlineChildren.slice(0, splitIndex),
+      ...(beforeText ? [{ type: "text" as const, value: beforeText }] : []),
+    ];
+    const answerChildren = [
+      { type: "text" as const, value: afterText },
+      ...inlineChildren.slice(splitIndex + 1),
+    ];
+    const questionP: HtmlElement = { type: "element", tagName: "p", properties: {}, children: questionChildren };
+    const answerP: HtmlElement = { type: "element", tagName: "p", properties: {}, children: answerChildren };
+    return [questionP, answerP];
+  };
+
+  // Case A: Loose `<li>` wrapping a single `<p>` containing newline-separated `定位：` lines.
+  const blockElements = children.filter((c) => isElement(c));
+  const firstEl = blockElements.find((c): c is HtmlElement => c.tagName === "p");
+  if (firstEl && blockElements.length === 1) {
+    const pair = splitInlineNodes(firstEl.children);
+    if (pair) {
+      const fold = makeFoldWrapper(
+        { zh: "答案与定位", en: "Answer & location", kind: "solution" },
+        [pair[1]],
+      );
+      return { ...li, children: [pair[0], fold] };
+    }
+  }
+
+  // Case B: Tight `<li>` whose children are directly inline text/emphasis nodes without a `<p>`.
+  if (blockElements.every((el) => el.tagName !== "p" && el.tagName !== "div")) {
+    const pair = splitInlineNodes(li.children);
+    if (pair) {
+      const fold = makeFoldWrapper(
+        { zh: "答案与定位", en: "Answer & location", kind: "solution" },
+        [pair[1]],
+      );
+      return { ...li, children: [pair[0], fold] };
+    }
+  }
+
+  // Case C: Multiple `<p>` children inside `<li>`, where a later `<p>` starts with `定位：`.
+  const locIdx = children.findIndex(
+    (c) => isElement(c) && c.tagName === "p" && /^\s*定位\s*[：:]/.test(plainText(c)),
+  );
+  if (locIdx > 0) {
+    const fold = makeFoldWrapper(
+      { zh: "答案与定位", en: "Answer & location", kind: "solution" },
+      children.slice(locIdx),
+    );
+    return { ...li, children: [...children.slice(0, locIdx), fold] as HtmlElement["children"] };
+  }
+
+  return li;
+}
+
 /**
- * Rehype plugin that wraps campus proofs/solutions/homework analyses into
- * `.fold-proof` blocks and groups theorems/properties/examples into `.math-item-card`
- * containers while keeping every text node and KaTeX expression in exact DOM order.
+ * Transform `english-news-reading` articles:
+ * 1. Inject per-paragraph collapsible Chinese translations under `[N]` English paragraphs.
+ * 2. Wrap each `###` under `## 长难句拆解` into a `.math-item-card` (`expression`) with
+ *    the structural breakdown folded under the original sentence.
+ * 3. Fold IELTS reading comprehension answers (`定位 / 依据 / 答案`) under each question.
+ * 4. Support explicit blockquote folds & key takeaway / expression cards.
  */
-export function rehypeCampusInteractive() {
+function transformEnglishNews(
+  nodes: RootContent[],
+  inlineTranslations?: ReadonlyMap<number, string>,
+): RootContent[] {
+  const base = groupExplicitBlockquoteFolds(nodes);
+  const out: RootContent[] = [];
+  let section = "";
+  let inReadingQuestions = false;
+  let i = 0;
+
+  while (i < base.length) {
+    const node = base[i];
+    if (!isElement(node)) {
+      out.push(node);
+      i += 1;
+      continue;
+    }
+
+    const depth = headingDepth(node);
+    if (depth === 2) {
+      section = plainText(node).trim();
+      inReadingQuestions = false;
+      out.push(node);
+      i += 1;
+      continue;
+    }
+
+    // 1. Inline paragraph translation fold under `[N] ...` in `## 英语原文`
+    if (section === "英语原文" && inlineTranslations?.size && node.tagName === "p") {
+      const num = paragraphNumberOf(node);
+      out.push(node);
+      if (num !== null) {
+        const translated = inlineTranslations.get(num);
+        if (translated) {
+          const trP: HtmlElement = {
+            type: "element",
+            tagName: "p",
+            properties: { lang: "zh-CN" },
+            children: [{ type: "text", value: translated }],
+          };
+          out.push(
+            makeFoldWrapper(
+              { zh: `[${num}] 中文译文`, en: `[${num}] Chinese translation`, kind: "translation" },
+              [trP],
+            ),
+          );
+        }
+      }
+      i += 1;
+      continue;
+    }
+
+    // 2. Sentence breakdown cards under `## 长难句拆解`
+    if (section === "长难句拆解" && depth === 3) {
+      const headingLabel = plainText(node).trim();
+      const cardChildren: RootContent[] = [node];
+      const breakdownChildren: RootContent[] = [];
+      let seenOriginalSentence = false;
+      let j = i + 1;
+
+      while (j < base.length) {
+        const next = base[j];
+        if (isWhitespaceText(next)) {
+          if (seenOriginalSentence) breakdownChildren.push(next);
+          else cardChildren.push(next);
+          j += 1;
+          continue;
+        }
+        if (isElement(next)) {
+          const nextDepth = headingDepth(next);
+          if (nextDepth !== undefined && nextDepth <= 3) break;
+          if (next.tagName === "hr") break;
+          if (!seenOriginalSentence && next.tagName === "p") {
+            const lead = leadingStrongInfo(next);
+            if (lead && /^原句(?:$|\s*[：:])/.test(lead.label)) {
+              cardChildren.push(next);
+              seenOriginalSentence = true;
+              j += 1;
+              continue;
+            }
+          }
+        }
+        if (seenOriginalSentence) breakdownChildren.push(next);
+        else cardChildren.push(next);
+        j += 1;
+      }
+
+      while (breakdownChildren.length && isWhitespaceText(breakdownChildren[breakdownChildren.length - 1])) {
+        breakdownChildren.pop();
+      }
+
+      if (seenOriginalSentence && breakdownChildren.some((c) => !isWhitespaceText(c))) {
+        cardChildren.push(
+          makeFoldWrapper(
+            { zh: "结构剖析与写作迁移", en: "Breakdown & writing transfer", kind: "analysis" },
+            breakdownChildren,
+          ),
+        );
+      }
+
+      const card: HtmlElement = {
+        type: "element",
+        tagName: "div",
+        properties: {
+          className: ["math-item-card"],
+          "data-card-kind": "expression",
+          "data-card-label": `长难句 · ${headingLabel}`,
+        },
+        children: cardChildren as HtmlElement["children"],
+      };
+      out.push(card);
+      i = j;
+      continue;
+    }
+
+    // 3. IELTS Reading comprehension answer folds under `## 雅思迁移` -> `**阅读**`
+    if (section === "雅思迁移") {
+      if (node.tagName === "p") {
+        const lead = leadingStrongInfo(node);
+        if (lead && /^阅读(?:$|\s*[：:])/.test(lead.label)) inReadingQuestions = true;
+        else if (lead && /^写作(?:$|\s*[：:])/.test(lead.label)) inReadingQuestions = false;
+      }
+      if (inReadingQuestions && node.tagName === "ol") {
+        const nextChildren = node.children.map((child) =>
+          isElement(child) && child.tagName === "li" ? splitReadingQuestionItem(child) : child,
+        );
+        out.push({ ...node, children: nextChildren as HtmlElement["children"] });
+        i += 1;
+        continue;
+      }
+    }
+
+    out.push(node);
+    i += 1;
+  }
+
+  return out;
+}
+
+/**
+ * Rehype plugin that transforms study blocks according to the active domain profile
+ * while keeping every text node and KaTeX expression in exact DOM order.
+ */
+export function rehypeStudyBlocks(options?: {
+  profile?: StudyBlockProfile;
+  inlineTranslations?: ReadonlyMap<number, string>;
+}) {
+  const profile = options?.profile ?? "campus-stem";
+  const inlineTranslations = options?.inlineTranslations;
   return (tree: HtmlRoot) => {
     if (!Array.isArray(tree.children)) return;
-    const folded = groupFolds(tree.children);
-    tree.children = groupCards(folded);
+    if (profile === "campus-stem" || profile === "pro-stem") {
+      const folded = groupFolds(tree.children);
+      tree.children = groupCards(folded);
+      return;
+    }
+    if (profile === "english-news") {
+      tree.children = transformEnglishNews(tree.children, inlineTranslations);
+      return;
+    }
+    // `ai-engineering` and `curated-notes`: fluid prose with explicit blockquote cards & folds.
+    tree.children = groupExplicitBlockquoteFolds(tree.children);
   };
+}
+
+/**
+ * Backward-compatible alias for the five campus courses.
+ */
+export function rehypeCampusInteractive() {
+  return rehypeStudyBlocks({ profile: "campus-stem" });
 }

@@ -46,10 +46,6 @@ But drawing the whole 3D grid gets messy. The practical move: **follow only the 
 
 Three standard basis vectors:
 
-![Left: 3D axes and a 2×1×1 box with coloured arrows for î, ĵ, k̂; right: after a 90° turn about y the box is 1×1×2, with î pointing to −z and k̂ to +x](/images/la05-3d-rotation-en.svg)
-
-*Figure: a 3D linear map is fixed by where the three basis vectors land; those landings are the columns.*
-
 $$
 \hat{\imath} = \begin{bmatrix}1\\0\\0\end{bmatrix},
 \qquad

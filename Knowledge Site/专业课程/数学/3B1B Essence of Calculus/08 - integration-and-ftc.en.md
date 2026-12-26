@@ -113,10 +113,6 @@ And that limit is, geometrically, the area between the curve and the horizontal 
 
 ## The area function and its sliver
 
-![The region under v(t)=t(8−t) from 0 to T=5.5 filled by eleven thin rectangles, with one heavier sliver at the right of width dt and height v(T), its area about v(T)·dt](/images/08-integration-area-en.svg)
-
-*Figure: the sum of thin rectangles approaches the area under the curve; treat the right endpoint as a variable and the extra sliver is $dA$.*
-
 Someone will object: what does this help? You have traded one hard problem (find the distance) for another equally hard one (find the area).
 
 Fair. If velocity and distance were the only pair of concepts that mattered, all this area business would be a detour and you could go straight to antiderivatives.

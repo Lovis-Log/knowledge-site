@@ -56,9 +56,6 @@ His argument isn't blind optimism. It proceeds through a systematic framework: l
 
 Grant's core method is to analyze math along three layers, then reason about AI disruption at each one.
 
-![Math's Three-Layer Framework: Research activities produce value, value justifies funding. When AI disrupts research activities, the value chain and funding chain don't react linearly.](/images/math-framework-en.svg)
-*Figure: Math's three layers — research activities produce value, value justifies funding. AI disruption at the activity layer doesn't linearly propagate to value or funding.*
-
 ### Research Activities: What Mathematicians Actually Do
 
 Most people think mathematicians prove theorems — a machine that turns coffee into theorems. But Grant insists that's only one piece. He quotes a widely circulated line: good mathematicians prove theorems, great mathematicians make conjectures, the greatest mathematicians write definitions.

@@ -46,10 +46,6 @@ The answer here: mathematicians **decline the question** and instead list rules.
 
 Start with something that is neither an arrow nor a list: a **function**.
 
-![Left: the curves sin x, cos x, and sin x+cos x, showing functions can be added; right: differentiation written as a 4×4 matrix in the basis 1, x, x², x³](/images/la16-derivative-matrix-en.svg)
-
-*Figure: functions close under addition and scaling, so they are vectors; once a basis is chosen, differentiation is a matrix.*
-
 Two functions can be added. The definition is natural: add the outputs point by point.
 
 $$

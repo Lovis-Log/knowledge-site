@@ -46,10 +46,6 @@ sources:
 
 Jennifer 的基向量，用我们的坐标写出来是
 
-![左：标准方格网上的箭头 (3,2)；右：由 b₁=(2,1)、b₂=(−1,1) 张成的斜网格，同一支箭的坐标是 (5/3,1/3)](/images/la13-change-of-basis-zh.svg)
-
-*图：同一个箭头，两套坐标；网格不是空间的固有属性，只是记账方式。*
-
 $$
 b_1 = \begin{bmatrix}2\\1\end{bmatrix},
 \qquad

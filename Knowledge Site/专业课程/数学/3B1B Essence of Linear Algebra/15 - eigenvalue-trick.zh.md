@@ -45,10 +45,6 @@ sources:
 
 **事实一：迹 = 特征值之和。**
 
-![抛物线 λ²−10λ+9 与 λ 轴交于 1 和 9，顶点在 (5,−16)；虚线标出均值 m=5，水平括号标出 d=4](/images/la15-eigenvalue-trick-zh.svg)
-
-*图：两个根关于均值 m 对称，距离 d=√(m²−p)；于是 λ=m±d。*
-
 $$
 \operatorname{tr}(A) = a + d = \lambda_1 + \lambda_2 .
 $$

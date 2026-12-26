@@ -86,10 +86,6 @@ For a specific $dt$, $\dfrac{ds}{dt}$ is the slope of a line through two distinc
 
 So the honest-to-goodness mathematical derivative is not the slope between two nearby points. It is **the slope of the tangent at a single point**.
 
-![The curve t³ at t=2 with its secant and tangent: three panels take dt=0.5, 0.25, 0.05, giving secant slopes of 15.25, 13.56, and 12.30 against a fixed tangent slope of 12](/images/02-paradox-of-the-derivative-secant-en.svg)
-
-*Figure: the same "let the points close in" move, with the secant swinging toward the tangent — the smaller dt, the closer the slope to 12. The limit is the tangent's slope.*
-
 ### Three ways to misread this
 
 The step is easy to misread in three ways, each worth ruling out:

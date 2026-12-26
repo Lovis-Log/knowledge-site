@@ -88,10 +88,6 @@ In words: **the rate at which temperature changes in time is proportional to its
 
 The high-level intuition is that where the temperature profile curves, it tends to change faster in the direction of that curvature. Because the rule is written with partial derivatives, it is called a partial differential equation.
 
-![Heat equation intuition: a point on a bump sits above its neighbours' average and cools, shown by a downward arrow; a point in a dip sits below the average and warms, shown by an upward arrow](/images/02-heat-curvature-en.svg)
-
-*Figure: the sign of the second derivative sets the direction — bumps are flattened, dips are filled.*
-
 The naming has an unfortunate side effect: to an outsider, "partial" sounds like a tamer version of "ordinary". The truth is the opposite — PDEs tell a far richer story and are much harder to solve, largely because they model infinitely many values changing in concert.
 
 The general heat equation covers bodies of any dimension, which means more inputs. This lecture stays with the one-dimensional rod, because giving time its own axis already pushes the picture into three dimensions.

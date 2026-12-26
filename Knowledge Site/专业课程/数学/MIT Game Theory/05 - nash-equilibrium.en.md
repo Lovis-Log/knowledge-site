@@ -367,10 +367,6 @@ $$
 
 Both solutions lie in $(0,1)$, so the assumption that both players really mix is consistent. The step also needs more than the necessity of indifference: at $P_1=\dfrac{2}{3}$ player 2's two pure strategies both pay $\dfrac{2}{3}$, tied for the maximum, so mixing $\tfrac13 C+\tfrac23 R$ also pays $\dfrac{2}{3}$ and, by the previous section's test, is a best response for player 2; at $P_2=\dfrac{1}{3}$ the same argument covers player 1.
 
-![Best-response correspondences in the Boston game: the horizontal axis is player 1's probability of going to the Celtics and the vertical axis is player 2's; the ink staircase jumps from x=0 to x=1 at y=1/3, the ochre staircase jumps from y=0 to y=1 at x=2/3, and the two staircases cross at (0,0), (1,1) and (2/3,1/3), the two pure equilibria plus the mixed one](/images/nash-equilibrium-best-response-en.svg)
-
-*Figure: the crossings of the two staircases are exactly the Nash equilibria. Note that player 1's mixing probability $P_1=\dfrac{2}{3}$ sits on player 2's staircase, and $P_2=\dfrac{1}{3}$ sits on player 1's.*
-
 ### Whose indifference whose probability delivers
 
 Lining the two equations up reveals something that looks like a transcription error: $P_1$ appears in player 2's indifference condition, and $P_2$ in player 1's.

@@ -195,10 +195,6 @@ The lesson: **values cannot be compared cell by cell**. Payoffs rise everywhere 
 
 We have met this game before, with two numbers per cell. Its value is 0, and each player's unique security strategy is $\frac12 T+\frac12 B$ and $\frac12 L+\frac12 R$. Pure strategies guarantee −1; mixing lifts the guarantee to 0 — the same mechanism as rock-paper-scissors.
 
-![In matching pennies the worst gain traces a tent as the mixing probability p runs from 0 to 1, peaking at 0 when p=1/2 while both pure strategies give only −1](/images/zero-sum-security-gain-en.svg)
-
-*Figure: the worst gain $\mathrm{WG}$ is the lower envelope of two linear payoffs, hence concave, so its maximum is interior — the geometric reason mixing is indispensable.*
-
 A student asks whether the value must be 0 whenever no strictly dominant strategy exists. Ball says no, and adds a useful line: **a player can have a strictly dominant strategy and still lose badly**. Dominance only says "better than my other strategies", not "good". The two ideas are frequently conflated.
 
 ## Security strategies are Nash equilibria

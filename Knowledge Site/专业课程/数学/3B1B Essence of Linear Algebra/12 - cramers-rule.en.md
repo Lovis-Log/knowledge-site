@@ -72,10 +72,6 @@ But that is a special case, not a general method.
 
 So switch to a quantity whose behaviour under the map is controllable: **area**.
 
-![Three parallelograms: the columns (2,1) and (1,1) of A give area 1; replacing the first with (−4,−2) gives −2; replacing the second makes the columns collinear, area 0](/images/la12-cramer-en.svg)
-
-*Figure: swapping a column for v changes the area; the ratio of areas is the unknown — x=−2, y=0.*
-
 Look at the parallelogram spanned by $\hat{\imath}$ and the input $(x,y)$:
 
 - The base is $\hat{\imath}$, of length 1;

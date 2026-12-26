@@ -183,10 +183,6 @@ Check on the uniform two-bidder case: $g(x)=1$, $\underline v=0$, so the integra
 
 One distinction matters here: **equal expectations do not mean equal risk**. In the second price the winner's payment is random — it could be $0.01$ or $0.99$. In the first price it is always $\dfrac{v_i}{2}$, perfectly certain. For risk-neutral bidders the two payments are equivalent; for risk-averse bidders they are not. Ball assumes risk neutrality throughout, and that assumption later becomes a hidden hypothesis of revenue equivalence. The auctioneer, likewise, is assumed to care only about expected revenue, not its variance.
 
-![Left: the three formats' equilibrium bid functions differ completely — the second price is the 45-degree line, the first price is v/2, the all-pay auction is v-squared over 2. Right: the expected payment of each type coincides across all three, at v-squared over 2](/images/revenue-equivalence-bids-vs-payment-en.svg)
-
-*Figure: different rules, different bids, yet the expected payment sits on one and the same curve. That is precisely what revenue equivalence has to explain.*
-
 ## What counts as an auction
 
 ### Three objects

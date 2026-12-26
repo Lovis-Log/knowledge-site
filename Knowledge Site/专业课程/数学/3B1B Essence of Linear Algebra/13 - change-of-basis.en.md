@@ -46,10 +46,6 @@ Two translation questions follow:
 
 Jennifer's basis vectors, written in our coordinates, are
 
-![Left: the arrow (3,2) on the standard grid; right: the slanted grid spanned by b₁=(2,1) and b₂=(−1,1), where the same arrow reads (5/3,1/3)](/images/la13-change-of-basis-en.svg)
-
-*Figure: one arrow, two coordinate readings; a grid is not intrinsic to space, only a way of keeping books.*
-
 $$
 b_1 = \begin{bmatrix}2\\1\end{bmatrix},
 \qquad

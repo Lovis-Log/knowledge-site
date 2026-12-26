@@ -217,10 +217,6 @@ The converse fails; the next example shows it.
 
 ## Counterexample: $x^n$ on $[0,1]$
 
-![Figure](/images/uniform-convergence-rich-en.svg)
-
-*Figure：Pointwise vs. uniform quantifiers, and why xⁿ cannot enter the ε-band。*
-
 As above, $f_n(x)=x^n\to f$ pointwise, where $f(1)=1$ and $f(x)=0$ for $x<1$. But the convergence is **not uniform**.
 
 **Proof.** Each $f_n$ is continuous, with $f_n(0)=0$ and $f_n(1)=1$. By the intermediate value theorem there is $x_n\in(0,1)$ with

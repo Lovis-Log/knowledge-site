@@ -67,10 +67,6 @@ The lesson opens the lecture: **relations among rows constrain the columns**. To
 
 ## The four subspaces
 
-![The four fundamental subspaces of an m by n matrix, with their dimensions, bases, and the two orthogonality relations](/images/four-subspaces-rich-en.svg)
-
-*Figure: the four subspaces, their dimensions and bases, and the two orthogonality relations.*
-
 For an $m\times n$ matrix $A$:
 
 | Subspace | Notation | Definition | Lives in | Dimension |

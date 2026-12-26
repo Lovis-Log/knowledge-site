@@ -49,10 +49,6 @@ This lecture answers exactly that. The answer comes in two steps: a ladder probl
 
 Points on the circle satisfy $x^2 + y^2 = 25$, which is the Pythagorean theorem in disguise: the distance from the origin to $(x,y)$ is 5, so the sum of the squares of the two legs equals the square of the hypotenuse.
 
-![Left: the tangent at (3,4) on the circle x²+y²=25, slope −3/4, with the dashed radius of slope 4/3; right: a 5 m ladder against a wall, top sliding down at 1 m/s and foot moving out at 4/3 m/s](/images/06-implicit-circle-en.svg)
-
-*Figure: the tangent is perpendicular to the radius, and implicit differentiation gives the same slope; the ladder just adds time to the same constraint.*
-
 We want the tangent slope at $(3,4)$. There is a geometric shortcut: the tangent is perpendicular to the radius at that point. The radius has slope $\dfrac{4}{3}$, so the tangent has slope $-\dfrac{3}{4}$.
 
 But that shortcut works only for circles. Another curve offers no "radius" to speak of, so a general method is needed.

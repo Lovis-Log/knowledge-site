@@ -35,10 +35,6 @@ But a matrix need not be square. Once rows and columns differ in number, it desc
 
 The rule is simple once you think it through:
 
-![Three rows: a 3×2 matrix carries the plane into space, a 2×3 presses space onto a plane, and a 1×2 presses the plane onto a number line; each row labels input and output dimensions](/images/la08-nonsquare-en.svg)
-
-*Figure: rows count outputs, columns count inputs — a matrix's shape is a dimension ledger.*
-
 - **Columns = dimension of the input space.** Each column is "where one basis vector lands," so the number of columns is the number of input basis vectors.
 - **Rows = dimension of the output space.** Each column is described by that many coordinates, so the landing spots live in that many dimensions.
 

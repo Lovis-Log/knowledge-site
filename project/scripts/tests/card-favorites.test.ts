@@ -57,8 +57,8 @@ function withDom<T>(html: string, fn: (win: Window) => T): T {
   }
 }
 
-test("scope allows only the 5 campus courses and explicitly excludes engineering drawing", () => {
-  assert.equal(CARD_FAVORITE_BOOKS.length, 5);
+test("scope enables all study books across four sections and explicitly excludes engineering drawing", () => {
+  assert.equal(CARD_FAVORITE_BOOKS.length, 23);
   for (const slug of CARD_FAVORITE_BOOKS) {
     assert.equal(isCardFavoriteBook(slug), true, `${slug} should be enabled`);
   }
@@ -66,8 +66,10 @@ test("scope allows only the 5 campus courses and explicitly excludes engineering
     assert.equal(isCardFavoriteBook(excluded), false, `${excluded} should be excluded`);
   }
   assert.equal(isCardFavoriteBook("campus-engineering-drawing"), false);
-  assert.equal(isCardFavoriteBook("llm-principles"), false);
-  assert.equal(isCardFavoriteBook("english-news-reading"), false);
+  assert.equal(isCardFavoriteBook("llm-principles"), true);
+  assert.equal(isCardFavoriteBook("english-news-reading"), true);
+  assert.equal(isCardFavoriteBook("mit-linear-algebra"), true);
+  assert.equal(isCardFavoriteBook("unknown-book"), false);
 });
 
 test("truncateSafeMathText never slices inside inline LaTeX delimiters", () => {

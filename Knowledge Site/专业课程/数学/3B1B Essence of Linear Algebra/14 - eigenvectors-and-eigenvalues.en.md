@@ -63,10 +63,6 @@ In this example:
 
 Those two families are all of them. Every other vector is turned off its line.
 
-![Left: î, (−1,1), and a generic vector v before the map, with v's span shown dashed; right: after the map î becomes 3î and (−1,1) becomes 2(−1,1), both still on their original lines, while v lands at (4,2), off its former dashed line](/images/la14-eigenvectors-en.svg)
-
-*Figure: the two eigenvectors are merely stretched, keeping their directions, while a generic vector is turned off its own span.*
-
 ## Eigenvalues can be negative
 
 There is no essential difference between stretching and squashing, and none between positive and negative.

@@ -261,10 +261,6 @@ $$
 
 is the symmetric linear equilibrium: both bidders bid half their valuation.
 
-![Left: a triangle between the equilibrium bid line b = v/2 and the 45-degree line where bid equals valuation, showing the shaded surplus; right: with the valuation fixed at 0.8, expected payoff rises then falls, peaking at 0.32 when b = 0.4](/images/bayesian-nash-applications-bid-shading-en.svg)
-
-*Figure: what shading actually gives up. The triangle between the two lines on the left is the part one could have bid but chose not to; on the right, with the valuation fixed, expected payoff is a downward parabola whose peak sits exactly at $\dfrac{v}{2}$.*
-
 The trade-off behind the result deserves its own paragraph. **Bid higher**: you earn less when you win, but you win more often. **Bid lower**: you earn more when you win, but you win less often. The optimal bid balances the two. The derivative makes it concrete: differentiating $b_1(v_1-b_1)$ gives $v_1-2b_1$, zero at $b_1=\dfrac{v_1}{2}$, and the second derivative is $-2<0$, so this is a maximum. The expression $v_1-2b_1$ reads as "the marginal benefit of one more unit of bid (a higher chance of winning) minus the marginal cost (less profit when winning)"; the two are equal at $b_1=\dfrac{v_1}{2}$. Note that the objective is not to win but to earn a lot when winning — bidding the valuation would win more often and earn exactly nothing.
 
 Finally, back to the methodological point: we have only shown that within the linear family the best response is $\dfrac{v}{2}$. Strictly, one must also rule out nonlinear deviations. Here the objective $\dfrac{(v_1-b_1)b_1}{\alpha}$ is concave in $b_1$, so the first-order condition identifies the global maximum and the worry dissolves. Ball leaves the verification as an exercise.

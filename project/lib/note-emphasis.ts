@@ -1,12 +1,22 @@
 /**
- * Semantic classification for campus course blockquotes, knowledge cards,
- * and foldable proof/solution blocks across the five interactive campus books.
+ * Semantic classification for study blockquotes, knowledge cards,
+ * and foldable proof/solution/appendix/translation blocks across all
+ * interactive books (campus STEM, professional courses, AI Era, English news,
+ * and non-original curated notes).
  */
 export type NoteEmphasis = "key" | "proof";
 
-export type CampusCardKind = "theorem" | "property" | "example" | "key" | "pitfall" | "problem";
+export type CampusCardKind =
+  | "theorem"
+  | "property"
+  | "example"
+  | "key"
+  | "pitfall"
+  | "problem"
+  | "pattern"
+  | "expression";
 
-export type CampusFoldKind = "proof" | "solution" | "analysis";
+export type CampusFoldKind = "proof" | "solution" | "analysis" | "appendix" | "translation";
 
 export interface CampusFoldMeta {
   zh: string;
@@ -21,15 +31,23 @@ export interface BlockquoteCardMeta {
   cardLabel?: string;
 }
 
-// Key takeaways, pitfalls, and notices (optionally carrying a subtitle via `：` or `（...）`).
-const KEY_TAKEAWAY_LABELS = /^(关键结论|理解关键|核心结论|核心要点|要点|参数题的通用原则)(?:$|\s*[：:]|\s*[（(])/;
-const PITFALL_LABELS = /^(易错点|易混点|注意|原参考程序与题意不符之处)(?:$|\s*[：:]|\s*[（(])/;
-const STANDALONE_PROBLEM = /^题目\s*[：:]?$/;
-// Numbered labels (`定理 1`, `推论 1.1`, `定理 2''`) and named ones
+// Key takeaways, pitfalls, patterns, expressions, and notices (optionally carrying a subtitle via `：` or `（...）`).
+const KEY_TAKEAWAY_LABELS =
+  /^(?:关键结论|理解关键|核心结论|核心要点|核心观点|核心框架|核心判断|要点|阅读提醒|参数题的通用原则|Key takeaway|Key conclusion|Core insight|Core principle|Core framework|Takeaway)(?:$|\s*[：:]|\s*[（(])/i;
+const PITFALL_LABELS =
+  /^(?:易错点|易混点|注意|常见误区|避坑|边界与局限|原参考程序与题意不符之处|Pitfall|Common pitfall|Common mistake|Caution|Watch out|Limitation)(?:$|\s*[：:]|\s*[（(])/i;
+const PATTERN_LABELS =
+  /^(?:架构对比|设计模式|设计原则|核心\s*Trade-?off|关键权衡|工程实践|工作流模式|决策原则|Architecture comparison|Design pattern|Design principle|Key trade-?off|Trade-?off|Engineering pattern|Workflow pattern)(?:$|\s*[：:]|\s*[（(])/i;
+const EXPRESSION_LABELS =
+  /^(?:地道表达|核心表达|高频搭配|长难句|写作迁移|Useful expression|Key expression|Idiom)(?:$|\s*[：:]|\s*[（(])/i;
+const STANDALONE_PROBLEM = /^(?:题目|Problem)\s*[：:]?$/i;
+
+// Numbered labels (`定理 1`, `推论 1.1`, `定理 2''`, `Theorem 1`) and named ones
 // (`握手定理`, `Stolz 定理`, `动量守恒定律`, `迈耶公式`, `惯性定理`).
 const NUMBERED_THEOREM =
-  /^(?:定理|推论|引理|命题)(?:\s*\d+(?:\.\d+)*['′’]*)?(?:$|\s*[：:.。]$|\s*[（(])/;
-const NUMBERED_PROPERTY = /^性质(?:\s*\d+(?:\.\d+)*)?(?:$|\s*[：:.。]$|\s*[（(])/;
+  /^(?:(?:定理|推论|引理|命题)(?:\s*\d+(?:\.\d+)*['′’]*)?|(?:Theorem|Corollary|Lemma|Proposition)(?:\s+\d+(?:\.\d+)*['′’]*)?)(?:$|\s*[：:.。]$|\s*[（(])/i;
+const NUMBERED_PROPERTY =
+  /^(?:性质(?:\s*\d+(?:\.\d+)*)?|Property(?:\s+\d+(?:\.\d+)*)?)(?:$|\s*[：:.。]$|\s*[（(])/i;
 const NAMED_THEOREM_SUFFIX =
   /(?:定理|定律|推论|引理|命题|公式|法则|准则|判据|判别法)(?:\s*[（(][^）)]*[）)])?$/;
 const NAMED_PROPERTY_SUFFIX = /性质(?:\s*[（(][^）)]*[）)])?$/;
@@ -40,7 +58,7 @@ const NAMED_REJECT_LEAD =
   /^(?:[（(]\s*(?:\d+|[一二三四五六七八九十]+)\s*[）)]|\d+\s*[.．、)）]|[一二三四五六七八九十]+\s*、|为什么|为何|怎样|如何|什么|何时|哪些|哪|关于|浅谈|例题?|习题|练习|证明|分析|思路|方法|步骤|补充|变体|普通版|提示|总结|小结|拓展|延伸|利用|使用|运用|应用|借助|通过|根据|依据|按照|用|解(?=$|[\s\d（(：:.。])|证(?=$|[\s\d（(：:.。])|答(?=$|[\s：:])|法(?=$|[\s\d（(：:.。]))/;
 const NAMED_REJECT_WORDS =
   /(?:解法|做法|证法|[对将把][^，。；：:]{0,12}用|^由.+?(?:定理|定律|推论|引理|命题|公式|法则|准则|判据|判别法))/;
-const NOTE_LABELS = /^(补充说明|说明|适用条件|条件核对)(?:$|\s*[：:]|\s*[（(])/;
+const NOTE_LABELS = /^(?:补充说明|说明|适用条件|条件核对|Note|Remark|Condition)(?:$|\s*[：:]|\s*[（(])/i;
 
 function theoremPropertyKind(value: string): "theorem" | "property" | undefined {
   if (!value) return undefined;
@@ -70,6 +88,8 @@ export function noteEmphasis(label: string): NoteEmphasis | undefined {
     STANDALONE_PROBLEM.test(value) ||
     KEY_TAKEAWAY_LABELS.test(value) ||
     PITFALL_LABELS.test(value) ||
+    PATTERN_LABELS.test(value) ||
+    EXPRESSION_LABELS.test(value) ||
     theoremPropertyKind(value) !== undefined
   ) {
     return "key";
@@ -82,7 +102,7 @@ function cleanCardLabel(label: string): string {
 }
 
 /**
- * Classifies a blockquote's opening bold label for campus styling and card discovery.
+ * Classifies a blockquote's opening bold label for study styling and card discovery.
  * Keeps `> **题目**` as `data-note-emphasis="key"` without `.em-key` so OJ problem
  * statements retain warm card chrome without being mistaken for key conclusions.
  */
@@ -112,6 +132,22 @@ export function classifyBlockquote(label: string): BlockquoteCardMeta {
       cardLabel: cleanCardLabel(value),
     };
   }
+  if (PATTERN_LABELS.test(value)) {
+    return {
+      emphasis: "key",
+      className: "em-key math-item-card",
+      cardKind: "pattern",
+      cardLabel: cleanCardLabel(value),
+    };
+  }
+  if (EXPRESSION_LABELS.test(value)) {
+    return {
+      emphasis: "key",
+      className: "em-key",
+      cardKind: "expression",
+      cardLabel: cleanCardLabel(value),
+    };
+  }
   if (PITFALL_LABELS.test(value)) {
     return {
       emphasis: "key",
@@ -135,7 +171,7 @@ export function classifyBlockquote(label: string): BlockquoteCardMeta {
 }
 
 /**
- * Classifies blockquotes that should collapse into `.fold-proof` under campus interactive mode.
+ * Classifies blockquotes that should collapse into `.fold-proof` under study interactive mode.
  */
 export function campusBlockquoteFold(label: string): CampusFoldMeta | undefined {
   const value = label.trim();
@@ -155,14 +191,58 @@ export function campusBlockquoteFold(label: string): CampusFoldMeta | undefined 
   if (/^课件解答(?:$|\s*[：:]|\s*[（(])/.test(value)) {
     return { zh: "课件解答", en: "Slide solution", kind: "solution" };
   }
-  if (/^证明(?:$|\s*[：:]|\s*[（(])/.test(value)) {
-    return { zh: "证明", en: "Proof", kind: "proof" };
+  if (/^(?:证明|推导)(?:$|\s*[：:]|\s*[（(])/.test(value)) {
+    return value.startsWith("推导")
+      ? { zh: "推导", en: "Derivation", kind: "proof" }
+      : { zh: "证明", en: "Proof", kind: "proof" };
   }
-  if (/^(?:解答|参考解答)(?:$|\s*[：:]|\s*[（(])/.test(value)) {
+  if (/^(?:解答|参考解答|参考答案|自测答案|答案与解析)(?:$|\s*[：:]|\s*[（(])/.test(value)) {
+    if (value.startsWith("参考答案") || value.startsWith("自测答案")) {
+      return { zh: "参考答案", en: "Reference answer", kind: "solution" };
+    }
+    if (value.startsWith("答案与解析")) {
+      return { zh: "答案与解析", en: "Answer & analysis", kind: "solution" };
+    }
     return { zh: "解答", en: "Solution", kind: "solution" };
   }
   if (/^(?:解析|补充解析)(?:$|\s*[：:]|\s*[（(])/.test(value)) {
     return { zh: "解析", en: "Analysis", kind: "analysis" };
+  }
+  // English proof / solution / answer blockquotes (bilingual STEM & AI notes)
+  if (/^Supplemental proof(?:$|\s*[:(])/i.test(value)) {
+    return { zh: "补充证明", en: "Supplemental proof", kind: "proof" };
+  }
+  if (/^Alternative proof(?:$|\s*[:(])/i.test(value)) {
+    return { zh: "另证", en: "Alternative proof", kind: "proof" };
+  }
+  if (/^(?:Proof|Derivation)(?:$|\s*[:(])/i.test(value)) {
+    return /^derivation/i.test(value)
+      ? { zh: "推导", en: "Derivation", kind: "proof" }
+      : { zh: "证明", en: "Proof", kind: "proof" };
+  }
+  if (/^(?:Reference answer|Answer|Self-check answer)(?:$|\s*[:(])/i.test(value)) {
+    return { zh: "参考答案", en: "Reference answer", kind: "solution" };
+  }
+  if (/^(?:Solution|Worked solution)(?:$|\s*[:(])/i.test(value)) {
+    return { zh: "解答", en: "Solution", kind: "solution" };
+  }
+  // Explicit heavy-attachment / appendix folds (AI Era, CS engineering, tutorials, curated notes).
+  // Preserve the full descriptive subtitle on the fold bar (e.g. `附录：记忆检索 Tool Schema（JSON）`).
+  if (
+    /^(?:附录|完整代码|完整实现|Prompt\s*模板|提示词模板|Tool\s*Schema|配置模板|JSON\s*Schema|实验细节|详细推导|详细步骤)(?:$|\s*[：:]|\s*[（(])/i.test(
+      value,
+    )
+  ) {
+    const cleaned = cleanCardLabel(value);
+    return { zh: cleaned, en: cleaned, kind: "appendix" };
+  }
+  if (
+    /^(?:Appendix|Full code|Full implementation|Prompt template|Config template|Implementation details|Detailed derivation)(?:$|\s*[:(])/i.test(
+      value,
+    )
+  ) {
+    const cleaned = cleanCardLabel(value);
+    return { zh: cleaned, en: cleaned, kind: "appendix" };
   }
   return undefined;
 }
@@ -251,6 +331,18 @@ export function campusProseFold(label: string): CampusFoldMeta | undefined {
   if (/^答(?:$|\s*[：:])/.test(value)) {
     return { zh: "解答", en: "Solution", kind: "solution" };
   }
+  // English bold-only openers (for bilingual STEM / pro-course notes).
+  if (/^(?:Proof|Derivation)(?:$|\s*[:.])$/i.test(value)) {
+    return /^derivation/i.test(value)
+      ? { zh: "推导", en: "Derivation", kind: "proof" }
+      : { zh: "证明", en: "Proof", kind: "proof" };
+  }
+  if (/^(?:Reference answer|Answer)(?:$|\s*[:.])$/i.test(value)) {
+    return { zh: "参考答案", en: "Reference answer", kind: "solution" };
+  }
+  if (/^Solution(?:$|\s*[:.])$/i.test(value)) {
+    return { zh: "解答", en: "Solution", kind: "solution" };
+  }
   return undefined;
 }
 
@@ -324,7 +416,7 @@ export function campusPlainProseFold(
 
 /**
  * Classifies prose-level theorem, property, corollary, lemma, or example starters
- * that receive `.math-item-card` containers under campus interactive mode.
+ * that receive `.math-item-card` containers under STEM interactive mode.
  */
 export function campusCardStarter(
   label: string,
@@ -340,7 +432,8 @@ export function campusCardStarter(
     /^例\s*[：:]\s*\S/.test(value) ||
     // Title inside bold: `**例 2.1 质点与均匀杆的引力**`, `**例4.4 计算圆柱体的体积**`.
     /^例\s*\d+(?:\.\d+)+\s+\S/.test(value) ||
-    /^例(?:\s*\d+(?:[.\-—]\d+)*)?(?:$|\s*[：:.．。]$|\s*[（(])/.test(value);
+    /^例(?:\s*\d+(?:[.\-—]\d+)*)?(?:$|\s*[：:.．。]$|\s*[（(])/.test(value) ||
+    /^Example(?:\s+\d+(?:[.\-—]\d+)*)?(?:$|\s*[:.]|\s*\()/i.test(value);
   if (exampleStarter) {
     return { kind: "example", label: cleanCardLabel(value) };
   }

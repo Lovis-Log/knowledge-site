@@ -273,10 +273,6 @@ $$
 
 So for any $p\le \dfrac{2}{5}$ — with $c<1$ still in force, so that both types want to submit — this is a perfect Bayesian equilibrium. Ball's phrasing: we have constructed a **family** of equilibria — same strategies, with the belief varying continuously over an interval.
 
-![The school's expected payoff from admitting, 5p − 2, rises with the belief p and crosses zero at p = 2/5; rejection is sequentially rational only when p does not exceed 2/5, while the pooling equilibrium's p = 1/2 sits in the acceptance region](/images/perfect-bayesian-equilibrium-credibility-en.svg)
-
-*Figure: credibility is an inequality. The belief has to place rejection at the optimum for the threat to hold; once p passes 2/5 the school would rather admit, and the threat collapses.*
-
 There is a mistake students often make, and Ball singles it out: **"p can be anything" does not mean "p can be omitted"**. Writing down an equilibrium requires choosing a specific $p$. The freedom is real, but the choice must actually be made.
 
 ### The separating equilibrium: making the essay a signal

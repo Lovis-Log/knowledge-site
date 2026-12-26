@@ -281,10 +281,6 @@ But at the **reached** contingency ($q_1=\bar q_1$) firm 2's response is optimal
 
 Ball adds the real-world counterpart: oil cartels run on exactly this threat — "keep production low or I flood the market". And he notes that the natural way to make such a threat credible is to embed it in a **repeated game**: you overproduce today, I flood tomorrow, we return to cooperation the day after, so that punishment becomes rational dynamically. That is the subject of the second half of the course.
 
-![The Boston game in extensive form: player 1 chooses C or R, player 2 decides at two information sets, and backward induction fixes R at I_b first, then C at I_a, giving the profile (C, CR) and the payoff (2, 1)](/images/backward-induction-boston-tree-en.svg)
-
-*Figure: backward induction starts at the rightmost layer, fixes the choice at the unreached information set I_b first, then returns to the root to compare C against R; what comes out is a whole strategy profile, not a payoff.*
-
 ## What this lecture establishes
 
 1. Nash equilibrium requires no profitable deviation **on the path that is played** and does **not** require optimal play at unreached contingencies. The responder who refuses 1 in the ultimatum game is therefore compatible with equilibrium.

@@ -51,10 +51,6 @@ Slope is what that sensitivity looks like in one particular representation. Chan
 
 Here is the new view. A function is a mapping: each point of the input number line is carried to a position on the output number line.
 
-![Left: a small step dx from 3 to 3.01 on the input line; right: the corresponding step 6dx from 9 to 9.06 on the output line; a ×6 chip marks the factor](/images/12-transformational-view-en.svg)
-
-*Figure: near x=3, f(x)=x² stretches an input step of 0.01 into an output step of 0.06 — the factor is the derivative, 6.*
-
 In this view the derivative answers: **near a given input, by what factor is a small distance stretched or shortened?**
 
 Concretely: take a small cluster of evenly spaced points near some input and look at where they land. If the spacing was 0.01 and becomes 0.02, the neighbourhood was stretched by 2, and the derivative is 2.

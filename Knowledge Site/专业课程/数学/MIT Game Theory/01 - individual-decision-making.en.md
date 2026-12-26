@@ -79,10 +79,6 @@ The winner's reasoning is worth recording. He began from the idea that random gu
 
 This is the trouble with interactive decisions: **the reasoning refers to itself**. I think about my number, then about what you will guess; to guess what you will guess I must imagine how you think about me; and when you think about me you must consider how I think about you. Ball notes that for a long time people treated this as an infinite regress that could not be analysed at all. Game theory exists to give that regress a formal resting place.
 
-![Iterated reasoning in the beauty contest: starting from a random average of 50 and repeatedly taking two-thirds, guesses converge to zero, while the two classroom rounds produced averages of 36 and 21 and winning guesses of 24 and 14](/images/beauty-contest-regress-en.svg)
-
-*Figure: each layer of reasoning compresses the candidate value to two-thirds of the previous one, converging to zero in theory. Real classrooms reason only two or three layers deep, so intermediate values like 24 and 14 win.*
-
 ### Two modelling lessons
 
 Ball closes the game with two warnings, both about what goes wrong when you write a model.
@@ -191,10 +187,6 @@ Why must the second be cardinal? Because expected utility takes a weighted avera
 
 Almost the entire course lives under uncertainty, so its utility functions are cardinal. The formal name is the **Von Neumann–Morgenstern utility function**, or VNM.
 
-![How ordinal and cardinal utility divide the work: under certainty only the ordering matters and rescaling changes nothing; under uncertainty expected values are computed and the magnitudes change the answer](/images/ordinal-vs-cardinal-en.svg)
-
-*Figure: these are not old and new versions of one idea but two tools for two problems. The dividing line is uncertainty; the test is whether a weighted average is taken.*
-
 ## The VNM setting
 
 With the example in hand, Ball abstracts. This three-step rhythm — small example, general model, substantive application — repeats in every lecture.
@@ -286,10 +278,6 @@ $$
 for every non-degenerate lottery (non-degenerate meaning it is not "outcome $z$ with probability one"). The left side takes the expected value first and then applies utility; the right side applies utility first and then averages. **A concave function makes the left side larger** — this is Jensen's inequality.
 
 The definition compares a lottery with the certain receipt of that lottery's expected value: applied to lottery A, it gives $u(9.90) > U(A)$. It does not by itself rank A against B — that depends on how sharply $u$ bends; concavity says the person will pay something to remove the variance.
-
-![A concave utility curve and risk aversion: at the lottery's expected value EV the curve sits above the chord, so u(EV) exceeds the expected utility EU, and the gap is the risk premium](/images/risk-aversion-concavity-en.svg)
-
-*Figure: for a lottery paying 0 or 1000 with equal probability, the utility of the expected value, $u(500)$, sits well above the chord's midpoint; the certainty equivalent is only 250, and the missing 250 is what this person would pay to remove the risk.*
 
 If $u$ is convex the person is risk loving; if $u$ is linear, so that utility is proportional to money, maximising expected utility coincides with maximising expected money and the person is risk neutral. All three attitudes are encoded in the shape of $u$, with no extra assumption needed.
 

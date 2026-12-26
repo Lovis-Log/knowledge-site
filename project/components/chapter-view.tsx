@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
-import { supportsStudyBlocks } from "@/lib/study-blocks";
+import { studyBlockProfile } from "@/lib/study-blocks";
 import { CardFavorites } from "./card-favorites";
-import { openAncestorFolds } from "@/lib/campus-folds";
+import { openAncestorFolds, parseNumberedTranslations } from "@/lib/campus-folds";
 import { UiText } from "@/components/ui-text";
 import { notFound } from "next/navigation";
 import { ChapterPager } from "@/components/chapter-pager";
@@ -68,8 +68,19 @@ export default function ChapterView({
   const grouped = Boolean(group);
   const heading = chapterHeading(chapter, book.groups);
   const campusReading = book.category === "campus-courses";
-  const campusInteractive = campusReading && supportsStudyBlocks(book.slug);
+  const isOriginal = Boolean(chapter.tags?.includes("原文"));
+  const studyProfile = studyBlockProfile(book.slug, { isOriginal });
+  const studyInteractive = Boolean(studyProfile);
   const numberedParagraphs = book.slug === "english-news-reading";
+  const inlineTranslations =
+    studyProfile === "english-news" && chapter.translation
+      ? parseNumberedTranslations(chapter.translation.body)
+      : undefined;
+  const usesInlineTranslations = Boolean(inlineTranslations && inlineTranslations.size > 0);
+  const showStandaloneTranslation = hasTranslation && !usesInlineTranslations;
+  const effectiveOutline = showStandaloneTranslation
+    ? outline
+    : { ...outline, hasTranslation: false, translationToc: [] };
   const grade = studyPeriodLabel(book);
 
   const langBlock = (lang: Lang): Record<string, string> =>
@@ -95,7 +106,7 @@ export default function ChapterView({
   return (
     <div
       className="shell shell--reading"
-      data-study-blocks={campusInteractive || undefined}
+      data-study-blocks={studyProfile || undefined}
       data-reading-preset={campusReading ? "campus-notes" : undefined}
     >
       <ReadingLayout
@@ -113,7 +124,7 @@ export default function ChapterView({
                 </div>
               ))}
             </div>
-            {hasTranslation && (
+            {showStandaloneTranslation && (
               <div data-reading-block="translation">
                 <TableOfContents items={translationToc} />
               </div>
@@ -182,7 +193,7 @@ export default function ChapterView({
             </div>
           )}
           <SourceList sources={chapter.sources} />
-          {campusInteractive && !!chapter.prereqs?.length && (
+          {studyInteractive && !!chapter.prereqs?.length && (
             <div className="chapter-prereqs">
               <span><UiText zh="前置知识" en="Prerequisites" /></span>
               {chapter.prereqs.map(({ target, label }) => (
@@ -191,9 +202,9 @@ export default function ChapterView({
             </div>
           )}
           <div className="chapter-controls">
-            <ReadingToolbar langs={langs} hasTranslation={hasTranslation} />
+            <ReadingToolbar langs={langs} hasTranslation={showStandaloneTranslation} />
             <div className="chapter-personal-controls reader-mobile-bar">
-              <MobileContents book={book} chapter={chapterSlug} directory={directory} outline={outline} />
+              <MobileContents book={book} chapter={chapterSlug} directory={directory} outline={effectiveOutline} />
               <FavoriteButton book={book.slug} chapter={chapter.slug} />
               <div ref={annotationSlot} />
             </div>
@@ -227,7 +238,7 @@ export default function ChapterView({
               </div>
             ))}
           </div>
-          {hasTranslation && (
+          {showStandaloneTranslation && (
             <div data-reading-block="translation">
               <ul className="toc-inline__list">
                 {translationToc.map((item) => (
@@ -253,11 +264,17 @@ export default function ChapterView({
           <div data-reading-block="notes">
             {langs.map((lang) => (
               <div key={lang} className="prose lang-block" data-highlight-view={lang} {...langBlock(lang)}>
-                <Markdown campusInteractive={campusInteractive} markdown={chapter.versions[lang]!.body} lang={lang} numberedParagraphs={numberedParagraphs} />
+                <Markdown
+                  studyProfile={studyProfile}
+                  inlineTranslations={inlineTranslations}
+                  markdown={chapter.versions[lang]!.body}
+                  lang={lang}
+                  numberedParagraphs={numberedParagraphs}
+                />
               </div>
             ))}
           </div>
-          {hasTranslation && (
+          {showStandaloneTranslation && (
             <div
               data-reading-block="translation"
               data-highlight-view="translation"
@@ -268,7 +285,7 @@ export default function ChapterView({
             </div>
           )}
         </div>
-        {campusInteractive && <CardFavorites root={article} key={"cards/" + book.slug + "/" + chapter.slug}
+        {studyInteractive && <CardFavorites root={article} key={"cards/" + book.slug + "/" + chapter.slug}
           book={book.slug} chapter={chapter.slug} />}
         <ReadingHighlights key={book.slug + "/" + chapter.slug + "/" + (account ?? "")} root={article}
           annotationSlot={annotationSlot} railAnnotationSlot={railAnnotationSlot} book={book.slug} chapter={chapter.slug}

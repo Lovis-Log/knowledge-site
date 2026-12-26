@@ -66,10 +66,6 @@ Note what the second condition implies: a fixed origin means the zero vector alw
 
 ## Only two basis vectors matter
 
-![Left: the original square grid with î, ĵ, and a vector v; right: the same space after the map, the grid sheared, î landing at (1,−2), ĵ at (3,0), and v at (5,2)](/images/la03-linear-transformation-en.svg)
-
-*Figure: the grid stays parallel and evenly spaced; only the two basis vectors' landing spots move, and every other point follows them.*
-
 Now: how do you describe a linear transformation numerically?
 
 By **knowing only where $\hat{\imath}$ and $\hat{\jmath}$ land**.

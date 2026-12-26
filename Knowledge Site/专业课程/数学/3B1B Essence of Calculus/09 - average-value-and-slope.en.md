@@ -55,10 +55,6 @@ That sensation — wanting to accumulate infinitely many values over a continuum
 
 The first move replaces infinity with finiteness.
 
-![Left: the shaded area under sin x from 0 to π equals 2; right: a rectangle of the same width π and height 2/π≈0.637, still area 2](/images/09-average-value-en.svg)
-
-*Figure: flatten the area under the curve into a rectangle of the same width, and its height is the average 2/π.*
-
 Take $n$ evenly spaced points between $0$ and $\pi$, read off $\sin x$ at each, add and divide by $n$. Perfectly legal.
 
 If the notion of a continuous average means anything at all, then more samples should bring the sample average closer to it.

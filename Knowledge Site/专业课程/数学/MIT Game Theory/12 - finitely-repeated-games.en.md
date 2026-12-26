@@ -219,10 +219,6 @@ So both deviations are **exactly** unprofitable, resting on weak inequalities. I
 
 The equality is tight, and it is worth seeing exactly where: staying on path gives $\dfrac{1+2}{2}$ and deviating gives $\dfrac{2+1}{2}$, and the difference is precisely the gap between player 1's payoff at $(H,S)$ and at $(H,H)$ — $1-1=0$ — independent of how large $(S,S)$ is, since a bigger reward also makes the deviation more tempting in period 0 and both sides rise together. So changing $(S,S)$ to $(3,3)$ does not break it ($2$ against $2$, still level); what breaks it is weakening the punishment: raise player 1's payoff at $(H,H)$ from 1 to 2 and the deviation pays $\dfrac{2+2}{2}=2>1.5$, and the equilibrium disappears. Stag hunt supports this example half because it has two equilibria and half because these particular numbers happen to balance.
 
-![The five-cell strategy table for two-period stag hunt: play (H,S) at the empty history, reward with (S,S), punish either deviation with (H,H), and fill (S,H) with either equilibrium; the right panel shows 1.5 against 1.5 for player 1 and 1 against 1 for player 2](/images/finitely-repeated-games-stag-hunt-en.svg)
-
-*Figure: rewards and punishments are written as "which equilibrium next period" — the last period must play some Nash equilibrium, but which one may depend on history.*
-
 **Why this works here and not in the prisoner's dilemma.** Because the last period must play some Nash equilibrium, and **which one** may depend on history. The prisoner's dilemma has only one, so the last period offers no choice, punishment has nothing to work with, and backward induction flattens everything. Stag hunt has two, so the last period becomes a switch that can hand out rewards or punishments.
 
 ## What this lecture establishes

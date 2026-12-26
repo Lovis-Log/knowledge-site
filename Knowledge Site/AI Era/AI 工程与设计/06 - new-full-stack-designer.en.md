@@ -67,10 +67,6 @@ The line most likely to be misread is "the process itself hasn't really changed.
 
 At Molly, a site went through hand-drawn layouts, high-fidelity screens in Figma, an engineer implementing the motion, and rounds of correction. His current loop looks more like: sketch a few crude boxes in Figma to describe a behavior, split the request into subtasks for Codex or Claude Code, get a prototype running on his phone, then judge it directly.
 
-![Design loop from sketch to running prototype, with the human at both ends](/images/new-full-stack-designer-loop-en.svg)
-
-*Figure: the loop answers what an AI-assisted design day actually looks like — the human sits at both ends (framing the problem, judging the result) while the model carries the middle.*
-
 His description of the division of labor is restrained: he drives the AI to do the heavy lifting, but quality control and decision-making stay with designers, because "the output isn't the issue anymore, it's us being extremely selective." Then the sharper claim: AI raised everyone's ceiling but it is "not a crafter." It can execute technical complexity he could never hand-write, yet "it doesn't know what looks good and what looks bad."
 
 That is also why he insists on understanding the complexity and breaking it into subtasks. The model is not incapable; hand it an undifferentiated lump and it can only return an undifferentiated result.
@@ -120,10 +116,6 @@ The second half is six rapid diagnoses. The sites differ, the failure modes repe
 **5. Social proof belongs in the right place, and visuals must not drown the copy.** Mintlify is the positive case: clean headline, one supporting sentence, a prominent button, a restrained network graphic in the background, and a logo wall of Microsoft, Anthropic, Coinbase and Spotify — in a crowded market, that wall is the reason to look twice. But he still finds faults: card headlines too small, the braided animation reused until it loses its magic, and a genuinely important claim ("you can build on top of your existing setup") buried under a screenshot.
 
 **6. Every homepage section is the first chapter of a child page.** This is the "primal" method he and his partner worked with: if product, solutions, resources and pricing are the four important parts, they belong on the homepage in that order, because attention drops as people scroll. Each section then leads into its child page.
-
-![Homepage sections as the first chapter of each child page, ordered by scroll depth](/images/new-full-stack-designer-chapters-en.svg)
-
-*Figure: the diagram answers why navigation content belongs on the homepage — the order of sections is itself a statement of priority.*
 
 **7. Do not take scrolling away from the user.** The last two sites hijack scroll with smoothed animation; you try to stop on a frame and the page keeps pushing. His language is strong — smooth scrolling is "a disaster in the industry." The reason is not taste but cognition: thought is interruptible, you will half-think something and click elsewhere. Apple has shipped interruptible interfaces for decades. He closes with Diderot: enter politely and quietly.
 

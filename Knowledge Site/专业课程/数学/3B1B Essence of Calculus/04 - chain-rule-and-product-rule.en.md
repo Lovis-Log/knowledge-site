@@ -151,10 +151,6 @@ A different visualization helps here: three parallel number lines.
 
 The function $x^2$ carries a value from the top line to the middle, and $\sin$ carries it from the middle to the bottom.
 
-![Three number lines labelled x, h = x², and sin h; at x = 3 a nudge dx is amplified sixfold into dh, then multiplied by cos 9 ≈ −0.91 into a leftward d sin h ≈ −5.47dx, for a total amplification of −5.47](/images/04-chain-rule-three-lines-en.svg)
-
-*Figure: the chain rule is a relay of three nudges; the intermediate $dh$ is one and the same number in both stages, which is why it cancels.*
-
 ### Passing the nudge down
 
 Start at $x = 3$, the position shown in the figure. Nudge the top point by $dx$; the middle point moves to $x^2 + d(x^2)$ — call that intermediate change $dh$.

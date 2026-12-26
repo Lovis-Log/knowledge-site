@@ -64,10 +64,6 @@ Draw two axes in the plane: $x$ horizontal, $y$ vertical, meeting at the origin.
 
 Pick a length to represent 1 and mark ticks. When the whole of space needs to be in view, extend the ticks into a grid.
 
-![An arrow from the origin to (2,1) in the plane, with dashed legs showing two steps right then one step up; on the right the numbers 2 and 1 stacked in brackets](/images/la01-vector-coordinates-en.svg)
-
-*Figure: coordinates are nothing mystical — they are instructions for reaching the tip, and arrows correspond one-to-one with lists of numbers.*
-
 A vector's coordinates are a pair of numbers that amount to **walking instructions from the origin to the arrow's tip**:
 
 - The first number: how far along $x$, positive right, negative left;

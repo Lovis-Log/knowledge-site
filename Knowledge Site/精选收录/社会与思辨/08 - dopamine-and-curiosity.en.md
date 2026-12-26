@@ -69,9 +69,6 @@ If you're not feeling interested in things that used to bring you joy, it might 
 
 ## How Your Dopamine Baseline Gets Lowered
 
-![How your dopamine baseline gets lowered: repeated scrolling spikes dopamine repeatedly, the brain reduces receptors to compensate, baseline drops, normal things stop feeling interesting](/images/dopamine-baseline-en.svg)
-*Figure: In a healthy state, dopamine spikes mildly and returns to baseline. After overstimulation, frequent spikes force the brain to reduce receptors, the baseline drops, and normal activities can't generate enough motivational pull.*
-
 ### The Hijacking Mechanism
 
 Every time you see something novel — a notification, a new video, a surprising headline — your dopamine spikes up, then drops. The brain compensates by pushing dopamine slightly **below baseline** before returning to baseline — it has to maintain balance.

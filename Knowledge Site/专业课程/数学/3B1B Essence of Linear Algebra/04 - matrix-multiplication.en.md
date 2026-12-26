@@ -53,10 +53,6 @@ $$
 
 The second column of $S$, $(1,1)$, reads "the shear pushes $\hat{\jmath}$ to $(1,1)$"; the first column, $(1,0)$, says $\hat{\imath}$ stays put.
 
-![Three grids: the original with î, ĵ, v; after a 90° rotation î→(0,1), ĵ→(−1,0), v→(−1,1); after the shear î→(1,1), ĵ→(−1,0), v→(0,1)](/images/la04-composition-en.svg)
-
-*Figure: the two columns of the composite are simply where the basis vectors land after both steps.*
-
 How do you find its matrix? The same way as always: **follow the two basis vectors**.
 
 - $\hat{\imath}$ is rotated to $(0,1)$, then sheared to $(1,1)$. So the first column is $(1,1)$;

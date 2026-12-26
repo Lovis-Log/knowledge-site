@@ -9,23 +9,22 @@ import {
   legacyChapterRedirect,
 } from "../../lib/chapter-moves";
 
-test("cli-vs-gui moves to the third personal-selection chapter without changing slugs", () => {
+test("cli-vs-gui is removed from personal-selection while remaining chapter slugs stay stable", () => {
   const books = getAllBooks();
   const personal = books.find((book) => book.slug === "personal-selection");
   const society = books.find((book) => book.slug === "society-and-reasoning");
   assert.ok(personal);
   assert.ok(society);
 
-  assert.deepEqual(
-    personal.chapters.slice(0, 10).map((chapter) => chapter.number),
-    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  assert.equal(
+    personal.chapters.some((chapter) => chapter.slug === "01-cli-vs-gui"),
+    false,
   );
   assert.deepEqual(
-    personal.chapters.slice(0, 4).map((chapter) => chapter.slug),
+    personal.chapters.slice(0, 3).map((chapter) => chapter.slug),
     [
       "01-articulate-frameworks",
       "02-jensen-huang-mindset",
-      "01-cli-vs-gui",
       "03-jensen-huang-cmu-commencement",
     ],
   );

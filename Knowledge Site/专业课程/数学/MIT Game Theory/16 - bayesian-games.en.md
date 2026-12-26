@@ -146,10 +146,6 @@ A check: the first two terms sum to $\tfrac{q}{2}+\tfrac{1-q}{2}=\tfrac12$, whic
 
 Two extremes are worth remembering. At $q=1$ the middle rows vanish and we are back to example one: perfect observation. At $q=\dfrac{1}{2}$ all four cells are $\dfrac{1}{4}$: the distribution of the signal is the same whichever state obtains, so the signal carries no information and player 1's hunch is useless. Ball remarks that this is a rather good model of how retail stock traders operate.
 
-![A 2x2 prior matrix: rows are the physical states θH and θE, columns are player 1's types tH and tE, with cells q/2, (1−q)/2, (1−q)/2 and q/2, row and column sums 1/2; on the right the same table at q=1 and q=1/2](/images/bayesian-games-types-en.svg)
-
-*Figure: the prior records both how the world is and how the player thinks it is, in one table. At q=1 only the diagonal survives, which is what "knowing" means; at q=1/2 all four cells are equal and the signal carries no information.*
-
 One assumption must be stated: **$P$ is common knowledge**. Player 1 knows his own type, the type space, and the joint distribution; player 2 knows the same. This is strong, but it is what makes the framework run — only a public prior lets you compute "given my type, what are the odds that others are of this or that type". Ball notes there are subtle mathematical questions here (how large the type space must be, what "knowing" means), belonging to epistemic game theory, which the course does not pursue.
 
 A second technical assumption: **every type of every player has positive probability**. Not every cell — the middle cells of example one are zero. The requirement is $\sum_{\theta,t_{-i}}P(\theta,t_i,t_{-i})>0$ for each $t_i$. The reason is practical: Bayes' rule divides by $P(t_i)$, which must not be zero; and a type with probability zero never occurs, so it can simply be deleted from the type space.

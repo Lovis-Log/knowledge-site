@@ -56,10 +56,6 @@ The lecture first works a five-vertex example by hand, pushing flow along paths 
 
 ## Cuts
 
-![A five-node network: each edge is labelled flow/capacity, and the dashed cut has capacity 9, equal to the current flow value](/images/maxflow-mincut-rich-en.svg)
-
-*Figure：A five-node network: labels are flow/capacity; the dashed cut has capacity 9。*
-
 Split the vertices into $C$ and $\bar C$ with $s\in C$ and $t\in\bar C$. The **capacity of the cut** is the total capacity of edges pointing from $C$ to $\bar C$:
 
 $$

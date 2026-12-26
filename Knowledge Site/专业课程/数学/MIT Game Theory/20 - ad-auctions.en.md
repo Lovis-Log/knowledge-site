@@ -269,10 +269,6 @@ $$
 
 That explains both phenomena at once. GSP charges too much, so shading pays; VCG shades on your behalf and then charges you, so there is nothing left to gain from shading — truthful bidding is weakly dominant.
 
-![For the same bids, GSP uses the next bid and VCG weights later bids. The example in the figure gives a lower VCG price, while other slots can tie](/images/ad-auctions-gsp-vs-vcg-en.svg)
-
-*Figure: the VCG price is lower in the slot shown. For the same bids, it is no higher than GSP, and the last slot in the two-slot example ties.*
-
 ### The extreme case: identical slots
 
 Ball offers a sharp sanity check. Suppose there are $n$ advertisers and $n$ slots, and every slot has the same click-through rate. Strictly this violates decreasing $\alpha$, but read it as a limit.

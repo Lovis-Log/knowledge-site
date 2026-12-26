@@ -154,10 +154,6 @@ The state of the pendulum is fully described by two numbers: the angle $\theta$ 
 
 Know the initial angle and angular velocity, and the future evolution is fixed.
 
-![Phase space of a damped pendulum: angle θ across, angular velocity dθ/dt up, pale arrows forming the vector field, and a red trajectory spiralling inward from θ=2.3 toward the stable origin while θ=π stays unstable](/images/01-phase-space-en.svg)
-
-*Figure: once the state becomes a point, the equation becomes a field of arrows — the trajectory stays tangent to them everywhere, and the inward spiral is energy draining away.*
-
 These diagrams take some getting used to. The inward spiral in the figure is a typical trajectory for the damped pendulum: at the start $\theta$ decreases while $\dot\theta$ (the vertical coordinate) grows more negative, which makes sense — the bob moves fastest as it swings left toward the bottom. One easy confusion to flag: the bob's physical velocity points left, but in this space the magnitude of velocity is always carried by the vertical axis.
 
 It also helps to remember that the state space is abstract, distinct from the physical space where the pendulum swings.

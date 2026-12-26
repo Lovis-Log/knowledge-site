@@ -247,10 +247,6 @@ Since $\pi_k$ is strictly decreasing in $k$ (the denominator is squared), the in
 
 **A numerical illustration.** Normalise $(1-c)^2$ to 1; then $\pi_1=\dfrac{1}{4}$, $\pi_2=\dfrac{1}{9}\approx0.111$, $\pi_3=\dfrac{1}{16}=0.0625$, $\pi_4=\dfrac{1}{25}=0.04$. Take $F=0.07$: since $0.0625\le 0.07\le 0.111$, the equilibrium has 2 entrants.
 
-![Threshold chart for Cournot entry: entrants k on the horizontal axis, per-firm profit in units of (1−c)² on the vertical, with points 1/4, 1/9, 1/16, 1/25; the horizontal line F = 0.07 falls between π₃ and π₂, so exactly 2 firms enter](/images/subgame-perfect-equilibrium-threshold-en.svg)
-
-*Figure: wherever the fixed cost falls decides how many firms enter — since $\pi_k$ is decreasing, each $F$ corresponds to at most one $k$.*
-
 **The qualitative conclusion.** Industries with high fixed costs end up with few firms. Ball's examples are mobile networks and utilities: building the network is enormously expensive, but once built the marginal cost is tiny. The first entrant earns monopoly profit above the fixed cost; a second entrant pays the same $F$ but earns only the duopoly profit $\pi_2$, which does not justify it. Industries with low fixed costs are the opposite and can support many firms.
 
 **What is left open.** The equilibrium says "k firms enter", not "which k". All firms are identical ex ante, so any subset of size $k$ works — which also means the model does not answer the coordination question: every firm wants to be one of the $k$. Ball leaves it as a question to think about: should they mix? Flip a coin? Or is something missing from the model?

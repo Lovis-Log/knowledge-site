@@ -214,10 +214,6 @@ The result is clean:
 - $p>\tfrac12$: B is highest, so B is the unique best response.
 - $p=\tfrac12$: both equal $\tfrac12$, so T and B are **both** best responses.
 
-![Expected payoffs of the three strategies as the belief p varies: T falls from 2 to −1, B rises from −1 to 2, and they cross at p=1/2 with value 0.5; M sits flat at 0, always below the upper envelope](/images/best-response-envelope-en.svg)
-
-*Figure: the bold upper envelope is the best-response correspondence. M's flat line never touches it, so M is not a best response to any belief.*
-
 ## M's predicament and mixed strategies
 
 The graph makes it plain: **M is not a best response to any belief**. Should you therefore never play it?

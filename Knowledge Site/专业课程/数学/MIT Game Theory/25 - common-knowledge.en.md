@@ -300,10 +300,6 @@ The chain breaks there. So at the true state 111:
 
 Ball says the riddle confuses people because our intuition for mutual knowledge is good, our intuition for second-order mutual knowledge is weak, and at third or fourth order it fails entirely — yet it **feels** like common knowledge. A small difference in level, a completely different conclusion.
 
-![The eight states ordered from 000 to 111; E≥1 holds in 7 of them, K(E≥1)=E≥2 in 4, K²(E≥1) only at 111, and K³(E≥1) is empty, so each round of iteration removes a layer](/images/common-knowledge-iteration-en.svg)
-
-*Figure: iterating knowledge squeezes seven states into four, then one, then none — common knowledge would need the chain to run forever, which is why it fails at the all-red state.*
-
 ### What the announcement actually did
 
 Formally, the announcement does something very specific: it deletes 000 from everyone's consideration.

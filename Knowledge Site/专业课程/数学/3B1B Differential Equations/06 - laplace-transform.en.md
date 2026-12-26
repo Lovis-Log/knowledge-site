@@ -67,10 +67,6 @@ Look at the effect before the definition. Suppose $f(t)$ really is a sum of expo
 
 Those spikes are called **poles**. So even without knowing the decomposition in advance, reading the poles off the transformed function tells you which exponentials are inside.
 
-![On the left, cos t and its two exponential pieces ½e^(it) and ½e^(−it); after the transform, the s-plane on the right shows a pole at s=i and another at s=−i, combining into F(s)=s/(s²+1)](/images/06-poles-en.svg)
-
-*Figure: two exponential pieces, two spikes — position gives the frequency, height the weight.*
-
 ## The definition
 
 $$

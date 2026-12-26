@@ -129,10 +129,6 @@ The derivative really is proportional to the function — but the constant is 0.
 
 Nothing is special about 2. The same derivation for $3^t$ gives
 
-![Left: the curve eˣ with its tangent at x=1, rising e units over a run of 1, equal to the height e; right: the curve k=ln b with points at b=2, e, 3 marked 0.693, 1, 1.099](/images/05-e-slope-en.svg)
-
-*Figure: the slope of eˣ equals its height everywhere; for base b the constant becomes ln b, equal to 1 only at b=e.*
-
 $$
 \frac{d}{dt}3^t = 1.0986\ldots \times 3^t ,
 $$

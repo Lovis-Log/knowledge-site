@@ -111,10 +111,6 @@ Numerically that is a typesetting difference. Geometrically it hints at somethin
 
 ## The matrix a projection produces
 
-![A number line placed diagonally in the plane, with the unit vector û pointing at 45 degrees; the vector v = (2,1) is projected perpendicularly onto it, the landing spot marked by a thick red segment about 2.12 long](/images/la09-dot-projection-en.svg)
-
-*Figure: the projection lands on that diagonal line, and the number read off is the dot product û · v; the right panel writes the same move as a 1×2 matrix times a vector.*
-
 Now do something that looks unrelated.
 
 Take a copy of the number line and place it **diagonally** in the plane, with 0 at the origin and 1 somewhere out along it. Name the unit vector from the origin to "1" as $\hat{u}$.

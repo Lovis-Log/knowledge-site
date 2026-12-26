@@ -199,10 +199,6 @@ $$
 
 No delay, no breakdown. Ball stresses this is not assumed but follows from complete information: both sides agree exactly on what each offer delivers, so nobody needs to probe. Real negotiations drag on largely because that fails — you do not know how much utility the other side gets from a given proposal.
 
-![The bargaining outcome in utility space: the feasible set is the triangle x₁+x₂≤1, and the equilibrium point slides from (1,0) toward (1/2,1/2) as δ rises, sitting at (2/3,1/3) when δ=1/2](/images/one-shot-deviation-frontier-en.svg)
-
-*Figure: the discount factor places the split — more patience shrinks the first-mover advantage, though the midpoint is reached only in the limit $\delta\to1$.*
-
 ## What this lecture establishes
 
 1. Last lecture's verification missed "change your mind inside the subgame"; the gap closes because the subgame is already a Nash equilibrium, so changing play there can only hurt.

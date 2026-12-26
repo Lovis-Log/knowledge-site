@@ -46,10 +46,6 @@ Four steps:
 
 The previous chapter's core result:
 
-![Left: three parallel level-set planes in 3D with the normal p through them; right: the corresponding number line, the planes mapping to −0.9, 0, 0.9](/images/la11-duality-planes-en.svg)
-
-*Figure: a 3D-to-1D linear functional has parallel planes as level sets, and its normal p is the dual representative.*
-
 > Any linear map from a space to the number line corresponds to a unique vector in that space, such that applying the map and dotting with that vector are the same operation.
 
 The numerical reason is simple: such a map is described by a matrix with a single row, and each column reports where one basis vector lands. Multiplying a one-row matrix by a vector is exactly the dot product with that row stood upright.

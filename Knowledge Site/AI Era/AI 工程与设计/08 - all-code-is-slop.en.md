@@ -39,9 +39,6 @@ That investment is not free. She says it took her six months to reach a point wh
 
 ## The trust pyramid: put trust in the environment
 
-![The pyramid prioritizes architecture and APIs, then static constraints and tests, runtime and formal verification, and finally written guidance](/images/all-code-is-slop-trust-en.svg)
-*Figure. Tan prioritizes the codebase and executable checks, with written guidance for decisions that require judgment.*
-
 **Author's view:** she arranges where to spend time on the agent's environment as an inverted pyramid. The widest layer is the code itself — good API design, architecture, refactoring, plus lint rules, type systems, compilers and different kinds of testing. These are deterministic and constrain what the agent can do, forcing the right thing by default. The next layer is verification, both runtime and formal, which finds bugs, checks properties and invariants that must hold, and tests whether the agent understood the goal. The narrowest layer is a little prose: rules, skills, `AGENTS.md`, and the things that require judgment.
 
 The order matters: start with the codebase. Agents generate output from input, and the codebase is one of the largest inputs. Any workaround, anti-pattern, deprecated code or tech debt left in the repo is likely to be copied by the next agent because it looks like the established pattern. Her metaphor is a garden: weeds and pests spread before you notice. Make the codebase as pristine as possible so agents copy the good stuff.

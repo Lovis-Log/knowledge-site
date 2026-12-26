@@ -122,10 +122,6 @@ Both players are now down to one strategy each, and the prediction is the unique
 
 The shape of the process is worth remembering: $S_i^{k+1}$ depends on the **previous round's** $S_{-i}^{k}$, so the dependence is **crisscrossed** — my feasible set this round is determined by your feasible set last round. That is exactly why the procedure must be iterated rather than solved in one step.
 
-![Three rounds of rationalizability: player 1 shrinks from {T,M,B} to {T,B} to {B}, player 2 from {L,R} to {R}; each round uses the opponent's set from the previous round](/images/rationalizability-rounds-en.svg)
-
-*Figure: crisscross dependence is the skeleton of the algorithm. Player 2 shrinks only in round two, not because she becomes rational then, but because only then does she learn that player 1 is rational.*
-
 ## The formal definitions
 
 ### Two sets

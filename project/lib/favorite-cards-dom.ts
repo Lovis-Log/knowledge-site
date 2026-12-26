@@ -169,6 +169,8 @@ function leadingCueLabel(element: Element, badgeSelector: string): string {
     const text = extractReadableCardText(badge, { skipFold: true });
     if (text) return text;
   }
+  const explicitLabel = element.getAttribute("data-card-label")?.trim();
+  if (explicitLabel) return explicitLabel;
   const firstParagraph = element.querySelector(":scope > p, p");
   const firstStrong = firstParagraph?.querySelector("strong");
   if (firstStrong) {

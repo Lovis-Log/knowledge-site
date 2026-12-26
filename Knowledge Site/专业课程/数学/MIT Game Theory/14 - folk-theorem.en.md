@@ -104,10 +104,6 @@ where $\Delta(A)$ is the set of probability distributions on $A$ (non-negative w
 
 Two sanity checks. First, points outside the hull are unreachable: if a vector is not in the hull it is not a weighted average of the four vertices, and each period can only produce a vertex. Second, points inside the hull are reachable but need timing. The point $(1,1)$ is exactly the midpoint of $(0,0)$ and $(2,2)$: defect half the time, cooperate half the time, and the average is $(1,1)$. Ball flags a technicality: strict alternation between cooperate and defect does not give exactly $(1,1)$, because discounting puts more weight on early periods; randomisation, or long enough blocks, fixes it. The point of the feasible set is **averages**, not the payoff of any particular period.
 
-![The convex hull of the four prisoner's dilemma payoff vectors (2,2), (3,−1), (−1,3), (0,0) is the feasible set; removing the regions where u1<0 or u2<0 leaves the darker region with vertices (0,0), (0,8/3), (2,2), (8/3,0)](/images/folk-theorem-feasible-set-en.svg)
-
-*Figure: the shaded region consists of feasible payoffs with both components at least 0. The sufficiency result also requires the hypotheses of the particular folk theorem, such as payoffs strictly above the minmax values and a discount factor sufficiently close to 1.*
-
 ## Individual rationality: 0 is not magic
 
 The feasible set is not yet the answer. Ball asks the room for a point that is obviously impossible, and $(3,-1)$ is the natural candidate. Player 2 gets $-1$ there, yet player 2 has a simple fallback: defect every period. If the opponent cooperates he gets 3, if the opponent defects he gets 0 — either way no less than 0. So no equilibrium can give player 2 a long-run average below 0, because he could switch strategies and do better. The same argument applies to player 1, so the two pieces of the feasible set with $u_1<0$ and $u_2<0$ are cut away, leaving a smaller region. It is usually called the set of payoffs that are feasible and individually rational; Ball says he does not much like the term, but it is the standard one.
