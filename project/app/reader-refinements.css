@@ -69,6 +69,14 @@ html[data-toc="closed"] .chapter-rail-actions { display: none; }
   .chapter-rail-actions { display: none; }
 }
 
+/* On desktop the right rail already carries the View annotations pill; the
+   header copy stays as the fallback whenever the rail is hidden. */
+@media (min-width: 1200px) {
+  html:not([data-toc="closed"]) .chapter-personal-controls .reading-annotation-entry {
+    display: none;
+  }
+}
+
 .reading-selection-tools { display: flex; align-items: flex-start; gap: 4px; }
 @media (prefers-reduced-motion: no-preference) {
   .reading-selection-tools { animation: selection-in 100ms var(--ease); }
@@ -432,7 +440,7 @@ html:has(#main .route-loading .rocket-loader) .navigation-feedback__rocket { dis
   .chapter-prereqs a { transition: none; }
 }
 
-/* Only the opted-in course directories and article language control use the gold rule. */
+/* Only the opted-in course directories use the gold rule. */
 .chapter-tabs[data-study-tabs] {
   position: relative;
   display: grid;
@@ -457,18 +465,6 @@ html:has(#main .route-loading .rocket-loader) .navigation-feedback__rocket { dis
   background: var(--gold);
   pointer-events: none;
   transition: transform 220ms var(--ease);
-}
-[data-study-blocks] .segmented:has([data-lang]) {
-  background: transparent;
-  border-color: transparent;
-}
-[data-study-blocks] .segmented:has([data-lang]) .segmented__pill {
-  top: calc(var(--segmented-pill-h) - 2px);
-  height: 2px;
-  background: var(--gold);
-}
-html body [data-study-blocks] .segmented[data-pill] > .segmented__btn[data-lang][aria-pressed="true"] {
-  color: var(--accent);
 }
 [data-study-blocks] :is(.chapter-meta, .reading-toolbar, .chapter-rail-actions) {
   font-variant-numeric: tabular-nums;

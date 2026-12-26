@@ -258,6 +258,12 @@ $$
 
 > **Key takeaway**: Fourier coefficients are the coordinates of a function in an orthonormal basis, the exact analogue of $x_i=q_i^Tv$.
 
+Assemble a chain of rotating vectors in the interactive canvas, adjust the coefficient of each frequency, and watch the tip trace the corresponding function curve in the complex plane.
+
+```interactive
+scene: fourier-epicycles
+```
+
 ## Core review
 
 - A Markov matrix is nonnegative with columns summing to one; its powers are Markov too.

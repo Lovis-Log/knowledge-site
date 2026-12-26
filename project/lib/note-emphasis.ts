@@ -14,7 +14,8 @@ export type CampusCardKind =
   | "pitfall"
   | "problem"
   | "pattern"
-  | "expression";
+  | "expression"
+  | "term";
 
 export type CampusFoldKind = "proof" | "solution" | "analysis" | "appendix" | "translation";
 

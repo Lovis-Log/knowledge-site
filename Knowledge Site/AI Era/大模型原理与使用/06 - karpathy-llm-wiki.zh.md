@@ -84,6 +84,12 @@ Obsidian 充当「前端」：同时查看原始数据、编译后的 wiki 和�
 
 为处理数据而开发小工具，例如一个用 vibe coding 写出来的朴素搜索引擎：既能在网页界面里直接用，也常被当作 CLI 工具交给 LLM，用于更大的查询。
 
+下图按三层结构重排整个工作流：左边是只读原料 `raw/`，中间是 LLM 的摄取、增量编译与巡检循环，右边是带索引、摘要、反向链接与概念文章的互链 Markdown wiki；下方是在 Obsidian 里的提问与派生输出，以及把输出归档回 wiki 的复利循环。
+
+![LLM Wiki 三层架构图：raw/ 原始资料经 LLM 摄取、增量编译与巡检写入互链 Markdown wiki，内含索引文件、摘要、反向链接与概念文章；人在 Obsidian 提问，Agent 查索引与摘要读文件，输出 Markdown、Marp 与 matplotlib 图并归档回 wiki](/images/pro-cs-ai/llm-karpathy-wiki-loop-zh.svg)
+
+*图：Karpathy 的 LLM Wiki 三层结构与循环。`raw/` 只读原料由 LLM 编译成互链 Markdown wiki，问答输出再归档回 wiki；人几乎不直接编辑 wiki，巡检持续发现缺口与新文章。*
+
 ### 再往前一步
 
 随着仓库变大，自然会想到合成数据生成与微调——让模型把数据「装进权重」，而不只是放在上下文窗口里。这是作者提到的后续探索方向，本文没有给出实现。

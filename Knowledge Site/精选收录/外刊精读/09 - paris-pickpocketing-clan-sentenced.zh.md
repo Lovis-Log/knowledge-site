@@ -20,8 +20,6 @@ sources:
 
 ## 英语原文
 
-来源：[Clan leader in Paris sentenced to eight years over child pickpocketing gangs](https://www.theguardian.com/world/2026/sep/24/clan-leader-in-paris-sentenced-to-eight-years-for-human-trafficking)；The Guardian，Kim Willsher，2026 年 9 月 24 日。
-
 [1] A clan leader who sent gangs of child pickpockets to target tourists in the Paris Métro and popular attractions such as Disneyland Paris has been jailed for human trafficking.
 
 [2] Roberto Hamidovic, 48, likened to Fagin, Charles Dickens's notorious criminal boss, ran a network of child thieves, mostly girls, some as young as 10, who brought in an average of €25,000 (£21,500) a day, according to police.
@@ -119,8 +117,6 @@ sources:
 | **in defiance of** | [19] "in defiance of previous convictions" | 公然违抗；后接规定、判决 | 写作 | *The factory kept operating in defiance of the order.* 该工厂公然违抗命令继续运营。 |
 | **send a message** | [20] "This sends a message." | 传递明确信号（多指警告） | 写作 | *The ruling sends a message to employers.* 这项裁决向雇主发出明确信号。 |
 | **run away** | [22] "Almost half of them are believed to have since run away" | 逃走、离家；此处指离开安置点 | 口语 | *Two children ran away from the centre.* 两个孩子从中心逃走了。 |
-
-> **核心表达**：**be likened to**（被比作，多指负面人物）；**flash one's cash**（炫富、大把花钱）；**be on trial for**（因……受审）；**in defiance of**（公然违抗）。
 
 ## 术语与黑话补充
 

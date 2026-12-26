@@ -104,7 +104,7 @@ export function SubmissionDialog({ account, verified, ready, lookupError, onRetr
                 <rect x="3" y="5" width="18" height="14" rx="2" />
                 <path d="m3 6 9 7 9-7" />
               </svg>
-              <UiText zh="投稿" en="Submissions" />
+              <UiText zh="投稿与反馈" en="Submissions & feedback" />
             </h2>
             <button
               type="button"

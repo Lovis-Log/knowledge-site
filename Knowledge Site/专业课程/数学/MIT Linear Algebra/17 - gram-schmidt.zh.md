@@ -203,6 +203,12 @@ $$
 
 最后归一化：
 
+左图把公式 $\mathbf{B}=\mathbf{b}-\frac{\mathbf{A}^\top\mathbf{b}}{\mathbf{A}^\top\mathbf{A}}\mathbf{A}$ 画成几何动作：从原点沿 $\mathbf{A}=\mathbf{a}$ 量出 $\mathbf{b}$ 的投影，再从 $\mathbf{b}$ 的端点减去它，剩下的 $\mathbf{B}$ 与 $\mathbf{A}$ 垂直；把两段方向各自除以长度，就得到右侧的正交单位向量与 $A=QR$ 中的上三角 $R$。
+
+![Gram-Schmidt 几何示意：从原点 O 出发的向量 A=a 与 b，b 在 A 方向的投影落点标有直角记号，从投影点指向 b 端点的向量 B=b−投影与 A 垂直；右侧给出单位化 q₁=A/‖A‖、q₂=B/‖B‖，以及 A=QR 与上三角矩阵 R 的第一行为 q₁ᵀa、q₁ᵀb，第二行为 0、q₂ᵀb；底部例 a=(1,1,1)、b=(1,0,2) 得 B=(0,−1,1)](/images/pro-math/mit-la-gram-schmidt-zh.svg)
+
+*图：Gram-Schmidt 先从 b 减去在 A 上的投影得到正交方向 B，再归一化得到 q₁、q₂，从而写出 A = QR。*
+
 $$
 \mathbf{q}_1=\frac{\mathbf{A}}{\|\mathbf{A}\|},
 \qquad

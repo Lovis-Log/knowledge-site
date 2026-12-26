@@ -20,8 +20,6 @@ sources:
 
 ## 英语原文
 
-来源：[From Jolene to Islands in the Stream: Dolly Parton's 10 best recordings](https://www.theguardian.com/music/2026/aug/26/dolly-parton-best-songs-jolene)；The Guardian，Rob LeDonne，2026 年 8 月 26 日。
-
 [1] The [death of Dolly Parton today at the age of 80](https://www.theguardian.com/music/2026/aug/25/dolly-parton-country-singer-dead) has the world mourning one of America's most beloved entertainers: a generation-spanning performer and country music icon who took as much pride in her music as she did her sparkling appearance. Parton's impressive musical output across a 60-year career and a whopping 50 albums was built on a foundation of her undeniable knack for songwriting: ranging from heartfelt lyrics to catchy hooks. Here are just 10 of Parton's greatest contributions to the American musical lexicon.
 
 ### Jolene (1973)
@@ -107,8 +105,6 @@ sources:
 | **peter out** | [10] "Most artists slow down, peter out, sell out" | 逐渐消失、无疾而终 | 写作 | *Interest in the campaign petered out after a month.* 这场运动的热度一个月后就消退了。 |
 | **put one's own mark on** | [10] "had to put her own mark on the project" | 在……上留下自己的印记 | 写作 | *The new director put her own mark on the production.* 新导演在这部作品上留下了自己的印记。 |
 | **let one's hair down** | [11] "as much as she was unafraid to let her hair down" | 放松、不设防；口语色彩 | 口语 | *After the exams we finally let our hair down.* 考试结束后我们终于放松下来。 |
-
-> **核心表达**：**straddle the line between**（介于两者之间、两边都占）；**in light of**（鉴于、考虑到）；**strike a chord with**（引起共鸣）；**let one's hair down**（放松、不设防）。
 
 ## 术语与黑话补充
 

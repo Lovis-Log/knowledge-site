@@ -168,6 +168,12 @@ git push
 
 `git status` 先看有哪些改动（未跟踪、已修改、已暂存），再决定提交什么。提交之后在 GitHub 上能看到这次改动具体修改了哪些行，「改坏了就回退」的能力就是从这里来的。
 
+下图把前面反复出现的命令放回四个区域之间：工作区经 `git add` 进入暂存区，经 `git commit` 存入本地仓库，再经 `git push` 同步到 GitHub 上的远程仓库；`git pull` 把远程改动拉回，`git restore` 则把工作区恢复到提交状态。
+
+![Git 四区流程图：工作区经 git add . 进入暂存区，经 git commit -m 进入本地仓库 .git/，经 git push 同步到 GitHub 远程仓库；git pull 反向拉回，git restore 将工作区恢复到提交状态](/images/pro-cs-ai/pyai-git-four-areas-zh.svg)
+
+*图：Git 四个区域与常用命令。本地三区（工作区 → 暂存区 → 本地仓库）与 GitHub 远程仓库之间由 add / commit / push / pull / restore 连接。*
+
 ## VS Code 图形界面
 
 课程自己日常使用的是 VS Code 的源代码管理面板：

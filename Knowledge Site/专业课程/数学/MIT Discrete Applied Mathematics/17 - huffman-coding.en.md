@@ -216,6 +216,12 @@ So $2.255\le2.32\le3.255$, inside the promised interval.
 
 Decoding example: the stream `1010 0 110` walks 1→0→1→0 to a leaf, giving $b$; back at the root, 0 gives $a$; then 110 gives $c$. The message is $bac$. We never stop at 101, because 101 is not a leaf.
 
+Step through merging the two smallest probabilities in the Huffman tree builder and watch new node weights, the remaining set and the final prefix code; compare with the five-step running example above ($L=2.32$).
+
+```interactive
+scene: huffman-tree-builder
+```
+
 ## The Kraft inequality
 
 > **Theorem (Kraft)**: Given positive integers $\ell_1,\dots,\ell_k$, a binary tree with leaves at exactly these depths exists if and only if

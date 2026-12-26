@@ -167,6 +167,12 @@ Where the graph curves upward the slope increases, so the rate of change of the 
 
 This intuition deserves to be stored away for problems far beyond heat flow: **a second derivative measures how a value compares with the average of its neighbours.**
 
+Sketching three neighbouring temperatures on the rod makes the sign of "neighbours' average minus self" visible; comparing concave-down and concave-up bends then translates the second difference and the second derivative into cooling or warming.
+
+![Discrete rod with three neighbouring points T₁, T₂, T₃: when the neighbours' average (T₁+T₃)/2 lies above T₂, ΔT > 0 and the middle point warms; the two lower panels contrast a concave-down curve (neighbours' average below the middle point, ∂²T/∂x² < 0, cooling) with a concave-up curve (neighbours' average above the middle point, ∂²T/∂x² > 0, warming)](/images/pro-math/3b1b-de-heat-stencil-en.svg)
+
+*Figure: how the sign of (T₁+T₃)/2 − T₂ and of ∂²T/∂x² decides whether a point warms or cools.*
+
 Now the heat equation reads naturally: curved regions move in the direction of their curvature, so **bumps get flattened and dips get filled**. But there is something more satisfying than that slogan — the PDE falls out almost mechanically from the rule that every point drifts toward its neighbours' average.
 
 ## Contrast with ODEs

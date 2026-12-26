@@ -105,6 +105,12 @@ while not done:
 
 课堂展示的 `mini-swe-agent` 就是这种结构的极简实现，却在 SWE-bench 这类编码基准上有不错表现。这反过来说明：**循环本身很简单，难点在循环之外的工程**。
 
+下图并排对照单次 LLM 与 Agent 循环：单次调用只做「Prompt → Output」，而 Agent 把模型放进「环境 → 观察 → LLM 策略 + Memory → 动作/工具 → 新观察」的闭环。每次工具返回都会追加入 history，成为下一步推理的条件。
+
+![单次LLM对比Agent循环：单次调用仅Prompt经LLM到Output文本；Agent循环中LLM策略读取history和tools输出thought与action，Action/Tool在Environment执行产生Observation，再写回Memory形成闭环](/images/pro-cs-ai/cmu-agent-loop-arch-zh.svg)
+
+*图：单次 LLM 与 Agent 循环的对照。Agent 通过 Observation → LLM 策略 + Memory → Action/Tool → Environment 的闭环，让动作真正改变环境并把结果写回历史。*
+
 ### 一条真实的轨迹长什么样
 
 在 SWE-bench 的示例轨迹里，模型看到的是：
@@ -171,6 +177,12 @@ Graham 给出的判断是：**实践中总是先在脚手架侧解决，等训�
 3. **推理服务**：批量请求、前缀缓存、长上下文带来的显存与延迟问题。一个现代编码 agent 的上下文可能是 256k token 量级，和课堂作业里的 16k 完全不是一个工程难度。
 4. **训练系统**：准备数据、收集 rollout、协调大量 worker、检查点与可复现性。
 5. **可观测性**：记录轨迹、耗时、成本、失败类型，支持轨迹对比与评估。
+
+把循环预算调到不同档位，观察 agent 何时在预算内完成工具循环、何时因 `budget.exhausted()` 停止；用这个交互实验体会「循环本身很简单，难点在循环之外的工程」。
+
+```interactive
+scene: agent-loop-budget
+```
 
 ### 两种脚手架的哲学
 

@@ -136,6 +136,12 @@ That is exactly CR. Substituting upward: after C, player 2 follows to C and play
 
 > **Key takeaway**: Ball calls such a claim a **non-credible threat**. Player 2 would love player 1 to believe "I go to baseball no matter what", because then player 1 goes to baseball too; but once the threat is actually tested (player 1 goes to basketball), player 2 has no reason to carry it out. Backward induction **systematically eliminates such equilibria**.
 
+The tree below draws the sequential Boston game: backward induction first makes player 2 compare payoffs at each node, pruning the dashed non-credible threats, and then returns to the root so player 1 compares C and R. The result is the strategy profile $(C,\ CR)$, not a terminal payoff.
+
+![Extensive-form tree of the sequential Boston game: player 1 chooses C or R; player 2 picks C after C (1 > 0) and R after R (2 > 0); dashed R/C are non-credible threats; the root picks C (2 vs 1), yielding leaf (2,1) and strategy profile (C, CR)](/images/pro-cs-ai/mit-gt-backward-induction-en.svg)
+
+*Figure: backward induction on the sequential Boston game. Player 2 chooses C after C and R after R; pruning the dashed non-credible threats leaves player 1 choosing C, so the strategy profile is $(C,\ CR)$.*
+
 ## The algorithm: input, output, three properties
 
 Write the backwards procedure as an algorithm.

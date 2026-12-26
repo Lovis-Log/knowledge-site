@@ -133,6 +133,12 @@ The workable pattern is to record mid-conversation changes by **appending a new 
 
 > **Pitfall**: Any edit in the middle of the prompt breaks the exact prefix and invalidates the whole cache. Changing `tools` mid-conversation, switching the model, editing sandbox/approval mode or the working directory, and an MCP server changing its tool list via `notifications/tools/list_changed` (or enumerating tools in an unstable order) all do this. Record mid-conversation changes by appending a new message in the same format instead of editing an earlier item.
 
+The figure shows why an append-only prompt hits the cache: each turn keeps the static instructions/tools and environment rules identical as an exact prefix and only appends new output; mutating `tools` or switching models breaks the prefix and forces a full recompute, while compaction starts a new prefix from a lossy summary.
+
+![Codex prompt cache diagram: Turns 1–3 keep an identical static prefix of instructions/tools and rules/env and append new outputs, so Turns 2–3 hit the cache; mutating tools or model causes a CACHE MISS and full recompute; a compaction boundary replaces old input with a lossy summary and starts a new prefix](/images/pro-cs-ai/aieng-codex-prompt-cache-en.svg)
+
+*Figure: Codex prompt prefix caching, cache misses and the compaction boundary. A byte-identical static prefix gives CACHE HIT on later turns; editing the prefix causes CACHE MISS, while compaction starts a new prefix from a lossy summary.*
+
 ## Context window and compaction
 
 Even with caching, the prompt keeps growing and eventually hits the context window, which is shared by input and output. Codex's strategy: once token count exceeds a threshold, **compact** — replace `input` with a smaller list of items that represents the conversation, so the agent can continue with an understanding of what happened.
@@ -142,6 +148,12 @@ The early implementation required a manual `/compact` command, which sent the co
 The [Responses API compaction guide](https://developers.openai.com/api/docs/guides/compaction) describes server-side compaction within `/responses` using `compact_threshold`, as well as a standalone `/responses/compact` call that returns a new input window. The encrypted compaction item is opaque. The Codex trigger described in the article belongs to that implementation.
 
 Compaction is **lossy**: details are summarized away. It answers "can we keep going", not "is everything still here". Facts that must survive should live in files or `AGENTS.md`, not in the hope that history is never compacted.
+
+Adjust the loop budget to see when the agent finishes its reasoning–tool–observation iterations versus stopping on budget exhaustion; connect this with why caching and compaction are engineered outside the loop.
+
+```interactive
+scene: agent-loop-budget
+```
 
 > **Key takeaway: Chapter summary**
 >

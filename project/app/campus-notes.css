@@ -155,6 +155,144 @@ html[data-theme="dark"] [data-study-blocks] .prose .math-item-card:not(blockquot
   margin-bottom: 0;
 }
 
+/* IELTS English Close Reading entry cards (`## 地道表达` / `## 术语与黑话补充`):
+   each row/bullet becomes an always-expanded, favoritable `.math-item-card`. */
+[data-study-blocks] .prose .ielts-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 1.1em 0 1.5em;
+}
+
+[data-study-blocks] .prose .math-item-card.ielts-entry-card {
+  margin: 0;
+  padding: 11px 16px 13px;
+  border-left: 3px solid color-mix(in srgb, var(--gold) 62%, var(--line-strong));
+  border-radius: 10px;
+  box-shadow:
+    0 1px 2px rgba(27, 43, 69, 0.05),
+    0 3px 10px rgba(27, 43, 69, 0.025);
+}
+
+[data-study-blocks] .prose .math-item-card.ielts-entry-card--term {
+  border-left-color: color-mix(in srgb, var(--accent) 46%, var(--line-strong));
+}
+
+[data-study-blocks] .prose .ielts-entry-card__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-height: 34px;
+  margin: 0 0 6px;
+}
+
+[data-study-blocks] .prose .ielts-entry-card__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--serif);
+  font-size: 1.04em;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+[data-study-blocks] .prose .ielts-entry-card__title strong {
+  font-weight: 700;
+}
+
+[data-study-blocks] .prose .ielts-entry-card__pill {
+  --ielts-pill-bg: var(--accent-soft);
+  --ielts-pill-ink: var(--accent-ink);
+  --ielts-pill-border: color-mix(in srgb, var(--gold) 55%, var(--line-strong));
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 1px 9px;
+  border: 1px solid var(--ielts-pill-border);
+  border-radius: 999px;
+  background: var(--ielts-pill-bg);
+  color: var(--ielts-pill-ink);
+  font-family: var(--sans);
+  font-size: 0.73rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+[data-study-blocks] .prose .ielts-entry-card__pill[data-register="口语"] {
+  --ielts-pill-bg: color-mix(in srgb, #5f9270 15%, transparent);
+  --ielts-pill-ink: #2f5a3c;
+  --ielts-pill-border: color-mix(in srgb, #5f9270 40%, var(--line-strong));
+}
+
+html[data-theme="dark"] [data-study-blocks] .prose .ielts-entry-card__pill[data-register="口语"] {
+  --ielts-pill-bg: color-mix(in srgb, #8fb89a 16%, transparent);
+  --ielts-pill-ink: #b9d8c0;
+  --ielts-pill-border: color-mix(in srgb, #8fb89a 36%, var(--line-strong));
+}
+
+[data-study-blocks] .prose .ielts-entry-card__pill[data-register="仅新闻评论"],
+[data-study-blocks] .prose .ielts-entry-card__pill[data-transfer="no"] {
+  --ielts-pill-bg: color-mix(in srgb, var(--muted) 7%, transparent);
+  --ielts-pill-ink: var(--muted);
+  --ielts-pill-border: var(--line-strong);
+}
+
+html[data-theme="dark"] [data-study-blocks] .prose .ielts-entry-card__pill[data-register="仅新闻评论"],
+html[data-theme="dark"] [data-study-blocks] .prose .ielts-entry-card__pill[data-transfer="no"] {
+  --ielts-pill-bg: color-mix(in srgb, var(--ink) 7%, transparent);
+  --ielts-pill-ink: var(--muted);
+  --ielts-pill-border: var(--line-strong);
+}
+
+[data-study-blocks] .prose .ielts-entry-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 9px;
+  border-top: 1px solid color-mix(in srgb, var(--rule) 88%, transparent);
+  font-size: 0.93em;
+  line-height: 1.72;
+  color: var(--ink);
+}
+
+[data-study-blocks] .prose .ielts-entry-card__row {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: baseline;
+  margin: 0;
+  padding: 0;
+}
+
+[data-study-blocks] .prose .ielts-entry-card__key {
+  color: var(--accent-ink);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.95;
+  white-space: nowrap;
+}
+
+[data-study-blocks] .prose .ielts-entry-card__val {
+  min-width: 0;
+  overflow-wrap: break-word;
+  color: var(--ink);
+}
+
+html[data-theme="dark"] [data-study-blocks] .prose .math-item-card.ielts-entry-card {
+  border-left-color: color-mix(in srgb, var(--gold) 58%, var(--line-strong));
+  box-shadow: none;
+}
+
+html[data-theme="dark"] [data-study-blocks] .prose .math-item-card.ielts-entry-card--term {
+  border-left-color: color-mix(in srgb, var(--accent) 52%, var(--line-strong));
+}
+
 /* Full-width clickable fold blocks for proofs, solutions, appendices, and inline translations.
    Uses CSS grid-template-rows so text nodes stay mounted for Ctrl+F and anchor offsets. */
 [data-study-blocks] .prose .fold-proof {
@@ -418,6 +556,20 @@ html[data-toc="closed"] .chapter-fold-mobile {
 
   [data-study-blocks] .prose .math-item-card:not(blockquote) {
     padding: 14px 14px;
+  }
+
+  [data-study-blocks] .prose .math-item-card.ielts-entry-card {
+    padding: 10px 12px 12px;
+  }
+
+  [data-study-blocks] .prose .ielts-entry-card__row {
+    grid-template-columns: 4.9em minmax(0, 1fr);
+    column-gap: 7px;
+  }
+
+  [data-study-blocks] .prose .ielts-entry-card__key {
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
   }
 
   [data-study-blocks] .prose .fold-proof-btn {

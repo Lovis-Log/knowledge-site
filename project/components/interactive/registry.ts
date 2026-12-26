@@ -18,6 +18,13 @@ const OdePhaseFieldScene = lazy(() => import("./scenes/ode-phase-field").then(mo
 const GradientDescentScene = lazy(() => import("./scenes/gradient-descent").then(module => ({ default: module.GradientDescentScene })));
 const NashPayoffMatrixScene = lazy(() => import("./scenes/nash-payoff-matrix").then(module => ({ default: module.NashPayoffMatrixScene })));
 const AttentionWeightsScene = lazy(() => import("./scenes/attention-weights").then(module => ({ default: module.AttentionWeightsScene })));
+const FourierEpicyclesScene = lazy(() => import("./scenes/fourier-epicycles").then(module => ({ default: module.FourierEpicyclesScene })));
+const DerivativeSecantScene = lazy(() => import("./scenes/derivative-secant").then(module => ({ default: module.DerivativeSecantScene })));
+const SvdGeometryScene = lazy(() => import("./scenes/svd-geometry").then(module => ({ default: module.SvdGeometryScene })));
+const MaxFlowAugmentScene = lazy(() => import("./scenes/max-flow-augment").then(module => ({ default: module.MaxFlowAugmentScene })));
+const HuffmanTreeBuilderScene = lazy(() => import("./scenes/huffman-tree-builder").then(module => ({ default: module.HuffmanTreeBuilderScene })));
+const AgentLoopBudgetScene = lazy(() => import("./scenes/agent-loop-budget").then(module => ({ default: module.AgentLoopBudgetScene })));
+const MonteCarloPiScene = lazy(() => import("./scenes/monte-carlo-pi").then(module => ({ default: module.MonteCarloPiScene })));
 
 const BUILTIN_SCENES: readonly SceneDefinition[] = [
   {
@@ -223,7 +230,7 @@ const BUILTIN_SCENES: readonly SceneDefinition[] = [
   {
     id: "nash-payoff-matrix",
     course: "mit-game-theory",
-    courses: ["mit-game-theory"],
+    courses: ["mit-game-theory", "mit-discrete-applied-mathematics"],
     title: {
       zh: "2×2 博弈支付矩阵与混合策略最佳反应曲线",
       en: "2×2 Payoff Matrix & Mixed-Strategy Best-Response Curves",
@@ -247,6 +254,104 @@ const BUILTIN_SCENES: readonly SceneDefinition[] = [
       en: "Toggle ÷√dₖ scaling, dimension dₖ, temperature τ and causal mask; compare the attention heatmap, Softmax bars and entropy to see how omitting scaling saturates attention.",
     },
     Component: AttentionWeightsScene,
+  },
+  {
+    id: "fourier-epicycles",
+    course: "3b1b-differential-equations",
+    courses: ["3b1b-differential-equations", "mit-linear-algebra"],
+    title: {
+      zh: "傅里叶级数与旋转圆（Epicycles）合成",
+      en: "Fourier Series & Rotating Epicycles Synthesis",
+    },
+    summary: {
+      zh: "切换方波、锯齿波、三角波与脉冲波，调节谐波阶数 N 与相位 θ，直观观察旋转圆合成波形与 Gibbs 过冲。",
+      en: "Switch square, sawtooth, triangle and pulse waves; tune harmonic count N and phase θ to inspect epicycle synthesis and Gibbs overshoot.",
+    },
+    Component: FourierEpicyclesScene,
+  },
+  {
+    id: "derivative-secant",
+    course: "3b1b-essence-of-calculus",
+    courses: ["3b1b-essence-of-calculus", "mit-real-analysis", "campus-mathematical-analysis"],
+    title: {
+      zh: "割线逼近切线与局部线性化放大",
+      en: "Secant-to-Tangent Limit & Local Linearity Zoom",
+    },
+    summary: {
+      zh: "拖动基准点 x₀ 与增量 h，切换 1×/4×/12× 局部放大，对比差商斜率 Δy/h 与精确导数 f′(x₀) 的收敛误差。",
+      en: "Drag base point x₀ and step h, toggle 1×/4×/12× local zoom, and compare difference quotient Δy/h against exact derivative f′(x₀).",
+    },
+    Component: DerivativeSecantScene,
+  },
+  {
+    id: "svd-geometry",
+    course: "mit-linear-algebra",
+    courses: ["mit-linear-algebra", "3b1b-essence-of-linear-algebra", "campus-linear-algebra-analytic-geometry"],
+    title: {
+      zh: "二维奇异值分解 A = UΣVᵀ 三步几何流水线",
+      en: "2D Singular Value Decomposition A = UΣVᵀ Pipeline",
+    },
+    summary: {
+      zh: "切换椭圆拉伸、剪切、秩 1 坍缩与反射预设或拖动列向量，沿 Vᵀ 旋转 → Σ 沿轴伸缩 → U 旋转观察单位圆化为椭圆与条件数。",
+      en: "Pick stretch, shear, rank-1 collapse or reflection presets (or drag columns) and scrub Vᵀ → Σ → U to trace the unit circle into an ellipse.",
+    },
+    Component: SvdGeometryScene,
+  },
+  {
+    id: "max-flow-augment",
+    course: "mit-discrete-applied-mathematics",
+    courses: ["mit-discrete-applied-mathematics", "python-math-modeling", "campus-discrete-mathematics"],
+    title: {
+      zh: "Edmonds–Karp 最大流增广路与最小割对偶",
+      en: "Edmonds–Karp Max-Flow Augmentation & Min-Cut Duality",
+    },
+    summary: {
+      zh: "逐步追踪 BFS 增广路径与残差反向边回退，实时核对瓶颈流量 Δ 更新，并在终止时高亮饱和最小割 (S, T)。",
+      en: "Step through BFS augmenting paths and backward residual edges, track bottleneck Δ updates, and verify the saturated min-cut (S, T).",
+    },
+    Component: MaxFlowAugmentScene,
+  },
+  {
+    id: "huffman-tree-builder",
+    course: "mit-discrete-applied-mathematics",
+    courses: ["mit-discrete-applied-mathematics", "campus-discrete-mathematics"],
+    title: {
+      zh: "Huffman 前缀码贪心建树与香农熵边界",
+      en: "Huffman Prefix Tree Builder & Shannon Entropy Bound",
+    },
+    summary: {
+      zh: "调节符号频率或切换偏态、均匀与二进分布预设，单步演示最小堆合并建树，实时比对平均码长 L、香农熵 H(X) 与 Kraft 和。",
+      en: "Tune symbol weights or load skewed, uniform and dyadic presets; step through min-heap merges and compare average length L against entropy H(X).",
+    },
+    Component: HuffmanTreeBuilderScene,
+  },
+  {
+    id: "agent-loop-budget",
+    course: "agent-engineering",
+    courses: ["agent-engineering", "cmu-ai-agents", "llm-principles"],
+    title: {
+      zh: "Agent 多轮循环：Prompt Cache 命中与上下文压缩预算",
+      en: "Agent Loop Simulator: Prompt Cache & Context Compaction",
+    },
+    summary: {
+      zh: "单步推演编码 Agent 的多轮工具调用，对比稳定前缀与破坏前缀下的 KV Cache 命中率与成本倍率，观察压缩阈值如何防止窗口溢出。",
+      en: "Step through multi-turn coding-agent calls, compare stable vs mutated prefix KV-cache hit rates and cost, and see compaction prevent overflow.",
+    },
+    Component: AgentLoopBudgetScene,
+  },
+  {
+    id: "monte-carlo-pi",
+    course: "python-math-modeling",
+    courses: ["python-math-modeling", "python-for-ai", "cs50-python"],
+    title: {
+      zh: "蒙特卡洛随机采样与 O(1/√N) 收敛率实验",
+      en: "Monte Carlo Sampling & O(1/√N) Convergence Lab",
+    },
+    summary: {
+      zh: "在单位正方形内批量投点估计 π 或 ∫₀¹ e⁻ˣ² dx，联动双对数误差曲线验证误差减半需 4 倍样本量的 √N 律。",
+      en: "Sample points to estimate π or ∫₀¹ e⁻ˣ² dx and watch the log-log error plot confirm the O(1/√N) convergence law.",
+    },
+    Component: MonteCarloPiScene,
   },
 ];
 

@@ -15,14 +15,14 @@
   --action-border: #d5c8b0;
   --cover-bg: #f2e8d9;
 
-  --ink: #142238;
-  --muted: #3f3b35;
-  --faint: #565047;
-  --fainter: #6e675d;
+  --ink: #0e192b;
+  --muted: #2b2722;
+  --faint: #403b34;
+  --fainter: #564f46;
 
   /* --gold 只做填充：#e0b878 在纸底上 1.6:1，不要写 color: var(--gold) */
-  --accent: #6d4c14;
-  --accent-ink: #6b4a13;
+  --accent: #62420e;
+  --accent-ink: #5d3e0c;
   --accent-soft: rgba(224, 184, 120, 0.2);
 
   --rule: #e7e1d6;
@@ -862,7 +862,7 @@ body:has(.account-settings[data-bind-only]) .site-header .site-nav {
   margin: 0;
   font-family: var(--serif);
   font-size: 1.12rem;
-  font-weight: 600;
+  font-weight: 650;
   letter-spacing: 0.02em;
 }
 
@@ -1802,6 +1802,7 @@ html[data-theme="dark"] .book-cover--loading {
 
 .control-label {
   font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.12em;
   color: var(--faint);
 }
@@ -1965,7 +1966,7 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
 .toc__title {
   margin: 0 0 12px;
   font-size: 0.68rem;
-  font-weight: 600;
+  font-weight: 650;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--faint);
@@ -2009,7 +2010,7 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
 .toc__link.is-active {
   color: var(--accent);
   border-left-color: var(--accent);
-  font-weight: 600;
+  font-weight: 650;
   background: linear-gradient(90deg, var(--accent-soft), transparent 85%);
 }
 
@@ -2126,8 +2127,23 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
   margin-bottom: 0;
 }
 
-.prose strong {
-  font-weight: 600;
+.prose strong,
+.prose b {
+  font-weight: 700;
+}
+
+/* Light-mode emphasis sits crisply above the deepened ink; semantic labels
+   (定义 / 定理 / 证明 …) carry the warm umber cue. Dark mode lives in theme.css. */
+@media screen {
+  html:not([data-theme="dark"]) .prose :is(strong, b),
+  html:not([data-theme="dark"]) .chapter-lede :is(strong, b) {
+    color: #081222;
+  }
+
+  html:not([data-theme="dark"]) .prose strong[data-reading-cue] {
+    color: #5b3b09;
+    font-weight: 700;
+  }
 }
 
 /* Standalone solution labels stay outside the question outline. */

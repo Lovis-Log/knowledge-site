@@ -108,6 +108,12 @@ Chain of Recall 则把这个模式应用到对象图。Trigger、Thread、Worker
 
 > **关键结论**：持久运行要拆成三件事——可替换、无状态的 Agent Loop 计算（云容器）、持久化的会话与任务状态（数据库）、留在原地的执行环境（轻量 daemon 与 BYOM 设备）。三者解耦后进程重启可恢复、离线设备重连后可继续，但信任边界也随之拉长：云端循环持续读取不可信消息，端点握着代码、文件与凭据。
 
+下图把前文的 Super-agent 架构串成一张持续运行图：外部事件经 Fast Path / Slow Path 两级过滤后交给 Router，由其分派给订阅 Thread 的并行 Workers；底部把持久运行拆成可替换云容器、状态数据库与原地 daemon 三件套，并由 Watchdog 检查实质进展。
+
+![Super-agent 持久运行架构图：外部事件触发 Fast Path 程序过滤与 Slow Path 语义判断后交给 Router；Router 分派并行 Worker 1到3，各自隔离上下文并订阅 Thread；底部持久运行三件套为无状态云容器、状态数据库与原地 BYOM daemon，Watchdog 定时检查进度](/images/pro-cs-ai/aieng-super-agent-runtime-zh.svg)
+
+*图：Super-agent 的持久运行架构。Router 负责连续交互与统一回复，Workers 并行执行并订阅 Thread，计算、状态与执行环境解耦，Watchdog 监控实质进展。*
+
 ## 七、Watchdog 要监控进度，而不只是进程存活
 
 一个 Worker 没崩溃，却可能反复做无效工作或偏离目标。外部 Watchdog Session 由定时消息驱动，既处理 API 错误、状态恢复等基础设施问题，也判断 Worker 有没有实质进展。

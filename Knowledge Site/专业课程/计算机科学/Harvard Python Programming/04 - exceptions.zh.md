@@ -155,6 +155,12 @@ NameError: name 'x' is not defined
 
 `else` 正是为了解决这个问题：**只有 `try` 成功时才执行**。
 
+下图把这段代码的执行路径画成控制流：无异常时 `try` 成功后进入 `else` 并跳过 `except`；抛出 `ValueError` 时 `try` 中断、进入 `except` 并跳过 `else`。本章用 `while True` 或 `pass` 处理重试，`finally` 的必执行清理见第 6 章并在图中作为补充标出。
+
+![Python try/except/else 控制流：try 块 x=int(input(...)) 若抛 ValueError 则进入 except 并跳过 else；无异常则进入 else 并跳过 except；补充 finally 无论成功或异常都会执行](/images/pro-cs-ai/cs50-py-exception-flow-zh.svg)
+
+*图：Python 的 try / except / else 控制流。抛出 ValueError 时进入 except 并跳过 else，无异常时进入 else 并跳过 except；finally 作为第 6 章补充标出。*
+
 > **关键结论**：`try` / `except` 把可能失败的代码与失败后的处理分开。
 
 > **易错点**：不要写裸 `except:`；明确列出错误类型。

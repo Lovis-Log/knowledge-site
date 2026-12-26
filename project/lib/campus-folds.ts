@@ -1164,13 +1164,321 @@ function splitReadingQuestionItem(li: HtmlElement): HtmlElement {
   return li;
 }
 
+type InlineContent = HtmlElement["children"];
+
+function inlinePlainText(children: InlineContent): string {
+  return children
+    .map((child) => plainText(child))
+    .join("")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function trimInlineChildren(children: InlineContent): InlineContent {
+  const out = children.slice();
+  while (out.length) {
+    const first = out[0];
+    if (first.type === "text") {
+      const value = first.value.replace(/^\s+/, "");
+      if (!value) {
+        out.shift();
+        continue;
+      }
+      if (value !== first.value) out[0] = { ...first, value };
+    }
+    break;
+  }
+  while (out.length) {
+    const last = out[out.length - 1];
+    if (last.type === "text") {
+      const value = last.value.replace(/\s+$/, "");
+      if (!value) {
+        out.pop();
+        continue;
+      }
+      if (value !== last.value) out[out.length - 1] = { ...last, value };
+    }
+    break;
+  }
+  return out;
+}
+
+function hastText(value: string): { type: "text"; value: string } {
+  return { type: "text", value };
+}
+
+function hastElement(
+  tagName: string,
+  properties: NonNullable<HtmlElement["properties"]>,
+  children: InlineContent,
+): HtmlElement {
+  return {
+    type: "element",
+    tagName,
+    properties,
+    children: children as HtmlElement["children"],
+  };
+}
+
+function tableRowsOf(table: HtmlElement, section: "thead" | "tbody"): HtmlElement[] {
+  const sectionEl = table.children.find(
+    (child): child is HtmlElement => isElement(child) && child.tagName === section,
+  );
+  if (!sectionEl) return [];
+  return sectionEl.children.filter(
+    (child): child is HtmlElement => isElement(child) && child.tagName === "tr",
+  );
+}
+
+function tableCellsOfRow(row: HtmlElement, tagName: "td" | "th"): HtmlElement[] {
+  return row.children.filter(
+    (child): child is HtmlElement => isElement(child) && child.tagName === tagName,
+  );
+}
+
+function ieltsEntryRow(key: string, value: InlineContent): HtmlElement {
+  return hastElement("p", { className: ["ielts-entry-card__row"] }, [
+    hastElement("span", { className: ["ielts-entry-card__key"] }, [hastText(key)]),
+    hastText(" "),
+    hastElement("span", { className: ["ielts-entry-card__val"] }, value),
+  ]);
+}
+
+function ieltsEntryCard(options: {
+  variant: "expression" | "term";
+  title: string;
+  label: string;
+  excerpt: string;
+  titleChildren: InlineContent;
+  pill?: { text: string; attribute: "data-register" | "data-transfer"; value: string };
+  rows: HtmlElement[];
+}): HtmlElement {
+  const headChildren: InlineContent = [
+    hastElement("span", { className: ["ielts-entry-card__title"] }, options.titleChildren),
+  ];
+  if (options.pill) {
+    headChildren.push(
+      hastElement(
+        "span",
+        {
+          className: ["ielts-entry-card__pill"],
+          [options.pill.attribute]: options.pill.value,
+        },
+        [hastText(options.pill.text)],
+      ),
+    );
+  }
+  return hastElement(
+    "div",
+    {
+      className: ["math-item-card", "ielts-entry-card", `ielts-entry-card--${options.variant}`],
+      "data-card-kind": options.variant,
+      "data-card-label": options.label,
+      "data-card-title": options.title,
+      "data-card-excerpt": options.excerpt,
+    },
+    [
+      hastElement("div", { className: ["math-item-head", "ielts-entry-card__head"] }, headChildren),
+      hastElement("div", { className: ["ielts-entry-card__body"] }, options.rows),
+    ],
+  );
+}
+
+function ieltsCardList(cards: HtmlElement[]): HtmlElement {
+  return hastElement("div", { className: ["ielts-card-list"] }, cards);
+}
+
+const IELTS_EXPRESSION_COLUMNS = 5;
+
+/**
+ * Split the 5-column `## 地道表达` table into one expanded, favoritable
+ * `.math-item-card` per expression row. Falls back (returns undefined) when the
+ * table shape differs so unknown layouts keep rendering as a normal table.
+ */
+function transformIeltsExpressionTable(table: HtmlElement): HtmlElement | undefined {
+  const headerCells = tableRowsOf(table, "thead").flatMap((row) => {
+    const headers = tableCellsOfRow(row, "th");
+    return headers.length ? headers : tableCellsOfRow(row, "td");
+  });
+  if (headerCells.length !== IELTS_EXPRESSION_COLUMNS) return undefined;
+  const bodyRows = tableRowsOf(table, "tbody");
+  if (!bodyRows.length) return undefined;
+
+  const cards: HtmlElement[] = [];
+  for (const row of bodyRows) {
+    const cells = tableCellsOfRow(row, "td");
+    if (cells.length !== IELTS_EXPRESSION_COLUMNS) return undefined;
+    const [phraseCell, contextCell, meaningCell, registerCell, exampleCell] = cells;
+    if (!phraseCell || !contextCell || !meaningCell || !registerCell || !exampleCell) {
+      return undefined;
+    }
+    const title = inlinePlainText(phraseCell.children);
+    const contextText = inlinePlainText(contextCell.children);
+    const meaning = inlinePlainText(meaningCell.children);
+    const register = inlinePlainText(registerCell.children);
+    const example = inlinePlainText(exampleCell.children);
+    if (!title) return undefined;
+    const excerpt =
+      [meaning, example].filter(Boolean).join(" · ") || contextText || title;
+    cards.push(
+      ieltsEntryCard({
+        variant: "expression",
+        title,
+        label: `地道表达 · ${title}`,
+        excerpt,
+        titleChildren: trimInlineChildren(phraseCell.children),
+        pill: register ? { text: register, attribute: "data-register", value: register } : undefined,
+        rows: [
+          ieltsEntryRow("语境", trimInlineChildren(contextCell.children)),
+          ieltsEntryRow("释义与搭配", trimInlineChildren(meaningCell.children)),
+          ieltsEntryRow("例句", trimInlineChildren(exampleCell.children)),
+        ],
+      }),
+    );
+  }
+  return ieltsCardList(cards);
+}
+
+const TERM_LABEL_ALIASES: Record<string, string> = {
+  可否迁移到雅思: "雅思迁移",
+  能否迁移到雅思: "雅思迁移",
+  雅思迁移: "雅思迁移",
+};
+
+function listItemInlineChildren(li: HtmlElement): InlineContent | undefined {
+  const meaningful = li.children.filter(
+    (child) => child.type !== "text" || Boolean(child.value && child.value.trim()),
+  );
+  if (!meaningful.length) return undefined;
+  if (meaningful.length === 1 && isElement(meaningful[0]) && meaningful[0].tagName === "p") {
+    return meaningful[0].children;
+  }
+  if (
+    meaningful.some(
+      (child) =>
+        isElement(child) &&
+        (child.tagName === "p" ||
+          child.tagName === "ul" ||
+          child.tagName === "ol" ||
+          child.tagName === "div"),
+    )
+  ) {
+    return undefined;
+  }
+  return li.children;
+}
+
+function splitTermSegments(li: HtmlElement): InlineContent[] | undefined {
+  const inline = listItemInlineChildren(li);
+  if (!inline) return undefined;
+  const segments: InlineContent[] = [[]];
+  for (const child of inline) {
+    if (child.type === "text") {
+      const parts = child.value.split(/[｜|]/);
+      parts.forEach((part, index) => {
+        if (index > 0) segments.push([]);
+        if (part) segments[segments.length - 1].push({ ...child, value: part });
+      });
+    } else {
+      segments[segments.length - 1].push(child);
+    }
+  }
+  return segments.map(trimInlineChildren).filter((segment) => segment.length > 0);
+}
+
+function parseTermListItem(li: HtmlElement):
+  | {
+      title: string;
+      titleChildren: InlineContent;
+      rows: HtmlElement[];
+      rowTexts: string[];
+      transfer?: "yes" | "no";
+      meaning: string;
+    }
+  | undefined {
+  const segments = splitTermSegments(li);
+  if (!segments || segments.length < 2) return undefined;
+  const titleChildren = segments[0];
+  if (!titleChildren) return undefined;
+  const title = inlinePlainText(titleChildren);
+  if (!title) return undefined;
+
+  const rows: HtmlElement[] = [];
+  const rowTexts: string[] = [];
+  let transfer: "yes" | "no" | undefined;
+  let meaning = "";
+  for (const segment of segments.slice(1)) {
+    let key = "说明";
+    let value: InlineContent = segment;
+    const first = segment[0];
+    if (first && first.type === "text") {
+      const match = /^([^：:]{1,16})[：:]\s*/.exec(first.value);
+      if (match) {
+        const rawLabel = match[1].trim();
+        key = TERM_LABEL_ALIASES[rawLabel] ?? rawLabel;
+        const rest = first.value.slice(match[0].length);
+        value = [...(rest ? [{ ...first, value: rest }] : []), ...segment.slice(1)];
+      }
+    }
+    value = trimInlineChildren(value);
+    if (!value.length) continue;
+    const valueText = inlinePlainText(value);
+    if (!valueText) continue;
+    if (key === "本文含义" && !meaning) meaning = valueText;
+    if (key === "雅思迁移") {
+      transfer = /^可/.test(valueText) ? "yes" : /^不可/.test(valueText) ? "no" : undefined;
+    }
+    rows.push(ieltsEntryRow(key, value));
+    rowTexts.push(valueText);
+  }
+  if (!rows.length) return undefined;
+  return { title, titleChildren, rows, rowTexts, transfer, meaning };
+}
+
+/**
+ * Split the `## 术语与黑话补充` bullet list into one expanded, favoritable
+ * `.math-item-card` per term. Falls back (returns undefined) when any item
+ * cannot be parsed cleanly so the original list is preserved.
+ */
+function transformIeltsTermsList(list: HtmlElement): HtmlElement | undefined {
+  const items = list.children.filter(
+    (child): child is HtmlElement => isElement(child) && child.tagName === "li",
+  );
+  if (!items.length) return undefined;
+  const cards: HtmlElement[] = [];
+  for (const item of items) {
+    const parsed = parseTermListItem(item);
+    if (!parsed) return undefined;
+    cards.push(
+      ieltsEntryCard({
+        variant: "term",
+        title: parsed.title,
+        label: `术语 · ${parsed.title}`,
+        excerpt: parsed.meaning || parsed.rowTexts.join(" · ") || parsed.title,
+        titleChildren: parsed.titleChildren,
+        pill: parsed.transfer
+          ? {
+              text: parsed.transfer === "yes" ? "可迁移雅思" : "暂不建议迁移",
+              attribute: "data-transfer",
+              value: parsed.transfer,
+            }
+          : undefined,
+        rows: parsed.rows,
+      }),
+    );
+  }
+  return ieltsCardList(cards);
+}
+
 /**
  * Transform `english-news-reading` articles:
  * 1. Inject per-paragraph collapsible Chinese translations under `[N]` English paragraphs.
  * 2. Wrap each `###` under `## 长难句拆解` into a `.math-item-card` (`expression`) with
  *    the structural breakdown folded under the original sentence.
  * 3. Fold IELTS reading comprehension answers (`定位 / 依据 / 答案`) under each question.
- * 4. Support explicit blockquote folds & key takeaway / expression cards.
+ * 4. Split `## 地道表达` rows and `## 术语与黑话补充` items into individual expanded
+ *    `.math-item-card` entries (`expression` / `term`) that are favoritable.
+ * 5. Support explicit blockquote folds & key takeaway / expression cards.
  */
 function transformEnglishNews(
   nodes: RootContent[],
@@ -1299,6 +1607,26 @@ function transformEnglishNews(
           isElement(child) && child.tagName === "li" ? splitReadingQuestionItem(child) : child,
         );
         out.push({ ...node, children: nextChildren as HtmlElement["children"] });
+        i += 1;
+        continue;
+      }
+    }
+
+    // 4. IELTS expressions (`## 地道表达` table) -> individual expanded cards.
+    if (section === "地道表达" && node.tagName === "table") {
+      const cardList = transformIeltsExpressionTable(node);
+      if (cardList) {
+        out.push(cardList);
+        i += 1;
+        continue;
+      }
+    }
+
+    // 5. IELTS terms & jargon (`## 术语与黑话补充` list) -> individual expanded cards.
+    if (section === "术语与黑话补充" && node.tagName === "ul") {
+      const cardList = transformIeltsTermsList(node);
+      if (cardList) {
+        out.push(cardList);
         i += 1;
         continue;
       }

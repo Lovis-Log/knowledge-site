@@ -20,6 +20,7 @@ const KIND_PREFIX: Record<FavoriteCardKind, string> = {
   pitfall: "pit",
   pattern: "pat",
   expression: "expr",
+  term: "term",
   card: "card",
 };
 
@@ -94,6 +95,14 @@ export function inferCardKind(
     )
   ) {
     return "expression";
+  }
+  if (
+    matchesCue(
+      /^(?:术语|黑话)/u,
+      /^(?:term|jargon)\b/i,
+    )
+  ) {
+    return "term";
   }
   if (element.matches('blockquote.em-key, blockquote[data-note-emphasis="key"]')) {
     return "key";

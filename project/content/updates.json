@@ -1,6 +1,31 @@
 [
   {
     "date": "2026-12-26",
+    "version": "1.22.0",
+    "features": [
+      {
+        "zh": "大幅扩充专业课程、AI Era 与精选收录的可视化与教学配图：新增 7 个交互式实验画布（傅里叶旋转圆合成、割线逼近切线与局部放大、二维 SVD 几何流水线、Edmonds–Karp 最大流与最小割、Huffman 贪心建树与香农熵、Agent 多轮循环与 Prompt Cache 预算、蒙特卡洛 √N 收敛率），并新增 63 张高可读性程序化 SVG 教学图（覆盖 3B1B、MIT 数学、Python 编程与建模、CMU AI Agents、AI 工程、金融财经及外刊论证图）。",
+        "en": "Expanded interactive learning and editorial diagrams across Professional Courses, AI Era, and Curated Collections: added 7 new interactive canvases (Fourier epicycles, secant-to-tangent local zoom, 2D SVD pipeline, Edmonds–Karp max-flow/min-cut, Huffman tree & entropy, Agent loop prompt-cache & compaction budget, and Monte Carlo O(1/√N) convergence) plus 63 crisp programmatic SVG diagrams."
+      },
+      {
+        "zh": "优化阅读与个人空间细节：加深浅色模式字色与重点加粗层次；语言切换恢复为胶囊滑块样式；桌面端移除正文顶栏重复的「查看批注」按钮（隐藏目录或平板窄屏自动回退）；「投稿与反馈」弹窗文案统一；「我的收藏」新增与「我的批注」一致的实时搜索框。",
+        "en": "Refined light-mode typography contrast and bold hierarchy, unified the article language switcher to match the sliding capsule controls, removed the duplicate desktop View annotations button (with automatic fallback when contents are hidden), updated modal copy to Submissions & feedback, and added live search to My favorites."
+      },
+      {
+        "zh": "升级外刊精读体验：清理全部 10 篇外刊正文首行重复的来源行，并将「地道表达」每行与「术语与黑话补充」每条自动拆分为默认展开、可单独收藏的知识卡片（新增「术语」卡片标签）。",
+        "en": "Upgraded English News close reading: removed duplicate source lines from all 10 articles and automatically split every idiom expression and domain term into expanded, individually bookmarkable knowledge cards."
+      }
+    ],
+    "content": [
+      {
+        "title": "为 3B1B、MIT、Python、CMU AI Agents、AI Era、金融财经与外刊精读补齐 63 张中英教学图与 28 处交互实验嵌入，并校订金融财经与外刊精读多处数据与文字细节 / Added 63 bilingual teaching diagrams and 28 interactive canvas embeds across pro courses, AI Era, finance, and English news, with proofreading refinements",
+        "href": "/library/",
+        "kind": "更新 / Updated"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-26",
     "version": "1.21.0",
     "features": [
       {

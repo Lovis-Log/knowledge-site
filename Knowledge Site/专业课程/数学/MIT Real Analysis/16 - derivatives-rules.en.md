@@ -36,6 +36,12 @@ exists, then $f$ is **differentiable at $x_0$**, and the limit is the **derivati
 
 This is a **two-sided** limit: $f$ must be defined in a neighbourhood of $x_0$, and approaching from the left and from the right must give the same number. That is exactly why $|x|$ is not differentiable at $0$ — the two one-sided difference quotients are $-1$ and $1$.
 
+Drag the moving point $x$ toward $x_0$ from both sides and watch the difference quotient and secant slope approach the derivative $f'(x_0)$.
+
+```interactive
+scene: derivative-secant
+```
+
 ## Timeline
 
 | Time | Topic |

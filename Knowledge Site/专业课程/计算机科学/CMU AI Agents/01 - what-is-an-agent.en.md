@@ -103,6 +103,12 @@ while not done:
 
 The `mini-swe-agent` repository shown in class is essentially this loop, and it performs well on SWE-bench with recent models. The lesson is that **the loop is trivial; the engineering around it is not**.
 
+The diagram contrasts a single-shot LLM, which only does Prompt → Output, with an Agent loop that places the model inside Environment → Observation → LLM policy + Memory → Action/Tool → state update. Each tool result is appended to history as the condition for the next step.
+
+![Single-shot LLM vs Agent loop: Prompt goes once through the LLM to Output text; in the Agent loop the LLM policy reads history and tools, emits thought and action, the Action/Tool acts in the Environment producing an Observation that is written back to Memory](/images/pro-cs-ai/cmu-agent-loop-arch-en.svg)
+
+*Figure: single-shot LLM versus Agent loop. The loop closes Observation → LLM policy + Memory → Action/Tool → Environment, so actions change the environment and results return to history.*
+
 ### What a real trajectory looks like
 
 In a SWE-bench trace the model sees:
@@ -169,6 +175,12 @@ The lecture separates five layers, each with its own engineering problem:
 3. **Inference.** Batching, prefix caching, and the memory and latency cost of long contexts. A modern coding agent may carry a 256k-token context, far beyond the 16k of a typical class assignment.
 4. **Training systems.** Data preparation, rollout collection, worker coordination, checkpointing, and reproducibility.
 5. **Observability.** Trajectory capture, time and cost metrics, failure taxonomies, and comparison across runs.
+
+Adjust the loop budget and watch when the agent completes its tool loop within budget versus stopping on `budget.exhausted()`; use it to see why the loop is trivial while the engineering around it is not.
+
+```interactive
+scene: agent-loop-budget
+```
 
 ### Two philosophies of harness design
 

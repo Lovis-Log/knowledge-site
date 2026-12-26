@@ -164,6 +164,12 @@ Hence dotting with any vector $v$ means:
 
 That is exactly the geometric definition we started from.
 
+The left panel recalls the geometric definition — project $w$ onto the direction of $v$ and multiply the length by $|v|$; the right panel tilts a number line into the plane, where the landing value is read by the $1\times2$ matrix $[u_x\ u_y]$, the vector $\hat u$ laid on its side — the duality between dot products and linear maps.
+
+![Side-by-side comparison: on the left, vectors v and w start at O, and a perpendicular from w's tip to v gives the projection with a right-angle mark and v·w = |v| × projection length; on the right, a tilted number line marked 0 to 4 carries the unit vector û, v projects perpendicularly to the reading L(v), and û's components uₓ, u_y form the matrix in L(v) = uₓvₓ + u_yv_y = û·v](/images/pro-math/3b1b-la-dot-duality-en.svg)
+
+*Figure: the geometric projection and the 1×2 matrix are the same thing — dotting with û is just reading v's landing on the tilted number line.*
+
 ## Duality
 
 Close the loop:

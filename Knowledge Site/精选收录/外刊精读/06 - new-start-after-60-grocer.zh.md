@@ -20,8 +20,6 @@ sources:
 
 ## 英语原文
 
-来源：[A new start after 60: I became a grocer – and feel stronger physically and quieter mentally](https://www.theguardian.com/lifeandstyle/2026/aug/24/new-start-after-60-grocer-brooklyn)；The Guardian，Paula Cocozza，2026 年 8 月 24 日。
-
 [1] When Robert Solomon's working hours were cut during the pandemic – he did building management and tech support for a nonprofit organisation – he got an extra job at a food cooperative, helping to stock the store. It was, he says, the most ordinary job, but that's what made it special.
 
 [2] That job ended with the pandemic, but in 2022 he left the nonprofit and hunted for grocery positions. Now, at 71, he is assistant buyer in produce (ie fruit and vegetables) at an independent market in [New York](https://www.theguardian.com/us-news/new-york). "I love the opportunity to do physical, creative work with my body, hands and mind," he says. "I'm working harder than I have since my 30s, and I love it."
@@ -95,8 +93,6 @@ sources:
 | **roll over in one's grave** | [11] "My mother would roll over in her grave." | 若泉下有知会气得翻身；表达强烈不认同 | 口语 | *Grandad would roll over in his grave if he saw this.* 爷爷要是看到这个，在九泉之下都会气得翻身。 |
 | **pitch a tantrum** | [12] "when he'd pitch a tantrum" | 发脾气；更常见说法是 throw a tantrum | 口语 | *The child pitched a tantrum in the aisle.* 孩子在过道上大发脾气。 |
 | **come back to someone** | [14] "all these things ... are coming back" | （技能、记忆）重新浮现、重新派上用场 | 写作 | *The skills came back to him after years away.* 隔了多年，这些技能又回到他身上。 |
-
-> **核心表达**：**have one's hours cut**（工时被削减）；**aspire to**（渴望成为）；**a stint at**（一段（工作或学习）经历）；**come back to someone**（技能或记忆重新浮现、重新派上用场）。
 
 ## 术语与黑话补充
 

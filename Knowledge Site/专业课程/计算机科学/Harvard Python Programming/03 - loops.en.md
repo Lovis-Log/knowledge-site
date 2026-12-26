@@ -165,6 +165,12 @@ This prints three lines. `"meow\n"` is one unit including its newline; multiplyi
 
 The line is short, but less readable than a loop. The lecture's stance: **it works, but do not sacrifice readability for cleverness.**
 
+Loops express repetition as iteration; recursion expresses it through function calls. Step through the call stack of $factorial(n)$ below to watch frames push and multiply back after the base case, and compare with an equivalent `for` loop.
+
+```interactive
+scene: recursion-stack
+```
+
 ## Input validation: while True + break
 
 Let the user choose the number of meows, while insisting on a positive number. A single `if` is not enough, since the user may get it wrong repeatedly. Use a loop:

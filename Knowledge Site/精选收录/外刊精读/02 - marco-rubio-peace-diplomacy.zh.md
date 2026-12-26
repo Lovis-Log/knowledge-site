@@ -20,8 +20,6 @@ sources:
 
 ## 英语原文
 
-来源：[Marco Rubio has unique power to promote peace, but he hasn't. He is almost as bad for the world as Trump](https://www.theguardian.com/commentisfree/2026/aug/16/marco-rubio-power-peace-world-us-diplomat)；The Guardian，Simon Tisdall，2026 年 8 月 16 日。
-
 [1] As chief US diplomat, Rubio could do great good. His pandering and neglect are a disgrace we shouldn't ignore
 
 [2] Viewed from the state department in Washington DC, the world is on fire – but record heatwaves are not to blame. The unresolved Iran war has badly burned Donald Trump. His military campaign [conclusively failed](https://www.theguardian.com/commentisfree/2026/jul/18/donald-trump-iran-world-danger-bombing-us), energy and food prices are still rising, and a Republican rout in November's midterm elections looms. Humiliatingly, Israel this week [flatly rejected](https://www.theguardian.com/world/2026/aug/09/israel-rejects-us-led-15-point-gaza-peace-plan-says-netanyahu) his latest Gaza peace proposals, days after Trump congratulated himself on a "historic breakthrough". In Europe, Russia's [attacks on Nato allies](https://www.theguardian.com/world/2026/aug/10/us-intelligence-russia-leipzig-airport-drone-bomb) grow increasingly brazen, threatening a wider escalation. The Ukraine war, which Trump vowed to end, is now well into its fifth year, with civilians on both sides caught in the killing fields. And these are just the bigger firestorms. There are plenty more.
@@ -86,8 +84,6 @@ sources:
 | **toe the line** | [8] "Now he toes Trump's ingratiating line on Beijing" | 顺从既定立场；toe 不要与 tow 混用 | 仅新闻评论 | 写作改用 *comply with*：*The agency complied with the new rules.* 该机构遵守了新规定。 |
 | **stand up and be counted** | [9] "if only he would stand up and be counted" | 公开表态并承担责任 | 写作 | *Voters expect leaders to stand up and be counted on such issues.* 选民期待领导人在此类问题上明确表态。 |
 | **dig someone out** | [10] "He needs someone to dig him out." | 把人从困境中拉出来；口语化 | 口语 | *The team dug itself out of a two-goal deficit.* 球队扳回两球劣势。 |
-
-> **核心表达**：**loom**（逼近，多指坏事临头）；**flatly reject**（断然拒绝）；**sound a death knell**（敲响丧钟，喻宣告终结）；**toe the line**（顺从既定立场）。
 
 ## 术语与黑话补充
 

@@ -155,6 +155,12 @@ The reason is **assignment happens last**. In `x = int(input(...))`, Python eval
 
 `else` exists precisely for this: **run only when `try` succeeded**.
 
+The diagram turns this code into a control-flow graph: a clean `try` runs `else` and skips `except`, while a `ValueError` aborts `try`, runs `except`, and skips `else`. This chapter handles retries with `while True` or `pass`; `finally` is shown as an extension covered in chapter 6.
+
+![Python try/except/else control flow: ValueError raised in try leads to except and skips else; clean execution runs else and skips except; an extension box notes finally always runs](/images/pro-cs-ai/cs50-py-exception-flow-en.svg)
+
+*Figure: Python's try / except / else control flow. ValueError goes to except and skips else; clean execution goes to else and skips except; finally is marked as a chapter 6 extension.*
+
 > **Key takeaway**: `try` / `except` separates risky code from the response to failure.
 
 > **Pitfall**: Do not write a bare `except:`; name the exception types.

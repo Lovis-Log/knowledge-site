@@ -214,6 +214,12 @@ $$
 
 "Finite" appears in the **conclusion**: however large or awkward the open cover someone hands you, you can always extract finitely many sets that finish the job. That is the power of compactness — it compresses an infinite problem into a finite one.
 
+The two interval pictures contrast compact with non-compact: finitely many overlapping open intervals already cover $[0,1]$, whereas on $(0,1]$ the open cover $U_n=(1/n,1]$ creeps toward $0$ and any finite subcollection has union $U_N=(1/N,1]$, always missing $(0,1/N]$.
+
+![Two stacked interval-cover pictures: on the closed interval from 0 to 1, four overlapping open intervals U₁ to U₄ together cover the whole interval; on the half-open interval from 0 to 1 (excluding 0, including 1), the nested open cover U₂, U₃ and U_N has left endpoints 1/2, 1/3 and 1/N with right endpoint 1, and the dashed gap marks the stretch from 0 to 1/N (including 1/N) missed by any finite subcollection](/images/pro-math/mit-ra-compact-cover-en.svg)
+
+*Figure: compactness in contrast — any open cover of [0,1] has a finite subcover, while the open cover {Uₙ = (1/n, 1]} of (0,1] has none.*
+
 ### Why compactness is needed
 
 Recall the main line: in $\mathbb R$, the Cauchy convergence theorem is proved via Bolzano–Weierstrass, which says every bounded sequence has a convergent subsequence.

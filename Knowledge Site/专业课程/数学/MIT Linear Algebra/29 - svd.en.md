@@ -88,6 +88,12 @@ Completing both sides with the null spaces gives the full $A=U\Sigma V^{\mathsf 
 
 *Figure: the geometry of SVD — A maps orthonormal input directions to orthonormal output directions and stretches the unit circle into an ellipse whose semi-axes are the singular values.*
 
+Adjust the matrix in the interactive canvas and watch the unit circle stretch, squash or rotate into an ellipse, with its perpendicular semi-axes showing the singular values.
+
+```interactive
+scene: svd-geometry
+```
+
 ## How to compute: eliminate U
 
 Starting from

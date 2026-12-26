@@ -189,6 +189,12 @@ Async introduces a strange operation: **in-flight weight updates**. If the polic
 
 The hard part is the KV cache: prefixes computed with old weights are stale. SGLang's pause-generation API offers a retract mode that flushes the cache on pause and recomputes with the new weights.
 
+The architecture diagram puts the two engines and their bridge on one page: the rollout engine decodes token by token with memory dominated by KV cache, while the training engine handles full sequences with memory dominated by activations, gradients and optimizer state; between them sit exact-token buffers, delta weight sync and a 3:1 async split.
+
+![Disaggregated RL systems diagram: Rollout/Inference Engine lists 256GB KV cache, prefix caching, continuous batching and speculative decoding; Training Engine lists activation checkpointing, data parallelism and sharding; bridge shows Experience Buffer with exact token IDs, logprobs, MoE R3 replay, weight delta sync and async 3:1 updates](/images/pro-cs-ai/cmu-rl-systems-split-en.svg)
+
+*Figure: disaggregated RL systems. The inference engine is bound by KV cache and latency while the training engine is bound by activation and gradient memory; exact-token buffers, weight-delta sync and async 3:1 updates connect them.*
+
 ### Batching inside complex harnesses
 
 Recursive multi-agent systems form a call tree: a root agent delegates to sub-agents, which may delegate further. Training must decide:

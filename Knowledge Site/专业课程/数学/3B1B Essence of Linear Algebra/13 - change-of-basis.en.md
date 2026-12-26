@@ -169,6 +169,12 @@ Its columns are $(\dfrac{1}{3}, \dfrac{5}{3})$ and $(-\dfrac{2}{3}, -\dfrac{1}{3
 
 That is what a 90-degree rotation looks like in Jennifer's coordinate system. It does not look like a rotation matrix at all — because in her skewed grid, this rotation genuinely does not look like a rotation.
 
+The three translations form a commutative square: the top arrow goes straight from her coordinates to her rotated coordinates, while the long way down uses $A$ to enter our language, $M$ to rotate, and $A^{-1}$ to return — both paths equal $A^{-1}MA$.
+
+![Commutative square: Jennifer's coordinates at top-left connect to her rotated coordinates at top-right by the arrow A⁻¹MA; the left downward arrow A translates into our coordinates, the bottom arrow M (90° counterclockwise rotation) leads to our rotated coordinates, and the right upward arrow A⁻¹ translates back into her language; a check line traces (5/3,1/3) → A → (3,2) → M → (−2,3) → A⁻¹ → (1/3,8/3)](/images/pro-math/3b1b-la-change-of-basis-en.svg)
+
+*Figure: the change-of-basis commutative square — A⁻¹MA is the path from her coordinates through our language, through M, and back.*
+
 ## Mathematical empathy
 
 The expression

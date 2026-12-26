@@ -213,6 +213,12 @@ $$
 
 Because the baseline depends only on the prompt and the model, the estimate stays unbiased. Group comparison happens within one task, so difficulty is never mixed across tasks.
 
+The pipeline below traces one GRPO update: a prompt $q$ samples $G\approx 8$ rollouts, rewards $r_i\in\{0,1\}$ are scored, and the group mean $\bar R=\frac1G\sum r_j$ alone serves as the baseline for $A_i=R_i-\bar R$ before a clipped and KL-regularized policy-gradient step. Note the DR-GRPO correction: no division by group std or length.
+
+![Five-step GRPO pipeline: prompt q → G rollouts → rewards r_i∈{0,1} → group-mean advantage A_i=R_i−R̄ → clipped + KL policy gradient; highlights no separate Critic model and DR-GRPO dropping std/length normalization](/images/pro-cs-ai/cmu-rl-grpo-pipeline-en.svg)
+
+*Figure: the GRPO pipeline. Multiple rollouts for one prompt supply the group-mean baseline, removing a separate Critic/Value model; DR-GRPO drops std and length normalization.*
+
 ### Two corrections from DR-GRPO
 
 - **Do not divide by the group standard deviation.** Dividing standardizes across difficulties and strips the advantage of any sense of task difficulty. Subtract the mean only.

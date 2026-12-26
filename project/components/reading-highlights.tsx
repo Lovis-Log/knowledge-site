@@ -157,6 +157,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
   const toolbar = useRef<HTMLDivElement>(null);
   const [toolbarSize, setToolbarSize] = useState({ width: 0, height: 0 });
   const [slots, setSlots] = useState<(HTMLDivElement | null)[]>([]);
+  const entryButtons = useRef<(HTMLButtonElement | null)[]>([]);
   const hitAreas = useRef<Parameters<typeof annotationIdsAt>[0]>([]);
   const annotations = useChapterAnnotations(root, account, book, chapter, revision);
   const annotationsRef = useRef(annotations);
@@ -172,6 +173,23 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
   const showToolbar = typeof window !== "undefined" && target && annotations.panel?.mode !== "edit";
 
   useLayoutEffect(() => setSlots([annotationSlot.current, railAnnotationSlot.current]), [annotationSlot, railAnnotationSlot]);
+  // The header and rail entries swap visibility across breakpoints and TOC
+  // state; keep the focus-return target on whichever copy is rendered.
+  useLayoutEffect(() => {
+    const syncEntry = () => {
+      const buttons = entryButtons.current;
+      const visible = buttons.find((button) => button?.isConnected && button.getClientRects().length > 0);
+      annotations.entryButton.current = visible ?? buttons.find((button) => button?.isConnected) ?? null;
+    };
+    syncEntry();
+    const observer = new MutationObserver(syncEntry);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-toc"] });
+    window.addEventListener("resize", syncEntry);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", syncEntry);
+    };
+  }, [annotations.entryButton, slots]);
   useLayoutEffect(() => {
     const element = toolbar.current;
     if (!element) return;
@@ -667,7 +685,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
   const touch = showToolbar && (target.touch || matchMedia("(pointer: coarse)").matches);
   const toolbarY = touch ? selectionBottom + 30 : above >= viewportTop + 6 ? above : selectionBottom + 8;
   return <>
-    {slots.map((slot, index) => slot && createPortal(<button ref={index === 0 ? annotations.entryButton : undefined} type="button" className="reader-action reading-annotation-entry"
+    {slots.map((slot, index) => slot && createPortal(<button ref={(button) => { entryButtons.current[index] = button; }} type="button" className="reader-action reading-annotation-entry"
       {...uiLabel("查看批注", "View annotations")} aria-haspopup="dialog" aria-expanded={annotations.opened} disabled={annotations.disabled || annotations.panel?.mode === "edit"}
       onClick={(event) => { if (annotations.open(undefined, event.currentTarget)) setTarget(null); }}>
       <span className="annotation-action-icon"><AnnotationIcon /></span>

@@ -20,8 +20,6 @@ sources:
 
 ## 英语原文
 
-来源：[The Guardian view on global inequality: extreme wealth threatens democracy](https://www.theguardian.com/commentisfree/2026/aug/18/the-guardian-view-on-global-inequality-extreme-wealth-threatens-democracy)；The Guardian（社论），2026 年 8 月 19 日。
-
 [1] In November, [Californians](https://theconversation.com/why-a-vote-on-taxing-californias-billionaires-is-being-watched-around-the-world-289302) will vote on a one-off 5% levy on residents worth more than \$1bn. The union-backed plan could raise \$100bn, more than enough to replace federal healthcare funding stripped away by [Donald Trump's One Big Beautiful Bill Act](https://www.ft.com/content/d66976cd-acdf-46d3-bb34-e2419873ecdb?syn-25a6b1a6=1). About 200 very rich people would pay. But the referendum is becoming a test of whether extreme wealth can buy the political power to [defeat](https://www.latimes.com/california/story/2026-08-14/californians-split-on-proposed-tax-on-billionaires-sour-on-voter-id-requirement-poll-shows) a popular redistributive policy. Google co-founder Sergey Brin has already spent \$100m backing opposition to the tax – a fraction of the \$13bn bill he could face. Other [billionaires](https://www.ft.com/content/10aba768-20fc-46eb-8503-4658181bffc5) are joining him. Whether voters can impose costs on the super-rich once their fortunes are big enough to shape the political process is now an open question. That alone should trouble any democracy.
 
 [2] It's a long way from Mr Brin's west coast lair of [Mountain View](https://visit.withgoogle.com/) to Andy Burnham's Makerfield constituency. But the prime minister should heed the call from prominent progressive academics – led by the Nobel prize winner [Joseph Stiglitz](https://www.theguardian.com/inequality/2026/aug/18/economists-andy-burnham-uk-un-initiative-global-international-panel-inequality) – urging Britain to join a new global push to tackle inequality. Prof Stiglitz wants help creating a new UN International Panel on Inequality (IPI). This stems from the G20's [first-ever inequality report](https://www.gov.za/sites/default/files/gcis_document/202511/g20-global-inequality-report-full-and-summary.pdf), which warned that the yawning gap between rich and poor was a human-made crisis corroding democracy and social cohesion while blocking efforts to tackle the climate emergency.
@@ -36,7 +34,7 @@ sources:
 
 ## 背景补充
 
-- **事实**：加州拟议的税针对净资产超过 10 亿美元的居民，预计约 200 人缴纳，可筹集约 1000 亿美元（[1]）。社论用这些数字说明「少数人承担、多数人受益」的设计。
+- **事实**：加州拟议的税针对身家超过 10 亿美元的居民，预计约 200 人缴纳，可筹集约 1000 亿美元（[1]）。社论用这些数字说明「少数人承担、多数人受益」的设计。
 - **事实**：G20 首次发布不平等报告，学者据此推动设立联合国不平等专门小组（[2]）。这是设立 IPI 这一建议的来源。
 - **事实**：2000 至 2024 年，全球新增财富的 41% 流向最富的 1%，最穷的一半只得到 1%（[3]）。这是社论「不平等在扩大」的核心证据。
 - **观点（社论）**：社论认为与美国总统公开分歧并不必然损害双边关系，并以纽约市长与特朗普的互动为例（[6]）。这是社论的推论，不是已被证明的规律。
@@ -58,13 +56,20 @@ sources:
 
 | 数字 | 所指对象与时间 | 口径与易错点 | 段号 |
 | --- | --- | --- | --- |
-| 5% | 加州拟对净资产超 10 亿美元者征收的一次性税率 | 税率，不是财富份额 | [1] |
+| 5% | 加州拟对身家超 10 亿美元者征收的一次性税率 | 税率，不是财富份额 | [1] |
 | 1000 亿美元 | 该税预计可筹集的总额 | 是预计收入，不是个人缴纳额 | [1] |
-| 200 人 | 预计缴税的极富人数 | 人数，不是比例 | [1] |
+| 200 人 | 加州预计缴税的极富人数 | 人数，不是比例；也不是英国 200 个家庭 | [1] |
 | 1 亿美元 / 130 亿美元 | 布林已投入的反对资金 / 他可能承担的税负 | 前者是游说支出，后者是潜在缴税，不可混读 | [1] |
 | 41% 与 1% | 2000–2024 年全球新增财富中，最富 1% 与最穷一半所占份额 | 两个份额同口径，可直接对比 | [3] |
+| 约 200 个家庭 | 英国最富 0.001% 家庭（1989 年 → 当下） | 与加州「约 200 人」不是同一人群 | [3] |
 | 5% 与 25% | 英国最富 0.001% 家庭 1989 年与当下财富占 GDP 比重 | 同一人群跨年份对比，不是两类人 | [3] |
 | 7 倍 | 高度不平等国家出现民主倒退或威权漂移的相对概率 | 相对风险，不是绝对概率 | [4] |
+
+社论的论证由「主张—证据—机制—限定」四层搭成，而数据最容易读混：加州的「约 200 人」与英国的「约 200 个家庭」并不是同一群人。下图把加州公投、全球新增财富份额、英国最富 0.001% 家庭三组证据，与 7 倍民主倒退风险及回应、限定并排在一起。
+
+![卫报社论论证图：主张是极端财富威胁民主；证据含加州一次性 5% 亿万富翁税（约 200 人缴、拟筹 1,000 亿美元、布林已投 1 亿美元反对且潜在税单 130 亿美元）、2000–2024 年全球新增财富 41% 流向最富 1% 而最穷一半仅得 1%、英国最富 0.001% 约 200 个家庭财富占 GDP 从 1989 年 5% 升至 25%；机制为高度不平等国家民主倒退概率为 7 倍；限定指出这是相对概率而非宿命，政策分歧不必损害关系；行动主张是支持 IPI 并列为英国 2027 年 G20 优先事项。](/images/curated/news-global-inequality-argument.svg)
+
+*图：社论的论证链——区分事实数据、社论主张与限定，别把两个「约 200」混为一谈。*
 
 > **阅读提醒**：社论的「事实」与「主张」交替出现，数据本身是事实，但「这应让任何民主国家不安」「首相应当……」都是社论立场，转述时要说清是谁的判断。
 
@@ -86,8 +91,6 @@ sources:
 | **be turbocharged by** | [4] "turbocharged by financial deregulation" | 被……极大加速；原为引擎术语 | 仅新闻评论 | 写作改用 *driven by*：*The rise was driven by cheap credit.* 这一上升由廉价信贷推动。 |
 | **democratic backsliding** | [4] "suffer democratic backsliding or authoritarian drift" | 民主倒退；固定搭配，不用 backward | 写作 | *Watchdogs warn of democratic backsliding in the region.* 监督机构警告该地区出现民主倒退。 |
 | **bend over backwards** | [6] "those who bend over backwards not to offend him" | 竭力讨好；后接 to do | 口语 | *They bent over backwards to keep the client happy.* 他们竭力让客户满意。 |
-
-> **核心表达**：**one-off levy**（一次性征收的税）；**strip away**（剥夺、取消）；**heed the call**（听取呼吁）；**be turbocharged by**（被……极大加速）。
 
 ## 术语与黑话补充
 

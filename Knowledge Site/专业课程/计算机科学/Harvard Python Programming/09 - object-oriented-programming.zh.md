@@ -330,6 +330,12 @@ class Professor(Wizard):
 
 补充：Python 的异常体系本身就是继承的——`ValueError` 的父类是 `Exception`，再往上是 `BaseException`。所以 `except Exception` 能捕获几乎所有异常，而 `except ValueError` 只捕获其中一类。自定义异常通常继承已有的异常类，而不是从零开始。
 
+下图把这一章的三件事放在一张内存示意图里：`class Student` 是定义 `__init__`、`@property` 与方法的蓝图，`Student(name, house)` 按蓝图造出各自独立的实例；子类 `Student(Wizard)` 与 `Professor(Wizard)` 通过 `super().__init__(name)` 向上复用父类的 name 校验。
+
+![OOP 示意图：class Student 蓝图含 __init__、@property house setter 与 __str__/charm；s1 与 s2 为独立实例各自保存 name 与 house；Student(Wizard) 与 Professor(Wizard) 向上继承 Wizard 并通过 super() 复用 name 校验](/images/pro-cs-ai/cs50-py-oop-class-instance-zh.svg)
+
+*图：类蓝图、独立实例与继承查找。`class Student` 定义构造、属性与方法；`s1`、`s2` 各有自己的状态；子类通过 `super().__init__(name)` 向上复用 `Wizard` 的校验。*
+
 ## 运算符重载
 
 两个金库相加，朴素写法要手动取三个字段再构造新对象：

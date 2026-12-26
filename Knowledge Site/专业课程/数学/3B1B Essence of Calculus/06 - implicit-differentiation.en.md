@@ -208,6 +208,12 @@ And $\dfrac{dy}{dx}$ is exactly that tangent slope. The whole thing now hangs to
 2. a step along the curve must leave $S$ unchanged;
 3. setting $dS = 0$ and solving for $\dfrac{dy}{dx}$ gives the tangent slope.
 
+Put the radius, the tangent direction and a small step $(dx,dy)$ together at $(3,4)$: a step along the curve is perpendicular to the radius, and the algebra on the right shows this is exactly the condition $dS=0$.
+
+![The circle x²+y²=25 at the point (3,4): the radius r from the origin meets the tangent at a right angle, and a small step (dx,dy) along the tangent forms a right triangle with horizontal dx and vertical dy, giving dy/dx=−x/y=−3/4; the panel on the right shows S(x,y)=x²+y², dS=2x dx+2y dy=0 and dy/dx=−x/y](/images/pro-math/3b1b-calc-implicit-circle-en.svg)
+
+*Figure: stepping along the circle keeps the radius perpendicular to the tangent, and dS = 2x dx + 2y dy = 0 gives the slope dy/dx = −x/y.*
+
 ## A second example
 
 Take a more complicated curve:

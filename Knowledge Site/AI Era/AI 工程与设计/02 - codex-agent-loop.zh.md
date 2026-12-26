@@ -133,6 +133,12 @@ Codex 团队在加新功能时必须非常小心。一个真实例子：最初�
 
 > **易错点**：任何改动 prompt 中段的操作都会打断精确前缀，让整段缓存失效。对话中途改变 `tools` 列表、更换模型、修改 sandbox/批准模式或工作目录，以及 MCP 服务器通过 `notifications/tools/list_changed` 改变工具列表（或枚举顺序不稳定）都属于此类；正确做法是把中途变化写成一条格式相同的新消息追加在末尾，而不是回头修改之前的项。
 
+下图把一轮轮请求的 prompt 画成可复用的前缀：append-only 时旧 prompt 逐字成为新 prompt 的前缀，前段命中缓存、只对新尾部做 prefill；一旦中途改动 `tools` 或更换模型，前缀断开并触发整段重算；超过上下文阈值则进入压缩边界，用有损摘要开启新前缀。
+
+![Codex prompt 缓存示意图：Turn 1到Turn 3保持「指令与工具、权限规则环境」稳定前缀并追加新输出，Turn 2与Turn 3命中缓存；修改tools或model导致前缀失效整段重算；压缩边界以有损摘要替换旧input开启新前缀](/images/pro-cs-ai/aieng-codex-prompt-cache-zh.svg)
+
+*图：Codex 的 prompt 前缀缓存、失效与压缩边界。静态指令与工具在前且逐字一致时，旧 prompt 成为新 prompt 的精确前缀并命中缓存；改动前缀会导致 CACHE MISS，压缩则开启新前缀。*
+
 ## 上下文窗口与压缩
 
 即使有缓存，prompt 仍在不断增长，最终会撞上 context window（输入与输出共享同一个上限）。Codex 的策略是：token 数超过阈值就**压缩**对话——用一个更小的项列表替换原来的 `input`，让 agent 带着「到目前为止发生了什么」的理解继续。
@@ -142,6 +148,12 @@ Codex 团队在加新功能时必须非常小心。一个真实例子：最初�
 [Responses API 的压缩指南](https://developers.openai.com/api/docs/guides/compaction) 区分两种做法：在普通 `/responses` 请求里设置 `compact_threshold` 触发服务端压缩，或显式调用 `/responses/compact` 得到新的输入窗口。压缩项包含不供人工解释的加密内容。文章中关于 Codex 的自动触发属于所述版本的实现。
 
 压缩是**有损**的：细节会被概括掉。因此它解决的是「还能不能继续」，不是「信息是否完整」；需要长期保留的事实应当写进文件或 `AGENTS.md`，而不是指望对话历史不被压缩。
+
+调小或调大循环预算，观察 agent 在「推理 → 工具调用 → 观察写回」中何时正常结束、何时因预算耗尽而停止；结合上下文窗口与压缩，想想预算和缓存为何都在循环之外做工程。
+
+```interactive
+scene: agent-loop-budget
+```
 
 > **关键结论：本章要点**
 >

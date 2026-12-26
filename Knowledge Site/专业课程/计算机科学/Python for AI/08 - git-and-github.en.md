@@ -168,6 +168,12 @@ git push
 
 `git status` shows what changed (untracked, modified, staged) so you can decide what to commit. After pushing, GitHub shows exactly which lines changed — that is where the ability to roll back comes from.
 
+The diagram places the daily commands among the four areas: the working directory sends changes to the staging area with `git add`, the staging area snapshots into the local repository with `git commit`, and `git push` syncs to the remote on GitHub; `git pull` brings remote changes back, while `git restore` restores the working tree.
+
+![Four-area Git workflow: Working Directory → Staging Area via git add . → Local Repo via git commit -m → GitHub Remote via git push; git pull syncs backwards and git restore restores the working tree](/images/pro-cs-ai/pyai-git-four-areas-en.svg)
+
+*Figure: Git's four areas and everyday commands. add, commit, push, pull and restore connect the three local areas (Working Directory, Staging Area, Local Repo) with the GitHub remote.*
+
 ## The VS Code interface
 
 The lecture's own daily workflow uses the Source Control panel:

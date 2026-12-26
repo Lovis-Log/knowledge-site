@@ -221,6 +221,12 @@ The first ratio $\dfrac{dh}{dx}$ is the amplification of the first transmission;
 
 If the two $dh$'s referred to different quantities, the cancellation would be invalid. It works because the middle step has exactly one change to report.
 
+The left panel puts the nudges $dx$, $dh$ and $dg$ on three parallel number lines, while the right panel splits the product rule into the two new strips of a growing box; together they show why amplifications multiply and why only the second-order corner is dropped.
+
+![Two-panel geometric proof: on the left, three parallel number lines x, h=x² and g=sin h carry the nudges dx, dh=2x·dx and dg=cos h·dh, giving dg/dx=(dg/dh)·(dh/dx); on the right, the f×g rectangle grows by a top strip f·dg, a right strip g·df and a negligible corner df·dg, giving (fg)′=f·g′+g·f′](/images/pro-math/3b1b-calc-chain-product-en.svg)
+
+*Figure: the three nudges of the chain rule and the new area of the product-rule box — both show how tiny nudges pass through.*
+
 > **Pitfall**: The product rule is not $(fg)'=f'g'$: the rectangle gains two strips, one from each changing side, and only the corner piece is negligible; in the chain rule the outer derivative is evaluated at the inner function's value, and the order cannot be swapped.
 
 ## What this lecture establishes

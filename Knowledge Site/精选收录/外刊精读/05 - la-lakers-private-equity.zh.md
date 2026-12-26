@@ -20,8 +20,6 @@ sources:
 
 ## 英语原文
 
-来源：[From Showtime to Insurance Time: how the LA Lakers became a \$12.5bn hedge fund play](https://www.theguardian.com/sport/2026/aug/21/los-angeles-lakers-12-5bn-sale-bob-iger-josh-kushner-private-equity-nba)；The Guardian，Aaron Timms，2026 年 8 月 21 日。
-
 [1] For years, the NBA was built on the alliance of patient money and marketing pizzazz, and no team captured that curious mixture better than the [Los Angeles Lakers](https://www.theguardian.com/sport/los-angeles-lakers). Through Showtime in the 1980s and the dominance of the Shaq-Kobe years, the Lakers became the benchmark for a league and a sport intent on global conquest: charismatic, ambitious, and flashy, a sporting-cultural amalgam in which athleticism and celebrity held equal rank. Through careful front office recruitment, savvy coaching, and the harnessing of Hollywood's star power, the Lakers evolved from a team into a "brand," establishing a template that virtually every other outfit in the NBA has felt compelled to mimic in the years since. But the razzle-dazzle on the court – the Laker Girls, Magic flinging no-look passes, Shaq smashing the glass, Jack Nicholson smiling his Joker smile in the front row, all eyebrows and mischief – depended on a far more staid and stable arrangement off it. Real estate investor Jerry Buss bought the Lakers for \$16m in 1979, and remained the majority owner until his death in 2013, when his children assumed control of the franchise.
 
 [2] When Jerry Buss died, the Lakers were valued at \$1bn. Now, [the team looks set to be sold](https://www.theguardian.com/sport/2026/aug/12/josh-kushner-and-bob-iger-reportedly-buying-los-angeles-lakers-for-12bn) to former Disney CEO Bob Iger and venture capitalist Josh Kushner, the brother of Donald Trump's son-in-law Jared, for \$12.5bn. The sale is still under negotiation and will need to be approved by the NBA's board of governors; the Buss siblings are also now [bickering](https://www.theguardian.com/sport/2026/aug/17/jeanie-buss-reportedly-attempting-to-halt-her-siblings-attempt-to-sell-remaining-stake-in-lakers) over whether to join the stampede and sell their minority 17.8% stake in the franchise to Iger and Kushner, which has added a subplot of Shakespearean family intrigue to proceedings. But in the likely event it goes through, the sale would make the Lakers the most valuable franchise in basketball. It would also signal an acceleration in private equity's scramble to get its claws into the world of sport.
@@ -94,8 +92,6 @@ sources:
 | **go up in flames** | [8] "went up in flames" | （计划、希望）彻底失败；原指被烧毁 | 写作 | *The merger went up in flames within weeks.* 合并几周内就彻底告吹。 |
 | **hedge against** | [8] "an important hedge against the vagaries of the US tech sector" | 对冲、防范（风险）；金融常用 | 写作 | *Farmers store grain as a hedge against drought.* 农民储存粮食以防范旱情。 |
 | **be secondary to** | [9] "Everything else in sport now is secondary to the basic imperative" | 次要于；后接名词或动名词 | 写作 | *In this scheme, safety is secondary to speed.* 在这套方案里，安全让位于速度。 |
-
-> **核心表达**：**feel compelled to**（感到非做不可）；**bicker over**（为小事争吵）；**hold out against**（顶住、抵抗压力或潮流）；**be secondary to**（次要于）。
 
 ## 术语与黑话补充
 

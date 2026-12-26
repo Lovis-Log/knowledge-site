@@ -214,6 +214,12 @@ def calculate_total(price, discount):
     return price - discount
 ```
 
+The concentric-scope diagram summarizes name lookup in this chapter: inside a function Python checks local names first, so `discount = 10` shadows the outer `discount = 20` and `calculate_total(100)` returns 90; without a local match it reads the global, as `show_discount()` prints 20. This chapter uses only Local and Global, while the full Python LEGB order — Enclosing closures and Built-in — is marked as an extension.
+
+![Concentric scope diagram: local discount=10 shadows global discount=20; reading a local outside its function raises NameError; the LEGB lookup chain runs Local→Enclosing→Global→Built-in, with Enclosing closures and Built-in marked as extensions](/images/pro-cs-ai/pyai-scope-legb-en.svg)
+
+*Figure: Python's LEGB name lookup. A local variable shadows a same-named global, and lookup moves outward when no local matches; Enclosing closures and Built-in are extensions not used in this chapter's text.*
+
 ## return: handing the result back
 
 This is the most important section of the chapter.

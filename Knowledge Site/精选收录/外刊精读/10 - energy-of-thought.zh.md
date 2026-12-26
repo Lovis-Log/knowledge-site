@@ -19,8 +19,6 @@ sources:
 
 ## 英语原文
 
-来源：互联网
-
 [1] Making sense of the mind is, in part, a matter of modelling, and philosophers and scientists have created an astonishing number of models. Some liken the mind to a computer. Some emphasise symbols and ‘mentalese’, a hypothesised ‘language of thought’. Some start from the brain and its physical, neural basis. These models aren’t necessarily in conflict: for instance, the ‘working memory’ model proposed by the psychologists Alan Baddeley and Graham Hitch may complement ‘predictive processing’ models of vision or attention theorised by the computational neuroscientists Rajesh Rao, Dana Ballard and Karl Friston. The domain is crowded, and still growing.
 
 [2] However, nearly all of these models neglect something essential to how the human mind functions: metabolism. They describe what the mind computes, or how its neurons signal, but not the metabolic work by which the brain acquires energy, maintains homeostasis, and disposes of waste. Without taking metabolism into consideration, our models are in danger of becoming untethered from real-world constraints, turning the ancient goal of understanding the mind into a wild goose chase.
@@ -137,8 +135,6 @@ sources:
 | **stay on task** | [22] "staying on task" | 保持专注、不跑题；常与 help、struggle to 搭配；不说 stay in task | 写作 | *Short breaks help students stay on task during long lessons.* 短暂休息有助于学生在长课上保持专注。 |
 | **cannot simply be assumed** | [26] "cannot simply be assumed" | 不能想当然；常用于学术论证，主语多为 that 从句或抽象名词；主语是评估者时可改用主动式 researchers cannot simply assume that ... | 写作 | *That the two methods measure the same thing cannot simply be assumed.* 不能想当然地认为这两种方法测量的是同一件事。 |
 | **take a metabolic turn** | [29] "take a ‘metabolic turn’" | 转向代谢视角；turn 前可换形容词或名词定语（take a computational turn）；不表示「转弯」 | 写作 | *The field took a computational turn in the 1990s.* 该领域在 20 世纪 90 年代转向计算研究。 |
-
-> **核心表达**：**dispose of waste**（处理、清除废物）；**be untethered from**（脱离、失去……的约束）；**a wild goose chase**（徒劳的追寻）；**open to revision**（可修订、可调整）。
 
 ## 术语与黑话补充
 

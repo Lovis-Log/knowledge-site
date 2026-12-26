@@ -123,6 +123,12 @@ Plot the **length** of that limit above the corresponding $s$ and the magnitude 
 
 On the boundary — $s$ purely imaginary — it also fails to converge: $e^{-st}$ merely rotates around the unit circle and the vector sum circles forever. But give $s$ even a little positive real part and the integral converges to a definite value; let the real part shrink back to zero and those values approach a clear limit.
 
+Placing $s=\sigma+i\omega$ back on the complex plane shows two things at once: the real part $\sigma$ of the exponential $e^{st}$ decides decay versus growth, and the region where the defining integral converges always lies to the right of a vertical line $\operatorname{Re}(s)=\sigma_0$.
+
+![Complex s-plane: the left half-plane σ<0 shows a decaying spiral for e^{st}, the imaginary axis σ=0 shows pure oscillation with the two poles s=±i of cos t, and the right half-plane σ>0 shows exponential growth; a blue shaded region marks the region of convergence Re(s)>σ₀ with dashed boundary Re(s)=σ₀](/images/pro-math/3b1b-de-laplace-s-plane-en.svg)
+
+*Figure: the three behaviours of e^{st} in the s-plane and the region of convergence Re(s) > σ₀; the poles mark the exponential ingredients.*
+
 ## Analytic continuation
 
 For real $s$ we computed $\int_0^\infty e^{-st}dt=\dfrac{1}{s}$. The identity survives into the complex case, though that is not obvious. Check one point: as $s$ approaches $i$, the integral approaches $-i$, and indeed $\dfrac{1}{i}=-i$.

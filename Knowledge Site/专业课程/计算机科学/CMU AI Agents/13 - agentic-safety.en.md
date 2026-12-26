@@ -75,6 +75,12 @@ Removing every tool and letting the agent only reply in text yields a perfectly 
 
 > **Key takeaway**: Safety and capability are inseparable: an agent without permissions is safe and useless; match permission to risk.
 
+The figure opens with the four threat models happening today and stacks the lecture's four defense layers: red teaming and safety training on the model side, sandboxing on the execution side, least-privilege credentials on the permission side, and monitoring with just-in-time blocking on the runtime side. All four must work together.
+
+![Agentic safety defense-in-depth diagram: four threat models at top (malicious user, prompt injection, agent error, improper means); four layers below: red teaming & SFT, sandboxing (task files and terminal inside; answers, internet, credentials, host outside), credentials & least privilege with short-lived broker, monitoring & just-in-time blocking via rules, models and chain-of-thought](/images/pro-cs-ai/cmu-agent-safety-layers-en.svg)
+
+*Figure: four threat models and four defense layers for agentic safety. Red teaming and safety training, sandboxing, least-privilege credentials, and monitoring with just-in-time blocking must all hold.*
+
 ## Layer one: red teaming and safety training
 
 ### Red teaming

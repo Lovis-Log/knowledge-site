@@ -295,6 +295,12 @@ $$
 \#\{\text{bad paths}\}=\binom{2n}{n-1}.
 $$
 
+The diagram below shows the reflection bijection on a 4×4 lattice: a valid Dyck path stays on or below $y=x$, while a bad path first touches $y=x+1$ and has its suffix reflected across that line to $(3,5)$. Rotating 45° gives the chapter's equivalent reflection across $y=-1$ to $(2n,-2)$.
+
+![A valid Dyck path on a 4 by 4 lattice stays on or below y=x; a bad path first touches y=x+1 at P(2,3) and its reflected suffix ends at (3,5), giving c₄ = C(8,4) − C(8,3) = 14](/images/pro-cs-ai/mit-dm-catalan-paths-en.svg)
+
+*Figure: the reflection bijection on a 4×4 lattice. A valid path stays below $y=x$; a bad path first hits $y=x+1$ and reflects to $(3,5)$, so $c_4=\binom84-\binom83=14$.*
+
 ### Simplifying
 
 $$

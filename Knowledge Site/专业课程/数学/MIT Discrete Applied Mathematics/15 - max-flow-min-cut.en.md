@@ -219,6 +219,12 @@ A flow whose value equals a cut's capacity is maximum by the lemma, and that cut
 
 **Note: an example where flow must be undone.** Take $s\to a$ (capacity $3$), $s\to b$ ($2$), $a\to b$ ($2$), $a\to t$ ($2$), $b\to t$ ($3$). Pushing $2$ units along $s\to a\to b\to t$ first leaves room for only $2$ more units, total $4$. The true maximum is $5$: send $3$ along $s\to a$ (two to $t$, one to $b$) and $2$ along $s\to b$, filling both edges into $t$. Reaching $5$ requires sending flow *backwards* along $b\to a$ in the residual network, cancelling part of the first decision. This is why the residual network — and not greedy path-finding — is the right object. (This example is supplied for illustration; the lecture's worked network is larger.)
 
+Use the augmenting-path canvas to step through residual paths from $s$ to $t$ and push flow, watching reverse edges cancel earlier flow; compare with the must-undo example above and see why no augmenting path certifies optimality.
+
+```interactive
+scene: max-flow-augment
+```
+
 ## Application: König's theorem
 
 Let $G=(L\cup R,E)$ be bipartite. Build a network:

@@ -163,6 +163,12 @@ $$
 
 $C$ and $D$ are the coefficients that combine the two columns into $\mathbf{p}$. The pictures are the same numbers drawn two ways.
 
+Draw $\mathbf{b}$, its projection $\mathbf{p}=A\hat{\mathbf{x}}$ inside the column space, and the residual $\mathbf{e}=\mathbf{b}-\mathbf{p}$ as a right triangle: $\mathbf{e}$ is perpendicular to the whole plane $C(A)$, and the right panel translates that geometric fact into the normal equation.
+
+![3D perspective of the column-space plane C(A): the vector b from O lies outside the plane, its projection is p = A x̂ inside C(A), and the error vector e = b − p from p to b is perpendicular to the plane with a right-angle mark; the right panel derives e ⊥ C(A) ⇒ Aᵀ(b − A x̂) = 0 ⇒ AᵀA x̂ = Aᵀb (normal equations) and gives the three-point example x̂ = (2/3, 1/2), p = (7/6, 5/3, 13/6), e = (−1/6, 1/3, −1/6)](/images/pro-math/mit-la-least-squares-proj-en.svg)
+
+*Figure: least squares is the orthogonal projection of b onto C(A); the residual e = b − p perpendicular to C(A) is equivalent to the normal equation AᵀA x̂ = Aᵀb.*
+
 ## The normal equations from calculus
 
 Minimize

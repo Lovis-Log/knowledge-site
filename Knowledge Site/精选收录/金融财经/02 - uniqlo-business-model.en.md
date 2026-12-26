@@ -89,6 +89,12 @@ High-end fabric plus R&D, yet the price stays reasonable, because cost is squeez
 
 > **Key takeaway**: Uniqlo keeps premium fabric affordable by squeezing cost from both ends: concentrating on a few styles creates huge orders and purchasing discounts, while production sits in low-cost countries with the Takumi team on the factory floor safeguarding quality.
 
+Read Uniqlo's cost structure as two tracks that meet: the design side concentrates orders in a few colours, while the making side pairs Toray's fabric science with low-cost countries and the on-site Takumi team. The two reinforce rather than trade off against each other.
+
+![Dual-track Uniqlo cost diagram: Track 1 keeps timeless basics, few SKUs, huge orders on a few colours and a year-ahead plan; Track 2 runs Toray fabric co-development, contract factories in China, Vietnam, Bangladesh and Indonesia, and an on-site Takumi QC team since 2000; both converge on science-backed quality, an affordable price and a genuinely cool brand.](/images/curated/fin-uniqlo-cost-squeeze-en.svg)
+
+*Figure: how Uniqlo's design-side restraint and manufacturing-side engineering converge on quality at a fair price.*
+
 ## Scale and real-time data
 
 Revenue was $11.2 billion (1.77 trillion yen) in 2021 and $18.6 billion in 2025, a 66% increase. Store count grew only 9% over the same period, so the growth came from higher sales per store, e-commerce and flagship performance rather than from opening stores.

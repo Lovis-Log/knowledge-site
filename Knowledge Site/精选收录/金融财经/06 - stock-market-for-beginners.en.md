@@ -79,6 +79,12 @@ Splitting the same assumptions by year shows the back-loading:
 | Year 25 | \$987,727 | \$305,000 |
 | Year 30 | \$1,545,038 | \$365,000 |
 
+Plotted as six stacked bars, the table shows the back-loading directly: the pale block is contributions and the gold block is compounding gains, which dominate the final bars.
+
+![Compounding bar chart: $5,000 start plus $1,000 monthly at 8% for 30 years reaches about $80.9k, $194.0k, $362.6k, $613.7k, $987.7k and $1.545M at years 5, 10, 15, 20, 25 and 30, on contributions of $65k, $125k, $185k, $245k, $305k and $365k; the final decade adds about $931k, roughly 60% of the endpoint.](/images/curated/fin-compounding-backload-en.svg)
+
+*Figure: six checkpoints under the same assumptions — compounding gains arrive mostly in the final decade.*
+
 The final decade alone (year 20 to year 30) adds about \$931,000 — roughly 60% of the ending balance. Three consequences are worth keeping:
 
 - **Growth is back-loaded.** The first ten years climb relatively slowly and the last decade steepens sharply. Quitting halfway costs you exactly the steepest segment.

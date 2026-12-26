@@ -203,7 +203,7 @@ export function Submissions({ mode = "member", account, available = true }: Subm
             <span className={styles.optional}><UiText zh="可选" en="Optional" /></span>
           </span>
           <textarea id="submission-message" name="message" rows={6} maxLength={2000} disabled={busy}
-            {...uiPlaceholder("想分享的内容、推荐理由，或希望补充的资料……", "Something worth sharing, why you recommend it, or material we could add…")}
+            {...uiPlaceholder("想分享的内容、推荐理由、问题反馈，或希望补充的资料……", "Something worth sharing, feedback, suggestions, or material we could add…")}
             value={message} onChange={(event) => edit(event.target.value, setMessage)} />
         </label>
         <label className={styles.field} htmlFor="submission-url">
@@ -225,7 +225,7 @@ export function Submissions({ mode = "member", account, available = true }: Subm
           <button className={styles.submit} type="submit" disabled={busy || authBlocked || (!message.trim() && !url.trim())}>
             {busy
               ? <UiText zh="提交中…" en="Sending…" />
-              : <UiText zh="提交投稿" en="Send submission" />}
+              : <UiText zh="提交" en="Submit" />}
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="m5 12 14 0m-5-5 5 5-5 5" />
             </svg>
@@ -233,8 +233,8 @@ export function Submissions({ mode = "member", account, available = true }: Subm
         </div>
       </form>}
       {notice && <p className={styles.notice} role="status"><UiText
-        zh="已收到投稿，仅你和管理员可见。"
-        en="Submission received. Only you and administrators can see it."
+        zh="已收到投稿与反馈，仅你和管理员可见。"
+        en="Submission & feedback received. Only you and administrators can see it."
       /></p>}
       {error && (error.authExpired
         ? <SessionRecovery error={error.message} onRetry={retryError} />
@@ -242,7 +242,7 @@ export function Submissions({ mode = "member", account, available = true }: Subm
           <button type="button" className={styles.inlineAction} onClick={retryError}>
             <UiText
               zh={error.kind === "submit" ? "重新提交" : error.kind === "action" ? "重试操作" : "重试加载"}
-              en={error.kind === "submit" ? "Resend submission" : error.kind === "action" ? "Retry action" : "Retry loading"}
+              en={error.kind === "submit" ? "Resend" : error.kind === "action" ? "Retry action" : "Retry loading"}
             />
           </button>
         </p>)}

@@ -328,6 +328,12 @@ Inheritance is hierarchical: a grandchild inherits from the grandparent as well.
 
 Note: Python's exception hierarchy is itself inheritance — `ValueError` descends from `Exception`, which descends from `BaseException`. That is why `except Exception` catches almost everything while `except ValueError` catches one family. Custom exceptions usually subclass an existing one rather than starting from scratch.
 
+The figure puts three ideas in one memory sketch: `class Student` is the blueprint defining `__init__`, `@property` and methods, `Student(name, house)` creates independent instances, and `Student(Wizard)` / `Professor(Wizard)` reuse the parent's name validation through `super().__init__(name)`.
+
+![OOP diagram: class Student blueprint with __init__, @property house setter and __str__/charm; independent instances s1 and s2 each store name and house; Student(Wizard) and Professor(Wizard) point up to Wizard via super() to reuse name validation](/images/pro-cs-ai/cs50-py-oop-class-instance-en.svg)
+
+*Figure: class blueprint, independent instances and inheritance lookup. `class Student` defines construction, properties and methods; `s1` and `s2` hold separate state; subclasses call `super().__init__(name)` to reuse `Wizard`'s validation.*
+
 ## Operator overloading
 
 Adding two vaults naively means pulling out three fields and building a new object:

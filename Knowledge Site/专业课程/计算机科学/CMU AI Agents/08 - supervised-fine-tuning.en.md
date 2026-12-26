@@ -163,6 +163,12 @@ Public technical reports show wide variation:
 
 These are full fine-tunes, not parameter-efficient ones.
 
+Training is gradient descent on a loss surface: use the 2D contour canvas below to review how learning rate, momentum and ill-conditioned curvature affect convergence, connecting with the warm-up and decay schedules above.
+
+```interactive
+scene: gradient-descent
+```
+
 ### Packing
 
 Conversations are neither truncated nor split. Each is assigned to the pack whose remaining capacity fits most tightly; identical problems are kept out of the same pack; packs are shuffled. Avoiding splits prevents the model from learning from truncated trajectories and hallucinating.

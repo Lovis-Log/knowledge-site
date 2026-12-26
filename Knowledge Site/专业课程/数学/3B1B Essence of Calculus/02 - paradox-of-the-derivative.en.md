@@ -86,6 +86,12 @@ So far $\dfrac{ds}{dt}$ is only an approximation. What is the real derivative?
 
 For a specific $dt$, $\dfrac{ds}{dt}$ is the slope of a line through two distinct points on the graph — a **secant**. As $dt$ shrinks, the two points slide together and the secant pivots. It pivots toward one definite direction, where it just grazes the curve: the **tangent**.
 
+Drag the moving point on the curve toward the fixed point and watch the secant pivot until it settles onto the tangent there.
+
+```interactive
+scene: derivative-secant
+```
+
 So the honest-to-goodness mathematical derivative is not the slope between two nearby points. It is **the slope of the tangent at a single point**.
 
 ### Three ways to misread this

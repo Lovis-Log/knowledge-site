@@ -84,6 +84,12 @@ This is incremental cleanup aimed at overall data integrity. Models are also goo
 
 Small tools get built along the way. One example is a naive search engine over the wiki, vibe-coded, usable directly in a web UI and often handed to an LLM via CLI for larger queries.
 
+The diagram reorganizes the workflow into three layers: immutable sources in `raw/` on the left, the LLM ingest/compile/lint loop in the middle, and an interlinked Markdown wiki of index files, summaries, backlinks and concept pages on the right; below sit questions asked in Obsidian, derived outputs and the loop that files them back into the wiki.
+
+![Three-layer LLM Wiki diagram: raw/ sources → LLM ingest, incremental compile & lint loop → interlinked Markdown wiki with index files, summaries, backlinks and concept pages; humans ask in Obsidian, an Agent reads index and summaries, outputs Markdown/Marp/matplotlib charts, and filed-back outputs loop into the wiki](/images/pro-cs-ai/llm-karpathy-wiki-loop-en.svg)
+
+*Figure: Karpathy's LLM Wiki layers and loop. The LLM compiles `raw/` sources into an interlinked Markdown wiki and files Q&A outputs back into it; humans rarely edit the wiki, while linting surfaces gaps and new articles.*
+
 ### The next step
 
 As the repository grows, the natural ambition is synthetic data generation and fine-tuning, so the model "knows" the data in its weights rather than only in context. This is mentioned as a direction, not described or implemented.

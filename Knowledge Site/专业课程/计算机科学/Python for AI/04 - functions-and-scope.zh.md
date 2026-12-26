@@ -214,6 +214,12 @@ def calculate_total(price, discount):
     return price - discount
 ```
 
+下图用同心作用域总结本章的变量查找：函数内先看局部，`discount = 10` 遮蔽外部的 `discount = 20`，所以 `calculate_total(100)` 得 90；没有局部同名时再读全局，如 `show_discount()` 输出 20。本章正文只用到 Local 与 Global，图中把 Python 完整的 LEGB 顺序（Enclosing 闭包与 Built-in）标为补充。
+
+![同心作用域图：Local 中 discount=10 遮蔽 Global 的 discount=20，函数外读局部变量报 NameError；右侧 LEGB 查找顺序为 Local→Enclosing→Global→Built-in，Enclosing 闭包与 Built-in 标明为补充](/images/pro-cs-ai/pyai-scope-legb-zh.svg)
+
+*图：Python 的 LEGB 作用域查找。局部变量遮蔽同名全局变量，局部不存在时向外读全局；Enclosing 闭包与 Built-in 为补充，本章正文只用到 Local 与 Global。*
+
 ## return：把结果交出去
 
 这是本章最重要的一节。

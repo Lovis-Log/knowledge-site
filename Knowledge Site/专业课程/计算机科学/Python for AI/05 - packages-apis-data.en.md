@@ -282,6 +282,12 @@ print(df.dtypes)
 
 At this point the data is ready to plot (the next chapter continues).
 
+Warm up for data experiments with NumPy's random sampling: generate many points and watch the Monte Carlo estimate of π converge as the sample size grows, showing how a third-party package handles the heavy lifting.
+
+```interactive
+scene: monte-carlo-pi
+```
+
 ## Takeaways
 
 - An API call is five fixed steps: build the URL, send, check status, parse JSON, extract fields.

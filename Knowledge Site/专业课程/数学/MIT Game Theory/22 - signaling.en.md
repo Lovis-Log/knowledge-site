@@ -328,6 +328,12 @@ Inside the interval the high type goes and the low type does not, and separation
 
 Supplementary: take $l=1$, $h=1.5$ and $\pi=\dfrac{1}{2}$, so $\mu=1.25$, $e^\ast=0.5$ (at its upper bound) and $e_h\in[0.71,\,0.87]$. In the pooling case the low type's indifference curve passes exactly through $(0.5,\,1.25)$, which is what makes that $e^\ast$ the highest threshold that can be sustained; any higher and the low type prefers to take $l$ and skip school.
 
+The graph plots the algebra on the $(e,w)$ plane: the low type's indifference curve is steeper, the high type's flatter, and they cross only at $(0,l)$. The two crossings with $w=h$ bracket the separating range $e_h\in[\sqrt{0.5},\sqrt{0.75}]\approx[0.71,0.87]$, while the pooling threshold $e^*=0.5$ sits where the low-type curve hits $\mu=1.25$.
+
+![Education e vs wage w: low-type curve w=1+e² is steeper than high-type w=1+e²/1.5, crossing once at (0,1); horizontal lines l=1, μ=1.25, h=1.5 mark pooling e*=0.5 and the separating band e_h∈[0.71,0.87]](/images/pro-cs-ai/mit-gt-signaling-spence-en.svg)
+
+*Figure: indifference curves in the Spence model. The low-type curve is steeper and the high-type curve flatter, crossing only at $(0,l)$; their intersections with $w=h$ bracket the separating range $e_h\in[0.71,0.87]$.*
+
 ## What this lecture establishes
 
 1. The skeleton of a signaling game is "informed player moves first, uninformed player sees only the action". Credibility requires the action's **cost to vary with type**; if everyone can afford it, a luxury good conveys nothing.

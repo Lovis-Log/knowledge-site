@@ -64,7 +64,7 @@ Yang then adds months for specific circumstances:
 
 A single-income parent who owns a home hits three of the four conditions, which means six months — \$30,000 at \$5,000 of monthly essentials, close to double what a dual-income renter without children needs.
 
-**High-yield savings.** Keep the emergency fund and idle cash in a high-yield savings account rather than checking. Yang quotes roughly 3%–3.5%: \$10,000 earns about \$350 more a year. Checking only needs enough to cover the month's bills.
+**High-yield savings.** Keep the emergency fund and idle cash in a high-yield savings account rather than checking. Yang quotes roughly 3%–3.5%: \$10,000 earns about \$300–\$350 more a year. Checking only needs enough to cover the month's bills.
 
 ## Step two: three rules for spending decisions
 
@@ -74,7 +74,7 @@ A single-income parent who owns a home hits three of the four conditions, which 
 
 **Price large purchases per hour.** For a first-class seat you pay for yourself, divide the fare by the flight hours: \$5,000 for ten hours is \$500 an hour for the seat. That can be rational at a high income or net worth, but for younger travellers the money usually does more in the trip itself or in the market. Three exceptions the video allows: points or miles, a status upgrade, or someone else paying.
 
-**Invest in your income, not portfolio optimization.** This is the most counterintuitive item. On a \$50,000 portfolio, one extra percentage point of return is \$500 a year; a job change, promotion or salary negotiation is often \$5,000–10,000 a year, more than ten times as much. A raise also compounds, because it lifts the baseline for the next ten, twenty or thirty years. Yang's threshold: below roughly \$250,000–500,000 in investable assets, optimizing the portfolio is rarely the best use of your time.
+**Invest in your income, not portfolio optimization.** This is the most counterintuitive item. On a \$50,000 portfolio, one extra percentage point of return is \$500 a year; a job change, promotion or salary negotiation is often \$5,000–10,000 a year, ten to twenty times as much. A raise also compounds, because it lifts the baseline for the next ten, twenty or thirty years. Yang's threshold: below roughly \$250,000–500,000 in investable assets, optimizing the portfolio is rarely the best use of your time.
 
 > **Key takeaway**: Early on, investing in your income beats optimizing the portfolio. One extra point on a \$50,000 portfolio is \$500 a year; a job change, promotion or raise is often \$5,000–10,000 and lifts the baseline for the next ten to thirty years.
 
@@ -99,6 +99,12 @@ A single-income parent who owns a home hits three of the four conditions, which 
 **HSA.** A health savings account has three tax benefits: contributions are deductible, growth is tax-free, and withdrawals for qualified medical expenses are tax-free. Yang's priority order is emergency fund, then the 401(k) match, then the Roth IRA, then the HSA.
 
 > **Key takeaway**: The 401(k) match is the highest-return item on the list — contribute \$3,000 and the employer adds \$3,000, an immediate doubling. The rough account order is emergency fund → 401(k) match → Roth IRA → HSA.
+
+Zoom out to the whole checklist: surplus pay first clears the credit gate, then climbs a six-step ladder — the first four steps capture free money and tax-free growth, the last two control long-run costs and protect your family. Dollar figures follow the video's own examples.
+
+![Six-step funding order: keep credit utilization under 30% and pay in full, then fund an emergency fund, the 401(k) employer match, Roth IRA, HSA, low-cost index funds and estate planning; the footer notes a $5,000–10,000 raise is 10–20 times the $500 a year from 1% more on a $50,000 portfolio.](/images/curated/fin-money-account-priority-en.svg)
+
+*Figure: where paycheck surplus goes — clear the credit gate first, then climb the ladder from emergency fund and 401(k) match through Roth IRA and HSA to low-cost index funds and estate planning.*
 
 **The children's account.** The video describes a policy giving US citizen children born between 1 January 2025 and 31 December 2028 a one-time \$1,000 federal deposit into a dedicated account invested in low-cost US equity index funds (fees capped at 0.1%). The money is locked until the child turns 18, and gains are taxed as ordinary income on withdrawal. Yang's verdict: less efficient than a Roth, but free money is free money. Note that this is a US policy described in the video; eligibility and tax treatment should be confirmed against official sources.
 
@@ -130,7 +136,7 @@ The last item is the one young people skip. If anyone depends on you, or you hav
 
 **3. Why does "invest in your income" usually beat "optimize the portfolio"? Give the video's order of magnitude.**
 
-> **Reference answer**: The base is too small when the portfolio is small. One extra point on \$50,000 is \$500 a year, while a raise of \$5,000–10,000 is more than ten times that and lifts the baseline for the rest of a career. The crossover is around \$250,000–500,000 in investable assets.
+> **Reference answer**: The base is too small when the portfolio is small. One extra point on \$50,000 is \$500 a year, while a raise of \$5,000–10,000 is ten to twenty times that and lifts the baseline for the rest of a career. The crossover is around \$250,000–500,000 in investable assets.
 
 **4. Total credit limit \$8,000 with \$1,600 owed — what is the utilization, and where does it sit?**
 

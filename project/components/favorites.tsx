@@ -11,7 +11,7 @@ import {
   removeFavoriteCard,
   subscribeFavoriteCardsSync,
 } from "@/lib/favorite-cards-client";
-import { uiLabel } from "@/lib/ui-language";
+import { uiLabel, uiPlaceholder } from "@/lib/ui-language";
 import { InlineMarkdown } from "./markdown";
 import { DestinationIcon, PageHeading } from "./page-heading";
 import { groupLibrary, LibraryGroup, Volume, type Shelf } from "./personal-library";
@@ -146,6 +146,7 @@ function Star({
 export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
   const [filter, setFilter] = useState<"all" | "books" | "articles" | "cards">("all");
   const [bookFilter, setBookFilter] = useState<string>("all");
+  const [query, setQuery] = useState("");
   const [items, setItems] = useState<Favorite[] | null>(null);
   const [cards, setCards] = useState<FavoriteCardItem[] | null>(null);
   const [account, setAccount] = useState<string | null>(null);
@@ -176,6 +177,7 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
       setAccount(null);
       setFailed(null);
       setBookFilter("all");
+      setQuery("");
       retry((value) => value + 1);
     };
     let cardRequest = 0;
@@ -319,17 +321,33 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
   const cardCount = cards?.length ?? 0;
   const total = bookCount + articleCount + cardCount;
 
+  const searching = query.trim().length > 0;
+  const needle = query.trim().toLowerCase();
+  const bookNames = new Map(
+    shelves.flatMap((shelf) =>
+      shelf.books.map((book) => {
+        const title = bookTitle(book);
+        return [book.slug, `${title.zh} ${title.en} ${book.slug}`] as const;
+      }),
+    ),
+  );
+  const matches = (...parts: Array<string | null | undefined>) =>
+    !needle || parts.join(" ").toLowerCase().includes(needle);
+
   const visibleEntries: LibraryEntry[] = [];
   if (items && (filter === "all" || filter === "books" || filter === "articles")) {
     for (const item of items) {
       if (filter === "books" && item.chapter) continue;
       if (filter === "articles" && !item.chapter) continue;
+      if (!matches(bookNames.get(item.book), item.title?.zh, item.title?.en, item.chapter)) continue;
       visibleEntries.push({ kind: "favorite", book: item.book, item });
     }
   }
   if (cards && (filter === "all" || filter === "cards")) {
     for (const card of cards) {
       if (filter === "cards" && bookFilter !== "all" && card.book !== bookFilter) continue;
+      const kindLabel = FAVORITE_CARD_KIND_LABELS[card.cardKind];
+      if (!matches(bookNames.get(card.book), card.cardTitle, card.excerpt, card.chapterTitle?.zh, card.chapterTitle?.en, kindLabel?.zh, kindLabel?.en)) continue;
       visibleEntries.push({ kind: "card", book: card.book, item: card });
     }
   }
@@ -407,7 +425,7 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                 <small>{count}</small>
               </button>
             ))}
-            <div className={styles.favoriteTools}>
+            <div className={styles.tabTools}>
               <button
                 type="button"
                 className={styles.collapseAll}
@@ -420,6 +438,19 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                   <path d="m7 5 5 5 5-5M7 19l5-5 5 5" />
                 </svg>
               </button>
+              <div className={styles.searchWrap}>
+                <svg className={styles.searchIcon} aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" />
+                </svg>
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  {...uiLabel("搜索收藏", "Search favorites")}
+                  {...uiPlaceholder("搜索书名、文章或知识卡片", "Search books, articles or cards")}
+                />
+              </div>
             </div>
           </div>
 
@@ -454,7 +485,9 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
           <div key={`${filter}:${bookFilter}`} className={styles.results}>
             {!groups.length && (
               <p className={styles.empty}>
-                {filter === "cards" ? (
+                {searching ? (
+                  <UiText zh="没有匹配的收藏" en="No matching favorites" />
+                ) : filter === "cards" ? (
                   <UiText zh="暂无收藏的知识卡片" en="No saved knowledge cards yet" />
                 ) : (
                   <UiText zh="暂无收藏" en="No favorites yet" />
@@ -469,6 +502,7 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                 label={label}
                 count={groupCount}
                 defaultOpen={true}
+                forceOpen={searching}
                 collapseSignal={collapseSignal}
                 onOpenChange={(open) => reportOpen(`${filter}:${bookFilter}:${slug}`, open)}
               >

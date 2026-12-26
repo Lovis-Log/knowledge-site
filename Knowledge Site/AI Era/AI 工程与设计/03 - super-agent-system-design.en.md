@@ -95,6 +95,12 @@ Cloud availability does not make an offline machine executable. A daemon keeping
 
 > **Key takeaway**: Persistence separates three things — replaceable, stateless Agent Loop compute (cloud containers), durable session and task state (a database), and execution environments that stay where they are (lightweight daemons and BYOM machines). Decoupling them lets a restarted process recover and lets offline devices resume on reconnect, but it also stretches the trust boundary: the cloud loop consumes untrusted messages while endpoints hold code, files and credentials.
 
+The diagram assembles the Super-agent architecture: external Triggers pass through a programmatic Fast Path and semantic Slow Path to the Router, which dispatches parallel Workers that subscribe to Threads; at the bottom, persistence splits into replaceable cloud containers, a state database and local daemons, with a Watchdog checking real progress.
+
+![Super-agent persistent runtime diagram: Triggers pass through Fast Path and Slow Path to Router; Router dispatches parallel Workers 1–3 with isolated context and Thread subscriptions; persistence splits into stateless cloud containers, state DB and local BYOM daemons; Watchdog checks progress](/images/pro-cs-ai/aieng-super-agent-runtime-en.svg)
+
+*Figure: the Super-agent persistent runtime. Router handles continuous interaction and unified replies, Workers execute in parallel with Thread subscriptions, compute/state/execution are decoupled, and Watchdog checks real progress.*
+
 ## 7. A Watchdog checks meaningful progress
 
 A live process can still loop unproductively or drift from its goal. The article places a scheduled Watchdog session outside the main control loop to address infrastructure failures and assess whether Workers are making substantive progress.

@@ -20,8 +20,6 @@ sources:
 
 ## 英语原文
 
-来源：[Will AI give you the job? Automated hiring tools spark discrimination and secrecy lawsuits](https://www.theguardian.com/technology/2026/aug/19/ai-hiring-tools-discrimination)；The Guardian，Arielle Pardes，2026 年 8 月 19 日。
-
 [1] For the last four years, Erin Kistler has applied for thousands of jobs at companies like [Paypal](https://www.theguardian.com/technology/paypal), [Microsoft](https://www.theguardian.com/technology/microsoft) and [Netflix](https://www.theguardian.com/media/netflix), only to find her résumé disappear into a black hole. A product manager with nearly 20 years of experience, Kistler believes she was qualified for every role, yet she never received a single interview.
 
 [2] Now, Kistler is suing Eightfold AI, the Silicon Valley maker of hiring software used by hundreds of companies, including those where she applied, in [a class-action lawsuit](https://www.classaction.org/media/kistler-et-al-v-eightfold-ai-inc-complaint.pdf). The case, filed in January in California court, is one of the first to argue that automated screening functions as an undisclosed consumer report or applicant dossier, ranking job applicants on their likelihood of success without giving them the chance to see or challenge the results, according to Kistler's legal team.
@@ -146,8 +144,6 @@ sources:
 | **shut out of** | [21] "shut out of jobs" | 被排除在外；后接机会、市场 | 写作 | *Small suppliers are shut out of public contracts.* 小型供应商被排除在公共合同之外。 |
 | **take effect** | [26] "a law that took effect in 2023" | （法律、规定）生效；不说 take affect | 写作 | *The ban takes effect next January.* 该禁令明年 1 月生效。 |
 | **loophole** | [26] "creating a loophole for cases where humans are part of the process" | 漏洞；常与 close、exploit 搭配 | 写作 | *Firms exploited a loophole in the rules.* 企业钻了规则的漏洞。 |
-
-> **核心表达**：**exacerbate**（使问题恶化）；**under the guise of**（假借……之名，含贬义）；**take effect**（（法律、规定）生效）；**free up**（腾出（时间、人力））。
 
 ## 术语与黑话补充
 

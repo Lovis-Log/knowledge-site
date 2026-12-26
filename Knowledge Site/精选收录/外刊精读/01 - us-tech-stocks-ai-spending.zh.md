@@ -20,8 +20,6 @@ sources:
 
 ## 英语原文
 
-来源：[US tech stocks see sharp falls as AI spending nears $1tn](https://www.bbc.com/news/articles/cvwy72e0n72yo)；BBC，Rachel Clun，2026 年 10 月 30 日。
-
 [1] Tech stocks tumbled for the second day in a row as concerns rise over the hundreds of billions of dollars firms are investing in artificial intelligence (AI).
 
 [2] Shares in Intel plummeted by 28% on Friday, while Google owner Alphabet saw its stock price continue to fall another 1.4% after a 12% plunge on Thursday.
@@ -95,7 +93,7 @@ sources:
 
 ## 文章脉络
 
-2026 年 10 月底，美国科技股连续第二天下跌：英特尔单日重挫 28%，Alphabet 在披露 AI 搜索摘要拖累广告收入后再跌 1.4%。报道把这次回调放进企业集体加码 AI 投入的背景——五家公司承诺 2026 年合计支出 8000 亿美元，而部分业绩未达分析师预期。争议在于这些投入能否换来相称回报、是否已构成泡沫；报道同时提醒，多数公司股价仍高于一年前。
+2026 年 10 月底，美国科技股连续第二天下跌：英特尔单日重挫 28%，Alphabet 在披露 AI 搜索摘要影响广告收入后再跌 1.4%。报道把这次回调放进企业集体加码 AI 投入的背景——五家公司承诺 2026 年合计支出 8000 亿美元，而部分业绩未达分析师预期。争议在于这些投入能否换来相称回报、是否已构成泡沫；报道同时提醒，多数公司股价仍高于一年前。
 
 | 段号范围 | 作用 | 一句话要点 | 事实 / 评论 |
 | --- | --- | --- | --- |
@@ -119,6 +117,12 @@ sources:
 | 2200 亿美元 | Amazon 本年度承诺支出 | 与 8000 亿是整体与个别的关系 | [14] |
 | 2.8% / 7.8% | 纳斯达克当日收盘跌幅与过去一年涨幅 | 两个时间尺度，不能互相替代 | [28] |
 
+读这篇报道时，最容易混淆的是「已发生的事实」「受访者的判断」和「报道特意保留的反证」三类信息。下图把全文拆成三栏：左栏是股价与支出承诺，中栏是 Chris Low、Kathleen Brookes 等受访者与市场的担忧，右栏是「股价仍高于一年前」及各公司不同的下跌原因等限定。
+
+![AI 支出报道论证图分三栏：报道事实包括 Intel 单日跌 28%、Alphabet 两日跌 12% 和 1.4%、五家 2026 年合计承诺支出 8,000 亿美元、Amazon 2,200 亿美元、Alphabet 上限 2,050 亿美元；受访者观点包括 Chris Low 的成长阵痛、Kathleen Brookes 的投资者变无情及 AI 泡沫争论；反证与限定包括 Nasdaq 一年仍涨 7.8%、Amazon 近涨 8%、Alphabet 跌 1.3%，以及标题 1 万亿美元与五家 2026 承诺 8,000 亿美元的口径差别。](/images/curated/news-us-ai-capex-argument.svg)
+
+*图：报道事实、受访者观点与反证限定——读「泡沫担忧」时不要越过证据边界。*
+
 > **阅读提醒**：报道讨论的是「泡沫会不会破」的担忧，不是「泡沫已破」的结论；几家公司的下跌原因各不相同，不要把个别公司的业绩问题读成全行业事实。
 
 ## 地道表达
@@ -139,8 +143,6 @@ sources:
 | **ups and downs** | [24] "many ups and downs in AI trade" | 起伏；固定用复数，不说 up and down | 口语 | *Every investment has its ups and downs.* 每项投资都有起伏。 |
 | **in the crosshairs** | [26] "companies like Alphabet and Intel are in the crosshairs" | 成为被瞄准的对象；军事比喻，仅见于评论语体 | 仅新闻评论 | 写作改用 *under close scrutiny*：*The company is under close scrutiny.* 该公司正受到密切关注。 |
 | **past its peak** | [30] "the AI trade is past its peak" | 已过顶峰；past 后直接接名词 | 口语 | *Demand for the device may be past its peak.* 该设备的需求可能已过顶峰。 |
-
-> **核心表达**：**meet analysts' expectations**（达到分析师预期）；**ramp up investment**（大幅增加投入）；**lower-than-expected revenue**（低于预期的营收）；**past its peak**（已过顶峰）。
 
 ## 术语与黑话补充
 

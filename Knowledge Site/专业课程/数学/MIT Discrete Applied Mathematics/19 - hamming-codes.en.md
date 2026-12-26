@@ -84,6 +84,12 @@ The error must lie in both failing circles and outside the passing one. Circles 
 
 This is parity checking in geometric form: every position has a distinct pattern of circle membership, so the three parity results identify the error position uniquely.
 
+Placing the seven bits back into the three overlapping circles makes the correction visible: flipping $b$ turns circles 1 and 2 odd while circle 3 stays even, and removing $d$ (which lies in circle 3) from the intersection $\{b,d\}$ singles out $b$.
+
+![Three overlapping circles hold b,c,d,f; a,b,d,e; a,c,d,g. Message 1011 encodes to 1011001; after b flips to get 1111001, circles 1 and 2 fail odd parity while circle 3 passes, and the intersection {b,d} minus d pins down b](/images/pro-cs-ai/mit-dm-hamming-venn-en.svg)
+
+*Figure: the three-circle Venn diagram for Hamming (7,4). Flipping $b$ makes circles 1 and 2 fail parity while circle 3 passes, so $\{b,d\}\setminus\{d\}$ singles out $b$.*
+
 ## Linear codes
 
 Abstract the construction. Let $F$ be a field (here mostly $\mathbb F_2=\{0,1\}$). A **linear code** $C\subseteq F^n$ satisfies:

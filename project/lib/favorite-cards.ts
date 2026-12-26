@@ -30,6 +30,7 @@ export const FAVORITE_CARD_KINDS = [
   "pitfall",
   "pattern",
   "expression",
+  "term",
   "card",
 ] as const;
 
@@ -45,6 +46,7 @@ export const FAVORITE_CARD_KIND_LABELS: Record<FavoriteCardKind, { zh: string; e
   pitfall: { zh: "易错点", en: "Pitfall" },
   pattern: { zh: "设计模式", en: "Pattern" },
   expression: { zh: "地道表达", en: "Expression" },
+  term: { zh: "术语", en: "Term" },
   card: { zh: "知识卡片", en: "Knowledge card" },
 };
 

@@ -20,8 +20,6 @@ sources:
 
 ## 英语原文
 
-来源：['Planetary boundaries' necessary for flourishing of life have been massively breached, scientists warn](https://www.theguardian.com/environment/2026/sep/21/planetary-boundaries-breached-scientists-warn-climate-crisis)；The Guardian，Oliver Milman，2026 年 9 月 21 日。
-
 [1] The planetary life support systems relied upon by humans have deteriorated to their worst levels ever recorded amid ongoing pollution and habitat destruction, according to a key yet grim annual update by scientists.
 
 [2] Of the nine "planetary boundaries" that help determine whether life can flourish on Earth, seven are being breached at their highest ever levels of transgression, according to the latest planetary health check, a process that was established in 2009.
@@ -58,7 +56,7 @@ sources:
 
 [18] Despite the record numbers attending talks, announcements and other events aimed at tackling the climate crisis, however, the head of the week's non-profit organizer acknowledged a general reticence to talk about global heating.
 
-[19] Helen Clarkson, chief executive of the [Climate Group](https://www.theclimategroup.org/), said that even though the world had been visibly racked by recent climate-fueled disasters, "I've not seen this level of 'green-hushing' before. Many companies tell us they will be here, but not very visibly.
+[19] Helen Clarkson, chief executive of the [Climate Group](https://www.theclimategroup.org/), said that even though the world had been visibly racked by recent climate-fueled disasters, "I've not seen this level of 'green-hushing' before. Many companies tell us they will be here, but not very visibly."
 
 [20] "But after a summer like this when we saw so much tragedy driven by climate change, this is the time to be loud," she added. "The world is standing on the edge of the abyss, and people are seeking change."
 
@@ -84,6 +82,12 @@ sources:
 | [14]–[15] | 展开 | 前线社群早已感受到变化，评估只是提供数据 | 评论（Ibrahim 认为） |
 | [16]–[20] | 收束 | 气候周规模创纪录，但企业普遍不愿高调发声 | 事实 + 评论（Clarkson 认为） |
 
+这篇报道要把科学证据、带限定词的风险警告与反证、行动放在一起读，才不会把「风险上升」读成「末日已定」。下图分三栏整理：左栏是七条边界越界与海洋酸化首次进入危险区等证据，中栏是主笔警告与气候周上的「绿色噤声」，右栏是臭氧层与气溶胶改善、人类仍有知识与能力等反证。
+
+![行星边界报道论证图分三栏：科学证据包括九条行星边界中七条被突破且程度最高、海洋酸化去年首次进入危险区、自然缓冲可能被高估及亚马逊临界点风险；风险警告引用主笔 Sakschewski 称大规模、持久、可能不可逆的风险上升且容错空间缩小，并保留 potentially、may、could 等限定词，另有气候周预计超 10 万人参会却出现绿色噤声；反证与行动包括臭氧消耗与气溶胶负荷是仅有的两项改善、Rockström 称人类仍有知识与能力加快回到安全运行空间。](/images/curated/news-planetary-boundaries-argument.svg)
+
+*图：七条行星边界越界是科学证据，风险上升是带限定词的警告，不是末日判决。*
+
 > **阅读提醒**：文中的「边界」「安全运行空间」都是科学框架下的定义量，不等于法规或政治承诺；研究者说「风险上升」与媒体说「灾难将至」程度不同，转述时要保留原话的限定词，像 potentially、may、could 这类词不能省。
 
 ## 地道表达
@@ -104,8 +108,6 @@ sources:
 | **act as a buffer** | [10] "act as a buffer to the worsening climate crisis" | 起缓冲作用；buffer 后接 to/against | 写作 | *Wetlands act as a buffer against flooding.* 湿地对洪水起缓冲作用。 |
 | **falter** | [10] "these natural systems are faltering" | 变弱、动摇；主语多为系统、经济、信心 | 写作 | *Demand faltered in the second half of the year.* 下半年需求走弱。 |
 | **on the edge of the abyss** | [20] "standing on the edge of the abyss" | 濒临深渊；比喻语气强烈，仅用于评论 | 仅新闻评论 | 写作改用 *at a critical point*：*The sector is at a critical point.* 该行业正处在关键节点。 |
-
-> **核心表达**：**breach**（突破限度、防线或合约）；**margin for error**（容错空间）；**make way for**（让位于）；**on the heels of**（紧随其后）。
 
 ## 术语与黑话补充
 

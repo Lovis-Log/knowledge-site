@@ -215,6 +215,12 @@ The only change: **the same $N$ must work for every $x$** — that is, $N=N(\var
 
 The converse fails; the next example shows it.
 
+Putting the two kinds of convergence side by side: on the left the entire curve $f_n$ lies inside the $\varepsilon$-band around $f$ once $n\ge N$; on the right, $x^n$ converges pointwise yet keeps escaping the $\varepsilon$-band near $x=1$, with error $1/2$ at the half-height points $x_n=(1/2)^{1/n}$.
+
+![Left-right contrast: on the left, the entire curve fₙ(x) stays inside the shaded ε-band around the limit curve f(x) for n ≥ N; on the right, the limit f(x)=0 for x<1 with f(1)=1 is plotted with x², x⁵ and x²⁰ on the interval from 0 to 1, which escape the ε-band y<1/4 near x=1, while the three half-height points (xₙ, 1/2) move right as n grows and keep error 1/2](/images/pro-math/mit-ra-uniform-convergence-en.svg)
+
+*Figure: uniform convergence needs the whole curve inside the ε-band; xⁿ on [0,1] is only pointwise convergent, staying too far away at the half-height points.*
+
 ## Counterexample: $x^n$ on $[0,1]$
 
 As above, $f_n(x)=x^n\to f$ pointwise, where $f(1)=1$ and $f(x)=0$ for $x<1$. But the convergence is **not uniform**.
