@@ -1,6 +1,6 @@
 "use client";
 
-import { animateUi, enter, exit } from "@/lib/ui-motion";
+import { animateUi, enter, exit, sheetExit } from "@/lib/ui-motion";
 
 import {
   memo,
@@ -417,8 +417,13 @@ export function ReadingAnnotationPanel({
     if (prepare && !prepare()) return;
     const panel = panelRef.current;
     if (!panel) return done();
-    const animation = animateUi(panel, [mobile ? { transform: "translateY(100%)", opacity: 0 } : { opacity: 0 }],
-      { ...exit, fill: "forwards" });
+    const animation = animateUi(
+      panel,
+      mobile
+        ? [{ transform: "translate3d(0, 0, 0)", opacity: 1 }, { transform: "translate3d(0, 100%, 0)", opacity: 0 }]
+        : [{ opacity: 1, transform: "translate3d(0, 0, 0)" }, { opacity: 0, transform: "translate3d(0, 6px, 0)" }],
+      { ...(mobile ? sheetExit : exit), fill: "forwards" },
+    );
     if (!animation) return done();
     closing.current = true;
     exitMotion.current = animation;

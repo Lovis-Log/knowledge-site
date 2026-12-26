@@ -132,9 +132,18 @@ test("light-mode ink deepens while dark tokens stay intact and language pill ret
     /@media \(min-width: 1200px\) \{\s*html:not\(\[data-toc="closed"\]\) \.chapter-personal-controls \.reading-annotation-entry \{\s*display: none;\s*\}\s*\}/,
   );
 
-  // Mobile fixes prose body size to 16px and hides the font-size control; article meta aligns on a single centered row.
-  assert.match(globals, /@media screen and \(max-width: 767px\) \{\s*html \.prose,\s*html\[data-font-size\] \.prose \{\s*--body-size: 16px;\s*\}\s*\.font-size-toggle \{\s*display: none;\s*\}\s*\}/);
+  // Mobile fixes prose body size to 16px and hides the font-size control AFTER .control-group so cascade cannot override it; article meta aligns on a single centered row.
+  assert.match(globals, /@media screen and \(max-width: 767px\) \{\s*html \.prose,\s*html\[data-font-size\] \.prose \{\s*--body-size: 16px;\s*\}\s*\}/);
+  const controlGroupPos = globals.indexOf(".control-group {");
+  const hideFontTogglePos = globals.indexOf(".reading-toolbar .control-group.font-size-toggle {");
+  assert.ok(controlGroupPos > 0 && hideFontTogglePos > controlGroupPos, "mobile font-size hide rule must come after .control-group");
   assert.match(globals, /\.chapter-meta-row \{\s*display: flex;\s*flex-wrap: wrap;\s*align-items: center;/);
+
+  // Mobile sheet and dialog backdrops fade out via keyframes rather than snapping with animation: none + opacity: 0.
+  const mobileCss = await readFile("app/reader-mobile.css", "utf8");
+  assert.ok(mobileCss.includes(".chapter-controls .control-group.font-size-toggle { display: none; }"));
+  assert.match(mobileCss, /\.mobile-directory\[data-closing\]::backdrop \{ animation: directory-shade-out 200ms ease-out forwards; \}/);
+  assert.match(globals, /dialog\[data-exiting\]::backdrop \{\s*animation: shade-out var\(--dur-exit\) var\(--ease-exit\) forwards !important;\s*\}/);
 
   // Landing editorial reveals preserve smooth long curves distinct from short UI utility transitions.
   const landingCss = await readFile("components/landing/landing-redesign.module.css", "utf8");

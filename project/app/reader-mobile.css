@@ -8,6 +8,7 @@
     scroll-margin-top: calc(var(--header-h) + var(--reader-bar-h) + 14px);
   }
   .shell--reading .toc-inline { display: none; }
+  .chapter-controls .control-group.font-size-toggle { display: none; }
   html .shell--reading .reading-grid > .toc-rail:has(.chapter-progress) { top: calc(var(--header-h) + var(--reader-bar-h)); }
   .chapter-controls .reader-mobile-bar {
     display: flex; position: fixed; z-index: 38; top: var(--header-h); inset-inline: 0;
@@ -39,10 +40,12 @@ dialog.mobile-directory {
   position: fixed; inset: auto 0 0; width: min(100%, 560px); max-width: 100%;
   margin: 0 auto; padding: 0; border: none; border-radius: 22px 22px 0 0;
   color: var(--ink); background: var(--page-sheet); overflow: hidden;
+  will-change: transform, opacity;
   animation: directory-in var(--dur-panel) var(--ease) backwards;
 }
-.mobile-directory::backdrop { background: #10162670; animation: directory-shade .18s both; }
-.mobile-directory[data-closing]::backdrop { animation: none; opacity: 0; transition: opacity var(--dur-exit); }
+dialog.mobile-directory[data-closing] { animation: none; }
+.mobile-directory::backdrop { background: #10162670; animation: directory-shade .2s ease-out both; }
+.mobile-directory[data-closing]::backdrop { animation: directory-shade-out 200ms ease-out forwards; }
 .mobile-directory-inner {
   display: flex; flex-direction: column; height: min(76dvh, 740px);
   padding: 8px 16px max(env(safe-area-inset-bottom), 12px); text-align: left;
@@ -131,6 +134,14 @@ dialog.mobile-directory {
   grid-template-rows: 1fr;
   opacity: 1;
 }
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    .mobile-directory-sections[data-open="true"] {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+  }
+}
 .mobile-directory-sections-inner {
   min-height: 0;
   overflow: clip;
@@ -175,8 +186,9 @@ dialog.mobile-directory {
 .mobile-directory-list .mobile-section:active {
   background: var(--accent-soft);
 }
-@keyframes directory-in { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes directory-in { from { transform: translate3d(0, 100%, 0); opacity: 0; } to { transform: translate3d(0, 0, 0); opacity: 1; } }
 @keyframes directory-shade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes directory-shade-out { from { opacity: 1; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   dialog.mobile-directory,
   .mobile-directory::backdrop,

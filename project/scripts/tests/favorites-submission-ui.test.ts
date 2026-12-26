@@ -256,8 +256,8 @@ test("mobile directory defaults to expanding only the current chapter and allows
     translationToc: [],
   };
   await withDom(async (window, render, flush) => {
-    const media = () => Object.assign(new window.EventTarget(), {
-      matches: true,
+    const media = (query: string) => Object.assign(new window.EventTarget(), {
+      matches: !query.includes("prefers-reduced-motion"),
       addEventListener() {},
       removeEventListener() {},
     });
@@ -279,6 +279,11 @@ test("mobile directory defaults to expanding only the current chapter and allows
       assert.equal(toggles.length, 2);
       assert.equal(toggles[0].getAttribute("aria-expanded"), "false");
       assert.equal(toggles[1].getAttribute("aria-expanded"), "true");
+      assert.equal(
+        window.document.querySelector('a[href="/books/test-book/01-limits/#zh-eps"]'),
+        null,
+        "collapsed chapter sections should be lazy-mounted",
+      );
 
       // Expanding chapter 01 reveals its subsection link pointing directly to chapter#id.
       await act(async () => { toggles[0].click(); });
@@ -302,6 +307,28 @@ test("mobile directory defaults to expanding only the current chapter and allows
       const matchedToggle = window.document.querySelector(".mobile-directory-toggle") as unknown as HTMLButtonElement;
       assert.equal(matchedToggle.getAttribute("aria-expanded"), "true");
       assert.ok(window.document.querySelector('a[href="/books/test-book/01-limits/#zh-eps"]'));
+
+      // Clicking close animates the sheet out smoothly with two explicit keyframes before closing.
+      const sheet = window.document.querySelector("dialog.mobile-directory") as unknown as HTMLElement;
+      let capturedFrames: Keyframe[] | undefined;
+      let finishExit!: () => void;
+      sheet.animate = ((frames: Keyframe[]) => {
+        capturedFrames = frames;
+        return {
+          playState: "running",
+          finish() {},
+          finished: new Promise<void>((resolve) => { finishExit = resolve; }),
+        } as unknown as Animation;
+      }) as typeof sheet.animate;
+      const closeBtn = window.document.querySelector('button[aria-label="Close contents"]') as unknown as HTMLButtonElement;
+      await act(async () => { closeBtn.click(); });
+      await flush();
+      assert.equal(sheet.hasAttribute("data-closing"), true);
+      assert.equal(capturedFrames?.length, 2, "sheet exit should provide explicit start and end keyframes");
+      assert.ok(window.document.querySelector("dialog.mobile-directory"), "dialog stays mounted until exit finishes");
+      await act(async () => { finishExit(); });
+      await flush();
+      assert.equal(window.document.querySelector("dialog.mobile-directory"), null);
     } finally {
       Reflect.deleteProperty(globalThis, "matchMedia");
     }

@@ -1,6 +1,6 @@
 "use client";
 
-import { animateUi, exit } from "@/lib/ui-motion";
+import { animateUi, sheetExit } from "@/lib/ui-motion";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -49,6 +49,7 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
   const [lang, setLang] = useState<Lang>("zh");
   const [translation, setTranslation] = useState(false);
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set([chapter]));
+  const [mountedChapters, setMountedChapters] = useState<Set<string>>(() => new Set([chapter]));
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const closing = useRef(false);
@@ -67,6 +68,7 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
 
   useEffect(() => {
     setExpanded(new Set([chapter]));
+    setMountedChapters(new Set([chapter]));
   }, [chapter]);
 
   useEffect(() => {
@@ -118,16 +120,37 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
     const sheet = dialog.current;
     if (closing.current || !sheet) return;
     closing.current = true;
-    const finish = () => { if (sheet.isConnected) setOpen(false); };
-    const animation = animateUi(sheet, [{ transform: "translateY(100%)", opacity: 0 }],
-      { ...exit, fill: "forwards" });
-    if (!animation) return finish();
+    const finish = () => {
+      if (sheet.isConnected && sheet.open) sheet.close();
+      if (sheet.isConnected) setOpen(false);
+    };
+    const style = typeof getComputedStyle === "function" ? getComputedStyle(sheet) : null;
+    const rawTransform = style?.transform;
+    const fromTransform = rawTransform && rawTransform !== "none" && rawTransform !== "matrix(1, 0, 0, 1, 0, 0)"
+      ? rawTransform
+      : "translate3d(0, 0, 0)";
+    const fromOpacity = style?.opacity ? Number(style.opacity) : 1;
     sheet.dataset.closing = "";
     sheet.style.pointerEvents = "none";
+    const animation = animateUi(
+      sheet,
+      [
+        { transform: fromTransform, opacity: Number.isFinite(fromOpacity) ? fromOpacity : 1 },
+        { transform: "translate3d(0, 100%, 0)", opacity: 0 },
+      ],
+      { ...sheetExit, fill: "forwards" },
+    );
+    if (!animation) return finish();
     void animation.finished.then(finish, finish);
   }
 
   function toggleChapter(slug: string) {
+    setMountedChapters((prev) => {
+      if (prev.has(slug)) return prev;
+      const next = new Set(prev);
+      next.add(slug);
+      return next;
+    });
     setExpanded((prev) => {
       const next = new Set(prev);
       if (next.has(slug)) next.delete(slug);
@@ -157,7 +180,7 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
 
   return <>
     <button type="button" className="mobile-directory-trigger" ref={trigger} aria-haspopup="dialog" aria-expanded={open}
-      {...uiLabel("目录", "Contents")} onClick={() => { setSearch(""); setExpanded(new Set([chapter])); setOpen(true); }}>
+      {...uiLabel("目录", "Contents")} onClick={() => { setSearch(""); setExpanded(new Set([chapter])); setMountedChapters(new Set([chapter])); setOpen(true); }}>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
         <path d="M4 6h16M4 12h12M4 18h16" />
       </svg>
@@ -184,6 +207,7 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
             const selected = item.slug === chapter;
             const hasSections = sections.length > 0;
             const isExpanded = hasSections && (autoExpand || expanded.has(item.slug));
+            const shouldRenderSections = hasSections && (isExpanded || mountedChapters.has(item.slug));
             const chapterTitle = title(item);
             const panelId = `mobile-dir-${item.slug}`;
             const label = <><small>{item.number}</small><span>{chapterTitle}</span></>;
@@ -232,7 +256,7 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
                   </ReaderLink>
                 )}
               </div>
-              {hasSections && (
+              {shouldRenderSections && (
                 <div id={panelId} className="mobile-directory-sections" data-open={isExpanded} inert={!isExpanded}>
                   <div className="mobile-directory-sections-inner">
                     {sections.map((section) => {

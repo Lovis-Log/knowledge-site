@@ -1,6 +1,7 @@
 // WAAPI cannot resolve CSS custom properties in timing options. Match :root.
 export const enter = { duration: 220, easing: "cubic-bezier(0.19, 1, 0.22, 1)" };
 export const exit = { duration: 150, easing: "cubic-bezier(.4, 0, 1, 1)" };
+export const sheetExit = { duration: 210, easing: "cubic-bezier(0.32, 0.72, 0, 1)" };
 
 /** Apply live OS changes to imperative transitions, just as CSS media queries do. */
 export function animateUi(element: Element, frames: Keyframe[], timing: KeyframeAnimationOptions) {
@@ -21,7 +22,7 @@ export function animateUi(element: Element, frames: Keyframe[], timing: Keyframe
 export function dismissDialog(dialog: HTMLDialogElement | null, close: () => void) {
   if (!dialog?.open) return close();
   if (dialog.hasAttribute("data-exiting")) return;
-  const animation = animateUi(dialog, [{ opacity: 0 }], { ...exit, fill: "forwards" });
+  const animation = animateUi(dialog, [{ opacity: 1 }, { opacity: 0 }], { ...exit, fill: "forwards" });
   if (!animation) return close();
   dialog.dataset.exiting = "";
   dialog.inert = true;

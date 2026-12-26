@@ -87,10 +87,6 @@ html[data-font-size="lg"] .prose {
   html[data-font-size] .prose {
     --body-size: 16px;
   }
-
-  .font-size-toggle {
-    display: none;
-  }
 }
 
 *,
@@ -1834,6 +1830,12 @@ html[data-theme="dark"] .book-cover--loading {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+@media screen and (max-width: 767px) {
+  .reading-toolbar .control-group.font-size-toggle {
+    display: none;
+  }
 }
 
 .control-label {
@@ -3990,6 +3992,7 @@ html:is([data-reading-jumping], [data-bulk-folding]) { overflow-anchor: none; sc
 .copy-control[data-copy-state="copied"] button { color: var(--accent-ink); background: var(--accent-soft); }
 @keyframes feedback-in { from { opacity: .35; transform: translateY(2px); } }
 @keyframes shade-in { from { opacity: 0; } }
+@keyframes shade-out { from { opacity: 1; } to { opacity: 0; } }
 
 @media (prefers-reduced-motion: no-preference) {
   :is(.form-error, .copy-control__error, .navigation-feedback__notice[data-slow="true"],
@@ -3999,9 +4002,7 @@ html:is([data-reading-jumping], [data-bulk-folding]) { overflow-anchor: none; sc
   dialog:is(.history-dialog, .lightbox)[open] { animation: shade-in var(--dur-panel) var(--ease); }
   dialog:is(.history-dialog, .lightbox)[open]::backdrop { animation: shade-in var(--dur-fast) var(--ease); }
   dialog[data-exiting]::backdrop {
-    animation: none !important;
-    opacity: 0;
-    transition: opacity var(--dur-exit) var(--ease-exit);
+    animation: shade-out var(--dur-exit) var(--ease-exit) forwards !important;
   }
 
   /* Persistent dialogs can close immediately. The browser retains the
