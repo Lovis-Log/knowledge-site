@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="450" viewBox="0 0 680 450" role="img">
+<title>梯形水闸（上底 6 m、下底 2 m、高 10 m）深度 x 处的水平微元条与静压力</title>
+<defs>
+  <marker id="arr-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#0e192b"/></marker>
+  <marker id="arr-rust" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#1e4b7a"/></marker>
+  <marker id="arr-olive" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#46633a"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="450" rx="14" fill="#fbf9f5"/>
+<text x="340" y="40" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#0e192b" text-anchor="middle">梯形水闸静压力微元：深度 x 处宽 w(x) = 6 − 0.4x</text>
+<line x1="150" y1="114" x2="574" y2="114" stroke="#1e4b7a" stroke-width="2.6" stroke-dasharray="10 6"/>
+<text x="586" y="122" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#1e4b7a" text-anchor="start">水面</text>
+<polygon points="192,114 528,114 416,374 304,374" fill="#dbe6f2" fill-opacity="0.72" stroke="#1e4b7a" stroke-width="3.6" stroke-linejoin="round"/>
+<polygon points="240.7,227.1 479.3,227.1 465.8,258.3 254.2,258.3" fill="#e0b878" fill-opacity="0.88" stroke="#9c4a2f" stroke-width="2.6"/>
+<line x1="118" y1="102" x2="118" y2="406" stroke="#0e192b" stroke-width="2.4" marker-end="url(#arr-ink)"/>
+<text x="104" y="122" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#0e192b" text-anchor="end">0</text>
+<text x="104" y="382" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#0e192b" text-anchor="end">10 m</text>
+<text x="118" y="430" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#0e192b" text-anchor="middle">x (深度)</text>
+<line x1="118" y1="242.7" x2="240.7" y2="242.7" stroke="#9c4a2f" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="104" y="250.7" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700" fill="#9c4a2f" text-anchor="end" font-style="italic">x</text>
+<circle cx="118" cy="114" r="4.5" fill="#0e192b"/>
+<circle cx="118" cy="242.7" r="5" fill="#9c4a2f"/>
+<circle cx="118" cy="374" r="4.5" fill="#0e192b"/>
+<text x="360" y="98" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1e4b7a" text-anchor="middle">上底 6 m</text>
+<text x="360" y="408" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1e4b7a" text-anchor="middle">下底 2 m</text>
+<text x="360" y="250.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#0e192b" text-anchor="middle">w(x) = 6 − 0.4x</text>
+<text x="495.3" y="250.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9c4a2f" text-anchor="start">厚 dx</text>
+<rect x="448" y="316" width="212" height="40" rx="8" fill="#fffdf9" fill-opacity="0.95" stroke="#d8d0c1" stroke-width="1.6"/>
+<text x="554" y="343.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#6d4c14" text-anchor="middle">dF = ρgx·w(x) dx</text>
+</svg>

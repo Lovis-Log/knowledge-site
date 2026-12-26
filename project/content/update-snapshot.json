@@ -1,4 +1,184 @@
 {
+  "campus-mathematical-analysis/00-course-introduction": {
+    "title": "课程介绍",
+    "hash": "1f7be1ff6dc7151859aa98f7dc4828d29cc787ffacec31eb54aebd17b6c9709b"
+  },
+  "campus-mathematical-analysis/01-sets-and-real-numbers": {
+    "title": "集合与实数集",
+    "hash": "d7b78a4f0bdd47cd175dfa06d908480b68c41a6dd167b16424c50c65c3efb310"
+  },
+  "campus-mathematical-analysis/02-mappings-and-functions": {
+    "title": "映射与函数",
+    "hash": "84b8d53232e21b4e02a0188ab3b62a05b85c7a4d43daa2f834f9986072e9256f"
+  },
+  "campus-mathematical-analysis/03-function-properties-and-elementary-functions": {
+    "title": "函数的几种特性与初等函数",
+    "hash": "d48acd66b4a1c162df88bb8bf3b290326a43f229ee9b4ad8560a93ad078b0522"
+  },
+  "campus-mathematical-analysis/04-sequences-and-limits": {
+    "title": "数列与数列极限",
+    "hash": "fd44dac2509bd12e58e84033ed9fb5fea1d9047acd9bd99a4e91177a1d9e5eb2"
+  },
+  "campus-mathematical-analysis/05-completeness-of-real-numbers": {
+    "title": "实数基本定理",
+    "hash": "3962b1a818d850bf3bd74f88715701f50de65da0891977ba179625916cfa767b"
+  },
+  "campus-mathematical-analysis/06-limits-of-functions": {
+    "title": "函数极限",
+    "hash": "056813af62f3466efbe2f5091c2e169e4f0952511fd80684d19d45b0341cc7cd"
+  },
+  "campus-mathematical-analysis/07-continuity-and-discontinuity": {
+    "title": "连续与间断",
+    "hash": "c861b17da99d00feff05c53ebab56384f22e30766f5b7ab29cd452ad03de1f88"
+  },
+  "campus-mathematical-analysis/08-properties-of-continuous-functions-on-closed-intervals": {
+    "title": "闭区间上连续函数的性质",
+    "hash": "5509f411ca9b712955489f2f20774ed8730500ab9ffd2eada4036edb701a92b4"
+  },
+  "campus-mathematical-analysis/09-orders-of-infinitesimals": {
+    "title": "无穷小量与无穷大量的阶",
+    "hash": "f4986c2ee71b55624090a0a51c781fc9f00d9dbdcd7f343b75cc0f790bd0a91d"
+  },
+  "campus-mathematical-analysis/10-chapter-2-review": {
+    "title": "第二章 极限与连续复习",
+    "hash": "ffc9277ba303f87c4901bdb5b610dd2d8149b35795840a1088bd5c23b0327cb6"
+  },
+  "campus-mathematical-analysis/11-derivatives-and-differentiation-rules": {
+    "title": "导数概念与求导法则",
+    "hash": "f9eb8bb1d014300ef2e4f447781a0176bd66deaa1595529ac0879d6aabe674f4"
+  },
+  "campus-mathematical-analysis/12-derivatives-and-differentials": {
+    "title": "导数和微分",
+    "hash": "8fe199491cb63a287c88b82df9adf554fb0190df74c4925efae735c1e3edea39"
+  },
+  "campus-mathematical-analysis/13-implicit-and-parametric-differentiation": {
+    "title": "隐函数的导数和参数式求导",
+    "hash": "88190f25e50db18e16de3b0fe5029168506633b7dcadfb9bb7a7ce590aeec106"
+  },
+  "campus-mathematical-analysis/14-higher-order-derivatives-and-differentials": {
+    "title": "高阶导数和高阶微分",
+    "hash": "b685f6853fac59eb8148e761b55e7ab8e87146591e51ab463603946ba15b0e95"
+  },
+  "campus-mathematical-analysis/15-mean-value-theorems-and-lhopital": {
+    "title": "微分中值定理与洛必达法则",
+    "hash": "889e9baceda5c54cd00564945e027092a815fe277060ca26f9f4232db626b5ab"
+  },
+  "campus-mathematical-analysis/16-taylor-theorem-with-peano-remainder": {
+    "title": "带佩亚诺余项的泰勒定理",
+    "hash": "99365e35b5daab559e48ea34f2cbd115436f63bee7fec88a0fe0c74462734506"
+  },
+  "campus-mathematical-analysis/17-taylor-theorem-with-lagrange-remainder": {
+    "title": "带拉格朗日余项的泰勒定理",
+    "hash": "5203ab18a9b3df9f476f9b82a2054425f6e3824bb78c085a2f4f4e6adf3c9ff3"
+  },
+  "campus-mathematical-analysis/18-extrema-of-functions": {
+    "title": "函数的极值和最值",
+    "hash": "601895f4708caa46e95a4187598afd7bbba1cb52d63b7c281845d2cfdc820769"
+  },
+  "campus-mathematical-analysis/19-convexity-of-functions": {
+    "title": "函数的凸性",
+    "hash": "33962d2f20dc24576b2dc6ad57b1c7b2a69271a34374f3defbc85e75de95f1db"
+  },
+  "campus-mathematical-analysis/20-graphing-functions": {
+    "title": "函数作图",
+    "hash": "7e45b7747b2173a66e36af4a3d5f54e11be24026f57688c67e2b51eae10521ec"
+  },
+  "campus-mathematical-analysis/21-optimization-models": {
+    "title": "最优化问题数学模型",
+    "hash": "11e6017709010eb2fe1821fe23e1dd82632edcd6b301363c8c4b2e76b0058a78"
+  },
+  "campus-mathematical-analysis/22-newton-iteration": {
+    "title": "牛顿迭代法",
+    "hash": "74f29721cbf644d097047d830479cd944b31402418a71e66aad1f753094f5373"
+  },
+  "campus-mathematical-analysis/23-indefinite-integrals": {
+    "title": "不定积分",
+    "hash": "b7e1cdeb198d0d9a32d7eabe4b39c5eccf5a801fb24e33d1a1501db971e02a46"
+  },
+  "campus-mathematical-analysis/24-definite-integrals": {
+    "title": "定积分的定义、判别和性质",
+    "hash": "5963e3e30312a5a2f21a1f6b7a0896012760139382a2c72ffb8eb41a196adcb7"
+  },
+  "campus-mathematical-analysis/25-fundamental-theorem-of-calculus": {
+    "title": "定积分的计算与微积分基本定理",
+    "hash": "2b941b186745ea16aeaf500f6c7e2716fe15dc609c4385867445325d610202ec"
+  },
+  "campus-mathematical-analysis/26-improper-integrals": {
+    "title": "反常积分",
+    "hash": "ca09b4f3e2c5dc328edf2935638453b3ed357ff4e7ba3b83ec844f30b6d2d01b"
+  },
+  "campus-mathematical-analysis/27-geometric-applications": {
+    "title": "定积分的几何应用",
+    "hash": "f8fab42a1096da785db966f8dde2d3b3abf64b73ccb041b5c3585afa4bee283c"
+  },
+  "campus-mathematical-analysis/28-physical-applications": {
+    "title": "定积分的物理应用",
+    "hash": "ff775b08e706bd46fd6afd5a0b110f97a6287ac628d606f6b06a601c9b6b1342"
+  },
+  "campus-mathematical-analysis/29-numerical-integration": {
+    "title": "定积分的近似计算",
+    "hash": "9882f178ce7a634be272570db33e7ef75df7647604a8fb11fad28a11e5ac026f"
+  },
+  "campus-mathematical-analysis/24-homework-01": {
+    "title": "第 1 次作业（确界、函数性质与双射）",
+    "hash": "7aeee399db9b2fc2de45f3718fe5dc4fd225552172d1f86b4649353ce8f3be85"
+  },
+  "campus-mathematical-analysis/25-homework-02": {
+    "title": "第 2 次作业（极限定义、夹逼与 e）",
+    "hash": "9b719f848ca3645f0644c32c5794cfe7f4fb8eab1be173a3fbd87e88523e057e"
+  },
+  "campus-mathematical-analysis/26-homework-03": {
+    "title": "第 3 次作业（数列收敛与函数极限）",
+    "hash": "de557a77ef49093d3200d39d7d8c09a4cf20b83f2a69d011a2b241a873c2dec5"
+  },
+  "campus-mathematical-analysis/27-homework-04": {
+    "title": "第 4 次作业（极限、连续与一致连续）",
+    "hash": "3bcc367e5cdadf860438800624f4735a13681b5c8fcf9c3594dc89c407864ca9"
+  },
+  "campus-mathematical-analysis/28-homework-05": {
+    "title": "第 5 次作业（导数、微分与相关变化率）",
+    "hash": "fbf1586dda4212121f6f731e4431adf3ca3369c632e549ccb006c72a1e23af17"
+  },
+  "campus-mathematical-analysis/29-homework-06": {
+    "title": "第 6 次作业（洛必达法则与中值定理）",
+    "hash": "fce132b0cde056a114502a2955ecde42b1185c1d9a0c201035b030dfd7dd0c5d"
+  },
+  "campus-mathematical-analysis/30-homework-07": {
+    "title": "第 7 次作业（泰勒公式与不等式证明）",
+    "hash": "cb8bbce015c9baa8333d56409cddb07f4d2b77e8a453daaeea19dde49a2e6396"
+  },
+  "campus-mathematical-analysis/31-classroom-quiz": {
+    "title": "课堂测验（极限、连续与微分）",
+    "hash": "fcd17ce3fc6c16453017517beeeaa7933c8110997ed03e9ba9d03f1e28ef96a2"
+  },
+  "campus-mathematical-analysis/32-homework-08": {
+    "title": "第 8 次作业（第三章总习题与不定积分）",
+    "hash": "1dc50d54110158a9c52fcd099199da3394a691271c8b9cdd5522a7af694f35dd"
+  },
+  "campus-mathematical-analysis/34-classroom-quiz-01": {
+    "title": "课堂测验 1（极限与连续）",
+    "hash": "5db3f2abcb8328d954b8d01da6aca2b4e6434b3d622257a8487d6d5631f572d8"
+  },
+  "campus-mathematical-analysis/35-stage-assessment": {
+    "title": "数学分析阶段测试",
+    "hash": "11582f85fbe6c3f1b9dde5da6ea07d25c3b55c26d1f367acaa7f076fce1a9b3b"
+  },
+  "campus-mathematical-analysis/37-homework-09": {
+    "title": "第 9 次作业（不定积分、定积分与变限积分）",
+    "hash": "f6782ce0d6c4bb2c5b5cf03b3018824d5457c22a64b99c3eb560bbaef4848698"
+  },
+  "campus-mathematical-analysis/42-homework-10": {
+    "title": "第 10 次作业（反常积分与定积分的几何应用）",
+    "hash": "1e73743f0cd7c8275c67c73b0c594d2bdca9354eab14fdedf17f9838380829eb"
+  },
+  "campus-mathematical-analysis/43-chapter-02-exercises": {
+    "title": "第二章总习题（极限与连续）",
+    "hash": "01b0c3d02ad0854ba2a521ed8322c4d78a1650a3cfbe772f84a582275745e52e"
+  },
+  "campus-mathematical-analysis/44-chapter-04-exercises": {
+    "title": "第四章总习题（一元函数积分学）",
+    "hash": "44429e3bc5ade10db8b67e1a97fccccb8e6acdf57e4ce008947a3d6b814cfda0"
+  },
   "agent-engineering/01-skill-authoring": {
     "title": "Skill 写作：让指令短、准、可验证",
     "hash": "8f01dddbdc47e7229269379a96d013451b4b08a333ad9f6f9e27e15ec28a62cc"
@@ -366,178 +546,6 @@
   "society-and-reasoning/13-ai-10x-acceleration-2027": {
     "title": "AI 10X acceleration in 2027",
     "hash": "91ddc077b32f1a5370127a33b013344bc1442c94c79c8f6da9284f6d2ad21532"
-  },
-  "campus-mathematical-analysis/00-course-introduction": {
-    "title": "课程介绍",
-    "hash": "1f7be1ff6dc7151859aa98f7dc4828d29cc787ffacec31eb54aebd17b6c9709b"
-  },
-  "campus-mathematical-analysis/01-sets-and-real-numbers": {
-    "title": "集合与实数集",
-    "hash": "d7b78a4f0bdd47cd175dfa06d908480b68c41a6dd167b16424c50c65c3efb310"
-  },
-  "campus-mathematical-analysis/02-mappings-and-functions": {
-    "title": "映射与函数",
-    "hash": "84b8d53232e21b4e02a0188ab3b62a05b85c7a4d43daa2f834f9986072e9256f"
-  },
-  "campus-mathematical-analysis/03-function-properties-and-elementary-functions": {
-    "title": "函数的几种特性与初等函数",
-    "hash": "d48acd66b4a1c162df88bb8bf3b290326a43f229ee9b4ad8560a93ad078b0522"
-  },
-  "campus-mathematical-analysis/04-sequences-and-limits": {
-    "title": "数列与数列极限",
-    "hash": "fd44dac2509bd12e58e84033ed9fb5fea1d9047acd9bd99a4e91177a1d9e5eb2"
-  },
-  "campus-mathematical-analysis/05-completeness-of-real-numbers": {
-    "title": "实数基本定理",
-    "hash": "3962b1a818d850bf3bd74f88715701f50de65da0891977ba179625916cfa767b"
-  },
-  "campus-mathematical-analysis/06-limits-of-functions": {
-    "title": "函数极限",
-    "hash": "056813af62f3466efbe2f5091c2e169e4f0952511fd80684d19d45b0341cc7cd"
-  },
-  "campus-mathematical-analysis/07-continuity-and-discontinuity": {
-    "title": "连续与间断",
-    "hash": "c861b17da99d00feff05c53ebab56384f22e30766f5b7ab29cd452ad03de1f88"
-  },
-  "campus-mathematical-analysis/08-properties-of-continuous-functions-on-closed-intervals": {
-    "title": "闭区间上连续函数的性质",
-    "hash": "5509f411ca9b712955489f2f20774ed8730500ab9ffd2eada4036edb701a92b4"
-  },
-  "campus-mathematical-analysis/09-orders-of-infinitesimals": {
-    "title": "无穷小量与无穷大量的阶",
-    "hash": "f4986c2ee71b55624090a0a51c781fc9f00d9dbdcd7f343b75cc0f790bd0a91d"
-  },
-  "campus-mathematical-analysis/10-chapter-2-review": {
-    "title": "第二章 极限与连续复习",
-    "hash": "ffc9277ba303f87c4901bdb5b610dd2d8149b35795840a1088bd5c23b0327cb6"
-  },
-  "campus-mathematical-analysis/11-derivatives-and-differentiation-rules": {
-    "title": "导数概念与求导法则",
-    "hash": "f9eb8bb1d014300ef2e4f447781a0176bd66deaa1595529ac0879d6aabe674f4"
-  },
-  "campus-mathematical-analysis/12-derivatives-and-differentials": {
-    "title": "导数和微分",
-    "hash": "8fe199491cb63a287c88b82df9adf554fb0190df74c4925efae735c1e3edea39"
-  },
-  "campus-mathematical-analysis/13-implicit-and-parametric-differentiation": {
-    "title": "隐函数的导数和参数式求导",
-    "hash": "88190f25e50db18e16de3b0fe5029168506633b7dcadfb9bb7a7ce590aeec106"
-  },
-  "campus-mathematical-analysis/14-higher-order-derivatives-and-differentials": {
-    "title": "高阶导数和高阶微分",
-    "hash": "b685f6853fac59eb8148e761b55e7ab8e87146591e51ab463603946ba15b0e95"
-  },
-  "campus-mathematical-analysis/15-mean-value-theorems-and-lhopital": {
-    "title": "微分中值定理与洛必达法则",
-    "hash": "889e9baceda5c54cd00564945e027092a815fe277060ca26f9f4232db626b5ab"
-  },
-  "campus-mathematical-analysis/16-taylor-theorem-with-peano-remainder": {
-    "title": "带佩亚诺余项的泰勒定理",
-    "hash": "99365e35b5daab559e48ea34f2cbd115436f63bee7fec88a0fe0c74462734506"
-  },
-  "campus-mathematical-analysis/17-taylor-theorem-with-lagrange-remainder": {
-    "title": "带拉格朗日余项的泰勒定理",
-    "hash": "5203ab18a9b3df9f476f9b82a2054425f6e3824bb78c085a2f4f4e6adf3c9ff3"
-  },
-  "campus-mathematical-analysis/18-extrema-of-functions": {
-    "title": "函数的极值和最值",
-    "hash": "601895f4708caa46e95a4187598afd7bbba1cb52d63b7c281845d2cfdc820769"
-  },
-  "campus-mathematical-analysis/19-convexity-of-functions": {
-    "title": "函数的凸性",
-    "hash": "33962d2f20dc24576b2dc6ad57b1c7b2a69271a34374f3defbc85e75de95f1db"
-  },
-  "campus-mathematical-analysis/20-graphing-functions": {
-    "title": "函数作图",
-    "hash": "7e45b7747b2173a66e36af4a3d5f54e11be24026f57688c67e2b51eae10521ec"
-  },
-  "campus-mathematical-analysis/21-optimization-models": {
-    "title": "最优化问题数学模型",
-    "hash": "11e6017709010eb2fe1821fe23e1dd82632edcd6b301363c8c4b2e76b0058a78"
-  },
-  "campus-mathematical-analysis/22-newton-iteration": {
-    "title": "牛顿迭代法",
-    "hash": "74f29721cbf644d097047d830479cd944b31402418a71e66aad1f753094f5373"
-  },
-  "campus-mathematical-analysis/23-indefinite-integrals": {
-    "title": "不定积分",
-    "hash": "b7e1cdeb198d0d9a32d7eabe4b39c5eccf5a801fb24e33d1a1501db971e02a46"
-  },
-  "campus-mathematical-analysis/24-definite-integrals": {
-    "title": "定积分的定义、判别和性质",
-    "hash": "5963e3e30312a5a2f21a1f6b7a0896012760139382a2c72ffb8eb41a196adcb7"
-  },
-  "campus-mathematical-analysis/25-fundamental-theorem-of-calculus": {
-    "title": "定积分的计算与微积分基本定理",
-    "hash": "2b941b186745ea16aeaf500f6c7e2716fe15dc609c4385867445325d610202ec"
-  },
-  "campus-mathematical-analysis/26-improper-integrals": {
-    "title": "反常积分",
-    "hash": "ca09b4f3e2c5dc328edf2935638453b3ed357ff4e7ba3b83ec844f30b6d2d01b"
-  },
-  "campus-mathematical-analysis/27-geometric-applications": {
-    "title": "定积分的几何应用",
-    "hash": "f8fab42a1096da785db966f8dde2d3b3abf64b73ccb041b5c3585afa4bee283c"
-  },
-  "campus-mathematical-analysis/28-physical-applications": {
-    "title": "定积分的物理应用",
-    "hash": "ff775b08e706bd46fd6afd5a0b110f97a6287ac628d606f6b06a601c9b6b1342"
-  },
-  "campus-mathematical-analysis/29-numerical-integration": {
-    "title": "定积分的近似计算",
-    "hash": "9882f178ce7a634be272570db33e7ef75df7647604a8fb11fad28a11e5ac026f"
-  },
-  "campus-mathematical-analysis/24-homework-01": {
-    "title": "第 1 次作业（确界、函数性质与双射）",
-    "hash": "7aeee399db9b2fc2de45f3718fe5dc4fd225552172d1f86b4649353ce8f3be85"
-  },
-  "campus-mathematical-analysis/25-homework-02": {
-    "title": "第 2 次作业（极限定义、夹逼与 e）",
-    "hash": "9b719f848ca3645f0644c32c5794cfe7f4fb8eab1be173a3fbd87e88523e057e"
-  },
-  "campus-mathematical-analysis/26-homework-03": {
-    "title": "第 3 次作业（数列收敛与函数极限）",
-    "hash": "de557a77ef49093d3200d39d7d8c09a4cf20b83f2a69d011a2b241a873c2dec5"
-  },
-  "campus-mathematical-analysis/27-homework-04": {
-    "title": "第 4 次作业（极限、连续与一致连续）",
-    "hash": "3bcc367e5cdadf860438800624f4735a13681b5c8fcf9c3594dc89c407864ca9"
-  },
-  "campus-mathematical-analysis/28-homework-05": {
-    "title": "第 5 次作业（导数、微分与相关变化率）",
-    "hash": "fbf1586dda4212121f6f731e4431adf3ca3369c632e549ccb006c72a1e23af17"
-  },
-  "campus-mathematical-analysis/29-homework-06": {
-    "title": "第 6 次作业（洛必达法则与中值定理）",
-    "hash": "fce132b0cde056a114502a2955ecde42b1185c1d9a0c201035b030dfd7dd0c5d"
-  },
-  "campus-mathematical-analysis/30-homework-07": {
-    "title": "第 7 次作业（泰勒公式与不等式证明）",
-    "hash": "cb8bbce015c9baa8333d56409cddb07f4d2b77e8a453daaeea19dde49a2e6396"
-  },
-  "campus-mathematical-analysis/31-classroom-quiz": {
-    "title": "课堂测验（极限、连续与微分）",
-    "hash": "fcd17ce3fc6c16453017517beeeaa7933c8110997ed03e9ba9d03f1e28ef96a2"
-  },
-  "campus-mathematical-analysis/32-homework-08": {
-    "title": "第 8 次作业（第三章总习题与不定积分）",
-    "hash": "1dc50d54110158a9c52fcd099199da3394a691271c8b9cdd5522a7af694f35dd"
-  },
-  "campus-mathematical-analysis/34-classroom-quiz-01": {
-    "title": "课堂测验 1（极限与连续）",
-    "hash": "5db3f2abcb8328d954b8d01da6aca2b4e6434b3d622257a8487d6d5631f572d8"
-  },
-  "campus-mathematical-analysis/35-stage-assessment": {
-    "title": "数学分析阶段测试",
-    "hash": "11582f85fbe6c3f1b9dde5da6ea07d25c3b55c26d1f367acaa7f076fce1a9b3b"
-  },
-  "campus-mathematical-analysis/37-homework-09": {
-    "title": "第 9 次作业（不定积分、定积分与变限积分）",
-    "hash": "7f793f5930ae9b7a29a8f913891265a6dcfd0982d2ee5ad6bb6fd90551286a77"
-  },
-  "campus-mathematical-analysis/42-homework-10": {
-    "title": "第 10 次作业（反常积分与定积分的几何应用）",
-    "hash": "1e73743f0cd7c8275c67c73b0c594d2bdca9354eab14fdedf17f9838380829eb"
   },
   "vibe-coding/01-git-github-practical-guide": {
     "title": "Git 与 GitHub 实战：从本地仓库到开源协作",

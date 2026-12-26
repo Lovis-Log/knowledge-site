@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-27",
+    "version": "1.22.4",
+    "features": [],
+    "content": [
+      {
+        "title": "工科数学分析新增第二章、第四章总习题解析，补入第 9 次作业教师解答 / Added worked solutions for Chapters 2 and 4 and the instructor’s solutions for Assignment 9 in Mathematical Analysis",
+        "href": "/books/campus-mathematical-analysis/",
+        "kind": "更新 / Updated"
+      }
+    ]
+  },
+  {
     "date": "2026-12-26",
     "version": "1.22.3",
     "features": [
