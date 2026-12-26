@@ -1,4 +1,4 @@
-import { getReadingHistory, getReadingState, importReadingProgress, saveReadingState } from "./reading-state";
+import { clearOldHistory, getReadingHistory, getReadingState, importReadingProgress, saveReadingState } from "./reading-state";
 import { annotationPage, annotationPageExcerpts, getReadingAnnotations, saveReadingAnnotation } from "./reading-annotations";
 import { deleteFavoriteCard, listFavoriteCards, upsertFavoriteCard, type CardTargetResolver } from "./favorite-cards";
 import { migrateChapterMoves } from "./chapter-moves";
@@ -1123,6 +1123,11 @@ async function api(request: Request, db: DB, path: string, env: AppEnv, ctx: Exe
     }
     if (method === "POST") {
       const data = await body(request);
+      if (data.action === "clear-old-history") {
+        if (data.account !== user.id) fail(409, "ACCOUNT_CHANGED", "账号已切换 / Account changed");
+        await clearOldHistory(db, user.id);
+        return json({ ok: true });
+      }
       if (data.action === "import") {
         if (data.account !== user.id) fail(409, "ACCOUNT_CHANGED", "账号已切换 / Account changed");
         if (!Array.isArray(data.entries) || data.entries.length > 32)

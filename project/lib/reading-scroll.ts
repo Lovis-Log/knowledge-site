@@ -59,6 +59,7 @@ export function cancelReadingJump(stopScroll = false) {
 }
 
 type SmartScrollOptions = {
+  toTop?: boolean;
   onDone?: (cancelled: boolean) => void;
 };
 
@@ -198,7 +199,27 @@ export function smartScroll(resolveTarget: () => number | null, options: SmartSc
   }
 
   const plan = planSmartJump(window.scrollY, initial, window.innerHeight, reduced);
-  if (plan.mode === "instant") {
+  if (options.toTop) {
+    // A staged instant scroll can emit scrollend during the smooth leg. Drive
+    // this fixed destination by elapsed time, independent of scroll events.
+    const start = plan.mode === "staged" ? plan.firstTop : window.scrollY;
+    const duration = plan.mode === "instant" ? 0 : Math.min(360, 150 + start * 0.22);
+    let started: number | undefined;
+    const land = () => {
+      if (finished) return;
+      if (window.scrollY !== 0) window.scrollTo({ top: 0, behavior: "instant" });
+      cleanup(false);
+    };
+    const tick = (now: number) => {
+      if (finished) return;
+      started ??= now;
+      const remaining = Math.max(0, 1 - (now - started) / duration);
+      window.scrollTo({ top: start * remaining ** 3, behavior: "instant" });
+      frame = requestAnimationFrame(remaining ? tick : land);
+    };
+    window.scrollTo({ top: duration ? start : 0, behavior: "instant" });
+    frame = requestAnimationFrame(duration ? tick : land);
+  } else if (plan.mode === "instant") {
     window.scrollTo({ top: plan.firstTop, behavior: "instant" });
     frame = requestAnimationFrame(() => {
       if (finished) return;

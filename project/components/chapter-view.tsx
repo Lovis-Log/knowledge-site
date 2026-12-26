@@ -7,6 +7,7 @@ import { UiText } from "@/components/ui-text";
 import { notFound } from "next/navigation";
 import { ChapterPager } from "@/components/chapter-pager";
 import { InlineMarkdown, Markdown } from "@/components/markdown";
+import { MobileContents, type DirectoryItem } from "./mobile-contents";
 import { ReadingLayout } from "@/components/reading-layout";
 import { useEffect, useRef, type MouseEvent } from "react";
 import { useReadingState } from "@/lib/reading-state-client";
@@ -34,7 +35,9 @@ export default function ChapterView({
   bookSlug,
   chapterSlug,
   outline,
+  directory,
 }: {
+  directory: DirectoryItem[];
   bookSlug: string;
   chapterSlug: string;
   outline: ReturnType<typeof buildChapterOutline>;
@@ -44,7 +47,7 @@ export default function ChapterView({
   const railAnnotationSlot = useRef<HTMLDivElement>(null);
   const resumeSlot = useRef<HTMLDivElement>(null);
   useLongChapterLayout(article, bookSlug, chapterSlug);
-  const { state, account, authExpired, failed, refresh } = useReadingState(bookSlug, chapterSlug);
+  const { state, preview, account, authExpired, failed, refresh } = useReadingState(bookSlug, chapterSlug);
   const queue = useHighlightQueue(account, bookSlug, chapterSlug);
   const book = useContent().books.find(item => item.slug === bookSlug);
   const index = book?.chapters.findIndex(item => item.slug === chapterSlug) ?? -1;
@@ -99,7 +102,7 @@ export default function ChapterView({
         progress={<>
           <div className="chapter-rail-actions"><div ref={railAnnotationSlot} /></div>
           <ReadingProgress key={book.slug + "/" + chapter.slug} book={book.slug} chapter={chapter.slug}
-            account={account} entry={state?.progress[0]} resumeSlot={resumeSlot} />
+            account={account} entry={state?.progress[0] ?? preview} resumeSlot={resumeSlot} />
         </>}
         aside={
           <>
@@ -189,11 +192,12 @@ export default function ChapterView({
           )}
           <div className="chapter-controls">
             <ReadingToolbar langs={langs} hasTranslation={hasTranslation} />
-            <div className="chapter-personal-controls">
+            <div className="chapter-personal-controls reader-mobile-bar">
+              <MobileContents book={book} chapter={chapterSlug} directory={directory} outline={outline} />
               <FavoriteButton book={book.slug} chapter={chapter.slug} />
               <div ref={annotationSlot} />
-              <div className="chapter-resume-slot" ref={resumeSlot} />
             </div>
+            <div className="chapter-resume-slot" ref={resumeSlot} />
           </div>
         </header>
 

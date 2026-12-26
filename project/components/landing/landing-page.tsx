@@ -13,7 +13,7 @@ import type { AuthView } from "./auth-modal";
 import { LandingAuth } from "./auth-entry";
 import { LandingLibraryLink } from "./library-entry";
 import { landingCopy as copy, landingFeatures, landingQuestions, landingVolumes } from "./landing-copy";
-import { landingAssets } from "@/lib/landing-assets";
+import { landingAssets, landingImage } from "@/lib/landing-assets";
 import { LandingPicture, warmLandingVariants } from "./landing-picture";
 import { LandingStory } from "./landing-story";
 import styles from "./landing-redesign.module.css";
@@ -199,7 +199,9 @@ export function LandingPage() {
               const card = (
                 <figure className={styles.volume} data-landing-reveal="pending" data-landing-volume>
                   <div className={styles.collectionWell}>
-                    <img src={volume.cover} width={528} height={704} loading="lazy" decoding="async" alt="" />
+                    <span className={styles.boundBook}>
+                      <img src={landingImage(volume.cover)} width={528} height={704} loading="lazy" decoding="async" alt="" />
+                    </span>
                   </div>
                   <figcaption><div><small className={styles.category}><UiText {...volume.category} /></small><h3><UiText {...volume.title} /></h3><p><UiText {...volume.description} /></p></div><Arrow /></figcaption>
                 </figure>
@@ -216,7 +218,7 @@ export function LandingPage() {
 
       <section id="reflection" className={styles.reflection} aria-labelledby="reflection-title">
         <div className={`${styles.shell} ${styles.reflectionInner}`}>
-          <div className={`${styles.reflectionArt} ${styles.reveal}`} data-landing-reveal="visible" aria-hidden="true"><img src={landingAssets.book} width={1536} height={1024} loading="lazy" decoding="async" alt="" /></div>
+          <div className={`${styles.reflectionArt} ${styles.reveal}`} data-landing-reveal="visible" aria-hidden="true"><img src={landingImage(landingAssets.book)} width={1536} height={1024} loading="lazy" decoding="async" alt="" /></div>
           <div className={styles.reflectionCopy}>
             <h2 id="reflection-title">
               <span className={`${styles.titleLine} ${styles.lineReveal}`} data-landing-reveal="visible"><UiText zh="记录学习过程，" en="Write it down." /></span>

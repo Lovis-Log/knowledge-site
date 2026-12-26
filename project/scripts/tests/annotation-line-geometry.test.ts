@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { Window } from "happy-dom";
 import { annotationLines, type AnnotationFragment } from "../../lib/annotation-line-geometry";
 import {
   ANNOTATION_MARKER_SIZE,
   CODE_MARKER_MERGE_DISTANCE,
   layoutCodeMarkers,
+  measureAnnotationMarks,
 } from "../../components/reading-annotation-marks";
 
 function fragment(options: Partial<AnnotationFragment>): AnnotationFragment {
@@ -111,4 +113,236 @@ test("narrow screens keep code annotation icons at the right edge beside the sel
   const [marker] = layoutCodeMarkers([{ id: "bottom", draft: false, top: 870, bottom: 896 }], block, 390);
   assert.equal(marker.left, block.right - ANNOTATION_MARKER_SIZE);
   assert.equal(marker.top, block.bottom - ANNOTATION_MARKER_SIZE);
+});
+
+function withDom(t: import("node:test").TestContext) {
+  const win = new Window({ url: "http://localhost/" });
+  Object.defineProperty(win.document.documentElement, "clientWidth", { configurable: true, value: 1200 });
+  const globals: Record<string, unknown> = {
+    window: win,
+    document: win.document,
+    Element: win.Element,
+    HTMLElement: win.HTMLElement,
+    Node: win.Node,
+    Text: win.Text,
+    Range: win.Range,
+    DOMRect: win.DOMRect,
+    getComputedStyle: win.getComputedStyle.bind(win),
+  };
+  for (const [key, value] of Object.entries(globals)) {
+    const original = Object.getOwnPropertyDescriptor(globalThis, key);
+    Object.defineProperty(globalThis, key, { configurable: true, value });
+    t.after(() => {
+      if (original) Object.defineProperty(globalThis, key, original);
+      else Reflect.deleteProperty(globalThis, key);
+    });
+  }
+  t.after(() => void win.close());
+  return win;
+}
+
+function rectOf(left: number, top: number, width: number, height: number) {
+  return {
+    left,
+    top,
+    right: left + width,
+    bottom: top + height,
+    width,
+    height,
+    x: left,
+    y: top,
+    toJSON() { return this; },
+  } as DOMRect;
+}
+
+function setBox(node: Element, box: DOMRect) {
+  Object.defineProperty(node, "getBoundingClientRect", { configurable: true, value: () => box });
+  Object.defineProperty(node, "checkVisibility", { configurable: true, value: () => box.height > 0 });
+}
+
+function textRange(doc: Document, text: Text, box: DOMRect): Range {
+  const range = doc.createRange();
+  range.selectNodeContents(text);
+  Object.defineProperty(range, "getClientRects", { configurable: true, value: () => [box] });
+  Object.defineProperty(range, "getBoundingClientRect", { configurable: true, value: () => box });
+  return range;
+}
+
+function katexFormula(
+  doc: Document,
+  { displayStyle, baseBox, strutBox, fontSize = "18px" }: {
+    displayStyle: boolean;
+    baseBox: DOMRect;
+    strutBox: DOMRect;
+    fontSize?: string;
+  },
+) {
+  const katex = doc.createElement("span");
+  katex.className = "katex";
+  katex.style.fontSize = fontSize;
+  setBox(katex, baseBox);
+  if (displayStyle) {
+    const mathml = doc.createElement("span");
+    mathml.className = "katex-mathml";
+    const mstyle = doc.createElement("mstyle");
+    mstyle.setAttribute("displaystyle", "true");
+    mathml.appendChild(mstyle);
+    katex.appendChild(mathml);
+  }
+  const html = doc.createElement("span");
+  html.className = "katex-html";
+  const base = doc.createElement("span");
+  base.className = "base";
+  setBox(base, baseBox);
+  const strut = doc.createElement("span");
+  strut.className = "strut";
+  strut.style.verticalAlign = "-4px";
+  setBox(strut, strutBox);
+  base.appendChild(strut);
+  html.appendChild(base);
+  katex.appendChild(html);
+  const range = doc.createRange();
+  range.selectNodeContents(html);
+  return { katex, range };
+}
+
+test("mixed annotation spanning text and display math draws only the formula icon without extra underlines", (t) => {
+  const win = withDom(t);
+  const doc = win.document as unknown as Document;
+  const article = doc.createElement("div");
+  setBox(article, rectOf(100, 50, 700, 800));
+  doc.body.appendChild(article);
+
+  const p = doc.createElement("p");
+  setBox(p, rectOf(100, 100, 680, 28));
+  const prose = doc.createTextNode("由 Wallis 乘积公式可得");
+  p.appendChild(prose);
+  article.appendChild(p);
+
+  const display = doc.createElement("div");
+  display.className = "katex-display";
+  setBox(display, rectOf(100, 140, 680, 64));
+  const { katex, range: formulaRange } = katexFormula(doc, {
+    displayStyle: true,
+    baseBox: rectOf(220, 144, 240, 56),
+    strutBox: rectOf(220, 144, 0, 56),
+  });
+  display.appendChild(katex);
+  article.appendChild(display);
+
+  const proseRange = textRange(doc, prose, rectOf(100, 104, 180, 22));
+  const geometry = measureAnnotationMarks(article, [
+    { id: "mixed", ranges: [proseRange, formulaRange] },
+    { id: "prose-overlap", ranges: [proseRange] },
+  ]);
+
+  assert.equal(geometry.formulas.length, 1);
+  assert.equal(geometry.formulas[0].kind, "formula");
+  assert.deepEqual(geometry.formulas[0].ids, ["mixed"]);
+  assert.equal(geometry.lines.length, 1, "overlapping prose-only annotation keeps its dashed underline");
+  assert.deepEqual(geometry.lines[0].ids, ["prose-overlap"]);
+  assert.deepEqual(geometry.areas.map((area) => area.id), ["prose-overlap"]);
+
+  // A mixed draft spanning prose + display formula also renders only its dimmed icon.
+  const draftOnly = measureAnnotationMarks(article, [
+    { id: "draft-mixed", draft: true, ranges: [proseRange, formulaRange] },
+  ]);
+  assert.equal(draftOnly.lines.length, 0);
+  assert.equal(draftOnly.formulas.length, 1);
+  assert.deepEqual(draftOnly.formulas[0].ids, []);
+});
+
+test("mixed annotation spanning text and code block draws only the code icon while preserving overlapping text underlines", (t) => {
+  const win = withDom(t);
+  const doc = win.document as unknown as Document;
+  const article = doc.createElement("div");
+  setBox(article, rectOf(100, 50, 700, 800));
+  doc.body.appendChild(article);
+
+  const p = doc.createElement("p");
+  setBox(p, rectOf(100, 100, 680, 28));
+  const intro = doc.createTextNode("实现代码如下：");
+  p.appendChild(intro);
+  article.appendChild(p);
+
+  const codeBlock = doc.createElement("div");
+  codeBlock.className = "code-block";
+  setBox(codeBlock, rectOf(100, 140, 660, 160));
+  const pre = doc.createElement("pre");
+  const code = doc.createElement("code");
+  const codeText = doc.createTextNode("return acc;");
+  code.appendChild(codeText);
+  pre.appendChild(code);
+  codeBlock.appendChild(pre);
+  article.appendChild(codeBlock);
+
+  const introRange = textRange(doc, intro, rectOf(100, 104, 120, 22));
+  const codeRange = textRange(doc, codeText, rectOf(116, 170, 90, 20));
+  const geometry = measureAnnotationMarks(article, [
+    { id: "code-mixed", ranges: [introRange, codeRange] },
+    { id: "intro-only", ranges: [introRange] },
+  ]);
+
+  assert.equal(geometry.formulas.length, 1);
+  assert.equal(geometry.formulas[0].kind, "code");
+  assert.deepEqual(geometry.formulas[0].ids, ["code-mixed"]);
+  assert.equal(geometry.lines.length, 1);
+  assert.deepEqual(geometry.lines[0].ids, ["intro-only"]);
+});
+
+test("large inline-syntax display formula with numbering and punctuation draws only icon, while ordinary inline math draws underlines", (t) => {
+  const win = withDom(t);
+  const doc = win.document as unknown as Document;
+  const article = doc.createElement("div");
+  setBox(article, rectOf(100, 50, 700, 800));
+  doc.body.appendChild(article);
+
+  const numbered = doc.createElement("p");
+  setBox(numbered, rectOf(100, 100, 680, 56));
+  const numText = doc.createTextNode("(1) ");
+  const { katex: largeMath, range: largeRange } = katexFormula(doc, {
+    displayStyle: true,
+    baseBox: rectOf(136, 102, 220, 48), // 48 >= 1.8 * 18
+    strutBox: rectOf(136, 102, 0, 48),
+  });
+  const punctText = doc.createTextNode("；");
+  numbered.append(numText, largeMath, punctText);
+  article.appendChild(numbered);
+
+  const inlinePara = doc.createElement("p");
+  setBox(inlinePara, rectOf(100, 190, 680, 28));
+  const lead = doc.createTextNode("设 ");
+  const { katex: smallMath, range: smallRange } = katexFormula(doc, {
+    displayStyle: false,
+    baseBox: rectOf(124, 194, 48, 22), // ordinary inline math
+    strutBox: rectOf(124, 194, 0, 22),
+  });
+  const tail = doc.createTextNode(" 为常数");
+  inlinePara.append(lead, smallMath, tail);
+  article.appendChild(inlinePara);
+
+  const geometry = measureAnnotationMarks(article, [
+    {
+      id: "exercise-large",
+      ranges: [
+        textRange(doc, numText, rectOf(100, 114, 28, 22)),
+        largeRange,
+        textRange(doc, punctText, rectOf(358, 114, 14, 22)),
+      ],
+    },
+    {
+      id: "inline-note",
+      ranges: [
+        textRange(doc, lead, rectOf(100, 194, 24, 22)),
+        smallRange,
+        textRange(doc, tail, rectOf(172, 194, 54, 22)),
+      ],
+    },
+  ]);
+
+  assert.equal(geometry.formulas.length, 1);
+  assert.deepEqual(geometry.formulas[0].ids, ["exercise-large"]);
+  assert.equal(geometry.lines.length, 1, "standalone prose + inline math keeps its dashed underline");
+  assert.deepEqual(geometry.lines[0].ids, ["inline-note"]);
+  assert.deepEqual(geometry.areas.every((area) => area.id === "inline-note"), true);
 });

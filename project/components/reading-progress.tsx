@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { queueReadingWrite } from "@/lib/reading-state-client";
 import { nextObservedAt } from "@/lib/reading-queue-policy";
@@ -34,14 +34,14 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot }: {
   resumeSlot: RefObject<HTMLDivElement | null>;
 }) {
   const [shown, setShown] = useState(0);
-  const [canResume, setCanResume] = useState(false);
+  const canResume = (entry?.resume ?? 0) > 2;
   const [slot, setSlot] = useState<HTMLDivElement | null>(null);
   const syncProgress = useRef<SyncProgress | null>(null);
   const navigateProgress = useRef<(() => void) | null>(null);
 
   useLayoutEffect(() => setSlot(resumeSlot.current), [resumeSlot]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const article = document.querySelector(".reading-main");
     if (!article) return;
     const pathname = window.location.pathname;
@@ -106,7 +106,7 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot }: {
     const handleScrollFrame = () => {
       scrollFrame = 0;
       if (!isCurrentArticle() || document.visibilityState !== "visible") return;
-      if (document.documentElement.dataset.bulkFolding === "1") {
+      if (isReadingJumping() || document.documentElement.dataset.bulkFolding === "1") {
         lastScrollY = window.scrollY;
         return;
       }
@@ -117,7 +117,7 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot }: {
       if (y === lastScrollY) return;
       lastScrollY = y;
       // Programmatic jumps must not overwrite the saved resume point mid-flight.
-      if (restoring || isReadingJumping()) return;
+      if (restoring) return;
       furthest = Math.max(furthest, position);
       observedAt = nextObservedAt(observedAt);
       dirty = { book, chapter, resume: position, furthest, observedAt, lastReadAt: Date.now() };
@@ -158,13 +158,11 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot }: {
         restoring = false;
         cancelReadingJump(false);
         resumePoint = undefined;
-        setCanResume(false);
         lastScrollY = window.scrollY;
       }
       if (nextOwner) owner = nextOwner;
-      if (nextOwner && entry && resumePoint === undefined) {
+      if (nextOwner && entry && (resumePoint === undefined || entry.observedAt > observedAt)) {
         resumePoint = entry.resume;
-        setCanResume(resumePoint > 2);
       }
       furthest = Math.max(furthest, entry?.furthest ?? 0);
       observedAt = Math.max(observedAt, entry?.observedAt ?? 0);
@@ -203,7 +201,7 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot }: {
     };
   }, [book, chapter]);
 
-  useEffect(() => { syncProgress.current?.(account, entry); }, [account, entry, book, chapter]);
+  useLayoutEffect(() => { syncProgress.current?.(account, entry); }, [account, entry, book, chapter]);
 
   return (
     <><div className="chapter-progress">

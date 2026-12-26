@@ -103,7 +103,7 @@ function codeRangeBounds(range: Range, box: DOMRect): { top: number; bottom: num
   return { top: box.top, bottom: box.bottom };
 }
 
-function measure(article: HTMLElement, locations: readonly AnnotationLocation[]): Geometry {
+export function measureAnnotationMarks(article: HTMLElement, locations: readonly AnnotationLocation[]): Geometry {
   const origin = article.getBoundingClientRect();
   const x = origin.left + article.clientLeft;
   const y = origin.top + article.clientTop;
@@ -142,25 +142,48 @@ function measure(article: HTMLElement, locations: readonly AnnotationLocation[])
     return size;
   }
 
+  function displayTarget(element: Element, formula: HTMLElement | null): HTMLElement | null {
+    const blockDisplay = element.closest<HTMLElement>(".katex-display, .code-block");
+    if (blockDisplay) return blockDisplay;
+    // Numbered exercises often use $\displaystyle ...$ alongside the
+    // exercise number. Keep short expressions on the surrounding baseline.
+    const large = Boolean(
+      formula?.querySelector('mstyle[displaystyle="true"]') &&
+      Array.from(formula.querySelectorAll(".katex-html > .base")).some(
+        (base) => rect(base).height >= 1.8 * fontSize(formula),
+      ),
+    );
+    return large ? formula : null;
+  }
+
   for (const { id, ranges, draft = false } of locations) {
+    const classified: Array<{
+      range: Range;
+      element: Element;
+      formula: HTMLElement | null;
+      display: HTMLElement | null;
+    }> = [];
+    let iconOnly = false;
     for (const range of ranges) {
       const node = range.startContainer;
       const element = node instanceof Element ? node : node.parentElement;
       if (!element?.isConnected || element.closest('.fold-proof[data-open="false"]')) continue;
-
       const formula = element.closest<HTMLElement>(".katex");
-      // Numbered exercises often use $\displaystyle ...$ alongside the
-      // exercise number. Keep short expressions on the surrounding baseline.
-      const large = formula?.querySelector('mstyle[displaystyle="true"]') &&
-        Array.from(formula.querySelectorAll(".katex-html > .base")).some(base =>
-          rect(base).height >= 1.8 * fontSize(formula));
-      const display = element.closest<HTMLElement>(".katex-display, .code-block") ?? (large ? formula : null);
-      const block = display ?? element.closest(textBlock) ?? element.closest(".prose") ?? article;
-      if (!visible(block)) continue;
-      if (display) {
+      const display = displayTarget(element, formula);
+      if (display) iconOnly = true;
+      classified.push({ range, element, formula, display });
+    }
+
+    // If one annotation spans prose/numbering/punctuation together with a
+    // display equation, code block, or large inline-syntax display formula,
+    // render only its side icon(s) and skip redundant dashed underlines for
+    // this annotation without affecting overlapping prose-only annotations.
+    if (iconOnly) {
+      for (const { range, formula, display } of classified) {
+        if (!display || !visible(display)) continue;
         if (display.matches(".code-block")) {
-          const bounds = codeRangeBounds(range, rect(display));
-          const entry: CodeAnnotationBounds = { id, draft, top: bounds.top, bottom: bounds.bottom };
+          const codeBounds = codeRangeBounds(range, rect(display));
+          const entry: CodeAnnotationBounds = { id, draft, top: codeBounds.top, bottom: codeBounds.bottom };
           const entries = codeAnnotations.get(display);
           if (entries) entries.push(entry);
           else codeAnnotations.set(display, [entry]);
@@ -193,8 +216,13 @@ function measure(article: HTMLElement, locations: readonly AnnotationLocation[])
         }
         const { ids } = formulas.get(display)!;
         if (!draft && !ids.includes(id)) ids.push(id);
-        continue;
       }
+      continue;
+    }
+
+    for (const { range, element, formula } of classified) {
+      const block = element.closest(textBlock) ?? element.closest(".prose") ?? article;
+      if (!visible(block)) continue;
 
       const scrollbox = element.closest<HTMLElement>(".table-wrap, pre");
       const clip = scrollbox && rect(scrollbox);
@@ -283,7 +311,7 @@ export function ReadingAnnotationMarks({ root, locations, onOpen, hitAreas }: {
     let resizeTimer = 0;
     function update() {
       frame = 0;
-      const next = measure(article!, locations);
+      const next = measureAnnotationMarks(article!, locations);
       hitAreas.current = next.areas;
       setGeometry(next);
     }

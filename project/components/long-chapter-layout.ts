@@ -2,7 +2,7 @@
 
 import { useEffect, type RefObject } from "react";
 
-const largeChapterElements = 12_000;
+const largeChapterElements = 3_000;
 const blockSelector =
   ".prose > :is(blockquote, p, ul, ol, .katex-display, .table-wrap, .code-block, .math-item-card, .fold-proof)";
 const blockHeight = "--reading-block-height";

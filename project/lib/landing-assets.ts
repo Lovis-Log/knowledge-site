@@ -12,12 +12,20 @@ export type Screenshot = (typeof screenshots)[number];
 export function hasMobile(name: Screenshot) {
   return name === "shelf" || name === "read" || name === "mark" || name === "panel";
 }
-export function screenshotUrl(name: Screenshot, variant: (typeof variants)[number], mobile = false) {
+export function landingImage(path: string) {
+  return path + "?v=" + process.env.LANDING_REVISION;
+}
+
+function screenshotPath(name: Screenshot, variant: (typeof variants)[number], mobile = false) {
   return `/images/landing/${name}${mobile ? "-sm" : ""}-${variant}.webp`;
+}
+
+export function screenshotUrl(name: Screenshot, variant: (typeof variants)[number], mobile = false) {
+  return landingImage(screenshotPath(name, variant, mobile));
 }
 
 export const publicLandingAssets: readonly string[] = [
   ...Object.values(landingAssets),
   ...screenshots.flatMap(name => variants.flatMap(variant =>
-    hasMobile(name) ? [screenshotUrl(name, variant), screenshotUrl(name, variant, true)] : [screenshotUrl(name, variant)])),
+    hasMobile(name) ? [screenshotPath(name, variant), screenshotPath(name, variant, true)] : [screenshotPath(name, variant)])),
 ];

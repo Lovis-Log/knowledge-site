@@ -274,6 +274,8 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       layerTimer = window.setTimeout(scheduleLayers, document.documentElement.dataset.bulkFolding === "1" ? 16 : 320);
     };
     const resize = layers.size ? new ResizeObserver(scheduleLayers) : null;
+    const fontObserver = next.length ? new MutationObserver(scheduleLayers) : null;
+    fontObserver?.observe(document.documentElement, { attributes: true, attributeFilter: ["data-font-size"] });
     const foldObserver = next.length ? new MutationObserver(scheduleLayersSettled) : null;
     if (foldObserver) {
       foldObserver.observe(article, { subtree: true, attributes: true, attributeFilter: ["data-open"] });
@@ -287,6 +289,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       window.clearTimeout(layerTimer);
       resize?.disconnect();
       foldObserver?.disconnect();
+      fontObserver?.disconnect();
       drawMathHighlights(layers, []);
       if (registered) CSS.highlights.delete(savedPaint);
     };
@@ -571,9 +574,13 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
     window.addEventListener("blur", onBlur);
     window.addEventListener("scroll", reposition, { capture: true, passive: true });
     window.addEventListener("resize", reposition);
-    const observer = new MutationObserver(() => {
+    const observer = new MutationObserver((changes) => {
       clear();
-      setRevision((value) => value + 1);
+      // Font changes only move existing ranges. Geometry observers reposition
+      // marks without rebuilding the chapter text and formula indexes.
+      if (changes.some(change => change.attributeName !== "data-font-size")) {
+        setRevision((value) => value + 1);
+      }
     });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang", "data-reading-view", "data-font-size"] });
     const content = new MutationObserver((changes) => {
@@ -661,9 +668,10 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
   const toolbarY = touch ? selectionBottom + 30 : above >= viewportTop + 6 ? above : selectionBottom + 8;
   return <>
     {slots.map((slot, index) => slot && createPortal(<button ref={index === 0 ? annotations.entryButton : undefined} type="button" className="reader-action reading-annotation-entry"
-      aria-haspopup="dialog" aria-expanded={annotations.opened} disabled={annotations.disabled || annotations.panel?.mode === "edit"}
+      {...uiLabel("查看批注", "View annotations")} aria-haspopup="dialog" aria-expanded={annotations.opened} disabled={annotations.disabled || annotations.panel?.mode === "edit"}
       onClick={(event) => { if (annotations.open(undefined, event.currentTarget)) setTarget(null); }}>
-      <UiText zh="查看批注" en="View annotations" />
+      <span className="annotation-action-icon"><AnnotationIcon /></span>
+      <span className="annotation-action-label"><UiText zh="查看批注" en="View annotations" /></span>
     </button>, slot, index))}
     <ReadingAnnotationMarks root={root} locations={annotations.locations} hitAreas={hitAreas}
       onOpen={(ids, trigger) => { if (annotations.open(ids, trigger)) setTarget(null); }} />

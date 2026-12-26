@@ -134,14 +134,14 @@ try {
     // homepage image anonymously against the deployed bytes before declaring success.
     const homepage = await fetch(base + "/", { cache: "no-store", signal: AbortSignal.timeout(15_000) });
     const homepageHtml = await homepage.text();
-    const imagePaths = new Set([...homepageHtml.matchAll(/<img\b[^>]*\bsrc="(\/[^"?#]+)"/g)].map((match) => match[1]));
+    const imagePaths = new Set([...homepageHtml.matchAll(/<img\b[^>]*\bsrc="(\/[^"?#]+(?:\?v=[a-f0-9]{12})?)"/g)].map((match) => match[1]));
     if (!imagePaths.size) throw new Error("No production homepage images found to verify.");
     for (const path of imagePaths) {
       const image = await fetch(base + path, { cache: "no-store", signal: AbortSignal.timeout(15_000) });
       if (!image.ok || !image.headers.get("content-type")?.startsWith("image/"))
         throw new Error(`Anonymous production image failed: ${path} (${image.status})`);
       const bytes = Buffer.from(await image.arrayBuffer());
-      if (!bytes.length || !bytes.equals(await readFile("out" + path)))
+      if (!bytes.length || !bytes.equals(await readFile("out" + path.split("?")[0])))
         throw new Error(`Production image does not match the built asset: ${path}`);
     }
     console.log(`Anonymous production images verified: ${imagePaths.size} real assets.`);

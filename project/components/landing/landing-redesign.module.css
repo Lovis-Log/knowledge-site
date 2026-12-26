@@ -464,21 +464,40 @@
 @media (scripting: none) {
   .volume[data-landing-reveal] .collectionWell { clip-path: none; translate: none; }
 }
-.collectionWell img {
+/* The cover lifts within its stationary display area. */
+.boundBook {
+  position: relative;
   display: block;
-  width: 69%;
-  max-width: 300px;
-  height: auto;
+  width: min(61%, 300px);
+  aspect-ratio: 3 / 4;
+  transform-style: preserve-3d;
+  transform: perspective(950px) rotateY(-17deg) rotateX(4deg);
+  transition: transform .42s cubic-bezier(.2,.7,.2,1);
   border-radius: 3px 7px 7px 3px;
-  box-shadow: 0 22px 32px -16px #2a241944;
-  transition: transform .6s cubic-bezier(.2, .7, .2, 1), box-shadow .6s cubic-bezier(.2, .7, .2, 1);
+  box-shadow: 5px 19px 22px -10px #14100c66;
 }
-.collectionCard:hover .collectionWell { transform: translateY(-4px); box-shadow: 0 18px 34px #24391613; }
-.collectionCard:hover .collectionWell img {
-  transform: translateY(-4px) scale(1.015);
-  box-shadow: 0 30px 44px -18px #2a241955;
+.boundBook img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.boundBook::before, .boundBook::after { content: ""; position: absolute; pointer-events: none; }
+.boundBook::before {
+  inset: 0; border-radius: inherit;
+  background: linear-gradient(90deg, #291b1280, #fff3 2%, #271d1526 5%, #37271450 6%, #fff3 7%, transparent 9%);
+  box-shadow: inset 0 0 0 1px #3a2f1c29;
 }
-.collectionCard:active .collectionWell { transform: scale(.99); }
+.boundBook::after {
+  top: 1%; left: 100%; height: 98%; width: 10%;
+  background: repeating-linear-gradient(90deg,#efe6d5 0 2px,#d8cbb5 2px 3px);
+  border-inline-end: 3px solid #684230;
+  transform-origin: left; transform: rotateY(90deg);
+  border-radius: 0 3px 3px 0;
+}
+.volumes > :nth-child(2) .boundBook::after { border-color: #334860; }
+.volumes > :nth-child(3) .boundBook::after { border-color: #827051; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .landing:not([data-motion="paused"]) .collectionCard:is(:hover,:focus-visible) .boundBook {
+    transform: perspective(950px) translateY(-9px) rotateY(-25deg) rotateX(6deg) scale(1.025);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .boundBook { transition: none; } }
 .collectionCard figcaption svg { transition: translate .25s; }
 .collectionCard:hover figcaption svg { translate: 4px 0; }
 
@@ -506,8 +525,6 @@
   .collection { padding-top: 64px; padding-bottom: 70px; }
   .volumes { gap: 32px; }
   .collectionWell { aspect-ratio: 1.04; }
-  .collectionWell img { width: 64%; max-width: 280px; }
-  .collectionCard:hover .collectionWell, .collectionCard:hover .collectionWell img { transform: none; }
 }
 
 /* The reflection copy arrives line by line, after its book plate. */
@@ -528,13 +545,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .volume[data-landing-reveal] .collectionWell { clip-path: none; translate: none; transform: none; }
-  .collectionCard:hover .collectionWell, .collectionCard:hover .collectionWell img { transform: none; }
   .collectionCard figcaption svg { transition: none; }
   .lineReveal[data-landing-reveal], .fadePart[data-landing-reveal], .handwrittenReveal[data-landing-reveal] { opacity: 1; translate: 0 0; }
 }
 .landing[data-motion="paused"] .volume[data-landing-reveal] .collectionWell { clip-path: none; translate: none; transform: none; }
-.landing[data-motion="paused"] .collectionCard:hover .collectionWell,
-.landing[data-motion="paused"] .collectionCard:hover .collectionWell img { transform: none; }
 .landing[data-motion="paused"] .lineReveal[data-landing-reveal],
 .landing[data-motion="paused"] .fadePart[data-landing-reveal],
 .landing[data-motion="paused"] .handwrittenReveal[data-landing-reveal] { opacity: 1; translate: 0 0; }
@@ -584,9 +598,6 @@
 :global(html[data-theme="dark"]) .collectionWell { background: #303034; }
 :global(html[data-theme="dark"]) .volumes > .collectionCard:nth-child(2) .collectionWell { background: #2c302e; }
 :global(html[data-theme="dark"]) .volumes > .collectionCard:nth-child(3) .collectionWell { background: #2c3036; }
-:global(html[data-theme="dark"]) .collectionWell img { box-shadow: 0 22px 32px -16px #00000088; }
-:global(html[data-theme="dark"]) .collectionCard:hover .collectionWell { box-shadow: 0 18px 34px #00000055; }
-:global(html[data-theme="dark"]) .collectionCard:hover .collectionWell img { box-shadow: 0 30px 44px -18px #00000099; }
 :global(html[data-theme="dark"]) .collectionLink { border-bottom-color: #3a3b3d; }
 :global(html[data-theme="dark"]) .reflection { background: rgba(42, 43, 45, 0.48); }
 :global(html[data-theme="dark"]) .reflectionArt img { filter: drop-shadow(0 20px 20px #00000055); }
@@ -712,3 +723,11 @@
   .storyScreen .screenBar { gap: 4px; font-size: .65rem; }
   .screenBar > span:first-child { font-size: .875rem; }
 }
+
+@media (min-width: 901px) {
+  .headerInner { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
+  .brand { justify-self: start; }
+  .headerActions { justify-self: end; }
+  .sectionNav { white-space: nowrap; }
+}
+@media (max-width: 1260px) { .brand .brandDescription { display: none; } }

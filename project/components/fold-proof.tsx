@@ -34,9 +34,13 @@ const CampusFoldContext = createContext<CampusFoldContextValue | null>(null);
 
 function findViewportReadingAnchor(): { element: HTMLElement; top: number } | null {
   if (typeof window === "undefined") return null;
-  const article = document.querySelector<HTMLElement>(".reading-main .prose");
+  const article = Array.from(document.querySelectorAll<HTMLElement>(".reading-main .prose"))
+    .find(node => node.getClientRects().length);
   if (!article) return null;
-  const headerBottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+  const headerBottom = Math.max(
+    document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0,
+    window.matchMedia?.("(max-width: 767px)").matches ? document.querySelector(".reader-mobile-bar")?.getBoundingClientRect().bottom ?? 0 : 0,
+  );
   const anchorLine = Math.max(0, headerBottom) + 16;
 
   // Prefer stable top-level blocks/headings/cards or fold trigger buttons — never an element
@@ -69,6 +73,13 @@ function findViewportReadingAnchor(): { element: HTMLElement; top: number } | nu
   return best;
 }
 
+function warmAnswer(box: Element) {
+  for (const img of box.querySelectorAll<HTMLImageElement>('.zoomable img[loading="lazy"]')) {
+    img.loading = "eager";
+    void img.decode?.().catch(() => {});
+  }
+}
+
 export function CampusFoldProvider({ children }: { children: ReactNode }) {
   const entriesRef = useRef<Map<string, FoldEntry>>(new Map());
   const [summary, setSummary] = useState({ count: 0, allOpen: false });
@@ -98,6 +109,21 @@ export function CampusFoldProvider({ children }: { children: ReactNode }) {
     },
     [recompute],
   );
+
+  // Native lazy loading cannot see through a closed grid clip. Warm only
+  // nearby answers, retaining the browser's responsive image selection.
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        warmAnswer(target);
+        observer.unobserve(target);
+      }
+    }, { rootMargin: "700px 0px" });
+    for (const box of document.querySelectorAll(".reading-main .fold-proof:has(.zoomable img)")) observer.observe(box);
+    return () => observer.disconnect();
+  }, [summary.count]);
 
   // Single shared listener for hash jumps and selection inside closed folds (avoids O(N)
   // document `selectionchange` listeners when a chapter has dozens of foldable blocks).
@@ -191,7 +217,10 @@ export function CampusFoldProvider({ children }: { children: ReactNode }) {
     };
 
     if (typeof window.requestAnimationFrame === "function") {
-      bulkClearFrame.current = window.requestAnimationFrame(finishBulk);
+      bulkClearFrame.current = window.requestAnimationFrame(() => {
+        alignAnchor();
+        bulkClearFrame.current = window.requestAnimationFrame(finishBulk);
+      });
     } else {
       finishBulk();
     }
@@ -351,6 +380,8 @@ export function FoldProof({
         className="fold-proof-btn"
         aria-expanded={open}
         aria-controls={bodyId}
+        onPointerDown={() => { if (boxRef.current) warmAnswer(boxRef.current); }}
+        onFocus={() => { if (boxRef.current) warmAnswer(boxRef.current); }}
         onClick={() => updateOpen(!openRef.current)}
       >
         <span className="fold-proof-left">

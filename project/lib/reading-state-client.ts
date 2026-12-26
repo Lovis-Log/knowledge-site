@@ -278,6 +278,7 @@ export function useReadingState(book?: string, chapter?: string) {
     key: string;
     value: ReadingState | null;
     account?: string;
+    preview?: ReadingProgressEntry;
     failed?: boolean;
     authExpired?: boolean;
   }>();
@@ -374,6 +375,21 @@ export function useReadingState(book?: string, chapter?: string) {
       if (event.key === accountSessionChange) onAccountReset();
     };
     void refresh();
+    // Share the header's in-flight identity check. A local position may
+    // arrive before the server's chapter highlights, but never before auth.
+    if (book && chapter) {
+      const cached = readRecentCache();
+      const saved = cached?.progress.find(item => item.book === book && item.chapter === chapter);
+      if (cached && saved && saved.resume > 2 && saved.resume <= 100) {
+        const id = requestId;
+        void api<{ user: { id: string } | null }>("/api/auth/me").then(({ user }) => {
+          if (!active || requestId !== id || user?.id !== cached.account) return;
+          setSnapshot(current => current?.key === key ? current : {
+            key, value: null, account: cached.account, preview: saved,
+          });
+        }).catch(() => { /* The chapter request handles recovery. */ });
+      }
+    }
     document.addEventListener("visibilitychange", onVisible);
     window.addEventListener("online", refresh);
     window.addEventListener("account:updated", onAccountReset);
@@ -392,6 +408,7 @@ export function useReadingState(book?: string, chapter?: string) {
   const current = snapshot?.key === key ? snapshot : undefined;
   return {
     state: current?.value ?? null,
+    preview: current?.preview,
     account: current?.account,
     failed: current?.failed,
     authExpired: current?.authExpired,

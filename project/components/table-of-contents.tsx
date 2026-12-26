@@ -31,12 +31,12 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
     const update = () => {
       frame = 0;
       if (lockedId.current || isReadingJumping()) return;
-      if (!visible.length) refreshVisible();
       if (!visible.length) return;
 
       let current = "";
       for (const heading of visible) {
-        if (heading.getBoundingClientRect().top <= 120) current = heading.id;
+        if (heading.getBoundingClientRect().top > 128) break;
+        current = heading.id;
       }
       const next = current || visible[0].id;
       setActiveId((prev) => (prev === next ? prev : next));
@@ -84,6 +84,9 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize, { passive: true });
+    const layout = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(onResize);
+    const main = document.querySelector(".reading-main");
+    if (main) layout?.observe(main);
     window.addEventListener(READING_JUMP_DONE_EVENT, onJumpDone);
     window.addEventListener("hashchange", onHashChange);
 
@@ -100,6 +103,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
       window.removeEventListener("resize", onResize);
       window.removeEventListener(READING_JUMP_DONE_EVENT, onJumpDone);
       window.removeEventListener("hashchange", onHashChange);
+      layout?.disconnect();
       observer.disconnect();
       window.clearTimeout(resizeTimer);
       if (frame) cancelAnimationFrame(frame);

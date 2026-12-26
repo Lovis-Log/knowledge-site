@@ -194,6 +194,13 @@ const SAMPLE_CHAPTERS: Array<{
     expectEmKey: true,
   },
   {
+    name: "离散数学 · 第 9 章树",
+    file: "Knowledge Site/校内课程/离散数学/09 - trees.zh.md",
+    expectFolds: true,
+    expectCards: true,
+    expectEmKey: true,
+  },
+  {
     name: "离散数学 · 期末复习",
     file: "Knowledge Site/校内课程/离散数学/10 - final-review.zh.md",
     expectFolds: true,
@@ -371,7 +378,8 @@ test("ReadingLayout toggles all folds, supports Ctrl+F / external data-open / ke
     const railToggle = rail.querySelector(".chapter-rail-actions .chapter-fold-toggle") as unknown as HTMLButtonElement | null;
     assert.ok(railToggle, "Expected Expand All toggle in .chapter-rail-actions");
     assert.equal(railToggle.getAttribute("aria-pressed"), "false");
-    assert.match(railToggle.textContent ?? "", /展开全部/);
+    assert.equal(railToggle.getAttribute("data-ui-aria-zh"), "展开全部");
+    assert.equal(railToggle.textContent?.trim(), "");
 
     // Click Expand All -> all folds open, link tabindex restored, button flips to Collapse All.
     await act(async () => {
@@ -381,7 +389,7 @@ test("ReadingLayout toggles all folds, supports Ctrl+F / external data-open / ke
     assert.equal(folds[1].getAttribute("data-open"), "true");
     assert.equal(innerLink.getAttribute("tabindex"), null);
     assert.equal(railToggle.getAttribute("aria-pressed"), "true");
-    assert.match(railToggle.textContent ?? "", /收起全部/);
+    assert.equal(railToggle.getAttribute("data-ui-aria-zh"), "收起全部");
 
     // Click Collapse All -> all folds collapse again.
     await act(async () => {
@@ -1112,6 +1120,138 @@ test("heading examples with a quoted statement keep it visible and attach explic
     assert.match(cards[1].textContent ?? "", /22\.5\.5 例/);
     assert.match(cards[1].textContent ?? "", /例 22-1/);
     assert.deepEqual(foldLabels(cards[1]), ["解答"]);
+  } finally {
+    cleanup();
+  }
+});
+
+test("discrete math tree equivalence theorem folds all six directions continuously and separates supplemental proofs", async () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const raw = await readFile(
+      join(REPO_ROOT, "Knowledge Site/校内课程/离散数学/09 - trees.zh.md"),
+      "utf8",
+    );
+    const { content } = matter(raw);
+    const root = renderCampusMarkdown(win, content);
+    const cards = Array.from(root.querySelectorAll("div.math-item-card"));
+    const thm1 = cards.find((c) => c.getAttribute("data-card-label") === "定理 9.1.1");
+    const thm2 = cards.find((c) => c.getAttribute("data-card-label") === "定理 9.1.2");
+    assert.ok(thm1, "定理 9.1.1 card should exist");
+    assert.ok(thm2, "定理 9.1.2 card should exist");
+
+    // Preserve original order and offsets for existing highlights and notes.
+    assert.deepEqual(foldLabels(thm1), ["证明", "补充证明", "证明（续）", "补充证明", "证明（续）"]);
+    const [origFold, supFold1, middle, supFold2, end] = Array.from(thm1.querySelectorAll(".fold-proof"));
+    const origText = [origFold, middle, end].map(fold => fold.textContent).join("");
+    assert.match(middle.textContent ?? "", /数学归纳法来证明.*是无回路的/);
+    assert.equal(middle.getAttribute("data-open"), "false");
+    assert.equal(end.getAttribute("data-open"), "false");
+    for (const dir of ["(1)\\Rightarrow(2)", "(2)\\Rightarrow(3)", "(3)\\Rightarrow(4)", "(4)\\Rightarrow(5)", "(5)\\Rightarrow(6)", "(6)\\Rightarrow(1)"]) {
+      assert.ok(origText.includes(dir), `Original proof fold must include ${dir}`);
+    }
+    assert.match(origText, /对结点个数.*用数学归纳法来证明.*是无回路的/);
+    assert.match(origText, /两个细节/);
+    assert.match(origText, /原本已邻接/);
+    assert.doesNotMatch(origText, /补充证明/);
+    assert.doesNotMatch(origText, /关键结论/);
+    assert.doesNotMatch(origText, /定理 9\.1\.2/);
+
+    assert.equal(supFold1.getAttribute("data-open"), "false");
+    assert.match(supFold1.textContent ?? "", /严密化/);
+    assert.equal(supFold2.getAttribute("data-open"), "false");
+    assert.match(supFold2.textContent ?? "", /补证“连通性”/);
+
+    // Between 定理 9.1.1 and 定理 9.1.2, only the trailing (6)⇒(1) note and key takeaway remain visible.
+    const topKids = Array.from(root.children);
+    const i1 = topKids.indexOf(thm1);
+    const i2 = topKids.indexOf(thm2);
+    assert.ok(i1 >= 0 && i2 > i1);
+    const between = topKids.slice(i1 + 1, i2);
+    assert.equal(between.length, 2, "only (6)⇒(1) note and 关键结论 should sit between Theorem 9.1.1 and Theorem 9.1.2");
+    assert.equal(between[0].tagName.toLowerCase(), "blockquote");
+    assert.match(between[0].textContent ?? "", /补充说明/);
+    assert.equal(between[1].tagName.toLowerCase(), "blockquote");
+    assert.ok(between[1].classList.contains("em-key"));
+    assert.match(between[1].textContent ?? "", /关键结论/);
+
+    // 定理 9.1.2 statement stays visible outside every fold, with its own proof fold.
+    assert.equal(thm2.closest(".fold-proof"), null);
+    assert.match(thm2.textContent ?? "", /至少有两片树叶/);
+    assert.deepEqual(foldLabels(thm2), ["证明"]);
+
+    // Verify no bare direction paragraphs leaked outside folds between the two theorems.
+    for (const el of between) {
+      assert.doesNotMatch(el.textContent ?? "", /对结点个数.*用数学归纳法来证明/);
+    }
+  } finally {
+    cleanup();
+  }
+});
+
+test("inline 补充说明 stays inside a proof only before explicit proof continuations", async () => {
+  const { win, cleanup } = setupDom();
+  try {
+    // Real chapter: 工科数学分析 19 - convexity-of-functions.zh.md Theorem 3.
+    const raw = await readFile(
+      join(REPO_ROOT, "Knowledge Site/校内课程/工科数学分析/19 - convexity-of-functions.zh.md"),
+      "utf8",
+    );
+    const { content } = matter(raw);
+    const convexRoot = renderCampusMarkdown(win, content);
+    const thm3Proof = Array.from(convexRoot.querySelectorAll(".fold-proof")).find((f) =>
+      (f.textContent ?? "").includes("严格下凸时，还需排除"),
+    );
+    assert.ok(thm3Proof, "Theorem 3 proof fold should exist");
+    assert.match(thm3Proof.textContent ?? "", /必要性/);
+    assert.match(thm3Proof.textContent ?? "", /补充说明/);
+    assert.match(thm3Proof.textContent ?? "", /充分性/);
+
+    // Synthetic boundaries for both prose and heading proof folds.
+    const markdown = [
+      "### 证明",
+      "",
+      "**必要性**：由条件可得。",
+      "",
+      "> **补充说明**：注意这里取了等号。",
+      "",
+      "**充分性**：反向构造。",
+      "",
+      "> **补充说明**：这是收尾说明，应留在外面。",
+      "",
+      "**(3)** 证明下一道小题。",
+      "",
+      "**证明**",
+      "",
+      "**$(1)\\Rightarrow(2)$**：第一步。",
+      "",
+      "> **补充说明**：细节说明。",
+      "",
+      "**$(2)\\Rightarrow(1)$**：第二步。",
+      "",
+      "> **另证**：另一种证法。",
+      "",
+      "> **关键结论**：独立结论。",
+      "",
+      "**定理 2** 后续定理题干。",
+    ].join("\n");
+    const root = renderCampusMarkdown(win, markdown);
+    assert.deepEqual(foldLabels(root), ["证明", "证明", "另证"]);
+    const [hProof, pProof, altProof] = Array.from(root.querySelectorAll(".fold-proof"));
+    assert.match(hProof.textContent ?? "", /必要性/);
+    assert.match(hProof.textContent ?? "", /充分性/);
+    assert.doesNotMatch(hProof.textContent ?? "", /收尾说明/);
+    assert.doesNotMatch(hProof.textContent ?? "", /下一道小题/);
+    assert.match(pProof.textContent ?? "", /细节说明/);
+    assert.match(pProof.textContent ?? "", /第二步/);
+    assert.doesNotMatch(pProof.textContent ?? "", /另一种证法/);
+    assert.match(altProof.textContent ?? "", /另一种证法/);
+    assert.doesNotMatch(root.querySelector(".fold-proof")?.textContent ?? "", /关键结论/);
+    const thm2 = Array.from(root.querySelectorAll("div.math-item-card")).find(
+      (c) => c.getAttribute("data-card-label") === "定理 2",
+    );
+    assert.ok(thm2, "定理 2 stays a visible card outside folds");
+    assert.equal(thm2.closest(".fold-proof"), null);
   } finally {
     cleanup();
   }

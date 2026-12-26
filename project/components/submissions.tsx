@@ -72,6 +72,7 @@ export function Submissions({ mode = "member", account, available = true }: Subm
   const [error, setError] = useState<SubmissionFailure | null>(null);
   const authBlocked = Boolean(error?.authExpired);
   const [notice, setNotice] = useState(false);
+  const [listOpen, setListOpen] = useState(admin);
   const [message, setMessage] = useState("");
   const [url, setUrl] = useState("");
   const lock = useRef(false);
@@ -201,7 +202,7 @@ export function Submissions({ mode = "member", account, available = true }: Subm
             <UiText zh="正文" en="Text" />
             <span className={styles.optional}><UiText zh="可选" en="Optional" /></span>
           </span>
-          <textarea id="submission-message" name="message" rows={2} maxLength={2000} disabled={busy}
+          <textarea id="submission-message" name="message" rows={6} maxLength={2000} disabled={busy}
             {...uiPlaceholder("想分享的内容、推荐理由，或希望补充的资料……", "Something worth sharing, why you recommend it, or material we could add…")}
             value={message} onChange={(event) => edit(event.target.value, setMessage)} />
         </label>
@@ -249,86 +250,101 @@ export function Submissions({ mode = "member", account, available = true }: Subm
       <section className={styles.listSection} aria-labelledby="submission-list-title">
         <div className={styles.listHeader}>
           <h2 id="submission-list-title">
-            {admin ? <UiText zh="全部投稿" en="All submissions" /> : <UiText zh="我的投稿" en="My submissions" />}
+            <button
+              type="button"
+              className={styles.listToggle}
+              aria-expanded={listOpen}
+              aria-controls="submission-list-body"
+              onClick={() => setListOpen((open) => !open)}
+            >
+              <span>{admin ? <UiText zh="全部投稿" en="All submissions" /> : <UiText zh="我的投稿" en="My submissions" />}</span>
+              <svg className={styles.listChevron} aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m5 2 6 6-6 6" />
+              </svg>
+            </button>
           </h2>
         </div>
-        {loading && !board
-          ? <div className={styles.loading}><RocketLoader compact /></div>
-          : board && <>
-            {board.items.length === 0 && <p className={styles.empty}>
-              <UiText zh="暂无投稿" en="No submissions yet" />
-            </p>}
-            <ul className={styles.list}>
-              {board.items.map((item) => (
-                <li className={styles.item} key={item.id}>
-                  <div className={styles.itemTop}>
-                    <h3>{item.title}</h3>
-                    {item.source !== "donation" && <span className={styles.status} data-status={item.status}>
-                      <UiText zh={statuses[item.status]?.[0] ?? "待处理"} en={statuses[item.status]?.[1] ?? "Pending"} />
-                    </span>}
-                  </div>
-                  <div className={styles.itemMeta}>
-                    {item.author && <strong>{item.author}</strong>}
-                    {item.source === "donation" && (
-                      <span className={styles.sourceBadge}><UiText zh="来自打赏入口" en="From the donation entry" /></span>
-                    )}
-                    <time dateTime={new Date(item.created_at * 1000).toISOString()}>
-                      {new Date(item.created_at * 1000).toLocaleString()}
-                    </time>
-                  </div>
-                  {item.summary && <p className={styles.body}>{item.summary}</p>}
-                  {item.message && <p className={styles.body}>{item.message}</p>}
-                  {item.url && <a className={styles.link} href={item.url} target="_blank" rel="noopener noreferrer">{item.url}</a>}
-                  {mode === "member" && item.note && <p className={styles.note}><UiText zh="处理说明" en="Review note" />: {item.note}</p>}
-                  {admin ? (
-                    <form className={styles.review} key={`${item.id}:${item.version}`} onSubmit={(event) => {
-                      event.preventDefault();
-                      const data = Object.fromEntries(new FormData(event.currentTarget));
-                      void act(endpoint, {
-                        ...data, id: item.id, version: item.version,
-                      });
-                    }}>
-                      <label>
-                        <UiText zh="状态" en="Status" />
-                        <select name="status" defaultValue={item.status} disabled={busy}>
-                          {Object.keys(statuses).map((value) => (
-                            <option key={value} value={value}>{statuses[value][0]} / {statuses[value][1]}</option>
-                          ))}
-                        </select>
-                      </label>
-                      <label>
-                        <UiText zh="处理说明" en="Review note" />
-                        <textarea name="note" defaultValue={item.note} maxLength={300} rows={2} disabled={busy} />
-                      </label>
-                      <button type="submit" className={styles.inlineAction} disabled={busy}>
-                        <UiText zh="保存" en="Save" />
-                      </button>
-                    </form>
-                  ) : item.status !== "adopted" && (
-                    <div className={styles.actions}>
-                      <button type="button" className={styles.inlineAction} disabled={busy}
-                        onClick={() => {
-                          if (window.confirm("撤回此投稿？ / Withdraw this submission?"))
-                            void act("/api/submissions", { account, action: "withdraw", id: item.id });
+        <div id="submission-list-body" className={styles.listReveal} data-open={listOpen} inert={!listOpen}>
+          <div className={styles.listRevealInner}>
+            {loading && !board
+              ? <div className={styles.loading}><RocketLoader compact /></div>
+              : board && <>
+                {board.items.length === 0 && <p className={styles.empty}>
+                  <UiText zh="暂无投稿" en="No submissions yet" />
+                </p>}
+                <ul className={styles.list}>
+                  {board.items.map((item) => (
+                    <li className={styles.item} key={item.id}>
+                      <div className={styles.itemTop}>
+                        <h3>{item.title}</h3>
+                        {item.source !== "donation" && <span className={styles.status} data-status={item.status}>
+                          <UiText zh={statuses[item.status]?.[0] ?? "待处理"} en={statuses[item.status]?.[1] ?? "Pending"} />
+                        </span>}
+                      </div>
+                      <div className={styles.itemMeta}>
+                        {item.author && <strong>{item.author}</strong>}
+                        {item.source === "donation" && (
+                          <span className={styles.sourceBadge}><UiText zh="来自打赏入口" en="From the donation entry" /></span>
+                        )}
+                        <time dateTime={new Date(item.created_at * 1000).toISOString()}>
+                          {new Date(item.created_at * 1000).toLocaleString()}
+                        </time>
+                      </div>
+                      {item.summary && <p className={styles.body}>{item.summary}</p>}
+                      {item.message && <p className={styles.body}>{item.message}</p>}
+                      {item.url && <a className={styles.link} href={item.url} target="_blank" rel="noopener noreferrer">{item.url}</a>}
+                      {mode === "member" && item.note && <p className={styles.note}><UiText zh="处理说明" en="Review note" />: {item.note}</p>}
+                      {admin ? (
+                        <form className={styles.review} key={`${item.id}:${item.version}`} onSubmit={(event) => {
+                          event.preventDefault();
+                          const data = Object.fromEntries(new FormData(event.currentTarget));
+                          void act(endpoint, {
+                            ...data, id: item.id, version: item.version,
+                          });
                         }}>
-                        <UiText zh="撤回" en="Withdraw" />
-                      </button>
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-            <div className={styles.pager}>
-              <button type="button" className={styles.inlineAction} disabled={busy || pages.length === 0}
-                onClick={() => setPages((value) => value.slice(0, -1))}>
-                <UiText zh="上一页" en="Previous" />
-              </button>
-              <button type="button" className={styles.inlineAction} disabled={busy || board.next === null}
-                onClick={() => setPages((value) => [...value, board.next!])}>
-                <UiText zh="下一页" en="Next" />
-              </button>
-            </div>
-          </>}
+                          <label>
+                            <UiText zh="状态" en="Status" />
+                            <select name="status" defaultValue={item.status} disabled={busy}>
+                              {Object.keys(statuses).map((value) => (
+                                <option key={value} value={value}>{statuses[value][0]} / {statuses[value][1]}</option>
+                              ))}
+                            </select>
+                          </label>
+                          <label>
+                            <UiText zh="处理说明" en="Review note" />
+                            <textarea name="note" defaultValue={item.note} maxLength={300} rows={2} disabled={busy} />
+                          </label>
+                          <button type="submit" className={styles.inlineAction} disabled={busy}>
+                            <UiText zh="保存" en="Save" />
+                          </button>
+                        </form>
+                      ) : item.status !== "adopted" && (
+                        <div className={styles.actions}>
+                          <button type="button" className={styles.inlineAction} disabled={busy}
+                            onClick={() => {
+                              if (window.confirm("撤回此投稿？ / Withdraw this submission?"))
+                                void act("/api/submissions", { account, action: "withdraw", id: item.id });
+                            }}>
+                            <UiText zh="撤回" en="Withdraw" />
+                          </button>
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+                <div className={styles.pager}>
+                  <button type="button" className={styles.inlineAction} disabled={busy || pages.length === 0}
+                    onClick={() => setPages((value) => value.slice(0, -1))}>
+                    <UiText zh="上一页" en="Previous" />
+                  </button>
+                  <button type="button" className={styles.inlineAction} disabled={busy || board.next === null}
+                    onClick={() => setPages((value) => [...value, board.next!])}>
+                    <UiText zh="下一页" en="Next" />
+                  </button>
+                </div>
+              </>}
+          </div>
+        </div>
       </section>
     </>
   );

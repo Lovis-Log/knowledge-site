@@ -54,6 +54,8 @@ export function KnowledgeGraph({
 }) {
   const spread = useBookSpread();
   const [activeId, setActiveId] = useState<string | null>(null);
+  const touchSelection = useRef<string | null>(null);
+  const touchPointer = useRef(false);
   const [manualNight, setManualNight] = useState(false);
   const [pageDark, setPageDark] = useState(false);
 
@@ -77,6 +79,7 @@ export function KnowledgeGraph({
 
   // Clear hover selection if domain changes and active node is no longer visible.
   useEffect(() => {
+    if (!nodes.some(node => node.id === touchSelection.current)) touchSelection.current = null;
     setActiveId((current) =>
       current && nodes.some((node) => node.id === current) ? current : null,
     );
@@ -335,7 +338,12 @@ export function KnowledgeGraph({
         </div>
       )}
 
-      <div className="atlas-scroll">
+      <div className="atlas-scroll" onPointerDown={event => {
+        if (!(event.target as Element).closest(".course-orb")) {
+          touchSelection.current = null;
+          setActiveId(null);
+        }
+      }}>
         <div
           className={`atlas-canvas${spec.showStageColumns ? "" : " atlas-canvas--plain"}`}
           style={{ height: `${spec.height}px` }}
@@ -474,11 +482,25 @@ export function KnowledgeGraph({
                 type="button"
                 className={classes.join(" ")}
                 style={{ left: `${node.x}%`, top: `${node.y}%` }}
-                onPointerEnter={() => setActiveId(node.id)}
-                onPointerLeave={() => setActiveId(null)}
+                onPointerDown={event => { touchPointer.current = event.pointerType === "touch"; }}
+                onPointerEnter={event => {
+                  if (event.pointerType !== "touch") {
+                    touchSelection.current = null;
+                    setActiveId(node.id);
+                  }
+                }}
+                onPointerLeave={event => { if (event.pointerType !== "touch") setActiveId(null); }}
                 onFocus={() => setActiveId(node.id)}
-                onBlur={() => setActiveId(null)}
-                onClick={() => spread?.openBook(node.book, null)}
+                onBlur={() => { touchSelection.current = null; setActiveId(null); }}
+                onClick={event => {
+                  if (event.detail && touchPointer.current && touchSelection.current !== node.id) {
+                    touchSelection.current = node.id;
+                    setActiveId(node.id);
+                    return;
+                  }
+                  touchSelection.current = null;
+                  spread?.openBook(node.book, null);
+                }}
                 {...uiLabel(node.labelZh, node.labelEn)}
               >
                 <span className="orb-ring" aria-hidden="true" />
@@ -529,7 +551,10 @@ export function KnowledgeGraph({
           </div>
         )}
         <span className="atlas-hint">
-          <UiText zh={hintText.zh} en={hintText.en} />
+          <span className="atlas-pointer-hint"><UiText zh={hintText.zh} en={hintText.en} /></span>
+          <span className="atlas-touch-hint">{activeNode
+            ? <><UiText zh={activeNode.labelZh} en={activeNode.labelEn} /> · <UiText zh="再点一次打开目录" en="Tap again for contents" /></>
+            : <UiText zh="点亮节点，再点一次打开目录" en="Tap a node to highlight it, then tap again for contents" />}</span>
         </span>
       </div>
     </section>

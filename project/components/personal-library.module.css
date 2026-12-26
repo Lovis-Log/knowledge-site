@@ -85,6 +85,12 @@
   background: transparent;
 }
 .tabs .collapseAll:focus-visible { border-radius: 50%; }
+.tabs .favoriteTools {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+}
 .searchWrap {
   position: relative;
   display: flex;
@@ -812,6 +818,7 @@ button.star:hover, button.star:focus-visible, button.star:active { background: v
   .reveal,
   .disclosure svg,
   .tabs button::after,
+  .tabs .collapseAll,
   .filterPill,
   .groupReveal,
   .groupChevron,

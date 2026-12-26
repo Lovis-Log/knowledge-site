@@ -78,6 +78,19 @@ test("smartScroll calibrates when layout shifts during a long jump and cleans up
     assert.equal(scrollY, 7850);
     assert.equal(calls[0]?.behavior, "instant");
     assert.ok(calls.some((call) => call.behavior === "smooth"));
+
+    await new Promise<void>((resolve) => {
+      smartScroll(() => 0, { toTop: true, onDone: () => resolve() });
+      // The instant first leg can emit a stale completion before arrival.
+      win.dispatchEvent(new win.Event("scrollend"));
+    });
+    assert.equal(scrollY, 0);
+    assert.equal(isReadingJumping(), false);
+    scrollY = 500;
+    smartScroll(() => 0, { toTop: true });
+    win.dispatchEvent(new win.Event("touchstart"));
+    assert.equal(isReadingJumping(), false);
+    assert.equal(scrollY, 500);
   } finally {
     Object.assign(globalThis, previous);
     void win.close();

@@ -471,3 +471,9 @@ html[data-theme="dark"] .atlas-stardust circle,
     transition: none !important;
   }
 }
+
+.atlas-touch-hint { display: none; }
+@media (pointer: coarse) {
+  .atlas-pointer-hint { display: none; }
+  .atlas-touch-hint { display: inline; }
+}

@@ -1,7 +1,7 @@
 const requiredTables = [
   "content_versions", "content_current", "users", "sessions", "invites", "reset_tokens",
   "review_logs", "rate_limits", "favorites", "favorite_cards", "guestbook_entries", "submissions",
-  "reading_progress", "reading_highlights", "reading_annotations", "reading_annotation_operations",
+  "reading_history_cutoffs", "reading_progress", "reading_highlights", "reading_annotations", "reading_annotation_operations",
   "donation_records", "password_change_challenges",
 ];
 // SQLite resolves every referenced table and column when preparing this statement.
@@ -10,7 +10,7 @@ const verifySchema = `
   SELECT guestbook_entries.placeholder, submissions.version, reading_highlights.anchor_format,
     reading_annotations.last_operation_id, reading_annotations.title, reading_annotation_operations.action,
     donation_records.amount_fen, donation_records.submission_id, password_change_challenges.expires_at,
-    favorite_cards.card_key, favorite_cards.card_kind
+    reading_history_cutoffs.visible_from, favorite_cards.card_key, favorite_cards.card_kind
   FROM ${requiredTables.join(" CROSS JOIN ")} WHERE 0
 `;
 

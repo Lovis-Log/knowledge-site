@@ -11,7 +11,7 @@ import {
 } from "../../lib/reading-queue-policy";
 import { enqueueHighlight, replayHighlightWrites } from "../../lib/reading-highlight-queue";
 import { queueReadingWrite } from "../../lib/reading-state-client";
-import { getReadingHistory, getReadingState } from "../reading-state";
+import { clearOldHistory, previousMonth, getReadingHistory, getReadingState } from "../reading-state";
 import type { ReadingProgressEntry } from "../../lib/reading-state-types";
 
 test("highlight and progress failures separate auth, account, terminal and transient", () => {
@@ -113,6 +113,7 @@ function historyFixture() {
   sqlite.exec(`CREATE TABLE reading_progress (
     user_id TEXT, book TEXT, chapter TEXT, resume REAL, furthest REAL, observed_at INTEGER, last_read_at INTEGER
   )`);
+  sqlite.exec("CREATE TABLE reading_history_cutoffs (user_id TEXT PRIMARY KEY, visible_from INTEGER NOT NULL)");
   return sqlite;
 }
 
@@ -122,7 +123,7 @@ function historyDb(sqlite: DatabaseSync) {
       const prepared = sqlite.prepare(sql);
       return {
         bind(...parameters: SQLInputValue[]) {
-          return { async all() { return { results: prepared.all(...parameters) as Record<string, unknown>[] }; } };
+          return { async run() { return prepared.run(...parameters); }, async all() { return { results: prepared.all(...parameters) as Record<string, unknown>[] }; } };
         },
       };
     },
@@ -390,4 +391,32 @@ test("chapter opens survive a failed write and retry with the original time", as
     if (originalWindow) Object.defineProperty(globalThis, "window", originalWindow);
     else Reflect.deleteProperty(globalThis, "window");
   }
+});
+
+test("history cleanup keeps the calendar boundary, other readers and all progress", async () => {
+  const sql = historyFixture();
+  try {
+    const now = Date.parse("2024-03-31T01:00:00+08:00");
+    const cutoff = previousMonth(now);
+    assert.equal(cutoff, Date.parse("2024-02-29T01:00:00+08:00"));
+    const db = historyDb(sql) as never;
+    const add = sql.prepare("INSERT INTO reading_progress VALUES(?, 'b', ?, 40, 70, 100, ?)");
+    add.run("one", "old", cutoff - 1);
+    add.run("one", "edge", cutoff);
+    add.run("two", "old", cutoff - 1);
+    await clearOldHistory(db, "one", now);
+    for (const available of [new Set(["b/old", "b/edge"]), JSON.stringify(["b/old", "b/edge"])]) {
+      const page = await getReadingHistory(db, "one", available, {}, historyFail);
+      assert.equal(page.total, 1);
+      assert.equal(page.books?.[0].count, 1);
+      assert.equal(page.items[0].chapter, "edge");
+      assert.equal((await getReadingHistory(db, "two", available, {}, historyFail)).total, 1);
+      assert.equal((await getReadingHistory(db, "one", available, { book: "b", before: String(cutoff) }, historyFail)).items.length, 0);
+    }
+    const state = await getReadingState(db, "one", { book: "b", chapter: "" });
+    assert.equal(state.progress.find(row => row.chapter === "old")?.resume, 40);
+    assert.equal(state.progress.find(row => row.chapter === "old")?.furthest, 70);
+    sql.prepare("UPDATE reading_progress SET last_read_at=? WHERE user_id='one'").run(now);
+    assert.equal((await getReadingHistory(db, "one", new Set(["b/old", "b/edge"]), {}, historyFail)).total, 2);
+  } finally { sql.close(); }
 });

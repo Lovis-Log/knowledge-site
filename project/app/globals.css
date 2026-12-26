@@ -2580,7 +2580,9 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
     gap: 20px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
+    scroll-snap-type: none;
+    touch-action: pan-x pan-y pinch-zoom;
+    -webkit-overflow-scrolling: touch;
     padding: 4px 6px 26px;
     margin: -4px -6px 0;
     scrollbar-width: none;
@@ -2599,7 +2601,7 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
   .library-preview .book-card,
   .shelf-group > .book-shelf .book-card {
     min-width: 0;
-    scroll-snap-align: start;
+    scroll-snap-align: none;
   }
 
   /* 小屏取消桌面「只预览四本」的限制，整组书都进入横滑 */
@@ -3842,3 +3844,5 @@ html[data-theme="dark"] {
   -webkit-user-select: none;
   user-select: none;
 }
+
+html:is([data-reading-jumping], [data-bulk-folding]) { overflow-anchor: none; scroll-behavior: auto; }

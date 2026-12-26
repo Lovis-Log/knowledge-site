@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { CampusFoldProvider, useCampusFolds } from "./fold-proof";
-import { UiText } from "./ui-text";
+import { uiLabel } from "@/lib/ui-language";
 
 interface ReadingLayoutProps {
   children: ReactNode;
@@ -25,7 +25,7 @@ function ReadingLayoutInner({ children, aside, progress }: ReadingLayoutProps) {
 
   useLayoutEffect(() => {
     const railActions = railRef.current?.querySelector<HTMLElement>(".chapter-rail-actions") ?? null;
-    const controls = mainRef.current?.querySelector<HTMLElement>(".chapter-controls") ?? null;
+    const controls = mainRef.current?.querySelector<HTMLElement>(".chapter-personal-controls") ?? null;
     setSlots((prev) =>
       prev.railActions === railActions && prev.controls === controls
         ? prev
@@ -37,14 +37,13 @@ function ReadingLayoutInner({ children, aside, progress }: ReadingLayoutProps) {
     <button
       type="button"
       className="reader-action chapter-fold-toggle"
+      {...(allOpen ? uiLabel("收起全部", "Collapse all") : uiLabel("展开全部", "Expand all"))}
       aria-pressed={allOpen}
       onClick={() => folds?.toggleAll()}
     >
-      {allOpen ? (
-        <UiText zh="收起全部" en="Collapse all" />
-      ) : (
-        <UiText zh="展开全部" en="Expand all" />
-      )}
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d={allOpen ? "M7 4l5 5 5-5M7 20l5-5 5 5M3 12h18" : "M7 8l5-5 5 5M7 16l5 5 5-5M3 12h18"} />
+      </svg>
     </button>
   );
 

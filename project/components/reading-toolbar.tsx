@@ -18,7 +18,14 @@ type TocChoice = "open" | "closed";
 
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
+let fontFrame = 0;
 function setFontSize(size: FontSize) {
+  cancelAnimationFrame(fontFrame);
+  // Let the segmented control measure itself before invalidating prose layout.
+  fontFrame = requestAnimationFrame(() => applyFontSize(size));
+}
+
+function applyFontSize(size: FontSize) {
   if (document.documentElement.dataset.fontSize === size) return;
   document.documentElement.dataset.fontSize = size;
   try {

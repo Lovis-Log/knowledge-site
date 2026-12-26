@@ -85,6 +85,10 @@ export function ReadingHistoryDialog({
   const bodyRef = useRef<HTMLDivElement>(null);
   const requestIdRef = useRef(0);
 
+  const [owner, setOwner] = useState("");
+  const [confirming, setConfirming] = useState(false);
+  const [clearing, setClearing] = useState(false);
+  const clearButton = useRef<HTMLButtonElement>(null);
   const [selectedBook, setSelectedBook] = useState<string>("all");
   const [items, setItems] = useState<ReadingProgressEntry[]>([]);
   const [nextCursor, setNextCursor] = useState<string | null>(null);
@@ -108,6 +112,7 @@ export function ReadingHistoryDialog({
       if (before) params.set("before", before);
       const data = await api<ReadingHistoryPage>(`/api/reading-state?${params.toString()}`);
       if (requestIdRef.current !== id) return;
+      setOwner(data.account);
       setItems((prev) => (append ? [...prev, ...data.items] : data.items));
       setNextCursor(data.next);
       if (!before && bookSlug === "all") {
@@ -187,7 +192,35 @@ export function ReadingHistoryDialog({
     return () => dialog.removeEventListener("wheel", onWheel);
   }, []);
 
+  const dismissClear = () => {
+    setConfirming(false);
+    clearButton.current?.focus({ preventScroll: true });
+  };
+
+  async function clearHistory() {
+    if (!owner || clearing) return;
+    setClearing(true);
+    try {
+      await api("/api/reading-state", "POST", { action: "clear-old-history", account: owner });
+      setSelectedBook("all");
+      setItems([]);
+      setBookCounts([]);
+      setTotalCount(0);
+      setNextCursor(null);
+      if (bodyRef.current) bodyRef.current.scrollTop = 0;
+      await fetchPage("all", null, false);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "清理失败 / Cleanup failed");
+    } finally {
+      setClearing(false);
+      setConfirming(false);
+      requestAnimationFrame(() => clearButton.current?.focus({ preventScroll: true }));
+    }
+  }
+
   const handleSelectBook = (slug: string) => {
+    if (clearing) return;
+    setConfirming(false);
     if (slug === selectedBook) return;
     setSelectedBook(slug);
     setItems([]);
@@ -229,7 +262,8 @@ export function ReadingHistoryDialog({
       aria-labelledby="history-dialog-title"
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+        if (confirming) dismissClear();
+        else onClose();
       }}
       onClick={(event) => {
         if (event.target === dialogRef.current) onClose();
@@ -239,11 +273,24 @@ export function ReadingHistoryDialog({
         <h2 className="history-dialog__title" id="history-dialog-title">
           <UiText zh="全部阅读记录" en="All reading history" />
         </h2>
+        <div className="history-clear">
+          <button ref={clearButton} type="button" className="lm-pill-btn" aria-expanded={confirming}
+            aria-describedby="history-clear-tip" disabled={!owner || loading || loadingMore || clearing}
+            onClick={() => setConfirming(!confirming)}>
+            <UiText zh="清理" en="Clean up" />
+          </button>
+          <span id="history-clear-tip" role="tooltip"><UiText zh="清理一个月以前的阅读记录，保留进度" en="Hide history older than one month and keep reading progress" /></span>
+        </div>
         <button type="button" className="lm-pill-btn" onClick={onClose}>
           <UiText zh="关闭" en="Close" />
         </button>
       </div>
 
+      {confirming && <div className="history-confirm" role="group" {...uiLabel("确认清理", "Confirm cleanup")}>
+        <span><UiText zh="清理所有书籍一个月以前的记录？续读位置和进度会保留。" en="Clear history older than one month for all books? Your place and progress will be kept." /></span>
+        <button type="button" className="lm-pill-btn" disabled={clearing} onClick={dismissClear}><UiText zh="取消" en="Cancel" /></button>
+        <button type="button" className="lm-pill-btn" disabled={clearing} onClick={clearHistory}><UiText zh="确认清理" en="Confirm" /></button>
+      </div>}
       <div
         className="history-dialog__filters"
         role="group"

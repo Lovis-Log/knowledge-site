@@ -111,6 +111,40 @@ export const AnnotationTitle = memo(function AnnotationTitle({ item }: { item: P
   return [...parts, title.slice(at)];
 });
 
+export function computeListAlignment({
+  scrollTop,
+  bodyTop,
+  bodyClientHeight,
+  paddingBottom,
+  activeTop,
+  listBottom,
+  currentSpacer,
+  instant,
+}: {
+  scrollTop: number;
+  bodyTop: number;
+  bodyClientHeight: number;
+  paddingBottom: number;
+  activeTop: number;
+  listBottom: number;
+  currentSpacer: number;
+  instant: boolean;
+}) {
+  const targetTop = Math.max(0, Math.round(scrollTop + activeTop - bodyTop - 8));
+  const contentBottom = scrollTop + listBottom - bodyTop + paddingBottom;
+  const neededSpacer = targetTop > 0
+    ? Math.max(0, Math.ceil(targetTop + bodyClientHeight - contentBottom))
+    : 0;
+  // When smoothly scrolling up from a lower aligned row, keep enough spacer
+  // for the current scroll position so the browser doesn't clamp before smooth
+  // scrolling begins.
+  const minForCurrentScroll = !instant && scrollTop > targetTop
+    ? Math.max(0, Math.ceil(scrollTop + bodyClientHeight - contentBottom))
+    : 0;
+  const spacer = Math.max(neededSpacer, Math.min(currentSpacer, minForCurrentScroll));
+  return { targetTop, neededSpacer, spacer };
+}
+
 export function ReadingAnnotationPanel({
   mode, items, openIds, activeId, draft, notice, reveal, onSelect, onCollapseAll, onEdit, onDelete, onGoTo,
   onChange, onTitleChange, onSave, onCancel, onClose, onRetry, original, autosave, onAutosave, saving,
@@ -147,6 +181,7 @@ export function ReadingAnnotationPanel({
   const [previewing, setPreviewing] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
+  const spacerRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef<HTMLButtonElement>(null);
   const confirmRef = useRef<HTMLButtonElement>(null);
   const drag = useRef<Drag>(undefined);
@@ -244,39 +279,93 @@ export function ReadingAnnotationPanel({
       ? new Set([...previous, ...openIds]) : previous);
   }, [openIds]);
 
+  const hasActive = Boolean(activeId && items.some((item) => item.id === activeId));
   useLayoutEffect(() => {
     const body = bodyRef.current;
+    const spacer = spacerRef.current;
     const active = activeRef.current;
     if (!body) return;
-    if (isEdit) {
-      body.style.removeProperty("--tail-space");
-      return;
-    }
+    if (isEdit) return;
     const fresh = lastReveal.current !== reveal;
     lastReveal.current = reveal;
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+    const scrollToPos = (top: number, behavior: ScrollBehavior) => {
+      if (typeof body.scrollTo === "function") body.scrollTo({ top, behavior });
+      else body.scrollTop = top;
+    };
+    const spacerHeight = () => {
+      if (!spacer) return 0;
+      const measured = spacer.getBoundingClientRect().height;
+      return measured > 0 ? measured : parseFloat(spacer.style.height) || 0;
+    };
+
     if (!active) {
-      // Release the spacer with the closing row so the browser doesn't
-      // clamp scrollTop before the first frame of the transition.
-      body.style.removeProperty("--tail-space");
-      body.scrollTo({ top: fresh ? 0 : body.scrollTop, behavior: "instant" });
-      return;
+      const currentSpacer = spacerHeight();
+      const currentScrollTop = body.scrollTop;
+      scrollToPos(fresh ? 0 : currentScrollTop, "instant");
+      if (!spacer) return;
+      if (fresh || reducedMotion || currentSpacer <= 0.5) {
+        spacer.style.transition = "none";
+        spacer.style.height = "0px";
+        return;
+      }
+      // Lock the starting height, commit transition properties, then collapse to
+      // 0px in lockstep with .detailsReveal so scrollTop glides smoothly without
+      // a frame-0 clamp jump on the last row.
+      spacer.style.transition = "none";
+      spacer.style.height = `${currentSpacer}px`;
+      void spacer.offsetHeight;
+      spacer.style.transition = "height var(--dur-base) var(--fold-ease)";
+      void spacer.offsetHeight;
+      spacer.style.height = "0px";
+      const onEnd = (event: TransitionEvent) => {
+        if (event.propertyName === "height" && spacer.style.height === "0px") {
+          spacer.style.transition = "none";
+        }
+      };
+      spacer.addEventListener("transitionend", onEnd);
+      return () => spacer.removeEventListener("transitionend", onEnd);
     }
-    const list = active.closest("ul")!;
-    // Leave only the extra scroll room the last few rows need. As the
-    // details animate open, their content takes the place of this spacer.
-    function space() {
-      const tail = list.getBoundingClientRect().bottom - active!.getBoundingClientRect().top;
-      body!.style.setProperty("--tail-space", Math.max(0, Math.ceil(body!.clientHeight - tail)) + "px");
-    }
-    space();
-    const top = body.scrollTop + active.getBoundingClientRect().top - body.getBoundingClientRect().top - 8;
-    const instant = fresh || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    body.scrollTo({ top, behavior: instant ? "instant" : "smooth" });
-    const observer = new ResizeObserver(space);
+
+    const list = active.closest("ul");
+    if (!list) return;
+    const instant = fresh || reducedMotion;
+    const updateSpace = (allowScrollFloor: boolean) => {
+      if (!spacer) return 0;
+      const bodyRect = body.getBoundingClientRect();
+      const paddingBottom = parseFloat(getComputedStyle(body).paddingBottom) || 0;
+      const { targetTop, spacer: nextSpacer } = computeListAlignment({
+        scrollTop: body.scrollTop,
+        bodyTop: bodyRect.top,
+        bodyClientHeight: body.clientHeight,
+        paddingBottom,
+        activeTop: active.getBoundingClientRect().top,
+        listBottom: list.getBoundingClientRect().bottom,
+        currentSpacer: allowScrollFloor ? spacerHeight() : 0,
+        instant: instant || !allowScrollFloor,
+      });
+      const nextHeight = `${nextSpacer}px`;
+      if (spacer.style.transition !== "none") spacer.style.transition = "none";
+      if (spacer.style.height !== nextHeight) spacer.style.height = nextHeight;
+      return targetTop;
+    };
+
+    const top = updateSpace(true);
+    scrollToPos(top, instant ? "instant" : "smooth");
+    const onScroll = () => {
+      updateSpace(true);
+    };
+    const observer = new ResizeObserver(() => {
+      updateSpace(true);
+    });
     observer.observe(list);
     observer.observe(body);
-    return () => observer.disconnect();
-  }, [ready, isEdit, reveal, activeId]);
+    body.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      body.removeEventListener("scroll", onScroll);
+    };
+  }, [ready, isEdit, reveal, activeId, hasActive]);
 
   useEffect(() => {
     if (confirming) confirmRef.current?.focus({ preventScroll: true });
@@ -404,7 +493,7 @@ export function ReadingAnnotationPanel({
         {!isEdit && (
           <button type="button" className={[styles.close, styles.collapse].join(" ")}
             aria-disabled={!openIds.length} {...uiLabel("全部收起", "Collapse all")}
-            onClick={() => { if (openIds.length) onCollapseAll(); }}>
+            onClick={() => { if (openIds.length) { setConfirming(undefined); onCollapseAll(); } }}>
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="m7 5 5 5 5-5M7 19l5-5 5 5" />
@@ -421,7 +510,7 @@ export function ReadingAnnotationPanel({
             strokeWidth="1.8" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
       </header>
-      <div ref={bodyRef} className={styles.body} data-aligned={activeId || undefined}>
+      <div ref={bodyRef} className={styles.body} data-reading-annotation-body="" data-aligned={activeId || undefined}>
         {noticeCopy && (
           <div className={styles.notice} data-tone={notice}
             role={notice === "error" || notice === "conflict" ? "alert" : "status"}>
@@ -489,6 +578,7 @@ export function ReadingAnnotationPanel({
         ) : !noticeCopy && (
           <p className={styles.empty}><UiText zh="还没有批注。选中正文即可添加。" en="No annotations yet. Select text in the article to add one." /></p>
         ))}
+        {!isEdit && <div ref={spacerRef} className={styles.tailSpacer} aria-hidden="true" />}
         {isEdit && (
           <>
             <details className={styles.excerptBlock} open={!mobile}>

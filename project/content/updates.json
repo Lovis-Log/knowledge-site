@@ -1,5 +1,28 @@
 [
   {
+    "date": "2026-12-26",
+    "version": "1.20.0",
+    "features": [
+      {
+        "zh": "手机阅读新增吸顶工具栏，可搜索整本书的章节和本文小节，从底部打开目录或批注。改进续读、回顶、字号切换和解答配图加载。",
+        "en": "Search chapters and sections from the new mobile reading bar. Contents and annotations open from the bottom. Resuming, returning to the top, resizing text and viewing illustrated solutions are smoother."
+      },
+      {
+        "zh": "修复部分证明漏折叠、公式批注重复画线，以及批注工具栏和列表跳动的问题。",
+        "en": "Fixed proofs that stayed visible, duplicate annotation lines around equations and jumps in the annotation toolbar and list."
+      },
+      {
+        "zh": "手机书架横滑更轻松，知识图谱轻点一次查看关联，再点打开目录。阅读记录可清理一个月以前的条目，保留续读和进度。",
+        "en": "Swipe freely through books on mobile. Tap a graph node to see connections, then tap again for contents. Clear history older than one month without losing reading progress."
+      },
+      {
+        "zh": "首页更新了立体书封。「我的收藏」支持一键收起，「投稿与反馈」提供更大的输入框，过往投稿默认收起。",
+        "en": "The homepage now shows 3D books. Collapse all favorites in one tap. Submissions & feedback has a larger writing area and keeps past submissions folded."
+      }
+    ],
+    "content": []
+  },
+  {
     "date": "2026-12-25",
     "version": "1.19.0",
     "features": [

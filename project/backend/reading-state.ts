@@ -85,6 +85,26 @@ export async function getReadingState(
   };
 }
 
+// The history dialog has its own visibility boundary. Progress, resume
+// positions and the last chapter of each book remain intact.
+const visibleHistory = "last_read_at >= COALESCE((SELECT visible_from FROM reading_history_cutoffs WHERE user_id=reading_progress.user_id), 0)";
+
+export function previousMonth(now: number) {
+  const shanghai = 8 * 60 * 60 * 1000;
+  const date = new Date(now + shanghai);
+  const day = date.getUTCDate();
+  date.setUTCDate(0);
+  date.setUTCDate(Math.min(day, date.getUTCDate()));
+  return date.getTime() - shanghai;
+}
+
+export async function clearOldHistory(db: D1DatabaseSession, account: string, now = Date.now()) {
+  await db.prepare(`
+    INSERT INTO reading_history_cutoffs(user_id,visible_from) VALUES(?,?)
+    ON CONFLICT(user_id) DO UPDATE SET visible_from=MAX(visible_from,excluded.visible_from)
+  `).bind(account, previousMonth(now)).run();
+}
+
 export async function getReadingHistory(
   db: D1DatabaseSession,
   account: string,
@@ -116,7 +136,7 @@ export async function getReadingHistory(
   if (typeof availableChapters !== "string") {
     // Fast Worker path: one tiny indexed scan without 15KB JSON parameter or
     // second GROUP BY query on D1.
-    const where = ["user_id=?"];
+    const where = ["user_id=?", visibleHistory];
     const parameters: (string | number)[] = [account];
     if (options.book) {
       where.push("book=?");
@@ -161,7 +181,7 @@ export async function getReadingHistory(
     return { account, items, next };
   }
 
-  const where = ["user_id=?", "book||'/'||chapter IN (SELECT value FROM json_each(?))"];
+  const where = ["user_id=?", visibleHistory, "book||'/'||chapter IN (SELECT value FROM json_each(?))"];
   const parameters: (string | number)[] = [account, availableChapters];
   if (options.book) {
     where.push("book=?");
@@ -188,7 +208,7 @@ export async function getReadingHistory(
   if (!before && !options.book) {
     const counts = (await db.prepare(`
       SELECT book, COUNT(*) AS count, MAX(last_read_at) AS latestAt FROM reading_progress
-      WHERE user_id=? AND book||'/'||chapter IN (SELECT value FROM json_each(?))
+      WHERE user_id=? AND ${visibleHistory} AND book||'/'||chapter IN (SELECT value FROM json_each(?))
       GROUP BY book ORDER BY latestAt DESC, book ASC
     `).bind(account, availableChapters).all<ReadingHistoryBookCount>()).results;
     const books = counts.map((entry) => ({

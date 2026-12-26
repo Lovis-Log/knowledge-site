@@ -201,6 +201,52 @@ function isKeyBlockquote(bq: HtmlElement): boolean {
   return Boolean(meta.cardKind) || meta.emphasis === "key" || meta.emphasis === "proof";
 }
 
+const INLINE_PROOF_CONTINUATION_BOLD =
+  /^(?:\$?\s*(?:[\(（]\s*(?:\d+|[ivxIVX]+)\s*[\)）]\s*)?(?:\\Rightarrow|\\Leftarrow|\\Leftrightarrow|\\to|⇒|⇐|⇔|→)(?:\s*[\(（]\s*(?:\d+|[ivxIVX]+)\s*[\)）])*\s*\$?|充分性|必要性|反过来|另一方向|情形|情况|第[一二三四五六七八九十\d]+步|步骤|归纳奠基|归纳假设|归纳步骤|基础步骤|边界情形|讨论)(?:$|\s*[：:.。]|\s*[（(])/;
+
+function isSupplementalNoteBlockquote(bq: HtmlElement): boolean {
+  const { label } = blockquoteLeadLabel(bq);
+  return /^补充说明(?:$|\s*[：:]|\s*[（(])/.test(label);
+}
+
+/**
+ * Allows an inline `> **补充说明**` blockquote to stay inside an open proof/derivation
+ * fold when the very next meaningful block explicitly continues the same proof
+ * (e.g. `**$(4)\Rightarrow(5)$**` or `**充分性**`). Trailing notes stay outside.
+ */
+function hasExplicitProofContinuationAfterNote(
+  nodes: RootContent[],
+  startIndex: number,
+  currentMeta: CampusFoldMeta,
+): boolean {
+  if (currentMeta.kind !== "proof") return false;
+  let k = startIndex;
+  while (k < nodes.length) {
+    const n = nodes[k];
+    if (isWhitespaceText(n)) {
+      k += 1;
+      continue;
+    }
+    if (!isElement(n)) return false;
+    if (n.tagName === "blockquote" && isSupplementalNoteBlockquote(n)) {
+      k += 1;
+      continue;
+    }
+    if (n.tagName !== "p") return false;
+    const info = leadingStrongInfo(n);
+    if (!info) return false;
+    if (
+      campusCardStarter(info.label) ||
+      HARD_STOP_BOLD.test(info.label) ||
+      campusProseFold(info.label)
+    ) {
+      return false;
+    }
+    return INLINE_PROOF_CONTINUATION_BOLD.test(info.label);
+  }
+  return false;
+}
+
 function isExampleCardBoundaryBold(label: string, hasRest: boolean): boolean {
   if (campusCardStarter(label)) return true;
   if (HARD_STOP_BOLD.test(label)) return true;
@@ -458,7 +504,17 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
           const nextDepth = headingDepth(next);
           if (nextDepth !== undefined && nextDepth <= depth) break;
           if (next.tagName === "hr") break;
-          if (next.tagName === "blockquote") break;
+          if (next.tagName === "blockquote") {
+            if (
+              isSupplementalNoteBlockquote(next) &&
+              hasExplicitProofContinuationAfterNote(nodes, j + 1, hMeta)
+            ) {
+              group.push(next);
+              j += 1;
+              continue;
+            }
+            break;
+          }
           if (isInteractivePre(next)) break;
           if (next.tagName === "p" && isStandaloneTopicBold(next)) break;
         }
@@ -486,7 +542,16 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
       const strongInfo = leadingStrongInfo(node);
       const strongStart = leadingStrongFold(node);
       const plainStart = strongStart ? undefined : leadingPlainFold(node);
-      const start = strongStart ?? plainStart;
+      // Keep the original order (including annotation offsets) when a
+      // supplemental proof interrupts a chain of numbered implications.
+      let continuation: FoldStart | undefined;
+      if (!strongStart && !plainStart && strongInfo && INLINE_PROOF_CONTINUATION_BOLD.test(strongInfo.label)) {
+        const previous = out.findLast(n => !isWhitespaceText(n));
+        if (previous && isElement(previous) && previous.properties?.["data-fold-label"] === "补充证明") {
+          continuation = { label: strongInfo.label, meta: { kind: "proof", zh: "证明（续）", en: "Proof (continued)" } };
+        }
+      }
+      const start = strongStart ?? plainStart ?? continuation;
 
       if (start) {
         let meta: CampusFoldMeta = { ...start.meta };
@@ -517,6 +582,14 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
             if (startedWithAnswer && !absorbedAnswerNote && /^补充说明(?:$|\s*[：:]|\s*[（(])/.test(label)) {
               meta = { zh: "答案与解析", en: "Answer & analysis", kind: "solution" };
               absorbedAnswerNote = true;
+              group.push(next);
+              j += 1;
+              continue;
+            }
+            if (
+              isSupplementalNoteBlockquote(next) &&
+              hasExplicitProofContinuationAfterNote(nodes, j + 1, meta)
+            ) {
               group.push(next);
               j += 1;
               continue;
@@ -590,7 +663,7 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
           j -= 1;
         }
 
-        const isSoloOpener = Boolean(strongInfo && !strongInfo.hasRest);
+        const isSoloOpener = !continuation && Boolean(strongInfo && !strongInfo.hasRest);
         // Never wrap an empty solo cue that has no body after it (except standalone `**答案：D**`).
         if (isSoloOpener && group.length === 1 && !startedWithAnswer) {
           out.push(node);

@@ -199,17 +199,11 @@
   overflow-anchor: none;
   scrollbar-gutter: stable;
 }
-.panel[data-mode="list"] .body::after {
-  content: "";
+.tailSpacer {
   display: block;
   flex: none;
-  height: var(--tail-space, 0);
-  transition-property: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .panel[data-mode="list"] .body:not([data-aligned])::after {
-    transition: height var(--dur-base) var(--fold-ease);
-  }
+  height: 0;
+  pointer-events: none;
 }
 
 .sheet:not(:has(.actions)):not([data-keyboard]) .body {
@@ -886,9 +880,8 @@
 
 .formatBar {
   position: absolute;
-  z-index: 4;
+  z-index: 15;
   display: flex;
-  transform: translateX(-50%);
   padding: 3px;
   gap: 2px;
   border: 1px solid var(--line-strong);

@@ -1,7 +1,7 @@
 "use client";
 
 import { ReaderLink as Link } from "@/components/navigation-feedback";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import { bookTitle } from "@/lib/book-titles";
 import { FAVORITE_CARD_KIND_LABELS, type FavoriteCardItem } from "@/lib/favorite-cards";
@@ -154,7 +154,18 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
   const [failed, setFailed] = useState<FailedAction | null>(null);
   const [busy, setBusy] = useState("");
   const [attempt, retry] = useState(0);
+  const [collapseSignal, setCollapseSignal] = useState(0);
+  const [openKeys, setOpenKeys] = useState<Set<string>>(() => new Set());
   const writing = useRef(false);
+  const reportOpen = useCallback((key: string, open: boolean) => {
+    setOpenKeys((prev) => {
+      if (open ? prev.has(key) : !prev.has(key)) return prev;
+      const next = new Set(prev);
+      if (open) next.add(key);
+      else next.delete(key);
+      return next;
+    });
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -324,6 +335,7 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
   }
 
   const groups = groupLibrary(shelves, visibleEntries);
+  const hasOpen = openKeys.size > 0;
   const starFavorite = (item: Favorite) => (
     <Star
       saved
@@ -395,6 +407,20 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                 <small>{count}</small>
               </button>
             ))}
+            <div className={styles.favoriteTools}>
+              <button
+                type="button"
+                className={styles.collapseAll}
+                data-flat-control=""
+                aria-disabled={!hasOpen}
+                {...uiLabel("全部收起", "Collapse all")}
+                onClick={() => { if (hasOpen) setCollapseSignal((value) => value + 1); }}
+              >
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m7 5 5 5 5-5M7 19l5-5 5 5" />
+                </svg>
+              </button>
+            </div>
           </div>
 
           {filter === "cards" && cardBooks.length > 0 && (
@@ -438,7 +464,14 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
             {groups.map(({ slug, label, books }, groupIndex) => {
               const groupCount = [...books.values()].reduce((sum, entry) => sum + entry.items.length, 0);
               return (
-              <LibraryGroup key={slug} label={label} count={groupCount} defaultOpen={true}>
+              <LibraryGroup
+                key={slug}
+                label={label}
+                count={groupCount}
+                defaultOpen={true}
+                collapseSignal={collapseSignal}
+                onOpenChange={(open) => reportOpen(`${filter}:${bookFilter}:${slug}`, open)}
+              >
                 {[...books].map(([key, { book, items: entries }], bookIndex) => {
                   const favorites = entries.filter(
                     (entry): entry is Extract<LibraryEntry, { kind: "favorite" }> => entry.kind === "favorite",

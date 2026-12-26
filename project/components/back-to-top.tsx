@@ -29,12 +29,7 @@ export function BackToTop() {
   }, []);
 
   const handleClick = useCallback(() => {
-    if (document.querySelector(".reading-main")) {
-      smartScroll(() => 0);
-      return;
-    }
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    smartScroll(() => 0, { toTop: true });
   }, []);
 
   return (

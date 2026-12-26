@@ -240,6 +240,15 @@ html[data-bulk-folding="1"] [data-reading-preset="campus-notes"] .prose .fold-ch
   contain: style;
 }
 
+/* Even a visible card can contain thousands of clipped KaTeX nodes.
+   Let the browser skip them until expansion or a find-in-page match. */
+@media screen {
+  .fold-proof[data-open="false"] > .fold-proof-body > .fold-proof-clip > .fold-proof-inner {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 0px;
+  }
+}
+
 [data-reading-preset="campus-notes"] .prose .fold-proof-inner {
   position: relative;
   padding: 2px 16px 14px;
@@ -396,3 +405,11 @@ html[data-toc="closed"] .chapter-fold-mobile {
     display: none;
   }
 }
+
+html[data-bulk-folding] .fold-proof-btn { transition: none !important; }
+[data-reading-preset="campus-notes"] .prose .fold-chev {
+  width: 1em;
+  text-align: center;
+  line-height: 1;
+}
+[data-reading-preset="campus-notes"] .prose .fold-proof-label { white-space: nowrap; }

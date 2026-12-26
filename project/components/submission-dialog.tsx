@@ -76,13 +76,13 @@ export function SubmissionDialog({ account, verified, ready, lookupError, onRetr
         onPointerEnter={() => void loadSubmissions()}
         onFocus={() => void loadSubmissions()}
         onClick={show}
-        {...uiLabel("投稿", "Submit")}
+        {...uiLabel("投稿与反馈", "Submissions & feedback")}
       >
         <svg className="site-nav__icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
           <rect x="3" y="5" width="18" height="14" rx="2" />
           <path d="m3 6 9 7 9-7" />
         </svg>
-        <span className="site-nav__tip" aria-hidden="true"><UiText zh="投稿" en="Submit" /></span>
+        <span className="site-nav__tip" aria-hidden="true"><UiText zh="投稿与反馈" en="Submissions & feedback" /></span>
       </button>
       {mounted ? createPortal(
       <dialog
