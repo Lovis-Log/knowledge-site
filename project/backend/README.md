@@ -67,8 +67,8 @@ CPU 优化：重复用户名注册会在执行 scrypt 前返回，最终仍依�
 | 路由 | 访问条件 |
 | --- | --- |
 | `/`、`/login/`、`/register/`、`/reset-password/` | 公开；重置必须另持有效凭据 |
-| `/library/`、`/categories/*`、`/books/*`、`/about/`、`/guestbook/`、`/favorites/`、`/annotations/` | 已通过账号 |
-| `/admin/users/`、`/admin/invites/` | 已通过管理员 |
+| `/library/`、`/categories/*`、`/books/*`、`/about/`、`/guestbook/`、`/favorites/`、`/annotations/`、`/settings/` | 已通过账号 |
+| `/admin/users/`、`/admin/invites/`、`/admin/submissions/`、`/admin/donations/` | 已通过管理员 |
 
 旧 `/account/` 跳转到 `/library/`。原有书籍和章节 URL 保留；书库、分类、书页和章节在构建时预生成。Worker 校验会话和审核状态后直接返回 HTML 或导航数据。受保护页面、内容接口及附件响应不允许共享缓存。公开目录仅含通用框架代码、品牌、字体、首页装饰和收款码。
 
@@ -169,4 +169,4 @@ npx wrangler d1 execute DB --local --file scripts/maintenance.sql
 
 ## 搜索、投稿与更新公告
 
-元数据搜索在浏览器内执行；留言板的投稿仅本人及管理员可见。账号设置中改密码和永久注销由环境开关控制，仅当目标环境显式配置 `ACCOUNT_CHANGE_PASSWORD_ENABLED=1` 或 `ACCOUNT_DELETE_ENABLED=1` 时分别开启，需通过预览平台 CPU 测量才可启用。内容公告工具、隐私规则、迁移与免费额度验收见 [轻量功能说明](../docs/lightweight-features.md)。
+元数据搜索在浏览器内执行；留言板的投稿仅本人及管理员可见。账号设置中改密码和永久注销由环境开关控制（`ACCOUNT_CHANGE_PASSWORD_ENABLED=1` / `ACCOUNT_DELETE_ENABLED=1`），现已在预览和生产环境启用；新环境启用或调整口令算法时仍须先通过预览平台 CPU 测量。内容公告工具、隐私规则、迁移与免费额度验收见 [轻量功能说明](../docs/lightweight-features.md)。

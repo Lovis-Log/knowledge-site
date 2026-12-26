@@ -73,9 +73,9 @@ npm run content:import -- --remote --env=preview --stage
 npm run deploy:preview
 ```
 
-`content:import` 默认仍会导入后激活，适用于本地初始化；`--stage` 只导入。预览 Worker 读取构建绑定的内容，不依赖全局指针。预览验收通过后，再提交并执行正式发布命令。
+`content:import` 默认仍会导入后激活，适用于本地初始化；`--stage` 只导入。`deploy:preview` 默认跟随当前 Git 分支部署到 `lovismind-preview`（如需指定特定预览分支，可追加 `-- --branch <分支名>`）。预览 Worker 读取构建绑定的内容，不依赖全局指针。预览验收通过后，再提交并执行正式发布命令。
 
-邮箱认证预览先对 `lovismind-auth-preview` 应用 D1 迁移，按[邮箱认证说明](backend/README.md#邮箱认证)给 `lovismind-preview` 的 Preview 环境配置 Secrets，再部署到独立分支 `codex/email-auth`。验收覆盖匿名访问书库和内容接口、邮箱注册、密码登录、找回密码、旧账号绑定及管理员登录。预览和生产已分别启用 `AUTH_MODE=email`。新环境首次启用时，单独准备对应的迁移和凭证。日常发布沿用现有配置。
+邮箱认证预览先对 `lovismind-auth-preview` 应用 D1 迁移，按[邮箱认证说明](backend/README.md#邮箱认证)给 `lovismind-preview` 的 Preview 环境配置 Secrets，再通过 `npm run deploy:preview -- --branch <预览分支>`（如 `codex/email-auth`）或直接切到目标预览分支后执行 `npm run deploy:preview` 部署。验收覆盖匿名访问书库和内容接口、邮箱注册、密码登录、找回密码、旧账号绑定及管理员登录。预览和生产已分别启用 `AUTH_MODE=email`。新环境首次启用时，单独准备对应的迁移和凭证。日常发布沿用现有配置。
 
 ## 版本、记录与恢复
 
