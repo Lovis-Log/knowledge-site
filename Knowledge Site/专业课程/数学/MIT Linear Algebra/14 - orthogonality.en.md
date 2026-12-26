@@ -2,7 +2,7 @@
 slug: "14-orthogonality"
 title: "Orthogonal Vectors and Subspaces"
 summary: "A zero dot product is the test for orthogonality; row space is perpendicular to null space and column space to left null space, each pair an orthogonal complement. This leads directly to the least-squares equation AᵀA x̂ = Aᵀb."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -27,35 +27,36 @@ $$
 
 That is the only test needed in this chapter. The zero vector is orthogonal to everything, since every dot product with it is zero.
 
-### Why a zero dot product means perpendicular
+> **Derivation**: Why a zero dot product means perpendicular
+>
+> Let the legs of a right triangle be $\mathbf{x}$ and $\mathbf{y}$, with hypotenuse $\mathbf{x}+\mathbf{y}$. Pythagoras says
+>
+> $$
+> \|\mathbf{x}\|^2+\|\mathbf{y}\|^2=\|\mathbf{x}+\mathbf{y}\|^2.
+> $$
+>
+> Expand the right side:
+>
+> $$
+> \|\mathbf{x}+\mathbf{y}\|^2
+> =(\mathbf{x}+\mathbf{y})^\top(\mathbf{x}+\mathbf{y})
+> =\mathbf{x}^\top\mathbf{x}+\mathbf{x}^\top\mathbf{y}+\mathbf{y}^\top\mathbf{x}+\mathbf{y}^\top\mathbf{y}.
+> $$
+>
+> For real vectors $\mathbf{x}^\top\mathbf{y}=\mathbf{y}^\top\mathbf{x}$, so
+>
+> $$
+> \|\mathbf{x}+\mathbf{y}\|^2=\|\mathbf{x}\|^2+2\mathbf{x}^\top\mathbf{y}+\|\mathbf{y}\|^2.
+> $$
+>
+> The Pythagorean identity holds exactly when
+>
+> $$
+> 2\mathbf{x}^\top\mathbf{y}=0.
+> $$
+>
+> **Pythagoras and the dot-product test are the same statement in two forms.**
 
-Let the legs of a right triangle be $\mathbf{x}$ and $\mathbf{y}$, with hypotenuse $\mathbf{x}+\mathbf{y}$. Pythagoras says
-
-$$
-\|\mathbf{x}\|^2+\|\mathbf{y}\|^2=\|\mathbf{x}+\mathbf{y}\|^2.
-$$
-
-Expand the right side:
-
-$$
-\|\mathbf{x}+\mathbf{y}\|^2
-=(\mathbf{x}+\mathbf{y})^\top(\mathbf{x}+\mathbf{y})
-=\mathbf{x}^\top\mathbf{x}+\mathbf{x}^\top\mathbf{y}+\mathbf{y}^\top\mathbf{x}+\mathbf{y}^\top\mathbf{y}.
-$$
-
-For real vectors $\mathbf{x}^\top\mathbf{y}=\mathbf{y}^\top\mathbf{x}$, so
-
-$$
-\|\mathbf{x}+\mathbf{y}\|^2=\|\mathbf{x}\|^2+2\mathbf{x}^\top\mathbf{y}+\|\mathbf{y}\|^2.
-$$
-
-The Pythagorean identity holds exactly when
-
-$$
-2\mathbf{x}^\top\mathbf{y}=0.
-$$
-
-**Pythagoras and the dot-product test are the same statement in two forms.**
 
 ### A numerical example
 
@@ -84,19 +85,13 @@ and $14+5=19$, confirming Pythagoras.
 | Time | Topic |
 | --- | --- |
 | 0:11 | Orthogonal vectors and the dot product |
-| 3:42 | Right angles and a zero inner product |
 | 5:33 | Pythagoras |
-| 7:19 | Length squared as $\mathbf{x}^{T}\mathbf{x}$ |
 | 10:55 | The zero vector is orthogonal to everything |
 | 16:30 | Orthogonal subspaces: every pair of vectors |
-| 23:31 | Orthogonal complements |
 | 25:34 | Row space and null space are orthogonal complements |
-| 27:15 | Their dimensions add to $n$ |
 | 30:46 | Normal vectors and planes |
-| 34:16 | Least squares: the main problem of the chapter |
 | 36:00 | The satellite example |
 | 44:26 | When the system is solvable |
-| 46:09 | Is $A^{T}A$ always invertible |
 | 48:01 | $A^{T}A$ is invertible when the columns are independent |
 
 ## Orthogonal subspaces
@@ -265,76 +260,82 @@ the rank is 1 and $A^\top A$ is singular. The columns are dependent and the norm
 
 ## Takeaways
 
+> **Key takeaway**: Row space and nullspace are orthogonal complements, as are column space and left nullspace; when no solution exists, solve $A^{\top}A\hat{\mathbf{x}}=A^{\top}\mathbf{b}$.
+
+> **Theorem**: Orthogonal-complement theorem: $N(A)=C(A^{\top})^{\perp}$ and $N(A^{\top})=C(A)^{\perp}$, with complementary dimensions summing to $n$ and $m$.
+
 - Vectors are orthogonal iff their dot product is zero; Pythagoras and the dot-product test are equivalent.
 - Subspace orthogonality requires every pair of vectors to be orthogonal, which is stronger than a zero intersection.
 - Row space $\perp$ null space and column space $\perp$ left null space, each pair an orthogonal complement.
 - When no solution exists, solve $A^\top A\hat{\mathbf{x}}=A^\top\mathbf{b}$.
 - $A^\top A$ is symmetric, has the same null space and rank as $A$, and is invertible when the columns of $A$ are independent.
 
+> **Pitfall**: Equating "zero intersection" with orthogonality: orthogonality requires every pair of vectors to have zero dot product, which is much stronger than meeting only at the origin.
+
 ## Check your understanding
 
 **1. Why is the zero vector orthogonal to everything, and how does that relate to every subspace containing zero?**
 
-Reference answer: For any $\mathbf{y}$, $\mathbf{0}^\top\mathbf{y}=0$, so the dot product always vanishes and the zero vector is orthogonal to every vector.
-
-Every subspace contains zero, so zero is orthogonal to every vector in every subspace. That does **not** make arbitrary subspaces orthogonal: subspace orthogonality requires every vector of $S$ to be orthogonal to every vector of $T$, and if $S\cap T$ contains a nonzero $\mathbf{v}$ then $\mathbf{v}^\top\mathbf{v}=\|\mathbf{v}\|^2>0$, so orthogonality fails at once. "The intersection is only zero" is therefore necessary for orthogonal subspaces — exactly because zero is orthogonal to everything — but not sufficient: two planes through the origin in three dimensions meet in a line and are not orthogonal.
+> **Reference answer**: For any $\mathbf{y}$, $\mathbf{0}^\top\mathbf{y}=0$, so the dot product always vanishes and the zero vector is orthogonal to every vector.
+>
+> Every subspace contains zero, so zero is orthogonal to every vector in every subspace. That does **not** make arbitrary subspaces orthogonal: subspace orthogonality requires every vector of $S$ to be orthogonal to every vector of $T$, and if $S\cap T$ contains a nonzero $\mathbf{v}$ then $\mathbf{v}^\top\mathbf{v}=\|\mathbf{v}\|^2>0$, so orthogonality fails at once. "The intersection is only zero" is therefore necessary for orthogonal subspaces — exactly because zero is orthogonal to everything — but not sufficient: two planes through the origin in three dimensions meet in a line and are not orthogonal.
 
 **2. If two planes through the origin share a nonzero line, why can they not be orthogonal?**
 
-Reference answer: Let the shared direction be $\mathbf{v}\ne\mathbf{0}$. Then $\mathbf{v}$ lies in both planes, so take $\mathbf{v}$ from $S$ and $\mathbf{v}$ from $T$; their dot product is
-$$
-\mathbf{v}^\top\mathbf{v}=\|\mathbf{v}\|^2>0 .
-$$
-Subspace orthogonality demands that **every** vector of $S$ be orthogonal to **every** vector of $T$, and here is a pair that is not. In short, a nonzero vector can never be orthogonal to itself.
+> **Reference answer**: Let the shared direction be $\mathbf{v}\ne\mathbf{0}$. Then $\mathbf{v}$ lies in both planes, so take $\mathbf{v}$ from $S$ and $\mathbf{v}$ from $T$; their dot product is
+> $$
+> \mathbf{v}^\top\mathbf{v}=\|\mathbf{v}\|^2>0 .
+> $$
+> Subspace orthogonality demands that **every** vector of $S$ be orthogonal to **every** vector of $T$, and here is a pair that is not. In short, a nonzero vector can never be orthogonal to itself.
 
 **3. Prove from $A\mathbf{x}=\mathbf{0}$ that the null space is orthogonal to the row space, including combinations of rows.**
 
-Reference answer: Let $\mathbf{x}\in N(A)$, so $A\mathbf{x}=\mathbf{0}$. Writing $A$ by rows, each component of the product is a dot product of a row with $\mathbf{x}$:
-$$
-A\mathbf{x}=
-\begin{bmatrix}
-\text{row}_1\cdot\mathbf{x}\\
-\vdots\\
-\text{row}_m\cdot\mathbf{x}
-\end{bmatrix}
-=\mathbf{0},
-$$
-so every row is orthogonal to $\mathbf{x}$.
-
-Any vector of the row space is $\sum_i c_i\,\text{row}_i$, and bilinearity of the dot product gives
-$$
-\left(\sum_i c_i\,\text{row}_i\right)\cdot\mathbf{x}
-=\sum_i c_i(\text{row}_i\cdot\mathbf{x})=\sum_i c_i\cdot 0=0 .
-$$
-So every row-space vector is orthogonal to $\mathbf{x}$; since $\mathbf{x}$ was arbitrary in $N(A)$, we get $C(A^\top)\perp N(A)$.
+> **Reference answer**: Let $\mathbf{x}\in N(A)$, so $A\mathbf{x}=\mathbf{0}$. Writing $A$ by rows, each component of the product is a dot product of a row with $\mathbf{x}$:
+> $$
+> A\mathbf{x}=
+> \begin{bmatrix}
+> \text{row}_1\cdot\mathbf{x}\\
+> \vdots\\
+> \text{row}_m\cdot\mathbf{x}
+> \end{bmatrix}
+> =\mathbf{0},
+> $$
+> so every row is orthogonal to $\mathbf{x}$.
+>
+> Any vector of the row space is $\sum_i c_i\,\text{row}_i$, and bilinearity of the dot product gives
+> $$
+> \left(\sum_i c_i\,\text{row}_i\right)\cdot\mathbf{x}
+> =\sum_i c_i(\text{row}_i\cdot\mathbf{x})=\sum_i c_i\cdot 0=0 .
+> $$
+> So every row-space vector is orthogonal to $\mathbf{x}$; since $\mathbf{x}$ was arbitrary in $N(A)$, we get $C(A^\top)\perp N(A)$.
 
 **4. Why do $A^\top A$ and $A$ have the same null space? Write the crucial step.**
 
-Reference answer: Two directions.
-
-If $A\mathbf{x}=\mathbf{0}$, then $A^\top A\mathbf{x}=A^\top\mathbf{0}=\mathbf{0}$, so $N(A)\subseteq N(A^\top A)$.
-
-Conversely, if $A^\top A\mathbf{x}=\mathbf{0}$, multiply on the left by $\mathbf{x}^\top$:
-$$
-0=\mathbf{x}^\top A^\top A\mathbf{x}=(A\mathbf{x})^\top(A\mathbf{x})=\|A\mathbf{x}\|^2 .
-$$
-The crucial step: **a squared norm is zero only when the vector itself is zero**, so $A\mathbf{x}=\mathbf{0}$ and $N(A^\top A)\subseteq N(A)$.
-
-Hence $N(A^\top A)=N(A)$, with equal dimensions and equal ranks. Therefore $A^\top A$ is invertible exactly when $N(A)=\{\mathbf{0}\}$, i.e. when the columns of $A$ are independent.
+> **Reference answer**: Two directions.
+>
+> If $A\mathbf{x}=\mathbf{0}$, then $A^\top A\mathbf{x}=A^\top\mathbf{0}=\mathbf{0}$, so $N(A)\subseteq N(A^\top A)$.
+>
+> Conversely, if $A^\top A\mathbf{x}=\mathbf{0}$, multiply on the left by $\mathbf{x}^\top$:
+> $$
+> 0=\mathbf{x}^\top A^\top A\mathbf{x}=(A\mathbf{x})^\top(A\mathbf{x})=\|A\mathbf{x}\|^2 .
+> $$
+> The crucial step: **a squared norm is zero only when the vector itself is zero**, so $A\mathbf{x}=\mathbf{0}$ and $N(A^\top A)\subseteq N(A)$.
+>
+> Hence $N(A^\top A)=N(A)$, with equal dimensions and equal ranks. Therefore $A^\top A$ is invertible exactly when $N(A)=\{\mathbf{0}\}$, i.e. when the columns of $A$ are independent.
 
 **5. If a $5\times2$ matrix has dependent columns, what is the rank of $A^\top A$, and how many least-squares solutions are there?**
 
-Reference answer: With $A$ of size $5\times2$ and dependent columns, $\operatorname{rank}(A)\le1$. If $A\ne0$ then $\operatorname{rank}(A)=1$, and since $\operatorname{rank}(A^\top A)=\operatorname{rank}(A)$,
-$$
-\operatorname{rank}(A^\top A)=1 .
-$$
-So the $2\times2$ matrix $A^\top A$ is singular, and $N(A^\top A)=N(A)$ has dimension $2-1=1$.
-
-The normal equations $A^\top A\hat{\mathbf{x}}=A^\top\mathbf{b}$ are **always consistent** ($A^\top\mathbf{b}$ lies in the column space of $A^\top A$), but here the solution is not unique:
-$$
-\hat{\mathbf{x}}=\hat{\mathbf{x}}_p+c\,\mathbf{v},
-$$
-where $\mathbf{v}$ spans $N(A)$ and $c$ is arbitrary — infinitely many least-squares solutions. (If $A=0$, the rank is 0 and every $\hat{\mathbf{x}}$ is a solution.)
+> **Reference answer**: With $A$ of size $5\times2$ and dependent columns, $\operatorname{rank}(A)\le1$. If $A\ne0$ then $\operatorname{rank}(A)=1$, and since $\operatorname{rank}(A^\top A)=\operatorname{rank}(A)$,
+> $$
+> \operatorname{rank}(A^\top A)=1 .
+> $$
+> So the $2\times2$ matrix $A^\top A$ is singular, and $N(A^\top A)=N(A)$ has dimension $2-1=1$.
+>
+> The normal equations $A^\top A\hat{\mathbf{x}}=A^\top\mathbf{b}$ are **always consistent** ($A^\top\mathbf{b}$ lies in the column space of $A^\top A$), but here the solution is not unique:
+> $$
+> \hat{\mathbf{x}}=\hat{\mathbf{x}}_p+c\,\mathbf{v},
+> $$
+> where $\mathbf{v}$ spans $N(A)$ and $c$ is arbitrary — infinitely many least-squares solutions. (If $A=0$, the rank is 0 and every $\hat{\mathbf{x}}$ is a solution.)
 
 ## How this connects to the course
 

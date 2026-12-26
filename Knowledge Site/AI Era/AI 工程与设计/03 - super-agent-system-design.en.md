@@ -2,7 +2,7 @@
 slug: "03-super-agent-system-design"
 title: "Super-agent design: continuous interaction, concurrent work and persistence"
 summary: "Understanding routing, event subscriptions, context recall, asynchronous interaction and the limits of the preliminary evidence."
-updatedAt: "2026-11-02"
+updatedAt: 2026-12-26
 content_type: "reference"
 categories: [ai-era]
 tags: ["ai-agents", "agent-architecture", "context-management", "event-driven"]
@@ -25,12 +25,16 @@ One session receiving every event preserves shared context but interleaves unrel
 
 The proposal separates responsibilities:
 
-| Layer | Responsibility | Context | Constraint |
-| --- | --- | --- | --- |
-| Router | Human interaction, task dispatch, cross-task coordination and unified replies | Global decisions, summaries and references | Does not execute tasks; may have no Bash tool |
-| Worker | Execute an individual task and report progress | Isolated task context | Does not address external human channels directly |
+> **Architecture comparison: Router versus Worker responsibilities**
+>
+> | Layer | Responsibility | Context | Constraint |
+> | --- | --- | --- | --- |
+> | Router | Human interaction, task dispatch, cross-task coordination and unified replies | Global decisions, summaries and references | Does not execute tasks; may have no Bash tool |
+> | Worker | Execute an individual task and report progress | Isolated task context | Does not address external human channels directly |
 
 A Router need not perform the detailed planning of a conventional team lead. A Worker may itself contain an agent team, transparently to the layer above. The authors suggest lighter models may suffice for routing while capable models matter most for execution; this is an experience-based observation, not a universal selection rule.
+
+> **Key trade-off**: One session receiving every event keeps shared context, but advances one ReAct step at a time, interleaves unrelated details and blocks on long operations. A fresh session per event allows concurrency, but fragments history and produces disconnected replies across channels. The two-layer split separates continuous communication and global coordination from execution, buying concurrency and continuity at the cost of cross-task coordination and context hand-off.
 
 ## 2. Event-driven does not mean invoking a model for every message
 
@@ -40,6 +44,8 @@ The article calls environmental messages and notifications Triggers. Most incomi
 2. A semantic Slow Path asks the model to assess only admitted candidates against context and natural-language policies.
 
 Stable checks become code; ambiguous decisions use a model. This reduces expensive reasoning, but a flexible semantic policy is not a substitute for enforceable permissions.
+
+> **Design pattern**: Filter at the event entrance in two stages. A programmatic Fast Path discards noise on deterministic conditions (source, group, allowlists, explicit-request policies); a semantic Slow Path sends only admitted candidates to the model, which weighs them against context and natural-language policies. Stable rules sink into code, ambiguous judgement stays with the model, cutting the frequency of expensive reasoning.
 
 Additional example: rejecting an event from a disallowed group is deterministic. Deciding whether an admitted discussion justifies preparing a fix is semantic. Improving the latter does not eliminate the former.
 
@@ -57,8 +63,11 @@ Shared notifications give Workers an opportunity to coordinate. They do not esta
 
 Injecting everything exhausts attention; injecting only IDs causes repeated tool calls. The proposed compromise combines locality with two operations:
 
-- **Inline:** include likely useful content, nearby messages, summaries and related object IDs directly.
-- **Spill:** retain long or less relevant material outside the window and leave a readable reference.
+> **Design pattern: Treat the context as a cache**
+>
+> - **Inline:** include likely useful content, nearby messages, summaries and related object IDs directly.
+> - **Spill:** retain long or less relevant material outside the window and leave a readable reference.
+> - **Locality:** prefer objects adjacent in time or semantics and expand useful information step by step.
 
 Applying this consistently creates Chain of Recall. Triggers, Threads and Workers have unique IDs. Reading one object returns summaries and IDs for related objects, allowing the model to follow references as needed.
 
@@ -84,6 +93,8 @@ It then leaves state-heavy execution environments where they already exist. Ligh
 
 Cloud availability does not make an offline machine executable. A daemon keeping no session state also does not make the machine stateless: files, credentials and toolchains remain part of the environment.
 
+> **Key takeaway**: Persistence separates three things — replaceable, stateless Agent Loop compute (cloud containers), durable session and task state (a database), and execution environments that stay where they are (lightweight daemons and BYOM machines). Decoupling them lets a restarted process recover and lets offline devices resume on reconnect, but it also stretches the trust boundary: the cloud loop consumes untrusted messages while endpoints hold code, files and credentials.
+
 ## 7. A Watchdog checks meaningful progress
 
 A live process can still loop unproductively or drift from its goal. The article places a scheduled Watchdog session outside the main control loop to address infrastructure failures and assess whether Workers are making substantive progress.
@@ -92,7 +103,7 @@ This adds recovery and inspection capability, not a guarantee that the watchdog 
 
 ## 8. What the experiments measure
 
-The authors explicitly call the evidence preliminary. Each end-to-end run contains roughly 300 messages, about 20 of them work requests; each design runs five times. Coding execution is simulated by a time-consuming tool. The experiment measures scheduling and coordination, not real code correctness. The figure also scales message intervals and work durations by one quarter while leaving model-call times unscaled.
+The authors explicitly call the evidence preliminary. Each end-to-end run contains roughly 300 messages, about 20 of them work requests; each design runs five times. Coding execution is simulated by a time-consuming tool. The experiment measures scheduling and coordination, not real code correctness.The reported setup also compresses message intervals and work duration to a quarter, while model call time is left unscaled.
 
 | Design | Completion time p50 / p95, minutes | Cache-read tokens per run, all sessions |
 | --- | --- | --- |
@@ -109,6 +120,8 @@ A separate Router test uses a real routing model and mock Workers. As decision-r
 
 Batching can improve throughput within tested limits. It does not imply that higher load always reduces user waiting time or that a global Router never becomes a bottleneck.
 
+> **Pitfall**: These experiments measure scheduling, coordination and latency only — not code quality or general superiority. They use synthetic workloads in a simplified environment with coding mocked, so real code correctness is untested; when quoting the pass-through gain, mind the denominator (27% relative to the no-pass-through design versus 31.8M being 37% above 23.2M); with nearly identical p95 you cannot claim a latency improvement; and a neutral prompt never delegating only shows that delegation by prompt alone was unstable in this workload, not that every multi-layer design beats every single-session one.
+
 ## 9. Open questions and trust boundaries
 
 The article leaves Router scaling, interaction without explicit sessions, context partitioning, agent-to-agent collaboration, security and privacy open. A2A here means agent-to-agent communication generally, not a particular protocol.
@@ -119,17 +132,22 @@ The authors specifically identify the need to use credentials without exposing t
 
 ## Check your understanding
 
-1. **Why prevent the Router from doing small tasks itself?**  
-Answer: Execution can reintroduce blocking, mixed context and unpredictable delegation. The trade-off still needs measurement for the actual workload.
+**1. Why prevent the Router from doing small tasks itself?**
 
-2. **Are Threads and Workers one-to-one?**  
-Answer: No. A Thread organizes external events; a Worker executes a task. Subscriptions can be many-to-many.
+> **Reference answer**: Execution can reintroduce blocking, mixed context and unpredictable delegation. The trade-off still needs measurement for the actual workload.
 
-3. **How is Chain of Recall different from keeping all history in the window?**  
-Answer: It retrieves details through linked IDs and summaries on demand, trading additional retrieval and possible omissions for smaller active context.
+**2. Are Threads and Workers one-to-one?**
 
-4. **Do the experiments establish better code quality?**  
-Answer: No. Execution is mocked. They illustrate scheduling, latency and token trade-offs under synthetic conditions.
+> **Reference answer**: No. A Thread organizes external events; a Worker executes a task. Subscriptions can be many-to-many.
 
-5. **Does a cloud loop solve endpoint downtime?**  
-Answer: It preserves loop availability and persistent state. Commands requiring an offline endpoint still wait, and endpoint credentials require separate protection.
+**3. How is Chain of Recall different from keeping all history in the window?**
+
+> **Reference answer**: It retrieves details through linked IDs and summaries on demand, trading additional retrieval and possible omissions for smaller active context.
+
+**4. Do the experiments establish better code quality?**
+
+> **Reference answer**: No. Execution is mocked. They illustrate scheduling, latency and token trade-offs under synthetic conditions.
+
+**5. Does a cloud loop solve endpoint downtime?**
+
+> **Reference answer**: It preserves loop availability and persistent state. Commands requiring an offline endpoint still wait, and endpoint credentials require separate protection.

@@ -2,7 +2,7 @@
 slug: "10-deep-research"
 title: "Deep Research Agents: Retrieval, Evaluation, and Training"
 summary: "Deep research agents answer questions that have no single source by planning, searching, and reflecting repeatedly. This lecture covers benchmarks, rubric evaluation, three-stage training, and agent-aware retrieval."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "ai-agents"
@@ -42,23 +42,14 @@ This raises three research problems at once: how to evaluate, how to train, and 
 | --- | --- |
 | 0:00 | Opening: deep research answers questions with no single source |
 | 4:29 | Building benchmarks from real user queries annotated with Wikipedia |
-| 8:38 | How current models perform on these benchmarks |
 | 13:00 | What makes a question complex: cross-domain, multi-step retrieval |
-| 15:18 | Why lexical overlap and similar metrics miss correctness |
 | 17:17 | Using a language model to check each rubric criterion |
 | 20:46 | The FACT framework: extract claims and verify them one by one |
 | 25:47 | Training recipe: mid-training, then SFT, then RL |
-| 29:57 | Agentic mid-training on large mixtures of agent trajectories |
 | 34:20 | Tool calls are slow: asynchronous parallel execution and caching |
-| 38:24 | Sampling several trajectories for the same question and comparing them |
 | 42:48 | Results and ablations for rubric-based RL |
-| 47:11 | Retrieval is not a backdrop: domain corpora and local stores |
-| 48:49 | Encoding documents offline and training embeddings with negatives |
-| 49:58 | Generic retrievers ignore the agent's full history |
 | 50:34 | AgentIR: feeding reasoning tokens into retrieval |
-| 51:25 | Higher accuracy with fewer searches |
 | 59:51 | Strong general models versus specialized small models |
-| 1:08:17 | Open questions: do benchmark questions reflect real information needs |
 
 ## Why classic QA benchmarks fall short
 
@@ -71,6 +62,8 @@ Benchmarks such as Natural Questions collect real search queries and label answe
 | Sports, entertainment, common knowledge | Expert domains, long-tail needs |
 | Short entity answers | Open-ended long-form output |
 | No provenance required | Evidence must be traceable |
+
+> **Key takeaway**: Deep research addresses information needs with no single source, through repeated planning, retrieval, reflection, and synthesis.
 
 ## Four families of evaluation
 
@@ -119,6 +112,8 @@ This checks whether citations support claims, not whether the cited evidence its
 ResearchQA generates questions and rubrics from survey papers, producing 21,000 questions and 120,000 rubrics. An expert audit found about 15% of rubrics were wrong: citing papers that do not exist, repeating the question, or stating criteria so generic they cannot distinguish good from bad answers.
 
 The conclusion: **model-generated rubrics must be grounded in external evidence, or at least sampled and checked by humans**.
+
+> **Design principle**: Open-ended training uses evolving rubrics as rewards, and rubrics must be grounded in external evidence.
 
 ## Training a deep research agent
 
@@ -205,6 +200,8 @@ Standard embedding models are optimized for a human typing one query, but an age
 - A 4B model beats an 8B baseline while issuing fewer searches.
 - Passing the entire trajectory hurts, because the context becomes too long; the single reasoning step immediately before the query works best.
 
+> **Pitfall**: Retrieval must be adapted for agents: reasoning context helps, but only in the right amount.
+
 ## Open problems
 
 - **Evaluation is the current bottleneck.** Knowing how to evaluate is what enables data construction, rejection sampling, and reward design.
@@ -216,33 +213,30 @@ Standard embedding models are optimized for a human typing one query, but an age
 
 ## Takeaways
 
-- Deep research addresses information needs with no single source, through repeated planning, retrieval, reflection, and synthesis.
 - Evaluation splits into verifiable short answers, expert domains, open-ended long-form (rubrics), and citation quality.
 - Training has three stages — mid-training, SFT, RL — and the SFT cold start is essential for RL to take off.
-- Open-ended training uses evolving rubrics as rewards, and rubrics must be grounded in external evidence.
-- Retrieval must be adapted for agents: reasoning context helps, but only in the right amount.
 
 ## Check your understanding
 
 **1. Why does BrowseComp construct questions backward from answers, and what transfer risk does that create for training data?**
 
-Reference answer: The construction starts from a known answer (a person, event or work), collects several clues, and combines them into a complex question. That buys three things: the answer is definite and unique, so exact-match scoring is automatic; the question requires retrieval across multiple sources, which matches deep research; and a validation step — the base model or five Google searches cannot answer it — filters out questions solvable from memory or a single lookup. The transfer risks are twofold. First, question realism: such items are assembled from clues and need not reflect real user information needs. Second, training data built the same way from a knowledge graph (random walks over entities and relations producing multi-hop questions) is effectively reverse-engineering the benchmark; whether it transfers to other benchmarks is open, and data contamination remains a risk.
+> **Reference answer**: The construction starts from a known answer (a person, event or work), collects several clues, and combines them into a complex question. That buys three things: the answer is definite and unique, so exact-match scoring is automatic; the question requires retrieval across multiple sources, which matches deep research; and a validation step — the base model or five Google searches cannot answer it — filters out questions solvable from memory or a single lookup. The transfer risks are twofold. First, question realism: such items are assembled from clues and need not reflect real user information needs. Second, training data built the same way from a knowledge graph (random walks over entities and relations producing multi-hop questions) is effectively reverse-engineering the benchmark; whether it transfers to other benchmarks is open, and data contamination remains a risk.
 
 **2. Why do reference-based similarity metrics fail on open-ended long-form answers?**
 
-Reference answer: Three reasons from the lecture. First, there are infinitely many valid phrasings, so reference answers cannot be enumerated. Second, surface overlap does not imply correctness — text heavily overlapping a reference can still reverse its core claim. Third, empirically BLEU, ROUGE and BERTScore agree with expert preference only 57–62%, barely above chance. Open-ended long-form answers therefore need rubrics that judge each criterion, not similarity.
+> **Reference answer**: Three reasons from the lecture. First, there are infinitely many valid phrasings, so reference answers cannot be enumerated. Second, surface overlap does not imply correctness — text heavily overlapping a reference can still reverse its core claim. Third, empirically BLEU, ROUGE and BERTScore agree with expert preference only 57–62%, barely above chance. Open-ended long-form answers therefore need rubrics that judge each criterion, not similarity.
 
 **3. Where is the main cost of scaling rubric evaluation, and what kinds of errors do auto-generated rubrics make?**
 
-Reference answer: The main cost is producing the rubrics themselves: a question may take a PhD-level expert nearly an hour, and only once rubric quality is high enough can models take over scoring — expert–expert agreement is about 80% and model–expert about 79%. ResearchQA generated 21k questions and 120k rubrics automatically from survey papers, but expert auditing found about 15% were wrong: citing papers that do not exist, duplicated questions, or rubrics so vague they cannot separate good from bad answers. The conclusion: model-generated rubrics must be grounded in external evidence, or at least human spot-checked.
+> **Reference answer**: The main cost is producing the rubrics themselves: a question may take a PhD-level expert nearly an hour, and only once rubric quality is high enough can models take over scoring — expert–expert agreement is about 80% and model–expert about 79%. ResearchQA generated 21k questions and 120k rubrics automatically from survey papers, but expert auditing found about 15% were wrong: citing papers that do not exist, duplicated questions, or rubrics so vague they cannot separate good from bad answers. The conclusion: model-generated rubrics must be grounded in external evidence, or at least human spot-checked.
 
 **4. Why do evolving rubrics outperform fixed rubrics over long training runs?**
 
-Reference answer: A fixed rubric only encodes the distinctions known at the start; as the policy improves it produces new correct behaviours and new failure modes that the fixed rubric cannot see. Evolving rubrics sample several rollouts per question each round (8 at final training), have a language model compare them, and generate new positive rubrics that reward good behaviour and negative rubrics that punish specific mistakes, storing them in a buffer. The ablation shows gains from rubric updates grow the longer training runs — the feedback develops together with the model rather than being frozen at the start.
+> **Reference answer**: A fixed rubric only encodes the distinctions known at the start; as the policy improves it produces new correct behaviours and new failure modes that the fixed rubric cannot see. Evolving rubrics sample several rollouts per question each round (8 at final training), have a language model compare them, and generate new positive rubrics that reward good behaviour and negative rubrics that punish specific mistakes, storing them in a buffer. The ablation shows gains from rubric updates grow the longer training runs — the feedback develops together with the model rather than being frozen at the start.
 
 **5. Why does feeding the whole trajectory to an embedding model hurt retrieval?**
 
-Reference answer: AgentIR's comparisons show that prepending the current reasoning text to the query helps, training a reasoning-aware embedding model helps more (a 4B model beat an 8B baseline while making fewer search calls), but feeding the entire trajectory makes things worse. The reason is length: the original task, all previous queries and all retrieved results dilute the signal of the current query and exceed what the embedding model handles well. Among the input variants compared in the paper, the best used the reasoning immediately before the search together with the query.
+> **Reference answer**: AgentIR's comparisons show that prepending the current reasoning text to the query helps, training a reasoning-aware embedding model helps more (a 4B model beat an 8B baseline while making fewer search calls), but feeding the entire trajectory makes things worse. The reason is length: the original task, all previous queries and all retrieved results dilute the signal of the current query and exceed what the embedding model handles well. Among the input variants compared in the paper, the best used the reasoning immediately before the search together with the query.
 
 ## How this connects to the course
 

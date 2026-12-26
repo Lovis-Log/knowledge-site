@@ -2,7 +2,7 @@
 slug: 16-derivatives-rules
 title: "Derivatives: From Difference Quotients to the Chain Rule"
 summary: "Defining the derivative through difference quotients, proving differentiability implies continuity, using three examples to separate continuity from differentiability, then proving the sum, Leibniz, quotient and chain rules in full, and closing with the necessary condition at a local extremum."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [real-analysis, derivatives, continuity, chain-rule]
@@ -42,14 +42,12 @@ This is a **two-sided** limit: $f$ must be defined in a neighbourhood of $x_0$, 
 | --- | --- |
 | 0:00 | Difference quotients and the definition of the derivative |
 | 2:19 | Derivatives of constant and identity functions |
-| 5:10 | Overview of the four differentiation rules |
 | 7:02 | Sum rule (proof) |
 | 10:52 | Statement of the Leibniz rule |
 | 13:12 | Differentiable implies continuous (proof) |
-| 21:01 | Three examples: $\vert x\vert $, $x\sin(1/x)$, $x^2\sin(\dfrac{1}{x})$ |
+| 21:01 | Three examples: $\vert x\vert $, $x\sin\left(\dfrac{1}{x}\right)$, $x^2\sin(\dfrac{1}{x})$ |
 | 36:54 | Leibniz rule (proof) |
 | 42:58 | Quotient rule (proof) |
-| 53:50 | Using the rules on polynomials and rational functions |
 | 1:00:07 | Chain rule (proof by cases) |
 | 1:16:06 | Necessary condition at a local extremum (stated) |
 
@@ -79,39 +77,39 @@ These two examples are the seeds of the whole chain: every polynomial and ration
 
 ## Differentiable implies continuous
 
-**Theorem.** If $f$ is differentiable at $x_0$, then $f$ is continuous at $x_0$.
+> **Theorem**: If $f$ is differentiable at $x_0$, then $f$ is continuous at $x_0$.
 
-**Proof.** Write $L=f'(x_0)$. By the definition of the derivative, taking $\varepsilon=1$ gives $\delta>0$ such that $0<|x-x_0|<\delta$ implies
-
-$$
-\left|\frac{f(x)-f(x_0)}{x-x_0}-L\right|<1 .
-$$
-
-Multiply both sides by $|x-x_0|$:
-
-$$
-\left|f(x)-f(x_0)-L(x-x_0)\right|<|x-x_0| .
-$$
-
-Split the left side and apply the triangle inequality:
-
-$$
-|f(x)-f(x_0)|\le\left|f(x)-f(x_0)-L(x-x_0)\right|+|L|\,|x-x_0|<(1+|L|)\,|x-x_0| .
-$$
-
-Now given $\varepsilon>0$, set
-
-$$
-\delta_1=\min\left\{\delta,\ \frac{\varepsilon}{1+|L|}\right\}>0 .
-$$
-
-For $0<|x-x_0|<\delta_1$,
-
-$$
-|f(x)-f(x_0)|<(1+|L|)\cdot\frac{\varepsilon}{1+|L|}=\varepsilon .
-$$
-
-At $x=x_0$ the left side is $0<\varepsilon$ anyway. Hence $f$ is continuous at $x_0$. $\square$
+> **Proof**: Write $L=f'(x_0)$. By the definition of the derivative, taking $\varepsilon=1$ gives $\delta>0$ such that $0<|x-x_0|<\delta$ implies
+>
+> $$
+> \left|\frac{f(x)-f(x_0)}{x-x_0}-L\right|<1 .
+> $$
+>
+> Multiply both sides by $|x-x_0|$:
+>
+> $$
+> \left|f(x)-f(x_0)-L(x-x_0)\right|<|x-x_0| .
+> $$
+>
+> Split the left side and apply the triangle inequality:
+>
+> $$
+> |f(x)-f(x_0)|\le\left|f(x)-f(x_0)-L(x-x_0)\right|+|L|\,|x-x_0|<(1+|L|)\,|x-x_0| .
+> $$
+>
+> Now given $\varepsilon>0$, set
+>
+> $$
+> \delta_1=\min\left\{\delta,\ \frac{\varepsilon}{1+|L|}\right\}>0 .
+> $$
+>
+> For $0<|x-x_0|<\delta_1$,
+>
+> $$
+> |f(x)-f(x_0)|<(1+|L|)\cdot\frac{\varepsilon}{1+|L|}=\varepsilon .
+> $$
+>
+> At $x=x_0$ the left side is $0<\varepsilon$ anyway. Hence $f$ is continuous at $x_0$. $\square$
 
 The proof is worth reading closely: it first translates "the difference quotient is close to the derivative" into "the function difference is close to $L(x-x_0)$", then separates the error from the linear term with the triangle inequality. The same decomposition reappears in the product rule.
 
@@ -171,38 +169,38 @@ The same oscillation is flattened by one extra factor of $x$. Together the two e
 
 ## The sum rule
 
-**Theorem.** If $f$ and $g$ are differentiable at $x_0$, then so is $f+g$, and
+> **Theorem**: If $f$ and $g$ are differentiable at $x_0$, then so is $f+g$, and
+>
+> $$
+> (f+g)'(x_0)=f'(x_0)+g'(x_0).
+> $$
 
-$$
-(f+g)'(x_0)=f'(x_0)+g'(x_0).
-$$
-
-**Proof.** Compute the difference quotient directly:
-
-$$
-\frac{(f+g)(x)-(f+g)(x_0)}{x-x_0}
-=
-\frac{f(x)+g(x)-f(x_0)-g(x_0)}{x-x_0}.
-$$
-
-Regroup:
-
-$$
-=
-\frac{f(x)-f(x_0)}{x-x_0}+\frac{g(x)-g(x_0)}{x-x_0}.
-$$
-
-As $x\to x_0$ the two quotients converge to $f'(x_0)$ and $g'(x_0)$; the sum rule for limits gives the sum. $\square$
+> **Proof**: Compute the difference quotient directly:
+>
+> $$
+> \frac{(f+g)(x)-(f+g)(x_0)}{x-x_0}
+> =
+> \frac{f(x)+g(x)-f(x_0)-g(x_0)}{x-x_0}.
+> $$
+>
+> Regroup:
+>
+> $$
+> =
+> \frac{f(x)-f(x_0)}{x-x_0}+\frac{g(x)-g(x_0)}{x-x_0}.
+> $$
+>
+> As $x\to x_0$ the two quotients converge to $f'(x_0)$ and $g'(x_0)$; the sum rule for limits gives the sum. $\square$
 
 This proof is almost a restatement of the definition; the later rules need actual technique.
 
 ## The Leibniz (product) rule
 
-**Theorem.** If $f$ and $g$ are differentiable at $x_0$, then so is $fg$, and
-
-$$
-(fg)'(x_0)=f'(x_0)g(x_0)+f(x_0)g'(x_0).
-$$
+> **Theorem**: If $f$ and $g$ are differentiable at $x_0$, then so is $fg$, and
+>
+> $$
+> (fg)'(x_0)=f'(x_0)g(x_0)+f(x_0)g'(x_0).
+> $$
 
 **The key move** is to insert a cross term and split the difference quotient into two parts:
 
@@ -237,45 +235,45 @@ The same trick appeared when proving that the product of two convergent sequence
 
 ## The quotient rule
 
-**Theorem.** If $f$ and $g$ are differentiable at $x_0$ and $g$ is nonzero near $x_0$, then $f/g$ is differentiable at $x_0$ and
+> **Theorem**: If $f$ and $g$ are differentiable at $x_0$ and $g$ is nonzero near $x_0$, then $\dfrac{f}{g}$ is differentiable at $x_0$ and
+>
+> $$
+> \left(\frac fg\right)'(x_0)=\frac{f'(x_0)g(x_0)-f(x_0)g'(x_0)}{g(x_0)^2}.
+> $$
 
-$$
-\left(\frac fg\right)'(x_0)=\frac{f'(x_0)g(x_0)-f(x_0)g'(x_0)}{g(x_0)^2}.
-$$
-
-**Proof.** Put the difference quotient over a common denominator:
-
-$$
-\frac{\dfrac{f(x)}{g(x)}-\dfrac{f(x_0)}{g(x_0)}}{x-x_0}
-=
-\frac{f(x)g(x_0)-f(x_0)g(x)}{(x-x_0)\,g(x)g(x_0)} .
-$$
-
-Insert the cross term $f(x_0)g(x_0)$ in the numerator:
-
-$$
-f(x)g(x_0)-f(x_0)g(x)
-=
-g(x_0)\bigl(f(x)-f(x_0)\bigr)-f(x_0)\bigl(g(x)-g(x_0)\bigr).
-$$
-
-Divide term by term:
-
-$$
-=
-\frac{1}{g(x)}\cdot\frac{f(x)-f(x_0)}{x-x_0}
--\frac{f(x_0)}{g(x)g(x_0)}\cdot\frac{g(x)-g(x_0)}{x-x_0}.
-$$
-
-Let $x\to x_0$. Since $g$ is differentiable hence continuous, $g(x)\to g(x_0)\ne0$, so $\dfrac{1}{g(x)}\to1/g(x_0)$. The two difference quotients tend to $f'(x_0)$ and $g'(x_0)$. Hence
-
-$$
-\frac{f'(x_0)}{g(x_0)}-\frac{f(x_0)g'(x_0)}{g(x_0)^2}
-=
-\frac{f'(x_0)g(x_0)-f(x_0)g'(x_0)}{g(x_0)^2}.
-$$
-
-$\square$
+> **Proof**: Put the difference quotient over a common denominator:
+>
+> $$
+> \frac{\dfrac{f(x)}{g(x)}-\dfrac{f(x_0)}{g(x_0)}}{x-x_0}
+> =
+> \frac{f(x)g(x_0)-f(x_0)g(x)}{(x-x_0)\,g(x)g(x_0)} .
+> $$
+>
+> Insert the cross term $f(x_0)g(x_0)$ in the numerator:
+>
+> $$
+> f(x)g(x_0)-f(x_0)g(x)
+> =
+> g(x_0)\bigl(f(x)-f(x_0)\bigr)-f(x_0)\bigl(g(x)-g(x_0)\bigr).
+> $$
+>
+> Divide term by term:
+>
+> $$
+> =
+> \frac{1}{g(x)}\cdot\frac{f(x)-f(x_0)}{x-x_0}
+> -\frac{f(x_0)}{g(x)g(x_0)}\cdot\frac{g(x)-g(x_0)}{x-x_0}.
+> $$
+>
+> Let $x\to x_0$. Since $g$ is differentiable hence continuous, $g(x)\to g(x_0)\ne0$, so $\dfrac{1}{g(x)}\to\dfrac{1}{g(x_0)}$. The two difference quotients tend to $f'(x_0)$ and $g'(x_0)$. Hence
+>
+> $$
+> \frac{f'(x_0)}{g(x_0)}-\frac{f(x_0)g'(x_0)}{g(x_0)^2}
+> =
+> \frac{f'(x_0)g(x_0)-f(x_0)g'(x_0)}{g(x_0)^2}.
+> $$
+>
+> $\square$
 
 The lecturer notes an alternative: prove the special case $\dfrac{1}{g}$ first (take $f\equiv1$), then apply Leibniz to $f\cdot(\dfrac{1}{g})$. Both work; the direct common-denominator version finishes in one pass but has longer algebra.
 
@@ -321,33 +319,33 @@ $$
 (g\circ f)(x)=g(f(x)).
 $$
 
-**Theorem.** If $f$ is differentiable at $x_0$ and $g$ is differentiable at $y_0=f(x_0)$, then $g\circ f$ is differentiable at $x_0$ and
+> **Theorem**: If $f$ is differentiable at $x_0$ and $g$ is differentiable at $y_0=f(x_0)$, then $g\circ f$ is differentiable at $x_0$ and
+>
+> $$
+> (g\circ f)'(x_0)=g'(y_0)\,f'(x_0).
+> $$
 
-$$
-(g\circ f)'(x_0)=g'(y_0)\,f'(x_0).
-$$
-
-### Proof: first the case of nonzero derivative
-
-Write $y=f(x)$ and $y_0=f(x_0)$. When $y\ne y_0$, the difference quotient factors as
-
-$$
-\frac{g(f(x))-g(f(x_0))}{x-x_0}
-=
-\frac{g(y)-g(y_0)}{y-y_0}\cdot\frac{f(x)-f(x_0)}{x-x_0}.
-$$
-
-This is pure algebra: multiply and divide by $y-y_0$.
-
-**Assume $f'(x_0)\ne0$.** Then for $x$ sufficiently close to $x_0$ with $x\ne x_0$, the quotient $\dfrac{f(x)-f(x_0)}{x-x_0}$ stays close to the nonzero number $f'(x_0)$, hence is nonzero, so $y\ne y_0$ and the factorisation is legitimate.
-
-Let $x\to x_0$:
-
-- $f$ differentiable implies $f$ continuous, so $y\to y_0$;
-- hence the first factor $\dfrac{g(y)-g(y_0)}{y-y_0}\to g'(y_0)$;
-- the second factor $\to f'(x_0)$.
-
-The product tends to $g'(y_0)f'(x_0)$.
+> **Proof** (first the case of nonzero derivative)
+>
+> Write $y=f(x)$ and $y_0=f(x_0)$. When $y\ne y_0$, the difference quotient factors as
+>
+> $$
+> \frac{g(f(x))-g(f(x_0))}{x-x_0}
+> =
+> \frac{g(y)-g(y_0)}{y-y_0}\cdot\frac{f(x)-f(x_0)}{x-x_0}.
+> $$
+>
+> This is pure algebra: multiply and divide by $y-y_0$.
+>
+> **Assume $f'(x_0)\ne0$.** Then for $x$ sufficiently close to $x_0$ with $x\ne x_0$, the quotient $\dfrac{f(x)-f(x_0)}{x-x_0}$ stays close to the nonzero number $f'(x_0)$, hence is nonzero, so $y\ne y_0$ and the factorisation is legitimate.
+>
+> Let $x\to x_0$:
+>
+> - $f$ differentiable implies $f$ continuous, so $y\to y_0$;
+> - hence the first factor $\dfrac{g(y)-g(y_0)}{y-y_0}\to g'(y_0)$;
+> - the second factor $\to f'(x_0)$.
+>
+> The product tends to $g'(y_0)f'(x_0)$.
 
 ### The remaining case: zero derivative
 
@@ -366,11 +364,15 @@ The lecture closes by stating the next theorem; the proof comes next time.
 
 **Definition.** $x_0$ is a **local maximum** of $f$ if there is $\delta>0$ such that $f(x)\le f(x_0)$ for all $x\in(x_0-\delta,x_0+\delta)$. A local minimum is the same with the inequality reversed.
 
-**Theorem (Fermat).** If $f$ is differentiable at $x_0$ and $x_0$ is a local maximum or minimum, then $f'(x_0)=0$.
+> **Theorem (Fermat)**: If $f$ is differentiable at $x_0$ and $x_0$ is a local maximum or minimum, then $f'(x_0)=0$.
 
 Intuitively the tangent at an extremum must be horizontal: a positive slope would mean larger values just to the right, a negative slope larger values just to the left, so neither can be an extremum.
 
 This theorem is the seed of Rolle's theorem, hence of the mean value theorem, hence of L'Hôpital's rule and Taylor expansion — the main line of the next lecture.
+
+> **Key takeaway**: All differentiation rules start from the difference-quotient limit: the product rule inserts a cross term, the quotient rule first keeps the denominator away from zero, and the chain rule separates nonzero and zero inner derivative; differentiability always implies continuity.
+
+> **Pitfall**: Continuity does not imply differentiability, and the difference quotient is two-sided; one cannot cancel difference quotients freely in the chain rule because $\Delta f$ may vanish.
 
 ## What this lecture establishes
 
@@ -382,77 +384,77 @@ This theorem is the seed of Rolle's theorem, hence of the mean value theorem, he
 - From these rules every polynomial and rational function is differentiable wherever its denominator does not vanish, with an explicit derivative.
 - At a local extremum the derivative vanishes (Fermat's lemma), the seed of the mean value theorem.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Use the definition to prove that $f(x)=x^2$ is differentiable at every $x_0$, and find the derivative.**
 
-Reference answer: The difference quotient is
-
-$$
-\frac{x^2-x_0^2}{x-x_0}=\frac{(x-x_0)(x+x_0)}{x-x_0}=x+x_0 \qquad (x\ne x_0).
-$$
-
-Letting $x\to x_0$ gives $2x_0$. So $f'(x_0)=2x_0$, i.e. $f'(x)=2x$. The factorisation cancels the denominator, the most direct way to differentiate a polynomial.
+> **Reference answer**: The difference quotient is
+>
+> $$
+> \frac{x^2-x_0^2}{x-x_0}=\frac{(x-x_0)(x+x_0)}{x-x_0}=x+x_0 \qquad (x\ne x_0).
+> $$
+>
+> Letting $x\to x_0$ gives $2x_0$. So $f'(x_0)=2x_0$, i.e. $f'(x)=2x$. The factorisation cancels the denominator, the most direct way to differentiate a polynomial.
 
 **2. Prove that differentiability implies continuity (show how $\delta_1$ is chosen).**
 
-Reference answer: Let $f'(x_0)=L$. With $\varepsilon=1$ there is $\delta>0$ such that $0<|x-x_0|<\delta$ implies $\left|\frac{f(x)-f(x_0)}{x-x_0}-L\right|<1$. Multiplying out gives $|f(x)-f(x_0)-L(x-x_0)|<|x-x_0|$, so
-
-$$
-|f(x)-f(x_0)|\le|f(x)-f(x_0)-L(x-x_0)|+|L||x-x_0|<(1+|L|)|x-x_0|.
-$$
-
-Given $\varepsilon>0$, take $\delta_1=\min\{\delta,\dfrac{\varepsilon}{1+|L|}\}$; then $0<|x-x_0|<\delta_1$ gives $|f(x)-f(x_0)|<\varepsilon$, and at $x=x_0$ the left side is $0$. Hence $f$ is continuous.
+> **Reference answer**: Let $f'(x_0)=L$. With $\varepsilon=1$ there is $\delta>0$ such that $0<|x-x_0|<\delta$ implies $\left|\dfrac{f(x)-f(x_0)}{x-x_0}-L\right|<1$. Multiplying out gives $|f(x)-f(x_0)-L(x-x_0)|<|x-x_0|$, so
+>
+> $$
+> |f(x)-f(x_0)|\le|f(x)-f(x_0)-L(x-x_0)|+|L||x-x_0|<(1+|L|)|x-x_0|.
+> $$
+>
+> Given $\varepsilon>0$, take $\delta_1=\min\{\delta,\dfrac{\varepsilon}{1+|L|}\}$; then $0<|x-x_0|<\delta_1$ gives $|f(x)-f(x_0)|<\varepsilon$, and at $x=x_0$ the left side is $0$. Hence $f$ is continuous.
 
 **3. Why is $|x|$ not differentiable at $0$, while $x^2\sin(\dfrac{1}{x})$ is?**
 
-Reference answer: The difference is in the quotient. For $|x|$ the quotient is $\operatorname{sgn}(x)$, with right limit $1$ and left limit $-1$, so the two-sided limit fails. For $x^2\sin(\dfrac{1}{x})$ the quotient is $x\sin(\dfrac{1}{x})$; although $\sin(\dfrac{1}{x})$ oscillates between $-1$ and $1$, the factor $x$ damps it, $|x\sin(\dfrac{1}{x})|\le|x|\to0$, and the limit exists and equals $0$. The first fails because a corner gives different one-sided slopes; the second is flattened because the amplitude decays.
+> **Reference answer**: The difference is in the quotient. For $|x|$ the quotient is $\operatorname{sgn}(x)$, with right limit $1$ and left limit $-1$, so the two-sided limit fails. For $x^2\sin(\dfrac{1}{x})$ the quotient is $x\sin(\dfrac{1}{x})$; although $\sin(\dfrac{1}{x})$ oscillates between $-1$ and $1$, the factor $x$ damps it, $|x\sin(\dfrac{1}{x})|\le|x|\to0$, and the limit exists and equals $0$. The first fails because a corner gives different one-sided slopes; the second is flattened because the amplitude decays.
 
 **4. Prove the Leibniz rule and identify where continuity is used.**
 
-Reference answer: Write the quotient as
-
-$$
-\frac{f(x)g(x)-f(x_0)g(x_0)}{x-x_0}
-=
-g(x)\frac{f(x)-f(x_0)}{x-x_0}+f(x_0)\frac{g(x)-g(x_0)}{x-x_0},
-$$
-
-inserting $-\,f(x_0)g(x)+f(x_0)g(x)$ in the middle. As $x\to x_0$ the first quotient tends to $f'(x_0)$ and the second to $g'(x_0)$. **Continuity is used to replace the limit of $g(x)$ by $g(x_0)$**; since $g$ is only assumed differentiable, "differentiable implies continuous" must come first. Without it the limit of $g(x)$ is not available.
+> **Reference answer**: Write the quotient as
+>
+> $$
+> \frac{f(x)g(x)-f(x_0)g(x_0)}{x-x_0}
+> =
+> g(x)\frac{f(x)-f(x_0)}{x-x_0}+f(x_0)\frac{g(x)-g(x_0)}{x-x_0},
+> $$
+>
+> inserting $-\,f(x_0)g(x)+f(x_0)g(x)$ in the middle. As $x\to x_0$ the first quotient tends to $f'(x_0)$ and the second to $g'(x_0)$. **Continuity is used to replace the limit of $g(x)$ by $g(x_0)$**; since $g$ is only assumed differentiable, "differentiable implies continuous" must come first. Without it the limit of $g(x)$ is not available.
 
 **5. Use the quotient rule to differentiate $f(x)=\dfrac{1}{x}$ and state the domain restriction.**
 
-Reference answer: Take numerator $1$ and denominator $x$. The quotient rule gives
-
-$$
-f'(x)=\frac{0\cdot x-1\cdot1}{x^2}=-\frac{1}{x^2},\qquad x\ne0 .
-$$
-
-The quotient rule requires the denominator to be nonzero near the point, so the conclusion holds only for $x\ne0$. It also shows $\dfrac{1}{x}$ is not differentiable at $0$ — it is not even defined there.
+> **Reference answer**: Take numerator $1$ and denominator $x$. The quotient rule gives
+>
+> $$
+> f'(x)=\frac{0\cdot x-1\cdot1}{x^2}=-\frac{1}{x^2},\qquad x\ne0 .
+> $$
+>
+> The quotient rule requires the denominator to be nonzero near the point, so the conclusion holds only for $x\ne0$. It also shows $\dfrac{1}{x}$ is not differentiable at $0$ — it is not even defined there.
 
 **6. In the chain rule proof, why can the limit of a product not be applied directly to $\dfrac{g(f(x))-g(f(x_0))}{x-x_0}$?**
 
-Reference answer: To write it as a product one must multiply and divide by $f(x)-f(x_0)$, but when $f(x)=f(x_0)$ this factor is zero and the division is illegal. The proof therefore splits into cases: first assume $f'(x_0)\ne0$, which keeps the difference quotient away from zero and guarantees $f(x)\ne f(x_0)$ near $x_0$, making the division legitimate; then handle $f'(x_0)=0$, where terms with $f(x)=f(x_0)$ give a zero quotient and terms with $f(x)\ne f(x_0)$ have one bounded factor times one tending to zero.
+> **Reference answer**: To write it as a product one must multiply and divide by $f(x)-f(x_0)$, but when $f(x)=f(x_0)$ this factor is zero and the division is illegal. The proof therefore splits into cases: first assume $f'(x_0)\ne0$, which keeps the difference quotient away from zero and guarantees $f(x)\ne f(x_0)$ near $x_0$, making the division legitimate; then handle $f'(x_0)=0$, where terms with $f(x)=f(x_0)$ give a zero quotient and terms with $f(x)\ne f(x_0)$ have one bounded factor times one tending to zero.
 
 **7. Give a function that is differentiable at a point but whose derivative is discontinuous there.**
 
-Reference answer: Take
-
-$$
-f(x)=
-\begin{cases}
-x^2\sin\dfrac1x, & x\ne0,\\
-0, & x=0.
-\end{cases}
-$$
-
-It is differentiable at $0$ with $f'(0)=0$ (the quotient is $x\sin(\dfrac{1}{x})\to0$). But for $x\ne0$,
-
-$$
-f'(x)=2x\sin\frac1x-\cos\frac1x,
-$$
-
-and $\cos(\dfrac{1}{x})$ does not converge as $x\to0$, so $f'$ is discontinuous at $0$. Thus differentiability does not imply continuity of the derivative; that is a genuinely stronger condition.
+> **Reference answer**: Take
+>
+> $$
+> f(x)=
+> \begin{cases}
+> x^2\sin\dfrac1x, & x\ne0,\\
+> 0, & x=0.
+> \end{cases}
+> $$
+>
+> It is differentiable at $0$ with $f'(0)=0$ (the quotient is $x\sin(\dfrac{1}{x})\to0$). But for $x\ne0$,
+>
+> $$
+> f'(x)=2x\sin\frac1x-\cos\frac1x,
+> $$
+>
+> and $\cos(\dfrac{1}{x})$ does not converge as $x\to0$, so $f'$ is discontinuous at $0$. Thus differentiability does not imply continuity of the derivative; that is a genuinely stronger condition.
 
 ## Relation to neighbouring lectures
 

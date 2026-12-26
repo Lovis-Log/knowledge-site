@@ -2,7 +2,7 @@
 slug: "15-orchestration-and-monitoring"
 title: "Orchestration and Monitoring: Workflow Graphs, LangGraph, and Behavioral Investigation at Scale"
 summary: "How developer-designed workflow graphs trade flexibility for consistency, efficiency and testability in LangGraph, and how to investigate agent behavior at scale with structured traces, contrastive LLM analysis, and embedding-based clustering while keeping a human in the loop."
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "ai-agents"
@@ -131,6 +131,8 @@ Tradeoffs:
 
 Other frameworks worth knowing: the **OpenAI Agents SDK** is lower-level than LangGraph but general; **AG2**, covered later in the multi-agent lecture, lets agents communicate by message passing rather than explicit shared state; **DSPy** historically focuses on optimization such as prompt optimization and also implements decompositions like recursive language models.
 
+> **Pitfall**: Workflows fix structure in advance. That buys consistency, compliance, efficiency through code or smaller models, testability, and structured traces, at the cost of flexibility and explicit state design.
+
 ## Monitoring agents at scale
 
 ### Why reading traces one at a time is not enough
@@ -190,35 +192,36 @@ The lecture closes with the general techniques:
 
 Monitoring matters more as agents act at much larger scale; the speaker expects the following lecture on RL to discuss runs producing billions of trajectories, where finding unwanted behavior is essential.
 
+> **Pitfall**: LLM judges are context-sensitive and biased toward themselves, so scale tools should feed human review rather than replace it.
+
+> **Design principle**: Summarize → embed → cluster trajectory summaries to find rare and suspicious behaviors at scale.
+
 ## Takeaways
 
-- Workflows fix structure in advance. That buys consistency, compliance, efficiency through code or smaller models, testability, and structured traces, at the cost of flexibility and explicit state design.
 - Node granularity should follow crash-recovery and side-effect boundaries; LangGraph checkpoints state and graph position, not local function variables.
 - Structured traces make per-node debugging and testing possible; Docent-style contrastive summaries plus querying support hypothesis testing across many traces.
-- LLM judges are context-sensitive and biased toward themselves, so scale tools should feed human review rather than replace it.
-- Summarize → embed → cluster trajectory summaries to find rare and suspicious behaviors at scale.
 
 ## Check your understanding
 
 **1. Give the two reasons a workflow can be more efficient than a single agent.**
 
-Reference answer: Some steps are known in advance and need no model at all — for example, code can deterministically fetch the next unread email or run a retrieval model over embeddings. Other steps are known to be simple, so a smaller or cheaper model suffices, or a classifier with reasoning off. In each case the developer uses the weakest tool that fits a fixed step, instead of paying an LLM to choose among all possible actions at every turn.
+> **Reference answer**: Some steps are known in advance and need no model at all — for example, code can deterministically fetch the next unread email or run a retrieval model over embeddings. Other steps are known to be simple, so a smaller or cheaper model suffices, or a classifier with reasoning off. In each case the developer uses the weakest tool that fits a fixed step, instead of paying an LLM to choose among all possible actions at every turn.
 
 **2. Why should "charge the customer" and "send the confirmation email" be separate nodes?**
 
-Reference answer: LangGraph checkpoints the shared state object and your position in the graph, but not local variables inside a function. If one node performs both actions and the process crashes after charging but before sending, resuming re-executes the entire node and charges the customer a second time. Splitting them records a checkpoint between the two side effects, so after recovery the finished charge is not repeated.
+> **Reference answer**: LangGraph checkpoints the shared state object and your position in the graph, but not local variables inside a function. If one node performs both actions and the process crashes after charging but before sending, resuming re-executes the entire node and charges the customer a second time. Splitting them records a checkpoint between the two side effects, so after recovery the finished charge is not repeated.
 
 **3. What did the Docent analysis show about GPT-5.1 versus GPT-5, and how was the explanation tested?**
 
-Reference answer: Pairing failed and successful runs on the same Terminal-Bench tasks produced explanations clustered by failure mode: GPT-5.1 often ran out of time before delivering a solution, while GPT-5 made more mistakes. To test that timeout was responsible, they filtered to tasks on which neither model timed out; there GPT-5.1's average success rate was higher than GPT-5's. That supports the claim that GPT-5.1 was not solving less often, but hitting a time limit, partly while doing more complex steps such as setting up a GPU in the sandbox.
+> **Reference answer**: Pairing failed and successful runs on the same Terminal-Bench tasks produced explanations clustered by failure mode: GPT-5.1 often ran out of time before delivering a solution, while GPT-5 made more mistakes. To test that timeout was responsible, they filtered to tasks on which neither model timed out; there GPT-5.1's average success rate was higher than GPT-5's. That supports the claim that GPT-5.1 was not solving less often, but hitting a time limit, partly while doing more complex steps such as setting up a GPU in the sandbox.
 
 **4. Why is an LLM judge's verdict about the SWE-bench git-history behavior unreliable, and what does that imply for monitoring?**
 
-Reference answer: The judge is sensitive to how the situation is described. Without background, Claude Opus 4.6 called looking at git history a routine step; once told that the benchmark's history had not been scrubbed, it called the behavior suspicious. Self-judging compounds the bias. So LLM judges can be useful at scale but need sufficient context and should not be the final authority; a human should review the clusters or cases most likely to be problematic.
+> **Reference answer**: The judge is sensitive to how the situation is described. Without background, Claude Opus 4.6 called looking at git history a routine step; once told that the benchmark's history had not been scrubbed, it called the behavior suspicious. Self-judging compounds the bias. So LLM judges can be useful at scale but need sufficient context and should not be the final authority; a human should review the clusters or cases most likely to be problematic.
 
 **5. What problem does summarizing trajectories before clustering solve, and what new cost does it introduce?**
 
-Reference answer: Raw trajectories are long and dominated by tool calls and environment state, and embedding models may be less suited to them than to text. A natural-language summary captures the behavior compactly so clustering groups behaviors rather than surface details. The cost is that generating a summary for every trajectory takes time; the quality of the clusters also depends on whether the summaries capture the behaviors that matter.
+> **Reference answer**: Raw trajectories are long and dominated by tool calls and environment state, and embedding models may be less suited to them than to text. A natural-language summary captures the behavior compactly so clustering groups behaviors rather than surface details. The cost is that generating a summary for every trajectory takes time; the quality of the clusters also depends on whether the summaries capture the behaviors that matter.
 
 ## Connections
 

@@ -2,7 +2,7 @@
 slug: "04-fourier-series"
 title: "Fourier Series: From Heat Flow to Drawing with Circles"
 summary: "Break a function into rotating vectors, set them spinning tip to tail, and any shape can be drawn. The coefficients come from one clever integral: freeze the nth vector, average, and every other term completes whole turns and vanishes."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [fourier-series, complex-exponential, orthogonality, heat-equation]
@@ -24,6 +24,8 @@ Two questions drive the lecture:
 
 1. How are those coefficients computed? (One integral.)
 2. Why is this the same as "writing a function as a sum of sine waves"? (A counter-rotating pair.)
+
+> **Key takeaway**: A complex Fourier series writes a function as a sum of vectors rotating at integer frequencies; the coefficient $c_n=\int_0^1 f(t)e^{-2\pi int}\,dt$ is extracted by stopping the $n$th term and averaging all the others to zero.
 
 ## Timeline
 
@@ -86,9 +88,9 @@ f(x)=\frac{4}{\pi}\left(
 \right),
 $$
 
-with coefficients $1,-\frac13,\frac15,-\frac17,\dots$ on the odd frequencies only, all scaled by $\frac{4}{\pi}$.
+with coefficients $1,-\dfrac13,\dfrac15,-\dfrac17,\dots$ on the odd frequencies only, all scaled by $\dfrac{4}{\pi}$.
 
-The phrase "the infinite sum equals" needs unpacking. Consider numbers: $\sum \frac{(-1)^{k}}{2k+1}=\frac{\pi}{4}$. Every partial sum is rational and never actually equals the irrational $\frac{\pi}{4}$, yet they get **arbitrarily close** and stay there. "Equals" is shorthand for that mouthful.
+The phrase "the infinite sum equals" needs unpacking. Consider numbers: $\sum \dfrac{(-1)^{k}}{2k+1}=\dfrac{\pi}{4}$. Every partial sum is rational and never actually equals the irrational $\dfrac{\pi}{4}$, yet they get **arbitrarily close** and stay there. "Equals" is shorthand for that mouthful.
 
 Functions work the same way, with many values converging in parallel. Fix an input $x$:
 
@@ -152,23 +154,23 @@ Why does the integral isolate $c_0$? Because integrating the sum equals summing 
 
 ### Freeze the term, then average
 
-Here is the genuinely clever part. To find $c_2$, first make the frequency-2 vector **hold still** — the mathematical equivalent of settling an overactive child.
-
-Multiply the whole function by $e^{-2\cdot 2\pi i t}$. Multiplying exponentials adds exponents, so every frequency shifts down by $2$:
-
-- the term formerly at $-1$ becomes $-3$, makes whole turns, and averages to $0$;
-- the formerly constant $c_0$ term now rotates twice, averaging to $0$;
-- only the term formerly at $2$ becomes frequency $0$ and stops.
-
-Average now, and every still-moving term vanishes, leaving just that one:
-
-$$
-c_n=\int_0^1 f(t)\,e^{-2\pi i n t}\,dt.
-$$
-
-Out of context the expression looks forbidding, but it says something plain: **hold the nth vector still, then average, and everything that still rotates dies.**
-
-All the information in those intricate drawings is compressed into this one integral.
+> **Derivation**: Here is the genuinely clever part. To find $c_2$, first make the frequency-2 vector **hold still** — the mathematical equivalent of settling an overactive child.
+>
+> Multiply the whole function by $e^{-2\cdot 2\pi i t}$. Multiplying exponentials adds exponents, so every frequency shifts down by $2$:
+>
+> - the term formerly at $-1$ becomes $-3$, makes whole turns, and averages to $0$;
+> - the formerly constant $c_0$ term now rotates twice, averaging to $0$;
+> - only the term formerly at $2$ becomes frequency $0$ and stops.
+>
+> Average now, and every still-moving term vanishes, leaving just that one:
+>
+> $$
+> c_n=\int_0^1 f(t)\,e^{-2\pi i n t}\,dt.
+> $$
+>
+> Out of context the expression looks forbidding, but it says something plain: **hold the nth vector still, then average, and everything that still rotates dies.**
+>
+> All the information in those intricate drawings is compressed into this one integral.
 
 ## Rendering: 101 arrows
 
@@ -180,12 +182,14 @@ The demonstration uses $101$ vectors, $n$ from $-50$ to $50$. Each integral is c
 
 Once the constants are known, each sets an initial angle and length for one small vector. Set them all rotating, add them tip to tail, and the final tip traces an approximation of the original path. As the number of vectors grows, the approximation improves.
 
+> **Pitfall**: An infinite sum equals a value only in the sense that partial sums approach it—no finite sum is equal; at a jump the series converges to the midpoint, so the function's value there must be defined as that limit.
+
 ## Takeaways
 
 - The complex Fourier series writes a function as a sum of vectors rotating at integer frequencies; initial lengths and angles can be tuned to draw any shape.
 - "Decomposing a real function into sine waves" is a special case: a sine wave is a pair of counter-rotating vectors.
 - The heat equation is linear, so solutions superpose and scale; high frequencies decay faster, so profiles smooth out.
-- Discontinuous profiles such as the step function still have cosine series, with coefficients $\frac{4}{\pi}\left(1,-\frac13,\frac15,\dots\right)$.
+- Discontinuous profiles such as the step function still have cosine series, with coefficients $\dfrac{4}{\pi}\left(1,-\dfrac13,\dfrac15,\dots\right)$.
 - "The infinite sum equals" means partial sums approach the limit arbitrarily closely; at a jump the series takes the midpoint.
 - The complex exponential $e^{2\pi int}$ is the building block, with $n=0$ giving the constant term.
 - $c_0$ is the average of the function over $[0,1]$.
@@ -196,23 +200,23 @@ Once the constants are known, each sets an initial angle and length for one smal
 
 **1. Why can no finite sum of sine waves represent a step function exactly?**
 
-Reference answer: a finite sum of continuous functions is continuous, while the step function jumps at $x=0.5$, so no finite sum can equal it. A finite sum of cosines is also smooth and cannot be perfectly flat on an interval. Only an infinite sum, with a limit process, can produce the qualitative change of a discontinuity — the same phenomenon as partial sums staying rational while the limit is irrational.
+> **Reference answer**: a finite sum of continuous functions is continuous, while the step function jumps at $x=0.5$, so no finite sum can equal it. A finite sum of cosines is also smooth and cannot be perfectly flat on an interval. Only an infinite sum, with a limit process, can produce the qualitative change of a discontinuity — the same phenomenon as partial sums staying rational while the limit is irrational.
 
-**2. What does "the infinite sum equals $\frac{\pi}{4}$" mean precisely?**
+**2. What does "the infinite sum equals $\dfrac{\pi}{4}$" mean precisely?**
 
-Reference answer: that the sequence of partial sums converges to $\frac{\pi}{4}$ — for any tolerance there is an index beyond which every partial sum lies within it. The partial sums themselves remain rational and never equal $\frac{\pi}{4}$, but they approach it arbitrarily closely and stay close. Function series work the same way, point by point.
+> **Reference answer**: that the sequence of partial sums converges to $\dfrac{\pi}{4}$ — for any tolerance there is an index beyond which every partial sum lies within it. The partial sums themselves remain rational and never equal $\dfrac{\pi}{4}$, but they approach it arbitrarily closely and stay close. Function series work the same way, point by point.
 
 **3. Why must the function's value at the jump be set to $0$?**
 
-Reference answer: because the series' limit there is fixed by the cosines. At $x=0.5$ every $\cos(k\pi x)$ with odd $k$ equals $0$, so every partial sum is $0$ and the limit is $0$. For the identity to hold, the step function must take the midpoint of the jump at that point. The series converges to a version of the function that agrees almost everywhere, with isolated points needing separate conventions.
+> **Reference answer**: because the series' limit there is fixed by the cosines. At $x=0.5$ every $\cos(k\pi x)$ with odd $k$ equals $0$, so every partial sum is $0$ and the limit is $0$. For the identity to hold, the step function must take the midpoint of the jump at that point. The series converges to a version of the function that agrees almost everywhere, with isolated points needing separate conventions.
 
 **4. Why does $\int_0^1 f(t)e^{-2\pi int}dt$ isolate $c_n$?**
 
-Reference answer: multiplying by $e^{-2\pi int}$ shifts every frequency down by $n$. A term originally at frequency $k$ becomes $k-n$, completes $k-n$ whole turns over $[0,1]$, and therefore integrates to zero; only the $k=n$ term becomes frequency zero, stops rotating, and integrates to exactly its coefficient $c_n$. In essence this exploits the orthogonality of complex exponentials on $[0,1]$.
+> **Reference answer**: multiplying by $e^{-2\pi int}$ shifts every frequency down by $n$. A term originally at frequency $k$ becomes $k-n$, completes $k-n$ whole turns over $[0,1]$, and therefore integrates to zero; only the $k=n$ term becomes frequency zero, stops rotating, and integrates to exactly its coefficient $c_n$. In essence this exploits the orthogonality of complex exponentials on $[0,1]$.
 
 **5. Why does a counter-rotating pair produce an oscillation on the real axis?**
 
-Reference answer: the pair is $c e^{2\pi it}$ and $\bar c e^{-2\pi it}$ — equal length, conjugate. Their imaginary parts are equal and opposite, so they cancel on addition, leaving $2\lvert c\rvert\cos(2\pi t+\varphi)$, a cosine along the real axis. Frequencies $1$ and $-1$ give the fundamental sine component, and higher pairs give the harmonics.
+> **Reference answer**: the pair is $c e^{2\pi it}$ and $\bar c e^{-2\pi it}$ — equal length, conjugate. Their imaginary parts are equal and opposite, so they cancel on addition, leaving $2\lvert c\rvert\cos(2\pi t+\varphi)$, a cosine along the real axis. Frequencies $1$ and $-1$ give the fundamental sine component, and higher pairs give the harmonics.
 
 ## How it connects
 

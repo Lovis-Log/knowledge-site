@@ -2,7 +2,7 @@
 slug: "13-infinitely-repeated-games"
 title: "Infinitely Repeated Games: The Discount Factor Decides Whether Cooperation Holds"
 summary: "Remove the artificial last period and backward induction loses its starting point. The prisoner's dilemma acquires a cooperative equilibrium for the first time: grim trigger is subgame perfect whenever δ ≥ 1/3. The gentler tit-for-tat, by contrast, works only when δ is exactly 1/3."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -35,22 +35,14 @@ Finally Ball examines a strategy that looks more sensible — **tit for tat**, w
 | Time | Topic |
 | --- | --- |
 | 0:31 | Motivation: many interactions have no natural last period |
-| 1:26 | The finite result is driven by the endgame; backward induction flattens everything |
 | 3:42 | Framework: the same stage game repeated forever, history fully observed |
 | 5:40 | Payoffs become discounted sums, $\delta\in(0,1)$ |
-| 9:22 | Reading one: interest and inflation, $\delta=\dfrac{1}{1+r}$ |
-| 11:29 | Reading two: the game ends each period with probability $1-\delta$ |
-| 13:21 | Reading three: pure impatience |
-| 14:35 | Written $G(\delta)$: "infinite" alone does not pin down the game |
 | 15:21 | A strategy maps histories to actions |
 | 24:20 | Every history starts a subgame, and the future is still infinite |
-| 28:35 | Factoring out $\delta^t$: a subgame looks only forward |
 | 34:01 | Always-defect is still an SPNE with an infinite horizon |
 | 42:11 | The grim trigger strategy |
-| 46:50 | Intuition: larger $\delta$ makes cooperation easier to sustain |
 | 50:13 | Splitting histories by whether they contain D |
 | 1:03:36 | The condition $\dfrac{2}{1-\delta}\ge 3$, i.e. $\delta\ge \dfrac{1}{3}$ |
-| 1:09:40 | Tit for tat: copy the opponent's last action |
 | 1:21:40 | Tit for tat is an SPNE only at $\delta=\dfrac{1}{3}$ |
 
 ## Why remove the last period
@@ -124,7 +116,7 @@ Use the one-shot deviation principle. Fix any history $h$ and look at player 1.
 
 The two differ only in today: $0$ against $-1$. The deviation is strictly worse.
 
-Ball stresses an easy mistake here. One might think: "since we are testing the equilibrium 'always defect', it is enough to check histories where everyone has always defected." **It is not.** The one-shot deviation principle requires checking **every** history, including histories that never occur under this profile — for instance a history of uninterrupted cooperation. The reason is the one that keeps recurring: non-credible threats. A history may be unreachable precisely because someone is supposed to do something foolish there, and planning to do something foolish is itself what breaks the equilibrium.
+> **Pitfall**: Ball stresses an easy mistake here. One might think: "since we are testing the equilibrium 'always defect', it is enough to check histories where everyone has always defected." **It is not.** The one-shot deviation principle requires checking **every** history, including histories that never occur under this profile — for instance a history of uninterrupted cooperation. The reason is the one that keeps recurring: non-credible threats. A history may be unreachable precisely because someone is supposed to do something foolish there, and planning to do something foolish is itself what breaks the equilibrium.
 
 ## Grim trigger: making cooperation an equilibrium
 
@@ -146,31 +138,31 @@ The answer is not self-punishment but **anticipating the other's punishment**. P
 
 **Verification.** There are infinitely many histories, so they cannot be checked one by one; they are grouped according to the strategy's own structure.
 
-**Group one: histories already containing $D$.** By the strategy both defect today, tomorrow, and forever. Consider a one-shot deviation by player 1 (switching to cooperate):
-
-- No deviation: $(D,D)$ today, 0, and 0 forever after.
-- Deviation: $(C,D)$ today, $-1$; thereafter the history still contains $D$, so both defect forever, all 0.
-
-Strictly worse. This group holds for every $\delta$, with no condition.
-
-**Group two: histories containing no $D$.** By the strategy both cooperate today and keep cooperating forever. Player 1's one-shot deviation is to defect today:
-
-- No deviation: 2 every period, discounted sum $2+\delta\cdot2+\delta^2\cdot2+\cdots=\dfrac{2}{1-\delta}$.
-- Deviation: $(D,C)$ today, 3; but from tomorrow the history contains $D$, both defect forever, 0 each period. The stream is $3+0+0+\cdots=3$.
-
-So the condition is
-
-$$
-\frac{2}{1-\delta}\ \ge\ 3 .
-$$
-
-Multiply by $1-\delta>0$: $2\ge 3-3\delta$, hence $3\delta\ge 1$, that is
-
-$$
-\delta\ \ge\ \frac{1}{3}.
-$$
-
-Equality is allowed, since there the deviation pays exactly the same and Nash equilibrium uses a weak inequality.
+> **Derivation** **Group one: histories already containing $D$.** By the strategy both defect today, tomorrow, and forever. Consider a one-shot deviation by player 1 (switching to cooperate):
+>
+> - No deviation: $(D,D)$ today, 0, and 0 forever after.
+> - Deviation: $(C,D)$ today, $-1$; thereafter the history still contains $D$, so both defect forever, all 0.
+>
+> Strictly worse. This group holds for every $\delta$, with no condition.
+>
+> **Group two: histories containing no $D$.** By the strategy both cooperate today and keep cooperating forever. Player 1's one-shot deviation is to defect today:
+>
+> - No deviation: 2 every period, discounted sum $2+\delta\cdot2+\delta^2\cdot2+\cdots=\dfrac{2}{1-\delta}$.
+> - Deviation: $(D,C)$ today, 3; but from tomorrow the history contains $D$, both defect forever, 0 each period. The stream is $3+0+0+\cdots=3$.
+>
+> So the condition is
+>
+> $$
+> \frac{2}{1-\delta}\ \ge\ 3 .
+> $$
+>
+> Multiply by $1-\delta>0$: $2\ge 3-3\delta$, hence $3\delta\ge 1$, that is
+>
+> $$
+> \delta\ \ge\ \frac{1}{3}.
+> $$
+>
+> Equality is allowed, since there the deviation pays exactly the same and Nash equilibrium uses a weak inequality.
 
 **What the threshold means.** Defecting once gains $3-2=1$ today and costs $2-0=2$ every period thereafter. The present value of losing 2 forever is $\delta\cdot \dfrac{2}{1-\delta}$, and requiring it to cover 1 gives
 
@@ -179,6 +171,8 @@ $$
 $$
 
 the same condition read differently. Ball notes this reading is useful in exams: if you derive something like $\delta\le 3$, the sign has gone wrong — the threshold must have the form "$\delta$ at least something", because more patience can only help sustain cooperation.
+
+> **Theorem (Grim-trigger equilibrium)** In the infinitely repeated prisoner's dilemma, the grim-trigger strategy is a subgame-perfect Nash equilibrium if and only if $\delta\ge\dfrac{1}{3}$.
 
 **Outcome and strategy must be separated.** A student asks whether, since the equilibrium has us cooperating forever, one may say "the equilibrium is cooperate forever". Ball says no. The **outcome** is $(C,C),(C,C),\dots$, the path the profile generates; the **strategy** is the piecewise function above, which prescribes very different behaviour at histories that would follow a deviation. And the profile's **outcome** is permanent cooperation for every $\delta$; it is an **equilibrium** only when $\dfrac{\delta\ge1}{3}$. The two statements must be kept apart.
 
@@ -196,38 +190,38 @@ Ball notes that "copy the opponent's last action" does not yet define a strategy
 
 **But apart from $\delta=\dfrac{1}{3}$, it is not an SPNE.** Group histories by what happened yesterday: $(C,C)$, $(C,D)$, $(D,C)$, $(D,D)$, with the empty history folded into the $(C,C)$ group because cooperation is played there.
 
-Two groups suffice to make the point.
+> **Proof** Two groups suffice to make the point.
+>
+> **Group $(C,C)$, including the empty history.** Following: cooperate today, tomorrow, forever, paying $\dfrac{2}{1-\delta}$. One-shot deviation (defect today): today $(D,C)$ pays 3; tomorrow the opponent copies my $D$ while I copy the opponent's $C$, giving $(C,D)$ and $-1$; the day after it returns to $(D,C)$. The stream is
+>
+> $$
+> 3,\ -1,\ 3,\ -1,\ \dots
+> $$
+>
+> Pairing adjacent periods gives $(3-\delta)\big(1+\delta^{2}+\delta^{4}+\cdots\big)$, so the discounted sum is
+>
+> $$
+> \frac{3-\delta}{1-\delta^2}.
+> $$
+>
+> **Group $(C,D)$ (I cooperated yesterday, the opponent defected).** Following: today I copy the opponent's $D$ and the opponent copies my $C$, so $(D,C)$ pays 3; tomorrow it reverses to $(C,D)$ and $-1$. Following therefore yields exactly $3,-1,3,-1,\dots$. A one-shot deviation (cooperate today instead): today $(C,C)$ pays 2, and thereafter both keep cooperating, so the stream is $2,2,2,\dots$.
+>
+> **The two streams have swapped.** In the first group, "follow" means cooperate forever and "deviate" means alternate; in the second, the reverse. Hence:
+>
+> - If "cooperate forever" beats "alternate", deviating in the second group pays — TFT is not an equilibrium.
+> - If "alternate" beats "cooperate forever", deviating in the first group pays — TFT is not an equilibrium either.
+>
+> **The only way both can fail to pay is for the two streams to be equal.** Set
+>
+> $$
+> \frac{2}{1-\delta}=\frac{3-\delta}{1-\delta^2}=\frac{3-\delta}{(1-\delta)(1+\delta)} .
+> $$
+>
+> Cancelling $\dfrac{1}{1-\delta}$ gives $2=\dfrac{3-\delta}{1+\delta}$, i.e. $2+2\delta=3-\delta$, hence $3\delta=1$ and $\delta=\dfrac13$.
+>
+> This is the check Ball invites: **tit for tat is subgame perfect only when $\delta$ is exactly $\dfrac{1}{3}$.** Slightly higher or lower and it breaks.
 
-**Group $(C,C)$, including the empty history.** Following: cooperate today, tomorrow, forever, paying $\dfrac{2}{1-\delta}$. One-shot deviation (defect today): today $(D,C)$ pays 3; tomorrow the opponent copies my $D$ while I copy the opponent's $C$, giving $(C,D)$ and $-1$; the day after it returns to $(D,C)$. The stream is
-
-$$
-3,\ -1,\ 3,\ -1,\ \dots
-$$
-
-Pairing adjacent periods gives $(3-\delta)\big(1+\delta^{2}+\delta^{4}+\cdots\big)$, so the discounted sum is
-
-$$
-\frac{3-\delta}{1-\delta^2}.
-$$
-
-**Group $(C,D)$ (I cooperated yesterday, the opponent defected).** Following: today I copy the opponent's $D$ and the opponent copies my $C$, so $(D,C)$ pays 3; tomorrow it reverses to $(C,D)$ and $-1$. Following therefore yields exactly $3,-1,3,-1,\dots$. A one-shot deviation (cooperate today instead): today $(C,C)$ pays 2, and thereafter both keep cooperating, so the stream is $2,2,2,\dots$.
-
-**The two streams have swapped.** In the first group, "follow" means cooperate forever and "deviate" means alternate; in the second, the reverse. Hence:
-
-- If "cooperate forever" beats "alternate", deviating in the second group pays — TFT is not an equilibrium.
-- If "alternate" beats "cooperate forever", deviating in the first group pays — TFT is not an equilibrium either.
-
-**The only way both can fail to pay is for the two streams to be equal.** Set
-
-$$
-\frac{2}{1-\delta}=\frac{3-\delta}{1-\delta^2}=\frac{3-\delta}{(1-\delta)(1+\delta)} .
-$$
-
-Cancelling $\dfrac{1}{1-\delta}$ gives $2=\dfrac{3-\delta}{1+\delta}$, i.e. $2+2\delta=3-\delta$, hence $3\delta=1$ and $\delta=\dfrac13$.
-
-This is the check Ball invites: **tit for tat is subgame perfect only when $\delta$ is exactly $\dfrac{1}{3}$.** Slightly higher or lower and it breaks.
-
-**What the result means.** Tit for tat looks far more reasonable than grim trigger — the punishment lasts one period and then offers a fresh start. But precisely because the punishment is light, it cannot hold for most $\delta$: either it is too weak to offset the temptation, or it is too costly to carry out (at a $(C,D)$ history, continuing to punish hurts the punisher). Grim trigger works because its punishment is heavy enough that no fine calculation is needed.
+> **Key takeaway**: Tit for tat looks far more reasonable than grim trigger — the punishment lasts one period and then offers a fresh start. But precisely because the punishment is light, it cannot hold for most $\delta$: either it is too weak to offset the temptation, or it is too costly to carry out (at a $(C,D)$ history, continuing to punish hurts the punisher). Grim trigger works because its punishment is heavy enough that no fine calculation is needed.
 
 Ball adds that this explains why TFT does well in real prisoner's dilemma tournaments yet is fragile as a theoretical prediction: it depends on a knife-edge parameter value.
 
@@ -244,24 +238,24 @@ Ball adds that this explains why TFT does well in real prisoner's dilemma tourna
 
 **1. Why can a subgame's payoff be written as the discounted sum "from today", ignoring the past?**
 
-Because the earlier payoffs are already determined and form a constant; factoring it out leaves $\delta^t$ times a discounted sum from today. By VNM utility, adding the same constant to all outcomes, or multiplying all by the same positive number, leaves the preference ordering unchanged. So the optimal choice inside the subgame depends only on the forward-looking part. Ball stresses this is an equivalence, not an approximation.
+> **Reference answer**: Because the earlier payoffs are already determined and form a constant; factoring it out leaves $\delta^t$ times a discounted sum from today. By VNM utility, adding the same constant to all outcomes, or multiplying all by the same positive number, leaves the preference ordering unchanged. So the optimal choice inside the subgame depends only on the forward-looking part. Ball stresses this is an equivalence, not an approximation.
 
 **2. Why can't the check that "always defect" is an SPNE be confined to histories where everyone has always defected?**
 
-Because SPNE requires a Nash equilibrium in every subgame, including subgames that are never reached. A history may be unreachable precisely because someone is required there to do something they would not want to do after the fact — which is exactly a non-credible threat. Checking only the realised path would miss all of that. It is also why the grouping must cover all histories, not just those on the equilibrium path.
+> **Reference answer**: Because SPNE requires a Nash equilibrium in every subgame, including subgames that are never reached. A history may be unreachable precisely because someone is required there to do something they would not want to do after the fact — which is exactly a non-credible threat. Checking only the realised path would miss all of that. It is also why the grouping must cover all histories, not just those on the equilibrium path.
 
 **3. Why is the grim trigger threshold $\dfrac{\delta\ge1}{3}$?**
 
-Because defecting once gains $3-2=1$ today and costs $2-0=2$ every period afterwards. The present value of losing 2 forever is $\dfrac{\delta\cdot2}{1-\delta}$; requiring it to cover 1 gives $\dfrac{\delta\ge1}{3}$. The other route compares the two streams: cooperation pays $\dfrac{2}{1-\delta}$ and defection pays 3, and the former must be at least the latter — the same threshold.
+> **Reference answer**: Because defecting once gains $3-2=1$ today and costs $2-0=2$ every period afterwards. The present value of losing 2 forever is $\dfrac{\delta\cdot2}{1-\delta}$; requiring it to cover 1 gives $\dfrac{\delta\ge1}{3}$. The other route compares the two streams: cooperation pays $\dfrac{2}{1-\delta}$ and defection pays 3, and the former must be at least the latter — the same threshold.
 
 **4. Under grim trigger, after $(C,D)$ in period 0, why does even the defector defect in period 1?**
 
-Because they expect to be punished. The opponent's history contains $D$ (the defector put it there), so the opponent will certainly play $D$ in period 1; given that, playing $D$ gets $0$ where playing $C$ gets $-1$ — defecting too at least salvages something. This is not self-punishment but a response to anticipated punishment. Ball highlights it because it looks like self-punishment and is easy to misread.
+> **Reference answer**: Because they expect to be punished. The opponent's history contains $D$ (the defector put it there), so the opponent will certainly play $D$ in period 1; given that, playing $D$ gets $0$ where playing $C$ gets $-1$ — defecting too at least salvages something. This is not self-punishment but a response to anticipated punishment. Ball highlights it because it looks like self-punishment and is easy to misread.
 
 **5. Why does tit for tat work only at $\delta=\dfrac{1}{3}$?**
 
-Because the two groups of histories give exactly reversed comparisons. At a $(C,C)$ history, following pays permanent cooperation $\dfrac{2}{1-\delta}$ and deviating pays the alternating stream $\dfrac{3-\delta}{1-\delta^2}$; at a $(C,D)$ history the two swap. So unless the streams are equal, one group always has a profitable deviation. Setting them equal gives $\delta=\dfrac{1}{3}$ exactly. It is a knife-edge case, not a robust conclusion.
+> **Reference answer**: Because the two groups of histories give exactly reversed comparisons. At a $(C,C)$ history, following pays permanent cooperation $\dfrac{2}{1-\delta}$ and deviating pays the alternating stream $\dfrac{3-\delta}{1-\delta^2}$; at a $(C,D)$ history the two swap. So unless the streams are equal, one group always has a profitable deviation. Setting them equal gives $\delta=\dfrac{1}{3}$ exactly. It is a knife-edge case, not a robust conclusion.
 
 **6. If $\delta$ is small, say 0.1, does grim trigger still work? Why should intuition agree?**
 
-No. At $\delta=0.1$, $\dfrac{2}{1-0.1}\approx2.22<3$, so defecting pays. Intuitively, a small $\delta$ makes the future nearly irrelevant: the extra 1 today is real, while losing 2 every period from tomorrow is discounted almost to nothing. The extreme case $\delta=0$ is the one-shot game, whose only equilibrium is defection — consistent with last lecture.
+> **Reference answer**: No. At $\delta=0.1$, $\dfrac{2}{1-0.1}\approx2.22<3$, so defecting pays. Intuitively, a small $\delta$ makes the future nearly irrelevant: the extra 1 today is real, while losing 2 every period from tomorrow is discounted almost to nothing. The extreme case $\delta=0$ is the one-shot game, whose only equilibrium is defection — consistent with last lecture.

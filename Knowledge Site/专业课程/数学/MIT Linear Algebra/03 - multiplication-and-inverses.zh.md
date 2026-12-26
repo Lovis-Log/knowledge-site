@@ -2,7 +2,7 @@
 slug: "03-multiplication-and-inverses"
 title: "矩阵乘法与逆矩阵：五种算法与 Gauss-Jordan"
 summary: "矩阵乘法可以从元素、列、行、列乘行、分块五个角度看，答案相同；方阵可逆当且仅当不存在非零向量被它送到零；Gauss-Jordan 用增广矩阵一次求出逆。"
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -29,18 +29,13 @@ sources:
 | 时间 | 内容 |
 | --- | --- |
 | 0:08 | 矩阵乘法的规则 |
-| 1:24 | $C_{ij}$ 是行与列的点积 |
 | 4:57 | 矩形矩阵的乘法 |
 | 7:09 | 第二种看法：$A$ 乘 $B$ 的各列 |
-| 9:57 | 结果列是 $A$ 的列的组合 |
 | 11:27 | 结果行是 $B$ 的行的组合 |
-| 18:28 | 分块乘法 |
 | 24:20 | 可逆与奇异 |
 | 29:05 | 非零 $\mathbf{x}$ 使 $A\mathbf{x}=\mathbf{0}$ 则不可逆 |
-| 30:02 | 列的组合为零则不可逆 |
 | 36:07 | Gauss-Jordan：一次解 $n$ 个方程组 |
 | 38:32 | 把 $A$ 化成单位矩阵 |
-| 42:01 | 用老办法验证 |
 | 46:12 | 求逆的完整流程 |
 
 ## 五种看法
@@ -186,7 +181,7 @@ $$
 
 但 $\mathbf{x}=[3,-1]^T$ 不是零向量，矛盾。所以 $A^{-1}$ 不存在。
 
-> **一句话总结：** 方阵不可逆，等价于存在非零向量被它压成零；一旦信息被压掉，就没有矩阵能还原。
+> **关键结论**：方阵不可逆，等价于存在非零向量被它压成零；一旦信息被压掉，就没有矩阵能还原。
 
 这个判据会在后面变成「零空间是否只有零向量」以及「行列式是否为零」。
 
@@ -260,27 +255,28 @@ A^{-1}A=
 \begin{bmatrix}1&0\\0&1\end{bmatrix}.
 $$
 
-### 为什么右边会变成逆
+> **推导**：为什么右边会变成逆
+>
+> 把每一步消元写成矩阵 $E_1,E_2,\dots$，合起来记为
+>
+> $$
+> E=E_k\cdots E_2E_1.
+> $$
+>
+> 对增广矩阵左乘 $E$：
+>
+> $$
+> E\,[A\mid I]=[EA\mid E].
+> $$
+>
+> 消元完成时 $EA=I$。由逆的定义，$E=A^{-1}$。于是右边
+>
+> $$
+> E\,I=E=A^{-1}.
+> $$
+>
+> 这就是 Gauss-Jordan 的全部原理：**把 $A$ 化成 $I$ 的那串行操作，作用在 $I$ 上就得到 $A^{-1}$。**
 
-把每一步消元写成矩阵 $E_1,E_2,\dots$，合起来记为
-
-$$
-E=E_k\cdots E_2E_1.
-$$
-
-对增广矩阵左乘 $E$：
-
-$$
-E\,[A\mid I]=[EA\mid E].
-$$
-
-消元完成时 $EA=I$。由逆的定义，$E=A^{-1}$。于是右边
-
-$$
-E\,I=E=A^{-1}.
-$$
-
-这就是 Gauss-Jordan 的全部原理：**把 $A$ 化成 $I$ 的那串行操作，作用在 $I$ 上就得到 $A^{-1}$。**
 
 ## 本讲结论
 
@@ -291,63 +287,65 @@ $$
 - 奇异矩阵的列共线（更一般地，线性相关），无法组合出单位矩阵的列。
 - Gauss-Jordan 对 $[A\mid I]$ 做完整消元，左边化为 $I$ 时右边就是 $A^{-1}$。
 
+> **易错点**：以为奇异只影响一个方程或行变换能恢复信息：奇异矩阵的列线性相关，不可能组合出单位矩阵的列。
+
 ## 理解检验
 
 **1. 用元素公式写出 $C_{23}$ 的求和表达式，并说明 $A$、$B$ 的形状限制。**
 
-参考答案：
-$$
-C_{23}=\sum_{k=1}^{n}A_{2k}B_{k3}=A_{21}B_{13}+A_{22}B_{23}+\cdots+A_{2n}B_{n3},
-$$
-即 $A$ 的第二行与 $B$ 的第三列做点积。形状限制：若 $A$ 是 $m\times n$、$B$ 是 $n\times p$，则 $C$ 是 $m\times p$。要能写出 $C_{23}$，必须 $m\ge2$、$p\ge3$；$A$ 的列数必须等于 $B$ 的行数 $n$，这是乘法有定义的唯一条件。
+> **参考答案**：
+> $$
+> C_{23}=\sum_{k=1}^{n}A_{2k}B_{k3}=A_{21}B_{13}+A_{22}B_{23}+\cdots+A_{2n}B_{n3},
+> $$
+> 即 $A$ 的第二行与 $B$ 的第三列做点积。形状限制：若 $A$ 是 $m\times n$、$B$ 是 $n\times p$，则 $C$ 是 $m\times p$。要能写出 $C_{23}$，必须 $m\ge2$、$p\ge3$；$A$ 的列数必须等于 $B$ 的行数 $n$，这是乘法有定义的唯一条件。
 
 **2. 为什么 $C$ 的列一定是 $A$ 的列的组合？用「矩阵乘向量」的定义解释。**
 
-参考答案：把 $B$ 按列拆成 $\mathbf{b}_1,\dots,\mathbf{b}_p$，则 $C$ 的第 $j$ 列就是 $A\mathbf{b}_j$。而矩阵乘向量的定义正是「以 $\mathbf{b}_j$ 的分量为权重，对 $A$ 的列做线性组合」：
-$$
-A\mathbf{b}_j=\sum_{k=1}^{n}b_{kj}\,\mathbf{a}_k .
-$$
-所以 $C$ 的每一列都落在 $A$ 的列张成的空间里，系数就是 $B$ 第 $j$ 列的那些数。这也解释了为什么 $C$ 的列数等于 $B$ 的列数、而每个列向量都由 $A$ 的列生成。
+> **参考答案**：把 $B$ 按列拆成 $\mathbf{b}_1,\dots,\mathbf{b}_p$，则 $C$ 的第 $j$ 列就是 $A\mathbf{b}_j$。而矩阵乘向量的定义正是「以 $\mathbf{b}_j$ 的分量为权重，对 $A$ 的列做线性组合」：
+> $$
+> A\mathbf{b}_j=\sum_{k=1}^{n}b_{kj}\,\mathbf{a}_k .
+> $$
+> 所以 $C$ 的每一列都落在 $A$ 的列张成的空间里，系数就是 $B$ 第 $j$ 列的那些数。这也解释了为什么 $C$ 的列数等于 $B$ 的列数、而每个列向量都由 $A$ 的列生成。
 
 **3. 证明 $[2,3,4]^T[1,6]$ 的行空间是一条线、列空间也是一条线。**
 
-参考答案：先算乘积：
-$$
-\begin{bmatrix}2\\3\\4\end{bmatrix}\begin{bmatrix}1&6\end{bmatrix}
-=\begin{bmatrix}2&12\\3&18\\4&24\end{bmatrix}.
-$$
-列空间：第 1 列是 $[2,3,4]^T$，第 2 列是 $6[2,3,4]^T$，两列都是同一个向量的倍数，所以列空间是 $\operatorname{span}\{[2,3,4]^T\}$，一条过原点的直线。行空间：第一行是 $[2,12]=2[1,6]$，第二行是 $3[1,6]$，第三行是 $4[1,6]$，所以行空间是 $\operatorname{span}\{[1,6]\}$，也是一条线。两者维数都是 1，这正是秩一矩阵的特征：它把整个平面压到一条线上。
+> **参考答案**：先算乘积：
+> $$
+> \begin{bmatrix}2\\3\\4\end{bmatrix}\begin{bmatrix}1&6\end{bmatrix}
+> =\begin{bmatrix}2&12\\3&18\\4&24\end{bmatrix}.
+> $$
+> 列空间：第 1 列是 $[2,3,4]^T$，第 2 列是 $6[2,3,4]^T$，两列都是同一个向量的倍数，所以列空间是 $\operatorname{span}\{[2,3,4]^T\}$，一条过原点的直线。行空间：第一行是 $[2,12]=2[1,6]$，第二行是 $3[1,6]$，第三行是 $4[1,6]$，所以行空间是 $\operatorname{span}\{[1,6]\}$，也是一条线。两者维数都是 1，这正是秩一矩阵的特征：它把整个平面压到一条线上。
 
 **4. 用零空间论证说明 $\begin{bmatrix}1&3\\2&6\end{bmatrix}$ 不可逆。**
 
-参考答案：取非零向量 $\mathbf{x}=[3,-1]^T$，计算
-$$
-\begin{bmatrix}1&3\\2&6\end{bmatrix}\begin{bmatrix}3\\-1\end{bmatrix}
-=\begin{bmatrix}3-3\\6-6\end{bmatrix}=\begin{bmatrix}0\\0\end{bmatrix}.
-$$
-若 $A^{-1}$ 存在，两边左乘 $A^{-1}$：
-$$
-A^{-1}A\mathbf{x}=A^{-1}\mathbf{0}\;\Longrightarrow\;\mathbf{x}=\mathbf{0},
-$$
-与 $\mathbf{x}\ne\mathbf{0}$ 矛盾。所以不存在逆矩阵。直观上，两个不同的输入（$\mathbf 0$ 与 $[3,-1]^T$）被映到同一个输出，信息已经丢失，无法唯一还原。
+> **参考答案**：取非零向量 $\mathbf{x}=[3,-1]^T$，计算
+> $$
+> \begin{bmatrix}1&3\\2&6\end{bmatrix}\begin{bmatrix}3\\-1\end{bmatrix}
+> =\begin{bmatrix}3-3\\6-6\end{bmatrix}=\begin{bmatrix}0\\0\end{bmatrix}.
+> $$
+> 若 $A^{-1}$ 存在，两边左乘 $A^{-1}$：
+> $$
+> A^{-1}A\mathbf{x}=A^{-1}\mathbf{0}\;\Longrightarrow\;\mathbf{x}=\mathbf{0},
+> $$
+> 与 $\mathbf{x}\ne\mathbf{0}$ 矛盾。所以不存在逆矩阵。直观上，两个不同的输入（$\mathbf 0$ 与 $[3,-1]^T$）被映到同一个输出，信息已经丢失，无法唯一还原。
 
 **5. 对 $A=\begin{bmatrix}1&3\\2&7\end{bmatrix}$ 完整执行 Gauss-Jordan，并验证结果。**
 
-参考答案：从增广矩阵出发，
-$$
-\left[\begin{array}{cc|cc}1&3&1&0\\2&7&0&1\end{array}\right]
-\xrightarrow{R_2-2R_1}
-\left[\begin{array}{cc|cc}1&3&1&0\\0&1&-2&1\end{array}\right]
-\xrightarrow{R_1-3R_2}
-\left[\begin{array}{cc|cc}1&0&7&-3\\0&1&-2&1\end{array}\right].
-$$
-左边已是 $I$，所以 $A^{-1}=\begin{bmatrix}7&-3\\-2&1\end{bmatrix}$。验证：
-$$
-A^{-1}A=\begin{bmatrix}7&-3\\-2&1\end{bmatrix}\begin{bmatrix}1&3\\2&7\end{bmatrix}
-=\begin{bmatrix}7-6&21-21\\-2+2&-6+7\end{bmatrix}
-=\begin{bmatrix}1&0\\0&1\end{bmatrix}.
-$$
-原理是：把这串行操作记为 $E$，则 $E[A\mid I]=[EA\mid E]=[I\mid A^{-1}]$，所以右边的变化正是 $A^{-1}$ 本身。
+> **参考答案**：从增广矩阵出发，
+> $$
+> \left[\begin{array}{cc|cc}1&3&1&0\\2&7&0&1\end{array}\right]
+> \xrightarrow{R_2-2R_1}
+> \left[\begin{array}{cc|cc}1&3&1&0\\0&1&-2&1\end{array}\right]
+> \xrightarrow{R_1-3R_2}
+> \left[\begin{array}{cc|cc}1&0&7&-3\\0&1&-2&1\end{array}\right].
+> $$
+> 左边已是 $I$，所以 $A^{-1}=\begin{bmatrix}7&-3\\-2&1\end{bmatrix}$。验证：
+> $$
+> A^{-1}A=\begin{bmatrix}7&-3\\-2&1\end{bmatrix}\begin{bmatrix}1&3\\2&7\end{bmatrix}
+> =\begin{bmatrix}7-6&21-21\\-2+2&-6+7\end{bmatrix}
+> =\begin{bmatrix}1&0\\0&1\end{bmatrix}.
+> $$
+> 原理是：把这串行操作记为 $E$，则 $E[A\mid I]=[EA\mid E]=[I\mid A^{-1}]$，所以右边的变化正是 $A^{-1}$ 本身。
 
 ## 与前后课的关系
 

@@ -2,7 +2,7 @@
 slug: 21-uniform-convergence
 title: "Arc Length, Pointwise and Uniform Convergence"
 summary: "Partitions and the mean value theorem explain where the arc length formula comes from, and the unit circle yields an integral representation of arccos. The lecture then separates pointwise from uniform convergence, uses x^n to show they differ, and proves the Weierstrass M-test together with uniform convergence of power series on compact subintervals."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [real-analysis, uniform-convergence, arc-length, power-series]
@@ -31,7 +31,7 @@ The difference looks technical but decides whether limits may be exchanged with 
 | --- | --- |
 | 0:00 | Arc length: definition and justification via partitions, the mean value theorem, and Riemann sums |
 | 10:29 | Example: $\gamma(s)=(s,s^2)$ on $[0,1]$ |
-| 11:44 | Example: the unit circle, giving $\arccos x=\int_x^1\frac{ds}{\sqrt{1-s^2}}$ |
+| 11:44 | Example: the unit circle, giving $\arccos x=\int_x^1\dfrac{ds}{\sqrt{1-s^2}}$ |
 | 21:09 | Differentiating an integral with the variable in the lower limit; $\arccos'(x)$ |
 | 27:26 | Pointwise convergence: definition and examples |
 | 37:21 | Uniform convergence; uniform implies pointwise |
@@ -209,9 +209,9 @@ $$
 
 The only change: **the same $N$ must work for every $x$** — that is, $N=N(\varepsilon)$. Equivalently, uniform convergence is $\sup_{x\in I}|f_n(x)-f(x)|\to0$, compressing "for all $x$" into one number free of $x$ (the supremum may be $+\infty$).
 
-**Lemma.** Uniform convergence implies pointwise convergence.
+> **Lemma**: Uniform convergence implies pointwise convergence.
 
-**Proof.** Given $x$ and $\varepsilon$, take the $N$ from the uniform definition. It works for all $x$, in particular for this one, so $n>N$ gives $|f_n(x)-f(x)|<\varepsilon$. That is pointwise convergence (with the extra information that $N$ does not depend on $x$). $\square$
+> **Proof**: Given $x$ and $\varepsilon$, take the $N$ from the uniform definition. It works for all $x$, in particular for this one, so $n>N$ gives $|f_n(x)-f(x)|<\varepsilon$. That is pointwise convergence (with the extra information that $N$ does not depend on $x$). $\square$
 
 The converse fails; the next example shows it.
 
@@ -219,21 +219,27 @@ The converse fails; the next example shows it.
 
 As above, $f_n(x)=x^n\to f$ pointwise, where $f(1)=1$ and $f(x)=0$ for $x<1$. But the convergence is **not uniform**.
 
-**Proof.** Each $f_n$ is continuous, with $f_n(0)=0$ and $f_n(1)=1$. By the intermediate value theorem there is $x_n\in(0,1)$ with
+> **Proof**: Each $f_n$ is continuous, with $f_n(0)=0$ and $f_n(1)=1$. By the intermediate value theorem there is $x_n\in(0,1)$ with
+>
+> $$
+> f_n(x_n)=x_n^n=\frac12
+> $$
+>
+> (explicitly $x_n=(\dfrac{1}{2})^{\frac{1}{n}}$, and $x_n\to1$). Since $x_n<1$, $f(x_n)=0$, so
+>
+> $$
+> |f_n(x_n)-f(x_n)|=\frac12 .
+> $$
+>
+> Take $\varepsilon=\dfrac14$. If convergence were uniform, some $N$ would make $|f_n(x)-f(x)|<\dfrac14$ for **all** $x$ whenever $n>N$. But for any $n>N$, the corresponding point $x_n\in(0,1)$ still has gap $\dfrac12>\dfrac14$, a contradiction. $\square$
 
-$$
-f_n(x_n)=x_n^n=\frac12
-$$
+Geometrically, every $f_n$ climbs from $0$ to $1$ and must pass through $\dfrac12$; that "half-height point" moves right toward $1$ as $n$ grows. The limit function is $0$ there, so the error stays at $\dfrac12$ no matter how large $n$ is. **Pointwise convergence only promises that each fixed point eventually becomes accurate; it does not promise that the whole interval becomes accurate at once.**
 
-(explicitly $x_n=(\dfrac{1}{2})^{\frac{1}{n}}$, and $x_n\to1$). Since $x_n<1$, $f(x_n)=0$, so
+When reading the plot, watch the right edge: each $x^n$ steepens near $x=1$, and the three dots on the golden dashed line mark the half-height points $x_n$ for $n=2,5,20$. Their vertical coordinate is always $\dfrac12$, while the limit function equals $0$ there.
 
-$$
-|f_n(x_n)-f(x_n)|=\frac12 .
-$$
+![Curves xⁿ on [0,1] for n=2, 5 and 20 converge pointwise to the limit 0 for x<1 and 1 at x=1; the golden dashed line y=1/2 meets the curves at half-height points that move right as n grows, showing non-uniform convergence](/images/pro-mit-analysis-discrete/uniform-convergence-en.svg)
 
-Take $\varepsilon=\frac14$. If convergence were uniform, some $N$ would make $|f_n(x)-f(x)|<\frac14$ for **all** $x$ whenever $n>N$. But for any $n>N$, the corresponding point $x_n\in(0,1)$ still has gap $\frac12>\frac14$, a contradiction. $\square$
-
-Geometrically, every $f_n$ climbs from $0$ to $1$ and must pass through $\frac12$; that "half-height point" moves right toward $1$ as $n$ grows. The limit function is $0$ there, so the error stays at $\frac12$ no matter how large $n$ is. **Pointwise convergence only promises that each fixed point eventually becomes accurate; it does not promise that the whole interval becomes accurate at once.**
+*Figure: $x^n$ on $[0,1]$ converges pointwise but not uniformly. The half-height points $x_n=\left(\dfrac{1}{2}\right)^{\frac{1}{n}}$ move right as $n$ grows, while the error $|x_n^n-f(x_n)|=\dfrac12$ never drops.*
 
 This also explains why the limit of $x^n$ is discontinuous: uniformity is exactly what would let continuity pass to the limit.
 
@@ -241,54 +247,54 @@ That is not just a figure of speech: if every $f_n$ is continuous and $f_n\to f$
 
 ## The Weierstrass M-test
 
-**Theorem.** Let $(f_n)$ be a sequence of functions on an interval $I$, and suppose there are nonnegative numbers $M_n$ with
-
-$$
-|f_n(x)|\le M_n
-\quad\text{for all }x\in I,
-$$
+> **Theorem**: Let $(f_n)$ be a sequence of functions on an interval $I$, and suppose there are nonnegative numbers $M_n$ with
+>
+> $$
+> |f_n(x)|\le M_n
+> \quad\text{for all }x\in I,
+> $$
 
 and $\sum_{n=0}^\infty M_n<\infty$. Then $\sum_{n=0}^\infty f_n(x)$ converges uniformly on $I$.
 
-**Proof.** Let
-
-$$
-S_n(x)=\sum_{k=0}^{n}f_k(x).
-$$
-
-For $n>m$,
-
-$$
-S_n(x)-S_m(x)=\sum_{k=m+1}^{n}f_k(x),
-$$
-
-so by the triangle inequality and the hypothesis,
-
-$$
-|S_n(x)-S_m(x)|
-\le\sum_{k=m+1}^{n}|f_k(x)|
-\le\sum_{k=m+1}^{n}M_k
-\le\sum_{k=m+1}^{\infty}M_k .
-$$
-
-Since $\sum M_k$ converges, for every $\varepsilon>0$ there is $N$ such that $m\ge N$ implies the tail is below $\varepsilon$.
-
-**Step 1: pointwise convergence.** For each fixed $x$, the inequality says $(S_n(x))$ is Cauchy, hence convergent; call the limit $S(x)$. This defines a function $S$.
-
-**Step 2: upgrade to uniformity.** In
-
-$$
-|S_n(x)-S_m(x)|\le\sum_{k=m+1}^{\infty}M_k,
-$$
-
-let $n\to\infty$ (the left side tends to $|S(x)-S_m(x)|$):
-
-$$
-|S(x)-S_m(x)|\le\sum_{k=m+1}^{\infty}M_k<\varepsilon
-\qquad(m\ge N).
-$$
-
-The right side is independent of $x$ and the inequality holds for **all** $x$. That is precisely uniform convergence of $S_m\to S$. $\square$
+> **Proof**: Let
+>
+> $$
+> S_n(x)=\sum_{k=0}^{n}f_k(x).
+> $$
+>
+> For $n>m$,
+>
+> $$
+> S_n(x)-S_m(x)=\sum_{k=m+1}^{n}f_k(x),
+> $$
+>
+> so by the triangle inequality and the hypothesis,
+>
+> $$
+> |S_n(x)-S_m(x)|
+> \le\sum_{k=m+1}^{n}|f_k(x)|
+> \le\sum_{k=m+1}^{n}M_k
+> \le\sum_{k=m+1}^{\infty}M_k .
+> $$
+>
+> Since $\sum M_k$ converges, for every $\varepsilon>0$ there is $N$ such that $m\ge N$ implies the tail is below $\varepsilon$.
+>
+> **Step 1: pointwise convergence.** For each fixed $x$, the inequality says $(S_n(x))$ is Cauchy, hence convergent; call the limit $S(x)$. This defines a function $S$.
+>
+> **Step 2: upgrade to uniformity.** In
+>
+> $$
+> |S_n(x)-S_m(x)|\le\sum_{k=m+1}^{\infty}M_k,
+> $$
+>
+> let $n\to\infty$ (the left side tends to $|S(x)-S_m(x)|$):
+>
+> $$
+> |S(x)-S_m(x)|\le\sum_{k=m+1}^{\infty}M_k<\varepsilon
+> \qquad(m\ge N).
+> $$
+>
+> The right side is independent of $x$ and the inequality holds for **all** $x$. That is precisely uniform convergence of $S_m\to S$. $\square$
 
 The last step is the heart: **the tail bound carries no $x$**. That is the purpose of the "$M$" — a sequence of numbers, independent of $x$, controls the tails of a whole family of functions.
 
@@ -344,22 +350,22 @@ Known facts:
 - it diverges for $|x|>R$;
 - at $|x|=R$ each endpoint must be checked separately; there is no general rule.
 
-**Theorem.** If $0<L<R$, then $\sum a_nx^n$ converges uniformly on $[-L,L]$.
+> **Theorem**: If $0<L<R$, then $\sum a_nx^n$ converges uniformly on $[-L,L]$.
 
-**Proof.** For $|x|\le L$,
-
-$$
-|a_nx^n|\le|a_n|L^n .
-$$
-
-Since $M=\limsup|a_n|^{\frac{1}{n}}=\dfrac{1}{R}$,
-
-$$
-\limsup_{n\to\infty}\big(|a_n|L^n\big)^{\frac{1}{n}}
-=ML=\frac{L}{R}<1 .
-$$
-
-The root test gives convergence of $\sum|a_n|L^n$. With $M_n=|a_n|L^n$, the M-test yields uniform convergence on $[-L,L]$. $\square$
+> **Proof**: For $|x|\le L$,
+>
+> $$
+> |a_nx^n|\le|a_n|L^n .
+> $$
+>
+> Since $M=\limsup|a_n|^{\frac{1}{n}}=\dfrac{1}{R}$,
+>
+> $$
+> \limsup_{n\to\infty}\big(|a_n|L^n\big)^{\frac{1}{n}}
+> =ML=\frac{L}{R}<1 .
+> $$
+>
+> The root test gives convergence of $\sum|a_n|L^n$. With $M_n=|a_n|L^n$, the M-test yields uniform convergence on $[-L,L]$. $\square$
 
 The hypothesis $L<R$ is strict. At the endpoints $\pm R$ convergence may or may not hold, and uniformity generally fails. For instance $\sum x^n$ has radius $1$; it converges uniformly on $[-L,L]$ for every $L<1$, but not on $[0,1)$: the gap between the $n$-th partial sum and $\dfrac{1}{1-x}$ is $\dfrac{x^{n+1}}{1-x}$, which at $x_n=1-\dfrac{1}{n}$ is about $\dfrac{n}{e}$ — unbounded, the same phenomenon as the $x^n$ counterexample.
 
@@ -371,65 +377,69 @@ $$
 
 and under suitable extra hypotheses also $\lim f_n'=f'$. That is the subject of the next lecture.
 
+> **Key takeaway**: Arc length follows from partitions, chord lengths and uniform continuity; pointwise convergence allows $N$ to depend on $x$, while uniform convergence needs one $N$ for all $x$, and the Weierstrass M-test is the standard sufficient test.
+
+> **Pitfall**: $x^n$ on $[0,1]$ converges pointwise but not uniformly, with half-height points $x_n=\left(\dfrac12\right)^{\frac{1}{n}}$ keeping error $\dfrac12$; termwise integration and differentiation require uniform convergence plus extra hypotheses, never mere pointwise convergence.
+
 ## What this lecture establishes
 
 - Arc length is $\int_a^b\sqrt{f'^2+g'^2}\,ds$, justified by cutting the curve, using chords, and passing to the limit; the rigorous step needs uniform continuity of the derivatives.
-- The unit circle gives $\arccos x=\int_x^1\frac{ds}{\sqrt{1-s^2}}$, and the fundamental theorem gives $\arccos'(x)=-\frac{1}{\sqrt{1-x^2}}$.
+- The unit circle gives $\arccos x=\int_x^1\dfrac{ds}{\sqrt{1-s^2}}$, and the fundamental theorem gives $\arccos'(x)=-\dfrac{1}{\sqrt{1-x^2}}$.
 - Pointwise convergence: each fixed $x$ converges, with $N$ allowed to depend on $x$.
 - Uniform convergence: one $N$ for all $x$; it implies pointwise convergence.
 - $x^n$ on $[0,1]$ converges pointwise to a discontinuous function but not uniformly; the half-height points $x_n=(\dfrac{1}{2})^{\frac{1}{n}}$ keep the error at $\dfrac{1}{2}$.
 - Weierstrass M-test: if $|f_n|\le M_n$ and $\sum M_n<\infty$, then $\sum f_n$ converges uniformly.
 - $\sum \dfrac{x^n}{n!}$ converges uniformly on every $[-L,L]$; a power series converges uniformly on $[-L,L]$ when $L<R$, with endpoints needing separate treatment.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Explain why the arc length formula is reasonable, and state what is needed to turn "sum of chord lengths" into an integral.**
 
-Reference answer: For a partition $a=s_0<\cdots<s_n=b$, the $i$-th piece is approximated by its chord:
-
-$$
-|\gamma(s_i)-\gamma(s_{i-1})|=\sqrt{f'(\xi_i)^2+g'(\eta_i)^2}\,\Delta s_i,
-$$
-
-where $\xi_i,\eta_i$ come from the mean value theorem and lie in the same small piece. Summing gives a Riemann sum. For it to converge to $\int\sqrt{f'^2+g'^2}\,ds$, the factor $\sqrt{f'^2+g'^2}$ must vary by a uniformly small amount across each piece, i.e. it must be uniformly continuous on $[a,b]$; this holds because $f'$ and $g'$ are continuous on a compact interval. Without compactness, convergence of the chord sums is not guaranteed.
+> **Reference answer**: For a partition $a=s_0<\cdots<s_n=b$, the $i$-th piece is approximated by its chord:
+>
+> $$
+> |\gamma(s_i)-\gamma(s_{i-1})|=\sqrt{f'(\xi_i)^2+g'(\eta_i)^2}\,\Delta s_i,
+> $$
+>
+> where $\xi_i,\eta_i$ come from the mean value theorem and lie in the same small piece. Summing gives a Riemann sum. For it to converge to $\int\sqrt{f'^2+g'^2}\,ds$, the factor $\sqrt{f'^2+g'^2}$ must vary by a uniformly small amount across each piece, i.e. it must be uniformly continuous on $[a,b]$; this holds because $f'$ and $g'$ are continuous on a compact interval. Without compactness, convergence of the chord sums is not guaranteed.
 
 **2. Compute the arc length element of the upper unit circle and derive the integral representation and derivative of arccos.**
 
-Reference answer: With $f'=1$ and $g'=-\dfrac{s}{\sqrt{1-s^2}}$,
-
-$$
-f'^2+g'^2=1+\frac{s^2}{1-s^2}=\frac{1}{1-s^2},
-$$
-
-so the element is $\dfrac{ds}{\sqrt{1-s^2}}$. The arc from horizontal coordinate $x$ to $1$ has length $\theta=\int_x^1 ds/\sqrt{1-s^2}$; geometrically $x=\cos\theta$, hence $\theta=\arccos x$. For the derivative, write the integral as $\int_0^1-\int_0^x$: the first term is constant, the second differentiates to $\dfrac{1}{\sqrt{1-x^2}}$ by the fundamental theorem, so $\arccos'(x)=-\dfrac{1}{\sqrt{1-x^2}}$. The minus sign comes from the variable in the lower limit.
+> **Reference answer**: With $f'=1$ and $g'=-\dfrac{s}{\sqrt{1-s^2}}$,
+>
+> $$
+> f'^2+g'^2=1+\frac{s^2}{1-s^2}=\frac{1}{1-s^2},
+> $$
+>
+> so the element is $\dfrac{ds}{\sqrt{1-s^2}}$. The arc from horizontal coordinate $x$ to $1$ has length $\theta=\int_x^1 \dfrac{ds}{\sqrt{1-s^2}}$; geometrically $x=\cos\theta$, hence $\theta=\arccos x$. For the derivative, write the integral as $\int_0^1-\int_0^x$: the first term is constant, the second differentiates to $\dfrac{1}{\sqrt{1-x^2}}$ by the fundamental theorem, so $\arccos'(x)=-\dfrac{1}{\sqrt{1-x^2}}$. The minus sign comes from the variable in the lower limit.
 
 **3. Prove that $f_n(x)=x^n$ converges pointwise but not uniformly on $[0,1]$.**
 
-Reference answer: Pointwise, $x^n\to0$ for fixed $x<1$ and $x^n=1$ for $x=1$, so the limit is $f(x)=0$ for $x<1$ and $f(1)=1$. For non-uniformity, each $f_n$ is continuous with $f_n(0)=0<\frac12<1=f_n(1)$, so the intermediate value theorem gives $x_n\in(0,1)$ with $x_n^n=\frac12$. Then $f(x_n)=0$, so $|f_n(x_n)-f(x_n)|=\frac12$. Taking $\varepsilon=\frac14$, after any $N$ such an $x_n$ still violates the uniform bound, so no single $N$ works. Intuitively, the half-height point $x_n=(\dfrac{1}{2})^{\frac{1}{n}}$ tends to $1$ and the error stays at $\frac12$.
+> **Reference answer**: Pointwise, $x^n\to0$ for fixed $x<1$ and $x^n=1$ for $x=1$, so the limit is $f(x)=0$ for $x<1$ and $f(1)=1$. For non-uniformity, each $f_n$ is continuous with $f_n(0)=0<\dfrac12<1=f_n(1)$, so the intermediate value theorem gives $x_n\in(0,1)$ with $x_n^n=\dfrac12$. Then $f(x_n)=0$, so $|f_n(x_n)-f(x_n)|=\dfrac12$. Taking $\varepsilon=\dfrac14$, after any $N$ such an $x_n$ still violates the uniform bound, so no single $N$ works. Intuitively, the half-height point $x_n=(\dfrac{1}{2})^{\frac{1}{n}}$ tends to $1$ and the error stays at $\dfrac12$.
 
 **4. Prove that uniform convergence implies pointwise convergence, and contrast the two $N$'s.**
 
-Reference answer: Given $x\in I$ and $\varepsilon>0$, take $N$ from the uniform definition; it depends only on $\varepsilon$ and works for every $x$, hence for this $x$, so $n>N$ gives $|f_n(x)-f(x)|<\varepsilon$. The difference is that uniform convergence has $N=N(\varepsilon)$, while pointwise convergence allows $N=N(\varepsilon,x)$. In the $x^n$ example, $x^n<\varepsilon$ requires $n>\dfrac{\log\varepsilon}{\log x}$, and the required $n$ blows up as $x\to1$, so no uniform $N$ exists.
+> **Reference answer**: Given $x\in I$ and $\varepsilon>0$, take $N$ from the uniform definition; it depends only on $\varepsilon$ and works for every $x$, hence for this $x$, so $n>N$ gives $|f_n(x)-f(x)|<\varepsilon$. The difference is that uniform convergence has $N=N(\varepsilon)$, while pointwise convergence allows $N=N(\varepsilon,x)$. In the $x^n$ example, $x^n<\varepsilon$ requires $n>\dfrac{\log\varepsilon}{\log x}$, and the required $n$ blows up as $x\to1$, so no uniform $N$ exists.
 
 **5. State and prove the Weierstrass M-test.**
 
-Reference answer: Suppose $|f_n(x)|\le M_n$ for all $x\in I$ and $\sum M_n<\infty$. With $S_n=\sum_{k=0}^n f_k$, for $n>m$,
-
-$$
-|S_n(x)-S_m(x)|\le\sum_{k=m+1}^{n}|f_k(x)|\le\sum_{k=m+1}^{n}M_k\le\sum_{k=m+1}^{\infty}M_k .
-$$
-
-Since $\sum M_k$ converges, for every $\varepsilon>0$ there is $N$ with tail below $\varepsilon$ once $m\ge N$. For each fixed $x$, $(S_n(x))$ is Cauchy, hence converges; call the limit $S(x)$. Letting $n\to\infty$ in the inequality gives $|S(x)-S_m(x)|\le\sum_{k=m+1}^\infty M_k<\varepsilon$ for all $x$, with a right side independent of $x$; this is uniform convergence.
+> **Reference answer**: Suppose $|f_n(x)|\le M_n$ for all $x\in I$ and $\sum M_n<\infty$. With $S_n=\sum_{k=0}^n f_k$, for $n>m$,
+>
+> $$
+> |S_n(x)-S_m(x)|\le\sum_{k=m+1}^{n}|f_k(x)|\le\sum_{k=m+1}^{n}M_k\le\sum_{k=m+1}^{\infty}M_k .
+> $$
+>
+> Since $\sum M_k$ converges, for every $\varepsilon>0$ there is $N$ with tail below $\varepsilon$ once $m\ge N$. For each fixed $x$, $(S_n(x))$ is Cauchy, hence converges; call the limit $S(x)$. Letting $n\to\infty$ in the inequality gives $|S(x)-S_m(x)|\le\sum_{k=m+1}^\infty M_k<\varepsilon$ for all $x$, with a right side independent of $x$; this is uniform convergence.
 
 **6. Use the M-test to show $\sum \dfrac{x^n}{n!}$ converges uniformly on $[-L,L]$, and explain uniform convergence of a power series on $[-L,L]$ with $L<R$.**
 
-Reference answer: On $[-L,L]$, $|\dfrac{x^n}{n!}|\le \dfrac{L^n}{n!}$, and $\sum \dfrac{L^n}{n!}$ converges (ratio test, ratios $\dfrac{L}{n+1}\to0$), so the M-test applies. For $\sum a_nx^n$ with $L<R=\dfrac{1}{M}$ and $M=\limsup|a_n|^{\frac{1}{n}}$, we have $|a_nx^n|\le|a_n|L^n$ and
-
-$$
-\limsup(|a_n|L^n)^{\frac{1}{n}}=ML=\frac{L}{R}<1,
-$$
-
-so the root test gives convergence of $\sum|a_n|L^n$, and the M-test gives uniformity. The inequality $L<R$ must be strict: at the endpoints the series may converge but uniformity generally fails, as with $\sum x^n$ on $[0,1)$.
+> **Reference answer**: On $[-L,L]$, $|\dfrac{x^n}{n!}|\le \dfrac{L^n}{n!}$, and $\sum \dfrac{L^n}{n!}$ converges (ratio test, ratios $\dfrac{L}{n+1}\to0$), so the M-test applies. For $\sum a_nx^n$ with $L<R=\dfrac{1}{M}$ and $M=\limsup|a_n|^{\frac{1}{n}}$, we have $|a_nx^n|\le|a_n|L^n$ and
+>
+> $$
+> \limsup(|a_n|L^n)^{\frac{1}{n}}=ML=\frac{L}{R}<1,
+> $$
+>
+> so the root test gives convergence of $\sum|a_n|L^n$, and the M-test gives uniformity. The inequality $L<R$ must be strict: at the endpoints the series may converge but uniformity generally fails, as with $\sum x^n$ on $[0,1)$.
 
 ## Relation to neighbouring lectures
 

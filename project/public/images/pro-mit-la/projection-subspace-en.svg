@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" aria-label="Projection onto a subspace">
+  <defs>
+    <marker id="pj-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7d5a1e"/>
+    </marker>
+    <marker id="pj-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1b2b45"/>
+    </marker>
+    <marker id="pj-error" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#a8482a"/>
+    </marker>
+  </defs>
+  <rect width="720" height="430" fill="#fbf9f5"/>
+  <text x="360" y="34" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="20" font-weight="700" fill="#1b2b45">Projection onto a subspace: error e = b − p is orthogonal</text>
+
+  <line x1="64" y1="318" x2="668" y2="113" stroke="#b9ad97" stroke-width="3" stroke-linecap="round"/>
+  <text x="590" y="104" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="17" font-weight="700" fill="#7d5a1e">subspace S = C(A)</text>
+
+  <line x1="130" y1="295" x2="462" y2="181" stroke="#7d5a1e" stroke-width="4.5" marker-end="url(#pj-accent)"/>
+  <line x1="130" y1="295" x2="442" y2="81" stroke="#1b2b45" stroke-width="4" marker-end="url(#pj-ink)"/>
+  <line x1="462" y1="181" x2="442" y2="84" stroke="#a8482a" stroke-width="3.5" marker-end="url(#pj-error)"/>
+
+  <polyline points="449.5,185.6 445.5,173.2 458.0,168.7" fill="none" stroke="#5a6475" stroke-width="2"/>
+
+  <circle cx="130" cy="295" r="4.5" fill="#1b2b45"/>
+  <text x="108" y="314" font-family="Georgia,'Times New Roman',serif" font-size="20" font-style="italic" fill="#1b2b45">O</text>
+  <text x="403" y="73" font-family="Georgia,'Times New Roman',serif" font-size="24" font-weight="700" font-style="italic" fill="#1b2b45">b</text>
+  <text x="286" y="223" font-family="Georgia,'Times New Roman',serif" font-size="24" font-weight="700" font-style="italic" fill="#7d5a1e">p</text>
+  <text x="480" y="138" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="700" fill="#a8482a">e = b − p</text>
+
+  <rect x="34" y="342" width="652" height="68" rx="14" fill="#f1ece1" stroke="#d9d2c3" stroke-width="1.5"/>
+  <text x="360" y="369" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="600" fill="#1b2b45">p = P b,   P = A(AᵀA)⁻¹Aᵀ</text>
+  <text x="360" y="395" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="16" fill="#7d5a1e">error e = b − p satisfies Aᵀe = 0, i.e. e ⟂ C(A)</text>
+</svg>

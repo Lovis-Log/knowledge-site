@@ -2,7 +2,7 @@
 slug: "07-limits-and-lhopital"
 title: "Limits, L'Hôpital, and ε-δ: Making \"Approach\" Precise"
 summary: "A limit is nothing new — it is the word \"approach\" written in symbols. But it does two jobs: it frees the derivative from infinitesimals, and it gives 0/0 ratios an exact value. The second job is L'Hôpital's rule."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [limits, epsilon-delta, lhopital, derivative-definition]
@@ -26,18 +26,20 @@ Three things need shoring up:
 
 The answers: yes, it is the same thing; the ε-δ language; and yes, L'Hôpital's rule.
 
+> **Key takeaway**: In the derivative definition $h$ is an ordinary nonzero finite number—the limit process goes to zero, not $h$ itself; ε-δ writes "approach" as a quantifier order: for any $\varepsilon>0$ first, then find a matching $\delta>0$.
+
 ## Timeline
 
 | Time | Topic |
 | --- | --- |
-| 1:22 | The formal definition: $\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}$ |
+| 1:22 | The formal definition: $\lim_{h\to 0}\dfrac{f(x+h)-f(x)}{h}$ |
 | 2:25 | Why textbooks write $h$ rather than $dx$ |
 | 4:53 | ε-δ: starting from a $\dfrac{0}{0}$ example |
-| 5:28 | $\frac{(2+h)^3-8}{h}$ has a hole at $h=0$ |
+| 5:28 | $\dfrac{(2+h)^3-8}{h}$ has a hole at $h=0$ |
 | 6:30 | Shrinking the input range shrinks the output range |
 | 7:06 | A counterexample: a jump function approaching different values |
 | 8:46 | The formal ε-δ statement |
-| 10:09 | L'Hôpital: $\frac{\sin \pi x}{x^2-1}$ at $x=1$ |
+| 10:09 | L'Hôpital: $\dfrac{\sin \pi x}{x^2-1}$ at $x=1$ |
 | 13:50 | First-order changes divided, $dx$ cancels, giving $-\dfrac{\pi}{2}$ |
 | 15:37 | The general form: the limit is the ratio of derivatives |
 
@@ -114,7 +116,7 @@ matching the $3\cdot 2^2 = 12$ computed in the previous lecture.
 
 ## ε-δ: making "approach" precise
 
-Take $f(x)=x^2$ near $x=2$. If the output must stay between 3 and 5, the dashed lines mark $\sqrt{3}$ and $\sqrt{5}$, about 1.73 and 2.24. Tightening the output band to $4\pm0.4$ moves those boundaries to about 1.90 and 2.10. The definition uses an input window centred at 2, so choose a radius that fits on both sides. For example, $\delta=0.23$ works for $\varepsilon=1$, and $\delta=0.09$ works for $\varepsilon=0.4$.
+Take $f(x)=x^2$ near $x=2$. If the output must stay between 3 and 5, the input boundaries are $\sqrt{3}$ and $\sqrt{5}$, about 1.73 and 2.24. Tightening the output band to $4\pm0.4$ moves those boundaries to about 1.90 and 2.10. The definition uses an input window centred at 2, so choose a radius that fits on both sides. For example, $\delta=0.23$ works for $\varepsilon=1$, and $\delta=0.09$ works for $\varepsilon=0.4$.
 
 Suppose someone objects: "what precisely do you mean by *approach*?"
 
@@ -149,6 +151,12 @@ The crucial part is the order of the quantifiers: **ε first, then δ**. However
 Conversely, if some $\varepsilon$ exists (0.4, say) such that no matter how small $\delta$ is, some output escapes the error band, the limit fails. That is the jump function: take $\varepsilon = 0.4$; however narrow the input interval, part of the output is more than 0.4 away from any candidate value.
 
 The language looks heavy. But it does something concrete: it replaces the fuzzy verb "approach" with a quantified statement that can be checked line by line.
+
+Tune $\varepsilon$ to see the threshold $N(\varepsilon)$ needed to enter the error band, then switch to the divergent case: quantifier order separates 'for every $\varepsilon$ a range exists' from 'a counterexample exists'.
+
+```interactive
+scene: epsilon-n-compare
+```
 
 ## L'Hôpital's rule: from local linearisation
 
@@ -202,29 +210,29 @@ Check: $-\dfrac{\pi}{2} \approx -1.5708$, consistent with the $-1.57$ found at $
 
 ### The general form
 
-Abstract the procedure. Let $f$ and $g$ both vanish at $x=a$, and both be differentiable there (each looks like a line when zoomed in).
-
-Near $a$, write $x = a + dx$. Since $f(a)=0$,
-
-$$
-f(a+dx) \approx f(a) + f'(a)\,dx = f'(a)\,dx .
-$$
-
-Likewise
-
-$$
-g(a+dx) \approx g'(a)\,dx .
-$$
-
-Divide, and $dx$ cancels:
-
-$$
-\lim_{x\to a}\frac{f(x)}{g(x)} = \frac{f'(a)}{g'(a)} .
-$$
-
-That is **L'Hôpital's rule**: for a $\dfrac{0}{0}$ limit, differentiate numerator and denominator separately and substitute the troublesome point.
-
-A historical footnote: the rule was discovered by Johann Bernoulli. L'Hôpital was a wealthy nobleman who paid Bernoulli for the rights to some of his mathematical discoveries, so the name went to the patron.
+> **Derivation**: Abstract the procedure. Let $f$ and $g$ both vanish at $x=a$, and both be differentiable there (each looks like a line when zoomed in).
+>
+> Near $a$, write $x = a + dx$. Since $f(a)=0$,
+>
+> $$
+> f(a+dx) \approx f(a) + f'(a)\,dx = f'(a)\,dx .
+> $$
+>
+> Likewise
+>
+> $$
+> g(a+dx) \approx g'(a)\,dx .
+> $$
+>
+> Divide, and $dx$ cancels:
+>
+> $$
+> \lim_{x\to a}\frac{f(x)}{g(x)} = \frac{f'(a)}{g'(a)} .
+> $$
+>
+> That is **L'Hôpital's rule**: for a $\dfrac{0}{0}$ limit, differentiate numerator and denominator separately and substitute the troublesome point.
+>
+> A historical footnote: the rule was discovered by Johann Bernoulli. L'Hôpital was a wealthy nobleman who paid Bernoulli for the rights to some of his mathematical discoveries, so the name went to the patron.
 
 ## L'Hôpital cannot discover derivative formulas
 
@@ -234,10 +242,12 @@ No — using the rule requires knowing the derivative of the numerator, and the 
 
 The limitation is actually good news: **there is no mechanical procedure for deriving derivative formulas; it takes creativity.** And needing creativity usually means you are doing something real rather than filling in a template.
 
+> **Pitfall**: L'Hôpital's rule evaluates a $\dfrac{0}{0}$ limit of functions whose derivatives are already known; it cannot be used to "discover" derivative formulas, since that would already require knowing the numerator's derivative—a circular argument.
+
 ## What this lecture establishes
 
 - A limit is not a new concept but the symbolisation of "approach."
-- The formal derivative is $\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}$, where $h$ is an ordinary non-zero finite number, not an infinitesimal.
+- The formal derivative is $\lim_{h\to 0}\dfrac{f(x+h)-f(x)}{h}$, where $h$ is an ordinary non-zero finite number, not an infinitesimal.
 - Textbooks use $h$ rather than $dx$ to stress this: the lowercase $d$ already implies taking a limit.
 - A limit exists when shrinking the input range shrinks the output range, whose width can be made arbitrarily small.
 - The ε-δ definition turns that into a quantified statement: for every $\varepsilon$ there is a $\delta$ such that inputs within $\delta$ of $a$ give outputs within $\varepsilon$ of $L$.
@@ -248,20 +258,20 @@ The limitation is actually good news: **there is no mechanical procedure for der
 
 **1. Why does the formal definition use $h$ instead of $dx$?**
 
-Answer: because the lowercase $d$ already carries the intention of taking a limit, so $\dfrac{df}{dx}$ is shorthand. Inside a $\lim$ expression the quantity must be an ordinary, non-zero, finitely small number such as $0.001$. A different letter makes it explicit that it is neither infinitesimal nor "a quantity in the act of becoming zero" — what tends to zero is the whole limiting process. It also heads off the meaningless question of whether $dx$ is zero.
+> **Reference answer**: because the lowercase $d$ already carries the intention of taking a limit, so $\dfrac{df}{dx}$ is shorthand. Inside a $\lim$ expression the quantity must be an ordinary, non-zero, finitely small number such as $0.001$. A different letter makes it explicit that it is neither infinitesimal nor "a quantity in the act of becoming zero" — what tends to zero is the whole limiting process. It also heads off the meaningless question of whether $dx$ is zero.
 
-**2. State in ε-δ language what $\lim_{h\to 0}\frac{(2+h)^3-8}{h}=12$ means.**
+**2. State in ε-δ language what $\lim_{h\to 0}\dfrac{(2+h)^3-8}{h}=12$ means.**
 
-Answer: for every $\varepsilon>0$ there is a $\delta>0$ such that whenever $0<\lvert h\rvert<\delta$ (excluding $h=0$, where the function is undefined), $\left\lvert \frac{(2+h)^3-8}{h} - 12 \right\rvert < \varepsilon$. Intuitively: however close to 12 you demand the output be, a small enough range of $h$ achieves it. Concretely the expression equals $12+6h+h^2$, so it suffices to choose $\delta$ with $\lvert 6h+h^2\rvert<\varepsilon$.
+> **Reference answer**: for every $\varepsilon>0$ there is a $\delta>0$ such that whenever $0<\lvert h\rvert<\delta$ (excluding $h=0$, where the function is undefined), $\left\lvert \dfrac{(2+h)^3-8}{h} - 12 \right\rvert < \varepsilon$. Intuitively: however close to 12 you demand the output be, a small enough range of $h$ achieves it. Concretely the expression equals $12+6h+h^2$, so it suffices to choose $\delta$ with $\lvert 6h+h^2\rvert<\varepsilon$.
 
 **3. Why does the jump function have no limit? Answer in ε-δ terms.**
 
-Answer: because no candidate $L$ satisfies the definition. Take $\varepsilon = 0.4$: if $L$ is near 2, outputs from the left approach 1, at least about 1 away from $L$, exceeding $\varepsilon$; if $L$ is near 1, the right side fails; if $L$ sits in between, both sides fail. So for $\varepsilon=0.4$, no matter how small $\delta$ is, some input within $\delta$ of 0 produces an output outside the band. The definition demands the property for every $\varepsilon$, and here one counterexample suffices.
+> **Reference answer**: because no candidate $L$ satisfies the definition. Take $\varepsilon = 0.4$: if $L$ is near 2, outputs from the left approach 1, at least about 1 away from $L$, exceeding $\varepsilon$; if $L$ is near 1, the right side fails; if $L$ sits in between, both sides fail. So for $\varepsilon=0.4$, no matter how small $\delta$ is, some input within $\delta$ of 0 produces an output outside the band. The definition demands the property for every $\varepsilon$, and here one counterexample suffices.
 
 **4. Why is L'Hôpital's rule true, and why may $dx$ be cancelled?**
 
-Answer: because $f(a)=g(a)=0$, so near $a$ we have $f(a+dx)\approx f'(a)\,dx$ and $g(a+dx)\approx g'(a)\,dx$ — both functions are approximately straight lines through the origin with slopes equal to their derivatives at $a$. The ratio is the ratio of those slopes, and $dx$ is a common factor. Cancelling is valid because both sides use the same $dx$: the same input increment in the same limiting process, hence literally the same number.
+> **Reference answer**: because $f(a)=g(a)=0$, so near $a$ we have $f(a+dx)\approx f'(a)\,dx$ and $g(a+dx)\approx g'(a)\,dx$ — both functions are approximately straight lines through the origin with slopes equal to their derivatives at $a$. The ratio is the ratio of those slopes, and $dx$ is a common factor. Cancelling is valid because both sides use the same $dx$: the same input increment in the same limiting process, hence literally the same number.
 
 **5. Why can't L'Hôpital's rule be used to derive new derivative formulas?**
 
-Answer: because the rule requires differentiating the numerator, and the numerator in the definition of the derivative is built from the very function whose derivative is sought. Using the rule presupposes the answer. That is why the series always derives formulas from geometry or algebraic structure instead of applying a general algorithm.
+> **Reference answer**: because the rule requires differentiating the numerator, and the numerator in the definition of the derivative is built from the very function whose derivative is sought. Using the rule presupposes the answer. That is why the series always derives formulas from geometry or algebraic structure instead of applying a general algorithm.

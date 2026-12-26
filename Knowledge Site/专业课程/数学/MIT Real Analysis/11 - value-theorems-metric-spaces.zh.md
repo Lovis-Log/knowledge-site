@@ -2,7 +2,7 @@
 slug: 11-value-theorems-metric-spaces
 title: "极值定理、介值定理与度量空间"
 summary: "先用序列刻画连续性，再借 Bolzano–Weierstrass 证明极值定理：像集有界，且上确界被取到；随后用上确界构造证明介值定理。最后把距离抽象成度量空间，给出欧氏、出租车、连续函数空间等例子，并说明收敛与 Cauchy 性如何推广。"
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [real-analysis, extreme-value, intermediate-value, metric-spaces, continuity]
@@ -28,20 +28,21 @@ $\delta$ 一般同时依赖 $\varepsilon$ 与 $x_0$。
 
 ## 序列刻画
 
-**引理。** 设 $f$ 定义在 $A\subseteq\mathbb R$ 上，在 $x\in A$ 连续。若 $(x_n)$ 是 $A$ 中的序列且 $x_n\to x$，则
-$$
-f(x_n)\to f(x).
-$$
+> **引理**：设 $f$ 定义在 $A\subseteq\mathbb R$ 上，在 $x\in A$ 连续。若 $(x_n)$ 是 $A$ 中的序列且 $x_n\to x$，则
+>
+> $$
+> f(x_n)\to f(x).
+> $$
 
-**证明。** 给定 $\varepsilon>0$。由 $f$ 在 $x$ 连续，存在 $\delta>0$，使得
-$$
-|y-x|<\delta,\ y\in A \ \Rightarrow\ |f(y)-f(x)|<\varepsilon .
-$$
-由 $x_n\to x$，对这个 $\delta$ 存在 $N$，使得 $n\ge N$ 时 $|x_n-x|<\delta$。于是 $n\ge N$ 时
-$$
-|f(x_n)-f(x)|<\varepsilon .
-$$
-所以 $f(x_n)\to f(x)$。$\square$
+> **证明**：给定 $\varepsilon>0$。由 $f$ 在 $x$ 连续，存在 $\delta>0$，使得
+> $$
+> |y-x|<\delta,\ y\in A \ \Rightarrow\ |f(y)-f(x)|<\varepsilon .
+> $$
+> 由 $x_n\to x$，对这个 $\delta$ 存在 $N$，使得 $n\ge N$ 时 $|x_n-x|<\delta$。于是 $n\ge N$ 时
+> $$
+> |f(x_n)-f(x)|<\varepsilon .
+> $$
+> 所以 $f(x_n)\to f(x)$。$\square$
 
 用一句话概括：**连续函数可以与极限交换次序**，
 $$
@@ -61,18 +62,19 @@ $$
 | 26:25 | 介值定理：构造集合 $E$ 并取上确界 |
 | 39:57 | 度量空间的定义与三条公理 |
 | 44:55 | 例子：$\mathbb R$、欧氏、出租车距离、$C[0,1]$ |
-| 53:57 | 怪例子：非零整数上的 $|\dfrac{1}{n}-\dfrac{1}{m}|$ |
 | 57:23 | 法国铁路距离 |
 | 1:01:22 | 度量空间中的收敛与 Cauchy 列 |
 | 1:12:12 | 度量空间中的连续函数；赋值映射连续 |
 
 ## 极值定理
 
-**定理（极值定理，EVT）。** 设 $f$ 在闭区间 $[a,b]$ 上连续，则存在 $x_M,x_m\in[a,b]$，使得对一切 $x\in[a,b]$，
-$$
-f(x_m)\le f(x)\le f(x_M).
-$$
-也就是说，$f$ 在 $[a,b]$ 上取到最大值与最小值（从而有界）。
+> **定理（极值定理，EVT）**：设 $f$ 在闭区间 $[a,b]$ 上连续，则存在 $x_M,x_m\in[a,b]$，使得对一切 $x\in[a,b]$，
+>
+> $$
+> f(x_m)\le f(x)\le f(x_M).
+> $$
+>
+> 也就是说，$f$ 在 $[a,b]$ 上取到最大值与最小值（从而有界）。
 
 ### 第一步：像集有界
 
@@ -119,60 +121,60 @@ $$
 
 ## 介值定理
 
-**定理（介值定理，IVT）。** 设 $f$ 在 $[a,b]$ 上连续，$f(a)<0<f(b)$。则存在 $x_0\in(a,b)$ 使 $f(x_0)=0$。
+> **定理（介值定理，IVT）**：设 $f$ 在 $[a,b]$ 上连续，$f(a)<0<f(b)$。则存在 $x_0\in(a,b)$ 使 $f(x_0)=0$。
 
 课程只证这个特例。一般情形（$f$ 取遍 $f(a)$ 与 $f(b)$ 之间的一切值）只需对 $g(x)=f(x)-v$ 用这个特例。
 
-**证明。** 定义集合
-$$
-E=\{\,x\in[a,b] : f(y)\le0\ \text{对一切}\ y\in[a,x]\,\}.
-$$
-直观上，$E$ 是「从 $a$ 出发、函数一直非正」能走到的所有位置。
-
-**$E$ 非空且有界。** $a\in E$，因为区间 $[a,a]$ 上只有 $f(a)<0$。又 $E\subseteq[a,b]$，故有界。
-
-令
-$$
-x_0=\sup E .
-$$
-由 $a\in E$ 与 $E\subseteq[a,b]$，得 $x_0\in[a,b]$。
-
-**断言：$f(x_0)\le0$。**
-
-对每个 $n$，$x_0-\dfrac1n$ 不是 $E$ 的上界（它小于上确界），故存在 $x_n\in E$ 使
-$$
-x_0-\frac1n<x_n\le x_0 .
-$$
-于是 $x_n\to x_0$。因为 $x_n\in E$，有 $f(x_n)\le0$。由连续性与序列引理 $f(x_n)\to f(x_0)$，而极限保持不等号，故
-$$
-f(x_0)\le0 .
-$$
-
-**断言：$f(x_0)\ge0$。**
-
-反设 $f(x_0)<0$。取 $\varepsilon>0$ 使
-$$
-f(x_0)+\varepsilon<0 .
-$$
-由 $f$ 在 $x_0$ 连续，存在 $\delta>0$，使得 $|x-x_0|<\delta$ 时
-$$
-|f(x)-f(x_0)|<\varepsilon,
-\quad\text{从而}\quad
-f(x)<f(x_0)+\varepsilon<0 .
-$$
-
-现在说明这会与 $x_0=\sup E$ 矛盾。取
-$$
-x_1\in\left(x_0,\ \min\{x_0+\delta,\ b\}\right).
-$$
-这个区间非空（因为 $f(b)>0$，$x_0\ne b$），且 $x_1\in[a,b]$。
-
-- 若 $y\in[a,x_0)$：由 $x_0=\sup E$，存在 $e\in E$ 且 $e>y$（否则 $y$ 就是更小的上界）。$E$ 的定义给出 $f\le0$ 在 $[a,e]$ 上成立，而 $y\le e$，故 $f(y)\le0$。
-- 若 $y\in[x_0,x_1]$：由 $|y-x_0|\le|x_1-x_0|<\delta$ 得 $f(y)<0$。
-
-两段合起来，$f\le0$ 在整个 $[a,x_1]$ 上成立，所以 $x_1\in E$。但 $x_1>x_0=\sup E$，矛盾。
-
-因此 $f(x_0)\ge0$。结合前一个断言，$f(x_0)=0$，且 $x_0\ne a,b$（端点处函数值非零），故 $x_0\in(a,b)$。$\square$
+> **证明**：定义集合
+> $$
+> E=\{\,x\in[a,b] : f(y)\le0\ \text{对一切}\ y\in[a,x]\,\}.
+> $$
+> 直观上，$E$ 是「从 $a$ 出发、函数一直非正」能走到的所有位置。
+>
+> **$E$ 非空且有界。** $a\in E$，因为区间 $[a,a]$ 上只有 $f(a)<0$。又 $E\subseteq[a,b]$，故有界。
+>
+> 令
+> $$
+> x_0=\sup E .
+> $$
+> 由 $a\in E$ 与 $E\subseteq[a,b]$，得 $x_0\in[a,b]$。
+>
+> **断言：$f(x_0)\le0$。**
+>
+> 对每个 $n$，$x_0-\dfrac1n$ 不是 $E$ 的上界（它小于上确界），故存在 $x_n\in E$ 使
+> $$
+> x_0-\frac1n<x_n\le x_0 .
+> $$
+> 于是 $x_n\to x_0$。因为 $x_n\in E$，有 $f(x_n)\le0$。由连续性与序列引理 $f(x_n)\to f(x_0)$，而极限保持不等号，故
+> $$
+> f(x_0)\le0 .
+> $$
+>
+> **断言：$f(x_0)\ge0$。**
+>
+> 反设 $f(x_0)<0$。取 $\varepsilon>0$ 使
+> $$
+> f(x_0)+\varepsilon<0 .
+> $$
+> 由 $f$ 在 $x_0$ 连续，存在 $\delta>0$，使得 $|x-x_0|<\delta$ 时
+> $$
+> |f(x)-f(x_0)|<\varepsilon,
+> \quad\text{从而}\quad
+> f(x)<f(x_0)+\varepsilon<0 .
+> $$
+>
+> 现在说明这会与 $x_0=\sup E$ 矛盾。取
+> $$
+> x_1\in\left(x_0,\ \min\{x_0+\delta,\ b\}\right).
+> $$
+> 这个区间非空（因为 $f(b)>0$，$x_0\ne b$），且 $x_1\in[a,b]$。
+>
+> - 若 $y\in[a,x_0)$：由 $x_0=\sup E$，存在 $e\in E$ 且 $e>y$（否则 $y$ 就是更小的上界）。$E$ 的定义给出 $f\le0$ 在 $[a,e]$ 上成立，而 $y\le e$，故 $f(y)\le0$。
+> - 若 $y\in[x_0,x_1]$：由 $|y-x_0|\le|x_1-x_0|<\delta$ 得 $f(y)<0$。
+>
+> 两段合起来，$f\le0$ 在整个 $[a,x_1]$ 上成立，所以 $x_1\in E$。但 $x_1>x_0=\sup E$，矛盾。
+>
+> 因此 $f(x_0)\ge0$。结合前一个断言，$f(x_0)=0$，且 $x_0\ne a,b$（端点处函数值非零），故 $x_0\in(a,b)$。$\square$
 
 证明的骨架只有两句话：**上确界从左边逼近，连续性把 $f\le0$ 传过去；若严格小于零，则右边还有一小段也满足条件，上确界就不够大**。这与第一讲「粉笔不能离开黑板」的直觉完全对应，只是每一步都换成了可以检查的论证。
 
@@ -237,16 +239,16 @@ $$
 - 序列 $(x_n)$ 收敛到 $x$：对每个 $\varepsilon>0$，存在 $N$，当 $n\ge N$ 时 $d(x_n,x)<\varepsilon$。
 - $(x_n)$ 是 Cauchy 列：对每个 $\varepsilon>0$，存在 $N$，当 $m,n\ge N$ 时 $d(x_m,x_n)<\varepsilon$。
 
-**定理。** 度量空间中，收敛序列必是 Cauchy 列。
+> **定理**：度量空间中，收敛序列必是 Cauchy 列。
 
-**证明。** 设 $x_n\to x$。给定 $\varepsilon>0$，取 $N$ 使 $n\ge N$ 时
-$$
-d(x_n,x)<\frac{\varepsilon}{2}.
-$$
-则当 $m,n\ge N$ 时，由三角不等式
-$$
-d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon . \qquad\square
-$$
+> **证明**：设 $x_n\to x$。给定 $\varepsilon>0$，取 $N$ 使 $n\ge N$ 时
+> $$
+> d(x_n,x)<\frac{\varepsilon}{2}.
+> $$
+> 则当 $m,n\ge N$ 时，由三角不等式
+> $$
+> d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon . \qquad\square
+> $$
 
 **反过来不成立。** 这正是度量空间与 $\mathbb R$ 的关键差别。取
 $$
@@ -278,6 +280,10 @@ $$
 
 最后，序列引理在度量空间中同样成立，证明一字不改：若 $f$ 在 $x$ 连续且 $x_n\to x$，则 $f(x_n)\to f(x)$。只需把 $|y-x|$ 读作 $d(y,x)$。
 
+> **关键结论**：闭区间上的连续函数既有界又取到最值（极值定理），并取遍端点之间的每个值（介值定理）；两者都把完备性转化为序列极限。
+
+> **易错点**：极值定理中「闭区间」与「连续」缺一不可：$(0,1)$ 上的 $f(x)=x$ 连续却取不到最值；介值定理的证明要分别验证 $f(x_0)\le0$ 与 $f(x_0)\ge0$。
+
 ## 本节结论
 
 - 连续函数与序列极限可交换：$x_n\to x$ ⇒ $f(x_n)\to f(x)$。
@@ -292,35 +298,35 @@ $$
 
 **1. 为什么极值定理的证明需要「闭区间」和「连续性」两个条件？各举一个去掉后结论失败的例子。**
 
-参考答案：闭区间保证两件事：像集有界性的反证中，逼近点列 $x_n\in[a,b]$ 有界，从而有收敛子列；以及子列的极限 $x^*$ 仍落在定义域内（$a\le x_{n_k}\le b$ 取极限）。连续性保证 $f(x_{n_k})\to f(x^*)$，从而把「$f(x_{n_k})\ge n_k$」与「收敛列有界」对立起来。去掉闭性：$f(x)=x$ 在 $(0,1)$ 上连续但无最大最小值。去掉连续性：$f(x)=x$（$x<1$）、$f(1)=0$ 在 $[0,1]$ 上有界但取不到上确界 $1$。
+> **参考答案**：闭区间保证两件事：像集有界性的反证中，逼近点列 $x_n\in[a,b]$ 有界，从而有收敛子列；以及子列的极限 $x^*$ 仍落在定义域内（$a\le x_{n_k}\le b$ 取极限）。连续性保证 $f(x_{n_k})\to f(x^*)$，从而把「$f(x_{n_k})\ge n_k$」与「收敛列有界」对立起来。去掉闭性：$f(x)=x$ 在 $(0,1)$ 上连续但无最大最小值。去掉连续性：$f(x)=x$（$x<1$）、$f(1)=0$ 在 $[0,1]$ 上有界但取不到上确界 $1$。
 
 **2. 在介值定理的证明中，为什么 $x_0=\sup E$ 一定满足 $f(x_0)\le0$？**
 
-参考答案：对每个 $n$，$x_0-\dfrac{1}{n}$ 不是 $E$ 的上界，所以能取到 $x_n\in E$ 且 $x_0-\dfrac{1}{n}<x_n\le x_0$。于是 $x_n\to x_0$。因为 $x_n\in E$，有 $f(x_n)\le0$。连续性给出 $f(x_n)\to f(x_0)$，而极限保持不等号（若 $f(x_0)>0$，取 $\varepsilon=\dfrac{f(x_0)}{2}$ 会与 $f(x_n)\le0$ 矛盾），故 $f(x_0)\le0$。
+> **参考答案**：对每个 $n$，$x_0-\dfrac{1}{n}$ 不是 $E$ 的上界，所以能取到 $x_n\in E$ 且 $x_0-\dfrac{1}{n}<x_n\le x_0$。于是 $x_n\to x_0$。因为 $x_n\in E$，有 $f(x_n)\le0$。连续性给出 $f(x_n)\to f(x_0)$，而极限保持不等号（若 $f(x_0)>0$，取 $\varepsilon=\dfrac{f(x_0)}{2}$ 会与 $f(x_n)\le0$ 矛盾），故 $f(x_0)\le0$。
 
 **3. 若 $f(x_0)<0$，证明中如何构造矛盾？关键用到 $E$ 的哪条性质？**
 
-参考答案：取 $\varepsilon>0$ 使 $f(x_0)+\varepsilon<0$。连续性给出 $\delta>0$，使 $|x-x_0|<\delta$ 时 $f(x)<0$。取 $x_1\in(x_0,\min\{x_0+\delta,b\})$。对 $y<x_0$，由 $x_0=\sup E$ 可找到 $e\in E$ 且 $e>y$，于是 $f\le0$ 在 $[a,e]$ 上成立，特别地 $f(y)\le0$。对 $y\in[x_0,x_1]$，由连续性 $f(y)<0$。故 $f\le0$ 在整个 $[a,x_1]$ 上成立，即 $x_1\in E$，与 $x_0$ 是上确界矛盾。关键用的是：$E$ 中元素「从 $a$ 起一直非正」，且上确界左侧总能用 $E$ 中的点逼近。
+> **参考答案**：取 $\varepsilon>0$ 使 $f(x_0)+\varepsilon<0$。连续性给出 $\delta>0$，使 $|x-x_0|<\delta$ 时 $f(x)<0$。取 $x_1\in(x_0,\min\{x_0+\delta,b\})$。对 $y<x_0$，由 $x_0=\sup E$ 可找到 $e\in E$ 且 $e>y$，于是 $f\le0$ 在 $[a,e]$ 上成立，特别地 $f(y)\le0$。对 $y\in[x_0,x_1]$，由连续性 $f(y)<0$。故 $f\le0$ 在整个 $[a,x_1]$ 上成立，即 $x_1\in E$，与 $x_0$ 是上确界矛盾。关键用的是：$E$ 中元素「从 $a$ 起一直非正」，且上确界左侧总能用 $E$ 中的点逼近。
 
 **4. 验证 $d(n,m)=|\dfrac{1}{n}-\dfrac{1}{m}|$ 是 $\mathbb Z\setminus\{0\}$ 上的度量，并解释为什么 $1000$ 与 $1001$ 在这个度量下很近。**
 
-参考答案：令 $\varphi(n)=\dfrac{1}{n}$，则 $d(n,m)=|\varphi(n)-\varphi(m)|$。$\varphi$ 是单射，所以 $d(n,m)=0\iff n=m$；非负与对称由绝对值继承；三角不等式由 $\mathbb R$ 上的三角不等式直接得到：
-$$
-|\varphi(n)-\varphi(m)|\le|\varphi(n)-\varphi(k)|+|\varphi(k)-\varphi(m)|.
-$$
-$d(1000,1001)=|0.001-0.000999\ldots|\approx10^{-6}$，因为 $\dfrac{1}{n}$ 在 $n$ 很大时变化极慢。这正说明距离是额外赋予的结构，与数值大小无关。
+> **参考答案**：令 $\varphi(n)=\dfrac{1}{n}$，则 $d(n,m)=|\varphi(n)-\varphi(m)|$。$\varphi$ 是单射，所以 $d(n,m)=0\iff n=m$；非负与对称由绝对值继承；三角不等式由 $\mathbb R$ 上的三角不等式直接得到：
+> $$
+> |\varphi(n)-\varphi(m)|\le|\varphi(n)-\varphi(k)|+|\varphi(k)-\varphi(m)|.
+> $$
+> $d(1000,1001)=|0.001-0.000999\ldots|\approx10^{-6}$，因为 $\dfrac{1}{n}$ 在 $n$ 很大时变化极慢。这正说明距离是额外赋予的结构，与数值大小无关。
 
 **5. 为什么「收敛 ⇒ Cauchy」在任意度量空间都成立，而「Cauchy ⇒ 收敛」不成立？**
 
-参考答案：前者只需三角不等式与收敛的定义：$d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\dfrac{\varepsilon}{2}+\dfrac{\varepsilon}{2}$，这对任何度量空间都成立。后者要求极限点存在于空间内。反例：$X=(0,1]$ 取通常距离，$x_n=\dfrac{1}{n}$ 是 Cauchy 列，但在 $X$ 中若 $x_n\to x$，则 $x$ 必须是 $0$（在 $\mathbb R$ 中极限唯一），而 $0\notin X$，故不收敛。这类空间称为不完备；$\mathbb R$ 的完备性正是 Cauchy 收敛定理。
+> **参考答案**：前者只需三角不等式与收敛的定义：$d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\dfrac{\varepsilon}{2}+\dfrac{\varepsilon}{2}$，这对任何度量空间都成立。后者要求极限点存在于空间内。反例：$X=(0,1]$ 取通常距离，$x_n=\dfrac{1}{n}$ 是 Cauchy 列，但在 $X$ 中若 $x_n\to x$，则 $x$ 必须是 $0$（在 $\mathbb R$ 中极限唯一），而 $0\notin X$，故不收敛。这类空间称为不完备；$\mathbb R$ 的完备性正是 Cauchy 收敛定理。
 
 **6. 证明赋值映射 $F(f)=f(0)$ 在 $C[0,1]$ 上连续，并说明它为什么是 Lipschitz 的。**
 
-参考答案：
-$$
-|F(f)-F(g)|=|f(0)-g(0)|\le\max_{x\in[0,1]}|f(x)-g(x)|=d(f,g).
-$$
-给定 $\varepsilon>0$，取 $\delta=\varepsilon$，则 $d(f,g)<\delta$ 时 $|F(f)-F(g)|\le d(f,g)<\varepsilon$。由于不等式对一切 $f,g$ 成立且系数为 $1$，$F$ 是 Lipschitz 常数为 $1$ 的映射。
+> **参考答案**：
+> $$
+> |F(f)-F(g)|=|f(0)-g(0)|\le\max_{x\in[0,1]}|f(x)-g(x)|=d(f,g).
+> $$
+> 给定 $\varepsilon>0$，取 $\delta=\varepsilon$，则 $d(f,g)<\delta$ 时 $|F(f)-F(g)|\le d(f,g)<\varepsilon$。由于不等式对一切 $f,g$ 成立且系数为 $1$，$F$ 是 Lipschitz 常数为 $1$ 的映射。
 
 ## 与前后课的关系
 

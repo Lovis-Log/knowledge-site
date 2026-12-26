@@ -2,7 +2,7 @@
 slug: 07-file-io
 title: "File I/O: From names.txt to CSV and Images"
 summary: "Memory is wiped when a program exits; files let data survive. Starting from writing a single name, the chapter explains w versus a, automatic closing with with, line-by-line reading and the extra blank line; then uses CSV to show why hand-written split breaks, how csv.reader and DictReader fix it, and closes with Pillow building an animated GIF — binary files follow the same open/read/save pattern."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [computer-science]
 tags: [python, file-io, csv, pillow]
@@ -29,21 +29,14 @@ All data so far lives in memory — variables, lists, dictionaries — and disap
 | Time | Topic |
 | --- | --- |
 | 7:00:32 | Motivation: memory is temporary, files persist |
-| 7:01:40 | `names.py`: collect three names, sort, print |
 | 7:06:08 | `open("names.txt", "w")`; `w` wipes the file every time |
-| 7:10:37 | Switching to `"a"`; names run together, so write `\n` yourself |
 | 7:14:27 | The `with` statement: automatic closing |
 | 7:16:16 | Reading: `readlines()`, `for line in file`, `rstrip()` |
-| 7:21:41 | Sorting requires every line to be in memory first |
-| 7:25:20 | `sorted(..., reverse=True)` |
 | 7:30:12 | CSV: separate name and house with commas |
-| 7:33:06 | Hand-written `split(",")`; unpacking with `name, house = row` |
 | 7:39:37 | Keeping students as dictionaries and sorting with `key=` |
-| 7:54:24 | lambda: no name needed for a function used once |
 | 7:57:18 | A comma inside an address → `ValueError: too many values to unpack` |
 | 8:01:20 | `csv.reader` takes over parsing |
 | 8:08:05 | Header row + `csv.DictReader`, immune to column reordering |
-| 8:13:42 | `csv.writer` / `csv.DictWriter` write back |
 | 8:23:19 | Binary files: Pillow turns two images into an animated GIF |
 
 ## From a list to a file
@@ -100,6 +93,10 @@ with open("names.txt", "a") as file:
 ```
 
 When the block ends, `close()` is called automatically, even if an exception was raised inside. A forgotten manual `close()` means unflushed data, a leaked handle, or a corrupted file. That is why file operations almost always use `with`.
+
+> **Pitfall**: `"w"` truncates before writing; `"a"` appends. Forget this and only the last input survives.
+
+> **Key takeaway**: `with open(...) as f` closes the file automatically, preventing leaks and corruption.
 
 ## Reading: three ways and one extra blank line
 
@@ -162,6 +159,8 @@ with open("names.txt") as file:
 ```
 
 `sorted` accepts any iterable, files included; it reads everything into memory and sorts. Descending order is `sorted(names, reverse=True)`.
+
+> **Key takeaway**: Reading can use `readlines()`, direct iteration, or `sorted(file)`; the file's own `\n` adds a blank line, fixed with `rstrip()`.
 
 ## CSV: several fields per line
 
@@ -298,24 +297,26 @@ with open("students.csv", "a") as file:
 
 Beyond text, Python reads and writes binary too. With Pillow, two static images become an animation:
 
-```python
-import sys
-from PIL import Image
-
-images = []
-
-for arg in sys.argv[1:]:
-    image = Image.open(arg)
-    images.append(image)
-
-images[0].save(
-    "costumes.gif",
-    save_all=True,
-    append_images=images[1:],
-    duration=200,
-    loop=0,
-)
-```
+> **Appendix: Binary files: an animated image**
+>
+> ```python
+> import sys
+> from PIL import Image
+>
+> images = []
+>
+> for arg in sys.argv[1:]:
+>     image = Image.open(arg)
+>     images.append(image)
+>
+> images[0].save(
+>     "costumes.gif",
+>     save_all=True,
+>     append_images=images[1:],
+>     duration=200,
+>     loop=0,
+> )
+> ```
 
 - `sys.argv[1:]` skips the program name and keeps the image paths from the command line;
 - `Image.open` loads an image; `save` creates, writes and closes the file;
@@ -336,10 +337,7 @@ A student asked whether a file can be opened for both reading and writing. It ca
 
 ## Takeaways
 
-- `"w"` truncates before writing; `"a"` appends. Forget this and only the last input survives.
 - `write` adds no newline; write `\n` yourself.
-- `with open(...) as f` closes the file automatically, preventing leaks and corruption.
-- Reading can use `readlines()`, direct iteration, or `sorted(file)`; the file's own `\n` adds a blank line, fixed with `rstrip()`.
 - Sorting requires all data in memory: load, process, output.
 - Hand-written `split` breaks on commas inside fields; use `csv.reader` / `csv.DictReader` to read and `csv.writer` / `csv.DictWriter` to write.
 - `DictReader` depends on the header, not on column positions, so reordering columns does not break code.
@@ -349,31 +347,31 @@ A student asked whether a file can be opened for both reading and writing. It ca
 
 **1. Why does running the program three times with `"w"` leave only the last name in the file?**
 
-Reference answer: `"w"` truncates the file to zero length before writing. Three runs mean "truncate and write Hermione", "truncate and write Harry", "truncate and write Ron", so only Ron remains. To keep history, open with `"a"` (append), which writes at the end without truncating.
+> **Reference answer**: `"w"` truncates the file to zero length before writing. Three runs mean "truncate and write Hermione", "truncate and write Harry", "truncate and write Ron", so only Ron remains. To keep history, open with `"a"` (append), which writes at the end without truncating.
 
 **2. Printing each line read from a file gives a blank line between names. Why, and what are two fixes?**
 
-Reference answer: Every line in the file ends with `\n`, and that newline is part of the string; `print` then adds another `\n`, producing two line breaks per name. Fix one: `print(line.rstrip())`, stripping the ending so `print` supplies the newline. Fix two: `print(line, end="")`, suppressing the added newline and using the file's own. The lecture prefers the first, since newline-as-separator is a storage convention that should not leak into output logic.
+> **Reference answer**: Every line in the file ends with `\n`, and that newline is part of the string; `print` then adds another `\n`, producing two line breaks per name. Fix one: `print(line.rstrip())`, stripping the ending so `print` supplies the newline. Fix two: `print(line, end="")`, suppressing the added newline and using the file's own. The lecture prefers the first, since newline-as-separator is a storage convention that should not leak into output logic.
 
 **3. Why can you not sort while streaming through the file?**
 
-Reference answer: Sorting needs to see every value before it can decide an order. If each line is printed as it is read, the first output happens before later values are known, and by then the order is fixed. So the file must be fully read into a list (or passed wholesale to `sorted(file)`), then sorted, then printed. This is why the general pattern is load, process, output.
+> **Reference answer**: Sorting needs to see every value before it can decide an order. If each line is printed as it is read, the first output happens before later values are known, and by then the order is fixed. So the file must be fully read into a list (or passed wholesale to `sorted(file)`), then sorted, then printed. This is why the general pattern is load, process, output.
 
 **4. Why does `Number Four, Privet Drive` break `name, home = line.split(",")`, and how does `csv` avoid it?**
 
-Reference answer: `split(",")` treats every comma as a field separator, so the comma inside the address produces three pieces while two variables wait for them, raising `ValueError: too many values to unpack (expected 2)`. `csv.reader` follows CSV rules: fields containing commas are quoted when written, and quoted commas are not separators when read, so it returns exactly two fields. The real issue is not how to split but understanding quoting before splitting.
+> **Reference answer**: `split(",")` treats every comma as a field separator, so the comma inside the address produces three pieces while two variables wait for them, raising `ValueError: too many values to unpack (expected 2)`. `csv.reader` follows CSV rules: fields containing commas are quoted when written, and quoted commas are not separators when read, so it returns exactly two fields. The real issue is not how to split but understanding quoting before splitting.
 
 **5. Why can `csv.reader` code break when columns are reordered, while `DictReader` code does not?**
 
-Reference answer: `csv.reader` yields positionally ordered lists, and code unpacks or indexes `row[0]`, `row[1]`, implicitly assuming "first column is name, second is home". Reordering shifts the values or breaks unpacking. `DictReader` reads the header and turns each row into a dictionary keyed by column name, so `row["name"]` is independent of physical position. As long as the header is updated with the data, any column order works.
+> **Reference answer**: `csv.reader` yields positionally ordered lists, and code unpacks or indexes `row[0]`, `row[1]`, implicitly assuming "first column is name, second is home". Reordering shifts the values or breaks unpacking. `DictReader` reads the header and turns each row into a dictionary keyed by column name, so `row["name"]` is independent of physical position. As long as the header is updated with the data, any column order works.
 
 **6. What does `with open(...) as file:` do beyond calling `close()` manually?**
 
-Reference answer: `with` guarantees `close()` runs when the block ends, including when an exception leaves the block early. A manual `close()` depends on the programmer remembering it and on execution actually reaching it — which an exception prevents. An unclosed file can lose buffered data, leak a handle, or be corrupted. So `with` is not sugar; it turns "must close" into a structural guarantee.
+> **Reference answer**: `with` guarantees `close()` runs when the block ends, including when an exception leaves the block early. A manual `close()` depends on the programmer remembering it and on execution actually reaching it — which an exception prevents. An unclosed file can lose buffered data, leak a handle, or be corrupted. So `with` is not sugar; it turns "must close" into a structural guarantee.
 
 **7. Why is "read everything → modify → write everything back" recommended for changing one field in a CSV?**
 
-Reference answer: Files are sequential: there is a current position, and rewriting from the middle shifts everything after it while requiring you to track position and handle length changes. The simplest reliable approach is to load the whole file into memory, modify the in-memory structures (lists, dictionaries), and write the whole thing back with `"w"`. Only for very large files, where rewriting is too expensive, is `seek`-based random access worth implementing.
+> **Reference answer**: Files are sequential: there is a current position, and rewriting from the middle shifts everything after it while requiring you to track position and handle length changes. The simplest reliable approach is to load the whole file into memory, modify the in-memory structures (lists, dictionaries), and write the whole thing back with `"w"`. Only for very large files, where rewriting is too expensive, is `seek`-based random access worth implementing.
 
 ## How it connects
 

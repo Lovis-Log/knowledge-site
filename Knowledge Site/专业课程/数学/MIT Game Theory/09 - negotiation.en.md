@@ -2,7 +2,7 @@
 slug: "09-negotiation"
 title: "Negotiation: Alternating Offers, Settlement Thresholds, and the Price of Moving First"
 summary: "Writing bargaining as a finite alternating-offer game and solving two models by backward induction: pre-trial settlement predicts agreement in period 0, yet how long talks could have lasted still determines the amount; price haggling gives the first mover v/(1+δ) and the second mover δv/(1+δ) in the limit."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -34,22 +34,14 @@ The answer is no — and that "no" is informative, because it tells us that dela
 | --- | --- |
 | 0:00 | Negotiation as alternating offers |
 | 1:22 | Two models: pre-trial settlement and price haggling |
-| 3:56 | Plaintiff and defendant, with the payment flowing from D to P |
-| 4:57 | No uncertainty: the award $J$ is known to both |
-| 5:59 | Trial costs $\hat C_p$, $\hat C_d$ and per-period costs $c_p$, $c_d$ |
 | 7:02 | Timing: periods $0$ to $2n$, trial at $2n$ |
 | 11:54 | Backward induction, starting at period $2n-1$ |
 | 17:58 | The plaintiff's acceptance threshold $J-\hat C_p$ |
-| 22:54 | The defendant offers the lowest acceptable amount |
 | 30:52 | $s^\ast_{2n-2}=s^\ast_{2n-1}+c_d$: pay more today, save a period's cost |
-| 33:33 | The general pattern: one formula for odd periods, one for even |
 | 37:55 | The outcome: settlement in period 0 |
 | 41:09 | Why $\hat C_d$ never appears |
 | 43:26 | Delay comes from incomplete information, not from costs |
-| 44:47 | Price haggling: seller values at 0, buyer at $v$ |
-| 53:12 | The last period: the buyer offers 0 |
-| 55:21 | Even-period threshold $v-p_t=\delta(v-p_{t+1})$ |
-| 1:05:40 | The limit $P_0^\ast=\frac{v}{1+\delta}$ and the first-mover advantage |
+| 1:05:40 | The limit $P_0^\ast=\dfrac{v}{1+\delta}$ and the first-mover advantage |
 
 ## Why settle: costs and timing
 
@@ -68,7 +60,7 @@ Within a period: the proposer names a number, the responder accepts or rejects. 
 
 Ball explains why alternating offers rather than simultaneous bids or a one-shot auction: it is the most common format in reality. One side proposes, the other either accepts or counters with something better for itself, for several rounds. Writing it as a game leaves an "accept or continue" decision point in every round, and those decision points are exactly what backward induction processes one at a time.
 
-Counting the costs takes care. Settle in period 0 and each side pays the per-period cost once. Settle in period 3 and, counting from 0, that is four periods, so four times the cost. Bargain all the way to trial and each side pays $2n$ periods of negotiation cost plus the trial cost. Ball flags this off-by-one as the easiest place to slip.
+> **Pitfall**: Counting the costs takes care. Settle in period 0 and each side pays the per-period cost once. Settle in period 3 and, counting from 0, that is four periods, so four times the cost. Bargain all the way to trial and each side pays $2n$ periods of negotiation cost plus the trial cost. Ball flags this off-by-one as the easiest place to slip.
 
 ## The last step: the plaintiff's threshold
 
@@ -105,23 +97,23 @@ Offer more and it is accepted but money is wasted; offer less and it is rejected
 
 Move back to period $2n-2$, where the plaintiff proposes and the defendant responds.
 
-The defendant's preferences run the other way: he accepts a **sufficiently low** offer, so the threshold has the form $s\le s^\ast_{2n-2}$. The plaintiff wants the highest demand that will pass, which is exactly that threshold. It is pinned down by indifference — at the threshold, accepting and rejecting pay the same:
+> **Derivation** The defendant's preferences run the other way: he accepts a **sufficiently low** offer, so the threshold has the form $s\le s^\ast_{2n-2}$. The plaintiff wants the highest demand that will pass, which is exactly that threshold. It is pinned down by indifference — at the threshold, accepting and rejecting pay the same:
+>
+> $$
+> -s^\ast_{2n-2}-c_d(2n-1)\;=\;-s^\ast_{2n-1}-c_d\cdot 2n .
+> $$
+>
+> The left side is acceptance: pay $s^\ast_{2n-2}$ having negotiated periods $0$ through $2n-2$, which is $2n-1$ periods. The right side is rejection: settle next period at $s^\ast_{2n-1}$, with $2n$ periods of cost.
+>
+> Rearranging:
+>
+> $$
+> s^\ast_{2n-2}=s^\ast_{2n-1}+c_d .
+> $$
+>
+> **The sign is a plus**, and that is worth pausing over. Why would the defendant accept a **higher** amount today than tomorrow? Because settling today saves one period of legal fees $c_d$. For him a "worse offer" means "paying more", and he will pay a little more to finish a period earlier. Ball has the room supply the reason and then compresses it into a memorable line:
 
-$$
--s^\ast_{2n-2}-c_d(2n-1)\;=\;-s^\ast_{2n-1}-c_d\cdot 2n .
-$$
-
-The left side is acceptance: pay $s^\ast_{2n-2}$ having negotiated periods $0$ through $2n-2$, which is $2n-1$ periods. The right side is rejection: settle next period at $s^\ast_{2n-1}$, with $2n$ periods of cost.
-
-Rearranging:
-
-$$
-s^\ast_{2n-2}=s^\ast_{2n-1}+c_d .
-$$
-
-**The sign is a plus**, and that is worth pausing over. Why would the defendant accept a **higher** amount today than tomorrow? Because settling today saves one period of legal fees $c_d$. For him a "worse offer" means "paying more", and he will pay a little more to finish a period earlier. Ball has the room supply the reason and then compresses it into a memorable line:
-
-> Both sides will accept worse terms than they could get tomorrow, purely to save the cost of waiting. What differs is what "worse" means — for the plaintiff, receiving less; for the defendant, paying more.
+> **Key takeaway**: Both sides will accept worse terms than they could get tomorrow, purely to save the cost of waiting. What differs is what "worse" means — for the plaintiff, receiving less; for the defendant, paying more.
 
 One more step back, to period $2n-3$, where the defendant proposes and the plaintiff responds. Accepting $s$ yields $s-c_p(2n-2)$; rejecting yields $s^\ast_{2n-2}-c_p(2n-1)$. Indifference gives
 
@@ -132,10 +124,13 @@ $$
 One step further, period $2n-4$ is the plaintiff proposing again, so $c_d$ is added. The pattern emerges. For $k\ge 1$:
 
 - **Odd periods** $2n-2k-1$ (defendant proposes):
+
 $$
 s^\ast=J-\hat C_p+(k-1)(c_d-c_p).
 $$
+
 - **Even periods** $2n-2k$ (plaintiff proposes):
+
 $$
 s^\ast=J-\hat C_p+k\,c_d-(k-1)\,c_p .
 $$
@@ -158,7 +153,7 @@ Three comparative statics are worth remembering:
 - $s_0$ **increases** in $(c_d-c_p)$. A defendant with relatively higher per-period costs is more afraid of delay and pays more. Ball's phrasing: **the side with higher per-period costs is at a strategic disadvantage**, and the other side can drive a hard bargain.
 - $s_0$ **increases** in $n$ (as long as $c_d>c_p$). The further the trial date, the more the defendant's per-period disadvantage accumulates.
 
-The oddest item is that $\hat C_d$ **never appears**. The defendant's own trial cost has no effect at all on the settlement. Why? Someone in the room gets it: because **the defendant makes the last offer**, so it can squeeze the plaintiff's trial cost without exposing its own. More precisely, the final threshold is set solely by the plaintiff's comparison ($J-\hat C_p$), while $\hat C_d$ only bears on whether the defendant would rather be refused — and we have already seen that refusal is strictly worse, so that constraint never binds.
+> **Key takeaway**: The oddest item is that $\hat C_d$ **never appears**. The defendant's own trial cost has no effect at all on the settlement. Why? Someone in the room gets it: because **the defendant makes the last offer**, so it can squeeze the plaintiff's trial cost without exposing its own. More precisely, the final threshold is set solely by the plaintiff's comparison ($J-\hat C_p$), while $\hat C_d$ only bears on whether the defendant would rather be refused — and we have already seen that refusal is strictly worse, so that constraint never binds.
 
 Ball adds that with an odd number of periods the roles **flip** and $\hat C_d$ rather than $\hat C_p$ would matter. Bargaining games of this kind are acutely sensitive to who proposes last; timing details are not decoration.
 
@@ -212,25 +207,25 @@ $$
 
 The buyer of course offers 0 — the position of the bakery with one croissant left at closing time: unsold it is thrown away, so the buyer holds all the bargaining power. End-of-day discounts exist for exactly this reason.
 
-Step back to an even period $t$ (seller proposes, buyer responds). Accepting $p_t$ yields $\delta^t(v-p_t)$; rejecting means waiting to $t+1$ and trading at $p^\ast_{t+1}$, yielding $\delta^{t+1}(v-p^\ast_{t+1})$. Indifference gives
-
-$$
-\delta^{t}(v-p^\ast_t)=\delta^{t+1}(v-p^\ast_{t+1}).
-$$
-
-Dividing both sides by $\delta^t$ — the key step, which eliminates absolute time — leaves
-
-$$
-v-p^\ast_t=\delta\,(v-p^\ast_{t+1}).
-$$
-
-Ball stresses what the cancellation means: only the single discount factor **between today and tomorrow** matters, because how many periods have already passed applies equally to both options.
-
-Now an odd period $t$ (buyer proposes, seller responds). Accepting yields $\delta^t p_t$; rejecting yields $\delta^{t+1}p^\ast_{t+1}$. Hence
-
-$$
-p^\ast_t=\delta\,p^\ast_{t+1}.
-$$
+> **Derivation** Step back to an even period $t$ (seller proposes, buyer responds). Accepting $p_t$ yields $\delta^t(v-p_t)$; rejecting means waiting to $t+1$ and trading at $p^\ast_{t+1}$, yielding $\delta^{t+1}(v-p^\ast_{t+1})$. Indifference gives
+>
+> $$
+> \delta^{t}(v-p^\ast_t)=\delta^{t+1}(v-p^\ast_{t+1}).
+> $$
+>
+> Dividing both sides by $\delta^t$ — the key step, which eliminates absolute time — leaves
+>
+> $$
+> v-p^\ast_t=\delta\,(v-p^\ast_{t+1}).
+> $$
+>
+> Ball stresses what the cancellation means: only the single discount factor **between today and tomorrow** matters, because how many periods have already passed applies equally to both options.
+>
+> Now an odd period $t$ (buyer proposes, seller responds). Accepting yields $\delta^t p_t$; rejecting yields $\delta^{t+1}p^\ast_{t+1}$. Hence
+>
+> $$
+> p^\ast_t=\delta\,p^\ast_{t+1}.
+> $$
 
 Two recursions: one presses down from above (the most the buyer will pay), one props up from below (the least the seller will take). Starting from $p^\ast_{2n-1}=0$ and iterating gives the whole strategy. Ball says the algebra becomes ugly, so he skips it and reports the result and the limit.
 
@@ -248,9 +243,9 @@ $$
 P_0^\ast=\frac{\delta v}{1+\delta}.
 $$
 
-The two differ by a factor $\delta$, so **the first mover has an advantage**. The intuition: by moving first I can exploit the fact that you also fear delay, and name a price that is not good for you but that you know beats waiting until tomorrow. Ball calls this a general pattern — the first mover shifts the cost of waiting onto the other side.
+> **Key takeaway**: The two differ by a factor $\delta$, so **the first mover has an advantage**. The intuition: by moving first I can exploit the fact that you also fear delay, and name a price that is not good for you but that you know beats waiting until tomorrow. Ball calls this a general pattern — the first mover shifts the cost of waiting onto the other side.
 
-Writing out the payoffs makes the comparison exact: with the seller first the seller keeps $\frac{v}{1+\delta}$ and the buyer keeps $v-\frac{v}{1+\delta}=\frac{\delta v}{1+\delta}$; with the buyer first the buyer pays $\frac{\delta v}{1+\delta}$ and keeps $\frac{v}{1+\delta}$, while the seller keeps only $\frac{\delta v}{1+\delta}$. So **the first proposer always takes $\frac{v}{1+\delta}$ of the surplus $v$ and the second takes $\frac{\delta v}{1+\delta}$**; the factor $\delta$ between the two prices is just that split seen from the two sides.
+Writing out the payoffs makes the comparison exact: with the seller first the seller keeps $\dfrac{v}{1+\delta}$ and the buyer keeps $v-\dfrac{v}{1+\delta}=\dfrac{\delta v}{1+\delta}$; with the buyer first the buyer pays $\dfrac{\delta v}{1+\delta}$ and keeps $\dfrac{v}{1+\delta}$, while the seller keeps only $\dfrac{\delta v}{1+\delta}$. So **the first proposer always takes $\dfrac{v}{1+\delta}$ of the surplus $v$ and the second takes $\dfrac{\delta v}{1+\delta}$**; the factor $\delta$ between the two prices is just that split seen from the two sides.
 
 As $\delta\to1$ both curves converge to $\dfrac{v}{2}$ and the advantage **disappears**. Why? Because $\delta\to1$ means both sides are extremely patient, and "the other side proposes first tomorrow" is then almost indistinguishable from "I propose first today". Ball gives a second reading: $\delta\to1$ can also mean the interval between offers is tiny — if the two of you counter every millisecond, who speaks first really does not matter.
 
@@ -272,7 +267,7 @@ $$
 (1-\delta^2)P_0^\ast=(1-\delta)v .
 $$
 
-Taken literally this gives $\frac{1-\delta}{1-\delta^2}v$, which does not look like the answer, but $1-\delta^2=(1-\delta)(1+\delta)$, and cancelling $1-\delta$ leaves
+Taken literally this gives $\dfrac{1-\delta}{1-\delta^2}v$, which does not look like the answer, but $1-\delta^2=(1-\delta)(1+\delta)$, and cancelling $1-\delta$ leaves
 
 $$
 P_0^\ast=\frac{v}{1+\delta}.
@@ -287,30 +282,30 @@ Ball notes that this difference-of-squares factorisation is a trick worth rememb
 3. The recursion is $s^\ast_{2n-2}=s^\ast_{2n-1}+c_d$: the defendant pays more today to save one period of fees. In general, odd periods give $J-\hat C_p+(k-1)(c_d-c_p)$ and even periods $J-\hat C_p+k c_d-(k-1)c_p$.
 4. The equilibrium is **settlement in period 0** at $J-\hat C_p+n c_d-(n-1)c_p$: decreasing in the plaintiff's trial cost, increasing in the defendant's relative per-period cost and in the distance to trial. $\hat C_d$ is absent because the defendant proposes last; with an odd number of periods the roles flip.
 5. The absence of delay shows that **delay comes from incomplete information**: opening with a price only a soft opponent would accept is a way of buying information.
-6. Price haggling replaces additive costs with discounting; the recursions $v-p_t=\delta(v-p_{t+1})$ and $p_t=\delta p_{t+1}$ give the limits $P_0^\ast=\frac{v}{1+\delta}$ (seller first) and $\frac{\delta v}{1+\delta}$ (buyer first). As $\delta\to1$ the first-mover advantage vanishes and both get $\dfrac{v}{2}$.
+6. Price haggling replaces additive costs with discounting; the recursions $v-p_t=\delta(v-p_{t+1})$ and $p_t=\delta p_{t+1}$ give the limits $P_0^\ast=\dfrac{v}{1+\delta}$ (seller first) and $\dfrac{\delta v}{1+\delta}$ (buyer first). As $\delta\to1$ the first-mover advantage vanishes and both get $\dfrac{v}{2}$.
 
 ## Check your understanding
 
 **1. Why does the defendant accept a higher amount in period $2n-2$ than he would pay in period $2n-1$?**
 
-Because settling today saves one period of negotiation cost $c_d$. The threshold comes from indifference: accepting pays $s$ plus $2n-1$ periods of cost, while rejecting pays $s^\ast_{2n-1}$ plus $2n$ periods. Equating the two gives $s^\ast_{2n-2}=s^\ast_{2n-1}+c_d$. For him a "worse term" means "paying more", so he will pay a little extra to finish a period earlier. The plaintiff's logic runs in the opposite direction: she also accepts worse terms, but for her worse means "receiving less", which is why her threshold carries a minus sign ($-\hat C_p$).
+> **Reference answer**: Because settling today saves one period of negotiation cost $c_d$. The threshold comes from indifference: accepting pays $s$ plus $2n-1$ periods of cost, while rejecting pays $s^\ast_{2n-1}$ plus $2n$ periods. Equating the two gives $s^\ast_{2n-2}=s^\ast_{2n-1}+c_d$. For him a "worse term" means "paying more", so he will pay a little extra to finish a period earlier. The plaintiff's logic runs in the opposite direction: she also accepts worse terms, but for her worse means "receiving less", which is why her threshold carries a minus sign ($-\hat C_p$).
 
 **2. With $J=100$, $\hat C_p=20$, $c_p=1$, $c_d=3$ and $n=4$, what is the period-0 settlement?**
 
-Substitute into $s_0=J-\hat C_p+n c_d-(n-1)c_p=100-20+4\times3-3\times1=80+12-3=89$. Sanity check the intuition: with no room to bargain ($n=0$) the plaintiff would get only $J-\hat C_p=80$; because four rounds are possible and the defendant burns 2 more per period than the plaintiff, he will pay an extra $4\times3-3\times1=9$, giving 89. Note that this is still below the judgment of 100, since the plaintiff does after all save the 20 trial fee.
+> **Reference answer**: Substitute into $s_0=J-\hat C_p+n c_d-(n-1)c_p=100-20+4\times3-3\times1=80+12-3=89$. Sanity check the intuition: with no room to bargain ($n=0$) the plaintiff would get only $J-\hat C_p=80$; because four rounds are possible and the defendant burns 2 more per period than the plaintiff, he will pay an extra $4\times3-3\times1=9$, giving 89. Note that this is still below the judgment of 100, since the plaintiff does after all save the 20 trial fee.
 
 **3. Why does $\hat C_d$ never appear in the settlement, and what changes with an odd number of periods?**
 
-Because the defendant proposes last. The final threshold is set only by the plaintiff's comparison (accept $s$ or go to court for $J-\hat C_p$); the defendant's own trial cost only bears on whether he would rather be refused, and refusal is strictly worse (he pays the full award $J$ and his own $\hat C_d$), so that constraint never binds. With an odd number of periods before trial the last proposer is the plaintiff, the roles flip, and $\hat C_d$ takes over. Bargaining games are extremely sensitive to such timing details.
+> **Reference answer**: Because the defendant proposes last. The final threshold is set only by the plaintiff's comparison (accept $s$ or go to court for $J-\hat C_p$); the defendant's own trial cost only bears on whether he would rather be refused, and refusal is strictly worse (he pays the full award $J$ and his own $\hat C_d$), so that constraint never binds. With an odd number of periods before trial the last proposer is the plaintiff, the roles flip, and $\hat C_d$ takes over. Bargaining games are extremely sensitive to such timing details.
 
 **4. If the model predicts agreement in period 0, why build $2n$ periods at all?**
 
-Because **the potential length affects the amount**. The equilibrium path is one step, but the thresholds are computed by recursing all the way back from $2n-1$, and each period's cost accumulates into the final number: $s_0$ contains the term $n c_d$. If the trial were imminent ($n$ small), the defendant's disadvantage from delay could not build up and the plaintiff would get close to $J-\hat C_p$. So the possibility of a long negotiation changes the division even though it never happens.
+> **Reference answer**: Because **the potential length affects the amount**. The equilibrium path is one step, but the thresholds are computed by recursing all the way back from $2n-1$, and each period's cost accumulates into the final number: $s_0$ contains the term $n c_d$. If the trial were imminent ($n$ small), the defendant's disadvantage from delay could not build up and the plaintiff would get close to $J-\hat C_p$. So the possibility of a long negotiation changes the division even though it never happens.
 
 **5. In the price model, why can the indifference condition cancel $\delta^t$ and leave only $\delta$?**
 
-Because accepting and rejecting both happen "today", so both options carry the same leading discount factor. Dividing $\delta^t(v-p_t)$ and $\delta^{t+1}(v-p_{t+1})$ by $\delta^t$ leaves $v-p_t$ and $\delta(v-p_{t+1})$, with only the single $\delta$ between today and tomorrow. That is also why the backward recursion never tracks absolute time: all that matters is whether the current period is even or odd, since each recursion is independent of $t$.
+> **Reference answer**: Because accepting and rejecting both happen "today", so both options carry the same leading discount factor. Dividing $\delta^t(v-p_t)$ and $\delta^{t+1}(v-p_{t+1})$ by $\delta^t$ leaves $v-p_t$ and $\delta(v-p_{t+1})$, with only the single $\delta$ between today and tomorrow. That is also why the backward recursion never tracks absolute time: all that matters is whether the current period is even or odd, since each recursion is independent of $t$.
 
 **6. Why does the first-mover advantage vanish as $\delta\to1$?**
 
-Because $\delta\to1$ means waiting costs almost nothing, so "I propose first today" and "the other side proposes first tomorrow" become nearly equivalent. Formally, the seller-first price $\frac{v}{1+\delta}$ and the buyer-first price $\frac{\delta v}{1+\delta}$ both equal $\dfrac{v}{2}$ at $\delta=1$. Ball offers a second reading: $\delta\to1$ can mean offers follow each other in rapid succession, and if you counter every millisecond, who speaks first is genuinely irrelevant. Conversely, the smaller $\delta$ is (the more impatient the players), the more the first mover can extract and the wider the gap between the two curves.
+> **Reference answer**: Because $\delta\to1$ means waiting costs almost nothing, so "I propose first today" and "the other side proposes first tomorrow" become nearly equivalent. Formally, the seller-first price $\dfrac{v}{1+\delta}$ and the buyer-first price $\dfrac{\delta v}{1+\delta}$ both equal $\dfrac{v}{2}$ at $\delta=1$. Ball offers a second reading: $\delta\to1$ can mean offers follow each other in rapid succession, and if you counter every millisecond, who speaks first is genuinely irrelevant. Conversely, the smaller $\delta$ is (the more impatient the players), the more the first mover can extract and the wider the gap between the two curves.

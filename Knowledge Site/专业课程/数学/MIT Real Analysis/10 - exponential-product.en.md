@@ -2,7 +2,7 @@
 slug: 10-exponential-product
 title: "Products of Series, the Exponential Addition Formula, and a Nowhere Continuous Function"
 summary: "The product theorem for non-negative series is proved first, then combined with the binomial expansion to give E(x+y)=E(x)E(y). The lecture returns to continuity, constructs the Dirichlet function (0 on rationals, 1 on irrationals) and proves it continuous nowhere, and completes the proofs of the composition and reciprocal rules."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [real-analysis, series, exponential, continuity, dirichlet-function]
@@ -20,7 +20,7 @@ The previous lecture defined
 $$
 E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!},
 $$
-and borrowed the addition formula $E(x+y)=E(x)E(y)$ twice without proof: once to show $E(x)>0$ for negative $x$, once to verify $e^{m/n}=E(m/n)$. This lecture repays the debt.
+and borrowed the addition formula $E(x+y)=E(x)E(y)$ twice without proof: once to show $E(x)>0$ for negative $x$, once to verify $e^{\frac{m}{n}}=E\left(\dfrac{m}{n}\right)$. This lecture repays the debt.
 
 Two further facts are assigned as exercises (problem set 5) rather than proved in class:
 
@@ -46,51 +46,53 @@ Together they say that $E$ is the unique continuous extension of the function $e
 
 ## Product theorem for non-negative series
 
-**Theorem.** Let $\sum a_n$ and $\sum b_n$ be convergent series of non-negative terms. Define
-$$
-c_n=\sum_{i=0}^{n}a_i b_{n-i},
-$$
-so that the two indices always sum to $n$. Then $\sum c_n$ converges and
-$$
-\sum_{n=0}^{\infty}c_n=\left(\sum_{n=0}^{\infty}a_n\right)\left(\sum_{n=0}^{\infty}b_n\right).
-$$
+> **Theorem**: Let $\sum a_n$ and $\sum b_n$ be convergent series of non-negative terms. Define
+>
+> $$
+> c_n=\sum_{i=0}^{n}a_i b_{n-i},
+> $$
+>
+> so that the two indices always sum to $n$. Then $\sum c_n$ converges and
+> $$
+> \sum_{n=0}^{\infty}c_n=\left(\sum_{n=0}^{\infty}a_n\right)\left(\sum_{n=0}^{\infty}b_n\right).
+> $$
 
 Write the partial sums as
 $$
 S_n^a=\sum_{i=0}^{n}a_i,\qquad S_n^b=\sum_{i=0}^{n}b_i,\qquad S_n^c=\sum_{k=0}^{n}c_k .
 $$
 
-### Proof
-
-For non-negative series, convergence is equivalent to boundedness of partial sums, so two inequalities suffice.
-
-**Upper bound: $S_n^c\le S_n^a S_n^b$.**
-
-Expand $S_n^aS_n^b$, obtaining every $a_ib_j$ with $0\le i,j\le n$. Group by $i+j=k$:
-
-- for $k\le n$, every split $(i,k-i)$ has both indices at most $n$, so each term of $c_k=\sum_{i=0}^{k}a_ib_{k-i}$ appears in the product;
-- for $k>n$, some terms are absent (for instance $a_{n+1}b_0$ never appears).
-
-So $S_n^aS_n^b$ contains all of $c_0,\dots,c_n$ and possibly extra non-negative terms:
-$$
-S_n^c\le S_n^aS_n^b .
-$$
-
-**Lower bound: $S_n^aS_n^b\le S_{2n}^c$.**
-
-Every product term $a_ib_j$ has $i+j\le2n$, so it appears inside $c_{i+j}$, which is counted in $S_{2n}^c$:
-$$
-S_n^aS_n^b\le S_{2n}^c .
-$$
-
-**Squeeze.** Combining,
-$$
-S_n^c\le S_n^aS_n^b\le S_{2n}^c .
-$$
-As $n\to\infty$, the left and right sides both tend to $\sum c_n$ (monotone convergence), while the middle tends to $(\sum a_n)(\sum b_n)$. Hence
-$$
-\sum_{n=0}^{\infty}c_n=\left(\sum a_n\right)\left(\sum b_n\right). \qquad\square
-$$
+> **Proof**
+>
+> For non-negative series, convergence is equivalent to boundedness of partial sums, so two inequalities suffice.
+>
+> **Upper bound: $S_n^c\le S_n^a S_n^b$.**
+>
+> Expand $S_n^aS_n^b$, obtaining every $a_ib_j$ with $0\le i,j\le n$. Group by $i+j=k$:
+>
+> - for $k\le n$, every split $(i,k-i)$ has both indices at most $n$, so each term of $c_k=\sum_{i=0}^{k}a_ib_{k-i}$ appears in the product;
+> - for $k>n$, some terms are absent (for instance $a_{n+1}b_0$ never appears).
+>
+> So $S_n^aS_n^b$ contains all of $c_0,\dots,c_n$ and possibly extra non-negative terms:
+> $$
+> S_n^c\le S_n^aS_n^b .
+> $$
+>
+> **Lower bound: $S_n^aS_n^b\le S_{2n}^c$.**
+>
+> Every product term $a_ib_j$ has $i+j\le2n$, so it appears inside $c_{i+j}$, which is counted in $S_{2n}^c$:
+> $$
+> S_n^aS_n^b\le S_{2n}^c .
+> $$
+>
+> **Squeeze.** Combining,
+> $$
+> S_n^c\le S_n^aS_n^b\le S_{2n}^c .
+> $$
+> As $n\to\infty$, the left and right sides both tend to $\sum c_n$ (monotone convergence), while the middle tends to $(\sum a_n)(\sum b_n)$. Hence
+> $$
+> \sum_{n=0}^{\infty}c_n=\left(\sum a_n\right)\left(\sum b_n\right). \qquad\square
+> $$
 
 The key point: **both inequalities use only non-negativity**. No estimate of constants is needed, and neither sum must be known.
 
@@ -122,41 +124,42 @@ This explains why the product theorem restricts to non-negative terms: the proof
 
 ## The exponential addition formula
 
-**Theorem.** For all real $x,y$,
-$$
-E(x+y)=E(x)E(y).
-$$
+> **Theorem**: For all real $x,y$,
+>
+> $$
+> E(x+y)=E(x)E(y).
+> $$
 
 The lecture proves the case $x,y\ge0$; the general case follows from the corollary.
 
-**Proof ($x,y\ge0$).** Set
-$$
-a_n=\frac{x^n}{n!},\qquad b_n=\frac{y^n}{n!},\qquad c_n=\frac{(x+y)^n}{n!}.
-$$
-The first two series converge for every real argument (ratio test), with sums $E(x)$ and $E(y)$; the $c_n$ are non-negative. If we show
-$$
-c_n=\sum_{i=0}^{n}a_ib_{n-i},
-$$
-the product theorem yields $\sum c_n=E(x)E(y)$, and the left side is $E(x+y)$ by definition.
-
-That identity is just the binomial theorem:
-$$
-(x+y)^n=\sum_{i=0}^{n}\binom{n}{i}x^i y^{n-i},
-\qquad
-\binom{n}{i}=\frac{n!}{i!\,(n-i)!}.
-$$
-Therefore
-$$
-c_n=\frac{(x+y)^n}{n!}
-=\frac{1}{n!}\sum_{i=0}^{n}\frac{n!}{i!\,(n-i)!}x^iy^{n-i}
-=\sum_{i=0}^{n}\frac{x^i}{i!}\cdot\frac{y^{n-i}}{(n-i)!}
-=\sum_{i=0}^{n}a_ib_{n-i},
-$$
-exactly the required shape. $\square$
+> **Proof** ($x,y\ge0$): Set
+> $$
+> a_n=\frac{x^n}{n!},\qquad b_n=\frac{y^n}{n!},\qquad c_n=\frac{(x+y)^n}{n!}.
+> $$
+> The first two series converge for every real argument (ratio test), with sums $E(x)$ and $E(y)$; the $c_n$ are non-negative. If we show
+> $$
+> c_n=\sum_{i=0}^{n}a_ib_{n-i},
+> $$
+> the product theorem yields $\sum c_n=E(x)E(y)$, and the left side is $E(x+y)$ by definition.
+>
+> That identity is just the binomial theorem:
+> $$
+> (x+y)^n=\sum_{i=0}^{n}\binom{n}{i}x^i y^{n-i},
+> \qquad
+> \binom{n}{i}=\frac{n!}{i!\,(n-i)!}.
+> $$
+> Therefore
+> $$
+> c_n=\frac{(x+y)^n}{n!}
+> =\frac{1}{n!}\sum_{i=0}^{n}\frac{n!}{i!\,(n-i)!}x^iy^{n-i}
+> =\sum_{i=0}^{n}\frac{x^i}{i!}\cdot\frac{y^{n-i}}{(n-i)!}
+> =\sum_{i=0}^{n}a_ib_{n-i},
+> $$
+> exactly the required shape. $\square$
 
 For general signs the corollary applies: the binomial expansion is an identity of real numbers and does not care about the signs of $x$ and $y$, so $c_n=\sum_{i=0}^{n}a_ib_{n-i}$ still holds; and $\sum \dfrac{x^n}{n!}$, $\sum \dfrac{y^n}{n!}$ converge absolutely for every real $x,y$, so the corollary gives $\sum c_n=E(x)E(y)$, that is, $E(x+y)=E(x)E(y)$. The lecture does not spell this out, saying only that it is not hard.
 
-Note: with the addition formula in hand, both borrowed facts from the previous lecture follow — $E(x)=\dfrac{1}{E(-x)}>0$ for negative $x$, and $e^{m/n}=E(m/n)$.
+Note: with the addition formula in hand, both borrowed facts from the previous lecture follow — $E(x)=\dfrac{1}{E(-x)}>0$ for negative $x$, and $e^{\frac{m}{n}}=E\left(\dfrac{m}{n}\right)$.
 
 ## Review of continuity
 
@@ -178,7 +181,7 @@ f(x)=
 \end{cases}
 $$
 
-**Theorem.** $f$ is continuous at no point.
+> **Theorem**: $f$ is continuous at no point.
 
 ### At rational points
 
@@ -190,7 +193,7 @@ is irrational (rational plus irrational is irrational), and $|x-x_0|=\dfrac{\sqr
 $$
 |f(x)-f(x_0)|=|1-0|=1 .
 $$
-Taking $\varepsilon=\tfrac12<1$, no neighbourhood of any size works. So $f$ is discontinuous at $x_0$.
+Taking $\varepsilon=\dfrac12<1$, no neighbourhood of any size works. So $f$ is discontinuous at $x_0$.
 
 ### At irrational points
 
@@ -198,7 +201,7 @@ Let $x_0\notin\mathbb Q$, so $f(x_0)=1$. Every open interval contains a rational
 $$
 |f(x)-f(x_0)|=|0-1|=1,
 $$
-and again $\varepsilon=\tfrac12$ disproves continuity.
+and again $\varepsilon=\dfrac12$ disproves continuity.
 
 ### Intuition
 
@@ -264,6 +267,10 @@ So $\dfrac{1}{f}$ is continuous at $x_0$. $\square$
 
 The pattern matches the product rule's "first prove boundedness": **push the denominator away from zero, then allocate the error**. Only this time a lower bound, not an upper bound, is needed.
 
+> **Key takeaway**: The product theorem for nonnegative series follows from the sandwich $S_n^c\le S_n^aS_n^b\le S_{2n}^c$; the exponential addition law $E(x+y)=E(x)E(y)$ is a direct product-theorem consequence.
+
+> **Pitfall**: Nonnegativity cannot be dropped: rearranging or regrouping a non-absolutely convergent series changes its sum; only absolute convergence permits arbitrary regrouping of a product series.
+
 ## What this lecture establishes
 
 - Product theorem: for non-negative series, $c_n=\sum_{i=0}^{n}a_ib_{n-i}$ gives $\sum c_n=(\sum a_n)(\sum b_n)$, proved by $S_n^c\le S_n^aS_n^b\le S_{2n}^c$.
@@ -273,35 +280,35 @@ The pattern matches the product rule's "first prove boundedness": **push the den
 - The Dirichlet function is discontinuous at rational and irrational points alike, because each set is dense in the other.
 - Compositions pass $\delta$ from outside in; reciprocals are handled by first keeping the denominator above $\dfrac{|f(x_0)|}{2}$ in absolute value.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Which inequality does each half of the product-theorem proof use, and why is neither alone enough?**
 
-Reference answer: $S_n^c\le S_n^aS_n^b$ shows the product contains at least the first $n$ blocks, using termwise non-negativity (extra terms cannot shrink the sum). $S_n^aS_n^b\le S_{2n}^c$ shows every term of the expanded product sits in some $c_k$ with $k\le2n$, again using non-negativity. With only the upper bound, $\sum c_n$ could be smaller than the product; with only the lower bound, larger. Squeezing gives equality. Without non-negativity, cancellation can break both comparisons.
+> **Reference answer**: $S_n^c\le S_n^aS_n^b$ shows the product contains at least the first $n$ blocks, using termwise non-negativity (extra terms cannot shrink the sum). $S_n^aS_n^b\le S_{2n}^c$ shows every term of the expanded product sits in some $c_k$ with $k\le2n$, again using non-negativity. With only the upper bound, $\sum c_n$ could be smaller than the product; with only the lower bound, larger. Squeezing gives equality. Without non-negativity, cancellation can break both comparisons.
 
 **2. Why expand $(x+y)^n$ binomially before applying the product theorem? Which objects correspond?**
 
-Reference answer: The product theorem handles $c_n=\sum_{i=0}^{n}a_ib_{n-i}$, while the term of $E(x+y)$ is $\dfrac{(x+y)^n}{n!}$. The binomial theorem gives
-$$
-\frac{(x+y)^n}{n!}=\sum_{i=0}^{n}\frac{x^i}{i!}\cdot\frac{y^{n-i}}{(n-i)!},
-$$
-so $c_n$ takes the required shape with $a_i=\dfrac{x^i}{i!}$ and $b_j=\dfrac{y^j}{j!}$. Matching done, the theorem yields $\sum c_n=(\sum a_n)(\sum b_n)=E(x)E(y)$.
+> **Reference answer**: The product theorem handles $c_n=\sum_{i=0}^{n}a_ib_{n-i}$, while the term of $E(x+y)$ is $\dfrac{(x+y)^n}{n!}$. The binomial theorem gives
+> $$
+> \frac{(x+y)^n}{n!}=\sum_{i=0}^{n}\frac{x^i}{i!}\cdot\frac{y^{n-i}}{(n-i)!},
+> $$
+> so $c_n$ takes the required shape with $a_i=\dfrac{x^i}{i!}$ and $b_j=\dfrac{y^j}{j!}$. Matching done, the theorem yields $\sum c_n=(\sum a_n)(\sum b_n)=E(x)E(y)$.
 
 **3. In the Dirichlet-function proof at rational points, why construct $x_0+\dfrac{\sqrt2}{n}$?**
 
-Reference answer: One needs a sequence of **irrational** numbers approaching the rational point $x_0$. Since $x_0$ is rational and $\sqrt2$ irrational, $x_0+\dfrac{\sqrt2}{n}$ is irrational (a rational plus an irrational is irrational), and it tends to $x_0$ as $n\to\infty$. Hence every neighbourhood, however small, contains a point with value $1$ while $f(x_0)=0$; the gap is $1$, so any $\varepsilon<1$ disproves continuity. At irrational points one instead uses density of the rationals.
+> **Reference answer**: One needs a sequence of **irrational** numbers approaching the rational point $x_0$. Since $x_0$ is rational and $\sqrt2$ irrational, $x_0+\dfrac{\sqrt2}{n}$ is irrational (a rational plus an irrational is irrational), and it tends to $x_0$ as $n\to\infty$. Hence every neighbourhood, however small, contains a point with value $1$ while $f(x_0)=0$; the gap is $1$, so any $\varepsilon<1$ disproves continuity. At irrational points one instead uses density of the rationals.
 
 **4. Why take $\delta_1$ making $|f(x)-f(x_0)|<\dfrac{|f(x_0)|}{2}$ in the reciprocal proof?**
 
-Reference answer: In
-$$
-\left|\frac1{f(x)}-\frac1{f(x_0)}\right|=\frac{|f(x_0)-f(x)|}{|f(x)||f(x_0)|}
-$$
-the denominator contains $|f(x)|$, which can be arbitrarily small near $x_0$; controlling the numerator alone is not enough. With $|f(x)-f(x_0)|<\dfrac{|f(x_0)|}{2}$, the reverse triangle inequality gives $|f(x)|>\dfrac{|f(x_0)|}{2}$, a positive lower bound independent of $x$. Only then can the expression be bounded by a constant multiple of $|f(x)-f(x_0)|$, and $\varepsilon$ allocated.
+> **Reference answer**: In
+> $$
+> \left|\frac1{f(x)}-\frac1{f(x_0)}\right|=\frac{|f(x_0)-f(x)|}{|f(x)||f(x_0)|}
+> $$
+> the denominator contains $|f(x)|$, which can be arbitrarily small near $x_0$; controlling the numerator alone is not enough. With $|f(x)-f(x_0)|<\dfrac{|f(x_0)|}{2}$, the reverse triangle inequality gives $|f(x)|>\dfrac{|f(x_0)|}{2}$, a positive lower bound independent of $x$. Only then can the expression be bounded by a constant multiple of $|f(x)-f(x_0)|$, and $\varepsilon$ allocated.
 
 **5. Why does the definition of continuity allow a domain such as $\mathbb Q$, and what is that good for here?**
 
-Reference answer: The $\varepsilon$-$\delta$ condition only quantifies over points of the domain within $\delta$ of $x_0$; the domain need not be an interval or connected. So continuity of $E$ restricted to $\mathbb Q$ makes sense. This allows one to define $e^x$ first on $\mathbb Q$, then prove $E$ continuous on $\mathbb R$ and agreeing with it on $\mathbb Q$; since two continuous functions agreeing on $\mathbb Q$ agree everywhere, $E$ is the unique extension.
+> **Reference answer**: The $\varepsilon$-$\delta$ condition only quantifies over points of the domain within $\delta$ of $x_0$; the domain need not be an interval or connected. So continuity of $E$ restricted to $\mathbb Q$ makes sense. This allows one to define $e^x$ first on $\mathbb Q$, then prove $E$ continuous on $\mathbb R$ and agreeing with it on $\mathbb Q$; since two continuous functions agreeing on $\mathbb Q$ agree everywhere, $E$ is the unique extension.
 
 ## Relation to neighbouring lectures
 

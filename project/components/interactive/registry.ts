@@ -14,6 +14,10 @@ const QuadraticPrincipalAxesScene = lazy(() => import("./scenes/quadratic-princi
 const EulerHandshakeScene = lazy(() => import("./scenes/euler-handshake").then(module => ({ default: module.EulerHandshakeScene })));
 const RiemannSumIntegralScene = lazy(() => import("./scenes/riemann-sum-integral").then(module => ({ default: module.RiemannSumIntegralScene })));
 const YoungInterferenceScene = lazy(() => import("./scenes/young-interference").then(module => ({ default: module.YoungInterferenceScene })));
+const OdePhaseFieldScene = lazy(() => import("./scenes/ode-phase-field").then(module => ({ default: module.OdePhaseFieldScene })));
+const GradientDescentScene = lazy(() => import("./scenes/gradient-descent").then(module => ({ default: module.GradientDescentScene })));
+const NashPayoffMatrixScene = lazy(() => import("./scenes/nash-payoff-matrix").then(module => ({ default: module.NashPayoffMatrixScene })));
+const AttentionWeightsScene = lazy(() => import("./scenes/attention-weights").then(module => ({ default: module.AttentionWeightsScene })));
 
 const BUILTIN_SCENES: readonly SceneDefinition[] = [
   {
@@ -187,6 +191,62 @@ const BUILTIN_SCENES: readonly SceneDefinition[] = [
       en: "Link wavelength, slit spacing and screen distance; drag probe P to inspect path/phase difference, true-color fringes and intensity.",
     },
     Component: YoungInterferenceScene,
+  },
+  {
+    id: "ode-phase-field",
+    course: "3b1b-differential-equations",
+    courses: ["3b1b-differential-equations", "python-math-modeling"],
+    title: {
+      zh: "二维微分方程相图与 Heun 轨迹流场",
+      en: "2D ODE Phase Portrait & Heun Trajectory Field",
+    },
+    summary: {
+      zh: "切换阻尼摆、谐振子、鞍点与 Lotka–Volterra 预设，拖动初值观察方向场、零斜线、平衡点类型与 Heun 正反向轨迹。",
+      en: "Switch pendulum, oscillator, saddle and Lotka–Volterra presets; drag the initial condition to inspect the direction field, nullclines, equilibria and Heun trajectories.",
+    },
+    Component: OdePhaseFieldScene,
+  },
+  {
+    id: "gradient-descent",
+    course: "llm-principles",
+    courses: ["llm-principles", "python-math-modeling", "cmu-ai-agents"],
+    title: {
+      zh: "二维等高线梯度下降：学习率、动量与病态曲率",
+      en: "2D Contour Gradient Descent: Learning Rate, Momentum & Curvature",
+    },
+    summary: {
+      zh: "在等高线地形上对比标准梯度下降与动量法，调节学习率 η 与动量 β，观察病态曲率下的振荡、发散与收敛。",
+      en: "Compare vanilla GD and momentum on contour landscapes; tune learning rate η and momentum β to see oscillation, divergence and convergence under ill-conditioned curvature.",
+    },
+    Component: GradientDescentScene,
+  },
+  {
+    id: "nash-payoff-matrix",
+    course: "mit-game-theory",
+    courses: ["mit-game-theory"],
+    title: {
+      zh: "2×2 博弈支付矩阵与混合策略最佳反应曲线",
+      en: "2×2 Payoff Matrix & Mixed-Strategy Best-Response Curves",
+    },
+    summary: {
+      zh: "选择经典 2×2 博弈并微调支付矩阵，拖动混合策略 (p, q) 观察双方最佳反应曲线、所有纯策略与混合纳什均衡及期望支付。",
+      en: "Pick classic 2×2 games or tweak payoff entries; drag (p, q) to inspect best-response curves, all pure and mixed Nash equilibria, and expected payoffs.",
+    },
+    Component: NashPayoffMatrixScene,
+  },
+  {
+    id: "attention-weights",
+    course: "llm-principles",
+    courses: ["llm-principles", "cmu-ai-agents"],
+    title: {
+      zh: "缩放点积自注意力：QKᵀ/√dₖ 与权重分布",
+      en: "Scaled Dot-Product Self-Attention: QKᵀ/√dₖ & Weight Matrix",
+    },
+    summary: {
+      zh: "切换 ÷√dₖ 缩放、维度 dₖ、温度 τ 与因果掩码，对比注意力热力图、Softmax 权重分布与熵，观察不缩放时 softmax 饱和与梯度消失。",
+      en: "Toggle ÷√dₖ scaling, dimension dₖ, temperature τ and causal mask; compare the attention heatmap, Softmax bars and entropy to see how omitting scaling saturates attention.",
+    },
+    Component: AttentionWeightsScene,
   },
 ];
 

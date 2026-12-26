@@ -2,7 +2,7 @@
 slug: "01-essence-of-calculus"
 title: "The Essence of Calculus: Starting From a Circle"
 summary: "Slice a circle into rings, unwrap each ring into a rectangle, and a sum quietly becomes the area under a graph. Integrals, derivatives, and the fundamental theorem all surface inside one middle-school geometry problem."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [calculus, integral, derivative, fundamental-theorem, geometric-intuition]
@@ -25,6 +25,8 @@ That sounds too elementary to matter. But the question is treated as an open pro
 3. Noticing that these two operations undo each other — the **fundamental theorem of calculus**.
 
 So this is not a warm-up. It is the whole route in miniature, and the remaining eleven lectures zoom in on each part of it.
+
+> **Key takeaway**: Slicing a disk into rings and unrolling them into rectangles of height $2\pi r$ and width $dr$ turns the area into the area under the line $y=2\pi r$; the error vanishes as $dr\to0$ while the true value cannot depend on $dr$, so the result is exact.
 
 ## Timeline
 
@@ -64,13 +66,13 @@ The thickness $dr$ has no fixed value; it is whatever fineness you chose for the
 
 ### How wrong is the approximation?
 
-As a supplement, write down the true area of the ring. It is the difference of two disk areas:
-
-$$
-\pi(r+dr)^2 - \pi r^2 = 2\pi r\,dr + \pi (dr)^2 .
-$$
-
-The approximation drops $\pi (dr)^2$. At $r=3$ with $dr = 0.1$ that term is $0.0314$, about $1.7\%$ of $2\pi r\,dr$; at $dr = 0.01$ it falls to $0.17\%$. The error is not merely small — **its size shrinks like $dr^2$, faster than $dr$ itself**. That is the technical reason the whole scheme works.
+> **Derivation**: As a supplement, write down the true area of the ring. It is the difference of two disk areas:
+>
+> $$
+> \pi(r+dr)^2 - \pi r^2 = 2\pi r\,dr + \pi (dr)^2 .
+> $$
+>
+> The approximation drops $\pi (dr)^2$. At $r=3$ with $dr = 0.1$ that term is $0.0314$, about $1.7\%$ of $2\pi r\,dr$; at $dr = 0.01$ it falls to $0.17\%$. The error is not merely small — **its size shrinks like $dr^2$, faster than $dr$ itself**. That is the technical reason the whole scheme works.
 
 ## Standing the rings upright
 
@@ -196,6 +198,8 @@ The two operations are inverses. This is the **fundamental theorem of calculus**
 
 Lecture 8 gives the full version, including what that notation $\int_a^b f(x)\,dx$ — the one that makes people blink the first time — is actually saying.
 
+> **Pitfall**: The jump from approximate to exact is not "the error is negligible" but "the true value is independent of $dr$ while the approximations converge to it"; the derivative of an area function equals the graph's height—the thread the whole series follows.
+
 ## What this lecture establishes
 
 - The area of a circle follows from slicing it into rings, approximating each ring as a rectangle of height $2\pi r$ and width $dr$, and summing.
@@ -210,20 +214,20 @@ Lecture 8 gives the full version, including what that notation $\int_a^b f(x)\,d
 
 **1. Why is slicing into concentric rings more promising than slicing into squares or sectors?**
 
-Answer: because rings respect the circle's symmetry, so a ring's area depends on a single parameter $r$ — every point on it is equidistant from the center. A square's shape varies with position, so you would need two coordinates to describe it. A sector's area varies with both angle and radius. Reducing to one parameter is what makes the clean expression $2\pi r \cdot dr$ possible, and what allows the pieces to be laid out along a one-dimensional sum.
+> **Reference answer**: because rings respect the circle's symmetry, so a ring's area depends on a single parameter $r$ — every point on it is equidistant from the center. A square's shape varies with position, so you would need two coordinates to describe it. A sector's area varies with both angle and radius. Reducing to one parameter is what makes the clean expression $2\pi r \cdot dr$ possible, and what allows the pieces to be laid out along a one-dimensional sum.
 
 **2. What does the approximation $2\pi r\,dr$ leave out, and why does leaving it out not spoil exactness?**
 
-Answer: it leaves out $\pi (dr)^2$, the second-order term from expanding the difference of two disk areas. Its size relative to the leading term $2\pi r\,dr$ is $\frac{dr}{2r}$, which tends to zero as $dr \to 0$, so the error is second order in $dr$. Exactness comes not from the error being small but from the true value being independent of $dr$ while the approximations converge to it — the two must coincide.
+> **Reference answer**: it leaves out $\pi (dr)^2$, the second-order term from expanding the difference of two disk areas. Its size relative to the leading term $2\pi r\,dr$ is $\dfrac{dr}{2r}$, which tends to zero as $dr \to 0$, so the error is second order in $dr$. Exactness comes not from the error being small but from the true value being independent of $dr$ while the approximations converge to it — the two must coincide.
 
 **3. Why is it essential that $dr$ serves both as a factor and as the spacing?**
 
-Answer: because the same number must do both jobs for the rectangles to represent ring areas (width $dr$) and simultaneously tile the interval (consecutive $r$ values spaced $dr$ apart). If the two differed, gaps or overlaps would appear, and "sum of rectangle areas" would no longer equal "area under the graph." This is also why, in the integral notation that comes later, $dx$ carries a double identity as both a width and the variable of integration.
+> **Reference answer**: because the same number must do both jobs for the rectangles to represent ring areas (width $dr$) and simultaneously tile the interval (consecutive $r$ values spaced $dr$ apart). If the two differed, gaps or overlaps would appear, and "sum of rectangle areas" would no longer equal "area under the graph." This is also why, in the integral notation that comes later, $dx$ carries a double identity as both a width and the variable of integration.
 
 **4. Why is the derivative of the area function exactly $x^2$, rather than some average of $x^2$?**
 
-Answer: because the sliver added when $x$ moves by $dx$ sits right at $x$. It is so narrow that the height inside it is essentially constant at $x^2$, leaving no room to average over other values. The sliver's area is about $x^2\,dx$; divide by $dx$ and $x^2$ remains. This is also a reminder that the derivative is **local** information: it sees only the neighborhood of the current point.
+> **Reference answer**: because the sliver added when $x$ moves by $dx$ sits right at $x$. It is so narrow that the height inside it is essentially constant at $x^2$, leaving no room to average over other values. The sliver's area is about $x^2\,dx$; divide by $dx$ and $x^2$ remains. This is also a reminder that the derivative is **local** information: it sees only the neighborhood of the current point.
 
 **5. If the rectangle tops landed on a curve instead of a line, which step of the argument would break?**
 
-Answer: the step "area equals the area of a triangle." The slicing, approximating, standing upright, and summing all still work — the sum still equals the area under the curve, but that area no longer has an elementary formula. That is exactly the situation lectures 8 and 9 address: convert "find the area" into "find a function whose derivative is known," using the fundamental theorem to bypass the geometry.
+> **Reference answer**: the step "area equals the area of a triangle." The slicing, approximating, standing upright, and summing all still work — the sum still equals the area under the curve, but that area no longer has an elementary formula. That is exactly the situation lectures 8 and 9 address: convert "find the area" into "find a function whose derivative is known," using the fundamental theorem to bypass the geometry.

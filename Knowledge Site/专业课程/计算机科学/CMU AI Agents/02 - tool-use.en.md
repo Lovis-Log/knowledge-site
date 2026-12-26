@@ -2,7 +2,7 @@
 slug: "02-tool-use"
 title: "Tool Use: Wiring a Language Model to the World"
 summary: "Tool use is the foundation of agents: tool categories, code-as-action, call formats, constrained decoding, MCP, parallel calls, and how to evaluate tool ability."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "ai-agents"
@@ -47,23 +47,13 @@ The second category is easy to overlook. A model can "do" arithmetic, but only t
 | --- | --- |
 | 0:00 | A language model only predicts tokens, so why it cannot call tools on its own |
 | 1:04 | Two benefits of tools: information outside the model and actions it cannot take |
-| 3:33 | ChatGPT grows from text chat into a tool platform |
-| 7:46 | Retrieval and code execution: the two most common general tools |
-| 9:48 | Custom functions: shopping carts and food-delivery APIs |
-| 10:27 | Wiring: handing the model a list of a few dozen functions |
 | 11:00 | Code as a meta-tool: one call opens all of pandas |
 | 14:06 | Costs of a code action space: infinite loops, security, hard to constrain |
 | 16:06 | Call mechanics: special tokens, function name, arguments |
-| 20:15 | How tool definitions enter the prompt and how parameter schemas are declared |
 | 23:29 | Dispatch: match by name, validate, execute, pair results by ID |
-| 27:36 | JSON must parse; JSON schema gives machine-readable validation |
-| 29:42 | From regular grammars to context-free grammars: finite-state and pushdown automata |
 | 32:48 | Constrained decoding: masking illegal tokens by automaton state |
-| 35:40 | REST APIs and local libraries: where the schema comes from |
 | 41:25 | MCP: keeping upstream credentials on the server |
-| 46:04 | Parallel tool calls and their dependency limits |
 | 49:22 | BFCL: four generations of tool-calling leaderboards and robustness metrics |
-| 51:51 | The same model differs across providers because of decoding implementations |
 | 55:47 | Summary |
 
 ## Code as a meta-tool
@@ -88,7 +78,15 @@ Code is a high-powered action, and that brings four risks:
 
 Once code execution is allowed, a sandbox stops being optional and becomes a precondition.
 
+> **Key takeaway**: Tools extend the model from generating text to changing the world.
+
+> **Design principle**: Code is the most expressive tool and the riskiest; it requires a sandbox.
+
 ## The mechanics of a tool call
+
+![Tool call loop: the language model emits a call, the harness parses and validates it, the environment executes it, and the observation returns with the same call ID](/images/pro-cs/agent-tool-loop-en.svg)
+
+*Figure: the full loop from model output to observation write-back; validation failures, execution failures and timeouts all return as observations, and parallel calls are paired by call ID.*
 
 ### Special tokens, not function objects
 
@@ -113,6 +111,8 @@ Failures divide into two kinds:
 - **Execution failure**: the arguments are well formed but semantically wrong, such as Python that parses and then raises.
 
 Every call is assigned an ID and its result carries the same ID, which is essential for parallel calls. One practical trap: some APIs (Anthropic's, for instance) reject a history in which a tool call has no matching result. If a crash loses the result, resuming the conversation fails.
+
+> **Key takeaway**: A tool call is a full pipeline: format, parse, validate, dispatch, execute, return.
 
 ## Constrained decoding
 
@@ -161,6 +161,14 @@ If the agent leaks its key into a public repository, the leak exposes a key to t
 
 MCP also standardizes discovery, transport (stdio or socket), resources, and prompts, and has an official registry. `fastmcp` is positioned as FastAPI for MCP.
 
+> **Architecture comparison: three ways to expose a tool**
+>
+> | Dimension | REST API | Local library | MCP |
+> | --- | --- | --- | --- |
+> | Interface source | OpenAPI or docs turned into a schema | Function signatures and type hints | Standard protocol discovery and description |
+> | Where credentials live | Held by the client | In-process permissions | Kept on the server side |
+> | Fit | External services | Local compute and file operations | Cross-client reuse and central governance |
+
 ## Parallel tool calls
 
 When calls are independent — weather, calendar, flight status — there is no reason to serialize them. The model puts several call blocks in one response, and the harness runs them concurrently with something like `asyncio.gather`.
@@ -196,9 +204,6 @@ The practical lesson: **"same model" does not mean "same agent"**.
 
 ## Takeaways
 
-- Tools extend the model from generating text to changing the world.
-- Code is the most expressive tool and the riskiest; it requires a sandbox.
-- A tool call is a full pipeline: format, parse, validate, dispatch, execute, return.
 - Constrained decoding guarantees syntax, not semantics.
 - MCP's core value is credential isolation and standardization, not merely another API.
 - Parallel calls cut latency when calls are independent.
@@ -208,23 +213,23 @@ The practical lesson: **"same model" does not mean "same agent"**.
 
 **1. When should a task become a tool instead of something the model computes itself?**
 
-Reference answer: First ask which kind of benefit the tool provides. **Extended capability**: things the model fundamentally cannot do — fetch information from four months ago, read private state, modify an external environment. **Convenience**: things the model "can" do but does slowly and unreliably with probabilistic reasoning — seven-digit multiplication, exact statistics, format validation. The rule of thumb: **whenever a deterministic program can perform the subtask, prefer it over the model's probabilistic reasoning**. The cost also counts: more tools mean a larger system prompt and action space, raising both context and safety costs.
+> **Reference answer**: First ask which kind of benefit the tool provides. **Extended capability**: things the model fundamentally cannot do — fetch information from four months ago, read private state, modify an external environment. **Convenience**: things the model "can" do but does slowly and unreliably with probabilistic reasoning — seven-digit multiplication, exact statistics, format validation. The rule of thumb: **whenever a deterministic program can perform the subtask, prefer it over the model's probabilistic reasoning**. The cost also counts: more tools mean a larger system prompt and action space, raising both context and safety costs.
 
 **2. Why does JSON Schema require a pushdown automaton rather than a finite-state machine?**
 
-Reference answer: JSON permits objects and arrays nested to arbitrary depth, so whether a string is valid depends on brackets and braces closing in the right order. The decoder must remember how many levels are still open. A finite-state machine has only finitely many states and cannot record unbounded nesting; JSON is a context-free language, which needs a pushdown automaton with a stack. Regular expressions correspond to finite-state machines and can only describe patterns with no nesting or with fixed depth — which is why constrained-decoding engines such as XGrammar track grammar with a stack.
+> **Reference answer**: JSON permits objects and arrays nested to arbitrary depth, so whether a string is valid depends on brackets and braces closing in the right order. The decoder must remember how many levels are still open. A finite-state machine has only finitely many states and cannot record unbounded nesting; JSON is a context-free language, which needs a pushdown automaton with a stack. Regular expressions correspond to finite-state machines and can only describe patterns with no nesting or with fixed depth — which is why constrained-decoding engines such as XGrammar track grammar with a stack.
 
 **3. Under what condition does constrained decoding still produce an incomplete call?**
 
-Reference answer: Mainly when the **token budget runs out**. The model may stop in the middle of a valid path — say, after emitting the function name and an opening parenthesis but before the grammar's accepting state. Every token emitted so far is legal, so no syntax error is raised, yet the call lacks a closing bracket or required field and cannot execute. A related limitation: the constraint only guarantees form, not meaning — a schema-valid city name may not exist, and a syntactically valid Python snippet may still fail at runtime.
+> **Reference answer**: Mainly when the **token budget runs out**. The model may stop in the middle of a valid path — say, after emitting the function name and an opening parenthesis but before the grammar's accepting state. Every token emitted so far is legal, so no syntax error is raised, yet the call lacks a closing bracket or required field and cannot execute. A related limitation: the constraint only guarantees form, not meaning — a schema-valid city name may not exist, and a syntactically valid Python snippet may still fail at runtime.
 
 **4. What security property does MCP add over handing the agent a GitHub token?**
 
-Reference answer: **Layered credential isolation**. With a raw token, the upstream credential sits in the agent's context or code; if it leaks into a public repository or is exfiltrated through prompt injection, the attacker obtains the GitHub account itself. With MCP, the upstream credential stays in the MCP server and the agent holds only an MCP API key. A leaked key is just a key to the server: it can be revoked, scoped and audited without exposing the GitHub account. MCP also standardizes tool discovery, transport (stdio or socket) and resource conventions.
+> **Reference answer**: **Layered credential isolation**. With a raw token, the upstream credential sits in the agent's context or code; if it leaks into a public repository or is exfiltrated through prompt injection, the attacker obtains the GitHub account itself. With MCP, the upstream credential stays in the MCP server and the agent holds only an MCP API key. A leaked key is just a key to the server: it can be revoked, scoped and audited without exposing the GitHub account. MCP also standardizes tool discovery, transport (stdio or socket) and resource conventions.
 
 **5. Why can two providers of the "same model" differ by orders of magnitude in tool-call error rate?**
 
-Reference answer: The lecture lists four sources: (1) **quantization** — FP8 is typically far less error-prone than FP4, which is cheaper but degrades quality; (2) **speculative decoding** — lossless versions should not change results, lossy ones do; (3) **constrained decoding** — some providers enforce the grammar, others rely on the model behaving; (4) **service reliability** — timeouts and outages are counted as failures. So "same model" does not mean "same agent": choose by measured tool-call error rate, not by model name.
+> **Reference answer**: The lecture lists four sources: (1) **quantization** — FP8 is typically far less error-prone than FP4, which is cheaper but degrades quality; (2) **speculative decoding** — lossless versions should not change results, lossy ones do; (3) **constrained decoding** — some providers enforce the grammar, others rely on the model behaving; (4) **service reliability** — timeouts and outages are counted as failures. So "same model" does not mean "same agent": choose by measured tool-call error rate, not by model name.
 
 ## How this connects to the rest of the course
 

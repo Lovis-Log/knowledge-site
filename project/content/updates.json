@@ -1,6 +1,27 @@
 [
   {
     "date": "2026-12-26",
+    "version": "1.21.0",
+    "features": [
+      {
+        "zh": "将知识卡片收藏、整横条折叠与交互画布扩展到全部「专业课程」「AI Era」与「精选收录」（原文收录保持纯净原貌）：外刊精读现已在每段英文下方直接提供可折叠中文译文与长难句卡片，配合右侧「展开全部」一键切换双语，移除冗余的独立译文页签。",
+        "en": "Extended bookmarkable knowledge cards, collapsible study blocks, and interactive canvases to all Professional Courses, AI Era, and Curated Collections (while keeping original-text entries pure). English News articles now show per-paragraph collapsible Chinese translations and sentence cards right below the text—toggle all at once from the right rail without a separate translation tab."
+      },
+      {
+        "zh": "新增 4 个交互式可视化实验：二维微分方程相图与 Heun 流场、二维等高线梯度下降与动量、2×2 博弈支付矩阵与最佳反应曲线、缩放点积自注意力矩阵；并将既有画布复用到 3B1B、MIT、CMU、大模型原理与 Python 建模课程。",
+        "en": "Added four new interactive canvases: 2D ODE phase portraits (Heun trajectories), 2D contour gradient descent with momentum, 2×2 game-theory payoff matrices & best-response curves, and scaled dot-product self-attention, while reusing existing canvases across 3B1B, MIT, CMU, LLM Principles, and Python Modeling."
+      }
+    ],
+    "content": [
+      {
+        "title": "精修全部 11 门专业课程、3 本 AI Era 与精选收录笔记，压缩视频时间轴至 10 节点以内，清理早期旧图并重绘核心教学图示；移除个人精选中的命令行文章 / Refined all 11 Professional Courses, 3 AI Era books, and Curated notes with concise timelines (≤10 stops), refreshed diagrams, and removed the CLI post from Curated Picks",
+        "href": "/library/",
+        "kind": "更新 / Updated"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-26",
     "version": "1.20.0",
     "features": [
       {

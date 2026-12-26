@@ -2,7 +2,7 @@
 slug: "10-cross-products"
 title: "Cross Products: Signed Area and the Right-Hand Rule"
 summary: "In two dimensions the cross product returns the signed area of the parallelogram the two vectors span, with the sign set by orientation and the arithmetic done by a determinant. In three dimensions it returns a vector: length equal to that area, direction perpendicular, pointing fixed by the right-hand rule."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [cross-product, determinant, orientation, right-hand-rule]
@@ -22,6 +22,8 @@ There are two versions of the cross product, and they are easy to confuse:
 - **The 3D version** returns a **vector**: its length is that area, and its direction is perpendicular to the plane.
 
 This chapter does the 2D version first (it is just a determinant), then the 3D version (the real cross product), and finally explains why the "put the basis vectors in the matrix" recipe is not mere notation.
+
+> **Key takeaway**: The 2D cross product is the signed area of the parallelogram spanned by two vectors, computed by the determinant with the vectors as columns; the 3D cross product wraps that area into a vector perpendicular to the plane, oriented by the right-hand rule.
 
 ## Timeline
 
@@ -57,21 +59,21 @@ How to remember which side is positive? Use the basis vectors: **$\hat{\imath}$ 
 
 ## Computing it with a determinant
 
-To get the area without being told, use a determinant.
-
-Put $v$'s coordinates in the first column and $w$'s in the second, then take the determinant:
-
-$$
-v \times w = \det\begin{bmatrix} v_x & w_x \\ v_y & w_y \end{bmatrix}.
-$$
-
-Why a determinant?
-
-Because the matrix with columns $v$ and $w$ is exactly the linear transformation sending $\hat{\imath}$ to $v$ and $\hat{\jmath}$ to $w$. The determinant measures by what factor areas are scaled, and the reference region is the unit square spanned by $\hat{\imath}$ and $\hat{\jmath}$ (area 1).
-
-After the map, that unit square becomes precisely the parallelogram spanned by $v$ and $w$. Since the starting area is 1, the determinant hands you the final area directly.
-
-The sign comes for free: if $v$ is left of $w$, orientation was flipped during the map, so the determinant is negative — exactly as in the previous chapter.
+> **Derivation**: To get the area without being told, use a determinant.
+>
+> Put $v$'s coordinates in the first column and $w$'s in the second, then take the determinant:
+>
+> $$
+> v \times w = \det\begin{bmatrix} v_x & w_x \\ v_y & w_y \end{bmatrix}.
+> $$
+>
+> Why a determinant?
+>
+> Because the matrix with columns $v$ and $w$ is exactly the linear transformation sending $\hat{\imath}$ to $v$ and $\hat{\jmath}$ to $w$. The determinant measures by what factor areas are scaled, and the reference region is the unit square spanned by $\hat{\imath}$ and $\hat{\jmath}$ (area 1).
+>
+> After the map, that unit square becomes precisely the parallelogram spanned by $v$ and $w$. Since the starting area is 1, the determinant hands you the final area directly.
+>
+> The sign comes for free: if $v$ is left of $w$, orientation was flipped during the map, so the determinant is negative — exactly as in the previous chapter.
 
 ### An example
 
@@ -148,6 +150,8 @@ So the $3\times3$ determinant is really computing the coordinates of that dual v
 
 Grant also concedes that this part sits "a little outside the essence of linear algebra": what you must grasp is **what the cross product vector means geometrically** — length is area, direction is perpendicular, pointing is fixed by the right-hand rule. The duality story behind the recipe is a bonus.
 
+> **Pitfall**: Swapping the two vectors flips the sign ($w\times v=-(v\times w)$); the 3D cross product's length is the parallelogram area—largest when perpendicular and zero when collinear—not an arbitrary scale.
+
 ## What this chapter establishes
 
 - The 2D cross product is a number: the **signed area** of the parallelogram spanned by the two vectors.
@@ -162,20 +166,20 @@ Grant also concedes that this part sits "a little outside the essence of linear 
 
 **1. Why can the 2D cross product be computed as a determinant?**
 
-Answer: because the matrix with columns $v$ and $w$ is precisely the linear map sending $\hat{\imath}$ to $v$ and $\hat{\jmath}$ to $w$. The determinant measures area scaling, and the reference unit square has area 1 and maps exactly onto the parallelogram spanned by $v$ and $w$. So the determinant equals that parallelogram's signed area — the 2D cross product.
+> **Reference answer**: because the matrix with columns $v$ and $w$ is precisely the linear map sending $\hat{\imath}$ to $v$ and $\hat{\jmath}$ to $w$. The determinant measures area scaling, and the reference unit square has area 1 and maps exactly onto the parallelogram spanned by $v$ and $w$. So the determinant equals that parallelogram's signed area — the 2D cross product.
 
 **2. Why is the cross product negative when $v$ is to the left of $w$?**
 
-Answer: because orientation has been flipped. The map with columns $v$ and $w$ takes the standard basis (with $\hat{\imath}$ right of $\hat{\jmath}$) to a configuration where $v$ is left of $w$ — an orientation reversal. A determinant records orientation reversal with a minus sign, so the cross product is negative while its magnitude remains the area.
+> **Reference answer**: because orientation has been flipped. The map with columns $v$ and $w$ takes the standard basis (with $\hat{\imath}$ right of $\hat{\jmath}$) to a configuration where $v$ is left of $w$ — an orientation reversal. A determinant records orientation reversal with a minus sign, so the cross product is negative while its magnitude remains the area.
 
 **3. What determines the length and the direction of the 3D cross product?**
 
-Answer: the length is the area of the parallelogram spanned by the two vectors; the direction is perpendicular to the plane of that parallelogram, with the specific one of the two perpendicular directions chosen by the right-hand rule (forefinger along the first vector, middle finger along the second, thumb gives the result). Together these determine the vector uniquely.
+> **Reference answer**: the length is the area of the parallelogram spanned by the two vectors; the direction is perpendicular to the plane of that parallelogram, with the specific one of the two perpendicular directions chosen by the right-hand rule (forefinger along the first vector, middle finger along the second, thumb gives the result). Together these determine the vector uniquely.
 
 **4. Why does the cross product grow as the two vectors approach perpendicular?**
 
-Answer: because its length is the parallelogram's area, which equals the product of the side lengths times the sine of the angle. As the angle approaches 90 degrees the sine approaches 1 and the area grows; as the angle approaches 0 or 180 degrees the sine approaches 0, the parallelogram flattens, and the cross product tends to zero. This is also why parallel vectors have zero cross product.
+> **Reference answer**: because its length is the parallelogram's area, which equals the product of the side lengths times the sine of the angle. As the angle approaches 90 degrees the sine approaches 1 and the area grows; as the angle approaches 0 or 180 degrees the sine approaches 0, the parallelogram flattens, and the cross product tends to zero. This is also why parallel vectors have zero cross product.
 
 **5. Why is putting the basis vectors into the 3×3 determinant more than a notational trick?**
 
-Answer: because the recipe actually computes the coordinates of the vector dual to a certain linear map. Using $v$ and $w$ one builds a map from 3D to the number line (taking signed volume against their plane), and duality guarantees that this map corresponds to a unique vector — which is exactly the cross product. The basis vectors appear linearly when the determinant is expanded precisely because the answer is itself a linear combination of the basis vectors, with coefficients fixed by that duality.
+> **Reference answer**: because the recipe actually computes the coordinates of the vector dual to a certain linear map. Using $v$ and $w$ one builds a map from 3D to the number line (taking signed volume against their plane), and duality guarantees that this map corresponds to a unique vector — which is exactly the cross product. The basis vectors appear linearly when the determinant is expanded precisely because the answer is itself a linear combination of the basis vectors, with coefficients fixed by that duality.

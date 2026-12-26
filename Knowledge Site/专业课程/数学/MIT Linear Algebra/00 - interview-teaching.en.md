@@ -2,7 +2,7 @@
 slug: "00-interview-teaching"
 title: "Strang on Teaching: Making Mathematics Something a Person Can Think Through"
 summary: "In this interview Strang explains why he refuses to rush, why he is willing to get stuck in front of students, and how he decides how deep a detail should go."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "podcast-interview"
 tags:
   - "linear-algebra"
@@ -25,19 +25,13 @@ This is not a mathematics lecture. It is an interview from 18.06SC: Sarah Hansen
 | Time | Topic |
 | --- | --- |
 | 0:06 | Opening: students around the world |
-| 0:22 | "I have no system": on teaching style |
 | 0:55 | Giving students time to think |
-| 1:57 | Mathematics is orderly, but you cannot rush |
 | 2:14 | First the symbols, then the meaning |
 | 2:26 | Let students see why, rather than telling them |
-| 3:01 | The role of 18.06 as a basic course |
 | 3:33 | Solving problems live in class |
-| 3:55 | Why he likes students |
 | 4:19 | The role of humour |
-| 4:49 | Working a hard idea through again |
 | 5:35 | Sensing how the class is following |
 | 6:20 | Feedback from students worldwide |
-| 6:58 | Advice on learning mathematics |
 | 7:26 | Closing |
 
 ## The conversation's shape
@@ -74,7 +68,7 @@ Strang describes an order:
 
 Demanding a proof first assumes an intuition that most listeners have not built yet. Let the intuition stand up, and the proof has somewhere to land.
 
-> **One-sentence summary:** Teaching is not saying the correct thing quickly; it is giving the listener a chance to arrive at the correct place themselves.
+> **Key takeaway**: Teaching is not saying the correct thing quickly; it is giving the listener a chance to arrive at the correct place themselves.
 
 ### Willing to get stuck in public
 
@@ -116,16 +110,18 @@ For a teacher, a short checklist:
 
 Every later lecture shows these principles in action: Lecture 1 reads one system through the row picture, the column picture, and the matrix; elimination turns "how to compute" into a sequence of checkable moves; the four subspaces bring abstraction back to geometry. The interview states the philosophy; the lectures are its execution.
 
+> **Pitfall**: Mistaking fluent recall of a result for understanding, or treating being stuck as a lack of ability: skipping the stuck step leaves you at the symbols without reaching meaning or reason.
+
 ## Check your understanding
 
 **1. Why does Strang build the intuition that a statement is true before offering a proof?**
 
-Reference answer: A proof needs somewhere to land. Strang's stated order is: write the symbols, ask what they mean, and only then ask why the statement is true. Without the first two steps the listener has a string of manipulations with no destination and no way to tell which step matters. Intuition also does practical work: someone who expects the result can anticipate the next move and notice when a computation has gone wrong.
+> **Reference answer**: A proof needs somewhere to land. Strang's stated order is: write the symbols, ask what they mean, and only then ask why the statement is true. Without the first two steps the listener has a string of manipulations with no destination and no way to tell which step matters. Intuition also does practical work: someone who expects the result can anticipate the next move and notice when a computation has gone wrong.
 
 **2. What specific value does watching a teacher get stuck have for a learner?**
 
-Reference answer: It moves the lesson from the result to the process. Students get stuck anyway; a teacher who gets stuck and then climbs out demonstrates the transferable skill — recognizing a dead end, backing up to the last reliable point, and changing viewpoint. A teacher who is always fluent instead teaches students to read difficulty as a sign that they are not smart enough.
+> **Reference answer**: It moves the lesson from the result to the process. Students get stuck anyway; a teacher who gets stuck and then climbs out demonstrates the transferable skill — recognizing a dead end, backing up to the last reliable point, and changing viewpoint. A teacher who is always fluent instead teaches students to read difficulty as a sign that they are not smart enough.
 
 **3. In one sentence, how would you tell whether you truly understand a theorem?**
 
-Reference answer: Close the notes and re-derive why each step is forced, rather than reciting what the conclusion says. You understand it when you can reconstruct the path; the step where the reconstruction stalls is the part you have not understood — precisely the missing layer in the symbols–meaning–reason sequence.
+> **Reference answer**: Close the notes and re-derive why each step is forced, rather than reciting what the conclusion says. You understand it when you can reconstruct the path; the step where the reconstruction stalls is the part you have not understood — precisely the missing layer in the symbols–meaning–reason sequence.

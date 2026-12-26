@@ -2,7 +2,7 @@
 slug: "07-zero-sum-games"
 title: "Zero-Sum Games: Worst-Case Guarantees and the Minimax Theorem"
 summary: "When one player's gain is exactly the other's loss, a single payoff function suffices: one player maximises it, the other minimises it. That yields security strategies and the value of a game, and von Neumann's minimax theorem says moving first is no disadvantage."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -31,21 +31,13 @@ One convention runs through everything and is the main source of confusion: sinc
 | Time | Topic |
 | --- | --- |
 | 0:00 | Zero-sum games: complete conflict of interest |
-| 1:21 | Chess and checkers: win 1, lose −1, draw 0 |
-| 2:38 | The two conditions for monetary exchange to be zero-sum |
 | 6:13 | The definition $u_1(s)+u_2(s)=0$, and the convention $u=u_1$ |
-| 10:59 | Rock-paper-scissors with one number per cell |
 | 13:10 | Worst-case reasoning: every pure strategy guarantees −1 |
-| 14:54 | The mixture $(\frac13,\frac13,\frac13)$ guarantees 0 |
+| 14:54 | The mixture $(\dfrac13,\dfrac13,\dfrac13)$ guarantees 0 |
 | 17:08 | Worst gain $\mathrm{WG}$ and worst loss $\mathrm{WL}$ |
-| 19:10 | The minimum need only range over the opponent's pure strategies |
-| 23:43 | Why $\mathrm{WG}$ is a concave function |
 | 24:39 | The definition of a security strategy |
-| 27:32 | Securable gain $\underline{v}$ and securable loss $\bar{v}$ |
 | 30:22 | $\underline{v}\le\bar{v}$, and why moving first is weakly bad |
 | 38:46 | The minimax theorem (von Neumann, 1928) |
-| 45:03 | The value of chess can only be $+1$, $-1$, or $0$ |
-| 47:02 | Example: the game with payoffs $1,1,-4,-8$ has value 1 |
 | 54:20 | Nash equilibria and security strategies coincide in zero-sum games |
 | 1:14:02 | von Neumann poker: bluffing as a corollary of the theorem |
 
@@ -85,15 +77,15 @@ Now change the question. Instead of asking what the opponent will do, ask **what
 
 All three pure strategies guarantee exactly the same thing: −1. Restricted to pure strategies, the game has no answer in the "guarantee" sense — whatever you choose, all you can guarantee is a loss.
 
-But mixing is allowed, and someone in the room supplies the answer at once: play each of rock, paper, scissors with probability $\frac13$. Check it: whatever the opponent plays, I win, lose, and draw with probability $\frac13$ each, so expected payoff
+But mixing is allowed, and someone in the room supplies the answer at once: play each of rock, paper, scissors with probability $\dfrac13$. Check it: whatever the opponent plays, I win, lose, and draw with probability $\dfrac13$ each, so expected payoff
 
 $$
-\tfrac13(1)+\tfrac13(-1)+\tfrac13(0)=0 .
+\frac13(1)+\frac13(-1)+\frac13(0)=0 .
 $$
 
 The worst case has risen from −1 to 0. And 0 is genuinely **guaranteed**: no matter how the opponent plays, including by randomising, my expectation cannot fall below it.
 
-This is the pivot of the lecture. Mixing is not a psychological trick for being unpredictable; it does real mathematical work — **it raises the worst case**. Ball adds that no strategy can guarantee a positive payoff here, so $(\frac13,\frac13,\frac13)$ is already optimal by the guarantee standard.
+This is the pivot of the lecture. Mixing is not a psychological trick for being unpredictable; it does real mathematical work — **it raises the worst case**. Ball adds that no strategy can guarantee a positive payoff here, so $(\dfrac13,\dfrac13,\dfrac13)$ is already optimal by the guarantee standard.
 
 ## Worst gain, worst loss, and security strategies
 
@@ -117,7 +109,7 @@ $$
 \mathrm{WL}(\sigma_2)=\max_{\sigma_1\in\Sigma_1} u(\sigma_1,\sigma_2)=\max_{s_1\in S_1} u(s_1,\sigma_2).
 $$
 
-Watch the direction of the inequality. Test it on rock-paper-scissors: what is player 2's worst loss from playing R? Not −1, but **1**. Because $u$ records player 1's payoff, and when player 1 plays P we get $u=1$, meaning player 2 loses 1. Player 2 wants to minimise that number, so his worst case is the largest. This sign convention is the single most common source of error in the lecture.
+> **Pitfall**: Watch the direction of the inequality. Test it on rock-paper-scissors: what is player 2's worst loss from playing R? Not −1, but **1**. Because $u$ records player 1's payoff, and when player 1 plays P we get $u=1$, meaning player 2 loses 1. Player 2 wants to minimise that number, so his worst case is the largest. This sign convention is the single most common source of error in the lecture.
 
 With these two quantities in hand, the central concept:
 
@@ -141,17 +133,19 @@ $$
 \underline{v}\le\bar{v}.
 $$
 
-The proof is two lines but worth reading slowly. Let $\sigma_1^\ast,\sigma_2^\ast$ be security strategies and look at the realised payoff $u(\sigma_1^\ast,\sigma_2^\ast)$:
-
-$$
-\underbrace{\mathrm{WG}(\sigma_1^\ast)}_{\underline{v}}\;\le\;u(\sigma_1^\ast,\sigma_2^\ast)\;\le\;\underbrace{\mathrm{WL}(\sigma_2^\ast)}_{\bar{v}} .
-$$
-
-The left inequality is the definition of $\mathrm{WG}$ (I am guaranteed at least my worst case, and whatever the opponent actually does can only be better), the right one is the definition of $\mathrm{WL}$ (his loss cannot exceed his worst case). The middle number is squeezed from both sides, so $\underline{v}\le\bar{v}$.
+> **Proof** The proof is two lines but worth reading slowly. Let $\sigma_1^\ast,\sigma_2^\ast$ be security strategies and look at the realised payoff $u(\sigma_1^\ast,\sigma_2^\ast)$:
+>
+> $$
+> \underbrace{\mathrm{WG}(\sigma_1^\ast)}_{\underline{v}}\;\le\;u(\sigma_1^\ast,\sigma_2^\ast)\;\le\;\underbrace{\mathrm{WL}(\sigma_2^\ast)}_{\bar{v}} .
+> $$
+>
+> The left inequality is the definition of $\mathrm{WG}$ (I am guaranteed at least my worst case, and whatever the opponent actually does can only be better), the right one is the definition of $\mathrm{WL}$ (his loss cannot exceed his worst case). The middle number is squeezed from both sides, so $\underline{v}\le\bar{v}$.
 
 Ball offers a very usable reading: **moving first is weakly bad**. If player 1 moves first and his mixture is observed, player 2 picks the strategy that minimises $u$, so player 1 ends up with exactly $\mathrm{WG}(\sigma_1^\ast)=\underline{v}$. Conversely, if player 2 moves first and is observed, player 1 maximises $u$ and player 2's loss is exactly $\bar{v}$. The two numbers therefore describe "player 1 moves first" and "player 2 moves first", and $\underline{v}\le\bar{v}$ says that **being seen only hurts you**. In a zero-sum game that is entirely natural: interests are opposed, so information is power.
 
 ## The minimax theorem: moving first costs nothing
+
+> **Theorem (Minimax theorem, von Neumann 1928)** In every finite two-player zero-sum game the maxmin value equals the minmax value: $\underline{v}=\bar{v}=v$.
 
 At this point intuition says $\underline{v}$ is usually strictly below $\bar{v}$: whoever moves first and is seen should lose something. von Neumann's 1928 theorem says that in a finite two-player zero-sum game the two numbers are always equal:
 
@@ -193,13 +187,15 @@ The lesson: **values cannot be compared cell by cell**. Payoffs rise everywhere 
 | T | 1 | −1 |
 | B | −1 | 1 |
 
-We have met this game before, with two numbers per cell. Its value is 0, and each player's unique security strategy is $\frac12 T+\frac12 B$ and $\frac12 L+\frac12 R$. Pure strategies guarantee −1; mixing lifts the guarantee to 0 — the same mechanism as rock-paper-scissors.
+We have met this game before, with two numbers per cell. Its value is 0, and each player's unique security strategy is $\dfrac12 T+\dfrac12 B$ and $\dfrac12 L+\dfrac12 R$. Pure strategies guarantee −1; mixing lifts the guarantee to 0 — the same mechanism as rock-paper-scissors.
 
-A student asks whether the value must be 0 whenever no strictly dominant strategy exists. Ball says no, and adds a useful line: **a player can have a strictly dominant strategy and still lose badly**. Dominance only says "better than my other strategies", not "good". The two ideas are frequently conflated.
+> **Pitfall**: A student asks whether the value must be 0 whenever no strictly dominant strategy exists. Ball says no, and adds a useful line: **a player can have a strictly dominant strategy and still lose badly**. Dominance only says "better than my other strategies", not "good". The two ideas are frequently conflated.
 
 ## Security strategies are Nash equilibria
 
 Two languages now coexist: Nash equilibrium speaks of **stability** (nobody can improve unilaterally), security strategies speak of **guarantees** (whatever the opponent does, I am not too badly off). The first makes sense in any game, the second only in two-player zero-sum. The theorem says that in a finite two-player zero-sum game the two **coincide exactly**.
+
+> **Theorem (Security strategies and Nash equilibrium)** In a finite two-player zero-sum game, a mixed strategy profile is a Nash equilibrium if and only if both players' strategies are security strategies.
 
 Precisely: for any mixed profile $(\sigma_1,\sigma_2)$,
 
@@ -207,41 +203,41 @@ $$
 (\sigma_1,\sigma_2)\ \text{is a Nash equilibrium}\iff \sigma_1 \text{ is a security strategy for player 1 and } \sigma_2 \text{ for player 2.}
 $$
 
-**Direction one: two security strategies form a Nash equilibrium.** Let $\sigma_1^\ast,\sigma_2^\ast$ be security strategies. By the minimax theorem $\mathrm{WG}(\sigma_1^\ast)=\mathrm{WL}(\sigma_2^\ast)=v$, and the two-sided squeeze gives
-
-$$
-v=\mathrm{WG}(\sigma_1^\ast)\le u(\sigma_1^\ast,\sigma_2^\ast)\le \mathrm{WL}(\sigma_2^\ast)=v,
-$$
-
-so $u(\sigma_1^\ast,\sigma_2^\ast)=v$ with equality throughout.
-
-Now consider deviations. If player 2 switches to any $\sigma_2'$,
-
-$$
-u(\sigma_1^\ast,\sigma_2')\;\ge\;\mathrm{WG}(\sigma_1^\ast)=v .
-$$
-
-Why? Because $\mathrm{WG}$ says "whatever the opponent does, I get at least this much", and $\sigma_2'$ is just one thing the opponent can do. So a deviation by player 2 raises $u$ — and for player 2 a higher $u$ means a larger loss, that is, a worse position. Symmetrically, if player 1 switches to $\sigma_1'$,
-
-$$
-u(\sigma_1',\sigma_2^\ast)\;\le\;\mathrm{WL}(\sigma_2^\ast)=v,
-$$
-
-so player 1's payoff does not rise. Neither can improve strictly, which is the definition of Nash equilibrium.
-
-**Direction two: equilibrium strategies must be security strategies.** By contradiction. Suppose $(\sigma_1,\sigma_2)$ is a Nash equilibrium and $\sigma_1$ is not a security strategy. Then there is a security strategy $\sigma_1^\ast$ with
-
-$$
-\mathrm{WG}(\sigma_1)\;<\;\mathrm{WG}(\sigma_1^\ast)=v .
-$$
-
-Also $\mathrm{WG}(\sigma_1)\le u(\sigma_1,\sigma_2)$ (the worst case is no better than the realised payoff) and $\mathrm{WG}(\sigma_1^\ast)\le u(\sigma_1^\ast,\sigma_2)$. Chaining the three:
-
-$$
-u(\sigma_1,\sigma_2)\;\ge\;\mathrm{WG}(\sigma_1)\;<\;\mathrm{WG}(\sigma_1^\ast)\;\le\;u(\sigma_1^\ast,\sigma_2),
-$$
-
-so $u(\sigma_1^\ast,\sigma_2)>u(\sigma_1,\sigma_2)$: player 1 has a strictly profitable deviation, contradicting equilibrium. Hence equilibrium strategies are security strategies, and the argument for $\sigma_2$ is symmetric.
+> **Proof** **Direction one: two security strategies form a Nash equilibrium.** Let $\sigma_1^\ast,\sigma_2^\ast$ be security strategies. By the minimax theorem $\mathrm{WG}(\sigma_1^\ast)=\mathrm{WL}(\sigma_2^\ast)=v$, and the two-sided squeeze gives
+>
+> $$
+> v=\mathrm{WG}(\sigma_1^\ast)\le u(\sigma_1^\ast,\sigma_2^\ast)\le \mathrm{WL}(\sigma_2^\ast)=v,
+> $$
+>
+> so $u(\sigma_1^\ast,\sigma_2^\ast)=v$ with equality throughout.
+>
+> Now consider deviations. If player 2 switches to any $\sigma_2'$,
+>
+> $$
+> u(\sigma_1^\ast,\sigma_2')\;\ge\;\mathrm{WG}(\sigma_1^\ast)=v .
+> $$
+>
+> Why? Because $\mathrm{WG}$ says "whatever the opponent does, I get at least this much", and $\sigma_2'$ is just one thing the opponent can do. So a deviation by player 2 raises $u$ — and for player 2 a higher $u$ means a larger loss, that is, a worse position. Symmetrically, if player 1 switches to $\sigma_1'$,
+>
+> $$
+> u(\sigma_1',\sigma_2^\ast)\;\le\;\mathrm{WL}(\sigma_2^\ast)=v,
+> $$
+>
+> so player 1's payoff does not rise. Neither can improve strictly, which is the definition of Nash equilibrium.
+>
+> **Direction two: equilibrium strategies must be security strategies.** By contradiction. Suppose $(\sigma_1,\sigma_2)$ is a Nash equilibrium and $\sigma_1$ is not a security strategy. Then there is a security strategy $\sigma_1^\ast$ with
+>
+> $$
+> \mathrm{WG}(\sigma_1)\;<\;\mathrm{WG}(\sigma_1^\ast)=v .
+> $$
+>
+> Also $\mathrm{WG}(\sigma_1)\le u(\sigma_1,\sigma_2)$ (the worst case is no better than the realised payoff) and $\mathrm{WG}(\sigma_1^\ast)\le u(\sigma_1^\ast,\sigma_2)$. Chaining the three:
+>
+> $$
+> u(\sigma_1,\sigma_2)\;\ge\;\mathrm{WG}(\sigma_1)\;<\;\mathrm{WG}(\sigma_1^\ast)\;\le\;u(\sigma_1^\ast,\sigma_2),
+> $$
+>
+> so $u(\sigma_1^\ast,\sigma_2)>u(\sigma_1,\sigma_2)$: player 1 has a strictly profitable deviation, contradicting equilibrium. Hence equilibrium strategies are security strategies, and the argument for $\sigma_2$ is symmetric.
 
 The theorem has a practical use: **computing a Nash equilibrium splits into two independent optimisation problems**. Find player 1's security strategy (one linear program), find player 2's (another), and put them together. Nash equilibrium is usually hard because "my best depends on what you do"; in a zero-sum game the theorem severs that coupling. Ball says this is genuinely easier for a computer, though not necessarily for a human on an exam, where guessing the mixture is often faster.
 
@@ -272,24 +268,24 @@ Why is bluffing rational? Because a security strategy must reckon with every res
 
 **1. In rock-paper-scissors, what is player 2's worst loss from playing R? Why not −1?**
 
-It is 1. The matrix records player 1's gain, which is simultaneously player 2's loss. If player 2 plays R and player 1 plays P, then $u=1$ and player 2 loses 1; if player 1 plays S, $u=-1$ and player 2 gains 1. Player 2 minimises his loss, so his worst case is the cell with the largest $u$, namely 1. Reading "worst loss" as "smallest $u$" is the most common mistake in this lecture.
+> **Reference answer**: It is 1. The matrix records player 1's gain, which is simultaneously player 2's loss. If player 2 plays R and player 1 plays P, then $u=1$ and player 2 loses 1; if player 1 plays S, $u=-1$ and player 2 gains 1. Player 2 minimises his loss, so his worst case is the cell with the largest $u$, namely 1. Reading "worst loss" as "smallest $u$" is the most common mistake in this lecture.
 
 **2. Why does the minimum inside $\mathrm{WG}$ range only over the opponent's pure strategies, while maximising $\mathrm{WG}$ requires mixing on my own side?**
 
-The two operations point in different directions. With my $\sigma_1$ fixed, $u(\sigma_1,\cdot)$ is linear in the opponent's mixture, and a linear function attains its minimum at a vertex of the simplex, so the inner min can run over pure strategies only. But $\mathrm{WG}$ itself is the **minimum of a family of linear functions**, which is concave rather than linear, and a concave function can peak in the interior — the uniform mixture in rock-paper-scissors is exactly that interior peak. So "the opponent need not mix" and "I must mix" are perfectly consistent.
+> **Reference answer**: The two operations point in different directions. With my $\sigma_1$ fixed, $u(\sigma_1,\cdot)$ is linear in the opponent's mixture, and a linear function attains its minimum at a vertex of the simplex, so the inner min can run over pure strategies only. But $\mathrm{WG}$ itself is the **minimum of a family of linear functions**, which is concave rather than linear, and a concave function can peak in the interior — the uniform mixture in rock-paper-scissors is exactly that interior peak. So "the opponent need not mix" and "I must mix" are perfectly consistent.
 
 **3. In the game with payoffs $1,1,-4,-8$, why do the large negative numbers not affect the value?**
 
-Because the value measures what can be **guaranteed**, and guarantees are set by worst cases. Playing T gives 1 in both cells, so player 1 can secure 1; playing B gives at worst −8, so B is never chosen. The −4 and −8 appear only on paths where player 1 errs, which optimal play avoids. For the same reason, making every payoff positive (23 and 8, say) leaves the value at 1: player 2 can hold his loss to 1 by playing L, and player 1 can guarantee 1 with either row.
+> **Reference answer**: Because the value measures what can be **guaranteed**, and guarantees are set by worst cases. Playing T gives 1 in both cells, so player 1 can secure 1; playing B gives at worst −8, so B is never chosen. The −4 and −8 appear only on paths where player 1 errs, which optimal play avoids. For the same reason, making every payoff positive (23 and 8, say) leaves the value at 1: player 2 can hold his loss to 1 by playing L, and player 1 can guarantee 1 with either row.
 
 **4. Why does $\underline{v}\le\bar{v}$ read as "moving first is weakly bad"?**
 
-If player 1 moves first and his mixture is observed, player 2 minimises $u$ and player 1 receives $\mathrm{WG}(\sigma_1^\ast)=\underline{v}$; if player 2 moves first and is observed, player 1 maximises $u$ and player 2's loss is $\bar{v}$. The two numbers are therefore the outcomes of "player 1 first" and "player 2 first", and $\underline{v}\le\bar{v}$ says being seen hurts the first mover. The minimax theorem adds that under optimal play the disadvantage is exactly zero.
+> **Reference answer**: If player 1 moves first and his mixture is observed, player 2 minimises $u$ and player 1 receives $\mathrm{WG}(\sigma_1^\ast)=\underline{v}$; if player 2 moves first and is observed, player 1 maximises $u$ and player 2's loss is $\bar{v}$. The two numbers are therefore the outcomes of "player 1 first" and "player 2 first", and $\underline{v}\le\bar{v}$ says being seen hurts the first mover. The minimax theorem adds that under optimal play the disadvantage is exactly zero.
 
 **5. Why must two security strategies form a Nash equilibrium?**
 
-Because the minimax theorem gives $\mathrm{WG}(\sigma_1^\ast)=\mathrm{WL}(\sigma_2^\ast)=v$, and the two-sided squeeze forces the realised payoff $u(\sigma_1^\ast,\sigma_2^\ast)=v$. Any deviation by player 2 to $\sigma_2'$ satisfies $u(\sigma_1^\ast,\sigma_2')\ge \mathrm{WG}(\sigma_1^\ast)=v$, so $u$ does not fall — and for player 2 a higher $u$ is a larger loss, hence a worse position. A deviation by player 1 gives $u\le v$, so his payoff does not rise. Neither can improve strictly, which is exactly Nash equilibrium.
+> **Reference answer**: Because the minimax theorem gives $\mathrm{WG}(\sigma_1^\ast)=\mathrm{WL}(\sigma_2^\ast)=v$, and the two-sided squeeze forces the realised payoff $u(\sigma_1^\ast,\sigma_2^\ast)=v$. Any deviation by player 2 to $\sigma_2'$ satisfies $u(\sigma_1^\ast,\sigma_2')\ge \mathrm{WG}(\sigma_1^\ast)=v$, so $u$ does not fall — and for player 2 a higher $u$ is a larger loss, hence a worse position. A deviation by player 1 gives $u\le v$, so his payoff does not rise. Neither can improve strictly, which is exactly Nash equilibrium.
 
 **6. In the simplified poker game, why is "betting with a bad hand" part of the equilibrium?**
 
-Because the opponent's best response depends on which hands he believes will bet. If player 1 bet only with good hands, player 2 would always fold and player 1 would win only the ante, never the bet. For player 2 to be genuinely torn between calling and folding, enough bad hands must be bet that calling sometimes runs into a strong hand while folding sometimes surrenders to a bluff. Betting bad hands with some probability is therefore not psychology but a necessary condition for denying the opponent a cheap escape — and the minimax theorem turns it into a computable mixing ratio.
+> **Reference answer**: Because the opponent's best response depends on which hands he believes will bet. If player 1 bet only with good hands, player 2 would always fold and player 1 would win only the ante, never the bet. For player 2 to be genuinely torn between calling and folding, enough bad hands must be bet that calling sometimes runs into a strong hand while folding sometimes surrenders to a bluff. Betting bad hands with some probability is therefore not psychology but a necessary condition for denying the opponent a cheap escape — and the minimax theorem turns it into a computable mixing ratio.

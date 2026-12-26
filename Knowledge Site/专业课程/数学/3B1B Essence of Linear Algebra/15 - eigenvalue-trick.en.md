@@ -2,7 +2,7 @@
 slug: "15-eigenvalue-trick"
 title: "A Quick Trick for 2×2 Eigenvalues: Mean and Product"
 summary: "The trace equals the sum of the eigenvalues and the determinant equals their product. So two numbers with mean m and product p are m ± √(m² − p). For a 2×2 matrix both m and p can be read straight off, with no characteristic polynomial in between."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [eigenvalue, trace, determinant, quadratic]
@@ -25,6 +25,8 @@ Three facts carry it, each worth knowing on its own:
 3. Given two numbers with mean $m$ and product $p$, they are $m \pm \sqrt{m^2-p}$.
 
 The first two let you read "mean" and "product" off the matrix; the third turns them back into the two numbers.
+
+> **Key takeaway**: For a $2\times2$ matrix, the trace is the sum of the eigenvalues and the determinant is their product; the eigenvalues are therefore $m\pm\sqrt{m^2-\det A}$ with $m=\dfrac{\operatorname{tr}A}{2}$, without writing the characteristic polynomial.
 
 ## Timeline
 
@@ -192,6 +194,8 @@ The advantage is not fewer symbols but **meaning in every term**:
 
 So you never write the characteristic polynomial or apply a formula to it; you jump from the matrix to the answer. What the intermediate polynomial looks like never needs to be known.
 
+> **Pitfall**: This trick solves the same equation as the characteristic polynomial; its advantage is geometric meaning in every term, not a different algorithm—it is not necessarily faster for a single Pauli matrix, but shines for combinations.
+
 ## What this chapter establishes
 
 - The trace equals the sum of the eigenvalues, so their mean equals the mean of the diagonal entries.
@@ -206,20 +210,20 @@ So you never write the characteristic polynomial or apply a formula to it; you j
 
 **1. Why does the trace equal the sum of the two eigenvalues?**
 
-Answer: expand the characteristic polynomial. For a $2\times2$ matrix, $\det(A-\lambda I)=(a-\lambda)(d-\lambda)-bc=\lambda^2-(a+d)\lambda+(ad-bc)$. The eigenvalues are its two roots, and by Vieta's formulas their sum equals minus the linear coefficient, $a+d$ — the trace. The identity holds for every $2\times2$ matrix.
+> **Reference answer**: expand the characteristic polynomial. For a $2\times2$ matrix, $\det(A-\lambda I)=(a-\lambda)(d-\lambda)-bc=\lambda^2-(a+d)\lambda+(ad-bc)$. The eigenvalues are its two roots, and by Vieta's formulas their sum equals minus the linear coefficient, $a+d$ — the trace. The identity holds for every $2\times2$ matrix.
 
 **2. Why does the determinant equal the product of the two eigenvalues?**
 
-Answer: from the same characteristic polynomial $\lambda^2-(a+d)\lambda+(ad-bc)$: the product of the roots equals the constant term, $ad-bc$, which is the determinant. Geometrically: eigenvalues give the stretch factors along the principal directions, and multiplying them all gives the area (volume) scaling factor, which is precisely the determinant.
+> **Reference answer**: from the same characteristic polynomial $\lambda^2-(a+d)\lambda+(ad-bc)$: the product of the roots equals the constant term, $ad-bc$, which is the determinant. Geometrically: eigenvalues give the stretch factors along the principal directions, and multiplying them all gives the area (volume) scaling factor, which is precisely the determinant.
 
 **3. Given mean $m$ and product $p$, why are the two numbers $m \pm \sqrt{m^2-p}$?**
 
-Answer: a mean of $m$ means the two numbers sit symmetrically about $m$, so they can be written $m+d$ and $m-d$. Their product is $(m+d)(m-d)=m^2-d^2$; setting that equal to $p$ gives $d^2=m^2-p$, hence $d=\sqrt{m^2-p}$ and the numbers are $m\pm\sqrt{m^2-p}$. This is a direct application of the difference-of-squares identity.
+> **Reference answer**: a mean of $m$ means the two numbers sit symmetrically about $m$, so they can be written $m+d$ and $m-d$. Their product is $(m+d)(m-d)=m^2-d^2$; setting that equal to $p$ gives $d^2=m^2-p$, hence $d=\sqrt{m^2-p}$ and the numbers are $m\pm\sqrt{m^2-p}$. This is a direct application of the difference-of-squares identity.
 
 **4. Is there an essential difference between this trick and finding roots of the characteristic polynomial?**
 
-Answer: no — they solve the same equation. The characteristic polynomial is $\lambda^2-(a+d)\lambda+(ad-bc)=0$, and the mean-product formula is just solving that quadratic by "mean ± deviation." The only difference is the route: one writes the polynomial and applies a formula, the other reads $m$ and $p$ directly from the matrix and skips the intermediate step.
+> **Reference answer**: no — they solve the same equation. The characteristic polynomial is $\lambda^2-(a+d)\lambda+(ad-bc)=0$, and the mean-product formula is just solving that quadratic by "mean ± deviation." The only difference is the route: one writes the polynomial and applies a formula, the other reads $m$ and $p$ directly from the matrix and skips the intermediate step.
 
 **5. Why do unit-direction combinations of the Pauli matrices still have eigenvalues $\pm1$?**
 
-Answer: because such a combination still has trace 0 (all three Pauli matrices are traceless, and the trace is linear) and still has determinant $-1$ (verifiable under the normalization $a^2+b^2+c^2=1$). With mean 0 and product $-1$, the eigenvalues are $\pm\sqrt{0-(-1)}=\pm1$. This matches the physical fact that a spin measurement along any direction yields only $\pm1$.
+> **Reference answer**: because such a combination still has trace 0 (all three Pauli matrices are traceless, and the trace is linear) and still has determinant $-1$ (verifiable under the normalization $a^2+b^2+c^2=1$). With mean 0 and product $-1$, the eigenvalues are $\pm\sqrt{0-(-1)}=\pm1$. This matches the physical fact that a spin measurement along any direction yields only $\pm1$.

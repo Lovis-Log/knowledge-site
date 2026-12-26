@@ -2,7 +2,7 @@
 slug: "12-transformational-view-of-derivatives"
 title: "Another Way to See the Derivative: Local Stretch Factor"
 summary: "The derivative is a slope, but only one reading. Treat a function as carrying the input number line onto the output number line and the derivative becomes \"how many times does a neighbourhood get stretched or squashed.\" Applied to a continued fraction, it settles which fixed point wins: stretch factor below 1 pulls points in, above 1 pushes them away."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [derivative, transformation, fixed-point, golden-ratio]
@@ -24,6 +24,8 @@ This lecture offers another view: **a function is a carrying of points**, moving
 
 The view is then used to settle a puzzle about continued fractions, and to answer why only one of two algebraic solutions deserves to be called the value.
 
+> **Key takeaway**: "Derivative is slope" is only one reading under the graph representation; the transformational view treats a function as a map from the input line to the output line, with the derivative giving the local stretch factor and a negative sign meaning flip.
+
 ## Timeline
 
 | Time | Topic |
@@ -33,7 +35,7 @@ The view is then used to settle a puzzle about continued fractions, and to answe
 | 3:12 | $x^2$ stretches a neighbourhood of 1 by about 2 |
 | 3:58 | It compresses a neighbourhood of $\dfrac{1}{4}$ by half |
 | 4:13 | Near 0, the neighbourhood collapses to a point |
-| 5:44 | The continued fraction $1+\frac{1}{1+\frac{1}{1+\cdots}}$ |
+| 5:44 | The continued fraction $1+\dfrac{1}{1+\dfrac{1}{1+\cdots}}$ |
 | 6:36 | Two fixed points: $\varphi$ and $-\dfrac{1}{\varphi}$ |
 | 8:50 | Cobweb diagrams: across to $y=x$, then up to the curve |
 | 11:41 | At $\varphi$ the derivative is $-0.38$, so points are pulled in |
@@ -81,7 +83,7 @@ Now put the view to work.
 Consider the infinite continued fraction
 
 $$
-1 + \frac{1}{1 + \dfrac{1}{1 + \dfrac{1}{1 + \cdots}}}
+1 + \frac{1}{1 + \frac{1}{1 + \frac{1}{1 + \cdots}}}
 $$
 
 The standard approach sets it equal to $x$, notices that a complete copy of itself appears inside, and writes
@@ -138,29 +140,29 @@ It works, but it is awkward: every step you have to stop and remember whether to
 
 ## Explaining stability with stretch factors
 
-The transformational view is far more direct.
-
-Treat $f$ as a carrying of points; iterating means carrying the landed points again.
-
-Now look near $\varphi$. What is the stretch factor there?
-
-$$
-f'(x) = -\frac{1}{x^2},
-\qquad
-f'(\varphi) = -\frac{1}{\varphi^2} \approx -0.382 .
-$$
-
-Its magnitude is less than 1, which means **points in the neighbourhood are pulled closer on every iteration**. Two points 0.1 apart end up about 0.038 apart, then closer still. The neighbourhood contracts and everything is drawn toward $\varphi$.
-
-Now near $-0.618$:
-
-$$
-f'(-0.618) = -\frac{1}{0.382} \approx -2.618 .
-$$
-
-Magnitude greater than 1, which means **points are pushed away on every iteration**, at least doubling their distance, with a flip as well. So even a seed a millionth away is flung out within a few iterations and eventually lands at $\varphi$.
-
-That is why the two fixed points are not equals.
+> **Derivation**: The transformational view is far more direct.
+>
+> Treat $f$ as a carrying of points; iterating means carrying the landed points again.
+>
+> Now look near $\varphi$. What is the stretch factor there?
+>
+> $$
+> f'(x) = -\frac{1}{x^2},
+> \qquad
+> f'(\varphi) = -\frac{1}{\varphi^2} \approx -0.382 .
+> $$
+>
+> Its magnitude is less than 1, which means **points in the neighbourhood are pulled closer on every iteration**. Two points 0.1 apart end up about 0.038 apart, then closer still. The neighbourhood contracts and everything is drawn toward $\varphi$.
+>
+> Now near $-0.618$:
+>
+> $$
+> f'(-0.618) = -\frac{1}{0.382} \approx -2.618 .
+> $$
+>
+> Magnitude greater than 1, which means **points are pushed away on every iteration**, at least doubling their distance, with a flip as well. So even a seed a millionth away is flung out within a few iterations and eventually lands at $\varphi$.
+>
+> That is why the two fixed points are not equals.
 
 ### A general criterion
 
@@ -188,11 +190,13 @@ The real payoff comes later:
 
 The shared language of all three is "derivative = local linear approximation / stretch." The graphical picture cannot travel there; the transformational one can.
 
+> **Pitfall**: Fixed-point stability depends on whether $\lvert f'(x^*)\rvert<1$: if the magnitude exceeds 1, small errors are amplified—the sign alone is not enough; the two fixed points of $1+\dfrac{1}{x}$, one stable and one unstable, show the split.
+
 ## What this lecture establishes
 
 - The derivative is a slope, but that is only what sensitivity looks like in the graphical representation, not the definition.
 - In the transformational view a function maps the input number line to the output one, and the derivative gives the local stretch or compression factor.
-- For $x^2$: stretch 2 at $x=1$, 6 at $x=3$, compression by half at $x=\dfrac{1}{4}$, collapse at $x=0$ — derivatives $2,6,\tfrac12,0$.
+- For $x^2$: stretch 2 at $x=1$, 6 at $x=3$, compression by half at $x=\dfrac{1}{4}$, collapse at $x=0$ — derivatives $2,6,\dfrac12,0$.
 - A negative derivative means a local flip; the magnitude is still the stretch factor.
 - The continued fraction satisfies $x = 1+\dfrac{1}{x}$, giving $\varphi \approx 1.618$ and $-\dfrac{1}{\varphi} \approx -0.618$.
 - Iterating $f(x)=1+\dfrac{1}{x}$ sends every seed except $-0.618$ to $\varphi$.
@@ -204,20 +208,20 @@ The shared language of all three is "derivative = local linear approximation / s
 
 **1. Why should "the derivative is a slope" not be taken as the definition?**
 
-Answer: because slope only means something when inputs and outputs are real numbers that can be drawn as a plane curve. The deeper meaning of the derivative is "how sensitive the function is to tiny input nudges," and slope is that sensitivity rendered geometrically in a graph. Once the function is no longer a real function of one variable — say a map of the plane to itself — no graph exists, yet sensitivity still does, now expressed as a matrix or a complex number.
+> **Reference answer**: because slope only means something when inputs and outputs are real numbers that can be drawn as a plane curve. The deeper meaning of the derivative is "how sensitive the function is to tiny input nudges," and slope is that sensitivity rendered geometrically in a graph. Once the function is no longer a real function of one variable — say a map of the plane to itself — no graph exists, yet sensitivity still does, now expressed as a matrix or a complex number.
 
 **2. In the transformational view, what does a derivative of 0 look like, and what does a negative derivative look like?**
 
-Answer: at derivative 0, however far you zoom, a neighbourhood looks increasingly like it is crushed to a single point — the local stretch factor is zero and directional information is lost, as with $x^2$ near 0. At a negative derivative the neighbourhood is stretched (or compressed) and simultaneously flipped: points that were on the left land on the right, as with $x^2$ near $-2$, where the stretch is 4 and the orientation reverses.
+> **Reference answer**: at derivative 0, however far you zoom, a neighbourhood looks increasingly like it is crushed to a single point — the local stretch factor is zero and directional information is lost, as with $x^2$ near 0. At a negative derivative the neighbourhood is stretched (or compressed) and simultaneously flipped: points that were on the left land on the right, as with $x^2$ near $-2$, where the stretch is 4 and the orientation reverses.
 
 **3. Both roots satisfy the same equation, so why is only one a legitimate "value"?**
 
-Answer: because "the infinite continued fraction equals a number" must first be given a meaning. Read as the limit of the iteration $x_{n+1}=1+\dfrac{1}{x_n}$, only $\varphi$ is attracting: every seed other than $-0.618$ converges to it, while $-0.618$ itself repels, so any tiny deviation is amplified away. Read as a purely algebraic object — a symbolic expression satisfying the equation — both roots qualify. The difference is whether you treat the expression as a process or as an object.
+> **Reference answer**: because "the infinite continued fraction equals a number" must first be given a meaning. Read as the limit of the iteration $x_{n+1}=1+\dfrac{1}{x_n}$, only $\varphi$ is attracting: every seed other than $-0.618$ converges to it, while $-0.618$ itself repels, so any tiny deviation is amplified away. Read as a purely algebraic object — a symbolic expression satisfying the equation — both roots qualify. The difference is whether you treat the expression as a process or as an object.
 
 **4. Why does "derivative magnitude below 1" imply stability? Explain in stretch language.**
 
-Answer: let the fixed point be $x^*$ and the distance from a nearby point be $\delta$. After one iteration that distance becomes approximately $\lvert f'(x^*)\rvert \cdot \delta$ to first order. If $\lvert f'\rvert<1$ the distance shrinks proportionally, so repeated iteration drives it to zero and the point is drawn back. If $\lvert f'\rvert>1$ the distance grows proportionally and the point is pushed away. A negative derivative only reverses direction (left–right flip) and does not affect whether distances shrink or grow, which is why only the magnitude matters.
+> **Reference answer**: let the fixed point be $x^*$ and the distance from a nearby point be $\delta$. After one iteration that distance becomes approximately $\lvert f'(x^*)\rvert \cdot \delta$ to first order. If $\lvert f'\rvert<1$ the distance shrinks proportionally, so repeated iteration drives it to zero and the point is drawn back. If $\lvert f'\rvert>1$ the distance grows proportionally and the point is pushed away. A negative derivative only reverses direction (left–right flip) and does not affect whether distances shrink or grow, which is why only the magnitude matters.
 
 **5. What does the transformational view correspond to in multivariable calculus?**
 
-Answer: the Jacobian matrix. A multivariable function maps a small region around a point to another region, and to first order that map is linear, described by a matrix whose columns are the partial derivative vectors: they say where a small step in each input direction is carried and how much it is stretched. The determinant gives the factor by which area (or volume) is scaled — the higher-dimensional version of the stretch factor.
+> **Reference answer**: the Jacobian matrix. A multivariable function maps a small region around a point to another region, and to first order that map is linear, described by a matrix whose columns are the partial derivative vectors: they say where a small step in each input direction is carried and how much it is stretched. The determinant gives the factor by which area (or volume) is scaled — the higher-dimensional version of the stretch factor.

@@ -2,7 +2,7 @@
 slug: 06-unit-tests
 title: "Unit Tests: From assert to pytest"
 summary: "Hand-written if/print tests give way to assert and try/except, and finally to pytest taking over the boilerplate. Through calculator.py and hello.py, the chapter shows how to test return values, test exceptions, and why testability pushes functions away from side effects."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [computer-science]
 tags: [python, unit-tests, pytest, testing, assert]
@@ -31,14 +31,11 @@ Once tests are code, they can be rerun with one command, handed to CI, and used 
 | Time | Topic |
 | --- | --- |
 | 6:09:37 | Motivation: write your own tests |
-| 6:10:29 | Back to `calculator.py`, reviewing `square` and `main` |
 | 6:12:31 | Adding `if __name__ == "__main__":` so the file can be imported |
 | 6:13:27 | Creating `test_calculator.py` with hand-written `if ... print` tests |
 | 6:19:16 | Switching to `assert`: half the code, unfriendly errors |
-| 6:22:13 | Catching `AssertionError` with `try/except` to restore readable output |
 | 6:24:34 | Adding `-2`, `-3`, `0`; exposing the lucky coincidence that $2+2=2\times2$ |
 | 6:26:33 | pytest: installation, conventions, running it, reading its output |
-| 6:37:49 | Splitting one test into `test_positive`, `test_negative`, `test_zero` |
 | 6:46:01 | `with pytest.raises(...)` for testing exceptions |
 | 6:47:52 | `hello.py`: why printing cannot be tested, and how returning fixes it |
 | 6:57:03 | Putting tests in a `test/` folder with `__init__.py` |
@@ -138,6 +135,10 @@ def test_square():
 
 `assert` raises exactly `AssertionError`, so the exception handling from earlier chapters can catch it. The price is length: more than thirty lines to test a two-line function.
 
+> **Key takeaway**: Tests must be code so they can be rerun, shared and used as regression checks.
+
+> **Key takeaway**: `assert` checks a boolean and raises `AssertionError` on failure; `try/except` can turn that into readable output.
+
 ## pytest: hand off the boilerplate
 
 pytest is a third-party library, installed with `pip install pytest`. It takes over three jobs: running tests, catching assertion failures, and reporting results.
@@ -218,6 +219,8 @@ def test_str():
 
 `with pytest.raises(TypeError):` means the block must raise `TypeError`, otherwise the test fails. Error behaviour becomes part of the specification.
 
+> **Key takeaway**: `with pytest.raises(TypeError):` asserts that an exception is raised.
+
 ## Second example: testing a function with side effects
 
 `hello.py`:
@@ -292,11 +295,8 @@ Note: CS50's own `check50` is similar in spirit — it runs a set of automated c
 
 ## Takeaways
 
-- Tests must be code so they can be rerun, shared and used as regression checks.
-- `assert` checks a boolean and raises `AssertionError` on failure; `try/except` can turn that into readable output.
 - pytest handles running, catching and reporting; test functions only contain `assert`. `.` is a pass, `F` is a failure.
 - One test function per category; splitting them yields multiple clues when something breaks.
-- `with pytest.raises(TypeError):` asserts that an exception is raised.
 - Functions that return are easy to test; functions that print are not. Prefer returning and let the caller print.
 - A `test/` directory with `__init__.py` becomes a package, so `pytest test` runs everything inside.
 
@@ -304,32 +304,32 @@ Note: CS50's own `check50` is similar in spirit — it runs a set of automated c
 
 **1. Why do two manual runs showing $2^2=4$ and $3^2=9$ still fail to establish that `square` is correct?**
 
-Reference answer: Manual testing covers only two inputs that happen to be right, and leaves no rerunnable record. The counterexample is decisive: if `square` is mistakenly written as `n + n`, the test for `2` still passes because $2+2=2\times2$. A single input can land exactly where the bug does not show. The fix is to write automated tests over representative inputs — positives, negatives, zero, boundary values — that can be rerun after every change.
+> **Reference answer**: Manual testing covers only two inputs that happen to be right, and leaves no rerunnable record. The counterexample is decisive: if `square` is mistakenly written as `n + n`, the test for `2` still passes because $2+2=2\times2$. A single input can land exactly where the bug does not show. The fix is to write automated tests over representative inputs — positives, negatives, zero, boundary values — that can be rerun after every change.
 
 **2. What happens when `assert square(3) == 9` fails, and how does pytest exploit that?**
 
-Reference answer: When the asserted expression is false, Python raises `AssertionError` with a traceback naming the file and line. pytest catches exactly that exception to decide a test failed, which is why test functions need no `try/except` and no `print`: pytest handles catching and reporting. `.` means no exception (pass), `F` means an `AssertionError` was caught (fail).
+> **Reference answer**: When the asserted expression is false, Python raises `AssertionError` with a traceback naming the file and line. pytest catches exactly that exception to decide a test failed, which is why test functions need no `try/except` and no `print`: pytest handles catching and reporting. `.` means no exception (pass), `F` means an `AssertionError` was caught (fail).
 
 **3. Why is splitting five assertions into `test_positive`, `test_negative` and `test_zero` better than one function?**
 
-Reference answer: Inside one function, the first failing assertion aborts the rest, so later inputs are never checked and you get only one clue. With three functions, pytest runs each separately; even if some fail, the others still execute. A summary like "2 failed, 1 passed" then tells you simultaneously that `3` fails among positives, `-2` fails among negatives, and `0` passes — narrowing the bug to "nonzero inputs other than 2" and speeding up diagnosis.
+> **Reference answer**: Inside one function, the first failing assertion aborts the rest, so later inputs are never checked and you get only one clue. With three functions, pytest runs each separately; even if some fail, the others still execute. A summary like "2 failed, 1 passed" then tells you simultaneously that `3` fails among positives, `-2` fails among negatives, and `0` passes — narrowing the bug to "nonzero inputs other than 2" and speeding up diagnosis.
 
 **4. Why does `hello("David") == "hello, David"` necessarily fail on the original version, and how do you change the code to make it pass?**
 
-Reference answer: The original `hello` calls `print("hello,", to)` and has no `return`, so it returns `None`; the assertion compares `None` with a string and is false. The fix is to return `f"hello, {to}"` and move printing to the caller (`print(hello(name))` in `main`). The function becomes pure, so the test has a value to compare. This is why "return rather than print": side effects cannot be checked by `assert`.
+> **Reference answer**: The original `hello` calls `print("hello,", to)` and has no `return`, so it returns `None`; the assertion compares `None` with a string and is false. The fix is to return `f"hello, {to}"` and move printing to the caller (`print(hello(name))` in `main`). The function becomes pure, so the test has a value to compare. This is why "return rather than print": side effects cannot be checked by `assert`.
 
 **5. How do you test that passing a string should raise an error, and why can it not be written as `assert square("cat") == ...`?**
 
-Reference answer: Use
-```python
-with pytest.raises(TypeError):
-    square("cat")
-```
-which asserts that the block must raise `TypeError`. It cannot be written as an `assert` on the return value, because the call never returns normally — it raises and interrupts the statement, so the assertion itself fails and cannot express "I expect this exception".
+> **Reference answer**: Use
+> ```python
+> with pytest.raises(TypeError):
+>     square("cat")
+> ```
+> which asserts that the block must raise `TypeError`. It cannot be written as an `assert` on the return value, because the call never returns normally — it raises and interrupts the statement, so the assertion itself fails and cannot express "I expect this exception".
 
 **6. Why does the `if __name__ == "__main__":` line matter for testing?**
 
-Reference answer: The test file needs `from calculator import square`. Without the guard, importing the module immediately runs `main()`, opening an `input` prompt and blocking the test run. With the guard, `main()` runs only when the file is executed directly; on import, only the definitions execute. That is what lets one file be both a program and a library.
+> **Reference answer**: The test file needs `from calculator import square`. Without the guard, importing the module immediately runs `main()`, opening an `input` prompt and blocking the test run. With the guard, `main()` runs only when the file is executed directly; on import, only the definitions execute. That is what lets one file be both a program and a library.
 
 ## How it connects
 

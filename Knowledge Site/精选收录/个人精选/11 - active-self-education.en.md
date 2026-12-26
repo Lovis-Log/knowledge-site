@@ -2,7 +2,7 @@
 slug: 11-active-self-education
 title: "Five Practices for Active Self-Education"
 summary: "Use concrete questions, recall, feedback, explanation, and scheduled practice to find gaps and make learning stick."
-updatedAt: 2026-12-09
+updatedAt: 2026-12-26
 content_type: video-course
 tags:
   - self-education
@@ -19,7 +19,7 @@ sources:
 
 ## Where this material sits
 
-> **In one sentence:** what decides how much you learn is not the volume of input but what you do once the input stops; the five moves restore five missing pieces — a landing place, a rebuild, a check, an audience, and a slot in the day.
+> **Core insight**: what decides how much you learn is not the volume of input but what you do once the input stops; the five moves restore five missing pieces — a landing place, a rebuild, a check, an audience, and a slot in the day.
 
 The video opens on a very specific Sunday night: four podcasts about the brain, a documentary on ancient Rome, twelve saved articles, half a book underlined, nineteen videos added to watch later. You feel sharper. Then someone sits down and asks for one idea from the week that you could explain right now, without your phone — and the room goes quiet. You remember that it was interesting. You cannot remember the thing.
 
@@ -33,16 +33,16 @@ The author's claim is that the activities which feel most like learning often te
 
 | Time | Topic |
 | --- | --- |
-| [0:00](https://www.youtube.com/watch?v=1ps0SOVIX5M&t=0s) | The Sunday-night illusion: remembering that it was interesting, not what it was |
-| [1:10](https://www.youtube.com/watch?v=1ps0SOVIX5M&t=70s) | Deslauriers' Harvard physics course: students preferred the lecture, the test preferred active learning |
-| [2:19](https://www.youtube.com/watch?v=1ps0SOVIX5M&t=139s) | The overjustification effect: Lepper's preschool drawing study |
-| [3:16](https://www.youtube.com/watch?v=1ps0SOVIX5M&t=196s) | Gruber's curiosity study: better recall and face recognition during high curiosity |
-| [3:55](https://www.youtube.com/watch?v=1ps0SOVIX5M&t=235s) | Recht and Leslie's baseball study; Stanovich's Matthew effect |
-| [5:49](https://www.youtube.com/watch?v=1ps0SOVIX5M&t=349s) | Trap one: learning without feedback, and the sourceless learning pyramid |
-| [6:44](https://www.youtube.com/watch?v=1ps0SOVIX5M&t=404s) | Trap two: Seneca's "everywhere means nowhere" and Simon on scarce attention |
-| [7:47](https://www.youtube.com/watch?v=1ps0SOVIX5M&t=467s) | Move one: the information gap and Feynman's notebook of things he did not know |
-| [8:37](https://www.youtube.com/watch?v=1ps0SOVIX5M&t=517s) | Move two: Franklin's rewrite drill and the generation effect |
-| [11:41](https://www.youtube.com/watch?v=1ps0SOVIX5M&t=701s) | Move five: implementation intentions — plan-makers reached their goals more often |
+| 0:00 | The Sunday-night illusion: remembering that it was interesting, not what it was |
+| 1:10 | Deslauriers' Harvard physics course: students preferred the lecture, the test preferred active learning |
+| 2:19 | The overjustification effect: Lepper's preschool drawing study |
+| 3:16 | Gruber's curiosity study: better recall and face recognition during high curiosity |
+| 3:55 | Recht and Leslie's baseball study; Stanovich's Matthew effect |
+| 5:49 | Trap one: learning without feedback, and the sourceless learning pyramid |
+| 6:44 | Trap two: Seneca's "everywhere means nowhere" and Simon on scarce attention |
+| 7:47 | Move one: the information gap and Feynman's notebook of things he did not know |
+| 8:37 | Move two: Franklin's rewrite drill and the generation effect |
+| 11:41 | Move five: implementation intentions — plan-makers reached their goals more often |
 
 ## The illusion: the activities that feel most like learning teach the least
 
@@ -54,7 +54,7 @@ Afterwards, students were asked how much they felt they had learned. Most said t
 
 The result does two things at once. First, it says **fluency is not evidence of mastery**. A well-built lecture moves along a clean line; each step is easy to follow, and that ease gets read as "I have learned this." Second, it says **struggle is not a fault signal**. In the active condition students were confused, wrong, and blocked by problems — a bad experience that they interpreted as "this is not working," when it was the moment learning was actually happening.
 
-> **Supplement (not the video's wording):** cognitive psychology usually explains this with processing fluency — the more effortlessly information is handled, the more easily we mistake that ease for knowledge. Familiarity and retrievability are different things: the first comes from repeated exposure, the second from successful recall.
+> **Note**: cognitive psychology usually explains this with processing fluency — the more effortlessly information is handled, the more easily we mistake that ease for knowledge. Familiarity and retrievability are different things: the first comes from repeated exposure, the second from successful recall.
 
 So the Sunday-night feeling of growth may be the least reliable instrument you own.
 
@@ -119,7 +119,7 @@ But the risk for a self-learner does not depend on the effect size: **without a 
 
 The second example is the famous learning pyramid: we remember 10% of what we read, 20% of what we hear, 90% of what we teach. It appears in countless classrooms and slide decks, yet when researchers tried to trace the percentages back to an actual study, they could not find one. The video's comment is restrained: if that chart fooled you, you are in very large company — and that is precisely why a self-learner needs an external check. **On your own, you cannot reliably tell "I have seen this somewhere" from "this is true."**
 
-> **Supplement (not the video's wording):** the trace-back of the pyramid is usually credited to Letrud's 2012 rebuttal of the NTL Institute version, which the video's reference list cites.
+> **Note**: the trace-back of the pyramid is usually credited to Letrud's 2012 rebuttal of the NTL Institute version, which the video's reference list cites.
 
 ### Trap two: everywhere means nowhere
 
@@ -138,6 +138,8 @@ So how do you become dangerously self-educated instead of merely well entertaine
 ![Five numbered steps stacked top to bottom: start with a question, rebuild from memory, find someone who checks you, teach it in public, give it a time and a place, each with an annotation on the right naming the failure it blocks](/images/active-self-education/11-active-self-education-five-moves-en.svg)
 
 *Figure: each move blocks a specific failure — no landing place, mere familiarity, no correction, no explanation, no slot in the day. The order is flexible; the omissions are not.*
+
+> **Core framework**: the five moves each repair one failure — start with a question (a landing place for new facts), rebuild from memory (retrieval instead of rereading), find someone who checks you (catching errors before they harden), teach it in public (gaps have nowhere to hide), give it a time and a place (intention becomes a slot). The order is flexible; whichever link is missing is the one that fails.
 
 ### Move one: start with a question, not a course
 
@@ -232,23 +234,30 @@ The video closes with Plutarch's essay on listening to lectures: the mind does n
 
 ## Quiz
 
-1. **Why is a lecture that "flows well" not evidence of learning?**
-   Reference answer: in the Harvard physics comparison, students' ratings and their test scores pointed in opposite directions — they preferred the polished lecture, the test favoured active learning. Smoothness comes from processing fluency, while retrievable, transferable knowledge is built through struggle and recall; the two can diverge.
+**1. Why is a lecture that "flows well" not evidence of learning?**
 
-2. **What does the baseball study actually show, and what does it not show?**
-   Reference answer: it shows that prior knowledge of a domain can outweigh general reading skill — weaker readers who knew baseball outperformed stronger readers who did not, on that passage. It does not show that reading instruction is useless, nor that background knowledge is sufficient in every domain; the finding is specific to that text and those middle schoolers.
+> **Reference answer**: In the Harvard physics comparison, students' ratings and their test scores pointed in opposite directions — they preferred the polished lecture, the test favoured active learning. Smoothness comes from processing fluency, while retrievable, transferable knowledge is built through struggle and recall; the two can diverge.
 
-3. **How does the overjustification effect explain "I stopped learning after graduation," and how strong is that explanation?**
-   Reference answer: children promised a reward for drawing later drew less in free play, showing that an external reward can displace an internal reason. The analogy to adults is that years of grades and rankings make learning depend on being checked, so it stops when the checking stops. But the original study measured preschool drawing, not adult motivation — the adult claim is the author's extension.
+**2. What does the baseball study actually show, and what does it not show?**
 
-4. **What caveat does the video attach to the Dunning–Kruger effect, and why does the caveat not remove the practical lesson?**
-   Reference answer: it notes that researchers still debate how much of the effect is real versus a statistical artefact such as regression to the mean or measurement error. The practical lesson — that uncorrected mistakes harden into confidence — does not depend on the effect size, because it is a claim about missing feedback rather than a statistical claim that low performers always overrate themselves.
+> **Reference answer**: It shows that prior knowledge of a domain can outweigh general reading skill — weaker readers who knew baseball outperformed stronger readers who did not, on that passage. It does not show that reading instruction is useless, nor that background knowledge is sufficient in every domain; the finding is specific to that text and those middle schoolers.
 
-5. **Which failure does each of the five moves address? If you could keep only three, which would they be, and why?**
-   Reference answer: 1 gives new facts a landing place (against fragments); 2 replaces rereading with generation (against mistaking familiarity for mastery); 3 brings in an outside judgement (against hardened errors); 4 exposes gaps through explanation and invites correction; 5 turns intention into a slot (against plans that stay on paper). Keeping three usually means 2, 3 and 5 — they address forgetting, error and non-execution, each of which zeroes the rest; 1 and 4 are partly realised inside 2 and 3.
+**3. How does the overjustification effect explain "I stopped learning after graduation," and how strong is that explanation?**
 
-6. **Why do implementation intentions work better than "I should learn more"?**
-   Reference answer: an if-then plan binds the action to a concrete cue in the environment (after dinner, kitchen table), so the decision is made before the cue arrives and there is no on-the-spot renegotiation about whether to start. The meta-analysis across nearly a hundred studies found plan-makers more likely to reach their goals.
+> **Reference answer**: Children promised a reward for drawing later drew less in free play, showing that an external reward can displace an internal reason. The analogy to adults is that years of grades and rankings make learning depend on being checked, so it stops when the checking stops. But the original study measured preschool drawing, not adult motivation — the adult claim is the author's extension.
 
-7. **In "120 hours a year is enough to become capable," which part is arithmetic and which part is unsupported?**
-   Reference answer: 20 minutes × 365 days ≈ 121.7 hours is arithmetic. Whether that amount produces a given level in a given skill depends on the skill, the quality of practice and whether feedback exists; the video offers no evidence for the level, and it should not be read as a promise.
+**4. What caveat does the video attach to the Dunning–Kruger effect, and why does the caveat not remove the practical lesson?**
+
+> **Reference answer**: It notes that researchers still debate how much of the effect is real versus a statistical artefact such as regression to the mean or measurement error. The practical lesson — that uncorrected mistakes harden into confidence — does not depend on the effect size, because it is a claim about missing feedback rather than a statistical claim that low performers always overrate themselves.
+
+**5. Which failure does each of the five moves address? If you could keep only three, which would they be, and why?**
+
+> **Reference answer**: 1 gives new facts a landing place (against fragments); 2 replaces rereading with generation (against mistaking familiarity for mastery); 3 brings in an outside judgement (against hardened errors); 4 exposes gaps through explanation and invites correction; 5 turns intention into a slot (against plans that stay on paper). Keeping three usually means 2, 3 and 5 — they address forgetting, error and non-execution, each of which zeroes the rest; 1 and 4 are partly realised inside 2 and 3.
+
+**6. Why do implementation intentions work better than "I should learn more"?**
+
+> **Reference answer**: An if-then plan binds the action to a concrete cue in the environment (after dinner, kitchen table), so the decision is made before the cue arrives and there is no on-the-spot renegotiation about whether to start. The meta-analysis across nearly a hundred studies found plan-makers more likely to reach their goals.
+
+**7. In "120 hours a year is enough to become capable," which part is arithmetic and which part is unsupported?**
+
+> **Reference answer**: 20 minutes × 365 days ≈ 121.7 hours is arithmetic. Whether that amount produces a given level in a given skill depends on the skill, the quality of practice and whether feedback exists; the video offers no evidence for the level, and it should not be read as a promise.

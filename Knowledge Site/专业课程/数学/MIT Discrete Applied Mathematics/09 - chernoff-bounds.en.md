@@ -2,7 +2,7 @@
 slug: 09-chernoff-bounds
 title: "Chernoff bounds via exponential moments"
 summary: "An exponential change of variable turns a deviation event into one about a non-negative variable; Markov plus mutual independence factorises the moment-generating function into a product. The result is an exponentially small upper tail, lower tail and combined bound for sums of independent Bernoullis."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [probability, chernoff-bound, concentration, independence]
@@ -37,7 +37,6 @@ The trouble is information: Chebyshev uses only the variance. This lecture uses 
 | 23:37 | Lemma 2: an upper bound for Bernoulli MGFs |
 | 28:34 | Choosing $a$ and $b$, assembling the pieces |
 | 33:43 | Lemma 3: the final algebraic estimate |
-| 37:53 | How the proof is organised, and why that matters pedagogically |
 | 47:13 | Limits of the bound: mutual independence, 2008 and CMOs |
 
 ## The three forms
@@ -123,7 +122,7 @@ $$
 M_X(b)=\sum_{i\ge0}\frac{b^i}{i!}\mathbb E[X^i].
 $$
 
-So the coefficients in $b$ record the moments: the linear coefficient is $\mathbb E[X]$, the quadratic coefficient is $\mathbb E[X^2]/2!$, and so on. Differentiating at zero recovers them:
+So the coefficients in $b$ record the moments: the linear coefficient is $\mathbb E[X]$, the quadratic coefficient is $\dfrac{\mathbb E[X^2]}{2!}$, and so on. Differentiating at zero recovers them:
 
 $$
 M_X'(0)=\mathbb E[X],\qquad M_X''(0)=\mathbb E[X^2].
@@ -139,17 +138,17 @@ $$
 M_X(b)=\prod_{i=1}^{n}M_{X_i}(b).
 $$
 
-**Proof.** By definition,
-
-$$
-M_X(b)=\mathbb E\Big[e^{b\sum_iX_i}\Big]=\mathbb E\Big[\prod_{i=1}^{n}e^{bX_i}\Big].
-$$
-
-Functions of independent variables remain independent, so the expectation of the product is the product of the expectations:
-
-$$
-\mathbb E\Big[\prod_{i=1}^{n}e^{bX_i}\Big]=\prod_{i=1}^{n}\mathbb E\big[e^{bX_i}\big]=\prod_{i=1}^{n}M_{X_i}(b). \qquad\square
-$$
+> **Proof**: By definition,
+>
+> $$
+> M_X(b)=\mathbb E\Big[e^{b\sum_iX_i}\Big]=\mathbb E\Big[\prod_{i=1}^{n}e^{bX_i}\Big].
+> $$
+>
+> Functions of independent variables remain independent, so the expectation of the product is the product of the expectations:
+>
+> $$
+> \mathbb E\Big[\prod_{i=1}^{n}e^{bX_i}\Big]=\prod_{i=1}^{n}\mathbb E\big[e^{bX_i}\big]=\prod_{i=1}^{n}M_{X_i}(b). \qquad\square
+> $$
 
 **Mutual independence is essential; pairwise independence is not enough.** Splitting the expectation of a product of $n$ factors requires joint independence of the whole family; pairwise independence only lets you split two factors at a time.
 
@@ -161,20 +160,20 @@ $$
 M_{X_i}(b)=1+p_i(e^b-1)\le e^{\,p_i(e^b-1)} .
 $$
 
-**Proof.** Compute the expectation over the two values:
-
-$$
-M_{X_i}(b)=p_i\,e^{b}+(1-p_i)\cdot e^{0}
-=1+p_i(e^b-1).
-$$
-
-Then use the inequality
-
-$$
-1+y\le e^{y},
-$$
-
-valid for every real $y$, with $y=p_i(e^b-1)$, giving $1+p_i(e^b-1)\le e^{p_i(e^b-1)}$. $\square$
+> **Proof**: Compute the expectation over the two values:
+>
+> $$
+> M_{X_i}(b)=p_i\,e^{b}+(1-p_i)\cdot e^{0}
+> =1+p_i(e^b-1).
+> $$
+>
+> Then use the inequality
+>
+> $$
+> 1+y\le e^{y},
+> $$
+>
+> valid for every real $y$, with $y=p_i(e^b-1)$, giving $1+p_i(e^b-1)\le e^{p_i(e^b-1)}$. $\square$
 
 Geometrically, the line $1+y$ lies below the exponential curve and touches it at $y=0$. The step converts "one plus something" into a pure exponential so that, on multiplying, the exponents add and $\sum_ip_i=\mu$ emerges.
 
@@ -271,7 +270,7 @@ The details are in the course notes; the structure matches the upper tail, with 
 
 ## Application: from polynomial to logarithmic repetition
 
-Return to the randomized algorithm. Each run is correct with probability $\dfrac{2}{3}$, so $p_i=\dfrac{2}{3}$ and $\mu=\dfrac{2n}{3}$. Failure means the average drops below $\dfrac{1}{2}$, a deviation of $\dfrac{1}{6}=\frac14\mu$; thus $\delta=\dfrac{1}{4}$. The combined bound gives
+Return to the randomized algorithm. Each run is correct with probability $\dfrac{2}{3}$, so $p_i=\dfrac{2}{3}$ and $\mu=\dfrac{2n}{3}$. Failure means the average drops below $\dfrac{1}{2}$, a deviation of $\dfrac{1}{6}=\dfrac14\mu$; thus $\delta=\dfrac{1}{4}$. The combined bound gives
 
 $$
 \mathbb P(\text{failure})\le2e^{-\frac{\mu\delta^2}{3}}
@@ -311,49 +310,53 @@ The flaw: **defaults are not independent.** In a downturn borrowers lose income 
 
 The lesson is not that the bound is wrong, but that **knowing when a tool fails is as important as knowing how to use it.**
 
+> **Key takeaway**: Chernoff bounds apply Markov to $e^{bX}$ and optimise $b$, driving the tail probability down exponentially; three lemmas handle the product of moment-generating functions for independent sums, the Bernoulli MGF bound, and the final algebraic estimate.
+
+> **Pitfall**: Factoring a moment-generating function into a product needs mutual independence, not pairwise independence; when applying the three forms, check $\mu>0$ and the range of the random variable, or the exponential shift and constants must be adjusted.
+
 ## What this lecture establishes
 
-- Upper tail: $\mathbb P(X\ge(1+\delta)\mu)\le\left(\frac{e^\delta}{(1+\delta)^{1+\delta}}\right)^\mu$.
-- Lower tail: $\mathbb P(X\le(1-\delta)\mu)\le\left(\frac{e^{-\delta}}{(1-\delta)^{1-\delta}}\right)^\mu$ for $0<\delta<1$.
+- Upper tail: $\mathbb P(X\ge(1+\delta)\mu)\le\left(\dfrac{e^\delta}{(1+\delta)^{1+\delta}}\right)^\mu$.
+- Lower tail: $\mathbb P(X\le(1-\delta)\mu)\le\left(\dfrac{e^{-\delta}}{(1-\delta)^{1-\delta}}\right)^\mu$ for $0<\delta<1$.
 - Combined: $\mathbb P(|X-\mu|\ge\delta\mu)\le2e^{-\frac{\mu\delta^2}{3}}$.
-- The proof has three parts: event equivalence $\{X\ge a\}=\{e^{bX}\ge e^{ba}\}$; Markov giving $\mathbb E[e^{bX}]/e^{ba}$; mutual independence factorising the MGF.
-- Key inequalities: $1+y\le e^y$ and $\ln(1+x)\ge\frac{2x}{2+x}$.
+- The proof has three parts: event equivalence $\{X\ge a\}=\{e^{bX}\ge e^{ba}\}$; Markov giving $\dfrac{\mathbb E[e^{bX}]}{e^{ba}}$; mutual independence factorising the MGF.
+- Key inequalities: $1+y\le e^y$ and $\ln(1+x)\ge\dfrac{2x}{2+x}$.
 - Consequence: repetitions drop from $O(\dfrac{1}{\varepsilon})$ to $O(\log(\dfrac{1}{\varepsilon}))$.
 - The hypothesis is mutual independence; where it fails (correlated defaults in 2008), the bound says nothing.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Why is $\{X\ge a\}=\{e^{bX}\ge e^{ba}\}$? Where is $b>0$ used?**
 
-Reference answer: For $b>0$ the map $t\mapsto e^{bt}$ is strictly increasing, so $X\ge a$ holds exactly when $e^{bX}\ge e^{ba}$; the events coincide. If $b<0$ the exponential is decreasing and $X\ge a$ would be equivalent to $e^{bX}\le e^{ba}$, reversing the inequality; if $b=0$ both sides are constantly $1$ and the event degenerates. Keeping the direction of the inequality is precisely what $b>0$ buys.
+> **Reference answer**: For $b>0$ the map $t\mapsto e^{bt}$ is strictly increasing, so $X\ge a$ holds exactly when $e^{bX}\ge e^{ba}$; the events coincide. If $b<0$ the exponential is decreasing and $X\ge a$ would be equivalent to $e^{bX}\le e^{ba}$, reversing the inequality; if $b=0$ both sides are constantly $1$ and the event degenerates. Keeping the direction of the inequality is precisely what $b>0$ buys.
 
 **2. Prove Lemma 1: for mutually independent variables, $M_X(b)=\prod_iM_{X_i}(b)$. Why is pairwise independence insufficient?**
 
-Reference answer:
-$M_X(b)=\mathbb E[e^{b\sum_iX_i}]=\mathbb E[\prod_ie^{bX_i}]$. Mutual independence makes $e^{bX_1},\dots,e^{bX_n}$ mutually independent, so the expectation of the product equals the product of the expectations, giving $\prod_i\mathbb E[e^{bX_i}]$. Splitting the expectation of a product of $n$ factors requires joint independence of the whole family; pairwise independence only splits two factors at a time and cannot handle products of three or more.
+> **Reference answer**: 
+> $M_X(b)=\mathbb E[e^{b\sum_iX_i}]=\mathbb E[\prod_ie^{bX_i}]$. Mutual independence makes $e^{bX_1},\dots,e^{bX_n}$ mutually independent, so the expectation of the product equals the product of the expectations, giving $\prod_i\mathbb E[e^{bX_i}]$. Splitting the expectation of a product of $n$ factors requires joint independence of the whole family; pairwise independence only splits two factors at a time and cannot handle products of three or more.
 
 **3. Prove Lemma 2 and explain the role of $1+y\le e^y$.**
 
-Reference answer: $M_{X_i}(b)=p_ie^b+(1-p_i)=1+p_i(e^b-1)$. With $y=p_i(e^b-1)$, the inequality gives $M_{X_i}(b)\le e^{p_i(e^b-1)}$. Its role is to turn "one plus a positive quantity" into a pure exponential, so that when the factors multiply the exponents add and $\sum_ip_i=\mu$ appears. Stopping at $1+p_i(e^b-1)$ would still be valid but would not collapse the product into a function of $\mu$.
+> **Reference answer**: $M_{X_i}(b)=p_ie^b+(1-p_i)=1+p_i(e^b-1)$. With $y=p_i(e^b-1)$, the inequality gives $M_{X_i}(b)\le e^{p_i(e^b-1)}$. Its role is to turn "one plus a positive quantity" into a pure exponential, so that when the factors multiply the exponents add and $\sum_ip_i=\mu$ appears. Stopping at $1+p_i(e^b-1)$ would still be valid but would not collapse the product into a function of $\mu$.
 
 **4. With $a=(1+\delta)\mu$ and $b=\ln(1+\delta)$, derive the upper-tail expression.**
 
-Reference answer: Starting from $\mathbb P(X\ge a)\le \dfrac{e^{\mu(e^b-1)}}{e^{ba}}$, use $b=\ln(1+\delta)$, so $e^b=1+\delta$ and $e^b-1=\delta$; the numerator is $e^{\delta\mu}$. The denominator is $e^{ba}=e^{b(1+\delta)\mu}=(e^b)^{(1+\delta)\mu}=(1+\delta)^{(1+\delta)\mu}$. Hence
-$\mathbb P(X\ge(1+\delta)\mu)\le\left[\frac{e^\delta}{(1+\delta)^{1+\delta}}\right]^\mu$.
+> **Reference answer**: Starting from $\mathbb P(X\ge a)\le \dfrac{e^{\mu(e^b-1)}}{e^{ba}}$, use $b=\ln(1+\delta)$, so $e^b=1+\delta$ and $e^b-1=\delta$; the numerator is $e^{\delta\mu}$. The denominator is $e^{ba}=e^{b(1+\delta)\mu}=(e^b)^{(1+\delta)\mu}=(1+\delta)^{(1+\delta)\mu}$. Hence
+> $\mathbb P(X\ge(1+\delta)\mu)\le\left[\dfrac{e^\delta}{(1+\delta)^{1+\delta}}\right]^\mu$.
 
-**5. Complete Lemma 3 using $\ln(1+x)\ge\frac{2x}{2+x}$, showing each algebraic step.**
+**5. Complete Lemma 3 using $\ln(1+x)\ge\dfrac{2x}{2+x}$, showing each algebraic step.**
 
-Reference answer: Taking logarithms, $\ln L=\mu[\delta-(1+\delta)\ln(1+\delta)]$. Bounding $\ln(1+\delta)\ge\frac{2\delta}{2+\delta}$,
-$\delta-(1+\delta)\ln(1+\delta)\le\delta-(1+\delta)\frac{2\delta}{2+\delta}=\delta\cdot\frac{2+\delta-2-2\delta}{2+\delta}=-\frac{\delta^2}{2+\delta}$.
-So $\ln L\le-\frac{\mu\delta^2}{2+\delta}$, and since $2+\delta\le3$ for $0<\delta\le1$, $\ln L\le-\frac{\mu\delta^2}{3}$; exponentiating gives $L\le e^{-\frac{\mu\delta^2}{3}}$.
+> **Reference answer**: Taking logarithms, $\ln L=\mu[\delta-(1+\delta)\ln(1+\delta)]$. Bounding $\ln(1+\delta)\ge\dfrac{2\delta}{2+\delta}$,
+> $\delta-(1+\delta)\ln(1+\delta)\le\delta-(1+\delta)\dfrac{2\delta}{2+\delta}=\delta\cdot\dfrac{2+\delta-2-2\delta}{2+\delta}=-\dfrac{\delta^2}{2+\delta}$.
+> So $\ln L\le-\dfrac{\mu\delta^2}{2+\delta}$, and since $2+\delta\le3$ for $0<\delta\le1$, $\ln L\le-\dfrac{\mu\delta^2}{3}$; exponentiating gives $L\le e^{-\frac{\mu\delta^2}{3}}$.
 
 **6. In what sense is Chernoff stronger than Chebyshev, and what hypothesis does that strength require?**
 
-Reference answer: Chebyshev gives polynomial decay $O(\dfrac{1}{n})$; Chernoff gives exponential decay $e^{-cn}$. Driving the failure probability to $10^{-10}$ costs about $10^{11}$ repetitions under Chebyshev but only about $10^3$ under Chernoff. The strength comes from using all moments (via the MGF) and from mutual independence, which factorises the MGF. The price is a stronger hypothesis: mutual independence is required, not merely pairwise, and the Bernoulli structure is used to compute each MGF.
+> **Reference answer**: Chebyshev gives polynomial decay $O(\dfrac{1}{n})$; Chernoff gives exponential decay $e^{-cn}$. Driving the failure probability to $10^{-10}$ costs about $10^{11}$ repetitions under Chebyshev but only about $10^3$ under Chernoff. The strength comes from using all moments (via the MGF) and from mutual independence, which factorises the MGF. The price is a stronger hypothesis: mutual independence is required, not merely pairwise, and the Bernoulli structure is used to compute each MGF.
 
 **7. Why was the 2008 CMO rating a misuse of the Chernoff bound?**
 
-Reference answer: Rating agencies treated mortgage defaults as independent, so the probability that a large fraction defaults at once was exponentially small by the upper-tail bound, making the top tranche look extremely safe. But defaults are not independent: in an economic downturn borrowers fail together, so defaults are strongly positively correlated. With mutual independence violated, the exponentially small conclusion evaporates, and assets rated as safe defaulted en masse during the crisis.
+> **Reference answer**: Rating agencies treated mortgage defaults as independent, so the probability that a large fraction defaults at once was exponentially small by the upper-tail bound, making the top tranche look extremely safe. But defaults are not independent: in an economic downturn borrowers fail together, so defaults are strongly positively correlated. With mutual independence violated, the exponentially small conclusion evaporates, and assets rated as safe defaulted en masse during the crisis.
 
 ## Relation to neighbouring lectures
 

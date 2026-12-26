@@ -2,7 +2,7 @@
 slug: "19-revenue-equivalence"
 title: "Revenue Equivalence: Why Changing the Rules Leaves the Auctioneer's Take Alone"
 summary: "The coincidence from the previous lecture becomes a theorem: in equilibria satisfying the theorem’s hypotheses in the risk-neutral independent private values model, a bidder's expected payment depends only on two things — what the lowest type pays, and how the win probability varies with valuation. The formula is then used backwards to solve the all-pay auction and the first price."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -46,20 +46,12 @@ Ball closes by using the formula backwards to solve two equilibria (the all-pay 
 | --- | --- |
 | 0:00 | Revenue equivalence: a coincidence not yet explained |
 | 2:27 | First-price expected payment is bid times win probability |
-| 4:24 | The second price needs win probability times the conditional payment |
-| 6:20 | Conditional uniformity: given a win, the opponent's expected value is $\dfrac{v_i}{2}$ |
-| 7:37 | Generalising to $n$ bidders and an arbitrary distribution |
-| 8:51 | Notation: the distribution $G$ and density $g$ of the highest opponent value |
 | 10:56 | The second price's expected payment as an integral |
-| 15:35 | The conditional density $\dfrac{g(x)}{G(v_i)}$ and its normalisation |
 | 17:02 | The first price produces the same integral |
 | 23:36 | What an auction is: bid sets, allocation rule, transfer rule |
-| 26:38 | Allocation as a subprobability: the auctioneer may keep the object |
-| 29:02 | Running the first price through $q(3,4)$ and $t(3,4)$ |
 | 36:39 | Defining $\hat Q$ and $\hat T$ under equilibrium play |
 | 43:08 | The key observation: pretending to be type $v'$ cannot help |
 | 54:40 | The first-order condition $v\hat Q'(v)=\hat T'(v)$ |
-| 1:02:06 | Two conditions: the lowest type pays zero, the object goes to the highest value |
 | 1:08:30 | Application: the all-pay equilibrium bid is $\dfrac{v^2}{2}$ |
 | 1:18:28 | Caveat: the comparison is between equilibria, not formats |
 
@@ -181,7 +173,7 @@ Ball's reading: if the bidding were the same in both formats, revenue would diff
 
 Check on the uniform two-bidder case: $g(x)=1$, $\underline v=0$, so the integral is $\int_0^{v_i}x\,dx=\dfrac{v_i^2}{2}$, matching the hand calculation. The check is not decoration; a general formula that fails its own special case contains an error.
 
-One distinction matters here: **equal expectations do not mean equal risk**. In the second price the winner's payment is random — it could be $0.01$ or $0.99$. In the first price it is always $\dfrac{v_i}{2}$, perfectly certain. For risk-neutral bidders the two payments are equivalent; for risk-averse bidders they are not. Ball assumes risk neutrality throughout, and that assumption later becomes a hidden hypothesis of revenue equivalence. The auctioneer, likewise, is assumed to care only about expected revenue, not its variance.
+> **Key takeaway**: One distinction matters here: **equal expectations do not mean equal risk**. In the second price the winner's payment is random — it could be $0.01$ or $0.99$. In the first price it is always $\dfrac{v_i}{2}$, perfectly certain. For risk-neutral bidders the two payments are equivalent; for risk-averse bidders they are not. Ball assumes risk neutrality throughout, and that assumption later becomes a hidden hypothesis of revenue equivalence. The auctioneer, likewise, is assumed to care only about expected revenue, not its variance.
 
 ## What counts as an auction
 
@@ -267,7 +259,7 @@ One more detail: $\hat Q$ contains a probability of a probability. The inner $q_
 
 The definition of equilibrium says a great deal, but the proof uses a single implication:
 
-> If my true valuation is $v_1$, then bidding $\hat b_1(v_1)$ is weakly better than any other bid — including the equilibrium bid of some other type, $\hat b_1(v_1')$.
+> **Key takeaway**: If my true valuation is $v_1$, then bidding $\hat b_1(v_1)$ is weakly better than any other bid — including the equilibrium bid of some other type, $\hat b_1(v_1')$.
 
 Ball stresses that this is a **one-way** implication. We know the equilibrium bid beats everything, hence it beats this particular family. The converse fails: bid functions need not be onto, many bids are never used in equilibrium, and we do not need to compare them.
 
@@ -277,59 +269,59 @@ Why this family of deviations in particular? Because it is the only family that 
 
 ### Writing the observation as an inequality
 
-Bidding the equilibrium amount yields expected utility
+> **Derivation** Bidding the equilibrium amount yields expected utility
+>
+> $$
+> v_1\,\hat Q_1(v_1)-\hat T_1(v_1),
+> $$
+>
+> that is, "receive $v_1$ when you win, weighted by the win probability, minus the expected payment". Risk neutrality is doing the work here: only the expectation matters.
+>
+> Pretending to be type $v_1'$ and bidding $\hat b_1(v_1')$ yields
+>
+> $$
+> v_1\,\hat Q_1(v_1')-\hat T_1(v_1').
+> $$
+>
+> Note the first factor is still $v_1$: my true valuation has not changed, only my bid. And $\hat Q_1(v_1')$ is by definition the win probability when bidding $\hat b_1(v_1')$, so it substitutes directly.
+>
+> Equilibrium requires the first to be no smaller:
+>
+> $$
+> v_1\,\hat Q_1(v_1)-\hat T_1(v_1)\ \ge\ v_1\,\hat Q_1(v_1')-\hat T_1(v_1')\qquad\text{for all }v_1,v_1'.
+> $$
+>
+> ### The first-order condition
+>
+> Fix $v_1$ and read the right side as a function of $v_1'$. The inequality says that function attains its maximum at $v_1'=v_1$. Hence
+>
+> $$
+> v_1\in\arg\max_{z}\big[v_1\hat Q_1(z)-\hat T_1(z)\big],
+> $$
+>
+> and the first-order condition (differentiate in $z$, evaluate at $z=v_1$) gives
+>
+> $$
+> v_1\,\hat Q_1'(v_1)-\hat T_1'(v_1)=0
+> \quad\Longrightarrow\quad
+> \hat T_1'(v_1)=v_1\,\hat Q_1'(v_1).
+> $$
+>
+> Ball flags a notational trap: $\hat Q_1'$ is a derivative, whereas the prime in $v_1'$ is just part of a name. Renaming $v_1'$ as $z$ changes nothing.
+>
+> ### Integrating
+>
+> Rename $v_1$ as $x$ and integrate both sides from $\underline v$ to $v_1$:
+>
+> $$
+> \hat T_1(v_1)-\hat T_1(\underline v)=\int_{\underline v}^{v_1}x\,\hat Q_1'(x)\,dx .
+> $$
 
-$$
-v_1\,\hat Q_1(v_1)-\hat T_1(v_1),
-$$
-
-that is, "receive $v_1$ when you win, weighted by the win probability, minus the expected payment". Risk neutrality is doing the work here: only the expectation matters.
-
-Pretending to be type $v_1'$ and bidding $\hat b_1(v_1')$ yields
-
-$$
-v_1\,\hat Q_1(v_1')-\hat T_1(v_1').
-$$
-
-Note the first factor is still $v_1$: my true valuation has not changed, only my bid. And $\hat Q_1(v_1')$ is by definition the win probability when bidding $\hat b_1(v_1')$, so it substitutes directly.
-
-Equilibrium requires the first to be no smaller:
-
-$$
-v_1\,\hat Q_1(v_1)-\hat T_1(v_1)\ \ge\ v_1\,\hat Q_1(v_1')-\hat T_1(v_1')\qquad\text{for all }v_1,v_1'.
-$$
-
-### The first-order condition
-
-Fix $v_1$ and read the right side as a function of $v_1'$. The inequality says that function attains its maximum at $v_1'=v_1$. Hence
-
-$$
-v_1\in\arg\max_{z}\big[v_1\hat Q_1(z)-\hat T_1(z)\big],
-$$
-
-and the first-order condition (differentiate in $z$, evaluate at $z=v_1$) gives
-
-$$
-v_1\,\hat Q_1'(v_1)-\hat T_1'(v_1)=0
-\quad\Longrightarrow\quad
-\hat T_1'(v_1)=v_1\,\hat Q_1'(v_1).
-$$
-
-Ball flags a notational trap: $\hat Q_1'$ is a derivative, whereas the prime in $v_1'$ is just part of a name. Renaming $v_1'$ as $z$ changes nothing.
-
-### Integrating
-
-Rename $v_1$ as $x$ and integrate both sides from $\underline v$ to $v_1$:
-
-$$
-\hat T_1(v_1)-\hat T_1(\underline v)=\int_{\underline v}^{v_1}x\,\hat Q_1'(x)\,dx .
-$$
-
-Hence the **revenue formula**:
-
-$$
-\hat T_1(v_1)=\hat T_1(\underline v)+\int_{\underline v}^{v_1}x\,\hat Q_1'(x)\,dx .
-$$
+> **Theorem (Revenue equivalence formula)** > **Theorem (Revenue equivalence formula)** In equilibrium, the expected payment of each type satisfies
+>
+> $$
+> \hat T_1(v_1)=\hat T_1(\underline v)+\int_{\underline v}^{v_1}x\,\hat Q_1'(x)\,dx .
+> $$
 
 That expression carries more information than it appears to. Only two terms sit on the right:
 
@@ -452,7 +444,7 @@ People say "the first-price and second-price auctions raise the same revenue". S
 
 Not "one format" with "another format".
 
-The difference matters because the two conditions — the lowest type pays nothing, and the object goes to the highest valuation — are **properties of an equilibrium, not of a format**. If everyone switched to a different bidding strategy, either condition could fail, and both terms in the formula would move. So different equilibria of the same format can raise wildly different revenue.
+> **Pitfall**: The difference matters because the two conditions — the lowest type pays nothing, and the object goes to the highest valuation — are **properties of an equilibrium, not of a format**. If everyone switched to a different bidding strategy, either condition could fail, and both terms in the formula would move. So different equilibria of the same format can raise wildly different revenue.
 
 This is also why the theorem cannot be read as "auction design does not matter". What it says is: under these conditions, many apparently very different designs converge to the same revenue; once the conditions break, design matters again. The next lecture supplies concrete cases where they break — common values, discrete valuations — and shows what happens then.
 
@@ -469,24 +461,24 @@ This is also why the theorem cannot be read as "auction design does not matter".
 
 **1. Why can't the second price's expected payment be written as "what I pay times win probability"?**
 
-Because in a second-price auction "what I pay" is not a constant when I win: it equals the highest opponent bid and varies with their valuation. In the first price a win always costs $\beta(v_i)$, so the multiplication is immediate; in the second price one needs "win probability times the expected payment conditional on winning", with the conditional expectation computed separately. Different forms, same answer.
+> **Reference answer**: Because in a second-price auction "what I pay" is not a constant when I win: it equals the highest opponent bid and varies with their valuation. In the first price a win always costs $\beta(v_i)$, so the multiplication is immediate; in the second price one needs "win probability times the expected payment conditional on winning", with the conditional expectation computed separately. Different forms, same answer.
 
 **2. Why must the denominator in the conditional density $\dfrac{g(x)}{G(v)}$ be $G(v)$?**
 
-Because a conditional distribution must integrate to one over the conditioning region. Since $\int_{\underline v}^{v}g(x)\,dx=G(v)$, dividing by $G(v)$ normalises it. It is not an arbitrary constant but the necessary factor for redistributing the mass onto $[\underline v,v]$.
+> **Reference answer**: Because a conditional distribution must integrate to one over the conditioning region. Since $\int_{\underline v}^{v}g(x)\,dx=G(v)$, dividing by $G(v)$ normalises it. It is not an arbitrary constant but the necessary factor for redistributing the mass onto $[\underline v,v]$.
 
 **3. Why do the bid sets $B_1,\dots,B_n$ never appear in the revenue formula?**
 
-Because their influence flows entirely through the equilibrium bid functions $\hat b_i$, and those are in turn absorbed into $\hat Q$ and $\hat T$. The formula says: given the win-probability curve and the lowest type's payment, expected payments are pinned down — how the rules and bids produced those curves is irrelevant to it.
+> **Reference answer**: Because their influence flows entirely through the equilibrium bid functions $\hat b_i$, and those are in turn absorbed into $\hat Q$ and $\hat T$. The formula says: given the win-probability curve and the lowest type's payment, expected payments are pinned down — how the rules and bids produced those curves is irrelevant to it.
 
 **4. Why compare only the deviation "bid as another type would", rather than every possible bid?**
 
-Because only that family can be written directly with $\hat Q$ and $\hat T$: the win probability from bidding $\hat b_1(v_1')$ is, by definition, $\hat Q_1(v_1')$. Comparing all bids would yield more information, but none of it is needed; using a subset is a deliberate trade of information for tractability.
+> **Reference answer**: Because only that family can be written directly with $\hat Q$ and $\hat T$: the win probability from bidding $\hat b_1(v_1')$ is, by definition, $\hat Q_1(v_1')$. Comparing all bids would yield more information, but none of it is needed; using a subset is a deliberate trade of information for tractability.
 
 **5. In the all-pay example, why is $\hat T(v)=\beta(v)$ rather than $\beta(v)\cdot G(v)$?**
 
-Because in an all-pay auction you pay your bid whether you win or lose, so payment does not depend on the outcome and the expected payment is the bid itself, with no win probability multiplying it. That is exactly why the format yields the simplest relation and the equilibrium falls out in one step.
+> **Reference answer**: Because in an all-pay auction you pay your bid whether you win or lose, so payment does not depend on the outcome and the expected payment is the bid itself, with no win probability multiplying it. That is exactly why the format yields the simplest relation and the equilibrium falls out in one step.
 
 **6. What is imprecise about "the first-price and second-price auctions raise the same revenue"?**
 
-It treats formats as the objects of comparison. The accurate statement is "some equilibrium of the first price and some equilibrium of the second price raise the same revenue". The two conditions — lowest type pays nothing, object to the highest valuation — are properties of an equilibrium; change the equilibrium and they may fail, changing revenue. One format can host equilibria with very different revenues.
+> **Reference answer**: It treats formats as the objects of comparison. The accurate statement is "some equilibrium of the first price and some equilibrium of the second price raise the same revenue". The two conditions — lowest type pays nothing, object to the highest valuation — are properties of an equilibrium; change the equilibrium and they may fail, changing revenue. One format can host equilibria with very different revenues.

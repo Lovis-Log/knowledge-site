@@ -2,7 +2,7 @@
 slug: 07-subsequences-and-series
 title: "Bolzano–Weierstrass, Cauchy Sequences and the Beginnings of Series"
 summary: "We pay the debt left by the Cauchy convergence theorem: a bisection argument builds nested intervals and squeezes a convergent subsequence out of any bounded sequence. Then series are defined as partial sums; the geometric series is summed exactly, the harmonic series is shown to diverge, and absolute convergence is proved stronger than convergence."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [real-analysis, bolzano-weierstrass, series, convergence]
@@ -38,7 +38,6 @@ Bolzano–Weierstrass itself was never proved. It cannot be proved from the Cauc
 | 54:07 | Terms must tend to zero; non-negative terms make partial sums monotone |
 | 58:30 | Absolute convergence; it implies convergence |
 | 1:07:08 | Example: $\sum \dfrac{1}{n^2}$ converges |
-| 1:17:05 | A survey of tests; the comparison test |
 
 ## Bolzano–Weierstrass: squeezing out a subsequence by bisection
 
@@ -67,7 +66,7 @@ b_1=0,\qquad c_1=1,\qquad a_{n_1}=a_1 .
 $$
 Since $a_1\in[0,1]$, certainly $b_1\le a_{n_1}\le c_1$.
 
-**Step 2.** Split $[0,1]$ into $[0,\tfrac12]$ and $[\tfrac12,1]$. The whole sequence lies in the union, so at least one half contains **infinitely many** terms. Choose such a half (if both qualify, pick either) and set
+**Step 2.** Split $[0,1]$ into $[0,\dfrac12]$ and $[\dfrac12,1]$. The whole sequence lies in the union, so at least one half contains **infinitely many** terms. Choose such a half (if both qualify, pick either) and set
 $$
 b_2=\text{its left endpoint},\qquad c_2=\text{its right endpoint}.
 $$
@@ -152,23 +151,23 @@ $$
 
 ### Convergence
 
-**Theorem.** The geometric series $\sum_{i=0}^{\infty}c^i$ converges for $|c|<1$ with sum $\dfrac{1}{1-c}$, and diverges for $|c|\ge1$.
+> **Theorem**: The geometric series $\sum_{i=0}^{\infty}c^i$ converges for $|c|<1$ with sum $\dfrac{1}{1-c}$, and diverges for $|c|\ge1$.
 
-**Proof ($|c|<1$).** By the sum formula,
-$$
-s_n=\frac{1-c^{n+1}}{1-c}.
-$$
-Since $|c^{n+1}|=|c|^{n+1}\to0$, the algebra of limits gives
-$$
-s_n\to\frac{1-0}{1-c}=\frac{1}{1-c}.
-$$
-Division by $1-c$ is legitimate precisely because $|c|<1$ forces $c\ne1$.
+> **Proof** ($|c|<1$): By the sum formula,
+> $$
+> s_n=\frac{1-c^{n+1}}{1-c}.
+> $$
+> Since $|c^{n+1}|=|c|^{n+1}\to0$, the algebra of limits gives
+> $$
+> s_n\to\frac{1-0}{1-c}=\frac{1}{1-c}.
+> $$
+> Division by $1-c$ is legitimate precisely because $|c|<1$ forces $c\ne1$.
 
-**Proof ($|c|\ge1$).** Look at consecutive differences:
-$$
-s_{n+1}-s_n=c^{n+1}.
-$$
-If $|c|\ge1$, then $|s_{n+1}-s_n|=|c|^{n+1}\ge1$ for every $n$. A convergent sequence is Cauchy, so any two terms sufficiently far out must be arbitrarily close. Here even consecutive terms stay at distance at least $1$, so $(s_n)$ cannot be Cauchy and diverges. $\square$
+> **Proof** ($|c|\ge1$): Look at consecutive differences:
+> $$
+> s_{n+1}-s_n=c^{n+1}.
+> $$
+> If $|c|\ge1$, then $|s_{n+1}-s_n|=|c|^{n+1}\ge1$ for every $n$. A convergent sequence is Cauchy, so any two terms sufficiently far out must be arbitrarily close. Here even consecutive terms stay at distance at least $1$, so $(s_n)$ cannot be Cauchy and diverges. $\square$
 
 This is why the geometric series is called the most important series: it is one of the few whose sum can be computed exactly, and its convergence serves as a yardstick for comparing other series.
 
@@ -178,29 +177,29 @@ $$
 \sum_{n=1}^{\infty}\frac1n=1+\frac12+\frac13+\cdots
 $$
 
-**Theorem.** The harmonic series diverges.
+> **Theorem**: The harmonic series diverges.
 
-**Proof.** Let $s_n=\sum_{i=1}^{n}1/i$. We show the subsequence at indices $2^n-1$ is unbounded:
-$$
-s_{2^n-1}\ge\frac{n}{2}\qquad(n\ge1).
-$$
-
-*Base case $n=1$:* $s_{2^1-1}=s_1=1\ge\tfrac12$.
-
-*Inductive step:* assume $s_{2^n-1}\ge \dfrac{n}{2}$. Then
-$$
-s_{2^{n+1}-1}=s_{2^n-1}+\sum_{i=2^{n}}^{2^{n+1}-1}\frac1i .
-$$
-The block has $2^{n+1}-1-2^n+1=2^n$ terms, and each is at least the last one, $\dfrac{1}{2^{n+1}-1}$, which exceeds $\dfrac{1}{2^{n+1}}$. Therefore
-$$
-\sum_{i=2^{n}}^{2^{n+1}-1}\frac1i
-\ge 2^n\cdot\frac{1}{2^{n+1}}=\frac12 .
-$$
-Substituting,
-$$
-s_{2^{n+1}-1}\ge \frac{n}{2}+\frac12=\frac{n+1}{2}.
-$$
-The induction is complete. Hence the subsequence $(s_{2^n-1})$ is unbounded, since $s_{2^n-1}\ge \dfrac{n}{2}\to\infty$. A convergent series would have every subsequence convergent, hence bounded — contradiction. So the harmonic series diverges. $\square$
+> **Proof**: Let $s_n=\sum_{i=1}^{n}\dfrac{1}{i}$. We show the subsequence at indices $2^n-1$ is unbounded:
+> $$
+> s_{2^n-1}\ge\frac{n}{2}\qquad(n\ge1).
+> $$
+>
+> *Base case $n=1$:* $s_{2^1-1}=s_1=1\ge\dfrac12$.
+>
+> *Inductive step:* assume $s_{2^n-1}\ge \dfrac{n}{2}$. Then
+> $$
+> s_{2^{n+1}-1}=s_{2^n-1}+\sum_{i=2^{n}}^{2^{n+1}-1}\frac1i .
+> $$
+> The block has $2^{n+1}-1-2^n+1=2^n$ terms, and each is at least the last one, $\dfrac{1}{2^{n+1}-1}$, which exceeds $\dfrac{1}{2^{n+1}}$. Therefore
+> $$
+> \sum_{i=2^{n}}^{2^{n+1}-1}\frac1i
+> \ge 2^n\cdot\frac{1}{2^{n+1}}=\frac12 .
+> $$
+> Substituting,
+> $$
+> s_{2^{n+1}-1}\ge \frac{n}{2}+\frac12=\frac{n+1}{2}.
+> $$
+> The induction is complete. Hence the subsequence $(s_{2^n-1})$ is unbounded, since $s_{2^n-1}\ge \dfrac{n}{2}\to\infty$. A convergent series would have every subsequence convergent, hence bounded — contradiction. So the harmonic series diverges. $\square$
 
 The engine is **grouping**: terms $2^n$ through $2^{n+1}-1$ form a block of $2^n$ terms, each at least $2^{-(n+1)}$, so each block contributes at least $\dfrac{1}{2}$. Infinitely many halves diverge.
 
@@ -226,20 +225,20 @@ This turns "decide convergence" into "find a bound", the basis for the examples 
 
 **Definition.** $\sum a_i$ **converges absolutely** if $\sum|a_i|$ converges.
 
-**Theorem.** Absolute convergence implies convergence.
+> **Theorem**: Absolute convergence implies convergence.
 
-**Proof.** Let
-$$
-s_n=\sum_{i=1}^{n}a_i,\qquad \bar s_n=\sum_{i=1}^{n}|a_i| .
-$$
-For $m>n$,
-$$
-|s_m-s_n|=\left|\sum_{i=n+1}^{m}a_i\right|
-\le\sum_{i=n+1}^{m}|a_i|
-=\bar s_m-\bar s_n .
-$$
-
-Since $(\bar s_n)$ converges, it is Cauchy: given $\varepsilon>0$ there is $N$ with $\bar s_m-\bar s_n<\varepsilon$ whenever $m>n\ge N$. The display then gives $|s_m-s_n|<\varepsilon$, so $(s_n)$ is Cauchy and converges. $\square$
+> **Proof**: Let
+> $$
+> s_n=\sum_{i=1}^{n}a_i,\qquad \bar s_n=\sum_{i=1}^{n}|a_i| .
+> $$
+> For $m>n$,
+> $$
+> |s_m-s_n|=\left|\sum_{i=n+1}^{m}a_i\right|
+> \le\sum_{i=n+1}^{m}|a_i|
+> =\bar s_m-\bar s_n .
+> $$
+>
+> Since $(\bar s_n)$ converges, it is Cauchy: given $\varepsilon>0$ there is $N$ with $\bar s_m-\bar s_n<\varepsilon$ whenever $m>n\ge N$. The display then gives $|s_m-s_n|<\varepsilon$, so $(s_n)$ is Cauchy and converges. $\square$
 
 The proof uses the triangle inequality and the implication "convergent ⇒ Cauchy", whose own proof is now complete.
 
@@ -310,6 +309,10 @@ for all sufficiently large $n$ and $\sum b_n$ converges, then $\sum a_n$ converg
 
 It is used in both directions: to prove convergence by comparing with a known convergent series, and to prove divergence by exhibiting $0\le b_n\le a_n$ with $\sum b_n$ divergent. The geometric series matters precisely because it is the usual yardstick.
 
+> **Key takeaway**: Bolzano–Weierstrass keeps halving an interval that contains infinitely many terms; the lengths $2^{1-k}\to0$ and monotone convergence of the endpoints squeeze a subsequence to one limit.
+
+> **Pitfall**: Each bisection step must use a new index $n_k>n_{k-1}$; $a_i\to0$ is necessary for convergence of a series but not sufficient, as the harmonic series shows.
+
 ## What this lecture establishes
 
 - Bolzano–Weierstrass: every bounded sequence has a convergent subsequence, via nested bisected intervals of length $2^{1-k}\to0$ and monotone convergence.
@@ -321,35 +324,35 @@ It is used in both directions: to prove convergence by comparing with a known co
 - Absolute convergence ⇒ convergence; the alternating harmonic series shows the converse fails.
 - $\dfrac{\sum1}{n^2}$ converges, by the same block trick used for the harmonic series but with an upper bound.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Why can Bolzano–Weierstrass not be proved from the Cauchy convergence theorem?**
 
-Reference answer: The Cauchy theorem's proof already uses Bolzano–Weierstrass (a Cauchy sequence is bounded → take a convergent subsequence → show the whole sequence converges to that limit). Using Cauchy's theorem to prove Bolzano–Weierstrass would be circular. The logical order is completeness ⇒ monotone convergence ⇒ Bolzano–Weierstrass ⇒ Cauchy convergence. The proof given here uses only "monotone and bounded implies convergent".
+> **Reference answer**: The Cauchy theorem's proof already uses Bolzano–Weierstrass (a Cauchy sequence is bounded → take a convergent subsequence → show the whole sequence converges to that limit). Using Cauchy's theorem to prove Bolzano–Weierstrass would be circular. The logical order is completeness ⇒ monotone convergence ⇒ Bolzano–Weierstrass ⇒ Cauchy convergence. The proof given here uses only "monotone and bounded implies convergent".
 
 **2. In the bisection, why can a half containing infinitely many terms always be found? What if both halves qualify?**
 
-Reference answer: The previous interval contains infinitely many terms, and the two halves cover it, so at least one half contains infinitely many (otherwise the total would be finite). If both do, either may be chosen; the construction only needs the new interval to contain infinitely many terms, not to be unique. The next index can always be chosen strictly larger than the previous one, because infinitely many terms remain beyond any given index.
+> **Reference answer**: The previous interval contains infinitely many terms, and the two halves cover it, so at least one half contains infinitely many (otherwise the total would be finite). If both do, either may be chosen; the construction only needs the new interval to contain infinitely many terms, not to be unique. The next index can always be chosen strictly larger than the previous one, because infinitely many terms remain beyond any given index.
 
 **3. Use the sum formula to prove $\sum_{i=0}^{\infty}c^i=\dfrac{1}{1-c}$ for $|c|<1$, and explain why the formula fails at $c=1$.**
 
-Reference answer: For $c\ne1$, $(1-c)\sum_{i=0}^{n}c^i=1-c^{n+1}$, so $s_n=\dfrac{1-c^{n+1}}{1-c}$. If $|c|<1$ then $|c|^{n+1}\to0$, hence $\dfrac{s_n\to1}{1-c}$. At $c=1$ the derivation divides by $1-c=0$, which is illegal; directly, $s_n=n+1\to\infty$, so the series diverges and no sum exists.
+> **Reference answer**: For $c\ne1$, $(1-c)\sum_{i=0}^{n}c^i=1-c^{n+1}$, so $s_n=\dfrac{1-c^{n+1}}{1-c}$. If $|c|<1$ then $|c|^{n+1}\to0$, hence $\dfrac{s_n\to1}{1-c}$. At $c=1$ the derivation divides by $1-c=0$, which is illegal; directly, $s_n=n+1\to\infty$, so the series diverges and no sum exists.
 
 **4. In the harmonic proof, why choose the subsequence at indices $2^n-1$?**
 
-Reference answer: Grouping needs a fixed number of terms per block with a uniform lower bound. The block from $2^n$ to $2^{n+1}-1$ has exactly $2^n$ terms, each at least $2^{-(n+1)}$, so the block contributes at least $2^n\cdot2^{-(n+1)}=\dfrac{1}{2}$. The index $2^n-1$ is exactly the endpoint of these blocks, making block number $n$ contribute $n$ halves in total. An arbitrary subsequence need not give a block contribution bounded below by a constant independent of $n$.
+> **Reference answer**: Grouping needs a fixed number of terms per block with a uniform lower bound. The block from $2^n$ to $2^{n+1}-1$ has exactly $2^n$ terms, each at least $2^{-(n+1)}$, so the block contributes at least $2^n\cdot2^{-(n+1)}=\dfrac{1}{2}$. The index $2^n-1$ is exactly the endpoint of these blocks, making block number $n$ contribute $n$ halves in total. An arbitrary subsequence need not give a block contribution bounded below by a constant independent of $n$.
 
 **5. Why does absolute convergence imply convergence, and where is completeness used?**
 
-Reference answer: Let $\bar s_n=\sum_{i=1}^{n}|a_i|$ converge. For $m>n$,
-$$
-|s_m-s_n|=\left|\sum_{i=n+1}^{m}a_i\right|\le\sum_{i=n+1}^{m}|a_i|=\bar s_m-\bar s_n .
-$$
-A convergent $(\bar s_n)$ is Cauchy, so the right side becomes arbitrarily small, hence $(s_n)$ is Cauchy and converges. Completeness is used in the last step: "Cauchy ⇒ convergent" is the Cauchy convergence theorem, which rests on completeness via Bolzano–Weierstrass.
+> **Reference answer**: Let $\bar s_n=\sum_{i=1}^{n}|a_i|$ converge. For $m>n$,
+> $$
+> |s_m-s_n|=\left|\sum_{i=n+1}^{m}a_i\right|\le\sum_{i=n+1}^{m}|a_i|=\bar s_m-\bar s_n .
+> $$
+> A convergent $(\bar s_n)$ is Cauchy, so the right side becomes arbitrarily small, hence $(s_n)$ is Cauchy and converges. Completeness is used in the last step: "Cauchy ⇒ convergent" is the Cauchy convergence theorem, which rests on completeness via Bolzano–Weierstrass.
 
 **6. Why can the comparison test prove both convergence and divergence?**
 
-Reference answer: It is two-sided. If $0\le a_n\le b_n$ and $\sum b_n$ converges, monotonicity of non-negative partial sums gives $s_n(a)\le s_n(b)$, which is bounded, so $\sum a_n$ converges. Conversely, if $0\le b_n\le a_n$ and $\sum b_n$ diverges, then $s_n(a)\ge s_n(b)$ is unbounded, so $\sum a_n$ diverges. The two directions just reverse the inequality.
+> **Reference answer**: It is two-sided. If $0\le a_n\le b_n$ and $\sum b_n$ converges, monotonicity of non-negative partial sums gives $s_n(a)\le s_n(b)$, which is bounded, so $\sum a_n$ converges. Conversely, if $0\le b_n\le a_n$ and $\sum b_n$ diverges, then $s_n(a)\ge s_n(b)$ is unbounded, so $\sum a_n$ diverges. The two directions just reverse the inequality.
 
 ## Relation to neighbouring lectures
 

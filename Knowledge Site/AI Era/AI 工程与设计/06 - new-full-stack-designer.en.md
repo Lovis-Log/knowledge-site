@@ -2,7 +2,7 @@
 slug: 03-new-full-stack-designer
 title: "The Full-Stack Designer: Prototypes Persuade Faster Than Documents"
 summary: "Shopify's product design studio lead Marvin Schwaibold on demoting Figma to a scratch pad, building clickable prototypes with Codex, and the interface judgments that recur across six live site reviews."
-updatedAt: 2026-11-09
+updatedAt: 2026-12-26
 content_type: podcast-interview
 tags:
   - product-design
@@ -32,13 +32,13 @@ The first half is rich in screen demos: the redesigned Shopify admin, Sidekick's
 
 If AI can write code, generate interfaces and animate them, what is left for a designer? And more concretely: why do so many "AI-built" sites look more polished than before, while making it harder for a visitor to know where to start?
 
-### What he concludes
-
-1. **The process hasn't changed; the tooling has.** His words: the work is still "extremely iterative and sequenced out." What moved is the chain — Figma has been demoted from canvas to scratch pad, and the real artifact is now a prototype you can tap on a phone.
-2. **The designer has become an editor.** Output is no longer the constraint; the constraint is being "extremely selective" about which output survives.
-3. **Prototypes replace PRDs.** Inside Shopify a running prototype spreads "like wildfire" — far faster than a document — and a prototype the CEO likes is enough to greenlight work.
-4. **The model does not know what looks good.** It can execute complexity you could not hand-write, but taste and quality control stay with the human.
-5. **Almost every review failure is the same failure:** no single primary goal, no progressive disclosure, and controls taken away from the user.
+> **Key takeaway: Five conclusions from the episode**
+>
+> 1. **The process hasn't changed; the tooling has.** His words: the work is still "extremely iterative and sequenced out." What moved is the chain — Figma has been demoted from canvas to scratch pad, and the real artifact is now a prototype you can tap on a phone.
+> 2. **The designer has become an editor.** Output is no longer the constraint; the constraint is being "extremely selective" about which output survives.
+> 3. **Prototypes replace PRDs.** Inside Shopify a running prototype spreads "like wildfire" — far faster than a document — and a prototype the CEO likes is enough to greenlight work.
+> 4. **The model does not know what looks good.** It can execute complexity you could not hand-write, but taste and quality control stay with the human.
+> 5. **Almost every review failure is the same failure:** no single primary goal, no progressive disclosure, and controls taken away from the user.
 
 ### How the episode moves
 
@@ -101,6 +101,8 @@ That feel cannot be specified in prose. "The faster I pull, the stronger the boo
 
 The transferable rule: **if you can judge it with your eyes and hands, do not negotiate it in text.** A numeric intermediate layer — sliders, toggles, a rendered terrain — gets closer to what a designer actually wants to control than any prompt.
 
+> **Design pattern**: Expose the variables you cannot put into words as controls. Chat is good for exploring direction and bad for tuning; turn pull boost, rebound and collision range into sliders, blade length and wind into a panel, terrain into a rendered intermediate representation — so the designer can try continuously, immediately and reversibly, and can spot errors the conversation never surfaced (a terrain map that was skewed from the start).
+
 ### Six reviews, seven rules
 
 The second half is six rapid diagnoses. The sites differ, the failure modes repeat.
@@ -118,6 +120,18 @@ The second half is six rapid diagnoses. The sites differ, the failure modes repe
 **6. Every homepage section is the first chapter of a child page.** This is the "primal" method he and his partner worked with: if product, solutions, resources and pricing are the four important parts, they belong on the homepage in that order, because attention drops as people scroll. Each section then leads into its child page.
 
 **7. Do not take scrolling away from the user.** The last two sites hijack scroll with smoothed animation; you try to stop on a frame and the page keeps pushing. His language is strong — smooth scrolling is "a disaster in the industry." The reason is not taste but cognition: thought is interruptible, you will half-think something and click elsewhere. Apple has shipped interruptible interfaces for decades. He closes with Diderot: enter politely and quietly.
+
+> **Design principle: Seven reusable interface judgments**
+>
+> | Judgment | What to do |
+> | --- | --- |
+> | One primary goal per page | Collapse secondary content; leave a headline and one obvious way in, so the page dictates where to look |
+> | Content behind tabs does not exist | Subtract first, compress to the three things that matter as tappable cards, disclose detail one layer down; a long page is fine, hiding content is the problem |
+> | Deliver the aha moment before the sign-up | Let people play their own result first; ask for an account when they want to save or share |
+> | Explanatory graphics need information design | They cannot just fill space; bring in a specialist rather than mistaking generation for explanation |
+> | Social proof in the right place, visuals not drowning the copy | The logo wall earns a second look, but a screenshot must not bury the claim that matters |
+> | Every homepage section is the first chapter of a child page | Order sections by priority (product, solutions, resources, pricing) and lead each into its child page |
+> | Do not take scrolling away from the user | Keep native scroll; the page follows the user's pace, and attention is inherently interruptible |
 
 He ends by pointing at an open-source carousel kit (Blossom Carousel) that fixes the recurring problem in the reviews — carousels that cannot be dragged or swiped, only clicked with buttons.
 
@@ -140,35 +154,35 @@ The collaboration habits transfer too: decompose into subtasks, keep intermediat
 
 **1. He says the process hasn't changed. What did change?**
 
-Reference answer: the tool chain and the waiting time. Design is still sketch, iterate, choose, but Figma has become a scratch pad and the intermediate artifact is a runnable prototype. Ideas that used to require an engineer to validate can now be seen by a designer within hours, which multiplies both the number of iterations and the space of options.
+> **Reference answer**: the tool chain and the waiting time. Design is still sketch, iterate, choose, but Figma has become a scratch pad and the intermediate artifact is a runnable prototype. Ideas that used to require an engineer to validate can now be seen by a designer within hours, which multiplies both the number of iterations and the space of options.
 
 **2. Why does he describe the designer as an editor?**
 
-Reference answer: because generation stopped being the bottleneck. The model produces candidates cheaply, so value moves to selection — setting the bar, deciding which version meets it, deciding what to cut. His phrasing is that output is not the issue; being selective is.
+> **Reference answer**: because generation stopped being the bottleneck. The model produces candidates cheaply, so value moves to selection — setting the bar, deciding which version meets it, deciding what to cut. His phrasing is that output is not the issue; being selective is.
 
 **3. What did the terrain map actually solve in the grass project?**
 
-Reference answer: a representation problem. The model was treating grass as a single flat layer, so no amount of prompting produced realism. Rendering the height structure underneath let blades grow on real relief. It also exposed that his own terrain implementation had been skewed — a mistake made five prompts earlier that the conversation never surfaced.
+> **Reference answer**: a representation problem. The model was treating grass as a single flat layer, so no amount of prompting produced realism. Rendering the height structure underneath let blades grow on real relief. It also exposed that his own terrain implementation had been skewed — a mistake made five prompts earlier that the conversation never surfaced.
 
 **4. Why is a tool like DialKit better than more chatting?**
 
-Reference answer: because many judgments are tactile rather than propositional. "The faster I pull, the stronger the boost" is hard to state precisely in words and easy to feel through a slider. Chat suits exploring direction; tuning needs continuous, immediate, reversible control.
+> **Reference answer**: because many judgments are tactile rather than propositional. "The faster I pull, the stronger the boost" is hard to state precisely in words and easy to feel through a slider. Chat suits exploring direction; tuning needs continuous, immediate, reversible control.
 
 **5. Why is content behind tabs effectively invisible?**
 
-Reference answer: because users do not open every tab. The designer knows what is behind each one; the visitor does not, and has no reason to find out. The fix is to subtract first — compress features into the three that matter, present them as tappable cards, and push detail one level down.
+> **Reference answer**: because users do not open every tab. The designer knows what is behind each one; the visitor does not, and has no reason to find out. The fix is to subtract first — compress features into the three that matter, present them as tappable cards, and push detail one level down.
 
 **6. What is his standard for criticizing AI-generated explanatory graphics?**
 
-Reference answer: whether they make anything clearer. Those animations carried machine fingerprints — tiny text, pointless dot motion — and merely filled space. The counterexample, Gemini's braided helix, turned a capability into visible motion and was remembered for it. Explanatory graphics need information design, not just generation.
+> **Reference answer**: whether they make anything clearer. Those animations carried machine fingerprints — tiny text, pointless dot motion — and merely filled space. The counterexample, Gemini's braided helix, turned a capability into visible motion and was remembered for it. Explanatory graphics need information design, not just generation.
 
 **7. Why is he against smooth scrolling?**
 
-Reference answer: it removes control from the user, and attention is inherently interruptible. If you want to stop on a frame and the page keeps advancing, you end up fighting the trackpad. His rule is native scroll that follows the user's speed instead of forcing the user to follow the page's.
+> **Reference answer**: it removes control from the user, and attention is inherently interruptible. If you want to stop on a frame and the page keeps advancing, you end up fighting the trackpad. His rule is native scroll that follows the user's speed instead of forcing the user to follow the page's.
 
-### Common misreadings
-
-- **"AI makes designers faster, so we can think less."** The opposite: faster generation raises the density of decisions, and a vague bar drowns you in candidates.
-- **"A prototype is just a visual aid."** Here it is decision evidence — it replaces the PRD for getting a project approved and replaces argument inside a review.
-- **"Showing every feature makes a page complete."** That is precisely what the reviews keep punishing; completeness serves the author, clarity serves the reader.
-- **"More motion means more modern."** Nearly every failing site had motion; the problem was motion that explained or guided nothing.
+> **Pitfall: Four common misreadings**
+>
+> - **"AI makes designers faster, so we can think less."** The opposite: faster generation raises the density of decisions, and a vague bar drowns you in candidates.
+> - **"A prototype is just a visual aid."** Here it is decision evidence — it replaces the PRD for getting a project approved and replaces argument inside a review.
+> - **"Showing every feature makes a page complete."** That is precisely what the reviews keep punishing; completeness serves the author, clarity serves the reader.
+> - **"More motion means more modern."** Nearly every failing site had motion; the problem was motion that explained or guided nothing.

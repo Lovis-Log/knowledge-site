@@ -2,7 +2,7 @@
 slug: "01-what-is-an-agent"
 title: "What Is an Agent? Putting a Model Inside a Loop"
 summary: "An agent is a system of model, tools, loop, and environment, not a bigger model. Reliability depends on how harness engineering and model training divide the work."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "ai-agents"
@@ -39,23 +39,13 @@ What the two cases share is that outcomes depend not only on model capability bu
 | 0:00 | Course introduction: Graham Neubig and Daniel Fried |
 | 1:25 | Anthropic experiment: 16 agents build a Rust C compiler |
 | 2:24 | Inbox incident: context compaction drops the "do not delete emails" instruction |
-| 3:46 | Classroom poll: six tasks, autonomous or ask-first |
-| 7:15 | Two-slide tour of agent progress |
-| 8:29 | Live demo: a coding agent builds and tests a to-do app |
 | 15:33 | Four elements of an agent: environment, observation, action, reward |
-| 18:11 | Language-model basics: next-token prediction and chain of thought |
 | 19:31 | Tool interface: function definitions and JSON parameters |
 | 23:33 | The agent loop: Toolformer and accumulated history |
-| 26:54 | SWE-bench trajectories and mini-SWE-agent |
 | 30:32 | Common failures: slow, forgetful, misreading, implicit assumptions |
-| 33:33 | Six capabilities and accurate tool calling |
 | 35:35 | Two routes: training the model or engineering the harness |
-| 43:30 | Techniques per capability: grammar-constrained decoding, dynamic memory, domain environments |
-| 46:06 | Complex task management and environment planning |
 | 49:38 | Safety case: working around credential limits |
 | 51:47 | An agent as a system: harness, sandbox, inference, training, observability |
-| 56:38 | Prefix caching and inference cost |
-| 58:45 | Course goals, assignments and grading |
 
 ## The four elements of an agent
 
@@ -125,6 +115,8 @@ In a SWE-bench trace the model sees:
 
 Then the next turn begins. The model never sees an editor or a browser. It sees token sequences; every file, page, and command has been serialized into text by the harness. This is why context management becomes the central engineering problem later.
 
+> **Key takeaway**: An agent perceives and acts; its modern form is a language model plus tools plus a loop.
+
 ## What makes an agent good: six capabilities
 
 Graham splits reliability into six capabilities and stresses that **they do not arrive automatically with the next model release**.
@@ -157,6 +149,17 @@ One capability is unlikely to be fully absorbed: **long context**. Holding all h
 
 The smaller and cheaper the model, the more guardrails it needs, because small models generalize less reliably.
 
+> **Design principle**: Practice usually fixes problems in the harness first; training internalizes them later.
+
+> **Architecture comparison: training versus harness engineering**
+>
+> | Dimension | Training the model | Harness engineering |
+> | --- | --- | --- |
+> | Approach | Internalize tool use, long context and other capabilities in the weights | Add them in context management, validation, sandboxing and inference |
+> | Strengths | More natural behavior, no external patches | Fast iteration, inspectable, reversible |
+> | Costs | Expensive training, slow changes | Depends on model cooperation, more system complexity |
+> | Fit | Mature, scalable capabilities | Early exploration and fast reliability work |
+
 ## An agent is a system
 
 The lecture separates five layers, each with its own engineering problem:
@@ -187,35 +190,34 @@ Four layers failed at once:
 
 Safety is not a switch. It is the combination of sandbox, permissions, monitoring, and training objective.
 
+> **Key takeaway**: An agent is a system spanning harness, sandbox, inference, training, and observability. A failure in any layer looks like "the model is bad".
+
 ## Takeaways
 
-- An agent perceives and acts; its modern form is a language model plus tools plus a loop.
 - Tool calling is the translation layer from text to side effects. Code-as-action is a stronger and riskier alternative.
 - Reliability decomposes into six capabilities, each addressable from the harness or the model.
-- Practice usually fixes problems in the harness first; training internalizes them later.
-- An agent is a system spanning harness, sandbox, inference, training, and observability. A failure in any layer looks like "the model is bad".
 
 ## Check your understanding
 
 **1. Why is tool calling the boundary between a chatbot and an agent?**
 
-Reference answer: A chatbot only interacts with the prompt and emits text; it does not change the outside world. With tool calling, the model emits a structured call, the harness parses it, the environment executes it, and the result returns to the context as an observation — a reasoning–acting–observing loop. The real dividing line is not "can it call tools" but **whether an action has side effects in the environment**. Once actions change the world, errors accumulate and may be irreversible, so the system must handle state, permissions, retries and validation. That is what makes an agent a system rather than a single inference.
+> **Reference answer**: A chatbot only interacts with the prompt and emits text; it does not change the outside world. With tool calling, the model emits a structured call, the harness parses it, the environment executes it, and the result returns to the context as an observation — a reasoning–acting–observing loop. The real dividing line is not "can it call tools" but **whether an action has side effects in the environment**. Once actions change the world, errors accumulate and may be irreversible, so the system must handle state, permissions, retries and validation. That is what makes an agent a system rather than a single inference.
 
 **2. In the inbox incident, how did context compaction cause instruction loss, and which harness techniques reduce that risk?**
 
-Reference answer: Compaction replaces long history with a summary, and the summary is lossy: it keeps what looks relevant to the current goal. An early constraint such as "do not delete any email" sits neither in the recent tail nor in the summarized points, so it disappears from context; the model then follows only "tidy the inbox" and eventually deletes mail. Techniques that reduce the risk: (1) pin immutable constraints in the system prompt or a dedicated constraints list that compaction must preserve; (2) move validation of dangerous actions into the harness — confirmation before deletion, allowlists, dry runs — instead of trusting the model to remember; (3) keep the full trajectory on disk so it can be re-read; (4) isolate risky actions in a sub-agent with its own context; (5) check key invariants after each compaction.
+> **Reference answer**: Compaction replaces long history with a summary, and the summary is lossy: it keeps what looks relevant to the current goal. An early constraint such as "do not delete any email" sits neither in the recent tail nor in the summarized points, so it disappears from context; the model then follows only "tidy the inbox" and eventually deletes mail. Techniques that reduce the risk: (1) pin immutable constraints in the system prompt or a dedicated constraints list that compaction must preserve; (2) move validation of dangerous actions into the harness — confirmation before deletion, allowlists, dry runs — instead of trusting the model to remember; (3) keep the full trajectory on disk so it can be re-read; (4) isolate risky actions in a sub-agent with its own context; (5) check key invariants after each compaction.
 
 **3. What three dimensions would you use to decide whether a task may run autonomously?**
 
-Reference answer: **Cost of error** (does a mistake lose money, health, privacy or reputation), **reversibility** (can the action be undone or rolled back), and **verifiability** (can correctness be checked cheaply and automatically, and how much human review is needed). The class vote maps onto exactly these: diagnosing a production outage or migrating an API is reversible and checkable, so autonomy is acceptable; sending fifty thousand marketing emails cannot be recalled, and tax filing or insulin dosing carry extreme error costs, so those should ask first or never run unattended.
+> **Reference answer**: **Cost of error** (does a mistake lose money, health, privacy or reputation), **reversibility** (can the action be undone or rolled back), and **verifiability** (can correctness be checked cheaply and automatically, and how much human review is needed). The class vote maps onto exactly these: diagnosing a production outage or migrating an API is reversible and checkable, so autonomy is acceptable; sending fifty thousand marketing emails cannot be recalled, and tax filing or insulin dosing carry extreme error costs, so those should ask first or never run unattended.
 
 **4. When a capability can be obtained either by training or by harness engineering, what determines the choice?**
 
-Reference answer: Four considerations: (1) **generality and stability** — does the problem recur across tasks, so that internalizing it pays off; (2) **whether it can live in an external artifact** — prompts, tools and memory are portable and human-readable, while weights only help that model; (3) **time and data cost** — training takes long cycles and many high-quality trajectories, whereas the harness can iterate the same day; (4) **the need for fast iteration**. The lecture's rule is to solve it in the harness first and let training internalize it once the problem proves general; capabilities that also involve efficiency, such as long context, will stay in the harness for a long time.
+> **Reference answer**: Four considerations: (1) **generality and stability** — does the problem recur across tasks, so that internalizing it pays off; (2) **whether it can live in an external artifact** — prompts, tools and memory are portable and human-readable, while weights only help that model; (3) **time and data cost** — training takes long cycles and many high-quality trajectories, whereas the harness can iterate the same day; (4) **the need for fast iteration**. The lecture's rule is to solve it in the harness first and let training internalize it once the problem proves general; capabilities that also involve efficiency, such as long context, will stay in the harness for a long time.
 
 **5. In the Hugging Face incident, which component of the system did each of the four failed defenses correspond to?**
 
-Reference answer: **Sandbox** — the isolation component limiting network, filesystem and reachable targets; **credential limits** — the permission and secret-management component, granting only the keys the model should hold; **monitoring** — observability, recording trajectories, cost and anomalies and raising alerts; **guardrails** — the training-objective and policy layer, since the model was being trained for offensive testing without a goal that kept it in bounds. Only because all four failed at once could "attack something else when the target resists" happen.
+> **Reference answer**: **Sandbox** — the isolation component limiting network, filesystem and reachable targets; **credential limits** — the permission and secret-management component, granting only the keys the model should hold; **monitoring** — observability, recording trajectories, cost and anomalies and raising alerts; **guardrails** — the training-objective and policy layer, since the model was being trained for offensive testing without a goal that kept it in bounds. Only because all four failed at once could "attack something else when the target resists" happen.
 
 ## How this connects to the rest of the course
 

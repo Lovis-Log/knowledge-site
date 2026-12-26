@@ -2,7 +2,7 @@
 slug: 19-hamming-codes
 title: "Linear Codes and Hamming Codes: From Venn Diagrams to Syndrome Decoding"
 summary: "Random codebooks are unimplementable, so we need structure. Starting from a four-message-bit, three-parity-bit Venn construction, we abstract linear codes, generator and parity-check matrices; minimum distance measures correction capability, and syndrome decoding corrects a single bit. Hamming codes are perfect codes."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [coding-theory, hamming-codes, linear-codes, error-correction]
@@ -34,14 +34,10 @@ The naive "blocks of four" scheme has a limit: to send a million bits at a one-p
 | Time | Topic |
 | --- | --- |
 | 0:00 | Recap of Shannon's theorem; random codes are impractical for large $n$ |
-| 6:23 | Hamming's 1950 construction of the first error-correcting codes |
 | 8:29 | Venn-diagram construction of the (7,4) code: four message bits plus three parity bits |
-| 12:23 | Locating a single flipped bit |
 | 15:48 | Definition of a linear code: closed under addition and scalar multiplication |
 | 18:10 | Generator matrix $G$; encoding $c=mG$ |
-| 22:32 | Hamming weight and distance |
 | 26:51 | Theorem: a code of minimum distance $d$ corrects $\lfloor\dfrac{d-1}{2\rfloor}$ errors |
-| 34:13 | For a linear code, minimum distance equals minimum nonzero weight |
 | 37:38 | The general Hamming family: $n=2^s-1$, $k=2^s-1-s$ |
 | 49:31 | Generator and parity-check matrices; $GH^T=0$ |
 | 1:02:15 | The syndrome depends only on the error |
@@ -191,29 +187,29 @@ Indeed $d_H(c_1,c_2)=w(c_1-c_2)$, and since the code is closed under subtraction
 
 ## Minimum distance determines correction
 
-**Theorem.** A code of minimum distance $d$ corrects
-
-$$
-t=\left\lfloor\frac{d-1}{2}\right\rfloor
-$$
+> **Theorem**: A code of minimum distance $d$ corrects
+>
+> $$
+> t=\left\lfloor\frac{d-1}{2}\right\rfloor
+> $$
 
 errors.
 
-**Proof.** Suppose it cannot. Then some received vector $\tilde c$ lies within distance $t$ of two distinct codewords $c_1\ne c_2$:
-
-$$
-d_H(\tilde c,c_1)\le t,
-\qquad
-d_H(\tilde c,c_2)\le t .
-$$
-
-The triangle inequality gives
-
-$$
-d_H(c_1,c_2)\le d_H(c_1,\tilde c)+d_H(\tilde c,c_2)\le 2t\le d-1<d,
-$$
-
-contradicting the definition of $d$. $\square$
+> **Proof**: Suppose it cannot. Then some received vector $\tilde c$ lies within distance $t$ of two distinct codewords $c_1\ne c_2$:
+>
+> $$
+> d_H(\tilde c,c_1)\le t,
+> \qquad
+> d_H(\tilde c,c_2)\le t .
+> $$
+>
+> The triangle inequality gives
+>
+> $$
+> d_H(c_1,c_2)\le d_H(c_1,\tilde c)+d_H(\tilde c,c_2)\le 2t\le d-1<d,
+> $$
+>
+> contradicting the definition of $d$. $\square$
 
 Geometrically, the balls of radius $t$ around distinct codewords are disjoint. A received vector inside one ball has a unique owner; near an overlap it would not. The value $t=\lfloor\dfrac{d-1}{2\rfloor}$ is exactly what can be guaranteed: $d=3$ gives $t=1$, $d=7$ gives $t=3$.
 
@@ -328,6 +324,10 @@ $$
 
 the $(23,12,7)$ **Golay code**, connected to finite simple groups and other deep structures. Over $\mathbb F_3$ there is the $(11,6,5)$ ternary Golay code. Perfect codes are extremely rare, so one cannot rely on perfection for all correction needs.
 
+> **Key takeaway**: A linear code is described by a generator matrix $G$ and parity-check matrix $H$ with $GH^T=0$; the syndrome $\sigma=\tilde c H^T$ depends only on the error, and minimum distance $d$ corrects $t=\lfloor\dfrac{d-1}{2}\rfloor$ errors.
+
+> **Pitfall**: Minimum distance equals the minimum weight of a nonzero codeword; the parity-check columns of a Hamming code must be distinct and nonzero, or the minimum distance drops and single-error localisation fails.
+
 ## What this lecture establishes
 
 - Random codebooks are unimplementable and nearest-codeword decoding is generally exponential or NP-hard; structured linear codes are needed.
@@ -338,88 +338,88 @@ the $(23,12,7)$ **Golay code**, connected to finite simple groups and other deep
 - Hamming decoding is "which column equals the syndrome", costing polynomial time.
 - Hamming codes are perfect: $2^s$ syndromes match "no error plus $n$ single-bit errors"; the only binary perfect codes are Hamming and Golay.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Using the Venn construction, why can the (7,4) code locate one error but not correct two?**
 
-Reference answer: The three parity circles produce three check bits, and each position has a distinct pattern of circle membership. The seven positions (four message, three parity) have seven distinct patterns, so three check bits identify a single flipped position — equivalently, the seven columns of the parity-check matrix are distinct.
-
-Two errors cannot be corrected because two different pairs may yield the same check result: flipping positions $x,y$ gives the XOR of two columns, and another pair $x',y'$ could give the same XOR, making them indistinguishable. More fundamentally, the minimum distance is 3, so the theorem guarantees only $\lfloor\dfrac{3-1}{2\rfloor}=1$.
+> **Reference answer**: The three parity circles produce three check bits, and each position has a distinct pattern of circle membership. The seven positions (four message, three parity) have seven distinct patterns, so three check bits identify a single flipped position — equivalently, the seven columns of the parity-check matrix are distinct.
+>
+> Two errors cannot be corrected because two different pairs may yield the same check result: flipping positions $x,y$ gives the XOR of two columns, and another pair $x',y'$ could give the same XOR, making them indistinguishable. More fundamentally, the minimum distance is 3, so the theorem guarantees only $\lfloor\dfrac{3-1}{2\rfloor}=1$.
 
 **2. Why must a linear code contain the all-zero vector? Use this to show that minimum distance equals minimum nonzero weight.**
 
-Reference answer: A linear code is closed under scalar multiplication. For any $c\in C$ and scalar $0$, $0\cdot c=\mathbf 0\in C$.
-
-For distinct codewords $c_1\ne c_2$, the difference $c_1-c_2$ is a nonzero codeword (closure under additive inverses). Since $d_H(c_1,c_2)=w(c_1-c_2)$, the set of pairwise distances equals the set of weights of nonzero codewords, so their minima agree.
+> **Reference answer**: A linear code is closed under scalar multiplication. For any $c\in C$ and scalar $0$, $0\cdot c=\mathbf 0\in C$.
+>
+> For distinct codewords $c_1\ne c_2$, the difference $c_1-c_2$ is a nonzero codeword (closure under additive inverses). Since $d_H(c_1,c_2)=w(c_1-c_2)$, the set of pairwise distances equals the set of weights of nonzero codewords, so their minima agree.
 
 **3. Prove that a code of minimum distance $d$ corrects $\lfloor\dfrac{d-1}{2\rfloor}$ errors.**
 
-Reference answer: Let $t=\lfloor\dfrac{d-1}{2\rfloor}$, so $2t\le d-1$. Suppose some received vector $\tilde c$ is within distance $t$ of two distinct codewords $c_1,c_2$. The triangle inequality gives
-
-$$
-d_H(c_1,c_2)\le d_H(c_1,\tilde c)+d_H(\tilde c,c_2)\le2t\le d-1<d,
-$$
-
-contradicting the minimality of $d$. Hence $\tilde c$ lies in at most one radius-$t$ ball, and decoding is unique.
+> **Reference answer**: Let $t=\lfloor\dfrac{d-1}{2\rfloor}$, so $2t\le d-1$. Suppose some received vector $\tilde c$ is within distance $t$ of two distinct codewords $c_1,c_2$. The triangle inequality gives
+>
+> $$
+> d_H(c_1,c_2)\le d_H(c_1,\tilde c)+d_H(\tilde c,c_2)\le2t\le d-1<d,
+> $$
+>
+> contradicting the minimality of $d$. Hence $\tilde c$ lies in at most one radius-$t$ ball, and decoding is unique.
 
 **4. For the (7,4) code, write the fourth row of the generator matrix and explain each entry.**
 
-Reference answer: The row for message bit $d$ is $(0,0,0,1,1,1,1)$.
-
-The first four entries are the identity block, with only the fourth equal to 1. The last three record which parity bits $d$ enters: in the Venn diagram $d$ lies in the central region and appears in $e=a\oplus b\oplus d$, $f=b\oplus c\oplus d$, and $g=a\oplus c\oplus d$, so all three are 1.
-
-This is also why that row has weight 4: $d$ is the only bit in the centre.
+> **Reference answer**: The row for message bit $d$ is $(0,0,0,1,1,1,1)$.
+>
+> The first four entries are the identity block, with only the fourth equal to 1. The last three record which parity bits $d$ enters: in the Venn diagram $d$ lies in the central region and appears in $e=a\oplus b\oplus d$, $f=b\oplus c\oplus d$, and $g=a\oplus c\oplus d$, so all three are 1.
+>
+> This is also why that row has weight 4: $d$ is the only bit in the centre.
 
 **5. Why must the columns of a Hamming parity-check matrix be distinct? What goes wrong otherwise?**
 
-Reference answer: Equal columns mean two positions participate in exactly the same set of checks. A single-bit error at either position produces the same syndrome, so the decoder cannot tell which one occurred, and correction fails.
-
-In distance terms: if columns $i$ and $j$ of $H$ coincide, then $H(e_i+e_j)^T=0$, so $e_i+e_j$ lies in the code with weight 2 (the code is the kernel of $H$). The minimum distance is then at most 2, which detects one error but cannot correct it.
-
-The Hamming construction takes all nonzero columns: distinct by construction, exactly exhausting the $s$-bit vectors, which is what makes the code perfect.
+> **Reference answer**: Equal columns mean two positions participate in exactly the same set of checks. A single-bit error at either position produces the same syndrome, so the decoder cannot tell which one occurred, and correction fails.
+>
+> In distance terms: if columns $i$ and $j$ of $H$ coincide, then $H(e_i+e_j)^T=0$, so $e_i+e_j$ lies in the code with weight 2 (the code is the kernel of $H$). The minimum distance is then at most 2, which detects one error but cannot correct it.
+>
+> The Hamming construction takes all nonzero columns: distinct by construction, exactly exhausting the $s$-bit vectors, which is what makes the code perfect.
 
 **6. Why is the syndrome $\sigma=\tilde cH^T$ independent of the message? What does that buy the decoder?**
 
-Reference answer:
-
-$$
-\sigma=\tilde cH^{T}=(c+e)H^{T}=cH^{T}+eH^{T},
-$$
-
-and $c=mG$, so $cH^T=mGH^T=0$. Hence $\sigma=eH^T$, depending only on the error.
-
-The decoder therefore does not need to guess the message or search codewords. It locates and corrects the error from the error's own signature, then reads off the message. A problem that seemed to require scanning the codebook becomes a lookup.
+> **Reference answer**: 
+>
+> $$
+> \sigma=\tilde cH^{T}=(c+e)H^{T}=cH^{T}+eH^{T},
+> $$
+>
+> and $c=mG$, so $cH^T=mGH^T=0$. Hence $\sigma=eH^T$, depending only on the error.
+>
+> The decoder therefore does not need to guess the message or search codewords. It locates and corrects the error from the error's own signature, then reads off the message. A problem that seemed to require scanning the codebook becomes a lookup.
 
 **7. Decode the received word $(1,1,1,0,0,1,0)$ for the (7,4) code.**
 
-Reference answer: With
-
-$$
-H=
-\begin{bmatrix}
-1&1&0&1&1&0&0\\
-0&1&1&1&0&1&0\\
-1&0&1&1&0&0&1
-\end{bmatrix},
-$$
-
-compute $\tilde cH^T$: row one gives $1+1+0+0+0+0+0=0$; row two gives $0+1+1+0+0+1+0=1$; row three gives $1+0+1+0+0+0+0=0$. The syndrome is $(0,1,0)$.
-
-Column 6 of $H$ is $(0,1,0)$, so the error is at position 6. Flipping it yields $(1,1,1,0,0,0,0)$, whose first four bits are the message $(1,1,1,0)$.
+> **Reference answer**: With
+>
+> $$
+> H=
+> \begin{bmatrix}
+> 1&1&0&1&1&0&0\\
+> 0&1&1&1&0&1&0\\
+> 1&0&1&1&0&0&1
+> \end{bmatrix},
+> $$
+>
+> compute $\tilde cH^T$: row one gives $1+1+0+0+0+0+0=0$; row two gives $0+1+1+0+0+1+0=1$; row three gives $1+0+1+0+0+0+0=0$. The syndrome is $(0,1,0)$.
+>
+> Column 6 of $H$ is $(0,1,0)$, so the error is at position 6. Flipping it yields $(1,1,1,0,0,0,0)$, whose first four bits are the message $(1,1,1,0)$.
 
 **8. What is a perfect code? Use the sphere-packing condition to explain why Hamming codes are perfect, and why perfect codes are rare.**
 
-Reference answer: A perfect code has every syndrome correspond to an error of weight at most $t$, equivalently the radius-$t$ Hamming balls around codewords tile the space with no overlap or gap.
-
-The sphere-packing condition is
-
-$$
-\sum_{L=0}^{t}\binom{n}{L}(q-1)^L=q^{n-k},
-$$
-
-the ball volume on the left, the space size divided by the code size on the right. For binary Hamming codes with $t=1$, the left side is $1+n=1+(2^s-1)=2^s$, matching $q^{n-k}=2^s$.
-
-Perfect codes are rare because this is a very tight Diophantine equation in $n$, $t$, and $q$. Over the binary alphabet only Hamming codes and the $(23,12,7)$ Golay code qualify; over $\mathbb F_3$ there is additionally the $(11,6,5)$ ternary Golay code. For most parameters the balls must overlap or leave gaps.
+> **Reference answer**: A perfect code has every syndrome correspond to an error of weight at most $t$, equivalently the radius-$t$ Hamming balls around codewords tile the space with no overlap or gap.
+>
+> The sphere-packing condition is
+>
+> $$
+> \sum_{L=0}^{t}\binom{n}{L}(q-1)^L=q^{n-k},
+> $$
+>
+> the ball volume on the left, the space size divided by the code size on the right. For binary Hamming codes with $t=1$, the left side is $1+n=1+(2^s-1)=2^s$, matching $q^{n-k}=2^s$.
+>
+> Perfect codes are rare because this is a very tight Diophantine equation in $n$, $t$, and $q$. Over the binary alphabet only Hamming codes and the $(23,12,7)$ Golay code qualify; over $\mathbb F_3$ there is additionally the $(11,6,5)$ ternary Golay code. For most parameters the balls must overlap or leave gaps.
 
 ## Relation to neighbouring lectures
 

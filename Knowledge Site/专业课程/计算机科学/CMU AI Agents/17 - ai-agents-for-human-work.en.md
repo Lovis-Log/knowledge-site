@@ -2,7 +2,7 @@
 slug: "17-ai-agents-for-human-work"
 title: "AI Agents for Human Work: Tasks, Environments, Evaluation, and the Future of Work"
 summary: "A reality check on agent capability against the actual distribution of human work: how benchmarks are built from O*NET, freelance markets and computer-use traces, how environments and rubrics are constructed, why evaluation of fuzzy work remains hard, and what lies beyond correctness for the future of work."
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "ai-agents"
@@ -76,6 +76,8 @@ Two specific readings of the automation-speed figure matter:
 
 On the other side of the news, some organizations rehire humans after trying AI because the output did not meet practical needs. The lecture's plan follows: technical progress on tasks, environments, and evaluation; then dimensions beyond capability; then the future of work.
 
+> **Pitfall**: Benchmark progress covers a narrow, engineering-heavy slice of human work; headline charts depend on thresholds (50% success) and proxies (human completion time) that need interpretation.
+
 ## Tasks: mapping human work
 
 ### O*NET and GDPval
@@ -147,6 +149,8 @@ Two persistent difficulties remain, at least in open academic research:
 - **Proprietary software**: open equivalents are not the same product. Google Docs has a polished interface; the deployable open substitute LibreOffice looks and behaves very differently. An agent that does well on LibreOffice may not do well on Google Docs — a sim-to-real gap for digital agents.
 - **Limited access to realistic data**: The Agent Company tables are plain database-style tables, while real finance spreadsheets have elaborate formatting, colors, formulas, and carefully designed figures. Companies keep such data private.
 
+> **Key takeaway**: Environments face a digital sim-to-real gap: open-source substitutes and synthetic or public data differ from proprietary tools and messy real spreadsheets.
+
 ## Evaluation: verifiable and fuzzy tasks
 
 ### Two ends of a spectrum
@@ -197,6 +201,15 @@ Static test sets also cause **contamination**: models can be trained on the test
 
 Asked how to keep a live benchmark from saturating or leaking, the speaker says the key is making **benchmark creation scalable and automatic**: either hire many people continuously, or automate the collection pipeline. SWE-bench construction from GitHub issues is partly automatable, though the rise of AI-written commits raises the question of whether those belong in a benchmark. Crucially, "automatic" does not mean agents inventing benchmarks: sources still come from humans (recorded behavior, O*NET-based software rankings), while the collection process itself is automated.
 
+> **Architecture comparison: verifiable versus fuzzy tasks**
+>
+> | Dimension | Verifiable tasks | Fuzzy tasks |
+> | --- | --- | --- |
+> | Criterion | Deterministic checks such as unit tests or formal proofs | Rubrics and LLM judges |
+> | Strength | Clear signal, automatable | Covers open-ended real work |
+> | Risk | Narrow and easy to optimize against | Self-preference, randomness and position bias in judges |
+> | Requirement | Reproducible tasks and environments | High-quality rubrics and human calibration |
+
 ## Beyond task correctness
 
 Correctness is only one dimension of what matters in practice.
@@ -217,6 +230,8 @@ A popular agent framework this year impressed people with its capability, but mu
 
 Work is not only productivity; some tasks carry value for the people doing them. One study plots how much joy a task brings (vertical axis) against how exposed it is to AI automation (horizontal axis). Automation concentrates on tasks people find joyful, while mundane, redundant work is less automated. This connects back to JobBench's question: automate whatever humans do, or automate what humans want automated?
 
+> **Key takeaway**: Beyond correctness, agents must fit human interaction styles, use time efficiently, respect permissions and privacy, and avoid automating away the parts of work people value. The future likely involves augmentation, shifting skill value, and continuous adaptation rather than a fixed set of jobs disappearing.
+
 ## The future of human work
 
 With an explicit disclaimer that she is not an economist, the speaker offers several interpretations:
@@ -233,33 +248,30 @@ With an explicit disclaimer that she is not an economist, the speaker offers sev
 
 ## Takeaways
 
-- Benchmark progress covers a narrow, engineering-heavy slice of human work; headline charts depend on thresholds (50% success) and proxies (human completion time) that need interpretation.
 - Building tasks for human work means choosing a labor-market source (O*NET, freelance platforms, wanted-automation surveys, recorded computer use) and worrying about construct validity, diversity, statistical power, and contamination.
-- Environments face a digital sim-to-real gap: open-source substitutes and synthetic or public data differ from proprietary tools and messy real spreadsheets.
 - Verifiable tasks are easy to hill-climb on; fuzzy tasks need rubrics and LLM judges, which suffer from self-bias, randomness, visual-position bias, and rubric saturation. Good rubrics come from trained, motivated experts or from iterative evolution with feedback.
-- Beyond correctness, agents must fit human interaction styles, use time efficiently, respect permissions and privacy, and avoid automating away the parts of work people value. The future likely involves augmentation, shifting skill value, and continuous adaptation rather than a fixed set of jobs disappearing.
 
 ## Check your understanding
 
 **1. Why does the speaker say high benchmark scores describe only about 5% of human work?**
 
-Reference answer: When you compare where agent benchmarks are built (measured by number of benchmark examples) with the distribution of human work by employment and output, they are sharply misaligned. Benchmarks cluster on engineering-focused work, while most other occupations and task types are barely represented. So high scores on coding, math, or professional benchmarks show capability on a small, unrepresentative slice, not on human work in general. The Remote Labor Index, built from real freelance tasks, had best-agent success around 20%, illustrating the gap.
+> **Reference answer**: When you compare where agent benchmarks are built (measured by number of benchmark examples) with the distribution of human work by employment and output, they are sharply misaligned. Benchmarks cluster on engineering-focused work, while most other occupations and task types are barely represented. So high scores on coding, math, or professional benchmarks show capability on a small, unrepresentative slice, not on human work in general. The Remote Labor Index, built from real freelance tasks, had best-agent success around 20%, illustrating the gap.
 
 **2. What two measurement issues weaken the "automation doubles every few months" chart?**
 
-Reference answer: First, a task is credited when the agent reaches a 50% success rate, which is far below what high-stakes real work requires (often above 90%). Second, task difficulty or autonomy is estimated by human completion time, but humans are sometimes slower than simple tools — counting words in a document is done in seconds by a built-in tool while an agent may take minutes. Thus the chart may overstate practical readiness. Alternatives such as cognitive load or procedural complexity are not yet settled either.
+> **Reference answer**: First, a task is credited when the agent reaches a 50% success rate, which is far below what high-stakes real work requires (often above 90%). Second, task difficulty or autonomy is estimated by human completion time, but humans are sometimes slower than simple tools — counting words in a document is done in seconds by a built-in tool while an agent may take minutes. Thus the chart may overstate practical readiness. Alternatives such as cognitive load or procedural complexity are not yet settled either.
 
 **3. What is construct validity, and give two ways a benchmark can fail it.**
 
-Reference answer: Construct validity is the degree to which a benchmark score provides evidence for claims about the target phenomenon — for example, whether a "finance report writing" benchmark's tasks and scores really support conclusions about that ability. Ways to fail it: using convenience templates (one template with swapped product names) so tasks lack diversity and complexity; sourcing too many tasks from one website or environment so they are redundant; using too few examples without statistical power to distinguish agents; and covering a slice of work misaligned with real occupational distribution. (Any two suffices with explanation.)
+> **Reference answer**: Construct validity is the degree to which a benchmark score provides evidence for claims about the target phenomenon — for example, whether a "finance report writing" benchmark's tasks and scores really support conclusions about that ability. Ways to fail it: using convenience templates (one template with swapped product names) so tasks lack diversity and complexity; sourcing too many tasks from one website or environment so they are redundant; using too few examples without statistical power to distinguish agents; and covering a slice of work misaligned with real occupational distribution. (Any two suffices with explanation.)
 
 **4. Why do rubric-based LLM judges help on fuzzy tasks, and what are their main failure modes?**
 
-Reference answer: They help because open-ended artifacts (slides, reports, designs) have no single correct answer or test, and asking for a single score is unstable and hard to interpret. A rubric breaks evaluation into items; the model gives a binary pass/fail per item and the results are aggregated, which is more stable, fair, and controllable. Failure modes: self-bias (models score their own outputs higher, even with rubrics), randomness across repeated judgments, poor visual judgment and position bias (preferring the left image), and low-quality rubrics — LLM-generated rubrics often saturate near the top and fail to separate good from bad solutions; human rubrics are better only when annotators are trained and motivated.
+> **Reference answer**: They help because open-ended artifacts (slides, reports, designs) have no single correct answer or test, and asking for a single score is unstable and hard to interpret. A rubric breaks evaluation into items; the model gives a binary pass/fail per item and the results are aggregated, which is more stable, fair, and controllable. Failure modes: self-bias (models score their own outputs higher, even with rubrics), randomness across repeated judgments, poor visual judgment and position bias (preferring the left image), and low-quality rubrics — LLM-generated rubrics often saturate near the top and fail to separate good from bad solutions; human rubrics are better only when annotators are trained and motivated.
 
 **5. Why is "automatic benchmark creation" not the same as "letting agents invent benchmarks", and what problem does a live benchmark solve?**
 
-Reference answer: Live benchmarks like LiveCodeBench address contamination and saturation by continually adding newly released problems that models have not seen; creating them requires a scalable, automatic pipeline. But the ground truth should still come from humans — recorded human computer-use behavior, real GitHub issues, O*NET-ranked software — with automation running the collection and processing, because agent-synthesized tasks are bounded by current agent capability and tend to be simple or uninteresting. Using agents to invent tasks or environments without a human information source adds little reliable signal.
+> **Reference answer**: Live benchmarks like LiveCodeBench address contamination and saturation by continually adding newly released problems that models have not seen; creating them requires a scalable, automatic pipeline. But the ground truth should still come from humans — recorded human computer-use behavior, real GitHub issues, O*NET-ranked software — with automation running the collection and processing, because agent-synthesized tasks are bounded by current agent capability and tend to be simple or uninteresting. Using agents to invent tasks or environments without a human information source adds little reliable signal.
 
 ## Connections
 

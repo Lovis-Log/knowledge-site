@@ -2,7 +2,7 @@
 slug: "31-change-of-basis"
 title: "Change of Basis and Image Compression: Three Tests for a Good Basis"
 summary: "A change of basis solves P = Wc; a good basis is fast, sparse, and ideally orthogonal. JPEG uses small Fourier blocks, wavelets compete with it, and one transformation in two bases yields similar matrices."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -36,23 +36,13 @@ Changing basis aims at a different representation in which **a few coefficients 
 | Time | Topic |
 | --- | --- |
 | 0:07 | Image compression and change of basis |
-| 1:38 | The central question of change of basis |
 | 3:02 | Pixels, lossless compression, information |
-| 3:28 | The data in a $512\times512$ image |
-| 6:52 | Neighbouring pixels are highly correlated |
 | 7:59 | The first good basis vector: all ones |
-| 11:07 | The JPEG basis and 8 by 8 blocks |
 | 13:46 | Change basis, compress, change back |
-| 14:43 | Lossy compression: discarding small coefficients |
 | 17:26 | The fingerprint compression story |
-| 22:00 | Constructing the wavelet basis |
 | 24:21 | Representing an image by basis coefficients |
-| 28:46 | A good basis must be fast and sparse |
-| 30:54 | The fast wavelet transform |
 | 31:14 | The wavelet basis is not orthonormal |
-| 35:56 | How a matrix relates under two bases |
 | 39:52 | $A$ and $B$ are similar |
-| 43:18 | Finding the matrix in the new basis |
 | 47:08 | An eigenvector basis diagonalizes the matrix |
 
 ## What a good basis should contain
@@ -189,12 +179,16 @@ This is why diagonalization matters: it writes the transformation as independent
 
 ## Common mistakes
 
+> **Pitfall**: Thinking a basis change alters the vector or causes compression: changes of basis are lossless, compression comes from thresholding small coefficients, and orthogonal bases need not be sparse.
+
 1. **Thinking a change of basis changes the vector.** The vector is unchanged; only its coordinates change.
 2. **Attributing compression to the change of basis.** The basis change is lossless; compression comes from thresholding small coefficients.
 3. **Ignoring speed in favor of compression ratio.** A basis with a spectacular ratio but a slow transform is useless in practice.
 4. **Assuming all orthogonal bases are equally good.** Orthogonality makes inversion convenient; sparsity depends on how well the basis matches the signal.
 
 ## Takeaways
+
+> **Key takeaway**: A basis change is $\mathbf{p}=W\mathbf{c}$, $\mathbf{c}=W^{-1}\mathbf{p}$; one transformation in two bases gives similar matrices $B=M^{-1}AM$; a good basis is fast, sparse, and preferably orthogonal.
 
 - An image is a high-dimensional vector, and the standard basis ignores local correlation.
 - A good basis is fast, sparse, and preferably orthogonal.
@@ -207,23 +201,23 @@ This is why diagonalization matters: it writes the transformation as independent
 
 **1. Why is the standard basis inefficient for an image that is a single solid color?**
 
-Reference answer: Each coordinate direction of the standard basis corresponds to a single pixel, so representing a solid $8\times8$ block needs $64$ nonzero coefficients — one per pixel — even though the values are nearly identical. The real structure of a solid block is one amplitude along the all-ones direction; that direction is not in the standard basis, so it must be assembled from many coordinates. The standard basis ignores the strong correlation between neighbouring pixels, so the number of coefficients cannot shrink and compression has nothing to exploit.
+> **Reference answer**: Each coordinate direction of the standard basis corresponds to a single pixel, so representing a solid $8\times8$ block needs $64$ nonzero coefficients — one per pixel — even though the values are nearly identical. The real structure of a solid block is one amplitude along the all-ones direction; that direction is not in the standard basis, so it must be assembled from many coordinates. The standard basis ignores the strong correlation between neighbouring pixels, so the number of coefficients cannot shrink and compression has nothing to exploit.
 
 **2. Which JPEG step is lossless, and which is lossy?**
 
-Reference answer: The basis change $x=Wc$ is lossless: it merely rewrites the $64$ pixel values as $64$ Fourier (cosine) coefficients, and $c=W^{-1}x$ recovers them exactly. Thresholding $\hat c=\operatorname{threshold}(c)$ is lossy: coefficients with small magnitude are set to zero and that information is gone for good. Reconstruction $\hat x=W\hat c$ is exact for the retained coefficients, but cannot restore the discarded ones. Compression therefore happens in the thresholding step, not in the basis change.
+> **Reference answer**: The basis change $x=Wc$ is lossless: it merely rewrites the $64$ pixel values as $64$ Fourier (cosine) coefficients, and $c=W^{-1}x$ recovers them exactly. Thresholding $\hat c=\operatorname{threshold}(c)$ is lossy: coefficients with small magnitude are set to zero and that information is gone for good. Reconstruction $\hat x=W\hat c$ is exact for the retained coefficients, but cannot restore the discarded ones. Compression therefore happens in the thresholding step, not in the basis change.
 
 **3. Why can a wavelet basis be both fast and orthogonal?**
 
-Reference answer: Fast, because every Haar wavelet vector has entries in $\{1,-1,0\}$, so the forward and inverse transforms need only additions and subtractions — no multiplications — and the fast wavelet transform on a signal of length $n$ costs $O(n)$. Orthogonal, because the vectors have pairwise zero inner products; for example $(1,1,1,1,-1,-1,-1,-1)$ and $(1,1,-1,-1,0,0,0,0)$ have inner product $1+1-1-1=0$. After normalization $W^{-1}=W^{\mathsf T}$, so the inverse is as cheap as the forward transform and numerically stable. Both properties come from the same $\pm1$ structure, which is why they hold together.
+> **Reference answer**: Fast, because every Haar wavelet vector has entries in $\{1,-1,0\}$, so the forward and inverse transforms need only additions and subtractions — no multiplications — and the fast wavelet transform on a signal of length $n$ costs $O(n)$. Orthogonal, because the vectors have pairwise zero inner products; for example $(1,1,1,1,-1,-1,-1,-1)$ and $(1,1,-1,-1,0,0,0,0)$ have inner product $1+1-1-1=0$. After normalization $W^{-1}=W^{\mathsf T}$, so the inverse is as cheap as the forward transform and numerically stable. Both properties come from the same $\pm1$ structure, which is why they hold together.
 
 **4. What goes wrong with a basis that is orthogonal but not sparse?**
 
-Reference answer: Orthogonality makes inversion easy ($W^{-1}=W^{\mathsf T}$) and numerically stable, but compression depends on how many coefficients are small. If the representation is not sparse, the signal's energy is spread over many coefficients: thresholding would discard genuinely important information, forcing you either to keep many coefficients (low compression) or to accept visible reconstruction error. The standard basis is the extreme case — orthogonal, yet completely non-sparse for natural images, so dropping $90\%$ of pixels darkens and damages the picture. Orthogonality is only one of the three criteria and cannot substitute for sparsity.
+> **Reference answer**: Orthogonality makes inversion easy ($W^{-1}=W^{\mathsf T}$) and numerically stable, but compression depends on how many coefficients are small. If the representation is not sparse, the signal's energy is spread over many coefficients: thresholding would discard genuinely important information, forcing you either to keep many coefficients (low compression) or to accept visible reconstruction error. The standard basis is the extreme case — orthogonal, yet completely non-sparse for natural images, so dropping $90\%$ of pixels darkens and damages the picture. Orthogonality is only one of the three criteria and cannot substitute for sparsity.
 
 **5. If $B=M^{-1}AM$, what do the columns of $M$ represent in the new basis?**
 
-Reference answer: The columns of $M$ are the coordinates of the new basis vectors expressed in the old basis. If the old basis is $v_1,\dots,v_n$ and the new one is $w_1,\dots,w_n$, column $j$ holds the coefficients of $w_j$ in the old basis. Thus $M$ converts new coordinates to old ones: if $x_{\text{new}}$ holds the coordinates of a vector in the new basis, then $x_{\text{old}}=Mx_{\text{new}}$. The formula $B=M^{-1}AM$ says exactly this: translate new coordinates to old with $M$, apply $A$, and translate back with $M^{-1}$.
+> **Reference answer**: The columns of $M$ are the coordinates of the new basis vectors expressed in the old basis. If the old basis is $v_1,\dots,v_n$ and the new one is $w_1,\dots,w_n$, column $j$ holds the coefficients of $w_j$ in the old basis. Thus $M$ converts new coordinates to old ones: if $x_{\text{new}}$ holds the coordinates of a vector in the new basis, then $x_{\text{old}}=Mx_{\text{new}}$. The formula $B=M^{-1}AM$ says exactly this: translate new coordinates to old with $M$, apply $A$, and translate back with $M^{-1}$.
 
 ## How this connects to the course
 

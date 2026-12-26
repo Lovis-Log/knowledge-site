@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 600" role="img" aria-labelledby="title desc">
+<title id="title">Max-flow = Min-cut: value 9 on one network</title>
+<desc id="desc">A six-vertex network with edges labelled flow/capacity: s→a 7/7, s→b 2/5, a→c 4/4, a→d 3/3, b→d 2/5, c→t 4/4, d→t 5/5. The two gold cut edges c→t and d→t are saturated and sum to capacity 9, equal to total flow 9, so max-flow equals min-cut.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1b2b45"/></marker>
+<marker id="arrowCut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7d5a1e"/></marker>
+</defs>
+<rect width="720" height="600" fill="#fbf9f5"/>
+<text x="36" y="46" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="28" font-weight="700" fill="#1b2b45">Max-flow = Min-cut: 9 on one network</text>
+<text x="36" y="82" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="23" fill="#5d6574">Labels: flow / capacity · Gold cut edges are saturated</text>
+<line x1="96" y1="300" x2="255" y2="180" stroke="#1b2b45" stroke-width="4" marker-end="url(#arrow)" opacity="0.9"/>
+<line x1="96" y1="300" x2="255" y2="420" stroke="#1b2b45" stroke-width="4" marker-end="url(#arrow)" opacity="0.9"/>
+<line x1="255" y1="180" x2="440" y2="180" stroke="#1b2b45" stroke-width="4" marker-end="url(#arrow)" opacity="0.9"/>
+<line x1="255" y1="180" x2="440" y2="420" stroke="#1b2b45" stroke-width="4" marker-end="url(#arrow)" opacity="0.9"/>
+<line x1="255" y1="420" x2="440" y2="420" stroke="#1b2b45" stroke-width="4" marker-end="url(#arrow)" opacity="0.9"/>
+<line x1="440" y1="180" x2="625" y2="300" stroke="#7d5a1e" stroke-width="6" marker-end="url(#arrowCut)"/>
+<line x1="440" y1="420" x2="625" y2="300" stroke="#7d5a1e" stroke-width="6" marker-end="url(#arrowCut)"/>
+<circle cx="96" cy="300" r="27" fill="#7d5a1e" stroke="#fbf9f5" stroke-width="3"/>
+<text x="96" y="309" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#fbf9f5" text-anchor="middle">s</text>
+<circle cx="255" cy="180" r="27" fill="#1b2b45" stroke="#fbf9f5" stroke-width="3"/>
+<text x="255" y="189" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#fbf9f5" text-anchor="middle">a</text>
+<circle cx="255" cy="420" r="27" fill="#1b2b45" stroke="#fbf9f5" stroke-width="3"/>
+<text x="255" y="429" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#fbf9f5" text-anchor="middle">b</text>
+<circle cx="440" cy="180" r="27" fill="#1b2b45" stroke="#fbf9f5" stroke-width="3"/>
+<text x="440" y="189" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#fbf9f5" text-anchor="middle">c</text>
+<circle cx="440" cy="420" r="27" fill="#1b2b45" stroke="#fbf9f5" stroke-width="3"/>
+<text x="440" y="429" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#fbf9f5" text-anchor="middle">d</text>
+<circle cx="625" cy="300" r="27" fill="#1b2b45" stroke="#fbf9f5" stroke-width="3"/>
+<text x="625" y="309" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#fbf9f5" text-anchor="middle">t</text>
+<g font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="26" font-weight="700" text-anchor="middle">
+<text x="141" y="232" fill="#1b2b45" stroke="#fbf9f5" stroke-width="5" paint-order="stroke">7/7</text>
+<text x="146" y="392" fill="#1b2b45" stroke="#fbf9f5" stroke-width="5" paint-order="stroke">2/5</text>
+<text x="348" y="163" fill="#1b2b45" stroke="#fbf9f5" stroke-width="5" paint-order="stroke">4/4</text>
+<text x="323" y="309" fill="#1b2b45" stroke="#fbf9f5" stroke-width="5" paint-order="stroke">3/3</text>
+<text x="348" y="455" fill="#1b2b45" stroke="#fbf9f5" stroke-width="5" paint-order="stroke">2/5</text>
+<text x="522" y="220" fill="#7d5a1e" stroke="#fbf9f5" stroke-width="5" paint-order="stroke">4/4</text>
+<text x="514" y="394" fill="#7d5a1e" stroke="#fbf9f5" stroke-width="5" paint-order="stroke">5/5</text>
+</g>
+<rect x="28" y="482" width="664" height="98" rx="14" fill="#f3eee4" stroke="#d8d0c2" stroke-width="1.5"/>
+<g font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="23" fill="#1b2b45">
+<text x="46" y="510">Gold cut edges c→t, d→t are full: capacity 4+5=9.</text>
+<text x="46" y="538">Flow out of s is 7+2=9, matching the cut, so optimal.</text>
+<text x="46" y="566">Every cut bounds every flow; equality proves tightness.</text>
+</g>
+</svg>

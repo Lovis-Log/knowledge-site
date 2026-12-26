@@ -2,7 +2,7 @@
 slug: "01-vectors"
 title: "Vectors: An Arrow and a List of Numbers Are the Same Thing"
 summary: "Physicists see vectors as arrows in space, programmers see them as ordered lists of numbers, mathematicians ask only that they can be added and scaled. Linear algebra's real power lies in translating between these views."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [vectors, coordinates, vector-addition, scalar-multiplication]
@@ -25,6 +25,8 @@ Linear algebra offers three stories about what a vector is, and they describe th
 The third is the most abstract and the easiest to turn into empty words. This series handles it by setting it aside: build intuition with the first view, compute with the second, and return to the third in chapter 16.
 
 This chapter establishes the two most basic facts: **how arrows and lists correspond one-to-one**, and **the only two operations vectors have** — addition and scalar multiplication.
+
+> **Key takeaway**: Vectors appear as arrows, coordinate lists, and abstract objects: this series centres on arrows rooted at the origin, coordinates are instructions for walking to the tip, and vector addition composes two moves.
 
 ## Timeline
 
@@ -140,6 +142,8 @@ When he animates mathematics, the workflow is exactly this: think through what h
 
 So the skill is not picking a side but **switching freely**. Every later chapter repeats the move: build intuition geometrically, then translate it into computation.
 
+> **Pitfall**: Arrows are rooted at the origin in linear algebra because coordinates need a shared reference point; in physics a vector may slide freely, but writing numbers forces a chosen origin.
+
 ## What this chapter establishes
 
 - Vectors have three readings: physical arrows, computational lists, abstract mathematical objects.
@@ -155,20 +159,20 @@ So the skill is not picking a side but **switching freely**. Every later chapter
 
 **1. Why must arrows be rooted at the origin in linear algebra but not in physics?**
 
-Answer: because linear algebra describes vectors with coordinates, and coordinates are positions relative to an origin. Only when the tail sits at the origin does "the tip's position" correspond one-to-one with "this pair of numbers." Physics cares only about length and direction, so an arrow may be slid anywhere; as soon as numbers are needed, a common reference point must be chosen, and the origin is that reference.
+> **Reference answer**: because linear algebra describes vectors with coordinates, and coordinates are positions relative to an origin. Only when the tail sits at the origin does "the tip's position" correspond one-to-one with "this pair of numbers." Physics cares only about length and direction, so an arrow may be slid anywhere; as soon as numbers are needed, a common reference point must be chosen, and the origin is that reference.
 
 **2. Why is addition defined tip to tail rather than componentwise?**
 
-Answer: componentwise addition is a **consequence** of tip-to-tail in coordinates, not the definition. The motivation is composition of movements: take one step, then another, and the net effect equals a single step along the sum. That geometric definition is compatible with decomposing into "along $x$, along $y$," which is why it expands into componentwise addition. Starting from componentwise addition instead would leave unexplained why the operation corresponds to composing motion in space.
+> **Reference answer**: componentwise addition is a **consequence** of tip-to-tail in coordinates, not the definition. The motivation is composition of movements: take one step, then another, and the net effect equals a single step along the sum. That geometric definition is compatible with decomposing into "along $x$, along $y$," which is why it expands into componentwise addition. Starting from componentwise addition instead would leave unexplained why the operation corresponds to composing motion in space.
 
 **3. Are $\begin{bmatrix}1\\2\end{bmatrix}$ and $\begin{bmatrix}2\\1\end{bmatrix}$ the same vector?**
 
-Answer: no. As arrows, the first is "right 1, up 2" and the second is "right 2, up 1" — different directions. As lists, a different order is a different list. Both views agree here. Only in the purely physical reading, where position is irrelevant and only length and direction matter, would one need a separate check — and even then they differ in direction, so they remain distinct.
+> **Reference answer**: no. As arrows, the first is "right 1, up 2" and the second is "right 2, up 1" — different directions. As lists, a different order is a different list. Both views agree here. Only in the purely physical reading, where position is irrelevant and only length and direction matter, would one need a separate check — and even then they differ in direction, so they remain distinct.
 
 **4. What do multiplying by $-1$ and by $1$ do geometrically?**
 
-Answer: multiplying by 1 changes nothing; multiplying by $-1$ rotates the vector by 180 degrees with length unchanged. More generally, multiplying by a negative $-\lambda$ (with $\lambda>0$) flips and then scales by $\lambda$. Numerically, every component changes sign.
+> **Reference answer**: multiplying by 1 changes nothing; multiplying by $-1$ rotates the vector by 180 degrees with length unchanged. More generally, multiplying by a negative $-\lambda$ (with $\lambda>0$) flips and then scales by $\lambda$. Numerically, every component changes sign.
 
 **5. Why is "translating between the two views" more important than "picking the right view"?**
 
-Answer: because each view solves a different problem. Geometry supplies intuition — why an operation looks the way it does and what it accomplishes globally. Numbers supply computability — handing the operation to a machine, and coping with high dimensions. The hard part is rarely understanding one side; it is knowing which side a given problem needs, and how to carry a conclusion from one to the other. Most techniques in the subject — matrices, determinants, eigenvectors — are products of exactly that translation.
+> **Reference answer**: because each view solves a different problem. Geometry supplies intuition — why an operation looks the way it does and what it accomplishes globally. Numbers supply computability — handing the operation to a machine, and coping with high dimensions. The hard part is rarely understanding one side; it is knowing which side a given problem needs, and how to carry a conclusion from one to the other. Most techniques in the subject — matrices, determinants, eigenvectors — are products of exactly that translation.

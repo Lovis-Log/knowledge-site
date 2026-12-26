@@ -2,7 +2,7 @@
 slug: 04-functions-and-scope
 title: "Functions, Parameters and Scope"
 summary: "Chapter 4 of the long-form course: define reusable logic with def, work with positional and keyword parameters and defaults, understand local versus global scope, and see why return differs from print."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [computer-science]
 tags: [python, functions, parameters, scope, return]
@@ -27,13 +27,11 @@ One distinction drives the whole chapter and all later code: **`print` only disp
 | 2:06:10 | Why functions: avoid repetition, package complex logic |
 | 2:07:40 | Syntax: `def`, name, parentheses, colon, indentation |
 | 2:09:11 | Calling; defining alone does nothing |
-| 2:10:29 | Naming: snake_case, verb first |
 | 2:14:52 | Parameters: giving functions input |
 | 2:17:34 | Positional parameters and order; 2:19:23 keyword arguments |
 | 2:19:48 | Defaults: parameters without defaults must come first |
 | 2:23:01 | Local versus global variables |
 | 2:29:07 | `return`: handing the result back |
-| 2:33:17 | Composing expressions with return values |
 | 2:35:57 | Returning several values |
 | 2:38:25 | External tools: modules, packages, the start of import |
 
@@ -67,6 +65,8 @@ def greet():
 - four spaces: the body.
 
 Prefer names such as `calculate_total` or `send_email` over `thing` or `my_func`: the call site should read like a sentence.
+
+> **Pitfall**: `def name(params):` defines a function; defining alone does nothing.
 
 ## Parameters: giving functions input
 
@@ -156,6 +156,10 @@ calculate_total(price=100, tax_rate=0.08, discount=10)
 ```
 
 Called with keyword arguments, a wrong order still computes the right thing; the body computes tax first, then the total, keeping the steps visible.
+
+> **Design principle**: Parameters make functions dynamic; prefer keyword arguments once there is more than one.
+
+> **Pitfall**: Parameters with defaults must come last.
 
 ## Local and global variables
 
@@ -317,10 +321,7 @@ The difference is the namespace: after `from ... import ...` the names are direc
 
 ## Takeaways
 
-- `def name(params):` defines a function; defining alone does nothing.
 - Use snake_case names that start with a verb and read well at the call site.
-- Parameters make functions dynamic; prefer keyword arguments once there is more than one.
-- Parameters with defaults must come last.
 - Variables assigned inside a function are local; do not rely on globals — pass dependencies in.
 - `return` hands the value back, `print` only displays it.
 - Returning several values really returns a tuple.
@@ -330,7 +331,7 @@ The difference is the namespace: after `from ... import ...` the names are direc
 
 **1. Why does running a script that only defines `def greet(): ...` produce no output?**
 
-Reference answer: A `def` statement compiles the body into a function object and binds it to a name; it does not execute the body. The body runs only when `greet()` is called. So the script finishes after the definition with nothing printed.
+> **Reference answer**: A `def` statement compiles the body into a function object and binds it to a name; it does not execute the body. The body runs only when `greet()` is called. So the script finishes after the definition with nothing printed.
 
 **2. After `result = add(5, 10)`, what is `result` for each version, and why?**
 
@@ -342,11 +343,11 @@ def add(a, b):
     return a + b
 ```
 
-Reference answer: `add_print` has no `return`, so Python returns `None` by default and `result` is `None`; only 15 appears on screen. `add` returns 15, so `result` is 15 and can be used in further computation. The difference is display versus hand-back.
+> **Reference answer**: `add_print` has no `return`, so Python returns `None` by default and `result` is `None`; only 15 appears on screen. `add` returns 15, so `result` is 15 and can be used in further computation. The difference is display versus hand-back.
 
 **3. What error does `def greet(first_name="John", last_name):` raise, and what is the rule?**
 
-Reference answer: `SyntaxError: non-default argument follows default argument`. Parameters with defaults must come after all parameters without them, because omitted arguments are matched from the right; if a defaulted parameter comes first and a required one follows, the interpreter cannot tell which position was omitted. The correct form is `def greet(first_name, last_name="Doe")`.
+> **Reference answer**: `SyntaxError: non-default argument follows default argument`. Parameters with defaults must come after all parameters without them, because omitted arguments are matched from the right; if a defaulted parameter comes first and a required one follows, the interpreter cannot tell which position was omitted. The correct form is `def greet(first_name, last_name="Doe")`.
 
 **4. What does the code print, and how should the function obtain `discount` from outside?**
 
@@ -361,11 +362,11 @@ print(calculate_total(100))
 print(discount)
 ```
 
-Reference answer: `90` and `20`. The assignment inside the function creates a local variable that shadows the global; the function returns `100 - 10 = 90`, while the global `discount` stays 20. The right fix is not to depend on the global but to take it as a parameter: `def calculate_total(price, discount): return price - discount`, called with `discount=20`.
+> **Reference answer**: `90` and `20`. The assignment inside the function creates a local variable that shadows the global; the function returns `100 - 10 = 90`, while the global `discount` stays 20. The right fix is not to depend on the global but to take it as a parameter: `def calculate_total(price, discount): return price - discount`, called with `discount=20`.
 
 **5. Why is "returning several values" really returning one value?**
 
-Reference answer: `return first, last` first builds the tuple `(first, last)` and returns that tuple, so the function's real return value is a single tuple. At the call site, `f, l = ...` unpacks the tuple into two names; writing `pair = first_and_last(...)` shows the tuple itself.
+> **Reference answer**: `return first, last` first builds the tuple `(first, last)` and returns that tuple, so the function's real return value is a single tuple. At the call site, `f, l = ...` unpacks the tuple into two names; writing `pair = first_and_last(...)` shows the tuple itself.
 
 ## How it connects
 

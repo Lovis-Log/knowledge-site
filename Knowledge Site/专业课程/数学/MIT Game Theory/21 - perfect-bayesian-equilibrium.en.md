@@ -2,7 +2,7 @@
 slug: "21-perfect-bayesian-equilibrium"
 title: "Perfect Bayesian Equilibrium: Putting Beliefs into the Definition of Equilibrium"
 summary: "A two-item VCG example closes the auction block, then a small change to the entry game shows subgame perfection losing its bite under incomplete information. The application game reveals that credibility depends on beliefs at unreached nodes, so equilibrium must be upgraded from a strategy profile to an assessment — strategies plus a belief system — satisfying sequential rationality and belief consistency."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -35,21 +35,13 @@ The first half also closes the auction block with a VCG example on two items, wh
 | Time | Topic |
 | --- | --- |
 | 0:26 | A VCG example with two items, A and B |
-| 4:54 | Efficient allocation: A to bidder 1, B to bidder 2, total 11 |
-| 6:18 | Payments as externalities: $t_1=7-6$, $t_2=8-5$ |
 | 13:00 | Four boxes: static/dynamic against complete/incomplete information |
 | 16:39 | Incredible threats: reviewing the entry game |
-| 23:18 | A small change: two entry methods in one information set |
 | 28:03 | Why it fails: no proper subgame, so no bite |
 | 29:55 | The application game: what an optional essay actually screens |
-| 31:52 | Nature draws the type: passionate $P$ or not $N$, each with probability $\dfrac{1}{2}$ |
-| 35:03 | The school sees only whether an essay arrived, giving two information sets |
-| 41:19 | Candidate pooling equilibrium: both types submit |
 | 47:38 | With no essay the belief is $\dfrac{0}{0}$, hence undefined |
 | 51:58 | Conclusion: beliefs must be part of the equilibrium |
-| 53:30 | Defining an assessment: strategy profile plus belief system |
 | 59:14 | Sequential rationality: optimal at every information set |
-| 1:03:18 | Rejection must be credible, which requires $p\le \dfrac{2}{5}$ |
 | 1:07:05 | Separating equilibrium: the passionate submit, the rest do not |
 | 1:14:30 | Existence of the separating equilibrium requires $1\le c\le 2$ |
 
@@ -199,7 +191,7 @@ So the terminal payoffs (school, student) are:
 - unenthusiastic, no essay, admit: $(-2,\ 1)$
 - unenthusiastic, no essay, reject: $(0,\ 0)$
 
-Note that "essay submitted but rejected" still pays $c$ — a student in the room pointed this out and Ball corrected the board on the spot. It is easy to miss: the cost is sunk and is not refunded with the outcome.
+> **Pitfall**: Note that "essay submitted but rejected" still pays $c$ — a student in the room pointed this out and Ball corrected the board on the spot. It is easy to miss: the cost is sunk and is not refunded with the outcome.
 
 ### Information sets
 
@@ -226,7 +218,7 @@ $$
 
 Because both types submit, the essay event screens nothing and the posterior equals the prior.
 
-The school's expected payoff: admitting gives $\tfrac12(3)+\tfrac12(-2)=0.5>0$, rejecting gives 0. So admitting is optimal. ✓
+The school's expected payoff: admitting gives $\dfrac12(3)+\dfrac12(-2)=0.5>0$, rejecting gives 0. So admitting is optimal. ✓
 
 Now the students. Given "essay means admit, no essay means reject", a passionate student gets $2-c$ from submitting and 0 from not, so she submits whenever $c<2$; an unenthusiastic student gets $1-c$ versus 0, so she submits whenever $c<1$. Under $c<1$ both hold. ✓
 
@@ -251,7 +243,7 @@ The dividing line, though, is not $\dfrac{1}{2}$: with payoffs $3$ and $-2$ the 
 
 Ball says this is precisely the point he wants to convey: **the situation is genuinely murky**. Several beliefs are defensible, and credibility depends on which one is chosen.
 
-So the way out is not to find a cleverer application of Bayes' rule, but to concede that **beliefs themselves must be part of the equilibrium**. It is not enough to write down strategies; one must also write down what is believed at each information set.
+> **Key takeaway**: So the way out is not to find a cleverer application of Bayes' rule, but to concede that **beliefs themselves must be part of the equilibrium**. It is not enough to write down strategies; one must also write down what is believed at each information set.
 
 This also explains why the classroom produced several reasonable answers to "what should the school believe here" — the prior of $\dfrac{1}{2}$, the view that anyone skipping the essay cannot be keen, or a story about the applicant being busy preparing for an exam and therefore keener. Bayes' rule cannot rule any of them out; extra principles are needed, and supplying those principles is exactly what the dozen competing definitions attempt. This course chooses to impose **no restriction** for now.
 
@@ -259,21 +251,21 @@ This also explains why the classroom produced several reasonable answers to "wha
 
 The equilibrium becomes: both types submit; the school admits on an essay and rejects otherwise; the belief on seeing an essay is $\dfrac{1}{2}$; the belief on seeing no essay is $p$ (the probability of being passionate), with $1-p$ for unenthusiastic.
 
-$p$ is unconstrained by Bayes' rule but constrained by **sequential rationality**. At the "no essay" information set the school must choose reject, which pays 0, over admit, which pays
-
-$$
-p\cdot 3+(1-p)\cdot(-2)=5p-2 .
-$$
-
-Rejection is optimal exactly when
-
-$$
-0\ \ge\ 5p-2\quad\Longrightarrow\quad p\le \tfrac25 .
-$$
+> **Derivation** $p$ is unconstrained by Bayes' rule but constrained by **sequential rationality**. At the "no essay" information set the school must choose reject, which pays 0, over admit, which pays
+>
+> $$
+> p\cdot 3+(1-p)\cdot(-2)=5p-2 .
+> $$
+>
+> Rejection is optimal exactly when
+>
+> $$
+> 0\ \ge\ 5p-2\quad\Longrightarrow\quad p\le \frac25 .
+> $$
 
 So for any $p\le \dfrac{2}{5}$ — with $c<1$ still in force, so that both types want to submit — this is a perfect Bayesian equilibrium. Ball's phrasing: we have constructed a **family** of equilibria — same strategies, with the belief varying continuously over an interval.
 
-There is a mistake students often make, and Ball singles it out: **"p can be anything" does not mean "p can be omitted"**. Writing down an equilibrium requires choosing a specific $p$. The freedom is real, but the choice must actually be made.
+> **Pitfall**: There is a mistake students often make, and Ball singles it out: **"p can be anything" does not mean "p can be omitted"**. Writing down an equilibrium requires choosing a specific $p$. The freedom is real, but the choice must actually be made.
 
 ### The separating equilibrium: making the essay a signal
 
@@ -341,6 +333,8 @@ In the application game, the student has two information sets ($t_P$, $t_N$), bo
 1. **sequential rationality**, and
 2. **belief consistency**.
 
+> **Theorem (Perfect Bayesian equilibrium)** An assessment (a strategy profile plus a belief system) is a perfect Bayesian equilibrium if and only if it satisfies **sequential rationality** (optimal at every information set given beliefs) and **belief consistency** (beliefs on positive-probability information sets obey Bayes' rule).
+
 **Belief consistency**: beliefs agree with Bayes' rule — **wherever possible**.
 
 "Wherever possible" is vague, so Ball gives the precise version: **at every information set reached with positive probability under the strategy profile**. Reachability is judged from the strategy profile itself: given that everyone plays their strategies, some information sets are visited and some never are. Beliefs at the former must be computed by Bayes' rule; beliefs at the latter are entirely free.
@@ -360,7 +354,7 @@ Looking back at the two examples, the division of labour is clear:
 - **Belief consistency** handles "what can be computed must be computed". In the pooling equilibrium the posterior on an essay must be $\dfrac{1}{2}$, not an arbitrary $0.9$.
 - **Sequential rationality** handles "where it cannot be computed, it must still make sense". In the pooling equilibrium the posterior on no essay is free, but not free enough to make rejection a dominated action — hence $p\le \dfrac{2}{5}$.
 
-Together they exclude incredible threats: a threat is credible only if there exists a belief under which carrying it out is optimal. That is what subgame perfection was trying to do, restated in a form that survives incomplete information.
+> **Key takeaway**: Together they exclude incredible threats: a threat is credible only if there exists a belief under which carrying it out is optimal. That is what subgame perfection was trying to do, restated in a form that survives incomplete information.
 
 ## What this lecture establishes
 
@@ -375,24 +369,24 @@ Together they exclude incredible threats: a threat is credible only if there exi
 
 **1. In the VCG example, why does bidder 1 pay only 1 for an item worth 5, while bidder 2 pays 3 for one worth 6?**
 
-Payment is unrelated to what I receive and depends only on the loss I impose. Without bidder 1, bidder 2 could take both items (worth 7); with bidder 1 present she gets only B (worth 6), a loss of 1. Without bidder 2, bidder 1 could take both (worth 8); with bidder 2 present she gets only A (worth 5), a loss of 3. So the externalities are 1 and 3, and so are the payments.
+> **Reference answer**: Payment is unrelated to what I receive and depends only on the loss I impose. Without bidder 1, bidder 2 could take both items (worth 7); with bidder 1 present she gets only B (worth 6), a loss of 1. Without bidder 2, bidder 1 could take both (worth 8); with bidder 2 present she gets only A (worth 5), a loss of 3. So the externalities are 1 and 3, and so are the payments.
 
 **2. In the modified entry game, why are all three Nash equilibria subgame perfect?**
 
-Because a subgame must start at a single node and must not split an information set. After the modification firm 2's two nodes share one information set, so starting at either splits it, and starting at both violates the single-node requirement. The only subgame is the whole game, and subgame perfection reduces to "the whole thing is Nash", imposing nothing further.
+> **Reference answer**: Because a subgame must start at a single node and must not split an information set. After the modification firm 2's two nodes share one information set, so starting at either splits it, and starting at both violates the single-node requirement. The only subgame is the whole game, and subgame perfection reduces to "the whole thing is Nash", imposing nothing further.
 
 **3. In the pooling equilibrium, why can't Bayes' rule compute the belief at the "no essay" information set?**
 
-Because under that equilibrium both types submit, so the event "no essay" has probability zero. Bayes' rule reads $\Pr(A\mid B)=\Pr\dfrac{A\cap B}{\Pr(B)}$, undefined when the denominator is zero. This is not a computational inconvenience: conditional probability is simply not defined for zero-probability events.
+> **Reference answer**: Because under that equilibrium both types submit, so the event "no essay" has probability zero. Bayes' rule reads $\Pr(A\mid B)=\Pr\dfrac{A\cap B}{\Pr(B)}$, undefined when the denominator is zero. This is not a computational inconvenience: conditional probability is simply not defined for zero-probability events.
 
 **4. Why does the pooling equilibrium require $p\le \dfrac{2}{5}$ rather than allowing any $p$?**
 
-Because the school must choose rejection at the "no essay" information set. Rejection pays 0; admission pays $3p-2(1-p)=5p-2$. Rejection is optimal when $0\ge 5p-2$, i.e. $p\le \dfrac{2}{5}$. The belief is unconstrained by Bayes' rule but constrained by sequential rationality: if $p$ were larger the school would rather admit, so "no essay means rejection" would not be credible and the equilibrium would fail.
+> **Reference answer**: Because the school must choose rejection at the "no essay" information set. Rejection pays 0; admission pays $3p-2(1-p)=5p-2$. Rejection is optimal when $0\ge 5p-2$, i.e. $p\le \dfrac{2}{5}$. The belief is unconstrained by Bayes' rule but constrained by sequential rationality: if $p$ were larger the school would rather admit, so "no essay means rejection" would not be credible and the equilibrium would fail.
 
 **5. Why is the separating equilibrium's range $1\le c\le 2$, and what failure does each boundary represent?**
 
-The passionate must prefer submitting ($2-c$) to not ($0$), giving $c\le 2$; the unenthusiastic must prefer skipping ($0$) to submitting ($1-c$), giving $c\ge 1$. Below 1 the cost is so low that the unenthusiastic also write, the essay stops separating, and play returns to pooling. Above 2 the cost is so high that even the passionate do not write and nobody applies. The school therefore wants the cost in the middle.
+> **Reference answer**: The passionate must prefer submitting ($2-c$) to not ($0$), giving $c\le 2$; the unenthusiastic must prefer skipping ($0$) to submitting ($1-c$), giving $c\ge 1$. Below 1 the cost is so low that the unenthusiastic also write, the essay stops separating, and play returns to pooling. Above 2 the cost is so high that even the passionate do not write and nobody applies. The school therefore wants the cost in the middle.
 
 **6. What does each of "belief consistency" and "sequential rationality" accomplish, and is one alone enough?**
 
-Belief consistency ensures that computable posteriors are computed correctly: at positive-probability information sets the belief is uniquely determined by Bayes' rule and cannot be chosen freely. Sequential rationality ensures that where computation fails, play must still make sense: at every information set the action must be optimal given the belief. With consistency alone, beliefs at zero-probability sets could be arbitrary and credibility could not be assessed; with rationality alone, beliefs at positive-probability sets could be fabricated and the equilibrium would lose its grip. Only together do they pin down what can be computed and discipline what cannot.
+> **Reference answer**: Belief consistency ensures that computable posteriors are computed correctly: at positive-probability information sets the belief is uniquely determined by Bayes' rule and cannot be chosen freely. Sequential rationality ensures that where computation fails, play must still make sense: at every information set the action must be optimal given the belief. With consistency alone, beliefs at zero-probability sets could be arbitrary and credibility could not be assessed; with rationality alone, beliefs at positive-probability sets could be fabricated and the equilibrium would lose its grip. Only together do they pin down what can be computed and discipline what cannot.

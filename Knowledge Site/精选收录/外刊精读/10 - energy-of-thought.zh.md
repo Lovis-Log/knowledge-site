@@ -120,7 +120,7 @@ sources:
 | 16%、44%、40% | 产生动作电位、化学传递、维护和修复各占的份额 | 同一份能量预算下的三项比例 | [12] |
 | 约 50 万个 ATP 分子 | 在突触储存一比特信息的估算开销 | 按信息量计的分子消耗 | [12] |
 
-阅读提醒：作者把代谢约束当作检验模型的条件。数据中心的整体功率与单个大脑的功率衡量的是不同规模的系统，仅凭这组数字无法判断两者执行同一种任务时的效率。
+> **阅读提醒**：作者把代谢约束当作检验模型的条件。数据中心的整体功率与单个大脑的功率衡量的是不同规模的系统，仅凭这组数字无法判断两者执行同一种任务时的效率。
 
 ## 地道表达
 
@@ -137,6 +137,8 @@ sources:
 | **stay on task** | [22] "staying on task" | 保持专注、不跑题；常与 help、struggle to 搭配；不说 stay in task | 写作 | *Short breaks help students stay on task during long lessons.* 短暂休息有助于学生在长课上保持专注。 |
 | **cannot simply be assumed** | [26] "cannot simply be assumed" | 不能想当然；常用于学术论证，主语多为 that 从句或抽象名词；主语是评估者时可改用主动式 researchers cannot simply assume that ... | 写作 | *That the two methods measure the same thing cannot simply be assumed.* 不能想当然地认为这两种方法测量的是同一件事。 |
 | **take a metabolic turn** | [29] "take a ‘metabolic turn’" | 转向代谢视角；turn 前可换形容词或名词定语（take a computational turn）；不表示「转弯」 | 写作 | *The field took a computational turn in the 1990s.* 该领域在 20 世纪 90 年代转向计算研究。 |
+
+> **核心表达**：**dispose of waste**（处理、清除废物）；**be untethered from**（脱离、失去……的约束）；**a wild goose chase**（徒劳的追寻）；**open to revision**（可修订、可调整）。
 
 ## 术语与黑话补充
 

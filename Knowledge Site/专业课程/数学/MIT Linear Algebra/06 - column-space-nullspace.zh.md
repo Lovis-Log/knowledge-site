@@ -2,7 +2,7 @@
 slug: "06-column-space-nullspace"
 title: "列空间与零空间：矩阵产生的两个子空间"
 summary: "列空间回答「哪些 b 有解」，零空间回答「哪些 x 被送到零」。前者由列向量张成，后者由齐次方程的解组成；两者都是子空间，而 Ax=b 的解集不是。"
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -47,16 +47,12 @@ sources:
 | 时间 | 内容 |
 | --- | --- |
 | 2:04 | 三维中的平面与直线 |
-| 4:50 | 并集：把平面与直线放在一起 |
 | 6:14 | 并集是否仍是子空间 |
 | 7:21 | 交集是子空间 |
-| 9:45 | 交集的封闭性验证 |
 | 12:46 | $R^4$ 中的子空间 |
 | 16:19 | $A\mathbf{x}=\mathbf{b}$ 是否总有解 |
-| 26:22 | 哪些列可以扔掉而列空间不变 |
 | 29:12 | 零空间的定义 |
 | 31:10 | 求 $A$ 的零空间 |
-| 32:55 | 零空间是向量空间 |
 | 37:53 | 两个解相加仍在零空间 |
 | 43:53 | 子空间必须过原点 |
 
@@ -96,7 +92,7 @@ $$
 
 所以第三列没有带来新方向。列空间实际上是 $R^4$ 中的一个**二维子空间**（一个过原点的平面）。
 
-> **一句话总结：** 列空间就是「所有可能的 $A\mathbf{x}$」构成的集合；它的维度由真正独立的列的个数决定。
+> **关键结论**：列空间就是「所有可能的 $A\mathbf{x}$」构成的集合；它的维度由真正独立的列的个数决定。
 
 ### 与 $A\mathbf{x}=\mathbf{b}$ 的关系
 
@@ -155,21 +151,22 @@ $$
 
 几何上，这是 $R^3$ 中过原点的一条直线。
 
-### 为什么零空间一定是子空间
+> **推导**：为什么零空间一定是子空间
+>
+> 设 $A\mathbf{v}=\mathbf{0}$，$A\mathbf{w}=\mathbf{0}$。则
+>
+> $$
+> A(\mathbf{v}+\mathbf{w})=A\mathbf{v}+A\mathbf{w}=\mathbf{0}+\mathbf{0}=\mathbf{0},
+> $$
+>
+> 所以 $\mathbf{v}+\mathbf{w}$ 也在零空间。对数乘同理：
+>
+> $$
+> A(c\mathbf{v})=cA\mathbf{v}=c\mathbf{0}=\mathbf{0}.
+> $$
+>
+> 这里用到矩阵乘法的分配律与数乘可交换。零空间因此对线性组合封闭，是子空间。
 
-设 $A\mathbf{v}=\mathbf{0}$，$A\mathbf{w}=\mathbf{0}$。则
-
-$$
-A(\mathbf{v}+\mathbf{w})=A\mathbf{v}+A\mathbf{w}=\mathbf{0}+\mathbf{0}=\mathbf{0},
-$$
-
-所以 $\mathbf{v}+\mathbf{w}$ 也在零空间。对数乘同理：
-
-$$
-A(c\mathbf{v})=cA\mathbf{v}=c\mathbf{0}=\mathbf{0}.
-$$
-
-这里用到矩阵乘法的分配律与数乘可交换。零空间因此对线性组合封闭，是子空间。
 
 ## 关键对比：$A\mathbf{x}=\mathbf{b}$ 的解集不是子空间
 
@@ -219,53 +216,55 @@ $$
 - 零空间是子空间；非齐次方程的解集不是，它是零空间的一次平移。
 - 列数多于独立列数时，列空间维度下降；本例中第三列是前两列之和，列空间是二维的。
 
+> **易错点**：把非齐次方程的解集当子空间：它不过原点，只是零空间的一次平移；两个子空间的并集一般也不是子空间。
+
 ## 理解检验
 
 **1. 证明两个子空间的交集是子空间，并给出并集不是子空间的反例。**
 
-参考答案：设 $S,T$ 是子空间，$\mathbf{v},\mathbf{w}\in S\cap T$。由 $S$ 是子空间，$\mathbf{v}+\mathbf{w}\in S$；由 $T$ 是子空间，$\mathbf{v}+\mathbf{w}\in T$，所以 $\mathbf{v}+\mathbf{w}\in S\cap T$。数乘同理：$c\mathbf{v}\in S$ 且 $c\mathbf{v}\in T$。封闭性成立，交集是子空间。两个子空间都含零向量，所以交集至少包含 $\mathbf{0}$，不会是空集。
-并集的反例：在 $R^3$ 中取平面 $P=\{(x,y,0)\}$ 与直线 $L=\{(0,0,z)\}$。$\mathbf{u}=(1,0,0)\in P$，$\mathbf{w}=(0,0,1)\in L$，但
-$$
-\mathbf{u}+\mathbf{w}=(1,0,1),
-$$
-它的第三个分量不为 $0$，所以不在 $P$；第一个分量不为 $0$，所以不在 $L$。加法把向量带出了并集，因此 $P\cup L$ 不是子空间。
+> **参考答案**：设 $S,T$ 是子空间，$\mathbf{v},\mathbf{w}\in S\cap T$。由 $S$ 是子空间，$\mathbf{v}+\mathbf{w}\in S$；由 $T$ 是子空间，$\mathbf{v}+\mathbf{w}\in T$，所以 $\mathbf{v}+\mathbf{w}\in S\cap T$。数乘同理：$c\mathbf{v}\in S$ 且 $c\mathbf{v}\in T$。封闭性成立，交集是子空间。两个子空间都含零向量，所以交集至少包含 $\mathbf{0}$，不会是空集。
+> 并集的反例：在 $R^3$ 中取平面 $P=\{(x,y,0)\}$ 与直线 $L=\{(0,0,z)\}$。$\mathbf{u}=(1,0,0)\in P$，$\mathbf{w}=(0,0,1)\in L$，但
+> $$
+> \mathbf{u}+\mathbf{w}=(1,0,1),
+> $$
+> 它的第三个分量不为 $0$，所以不在 $P$；第一个分量不为 $0$，所以不在 $L$。加法把向量带出了并集，因此 $P\cup L$ 不是子空间。
 
 **2. 为什么本例的列空间不是整个 $R^4$？用「三个向量最多张成几维」回答。**
 
-参考答案：$A$ 是 $4\times3$，只有三个列向量，三个向量最多张成三维，永远到不了四维的 $R^4$。本例更弱：第三列等于前两列之和，$\mathbf{c}_3=\mathbf{c}_1+\mathbf{c}_2$，所以真正独立的方向只有两个，列空间是一个二维子空间（$R^4$ 中过原点的平面）。因此绝大多数 $\mathbf{b}\in R^4$ 落在平面外，对应的方程无解。
+> **参考答案**：$A$ 是 $4\times3$，只有三个列向量，三个向量最多张成三维，永远到不了四维的 $R^4$。本例更弱：第三列等于前两列之和，$\mathbf{c}_3=\mathbf{c}_1+\mathbf{c}_2$，所以真正独立的方向只有两个，列空间是一个二维子空间（$R^4$ 中过原点的平面）。因此绝大多数 $\mathbf{b}\in R^4$ 落在平面外，对应的方程无解。
 
 **3. 写出本例的零空间，并验证 $\mathbf{c}_1+\mathbf{c}_2-\mathbf{c}_3=\mathbf{0}$。**
 
-参考答案：验证列的组合：
-$$
-\begin{bmatrix}1\\2\\3\\4\end{bmatrix}+\begin{bmatrix}1\\1\\1\\1\end{bmatrix}-\begin{bmatrix}2\\3\\4\\5\end{bmatrix}
-=\begin{bmatrix}1+1-2\\2+1-3\\3+1-4\\4+1-5\end{bmatrix}
-=\begin{bmatrix}0\\0\\0\\0\end{bmatrix}.
-$$
-所以 $\mathbf{x}=(1,1,-1)^T$ 满足 $A\mathbf{x}=\mathbf{0}$，任何倍数也满足。零空间是
-$$
-N(A)=\left\{c\begin{bmatrix}1\\1\\-1\end{bmatrix}\ \middle|\ c\in R\right\},
-$$
-即 $R^3$ 中过原点的一条直线。
+> **参考答案**：验证列的组合：
+> $$
+> \begin{bmatrix}1\\2\\3\\4\end{bmatrix}+\begin{bmatrix}1\\1\\1\\1\end{bmatrix}-\begin{bmatrix}2\\3\\4\\5\end{bmatrix}
+> =\begin{bmatrix}1+1-2\\2+1-3\\3+1-4\\4+1-5\end{bmatrix}
+> =\begin{bmatrix}0\\0\\0\\0\end{bmatrix}.
+> $$
+> 所以 $\mathbf{x}=(1,1,-1)^T$ 满足 $A\mathbf{x}=\mathbf{0}$，任何倍数也满足。零空间是
+> $$
+> N(A)=\left\{c\begin{bmatrix}1\\1\\-1\end{bmatrix}\ \middle|\ c\in R\right\},
+> $$
+> 即 $R^3$ 中过原点的一条直线。
 
 **4. 为什么 $A\mathbf{x}=\mathbf{b}$（$\mathbf{b}\ne\mathbf{0}$）的解集不是子空间？**
 
-参考答案：子空间必须含零向量，而 $A\mathbf{0}=\mathbf{0}\ne\mathbf{b}$，所以零向量不是解，解集不含原点，直接出局。也可以从封闭性看：若 $\mathbf{x}_1,\mathbf{x}_2$ 都是解，则
-$$
-A(\mathbf{x}_1+\mathbf{x}_2)=\mathbf{b}+\mathbf{b}=2\mathbf{b}\ne\mathbf{b}
-$$
-（因为 $\mathbf{b}\ne\mathbf{0}$），两个解相加不再是解。所以解集对加法也不封闭。它的真实结构是「特解 + 零空间」，即零空间的一次平移。
+> **参考答案**：子空间必须含零向量，而 $A\mathbf{0}=\mathbf{0}\ne\mathbf{b}$，所以零向量不是解，解集不含原点，直接出局。也可以从封闭性看：若 $\mathbf{x}_1,\mathbf{x}_2$ 都是解，则
+> $$
+> A(\mathbf{x}_1+\mathbf{x}_2)=\mathbf{b}+\mathbf{b}=2\mathbf{b}\ne\mathbf{b}
+> $$
+> （因为 $\mathbf{b}\ne\mathbf{0}$），两个解相加不再是解。所以解集对加法也不封闭。它的真实结构是「特解 + 零空间」，即零空间的一次平移。
 
 **5. 已知一个特解与零空间，如何写出全部解？**
 
-参考答案：设 $\mathbf{x}_p$ 是一个特解，$N(A)$ 是零空间，则全部解为
-$$
-\mathbf{x}=\mathbf{x}_p+\mathbf{x}_n,\qquad \mathbf{x}_n\in N(A).
-$$
-两个方向都要验证：一方面，$A(\mathbf{x}_p+\mathbf{x}_n)=\mathbf{b}+\mathbf{0}=\mathbf{b}$，所以每个这样的向量都是解；另一方面，若 $\mathbf{x}$ 也是解，则 $A(\mathbf{x}-\mathbf{x}_p)=\mathbf{b}-\mathbf{b}=\mathbf{0}$，即 $\mathbf{x}-\mathbf{x}_p\in N(A)$，所以它一定写成这种形式，没有遗漏。在本例中就是
-$$
-\mathbf{x}=\begin{bmatrix}1\\0\\0\end{bmatrix}+c\begin{bmatrix}1\\1\\-1\end{bmatrix}.
-$$
+> **参考答案**：设 $\mathbf{x}_p$ 是一个特解，$N(A)$ 是零空间，则全部解为
+> $$
+> \mathbf{x}=\mathbf{x}_p+\mathbf{x}_n,\qquad \mathbf{x}_n\in N(A).
+> $$
+> 两个方向都要验证：一方面，$A(\mathbf{x}_p+\mathbf{x}_n)=\mathbf{b}+\mathbf{0}=\mathbf{b}$，所以每个这样的向量都是解；另一方面，若 $\mathbf{x}$ 也是解，则 $A(\mathbf{x}-\mathbf{x}_p)=\mathbf{b}-\mathbf{b}=\mathbf{0}$，即 $\mathbf{x}-\mathbf{x}_p\in N(A)$，所以它一定写成这种形式，没有遗漏。在本例中就是
+> $$
+> \mathbf{x}=\begin{bmatrix}1\\0\\0\end{bmatrix}+c\begin{bmatrix}1\\1\\-1\end{bmatrix}.
+> $$
 
 ## 与前后课的关系
 

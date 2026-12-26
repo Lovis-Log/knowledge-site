@@ -2,7 +2,7 @@
 slug: "05-planning-and-multi-agent"
 title: "Planning, Task Decomposition, and Multi-Agent Coordination"
 summary: "A plan is a structured representation of future actions; decomposition buys parallelism, specialization, and human oversight at the cost of rigidity and information loss. The real questions are when to replan and whether to spend compute thinking or acting."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "ai-agents"
@@ -54,24 +54,14 @@ The task has natural graph structure:
 | --- | --- |
 | 1:18 | Motivating task: a GPU purchase that takes hundreds of steps |
 | 3:31 | Decomposition: parallel sub-tasks and checking in with a person |
-| 7:04 | Plan mode in a coding agent |
 | 8:32 | What planning buys: trust, lower total cost, long-horizon tasks |
-| 12:05 | A plan as sub-goals, ordering and dependencies |
 | 14:36 | Chain of thought: letting the model think before answering |
-| 18:06 | Task decomposition: least-to-most and easier-first |
-| 23:00 | Programmatic control: writing the order of calls in code |
 | 24:24 | Why chain of thought is not enough: wrong steps cannot be undone |
 | 25:33 | Classical planning: logical state, preconditions, search |
-| 30:38 | Writing plans as code: API primitives and tool calls |
 | 33:50 | Workflows versus adaptive agents |
-| 37:45 | Modularity: optimizing each component separately |
 | 43:29 | Limits of software-company-style multi-agent role play |
-| 45:24 | Executability: filtering sub-tasks with a value function |
-| 47:29 | Environment feedback: replanning after failure |
-| 49:19 | Thinking versus acting: the cost of over-reasoning |
 | 55:49 | Long-horizon tasks: vending bench and compounding error |
 | 1:00:36 | Recursive agent optimization: sub-agents calling sub-agents |
-| 1:08:53 | Personal-assistant case: DAG decomposition and replanning |
 
 ## What planning buys
 
@@ -85,6 +75,10 @@ The task has natural graph structure:
 | Controllable context management | History compressed into a human-readable, editable artifact |
 
 Plan mode in coding agents (Cursor, Claude Code, Codex) follows this pattern: gather information with read-only actions, produce a natural-language plan, let the human edit or approve, then execute. Claude Code frames it as a permission mode in which only information-gathering actions are allowed during planning.
+
+> **Key takeaway**: A plan is a structured, task-specific, revisable representation of future actions.
+
+> **Pitfall**: Decomposition buys parallelism, specialization, trust, and visible progress at the cost of rigidity and information loss.
 
 ## From chain of thought to decomposition
 
@@ -155,6 +149,15 @@ The design space is a spectrum:
 
 The lecture also notes a trend: stronger models make much scaffolding unnecessary. On SWE-bench, highly tailored approaches such as agentless are no longer the only winners. But in a new domain where models have not adapted, starting with a workflow is safer.
 
+> **Architecture comparison: fixed workflow versus autonomous agent**
+>
+> | Dimension | Fixed workflow | Autonomous agent |
+> | --- | --- | --- |
+> | Path | Steps fixed in advance by developers | The model decides inside the loop |
+> | Strength | Consistent, auditable, easy to test | Flexible and able to handle surprises |
+> | Cost | Rigid; exceptions are hard to handle | Higher cost and variable behavior |
+> | Fit | Compliant, high-volume, well-bounded processes | Open-ended exploration and long-horizon tasks |
+
 ## Modularity: optimize each part separately
 
 Computer-use agents are the canonical example. Planning needs a strong model, but strong models are poor at pixel-level clicking. So the system splits:
@@ -194,6 +197,8 @@ VendingBench asks a model to run a vending machine for 222 days, potentially con
 - raising per-step accuracy from 0.9 to 0.999 dramatically lengthens the tasks that can be completed.
 
 Worse, errors propagate: the model conditions on its past, and low-quality past content makes future errors more likely — much as one bad patch in a file predicts a lower-quality file overall. Injecting errors into history lowers accuracy, and the largest Qwen3-32B model was affected most. RL corrects much of this tendency.
+
+> **Design principle**: With a fixed token budget, interaction usually beats more deliberation; overthinking hurts long-horizon tasks.
 
 ## Training the planner: recursive agent optimization
 
@@ -238,11 +243,8 @@ A useful checklist:
 
 ## Takeaways
 
-- A plan is a structured, task-specific, revisable representation of future actions.
-- Decomposition buys parallelism, specialization, trust, and visible progress at the cost of rigidity and information loss.
 - LLM planning skips search and writes a plausible plan directly; the emphasis moves to checking executability.
 - Plans can be natural language, graphs, or code; code is the most executable and the most rigid.
-- With a fixed token budget, interaction usually beats more deliberation; overthinking hurts long-horizon tasks.
 - Long-horizon reliability is governed by probability multiplication and error contagion.
 - Structured plans improve coordination and also resist web injection.
 - Manager/worker splits let models of different sizes do what they are good at, and the amount of replanning directly affects success.
@@ -251,23 +253,23 @@ A useful checklist:
 
 **1. How does a plan differ from a skill, and why may a plan be tied to one repository?**
 
-Reference answer: A **skill** is reused across tasks and cares about generality, answering "how is this kind of subtask usually done". A **plan** is specific to the current task, answering "how to do it this time", and consists of subgoals with their ordering and dependencies. A plan may be tied to one repository because its correctness depends on the concrete state of the environment — which file, which API, which vendor's lead time. The more specific it is, the more executable it becomes; a skill must abstract those details away to transfer. The two live at different time scales: a skill is an asset, a plan is a proposal for this run.
+> **Reference answer**: A **skill** is reused across tasks and cares about generality, answering "how is this kind of subtask usually done". A **plan** is specific to the current task, answering "how to do it this time", and consists of subgoals with their ordering and dependencies. A plan may be tied to one repository because its correctness depends on the concrete state of the environment — which file, which API, which vendor's lead time. The more specific it is, the more executable it becomes; a skill must abstract those details away to transfer. The two live at different time scales: a skill is an asset, a plan is a proposal for this run.
 
 **2. Why does LLM planning need less search than classical planning, and what does it lose?**
 
-Reference answer: Classical planning (STRIPS, PDDL) has explicit state and action models, so it must search the state space for a legal action sequence. An LLM has seen many similar situations and can write a plausible plan directly, without search. What it **loses** is the explicit world model: preconditions are unclear, action effects are only learned by trying, and the plan is not guaranteed to be executable. Planning therefore shifts from "search" to "check executable-ness", and the plan must interleave with execution and be revised as observations arrive.
+> **Reference answer**: Classical planning (STRIPS, PDDL) has explicit state and action models, so it must search the state space for a legal action sequence. An LLM has seen many similar situations and can write a plausible plan directly, without search. What it **loses** is the explicit world model: preconditions are unclear, action effects are only learned by trying, and the plan is not guaranteed to be executable. Planning therefore shifts from "search" to "check executable-ness", and the plan must interleave with execution and be revised as observations arrive.
 
 **3. What are the strengths and failure modes of code plans?**
 
-Reference answer: **Strengths**: executable, composable, nestable, testable; retries and post-condition checks can be built in; the deterministic part resists prompt injection — once "sort by average rating and take the first" is code, injected page text cannot change the choice. **Failure mode**: rigidity. When the world changes — an API is renamed, the page structure changes, the item is out of stock — the program fails outright and must be rewritten. Fixing an exploratory task into code too early also limits the discovery of new information.
+> **Reference answer**: **Strengths**: executable, composable, nestable, testable; retries and post-condition checks can be built in; the deterministic part resists prompt injection — once "sort by average rating and take the first" is code, injected page text cannot change the choice. **Failure mode**: rigidity. When the world changes — an API is renamed, the page structure changes, the item is out of stock — the program fails outright and must be rewritten. Fixing an exploratory task into code too early also limits the discovery of new information.
 
 **4. Why does interaction often beat deliberation at equal token cost, and what does overthinking look like?**
 
-Reference answer: Interaction brings back **information that deliberation cannot produce** — stock levels, error messages, page state — and that information is exactly what decisions need. Observing and trying more usually raises success, provided the environment is not driven into a bad state. Overthinking shows up in three ways: spending too long planning, executing harmful but useless actions, and ending the task prematurely. An "overthinking score" built from the ratio of reasoning tokens to actions correlates negatively with SWE-bench results; stronger models and larger reasoning budgets mitigate it but do not remove it.
+> **Reference answer**: Interaction brings back **information that deliberation cannot produce** — stock levels, error messages, page state — and that information is exactly what decisions need. Observing and trying more usually raises success, provided the environment is not driven into a bad state. Overthinking shows up in three ways: spending too long planning, executing harmful but useless actions, and ending the task prematurely. An "overthinking score" built from the ratio of reasoning tokens to actions correlates negatively with SWE-bench results; stronger models and larger reasoning budgets mitigate it but do not remove it.
 
 **5. How does limiting replanning affect success, and what does that imply about plan rigidity?**
 
-Reference answer: With no permission to modify the graph, success is about 25%; allowing one revision raises it, and allowing more raises it further. The plan should therefore be a **proposal, not a contract**: keeping replanning available substantially improves long-horizon success. But more replanning is not automatically better — each revision costs and can oscillate, so balance rigidity against adaptivity, and use the lecture's checklist to decide when to replan: are the subtasks clear, separable and parallelizable, is planning harder than execution, and would sticking to the original plan be steadier?
+> **Reference answer**: With no permission to modify the graph, success is about 25%; allowing one revision raises it, and allowing more raises it further. The plan should therefore be a **proposal, not a contract**: keeping replanning available substantially improves long-horizon success. But more replanning is not automatically better — each revision costs and can oscillate, so balance rigidity against adaptivity, and use the lecture's checklist to decide when to replan: are the subtasks clear, separable and parallelizable, is planning harder than execution, and would sticking to the original plan be steadier?
 
 ## How this connects to the rest of the course
 

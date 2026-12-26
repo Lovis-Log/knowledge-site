@@ -2,7 +2,7 @@
 slug: "04-matrix-multiplication"
 title: "Matrix Multiplication Is Composition of Transformations"
 summary: "Apply one transformation and then another and the total effect is still linear. Its matrix is the left matrix applied to each column of the right one — that is all matrix multiplication means, and why it is read right to left."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [matrix-multiplication, composition, non-commutativity, associativity]
@@ -24,6 +24,8 @@ So the definition of matrix multiplication is not an arbitrary rule of arithmeti
 
 - **It is not commutative**: for square matrices of the same order, swapping the order may change the result — rotate-then-shear and shear-then-rotate do not agree;
 - **It is associative**: $(AB)C = A(BC)$, because both sides merely say "do $C$, then $B$, then $A$."
+
+> **Key takeaway**: The matrix product $AB$ represents the composite "apply $B$ first, then $A$", so it reads right to left; each column of the product is where a basis vector lands after both transformations.
 
 ## Timeline
 
@@ -191,6 +193,8 @@ The parentheses only decide which two matrices get multiplied first; they do not
 
 Grant notes that this feels like cheating but is an honest proof — and a better one than symbolic manipulation, because it explains **why** the property must hold.
 
+> **Pitfall**: Matrix multiplication is generally non-commutative because swapping the order swaps the composition order; associativity holds because parentheses do not change the order in which three transformations act.
+
 ## What this chapter establishes
 
 - Applying two linear transformations in succession yields another linear transformation, their composition.
@@ -205,20 +209,20 @@ Grant notes that this feels like cheating but is an honest proof — and a bette
 
 **1. Why is matrix multiplication read right to left?**
 
-Answer: because a matrix plays the role of a function and is written to the left of what it acts on. In the composition $S(R\vec v)$, $R$ acts on $\vec v$ first and $S$ acts on the result, which is written $SR$. This matches $f(g(x))$, where $g$ runs first. The right-to-left reading is therefore a consequence of function notation, not a special rule for matrices.
+> **Reference answer**: because a matrix plays the role of a function and is written to the left of what it acts on. In the composition $S(R\vec v)$, $R$ acts on $\vec v$ first and $S$ acts on the result, which is written $SR$. This matches $f(g(x))$, where $g$ runs first. The right-to-left reading is therefore a consequence of function notation, not a special rule for matrices.
 
 **2. Why does the $k$-th column of a product equal the left matrix times the $k$-th column of the right matrix?**
 
-Answer: the $k$-th column of the right matrix is where the $k$-th basis vector lands after the first transformation. Composition requires that intermediate result to undergo the second transformation, which is exactly the left matrix multiplied by that column vector. The outcome is the final landing spot of the $k$-th basis vector, which by definition is the $k$-th column of the product.
+> **Reference answer**: the $k$-th column of the right matrix is where the $k$-th basis vector lands after the first transformation. Composition requires that intermediate result to undergo the second transformation, which is exactly the left matrix multiplied by that column vector. The outcome is the final landing spot of the $k$-th basis vector, which by definition is the $k$-th column of the product.
 
 **3. Without computing, how can you tell whether $AB$ and $BA$ agree?**
 
-Answer: picture the two matrices as transformations and track the two basis vectors' final landing spots in your head. If both orders give the same two columns, the products agree; otherwise they differ. For "shear then rotate" versus "rotate then shear," $\hat{\imath}$ lands at $(0,1)$ in one case and $(1,1)$ in the other, which settles it immediately — faster than expanding numbers, and far more explanatory. Note which way this shortcut runs: one differing example is enough to show that commutativity does not hold in general, while a pair whose columns happen to match shows only that this pair commutes.
+> **Reference answer**: picture the two matrices as transformations and track the two basis vectors' final landing spots in your head. If both orders give the same two columns, the products agree; otherwise they differ. For "shear then rotate" versus "rotate then shear," $\hat{\imath}$ lands at $(0,1)$ in one case and $(1,1)$ in the other, which settles it immediately — faster than expanding numbers, and far more explanatory. Note which way this shortcut runs: one differing example is enough to show that commutativity does not hold in general, while a pair whose columns happen to match shows only that this pair commutes.
 
 **4. Why is associativity "obvious" from the transformation view?**
 
-Answer: because $(AB)C$ and $A(BC)$ describe the same string of actions: apply $C$, then $B$, then $A$. The parentheses only specify which two matrices are combined first; they do not change the order in which the transformations are applied. Same actions, same order, same result. This also explains why the property holds for all matrices regardless of their entries.
+> **Reference answer**: because $(AB)C$ and $A(BC)$ describe the same string of actions: apply $C$, then $B$, then $A$. The parentheses only specify which two matrices are combined first; they do not change the order in which the transformations are applied. Same actions, same order, same result. This also explains why the property holds for all matrices regardless of their entries.
 
 **5. What happens geometrically if the order of composition is reversed?**
 
-Answer: you get a genuinely different transformation, usually with different basis-vector landing spots. For instance, rotate-then-shear sends $\hat{\imath}$ to $(1,1)$, while shear-then-rotate sends it to $(0,1)$. Intuitively, each transformation reshapes the space that the next one acts on: shearing first means the subsequent rotation acts on an already skewed grid, so the outcome differs.
+> **Reference answer**: you get a genuinely different transformation, usually with different basis-vector landing spots. For instance, rotate-then-shear sends $\hat{\imath}$ to $(1,1)$, while shear-then-rotate sends it to $(0,1)$. Intuitively, each transformation reshapes the space that the next one acts on: shearing first means the subsequent rotation acts on an already skewed grid, so the outcome differs.

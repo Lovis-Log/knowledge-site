@@ -2,7 +2,7 @@
 slug: 13-duality-complementary-slackness
 title: "Duality for General Linear Programs and Complementary Slackness"
 summary: "We extend duality beyond canonical form, prove complementary slackness and use it to recover a dual optimum from a primal one, prove strong duality via a mechanical analogy, and finish with König's theorem."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [linear-programming, duality, complementary-slackness, matching]
@@ -114,46 +114,47 @@ Now every dual variable points the intuitive way; nothing says "$y_2\le0$".
 
 ## Complementary slackness
 
-**Theorem.** Let $x$ be primal feasible and $y$ dual feasible, for the canonical pair. Then $x$ and $y$ are **both optimal** if and only if
-
-$$
-\text{for every } i:\quad y_i=0\ \text{or}\ (Ax)_i=b_i,
-$$
-$$
-\text{for every } j:\quad x_j=0\ \text{or}\ (A^Ty)_j=c_j .
-$$
+> **Theorem**: Let $x$ be primal feasible and $y$ dual feasible, for the canonical pair. Then $x$ and $y$ are **both optimal** if and only if
+>
+> $$
+> \text{for every } i:\quad y_i=0\ \text{or}\ (Ax)_i=b_i,
+> $$
+>
+> $$
+> \text{for every } j:\quad x_j=0\ \text{or}\ (A^Ty)_j=c_j .
+> $$
 
 In words: **a tight constraint may carry a nonzero dual weight; a slack constraint must carry zero weight.** Conversely, a nonzero primal variable forces its dual constraint to be tight.
 
 For the maximization primal under the convention above, the same conclusion holds for mixed constraint directions, with each dual variable’s sign following its constraint direction: the slack of a $\le$ constraint multiplies $y_i\ge0$ to give zero, the slack of a $\ge$ constraint multiplies $y_i\le0$, and an equality constraint carries no such condition. A free variable $x_j$ is exempt from the "$x_j=0$ or dual constraint tight" alternative — its dual constraint is **always** tight. The worked example below uses exactly this extended form.
 
-### Proof
-
-The chain behind weak duality is
-
-$$
-c^Tx\;\le\;(A^Ty)^Tx\;=\;y^TAx\;\le\;y^Tb .
-$$
-
-If both are optimal, strong duality makes the ends equal, so both inequalities must be equalities.
-
-For the first: $A^Ty\ge c$ and $x\ge0$, so
-
-$$
-(A^Ty-c)^Tx\ge0 .
-$$
-
-Equality forces this non-negative quantity to be $0$. It is a sum of $m$ non-negative terms $\sum_j (A^Ty-c)_jx_j$, so every term is zero: for each $j$, either $x_j=0$ or $(A^Ty)_j=c_j$.
-
-For the second: $b-Ax\ge0$ and $y\ge0$, so
-
-$$
-y^T(b-Ax)\ge0 .
-$$
-
-Equality forces every term $y_i(b_i-(Ax)_i)$ to vanish: for each $i$, either $y_i=0$ or $(Ax)_i=b_i$.
-
-Conversely, if all these conditions hold, both inequalities are equalities, so $c^Tx=y^Tb$ and weak duality makes both optimal.
+> **Proof**
+>
+> The chain behind weak duality is
+>
+> $$
+> c^Tx\;\le\;(A^Ty)^Tx\;=\;y^TAx\;\le\;y^Tb .
+> $$
+>
+> If both are optimal, strong duality makes the ends equal, so both inequalities must be equalities.
+>
+> For the first: $A^Ty\ge c$ and $x\ge0$, so
+>
+> $$
+> (A^Ty-c)^Tx\ge0 .
+> $$
+>
+> Equality forces this non-negative quantity to be $0$. It is a sum of $m$ non-negative terms $\sum_j (A^Ty-c)_jx_j$, so every term is zero: for each $j$, either $x_j=0$ or $(A^Ty)_j=c_j$.
+>
+> For the second: $b-Ax\ge0$ and $y\ge0$, so
+>
+> $$
+> y^T(b-Ax)\ge0 .
+> $$
+>
+> Equality forces every term $y_i(b_i-(Ax)_i)$ to vanish: for each $i$, either $y_i=0$ or $(Ax)_i=b_i$.
+>
+> Conversely, if all these conditions hold, both inequalities are equalities, so $c^Tx=y^Tb$ and weak duality makes both optimal.
 
 ### Recovering a dual solution
 
@@ -218,7 +219,7 @@ Primal and dual optima coincide, which is strong duality. The appeal is that "st
 
 **Setting.** Let $G=(L\cup R,E)$ be a bipartite graph. A **matching** is a set of edges with no shared endpoint; a **vertex cover** is a set of vertices meeting every edge.
 
-**Theorem (König).** The size of a maximum matching equals the size of a minimum vertex cover.
+> **Theorem (König)**: The size of a maximum matching equals the size of a minimum vertex cover.
 
 **One direction is immediate.** Any vertex cover must cover every matching edge, and matching edges are disjoint, so the cover needs at least as many vertices as the matching has edges.
 
@@ -245,6 +246,10 @@ That is a fractional vertex cover.
 
 The lecture does not finish every detail, but the skeleton is complete: **write the combinatorial problem as an LP, show the relaxation still has integral optima, and let strong duality do the counting.**
 
+> **Key takeaway**: The dual of any linear program follows a sign table; complementary slackness couples constraint slack with dual weight and primal variables with dual slack, and both strong duality and König's theorem emerge from LP duality.
+
+> **Pitfall**: Sign rules for the general dual are error-prone, so converting to canonical form first is safer; in complementary slackness "$x_j=0$ or the dual constraint is tight" is not a free choice — a dual constraint corresponding to a free variable is always tight.
+
 ## What this lecture establishes
 
 - An LP has exactly one of three fates: finite optimum, infeasible, unbounded; an unbounded primal implies an infeasible dual.
@@ -254,27 +259,27 @@ The lecture does not finish every detail, but the skeleton is complete: **write 
 - Strong duality has a mechanical proof: force balance is $A^Ty=c$, contact conditions are complementary slackness.
 - König's theorem — max matching equals min vertex cover — is strong duality for the matching LP.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. The primal is $\max c^Tx$; constraint 1 is $\ge$, variable 2 is free, variable 3 is $\le0$. What are the dual variable signs and dual constraint directions?**
 
-Reference answer: Constraint 1 being $\ge$ gives $y_1\le0$; variable 2 being free makes dual constraint 2 an equality; variable 3 being $\le0$ makes dual constraint 3 a $\le$. If the negative-variable rule is unwelcome, negate constraints and variables first so everything is canonical, then apply the canonical formula.
+> **Reference answer**: Constraint 1 being $\ge$ gives $y_1\le0$; variable 2 being free makes dual constraint 2 an equality; variable 3 being $\le0$ makes dual constraint 3 a $\le$. If the negative-variable rule is unwelcome, negate constraints and variables first so everything is canonical, then apply the canonical formula.
 
 **2. Use complementary slackness: primal $\max 3x_1+5x_2-2x_3$ with $x_1+x_2\le8$, $x_1-x_3\ge1$, $x_2+x_3=4$, and $x=(4,4,0)$ optimal.**
 
-Reference answer: $x_1,x_2\ne0$ make dual constraints 1 and 2 tight; primal constraint 2 is slack ($4>1$), so $y_2=0$. Then $y_1+y_2=3$ gives $y_1=3$, and $y_1+y_3=5$ gives $y_3=2$. The dual objective is $8y_1-y_2+4y_3=24+0+8=32$, matching the primal value $32$.
+> **Reference answer**: $x_1,x_2\ne0$ make dual constraints 1 and 2 tight; primal constraint 2 is slack ($4>1$), so $y_2=0$. Then $y_1+y_2=3$ gives $y_1=3$, and $y_1+y_3=5$ gives $y_3=2$. The dual objective is $8y_1-y_2+4y_3=24+0+8=32$, matching the primal value $32$.
 
 **3. Prove complementary slackness in canonical form.**
 
-Reference answer: Weak duality gives $c^Tx\le(A^Ty)^Tx\le y^Tb$. If both are optimal, strong duality makes the ends equal, so both inequalities are equalities. The first equality means $(A^Ty-c)^Tx=0$; since $A^Ty-c\ge0$ and $x\ge0$, this is a sum of non-negative terms, so each vanishes: $x_j=0$ or $(A^Ty)_j=c_j$. The second means $y^T(b-Ax)=0$; since $y\ge0$ and $b-Ax\ge0$, each term vanishes: $y_i=0$ or $(Ax)_i=b_i$. The converse follows by running the same chain backwards.
+> **Reference answer**: Weak duality gives $c^Tx\le(A^Ty)^Tx\le y^Tb$. If both are optimal, strong duality makes the ends equal, so both inequalities are equalities. The first equality means $(A^Ty-c)^Tx=0$; since $A^Ty-c\ge0$ and $x\ge0$, this is a sum of non-negative terms, so each vanishes: $x_j=0$ or $(A^Ty)_j=c_j$. The second means $y^T(b-Ax)=0$; since $y\ge0$ and $b-Ax\ge0$, each term vanishes: $y_i=0$ or $(Ax)_i=b_i$. The converse follows by running the same chain backwards.
 
 **4. In the mechanical proof, what is $y_i$, and why does "no contact" mean $y_i=0$?**
 
-Reference answer: $y_i$ is the magnitude of the support force exerted by hyperplane $i$ on the ball, directed along the normal $A_i$. Without contact there is no force, so $y_i=0$; with contact the constraint is tight, $(Ax)_i=b_i$. Together these are complementary slackness. Force balance $\sum_i y_iA_i=c$ gives $A^Ty=c$, hence $c^Tx=y^TAx=y^Tb$ and strong duality.
+> **Reference answer**: $y_i$ is the magnitude of the support force exerted by hyperplane $i$ on the ball, directed along the normal $A_i$. Without contact there is no force, so $y_i=0$; with contact the constraint is tight, $(Ax)_i=b_i$. Together these are complementary slackness. Force balance $\sum_i y_iA_i=c$ gives $A^Ty=c$, hence $c^Tx=y^TAx=y^Tb$ and strong duality.
 
 **5. Why does the LP relaxation of bipartite matching always have an integral optimum?**
 
-Reference answer: Take a fractional optimum. If a fractional edge exists, there is an alternating path or even cycle of fractional edges (bipartiteness excludes odd cycles). Add $\pm\varepsilon$ alternately along it: vertex constraints remain satisfied and the objective is unchanged, while the maximal feasible $\varepsilon$ sends at least one variable to $0$ or $1$. Iterating eliminates all fractional values, yielding an integral optimum. The same holds for the dual, so the two integral optima agree — König's theorem.
+> **Reference answer**: Take a fractional optimum. If a fractional edge exists, there is an alternating path or even cycle of fractional edges (bipartiteness excludes odd cycles). Add $\pm\varepsilon$ alternately along it: vertex constraints remain satisfied and the objective is unchanged, while the maximal feasible $\varepsilon$ sends at least one variable to $0$ or $1$. Iterating eliminates all fractional values, yielding an integral optimum. The same holds for the dual, so the two integral optima agree — König's theorem.
 
 ## Relation to neighbouring lectures
 

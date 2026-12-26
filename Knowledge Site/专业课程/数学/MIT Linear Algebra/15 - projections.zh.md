@@ -2,7 +2,7 @@
 slug: "15-projections"
 title: "投影到子空间"
 summary: "投影的几何核心是误差向量垂直于目标子空间；沿这个条件推出 x̂ = (AᵀA)⁻¹Aᵀb 与投影矩阵 P = A(AᵀA)⁻¹Aᵀ，并用一条直线拟合收尾。"
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -28,20 +28,13 @@ sources:
 | 时间 | 内容 |
 | --- | --- |
 | 0:10 | 投影公式 $\dfrac{\mathbf{a}^{T}\mathbf{b}}{\mathbf{a}^{T}\mathbf{a}}$ |
-| 2:03 | 一维投影矩阵 $\dfrac{\mathbf{a}\mathbf{a}^{T}}{\mathbf{a}^{T}\mathbf{a}}$ |
 | 5:45 | 线性性：向量加倍，投影也加倍 |
-| 10:52 | 投影矩阵的列空间与秩 |
 | 16:17 | 正交性是投影的关键 |
-| 20:12 | 列必须线性无关 |
 | 22:01 | $\mathbf{b}$ 不在列空间时怎么办 |
-| 25:30 | 误差与列空间垂直得到的两个方程 |
 | 28:48 | 用四个子空间解释投影 |
 | 33:18 | 正规方程的来源 |
-| 36:00 | $P=A(A^{T}A)^{-1}A^{T}$ |
 | 37:31 | $A$ 可逆时 $P=I$ |
-| 39:18 | 不能把 $A^{T}A$ 拆开 |
 | 44:09 | 最小二乘：用直线拟合三个点 |
-| 46:56 | 构造矩阵 $A$ 与右端 $\mathbf{b}$ |
 | 48:49 | 本讲留下的计算 |
 
 ## 一维情形：投影到一条直线
@@ -78,10 +71,11 @@ $$
 
 注意 $P$ 是 $n\times n$ 矩阵：分子是列乘行（矩阵），分母是数。
 
-### 两个检验
+> **推导**：两个检验
+>
+> - 把 $\mathbf{b}$ 变成 $2\mathbf{b}$，投影也变成 $2\mathbf{p}$。
+> - 把 $\mathbf{a}$ 变成 $2\mathbf{a}$，投影不变——直线没变，分子与分母同时乘 4，抵消。
 
-- 把 $\mathbf{b}$ 变成 $2\mathbf{b}$，投影也变成 $2\mathbf{p}$。
-- 把 $\mathbf{a}$ 变成 $2\mathbf{a}$，投影不变——直线没变，分子与分母同时乘 4，抵消。
 
 ### 投影矩阵的两个性质
 
@@ -157,6 +151,10 @@ $$
 
 这正是上一讲的正交关系：误差向量落在左零空间里，与列空间垂直。几何与四个子空间在这里严丝合缝地接上。
 
+![投影到子空间示意：从原点 O 出发的向量 b 投影为子空间内的 p，误差向量 e = b − p 从 p 指向 b 并与子空间垂直，交点处标有直角记号；下方列出 p = P b 与 P = A(AᵀA)⁻¹Aᵀ](/images/pro-mit-la/projection-subspace-zh.svg)
+
+*图：把向量 b 投影到子空间；投影 p 落在子空间内，误差 e = b − p 与子空间正交，这正是投影方程 P b = p 的几何含义。*
+
 ## 一个不能做的事
 
 有人会想把 $A(A^\top A)^{-1}A^\top$ 中的逆拆开：
@@ -216,6 +214,8 @@ $$
 
 ## 本讲结论
 
+> **关键结论**：投影由「误差与目标子空间正交」唯一确定：一维 $P=\dfrac{\mathbf{a}\mathbf{a}^{\top}}{\mathbf{a}^{\top}\mathbf{a}}$，一般 $P=A(A^{\top}A)^{-1}A^{\top}$，且 $P^{\top}=P$、$P^2=P$。
+
 - 投影的唯一几何条件是误差向量垂直于目标子空间。
 - 一维：$x=\mathbf{a}^\top\dfrac{\mathbf{b}}{\mathbf{a}^\top\mathbf{a}}$，$P=\dfrac{\mathbf{a}\mathbf{a}^\top}{\mathbf{a}^\top\mathbf{a}}$。
 - 多维：正规方程 $A^\top A\hat{\mathbf{x}}=A^\top\mathbf{b}$，$P=A(A^\top A)^{-1}A^\top$。
@@ -223,78 +223,80 @@ $$
 - 误差向量属于左零空间，与列空间正交。
 - 最小二乘就是用投影解一个无解的方程组。
 
+> **易错点**：把 $(A^{\top}A)^{-1}$ 错拆成 $A^{-1}(A^{\top})^{-1}$：$A$ 不是方阵时 $A^{-1}$ 根本不存在，必须整体求逆。
+
 ## 理解检验
 
 **1. 为什么「误差垂直于直线」能唯一确定投影点？**
 
-参考答案：直线上的点都形如 $\mathbf{p}=x\mathbf{a}$，条件
-$$
-\mathbf{a}^\top(\mathbf{b}-x\mathbf{a})=0
-$$
-展开得 $x=\dfrac{\mathbf{a}^\top\mathbf{b}}{\mathbf{a}^\top\mathbf{a}}$。因为 $\mathbf{a}\ne\mathbf{0}$，分母 $\mathbf{a}^\top\mathbf{a}>0$，所以 $x$ 被唯一确定。
-
-几何上还有一个更直接的论证：若直线上有两个点 $\mathbf{p}\ne\mathbf{q}$ 都使误差垂直于直线，则 $\mathbf{p}-\mathbf{q}$ 在直线上，同时
-$$
-\mathbf{p}-\mathbf{q}=(\mathbf{b}-\mathbf{q})-(\mathbf{b}-\mathbf{p})
-$$
-是两个与直线垂直的向量之差，也垂直于直线。一个向量既在直线上又与直线垂直，只能满足 $(\mathbf{p}-\mathbf{q})^\top(\mathbf{p}-\mathbf{q})=0$，即 $\mathbf{p}=\mathbf{q}$，矛盾。所以垂足唯一。
+> **参考答案**：直线上的点都形如 $\mathbf{p}=x\mathbf{a}$，条件
+> $$
+> \mathbf{a}^\top(\mathbf{b}-x\mathbf{a})=0
+> $$
+> 展开得 $x=\dfrac{\mathbf{a}^\top\mathbf{b}}{\mathbf{a}^\top\mathbf{a}}$。因为 $\mathbf{a}\ne\mathbf{0}$，分母 $\mathbf{a}^\top\mathbf{a}>0$，所以 $x$ 被唯一确定。
+>
+> 几何上还有一个更直接的论证：若直线上有两个点 $\mathbf{p}\ne\mathbf{q}$ 都使误差垂直于直线，则 $\mathbf{p}-\mathbf{q}$ 在直线上，同时
+> $$
+> \mathbf{p}-\mathbf{q}=(\mathbf{b}-\mathbf{q})-(\mathbf{b}-\mathbf{p})
+> $$
+> 是两个与直线垂直的向量之差，也垂直于直线。一个向量既在直线上又与直线垂直，只能满足 $(\mathbf{p}-\mathbf{q})^\top(\mathbf{p}-\mathbf{q})=0$，即 $\mathbf{p}=\mathbf{q}$，矛盾。所以垂足唯一。
 
 **2. 把 $\mathbf{a}$ 换成 $3\mathbf{a}$，投影矩阵会变吗？为什么？**
 
-参考答案：不变。代入定义：
-$$
-P'=\frac{(3\mathbf{a})(3\mathbf{a})^\top}{(3\mathbf{a})^\top(3\mathbf{a})}
-=\frac{9\,\mathbf{a}\mathbf{a}^\top}{9\,\mathbf{a}^\top\mathbf{a}}
-=\frac{\mathbf{a}\mathbf{a}^\top}{\mathbf{a}^\top\mathbf{a}}=P .
-$$
-原因是投影只依赖**子空间**（这条直线），而不依赖用哪个向量去张成它；$\mathbf{a}$ 与 $3\mathbf{a}$ 张成同一条直线。同理，把 $\mathbf{b}$ 换成 $2\mathbf{b}$ 时，投影变成 $2\mathbf{p}$——投影对 $\mathbf{b}$ 是线性的。
+> **参考答案**：不变。代入定义：
+> $$
+> P'=\frac{(3\mathbf{a})(3\mathbf{a})^\top}{(3\mathbf{a})^\top(3\mathbf{a})}
+> =\frac{9\,\mathbf{a}\mathbf{a}^\top}{9\,\mathbf{a}^\top\mathbf{a}}
+> =\frac{\mathbf{a}\mathbf{a}^\top}{\mathbf{a}^\top\mathbf{a}}=P .
+> $$
+> 原因是投影只依赖**子空间**（这条直线），而不依赖用哪个向量去张成它；$\mathbf{a}$ 与 $3\mathbf{a}$ 张成同一条直线。同理，把 $\mathbf{b}$ 换成 $2\mathbf{b}$ 时，投影变成 $2\mathbf{p}$——投影对 $\mathbf{b}$ 是线性的。
 
 **3. 证明多维投影矩阵满足 $P^2=P$。**
 
-参考答案：设 $P=A(A^\top A)^{-1}A^\top$。则
-$$
-P^2=A(A^\top A)^{-1}A^\top A(A^\top A)^{-1}A^\top .
-$$
-中间三个因子 $A^\top A(A^\top A)^{-1}=I$，于是
-$$
-P^2=A(A^\top A)^{-1}A^\top=P .
-$$
-几何含义是：把向量投影到列空间后，它已经在列空间里，再投影一次不动。另外 $P^\top=P$，因为
-$$
-P^\top=\big(A(A^\top A)^{-1}A^\top\big)^\top
-=A\big((A^\top A)^{-1}\big)^\top A^\top
-=A(A^\top A)^{-1}A^\top=P,
-$$
-用到了 $A^\top A$ 对称、其逆也对称。对称加幂等正是投影矩阵的刻画。
+> **参考答案**：设 $P=A(A^\top A)^{-1}A^\top$。则
+> $$
+> P^2=A(A^\top A)^{-1}A^\top A(A^\top A)^{-1}A^\top .
+> $$
+> 中间三个因子 $A^\top A(A^\top A)^{-1}=I$，于是
+> $$
+> P^2=A(A^\top A)^{-1}A^\top=P .
+> $$
+> 几何含义是：把向量投影到列空间后，它已经在列空间里，再投影一次不动。另外 $P^\top=P$，因为
+> $$
+> P^\top=\big(A(A^\top A)^{-1}A^\top\big)^\top
+> =A\big((A^\top A)^{-1}\big)^\top A^\top
+> =A(A^\top A)^{-1}A^\top=P,
+> $$
+> 用到了 $A^\top A$ 对称、其逆也对称。对称加幂等正是投影矩阵的刻画。
 
 **4. 为什么不能把 $(A^\top A)^{-1}$ 拆成 $A^{-1}(A^\top)^{-1}$？**
 
-参考答案：因为本章的 $A$ 是 $m\times n$ 且 $m>n$，**不是方阵，根本没有逆**。公式 $B^{-1}C^{-1}=(CB)^{-1}$ 只对可逆方阵成立；对非方阵写 $A^{-1}$ 本身就是无意义的符号。
-
-$A^\top A$ 是 $n\times n$ 方阵，在 $A$ 的列无关时可逆，所以 $(A^\top A)^{-1}$ 存在；但这与「$A$ 可逆」是两回事。只有当 $A$ 本身是 $n\times n$ 可逆矩阵时，才有 $(A^\top A)^{-1}=A^{-1}(A^\top)^{-1}$，而此时列空间是整个 $\mathbb{R}^n$，投影矩阵退化为
-$$
-P=A(A^\top A)^{-1}A^\top=A\,A^{-1}(A^\top)^{-1}A^\top=I .
-$$
+> **参考答案**：因为本章的 $A$ 是 $m\times n$ 且 $m>n$，**不是方阵，根本没有逆**。公式 $B^{-1}C^{-1}=(CB)^{-1}$ 只对可逆方阵成立；对非方阵写 $A^{-1}$ 本身就是无意义的符号。
+>
+> $A^\top A$ 是 $n\times n$ 方阵，在 $A$ 的列无关时可逆，所以 $(A^\top A)^{-1}$ 存在；但这与「$A$ 可逆」是两回事。只有当 $A$ 本身是 $n\times n$ 可逆矩阵时，才有 $(A^\top A)^{-1}=A^{-1}(A^\top)^{-1}$，而此时列空间是整个 $\mathbb{R}^n$，投影矩阵退化为
+> $$
+> P=A(A^\top A)^{-1}A^\top=A\,A^{-1}(A^\top)^{-1}A^\top=I .
+> $$
 
 **5. 写出用直线 $b=C+Dt$ 拟合三个点时对应的 $A$、$\mathbf{x}$ 与 $\mathbf{b}$。**
 
-参考答案：三个点是 $(t,b)=(1,1),(2,2),(3,2)$，直线 $b=C+Dt$ 在每个点给出一个方程：
-$$
-\begin{aligned}
-C+D\cdot1&=1,\\
-C+D\cdot2&=2,\\
-C+D\cdot3&=2.
-\end{aligned}
-$$
-按未知量 $(C,D)$ 的系数组成矩阵：
-$$
-A=\begin{bmatrix}1&1\\1&2\\1&3\end{bmatrix},
-\qquad
-\mathbf{x}=\begin{bmatrix}C\\D\end{bmatrix},
-\qquad
-\mathbf{b}=\begin{bmatrix}1\\2\\2\end{bmatrix}.
-$$
-第一列是常数列（对应截距 $C$），第二列是 $t$ 的取值（对应斜率 $D$）。三个方程、两个未知数，通常无解，所以要解正规方程 $A^\top A\hat{\mathbf{x}}=A^\top\mathbf{b}$ 求最小二乘解。
+> **参考答案**：三个点是 $(t,b)=(1,1),(2,2),(3,2)$，直线 $b=C+Dt$ 在每个点给出一个方程：
+> $$
+> \begin{aligned}
+> C+D\cdot1&=1,\\
+> C+D\cdot2&=2,\\
+> C+D\cdot3&=2.
+> \end{aligned}
+> $$
+> 按未知量 $(C,D)$ 的系数组成矩阵：
+> $$
+> A=\begin{bmatrix}1&1\\1&2\\1&3\end{bmatrix},
+> \qquad
+> \mathbf{x}=\begin{bmatrix}C\\D\end{bmatrix},
+> \qquad
+> \mathbf{b}=\begin{bmatrix}1\\2\\2\end{bmatrix}.
+> $$
+> 第一列是常数列（对应截距 $C$），第二列是 $t$ 的取值（对应斜率 $D$）。三个方程、两个未知数，通常无解，所以要解正规方程 $A^\top A\hat{\mathbf{x}}=A^\top\mathbf{b}$ 求最小二乘解。
 
 ## 与前后课程的关系
 

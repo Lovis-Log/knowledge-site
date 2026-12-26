@@ -2,7 +2,7 @@
 slug: "10-four-fundamental-subspaces"
 title: "The Four Fundamental Subspaces"
 summary: "Every m by n matrix carries four subspaces — column, null, row, and left null — and their bases and dimensions form the backbone of linear algebra."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -48,21 +48,13 @@ The lesson opens the lecture: **relations among rows constrain the columns**. To
 | Time | Topic |
 | --- | --- |
 | 0:09 | Opening: the four-subspace picture |
-| 2:02 | A student's correction: column space is not row space |
 | 3:45 | Definitions of the four subspaces |
-| 5:26 | Which ambient space each subspace lives in |
 | 8:54 | The null space as all solutions of $A\mathbf{x}=0$ |
-| 10:38 | The two subspaces of $R^n$ |
 | 14:05 | A basis for the column space |
-| 17:27 | Row reduction preserves the row space |
 | 19:15 | Null space dimension $n-r$ |
-| 21:03 | The column space of $A^{T}$ is the row space |
 | 28:02 | Reduced row echelon form gives the cleanest basis |
-| 35:01 | Pivot columns of the reduced form form an identity block |
 | 36:51 | The elimination matrix $E$ and the left null space |
-| 42:03 | Row space bases without transposing |
 | 43:43 | The matrix space $M$ is a vector space |
-| 45:26 | Addition and scalar multiplication on matrix spaces |
 | 48:57 | Looking ahead to the right-hand side |
 
 ## The four subspaces
@@ -89,6 +81,10 @@ Now $\mathbf{y}^\top$ is a row vector multiplying $A$ **from the left**.
 ### Where the spaces sit
 
 In $\mathbb{R}^n$, the row space and null space have dimensions adding to $n$. In $\mathbb{R}^m$, the column space and left null space have dimensions adding to $m$. Each pair splits one ambient space completely — and, as later lectures show, each pair is an orthogonal complement.
+
+![The four fundamental subspaces: in ℝⁿ the row space C(Aᵀ) (dimension r) and nullspace N(A) (dimension n−r) are orthogonal complements; A maps the row space onto the column space C(A) in ℝᵐ (dimension r) and sends the nullspace to zero; the column space and left nullspace N(Aᵀ) (dimension m−r) are orthogonal complements in ℝᵐ](/images/pro-mit-la/four-subspaces-en.svg)
+
+*Figure: the four fundamental subspaces live in the input space ℝⁿ and output space ℝᵐ, paired orthogonally with complementary dimensions; A is an isomorphism from the row space to the column space.*
 
 ## Four bases, four dimensions
 
@@ -160,15 +156,16 @@ $$
 
 The first mirrors "$n$ variables = $r$ pivot variables + $n-r$ free variables". The second applies the same logic to $A^\top$, which is $n\times m$ and therefore has $m$ columns.
 
-### Row rank equals column rank
+> **Derivation**: Row rank equals column rank
+>
+> This is the central theorem of the lecture:
+>
+> $$
+> \dim C(A)=\dim C(A^\top)=r.
+> $$
+>
+> It resolves the opening error: two identical rows mean the row space has dimension at most 2, so the column space does too, and three columns must be dependent.
 
-This is the central theorem of the lecture:
-
-$$
-\dim C(A)=\dim C(A^\top)=r.
-$$
-
-It resolves the opening error: two identical rows mean the row space has dimension at most 2, so the column space does too, and three columns must be dependent.
 
 ## Matrices are themselves vectors
 
@@ -201,61 +198,67 @@ that is, $6+6=3+9$. This is not a coincidence but a general formula for subspace
 
 ## Takeaways
 
+> **Key takeaway**: Every $m\times n$ matrix carries four fundamental subspaces of dimensions $r$, $n-r$, $r$, $m-r$, and row rank equals column rank.
+
+> **Theorem**: Row rank equals column rank: $\dim C(A)=\dim C(A^{\top})=r$, where $r$ is the number of pivots found by elimination.
+
 - Every matrix carries four subspaces, living in $\mathbb{R}^m$ and $\mathbb{R}^n$.
 - Bases: pivot columns of $A$, first $r$ rows of $R$, special solutions, last $m-r$ rows of $E$.
 - Dimensions: $r$, $n-r$, $r$, $m-r$.
 - Row rank equals column rank — the quantitative form of "rows constrain columns".
 - Matrices can be treated as vectors, with their own subspaces, bases, and dimensions.
 
+> **Pitfall**: Mixing up $\mathbb{R}^m$ and $\mathbb{R}^n$: column space and left nullspace live in $\mathbb{R}^m$, row space and nullspace in $\mathbb{R}^n$; column-space bases come from pivot columns of $A$.
+
 ## Check your understanding
 
 **1. Why must a column-space basis use the pivot columns of $A$ rather than the columns of $R$?**
 
-Reference answer: Row operations preserve the row space and the null space but rewrite the columns, so generally $C(R)\ne C(A)$. The columns of $R$ have been altered by elimination and span a different space.
-
-The pivot columns of $A$ are both independent and spanning for $C(A)$: row operations do not change linear relations among columns, so the pivot columns of $A$ are independent because their counterparts in $R$ are; and every column of $R$ is a combination of its pivot columns with coefficients unchanged by the row operations, so every column of $A$ is the same combination of the pivot columns of $A$. Hence the pivot columns of $A$ form a basis of $C(A)$, and there are $r$ of them.
+> **Reference answer**: Row operations preserve the row space and the null space but rewrite the columns, so generally $C(R)\ne C(A)$. The columns of $R$ have been altered by elimination and span a different space.
+>
+> The pivot columns of $A$ are both independent and spanning for $C(A)$: row operations do not change linear relations among columns, so the pivot columns of $A$ are independent because their counterparts in $R$ are; and every column of $R$ is a combination of its pivot columns with coefficients unchanged by the row operations, so every column of $A$ is the same combination of the pivot columns of $A$. Hence the pivot columns of $A$ form a basis of $C(A)$, and there are $r$ of them.
 
 **2. Why do the last $m-r$ rows of the elimination matrix $E$ form a basis of the left null space?**
 
-Reference answer: From $EA=R$, the $i$-th row of $R$ equals the $i$-th row of $E$ times $A$. Since $R$ has only $r$ nonzero rows, rows $r+1,\dots,m$ are zero, so for each of them
-$$
-E_i A=\mathbf{0}\quad\Longleftrightarrow\quad A^\top E_i^\top=\mathbf{0},
-$$
-meaning the last $m-r$ rows of $E$ (read as row vectors) lie in $N(A^\top)$. They are linearly independent because $E$ is invertible, being a product of elementary matrices with nonzero determinant. Since $\dim N(A^\top)=m-r$, these $m-r$ independent vectors form a basis.
+> **Reference answer**: From $EA=R$, the $i$-th row of $R$ equals the $i$-th row of $E$ times $A$. Since $R$ has only $r$ nonzero rows, rows $r+1,\dots,m$ are zero, so for each of them
+> $$
+> E_i A=\mathbf{0}\quad\Longleftrightarrow\quad A^\top E_i^\top=\mathbf{0},
+> $$
+> meaning the last $m-r$ rows of $E$ (read as row vectors) lie in $N(A^\top)$. They are linearly independent because $E$ is invertible, being a product of elementary matrices with nonzero determinant. Since $\dim N(A^\top)=m-r$, these $m-r$ independent vectors form a basis.
 
 **3. For a $4\times6$ matrix of rank 2, give the four dimensions and the ambient space of each.**
 
-Reference answer: $m=4$, $n=6$, $r=2$.
-
-| Subspace | Dimension | Ambient space |
-| --- | --- | --- |
-| Column space $C(A)$ | $r=2$ | $\mathbb{R}^4$ |
-| Null space $N(A)$ | $n-r=4$ | $\mathbb{R}^6$ |
-| Row space $C(A^\top)$ | $r=2$ | $\mathbb{R}^6$ |
-| Left null space $N(A^\top)$ | $m-r=2$ | $\mathbb{R}^4$ |
-
-Check: $2+4=6=n$ and $2+2=4=m$. The column and left null spaces live in $\mathbb{R}^4$; the row and null spaces live in $\mathbb{R}^6$.
+> **Reference answer**: $m=4$, $n=6$, $r=2$.
+>
+> | Subspace | Dimension | Ambient space |
+> | --- | --- | --- |
+> | Column space $C(A)$ | $r=2$ | $\mathbb{R}^4$ |
+> | Null space $N(A)$ | $n-r=4$ | $\mathbb{R}^6$ |
+> | Row space $C(A^\top)$ | $r=2$ | $\mathbb{R}^6$ |
+> | Left null space $N(A^\top)$ | $m-r=2$ | $\mathbb{R}^4$ |
+>
+> Check: $2+4=6=n$ and $2+2=4=m$. The column and left null spaces live in $\mathbb{R}^4$; the row and null spaces live in $\mathbb{R}^6$.
 
 **4. What are the intersection and sum of the symmetric and upper triangular matrix spaces? Do the dimensions satisfy the formula?**
 
-Reference answer: In the space of $3\times3$ matrices, let $S$ be symmetric and $U$ upper triangular.
-
-- Intersection $S\cap U$: a matrix that is both. Upper triangular means $a_{ij}=0$ for $i>j$; symmetry forces $a_{ji}=a_{ij}$, so all off-diagonal entries vanish. The intersection is the diagonal matrices, of dimension $3$.
-- Sum $S+U$: every matrix is a sum of a symmetric and an upper triangular matrix. Construction: split an arbitrary $B\in M$ into its diagonal $D$, strictly lower part $L$, and strictly upper part $U_0$, so $B=D+L+U_0$. The matrix $L+L^\top$ belongs to $S$, and $D+U_0-L^\top$ belongs to $U$. Their sum is $B$, so $S+U=M$ and $\dim(S+U)=9$.
-
-Substituting,
-$$
-\dim S+\dim U=6+6=12=3+9=\dim(S\cap U)+\dim(S+U),
-$$
-so the formula holds.
+> **Reference answer**: In the space of $3\times3$ matrices, let $S$ be symmetric and $U$ upper triangular.
+>
+> - Intersection $S\cap U$: a matrix that is both. Upper triangular means $a_{ij}=0$ for $i>j$; symmetry forces $a_{ji}=a_{ij}$, so all off-diagonal entries vanish. The intersection is the diagonal matrices, of dimension $3$.
+> - Sum $S+U$: every matrix is a sum of a symmetric and an upper triangular matrix. Construction: split an arbitrary $B\in M$ into its diagonal $D$, strictly lower part $L$, and strictly upper part $U_0$, so $B=D+L+U_0$. The matrix $L+L^\top$ belongs to $S$, and $D+U_0-L^\top$ belongs to $U$. Their sum is $B$, so $S+U=M$ and $\dim(S+U)=9$.
+>
+> Substituting,
+> $$
+> \dim S+\dim U=6+6=12=3+9=\dim(S\cap U)+\dim(S+U),
+> $$
+> so the formula holds.
 
 **5. If a matrix has two identical rows, what can you say immediately about its rank?**
 
-Reference answer: Two identical rows are linearly dependent, so the row space has dimension at most $m-1$; since row rank equals column rank,
-$$
-\operatorname{rank}(A)=\dim C(A^\top)\le m-1<m .
-$$
-So the matrix is not of full row rank, $A^\top$ has a nontrivial null space (left null space of dimension at least $1$), and if $A$ is square it is singular. On the column side: when $n\ge m$, the columns are necessarily dependent — exactly the lesson of the opening $3\times3$ example, where identical first and second rows forced the three columns to be dependent.
+> **Reference answer**: Two identical rows are linearly dependent, so the row space has dimension at most $m-1$; since row rank equals column rank,
+> $$
+> \operatorname{rank}(A)=\dim C(A^\top)\le m-1<m .
+> $$
+> So the matrix is not of full row rank, $A^\top$ has a nontrivial null space (left null space of dimension at least $1$), and if $A$ is square it is singular. On the column side: when $n\ge m$, the columns are necessarily dependent — exactly the lesson of the opening $3\times3$ example, where identical first and second rows forced the three columns to be dependent.
 
 ## How this connects to the course
 

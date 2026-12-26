@@ -2,7 +2,7 @@
 slug: "14-eigenvectors-and-eigenvalues"
 title: "Eigenvectors and Eigenvalues: The Directions That Never Turn"
 summary: "Most vectors get knocked off their own span by a transformation; a few special ones are merely stretched or squashed and keep their direction. Those are the eigenvectors, and the stretch factor is the eigenvalue. Solving reduces to det(A − λI) = 0, and in a basis made of eigenvectors the matrix becomes diagonal."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [eigenvector, eigenvalue, diagonalization, eigenbasis]
@@ -25,6 +25,8 @@ Most vectors are knocked off their span (the line through the origin and the tip
 Those are **eigenvectors**, and the stretch factor is the **eigenvalue**.
 
 The concept is not what makes this topic hard; shaky foundations are. Matrices as transformations, determinants, systems, and change of basis — miss one and this chapter stalls.
+
+> **Key takeaway**: An eigenvector stays on its own span after the transformation, and its eigenvalue is the stretch factor; solving reduces to $(A-\lambda I)\vec v=0$ and the characteristic equation $\det(A-\lambda I)=0$.
 
 ## Timeline
 
@@ -63,6 +65,12 @@ In this example:
 
 Those two families are all of them. Every other vector is turned off its line.
 
+Drag the matrix columns or switch presets, watch for directions that stay on their own line after the map (eigenlines), and see how the lines and stretch factors change with the matrix.
+
+```interactive
+scene: linear-transform
+```
+
 ## Eigenvalues can be negative
 
 There is no essential difference between stretching and squashing, and none between positive and negative.
@@ -83,37 +91,37 @@ This is the general value of eigenvectors: **they describe what a transformation
 
 ## How to compute them
 
-Symbolically, the definition is
-
-$$
-A\vec{v} = \lambda \vec{v}.
-$$
-
-The left side is matrix-vector multiplication and the right is scalar-vector multiplication — different forms, awkward to handle. So rewrite the right side as a matrix product:
-
-$$
-\lambda\vec{v} = (\lambda I)\vec{v},
-$$
-
-where $I$ is the identity, so that $\lambda I$ has $\lambda$ on the diagonal and zeros elsewhere.
-
-Move everything to one side and factor out $\vec{v}$:
-
-$$
-(A - \lambda I)\vec{v} = \vec{0}.
-$$
-
-The problem is now: find a $\lambda$ such that $(A-\lambda I)$ sends some **non-zero** vector to zero.
-
-And chapter 7 established that a matrix sends a non-zero vector to zero exactly when it flattens space — that is, when its **determinant is zero**.
-
-So the eigenvalues must satisfy
-
-$$
-\det(A - \lambda I) = 0.
-$$
-
-That is the heart of the whole procedure.
+> **Derivation**: Symbolically, the definition is
+>
+> $$
+> A\vec{v} = \lambda \vec{v}.
+> $$
+>
+> The left side is matrix-vector multiplication and the right is scalar-vector multiplication — different forms, awkward to handle. So rewrite the right side as a matrix product:
+>
+> $$
+> \lambda\vec{v} = (\lambda I)\vec{v},
+> $$
+>
+> where $I$ is the identity, so that $\lambda I$ has $\lambda$ on the diagonal and zeros elsewhere.
+>
+> Move everything to one side and factor out $\vec{v}$:
+>
+> $$
+> (A - \lambda I)\vec{v} = \vec{0}.
+> $$
+>
+> The problem is now: find a $\lambda$ such that $(A-\lambda I)$ sends some **non-zero** vector to zero.
+>
+> And chapter 7 established that a matrix sends a non-zero vector to zero exactly when it flattens space — that is, when its **determinant is zero**.
+>
+> So the eigenvalues must satisfy
+>
+> $$
+> \det(A - \lambda I) = 0.
+> $$
+>
+> That is the heart of the whole procedure.
 
 ## A complete example
 
@@ -189,6 +197,8 @@ Such a basis is called an **eigenbasis**.
 
 So computing high powers has a standard route: switch to an eigenbasis, take the power of the diagonal form, switch back. The prerequisite is having enough eigenvectors — a shear fails, since its eigenvectors occupy only a line and cannot span the plane.
 
+> **Pitfall**: A real matrix need not have real eigenvalues—the 90-degree rotation has characteristic polynomial $\lambda^2+1$ with no real root; and having eigenvalues does not guarantee an eigenbasis, as a shear has only one eigenline.
+
 ## What this chapter establishes
 
 - Eigenvectors stay on their own span under the transformation; the eigenvalue is the stretch factor.
@@ -205,20 +215,20 @@ So computing high powers has a standard route: switch to an eigenbasis, take the
 
 **1. Why is "staying on its own span" the essence of an eigenvector rather than "being stretched"?**
 
-Answer: because stretching is only one consequence of staying on the line. The real criterion is that the direction does not change: the image still lies on the line through the origin. Whether the factor is above 1 (stretch), between 0 and 1 (squash), negative (flip then scale), or exactly 1 (unchanged) does not affect the status. The definition captures "the transformation produces no turning in this direction."
+> **Reference answer**: because stretching is only one consequence of staying on the line. The real criterion is that the direction does not change: the image still lies on the line through the origin. Whether the factor is above 1 (stretch), between 0 and 1 (squash), negative (flip then scale), or exactly 1 (unchanged) does not affect the status. The definition captures "the transformation produces no turning in this direction."
 
 **2. Why does finding eigenvalues require $\det(A-\lambda I)=0$?**
 
-Answer: because $(A-\lambda I)\vec{v}=\vec{0}$ must have a non-zero solution. A matrix sends a non-zero vector to zero precisely when it flattens space into a lower dimension (otherwise only the zero vector maps to zero), and that flattening is exactly a zero determinant. So a zero determinant is necessary and sufficient for a non-zero eigenvector to exist, and solving that equation yields all possible eigenvalues.
+> **Reference answer**: because $(A-\lambda I)\vec{v}=\vec{0}$ must have a non-zero solution. A matrix sends a non-zero vector to zero precisely when it flattens space into a lower dimension (otherwise only the zero vector maps to zero), and that flattening is exactly a zero determinant. So a zero determinant is necessary and sufficient for a non-zero eigenvector to exist, and solving that equation yields all possible eigenvalues.
 
 **3. Why does a 90-degree rotation have no real eigenvectors?**
 
-Answer: geometrically, the rotation turns every non-zero vector off its original line, so no direction is preserved. Algebraically, the determinant of $A-\lambda I$ is $\lambda^2+1$, which has no real roots. The two agree: no real eigenvalue means no real eigenvector. This also shows that "every 2D transformation has an eigenvector" is false.
+> **Reference answer**: geometrically, the rotation turns every non-zero vector off its original line, so no direction is preserved. Algebraically, the determinant of $A-\lambda I$ is $\lambda^2+1$, which has no real roots. The two agree: no real eigenvalue means no real eigenvector. This also shows that "every 2D transformation has an eigenvector" is false.
 
 **4. Why does "only one eigenvalue" not imply "eigenvectors occupy only one line"?**
 
-Answer: because the two facts are independent; it depends on the transformation. The shear $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ has only $\lambda=1$, and its eigenvectors really do occupy just the $x$-axis. But uniform scaling $\begin{bmatrix}2&0\\0&2\end{bmatrix}$ also has only one eigenvalue, 2, yet every vector in the plane is an eigenvector. So the size of the eigenvector set is a question about the dimension of the eigenspace, not about how many eigenvalues exist.
+> **Reference answer**: because the two facts are independent; it depends on the transformation. The shear $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ has only $\lambda=1$, and its eigenvectors really do occupy just the $x$-axis. But uniform scaling $\begin{bmatrix}2&0\\0&2\end{bmatrix}$ also has only one eigenvalue, 2, yet every vector in the plane is an eigenvector. So the size of the eigenvector set is a question about the dimension of the eigenspace, not about how many eigenvalues exist.
 
 **5. Why must the matrix be diagonal in an eigenbasis?**
 
-Answer: because in the new basis, the $k$-th column records where the $k$-th basis vector lands. Since the new basis vectors are eigenvectors, each lands on a multiple of itself — along its own direction, scaled by $\lambda_k$. Written in the new basis's own coordinates, that landing spot is $(0,\dots,\lambda_k,\dots,0)$, with only the $k$-th component non-zero. Assembling all the columns gives a diagonal matrix whose diagonal entries are the eigenvalues.
+> **Reference answer**: because in the new basis, the $k$-th column records where the $k$-th basis vector lands. Since the new basis vectors are eigenvectors, each lands on a multiple of itself — along its own direction, scaled by $\lambda_k$. Written in the new basis's own coordinates, that landing spot is $(0,\dots,\lambda_k,\dots,0)$, with only the $k$-th component non-zero. Assembling all the columns gives a diagonal matrix whose diagonal entries are the eigenvalues.

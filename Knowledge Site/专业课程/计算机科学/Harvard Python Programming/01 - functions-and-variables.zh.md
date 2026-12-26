@@ -2,7 +2,7 @@
 slug: "01-functions-and-variables"
 title: "函数与变量：从 hello, world 到自己的函数"
 summary: "CS50P 第一讲：用文本编辑器与终端写出第一个 Python 程序，理解函数、参数与副作用，掌握变量、字符串方法、int 与 float 的转换和格式化，最后用 def、return 与作用域写出自己的函数。"
-updatedAt: "2026-11-01"
+updatedAt: "2026-12-26"
 content_type: video-course
 categories: [computer-science]
 tags:
@@ -32,23 +32,13 @@ sources:
 | 时间 | 内容 |
 | --- | --- |
 | 0:00 | 课程介绍：整门课的十个主题与学习方式 |
-| 5:02 | 第 0 周开始：文本编辑器、VS Code、终端 |
 | 6:20 | 第一个程序 `print("hello, world")` 与 `python hello.py` |
 | 10:00 | 函数、参数与副作用（side effect） |
-| 12:59 | 故意制造语法错误：未闭合的括号 |
 | 16:37 | 用 `input()` 让程序与用户交互 |
 | 19:46 | 变量、赋值运算符（从右到左） |
-| 24:31 | 注释与伪代码（pseudo-code） |
 | 29:48 | 字符串拼接：`+`、多参数、`sep` 与 `end` |
-| 45:34 | 引号套引号与转义字符 `\` |
 | 48:10 | f-string：在字符串里嵌入变量 |
-| 50:02 | 字符串方法：`strip`、`capitalize`、`title`、`split` |
-| 1:03:59 | 整数 `int`、算术运算与取模 `%` |
-| 1:05:18 | 交互模式（REPL） |
-| 1:07:23 | 计算器例子，以及 `input` 返回字符串的坑 |
-| 1:19:20 | 浮点数 `float`、`round` 与数字格式化 |
 | 1:30:51 | 自定义函数：`def`、参数、默认值 |
-| 1:40:10 | 函数必须先定义后使用；`main()` 约定 |
 | 1:44:00 | 作用域（scope）与 `NameError` |
 | 1:45:54 | `return`：返回值与副作用的分工 |
 
@@ -81,6 +71,8 @@ hello, world
 - **副作用**（side effect）：函数对外界产生的影响。`print` 的副作用就是把文字显示到屏幕上。
 
 计算机只理解 0 和 1，`print(...)` 显然不是 0 和 1。负责翻译的是 **Python 解释器**：它从上到下、从左到右读你的文件，把每一行翻译成机器能执行的操作。
+
+> **关键结论**：写代码 = 文本编辑器 + 终端；Python 文件以 `.py` 结尾，用 `python 文件.py` 运行。
 
 ## 出错是常态：语法错误
 
@@ -131,6 +123,8 @@ print("hello, ", name)   # 两个参数，print 自动用空格分隔
 
 所以引号的有无，决定你打印的是「字面文本」还是「变量的值」。
 
+> **关键结论**：`=` 是赋值，从右到左；变量是内存中的容器，可以被反复覆盖。
+
 ## 注释与伪代码
 
 `#` 开头的内容是注释，解释器会忽略：
@@ -149,24 +143,26 @@ print(f"hello, {name}")
 
 同一个「你好，某人」有五种实现，课程用它们反复强调：Python 里解决问题的方式往往不止一种。
 
-```python
-# 1. 字符串拼接
-print("hello, " + name)
-
-# 2. print 的多个参数（自动用空格分隔）
-print("hello,", name)
-
-# 3. 覆盖 end 参数，取消自动换行
-print("hello, ", end="")
-print(name)
-
-# 4. f-string（推荐）
-print(f"hello, {name}")
-
-# 5. 先拼好再打印
-greeting = "hello, " + name
-print(greeting)
-```
+> **附录：把字符串拼起来：五种写法**
+>
+> ```python
+> # 1. 字符串拼接
+> print("hello, " + name)
+>
+> # 2. print 的多个参数（自动用空格分隔）
+> print("hello,", name)
+>
+> # 3. 覆盖 end 参数，取消自动换行
+> print("hello, ", end="")
+> print(name)
+>
+> # 4. f-string（推荐）
+> print(f"hello, {name}")
+>
+> # 5. 先拼好再打印
+> greeting = "hello, " + name
+> print(greeting)
+> ```
 
 第 2 种和第 3 种揭示了 `print` 的两个**命名参数**：
 
@@ -305,6 +301,8 @@ print(f"{z:.2f}")   # z 是 0.666… 时输出 0.67
 - Python 的 `int` 没有上限，可以表示任意大的整数；
 - `float` 精度有限（约 15–17 位有效数字），`2/3` 只能显示成 `0.6666666666666666`。
 
+> **易错点**：`input` 永远返回字符串；要参与算术，必须用 `int()` 或 `float()` 转换。
+
 ## 定义自己的函数
 
 当同一件事反复出现，就该给它起个名字。用 `def` 定义函数：
@@ -353,10 +351,8 @@ def main():
     name = input("What's your name? ")
     hello(name)
 
-
 def hello(to="world"):
     print("hello,", to)
-
 
 main()
 ```
@@ -400,10 +396,8 @@ def main():
     x = int(input("What's x? "))
     print("x squared is", square(x))
 
-
 def square(n):
     return n * n
-
 
 main()
 ```
@@ -421,10 +415,7 @@ def square(n):
 
 ## 本章结论
 
-- 写代码 = 文本编辑器 + 终端；Python 文件以 `.py` 结尾，用 `python 文件.py` 运行。
 - 函数是动词，参数是输入，副作用是它对外界的影响，返回值是它交还的结果。
-- `=` 是赋值，从右到左；变量是内存中的容器，可以被反复覆盖。
-- `input` 永远返回字符串；要参与算术，必须用 `int()` 或 `float()` 转换。
 - `print` 的 `sep` 与 `end` 是命名参数，都有默认值；`\` 是转义字符。
 - f-string 用于嵌入变量与格式化数字（`:,`、`:.2f`）。
 - 字符串方法用点号调用，可以链式组合；`strip`、`title`、`split` 最常用。
@@ -436,27 +427,27 @@ def square(n):
 
 **1. 为什么 `input()` 拿到的 `1` 和 `2` 相加会得到 `12`？写出两种修复方式。**
 
-参考答案：`input()` 的返回值类型是 `str`，对字符串使用 `+` 执行的是拼接，所以 `"1" + "2"` 得到 `"12"`。修复一是转换类型：
-
-```python
-x = int(input("What's x? "))
-y = int(input("What's y? "))
-print(x + y)
-```
-
-修复二是在使用处转换并嵌套调用：
-
-```python
-print(int(input("What's x? ")) + int(input("What's y? ")))
-```
-
-两者结果相同，但第一种更易读、也更容易调试（可以单独检查 `x`、`y` 的类型）。
+> **参考答案**：`input()` 的返回值类型是 `str`，对字符串使用 `+` 执行的是拼接，所以 `"1" + "2"` 得到 `"12"`。修复一是转换类型：
+>
+> ```python
+> x = int(input("What's x? "))
+> y = int(input("What's y? "))
+> print(x + y)
+> ```
+>
+> 修复二是在使用处转换并嵌套调用：
+>
+> ```python
+> print(int(input("What's x? ")) + int(input("What's y? ")))
+> ```
+>
+> 两者结果相同，但第一种更易读、也更容易调试（可以单独检查 `x`、`y` 的类型）。
 
 **2. `print("hello,", name)` 与 `print(f"hello, {name}")` 的输出一样吗？如果名字前有空格会怎样？**
 
-参考答案：两者都会输出 `hello, David`，但机制不同。第一种把 `"hello,"` 和 `name` 作为两个参数，`print` 用默认的 `sep=" "` 在中间插入一个空格；第二种把变量嵌进字符串，空格由字符串本身提供。
-
-如果 `name` 是 `"  David  "`，第一种输出 `hello,   David  `（分隔空格 + 用户自己的空格），第二种输出 `hello,   David  `（原样嵌入）。要在两种情况下都得到干净结果，都应先 `name = name.strip()`。
+> **参考答案**：两者都会输出 `hello, David`，但机制不同。第一种把 `"hello,"` 和 `name` 作为两个参数，`print` 用默认的 `sep=" "` 在中间插入一个空格；第二种把变量嵌进字符串，空格由字符串本身提供。
+>
+> 如果 `name` 是 `"  David  "`，第一种输出 `hello,   David  `（分隔空格 + 用户自己的空格），第二种输出 `hello,   David  `（原样嵌入）。要在两种情况下都得到干净结果，都应先 `name = name.strip()`。
 
 **3. 下面这段代码为什么会报 `NameError: name 'name' is not defined`？怎么改？**
 
@@ -471,47 +462,47 @@ def hello():
 main()
 ```
 
-参考答案：`name` 定义在 `main` 的局部作用域内，`hello` 是另一个函数，看不到 `main` 的局部变量，因此报错。修改方式是通过参数把值传进去：
-
-```python
-def main():
-    name = input("What's your name? ")
-    hello(name)
-
-def hello(to="world"):
-    print("hello,", to)
-
-main()
-```
-
-这样 `hello` 只依赖自己的参数，不依赖调用者的局部变量，函数也更通用。
+> **参考答案**：`name` 定义在 `main` 的局部作用域内，`hello` 是另一个函数，看不到 `main` 的局部变量，因此报错。修改方式是通过参数把值传进去：
+>
+> ```python
+> def main():
+>     name = input("What's your name? ")
+>     hello(name)
+>
+> def hello(to="world"):
+>     print("hello,", to)
+>
+> main()
+> ```
+>
+> 这样 `hello` 只依赖自己的参数，不依赖调用者的局部变量，函数也更通用。
 
 **4. 用 `strip()` 和 `title()` 处理输入 `"   dAVid mAlAn  "`，写出代码和输出；再说明为什么 `strip` 去不掉单词中间的空格。**
 
-参考答案：
-
-```python
-name = input("What's your name? ").strip().title()
-print(f"hello, {name}")
-```
-
-输入 `"   dAVid mAlAn  "`，输出 `hello, David Malan`。`strip()` 只删除字符串**首尾**的空白，不碰中间；要去掉中间多余的空格，需要先用 `split()` 按空白切分，再用 `" ".join(...)` 重新拼接：
-
-```python
-name = " ".join(input("What's your name? ").split())
-```
+> **参考答案**
+>
+> ```python
+> name = input("What's your name? ").strip().title()
+> print(f"hello, {name}")
+> ```
+>
+> 输入 `"   dAVid mAlAn  "`，输出 `hello, David Malan`。`strip()` 只删除字符串**首尾**的空白，不碰中间；要去掉中间多余的空格，需要先用 `split()` 按空白切分，再用 `" ".join(...)` 重新拼接：
+>
+> ```python
+> name = " ".join(input("What's your name? ").split())
+> ```
 
 **5. `return n * n` 和 `print(n * n)` 有什么区别？在 `print("x squared is", square(x))` 里，为什么必须用 `return`？**
 
-参考答案：`print(n * n)` 只产生副作用——把结果打到屏幕上，函数本身的返回值是 `None`；`return n * n` 把计算结果交还给调用者，函数调用表达式本身就等于这个值。
-
-在 `print("x squared is", square(x))` 中，`square(x)` 的值要作为参数传给外层 `print`。如果 `square` 只打印不返回，`square(x)` 的值就是 `None`，输出会变成 `x squared is None`。所以这里必须 `return`。
+> **参考答案**：`print(n * n)` 只产生副作用——把结果打到屏幕上，函数本身的返回值是 `None`；`return n * n` 把计算结果交还给调用者，函数调用表达式本身就等于这个值。
+>
+> 在 `print("x squared is", square(x))` 中，`square(x)` 的值要作为参数传给外层 `print`。如果 `square` 只打印不返回，`square(x)` 的值就是 `None`，输出会变成 `x squared is None`。所以这里必须 `return`。
 
 **6. 为什么把 `hello` 的定义挪到文件末尾后，程序仍然能运行？如果直接把 `hello(name)` 放在文件开头调用，会怎样？**
 
-参考答案：把定义挪到末尾之所以可行，是因为文件末尾调用的 `main()` 会先执行 `main` 的函数体；此时整个文件已经被解释器读入并完成了所有 `def` 语句，`hello` 已经存在。关键在于**调用发生的时刻**晚于定义。
-
-如果把 `hello(name)` 直接写在文件开头，解释器执行到那一行时还没有见过 `def hello`，于是抛出 `NameError: name 'hello' is not defined`。Python 只保证「执行到某行时，之前定义过的名字可用」，不做事先的整体声明。
+> **参考答案**：把定义挪到末尾之所以可行，是因为文件末尾调用的 `main()` 会先执行 `main` 的函数体；此时整个文件已经被解释器读入并完成了所有 `def` 语句，`hello` 已经存在。关键在于**调用发生的时刻**晚于定义。
+>
+> 如果把 `hello(name)` 直接写在文件开头，解释器执行到那一行时还没有见过 `def hello`，于是抛出 `NameError: name 'hello' is not defined`。Python 只保证「执行到某行时，之前定义过的名字可用」，不做事先的整体声明。
 
 ## 与前后章的关系
 

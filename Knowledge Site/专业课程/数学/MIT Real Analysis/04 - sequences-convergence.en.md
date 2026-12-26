@@ -2,7 +2,7 @@
 slug: "04-sequences-convergence"
 title: "Sequences and Convergence: The ε-N Definition, Limit Laws, and Subsequences"
 summary: "We turn 'getting closer' into the ε-N definition and practise it on 1/n and 0.999…; prove that convergent sequences are bounded; prove the limit laws one by one, including the inserted-middle-term trick for products and the away-from-zero bound for reciprocals; and define subsequences, proving that convergence is equivalent to all subsequences converging to the same limit."
-updatedAt: "2026-11-01"
+updatedAt: 2026-12-26
 content_type: "video-course"
 categories: [mathematics]
 tags: [real-analysis, sequences, convergence, limit-laws, subsequences]
@@ -50,6 +50,12 @@ The reading matters: the first two quantifiers belong to different people. $\var
 
 Geometrically, draw the interval $(a-\varepsilon,a+\varepsilon)$ around $a$. The definition says that however narrow the interval, the sequence eventually falls inside it and stays there.
 
+Treat $\varepsilon$ as the challenger's error band: drag the slider to see how the threshold $N(\varepsilon)$ grows as the demand tightens, and contrast this with $(-1)^n$ jumping between two values and never settling inside any sufficiently narrow band.
+
+```interactive
+scene: epsilon-n-compare
+```
+
 ## Three examples
 
 ### $a_n=(-1)^n$ diverges
@@ -94,27 +100,27 @@ Note something important: every truncation is strictly below $1$, yet the limit 
 
 ## Convergent sequences are bounded
 
-**Theorem.** If $(a_n)$ converges, then the set $\{a_n:n\in\mathbb N\}$ is bounded.
+> **Theorem**: If $(a_n)$ converges, then the set $\{a_n:n\in\mathbb N\}$ is bounded.
 
-**Proof.** Let $a_n\to a$. Take $\varepsilon=1$; there is $N_0$ with $|a_n-a|<1$ for $n\ge N_0$. By the triangle inequality,
-
-$$
-|a_n|=|a_n-a+a|\le|a_n-a|+|a|<1+|a| \quad (n\ge N_0).
-$$
-
-Only the first $N_0-1$ terms remain, a finite set. Let
-
-$$
-C=\max\{|a_1|,|a_2|,\dots,|a_{N_0-1}|\}
-$$
-
-(with $C=0$ if $N_0=1$). Then for every $n$,
-
-$$
-|a_n|\le\max\{C,\,|a|+1\},
-$$
-
-so the sequence is bounded. $\square$
+> **Proof**: Let $a_n\to a$. Take $\varepsilon=1$; there is $N_0$ with $|a_n-a|<1$ for $n\ge N_0$. By the triangle inequality,
+>
+> $$
+> |a_n|=|a_n-a+a|\le|a_n-a|+|a|<1+|a| \quad (n\ge N_0).
+> $$
+>
+> Only the first $N_0-1$ terms remain, a finite set. Let
+>
+> $$
+> C=\max\{|a_1|,|a_2|,\dots,|a_{N_0-1}|\}
+> $$
+>
+> (with $C=0$ if $N_0=1$). Then for every $n$,
+>
+> $$
+> |a_n|\le\max\{C,\,|a|+1\},
+> $$
+>
+> so the sequence is bounded. $\square$
 
 The structure is worth remembering: **the tail is infinite but orderly, the head finite but wild**. One fixed $\varepsilon$ controls the tail; a maximum controls the head. Many later proofs reuse this cut-in-two device.
 
@@ -127,13 +133,13 @@ Suppose $a_n\to a$ and $b_n\to b$. Then
 1. $ca_n\to ca$ for $c\in\mathbb R$;
 2. $a_n+b_n\to a+b$;
 3. $a_nb_n\to ab$;
-4. if all $a_n\ne0$ and $a\ne0$, then $\dfrac{1}{a_n}\to1/a$.
+4. if all $a_n\ne0$ and $a\ne0$, then $\dfrac{1}{a_n}\to\dfrac{1}{a}$.
 
 The lecture writes (1) and (2) as formal proofs and gives detailed outlines for (3) and (4).
 
 ### (1) Scalar multiples
 
-If $c=0$ both sides vanish and the claim is trivial. Let $c\ne0$. Given $\varepsilon>0$, the number $\varepsilon/|c|$ is positive. Since $a_n\to a$, there is $N$ with $|a_n-a|<\varepsilon/|c|$ for $n\ge N$. Multiplying by $|c|$,
+If $c=0$ both sides vanish and the claim is trivial. Let $c\ne0$. Given $\varepsilon>0$, the number $\dfrac{\varepsilon}{|c|}$ is positive. Since $a_n\to a$, there is $N$ with $|a_n-a|<\dfrac{\varepsilon}{|c|}$ for $n\ge N$. Multiplying by $|c|$,
 
 $$
 |ca_n-ca|=|c|\,|a_n-a|<\varepsilon .
@@ -141,7 +147,7 @@ $$
 
 Hence $ca_n\to ca$.
 
-The key move: **convert the given $\varepsilon$ into the accuracy you need**, $\varepsilon/|c|$. Since the definition holds for every positive number, any positive substitute is allowed.
+The key move: **convert the given $\varepsilon$ into the accuracy you need**, $\dfrac{\varepsilon}{|c|}$. Since the definition holds for every positive number, any positive substitute is allowed.
 
 ### (2) Sums
 
@@ -199,7 +205,7 @@ The denominators $C+1$ and $|b|+1$ rather than $C$ and $|b|$ avoid division by z
 
 ### (4) Reciprocals: the denominator stays away from zero
 
-We want $\dfrac{1}{a_n}\to1/a$. First put over a common denominator:
+We want $\dfrac{1}{a_n}\to\dfrac{1}{a}$. First put over a common denominator:
 
 $$
 \left|\frac1{a_n}-\frac1a\right|
@@ -236,7 +242,7 @@ $$
 \left|\frac1{a_n}-\frac1a\right|<\varepsilon .
 $$
 
-Hence $\dfrac{1}{a_n}\to1/a$.
+Hence $\dfrac{1}{a_n}\to\dfrac{1}{a}$.
 
 The core fact is one sentence: **a nonzero limit eventually pushes the sequence at least $\dfrac{|a|}{2}$ away from zero**. Every division argument rests on it. The two hypotheses also do different jobs: $a_n\ne0$ for all $n$ only makes each $\dfrac{1}{a_n}$ meaningful, whereas the bound actually used, $|a_n|>\dfrac{|a|}{2}$, is only eventual and comes from $a\ne0$.
 
@@ -261,23 +267,27 @@ Legal examples from $(-1)^n$: all even indices give the constant sequence $1,1,1
 
 ### Theorem: convergence iff every subsequence converges
 
-**Theorem.** $a_n\to a$ if and only if every subsequence of $(a_n)$ converges to $a$.
+> **Theorem**: $a_n\to a$ if and only if every subsequence of $(a_n)$ converges to $a$.
 
-**Proof.** "$\Leftarrow$" is trivial: take $g(k)=k$ (strictly increasing); the corresponding subsequence is the original sequence. If every subsequence converges to $a$, the sequence itself does.
-
-"$\Rightarrow$": let $a_n\to a$ and let $(a_{n_k})$ be any subsequence. Given $\varepsilon>0$, there is $N$ with $|a_n-a|<\varepsilon$ for $n\ge N$.
-
-Because $g$ is strictly increasing with natural values, induction gives $n_k\ge k$: $n_1\ge1$ and each step increases by at least $1$. Hence for $k\ge N$, $n_k\ge k\ge N$, so
-
-$$
-|a_{n_k}-a|<\varepsilon .
-$$
-
-Therefore $a_{n_k}\to a$. $\square$
+> **Proof**: "$\Leftarrow$" is trivial: take $g(k)=k$ (strictly increasing); the corresponding subsequence is the original sequence. If every subsequence converges to $a$, the sequence itself does.
+>
+> "$\Rightarrow$": let $a_n\to a$ and let $(a_{n_k})$ be any subsequence. Given $\varepsilon>0$, there is $N$ with $|a_n-a|<\varepsilon$ for $n\ge N$.
+>
+> Because $g$ is strictly increasing with natural values, induction gives $n_k\ge k$: $n_1\ge1$ and each step increases by at least $1$. Hence for $k\ge N$, $n_k\ge k\ge N$, so
+>
+> $$
+> |a_{n_k}-a|<\varepsilon .
+> $$
+>
+> Therefore $a_{n_k}\to a$. $\square$
 
 The most useful form is the contrapositive: **two subsequences with different limits force divergence**. For $(-1)^n$, the even terms converge to $1$ and the odd terms to $-1$, so the sequence diverges — far less work than negating the definition directly.
 
 Note that a single convergent subsequence does **not** imply convergence of the original. A constant subsequence can be extracted whenever some value occurs infinitely often, while the original may still jump around.
+
+> **Key takeaway**: The standard template is to bound $|a_n-a|$ by a simple expression depending only on $n$, then use the Archimedean property to produce $N$; $N$ may depend on $\varepsilon$, never on $n$.
+
+> **Pitfall**: Boundedness does not imply convergence, and one convergent subsequence does not imply convergence of the whole sequence; two subsequences with different limits prove divergence fastest.
 
 ## What this lecture establishes
 
@@ -288,31 +298,31 @@ Note that a single convergent subsequence does **not** imply convergence of the 
 - A subsequence comes from a strictly increasing index map; it preserves order and never repeats.
 - Convergence is equivalent to every subsequence converging to the same limit; two different subsequential limits prove divergence.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Why may $N$ depend on $\varepsilon$ but not on $n$? What would the definition become if $N$ could depend on $n$?**
 
-Reference answer: Fix $\varepsilon$, choose one threshold $N$, and then require the error bound for every $n\ge N$. If $N$ could instead be chosen after each $n$, one could take $N=n+1$. The premise $n\ge N$ would then be false, so the implication would hold for any sequence and any proposed limit. A single threshold has to control the whole tail.
+> **Reference answer**: Fix $\varepsilon$, choose one threshold $N$, and then require the error bound for every $n\ge N$. If $N$ could instead be chosen after each $n$, one could take $N=n+1$. The premise $n\ge N$ would then be false, so the implication would hold for any sequence and any proposed limit. A single threshold has to control the whole tail.
 
 **2. Prove from the definition that $a_n=\dfrac{2n+1}{n}\to2$.**
 
-Reference answer: Simplify first: $|a_n-2|=\left|\frac{2n+1-2n}{n}\right|=\frac1n$. Given $\varepsilon>0$, the Archimedean property gives $N\in\mathbb N$ with $N>\dfrac{1}{\varepsilon}$. For $n\ge N$, $|a_n-2|=\frac1n\le\frac1N<\varepsilon$. Hence $a_n\to2$.
+> **Reference answer**: Simplify first: $|a_n-2|=\left|\dfrac{2n+1-2n}{n}\right|=\dfrac1n$. Given $\varepsilon>0$, the Archimedean property gives $N\in\mathbb N$ with $N>\dfrac{1}{\varepsilon}$. For $n\ge N$, $|a_n-2|=\dfrac1n\le\dfrac1N<\varepsilon$. Hence $a_n\to2$.
 
 **3. Why must the boundedness proof split the sequence into the first $N_0-1$ terms and the tail? What does using only $\varepsilon=1$ miss?**
 
-Reference answer: Taking $\varepsilon=1$ yields $|a_n|<|a|+1$ only for $n\ge N_0$; it says nothing about the finitely many earlier terms, which may be arbitrarily large and unrelated to $a$. Those must be handled separately: they form a finite set, so take $C$ to be their maximum absolute value, then take the maximum of $C$ and $|a|+1$ to cover everything. Without this step one only proves eventual boundedness, not boundedness of the whole sequence.
+> **Reference answer**: Taking $\varepsilon=1$ yields $|a_n|<|a|+1$ only for $n\ge N_0$; it says nothing about the finitely many earlier terms, which may be arbitrarily large and unrelated to $a$. Those must be handled separately: they form a finite set, so take $C$ to be their maximum absolute value, then take the maximum of $C$ and $|a|+1$ to cover everything. Without this step one only proves eventual boundedness, not boundedness of the whole sequence.
 
 **4. In the product proof, why insert $ab_n$, and why prove boundedness of $(a_n)$ first?**
 
-Reference answer: Directly estimating $|a_nb_n-ab|$ leaves two varying factors that cannot be separated. Inserting $ab_n$ splits it into $a_n(b_n-b)+b(a_n-a)$: the first piece has only $b_n-b$ varying, the second only $a_n-a$ varying, with $b$ constant. Controlling the first piece requires replacing $|a_n|$ by a constant $C$, which is exactly what boundedness supplies. Without it the bound for the first piece would itself vary with $n$ and could not be made uniformly less than $\dfrac{\varepsilon}{2}$.
+> **Reference answer**: Directly estimating $|a_nb_n-ab|$ leaves two varying factors that cannot be separated. Inserting $ab_n$ splits it into $a_n(b_n-b)+b(a_n-a)$: the first piece has only $b_n-b$ varying, the second only $a_n-a$ varying, with $b$ constant. Controlling the first piece requires replacing $|a_n|$ by a constant $C$, which is exactly what boundedness supplies. Without it the bound for the first piece would itself vary with $n$ and could not be made uniformly less than $\dfrac{\varepsilon}{2}$.
 
 **5. If two subsequences converge to different limits, does the original sequence converge? Conversely, does one convergent subsequence imply convergence?**
 
-Reference answer: In the first case the original diverges: if $a_n\to a$, the theorem makes every subsequence converge to $a$, so two distinct limits are impossible. In the second case convergence does not follow: the even-indexed subsequence of $(-1)^n$ is constantly $1$ and converges, yet the sequence diverges. One convergent subsequence only shows regularity along a sparse set of indices.
+> **Reference answer**: In the first case the original diverges: if $a_n\to a$, the theorem makes every subsequence converge to $a$, so two distinct limits are impossible. In the second case convergence does not follow: the even-indexed subsequence of $(-1)^n$ is constantly $1$ and converges, yet the sequence diverges. One convergent subsequence only shows regularity along a sparse set of indices.
 
-**6. Use subsequences to show that $a_n=(-1)^n+\frac1n$ diverges.**
+**6. Use subsequences to show that $a_n=(-1)^n+\dfrac1n$ diverges.**
 
-Reference answer: The even terms give $a_{2k}=1+\frac1{2k}\to1$; the odd terms give $a_{2k-1}=-1+\frac1{2k-1}\to-1$. Both subsequences converge, to different limits, so by the contrapositive the sequence diverges. This is simpler than negating the $\varepsilon$ definition for every candidate limit.
+> **Reference answer**: The even terms give $a_{2k}=1+\dfrac1{2k}\to1$; the odd terms give $a_{2k-1}=-1+\dfrac1{2k-1}\to-1$. Both subsequences converge, to different limits, so by the contrapositive the sequence diverges. This is simpler than negating the $\varepsilon$ definition for every candidate limit.
 
 ## Relation to neighbouring lectures
 

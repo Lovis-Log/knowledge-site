@@ -2,7 +2,7 @@
 slug: "04-memory-and-skills"
 title: "Memory and Skills: Keeping Experience Outside the Context"
 summary: "Cross-task experience can live in external stores: fact memory, trajectory retrieval, and reusable text or code skills induced from success and failure, with a lifecycle of their own."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "ai-agents"
@@ -43,20 +43,10 @@ Two properties of external artifacts matter most: they are **portable** (a note 
 | 2:00 | Motivation: why retain experience across tasks |
 | 4:50 | Three kinds of retained experience: trajectories, facts, skills |
 | 6:16 | Why external artifacts help: portable across models and inspectable |
-| 9:19 | What to keep: episodic memory, facts, reusable sub-steps |
-| 12:54 | Evaluating a skill: same task set, before and after |
-| 14:28 | Where human-written skills come from: repeated instructions |
 | 15:45 | Anatomy of skill.md: folder, YAML metadata, body |
 | 17:46 | Three loading levels: metadata, body, bundled files and scripts |
-| 19:22 | Too many skills interfere; triggers must be precise |
-| 26:21 | Skill evaluation: 400 independent tasks across 18 models |
-| 29:36 | Sources of skills: bundled, hand-written, induced from interactions |
-| 30:47 | Case study: iterating a code-review skill at OpenHands |
 | 32:50 | MEMGPT: moving facts outside the context window |
-| 35:29 | Adding, updating and retrieving memory with top-K search |
-| 41:11 | Retrieving past trajectories as examples |
 | 44:22 | Skill induction: templating reusable sub-tasks |
-| 46:37 | Programmatic skills: code instead of text |
 | 57:34 | Why code skills are testable and abstractable |
 | 1:06:22 | Learning from failure: negative examples matter |
 | 1:10:19 | Memory size and distraction: more is not always better |
@@ -80,17 +70,23 @@ Knowledge about *how* to perform a reusable subtask, abstracted away from the sp
 
 A skill is worth keeping only if the same subtask will recur.
 
+![Three memory tiers: context window, external artifacts and model weights; below are three kinds of retained experience: episodes, facts and skills](/images/pro-cs/agent-memory-tiers-en.svg)
+
+*Figure: the context window is the most direct but costs per token; external artifacts are portable and inspectable; model weights are the most durable and expensive. Episodes, facts and skills are three granularities of retained experience.*
+
 ## Human-authored skills: the Agent Skills standard
 
 The current de facto standard is a folder:
 
-```
-python-review/
-├─ SKILL.md        # required: YAML metadata + detailed instructions
-├─ scripts/        # optional: executable scripts
-├─ references/     # optional: documentation loaded on demand
-└─ assets/         # optional: templates and other resources
-```
+> **Appendix: Agent Skills folder layout**
+>
+> ```
+> python-review/
+> ├─ SKILL.md        # required: YAML metadata + detailed instructions
+> ├─ scripts/        # optional: executable scripts
+> ├─ references/     # optional: documentation loaded on demand
+> └─ assets/         # optional: templates and other resources
+> ```
 
 The YAML header needs a `name` and a `description`. The description determines *when* the model thinks to use the skill, so it must be short and precise.
 
@@ -136,6 +132,10 @@ Improving a skill can be a closed loop. For a code-review skill:
 
 In effect, human adoption is the reward signal.
 
+> **Pitfall**: Human-authored skills depend on a standard format and progressive disclosure; more skills is not better.
+
+> **Pitfall**: Skills should be induced from real interactions; generating them from a task description alone often hurts.
+
 ## Memory systems: from MEMGPT to editable memory
 
 ### MEMGPT: the context as working memory
@@ -159,6 +159,8 @@ When a task allows multiple attempts, conditioning the retry on natural-language
 ### Trajectory retrieval: RAG for agents
 
 Store successful trajectories — messages, tool calls, observations, and reasoning — in a pool. When a new task arrives, embed its description, retrieve similar trajectories, and place them in the context. Implementations differ, but the core is "use similar experience as examples".
+
+> **Design principle**: Cross-task experience belongs in external stores because artifacts are portable and inspectable.
 
 ## Skill induction: extracting reusable pieces
 
@@ -200,6 +202,15 @@ A code skill induced on one site fails on Target: the original site used a dropd
 
 The fix borrows from software engineering: **an abstract class plus site-specific implementations** (PolySkill). On first visiting a new site, the model writes an abstract class with method stubs — search product, add to cart, checkout — and then a concrete implementation for that site. Switching sites only swaps the implementation. This allows a large library of specific skills while activating only the relevant subset.
 
+> **Architecture comparison: text skills versus code skills**
+>
+> | Dimension | Text skill | Code skill |
+> | --- | --- | --- |
+> | Form | Instructions, examples and action templates | Callable functions or scripts |
+> | Strength | Flexible and adaptable when a site changes | Efficient, independently testable, reusable |
+> | Cost | Inefficient; the model still generates low-level calls | Rigid; breaks when the interface changes |
+> | Generalization | Depends on model understanding and adaptation | Abstract interfaces plus site implementations soften rigidity |
+
 ## Learning from failure
 
 Learning only from success throws away signal. The lecture gives an example: a site treats multiple search terms as OR, so "Bluetooth headphones" returns five thousand results, the agent paginates endlessly and loses the task.
@@ -229,10 +240,7 @@ Yes. Run reinforcement learning over **online sequences of similar tasks**: the 
 
 ## Takeaways
 
-- Cross-task experience belongs in external stores because artifacts are portable and inspectable.
 - Experience has three granularities: episodes (faithful, expensive), facts (light), and skills (reusable).
-- Human-authored skills depend on a standard format and progressive disclosure; more skills is not better.
-- Skills should be induced from real interactions; generating them from a task description alone often hurts.
 - Memory must support updates and deletion or it will keep serving stale facts.
 - Text skills are flexible; code skills are efficient and testable but rigid, and abstract classes mitigate the rigidity.
 - Failed trajectories should become general advice, not stored verbatim.
@@ -242,23 +250,23 @@ Yes. Run reinforcement learning over **online sequences of similar tasks**: the 
 
 **1. What are the two biggest advantages of external skills over fine-tuning weights?**
 
-Reference answer: **Portability** — a note on "how to search on this site" is not tied to a model and still works after switching models or harnesses, whereas weights only help the model that was trained. **Inspectability** — a skill is text or code that people can read, edit, review, version and roll back, and a failure can be traced to a specific instruction; capabilities baked into weights are neither readable nor locally correctable. The incidental benefits are fast iteration and low cost; the price is that skills are never internalized and must be loaded through context every time.
+> **Reference answer**: **Portability** — a note on "how to search on this site" is not tied to a model and still works after switching models or harnesses, whereas weights only help the model that was trained. **Inspectability** — a skill is text or code that people can read, edit, review, version and roll back, and a failure can be traced to a specific instruction; capabilities baked into weights are neither readable nor locally correctable. The incidental benefits are fast iteration and low cost; the price is that skills are never internalized and must be loaded through context every time.
 
 **2. What are the three layers of progressive disclosure, and why must the first be short?**
 
-Reference answer: Layer one is the **metadata** (`name` and `description`), resident in the system prompt; layer two is the `SKILL.md` **body**, read by tool call once the model judges it relevant; layer three is **resources** (scripts, reference docs, templates), loaded only when used. The first layer must be short because it travels in every request: the Hermes agent mentioned in the lecture carries about 3,000 tokens of skill descriptions, so a large library crowds the context and dilutes attention. The description must also be short and precise, since it determines *when* the model thinks to use the skill.
+> **Reference answer**: Layer one is the **metadata** (`name` and `description`), resident in the system prompt; layer two is the `SKILL.md` **body**, read by tool call once the model judges it relevant; layer three is **resources** (scripts, reference docs, templates), loaded only when used. The first layer must be short because it travels in every request: the Hermes agent mentioned in the lecture carries about 3,000 tokens of skill descriptions, so a large library crowds the context and dilutes attention. The description must also be short and precise, since it determines *when* the model thinks to use the skill.
 
 **3. Why does a skill written only from a task description perform poorly?**
 
-Reference answer: A description lacks the details that only execution exposes — how elements are actually located, the page structure, where it fails, and the valid ranges and constraints on parameters. A skill written from description alone is a guess about the environment; it may not match reality and can even mislead, which is why it underperforms and sometimes hurts. The right approach is to induce skills from **real past interactions**, because execution reveals details nobody anticipated, then refine them using whether humans accept the output as the signal.
+> **Reference answer**: A description lacks the details that only execution exposes — how elements are actually located, the page structure, where it fails, and the valid ranges and constraints on parameters. A skill written from description alone is a guess about the environment; it may not match reality and can even mislead, which is why it underperforms and sometimes hurts. The right approach is to induce skills from **real past interactions**, because execution reveals details nobody anticipated, then refine them using whether humans accept the output as the signal.
 
 **4. How do text and code skills fail differently, and how do abstract classes help?**
 
-Reference answer: A **text skill** fails by inefficiency rather than breaking — it supplies instructions and example actions, but the model still generates every low-level tool call itself, so it can adapt when a site changes yet repeats all the work every time. A **code skill** fails by rigidity — the steps inside the function are fixed, so a structural change breaks it, for example a dropdown on one site versus radio buttons on Target. Abstract classes (PolySkill) separate the **interface** (method signatures such as search product, add to cart, checkout) from **site-specific implementations**: the first visit to a new site produces an implementation, and switching sites only swaps the implementation while the interface and its callers stay the same. Concrete skills still accumulate, but only the relevant subset is activated.
+> **Reference answer**: A **text skill** fails by inefficiency rather than breaking — it supplies instructions and example actions, but the model still generates every low-level tool call itself, so it can adapt when a site changes yet repeats all the work every time. A **code skill** fails by rigidity — the steps inside the function are fixed, so a structural change breaks it, for example a dropdown on one site versus radio buttons on Target. Abstract classes (PolySkill) separate the **interface** (method signatures such as search product, add to cart, checkout) from **site-specific implementations**: the first visit to a new site produces an implementation, and switching sites only swaps the implementation while the interface and its callers stay the same. Concrete skills still accumulate, but only the relevant subset is activated.
 
 **5. Why does turning failed trajectories into textual advice beat retrieving the failures directly?**
 
-Reference answer: In a failed trajectory the general lesson is buried under concrete actions and noise, so the model struggles to extract "what to do differently"; a one-line piece of advice ("use more specific search terms", "show more results per page") states a transferable strategy directly and costs little context. ReasoningBench shows exactly this: adding negative examples does not help with raw trajectories or workflows, but significantly improves text policy descriptions.
+> **Reference answer**: In a failed trajectory the general lesson is buried under concrete actions and noise, so the model struggles to extract "what to do differently"; a one-line piece of advice ("use more specific search terms", "show more results per page") states a transferable strategy directly and costs little context. ReasoningBench shows exactly this: adding negative examples does not help with raw trajectories or workflows, but significantly improves text policy descriptions.
 
 ## How this connects to the rest of the course
 

@@ -2,7 +2,7 @@
 slug: 24-picard-lindelof
 title: "The Picard–Lindelöf Theorem: Turning an ODE into a Fixed Point"
 summary: "We prove the contraction mapping theorem, build the integral operator whose fixed points are solutions of the initial value problem, and use a closed ball with explicit constants to show that the operator is a contraction, yielding a local solution and uniqueness among solutions in that closed ball."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [real-analysis, differential-equations, fixed-points, existence-uniqueness, metric-spaces]
@@ -43,15 +43,12 @@ The route of the proof is unexpected: it uses metric spaces. Specifically, the s
 | --- | --- |
 | 0:00 | Statement: the ODE, the initial condition, local existence and uniqueness |
 | 6:14 | The metric space used: continuous functions with the sup distance |
-| 8:19 | Tool one: $C([a,b])$ is Cauchy complete |
 | 9:20 | Tool two: definition of a contraction |
 | 12:21 | A contraction has at most one fixed point |
 | 14:57 | Contraction mapping theorem: existence and uniqueness in a complete space |
 | 16:19 | The iteration and the Cauchy estimate |
-| 31:30 | The limit is a fixed point |
 | 36:20 | Turning the ODE into a fixed point of an integral operator |
 | 46:47 | Restricting to a closed ball: the constants $R$, $L_1$, $L_2$, $\delta_0$ |
-| 51:09 | Proving that $T$ maps the ball into itself |
 | 1:11:08 | Defining $M$ and the final $\delta$; beginning the contraction estimate |
 | 1:19:30 | The mean value theorem gives $M|y_1-y_2|$ |
 
@@ -84,35 +81,35 @@ The constant must be strictly less than $1$. Equality is not enough: the identit
 
 ## Theorem one: a contraction has at most one fixed point
 
-**Theorem.** If $T$ is a contraction, it has at most one fixed point.
+> **Theorem**: If $T$ is a contraction, it has at most one fixed point.
 
-**Proof.** Let $x$ and $y$ be fixed points:
-
-$$
-T(x)=x,
-\qquad
-T(y)=y .
-$$
-
-By the contraction property,
-
-$$
-d(x,y)=d\bigl(T(x),T(y)\bigr)\le c\,d(x,y).
-$$
-
-Move the right side over:
-
-$$
-(1-c)\,d(x,y)\le0 .
-$$
-
-Since $1-c>0$ and $d(x,y)\ge0$, necessarily $d(x,y)=0$, hence $x=y$. $\square$
+> **Proof**: Let $x$ and $y$ be fixed points:
+>
+> $$
+> T(x)=x,
+> \qquad
+> T(y)=y .
+> $$
+>
+> By the contraction property,
+>
+> $$
+> d(x,y)=d\bigl(T(x),T(y)\bigr)\le c\,d(x,y).
+> $$
+>
+> Move the right side over:
+>
+> $$
+> (1-c)\,d(x,y)\le0 .
+> $$
+>
+> Since $1-c>0$ and $d(x,y)\ge0$, necessarily $d(x,y)=0$, hence $x=y$. $\square$
 
 Only two facts are used: the contraction property and positive definiteness. Completeness is not needed here; it is there for existence in the next theorem.
 
 ## Theorem two: the contraction mapping theorem
 
-**Theorem.** Let $(X,d)$ be a Cauchy complete metric space and $T:X\to X$ a contraction. Then $T$ has a unique fixed point.
+> **Theorem**: Let $(X,d)$ be a Cauchy complete metric space and $T:X\to X$ a contraction. Then $T$ has a unique fixed point.
 
 Uniqueness is already covered by theorem one; existence must be constructed.
 
@@ -464,7 +461,7 @@ $$
 
 So $c=\dfrac{1}{2}$ works, strictly less than $1$. $\square$
 
-Note: the lecture reached this point just as time ran out; the final step $\delta M\le\tfrac12$ is completed at the start of the next lecture using the same estimate. Here the two halves are written together. The next lecture writes $M$ as $L$ and takes $\delta=\dfrac{1}{2L}$, with the same effect.
+Note: the lecture reached this point just as time ran out; the final step $\delta M\le\dfrac12$ is completed at the start of the next lecture using the same estimate. Here the two halves are written together. The next lecture writes $M$ as $L$ and takes $\delta=\dfrac{1}{2L}$, with the same effect.
 
 ## Conclusion
 
@@ -480,6 +477,10 @@ This proves **existence and local uniqueness** in the Picard–Lindelöf theorem
 
 What is proved is uniqueness "inside one small ball". If two solutions are defined on a larger interval, they must agree inside the ball; what happens outside requires the connectedness argument of the next lecture.
 
+> **Key takeaway**: Picard–Lindelöf rewrites an initial value problem as the integral equation $y=T(y)$ and makes $T$ a contraction on a sufficiently small closed ball; completeness gives the limit of the iteration and contraction gives uniqueness of the fixed point.
+
+> **Pitfall**: Do not attempt a contraction on all continuous functions: $f'$ may be unbounded, so one must restrict to a closed ball; open balls are not complete, and the contraction constant must satisfy $c<1$, not $c\le1$.
+
 ## What this lecture establishes
 
 - A contraction has at most one fixed point; in a complete space it has exactly one.
@@ -489,27 +490,27 @@ What is proved is uniqueness "inside one small ball". If two solutions are defin
 - $T$ is not a contraction on all continuous functions and must be restricted to a closed ball.
 - The constants $R=|a|+2$ and $\delta_0=\min(1,\dfrac{1}{L_1+1},\dfrac{1}{L_2+1})$ make $T$ map the ball into itself; $\delta=\min(\delta_0,\dfrac{1}{2M+1})$ makes it a contraction with constant $\dfrac{1}{2}$.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Prove that a contraction has at most one fixed point, and identify where $c<1$ is used.**
 
-Reference answer: If $x,y$ are fixed points, then $d(x,y)=d(Tx,Ty)\le c\,d(x,y)$, so $(1-c)d(x,y)\le0$. Since $d\ge0$ and $1-c>0$, necessarily $d(x,y)=0$ and $x=y$. The hypothesis $c<1$ enters through "$1-c>0$": if $c=1$ the inequality becomes $0\le0$, which yields nothing (the identity map is a counterexample).
+> **Reference answer**: If $x,y$ are fixed points, then $d(x,y)=d(Tx,Ty)\le c\,d(x,y)$, so $(1-c)d(x,y)\le0$. Since $d\ge0$ and $1-c>0$, necessarily $d(x,y)=0$ and $x=y$. The hypothesis $c<1$ enters through "$1-c>0$": if $c=1$ the inequality becomes $0\le0$, which yields nothing (the identity map is a counterexample).
 
 **2. Why is the iteration $(T^n x)$ Cauchy? Where does $c^n$ come from?**
 
-Reference answer: Iterating the contraction $n$ times at the level of maps gives $d(T^n x,T^n(T^k x))\le c^n d(x,T^k x)$; each use of the contraction pulls out one factor $c$, and $n$ uses give $c^n$. Then $d(x,T^k x)$ is split by the triangle inequality into $k$ consecutive differences, each bounded by $c^j d(x,Tx)$, and the sum is dominated by the geometric series $\dfrac{d(x,Tx)}{1-c}$. Hence $d(T^n x,T^{n+k}x)\le \dfrac{c^n d(x,Tx)}{1-c}$, independent of $k$ and tending to $0$ with $n$, which is the Cauchy condition.
+> **Reference answer**: Iterating the contraction $n$ times at the level of maps gives $d(T^n x,T^n(T^k x))\le c^n d(x,T^k x)$; each use of the contraction pulls out one factor $c$, and $n$ uses give $c^n$. Then $d(x,T^k x)$ is split by the triangle inequality into $k$ consecutive differences, each bounded by $c^j d(x,Tx)$, and the sum is dominated by the geometric series $\dfrac{d(x,Tx)}{1-c}$. Hence $d(T^n x,T^{n+k}x)\le \dfrac{c^n d(x,Tx)}{1-c}$, independent of $k$ and tending to $0$ with $n$, which is the Cauchy condition.
 
 **3. Why is $T$ not a contraction on the whole space of continuous functions? What does restricting to a closed ball fix?**
 
-Reference answer: The contraction estimate needs $|f(y_1(s))-f(y_2(s))|\le M|y_1(s)-y_2(s)|$, and $M=\max|f'|$ is finite only on a bounded region. If $y$ can take arbitrarily large values, $f'$ may be unbounded, $M$ may not exist, and the estimate fails. On the closed ball $B_R$ we have $|y(x)|\le R$, so $f'$ is continuous on the compact set $[-R,R]$, attains a maximum $M$, and the contraction property can be proved.
+> **Reference answer**: The contraction estimate needs $|f(y_1(s))-f(y_2(s))|\le M|y_1(s)-y_2(s)|$, and $M=\max|f'|$ is finite only on a bounded region. If $y$ can take arbitrarily large values, $f'$ may be unbounded, $M$ may not exist, and the estimate fails. On the closed ball $B_R$ we have $|y(x)|\le R$, so $f'$ is continuous on the compact set $[-R,R]$, attains a maximum $M$, and the contraction property can be proved.
 
 **4. What jobs do the $2$ in $R=|a|+2$ and the $+1$ in the denominators of $\delta_0$ do?**
 
-Reference answer: The $2$ is slack for the two integral terms: the estimate gives $|Ty(x)|\le|a|+\delta_0L_1+\delta_0L_2$ with $\delta_0L_1<1$ and $\delta_0L_2<1$, so the two terms total strictly less than $2$ and $|Ty(x)|<R$, keeping the map inside the ball. The $+1$ in the denominators does two things: it avoids division by zero when $L_1$ or $L_2$ vanishes, and it turns $\delta_0L_i\le \dfrac{L_i}{L_i+1}$ into a strict inequality below $1$.
+> **Reference answer**: The $2$ is slack for the two integral terms: the estimate gives $|Ty(x)|\le|a|+\delta_0L_1+\delta_0L_2$ with $\delta_0L_1<1$ and $\delta_0L_2<1$, so the two terms total strictly less than $2$ and $|Ty(x)|<R$, keeping the map inside the ball. The $+1$ in the denominators does two things: it avoids division by zero when $L_1$ or $L_2$ vanishes, and it turns $\delta_0L_i\le \dfrac{L_i}{L_i+1}$ into a strict inequality below $1$.
 
 **5. Why must the ball be closed rather than open?**
 
-Reference answer: The contraction mapping theorem requires a Cauchy complete space. A closed subset of a complete space is complete, but an open subset generally is not: a Cauchy sequence may converge to a boundary point lying outside the open ball. With an open ball the limit of the iteration could fall outside, and the theorem's hypothesis would fail. With a closed ball the limit stays inside, so both "maps into itself" and "complete" hold.
+> **Reference answer**: The contraction mapping theorem requires a Cauchy complete space. A closed subset of a complete space is complete, but an open subset generally is not: a Cauchy sequence may converge to a boundary point lying outside the open ball. With an open ball the limit of the iteration could fall outside, and the theorem's hypothesis would fail. With a closed ball the limit stays inside, so both "maps into itself" and "complete" hold.
 
 ## Relation to neighbouring lectures
 

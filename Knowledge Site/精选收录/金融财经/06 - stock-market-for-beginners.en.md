@@ -2,7 +2,7 @@
 slug: 06-stock-market-for-beginners
 title: "Stock Market for Beginners: From Compounding to Your First Trade"
 summary: Notes on Humphrey Yang’s introduction to US stocks, covering a monthly investing calculation, five fundamentals, two brokerage demonstrations and the US account and tax context.
-updatedAt: 2026-11-11
+updatedAt: 2026-12-26
 content_type: video-course
 tags:
   - stock-market
@@ -20,7 +20,7 @@ sources:
     publishedAt: 2025-02-01
 ---
 
-> **The short version:** the most useful fact for a beginner is that you do not have to pick the right company. Buying the whole market consistently and leaving it alone for long enough has historically beaten most active approaches. The hard part is not stock selection; it is staying invested and keeping costs low.
+> **Core insight**: The most useful fact for a beginner is that you do not have to pick the right company. Buying the whole market consistently and leaving it alone for long enough has historically beaten most active approaches. The hard part is not stock selection; it is staying invested and keeping costs low.
 
 ## Why this guide exists
 
@@ -68,11 +68,24 @@ The main example is the one to actually check. The assumptions are explicit:
 
 Under those assumptions the initial \$5,000 grows to about \$54,679, using the same monthly rate as the deposits: \$5,000 × (1 + 0.08/12)³⁶⁰. The month-end deposits grow to about \$1.49 million. Together they come to about \$1.545 million on \$365,000 of contributions, for about \$1.18 million in hypothetical growth.
 
-Three consequences are worth keeping:
+Splitting the same assumptions by year shows the back-loading:
 
-- **Growth is back-loaded.** On a 30-year curve the first decade looks almost flat and the last decade steepens sharply. Quitting halfway costs you exactly the steepest segment.
+| Checkpoint | Portfolio value (approx.) | Contributions to date |
+| --- | --- | --- |
+| Year 5 | \$80,926 | \$65,000 |
+| Year 10 | \$194,044 | \$125,000 |
+| Year 15 | \$362,573 | \$185,000 |
+| Year 20 | \$613,654 | \$245,000 |
+| Year 25 | \$987,727 | \$305,000 |
+| Year 30 | \$1,545,038 | \$365,000 |
+
+The final decade alone (year 20 to year 30) adds about \$931,000 — roughly 60% of the ending balance. Three consequences are worth keeping:
+
+- **Growth is back-loaded.** The first ten years climb relatively slowly and the last decade steepens sharply. Quitting halfway costs you exactly the steepest segment.
 - **Doubling the contribution roughly doubles the endpoint**, because the extra money also compounds: at \$2,000 a month under the same assumptions the balance approaches \$3 million, not \$1.5 million.
 - **Time is the only input you fully control.** You cannot choose the market's return and your contribution is bounded by income; starting early and not interrupting are the two decisions available to everyone.
+
+> **Key takeaway**: Compounding pays mostly at the end — on these assumptions the balance is about \$194,000 at year 10 and about \$1.545 million at year 30, with roughly \$931,000 added in the final decade alone. Quitting halfway forfeits the steepest segment.
 
 One necessary qualification: 8% is an average, not an annual promise. Yang names the spread himself — the S&P 500 fell close to 18% in 2022, rose around 20% in 2023 and about 25% in 2024. An index fund removes stock-picking risk, not market risk.
 
@@ -140,6 +153,8 @@ Yang splits investors into fundamental analysts, who estimate what a business is
 
 The governing rule for P/E is **compare within the same sector or niche**. Tech companies grow faster than retailers and therefore carry higher P/E ratios as a group; a cross-sector comparison says nothing. His Yahoo Finance snapshots at the time of recording: Apple at roughly 38 times trailing-twelve-month earnings and Nvidia around 53, with the gap reflecting the growth the market had priced into Nvidia's AI chips.
 
+> **Pitfall**: P/E only works within the same sector or niche — tech companies grow faster than retailers and carry structurally higher multiples, so a cross-sector P/E comparison says nothing. When a company is not yet profitable and earnings are zero or negative, P/E stops working and P/S is the fallback.
+
 Beyond the metrics, he describes his own 2024 position in Robinhood as an example of qualitative signals: the stock traded near \$15 in early 2024, sentiment was still soured by the GameStop era, yet Reddit users still treated it as their default broker, the company kept shipping features (a credit card, transfer bonuses), the founder was still running it, and its P/E was low relative to peers. He averaged in from February to August 2024 and says the position more than doubled. **This is his personal holding and his opinion, not a recommendation or a result anyone should expect to reproduce** — and he discloses that he posts his trades in a paid community.
 
 ## Placing the first order
@@ -191,25 +206,32 @@ For readers outside the US, substitute local rules for the account and tax secti
 ## Comprehension check
 
 **1. Why is "not investing" itself a loss?**
-Answer: When the rate earned on cash is below inflation, the balance can rise while purchasing power falls. Yang compares a hypothetical 0.1% savings rate with the historical stock index performance to illustrate opportunity cost, even though the two carry different risks.
+
+> **Reference answer**: When the rate earned on cash is below inflation, the balance can rise while purchasing power falls. Yang compares a hypothetical 0.1% savings rate with the historical stock index performance to illustrate opportunity cost, even though the two carry different risks.
 
 **2. How does \$365,000 of contributions become \$1.5 million?**
-Answer: Each month-end deposit compounds for the months remaining. The monthly deposit stream grows to about \$1.49 million, and the initial \$5,000 compounds for all 360 months to about \$54,679. Both use the same monthly rate of 8% ÷ 12.
+
+> **Reference answer**: Each month-end deposit compounds for the months remaining. The monthly deposit stream grows to about \$1.49 million, and the initial \$5,000 compounds for all 360 months to about \$54,679. Both use the same monthly rate of 8% ÷ 12.
 
 **3. What does a P/E of 20 mean, and what can it not do?**
-Answer: Investors are paying \$20 for each \$1 of the company's earnings, which embeds an expectation about future growth. It cannot compare companies across sectors: tech P/E ratios are structurally higher than retail ones, so the ratio only works as a same-sector, same-niche comparison.
+
+> **Reference answer**: Investors are paying \$20 for each \$1 of the company's earnings, which embeds an expectation about future growth. It cannot compare companies across sectors: tech P/E ratios are structurally higher than retail ones, so the ratio only works as a same-sector, same-niche comparison.
 
 **4. Why use P/S for a company that is not profitable?**
-Answer: The P/E denominator is zero or negative, so the ratio is meaningless. Dividing price by sales per share still gives a valuation yardstick. It has to be read with other metrics, because revenue is not profit.
+
+> **Reference answer**: The P/E denominator is zero or negative, so the ratio is meaningless. Dividing price by sales per share still gives a valuation yardstick. It has to be read with other metrics, because revenue is not profit.
 
 **5. Market or limit — what is the trade-off?**
-Answer: A market order prioritizes execution and gives no price guarantee; a limit order prioritizes price and may never fill. On a thinly traded security, a market order can execute far from the quoted price.
+
+> **Reference answer**: A market order prioritizes execution and gives no price guarantee; a limit order prioritizes price and may never fill. On a thinly traded security, a market order can execute far from the quoted price.
 
 **6. Why does holding more than a year reduce the tax bill?**
-Answer: In a US taxable account, gains on assets held for more than one year generally qualify for long-term treatment and may be taxed at a lower rate than ordinary income. Dividends and fund capital gain distributions are taxed under their own rules.
+
+> **Reference answer**: In a US taxable account, gains on assets held for more than one year generally qualify for long-term treatment and may be taxed at a lower rate than ordinary income. Dividends and fund capital gain distributions are taxed under their own rules.
 
 **7. What can rolling US stock returns tell us about the safety of any entry point?**
-Answer: The result describes a historical US stock sample, with dividends reinvested and inflation taken out. Change the market, sample window or holding period and the observed result can change. Even a 20- or 30-year horizon does not guarantee a positive return.
+
+> **Reference answer**: The result describes a historical US stock sample, with dividends reinvested and inflation taken out. Change the market, sample window or holding period and the observed result can change. Even a 20- or 30-year horizon does not guarantee a positive return.
 
 ## Common traps
 

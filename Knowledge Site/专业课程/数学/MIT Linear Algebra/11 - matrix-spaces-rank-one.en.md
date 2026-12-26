@@ -2,7 +2,7 @@
 slug: "11-matrix-spaces-rank-one"
 title: "Matrix Spaces, Rank-One Matrices, and Small-World Graphs"
 summary: "Vector spaces go beyond R^n: matrices and functions qualify too. Rank-one matrices are the building blocks of every matrix, and graphs bring linear algebra to networks and friendship chains."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -34,20 +34,13 @@ Any $3\times3$ matrix is a combination of these nine, and they are independent.
 | Time | Topic |
 | --- | --- |
 | 0:10 | Matrix spaces and their subspaces |
-| 1:52 | Symmetric and upper triangular matrices |
 | 6:58 | The symmetric matrices have dimension 6 |
-| 8:39 | Symmetric and upper triangular means diagonal |
 | 10:21 | Intersection, union, and sum of subspaces |
-| 13:48 | The dimension formula for sums |
 | 15:28 | The solution space of $y''+y=0$ |
-| 18:52 | The solution space is two-dimensional |
 | 20:38 | Rank-one matrices as building blocks |
 | 22:19 | Rank one: a column times a row |
-| 24:03 | The complete rank-one picture |
 | 27:30 | Rank is subadditive |
-| 29:15 | The subspace of vectors whose entries sum to zero |
 | 34:19 | Its null space has dimension three |
-| 39:27 | A first look at graphs and incidence matrices |
 | 44:36 | The question left for next lecture |
 
 ## Three subspaces
@@ -163,11 +156,12 @@ $$
 - The column space is spanned by $(1,2)^\top$, dimension 1.
 - The rank is 1, matching both dimensions.
 
-### Every matrix is a sum of rank-one matrices
+> **Derivation**: Every matrix is a sum of rank-one matrices
+>
+> A rank-$r$ matrix can be written as the sum of $r$ rank-one matrices. A $5\times17$ matrix of rank 4, for instance, decomposes into four outer products.
+>
+> This is why rank-one matrices are called building blocks: they are the simplest nonzero matrices, and every matrix is assembled from several of them. Determinants and eigenvalues of rank-one matrices are especially simple, which is why they reappear later.
 
-A rank-$r$ matrix can be written as the sum of $r$ rank-one matrices. A $5\times17$ matrix of rank 4, for instance, decomposes into four outer products.
-
-This is why rank-one matrices are called building blocks: they are the simplest nonzero matrices, and every matrix is assembled from several of them. Determinants and eigenvalues of rank-one matrices are especially simple, which is why they reappear later.
 
 ### Rank-one matrices are not a subspace
 
@@ -244,6 +238,8 @@ The mathematical interest is that **a few shortcuts collapse the distances drama
 
 ## Takeaways
 
+> **Key takeaway**: Matrices and functions are vectors whenever addition and scalar multiplication are defined; rank-one matrices $\mathbf{u}\mathbf{v}^{\top}$ are the building blocks of all matrices.
+
 - Matrices and functions are vectors whenever addition and scalar multiplication are defined.
 - The space of $3\times3$ matrices has dimension 9; symmetric and upper triangular spaces each have dimension 6; diagonal has dimension 3.
 - Intersection and sum of subspaces satisfy the dimension identity.
@@ -251,53 +247,55 @@ The mathematical interest is that **a few shortcuts collapse the distances drama
 - The subspace of $\mathbb{R}^4$ with component sum zero is the null space of $[1,1,1,1]$, of dimension 3.
 - Graphs connect linear algebra to networks and distance.
 
+> **Pitfall**: Assuming rank-one matrices form a subspace: adding two rank-one matrices can raise the rank; matrix spaces require only addition and scaling, not matrix multiplication.
+
 ## Check your understanding
 
 **1. Why can't a basis of the symmetric matrix space be chosen directly from the standard basis $E_{ij}$?**
 
-Reference answer: A standard basis matrix $E_{ij}$ with $i\ne j$ has a single nonzero entry in row $i$, column $j$; its transpose is $E_{ji}\ne E_{ij}$, so it is not symmetric. Among the nine $E_{ij}$ only the three diagonal ones $E_{11},E_{22},E_{33}$ are symmetric, and they span only the diagonal matrices, of dimension 3, far below $\dim S=6$.
-
-A basis of $S$ must use combinations such as $E_{ij}+E_{ji}$, for example
-$$
-\begin{bmatrix}0&1&0\\1&0&0\\0&0&0\end{bmatrix}=E_{12}+E_{21}.
-$$
-Six basis vectors are the three $E_{ii}$ plus the three $E_{ij}+E_{ji}$ with $i<j$; they are independent and span $S$. The lesson: **a basis of the big space is not automatically a basis of a subspace**.
+> **Reference answer**: A standard basis matrix $E_{ij}$ with $i\ne j$ has a single nonzero entry in row $i$, column $j$; its transpose is $E_{ji}\ne E_{ij}$, so it is not symmetric. Among the nine $E_{ij}$ only the three diagonal ones $E_{11},E_{22},E_{33}$ are symmetric, and they span only the diagonal matrices, of dimension 3, far below $\dim S=6$.
+>
+> A basis of $S$ must use combinations such as $E_{ij}+E_{ji}$, for example
+> $$
+> \begin{bmatrix}0&1&0\\1&0&0\\0&0&0\end{bmatrix}=E_{12}+E_{21}.
+> $$
+> Six basis vectors are the three $E_{ii}$ plus the three $E_{ij}+E_{ji}$ with $i<j$; they are independent and span $S$. The lesson: **a basis of the big space is not automatically a basis of a subspace**.
 
 **2. Is it a coincidence that the upper triangular space has a basis inside the standard basis?**
 
-Reference answer: It is a coincidence, or rather a consequence of the special form of the condition. $U$ is defined by coordinate-wise equations ($a_{ij}=0$ when $i>j$), so each $E_{ij}$ with $i\le j$ already lies in $U$, and taking all six of them gives a basis.
-
-Symmetry, by contrast, is an equation **between** coordinates, $a_{ij}=a_{ji}$, which no single $E_{ij}$ satisfies; only combinations do. So "pick from the standard basis" is never a general method. The real test is always: are the vectors inside the subspace, independent, and equal in number to the dimension?
+> **Reference answer**: It is a coincidence, or rather a consequence of the special form of the condition. $U$ is defined by coordinate-wise equations ($a_{ij}=0$ when $i>j$), so each $E_{ij}$ with $i\le j$ already lies in $U$, and taking all six of them gives a basis.
+>
+> Symmetry, by contrast, is an equation **between** coordinates, $a_{ij}=a_{ji}$, which no single $E_{ij}$ satisfies; only combinations do. So "pick from the standard basis" is never a general method. The real test is always: are the vectors inside the subspace, independent, and equal in number to the dimension?
 
 **3. Give two rank-one matrices whose sum has rank two, and verify subadditivity of rank.**
 
-Reference answer: Take
-$$
-A=\begin{bmatrix}1&0\\0&0\end{bmatrix}=\begin{bmatrix}1\\0\end{bmatrix}\begin{bmatrix}1&0\end{bmatrix},
-\qquad
-B=\begin{bmatrix}0&0\\0&1\end{bmatrix}=\begin{bmatrix}0\\1\end{bmatrix}\begin{bmatrix}0&1\end{bmatrix}.
-$$
-Both have rank one (each has a single nonzero column and row direction), while
-$$
-A+B=\begin{bmatrix}1&0\\0&1\end{bmatrix}=I
-$$
-has rank 2. Hence
-$$
-\operatorname{rank}(A+B)=2\le 1+1=\operatorname{rank}(A)+\operatorname{rank}(B),
-$$
-so subadditivity holds, here with equality. The sum can also be smaller than the bound: with $B=-A$, $A+B=0$ has rank $0<2$. Either way, a sum of rank-one matrices need not have rank one, so the set of rank-one matrices is not closed under addition and is not a subspace.
+> **Reference answer**: Take
+> $$
+> A=\begin{bmatrix}1&0\\0&0\end{bmatrix}=\begin{bmatrix}1\\0\end{bmatrix}\begin{bmatrix}1&0\end{bmatrix},
+> \qquad
+> B=\begin{bmatrix}0&0\\0&1\end{bmatrix}=\begin{bmatrix}0\\1\end{bmatrix}\begin{bmatrix}0&1\end{bmatrix}.
+> $$
+> Both have rank one (each has a single nonzero column and row direction), while
+> $$
+> A+B=\begin{bmatrix}1&0\\0&1\end{bmatrix}=I
+> $$
+> has rank 2. Hence
+> $$
+> \operatorname{rank}(A+B)=2\le 1+1=\operatorname{rank}(A)+\operatorname{rank}(B),
+> $$
+> so subadditivity holds, here with equality. The sum can also be smaller than the bound: with $B=-A$, $A+B=0$ has rank $0<2$. Either way, a sum of rank-one matrices need not have rank one, so the set of rank-one matrices is not closed under addition and is not a subspace.
 
 **4. What is a basis of the zero-dimensional space, and why?**
 
-Reference answer: The zero-dimensional space contains only the zero vector, and its basis is the **empty set** $\varnothing$.
-
-It satisfies both requirements: the span of the empty set is $\{\mathbf{0}\}$ by definition (the empty combination is the zero vector), and it has no nontrivial combination, so it is independent. Conversely, any nonempty set containing the zero vector is dependent (assign coefficient 1 to the zero vector), so no nonempty set can be a basis. This is exactly the left null space of the $1\times4$ matrix $[1,1,1,1]$: dimension $m-r=1-1=0$, with the empty set as basis.
+> **Reference answer**: The zero-dimensional space contains only the zero vector, and its basis is the **empty set** $\varnothing$.
+>
+> It satisfies both requirements: the span of the empty set is $\{\mathbf{0}\}$ by definition (the empty combination is the zero vector), and it has no nontrivial combination, so it is independent. Conversely, any nonempty set containing the zero vector is dependent (assign coefficient 1 to the zero vector), so no nonempty set can be a basis. This is exactly the left null space of the $1\times4$ matrix $[1,1,1,1]$: dimension $m-r=1-1=0$, with the empty set as basis.
 
 **5. How would you encode a friendship graph as a matrix?**
 
-Reference answer: Use the **adjacency matrix** $A$: rows and columns index people, with $a_{ij}=1$ if person $i$ and person $j$ are friends and $a_{ij}=0$ otherwise, and $a_{ii}=0$ by convention. Friendship is undirected, so $a_{ij}=a_{ji}$ and $A$ is symmetric with zero diagonal.
-
-Powers of the adjacency matrix record path counts: $(A^2)_{ij}$ is the number of length-two paths from $i$ to $j$, and $(A^k)_{ij}$ counts paths of length $k$ — which is why "six degrees of separation" is a matrix question. Note: the next lecture uses the **incidence matrix** instead (rows are nodes, columns are edges), where the four subspaces have direct network meanings, such as the null space describing circulations.
+> **Reference answer**: Use the **adjacency matrix** $A$: rows and columns index people, with $a_{ij}=1$ if person $i$ and person $j$ are friends and $a_{ij}=0$ otherwise, and $a_{ii}=0$ by convention. Friendship is undirected, so $a_{ij}=a_{ji}$ and $A$ is symmetric with zero diagonal.
+>
+> Powers of the adjacency matrix record path counts: $(A^2)_{ij}$ is the number of length-two paths from $i$ to $j$, and $(A^k)_{ij}$ counts paths of length $k$ — which is why "six degrees of separation" is a matrix question. Note: the next lecture uses the **incidence matrix** instead (rows are nodes, columns are edges), where the four subspaces have direct network meanings, such as the null space describing circulations.
 
 ## How this connects to the course
 

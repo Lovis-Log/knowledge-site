@@ -2,7 +2,7 @@
 slug: "07-inverse-column-null-space"
 title: "Inverse Matrices, Column Space, and Null Space: Systems as Geometry"
 summary: "The system Ax = v reads geometrically as \"which vector lands on v after the transformation A?\" With a non-zero determinant there is an inverse and the solution is unique; with a zero determinant there is no inverse, yet solutions can still exist — rank, column space, and null space are the language for that situation."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [linear-systems, inverse-matrix, column-space, null-space, rank]
@@ -36,6 +36,8 @@ A\vec{x} = \vec{v}.
 $$
 
 The point of this chapter: **that equation is more than shorthand — it has a geometric reading**, namely "find the vector that lands on $\vec{v}$ after the transformation $A$."
+
+> **Key takeaway**: Geometrically $A\vec x=\vec v$ asks which input is sent to $\vec v$ by the transformation; when $\det A\neq0$ an inverse $A^{-1}$ exists and the solution is unique, while $\det A=0$ crushes space and prevents an inverse.
 
 ## Timeline
 
@@ -163,6 +165,8 @@ In general, given one particular solution $\vec{x}_0$, every solution can be wri
 
 As a supplement, this explains why a non-unique solution set is a line or a plane: it is the null space translated to sit at one particular solution.
 
+> **Pitfall**: $\det A=0$ means no inverse, not necessarily no solution: if $\vec v$ lies in the column space a solution can still exist, just not uniquely; the null space is the set of all vectors sent to the origin.
+
 ## What this chapter establishes
 
 - A linear system is $A\vec{x}=\vec{v}$, geometrically asking which vector lands on $\vec{v}$.
@@ -178,20 +182,20 @@ As a supplement, this explains why a non-unique solution set is a line or a plan
 
 **1. Why is there no inverse when $\det A = 0$?**
 
-Answer: because the map crushes space into a lower dimension, so distinct inputs are sent to the same output. An inverse would need to restore each output to a unique input, but after flattening those inputs are indistinguishable — restoring a point to an entire line of points is not a function (a function cannot send one input to many outputs). Hence no inverse exists.
+> **Reference answer**: because the map crushes space into a lower dimension, so distinct inputs are sent to the same output. An inverse would need to restore each output to a unique input, but after flattening those inputs are indistinguishable — restoring a point to an entire line of points is not a function (a function cannot send one input to many outputs). Hence no inverse exists.
 
 **2. When there is no inverse, what possibilities remain for $A\vec{x}=\vec{v}$?**
 
-Answer: two. If $\vec{v}$ is not in the column space (nothing lands on it), there is no solution. If $\vec{v}$ is in the column space, solutions exist and are typically infinitely many, because adding any null-space vector to a particular solution leaves the landing spot unchanged. So "no inverse" rules out uniqueness, not existence.
+> **Reference answer**: two. If $\vec{v}$ is not in the column space (nothing lands on it), there is no solution. If $\vec{v}$ is in the column space, solutions exist and are typically infinitely many, because adding any null-space vector to a particular solution leaves the landing spot unchanged. So "no inverse" rules out uniqueness, not existence.
 
 **3. How do rank and determinant relate?**
 
-Answer: a non-zero determinant is equivalent to full rank (rank equal to the number of columns). A zero determinant says the rank is below the column count, but not by how much — it only reports "flattened," not "flattened to what dimension." Rank supplies that: rank 2 means the output is a plane, rank 1 a line. Rank is the finer classification.
+> **Reference answer**: a non-zero determinant is equivalent to full rank (rank equal to the number of columns). A zero determinant says the rank is below the column count, but not by how much — it only reports "flattened," not "flattened to what dimension." Rank supplies that: rank 2 means the output is a plane, rank 1 a line. Rank is the finer classification.
 
 **4. Why is the column space the span of the columns?**
 
-Answer: because the $k$-th column is where the $k$-th basis vector lands. Any input is a linear combination of basis vectors, and its image is the same combination of those landing spots. So the set of all possible outputs is exactly the set of all linear combinations of the columns — their span.
+> **Reference answer**: because the $k$-th column is where the $k$-th basis vector lands. Any input is a linear combination of basis vectors, and its image is the same combination of those landing spots. So the set of all possible outputs is exactly the set of all linear combinations of the columns — their span.
 
 **5. Why does the null space describe the full solution set?**
 
-Answer: let $\vec{x}_0$ be one solution, $A\vec{x}_0=\vec{v}$. If $\vec{n}$ is in the null space ($A\vec{n}=0$), then $A(\vec{x}_0+\vec{n})=A\vec{x}_0+A\vec{n}=\vec{v}$, so $\vec{x}_0+\vec{n}$ also solves it. Conversely, for any two solutions, $A(\vec{x}_1-\vec{x}_2)=\vec{v}-\vec{v}=0$, so their difference lies in the null space. Hence the solution set is exactly "particular solution plus null space," which geometrically is the null space translated to that solution.
+> **Reference answer**: let $\vec{x}_0$ be one solution, $A\vec{x}_0=\vec{v}$. If $\vec{n}$ is in the null space ($A\vec{n}=0$), then $A(\vec{x}_0+\vec{n})=A\vec{x}_0+A\vec{n}=\vec{v}$, so $\vec{x}_0+\vec{n}$ also solves it. Conversely, for any two solutions, $A(\vec{x}_1-\vec{x}_2)=\vec{v}-\vec{v}=0$, so their difference lies in the null space. Hence the solution set is exactly "particular solution plus null space," which geometrically is the null space translated to that solution.

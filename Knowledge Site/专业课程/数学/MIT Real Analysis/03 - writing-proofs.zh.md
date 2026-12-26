@@ -2,7 +2,7 @@
 slug: "03-writing-proofs"
 title: "怎样写证明：上确界、√2 与阿基米德性质"
 summary: "先厘清上界、下界与完备性的定义（包括「边界元不必属于子集」这个坑），再把 √2 存在性重写成一份可直接交作业的正式证明，最后用同样格式证明阿基米德性质并引出数列。"
-updatedAt: "2026-11-01"
+updatedAt: 2026-12-26
 content_type: "video-course"
 categories: [mathematics]
 tags: [real-analysis, proof-writing, supremum, archimedean-property, sequences]
@@ -99,29 +99,29 @@ $$
 
 ### 定理与集合
 
-**定理。** 存在 $\alpha\in\mathbb R$，$\alpha>0$，使 $\alpha^2=2$。
+> **定理**：存在 $\alpha\in\mathbb R$，$\alpha>0$，使 $\alpha^2=2$。
 
-**证明。** 令
-
-$$
-A=\{\,x\in\mathbb R : x>0,\ x^2<2\,\}.
-$$
-
-注意这里把集合清楚写出，并注明 $x\in\mathbb R$——正式证明里不能省这一步。
-
-**第一步：$A$ 非空。** $1\in A$，因为 $1>0$ 且 $1^2=1<2$。
-
-**第二步：$A$ 有上界。** 断言 $2$ 是上界。若 $x\in A$ 且 $x\ge2$，则 $x^2\ge4>2$，与 $x^2<2$ 矛盾。所以 $x<2$，即 $2$ 是上界。
-
-**第三步：取定 $\alpha$。** 由 $A$ 非空有上界与 $\mathbb R$ 完备，令
-
-$$
-\alpha=\sup A .
-$$
-
-**第四步：$\alpha>0$。** 因为 $1\in A$，而 $\alpha$ 是上界，所以 $1\le\alpha$，特别地 $\alpha>0$。同时 $\alpha\le2$，因为 $2$ 是上界而 $\alpha$ 是最小的。
-
-剩下只需证 $\alpha^2=2$，分两部分。
+> **证明**：令
+>
+> $$
+> A=\{\,x\in\mathbb R : x>0,\ x^2<2\,\}.
+> $$
+>
+> 注意这里把集合清楚写出，并注明 $x\in\mathbb R$——正式证明里不能省这一步。
+>
+> **第一步：$A$ 非空。** $1\in A$，因为 $1>0$ 且 $1^2=1<2$。
+>
+> **第二步：$A$ 有上界。** 断言 $2$ 是上界。若 $x\in A$ 且 $x\ge2$，则 $x^2\ge4>2$，与 $x^2<2$ 矛盾。所以 $x<2$，即 $2$ 是上界。
+>
+> **第三步：取定 $\alpha$。** 由 $A$ 非空有上界与 $\mathbb R$ 完备，令
+>
+> $$
+> \alpha=\sup A .
+> $$
+>
+> **第四步：$\alpha>0$。** 因为 $1\in A$，而 $\alpha$ 是上界，所以 $1\le\alpha$，特别地 $\alpha>0$。同时 $\alpha\le2$，因为 $2$ 是上界而 $\alpha$ 是最小的。
+>
+> 剩下只需证 $\alpha^2=2$，分两部分。
 
 ### 第一部分：$\alpha^2\le2$
 
@@ -143,7 +143,7 @@ $$
 h=\frac{\alpha^2-2}{4\alpha}<\frac{\alpha^2}{4\alpha}=\frac\alpha4,
 $$
 
-所以 $\alpha_1=\alpha-h>\frac34\alpha>0$。
+所以 $\alpha_1=\alpha-h>\dfrac34\alpha>0$。
 
 **$\alpha_1^2>2$**：展开并丢掉正项 $h^2$，
 
@@ -181,7 +181,7 @@ h=\frac{2-\alpha^2}{4\alpha},
 \alpha_2=\alpha+h .
 $$
 
-**$0<h<\frac12$**：分子为正，分母为正，故 $h>0$；又由第四步已知 $1\le\alpha$，所以
+**$0<h<\dfrac12$**：分子为正，分母为正，故 $h>0$；又由第四步已知 $1\le\alpha$，所以
 
 $$
 h=\frac{2-\alpha^2}{4\alpha}<\frac{2}{4\alpha}\le\frac12<1 .
@@ -199,7 +199,7 @@ $$
 \alpha_2^2<\alpha^2+2\alpha h+h .
 $$
 
-代入 $2\alpha h=\dfrac{2-\alpha^2}{2}$，并用 $h\le\dfrac{2-\alpha^2}{2}$（由 $\alpha\ge1$ 得 $\frac1{2\alpha}\le1$，故 $h=\frac{2-\alpha^2}{4\alpha}\le\frac{2-\alpha^2}{2}$），得到
+代入 $2\alpha h=\dfrac{2-\alpha^2}{2}$，并用 $h\le\dfrac{2-\alpha^2}{2}$（由 $\alpha\ge1$ 得 $\dfrac1{2\alpha}\le1$，故 $h=\dfrac{2-\alpha^2}{4\alpha}\le\dfrac{2-\alpha^2}{2}$），得到
 
 $$
 \alpha_2^2<\alpha^2+\frac{2-\alpha^2}{2}+\frac{2-\alpha^2}{2}=2 .
@@ -227,27 +227,27 @@ $$
 
 ## 阿基米德性质的正式证明
 
-**定理。** 自然数集 $\mathbb N$ 在 $\mathbb R$ 中无上界。
+> **定理**：自然数集 $\mathbb N$ 在 $\mathbb R$ 中无上界。
 
 等价的说法是：对每个实数 $x$，存在 $n\in\mathbb N$ 使 $n>x$。
 
-**证明（反证）。** 假设 $\mathbb N$ 有上界。由 $\mathbb R$ 完备，令
-
-$$
-\alpha=\sup\mathbb N .
-$$
-
-矛盾将来自「$\alpha-1$ 也是上界」。
-
-因为 $\alpha$ 是上界，对每个 $n\in\mathbb N$ 有 $n\le\alpha$。又 $n+1\in\mathbb N$，所以
-
-$$
-n+1\le\alpha
-\implies
-n\le\alpha-1 \quad\text{对一切 } n\in\mathbb N .
-$$
-
-于是 $\alpha-1$ 也是 $\mathbb N$ 的上界。但 $\alpha-1<\alpha$，而 $\alpha$ 是最小上界，矛盾。故 $\mathbb N$ 无上界。$\square$
+> **证明**（反证）：假设 $\mathbb N$ 有上界。由 $\mathbb R$ 完备，令
+>
+> $$
+> \alpha=\sup\mathbb N .
+> $$
+>
+> 矛盾将来自「$\alpha-1$ 也是上界」。
+>
+> 因为 $\alpha$ 是上界，对每个 $n\in\mathbb N$ 有 $n\le\alpha$。又 $n+1\in\mathbb N$，所以
+>
+> $$
+> n+1\le\alpha
+> \implies
+> n\le\alpha-1 \quad\text{对一切 } n\in\mathbb N .
+> $$
+>
+> 于是 $\alpha-1$ 也是 $\mathbb N$ 的上界。但 $\alpha-1<\alpha$，而 $\alpha$ 是最小上界，矛盾。故 $\mathbb N$ 无上界。$\square$
 
 这份证明只有四行，但每一行都有明确作用：第一行用反证假设，第二行用完备性取上确界，第三行用 $\mathbb N$ 对 $+1$ 封闭，第四行用最小性。写正式证明时，可以逐行问自己「这一行用了哪条已知事实」。
 
@@ -267,6 +267,10 @@ $$
 
 上面那串数就是一个递增序列：$a_n<a_{n+1}$，且 $\sqrt 2=\lim_{n\to\infty}a_n$。但「极限」目前仍只是直观说法，要等到下一讲才用 $\varepsilon$ 语言定义。
 
+> **关键结论**：写证明前先钉住环境集合 $S$：上界与下界都取自 $S$，完备性只要求 $S$ 中非空且有上界的子集在 $S$ 中有上确界。
+
+> **易错点**：不能把 $S=(0,\infty)$ 的子集放到 $\mathbb R$ 里随手找下界，也不能把「有上界」误写成「上确界属于 $A$」。
+
 ## 本节结论
 
 - 上界、下界必须取自环境集合 $S$，不必属于子集 $A$。
@@ -281,23 +285,23 @@ $$
 
 **1. 为什么上界 $M$ 不必属于集合 $A$？举一个 $A$ 中根本没有上界的例子。**
 
-参考答案：定义只要求 $M$ 属于环境集合 $S$，并且压住 $A$ 的所有元素。取 $A=(0,1)\subset\mathbb R$，$1$ 是上界但 $1\notin A$。而且 $A$ 内没有任何元素是上界：对任意 $x\in A$，令 $y=\dfrac{x+1}{2}$，则 $x<y<1$，所以 $y\in A$ 且 $y>x$。因此上界只能从集合外部取。
+> **参考答案**：定义只要求 $M$ 属于环境集合 $S$，并且压住 $A$ 的所有元素。取 $A=(0,1)\subset\mathbb R$，$1$ 是上界但 $1\notin A$。而且 $A$ 内没有任何元素是上界：对任意 $x\in A$，令 $y=\dfrac{x+1}{2}$，则 $x<y<1$，所以 $y\in A$ 且 $y>x$。因此上界只能从集合外部取。
 
 **2. 设 $S=(0,\infty)$，$A=(0,1)$。把 $A$ 看作 $S$ 的子集，为什么 $A$ 没有下界？这与把 $A$ 看作 $\mathbb R$ 的子集有何不同？**
 
-参考答案：下界必须属于 $S$，因此任何候选下界 $m$ 都满足 $m>0$。取 $x=\dfrac{m}{2}$（若 $\dfrac{m}{2}\ge1$ 则取 $x=\dfrac{1}{2}$），则 $x\in A$ 且 $x<m$，所以 $m$ 不是下界；$m$ 任意，故无下界。若把 $A$ 看作 $\mathbb R$ 的子集，$0\in\mathbb R$ 且 $0\le x$ 对一切 $x\in A$ 成立，所以 $0$ 是下界。区别不在于 $A$，而在于允许边界元取自哪个集合。
+> **参考答案**：下界必须属于 $S$，因此任何候选下界 $m$ 都满足 $m>0$。取 $x=\dfrac{m}{2}$（若 $\dfrac{m}{2}\ge1$ 则取 $x=\dfrac{1}{2}$），则 $x\in A$ 且 $x<m$，所以 $m$ 不是下界；$m$ 任意，故无下界。若把 $A$ 看作 $\mathbb R$ 的子集，$0\in\mathbb R$ 且 $0\le x$ 对一切 $x\in A$ 成立，所以 $0$ 是下界。区别不在于 $A$，而在于允许边界元取自哪个集合。
 
 **3. 正式证明里 $h=\dfrac{\alpha^2-2}{4\alpha}$ 看起来凭空出现。它在草稿纸上是怎么被找到的？**
 
-参考答案：草稿上的目标是找一个 $h>0$，使 $(\alpha-h)^2>2$。展开得 $\alpha^2-2\alpha h+h^2$，丢掉 $h^2$ 后只需 $\alpha^2-2\alpha h>2$，即 $h<\dfrac{\alpha^2-2}{2\alpha}$。取一个具体的小值，例如把分母放大一倍，得 $h=\dfrac{\alpha^2-2}{4\alpha}$；它既满足所需不等式，又便于在正式稿里算出显式的下界 $\alpha_1>\frac34\alpha$。正式证明把这个摸索过程藏起来，只保留结果。
+> **参考答案**：草稿上的目标是找一个 $h>0$，使 $(\alpha-h)^2>2$。展开得 $\alpha^2-2\alpha h+h^2$，丢掉 $h^2$ 后只需 $\alpha^2-2\alpha h>2$，即 $h<\dfrac{\alpha^2-2}{2\alpha}$。取一个具体的小值，例如把分母放大一倍，得 $h=\dfrac{\alpha^2-2}{4\alpha}$；它既满足所需不等式，又便于在正式稿里算出显式的下界 $\alpha_1>\dfrac34\alpha$。正式证明把这个摸索过程藏起来，只保留结果。
 
 **4. 第一部分为什么必须单独验证 $\alpha_1>0$？如果不验证，后面的哪一步会失效？**
 
-参考答案：后面要用「$x^2<2<\alpha_1^2$ 推出 $x<\alpha_1$」，这一步需要 $\alpha_1>0$（开方保序要求两边非负）。若 $\alpha_1\le0$，即使平方大于 $2$ 也不能推出 $x<\alpha_1$，因为负数平方大并不代表它大。验证方式是 $h<\dfrac{\alpha}{4}$，故 $\alpha_1>\frac34\alpha>0$。
+> **参考答案**：后面要用「$x^2<2<\alpha_1^2$ 推出 $x<\alpha_1$」，这一步需要 $\alpha_1>0$（开方保序要求两边非负）。若 $\alpha_1\le0$，即使平方大于 $2$ 也不能推出 $x<\alpha_1$，因为负数平方大并不代表它大。验证方式是 $h<\dfrac{\alpha}{4}$，故 $\alpha_1>\dfrac34\alpha>0$。
 
 **5. 在第二部分中，$\alpha\ge1$ 这个已知条件分别在哪里被用到？**
 
-参考答案：两处。第一处用来估计 $h$：$h=\dfrac{2-\alpha^2}{4\alpha}\le\dfrac{2-\alpha^2}{2}$，需要 $4\alpha\ge2$，即 $\dfrac{\alpha\ge1}{2}$，$\alpha\ge1$ 足够。第二处用来得到 $h<1$，从而 $h^2<h$，把 $(\alpha+h)^2$ 中的 $h^2$ 压成 $h$。若没有这个上界，就无法把二次项吸收，最后的估计 $\alpha_2^2<2$ 不成立。
+> **参考答案**：两处。第一处用来估计 $h$：$h=\dfrac{2-\alpha^2}{4\alpha}\le\dfrac{2-\alpha^2}{2}$，需要 $4\alpha\ge2$，即 $\dfrac{\alpha\ge1}{2}$，$\alpha\ge1$ 足够。第二处用来得到 $h<1$，从而 $h^2<h$，把 $(\alpha+h)^2$ 中的 $h^2$ 压成 $h$。若没有这个上界，就无法把二次项吸收，最后的估计 $\alpha_2^2<2$ 不成立。
 
 ## 与前后课的关系
 

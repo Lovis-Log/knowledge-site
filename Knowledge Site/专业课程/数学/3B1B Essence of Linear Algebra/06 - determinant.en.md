@@ -2,7 +2,7 @@
 slug: "06-determinant"
 title: "The Determinant: How Much Space Gets Stretched"
 summary: "The determinant is the factor by which a linear transformation scales area (volume in 3D). A zero determinant means space is flattened into a lower dimension; a negative one means orientation is flipped, while the absolute value remains the scaling factor."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [determinant, area-scaling, orientation, linear-dependence]
@@ -23,6 +23,8 @@ The question: **can a single number summarize that change?**
 Yes. It is called the **determinant**, and it measures how much any region's area gets scaled. In three dimensions it measures volume.
 
 The point of this chapter is not how to compute a determinant but **what it means**. Grant is blunt: understanding the meaning matters far more than the arithmetic.
+
+> **Key takeaway**: The determinant is the uniform area scale factor of a linear transformation (volume in 3D); since every region scales by the same factor, checking the unit square suffices.
 
 ## Timeline
 
@@ -147,17 +149,19 @@ Three dimensions has a formula too, but a heavier one. Grant's position: hand co
 
 ## A lovely property
 
-One question to close:
-
-$$
-\det(AB) = \det(A)\det(B).
-$$
-
-Verifying it numerically is painful. In the language of transformations it takes one sentence:
-
+> **Proof**: One question to close:
+>
+> $$
+> \det(AB) = \det(A)\det(B).
+> $$
+>
+> Verifying it numerically is painful. In the language of transformations it takes one sentence:
+>
 > Do $B$ then $A$; areas are first scaled by $\det(B)$, then by $\det(A)$, so the total factor is their product.
+>
+> That is why the property must hold — it is simply "factors multiply" written another way.
 
-That is why the property must hold — it is simply "factors multiply" written another way.
+> **Pitfall**: A negative determinant does not mean negative area: the magnitude is the scale factor and the sign records an orientation flip; zero determinant means space collapses to a lower dimension and the columns are linearly dependent.
 
 ## What this chapter establishes
 
@@ -172,20 +176,20 @@ That is why the property must hold — it is simply "factors multiply" written a
 
 **1. Why does the unit square's area change determine the change for every region?**
 
-Answer: because the map keeps grid lines parallel and evenly spaced, so every unit square in the grid is scaled by the same factor, wherever it lies. Any shape can be approximated arbitrarily well by sufficiently small grid squares. Since every small square's area is multiplied by one common factor, the assembled shape's area is multiplied by that same factor. Hence the unit square's factor is the global factor.
+> **Reference answer**: because the map keeps grid lines parallel and evenly spaced, so every unit square in the grid is scaled by the same factor, wherever it lies. Any shape can be approximated arbitrarily well by sufficiently small grid squares. Since every small square's area is multiplied by one common factor, the assembled shape's area is multiplied by that same factor. Hence the unit square's factor is the global factor.
 
 **2. What does a zero determinant mean geometrically, and why is it equivalent to linearly dependent columns?**
 
-Answer: it means space has been crushed into a lower dimension — a line or point in 2D; a plane, line, or point in 3D — so every region's area (or volume) becomes zero. Geometrically, "crushed" means the transformed basis vectors no longer span the whole space, i.e. they are linearly dependent. So $\det = 0$ and "columns linearly dependent" are the algebraic and geometric faces of one fact.
+> **Reference answer**: it means space has been crushed into a lower dimension — a line or point in 2D; a plane, line, or point in 3D — so every region's area (or volume) becomes zero. Geometrically, "crushed" means the transformed basis vectors no longer span the whole space, i.e. they are linearly dependent. So $\det = 0$ and "columns linearly dependent" are the algebraic and geometric faces of one fact.
 
 **3. When the determinant is negative, how should "area scaling factor" be read?**
 
-Answer: the actual area scaling is the absolute value; the minus sign records an orientation flip. In 2D this shows up as space being turned over like a sheet of paper, with the concrete test being that $\hat{\jmath}$ moves from the left of $\hat{\imath}$ to its right. So a negative determinant means "flip plus scale by the absolute value," both facts packed into one number.
+> **Reference answer**: the actual area scaling is the absolute value; the minus sign records an orientation flip. In 2D this shows up as space being turned over like a sheet of paper, with the concrete test being that $\hat{\jmath}$ moves from the left of $\hat{\imath}$ to its right. So a negative determinant means "flip plus scale by the absolute value," both facts packed into one number.
 
 **4. Why does the determinant pass smoothly through zero into negative values as $\hat{\imath}$ rotates toward $\hat{\jmath}$?**
 
-Answer: because the determinant is a continuous function of the matrix entries, so it cannot jump as the basis vectors move continuously. As the angle between them shrinks, the parallelogram they span flattens and its area tends to zero. Once $\hat{\imath}$ passes $\hat{\jmath}$, orientation flips, and the determinant continues decreasing into negative values. That continuity is the natural origin of the "minus sign means flip" reading.
+> **Reference answer**: because the determinant is a continuous function of the matrix entries, so it cannot jump as the basis vectors move continuously. As the angle between them shrinks, the parallelogram they span flattens and its area tends to zero. Once $\hat{\imath}$ passes $\hat{\jmath}$, orientation flips, and the determinant continues decreasing into negative values. That continuity is the natural origin of the "minus sign means flip" reading.
 
 **5. Explain $\det(AB)=\det(A)\det(B)$ in one sentence.**
 
-Answer: because $AB$ means do $B$ then $A$; $B$ scales every area by $\det(B)$ and $A$ then scales the result by $\det(A)$, so the composed factor is the product. This also shows the property has nothing to do with particular entries — only with the fact that scaling factors multiply.
+> **Reference answer**: because $AB$ means do $B$ then $A$; $B$ scales every area by $\det(B)$ and $A$ then scales the result by $\det(A)$, so the composed factor is the product. This also shows the property has nothing to do with particular entries — only with the fact that scaling factors multiply.

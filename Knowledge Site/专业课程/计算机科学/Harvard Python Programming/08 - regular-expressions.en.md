@@ -2,7 +2,7 @@
 slug: 08-regular-expressions
 title: "Regular Expressions: Writing Format as a Pattern"
 summary: "Starting from hand-written email validation, the chapter introduces re.search, quantifiers, escaping, anchors, character classes and capture groups. Three examples — validating an email, normalising a name, extracting a Twitter handle — show how regex validates, cleans and extracts data, and why complex patterns must be built up in small steps."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [computer-science]
 tags: [python, regular-expressions, re-module, validation, parsing]
@@ -61,20 +61,13 @@ Now `malan@.edu` passes: the domain ends in `.edu` but has no school name. Every
 | Time | Topic |
 | --- | --- |
 | 8:32:47 | Motivation: pattern matching for user input |
-| 8:33:50 | Hand-written `validate.py`: `in`, `split`, `endswith` |
 | 8:43:23 | The `re` module and `re.search` |
 | 8:46:57 | Basic symbols: `.`, `*`, `+`, `?`, `{m}`, `{m,n}` |
 | 8:53:04 | Finite state machines: how `re.search` matches left to right |
-| 8:57:12 | Escaping a literal dot as `\.`; raw strings `r"..."` |
 | 9:05:46 | Anchors `^` and `$` |
-| 9:10:55 | Character sets `[...]` and negation `[^...]` |
 | 9:18:23 | Ranges `[a-zA-Z0-9_]` and shorthands `\w`, `\d`, `\s` |
-| 9:24:59 | Groups `(...)`, alternation `\|`, non-capturing `(?:...)` |
-| 9:28:43 | The `re.IGNORECASE` flag |
-| 9:35:01 | Optional subdomain via `(...)?` |
 | 9:45:22 | `re.match` and `re.fullmatch` |
 | 9:46:09 | Cleaning a name with capture groups and `.group(n)` |
-| 10:02:28 | The walrus operator `:=` |
 | 10:05:37 | Extracting a Twitter handle: `replace` → `removeprefix` → `re.sub` → `re.search` |
 | 10:30:53 | Non-capturing groups fix the group-numbering bug |
 
@@ -217,6 +210,8 @@ r"^https?://(?:www\.)?twitter\.com/(\w+)$"
 
 Here `(?:www\.)?` merely makes `www.` optional without taking a group number; `(\w+)` is the only capture.
 
+> **Key takeaway**: `( ... )` groups and captures; `(?: ... )` groups without capturing; `|` means or.
+
 ## Example one: turning "Last, First" into "First Last"
 
 A form may receive `Malan, David` or `David Malan`; the goal is always the second form.
@@ -306,6 +301,8 @@ This is where the lecture runs into the group-numbering bug: with a capturing `(
 
 `re.match` and `re.fullmatch` are variants of `re.search`: `match` anchors at the start automatically (no `^` needed), and `fullmatch` also requires the end (no `$` needed). With `fullmatch`, both anchors can be dropped.
 
+> **Key takeaway**: A regex describes the shape of text; `re.search` finds a match anywhere, `re.fullmatch` requires the whole string.
+
 ## Why not write your own email regex
 
 The lecture shows the regex browsers actually use. It spans the screen and includes characters people rarely see but the standard permits. Two conclusions follow:
@@ -315,6 +312,8 @@ The lecture shows the regex browsers actually use. It spans the screen and inclu
 
 So: **for formats with a public standard — email, URLs — use a mature library** (for example `email_validator`). Keep regex for formats specific to your own application: student IDs, room numbers, course codes.
 
+> **Design principle**: Build complex patterns incrementally; for standard formats, prefer an existing library.
+
 ## A method for writing regex
 
 The lecture insists on one practice: never write a complicated pattern in one go. Add one feature, run it, verify, add the next. Regex is dense — a single wrong character among dozens is nearly impossible to find by staring.
@@ -323,46 +322,43 @@ This generalises beyond regex: in any dense-expression, vague-error domain — r
 
 ## Takeaways
 
-- A regex describes the shape of text; `re.search` finds a match anywhere, `re.fullmatch` requires the whole string.
 - `.` any character, `*` zero or more, `+` one or more, `?` optional, `{m,n}` a repetition range.
 - A literal dot is `\.`; write patterns as raw strings `r"..."`.
 - `^`/`$` anchor start and end; `^` inside brackets means negation.
 - `[a-z0-9_]` equals `\w`; `\w` excludes dots, so it is not "valid email characters".
-- `( ... )` groups and captures; `(?: ... )` groups without capturing; `|` means or.
 - Captures are read with `.group(n)`; numbering starts at 1, and `group(0)` is the whole match.
 - `re.sub` performs pattern-based replacement; `re.split` and `re.findall` split and find all.
 - The `re.IGNORECASE` flag makes matching case-insensitive without changing the string.
-- Build complex patterns incrementally; for standard formats, prefer an existing library.
 
 ## Comprehension check
 
 **1. Why does `.+@.+\.edu` accept `malan@harvard?edu`, and how do you fix it?**
 
-Reference answer: `.` is the metacharacter for "any character", and the dot in `.edu` was left unescaped, so it matched `?`. The fix is to write `r".+@.+\.edu"`, escaping the dot so the engine treats it as a literal period. This is also why regex strings are raw strings: otherwise Python's own string escaping may consume the backslash before the engine sees it.
+> **Reference answer**: `.` is the metacharacter for "any character", and the dot in `.edu` was left unescaped, so it matched `?`. The fix is to write `r".+@.+\.edu"`, escaping the dot so the engine treats it as a literal period. This is also why regex strings are raw strings: otherwise Python's own string escaping may consume the backslash before the engine sees it.
 
 **2. What is the difference between `.*@.*` and `.+@.+`? Why does the first accept a lone `@`?**
 
-Reference answer: `*` means zero or more repetitions, `+` means one or more. With `.*`, both sides can be empty, so the string `@` satisfies the pattern. With `.+`, each side needs at least one character, so a lone `@` fails. The same distinction explains `\.?` (only the dot optional) versus `(www\.)?` (the whole group optional): parentheses decide what the quantifier applies to.
+> **Reference answer**: `*` means zero or more repetitions, `+` means one or more. With `.*`, both sides can be empty, so the string `@` satisfies the pattern. With `.+`, each side needs at least one character, so a lone `@` fails. The same distinction explains `\.?` (only the dot optional) versus `(www\.)?` (the whole group optional): parentheses decide what the quantifier applies to.
 
 **3. What do `^` and `$` do, and what happens without them?**
 
-Reference answer: `^` requires a match to begin at the start of the string, `$` requires it to reach the end. Without anchors, `re.search` succeeds if the pattern appears anywhere, so `My email is malan@harvard.edu` is judged a valid email. With `^...$`, the entire string must have exactly that shape and any extra text causes failure.
+> **Reference answer**: `^` requires a match to begin at the start of the string, `$` requires it to reach the end. Without anchors, `re.search` succeeds if the pattern appears anywhere, so `My email is malan@harvard.edu` is judged a valid email. With `^...$`, the entire string must have exactly that shape and any extra text causes failure.
 
 **4. `[^@]+` and `\w+` can both match a username. How do they differ, and when is each appropriate?**
 
-Reference answer: `\w` equals `[a-zA-Z0-9_]` — letters, digits and underscore only, **excluding dots, spaces and punctuation**. `[^@]+` matches anything except `@`, which is much broader and includes spaces and dots. The first suits an explicit business rule such as "handles contain only letters, digits and underscore" (Twitter's rule); the second suits a coarse constraint such as "exclude the separator". In the lecture the `[^@]+` version accepts inputs with spaces or dots, while `\w+` rejects `first.last@gmail.com` because of the dot; neither is the full email standard.
+> **Reference answer**: `\w` equals `[a-zA-Z0-9_]` — letters, digits and underscore only, **excluding dots, spaces and punctuation**. `[^@]+` matches anything except `@`, which is much broader and includes spaces and dots. The first suits an explicit business rule such as "handles contain only letters, digits and underscore" (Twitter's rule); the second suits a coarse constraint such as "exclude the separator". In the lecture the `[^@]+` version accepts inputs with spaces or dots, while `\w+` rejects `first.last@gmail.com` because of the dot; neither is the full email standard.
 
 **5. In `^https?://(?:www\.)?twitter\.com/([a-z0-9_]+)$`, why is `www` wrapped in `(?:...)` rather than `(...)`? What goes wrong with ordinary parentheses?**
 
-Reference answer: Ordinary parentheses create a capture group and consume a group number. Then `(www\.)?` becomes group 1 and the handle `([a-z0-9_]+)` becomes group 2, so `group(1)` returns `www.` — or `None` when there is no `www.` (a non-participating optional group returns `None`, not an empty string) — instead of the username, and the program prints the wrong thing. `(?:...)` is a **non-capturing group**: it still groups `www\.` so `?` can apply to the whole thing, but it takes no number, leaving the handle in group 1. The lecture demonstrates exactly this mistake and then fixes it.
+> **Reference answer**: Ordinary parentheses create a capture group and consume a group number. Then `(www\.)?` becomes group 1 and the handle `([a-z0-9_]+)` becomes group 2, so `group(1)` returns `www.` — or `None` when there is no `www.` (a non-participating optional group returns `None`, not an empty string) — instead of the username, and the program prints the wrong thing. `(?:...)` is a **non-capturing group**: it still groups `www\.` so `?` can apply to the whole thing, but it takes no number, leaving the handle in group 1. The lecture demonstrates exactly this mistake and then fixes it.
 
 **6. Why does `name.split(", ")` fail on "Last,First", and how does the regex version avoid it?**
 
-Reference answer: `split(", ")` requires exactly one space after the comma. Given `Malan,David`, nothing is split, a one-element list comes back, and unpacking into `last, first` raises `ValueError: not enough values to unpack`. The regex `^(.+), ?(.+)$` makes the space optional with `?`, so both `Malan, David` and `Malan,David` match, and the two capture groups yield the last and first names.
+> **Reference answer**: `split(", ")` requires exactly one space after the comma. Given `Malan,David`, nothing is split, a one-element list comes back, and unpacking into `last, first` raises `ValueError: not enough values to unpack`. The regex `^(.+), ?(.+)$` makes the space optional with `?`, so both `Malan, David` and `Malan,David` match, and the two capture groups yield the last and first names.
 
 **7. Why should you not hand-write a regex to validate email addresses, and what should you do instead?**
 
-Reference answer: The legal characters and structure of email addresses are defined by RFC standards, permitting many uncommon characters. A complete regex is very long, hard to maintain, and almost certain to be wrong when written by hand — either rejecting valid addresses or accepting invalid ones. The browser regex shown in the lecture is itself a simplified version that catches most mistakes, not all. In practice, use a mature library such as `email_validator` for formats with public standards, and reserve regex for your own application's formats such as student IDs, room numbers or course codes.
+> **Reference answer**: The legal characters and structure of email addresses are defined by RFC standards, permitting many uncommon characters. A complete regex is very long, hard to maintain, and almost certain to be wrong when written by hand — either rejecting valid addresses or accepting invalid ones. The browser regex shown in the lecture is itself a simplified version that catches most mistakes, not all. In practice, use a mature library such as `email_validator` for formats with public standards, and reserve regex for your own application's formats such as student IDs, room numbers or course codes.
 
 ## How it connects
 

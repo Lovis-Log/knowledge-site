@@ -2,7 +2,7 @@
 slug: "02-representation-of-games"
 title: "Two Ways to Write Down a Game: Extensive and Strategic Form"
 summary: "The extensive form draws a game as a decision tree recording players, actions, payoffs, and who can see what; the strategic form compresses it to one plan per player. The bridge between them is the strategy — the most important definition in the course."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -32,27 +32,15 @@ The bridge is the **strategy**. Ball calls it the single most important definiti
 | Time | Topic |
 | --- | --- |
 | 0:00 | Replaying the beauty contest: average 18, winning guess 12 |
-| 2:04 | Reviewing the notation $Z$, $u$, $U$ |
 | 4:31 | How extensive and strategic form divide the work |
 | 6:31 | The investment game: one strategic player plus Nature |
 | 9:00 | Why preferences must be written down: consequences versus payoffs |
 | 10:30 | The BoS game: conflict and coordination together |
 | 15:08 | Moving first *and being seen* confers the power to select |
 | 16:21 | A dotted line marks an unobserved move |
-| 17:40 | Rooted trees: a unique path back to the root |
 | 19:29 | PAPI: players, actions, payoffs, information |
-| 23:05 | Nodes are histories; terminal nodes are consequences |
-| 26:37 | Actions label edges, and the labels are not arbitrary |
-| 27:56 | One payoff function per player, $u_i: Z \to \mathbb{R}$ |
-| 30:05 | Information sets: the player knows the set, not the node |
-| 38:30 | The two restrictions on information sets |
 | 41:28 | Three ways Nature differs from a strategic player |
-| 44:47 | A strategy is a complete contingent plan |
 | 50:21 | The three components of a strategic form game |
-| 57:37 | A strategy profile induces a lottery over consequences |
-| 1:00:00 | A coin flip decides who moves first |
-| 1:05:00 | Counting strategies: $2^3=8$ and $2^2=4$ |
-| 1:09:01 | Walking the tree to read off the induced lottery |
 
 ## Reviewing the previous lecture
 
@@ -74,19 +62,19 @@ Nature is a special "player": it does not strategize, it just draws from a fixed
 
 Having drawn the tree, Ball immediately points out that it is **incomplete**. What is missing? The room answers at once: preferences.
 
-If the model assumed people maximise expected money, the two options would tie at 2 dollars. But the previous lecture established that people are risk averse or risk loving, so utilities must be written down. Take
-
-$$
-u(2)=1.5,\qquad u(3)=2,\qquad u(1)=0.9 .
-$$
-
-Then
-
-$$
-U(\text{safe})=1.5,\qquad U(\text{risky})=\tfrac12(2)+\tfrac12(0.9)=1.45 .
-$$
-
-**Identical expected money, different expected utility**, and the safe investment wins. This is the risk aversion of the previous lecture doing visible work, and it shows why dollars can never stand in for utility.
+> **Derivation** If the model assumed people maximise expected money, the two options would tie at 2 dollars. But the previous lecture established that people are risk averse or risk loving, so utilities must be written down. Take
+>
+> $$
+> u(2)=1.5,\qquad u(3)=2,\qquad u(1)=0.9 .
+> $$
+>
+> Then
+>
+> $$
+> U(\text{safe})=1.5,\qquad U(\text{risky})=\frac12(2)+\frac12(0.9)=1.45 .
+> $$
+>
+> **Identical expected money, different expected utility**, and the safe investment wins. This is the risk aversion of the previous lecture doing visible work, and it shows why dollars can never stand in for utility.
 
 Keep two words apart: a **consequence** is measured in dollars, a **payoff** in utils. Ball stresses that in this course "payoff" always means utility unless "monetary" is said explicitly.
 
@@ -103,9 +91,13 @@ The convention is that **player 1's payoff comes first**.
 
 The game is canonical because it carries two tensions at once: **conflict** (the two prefer different venues) and **coordination** (both want to be together). Ball shortens the historical name "Battle of the Sexes" to BoS and jokes that it can stand for Boston.
 
-The pointed question is: which player would you rather be? The answer given is player 1, because player 1 moves first — and Ball immediately sharpens it. What matters is not moving first but **moving first and being observed**. Player 2, seeing player 1 head to the Celtics game, follows; so the first mover gains the **power to select the outcome**.
+> **Key takeaway**: The pointed question is: which player would you rather be? The answer given is player 1, because player 1 moves first — and Ball immediately sharpens it. What matters is not moving first but **moving first and being observed**. Player 2, seeing player 1 head to the Celtics game, follows; so the first mover gains the **power to select the outcome**.
 
 And if player 2 cannot see? Then a dotted line joins the two nodes, declaring them one information set. The tree still has player 1 moving first, but the effect is that of **simultaneous play**.
+
+![Extensive form of the BoS game: player 1 moves first, and player 2's two decision nodes are joined by a dashed line into one information set, meaning player 2 cannot observe player 1's action](/images/pro-mit-gt/extensive-game-tree-en.svg)
+
+*Figure: solid lines are decision branches; the dashed line joins player 2's two nodes into one information set, so moving first no longer confers a choice advantage and the game is equivalent to simultaneous moves.*
 
 ## The formal definition of an extensive form game
 
@@ -170,6 +162,8 @@ Ball adds that Nature is not only about coin flips. You set the price at your ga
 
 ### A complete contingent plan
 
+> **Key takeaway**: A strategy is not a single action but a complete contingent plan that specifies one action at every information set; to count strategies, count information sets first.
+
 The intuitive version: **before the game begins, you sit down and work out what you would do in every situation that might arise**. That plan is your strategy.
 
 - **Complete**: every place you might be called on to move must be covered.
@@ -194,7 +188,7 @@ The definition is short:
 - Strategy profiles: $S = S_1 \times S_2 \times \cdots \times S_n$, written $s=(s_1,\dots,s_n)$.
 - Payoffs: $u_i: S \to \mathbb{R}$.
 
-That last line hides a common mistake Ball flags explicitly: **do not write $u_i: S_i \to \mathbb{R}$**. If a player's payoff depended only on their own strategy there would be no need for game theory at all — it would be an individual decision problem. Writing $S$ rather than $S_i$ is exactly how the interdependence gets encoded.
+> **Pitfall**: That last line hides a common mistake Ball flags explicitly: **do not write $u_i: S_i \to \mathbb{R}$**. If a player's payoff depended only on their own strategy there would be no need for game theory at all — it would be an individual decision problem. Writing $S$ rather than $S_i$ is exactly how the interdependence gets encoded.
 
 ## Converting extensive to strategic form
 
@@ -227,7 +221,7 @@ This is why chess cannot be analysed this way: the strategy count explodes combi
 
 ### A detail that is easy to miss
 
-When filling in player 2's strategy at an information set containing two nodes, the same action must be entered at **both** nodes. She cannot tell them apart, so she plays the same plan at either. Beginners routinely forget this and end up writing "an action for each node", which is no longer a strategy.
+> **Pitfall**: When filling in player 2's strategy at an information set containing two nodes, the same action must be entered at **both** nodes. She cannot tell them apart, so she plays the same plan at either. Beginners routinely forget this and end up writing "an action for each node", which is no longer a strategy.
 
 ## What this lecture establishes
 
@@ -242,28 +236,28 @@ When filling in player 2's strategy at an information set containing two nodes, 
 
 **1. Why does an extensive form tree forbid two paths reaching the same node?**
 
-Because a node means **history**. If two different action sequences arrived at one node, then standing there you could not say how you got there, and everything downstream — the contingent structure of strategies, and observability in particular — depends on that history. Banning cycles and multiple paths is what makes "node = unique history" true.
+> **Reference answer**: Because a node means **history**. If two different action sequences arrived at one node, then standing there you could not say how you got there, and everything downstream — the contingent structure of strategies, and observability in particular — depends on that history. Banning cycles and multiple paths is what makes "node = unique history" true.
 
 **2. A player has two information sets, the first with three available actions and the second with two. How many strategies does he have?**
 
-$3\times2=6$. A strategy specifies an action at **every** information set, so the total is the product across information sets. Note this depends on information sets and action counts, not on how many nodes the tree has.
+> **Reference answer**: $3\times2=6$. A strategy specifies an action at **every** information set, so the total is the product across information sets. Note this depends on information sets and action counts, not on how many nodes the tree has.
 
 **3. Suppose one information set contains two nodes, and at one of them the player can choose C, R, or H while at the other only C or R. What is wrong?**
 
-It violates the requirement that all nodes in an information set share the same feasible actions. The player knows what they can do: as soon as "go home" is unavailable, they know they are not at that node, so the set is really two sets. The fix is to separate them into different information sets or to equalise the action sets.
+> **Reference answer**: It violates the requirement that all nodes in an information set share the same feasible actions. The player knows what they can do: as soon as "go home" is unavailable, they know they are not at that node, so the set is really two sets. The fix is to separate them into different information sets or to equalise the action sets.
 
 **4. Why is the strategic-form payoff $u_i: S \to \mathbb{R}$ rather than $u_i: S_i \to \mathbb{R}$?**
 
-Because the essence of a game is **strategic interdependence**: my payoff depends not only on what I do but on what everyone else does. Writing $S_i$ would assert that others' behaviour is irrelevant to my payoff, collapsing the problem into individual decision making and making game theory unnecessary. Writing $S$, the profile, is how the interdependence is encoded.
+> **Reference answer**: Because the essence of a game is **strategic interdependence**: my payoff depends not only on what I do but on what everyone else does. Writing $S_i$ would assert that others' behaviour is irrelevant to my payoff, collapsing the problem into individual decision making and making game theory unnecessary. Writing $S$, the profile, is how the interdependence is encoded.
 
 **5. What are the three differences between Nature and a strategic player, and why does Nature need no information sets?**
 
-First, Nature's edges carry **probabilities** rather than actions; second, Nature has **no payoffs**; third, Nature has **no information sets** (equivalently, all singletons). The reason is that Nature does not strategize — it draws mechanically from a given distribution, so questions about what it knows or believes never arise. The probabilities are part of the specification, not something to be explained.
+> **Reference answer**: First, Nature's edges carry **probabilities** rather than actions; second, Nature has **no payoffs**; third, Nature has **no information sets** (equivalently, all singletons). The reason is that Nature does not strategize — it draws mechanically from a given distribution, so questions about what it knows or believes never arise. The probabilities are part of the specification, not something to be explained.
 
 **6. In the coin-flip example player 1 has 8 strategies. Why not 4?**
 
-Because player 1 has three decision nodes that are mutually unconnected, hence three information sets (two of them lie on the "tails" branch and are independent). A strategy specifies an action at each, giving $2\times2\times2=8$. If those two nodes were merged into a single information set — that is, if player 1 could not tell which situation he was in — the count would drop to 4. **Information structure determines strategy count**, which is why a mis-drawn information set poisons everything downstream.
+> **Reference answer**: Because player 1 has three decision nodes that are mutually unconnected, hence three information sets (two of them lie on the "tails" branch and are independent). A strategy specifies an action at each, giving $2\times2\times2=8$. If those two nodes were merged into a single information set — that is, if player 1 could not tell which situation he was in — the count would drop to 4. **Information structure determines strategy count**, which is why a mis-drawn information set poisons everything downstream.
 
 **7. In the investment game both options have expected money of 2 dollars. Why does the model still pick the safe one?**
 
-Because the criterion is **expected utility**, not expected money. With $u(2)=1.5$, $u(3)=2$, $u(1)=0.9$, the safe option yields 1.5 while the risky one yields $\tfrac12(2)+\tfrac12(0.9)=1.45$. The utility function is concave here, which is exactly risk aversion: for equal expected value, less variance is better. Make $u$ linear, say $u(x)=x$, and the two tie.
+> **Reference answer**: Because the criterion is **expected utility**, not expected money. With $u(2)=1.5$, $u(3)=2$, $u(1)=0.9$, the safe option yields 1.5 while the risky one yields $\dfrac12(2)+\dfrac12(0.9)=1.45$. The utility function is concave here, which is exactly risk aversion: for equal expected value, less variance is better. Make $u$ linear, say $u(x)=x$, and the two tie.

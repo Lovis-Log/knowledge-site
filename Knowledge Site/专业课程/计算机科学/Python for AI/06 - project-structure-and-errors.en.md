@@ -2,7 +2,7 @@
 slug: "06-project-structure-and-errors"
 title: "From Script to Project: Structure, Paths, Files and Error Handling"
 summary: "Turn scattered scripts into a project with data and output folders, learn how Python resolves relative paths against the working directory, read and write CSV, JSON and Excel with pandas, move functions into modules, and keep a program alive with try/except."
-updatedAt: "2026-11-01"
+updatedAt: "2026-12-26"
 content_type: video-course
 categories: [computer-science]
 tags:
@@ -89,6 +89,8 @@ The rules are simple:
 
 The last rule is easy to skip. Code that works in the interactive session but fails when the whole file runs usually has a working-directory problem — the subject of the next section.
 
+> **Design principle**: Give projects a structure: code at the top level, inputs in `data/`, results in `output/`; never mix them.
+
 ## How Python finds files
 
 The lecture runs an experiment inside `sales_analysis/analyzer.py`:
@@ -140,6 +142,8 @@ After that, one run produces CSV, JSON and XLSX files in `output/`. Save the scr
 
 The readers mirror the writers — `read_csv`, `read_json`, `read_excel` — each with many options for skipping rows, setting encodings and converting types.
 
+> **Key takeaway**: pandas unifies tabular I/O: `read_csv` / `to_csv`, `read_json` / `to_json`, `read_excel` / `to_excel`; Excel needs `openpyxl`.
+
 ## Moving functions into modules
 
 Once `analyzer.py` grows past a few hundred lines it becomes hard to read. The fix is to move general-purpose logic into its own file:
@@ -149,7 +153,6 @@ Once `analyzer.py` grows past a few hundred lines it becomes hard to read. The f
 def calculate_total(quantity, price):
     """Return quantity * price."""
     return quantity * price
-
 
 def format_currency(amount):
     """Format a number as a dollar amount with two decimals."""
@@ -180,6 +183,8 @@ Points to note:
 - The triple-quoted string is a docstring, shown when hovering over the function in the editor.
 
 This mirrors a common progression: one file → extract functions → split into files → organize with classes. The next chapter is the fourth step.
+
+> **Key takeaway**: Move reusable functions into modules and import them with `from module import name`; names must match exactly.
 
 ## Error handling: do not let one failure end everything
 
@@ -229,29 +234,26 @@ The advice for beginners is direct: wrap the risky part in the simplest `try/exc
 
 ## Takeaways
 
-- Give projects a structure: code at the top level, inputs in `data/`, results in `output/`; never mix them.
 - Python resolves relative paths against the **current working directory**; `..` moves up; VS Code's working-directory setting changes the outcome.
-- pandas unifies tabular I/O: `read_csv` / `to_csv`, `read_json` / `to_json`, `read_excel` / `to_excel`; Excel needs `openpyxl`.
-- Move reusable functions into modules and import them with `from module import name`; names must match exactly.
 - `try/except` lets a program continue after a local failure; `else` and `finally` cover the remaining cases.
 
 ## Comprehension check
 
 **1. Why can the interactive window read `data/sales.csv` while running the whole file reports that it is missing?**
 
-Reference answer: the **current working directory** can differ between the two. `os.path.exists("data/sales.csv")` is relative and is resolved against that directory. The interactive window usually starts in the project root, while a script launched by some run configurations may use another directory (VS Code's default, for instance). Diagnose by printing `os.getcwd()`, then write paths relative to that, or pin the run configuration to the script's directory. Absolute paths also work but cost portability.
+> **Reference answer**: the **current working directory** can differ between the two. `os.path.exists("data/sales.csv")` is relative and is resolved against that directory. The interactive window usually starts in the project root, while a script launched by some run configurations may use another directory (VS Code's default, for instance). Diagnose by printing `os.getcwd()`, then write paths relative to that, or pin the run configuration to the script's directory. Absolute paths also work but cost portability.
 
 **2. What is the difference between `../data/paris_weather.csv` and `data/paris_weather.csv`?**
 
-Reference answer: the first goes up one directory and then into `data`; the second enters `data` from the current directory. If the script is `sales_analysis/analyzer.py`, then `data/paris_weather.csv` means `sales_analysis/data/paris_weather.csv`, while `../data/paris_weather.csv` means the `data` folder one level above the project. `..` can be repeated: `../../data/...` goes up two levels.
+> **Reference answer**: the first goes up one directory and then into `data`; the second enters `data` from the current directory. If the script is `sales_analysis/analyzer.py`, then `data/paris_weather.csv` means `sales_analysis/data/paris_weather.csv`, while `../data/paris_weather.csv` means the `data` folder one level above the project. `..` can be repeated: `../../data/...` goes up two levels.
 
 **3. `df.to_excel("output/sales.xlsx")` raises `ModuleNotFoundError`. Why, and how do you fix it?**
 
-Reference answer: pandas does not implement the Excel file format itself; writing `.xlsx` requires the third-party engine `openpyxl`, which is an optional dependency and not installed by default. Run `pip install openpyxl` in the project's virtual environment and re-run. Make sure the terminal has the project's environment activated, otherwise the package lands somewhere else and the error persists.
+> **Reference answer**: pandas does not implement the Excel file format itself; writing `.xlsx` requires the third-party engine `openpyxl`, which is an optional dependency and not installed by default. Run `pip install openpyxl` in the project's virtual environment and re-run. Make sure the terminal has the project's environment activated, otherwise the package lands somewhere else and the error persists.
 
 **4. After moving `calculate_total` into `helpers.py`, what happens if `analyzer.py` writes `from helpers import calculate_totals`?**
 
-Reference answer: Python raises `ImportError` (`cannot import name 'calculate_totals'`). `from module import name` looks objects up by **exact name**; one extra letter is a different name. There is no fuzzy matching and no "did you mean" suggestion. Use the precise name from the function definition.
+> **Reference answer**: Python raises `ImportError` (`cannot import name 'calculate_totals'`). `from module import name` looks objects up by **exact name**; one extra letter is a different name. There is no fuzzy matching and no "did you mean" suggestion. Use the precise name from the function definition.
 
 **5. What is the difference between these two blocks, and when is the second one appropriate?**
 
@@ -273,23 +275,23 @@ except ValueError as exc:
     raise
 ```
 
-Reference answer: the first catches everything and silently discards it. The program keeps running, but the cause is lost and a downstream step may receive `None` and fail later in a more confusing place. The second handles failures by type: a missing file falls back to an empty frame so the pipeline can continue; malformed data is reported and re-raised so the caller knows the run cannot be trusted. In real projects, catch specific exception types and either log or re-raise what you cannot handle, rather than swallowing everything with `pass`.
+> **Reference answer**: the first catches everything and silently discards it. The program keeps running, but the cause is lost and a downstream step may receive `None` and fail later in a more confusing place. The second handles failures by type: a missing file falls back to an empty frame so the pipeline can continue; malformed data is reported and re-raised so the caller knows the run cannot be trusted. In real projects, catch specific exception types and either log or re-raise what you cannot handle, rather than swallowing everything with `pass`.
 
 **6. A script pulls data from five systems and then builds a report. The first system's API is down. How do you keep the other four running?**
 
-Reference answer: wrap each system call in its own `try/except` rather than putting one `try` around the whole pipeline:
-
-```python
-results = {}
-for name, fetch in systems.items():
-    try:
-        results[name] = fetch()
-    except Exception as exc:
-        print(f"{name} failed: {exc}")
-        results[name] = None
-```
-
-A failure then affects only its own system; the rest continue, and the `None` entries in `results` tell you whether the report is complete. With a single `try` around all five steps, an exception in the first jumps straight to `except` and the remaining four never run.
+> **Reference answer**: wrap each system call in its own `try/except` rather than putting one `try` around the whole pipeline:
+>
+> ```python
+> results = {}
+> for name, fetch in systems.items():
+>     try:
+>         results[name] = fetch()
+>     except Exception as exc:
+>         print(f"{name} failed: {exc}")
+>         results[name] = None
+> ```
+>
+> A failure then affects only its own system; the rest continue, and the `None` entries in `results` tell you whether the report is complete. With a single `try` around all five steps, an exception in the first jumps straight to `except` and the remaining four never run.
 
 ## How it connects
 

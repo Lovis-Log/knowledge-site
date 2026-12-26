@@ -2,7 +2,7 @@
 slug: 09-coding-agents-manager
 title: "Your Coding Agents Made You a Manager"
 summary: "Addy Osmani argues that anyone who spends the day with a coding agent is already managing: choosing work, writing briefs, delegating, following up and accepting results. The edge is not prompt craft but giving agents runnable checks, the context they cannot read, corrections that compound into checks, and never delegating the judgment that has to stay human."
-updatedAt: 2026-11-18
+updatedAt: 2026-12-26
 content_type: opinion
 categories:
   - ai-era
@@ -39,14 +39,16 @@ The mechanism can be almost anything as long as it yields a definitive pass or f
 
 Once the mechanism exists, there are four ways to wire it in:
 
-- **Ask.** "Run the auth tests afterwards and keep going until they pass."
-- **Set a goal.** `/goal` has a separate model check a condition after every turn, which is most useful for long background work.
-- **Enforce.** A Stop hook can prevent the turn from completing until the typecheck passes.
-- **Have it reviewed.** `/code-review` sends the diff to a fresh subagent that never saw your conversation, much like authors do not approve their own PRs.
+> **Design pattern: Four ways to wire validation into the workflow**
+>
+> - **Ask.** "Run the auth tests afterwards and keep going until they pass."
+> - **Set a goal.** `/goal` has a separate model check a condition after every turn, which is most useful for long background work.
+> - **Enforce.** A Stop hook can prevent the turn from completing until the typecheck passes.
+> - **Have it reviewed.** `/code-review` sends the diff to a fresh subagent that never saw your conversation, much like authors do not approve their own PRs.
 
 Scope the review, too. Ask it to find problems and it will always find something; ask it to find correctness issues and ignore style, and it will do that. Osmani notes that good managers ask for feedback the same way.
 
-**Note:** the real issue here is ownership of validation. If verification depends on your eyes each time, more agent output simply makes you the bottleneck. If verification is a command the agent can run, it enters a do-run-fail-fix loop by itself. Skills, hooks, subagents and MCP all tighten that loop so your attention goes only where the agent cannot verify.
+> **Key takeaway**: The real issue is ownership of validation. If verification depends on your eyes each time, more agent output simply makes you the bottleneck; if verification is a command the agent can run, it enters a do-run-fail-fix loop by itself. Skills, hooks, subagents and MCP all tighten that loop so your attention goes only where the agent cannot verify — and scope the review too: ask it to "find problems" and it always will; ask for correctness only and ignore style, and it will comply.
 
 ## Set the context it cannot read
 
@@ -58,19 +60,23 @@ The difficulty is knowing what context the agent is missing. A coding agent read
 
 He turns a vague task, "make the dashboard faster," into a brief (the numbers are explicitly examples):
 
-```text
-Get p95 load time for the /team dashboard under 2s for orgs with 10k+ members.
-
-Why: enterprise admins open it daily, and slow loads are their top support ticket.
-
-Constraints: no schema changes; keep the API response shape.
-
-Out of scope: UI changes; caching the whole page.
-
-Check: run scripts/perf/team.sh and show before and after numbers.
-```
+> **Prompt template: Turn a vague task into a brief**
+>
+> ```text
+> Get p95 load time for the /team dashboard under 2s for orgs with 10k+ members.
+>
+> Why: enterprise admins open it daily, and slow loads are their top support ticket.
+>
+> Constraints: no schema changes; keep the API response shape.
+>
+> Out of scope: UI changes; caching the whole page.
+>
+> Check: run scripts/perf/team.sh and show before and after numbers.
+> ```
 
 Not every task needs this. Discovery work is fine with a generic prompt, refined as you go. If you are not ready to write a prompt, have the agent interview you until it could write the spec, save that spec to a file, and start a new session from it. The spec also becomes something to review against later.
+
+> **Design principle**: Before writing a brief, ask what the agent can read for itself. A coding agent reads your code first and picks up folder structure, conventions and test setup far faster than you could describe them, so spend words on what is not in the repo — a meeting decision, an internal deploy process, why this matters, what "done" means this time. Padding the brief with things it would discover by reading the code is the opposite anti-pattern.
 
 The agent may also need access to other tools: the issue tracker, the error dashboard, team chat. Treat it like a new hire. For a CLI it already knows, such as `gh`, you often need to say nothing.
 
@@ -82,10 +88,12 @@ Teams that get value from `CLAUDE.md` update it semi-often and record lessons fr
 
 Keep it short. Four kinds of content belong there:
 
-- how to verify something, with exact commands;
-- misleading areas of the code;
-- decisions that do not exist in the repo;
-- anything you have corrected twice.
+> **Design pattern: `CLAUDE.md` holds only four kinds of content**
+>
+> - how to verify something, with exact commands;
+> - misleading areas of the code;
+> - decisions that do not exist in the repo;
+> - anything you have corrected twice.
 
 **Note:** all four share a property: they come from experience and disappear if not written down. Writing compounds because it outlasts people changing teams and models being replaced. That is also why it bloats easily, and why the article keeps insisting on brevity — a long rule file dilutes the constraints that matter.
 
@@ -99,11 +107,15 @@ Claude Code makes the distinction explicit: prompts, `CLAUDE.md` and skills are 
 
 The advice cuts both ways. If you keep emphasizing a `CLAUDE.md` line and the agent still ignores it, it should be a hook. If a hook expresses a preference rather than a requirement, remove it and let the agent decide. It is like retiring a process the team no longer needs. Revisit this when a new model arrives: habits you can drop include ALL-CAPS directions, "think harder" (effort is now a setting) and "don't be lazy." On current models these tend to produce over-enforced rules and overwork. With agents, **over-process is the new micromanagement**.
 
+> **Key trade-off**: Let the agent decide by default, and hard-enforce only the few must-always or never rules. Claude Code makes the distinction explicit: prompts, `CLAUDE.md` and skills are **requests** the model may consider or decline; hooks, deny rules and managed settings are **requirements** always enforced. Over-enforcement turns preferences into rules and overwork and sacrifices flexibility; under-enforcement lets hard constraints be argued around. The test is a single line: if writing it as a request is still ignored, promote it to a hook; if a hook only expresses a preference, delete it.
+
 ## Plan before it builds
 
 **Source advice:** agree on a plan before coding, read it for underlying assumptions, and partition work into non-overlapping parallel slices. The **anti-pattern** is letting several agents take overlapping tasks and then spending the afternoon on merge conflicts and duplicated decisions.
 
 A good workflow is to enter plan mode, iterate until the plan is right, then delegate the coding. With a good plan, the model can often build it in a single pass. For larger tasks, use a second session to read the plan the way a staff engineer would; that is a design review, the cheapest place to catch a wrong turn. Look for underlying assumptions — in a one-on-one, the question is "what are you unsure about?"
+
+> **Design principle**: Plan first, then build. Agree on the plan before code is written and read it for hidden assumptions; split work into non-overlapping parallel slices and land shared interfaces first. Several agents on overlapping tasks do not produce five times the output — they produce one merge conflict with five authors, which Osmani calls false parallelism.
 
 Decomposition is increasingly delegated too. `/batch` takes a large mechanical change, creates 5 to 30 tasks, displays the plan, executes them in separate worktrees (separate checkouts of the repo), and opens a PR for each. You no longer divide the work yourself; you check the slices for overlap and make sure shared interfaces land first. Otherwise you get false parallelism: five agents on overlapping tasks do not produce five times the output, they produce one merge conflict with five authors.
 
@@ -115,7 +127,7 @@ An experienced manager knows that when a capable person misses repeatedly, the p
 
 Cheap rollback changes the calculus. `/rewind` rolls code and conversation back to an earlier point, making it low-risk to try a more ambitious approach first. Good managers do the same with people: if undoing a mistake is cheap, let them try; run the retro afterwards and generalize the fix into `CLAUDE.md`.
 
-**Note:** this advice assumes the failure came from a bad request. If it came from permissions, the environment, an external service or a changed requirement, a restart just repeats the collision; fix the environment or the requirement instead of the prompt.
+> **Pitfall**: Steer early and reset fast, but note the premise — the failure came from a bad request. If it came from permissions, the environment, an external service or a changed requirement, a restart just repeats the collision; fix the environment or the requirement instead of the prompt. Cheap rollback (`/rewind`) changes the risk calculus: the cheaper the undo, the more worth trying a more ambitious approach, then generalizing the fix into `CLAUDE.md`.
 
 ## Delegate the task, never the judgment
 
@@ -128,6 +140,8 @@ His suggested split: let agents handle style, linting, review follow-ups, typica
 Coordination works the same way. An agent can track handoffs, but choosing between competing requests and getting people to commit is still a human job.
 
 You do not need to be in the inner loop of every change. You need to own the outer loops: what the constraints are, how much of the output you actually read, what evidence you keep, and what a human must sign off on. Keep changes small, because **the unit of review is the unit of comprehension**.
+
+> **Pitfall**: Approving a large diff because the tests are green and the names look reasonable is not code review; it is code ratification. Osmani himself told an agent to research competitor gaps and write local PRs, read the research, skimmed the code, and almost pushed changes that added user complexity for little gain — he had delegated the work and nearly delegated the decision. The split: agents handle style, linting, review follow-ups, typical bugs and unit tests; humans handle security boundaries, compliance, product decisions and choosing between competing requests.
 
 ## Design the run that does not need you
 
@@ -151,7 +165,9 @@ Two more habits managers will recognize: pilot the job on three files, iterate t
 
 Managers learn their span of control quickly: past a certain number of reports, everyone gets less of the manager and quality drops. Agents are the same. Osmani calls it the **orchestration tax**: past the first few agents, each additional one demands more attention than the last. Most days he runs four or five background agents plus a few local sessions, and some days that is too many.
 
-Managing many sessions is not about being hyper-focused; it is about delegating most monitoring to self-evaluation, goals and fresh-context reviewers, and reserving attention for decisions. Notifications instead of polling, plus a centralized view of background jobs, help. The hard conclusion: **you cannot scale the number of agents by monitoring more, only by needing to monitor less.**
+Managing many sessions is not about being hyper-focused; it is about delegating most monitoring to self-evaluation, goals and fresh-context reviewers, and reserving attention for decisions. Notifications instead of polling, plus a centralized view of background jobs, help.
+
+> **Key takeaway**: You cannot scale the number of agents by monitoring more, only by needing to monitor less. Past the first few agents, each additional one demands more attention than the last — the **orchestration tax** — and scaling depends on checks, goals and fresh reviewers taking over the watching. Measure the system, not the activity: PR cycle time, ramp-up time for new employees, and the frequency of reverts or rework; the share of AI-written code is not a useful target, and if you measure PRs merged, also measure reverts and rework.
 
 Then measure the system, not the activity. Useful metrics include PR cycle time, ramp-up time for new employees, and the frequency of reverts or rework. The percentage of AI-written code is not a useful goal, because what you want is quality and reliability. Grove's rule about measuring with a countermeasure applies: if you measure PRs merged, also measure reverts and rework.
 
@@ -163,23 +179,21 @@ The most important word a manager says is often "no." With agents, "no" is harde
 
 Osmani argues the old management questions matter more than they used to: who asked for it, how do we measure success, when do we stop? When building is cheap, the hard question is not "can we?" but "should we?"
 
-## Note: one reusable delegation, end to end
-
-This example applies the article’s practices to one change.
-
-Suppose an internal team dashboard loads slowly for large organizations. The task is to optimize one query and bring the 95th-percentile (p95) load time below two seconds on representative data, while preserving the schema and API response shape.
-
-| Step | What you do | Principle |
-| --- | --- | --- |
-| 1. Write the brief | Target p95, why it matters, no schema changes, out of scope is whole-page caching, acceptance is `scripts/perf/team.sh` | Give context it cannot read |
-| 2. Ask for a plan first | Have it list files, say whether the API shape changes, and explain rollback; review the assumptions | Plan before it builds |
-| 3. First run | In the first minute, check whether it opened the schema; require before-and-after numbers from the acceptance command | Give it a way to know it is done |
-| 4. Two failed corrections | Start a new session; put the failure and "do not change the API shape" into the new brief | Steer early, reset fast |
-| 5. Same correction twice | Add a type or lint constraint, or write it into `CLAUDE.md` | Make correction compound |
-| 6. Human review of three things | Does the query preserve access filters, return equivalent results, and qualify for release | Delegate the task, not the judgment |
-| 7. Afterwards | Put the acceptance command and the pitfall into a team skill | Design the run that does not need you |
-
-Here the agent owns implementation and self-checking; the human owns whether to do it, where the boundary is, whether the evidence is trustworthy, and whether it ships. Rewrite step two as "let the agent decide whether to change the API" and you have delegated the judgment — exactly what the article warns against.
+> **Appendix: One reusable delegation, end to end (editor's note)**
+>
+> This example applies the article’s practices to one change. Suppose an internal team dashboard loads slowly for large organizations: optimize one query and bring the 95th-percentile (p95) load time below two seconds on representative data, while preserving the schema and API response shape.
+>
+> | Step | What you do | Principle |
+> | --- | --- | --- |
+> | 1. Write the brief | Target p95, why it matters, no schema changes, out of scope is whole-page caching, acceptance is `scripts/perf/team.sh` | Give context it cannot read |
+> | 2. Ask for a plan first | Have it list files, say whether the API shape changes, and explain rollback; review the assumptions | Plan before it builds |
+> | 3. First run | In the first minute, check whether it opened the schema; require before-and-after numbers from the acceptance command | Give it a way to know it is done |
+> | 4. Two failed corrections | Start a new session; put the failure and "do not change the API shape" into the new brief | Steer early, reset fast |
+> | 5. Same correction twice | Add a type or lint constraint, or write it into `CLAUDE.md` | Make correction compound |
+> | 6. Human review of three things | Does the query preserve access filters, return equivalent results, and qualify for release | Delegate the task, not the judgment |
+> | 7. Afterwards | Put the acceptance command and the pitfall into a team skill | Design the run that does not need you |
+>
+> Here the agent owns implementation and self-checking; the human owns whether to do it, where the boundary is, whether the evidence is trustworthy, and whether it ships. Rewrite step two as "let the agent decide whether to change the API" and you have delegated the judgment — exactly what the article warns against.
 
 ## Where the analogy breaks
 
@@ -212,12 +226,12 @@ You do not have to want to be a manager. But engineers who do well with agents w
 
 **1. Why is "give the agent a validation mechanism" more effective than asking it to try harder?**
 
-Models stop when the work looks done. Without validation, "looks done" is the only signal available. With a runnable check, the agent enters a do-run-fail-fix loop and no longer needs you as the test suite. That also moves your attention to the parts only a human can judge.
+> **Reference answer**: Models stop when the work looks done. Without validation, "looks done" is the only signal available. With a runnable check, the agent enters a do-run-fail-fix loop and no longer needs you as the test suite. That also moves your attention to the parts only a human can judge.
 
 **2. What exactly does "delegate the task, never the judgment" split, and what does the author's own counterexample show?**
 
-It splits execution from decision: agents can implement, handle style and lint, follow up on review, fix typical bugs and write unit tests; humans keep product calls, security boundaries, compliance and shipping. Osmani let an agent research competitor gaps and write PRs, skimmed the result, and almost shipped changes that added user complexity for little gain. He delegated the work and nearly delegated "should we do this at all" — showing that a large diff, green tests and plausible names cannot replace judgment.
+> **Reference answer**: It splits execution from decision: agents can implement, handle style and lint, follow up on review, fix typical bugs and write unit tests; humans keep product calls, security boundaries, compliance and shipping. Osmani let an agent research competitor gaps and write PRs, skimmed the result, and almost shipped changes that added user complexity for little gain. He delegated the work and nearly delegated "should we do this at all" — showing that a large diff, green tests and plausible names cannot replace judgment.
 
 **3. Why can't you scale agents by monitoring more?**
 
-Because attention has a span of control. Past the first few agents, each additional one costs more attention than the last — the orchestration tax. The workable path is to hand monitoring to self-evaluation, goal conditions and fresh-context reviewers, keep humans for decisions and exceptions, and measure system outcomes such as cycle time and rework rather than the share of AI-written code.
+> **Reference answer**: Because attention has a span of control. Past the first few agents, each additional one costs more attention than the last — the orchestration tax. The workable path is to hand monitoring to self-evaluation, goal conditions and fresh-context reviewers, keep humans for decisions and exceptions, and measure system outcomes such as cycle time and rework rather than the share of AI-written code.

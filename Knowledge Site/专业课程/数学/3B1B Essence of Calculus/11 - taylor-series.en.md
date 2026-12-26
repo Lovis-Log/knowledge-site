@@ -2,7 +2,7 @@
 slug: "11-taylor-series"
 title: "Taylor Series: Imitating a Curve With Polynomials"
 summary: "Polynomials are easy to compute, differentiate, and integrate, so they are worth using to imitate other functions. The method aligns value, slope, and curvature one layer at a time: each term matches one order of derivative, and dividing by a factorial cancels the accumulation from repeated differentiation."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [taylor-series, polynomial-approximation, factorial, convergence]
@@ -24,6 +24,8 @@ The question is how to find that polynomial.
 
 The answer is to align layer by layer: first match the **value**, then the **slope**, then the **curvature**, and so on. Each added term matches one more order of derivative.
 
+> **Key takeaway**: A Taylor polynomial matches value, slope, second derivative, and so on at a point, with coefficients $c_n=\dfrac{f^{(n)}(a)}{n!}$; the factorial in the denominator offsets the $n!$ accumulated by repeated power-rule differentiation.
+
 ## Timeline
 
 | Time | Topic |
@@ -32,7 +34,7 @@ The answer is to align layer by layer: first match the **value**, then the **slo
 | 2:11 | Approximating $\cos x$ with $c_0+c_1x+c_2x^2$ |
 | 2:45 | The constant term fixes the value: $c_0=1$ |
 | 3:46 | The linear term fixes the slope: $c_1=0$ |
-| 4:54 | The quadratic term fixes the second derivative: $c_2=-\tfrac12$ |
+| 4:54 | The quadratic term fixes the second derivative: $c_2=-\dfrac12$ |
 | 7:27 | The fourth-order term: $c_4=\dfrac{1}{24}$ |
 | 8:30 | Why factorials appear naturally |
 | 10:22 | Expanding near another point means powers of $(x-a)$ |
@@ -129,6 +131,12 @@ Looking back, each coefficient had a role:
 
 That is the entire logic of Taylor polynomials: **spend finitely many degrees of freedom to match finitely many orders**.
 
+Switch among $\sin x$, $\cos x$, $e^x$, or $\ln(1+x)$, vary the order $n$, and drag the probe point to compare local agreement and the remainder $\lvert R_n(x)\rvert$.
+
+```interactive
+scene: taylor-approx
+```
+
 ## Why factorials appear
 
 To do better, add higher-order terms. Try $c_3x^3$.
@@ -163,21 +171,21 @@ $$
 
 ### Where the factorial comes from
 
-Why is the denominator always a factorial? Because differentiating $x^n$ repeatedly drags the exponent down:
-
-$$
-x^n \;\to\; n x^{n-1} \;\to\; n(n-1)x^{n-2} \;\to\; \cdots \;\to\; n! .
-$$
-
-So the $n$-th derivative of $c_nx^n$ at 0 is $n!\,c_n$, not $c_n$.
-
-To make that equal the target derivative, you must **divide by the factorial** to cancel the accumulation:
-
-$$
-c_n = \frac{f^{(n)}(0)}{n!} .
-$$
-
-The factorial is not a convention; it is the residue of the power rule applied repeatedly.
+> **Derivation**: Why is the denominator always a factorial? Because differentiating $x^n$ repeatedly drags the exponent down:
+>
+> $$
+> x^n \;\to\; n x^{n-1} \;\to\; n(n-1)x^{n-2} \;\to\; \cdots \;\to\; n! .
+> $$
+>
+> So the $n$-th derivative of $c_nx^n$ at 0 is $n!\,c_n$, not $c_n$.
+>
+> To make that equal the target derivative, you must **divide by the factorial** to cancel the accumulation:
+>
+> $$
+> c_n = \frac{f^{(n)}(0)}{n!} .
+> $$
+>
+> The factorial is not a convention; it is the residue of the power rule applied repeatedly.
 
 ### New terms do not disturb old ones
 
@@ -254,7 +262,7 @@ $$
 A(x) \approx A(a) + A'(a)(x-a) + \frac{1}{2}A''(a)(x-a)^2 .
 $$
 
-Which is exactly the first three terms of the Taylor polynomial. **Every term can be pointed at on the diagram**: an area already accumulated, a rectangle, and a triangle.
+Which is exactly the first three terms of the Taylor polynomial. **Every term can be pointed at in the area decomposition**: an area already accumulated, a rectangle, and a triangle.
 
 ## Infinitely many terms: series and radius of convergence
 
@@ -298,6 +306,8 @@ In other words, **derivative information gathered at $x=1$ does not propagate th
 
 The largest distance over which it does propagate is called the **radius of convergence**. Beyond it, the series diverges.
 
+> **Pitfall**: Adding higher-order terms leaves earlier coefficients unchanged because terms containing $x$ vanish at the expansion point; but a Taylor series equals the function only within its radius of convergence—local approximation is not a global identity.
+
 ## What this lecture establishes
 
 - Taylor series approximate non-polynomial functions with polynomials near a point, because polynomials are easy to compute, differentiate, and integrate.
@@ -306,7 +316,7 @@ The largest distance over which it does propagate is called the **radius of conv
 - Coefficients are divided by factorials because the $n$-th derivative of $x^n$ is $n!$, cancelling the accumulation of repeated differentiation.
 - Adding higher-order terms leaves lower coefficients untouched, since terms containing $x$ vanish at the expansion point.
 - In general $c_n = \dfrac{f^{(n)}(a)}{n!}$, with the polynomial written in powers of $(x-a)$.
-- The quadratic term has a geometric reading: it is the triangle beyond the rectangle, $\tfrac12 A''(a)(x-a)^2$.
+- The quadratic term has a geometric reading: it is the triangle beyond the rectangle, $\dfrac12 A''(a)(x-a)^2$.
 - Infinitely many terms form a Taylor series, which approaches the function only inside its radius of convergence.
 - The series for $e^x$, $\sin$, and $\cos$ converge everywhere; the series for $\ln x$ around $x=1$ converges only on $(0,2]$.
 
@@ -314,20 +324,20 @@ The largest distance over which it does propagate is called the **radius of conv
 
 **1. Why use "matching derivatives" to define "most alike"?**
 
-Answer: because a function's behaviour near a point is determined order by order — its value sets the starting height, its slope sets the direction, its second derivative sets how that direction itself changes. Matching through order $n$ means the first $n$ orders of local behaviour agree, so the deviation near the expansion point is of higher order. It also balances the books: a polynomial with $n+1$ coefficients has exactly $n+1$ conditions to satisfy.
+> **Reference answer**: because a function's behaviour near a point is determined order by order — its value sets the starting height, its slope sets the direction, its second derivative sets how that direction itself changes. Matching through order $n$ means the first $n$ orders of local behaviour agree, so the deviation near the expansion point is of higher order. It also balances the books: a polynomial with $n+1$ coefficients has exactly $n+1$ conditions to satisfy.
 
 **2. Why divide coefficients by factorials? What goes wrong otherwise?**
 
-Answer: because differentiating $x^n$ $n$ times leaves $n!$, not 1. Setting the coefficient equal to the target derivative would make that term contribute $n!$ times too much, and the match would fail. Dividing by $n!$ cancels the factor: the $n$-th derivative of $c_nx^n$ at 0 is $c_n \cdot n!$, so choosing $c_n = \dfrac{f^{(n)}(0)}{n!}$ yields exactly $f^{(n)}(0)$. The factorial is an unavoidable product of the power rule.
+> **Reference answer**: because differentiating $x^n$ $n$ times leaves $n!$, not 1. Setting the coefficient equal to the target derivative would make that term contribute $n!$ times too much, and the match would fail. Dividing by $n!$ cancels the factor: the $n$-th derivative of $c_nx^n$ at 0 is $c_n \cdot n!$, so choosing $c_n = \dfrac{f^{(n)}(0)}{n!}$ yields exactly $f^{(n)}(0)$. The factorial is an unavoidable product of the power rule.
 
 **3. Why does adding an $x^4$ term leave the $x^2$ coefficient unchanged?**
 
-Answer: because all matching happens at $x=0$. The $x^4$ term and its derivatives either still contain powers of $x$ at the origin (when differentiated fewer than four times) or contribute only to derivatives of order four and above. Its contribution to the second derivative is $12c_4x^2$, which is 0 at $x=0$. Hence each derivative at the expansion point is governed solely by its own term, and the layers can be stacked without interference.
+> **Reference answer**: because all matching happens at $x=0$. The $x^4$ term and its derivatives either still contain powers of $x$ at the origin (when differentiated fewer than four times) or contribute only to derivatives of order four and above. Its contribution to the second derivative is $12c_4x^2$, which is 0 at $x=0$. Hence each derivative at the expansion point is governed solely by its own term, and the layers can be stacked without interference.
 
 **4. In the area interpretation, where does the triangle come from?**
 
-Answer: pushing the right endpoint from $a$ to $x$, the first-order estimate counts only a rectangle of height $f(a)$. But the curve has a slope at $a$, so it rises (or falls) away from the rectangle, leaving an extra (or missing) region above (or below) it. That region is bounded by the curve, the rectangle's top, and the vertical line at $x=a$; it is approximately a triangle with base $x-a$ and height equal to slope times base, $f'(a)(x-a)$. Since $f' = A''$, its area is $\tfrac12 A''(a)(x-a)^2$ — precisely the quadratic Taylor term.
+> **Reference answer**: pushing the right endpoint from $a$ to $x$, the first-order estimate counts only a rectangle of height $f(a)$. But the curve has a slope at $a$, so it rises (or falls) away from the rectangle, leaving an extra (or missing) region above (or below) it. That region is bounded by the curve, the rectangle's top, and the vertical line at $x=a$; it is approximately a triangle with base $x-a$ and height equal to slope times base, $f'(a)(x-a)$. Since $f' = A''$, its area is $\dfrac12 A''(a)(x-a)^2$ — precisely the quadratic Taylor term.
 
 **5. Why does the series for $\ln x$ around $x=1$ work only on $(0,2]$, while the series for $e^x$ works everywhere?**
 
-Answer: this depends on the function, not on the construction. $\ln x$ is undefined at $x=0$ (it tends to minus infinity), and that singularity sits a distance 1 from the expansion point $x=1$; the radius of convergence equals exactly that distance, so the series converges only for $\lvert x-1\rvert<1$, i.e. on $(0,2)$ (at the endpoint $x=2$ the alternating series happens to converge as well). $e^x$ has no singularity anywhere in the complex plane, so its radius is infinite. Complex analysis explains the general rule: the radius of convergence equals the distance from the expansion point to the nearest singularity.
+> **Reference answer**: this depends on the function, not on the construction. $\ln x$ is undefined at $x=0$ (it tends to minus infinity), and that singularity sits a distance 1 from the expansion point $x=1$; the radius of convergence equals exactly that distance, so the series converges only for $\lvert x-1\rvert<1$, i.e. on $(0,2)$ (at the endpoint $x=2$ the alternating series happens to converge as well). $e^x$ has no singularity anywhere in the complex plane, so its radius is infinite. Complex analysis explains the general rule: the radius of convergence equals the distance from the expansion point to the nearest singularity.

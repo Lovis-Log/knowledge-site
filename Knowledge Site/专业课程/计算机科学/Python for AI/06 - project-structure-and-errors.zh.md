@@ -2,7 +2,7 @@
 slug: "06-project-structure-and-errors"
 title: "从脚本到项目：结构、路径、文件与错误处理"
 summary: "把散落的脚本整理成有 data/output 目录的项目，理解 Python 如何按当前工作目录找文件，用 pandas 读写 CSV、JSON、Excel，把函数拆进模块，再用 try/except 让程序在出错时继续运行。"
-updatedAt: "2026-11-01"
+updatedAt: "2026-12-26"
 content_type: video-course
 categories: [computer-science]
 tags:
@@ -89,6 +89,8 @@ sales_analysis/
 
 最后一条容易被忽略。交互式会话里运行正常，但整个文件运行时找不到文件，通常是因为工作目录不同——这正是下一节的主题。
 
+> **设计原则**：项目要有结构：代码在顶层，输入放 `data/`，结果放 `output/`，不要混在一起。
+
 ## Python 怎样找文件
 
 课程做了一个实验。在 `sales_analysis/analyzer.py` 里写：
@@ -140,6 +142,8 @@ pip install openpyxl
 
 读回来的函数与写出去一一对应：`read_csv`、`read_json`、`read_excel`，都带有大量参数（跳过行、指定编码、转换类型等），需要时查文档即可。
 
+> **关键结论**：pandas 统一了表格数据的读写：`read_csv` / `to_csv`、`read_json` / `to_json`、`read_excel` / `to_excel`；Excel 需要额外安装 `openpyxl`。
+
 ## 把函数拆进模块
 
 一开始所有代码都在 `analyzer.py` 里，几百行以后就很难读。解决办法是把通用逻辑移到单独的文件：
@@ -149,7 +153,6 @@ pip install openpyxl
 def calculate_total(quantity, price):
     """Return quantity * price."""
     return quantity * price
-
 
 def format_currency(amount):
     """Format a number as a dollar amount with two decimals."""
@@ -180,6 +183,8 @@ print(df)
 - 函数里的三引号字符串是文档字符串（docstring），写清用途，编辑器悬停时能看到。
 
 这条路径对应一个常见的成长顺序：单文件 → 抽出函数 → 拆成多个文件 → 用类组织。下一章就是第四步。
+
+> **关键结论**：把通用函数拆进独立模块，用 `from module import name` 复用；名字必须精确匹配。
 
 ## 错误处理：让程序不要一崩到底
 
@@ -229,29 +234,26 @@ finally:
 
 ## 本章结论
 
-- 项目要有结构：代码在顶层，输入放 `data/`，结果放 `output/`，不要混在一起。
 - Python 按**当前工作目录**解析相对路径；`..` 向上一层；VS Code 的工作目录设置会直接影响结果。
-- pandas 统一了表格数据的读写：`read_csv` / `to_csv`、`read_json` / `to_json`、`read_excel` / `to_excel`；Excel 需要额外安装 `openpyxl`。
-- 把通用函数拆进独立模块，用 `from module import name` 复用；名字必须精确匹配。
 - `try/except` 让程序在局部失败后继续执行；`else` 与 `finally` 处理补充逻辑。
 
 ## 理解检验
 
 **1. 为什么在交互式窗口里能读到 `data/sales.csv`，直接运行整个文件却报找不到文件？**
 
-参考答案：两处运行时的**当前工作目录**可能不同。`os.path.exists("data/sales.csv")` 是相对路径，解释器会把它拼在当前工作目录后面。交互式窗口通常从项目根目录启动，而脚本被某些运行配置调用时，工作目录可能变成别的位置（例如 VS Code 的默认设置）。排查方法是先打印 `os.getcwd()`，再据此写出相对路径，或在运行配置里把工作目录固定为脚本所在目录。绝对路径也能解决，但会牺牲项目的可移植性。
+> **参考答案**：两处运行时的**当前工作目录**可能不同。`os.path.exists("data/sales.csv")` 是相对路径，解释器会把它拼在当前工作目录后面。交互式窗口通常从项目根目录启动，而脚本被某些运行配置调用时，工作目录可能变成别的位置（例如 VS Code 的默认设置）。排查方法是先打印 `os.getcwd()`，再据此写出相对路径，或在运行配置里把工作目录固定为脚本所在目录。绝对路径也能解决，但会牺牲项目的可移植性。
 
 **2. `../data/paris_weather.csv` 和 `data/paris_weather.csv` 有什么区别？**
 
-参考答案：前者先向上一层目录，再进入 `data`；后者从当前目录直接进入 `data`。假设脚本在 `sales_analysis/analyzer.py`：`data/paris_weather.csv` 指向 `sales_analysis/data/paris_weather.csv`，而 `../data/paris_weather.csv` 指向项目外层的 `data/paris_weather.csv`。`..` 可以连续使用，`../../data/...` 表示向上两层。
+> **参考答案**：前者先向上一层目录，再进入 `data`；后者从当前目录直接进入 `data`。假设脚本在 `sales_analysis/analyzer.py`：`data/paris_weather.csv` 指向 `sales_analysis/data/paris_weather.csv`，而 `../data/paris_weather.csv` 指向项目外层的 `data/paris_weather.csv`。`..` 可以连续使用，`../../data/...` 表示向上两层。
 
 **3. `df.to_excel("output/sales.xlsx")` 报 `ModuleNotFoundError`，原因是什么？怎么修？**
 
-参考答案：pandas 本身不实现 Excel 文件格式，写 `.xlsx` 需要第三方引擎 `openpyxl`，它属于可选依赖，默认不随 pandas 安装。在项目的虚拟环境里执行 `pip install openpyxl` 后重新运行即可。注意要确认当前终端激活的是项目所用的虚拟环境，否则会装到别处、仍然报同样的错。
+> **参考答案**：pandas 本身不实现 Excel 文件格式，写 `.xlsx` 需要第三方引擎 `openpyxl`，它属于可选依赖，默认不随 pandas 安装。在项目的虚拟环境里执行 `pip install openpyxl` 后重新运行即可。注意要确认当前终端激活的是项目所用的虚拟环境，否则会装到别处、仍然报同样的错。
 
 **4. 把 `calculate_total` 放进 `helpers.py` 后，`analyzer.py` 里写成 `from helpers import calculate_totals` 会发生什么？为什么？**
 
-参考答案：会抛出 `ImportError`（或 `ImportError: cannot import name 'calculate_totals'`）。`from module import name` 按**精确名称**查找模块里的对象，多一个字母就不是同一个名字。Python 不会做模糊匹配，也不会提示「你是不是想导入 calculate_total」。修改为函数定义时的准确名字即可。
+> **参考答案**：会抛出 `ImportError`（或 `ImportError: cannot import name 'calculate_totals'`）。`from module import name` 按**精确名称**查找模块里的对象，多一个字母就不是同一个名字。Python 不会做模糊匹配，也不会提示「你是不是想导入 calculate_total」。修改为函数定义时的准确名字即可。
 
 **5. 下面两段代码的区别是什么？什么时候需要用第二种？**
 
@@ -273,23 +275,23 @@ except ValueError as exc:
     raise
 ```
 
-参考答案：第一段捕获所有异常并静默忽略，程序不会崩溃，但失败原因被完全隐藏，下游可能拿到 `None` 并在更远的地方以更难懂的方式出错。第二段按异常类型分别处理：文件缺失时退回到空表，让流程继续；数据格式错误时打印原因并重新抛出，让调用者知道这次运行不可信。实际项目里应尽量捕获具体的异常类型，对无法处理的错误选择记录或重新抛出，而不是一律 `pass`。
+> **参考答案**：第一段捕获所有异常并静默忽略，程序不会崩溃，但失败原因被完全隐藏，下游可能拿到 `None` 并在更远的地方以更难懂的方式出错。第二段按异常类型分别处理：文件缺失时退回到空表，让流程继续；数据格式错误时打印原因并重新抛出，让调用者知道这次运行不可信。实际项目里应尽量捕获具体的异常类型，对无法处理的错误选择记录或重新抛出，而不是一律 `pass`。
 
 **6. 有一个脚本要依次从五个系统取数并生成报告。第一个系统的 API 挂了。用 `try/except` 怎样让后面四个系统照常处理？**
 
-参考答案：把每个系统的调用各自包在独立的 `try/except` 里，而不是用一个大的 `try` 包住全部流程：
-
-```python
-results = {}
-for name, fetch in systems.items():
-    try:
-        results[name] = fetch()
-    except Exception as exc:
-        print(f"{name} failed: {exc}")
-        results[name] = None
-```
-
-这样单个系统的失败只影响它自己，其余系统继续执行，最后还能根据 `results` 里的 `None` 判断报告是否完整。如果用一个 `try` 包住五步，第一步抛异常就会直接跳到 `except`，后面四步全部跳过。
+> **参考答案**：把每个系统的调用各自包在独立的 `try/except` 里，而不是用一个大的 `try` 包住全部流程：
+>
+> ```python
+> results = {}
+> for name, fetch in systems.items():
+>     try:
+>         results[name] = fetch()
+>     except Exception as exc:
+>         print(f"{name} failed: {exc}")
+>         results[name] = None
+> ```
+>
+> 这样单个系统的失败只影响它自己，其余系统继续执行，最后还能根据 `results` 里的 `None` 判断报告是否完整。如果用一个 `try` 包住五步，第一步抛异常就会直接跳到 `except`，后面四步全部跳过。
 
 ## 与前后章的关系
 

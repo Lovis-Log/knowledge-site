@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" role="img" aria-label="Tool call loop: the language model emits a call, the harness parses and validates it, the environment executes it, and the observation returns with the same call ID; failures also return as observations">
+  <rect width="720" height="480" fill="#fbf9f5"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1b2b45"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, 'Segoe UI', Arial, sans-serif" fill="#1b2b45" text-anchor="middle">
+    <text x="360" y="42" font-size="25" font-weight="700">Tool call loop: call → validate → execute → observe</text>
+
+    <g fill="#fffdf8" stroke="#1b2b45" stroke-width="2.4">
+      <rect x="20" y="86" width="190" height="112" rx="10"/>
+      <rect x="265" y="86" width="190" height="112" rx="10"/>
+      <rect x="510" y="86" width="190" height="112" rx="10"/>
+      <rect x="250" y="260" width="260" height="96" rx="10"/>
+      <rect x="20" y="396" width="680" height="72" rx="10" fill="#f3ecdc" stroke="#7d5a1e"/>
+    </g>
+
+    <g fill="none" stroke="#1b2b45" stroke-width="2.6" marker-end="url(#arrow)">
+      <path d="M210 142 H263"/>
+      <path d="M455 142 H508"/>
+      <path d="M605 198 V310 H512"/>
+      <path d="M250 310 H115 V200"/>
+    </g>
+
+    <g font-size="21" fill="#7d5a1e" font-weight="700">
+      <text x="237" y="74">① call</text>
+      <text x="482" y="74">② route</text>
+      <text x="596" y="246" text-anchor="end">③ run &amp; return</text>
+      <text x="182" y="294">④ write back</text>
+    </g>
+
+    <text x="115" y="128" font-size="28" font-weight="700">LLM</text>
+    <text x="115" y="162" font-size="22">emits a call</text>
+    <text x="115" y="192" font-size="22">name + args</text>
+
+    <text x="360" y="128" font-size="28" font-weight="700">Harness</text>
+    <text x="360" y="162" font-size="22">parse, check</text>
+    <text x="360" y="192" font-size="22">dispatch</text>
+
+    <text x="605" y="126" font-size="26" font-weight="700">Environment</text>
+    <text x="605" y="160" font-size="22">runs the tool</text>
+    <text x="605" y="190" font-size="22">side effects</text>
+
+    <text x="380" y="302" font-size="27" font-weight="700">Observation</text>
+    <text x="380" y="336" font-size="22">same call ID</text>
+
+    <text x="360" y="382" font-size="21">Written back to context for the next turn</text>
+    <text x="360" y="426" font-size="19">Failures return as observations: schema errors · runtime errors</text>
+    <text x="360" y="456" font-size="19">Parallel calls must be independent and are paired by call ID</text>
+  </g>
+</svg>

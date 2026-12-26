@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" role="img" aria-labelledby="title desc">
+<title id="title">Huffman 树：合并最小概率，读出前缀码</title>
+<desc id="desc">Huffman 二叉树：根概率 1.00，左分支标 0、右分支标 1。叶子依次为 a(0.40) 码字 0，f(0.10) 码字 100，b(0.05) 码字 1010，d(0.07) 码字 1011，c(0.18) 码字 110，e(0.20) 码字 111；内部节点为 0.12、0.22、0.38、0.60。</desc>
+<rect width="720" height="640" fill="#fbf9f5"/>
+<text x="36" y="40" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="28" font-weight="700" fill="#1b2b45">Huffman 树：合并最小概率，读出前缀码</text>
+<line x1="360" y1="86" x2="84" y2="198" stroke="#1b2b45" stroke-width="4" opacity="0.85"/>
+<line x1="360" y1="86" x2="505" y2="168" stroke="#1b2b45" stroke-width="4" opacity="0.85"/>
+<line x1="505" y1="168" x2="385" y2="268" stroke="#1b2b45" stroke-width="4" opacity="0.85"/>
+<line x1="505" y1="168" x2="600" y2="268" stroke="#1b2b45" stroke-width="4" opacity="0.85"/>
+<line x1="385" y1="268" x2="250" y2="386" stroke="#1b2b45" stroke-width="4" opacity="0.85"/>
+<line x1="385" y1="268" x2="432" y2="386" stroke="#1b2b45" stroke-width="4" opacity="0.85"/>
+<line x1="432" y1="386" x2="350" y2="500" stroke="#1b2b45" stroke-width="4" opacity="0.85"/>
+<line x1="432" y1="386" x2="480" y2="500" stroke="#1b2b45" stroke-width="4" opacity="0.85"/>
+<line x1="600" y1="268" x2="548" y2="386" stroke="#1b2b45" stroke-width="4" opacity="0.85"/>
+<line x1="600" y1="268" x2="660" y2="386" stroke="#1b2b45" stroke-width="4" opacity="0.85"/>
+<g font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="27" font-weight="700" fill="#7d5a1e" stroke="#fbf9f5" stroke-width="6" paint-order="stroke" text-anchor="middle">
+<text x="202" y="130">0</text>
+<text x="443" y="111">1</text>
+<text x="434" y="208">0</text>
+<text x="562" y="206">1</text>
+<text x="304" y="318">0</text>
+<text x="420" y="316">1</text>
+<text x="380" y="438">0</text>
+<text x="468" y="438">1</text>
+<text x="568" y="322">0</text>
+<text x="641" y="314">1</text>
+</g>
+<g font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#fbf9f5" text-anchor="middle">
+<circle cx="360" cy="86" r="30" fill="#1b2b45" stroke="#fbf9f5" stroke-width="3"/><text x="360" y="94">1.00</text>
+<circle cx="505" cy="168" r="30" fill="#1b2b45" stroke="#fbf9f5" stroke-width="3"/><text x="505" y="176">0.60</text>
+<circle cx="385" cy="268" r="30" fill="#1b2b45" stroke="#fbf9f5" stroke-width="3"/><text x="385" y="276">0.22</text>
+<circle cx="600" cy="268" r="30" fill="#1b2b45" stroke="#fbf9f5" stroke-width="3"/><text x="600" y="276">0.38</text>
+<circle cx="432" cy="386" r="30" fill="#1b2b45" stroke="#fbf9f5" stroke-width="3"/><text x="432" y="394">0.12</text>
+</g>
+<g font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1b2b45" text-anchor="middle">
+<rect x="32" y="167" width="104" height="62" rx="11" fill="#fbf9f5" stroke="#1b2b45" stroke-width="3"/><text x="84" y="190">a · 0.40</text><text x="84" y="221" font-size="25" fill="#7d5a1e">0</text>
+<rect x="198" y="355" width="104" height="62" rx="11" fill="#fbf9f5" stroke="#1b2b45" stroke-width="3"/><text x="250" y="378">f · 0.10</text><text x="250" y="409" font-size="25" fill="#7d5a1e">100</text>
+<rect x="298" y="469" width="104" height="62" rx="11" fill="#fbf9f5" stroke="#1b2b45" stroke-width="3"/><text x="350" y="492">b · 0.05</text><text x="350" y="523" font-size="25" fill="#7d5a1e">1010</text>
+<rect x="428" y="469" width="104" height="62" rx="11" fill="#fbf9f5" stroke="#1b2b45" stroke-width="3"/><text x="480" y="492">d · 0.07</text><text x="480" y="523" font-size="25" fill="#7d5a1e">1011</text>
+<rect x="496" y="355" width="104" height="62" rx="11" fill="#fbf9f5" stroke="#1b2b45" stroke-width="3"/><text x="548" y="378">c · 0.18</text><text x="548" y="409" font-size="25" fill="#7d5a1e">110</text>
+<rect x="608" y="355" width="104" height="62" rx="11" fill="#fbf9f5" stroke="#1b2b45" stroke-width="3"/><text x="660" y="378">e · 0.20</text><text x="660" y="409" font-size="25" fill="#7d5a1e">111</text>
+</g>
+<rect x="28" y="540" width="664" height="86" rx="14" fill="#f3eee4" stroke="#d8d0c2" stroke-width="1.5"/>
+<g font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="22" fill="#1b2b45">
+<text x="46" y="566">边标左 0 右 1；叶框上行是符号与概率，下行是码字。</text>
+<text x="46" y="593">合并：b+d=0.12，+f=0.22；c+e=0.38；再合至 0.60 与 1.00。</text>
+<text x="46" y="620">期望码长 L = 2.32，满足 H ≈ 2.255 ≤ L ≤ H+1。</text>
+</g>
+</svg>

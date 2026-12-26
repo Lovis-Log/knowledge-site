@@ -2,7 +2,7 @@
 slug: "01-differential-equations-tour"
 title: "Differential Equations: The Language of Change"
 summary: "Differential equations show up wherever change is easier to describe than amount. This lecture tours projectiles, planets, and the pendulum, then pivots to what to do when nothing can be solved: phase space, vector fields, and simulation."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [differential-equations, phase-space, vector-field, pendulum]
@@ -28,6 +28,8 @@ The series is framed as a tour: take in the whole landscape first, and dig into 
 
 Stop five is the real point. The first four exist to convince you that **being unsolvable is the normal case, not a failure**.
 
+> **Key takeaway**: Differential equations appear wherever change is easier to describe than amount; when no closed form exists, phase space, vector fields, and numerical simulation still deliver computable understanding.
+
 ## Timeline
 
 | Time | Topic |
@@ -36,7 +38,7 @@ Stop five is the real point. The first four exist to convince you that **being u
 | 0:44 | Differential equations arise when change is easier to describe than amount |
 | 2:13 | The projectile: $y''=-g$, integrated twice into a trajectory |
 | 5:50 | The pendulum: the small-angle formula is only an approximation |
-| 6:54 | Setting up the pendulum equation $\theta''=-\frac{g}{L}\sin\theta$ |
+| 6:54 | Setting up the pendulum equation $\theta''=-\dfrac{g}{L}\sin\theta$ |
 | 9:39 | Differential equations are genuinely hard to solve |
 | 11:37 | The state: two numbers, $\theta$ and $\dot\theta$ |
 | 13:25 | Drawing a differential equation as a vector field |
@@ -75,7 +77,7 @@ $$
 The second integration asks which function has that as its derivative:
 
 $$
-y = -\tfrac12 g t^2 + v_0 t + y_0.
+y = -\frac12 g t^2 + v_0 t + y_0.
 $$
 
 Each integration introduces one degree of freedom, pinned down by the initial velocity and the initial position. That is what **initial conditions** do: the differential equation describes a family of functions, and the initial conditions select the single member of that family.
@@ -112,17 +114,17 @@ To see what is actually going on, write the equation down properly.
 
 ### Setting up the equation
 
-Mark the bob's position by the arc length $x$. In radians, $x = L\theta$.
-
-Gravity pulls straight down, but the string constrains the motion, so only the component along the direction of motion matters. A small geometry exercise shows that the angle between gravity and the string is also $\theta$. The component along the direction of motion is therefore $-g\sin\theta$, with the minus sign recording that it always points opposite to the displacement:
-
-$$
-\ddot x = -g\sin\theta
-\quad\Longrightarrow\quad
-\ddot\theta = -\frac{g}{L}\sin\theta.
-$$
-
-A quick sanity check: at $\theta = 0$, $\sin\theta = 0$, so there is no tangential acceleration at the bottom of the swing; at $\theta = 90°$, $\sin\theta = 1$, and the acceleration matches free fall. Both check out.
+> **Derivation**: Mark the bob's position by the arc length $x$. In radians, $x = L\theta$.
+>
+> Gravity pulls straight down, but the string constrains the motion, so only the component along the direction of motion matters. A small geometry exercise shows that the angle between gravity and the string is also $\theta$. The component along the direction of motion is therefore $-g\sin\theta$, with the minus sign recording that it always points opposite to the displacement:
+>
+> $$
+> \ddot x = -g\sin\theta
+> \quad\Longrightarrow\quad
+> \ddot\theta = -\frac{g}{L}\sin\theta.
+> $$
+>
+> A quick sanity check: at $\theta = 0$, $\sin\theta = 0$, so there is no tangential acceleration at the bottom of the swing; at $\theta = 90°$, $\sin\theta = 1$, and the acceleration matches free fall. Both check out.
 
 ### Adding damping
 
@@ -154,7 +156,7 @@ The state of the pendulum is fully described by two numbers: the angle $\theta$ 
 
 Know the initial angle and angular velocity, and the future evolution is fixed.
 
-These diagrams take some getting used to. The inward spiral in the figure is a typical trajectory for the damped pendulum: at the start $\theta$ decreases while $\dot\theta$ (the vertical coordinate) grows more negative, which makes sense — the bob moves fastest as it swings left toward the bottom. One easy confusion to flag: the bob's physical velocity points left, but in this space the magnitude of velocity is always carried by the vertical axis.
+These diagrams take some getting used to. The inward spiral in the phase portrait is a typical trajectory for the damped pendulum: at the start $\theta$ decreases while $\dot\theta$ (the vertical coordinate) grows more negative, which makes sense — the bob moves fastest as it swings left toward the bottom. One easy confusion to flag: the bob's physical velocity points left, but in this space the magnitude of velocity is always carried by the vertical axis.
 
 It also helps to remember that the state space is abstract, distinct from the physical space where the pendulum swings.
 
@@ -185,9 +187,15 @@ When drawing, the arrows are scaled down to avoid clutter, with colour loosely i
 
 That "velocity" is not the bob's physical velocity; it is an abstract rate of change encoding both $\theta$ and $\dot\theta$.
 
-Physics can be read straight off the picture: where $\dot\theta$ is large, the arrows send the point travelling right for a long stretch before it settles into a spiral — a pendulum with enough initial angular velocity to rotate several full turns before decaying into back-and-forth swings.
+Physics can be read straight off the vector field: where $\dot\theta$ is large, the arrows send the point travelling right for a long stretch before it settles into a spiral — a pendulum with enough initial angular velocity to rotate several full turns before decaying into back-and-forth swings.
 
 Raise $\mu$ and the trajectories spiral in faster, meaning the pendulum slows sooner. That is obvious when you know $\mu$ is air resistance; it is not at all obvious if you meet the equations out of context. **Having software draw the field is the fastest route to intuition.**
+
+Drag the initial state on the phase plane and watch the point flow along the field arrows at its feet: with damping it spirals inward, while near the inverted equilibrium it moves away.
+
+```interactive
+scene: ode-phase-field
+```
 
 ## How general phase space is
 
@@ -227,11 +235,11 @@ $$
 \dot J = -bR.
 $$
 
-The phase portrait looks very much like the middle of the pendulum diagram: the two of you cycle endlessly between affection and repulsion. Calling your feelings pendulum swings would not just be a metaphor; it would be mathematically verified.
+The phase portrait looks very much like the central region of the pendulum's phase portrait: the two of you cycle endlessly between affection and repulsion. Calling your feelings pendulum swings would not just be a metaphor; it would be mathematically verified.
 
 Add one more term — they pull back when they notice they are falling too hard, say out of a fear of being made vulnerable — and that plays the role of friction in the pendulum. The pair of you are then destined for an inward spiral toward mutual ambivalence.
 
-The point is not the romance. It is that a law of dynamics from physics, with one variable, and one that looks like it comes from chemistry, with two, share a structure that is easiest to recognize in the phase diagram. Even though the equations differ — there is no sine in the romance equations — the phase space exposes the underlying similarity.
+The point is not the romance. It is that a law of dynamics from physics, with one variable, and one that looks like it comes from chemistry, with two, share a structure that is easiest to recognize in phase space. Even though the equations differ — there is no sine in the romance equations — the phase space exposes the underlying similarity.
 
 Put differently: you are not studying a pendulum. You are studying a class of problems, and the tactics transfer.
 
@@ -267,13 +275,15 @@ print(theta)
 
 This is **solving a differential equation numerically**. Real methods are far more sophisticated, balancing accuracy against efficiency, but this loop carries the basic idea.
 
+> **Pitfall**: Do not treat the textbook pendulum formula as exact—it is only a small-angle approximation—and remember that the vertical axis of phase space encodes angular velocity, not the bob's physical velocity.
+
 ## Takeaways
 
 - Differential equations appear wherever change is easier to describe than amount.
 - An ODE has one input (usually time); a PDE has several, describing a continuum of values evolving together.
 - Integrate when you can: the projectile equation takes two integrations, and the two constants are fixed by initial conditions.
 - When force depends on position, position and velocity constrain each other and direct integration fails.
-- The pendulum equation $\ddot\theta=-\frac{g}{L}\sin\theta-\mu\dot\theta$ has a closed form only without damping, and that form is hideously complicated; with damping none is known.
+- The pendulum equation $\ddot\theta=-\dfrac{g}{L}\sin\theta-\mu\dot\theta$ has a closed form only without damping, and that form is hideously complicated; with damping none is known.
 - The small-angle formula is an approximation: pull farther and the period grows and the waveform departs from a sine.
 - Skipping the solution still leaves plenty to work with: draw states as points in phase space and the equation as a vector field; a solution is a trajectory everywhere tangent to the field.
 - A second-order equation can always be split into two first-order equations.
@@ -286,23 +296,23 @@ This is **solving a differential equation numerically**. Real methods are far mo
 
 **1. Why does the lecture say differential equations appear where change is easier to describe than amount? Use the projectile to explain.**
 
-Reference answer: because the laws of many systems are written in terms of rates of change rather than values at a particular moment. Gravity only says "the acceleration is $-g$"; it says nothing about where the object is or how fast it moves right now. To get an actual trajectory you must add an initial velocity and an initial position. If a law handed you the position directly, no differential equation would be needed. Populations, affection, and planetary motion share this structure: the mechanism explains why things change, not what they currently are.
+> **Reference answer**: because the laws of many systems are written in terms of rates of change rather than values at a particular moment. Gravity only says "the acceleration is $-g$"; it says nothing about where the object is or how fast it moves right now. To get an actual trajectory you must add an initial velocity and an initial position. If a law handed you the position directly, no differential equation would be needed. Populations, affection, and planetary motion share this structure: the mechanism explains why things change, not what they currently are.
 
 **2. What is the relationship between the $\sin\theta$ in the pendulum equation and the sine wave of the textbook solution?**
 
-Reference answer: they run in opposite directions. In $\ddot\theta=-\frac{g}{L}\sin\theta$, the sine is a function applied to $\theta$ — $\theta$ is the input. In the approximate solution, $\theta$ varies sinusoidally in time — $\theta$ is the output. It is precisely because the equation contains this nonlinear sine that a real pendulum does not trace a sine wave; only by replacing $\sin\theta$ with $\theta$, valid for small angles, does the harmonic solution appear.
+> **Reference answer**: they run in opposite directions. In $\ddot\theta=-\dfrac{g}{L}\sin\theta$, the sine is a function applied to $\theta$ — $\theta$ is the input. In the approximate solution, $\theta$ varies sinusoidally in time — $\theta$ is the output. It is precisely because the equation contains this nonlinear sine that a real pendulum does not trace a sine wave; only by replacing $\sin\theta$ with $\theta$, valid for small angles, does the harmonic solution appear.
 
 **3. How does a phase-space trajectory relate to the bob's actual motion, and why is the "velocity" in phase space not the bob's velocity?**
 
-Reference answer: the coordinates are $(\theta,\dot\theta)$, so a point is a complete state and the trajectory is the evolution of that state, not the path of the bob through space. The velocity along the trajectory is $\frac{d}{dt}(\theta,\dot\theta)=(\dot\theta,\ddot\theta)$ — an abstract rate of change with one component for the angle and one for the angular velocity. The bob's physical velocity has a single component along the arc; in phase space it appears only as the value of the vertical coordinate, and its direction (left or right) is carried by the sign of that coordinate rather than by the direction of a vector.
+> **Reference answer**: the coordinates are $(\theta,\dot\theta)$, so a point is a complete state and the trajectory is the evolution of that state, not the path of the bob through space. The velocity along the trajectory is $\dfrac{d}{dt}(\theta,\dot\theta)=(\dot\theta,\ddot\theta)$ — an abstract rate of change with one component for the angle and one for the angular velocity. The bob's physical velocity has a single component along the arc; in phase space it appears only as the value of the vertical coordinate, and its direction (left or right) is carried by the sign of that coordinate rather than by the direction of a vector.
 
 **4. Why is the three-body problem 18-dimensional, and can a lower-dimensional space suffice if you only care about positions?**
 
-Reference answer: each body contributes three position coordinates and three momentum coordinates, six in total, and three bodies give eighteen. Momenta are required because Newton's equations are second order: position alone does not determine the future, velocity must be known as well. Dimension can be reduced using conserved quantities (total momentum, angular momentum, energy) and symmetries, but the principle stands — more degrees of freedom means a higher-dimensional state space, and the reduced space is still far beyond three dimensions.
+> **Reference answer**: each body contributes three position coordinates and three momentum coordinates, six in total, and three bodies give eighteen. Momenta are required because Newton's equations are second order: position alone does not determine the future, velocity must be known as well. Dimension can be reduced using conserved quantities (total momentum, angular momentum, energy) and symmetries, but the principle stands — more degrees of freedom means a higher-dimensional state space, and the reduced space is still far beyond three dimensions.
 
 **5. Why does shrinking the numerical step from $0.5$ to $0.01$ improve accuracy, and what does it cost?**
 
-Reference answer: each Euler step extrapolates linearly along the vector at the current point. A large step extrapolates far, over a region where the vector has already changed, so the error is large. A smaller step keeps the linear approximation closer to the true curve and reduces accumulated error. The cost is proportionally more steps: shrinking the step by a factor of fifty requires fifty times as many steps to reach the same $t$. Practical methods trade accuracy against cost, and higher-order schemes such as Runge–Kutta buy more accuracy per step.
+> **Reference answer**: each Euler step extrapolates linearly along the vector at the current point. A large step extrapolates far, over a region where the vector has already changed, so the error is large. A smaller step keeps the linear approximation closer to the true curve and reduces accumulated error. The cost is proportionally more steps: shrinking the step by a factor of fifty requires fifty times as many steps to reach the same $t$. Practical methods trade accuracy against cost, and higher-order schemes such as Runge–Kutta buy more accuracy per step.
 
 ## How it connects
 

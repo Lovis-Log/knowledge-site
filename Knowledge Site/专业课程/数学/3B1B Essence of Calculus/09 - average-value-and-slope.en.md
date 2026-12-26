@@ -2,7 +2,7 @@
 slug: "09-average-value-and-slope"
 title: "Average Value and Slope: Why Area Over Width"
 summary: "The average of a continuous variable cannot be defined by adding everything and dividing by how many, but approximating with finite samples shows it equals an integral divided by the interval's length. Read another way, that quotient is the slope of the antiderivative between the endpoints — and area finally meets slope."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [average-value, integral, antiderivative, mean-value]
@@ -26,6 +26,8 @@ It also carries a conceptual snag. An average usually means "add up the numbers,
 
 Working through the snag yields two things: a formula for average value, and a second way to understand the fundamental theorem.
 
+> **Key takeaway**: A continuous average is the limit of finite sampling: it equals $\dfrac{1}{b-a}\int_a^b f(x)\,dx$, the area under the curve divided by width; in terms of an antiderivative it is $\dfrac{F(b)-F(a)}{b-a}$, the slope of the line joining the two endpoints.
+
 ## Timeline
 
 | Time | Topic |
@@ -35,7 +37,7 @@ Working through the snag yields two things: a formula for average value, and a s
 | 2:20 | Approximating with a finite sample first |
 | 3:07 | An integral adds height times $dx$, not height |
 | 4:27 | The number of samples is about $\dfrac{\pi}{dx}$ |
-| 4:59 | The average approaches $\int_0^\pi \sin x\,dx \big/ \pi$ |
+| 4:59 | The average approaches $\dfrac{1}{\pi}\int_0^\pi \sin x\,dx$ |
 | 5:42 | The antiderivative is $-\cos x$ |
 | 6:37 | The area is exactly 2, so the average is $\dfrac{2}{\pi}$ |
 | 7:30 | That quotient is a slope on the antiderivative's graph |
@@ -71,31 +73,31 @@ An integral adds **little areas**, not heights. So the "divide by how many" has 
 
 ### How many relates to spacing
 
-If the spacing is $dx$ and the interval is $\pi$ long, the number of samples is about
-
-$$
-n \approx \frac{\pi}{dx} .
-$$
-
-(Round down if it does not divide evenly; as an approximation this is plenty.)
-
-Substitute back into the sample average:
-
-$$
-\text{average} \approx \frac{\sum \sin x}{n}
-= \frac{\sum \sin x}{\frac{\pi}{dx}}
-= \frac{\sum \sin x \cdot dx}{\pi} .
-$$
-
-Look at the numerator: $\sum \sin x \cdot dx$ is exactly the shape of an integral. Let $dx \to 0$ and it becomes one. Hence
-
-$$
-\text{average} = \frac{1}{\pi}\int_0^\pi \sin x\,dx .
-$$
-
-In words: **average value is area divided by width.**
-
-The units agree, too: area is height times width, so dividing by width returns a height.
+> **Derivation**: If the spacing is $dx$ and the interval is $\pi$ long, the number of samples is about
+>
+> $$
+> n \approx \frac{\pi}{dx} .
+> $$
+>
+> (Round down if it does not divide evenly; as an approximation this is plenty.)
+>
+> Substitute back into the sample average:
+>
+> $$
+> \text{average} \approx \frac{\sum \sin x}{n}
+> = \frac{\sum \sin x}{\frac{\pi}{dx}}
+> = \frac{\sum \sin x \cdot dx}{\pi} .
+> $$
+>
+> Look at the numerator: $\sum \sin x \cdot dx$ is exactly the shape of an integral. Let $dx \to 0$ and it becomes one. Hence
+>
+> $$
+> \text{average} = \frac{1}{\pi}\int_0^\pi \sin x\,dx .
+> $$
+>
+> In words: **average value is area divided by width.**
+>
+> The units agree, too: area is height times width, so dividing by width returns a height.
 
 ## Evaluating the integral
 
@@ -189,6 +191,8 @@ Average value is the model case: averaging finitely many numbers is elementary, 
 
 This happens constantly in probability — an expected value is the integral of "value times probability density," which is precisely the continuous version of a weighted average.
 
+> **Pitfall**: Do not define the average as "infinitely many values added and divided by infinity"; rewrite the count as interval length over $dx$ so the sum becomes an integral, or the interval-width factor goes missing.
+
 ## What this lecture establishes
 
 - A continuous average cannot be defined by adding everything and dividing by the count, but it can be approached with finite samples.
@@ -204,20 +208,20 @@ This happens constantly in probability — an expected value is the integral of 
 
 **1. Why can't "add up infinitely many values of sin x and divide by infinity" serve as the definition of the average?**
 
-Answer: because neither step is defined. An infinite sum of real numbers does not converge to a finite value here (the sum diverges), and "dividing by infinity" is not a legal arithmetic operation. An average must be defined on finite samples and then extended by a limit; operating directly on infinity produces something meaningless.
+> **Reference answer**: because neither step is defined. An infinite sum of real numbers does not converge to a finite value here (the sum diverges), and "dividing by infinity" is not a legal arithmetic operation. An average must be defined on finite samples and then extended by a limit; operating directly on infinity produces something meaningless.
 
 **2. Why is rewriting "divide by the number of samples" as "divide by the interval length, then multiply by $dx$" the key step?**
 
-Answer: because it changes the numerator from "a sum of heights" to "a sum of height times spacing." The former diverges as $dx \to 0$ (the number of points and the sum both blow up), while the latter converges to an integral. In one move it does two things: the numerator takes the form of an integral, and the denominator becomes a fixed interval length, so the quotient acquires a finite limit.
+> **Reference answer**: because it changes the numerator from "a sum of heights" to "a sum of height times spacing." The former diverges as $dx \to 0$ (the number of points and the sum both blow up), while the latter converges to an integral. In one move it does two things: the numerator takes the form of an integral, and the denominator becomes a fixed interval length, so the quotient acquires a finite limit.
 
 **3. Why is $\int_0^\pi \sin x\,dx$ exactly 2?**
 
-Answer: because the antiderivative of $\sin x$ is $-\cos x$, and evaluating at the limits gives $(-\cos\pi)-(-\cos 0) = 1-(-1)=2$. Geometrically, $\sin x$ on $[0,\pi]$ is symmetric about $\dfrac{\pi}{2}$ with peak 1, average height $\dfrac{2}{\pi} \approx 0.637$, and multiplying by the width $\pi$ returns exactly 2.
+> **Reference answer**: because the antiderivative of $\sin x$ is $-\cos x$, and evaluating at the limits gives $(-\cos\pi)-(-\cos 0) = 1-(-1)=2$. Geometrically, $\sin x$ on $[0,\pi]$ is symmetric about $\dfrac{\pi}{2}$ with peak 1, average height $\dfrac{2}{\pi} \approx 0.637$, and multiplying by the width $\pi$ returns exactly 2.
 
 **4. Why is "the average of $\sin x$ equals the slope between the endpoints of $-\cos x$" true?**
 
-Answer: because $\sin x$ is the derivative of $-\cos x$, i.e. the tangent slope of $-\cos x$ at each point. The average of $\sin x$ is therefore the average of those tangent slopes. And an average slope equals total change in height over total width — the slope of the segment joining the endpoints. This is what converts "evaluate at every point, then average" into "look only at two endpoints," which is exactly the efficiency the fundamental theorem provides.
+> **Reference answer**: because $\sin x$ is the derivative of $-\cos x$, i.e. the tangent slope of $-\cos x$ at each point. The average of $\sin x$ is therefore the average of those tangent slopes. And an average slope equals total change in height over total width — the slope of the segment joining the endpoints. This is what converts "evaluate at every point, then average" into "look only at two endpoints," which is exactly the efficiency the fundamental theorem provides.
 
 **5. If $f$ is negative on part of the interval, does the average formula still hold?**
 
-Answer: yes, but the result must be read as a signed average. The integral counts the region below the axis as negative, so the negative stretch pulls the average down — consistent with intuition: if the velocity is negative for a while (the car reverses), that stretch contributes negatively to the average velocity. If "average speed" without regard to direction is wanted, integrate $\lvert f\rvert$ instead, which is a different quantity.
+> **Reference answer**: yes, but the result must be read as a signed average. The integral counts the region below the axis as negative, so the negative stretch pulls the average down — consistent with intuition: if the velocity is negative for a while (the car reverses), that stretch contributes negatively to the average velocity. If "average speed" without regard to direction is wanted, integrate $\lvert f\rvert$ instead, which is a different quantity.

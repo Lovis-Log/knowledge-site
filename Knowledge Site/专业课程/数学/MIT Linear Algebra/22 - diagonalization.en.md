@@ -2,7 +2,7 @@
 slug: "22-diagonalization"
 title: "Diagonalization and Powers of A: Splitting Evolution into Independent Directions"
 summary: "A = SΛS⁻¹ turns powers of a matrix into powers of eigenvalues; this gives stability tests, solves difference equations, and explains the growth rate of Fibonacci numbers."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -47,38 +47,32 @@ The condition is explicit: $S$ must be invertible, which means **$n$ linearly in
 | Time | Topic |
 | --- | --- |
 | 0:10 | Second lecture: diagonalization and powers |
-| 3:16 | Writing $AS=S\Lambda$ as $A=S\Lambda S^{-1}$ |
 | 6:23 | The condition: $n$ independent eigenvectors |
-| 9:28 | Eigenvalues and eigenvectors of $A^2$ |
 | 12:44 | $A^k=S\Lambda^kS^{-1}$ |
-| 15:50 | Stability: all $\lvert\lambda\rvert<1$ |
 | 19:08 | Distinct eigenvalues guarantee diagonalization |
-| 22:14 | When diagonalization fails |
 | 25:36 | Failure caused by repeated eigenvalues |
 | 28:40 | Difference equations $u_{k+1}=Au_k$ |
-| 31:41 | $u_k=S\Lambda^kS^{-1}u_0$ |
 | 34:54 | The Fibonacci recurrence |
-| 37:59 | Turning the recurrence into a 2D system |
 | 41:02 | The eigenvalues satisfy $\lambda^2=\lambda+1$ |
-| 44:16 | $\lambda_1\approx1.618$ dominates |
 | 50:25 | The general recipe for first-order systems |
 
 
 ## Why it matters: powers
 
-### From the definition
+> **Derivation**: From the definition
+>
+> If $Ax=\lambda x$, multiply by $A$ again:
+>
+> $$
+> A^2x = A(\lambda x) = \lambda Ax = \lambda^2 x
+> $$
+>
+> So $A^2$ has the squared eigenvalues and the same eigenvectors. In general,
+>
+> $$
+> A^k x = \lambda^k x
+> $$
 
-If $Ax=\lambda x$, multiply by $A$ again:
-
-$$
-A^2x = A(\lambda x) = \lambda Ax = \lambda^2 x
-$$
-
-So $A^2$ has the squared eigenvalues and the same eigenvectors. In general,
-
-$$
-A^k x = \lambda^k x
-$$
 
 ### From the decomposition
 
@@ -167,7 +161,7 @@ $$
 
 In matrix form this is $u_k = S\Lambda^k c$, identical to $A^k u_0 = S\Lambda^k S^{-1}u_0$.
 
-> **One-sentence summary:** Eigenvectors split a coupled system into $n$ independent one-dimensional problems.
+> **Key takeaway**: Eigenvectors split a coupled system into $n$ independent one-dimensional problems.
 
 ## Fibonacci: where the growth rate comes from
 
@@ -270,6 +264,8 @@ The last step uses $\lambda^2=\lambda+1$.
 
 ## Common misconceptions
 
+> **Pitfall**: Thinking distinct eigenvalues are necessary for diagonalization — they are only sufficient: for repeated eigenvalues check geometric versus algebraic multiplicity, and use $|\lambda|$ in stability tests.
+
 1. **Thinking distinct eigenvalues are necessary.** They are sufficient, not necessary.
 2. **Checking only algebraic multiplicity.** Repeats are fine if the eigenspace is large enough.
 3. **Dropping the absolute value in the stability test.** Negative eigenvalues alternate in sign, but still need $|\lambda|<1$.
@@ -280,35 +276,35 @@ The last step uses $\lambda^2=\lambda+1$.
 
 **1. Derive $A=S\Lambda S^{-1}$ from $AS=S\Lambda$ and identify where invertibility of $S$ is used.**
 
-Reference answer: Start from $AS=S\Lambda$ and multiply on the **right** by $S^{-1}$:
-$$
-(AS)S^{-1}=(S\Lambda)S^{-1}\quad\Longrightarrow\quad A=S\Lambda S^{-1}.
-$$
-This uses the existence of $S^{-1}$, i.e. the $n$ eigenvectors (columns of $S$) are linearly independent. With too few eigenvectors, $S$ is singular and one can only write $AS=S\Lambda$, not a diagonalization of $A$. Mind the order: it is $S\Lambda S^{-1}$, not $S^{-1}\Lambda S$.
+> **Reference answer**: Start from $AS=S\Lambda$ and multiply on the **right** by $S^{-1}$:
+> $$
+> (AS)S^{-1}=(S\Lambda)S^{-1}\quad\Longrightarrow\quad A=S\Lambda S^{-1}.
+> $$
+> This uses the existence of $S^{-1}$, i.e. the $n$ eigenvectors (columns of $S$) are linearly independent. With too few eigenvectors, $S$ is singular and one can only write $AS=S\Lambda$, not a diagonalization of $A$. Mind the order: it is $S\Lambda S^{-1}$, not $S^{-1}\Lambda S$.
 
 **2. If the eigenvalues are $2$ and $0.5$, does $A^k$ tend to zero?**
 
-Reference answer: No. The stability criterion requires $|\lambda_i|<1$ for every eigenvalue. Here $|2|>1$, so the component along that eigenvector grows like $2^k$ and $A^k$ diverges in that direction. The decay of $0.5^k$ in the other direction cannot save it. Only when all eigenvalues have modulus below 1 does $A^k\to0$.
+> **Reference answer**: No. The stability criterion requires $|\lambda_i|<1$ for every eigenvalue. Here $|2|>1$, so the component along that eigenvector grows like $2^k$ and $A^k$ diverges in that direction. The decay of $0.5^k$ in the other direction cannot save it. Only when all eigenvalues have modulus below 1 does $A^k\to0$.
 
 **3. Construct one matrix with a repeated eigenvalue that diagonalizes and one that does not.**
 
-Reference answer: Diagonalizable: $A=\begin{bmatrix}2&0\\0&2\end{bmatrix}=2I$. The eigenvalue $2$ has algebraic multiplicity 2, but every nonzero vector is an eigenvector, so the geometric multiplicity is also 2 and $S=I$ works. Not diagonalizable: $B=\begin{bmatrix}2&1\\0&2\end{bmatrix}$. The eigenvalue $2$ is still double, but
-$$
-B-2I=\begin{bmatrix}0&1\\0&0\end{bmatrix}
-$$
-has nullspace $\operatorname{span}\{(1,0)\}$ of dimension 1, so the geometric multiplicity 1 is below the algebraic multiplicity 2 and no two independent eigenvectors exist.
+> **Reference answer**: Diagonalizable: $A=\begin{bmatrix}2&0\\0&2\end{bmatrix}=2I$. The eigenvalue $2$ has algebraic multiplicity 2, but every nonzero vector is an eigenvector, so the geometric multiplicity is also 2 and $S=I$ works. Not diagonalizable: $B=\begin{bmatrix}2&1\\0&2\end{bmatrix}$. The eigenvalue $2$ is still double, but
+> $$
+> B-2I=\begin{bmatrix}0&1\\0&0\end{bmatrix}
+> $$
+> has nullspace $\operatorname{span}\{(1,0)\}$ of dimension 1, so the geometric multiplicity 1 is below the algebraic multiplicity 2 and no two independent eigenvectors exist.
 
 **4. Why does the second Fibonacci eigenvalue ultimately stop mattering?**
 
-Reference answer: $\lambda_1=\frac{1+\sqrt5}{2}\approx1.618$ and $\lambda_2=\frac{1-\sqrt5}{2}\approx-0.618$. Since $|\lambda_2|<1$, $\lambda_2^k\to0$; the negative sign makes the term alternate, but its magnitude decays exponentially. Dividing $u_k=c_1\lambda_1^k x_1+c_2\lambda_2^k x_2$ by $\lambda_1^k$ leaves $c_2(\dfrac{\lambda_2}{\lambda_1})^k x_2$, and $|\dfrac{\lambda_2}{\lambda_1}|<1$, so the relative contribution vanishes and growth is governed by $\lambda_1^k$.
+> **Reference answer**: $\lambda_1=\dfrac{1+\sqrt5}{2}\approx1.618$ and $\lambda_2=\dfrac{1-\sqrt5}{2}\approx-0.618$. Since $|\lambda_2|<1$, $\lambda_2^k\to0$; the negative sign makes the term alternate, but its magnitude decays exponentially. Dividing $u_k=c_1\lambda_1^k x_1+c_2\lambda_2^k x_2$ by $\lambda_1^k$ leaves $c_2(\dfrac{\lambda_2}{\lambda_1})^k x_2$, and $|\dfrac{\lambda_2}{\lambda_1}|<1$, so the relative contribution vanishes and growth is governed by $\lambda_1^k$.
 
 **5. A $3\times3$ matrix has eigenvalues $1,1,1$. Can you conclude it is diagonalizable?**
 
-Reference answer: No. The algebraic multiplicity is 3, but diagonalizability requires the geometric multiplicity to be 3 as well, i.e. $\dim N(A-I)=3$ (equivalently $A=I$). For instance $A=I$ diagonalizes; but
-$$
-A=\begin{bmatrix}1&1&0\\0&1&0\\0&0&1\end{bmatrix}
-$$
-has $A-I$ of rank 1, so $\dim N(A-I)=2<3$ and it is not diagonalizable. One must compare the two multiplicities for each eigenvalue before concluding.
+> **Reference answer**: No. The algebraic multiplicity is 3, but diagonalizability requires the geometric multiplicity to be 3 as well, i.e. $\dim N(A-I)=3$ (equivalently $A=I$). For instance $A=I$ diagonalizes; but
+> $$
+> A=\begin{bmatrix}1&1&0\\0&1&0\\0&0&1\end{bmatrix}
+> $$
+> has $A-I$ of rank 1, so $\dim N(A-I)=2<3$ and it is not diagonalizable. One must compare the two multiplicities for each eigenvalue before concluding.
 
 ## How this connects
 

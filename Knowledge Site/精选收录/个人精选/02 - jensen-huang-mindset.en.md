@@ -2,7 +2,7 @@
 slug: 02-jensen-huang-mindset
 title: "Jensen Huang: The Mindset That Built NVIDIA"
 summary: A conversation about starting with the wrong technology, keeping an organisation first-principles, and why systems thinking now matters more than writing code.
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: podcast-interview
 tags:
   - entrepreneurship
@@ -29,25 +29,15 @@ The most counterintuitive part is the opening admission: NVIDIA did not succeed 
 | Time | Topic |
 | --- | --- |
 | 1:18 | The founding technology was "exactly wrong": accelerators to redo 3D graphics |
-| 2:25 | Discovering the error in 1995, with 35–40 competitors already building PC 3D graphics |
 | 3:31 | Buying three OpenGL textbooks at Fry's and handing them to the engineers |
-| 4:10 | The lesson: technology keeps changing, so confronting reality and learning matters more |
 | 5:29 | The real big idea: use accelerators for problems the CPU cannot solve |
-| 7:35 | Sega contracted the successor to Saturn, later Dreamcast |
 | 9:01 | Admitting the work was impossible, and still receiving $5 million |
-| 9:37 | The 1999 IPO valued the company at $300 million |
 | 10:33 | Seeing AlexNet as a universal function approximator |
-| 12:44 | Rethinking the whole stack: processor, middleware, algorithms, applications |
 | 13:30 | A first-principles organisation: start from curiosity, the CEO serves the company |
-| 17:01 | The F1 metaphor: build the car you can drive |
 | 20:50 | Systems thinking as the new coding: inputs, outputs, constraints, bottlenecks |
 | 23:26 | What agents lack is fine-grained controllability |
-| 25:43 | How NVIDIA uses agents internally: let a thousand tools bloom |
 | 30:51 | AI eliminates tasks, not jobs: engineers and radiologists |
-| 34:21 | Physical AI: from generated video to robotic articulation |
-| 37:24 | Physical AI lands first in self-driving, roughly a $10 billion business |
 | 41:01 | What young people should learn: hard science and systems thinking |
-| 44:09 | Fear at founding, resilience, and "how hard can it be" |
 
 ## Starting out: wrong technology, then learning it
 
@@ -60,6 +50,8 @@ His message inside the company was that without confronting the fact that the te
 The scene he describes next is the most vivid in the interview: he went to Fry's with a couple of hundred dollars in his pocket, bought three textbooks on OpenGL and pipeline design, and brought them back for the engineers. NVIDIA went on to reinvent computer graphics and to produce most of the major breakthroughs in the field over the following 25 years.
 
 His conclusion: **technology keeps changing, so the technology choice is not fatal; the ability to confront reality and learn the next thing is the dividing line.**
+
+> **Core insight**: NVIDIA did not succeed by picking the right answer at the start. Technology expires; the ability to confront reality and learn the next technology does not. Admitting the error and learning it was worth more than choosing well once.
 
 The big idea that was right: use accelerators to solve problems the CPU cannot — molecular dynamics, image processing, inverse physics, and eventually deep learning. That reframed the company from "build a great chip" to "accelerate an algorithm domain".
 
@@ -106,6 +98,8 @@ The reasoning is direct. Low-level work is being taken over by agents. In chip d
 
 That knowledge, he argues, will never become useless, and will only become more useful.
 
+> **Core insight**: Once agents take over low-level coding, the skill to practise is systems thinking — defining the problem, setting constraints, locating inputs and outputs, and judging whether the bottleneck is the processor, memory or network.
+
 ## Agents: capability is there, control is not
 
 His view of agents has a concrete edge: recursive self-improvement is already happening. Every time you use one, it updates its long-term memory, rewrites Markdown files, compacts memory or turns it into knowledge graphs.
@@ -113,6 +107,8 @@ His view of agents has a concrete edge: recursive self-improvement is already ha
 The bottleneck is not capability but **fine-grained controllability**. His example: change one word in a plan file and it should produce a precise local difference — one pixel, one triangle, one component in a CAD file, one layer, one via, one connection — with everything else regenerated around it.
 
 He does not require the agent to be perfect: 80% and a human finishing the rest is acceptable; 99% and a human finishing the last bit is fine too. Controllability matters more than accuracy.
+
+> **Key takeaway**: The bottleneck for agents is not capability but fine-grained controllability. The ideal is a one-word change in a plan file producing only that precise local difference while everything else regenerates; 80% accuracy plus a human finishing the rest is acceptable, and controllability matters more than accuracy.
 
 On open source, he calls OpenClaw a Linux moment: the operating system that will hold a large language model, which everybody should be able to build for themselves. NVIDIA's response was to offer its engineers to those projects.
 
@@ -149,23 +145,30 @@ On sequencing, they judged that the first application with a large enough market
 
 ## Comprehension check
 
-1. **NVIDIA started with technology that was "exactly wrong". Why did the company survive?**
-   Answer: They admitted the technology did not work and immediately went to learn the right approach, buying OpenGL textbooks for the engineers. Huang's conclusion is that the technology choice is not fatal; confronting reality and continuing to learn is what matters.
+**1. NVIDIA started with technology that was "exactly wrong". Why did the company survive?**
 
-2. **Why did the $5 million from Sega matter?**
-   Answer: The company had found its algorithm unworkable and could not fulfil the contract. Huang told Sega so, advised them to choose another partner, and said he still needed the money. Sega paid based on trust in the people, which kept NVIDIA alive until it found the right direction.
+> **Reference answer**: They admitted the technology did not work and immediately went to learn the right approach, buying OpenGL textbooks for the engineers. Huang's conclusion is that the technology choice is not fatal; confronting reality and continuing to learn is what matters.
 
-3. **What did he see when he saw AlexNet?**
-   Answer: Not a single model but a universal function approximator — give it the answer and it learns the function, and most interesting problems are imprecise anyway. From that he reasoned about rebuilding the entire stack.
+**2. Why did the $5 million from Sega matter?**
 
-4. **What does the "build a car you can drive" metaphor mean?**
-   Answer: Founders should shape the organisation around their own temperament and working style rather than adopt a generic management template, because they are the ones racing the car; the next CEO will reshape it for themselves.
+> **Reference answer**: The company had found its algorithm unworkable and could not fulfil the contract. Huang told Sega so, advised them to choose another partner, and said he still needed the money. Sega paid based on trust in the people, which kept NVIDIA alive until it found the right direction.
 
-5. **Why does he consider systems thinking more important than coding?**
-   Answer: Low-level work is being taken over by agents — chip synthesis and most coding are automated. What remains is defining the problem, constraints, inputs and outputs, and locating bottlenecks, and that judgement is not automated away.
+**3. What did he see when he saw AlexNet?**
 
-6. **What do agents most lack today?**
-   Answer: Fine-grained controllability. The ideal is changing one word in a plan file and getting a precise local difference with everything else regenerated; 80% accuracy is acceptable because controllability matters more than accuracy.
+> **Reference answer**: Not a single model but a universal function approximator — give it the answer and it learns the function, and most interesting problems are imprecise anyway. From that he reasoned about rebuilding the entire stack.
 
-7. **How does he argue that AI eliminates tasks rather than jobs?**
-   Answer: Programming has been automated yet software engineering jobs grow about 10%; radiology reading is automated yet radiology jobs grow about 20%; paralegal roles are growing too. A job's purpose contains many tasks, and freed capacity goes to demand that was already backlogged.
+**4. What does the "build a car you can drive" metaphor mean?**
+
+> **Reference answer**: Founders should shape the organisation around their own temperament and working style rather than adopt a generic management template, because they are the ones racing the car; the next CEO will reshape it for themselves.
+
+**5. Why does he consider systems thinking more important than coding?**
+
+> **Reference answer**: Low-level work is being taken over by agents — chip synthesis and most coding are automated. What remains is defining the problem, constraints, inputs and outputs, and locating bottlenecks, and that judgement is not automated away.
+
+**6. What do agents most lack today?**
+
+> **Reference answer**: Fine-grained controllability. The ideal is changing one word in a plan file and getting a precise local difference with everything else regenerated; 80% accuracy is acceptable because controllability matters more than accuracy.
+
+**7. How does he argue that AI eliminates tasks rather than jobs?**
+
+> **Reference answer**: Programming has been automated yet software engineering jobs grow about 10%; radiology reading is automated yet radiology jobs grow about 20%; paralegal roles are growing too. A job's purpose contains many tasks, and freed capacity goes to demand that was already backlogged.

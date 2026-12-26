@@ -2,7 +2,7 @@
 slug: "03-loops"
 title: "Loops: Turning Repetition into Structure"
 summary: "CS50P week 2: replace repeated code with while and for loops, learn counting, infinite loops and input validation, traverse lists and dictionaries, build rows and squares with nested loops, and abstract the problem into functions."
-updatedAt: "2026-11-01"
+updatedAt: "2026-12-26"
 content_type: video-course
 categories: [computer-science]
 tags:
@@ -32,30 +32,15 @@ The chapter follows that thread: a `while` loop with a hand-managed counter, inc
 | Time | Topic |
 | --- | --- |
 | 2:46:38 | The week's theme: why loops exist |
-| 2:47:00 | `cat.py`: the trouble with three `print` lines |
 | 2:49:56 | The `while` loop and a counter |
 | 2:52:06 | Infinite loops: why they are dangerous and how Ctrl-C saves you |
-| 2:54:11 | Counting down so the program actually stops |
-| 2:56:26 | Counting up from 1 to 3 |
-| 2:58:15 | The convention of counting from 0, and `i += 1` |
 | 3:02:43 | `for` loops over the list `[0, 1, 2]` |
 | 3:07:16 | `range(3)`: stop hand-listing values for extreme cases |
-| 3:09:04 | Using `_` for a loop variable you do not care about |
-| 3:09:35 | String multiplication: `"meow\n" * 3` |
-| 3:13:11 | Letting the user choose how many meows |
 | 3:14:44 | `while True` with `continue` / `break` for validation |
-| 3:18:05 | Packaging `meow` and `get_number` as functions |
 | 3:21:06 | Lists: `students = ["Hermione", "Harry", "Ron"]` |
-| 3:23:04 | Zero-based indexing; `students[0]` |
-| 3:24:03 | `for student in students` to traverse a list |
-| 3:27:26 | `len()` and `range(len(students))` |
 | 3:32:00 | Dictionaries: key-value pairs and curly braces |
-| 3:38:15 | Iterating a dictionary yields its keys |
-| 3:43:18 | A list of dictionaries: several attributes per student |
-| 3:46:00 | `None`: the absence of a value |
 | 3:51:28 | Mario: a column, a row, a square |
 | 4:01:55 | Nested loops and `print()` for a newline |
-| 4:05:03 | Simplifying the inner loop with string multiplication |
 
 ## The problem: repeated code
 
@@ -72,6 +57,8 @@ Three identical lines. The problem is not "three lines" but what comes next:
 - How do you let the user decide the count? You cannot.
 
 Loops turn repetition from **how many lines you write** into **a parameter**.
+
+> **Design principle**: Repeated code should become a loop; a loop turns the repetition count into a parameter.
 
 ## while: managing the counter yourself
 
@@ -128,6 +115,10 @@ while i < 3:
 Note `< 3` rather than `<= 3`: starting at 0 and stopping before 3 gives exactly three iterations.
 
 `i += 1` abbreviates `i = i + 1`. Python has no `i++` — that is C, C++ and Java syntax.
+
+> **Pitfall**: `while` requires you to initialise, test and update the counter; forget the update and you get an infinite loop, which `Ctrl-C` interrupts.
+
+> **Pitfall**: `i += 1` abbreviates incrementing; Python has no `i++`.
 
 ## for: letting Python count
 
@@ -211,18 +202,15 @@ def main():
     number = get_number()
     meow(number)
 
-
 def get_number():
     while True:
         n = int(input("What's n? "))
         if n > 0:
             return n
 
-
 def meow(n):
     for _ in range(n):
         print("meow")
-
 
 main()
 ```
@@ -323,11 +311,9 @@ for student in students:
 def main():
     print_column(3)
 
-
 def print_column(height):
     for _ in range(height):
         print("#")
-
 
 main()
 ```
@@ -387,7 +373,6 @@ def print_square(size):
     for _ in range(size):
         print_row(size)
 
-
 def print_row(width):
     print("#" * width)
 ```
@@ -396,9 +381,6 @@ def print_row(width):
 
 ## Chapter summary
 
-- Repeated code should become a loop; a loop turns the repetition count into a parameter.
-- `while` requires you to initialise, test and update the counter; forget the update and you get an infinite loop, which `Ctrl-C` interrupts.
-- `i += 1` abbreviates incrementing; Python has no `i++`.
 - `for ... in range(n)` yields 0 through n-1; name an unused loop variable `_`.
 - Strings can be repeated with `*`, and `\n` plus `end=""` controls layout.
 - `while True` with `break` is the standard validation pattern; `continue` skips one iteration.
@@ -418,72 +400,72 @@ while i != 0:
     print("meow")
 ```
 
-Reference answer: it prints `meow` forever. Nothing in the loop body changes `i`, so `i != 0` remains true. The fix is to decrement inside the loop:
-
-```python
-i = 3
-while i != 0:
-    print("meow")
-    i -= 1
-```
-
-In a terminal, `Ctrl-C` interrupts a loop that has already run away.
+> **Reference answer**: it prints `meow` forever. Nothing in the loop body changes `i`, so `i != 0` remains true. The fix is to decrement inside the loop:
+>
+> ```python
+> i = 3
+> while i != 0:
+>     print("meow")
+>     i -= 1
+> ```
+>
+> In a terminal, `Ctrl-C` interrupts a loop that has already run away.
 
 **2. What values does `range(3)` produce? How many iterations does `for i in range(3)` run? How would you loop through 3 inclusive?**
 
-Reference answer: `range(3)` produces `0, 1, 2`, so the loop runs 3 times. It starts at 0 and stops before the argument. To include 3, use `range(4)`, which produces `0, 1, 2, 3`.
+> **Reference answer**: `range(3)` produces `0, 1, 2`, so the loop runs 3 times. It starts at 0 and stops before the argument. To include 3, use `range(4)`, which produces `0, 1, 2, 3`.
 
 **3. Why use `while True` with `break` for input validation instead of a single `if`?**
 
-Reference answer: a single `if` checks once. If the user keeps entering bad values, the program either accepts a wrong value or exits, and cannot keep asking. `while True` keeps asking until the condition is met:
-
-```python
-while True:
-    n = int(input("What's n? "))
-    if n > 0:
-        break
-```
-
-`while True` is an intentional infinite loop, and `break` is its only exit, so the exit condition deserves careful thought.
+> **Reference answer**: a single `if` checks once. If the user keeps entering bad values, the program either accepts a wrong value or exits, and cannot keep asking. `while True` keeps asking until the condition is met:
+>
+> ```python
+> while True:
+>     n = int(input("What's n? "))
+>     if n > 0:
+>         break
+> ```
+>
+> `while True` is an intentional infinite loop, and `break` is its only exit, so the exit condition deserves careful thought.
 
 **4. List indices start at 0. Write a loop that prints students numbered from 1, like "1. Hermione".**
 
-Reference answer:
-
-```python
-students = ["Hermione", "Harry", "Ron"]
-
-for i in range(len(students)):
-    print(f"{i + 1}. {students[i]}")
-```
-
-Output:
-
-```text
-1. Hermione
-2. Harry
-3. Ron
-```
-
-`len(students)` gives 3, `range(3)` gives 0, 1, 2, and `i + 1` converts the internal index into a human numbering.
+> **Reference answer**
+>
+> ```python
+> students = ["Hermione", "Harry", "Ron"]
+>
+> for i in range(len(students)):
+>     print(f"{i + 1}. {students[i]}")
+> ```
+>
+> Output:
+>
+> ```text
+> 1. Hermione
+> 2. Harry
+> 3. Ron
+> ```
+>
+> `len(students)` gives 3, `range(3)` gives 0, 1, 2, and `i + 1` converts the internal index into a human numbering.
 
 **5. When `for student in students` iterates over a dictionary, what does `student` hold? How do you print both key and value?**
 
-Reference answer: it holds the **key**. Index the dictionary by that key to print both:
-
-```python
-students = {"Hermione": "Gryffindor", "Draco": "Slytherin"}
-
-for student in students:
-    print(student, students[student], sep=", ")
-```
-
-Output:
-
-```text
-Hermione, Gryffindor
-Draco, Slytherin
-```
+> **Reference answer**: it holds the **key**. Index the dictionary by that key to print both:
+>
+> ```python
+> students = {"Hermione": "Gryffindor", "Draco": "Slytherin"}
+>
+> for student in students:
+>     print(student, students[student], sep=", ")
+> ```
+>
+> Output:
+>
+> ```text
+> Hermione, Gryffindor
+> Draco, Slytherin
+> ```
 
 **6. Explain each layer of the following code. What happens if the inner `end=""` is removed?**
 
@@ -495,13 +477,13 @@ def print_square(size):
         print()
 ```
 
-Reference answer: the outer loop `i` runs `size` times and controls rows; the inner loop `j` also runs `size` times and controls bricks per row; `print("#", end="")` prints one brick without a newline; after the inner loop, the bare `print()` emits a newline and moves to the next row.
-
-Without `end=""`, every `#` would end with a newline, producing a single vertical column instead of a `size × size` square.
+> **Reference answer**: the outer loop `i` runs `size` times and controls rows; the inner loop `j` also runs `size` times and controls bricks per row; `print("#", end="")` prints one brick without a newline; after the inner loop, the bare `print()` emits a newline and moves to the next row.
+>
+> Without `end=""`, every `#` would end with a newline, producing a single vertical column instead of a `size × size` square.
 
 **7. Why is it better for `print_square` to call `print_row` rather than doing the string multiplication itself?**
 
-Reference answer: `print_square` only cares about printing `size` rows, not how one row is printed. Delegating the latter to `print_row` separates two responsibilities: if the row style changes later (say `?` instead of `#`), only `print_row` changes and `print_square` stays untouched. That is the benefit of abstraction — callers depend on names and parameters, not on implementation details.
+> **Reference answer**: `print_square` only cares about printing `size` rows, not how one row is printed. Delegating the latter to `print_row` separates two responsibilities: if the row style changes later (say `?` instead of `#`), only `print_row` changes and `print_square` stays untouched. That is the benefit of abstraction — callers depend on names and parameters, not on implementation details.
 
 ## Relation to neighbouring chapters
 

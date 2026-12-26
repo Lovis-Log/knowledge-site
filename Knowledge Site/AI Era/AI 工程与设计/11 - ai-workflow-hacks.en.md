@@ -2,7 +2,7 @@
 slug: 03-ai-workflow-hacks
 title: "Using AI as a Workflow: Eleven Common Questions"
 summary: From supplying context and escaping generic answers to goals, calendars, email and automation — a set of practices you can actually run.
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: technical-tutorial
 tags:
   - ai-workflow
@@ -21,31 +21,22 @@ sources:
 
 Dan Martell builds AI products every day, and here he answers the questions he is asked most. The opening image sets up the problem: **using AI as a fancy search engine is like hiring a private chef and only ever ordering a peanut butter sandwich.**
 
-His answers are less about which tool to pick and more about processes you can copy: supply enough context, use a structured prompt to get specific output, then turn the repetitive parts into skills or automations. Tool lists change; the process does not.
+> **Key takeaway**: His answers are less about which tool to pick and more about processes you can copy — supply enough context, use a structured prompt to get specific output, then turn the repetitive parts into skills or automations. Tool lists change; the process does not.
 
 ## Timeline
 
 | Time | Topic |
 | --- | --- |
 | 0:00 | Most people use AI like a search engine |
-| 0:40 | Dictating instead of typing, and asking the AI to ask you for context |
-| 1:49 | Why answers are generic: the model averages everything |
 | 2:24 | The MAPS framework: mission, ask, parameters, shape |
-| 3:29 | Parameters can be two or three books' worth of material |
 | 4:20 | The problem of re-introducing yourself in every new chat |
 | 6:35 | Learning faster: find recent resources, then build a plan |
-| 7:08 | Have it teach you directly, skipping irrelevant chapters |
 | 8:47 | Five-year goals: make them SMART, then generate a vision image |
 | 10:45 | Systems instead of willpower |
-| 11:16 | A daily dashboard with red, yellow and green signals |
 | 12:50 | Auditing the calendar against goals with a ruthless mentor |
 | 15:03 | Emails that sound like you: build a tone document first |
 | 16:10 | Repetitive work: the second time is the cue to automate |
-| 17:35 | Scattered notes: pick one home database |
-| 19:27 | Financial questions once the accounts are connected |
-| 21:24 | Making saved tutorials actually land |
 | 22:49 | Three layers of a personal AI assistant |
-| 25:02 | Code errors: make the error visible, then hand it over |
 
 ## 1. Give enough context: talking beats typing
 
@@ -61,10 +52,12 @@ AI is trained on everything humanity has produced, so by default it condenses an
 
 His framework is MAPS:
 
-- **M — Mission:** the goal behind the task. Not "write copy" but "help me get more customers".
-- **A — Ask:** specifically what to produce, such as a call list of leads or a landing page to capture emails. Most people supply only this layer, which is why answers stay vague.
-- **P — Parameters:** everything about your situation — past client information, scripts that already worked, product documents. He notes you can hand over two or three full books of material, while most people give a paragraph or two.
-- **S — Shape:** the form of the output — spreadsheet, bulleted list, or a short answer.
+> **Design pattern: The MAPS prompting framework**
+>
+> - **M — Mission:** the goal behind the task. Not "write copy" but "help me get more customers".
+> - **A — Ask:** specifically what to produce, such as a call list of leads or a landing page to capture emails. Most people supply only this layer, which is why answers stay vague.
+> - **P — Parameters:** everything about your situation — past client information, scripts that already worked, product documents. He notes you can hand over two or three full books of material, while most people give a paragraph or two.
+> - **S — Shape:** the form of the output — spreadsheet, bulleted list, or a short answer.
 
 When documents are scarce, dictate instead: talk through everything you know. He also suggests a service that answers with several models side by side, effectively convening a small review panel.
 
@@ -110,6 +103,8 @@ His rule is borrowed from programming: **DRY — don't repeat yourself**. The se
 
 The process: record your screen while narrating what you are doing and why; hand the recording to the AI to convert into a reusable skill; then schedule that skill to run.
 
+> **Design principle**: DRY (don't repeat yourself) is the automation trigger — the second time a task comes up, stop and automate it. The difference lies in how a tool takes over: screen-grabbing tools make you sit and watch, while tools that capture the process, run it in the background and save it as a skill are the ones you can truly set and forget.
+
 The difference between tools lies in how they take over. Some seize the whole screen and make you sit and watch; others capture the process, run it in the background and save it as a skill, so you can set it and forget it.
 
 ## 8. Information and finances
@@ -122,33 +117,45 @@ The difference between tools lies in how they take over. Some seize the whole sc
 
 ## 9. Assistants and debugging
 
-**Building an AI assistant.** Three layers: connect the APIs of all your systems; run an agent layer that keeps them working together — watching the calendar, the inbox, Slack; then give the assistant an identity, with behaviour rules and security boundaries. He separates two forms: single-player mode for yourself, and multiplayer mode for a team, where company data is integrated, correlated and cleaned into a single source of truth that dashboards and task execution sit on.
+**Building an AI assistant.** Three layers: connect the APIs of all your systems; run an agent layer that keeps them working together — watching the calendar, the inbox, Slack; then give the assistant an identity, with behaviour rules and security boundaries. He separates two forms:
+
+> **Architecture comparison: Single-player versus multiplayer AI assistant**
+>
+> | Form | For | How it is built | Core work |
+> | --- | --- | --- | --- |
+> | Single-player | Yourself | Connect every system API → an agent layer running continuously (calendar, email, Slack) → an identity with behaviour rules and security boundaries | Personal leverage |
+> | Multiplayer | A team | Integrate, correlate and clean company data into a single source of truth, then build dashboards and task execution on top | Data governance and one shared definition |
 
 **Code errors.** The core rule is that the AI has to see the problem to solve it. If the error is not visible, have the program generate an error window you can screenshot during development; if the fix still fails, give the screenshot to a different model and let the two check each other.
 
-## A note on the tool recommendations
-
-Several tools recommended in the video — Apex, Precision and HelloFrank — are Martell's own companies, which he discloses, and *Buyback Your Time* is his book. Read those recommendations as a sample of what he actually runs rather than a neutral review; the methods stand apart from the specific tools.
+> **Pitfall: A note on the tool recommendations**: Several tools recommended in the video — Apex, Precision and HelloFrank — are Martell's own companies, which he discloses, and *Buyback Your Time* is his book. Read those recommendations as a sample of what he actually runs rather than a neutral review; the methods stand apart from the specific tools.
 
 ## Comprehension check
 
-1. **Why is AI's default answer usually generic?**
-   Answer: It is trained on the full human corpus and condenses the best answer into an average, without the specifics of your situation — so the prompt has to supply mission, parameters and output shape.
+**1. Why is AI's default answer usually generic?**
 
-2. **What does each letter of MAPS require?**
-   Answer: Mission is the goal behind the task; Ask is the concrete deliverable; Parameters is material about your situation, up to several books' worth; Shape is the form of the output.
+> **Reference answer**: It is trained on the full human corpus and condenses the best answer into an average, without the specifics of your situation — so the prompt has to supply mission, parameters and output shape.
 
-3. **How do you stop re-introducing yourself in every new chat?**
-   Answer: Connect email, cloud drive and notes, have the AI generate a detailed master prompt about you, correct it, save it into settings, and paste it into your other AI tools.
+**2. What does each letter of MAPS require?**
 
-4. **What do red, yellow and green mean on the daily dashboard?**
-   Answer: Red means below 10% of the required activity; yellow means within 10% of it; green means on track.
+> **Reference answer**: Mission is the goal behind the task; Ask is the concrete deliverable; Parameters is material about your situation, up to several books' worth; Shape is the form of the output.
 
-5. **How does the DRY rule apply to AI workflows?**
-   Answer: The second time a task comes up, stop doing it manually — record and narrate it, have the AI convert the recording into a skill, then schedule that skill.
+**3. How do you stop re-introducing yourself in every new chat?**
 
-6. **Why is financial data hard to use with AI?**
-   Answer: Most accounting tools lack usable AI interfaces and operators often will not organise the data, so input quality is poor. The fix is to connect bank and payment systems first, then ask questions and visualise.
+> **Reference answer**: Connect email, cloud drive and notes, have the AI generate a detailed master prompt about you, correct it, save it into settings, and paste it into your other AI tools.
 
-7. **What is the first step when code throws an error?**
-   Answer: Make the error visible — add a development-time error window you can screenshot, or capture the error message and hand it to the AI; if that fails, give the screenshot to a second model.
+**4. What do red, yellow and green mean on the daily dashboard?**
+
+> **Reference answer**: Red means below 10% of the required activity; yellow means within 10% of it; green means on track.
+
+**5. How does the DRY rule apply to AI workflows?**
+
+> **Reference answer**: The second time a task comes up, stop doing it manually — record and narrate it, have the AI convert the recording into a skill, then schedule that skill.
+
+**6. Why is financial data hard to use with AI?**
+
+> **Reference answer**: Most accounting tools lack usable AI interfaces and operators often will not organise the data, so input quality is poor. The fix is to connect bank and payment systems first, then ask questions and visualise.
+
+**7. What is the first step when code throws an error?**
+
+> **Reference answer**: Make the error visible — add a development-time error window you can screenshot, or capture the error message and hand it to the AI; if that fails, give the screenshot to a second model.

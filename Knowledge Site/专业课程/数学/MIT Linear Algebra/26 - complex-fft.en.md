@@ -2,7 +2,7 @@
 slug: "26-complex-fft"
 title: "Complex Matrices and the Fast Fourier Transform: From Hermitian to FFT"
 summary: "Complex inner products require conjugation; symmetry becomes Hermitian and orthogonality becomes unitary. The Fourier matrix has orthogonal columns and factors recursively, reducing n² multiplications to (n/2)log₂n."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -28,20 +28,13 @@ There is one governing rule: **conjugate whenever you transpose**.
 | Time | Topic |
 | --- | --- |
 | 0:08 | Complex numbers enter: the Fourier matrix and the FFT |
-| 1:20 | The FFT cuts $n^2$ operations down to $n\log n$ |
 | 4:01 | Complex vector space $\mathbb{C}^n$ |
-| 5:16 | Length in the complex case needs conjugation |
 | 8:40 | The complex inner product $\bar x^{\mathsf T}y$ |
-| 11:27 | Conjugate transpose and Hermitian matrices |
 | 13:56 | Unitary matrices: $U^{\mathsf H}U=I$ |
-| 17:11 | The Fourier matrix $F_n$ with entries $w^{jk}$ |
 | 21:28 | Powers of $w$ are the $n$-th roots of unity |
 | 24:53 | The concrete $F_4$ and orthogonality of its columns |
-| 28:55 | Inner products of distinct columns vanish |
 | 31:56 | The inverse: $F^{-1}$ conjugates the entries |
-| 33:09 | Divide and conquer: separating even and odd columns |
 | 36:42 | The diagonal correction matrix $D$ |
-| 41:28 | Recursion and the $n\log n$ operation count |
 | 44:33 | Comparing $64^2$ with $6\times 64$ |
 
 ## Length and inner product of complex vectors
@@ -157,51 +150,52 @@ $$
 
 and then $i^2=-1$, $i^3=-i$, $i^4=1$ simplify the entries.
 
-### Why the columns are orthogonal
+> **Derivation**: Why the columns are orthogonal
+>
+> Take columns 2 and 4 (indices 1 and 3):
+>
+> $$
+> \begin{bmatrix}1\\i\\-1\\-i\end{bmatrix}
+> \quad\text{and}\quad
+> \begin{bmatrix}1\\-i\\-1\\i\end{bmatrix}
+> $$
+>
+> A plain dot product without conjugation gives
+>
+> $$
+> 1\cdot1+i\cdot(-i)+(-1)(-1)+(-i)\cdot i
+> =1+1+1+1=4
+> $$
+>
+> which looks nonzero. But the complex inner product conjugates the first vector:
+>
+> $$
+> \bar q_2^Tq_4
+> =
+> 1\cdot1+(-i)(-i)+(-1)(-1)+i\cdot i
+> =1-1+1-1=0
+> $$
+>
+> So they are orthogonal after all. **Forgetting the conjugate is the classic error here.**
+>
+> Each column has squared length $n$. Dividing $F_n$ by $\sqrt n$ produces a unitary matrix:
+>
+> $$
+> \frac{1}{\sqrt n}F_n \text{ is unitary}
+> $$
+>
+> and therefore
+>
+> $$
+> F_n^{-1}=\frac1nF_n^H
+> $$
 
-Take columns 2 and 4 (indices 1 and 3):
-
-$$
-\begin{bmatrix}1\\i\\-1\\-i\end{bmatrix}
-\quad\text{and}\quad
-\begin{bmatrix}1\\-i\\-1\\i\end{bmatrix}
-$$
-
-A plain dot product without conjugation gives
-
-$$
-1\cdot1+i\cdot(-i)+(-1)(-1)+(-i)\cdot i
-=1+1+1+1=4
-$$
-
-which looks nonzero. But the complex inner product conjugates the first vector:
-
-$$
-\bar q_2^Tq_4
-=
-1\cdot1+(-i)(-i)+(-1)(-1)+i\cdot i
-=1-1+1-1=0
-$$
-
-So they are orthogonal after all. **Forgetting the conjugate is the classic error here.**
-
-Each column has squared length $n$. Dividing $F_n$ by $\sqrt n$ produces a unitary matrix:
-
-$$
-\frac{1}{\sqrt n}F_n \text{ is unitary}
-$$
-
-and therefore
-
-$$
-F_n^{-1}=\frac1nF_n^H
-$$
 
 ## The fast Fourier transform
 
 ### The problem
 
-Multiplying by $F_n$ directly costs $n^2$ multiplications because the matrix is full. The FFT reduces this to about $\frac n2\log_2 n$.
+Multiplying by $F_n$ directly costs $n^2$ multiplications because the matrix is full. The FFT reduces this to about $\dfrac{n}{2}\log_2 n$.
 
 ### The factorization
 
@@ -251,23 +245,27 @@ $$
 For $n=1024=2^{10}$:
 
 - direct multiplication: $n^2\approx 1{,}048{,}576$;
-- FFT: $\frac n2\log_2 n=512\times10=5120$.
+- FFT: $\dfrac{n}{2}\log_2 n=512\times10=5120$.
 
 About a 200-fold speedup. That is why the FFT changed entire industries.
 
 ## Core review
 
+> **Key takeaway**: Complex inner products must conjugate: $\mathbf{y}^H\mathbf{x}$; symmetry generalizes to Hermitian, orthogonality to unitary, and the columns of the Fourier matrix are orthogonal.
+
 - Complex length uses $z^Hz$; the inner product is $y^Hx$; conjugation is mandatory.
 - Symmetry generalizes to Hermitian ($A=A^H$), orthogonality to unitary ($Q^HQ=I$).
-- The Fourier matrix is $(F_n)_{ij}=W^{ij}$ with $W=e^{\frac{2\pi i}{n}}$.
-- Its columns are orthogonal with squared length $n$, and $F_n^{-1}=\frac1nF_n^H$.
-- The FFT uses $W_{2n}^2=W_n$ to recurse, cutting $n^2$ to $\frac n2\log_2 n$.
+- The Fourier matrix is $(F_n)_{ij}=W^{ij}$ with $W=e^{\dfrac{2\pi i}{n}}$.
+- Its columns are orthogonal with squared length $n$, and $F_n^{-1}=\dfrac{1}{n}F_n^H$.
+- The FFT uses $W_{2n}^2=W_n$ to recurse, cutting $n^2$ to $\dfrac{n}{2}\log_2 n$.
 
 ## Common misconceptions
 
+> **Pitfall**: Forgetting the conjugate in complex inner products, giving a Hermitian matrix complex diagonal entries, or writing $F_n^{-1}=F_n^{\top}$ instead of $\dfrac{1}{n}F_n^H$.
+
 1. **Dropping the conjugate in a complex inner product**, which breaks orthogonality tests.
 2. **Giving a Hermitian matrix complex diagonal entries.** The diagonal must be real.
-3. **Writing $F_n^{-1}=F_n^T$.** The correct form is $\frac1nF_n^H$.
+3. **Writing $F_n^{-1}=F_n^T$.** The correct form is $\dfrac{1}{n}F_n^H$.
 4. **Calling the FFT an approximation.** It is an exact factorization; only the order of multiplications changes.
 5. **Converting $W$ to sine and cosine before taking high powers.** The exponential form is what reveals the pattern.
 
@@ -275,31 +273,31 @@ About a 200-fold speedup. That is why the FFT changed entire industries.
 
 **1. Compute the squared length of $z=(1,i,1+i)$.**
 
-Reference answer: The squared length is $\bar z^Tz=|z_1|^2+|z_2|^2+|z_3|^2$. Term by term: $|1|^2=1$, $|i|^2=1$, and $|1+i|^2=1^2+1^2=2$. Hence $\|z\|^2=1+1+2=4$ and the length is $2$. Using $z^Tz$ instead gives $1+i^2+(1+i)^2=1-1+2i=2i$, which is neither real nor correct — the complex inner product must conjugate.
+> **Reference answer**: The squared length is $\bar z^Tz=|z_1|^2+|z_2|^2+|z_3|^2$. Term by term: $|1|^2=1$, $|i|^2=1$, and $|1+i|^2=1^2+1^2=2$. Hence $\|z\|^2=1+1+2=4$ and the length is $2$. Using $z^Tz$ instead gives $1+i^2+(1+i)^2=1-1+2i=2i$, which is neither real nor correct — the complex inner product must conjugate.
 
 **2. Write $F_4$ and verify that columns 2 and 3 are orthogonal, remembering the conjugate.**
 
-Reference answer: With $W=e^{\frac{2\pi i}{4}}=i$,
-$$
-F_4=\begin{bmatrix}1&1&1&1\\1&i&-1&-i\\1&-1&1&-1\\1&-i&-1&i\end{bmatrix}.
-$$
-Column 2 (index 1) is $q_2=(1,i,-1,-i)^T$ with conjugate $\bar q_2=(1,-i,-1,i)^T$; column 3 (index 2) is $q_3=(1,-1,1,-1)^T$. Then
-$$
-\bar q_2^Tq_3=1\cdot1+(-i)(-1)+(-1)\cdot1+i\cdot(-1)=1+i-1-i=0 .
-$$
-So the columns are orthogonal. Without the conjugate one gets $1-i-1+i=0$ only by coincidence; columns 2 and 4 fail, which is exactly the example in the text.
+> **Reference answer**: With $W=e^{\dfrac{2\pi i}{4}}=i$,
+> $$
+> F_4=\begin{bmatrix}1&1&1&1\\1&i&-1&-i\\1&-1&1&-1\\1&-i&-1&i\end{bmatrix}.
+> $$
+> Column 2 (index 1) is $q_2=(1,i,-1,-i)^T$ with conjugate $\bar q_2=(1,-i,-1,i)^T$; column 3 (index 2) is $q_3=(1,-1,1,-1)^T$. Then
+> $$
+> \bar q_2^Tq_3=1\cdot1+(-i)(-1)+(-1)\cdot1+i\cdot(-1)=1+i-1-i=0 .
+> $$
+> So the columns are orthogonal. Without the conjugate one gets $1-i-1+i=0$ only by coincidence; columns 2 and 4 fail, which is exactly the example in the text.
 
 **3. Why must the diagonal of a Hermitian matrix be real?**
 
-Reference answer: Hermitian means $A=A^H$, i.e. $a_{ij}=\overline{a_{ji}}$. Setting $i=j$ gives $a_{ii}=\overline{a_{ii}}$. A complex number equals its conjugate exactly when its imaginary part is zero, so each diagonal entry is real. Off-diagonal entries come in conjugate pairs: $a_{ij}=\overline{a_{ji}}$, so $a_{ij}=3+i$ forces $a_{ji}=3-i$.
+> **Reference answer**: Hermitian means $A=A^H$, i.e. $a_{ij}=\overline{a_{ji}}$. Setting $i=j$ gives $a_{ii}=\overline{a_{ii}}$. A complex number equals its conjugate exactly when its imaginary part is zero, so each diagonal entry is real. Off-diagonal entries come in conjugate pairs: $a_{ij}=\overline{a_{ji}}$, so $a_{ij}=3+i$ forces $a_{ji}=3-i$.
 
 **4. In the factorization of $F_{64}$, which factor carries most of the work?**
 
-Reference answer: The diagonal correction matrix $D=\operatorname{diag}(1,W,\dots,W^{31})$, which costs $32=\dfrac{n}{2}$ multiplications. The permutation $P$ only reorders entries and costs no multiplications, $I$ and $-D$ cost only cheap additions, and the two $F_{32}$ blocks are handled recursively. Each level spends $\dfrac{n}{2}$ multiplications and there are $\log_2 n$ levels, giving $\frac n2\log_2 n$ overall.
+> **Reference answer**: The diagonal correction matrix $D=\operatorname{diag}(1,W,\dots,W^{31})$, which costs $32=\dfrac{n}{2}$ multiplications. The permutation $P$ only reorders entries and costs no multiplications, $I$ and $-D$ cost only cheap additions, and the two $F_{32}$ blocks are handled recursively. Each level spends $\dfrac{n}{2}$ multiplications and there are $\log_2 n$ levels, giving $\dfrac{n}{2}\log_2 n$ overall.
 
 **5. For $n=1024$, how many times faster is the FFT than direct multiplication?**
 
-Reference answer: Direct multiplication costs $n^2=1024^2=1{,}048{,}576$ multiplications; the FFT costs $\frac n2\log_2 n=512\times10=5120$. The ratio is $\dfrac{1{,}048{,}576}{5120}=204.8$, about 200 times faster. The FFT is not an approximation — it is an exact factorization that reorders the same multiplications so that repeated work is eliminated.
+> **Reference answer**: Direct multiplication costs $n^2=1024^2=1{,}048{,}576$ multiplications; the FFT costs $\dfrac{n}{2}\log_2 n=512\times10=5120$. The ratio is $\dfrac{1{,}048{,}576}{5120}=204.8$, about 200 times faster. The FFT is not an approximation — it is an exact factorization that reorders the same multiplications so that repeated work is eliminated.
 
 ## How this connects
 

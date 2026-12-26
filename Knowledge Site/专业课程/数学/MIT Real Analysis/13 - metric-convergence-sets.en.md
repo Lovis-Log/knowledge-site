@@ -2,7 +2,7 @@
 slug: 13-metric-convergence-sets
 title: "Metric Spaces: What Survives Away from the Real Line"
 summary: "Transporting convergence, the Cauchy property and boundedness from the reals to arbitrary distance spaces; proving convergent implies Cauchy and Cauchy implies bounded; then using balls to introduce open sets, closed sets and the algebra of unions, intersections and complements."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [real-analysis, metric-spaces, convergence, open-sets]
@@ -29,20 +29,15 @@ The boundary matters. It shows that the essence of convergence is not arithmetic
 
 | Time | Topic |
 | --- | --- |
-| 0:00 | Recap: $\mathbb R$ is an ordered field; which notions generalise |
 | 2:02 | Definition of a metric space: three axioms |
 | 4:34 | Examples: $\mathbb R$, $\mathbb R^n$, the box metric, the sup metric on continuous functions |
 | 11:54 | Sequences, subsequences, convergence, Cauchy sequences in a metric space |
 | 17:27 | Theorem: convergent implies Cauchy (with proof) |
-| 20:41 | The Cauchy convergence theorem holds only in $\mathbb R$; counterexample |
 | 23:45 | Cauchy completeness |
-| 24:59 | Metric balls; tubular neighbourhoods |
-| 29:52 | Bounded subsets |
 | 32:53 | Lemma: Cauchy sequences are bounded (with proof) |
 | 45:52 | Bolzano–Weierstrass fails in a general metric space |
 | 48:15 | Open sets and the proof that balls are open |
 | 1:03:50 | Closed sets |
-| 1:04:46 | Set operations and De Morgan's laws |
 | 1:18:46 | Arbitrary unions and finite intersections of open sets |
 
 ## Definition of a metric space
@@ -127,21 +122,21 @@ One fact used repeatedly below: **a limit, if it exists, is unique**. If $x_n\to
 
 ### Theorem: convergent implies Cauchy
 
-**Theorem.** In any metric space, every convergent sequence is Cauchy.
+> **Theorem**: In any metric space, every convergent sequence is Cauchy.
 
-**Proof.** Let $x_n\to x$. Given $\varepsilon>0$, there is $N$ such that $n\ge N$ implies
-
-$$
-d(x_n,x)<\frac{\varepsilon}{2}.
-$$
-
-For $m,n\ge N$, insert $x$ and apply the triangle inequality:
-
-$$
-d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon .
-$$
-
-Hence $(x_n)$ is Cauchy. $\square$
+> **Proof**: Let $x_n\to x$. Given $\varepsilon>0$, there is $N$ such that $n\ge N$ implies
+>
+> $$
+> d(x_n,x)<\frac{\varepsilon}{2}.
+> $$
+>
+> For $m,n\ge N$, insert $x$ and apply the triangle inequality:
+>
+> $$
+> d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon .
+> $$
+>
+> Hence $(x_n)$ is Cauchy. $\square$
 
 One line of triangle inequality, but it displays the central technique: **to bound the distance between two points, insert a third point known to be close to both**.
 
@@ -191,26 +186,26 @@ Three easy-to-miss points:
 
 ### Lemma: Cauchy sequences are bounded
 
-**Lemma.** In any metric space, every Cauchy sequence is bounded.
+> **Lemma**: In any metric space, every Cauchy sequence is bounded.
 
-**Proof.** Take $\varepsilon=1$; there is $N$ such that $m,n\ge N$ implies $d(x_m,x_n)<1$. In particular, for all $n\ge N$,
-
-$$
-d(x_n,x_N)<1 .
-$$
-
-Control the finitely many earlier terms by setting
-
-$$
-r=1+\max_{1\le i\le N-1}d(x_N,x_i)
-$$
-
-(with the maximum read as $0$ when $N=1$). Then
-
-- for $n\ge N$, $d(x_N,x_n)<1<r$;
-- for $n<N$, $d(x_N,x_n)\le\max\le r-1<r$.
-
-So every $x_n$ lies in $B_r(x_N)$ and the sequence is bounded. $\square$
+> **Proof**: Take $\varepsilon=1$; there is $N$ such that $m,n\ge N$ implies $d(x_m,x_n)<1$. In particular, for all $n\ge N$,
+>
+> $$
+> d(x_n,x_N)<1 .
+> $$
+>
+> Control the finitely many earlier terms by setting
+>
+> $$
+> r=1+\max_{1\le i\le N-1}d(x_N,x_i)
+> $$
+>
+> (with the maximum read as $0$ when $N=1$). Then
+>
+> - for $n\ge N$, $d(x_N,x_n)<1<r$;
+> - for $n<N$, $d(x_N,x_n)\le\max\le r-1<r$.
+>
+> So every $x_n$ lies in $B_r(x_N)$ and the sequence is bounded. $\square$
 
 The extra $1$ is there to make the inequality strict; a non-strict version would do equally well.
 
@@ -242,21 +237,21 @@ One relativity warning: take $X=(0,1]$. Then $X$ is open as a subset of itself, 
 
 ### Lemma: an open ball is open
 
-**Lemma.** For any $x\in X$ and $r>0$, $B_r(x)$ is open.
+> **Lemma**: For any $x\in X$ and $r>0$, $B_r(x)$ is open.
 
-**Proof.** Take $y\in B_r(x)$, so $d(x,y)<r$. Let
-
-$$
-s=r-d(x,y)>0 .
-$$
-
-For any $z\in B_s(y)$, the triangle inequality gives
-
-$$
-d(x,z)\le d(x,y)+d(y,z)<d(x,y)+s=r .
-$$
-
-Hence $z\in B_r(x)$, i.e. $B_s(y)\subseteq B_r(x)$. Since $y$ was arbitrary, $B_r(x)$ is open. $\square$
+> **Proof**: Take $y\in B_r(x)$, so $d(x,y)<r$. Let
+>
+> $$
+> s=r-d(x,y)>0 .
+> $$
+>
+> For any $z\in B_s(y)$, the triangle inequality gives
+>
+> $$
+> d(x,z)\le d(x,y)+d(y,z)<d(x,y)+s=r .
+> $$
+>
+> Hence $z\in B_r(x)$, i.e. $B_s(y)\subseteq B_r(x)$. Since $y$ was arbitrary, $B_r(x)$ is open. $\square$
 
 Geometrically, the distance from $y$ to the boundary is $r-d(x,y)$, and a ball of that radius stays inside. The strict inequality is what makes $s>0$.
 
@@ -308,35 +303,35 @@ Misremembering De Morgan is expensive: it is exactly the source of the duality b
 
 ### Arbitrary unions are open
 
-**Proposition.** If $\{O_\alpha\}$ is a family of open sets, then $\bigcup_\alpha O_\alpha$ is open.
+> **Proposition**: If $\{O_\alpha\}$ is a family of open sets, then $\bigcup_\alpha O_\alpha$ is open.
 
-**Proof.** Take $x\in\bigcup_\alpha O_\alpha$. By definition of union, some $\alpha_0$ satisfies $x\in O_{\alpha_0}$. Since $O_{\alpha_0}$ is open, there is $r>0$ with $B_r(x)\subseteq O_{\alpha_0}$. Hence
-
-$$
-B_r(x)\subseteq O_{\alpha_0}\subseteq\bigcup_\alpha O_\alpha .
-$$
-
-So the union is open. $\square$
+> **Proof**: Take $x\in\bigcup_\alpha O_\alpha$. By definition of union, some $\alpha_0$ satisfies $x\in O_{\alpha_0}$. Since $O_{\alpha_0}$ is open, there is $r>0$ with $B_r(x)\subseteq O_{\alpha_0}$. Hence
+>
+> $$
+> B_r(x)\subseteq O_{\alpha_0}\subseteq\bigcup_\alpha O_\alpha .
+> $$
+>
+> So the union is open. $\square$
 
 Nothing is assumed about the cardinality of the index set: arbitrarily many open sets may be united.
 
 ### Finite intersections are open
 
-**Proposition.** If $O_1,\dots,O_n$ are finitely many open sets, then $\bigcap_{i=1}^{n}O_i$ is open.
+> **Proposition**: If $O_1,\dots,O_n$ are finitely many open sets, then $\bigcap_{i=1}^{n}O_i$ is open.
 
-**Proof.** Take $x\in\bigcap_i O_i$. For each $i$, openness of $O_i$ gives $r_i>0$ with $B_{r_i}(x)\subseteq O_i$. Let
-
-$$
-r=\min\{r_1,\dots,r_n\}>0 .
-$$
-
-That the minimum of finitely many positive numbers is positive is the crux. Then for every $i$,
-
-$$
-B_r(x)\subseteq B_{r_i}(x)\subseteq O_i,
-$$
-
-so $B_r(x)\subseteq\bigcap_i O_i$ and the intersection is open. $\square$
+> **Proof**: Take $x\in\bigcap_i O_i$. For each $i$, openness of $O_i$ gives $r_i>0$ with $B_{r_i}(x)\subseteq O_i$. Let
+>
+> $$
+> r=\min\{r_1,\dots,r_n\}>0 .
+> $$
+>
+> That the minimum of finitely many positive numbers is positive is the crux. Then for every $i$,
+>
+> $$
+> B_r(x)\subseteq B_{r_i}(x)\subseteq O_i,
+> $$
+>
+> so $B_r(x)\subseteq\bigcap_i O_i$ and the intersection is open. $\square$
 
 ### Infinite intersections fail
 
@@ -358,6 +353,10 @@ The failure is concrete: the infimum of $r_n=\dfrac{1}{n}$ is $0$, and a positiv
 
 Contrast this with unions: arbitrary unions are fine, intersections only finitely many. The next lecture proves the mirror-image statements for closed sets.
 
+> **Key takeaway**: A metric space keeps only distance: convergence, subsequences, Cauchy sequences and boundedness carry over with proofs relying on the triangle inequality; open sets are closed under arbitrary unions and finite intersections, closed sets under arbitrary intersections and finite unions.
+
+> **Pitfall**: Open and closed are relative to the ambient space: $(0,1]$ is open in itself but not in $\mathbb R$; an infinite intersection of open sets need not be open, nor an infinite union of closed sets closed.
+
 ## What this lecture establishes
 
 - A metric space is a set plus a distance satisfying positive definiteness, symmetry and the triangle inequality; general spaces have no order and no arithmetic, so series are meaningless.
@@ -368,47 +367,47 @@ Contrast this with unions: arbitrary unions are fine, intersections only finitel
 - A closed set is one whose complement is open; open and closed are not opposites.
 - De Morgan's laws exchange unions and intersections and are the technical source of open/closed duality.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Why is a series meaningless in a general metric space while a convergent sequence is meaningful?**
 
-Reference answer: Convergence only compares the distance $d(x_n,x)$ between two points, and a distance function suffices. A series requires adding infinitely many terms, i.e. algebraic operations such as addition and scalar multiplication, which a general metric space does not carry. $\mathbb R$ happens to be both an ordered field and a metric space, so both notions exist there; keeping only the distance destroys summation.
+> **Reference answer**: Convergence only compares the distance $d(x_n,x)$ between two points, and a distance function suffices. A series requires adding infinitely many terms, i.e. algebraic operations such as addition and scalar multiplication, which a general metric space does not carry. $\mathbb R$ happens to be both an ordered field and a metric space, so both notions exist there; keeping only the distance destroys summation.
 
 **2. Prove that a convergent sequence is Cauchy (show the $\dfrac{\varepsilon}{2}$ choice).**
 
-Reference answer: Let $x_n\to x$. Given $\varepsilon>0$, choose $N$ such that $n\ge N$ implies $d(x_n,x)<\dfrac{\varepsilon}{2}$. For $m,n\ge N$,
-
-$$
-d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon .
-$$
-
-Symmetry is used to convert both distances into the ones already estimated.
+> **Reference answer**: Let $x_n\to x$. Given $\varepsilon>0$, choose $N$ such that $n\ge N$ implies $d(x_n,x)<\dfrac{\varepsilon}{2}$. For $m,n\ge N$,
+>
+> $$
+> d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon .
+> $$
+>
+> Symmetry is used to convert both distances into the ones already estimated.
 
 **3. In $X=(0,1]$, the sequence $x_n=\dfrac{1}{n}$ is Cauchy but not convergent. Does it have a convergent subsequence? Explain.**
 
-Reference answer: No. If a subsequence $x_{n_k}\to L\in(0,1]$, then $L>0$; but $x_{n_k}\to0$ in $\mathbb R$, and limits are unique, a contradiction. More directly, the distance from any subsequence to $0$ tends to $0$, while its distance to any fixed $L>0$ is eventually at least $\dfrac{L}{2}$; so it cannot converge to $L$. The example simultaneously shows that BW fails in a general metric space.
+> **Reference answer**: No. If a subsequence $x_{n_k}\to L\in(0,1]$, then $L>0$; but $x_{n_k}\to0$ in $\mathbb R$, and limits are unique, a contradiction. More directly, the distance from any subsequence to $0$ tends to $0$, while its distance to any fixed $L>0$ is eventually at least $\dfrac{L}{2}$; so it cannot converge to $L$. The example simultaneously shows that BW fails in a general metric space.
 
 **4. Prove that an open ball is open. Why take $s=r-d(x,y)$ rather than $r$?**
 
-Reference answer: See the proof above. The choice $s=r-d(x,y)$ is exactly the remaining distance from $y$ to the boundary of the big ball, so a ball of that radius still fits inside. Choosing $s=r$ would let the small ball poke outside. The key inequality is $d(x,z)\le d(x,y)+d(y,z)<d(x,y)+s=r$, where the second strict inequality comes from $z\in B_s(y)$.
+> **Reference answer**: See the proof above. The choice $s=r-d(x,y)$ is exactly the remaining distance from $y$ to the boundary of the big ball, so a ball of that radius still fits inside. Choosing $s=r$ would let the small ball poke outside. The key inequality is $d(x,z)\le d(x,y)+d(y,z)<d(x,y)+s=r$, where the second strict inequality comes from $z\in B_s(y)$.
 
 **5. Give a family of open sets whose intersection is not open, and explain why the "minimum" argument breaks.**
 
-Reference answer: Take $O_n=(-\dfrac{1}{n},\dfrac{1}{n})$; each is open, and the intersection is $\{0\}$, which is not open. The finite-intersection proof uses $r=\min\{r_1,\dots,r_n\}>0$, relying on the fact that finitely many positive numbers have a positive minimum. For an infinite family the corresponding quantity is $\inf_n r_n$, which may be $0$; then no uniform $r>0$ exists. Here $\inf \dfrac{1}{n}=0$, so the argument collapses.
+> **Reference answer**: Take $O_n=(-\dfrac{1}{n},\dfrac{1}{n})$; each is open, and the intersection is $\{0\}$, which is not open. The finite-intersection proof uses $r=\min\{r_1,\dots,r_n\}>0$, relying on the fact that finitely many positive numbers have a positive minimum. For an infinite family the corresponding quantity is $\inf_n r_n$, which may be $0$; then no uniform $r>0$ exists. Here $\inf \dfrac{1}{n}=0$, so the argument collapses.
 
 **6. Use De Morgan's laws to show that "arbitrary unions of open sets are open" is equivalent to "arbitrary intersections of closed sets are closed".**
 
-Reference answer: Let $C_\alpha=X\setminus O_\alpha$ be closed. By De Morgan,
-
-$$
-X\setminus\bigcup_\alpha O_\alpha=\bigcap_\alpha C_\alpha .
-$$
-
-If $\bigcup_\alpha O_\alpha$ is open, its complement is closed, so $\bigcap_\alpha C_\alpha$ is closed. Conversely, if arbitrary intersections of closed sets are closed, the complement of that intersection is open, so the union is open. The two statements are dual, and proving one yields the other.
+> **Reference answer**: Let $C_\alpha=X\setminus O_\alpha$ be closed. By De Morgan,
+>
+> $$
+> X\setminus\bigcup_\alpha O_\alpha=\bigcap_\alpha C_\alpha .
+> $$
+>
+> If $\bigcup_\alpha O_\alpha$ is open, its complement is closed, so $\bigcap_\alpha C_\alpha$ is closed. Conversely, if arbitrary intersections of closed sets are closed, the complement of that intersection is open, so the union is open. The two statements are dual, and proving one yields the other.
 
 **7. Why is the empty set open? Why is it bounded?**
 
-Reference answer: Openness is the universal statement "for every $x\in\varnothing$ there is $r>0$ with …"; with no elements to check, it holds vacuously. Boundedness is "there exist $x$ and $D$ with $A\subseteq B_D(x)$", and $\varnothing\subseteq B_D(x)$ for any ball. Both illustrate the logical peculiarity of the empty set: universal statements hold vacuously, existential ones do not follow automatically.
+> **Reference answer**: Openness is the universal statement "for every $x\in\varnothing$ there is $r>0$ with …"; with no elements to check, it holds vacuously. Boundedness is "there exist $x$ and $D$ with $A\subseteq B_D(x)$", and $\varnothing\subseteq B_D(x)$ for any ball. Both illustrate the logical peculiarity of the empty set: universal statements hold vacuously, existential ones do not follow automatically.
 
 ## Relation to neighbouring lectures
 

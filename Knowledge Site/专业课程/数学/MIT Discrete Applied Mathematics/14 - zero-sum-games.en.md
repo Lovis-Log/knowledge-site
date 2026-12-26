@@ -2,7 +2,7 @@
 slug: 14-zero-sum-games
 title: "Zero-Sum Games, Mixed Strategies and the Minimax Theorem"
 summary: "A payoff matrix describes a two-player zero-sum game. Pure Nash equilibria may fail to exist, so we pass to mixed strategies, write 'no profitable deviation' as linear inequalities, and prove von Neumann's minimax theorem by linear programming duality."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [game-theory, zero-sum-games, linear-programming, minimax]
@@ -32,13 +32,11 @@ General games can give each player their own payoff matrix; only in the zero-sum
 | 0:00 | Definition and the payoff matrix |
 | 3:38 | Matching pennies: the $2\times2$ example |
 | 6:46 | A $3\times3$ example, played live in class |
-| 14:09 | Pure Nash equilibrium |
 | 19:08 | Matching pennies has no pure equilibrium |
 | 21:33 | Mixed strategies and mixed Nash equilibrium |
 | 28:23 | Why it suffices to check deviations to pure strategies |
 | 33:57 | von Neumann's minimax theorem |
 | 41:51 | Corollary: every zero-sum game has a mixed equilibrium |
-| 48:14 | The lemma reducing infinitely many constraints to finitely many |
 | 55:07 | Proof of the minimax theorem by LP duality |
 | 1:02:37 | Solving the $3\times3$ example and the game value |
 
@@ -117,12 +115,12 @@ That reduction is what makes the game writable as a linear program.
 
 ## The minimax theorem
 
-**Theorem (von Neumann).** There is a real number $\lambda^*$ with
-
-$$
-\lambda^*=\max_{x\in\Delta_m}\min_{y\in\Delta_n}x^TCy
-=\min_{y\in\Delta_n}\max_{x\in\Delta_m}x^TCy .
-$$
+> **Theorem (von Neumann)**: There is a real number $\lambda^*$ with
+>
+> $$
+> \lambda^*=\max_{x\in\Delta_m}\min_{y\in\Delta_n}x^TCy
+> =\min_{y\in\Delta_n}\max_{x\in\Delta_m}x^TCy .
+> $$
 
 This carries far more meaning than it appears to.
 
@@ -227,7 +225,7 @@ $$
 Cy^*=\Big(\tfrac13,\tfrac13,\tfrac13\Big)^T,
 $$
 
-so $(x^*)^TCy^*=\frac59\cdot\frac13+\frac49\cdot\frac13=\frac13$.
+so $(x^*)^TCy^*=\dfrac59\cdot\dfrac13+\dfrac49\cdot\dfrac13=\dfrac13$.
 
 Two conclusions:
 
@@ -236,11 +234,15 @@ Two conclusions:
 
 ### Reading it with complementary slackness
 
-The first component of $(x^*)^TC$ is $\frac23>\frac13$; the other two equal $\frac13$. Why is $y^*_1=0$?
+The first component of $(x^*)^TC$ is $\dfrac23>\dfrac13$; the other two equal $\dfrac13$. Why is $y^*_1=0$?
 
-Complementary slackness: in the row player's LP ($\max\lambda$ subject to $x^TCe_j\ge\lambda$), a constraint $j$ that is **not tight** forces its dual variable $y_j$ to zero. If Bob put positive probability on column 1, Alice's expected payoff would exceed $\frac13$, contradicting the value. So column 1 must receive probability zero. Conversely, all three components of $Cy^*$ equal $\frac13$, so no extra constraint is placed on $x^*$.
+Complementary slackness: in the row player's LP ($\max\lambda$ subject to $x^TCe_j\ge\lambda$), a constraint $j$ that is **not tight** forces its dual variable $y_j$ to zero. If Bob put positive probability on column 1, Alice's expected payoff would exceed $\dfrac13$, contradicting the value. So column 1 must receive probability zero. Conversely, all three components of $Cy^*$ equal $\dfrac13$, so no extra constraint is placed on $x^*$.
 
 The game-theoretic reading is: **optimal strategies and the vectors of expected payoffs must be compatible** — where the payoff is not tight, no weight may be placed.
+
+> **Key takeaway**: A zero-sum game becomes a pair of dual linear programs, and strong duality is von Neumann's minimax theorem, guaranteeing a mixed Nash equilibrium and a unique game value.
+
+> **Pitfall**: For a mixed equilibrium it suffices to check pure-strategy deviations, not all mixed deviations; pure equilibria may fail to exist (matching pennies), pure-strategy first-mover advantage differs, and mixing makes commitment order irrelevant.
 
 ## What this lecture establishes
 
@@ -252,33 +254,33 @@ The game-theoretic reading is: **optimal strategies and the vectors of expected 
 - Every zero-sum game has a mixed equilibrium, proved by strong LP duality.
 - The game value says who is favoured; complementary slackness explains which strategies get zero probability.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Write the matching-pennies matrix and prove there is no pure Nash equilibrium.**
 
-Reference answer:
-
-$$
-C=\begin{bmatrix}1&-1\\-1&1\end{bmatrix}.
-$$
-
-Check all four cells: at $(H,H)$ Bob gains by switching to T; at $(H,T)$ Alice gains by switching to T; at $(T,H)$ Alice gains by switching to H; at $(T,T)$ Bob gains by switching to H. Every cell admits a profitable deviation, so no pure equilibrium exists.
+> **Reference answer**: 
+>
+> $$
+> C=\begin{bmatrix}1&-1\\-1&1\end{bmatrix}.
+> $$
+>
+> Check all four cells: at $(H,H)$ Bob gains by switching to T; at $(H,T)$ Alice gains by switching to T; at $(T,H)$ Alice gains by switching to H; at $(T,T)$ Bob gains by switching to H. Every cell admits a profitable deviation, so no pure equilibrium exists.
 
 **2. Why is it enough to check deviations to pure strategies in a mixed equilibrium?**
 
-Reference answer: Fix $y$. The payoff of any distribution $x'$ is $(x')^TCy=\sum_i x'_i(C^Ty)_i$, a weighted average of pure-strategy payoffs. If every pure payoff is at most $x^TCy$, so is every average; conversely, a better distribution implies a better pure strategy with positive weight. The two conditions are therefore equivalent.
+> **Reference answer**: Fix $y$. The payoff of any distribution $x'$ is $(x')^TCy=\sum_i x'_i(C^Ty)_i$, a weighted average of pure-strategy payoffs. If every pure payoff is at most $x^TCy$, so is every average; conversely, a better distribution implies a better pure strategy with positive weight. The two conditions are therefore equivalent.
 
 **3. State the minimax theorem and explain the game-theoretic meaning of the two orders.**
 
-Reference answer: $\max_x\min_y x^TCy=\min_y\max_x x^TCy=\lambda^*$. The left side has the row player commit to $x$ first and the column player respond — the order that disadvantages the row player; the right side has the column player commit first. The theorem says that with mixed strategies both orders give the same value, so committing first costs nothing.
+> **Reference answer**: $\max_x\min_y x^TCy=\min_y\max_x x^TCy=\lambda^*$. The left side has the row player commit to $x$ first and the column player respond — the order that disadvantages the row player; the right side has the column player commit first. The theorem says that with mixed strategies both orders give the same value, so committing first costs nothing.
 
 **4. Prove the minimax theorem with LP duality.**
 
-Reference answer: Scenario 2 is $\max\lambda$ subject to $x^TCe_j\ge\lambda$, $\sum x_i=1$, $x\ge0$. Scenario 1 is $\min\lambda$ subject to $e_i^TCy\le\lambda$, $\sum y_j=1$, $y\ge0$. They are dual: the constraint matrices transpose, objective and right-hand sides swap, and the free dual variables of the equalities are $\lambda$. Both are feasible (any distributions, with suitable $\lambda$), so strong duality makes the optimal values equal — the minimax theorem.
+> **Reference answer**: Scenario 2 is $\max\lambda$ subject to $x^TCe_j\ge\lambda$, $\sum x_i=1$, $x\ge0$. Scenario 1 is $\min\lambda$ subject to $e_i^TCy\le\lambda$, $\sum y_j=1$, $y\ge0$. They are dual: the constraint matrices transpose, objective and right-hand sides swap, and the free dual variables of the equalities are $\lambda$. Both are feasible (any distributions, with suitable $\lambda$), so strong duality makes the optimal values equal — the minimax theorem.
 
 **5. For the $3\times3$ example verify $x^*=(\dfrac{5}{9},0,\dfrac{4}{9})$, $y^*=(0,\dfrac{2}{3},\dfrac{1}{3})$ gives value $\dfrac{1}{3}$, and explain $y^*_1=0$ via complementary slackness.**
 
-Reference answer: $(x^*)^TC=\frac59(2,-1,3)+\frac49(-1,2,-3)=(\dfrac{2}{3},\dfrac{1}{3},\dfrac{1}{3})$ and $Cy^*=\frac23(-1,2,2)+\frac13(3,-3,-3)=(\dfrac{1}{3},\dfrac{1}{3},\dfrac{1}{3})$. Hence $(x^*)^TCy^*=\frac59\cdot\frac13+\frac49\cdot\frac13=\frac13$. Since the first component of $(x^*)^TC$ is $\dfrac{2}{3}>\dfrac{1}{3}$, that dual constraint is not tight, so complementary slackness forces $y^*_1=0$; otherwise Bob's weight on column 1 would raise Alice's payoff above the value.
+> **Reference answer**: $(x^*)^TC=\dfrac59(2,-1,3)+\dfrac49(-1,2,-3)=(\dfrac{2}{3},\dfrac{1}{3},\dfrac{1}{3})$ and $Cy^*=\dfrac23(-1,2,2)+\dfrac13(3,-3,-3)=(\dfrac{1}{3},\dfrac{1}{3},\dfrac{1}{3})$. Hence $(x^*)^TCy^*=\dfrac59\cdot\dfrac13+\dfrac49\cdot\dfrac13=\dfrac13$. Since the first component of $(x^*)^TC$ is $\dfrac{2}{3}>\dfrac{1}{3}$, that dual constraint is not tight, so complementary slackness forces $y^*_1=0$; otherwise Bob's weight on column 1 would raise Alice's payoff above the value.
 
 ## Relation to neighbouring lectures
 

@@ -2,7 +2,7 @@
 slug: 09-better-time-to-go-into-math
 title: There's Never Been a Better Time to Go Into Math
 summary: "3Blue1Brown's Grant Sanderson analyzes the future of math in the AI era: proofs are data, theory-building is the real product, teaching is the safest position, and now is the moment to shape what math becomes."
-updatedAt: 2026-11-08
+updatedAt: 2026-12-26
 content_type: opinion
 tags:
   - mathematics
@@ -31,30 +31,22 @@ His argument isn't blind optimism. It proceeds through a systematic framework: l
 
 | Time | Topic |
 | --- | --- |
-| 0:00 | The math world is "on fire" talking about AI |
-| 0:52 | A PhD student's comment: "just tell me what to do tomorrow" |
 | 1:20 | The framework: what mathematicians do, where value lies, where money comes from |
 | 3:30 | "Good mathematicians prove theorems, great ones make conjectures, the greatest write definitions" |
-| 4:29 | Grothendieck's "rising sea": using theory to cross between peaks |
-| 6:22 | Value source two: transferable problem-solving skills (CS, ML, finance, cryptography) |
-| 7:13 | Value source three: aesthetic joy — "a clicking in my head" |
-| 8:28 | Funding: teaching, NSF-style public grants, Simons-type private foundations |
 | 9:22 | How the value stack connects to the funding stack via the teaching channel |
 | 11:27 | The lesson: position is overrated, velocity is not |
 | 14:56 | Assume AI is better at proofs: almost no impact on value, huge impact on credit |
-| 15:08 | Applications come from theory building: group theory → quarks, Fermat → algebraic geometry |
 | 16:02 | Problem-solving is unaffected: the gym analogy |
-| 17:56 | Konstantin Kogler's interview: posing his field's major open problem to a model |
 | 23:11 | Proof should be treated as raw data — "like giving me more digits of π" |
-| 28:32 | Two kinds of aesthetic joy: the learner's and the frontier researcher's |
 | 34:17 | Teaching is rate-limited by motivation, not by clarity of explanation |
-| 35:03 | Conclusion: research should emphasize theory building; proof is losing value as a proxy |
 | 37:34 | Why now is the best time: the community knows it needs to change |
 | 39:38 | The most concrete advice: take a long walk tomorrow with a peer |
 
 ## The Framework: Math's Three-Layer Structure
 
 Grant's core method is to analyze math along three layers, then reason about AI disruption at each one.
+
+> **Core framework**: Math's three layers — research activities (proving, conjecturing, theory building, applications, communication) → value sources (downstream applications, problem-solving skills, aesthetic joy) → funding sources (teaching, public grants, private foundations). The question of AI's impact is then tested layer by layer, not answered with a blanket verdict on whether math survives.
 
 ### Research Activities: What Mathematicians Actually Do
 
@@ -98,6 +90,8 @@ Applications come from theory building, not individual proofs. It wasn't the pro
 
 > "I think at this point we should consider proof to be the same as numerical calculation — a form of raw data that is helpful for theory building, but certainly not the end in itself."
 
+> **Key takeaway**: Even if AI proves theorems better than humans, the value chain is almost untouched — applications come from theory building and problem-solving skills come from practice. What is hit hard is the academic credit system, because proof as a proxy for understanding stops working.
+
 This means **the academic credit system needs to change**. If proof is no longer a proxy for understanding, what should measure contribution? Grant thinks this is probably a good thing — proof as a proxy has been overvalued for decades.
 
 On problem-solving skills: like going to the gym. Machines can lift heavier weights, but that doesn't negate the value of your workout. As long as human problem-solving ability is relevant, the need to train it through practice remains.
@@ -124,6 +118,8 @@ Teaching is the safest position:
 
 Grant's central claim is not that AI will unlock new opportunities — it's that **the community knows it needs to change, and newcomers can influence what it becomes**.
 
+> **Key takeaway**: "Position is overrated; velocity is not." At any single moment AI looks "not there yet", but four years from failing at arithmetic to producing frontier proofs makes the trend matter more than the snapshot. And because the community is reordering its values, newcomers can help define the new value system.
+
 He offers a self-deprecating example here, and it's the most persuasive passage in the video: if ten years ago he had walked into a math department and said "I have this concept for explaining math in a highly visuals-first way, and by the way, can you make that an academically recognized PhD thesis rather than a hobby" — he would have been laughed out of almost every department. He isn't sure his younger self could pull it off today, but "if ever there was a time people would be open-minded to it, now would be it."
 
 > "I'm not saying that's what you should do. You should lean into whatever it is that makes you love math. I love explaining it. I love visualizing it. That's my passion. But what's yours?"
@@ -148,16 +144,16 @@ The concrete advice comes in three layers:
 
 **1. Why does Grant consider proof "just data"? What's his argument chain?**
 
-Answer: Applications almost always come from theory building rather than individual proofs (group theory → quarks, Fermat's Last Theorem → algebraic geometry → cryptography). If AI can generate proofs but can't digest them into theory, then proofs are just raw material — like more digits of π, useful but not the goal. Academic recognition should shift from "who proved it" to "who understood it and wove its ideas into theory."
+> **Reference answer**: Applications almost always come from theory building rather than individual proofs (group theory → quarks, Fermat's Last Theorem → algebraic geometry → cryptography). If AI can generate proofs but can't digest them into theory, then proofs are just raw material — like more digits of π, useful but not the goal. Academic recognition should shift from "who proved it" to "who understood it and wove its ideas into theory."
 
 **2. Which of the three value layers is most directly vulnerable to AI disruption? Why?**
 
-Answer: Aesthetic joy (at the researcher level). Downstream applications come from theory building, unaffected by proof automation. Problem-solving skills come from practice, unaffected by who's better (the gym analogy). But the researcher's joy of frontier exploration — being "the first to set foot in new theory" — genuinely suffers when AI can get there faster. Grant acknowledges: "something is lost here."
+> **Reference answer**: Aesthetic joy (at the researcher level). Downstream applications come from theory building, unaffected by proof automation. Problem-solving skills come from practice, unaffected by who's better (the gym analogy). But the researcher's joy of frontier exploration — being "the first to set foot in new theory" — genuinely suffers when AI can get there faster. Grant acknowledges: "something is lost here."
 
 **3. Why is teaching the safest position in math? What's Grant's argument?**
 
-Answer: Education is rate-limited by motivation, not by clarity of explanation. Even if AI can explain things better than humans, people still prefer to learn from someone who is passionate — because humans are social creatures, and seeing someone else deeply care about a subject is what motivates people to learn. Teaching is math's largest funding source, so if it's unaffected, the funding structure is basically stable.
+> **Reference answer**: Education is rate-limited by motivation, not by clarity of explanation. Even if AI can explain things better than humans, people still prefer to learn from someone who is passionate — because humans are social creatures, and seeing someone else deeply care about a subject is what motivates people to learn. Teaching is math's largest funding source, so if it's unaffected, the funding structure is basically stable.
 
 **4. What does Grant mean by "position is overrated, velocity is not"? Give an example he mentions.**
 
-Answer: At any given snapshot, AI's capability might look "not there yet" — in 2023, DeepMind's IMO geometry solver was bespoke and brute-force, not truly "solving" in the spirit of the competition. But just two years later, general-purpose language models could solve IMO problems by any reasonable definition. The key is to look at the speed of change, not the current position — four years from couldn't add numbers to producing frontier proofs makes "what will it be like in a few years" highly uncertain.
+> **Reference answer**: At any given snapshot, AI's capability might look "not there yet" — in 2023, DeepMind's IMO geometry solver was bespoke and brute-force, not truly "solving" in the spirit of the competition. But just two years later, general-purpose language models could solve IMO problems by any reasonable definition. The key is to look at the speed of change, not the current position — four years from couldn't add numbers to producing frontier proofs makes "what will it be like in a few years" highly uncertain.

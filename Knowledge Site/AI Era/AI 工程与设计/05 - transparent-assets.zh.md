@@ -2,7 +2,7 @@
 slug: 02-transparent-assets
 title: "透明素材：生成真 alpha 通道，再验证与复用"
 summary: "用透明 PNG 生成、验证与合成可复用素材，解释背景参数、提示词与 alpha 检查，并给出四种应用场景。"
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: technical-tutorial
 categories: [ai-era]
 tags: [image-generation, transparency, assets, quality-assurance]
@@ -53,6 +53,8 @@ asset_dir.mkdir(parents=True, exist_ok=True)
 
 对于支持透明背景的模型，设置 `background="transparent"`，并选择 PNG 或 WebP。提示词中也要说明主体应独立呈现，避免引入场景、底板或边框。背景参数和提示词各有用途；最终应检查实际返回的 alpha 通道。
 
+> **易错点**：设了 `background="transparent"` 不等于拿到透明图。提示词里仍要写明孤立主体、真正的 alpha，并排除 backdrop、矩形、底板、投影、标签文字与水印；交付前一律用代码检查 alpha 通道，而不是凭肉眼判断。
+
 所以提示词必须同时做到两件事：
 
 1. 只描述**孤立的主体**；
@@ -60,41 +62,45 @@ asset_dir.mkdir(parents=True, exist_ok=True)
 
 一个可复用的「品牌 + 透明」约束段落：
 
-```python
-brand_prompt = """One object from STILLROOM, an understated luxury botanical home-fragrance atelier:
-artisanal warm amber and honey-tinted hand-blown glass, subtle brushed brass hardware,
-natural ivory cotton cord, quiet Japanese-Scandinavian restraint,
-warm side-lit editorial studio photography, photorealistic micro-detail.
-Full object completely visible and generously padded. Preserve every natural transparency,
-refraction, translucent layer and fine material edge.
-Output an isolated object on actual fully transparent alpha; no backdrop, no rectangle,
-no plinth, no cast shadow, no readable writing, no label text, no watermark."""
-```
+> **Prompt 模板：STILLROOM 品牌与透明约束**
+>
+> ```python
+> brand_prompt = """One object from STILLROOM, an understated luxury botanical home-fragrance atelier:
+> artisanal warm amber and honey-tinted hand-blown glass, subtle brushed brass hardware,
+> natural ivory cotton cord, quiet Japanese-Scandinavian restraint,
+> warm side-lit editorial studio photography, photorealistic micro-detail.
+> Full object completely visible and generously padded. Preserve every natural transparency,
+> refraction, translucent layer and fine material edge.
+> Output an isolated object on actual fully transparent alpha; no backdrop, no rectangle,
+> no plinth, no cast shadow, no readable writing, no label text, no watermark."""
+> ```
 
 把这段和每个产品的具体描述拼起来，就能让同系列的四件产品在视觉上保持一致。
 
 ## 生成透明 PNG
 
-```python
-products = {
-    "amber-parfum": "A sculptural clear honey-amber faceted glass eau-de-parfum bottle, ...",
-    "botanical-oil": "A slim cylindrical deep honey-amber transparent hand-blown glass bottle, ...",
-    "reed-diffuser": "A rounded low smoked-amber translucent glass diffuser vessel, ...",
-    "garden-candle": "A handmade botanical candle in a thick translucent smoked-amber tumbler, ...",
-}
-
-for filename, product_prompt in products.items():
-    result = client.images.generate(
-        model=IMAGE_MODEL,
-        prompt=f"{product_prompt} {brand_prompt}",
-        background="transparent",
-        size="1024x1536",
-        quality="high",
-        output_format="png",
-    )
-    image_bytes = base64.b64decode(result.data[0].b64_json)
-    (asset_dir / f"{filename}.png").write_bytes(image_bytes)
-```
+> **完整代码：四款产品的透明 PNG 生成循环**
+>
+> ```python
+> products = {
+>     "amber-parfum": "A sculptural clear honey-amber faceted glass eau-de-parfum bottle, ...",
+>     "botanical-oil": "A slim cylindrical deep honey-amber transparent hand-blown glass bottle, ...",
+>     "reed-diffuser": "A rounded low smoked-amber translucent glass diffuser vessel, ...",
+>     "garden-candle": "A handmade botanical candle in a thick translucent smoked-amber tumbler, ...",
+> }
+>
+> for filename, product_prompt in products.items():
+>     result = client.images.generate(
+>         model=IMAGE_MODEL,
+>         prompt=f"{product_prompt} {brand_prompt}",
+>         background="transparent",
+>         size="1024x1536",
+>         quality="high",
+>         output_format="png",
+>     )
+>     image_bytes = base64.b64decode(result.data[0].b64_json)
+>     (asset_dir / f"{filename}.png").write_bytes(image_bytes)
+> ```
 
 示例显式选择 PNG，和下方的 `.png` 文件名一致。WebP 也支持透明；若改用 WebP，保存时要改用 `.webp` 后缀。
 
@@ -131,6 +137,8 @@ amber-parfum.png: 1024x1536, 78.41% fully transparent
 botanical-oil.png: 1024x1536, 81.02% fully transparent
 ```
 
+> **关键结论**：验证 alpha 看文件、不看肉眼——`mode` 必须是 `RGBA`；透明像素占比要明显大于 0（为 0 说明整幅不透明）；也不能接近 100%（通常意味着主体没生成出来）。两个极端都应报错并重生成。同一份检查代码也能复用到其他透明素材。
+
 ## 用例一：季节性电商活动
 
 目标：同一组产品图，换四种节日背景，不重新抠图。
@@ -150,6 +158,8 @@ Do not generate replacement images or run a separate background-removal step.
 ```
 
 **要盯住的难点边缘**：透明玻璃与磨砂玻璃、香水瓶的薄纱丝带、藤条与羽毛状的蒲苇纤维、蜡烛上的细棉绳。传统去背工具容易把这些细节剪掉、加光晕，或把半透明材质压平。直接生成 alpha 通道，正是为了保住这些边缘。
+
+> **核心 Trade-off**：直接生成带 alpha 的素材，用「模型可能画进不想要的背景、必须靠代码校验」换取半透明玻璃、细纤维、薄纱与丝带等边缘不被去背工具剪坏或压平。去背工具处理干净轮廓尚可，遇到半透明和细碎边缘就会失效；而生成路线必须补上 alpha 校验、边缘评审与数值核对。
 
 ## 用例二：企业演示图表
 
@@ -173,7 +183,7 @@ Do not add a background, filled panel, frame, title, or card.
 
 用横版 `1536x1024` 给标签留空间，`quality="high"` 帮助小字清晰。
 
-**一个必须承认的边界**：模型收到的是准确数值，但生成的是位图。使用前必须逐项核对标签、数值与比例是否与源数据一致。对数字精度要求高的正式报表，应当用确定性工具渲染图表，图像生成只用于插画类元素。
+> **易错点**：模型收到的是准确数值，但它生成的是位图，标签、数值与比例都可能与源数据不符。使用前必须逐项核对；对数字精度要求高的正式报表，应当用确定性工具渲染图表，图像生成只用于插画类元素。
 
 ## 用例三：设计模板素材
 
@@ -202,7 +212,7 @@ merchandise-blank-tshirt: 正面平铺的象牙色 T 恤，胸前留空，轮廓
 merchandise-blank-sweatshirt: 同样的平铺森林绿卫衣。
 ```
 
-这三个提示词是本用例的输入，前面的四款香氛循环不会生成这些文件。先按本节的文件名分别保存 PNG 到 BTasset_dirBT，再用 Pillow 裁掉透明留白并把图案贴到胸前。
+这三个提示词是本用例的输入，前面的四款香氛循环不会生成这些文件。先按本节的文件名分别保存 PNG 到 `asset_dir`，再用 Pillow 裁掉透明留白并把图案贴到胸前。
 
 ```python
 def visible_region(image):
@@ -239,24 +249,24 @@ garment.alpha_composite(artwork, dest=(chest_x, chest_y))
 
 **1. `background="transparent"` 已经设置了，为什么还可能在结果里看到白色背景？**
 
-参考答案：先核对模型、背景参数和输出格式，再查看 alpha 通道。看上去是白色，可能只是查看器用白色显示透明区，也可能是图像里真的画进了白色底板。只描述孤立的主体有助于减少画进去的背景。
+> **参考答案**：先核对模型、背景参数和输出格式，再查看 alpha 通道。看上去是白色，可能只是查看器用白色显示透明区，也可能是图像里真的画进了白色底板。只描述孤立的主体有助于减少画进去的背景。
 
 **2. 只检查「看起来是白底」为什么不够？应该怎么验证？**
 
-参考答案：白色可能是不透明的白像素。必须检查文件本身：用 Pillow 打开后确认 `mode == "RGBA"`，再用 alpha 通道的直方图统计完全透明像素的比例。占比为 0 说明整幅不透明；接近 100% 说明主体没生成出来。两个极端都要报错或重生成。
+> **参考答案**：白色可能是不透明的白像素。必须检查文件本身：用 Pillow 打开后确认 `mode == "RGBA"`，再用 alpha 通道的直方图统计完全透明像素的比例。占比为 0 说明整幅不透明；接近 100% 说明主体没生成出来。两个极端都要报错或重生成。
 
 **3. 为什么透明素材要分别生成图表与商品，而不是在成品图上抠图？**
 
-参考答案：因为传统去背工具在处理半透明材质、细纤维、薄纱、发丝时容易剪掉细节、产生光晕或把透明压平。直接在生成阶段获得 alpha 通道，能保留这些边缘；而且素材是独立的，可以反复复用到不同背景、不同服装与不同版式上。
+> **参考答案**：因为传统去背工具在处理半透明材质、细纤维、薄纱、发丝时容易剪掉细节、产生光晕或把透明压平。直接在生成阶段获得 alpha 通道，能保留这些边缘；而且素材是独立的，可以反复复用到不同背景、不同服装与不同版式上。
 
 **4. 把设计稿贴到 T 恤上时，为什么用 `alpha_composite` 而不是 `paste`？**
 
-参考答案：`alpha_composite` 会按 alpha 通道混合，设计图的半透明边缘能与布料自然过渡；`paste` 不带遮罩时直接把矩形区域覆盖过去，透明部分会被填成黑色或白色，边缘也会出现硬切。
+> **参考答案**：`alpha_composite` 会按 alpha 通道混合，设计图的半透明边缘能与布料自然过渡；`paste` 不带遮罩时直接把矩形区域覆盖过去，透明部分会被填成黑色或白色，边缘也会出现硬切。
 
 **5. 生成企业图表时，为什么提示词要求「绘图区、网格、柱间空隙都透明」，而不只是轮廓外透明？**
 
-参考答案：因为图表要叠在深色渐变背景上，如果绘图区或网格自带浅色底，就会形成一块可见的矩形面板，破坏模板。要求内部也透明，才能让背景从柱子之间、图例周围透出来。
+> **参考答案**：因为图表要叠在深色渐变背景上，如果绘图区或网格自带浅色底，就会形成一块可见的矩形面板，破坏模板。要求内部也透明，才能让背景从柱子之间、图例周围透出来。
 
 **6. 图表素材在正式使用前必须做哪一项与视觉无关的检查？**
 
-参考答案：核对数值。模型虽然收到了准确数字，但输出是位图，标签、数值、比例都可能出错。必须逐项对照源数据；对精度要求高的正式报表，应改用确定性工具渲染，图像生成只用于插画。
+> **参考答案**：核对数值。模型虽然收到了准确数字，但输出是位图，标签、数值、比例都可能出错。必须逐项对照源数据；对精度要求高的正式报表，应改用确定性工具渲染，图像生成只用于插画。

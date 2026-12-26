@@ -2,7 +2,7 @@
 slug: 02-syntax-variables-types
 title: "Syntax, Variables and Data Types"
 summary: "Chapter 2 of the long-form course: computers follow instructions literally, so we cover Python's indentation and PEP 8, how to read error messages, and how variables, numbers, strings, booleans and operators actually work."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [computer-science]
 tags: [python, syntax, variables, data-types, operators]
@@ -27,16 +27,12 @@ The framing is explicit: every concept here is small on its own and can even loo
 | 52:07 | What programming is: precise instructions a computer can follow |
 | 53:56 | Four basic actions: store, decide, repeat, calculate |
 | 55:39 | Syntax: indentation, four spaces, colons |
-| 57:18 | PEP 8: naming, line length, spacing |
 | 57:59 | Breaking code on purpose: `SyntaxError` and reading errors in three steps |
 | 1:01:41 | Variables: assignment, naming rules, snake_case |
-| 1:06:23 | Comments: `#`, triple quotes, explaining the why |
 | 1:09:58 | Data types: int and float |
 | 1:13:37 | Strings: quotes, concatenation, repetition, `len` |
-| 1:19:44 | Booleans and comparisons |
 | 1:24:47 | Operators: arithmetic precedence, comparisons, `and`/`or`/`not`, augmented assignment |
 | 1:30:29 | f-strings: embedding variables in text |
-| 1:33:14 | String methods: `lower`, `upper`, `title`, `replace` and more |
 | 1:36:21 | First look at control flow: `if`, `else`, `elif` |
 
 ## What programming is: four basic actions
@@ -51,6 +47,8 @@ Almost every program is a combination of four actions:
 4. **Calculate**: add, subtract, compare.
 
 This chapter covers the groundwork for storing and deciding; repetition comes next.
+
+> **Key takeaway**: Programs combine four actions: store, decide, repeat, calculate.
 
 ## Syntax: hard rules and style conventions
 
@@ -92,6 +90,10 @@ print("hello world)
 ```
 
 The cause is an unclosed quote. The advice: paste an unfamiliar error and the code into an AI assistant and ask what it means; and **type the examples rather than copy-paste**, because mistakes come from quotes, brackets and spaces, and only typing them out builds the habit of spotting them.
+
+> **Pitfall**: Indentation builds the blocks (syntax); four spaces per level is a PEP 8 convention (style), and ignoring it only makes the code harder to read.
+
+> **Key takeaway**: Read errors in three steps: which line, what error, exact position.
 
 ## Variables
 
@@ -416,9 +418,6 @@ Two independent `if`s would both fire when both conditions hold, which is usuall
 
 ## Takeaways
 
-- Programs combine four actions: store, decide, repeat, calculate.
-- Indentation builds the blocks (syntax); four spaces per level is a PEP 8 convention (style), and ignoring it only makes the code harder to read.
-- Read errors in three steps: which line, what error, exact position.
 - `=` assigns, `==` compares; names use snake_case.
 - Basic types: `int`, `float`, `str`, `bool`; booleans come from comparisons.
 - `and`/`or`/`not` combine conditions; `+=` is augmented assignment.
@@ -429,21 +428,21 @@ Two independent `if`s would both fire when both conditions hold, which is usuall
 
 **1. Why does a wrong indentation break Python, when in other languages it is only formatting?**
 
-Reference answer: Python has no braces to delimit blocks; indentation itself expresses nesting. After a colon, the interpreter uses indentation to decide which lines belong to the block. Inconsistent indentation raises `IndentationError`; a wrong level can attach a statement to a different block, so the program runs but does something else. Indentation is therefore part of the syntax, not optional formatting. How many spaces per level is a separate, stylistic question: the syntax only asks that statements at the same level within a block are indented consistently, and four spaces is the value PEP 8 recommends.
+> **Reference answer**: Python has no braces to delimit blocks; indentation itself expresses nesting. After a colon, the interpreter uses indentation to decide which lines belong to the block. Inconsistent indentation raises `IndentationError`; a wrong level can attach a statement to a different block, so the program runs but does something else. Indentation is therefore part of the syntax, not optional formatting. How many spaces per level is a separate, stylistic question: the syntax only asks that statements at the same level within a block are indented consistently, and four spaces is the value PEP 8 recommends.
 
 **2. Write a condition for "allowed to drive": at least 16, has a licence, and is not drunk. Explain why `== True` is unnecessary.**
 
-Reference answer:
-
-```python
-age = 25
-has_license = True
-is_drunk = False
-
-can_drive = age >= 16 and has_license and not is_drunk
-```
-
-`has_license` already holds `True` or `False`, and `and` consumes it directly. `has_license == True` just compares it again: same result, more noise. `not is_drunk` expresses "has not been drinking" as a negation of the boolean.
+> **Reference answer**
+>
+> ```python
+> age = 25
+> has_license = True
+> is_drunk = False
+>
+> can_drive = age >= 16 and has_license and not is_drunk
+> ```
+>
+> `has_license` already holds `True` or `False`, and `and` consumes it directly. `has_license == True` just compares it again: same result, more noise. `not is_drunk` expresses "has not been drinking" as a negation of the boolean.
 
 **3. With `score = 85`, do these two blocks behave the same? What about `score = 95`?**
 
@@ -463,11 +462,11 @@ elif score >= 80:
     print("B")
 ```
 
-Reference answer: At 85 both print only B. At 95, A prints both B and A, because the two `if`s are independent and both conditions hold; B prints only A because `elif` is skipped once the first condition succeeds. Mutually exclusive grades require `elif`.
+> **Reference answer**: At 85 both print only B. At 95, A prints both B and A, because the two `if`s are independent and both conditions hold; B prints only A because `elif` is skipped once the first condition succeeds. Mutually exclusive grades require `elif`.
 
 **4. What does `print(len("Dave"))` output? And `len(" Dave ")`? What does that say about `len`?**
 
-Reference answer: `4` and `6`. `len` counts characters including spaces and trims nothing. To ignore surrounding spaces, call `strip()` first: `len(" Dave ".strip())` is 4.
+> **Reference answer**: `4` and `6`. `len` counts characters including spaces and trims nothing. To ignore surrounding spaces, call `strip()` first: `len(" Dave ".strip())` is 4.
 
 **5. Given `name = "Alice"`, what do these two lines print, and why?**
 
@@ -476,7 +475,7 @@ print(f"Hello, {name}")
 print("Hello, {name}")
 ```
 
-Reference answer: The first prints `Hello, Alice`; the second prints `Hello, {name}` literally. The leading `f` tells Python to evaluate expressions inside braces and substitute their values. Without it, braces are ordinary characters.
+> **Reference answer**: The first prints `Hello, Alice`; the second prints `Hello, {name}` literally. The leading `f` tells Python to evaluate expressions inside braces and substitute their values. Without it, braces are ordinary characters.
 
 ## How it connects
 

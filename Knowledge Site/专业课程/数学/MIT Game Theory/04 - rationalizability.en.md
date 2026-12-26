@@ -2,7 +2,7 @@
 slug: "04-rationalizability"
 title: "Rationalizability: Peeling Back \"I Know That You Know\""
 summary: "Rationality alone — playing a best response to some belief — barely constrains behaviour. Add \"I know my opponent is rational\" and then \"I know that he knows I am rational\", and the strategy sets shrink round by round; what survives is rationalizable."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -31,28 +31,19 @@ Ball warns at the start that the notation gets heavier. He also announces a simp
 | 0:00 | Rationalizability: the notation-heavy lecture |
 | 3:37 | Two sides of one coin: best response, or strictly dominated |
 | 4:39 | Rationality defined as a best response to some belief |
-| 5:48 | The definition is weak because beliefs are unconstrained |
 | 6:18 | First-order knowledge: I know my opponents are rational |
-| 9:15 | Higher-order knowledge: I know that he knows that I know |
 | 9:42 | The bimatrix example, now with player 2's payoffs |
-| 11:06 | Step one: player 1's best responses to L and R |
-| 13:12 | M is strictly dominated by $\tfrac12 T+\tfrac12 B$ |
-| 14:16 | Step one: both of player 2's strategies remain viable |
-| 15:22 | Rationality does not always eliminate anything |
 | 16:07 | Step two: each player knows the other is rational |
 | 19:38 | Step three: second-order knowledge |
-| 21:25 | Player 1 narrows to B alone |
 | 23:37 | Dominance solvable games |
 | 26:29 | Conditional best-response and conditional dominance sets |
-| 36:51 | Restating last week's theorem in set notation |
 | 46:22 | The recursion $S_i^{k+1}=\mathrm{BR}_i(S_{-i}^{k})$ |
-| 1:04:35 | Running the algorithm on the prisoner's dilemma |
 
 ## Rationality, formalised
 
 Compress the previous lecture into one sentence:
 
-> Player $i$ is **rational** if the strategy she chooses is a best response to **some** belief.
+> **Theorem (Definition of rationality)** Player $i$ is **rational** if the strategy she chooses is a best response to **some** belief.
 
 One feature deserves attention: **all the restriction sits on "best response"; the belief is unconstrained**. You may believe your opponent will do something absurd; as long as your strategy is optimal against that belief, you remain "rational".
 
@@ -78,7 +69,7 @@ This time player 2's payoffs are filled in as well (last week only player 1's we
 
 ### Step one: only mutual rationality
 
-**Player 1**: against L the three strategies pay 2, 0, −1, so T is best; against R they pay −1, 0, 2, so B is best. Both T and B are viable. What about M? It is not a best response to L or R, and last week showed it is strictly dominated by $\tfrac12 T+\tfrac12 B$, so it is **no belief's best response**. Hence
+**Player 1**: against L the three strategies pay 2, 0, −1, so T is best; against R they pay −1, 0, 2, so B is best. Both T and B are viable. What about M? It is not a best response to L or R, and last week showed it is strictly dominated by $\dfrac12 T+\dfrac12 B$, so it is **no belief's best response**. Hence
 
 $$
 S_1'=\{T,B\}.
@@ -142,7 +133,7 @@ $$
 \mathrm{SCD}_i(S_{-i}') = \left\{\, s_i \in S_i \;:\; s_i \text{ is strictly dominated given } S_{-i}' \text{ by some mixture } \sigma_i \,\right\}.
 $$
 
-Beginners routinely trip on one point, and Ball stops the lecture to ask it: whose mixed strategy is doing the dominating? **Player $i$'s own.** Beliefs are about opponents, but a dominance relation always holds between two strategies of the *same* player, because a player compares only things she can choose.
+> **Pitfall**: Beginners routinely trip on one point, and Ball stops the lecture to ask it: whose mixed strategy is doing the dominating? **Player $i$'s own.** Beliefs are about opponents, but a dominance relation always holds between two strategies of the *same* player, because a player compares only things she can choose.
 
 ### The theorem in set notation
 
@@ -159,13 +150,13 @@ The theorem generalises: **replace $S_{-i}$ with any subset $S_{-i}'$ and it sti
 
 ### Monotonicity
 
-The generalisation yields a clean monotonicity:
-
-- As $S_{-i}'$ shrinks, $\mathrm{BR}_i(S_{-i}')$ **shrinks**. Fewer admissible beliefs means fewer strategies can be optimal.
-- As $S_{-i}'$ shrinks, $\mathrm{SCD}_i(S_{-i}')$ **grows**. Fewer inequalities need checking, so it is easier to be judged dominated.
-- The two always sum to $S_i$, so one shrinking forces the other to grow.
-
-Ball explains the second by counting inequalities: dominance requires the mixture to be strictly better against **every** strategy in $S_{-i}'$, so the larger that set is, the more inequalities must hold at once and the harder dominance is to establish; conversely, the tighter the restriction, the easier the conclusion.
+> **Derivation** The generalisation yields a clean monotonicity:
+>
+> - As $S_{-i}'$ shrinks, $\mathrm{BR}_i(S_{-i}')$ **shrinks**. Fewer admissible beliefs means fewer strategies can be optimal.
+> - As $S_{-i}'$ shrinks, $\mathrm{SCD}_i(S_{-i}')$ **grows**. Fewer inequalities need checking, so it is easier to be judged dominated.
+> - The two always sum to $S_i$, so one shrinking forces the other to grow.
+>
+> Ball explains the second by counting inequalities: dominance requires the mixture to be strictly better against **every** strategy in $S_{-i}'$, so the larger that set is, the more inequalities must hold at once and the harder dominance is to establish; conversely, the tighter the restriction, the easier the conclusion.
 
 In the extreme, if $S_{-i}'$ has a single element, $\mathrm{BR}_i$ degenerates to "the set of best responses to that particular strategy" — the naive definition we started from.
 
@@ -176,11 +167,11 @@ Formalised as a recursion. The input is a **finite** strategic form game (Ball s
 - **Base case**: $S_i^{0}=S_i$ for every player.
 - **Recursion**: $S_i^{k+1}=\mathrm{BR}_i\!\left(S_{-i}^{k}\right)$.
 
-Each round keeps only the strategies that are best responses given the opponent's feasible set from the previous round. By the theorem from last week the round can equivalently be written $S_i^{k+1}=\mathrm{BR}_i(S_{-i}^{k})=S_i\setminus \mathrm{SCD}_i(S_{-i}^{k})$: keeping best responses and dropping strictly dominated strategies are two descriptions of one operation, provided dominance is allowed to use mixtures ($M$ is the case in point — no pure strategy dominates it, only $\tfrac12 T+\tfrac12 B$ does). In a finite game the process stabilises after finitely many steps, since the sets only shrink and are finite. The test for stopping is that **every** player set has stopped changing at the same time: if any set is still shrinking, keep going — in the example player 1 is unchanged at step two, but player 2 is not, so a third step is still needed.
+> **Key takeaway**: Each round keeps only the strategies that are best responses given the opponent's feasible set from the previous round. By the theorem from last week the round can equivalently be written $S_i^{k+1}=\mathrm{BR}_i(S_{-i}^{k})=S_i\setminus \mathrm{SCD}_i(S_{-i}^{k})$: keeping best responses and dropping strictly dominated strategies are two descriptions of one operation, provided dominance is allowed to use mixtures ($M$ is the case in point — no pure strategy dominates it, only $\dfrac12 T+\dfrac12 B$ does). In a finite game the process stabilises after finitely many steps, since the sets only shrink and are finite. The test for stopping is that **every** player set has stopped changing at the same time: if any set is still shrinking, keep going — in the example player 1 is unchanged at step two, but player 2 is not, so a third step is still needed.
 
 The strategies that survive are the **rationalizable** ones. A game is **dominance solvable** if the process leaves each player with exactly one strategy, yielding a unique prediction.
 
-Mind the index: the recursion reads $S_{-i}^{k}$, not $k+1$ — **always the opponent's previous round**.
+> **Pitfall**: Mind the index: the recursion reads $S_{-i}^{k}$, not $k+1$ — **always the opponent's previous round**.
 
 ### Running it on the prisoner's dilemma
 
@@ -203,24 +194,24 @@ This is also why the prisoner's dilemma is "easy": it converges in a single roun
 
 **1. Why does the definition of rationality barely constrain behaviour?**
 
-Because the restriction lands on "best response" while the belief is free. Any strategy for which **some** belief makes it optimal satisfies the definition — even a belief that assigns probability one to an obviously dominated opponent strategy. So rationality alone eliminates only strategies that are optimal under **no** belief, namely those strictly dominated by a mixture.
+> **Reference answer**: Because the restriction lands on "best response" while the belief is free. Any strategy for which **some** belief makes it optimal satisfies the definition — even a belief that assigns probability one to an obviously dominated opponent strategy. So rationality alone eliminates only strategies that are optimal under **no** belief, namely those strictly dominated by a mixture.
 
 **2. In the example, why does player 2's set not shrink in step one but does in step two?**
 
-Step one uses only "player 2 is rational". But player 2's best choice depends entirely on player 1: R against T, L against M. Her own rationality therefore rules out neither L nor R. Step two adds "player 2 knows player 1 is rational", so she knows M will not be played; over the remaining T and B, R is strictly better in both cases, and L drops out.
+> **Reference answer**: Step one uses only "player 2 is rational". But player 2's best choice depends entirely on player 1: R against T, L against M. Her own rationality therefore rules out neither L nor R. Step two adds "player 2 knows player 1 is rational", so she knows M will not be played; over the remaining T and B, R is strictly better in both cases, and L drops out.
 
 **3. If $S_{-i}'$ shrinks, why does $\mathrm{SCD}_i$ grow?**
 
-Because being dominated requires a mixture to be strictly better against **every** admissible opponent strategy. Fewer admissible strategies means fewer inequalities to satisfy at once, so the condition is easier to meet. It looks backwards but is exactly what "conditional" dominance means: the stronger the condition, the easier the conclusion.
+> **Reference answer**: Because being dominated requires a mixture to be strictly better against **every** admissible opponent strategy. Fewer admissible strategies means fewer inequalities to satisfy at once, so the condition is easier to meet. It looks backwards but is exactly what "conditional" dominance means: the stronger the condition, the easier the conclusion.
 
 **4. Why does the recursion use $S_{-i}^{k}$ rather than $S_{-i}^{k+1}$?**
 
-Because a round of elimination may only use information already established in the previous round. What I can rule out now depends on what I knew last round about your play. Allowing same-round cross-reference would turn the procedure into an implicit simultaneous equation rather than a step-by-step deduction. Crisscross dependence is the defining feature of the iteration.
+> **Reference answer**: Because a round of elimination may only use information already established in the previous round. What I can rule out now depends on what I knew last round about your play. Allowing same-round cross-reference would turn the procedure into an implicit simultaneous equation rather than a step-by-step deduction. Crisscross dependence is the defining feature of the iteration.
 
 **5. If a game is dominance solvable, does that mean players will certainly play the surviving profile?**
 
-No. Dominance solvability says: if both are rational, and each knows the other is rational, and each knows that the other knows, ad infinitum, then the only surviving profile is that one. It is a **conditional** prediction resting on that tower of knowledge. In practice people reason only two or three layers deep — as the beauty contest in lecture one showed — and then the surviving set is larger and the prediction weaker.
+> **Reference answer**: No. Dominance solvability says: if both are rational, and each knows the other is rational, and each knows that the other knows, ad infinitum, then the only surviving profile is that one. It is a **conditional** prediction resting on that tower of knowledge. In practice people reason only two or three layers deep — as the beauty contest in lecture one showed — and then the surviving set is larger and the prediction weaker.
 
 **6. Why does the algorithm require a finite game?**
 
-Because finiteness guarantees that the decreasing sequence $S_i^0 \supseteq S_i^1 \supseteq \cdots$ stabilises in finitely many steps and that each best-response set is non-empty (with a finite strategy set, a maximum is attained against any belief). With infinite strategy sets, best responses may fail to exist or the elimination may never converge. Ball says the course still uses infinite games as examples but makes no formal claims about them.
+> **Reference answer**: Because finiteness guarantees that the decreasing sequence $S_i^0 \supseteq S_i^1 \supseteq \cdots$ stabilises in finitely many steps and that each best-response set is non-empty (with a finite strategy set, a maximum is attained against any belief). With infinite strategy sets, best responses may fail to exist or the elimination may never converge. Ball says the course still uses infinite games as examples but makes no formal claims about them.

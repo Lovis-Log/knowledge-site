@@ -2,7 +2,7 @@
 slug: "05-transposes-permutations-spaces"
 title: "Transposes, Permutations, and the Vector Space R^n"
 summary: "Transposes flip rows and columns, permutation matrices reorder rows, and both obey a reversal rule. A vector space is closed under addition and scalar multiplication — which forces it to contain the zero vector."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -31,19 +31,13 @@ The first two finish the previous lecture. The third is where the course properl
 | Time | Topic |
 | --- | --- |
 | 0:21 | Permutations and elimination with row exchanges |
-| 2:06 | Exchanging rows to get a pivot |
 | 3:44 | How MATLAB records row exchanges |
-| 9:13 | The inverse of a permutation matrix |
 | 10:33 | An example of a transpose |
 | 12:52 | Symmetric matrices |
-| 15:44 | $R^TR$ is always symmetric |
 | 18:27 | The transpose rule: reverse the order |
-| 21:17 | Vectors, addition and linear combinations |
 | 26:54 | Vectors in $R^3$ |
-| 32:32 | The definition of a subspace |
 | 36:03 | All subspaces of $R^2$ |
 | 42:46 | The column space of a matrix |
-| 44:58 | The column space as a plane |
 | 47:22 | Other subspaces |
 
 ## Permutations and elimination with row exchanges
@@ -130,7 +124,7 @@ $$
 
 Entry $(1,2)$ is $1\cdot2+3\cdot3=11$, and entry $(2,1)$ is $2\cdot1+3\cdot3=11$. The equality is not a coincidence.
 
-> **One-sentence summary:** Symmetry is not luck; it is forced by the rule that transposing twice returns the original matrix.
+> **Key takeaway**: Symmetry is not luck; it is forced by the rule that transposing twice returns the original matrix.
 
 ## Vector spaces: operations first, sets second
 
@@ -149,14 +143,15 @@ $R^2$ is all pairs of real numbers; geometrically, the whole plane. $R^3$ is thr
 
 Convention: the course uses **column vectors**.
 
-### Why zero must be included
+> **Derivation**: Why zero must be included
+>
+> Take the plane with the origin removed. It is not a vector space:
+>
+> - multiply $[3,2]^T$ by $0$ and the result $[0,0]^T$ is missing;
+> - add $[3,2]^T$ and $[-3,-2]^T$ and you return to the origin, which is also missing.
+>
+> So **every vector space contains the zero vector**. This is not an extra axiom; it follows from closure under scalar multiplication.
 
-Take the plane with the origin removed. It is not a vector space:
-
-- multiply $[3,2]^T$ by $0$ and the result $[0,0]^T$ is missing;
-- add $[3,2]^T$ and $[-3,-2]^T$ and you return to the origin, which is also missing.
-
-So **every vector space contains the zero vector**. This is not an extra axiom; it follows from closure under scalar multiplication.
 
 ### Counterexample: the first quadrant
 
@@ -232,35 +227,37 @@ Take five vectors in $R^{10}$. Their combinations form some subspace. It cannot 
 - The subspaces of $R^2$ are the whole space, lines through the origin, and $\{\mathbf{0}\}$.
 - The column space consists of all linear combinations of the columns; it is always a subspace.
 
+> **Pitfall**: Dropping one of the two closure laws, or treating the first quadrant as a subspace: missing the zero vector or negative multiples immediately breaks the subspace condition.
+
 ## Check your understanding
 
 **1. Why is the inverse of a permutation matrix its transpose? Use "swap twice and you are back".**
 
-Reference answer: A permutation matrix rearranges rows once; its inverse must undo that rearrangement, i.e. permute back. Row swap is the basic case: swapping twice restores the original, so a single swap matrix satisfies $P^2=I$, and it is symmetric ($P^T=P$), hence $P^{-1}=P=P^T$. A general permutation is a composite of swaps, and transposing reverses the order of the composite, which is exactly what undoing requires. Formally $P^TP=I$: the columns of $P$ are mutually orthogonal standard basis vectors, so the dot product of row $i$ of $P^T$ with column $j$ of $P$ is $1$ only when $i=j$.
+> **Reference answer**: A permutation matrix rearranges rows once; its inverse must undo that rearrangement, i.e. permute back. Row swap is the basic case: swapping twice restores the original, so a single swap matrix satisfies $P^2=I$, and it is symmetric ($P^T=P$), hence $P^{-1}=P=P^T$. A general permutation is a composite of swaps, and transposing reverses the order of the composite, which is exactly what undoing requires. Formally $P^TP=I$: the columns of $P$ are mutually orthogonal standard basis vectors, so the dot product of row $i$ of $P^T$ with column $j$ of $P$ is $1$ only when $i=j$.
 
 **2. Write the two-line proof that $R^T R$ is symmetric and identify where $(AB)^T=B^T A^T$ is used.**
 
-Reference answer:
-$$
-(R^T R)^T=R^T(R^T)^T=R^T R .
-$$
-The first step is the reversed-order rule $(AB)^T=B^TA^T$ with $A=R^T$ and $B=R$; the second uses $(R^T)^T=R$. Hence $(R^TR)^T=R^TR$, which is symmetry by definition. For the $R$ in the lecture, $R^TR=\begin{bmatrix}10&11&7\\11&13&11\\7&11&17\end{bmatrix}$, and entries $(1,2)$ and $(2,1)$ are both $1\cdot2+3\cdot3=11$ — not a coincidence.
+> **Reference answer**: 
+> $$
+> (R^T R)^T=R^T(R^T)^T=R^T R .
+> $$
+> The first step is the reversed-order rule $(AB)^T=B^TA^T$ with $A=R^T$ and $B=R$; the second uses $(R^T)^T=R$. Hence $(R^TR)^T=R^TR$, which is symmetry by definition. For the $R$ in the lecture, $R^TR=\begin{bmatrix}10&11&7\\11&13&11\\7&11&17\end{bmatrix}$, and entries $(1,2)$ and $(2,1)$ are both $1\cdot2+3\cdot3=11$ — not a coincidence.
 
 **3. Why is the first quadrant not a subspace of $R^2$? Give a concrete counterexample.**
 
-Reference answer: A subspace must be closed under scalar multiplication, and the first quadrant is not. Take $\mathbf{v}=[3,2]^T$, which lies in the quadrant, and $c=-5$:
-$$
-c\mathbf{v}=\begin{bmatrix}-15\\-10\end{bmatrix},
-$$
-both coordinates negative, in the third quadrant. The quadrant is closed under addition and nonnegative scaling only; a general scalar breaks closure, so it is not a subspace.
+> **Reference answer**: A subspace must be closed under scalar multiplication, and the first quadrant is not. Take $\mathbf{v}=[3,2]^T$, which lies in the quadrant, and $c=-5$:
+> $$
+> c\mathbf{v}=\begin{bmatrix}-15\\-10\end{bmatrix},
+> $$
+> both coordinates negative, in the third quadrant. The quadrant is closed under addition and nonnegative scaling only; a general scalar breaks closure, so it is not a subspace.
 
 **4. Why is a line not through the origin not a subspace?**
 
-Reference answer: A subspace must contain the zero vector. Take any $\mathbf{v}\ne\mathbf{0}$ on a line $L$ that misses the origin; then $0\cdot\mathbf{v}=\mathbf{0}$, so if $L$ were a subspace the origin would have to lie on it — contradiction. Geometrically, scaling a point on the line down to zero jumps off the line.
+> **Reference answer**: A subspace must contain the zero vector. Take any $\mathbf{v}\ne\mathbf{0}$ on a line $L$ that misses the origin; then $0\cdot\mathbf{v}=\mathbf{0}$, so if $L$ were a subspace the origin would have to lie on it — contradiction. Geometrically, scaling a point on the line down to zero jumps off the line.
 
 **5. For $A=\begin{bmatrix}1&3\\2&3\\4&1\end{bmatrix}$, explain why its column space is a plane rather than all of $R^3$.**
 
-Reference answer: $A$ has only two columns, $\mathbf{c}_1=[1,2,4]^T$ and $\mathbf{c}_2=[3,3,1]^T$, and they are not multiples of each other (the ratios $3,\ \dfrac{3}{2},\ \dfrac{1}{4}$ differ), so they are independent. Two independent vectors in $R^3$ span a two-dimensional subspace, a plane through the origin. It cannot be all of $R^3$: reaching every point needs three directions, while $x_1\mathbf{c}_1+x_2\mathbf{c}_2$ has only two degrees of freedom, so vectors off the plane are unreachable.
+> **Reference answer**: $A$ has only two columns, $\mathbf{c}_1=[1,2,4]^T$ and $\mathbf{c}_2=[3,3,1]^T$, and they are not multiples of each other (the ratios $3,\ \dfrac{3}{2},\ \dfrac{1}{4}$ differ), so they are independent. Two independent vectors in $R^3$ span a two-dimensional subspace, a plane through the origin. It cannot be all of $R^3$: reaching every point needs three directions, while $x_1\mathbf{c}_1+x_2\mathbf{c}_2$ has only two degrees of freedom, so vectors off the plane are unreachable.
 
 ## How it connects
 

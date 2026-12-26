@@ -66,7 +66,7 @@ sources:
 | [9]–[10] | 展开 | 俄乌、以巴、伊朗都存在可谈的窗口，他有条件却没行动 | 评论（作者认为窗口存在） |
 | [11]–[12] | 收束 | 他危险在于「听上去合理」，且可能成为接班人 | 评论 |
 
-阅读提醒：这是评论而非报道。文中「世界着火」「丧钟」「殖民总督」都是作者的比喻，不是对事件的中性描述；引用其判断时要写成「作者认为」，不能当作事实转述。文中的引语也只代表说话者立场，包括特朗普自夸的「历史性突破」。
+> **阅读提醒**：这是评论而非报道。文中「世界着火」「丧钟」「殖民总督」都是作者的比喻，不是对事件的中性描述；引用其判断时要写成「作者认为」，不能当作事实转述。文中的引语也只代表说话者立场，包括特朗普自夸的「历史性突破」。
 
 ## 地道表达
 
@@ -86,6 +86,8 @@ sources:
 | **toe the line** | [8] "Now he toes Trump's ingratiating line on Beijing" | 顺从既定立场；toe 不要与 tow 混用 | 仅新闻评论 | 写作改用 *comply with*：*The agency complied with the new rules.* 该机构遵守了新规定。 |
 | **stand up and be counted** | [9] "if only he would stand up and be counted" | 公开表态并承担责任 | 写作 | *Voters expect leaders to stand up and be counted on such issues.* 选民期待领导人在此类问题上明确表态。 |
 | **dig someone out** | [10] "He needs someone to dig him out." | 把人从困境中拉出来；口语化 | 口语 | *The team dug itself out of a two-goal deficit.* 球队扳回两球劣势。 |
+
+> **核心表达**：**loom**（逼近，多指坏事临头）；**flatly reject**（断然拒绝）；**sound a death knell**（敲响丧钟，喻宣告终结）；**toe the line**（顺从既定立场）。
 
 ## 术语与黑话补充
 

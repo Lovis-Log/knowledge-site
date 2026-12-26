@@ -2,7 +2,7 @@
 slug: "05-euler-formula-physics"
 title: "The Physics of Euler's Formula: e^{st} and the s-Plane"
 summary: "Read e^{st} as a motion whose velocity is always the position multiplied by s. Real s stretches, imaginary s spins at constant speed, and complex s spirals. The spring equation forces complex roots, and with them the s-plane."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [euler-formula, complex-exponential, harmonic-oscillator, s-plane]
@@ -25,6 +25,8 @@ Two threads run through it and merge at the end:
 
 They meet on the $s$-plane, where every point encodes a whole behaviour: growth, decay, or oscillation.
 
+> **Key takeaway**: $e^{st}$ is a motion whose velocity is always $s$ times its position: the real part sets growth or decay and the imaginary part sets rotation speed, unifying all exponential behaviours on the $s$-plane.
+
 ## Timeline
 
 | Time | Topic |
@@ -35,7 +37,7 @@ They meet on the $s$-plane, where every point encodes a whole behaviour: growth,
 | 6:59 | The $s$-plane: each point corresponds to one exponential |
 | 9:57 | The spring: mass, restoring force, damping |
 | 12:49 | Guessing $e^{st}$: a trick that looks arbitrary |
-| 14:18 | No damping: $s=\pm i\sqrt{k/m}$, purely imaginary roots |
+| 14:18 | No damping: $s=\pm i\sqrt{\dfrac{k}{m}}$, purely imaginary roots |
 | 16:13 | Adding the two complex solutions yields a real cosine |
 | 19:57 | Adding damping: complex roots with negative real part |
 | 22:51 | Forced oscillation: prisms and driven oscillators |
@@ -141,17 +143,17 @@ $$
 
 ### No damping: purely imaginary roots
 
-Set $\mu=0$. Solving and taking the square root,
-
-$$
-s=\pm\sqrt{-\frac{k}{m}}=\pm i\sqrt{\frac{k}{m}} .
-$$
-
-Both $k$ and $m$ are positive, so **$i$ enters whether you want it or not**.
-
-Write $\omega=\sqrt{k/m}$. Recall what $s$ means: solutions look like $e^{st}$, and a purely imaginary $s$ means rotation in the complex plane — oscillation.
-
-This is odd: the position of a mass is obviously real, so why a complex solution? But the qualitative feature matches, and so does the quantitative side: increase $k$ (a stiffer spring) and $\omega$ grows, so the oscillation speeds up — exactly what intuition predicts.
+> **Derivation**: Set $\mu=0$. Solving and taking the square root,
+>
+> $$
+> s=\pm\sqrt{-\frac{k}{m}}=\pm i\sqrt{\frac{k}{m}} .
+> $$
+>
+> Both $k$ and $m$ are positive, so **$i$ enters whether you want it or not**.
+>
+> Write $\omega=\sqrt{\dfrac{k}{m}}$. Recall what $s$ means: solutions look like $e^{st}$, and a purely imaginary $s$ means rotation in the complex plane — oscillation.
+>
+> This is odd: the position of a mass is obviously real, so why a complex solution? But the qualitative feature matches, and so does the quantitative side: increase $k$ (a stiffer spring) and $\omega$ grows, so the oscillation speeds up — exactly what intuition predicts.
 
 ### From complex to real solutions
 
@@ -165,7 +167,7 @@ Those scaling constants need not be real — they can be complex, in which case 
 
 ### Why not just use cosines and sines?
 
-At this point a fair objection: this is needless complication. If the strategy is "guess a function with a free parameter", why not guess a cosine? Indeed, with frequency set to $\sqrt{k/m}$, both cosine and sine solve the equation, and linear combinations give the full family.
+At this point a fair objection: this is needless complication. If the strategy is "guess a function with a free parameter", why not guess a cosine? Indeed, with frequency set to $\sqrt{\dfrac{k}{m}}$, both cosine and sine solve the equation, and linear combinations give the full family.
 
 That is a **change of coordinates**, and a more natural one when only real solutions matter — just take real coefficients.
 
@@ -180,6 +182,12 @@ That is the case described earlier: negative real part decays, imaginary part os
 There is a nice extra: increase $\mu$ enough and the roots lose their imaginary parts entirely, leaving pure decay with no oscillation. That regime is called **overdamped**.
 
 The whole model is the **damped harmonic oscillator**, one of the most fundamental in physics; understanding it is worthwhile on its own.
+
+Drag time or vary the initial phase to compare the rotating vector's projection on the unit circle with the cosine curve on the right, reading the real part of $e^{i\omega t}$ as the actual oscillation.
+
+```interactive
+scene: shm-phasor
+```
 
 ## General linear equations
 
@@ -205,6 +213,8 @@ The solution family is no longer a freely tuned combination of exponentials, and
 
 This is a common outcome: real-world differential equations tend to have solutions that are particular combinations of exponentials. That ubiquity is why engineers benefit from reading points on the $s$-plane as growth, decay, and oscillation.
 
+> **Pitfall**: Substituting $e^{st}$ factors out an exponential that is never zero, so the remaining polynomial must vanish; purely imaginary roots give complex solutions, and real physical displacement comes from combining conjugate pairs.
+
 ## Takeaways
 
 - $e^{st}$ can be read as a motion whose velocity is always the position multiplied by $s$.
@@ -213,7 +223,7 @@ This is a common outcome: real-world differential equations tend to have solutio
 - The "own derivative" property reveals behaviour better than the series computation.
 - On the $s$-plane, the imaginary part is angular frequency and the real part the growth or decay rate.
 - Substituting $e^{st}$ into $m\ddot x+\mu\dot x+kx=0$ gives $ms^2+\mu s+k=0$: calculus becomes algebra.
-- Without damping, $s=\pm i\sqrt{k/m}$: purely imaginary roots mean oscillation. Damping gives roots a negative real part and the motion decays while oscillating; enough damping makes it overdamped.
+- Without damping, $s=\pm i\sqrt{\dfrac{k}{m}}$: purely imaginary roots mean oscillation. Damping gives roots a negative real part and the motion decays while oscillating; enough damping makes it overdamped.
 - The solution family is a sum of scaled exponentials, with coefficients set by initial conditions.
 - For a general $n$th-order linear equation, the fundamental theorem of algebra supplies $n$ roots.
 - Forced problems keep the exponential form but constrain the coefficients — exactly the problem the Laplace transform is built for.
@@ -222,23 +232,23 @@ This is a common outcome: real-world differential equations tend to have solutio
 
 **1. Use "velocity is s times position" to explain why $s=-0.5$ gives exponential decay.**
 
-Reference answer: with $s=-0.5$, velocity is the position rotated 180 degrees and halved. When the position is positive the velocity is negative, so the point moves left; the closer it gets to the origin, the smaller the position and the proportionally smaller the speed. It approaches zero forever without arriving, slowing as it goes — the picture of exponential decay. Because the ratio is fixed, equal time intervals shrink the remaining amount by equal factors.
+> **Reference answer**: with $s=-0.5$, velocity is the position rotated 180 degrees and halved. When the position is positive the velocity is negative, so the point moves left; the closer it gets to the origin, the smaller the position and the proportionally smaller the speed. It approaches zero forever without arriving, slowing as it goes — the picture of exponential decay. Because the ratio is fixed, equal time intervals shrink the remaining amount by equal factors.
 
 **2. Why must $e^{it}$ move on a circle?**
 
-Reference answer: multiplying by $i$ rotates by 90 degrees, so the equation demands that velocity be perpendicular to position and of equal length. Perpendicularity means the length of the position vector does not change (its rate of change is the dot product of position and velocity, which vanishes when they are perpendicular), confining the path to a circle about the origin. Equal length means constant speed of 1, one unit of arc per unit of time. Together they give uniform circular motion.
+> **Reference answer**: multiplying by $i$ rotates by 90 degrees, so the equation demands that velocity be perpendicular to position and of equal length. Perpendicularity means the length of the position vector does not change (its rate of change is the dot product of position and velocity, which vanishes when they are perpendicular), confining the path to a circle about the origin. Equal length means constant speed of 1, one unit of arc per unit of time. Together they give uniform circular motion.
 
 **3. What happens when $x=e^{st}$ is substituted into $m\ddot x+\mu\dot x+kx=0$, and why can the exponential be dropped?**
 
-Reference answer: every term acquires a factor $e^{st}$, giving $e^{st}(ms^2+\mu s+k)=0$. An exponential is never zero, so the equation holds exactly when the bracket vanishes: $ms^2+\mu s+k=0$. The differential equation collapses into a quadratic in $s$, and its roots give the admissible $s$ values.
+> **Reference answer**: every term acquires a factor $e^{st}$, giving $e^{st}(ms^2+\mu s+k)=0$. An exponential is never zero, so the equation holds exactly when the bracket vanishes: $ms^2+\mu s+k=0$. The differential equation collapses into a quadratic in $s$, and its roots give the admissible $s$ values.
 
 **4. The undamped case yields purely imaginary $s$. Does that contradict the fact that position must be real?**
 
-Reference answer: no. Purely imaginary $s$ produces complex-valued solutions $e^{\pm i\omega t}$, which are not themselves physical. Real solutions are built from them: adding the two gives $2\cos\omega t$, which lies on the real axis. More generally, linearity means any complex-linear combination of the two solutions is a solution, and conjugate coefficients produce real results. The complex solutions are intermediate objects; real solutions form a subfamily.
+> **Reference answer**: no. Purely imaginary $s$ produces complex-valued solutions $e^{\pm i\omega t}$, which are not themselves physical. Real solutions are built from them: adding the two gives $2\cos\omega t$, which lies on the real axis. More generally, linearity means any complex-linear combination of the two solutions is a solution, and conjugate coefficients produce real results. The complex solutions are intermediate objects; real solutions form a subfamily.
 
 **5. Why does damping push the roots off the imaginary axis, and why does strong damping put them back on the real axis?**
 
-Reference answer: the damping term contributes $\mu s$ to the polynomial, reducing the discriminant. While the discriminant stays negative the roots form a conjugate pair with real part $-\dfrac{\mu}{2m}<0$, so the motion oscillates and decays — the roots move from the imaginary axis into the left half-plane. Once damping is large enough that the discriminant is non-negative, the roots become two negative real numbers, the imaginary part disappears, and the motion is pure decay without oscillation, which is overdamping. In every case the roots stay in the left half-plane, reflecting energy loss.
+> **Reference answer**: the damping term contributes $\mu s$ to the polynomial, reducing the discriminant. While the discriminant stays negative the roots form a conjugate pair with real part $-\dfrac{\mu}{2m}<0$, so the motion oscillates and decays — the roots move from the imaginary axis into the left half-plane. Once damping is large enough that the discriminant is non-negative, the roots become two negative real numbers, the imaginary part disappears, and the motion is pure decay without oscillation, which is overdamping. In every case the roots stay in the left half-plane, reflecting energy loss.
 
 ## How it connects
 

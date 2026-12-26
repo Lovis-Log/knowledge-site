@@ -2,7 +2,7 @@
 slug: "06-imperfect-competition"
 title: "Imperfect Competition: Monopoly Markups, Cournot Quantities, Bertrand Prices"
 summary: "Writing 'a few firms selling the same good' as a game: first why and how much a monopolist marks up, then a comparison of simultaneous quantity choice (Cournot) and simultaneous price choice (Bertrand), and why the latter drives price to marginal cost with only two firms."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -40,21 +40,13 @@ The technical route is uniform. Specify demand (an assumption about consumers), 
 | --- | --- |
 | 0:00 | Review: $S^\infty$, and DSE ⊆ pure NE ⊆ support of mixed NE |
 | 3:58 | Imperfect competition sits between perfect competition and monopoly |
-| 5:39 | Price takers and market power: wheat, oil, mobile carriers |
 | 8:02 | Three sources of market power: location, differentiation, patents |
-| 12:08 | What counts as a monopoly depends on the set of substitutes |
-| 14:14 | Three apple consumers and individual demand |
 | 17:30 | Aggregating into a step-shaped market demand curve |
-| 22:27 | Inverse demand $P(Q)$ and demand $Q(P)$ are one correspondence |
 | 23:44 | The monopoly problem: constant marginal cost and the profit rectangle |
-| 30:21 | The trade-off between per-unit profit and units sold |
-| 34:32 | The first-order condition gives $p^\ast=\frac{1+c}{2}$ |
-| 38:02 | The markup $p^\ast=c+\frac{1-c}{2}$ |
+| 34:32 | The first-order condition gives $p^\ast=\dfrac{1+c}{2}$ |
 | 40:50 | Cournot (1838) versus Bertrand (1883): quantities or prices |
-| 49:02 | Cournot profits and the best response $\frac{1-q_2-c}{2}$ |
-| 56:30 | Symmetric equilibrium $\frac{1-c}{3}$, a smaller markup than monopoly |
-| 58:22 | $n$ firms: $q^\ast=\frac{1-c}{n+1}$, $p\to c$, $Q\to 1-c$ |
-| 1:07:11 | Bertrand's piecewise payoff and the four-case best response |
+| 49:02 | Cournot profits and the best response $\dfrac{1-q_2-c}{2}$ |
+| 56:30 | Symmetric equilibrium $\dfrac{1-c}{3}$, a smaller markup than monopoly |
 | 1:19:31 | The unique equilibrium $p_1=p_2=c$: two firms are enough |
 
 ## From price taker to monopolist
@@ -111,31 +103,31 @@ The whole tension of the problem sits in that expression. Raise the price and ea
 
 Geometry makes it vivid. In the $(Q,p)$ plane demand runs from $(0,1)$ to $(1,0)$ and cost is a horizontal line at height $c$. At price $p$ the rectangle has width $1-p$ and height $p-c$, and its area is profit.
 
-The key observation: the rectangle's "perimeter parameter"
-
-$$
-(p-c)+(1-p)=1-c
-$$
-
-**does not depend on $p$**. So the monopolist's problem is: given a fixed perimeter, find the rectangle of largest area. The answer is a square, so
-
-$$
-p-c=1-p\;\Longrightarrow\;p^\ast=\frac{1+c}{2}.
-$$
-
-Check with calculus. By the product rule,
-
-$$
-\pi'(p)=\frac{d}{dp}(p-c)\cdot(1-p)+(p-c)\cdot\frac{d}{dp}(1-p)=1\cdot(1-p)+(p-c)(-1),
-$$
-
-which simplifies to
-
-$$
-\pi'(p)=1-p-p+c=1+c-2p .
-$$
-
-Setting it to zero gives $p^\ast=\dfrac{1+c}{2}$. The second derivative is $-2<0$, so this is indeed the maximiser (the function is concave).
+> **Derivation** The key observation: the rectangle's "perimeter parameter"
+>
+> $$
+> (p-c)+(1-p)=1-c
+> $$
+>
+> **does not depend on $p$**. So the monopolist's problem is: given a fixed perimeter, find the rectangle of largest area. The answer is a square, so
+>
+> $$
+> p-c=1-p\;\Longrightarrow\;p^\ast=\frac{1+c}{2}.
+> $$
+>
+> Check with calculus. By the product rule,
+>
+> $$
+> \pi'(p)=\frac{d}{dp}(p-c)\cdot(1-p)+(p-c)\cdot\frac{d}{dp}(1-p)=1\cdot(1-p)+(p-c)(-1),
+> $$
+>
+> which simplifies to
+>
+> $$
+> \pi'(p)=1-p-p+c=1+c-2p .
+> $$
+>
+> Setting it to zero gives $p^\ast=\dfrac{1+c}{2}$. The second derivative is $-2<0$, so this is indeed the maximiser (the function is concave).
 
 Substituting back:
 
@@ -152,7 +144,7 @@ $$
 
 The first term is cost; the second is the **markup** — the gap between what you pay and what it costs to produce. Ball's restaurant example: chicken breast you could buy cheaply at a grocery store costs three times as much in a restaurant, and the difference is the markup.
 
-What the expression says is that **a monopolist never prices at cost**, and that the markup shrinks as $c$ rises (a higher cost leaves less absolute room) even though the price itself rises. Both directions are intuitive: expensive things sell for more, but the excess over cost is smaller.
+> **Key takeaway**: What the expression says is that **a monopolist never prices at cost**, and that the markup shrinks as $c$ rises (a higher cost leaves less absolute room) even though the price itself rises. Both directions are intuitive: expensive things sell for more, but the excess over cost is smaller.
 
 It is also worth confirming that the optimum is interior. At $p=1$ nobody buys and profit is 0; at $p=c$ many buy but nothing is earned per unit and profit is again 0; at $p<c$ revenue falls below cost and profit is negative. All three endpoints are worse than an interior point, and $\pi$ is concave, so the first-order solution is the global maximum. That habit — solve the interior case, then verify the boundary — recurs throughout the applications.
 
@@ -177,7 +169,7 @@ $$
 \mathrm{BR}_2(q_1)=\frac{1-q_1-c}{2}.
 $$
 
-Both best-response lines have slope $-\tfrac12$. The economic reading: **each extra unit the rival produces cuts my optimal output by half a unit**. Ball has the room explain the sign — the rival's extra output lowers the price, and at a lower price it is not worth producing as much.
+Both best-response lines have slope $-\dfrac12$. The economic reading: **each extra unit the rival produces cuts my optimal output by half a unit**. Ball has the room explain the sign — the rival's extra output lowers the price, and at a lower price it is not worth producing as much.
 
 Both lines slope down, a relation called strategic substitutes: you do more, I do less. The sign matters, because it guarantees a single crossing. Written as $q_1$ against $q_2$, one line has slope $-\dfrac{1}{2}$ and the other $-2$; a shallow line and a steep line cross exactly once, so the equilibrium is unique.
 
@@ -187,26 +179,26 @@ $$
 q_1^\ast=\frac{1-q_2^\ast-c}{2},\qquad q_2^\ast=\frac{1-q_1^\ast-c}{2}.
 $$
 
-Guess symmetry, $q_1^\ast=q_2^\ast=q$, and substitute into one equation:
-
-$$
-q=\frac{1-q-c}{2}\;\Longrightarrow\;2q=1-c-q\;\Longrightarrow\;3q=1-c\;\Longrightarrow\;q^\ast=\frac{1-c}{3}.
-$$
-
-The price:
-
-$$
-p^\ast=1-2\cdot\frac{1-c}{3}=\frac{3-2+2c}{3}=\frac{1+2c}{3}=c+\frac{1-c}{3}.
-$$
-
-Isolating the markup gives the first substantive result of the lecture:
+> **Derivation** Guess symmetry, $q_1^\ast=q_2^\ast=q$, and substitute into one equation:
+>
+> $$
+> q=\frac{1-q-c}{2}\;\Longrightarrow\;2q=1-c-q\;\Longrightarrow\;3q=1-c\;\Longrightarrow\;q^\ast=\frac{1-c}{3}.
+> $$
+>
+> The price:
+>
+> $$
+> p^\ast=1-2\cdot\frac{1-c}{3}=\frac{3-2+2c}{3}=\frac{1+2c}{3}=c+\frac{1-c}{3}.
+> $$
+>
+> Isolating the markup gives the first substantive result of the lecture:
 
 | Market structure | Markup |
 | --- | --- |
-| Monopoly | $\frac{1-c}{2}$ |
-| Two-firm Cournot | $\frac{1-c}{3}$ |
+| Monopoly | $\dfrac{1-c}{2}$ |
+| Two-firm Cournot | $\dfrac{1-c}{3}$ |
 
-Since $\frac{1-c}{3}<\frac{1-c}{2}$, competition compresses the markup. But note that it does **not** compress it to zero: each firm retains some market power, because each understands that producing less would raise the price and thereby benefit the rival. That externality keeps both from expanding to the competitive quantity.
+> **Key takeaway**: Since $\dfrac{1-c}{3}<\dfrac{1-c}{2}$, competition compresses the markup. But note that it does **not** compress it to zero: each firm retains some market power, because each understands that producing less would raise the price and thereby benefit the rival. That externality keeps both from expanding to the competitive quantity.
 
 ## $n$ firms, and what "efficient" means
 
@@ -218,15 +210,15 @@ Q^\ast=\frac{n(1-c)}{n+1},\qquad
 p^\ast=c+\frac{1-c}{n+1}.
 $$
 
-It takes two lines to check. With the other $n-1$ firms shipping $Q_{-i}$, firm $i$ maximises $q_i(1-Q_{-i}-q_i-c)$ — the same $x(a-x)$ problem as before — so $q_i=\frac{1-Q_{-i}-c}{2}$; in the symmetric equilibrium $Q_{-i}=(n-1)q$, which gives $(n+1)q=1-c$.
+It takes two lines to check. With the other $n-1$ firms shipping $Q_{-i}$, firm $i$ maximises $q_i(1-Q_{-i}-q_i-c)$ — the same $x(a-x)$ problem as before — so $q_i=\dfrac{1-Q_{-i}-c}{2}$; in the symmetric equilibrium $Q_{-i}=(n-1)q$, which gives $(n+1)q=1-c$.
 
 Three things deserve separate attention:
 
 - **Individual output falls in $n$.** The more firms there are, the smaller the residual demand I can capture; the others are already dragging the price down, so there is less point shipping more.
-- **Total output rises in $n$.** Since $\frac{n}{n+1}\to 1$, we get $Q^\ast\to 1-c$.
-- **Price falls in $n$ and the markup tends to zero.** With $\frac{1-c}{n+1}\to 0$, $p^\ast\to c$.
+- **Total output rises in $n$.** Since $\dfrac{n}{n+1}\to 1$, we get $Q^\ast\to 1-c$.
+- **Price falls in $n$ and the markup tends to zero.** With $\dfrac{1-c}{n+1}\to 0$, $p^\ast\to c$.
 
-The limit is perfect competition: price equals marginal cost and the markup vanishes. This also explains why the formula at $n=1$ returns $\frac{1-c}{2}$, precisely the monopoly quantity — with a single firm, choosing price and choosing quantity are equivalent.
+The limit is perfect competition: price equals marginal cost and the markup vanishes. This also explains why the formula at $n=1$ returns $\dfrac{1-c}{2}$, precisely the monopoly quantity — with a single firm, choosing price and choosing quantity are equivalent.
 
 So what is special about $1-c$? Ball calls it the **efficient quantity**. To see why, read demand differently: suppose everyone buys at most one unit, so that $Q(p)$ is the number of people whose value is at least $p$. Then
 
@@ -249,7 +241,7 @@ $$
 \begin{cases}
 0, & p_1>p_2,\\[2pt]
 (p_1-c)(1-p_1), & p_1<p_2,\\[2pt]
-\dfrac{(p_1-c)(1-p_1)}{2}, & p_1=p_2 .
+\frac{(p_1-c)(1-p_1)}{2}, & p_1=p_2 .
 \end{cases}
 $$
 
@@ -273,11 +265,11 @@ $$
 
 Note the **closed** interval, unlike the previous case. The difference: when the rival is strictly below cost, matching means splitting a loss; when the rival is exactly at cost, matching means splitting zero.
 
-**Case three: $c<p_2\le\frac{1+c}{2}$.** Now there is positive profit to take, and I want to be **just barely cheaper**, capturing the whole market. The upper bound is exactly the monopoly price computed in the monopoly section: below it $(p-c)(1-p)$ is still rising in $p$, so the closer I sit to $p_2$ the more I earn, while matching only splits the market. The trouble is that "barely" has no minimum: a dollar cheaper is worse than a cent cheaper, a cent worse than half a cent. So in this range the best response is **empty** — no optimal price exists.
+**Case three: $c<p_2\le\dfrac{1+c}{2}$.** Now there is positive profit to take, and I want to be **just barely cheaper**, capturing the whole market. The upper bound is exactly the monopoly price computed in the monopoly section: below it $(p-c)(1-p)$ is still rising in $p$, so the closer I sit to $p_2$ the more I earn, while matching only splits the market. The trouble is that "barely" has no minimum: a dollar cheaper is worse than a cent cheaper, a cent worse than half a cent. So in this range the best response is **empty** — no optimal price exists.
 
-Ball deliberately rings a warning bell here: when a conclusion looks like a mathematical artefact, ask whether the density of the reals is doing the work rather than the economics. He redoes the analysis with prices restricted to a finite grid of cents, and the conclusions are essentially unchanged. The empty set is technical and does not disturb the equilibrium.
+> **Pitfall**: Ball deliberately rings a warning bell here: when a conclusion looks like a mathematical artefact, ask whether the density of the reals is doing the work rather than the economics. He redoes the analysis with prices restricted to a finite grid of cents, and the conclusions are essentially unchanged. The empty set is technical and does not disturb the equilibrium.
 
-**Case four: $p_2>\frac{1+c}{2}$.** The rival's price is absurdly high, so I am effectively a monopolist and should simply charge the monopoly price:
+**Case four: $p_2>\dfrac{1+c}{2}$.** The rival's price is absurdly high, so I am effectively a monopolist and should simply charge the monopoly price:
 
 $$
 \mathrm{BR}_1(p_2)=\left\{\frac{1+c}{2}\right\}.
@@ -293,15 +285,15 @@ $$
 
 Verify it: given a rival at $c$, charging more sells nothing (profit 0), charging less loses money on every unit (negative profit), charging $c$ earns 0. Nothing is strictly better, so it is a Nash equilibrium. Uniqueness takes longer: if both are above $c$ but unequal, the higher-priced firm sells nothing and can take the whole market by pricing below $\min\{p_2,1\}$; if they are equal and above $c$, each wants to shave a hair and take everything; if one sits exactly at $c$ and the other is higher, the low one can raise its price slightly, stay under the rival, and earn a positive profit; if either is below $c$, that firm is losing money and prefers to move to $c$. Every other configuration is eliminated.
 
-The second substantive conclusion follows: **the competitive outcome that Cournot reaches only in the limit, Bertrand reaches with two firms**. The motive to "cut by a hair and take the entire market" is extremely strong, and it pushes the price all the way to cost. Model choice is therefore not a technicality — with the same two firms, one model predicts a markup of $\frac{1-c}{3}$ and the other predicts zero.
+> **Key takeaway**: The second substantive conclusion follows: **the competitive outcome that Cournot reaches only in the limit, Bertrand reaches with two firms**. The motive to "cut by a hair and take the entire market" is extremely strong, and it pushes the price all the way to cost. Model choice is therefore not a technicality — with the same two firms, one model predicts a markup of $\dfrac{1-c}{3}$ and the other predicts zero.
 
 Finally, the boundaries. Bertrand's conclusion rests on three assumptions: perfectly homogeneous products, no capacity constraints, and fully informed consumers. None of the three holds for mobile plans, airlines, or coffee, so observing prices above marginal cost is not a refutation. Ball's stance: both models are reasonable and they disagree sharply, so the intellectual work is deciding which one the market in front of you resembles.
 
 ## What this lecture establishes
 
 1. Imperfect competition sits between perfect competition and monopoly, and its marker is **market power**: production or pricing decisions move the market price. Its sources include few firms, location and transport costs, product differentiation, and government-granted exclusivity.
-2. The monopolist's optimal price is $p^\ast=\frac{1+c}{2}$, decomposable as $c+\frac{1-c}{2}$: **cost plus a markup**. Geometrically it makes the profit rectangle a square at fixed perimeter.
-3. In Cournot, firms choose quantities and the market sets the price. The symmetric equilibrium is $q^\ast=\frac{1-c}{n+1}$ with $p^\ast=c+\frac{1-c}{n+1}$; the markup falls in $n$ and tends to zero.
+2. The monopolist's optimal price is $p^\ast=\dfrac{1+c}{2}$, decomposable as $c+\dfrac{1-c}{2}$: **cost plus a markup**. Geometrically it makes the profit rectangle a square at fixed perimeter.
+3. In Cournot, firms choose quantities and the market sets the price. The symmetric equilibrium is $q^\ast=\dfrac{1-c}{n+1}$ with $p^\ast=c+\dfrac{1-c}{n+1}$; the markup falls in $n$ and tends to zero.
 4. The limiting total output $1-c$ is the **efficient quantity**: everyone who values the good above its cost is served. Monopoly and finite-firm Cournot both undersupply.
 5. In Bertrand, firms choose prices and the cheaper one takes the whole market. The unique equilibrium is $p_1=p_2=c$, so two firms already deliver the competitive outcome. The empty best response in the middle range is an artefact of the density of the reals and disappears on a discrete price grid.
 6. Both models are reasonable but disagree sharply, so the task is not to pick the "correct" model but to judge which fits the market at hand.
@@ -310,24 +302,24 @@ Finally, the boundaries. Bertrand's conclusion rests on three assumptions: perfe
 
 **1. With $c=0.2$, what are the monopoly price, the two-firm Cournot price, and the Bertrand price?**
 
-Monopoly: $p^\ast=\frac{1+0.2}{2}=0.6$. Cournot: each produces $q^\ast=\frac{0.8}{3}\approx0.267$, total $0.533$, price $1-0.533\approx0.467$; the formula gives $c+\frac{1-c}{3}=0.2+0.267=0.467$. Bertrand: $p=c=0.2$. Side by side, the markups are $0.4$, $0.267$, $0$ — the skeleton of the lecture.
+> **Reference answer**: Monopoly: $p^\ast=\dfrac{1+0.2}{2}=0.6$. Cournot: each produces $q^\ast=\dfrac{0.8}{3}\approx0.267$, total $0.533$, price $1-0.533\approx0.467$; the formula gives $c+\dfrac{1-c}{3}=0.2+0.267=0.467$. Bertrand: $p=c=0.2$. Side by side, the markups are $0.4$, $0.267$, $0$ — the skeleton of the lecture.
 
 **2. Why does the monopolist's optimal price make the profit rectangle a square?**
 
-Because the rectangle's sides are $p-c$ (profit per unit) and $1-p$ (units sold), and their sum is always $1-c$, independent of $p$. Maximising area therefore becomes maximising the area of a rectangle with a fixed perimeter, whose solution is a square. Algebraically $p-c=1-p$, so $p=\frac{1+c}{2}$. This is also why the result does not depend on the particular value of $c$.
+> **Reference answer**: Because the rectangle's sides are $p-c$ (profit per unit) and $1-p$ (units sold), and their sum is always $1-c$, independent of $p$. Maximising area therefore becomes maximising the area of a rectangle with a fixed perimeter, whose solution is a square. Algebraically $p-c=1-p$, so $p=\dfrac{1+c}{2}$. This is also why the result does not depend on the particular value of $c$.
 
-**3. What does the slope of the Cournot best response $\mathrm{BR}_1(q_2)=\frac{1-q_2-c}{2}$ mean?**
+**3. What does the slope of the Cournot best response $\mathrm{BR}_1(q_2)=\dfrac{1-q_2-c}{2}$ mean?**
 
-The slope is $-\frac12$: each extra unit the rival produces lowers my optimal output by half a unit. The economics is output substitution — the rival's extra supply depresses the price, and at a lower price less of my own output is worth producing. Note the slope is less than one in absolute value, which is what makes the equilibrium unique: one line has slope $-\dfrac{1}{2}$, the other $-2$ when written as $q_1$ against $q_2$, so they cross exactly once.
+> **Reference answer**: The slope is $-\dfrac12$: each extra unit the rival produces lowers my optimal output by half a unit. The economics is output substitution — the rival's extra supply depresses the price, and at a lower price less of my own output is worth producing. Note the slope is less than one in absolute value, which is what makes the equilibrium unique: one line has slope $-\dfrac{1}{2}$, the other $-2$ when written as $q_1$ against $q_2$, so they cross exactly once.
 
-**4. In Bertrand, why is there no best response when $c<p_2\le\frac{1+c}{2}$? What happens on a discrete price grid?**
+**4. In Bertrand, why is there no best response when $c<p_2\le\dfrac{1+c}{2}$? What happens on a discrete price grid?**
 
-Because the best thing to do is undercut by as little as possible, and "as little as possible" has no minimum in the reals: any $\varepsilon>0$ can be replaced by $\dfrac{\varepsilon}{2}$. The set of optimal prices is therefore empty, though a supremum exists (namely $p_2$, which is not attained). Restrict prices to whole cents and the best response becomes "one cent below $p_2$", the set is non-empty, and the equilibrium is still $p_1=p_2=c$. So it is a technical artefact, not a hole in the economics.
+> **Reference answer**: Because the best thing to do is undercut by as little as possible, and "as little as possible" has no minimum in the reals: any $\varepsilon>0$ can be replaced by $\dfrac{\varepsilon}{2}$. The set of optimal prices is therefore empty, though a supremum exists (namely $p_2$, which is not attained). Restrict prices to whole cents and the best response becomes "one cent below $p_2$", the set is non-empty, and the equilibrium is still $p_1=p_2=c$. So it is a technical artefact, not a hole in the economics.
 
 **5. Why does Cournot need $n\to\infty$ to approach marginal cost while Bertrand needs only two firms?**
 
-The channel of competition differs. In Cournot firms influence price **indirectly through quantity**, and each bears only part of the resulting price decline — the rest falls on the rival — so each has an incentive to hold back and keep the price up, an incentive that is diluted only slowly as firms are added. In Bertrand firms choose price directly, and a slightly lower price captures the **entire** market, so the gain from cutting is the whole market rather than my share; the incentive is far stronger and runs all the way to cost.
+> **Reference answer**: The channel of competition differs. In Cournot firms influence price **indirectly through quantity**, and each bears only part of the resulting price decline — the rest falls on the rival — so each has an incentive to hold back and keep the price up, an incentive that is diluted only slowly as firms are added. In Bertrand firms choose price directly, and a slightly lower price captures the **entire** market, so the gain from cutting is the whole market rather than my share; the incentive is far stronger and runs all the way to cost.
 
 **6. Mobile plans are clearly priced above marginal cost. Does that refute Bertrand?**
 
-No, because Bertrand's conclusion rests on strong assumptions: homogeneous products, no capacity limits, fully informed consumers. None holds for mobile plans — networks differ in quality (differentiation), spectrum and cell sites impose capacity limits (supplement: the lecture does not develop this, it is the standard industrial-organisation reading), plan terms are complex (incomplete information), and building a network is a steep entry barrier. In this lecture's framework those are precisely sources of market power, so a model with differentiation fits better. Ball's position: both models are reasonable, and the question is which one matches the market in front of you.
+> **Reference answer**: No, because Bertrand's conclusion rests on strong assumptions: homogeneous products, no capacity limits, fully informed consumers. None holds for mobile plans — networks differ in quality (differentiation), spectrum and cell sites impose capacity limits (supplement: the lecture does not develop this, it is the standard industrial-organisation reading), plan terms are complex (incomplete information), and building a network is a steep entry barrier. In this lecture's framework those are precisely sources of market power, so a model with differentiation fits better. Ball's position: both models are reasonable, and the question is which one matches the market in front of you.

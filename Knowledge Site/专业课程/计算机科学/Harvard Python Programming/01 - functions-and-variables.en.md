@@ -2,7 +2,7 @@
 slug: "01-functions-and-variables"
 title: "Functions and Variables: From hello, world to Your Own Functions"
 summary: "CS50P week 0: write a first Python program with a text editor and a terminal, understand functions, arguments and side effects, work with variables, string methods, int and float conversions and formatting, then define your own functions with def, return and scope."
-updatedAt: "2026-11-01"
+updatedAt: "2026-12-26"
 content_type: video-course
 categories: [computer-science]
 tags:
@@ -32,23 +32,13 @@ The goal is not to memorise syntax but to build mental models used for the rest 
 | Time | Topic |
 | --- | --- |
 | 0:00 | Course overview: the ten topics and how the course works |
-| 5:02 | Week 0 begins: text editor, VS Code, terminal |
 | 6:20 | The first program `print("hello, world")` and `python hello.py` |
 | 10:00 | Functions, arguments and side effects |
-| 12:59 | A deliberate syntax error: an unclosed parenthesis |
 | 16:37 | Talking to the user with `input()` |
 | 19:46 | Variables and the assignment operator (right to left) |
-| 24:31 | Comments and pseudo-code |
 | 29:48 | Joining strings: `+`, multiple arguments, `sep` and `end` |
-| 45:34 | Quotes inside quotes and the escape character `\` |
 | 48:10 | f-strings: embedding variables in text |
-| 50:02 | String methods: `strip`, `capitalize`, `title`, `split` |
-| 1:03:59 | Integers, arithmetic and the modulo operator `%` |
-| 1:05:18 | Interactive mode (the REPL) |
-| 1:07:23 | A calculator, and the trap that `input` returns a string |
-| 1:19:20 | Floats, `round` and number formatting |
 | 1:30:51 | Custom functions: `def`, parameters, default values |
-| 1:40:10 | Functions must exist before they are called; the `main()` convention |
 | 1:44:00 | Scope and `NameError` |
 | 1:45:54 | `return`: separating return values from side effects |
 
@@ -81,6 +71,8 @@ That line already contains three core ideas:
 - **Side effect**: what the function does to the world. For `print`, it is displaying text on screen.
 
 Computers only understand zeros and ones, and `print(...)` is plainly neither. The translator is the **Python interpreter**: it reads the file top to bottom and left to right, turning each line into operations the machine can execute.
+
+> **Key takeaway**: Writing code = a text editor + a terminal; Python files end in `.py` and run with `python file.py`.
 
 ## Errors are normal: syntax errors
 
@@ -131,6 +123,8 @@ print("hello,", name)   # two arguments; print separates them with a space
 
 So the presence or absence of quotes decides whether you print literal text or the value of a variable.
 
+> **Key takeaway**: `=` assigns, right to left; a variable is a container in memory that can be overwritten.
+
 ## Comments and pseudo-code
 
 Anything after `#` is a comment, which the interpreter ignores:
@@ -149,24 +143,26 @@ Comments also serve as **pseudo-code**: outline the steps in plain language firs
 
 The same "hello, someone" has five implementations, which the lecture uses to make a point: in Python there is often more than one way to solve a problem.
 
-```python
-# 1. Concatenation
-print("hello, " + name)
-
-# 2. Multiple arguments (separated by a space)
-print("hello,", name)
-
-# 3. Override end to suppress the newline
-print("hello, ", end="")
-print(name)
-
-# 4. f-string (recommended)
-print(f"hello, {name}")
-
-# 5. Build the string first
-greeting = "hello, " + name
-print(greeting)
-```
+> **Appendix: Joining strings: five ways**
+>
+> ```python
+> # 1. Concatenation
+> print("hello, " + name)
+>
+> # 2. Multiple arguments (separated by a space)
+> print("hello,", name)
+>
+> # 3. Override end to suppress the newline
+> print("hello, ", end="")
+> print(name)
+>
+> # 4. f-string (recommended)
+> print(f"hello, {name}")
+>
+> # 5. Build the string first
+> greeting = "hello, " + name
+> print(greeting)
+> ```
 
 Ways 2 and 3 expose two **named parameters** of `print`:
 
@@ -305,6 +301,8 @@ Two precision facts:
 - Python's `int` has no upper bound and can represent arbitrarily large integers;
 - `float` has limited precision (about 15–17 significant digits), so `2/3` displays as `0.6666666666666666`.
 
+> **Pitfall**: `input` always returns a string; arithmetic requires `int()` or `float()`.
+
 ## Defining your own functions
 
 When the same job keeps recurring, give it a name. Use `def`:
@@ -353,10 +351,8 @@ def main():
     name = input("What's your name? ")
     hello(name)
 
-
 def hello(to="world"):
     print("hello,", to)
-
 
 main()
 ```
@@ -400,10 +396,8 @@ def main():
     x = int(input("What's x? "))
     print("x squared is", square(x))
 
-
 def square(n):
     return n * n
-
 
 main()
 ```
@@ -421,10 +415,7 @@ def square(n):
 
 ## Chapter summary
 
-- Writing code = a text editor + a terminal; Python files end in `.py` and run with `python file.py`.
 - A function is a verb; arguments are inputs; side effects affect the world; return values come back to the caller.
-- `=` assigns, right to left; a variable is a container in memory that can be overwritten.
-- `input` always returns a string; arithmetic requires `int()` or `float()`.
 - `print` has named parameters `sep` and `end`, both with defaults; `\` is the escape character.
 - f-strings embed variables and format numbers (`:,`, `:.2f`).
 - String methods are called with a dot and can be chained; `strip`, `title` and `split` are the most used.
@@ -436,27 +427,27 @@ def square(n):
 
 **1. Why does adding the `1` and `2` obtained from `input()` produce `12`? Give two fixes.**
 
-Reference answer: `input()` returns a `str`, and `+` on strings concatenates, so `"1" + "2"` is `"12"`. Fix one converts each value:
-
-```python
-x = int(input("What's x? "))
-y = int(input("What's y? "))
-print(x + y)
-```
-
-Fix two converts inline:
-
-```python
-print(int(input("What's x? ")) + int(input("What's y? ")))
-```
-
-Both give 3, but the first is easier to read and to debug, since `x` and `y` can be inspected separately.
+> **Reference answer**: `input()` returns a `str`, and `+` on strings concatenates, so `"1" + "2"` is `"12"`. Fix one converts each value:
+>
+> ```python
+> x = int(input("What's x? "))
+> y = int(input("What's y? "))
+> print(x + y)
+> ```
+>
+> Fix two converts inline:
+>
+> ```python
+> print(int(input("What's x? ")) + int(input("What's y? ")))
+> ```
+>
+> Both give 3, but the first is easier to read and to debug, since `x` and `y` can be inspected separately.
 
 **2. Do `print("hello,", name)` and `print(f"hello, {name}")` produce the same output? What if the name has leading spaces?**
 
-Reference answer: both print `hello, David`, but the mechanisms differ. The first passes two arguments, and `print` inserts one space by default via `sep`. The second embeds the variable in the string, where the space is part of the literal text.
-
-If `name` is `"  David  "`, the first prints `hello,   David  ` (separator plus the user's spaces) and the second prints `hello,   David  ` (embedded verbatim). To get a clean result in both cases, run `name = name.strip()` first.
+> **Reference answer**: both print `hello, David`, but the mechanisms differ. The first passes two arguments, and `print` inserts one space by default via `sep`. The second embeds the variable in the string, where the space is part of the literal text.
+>
+> If `name` is `"  David  "`, the first prints `hello,   David  ` (separator plus the user's spaces) and the second prints `hello,   David  ` (embedded verbatim). To get a clean result in both cases, run `name = name.strip()` first.
 
 **3. Why does the following raise `NameError: name 'name' is not defined`, and how should it be fixed?**
 
@@ -471,47 +462,47 @@ def hello():
 main()
 ```
 
-Reference answer: `name` is local to `main`, and `hello` is a different function with a different local scope, so it cannot see it. Pass the value as a parameter:
-
-```python
-def main():
-    name = input("What's your name? ")
-    hello(name)
-
-def hello(to="world"):
-    print("hello,", to)
-
-main()
-```
-
-Now `hello` depends only on its own parameter, which is more general and easier to test.
+> **Reference answer**: `name` is local to `main`, and `hello` is a different function with a different local scope, so it cannot see it. Pass the value as a parameter:
+>
+> ```python
+> def main():
+>     name = input("What's your name? ")
+>     hello(name)
+>
+> def hello(to="world"):
+>     print("hello,", to)
+>
+> main()
+> ```
+>
+> Now `hello` depends only on its own parameter, which is more general and easier to test.
 
 **4. Using `strip()` and `title()`, process the input `"   dAVid mAlAn  "`. Give the code and the output, and explain why `strip` cannot remove spaces between words.**
 
-Reference answer:
-
-```python
-name = input("What's your name? ").strip().title()
-print(f"hello, {name}")
-```
-
-With `"   dAVid mAlAn  "` the output is `hello, David Malan`. `strip()` removes only leading and trailing whitespace, leaving interior characters untouched. To collapse interior runs of spaces, split and rejoin:
-
-```python
-name = " ".join(input("What's your name? ").split())
-```
+> **Reference answer**
+>
+> ```python
+> name = input("What's your name? ").strip().title()
+> print(f"hello, {name}")
+> ```
+>
+> With `"   dAVid mAlAn  "` the output is `hello, David Malan`. `strip()` removes only leading and trailing whitespace, leaving interior characters untouched. To collapse interior runs of spaces, split and rejoin:
+>
+> ```python
+> name = " ".join(input("What's your name? ").split())
+> ```
 
 **5. What is the difference between `return n * n` and `print(n * n)`, and why must the former be used inside `print("x squared is", square(x))`?**
 
-Reference answer: `print(n * n)` only has a side effect — the value appears on screen — and the function's own return value is `None`. `return n * n` hands the value back, so the call expression itself equals that value.
-
-In `print("x squared is", square(x))`, the value of `square(x)` is passed to the outer `print` as an argument. If `square` merely printed, `square(x)` would evaluate to `None`, and the output would be `x squared is None`. Hence `return` is required.
+> **Reference answer**: `print(n * n)` only has a side effect — the value appears on screen — and the function's own return value is `None`. `return n * n` hands the value back, so the call expression itself equals that value.
+>
+> In `print("x squared is", square(x))`, the value of `square(x)` is passed to the outer `print` as an argument. If `square` merely printed, `square(x)` would evaluate to `None`, and the output would be `x squared is None`. Hence `return` is required.
 
 **6. Why does the program still work when `hello` is defined at the bottom of the file? What happens if `hello(name)` is called on the very first line instead?**
 
-Reference answer: defining `hello` at the bottom works because the call to `main()` on the last line runs after the interpreter has already executed every `def` statement in the file. What matters is that the **call happens later than the definition**.
-
-Calling `hello(name)` on the first line instead raises `NameError: name 'hello' is not defined`, because the interpreter reaches that line before it has seen the `def`. Python only guarantees that names defined earlier in execution are available — it does not hoist function definitions ahead of the file.
+> **Reference answer**: defining `hello` at the bottom works because the call to `main()` on the last line runs after the interpreter has already executed every `def` statement in the file. What matters is that the **call happens later than the definition**.
+>
+> Calling `hello(name)` on the first line instead raises `NameError: name 'hello' is not defined`, because the interpreter reaches that line before it has seen the `def`. Python only guarantees that names defined earlier in execution are available — it does not hoist function definitions ahead of the file.
 
 ## Relation to neighbouring chapters
 

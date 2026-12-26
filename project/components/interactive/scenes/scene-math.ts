@@ -606,3 +606,1249 @@ export function getLinkedListInsertState(
     noteEn: "Self-loop! Because p->next is now s, s->next = s creates an infinite cycle and C is lost.",
   };
 }
+
+/* ===================== 9. ode-phase-field ===================== */
+
+export interface PlaneBounds {
+  xMin: number;
+  xMax: number;
+  yMin: number;
+  yMax: number;
+}
+
+export type OdePresetId = "damped-pendulum" | "harmonic" | "saddle" | "lotka-volterra";
+
+export interface OdePresetMeta {
+  id: OdePresetId;
+  zh: string;
+  en: string;
+  xLabel: string;
+  yLabel: string;
+  bounds: PlaneBounds;
+  paramMin: number;
+  paramMax: number;
+  paramStep: number;
+  paramDefault: number;
+  paramZh: string;
+  paramEn: string;
+  defaultState: [number, number];
+  dt: number;
+  maxSteps: number;
+  backSteps: number;
+}
+
+export const ODE_PRESETS: readonly OdePresetMeta[] = [
+  {
+    id: "damped-pendulum",
+    zh: "阻尼摆",
+    en: "Damped pendulum",
+    xLabel: "θ",
+    yLabel: "ω",
+    bounds: { xMin: -4.35, xMax: 4.35, yMin: -3.1, yMax: 3.1 },
+    paramMin: 0,
+    paramMax: 1.5,
+    paramStep: 0.05,
+    paramDefault: 0.35,
+    paramZh: "阻尼 μ",
+    paramEn: "Damping μ",
+    defaultState: [2.3, 0],
+    dt: 0.04,
+    maxSteps: 520,
+    backSteps: 180,
+  },
+  {
+    id: "harmonic",
+    zh: "谐振子",
+    en: "Harmonic oscillator",
+    xLabel: "x",
+    yLabel: "v",
+    bounds: { xMin: -3.3, xMax: 3.3, yMin: -3.1, yMax: 3.1 },
+    paramMin: 0,
+    paramMax: 1.5,
+    paramStep: 0.05,
+    paramDefault: 0.15,
+    paramZh: "阻尼 μ",
+    paramEn: "Damping μ",
+    defaultState: [2.35, 0],
+    dt: 0.05,
+    maxSteps: 480,
+    backSteps: 160,
+  },
+  {
+    id: "saddle",
+    zh: "鞍点",
+    en: "Saddle point",
+    xLabel: "x",
+    yLabel: "y",
+    bounds: { xMin: -3.3, xMax: 3.3, yMin: -3.1, yMax: 3.1 },
+    paramMin: 0.25,
+    paramMax: 2.5,
+    paramStep: 0.05,
+    paramDefault: 1,
+    paramZh: "收缩率 a",
+    paramEn: "Contraction a",
+    defaultState: [1.45, 2.25],
+    dt: 0.03,
+    maxSteps: 200,
+    backSteps: 140,
+  },
+  {
+    id: "lotka-volterra",
+    zh: "Lotka–Volterra",
+    en: "Lotka–Volterra",
+    xLabel: "x",
+    yLabel: "y",
+    bounds: { xMin: 0, xMax: 4.6, yMin: 0, yMax: 4.4 },
+    paramMin: 0.5,
+    paramMax: 2,
+    paramStep: 0.05,
+    paramDefault: 1.2,
+    paramZh: "猎物增长率 α",
+    paramEn: "Prey growth α",
+    defaultState: [1.8, 0.9],
+    dt: 0.03,
+    maxSteps: 720,
+    backSteps: 180,
+  },
+];
+
+export function getOdePreset(id: OdePresetId): OdePresetMeta {
+  return ODE_PRESETS.find((p) => p.id === id) ?? ODE_PRESETS[0];
+}
+
+/** Autonomous planar vector field (x', y') for each preset. */
+export function odeField(
+  id: OdePresetId,
+  x: number,
+  y: number,
+  param: number,
+): [number, number] {
+  switch (id) {
+    case "damped-pendulum":
+      // θ'' = −μθ' − sin θ, state (θ, ω)
+      return [y, -param * y - Math.sin(x)];
+    case "harmonic":
+      // x'' = −x − μx', state (x, v)
+      return [y, -x - param * y];
+    case "saddle":
+      // x' = x, y' = −a y
+      return [x, -param * y];
+    case "lotka-volterra":
+      // x' = αx − xy, y' = xy − y
+      return [param * x - x * y, x * y - y];
+  }
+}
+
+/** One Heun (RK2 / improved Euler) step. dt may be negative for backward tracing. */
+export function heunStep(
+  id: OdePresetId,
+  param: number,
+  x: number,
+  y: number,
+  dt: number,
+): [number, number] {
+  const [k1x, k1y] = odeField(id, x, y, param);
+  const [k2x, k2y] = odeField(id, x + dt * k1x, y + dt * k1y, param);
+  return [x + (dt / 2) * (k1x + k2x), y + (dt / 2) * (k1y + k2y)];
+}
+
+/**
+ * Integrate a Heun trajectory from (x0, y0). Stops on divergence, leaving the
+ * plot bounds (with a small margin), or settling near an equilibrium.
+ */
+export function odeTrajectory(
+  id: OdePresetId,
+  param: number,
+  x0: number,
+  y0: number,
+  dt: number,
+  steps: number,
+  bounds?: PlaneBounds,
+): Array<[number, number]> {
+  const pts: Array<[number, number]> = [[x0, y0]];
+  let x = x0;
+  let y = y0;
+  let stillCount = 0;
+  const marginX = bounds ? (bounds.xMax - bounds.xMin) * 0.08 : Infinity;
+  const marginY = bounds ? (bounds.yMax - bounds.yMin) * 0.08 : Infinity;
+  for (let i = 0; i < steps; i++) {
+    const [nx, ny] = heunStep(id, param, x, y, dt);
+    if (!Number.isFinite(nx) || !Number.isFinite(ny)) break;
+    if (Math.abs(nx) > 1e5 || Math.abs(ny) > 1e5) break;
+    x = nx;
+    y = ny;
+    pts.push([x, y]);
+    if (
+      bounds &&
+      (x < bounds.xMin - marginX ||
+        x > bounds.xMax + marginX ||
+        y < bounds.yMin - marginY ||
+        y > bounds.yMax + marginY)
+    ) {
+      break;
+    }
+    const [vx, vy] = odeField(id, x, y, param);
+    if (Math.hypot(vx, vy) < 1e-3) {
+      stillCount++;
+      if (stillCount >= 8) break;
+    } else {
+      stillCount = 0;
+    }
+  }
+  return pts;
+}
+
+export type OdeEquilibriumKind =
+  | "center"
+  | "spiral-sink"
+  | "node-sink"
+  | "saddle";
+
+export interface OdeEquilibrium {
+  x: number;
+  y: number;
+  kind: OdeEquilibriumKind;
+}
+
+export function odeEquilibriumLabel(kind: OdeEquilibriumKind, lang: "zh" | "en"): string {
+  const labels: Record<OdeEquilibriumKind, { zh: string; en: string }> = {
+    center: { zh: "中心", en: "center" },
+    "spiral-sink": { zh: "稳定螺旋汇", en: "stable spiral" },
+    "node-sink": { zh: "稳定结点", en: "stable node" },
+    saddle: { zh: "鞍点", en: "saddle" },
+  };
+  return lang === "en" ? labels[kind].en : labels[kind].zh;
+}
+
+export function odeEquilibria(id: OdePresetId, param: number): OdeEquilibrium[] {
+  switch (id) {
+    case "damped-pendulum": {
+      const kind: OdeEquilibriumKind =
+        Math.abs(param) < 1e-6 ? "center" : param < 2 ? "spiral-sink" : "node-sink";
+      return [
+        { x: -Math.PI, y: 0, kind: "saddle" },
+        { x: 0, y: 0, kind },
+        { x: Math.PI, y: 0, kind: "saddle" },
+      ];
+    }
+    case "harmonic": {
+      const kind: OdeEquilibriumKind =
+        Math.abs(param) < 1e-6 ? "center" : param < 2 ? "spiral-sink" : "node-sink";
+      return [{ x: 0, y: 0, kind }];
+    }
+    case "saddle":
+      return [{ x: 0, y: 0, kind: "saddle" }];
+    case "lotka-volterra":
+      return [
+        { x: 0, y: 0, kind: "saddle" },
+        { x: 1, y: param, kind: "center" },
+      ];
+  }
+}
+
+/** Energy / conserved quantity for presets that possess one. */
+export function odeEnergy(
+  id: OdePresetId,
+  x: number,
+  y: number,
+  param: number,
+): { value: number; labelZh: string; labelEn: string } | null {
+  switch (id) {
+    case "damped-pendulum":
+      return {
+        value: 0.5 * y * y + (1 - Math.cos(x)),
+        labelZh: "能量 E = ½ω² + 1 − cos θ",
+        labelEn: "Energy E = ½ω² + 1 − cos θ",
+      };
+    case "harmonic":
+      return {
+        value: 0.5 * (x * x + y * y),
+        labelZh: "能量 E = ½(x² + v²)",
+        labelEn: "Energy E = ½(x² + v²)",
+      };
+    case "lotka-volterra":
+      if (x <= 0 || y <= 0) return null;
+      return {
+        value: x - Math.log(x) + y - param * Math.log(y),
+        labelZh: "守恒量 H = x − ln x + y − α ln y",
+        labelEn: "Invariant H = x − ln x + y − α ln y",
+      };
+    case "saddle":
+      return null;
+  }
+}
+
+export interface OdeAnalysis {
+  kind: OdeEquilibriumKind;
+  conserved: boolean;
+  summaryZh: string;
+  summaryEn: string;
+}
+
+/** Linearised stability & energy summary for the preset at the given parameter. */
+export function analyzeOde(id: OdePresetId, param: number): OdeAnalysis {
+  switch (id) {
+    case "damped-pendulum": {
+      if (Math.abs(param) < 1e-6) {
+        return {
+          kind: "center",
+          conserved: true,
+          summaryZh: "无阻尼保守摆：原点为稳定中心，±π 为鞍点，能量 E 守恒",
+          summaryEn: "Undamped conservative pendulum: center at 0, saddles at ±π; energy E conserved",
+        };
+      }
+      const kind: OdeEquilibriumKind = param < 2 ? "spiral-sink" : "node-sink";
+      return {
+        kind,
+        conserved: false,
+        summaryZh: `${param < 2 ? "欠阻尼" : "过阻尼"}：原点为${param < 2 ? "稳定螺旋汇" : "稳定结点"}，±π 为鞍点；dE/dt = −μω² < 0`,
+        summaryEn: `${param < 2 ? "Underdamped" : "Overdamped"}: ${param < 2 ? "stable spiral" : "stable node"} at 0, saddles at ±π; dE/dt = −μω² < 0`,
+      };
+    }
+    case "harmonic": {
+      if (Math.abs(param) < 1e-6) {
+        return {
+          kind: "center",
+          conserved: true,
+          summaryZh: "无阻尼简谐：原点为中心，圆形闭合轨道，E = ½(x² + v²) 守恒",
+          summaryEn: "Undamped SHM: center at origin with closed circular orbits; E = ½(x² + v²) conserved",
+        };
+      }
+      const kind: OdeEquilibriumKind = param < 2 ? "spiral-sink" : "node-sink";
+      return {
+        kind,
+        conserved: false,
+        summaryZh: `${param < 2 ? "欠阻尼" : "过阻尼"}谐振：原点为${param < 2 ? "稳定螺旋汇" : "稳定结点"}，dE/dt = −μv² < 0`,
+        summaryEn: `${param < 2 ? "Underdamped" : "Overdamped"} oscillator: ${param < 2 ? "stable spiral" : "stable node"} at origin; dE/dt = −μv² < 0`,
+      };
+    }
+    case "saddle": {
+      return {
+        kind: "saddle",
+        conserved: false,
+        summaryZh: `线性鞍点：沿 x 按 e^t 增长、沿 y 按 e^(−${param.toFixed(2)}t) 收缩`,
+        summaryEn: `Linear saddle: grows as e^t along x and contracts as e^(−${param.toFixed(2)}t) along y`,
+      };
+    }
+    case "lotka-volterra": {
+      return {
+        kind: "center",
+        conserved: true,
+        summaryZh: `守恒系统：内点平衡 (1, α=${param.toFixed(2)}) 为中心，闭合轨道，H 守恒`,
+        summaryEn: `Conservative system: interior equilibrium (1, α=${param.toFixed(2)}) is a center with closed orbits; H conserved`,
+      };
+    }
+  }
+}
+
+export interface OdeNullclines {
+  dxZero: Array<Array<[number, number]>>;
+  dyZero: Array<Array<[number, number]>>;
+}
+
+/** Sampled nullclines within the plot bounds for subtle phase-portrait overlays. */
+export function odeNullclines(
+  id: OdePresetId,
+  param: number,
+  bounds: PlaneBounds,
+): OdeNullclines {
+  const dxZero: Array<Array<[number, number]>> = [];
+  const dyZero: Array<Array<[number, number]>> = [];
+  const { xMin, xMax, yMin, yMax } = bounds;
+  const samples = 96;
+
+  const sampleCurve = (f: (x: number) => number): void => {
+    const pts: Array<[number, number]> = [];
+    for (let i = 0; i <= samples; i++) {
+      const x = xMin + ((xMax - xMin) * i) / samples;
+      const y = f(x);
+      if (!Number.isFinite(y)) {
+        if (pts.length > 1) dyZero.push(pts.splice(0));
+        else pts.length = 0;
+        continue;
+      }
+      if (y < yMin - 1 || y > yMax + 1) {
+        if (pts.length > 1) dyZero.push(pts.splice(0));
+        else pts.length = 0;
+        continue;
+      }
+      pts.push([x, y]);
+    }
+    if (pts.length > 1) dyZero.push(pts);
+  };
+
+  switch (id) {
+    case "damped-pendulum":
+      dxZero.push([
+        [xMin, 0],
+        [xMax, 0],
+      ]);
+      if (Math.abs(param) < 0.04) {
+        for (let k = -2; k <= 2; k++) {
+          const x = k * Math.PI;
+          if (x >= xMin && x <= xMax) {
+            dyZero.push([
+              [x, yMin],
+              [x, yMax],
+            ]);
+          }
+        }
+      } else {
+        sampleCurve((x) => -Math.sin(x) / param);
+      }
+      break;
+    case "harmonic":
+      dxZero.push([
+        [xMin, 0],
+        [xMax, 0],
+      ]);
+      if (Math.abs(param) < 0.04) {
+        dyZero.push([
+          [0, yMin],
+          [0, yMax],
+        ]);
+      } else {
+        sampleCurve((x) => -x / param);
+      }
+      break;
+    case "saddle":
+      dxZero.push([
+        [0, yMin],
+        [0, yMax],
+      ]);
+      dyZero.push([
+        [xMin, 0],
+        [xMax, 0],
+      ]);
+      break;
+    case "lotka-volterra":
+      dxZero.push([
+        [0, yMin],
+        [0, yMax],
+      ]);
+      if (param >= yMin && param <= yMax) {
+        dxZero.push([
+          [xMin, param],
+          [xMax, param],
+        ]);
+      }
+      dyZero.push([
+        [xMin, 0],
+        [xMax, 0],
+      ]);
+      if (1 >= xMin && 1 <= xMax) {
+        dyZero.push([
+          [1, yMin],
+          [1, yMax],
+        ]);
+      }
+      break;
+  }
+
+  return { dxZero, dyZero };
+}
+
+/* ===================== 10. gradient-descent ===================== */
+
+export type GdPresetId = "bowl" | "ravine" | "saddle" | "rosenbrock";
+
+export interface GdPresetMeta {
+  id: GdPresetId;
+  zh: string;
+  en: string;
+  formulaZh: string;
+  formulaEn: string;
+  bounds: PlaneBounds;
+  defaultEta: number;
+  defaultBeta: number;
+  defaultStart: [number, number];
+  contourLevels: readonly number[];
+  heatNorm: number;
+}
+
+export const GD_PRESETS: readonly GdPresetMeta[] = [
+  {
+    id: "bowl",
+    zh: "各向同性碗",
+    en: "Isotropic bowl",
+    formulaZh: "f(x, y) = ½(x² + y²)",
+    formulaEn: "f(x, y) = ½(x² + y²)",
+    bounds: { xMin: -3, xMax: 3, yMin: -3, yMax: 3 },
+    defaultEta: 0.15,
+    defaultBeta: 0.5,
+    defaultStart: [2.4, 2.1],
+    contourLevels: [0.2, 0.6, 1.2, 2, 3, 4.2, 5.6, 7.2],
+    heatNorm: 9,
+  },
+  {
+    id: "ravine",
+    zh: "病态峡谷",
+    en: "Ill-conditioned ravine",
+    formulaZh: "f(x, y) = 0.2x² + 3.5y²",
+    formulaEn: "f(x, y) = 0.2x² + 3.5y²",
+    bounds: { xMin: -3, xMax: 3, yMin: -3, yMax: 3 },
+    defaultEta: 0.09,
+    defaultBeta: 0.85,
+    defaultStart: [-2.5, 2.2],
+    contourLevels: [0.2, 0.6, 1.2, 2, 3, 4.5, 6.5, 9, 12, 16, 21, 27],
+    heatNorm: 33.3,
+  },
+  {
+    id: "saddle",
+    zh: "鞍点",
+    en: "Saddle point",
+    formulaZh: "f(x, y) = ½(x² − y²)",
+    formulaEn: "f(x, y) = ½(x² − y²)",
+    bounds: { xMin: -3, xMax: 3, yMin: -3, yMax: 3 },
+    defaultEta: 0.1,
+    defaultBeta: 0.6,
+    defaultStart: [2.0, 1.4],
+    contourLevels: [-4, -3, -2, -1, -0.4, 0.4, 1, 2, 3, 4],
+    heatNorm: 4.5,
+  },
+  {
+    id: "rosenbrock",
+    zh: "Rosenbrock 山谷",
+    en: "Rosenbrock valley",
+    formulaZh: "f(x, y) = (1 − x)² + 2(y − x²)²",
+    formulaEn: "f(x, y) = (1 − x)² + 2(y − x²)²",
+    bounds: { xMin: -2, xMax: 2, yMin: -1.5, yMax: 2.5 },
+    defaultEta: 0.03,
+    defaultBeta: 0.85,
+    defaultStart: [-1.2, 1.8],
+    contourLevels: [0.06, 0.2, 0.5, 1, 2, 3.5, 5.5, 8, 12, 18, 28],
+    heatNorm: 14,
+  },
+];
+
+export function getGdPreset(id: GdPresetId): GdPresetMeta {
+  return GD_PRESETS.find((p) => p.id === id) ?? GD_PRESETS[0];
+}
+
+export function gdLoss(id: GdPresetId, x: number, y: number): number {
+  switch (id) {
+    case "bowl":
+      return 0.5 * (x * x + y * y);
+    case "ravine":
+      return 0.2 * x * x + 3.5 * y * y;
+    case "saddle":
+      return 0.5 * (x * x - y * y);
+    case "rosenbrock": {
+      const d = y - x * x;
+      return (1 - x) * (1 - x) + 2 * d * d;
+    }
+  }
+}
+
+export function gdGrad(id: GdPresetId, x: number, y: number): [number, number] {
+  switch (id) {
+    case "bowl":
+      return [x, y];
+    case "ravine":
+      return [0.4 * x, 7 * y];
+    case "saddle":
+      return [x, -y];
+    case "rosenbrock": {
+      const d = y - x * x;
+      return [2 * (x - 1) - 8 * x * d, 4 * d];
+    }
+  }
+}
+
+/** Largest |eigenvalue| of the Hessian at (x, y). */
+export function gdHessianMaxEig(id: GdPresetId, x: number, y: number): number {
+  let hxx = 0;
+  let hxy = 0;
+  let hyy = 0;
+  switch (id) {
+    case "bowl":
+      hxx = 1;
+      hxy = 0;
+      hyy = 1;
+      break;
+    case "ravine":
+      hxx = 0.4;
+      hxy = 0;
+      hyy = 7;
+      break;
+    case "saddle":
+      hxx = 1;
+      hxy = 0;
+      hyy = -1;
+      break;
+    case "rosenbrock": {
+      hxx = 2 - 8 * y + 24 * x * x;
+      hxy = -8 * x;
+      hyy = 4;
+      break;
+    }
+  }
+  const mid = (hxx + hyy) / 2;
+  const rad = Math.hypot((hxx - hyy) / 2, hxy);
+  return Math.max(Math.abs(mid + rad), Math.abs(mid - rad));
+}
+
+/** Gradient-descent stability threshold 2 / λ_max(H). */
+export function gdCriticalEta(id: GdPresetId): number {
+  const [x, y] = id === "rosenbrock" ? [1, 1] : [0, 0];
+  return 2 / gdHessianMaxEig(id, x, y);
+}
+
+export type GdStatus = "converged" | "diverged" | "oscillating" | "running";
+
+export interface GdTrace {
+  points: Array<[number, number]>;
+  losses: number[];
+  gradNorms: number[];
+  status: GdStatus;
+  diverged: boolean;
+  converged: boolean;
+}
+
+export const GD_CONVERGE_TOL = 1e-3;
+export const GD_DIVERGE_LIMIT = 1e4;
+
+/**
+ * Vanilla (β = 0) or Polyak heavy-ball momentum (β > 0) gradient descent.
+ * Momentum update: v ← βv + ∇f(x), x ← x − ηv.
+ */
+export function runGradientDescentTrace(
+  id: GdPresetId,
+  start: [number, number],
+  eta: number,
+  beta: number,
+  maxSteps: number,
+): GdTrace {
+  const points: Array<[number, number]> = [[start[0], start[1]]];
+  const losses: number[] = [gdLoss(id, start[0], start[1])];
+  let x = start[0];
+  let y = start[1];
+  let vx = 0;
+  let vy = 0;
+  let diverged = false;
+  let converged = false;
+
+  for (let step = 0; step < maxSteps; step++) {
+    const [gx, gy] = gdGrad(id, x, y);
+    const gnorm = Math.hypot(gx, gy);
+    if (!Number.isFinite(gnorm)) {
+      diverged = true;
+      break;
+    }
+    if (gnorm < GD_CONVERGE_TOL) {
+      converged = true;
+      break;
+    }
+    if (beta > 0) {
+      vx = beta * vx + gx;
+      vy = beta * vy + gy;
+      x -= eta * vx;
+      y -= eta * vy;
+    } else {
+      x -= eta * gx;
+      y -= eta * gy;
+    }
+    if (
+      !Number.isFinite(x) ||
+      !Number.isFinite(y) ||
+      Math.abs(x) > GD_DIVERGE_LIMIT ||
+      Math.abs(y) > GD_DIVERGE_LIMIT
+    ) {
+      diverged = true;
+      break;
+    }
+    points.push([x, y]);
+    losses.push(gdLoss(id, x, y));
+  }
+
+  const gradNorms = points.map(([px, py]) => {
+    const [ax, ay] = gdGrad(id, px, py);
+    return Math.hypot(ax, ay);
+  });
+  const lastNorm = gradNorms[gradNorms.length - 1] ?? 0;
+  if (lastNorm < GD_CONVERGE_TOL) converged = true;
+
+  let oscillating = false;
+  if (!diverged && !converged && points.length >= 6) {
+    const tail = points.slice(-15);
+    let flipsX = 0;
+    let flipsY = 0;
+    let prevDx = 0;
+    let prevDy = 0;
+    for (let i = 1; i < tail.length; i++) {
+      const dx = tail[i][0] - tail[i - 1][0];
+      const dy = tail[i][1] - tail[i - 1][1];
+      if (i > 1) {
+        if (Math.abs(dx) > 1e-9 && Math.abs(prevDx) > 1e-9 && dx * prevDx < 0) flipsX++;
+        if (Math.abs(dy) > 1e-9 && Math.abs(prevDy) > 1e-9 && dy * prevDy < 0) flipsY++;
+      }
+      prevDx = dx;
+      prevDy = dy;
+    }
+    const pairs = tail.length - 2;
+    if (Math.max(flipsX, flipsY) >= Math.ceil(pairs * 0.6)) oscillating = true;
+  }
+
+  const status: GdStatus = diverged
+    ? "diverged"
+    : converged
+      ? "converged"
+      : oscillating
+        ? "oscillating"
+        : "running";
+
+  return { points, losses, gradNorms, status, diverged, converged };
+}
+
+export function runGradientDescent(
+  id: GdPresetId,
+  start: [number, number],
+  eta: number,
+  beta: number,
+  maxSteps = 200,
+): { vanilla: GdTrace; momentum: GdTrace } {
+  return {
+    vanilla: runGradientDescentTrace(id, start, eta, 0, maxSteps),
+    momentum: runGradientDescentTrace(id, start, eta, beta, maxSteps),
+  };
+}
+
+export interface ContourSegment {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+
+/** Marching-squares isoline extraction for f(x, y) = level inside bounds. */
+export function gdContourSegments(
+  id: GdPresetId,
+  level: number,
+  bounds: PlaneBounds,
+  resolution = 56,
+): ContourSegment[] {
+  const cols = resolution;
+  const rows = resolution;
+  const dx = (bounds.xMax - bounds.xMin) / cols;
+  const dy = (bounds.yMax - bounds.yMin) / rows;
+  const vals: number[][] = [];
+  for (let j = 0; j <= rows; j++) {
+    const row: number[] = [];
+    const y = bounds.yMin + j * dy;
+    for (let i = 0; i <= cols; i++) {
+      row.push(gdLoss(id, bounds.xMin + i * dx, y) - level);
+    }
+    vals.push(row);
+  }
+  const segs: ContourSegment[] = [];
+  const interp = (a: number, b: number) => (Math.abs(b - a) < 1e-12 ? 0.5 : a / (a - b));
+  const push = (ax: number, ay: number, bx: number, by: number) => {
+    segs.push({ x1: ax, y1: ay, x2: bx, y2: by });
+  };
+
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < cols; i++) {
+      const v00 = vals[j][i];
+      const v10 = vals[j][i + 1];
+      const v11 = vals[j + 1][i + 1];
+      const v01 = vals[j + 1][i];
+      const x0 = bounds.xMin + i * dx;
+      const x1 = x0 + dx;
+      const y0 = bounds.yMin + j * dy;
+      const y1 = y0 + dy;
+      const idx =
+        (v00 < 0 ? 1 : 0) | (v10 < 0 ? 2 : 0) | (v11 < 0 ? 4 : 0) | (v01 < 0 ? 8 : 0);
+      if (idx === 0 || idx === 15) continue;
+      const bottom = (): [number, number] => [x0 + dx * interp(v00, v10), y0];
+      const right = (): [number, number] => [x1, y0 + dy * interp(v10, v11)];
+      const top = (): [number, number] => [x0 + dx * interp(v01, v11), y1];
+      const left = (): [number, number] => [x0, y0 + dy * interp(v00, v01)];
+      switch (idx) {
+        case 1:
+        case 14:
+          push(...left(), ...bottom());
+          break;
+        case 2:
+        case 13:
+          push(...bottom(), ...right());
+          break;
+        case 3:
+        case 12:
+          push(...left(), ...right());
+          break;
+        case 4:
+        case 11:
+          push(...right(), ...top());
+          break;
+        case 6:
+        case 9:
+          push(...bottom(), ...top());
+          break;
+        case 7:
+        case 8:
+          push(...left(), ...top());
+          break;
+        case 5:
+        case 10: {
+          const vc = gdLoss(id, x0 + dx / 2, y0 + dy / 2) - level;
+          const connected = (vc < 0) === (idx === 5);
+          if (connected) {
+            push(...left(), ...top());
+            push(...bottom(), ...right());
+          } else {
+            push(...left(), ...bottom());
+            push(...right(), ...top());
+          }
+          break;
+        }
+      }
+    }
+  }
+  return segs;
+}
+
+/* ===================== 11. nash-payoff-matrix ===================== */
+
+export type NashPresetId =
+  | "matching-pennies"
+  | "battle-of-sexes"
+  | "prisoners-dilemma"
+  | "stag-hunt"
+  | "hawk-dove";
+
+/**
+ * 2×2 bimatrix game. Indices follow [T,L], [T,R], [B,L], [B,R]:
+ * `a` holds Player 1 (row) payoffs, `b` holds Player 2 (column) payoffs.
+ */
+export interface PayoffMatrix2x2 {
+  a: [number, number, number, number];
+  b: [number, number, number, number];
+}
+
+export interface BilingualLabel {
+  zh: string;
+  en: string;
+}
+
+export interface NashPresetMeta {
+  id: NashPresetId;
+  zh: string;
+  en: string;
+  rowTop: BilingualLabel;
+  rowBottom: BilingualLabel;
+  colLeft: BilingualLabel;
+  colRight: BilingualLabel;
+  payoffs: PayoffMatrix2x2;
+  noteZh: string;
+  noteEn: string;
+}
+
+export const NASH_PRESETS: readonly NashPresetMeta[] = [
+  {
+    id: "matching-pennies",
+    zh: "猜硬币",
+    en: "Matching Pennies",
+    rowTop: { zh: "正面", en: "Heads" },
+    rowBottom: { zh: "反面", en: "Tails" },
+    colLeft: { zh: "正面", en: "Heads" },
+    colRight: { zh: "反面", en: "Tails" },
+    payoffs: { a: [1, -1, -1, 1], b: [-1, 1, 1, -1] },
+    noteZh: "零和博弈：无纯策略纳什均衡，唯一均衡为双方各以 1/2 随机化。",
+    noteEn: "Zero-sum: no pure Nash equilibrium; only the 50–50 mixed equilibrium exists.",
+  },
+  {
+    id: "battle-of-sexes",
+    zh: "性别战",
+    en: "Battle of the Sexes",
+    rowTop: { zh: "歌剧", en: "Opera" },
+    rowBottom: { zh: "球赛", en: "Football" },
+    colLeft: { zh: "歌剧", en: "Opera" },
+    colRight: { zh: "球赛", en: "Football" },
+    payoffs: { a: [2, 0, 0, 1], b: [1, 0, 0, 2] },
+    noteZh: "协调博弈：两个纯策略均衡 (歌剧, 歌剧)、(球赛, 球赛)，外加混合均衡 (p=2/3, q=1/3)。",
+    noteEn: "Coordination game: two pure equilibria (Opera, Opera), (Football, Football) plus mixed (p=2/3, q=1/3).",
+  },
+  {
+    id: "prisoners-dilemma",
+    zh: "囚徒困境",
+    en: "Prisoner's Dilemma",
+    rowTop: { zh: "合作", en: "Cooperate" },
+    rowBottom: { zh: "背叛", en: "Defect" },
+    colLeft: { zh: "合作", en: "Cooperate" },
+    colRight: { zh: "背叛", en: "Defect" },
+    payoffs: { a: [3, 0, 5, 1], b: [3, 5, 0, 1] },
+    noteZh: "背叛是双方的严格占优策略：唯一纳什均衡为 (背叛, 背叛)，支付 (1, 1)。",
+    noteEn: "Defect strictly dominates: the unique Nash equilibrium is (Defect, Defect) with payoffs (1, 1).",
+  },
+  {
+    id: "stag-hunt",
+    zh: "猎鹿博弈",
+    en: "Stag Hunt",
+    rowTop: { zh: "猎鹿", en: "Stag" },
+    rowBottom: { zh: "猎兔", en: "Hare" },
+    colLeft: { zh: "猎鹿", en: "Stag" },
+    colRight: { zh: "猎兔", en: "Hare" },
+    payoffs: { a: [4, 0, 3, 2], b: [4, 3, 0, 2] },
+    noteZh: "信任与风险：两个纯均衡 (猎鹿, 猎鹿) 与 (猎兔, 猎兔)，混合均衡 (p=2/3, q=2/3)。",
+    noteEn: "Trust vs. risk: pure equilibria (Stag, Stag), (Hare, Hare) plus mixed (p=2/3, q=2/3).",
+  },
+  {
+    id: "hawk-dove",
+    zh: "鹰鸽博弈",
+    en: "Hawk–Dove",
+    rowTop: { zh: "鹰", en: "Hawk" },
+    rowBottom: { zh: "鸽", en: "Dove" },
+    colLeft: { zh: "鹰", en: "Hawk" },
+    colRight: { zh: "鸽", en: "Dove" },
+    payoffs: { a: [-2, 6, 0, 3], b: [-2, 0, 6, 3] },
+    noteZh: "反协调：两个非对称纯均衡 (鹰, 鸽)、(鸽, 鹰)，混合均衡 (p=3/5, q=3/5)，支付 1.2。",
+    noteEn: "Anti-coordination: pure equilibria (Hawk, Dove), (Dove, Hawk) plus mixed (p=3/5, q=3/5), payoff 1.2.",
+  },
+];
+
+export function getNashPreset(id: NashPresetId): NashPresetMeta {
+  return NASH_PRESETS.find((p) => p.id === id) ?? NASH_PRESETS[0];
+}
+
+export function clonePayoffs(m: PayoffMatrix2x2): PayoffMatrix2x2 {
+  return { a: [...m.a] as [number, number, number, number], b: [...m.b] as [number, number, number, number] };
+}
+
+export function payoffsEqual(x: PayoffMatrix2x2, y: PayoffMatrix2x2): boolean {
+  return x.a.every((v, i) => v === y.a[i]) && x.b.every((v, i) => v === y.b[i]);
+}
+
+/** Expected payoffs [u₁(p, q), u₂(p, q)]; p = P(Top), q = P(Left). */
+export function expectedPayoffs(m: PayoffMatrix2x2, p: number, q: number): [number, number] {
+  const [a11, a12, a21, a22] = m.a;
+  const [b11, b12, b21, b22] = m.b;
+  const u1 =
+    p * q * a11 + p * (1 - q) * a12 + (1 - p) * q * a21 + (1 - p) * (1 - q) * a22;
+  const u2 =
+    p * q * b11 + p * (1 - q) * b12 + (1 - p) * q * b21 + (1 - p) * (1 - q) * b22;
+  return [u1, u2];
+}
+
+/** Player 1 payoff from choosing Top (row 1) when Player 2 mixes Left with prob q. */
+export function payoffIfTop(m: PayoffMatrix2x2, q: number): number {
+  return q * m.a[0] + (1 - q) * m.a[1];
+}
+
+/** Player 1 payoff from choosing Bottom (row 2) when Player 2 mixes Left with prob q. */
+export function payoffIfBottom(m: PayoffMatrix2x2, q: number): number {
+  return q * m.a[2] + (1 - q) * m.a[3];
+}
+
+/** Player 2 payoff from choosing Left (col 1) when Player 1 mixes Top with prob p. */
+export function payoffIfLeft(m: PayoffMatrix2x2, p: number): number {
+  return p * m.b[0] + (1 - p) * m.b[2];
+}
+
+/** Player 2 payoff from choosing Right (col 2) when Player 1 mixes Top with prob p. */
+export function payoffIfRight(m: PayoffMatrix2x2, p: number): number {
+  return p * m.b[1] + (1 - p) * m.b[3];
+}
+
+export type BestResponseChoice = "first" | "second" | "indifferent";
+
+const BR_EPS = 1e-9;
+
+/** Player 1's best response to q: "first" = Top, "second" = Bottom. */
+export function bestResponse1(m: PayoffMatrix2x2, q: number): BestResponseChoice {
+  const diff = payoffIfTop(m, q) - payoffIfBottom(m, q);
+  if (diff > BR_EPS) return "first";
+  if (diff < -BR_EPS) return "second";
+  return "indifferent";
+}
+
+/** Player 2's best response to p: "first" = Left, "second" = Right. */
+export function bestResponse2(m: PayoffMatrix2x2, p: number): BestResponseChoice {
+  const diff = payoffIfLeft(m, p) - payoffIfRight(m, p);
+  if (diff > BR_EPS) return "first";
+  if (diff < -BR_EPS) return "second";
+  return "indifferent";
+}
+
+/** q at which Player 1 is indifferent between Top and Bottom (null if never / always). */
+export function br1SwitchQ(m: PayoffMatrix2x2): number | null {
+  const k = m.a[0] - m.a[2] - m.a[1] + m.a[3];
+  if (Math.abs(k) < BR_EPS) return null;
+  return (m.a[3] - m.a[1]) / k;
+}
+
+/** p at which Player 2 is indifferent between Left and Right (null if never / always). */
+export function br2SwitchP(m: PayoffMatrix2x2): number | null {
+  const k = m.b[0] - m.b[1] - m.b[2] + m.b[3];
+  if (Math.abs(k) < BR_EPS) return null;
+  return (m.b[3] - m.b[2]) / k;
+}
+
+/** Best-response improvement available to each player at (p, q). */
+export function nashRegrets(m: PayoffMatrix2x2, p: number, q: number): [number, number] {
+  const [u1, u2] = expectedPayoffs(m, p, q);
+  const best1 = Math.max(payoffIfTop(m, q), payoffIfBottom(m, q));
+  const best2 = Math.max(payoffIfLeft(m, p), payoffIfRight(m, p));
+  return [Math.max(0, best1 - u1), Math.max(0, best2 - u2)];
+}
+
+export function isNashEquilibrium(
+  m: PayoffMatrix2x2,
+  p: number,
+  q: number,
+  tol = 1e-6,
+): boolean {
+  const [r1, r2] = nashRegrets(m, p, q);
+  return r1 <= tol && r2 <= tol;
+}
+
+export interface NashEquilibrium {
+  p: number;
+  q: number;
+  kind: "pure" | "mixed";
+  payoffs: [number, number];
+}
+
+/** Enumerate pure corners (including weak/tie equilibria) plus the interior mixed NE. */
+export function findNashEquilibria(m: PayoffMatrix2x2): NashEquilibrium[] {
+  const out: NashEquilibrium[] = [];
+  const corners: Array<[number, number]> = [
+    [1, 1],
+    [1, 0],
+    [0, 1],
+    [0, 0],
+  ];
+  for (const [p, q] of corners) {
+    if (isNashEquilibrium(m, p, q)) {
+      out.push({ p, q, kind: "pure", payoffs: expectedPayoffs(m, p, q) });
+    }
+  }
+  const qStar = br1SwitchQ(m);
+  const pStar = br2SwitchP(m);
+  if (
+    pStar !== null &&
+    qStar !== null &&
+    pStar > 1e-9 &&
+    pStar < 1 - 1e-9 &&
+    qStar > 1e-9 &&
+    qStar < 1 - 1e-9
+  ) {
+    const duplicate = out.some(
+      (e) => Math.abs(e.p - pStar) < 1e-6 && Math.abs(e.q - qStar) < 1e-6,
+    );
+    if (!duplicate) {
+      out.push({
+        p: pStar,
+        q: qStar,
+        kind: "mixed",
+        payoffs: expectedPayoffs(m, pStar, qStar),
+      });
+    }
+  }
+  return out;
+}
+
+/* ===================== 12. attention-weights ===================== */
+
+export type AttentionLang = "zh" | "en";
+
+export const ATTENTION_TOKENS: Record<AttentionLang, readonly string[]> = {
+  zh: ["河", "岸", "边", "的", "银行"],
+  en: ["The", "bank", "by", "the", "river"],
+};
+
+export const ATTENTION_TOKEN_COUNT = 5;
+export const ATTENTION_BASE_DIM = 8;
+export const ATTENTION_DK_MIN = 1;
+export const ATTENTION_DK_MAX = 128;
+
+/**
+ * Target scaled attention logits at dₖ = 8, τ = 1 (i.e. QKᵀ / √8).
+ * Rows are queries, columns are keys; entries are designed so scaled attention
+ * yields interpretable, non-degenerate distributions.
+ */
+export const ATTENTION_TARGET_LOGITS: Record<AttentionLang, readonly (readonly number[])[]> = {
+  en: [
+    [0.6, 1.8, 0.2, 0.4, 0.8],
+    [1.2, 0.5, 0.3, 0.6, 2.6],
+    [0.8, 1.6, 0.3, 0.7, 1.0],
+    [1.9, 0.4, 0.2, 0.5, 1.3],
+    [0.7, 2.2, 0.3, 0.4, 0.6],
+  ],
+  zh: [
+    [0.6, 1.9, 0.9, 0.2, 0.4],
+    [1.9, 0.5, 1.4, 0.2, 0.9],
+    [1.0, 1.7, 0.3, 0.5, 0.4],
+    [0.3, 0.8, 1.4, 0.3, 1.9],
+    [0.4, 1.5, 0.3, 1.7, 0.5],
+  ],
+};
+
+/** Sylvester Hadamard matrix H₈ (rows mutually orthogonal, ‖row‖² = 8). */
+const HADAMARD8: readonly (readonly number[])[] = [
+  [1, 1, 1, 1, 1, 1, 1, 1],
+  [1, -1, 1, -1, 1, -1, 1, -1],
+  [1, 1, -1, -1, 1, 1, -1, -1],
+  [1, -1, -1, 1, 1, -1, -1, 1],
+  [1, 1, 1, 1, -1, -1, -1, -1],
+  [1, -1, 1, -1, -1, 1, -1, 1],
+  [1, 1, -1, -1, -1, -1, 1, 1],
+  [1, -1, -1, 1, -1, 1, 1, -1],
+];
+
+/** Column order that moves the constant all-ones column last, keeping dₖ < 8 informative. */
+const HADAMARD_COL_ORDER = [1, 2, 3, 4, 5, 6, 7, 0] as const;
+
+function hashUnit(seed: number): number {
+  let t = (seed + 0x6d2b79f5) | 0;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
+/** Deterministic extra-dimension components (unit variance, zero mean). */
+function extraComponent(tokenIdx: number, dim: number, isQuery: boolean): number {
+  const seed = (isQuery ? 9173 : 4111) * (tokenIdx + 1) + dim * 7919 + 104729;
+  return (hashUnit(seed) * 2 - 1) * Math.sqrt(3);
+}
+
+function clampDk(dk: number): number {
+  if (!Number.isFinite(dk)) return ATTENTION_DK_MIN;
+  return Math.max(ATTENTION_DK_MIN, Math.min(ATTENTION_DK_MAX, Math.round(dk)));
+}
+
+/**
+ * Construct Q and K (5 × dₖ) for the sentence. The first 8 dims are derived
+ * from the Hadamard basis so that Q Kᵀ = √8 · ATTENTION_TARGET_LOGITS; dims
+ * 8…dₖ−1 add deterministic unit-variance components, so unscaled dot products
+ * grow like √dₖ while scaled ones stay O(1).
+ */
+export function buildAttentionEmbeddings(
+  lang: AttentionLang,
+  dk: number,
+): { queries: number[][]; keys: number[][] } {
+  const d = clampDk(dk);
+  const base = ATTENTION_TARGET_LOGITS[lang];
+  const invSqrt8 = 1 / Math.sqrt(8);
+  const keys: number[][] = [];
+  for (let j = 0; j < ATTENTION_TOKEN_COUNT; j++) {
+    const row: number[] = [];
+    for (let m = 0; m < d; m++) {
+      row.push(
+        m < ATTENTION_BASE_DIM
+          ? HADAMARD8[j][HADAMARD_COL_ORDER[m]] * invSqrt8
+          : extraComponent(j, m, false),
+      );
+    }
+    keys.push(row);
+  }
+  const queries: number[][] = [];
+  for (let i = 0; i < ATTENTION_TOKEN_COUNT; i++) {
+    const row: number[] = [];
+    for (let m = 0; m < d; m++) {
+      if (m < ATTENTION_BASE_DIM) {
+        let acc = 0;
+        for (let j = 0; j < ATTENTION_TOKEN_COUNT; j++) {
+          acc += base[i][j] * HADAMARD8[j][HADAMARD_COL_ORDER[m]];
+        }
+        row.push(acc);
+      } else {
+        row.push(extraComponent(i, m, true));
+      }
+    }
+    queries.push(row);
+  }
+  return { queries, keys };
+}
+
+export function softmaxRow(logits: readonly number[]): number[] {
+  let max = -Infinity;
+  for (const v of logits) if (v > max) max = v;
+  if (!Number.isFinite(max)) return logits.map(() => 0);
+  const exps = logits.map((v) => (Number.isFinite(v) ? Math.exp(v - max) : 0));
+  let sum = 0;
+  for (const e of exps) sum += e;
+  if (sum <= 0) {
+    const valid = logits.filter((v) => Number.isFinite(v)).length || 1;
+    return logits.map((v) => (Number.isFinite(v) ? 1 / valid : 0));
+  }
+  return exps.map((e) => e / sum);
+}
+
+export interface AttentionComputation {
+  dk: number;
+  scaled: boolean;
+  tau: number;
+  causalMask: boolean;
+  logits: number[][];
+  weights: number[][];
+  /** Row entropy in nats. */
+  entropies: number[];
+  maxWeights: number[];
+  /** max_j pⱼ(1 − pⱼ): largest diagonal entry of the Softmax Jacobian. */
+  maxJacobians: number[];
+}
+
+export function computeAttention(
+  lang: AttentionLang,
+  dk: number,
+  scaled: boolean,
+  tau: number,
+  causalMask: boolean,
+): AttentionComputation {
+  const d = clampDk(dk);
+  const safeTau = Math.max(1e-3, tau);
+  const scale = (scaled ? 1 / Math.sqrt(d) : 1) / safeTau;
+  const { queries, keys } = buildAttentionEmbeddings(lang, d);
+  const logits: number[][] = [];
+  const weights: number[][] = [];
+  const entropies: number[] = [];
+  const maxWeights: number[] = [];
+  const maxJacobians: number[] = [];
+
+  for (let i = 0; i < ATTENTION_TOKEN_COUNT; i++) {
+    const row: number[] = [];
+    for (let j = 0; j < ATTENTION_TOKEN_COUNT; j++) {
+      if (causalMask && j > i) {
+        row.push(-Infinity);
+        continue;
+      }
+      const q = queries[i];
+      const k = keys[j];
+      let dot = 0;
+      for (let m = 0; m < d; m++) dot += q[m] * k[m];
+      row.push(dot * scale);
+    }
+    logits.push(row);
+    const w = softmaxRow(row);
+    weights.push(w);
+    let entropy = 0;
+    let pMax = 0;
+    for (const p of w) {
+      if (p > 0) entropy -= p * Math.log(p);
+      if (p > pMax) pMax = p;
+    }
+    entropies.push(Math.max(0, entropy));
+    maxWeights.push(pMax);
+    maxJacobians.push(pMax * (1 - pMax));
+  }
+
+  return {
+    dk: d,
+    scaled,
+    tau: safeTau,
+    causalMask,
+    logits,
+    weights,
+    entropies,
+    maxWeights,
+    maxJacobians,
+  };
+}
+
+/** Maximum possible row entropy (nats) under the current causal setting. */
+export function attentionMaxRowEntropy(queryIndex: number, causalMask: boolean): number {
+  const options = causalMask
+    ? Math.min(ATTENTION_TOKEN_COUNT, queryIndex + 1)
+    : ATTENTION_TOKEN_COUNT;
+  return Math.log(Math.max(1, options));
+}

@@ -99,7 +99,7 @@ sources:
 | 12 岁 | 让孩子对警方谎报的年龄 | 谎报年龄，比法国刑责年龄低一岁 | [9] |
 | 约 200 万欧元 | 夫妇二人据信聚敛的资产 | 估计总额，大部分据称藏于境外 | [14] |
 
-阅读提醒：报道中的金额与比例多来自警方「据信」，属于侦查估计；法庭认定的是罪名与刑罚。引用时不要把「据信占 75%」写成「已被证明占 75%」。
+> **阅读提醒**：报道中的金额与比例多来自警方「据信」，属于侦查估计；法庭认定的是罪名与刑罚。引用时不要把「据信占 75%」写成「已被证明占 75%」。
 
 ## 地道表达
 
@@ -119,6 +119,8 @@ sources:
 | **in defiance of** | [19] "in defiance of previous convictions" | 公然违抗；后接规定、判决 | 写作 | *The factory kept operating in defiance of the order.* 该工厂公然违抗命令继续运营。 |
 | **send a message** | [20] "This sends a message." | 传递明确信号（多指警告） | 写作 | *The ruling sends a message to employers.* 这项裁决向雇主发出明确信号。 |
 | **run away** | [22] "Almost half of them are believed to have since run away" | 逃走、离家；此处指离开安置点 | 口语 | *Two children ran away from the centre.* 两个孩子从中心逃走了。 |
+
+> **核心表达**：**be likened to**（被比作，多指负面人物）；**flash one's cash**（炫富、大把花钱）；**be on trial for**（因……受审）；**in defiance of**（公然违抗）。
 
 ## 术语与黑话补充
 

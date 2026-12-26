@@ -2,7 +2,7 @@
 slug: "14-openhands-lessons"
 title: "Lessons from OpenHands: Single Agents, Skills, Interfaces, and Automation"
 summary: "An engineering retrospective on a real coding-agent product: SDK design, compaction and sandboxing, single versus multi-agent, skills and MCP, local versus cloud, four interfaces, and turning repeated workflows into a trainable system."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "ai-agents"
@@ -36,24 +36,14 @@ Its main difference from Claude Code and Codex is being **model-agnostic**: swit
 | Time | Topic |
 | --- | --- |
 | 0:00 | Opening: this lecture is about the product, not the algorithm |
-| 4:12 | OpenHands demo and what changed over the past year |
-| 8:30 | The ecosystem: other agent CLIs and open protocols |
 | 12:45 | New demands: longer runs, parallelism, visualization, repeatable workflows |
-| 16:54 | Language and ecosystem choice: TypeScript versus Python |
 | 19:52 | Context compaction: condensers that keep the original instructions |
 | 20:58 | Isolation and sandboxing agents |
 | 22:10 | Confirmation policy: which actions need human approval |
-| 25:22 | Enterprise use: how large companies run coding agents |
-| 29:22 | Model compatibility and benchmark scores |
 | 33:52 | The SDK moves from one large prompt to skills |
 | 36:46 | When multi-agent helps: parallel tasks and independent review |
-| 38:16 | Self-review versus an independent reviewer |
-| 42:17 | Maintaining the system as requirements evolve |
-| 46:35 | Four interaction surfaces |
 | 51:04 | Automation: PR review, issue triage, version bumps |
 | 55:14 | The triage checklist and what each item verifies |
-| 59:30 | Iterating on the automation through prompts |
-| 1:03:42 | Bounds on permissions and SSH access |
 | 1:08:15 | Git as an agent-native interface |
 
 ## A short history
@@ -101,6 +91,8 @@ Two safety mechanisms:
 - Long rollouts, built-in observability, full features: OpenHands.
 - Reading and hacking the whole thing quickly: mini-swe-agent, which is only bash and short enough to read in an afternoon.
 
+> **Key takeaway**: A product agent competes on defaults, replaceability, and fit with real workflows.
+
 ## Single agent or multi-agent
 
 Early 2024 favored specialized roles: manager, reproducer, fault localizer, editor, verifier, chained in a fixed workflow. In late 2024 the instructor wrote "Don't sleep on single agent systems", arguing:
@@ -126,6 +118,19 @@ Three reasons:
 3. **Cost control**: a sub-agent drops most of its context when reporting back; and a cheaper model can implement while an expensive one orchestrates.
 
 But multi-agent context management is genuinely hard. Their asynchronous software-engineering experiment — a manager dispatching engineers on long tasks such as PaperBench and Commit0 — showed that engineers must return exactly the right context, avoid conflicting with each other, and the manager must integrate the results. Deep research benefits more easily, because work can be split by document source.
+
+> **Key takeaway**: A single agent with a small tool set plus skills and MCP can cover what fixed multi-agent workflows used to.
+
+> **Key takeaway**: Multi-agent value is in parallelism, independent review, and cost tiering, not role-play.
+
+> **Architecture comparison: single agent versus multi-agent**
+>
+> | Dimension | Single agent with skills and MCP | Multi-agent |
+> | --- | --- | --- |
+> | Structure | One loop loading skills and tools on demand | Role split, parallel subtasks or independent review |
+> | Strength | Simple, continuous context, easy to debug | Parallel speedup, independent review, cost tiers |
+> | Cost | Serial work and context pressure on hard tasks | Coordination overhead; benefits are not guaranteed |
+> | Fit | Most everyday workflows | Parallel tasks, independent verification and mixed-model division |
 
 ## Where the agent runs
 
@@ -182,9 +187,6 @@ A further direction is **mining workflows from traces**: cluster how users actua
 
 ## Takeaways
 
-- A product agent competes on defaults, replaceability, and fit with real workflows.
-- A single agent with a small tool set plus skills and MCP can cover what fixed multi-agent workflows used to.
-- Multi-agent value is in parallelism, independent review, and cost tiering, not role-play.
 - Local and cloud are not better or worse; they fit different task types.
 - Interface design must solve parallelism and verification, not just conversation.
 - Once a repeated workflow is stable, treat it as a data loop to improve.
@@ -193,23 +195,23 @@ A further direction is **mining workflows from traces**: cluster how users actua
 
 **1. Why does "stronger models plus a single agent" erode the value of fixed multi-agent workflows?**
 
-Reference answer: A fixed multi-agent workflow hardcodes the process into roles — manager, reproducer, fault locator, editor, verifier — and a fixed chain of handoffs, effectively writing "first do this, then that" into the orchestration. As models improve, their instruction-following is enough for one agent to follow the same steps, and more flexibly; the hardcoded roles become constraints instead, and each role must hand over exactly the right context, so a failure anywhere drags down the whole. The speaker's late-2024 argument was that a single prompt saying "first do this, then that" beats hardcoding roles. The outcome bears it out: fixed multi-agent workflows are now uncommon in coding.
+> **Reference answer**: A fixed multi-agent workflow hardcodes the process into roles — manager, reproducer, fault locator, editor, verifier — and a fixed chain of handoffs, effectively writing "first do this, then that" into the orchestration. As models improve, their instruction-following is enough for one agent to follow the same steps, and more flexibly; the hardcoded roles become constraints instead, and each role must hand over exactly the right context, so a failure anywhere drags down the whole. The speaker's late-2024 argument was that a single prompt saying "first do this, then that" beats hardcoding roles. The outcome bears it out: fixed multi-agent workflows are now uncommon in coding.
 
 **2. How do skills and MCP substitute for role specialization?**
 
-Reference answer: Multi-agent gives each role a fixed prompt and tool set; skills and MCP pull the needed context and external services in on demand. A single agent can therefore cover every capability: keep the tool set simple (edit files, run commands, browse) and connect external services through MCP; when a prompt fills up with "do this when pushing to GitHub, do that when using Docker", split it into skills loaded when needed (OpenHands called them microagents early on; the industry name is now skills). Role division is replaced by on-demand context, which also avoids the multi-agent context handoff problem.
+> **Reference answer**: Multi-agent gives each role a fixed prompt and tool set; skills and MCP pull the needed context and external services in on demand. A single agent can therefore cover every capability: keep the tool set simple (edit files, run commands, browse) and connect external services through MCP; when a prompt fills up with "do this when pushing to GitHub, do that when using Docker", split it into skills loaded when needed (OpenHands called them microagents early on; the industry name is now skills). Role division is replaced by on-demand context, which also avoids the multi-agent context handoff problem.
 
 **3. Why do self-review and independent review differ?**
 
-Reference answer: In self-review the agent holds all the justifications for its own decisions and tends to be lenient with itself, confirming what it already did. Independent review puts another agent on the task without the reasoning behind the decisions, so it judges only the result against the rules and is stricter. This is one of the lecture's three remaining reasons for multi-agent (the others being parallel dispatch and cost tiering).
+> **Reference answer**: In self-review the agent holds all the justifications for its own decisions and tends to be lenient with itself, confirming what it already did. Independent review puts another agent on the task without the reasoning behind the decisions, so it judges only the result against the rules and is stricter. This is one of the lecture's three remaining reasons for multi-agent (the others being parallel dispatch and cost tiering).
 
 **4. Why are issue triage and PR review especially suited to automation and continuous improvement?**
 
-Reference answer: Because the same process repeats countless times — deciding whether an issue is clear, checking a PR against the team's review rules — and both have inputs and outputs, so training data accumulates naturally and the feature becomes a machine-learning problem. Feedback exists too, though often delayed ("the bot said LGTM but the maintainer said no"). That enables the Skill Refiner loop: collect success and failure trajectories, embed and cluster them separately, generate instruction-edit proposals, validate with evidence gating that a proposal actually improves the next review, and merge the result into a new skill. The speaker also notes that such under-defined tasks are hard to evaluate, which is why the current loop edits prompts rather than the model.
+> **Reference answer**: Because the same process repeats countless times — deciding whether an issue is clear, checking a PR against the team's review rules — and both have inputs and outputs, so training data accumulates naturally and the feature becomes a machine-learning problem. Feedback exists too, though often delayed ("the bot said LGTM but the maintainer said no"). That enables the Skill Refiner loop: collect success and failure trajectories, embed and cluster them separately, generate instruction-edit proposals, validate with evidence gating that a proposal actually improves the next review, and merge the result into a new skill. The speaker also notes that such under-defined tasks are hard to evaluate, which is why the current loop edits prompts rather than the model.
 
 **5. What interface problems do "boring" and "hard to verify" correspond to?**
 
-Reference answer: Both come from the same comparison: agent users finished the same batch of tasks in about half the time and roughly twice the volume, but the negative feedback clustered in two complaints. "Watching the agent work is boring" is about **how to let a person parallelize effectively** — the interface should not require watching one trajectory, but support pushing several tasks at once and stepping in at decision points. "Hard to confirm whether it did well" is about **how to let a person verify cheaply** — diffs, test results, evidence and conclusions must be organised so they can be checked at a glance rather than by rereading the whole process. Together these are the two core interface problems, beyond merely "can it converse".
+> **Reference answer**: Both come from the same comparison: agent users finished the same batch of tasks in about half the time and roughly twice the volume, but the negative feedback clustered in two complaints. "Watching the agent work is boring" is about **how to let a person parallelize effectively** — the interface should not require watching one trajectory, but support pushing several tasks at once and stepping in at decision points. "Hard to confirm whether it did well" is about **how to let a person verify cheaply** — diffs, test results, evidence and conclusions must be organised so they can be checked at a glance rather than by rereading the whole process. Together these are the two core interface problems, beyond merely "can it converse".
 
 ## Connections
 

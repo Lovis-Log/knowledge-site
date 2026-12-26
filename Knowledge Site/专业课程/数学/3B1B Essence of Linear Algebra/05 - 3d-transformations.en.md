@@ -2,7 +2,7 @@
 slug: "05-3d-transformations"
 title: "Three-Dimensional Linear Transformations: Nine Numbers Are Enough"
 summary: "The 3D story is the 2D story unchanged: grid lines stay parallel and evenly spaced, the origin stays fixed, and the map is fully determined by where î, ĵ, and k̂ land. Stack those three landing spots as columns and nine numbers pin down a motion of all space."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [three-dimensions, linear-transformation, basis-vectors, rotation]
@@ -19,6 +19,8 @@ sources:
 This is a short chapter with one job: carry the previous two chapters' conclusions into three dimensions unchanged.
 
 Nothing new appears in the move, but one number is worth noticing: **two dimensions need four numbers, three dimensions need nine**. Nine numbers completely determine a 3D linear transformation — still a fact worth being surprised by.
+
+> **Key takeaway**: A 3D linear transformation is likewise determined by where the three basis vectors $\hat{\imath}$, $\hat{\jmath}$, and $\hat{k}$ land; those nine numbers arranged in columns form a $3\times3$ matrix describing the whole space.
 
 ## Timeline
 
@@ -72,23 +74,23 @@ $$
 
 ## Example: rotate 90 degrees about the $y$-axis
 
-Take the transformation that rotates space 90 degrees counterclockwise about the $y$-axis.
-
-- $\hat{\imath}$ swings to the negative $z$ direction: $(0,0,-1)$;
-- $\hat{\jmath}$ lies on the axis, so it stays at $(0,1,0)$;
-- $\hat{k}$ swings to the positive $x$ direction: $(1,0,0)$.
-
-Hence the matrix is
-
-$$
-\begin{bmatrix}
-0 & 0 & 1 \\
-0 & 1 & 0 \\
--1 & 0 & 0
-\end{bmatrix}.
-$$
-
-Its three columns are the three landing spots, in order.
+> **Derivation**: Take the transformation that rotates space 90 degrees counterclockwise about the $y$-axis.
+>
+> - $\hat{\imath}$ swings to the negative $z$ direction: $(0,0,-1)$;
+> - $\hat{\jmath}$ lies on the axis, so it stays at $(0,1,0)$;
+> - $\hat{k}$ swings to the positive $x$ direction: $(1,0,0)$.
+>
+> Hence the matrix is
+>
+> $$
+> \begin{bmatrix}
+> 0 & 0 & 1 \\
+> 0 & 1 & 0 \\
+> -1 & 0 & 0
+> \end{bmatrix}.
+> $$
+>
+> Its three columns are the three landing spots, in order.
 
 ## How to use it
 
@@ -115,6 +117,8 @@ The arithmetic is the same too: each column of the product is the left matrix ti
 
 This matters a great deal in computer graphics and robotics. A 3D rotation is hard to describe in words, but breaking it into simple rotations about individual axes and composing them by matrix multiplication makes it tractable. An object's changing orientation in an animation is typically a chain of such matrix products.
 
+> **Pitfall**: When rotating about the $y$-axis, $\hat{\jmath}$ stays fixed while $\hat{\imath}$ and $\hat{k}$ exchange with sign changes in the $xz$-plane; putting the columns in the wrong order reverses the direction of rotation.
+
 ## What this chapter establishes
 
 - The test for linearity in 3D is the same: grid parallel and evenly spaced, origin fixed.
@@ -128,20 +132,20 @@ This matters a great deal in computer graphics and robotics. A 3D rotation is ha
 
 **1. Why does a 3D linear transformation need only nine numbers?**
 
-Answer: because every vector is $x\hat{\imath}+y\hat{\jmath}+z\hat{k}$, and linearity makes its image $xT(\hat{\imath})+yT(\hat{\jmath})+zT(\hat{k})$. Each of the three images needs three coordinates, nine in total; knowing them determines the image of any vector. The nine is not a coincidence but "three basis vectors times three components each."
+> **Reference answer**: because every vector is $x\hat{\imath}+y\hat{\jmath}+z\hat{k}$, and linearity makes its image $xT(\hat{\imath})+yT(\hat{\jmath})+zT(\hat{k})$. Each of the three images needs three coordinates, nine in total; knowing them determines the image of any vector. The nine is not a coincidence but "three basis vectors times three components each."
 
 **2. In a 90-degree rotation about the $y$-axis, why does $\hat{\jmath}$ stay put?**
 
-Answer: because the rotation axis is the $y$-axis, and any vector lying on the axis is unchanged by the rotation. $\hat{\jmath}$ points exactly along the positive $y$-axis, so it lands back at $(0,1,0)$. This also gives a check: for a rotation about any axis, the column belonging to the basis vector on that axis should be that unit vector itself.
+> **Reference answer**: because the rotation axis is the $y$-axis, and any vector lying on the axis is unchanged by the rotation. $\hat{\jmath}$ points exactly along the positive $y$-axis, so it lands back at $(0,1,0)$. This also gives a check: for a rotation about any axis, the column belonging to the basis vector on that axis should be that unit vector itself.
 
 **3. Why does "weight the columns by the coordinates" still hold in 3D?**
 
-Answer: because it rests on linearity, not on dimension. The vector $(x,y,z)$ is a linear combination of the basis vectors, and a linear map preserves combination structure, so the image is the same combination of the images of the basis vectors. In 2D that is two terms, in 3D three; higher dimensions follow identically, with more columns.
+> **Reference answer**: because it rests on linearity, not on dimension. The vector $(x,y,z)$ is a linear combination of the basis vectors, and a linear map preserves combination structure, so the image is the same combination of the images of the basis vectors. In 2D that is two terms, in 3D three; higher dimensions follow identically, with more columns.
 
 **4. Why is 3D matrix multiplication especially important in graphics?**
 
-Answer: because orientations in space are hard to describe precisely in words, yet any of them can be decomposed into simple rotations about coordinate axes. Each simple rotation has an easy matrix, and a complicated orientation is their product. The computer only needs matrix multiplications to compute each vertex's new position — the basic operation of a rendering pipeline.
+> **Reference answer**: because orientations in space are hard to describe precisely in words, yet any of them can be decomposed into simple rotations about coordinate axes. Each simple rotation has an easy matrix, and a complicated orientation is their product. The computer only needs matrix multiplications to compute each vertex's new position — the basic operation of a rendering pipeline.
 
 **5. If the three columns of a 3D matrix are coplanar (linearly dependent), what happens geometrically?**
 
-Answer: all of 3D collapses onto a plane through the origin (or something of even lower dimension). The three landing spots span only a two-dimensional subspace, so every vector's image lies in that plane and one dimension is crushed out of existence. This is the dimension-raised version of "two collinear columns squash the plane onto a line," and the geometric meaning of a zero 3D determinant.
+> **Reference answer**: all of 3D collapses onto a plane through the origin (or something of even lower dimension). The three landing spots span only a two-dimensional subspace, so every vector's image lies in that plane and one dimension is crushed out of existence. This is the dimension-raised version of "two collinear columns squash the plane onto a line," and the geometric meaning of a zero 3D determinant.

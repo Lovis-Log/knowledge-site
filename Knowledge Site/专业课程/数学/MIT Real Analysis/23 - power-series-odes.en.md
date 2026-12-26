@@ -2,7 +2,7 @@
 slug: 23-power-series-odes
 title: "Term-by-Term Calculus and Ordinary Differential Equations"
 summary: "Under uniform convergence of the derivatives we prove that differentiation commutes with limits, deduce that power series may be differentiated term by term any number of times, and introduce ODEs and the Picard–Lindelöf theorem."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [real-analysis, power-series, uniform-convergence, differential-equations]
@@ -33,11 +33,9 @@ The course does not give a counterexample but instead supplies a stronger **suff
 | 0:00 | Review of uniform convergence and integration |
 | 3:06 | Hypotheses and conclusion of the differentiation theorem |
 | 6:40 | Reconstruct $f$ by integration: $f(x)=c+\int_{x_0}^x g$ |
-| 11:00 | Estimate $|f_n-f|$ and obtain uniform convergence |
 | 19:07 | Example: $E_n'=E_{n-1}$, hence $E'=E$ |
 | 31:48 | General power series: radius of convergence and term-by-term differentiation |
 | 37:22 | The differentiated series has the same radius |
-| 42:40 | Formula after differentiating $m$ times |
 | 49:28 | Theorem: power series may be differentiated and integrated term by term |
 | 1:03:50 | What an ODE is |
 | 1:13:35 | Statement of the Picard–Lindelöf theorem |
@@ -45,7 +43,7 @@ The course does not give a counterexample but instead supplies a stronger **suff
 
 ## Theorem: differentiation commutes when derivatives converge uniformly
 
-**Theorem.** Let $f_n$ be differentiable on $(A,B)$ with $f_n'$ continuous. Assume:
+> **Theorem**: Let $f_n$ be differentiable on $(A,B)$ with $f_n'$ continuous. Assume:
 
 1. for some $x_0\in(A,B)$, the sequence $f_n(x_0)$ converges to a number $c$;
 2. $f_n'$ converges uniformly on $(A,B)$ to a function $g$.
@@ -242,7 +240,7 @@ the factors that drop down at each differentiation. Each step preserves the same
 
 ### Theorem: power series are smooth inside the radius
 
-**Theorem.** Let a power series have radius $R>0$ and let $0<L<R$. Then:
+> **Theorem**: Let a power series have radius $R>0$ and let $0<L<R$. Then:
 
 1. the partial sums $f_n(x)=\sum_{k=0}^{n}a_kx^k$ converge uniformly to $f$ on $[-L,L]$;
 2. for every $m\ge1$, the $m$-th derivatives of $f_n$ converge uniformly on $[-L,L]$ to
@@ -257,7 +255,7 @@ $$
 f^{(m)}(x)=\sum_{k=m}^{\infty}\frac{k!}{(k-m)!}\,a_k\,x^{k-m}.
 $$
 
-**Idea of the proof.** Take $m=1$. By the Weierstrass $M$-test, both $\sum_k a_kx^k$ and $\sum_k k a_kx^{k-1}$ converge uniformly on $[-L,L]$; that is, the partial sums $f_n$ and their derivatives $f_n'$ both converge uniformly. At $x_0=0$, $f_n(0)=a_0$ converges. The differentiation theorem then gives $f_n\to f$ and $f_n'\to f'$ uniformly, and the limit of $f_n'$ is the term-by-term derivative. Induct on $m$. $\square$
+> **Proof** (idea): Take $m=1$. By the Weierstrass $M$-test, both $\sum_k a_kx^k$ and $\sum_k k a_kx^{k-1}$ converge uniformly on $[-L,L]$; that is, the partial sums $f_n$ and their derivatives $f_n'$ both converge uniformly. At $x_0=0$, $f_n(0)=a_0$ converges. The differentiation theorem then gives $f_n\to f$ and $f_n'\to f'$ uniformly, and the limit of $f_n'$ is the term-by-term derivative. Induct on $m$. $\square$
 
 The convergence is on each $[-L,L]$ with $L<R$. At the endpoints $x=\pm R$ the series may diverge, and the differentiated series may lose uniformity, so the theorem is stated on inner closed intervals only.
 
@@ -337,13 +335,13 @@ Two questions:
 
 ### The Picard–Lindelöf theorem
 
-**Theorem.** Let $f$ be differentiable with $f'$ continuous, let $g$ be continuous, and let $a\in\mathbb R$. Then there is $\delta>0$ such that the initial value problem
-
-$$
-y'=f(y)+g(x),
-\qquad
-y(0)=a
-$$
+> **Theorem**: Let $f$ be differentiable with $f'$ continuous, let $g$ be continuous, and let $a\in\mathbb R$. Then there is $\delta>0$ such that the initial value problem
+>
+> $$
+> y'=f(y)+g(x),
+> \qquad
+> y(0)=a
+> $$
 
 has a solution on $(-\delta,\delta)$, and the solution on $(-\delta,\delta)$ is unique.
 
@@ -376,6 +374,10 @@ The right side defines a map $T$: it takes a continuous function $y$ to another 
 
 The difficulty: this $T$ is **not** a contraction on the whole space of continuous functions. The space must be restricted to a sufficiently small closed ball before the contraction constant can be made less than $1$. That restriction is the entire technical content of the next lecture.
 
+> **Key takeaway**: Interchanging derivatives and limits requires uniform convergence of derivatives, not just uniform convergence of functions; power series can be differentiated and integrated term by term on compact subintervals of the convergence interval without changing the radius.
+
+> **Pitfall**: The differentiation theorem assumes uniform convergence of the derivative series — the conclusion is not a hypothesis; results for a power series hold on $[-L,L]$ with $L<R$, and endpoints $\pm R$ require separate checking.
+
 ## What this lecture establishes
 
 - Differentiation commutes with limits when the derivatives converge uniformly; uniform convergence of the functions alone is not enough.
@@ -385,34 +387,34 @@ The difficulty: this $T$ is **not** a contraction on the whole space of continuo
 - The ODE $y'=f(y)+g(x)$, $y(0)=a$ has a unique local solution (Picard–Lindelöf).
 - The proof uses the contraction mapping theorem; the key step restricts the space to a closed ball so that the map becomes a contraction.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Why does uniform convergence of $f_n$ fail to imply $f_n'\to f'$? Which hypothesis in the theorem avoids the difficulty?**
 
-Reference answer: Uniform convergence controls $\sup_x|f_n-f|$, i.e. differences of values, whereas derivatives are determined by difference quotients involving two nearby points. Values can be squeezed together while the local slope at each point still oscillates; nothing forces $f_n'$ to converge, let alone to $f'$. The theorem instead assumes that the **derivatives** $f_n'$ converge uniformly to $g$, and reconstructs $f$ as the integral of $g$, so $f'=g$ holds by construction and uniform convergence of the functions becomes the conclusion rather than an assumption.
+> **Reference answer**: Uniform convergence controls $\sup_x|f_n-f|$, i.e. differences of values, whereas derivatives are determined by difference quotients involving two nearby points. Values can be squeezed together while the local slope at each point still oscillates; nothing forces $f_n'$ to converge, let alone to $f'$. The theorem instead assumes that the **derivatives** $f_n'$ converge uniformly to $g$, and reconstructs $f$ as the integral of $g$, so $f'=g$ holds by construction and uniform convergence of the functions becomes the conclusion rather than an assumption.
 
 **2. In the proof, why define $f=c+\int_{x_0}^{x}g$ rather than just $\int_{x_0}^{x}g$?**
 
-Reference answer: To match the hypothesis $f_n(x_0)\to c$. With $f(x)=c+\int_{x_0}^{x}g$, the integral over a single point is zero, so $f(x_0)=c$, exactly the limit of $f_n(x_0)$. Without the constant, $f(x_0)=0$, which generally differs from the limit of the values at $x_0$, and $f_n$ could not converge uniformly to it.
+> **Reference answer**: To match the hypothesis $f_n(x_0)\to c$. With $f(x)=c+\int_{x_0}^{x}g$, the integral over a single point is zero, so $f(x_0)=c$, exactly the limit of $f_n(x_0)$. Without the constant, $f(x_0)=0$, which generally differs from the limit of the values at $x_0$, and $f_n$ could not converge uniformly to it.
 
 **3. In proving $E'=E$, which facts supply the three hypotheses of the theorem?**
 
-Reference answer: (1) Convergence at a point: take $x_0=0$, then $E_n(0)=1$ for all $n$, so it converges to $1$. (2) Uniform convergence of derivatives: $E_n'=E_{n-1}$, and by the Weierstrass $M$-test $E_{n-1}\to E$ uniformly on every $[-L,L]$. (3) Continuity of derivatives: $E_n'=E_{n-1}$ is a polynomial. The theorem then gives a differentiable limit with derivative equal to the limit of $E_{n-1}$, namely $E$; hence $E'=E$.
+> **Reference answer**: (1) Convergence at a point: take $x_0=0$, then $E_n(0)=1$ for all $n$, so it converges to $1$. (2) Uniform convergence of derivatives: $E_n'=E_{n-1}$, and by the Weierstrass $M$-test $E_{n-1}\to E$ uniformly on every $[-L,L]$. (3) Continuity of derivatives: $E_n'=E_{n-1}$ is a polynomial. The theorem then gives a differentiable limit with derivative equal to the limit of $E_{n-1}$, namely $E$; hence $E'=E$.
 
 **4. Why is the radius of convergence unchanged by term-by-term differentiation? Write the key limit.**
 
-Reference answer: The original coefficients give $M=\limsup|a_n|^{\frac{1}{n}}$; the differentiated series has coefficients $n a_n$, so
-
-$$
-M'=\limsup\bigl|n a_n\bigr|^{\frac{1}{n}}
-=\limsup n^{\frac{1}{n}}|a_n|^{\frac{1}{n}}.
-$$
-
-The key limit is $n^{\frac{1}{n}}\to1$, since $n^{\frac{1}{n}}=e^{\frac{\log n}{n}}$ and $\dfrac{\log n}{n}\to0$. Hence $M'=M$ and the radius $R=\dfrac{1}{M}$ is unchanged.
+> **Reference answer**: The original coefficients give $M=\limsup|a_n|^{\frac{1}{n}}$; the differentiated series has coefficients $n a_n$, so
+>
+> $$
+> M'=\limsup\bigl|n a_n\bigr|^{\frac{1}{n}}
+> =\limsup n^{\frac{1}{n}}|a_n|^{\frac{1}{n}}.
+> $$
+>
+> The key limit is $n^{\frac{1}{n}}\to1$, since $n^{\frac{1}{n}}=e^{\frac{\log n}{n}}$ and $\dfrac{\log n}{n}\to0$. Hence $M'=M$ and the radius $R=\dfrac{1}{M}$ is unchanged.
 
 **5. Why is a fixed point of $T(y)(x)=a+\int_0^x[f(y(s))+g(s)]ds$ a solution of the ODE, and why is every solution a fixed point?**
 
-Reference answer: If $y=Ty$, then $y(x)=a+\int_0^x[f(y(s))+g(s)]ds$. By the fundamental theorem of calculus the right side is differentiable with derivative $f(y(x))+g(x)$; and since the integral over $[0,0]$ vanishes, $y(0)=a$. So $y$ satisfies the ODE and the initial condition. Conversely, if $y$ is differentiable with $y'=f(y)+g$ and $y(0)=a$, integrating $y'$ from $0$ to $x$ and using the fundamental theorem gives $y(x)-y(0)=\int_0^x[f(y(s))+g(s)]ds$, i.e. $y=Ty$. Both directions use only the fundamental theorem of calculus.
+> **Reference answer**: If $y=Ty$, then $y(x)=a+\int_0^x[f(y(s))+g(s)]ds$. By the fundamental theorem of calculus the right side is differentiable with derivative $f(y(x))+g(x)$; and since the integral over $[0,0]$ vanishes, $y(0)=a$. So $y$ satisfies the ODE and the initial condition. Conversely, if $y$ is differentiable with $y'=f(y)+g$ and $y(0)=a$, integrating $y'$ from $0$ to $x$ and using the fundamental theorem gives $y(x)-y(0)=\int_0^x[f(y(s))+g(s)]ds$, i.e. $y=Ty$. Both directions use only the fundamental theorem of calculus.
 
 ## Relation to neighbouring lectures
 

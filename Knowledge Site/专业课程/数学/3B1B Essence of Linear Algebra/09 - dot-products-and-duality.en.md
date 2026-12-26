@@ -2,7 +2,7 @@
 slug: "09-dot-products-and-duality"
 title: "Dot Products and Duality: A Vector Is a Projection in Disguise"
 summary: "The dot product computes by multiplying matching coordinates and adding; geometrically it multiplies a projection's length by the other vector's length. Why they agree: every linear map from space to the number line corresponds to a unique vector, and applying that map is exactly dotting with it."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [dot-product, duality, projection, linear-transformation]
@@ -29,6 +29,8 @@ The answer is **duality**. The route:
 2. Multiplying a $1\times2$ matrix by a vector is formally a dot product;
 3. Projecting onto a diagonally placed number line is such a linear map;
 4. Therefore "projection" and "dot product" are forced to be the same thing.
+
+> **Key takeaway**: The dot product has two equivalent readings: sum of coordinate products, or the projection length onto one vector times that vector's length; every linear map from space to the number line equals dotting with a unique vector.
 
 ## Timeline
 
@@ -111,15 +113,15 @@ Numerically that is a typesetting difference. Geometrically it hints at somethin
 
 ## The matrix a projection produces
 
-Now do something that looks unrelated.
-
-Take a copy of the number line and place it **diagonally** in the plane, with 0 at the origin and 1 somewhere out along it. Name the unit vector from the origin to "1" as $\hat{u}$.
-
-Define a function: take any vector in the plane, **project it perpendicularly** onto that diagonal line, and read off the number where it lands.
-
-This is a function from 2D to 1D. It is linear too — evenly spaced points project to evenly spaced points.
-
-So it must correspond to some $1\times2$ matrix. The only question is which.
+> **Derivation**: Now do something that looks unrelated.
+>
+> Take a copy of the number line and place it **diagonally** in the plane, with 0 at the origin and 1 somewhere out along it. Name the unit vector from the origin to "1" as $\hat{u}$.
+>
+> Define a function: take any vector in the plane, **project it perpendicularly** onto that diagonal line, and read off the number where it lands.
+>
+> This is a function from 2D to 1D. It is linear too — evenly spaced points project to evenly spaced points.
+>
+> So it must correspond to some $1\times2$ matrix. The only question is which.
 
 ### Finding the columns by symmetry
 
@@ -190,6 +192,8 @@ Numerically it looks like two computations that happen to resemble each other. B
 
 The cross product, next chapter, is another lovely instance of this duality in action.
 
+> **Pitfall**: Order independence of the dot product is not obvious—it follows from scaling and symmetry; "dotting with $u$ gives the projection length" holds only when $u$ is a unit vector, otherwise the length must be multiplied in.
+
 ## What this chapter establishes
 
 - The dot product is numerically a sum of products of matching components, and geometrically a projection length times a reference length.
@@ -205,20 +209,20 @@ The cross product, next chapter, is another lovely instance of this duality in a
 
 **1. Why are the two definitions of the dot product equivalent?**
 
-Answer: because "project onto a diagonal number line" is a linear map from 2D to 1D, and any such map can be written as a $1\times2$ matrix times a vector. Unit-vector symmetry shows the matrix's two columns are exactly the coordinates of that line's unit vector, so matrix multiplication becomes "multiply matching coordinates and add." Geometrically the map's effect is projection (scaled by the reference vector's length). So both definitions describe one operation.
+> **Reference answer**: because "project onto a diagonal number line" is a linear map from 2D to 1D, and any such map can be written as a $1\times2$ matrix times a vector. Unit-vector symmetry shows the matrix's two columns are exactly the coordinates of that line's unit vector, so matrix multiplication becomes "multiply matching coordinates and add." Geometrically the map's effect is projection (scaled by the reference vector's length). So both definitions describe one operation.
 
 **2. Why is projection onto a diagonal number line linear?**
 
-Answer: because projection preserves even spacing: points equally spaced along one line project to points equally spaced along another, with spacing shrunk by the same factor (the cosine of the angle between the lines). There is no bunching or spreading. It also sends the zero vector to zero, since the origin lies on the number line — both requirements of linearity.
+> **Reference answer**: because projection preserves even spacing: points equally spaced along one line project to points equally spaced along another, with spacing shrunk by the same factor (the cosine of the angle between the lines). There is no bunching or spreading. It also sends the zero vector to zero, since the origin lies on the number line — both requirements of linearity.
 
 **3. When finding the first column by symmetry, why do "project î onto û" and "project û onto the x-axis" give the same length?**
 
-Answer: because both are projections between two unit vectors at the same angle. If $\hat{\imath}$ makes angle $\theta$ with $\hat{u}$, the projection length is $\cos\theta$; $\hat{u}$ also makes angle $\theta$ with the $x$-axis, so its projection length is $\cos\theta$ as well. Equal lengths, both unit — perfectly symmetric. And $\hat{u}$'s projection onto the $x$-axis is just its $x$-coordinate.
+> **Reference answer**: because both are projections between two unit vectors at the same angle. If $\hat{\imath}$ makes angle $\theta$ with $\hat{u}$, the projection length is $\cos\theta$; $\hat{u}$ also makes angle $\theta$ with the $x$-axis, so its projection length is $\cos\theta$ as well. Equal lengths, both unit — perfectly symmetric. And $\hat{u}$'s projection onto the $x$-axis is just its $x$-coordinate.
 
 **4. Why does dotting with a general (non-unit) vector equal projection length times that vector's length?**
 
-Answer: because scaling a vector by $k$ scales every entry of its $1\times2$ matrix by $k$. By linearity the map's effect becomes "project the input onto that direction, then multiply the landing number by $k$." And $k$ is precisely the vector's length relative to the unit vector. So the dot product with $v$ equals the projection onto $v$'s direction times $|v|$.
+> **Reference answer**: because scaling a vector by $k$ scales every entry of its $1\times2$ matrix by $k$. By linearity the map's effect becomes "project the input onto that direction, then multiply the landing number by $k$." And $k$ is precisely the vector's length relative to the unit vector. So the dot product with $v$ equals the projection onto $v$'s direction times $|v|$.
 
 **5. What exactly does duality refer to in this argument?**
 
-Answer: the one-to-one correspondence between "linear maps to one dimension" and "vectors in the space." Each such map has a unique vector such that applying the map equals dotting with that vector; conversely each vector defines such a map. Two apparently different kinds of object — a mapping and an arrow — are tied together by one and the same $1\times2$ matrix, which is duality in concrete form.
+> **Reference answer**: the one-to-one correspondence between "linear maps to one dimension" and "vectors in the space." Each such map has a unique vector such that applying the map equals dotting with that vector; conversely each vector defines such a map. Two apparently different kinds of object — a mapping and an arrow — are tied together by one and the same $1\times2$ matrix, which is duality in concrete form.

@@ -2,7 +2,7 @@
 slug: 17-huffman-coding
 title: "Huffman Coding: Exchange Arguments and Optimal Prefix Codes"
 summary: "Prefix codes make symbol-by-symbol decoding possible. Three exchange arguments pin down the shape of an optimal tree — the two least likely symbols are siblings — which contracts the problem into a smaller one and yields a greedy algorithm. The Kraft inequality then proves the optimal length lies between entropy and entropy plus one."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [information-theory, huffman-coding, prefix-codes, entropy]
@@ -34,13 +34,8 @@ Two questions organize the lecture:
 | 0:00 | Recap of Shannon coding: asymptotically optimal but exponentially large codebook |
 | 4:01 | Definition of a prefix code: no codeword is a prefix of another |
 | 5:28 | Prefix codes as binary trees: leaves are symbols, left 0, right 1 |
-| 8:59 | Symbol-by-symbol decoding and why the split is unique |
-| 12:44 | The problem: minimize the per-symbol expected length $L=\sum_a p_a\ell_a$ |
-| 15:43 | Assume an optimal tree exists and reverse-engineer its structure |
 | 17:08 | Lemma 1: the least likely symbol is deepest |
-| 24:22 | Lemma 2: the second least likely symbol is also deepest |
 | 32:16 | Corollary: the two can be siblings |
-| 34:36 | Contract the pair and recurse |
 | 37:15 | Key lemma: the contracted tree is optimal for the subproblem |
 | 51:07 | Walkthrough on the running example |
 | 1:01:07 | The Kraft inequality |
@@ -89,37 +84,37 @@ Every proof uses the same move: **swap two symbols' positions**. A swap leaves t
 
 ### Lemma 1: the least likely symbol is deepest
 
-**Lemma.** If $b$ has the smallest probability, then its codeword is at least tied for longest.
+> **Lemma**: If $b$ has the smallest probability, then its codeword is at least tied for longest.
 
-**Proof.** Suppose not. Let $c$ be a deepest symbol with $\ell_b<\ell_c$. Swap the codewords of $b$ and $c$, leaving all others fixed. Only two terms change:
-
-$$
-\Delta L=p_b\ell_c+p_c\ell_b-p_b\ell_b-p_c\ell_c=(p_b-p_c)(\ell_c-\ell_b).
-$$
-
-By assumption $\ell_c-\ell_b\ge1>0$ and $p_b<p_c$ (with no ties), so $\Delta L<0$.
-
-The swap strictly shortens the code, contradicting optimality. Hence $b$ lies at the deepest level. $\square$
+> **Proof**: Suppose not. Let $c$ be a deepest symbol with $\ell_b<\ell_c$. Swap the codewords of $b$ and $c$, leaving all others fixed. Only two terms change:
+>
+> $$
+> \Delta L=p_b\ell_c+p_c\ell_b-p_b\ell_b-p_c\ell_c=(p_b-p_c)(\ell_c-\ell_b).
+> $$
+>
+> By assumption $\ell_c-\ell_b\ge1>0$ and $p_b<p_c$ (with no ties), so $\Delta L<0$.
+>
+> The swap strictly shortens the code, contradicting optimality. Hence $b$ lies at the deepest level. $\square$
 
 ### Lemma 2: the second least likely symbol is also deepest
 
-**Lemma.** If $d$ has the second smallest probability, then $\ell_d$ is also maximal.
+> **Lemma**: If $d$ has the second smallest probability, then $\ell_d$ is also maximal.
 
-**Proof, in two steps.**
-
-First, the parent $P$ of $b$ must have another child. If $P$ had only $b$, detach $b$ and attach it to $P$'s parent. Since $P$ carries no symbol (prefix-freeness), deleting it loses nothing, while $b$'s codeword shortens by one, strictly improving $L$ — a contradiction.
-
-Let $c$ be the symbol at $P$'s other child, so $\ell_c=\ell_b$.
-
-Second, suppose $\ell_d<\ell_b$. Swap the codewords of $d$ and $c$. The same computation gives
-
-$$
-\Delta L=(p_d-p_c)(\ell_c-\ell_d).
-$$
-
-Here $\ell_c-\ell_d>0$ and $p_d<p_c$ (since $d$ is second smallest and $c$ is not the smallest), so $\Delta L<0$, again contradicting optimality.
-
-Hence $\ell_d=\ell_b$, and both sit at the deepest level. $\square$
+> **Proof**in two steps
+>
+> First, the parent $P$ of $b$ must have another child. If $P$ had only $b$, detach $b$ and attach it to $P$'s parent. Since $P$ carries no symbol (prefix-freeness), deleting it loses nothing, while $b$'s codeword shortens by one, strictly improving $L$ — a contradiction.
+>
+> Let $c$ be the symbol at $P$'s other child, so $\ell_c=\ell_b$.
+>
+> Second, suppose $\ell_d<\ell_b$. Swap the codewords of $d$ and $c$. The same computation gives
+>
+> $$
+> \Delta L=(p_d-p_c)(\ell_c-\ell_d).
+> $$
+>
+> Here $\ell_c-\ell_d>0$ and $p_d<p_c$ (since $d$ is second smallest and $c$ is not the smallest), so $\Delta L<0$, again contradicting optimality.
+>
+> Hence $\ell_d=\ell_b$, and both sit at the deepest level. $\square$
 
 ### Corollary: they can be made siblings
 
@@ -143,25 +138,25 @@ Do the same on the tree: remove the leaves $b$ and $d$ and turn their parent int
 
 ### Key lemma: $T'$ is still optimal
 
-**Lemma.** If $T$ is optimal for the original problem, then $T'$ is optimal for the reduced alphabet $A'$.
+> **Lemma**: If $T$ is optimal for the original problem, then $T'$ is optimal for the reduced alphabet $A'$.
 
-**Proof.** Suppose some tree $S$ is better, with expected length $L''<L'$.
-
-Expand the leaf holding $\alpha$ in $S$ into a small subtree with $b$ and $d$ as children. This yields a valid prefix code on the original alphabet $A$.
-
-What is its expected length? The contributions of all symbols other than $\alpha$ are unchanged. Wherever $\alpha$ appeared, the code now continues one level deeper to reach $b$ or $d$, so the expected length grows by exactly $p_b+p_d$. The expanded length is therefore
-
-$$
-L''+p_b+p_d .
-$$
-
-The original tree $T$ is obtained from $T'$ by the same expansion, so
-
-$$
-L=L'+p_b+p_d .
-$$
-
-Since $L''<L'$, we get $L''+p_b+p_d<L'+p_b+p_d=L$: a tree better than $T$, a contradiction. $\square$
+> **Proof**: Suppose some tree $S$ is better, with expected length $L''<L'$.
+>
+> Expand the leaf holding $\alpha$ in $S$ into a small subtree with $b$ and $d$ as children. This yields a valid prefix code on the original alphabet $A$.
+>
+> What is its expected length? The contributions of all symbols other than $\alpha$ are unchanged. Wherever $\alpha$ appeared, the code now continues one level deeper to reach $b$ or $d$, so the expected length grows by exactly $p_b+p_d$. The expanded length is therefore
+>
+> $$
+> L''+p_b+p_d .
+> $$
+>
+> The original tree $T$ is obtained from $T'$ by the same expansion, so
+>
+> $$
+> L=L'+p_b+p_d .
+> $$
+>
+> Since $L''<L'$, we get $L''+p_b+p_d<L'+p_b+p_d=L$: a tree better than $T$, a contradiction. $\square$
 
 This lemma is the hinge of the algorithm: **the optimum of the original problem can be recovered from the optimum of the subproblem**. So contract repeatedly until two symbols remain; a two-symbol tree has only one shape (a root with two leaves), then expand back level by level.
 
@@ -199,6 +194,12 @@ Expanding back gives the code:
 
 Prefix check: 0 is separated from every codeword starting with 1; $100,1010,1011,110,111$ are pairwise prefix-free (101 is not a codeword, but 1010 and 1011 branch below it, which is allowed).
 
+Drawing the codewords as a tree shows that decoding is simply walking down from the root along edge labels 0 and 1:
+
+![Huffman tree with root 1.00 and internal nodes 0.60, 0.38, 0.22, 0.12; leaf boxes list a·0.40 code 0, f·0.10 code 100, b·0.05 code 1010, d·0.07 code 1011, c·0.18 code 110, e·0.20 code 111, with left edges labelled 0 and right edges labelled 1](/images/pro-mit-analysis-discrete/huffman-tree-en.svg)
+
+*Figure: the Huffman tree for the running example. Each leaf box shows symbol and probability above, codeword below; reading edge labels from root to leaf gives $a=0$, $f=100$, $b=1010$, $d=1011$, $c=110$, $e=111$.*
+
 The expected length is
 
 $$
@@ -217,11 +218,11 @@ Decoding example: the stream `1010 0 110` walks 1→0→1→0 to a leaf, giving 
 
 ## The Kraft inequality
 
-**Theorem (Kraft).** Given positive integers $\ell_1,\dots,\ell_k$, a binary tree with leaves at exactly these depths exists if and only if
-
-$$
-\sum_{i=1}^{k}2^{-\ell_i}\le1 .
-$$
+> **Theorem (Kraft)**: Given positive integers $\ell_1,\dots,\ell_k$, a binary tree with leaves at exactly these depths exists if and only if
+>
+> $$
+> \sum_{i=1}^{k}2^{-\ell_i}\le1 .
+> $$
 
 **Necessity.** A node at depth $\ell$ occupies $2^{-\ell}$ of the total "mass": the root has mass 1, and each level splits its mass equally between two children. Leaves occupy disjoint mass, so the total is at most 1.
 
@@ -292,6 +293,10 @@ Huffman on pairs gives $2H\le L_2\le2H+1$, i.e. $H\le \dfrac{L_2}{2}\le H+\dfrac
 
 This improves Shannon's bound: Shannon's error was $o(n)$ (possibly $\dfrac{n}{\log n}$ or $\sqrt n$), while blocked Huffman reduces it to the constant 1.
 
+> **Key takeaway**: Prefix codes correspond to binary-tree leaves; exchange arguments on an optimal tree show that the two least likely symbols can be siblings, and contracting them into one symbol with summed probability yields a recursive optimal-substructure algorithm.
+
+> **Pitfall**: Prefix-freeness forbids one codeword from being a prefix of another — mere distinctness is insufficient; a Huffman tree is optimal only for the given distribution and must be rebuilt if it changes, and it is optimal among symbol-by-symbol prefix codes, not all block codes.
+
 ## What this lecture establishes
 
 - A prefix code has no codeword a prefix of another; equivalently, all symbols sit at leaves of a binary tree.
@@ -301,88 +306,88 @@ This improves Shannon's bound: Shannon's error was $o(n)$ (possibly $\dfrac{n}{\
 - The Kraft inequality characterizes which length profiles are realizable.
 - Huffman satisfies $H\le L\le H+1$; blocking amortizes the $+1$ to $+\dfrac{1}{n}$.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Why is prefix-code decoding unambiguous? Explain by assuming an alternative parsing.**
 
-Reference answer: Suppose two parsings disagree at some position: one reads the next segment as symbol $x$, the other as a codeword $y$ of different length.
-
-- If $\varphi(y)$ is shorter, it is a prefix of $\varphi(x)$, violating prefix-freeness;
-- if $\varphi(y)$ is longer, $\varphi(x)$ is a prefix of $\varphi(y)$, also a violation.
-
-So only one parsing is legal at every position. Distinctness of codewords alone would only prevent whole-message collisions; it would not allow splitting a stream on the fly.
+> **Reference answer**: Suppose two parsings disagree at some position: one reads the next segment as symbol $x$, the other as a codeword $y$ of different length.
+>
+> - If $\varphi(y)$ is shorter, it is a prefix of $\varphi(x)$, violating prefix-freeness;
+> - if $\varphi(y)$ is longer, $\varphi(x)$ is a prefix of $\varphi(y)$, also a violation.
+>
+> So only one parsing is legal at every position. Distinctness of codewords alone would only prevent whole-message collisions; it would not allow splitting a stream on the fly.
 
 **2. Use an exchange argument to show that the least likely symbol must be deepest.**
 
-Reference answer: Let $b$ have the smallest probability and suppose its length $\ell_b$ is not maximal. Pick a deepest symbol $c$, so $\ell_c>\ell_b$. Swapping their codewords preserves prefix-freeness (only which symbol occupies which codeword changes), and the expected length changes by
-
-$$
-\Delta L=(p_b\ell_c+p_c\ell_b)-(p_b\ell_b+p_c\ell_c)=(p_b-p_c)(\ell_c-\ell_b).
-$$
-
-Since $p_b<p_c$ and $\ell_c-\ell_b\ge1$, $\Delta L<0$, contradicting optimality. Hence $b$ is at the deepest level.
+> **Reference answer**: Let $b$ have the smallest probability and suppose its length $\ell_b$ is not maximal. Pick a deepest symbol $c$, so $\ell_c>\ell_b$. Swapping their codewords preserves prefix-freeness (only which symbol occupies which codeword changes), and the expected length changes by
+>
+> $$
+> \Delta L=(p_b\ell_c+p_c\ell_b)-(p_b\ell_b+p_c\ell_c)=(p_b-p_c)(\ell_c-\ell_b).
+> $$
+>
+> Since $p_b<p_c$ and $\ell_c-\ell_b\ge1$, $\Delta L<0$, contradicting optimality. Hence $b$ is at the deepest level.
 
 **3. Why must the parent of $b$ have another child, and what role does this play?**
 
-Reference answer: If the parent $P$ had only $b$, then $P$ carries no symbol (otherwise prefix-freeness fails). Detaching $b$ and attaching it to $P$'s parent deletes $P$, keeps a valid prefix code, and shortens $b$'s codeword by one, strictly improving $L$ — a contradiction.
-
-The consequence is that $P$'s other child $c$ has the same depth as $b$. That gives a symbol at $b$'s depth to swap with the second least likely symbol $d$, proving $d$ is also deepest; swapping $b$ into $c$'s position then makes $b$ and $d$ siblings.
+> **Reference answer**: If the parent $P$ had only $b$, then $P$ carries no symbol (otherwise prefix-freeness fails). Detaching $b$ and attaching it to $P$'s parent deletes $P$, keeps a valid prefix code, and shortens $b$'s codeword by one, strictly improving $L$ — a contradiction.
+>
+> The consequence is that $P$'s other child $c$ has the same depth as $b$. That gives a symbol at $b$'s depth to swap with the second least likely symbol $d$, proving $d$ is also deepest; swapping $b$ into $c$'s position then makes $b$ and $d$ siblings.
 
 **4. Let $T$ be optimal and $T'$ its contraction. Prove $T'$ is optimal for the subproblem, and explain why $L=L'+p_b+p_d$.**
 
-Reference answer: Suppose a better tree $S$ exists for the subproblem, with $L''<L'$. Expand the leaf holding $\alpha$ into a parent with children $b$ and $d$; this is a valid prefix code for the original alphabet.
-
-The contributions of all symbols other than $\alpha$ are unchanged. Where $\alpha$ used to end, the code now descends one more level to reach $b$ or $d$, so the expected length increases by exactly $p_b+p_d$. The expanded length is $L''+p_b+p_d$.
-
-Likewise $T$ comes from expanding $T'$, so $L=L'+p_b+p_d$. Then $L''+p_b+p_d<L'+p_b+p_d=L$, giving a tree better than $T$, contradicting optimality.
-
-The identity means: contraction removes one level's contribution from the subproblem, and expansion adds it back.
+> **Reference answer**: Suppose a better tree $S$ exists for the subproblem, with $L''<L'$. Expand the leaf holding $\alpha$ into a parent with children $b$ and $d$; this is a valid prefix code for the original alphabet.
+>
+> The contributions of all symbols other than $\alpha$ are unchanged. Where $\alpha$ used to end, the code now descends one more level to reach $b$ or $d$, so the expected length increases by exactly $p_b+p_d$. The expanded length is $L''+p_b+p_d$.
+>
+> Likewise $T$ comes from expanding $T'$, so $L=L'+p_b+p_d$. Then $L''+p_b+p_d<L'+p_b+p_d=L$, giving a tree better than $T$, contradicting optimality.
+>
+> The identity means: contraction removes one level's contribution from the subproblem, and expansion adds it back.
 
 **5. Run Huffman's algorithm on $a=.40,b=.05,c=.18,d=.07,e=.20,f=.10$, verify $L=2.32$, and relate it to entropy.**
 
-Reference answer: The merges are $b+d=.12$, then $f+.12=.22$, then $c+e=.38$, then $.22+.38=.60$, then $.40+.60=1$.
-
-Expanding back gives $a=0$, $f=100$, $b=1010$, $d=1011$, $c=110$, $e=111$ with lengths $1,3,4,4,3,3$. Hence
-
-$$
-L=.40(1)+.05(4)+.18(3)+.07(4)+.20(3)+.10(3)=2.32 .
-$$
-
-The entropy is $H=-\sum p\log_2p\approx2.255$, so $H\le L\le H+1$ holds. The gap is about $0.065$, far below 1, because the probabilities are close to negative powers of two.
+> **Reference answer**: The merges are $b+d=.12$, then $f+.12=.22$, then $c+e=.38$, then $.22+.38=.60$, then $.40+.60=1$.
+>
+> Expanding back gives $a=0$, $f=100$, $b=1010$, $d=1011$, $c=110$, $e=111$ with lengths $1,3,4,4,3,3$. Hence
+>
+> $$
+> L=.40(1)+.05(4)+.18(3)+.07(4)+.20(3)+.10(3)=2.32 .
+> $$
+>
+> The entropy is $H=-\sum p\log_2p\approx2.255$, so $H\le L\le H+1$ holds. The gap is about $0.065$, far below 1, because the probabilities are close to negative powers of two.
 
 **6. Use Kraft to show that $\ell_i=\lceil-\log_2 p_i\rceil$ is always realizable, and derive $L\le H+1$.**
 
-Reference answer: Since $\lceil x\rceil\ge x$, we have $-\lceil-\log_2p_i\rceil\le\log_2p_i$, hence
-
-$$
-\sum_i2^{-\ell_i}=\sum_i2^{-\lceil-\log_2p_i\rceil}\le\sum_i2^{\log_2p_i}=\sum_ip_i=1 .
-$$
-
-Kraft guarantees the tree. Its expected length is
-
-$$
-\sum_ip_i\lceil-\log_2p_i\rceil\le\sum_ip_i(-\log_2p_i+1)=H+1 .
-$$
-
-Huffman is optimal among prefix codes, so $L_{\text{Huffman}}\le H+1$.
+> **Reference answer**: Since $\lceil x\rceil\ge x$, we have $-\lceil-\log_2p_i\rceil\le\log_2p_i$, hence
+>
+> $$
+> \sum_i2^{-\ell_i}=\sum_i2^{-\lceil-\log_2p_i\rceil}\le\sum_i2^{\log_2p_i}=\sum_ip_i=1 .
+> $$
+>
+> Kraft guarantees the tree. Its expected length is
+>
+> $$
+> \sum_ip_i\lceil-\log_2p_i\rceil\le\sum_ip_i(-\log_2p_i+1)=H+1 .
+> $$
+>
+> Huffman is optimal among prefix codes, so $L_{\text{Huffman}}\le H+1$.
 
 **7. Why does pairing symbols halve the $+1$ loss? What is the general statement for blocks of $n$?**
 
-Reference answer: After pairing, the alphabet has $k^2$ symbols with probabilities $p_ip_j$, and its entropy is
-
-$$
-H_2=-\sum_{i,j}p_ip_j\log_2(p_ip_j)=-\sum_ip_i\log_2p_i-\sum_jp_j\log_2p_j=2H,
-$$
-
-using $\sum p=1$ in each sum. Huffman on pairs gives $2H\le L_2\le2H+1$, so per symbol $H\le \dfrac{L_2}{2}\le H+\dfrac{1}{2}$.
-
-For blocks of length $n$, entropy is $nH$ and $nH\le L_n\le nH+1$, so the per-symbol error is at most $\dfrac{1}{n}$, tending to zero. This is how Shannon's $o(n)$ becomes a constant 1.
+> **Reference answer**: After pairing, the alphabet has $k^2$ symbols with probabilities $p_ip_j$, and its entropy is
+>
+> $$
+> H_2=-\sum_{i,j}p_ip_j\log_2(p_ip_j)=-\sum_ip_i\log_2p_i-\sum_jp_j\log_2p_j=2H,
+> $$
+>
+> using $\sum p=1$ in each sum. Huffman on pairs gives $2H\le L_2\le2H+1$, so per symbol $H\le \dfrac{L_2}{2}\le H+\dfrac{1}{2}$.
+>
+> For blocks of length $n$, entropy is $nH$ and $nH\le L_n\le nH+1$, so the per-symbol error is at most $\dfrac{1}{n}$, tending to zero. This is how Shannon's $o(n)$ becomes a constant 1.
 
 **8. Huffman's code is already optimal among prefix codes. Why might Shannon's theorem still be needed?**
 
-Reference answer: They answer different questions. Huffman gives an **implementable, optimal** prefix code, but optimality holds only within the class of symbol-by-symbol prefix codes. If arbitrary injective block codes are allowed (no prefix structure), a little more can be saved in principle, and Shannon's theorem describes that larger class with the value $nH\pm o(n)$.
-
-Huffman's $H+1$ bound also requires knowing the distribution and rebuilding the tree when it changes; Shannon's result does not depend on any algorithm and tells us whether further improvement is even possible. They are complementary: Huffman gives constructions, Shannon gives limits.
+> **Reference answer**: They answer different questions. Huffman gives an **implementable, optimal** prefix code, but optimality holds only within the class of symbol-by-symbol prefix codes. If arbitrary injective block codes are allowed (no prefix structure), a little more can be saved in principle, and Shannon's theorem describes that larger class with the value $nH\pm o(n)$.
+>
+> Huffman's $H+1$ bound also requires knowing the distribution and rebuilding the tree when it changes; Shannon's result does not depend on any algorithm and tells us whether further improvement is even possible. They are complementary: Huffman gives constructions, Shannon gives limits.
 
 ## Relation to neighbouring lectures
 

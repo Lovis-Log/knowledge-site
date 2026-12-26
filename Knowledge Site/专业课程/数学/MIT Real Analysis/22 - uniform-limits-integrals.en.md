@@ -2,7 +2,7 @@
 slug: 22-uniform-limits-integrals
 title: "Uniform Limits: Preserving Continuity, Completeness, and Swapping Integrals"
 summary: "We prove that a uniform limit of continuous functions is continuous, recast uniform convergence as convergence in the sup metric, show that C([a,b]) is complete, and use upper and lower sums to prove that integration commutes with uniform limits."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [real-analysis, uniform-convergence, continuity, integration, metric-spaces]
@@ -38,13 +38,13 @@ f(x)=
 \end{cases}
 $$
 
-Every $f_n$ is continuous, yet $f$ jumps at $1$. Why is the convergence not uniform? By the intermediate value theorem, for each $n$ there is $x_n$ with $x_n^n=\tfrac12$, so
+Every $f_n$ is continuous, yet $f$ jumps at $1$. Why is the convergence not uniform? By the intermediate value theorem, for each $n$ there is $x_n$ with $x_n^n=\dfrac12$, so
 
 $$
 |f_n(x_n)-f(x_n)|=\tfrac12 .
 $$
 
-This error does not shrink with $n$; hence $\sup_x|f_n(x)-f(x)|\ge\tfrac12$ and cannot tend to $0$.
+This error does not shrink with $n$; hence $\sup_x|f_n(x)-f(x)|\ge\dfrac12$ and cannot tend to $0$.
 
 **Pointwise convergence does not preserve continuity; uniform convergence does.**
 
@@ -55,10 +55,8 @@ This error does not shrink with $n$; hence $\sup_x|f_n(x)-f(x)|\ge\tfrac12$ and 
 | 0:00 | Review of pointwise and uniform convergence; the $x^n$ example |
 | 6:29 | Theorem: a uniform limit of continuous functions is continuous |
 | 9:07 | Proof by splitting into three $\dfrac{\varepsilon}{3}$ pieces |
-| 16:24 | Example: the exponential series converges uniformly on bounded intervals, hence is continuous |
 | 19:02 | Uniform convergence as convergence in the sup metric |
 | 25:36 | Theorem: $C([a,b])$ is complete in the sup metric |
-| 28:31 | First construct a candidate limit $f$ pointwise |
 | 35:11 | Then upgrade pointwise convergence to uniform convergence |
 | 40:30 | Theorem: integration commutes with uniform limits |
 | 46:46 | Proof with upper and lower sums and $\dfrac{\varepsilon}{3(b-a)}$ |
@@ -67,7 +65,7 @@ This error does not shrink with $n$; hence $\sup_x|f_n(x)-f(x)|\ge\tfrac12$ and 
 
 ## Theorem: uniform limits preserve continuity
 
-**Theorem.** Let $f_n$ be continuous on an interval $I$ and suppose $f_n\to f$ uniformly. Then $f$ is continuous on $I$.
+> **Theorem**: Let $f_n$ be continuous on an interval $I$ and suppose $f_n\to f$ uniformly. Then $f$ is continuous on $I$.
 
 ### The full proof
 
@@ -137,26 +135,26 @@ $$
 
 The maximum exists: $f-g$ is continuous, so is $|f-g|$, and the extreme value theorem gives a maximum on the compact interval.
 
-**Proposition.** $f_n\to f$ uniformly if and only if $d(f_n,f)\to0$.
+> **Proposition**: $f_n\to f$ uniformly if and only if $d(f_n,f)\to0$.
 
-**Proof.** Both directions just rewrite the definitions.
-
-If $f_n\to f$ uniformly: given $\varepsilon>0$, there is $N$ such that for $n\ge N$, $|f_n(x)-f(x)|<\varepsilon$ for all $x$. This single bound is valid for every $x$, so taking the supremum gives $d(f_n,f)\le\varepsilon$, hence $d(f_n,f)\to0$.
-
-Conversely, if $d(f_n,f)\to0$: given $\varepsilon>0$, choose $N$ with $d(f_n,f)<\varepsilon$ for $n\ge N$. Since a value at one point never exceeds the maximum,
-
-$$
-|f_n(x)-f(x)|\le d(f_n,f)<\varepsilon
-\quad\text{for all }x,
-$$
-
-which is exactly uniform convergence. $\square$
+> **Proof**: Both directions just rewrite the definitions.
+>
+> If $f_n\to f$ uniformly: given $\varepsilon>0$, there is $N$ such that for $n\ge N$, $|f_n(x)-f(x)|<\varepsilon$ for all $x$. This single bound is valid for every $x$, so taking the supremum gives $d(f_n,f)\le\varepsilon$, hence $d(f_n,f)\to0$.
+>
+> Conversely, if $d(f_n,f)\to0$: given $\varepsilon>0$, choose $N$ with $d(f_n,f)<\varepsilon$ for $n\ge N$. Since a value at one point never exceeds the maximum,
+>
+> $$
+> |f_n(x)-f(x)|\le d(f_n,f)<\varepsilon
+> \quad\text{for all }x,
+> $$
+>
+> which is exactly uniform convergence. $\square$
 
 This rewriting turns a statement about sequences of functions into a statement about sequences of points in a metric space. All the metric machinery — Cauchy sequences, completeness, contractions — becomes available. That is not a notational convenience; it is the doorway used later to solve differential equations.
 
 ## $C([a,b])$ is complete
 
-**Theorem.** The metric space $\bigl(C([a,b]),d\bigr)$ is Cauchy complete: every Cauchy sequence converges to a function in the space.
+> **Theorem**: The metric space $\bigl(C([a,b]),d\bigr)$ is Cauchy complete: every Cauchy sequence converges to a function in the space.
 
 Let $(f_n)$ be Cauchy. Two things must be done: build a candidate limit $f$, then show it lies in the space and that convergence holds.
 
@@ -328,7 +326,7 @@ $$
 \Bigl[L(f_N,P)-\frac{\varepsilon}{3},\;U(f_N,P)+\frac{\varepsilon}{3}\Bigr],
 $$
 
-an interval of length $\bigl(U(f_N,P)-L(f_N,P)\bigr)+\tfrac{2\varepsilon}{3}<\varepsilon$. Therefore
+an interval of length $\bigl(U(f_N,P)-L(f_N,P)\bigr)+\dfrac{2\varepsilon}{3}<\varepsilon$. Therefore
 
 $$
 \left|\int_a^b f-\int_a^b f_N\right|<\varepsilon .
@@ -350,7 +348,7 @@ At the end of the lecture a student asked about strict versus non-strict inequal
 
 ## Integrating a power series term by term
 
-Return to $E_n(x)=\sum_{k=0}^n x^k/k!$, which converges uniformly to $E$ on $[a,b]$. Each $E_n$ is a polynomial, so
+Return to $E_n(x)=\sum_{k=0}^n \dfrac{x^k}{k!}$, which converges uniformly to $E$ on $[a,b]$. Each $E_n$ is a polynomial, so
 
 $$
 \int_a^b E_n(x)\,dx
@@ -381,6 +379,10 @@ $$
 
 So uniform convergence licenses swapping an infinite sum with an integral. Finite sums may be swapped freely; infinite sums may not — uniform convergence is the licence.
 
+> **Key takeaway**: Uniform limits preserve continuity: one choice of $N$ controls $|f(x)-f_N(x)|$ and $|f(y)-f_N(y)|$ simultaneously; uniform convergence is convergence in the sup metric, under which $C([a,b])$ is complete.
+
+> **Pitfall**: To prove the limit function continuous one must use $\sup$, not $\max$, since continuity of $f$ is not yet known; the interchange theorem assumes only integrable $f_n$, not continuous ones, so upper and lower sum estimates cannot be avoided.
+
 ## What this lecture establishes
 
 - Uniform limits of continuous functions are continuous; pointwise limits need not be ($x^n$ is the counterexample).
@@ -390,27 +392,27 @@ So uniform convergence licenses swapping an infinite sum with an integral. Finit
 - Uniform limits of integrable functions are integrable, and integration commutes with the limit.
 - Power series may be integrated term by term inside the radius of convergence; term-by-term differentiation is postponed to the next lecture.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Use $f_n(x)=x^n$ to explain why pointwise convergence does not preserve continuity. Write down the points that make uniform convergence fail.**
 
-Reference answer: The pointwise limit is $f(0\le x<1)=0$, $f(1)=1$, which is discontinuous at $1$, although every $f_n$ is continuous. Take $x_n=2^{-\frac{1}{n}}\in(0,1)$; then $f_n(x_n)=\dfrac{1}{2}$ while $f(x_n)=0$, so $|f_n(x_n)-f(x_n)|=\dfrac{1}{2}$. Hence $\sup_x|f_n(x)-f(x)|\dfrac{\ge1}{2}$ for every $n$, which does not tend to $0$; uniform convergence fails.
+> **Reference answer**: The pointwise limit is $f(0\le x<1)=0$, $f(1)=1$, which is discontinuous at $1$, although every $f_n$ is continuous. Take $x_n=2^{-\frac{1}{n}}\in(0,1)$; then $f_n(x_n)=\dfrac{1}{2}$ while $f(x_n)=0$, so $|f_n(x_n)-f(x_n)|=\dfrac{1}{2}$. Hence $\sup_x|f_n(x)-f(x)|\dfrac{\ge1}{2}$ for every $n$, which does not tend to $0$; uniform convergence fails.
 
 **2. Prove that $f_n\to f$ uniformly if and only if $d(f_n,f)\to0$, and identify where the proof uses "for all $x$ simultaneously".**
 
-Reference answer: Both directions merely rewrite the definition. If convergence is uniform, then for a given $\varepsilon$ there is $N$ such that for $n\ge N$, $|f_n(x)-f(x)|<\varepsilon$ holds for all $x$ at once; because one bound works for every $x$, taking the supremum gives $d(f_n,f)\le\varepsilon$. Conversely, if $d(f_n,f)<\varepsilon$, then since a pointwise value never exceeds the maximum, $|f_n(x)-f(x)|\le d(f_n,f)<\varepsilon$ for all $x$ simultaneously. The key is exactly that one $\varepsilon$-bound holds for all $x$; under pointwise convergence the bound depends on $x$, and no supremum can be taken.
+> **Reference answer**: Both directions merely rewrite the definition. If convergence is uniform, then for a given $\varepsilon$ there is $N$ such that for $n\ge N$, $|f_n(x)-f(x)|<\varepsilon$ holds for all $x$ at once; because one bound works for every $x$, taking the supremum gives $d(f_n,f)\le\varepsilon$. Conversely, if $d(f_n,f)<\varepsilon$, then since a pointwise value never exceeds the maximum, $|f_n(x)-f(x)|\le d(f_n,f)<\varepsilon$ for all $x$ simultaneously. The key is exactly that one $\varepsilon$-bound holds for all $x$; under pointwise convergence the bound depends on $x$, and no supremum can be taken.
 
 **3. In the completeness proof we already know $f_n(x)\to f(x)$ pointwise. Why must we still prove uniform convergence?**
 
-Reference answer: Pointwise convergence only controls each point separately. It does not ensure that $f$ is continuous, nor that $(f_n)$ converges in the metric $d$. Completeness requires convergence in **that metric** to a point of the space, and $d$ measures the supremum of the error over all points. Only upgrading to $\sup_x|f_n-f|\to0$ gives $d(f_n,f)\to0$; and only applying "uniform limits preserve continuity" once more confirms $f\in C([a,b])$, i.e. that the limit has not left the space.
+> **Reference answer**: Pointwise convergence only controls each point separately. It does not ensure that $f$ is continuous, nor that $(f_n)$ converges in the metric $d$. Completeness requires convergence in **that metric** to a point of the space, and $d$ measures the supremum of the error over all points. Only upgrading to $\sup_x|f_n-f|\to0$ gives $d(f_n,f)\to0$; and only applying "uniform limits preserve continuity" once more confirms $f\in C([a,b])$, i.e. that the limit has not left the space.
 
 **4. In the integration theorem, what roles do the $3$ and the $(b-a)$ in $\dfrac{\varepsilon}{3(b-a)}$ play?**
 
-Reference answer: $(b-a)$ cancels the total length produced by summing: a constant error of $\dfrac{\varepsilon}{3(b-a)}$ integrated over an interval of length $b-a$ totals $\dfrac{\varepsilon}{3}$, so each of the upper and lower sums shifts by $\dfrac{\varepsilon}{3}$. The $3$ splits the total error budget: the two shifts between $f$ and $f_n$ cost $\dfrac{2\varepsilon}{3}$, leaving $\dfrac{\varepsilon}{3}$ for the gap $U(f_n,P)-L(f_n,P)$ supplied by integrability, for a total below $\varepsilon$. Any constants that split the budget the same way — quarters, say — work just as well, as long as the three parts sum to less than $\varepsilon$.
+> **Reference answer**: $(b-a)$ cancels the total length produced by summing: a constant error of $\dfrac{\varepsilon}{3(b-a)}$ integrated over an interval of length $b-a$ totals $\dfrac{\varepsilon}{3}$, so each of the upper and lower sums shifts by $\dfrac{\varepsilon}{3}$. The $3$ splits the total error budget: the two shifts between $f$ and $f_n$ cost $\dfrac{2\varepsilon}{3}$, leaving $\dfrac{\varepsilon}{3}$ for the gap $U(f_n,P)-L(f_n,P)$ supplied by integrability, for a total below $\varepsilon$. Any constants that split the budget the same way — quarters, say — work just as well, as long as the three parts sum to less than $\varepsilon$.
 
 **5. The theorem assumes only that $f_n$ is integrable, not continuous. Why can we not simply say "the limit of continuous functions is integrable"?**
 
-Reference answer: Because a uniform limit of continuous functions is continuous, but here the $f_n$ need not be continuous; and even if they were, the pointwise limit can be discontinuous ($x^n$), so the route through continuity is not always available. The conclusion that $f$ is integrable must be proved directly from the Riemann criterion: construct, for a given $\varepsilon$, a partition $P$ with $U(f,P)-L(f,P)<\varepsilon$. The proof squeezes the upper and lower sums of $f$ between those of $f_N$, which is exactly how it avoids continuity and uses only integrability plus uniform convergence.
+> **Reference answer**: Because a uniform limit of continuous functions is continuous, but here the $f_n$ need not be continuous; and even if they were, the pointwise limit can be discontinuous ($x^n$), so the route through continuity is not always available. The conclusion that $f$ is integrable must be proved directly from the Riemann criterion: construct, for a given $\varepsilon$, a partition $P$ with $U(f,P)-L(f,P)<\varepsilon$. The proof squeezes the upper and lower sums of $f$ between those of $f_N$, which is exactly how it avoids continuity and uses only integrability plus uniform convergence.
 
 ## Relation to neighbouring lectures
 

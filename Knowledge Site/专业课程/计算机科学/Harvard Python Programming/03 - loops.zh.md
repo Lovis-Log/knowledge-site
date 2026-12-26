@@ -2,7 +2,7 @@
 slug: "03-loops"
 title: "循环：让重复变成结构"
 summary: "CS50P 第 2 周：用 while 与 for 把重复劳动变成循环，理解计数、无限循环与输入校验，再借列表、字典与嵌套循环写出行列与方块，最后用函数把问题层层抽象。"
-updatedAt: "2026-11-01"
+updatedAt: "2026-12-26"
 content_type: video-course
 categories: [computer-science]
 tags:
@@ -32,30 +32,15 @@ sources:
 | 时间 | 内容 |
 | --- | --- |
 | 2:46:38 | 本周主题：为什么要循环 |
-| 2:47:00 | `cat.py`：三行 `print` 的问题 |
 | 2:49:56 | `while` 循环与计数器 |
 | 2:52:06 | 无限循环：为什么危险，怎么用 Ctrl-C 停下 |
-| 2:54:11 | 递减计数，程序终于会停 |
-| 2:56:26 | 改成递增、从 1 数到 3 |
-| 2:58:15 | 从 0 开始计数的惯例与 `i += 1` |
 | 3:02:43 | `for` 循环与列表 `[0, 1, 2]` |
 | 3:07:16 | `range(3)`：不为极端情况手工列值 |
-| 3:09:04 | 用 `_` 表示「不关心的循环变量」 |
-| 3:09:35 | 字符串乘法 `"meow\n" * 3` |
-| 3:13:11 | 让用户决定叫几声 |
 | 3:14:44 | `while True` + `continue` / `break` 做输入校验 |
-| 3:18:05 | 把 `meow` 与 `get_number` 封装成函数 |
 | 3:21:06 | 列表：`students = ["Hermione", "Harry", "Ron"]` |
-| 3:23:04 | 索引从 0 开始；`students[0]` |
-| 3:24:03 | `for student in students` 遍历列表 |
-| 3:27:26 | `len()` 与 `range(len(students))` |
 | 3:32:00 | 字典：键值对与花括号 |
-| 3:38:15 | 遍历字典得到的是键 |
-| 3:43:18 | 列表套字典：每个学生多个属性 |
-| 3:46:00 | `None`：值的缺席 |
 | 3:51:28 | 马里奥：打印一列、一行、一个方块 |
 | 4:01:55 | 嵌套循环与 `print()` 换行 |
-| 4:05:03 | 用字符串乘法简化内层循环 |
 
 ## 问题：重复的代码
 
@@ -72,6 +57,8 @@ print("meow")
 - 想根据用户输入决定次数，根本做不到。
 
 循环把「重复」从**写多少行**变成**一个参数**。
+
+> **设计原则**：重复代码应当改成循环；循环把重复次数变成参数。
 
 ## while：手工管理计数器
 
@@ -128,6 +115,10 @@ while i < 3:
 注意这里是 `< 3` 而不是 `<= 3`：从 0 开始、到 3 之前停止，正好三次。
 
 `i += 1` 是 `i = i + 1` 的简写。Python 没有 `i++`——那是 C、C++、Java 的写法。
+
+> **易错点**：`while` 需要手动初始化、判断、更新计数器；忘记更新就会无限循环，`Ctrl-C` 可中断。
+
+> **易错点**：`i += 1` 是自增简写，Python 没有 `i++`。
 
 ## for：把计数交给 Python
 
@@ -211,18 +202,15 @@ def main():
     number = get_number()
     meow(number)
 
-
 def get_number():
     while True:
         n = int(input("What's n? "))
         if n > 0:
             return n
 
-
 def meow(n):
     for _ in range(n):
         print("meow")
-
 
 main()
 ```
@@ -323,11 +311,9 @@ for student in students:
 def main():
     print_column(3)
 
-
 def print_column(height):
     for _ in range(height):
         print("#")
-
 
 main()
 ```
@@ -387,7 +373,6 @@ def print_square(size):
     for _ in range(size):
         print_row(size)
 
-
 def print_row(width):
     print("#" * width)
 ```
@@ -396,9 +381,6 @@ def print_row(width):
 
 ## 本章结论
 
-- 重复代码应当改成循环；循环把重复次数变成参数。
-- `while` 需要手动初始化、判断、更新计数器；忘记更新就会无限循环，`Ctrl-C` 可中断。
-- `i += 1` 是自增简写，Python 没有 `i++`。
 - `for ... in range(n)` 自动生成 0 到 n-1；循环变量不用时命名为 `_`。
 - 字符串可以用 `*` 重复，配合 `\n` 与 `end=""` 控制排版。
 - `while True` + `break` 是输入校验的标准结构；`continue` 跳过本轮。
@@ -418,72 +400,72 @@ while i != 0:
     print("meow")
 ```
 
-参考答案：会无限打印 `meow`。循环体里没有任何语句改变 `i`，条件 `i != 0` 永远为真。修正是在循环体里递减：
-
-```python
-i = 3
-while i != 0:
-    print("meow")
-    i -= 1
-```
-
-在终端中可以按 `Ctrl-C` 中断已经失控的循环。
+> **参考答案**：会无限打印 `meow`。循环体里没有任何语句改变 `i`，条件 `i != 0` 永远为真。修正是在循环体里递减：
+>
+> ```python
+> i = 3
+> while i != 0:
+>     print("meow")
+>     i -= 1
+> ```
+>
+> 在终端中可以按 `Ctrl-C` 中断已经失控的循环。
 
 **2. `range(3)` 产生哪些值？`for i in range(3)` 循环几次？如果要循环到 3（含 3），应该怎么写？**
 
-参考答案：`range(3)` 产生 `0, 1, 2`，循环 3 次。它从 0 开始，到参数之前停止，不包含参数本身。要包含 3，写 `range(4)`，产生 `0, 1, 2, 3`。
+> **参考答案**：`range(3)` 产生 `0, 1, 2`，循环 3 次。它从 0 开始，到参数之前停止，不包含参数本身。要包含 3，写 `range(4)`，产生 `0, 1, 2, 3`。
 
 **3. 为什么输入校验要用 `while True` 加 `break`，而不是写一次 `if`？**
 
-参考答案：一次 `if` 只能检查一次。用户如果连续输错，程序要么接受错误的值，要么直接结束，都无法继续追问。`while True` 让程序反复询问，直到条件满足才 `break`：
-
-```python
-while True:
-    n = int(input("What's n? "))
-    if n > 0:
-        break
-```
-
-`while True` 是故意制造无限循环，`break` 是唯一的出口，因此出口条件必须写清楚。
+> **参考答案**：一次 `if` 只能检查一次。用户如果连续输错，程序要么接受错误的值，要么直接结束，都无法继续追问。`while True` 让程序反复询问，直到条件满足才 `break`：
+>
+> ```python
+> while True:
+>     n = int(input("What's n? "))
+>     if n > 0:
+>         break
+> ```
+>
+> `while True` 是故意制造无限循环，`break` 是唯一的出口，因此出口条件必须写清楚。
 
 **4. 列表索引从 0 开始，写一个循环按「1. Hermione」这样的编号输出学生名单。**
 
-参考答案：
-
-```python
-students = ["Hermione", "Harry", "Ron"]
-
-for i in range(len(students)):
-    print(f"{i + 1}. {students[i]}")
-```
-
-输出：
-
-```text
-1. Hermione
-2. Harry
-3. Ron
-```
-
-`len(students)` 给出长度 3，`range(3)` 给出 0、1、2，`i + 1` 把内部索引转换成人类习惯的编号。
+> **参考答案**
+>
+> ```python
+> students = ["Hermione", "Harry", "Ron"]
+>
+> for i in range(len(students)):
+>     print(f"{i + 1}. {students[i]}")
+> ```
+>
+> 输出：
+>
+> ```text
+> 1. Hermione
+> 2. Harry
+> 3. Ron
+> ```
+>
+> `len(students)` 给出长度 3，`range(3)` 给出 0、1、2，`i + 1` 把内部索引转换成人类习惯的编号。
 
 **5. `for student in students` 遍历一个字典时，`student` 拿到的是什么？怎样同时打印键和值？**
 
-参考答案：拿到的是**键**。要打印键和值，用键去索引字典：
-
-```python
-students = {"Hermione": "Gryffindor", "Draco": "Slytherin"}
-
-for student in students:
-    print(student, students[student], sep=", ")
-```
-
-输出：
-
-```text
-Hermione, Gryffindor
-Draco, Slytherin
-```
+> **参考答案**：拿到的是**键**。要打印键和值，用键去索引字典：
+>
+> ```python
+> students = {"Hermione": "Gryffindor", "Draco": "Slytherin"}
+>
+> for student in students:
+>     print(student, students[student], sep=", ")
+> ```
+>
+> 输出：
+>
+> ```text
+> Hermione, Gryffindor
+> Draco, Slytherin
+> ```
 
 **6. 解释下面这段代码的每一层在做什么；如果去掉内层的 `end=""` 会发生什么？**
 
@@ -495,13 +477,13 @@ def print_square(size):
         print()
 ```
 
-参考答案：外层循环 `i` 控制行数，循环 `size` 次；内层循环 `j` 控制每一行里的砖块数，也循环 `size` 次；`print("#", end="")` 打印一个 `#` 且不换行；内层结束后，单独的 `print()` 输出一个换行，把光标移到下一行。
-
-如果去掉 `end=""`，每个 `#` 都会换行，输出会变成一列竖排的 `#`，而不是一个 `size × size` 的方块。
+> **参考答案**：外层循环 `i` 控制行数，循环 `size` 次；内层循环 `j` 控制每一行里的砖块数，也循环 `size` 次；`print("#", end="")` 打印一个 `#` 且不换行；内层结束后，单独的 `print()` 输出一个换行，把光标移到下一行。
+>
+> 如果去掉 `end=""`，每个 `#` 都会换行，输出会变成一列竖排的 `#`，而不是一个 `size × size` 的方块。
 
 **7. 为什么 `print_square` 调用 `print_row` 比直接写字符串乘法更好？**
 
-参考答案：因为 `print_square` 只关心「打印 size 行」，不关心「一行怎么打印」。把后者交给 `print_row`，两层职责分开：以后要改一行的样式（比如用 `?` 代替 `#`），只改 `print_row`，`print_square` 一行都不用动。这就是抽象的好处——调用方依赖的是名字和参数，不是实现细节。
+> **参考答案**：因为 `print_square` 只关心「打印 size 行」，不关心「一行怎么打印」。把后者交给 `print_row`，两层职责分开：以后要改一行的样式（比如用 `?` 代替 `#`），只改 `print_row`，`print_square` 一行都不用动。这就是抽象的好处——调用方依赖的是名字和参数，不是实现细节。
 
 ## 与前后章的关系
 

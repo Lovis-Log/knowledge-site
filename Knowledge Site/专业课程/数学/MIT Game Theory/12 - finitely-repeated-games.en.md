@@ -2,7 +2,7 @@
 slug: "12-finitely-repeated-games"
 title: "Finitely Repeated Games: How the Last Period Eats All the Cooperation"
 summary: "Play the prisoner's dilemma three times and half the room really does cooperate. But as long as the number of rounds is public and finite, backward induction flattens cooperation: when the stage game has a unique Nash equilibrium, every finite repetition has exactly one subgame perfect equilibrium, and it plays that equilibrium every period. Rewards and punishments need several equilibria to choose between."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -33,23 +33,15 @@ So a punishment needs something to punish **with**: the final stage must contain
 | Time | Topic |
 | --- | --- |
 | 0:30 | The prisoner's dilemma again: defection strictly dominates for both |
-| 1:31 | The room plays three rounds, observing after each, scored on average payoff |
 | 4:49 | Repetition plus observability is what makes rewards and punishments possible |
 | 6:14 | The two-period tree |
-| 7:31 | Drawing simultaneous moves: player 2 has a two-node information set for each period-two history |
-| 8:22 | Five subgames: one at the start, four in period two |
-| 10:26 | All four period-two subgames must play DD |
-| 12:01 | Period one has no scope for rewards or punishments either |
-| 13:34 | Strategy is not outcome: the plan must fill five slots |
 | 16:44 | The general framework: stage game, timing, information, payoffs |
-| 19:04 | Periods 0 to T, written $G(T)$, played $T+1$ times |
 | 25:08 | A strategy maps histories to actions |
 | 31:04 | Theorem: a unique stage-game equilibrium forces a unique SPNE for every $T$ |
 | 37:20 | The backward-induction proof, collapsing from the last period |
 | 42:01 | An action has two effects: today's payoff and tomorrow's history |
 | 46:14 | Stag hunt: two Nash equilibria, the story and the payoffs |
 | 53:44 | Constructing an SPNE whose first period is not a Nash equilibrium |
-| 1:15:03 | 1.5 against 1: the punishment exactly offsets the temptation |
 
 ## Three rounds in the classroom
 
@@ -137,21 +129,21 @@ where $A^t$ is the $t$-fold Cartesian product of $A$ (not "$A$ raised to the pow
 
 ## The unique-equilibrium theorem
 
-**Theorem.** Let $G$ be a strategic-form game with a unique Nash equilibrium $a^\ast$. Then for every horizon $T$, $G(T)$ has a unique subgame perfect Nash equilibrium, namely
-
-$$
-s_i(h)=a_i^\ast \quad \text{for every history } h \text{ and every player } i .
-$$
+> **Theorem (Unique equilibrium of finitely repeated games)** Let $G$ be a strategic-form game with a unique Nash equilibrium $a^\ast$. Then for every horizon $T$, $G(T)$ has a unique subgame perfect Nash equilibrium, namely
+>
+> $$
+> s_i(h)=a_i^\ast \quad \text{for every history } h \text{ and every player } i .
+> $$
 
 The strategy is history-independent: whatever happened, I play the stage-game equilibrium action.
 
-**Proof (rolling backward).** Start at the last period $T$. At any history $h^T$ only one period remains. That subgame is isomorphic to the stage game: same actions available, and the payoffs differ only by an additive constant (the payoffs already earned). A constant changes no comparison, so the Nash equilibria here are those of the stage game — and there is only one, so $a^\ast$ must be played.
-
-Now period $T-1$. In principle my behaviour here could affect the period-$T$ history and hence period-$T$ behaviour. But we just showed that **period-$T$ behaviour is independent of history** — whatever the history, it is $a^\ast$. So changing my period-$(T-1)$ action changes only the input fed into the strategy function, and the output does not move. The second effect is severed.
-
-What remains in period $T-1$ is the first effect: maximise the flow payoff. And the only way nobody wants to deviate unilaterally is to play the stage-game Nash equilibrium. Hence $s_i(h^{T-1})=a_i^\ast$.
-
-**The induction hypothesis.** Suppose that from period $t+1$ through $T$ the strategy equals $a^\ast$ at every history ($t=T-1$ is the case just proved). The step's conclusion makes period $t$ constant at $a^\ast$ too, so the same argument runs again, pushing the hypothesis one period further back, all the way to period 0, where the empty history also gets $a_i^\ast$.
+> **Proof** Start at the last period $T$. At any history $h^T$ only one period remains. That subgame is isomorphic to the stage game: same actions available, and the payoffs differ only by an additive constant (the payoffs already earned). A constant changes no comparison, so the Nash equilibria here are those of the stage game — and there is only one, so $a^\ast$ must be played.
+>
+> Now period $T-1$. In principle my behaviour here could affect the period-$T$ history and hence period-$T$ behaviour. But we just showed that **period-$T$ behaviour is independent of history** — whatever the history, it is $a^\ast$. So changing my period-$(T-1)$ action changes only the input fed into the strategy function, and the output does not move. The second effect is severed.
+>
+> What remains in period $T-1$ is the first effect: maximise the flow payoff. And the only way nobody wants to deviate unilaterally is to play the stage-game Nash equilibrium. Hence $s_i(h^{T-1})=a_i^\ast$.
+>
+> **The induction hypothesis.** Suppose that from period $t+1$ through $T$ the strategy equals $a^\ast$ at every history ($t=T-1$ is the case just proved). The step's conclusion makes period $t$ constant at $a^\ast$ too, so the same argument runs again, pushing the hypothesis one period further back, all the way to period 0, where the empty history also gets $a_i^\ast$.
 
 **Why the argument must proceed step by step.** Ball stresses that the key is not "the future is fixed" but "the future is **independent of history**". If period-$T$ behaviour depended on history, then what I do in $T-1$ would feed through the history into period-$T$ behaviour, rewards and punishments would reappear, and the conclusion would collapse. Uniqueness, not fixity, is doing the work.
 
@@ -162,7 +154,7 @@ What remains in period $T-1$ is the first effect: maximise the flow payoff. And 
 
 Everything that rewards or punishes lives in the second. The theorem works by shutting the second down entirely.
 
-**Only half the theorem is proved.** What has been shown is that any SPNE must look like this. One must also show that it *is* an SPNE, or there might be none at all. Ball leaves that as an exercise and points at the one-shot deviation principle: at any history a deviation can only change the current payoff, since everything afterwards is unchanged, and $a^\ast$ is a Nash equilibrium of the stage game, so the current payoff cannot be improved either.
+> **Proof** **Only half the theorem is proved.** What has been shown is that any SPNE must look like this. One must also show that it *is* an SPNE, or there might be none at all. Ball leaves that as an exercise and points at the one-shot deviation principle: at any history a deviation can only change the current payoff, since everything afterwards is unchanged, and $a^\ast$ is a Nash equilibrium of the stage game, so the current payoff cannot be improved either.
 
 ## Stag hunt: rewards need more than one equilibrium
 
@@ -184,7 +176,7 @@ Two pure Nash equilibria: $(S,S)$ and $(H,H)$. Against stag, joining pays 2 vers
 - $(S,S)$ then $(H,H)$;
 - $(H,H)$ then $(S,S)$.
 
-The third is easily mistaken for a reward structure, since tomorrow differs from today. But a reward means tomorrow's behaviour **depends on** today's, not that tomorrow differs from today. If tomorrow is hare regardless of what happens today, there is no reward and no punishment.
+> **Pitfall**: The third is easily mistaken for a reward structure, since tomorrow differs from today. But a reward means tomorrow's behaviour **depends on** today's, not that tomorrow differs from today. If tomorrow is hare regardless of what happens today, there is no reward and no punishment.
 
 **Now: can we find an SPNE whose first period is not a Nash equilibrium?** Say the first period plays $(H,S)$.
 
@@ -206,20 +198,20 @@ The last row needs explaining. To reach $(S,H)$ from $(H,S)$, player 1 must swit
 
 **Verification.** First the four period-1 subgames: each cell holds $(S,S)$ or $(H,H)$, both Nash equilibria of the stage game. Fine.
 
-Then period 0. On the equilibrium path:
-
-- Player 1: 1 in period 0, 2 in period 1, average $1.5$.
-- Player 2: 0 in period 0, 2 in period 1, average $1$.
-
-Player 1 deviating to $S$ (period 0 becomes $(S,S)$, period 1 is punished to $(H,H)$): 2 then 1, average $\dfrac{2+1}{2}=1.5$. Exactly the same as the $1.5$ without deviating.
-
-Player 2 deviating to $H$ (period 0 becomes $(H,H)$, period 1 stays $(H,H)$): 1 then 1, average $1$. Exactly the same as the $1$ without deviating.
-
-So both deviations are **exactly** unprofitable, resting on weak inequalities. Item by item: player 1 gains 1 in period 0 and loses 1 in period 1; player 2 gains 1 and loses 1. The gain and the loss cancel, which is what Ball means by "the punishment is just large enough to offset the gain today".
+> **Derivation** Then period 0. On the equilibrium path:
+>
+> - Player 1: 1 in period 0, 2 in period 1, average $1.5$.
+> - Player 2: 0 in period 0, 2 in period 1, average $1$.
+>
+> Player 1 deviating to $S$ (period 0 becomes $(S,S)$, period 1 is punished to $(H,H)$): 2 then 1, average $\dfrac{2+1}{2}=1.5$. Exactly the same as the $1.5$ without deviating.
+>
+> Player 2 deviating to $H$ (period 0 becomes $(H,H)$, period 1 stays $(H,H)$): 1 then 1, average $1$. Exactly the same as the $1$ without deviating.
+>
+> So both deviations are **exactly** unprofitable, resting on weak inequalities. Item by item: player 1 gains 1 in period 0 and loses 1 in period 1; player 2 gains 1 and loses 1. The gain and the loss cancel, which is what Ball means by "the punishment is just large enough to offset the gain today".
 
 The equality is tight, and it is worth seeing exactly where: staying on path gives $\dfrac{1+2}{2}$ and deviating gives $\dfrac{2+1}{2}$, and the difference is precisely the gap between player 1's payoff at $(H,S)$ and at $(H,H)$ — $1-1=0$ — independent of how large $(S,S)$ is, since a bigger reward also makes the deviation more tempting in period 0 and both sides rise together. So changing $(S,S)$ to $(3,3)$ does not break it ($2$ against $2$, still level); what breaks it is weakening the punishment: raise player 1's payoff at $(H,H)$ from 1 to 2 and the deviation pays $\dfrac{2+2}{2}=2>1.5$, and the equilibrium disappears. Stag hunt supports this example half because it has two equilibria and half because these particular numbers happen to balance.
 
-**Why this works here and not in the prisoner's dilemma.** Because the last period must play some Nash equilibrium, and **which one** may depend on history. The prisoner's dilemma has only one, so the last period offers no choice, punishment has nothing to work with, and backward induction flattens everything. Stag hunt has two, so the last period becomes a switch that can hand out rewards or punishments.
+> **Key takeaway**: This works here but not in the prisoner's dilemma because the last period must play some Nash equilibrium, and **which one** may depend on history. The prisoner's dilemma has only one, so the last period offers no choice, punishment has nothing to work with, and backward induction flattens everything. Stag hunt has two, so the last period becomes a switch that can hand out rewards or punishments.
 
 ## What this lecture establishes
 
@@ -234,24 +226,24 @@ The equality is tight, and it is worth seeing exactly where: staying on path giv
 
 **1. Why can't cooperation survive in the three-period prisoner's dilemma?**
 
-Because of backward induction. Period 3 has no future and must play the stage-game equilibrium $(D,D)$. Since period-3 behaviour is then independent of history, nothing done in period 2 affects period 3, so period 2 is left with the current incentive alone — again $(D,D)$. The same argument gives $(D,D)$ in period 1. Cooperation needs the chain "cooperate today, be repaid tomorrow", and that chain breaks at the last period and then breaks all the way back.
+> **Reference answer**: Because of backward induction. Period 3 has no future and must play the stage-game equilibrium $(D,D)$. Since period-3 behaviour is then independent of history, nothing done in period 2 affects period 3, so period 2 is left with the current incentive alone — again $(D,D)$. The same argument gives $(D,D)$ in period 1. Cooperation needs the chain "cooperate today, be repaid tomorrow", and that chain breaks at the last period and then breaks all the way back.
 
 **2. Where exactly does the proof use uniqueness? Would the conclusion survive if last-period play were fixed but history-dependent?**
 
-It is used in the second-to-last period. If last-period play is independent of history, changing my action there changes only the input to the strategy and not the output, so the second effect vanishes. If last-period play depended on history — "defect forever if you defect" — then changing today's action would change tomorrow's behaviour, rewards and punishments would return, and the conclusion would fail. The operative condition is independence from history, and uniqueness is what delivers it.
+> **Reference answer**: It is used in the second-to-last period. If last-period play is independent of history, changing my action there changes only the input to the strategy and not the output, so the second effect vanishes. If last-period play depended on history — "defect forever if you defect" — then changing today's action would change tomorrow's behaviour, rewards and punishments would return, and the conclusion would fail. The operative condition is independence from history, and uniqueness is what delivers it.
 
 **3. Why does "play $(S,S)$ in period 0 and $(H,H)$ in period 1" not count as a reward or punishment?**
 
-Because a reward requires tomorrow's behaviour to **depend on** today's. In that strategy, period 1 plays $(H,H)$ whatever happened in period 0 — the function is constant, there is no dependence. It is a genuine SPNE (each period plays a Nash equilibrium and the future is independent of the past), but it is not a reward structure.
+> **Reference answer**: Because a reward requires tomorrow's behaviour to **depend on** today's. In that strategy, period 1 plays $(H,H)$ whatever happened in period 0 — the function is constant, there is no dependence. It is a genuine SPNE (each period plays a Nash equilibrium and the future is independent of the past), but it is not a reward structure.
 
 **4. In the stag hunt example, what does player 1 gain by deviating, and why is the equilibrium "weak"?**
 
-On path player 1 gets $\dfrac{1+2}{2}=1.5$; deviating to $S$ gives $\dfrac{2+1}{2}=1.5$. Identical, so the deviation is not strictly harmful, merely not profitable. Player 2 is the same: $1$ against $1$. The equality makes it a weak equilibrium: the net gain from deviating is just the gap between player 1's payoff at $(H,S)$ and at $(H,H)$, here $1-1=0$. Changing $(S,S)$ does nothing (reward and temptation move together, $2$ against $2$), but if $(H,H)$ paid player 1 a 2, the deviation would give $\dfrac{2+2}{2}=2>1.5$ and the equilibrium would vanish.
+> **Reference answer**: On path player 1 gets $\dfrac{1+2}{2}=1.5$; deviating to $S$ gives $\dfrac{2+1}{2}=1.5$. Identical, so the deviation is not strictly harmful, merely not profitable. Player 2 is the same: $1$ against $1$. The equality makes it a weak equilibrium: the net gain from deviating is just the gap between player 1's payoff at $(H,S)$ and at $(H,H)$, here $1-1=0$. Changing $(S,S)$ does nothing (reward and temptation move together, $2$ against $2$), but if $(H,H)$ paid player 1 a 2, the deviation would give $\dfrac{2+2}{2}=2>1.5$ and the equilibrium would vanish.
 
 **5. Why can the $(S,H)$ cell be filled with anything?**
 
-Because reaching $(S,H)$ from $(H,S)$ requires both players to change action at once, which is not a unilateral deviation. Nash equilibrium constrains only unilateral deviations, so this cell affects nobody's incentive. The one restriction is that it must hold a Nash equilibrium (here $(S,S)$ or $(H,H)$); otherwise that period-1 subgame is not in equilibrium and the profile is not an SPNE.
+> **Reference answer**: Because reaching $(S,H)$ from $(H,S)$ requires both players to change action at once, which is not a unilateral deviation. Nash equilibrium constrains only unilateral deviations, so this cell affects nobody's incentive. The one restriction is that it must hold a Nash equilibrium (here $(S,S)$ or $(H,H)$); otherwise that period-1 subgame is not in equilibrium and the profile is not an SPNE.
 
 **6. If the horizon went from 2 to 3, could stag hunt still support a first period that is not an equilibrium?**
 
-Yes, and with more instruments. The last period must still pick one of the two Nash equilibria, and the intermediate periods can also carry rewards and punishments. Ball only works $T=1$, but the pattern is the same: as long as the final period has several equilibria to choose from, the punishment signal can be carried all the way back. Supplement: this is a directional judgement; the lecture does not construct the $T=3$ case.
+> **Reference answer**: Yes, and with more instruments. The last period must still pick one of the two Nash equilibria, and the intermediate periods can also carry rewards and punishments. Ball only works $T=1$, but the pattern is the same: as long as the final period has several equilibria to choose from, the punishment signal can be carried all the way back. Supplement: this is a directional judgement; the lecture does not construct the $T=3$ case.

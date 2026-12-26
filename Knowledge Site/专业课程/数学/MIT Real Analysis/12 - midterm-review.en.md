@@ -2,7 +2,7 @@
 slug: 12-midterm-review
 title: "Midterm Review: From Completeness to Power Series"
 summary: "A single chain linking suprema, sequences, Cauchy sequences, continuity and series, with the decision tools and common traps for each problem type, plus two worked examples of exam-style writing."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [real-analysis, exam-review, sequences, series, continuity]
@@ -27,19 +27,15 @@ Exam format, as announced: five main problems plus six bonus problems, each with
 | Time | Topic |
 | --- | --- |
 | 0:00 | Bounded above, supremum, least upper bound property |
-| 3:39 | Sequences and the $\varepsilon$-$N$ definition of convergence |
 | 6:34 | Convergent implies bounded; algebra of limits |
 | 9:11 | Subsequences and "all subsequences converge" |
 | 12:36 | Monotone convergence theorem, increasing and decreasing versions |
-| 14:55 | Cauchy sequences: definition and purpose |
 | 17:40 | Cauchy convergence theorem; Bolzano–Weierstrass |
 | 20:50 | Continuity: $\varepsilon$-$\delta$ and the sequential characterisation |
 | 26:19 | Extreme value theorem and intermediate value theorem |
 | 29:44 | Series, geometric series, harmonic series |
-| 36:56 | Absolute convergence |
 | 40:58 | Comparison, ratio and root tests |
 | 48:21 | Power series and radius of convergence |
-| 1:10:40 | Two examples: a recursive sequence and a comparison test |
 
 ## First chain: the reals → sequences
 
@@ -87,7 +83,7 @@ Take $\varepsilon=1$; the tail satisfies $|a_n-a|<1$, so $|a_n|<|a|+1$. Bound th
 
 A subsequence is $x_{n_k}$ with strictly increasing indices $n_1<n_2<\cdots$ — order preserved, terms may be skipped, no index repeated.
 
-**Theorem.** $(x_n)$ converges if and only if **every** subsequence converges (to the same limit).
+> **Theorem**: $(x_n)$ converges if and only if **every** subsequence converges (to the same limit).
 
 The "if" direction is trivial: the original sequence is its own subsequence (take the index map to be the identity). The "only if" direction uses $n_k\ge k$.
 
@@ -128,13 +124,13 @@ $$
 \forall\varepsilon>0\ \exists\delta>0\ \text{such that}\ |x-x_0|<\delta\Rightarrow|f(x)-f(x_0)|<\varepsilon .
 $$
 
-**Lemma.** If $f$ is continuous at $x_0$ and $x_n\to x_0$, then $f(x_n)\to f(x_0)$.
+> **Lemma**: If $f$ is continuous at $x_0$ and $x_n\to x_0$, then $f(x_n)\to f(x_0)$.
 
 This lemma translates function questions into sequence questions and is the bridge to the extreme value and intermediate value theorems.
 
 ### Algebra of continuous functions
 
-If $f,g$ are continuous and $c$ is constant, then $f+cg$ and $fg$ are continuous; if $g$ never vanishes, so are $\dfrac{1}{g}$ and $f/g$.
+If $f,g$ are continuous and $c$ is constant, then $f+cg$ and $fg$ are continuous; if $g$ never vanishes, so are $\dfrac{1}{g}$ and $\dfrac{f}{g}$.
 
 With two starting points — constant functions are continuous, and $f(x)=x$ is continuous — induction gives:
 
@@ -301,6 +297,10 @@ Since $0\le a_n<\dfrac{1}{n^2}$ and $\sum \dfrac{1}{n^2}$ converges, the compari
 
 The hypothesis $a_n\ge0$ is essential; without it, $a_n<\dfrac{1}{n^2}$ holds for divergent series too (take $a_n=-1$), and the claim is false.
 
+> **Key takeaway**: The midterm material forms one chain: completeness gives suprema, suprema give monotone and Cauchy convergence, which in turn yield the two value theorems and series tests.
+
+> **Pitfall**: No arrow may be reversed: boundedness does not imply convergence, vanishing terms do not imply convergence of a series, and pointwise convergence does not allow exchanging limits; only over $\mathbb R$ is Cauchy equivalent to convergence.
+
 ## What this lecture establishes
 
 - Every convergence statement ultimately rests on the **least upper bound property**.
@@ -311,47 +311,47 @@ The hypothesis $a_n\ge0$ is essential; without it, $a_n<\dfrac{1}{n^2}$ holds fo
 - For power series: compute $R$ first, then treat the endpoints separately.
 - Counterexamples matter as much as theorems: they mark the boundary of each theorem's validity.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Why does "all subsequences converge" imply the original sequence converges, while "one convergent subsequence exists" does not?**
 
-Reference answer: "All subsequences converge" includes the original sequence itself — take the index map $g(k)=k$. "One convergent subsequence exists" only says infinitely many terms cluster near a point while the rest may wander. For example, the even-indexed subsequence of $a_n=(-1)^n$ is constantly $1$ and converges, yet the original sequence diverges.
+> **Reference answer**: "All subsequences converge" includes the original sequence itself — take the index map $g(k)=k$. "One convergent subsequence exists" only says infinitely many terms cluster near a point while the rest may wander. For example, the even-indexed subsequence of $a_n=(-1)^n$ is constantly $1$ and converges, yet the original sequence diverges.
 
 **2. Prove that a convergent sequence is bounded, and give a bounded but divergent example.**
 
-Reference answer: Let $a_n\to a$. With $\varepsilon=1$ there is $N$ such that $n\ge N$ implies $|a_n-a|<1$, so $|a_n|\le|a|+1$ by the triangle inequality. Let
-
-$$
-M=\max\{|a_1|,\dots,|a_{N-1}|,\ |a|+1\};
-$$
-
-then $|a_n|\le M$ for all $n$. Counterexample: $a_n=(-1)^n$ is bounded, but its even and odd subsequences converge to $1$ and $-1$, so it diverges.
+> **Reference answer**: Let $a_n\to a$. With $\varepsilon=1$ there is $N$ such that $n\ge N$ implies $|a_n-a|<1$, so $|a_n|\le|a|+1$ by the triangle inequality. Let
+>
+> $$
+> M=\max\{|a_1|,\dots,|a_{N-1}|,\ |a|+1\};
+> $$
+>
+> then $|a_n|\le M$ for all $n$. Counterexample: $a_n=(-1)^n$ is bounded, but its even and odd subsequences converge to $1$ and $-1$, so it diverges.
 
 **3. Why can the monotone convergence theorem not drop "bounded"? Give an increasing divergent sequence.**
 
-Reference answer: The theorem says "convergent $\iff$ bounded". Convergence implies boundedness in general, while boundedness implies convergence only with monotonicity: every term of an increasing sequence is at most the supremum and the sequence approaches it. Without boundedness, $a_n=n$ is increasing and divergent. Conversely, without monotonicity boundedness alone fails: $(-1)^n$. Both hypotheses are needed.
+> **Reference answer**: The theorem says "convergent $\iff$ bounded". Convergence implies boundedness in general, while boundedness implies convergence only with monotonicity: every term of an increasing sequence is at most the supremum and the sequence approaches it. Without boundedness, $a_n=n$ is increasing and divergent. Conversely, without monotonicity boundedness alone fails: $(-1)^n$. Both hypotheses are needed.
 
 **4. Determine whether $\sum_{n=1}^{\infty}\dfrac{(-1)^{n-1}}{n}$ converges, and whether it converges absolutely.**
 
-Reference answer: It converges by the alternating series test ($\dfrac{1}{n}$ decreases monotonically to $0$). It is not absolutely convergent, because $\sum \dfrac{1}{n}$ is the harmonic series and diverges. So it is the standard example of "convergent but not absolutely convergent", showing absolute convergence is strictly stronger.
+> **Reference answer**: It converges by the alternating series test ($\dfrac{1}{n}$ decreases monotonically to $0$). It is not absolutely convergent, because $\sum \dfrac{1}{n}$ is the harmonic series and diverges. So it is the standard example of "convergent but not absolutely convergent", showing absolute convergence is strictly stronger.
 
 **5. Find the radius of convergence of $\sum_{n=0}^{\infty} n^5 x^n$ and discuss the endpoints.**
 
-Reference answer: The ratio test gives
-
-$$
-\left|\frac{a_{n+1}}{a_n}\right|=\left(\frac{n+1}{n}\right)^5|x|\to|x|,
-$$
-
-so the series converges for $|x|<1$, diverges for $|x|>1$, and $R=1$. At $x=\pm1$ the terms are $\pm n^5$, which do not tend to zero, so the series diverges there. The interval of convergence is $(-1,1)$.
+> **Reference answer**: The ratio test gives
+>
+> $$
+> \left|\frac{a_{n+1}}{a_n}\right|=\left(\frac{n+1}{n}\right)^5|x|\to|x|,
+> $$
+>
+> so the series converges for $|x|<1$, diverges for $|x|>1$, and $R=1$. At $x=\pm1$ the terms are $\pm n^5$, which do not tend to zero, so the series diverges there. The interval of convergence is $(-1,1)$.
 
 **6. Someone argues: "Since $a_n\to0$, the series $\sum a_n$ converges." What is wrong?**
 
-Reference answer: This mistakes a necessary condition for a sufficient one. Convergence of $\sum a_n$ does imply $a_n\to0$ (because $a_n=S_n-S_{n-1}$), but the converse fails. The harmonic series has $a_n=\dfrac{1}{n}\to0$ while its partial sums are unbounded: grouping terms in blocks of size $2^k$ gives at least $\dfrac{1}{2}$ per block, and infinitely many blocks diverge.
+> **Reference answer**: This mistakes a necessary condition for a sufficient one. Convergence of $\sum a_n$ does imply $a_n\to0$ (because $a_n=S_n-S_{n-1}$), but the converse fails. The harmonic series has $a_n=\dfrac{1}{n}\to0$ while its partial sums are unbounded: grouping terms in blocks of size $2^k$ gives at least $\dfrac{1}{2}$ per block, and infinitely many blocks diverge.
 
 **7. Why does "Cauchy implies convergent" fail in a general metric space? Illustrate with $X=(0,1]$.**
 
-Reference answer: Cauchy-ness only says the tail bunches together; it does not say the point it is heading for belongs to the space. In $X=(0,1]$ take $x_n=\dfrac{1}{n}$. For any $\varepsilon>0$, choose $N>\dfrac{1}{\varepsilon}$; then $m,n\ge N$ gives $|\dfrac{1}{m}-\dfrac{1}{n}|<\dfrac{1}{N}<\varepsilon$, so the sequence is Cauchy. Its only candidate limit in $\mathbb R$ is $0$, which is not in $X$, so it does not converge in $X$. The Cauchy convergence theorem in $\mathbb R$ holds precisely because $\mathbb R$ is complete and has no such missing points.
+> **Reference answer**: Cauchy-ness only says the tail bunches together; it does not say the point it is heading for belongs to the space. In $X=(0,1]$ take $x_n=\dfrac{1}{n}$. For any $\varepsilon>0$, choose $N>\dfrac{1}{\varepsilon}$; then $m,n\ge N$ gives $|\dfrac{1}{m}-\dfrac{1}{n}|<\dfrac{1}{N}<\varepsilon$, so the sequence is Cauchy. Its only candidate limit in $\mathbb R$ is $0$, which is not in $X$, so it does not converge in $X$. The Cauchy convergence theorem in $\mathbb R$ holds precisely because $\mathbb R$ is complete and has no such missing points.
 
 ## Relation to neighbouring lectures
 

@@ -2,7 +2,7 @@
 slug: "02-heat-equation"
 title: "The Heat Equation: How a PDE Is Built"
 summary: "Temperature is a function of both space and time, so there are two kinds of rate of change. Write the rule that each point drifts toward its neighbours' average, take the continuum limit, and the heat equation appears: ∂T/∂t = α∂²T/∂x²."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [heat-equation, partial-derivative, laplacian, fourier-series]
@@ -26,6 +26,8 @@ The lecture proceeds like reverse engineering:
 4. Then explain why the equation looks that way: chop the rod into finitely many points, let each drift toward its neighbours' average, write the difference rule, and take the limit.
 
 Step four is the heart of it. The equation is not handed down; it is the continuum version of a homely intuition about local averaging.
+
+> **Key takeaway**: A PDE is needed when the unknown is a whole continuous profile rather than finitely many numbers; the heat equation says the time rate is proportional to the second spatial derivative—each point drifts toward its neighbours' average.
 
 ## Timeline
 
@@ -110,42 +112,42 @@ Positive means warming, negative means cooling, and the larger the difference th
 
 ### The second difference
 
-To move toward derivatives, rewrite the right-hand side, factoring out $\frac12$:
-
-$$
-\frac{T_1+T_3}{2}-T_2
-=\frac{1}{2}\Big[(T_1-T_2)+(T_3-T_2)\Big].
-$$
-
-The two forms agree: the top has half of $T_1$, and the bottom's two minus signs make the $T_1$ coefficient $+\frac12$; likewise for $T_3$; and the bottom's $-T_2$ appears twice, so half of it is the single $-T_2$ on top.
-
-The point of rewriting is that it edges closer to the language of derivatives. Name the two gaps
-
-$$
-\Delta_1 = T_1-T_2,\qquad \Delta_2 = T_3-T_2 ,
-$$
-
-so that
-
-$$
-\frac{dT_2}{dt}\propto \frac{1}{2}\left(\Delta_1+\Delta_2\right).
-$$
-
-The perspective has shifted: instead of "neighbours' average versus itself", it is now a combination of two first differences. Add them:
-
-$$
-\Delta_1+\Delta_2 = (T_1-T_2)+(T_3-T_2) = T_1-2T_2+T_3,
-$$
-
-which is exactly twice "neighbours' average minus itself". This quantity is the **second difference**, written $\Delta\Delta T$.
-
-Sanity checks:
-
-- When the second difference is zero, $T_1+T_3=2T_2$: $T_2$ equals the neighbours' average and does not tend to change;
-- If the second difference is positive, the neighbours average hotter and $T_2$ rises;
-- If it is negative, they average cooler and $T_2$ falls.
-
-In other words, the second difference is a compact way of saying "how far this point sits from its neighbours' average", differing only by a constant factor of 2 — which does not matter, since the equation is written with an unspecified proportionality constant anyway.
+> **Derivation**: To move toward derivatives, rewrite the right-hand side, factoring out $\dfrac12$:
+>
+> $$
+> \frac{T_1+T_3}{2}-T_2
+> =\frac{1}{2}\Big[(T_1-T_2)+(T_3-T_2)\Big].
+> $$
+>
+> The two forms agree: the top has half of $T_1$, and the bottom's two minus signs make the $T_1$ coefficient $+\dfrac12$; likewise for $T_3$; and the bottom's $-T_2$ appears twice, so half of it is the single $-T_2$ on top.
+>
+> The point of rewriting is that it edges closer to the language of derivatives. Name the two gaps
+>
+> $$
+> \Delta_1 = T_1-T_2,\qquad \Delta_2 = T_3-T_2 ,
+> $$
+>
+> so that
+>
+> $$
+> \frac{dT_2}{dt}\propto \frac{1}{2}\left(\Delta_1+\Delta_2\right).
+> $$
+>
+> The perspective has shifted: instead of "neighbours' average versus itself", it is now a combination of two first differences. Add them:
+>
+> $$
+> \Delta_1+\Delta_2 = (T_1-T_2)+(T_3-T_2) = T_1-2T_2+T_3,
+> $$
+>
+> which is exactly twice "neighbours' average minus itself". This quantity is the **second difference**, written $\Delta\Delta T$.
+>
+> Sanity checks:
+>
+> - When the second difference is zero, $T_1+T_3=2T_2$: $T_2$ equals the neighbours' average and does not tend to change;
+> - If the second difference is positive, the neighbours average hotter and $T_2$ rises;
+> - If it is negative, they average cooler and $T_2$ falls.
+>
+> In other words, the second difference is a compact way of saying "how far this point sits from its neighbours' average", differing only by a constant factor of 2 — which does not matter, since the equation is written with an unspecified proportionality constant anyway.
 
 ### From second difference to second derivative
 
@@ -190,6 +192,8 @@ Summing the second spatial derivatives is common enough to earn its own name: th
 
 It is the multivariable version of the second derivative, and the intuition carries over unchanged: it still measures how far a point sits from its neighbours' average, except that the neighbours now surround it rather than sitting to the left and right. With multivariable calculus in hand, it is pleasant to read it as the divergence of the gradient — but this series does not need that.
 
+> **Pitfall**: The second difference $T_1-2T_2+T_3$ is twice "neighbours' average minus self", not a first difference; and $T(x,t)$ has two inputs—do not confuse it with a 2D spatial temperature map.
+
 ## Takeaways
 
 - When the object of study is a whole function rather than a few numbers, partial differential equations take over.
@@ -207,23 +211,23 @@ It is the multivariable version of the second derivative, and the intuition carr
 
 **1. Why does temperature need two inputs, and what is lost by writing only $T(x)$?**
 
-Reference answer: temperature varies both with position and with time. Writing $T(x)$ describes the distribution at one frozen instant — a snapshot with no way to express how it evolves. Only $T(x,t)$ captures both "different points differ right now" and "one point differs across time", and the heat equation is a statement about $\dfrac{\partial T}{\partial t}$, which is meaningless without a time variable.
+> **Reference answer**: temperature varies both with position and with time. Writing $T(x)$ describes the distribution at one frozen instant — a snapshot with no way to express how it evolves. Only $T(x,t)$ captures both "different points differ right now" and "one point differs across time", and the heat equation is a statement about $\dfrac{\partial T}{\partial t}$, which is meaningless without a time variable.
 
 **2. Explain the difference between $\dfrac{\partial T}{\partial x}$ and $\dfrac{\partial T}{\partial t}$, and why each is only partial information.**
 
-Reference answer: $\dfrac{\partial T}{\partial x}$ holds time fixed and looks along the rod, measuring how much temperature changes over a small step in space. $\dfrac{\partial T}{\partial t}$ holds position fixed and looks along time, measuring how fast one point changes. Both are slopes of the same surface sliced in one direction; neither determines the surface by itself, which is why they are called partial derivatives.
+> **Reference answer**: $\dfrac{\partial T}{\partial x}$ holds time fixed and looks along the rod, measuring how much temperature changes over a small step in space. $\dfrac{\partial T}{\partial t}$ holds position fixed and looks along time, measuring how fast one point changes. Both are slopes of the same surface sliced in one direction; neither determines the surface by itself, which is why they are called partial derivatives.
 
 **3. Three neighbouring points have temperatures $T_1=10$, $T_2=6$, $T_3=10$. Does the middle point warm or cool? What if $T_1=2$, $T_2=6$, $T_3=10$?**
 
-Reference answer: in the first case the neighbours average $10$, above $T_2=6$, so the middle point warms; the second difference is $10-12+10=8>0$, consistent. In the second case the neighbours average $6$, exactly $T_2$, so the instantaneous rate is zero; the second difference is $2-12+10=0$, also consistent. Note that the second case has very different neighbours yet no tendency to change — the equation cares about the average, not about symmetry.
+> **Reference answer**: in the first case the neighbours average $10$, above $T_2=6$, so the middle point warms; the second difference is $10-12+10=8>0$, consistent. In the second case the neighbours average $6$, exactly $T_2$, so the instantaneous rate is zero; the second difference is $2-12+10=0$, also consistent. Note that the second case has very different neighbours yet no tendency to change — the equation cares about the average, not about symmetry.
 
 **4. Why is the heat equation like infinitely many equations, and how are they coupled?**
 
-Reference answer: every point on the rod contributes an equation of the form $\partial_t T(x,t)=\alpha\,\partial_x^2 T(x,t)$, and a continuum has infinitely many points. The right-hand side depends only on temperatures in an arbitrarily small neighbourhood of that point, so each equation couples only to near neighbours rather than to every other point — in contrast with the many-body problem, where each coordinate interacts with all the others.
+> **Reference answer**: every point on the rod contributes an equation of the form $\partial_t T(x,t)=\alpha\,\partial_x^2 T(x,t)$, and a continuum has infinitely many points. The right-hand side depends only on temperatures in an arbitrarily small neighbourhood of that point, so each equation couples only to near neighbours rather than to every other point — in contrast with the many-body problem, where each coordinate interacts with all the others.
 
 **5. "A second derivative compares a value with its neighbours' average." Where else does this idea pay off?**
 
-Reference answer: it underlies average and extremum arguments. In one dimension, a positive second derivative means the value sits below the neighbours' average (a local dip) and a negative one means above it (a local bump), so an interior maximum has non-positive second derivative and an interior minimum non-negative. Numerically, second differences approximate second derivatives; in image processing the Laplacian detects local brightness variation. The comparison is always the same: is this point brighter or darker than its surroundings?
+> **Reference answer**: it underlies average and extremum arguments. In one dimension, a positive second derivative means the value sits below the neighbours' average (a local dip) and a negative one means above it (a local bump), so an interior maximum has non-positive second derivative and an interior minimum non-negative. Numerically, second differences approximate second derivatives; in image processing the Laplacian detects local brightness variation. The comparison is always the same: is this point brighter or darker than its surroundings?
 
 ## How it connects
 

@@ -2,7 +2,7 @@
 slug: 03-saas-ai-workflow
 title: "Shipping a Full-Stack SaaS with AI: Planning, UI, Backend, and Self-Healing"
 summary: "A reusable end-to-end workflow, demonstrated on a personal-training platform: interview-style planning, UI built from visual references, one feature at a time with manual checks; Neon for the backend, Stream agent skills for chat and video, and Sentry for monitoring and automated fixes."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: technical-tutorial
 categories: [ai-era]
 tags: [ai-coding, saas, full-stack, deployment, debugging]
@@ -22,15 +22,17 @@ The demo project is a **personal training and coaching platform**. Users discove
 
 The stack is the author's example, not a universal recommendation:
 
-| Layer | Tool | Role |
-| --- | --- | --- |
-| Framework | Next.js | Full-stack app |
-| Backend | Neon | Postgres, auth, storage, functions, realtime |
-| Chat & video | Stream | Messaging, replies, threads, typing indicators, 1:1 calls |
-| Media | ImageKit | Video upload, image optimization, adaptive player |
-| Payments | Stripe | One-time purchases and platform commission |
-| Observability | Sentry | Error tracking, session replay, AI debugging |
-| Hosting | Cloudways Velocity | Deployment and auto-redeploy |
+> **Architecture comparison: Example stack and each layer's responsibility**
+>
+> | Layer | Tool | Role |
+> | --- | --- | --- |
+> | Framework | Next.js | Full-stack app |
+> | Backend | Neon | Postgres, auth, storage, functions, realtime |
+> | Chat & video | Stream | Messaging, replies, threads, typing indicators, 1:1 calls |
+> | Media | ImageKit | Video upload, image optimization, adaptive player |
+> | Payments | Stripe | One-time purchases and platform commission |
+> | Observability | Sentry | Error tracking, session replay, AI debugging |
+> | Hosting | Cloudways Velocity | Deployment and auto-redeploy |
 
 The author stresses repeatedly: **the application is not the point — the workflow is.** Plan first, then design the UI, then implement one feature at a time, checking manually and having AI review each one before committing and moving on.
 
@@ -53,15 +55,19 @@ The author stresses repeatedly: **the application is not the point — the workf
 
 Remember the shape before the details:
 
-1. **Plan** — what you are building, which pages, user flows, stack. If you do not know, the AI guesses.
-2. **Design the UI** — from a visual reference, not from thin air.
-3. **Implement one feature.**
-4. **Check it manually** — click through it yourself.
-5. **Have the AI review the code.**
-6. **Fix, then commit** — save progress when the feature is done; otherwise repeat.
-7. More features? Back to step 3. None left? Done.
+> **Design pattern: The seven-step SaaS delivery loop**
+>
+> 1. **Plan** — what you are building, which pages, user flows, stack. If you do not know, the AI guesses.
+> 2. **Design the UI** — from a visual reference, not from thin air.
+> 3. **Implement one feature.**
+> 4. **Check it manually** — click through it yourself.
+> 5. **Have the AI review the code.**
+> 6. **Fix, then commit** — save progress when the feature is done; otherwise repeat.
+> 7. More features? Back to step 3. None left? Done.
 
 The order of steps 4 and 5 matters: **confirm the feature behaves correctly before asking AI to review the code.** Otherwise it may optimise toward the wrong target.
+
+> **Key trade-off**: The manual check owns "are we doing the right thing"; the AI review owns "is the implementation solid". Swap the order and the AI optimises structure and edge cases inside an implementation that already misses the intent — a wasted round. Confirm behaviour first, then let AI harden the code: two layers of checking, minimum rework.
 
 ## Step 1: Environment and deployment
 
@@ -135,8 +141,10 @@ Save this plan to a file called PLAN.md.
 
 ### How PLAN.md and AGENTS.md differ
 
-- `PLAN.md` — what this project is: architecture decisions, stack, assumptions.
-- `AGENTS.md` — rules for the AI, like a README whose audience is the agent: "always use this stack, never that one", "commit after every change".
+> **Architecture comparison: What belongs in PLAN.md versus AGENTS.md**
+>
+> - `PLAN.md` — what this project is: architecture decisions, stack, assumptions.
+> - `AGENTS.md` — rules for the AI, like a README whose audience is the agent: "always use this stack, never that one", "commit after every change".
 
 `AGENTS.md` is special because **it is loaded into context even when you do not reference it.** That makes it the right home for constraints that must always hold.
 
@@ -181,10 +189,12 @@ That "give me a to-do list" pattern recurs throughout. The first time you use a 
 
 Practical points:
 
-- Put the database URL, auth URL and similar values in `.env.local`; strip the quotes you get when copying.
-- Authentication runs on Better Auth; before going live, add the production domain to the trusted domains list.
-- **Changing environment variables requires a new deployment**, or production keeps the old values.
-- When unsure (for example, "do I need to allow localhost in development?"), screenshot and ask instead of guessing.
+> **Pitfall: Four details when wiring the backend**
+>
+> - Put the database URL, auth URL and similar values in `.env.local`; strip the quotes you get when copying.
+> - Authentication runs on Better Auth; before going live, add the production domain to the trusted domains list.
+> - **Changing environment variables requires a new deployment**, or production keeps the old values.
+> - When unsure (for example, "do I need to allow localhost in development?"), screenshot and ask instead of guessing.
 
 Verification is concrete: sign in with Google once, register with email once, then check the Neon auth panel — new users appearing there proves the chain works.
 
@@ -201,6 +211,8 @@ Please fix it and make sure everyone receives the update in realtime.
 
 After the fix, the realtime update worked. This is one of the most useful debugging habits in the whole video: a screenshot carries far more signal than a paragraph.
 
+> **Key takeaway**: Realtime features must be verified with two accounts in two side-by-side browser windows — book a slot in one, and the other should disable it without a reload. A single user and a single window cannot reveal "data did not sync"; when it fails, fix it with "screenshot + description + requirement" instead of reading logs yourself.
+
 ## Step 5: Realtime chat and video — Stream agent skills
 
 Building chat and video from scratch is expensive — signalling, media servers, scaling. Stream provides the SDKs. Its **agent skills** solve a different problem: teaching the AI how to use those SDKs correctly.
@@ -216,6 +228,8 @@ stream init
 Initialisation asks for the organisation and app, then which tool to install skills for (Claude Code, Cursor, Codex). The skill pack documents the current SDK inside your project. You can then type `stream` in the editor and ask things like "how do I generate a user token in Node.js".
 
 **Why it matters:** without the skills, the AI guesses at APIs from its training data, which may be outdated. With them, it reads the current official documentation.
+
+> **Key takeaway**: A third-party SDK's agent skills solve the "the AI's API knowledge is stale" problem. Ship the current official documentation as a skill inside the project so the code the AI writes matches the latest docs; the integration prompt can then safely demand "follow the latest official SDK docs" and "use secure server-side token generation".
 
 The integration prompt should state boundaries:
 
@@ -239,6 +253,8 @@ The deploy after committing failed. The cause was plain: **the Stream API key an
 
 This failure is typical. Local working does not imply production working; environment variables are the most common gap.
 
+> **Pitfall**: A newly added service's keys written only into the local `.env` and never added to the hosting platform's environment variables will break the deploy; and any change to production environment variables only takes effect after a redeploy. Before pushing, check that every secret added in this round is configured on the host.
+
 ## Step 6: Observability — Sentry and automated fixes
 
 Users do not email you when something breaks. They close the tab and do not come back. Sentry is the watchtower: it captures the error, records the session, and supplies context.
@@ -261,7 +277,7 @@ Trigger a deliberate error, open the issue, and:
 4. Generate a pull request.
 5. Review and merge.
 
-**One trap:** Seir reads code from GitHub, not from your local disk. Push before asking for a fix, and configure the GitHub integration and repository mapping.
+> **Pitfall**: Automated fixing reads from the remote GitHub repository, not your local working copy. Without the GitHub integration and repository mapping it cannot find the source; if local changes are unpushed, it drafts a PR against stale code. Push first and confirm the mapping before asking for a fix.
 
 ### Automated path: threshold-triggered fixes
 
@@ -297,36 +313,38 @@ Every ImageKit documentation page has a "Copy for LLM" button, which hands the w
 
 ## Methods that carry across the whole build
 
-1. **Plan before building.** The interview prompt turns "AI guesses features" into "you answer questions" — the highest-leverage step in the video.
-2. **Give references, not adjectives.** "Modern and premium" carries almost no information; one screenshot aligns taste instantly.
-3. **One feature at a time, verified and committed.** Implement → check manually → AI review → fix → commit.
-4. **Let the AI tell you what it needs.** Which console button to press, which value to copy — ask for a to-do list.
-5. **Screenshots are the most efficient bug reports.** An error screen, a misplaced button, a failed state — image plus requirement beats prose.
-6. **Local ≠ production.** Environment variables, domain allow-lists, and redeploys are the three usual suspects.
-7. **Add observability early.** Once real users exist, invisible errors cost more than visible ones.
+> **Design principle: Seven methods that carry across the whole build**
+>
+> 1. **Plan before building.** The interview prompt turns "AI guesses features" into "you answer questions" — the highest-leverage step in the video.
+> 2. **Give references, not adjectives.** "Modern and premium" carries almost no information; one screenshot aligns taste instantly.
+> 3. **One feature at a time, verified and committed.** Implement → check manually → AI review → fix → commit.
+> 4. **Let the AI tell you what it needs.** Which console button to press, which value to copy — ask for a to-do list.
+> 5. **Screenshots are the most efficient bug reports.** An error screen, a misplaced button, a failed state — image plus requirement beats prose.
+> 6. **Local ≠ production.** Environment variables, domain allow-lists, and redeploys are the three usual suspects.
+> 7. **Add observability early.** Once real users exist, invisible errors cost more than visible ones.
 
 ## Check your understanding
 
 **1. Why does the author check a feature manually before asking the AI to review the code, rather than the other way round?**
 
-Reference answer: An AI review covers the implementation layer — structure, edge cases, latent bugs — and assumes the code is doing the right thing. If the feature does not behave as intended, reviewing first may optimise toward the wrong target and waste a round. Confirming behaviour manually and then asking for a code review checks two different layers; reversing the order blurs them.
+> **Reference answer**: An AI review covers the implementation layer — structure, edge cases, latent bugs — and assumes the code is doing the right thing. If the feature does not behave as intended, reviewing first may optimise toward the wrong target and waste a round. Confirming behaviour manually and then asking for a code review checks two different layers; reversing the order blurs them.
 
 **2. What problem does the interview-style plan-mode prompt solve, and why is it better than describing the requirements directly?**
 
-Reference answer: When you describe requirements directly, every unstated detail is filled in by the AI's guesses, which is how finished products drift from expectations. The interview prompt turns the AI into a questioner: it confirms decisions one by one — payment method, subscription price, how trainers onboard — making implicit assumptions explicit. A pass can generate 20–30 questions covering exactly what you had not thought about. The author also warns against blindly taking every recommended answer, since some choices change the product's shape and cost.
+> **Reference answer**: When you describe requirements directly, every unstated detail is filled in by the AI's guesses, which is how finished products drift from expectations. The interview prompt turns the AI into a questioner: it confirms decisions one by one — payment method, subscription price, how trainers onboard — making implicit assumptions explicit. A pass can generate 20–30 questions covering exactly what you had not thought about. The author also warns against blindly taking every recommended answer, since some choices change the product's shape and cost.
 
 **3. Why build the UI with fake data first and connect real data only after the design is settled?**
 
-Reference answer: The UI phase aims to validate layout and interaction quickly. Fake data fills every page immediately, independent of backend progress; wiring real data and auth first means any backend problem blocks UI iteration. Once the design is final, replacing the data source does not require rebuilding the interface, so the change stays contained. The backend section follows exactly this order.
+> **Reference answer**: The UI phase aims to validate layout and interaction quickly. Fake data fills every page immediately, independent of backend progress; wiring real data and auth first means any backend problem blocks UI iteration. Once the design is final, replacing the data source does not require rebuilding the interface, so the change stays contained. The backend section follows exactly this order.
 
 **4. Why must the GitHub integration and code mappings be configured before Seir can fix anything?**
 
-Reference answer: Seir reads source code from the GitHub repository, not from your local working copy. Without the integration it has no code; without mappings (project → repo → branch) it does not know where to look. If either is missing, analysis fails or changes the wrong place. Also, push local changes first, otherwise the fix is generated against stale code.
+> **Reference answer**: Seir reads source code from the GitHub repository, not from your local working copy. Without the integration it has no code; without mappings (project → repo → branch) it does not know where to look. If either is missing, analysis fails or changes the wrong place. Also, push local changes first, otherwise the fix is generated against stale code.
 
 **5. What is the most common cause of deployment failure, and which two examples does the walkthrough give?**
 
-Reference answer: Environment drift between local and production, most often environment variables. Example one: the Stream API key and secret existed only locally, so the deploy failed until they were added to the host and redeployed. Example two: after changing environment variables you must trigger a new deployment, or production keeps the old values. A related case is the auth provider requiring the production domain to be added to its trusted list — another difference that only appears on launch.
+> **Reference answer**: Environment drift between local and production, most often environment variables. Example one: the Stream API key and secret existed only locally, so the deploy failed until they were added to the host and redeployed. Example two: after changing environment variables you must trigger a new deployment, or production keeps the old values. A related case is the auth provider requiring the production domain to be added to its trusted list — another difference that only appears on launch.
 
 **6. What do Stream's agent skills actually solve? What happens without them?**
 
-Reference answer: They package the current official SDK documentation as AI-readable skills inside the project, so the agent writes Stream code against the current API instead of outdated training data. Without them, the AI tends to use stale or invented interfaces — code that looks plausible but fails at runtime. With them you can ask "how do I generate a user token in Node.js" and get an answer for the current version, and the integration prompt can legitimately require following the latest official docs.
+> **Reference answer**: They package the current official SDK documentation as AI-readable skills inside the project, so the agent writes Stream code against the current API instead of outdated training data. Without them, the AI tends to use stale or invented interfaces — code that looks plausible but fails at runtime. With them you can ask "how do I generate a user token in Node.js" and get an answer for the current version, and the integration prompt can legitimately require following the latest official docs.

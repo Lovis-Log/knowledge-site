@@ -2,7 +2,7 @@
 slug: 03-inclusion-exclusion
 title: "容斥原理：从错排到 1/e"
 summary: "用随机发还作业的问题引出容斥原理，在 n=2、n=3 的韦恩图上逐步修正过计与欠计，得到一般公式并归纳证明；代回原问题后得到错排概率趋于 1/e，再用期望线性性一行算出「拿到自己作业的人数期望为 1」，最后用它解决优惠券收集问题并引入随机变量独立性、方差与方差可加性。"
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [probability, inclusion-exclusion, binomial-coefficient, expectation, variance]
@@ -29,17 +29,12 @@ sources:
 | 时间 | 内容 |
 | --- | --- |
 | 0:00 | 动机：随机发还作业，求无人拿对的概率 |
-| 1:41 | 把问题拆成事件；容斥的直觉 |
 | 3:40 | 韦恩图：$n=2$ 的修正 |
 | 5:21 | $n=3$：为什么还要加回三重交 |
-| 8:20 | 小情形的具体数值 |
 | 12:34 | 一般容斥公式 |
-| 15:49 | 代回原问题：$P(A_i)=\dfrac{1}{n}$，$P(A_i\cap A_j)=\dfrac{1}{n(n-1)}$ |
-| 18:27 | 二项式系数与项数 |
 | 22:57 | 求和得到 $1-\dfrac{1}{2!}+\dfrac{1}{3!}-\cdots$ 与 $\dfrac{1}{e}$ |
 | 26:26 | 容斥公式的归纳证明 |
 | 38:31 | 期望线性性：拿到自己作业的人数的期望是 $1$ |
-| 41:28 | 转入方差；生日问题 |
 | 43:27 | 优惠券收集问题与 $nH_n$ |
 | 52:13 | 随机变量的独立性 |
 | 1:08:20 | 方差的定义、两种公式与独立性下的可加性 |
@@ -98,7 +93,7 @@ P(A_1\cup A_2)=\frac12+\frac12-\frac12=\frac12,
 P(\text{无人拿对})=1-\frac12=\frac12 .
 $$
 
-注意 $P(A_1\cap A_2)=\dfrac{1}{2}\ne1/4$：两个事件**不独立**。一旦第一个人拿到了自己的作业，剩下的作业也就唯一确定，第二个人必然也拿对。这正是本问题不能简单地用乘法处理的原因。
+注意 $P(A_1\cap A_2)=\dfrac{1}{2}\ne\dfrac{1}{4}$：两个事件**不独立**。一旦第一个人拿到了自己的作业，剩下的作业也就唯一确定，第二个人必然也拿对。这正是本问题不能简单地用乘法处理的原因。
 
 ### $n=3$ 的情形
 
@@ -244,41 +239,41 @@ $$
 
 ## 容斥公式的归纳证明
 
-**定理。** 对任意事件 $A_1,\dots,A_n$，上面的容斥公式成立。
+> **定理**：对任意事件 $A_1,\dots,A_n$，上面的容斥公式成立。
 
-**证明。** 对 $n$ 归纳。$n=2$ 的情形就是韦恩图给出的等式。
-
-设公式对 $n$ 成立，记 $C=A_1\cup\cdots\cup A_n$，要证 $n+1$ 个事件的情形。把公式中的项分成两类：**不含 $A_{n+1}$** 的，与**含 $A_{n+1}$** 的。
-
-不含 $A_{n+1}$ 的那些项，正好是 $n$ 个事件的容斥公式，由归纳假设等于 $P(C)$。
-
-含 $A_{n+1}$ 的项，其符号在 $n+1$ 的公式里与原公式相反。定义辅助事件
-
-$$
-B_i=A_i\cap A_{n+1}\qquad(i=1,\dots,n).
-$$
-
-则含 $A_{n+1}$ 的那组项恰好是 $-1$ 乘以「对 $B_1,\dots,B_n$ 写出的容斥公式」，因为
-
-$$
-B_i\cap B_j=(A_i\cap A_{n+1})\cap(A_j\cap A_{n+1})=A_i\cap A_j\cap A_{n+1}
-$$
-
-（$A_{n+1}$ 交两次与交一次相同）。由归纳假设，这组项等于
-
-$$
--P(B_1\cup\cdots\cup B_n)
-=-P\bigl((A_1\cup\cdots\cup A_n)\cap A_{n+1}\bigr)
-=-P(C\cap A_{n+1}).
-$$
-
-两类相加：
-
-$$
-P(C)+P(A_{n+1})-P(C\cap A_{n+1}).
-$$
-
-这正是 $n=2$ 情形的公式，等于 $P(C\cup A_{n+1})=P(A_1\cup\cdots\cup A_{n+1})$。归纳完成。$\square$
+> **证明**：对 $n$ 归纳。$n=2$ 的情形就是韦恩图给出的等式。
+>
+> 设公式对 $n$ 成立，记 $C=A_1\cup\cdots\cup A_n$，要证 $n+1$ 个事件的情形。把公式中的项分成两类：**不含 $A_{n+1}$** 的，与**含 $A_{n+1}$** 的。
+>
+> 不含 $A_{n+1}$ 的那些项，正好是 $n$ 个事件的容斥公式，由归纳假设等于 $P(C)$。
+>
+> 含 $A_{n+1}$ 的项，其符号在 $n+1$ 的公式里与原公式相反。定义辅助事件
+>
+> $$
+> B_i=A_i\cap A_{n+1}\qquad(i=1,\dots,n).
+> $$
+>
+> 则含 $A_{n+1}$ 的那组项恰好是 $-1$ 乘以「对 $B_1,\dots,B_n$ 写出的容斥公式」，因为
+>
+> $$
+> B_i\cap B_j=(A_i\cap A_{n+1})\cap(A_j\cap A_{n+1})=A_i\cap A_j\cap A_{n+1}
+> $$
+>
+> （$A_{n+1}$ 交两次与交一次相同）。由归纳假设，这组项等于
+>
+> $$
+> -P(B_1\cup\cdots\cup B_n)
+> =-P\bigl((A_1\cup\cdots\cup A_n)\cap A_{n+1}\bigr)
+> =-P(C\cap A_{n+1}).
+> $$
+>
+> 两类相加：
+>
+> $$
+> P(C)+P(A_{n+1})-P(C\cap A_{n+1}).
+> $$
+>
+> 这正是 $n=2$ 情形的公式，等于 $P(C\cup A_{n+1})=P(A_1\cup\cdots\cup A_{n+1})$。归纳完成。$\square$
 
 这个证明值得回味的不是代数，而是**结构**：把 $n+1$ 的表达式拆成「旧公式」与「旧公式的负数」，再把后者解释成新的辅助事件。写证明时，把读者需要跟随的逻辑顺序设计好，比逐步验算更重要。
 
@@ -340,7 +335,7 @@ $$
 =nH_n,
 $$
 
-其中 $H_n=\sum_{k=1}^{n}1/k$ 是第 $n$ 个调和数。取 $n=365$：
+其中 $H_n=\sum_{k=1}^{n}\dfrac{1}{k}$ 是第 $n$ 个调和数。取 $n=365$：
 
 $$
 H_{365}\approx6.47,
@@ -358,7 +353,7 @@ $$
 \mathbb{E}[T]=nH_n\approx n\ln n .
 $$
 
-所以「覆盖 $n$ 种需要 $n\log n$ 次」是一个很好用的经验法则。它的直觉来源是：当还剩 $k$ 种没收集时，每次命中的概率只有 $k/n$，需要 $n/k$ 次；把 $k=1,\dots,n$ 累加就得到 $nH_n$。
+所以「覆盖 $n$ 种需要 $n\log n$ 次」是一个很好用的经验法则。它的直觉来源是：当还剩 $k$ 种没收集时，每次命中的概率只有 $\dfrac{k}{n}$，需要 $\dfrac{n}{k}$ 次；把 $k=1,\dots,n$ 累加就得到 $nH_n$。
 
 ## 随机变量的独立性
 
@@ -384,30 +379,30 @@ $$
 
 ### 引理：独立随机变量的乘积期望
 
-**引理。** 若 $f,g$ 独立，则
+> **引理**：若 $f,g$ 独立，则
+>
+> $$
+> \mathbb{E}[fg]=\mathbb{E}[f]\,\mathbb{E}[g].
+> $$
 
-$$
-\mathbb{E}[fg]=\mathbb{E}[f]\,\mathbb{E}[g].
-$$
-
-**证明。** 按定义展开，并按 $f,g$ 的取值把样本空间分块：
-
-$$
-\mathbb{E}[fg]=\sum_{x}p(x)f(x)g(x)
-=\sum_{\alpha,\beta}\alpha\beta\sum_{x:\,f(x)=\alpha,\,g(x)=\beta}p(x).
-$$
-
-内层和正是 $P(f=\alpha,\ g=\beta)$。由独立性，
-
-$$
-\mathbb{E}[fg]
-=\sum_{\alpha,\beta}\alpha\beta\,P(f=\alpha)P(g=\beta)
-=\left(\sum_{\alpha}\alpha P(f=\alpha)\right)
- \left(\sum_{\beta}\beta P(g=\beta)\right)
-=\mathbb{E}[f]\,\mathbb{E}[g].
-$$
-
-最后一步是把双重和拆成两个独立求和，并认出它们分别是期望的另一种写法（按取值分组求和）。$\square$
+> **证明**：按定义展开，并按 $f,g$ 的取值把样本空间分块：
+>
+> $$
+> \mathbb{E}[fg]=\sum_{x}p(x)f(x)g(x)
+> =\sum_{\alpha,\beta}\alpha\beta\sum_{x:\,f(x)=\alpha,\,g(x)=\beta}p(x).
+> $$
+>
+> 内层和正是 $P(f=\alpha,\ g=\beta)$。由独立性，
+>
+> $$
+> \mathbb{E}[fg]
+> =\sum_{\alpha,\beta}\alpha\beta\,P(f=\alpha)P(g=\beta)
+> =\left(\sum_{\alpha}\alpha P(f=\alpha)\right)
+>  \left(\sum_{\beta}\beta P(g=\beta)\right)
+> =\mathbb{E}[f]\,\mathbb{E}[g].
+> $$
+>
+> 最后一步是把双重和拆成两个独立求和，并认出它们分别是期望的另一种写法（按取值分组求和）。$\square$
 
 ### 独立性不可省
 
@@ -461,34 +456,34 @@ $$
 
 ### 独立随机变量的方差可加
 
-**定理。** 若 $f,g$ 独立，则
+> **定理**：若 $f,g$ 独立，则
+>
+> $$
+> \operatorname{Var}(f+g)=\operatorname{Var}(f)+\operatorname{Var}(g).
+> $$
 
-$$
-\operatorname{Var}(f+g)=\operatorname{Var}(f)+\operatorname{Var}(g).
-$$
-
-**证明。** 记 $\mu_f=\mathbb{E}[f]$、$\mu_g=\mathbb{E}[g]$。由定义并利用期望的线性性，
-
-$$
-\begin{aligned}
-\operatorname{Var}(f+g)
-&=\mathbb{E}\left[\bigl((f-\mu_f)+(g-\mu_g)\bigr)^2\right]\\
-&=\mathbb{E}\left[(f-\mu_f)^2\right]
-+2\,\mathbb{E}\left[(f-\mu_f)(g-\mu_g)\right]
-+\mathbb{E}\left[(g-\mu_g)^2\right]\\
-&=\operatorname{Var}(f)+\operatorname{Var}(g)
-+2\,\mathbb{E}\left[(f-\mu_f)(g-\mu_g)\right].
-\end{aligned}
-$$
-
-剩下的是交叉项。由独立性，$f-\mu_f$ 与 $g-\mu_g$ 也独立，于是乘积的期望等于期望的乘积：
-
-$$
-\mathbb{E}\left[(f-\mu_f)(g-\mu_g)\right]
-=\mathbb{E}[f-\mu_f]\,\mathbb{E}[g-\mu_g]=0\cdot0=0 .
-$$
-
-交叉项消失，结论成立。$\square$
+> **证明**：记 $\mu_f=\mathbb{E}[f]$、$\mu_g=\mathbb{E}[g]$。由定义并利用期望的线性性，
+>
+> $$
+> \begin{aligned}
+> \operatorname{Var}(f+g)
+> &=\mathbb{E}\left[\bigl((f-\mu_f)+(g-\mu_g)\bigr)^2\right]\\
+> &=\mathbb{E}\left[(f-\mu_f)^2\right]
+> +2\,\mathbb{E}\left[(f-\mu_f)(g-\mu_g)\right]
+> +\mathbb{E}\left[(g-\mu_g)^2\right]\\
+> &=\operatorname{Var}(f)+\operatorname{Var}(g)
+> +2\,\mathbb{E}\left[(f-\mu_f)(g-\mu_g)\right].
+> \end{aligned}
+> $$
+>
+> 剩下的是交叉项。由独立性，$f-\mu_f$ 与 $g-\mu_g$ 也独立，于是乘积的期望等于期望的乘积：
+>
+> $$
+> \mathbb{E}\left[(f-\mu_f)(g-\mu_g)\right]
+> =\mathbb{E}[f-\mu_f]\,\mathbb{E}[g-\mu_g]=0\cdot0=0 .
+> $$
+>
+> 交叉项消失，结论成立。$\square$
 
 这次线性性不够用了：如果 $f,g$ 不独立，交叉项一般不为零，方差就不一定可加。这正是课程反复强调的对比——**期望的线性性无条件成立，方差的可加性需要独立性**。
 
@@ -506,14 +501,18 @@ $$
 \operatorname{Var}(\hat p)=\frac{1}{n^2}\cdot n\,p(1-p)=\frac{p(1-p)}{n}.
 $$
 
-方差按 $\dfrac{1}{n}$ 衰减，标准差按 $1/\sqrt n$ 衰减——这就是「样本量翻四倍，误差减半」的来源。下一阶段的课程会用尾界把这个结论变成严格的置信区间。
+方差按 $\dfrac{1}{n}$ 衰减，标准差按 $\dfrac{1}{\sqrt n}$ 衰减——这就是「样本量翻四倍，误差减半」的来源。下一阶段的课程会用尾界把这个结论变成严格的置信区间。
+
+> **关键结论**：容斥用交替加减修正重复计数：恰属于 $r$ 个事件的结果净计 $\sum_{k=1}^r(-1)^{k+1}\binom rk=1$ 次；期望线性性则常把指示函数问题化成一行。
+
+> **易错点**：容斥要求所有交的概率或计数都算清，不能漏掉高阶交；方差可加与乘积期望的分解依赖独立性，不能仅靠线性性推广。
 
 ## 本节结论
 
 - 容斥公式：并的概率等于「单事件和 − 两两交和 + 三重交和 − …」，符号交替。
 - 符号交替的原因：恰好属于 $r$ 个事件的结果被计数 $\sum_{k=1}^r(-1)^{k+1}\binom rk=1$ 次。
-- 错排问题：$P(\text{无人拿对})=\sum_{r=0}^{n}(-1)^r/r!\dfrac{\to1}{e}$。
-- 二项式系数 $\binom nr=\frac{n(n-1)\cdots(n-r+1)}{r!}$ 用来数 $r$ 重交的项数。
+- 错排问题：$P(\text{无人拿对})=\sum_{r=0}^{n}\dfrac{(-1)^r}{r!}\dfrac{\to1}{e}$。
+- 二项式系数 $\binom nr=\dfrac{n(n-1)\cdots(n-r+1)}{r!}$ 用来数 $r$ 重交的项数。
 - 期望线性性无需独立性：拿到自己作业的人数期望恒为 $1$。
 - 优惠券收集：把总时间拆成阶段，$\mathbb{E}[T]=nH_n\approx n\ln n$；$n=365$ 时约为 $2361$。
 - 独立随机变量满足 $\mathbb{E}[fg]=\mathbb{E}[f]\mathbb{E}[g]$；不独立时可能失败（如 $\mathbf{1}_A$ 与 $\mathbf{1}_{A^c}$）。
@@ -524,61 +523,61 @@ $$
 
 **1. $n=2$ 时，为什么 $P(A_1\cap A_2)=\dfrac{1}{2}$ 而不是 $\dfrac{1}{4}$？**
 
-参考答案：样本空间是两名学生的全部排列，只有 $2$ 个：两人各自拿到自己的作业，或两人互换。事件 $A_1\cap A_2$「两人都拿到自己的作业」只包含第一个排列，所以概率是 $\dfrac{1}{2}$。若误用独立性写成 $P(A_1)P(A_2)=\dfrac{1}{2}\cdot1/2=\dfrac{1}{4}$，就错了：一旦第一个人拿到自己的作业，剩下的作业只剩一份，第二个人必然也拿到自己的，两者高度相关。一般地，$P(A_i\cap A_j)=\dfrac{1}{n(n-1)}$，而不是 $\dfrac{1}{n^2}$。
+> **参考答案**：样本空间是两名学生的全部排列，只有 $2$ 个：两人各自拿到自己的作业，或两人互换。事件 $A_1\cap A_2$「两人都拿到自己的作业」只包含第一个排列，所以概率是 $\dfrac{1}{2}$。若误用独立性写成 $P(A_1)P(A_2)=\dfrac{1}{2}\cdot\dfrac{1}{2}=\dfrac{1}{4}$，就错了：一旦第一个人拿到自己的作业，剩下的作业只剩一份，第二个人必然也拿到自己的，两者高度相关。一般地，$P(A_i\cap A_j)=\dfrac{1}{n(n-1)}$，而不是 $\dfrac{1}{n^2}$。
 
 **2. 写出容斥公式，并解释为什么符号必须交替。**
 
-参考答案：
-$$
-P\!\left(\bigcup_{i=1}^n A_i\right)=\sum_i P(A_i)-\sum_{i<j}P(A_i\cap A_j)+\sum_{i<j<k}P(A_i\cap A_j\cap A_k)-\cdots+(-1)^{n+1}P(A_1\cap\cdots\cap A_n).
-$$
-设某结果恰好属于 $r$ 个事件。它在「单事件和」里被计 $\binom r1$ 次，在「两两交和」里被计 $\binom r2$ 次，依此类推，总次数为
-$$
-\binom r1-\binom r2+\binom r3-\cdots+(-1)^{r-1}\binom rr=1-(1-1)^r=1.
-$$
-所以每个结果恰好被计一次。若符号不交替，这个和就不可能恒为 $1$：多计或少计都取决于 $r$，无法统一修正。
+> **参考答案**：
+> $$
+> P\!\left(\bigcup_{i=1}^n A_i\right)=\sum_i P(A_i)-\sum_{i<j}P(A_i\cap A_j)+\sum_{i<j<k}P(A_i\cap A_j\cap A_k)-\cdots+(-1)^{n+1}P(A_1\cap\cdots\cap A_n).
+> $$
+> 设某结果恰好属于 $r$ 个事件。它在「单事件和」里被计 $\binom r1$ 次，在「两两交和」里被计 $\binom r2$ 次，依此类推，总次数为
+> $$
+> \binom r1-\binom r2+\binom r3-\cdots+(-1)^{r-1}\binom rr=1-(1-1)^r=1.
+> $$
+> 所以每个结果恰好被计一次。若符号不交替，这个和就不可能恒为 $1$：多计或少计都取决于 $r$，无法统一修正。
 
 **3. 用容斥计算 $n=4$ 时「无人拿对」的概率。**
 
-参考答案：
-$$
-P(\text{至少一人拿对})=\binom41\frac14-\binom42\frac{1}{4\cdot3}+\binom43\frac{1}{4\cdot3\cdot2}-\frac{1}{4!}
-=1-\frac{6}{12}+\frac{4}{24}-\frac{1}{24}
-=1-\frac12+\frac16-\frac1{24}.
-$$
-于是
-$$
-P(\text{无人拿对})=\frac12-\frac16+\frac1{24}=\frac{12-4+1}{24}=\frac{9}{24}=\frac38=0.375 .
-$$
-与错排数 $D_4=9$、总排列数 $4!=24$ 一致。
+> **参考答案**：
+> $$
+> P(\text{至少一人拿对})=\binom41\frac14-\binom42\frac{1}{4\cdot3}+\binom43\frac{1}{4\cdot3\cdot2}-\frac{1}{4!}
+> =1-\frac{6}{12}+\frac{4}{24}-\frac{1}{24}
+> =1-\frac12+\frac16-\frac1{24}.
+> $$
+> 于是
+> $$
+> P(\text{无人拿对})=\frac12-\frac16+\frac1{24}=\frac{12-4+1}{24}=\frac{9}{24}=\frac38=0.375 .
+> $$
+> 与错排数 $D_4=9$、总排列数 $4!=24$ 一致。
 
 **4. 为什么「拿到自己作业的人数期望为 $1$」不需要利用 $A_i$ 之间的独立性？优惠券收集问题在哪里用了同一招？**
 
-参考答案：期望的线性性对任意随机变量成立：
-$$
-\mathbb{E}\Bigl[\sum_i \mathbf{1}_{A_i}\Bigr]=\sum_i \mathbb{E}[\mathbf{1}_{A_i}]=\sum_i P(A_i),
-$$
-推导只用到「和的期望等于期望的和」，与 $A_i$ 是否独立无关。$P(A_i)=\dfrac{1}{n}$ 对每个 $i$ 都成立，求和得 $n\cdot(\dfrac{1}{n})=1$。优惠券收集问题同样把总时间拆成阶段 $T=\sum_{i=0}^{n-1}T_i$，每个 $T_i$ 是成功概率 $\dfrac{n-i}{n}$ 的几何分布，期望 $\dfrac{n}{n-i}$；相加得 $nH_n$。拆分的合法性只依赖线性性，不依赖各阶段之间的相关性。
+> **参考答案**：期望的线性性对任意随机变量成立：
+> $$
+> \mathbb{E}\Bigl[\sum_i \mathbf{1}_{A_i}\Bigr]=\sum_i \mathbb{E}[\mathbf{1}_{A_i}]=\sum_i P(A_i),
+> $$
+> 推导只用到「和的期望等于期望的和」，与 $A_i$ 是否独立无关。$P(A_i)=\dfrac{1}{n}$ 对每个 $i$ 都成立，求和得 $n\cdot(\dfrac{1}{n})=1$。优惠券收集问题同样把总时间拆成阶段 $T=\sum_{i=0}^{n-1}T_i$，每个 $T_i$ 是成功概率 $\dfrac{n-i}{n}$ 的几何分布，期望 $\dfrac{n}{n-i}$；相加得 $nH_n$。拆分的合法性只依赖线性性，不依赖各阶段之间的相关性。
 
 **5. 举一个反例说明 $\mathbb{E}[fg]=\mathbb{E}[f]\mathbb{E}[g]$ 在没有独立性时不成立。**
 
-参考答案：取 $f=\mathbf{1}_A$、$g=\mathbf{1}_{A^{c}}$，其中 $0<P(A)<1$。因为一个结果不可能同时在 $A$ 与 $A^c$ 中，所以 $fg\equiv0$，故 $\mathbb{E}[fg]=0$。但
-$$
-\mathbb{E}[f]\mathbb{E}[g]=P(A)\,(1-P(A))>0 .
-$$
-两者不等。这两个随机变量显然不独立（知道 $f$ 的值就完全确定了 $g$），说明引理中的独立性条件不可省。
+> **参考答案**：取 $f=\mathbf{1}_A$、$g=\mathbf{1}_{A^{c}}$，其中 $0<P(A)<1$。因为一个结果不可能同时在 $A$ 与 $A^c$ 中，所以 $fg\equiv0$，故 $\mathbb{E}[fg]=0$。但
+> $$
+> \mathbb{E}[f]\mathbb{E}[g]=P(A)\,(1-P(A))>0 .
+> $$
+> 两者不等。这两个随机变量显然不独立（知道 $f$ 的值就完全确定了 $g$），说明引理中的独立性条件不可省。
 
 **6. 方差可加为什么需要独立性？请指出证明中哪一步失效。**
 
-参考答案：展开
-$$
-\operatorname{Var}(f+g)=\operatorname{Var}(f)+\operatorname{Var}(g)+2\,\mathbb{E}[(f-\mu_f)(g-\mu_g)].
-$$
-证明独立时交叉项为零，依据是「独立随机变量的乘积期望等于期望的乘积」：
-$$
-\mathbb{E}[(f-\mu_f)(g-\mu_g)]=\mathbb{E}[f-\mu_f]\,\mathbb{E}[g-\mu_g]=0.
-$$
-若 $f,g$ 不独立，这一步不能做，交叉项一般不为零，方差也就不可加。反例：取 $g=f$，则 $\operatorname{Var}(f+g)=\operatorname{Var}(2f)=4\operatorname{Var}(f)$，而 $\operatorname{Var}(f)+\operatorname{Var}(g)=2\operatorname{Var}(f)$，两者相差一倍，交叉项为 $2\operatorname{Var}(f)$。
+> **参考答案**：展开
+> $$
+> \operatorname{Var}(f+g)=\operatorname{Var}(f)+\operatorname{Var}(g)+2\,\mathbb{E}[(f-\mu_f)(g-\mu_g)].
+> $$
+> 证明独立时交叉项为零，依据是「独立随机变量的乘积期望等于期望的乘积」：
+> $$
+> \mathbb{E}[(f-\mu_f)(g-\mu_g)]=\mathbb{E}[f-\mu_f]\,\mathbb{E}[g-\mu_g]=0.
+> $$
+> 若 $f,g$ 不独立，这一步不能做，交叉项一般不为零，方差也就不可加。反例：取 $g=f$，则 $\operatorname{Var}(f+g)=\operatorname{Var}(2f)=4\operatorname{Var}(f)$，而 $\operatorname{Var}(f)+\operatorname{Var}(g)=2\operatorname{Var}(f)$，两者相差一倍，交叉项为 $2\operatorname{Var}(f)$。
 
 ## 与前后课的关系
 

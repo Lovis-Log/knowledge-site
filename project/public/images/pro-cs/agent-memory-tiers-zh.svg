@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="460" viewBox="0 0 720 460" role="img" aria-label="记忆的三个层级：上下文窗口、外部产物、模型权重；三类被保留的经验：片段、事实、技能">
+  <rect width="720" height="460" fill="#fbf9f5"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7d5a1e"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#1b2b45" text-anchor="middle">
+    <text x="360" y="40" font-size="28" font-weight="700">记忆的三个层级与三类经验</text>
+
+    <g fill="#fffdf8" stroke="#1b2b45" stroke-width="2.4">
+      <rect x="20" y="74" width="190" height="170" rx="10"/>
+      <rect x="265" y="74" width="190" height="170" rx="10"/>
+      <rect x="510" y="74" width="190" height="170" rx="10"/>
+      <rect x="20" y="332" width="190" height="112" rx="10" fill="#f3ecdc" stroke="#7d5a1e"/>
+      <rect x="265" y="332" width="190" height="112" rx="10" fill="#f3ecdc" stroke="#7d5a1e"/>
+      <rect x="510" y="332" width="190" height="112" rx="10" fill="#f3ecdc" stroke="#7d5a1e"/>
+    </g>
+
+    <g fill="none" stroke="#7d5a1e" stroke-width="2.6" marker-end="url(#arrow)">
+      <path d="M212 159 H263"/>
+      <path d="M457 159 H508"/>
+    </g>
+
+    <text x="115" y="116" font-size="26" font-weight="700">上下文窗口</text>
+    <text x="115" y="152" font-size="22">工作记忆</text>
+    <text x="115" y="186" font-size="21">最短最直接</text>
+    <text x="115" y="220" font-size="21">逐 token 计费</text>
+
+    <text x="360" y="116" font-size="26" font-weight="700">外部产物</text>
+    <text x="360" y="152" font-size="21">文件 / 技能</text>
+    <text x="360" y="186" font-size="21">可跨模型复用</text>
+    <text x="360" y="220" font-size="21">可被人检查</text>
+
+    <text x="605" y="116" font-size="26" font-weight="700">模型权重</text>
+    <text x="605" y="152" font-size="22">最持久</text>
+    <text x="605" y="186" font-size="21">训练成本最高</text>
+    <text x="605" y="220" font-size="21">不可局部修改</text>
+
+    <text x="360" y="274" font-size="22" fill="#7d5a1e">越往右越持久，越往左越灵活</text>
+    <text x="360" y="314" font-size="25" font-weight="700">三类被保留的经验</text>
+
+    <text x="115" y="366" font-size="24" font-weight="700">片段 Episode</text>
+    <text x="115" y="398" font-size="21">完整轨迹</text>
+    <text x="115" y="428" font-size="21">最保真也最贵</text>
+
+    <text x="360" y="366" font-size="24" font-weight="700">事实 Facts</text>
+    <text x="360" y="398" font-size="21">最轻量</text>
+    <text x="360" y="428" font-size="21">需更新与删除</text>
+
+    <text x="605" y="366" font-size="24" font-weight="700">技能 Skill</text>
+    <text x="605" y="398" font-size="21">最可复用</text>
+    <text x="605" y="428" font-size="21">从真实交互归纳</text>
+  </g>
+</svg>

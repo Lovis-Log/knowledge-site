@@ -2,7 +2,7 @@
 slug: "24-cheap-talk"
 title: "Cheap talk: how much of it can you believe"
 summary: "Replace costly signals with free messages. In Crawford-Sobel the advisor wants the decision pushed up by a fixed bias β, so full honesty is impossible, yet cutting the state space into cells and saying one word per cell is still an equilibrium; the maximum number of cells is pinned down by β."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -28,28 +28,21 @@ Ball's analogy is a policy advisor. A president or a Fed chair has no time to st
 
 This captures a real feature of policy disputes: **the two sides agree on direction and disagree on magnitude**. The economy worsens, everyone agrees rates should fall; the argument is over how far. Ball says this is why the model speaks to the feeling that "we talked for hours, nothing was said, and yet it was not entirely nothing".
 
-The conclusions come in three layers. First, full transparency is impossible: if the advisor reported honestly, the decision maker would follow, and the advisor would rather report $t+\beta$. Second, coarse communication is possible: cut the state into two cells, one word each, and it is an equilibrium as long as $\beta$ is not too large. Third, precision has a ceiling: $k$ cells require $\beta$ below $\frac{1}{2k(k-1)}$. Smaller bias buys finer partitions; at $\beta=0$ full transparency returns.
+The conclusions come in three layers. First, full transparency is impossible: if the advisor reported honestly, the decision maker would follow, and the advisor would rather report $t+\beta$. Second, coarse communication is possible: cut the state into two cells, one word each, and it is an equilibrium as long as $\beta$ is not too large. Third, precision has a ceiling: $k$ cells require $\beta$ below $\dfrac{1}{2k(k-1)}$. Smaller bias buys finer partitions; at $\beta=0$ full transparency returns.
 
 ## Timeline
 
 | Time | Topic |
 | --- | --- |
 | 0:00 | From costly signals to free messages |
-| 2:26 | Aligned interests need no model; opposed interests carry no information |
 | 3:01 | Crawford and Sobel 1982: advisor and decision maker |
 | 8:44 | The bias $\beta$: the advisor wants $y=t+\beta$ |
-| 10:42 | Strategies: $m:[0,1]\to M$ and $y:M\to\mathbb{R}$ |
 | 16:05 | Babbling: one message always, decision always $\dfrac{1}{2}$ |
-| 21:27 | Full honesty is not an equilibrium: the advisor would report $t+\beta$ |
 | 25:12 | Two-cell talk: a threshold $t_1$, message Low or High |
-| 27:24 | Decisions are the cell midpoints, $\dfrac{t_1}{2}$ and $\dfrac{t_1+1}{2}$ |
 | 31:07 | Indifference at the threshold, or the cutoff drifts |
-| 35:39 | Solving gives $t_1=\tfrac12-2\beta$ |
-| 39:55 | Requires $\beta<\tfrac14$, otherwise only babbling survives |
+| 35:39 | Solving gives $t_1=\dfrac12-2\beta$ |
 | 47:29 | Generalizing to a $k$-cell partition equilibrium |
-| 51:08 | Cell $j$'s decision is the midpoint of $t_{j-1}$ and $t_j$ |
-| 57:32 | Consecutive cells differ in length by $4\beta$ |
-| 1:00:26 | A $k$-cell equilibrium exists iff $\beta<\frac{1}{2k(k-1)}$ |
+| 1:00:26 | A $k$-cell equilibrium exists iff $\beta<\dfrac{1}{2k(k-1)}$ |
 | 1:06:33 | The finest equilibrium is best for both players |
 
 ## The model
@@ -82,7 +75,7 @@ $$
 \text{receiver: }y:M\to\mathbb{R}.
 $$
 
-Note that $M$ can be any set. An equilibrium only ever uses $k$ distinct messages; the richness of the language generates no information by itself. What matters is which message maps to which stretch of the state space.
+> **Key takeaway**: Note that $M$ can be any set. An equilibrium only ever uses $k$ distinct messages; the richness of the language generates no information by itself. What matters is which message maps to which stretch of the state space.
 
 The solution concept is perfect Bayesian equilibrium. The receiver's side is easy: with quadratic loss, the optimal decision given a belief is the **expected state**,
 
@@ -104,9 +97,9 @@ $$
 m(t)=m^\ast\quad\text{for all }t .
 $$
 
-Seeing $m^\ast$, the receiver learns nothing, keeps the prior, and its mean is $\tfrac12$, so $y(m^\ast)=\tfrac12$.
+Seeing $m^\ast$, the receiver learns nothing, keeps the prior, and its mean is $\dfrac12$, so $y(m^\ast)=\dfrac12$.
 
-What about other messages? If the receiver answered one with, say, $\tfrac13$, the advisor would deviate in some states. To kill every deviation, the cheapest construction is to answer **every** message with $\tfrac12$. Then it does not matter what the advisor says, so she may as well say $m^\ast$.
+What about other messages? If the receiver answered one with, say, $\dfrac13$, the advisor would deviate in some states. To kill every deviation, the cheapest construction is to answer **every** message with $\dfrac12$. Then it does not matter what the advisor says, so she may as well say $m^\ast$.
 
 The structure is transparent: the receiver says "I will not listen", the advisor says "then I will say anything". Ball calls this **babbling**: words are noise. It is always an equilibrium, and obviously not the only one.
 
@@ -146,9 +139,9 @@ $$
 y(H)=\frac{1+t_1}{2}.
 $$
 
-Off-path messages use the trick above: treat them all as $L$, i.e. answer $\frac{t_1}{2}$. Then the advisor has no reason to send a third message — it would be treated as $L$ anyway, so she may as well send $L$.
+Off-path messages use the trick above: treat them all as $L$, i.e. answer $\dfrac{t_1}{2}$. Then the advisor has no reason to send a third message — it would be treated as $L$ anyway, so she may as well send $L$.
 
-This trick deserves emphasis because it **only works for free messages**. Ball contrasts it with the signaling model: could an employer announce "if you skip school I will treat you as if you had gone and pay the same wage"? No. Schooling is costly, so the student strictly prefers to skip it and collect the same wage. In cheap talk, when two messages induce the same decision the sender is **exactly indifferent**, because the message itself costs nothing. That is the whole meaning of "cheap".
+> **Pitfall**: This trick deserves emphasis because it **only works for free messages**. Ball contrasts it with the signaling model: could an employer announce "if you skip school I will treat you as if you had gone and pay the same wage"? No. Schooling is costly, so the student strictly prefers to skip it and collect the same wage. In cheap talk, when two messages induce the same decision the sender is **exactly indifferent**, because the message itself costs nothing. That is the whole meaning of "cheap".
 
 ### Indifference at the threshold
 
@@ -160,34 +153,34 @@ $$
 u_S(y)=-\big(y-(t_1+\beta)\big)^{2},
 $$
 
-a parabola peaking at $t_1+\beta$ and symmetric about it. For the two decisions $y(L)$ and $y(H)$ to yield the same payoff, they must be **equidistant from the peak**:
+> **Derivation** a parabola peaking at $t_1+\beta$ and symmetric about it. For the two decisions $y(L)$ and $y(H)$ to yield the same payoff, they must be **equidistant from the peak**:
+>
+> $$
+> t_1+\beta=\frac{y(L)+y(H)}{2}.
+> $$
+>
+> Substituting $y(L)=\dfrac{t_1}{2}$ and $y(H)=\dfrac{1+t_1}{2}$:
+>
+> $$
+> t_1+\beta=\frac{1}{2}\left(\frac{t_1}{2}+\frac{1+t_1}{2}\right)
+> =\frac{1+2t_1}{4}.
+> $$
+>
+> Multiply by 4: $4t_1+4\beta=1+2t_1$, hence
+>
+> $$
+> t_1=\frac12-2\beta .
+> $$
 
-$$
-t_1+\beta=\frac{y(L)+y(H)}{2}.
-$$
-
-Substituting $y(L)=\frac{t_1}{2}$ and $y(H)=\frac{1+t_1}{2}$:
-
-$$
-t_1+\beta=\frac{1}{2}\left(\frac{t_1}{2}+\frac{1+t_1}{2}\right)
-=\frac{1+2t_1}{4}.
-$$
-
-Multiply by 4: $4t_1+4\beta=1+2t_1$, hence
-
-$$
-t_1=\frac12-2\beta .
-$$
-
-Supplementary: the figure takes $\beta=0.1$, giving $t_1=0.3$, $y(L)=0.15$, $y(H)=0.65$ and $t_1+\beta=0.4$. One can check that $0.4$ is exactly the average of $0.15$ and $0.65$.
+Supplementary: take $\beta=0.1$, giving $t_1=0.3$, $y(L)=0.15$, $y(H)=0.65$ and $t_1+\beta=0.4$. One can check that $0.4$ is exactly the average of $0.15$ and $0.65$.
 
 The check at $t=t_1$ alone covers every state: the payoff difference between the two messages is $\big(y(H)-y(L)\big)\cdot 2(t_1-t)$, linear and decreasing in $t$ and zero exactly at $t_1$, so every $t<t_1$ prefers low and every $t>t_1$ prefers high.
 
 ### Why the threshold leans left
 
-In $t_1=\tfrac12-2\beta$, one thing stands out: for any $\beta>0$ the threshold sits **below** $\frac12$, so the right cell is longer.
+In $t_1=\dfrac12-2\beta$, one thing stands out: for any $\beta>0$ the threshold sits **below** $\dfrac12$, so the right cell is longer.
 
-Here is the intuition. Suppose the threshold were exactly $\frac12$. The cells would be equal, the two midpoints would be symmetric about $\frac12$, and the advisor standing at $\frac12$ would compare two decisions equidistant from her ideal point $t_1+\beta$. But her ideal point is to the right, so she prefers the higher decision — every state would want to say "high", and the cutoff collapses.
+Here is the intuition. Suppose the threshold were exactly $\dfrac12$. The cells would be equal, the two midpoints would be symmetric about $\dfrac12$, and the advisor standing at $\dfrac12$ would compare two decisions equidistant from her ideal point $t_1+\beta$. But her ideal point is to the right, so she prefers the higher decision — every state would want to say "high", and the cutoff collapses.
 
 To block that, the right cell must be **longer**. The longer the cell, the further its midpoint from its left endpoint, so saying "high" produces a much higher decision — high enough that even the biased advisor finds it too high and prefers to say "low". The threshold slides left until the two midpoints straddle $t_1+\beta$ symmetrically.
 
@@ -199,13 +192,13 @@ A student asks: the receiver knows the advisor is biased and knows that "high" m
 
 ### The existence condition
 
-$t_1$ must lie in $[0,1]$. Since $t_1\le\frac12<1$ automatically, the only constraint is
+$t_1$ must lie in $[0,1]$. Since $t_1\le\dfrac12<1$ automatically, the only constraint is
 
 $$
 t_1>0 \quad\Longleftrightarrow\quad \beta<\frac14 .
 $$
 
-At $\beta\ge\frac14$ even two-cell talk disappears and **babbling is the only equilibrium**. Once the bias is that large, no credible transmission is possible. Ball maps this onto "I am a good employee": when the advisor's position is too far away, the decision maker can only stop listening.
+At $\beta\ge\dfrac14$ even two-cell talk disappears and **babbling is the only equilibrium**. Once the bias is that large, no credible transmission is possible. Ball maps this onto "I am a good employee": when the advisor's position is too far away, the decision maker can only stop listening.
 
 Supplementary: the value of coarse talk can be computed. The receiver's expected loss is the average within-cell variance of the state. A uniform on an interval of width $w$ has variance $\dfrac{w^2}{12}$. With $\beta=0.1$ the cells are $0.3$ and $0.7$ wide:
 
@@ -216,7 +209,7 @@ $$
 
 Under babbling there is no information and the loss is the variance of $U[0,1]$, namely $\dfrac{1}{12}\approx0.083$. So two-cell talk removes more than sixty percent of the loss — the quantitative version of "you cannot believe all of it, but it is not nothing".
 
-By symmetry, a negative bias (the advisor always wants a lower decision) gives $t_1=\frac12+2\lvert\beta\rvert$ with the left cell longer; the analysis is otherwise identical.
+By symmetry, a negative bias (the advisor always wants a lower decision) gives $t_1=\dfrac12+2\lvert\beta\rvert$ with the left cell longer; the analysis is otherwise identical.
 
 ## Partition equilibria
 
@@ -258,22 +251,22 @@ $$
 t_{j+1}-t_j=(t_j-t_{j-1})+4\beta .
 $$
 
-Check against the two-cell case: the first cell has length $t_1=\frac12-2\beta$ and the second $1-t_1=\frac12+2\beta$, a difference of exactly $4\beta$. ✓
+Check against the two-cell case: the first cell has length $t_1=\dfrac12-2\beta$ and the second $1-t_1=\dfrac12+2\beta$, a difference of exactly $4\beta$. ✓
 
-So every partition equilibrium has the same shape: **cells grow longer from left to right, each by $4\beta$**. The first has length $\delta$, the second $\delta+4\beta$, the third $\delta+8\beta$, and the last must land exactly on 1.
+> **Key takeaway**: So every partition equilibrium has the same shape: **cells grow longer from left to right, each by $4\beta$**. The first has length $\delta$, the second $\delta+4\beta$, the third $\delta+8\beta$, and the last must land exactly on 1.
 
 ### The existence theorem
 
-This yields: a $k$-cell partition equilibrium exists if and only if
-
-$$
-\beta<\frac{1}{2k(k-1)} .
-$$
+> **Theorem (Existence of partition equilibria)** > **Theorem (Existence of partition equilibria)** A $k$-cell partition equilibrium exists if and only if
+>
+> $$
+> \beta<\frac{1}{2k(k-1)} .
+> $$
 
 Check the two known cases:
 
-- $k=2$: $\frac{1}{2\cdot2\cdot1}=\frac14$, matching $\beta<\frac14$.
-- $k=3$: $\frac{1}{2\cdot3\cdot2}=\frac1{12}$.
+- $k=2$: $\dfrac{1}{2\cdot2\cdot1}=\dfrac14$, matching $\beta<\dfrac14$.
+- $k=3$: $\dfrac{1}{2\cdot3\cdot2}=\dfrac1{12}$.
 
 The direction is clear: $k$ sits in the denominator, squared, so **finer communication demands a much smaller bias**. As $\beta\to0$, $k$ can grow without bound and communication approaches full transparency.
 
@@ -296,32 +289,32 @@ That yields a testable prediction: in an environment with a given bias, expect t
 1. Signals work through costly actions; cheap talk works through free messages. Because messages cost nothing, the construction "treat any off-path message as some on-path message" is always available — and it fails in signaling.
 2. Perfectly aligned interests need no analysis and perfectly opposed interests transmit nothing. The substantive case is the middle: **same direction, different level**.
 3. Full transparency cannot be an equilibrium: if the receiver believed the message, the sender would report $t+\beta$. This is the formal version of dressing a preference as a fact.
-4. Two-cell talk works: the threshold is $t_1=\frac12-2\beta$, the decisions are the cell midpoints, and the sender is indifferent at the cutoff. It requires $\beta<\frac14$.
+4. Two-cell talk works: the threshold is $t_1=\dfrac12-2\beta$, the decisions are the cell midpoints, and the sender is indifferent at the cutoff. It requires $\beta<\dfrac14$.
 5. The threshold must lean toward 0, making the right cell longer: only a long right cell pushes the high decision far enough to offset the upward bias.
-6. A $k$-cell equilibrium exists iff $\beta<\frac{1}{2k(k-1)}$; more cells means finer information, and the finest equilibrium is best for both players.
+6. A $k$-cell equilibrium exists iff $\beta<\dfrac{1}{2k(k-1)}$; more cells means finer information, and the finest equilibrium is best for both players.
 
 ## Check your understanding
 
 **1. Why does "treat an off-path message as an on-path message" work in cheap talk but not in signaling?**
 
-Because the cost of deviating differs. In cheap talk, when two messages induce the same decision the sender's payoff is identical, so she is indifferent and may as well send the on-path one; no profitable deviation exists. In signaling the action itself is costly: if the employer promised "skip school and I will pay as if you had gone", the student would skip school — strictly better, not indifferent. The difference is not in beliefs but in whether the action enters the payoff function.
+> **Reference answer**: Because the cost of deviating differs. In cheap talk, when two messages induce the same decision the sender's payoff is identical, so she is indifferent and may as well send the on-path one; no profitable deviation exists. In signaling the action itself is costly: if the employer promised "skip school and I will pay as if you had gone", the student would skip school — strictly better, not indifferent. The difference is not in beliefs but in whether the action enters the payoff function.
 
 **2. With $\beta=0.1$, what are the threshold and the two decisions?**
 
-$t_1=0.5-0.2=0.3$, $y(L)=0.15$, $y(H)=0.65$. Check indifference: $t_1+\beta=0.4$ and $\dfrac{0.15+0.65}{2}=0.4$. Check the boundary: just below $0.3$ the ideal point is just below $0.4$, closer to $0.15$ than to $0.65$, so low is better; just above $0.3$ the reverse. The partition is self-consistent.
+> **Reference answer**: $t_1=0.5-0.2=0.3$, $y(L)=0.15$, $y(H)=0.65$. Check indifference: $t_1+\beta=0.4$ and $\dfrac{0.15+0.65}{2}=0.4$. Check the boundary: just below $0.3$ the ideal point is just below $0.4$, closer to $0.15$ than to $0.65$, so low is better; just above $0.3$ the reverse. The partition is self-consistent.
 
 **3. Why must the threshold be below 1/2 rather than above it?**
 
-Because the bias is positive. If the threshold exceeded $\frac12$, the left cell would be longer and the right shorter, so the decision induced by "high" would sit close to the threshold while the one induced by "low" would sit far away. An advisor at the threshold has an ideal point $t_1+\beta$, to the right, and would find the high decision closer — so she would say high and the cutoff would not hold. Only a sufficiently long right cell pushes the high decision far enough that even the biased advisor finds it too high.
+> **Reference answer**: Because the bias is positive. If the threshold exceeded $\dfrac12$, the left cell would be longer and the right shorter, so the decision induced by "high" would sit close to the threshold while the one induced by "low" would sit far away. An advisor at the threshold has an ideal point $t_1+\beta$, to the right, and would find the high decision closer — so she would say high and the cutoff would not hold. Only a sufficiently long right cell pushes the high decision far enough that even the biased advisor finds it too high.
 
 **4. If β rises from 0.1 to 0.2, does two-cell talk survive?**
 
-Yes. The condition is $\beta<\frac14=0.25$, and $0.2$ satisfies it, so two cells survive — but the threshold becomes $t_1=0.5-0.4=0.1$, the left cell is only $0.1$ wide against $0.9$, and the information content is poor. At $\beta\ge0.25$ we get $t_1\le0$, two-cell talk vanishes, and only babbling remains. So $0.2$ is "alive but bad" and $0.25$ is the boundary.
+> **Reference answer**: Yes. The condition is $\beta<\dfrac14=0.25$, and $0.2$ satisfies it, so two cells survive — but the threshold becomes $t_1=0.5-0.4=0.1$, the left cell is only $0.1$ wide against $0.9$, and the information content is poor. At $\beta\ge0.25$ we get $t_1\le0$, two-cell talk vanishes, and only babbling remains. So $0.2$ is "alive but bad" and $0.25$ is the boundary.
 
 **5. Why does the requirement on β become so much stricter (quadratically) as k grows?**
 
-Because finer cuts make cells narrower and midpoints closer to endpoints. Lying up one cell buys a decision change of roughly half a cell width, which shrinks like $\frac1k$; meanwhile indifference at each cutoff requires adjacent cells to differ in length by a **fixed** $4\beta$. To fit $k$ cells with lengths differing by $4\beta$ into an interval of length 1, the cumulative difference is about $4\beta\cdot\frac{k(k-1)}{2}$, and requiring this to stay below 1 gives $\beta<\frac{1}{2k(k-1)}$. A fixed difference spread over more and more cells needs a smaller $\beta$.
+> **Reference answer**: Because finer cuts make cells narrower and midpoints closer to endpoints. Lying up one cell buys a decision change of roughly half a cell width, which shrinks like $\dfrac1k$; meanwhile indifference at each cutoff requires adjacent cells to differ in length by a **fixed** $4\beta$. To fit $k$ cells with lengths differing by $4\beta$ into an interval of length 1, the cumulative difference is about $4\beta\cdot\dfrac{k(k-1)}{2}$, and requiring this to stay below 1 gives $\beta<\dfrac{1}{2k(k-1)}$. A fixed difference spread over more and more cells needs a smaller $\beta$.
 
 **6. The advisor is biased, so why is the finest equilibrium good for her too?**
 
-Because she cannot move the average. The receiver always sets the decision at the expected state, and expectation is linear, so under any partition the **expected decision equals the expected state**: the systematic shift is zero. All the advisor can get is accuracy — decisions that rise with the state. Finer cells reduce the variance of the error without touching its bias, so both players gain.
+> **Reference answer**: Because she cannot move the average. The receiver always sets the decision at the expected state, and expectation is linear, so under any partition the **expected decision equals the expected state**: the systematic shift is zero. All the advisor can get is accuracy — decisions that rise with the state. Finer cells reduce the variance of the error without touching its bias, so both players gain.

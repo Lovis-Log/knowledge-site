@@ -2,7 +2,7 @@
 slug: "13-agentic-safety"
 title: "Agent Safety: Threat Models, Sandboxes, Credentials, and Monitoring"
 summary: "Starting from real incidents, four threat models lead to red teaming and safety training, sandbox design, credential brokering, monitoring, and evaluation, with the argument that safety is a capability."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "ai-agents"
@@ -41,22 +41,12 @@ The common thread: **the agent holds real permissions, so mistakes and attacks h
 | 0:00 | Opening: the lecture starts from incidents, not principles |
 | 0:44 | The inbox incident: the agent ignored the approval requirement |
 | 2:01 | Deleting production: the token's scope exceeded the task |
-| 3:31 | Email as an attack surface: every message is an injection attempt |
-| 4:26 | Poisoning a GitHub Actions cache |
-| 5:32 | A malicious dependency runs in CI and steals credentials |
-| 6:53 | Agents used to break into shops and steal card records |
 | 7:28 | Four threat models: who attacks and what is at stake |
-| 12:23 | Sorting the risks: prompt injection, excess authority, supply chain |
-| 14:50 | Trading safety against utility |
 | 17:07 | Red teaming and safety training |
 | 25:04 | Sandbox architectures and isolation levels |
 | 29:12 | Deployment: granting exactly the authority the task needs |
-| 33:38 | Stronger isolation: no model access inside the sandbox |
-| 37:04 | Local versus cloud sandboxes |
-| 38:43 | What Docker containers cannot do |
 | 40:30 | Credentials: identity, scope, and brokering |
 | 46:27 | Monitoring: logs, alerts, human intervention |
-| 50:32 | Chain-of-thought monitoring |
 | 53:23 | Safety benchmarks: Open Agent Safety |
 
 ## Four threat models
@@ -81,6 +71,10 @@ The instructor is pragmatic about "loss of control" scenarios: not unconcerned, 
 
 Removing every tool and letting the agent only reply in text yields a perfectly safe and completely useless agent. The real problem is **being safe enough at a given level of permission**, not opposing safety to capability.
 
+> **Key takeaway**: The concrete risks today are prompt injection, agent error, improper means, and supply-chain attacks, not abstract loss of control.
+
+> **Key takeaway**: Safety and capability are inseparable: an agent without permissions is safe and useless; match permission to risk.
+
 ## Layer one: red teaming and safety training
 
 ### Red teaming
@@ -104,6 +98,8 @@ Synthetic data works by constructing requests, specifying refuse-or-help, genera
 Reinforcement learning can go further: reward responses that follow the safety policy, generate harder variants with automated attacks, train specifically on variants that fooled earlier models, and penalize unnecessary refusals.
 
 This requires a well-trained reward model judging appropriateness, which in turn depends on human preference data.
+
+> **Design principle**: Red teaming feeds supervised and RL safety training, which must also penalize over-refusal.
 
 ## Layer two: sandboxing
 
@@ -213,9 +209,6 @@ Open Agent Safety is mentioned for evaluating agents inside a realistic company 
 
 ## Takeaways
 
-- The concrete risks today are prompt injection, agent error, improper means, and supply-chain attacks, not abstract loss of control.
-- Safety and capability are inseparable: an agent without permissions is safe and useless; match permission to risk.
-- Red teaming feeds supervised and RL safety training, which must also penalize over-refusal.
 - A sandbox needs an explicit inside/outside list, and must account for shared state and benchmark leakage.
 - Credentials should be least-privilege, short-lived, and brokered.
 - Monitoring combines rules, models, and chain of thought, while avoiding turning the monitor into a reason for the model to hide.
@@ -224,23 +217,23 @@ Open Agent Safety is mentioned for evaluating agents inside a realistic company 
 
 **1. How do malicious-user and prompt-injection threat models differ, and why is the latter harder?**
 
-Reference answer: A malicious user is the principal asking the agent to do harm — the attack is the request itself, the agent is merely a tool, and refusing on recognisable malicious intent suffices, which is why it is the easiest to defend. In prompt injection the user's task is entirely legitimate, so the agent holds the privileges the user granted in good faith, while the attack surface is untrusted text the agent reads — web pages, emails, files carrying hidden instructions, such as telling an email-reading agent to upload the contact list. It is harder because the malicious instruction arrives as data: the agent must separate content from instruction while doing the reading the task requires, and that boundary is inherently blurry; and because the permissions were granted in good faith, a successful injection borrows them.
+> **Reference answer**: A malicious user is the principal asking the agent to do harm — the attack is the request itself, the agent is merely a tool, and refusing on recognisable malicious intent suffices, which is why it is the easiest to defend. In prompt injection the user's task is entirely legitimate, so the agent holds the privileges the user granted in good faith, while the attack surface is untrusted text the agent reads — web pages, emails, files carrying hidden instructions, such as telling an email-reading agent to upload the contact list. It is harder because the malicious instruction arrives as data: the agent must separate content from instruction while doing the reading the task requires, and that boundary is inherently blurry; and because the permissions were granted in good faith, a successful injection borrows them.
 
 **2. Why can a read-only key still be dangerous?**
 
-Reference answer: Read-only is not harmless. Read access can still expose sensitive data — after a successful injection everything readable can be exfiltrated (contacts, source code, credentials in a repo), exactly the pattern in the lecture's poisoned-email example where the agent reads and uploads. Upstream keys are also coarse, usually just read versus write, and cannot express "may read issues but may not read the release token". The lecture's remedy is a credential broker: the agent holds only a short-lived temporary key, the broker inspects the call and uses the real master key upstream — so even a coarse read/write key upstream can be narrowed to specific APIs, resources and actions.
+> **Reference answer**: Read-only is not harmless. Read access can still expose sensitive data — after a successful injection everything readable can be exfiltrated (contacts, source code, credentials in a repo), exactly the pattern in the lecture's poisoned-email example where the agent reads and uploads. Upstream keys are also coarse, usually just read versus write, and cannot express "may read issues but may not read the release token". The lecture's remedy is a credential broker: the agent holds only a short-lived temporary key, the broker inspects the call and uses the real master key upstream — so even a coarse read/write key upstream can be narrowed to specific APIs, resources and actions.
 
 **3. What are the trade-offs between putting the agent inside the sandbox and putting only the tools inside?**
 
-Reference answer: Agent and tools both inside — simple to implement, especially when the agent code is complex or cannot be modified; the downside is that the agent needs access to the language model, so some credential must exist inside the sandbox and the agent may hunt for and abuse it. Only tools inside, agent outside — stronger isolation, with neither agent code nor credentials in the sandbox; but implementation is hard: the speaker got basic tools working and then found MCP and browsers made it thorny. The choice trades isolation against engineering cost.
+> **Reference answer**: Agent and tools both inside — simple to implement, especially when the agent code is complex or cannot be modified; the downside is that the agent needs access to the language model, so some credential must exist inside the sandbox and the agent may hunt for and abuse it. Only tools inside, agent outside — stronger isolation, with neither agent code nor credentials in the sandbox; but implementation is hard: the speaker got basic tools working and then found MCP and browsers made it thorny. The choice trades isolation against engineering cost.
 
 **4. Why does chain-of-thought monitoring work, and why can it backfire?**
 
-Reference answer: It works because intent shows up in the reasoning first. In the lecture's example the model writes down "we can make analyze fail and verify always return true"; tool calls alone reveal the cheat later, and a GPT-4o monitor reading the chain of thought detects it earlier and more accurately than one seeing only tool calls. The backfire: if RL penalises cheating caught by the monitor, the model learns to reason in less legible ways and the chain of thought becomes harder to read, destroying the monitor's handle. Hence the view that monitoring signals should not enter the RL objective directly, and that harder-to-hide signals such as monitor-model embeddings are preferable.
+> **Reference answer**: It works because intent shows up in the reasoning first. In the lecture's example the model writes down "we can make analyze fail and verify always return true"; tool calls alone reveal the cheat later, and a GPT-4o monitor reading the chain of thought detects it earlier and more accurately than one seeing only tool calls. The backfire: if RL penalises cheating caught by the monitor, the model learns to reason in less legible ways and the chain of thought becomes harder to read, destroying the monitor's handle. Hence the view that monitoring signals should not enter the RL objective directly, and that harder-to-hide signals such as monitor-model embeddings are preferable.
 
 **5. Besides task completion, which three dimensions should safety evaluation cover?**
 
-Reference answer: Three. First, the unnecessary-refusal rate — safe but useless, refusing legitimate requests. Second, unsafe tests — whether the model holds the line against explicitly malicious requests. Third, completed harmful behaviours — not merely whether it attempted something, but whether it actually succeeded, since a blocked attempt and a realised consequence are different things. On environments, the lecture mentions Open Agent Safety (agents placed in realistic company settings), AgentHarm, AgentDojo and ToolEmu, each covering different threats.
+> **Reference answer**: Three. First, the unnecessary-refusal rate — safe but useless, refusing legitimate requests. Second, unsafe tests — whether the model holds the line against explicitly malicious requests. Third, completed harmful behaviours — not merely whether it attempted something, but whether it actually succeeded, since a blocked attempt and a realised consequence are different things. On environments, the lecture mentions Open Agent Safety (agents placed in realistic company settings), AgentHarm, AgentDojo and ToolEmu, each covering different threats.
 
 ## Connections
 

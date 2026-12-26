@@ -2,7 +2,7 @@
 slug: 20-reed-solomon
 title: "Reed–Solomon Codes: Polynomial Evaluation and Error Location"
 summary: "Write the message as a polynomial of degree below k and evaluate it at n distinct points to obtain the codeword. The bound on the number of roots immediately gives minimum distance n−k+1 and correction of (n−k)/2 errors. Decoding becomes a linear system: introduce an error-locator f and q=pf, solve, then divide. In the concatenated example with independent 10% bit errors, the probability of exceeding the outer code’s correction guarantee is bounded by about 7.9×10⁻⁶."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [coding-theory, reed-solomon, finite-fields, error-correction]
@@ -29,10 +29,7 @@ Encode the message as the values of a polynomial at several points. Two differen
 | Time | Topic |
 | --- | --- |
 | 0:00 | History: Shannon 1948, Hamming 1950, Reed–Solomon 1960 |
-| 1:05 | Concatenated codes 1966; Berlekamp–Massey decoding 1969 |
-| 2:02 | Voyager 1977 uses RS codes; turbo codes in the 1990s |
 | 4:54 | Construction: message → polynomial → evaluations |
-| 9:40 | The generator matrix is Vandermonde |
 | 13:43 | Theorem: minimum distance $n-k+1$ |
 | 17:09 | Correction condition $n-k\ge2e$ |
 | 20:16 | Decoding theorem: exist $f$, $q$ with $q(i)=r_if(i)$ |
@@ -41,7 +38,6 @@ Encode the message as the values of a polynomial at several points. Two differen
 | 36:28 | One more unknown than equations; normalization makes it unique |
 | 45:02 | Concatenation: RS outer, $(19,8,7)$ inner |
 | 59:07 | Estimating concatenated decoding failure at a 10% bit error rate |
-| 1:02:41 | Inner decoding by table lookup |
 
 ## Construction: the message as a polynomial
 
@@ -95,21 +91,21 @@ This is a **Vandermonde matrix**: each column holds the powers of one evaluation
 
 ## Minimum distance: $n-k+1$
 
-**Theorem.** The minimum distance of the RS code is
+> **Theorem**: The minimum distance of the RS code is
+>
+> $$
+> d=n-k+1 .
+> $$
 
-$$
-d=n-k+1 .
-$$
-
-**Proof.** A codeword is $(p(0),p(1),\dots,p(n-1))$ with $\deg p\le k-1$.
-
-If $p$ is nonzero, it has at most $k-1$ roots, so at most $k-1$ of $p(0),\dots,p(n-1)$ vanish. Hence every nonzero codeword has Hamming weight at least
-
-$$
-n-(k-1)=n-k+1 .
-$$
-
-The bound is attained (choose $p$ with roots at $k-1$ evaluation points), so $d=n-k+1$. $\square$
+> **Proof**: A codeword is $(p(0),p(1),\dots,p(n-1))$ with $\deg p\le k-1$.
+>
+> If $p$ is nonzero, it has at most $k-1$ roots, so at most $k-1$ of $p(0),\dots,p(n-1)$ vanish. Hence every nonzero codeword has Hamming weight at least
+>
+> $$
+> n-(k-1)=n-k+1 .
+> $$
+>
+> The bound is attained (choose $p$ with roots at $k-1$ evaluation points), so $d=n-k+1$. $\square$
 
 ### How many errors can be corrected
 
@@ -146,23 +142,23 @@ Let the error positions be $i_1,\dots,i_l$ with $l\le e$, and define
 - the **error-locator polynomial** $f(x)=\prod_{j=1}^{l}(x-i_j)$, of degree $l\le e$;
 - $q(x)=p(x)f(x)$, of degree at most $(k-1)+e=k+e-1$.
 
-**Theorem.** For every evaluation point $i\in\{0,1,\dots,n-1\}$,
+> **Theorem**: For every evaluation point $i\in\{0,1,\dots,n-1\}$,
+>
+> $$
+> q(i)=r_i\,f(i).
+> $$
 
-$$
-q(i)=r_i\,f(i).
-$$
-
-**Proof.** Two cases.
-
-**If $i$ is an error position**, then $f(i)=0$, so the right side is $0$; the left side is $q(i)=p(i)f(i)=0$. Equal.
-
-**If $i$ is not an error position**, then $r_i=p(i)$, so
-
-$$
-q(i)=p(i)f(i)=r_if(i).
-$$
-
-Equal again. $\square$
+> **Proof**: Two cases.
+>
+> **If $i$ is an error position**, then $f(i)=0$, so the right side is $0$; the left side is $q(i)=p(i)f(i)=0$. Equal.
+>
+> **If $i$ is not an error position**, then $r_i=p(i)$, so
+>
+> $$
+> q(i)=p(i)f(i)=r_if(i).
+> $$
+>
+> Equal again. $\square$
 
 The identity looks trivial, but it converts a discrete question — which positions are wrong — into an algebraic one: find a pair of polynomials. The latter can be solved by linear algebra.
 
@@ -256,6 +252,10 @@ Let $p$ be that block probability. The number of blocks beyond the inner code’
 
 The cost is bandwidth: 1200 bits become 4864, about a factor of four. Shannon's capacity $1-H(0.1)\approx0.53$ says an ideal code would need only about a factor of two. Being within a factor of two was good enough in the 1970s, and RS codes stayed in service for decades — in CDs, DVDs, deep-space links, and QR codes.
 
+> **Key takeaway**: Reed–Solomon codes encode a message as a polynomial of degree at most $k-1$ evaluated at $n$ points; a nonzero polynomial has at most $k-1$ roots, so minimum distance $d=n-k+1$ meets the Singleton bound, and concatenated codes make RS practical using a simpler inner code.
+
+> **Pitfall**: RS errors are counted per symbol — one symbol may be a whole byte in $\mathbb F_{2^8}$; the number of correctable errors is governed by $n-k\ge2e$, decoding also requires a unique solution of the linear system, and $d=n-k+1$ does not mean $n-k$ errors are correctable.
+
 ## What this lecture establishes
 
 - An RS codeword is a degree-$\le k-1$ polynomial evaluated at $n\le q$ distinct points.
@@ -266,84 +266,84 @@ The cost is bandwidth: 1200 bits become 4864, about a factor of four. Shannon's 
 - These identities are linear in the coefficients; with one more unknown than equation, normalizing $f_e=1$ yields a unique solution, and $p=\dfrac{q}{f}$.
 - With the $(19,8,7)$ inner code and independent 10% bit errors, the binomial probability of exceeding the correction guarantee bounds the overall decoding failure probability by about $7.9\times10^{-6}$.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. How does "a polynomial of degree at most $k-1$ has at most $k-1$ roots" imply minimum distance $n-k+1$?**
 
-Reference answer: Two distinct codewords come from two distinct polynomials $p_1\ne p_2$. Their difference $p_1-p_2$ is nonzero of degree at most $k-1$, so it has at most $k-1$ roots. Hence among the $n$ evaluation points it vanishes at most $k-1$ times, meaning the two codewords agree in at most $k-1$ positions and differ in at least
-
-$$
-n-(k-1)=n-k+1 .
-$$
-
-So every pair of codewords has distance at least $n-k+1$. Taking $p_2=0$ (the zero polynomial is a codeword) attains the bound, so the minimum distance is exactly $n-k+1$.
+> **Reference answer**: Two distinct codewords come from two distinct polynomials $p_1\ne p_2$. Their difference $p_1-p_2$ is nonzero of degree at most $k-1$, so it has at most $k-1$ roots. Hence among the $n$ evaluation points it vanishes at most $k-1$ times, meaning the two codewords agree in at most $k-1$ positions and differ in at least
+>
+> $$
+> n-(k-1)=n-k+1 .
+> $$
+>
+> So every pair of codewords has distance at least $n-k+1$. Taking $p_2=0$ (the zero polynomial is a codeword) attains the bound, so the minimum distance is exactly $n-k+1$.
 
 **2. How many symbol errors can a $(255,223)$ RS code correct, and why not more?**
 
-Reference answer: $d=n-k+1=33$, so
-
-$$
-\left\lfloor\frac{d-1}{2}\right\rfloor=\left\lfloor\frac{32}{2}\right\rfloor=16
-$$
-
-symbol errors.
-
-Correcting 17 would require $d\ge2\cdot17+1=35$, but the Singleton bound gives $d\le n-k+1=33$, a contradiction. The Singleton bound holds for every code, and RS codes attain it, so no code with these $n$ and $k$ can do better.
+> **Reference answer**: $d=n-k+1=33$, so
+>
+> $$
+> \left\lfloor\frac{d-1}{2}\right\rfloor=\left\lfloor\frac{32}{2}\right\rfloor=16
+> $$
+>
+> symbol errors.
+>
+> Correcting 17 would require $d\ge2\cdot17+1=35$, but the Singleton bound gives $d\le n-k+1=33$, a contradiction. The Singleton bound holds for every code, and RS codes attain it, so no code with these $n$ and $k$ can do better.
 
 **3. Why is the generator matrix Vandermonde, and why is it full rank?**
 
-Reference answer: Row $j$ lists the values of $x^j$ at the evaluation points, $(1^j,2^j,\dots,(n-1)^j)$ in this lecture's ordering. Stacking the rows, each column holds increasing powers of one point — the Vandermonde structure.
-
-It has full column rank because the Vandermonde determinant of any $k$ distinct points is
-
-$$
-\prod_{i<j}(\alpha_j-\alpha_i)\ne0 .
-$$
-
-Hence values at any $k$ distinct points are linearly independent and the rank is $k$. This is precisely why the evaluation points must be distinct.
+> **Reference answer**: Row $j$ lists the values of $x^j$ at the evaluation points, $(1^j,2^j,\dots,(n-1)^j)$ in this lecture's ordering. Stacking the rows, each column holds increasing powers of one point — the Vandermonde structure.
+>
+> It has full column rank because the Vandermonde determinant of any $k$ distinct points is
+>
+> $$
+> \prod_{i<j}(\alpha_j-\alpha_i)\ne0 .
+> $$
+>
+> Hence values at any $k$ distinct points are linearly independent and the rank is $k$. This is precisely why the evaluation points must be distinct.
 
 **4. In the decoding theorem, how are $f$ and $q$ defined, and why does $q(i)=r_if(i)$ hold at every point?**
 
-Reference answer: $f(x)=\prod_{j=1}^{l}(x-i_j)$ where $i_1,\dots,i_l$ are the error positions, and $q(x)=p(x)f(x)$.
-
-Two cases:
-
-- at an error position, $f(i)=0$, so both sides are zero;
-- elsewhere $r_i=p(i)$, so $q(i)=p(i)f(i)=r_if(i)$.
-
-The identity matters because the right side uses the known received values $r_i$ while the left side involves the unknown polynomials, so the equations over all $i$ form a linear system in their coefficients.
+> **Reference answer**: $f(x)=\prod_{j=1}^{l}(x-i_j)$ where $i_1,\dots,i_l$ are the error positions, and $q(x)=p(x)f(x)$.
+>
+> Two cases:
+>
+> - at an error position, $f(i)=0$, so both sides are zero;
+> - elsewhere $r_i=p(i)$, so $q(i)=p(i)f(i)=r_if(i)$.
+>
+> The identity matters because the right side uses the known received values $r_i$ while the left side involves the unknown polynomials, so the equations over all $i$ form a linear system in their coefficients.
 
 **5. The system has $k+2e+1$ unknowns but only $n=k+2e$ equations. Why is the solution still unique?**
 
-Reference answer: A homogeneous system with more unknowns than equations always has a nonzero solution, and here the solution space has dimension at least one. The equations have full rank, so the space is exactly one-dimensional: every solution is a scalar multiple of one nonzero solution.
-
-Multiplying both $f$ and $q$ by a constant leaves $q(i)=r_if(i)$ unchanged, so a scale must be fixed externally. When exactly $e$ errors occurred, $\deg f=e$ and $f_e\ne0$; normalizing $f_e=1$ fixes the multiple and makes the solution unique.
-
-If fewer than $e$ errors occurred, $f_e=0$ and this normalization fails, so one tries each $l$ or uses Berlekamp–Massey.
+> **Reference answer**: A homogeneous system with more unknowns than equations always has a nonzero solution, and here the solution space has dimension at least one. The equations have full rank, so the space is exactly one-dimensional: every solution is a scalar multiple of one nonzero solution.
+>
+> Multiplying both $f$ and $q$ by a constant leaves $q(i)=r_if(i)$ unchanged, so a scale must be fixed externally. When exactly $e$ errors occurred, $\deg f=e$ and $f_e\ne0$; normalizing $f_e=1$ fixes the multiple and makes the solution unique.
+>
+> If fewer than $e$ errors occurred, $f_e=0$ and this normalization fails, so one tries each $l$ or uses Berlekamp–Massey.
 
 **6. Why does a single RS code fail at a 10% bit error rate? How does concatenation fix it?**
 
-Reference answer: Over $\mathbb F_{2^8}$ a symbol is a byte, and at a 10% bit error rate a byte is wrong with probability
-
-$$
-1-0.9^8\approx0.57 .
-$$
-
-An RS code corrects a fraction $\dfrac{n-k}{2n}<\dfrac{1}{2}$ of symbols; for the example, $\dfrac{53}{256}\approx0.207$. Since $0.57$ far exceeds $0.207$, the outer code is overwhelmed.
-
-Concatenation protects each byte with a 19-bit block whose inner code can correct up to three bit errors. The chance that a block exceeds this guarantee is about 11.5%. For 256 independent blocks, use the binomial tail in the Effects section to bound the chance of exceeding the outer code’s correction budget of 53 bytes.
+> **Reference answer**: Over $\mathbb F_{2^8}$ a symbol is a byte, and at a 10% bit error rate a byte is wrong with probability
+>
+> $$
+> 1-0.9^8\approx0.57 .
+> $$
+>
+> An RS code corrects a fraction $\dfrac{n-k}{2n}<\dfrac{1}{2}$ of symbols; for the example, $\dfrac{53}{256}\approx0.207$. Since $0.57$ far exceeds $0.207$, the outer code is overwhelmed.
+>
+> Concatenation protects each byte with a 19-bit block whose inner code can correct up to three bit errors. The chance that a block exceeds this guarantee is about 11.5%. For 256 independent blocks, use the binomial tail in the Effects section to bound the chance of exceeding the outer code’s correction budget of 53 bytes.
 
 **7. RS codes attain the Singleton bound (MDS). Why do they still fall short of Shannon capacity?**
 
-Reference answer: The two bounds optimize different things. The Singleton bound $d\le n-k+1$ fixes $n$ and $k$ and asks for the largest possible distance at that length and dimension; RS codes attain it and are optimal in that sense.
-
-Shannon capacity asks a different question: as $n\to\infty$ with a growing alphabet, what is the largest **rate** at which reliable communication is possible? Attaining capacity needs $q$ growing with $n$ and very long codes, while RS codes require $n\le q$; in the classical construction $q$ and $n$ are comparable and decoding cost grows with $n$, so capacity is out of reach. Concatenation narrows the gap to a constant factor; turbo, LDPC, and polar codes close it.
+> **Reference answer**: The two bounds optimize different things. The Singleton bound $d\le n-k+1$ fixes $n$ and $k$ and asks for the largest possible distance at that length and dimension; RS codes attain it and are optimal in that sense.
+>
+> Shannon capacity asks a different question: as $n\to\infty$ with a growing alphabet, what is the largest **rate** at which reliable communication is possible? Attaining capacity needs $q$ growing with $n$ and very long codes, while RS codes require $n\le q$; in the classical construction $q$ and $n$ are comparable and decoding cost grows with $n$, so capacity is out of reach. Concatenation narrows the gap to a constant factor; turbo, LDPC, and polar codes close it.
 
 **8. Why can the inner code be decoded by table lookup? What did that mean for 1977 hardware?**
 
-Reference answer: The $(19,8,7)$ inner code has only $2^8=256$ codewords, but a received block can be any of $2^{19}\approx524288$ nineteen-bit strings. One can precompute a table mapping each possible received string to its nearest codeword; decoding is then a single lookup, $O(1)$ time.
-
-The cost is memory. A modern computer holds half a million entries trivially, but the 1977 Voyager hardware had very little memory and could not store the whole table. Real systems either used a smaller inner code (fewer entries), or a Hamming inner code (trivial decoding, slightly worse performance), or some other structured scheme. The lecture does not state Voyager's exact choice, only that it must have traded memory against performance.
+> **Reference answer**: The $(19,8,7)$ inner code has only $2^8=256$ codewords, but a received block can be any of $2^{19}\approx524288$ nineteen-bit strings. One can precompute a table mapping each possible received string to its nearest codeword; decoding is then a single lookup, $O(1)$ time.
+>
+> The cost is memory. A modern computer holds half a million entries trivially, but the 1977 Voyager hardware had very little memory and could not store the whole table. Real systems either used a smaller inner code (fewer entries), or a Hamming inner code (trivial decoding, slightly worse performance), or some other structured scheme. The lecture does not state Voyager's exact choice, only that it must have traded memory against performance.
 
 ## Relation to neighbouring lectures
 

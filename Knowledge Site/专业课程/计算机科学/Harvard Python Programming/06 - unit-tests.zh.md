@@ -2,7 +2,7 @@
 slug: 06-unit-tests
 title: "单元测试：从 assert 到 pytest"
 summary: "先手写 if/print 测试，再用 assert 与 try/except 简化，最后由 pytest 接管样板代码；通过 calculator.py 与 hello.py 两个例子，讲清测试返回值、测试异常、以及为什么可测试性要求函数少用副作用。"
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [computer-science]
 tags: [python, unit-tests, pytest, testing, assert]
@@ -31,14 +31,11 @@ sources:
 | 时间 | 内容 |
 | --- | --- |
 | 6:09:37 | 引入：为什么要写自己的测试 |
-| 6:10:29 | 回到 `calculator.py`，复习 `square` 与 `main` |
 | 6:12:31 | 加上 `if __name__ == "__main__":`，让文件可以被导入 |
 | 6:13:27 | 新建 `test_calculator.py`，手写 `if ... print` 测试 |
 | 6:19:16 | 改用 `assert`，代码减半，但报错不友好 |
-| 6:22:13 | 用 `try/except` 捕获 `AssertionError`，换回友好输出 |
 | 6:24:34 | 补测 `-2`、`-3`、`0`，暴露「2+2 恰好等于 2×2」的巧合 |
 | 6:26:33 | pytest：安装、约定、运行与输出解读 |
-| 6:37:49 | 把一个大测试拆成 `test_positive`、`test_negative`、`test_zero` |
 | 6:46:01 | `with pytest.raises(...)` 测试异常 |
 | 6:47:52 | `hello.py`：为什么测试「打印」行不通，改成返回值 |
 | 6:57:03 | 把测试放进 `test/` 文件夹，用 `__init__.py` 变成包 |
@@ -138,6 +135,10 @@ def test_square():
 
 `assert` 抛出的正是 `AssertionError`，所以可以用前面学过的异常处理接住它。代价是代码又变长了：为了测试一个两行的函数，写了三十多行测试。
 
+> **关键结论**：测试要写成代码，才能重复运行、协作与回归。
+
+> **关键结论**：`assert` 断言布尔表达式，失败时抛 `AssertionError`；`try/except` 可以把它转成可读输出。
+
 ## pytest：把样板代码交出去
 
 pytest 是第三方库，用 `pip install pytest` 安装。它接管三件事：运行测试、捕获断言失败、输出结果。
@@ -218,6 +219,8 @@ def test_str():
 
 `with pytest.raises(TypeError):` 表示：下面这段代码必须抛出 `TypeError`，否则测试失败。这样连「错误行为」也被固定下来了。
 
+> **关键结论**：`with pytest.raises(TypeError):` 用来断言「应该抛出某种异常」。
+
 ## 第二个例子：有副作用的函数怎么测
 
 `hello.py`：
@@ -292,11 +295,8 @@ pytest 会递归查找目录里所有符合命名约定的测试。
 
 ## 本章结论
 
-- 测试要写成代码，才能重复运行、协作与回归。
-- `assert` 断言布尔表达式，失败时抛 `AssertionError`；`try/except` 可以把它转成可读输出。
 - pytest 负责运行、捕获与汇报，测试函数只需写 `assert`；`.` 表示通过，`F` 表示失败。
 - 一个测试函数只覆盖一类输入；拆开之后，即使部分失败也能拿到多条线索。
-- `with pytest.raises(TypeError):` 用来断言「应该抛出某种异常」。
 - 返回值的函数容易测，靠打印产生副作用的函数难测；优先返回，把打印留给调用者。
 - 测试目录加 `__init__.py` 成为包，`pytest test` 可以一次跑完整个目录。
 
@@ -304,32 +304,32 @@ pytest 会递归查找目录里所有符合命名约定的测试。
 
 **1. 为什么手动运行两次、看到 `2²=4` 和 `3²=9` 仍不能说明 `square` 正确？**
 
-参考答案：手动测试只覆盖了两个恰好正确的输入，而且没有留下可重复执行的记录。更有说服力的是反例：把 `square` 误写成 `n + n` 时，`2` 的测试仍然通过，因为 $2+2=2\times2$。这说明单个输入可能恰好落在 bug 不暴露的区域。正确做法是把多个有代表性的输入（正数、负数、零、边界值）写成自动化测试，并让每次改动都能重跑。
+> **参考答案**：手动测试只覆盖了两个恰好正确的输入，而且没有留下可重复执行的记录。更有说服力的是反例：把 `square` 误写成 `n + n` 时，`2` 的测试仍然通过，因为 $2+2=2\times2$。这说明单个输入可能恰好落在 bug 不暴露的区域。正确做法是把多个有代表性的输入（正数、负数、零、边界值）写成自动化测试，并让每次改动都能重跑。
 
 **2. `assert square(3) == 9` 失败时会发生什么？pytest 又是如何利用这一点的？**
 
-参考答案：`assert` 的表达式为假时，Python 抛出 `AssertionError`，traceback 指出失败的文件与行号。pytest 正是捕获这个异常来判断测试失败，所以测试函数里不需要写 `try/except` 或 `print`：它负责捕获并汇总，`.` 表示没有异常（通过），`F` 表示捕获到了 `AssertionError`。
+> **参考答案**：`assert` 的表达式为假时，Python 抛出 `AssertionError`，traceback 指出失败的文件与行号。pytest 正是捕获这个异常来判断测试失败，所以测试函数里不需要写 `try/except` 或 `print`：它负责捕获并汇总，`.` 表示没有异常（通过），`F` 表示捕获到了 `AssertionError`。
 
 **3. 为什么把五个断言拆成 `test_positive`、`test_negative`、`test_zero` 比放在一个函数里更好？**
 
-参考答案：同一个函数里，第一个失败的断言会中断后续断言，后面的输入根本不会被检查，你只得到一条线索。拆成三个函数后，pytest 会分别运行，即使部分失败，其余测试仍会执行。输出「2 failed, 1 passed」能同时告诉你：正数中 `3` 失败、负数中 `-2` 失败、`0` 通过——bug 的范围被缩小到「非零且非 2 的输入」，定位更快。
+> **参考答案**：同一个函数里，第一个失败的断言会中断后续断言，后面的输入根本不会被检查，你只得到一条线索。拆成三个函数后，pytest 会分别运行，即使部分失败，其余测试仍会执行。输出「2 failed, 1 passed」能同时告诉你：正数中 `3` 失败、负数中 `-2` 失败、`0` 通过——bug 的范围被缩小到「非零且非 2 的输入」，定位更快。
 
 **4. `hello("David") == "hello, David"` 这条测试为什么在原始版本上必然失败？怎样改代码让它通过？**
 
-参考答案：原始 `hello` 用 `print("hello,", to)` 输出，没有 `return`，所以函数返回 `None`；断言 `None == "hello, David"` 必然为假。修改方式是让函数返回字符串 `f"hello, {to}"`，并把打印移到调用者（`main` 里 `print(hello(name))`）。这样函数变成纯函数，测试才有可比较的返回值。补充：这也解释了为什么「能返回就不要打印」——副作用无法被 `assert` 检查。
+> **参考答案**：原始 `hello` 用 `print("hello,", to)` 输出，没有 `return`，所以函数返回 `None`；断言 `None == "hello, David"` 必然为假。修改方式是让函数返回字符串 `f"hello, {to}"`，并把打印移到调用者（`main` 里 `print(hello(name))`）。这样函数变成纯函数，测试才有可比较的返回值。补充：这也解释了为什么「能返回就不要打印」——副作用无法被 `assert` 检查。
 
 **5. 怎样测试「传入字符串应该报错」这种行为？为什么不能写成 `assert square("cat") == ...`？**
 
-参考答案：应该用
-```python
-with pytest.raises(TypeError):
-    square("cat")
-```
-它断言这段代码必须抛出 `TypeError`。不能写成 `assert` 比较返回值，因为此时函数根本不会正常返回，而是直接抛异常中断；`assert` 语句本身会因异常而失败，无法表达「我期望它抛出这个异常」这一意图。
+> **参考答案**：应该用
+> ```python
+> with pytest.raises(TypeError):
+>     square("cat")
+> ```
+> 它断言这段代码必须抛出 `TypeError`。不能写成 `assert` 比较返回值，因为此时函数根本不会正常返回，而是直接抛异常中断；`assert` 语句本身会因异常而失败，无法表达「我期望它抛出这个异常」这一意图。
 
 **6. 为什么 `if __name__ == "__main__":` 这一行对测试很重要？**
 
-参考答案：测试文件需要 `from calculator import square`。如果没有这层保护，导入模块时 `main()` 会立即执行，弹出 `input` 提示、阻塞测试进程。加上保护后，只有直接运行该文件时才执行 `main()`；被导入时只定义函数。这是让同一个文件既能当程序、又能当库的前提。
+> **参考答案**：测试文件需要 `from calculator import square`。如果没有这层保护，导入模块时 `main()` 会立即执行，弹出 `input` 提示、阻塞测试进程。加上保护后，只有直接运行该文件时才执行 `main()`；被导入时只定义函数。这是让同一个文件既能当程序、又能当库的前提。
 
 ## 与前后章的关系
 

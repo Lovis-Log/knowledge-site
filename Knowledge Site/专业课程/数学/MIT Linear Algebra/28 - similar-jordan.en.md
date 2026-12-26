@@ -2,7 +2,7 @@
 slug: "28-similar-jordan"
 title: "Similar Matrices and Jordan Form: One Spectrum, Many Families"
 summary: "Similar matrices share all eigenvalues but not necessarily eigenvectors; repeated eigenvalues split matrices into separate similarity classes, and Jordan form picks the canonical representative of each."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -61,20 +61,13 @@ This is why the normal equations are safe to solve when the columns are independ
 | Time | Topic |
 | --- | --- |
 | 0:08 | The theme: similar matrices |
-| 1:23 | Wrapping up: positive definiteness of $A^{\mathsf T}A$ |
 | 4:41 | Rectangular matrices and rank |
-| 6:15 | $A^{\mathsf T}A$ is positive definite iff the columns are independent |
 | 11:38 | A preview of the SVD |
-| 13:00 | Definition of similarity, $B=M^{-1}AM$ |
 | 14:47 | Example: $A$ similar to the diagonal matrix $\Lambda$ |
-| 17:48 | Constructing another matrix similar to $A$ |
 | 22:27 | Similar matrices share eigenvalues: the proof |
 | 25:34 | How large a similarity class can be |
-| 26:50 | A bad matrix with one independent eigenvector |
 | 30:32 | An example that cannot be diagonalized |
-| 33:27 | The shape of a Jordan block |
 | 37:35 | Two Jordan blocks and the eigenvector shortage |
-| 40:36 | Same eigenvalues yet not similar |
 | 43:11 | The Jordan form classifies similarity completely |
 
 ## The definition of similarity
@@ -105,29 +98,30 @@ The main theorem:
 
 > Similar matrices have the same eigenvalues.
 
-### Proof
+> **Proof**: similar matrices share eigenvalues
+>
+> Suppose $Ax=\lambda x$ and $B=M^{-1}AM$. Insert $MM^{-1}$ between $A$ and $x$:
+>
+> $$
+> A(MM^{-1})x=\lambda x.
+> $$
+>
+> Regroup the left side as $(AM)(M^{-1}x)$ and multiply both sides on the left by $M^{-1}$:
+>
+> $$
+> M^{-1}AM\,(M^{-1}x)=\lambda\,(M^{-1}x).
+> $$
+>
+> That is,
+>
+> $$
+> B(M^{-1}x)=\lambda(M^{-1}x).
+> $$
+>
+> So $\lambda$ is also an eigenvalue of $B$, with eigenvector $M^{-1}x$.
+>
+> **The eigenvalues stay fixed; the eigenvectors are moved by $M^{-1}$.** This matches intuition: changing basis does not change the transformation, only its coordinate representation.
 
-Suppose $Ax=\lambda x$ and $B=M^{-1}AM$. Insert $MM^{-1}$ between $A$ and $x$:
-
-$$
-A(MM^{-1})x=\lambda x.
-$$
-
-Regroup the left side as $(AM)(M^{-1}x)$ and multiply both sides on the left by $M^{-1}$:
-
-$$
-M^{-1}AM\,(M^{-1}x)=\lambda\,(M^{-1}x).
-$$
-
-That is,
-
-$$
-B(M^{-1}x)=\lambda(M^{-1}x).
-$$
-
-So $\lambda$ is also an eigenvalue of $B$, with eigenvector $M^{-1}x$.
-
-**The eigenvalues stay fixed; the eigenvectors are moved by $M^{-1}$.** This matches intuition: changing basis does not change the transformation, only its coordinate representation.
 
 ### A hand-checkable example
 
@@ -287,6 +281,8 @@ The lecture's verdict: Jordan form is the right language for understanding simil
 
 ## Takeaways
 
+> **Key takeaway**: Similarity $B=M^{-1}AM$ is one linear transformation in a new basis; similar matrices share eigenvalues, and repeated eigenvalues can split into several similarity classes.
+
 - The inverse and the sum of positive definite matrices are positive definite; $A^{\mathsf T}A$ is always semidefinite and definite exactly when $A$ has independent columns.
 - Similarity means $B=M^{-1}AM$, a change of basis for one linear transformation.
 - Similar matrices share all eigenvalues; eigenvectors transform by $M^{-1}$.
@@ -294,51 +290,53 @@ The lecture's verdict: Jordan form is the right language for understanding simil
 - Counting eigenvectors does not determine similarity; Jordan block structure does.
 - Every square matrix is similar to a Jordan matrix, which reduces to a diagonal matrix when eigenvalues are distinct.
 
+> **Pitfall**: Judging similarity from the eigenvalue list or eigenvector count alone: the Jordan block structure also matters, and repeated eigenvalues do not automatically mean non-diagonalizable.
+
 ## Check your understanding
 
 **1. Why is $A^{\mathsf T}A$ always positive semidefinite, and when is it positive definite?**
 
-Reference answer: For every $x$,
-$$
-x^{\mathsf T}A^{\mathsf T}Ax=(Ax)^{\mathsf T}(Ax)=\lVert Ax\rVert^2\ge0,
-$$
-so the quadratic form is never negative and $A^{\mathsf T}A$ is positive semidefinite (it is also symmetric, since $(A^{\mathsf T}A)^{\mathsf T}=A^{\mathsf T}A$). It is positive definite exactly when $\lVert Ax\rVert^2>0$ for all $x\ne0$, i.e. $Ax\ne0$ for every nonzero $x$, which says $N(A)=\{\mathbf{0}\}$. Equivalently, the columns of $A$ are linearly independent, $\operatorname{rank}A=n$. A dependent direction makes $Ax=0$ and the quadratic form vanish there, leaving only semidefiniteness.
+> **Reference answer**: For every $x$,
+> $$
+> x^{\mathsf T}A^{\mathsf T}Ax=(Ax)^{\mathsf T}(Ax)=\lVert Ax\rVert^2\ge0,
+> $$
+> so the quadratic form is never negative and $A^{\mathsf T}A$ is positive semidefinite (it is also symmetric, since $(A^{\mathsf T}A)^{\mathsf T}=A^{\mathsf T}A$). It is positive definite exactly when $\lVert Ax\rVert^2>0$ for all $x\ne0$, i.e. $Ax\ne0$ for every nonzero $x$, which says $N(A)=\{\mathbf{0}\}$. Equivalently, the columns of $A$ are linearly independent, $\operatorname{rank}A=n$. A dependent direction makes $Ax=0$ and the quadratic form vanish there, leaving only semidefiniteness.
 
 **2. Prove that similar matrices have the same eigenvalues and state how their eigenvectors correspond.**
 
-Reference answer: Let $B=M^{-1}AM$ and $Ax=\lambda x$ with $x\ne0$. Insert $MM^{-1}$ between $A$ and $x$:
-$$
-A(MM^{-1})x=\lambda x
-\;\Longrightarrow\;
-(AM)(M^{-1}x)=\lambda x .
-$$
-Left-multiplying by $M^{-1}$,
-$$
-M^{-1}AM\,(M^{-1}x)=\lambda\,(M^{-1}x),
-$$
-i.e. $B(M^{-1}x)=\lambda(M^{-1}x)$. Since $M^{-1}$ is invertible and $x\ne0$, we have $M^{-1}x\ne0$, so it is an eigenvector of $B$ for the same $\lambda$. The eigenvalue set is unchanged and eigenvectors move by $x\mapsto M^{-1}x$ in the new basis.
+> **Reference answer**: Let $B=M^{-1}AM$ and $Ax=\lambda x$ with $x\ne0$. Insert $MM^{-1}$ between $A$ and $x$:
+> $$
+> A(MM^{-1})x=\lambda x
+> \;\Longrightarrow\;
+> (AM)(M^{-1}x)=\lambda x .
+> $$
+> Left-multiplying by $M^{-1}$,
+> $$
+> M^{-1}AM\,(M^{-1}x)=\lambda\,(M^{-1}x),
+> $$
+> i.e. $B(M^{-1}x)=\lambda(M^{-1}x)$. Since $M^{-1}$ is invertible and $x\ne0$, we have $M^{-1}x\ne0$, so it is an eigenvector of $B$ for the same $\lambda$. The eigenvalue set is unchanged and eigenvectors move by $x\mapsto M^{-1}x$ in the new basis.
 
 **3. Why is $4I$ similar only to itself?**
 
-Reference answer: For any invertible $M$,
-$$
-M^{-1}(4I)M=4M^{-1}M=4I .
-$$
-So every matrix similar to $4I$ equals $4I$ itself; its similarity class has a single member. Intuitively, $4I$ stretches every direction by the same factor $4$, and no change of basis alters that representation — its eigenspace is the whole space, so there is no distinguished direction for a change of basis to move.
+> **Reference answer**: For any invertible $M$,
+> $$
+> M^{-1}(4I)M=4M^{-1}M=4I .
+> $$
+> So every matrix similar to $4I$ equals $4I$ itself; its similarity class has a single member. Intuitively, $4I$ stretches every direction by the same factor $4$, and no change of basis alters that representation — its eigenspace is the whole space, so there is no distinguished direction for a change of basis to move.
 
 **4. Two $4\times4$ matrices both have two eigenvectors. Why can they still fail to be similar?**
 
-Reference answer: Equal eigenvector counts only mean equal nullity; they do not capture the Jordan block structure. The two matrices from the text,
-$$
-J_1=\begin{bmatrix}0&1&0&0\\0&0&0&0\\0&0&0&1\\0&0&0&0\end{bmatrix},
-\qquad
-J_2=\begin{bmatrix}0&1&0&0\\0&0&1&0\\0&0&0&0\\0&0&0&0\end{bmatrix},
-$$
-both have rank $2$ and nullity $2$, hence two eigenvectors each. But $J_1$ is two $2\times2$ blocks while $J_2$ is one $3\times3$ plus one $1\times1$. The ranks of powers distinguish them: $J_1^2=0$ has rank $0$, whereas $J_2^2$ has a $1$ in position $(1,3)$ and rank $1$. Similarity preserves $\operatorname{rank}((A-\lambda I)^k)$, so the two cannot be similar.
+> **Reference answer**: Equal eigenvector counts only mean equal nullity; they do not capture the Jordan block structure. The two matrices from the text,
+> $$
+> J_1=\begin{bmatrix}0&1&0&0\\0&0&0&0\\0&0&0&1\\0&0&0&0\end{bmatrix},
+> \qquad
+> J_2=\begin{bmatrix}0&1&0&0\\0&0&1&0\\0&0&0&0\\0&0&0&0\end{bmatrix},
+> $$
+> both have rank $2$ and nullity $2$, hence two eigenvectors each. But $J_1$ is two $2\times2$ blocks while $J_2$ is one $3\times3$ plus one $1\times1$. The ranks of powers distinguish them: $J_1^2=0$ has rank $0$, whereas $J_2^2$ has a $1$ in position $(1,3)$ and rank $1$. Similarity preserves $\operatorname{rank}((A-\lambda I)^k)$, so the two cannot be similar.
 
 **5. What does the Jordan form look like when all eigenvalues are distinct, and why?**
 
-Reference answer: It is diagonal, with every block $1\times1$ — that is, $n$ blocks. Distinct eigenvalues have linearly independent eigenvectors, so $n$ distinct eigenvalues supply $n$ independent eigenvectors and the matrix is diagonalizable. Jordan block sizes measure how eigenvectors are missing; with no deficiency, no block is larger than $1\times1$. Thus $J=\Lambda$, and diagonalization is the special case of Jordan form.
+> **Reference answer**: It is diagonal, with every block $1\times1$ — that is, $n$ blocks. Distinct eigenvalues have linearly independent eigenvectors, so $n$ distinct eigenvalues supply $n$ independent eigenvectors and the matrix is diagonalizable. Jordan block sizes measure how eigenvectors are missing; with no deficiency, no block is larger than $1\times1$. Thus $J=\Lambda$, and diagonalization is the special case of Jordan form.
 
 ## How this connects to the course
 

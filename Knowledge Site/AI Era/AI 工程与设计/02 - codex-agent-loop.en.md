@@ -2,7 +2,7 @@
 slug: 02-codex-agent-loop
 title: "Unrolling the Codex Agent Loop: Prompts, Caching, Compaction"
 summary: "How one user request becomes a chain of API calls: what goes into the prompt, how tool results are fed back, why every new request reuses the old prompt as an exact prefix, and what cache misses and compaction each solve."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: technical-tutorial
 categories: [ai-era]
 tags: [agent-loop, codex, tool-use, context-management]
@@ -40,11 +40,13 @@ One point is easy to miss: the agent's "output" is not limited to that message. 
 
 Codex talks to the **Responses API**. Three fields matter most:
 
-| Field | Purpose |
-| --- | --- |
-| `instructions` | System or developer instructions placed at the front of the model's context |
-| `tools` | The tools the model may call, described by JSON Schema |
-| `input` | A list of text, image, and file inputs |
+> **Architecture comparison: The three fields of a Responses API request**
+>
+> | Field | Purpose | Controlled by |
+> | --- | --- | --- |
+> | `instructions` | System or developer instructions placed at the front of the model's context | Client (a configured file or the model's `base_instructions`) |
+> | `tools` | The tools the model may call, described by JSON Schema | Client (built-in CLI tools, API, MCP servers) |
+> | `input` | A list of text, image, and file inputs | Assembled by the client, order below |
 
 Where `instructions` come from: if `~/.codex/config.toml` specifies `model_instructions_file`, that file is used; otherwise the model's own `base_instructions` apply (for example `gpt-5.2-codex_prompt.md` in the repository).
 
@@ -52,15 +54,16 @@ Where `instructions` come from: if `~/.codex/config.toml` specifies `model_instr
 
 ## How the initial prompt is assembled
 
-The user message is not the first item in `input`. Codex inserts several items ahead of it:
+The user message is not the first item in `input`. Codex inserts four items ahead of it, and only then appends the actual user message:
 
-1. **Permissions instructions** (`role=developer`): which folders the sandbox may write, whether there is network access, and when to ask the user for approval. It constrains only Codex's own `shell` tool; MCP tools are not sandboxed by Codex and must enforce their own guardrails.
-2. **Developer instructions** (optional, `role=developer`): the `developer_instructions` value from `config.toml`.
-3. **User instructions** (optional, `role=user`): aggregated from several sources, not a single file:
-   - `AGENTS.override.md` and `AGENTS.md` under `$CODEX_HOME`
-   - Walking from the project root to `cwd`, any `AGENTS.override.md`, `AGENTS.md`, or configured fallback filenames, with a default budget of 32 KiB
-   - If skills are configured: a short preamble, each skill's metadata, and instructions for using skills
-4. **Environment context** (`role=user`): the current working directory and shell.
+> **Architecture comparison: Assembly order of the initial prompt**
+>
+> | Order | Item | role | Content and source |
+> | --- | --- | --- | --- |
+> | 1 | Permissions instructions | `developer` | Which folders the sandbox may write, network access, when to ask for approval; constrains only the built-in `shell`, MCP tools are not sandboxed and enforce their own guardrails |
+> | 2 | Developer instructions (optional) | `developer` | `developer_instructions` from `config.toml` |
+> | 3 | User instructions (optional) | `user` | Aggregated: `AGENTS.override.md` and `AGENTS.md` under `$CODEX_HOME`; walking from the project root to `cwd`, any `AGENTS.override.md`, `AGENTS.md`, or configured fallbacks (32 KiB default budget); when skills are configured, a preamble plus each skill's metadata and usage notes |
+> | 4 | Environment context | `user` | Current working directory and shell |
 
 ```text
 <environment_context>
@@ -69,7 +72,7 @@ The user message is not the first item in `input`. Codex inserts several items a
 </environment_context>
 ```
 
-Only then is the actual user message appended. Each item is a JSON object with `type`, `role`, and `content`.
+Each item is a JSON object with `type`, `role`, and `content`.
 
 A subtlety: the order of the first three system-level items is decided by the **API server**, not the client. Of those three, only the system message content is server-controlled; `tools` and `instructions` are chosen by the client.
 
@@ -113,6 +116,8 @@ Prefix caching reuses work on input that has already been processed, which can l
 
 Caching only works on exact prefixes. Static content (instructions, examples) goes first; variable content goes last. Images and tool definitions must also be identical between requests.
 
+> **Key trade-off**: Replaying the full input every turn keeps requests fully stateless — the provider stores no session — at the price of request size growing linearly with turns and total bytes sent growing roughly quadratically. Prefix caching reuses work on input already processed and brings repeated-input cost and latency back to linear, but the model still generates new output and a cache hit does not shrink the request the client sends.
+
 ### What causes a cache miss
 
 - Changing the `tools` list mid-conversation.
@@ -126,6 +131,8 @@ The workable pattern is to record mid-conversation changes by **appending a new 
 - Sandbox or approval mode change: append a `role=developer` message in the same format as the original permissions item.
 - Working directory change: append a `role=user` message in the same format as the original environment context.
 
+> **Pitfall**: Any edit in the middle of the prompt breaks the exact prefix and invalidates the whole cache. Changing `tools` mid-conversation, switching the model, editing sandbox/approval mode or the working directory, and an MCP server changing its tool list via `notifications/tools/list_changed` (or enumerating tools in an unstable order) all do this. Record mid-conversation changes by appending a new message in the same format instead of editing an earlier item.
+
 ## Context window and compaction
 
 Even with caching, the prompt keeps growing and eventually hits the context window, which is shared by input and output. Codex's strategy: once token count exceeds a threshold, **compact** — replace `input` with a smaller list of items that represents the conversation, so the agent can continue with an understanding of what happened.
@@ -136,37 +143,37 @@ The [Responses API compaction guide](https://developers.openai.com/api/docs/guid
 
 Compaction is **lossy**: details are summarized away. It answers "can we keep going", not "is everything still here". Facts that must survive should live in files or `AGENTS.md`, not in the hope that history is never compacted.
 
-## Takeaways
-
-- One turn may contain many "inference → tool call" iterations, but always ends with an assistant message.
-- A request has `instructions`, `tools`, and `input`; Codex assembles `input` and places the user message after the system-level items.
-- After each tool call, the old prompt is an exact prefix of the new prompt, enabling cache hits.
-- Cache misses come mainly from changes to tools, model, sandbox, or cwd; MCP tool ordering is a classic trap.
-- Sampling dominates cost; caching turns quadratic growth into linear.
-- Compaction trades lossy summarization for the ability to continue, so durable facts belong in files.
+> **Key takeaway: Chapter summary**
+>
+> - One turn may contain many "inference → tool call" iterations, but always ends with an assistant message.
+> - A request has `instructions`, `tools`, and `input`; Codex assembles `input` and places the user message after the system-level items.
+> - After each tool call, the old prompt is an exact prefix of the new prompt, enabling cache hits.
+> - Cache misses come mainly from changes to tools, model, sandbox, or cwd; MCP tool ordering is a classic trap.
+> - Sampling dominates cost; caching turns quadratic growth into linear.
+> - Compaction trades lossy summarization for the ability to continue, so durable facts belong in files.
 
 ## Comprehension check
 
 **1. Why is the agent's "output" more than the final assistant message?**
 
-Reference answer: During the loop the agent executes tool calls, and tools can modify the local environment — writing files, editing code, running commands. Those side effects are the primary product of the work. The assistant message marks the end of the turn and returns control to the user ("I added the architecture.md you asked for"), but it does not represent the whole output.
+> **Reference answer**: During the loop the agent executes tool calls, and tools can modify the local environment — writing files, editing code, running commands. Those side effects are the primary product of the work. The assistant message marks the end of the turn and returns control to the user ("I added the architecture.md you asked for"), but it does not represent the whole output.
 
 **2. Why does the "old prompt is an exact prefix" property matter?**
 
-Reference answer: Prompt caching only hits on exact prefixes. After each tool call Codex appends the tool output to the end of the original prompt, leaving everything before it unchanged, so the next request can reuse the previous sampling computation and cost grows linearly instead of quadratically. Any edit in the middle — reordering tool definitions, for example — breaks the prefix and the cache.
+> **Reference answer**: Prompt caching only hits on exact prefixes. After each tool call Codex appends the tool output to the end of the original prompt, leaving everything before it unchanged, so the next request can reuse the previous sampling computation and cost grows linearly instead of quadratically. Any edit in the middle — reordering tool definitions, for example — breaks the prefix and the cache.
 
 **3. Name three operations that cause a cache miss and explain why.**
 
-Reference answer: First, changing the `tools` list mid-conversation, since tool definitions sit near the front and the prefix breaks immediately. Second, switching models, because model-specific instructions change the third prompt item. Third, changing sandbox configuration, approval mode, or working directory, which are recorded in system-level items; Codex appends new messages to avoid breaking the prefix, but editing the old items directly would invalidate it. MCP servers dynamically changing their tool list or ordering also causes misses.
+> **Reference answer**: First, changing the `tools` list mid-conversation, since tool definitions sit near the front and the prefix breaks immediately. Second, switching models, because model-specific instructions change the third prompt item. Third, changing sandbox configuration, approval mode, or working directory, which are recorded in system-level items; Codex appends new messages to avoid breaking the prefix, but editing the old items directly would invalidate it. MCP servers dynamically changing their tool list or ordering also causes misses.
 
 **4. Why did the Codex implementation in the article replay the full input each turn?**
 
-Reference answer: The client managed the history, so calls did not depend on persistent server-side conversation state. With roughly constant new content each turn, individual requests grew approximately linearly and the total bytes sent grew roughly quadratically. Current WebSocket continuation can also use `previous_response_id` on a live connection, under the conditions above.
+> **Reference answer**: The client managed the history, so calls did not depend on persistent server-side conversation state. With roughly constant new content each turn, individual requests grew approximately linearly and the total bytes sent grew roughly quadratically. Current WebSocket continuation can also use `previous_response_id` on a live connection, under the conditions above.
 
 **5. What does compaction solve, and what does it cost?**
 
-Reference answer: It solves unbounded prompt growth that would exceed the context window by replacing `input` with a smaller representative set of items (the newer endpoint returns items including a `type=compaction` item with `encrypted_content`) so the agent can continue. The cost is lossiness: details are summarized away, so facts that must persist should be written to files or `AGENTS.md` rather than relying on conversation history.
+> **Reference answer**: It solves unbounded prompt growth that would exceed the context window by replacing `input` with a smaller representative set of items (the newer endpoint returns items including a `type=compaction` item with `encrypted_content`) so the agent can continue. The cost is lossiness: details are summarized away, so facts that must persist should be written to files or `AGENTS.md` rather than relying on conversation history.
 
 **6. If you add a feature that changes the working directory mid-conversation, why not just edit the environment context item in `input`?**
 
-Reference answer: Because that breaks the "old prompt is a prefix of the new prompt" property and invalidates the entire cache, which is expensive in a long conversation. The correct approach is to append a new `role=user` message in the same format to record the change, leaving the prefix intact.
+> **Reference answer**: Because that breaks the "old prompt is a prefix of the new prompt" property and invalidates the entire cache, which is expensive in a long conversation. The correct approach is to append a new `role=user` message in the same format to record the change, leaving the prefix intact.

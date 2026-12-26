@@ -2,7 +2,7 @@
 slug: "07-ax-equals-zero"
 title: "Solving Ax = 0: Pivot Variables, Free Variables, and Special Solutions"
 summary: "Elimination produces echelon form; the number of pivot columns is the rank r, leaving n-r free variables. Set each free variable to 1 and the rest to 0 to get the special solutions spanning the nullspace."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -29,22 +29,13 @@ One key fact: **elimination does not change the nullspace**. Swapping rows and s
 | Time | Topic |
 | --- | --- |
 | 1:22 | Pivots and rank |
-| 3:55 | Elimination produces a zero row |
 | 4:59 | Pivot columns and free columns |
-| 6:12 | Echelon form |
 | 6:48 | The rank |
-| 8:13 | Finding pivots and free variables |
 | 9:22 | Setting a free variable to one |
-| 10:17 | Back substitution |
-| 12:14 | The null space is a line |
 | 15:10 | Special solutions |
-| 17:28 | Counting pivot and free variables |
 | 19:25 | Reduced row echelon form |
-| 21:53 | Eliminating upward to reach $R$ |
 | 29:54 | The null space matrix |
-| 33:08 | A second example |
 | 37:06 | The number of pivot columns equals the rank |
-| 41:28 | The identity block inside the solution |
 | 42:39 | Where the minus $F$ comes from |
 
 ## Example: a $3\times4$ matrix
@@ -116,7 +107,7 @@ $$
 
 "Free" means they may be assigned arbitrarily; the equations then determine the pivot variables uniquely.
 
-> **One-sentence summary:** Elimination finds the r genuinely independent equations; the remaining n-r directions are free choices, and they span the nullspace.
+> **Key takeaway**: Elimination finds the r genuinely independent equations; the remaining n-r directions are free choices, and they span the nullspace.
 
 ## Special solutions: give free variables 1 and 0
 
@@ -204,40 +195,41 @@ $$
 
 Read this with pivot columns first and free columns after: columns 1 and 3 make up $I$, columns 2 and 4 make up $F$. Laid out in their original order the four columns do not look like $\begin{bmatrix}I&F\end{bmatrix}$ — the block form is a reordered notation, not a literal layout.
 
-### Reading the nullspace off $R$
+> **Derivation**: Reading the nullspace off $R$
+>
+> Write $R\mathbf{x}=\mathbf{0}$ in blocks:
+>
+> $$
+> \begin{bmatrix}I&F\end{bmatrix}
+> \begin{bmatrix}\mathbf{x}_{\text{pivot}}\\ \mathbf{x}_{\text{free}}\end{bmatrix}
+> =\mathbf{0}.
+> $$
+>
+> So
+>
+> $$
+> \mathbf{x}_{\text{pivot}}+F\mathbf{x}_{\text{free}}=\mathbf{0}
+> \;\Longrightarrow\;
+> \mathbf{x}_{\text{pivot}}=-F\mathbf{x}_{\text{free}}.
+> $$
+>
+> Give the free variables the columns of the identity (one gets $1$, the rest $0$, then rotate), and the result is the **nullspace matrix**
+>
+> $$
+> N=\begin{bmatrix}-F\\ I\end{bmatrix}
+> =
+> \begin{bmatrix}
+> -2&2\\
+> 1&0\\
+> 0&-2\\
+> 0&1
+> \end{bmatrix}.
+> $$
+>
+> Its columns are exactly $\mathbf{s}_1,\mathbf{s}_2$. The "special solutions" are not a trick; they are $-F$ moved into the pivot-variable slots.
+>
+> This $4\times2$ matrix also has its rows put back in the original variable order: the two rows of $-F$ belong to $x_1$ and $x_3$, the two rows of $I$ to $x_2$ and $x_4$. Only when the pivot columns happen to be the first $r$ columns (as in the next example) can $[-F;I]$ be stacked literally block on block.
 
-Write $R\mathbf{x}=\mathbf{0}$ in blocks:
-
-$$
-\begin{bmatrix}I&F\end{bmatrix}
-\begin{bmatrix}\mathbf{x}_{\text{pivot}}\\ \mathbf{x}_{\text{free}}\end{bmatrix}
-=\mathbf{0}.
-$$
-
-So
-
-$$
-\mathbf{x}_{\text{pivot}}+F\mathbf{x}_{\text{free}}=\mathbf{0}
-\;\Longrightarrow\;
-\mathbf{x}_{\text{pivot}}=-F\mathbf{x}_{\text{free}}.
-$$
-
-Give the free variables the columns of the identity (one gets $1$, the rest $0$, then rotate), and the result is the **nullspace matrix**
-
-$$
-N=\begin{bmatrix}-F\\ I\end{bmatrix}
-=
-\begin{bmatrix}
--2&2\\
-1&0\\
-0&-2\\
-0&1
-\end{bmatrix}.
-$$
-
-Its columns are exactly $\mathbf{s}_1,\mathbf{s}_2$. The "special solutions" are not a trick; they are $-F$ moved into the pivot-variable slots.
-
-This $4\times2$ matrix also has its rows put back in the original variable order: the two rows of $-F$ belong to $x_1$ and $x_3$, the two rows of $I$ to $x_2$ and $x_4$. Only when the pivot columns happen to be the first $r$ columns (as in the next example) can $[-F;I]$ be stacked literally block on block.
 
 ## A second example: the transpose
 
@@ -353,51 +345,53 @@ Rank equals the number of pivots, and also the number of independent directions 
 - In rref, $R=[I\ F;0\ 0]$, and the nullspace matrix is $[-F;I]$.
 - $A$ and $A^T$ have the same rank.
 
+> **Pitfall**: Using the columns of the reduced matrix $R$ as the column space of the original matrix: row operations preserve the nullspace but change the column space, so take pivot columns of $A$.
+
 ## Check your understanding
 
 **1. For the first example, state the rank, pivot columns, and free columns, and explain why row three became a zero row.**
 
-Reference answer: The rank is $r=2$. The pivot columns are columns 1 and 3, so $x_1,x_3$ are pivot variables; columns 2 and 4 are free, so $x_2,x_4$ are free variables, $n-r=4-2=2$ of them.
-Row three became zero because it was already a combination of the first two rows:
-$$
-[3,6,8,10]=[1,2,2,2]+[2,4,6,8],
-$$
-i.e. $R_3=R_1+R_2$. Elimination performs $R_3\leftarrow R_3-3R_1$ and then $R_3\leftarrow R_3-R_2$, peeling off exactly that combination until the row vanishes. A zero row means the third equation adds no new information.
+> **Reference answer**: The rank is $r=2$. The pivot columns are columns 1 and 3, so $x_1,x_3$ are pivot variables; columns 2 and 4 are free, so $x_2,x_4$ are free variables, $n-r=4-2=2$ of them.
+> Row three became zero because it was already a combination of the first two rows:
+> $$
+> [3,6,8,10]=[1,2,2,2]+[2,4,6,8],
+> $$
+> i.e. $R_3=R_1+R_2$. Elimination performs $R_3\leftarrow R_3-3R_1$ and then $R_3\leftarrow R_3-R_2$, peeling off exactly that combination until the row vanishes. A zero row means the third equation adds no new information.
 
 **2. Derive the nullspace matrix $[-F;I]$ from the block structure of $R$.**
 
-Reference answer: Write $R=[I\ \ F]$ and $\mathbf{x}=[\mathbf{x}_{\text{pivot}};\mathbf{x}_{\text{free}}]$. Then $R\mathbf{x}=\mathbf{0}$ becomes
-$$
-I\,\mathbf{x}_{\text{pivot}}+F\,\mathbf{x}_{\text{free}}=\mathbf{0}
-\;\Longrightarrow\;
-\mathbf{x}_{\text{pivot}}=-F\,\mathbf{x}_{\text{free}}.
-$$
-Free variables are arbitrary and determine the pivot variables. Taking $\mathbf{x}_{\text{free}}$ to be the columns of the identity (first free variable 1 and the rest 0, then rotate) produces the columns $[-F]$ stacked on $I$:
-$$
-N=\begin{bmatrix}-F\\ I\end{bmatrix}.
-$$
-Each column is one special solution, and there are $n-r$ of them, the dimension of the nullspace. Here $F=\begin{bmatrix}2&-2\\0&2\end{bmatrix}$, so $N=\begin{bmatrix}-2&2\\1&0\\0&-2\\0&1\end{bmatrix}$, whose columns are exactly $\mathbf{s}_1,\mathbf{s}_2$.
+> **Reference answer**: Write $R=[I\ \ F]$ and $\mathbf{x}=[\mathbf{x}_{\text{pivot}};\mathbf{x}_{\text{free}}]$. Then $R\mathbf{x}=\mathbf{0}$ becomes
+> $$
+> I\,\mathbf{x}_{\text{pivot}}+F\,\mathbf{x}_{\text{free}}=\mathbf{0}
+> \;\Longrightarrow\;
+> \mathbf{x}_{\text{pivot}}=-F\,\mathbf{x}_{\text{free}}.
+> $$
+> Free variables are arbitrary and determine the pivot variables. Taking $\mathbf{x}_{\text{free}}$ to be the columns of the identity (first free variable 1 and the rest 0, then rotate) produces the columns $[-F]$ stacked on $I$:
+> $$
+> N=\begin{bmatrix}-F\\ I\end{bmatrix}.
+> $$
+> Each column is one special solution, and there are $n-r$ of them, the dimension of the nullspace. Here $F=\begin{bmatrix}2&-2\\0&2\end{bmatrix}$, so $N=\begin{bmatrix}-2&2\\1&0\\0&-2\\0&1\end{bmatrix}$, whose columns are exactly $\mathbf{s}_1,\mathbf{s}_2$.
 
 **3. In the second example, why is the rank still $2$ after the row exchange?**
 
-Reference answer: A row exchange only reorders the equations; equivalently it left-multiplies by an invertible permutation matrix, so it neither creates nor destroys pivots. Before the swap the second pivot slot was zero with a nonzero $2$ below it; after the swap that $2$ is the pivot, and further elimination zeros row four. Two pivots remain:
-$$
-U=\begin{bmatrix}1&2&3\\0&2&2\\0&0&0\\0&0&0\end{bmatrix}.
-$$
-Consistently, this matrix is $A^T$ of the earlier matrix, which had rank $2$; transposition preserves rank.
+> **Reference answer**: A row exchange only reorders the equations; equivalently it left-multiplies by an invertible permutation matrix, so it neither creates nor destroys pivots. Before the swap the second pivot slot was zero with a nonzero $2$ below it; after the swap that $2$ is the pivot, and further elimination zeros row four. Two pivots remain:
+> $$
+> U=\begin{bmatrix}1&2&3\\0&2&2\\0&0&0\\0&0&0\end{bmatrix}.
+> $$
+> Consistently, this matrix is $A^T$ of the earlier matrix, which had rank $2$; transposition preserves rank.
 
 **4. If $A$ is $5\times7$ with rank $3$, what is the dimension of its nullspace?**
 
-Reference answer: With $n=7$ columns and $r=3$ pivots, the number of free variables is
-$$
-n-r=7-3=4,
-$$
-so $N(A)$ is a four-dimensional subspace of $R^7$. Intuitively, only three of the seven unknowns are pinned down by independent equations; four directions remain free, one special solution each.
+> **Reference answer**: With $n=7$ columns and $r=3$ pivots, the number of free variables is
+> $$
+> n-r=7-3=4,
+> $$
+> so $N(A)$ is a four-dimensional subspace of $R^7$. Intuitively, only three of the seven unknowns are pinned down by independent equations; four directions remain free, one special solution each.
 
 **5. Why does elimination preserve the nullspace but change the column space? Give a concrete change for each.**
 
-Reference answer: The nullspace is preserved because every row operation is invertible: if $A\mathbf{x}=\mathbf{0}$ then the operated system still holds, and reversing the operation recovers $A\mathbf{x}=\mathbf{0}$ from $U\mathbf{x}=\mathbf{0}$. The solution sets coincide.
-The column space changes because row operations recombine rows. In the example, the first column of $A$ is $[1,2,3]^T$, which is in $C(A)$; but every column of $U$ has zero third component, so $C(U)$ contains only vectors with third component zero, and $[1,2,3]^T\notin C(U)$. Hence $C(A)\ne C(U)$ even though the nullspaces agree. The slogan: row operations preserve the nullspace and change the column space; column operations do the reverse.
+> **Reference answer**: The nullspace is preserved because every row operation is invertible: if $A\mathbf{x}=\mathbf{0}$ then the operated system still holds, and reversing the operation recovers $A\mathbf{x}=\mathbf{0}$ from $U\mathbf{x}=\mathbf{0}$. The solution sets coincide.
+> The column space changes because row operations recombine rows. In the example, the first column of $A$ is $[1,2,3]^T$, which is in $C(A)$; but every column of $U$ has zero third component, so $C(U)$ contains only vectors with third component zero, and $[1,2,3]^T\notin C(U)$. Hence $C(A)\ne C(U)$ even though the nullspaces agree. The slogan: row operations preserve the nullspace and change the column space; column operations do the reverse.
 
 ## How it connects
 

@@ -2,7 +2,7 @@
 slug: "08-matrix-exponential"
 title: "Matrix Exponentials: Raising e to a Matrix"
 summary: "e^{Mt} is not repeated multiplication but a matrix substituted into the Taylor series. It turns out to be the solution operator for dx/dt = Mx: apply it to an initial vector and you get the state at time t. For a rotation matrix, both the series and the geometry give a rotation matrix."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [matrix-exponential, linear-systems, rotation, vector-field]
@@ -27,6 +27,8 @@ Three questions drive the lecture:
 3. Is there a way to **see** what it does?
 
 The answer to the third is vector fields and flow, and it is the most rewarding part.
+
+> **Key takeaway**: $e^{Mt}$ is the matrix obtained by substituting $Mt$ into the Taylor series of $e^x$; acting on an initial vector it gives the solution $\mathbf x(t)=e^{Mt}\mathbf x_0$ of $\dot{\mathbf x}=M\mathbf x$.
 
 ## Timeline
 
@@ -135,7 +137,7 @@ Start with $\dot x=rx$. Larger values grow faster, producing an ever-steepening 
 
 The pattern — rate proportional to the value — is everywhere: compound interest, early population growth, the early phase of an epidemic.
 
-Everyone learns that $\frac{d}{dt}e^{rt}=re^{rt}$, but the better reading is that **the equation has many solutions, one per initial value**:
+Everyone learns that $\dfrac{d}{dt}e^{rt}=re^{rt}$, but the better reading is that **the equation has many solutions, one per initial value**:
 
 $$
 x(t)=x_0e^{rt}.
@@ -220,25 +222,27 @@ So even without computing the exponential, the outcome is predictable: $e^{Mt}$ 
 
 ## Why it really solves the equation
 
-Write out the series for $e^{Mt}$ and multiply by the initial vector on the right:
+> **Proof**: Write out the series for $e^{Mt}$ and multiply by the initial vector on the right:
+>
+> $$
+> \mathbf x(t)=\left(I+Mt+\frac{M^2t^2}{2!}+\frac{M^3t^3}{3!}+\cdots\right)\mathbf x_0 .
+> $$
+>
+> Differentiate with respect to $t$. Since $M$ is constant, the power rule applies to the powers of $t$:
+>
+> $$
+> \dot{\mathbf x}=\left(M+M^2t+\frac{M^3t^2}{2!}+\cdots\right)\mathbf x_0 .
+> $$
+>
+> The power rule cancels the factorials neatly, and every term carries an extra $M$ that factors out on the left:
+>
+> $$
+> \dot{\mathbf x}=M\left(I+Mt+\frac{M^2t^2}{2!}+\cdots\right)\mathbf x_0=M\mathbf x .
+> $$
+>
+> So it does satisfy the equation. (Convergence is the detail swept under the rug, but the main idea is here.)
 
-$$
-\mathbf x(t)=\left(I+Mt+\frac{M^2t^2}{2!}+\frac{M^3t^3}{3!}+\cdots\right)\mathbf x_0 .
-$$
-
-Differentiate with respect to $t$. Since $M$ is constant, the power rule applies to the powers of $t$:
-
-$$
-\dot{\mathbf x}=\left(M+M^2t+\frac{M^3t^2}{2!}+\cdots\right)\mathbf x_0 .
-$$
-
-The power rule cancels the factorials neatly, and every term carries an extra $M$ that factors out on the left:
-
-$$
-\dot{\mathbf x}=M\left(I+Mt+\frac{M^2t^2}{2!}+\cdots\right)\mathbf x_0=M\mathbf x .
-$$
-
-So it does satisfy the equation. (Convergence is the detail swept under the rug, but the main idea is here.)
+> **Pitfall**: $e^{Mt}$ is defined only for square matrices because powers $M^k$ are required, and it is not the entrywise exponential. For a 90-degree rotation the series reduces to $\cos$ and $\sin$ because $M^4=I$ cycles the powers.
 
 ## Takeaways
 
@@ -257,23 +261,23 @@ So it does satisfy the equation. (Convergence is the detail swept under the rug,
 
 **1. Why is the matrix exponential defined only for square matrices?**
 
-Reference answer: the definition rests on powers $M^2,M^3,\dots$, and the product $AB$ is defined only when the number of columns of $A$ equals the number of rows of $B$. For $M$ to multiply itself, it must have as many rows as columns. The constant term of the series is also the identity matrix $I$, which again presupposes a square shape.
+> **Reference answer**: the definition rests on powers $M^2,M^3,\dots$, and the product $AB$ is defined only when the number of columns of $A$ equals the number of rows of $B$. For $M$ to multiply itself, it must have as many rows as columns. The constant term of the series is also the identity matrix $I$, which again presupposes a square shape.
 
 **2. How does $e^{Mt}$ relate to the scalar $e^{rt}$, and why insist that the exponential is not "the solution"?**
 
-Reference answer: in one dimension $M$ reduces to a scalar $r$ and $e^{Mt}$ becomes $e^{rt}$. But $e^{rt}$ is only the solution with initial value $1$; the general solution is $x_0e^{rt}$, so the exponential acts as an operator carrying an initial value to a solution. The matrix case makes this plain: $e^{Mt}$ is a matrix and must be applied to a vector $\mathbf x_0$ before it produces a trajectory.
+> **Reference answer**: in one dimension $M$ reduces to a scalar $r$ and $e^{Mt}$ becomes $e^{rt}$. But $e^{rt}$ is only the solution with initial value $1$; the general solution is $x_0e^{rt}$, so the exponential acts as an operator carrying an initial value to a solution. The matrix case makes this plain: $e^{Mt}$ is a matrix and must be applied to a vector $\mathbf x_0$ before it produces a trajectory.
 
 **3. Geometrically, why does $\dot{\mathbf x}=M\mathbf x$ with a 90-degree rotation matrix produce circular motion?**
 
-Reference answer: the equation demands that velocity be the position rotated by 90 degrees, hence perpendicular to it. The rate of change of the squared length is twice the dot product of position and velocity, which vanishes when they are perpendicular, so the length is constant and the path lies on a circle about the origin. Rotation preserves length, so the speed equals the distance from the origin, giving constant arc-length rate: uniform circular motion at one radian per unit time.
+> **Reference answer**: the equation demands that velocity be the position rotated by 90 degrees, hence perpendicular to it. The rate of change of the squared length is twice the dot product of position and velocity, which vanishes when they are perpendicular, so the length is constant and the path lies on a circle about the origin. Rotation preserves length, so the speed equals the distance from the origin, giving constant arc-length rate: uniform circular motion at one radian per unit time.
 
 **4. Why do powers of the matrix cycle every four steps when computing $e^{Mt}$?**
 
-Reference answer: because $M$ represents a 90-degree rotation, and four successive applications restore the original state, so $M^4=I$. Then $M^2=-I$, $M^3=-M$, $M^4=I$, and the pattern repeats. Even powers collect into multiples of $I$ and odd powers into multiples of $M$, producing the Taylor series of $\cos t$ and $\sin t$ respectively, which together give the rotation matrix.
+> **Reference answer**: because $M$ represents a 90-degree rotation, and four successive applications restore the original state, so $M^4=I$. Then $M^2=-I$, $M^3=-M$, $M^4=I$, and the pattern repeats. Even powers collect into multiples of $I$ and odd powers into multiples of $M$, producing the Taylor series of $\cos t$ and $\sin t$ respectively, which together give the rotation matrix.
 
 **5. In the flow picture, what does $e^{Mt}$ mean, and why does the saddle example stretch in one direction and squeeze in another?**
 
-Reference answer: drawing $M\mathbf v$ at every point gives a velocity field, and $e^{Mt}$ is the map obtained by flowing each initial point along that field for time $t$. A saddle matrix has one positive and one negative eigenvalue: along the positive eigenvector, velocity points the same way as position, so the point accelerates outward (stretch); along the negative eigenvector, velocity opposes position, so it slows and approaches zero (squeeze). The net effect is expansion along one direction and contraction along the other.
+> **Reference answer**: drawing $M\mathbf v$ at every point gives a velocity field, and $e^{Mt}$ is the map obtained by flowing each initial point along that field for time $t$. A saddle matrix has one positive and one negative eigenvalue: along the positive eigenvector, velocity points the same way as position, so the point accelerates outward (stretch); along the negative eigenvector, velocity opposes position, so it slows and approaches zero (squeeze). The net effect is expansion along one direction and contraction along the other.
 
 ## How it connects
 

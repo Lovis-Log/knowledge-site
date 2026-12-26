@@ -2,7 +2,7 @@
 slug: "08-ax-equals-b"
 title: "Solving Ax = b: Particular Solution Plus Nullspace, and What Rank Decides"
 summary: "Eliminate the augmented matrix; zero rows give the solvability condition. Set free variables to zero for a particular solution, then add the nullspace. The relation between r, m, and n fixes the number of solutions."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -32,23 +32,13 @@ This structure recurs throughout the course, because every linear solution set i
 | Time | Topic |
 | --- | --- |
 | 1:35 | The condition on $\mathbf{b}$ for solvability |
-| 3:20 | The augmented matrix |
 | 6:16 | The right-hand side after elimination |
-| 7:52 | Finding a particular solution |
-| 12:44 | Identifying the free variables |
 | 14:16 | Back substitution gives the particular solution |
-| 15:42 | Finding all solutions |
 | 17:17 | Particular plus null space |
-| 21:14 | Plotting the solution set |
 | 22:16 | The solution set is not a subspace |
-| 24:57 | An $m\times n$ matrix of rank $r$ |
 | 26:14 | At most $n$ pivots |
-| 27:35 | Full column rank: zero or one solution |
-| 28:33 | Full row rank: infinitely many solutions |
 | 31:06 | An example of rank one |
-| 35:42 | Every row has a pivot |
 | 37:00 | Counting free variables |
-| 41:54 | The solvability condition |
 | 45:53 | Why the solution is always infinite |
 
 ## The example: same matrix as last time
@@ -110,7 +100,7 @@ $$
 
 Exactly the predicted condition.
 
-> **One-sentence summary:** If a combination of the left-hand rows gives a zero row, the same combination of the right-hand side must give zero, or there is no solution.
+> **Key takeaway**: If a combination of the left-hand rows gives a zero row, the same combination of the right-hand side must give zero, or there is no solution.
 
 ### Choose a $\mathbf{b}$ that satisfies it
 
@@ -183,24 +173,25 @@ $$
 \mathbf{x}=
 \mathbf{x}_p+c_1\mathbf{s}_1+c_2\mathbf{s}_2
 =
-\begin{bmatrix}-2\\0\\3/2\\0\end{bmatrix}
+\begin{bmatrix}-2\\0\\\frac{3}{2}\\0\end{bmatrix}
 +c_1\begin{bmatrix}-2\\1\\0\\0\end{bmatrix}
 +c_2\begin{bmatrix}2\\0\\-2\\1\end{bmatrix}.
 $$
 
-### Why adding is valid
+> **Derivation**: Why adding is valid
+>
+> $$
+> A(\mathbf{x}_p+\mathbf{x}_n)=A\mathbf{x}_p+A\mathbf{x}_n=\mathbf{b}+\mathbf{0}=\mathbf{b}.
+> $$
+>
+> Conversely, if $\mathbf{x}$ and $\mathbf{x}_p$ are both solutions, then
+>
+> $$
+> A(\mathbf{x}-\mathbf{x}_p)=\mathbf{b}-\mathbf{b}=\mathbf{0},
+> $$
+>
+> so $\mathbf{x}-\mathbf{x}_p$ lies in the nullspace. **The general solution is the particular solution plus the nullspace, and nothing else.**
 
-$$
-A(\mathbf{x}_p+\mathbf{x}_n)=A\mathbf{x}_p+A\mathbf{x}_n=\mathbf{b}+\mathbf{0}=\mathbf{b}.
-$$
-
-Conversely, if $\mathbf{x}$ and $\mathbf{x}_p$ are both solutions, then
-
-$$
-A(\mathbf{x}-\mathbf{x}_p)=\mathbf{b}-\mathbf{b}=\mathbf{0},
-$$
-
-so $\mathbf{x}-\mathbf{x}_p$ lies in the nullspace. **The general solution is the particular solution plus the nullspace, and nothing else.**
 
 ### The geometry
 
@@ -319,45 +310,47 @@ One sentence: **rank tells you the structure of the solution set; the actual ent
 - The solution set is a translate of the nullspace; it misses the origin, so it is not a subspace.
 - Full column rank: zero or one. Full row rank: always infinitely many. Full square rank: exactly one. General: zero or infinitely many.
 
+> **Pitfall**: Confusing "infinitely many solutions" with "always solvable": full column rank gives zero or one solution, full row rank gives infinitely many, and the general case gives zero or infinitely many.
+
 ## Check your understanding
 
 **1. For $\mathbf{b}=(1,5,6)$, verify that elimination produces $(1,3,0)$ and find the particular solution.**
 
-Reference answer: Elimination acts on the right-hand side as $b_2\leftarrow b_2-2b_1=5-2=3$ and $b_3\leftarrow b_3-b_2-b_1=6-5-1=0$, so the right side becomes $(1,3,0)$. The system is
-$$
-x_1+2x_2+2x_3+2x_4=1,\qquad 2x_3+4x_4=3 .
-$$
-Set the free variables $x_2=x_4=0$. The second equation gives $x_3=\dfrac{3}{2}$; back-substitution gives $x_1=1-2\cdot\frac32=-2$. So $\mathbf{x}_p=(-2,0,\dfrac{3}{2},0)^T$.
+> **Reference answer**: Elimination acts on the right-hand side as $b_2\leftarrow b_2-2b_1=5-2=3$ and $b_3\leftarrow b_3-b_2-b_1=6-5-1=0$, so the right side becomes $(1,3,0)$. The system is
+> $$
+> x_1+2x_2+2x_3+2x_4=1,\qquad 2x_3+4x_4=3 .
+> $$
+> Set the free variables $x_2=x_4=0$. The second equation gives $x_3=\dfrac{3}{2}$; back-substitution gives $x_1=1-2\cdot\dfrac{3}{2}=-2$. So $\mathbf{x}_p=(-2,0,\dfrac{3}{2},0)^T$.
 
 **2. Why does "particular plus nullspace" cover every solution? Prove both directions.**
 
-Reference answer: Let $\mathbf{x}_p$ be any particular solution.
-Sufficiency: for any $\mathbf{x}_n\in N(A)$,
-$$
-A(\mathbf{x}_p+\mathbf{x}_n)=A\mathbf{x}_p+A\mathbf{x}_n=\mathbf{b}+\mathbf{0}=\mathbf{b},
-$$
-so every $\mathbf{x}_p+\mathbf{x}_n$ is a solution.
-Necessity: if $\mathbf{x}$ is also a solution, then
-$$
-A(\mathbf{x}-\mathbf{x}_p)=A\mathbf{x}-A\mathbf{x}_p=\mathbf{b}-\mathbf{b}=\mathbf{0},
-$$
-so $\mathbf{x}-\mathbf{x}_p\in N(A)$, i.e. $\mathbf{x}=\mathbf{x}_p+\mathbf{x}_n$. Together the two directions show the solution set is exactly $\mathbf{x}_p+N(A)$, with nothing missing.
+> **Reference answer**: Let $\mathbf{x}_p$ be any particular solution.
+> Sufficiency: for any $\mathbf{x}_n\in N(A)$,
+> $$
+> A(\mathbf{x}_p+\mathbf{x}_n)=A\mathbf{x}_p+A\mathbf{x}_n=\mathbf{b}+\mathbf{0}=\mathbf{b},
+> $$
+> so every $\mathbf{x}_p+\mathbf{x}_n$ is a solution.
+> Necessity: if $\mathbf{x}$ is also a solution, then
+> $$
+> A(\mathbf{x}-\mathbf{x}_p)=A\mathbf{x}-A\mathbf{x}_p=\mathbf{b}-\mathbf{b}=\mathbf{0},
+> $$
+> so $\mathbf{x}-\mathbf{x}_p\in N(A)$, i.e. $\mathbf{x}=\mathbf{x}_p+\mathbf{x}_n$. Together the two directions show the solution set is exactly $\mathbf{x}_p+N(A)$, with nothing missing.
 
 **3. How many solutions can a $4\times2$ matrix have? What does it depend on?**
 
-Reference answer: Here $m=4>n=2$, so either $r=n=2$ or $r<2$. If $r=2$ (full column rank) there are no free variables and $N(A)=\{\mathbf{0}\}$, but four equations may still contradict each other, so the count is $0$ or $1$. If $r<2$, elimination produces a zero row, which may make the system inconsistent; once it is consistent, the number of free variables is $n-r\ge1$, so there are infinitely many solutions. Hence the possibilities are $0$, $1$, or infinitely many — determined by the rank $r$ and by whether $\mathbf{b}$ lies in the column space $C(A)$.
+> **Reference answer**: Here $m=4>n=2$, so either $r=n=2$ or $r<2$. If $r=2$ (full column rank) there are no free variables and $N(A)=\{\mathbf{0}\}$, but four equations may still contradict each other, so the count is $0$ or $1$. If $r<2$, elimination produces a zero row, which may make the system inconsistent; once it is consistent, the number of free variables is $n-r\ge1$, so there are infinitely many solutions. Hence the possibilities are $0$, $1$, or infinitely many — determined by the rank $r$ and by whether $\mathbf{b}$ lies in the column space $C(A)$.
 
 **4. Can a $2\times4$ matrix be unsolvable? Why or why not?**
 
-Reference answer: Yes, but only when $r<m=2$. Then elimination creates a zero row, and the right-hand side must satisfy the corresponding compatibility condition. Counterexample:
-$$
-A=\begin{bmatrix}1&0&0&0\\1&0&0&0\end{bmatrix},\qquad \mathbf{b}=\begin{bmatrix}1\\2\end{bmatrix}.
-$$
-The two rows coincide while the right-hand entries differ, so there is no solution. If $r=m=2$ (full row rank), every row has a pivot and no zero row appears, so every $\mathbf{b}$ is solvable; and since $n-r=2$ there are two free variables, so the solution is always infinite.
+> **Reference answer**: Yes, but only when $r<m=2$. Then elimination creates a zero row, and the right-hand side must satisfy the corresponding compatibility condition. Counterexample:
+> $$
+> A=\begin{bmatrix}1&0&0&0\\1&0&0&0\end{bmatrix},\qquad \mathbf{b}=\begin{bmatrix}1\\2\end{bmatrix}.
+> $$
+> The two rows coincide while the right-hand entries differ, so there is no solution. If $r=m=2$ (full row rank), every row has a pivot and no zero row appears, so every $\mathbf{b}$ is solvable; and since $n-r=2$ there are two free variables, so the solution is always infinite.
 
 **5. Use the rank conditions to explain why an invertible square matrix has a unique solution for every $\mathbf{b}$.**
 
-Reference answer: An invertible square matrix has $r=m=n$. The condition $r=m$ means elimination produces no zero row, so no $\mathbf{b}$ can create a contradiction — a solution always exists. The condition $r=n$ means there are no free variables and the nullspace is trivial, so the solution is unique. Together: exactly one solution for every $\mathbf{b}$, namely $\mathbf{x}=A^{-1}\mathbf{b}$.
+> **Reference answer**: An invertible square matrix has $r=m=n$. The condition $r=m$ means elimination produces no zero row, so no $\mathbf{b}$ can create a contradiction — a solution always exists. The condition $r=n$ means there are no free variables and the nullspace is trivial, so the solution is unique. Together: exactly one solution for every $\mathbf{b}$, namely $\mathbf{x}=A^{-1}\mathbf{b}$.
 
 ## How it connects
 

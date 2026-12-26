@@ -2,7 +2,7 @@
 slug: 18-taylor-riemann
 title: "Taylor Remainders and Riemann Integrals: From Approximation to Area"
 summary: "Cauchy's mean value theorem first proves L'Hôpital's rule. Two examples then calibrate Taylor remainders: the exponential is approximated extremely well, while e^{-1/x^2} shows that smoothness does not guarantee approximation. The lecture closes by building the Riemann integral from partitions, upper and lower sums, and a refinement lemma."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [real-analysis, taylor-series, lhopital, riemann-integral]
@@ -29,13 +29,9 @@ The first half is estimation, the second half is construction; both turn "infini
 | Time | Topic |
 | --- | --- |
 | 0:00 | Recap of the mean value theorem and Cauchy's version; $g(x)=x$ recovers the ordinary theorem |
-| 6:20 | Statement of L'Hôpital's rule ($\dfrac{0}{0}$ case) |
 | 10:08 | Proof via Cauchy's mean value theorem |
-| 18:37 | Student question: why is $g(x)-g(y)\ne0$? |
 | 19:59 | Review of Taylor polynomials and the remainder |
 | 27:32 | Example 1: estimating the remainder for $e^x$ |
-| 34:05 | Example 2: $e^{-\frac{1}{x^2}}$, whose Taylor polynomial vanishes |
-| 37:00 | For a fixed $\varepsilon$, how far from the expansion point can one go? |
 | 40:43 | The idea of the Riemann integral; the only known area |
 | 44:05 | Partitions and refinements |
 | 50:06 | Upper and lower sums; computing $x^2+1$ on $[-2,2]$ |
@@ -67,15 +63,15 @@ which is the ordinary theorem. Cauchy's form is genuinely stronger; the gain onl
 
 ## L'Hôpital's rule
 
-**Theorem ($\dfrac{0}{0}$ case).** Let $f,g$ be differentiable on $(a,b)$, with $g(x)\ne0$ and $g'(x)\ne0$ for every $x\in(a,b)$. If
-
-$$
-\lim_{x\to a}f(x)=0,
-\qquad
-\lim_{x\to a}g(x)=0,
-\qquad
-\lim_{x\to a}\frac{f'(x)}{g'(x)}=L,
-$$
+> **Theorem ($\dfrac{0}{0}$ case)**: Let $f,g$ be differentiable on $(a,b)$, with $g(x)\ne0$ and $g'(x)\ne0$ for every $x\in(a,b)$. If
+>
+> $$
+> \lim_{x\to a}f(x)=0,
+> \qquad
+> \lim_{x\to a}g(x)=0,
+> \qquad
+> \lim_{x\to a}\frac{f'(x)}{g'(x)}=L,
+> $$
 
 then
 
@@ -85,35 +81,35 @@ $$
 
 All three hypotheses matter: both functions tend to zero (otherwise the quotient is not indeterminate), the denominator and its derivative never vanish (otherwise neither the quotient nor Cauchy's theorem applies), and the ratio of derivatives has a limit.
 
-**Proof.** Fix $x\in(a,b)$ and choose $y$ with $a<y<x$. Apply Cauchy's mean value theorem to $f,g$ on $[y,x]$: there is $x_0\in(y,x)$ with
-
-$$
-f'(x_0)\big(g(x)-g(y)\big)=g'(x_0)\big(f(x)-f(y)\big).
-$$
-
-Since $g(x)\ne0$ and $g(y)\to0$ as $y\to a$, for $y$ close enough to $a$ we have $g(x)-g(y)\ne0$. Dividing,
-
-$$
-\frac{f'(x_0)}{g'(x_0)}
-=
-\frac{f(x)-f(y)}{g(x)-g(y)} .
-$$
-
-Now let $y\to a$. The right side tends to $\dfrac{f(x)}{g(x)}$, because the numerator and denominator tend to $f(x)$ and $g(x)$. On the left, $x_0$ lies in $(y,x)$, so as $y\to a$ the point $x_0$ tends to $a$ as well.
-
-Care is needed here: $x_0$ depends on $y$ and does not simply equal $a$. The rigorous route is an $\varepsilon$ argument. Given $\varepsilon>0$, the hypothesis on $\dfrac{f'}{g'}$ gives $\delta>0$ such that $|z-a|<\delta$ implies $|f'\dfrac{z}{g'(z)}-L|<\varepsilon$. Fix $x$ with $x<a+\delta$ and take $y$ with $a<y<a+\delta$; then $x_0\in(y,x)$ also lies in $(a,a+\delta)$, so
-
-$$
-\left|\frac{f'(x_0)}{g'(x_0)}-L\right|<\varepsilon .
-$$
-
-Now send $y\to a$. By the identity above, the left side equals $\left|\frac{f(x)-f(y)}{g(x)-g(y)}-L\right|$, which tends to $\left|\frac{f(x)}{g(x)}-L\right|$, hence
-
-$$
-\left|\frac{f(x)}{g(x)}-L\right|\le\varepsilon .
-$$
-
-This holds for every $x$ close enough to $a$, and $\varepsilon$ is arbitrary, so $\lim_{x\to a}f(x)/g(x)=L$. $\square$
+> **Proof**: Fix $x\in(a,b)$ and choose $y$ with $a<y<x$. Apply Cauchy's mean value theorem to $f,g$ on $[y,x]$: there is $x_0\in(y,x)$ with
+>
+> $$
+> f'(x_0)\big(g(x)-g(y)\big)=g'(x_0)\big(f(x)-f(y)\big).
+> $$
+>
+> Since $g(x)\ne0$ and $g(y)\to0$ as $y\to a$, for $y$ close enough to $a$ we have $g(x)-g(y)\ne0$. Dividing,
+>
+> $$
+> \frac{f'(x_0)}{g'(x_0)}
+> =
+> \frac{f(x)-f(y)}{g(x)-g(y)} .
+> $$
+>
+> Now let $y\to a$. The right side tends to $\dfrac{f(x)}{g(x)}$, because the numerator and denominator tend to $f(x)$ and $g(x)$. On the left, $x_0$ lies in $(y,x)$, so as $y\to a$ the point $x_0$ tends to $a$ as well.
+>
+> Care is needed here: $x_0$ depends on $y$ and does not simply equal $a$. The rigorous route is an $\varepsilon$ argument. Given $\varepsilon>0$, the hypothesis on $\dfrac{f'}{g'}$ gives $\delta>0$ such that $|z-a|<\delta$ implies $|f'\dfrac{z}{g'(z)}-L|<\varepsilon$. Fix $x$ with $x<a+\delta$ and take $y$ with $a<y<a+\delta$; then $x_0\in(y,x)$ also lies in $(a,a+\delta)$, so
+>
+> $$
+> \left|\frac{f'(x_0)}{g'(x_0)}-L\right|<\varepsilon .
+> $$
+>
+> Now send $y\to a$. By the identity above, the left side equals $\left|\dfrac{f(x)-f(y)}{g(x)-g(y)}-L\right|$, which tends to $\left|\dfrac{f(x)}{g(x)}-L\right|$, hence
+>
+> $$
+> \left|\frac{f(x)}{g(x)}-L\right|\le\varepsilon .
+> $$
+>
+> This holds for every $x$ close enough to $a$, and $\varepsilon$ is arbitrary, so $\lim_{x\to a}\dfrac{f(x)}{g(x)}=L$. $\square$
 
 The second version (as $x\to\infty$, or $\dfrac{\infty}{\infty}$) is analogous and was skipped in class.
 
@@ -134,6 +130,12 @@ R_k(x)=\frac{f^{(k)}(c)}{k!}(x-a)^k .
 $$
 
 The hypothesis is used here to make $f^{(k)}(c)$ meaningful: $c$ lies inside the interval, where $f^{(k)}$ exists. The polynomial is easy to evaluate; the error is controlled by $R_k$. But the location of $c$ is unknown — only that it lies between $a$ and $x$. All work with remainders is therefore about eliminating $c$.
+
+Drag the probe point $x$ and increase the order $n$ to compare the Taylor polynomial with the function and read how the remainder $|R_n(x)|$ decays with order and distance from the expansion point.
+
+```interactive
+scene: taylor-approx
+```
 
 ## Example 1: the exponential
 
@@ -292,29 +294,29 @@ The gap of $8$ is large because only four intervals are used. Refining shrinks t
 
 ## The refinement lemma
 
-**Lemma.** If $P_2$ refines $P_1$, then
-
-$$
-L(f,P_1)\le L(f,P_2)\le U(f,P_2)\le U(f,P_1).
-$$
+> **Lemma**: If $P_2$ refines $P_1$, then
+>
+> $$
+> L(f,P_1)\le L(f,P_2)\le U(f,P_2)\le U(f,P_1).
+> $$
 
 Refinement only raises lower sums and lowers upper sums.
 
-**Proof (upper sums).** Compare interval by interval. If $P_2$ adds no point inside $[x_{i-1},x_i]$, the contributions agree. If it adds a point $y$, the contribution of $P_2$ there is
-
-$$
-\sup_{[x_{i-1},y]}f\cdot(y-x_{i-1})
-+
-\sup_{[y,x_i]}f\cdot(x_i-y).
-$$
-
-Both subintervals lie inside $[x_{i-1},x_i]$, so each supremum is at most $M_i$. Therefore the expression is
-
-$$
-\le M_i(y-x_{i-1})+M_i(x_i-y)=M_i(x_i-x_{i-1}),
-$$
-
-exactly the contribution of $P_1$. If several points are inserted in the same piece, add them one at a time and repeat the argument; summing over intervals gives $U(f,P_2)\le U(f,P_1)$. Replacing sup by inf reverses the inequalities for lower sums. $\square$
+> **Proof** (upper sums): Compare interval by interval. If $P_2$ adds no point inside $[x_{i-1},x_i]$, the contributions agree. If it adds a point $y$, the contribution of $P_2$ there is
+>
+> $$
+> \sup_{[x_{i-1},y]}f\cdot(y-x_{i-1})
+> +
+> \sup_{[y,x_i]}f\cdot(x_i-y).
+> $$
+>
+> Both subintervals lie inside $[x_{i-1},x_i]$, so each supremum is at most $M_i$. Therefore the expression is
+>
+> $$
+> \le M_i(y-x_{i-1})+M_i(x_i-y)=M_i(x_i-x_{i-1}),
+> $$
+>
+> exactly the contribution of $P_1$. If several points are inserted in the same piece, add them one at a time and repeat the argument; summing over intervals gives $U(f,P_2)\le U(f,P_1)$. Replacing sup by inf reverses the inequalities for lower sums. $\square$
 
 The lemma is nothing but "a supremum over a smaller interval is smaller", yet everything below rests on it.
 
@@ -350,6 +352,10 @@ The definition does not say when equality holds. The lecture notes:
 - **Continuous functions are integrable**, the main theorem of the next lecture.
 - Continuity is sufficient, not necessary; bounded non-integrable functions exist (an example is in the notes but was not covered).
 
+> **Key takeaway**: Taylor remainders follow from Cauchy's mean value theorem with $x$ fixed and $y\to a$; the Riemann integral is defined through suprema and infima of upper and lower sums, with rectangle area as the one known quantity.
+
+> **Pitfall**: All three hypotheses of L'Hôpital are needed: numerator and denominator tend to zero, the denominator derivative is nonzero, and the quotient of derivatives has a limit; $e^{-\frac{1}{x^2}}$ is smooth yet has identically zero Taylor series at $0$, so smoothness does not imply approximability.
+
 ## What this lecture establishes
 
 - Cauchy's theorem proves L'Hôpital's rule; fix $x$, let $y\to a$, and control $x_0$ with $\varepsilon$.
@@ -359,33 +365,33 @@ The definition does not say when equality holds. The lecture notes:
 - The upper integral is the infimum of all upper sums, the lower integral the supremum of all lower sums; equality defines Riemann integrability.
 - For $x^2+1$ on $[-2,2]$ with $\{-2,-1,0,1,2\}$, $U=14$ and $L=6$.
 
-## Comprehension check
+## Check Your Understanding
 
-**1. Why fix $x$ and let $y\to a$ when proving L'Hôpital's rule? Why not apply the mean value theorem directly to $f/g$?**
+**1. Why fix $x$ and let $y\to a$ when proving L'Hôpital's rule? Why not apply the mean value theorem directly to $\dfrac{f}{g}$?**
 
-Reference answer: Cauchy's theorem relates two functions on an **interval** $[y,x]$ and needs two distinct endpoints. The quotient $f/g$ is undefined at $a$ (both numerator and denominator vanish) and need not be differentiable nearby, so the theorem cannot be applied to it directly. Fixing $x$ makes $g(x)\ne0$ a nonzero constant and makes $[y,x]$ a legitimate interval; letting $y\to a$ removes $f(y)$ and $g(y)$ and sends the right side to $\dfrac{f(x)}{g(x)}$. Finally, $x_0\in(y,x)$ shows that if both $x$ and $y$ are close to $a$, then $x_0$ is close to $a$, so the left side tends to $L$.
+> **Reference answer**: Cauchy's theorem relates two functions on an **interval** $[y,x]$ and needs two distinct endpoints. The quotient $\dfrac{f}{g}$ is undefined at $a$ (both numerator and denominator vanish) and need not be differentiable nearby, so the theorem cannot be applied to it directly. Fixing $x$ makes $g(x)\ne0$ a nonzero constant and makes $[y,x]$ a legitimate interval; letting $y\to a$ removes $f(y)$ and $g(y)$ and sends the right side to $\dfrac{f(x)}{g(x)}$. Finally, $x_0\in(y,x)$ shows that if both $x$ and $y$ are close to $a$, then $x_0$ is close to $a$, so the left side tends to $L$.
 
 **2. Show that $f(x)=e^{-\frac{1}{x^2}}$ for $x>0$ and $f(x)=0$ for $x\le0$ has all derivatives vanishing at $0$, and explain why its Taylor polynomial is useless.**
 
-Reference answer: for $x>0$, $f'(x)=\frac{2}{x^3}e^{-\frac{1}{x^2}}$, and inductively $f^{(n)}(x)=P_n(\dfrac{1}{x})e^{-\frac{1}{x^2}}$ for some polynomial $P_n$. Hence
-
-$$
-f^{(n+1)}(0)=\lim_{h\to0}\frac{P_n(\frac{1}{h})}{h}e^{-\frac{1}{h^2}}=0,
-$$
-
-because as $h\to0^+$ the exponential decays faster than any power of $\dfrac{1}{h}$. By induction every $f^{(n)}(0)=0$. Thus the Taylor polynomial of degree $k-1$ at $0$ is $\sum 0\cdot x^i=0$ for every $k$. Taylor's formula collapses to $f(x)=R_k(x)$: the remainder carries the whole value of the function, and the polynomial gives no approximation. So a function can be infinitely smooth at a point and still not be analytic there.
+> **Reference answer**: for $x>0$, $f'(x)=\dfrac{2}{x^3}e^{-\frac{1}{x^2}}$, and inductively $f^{(n)}(x)=P_n(\dfrac{1}{x})e^{-\frac{1}{x^2}}$ for some polynomial $P_n$. Hence
+>
+> $$
+> f^{(n+1)}(0)=\lim_{h\to0}\frac{P_n(\frac{1}{h})}{h}e^{-\frac{1}{h^2}}=0,
+> $$
+>
+> because as $h\to0^+$ the exponential decays faster than any power of $\dfrac{1}{h}$. By induction every $f^{(n)}(0)=0$. Thus the Taylor polynomial of degree $k-1$ at $0$ is $\sum 0\cdot x^i=0$ for every $k$. Taylor's formula collapses to $f(x)=R_k(x)$: the remainder carries the whole value of the function, and the polynomial gives no approximation. So a function can be infinitely smooth at a point and still not be analytic there.
 
 **3. For $f(x)=x^2+1$ on $[-2,2]$ with partition $\{-2,-1,0,1,2\}$, compute the upper and lower sums and explain the gap.**
 
-Reference answer: each subinterval has length $1$. The function decreases on $[-2,-1]$ and $[-1,0]$ and increases on $[0,1]$ and $[1,2]$, so extrema occur at endpoints: $M=(5,2,2,5)$ and $m=(2,1,1,2)$. Hence $U=14$ and $L=6$. The gap of $8$ comes from the variation inside each interval: with only four intervals, the highest and lowest values on a piece can differ by up to $3$ (as on $[-2,-1]$, from $5$ down to $2$), so rectangles cannot follow the curve. Refining reduces the variation per piece, lowering $U$ and raising $L$.
+> **Reference answer**: each subinterval has length $1$. The function decreases on $[-2,-1]$ and $[-1,0]$ and increases on $[0,1]$ and $[1,2]$, so extrema occur at endpoints: $M=(5,2,2,5)$ and $m=(2,1,1,2)$. Hence $U=14$ and $L=6$. The gap of $8$ comes from the variation inside each interval: with only four intervals, the highest and lowest values on a piece can differ by up to $3$ (as on $[-2,-1]$, from $5$ down to $2$), so rectangles cannot follow the curve. Refining reduces the variation per piece, lowering $U$ and raising $L$.
 
 **4. Prove: if $P_2$ refines $P_1$, then $U(f,P_2)\le U(f,P_1)$.**
 
-Reference answer: compare interval by interval. If $P_2$ inserts a point $y$ in $[x_{i-1},x_i]$, its contribution there is $\sup_{[x_{i-1},y]}f\cdot(y-x_{i-1})+\sup_{[y,x_i]}f\cdot(x_i-y)$. Both subintervals lie inside $[x_{i-1},x_i]$, so both suprema are at most $M_i=\sup_{[x_{i-1},x_i]}f$, and the contribution is at most $M_i(y-x_{i-1})+M_i(x_i-y)=M_i(x_i-x_{i-1})$, which is exactly $P_1$'s contribution on that piece. Inserting several points is handled by repeating the argument; summing over all pieces gives $U(f,P_2)\le U(f,P_1)$. Replacing sup by inf reverses the inequality, giving the lower-sum statement.
+> **Reference answer**: compare interval by interval. If $P_2$ inserts a point $y$ in $[x_{i-1},x_i]$, its contribution there is $\sup_{[x_{i-1},y]}f\cdot(y-x_{i-1})+\sup_{[y,x_i]}f\cdot(x_i-y)$. Both subintervals lie inside $[x_{i-1},x_i]$, so both suprema are at most $M_i=\sup_{[x_{i-1},x_i]}f$, and the contribution is at most $M_i(y-x_{i-1})+M_i(x_i-y)=M_i(x_i-x_{i-1})$, which is exactly $P_1$'s contribution on that piece. Inserting several points is handled by repeating the argument; summing over all pieces gives $U(f,P_2)\le U(f,P_1)$. Replacing sup by inf reverses the inequality, giving the lower-sum statement.
 
 **5. Why is the upper integral defined as the infimum of upper sums over all partitions rather than as a limit under refinement? What does Riemann integrability mean?**
 
-Reference answer: the collection of partitions has no natural sequence structure, so "refine indefinitely" is not a precise operation and no limit can be taken directly. An infimum of a set bounded below always exists, so the definition is clean and order-independent. By the refinement lemma, upper sums decrease under refinement, so the infimum is the rigorous version of "the finest upper sum". A bounded $f$ is Riemann integrable when its lower and upper integrals coincide; the common value is then $\int_a^b f$. Integrability is a strong requirement: rectangles must squeeze the same number from above and below.
+> **Reference answer**: the collection of partitions has no natural sequence structure, so "refine indefinitely" is not a precise operation and no limit can be taken directly. An infimum of a set bounded below always exists, so the definition is clean and order-independent. By the refinement lemma, upper sums decrease under refinement, so the infimum is the rigorous version of "the finest upper sum". A bounded $f$ is Riemann integrable when its lower and upper integrals coincide; the common value is then $\int_a^b f$. Integrability is a strong requirement: rectangles must squeeze the same number from above and below.
 
 ## Relation to neighbouring lectures
 

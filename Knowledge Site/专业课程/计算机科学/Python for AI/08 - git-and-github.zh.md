@@ -2,7 +2,7 @@
 slug: "08-git-and-github"
 title: "Git 与 GitHub：给代码加上版本与备份"
 summary: "用快照的方式理解 Git，分清仓库、暂存、提交、推送、拉取与克隆，完成从安装、认证到把本地项目推上 GitHub 的全过程，并用 .gitignore 挡住虚拟环境与密钥。"
-updatedAt: "2026-11-01"
+updatedAt: "2026-12-26"
 content_type: video-course
 categories: [computer-science]
 tags:
@@ -31,11 +31,9 @@ sources:
 | 4:10:04 | Git 与 GitHub 分别是什么 |
 | 4:12:33 | 版本控制要解决的问题与核心概念 |
 | 4:13:57 | 仓库、暂存、提交、推送、拉取、克隆 |
-| 4:15:29 | 检查与安装 Git |
 | 4:16:52 | 最小工作流：init → add → commit → push |
 | 4:18:50 | 创建 GitHub 账号与配置身份 |
 | 4:20:30 | 认证：GitHub CLI 与 SSH |
-| 4:22:40 | 克隆别人的仓库 |
 | 4:28:20 | 创建仓库与 `.gitignore` |
 | 4:32:37 | 把本地项目推到 GitHub（完整命令） |
 | 4:36:36 | 日常循环：status → add → commit → push |
@@ -61,6 +59,8 @@ Git 解决的就是这件事。它给代码拍快照，每次快照记录**改�
 课程的说法很直白：Git 的词汇听起来专业，本质就是保存文件、上传、下载，只是每一步都有自己的名字。
 
 另外要分清 Git 和 GitHub：**Git 是装在你电脑上的版本控制工具，GitHub 是托管仓库的网站**。不用 GitHub 也能用 Git，但没有 GitHub 就很难分享与协作。
+
+> **关键结论**：Git 给代码拍快照；GitHub 托管这些快照并与他人协作。
 
 ## 安装与配置
 
@@ -155,6 +155,8 @@ git push -u origin main
 
 第一次操作步骤很多，但其中 80%–90% 是一次性的。装好、认证好、关联好之后，日常只剩下四步。
 
+> **关键结论**：仓库默认设为 private，需要分享时再单独处理。
+
 ## 日常循环
 
 ```bash
@@ -179,48 +181,47 @@ git push
 
 安装 GitHub Copilot 后，提交信息还可以让 AI 根据改动自动生成——课程坦言「写提交信息大概是开发者最难的事情之一」。
 
+> **关键结论**：日常只需 `status → add → commit → push`，或用 VS Code 面板点两下。
+
 ## 本章结论
 
-- Git 给代码拍快照；GitHub 托管这些快照并与他人协作。
 - 六个核心词：仓库、暂存、提交、推送、拉取、克隆。
 - 一次性配置：安装、`user.name`/`user.email`、`gh auth login`。
 - 推送到 GitHub 的五条命令：`init`、`add`、`commit`、`branch -M main`、`remote add` + `push -u`。
-- 日常只需 `status → add → commit → push`，或用 VS Code 面板点两下。
 - `.gitignore` 必须排除虚拟环境、缓存与 `.env`。
-- 仓库默认设为 private，需要分享时再单独处理。
 
 ## 理解检验
 
 **1. Git 和 GitHub 有什么区别？只用其中一个可以吗？**
 
-参考答案：Git 是本地运行的版本控制程序，负责记录提交、管理分支与历史；GitHub 是托管 Git 仓库的在线服务，负责备份、分享与协作。只用 Git 完全可以：所有提交都存在本机，可以在本地回退、分支、合并，但换电脑或与别人协作时没有统一的远程副本。只用 GitHub 则不行，因为推送与拉取都要通过本地 Git 完成。
+> **参考答案**：Git 是本地运行的版本控制程序，负责记录提交、管理分支与历史；GitHub 是托管 Git 仓库的在线服务，负责备份、分享与协作。只用 Git 完全可以：所有提交都存在本机，可以在本地回退、分支、合并，但换电脑或与别人协作时没有统一的远程副本。只用 GitHub 则不行，因为推送与拉取都要通过本地 Git 完成。
 
 **2. `git add` 和 `git commit` 各自做了什么？为什么需要两步？**
 
-参考答案：`git add` 把选中的改动放进暂存区，决定「这次提交包含哪些文件、哪些改动」；`git commit` 把暂存区的内容固化成一次快照，并记录提交信息、作者与时间。分两步是为了能精确控制提交内容：例如你同时改了三个文件，但只想提交其中两个相关的改动，就先 `add` 那两个再 `commit`，历史会更清晰。`git add .` 是「全部加入」的快捷方式。
+> **参考答案**：`git add` 把选中的改动放进暂存区，决定「这次提交包含哪些文件、哪些改动」；`git commit` 把暂存区的内容固化成一次快照，并记录提交信息、作者与时间。分两步是为了能精确控制提交内容：例如你同时改了三个文件，但只想提交其中两个相关的改动，就先 `add` 那两个再 `commit`，历史会更清晰。`git add .` 是「全部加入」的快捷方式。
 
 **3. 为什么 `.venv/` 和 `.env` 必须写进 `.gitignore`？**
 
-参考答案：`.venv/` 是虚拟环境，里面有几十到几百 MB 的解释器与依赖副本，而且换一台机器、换一个 Python 版本就无法复用；这些依赖应当通过 `requirements.txt` 或 `pyproject.toml` 重建，而不是存进仓库。`.env` 保存 API key、数据库密码等密钥，一旦推送到 GitHub，尤其是公开仓库，任何能看到仓库的人都能拿到，可能造成数据泄露或费用损失。把 `.env` 加入 `.gitignore`，密钥就只留在本地。
+> **参考答案**：`.venv/` 是虚拟环境，里面有几十到几百 MB 的解释器与依赖副本，而且换一台机器、换一个 Python 版本就无法复用；这些依赖应当通过 `requirements.txt` 或 `pyproject.toml` 重建，而不是存进仓库。`.env` 保存 API key、数据库密码等密钥，一旦推送到 GitHub，尤其是公开仓库，任何能看到仓库的人都能拿到，可能造成数据泄露或费用损失。把 `.env` 加入 `.gitignore`，密钥就只留在本地。
 
 **4. `git push -u origin main` 里的 `-u` 有什么用？**
 
-参考答案：`-u`（`--set-upstream`）把本地 `main` 分支与远程 `origin/main` 关联起来，并把这个关联记下来。之后在 `main` 分支上直接执行 `git push` 或 `git pull`，Git 就知道该和哪个远程分支同步，不需要每次写全 `origin main`。第一次推送时设置一次即可。
+> **参考答案**：`-u`（`--set-upstream`）把本地 `main` 分支与远程 `origin/main` 关联起来，并把这个关联记下来。之后在 `main` 分支上直接执行 `git push` 或 `git pull`，Git 就知道该和哪个远程分支同步，不需要每次写全 `origin main`。第一次推送时设置一次即可。
 
 **5. 你在本地提交了几次，但忘了先 `git remote add origin`。现在执行 `git push` 会怎样？应该怎么补救？**
 
-参考答案：会提示没有配置远程仓库（类似 `fatal: No configured push destination`）。已经提交的历史不会丢失。补上远程地址后再推送即可：
-
-```bash
-git remote add origin https://github.com/<user>/<repo>.git
-git push -u origin main
-```
-
-如果推送时提示远程已有内容（例如创建仓库时勾选了 README），需要先 `git pull --rebase origin main` 把远程的提交合并进来，再推送。
+> **参考答案**：会提示没有配置远程仓库（类似 `fatal: No configured push destination`）。已经提交的历史不会丢失。补上远程地址后再推送即可：
+>
+> ```bash
+> git remote add origin https://github.com/<user>/<repo>.git
+> git push -u origin main
+> ```
+>
+> 如果推送时提示远程已有内容（例如创建仓库时勾选了 README），需要先 `git pull --rebase origin main` 把远程的提交合并进来，再推送。
 
 **6. 你在周一提交了一个版本，周三把代码改坏了。怎样回到周一的状态？回到之后，改坏的那次提交还在吗？**
 
-参考答案：可以用 `git log` 找到周一的提交哈希，再执行 `git checkout <hash>` 查看当时的代码，或者用 `git revert` 生成一个反向提交来撤销改动。如果只是想让工作区回到某次提交的状态而不改写历史，`git checkout <hash> -- .` 或 `git restore` 都可以。改坏的那次提交**仍然在历史里**：Git 的提交不会被普通操作删除，这正是不用再复制 `final_v2.py` 的原因——任何时候都能找回。只有 `git reset --hard` 这类会移动分支指针的操作才会让提交从当前历史中「消失」，但对象仍会在本地保留一段时间。
+> **参考答案**：可以用 `git log` 找到周一的提交哈希，再执行 `git checkout <hash>` 查看当时的代码，或者用 `git revert` 生成一个反向提交来撤销改动。如果只是想让工作区回到某次提交的状态而不改写历史，`git checkout <hash> -- .` 或 `git restore` 都可以。改坏的那次提交**仍然在历史里**：Git 的提交不会被普通操作删除，这正是不用再复制 `final_v2.py` 的原因——任何时候都能找回。只有 `git reset --hard` 这类会移动分支指针的操作才会让提交从当前历史中「消失」，但对象仍会在本地保留一段时间。
 
 ## 与前后章的关系
 

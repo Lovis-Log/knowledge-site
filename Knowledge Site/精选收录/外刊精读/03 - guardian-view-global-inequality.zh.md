@@ -66,7 +66,7 @@ sources:
 | 5% 与 25% | 英国最富 0.001% 家庭 1989 年与当下财富占 GDP 比重 | 同一人群跨年份对比，不是两类人 | [3] |
 | 7 倍 | 高度不平等国家出现民主倒退或威权漂移的相对概率 | 相对风险，不是绝对概率 | [4] |
 
-阅读提醒：社论的「事实」与「主张」交替出现，数据本身是事实，但「这应让任何民主国家不安」「首相应当……」都是社论立场，转述时要说清是谁的判断。
+> **阅读提醒**：社论的「事实」与「主张」交替出现，数据本身是事实，但「这应让任何民主国家不安」「首相应当……」都是社论立场，转述时要说清是谁的判断。
 
 ## 地道表达
 
@@ -86,6 +86,8 @@ sources:
 | **be turbocharged by** | [4] "turbocharged by financial deregulation" | 被……极大加速；原为引擎术语 | 仅新闻评论 | 写作改用 *driven by*：*The rise was driven by cheap credit.* 这一上升由廉价信贷推动。 |
 | **democratic backsliding** | [4] "suffer democratic backsliding or authoritarian drift" | 民主倒退；固定搭配，不用 backward | 写作 | *Watchdogs warn of democratic backsliding in the region.* 监督机构警告该地区出现民主倒退。 |
 | **bend over backwards** | [6] "those who bend over backwards not to offend him" | 竭力讨好；后接 to do | 口语 | *They bent over backwards to keep the client happy.* 他们竭力让客户满意。 |
+
+> **核心表达**：**one-off levy**（一次性征收的税）；**strip away**（剥夺、取消）；**heed the call**（听取呼吁）；**be turbocharged by**（被……极大加速）。
 
 ## 术语与黑话补充
 

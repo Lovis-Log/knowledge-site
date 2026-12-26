@@ -2,7 +2,7 @@
 slug: "23-differential-equations"
 title: "Differential Equations and the Matrix Exponential e^{At}"
 summary: "The solution of du/dt = Au is a combination of eigenvectors times exponentials; SΛS⁻¹ decouples the system, giving the matrix exponential and a stability test based on the real parts of eigenvalues."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -32,20 +32,13 @@ Solutions of constant-coefficient linear equations are **exponentials**, so $e^{
 | Time | Topic |
 | --- | --- |
 | 0:00 | Systems $\mathrm{d}u/\mathrm{d}t=Au$ |
-| 3:00 | The matrix structure and its eigenvalues |
 | 6:13 | Steady states correspond to $\lambda=0$ |
-| 9:23 | Solutions are combinations of $e^{\lambda t}x$ |
 | 12:51 | Negative eigenvalues decay |
-| 15:59 | Computing $u(\infty)$ |
 | 19:04 | Stability requires $\operatorname{Re}\lambda<0$ |
-| 22:18 | Stability conditions for 2×2 systems |
 | 25:21 | The trace-determinant criterion |
 | 28:37 | Coupled systems |
-| 32:04 | $u(t)=Se^{\Lambda t}S^{-1}u(0)$ |
 | 35:10 | The Taylor series for $e^{At}$ |
-| 38:28 | When the series converges |
 | 41:29 | Computing $e^{At}$ with $S$ and $\Lambda$ |
-| 44:47 | Diagonalization reduces to scalar exponentials |
 | 47:57 | Higher-order equations become first-order systems |
 
 
@@ -127,7 +120,7 @@ $$
 2c_1+c_2=1, \qquad c_1-c_2=0
 $$
 
-Hence $c_1=c_2=\frac13$, and
+Hence $c_1=c_2=\dfrac{1}{3}$, and
 
 $$
 u(t)=\frac13\begin{bmatrix}2\\1\end{bmatrix}
@@ -139,7 +132,7 @@ $$
 
 - The first term never changes: a **steady state**.
 - The second decays as $e^{-3t}$ and disappears.
-- As $t\to\infty$, $u\to\left[\frac23,\frac13\right]^T$. Part of the initial $[1,0]$ has flowed into the second component.
+- As $t\to\infty$, $u\to\left[\dfrac{2}{3},\dfrac{1}{3}\right]^T$. Part of the initial $[1,0]$ has flowed into the second component.
 
 The eigenvalues predicted this at the outset: a zero eigenvalue produces the steady state, a negative one produces decay.
 
@@ -151,20 +144,21 @@ The eigenvalues predicted this at the outset: a zero eigenvalue produces the ste
 | Steady state | One $\lambda=0$, others $\operatorname{Re}\lambda<0$ | Converges to a nonzero constant vector |
 | Blow-up | Any $\operatorname{Re}\lambda>0$ | At least one component grows exponentially |
 
-### Why the real part, not the modulus
+> **Derivation**: Why the real part, not the modulus
+>
+> If $\lambda=-3+6i$, then
+>
+> $$
+> e^{\lambda t}=e^{-3t}e^{6i t}
+> $$
+>
+> and $e^{6it}=\cos 6t+i\sin 6t$ has modulus 1, circling the unit circle. Only the real part $-3$ decides growth or decay; the imaginary part produces oscillation.
+>
+> So:
+>
+> - For difference equations, the stable region is the **unit disk** ($|\lambda|<1$).
+> - For differential equations, it is the **left half-plane** ($\operatorname{Re}\lambda<0$).
 
-If $\lambda=-3+6i$, then
-
-$$
-e^{\lambda t}=e^{-3t}e^{6i t}
-$$
-
-and $e^{6it}=\cos 6t+i\sin 6t$ has modulus 1, circling the unit circle. Only the real part $-3$ decides growth or decay; the imaginary part produces oscillation.
-
-So:
-
-- For difference equations, the stable region is the **unit disk** ($|\lambda|<1$).
-- For differential equations, it is the **left half-plane** ($\operatorname{Re}\lambda<0$).
 
 ### A quick test for $2 \times 2$
 
@@ -186,7 +180,7 @@ The trace is $-1<0$, but the eigenvalues are $-2$ and $1$, so the system blows u
 
 ## Decoupling with $S$ and $\Lambda$
 
-Substitute $u=Sv$ into $\frac{du}{dt}=Au$:
+Substitute $u=Sv$ into $\dfrac{du}{dt}=Au$:
 
 $$
 S\frac{dv}{dt}=ASv
@@ -298,7 +292,9 @@ which is the original characteristic equation. The trick generalizes to any orde
 
 ## Core review
 
-- The solution of $\frac{du}{dt}=Au$ is a combination of eigenvectors times $e^{\lambda t}$.
+> **Key takeaway**: Solutions of $\dfrac{d\mathbf{u}}{dt}=A\mathbf{u}$ are combinations of eigenvectors times $e^{\lambda t}$; continuous-time stability depends on the real part, not the modulus.
+
+- The solution of $\dfrac{du}{dt}=Au$ is a combination of eigenvectors times $e^{\lambda t}$.
 - The coefficients come from the initial condition via $Sc=u(0)$.
 - Stability is about the real part: all negative decays, one zero and the rest negative gives a steady state, any positive blows up.
 - The $2\times2$ stability test is negative trace and positive determinant.
@@ -306,6 +302,8 @@ which is the original characteristic equation. The trick generalizes to any orde
 - The matrix exponential is defined by a power series, and $e^{At}=Se^{\Lambda t}S^{-1}$ when $A$ diagonalizes.
 
 ## Common misconceptions
+
+> **Pitfall**: Using modulus for continuous-time stability, checking only a negative trace without a positive determinant, or treating $e^{At}$ as elementwise exponentiation.
 
 1. **Using the modulus for continuous-time stability.** Look at the real part; the modulus belongs to discrete time.
 2. **Ignoring the imaginary part.** It does not change growth, but it produces oscillation rather than monotone decay.
@@ -317,39 +315,39 @@ which is the original characteristic equation. The trick generalizes to any orde
 
 **1. Why does $\lambda=0$ produce a steady state rather than decay?**
 
-Reference answer: The corresponding mode is $e^{0\cdot t}x=e^{0}x=x$, so $e^{\lambda t}=1$ for all $t$ and neither magnitude nor direction changes. It lies in the nullspace ($Ax=0$), so the mode is preserved as a constant term. Decay requires $\operatorname{Re}\lambda<0$; $\lambda=0$ sits exactly on the boundary between stability and divergence.
+> **Reference answer**: The corresponding mode is $e^{0\cdot t}x=e^{0}x=x$, so $e^{\lambda t}=1$ for all $t$ and neither magnitude nor direction changes. It lies in the nullspace ($Ax=0$), so the mode is preserved as a constant term. Decay requires $\operatorname{Re}\lambda<0$; $\lambda=0$ sits exactly on the boundary between stability and divergence.
 
 **2. If the eigenvalues are $-1\pm4i$, does the solution blow up? Does it oscillate?**
 
-Reference answer: It does not blow up; it oscillates. For complex eigenvalues,
-$$
-e^{(-1+4i)t}=e^{-t}e^{4it}=e^{-t}(\cos 4t+i\sin 4t),
-$$
-whose modulus is $e^{-t}$; the real part $-1<0$ drives it to zero. The imaginary part $\pm4$ only rotates the solution at angular frequency $4$, producing oscillation without changing the growth trend. The solution is a decaying spiral.
+> **Reference answer**: It does not blow up; it oscillates. For complex eigenvalues,
+> $$
+> e^{(-1+4i)t}=e^{-t}e^{4it}=e^{-t}(\cos 4t+i\sin 4t),
+> $$
+> whose modulus is $e^{-t}$; the real part $-1<0$ drives it to zero. The imaginary part $\pm4$ only rotates the solution at angular frequency $4$, producing oscillation without changing the growth trend. The solution is a decaying spiral.
 
 **3. Use trace and determinant to decide whether $\begin{bmatrix}-1&2\\1&-2\end{bmatrix}$ is stable.**
 
-Reference answer: $\operatorname{tr}A=-1+(-2)=-3<0$ and $\det A=(-1)(-2)-2\cdot1=2-2=0$. The stability test requires $\operatorname{tr}<0$ **and** $\det>0$; here $\det=0$, so the test fails and the system is **not asymptotically stable**. Computing directly: the characteristic polynomial is $\lambda^2+3\lambda=\lambda(\lambda+3)$, so $\lambda_1=0$ and $\lambda_2=-3$. The zero eigenvalue gives a steady state and the negative one decays, so the solution stays bounded and converges to a nonzero steady vector (in the text, $\left[\tfrac23,\tfrac13\right]^T$) rather than to zero.
+> **Reference answer**: $\operatorname{tr}A=-1+(-2)=-3<0$ and $\det A=(-1)(-2)-2\cdot1=2-2=0$. The stability test requires $\operatorname{tr}<0$ **and** $\det>0$; here $\det=0$, so the test fails and the system is **not asymptotically stable**. Computing directly: the characteristic polynomial is $\lambda^2+3\lambda=\lambda(\lambda+3)$, so $\lambda_1=0$ and $\lambda_2=-3$. The zero eigenvalue gives a steady state and the negative one decays, so the solution stays bounded and converges to a nonzero steady vector (in the text, $\left[\tfrac23,\tfrac13\right]^T$) rather than to zero.
 
 **4. Write the first-order system and characteristic equation for $y''+3y'+2y=0$.**
 
-Reference answer: Set $u=\begin{bmatrix}y'\\y\end{bmatrix}$; then
-$$
-u'=\begin{bmatrix}y''\\y'\end{bmatrix}
-=
-\begin{bmatrix}-3&-2\\1&0\end{bmatrix}
-\begin{bmatrix}y'\\y\end{bmatrix}.
-$$
-The characteristic equation is
-$$
-\det\begin{bmatrix}-3-\lambda&-2\\1&-\lambda\end{bmatrix}
-=\lambda^2+3\lambda+2=(\lambda+1)(\lambda+2)=0,
-$$
-so $\lambda_1=-1$, $\lambda_2=-2$. Both are negative, and the solution decays monotonically to zero.
+> **Reference answer**: Set $u=\begin{bmatrix}y'\\y\end{bmatrix}$; then
+> $$
+> u'=\begin{bmatrix}y''\\y'\end{bmatrix}
+> =
+> \begin{bmatrix}-3&-2\\1&0\end{bmatrix}
+> \begin{bmatrix}y'\\y\end{bmatrix}.
+> $$
+> The characteristic equation is
+> $$
+> \det\begin{bmatrix}-3-\lambda&-2\\1&-\lambda\end{bmatrix}
+> =\lambda^2+3\lambda+2=(\lambda+1)(\lambda+2)=0,
+> $$
+> so $\lambda_1=-1$, $\lambda_2=-2$. Both are negative, and the solution decays monotonically to zero.
 
 **5. In the derivation of $e^{At}=Se^{\Lambda t}S^{-1}$, which step uses invertibility of $S$?**
 
-Reference answer: The very first step writes $A=S\Lambda S^{-1}$, which needs $S^{-1}$ to exist — equivalently, $A$ must have $n$ linearly independent eigenvectors. Substituting into the power series gives $(At)^k=S(\Lambda t)^kS^{-1}$, so the adjacent factors $S^{-1}S$ cancel and the series collapses to $S\left(\sum\dfrac{(\Lambda t)^k}{k!}\right)S^{-1}$. Without diagonalizability there is no such $S$, and one must use Jordan form or another method.
+> **Reference answer**: The very first step writes $A=S\Lambda S^{-1}$, which needs $S^{-1}$ to exist — equivalently, $A$ must have $n$ linearly independent eigenvectors. Substituting into the power series gives $(At)^k=S(\Lambda t)^kS^{-1}$, so the adjacent factors $S^{-1}S$ cancel and the series collapses to $S\left(\sum\dfrac{(\Lambda t)^k}{k!}\right)S^{-1}$. Without diagonalizability there is no such $S$, and one must use Jordan form or another method.
 
 ## How this connects
 

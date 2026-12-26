@@ -2,7 +2,7 @@
 slug: "12-rl-systems"
 title: "RL Systems: Why Inference and Training Need Separate Engines"
 summary: "Core primitives, KV cache and continuous batching, activation checkpointing and parallelism, weight sync, token-level data transfer, async training, and service-oriented frameworks: the systems side of agentic RL."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "ai-agents"
@@ -42,18 +42,12 @@ The reason is not the primitives but the fact that **inference and training have
 | --- | --- |
 | 0:00 | Opening: how to make the update actually run |
 | 4:03 | How inference and training workloads differ |
-| 8:21 | Sampling from a policy that is one step stale |
 | 12:30 | Branching several rollouts from one task prompt |
 | 16:47 | Inference optimizations: batched prefill, then decode (continuous batching) |
-| 20:57 | Inference-side recap: KV cache, parallelism, scheduling |
 | 25:19 | Training side: data parallelism splits the global batch |
 | 29:35 | Broadcasting updated weights to the inference engines |
-| 33:54 | Recording routing decisions and shipping them with rollout data |
 | 38:23 | Harness differences: summarizing actions every few steps |
-| 42:39 | Renderers and chat templates |
 | 46:54 | Frameworks track exact tokens and hand them to the trainer |
-| 50:55 | Flushing the KV cache after a weight sync |
-| 54:59 | Custom chat-completions endpoints in front of the trainer |
 | 59:08 | Trainer as a service; the Tinker API |
 | 1:03:14 | Multi-tenant and multi-LoRA training |
 
@@ -67,6 +61,15 @@ The reason is not the primitives but the fact that **inference and training have
 | Typical optimizations | KV cache, prefix cache, continuous batching, speculative decoding | Activation checkpointing, sharding |
 
 Separating them allows dedicated optimizations for each. The cost is data and weight movement between engines, plus a subtler issue: the forward implementation can differ slightly between engines, so even with identical weights the sampled distribution differs a little, producing mild off-policy drift.
+
+> **Architecture comparison: inference engine versus training engine**
+>
+> | Dimension | Inference engine | Training engine |
+> | --- | --- | --- |
+> | Workload | Prefill and decode with long-context KV cache | Forward pass, backward pass and weight updates |
+> | Focus | Continuous batching, parallelism and scheduling | Data parallelism, activations and memory management |
+> | State | Retains KV cache | Retains optimizer state and gradients |
+> | Handoff | Receives new weights and clears cache | Broadcasts weights and returns routing and token records |
 
 ## Inference-side optimizations
 
@@ -104,6 +107,8 @@ A further step dedicates separate GPU pools to prefill and decode. The decode po
 A small, fast draft model proposes several tokens, and the large model verifies them with rejection sampling that preserves equivalence to sampling from the large model.
 
 RL adds a twist: as the policy drifts during training, the draft model's acceptance rate falls. The common fix is an auxiliary SFT or distillation objective that keeps updating the draft model alongside the policy.
+
+> **Key takeaway**: The workload difference between inference and training forces separate engines.
 
 ## Trainer-side optimizations
 
@@ -145,6 +150,8 @@ After syncing, weights must be **resharded** to match the inference engine's lay
 MoE models select experts during the forward pass. Implementation differences, or even tied routing scores, can make trainer and inference engine choose different experts, so training sees a different distribution from sampling.
 
 The fix is direct: record each token's routing decisions during rollout and, in the trainer, **discard its own decisions and replay the recorded ones** (R3). The lecture suggests checking whether R3 is enabled first if MoE training reward is not increasing.
+
+> **Design principle**: Stability depends heavily on training seeing exactly the tokens that were sampled.
 
 ## Problems specific to agent training
 
@@ -192,6 +199,8 @@ Recursive multi-agent systems form a call tree: a root agent delegates to sub-ag
 
 These choices directly affect batching efficiency and the gradient signal.
 
+> **Pitfall**: Async training and in-flight updates are normal, and stale KV caches must be handled explicitly.
+
 ## Framework design: from SPMD to services
 
 ### A harness-agnostic proxy
@@ -224,34 +233,31 @@ A standard training API, such as the Tinker API, lets frameworks be swapped; ope
 
 ## Takeaways
 
-- The workload difference between inference and training forces separate engines.
 - Inference optimizations center on KV cache and batching; training optimizations center on activations and parallelism.
 - The engines must sync weights, reshard, and reconcile MoE routing and tokenization.
-- Stability depends heavily on training seeing exactly the tokens that were sampled.
-- Async training and in-flight updates are normal, and stale KV caches must be handled explicitly.
 - Service-oriented architecture buys decoupling, heterogeneity, and elasticity at the cost of protocol complexity.
 
 ## Check your understanding
 
 **1. Why can't one PyTorch loop handle both sampling and training?**
 
-Reference answer: Because the two workloads are nearly opposite. Inference decodes token by token, serially, needs no autograd and can discard the graph, and its memory is dominated by the KV cache; it is optimized with KV caching, prefix caching, continuous batching and speculative decoding. Training receives whole sequences and can parallelize, must retain activations and the graph, and its memory is dominated by activations, gradients and optimizer states; it is optimized with activation checkpointing and parallelism. In one engine the KV cache and the training activations compete for the same memory — the lecture's number is concrete: Llama 3 8B in BF16 needs about 256GB of KV cache just for 64 trajectories of 32k tokens. Splitting lets each side use its own optimizations; the price is passing data and weights between engines, and the two forward implementations may differ slightly, so even with identical weights the sampling distribution shifts a little, producing mild off-policy data.
+> **Reference answer**: Because the two workloads are nearly opposite. Inference decodes token by token, serially, needs no autograd and can discard the graph, and its memory is dominated by the KV cache; it is optimized with KV caching, prefix caching, continuous batching and speculative decoding. Training receives whole sequences and can parallelize, must retain activations and the graph, and its memory is dominated by activations, gradients and optimizer states; it is optimized with activation checkpointing and parallelism. In one engine the KV cache and the training activations compete for the same memory — the lecture's number is concrete: Llama 3 8B in BF16 needs about 256GB of KV cache just for 64 trajectories of 32k tokens. Splitting lets each side use its own optimizations; the price is passing data and weights between engines, and the two forward implementations may differ slightly, so even with identical weights the sampling distribution shifts a little, producing mild off-policy data.
 
 **2. Why is prefix caching more important for agent trajectories than for ordinary chat?**
 
-Reference answer: In ordinary chat each request is fairly independent and shared prefixes are limited. In an agent every step is a separate LLM request, yet the previous step's entire history is the next step's prefix, and GRPO's group sampling additionally shares the system prompt and task description; the shared prefix accumulates across steps and becomes very large. Without reuse, that prefill is recomputed over and over. The lecture is explicit: for agentic RL, prefix caching is not a nicety but one of the main sources of performance (SGLang's radix attention and vLLM's automatic prefix caching both target it).
+> **Reference answer**: In ordinary chat each request is fairly independent and shared prefixes are limited. In an agent every step is a separate LLM request, yet the previous step's entire history is the next step's prefix, and GRPO's group sampling additionally shares the system prompt and task description; the shared prefix accumulates across steps and becomes very large. Without reuse, that prefill is recomputed over and over. The lecture is explicit: for agentic RL, prefix caching is not a nicety but one of the main sources of performance (SGLang's radix attention and vLLM's automatic prefix caching both target it).
 
 **3. Why does passing strings between engines cause off-policy data, and what does passing token IDs fix?**
 
-Reference answer: Two effects compound. First, a tiny string-level change such as an extra space alters tokenization, so the training distribution differs from the sampling distribution. Second, token-to-string is many-to-one: the same text can have several token representations, and re-tokenizing need not recover the original token sequence. The training input is then conditioned on something other than what was actually sampled — off-policy data, showing up as loss spikes and unstable training. Passing exact token IDs guarantees training sees precisely the tokens that were sampled; nearly every framework now stores token IDs and hands them straight to the trainer.
+> **Reference answer**: Two effects compound. First, a tiny string-level change such as an extra space alters tokenization, so the training distribution differs from the sampling distribution. Second, token-to-string is many-to-one: the same text can have several token representations, and re-tokenizing need not recover the original token sequence. The training input is then conditioned on something other than what was actually sampled — off-policy data, showing up as loss spikes and unstable training. Passing exact token IDs guarantees training sees precisely the tokens that were sampled; nearly every framework now stores token IDs and hands them straight to the trainer.
 
 **4. Why does context compaction increase training compute, and how can that be mitigated?**
 
-Reference answer: Compaction creates breakpoints. With harness A, each step appends the new action to the full history, so the whole trajectory is one contiguous prefix and can be a single data point with only observation tokens masked. With harness B, the history is summarized every few steps; the prefix is no longer shared across the break, so the trajectory must be split into two data points and the task prompt is re-prefilled, raising training compute. Mitigations: use dynamic tree attention to organize the batch as a prefix tree and reuse shared prefixes, or train with the uncompacted harness A while production uses B. Note also that Qwen 3/3.5's default chat template deletes historical reasoning tokens at each new user turn — an implicit compaction that breaks prefix continuity, which is why many frameworks ship their own renderer.
+> **Reference answer**: Compaction creates breakpoints. With harness A, each step appends the new action to the full history, so the whole trajectory is one contiguous prefix and can be a single data point with only observation tokens masked. With harness B, the history is summarized every few steps; the prefix is no longer shared across the break, so the trajectory must be split into two data points and the task prompt is re-prefilled, raising training compute. Mitigations: use dynamic tree attention to organize the batch as a prefix tree and reuse shared prefixes, or train with the uncompacted harness A while production uses B. Note also that Qwen 3/3.5's default chat template deletes historical reasoning tokens at each new user turn — an implicit compaction that breaks prefix continuity, which is why many frameworks ship their own renderer.
 
 **5. What does R3 replay in MoE training, and what happens without it?**
 
-Reference answer: R3 replays each token's expert routing decisions from rollout: the sampling phase records which experts each token selected, and training discards the training engine's own routing and replays the inference-time decisions. Without it, implementation differences between the training and inference engines — or different tie-breaking in routing — can make the two sides pick different experts, so the distribution seen in training differs from the one sampled, and MoE training reward fails to rise. The lecture's advice is blunt: if MoE reward is flat, check whether R3 is enabled first.
+> **Reference answer**: R3 replays each token's expert routing decisions from rollout: the sampling phase records which experts each token selected, and training discards the training engine's own routing and replays the inference-time decisions. Without it, implementation differences between the training and inference engines — or different tie-breaking in routing — can make the two sides pick different experts, so the distribution seen in training differs from the one sampled, and MoE training reward fails to rise. The lecture's advice is blunt: if MoE reward is flat, check whether R3 is enabled first.
 
 ## Connections
 

@@ -2,7 +2,7 @@
 slug: "07-classes-and-oop"
 title: "类与面向对象：把数据和操作打包在一起"
 summary: "用工具箱的比方理解类，掌握 class、__init__ 与 self 的写法，分清实例属性与方法，用继承扩展已有类，并判断什么时候该用类、什么时候函数就够了。"
-updatedAt: "2026-11-01"
+updatedAt: "2026-12-26"
 content_type: video-course
 categories: [computer-science]
 tags:
@@ -29,7 +29,6 @@ sources:
 | 时间 | 内容 |
 | --- | --- |
 | 3:45:49 | 面向对象是什么：按「相关数据 + 函数」组织代码 |
-| 3:46:28 | 工具箱比喻：有组织的工具 vs 散落的工具 |
 | 3:48:17 | 类的定义：蓝图、属性、方法 |
 | 3:49:13 | 为什么用类：单文件 → 函数 → 多文件 → 类 |
 | 3:50:56 | 第一个类：`class Dog`、`__init__`、`self` |
@@ -68,6 +67,10 @@ sources:
 
 `class Dog:` 是蓝图，`jerry = Dog("Jerry", "Labrador")` 是按蓝图造出的一只具体的狗。
 
+> **关键结论**：类是蓝图，对象是按蓝图创建的实例；属性存数据，方法给行为。
+
+> **关键结论**：`Class.attr` 访问的是类，`instance.attr` 访问的是实例；属性通常定义在实例上。
+
 ## 第一个类：从 `__init__` 和 `self` 开始
 
 ```python
@@ -102,33 +105,36 @@ print(tim.breed)       # unknown
 
 `self` 是这一章最别扭的地方。它存在的原因是：同一个类可以造出很多对象，每个对象要记住自己的数据。`self.name` 表示「这个对象自己的 name」，而不是类上共享的 name。正因为有 `self`，`jerry.name` 和 `tim.name` 才能互不干扰。
 
+> **易错点**：`__init__` 在创建对象时自动运行，第一个参数必须是 `self`；`self` 让每个实例记住自己的数据。
+
 ## 类与实例：最常见的错误
 
 `APIConfig` 是一个更贴近工作的例子：
 
-```python
-class APIConfig:
-    def __init__(self, api_key, model, max_tokens, base_url):
-        self.api_key = api_key
-        self.model = model
-        self.max_tokens = max_tokens
-        self.base_url = base_url
-
-
-dev_config = APIConfig(
-    api_key="sk-dev",
-    model="gpt-3.5-turbo",
-    max_tokens=500,
-    base_url="https://api.openai.com/v1",
-)
-
-prod_config = APIConfig(
-    api_key="sk-prod",
-    model="gpt-4o",
-    max_tokens=4000,
-    base_url="https://api.openai.com/v1",
-)
-```
+> **附录：类与实例：最常见的错误**
+>
+> ```python
+> class APIConfig:
+>     def __init__(self, api_key, model, max_tokens, base_url):
+>         self.api_key = api_key
+>         self.model = model
+>         self.max_tokens = max_tokens
+>         self.base_url = base_url
+>
+> dev_config = APIConfig(
+>     api_key="sk-dev",
+>     model="gpt-3.5-turbo",
+>     max_tokens=500,
+>     base_url="https://api.openai.com/v1",
+> )
+>
+> prod_config = APIConfig(
+>     api_key="sk-prod",
+>     model="gpt-4o",
+>     max_tokens=4000,
+>     base_url="https://api.openai.com/v1",
+> )
+> ```
 
 开发环境用便宜快速的小模型，生产环境换成更强的模型——两套配置都是 `APIConfig` 的实例，各自保存自己的参数。取用时写 `dev_config.model`、`prod_config.max_tokens`，比散落的一堆全局变量清楚得多。
 
@@ -146,26 +152,28 @@ print(APIConfig.model)     # AttributeError
 
 属性存数据，方法给行为。下面的 `DataValidator` 展示了方法如何利用对象自身的状态：
 
-```python
-class DataValidator:
-    def __init__(self):
-        self.errors = []
-
-    def validate_email(self, email):
-        if "@" not in email:
-            self.errors.append(f"invalid email: {email}")
-            return False
-        return True
-
-    def validate_age(self, age):
-        if not 0 <= age <= 150:
-            self.errors.append(f"invalid age: {age}")
-            return False
-        return True
-
-    def get_errors(self):
-        return self.errors
-```
+> **附录：方法：让对象带有行为**
+>
+> ```python
+> class DataValidator:
+>     def __init__(self):
+>         self.errors = []
+>
+>     def validate_email(self, email):
+>         if "@" not in email:
+>             self.errors.append(f"invalid email: {email}")
+>             return False
+>         return True
+>
+>     def validate_age(self, age):
+>         if not 0 <= age <= 150:
+>             self.errors.append(f"invalid age: {age}")
+>             return False
+>         return True
+>
+>     def get_errors(self):
+>         return self.errors
+> ```
 
 使用：
 
@@ -186,28 +194,28 @@ print(validator.get_errors())
 
 继承让一个类直接获得另一个类的属性和方法，再补充或改写自己的部分。
 
-```python
-class Animal:
-    def __init__(self, name):
-        self.name = name
-
-    def eat(self):
-        print(f"{self.name} is eating")
-
-    def sleep(self):
-        print(f"{self.name} is sleeping")
-
-
-class Dog(Animal):
-    def bark(self):
-        print(f"{self.name} says woof")
-
-
-buddy = Dog("Buddy")
-buddy.eat()     # Buddy is eating（来自 Animal）
-buddy.sleep()   # Buddy is sleeping（来自 Animal）
-buddy.bark()    # Buddy says woof（Dog 自己的）
-```
+> **附录：继承：在已有类的基础上扩展**
+>
+> ```python
+> class Animal:
+>     def __init__(self, name):
+>         self.name = name
+>
+>     def eat(self):
+>         print(f"{self.name} is eating")
+>
+>     def sleep(self):
+>         print(f"{self.name} is sleeping")
+>
+> class Dog(Animal):
+>     def bark(self):
+>         print(f"{self.name} says woof")
+>
+> buddy = Dog("Buddy")
+> buddy.eat()     # Buddy is eating（来自 Animal）
+> buddy.sleep()   # Buddy is sleeping（来自 Animal）
+> buddy.bark()    # Buddy says woof（Dog 自己的）
+> ```
 
 `class Dog(Animal)` 括号里的 `Animal` 是父类。`Dog` 没有定义 `eat` 和 `sleep`，但实例可以直接调用，因为它们继承自 `Animal`。
 
@@ -236,9 +244,6 @@ buddy.bark()    # Buddy says woof（Dog 自己的）
 
 ## 本章结论
 
-- 类是蓝图，对象是按蓝图创建的实例；属性存数据，方法给行为。
-- `__init__` 在创建对象时自动运行，第一个参数必须是 `self`；`self` 让每个实例记住自己的数据。
-- `Class.attr` 访问的是类，`instance.attr` 访问的是实例；属性通常定义在实例上。
 - 方法可以修改实例属性，于是对象能在多次调用之间累积状态。
 - 继承让子类获得父类的属性和方法，并可以增加或改写。
 - 优先用函数；需要状态或需要把相关数据和操作打包时，再用类。
@@ -247,35 +252,35 @@ buddy.bark()    # Buddy says woof（Dog 自己的）
 
 **1. 为什么 `Dog("Jerry", "Labrador")` 创建出来的对象，`self.name` 不会和另一只狗的 `name` 混在一起？**
 
-参考答案：每次调用类都会创建一个新的实例，`__init__` 里的 `self` 指向这次创建的实例。`self.name = name` 把值写在这个实例自己的属性字典上，而不是写在类上。因此 `jerry.name` 与 `tim.name` 是两个独立存储的值，互不影响。如果写成类属性（在 `class` 体内、方法外直接 `name = ...`），所有实例才会共享同一个值。
+> **参考答案**：每次调用类都会创建一个新的实例，`__init__` 里的 `self` 指向这次创建的实例。`self.name = name` 把值写在这个实例自己的属性字典上，而不是写在类上。因此 `jerry.name` 与 `tim.name` 是两个独立存储的值，互不影响。如果写成类属性（在 `class` 体内、方法外直接 `name = ...`），所有实例才会共享同一个值。
 
 **2. 执行 `print(APIConfig.model)` 为什么报 `AttributeError`？怎样才能取到模型名？**
 
-参考答案：`model` 是在 `__init__` 中通过 `self.model` 赋值的**实例属性**，只有在创建实例之后才存在。类本身只是蓝图，没有绑定任何具体的模型名。正确写法是先创建实例，例如 `dev_config = APIConfig(...)`，再访问 `dev_config.model`。若确实需要类级别的默认值，可以在类体中定义类属性，但那与实例属性的语义不同。
+> **参考答案**：`model` 是在 `__init__` 中通过 `self.model` 赋值的**实例属性**，只有在创建实例之后才存在。类本身只是蓝图，没有绑定任何具体的模型名。正确写法是先创建实例，例如 `dev_config = APIConfig(...)`，再访问 `dev_config.model`。若确实需要类级别的默认值，可以在类体中定义类属性，但那与实例属性的语义不同。
 
 **3. `def bark(self):` 里漏写 `self` 会怎样？漏写之后调用 `jerry.bark()` 会发生什么？**
 
-参考答案：若定义成 `def bark():`，调用 `jerry.bark()` 时 Python 仍会把实例作为第一个参数传进去，于是报 `TypeError: bark() takes 0 positional arguments but 1 was given`。`self` 不是关键字，只是约定俗成的名字，但位置必须留着：它是实例传入方法的位置。写成 `def bark(this):` 也能工作，但不合约定，读代码的人会困惑。
+> **参考答案**：若定义成 `def bark():`，调用 `jerry.bark()` 时 Python 仍会把实例作为第一个参数传进去，于是报 `TypeError: bark() takes 0 positional arguments but 1 was given`。`self` 不是关键字，只是约定俗成的名字，但位置必须留着：它是实例传入方法的位置。写成 `def bark(this):` 也能工作，但不合约定，读代码的人会困惑。
 
 **4. `DataValidator` 每次验证失败都往 `self.errors` 里追加一条。为什么第二次调用 `validate_email` 时，第一次的错误还在？**
 
-参考答案：`self.errors` 在 `__init__` 中初始化为一个列表，这个列表属于 validator 实例。`validate_email` 通过 `self.errors.append(...)` 修改的是同一个列表对象，而实例在两次调用之间一直存在，所以之前追加的元素仍在。这也解释了为什么应该把 `self.errors = []` 放在 `__init__` 里而不是放在方法里：放在方法里每次调用都会重置，累积就失效了。另外，可变默认参数（例如 `def __init__(self, errors=[])`）会让所有实例共享同一个列表，是另一个需要避免的写法。
+> **参考答案**：`self.errors` 在 `__init__` 中初始化为一个列表，这个列表属于 validator 实例。`validate_email` 通过 `self.errors.append(...)` 修改的是同一个列表对象，而实例在两次调用之间一直存在，所以之前追加的元素仍在。这也解释了为什么应该把 `self.errors = []` 放在 `__init__` 里而不是放在方法里：放在方法里每次调用都会重置，累积就失效了。另外，可变默认参数（例如 `def __init__(self, errors=[])`）会让所有实例共享同一个列表，是另一个需要避免的写法。
 
 **5. `class Dog(Animal)` 中，`Dog` 没有定义 `eat`，为什么 `buddy.eat()` 能正常运行？如果想改变 `Dog` 吃东西的方式，该怎么做？**
 
-参考答案：`Dog` 继承自 `Animal`，属性查找的顺序是先找 `Dog` 自己，再找父类 `Animal`，所以 `eat` 从父类继承而来。要改变行为，在 `Dog` 里重新定义同名方法即可覆盖父类版本：
-
-```python
-class Dog(Animal):
-    def eat(self):
-        print(f"{self.name} eats dog food")
-```
-
-这称为方法重写（override）。调用 `buddy.eat()` 时先找到 `Dog.eat`，就不会再用父类的版本；而 `buddy.sleep()` 仍然使用父类的实现。
+> **参考答案**：`Dog` 继承自 `Animal`，属性查找的顺序是先找 `Dog` 自己，再找父类 `Animal`，所以 `eat` 从父类继承而来。要改变行为，在 `Dog` 里重新定义同名方法即可覆盖父类版本：
+>
+> ```python
+> class Dog(Animal):
+>     def eat(self):
+>         print(f"{self.name} eats dog food")
+> ```
+>
+> 这称为方法重写（override）。调用 `buddy.eat()` 时先找到 `Dog.eat`，就不会再用父类的版本；而 `buddy.sleep()` 仍然使用父类的实现。
 
 **6. 有两个需求：(a) 把一批 CSV 的金额统一乘以汇率；(b) 反复校验用户输入并累积所有错误，最后一次性返回。哪个更适合用类？为什么？**
 
-参考答案：(b) 更适合用类。它需要在多次调用之间保留状态（累积的错误列表），并且「错误列表 + 校验方法」天然是一组。用类可以写成 `validator = DataValidator()`，每次校验失败就往 `self.errors` 追加，最后调用 `get_errors()` 一次取回；用函数则需要每次把列表作为参数传进传出，容易漏传或误重置。(a) 是无状态的转换，输入一批数据、输出一批数据，一个函数 `apply_rate(df, rate)` 就够了，引入类只会增加一层没有必要的包装。
+> **参考答案**：(b) 更适合用类。它需要在多次调用之间保留状态（累积的错误列表），并且「错误列表 + 校验方法」天然是一组。用类可以写成 `validator = DataValidator()`，每次校验失败就往 `self.errors` 追加，最后调用 `get_errors()` 一次取回；用函数则需要每次把列表作为参数传进传出，容易漏传或误重置。(a) 是无状态的转换，输入一批数据、输出一批数据，一个函数 `apply_rate(df, rate)` 就够了，引入类只会增加一层没有必要的包装。
 
 ## 与前后章的关系
 

@@ -2,7 +2,7 @@
 slug: 08-tail-bounds
 title: "Tail bounds, the law of large numbers and the probabilistic method"
 summary: "Markov's inequality gives a first bound from non-negativity alone; a squaring trick yields Chebyshev, which proves the weak law of large numbers. We apply these to the error rate of randomized algorithms and to gambler's ruin, then use 'expectation below one implies positive probability of success' to prove a lower bound for van der Waerden numbers."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [probability, tail-bounds, concentration, probabilistic-method]
@@ -33,43 +33,38 @@ A tail bound answers: **how likely is a random variable to be far from its expec
 | --- | --- |
 | 0:00 | Probability recap; why tail bounds |
 | 2:55 | Markov's inequality and proof |
-| 7:45 | Where non-negativity is used; a counterexample |
-| 8:51 | The corollary form of Markov |
 | 10:36 | The height example |
 | 15:40 | Chebyshev's inequality and proof |
-| 22:41 | A second height example |
 | 24:47 | Statement of the weak law |
-| 30:29 | Proof via expectation, variance and Chebyshev |
 | 36:41 | Gambling and ruin |
 | 42:24 | Repeating randomized algorithms |
 | 50:42 | Pairwise independence suffices |
-| 51:55 | Chernoff preview |
 | 56:48 | The probabilistic method and Ramsey theory |
 | 1:08:20 | van der Waerden's theorem and a lower bound |
 
 ## Markov's inequality
 
-**Theorem.** If $X\ge0$, then for every $C>0$,
+> **Theorem**: If $X\ge0$, then for every $C>0$,
+>
+> $$
+> \mathbb P(X\ge C)\le\frac{\mathbb E[X]}{C}.
+> $$
 
-$$
-\mathbb P(X\ge C)\le\frac{\mathbb E[X]}{C}.
-$$
-
-**Proof.** Split the expectation by the law of total expectation:
-
-$$
-\mathbb E[X]
-=\mathbb E\big[X\mid X\ge C\big]\mathbb P(X\ge C)
-+\mathbb E\big[X\mid X<C\big]\mathbb P(X<C).
-$$
-
-Given $X\ge C$, the conditional expectation is at least $C$; given $X<C$, non-negativity makes the conditional expectation at least $0$. Hence
-
-$$
-\mathbb E[X]\ge C\cdot\mathbb P(X\ge C),
-$$
-
-and dividing by $C$ completes the proof. $\square$
+> **Proof**: Split the expectation by the law of total expectation:
+>
+> $$
+> \mathbb E[X]
+> =\mathbb E\big[X\mid X\ge C\big]\mathbb P(X\ge C)
+> +\mathbb E\big[X\mid X<C\big]\mathbb P(X<C).
+> $$
+>
+> Given $X\ge C$, the conditional expectation is at least $C$; given $X<C$, non-negativity makes the conditional expectation at least $0$. Hence
+>
+> $$
+> \mathbb E[X]\ge C\cdot\mathbb P(X\ge C),
+> $$
+>
+> and dividing by $C$ completes the proof. $\square$
 
 ### Where non-negativity is used
 
@@ -85,7 +80,7 @@ The bound fails completely. When the expectation is zero the right side constrai
 
 ### Corollary form
 
-Put $C'=C/\mathbb E[X]$, i.e. $C=C'\mathbb E[X]$:
+Put $C'=\dfrac{C}{\mathbb E[X]}$, i.e. $C=C'\mathbb E[X]$:
 
 $$
 \mathbb P\big(X\ge C'\,\mathbb E[X]\big)\le\frac{1}{C'}.
@@ -105,36 +100,36 @@ That is about $11$ feet $6$ inches. The bound is mathematically correct but prac
 
 ## Chebyshev's inequality
 
-**Theorem.** For any random variable $X$ (non-negativity **not** required),
+> **Theorem**: For any random variable $X$ (non-negativity **not** required),
+>
+> $$
+> \mathbb P\big(|X-\mathbb E[X]|\ge C\big)\le\frac{\operatorname{Var}(X)}{C^2}.
+> $$
 
-$$
-\mathbb P\big(|X-\mathbb E[X]|\ge C\big)\le\frac{\operatorname{Var}(X)}{C^2}.
-$$
-
-**Proof.** Two tricks.
-
-First, the two events are the same, so their probabilities are equal:
-
-$$
-|X-\mathbb E[X]|\ge C
-\iff
-\big(X-\mathbb E[X]\big)^2\ge C^2 .
-$$
-
-Second, manufacture a non-negative variable so Markov applies. Let
-
-$$
-Y=\big(X-\mathbb E[X]\big)^2\ge0 .
-$$
-
-Apply Markov to $Y$ with threshold $C^2$:
-
-$$
-\mathbb P(Y\ge C^2)\le\frac{\mathbb E[Y]}{C^2}
-=\frac{\operatorname{Var}(X)}{C^2}.
-$$
-
-The left side is the event from step one. $\square$
+> **Proof**: Two tricks.
+>
+> First, the two events are the same, so their probabilities are equal:
+>
+> $$
+> |X-\mathbb E[X]|\ge C
+> \iff
+> \big(X-\mathbb E[X]\big)^2\ge C^2 .
+> $$
+>
+> Second, manufacture a non-negative variable so Markov applies. Let
+>
+> $$
+> Y=\big(X-\mathbb E[X]\big)^2\ge0 .
+> $$
+>
+> Apply Markov to $Y$ with threshold $C^2$:
+>
+> $$
+> \mathbb P(Y\ge C^2)\le\frac{\mathbb E[Y]}{C^2}
+> =\frac{\operatorname{Var}(X)}{C^2}.
+> $$
+>
+> The left side is the event from step one. $\square$
 
 ### Corollary form
 
@@ -170,39 +165,39 @@ $$
 
 **The order of quantifiers matters**: fix the accuracy $\varepsilon$ first (say a polling error of $0.01$), then find a large enough $n$. The claim is not that the probability is small for every $n$, but that a sufficiently large $n$ exists.
 
-### Proof
-
-First, the mean. By linearity,
-
-$$
-\mathbb E[S_n]=\frac1n\sum_{i=1}^{n}\mathbb E[X_i]=\mu .
-$$
-
-So $S_n$ is an unbiased estimator of $\mu$.
-
-Second, the variance — the heart of the proof. Scaling a random variable by a constant scales the variance by its square:
-
-$$
-\operatorname{Var}(S_n)=\frac{1}{n^2}\operatorname{Var}\Big(\sum_{i=1}^{n}X_i\Big).
-$$
-
-**Independence enters here**: the variance of a sum of independent variables is the sum of the variances. Hence
-
-$$
-\operatorname{Var}\Big(\sum_{i=1}^{n}X_i\Big)=\sum_{i=1}^{n}\operatorname{Var}(X_i)=n\,\sigma^2,
-$$
-
-$$
-\operatorname{Var}(S_n)=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}{n}.
-$$
-
-Third, Chebyshev:
-
-$$
-\mathbb P\big(|S_n-\mu|\ge\varepsilon\big)
-\le\frac{\operatorname{Var}(S_n)}{\varepsilon^2}
-=\frac{\sigma^2}{n\varepsilon^2}\xrightarrow[n\to\infty]{}0 .
-$$
+> **Proof**
+>
+> First, the mean. By linearity,
+>
+> $$
+> \mathbb E[S_n]=\frac1n\sum_{i=1}^{n}\mathbb E[X_i]=\mu .
+> $$
+>
+> So $S_n$ is an unbiased estimator of $\mu$.
+>
+> Second, the variance — the heart of the proof. Scaling a random variable by a constant scales the variance by its square:
+>
+> $$
+> \operatorname{Var}(S_n)=\frac{1}{n^2}\operatorname{Var}\Big(\sum_{i=1}^{n}X_i\Big).
+> $$
+>
+> **Independence enters here**: the variance of a sum of independent variables is the sum of the variances. Hence
+>
+> $$
+> \operatorname{Var}\Big(\sum_{i=1}^{n}X_i\Big)=\sum_{i=1}^{n}\operatorname{Var}(X_i)=n\,\sigma^2,
+> $$
+>
+> $$
+> \operatorname{Var}(S_n)=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}{n}.
+> $$
+>
+> Third, Chebyshev:
+>
+> $$
+> \mathbb P\big(|S_n-\mu|\ge\varepsilon\big)
+> \le\frac{\operatorname{Var}(S_n)}{\varepsilon^2}
+> =\frac{\sigma^2}{n\varepsilon^2}\xrightarrow[n\to\infty]{}0 .
+> $$
 
 ### A quantitative version
 
@@ -244,7 +239,7 @@ $$
 \Big|S_n-\tfrac23\Big|\ge\tfrac16 .
 $$
 
-Choose $\varepsilon=\dfrac{1}{9}<\tfrac16$; then the failure event is contained in $\{|S_n-\tfrac23|\ge\varepsilon\}$, so a bound on the larger event bounds the failure probability. Since
+Choose $\varepsilon=\dfrac{1}{9}<\dfrac16$; then the failure event is contained in $\{|S_n-\dfrac23|\ge\varepsilon\}$, so a bound on the larger event bounds the failure probability. Since
 
 $$
 \operatorname{Var}(X_i)=\tfrac23\cdot\tfrac13=\tfrac29 ,
@@ -298,18 +293,18 @@ The right side decays exponentially in $\mu$ (hence in $n$), not polynomially li
 
 To prove that an object of a certain kind exists, **do not construct it**; prove that a random object satisfies the requirement with positive probability.
 
-**Lemma.** Let $X$ be a non-negative integer-valued random variable with $\mathbb E[X]<1$. Then $\mathbb P(X=0)>0$.
+> **Lemma**: Let $X$ be a non-negative integer-valued random variable with $\mathbb E[X]<1$. Then $\mathbb P(X=0)>0$.
 
-**Proof.** By definition, grouping by the value of $X$:
-
-$$
-\mathbb E[X]=\sum_{i\ge0}i\,\mathbb P(X=i)
-\ge\sum_{i\ge1}i\,\mathbb P(X=i)
-\ge\sum_{i\ge1}\mathbb P(X=i)
-=1-\mathbb P(X=0).
-$$
-
-So $\mathbb P(X=0)\ge1-\mathbb E[X]>0$. $\square$
+> **Proof**: By definition, grouping by the value of $X$:
+>
+> $$
+> \mathbb E[X]=\sum_{i\ge0}i\,\mathbb P(X=i)
+> \ge\sum_{i\ge1}i\,\mathbb P(X=i)
+> \ge\sum_{i\ge1}\mathbb P(X=i)
+> =1-\mathbb P(X=0).
+> $$
+>
+> So $\mathbb P(X=0)\ge1-\mathbb E[X]>0$. $\square$
 
 Usage: let $X$ count bad events. If the expected number of bad events is below $1$, some object has none.
 
@@ -327,7 +322,7 @@ $$
 a,\ a+b,\ a+2b,\ \dots,\ a+(k-1)b .
 $$
 
-**Theorem (van der Waerden).** For every $k$ there is an $n$ such that every red-blue colouring of $1,2,\dots,n$ contains a **monochromatic** $k$-term arithmetic progression.
+> **Theorem (van der Waerden)**: For every $k$ there is an $n$ such that every red-blue colouring of $1,2,\dots,n$ contains a **monochromatic** $k$-term arithmetic progression.
 
 Let $W(k)$ be the least such $n$. It is known that $W(3)=9$: $1$ through $8$ can be coloured to avoid three-term progressions, $1$ through $9$ cannot.
 
@@ -341,45 +336,49 @@ One checks all progressions with common difference $b=1,2,3$. Proving that $1,\d
 
 ### A lower bound by random colouring
 
-**Theorem.** For every $k\ge2$,
+> **Theorem**: For every $k\ge2$,
+>
+> $$
+> W(k)\ge\sqrt{k-1}\cdot2^{\frac{k-1}{2}}.
+> $$
 
-$$
-W(k)\ge\sqrt{k-1}\cdot2^{\frac{k-1}{2}}.
-$$
-
-**Proof.** Take $n<\sqrt{k-1}\cdot2^{\frac{k-1}{2}}$ and colour $[n]$ independently and uniformly red or blue. Let $X$ count monochromatic $k$-term progressions.
-
-For a fixed progression $Q_{a,b}$, let $I_{a,b}$ indicate that it is monochromatic. The first element may have either colour and the other $k-1$ must match it:
-
-$$
-\mathbb E[I_{a,b}]=\mathbb P(Q_{a,b}\text{ monochromatic})=\frac{2}{2^k}=\frac{1}{2^{k-1}}.
-$$
-
-The number of progressions inside $[n]$: the starting point satisfies $a\le n$, and the common difference satisfies $b\le\dfrac{n}{k-1}$ (otherwise the last term exceeds $n$). So there are at most
-
-$$
-n\cdot\frac{n}{k-1}=\frac{n^2}{k-1}.
-$$
-
-By linearity of expectation (no independence needed),
-
-$$
-\mathbb E[X]\le\frac{n^2}{k-1}\cdot\frac{1}{2^{k-1}}.
-$$
-
-For $n<\sqrt{k-1}\cdot2^{\frac{k-1}{2}}$,
-
-$$
-\mathbb E[X]<\frac{(k-1)2^{k-1}}{k-1}\cdot\frac{1}{2^{k-1}}=1 .
-$$
-
-The lemma then gives $\mathbb P(X=0)>0$: some colouring has no monochromatic $k$-term progression. Hence $W(k)>n$, and taking the supremum over admissible $n$ yields the stated bound. $\square$
+> **Proof**: Take $n<\sqrt{k-1}\cdot2^{\frac{k-1}{2}}$ and colour $[n]$ independently and uniformly red or blue. Let $X$ count monochromatic $k$-term progressions.
+>
+> For a fixed progression $Q_{a,b}$, let $I_{a,b}$ indicate that it is monochromatic. The first element may have either colour and the other $k-1$ must match it:
+>
+> $$
+> \mathbb E[I_{a,b}]=\mathbb P(Q_{a,b}\text{ monochromatic})=\frac{2}{2^k}=\frac{1}{2^{k-1}}.
+> $$
+>
+> The number of progressions inside $[n]$: the starting point satisfies $a\le n$, and the common difference satisfies $b\le\dfrac{n}{k-1}$ (otherwise the last term exceeds $n$). So there are at most
+>
+> $$
+> n\cdot\frac{n}{k-1}=\frac{n^2}{k-1}.
+> $$
+>
+> By linearity of expectation (no independence needed),
+>
+> $$
+> \mathbb E[X]\le\frac{n^2}{k-1}\cdot\frac{1}{2^{k-1}}.
+> $$
+>
+> For $n<\sqrt{k-1}\cdot2^{\frac{k-1}{2}}$,
+>
+> $$
+> \mathbb E[X]<\frac{(k-1)2^{k-1}}{k-1}\cdot\frac{1}{2^{k-1}}=1 .
+> $$
+>
+> The lemma then gives $\mathbb P(X=0)>0$: some colouring has no monochromatic $k$-term progression. Hence $W(k)>n$, and taking the supremum over admissible $n$ yields the stated bound. $\square$
 
 The remarkable feature: **we never learn what that colouring looks like, only that it must exist**. The probabilistic method turns a construction problem into an expectation computation.
 
+> **Key takeaway**: Tail bounds turn deviation from the mean into controllable moments: Markov uses only nonnegativity, Chebyshev squares the deviation and uses variance; for i.i.d. variables with finite variance, Chebyshev yields the weak law of large numbers.
+
+> **Pitfall**: Markov's inequality requires a nonnegative random variable; independence enters Chebyshev and the weak law through additivity of variance, while the probabilistic-method union bound needs only expectation, not independence.
+
 ## What this lecture establishes
 
-- Markov: for $X\ge0$, $\mathbb P(X\ge C)\le\mathbb E[X]/C$; non-negativity is used to drop the second term.
+- Markov: for $X\ge0$, $\mathbb P(X\ge C)\le\dfrac{\mathbb E[X]}{C}$; non-negativity is used to drop the second term.
 - Chebyshev: $\mathbb P(|X-\mathbb E X|\ge C)\le\dfrac{\operatorname{Var}(X)}{C^2}$; squaring creates a non-negative variable.
 - Weak law: with i.i.d. finite-variance variables, the sample mean converges in probability to the expectation; independence is used to add variances.
 - Quantitatively $n\ge\dfrac{\sigma^2}{\delta\varepsilon^2}$: a $k$-fold accuracy gain costs $k^2$ times the samples.
@@ -388,45 +387,45 @@ The remarkable feature: **we never learn what that colouring looks like, only th
 - Probabilistic method: if $X\ge0$ is integer-valued with $\mathbb E[X]<1$, some outcome has $X=0$.
 - van der Waerden: $W(k)\ge\sqrt{k-1}\,2^{\frac{k-1}{2}}$, proved by random colouring.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Where does the proof of Markov's inequality use non-negativity? Give a counterexample showing the inequality fails without it.**
 
-Reference answer: After the total-expectation split $\mathbb E[X]=\mathbb E[X\mid X\ge C]\mathbb P(X\ge C)+\mathbb E[X\mid X<C]\mathbb P(X<C)$, the first term is at least $C\mathbb P(X\ge C)$ and the second is discarded — discarding is only a lowering step when the second term is non-negative, which requires $X\ge0$. Without non-negativity the inequality $\mathbb E[X]\ge C\mathbb P(X\ge C)$ can fail. Counterexample: $\mathbb P(X=1)=\mathbb P(X=-1)=\dfrac{1}{2}$, so $\mathbb E[X]=0$; with $C=1$, $\mathbb P(X\ge1)=\dfrac{1}{2}$ while $\mathbb E[X]/C=0$.
+> **Reference answer**: After the total-expectation split $\mathbb E[X]=\mathbb E[X\mid X\ge C]\mathbb P(X\ge C)+\mathbb E[X\mid X<C]\mathbb P(X<C)$, the first term is at least $C\mathbb P(X\ge C)$ and the second is discarded — discarding is only a lowering step when the second term is non-negative, which requires $X\ge0$. Without non-negativity the inequality $\mathbb E[X]\ge C\mathbb P(X\ge C)$ can fail. Counterexample: $\mathbb P(X=1)=\mathbb P(X=-1)=\dfrac{1}{2}$, so $\mathbb E[X]=0$; with $C=1$, $\mathbb P(X\ge1)=\dfrac{1}{2}$ while $\dfrac{\mathbb E[X]}{C}=0$.
 
 **2. Write out the proof of Chebyshev: what is the event equivalence, what is the new variable, and why may Markov be applied?**
 
-Reference answer: The events $\{|X-\mathbb E X|\ge C\}$ and $\{(X-\mathbb E X)^2\ge C^2\}$ are identical, hence have equal probability. Set $Y=(X-\mathbb E X)^2$, which is a square and therefore non-negative, so Markov applies. Applying Markov to $Y$ at threshold $C^2$,
-$\mathbb P(Y\ge C^2)\le\mathbb E[Y]/C^2=\dfrac{\operatorname{Var}(X)}{C^2}$.
-The left side is the original event, completing the proof.
+> **Reference answer**: The events $\{|X-\mathbb E X|\ge C\}$ and $\{(X-\mathbb E X)^2\ge C^2\}$ are identical, hence have equal probability. Set $Y=(X-\mathbb E X)^2$, which is a square and therefore non-negative, so Markov applies. Applying Markov to $Y$ at threshold $C^2$,
+> $\mathbb P(Y\ge C^2)\le\dfrac{\mathbb E[Y]}{C^2}=\dfrac{\operatorname{Var}(X)}{C^2}$.
+> The left side is the original event, completing the proof.
 
 **3. Where does the proof of the weak law use independence? Why is pairwise independence enough?**
 
-Reference answer: Independence is used only in $\operatorname{Var}(\sum_iX_i)=\sum_i\operatorname{Var}(X_i)$. In general
-$\operatorname{Var}(\sum_iX_i)=\sum_i\operatorname{Var}(X_i)+2\sum_{i<j}\operatorname{Cov}(X_i,X_j)$,
-and pairwise independence makes every covariance zero, so variances still add. Triple or higher-order independence is never used.
+> **Reference answer**: Independence is used only in $\operatorname{Var}(\sum_iX_i)=\sum_i\operatorname{Var}(X_i)$. In general
+> $\operatorname{Var}(\sum_iX_i)=\sum_i\operatorname{Var}(X_i)+2\sum_{i<j}\operatorname{Cov}(X_i,X_j)$,
+> and pairwise independence makes every covariance zero, so variances still add. Triple or higher-order independence is never used.
 
 **4. Use Chebyshev to bound the failure probability of majority vote over $n$ runs of a $\dfrac{2}{3}$-correct algorithm, and compute the $n$ needed for $10^{-10}$.**
 
-Reference answer: Let $X_i$ indicate a correct run, so $\operatorname{Var}(X_i)=\frac23\cdot\frac13=\frac29$. Majority vote fails when $S_n<\dfrac{1}{2}$, i.e. $|S_n-\frac23|>\dfrac{1}{6}$. Taking $\varepsilon=\frac19$, the failure event lies inside $\{|S_n-\frac23|\ge\frac19\}$, so Chebyshev gives
-$\mathbb P(\text{failure})\le\frac{\dfrac{2}{9}}{n\cdot(\dfrac{1}{81})}=\frac{18}{n}$.
-Requiring $\dfrac{18}{n}\le10^{-10}$ gives $n\ge1.8\times10^{11}$ — impractical.
+> **Reference answer**: Let $X_i$ indicate a correct run, so $\operatorname{Var}(X_i)=\dfrac23\cdot\dfrac13=\dfrac29$. Majority vote fails when $S_n<\dfrac{1}{2}$, i.e. $|S_n-\dfrac23|>\dfrac{1}{6}$. Taking $\varepsilon=\dfrac19$, the failure event lies inside $\{|S_n-\dfrac23|\ge\dfrac19\}$, so Chebyshev gives
+> $\mathbb P(\text{failure})\le\dfrac{\dfrac{2}{9}}{n\cdot(\dfrac{1}{81})}=\dfrac{18}{n}$.
+> Requiring $\dfrac{18}{n}\le10^{-10}$ gives $n\ge1.8\times10^{11}$ — impractical.
 
 **5. Prove the probabilistic-method lemma: if $X\ge0$ is integer-valued and $\mathbb E[X]<1$, then $\mathbb P(X=0)>0$.**
 
-Reference answer:
-$\mathbb E[X]=\sum_{i\ge0}i\mathbb P(X=i)\ge\sum_{i\ge1}i\mathbb P(X=i)\ge\sum_{i\ge1}\mathbb P(X=i)=1-\mathbb P(X=0)$.
-Hence $\mathbb P(X=0)\ge1-\mathbb E[X]>0$. Intuitively, if $X=0$ were almost impossible then $X$ would almost always be at least $1$, and the expectation could not be below $1$.
+> **Reference answer**: 
+> $\mathbb E[X]=\sum_{i\ge0}i\mathbb P(X=i)\ge\sum_{i\ge1}i\mathbb P(X=i)\ge\sum_{i\ge1}\mathbb P(X=i)=1-\mathbb P(X=0)$.
+> Hence $\mathbb P(X=0)\ge1-\mathbb E[X]>0$. Intuitively, if $X=0$ were almost impossible then $X$ would almost always be at least $1$, and the expectation could not be below $1$.
 
 **6. Prove the van der Waerden lower bound by random colouring, showing each step of the expectation computation.**
 
-Reference answer: Take $n<\sqrt{k-1}\,2^{\frac{k-1}{2}}$ and colour each integer independently red or blue with probability $\dfrac{1}{2}$. Let $X$ count monochromatic $k$-term progressions. For a fixed progression, the first term has $2$ colour choices and the remaining $k-1$ must match, so the monochromatic probability is $\dfrac{2}{2^k}=2^{-(k-1)}$. The number of progressions inside $[n]$ is at most $n\cdot\frac{n}{k-1}$ (at most $n$ starting points, at most $\dfrac{n}{k-1}$ common differences). Linearity of expectation gives
-$\mathbb E[X]\le\frac{n^2}{k-1}2^{-(k-1)}<\frac{(k-1)2^{k-1}}{k-1}2^{-(k-1)}=1$.
-The lemma then guarantees a colouring with $X=0$, i.e. no monochromatic $k$-term progression, so $W(k)>n$.
+> **Reference answer**: Take $n<\sqrt{k-1}\,2^{\frac{k-1}{2}}$ and colour each integer independently red or blue with probability $\dfrac{1}{2}$. Let $X$ count monochromatic $k$-term progressions. For a fixed progression, the first term has $2$ colour choices and the remaining $k-1$ must match, so the monochromatic probability is $\dfrac{2}{2^k}=2^{-(k-1)}$. The number of progressions inside $[n]$ is at most $n\cdot\dfrac{n}{k-1}$ (at most $n$ starting points, at most $\dfrac{n}{k-1}$ common differences). Linearity of expectation gives
+> $\mathbb E[X]\le\dfrac{n^2}{k-1}2^{-(k-1)}<\dfrac{(k-1)2^{k-1}}{k-1}2^{-(k-1)}=1$.
+> The lemma then guarantees a colouring with $X=0$, i.e. no monochromatic $k$-term progression, so $W(k)>n$.
 
 **7. Why does the colouring $RRBBRRBB$ on $1$–$8$ prove only $W(3)\ge9$, not $W(3)=9$?**
 
-Reference answer: Exhibiting one colouring without a three-term progression only shows that $n=8$ is not enough, i.e. $W(3)>8$, hence $W(3)\ge9$. To prove $W(3)\le9$ one must show that **every** red-blue colouring of $1,\dots,9$ contains a monochromatic three-term progression — a check over all $2^9=512$ colourings, which a single example cannot replace.
+> **Reference answer**: Exhibiting one colouring without a three-term progression only shows that $n=8$ is not enough, i.e. $W(3)>8$, hence $W(3)\ge9$. To prove $W(3)\le9$ one must show that **every** red-blue colouring of $1,\dots,9$ contains a monochromatic three-term progression — a check over all $2^9=512$ colourings, which a single example cannot replace.
 
 ## Relation to neighbouring lectures
 

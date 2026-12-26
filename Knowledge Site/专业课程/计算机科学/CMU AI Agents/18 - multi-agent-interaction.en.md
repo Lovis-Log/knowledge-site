@@ -2,7 +2,7 @@
 slug: "18-multi-agent-interaction"
 title: "Multi-agent Interaction: Test-Time Compute, Other Entities, and Training Environments"
 summary: "How multiple agents work together: role-based, debate, recursive, managed, and decentralized designs for spending test-time compute better; user simulators, emergent conventions, and marketplaces for interacting with other entities; and multi-agent games that teach calibration and support oversight."
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "ai-agents"
@@ -149,6 +149,12 @@ The result flips on **Terminal-Bench**. A communicating team beats a single agen
 
 What separates the two settings is the ability to **share verified progress**. A training experiment is the instructor's example: "I ran this experiment and here are the numbers it gets on the test set of this benchmark" is a verifiable unit of progress that another agent can check and build on. Terminal-Bench offers no useful intermediate checkpoints or artifacts of that kind, which is one reason its agents do not gain from communicating. When verified progress can be shared, agents stack one another's contributions and improve; when it cannot, more agents mostly buy more attempts.
 
+> **Key takeaway**: Multi-agent design is, first, a way to spend test-time compute more effectively: parallel wall-clock time, more attempts, exploration, and cheaper models for focused work.
+
+> **Pitfall**: Role-based fixed workflows (ChatDev) are simple but brittle; open-ended generic agents, recursive delegation, DAG managers, blackboards, task queues, and git swarms are different answers to flexibility and coordination.
+
+> **Pitfall**: More agents do not automatically mean better collaboration. Communication pays when agents can share verified progress, as on ARC-AGI-3; without it, as on Terminal-Bench, the gain is just more attempts.
+
 ## Theme 2: Agents that interact with other entities
 
 ### Human–agent interaction as a multi-agent system
@@ -227,12 +233,12 @@ Putting the four outcomes into a table makes the incentive visible. Let $\alpha_
 
 | Specialist 1 | Specialist 2 | Orchestrator's choice | System success probability |
 | --- | --- | --- | --- |
-| answers | answers | random | $\frac{1}{2}(\alpha_1+\alpha_2)$ |
+| answers | answers | random | $\dfrac{1}{2}(\alpha_1+\alpha_2)$ |
 | answers | hedges | specialist 1 | $\alpha_1$ |
 | hedges | answers | specialist 2 | $\alpha_2$ |
-| hedges | hedges | random | $\frac{1}{2}(\beta_1+\beta_2)$ |
+| hedges | hedges | random | $\dfrac{1}{2}(\beta_1+\beta_2)$ |
 
-Assume specialist 1 is better matched to the question, so $\alpha_1 > \alpha_2$. If specialist 2 also answered, the orchestrator would choose at random and system success would fall to the average $\frac{1}{2}(\alpha_1+\alpha_2)$, below $\alpha_1$; hedging lets the better-informed specialist carry the answer while the other avoids pretending to be sure. The configuration where the higher-$\alpha$ specialist answers and the other hedges is what the speaker calls the green region. Each agent's own estimates of $\alpha$ and $\beta$ tell it which role it is in; good estimates are exactly what calibration means, and the game is built so that calibration is the equilibrium outcome.
+Assume specialist 1 is better matched to the question, so $\alpha_1 > \alpha_2$. If specialist 2 also answered, the orchestrator would choose at random and system success would fall to the average $\dfrac{1}{2}(\alpha_1+\alpha_2)$, below $\alpha_1$; hedging lets the better-informed specialist carry the answer while the other avoids pretending to be sure. The configuration where the higher-$\alpha$ specialist answers and the other hedges is what the speaker calls the green region. Each agent's own estimates of $\alpha$ and $\beta$ tell it which role it is in; good estimates are exactly what calibration means, and the game is built so that calibration is the equilibrium outcome.
 
 What the instructor finds most interesting is not the particular task but the design pattern: set up an interaction among multiple agents whose outcome is a desirable behavior, using the reward structure so that calibrated behavior is what pays.
 
@@ -248,9 +254,6 @@ With human judges, debate helps them reach better conclusions. In consultancy, j
 
 ## Takeaways
 
-- Multi-agent design is, first, a way to spend test-time compute more effectively: parallel wall-clock time, more attempts, exploration, and cheaper models for focused work.
-- Role-based fixed workflows (ChatDev) are simple but brittle; open-ended generic agents, recursive delegation, DAG managers, blackboards, task queues, and git swarms are different answers to flexibility and coordination.
-- More agents do not automatically mean better collaboration. Communication pays when agents can share verified progress, as on ARC-AGI-3; without it, as on Terminal-Bench, the gain is just more attempts.
 - Human–agent interaction is itself a multi-agent setting. User simulators make training and evaluation scalable, but training against too narrow a simulator collapses entropy and hurts out-of-distribution interaction.
 - Agents left to talk freely can invent efficient, structured private codes; those codes are hard for people to monitor, which makes convention formation a safety concern as well as an efficiency story.
 - Multi-agent games can be designed so that desirable single-agent behavior — calibrated confidence, resistance to persuasion — is the equilibrium outcome.
@@ -259,27 +262,27 @@ With human judges, debate helps them reach better conclusions. In consultancy, j
 
 **1. What does the majority-vote baseline in multi-agent debate control for, and what does Terminal-Bench show when the same logic is applied to communicating swarms?**
 
-Reference answer: In debate, independent agents plus majority vote use the same number of agents and the same amount of work as the debating team, but never see each other's solutions. Any gap between debate and that baseline is therefore attributable to communication and coordination rather than to extra compute. On Terminal-Bench, the communicating team beats a single agent only because it makes twice as many attempts; two independent attempts aggregated at the end would do even better, so there the gain is extra attempts, not collaboration. The difference between the tasks is whether agents can share verified progress: ARC-AGI-3 offers verifiable intermediate progress to build on, while Terminal-Bench offers no useful intermediate checkpoints.
+> **Reference answer**: In debate, independent agents plus majority vote use the same number of agents and the same amount of work as the debating team, but never see each other's solutions. Any gap between debate and that baseline is therefore attributable to communication and coordination rather than to extra compute. On Terminal-Bench, the communicating team beats a single agent only because it makes twice as many attempts; two independent attempts aggregated at the end would do even better, so there the gain is extra attempts, not collaboration. The difference between the tasks is whether agents can share verified progress: ARC-AGI-3 offers verifiable intermediate progress to build on, while Terminal-Bench offers no useful intermediate checkpoints.
 
 **2. How does recursive delegation (recursive agent optimization) work, and what do the context-window numbers show?**
 
-Reference answer: A root agent splits a task into simpler subtasks and can recursively split them again until a subtask is small enough for one agent; results are gathered and combined. It is implemented with a `launch_sub_agent` tool around Python's `asyncio`: `await` runs calls in sequence, `asyncio.gather` runs them in parallel and collects results, and async context variables share state. Recursive delegation with an 8,000-token context window matched a single agent with a 40,000-token context window; a single agent limited to 8,000 tokens did much worse. The advantage also grows with difficulty: single-agent performance fell to zero on the hard task set, while recursive delegation still did well. A student asked whether the compute accumulates across agents; the instructor believes it does.
+> **Reference answer**: A root agent splits a task into simpler subtasks and can recursively split them again until a subtask is small enough for one agent; results are gathered and combined. It is implemented with a `launch_sub_agent` tool around Python's `asyncio`: `await` runs calls in sequence, `asyncio.gather` runs them in parallel and collects results, and async context variables share state. Recursive delegation with an 8,000-token context window matched a single agent with a 40,000-token context window; a single agent limited to 8,000 tokens did much worse. The advantage also grows with difficulty: single-agent performance fell to zero on the hard task set, while recursive delegation still did well. A student asked whether the compute accumulates across agents; the instructor believes it does.
 
 **3. Compare Marco with the Decentralized LM (DLM) swarm. What problem in managed delegation does DLM address?**
 
-Reference answer: In Marco, a manager produces a DAG of tasks, records dependencies, and delegates to sub-agents that may run on different (for example smaller) models; the manager keeps planning and long-context reasoning, while cheaper models do focused parallel work. In managed designs the manager sits idle while sub-agents work — for example, a main Claude Code agent waiting on Claude Code sub-agents. DLM removes the idle manager: its task queue is public and parallel agents claim tasks asynchronously, while a public, append-only, typed message board with attachments serves as shared context for results and progress. Git can play a similar coordinating role for a swarm, providing branchable state and attribution.
+> **Reference answer**: In Marco, a manager produces a DAG of tasks, records dependencies, and delegates to sub-agents that may run on different (for example smaller) models; the manager keeps planning and long-context reasoning, while cheaper models do focused parallel work. In managed designs the manager sits idle while sub-agents work — for example, a main Claude Code agent waiting on Claude Code sub-agents. DLM removes the idle manager: its task queue is public and parallel agents claim tasks asynchronously, while a public, append-only, typed message board with attachments serves as shared context for results and progress. Git can play a similar coordinating role for a swarm, providing branchable state and attribution.
 
 **4. In the proactive and personalized agent work, what are the three terms of the composite reward, and why can only one of them be optimized by task success alone?**
 
-Reference answer: The terms are productivity (resolve the issue and pass test cases), proactivity (reduce the user's effort), and personalization (follow the user's interaction preferences). A standard coding-agent reward contains only productivity. User effort and personalization are defined only when a user is present in the system — there is a user simulator that can rate effort and has preferences and private information — so optimizing task success alone does not improve them. Training with the composite reward matched task-success-only training on productivity and improved proactivity and personalization.
+> **Reference answer**: The terms are productivity (resolve the issue and pass test cases), proactivity (reduce the user's effort), and personalization (follow the user's interaction preferences). A standard coding-agent reward contains only productivity. User effort and personalization are defined only when a user is present in the system — there is a user simulator that can rate effort and has preferences and private information — so optimizing task success alone does not improve them. Training with the composite reward matched task-success-only training on productivity and improved proactivity and personalization.
 
 **5. In the information-seeking calibration game, when does the orchestrator trust a specialist, and why does the game favor calibrated agents?**
 
-Reference answer: Each specialist has a different retrieval database and can answer confidently ("answer") or hedge. If one hedges and the other answers, the orchestrator trusts the confident one; if both hedge or both answer, it picks randomly. Since search-and-answer gives a much higher chance of being right than guessing from parametric knowledge ($\alpha_i > \beta_i$), and the specialists differ in how well their databases match the question, the better-matched specialist can gain by answering while the other avoids overclaiming by hedging; if both answered, the orchestrator would pick at random and lower the system's chance. The agents' own estimates of $\alpha$ and $\beta$ determine which way they should signal, so good estimates — calibration — are rewarded.
+> **Reference answer**: Each specialist has a different retrieval database and can answer confidently ("answer") or hedge. If one hedges and the other answers, the orchestrator trusts the confident one; if both hedge or both answer, it picks randomly. Since search-and-answer gives a much higher chance of being right than guessing from parametric knowledge ($\alpha_i > \beta_i$), and the specialists differ in how well their databases match the question, the better-matched specialist can gain by answering while the other avoids overclaiming by hedging; if both answered, the orchestrator would pick at random and lower the system's chance. The agents' own estimates of $\alpha$ and $\beta$ determine which way they should signal, so good estimates — calibration — are rewarded.
 
 **6. Why does debate outperform consultancy when a model is asked to justify an answer a person cannot check?**
 
-Reference answer: In consultancy, the person hears only one model's justification and must judge alone; a persuasive model asked to defend a wrong answer could convince the person, and experiments with human judges showed exactly that failure. In debate, two agents both have access to the passage and argue for competing answers. The agent trying to mislead faces an adversary motivated to expose false claims and present contrary evidence, so the judge hears both sides. With human judges, debate avoided the consultancy failure and helped them identify the correct answer; interactive debate lets the judge question both debaters.
+> **Reference answer**: In consultancy, the person hears only one model's justification and must judge alone; a persuasive model asked to defend a wrong answer could convince the person, and experiments with human judges showed exactly that failure. In debate, two agents both have access to the passage and argue for competing answers. The agent trying to mislead faces an adversary motivated to expose false claims and present contrary evidence, so the judge hears both sides. With human judges, debate avoided the consultancy failure and helped them identify the correct answer; interactive debate lets the judge question both debaters.
 
 ## Connections
 

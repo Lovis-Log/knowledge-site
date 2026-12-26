@@ -2,7 +2,7 @@
 slug: "09-env-ruff-uv-workflow"
 title: "Secrets, Style and Dependencies: .env, Ruff and uv"
 summary: "Move API keys out of code into environment variables and a .env file loaded by python-dotenv, let Ruff format, lint and sort imports, and use uv to create projects, add packages and rebuild environments."
-updatedAt: "2026-11-01"
+updatedAt: "2026-12-26"
 content_type: video-course
 categories: [computer-science]
 tags:
@@ -77,6 +77,8 @@ The lecture immediately points out the limitation: **export only affects the cur
 
 (In Windows PowerShell the equivalent is `$env:API_KEY = "sk-..."`, which is also limited to the current session.)
 
+> **Pitfall**: `export` lasts only for the current terminal session; `.env` persists.
+
 ## The `.env` file
 
 A more practical approach is to put the variables in `.env` at the project root:
@@ -127,6 +129,10 @@ __pycache__/
 ```
 
 Otherwise `git add .` commits the key. A `.env.example` can go in the repository with variable names and placeholder values only, telling others what to configure without exposing anything.
+
+> **Pitfall**: Never hardcode secrets; use environment variables or `.env`, and keep only the reading logic in code.
+
+> **Pitfall**: `load_dotenv()` returns a boolean and does not raise when the file is missing — check it.
 
 ## Ruff: formatting, linting, import sorting
 
@@ -235,9 +241,6 @@ The lecture notes this is exactly the starting point their agency uses for clien
 
 ## Takeaways
 
-- Never hardcode secrets; use environment variables or `.env`, and keep only the reading logic in code.
-- `export` lasts only for the current terminal session; `.env` persists.
-- `load_dotenv()` returns a boolean and does not raise when the file is missing — check it.
 - `.env` must be in `.gitignore`; ship a `.env.example` to document the required variables.
 - Ruff covers formatting, linting and import sorting; with format on save it becomes invisible.
 - uv's `init` / `add` / `remove` / `sync` handle project creation, dependencies and environment restoration.
@@ -247,32 +250,32 @@ The lecture notes this is exactly the starting point their agency uses for clien
 
 **1. Why does a variable set with `export API_KEY=...` disappear in a new terminal?**
 
-Reference answer: `export` sets an environment variable for the current shell process and its children, so its lifetime is tied to that session. Closing the terminal ends the process and the variable with it; a new terminal is a new process that inherits only the system or user environment, not values exported in the previous session. To persist across sessions, use `.env` and load it from the program, or put a line in the shell startup file (`~/.zshrc`, `~/.bashrc`) — though that still is not the right place for project secrets.
+> **Reference answer**: `export` sets an environment variable for the current shell process and its children, so its lifetime is tied to that session. Closing the terminal ends the process and the variable with it; a new terminal is a new process that inherits only the system or user environment, not values exported in the previous session. To persist across sessions, use `.env` and load it from the program, or put a line in the shell startup file (`~/.zshrc`, `~/.bashrc`) — though that still is not the right place for project secrets.
 
 **2. What happens when `load_dotenv()` returns `False`, and why is that dangerous?**
 
-Reference answer: `False` only means the `.env` file was not found; the function raises nothing and execution continues. The danger is that later `os.environ.get("API_KEY")` returns `None`, and that `None` may travel all the way to the API call before failing, with an error message unrelated to the missing file. Check the return value, or fail fast:
-
-```python
-if not load_dotenv():
-    raise RuntimeError(".env not found")
-```
+> **Reference answer**: `False` only means the `.env` file was not found; the function raises nothing and execution continues. The danger is that later `os.environ.get("API_KEY")` returns `None`, and that `None` may travel all the way to the API call before failing, with an error message unrelated to the missing file. Check the return value, or fail fast:
+>
+> ```python
+> if not load_dotenv():
+>     raise RuntimeError(".env not found")
+> ```
 
 **3. `.env` is already in `.gitignore`. Why also ship a `.env.example`?**
 
-Reference answer: `.gitignore` only keeps the secret out of the repository; it does not tell a person who clones it which environment variables the project expects, and the program will fail on missing configuration. `.env.example` lists every variable name with a placeholder (for example `API_KEY=your-key-here`), documenting the required setup without exposing a real key. A new teammate copies it to `.env` and fills in their own values.
+> **Reference answer**: `.gitignore` only keeps the secret out of the repository; it does not tell a person who clones it which environment variables the project expects, and the program will fail on missing configuration. `.env.example` lists every variable name with a placeholder (for example `API_KEY=your-key-here`), documenting the required setup without exposing a real key. A new teammate copies it to `.env` and fills in their own values.
 
 **4. What is the difference between Ruff's "formatting" and "linting"?**
 
-Reference answer: formatting only changes layout — spaces, blank lines, indentation, line length, wrapping — without changing meaning, so every file looks consistent. Linting analyses the code for potential problems such as unused imports, unused variables or suspicious comparisons; it can point at real bugs as well as style issues. Ruff provides both, plus import sorting, which groups standard-library, third-party and local imports and orders them.
+> **Reference answer**: formatting only changes layout — spaces, blank lines, indentation, line length, wrapping — without changing meaning, so every file looks consistent. Linting analyses the code for potential problems such as unused imports, unused variables or suspicious comparisons; it can point at real bugs as well as style issues. Ruff provides both, plus import sorting, which groups standard-library, third-party and local imports and orders them.
 
 **5. Compared with `pip install pandas`, what does `uv add pandas` do more or less?**
 
-Reference answer: `pip install` only installs into the current environment and records nothing in the project; keeping a record needs a separate `pip freeze > requirements.txt`, and freeze writes every transitive dependency as well. `uv add pandas` installs into the project environment, records the direct dependency in `pyproject.toml`, and updates the lock file with exact versions — much faster too. The result is a clean declaration of what you asked for, and an environment that `uv sync` can rebuild exactly.
+> **Reference answer**: `pip install` only installs into the current environment and records nothing in the project; keeping a record needs a separate `pip freeze > requirements.txt`, and freeze writes every transitive dependency as well. `uv add pandas` installs into the project environment, records the direct dependency in `pyproject.toml`, and updates the lock file with exact versions — much faster too. The result is a clean declaration of what you asked for, and an environment that `uv sync` can rebuild exactly.
 
 **6. A colleague cloned your project and got `ModuleNotFoundError: No module named 'pandas'`. What should they run, and why does it fix it?**
 
-Reference answer: run `uv sync` in the project root. It reads `pyproject.toml` and the lock file, creates or updates `.venv`, and installs every declared dependency at the recorded version. The error appears because cloning brings only source files — the virtual environment is excluded by `.gitignore` — so nothing is installed locally. After syncing, they should also select the project's virtual environment as the interpreter in the editor, otherwise the runner may still use a different environment.
+> **Reference answer**: run `uv sync` in the project root. It reads `pyproject.toml` and the lock file, creates or updates `.venv`, and installs every declared dependency at the recorded version. The error appears because cloning brings only source files — the virtual environment is excluded by `.gitignore` — so nothing is installed locally. After syncing, they should also select the project's virtual environment as the interpreter in the editor, otherwise the runner may still use a different environment.
 
 ## How it connects
 

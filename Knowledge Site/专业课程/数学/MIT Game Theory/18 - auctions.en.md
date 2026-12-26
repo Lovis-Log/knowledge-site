@@ -2,7 +2,7 @@
 slug: "18-auctions"
 title: "Auctions I: Why the Second Price Tells the Truth, and How Far the First Price Shades"
 summary: "Six case-by-case comparisons show that truthful bidding is weakly dominant in a second-price auction; the two formats then turn out to raise the same 1/3 in the uniform two-bidder case. The lecture closes by solving the first-price equilibrium bid function in the symmetric independent private values model, and reading it as the same conditional expectation the second price pays."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -34,20 +34,12 @@ The solution then admits a striking reading: $\beta(v)$ is the expected value of
 | --- | --- |
 | 0:00 | Review: two bidders, uniform values, $b=\dfrac{v}{2}$ |
 | 2:27 | The second-price payment rule: the winner pays the opponent's bid |
-| 3:18 | Graphical argument: cutting the opponent's bid into three regions |
 | 5:54 | Bidding above value: the middle region turns a win into a loss |
-| 7:54 | Bidding below value: the middle region forfeits a profitable win |
 | 10:07 | Conclusion: truthful bidding is weakly dominant |
 | 11:58 | Turning to a comparison of the two formats' revenue |
-| 14:34 | The circle argument for $E[\max]=\dfrac{2}{3}$ |
-| 17:01 | Second-price revenue is $\min\{v_1,v_2\}$, also $\dfrac{1}{3}$ in expectation |
 | 20:13 | Generalisation: the $k$-th highest has expectation $\dfrac{n+1-k}{n+1}$ |
 | 21:21 | The four words of SIPV: symmetric, independent, private, interval |
-| 27:21 | What "private values" rules out: resale and common values |
-| 31:34 | Guessing a symmetric, strictly increasing, differentiable $\beta$ |
 | 42:11 | The distribution of the highest opponent value, $G=F^{\,n-1}$ |
-| 49:00 | The first-order condition in $b_1$ |
-| 53:51 | Substituting $b_1=\beta(v_1)$ to obtain a differential equation |
 | 1:04:56 | Solving for $\beta$ and reading it as a conditional expectation |
 | 1:18:14 | Matching the second price's conditional payment: the first hint of revenue equivalence |
 
@@ -69,25 +61,27 @@ Start with the intuition. If you bid your value $v_1$, then whenever you win you
 
 Fix your valuation $v_1$ and consider deviating in either direction. Ball draws the number line and walks through it region by region.
 
-**Bidding above value**, $b_1'>v_1$. Split the opponent's possible bid $b_2$ into three regions:
+> **Theorem (Weak dominance of truthful bidding in a second-price auction)** In a second-price auction, bidding your valuation $b_1=v_1$ weakly dominates every other bid.
 
-1. $b_2<v_1$: bidding $v_1$ wins and pays $b_2$; bidding $b_1'$ also wins and also pays $b_2$. **No difference.**
-2. $v_1<b_2<b_1'$: bidding $v_1$ loses and pays nothing; bidding $b_1'$ wins but pays $b_2>v_1$, for a net $v_1-b_2<0$. **Strictly worse.**
-3. $b_2>b_1'$: both bids lose and pay nothing. **No difference.**
-
-**Bidding below value**, $b_1'<v_1$:
-
-1. $b_2<b_1'$: both win and both pay $b_2$. **No difference.**
-2. $b_1'<b_2<v_1$: bidding $v_1$ wins, pays $b_2<v_1$, and nets $v_1-b_2>0$; bidding $b_1'$ loses and gets $0$. **Strictly worse.**
-3. $b_2>v_1$: both lose. **No difference.**
-
-Four regions out of six show no difference, two are strictly worse, and none is strictly better. The split uses only the two cut points $v_1$ and $b_1'$, and in either case the winner pays the highest opponent bid, so swapping $b_2$ for $p=\max_{j\neq 1}b_j$ carries the same three regions over to $n$ bidders. Write $b_{-1}=(b_2,\dots,b_n)$ for the opponents' bids. Then
-
-$$
-u_1(v_1,\,b_{-1})\ \ge\ u_1(b_1',\,b_{-1})\quad\text{for all } b_{-1},
-$$
-
-so truthful bidding weakly dominates every other bid.
+> **Proof** **Bidding above value**, $b_1'>v_1$. Split the opponent's possible bid $b_2$ into three regions:
+>
+> 1. $b_2<v_1$: bidding $v_1$ wins and pays $b_2$; bidding $b_1'$ also wins and also pays $b_2$. **No difference.**
+> 2. $v_1<b_2<b_1'$: bidding $v_1$ loses and pays nothing; bidding $b_1'$ wins but pays $b_2>v_1$, for a net $v_1-b_2<0$. **Strictly worse.**
+> 3. $b_2>b_1'$: both bids lose and pay nothing. **No difference.**
+>
+> **Bidding below value**, $b_1'<v_1$:
+>
+> 1. $b_2<b_1'$: both win and both pay $b_2$. **No difference.**
+> 2. $b_1'<b_2<v_1$: bidding $v_1$ wins, pays $b_2<v_1$, and nets $v_1-b_2>0$; bidding $b_1'$ loses and gets $0$. **Strictly worse.**
+> 3. $b_2>v_1$: both lose. **No difference.**
+>
+> Four regions out of six show no difference, two are strictly worse, and none is strictly better. The split uses only the two cut points $v_1$ and $b_1'$, and in either case the winner pays the highest opponent bid, so swapping $b_2$ for $p=\max_{j\neq 1}b_j$ carries the same three regions over to $n$ bidders. Write $b_{-1}=(b_2,\dots,b_n)$ for the opponents' bids. Then
+>
+> $$
+> u_1(v_1,\,b_{-1})\ \ge\ u_1(b_1',\,b_{-1})\quad\text{for all } b_{-1},
+> $$
+>
+> so truthful bidding weakly dominates every other bid.
 
 Boundary cases: when $b_2$ equals $v_1$ or $b_1'$ exactly, the tie-breaking rule decides the winner. But a single point carries probability zero and does not affect the expectation; Ball says these points "just add some complications" and skips them. This is also one reason for assuming $\beta$ strictly increasing later — strict monotonicity makes ties a probability-zero event, so they never need discussing.
 
@@ -112,13 +106,13 @@ Let the auctioneer be risk neutral and care only about expected revenue $\Pi$.
 Under the first price, both bidders bid $\dfrac{v_i}{2}$, so revenue is the higher bid:
 
 $$
-\Pi^{FPA}(v_1,v_2)=\max\left\{\tfrac{v_1}{2},\,\tfrac{v_2}{2}\right\}=\tfrac12\max\{v_1,v_2\},
+\Pi^{FPA}(v_1,v_2)=\max\left\{\frac{v_1}{2},\,\frac{v_2}{2}\right\}=\frac12\max\{v_1,v_2\},
 $$
 
 and in expectation
 
 $$
-E[\Pi^{FPA}]=\tfrac12\,E\big[\max\{v_1,v_2\}\big].
+E[\Pi^{FPA}]=\frac12\,E\big[\max\{v_1,v_2\}\big].
 $$
 
 Under the second price, both bid truthfully and the winner pays the second-highest bid, which is the smaller of the two:
@@ -136,7 +130,7 @@ Three points cut the circle into three arcs. Since the valuations are dropped un
 - $\min\{v_1,v_2\}$ is the arc from the glued point to the nearer of the two, with expectation $\dfrac{1}{3}$.
 - $\max\{v_1,v_2\}$ is the sum of the remaining two arcs, with expectation $\dfrac{2}{3}$.
 
-Substituting, $E[\Pi^{FPA}]=\tfrac12\cdot\tfrac23=\tfrac13$ and $E[\Pi^{SPA}]=\tfrac13$.
+Substituting, $E[\Pi^{FPA}]=\dfrac12\cdot\dfrac23=\dfrac13$ and $E[\Pi^{SPA}]=\dfrac13$.
 
 Ball concedes the argument is "maybe not quite rigorous". Supplement: the rigorous route is direct integration. The maximum has CDF $F_{\max}(v)=v^2$ and density $2v$, so $E[\max]=\int_0^1 v\cdot 2v\,dv=\dfrac{2}{3}$. The circle's value is not rigour but simultaneity — it delivers $\min$ and $\max$ at once, and generalises by inspection to $n$ points.
 
@@ -156,7 +150,7 @@ Worth memorising, because it turns "how much does one more bidder earn the aucti
 
 Ball's summary: the first price collects the higher bid but everyone shades; the second price collects the lower bid but everyone tells the truth. The two effects offset exactly, and revenue is $\dfrac{1}{3}$ either way.
 
-One point is easy to misread: **the offset is exact, not approximate**. If bidders behaved identically in the two formats, revenue would certainly differ — the first price always collects more, since $\max\ge\min$. It is precisely because bidders re-optimise against the rule that the effects cancel. Format and equilibrium behaviour have to be read together; the rules alone tell you nothing.
+> **Key takeaway**: One point is easy to misread: **the offset is exact, not approximate**. If bidders behaved identically in the two formats, revenue would certainly differ — the first price always collects more, since $\max\ge\min$. It is precisely because bidders re-optimise against the rule that the effects cancel. Format and equilibrium behaviour have to be read together; the rules alone tell you nothing.
 
 There is a further structural point worth flagging. The general formula derived later gives, for $n$ bidders with uniform values,
 
@@ -221,7 +215,7 @@ $$
 \Pr(\text{win})=\Pr\Big(b_1>\max\{\beta(v_2),\dots,\beta(v_n)\}\Big).
 $$
 
-The randomness comes from other people's valuations, not from $b_1$; $b_1$ is a number I choose. Ball explicitly corrects the common confusion of seeing $b_1$ inside a probability and assuming it is random.
+> **Pitfall**: The randomness comes from other people's valuations, not from $b_1$; $b_1$ is a number I choose. Ball explicitly corrects the common confusion of seeing $b_1$ inside a probability and assuming it is random.
 
 ### Simplifying the win probability
 
@@ -261,69 +255,69 @@ The trade-off is unchanged: raising $b_1$ lowers the first factor (less surplus 
 
 ### The first-order condition
 
-Differentiate with respect to $b_1$, using the chain rule and the inverse-function rule $(\beta^{-1})'=\dfrac{1}{\beta'}$:
-
-$$
-\frac{\partial U_1}{\partial b_1}
-=-G\big(\beta^{-1}(b_1)\big)+(v_1-b_1)\,g\big(\beta^{-1}(b_1)\big)\cdot\frac{1}{\beta'\big(\beta^{-1}(b_1)\big)}=0 .
-$$
-
-Now impose equilibrium. This is the step Ball calls "a little subtle": the expression above is a condition satisfied by the **optimal** bid, and in equilibrium the optimal bid is exactly $\beta(v_1)$. Substituting $b_1=\beta(v_1)$, so that $\beta^{-1}(b_1)=v_1$:
-
-$$
-0=-G(v_1)+\frac{\big(v_1-\beta(v_1)\big)\,g(v_1)}{\beta'(v_1)} .
-$$
-
-Rearranging and renaming $v_1$ as $v$:
-
-$$
-\beta'(v)G(v)+\beta(v)g(v)=v\,g(v).
-$$
-
-### Reading the first-order condition without calculus
-
-Before solving, Ball offers a version that needs no derivatives, and it is worth keeping.
-
-Suppose my valuation is $v$ and I am meant to bid $\beta(v)$. Consider raising the bid slightly — bidding $\beta(v+\varepsilon)$ as if my valuation were $v+\varepsilon$, with $\varepsilon>0$ small. By Taylor expansion the extra bid is about $\varepsilon\beta'(v)$.
-
-- **Extra cost**: whenever I win I now pay $\varepsilon\beta'(v)$ more. Winning happens with probability $G(v)$, so expected extra cost is $\varepsilon\beta'(v)G(v)$.
-- **Extra benefit**: the higher bid changes the outcome only in one new event — the highest opponent valuation falls in $(v,v+\varepsilon)$. There, bidding $\beta(v)$ loses and the higher bid wins. That event has probability about $g(v)\varepsilon$, and a win is worth $v-\beta(v)$, so expected extra benefit is $(v-\beta(v))\,g(v)\,\varepsilon$.
-
-At an optimum the two must balance:
-
-$$
-\varepsilon\beta'(v)G(v)=(v-\beta(v))\,g(v)\,\varepsilon ,
-$$
-
-and cancelling $\varepsilon$ returns the same equation. Ball adds that $\varepsilon$ could equally be negative, so "no profitable deviation" forces the two sides to be **equal**, not merely for one to be no larger than the other — which is exactly what setting the derivative to zero delivers.
-
-This reading is more durable than the algebra: it maps each term onto a marginal cost and a marginal benefit, and it can be redone for other auction formats.
-
-### The left side is a product derivative
-
-$$
-\frac{d}{dv}\big[\beta(v)G(v)\big]=\beta'(v)G(v)+\beta(v)g(v).
-$$
-
-So the equation becomes
-
-$$
-\frac{d}{dv}\big[\beta(v)G(v)\big]=v\,g(v).
-$$
-
-Integrate both sides from $\underline v$ to $v$:
-
-$$
-\beta(v)G(v)-\beta(\underline v)G(\underline v)=\int_{\underline v}^{v}x\,g(x)\,dx .
-$$
-
-Since $G(\underline v)=F(\underline v)^{n-1}=0$, the second term vanishes:
-
-$$
-\beta(v)=\frac{1}{G(v)}\int_{\underline v}^{v}x\,g(x)\,dx .
-$$
-
-Ball cautions that this is only a **necessary** condition. We have shown that *if* an equilibrium of this form exists, $\beta$ must look like this; we have not shown that a $\beta$ of this form is an equilibrium — just as setting a derivative to zero can land on a minimum. He notes the function can be verified to be an equilibrium, with the check left to the notes.
+> **Derivation** Differentiate with respect to $b_1$, using the chain rule and the inverse-function rule $(\beta^{-1})'=\dfrac{1}{\beta'}$:
+>
+> $$
+> \frac{\partial U_1}{\partial b_1}
+> =-G\big(\beta^{-1}(b_1)\big)+(v_1-b_1)\,g\big(\beta^{-1}(b_1)\big)\cdot\frac{1}{\beta'\big(\beta^{-1}(b_1)\big)}=0 .
+> $$
+>
+> Now impose equilibrium. This is the step Ball calls "a little subtle": the expression above is a condition satisfied by the **optimal** bid, and in equilibrium the optimal bid is exactly $\beta(v_1)$. Substituting $b_1=\beta(v_1)$, so that $\beta^{-1}(b_1)=v_1$:
+>
+> $$
+> 0=-G(v_1)+\frac{\big(v_1-\beta(v_1)\big)\,g(v_1)}{\beta'(v_1)} .
+> $$
+>
+> Rearranging and renaming $v_1$ as $v$:
+>
+> $$
+> \beta'(v)G(v)+\beta(v)g(v)=v\,g(v).
+> $$
+>
+> ### Reading the first-order condition without calculus
+>
+> Before solving, Ball offers a version that needs no derivatives, and it is worth keeping.
+>
+> Suppose my valuation is $v$ and I am meant to bid $\beta(v)$. Consider raising the bid slightly — bidding $\beta(v+\varepsilon)$ as if my valuation were $v+\varepsilon$, with $\varepsilon>0$ small. By Taylor expansion the extra bid is about $\varepsilon\beta'(v)$.
+>
+> - **Extra cost**: whenever I win I now pay $\varepsilon\beta'(v)$ more. Winning happens with probability $G(v)$, so expected extra cost is $\varepsilon\beta'(v)G(v)$.
+> - **Extra benefit**: the higher bid changes the outcome only in one new event — the highest opponent valuation falls in $(v,v+\varepsilon)$. There, bidding $\beta(v)$ loses and the higher bid wins. That event has probability about $g(v)\varepsilon$, and a win is worth $v-\beta(v)$, so expected extra benefit is $(v-\beta(v))\,g(v)\,\varepsilon$.
+>
+> At an optimum the two must balance:
+>
+> $$
+> \varepsilon\beta'(v)G(v)=(v-\beta(v))\,g(v)\,\varepsilon ,
+> $$
+>
+> and cancelling $\varepsilon$ returns the same equation. Ball adds that $\varepsilon$ could equally be negative, so "no profitable deviation" forces the two sides to be **equal**, not merely for one to be no larger than the other — which is exactly what setting the derivative to zero delivers.
+>
+> This reading is more durable than the algebra: it maps each term onto a marginal cost and a marginal benefit, and it can be redone for other auction formats.
+>
+> ### The left side is a product derivative
+>
+> $$
+> \frac{d}{dv}\big[\beta(v)G(v)\big]=\beta'(v)G(v)+\beta(v)g(v).
+> $$
+>
+> So the equation becomes
+>
+> $$
+> \frac{d}{dv}\big[\beta(v)G(v)\big]=v\,g(v).
+> $$
+>
+> Integrate both sides from $\underline v$ to $v$:
+>
+> $$
+> \beta(v)G(v)-\beta(\underline v)G(\underline v)=\int_{\underline v}^{v}x\,g(x)\,dx .
+> $$
+>
+> Since $G(\underline v)=F(\underline v)^{n-1}=0$, the second term vanishes:
+>
+> $$
+> \beta(v)=\frac{1}{G(v)}\int_{\underline v}^{v}x\,g(x)\,dx .
+> $$
+>
+> Ball cautions that this is only a **necessary** condition. We have shown that *if* an equilibrium of this form exists, $\beta$ must look like this; we have not shown that a $\beta$ of this form is an equilibrium — just as setting a derivative to zero can land on a minimum. He notes the function can be verified to be an equilibrium, with the check left to the notes.
 
 ### Checking against the uniform example
 
@@ -343,7 +337,7 @@ $$
 \beta(v)=E\Big[\max_{j\neq 1}v_j\ \Big|\ \max_{j\neq 1}v_j\le v\Big].
 $$
 
-In words: **bid the average value of the highest opponent, among the cases where that opponent is no stronger than you**.
+> **Key takeaway**: In words: **bid the average value of the highest opponent, among the cases where that opponent is no stronger than you**.
 
 This is not "what I expect the opponent to be worth". It is "what the strongest opponent is worth, in the worlds where I can actually win". The two differ a lot: the first is unconditional, the second deletes the worlds where the opponent outbids me, and is therefore lower. That gap is exactly the source of shading.
 
@@ -365,7 +359,7 @@ In the first price, a win means paying $\beta(v_1)$, a fixed number.
 
 On one side: pay a random amount whose conditional expectation equals $\beta(v_1)$. On the other: pay $\beta(v_1)$ outright. Same expectation. So **each type of bidder pays the same in expectation**, and the auctioneer's expected revenue is the same too.
 
-Two layers of averaging deserve separating, because conflating them yields false conclusions. The first is **averaging over opponents**: fix $v_1$ and average out the others, giving what this type expects to pay. The second is **averaging over types**: average over $v_1$ according to $F$, giving total revenue. Equivalence holds at both layers, but the first is stronger — it says the payment function is identical type by type, not merely that the totals coincide. Type-by-type equality implies equal totals; the converse fails.
+> **Pitfall**: Two layers of averaging deserve separating, because conflating them yields false conclusions. The first is **averaging over opponents**: fix $v_1$ and average out the others, giving what this type expects to pay. The second is **averaging over types**: average over $v_1$ according to $F$, giving total revenue. Equivalence holds at both layers, but the first is stronger — it says the payment function is identical type by type, not merely that the totals coincide. Type-by-type equality implies equal totals; the converse fails.
 
 Payment and revenue also deserve separating. A bidder's payment is revenue, but revenue is not only the winner's payment: losers pay zero, so "expected payment" already weights by the probability of winning. In the first price the winner pays $\beta(v_1)$ with probability $G(v_1)$; in the second price the winner pays $\max_{j\neq1}v_j$ with the same probability $G(v_1)$, since the allocation rule is the same. Equal win probabilities plus equal conditional payments give equal unconditional payments.
 
@@ -384,24 +378,24 @@ Ball's phrasing: the bidding is completely different, the distribution of paymen
 
 **1. Bidding above your value never raises your payment in a second-price auction, so why can it still hurt?**
 
-It cannot raise your payment — when you win you pay the opponent's bid, independent of your own. But it changes *whether* you win. When the opponent's bid falls between $v_1$ and $b_1'$, truthful bidding loses (payoff $0$) while the higher bid wins and pays $b_2>v_1$, a negative net. The harm is not in the price but in completing a losing trade.
+> **Reference answer**: It cannot raise your payment — when you win you pay the opponent's bid, independent of your own. But it changes *whether* you win. When the opponent's bid falls between $v_1$ and $b_1'$, truthful bidding loses (payoff $0$) while the higher bid wins and pays $b_2>v_1$, a negative net. The harm is not in the price but in completing a losing trade.
 
 **2. With three bidders and uniform $[0,1]$ values, what is the first-price equilibrium bid function?**
 
-$G(v)=F(v)^2=v^2$ and $g(v)=2v$. Then $\beta(v)=\frac{1}{v^2}\int_0^v x\cdot 2x\,dx=\frac{1}{v^2}\cdot\frac{2v^3}{3}=\frac{2v}{3}$. Shading is milder with three bidders ($\dfrac{2v}{3}$ rather than $\dfrac{v}{2}$): more competition leaves less room to shade.
+> **Reference answer**: $G(v)=F(v)^2=v^2$ and $g(v)=2v$. Then $\beta(v)=\dfrac{1}{v^2}\int_0^v x\cdot 2x\,dx=\dfrac{1}{v^2}\cdot\dfrac{2v^3}{3}=\dfrac{2v}{3}$. Shading is milder with three bidders ($\dfrac{2v}{3}$ rather than $\dfrac{v}{2}$): more competition leaves less room to shade.
 
 **3. Why is $G(v)=F(v)^{n-1}$, and why does $g(v)$ carry an extra factor $(n-1)$?**
 
-$G$ is the probability that all $n-1$ independent opponents fall below $v$, which by independence is $F(v)$ raised to the $n-1$. Differentiating brings the exponent down by the power rule and multiplies by $F'(v)=f(v)$ through the chain rule, giving $(n-1)F(v)^{n-2}f(v)$.
+> **Reference answer**: $G$ is the probability that all $n-1$ independent opponents fall below $v$, which by independence is $F(v)$ raised to the $n-1$. Differentiating brings the exponent down by the power rule and multiplies by $F'(v)=f(v)$ through the chain rule, giving $(n-1)F(v)^{n-2}f(v)$.
 
 **4. In $\beta(v)=E[\max_{j\neq1}v_j\mid \max_{j\neq1}v_j\le v]$, why condition on "at most $v$" rather than "equal to $v$"?**
 
-Because the event "the highest opponent value equals $v$ exactly" has probability zero, so the conditional expectation would be undefined. The event that corresponds to "I win" is "the highest opponent value is at most $v$". Conditioning on "at most" selects precisely the worlds in which I win; in the others I have already lost and pay nothing.
+> **Reference answer**: Because the event "the highest opponent value equals $v$ exactly" has probability zero, so the conditional expectation would be undefined. The event that corresponds to "I win" is "the highest opponent value is at most $v$". Conditioning on "at most" selects precisely the worlds in which I win; in the others I have already lost and pay nothing.
 
 **5. What is the expected utility of a bidder who bids exactly her valuation in a first-price auction?**
 
-Zero. Winning means paying exactly her valuation, for a net of $0$; losing pays $0$. Bidding $v$ is therefore never strictly better and forfeits all positive surplus. This is why the equilibrium must have $\beta(v)<v$ for $v>\underline v$: any surplus has to be squeezed out by shading.
+> **Reference answer**: Zero. Winning means paying exactly her valuation, for a net of $0$; losing pays $0$. Bidding $v$ is therefore never strictly better and forfeits all positive surplus. This is why the equilibrium must have $\beta(v)<v$ for $v>\underline v$: any surplus has to be squeezed out by shading.
 
 **6. Both formats raise $\dfrac{1}{3}$ here — does that mean the choice of format does not matter?**
 
-It does in this example and for these two equilibria, but the conclusion does not generalise freely. Equality relies on symmetry, independence, private values, values on a continuum, risk-neutral bidders, and both sides playing the equilibrium. The next lecture makes the point sharp: revenue equivalence compares *an equilibrium* of one auction with *an equilibrium* of another, not one format with another, and different equilibria of the same format can raise very different revenue.
+> **Reference answer**: It does in this example and for these two equilibria, but the conclusion does not generalise freely. Equality relies on symmetry, independence, private values, values on a continuum, risk-neutral bidders, and both sides playing the equilibrium. The next lecture makes the point sharp: revenue equivalence compares *an equilibrium* of one auction with *an equilibrium* of another, not one format with another, and different equilibria of the same format can raise very different revenue.

@@ -2,7 +2,7 @@
 slug: "02-span-and-basis"
 title: "Linear Combinations, Span, and Basis: What Coordinates Actually Scale"
 summary: "Coordinates are not a property a vector carries; they are scalars that scale a set of basis vectors. Scale two vectors and add them and you get a linear combination; all possible combinations form the span, which may be the whole plane or merely a line."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [linear-combination, span, basis, linear-independence]
@@ -21,6 +21,8 @@ The previous chapter set up a one-to-one match between vectors and coordinates. 
 Writing $\begin{bmatrix}3\\2\end{bmatrix}$ really says "scale the first basis vector by 3, the second by 2, and add." The default basis is $\hat{\imath}$ and $\hat{\jmath}$ — but that is a choice, not a necessity.
 
 Following that thread yields four ideas: linear combination, span, linear dependence, and basis. Together they form the basic vocabulary of the subject.
+
+> **Key takeaway**: Coordinates are scaling coefficients relative to a chosen basis—$\hat{\imath}$ and $\hat{\jmath}$ are merely the most convenient choice; the span is the set of all linear combinations, and a basis is a linearly independent set that spans the whole space.
 
 ## Timeline
 
@@ -158,6 +160,8 @@ Together: "exactly enough, not one too many." That is why a basis matters: it pr
 
 In 2D, any two non-collinear vectors form a basis; in 3D, three vectors that do not lie in a common plane.
 
+> **Pitfall**: In 3D two vectors span only a plane through the origin, so a third lying in that plane is linearly dependent; redundancy is about whether the span grows, not about the raw number of vectors.
+
 ## What this chapter establishes
 
 - Coordinates are scalars, and what they scale are basis vectors; the default $\hat{\imath},\hat{\jmath}$ is one choice among many.
@@ -174,22 +178,22 @@ In 2D, any two non-collinear vectors form a basis; in 3D, three vectors that do 
 
 **1. Why is it said that "coordinates are not a property a vector carries"?**
 
-Answer: because coordinates are scalars defined relative to a set of basis vectors. The same arrow might be $(3,2)$ under the standard basis and different numbers under another non-collinear basis. The vector itself — its length and direction — has not changed; what changed is the reference used to describe it. Every numerical description therefore hides a choice of basis.
+> **Reference answer**: because coordinates are scalars defined relative to a set of basis vectors. The same arrow might be $(3,2)$ under the standard basis and different numbers under another non-collinear basis. The vector itself — its length and direction — has not changed; what changed is the reference used to describe it. Every numerical description therefore hides a choice of basis.
 
 **2. Why can't two collinear vectors span the plane?**
 
-Answer: because collinearity means both supply the same direction. For any scalars $a,b$, the combination $a\vec v + b\vec w$ still points along that one direction, however the scalars are chosen. Laying out a two-dimensional object requires a second independent direction; with collinear vectors that direction is missing, so the span degenerates to a line.
+> **Reference answer**: because collinearity means both supply the same direction. For any scalars $a,b$, the combination $a\vec v + b\vec w$ still points along that one direction, however the scalars are chosen. Laying out a two-dimensional object requires a second independent direction; with collinear vectors that direction is missing, so the span degenerates to a line.
 
 **3. What does "linear" in "linear combination" have to do with lines?**
 
-Answer: fixing one scalar and letting the other vary moves the tip along a straight line. The varying part is a multiple of a fixed vector, and the set of all multiples of a vector is a line through the origin; translating it to the starting tip keeps it a line. So "linear" names the property "vary one parameter alone and you get a line," not "the graph is a straight line."
+> **Reference answer**: fixing one scalar and letting the other vary moves the tip along a straight line. The varying part is a multiple of a fixed vector, and the set of all multiples of a vector is a line through the origin; translating it to the starting tip keeps it a line. So "linear" names the property "vary one parameter alone and you get a line," not "the graph is a straight line."
 
 **4. In 3D, why does a third vector lying in the span of the first two leave the span unchanged?**
 
-Answer: because "lying in that plane" is equivalent to "being some linear combination of the first two." If it is already representable by them, any combination involving it can be rewritten using only the first two, so no new points become reachable. Conversely, if it points off the plane, scaling it sweeps a parallel copy of the plane through space, raising the span to three dimensions.
+> **Reference answer**: because "lying in that plane" is equivalent to "being some linear combination of the first two." If it is already representable by them, any combination involving it can be rewritten using only the first two, so no new points become reachable. Conversely, if it points off the plane, scaling it sweeps a parallel copy of the plane through space, raising the span to three dimensions.
 
 **5. Why does a basis require both "independent" and "spanning"?**
 
-Answer: spanning without independence means redundant vectors, so coordinate representations are not unique — the same vector has several coefficient sets, and the system is unreliable as a coordinate frame. Independence without spanning means too few vectors, so some vectors cannot be represented at all. With both, "a representation exists" (spanning) and "the representation is unique" (independence) hold together, which is what a legitimate set of axes requires.
+> **Reference answer**: spanning without independence means redundant vectors, so coordinate representations are not unique — the same vector has several coefficient sets, and the system is unreliable as a coordinate frame. Independence without spanning means too few vectors, so some vectors cannot be represented at all. With both, "a representation exists" (spanning) and "the representation is unique" (independence) hold together, which is what a legitimate set of axes requires.
 
 As a supplement, uniqueness follows like this: if one vector had two coefficient sets, subtracting them would give a non-trivial linear combination equal to zero — which is precisely linear dependence. So independence is equivalent to uniqueness of representation.

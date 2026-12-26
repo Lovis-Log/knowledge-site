@@ -2,7 +2,7 @@
 slug: 16-monte-carlo-simulation
 title: "Monte Carlo模拟"
 summary: "用随机抽样估计积分、概率和其他模型量，理解误差的来源。"
-updatedAt: 2026-11-26
+updatedAt: 2026-12-26
 content_type: technical-tutorial
 sources:
   - kind: article
@@ -115,6 +115,8 @@ $$
 
 ---
 
+> **关键结论**：Monte Carlo 用随机样本的频率或样本均值估计概率与积分；对光滑被积函数，平均值法通常比命中率法方差更小。
+
 ## 16.2 Monte Carlo 方法的数学基础及思想（p.461–462）
 
 ### 中心极限定理给出的精度（定理 16.1，p.461）
@@ -122,7 +124,7 @@ $$
 设 $\xi_1,\xi_2,\cdots,\xi_n,\cdots$ 独立同分布，$E\xi_i=a$，$D\xi_i=\sigma^2$，则 $n\to\infty$ 时
 
 $$
-P\left\{\frac{\frac1n\sum_{i=1}^{n}\xi_i-a}{\sigma/\sqrt n}<x_\alpha\right\}\to
+P\left\{\frac{\frac1n\sum_{i=1}^{n}\xi_i-a}{\frac{\sigma}{\sqrt n}}<x_\alpha\right\}\to
 \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{x_\alpha}e^{-\frac{x^2}{2}}\,\mathrm dx . \tag{16.2}
 $$
 
@@ -152,8 +154,8 @@ $$
 以概率 $1-\alpha$ 成立。$\alpha$ 为显著性水平，$1-\alpha$ 为置信水平，$x_{\frac{\alpha}{2}}$ 为标准正态分布的 $\dfrac{\alpha}{2}$ 分位数。
 
 > **精度结论（原文 p.462，务必记住这三句）**
-> 1. 算术平均值依概率收敛到 $a$ 的阶为 $O\!\left(\frac{1}{\sqrt n}\right)$；
-> 2. $\alpha=0.05$ 时误差 $\varepsilon=1.96\sigma/\sqrt n$，称**概率误差**，它由 $\sigma$ 与 $\sqrt n$ 共同决定；
+> 1. 算术平均值依概率收敛到 $a$ 的阶为 $O\!\left(\dfrac{1}{\sqrt n}\right)$；
+> 2. $\alpha=0.05$ 时误差 $\varepsilon=1.96\dfrac{\sigma}{\sqrt n}$，称**概率误差**，它由 $\sigma$ 与 $\sqrt n$ 共同决定；
 > 3. 固定 $\sigma$ 时，**要提高 1 位精度，试验次数要增加 100 倍**；反之若 $\sigma$ 减少 10 倍，工作量可减少 100 倍。**所以方差缩减（control variate、分层抽样、重要性抽样）是 Monte Carlo 里最重要的技术。**
 
 ### 两类问题与两种打法（p.462）
@@ -165,6 +167,8 @@ $$
 > 随机性问题：**系统本身有随机性，模拟它**；确定性问题：**答案本身没有随机性，但我们故意用随机抽样去逼近它**（积分、π、最优解都属这一类）。
 
 ---
+
+> **易错点**：比较两个方案必须使用同一组随机数（公共随机数），否则差异中混入抽样噪声；增加样本数只能按 $\dfrac{1}{\sqrt{N}}$ 降低误差，且要写明种子与重复次数。
 
 ## 16.3 随机模拟的应用（p.462–470）
 
@@ -337,7 +341,7 @@ F(u^*-1)\le 1-\frac ab\le F(u^*).
 $$
 
 
-代入 $a=2,b=3,\lambda=10$：$1-a/b=0.3333$，查表或计算得 $F(8)=0.3328$、$F(9)=0.4579$，故 **$u^*=9$**。
+代入 $a=2,b=3,\lambda=10$：$1-\dfrac{a}{b}=0.3333$，查表或计算得 $F(8)=0.3328$、$F(9)=0.4579$，故 **$u^*=9$**。
 
 ```python
 from scipy.stats import poisson
@@ -369,31 +373,33 @@ $$
 
 **Python 实现（原书 `Pex16_10`，p.469）。** 原书**设定了种子** `seed(4)`，并注明“进行一致性比较，每次运行结果一样”——这是本批唯一显式交代种子的程序，值得记住：
 
-```python
-from numpy.random import exponential, uniform, seed
-from numpy import mean, array, zeros
-seed(4)                                  # 固定种子，保证每次运行一致
-def oneday():
-    W = [0]                              # 第一个顾客不等待
-    t0 = exponential(10); c0 = t0        # 到达间隔、到达时刻
-    g0 = c0 + uniform(4, 15); g = g0     # 离开时刻
-    while g < 480:
-        t = exponential(10)              # 下一位的到达间隔
-        c = c0 + t                       # 下一位的到达时刻
-        w = max(0, g - c)                # 下一位的等待时间
-        g = max(g, c) + uniform(4, 15)   # 下一位的离开时刻
-        c0 = c
-        W.append(w)
-    return len(W), mean(W)
-
-print("单日:", oneday())
-d = 1000
-T = zeros(d); N = zeros(d)
-for i in range(d):
-    N[i], T[i] = oneday()
-print("平均服务人数:", round(N.mean()))
-print("平均等待时间:", T.mean())
-```
+> **完整代码：排队问题**
+>
+> ```python
+> from numpy.random import exponential, uniform, seed
+> from numpy import mean, array, zeros
+> seed(4)                                  # 固定种子，保证每次运行一致
+> def oneday():
+>     W = [0]                              # 第一个顾客不等待
+>     t0 = exponential(10); c0 = t0        # 到达间隔、到达时刻
+>     g0 = c0 + uniform(4, 15); g = g0     # 离开时刻
+>     while g < 480:
+>         t = exponential(10)              # 下一位的到达间隔
+>         c = c0 + t                       # 下一位的到达时刻
+>         w = max(0, g - c)                # 下一位的等待时间
+>         g = max(g, c) + uniform(4, 15)   # 下一位的离开时刻
+>         c0 = c
+>         W.append(w)
+>     return len(W), mean(W)
+>
+> print("单日:", oneday())
+> d = 1000
+> T = zeros(d); N = zeros(d)
+> for i in range(d):
+>     N[i], T[i] = oneday()
+> print("平均服务人数:", round(N.mean()))
+> print("平均等待时间:", T.mean())
+> ```
 
 > **运行档案（例 16.10）**
 > - 依赖：NumPy；输入：到达率 $\dfrac{1}{10}$、服务区间 $[4,15]$、工作日 480 min、天数 1000。
@@ -469,7 +475,7 @@ print("平均损失为:", f)
 
 | 误差来源 | 具体表现 | 书上位置 | 控制办法 |
 |---|---|---|---|
-| **统计误差（抽样波动）** | 估计值围绕真值跳动，量级 $\varepsilon=1.96\sigma/\sqrt n$ | (16.5)、p.462 | 增加 $N$（成本 $N\propto\varepsilon^{-2}$）；**方差缩减**（控制变量、分层、重要性抽样） |
+| **统计误差（抽样波动）** | 估计值围绕真值跳动，量级 $\varepsilon=1.96\dfrac{\sigma}{\sqrt n}$ | (16.5)、p.462 | 增加 $N$（成本 $N\propto\varepsilon^{-2}$）；**方差缩减**（控制变量、分层、重要性抽样） |
 | **模型误差（假设错）** | 把实际问题映射成概率模型时的分布/独立性/均匀性假设 | 例 16.7 圆正态、例 16.11 正态+独立、例 16.9 泊松 | 用真实数据做拟合优度检验；做敏感性分析（改 $\sigma$、改分布再跑一遍） |
 | **实现误差（算法/数值）** | 包络体过大导致命中率低；伪随机数质量；区间端点归属；浮点累计 | 例 16.4 的长方体包络、例 16.2 的 $(p^{(i-1)},p^{(i)}]$ 开闭 | 选紧致包络；用 `default_rng`（PCG64）；固定种子做一致性比较 |
 
@@ -492,17 +498,19 @@ print("平均损失为:", f)
 
 **代表题思路与复算（补充）。**
 
-**16.1 / 16.2 / 16.3（积分三连）。** 都用“平均值法”而不是“命中率法”更省：$I=\int_a^b g(x)\mathrm dx=(b-a)E[g(U)]$，$U\sim U(a,b)$，故 $I\approx\frac{b-a}{N}\sum g(u_i)$。这比构造包络体的方差小得多（包络法本质是 0/1 变量，方差 $p(1-p)$）。16.3 被积函数在 $[2,6]\times[1,6]$ 上量级变化大（$e^{-x-\sqrt y}$ 从 $e^{-3}\approx0.05$ 到 $e^{-7}\approx0.0009$），直接平均法方差偏大，可考虑**重要性抽样**。
-
-**16.4（椭球体积）。** 解析值 $V=\frac43\pi abc=\frac43\pi\cdot3\cdot5\cdot2=40\pi\approx125.66$。MC 做法：在包围盒 $[-3,3]\times[-5,5]\times[-2,2]$（体积 240）内均匀取点，命中率法 $V\approx240\cdot n/N$；用平均值法可写 $V=\frac43\pi abc$ 的指示函数期望，方差更小。
-
-**16.5（报童 + 方案比较）。** (1) 正态需求的临界分位数 $F(u^*)=1-a/b=0.5$，故 **$u^*=\mu=200$**；最大期望收益
-
-$$
-\max_u\ E\bigl[b\min(X,u)-au\bigr]=500-5\,E[(X-200)^+]=500-5\cdot\frac{20}{\sqrt{2\pi}}\approx460.1\ \text{元}.
-$$
-
-
-本机数值积分得 460.11，与解析一致。(2) 两个方案要用**同一组需求随机数**（公共随机数）比较，否则结论不可靠——这是 §2.4 纪律第 2 条的直接应用。
-
-**16.7（排队/库存混合）。** 单日到达 $A_t$、前日积压 $B_{t-1}$，可卸 $\min(2,A_t+B_{t-1})$，新积压 $B_t=A_t+B_{t-1}-\min(2,\cdot)$。到达均值 1.5 < 服务能力 2，系统稳定但余量不大（利用率 $\rho=0.75$）。本机模拟 20 万天（种子 2026，前 1000 天预热丢弃）得**稳态平均推迟 0.90 车/天**；车数在 0–3 之间波动，说明“日均可卸 2 车”只是勉强够用，一旦到达量上升就会堆队。
+> **参考答案**
+>
+> **16.1 / 16.2 / 16.3（积分三连）。** 都用“平均值法”而不是“命中率法”更省：$I=\int_a^b g(x)\mathrm dx=(b-a)E[g(U)]$，$U\sim U(a,b)$，故 $I\approx\dfrac{b-a}{N}\sum g(u_i)$。这比构造包络体的方差小得多（包络法本质是 0/1 变量，方差 $p(1-p)$）。16.3 被积函数在 $[2,6]\times[1,6]$ 上量级变化大（$e^{-x-\sqrt y}$ 从 $e^{-3}\approx0.05$ 到 $e^{-7}\approx0.0009$），直接平均法方差偏大，可考虑**重要性抽样**。
+>
+> **16.4（椭球体积）。** 解析值 $V=\frac43\pi abc=\frac43\pi\cdot3\cdot5\cdot2=40\pi\approx125.66$。MC 做法：在包围盒 $[-3,3]\times[-5,5]\times[-2,2]$（体积 240）内均匀取点，命中率法 $V\approx240\cdot \dfrac{n}{N}$；用平均值法可写 $V=\frac43\pi abc$ 的指示函数期望，方差更小。
+>
+> **16.5（报童 + 方案比较）。** (1) 正态需求的临界分位数 $F(u^*)=1-\dfrac{a}{b}=0.5$，故 **$u^*=\mu=200$**；最大期望收益
+>
+> $$
+> \max_u\ E\bigl[b\min(X,u)-au\bigr]=500-5\,E[(X-200)^+]=500-5\cdot\frac{20}{\sqrt{2\pi}}\approx460.1\ \text{元}.
+> $$
+>
+>
+> 本机数值积分得 460.11，与解析一致。(2) 两个方案要用**同一组需求随机数**（公共随机数）比较，否则结论不可靠——这是 §2.4 纪律第 2 条的直接应用。
+>
+> **16.7（排队/库存混合）。** 单日到达 $A_t$、前日积压 $B_{t-1}$，可卸 $\min(2,A_t+B_{t-1})$，新积压 $B_t=A_t+B_{t-1}-\min(2,\cdot)$。到达均值 1.5 < 服务能力 2，系统稳定但余量不大（利用率 $\rho=0.75$）。本机模拟 20 万天（种子 2026，前 1000 天预热丢弃）得**稳态平均推迟 0.90 车/天**；车数在 0–3 之间波动，说明“日均可卸 2 车”只是勉强够用，一旦到达量上升就会堆队。

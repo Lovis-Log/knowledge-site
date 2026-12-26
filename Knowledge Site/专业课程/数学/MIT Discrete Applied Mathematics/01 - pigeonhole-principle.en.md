@@ -2,7 +2,7 @@
 slug: 01-pigeonhole-principle
 title: "The Pigeonhole Principle: Pigeons, Holes, and the Craft of Proof"
 summary: "Starting from a sock-drawer problem, we state and prove the pigeonhole principle, then use it on degree collisions at a party, equal-sum subsets among twenty four-digit numbers, the Erdős–Szekeres subsequence theorem and inbreeding in family trees, ending with the basic formalism of probability."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [discrete-mathematics, pigeonhole-principle, proof, probability]
@@ -57,7 +57,7 @@ This lecture demonstrates three habits while proving things:
 
 ### Proof of the quantitative form
 
-Suppose the claim fails: every hole contains at most $\lceil \dfrac{n}{m\rceil}-1$ pigeons. Let $N_h$ be the number in hole $h$. Since $\lceil \dfrac{n}{m\rceil}-1<n/m$,
+Suppose the claim fails: every hole contains at most $\lceil \dfrac{n}{m\rceil}-1$ pigeons. Let $N_h$ be the number in hole $h$. Since $\left\lceil \dfrac{n}{m}\right\rceil-1<\dfrac{n}{m}$,
 
 $$
 N_h\le \left\lceil \frac{n}{m}\right\rceil-1<\frac{n}{m}
@@ -77,7 +77,7 @@ The lecture treats the write-up itself as teaching material: state the method fi
 
 ## Application 1: two people who know equally many others
 
-**Claim.** At a party with $n\ge 2$ people (yourself included), there are always two people who know the same number of other people.
+> **Proposition**: At a party with $n\ge 2$ people (yourself included), there are always two people who know the same number of other people.
 
 This looks nothing like a pigeonhole problem. Translating it into graph theory fixes that.
 
@@ -108,7 +108,7 @@ The lesson: pigeons and holes do not come for free. One must first find the righ
 
 ## Application 2: equal-sum subsets among twenty four-digit numbers
 
-**Claim.** Given any $20$ strictly positive four-digit integers $x_1,\dots,x_{20}$, there exist two **disjoint nonempty** subsets with equal sums.
+> **Proposition**: Given any $20$ strictly positive four-digit integers $x_1,\dots,x_{20}$, there exist two **disjoint nonempty** subsets with equal sums.
 
 Three sentences to state, yet the proof needs care. First translate the English into mathematics: find $I,J\subseteq\{1,\dots,20\}$ with
 
@@ -167,7 +167,7 @@ In the language of the lecture: **proving that something exists is far easier th
 
 ## Application 3: every permutation has a long monotone subsequence
 
-**Theorem (Erdős–Szekeres).** In any permutation of $nm+1$ distinct real numbers, there is either an increasing subsequence of length $n+1$ or a decreasing subsequence of length $m+1$.
+> **Theorem (Erdős–Szekeres)**: In any permutation of $nm+1$ distinct real numbers, there is either an increasing subsequence of length $n+1$ or a decreasing subsequence of length $m+1$.
 
 Definitions first:
 
@@ -182,23 +182,23 @@ $$
 
 The increasing subsequence $3,6,9,10$ has length $4=n+1$, exactly what the theorem promises. The example is also **tight**: the longest decreasing subsequence has length only $3$ (for instance $3,2,1$), short of $m+1=4$.
 
-### Proof: two labels per position
-
-This is the delicate construction of the lecture. For the $s$-th position of the sequence define
-
-- $I_s$: the length of the longest increasing subsequence ending at position $s$;
-- $D_s$: the length of the longest decreasing subsequence ending at position $s$.
-
-The phrase "ending at position $s$" matters: it assigns each position a unique pair $(I_s,D_s)$ of progress markers.
-
-**Lemma.** If $s\ne t$, then $(I_s,D_s)\ne(I_t,D_t)$.
-
-**Proof.** Assume without loss of generality that $s>t$. Write $a_s$ and $a_t$ for the corresponding terms. Since all terms are distinct, exactly one of two cases holds.
-
-- If $a_s>a_t$: take the increasing subsequence of length $I_t$ ending at $t$ and append $a_s$. Because $s>t$ (so $a_s$ comes later) and $a_s>a_t$, the result is still increasing, of length $I_t+1$. Hence $I_s\ge I_t+1>I_t$.
-- If $a_s<a_t$: similarly, take the decreasing subsequence of length $D_t$ ending at $t$ and append $a_s$, obtaining a decreasing subsequence of length $D_t+1$. Hence $D_s\ge D_t+1>D_t$.
-
-In either case the two ordered pairs differ in at least one coordinate, so $(I_s,D_s)\ne(I_t,D_t)$. $\square$
+> **Proof** (two labels per position)
+>
+> This is the delicate construction of the lecture. For the $s$-th position of the sequence define
+>
+> - $I_s$: the length of the longest increasing subsequence ending at position $s$;
+> - $D_s$: the length of the longest decreasing subsequence ending at position $s$.
+>
+> The phrase "ending at position $s$" matters: it assigns each position a unique pair $(I_s,D_s)$ of progress markers.
+>
+> **Lemma.** If $s\ne t$, then $(I_s,D_s)\ne(I_t,D_t)$.
+>
+> **Proof.** Assume without loss of generality that $s>t$. Write $a_s$ and $a_t$ for the corresponding terms. Since all terms are distinct, exactly one of two cases holds.
+>
+> - If $a_s>a_t$: take the increasing subsequence of length $I_t$ ending at $t$ and append $a_s$. Because $s>t$ (so $a_s$ comes later) and $a_s>a_t$, the result is still increasing, of length $I_t+1$. Hence $I_s\ge I_t+1>I_t$.
+> - If $a_s<a_t$: similarly, take the decreasing subsequence of length $D_t$ ending at $t$ and append $a_s$, obtaining a decreasing subsequence of length $D_t+1$. Hence $D_s\ge D_t+1>D_t$.
+>
+> In either case the two ordered pairs differ in at least one coordinate, so $(I_s,D_s)\ne(I_t,D_t)$. $\square$
 
 ### Finish: count the holes
 
@@ -224,7 +224,7 @@ This explains the elegance: the proof compresses "the length of a subsequence", 
 
 ## A playful application: every family tree contains a close-relative marriage
 
-**Claim.** Every person's ancestry contains someone whose parents are blood relatives.
+> **Proposition**: Every person's ancestry contains someone whose parents are blood relatives.
 
 The proof uses four biological assumptions that are hard to dispute:
 
@@ -309,6 +309,10 @@ $$
 
 This simple identity will be used constantly: **when the event itself is hard to count, count its complement**.
 
+> **Key takeaway**: Pigeonhole power lies in choosing the right pigeons and holes: subset sums, degrees and monotone subsequences are first encoded as finitely many states, and $n>m$ forces a collision; existence proofs need not construct the object.
+
+> **Pitfall**: In the subset-sum problem two equal-sum subsets $A,B$ may overlap, so one must pass to $A\setminus B$ and $B\setminus A$ to obtain disjoint nonempty sets; the acquaintance degrees lie in $0,\dots,n-1$, but $0$ and $n-1$ cannot both occur.
+
 ## What this lecture establishes
 
 - Pigeonhole principle: $n$ pigeons in $m$ holes with $n>m$ force a repeat; the quantitative form gives $\lceil \dfrac{n}{m\rceil}$.
@@ -321,35 +325,35 @@ This simple identity will be used constantly: **when the event itself is hard to
 - An existence proof is not a construction: equal-sum subsets exist, but finding them quickly is hard.
 - Probability rests on three objects: a sample space, the probability axioms, and events with complements.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. With socks in 5 colours, why do 6 socks guarantee a pair? How many are needed to guarantee three socks of one colour?**
 
-Reference answer: In the worst case the first 5 socks are one of each colour, so the 6th must match one of them — a direct application with $n=6>m=5$. For three of one colour use the quantitative form: we need $\lceil \dfrac{n}{5\rceil}\ge3$, i.e. $\dfrac{n}{5}>2$, so the least integer is $n=11$. Check: two socks of each colour give $10$ socks with no colour reaching three; the 11th forces some colour to three.
+> **Reference answer**: In the worst case the first 5 socks are one of each colour, so the 6th must match one of them — a direct application with $n=6>m=5$. For three of one colour use the quantitative form: we need $\lceil \dfrac{n}{5\rceil}\ge3$, i.e. $\dfrac{n}{5}>2$, so the least integer is $n=11$. Check: two socks of each colour give $10$ socks with no colour reaching three; the 11th forces some colour to three.
 
 **2. Prove the quantitative pigeonhole principle: $n$ pigeons in $m$ holes force some hole to hold at least $\lceil \dfrac{n}{m\rceil}$ pigeons.**
 
-Reference answer: Suppose every hole holds at most $\lceil \dfrac{n}{m\rceil}-1$. Since $\lceil \dfrac{n}{m\rceil}-1<n/m$, every hole holds strictly fewer than $n/m$ pigeons. With $N_h$ pigeons in hole $h$,
-$$
-n=\sum_{h=1}^{m}N_h<\sum_{h=1}^{m}\frac{n}{m}=n,
-$$
-so $n<n$, a contradiction. (The step uses integrality: $N_h\le\lceil \dfrac{n}{m\rceil}-1$ is the integer version of $N_h<n/m$.)
+> **Reference answer**: Suppose every hole holds at most $\lceil \dfrac{n}{m\rceil}-1$. Since $\left\lceil \dfrac{n}{m}\right\rceil-1<\dfrac{n}{m}$, every hole holds strictly fewer than $\dfrac{n}{m}$ pigeons. With $N_h$ pigeons in hole $h$,
+> $$
+> n=\sum_{h=1}^{m}N_h<\sum_{h=1}^{m}\frac{n}{m}=n,
+> $$
+> so $n<n$, a contradiction. (The step uses integrality: $N_h\le\lceil \dfrac{n}{m\rceil}-1$ is the integer version of $N_h<\dfrac{n}{m}$.)
 
 **3. In the party problem, why can we not simply use the $n$ possible degrees $0,\dots,n-1$ as holes?**
 
-Reference answer: Because there are also $n$ pigeons, and the principle needs strictly more pigeons than holes; $n>n$ fails. The number of holes must be reduced to $n-1$. The key observation is that degrees $0$ and $n-1$ cannot both occur: if someone knows everybody (degree $n-1$), nobody knows no one (degree $0$). Case 1: a vertex of degree $n-1$ exists, so degrees range over $1,\dots,n-1$ — only $n-1$ values. Case 2: no vertex of degree $n-1$, so degrees range over $0,\dots,n-2$ — again $n-1$ values. Either way, $n$ pigeons enter $n-1$ holes.
+> **Reference answer**: Because there are also $n$ pigeons, and the principle needs strictly more pigeons than holes; $n>n$ fails. The number of holes must be reduced to $n-1$. The key observation is that degrees $0$ and $n-1$ cannot both occur: if someone knows everybody (degree $n-1$), nobody knows no one (degree $0$). Case 1: a vertex of degree $n-1$ exists, so degrees range over $1,\dots,n-1$ — only $n-1$ values. Case 2: no vertex of degree $n-1$, so degrees range over $0,\dots,n-2$ — again $n-1$ values. Either way, $n$ pigeons enter $n-1$ holes.
 
 **4. Why may the two equal-sum subsets $A,B$ produced by the pigeonhole principle intersect, and why does deleting the intersection preserve both disjointness and nonemptiness?**
 
-Reference answer: The principle only guarantees two distinct nonempty subsets with the same sum; it imposes no disjointness. Set $I=A\setminus B$ and $J=B\setminus A$. Since the two sums are equal, subtracting the shared amount $\sum_{k\in A\cap B}x_k$ from both leaves them equal, and $I\cap J=\varnothing$ by construction. For nonemptiness: if $I=\varnothing$ then $A\subseteq B$ and $\sum_{j\in J}x_j=0$; a sum of positive terms is zero only if $J=\varnothing$, giving $A=B$ and contradicting $A\ne B$. Hence $I\ne\varnothing$, and symmetrically $J\ne\varnothing$.
+> **Reference answer**: The principle only guarantees two distinct nonempty subsets with the same sum; it imposes no disjointness. Set $I=A\setminus B$ and $J=B\setminus A$. Since the two sums are equal, subtracting the shared amount $\sum_{k\in A\cap B}x_k$ from both leaves them equal, and $I\cap J=\varnothing$ by construction. For nonemptiness: if $I=\varnothing$ then $A\subseteq B$ and $\sum_{j\in J}x_j=0$; a sum of positive terms is zero only if $J=\varnothing$, giving $A=B$ and contradicting $A\ne B$. Hence $I\ne\varnothing$, and symmetrically $J\ne\varnothing$.
 
 **5. In the Erdős–Szekeres proof, why must the pair $(I_s,D_s)$ be used? Would $I_s$ alone not suffice?**
 
-Reference answer: No. Two positions with equal $I_s$ can coexist perfectly legally — they merely have equally long increasing subsequences ending there, which is no contradiction. What is needed is a label rich enough that any two distinct positions must differ in at least one coordinate. The lemma proves exactly that: for $s>t$, if $a_s>a_t$ then $I_s>I_t$, and if $a_s<a_t$ then $D_s>D_t$; either way the pairs differ. Then $nm+1$ positions must occupy $nm+1$ distinct pairs, whereas if the theorem failed we would have $I_s\le n$ and $D_s\le m$, only $nm$ pairs. The second coordinate supplies the missing "decreasing" half of the information.
+> **Reference answer**: No. Two positions with equal $I_s$ can coexist perfectly legally — they merely have equally long increasing subsequences ending there, which is no contradiction. What is needed is a label rich enough that any two distinct positions must differ in at least one coordinate. The lemma proves exactly that: for $s>t$, if $a_s>a_t$ then $I_s>I_t$, and if $a_s<a_t$ then $D_s>D_t$; either way the pairs differ. Then $nm+1$ positions must occupy $nm+1$ distinct pairs, whereas if the theorem failed we would have $I_s\le n$ and $D_s\le m$, only $nm$ pairs. The second coordinate supplies the missing "decreasing" half of the information.
 
 **6. In the family-tree argument, what exactly does $2^{40}>10^{12}$ establish, and how does it imply that someone's parents were blood relatives?**
 
-Reference answer: $2^{40}$ counts ancestor **slots** forty generations back — each slot is a role such as "mother's father's mother". At most $10^{12}$ humans have ever lived, and slots outnumber people, so by the pigeonhole principle one real person occupies two distinct slots. A person appearing on two different upward paths means the paths merge: two distinct descendant lines from that person later produced a child together, so some ancestor had parents who were related by blood. Note that the principle directly yields "someone repeats in the ancestor tree"; the final step to "the parents were blood relatives" uses the tree structure and is an intuitive inference beyond pure counting.
+> **Reference answer**: $2^{40}$ counts ancestor **slots** forty generations back — each slot is a role such as "mother's father's mother". At most $10^{12}$ humans have ever lived, and slots outnumber people, so by the pigeonhole principle one real person occupies two distinct slots. A person appearing on two different upward paths means the paths merge: two distinct descendant lines from that person later produced a child together, so some ancestor had parents who were related by blood. Note that the principle directly yields "someone repeats in the ancestor tree"; the final step to "the parents were blood relatives" uses the tree structure and is an intuitive inference beyond pure counting.
 
 ## Relation to neighbouring lectures
 

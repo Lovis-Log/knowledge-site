@@ -2,7 +2,7 @@
 slug: "03-long-context"
 title: "Long Context: Capacity, Efficiency, and Compaction"
 summary: "Agent context grows quickly with every turn, so two separate problems must be solved: whether the model can use a long context, and whether the system can afford to serve it."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "ai-agents"
@@ -43,21 +43,11 @@ Two ratios are worth remembering: the model spends about five times as many toke
 | --- | --- |
 | 0:07 | Opening: context management and long-context architectures |
 | 1:10 | Agent context growth: input cost rises quadratically with length |
-| 2:37 | Prompt makeup: system prompt, tool definitions, dialogue, tool outputs |
-| 4:29 | Two challenges: capacity and efficiency |
-| 5:59 | Two inference phases: prefill and decode |
 | 11:04 | Attention computation: Q/K/V and quadratic complexity |
 | 11:54 | Effectiveness: "lost in the middle" in long-context evaluation |
 | 16:08 | Architecture families: local/global hybrids and sparse retrieval |
-| 19:00 | Sliding-window attention |
-| 20:08 | Linear attention, the state matrix, and its expressiveness gap |
-| 29:47 | Gated Delta and the Qwen models |
-| 31:10 | Sparse attention: fixed-stride and content-dependent |
-| 33:41 | KV compression: fewer heads and low-rank projection |
 | 36:22 | Training long context: books, patents and synthetic tasks |
-| 38:42 | Positional encodings: RoPE, NoPE and length extrapolation |
 | 52:06 | The economics of KV and prompt caching |
-| 57:41 | Paged memory and RadixAttention |
 | 1:06:23 | Context compaction: what survives and what is lost |
 | 1:10:24 | Compaction triggers: token thresholds, slash compact, encrypted compaction |
 | 1:12:51 | Evaluating compaction |
@@ -91,6 +81,13 @@ A practical point: providers usually ask whether you care more about latency or 
 Standard attention compares every token with every earlier token, which is $O(n^2)$. A million tokens means about $10^{12}$ comparisons, each involving vector multiplication.
 
 Almost every long-context architecture does the same thing: **cap the number of comparisons per step**, turning $O(n^2)$ into $O(n \cdot w)$ or $O(n)$.
+
+
+Move the query and key positions to watch how attention weights change with distance and softmax temperature, then compare with the $O(n^2)$ cost above.
+
+```interactive
+scene: attention-weights
+```
 
 ### Local plus global
 
@@ -146,6 +143,18 @@ Three techniques, which can be combined:
 
 All three shrink the KV cache so longer contexts fit in GPU memory.
 
+> **Key takeaway**: Mainstream architectures are local-plus-global hybrids, with linear-attention variants locally and sparse or dense attention globally.
+
+> **Architecture comparison: local versus global attention**
+>
+> | Dimension | Local mechanism | Global mechanism |
+> | --- | --- | --- |
+> | Scope | Fixed window or linear state, seeing only nearby or compressed history | Direct interaction with distant tokens |
+> | Complexity | Linear in length, suitable for long sequences | Quadratic for dense attention, reducible with sparsity |
+> | Strength | Cheap at long context and controllable memory | Propagates information across the sequence |
+> | Cost | Distant information relies on compressed state and decay | Larger compute and memory cost |
+> | Practice | Most open models interleave several local layers with a global layer | Sparse or dense global layers inserted at a ratio |
+
 ## Training long-context models
 
 ### Data is harder than architecture
@@ -179,6 +188,8 @@ Long-context training needs **context parallelism**: split one sequence's KV acr
 
 It coexists with data, tensor, pipeline, and expert parallelism. The friction is that new attention mechanisms collide with systems work. The lecture gives a concrete example: trying to apply context parallelism to a 35B Qwen model, and finding no gated delta net kernel available anywhere, so it had to be written from scratch. Standard attention and sliding-window kernels are usually readily available.
 
+> **Pitfall**: Long-context training is limited by coherent long data more than by compute.
+
 ## KV caching is where the money is
 
 ### Reusing the prefix
@@ -203,6 +214,8 @@ Caching only works when the **entire prefix is identical**. That yields three ru
 1. **Never change the system message every step.** The classic mistake is appending the current date and time to the system prompt; every step invalidates the whole cache. Put the timestamp in the last user message or tool result instead.
 2. **Changing the tool list mid-conversation is fine**; it does not invalidate the prefix already cached.
 3. **Switch models sparingly.** Routing one step to a stronger model and the next to a cheaper one means the next call to the strong model still recomputes at the uncached price, which can erase the savings.
+
+> **Key takeaway**: Agent context grows quadratically; tool calls and results dominate it.
 
 ## Context compaction
 
@@ -236,11 +249,8 @@ The lesson: **passing a benchmark is not the same as being usable; compaction mu
 
 ## Takeaways
 
-- Agent context grows quadratically; tool calls and results dominate it.
 - Capacity and efficiency are distinct problems, solved by architecture, positional encoding, training data, approximations, and caching.
-- Mainstream architectures are local-plus-global hybrids, with linear-attention variants locally and sparse or dense attention globally.
 - Linear attention trades expressiveness for linear complexity; DeltaNet compensates with error correction and decay.
-- Long-context training is limited by coherent long data more than by compute.
 - Prefix caching cuts cost by an order of magnitude but requires a stable prefix; never rewrite the system prompt every step.
 - Compaction is a fallback, and it must be tested on realistic multi-turn usage.
 
@@ -248,23 +258,23 @@ The lesson: **passing a benchmark is not the same as being usable; compaction mu
 
 **1. Why does "supports 1M tokens" not imply "uses 1M tokens well"?**
 
-Reference answer: The claim answers only the **capacity** question — the window fits the tokens. Using them well is a different problem with four parts: (1) architecture, whether attention actually carries information across that distance, given the $O(n^2)$ cost and the trade-offs of sparse or linear approximations; (2) positional encoding and length extrapolation, since training only saw distances up to $L$ and relative positions break beyond that without fixes such as PI or YaRN; (3) training data, because genuinely coherent 128k documents are rare — the bottleneck is data, not compute; (4) evaluation, since passing a needle-in-a-haystack retrieval test says nothing about long-range reasoning or instruction persistence.
+> **Reference answer**: The claim answers only the **capacity** question — the window fits the tokens. Using them well is a different problem with four parts: (1) architecture, whether attention actually carries information across that distance, given the $O(n^2)$ cost and the trade-offs of sparse or linear approximations; (2) positional encoding and length extrapolation, since training only saw distances up to $L$ and relative positions break beyond that without fixes such as PI or YaRN; (3) training data, because genuinely coherent 128k documents are rare — the bottleneck is data, not compute; (4) evaluation, since passing a needle-in-a-haystack retrieval test says nothing about long-range reasoning or instruction persistence.
 
 **2. What does linear attention gain and lose by removing softmax?**
 
-Reference answer: **Gain**: complexity. Without softmax, associativity lets the sum over past key/values be rearranged into a state matrix $S$ that is updated incrementally in constant time per token, reducing $O(n^2)$ to $O(n)$ — effectively a recurrent network. **Lose**: expressiveness. Softmax provides a sharp nonlinear selection that lets a token attend to only a few relevant tokens; linear attention averages that away. DeltaNet restores part of the capacity through prediction-error correction and decay.
+> **Reference answer**: **Gain**: complexity. Without softmax, associativity lets the sum over past key/values be rearranged into a state matrix $S$ that is updated incrementally in constant time per token, reducing $O(n^2)$ to $O(n)$ — effectively a recurrent network. **Lose**: expressiveness. Softmax provides a sharp nonlinear selection that lets a token attend to only a few relevant tokens; linear attention averages that away. DeltaNet restores part of the capacity through prediction-error correction and decay.
 
 **3. What problem does DeltaNet's decay term solve, and what does per-element decay add?**
 
-Reference answer: Decay solves **permanent state contamination**: without it, a single anomalous key from long ago stays in the state matrix forever. Multiplying by a decay factor $\alpha$ at each step lets old information fade, giving the state a way to forget. Per-element decay (used by GLM and Kimi) lets different dimensions forget at different rates: slow dimensions hold long-term memory while fast ones track recent detail, so one state carries information at several time scales at once.
+> **Reference answer**: Decay solves **permanent state contamination**: without it, a single anomalous key from long ago stays in the state matrix forever. Multiplying by a decay factor $\alpha$ at each step lets old information fade, giving the state a way to forget. Per-element decay (used by GLM and Kimi) lets different dimensions forget at different rates: slow dimensions hold long-term memory while fast ones track recent detail, so one state carries information at several time scales at once.
 
 **4. Why does putting a timestamp in the system prompt badly hurt an agent's cost?**
 
-Reference answer: Prefix KV caching only hits when the **prefix is byte-identical**. The system prompt sits at the very front, so writing the current time into it makes every step's system message different, invalidating the whole prefix; all history is then recomputed at the uncached price. Cached tokens typically cost about a tenth of uncached ones, and a healthy system needs a 90%–95% hit rate; with output tokens costing roughly five times input, the loss compounds to more than an order of magnitude. The fix is to put the time in the last user message or a tool result.
+> **Reference answer**: Prefix KV caching only hits when the **prefix is byte-identical**. The system prompt sits at the very front, so writing the current time into it makes every step's system message different, invalidating the whole prefix; all history is then recomputed at the uncached price. Cached tokens typically cost about a tenth of uncached ones, and a healthy system needs a 90%–95% hit rate; with output tokens costing roughly five times input, the loss compounds to more than an order of magnitude. The fix is to put the time in the last user message or a tool result.
 
 **5. Why did OpenHands' compaction algorithm pass the benchmark and fail in production? What does that imply for evaluation?**
 
-Reference answer: Their evaluation covered only **single-turn sessions with one user message**, so compaction kept the SWE-bench score and saved many tokens. Real use is multi-turn: after compaction the model forgot it had already opened a pull request and opened another one every time, and it also lost instructions the user added mid-session. Evaluation therefore has to mirror real interaction: multi-turn trajectories with mid-session instructions and duplicate-action checks, verifying that the **subsequent action sequence stays the same** before and after compaction rather than only the final answer, and confirming the compacted state is bounded and still workable.
+> **Reference answer**: Their evaluation covered only **single-turn sessions with one user message**, so compaction kept the SWE-bench score and saved many tokens. Real use is multi-turn: after compaction the model forgot it had already opened a pull request and opened another one every time, and it also lost instructions the user added mid-session. Evaluation therefore has to mirror real interaction: multi-turn trajectories with mid-session instructions and duplicate-action checks, verifying that the **subsequent action sequence stays the same** before and after compaction rather than only the final answer, and confirming the compacted state is bounded and still workable.
 
 ## How this connects to the rest of the course
 

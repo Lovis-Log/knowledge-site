@@ -2,7 +2,7 @@
 slug: "09-env-ruff-uv-workflow"
 title: "密钥、代码风格与依赖：.env、Ruff 与 uv"
 summary: "把 API key 从代码里移到环境变量和 .env 文件，用 python-dotenv 自动加载；用 Ruff 一键格式化、查错并整理 import；再用 uv 完成建项目、装包、同步依赖的整套流程。"
-updatedAt: "2026-11-01"
+updatedAt: "2026-12-26"
 content_type: video-course
 categories: [computer-science]
 tags:
@@ -77,6 +77,8 @@ export API_KEY="sk-proj-xxxxxxxx"
 
 （Windows PowerShell 的写法是 `$env:API_KEY = "sk-..."`，作用范围同样只限当前会话。）
 
+> **易错点**：`export` 只在当前终端会话有效，`.env` 才能长期保存。
+
 ## `.env` 文件
 
 更实用的做法是把变量写进项目根目录的 `.env`：
@@ -127,6 +129,10 @@ __pycache__/
 ```
 
 否则 `git add .` 会把密钥一起提交。可以放一个 `.env.example` 进仓库，里面只写变量名和占位值，告诉别人需要配置哪些项，但不泄露真实值。
+
+> **易错点**：密钥不能硬编码；用环境变量或 `.env`，代码里只留读取逻辑。
+
+> **易错点**：`python-dotenv` 的 `load_dotenv()` 返回布尔值，找不到文件时不会报错，需要主动检查。
 
 ## Ruff：格式化、检查与 import 排序
 
@@ -235,9 +241,6 @@ uv add ipykernel
 
 ## 本章结论
 
-- 密钥不能硬编码；用环境变量或 `.env`，代码里只留读取逻辑。
-- `export` 只在当前终端会话有效，`.env` 才能长期保存。
-- `python-dotenv` 的 `load_dotenv()` 返回布尔值，找不到文件时不会报错，需要主动检查。
 - `.env` 必须进 `.gitignore`；用 `.env.example` 说明需要哪些变量。
 - Ruff 一次解决格式化、lint 与 import 排序，配合「保存时格式化」几乎无需手动干预。
 - uv 用 `init` / `add` / `remove` / `sync` 覆盖项目创建、依赖管理与环境还原。
@@ -247,32 +250,32 @@ uv add ipykernel
 
 **1. 为什么 `export API_KEY=...` 之后新开一个终端就读不到这个变量了？**
 
-参考答案：`export` 设置的是当前 shell 进程及其子进程的环境变量，生命周期与这个终端会话绑定。关闭终端后进程结束，变量随之消失；新开的终端是一个新进程，继承的是系统级或用户级的初始环境，不包含上一个会话里临时 export 的值。要跨会话保留，应当写进 `.env` 由程序加载，或写进 shell 的启动配置文件（如 `~/.zshrc`、`~/.bashrc`），但后者仍不适合存放项目密钥。
+> **参考答案**：`export` 设置的是当前 shell 进程及其子进程的环境变量，生命周期与这个终端会话绑定。关闭终端后进程结束，变量随之消失；新开的终端是一个新进程，继承的是系统级或用户级的初始环境，不包含上一个会话里临时 export 的值。要跨会话保留，应当写进 `.env` 由程序加载，或写进 shell 的启动配置文件（如 `~/.zshrc`、`~/.bashrc`），但后者仍不适合存放项目密钥。
 
 **2. `load_dotenv()` 返回 `False` 时程序会怎样？为什么这是一个危险的状态？**
 
-参考答案：返回 `False` 只说明没找到 `.env` 文件，函数本身不抛异常，程序继续运行。危险之处在于后续 `os.environ.get("API_KEY")` 会返回 `None`，而这个 `None` 可能一路传到调用 API 的地方才报错，错误信息往往与「文件没找到」无关，排查成本高。稳妥做法是检查返回值，或在取到 `None` 时立即抛出明确错误：
-
-```python
-if not load_dotenv():
-    raise RuntimeError(".env not found")
-```
+> **参考答案**：返回 `False` 只说明没找到 `.env` 文件，函数本身不抛异常，程序继续运行。危险之处在于后续 `os.environ.get("API_KEY")` 会返回 `None`，而这个 `None` 可能一路传到调用 API 的地方才报错，错误信息往往与「文件没找到」无关，排查成本高。稳妥做法是检查返回值，或在取到 `None` 时立即抛出明确错误：
+>
+> ```python
+> if not load_dotenv():
+>     raise RuntimeError(".env not found")
+> ```
 
 **3. `.env` 已经写进 `.gitignore`，为什么还要提供一个 `.env.example`？**
 
-参考答案：`.gitignore` 只保证密钥不被提交，但别人克隆仓库后看不到项目需要哪些环境变量，程序会因为缺配置而失败。`.env.example` 列出所有变量名与占位值（如 `API_KEY=your-key-here`），不含真实密钥，既说明了配置清单，又不会泄露。新成员复制成 `.env` 再填自己的值即可。
+> **参考答案**：`.gitignore` 只保证密钥不被提交，但别人克隆仓库后看不到项目需要哪些环境变量，程序会因为缺配置而失败。`.env.example` 列出所有变量名与占位值（如 `API_KEY=your-key-here`），不含真实密钥，既说明了配置清单，又不会泄露。新成员复制成 `.env` 再填自己的值即可。
 
 **4. Ruff 的「格式化」和「lint」有什么区别？各自解决什么问题？**
 
-参考答案：格式化只调整排版——空格、空行、缩进、行宽、换行方式——不改变代码含义，目的是让所有文件风格一致、易读。lint 则分析代码找出潜在问题，例如未使用的 import、未使用的变量、可疑的比较写法；它可能提示真正的 bug，也可能只是风格建议。Ruff 同时提供两者，还附带 import 排序：把标准库、第三方库与本地模块分组并排序。
+> **参考答案**：格式化只调整排版——空格、空行、缩进、行宽、换行方式——不改变代码含义，目的是让所有文件风格一致、易读。lint 则分析代码找出潜在问题，例如未使用的 import、未使用的变量、可疑的比较写法；它可能提示真正的 bug，也可能只是风格建议。Ruff 同时提供两者，还附带 import 排序：把标准库、第三方库与本地模块分组并排序。
 
 **5. `uv add pandas` 与 `pip install pandas` 相比，多做/少做了哪些事？**
 
-参考答案：`pip install` 只把包装进当前环境，不记录到项目配置里；要留下记录必须另外执行 `pip freeze > requirements.txt`，而且 freeze 会把所有间接依赖一并写死。`uv add pandas` 会同时：把包安装到项目虚拟环境、把直接依赖写入 `pyproject.toml`、更新锁文件（记录精确版本），并且速度快得多。结果是依赖声明干净（只列你主动要的），环境可由 `uv sync` 精确重建。
+> **参考答案**：`pip install` 只把包装进当前环境，不记录到项目配置里；要留下记录必须另外执行 `pip freeze > requirements.txt`，而且 freeze 会把所有间接依赖一并写死。`uv add pandas` 会同时：把包安装到项目虚拟环境、把直接依赖写入 `pyproject.toml`、更新锁文件（记录精确版本），并且速度快得多。结果是依赖声明干净（只列你主动要的），环境可由 `uv sync` 精确重建。
 
 **6. 同事克隆了你的项目，运行时报 `ModuleNotFoundError: No module named 'pandas'`。他应该执行什么？为什么这样能解决问题？**
 
-参考答案：在项目根目录执行 `uv sync`。它会读取 `pyproject.toml` 和锁文件，创建或更新 `.venv`，安装全部声明的依赖及其精确版本。`ModuleNotFoundError` 的原因是克隆下来只有源码，虚拟环境不在仓库里（被 `.gitignore` 排除），所以本机没有安装这些包；`uv sync` 正是用来从配置重建环境的命令。执行后还需要在编辑器中选中该项目的虚拟环境解释器，否则运行器可能仍在使用别的环境。
+> **参考答案**：在项目根目录执行 `uv sync`。它会读取 `pyproject.toml` 和锁文件，创建或更新 `.venv`，安装全部声明的依赖及其精确版本。`ModuleNotFoundError` 的原因是克隆下来只有源码，虚拟环境不在仓库里（被 `.gitignore` 排除），所以本机没有安装这些包；`uv sync` 正是用来从配置重建环境的命令。执行后还需要在编辑器中选中该项目的虚拟环境解释器，否则运行器可能仍在使用别的环境。
 
 ## 与前后章的关系
 

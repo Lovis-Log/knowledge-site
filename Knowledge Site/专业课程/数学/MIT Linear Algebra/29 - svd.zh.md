@@ -2,7 +2,7 @@
 slug: "29-svd"
 title: "奇异值分解：给四个子空间同时选对基"
 summary: "任意矩阵都能分解为 A = UΣVᵀ；右奇异向量来自 AᵀA，左奇异向量来自 AAᵀ，奇异值是特征值的平方根，本质是同时为正交的输入基与输出基。"
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -32,26 +32,20 @@ $$
 
 对**任意** $m\times n$ 矩阵都成立，不管它是否方、是否对称、是否可对角化。
 
-> **一句话总结：** SVD 找到一组正交输入基，使得 $A$ 把每个基向量送到一组正交输出基的方向上，只做拉伸，不做旋转耦合。
+> **关键结论**：SVD 找到一组正交输入基，使得 $A$ 把每个基向量送到一组正交输出基的方向上，只做拉伸，不做旋转耦合。
 
 ## 时间轴
 
 | 时间 | 内容 |
 | --- | --- |
 | 0:14 | SVD：把好矩阵的思想推广到任意矩阵 |
-| 1:29 | 四个基本子空间与正交基 |
 | 3:05 | 任意线性变换的几何图像 |
-| 5:48 | 选择 $v_1,\dots,v_r$ 使 $Av_i=\sigma_i u_i$ |
 | 8:31 | 矩阵形式 $AV=U\Sigma$ |
 | 11:02 | 行空间与零空间的维数分工 |
-| 13:48 | $A^{\mathsf T}A$ 对称且正定 |
 | 15:17 | $\sigma_i^2$ 是 $A^{\mathsf T}A$ 的特征值 |
-| 17:12 | 先求 $A^{\mathsf T}A$ 的特征向量得到 $V$ |
 | 21:22 | 再用 $AA^{\mathsf T}$ 求 $U$ |
-| 28:15 | 奇异矩阵的例子：秩为一的矩阵 |
 | 31:05 | 零空间与左零空间的对应 |
 | 32:57 | 由 $v$ 计算 $u$ 与奇异值 $\sigma$ |
-| 37:39 | 一般情形的基与维数 |
 | 40:14 | SVD 的总结与四个子空间 |
 
 ## 几何目标
@@ -81,11 +75,16 @@ $$
 
 再把零空间与左零空间补齐，就得到完整的 $A=U\Sigma V^{\mathsf T}$。
 
-### 为什么零空间不构成困难
+> **推导**：为什么零空间不构成困难
+>
+> 行空间之外的 $n-r$ 维是零空间，$A$ 把它们映到零；列空间之外的 $m-r$ 维是左零空间（$A^{\mathsf T}$ 的零空间）。这两组基只需任意选取标准正交基，对应的奇异值就是 $0$。
+>
+> 所以真正的任务只有一个：**在行空间和列空间里找到彼此配对的、被 $A$ 拉伸的正交方向**。
 
-行空间之外的 $n-r$ 维是零空间，$A$ 把它们映到零；列空间之外的 $m-r$ 维是左零空间（$A^{\mathsf T}$ 的零空间）。这两组基只需任意选取标准正交基，对应的奇异值就是 $0$。
 
-所以真正的任务只有一个：**在行空间和列空间里找到彼此配对的、被 $A$ 拉伸的正交方向**。
+![SVD 几何示意：左侧单位圆连同正交输入基 v₁、v₂；中间标注 A = UΣVᵀ 的变换只做拉伸；右侧圆被映成椭圆，两条半轴沿正交输出基 u₁、u₂ 方向，长度分别为 σ₁ 与 σ₂](/images/pro-mit-la/svd-geometry-zh.svg)
+
+*图：SVD 的几何含义——正交输入基经 A 映到正交输出基，单位圆只被拉伸成椭圆，半轴长度就是奇异值。*
 
 ## 如何计算：消去 U
 
@@ -307,12 +306,16 @@ SVD 同时给出了四个基本子空间的标准正交基：
 
 ## 常见误区
 
+> **易错点**：以为 $U$ 与 $V$ 可独立选符号（必须配对）；把奇异值当特征值；以为 $A^{\top}A$ 总是正定；忘记按 $\sigma$ 降序同步排列。
+
 1. **以为 $U$ 和 $V$ 可以独立选取**。两者必须配对；$v_i$ 的符号改变时，$u_i$ 也要相应改变。
 2. **把奇异值当成特征值**。对非对称矩阵，两者一般不同；奇异值永远非负。
 3. **以为 $A^{\mathsf T}A$ 总是正定**。秩亏时它有零特征值，只是半正定。
 4. **忘记排序**。标准形式要求 $\sigma_1\ge\sigma_2\ge\cdots$，$U$ 与 $V$ 的列要同步重排。
 
 ## 本讲结论
+
+> **定理**：奇异值分解定理：任意 $m\times n$ 矩阵可写成 $A=U\Sigma V^{\top}$，$U,V$ 为正交矩阵，$\Sigma$ 只有非负对角元 $\sigma_1\ge\cdots\ge\sigma_r>0$。
 
 - 任意矩阵都有 SVD：$A=U\Sigma V^{\mathsf T}$。
 - $V$ 的列是 $A^{\mathsf T}A$ 的特征向量，$U$ 的列是 $AA^{\mathsf T}$ 的特征向量，$\sigma_i$ 是特征值的正平方根。
@@ -324,31 +327,31 @@ SVD 同时给出了四个基本子空间的标准正交基：
 
 **1. 为什么 $A^{\mathsf T}A$ 的特征值一定是非负的？**
 
-参考答案：设 $A^{\mathsf T}Av=\lambda v$，$v\ne0$。两边左乘 $v^{\mathsf T}$：
-$$
-\lambda\,v^{\mathsf T}v=v^{\mathsf T}A^{\mathsf T}Av=(Av)^{\mathsf T}(Av)=\lVert Av\rVert^2\ge0 .
-$$
-而 $v^{\mathsf T}v=\lVert v\rVert^2>0$，所以 $\lambda=\lVert \dfrac{Av\rVert^2}{\lVert} v\rVert^2\ge0$。这同时说明 $A^{\mathsf T}A$ 半正定；当且仅当 $N(A)=\{\mathbf{0}\}$（列无关）时为正定。奇异值取 $\sigma_i=\sqrt{\lambda_i}$ 正是因为它非负、平方根有实数意义。
+> **参考答案**：设 $A^{\mathsf T}Av=\lambda v$，$v\ne0$。两边左乘 $v^{\mathsf T}$：
+> $$
+> \lambda\,v^{\mathsf T}v=v^{\mathsf T}A^{\mathsf T}Av=(Av)^{\mathsf T}(Av)=\lVert Av\rVert^2\ge0 .
+> $$
+> 而 $v^{\mathsf T}v=\lVert v\rVert^2>0$，所以 $\lambda=\dfrac{\lVert Av\rVert^2}{\lVert v\rVert^2}\ge0$。这同时说明 $A^{\mathsf T}A$ 半正定；当且仅当 $N(A)=\{\mathbf{0}\}$（列无关）时为正定。奇异值取 $\sigma_i=\sqrt{\lambda_i}$ 正是因为它非负、平方根有实数意义。
 
 **2. 在例一中，为什么 $u_2$ 必须取 $\begin{bmatrix}0\\-1\end{bmatrix}$ 而不是 $\begin{bmatrix}0\\1\end{bmatrix}$？**
 
-参考答案：SVD 要求 $Av_i=\sigma_i u_i$ 且 $\sigma_i>0$。例一中
-$$
-Av_2=\frac1{\sqrt2}\begin{bmatrix}4&4\\-3&3\end{bmatrix}\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}0\\-3\sqrt2\end{bmatrix}.
-$$
-若取 $u_2=(0,1)^T$，则 $Av_2=-3\sqrt2\,u_2$，与 $Av_2=\sigma_2u_2=3\sqrt2\,u_2$ 相差一个负号；取 $u_2=(0,-1)^T$ 才能写成 $Av_2=3\sqrt2\,u_2$。$V$ 的列可以任意乘 $-1$（仍是特征向量），但 $U$ 的列必须跟着配对，否则 $U\Sigma V^{\mathsf T}$ 会差符号。
+> **参考答案**：SVD 要求 $Av_i=\sigma_i u_i$ 且 $\sigma_i>0$。例一中
+> $$
+> Av_2=\frac1{\sqrt2}\begin{bmatrix}4&4\\-3&3\end{bmatrix}\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}0\\-3\sqrt2\end{bmatrix}.
+> $$
+> 若取 $u_2=(0,1)^T$，则 $Av_2=-3\sqrt2\,u_2$，与 $Av_2=\sigma_2u_2=3\sqrt2\,u_2$ 相差一个负号；取 $u_2=(0,-1)^T$ 才能写成 $Av_2=3\sqrt2\,u_2$。$V$ 的列可以任意乘 $-1$（仍是特征向量），但 $U$ 的列必须跟着配对，否则 $U\Sigma V^{\mathsf T}$ 会差符号。
 
 **3. 秩为 $1$ 的矩阵，SVD 里有几个非零奇异值？为什么？**
 
-参考答案：恰好一个。非零奇异值的个数等于 $\operatorname{rank}A$，因为 $A$ 把行空间（$r$ 维）同构地送到列空间，每个方向对应一个正奇异值；零空间方向对应 $\sigma=0$。例二中 $A=\begin{bmatrix}4&3\\8&6\end{bmatrix}$ 的 $A^{\mathsf T}A=\begin{bmatrix}80&60\\60&45\end{bmatrix}$，迹为 $125$、秩 $1$，所以特征值是 $125$ 与 $0$，对应 $\sigma_1=5\sqrt5$、$\sigma_2=0$。
+> **参考答案**：恰好一个。非零奇异值的个数等于 $\operatorname{rank}A$，因为 $A$ 把行空间（$r$ 维）同构地送到列空间，每个方向对应一个正奇异值；零空间方向对应 $\sigma=0$。例二中 $A=\begin{bmatrix}4&3\\8&6\end{bmatrix}$ 的 $A^{\mathsf T}A=\begin{bmatrix}80&60\\60&45\end{bmatrix}$，迹为 $125$、秩 $1$，所以特征值是 $125$ 与 $0$，对应 $\sigma_1=5\sqrt5$、$\sigma_2=0$。
 
 **4. 对称正定矩阵的 SVD 与特征分解有什么关系？**
 
-参考答案：两者相同。对称正定矩阵有谱分解 $A=Q\Lambda Q^{\mathsf T}$，$Q$ 正交、$\Lambda=\operatorname{diag}(\lambda_i)$ 且 $\lambda_i>0$。把它与 $A=U\Sigma V^{\mathsf T}$ 对照，取 $U=V=Q$、$\Sigma=\Lambda$ 即可，因为特征值全为正，奇异值 $\sigma_i=\sqrt{\lambda_i^2}=\lambda_i$ 就是特征值本身。也就是说，正定矩阵的左右奇异向量重合，SVD 退化为正交对角化；一般矩阵的奇异值与特征值不同，且奇异值永远非负。
+> **参考答案**：两者相同。对称正定矩阵有谱分解 $A=Q\Lambda Q^{\mathsf T}$，$Q$ 正交、$\Lambda=\operatorname{diag}(\lambda_i)$ 且 $\lambda_i>0$。把它与 $A=U\Sigma V^{\mathsf T}$ 对照，取 $U=V=Q$、$\Sigma=\Lambda$ 即可，因为特征值全为正，奇异值 $\sigma_i=\sqrt{\lambda_i^2}=\lambda_i$ 就是特征值本身。也就是说，正定矩阵的左右奇异向量重合，SVD 退化为正交对角化；一般矩阵的奇异值与特征值不同，且奇异值永远非负。
 
 **5. 如果改变 $v_1$ 的符号，$U$、$\Sigma$、$V$ 分别要怎么调整才能保持等式成立？**
 
-参考答案：把 $V$ 的第 1 列换成 $-v_1$，同时把 $U$ 的第 1 列换成 $-u_1$，$\Sigma$ 不变。理由是 $A=\sum_i\sigma_i u_iv_i^{\mathsf T}$，第 1 项为 $\sigma_1u_1v_1^{\mathsf T}$；当 $v_1\to-v_1$ 时，同时令 $u_1\to-u_1$，乘积 $(-u_1)(-v_1)^{\mathsf T}=u_1v_1^{\mathsf T}$ 不变。若只改 $V$ 不改 $U$，整个和式会差一个符号。注意 $\sigma_1$ 必须保持正号——不能靠把 $\sigma_1$ 变为负数来吸收符号，因为 SVD 约定奇异值非负。
+> **参考答案**：把 $V$ 的第 1 列换成 $-v_1$，同时把 $U$ 的第 1 列换成 $-u_1$，$\Sigma$ 不变。理由是 $A=\sum_i\sigma_i u_iv_i^{\mathsf T}$，第 1 项为 $\sigma_1u_1v_1^{\mathsf T}$；当 $v_1\to-v_1$ 时，同时令 $u_1\to-u_1$，乘积 $(-u_1)(-v_1)^{\mathsf T}=u_1v_1^{\mathsf T}$ 不变。若只改 $V$ 不改 $U$，整个和式会差一个符号。注意 $\sigma_1$ 必须保持正号——不能靠把 $\sigma_1$ 变为负数来吸收符号，因为 SVD 约定奇异值非负。
 
 ## 与前后课程的关系
 

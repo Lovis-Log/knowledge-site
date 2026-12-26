@@ -2,7 +2,7 @@
 slug: 09-object-oriented-programming
 title: "面向对象：从元组、字典到自己的类"
 summary: "同一个「学生」问题，从元组、列表、字典一路尝试到类：用 __init__ 构造与校验，用 raise 拒绝非法数据，用 __str__ 控制打印，用 property 守住属性，用 classmethod 表示「只此一个」的排序帽，再用继承和 super() 消除重复，最后用 __add__ 让两个金库相加。"
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [computer-science]
 tags: [python, oop, classes, inheritance, properties]
@@ -48,19 +48,12 @@ def get_house():
 | 时间 | 内容 |
 | --- | --- |
 | 10:37:47 | 三种编程范式：过程式、函数式、面向对象 |
-| 10:39:43 | 从 `student.py` 开始，逐步加功能 |
-| 10:44:34 | `get_student` 要返回两个值：元组 |
-| 10:47:22 | 元组不可变；改 `Padma` 的学院报 `TypeError` |
-| 10:54:06 | 改成列表：可变，但只能按位置访问 |
 | 10:56:25 | 改成字典：用键访问，语义更好 |
 | 11:05:46 | `class Student`：自己发明数据类型 |
 | 11:17:00 | `__init__`、`self`、实例变量与构造调用 |
 | 11:30:23 | 在类里校验：`raise ValueError("missing name")` |
 | 11:40:30 | `__str__`：让 `print` 输出可读内容 |
-| 11:46:36 | 自定义方法 `charm` |
 | 12:00:48 | `@property` 与 setter：防止绕过校验 |
-| 12:18:26 | Python 只有「荣誉制」，`_house` 仍可被改写 |
-| 12:20:04 | `int`、`str`、`list`、`dict` 本来就是类 |
 | 12:29:15 | `@classmethod` 与类变量：排序帽 |
 | 12:59:02 | 继承：`Wizard` → `Student` / `Professor`，`super().__init__` |
 | 13:13:02 | 运算符重载：`__add__` 让两个金库相加 |
@@ -94,6 +87,8 @@ TypeError: 'tuple' object does not support item assignment
 ```
 
 想要「可修改」，就换成列表 `["Padma", "Gryffindor"]`。但列表仍有问题：`student[0]` 是名字、`student[1]` 是学院，这个约定只存在于程序员的记忆里。字段一多，必然记错。
+
+> **关键结论**：元组有序且不可变，列表可变但只能按位置访问，字典用键访问但无约束。
 
 ## 字典：语义更好，但仍然松散
 
@@ -179,6 +174,10 @@ try:
 except ValueError as e:
     print(e)
 ```
+
+> **关键结论**：`__init__` 在构造时初始化并校验，`self` 指向当前对象。
+
+> **设计原则**：校验失败用 `raise ValueError`，让调用方决定如何处理，而不是 `print` 或 `sys.exit`。
 
 ## `__str__`：控制打印
 
@@ -369,10 +368,7 @@ class Vault:
 
 ## 本章结论
 
-- 元组有序且不可变，列表可变但只能按位置访问，字典用键访问但无约束。
 - 类让数据与行为绑定，`class` 定义类型，调用类名创建实例。
-- `__init__` 在构造时初始化并校验，`self` 指向当前对象。
-- 校验失败用 `raise ValueError`，让调用方决定如何处理，而不是 `print` 或 `sys.exit`。
 - `__str__` 决定 `print(obj)` 的输出；`__repr__` 面向开发者。
 - `@property` + `@x.setter` 把读写都送进你的代码；真实存储在 `_x`。
 - Python 的私有性是约定而非强制，下划线是「请勿触碰」的信号。
@@ -384,31 +380,31 @@ class Vault:
 
 **1. `return name, house` 到底返回了什么？为什么 `student[1] = "Ravenclaw"` 会报错？**
 
-参考答案：逗号返回的是**一个元组** `(name, house)`，不是两个独立的值；接收方用 `name, house = ...` 是解包。元组是不可变序列，创建后不能修改元素，所以对下标赋值会抛出 `TypeError: 'tuple' object does not support item assignment`。如果需要可修改，应返回列表 `[name, house]`；如果希望语义更清楚，应使用字典或自定义类。
+> **参考答案**：逗号返回的是**一个元组** `(name, house)`，不是两个独立的值；接收方用 `name, house = ...` 是解包。元组是不可变序列，创建后不能修改元素，所以对下标赋值会抛出 `TypeError: 'tuple' object does not support item assignment`。如果需要可修改，应返回列表 `[name, house]`；如果希望语义更清楚，应使用字典或自定义类。
 
 **2. 为什么把校验写在 `__init__` 里还不够？`@property` 补上了什么？**
 
-参考答案：`__init__` 只在对象创建时执行一次。创建之后，代码仍可以写 `student.house = "非法值"` 直接改属性，绕过全部校验。`@property` 把 `house` 变成一个由 getter/setter 控制的属性：读取走 getter，赋值走 setter。setter 里重新执行校验，非法值会抛异常。真正的存储放在 `self._house`，从而避免属性名与实例变量名冲突。这样无论是初始化还是事后修改，都必须经过同一段校验代码。
+> **参考答案**：`__init__` 只在对象创建时执行一次。创建之后，代码仍可以写 `student.house = "非法值"` 直接改属性，绕过全部校验。`@property` 把 `house` 变成一个由 getter/setter 控制的属性：读取走 getter，赋值走 setter。setter 里重新执行校验，非法值会抛异常。真正的存储放在 `self._house`，从而避免属性名与实例变量名冲突。这样无论是初始化还是事后修改，都必须经过同一段校验代码。
 
 **3. 既然有 `@property`，为什么还能用 `student._house = ...` 绕过？这说明 Python 的什么设计取向？**
 
-参考答案：Python 没有 `private` 这类语言级访问控制，下划线只是命名约定：`_house` 表示「内部使用，请不要碰」，但它仍是普通属性，可以直接赋值。Python 选择「荣誉制」（honor system）：信任使用者遵守约定，而不是让编译器强制。封装靠约定、代码评审与文档保证，而不是语言机制。这与 Java 的 `private` 有本质区别。
+> **参考答案**：Python 没有 `private` 这类语言级访问控制，下划线只是命名约定：`_house` 表示「内部使用，请不要碰」，但它仍是普通属性，可以直接赋值。Python 选择「荣誉制」（honor system）：信任使用者遵守约定，而不是让编译器强制。封装靠约定、代码评审与文档保证，而不是语言机制。这与 Java 的 `private` 有本质区别。
 
 **4. `@classmethod` 与普通实例方法有什么区别？排序帽为什么适合用类方法？**
 
-参考答案：实例方法第一个参数是 `self`，指向某个具体对象，必须先创建实例才能调用；类方法用 `@classmethod` 装饰，第一个参数是 `cls`，指向类本身，可以直接用 `Hat.sort(...)` 调用而无需 `Hat()`。排序帽在设定中只有一个，也不需要保存每个帽子的独立状态，它需要的是一份共享的学院列表和一个排序动作——这正是类变量加类方法的场景。此外，如果「获取学生」的逻辑写成实例方法，就得先有学生对象才能调用它，形成鸡生蛋的循环；类方法避开了这个问题。
+> **参考答案**：实例方法第一个参数是 `self`，指向某个具体对象，必须先创建实例才能调用；类方法用 `@classmethod` 装饰，第一个参数是 `cls`，指向类本身，可以直接用 `Hat.sort(...)` 调用而无需 `Hat()`。排序帽在设定中只有一个，也不需要保存每个帽子的独立状态，它需要的是一份共享的学院列表和一个排序动作——这正是类变量加类方法的场景。此外，如果「获取学生」的逻辑写成实例方法，就得先有学生对象才能调用它，形成鸡生蛋的循环；类方法避开了这个问题。
 
 **5. `class Student(Wizard)` 加 `super().__init__(name)` 解决了什么重复？如果不写 `super().__init__` 会怎样？**
 
-参考答案：`Student` 与 `Professor` 都需要保存并校验 `name`，这段逻辑原本要在两个类里各写一遍。把 `name` 与校验上移到父类 `Wizard`，子类通过 `super().__init__(name)` 复用，只保留各自的字段（`house`、`subject`）。如果不调用 `super().__init__(name)`，父类的初始化不会执行，`self.name` 根本不会被设置，校验也不会发生；访问 `student.name` 会得到 `AttributeError`。继承只提供方法，不会自动替你调用父类构造。
+> **参考答案**：`Student` 与 `Professor` 都需要保存并校验 `name`，这段逻辑原本要在两个类里各写一遍。把 `name` 与校验上移到父类 `Wizard`，子类通过 `super().__init__(name)` 复用，只保留各自的字段（`house`、`subject`）。如果不调用 `super().__init__(name)`，父类的初始化不会执行，`self.name` 根本不会被设置，校验也不会发生；访问 `student.name` 会得到 `AttributeError`。继承只提供方法，不会自动替你调用父类构造。
 
 **6. `potter + weasley` 为什么需要 `__add__`？`self` 与 `other` 分别对应什么？**
 
-参考答案：`+` 对自定义类型没有默认语义，Python 会尝试调用左操作数的 `__add__` 方法；若未定义，就抛出 `TypeError: unsupported operand type(s) for +: 'Vault' and 'Vault'`。定义 `__add__(self, other)` 后，`potter + weasley` 等价于 `potter.__add__(weasley)`：`self` 是左边的 `potter`，`other` 是右边的 `weasley`。方法内部读取两者的三个字段相加，返回一个新的 `Vault`。字符串的拼接、列表的合并，底层也是各自类实现了 `__add__`。
+> **参考答案**：`+` 对自定义类型没有默认语义，Python 会尝试调用左操作数的 `__add__` 方法；若未定义，就抛出 `TypeError: unsupported operand type(s) for +: 'Vault' and 'Vault'`。定义 `__add__(self, other)` 后，`potter + weasley` 等价于 `potter.__add__(weasley)`：`self` 是左边的 `potter`，`other` 是右边的 `weasley`。方法内部读取两者的三个字段相加，返回一个新的 `Vault`。字符串的拼接、列表的合并，底层也是各自类实现了 `__add__`。
 
 **7. 校验失败时为什么用 `raise ValueError`，而不是 `print("Invalid")` 或 `sys.exit()`？**
 
-参考答案：`print` 只是输出一行文字，程序会继续执行，调用方无法知道对象是否合法，可能把错误数据存进数据库。`sys.exit()` 会终止整个程序，代价过大——批量处理数据时，一条坏记录不应该让整个任务停下。`raise ValueError("Invalid house")` 把错误交给调用方：它可以立刻处理，也可以用 `try/except` 跳过这一条继续处理下一条数据。异常是「可恢复的错误信号」，退出程序不是。
+> **参考答案**：`print` 只是输出一行文字，程序会继续执行，调用方无法知道对象是否合法，可能把错误数据存进数据库。`sys.exit()` 会终止整个程序，代价过大——批量处理数据时，一条坏记录不应该让整个任务停下。`raise ValueError("Invalid house")` 把错误交给调用方：它可以立刻处理，也可以用 `try/except` 跳过这一条继续处理下一条数据。异常是「可恢复的错误信号」，退出程序不是。
 
 ## 与前后章的关系
 

@@ -2,7 +2,7 @@
 slug: "11-cross-products-duality"
 title: "The Cross Product Through Duality: Why That Odd Recipe Works"
 summary: "Treat the first vector of a 3×3 determinant as a variable and you get a linear map from 3D to the number line, whose geometric meaning is signed volume. Duality guarantees this map corresponds to a unique vector, and the algebraic and geometric routes produce the same one — the cross product."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [cross-product, duality, determinant, dual-vector]
@@ -26,6 +26,8 @@ Four steps:
 2. That function is linear (a determinant is linear in each column);
 3. By duality it corresponds to a unique vector $p$, such that applying the function equals dotting with $p$;
 4. Compute $p$ algebraically and geometrically — both routes must agree, and that vector is the cross product.
+
+> **Key takeaway**: Treating the first column of a $3\times3$ determinant as a variable $(x,y,z)$ yields a linear map from space to the number line; duality gives it a unique vector $p$, and geometrically $p$ is perpendicular to $v,w$ with length equal to the base area—so it is the cross product.
 
 ## Timeline
 
@@ -124,29 +126,29 @@ So the "notational trick" is really computing the dual vector.
 
 ## The geometric route
 
-Now take a completely different path, using only geometry.
-
-$f(u)$ is the signed volume of a parallelepiped. How is volume computed?
-
-$$
-\text{volume} = \text{base area} \times \text{height}.
-$$
-
-- The base is the parallelogram spanned by $v$ and $w$; call its area $A$;
-- The height is the component of $u$ **perpendicular to the base**.
-
-And "taking $u$'s component in some direction" is exactly **projection**. Hence
-
-$$
-f(u) = A \times \left(\text{length of } u \text{ projected onto the perpendicular}\right).
-$$
-
-Meanwhile the geometric meaning of a dot product is "projection length times $|p|$." For the two to agree for every $u$, $p$ must satisfy:
-
-- **Direction**: perpendicular to $v$ and $w$ (that is, to the base);
-- **Length**: equal to $A$.
-
-Which of the two perpendicular directions it points is settled by the sign convention: with the right choice, the cases where the dot product is negative coincide exactly with those where the right-hand orientation of $u$, $v$, $w$ is negative.
+> **Proof**: Now take a completely different path, using only geometry.
+>
+> $f(u)$ is the signed volume of a parallelepiped. How is volume computed?
+>
+> $$
+> \text{volume} = \text{base area} \times \text{height}.
+> $$
+>
+> - The base is the parallelogram spanned by $v$ and $w$; call its area $A$;
+> - The height is the component of $u$ **perpendicular to the base**.
+>
+> And "taking $u$'s component in some direction" is exactly **projection**. Hence
+>
+> $$
+> f(u) = A \times \left(\text{length of } u \text{ projected onto the perpendicular}\right).
+> $$
+>
+> Meanwhile the geometric meaning of a dot product is "projection length times $|p|$." For the two to agree for every $u$, $p$ must satisfy:
+>
+> - **Direction**: perpendicular to $v$ and $w$ (that is, to the base);
+> - **Length**: equal to $A$.
+>
+> Which of the two perpendicular directions it points is settled by the sign convention: with the right choice, the cases where the dot product is negative coincide exactly with those where the right-hand orientation of $u$, $v$, $w$ is negative.
 
 ## The two routes must meet
 
@@ -163,6 +165,8 @@ Which proves that:
 
 **Not "just memorize it," but "it could not be otherwise."**
 
+> **Pitfall**: Putting the basis vectors in the first column is not mere notation: it collects the coefficients of a linear functional, and duality says those coefficients form a vector; the cross product's geometric properties are derived, not decreed.
+
 ## What this chapter establishes
 
 - Duality: every linear map to the number line corresponds to a unique vector, and applying the map equals dotting with it.
@@ -177,20 +181,20 @@ Which proves that:
 
 **1. Why is the function linear in the first vector once it is treated as a variable?**
 
-Answer: because a determinant is linear in each column: scaling a column by $k$ scales the determinant by $k$, and if a column is a sum of two vectors the determinant splits into the sum of the two corresponding determinants. The first vector is exactly the matrix's first column, so the function is linear in it. This is a basic property of determinants and needs no extra hypothesis.
+> **Reference answer**: because a determinant is linear in each column: scaling a column by $k$ scales the determinant by $k$, and if a column is a sum of two vectors the determinant splits into the sum of the two corresponding determinants. The first vector is exactly the matrix's first column, so the function is linear in it. This is a basic property of determinants and needs no extra hypothesis.
 
 **2. What is the geometric meaning of that linear function?**
 
-Answer: it returns the signed volume of the parallelepiped spanned by the input $u$ together with the fixed $v$ and $w$. The absolute volume equals the base area (the parallelogram spanned by $v$ and $w$) times the component of $u$ perpendicular to that base; the sign is fixed by the right-hand orientation of the three vectors. So the function expresses volume as a linear function of $u$.
+> **Reference answer**: it returns the signed volume of the parallelepiped spanned by the input $u$ together with the fixed $v$ and $w$. The absolute volume equals the base area (the parallelogram spanned by $v$ and $w$) times the component of $u$ perpendicular to that base; the sign is fixed by the right-hand orientation of the three vectors. So the function expresses volume as a linear function of $u$.
 
 **3. What do the algebraic and geometric routes each give, and why must they agree?**
 
-Answer: the algebraic route expands the determinant along the first column and yields $p$'s three coordinates — the cross product formula. The geometric route starts from "volume = base area × perpendicular component" and concludes that $p$ must be perpendicular to $v$ and $w$ with length equal to the base area. Both describe the dual vector of one and the same linear map, and that dual vector is unique, so they must produce the same vector.
+> **Reference answer**: the algebraic route expands the determinant along the first column and yields $p$'s three coordinates — the cross product formula. The geometric route starts from "volume = base area × perpendicular component" and concludes that $p$ must be perpendicular to $v$ and $w$ with length equal to the base area. Both describe the dual vector of one and the same linear map, and that dual vector is unique, so they must produce the same vector.
 
 **4. What is the "stuff the basis vectors into the first column" recipe actually doing?**
 
-Answer: computing the coordinates of the dual vector. Treating $\hat{\imath}$, $\hat{\jmath}$, $\hat{k}$ as symbols in the first column and expanding produces a linear combination whose three coefficients equal the coefficients of $x$, $y$, $z$ in the expansion along the first column. The notational move merely packages "collect the coefficients" as "obtain a vector"; the substance is still finding the dual vector.
+> **Reference answer**: computing the coordinates of the dual vector. Treating $\hat{\imath}$, $\hat{\jmath}$, $\hat{k}$ as symbols in the first column and expanding produces a linear combination whose three coefficients equal the coefficients of $x$, $y$, $z$ in the expansion along the first column. The notational move merely packages "collect the coefficients" as "obtain a vector"; the substance is still finding the dual vector.
 
 **5. Why does the cross product's length equal the parallelogram's area?**
 
-Answer: because the dual vector's length must match the area factor in "volume = area × projection length." The dot product $p\cdot u$ equals $|p|$ times the length of $u$'s projection onto $p$; for this to equal the volume for every $u$, $|p|$ must be the base area and $p$ must be perpendicular to the base. So the length is not a coincidence but a consequence forced jointly by the volume formula and the definition of the dot product.
+> **Reference answer**: because the dual vector's length must match the area factor in "volume = area × projection length." The dot product $p\cdot u$ equals $|p|$ times the length of $u$'s projection onto $p$; for this to equal the volume for every $u$, $|p|$ must be the base area and $p$ must be perpendicular to the base. So the length is not a coincidence but a consequence forced jointly by the volume formula and the definition of the dot product.

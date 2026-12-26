@@ -2,7 +2,7 @@
 slug: "04-chain-rule-and-product-rule"
 title: "Chain Rule and Product Rule: Three Number Lines and a Stretchable Box"
 summary: "Every complicated function is built from simple ones by adding, multiplying, or nesting. The sum rule stacks heights, the product rule grows a rectangle, and the chain rule passes a nudge down three number lines."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [derivative, chain-rule, product-rule, composition]
@@ -27,6 +27,8 @@ There are only three ways to combine:
 Subtraction and division are not new: subtracting is multiplying by $-1$ and adding, and dividing is taking a reciprocal and multiplying. Master the three and any monstrous expression can be peeled apart layer by layer.
 
 Each combination has its own picture: the sum rule stacks two heights, the product rule grows a rectangle whose sides both depend on $x$, and the chain rule passes a nudge down three number lines.
+
+> **Key takeaway**: Functions combine in only three basic ways: $(f+g)'=f'+g'$, $(fg)'=fg'+gf'$, and $(g\circ h)'=g'(h)\cdot h'$; in the chain rule the same $dh$ appears in both stages, which is why it cancels.
 
 ## Timeline
 
@@ -153,35 +155,35 @@ The function $x^2$ carries a value from the top line to the middle, and $\sin$ c
 
 ### Passing the nudge down
 
-Start at $x = 3$, the position shown in the figure. Nudge the top point by $dx$; the middle point moves to $x^2 + d(x^2)$ — call that intermediate change $dh$.
-
-Here is the crucial move: **give the intermediate quantity a name.** Call $x^2$ by the name $h$. Then the bottom value is $\sin h$, and its change is $d\sin h$.
-
-Why not write $d\sin(x^2)$ directly? Because what we know about the derivative of sine is stated in terms of *its own input*: if the input changes by $dh$, the output changes by $\cos h \cdot dh$. How big $dh$ actually is is a separate question, to be unfolded later.
-
-So write first:
-
-$$
-d\sin h = \cos h \cdot dh .
-$$
-
-Then substitute $h = x^2$ back:
-
-$$
-d\sin h = \cos(x^2) \cdot d(x^2) .
-$$
-
-And finally expand $d(x^2) \approx 2x\,dx$:
-
-$$
-df = \cos(x^2) \cdot 2x \cdot dx .
-$$
-
-Divide by $dx$:
-
-$$
-\frac{d}{dx}\sin(x^2) = \cos(x^2) \cdot 2x .
-$$
+> **Derivation**: Start at $x = 3$. Nudge the top point by $dx$; the middle point moves to $x^2 + d(x^2)$ — call that intermediate change $dh$.
+>
+> Here is the crucial move: **give the intermediate quantity a name.** Call $x^2$ by the name $h$. Then the bottom value is $\sin h$, and its change is $d\sin h$.
+>
+> Why not write $d\sin(x^2)$ directly? Because what we know about the derivative of sine is stated in terms of *its own input*: if the input changes by $dh$, the output changes by $\cos h \cdot dh$. How big $dh$ actually is is a separate question, to be unfolded later.
+>
+> So write first:
+>
+> $$
+> d\sin h = \cos h \cdot dh .
+> $$
+>
+> Then substitute $h = x^2$ back:
+>
+> $$
+> d\sin h = \cos(x^2) \cdot d(x^2) .
+> $$
+>
+> And finally expand $d(x^2) \approx 2x\,dx$:
+>
+> $$
+> df = \cos(x^2) \cdot 2x \cdot dx .
+> $$
+>
+> Divide by $dx$:
+>
+> $$
+> \frac{d}{dx}\sin(x^2) = \cos(x^2) \cdot 2x .
+> $$
 
 ### The general form
 
@@ -219,6 +221,8 @@ The first ratio $\dfrac{dh}{dx}$ is the amplification of the first transmission;
 
 If the two $dh$'s referred to different quantities, the cancellation would be invalid. It works because the middle step has exactly one change to report.
 
+> **Pitfall**: The product rule is not $(fg)'=f'g'$: the rectangle gains two strips, one from each changing side, and only the corner piece is negligible; in the chain rule the outer derivative is evaluated at the inner function's value, and the order cannot be swapped.
+
 ## What this lecture establishes
 
 - Functions combine in only three basic ways: addition, multiplication, composition; subtraction and division reduce to these.
@@ -234,20 +238,20 @@ If the two $dh$'s referred to different quantities, the cancellation would be in
 
 **1. Why does the sum rule produce no cross term of the kind the product rule has?**
 
-Answer: because addition lets each function contribute its increment independently. The value is a sum of two heights; when $x$ moves by $dx$, each height changes on its own, and the total change is the sum of the two changes. No term can depend on both functions' changes at once. In the product case two terms appear because the area depends on both sides, so a change in either side creates new area — while the piece created when both change at once is second order and gets dropped.
+> **Reference answer**: because addition lets each function contribute its increment independently. The value is a sum of two heights; when $x$ moves by $dx$, each height changes on its own, and the total change is the sum of the two changes. No term can depend on both functions' changes at once. In the product case two terms appear because the area depends on both sides, so a change in either side creates new area — while the piece created when both change at once is second order and gets dropped.
 
 **2. Which piece of the rectangle does each term of the product rule correspond to?**
 
-Answer: $f \cdot g'$ is the bottom horizontal strip — width $f$ (the side that is not changing in that term), height $dg$ (the change in $g$). $g \cdot f'$ is the right vertical strip — height $g$, width $df$. The small corner square, produced when both sides change at once, scales as $dx^2$; dividing by $dx$ still leaves a $dx$, so it vanishes.
+> **Reference answer**: $f \cdot g'$ is the bottom horizontal strip — width $f$ (the side that is not changing in that term), height $dg$ (the change in $g$). $g \cdot f'$ is the right vertical strip — height $g$, width $df$. The small corner square, produced when both sides change at once, scales as $dx^2$; dividing by $dx$ still leaves a $dx$, so it vanishes.
 
 **3. In the chain rule, why is the outer derivative written $g'(h(x))$ rather than $g'(x)$?**
 
-Answer: because the outer function's input is not $x$ but the intermediate $h(x)$. A derivative says how much the output moves per unit input *at a particular input value*, so the value matters. The derivative of sine is cosine, but evaluated at $h = x^2$, giving $\cos(x^2)$; writing $\cos x$ would be simply wrong. The notation $\dfrac{dg}{dh}$ is a reminder of where the evaluation happens.
+> **Reference answer**: because the outer function's input is not $x$ but the intermediate $h(x)$. A derivative says how much the output moves per unit input *at a particular input value*, so the value matters. The derivative of sine is cosine, but evaluated at $h = x^2$, giving $\cos(x^2)$; writing $\cos x$ would be simply wrong. The notation $\dfrac{dg}{dh}$ is a reminder of where the evaluation happens.
 
 **4. Why is the cancellation of $dh$ in the chain rule more than a notational coincidence?**
 
-Answer: because both $dh$'s denote the same concrete intermediate change — the displacement on the middle number line caused by $dx$ on the top line. $\dfrac{dg}{dh}$ is the amplification of the second transmission and $\dfrac{dh}{dx}$ that of the first; the total amplification is their product, and the intermediate quantity cancels out of that product. The cancellation is valid precisely because there is only one intermediate change; if the two stages used different intermediates, it would mean nothing.
+> **Reference answer**: because both $dh$'s denote the same concrete intermediate change — the displacement on the middle number line caused by $dx$ on the top line. $\dfrac{dg}{dh}$ is the amplification of the second transmission and $\dfrac{dh}{dx}$ that of the first; the total amplification is their product, and the intermediate quantity cancels out of that product. The cancellation is valid precisely because there is only one intermediate change; if the two stages used different intermediates, it would mean nothing.
 
 **5. If you forget the inner derivative when differentiating $\sin(x^2)$, what do you get, and what is wrong with it?**
 
-Answer: you get $\cos(x^2)$. The error is treating the outer derivative as the whole answer. $\cos(x^2)$ says how fast $\sin h$ changes per unit change in $h$; but the question is how fast $\sin(x^2)$ changes per unit change in $x$. When $x$ moves one unit, $h = x^2$ moves $2x$ units, so that amplification must be included. Dropping it amounts to assuming $h$ moves in lockstep with $x$, which happens to be true only at $x = \dfrac{1}{2}$.
+> **Reference answer**: you get $\cos(x^2)$. The error is treating the outer derivative as the whole answer. $\cos(x^2)$ says how fast $\sin h$ changes per unit change in $h$; but the question is how fast $\sin(x^2)$ changes per unit change in $x$. When $x$ moves one unit, $h = x^2$ moves $2x$ units, so that amplification must be included. Dropping it amounts to assuming $h$ moves in lockstep with $x$, which happens to be true only at $x = \dfrac{1}{2}$.

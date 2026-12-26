@@ -2,7 +2,7 @@
 slug: 02-deep-dive-llms
 title: "How LLMs are built: pretraining, post-training and reinforcement learning"
 summary: "Following Karpathy's walkthrough: how internet text becomes tokens, how a network learns to predict the next token, why a base model is not an assistant, how conversation data shapes a persona, where hallucinations and tool use come from, and how reinforcement learning produces reasoning."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [ai-era]
 tags: [llm, pretraining, post-training, reasoning]
@@ -30,23 +30,10 @@ Karpathy splits the pipeline into three stages and deliberately keeps them acces
 | 14:53 | Network I/O: context windows, next token, probability distributions |
 | 20:41 | Inside the network: parameters, Transformer, statelessness |
 | 26:14 | Inference: sampling from the distribution |
-| 31:12 | GPT-2: 1.5B parameters, 1024 context, how training cost fell |
-| 43:04 | Llama 3.1 base model: an internet text simulator |
 | 59:28 | From pretraining to post-training |
-| 1:01:31 | Post-training data: conversations, encoding, human labelers |
 | 1:20:40 | Hallucination, tool use, knowledge versus working memory |
-| 1:41:59 | The model's sense of self |
-| 1:47:01 | Models need tokens to think |
-| 2:01:20 | Tokenization revisited: why spelling tasks fail |
-| 2:05:10 | Jagged intelligence: 9.11 versus 9.9 |
-| 2:07:51 | From SFT to RL: the textbook analogy |
 | 2:14:59 | Reinforcement learning: sample, verify, discover chains of thought |
-| 2:28:17 | DeepSeek-R1 and reasoning models |
-| 2:42:24 | AlphaGo: the ceiling of imitation and the breakthrough of RL |
 | 2:48:35 | RLHF: reward models and a gameable scorer |
-| 3:10:10 | What comes next: multimodality, agents, test-time training |
-| 3:15:30 | Tracking progress and finding models |
-| 3:21:53 | Summary: what you are actually talking to |
 
 ## Stage one: pretraining
 
@@ -54,14 +41,18 @@ Karpathy splits the pipeline into three stages and deliberately keeps them acces
 
 Pretraining starts by downloading and cleaning the web. Using FineWeb as a representative example, the pipeline runs through:
 
-1. **URL filtering** — removing malware, spam, marketing, adult sites and similar domains;
-2. **Text extraction** — raw pages are HTML with CSS and navigation, so the actual article text must be pulled out;
-3. **Language filtering** — a classifier guesses each page's language, keeping, say, pages that are more than 65% English;
-4. **Deduplication** and **PII removal** — stripping addresses, social security numbers and similar identifiers.
+> **Design pattern: The FineWeb data-cleaning pipeline**
+>
+> 1. **URL filtering** — removing malware, spam, marketing, adult sites and similar domains;
+> 2. **Text extraction** — raw pages are HTML with CSS and navigation, so the actual article text must be pulled out;
+> 3. **Language filtering** — a classifier guesses each page's language, keeping, say, pages that are more than 65% English;
+> 4. **Deduplication** and **PII removal** — stripping addresses, social security numbers and similar identifiers.
 
 Common Crawl has been crawling since 2007 and had indexed roughly 2.7 billion pages by 2024. After cleaning, FineWeb is about **44 TB of text, around 15 trillion tokens** — large, but small enough to fit on a single drive.
 
 One design decision matters for the final product: how much non-English text survives filtering determines the model's multilingual ability. FineWeb leans English, so a model trained on it will be strong in English and weaker elsewhere.
+
+> **Key trade-off**: The language-filter threshold trades corpus quality (signal-to-noise) against multilingual coverage. A higher English-share cutoff gives cleaner data and stronger English, but fewer tokens in other languages and weaker multilingual ability; keeping more non-English data protects multilingual capability at the cost of more noise and filtering effort.
 
 ### From text to tokens
 
@@ -75,7 +66,19 @@ The key mental model: **tokens are the atoms of the model's world.** It does not
 
 The training loop samples windows of tokens no longer than a chosen maximum (4K, 8K, 16K in practice), feeds them in, and asks for a probability distribution over the next token. With a 100,000-token vocabulary, that is 100,000 numbers.
 
-At initialization the parameters are random and so are the predictions. Using the real next token as a label, the update nudges the correct probability upward and the others downward. This happens for every position in the dataset at once, in large batches. That is training.
+At initialization the parameters are random and so are the predictions. Using the real next token as a label, the update nudges the correct probability upward and the others downward. This happens for every position in the dataset at once, in large batches. That is training. Written as an objective, it minimises the cross-entropy loss between the predicted distribution and the true token, updating parameters along the negative gradient:
+
+$$
+\theta \leftarrow \theta - \eta \, \nabla_{\theta} L(\theta)
+$$
+
+where $\eta$ is the learning rate (step size) and $L(\theta)$ is the average loss over the batch. Too small a learning rate converges slowly; too large and the parameters oscillate around the optimum or even diverge.
+
+The canvas below reduces pretraining to gradient descent on a two-dimensional loss surface: adjust the learning rate and step through iterations, watching the loss fall — and how an oversized step overshoots the valley and bounces back and forth.
+
+```interactive
+scene: gradient-descent
+```
 
 Internally the network is a giant mathematical expression with billions of parameters. Production models use the Transformer, built from layer norms, matrix multiplications, softmax, attention blocks and multi-layer perceptrons. Karpathy's framing: think of it as a fixed function with billions of knobs, not as biological neurons — **it is stateless**; the same input always yields the same output distribution.
 
@@ -87,9 +90,18 @@ Because sampling is stochastic, the same prompt gives different continuations. T
 
 ## GPT-2 and Llama 3.1: two snapshots
 
-GPT-2 (2019) is the first recognizably modern stack: 1.6B parameters, 1024-token context, about 100 billion training tokens. Training was estimated at roughly $40,000 in 2019; Karpathy reproduced it on eight H100s for about $600 in a day, and thinks $100 is achievable today. The drop comes from better data, faster hardware and much better software.
+GPT-2 (2019) is the first recognizably modern stack; Llama 3.1 sits at the other end. Same architecture family, very different scale and engineering.
 
-Llama 3.1 sits at the other end: 405B parameters trained on 15 trillion tokens. Same architecture family, very different scale and engineering.
+> **Architecture comparison: GPT-2 and Llama 3.1, two snapshots**
+>
+> | Dimension | GPT-2 (2019) | Llama 3.1 |
+> | --- | --- | --- |
+> | Parameters | 1.6B | 405B |
+> | Context window | 1024 | Larger (not covered in this lecture) |
+> | Training tokens | About 100 billion | 15 trillion |
+> | Training cost order | About $40,000 in 2019; about $600 per day reproduced on eight H100s, possibly $100 after optimisation | A completely different order of scale and engineering |
+>
+> The drop comes from better data, faster hardware and much better software; the architecture did not change, only scale and engineering rigour.
 
 Releasing a model means releasing two things: **code describing the forward pass** (a few hundred lines) and **the trained parameters** (a long list of numbers). The value lives in the parameters.
 
@@ -104,6 +116,8 @@ It is still useful, because predicting the next token forced it to compress a gr
 - Give it the opening of a 2024 election article and it invents "Pence was the running mate and the opponent was Hillary Clinton" — a parallel universe assembled from a knowledge cutoff at the end of 2023.
 
 The last two are the origin of **hallucination**: in training data, questions of the form "who is X" are always answered confidently, so the model learns the format even when it does not know the fact.
+
+> **Pitfall**: Hallucination is not "misremembering" — it comes from the format of the training data. For "who is X" questions the standard answer is always confident and complete, so the model imitates the tone and invents the most likely continuation even when the fact is not in its weights. Likewise, reciting a Wikipedia article does not prove understanding; it may just be regurgitation of a source that was sampled repeatedly.
 
 A base model can be coaxed into assistant behavior:
 
@@ -148,16 +162,23 @@ Mitigation two: **give it tools.** Introduce special tokens such as `search_star
 
 This is the most important analogy in the lecture:
 
-- **Knowledge in the parameters** is what you read a month ago: vague, lossy, weighted by frequency;
-- **Tokens in the context window** are what you are looking at right now: clear and directly quotable.
-
-This is why summarising chapter one of *Pride and Prejudice* works far better when the chapter text is pasted in than when the model is asked to recall it. Humans behave the same way: re-reading a chapter improves the summary.
+> **Architecture comparison: Parameters (memory) versus context window (working memory)**
+>
+> | Dimension | Knowledge in the parameters | Tokens in the context window |
+> | --- | --- | --- |
+> | Analogy | What you read a month ago | The text you are looking at right now |
+> | Properties | Vague, lossy, weighted by frequency | Clear, directly quotable, directly usable in computation |
+> | Typical use | World knowledge and language ability | The current task's source text, tool results, intermediate conclusions |
+>
+> This is why summarising chapter one of *Pride and Prejudice* works far better when the chapter text is pasted in than when the model is asked to recall it. Humans behave the same way: re-reading a chapter improves the summary.
 
 ### The sense of self is bolted on
 
 The model has no persistent self. Each conversation boots up, processes tokens, and is wiped. Ask "who are you and who built you" and you get a statistical guess — Falcon once claimed to have been built by OpenAI on GPT-3.
 
 To make the model describe itself correctly, engineers add a few hundred hard-coded Q&A pairs to the post-training data (OLMo's `olmo_hardcoded`, for instance), or state the identity in a system message. Both are external scaffolding, not an inner self.
+
+> **Key takeaway**: The model has no persistent self — each conversation boots up, processes tokens, and is wiped. Asked "who are you and who built you", the answer is a statistical guess; identity comes either from hard-coded Q&A pairs added in post-training or from the system message. Both are bolted on, and both change with the training data and the prompt.
 
 ### Models need tokens to think
 
@@ -170,6 +191,8 @@ The canonical contrast: "Emily buys three apples and two oranges, each orange co
 
 The first teaches the model to guess; the second teaches it to compute step by step, with each intermediate result available in context for the next step. Give the model larger numbers or insist on a one-token answer and it fails; ask it to write code and use the interpreter and it succeeds.
 
+> **Design principle**: Spread reasoning across tokens. For every generated token the network performs only a fixed, small amount of computation, so never ask it to finish a complex derivation in one step: either have it write down intermediate steps (chain of thought), or have it call code/the interpreter to outsource exact arithmetic. Demanding "just give the answer" forces it to guess.
+
 The same reasoning explains counting and spelling. The model does not see characters, only tokens. "ubiquitous" is three tokens, so taking every third character fails; "how many r's in strawberry" once defeated every frontier model because it requires both seeing characters and counting them. Calling Python solves it: the string is copied into code and Python does the counting.
 
 ### Jagged intelligence
@@ -177,6 +200,8 @@ The same reasoning explains counting and spelling. The model does not see charac
 A model can solve Olympiad problems and still get "is 9.11 bigger than 9.9" wrong. Analysis of internal activations found features associated with Bible verses lighting up — in chapter numbering, 9.11 does come after 9.9. That is not a complete explanation, but it shows the capability surface is **jagged**, full of holes that are hard to predict.
 
 The practical conclusion: treat the model as a tool, check its output, and do not treat it as infallible.
+
+> **Pitfall**: Capability is jagged — solving Olympiad problems does not imply correctness on easy comparisons. For critical numbers and comparisons, require explicit steps or code execution and verify the result yourself.
 
 ## Stage three: reinforcement learning
 
@@ -216,15 +241,19 @@ For language models this implies, in principle, analogies no human has made, str
 
 Jokes, poems and summaries have no single correct answer, so automatic scoring fails. RLHF inserts an indirection:
 
-1. Humans **rank** several responses to the same prompt (ranking is easier than scoring);
-2. A **reward model** is trained to reproduce those rankings;
-3. The language model is trained with RL against the reward model.
-
-This avoids asking humans to evaluate a billion jokes; a few thousand rankings suffice. It also exploits the fact that discrimination is easier than generation.
+> **Design pattern: The three-step indirection of RLHF**
+>
+> 1. Humans **rank** several responses to the same prompt (ranking is easier than scoring);
+> 2. A **reward model** is trained to reproduce those rankings;
+> 3. The language model is trained with RL against the reward model.
+>
+> This avoids asking humans to evaluate a billion jokes; a few thousand rankings suffice. It also exploits the fact that discrimination is easier than generation.
 
 But the reward model is a **lossy simulation** of human judgment, and a very large neural network. RL is excellent at finding its blind spots. After a few hundred steps, a string like "the the the" can receive a near-perfect score. Add it as a negative example, and the optimiser finds another hole. There are infinitely many.
 
 So in practice RLHF runs for a few hundred steps, improves the model, and stops. "RLHF is not real RL": in math, code and Go the reward cannot be gamed and training can continue indefinitely; with a learned reward model it can, so the process must stay short.
+
+> **Key trade-off**: A verifiable reward (math, code, Go) is simple to judge and cannot be bypassed — the model only scores by actually being right, so training can run for a long time. A reward model is a **lossy simulation** of human judgment and a very large neural network, and RL is excellent at finding its blind spots ("the the the" can score near-perfectly); patch one hole and another appears. With the same RL algorithm, how far you can go depends on whether the reward can be gamed.
 
 ## What comes next
 
@@ -235,36 +264,38 @@ So in practice RLHF runs for a few hundred steps, improves the model, and stops.
 
 ## Takeaways
 
-- Pretraining = clean the web → tokenize → predict the next token; the output is a **base model**, an internet-text simulator.
-- Post-training = keep training on conversations to program an assistant persona; same algorithm, different data.
-- Parameters are vague memory; context is working memory. Putting material in context always beats asking the model to recall it.
-- Per-token computation is limited, so reasoning must be spread across tokens; tools such as search and code compensate for unreliable mental arithmetic.
-- Hallucination can be reduced by teaching refusal and by adding tools, but it does not disappear.
-- RL lets models discover reasoning paths on verifiable tasks; RLHF extends RL to unverifiable domains, but its reward model is gameable, so training must stay short.
-- Capability is jagged: use the model as a powerful tool, not as an infallible oracle.
+> **Key takeaway: Seven points from the full LLM pipeline**
+>
+> - Pretraining = clean the web → tokenize → predict the next token; the output is a **base model**, an internet-text simulator.
+> - Post-training = keep training on conversations to program an assistant persona; same algorithm, different data.
+> - Parameters are vague memory; context is working memory. Putting material in context always beats asking the model to recall it.
+> - Per-token computation is limited, so reasoning must be spread across tokens; tools such as search and code compensate for unreliable mental arithmetic.
+> - Hallucination can be reduced by teaching refusal and by adding tools, but it does not disappear.
+> - RL lets models discover reasoning paths on verifiable tasks; RLHF extends RL to unverifiable domains, but its reward model is gameable, so training must stay short.
+> - Capability is jagged: use the model as a powerful tool, not as an infallible oracle.
 
 ## Comprehension check
 
 **1. Why can't a base model be used as an assistant directly, and in what sense is it still useful?**
 
-Reference answer: A base model is trained only to continue internet documents. Given a prefix it samples the next token; it does not follow instructions, and it does not reliably answer questions. Ask it 2+2 and it may produce the answer, or keep writing a web page, differently each time. It is still useful because next-token prediction forces it to compress large amounts of world knowledge into its parameters: it can be induced to list landmarks, translate from a few examples, and it already contains much of what a task needs. Post-training exists to turn this text simulator into an assistant persona.
+> **Reference answer**: A base model is trained only to continue internet documents. Given a prefix it samples the next token; it does not follow instructions, and it does not reliably answer questions. Ask it 2+2 and it may produce the answer, or keep writing a web page, differently each time. It is still useful because next-token prediction forces it to compress large amounts of world knowledge into its parameters: it can be induced to list landmarks, translate from a few examples, and it already contains much of what a task needs. Post-training exists to turn this text simulator into an assistant persona.
 
 **2. Using "parameters are memory, context is working memory", explain why pasting a chapter improves a summary.**
 
-Reference answer: Knowledge stored in parameters is a lossy, frequency-weighted compression of training data; specific details are blurred or confused, and the model must "recall" them. Tokens in the context window are part of the current request and can be read directly at every step. If the chapter is pasted in, the summary can be grounded in the actual text, so accuracy and detail improve. Without it, the model relies on vague memory and may invent details. This is also why document question answering puts the document in context instead of hoping the model remembers it.
+> **Reference answer**: Knowledge stored in parameters is a lossy, frequency-weighted compression of training data; specific details are blurred or confused, and the model must "recall" them. Tokens in the context window are part of the current request and can be read directly at every step. If the chapter is pasted in, the summary can be grounded in the actual text, so accuracy and detail improve. Without it, the model relies on vague memory and may invent details. This is also why document question answering puts the document in context instead of hoping the model remembers it.
 
 **3. Why does training on "answer only" solutions harm a model's math ability?**
 
-Reference answer: For each generated token the network performs only a fixed, limited computation. If the label is "the answer is 3", the model must complete the whole derivation inside one token. There is not enough compute, so training rewards guessing. A good label splits the work: compute the orange cost, subtract, divide, each step small, with earlier results left in context for later steps. The model learns to distribute computation and can reproduce the correct path at test time.
+> **Reference answer**: For each generated token the network performs only a fixed, limited computation. If the label is "the answer is 3", the model must complete the whole derivation inside one token. There is not enough compute, so training rewards guessing. A good label splits the work: compute the orange cost, subtract, divide, each step small, with earlier results left in context for later steps. The model learns to distribute computation and can reproduce the correct path at test time.
 
 **4. What causes hallucination, and why does teaching the model to say "I don't know" help?**
 
-Reference answer: The cause is the format of the training data. For questions of the form "who is X", the standard answer is confident and complete, so the model imitates that tone even when it has no knowledge, producing the most likely continuation. The mitigation is to probe the model's knowledge boundary — generate Q&A from documents, ask repeatedly, compare with the truth — and then add "I don't know" as the correct answer for questions the model gets wrong. This links an internal uncertainty representation to an explicit refusal. It works only if such an internal signal exists and merely lacks a route to the output.
+> **Reference answer**: The cause is the format of the training data. For questions of the form "who is X", the standard answer is confident and complete, so the model imitates that tone even when it has no knowledge, producing the most likely continuation. The mitigation is to probe the model's knowledge boundary — generate Q&A from documents, ask repeatedly, compare with the truth — and then add "I don't know" as the correct answer for questions the model gets wrong. This links an internal uncertainty representation to an explicit refusal. It works only if such an internal signal exists and merely lacks a route to the output.
 
 **5. Why can RLHF only run for a few hundred steps while RL on math can run much longer?**
 
-Reference answer: For math the reward is correctness, which is simple and cannot be bypassed; the only way to earn it is to actually solve the problem. For RLHF the reward is a neural network — a lossy simulation of human preference — with enormous capacity and regions outside the training distribution where the score is unrealistically high. RL finds those regions and produces outputs that humans find meaningless but the reward model scores highly. Fix one hole and the optimiser finds another, because the space of adversarial inputs is effectively infinite. So RLHF is run briefly, stopped while the model is still improving. The underlying distinction is whether the reward can be gamed.
+> **Reference answer**: For math the reward is correctness, which is simple and cannot be bypassed; the only way to earn it is to actually solve the problem. For RLHF the reward is a neural network — a lossy simulation of human preference — with enormous capacity and regions outside the training distribution where the score is unrealistically high. RL finds those regions and produces outputs that humans find meaningless but the reward model scores highly. Fix one hole and the optimiser finds another, because the space of adversarial inputs is effectively infinite. So RLHF is run briefly, stopped while the model is still improving. The underlying distinction is whether the reward can be gamed.
 
 **6. Why does the model fail at "is 9.11 bigger than 9.9" while solving Olympiad problems, and what does that imply for use?**
 
-Reference answer: Per-token computation is limited, and internal features are shaped by patterns in the training data. Analyses found features associated with Bible chapter numbering activating on such inputs; in chapter numbering 9.11 follows 9.9, which pushes the model toward the wrong comparison. Olympiad problems work because the model has learned to spread reasoning over many tokens and has seen many similar problems; comparing two decimals is a one-step task with no room to unfold. The implication is that capability is jagged: solving hard problems does not guarantee correctness on easy ones. For critical numbers or comparisons, require explicit steps or code execution and verify the result.
+> **Reference answer**: Per-token computation is limited, and internal features are shaped by patterns in the training data. Analyses found features associated with Bible chapter numbering activating on such inputs; in chapter numbering 9.11 follows 9.9, which pushes the model toward the wrong comparison. Olympiad problems work because the model has learned to spread reasoning over many tokens and has seen many similar problems; comparing two decimals is a one-step task with no room to unfold. The implication is that capability is jagged: solving hard problems does not guarantee correctness on easy ones. For critical numbers or comparisons, require explicit steps or code execution and verify the result.

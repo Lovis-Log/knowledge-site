@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 580" role="img" aria-labelledby="title desc">
+<title id="title">xⁿ on [0,1]: pointwise, not uniformly</title>
+<desc id="desc">The sequence x^n on [0,1] converges pointwise to 0 for x&lt;1 and 1 at x=1, but not uniformly; curves for n=2, 5, 20 steepen near 1 while half-height points satisfy x_n^n=1/2 and move right.</desc>
+<rect width="720" height="580" fill="#fbf9f5"/>
+<text x="36" y="48" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1b2b45">xⁿ on [0,1]: pointwise, not uniformly</text>
+<line x1="96" y1="310" x2="630" y2="310" stroke="#d8d0c2" stroke-width="1.5"/>
+<line x1="229" y1="130" x2="229" y2="370" stroke="#d8d0c2" stroke-width="1.5"/>
+<line x1="363" y1="130" x2="363" y2="370" stroke="#d8d0c2" stroke-width="1.5"/>
+<line x1="497" y1="130" x2="497" y2="370" stroke="#d8d0c2" stroke-width="1.5"/>
+<line x1="96" y1="190" x2="630" y2="190" stroke="#d8d0c2" stroke-width="1.5"/>
+<line x1="96" y1="250" x2="630" y2="250" stroke="#d8d0c2" stroke-width="1.5"/>
+<line x1="96" y1="370" x2="640" y2="370" stroke="#1b2b45" stroke-width="3"/>
+<line x1="96" y1="370" x2="96" y2="118" stroke="#1b2b45" stroke-width="3"/>
+<path d="M 640 370 l -10 -5 v 10 z" fill="#1b2b45"/>
+<path d="M 96 118 l -5 10 h 10 z" fill="#1b2b45"/>
+<text x="78" y="138" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" fill="#5d6574" text-anchor="end">1</text>
+<text x="78" y="258" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" fill="#7d5a1e" text-anchor="end">1/2</text>
+<text x="78" y="378" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" fill="#5d6574" text-anchor="end">0</text>
+<text x="96" y="408" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" fill="#5d6574" text-anchor="middle">0</text>
+<text x="363" y="408" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" fill="#5d6574" text-anchor="middle">1/2</text>
+<text x="630" y="408" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" fill="#5d6574" text-anchor="middle">1</text>
+<text x="650" y="378" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="25" font-style="italic" fill="#5d6574">x</text>
+<text x="84" y="116" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="25" font-style="italic" fill="#5d6574">y</text>
+<line x1="96" y1="250" x2="630" y2="250" stroke="#7d5a1e" stroke-width="2.5" stroke-dasharray="9 8"/>
+<line x1="96" y1="130" x2="630" y2="130" stroke="#5d6574" stroke-width="2" stroke-dasharray="4 8" opacity="0.65"/>
+<polyline points="96.0,370.0 112.7,369.8 129.4,369.1 146.1,367.9 162.8,366.3 179.4,364.1 196.1,361.6 212.8,358.5 229.5,355.0 246.2,351.0 262.9,346.6 279.6,341.6 296.3,336.3 312.9,330.4 329.6,324.1 346.3,317.3 363.0,310.0 379.7,302.3 396.4,294.1 413.1,285.4 429.8,276.3 446.4,266.6 463.1,256.6 479.8,246.0 496.5,235.0 513.2,223.5 529.9,211.6 546.6,199.1 563.3,186.3 579.9,172.9 596.6,159.1 613.3,144.8 630.0,130.0" fill="none" stroke="#7d5a1e" stroke-width="5" stroke-linecap="round"/>
+<polyline points="96.0,370.0 112.7,370.0 129.4,370.0 146.1,370.0 162.8,370.0 179.4,370.0 196.1,369.9 212.8,369.9 229.5,369.8 246.2,369.6 262.9,369.3 279.6,368.8 296.3,368.2 312.9,367.3 329.6,366.2 346.3,364.6 363.0,362.5 379.7,359.8 396.4,356.5 413.1,352.3 429.8,347.1 446.4,340.8 463.1,333.1 479.8,324.0 496.5,313.0 513.2,300.2 529.9,285.0 546.6,267.4 563.3,246.9 579.9,223.3 596.6,196.2 613.3,165.2 630.0,130.0" fill="none" stroke="#1b2b45" stroke-width="5" stroke-linecap="round"/>
+<polyline points="96.0,370.0 112.7,370.0 129.4,370.0 146.1,370.0 162.8,370.0 179.4,370.0 196.1,370.0 212.8,370.0 229.5,370.0 246.2,370.0 262.9,370.0 279.6,370.0 296.3,370.0 312.9,370.0 329.6,370.0 346.3,370.0 363.0,370.0 379.7,370.0 396.4,370.0 413.1,370.0 429.8,370.0 446.4,369.9 463.1,369.9 479.8,369.7 496.5,369.2 513.2,368.3 529.9,366.2 546.6,362.0 563.3,353.4 579.9,336.5 596.6,304.0 613.3,242.8 630.0,130.0" fill="none" stroke="#1b2b45" stroke-width="4.5" stroke-dasharray="9 7" stroke-linecap="round"/>
+<circle cx="473.6" cy="250.0" r="6.5" fill="#7d5a1e" stroke="#fbf9f5" stroke-width="2.5"/>
+<circle cx="561.0" cy="250.0" r="6.5" fill="#7d5a1e" stroke="#fbf9f5" stroke-width="2.5"/>
+<circle cx="611.8" cy="250.0" r="6.5" fill="#7d5a1e" stroke="#fbf9f5" stroke-width="2.5"/>
+<rect x="108" y="140" width="188" height="108" rx="10" fill="#fbf9f5" stroke="#d8d0c2" stroke-width="1.5" opacity="0.96"/>
+<line x1="120" y1="160" x2="156" y2="160" stroke="#7d5a1e" stroke-width="5" stroke-linecap="round"/>
+<text x="168" y="168" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" fill="#1b2b45">y = x²</text>
+<line x1="120" y1="195" x2="156" y2="195" stroke="#1b2b45" stroke-width="5" stroke-linecap="round"/>
+<text x="168" y="203" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" fill="#1b2b45">y = x⁵</text>
+<line x1="120" y1="230" x2="156" y2="230" stroke="#1b2b45" stroke-width="4.5" stroke-dasharray="9 7"/>
+<text x="168" y="238" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" fill="#1b2b45">y = x²⁰</text>
+<rect x="28" y="420" width="664" height="140" rx="14" fill="#f3eee4" stroke="#d8d0c2" stroke-width="1.5"/>
+<g font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" fill="#1b2b45">
+<text x="48" y="450">Pointwise: fixed x, xⁿ→f(x); N may depend on x.</text>
+<text x="48" y="478">Not uniform: xₙ=(1/2)^(1/n)→1 gives xₙⁿ=1/2.</text>
+<text x="48" y="506">The error |xₙⁿ−f(xₙ)| therefore stays 1/2;</text>
+<text x="48" y="534">no single N can control the whole interval [0,1].</text>
+</g>
+</svg>

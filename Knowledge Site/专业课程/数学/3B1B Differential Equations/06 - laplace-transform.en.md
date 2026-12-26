@@ -2,7 +2,7 @@
 slug: "06-laplace-transform"
 title: "What the Laplace Transform Is Actually Doing"
 summary: "Multiply a function by e^{−st} and integrate from zero to infinity, and you get a new function on the s-plane. Every exponential piece hidden in the original leaves a pole at the matching s, so decomposing a function becomes a matter of finding poles."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [laplace-transform, complex-integration, poles, analytic-continuation]
@@ -23,6 +23,8 @@ This lecture opens the hood. The goal fits in one sentence:
 > Given a function, find which exponential pieces it is made of, and with what coefficients.
 
 The transform's answer is **poles**: plot the transformed function over the $s$-plane and every exponential piece raises a sharp spike at its own location.
+
+> **Key takeaway**: The Laplace transform maps $f(t)$ to $F(s)$ to expose its exponential ingredients: at the $s$ matching an exponential component the integrand becomes constant and the integral diverges, producing a pole there.
 
 ## Timeline
 
@@ -48,7 +50,7 @@ First, $s$ in $e^{st}$ may be complex: the imaginary part rotates the output, th
 Second, many functions — especially in physics — are combinations of exponential pieces. The friendliest example is the cosine:
 
 $$
-\cos t=\tfrac12 e^{it}+\tfrac12 e^{-it}.
+\cos t=\frac12 e^{it}+\frac12 e^{-it}.
 $$
 
 Two counter-rotating vectors add, their imaginary parts cancel, and what remains oscillates on the real axis; the sum spans $[-2,2]$, hence the factor of one half.
@@ -165,7 +167,7 @@ Linearity does the rest: scaling and addition inside pass outside the transform.
 
 $$
 \mathcal{L}\{\cos t\}
-=\tfrac12\mathcal{L}\{e^{it}\}+\tfrac12\mathcal{L}\{e^{-it}\}
+=\frac12\mathcal{L}\{e^{it}\}+\frac12\mathcal{L}\{e^{-it}\}
 =\frac{\frac{1}{2}}{s-i}+\frac{\frac{1}{2}}{s+i}.
 $$
 
@@ -179,16 +181,18 @@ The picture agrees. The path of $\cos t\cdot e^{-st}$ is far messier, swinging l
 
 ### Running the logic backwards
 
-The reasoning can be reversed, and that direction is closer to actual practice:
-
-1. Compute $\int_0^\infty \cos t\,e^{-st}dt=\dfrac{s}{s^2+1}$ directly by parts;
-2. Split it with **partial fractions**;
-3. The poles at $i$ and $-i$ appear immediately, together with the coefficients $\tfrac12$;
-4. Hence the original contains $e^{it}$ and $e^{-it}$.
+> **Derivation**: The reasoning can be reversed, and that direction is closer to actual practice:
+>
+> 1. Compute $\int_0^\infty \cos t\,e^{-st}dt=\dfrac{s}{s^2+1}$ directly by parts;
+> 2. Split it with **partial fractions**;
+> 3. The poles at $i$ and $-i$ appear immediately, together with the coefficients $\dfrac12$;
+> 4. Hence the original contains $e^{it}$ and $e^{-it}$.
 
 ## Relation to the Fourier transform
 
 On the imaginary axis the Laplace transform is essentially the Fourier transform. The differences are the lower limit at $0$ rather than $-\infty$ and the usual constant conventions in the exponent. In essence, the Laplace transform generalizes the Fourier transform: it probes alignment not only with purely imaginary exponentials but with any exponential.
+
+> **Pitfall**: The defining integral converges only for $\mathrm{Re}(s)$ sufficiently large; values on the left come from analytic continuation, not from evaluating a divergent integral—and the two poles $s=\pm i$ of $\cos t$ come from its two complex exponential pieces.
 
 ## Takeaways
 
@@ -208,23 +212,23 @@ On the imaginary axis the Laplace transform is essentially the Fourier transform
 
 **1. Why does $\int_0^\infty \cos t\,e^{-st}dt$ diverge at $s=i$?**
 
-Reference answer: writing $\cos t=\tfrac12e^{it}+\tfrac12e^{-it}$ puts a term $e^{(i-s)t}$ in the integrand. At $s=i$ its exponent is zero, so it becomes the constant $1$, whose integral over $0$ to infinity diverges. The other terms still oscillate or decay and cause no divergence. That divergence is exactly the pole: it marks the presence of an exponential component at frequency $i$.
+> **Reference answer**: writing $\cos t=\dfrac12e^{it}+\dfrac12e^{-it}$ puts a term $e^{(i-s)t}$ in the integrand. At $s=i$ its exponent is zero, so it becomes the constant $1$, whose integral over $0$ to infinity diverges. The other terms still oscillate or decay and cause no divergence. That divergence is exactly the pole: it marks the presence of an exponential component at frequency $i$.
 
 **2. Use the "average vectors stacked tip to tail" picture to explain why larger imaginary parts give smaller magnitudes.**
 
-Reference answer: the integral over a unit interval is the average (centre of mass) of the outputs there, drawn as an arrow; the total integral is the limit of those arrows stacked tip to tail. A larger imaginary part makes $e^{-st}$ rotate faster, so outputs within and across intervals point in more varied directions and cancel more. The resulting path curls closer to a closed loop and ends nearer the origin, giving a smaller magnitude.
+> **Reference answer**: the integral over a unit interval is the average (centre of mass) of the outputs there, drawn as an arrow; the total integral is the limit of those arrows stacked tip to tail. A larger imaginary part makes $e^{-st}$ rotate faster, so outputs within and across intervals point in more varied directions and cancel more. The resulting path curls closer to a closed loop and ends nearer the origin, giving a smaller magnitude.
 
 **3. Why is the left half-plane not plotted, and do those values mean anything?**
 
-Reference answer: for $\mathrm{Re}(s)<0$, the modulus of $e^{-st}$ is $e^{-\sigma t}$ with $\sigma<0$, which grows exponentially, so the defining integral diverges and has no value. The analytic expression $\dfrac{1}{s}$ (or $F(s)$ in general) is still defined there and gives the analytic continuation of the integral. The continuation is not equal to the original integral, but it preserves structural information about the function, especially the location of poles, which is exactly what is needed.
+> **Reference answer**: for $\mathrm{Re}(s)<0$, the modulus of $e^{-st}$ is $e^{-\sigma t}$ with $\sigma<0$, which grows exponentially, so the defining integral diverges and has no value. The analytic expression $\dfrac{1}{s}$ (or $F(s)$ in general) is still defined there and gives the analytic continuation of the integral. The continuation is not equal to the original integral, but it preserves structural information about the function, especially the location of poles, which is exactly what is needed.
 
 **4. Why do poles expose exponential pieces? Illustrate with $\cos t$.**
 
-Reference answer: since $\mathcal{L}\{e^{at}\}=\dfrac{1}{s-a}$ has a pole at $s=a$, each pole location corresponds to one exponential $e^{at}$ in the original. For $\cos t=\tfrac12e^{it}+\tfrac12e^{-it}$, the transform is $\dfrac{\tfrac12}{s-i}+\dfrac{\tfrac12}{s+i}$ with poles at $i$ and $-i$, matching the two exponentials; the coefficients $\tfrac12$ are read off the partial-fraction numerators. Pole positions give the frequencies, residues give the weights.
+> **Reference answer**: since $\mathcal{L}\{e^{at}\}=\dfrac{1}{s-a}$ has a pole at $s=a$, each pole location corresponds to one exponential $e^{at}$ in the original. For $\cos t=\dfrac12e^{it}+\dfrac12e^{-it}$, the transform is $\dfrac{\dfrac12}{s-i}+\dfrac{\dfrac12}{s+i}$ with poles at $i$ and $-i$, matching the two exponentials; the coefficients $\dfrac12$ are read off the partial-fraction numerators. Pole positions give the frequencies, residues give the weights.
 
 **5. How does the Laplace transform on the imaginary axis differ from the Fourier transform?**
 
-Reference answer: setting $s=i\omega$ makes $e^{-st}=e^{-i\omega t}$, the same kernel as the Fourier transform. Two differences remain: the lower limit is $0$ rather than $-\infty$, so only signals for $t\ge 0$ are handled, and conventions about constants such as $2\pi$ vary. More importantly, the Laplace transform lets $s$ have a real part, so it captures growth and decay as well as pure oscillation, whereas the Fourier transform corresponds only to the oscillatory case.
+> **Reference answer**: setting $s=i\omega$ makes $e^{-st}=e^{-i\omega t}$, the same kernel as the Fourier transform. Two differences remain: the lower limit is $0$ rather than $-\infty$, so only signals for $t\ge 0$ are handled, and conventions about constants such as $2\pi$ vary. More importantly, the Laplace transform lets $s$ have a real part, so it captures growth and decay as well as pure oscillation, whereas the Fourier transform corresponds only to the oscillatory case.
 
 ## How it connects
 

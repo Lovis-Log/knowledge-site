@@ -2,7 +2,7 @@
 slug: 03-inclusion-exclusion
 title: "Inclusion–Exclusion: From Derangements to 1/e"
 summary: "A random hand-back of graded problem sets motivates inclusion–exclusion. We correct over- and under-counting on the n=2 and n=3 Venn diagrams, state the general formula and prove it by induction, apply it to get the derangement probability tending to 1/e, then use linearity of expectation to show the expected number of correct returns is 1, solve the coupon collector problem, and introduce independence of random variables, variance and its additivity."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [probability, inclusion-exclusion, binomial-coefficient, expectation, variance]
@@ -29,17 +29,12 @@ The tool that produces the answer is **inclusion–exclusion**. Its idea is as p
 | Time | Topic |
 | --- | --- |
 | 0:00 | Motivation: random hand-back, probability that nobody is correct |
-| 1:41 | Splitting into events; the idea of inclusion–exclusion |
 | 3:40 | Venn diagram: the correction for $n=2$ |
 | 5:21 | $n=3$: why the triple intersection must be added back |
-| 8:20 | Concrete numbers in the small cases |
 | 12:34 | The general formula |
-| 15:49 | Back to the problem: $P(A_i)=\dfrac{1}{n}$, $P(A_i\cap A_j)=\dfrac{1}{n(n-1)}$ |
-| 18:27 | Binomial coefficients and the number of terms |
 | 22:57 | Summing to $1-\dfrac{1}{2!}+\dfrac{1}{3!}-\cdots$ and $\dfrac{1}{e}$ |
 | 26:26 | Inductive proof of the formula |
 | 38:31 | Linearity of expectation: expected number of correct returns is $1$ |
-| 41:28 | Turning to variance; the birthday problem |
 | 43:27 | The coupon collector and $nH_n$ |
 | 52:13 | Independence of random variables |
 | 1:08:20 | Variance: two formulas and additivity under independence |
@@ -98,7 +93,7 @@ P(A_1\cup A_2)=\frac12+\frac12-\frac12=\frac12,
 P(\text{nobody correct})=1-\frac12=\frac12 .
 $$
 
-Note that $P(A_1\cap A_2)=\dfrac{1}{2}\ne1/4$: the events are **not independent**. Once the first student receives their own set, the remaining set is forced, so the second student is automatically correct. This is exactly why the problem cannot be handled by naive multiplication.
+Note that $P(A_1\cap A_2)=\dfrac{1}{2}\ne\dfrac{1}{4}$: the events are **not independent**. Once the first student receives their own set, the remaining set is forced, so the second student is automatically correct. This is exactly why the problem cannot be handled by naive multiplication.
 
 ### The case $n=3$
 
@@ -244,41 +239,41 @@ gives the right answer. This is **not a proof** — independence fails — but i
 
 ## Inductive proof of inclusion–exclusion
 
-**Theorem.** The formula above holds for all events $A_1,\dots,A_n$.
+> **Theorem**: The formula above holds for all events $A_1,\dots,A_n$.
 
-**Proof.** Induct on $n$. The case $n=2$ is the Venn-diagram identity.
-
-Assume the formula holds for $n$, and set $C=A_1\cup\cdots\cup A_n$. Consider the formula for $n+1$ events and split its terms into those **not containing** $A_{n+1}$ and those **containing** $A_{n+1}$.
-
-The terms not containing $A_{n+1}$ are precisely the inclusion–exclusion formula for the first $n$ events, so by the induction hypothesis they sum to $P(C)$.
-
-The terms containing $A_{n+1}$ have the opposite sign to their counterparts in the $n$-event formula. Define helper events
-
-$$
-B_i=A_i\cap A_{n+1}\qquad(i=1,\dots,n).
-$$
-
-Then that group of terms is $-1$ times the inclusion–exclusion formula applied to $B_1,\dots,B_n$, because
-
-$$
-B_i\cap B_j=(A_i\cap A_{n+1})\cap(A_j\cap A_{n+1})=A_i\cap A_j\cap A_{n+1}
-$$
-
-(intersecting twice with $A_{n+1}$ is the same as once). By the induction hypothesis the group equals
-
-$$
--P(B_1\cup\cdots\cup B_n)
-=-P\bigl((A_1\cup\cdots\cup A_n)\cap A_{n+1}\bigr)
-=-P(C\cap A_{n+1}).
-$$
-
-Adding the two groups gives
-
-$$
-P(C)+P(A_{n+1})-P(C\cap A_{n+1}),
-$$
-
-which is the $n=2$ identity applied to $C$ and $A_{n+1}$, hence equals $P(C\cup A_{n+1})=P(A_1\cup\cdots\cup A_{n+1})$. This completes the induction. $\square$
+> **Proof**: Induct on $n$. The case $n=2$ is the Venn-diagram identity.
+>
+> Assume the formula holds for $n$, and set $C=A_1\cup\cdots\cup A_n$. Consider the formula for $n+1$ events and split its terms into those **not containing** $A_{n+1}$ and those **containing** $A_{n+1}$.
+>
+> The terms not containing $A_{n+1}$ are precisely the inclusion–exclusion formula for the first $n$ events, so by the induction hypothesis they sum to $P(C)$.
+>
+> The terms containing $A_{n+1}$ have the opposite sign to their counterparts in the $n$-event formula. Define helper events
+>
+> $$
+> B_i=A_i\cap A_{n+1}\qquad(i=1,\dots,n).
+> $$
+>
+> Then that group of terms is $-1$ times the inclusion–exclusion formula applied to $B_1,\dots,B_n$, because
+>
+> $$
+> B_i\cap B_j=(A_i\cap A_{n+1})\cap(A_j\cap A_{n+1})=A_i\cap A_j\cap A_{n+1}
+> $$
+>
+> (intersecting twice with $A_{n+1}$ is the same as once). By the induction hypothesis the group equals
+>
+> $$
+> -P(B_1\cup\cdots\cup B_n)
+> =-P\bigl((A_1\cup\cdots\cup A_n)\cap A_{n+1}\bigr)
+> =-P(C\cap A_{n+1}).
+> $$
+>
+> Adding the two groups gives
+>
+> $$
+> P(C)+P(A_{n+1})-P(C\cap A_{n+1}),
+> $$
+>
+> which is the $n=2$ identity applied to $C$ and $A_{n+1}$, hence equals $P(C\cup A_{n+1})=P(A_1\cup\cdots\cup A_{n+1})$. This completes the induction. $\square$
 
 What matters here is not the algebra but the **structure**: split the $n+1$ expression into "the old formula" and "minus the old formula", then reinterpret the latter in terms of new helper events. Designing the reader's path through a proof matters more than checking it line by line.
 
@@ -340,7 +335,7 @@ $$
 =nH_n,
 $$
 
-where $H_n=\sum_{k=1}^{n}1/k$ is the $n$-th harmonic number. For $n=365$,
+where $H_n=\sum_{k=1}^{n}\dfrac{1}{k}$ is the $n$-th harmonic number. For $n=365$,
 
 $$
 H_{365}\approx6.47,
@@ -358,7 +353,7 @@ $$
 \mathbb{E}[T]=nH_n\approx n\ln n .
 $$
 
-The rule of thumb "covering $n$ kinds takes $n\log n$ draws" follows. Intuition: with $k$ kinds still missing, each draw hits a new one with probability $k/n$, so waiting takes $n/k$ draws; summing $k=1,\dots,n$ gives $nH_n$.
+The rule of thumb "covering $n$ kinds takes $n\log n$ draws" follows. Intuition: with $k$ kinds still missing, each draw hits a new one with probability $\dfrac{k}{n}$, so waiting takes $\dfrac{n}{k}$ draws; summing $k=1,\dots,n$ gives $nH_n$.
 
 ## Independence of random variables
 
@@ -384,30 +379,30 @@ Consistency check: take $f=\mathbf{1}_A$ and $g=\mathbf{1}_B$; then $\alpha,\bet
 
 ### Lemma: the product rule for independent variables
 
-**Lemma.** If $f,g$ are independent, then
+> **Lemma**: If $f,g$ are independent, then
+>
+> $$
+> \mathbb{E}[fg]=\mathbb{E}[f]\,\mathbb{E}[g].
+> $$
 
-$$
-\mathbb{E}[fg]=\mathbb{E}[f]\,\mathbb{E}[g].
-$$
-
-**Proof.** Expand the definition and partition the sample space according to the values taken:
-
-$$
-\mathbb{E}[fg]=\sum_{x}p(x)f(x)g(x)
-=\sum_{\alpha,\beta}\alpha\beta\sum_{x:\,f(x)=\alpha,\,g(x)=\beta}p(x).
-$$
-
-The inner sum is $P(f=\alpha,\ g=\beta)$. By independence,
-
-$$
-\mathbb{E}[fg]
-=\sum_{\alpha,\beta}\alpha\beta\,P(f=\alpha)P(g=\beta)
-=\left(\sum_{\alpha}\alpha P(f=\alpha)\right)
- \left(\sum_{\beta}\beta P(g=\beta)\right)
-=\mathbb{E}[f]\,\mathbb{E}[g].
-$$
-
-The last step factors the double sum and recognises each factor as the expectation written by grouping equal values. $\square$
+> **Proof**: Expand the definition and partition the sample space according to the values taken:
+>
+> $$
+> \mathbb{E}[fg]=\sum_{x}p(x)f(x)g(x)
+> =\sum_{\alpha,\beta}\alpha\beta\sum_{x:\,f(x)=\alpha,\,g(x)=\beta}p(x).
+> $$
+>
+> The inner sum is $P(f=\alpha,\ g=\beta)$. By independence,
+>
+> $$
+> \mathbb{E}[fg]
+> =\sum_{\alpha,\beta}\alpha\beta\,P(f=\alpha)P(g=\beta)
+> =\left(\sum_{\alpha}\alpha P(f=\alpha)\right)
+>  \left(\sum_{\beta}\beta P(g=\beta)\right)
+> =\mathbb{E}[f]\,\mathbb{E}[g].
+> $$
+>
+> The last step factors the double sum and recognises each factor as the expectation written by grouping equal values. $\square$
 
 ### Independence cannot be dropped
 
@@ -461,34 +456,34 @@ The middle line uses one key fact: $\mathbb{E}[f]$ is a **constant**, not a rand
 
 ### Variances add for independent variables
 
-**Theorem.** If $f,g$ are independent, then
+> **Theorem**: If $f,g$ are independent, then
+>
+> $$
+> \operatorname{Var}(f+g)=\operatorname{Var}(f)+\operatorname{Var}(g).
+> $$
 
-$$
-\operatorname{Var}(f+g)=\operatorname{Var}(f)+\operatorname{Var}(g).
-$$
-
-**Proof.** Write $\mu_f=\mathbb{E}[f]$, $\mu_g=\mathbb{E}[g]$. By definition and linearity,
-
-$$
-\begin{aligned}
-\operatorname{Var}(f+g)
-&=\mathbb{E}\left[\bigl((f-\mu_f)+(g-\mu_g)\bigr)^2\right]\\
-&=\mathbb{E}\left[(f-\mu_f)^2\right]
-+2\,\mathbb{E}\left[(f-\mu_f)(g-\mu_g)\right]
-+\mathbb{E}\left[(g-\mu_g)^2\right]\\
-&=\operatorname{Var}(f)+\operatorname{Var}(g)
-+2\,\mathbb{E}\left[(f-\mu_f)(g-\mu_g)\right].
-\end{aligned}
-$$
-
-Only the cross term remains. By independence, $f-\mu_f$ and $g-\mu_g$ are independent, so the expectation of the product is the product of expectations:
-
-$$
-\mathbb{E}\left[(f-\mu_f)(g-\mu_g)\right]
-=\mathbb{E}[f-\mu_f]\,\mathbb{E}[g-\mu_g]=0\cdot0=0 .
-$$
-
-The cross term vanishes, proving the claim. $\square$
+> **Proof**: Write $\mu_f=\mathbb{E}[f]$, $\mu_g=\mathbb{E}[g]$. By definition and linearity,
+>
+> $$
+> \begin{aligned}
+> \operatorname{Var}(f+g)
+> &=\mathbb{E}\left[\bigl((f-\mu_f)+(g-\mu_g)\bigr)^2\right]\\
+> &=\mathbb{E}\left[(f-\mu_f)^2\right]
+> +2\,\mathbb{E}\left[(f-\mu_f)(g-\mu_g)\right]
+> +\mathbb{E}\left[(g-\mu_g)^2\right]\\
+> &=\operatorname{Var}(f)+\operatorname{Var}(g)
+> +2\,\mathbb{E}\left[(f-\mu_f)(g-\mu_g)\right].
+> \end{aligned}
+> $$
+>
+> Only the cross term remains. By independence, $f-\mu_f$ and $g-\mu_g$ are independent, so the expectation of the product is the product of expectations:
+>
+> $$
+> \mathbb{E}\left[(f-\mu_f)(g-\mu_g)\right]
+> =\mathbb{E}[f-\mu_f]\,\mathbb{E}[g-\mu_g]=0\cdot0=0 .
+> $$
+>
+> The cross term vanishes, proving the claim. $\square$
 
 Linearity alone is not enough here: without independence the cross term is generally nonzero and variances do not add. This is the contrast the lecture keeps emphasising — **linearity of expectation is unconditional; additivity of variance requires independence**.
 
@@ -506,79 +501,83 @@ $$
 \operatorname{Var}(\hat p)=\frac{1}{n^2}\cdot n\,p(1-p)=\frac{p(1-p)}{n}.
 $$
 
-The variance decays like $\dfrac{1}{n}$, so the standard deviation decays like $1/\sqrt n$ — the origin of "quadruple the sample, halve the error". Later lectures turn this into rigorous confidence intervals via tail bounds.
+The variance decays like $\dfrac{1}{n}$, so the standard deviation decays like $\dfrac{1}{\sqrt n}$ — the origin of "quadruple the sample, halve the error". Later lectures turn this into rigorous confidence intervals via tail bounds.
+
+> **Key takeaway**: Inclusion–exclusion corrects overcounting by alternating signs: an outcome in exactly $r$ events is counted $\sum_{k=1}^r(-1)^{k+1}\binom rk=1$ times; linearity of expectation often settles indicator problems in one line.
+
+> **Pitfall**: Inclusion–exclusion needs every intersection probability or count, including higher-order intersections; additivity of variance and factorisation of expectations rely on independence and do not follow from linearity alone.
 
 ## What this lecture establishes
 
 - Inclusion–exclusion: the probability of a union equals "singles − pairs + triples − …", with alternating signs.
 - Why signs alternate: an outcome in exactly $r$ events is counted $\sum_{k=1}^r(-1)^{k+1}\binom rk=1$ time.
-- Derangements: $P(\text{nobody correct})=\sum_{r=0}^{n}(-1)^r/r!\dfrac{\to1}{e}$.
-- Binomial coefficients $\binom nr=\frac{n(n-1)\cdots(n-r+1)}{r!}$ count the terms at level $r$.
+- Derangements: $P(\text{nobody correct})=\sum_{r=0}^{n}\dfrac{(-1)^r}{r!}\dfrac{\to1}{e}$.
+- Binomial coefficients $\binom nr=\dfrac{n(n-1)\cdots(n-r+1)}{r!}$ count the terms at level $r$.
 - Linearity of expectation needs no independence: the expected number of correct returns is always $1$.
 - Coupon collector: split into stages to get $\mathbb{E}[T]=nH_n\approx n\ln n$; about $2361$ for $n=365$.
 - Independent random variables satisfy $\mathbb{E}[fg]=\mathbb{E}[f]\mathbb{E}[g]$; without independence it can fail ($\mathbf{1}_A$ and $\mathbf{1}_{A^c}$).
 - Variance $\operatorname{Var}(f)=\mathbb{E}[(f-\mathbb{E}f)^2]=\mathbb{E}[f^2]-(\mathbb{E}f)^2\ge0$, zero exactly for constants.
 - Variances of independent random variables add; without independence the cross term is generally nonzero.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. For $n=2$, why is $P(A_1\cap A_2)=\dfrac{1}{2}$ rather than $\dfrac{1}{4}$?**
 
-Reference answer: The sample space is the set of all permutations of two students, of which there are only two: both correct, or they swap. The event $A_1\cap A_2$ contains only the first, so its probability is $\dfrac{1}{2}$. Using independence to write $P(A_1)P(A_2)=\dfrac{1}{2}\cdot1/2=\dfrac{1}{4}$ is wrong: once the first student receives their own set, only one set remains, so the second must also be correct. In general $P(A_i\cap A_j)=\dfrac{1}{n(n-1)}$, not $\dfrac{1}{n^2}$.
+> **Reference answer**: The sample space is the set of all permutations of two students, of which there are only two: both correct, or they swap. The event $A_1\cap A_2$ contains only the first, so its probability is $\dfrac{1}{2}$. Using independence to write $P(A_1)P(A_2)=\dfrac{1}{2}\cdot\dfrac{1}{2}=\dfrac{1}{4}$ is wrong: once the first student receives their own set, only one set remains, so the second must also be correct. In general $P(A_i\cap A_j)=\dfrac{1}{n(n-1)}$, not $\dfrac{1}{n^2}$.
 
 **2. State inclusion–exclusion and explain why the signs must alternate.**
 
-Reference answer:
-$$
-P\!\left(\bigcup_{i=1}^n A_i\right)=\sum_i P(A_i)-\sum_{i<j}P(A_i\cap A_j)+\sum_{i<j<k}P(A_i\cap A_j\cap A_k)-\cdots+(-1)^{n+1}P(A_1\cap\cdots\cap A_n).
-$$
-An outcome lying in exactly $r$ events is counted
-$$
-\binom r1-\binom r2+\binom r3-\cdots+(-1)^{r-1}\binom rr=1-(1-1)^r=1
-$$
-times, so every outcome is counted once. Without alternating signs this total would depend on $r$ and could not equal $1$ uniformly.
+> **Reference answer**: 
+> $$
+> P\!\left(\bigcup_{i=1}^n A_i\right)=\sum_i P(A_i)-\sum_{i<j}P(A_i\cap A_j)+\sum_{i<j<k}P(A_i\cap A_j\cap A_k)-\cdots+(-1)^{n+1}P(A_1\cap\cdots\cap A_n).
+> $$
+> An outcome lying in exactly $r$ events is counted
+> $$
+> \binom r1-\binom r2+\binom r3-\cdots+(-1)^{r-1}\binom rr=1-(1-1)^r=1
+> $$
+> times, so every outcome is counted once. Without alternating signs this total would depend on $r$ and could not equal $1$ uniformly.
 
 **3. Use inclusion–exclusion to compute the probability that nobody is correct for $n=4$.**
 
-Reference answer:
-$$
-P(\text{at least one correct})=\binom41\frac14-\binom42\frac{1}{4\cdot3}+\binom43\frac{1}{4\cdot3\cdot2}-\frac{1}{4!}
-=1-\frac{6}{12}+\frac{4}{24}-\frac{1}{24}
-=1-\frac12+\frac16-\frac1{24}.
-$$
-Hence
-$$
-P(\text{nobody correct})=\frac12-\frac16+\frac1{24}=\frac{12-4+1}{24}=\frac{9}{24}=\frac38=0.375,
-$$
-consistent with $D_4=9$ derangements out of $4!=24$.
+> **Reference answer**: 
+> $$
+> P(\text{at least one correct})=\binom41\frac14-\binom42\frac{1}{4\cdot3}+\binom43\frac{1}{4\cdot3\cdot2}-\frac{1}{4!}
+> =1-\frac{6}{12}+\frac{4}{24}-\frac{1}{24}
+> =1-\frac12+\frac16-\frac1{24}.
+> $$
+> Hence
+> $$
+> P(\text{nobody correct})=\frac12-\frac16+\frac1{24}=\frac{12-4+1}{24}=\frac{9}{24}=\frac38=0.375,
+> $$
+> consistent with $D_4=9$ derangements out of $4!=24$.
 
 **4. Why does "the expected number of correct returns is $1$" need no independence? Where does the coupon collector use the same trick?**
 
-Reference answer: Linearity of expectation holds for arbitrary random variables:
-$$
-\mathbb{E}\Bigl[\sum_i \mathbf{1}_{A_i}\Bigr]=\sum_i \mathbb{E}[\mathbf{1}_{A_i}]=\sum_i P(A_i),
-$$
-using only "expectation of a sum is the sum of expectations", with no independence. Since $P(A_i)=\dfrac{1}{n}$ for every $i$, the sum is $n\cdot(\dfrac{1}{n})=1$. The coupon collector splits $T=\sum_{i=0}^{n-1}T_i$ into stages; each $T_i$ is geometric with success probability $\dfrac{n-i}{n}$ and expectation $\dfrac{n}{n-i}$; summing gives $nH_n$. The splitting is justified by linearity alone, regardless of dependence between stages.
+> **Reference answer**: Linearity of expectation holds for arbitrary random variables:
+> $$
+> \mathbb{E}\Bigl[\sum_i \mathbf{1}_{A_i}\Bigr]=\sum_i \mathbb{E}[\mathbf{1}_{A_i}]=\sum_i P(A_i),
+> $$
+> using only "expectation of a sum is the sum of expectations", with no independence. Since $P(A_i)=\dfrac{1}{n}$ for every $i$, the sum is $n\cdot(\dfrac{1}{n})=1$. The coupon collector splits $T=\sum_{i=0}^{n-1}T_i$ into stages; each $T_i$ is geometric with success probability $\dfrac{n-i}{n}$ and expectation $\dfrac{n}{n-i}$; summing gives $nH_n$. The splitting is justified by linearity alone, regardless of dependence between stages.
 
 **5. Give a counterexample showing $\mathbb{E}[fg]=\mathbb{E}[f]\mathbb{E}[g]$ fails without independence.**
 
-Reference answer: Take $f=\mathbf{1}_A$, $g=\mathbf{1}_{A^{c}}$ with $0<P(A)<1$. No outcome lies in both $A$ and $A^c$, so $fg\equiv0$ and $\mathbb{E}[fg]=0$. But
-$$
-\mathbb{E}[f]\mathbb{E}[g]=P(A)(1-P(A))>0 .
-$$
-They differ. These variables are clearly dependent — knowing $f$ determines $g$ — showing that the independence hypothesis is essential.
+> **Reference answer**: Take $f=\mathbf{1}_A$, $g=\mathbf{1}_{A^{c}}$ with $0<P(A)<1$. No outcome lies in both $A$ and $A^c$, so $fg\equiv0$ and $\mathbb{E}[fg]=0$. But
+> $$
+> \mathbb{E}[f]\mathbb{E}[g]=P(A)(1-P(A))>0 .
+> $$
+> They differ. These variables are clearly dependent — knowing $f$ determines $g$ — showing that the independence hypothesis is essential.
 
 **6. Why does additivity of variance require independence? Which step fails otherwise?**
 
-Reference answer: Expanding gives
-$$
-\operatorname{Var}(f+g)=\operatorname{Var}(f)+\operatorname{Var}(g)+2\,\mathbb{E}[(f-\mu_f)(g-\mu_g)].
-$$
-Under independence the cross term is zero because the product rule applies:
-$$
-\mathbb{E}[(f-\mu_f)(g-\mu_g)]=\mathbb{E}[f-\mu_f]\,\mathbb{E}[g-\mu_g]=0.
-$$
-Without independence that step is invalid and the cross term is generally nonzero, so variances do not add. Counterexample: $g=f$ gives $\operatorname{Var}(f+g)=\operatorname{Var}(2f)=4\operatorname{Var}(f)$, while $\operatorname{Var}(f)+\operatorname{Var}(g)=2\operatorname{Var}(f)$; the cross term contributes the missing $2\operatorname{Var}(f)$.
+> **Reference answer**: Expanding gives
+> $$
+> \operatorname{Var}(f+g)=\operatorname{Var}(f)+\operatorname{Var}(g)+2\,\mathbb{E}[(f-\mu_f)(g-\mu_g)].
+> $$
+> Under independence the cross term is zero because the product rule applies:
+> $$
+> \mathbb{E}[(f-\mu_f)(g-\mu_g)]=\mathbb{E}[f-\mu_f]\,\mathbb{E}[g-\mu_g]=0.
+> $$
+> Without independence that step is invalid and the cross term is generally nonzero, so variances do not add. Counterexample: $g=f$ gives $\operatorname{Var}(f+g)=\operatorname{Var}(2f)=4\operatorname{Var}(f)$, while $\operatorname{Var}(f)+\operatorname{Var}(g)=2\operatorname{Var}(f)$; the cross term contributes the missing $2\operatorname{Var}(f)$.
 
 ## Relation to neighbouring lectures
 

@@ -2,7 +2,7 @@
 slug: "10-subgame-perfect-equilibrium"
 title: "Subgame Perfection: Driving Out Threats Nobody Would Carry Out"
 summary: "Backward induction only works on trees with perfect information; the moment one stage is simultaneous, it stalls. Subgames cut the tree into pieces that can be solved on their own, and requiring Nash equilibrium on every piece screens out non-credible threats even with imperfect information or an infinite horizon."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -34,12 +34,7 @@ The lecture closes by applying the idea where the numbers are real: Cournot comp
 | --- | --- |
 | 0:41 | The entry tree: player 1 picks N or X, player 2 picks A or F |
 | 2:40 | Two pure-strategy Nash equilibria: NA and XF |
-| 3:47 | XF rests on a non-credible threat: if entry happens, player 2 picks A |
-| 4:34 | Backward induction from the end selects NA |
 | 5:23 | The example is modified: after entry, moves become simultaneous |
-| 6:31 | Drawing simultaneous moves: pick an order, put the late mover's nodes in one information set |
-| 10:42 | Three Nash equilibria: NT·A, XT·F, XB·F |
-| 12:43 | Backward induction fails because the game is not perfect information |
 | 14:21 | What SPNE is meant to cover: imperfect information and infinite horizons |
 | 22:26 | Definition of a subgame: a node plus all of its successors |
 | 23:34 | Two conditions: singleton information set, no information set cut |
@@ -47,9 +42,6 @@ The lecture closes by applying the idea where the numbers are real: Cournot comp
 | 34:30 | The Boston example: CC and RR each yield an SPNE |
 | 48:25 | The key point: a profitable deviation may exist only in a subgame never reached |
 | 51:00 | Cournot with entry costs: two stages, entry observed |
-| 1:02:52 | The subgame solution: $q^\ast=\dfrac{1-c}{k+1}$ |
-| 1:15:12 | The entry condition $\pi_{k+1}\le F\le \pi_k$ |
-| 1:18:50 | Higher fixed costs leave fewer firms in the industry |
 
 ## An entry game and a threat nobody would carry out
 
@@ -116,6 +108,8 @@ Conversely, $NT\cdot A$ passes both tests: it is a Nash equilibrium of the whole
 
 ## Defining subgames
 
+> **Key takeaway**: A subgame consists of a non-terminal node and all its successors, starts at a singleton information set, and cuts through no information set.
+
 **Definition.** Given an extensive-form game $G$, take a non-terminal node $n$ and collect $n$ together with all of its successor nodes. If
 
 1. $n$ is the only node in its information set (a singleton information set);
@@ -140,11 +134,11 @@ Ball also gives a search procedure: since a subgame must start at a non-terminal
 
 ## SPNE, and how it relates to Nash equilibrium
 
-**Definition.** Let $G$ be an extensive-form game and $s^\ast$ a strategy profile. Then $s^\ast$ is a **subgame perfect Nash equilibrium** if, for every subgame $G'$ of $G$, the restriction $s^\ast|_{G'}$ is a Nash equilibrium of $G'$.
+> **Theorem (Definition of subgame-perfect Nash equilibrium)** Let $G$ be an extensive-form game and $s^\ast$ a strategy profile. Then $s^\ast$ is a **subgame perfect Nash equilibrium** if, for every subgame $G'$ of $G$, the restriction $s^\ast|_{G'}$ is a Nash equilibrium of $G'$.
 
 Why "restriction"? Because $s^\ast$ is a complete plan defined on the whole game and it also prescribes actions at nodes outside the subgame, while "is a Nash equilibrium of $G'$" only makes sense for a profile inside $G'$. So keep only the part that lives on the information sets contained in $G'$. Ball concedes the notation could be made more formal, but does not want the symbols to hide the idea.
 
-**SPNE implies Nash equilibrium.** Since $G$ is itself a subgame, substitute $G'=G$: the restriction $s^\ast|_G$ is just $s^\ast$, so $s^\ast$ is a Nash equilibrium of $G$. The argument is one line, but it fixes where the concept sits: SPNE is a subset of the Nash set, a refinement rather than a replacement.
+> **Key takeaway**: SPNE is always a Nash equilibrium. Since $G$ is itself a subgame, substitute $G'=G$: the restriction $s^\ast|_G$ is just $s^\ast$, so $s^\ast$ is a Nash equilibrium of $G$. The argument is one line, but it fixes where the concept sits: SPNE is a subset of the Nash set, a refinement rather than a replacement.
 
 **Relation to backward induction**, in Ball's three layers:
 
@@ -171,7 +165,7 @@ The post-entry block is the standard coordination game with two pure Nash equili
 
 **Assume the subgame plays $RR$.** Payoffs are $(1,2)$. Player 1 gets 1 from entering against 1.5 from exiting, and exits. That gives a second SPNE: player 1 is $XR$, player 2 picks $R$.
 
-Note that the strategy must be written out in full. "Player 1 exits" is not a strategy, because a strategy also says what would happen after entry. The $R$ inside $XR$ is never executed, yet it is what makes the profile an SPNE or not.
+> **Pitfall**: Note that the strategy must be written out in full. "Player 1 exits" is not a strategy, because a strategy also says what would happen after entry. The $R$ inside $XR$ is never executed, yet it is what makes the profile an SPNE or not.
 
 **Now consider $(XC,R)$.** Player 1 exits but "would play C after entry"; player 2 plays R. Is it a Nash equilibrium?
 
@@ -194,39 +188,39 @@ The information assumption has to be stated. Ball deliberately pauses to ask "wh
 
 **The subgames.** The whole game, plus the stage-two subgames parametrised by the set of entrants. Write $I\subseteq\{1,\dots,n\}$ for that set; $I$ must be non-empty, since with no entrants the game has already ended at a terminal node and no subgame starts there. Inside the subgame for $I$, only the firms in $I$ are players; the others have no decision to make. Ball notes that a subgame may involve only a subset of the players.
 
-**Stage two.** Given $k=|I|$, this is ordinary Cournot with $k$ firms. Firm $i$ solves
-
-$$
-\max_{q_i\ge 0}\;\Big(1-q_i-Q_{-i}-c\Big)\,q_i ,
-$$
-
-with first-order condition $1-c-Q_{-i}-2q_i=0$. The symmetric solution is
-
-$$
-q^\ast=\frac{1-c}{k+1}.
-$$
-
-Worth memorising: a monopolist ($k=1$) produces $\dfrac{1-c}{2}$; a duopoly $\dfrac{1-c}{3}$; three firms $\dfrac{1-c}{4}$, and so on. Higher cost means less output; more firms means less output each.
-
-**Price and profit.** Total output
-
-$$
-Q=k\cdot\frac{1-c}{k+1}=\frac{k}{k+1}(1-c),
-$$
-
-hence
-
-$$
-P-c=\Big(1-\frac{k}{k+1}(1-c)\Big)-c=(1-c)-\frac{k}{k+1}(1-c)=\frac{1-c}{k+1}.
-$$
-
-The margin per unit and each firm's quantity come out equal, both $\dfrac{1-c}{k+1}$. So each firm earns
-
-$$
-\pi_k=\frac{1-c}{k+1}\cdot\frac{1-c}{k+1}=\frac{(1-c)^2}{(k+1)^2}.
-$$
-
-Ball says this is worth memorising for exams and can always be rederived; he also remarks in passing that "quantity equals margin" is the same fact as "a rectangle of given perimeter has maximal area when it is a square", without developing it.
+> **Derivation** **Stage two.** Given $k=|I|$, this is ordinary Cournot with $k$ firms. Firm $i$ solves
+>
+> $$
+> \max_{q_i\ge 0}\;\Big(1-q_i-Q_{-i}-c\Big)\,q_i ,
+> $$
+>
+> with first-order condition $1-c-Q_{-i}-2q_i=0$. The symmetric solution is
+>
+> $$
+> q^\ast=\frac{1-c}{k+1}.
+> $$
+>
+> Worth memorising: a monopolist ($k=1$) produces $\dfrac{1-c}{2}$; a duopoly $\dfrac{1-c}{3}$; three firms $\dfrac{1-c}{4}$, and so on. Higher cost means less output; more firms means less output each.
+>
+> **Price and profit.** Total output
+>
+> $$
+> Q=k\cdot\frac{1-c}{k+1}=\frac{k}{k+1}(1-c),
+> $$
+>
+> hence
+>
+> $$
+> P-c=\Big(1-\frac{k}{k+1}(1-c)\Big)-c=(1-c)-\frac{k}{k+1}(1-c)=\frac{1-c}{k+1}.
+> $$
+>
+> The margin per unit and each firm's quantity come out equal, both $\dfrac{1-c}{k+1}$. So each firm earns
+>
+> $$
+> \pi_k=\frac{1-c}{k+1}\cdot\frac{1-c}{k+1}=\frac{(1-c)^2}{(k+1)^2}.
+> $$
+>
+> Ball says this is worth memorising for exams and can always be rederived; he also remarks in passing that "quantity equals margin" is the same fact as "a rectangle of given perimeter has maximal area when it is a square", without developing it.
 
 **Back to stage one.** Suppose the equilibrium has $k$ entrants. Two deviations to check:
 
@@ -264,24 +258,24 @@ Since $\pi_k$ is strictly decreasing in $k$ (the denominator is squared), the in
 
 **1. Why is $(X,F)$ a Nash equilibrium yet a poor prediction?**
 
-Because under $(X,F)$, player 2's F is only tested on the path where player 1 stays out. If entry happened, player 2 would be choosing between 1 and $-1$ and would switch to A. In other words the profile is not a Nash equilibrium of the post-entry subgame. Nash equilibrium only rules out profitable deviations along the path actually played, and that path never enters the subgame, so the test never fires. SPNE adds exactly that test.
+> **Reference answer**: Because under $(X,F)$, player 2's F is only tested on the path where player 1 stays out. If entry happened, player 2 would be choosing between 1 and $-1$ and would switch to A. In other words the profile is not a Nash equilibrium of the post-entry subgame. Nash equilibrium only rules out profitable deviations along the path actually played, and that path never enters the subgame, so the test never fires. SPNE adds exactly that test.
 
 **2. What does each of the two subgame conditions rule out? Illustrate with this lecture's example.**
 
-The singleton condition rules out a starting node inside a multi-node information set, guaranteeing that everyone knows we are at this history. The no-cutting condition rules out a subgame whose players share an information set with players outside it, guaranteeing the block is closed. In the example, the two nodes inside player 1's information set violate both at once: neither is singleton, and collecting successors from either one slices player 1's two-node information set.
+> **Reference answer**: The singleton condition rules out a starting node inside a multi-node information set, guaranteeing that everyone knows we are at this history. The no-cutting condition rules out a subgame whose players share an information set with players outside it, guaranteeing the block is closed. In the example, the two nodes inside player 1's information set violate both at once: neither is singleton, and collecting successors from either one slices player 1's two-node information set.
 
 **3. Why is the whole game always a subgame, and what is that good for?**
 
-Take the initial node: by the definition of an extensive-form game it sits in a singleton information set, and collecting all successors collects every node, so no information set can be cut. Both conditions hold. The use is proving that SPNE implies Nash equilibrium: the definition quantifies over every subgame, so substitute the whole game and you get "the whole game is a Nash equilibrium".
+> **Reference answer**: Take the initial node: by the definition of an extensive-form game it sits in a singleton information set, and collecting all successors collects every node, so no information set can be cut. Both conditions hold. The use is proving that SPNE implies Nash equilibrium: the definition quantifies over every subgame, so substitute the whole game and you get "the whole game is a Nash equilibrium".
 
 **4. In the Boston example, $(XC,R)$ is a Nash equilibrium but not an SPNE. Where exactly does it fail?**
 
-It fails in the post-entry subgame. There the profile is player 1 plays C, player 2 plays R, with payoffs $(0,0)$; player 1 switching to R gets 1 and player 2 switching to C gets 1, so both have profitable deviations and $(C,R)$ is not a Nash equilibrium of the subgame. The whole-game test misses it because player 1 picks $X$, so the path never arrives — whatever they would do down there cannot affect the payoff.
+> **Reference answer**: It fails in the post-entry subgame. There the profile is player 1 plays C, player 2 plays R, with payoffs $(0,0)$; player 1 switching to R gets 1 and player 2 switching to C gets 1, so both have profitable deviations and $(C,R)$ is not a Nash equilibrium of the subgame. The whole-game test misses it because player 1 picks $X$, so the path never arrives — whatever they would do down there cannot affect the payoff.
 
 **5. In the Cournot example, if $F=0.07(1-c)^2$, how many firms enter? What happens as $c$ rises?**
 
-Since $\pi_3=\dfrac{1}{16}=0.0625$ and $\pi_2=\dfrac{1}{9}\approx0.111$, we have $\pi_3\le F\le\pi_2$, so 2 firms enter. If $c$ rises, $(1-c)^2$ shrinks, every $\pi_k$ falls proportionally, the same $F$ becomes relatively more expensive, and the threshold moves to a smaller $k$: fewer entrants. In the limit as $c$ approaches 1, nobody enters.
+> **Reference answer**: Since $\pi_3=\dfrac{1}{16}=0.0625$ and $\pi_2=\dfrac{1}{9}\approx0.111$, we have $\pi_3\le F\le\pi_2$, so 2 firms enter. If $c$ rises, $(1-c)^2$ shrinks, every $\pi_k$ falls proportionally, the same $F$ becomes relatively more expensive, and the threshold moves to a smaller $k$: fewer entrants. In the limit as $c$ approaches 1, nobody enters.
 
 **6. Why does each firm's stage-two quantity depend only on the number $k$ of entrants, not on who they are? What if costs differed?**
 
-Because the model assumes symmetry: same marginal cost, same demand, same fixed cost, so the first-order conditions at a symmetric solution involve only $k$. With a lower marginal cost for one firm, the condition becomes $1-c_i-Q_{-i}-2q_i=0$ and the solution depends on $c_i$; you would then have to track identities, and the subgame could no longer be parametrised by $k$ alone. Ball says this explicitly: it is precisely because firms are identical ex ante that we do not care who entered.
+> **Reference answer**: Because the model assumes symmetry: same marginal cost, same demand, same fixed cost, so the first-order conditions at a symmetric solution involve only $k$. With a lower marginal cost for one firm, the condition becomes $1-c_i-Q_{-i}-2q_i=0$ and the solution depends on $c_i$; you would then have to track identities, and the subgame could no longer be parametrised by $k$ alone. Ball says this explicitly: it is precisely because firms are identical ex ante that we do not care who entered.

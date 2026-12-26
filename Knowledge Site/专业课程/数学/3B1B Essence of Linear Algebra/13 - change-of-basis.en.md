@@ -2,7 +2,7 @@
 slug: "13-change-of-basis"
 title: "Change of Basis: The Same Thing Said Differently"
 summary: "Coordinates depend on the basis, so translation is a move linear algebra makes constantly. Stack another person's basis vectors as columns and you get a translator from their language into ours; its inverse goes the other way. A transformation expressed in their basis is A⁻¹MA."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [change-of-basis, coordinate-systems, similarity, matrices]
@@ -26,6 +26,8 @@ Two translation questions follow:
 
 1. How do you convert a vector between the two coordinate systems?
 2. What does a **transformation** look like in each, and how are those two matrices related?
+
+> **Key takeaway**: A change-of-basis matrix has the other person's basis vectors as columns and translates their coordinates into ours; the reverse translation uses its inverse, and the same transformation in their language is $A^{-1}MA$.
 
 ## Timeline
 
@@ -107,16 +109,16 @@ The reverse direction needs the **inverse**.
 $$
 A = \begin{bmatrix} 2 & -1 \\ 1 & 1 \end{bmatrix},
 \qquad
-A^{-1} = \begin{bmatrix} 1/3 & \frac{1}{3} \\ -\frac{1}{3} & \frac{2}{3} \end{bmatrix}.
+A^{-1} = \begin{bmatrix} \frac{1}{3} & \frac{1}{3} \\ -\frac{1}{3} & \frac{2}{3} \end{bmatrix}.
 $$
 
 Check: what is our $(3,2)$ in her language?
 
 $$
-\begin{bmatrix} 1/3 & \frac{1}{3} \\ -\frac{1}{3} & \frac{2}{3} \end{bmatrix}
+\begin{bmatrix} \frac{1}{3} & \frac{1}{3} \\ -\frac{1}{3} & \frac{2}{3} \end{bmatrix}
 \begin{bmatrix} 3 \\ 2 \end{bmatrix}
 = \begin{bmatrix} 1 + \frac{2}{3} \\ -1 + \frac{4}{3} \end{bmatrix}
-= \begin{bmatrix} 5/3 \\ \frac{1}{3} \end{bmatrix}.
+= \begin{bmatrix} \frac{5}{3} \\ \frac{1}{3} \end{bmatrix}.
 $$
 
 Exactly the coordinates she gave.
@@ -139,20 +141,20 @@ A common mistake: translate the two columns of $M$ into her coordinates. **That 
 
 ### The correct three steps
 
-Break the whole thing into three moves:
-
-1. Take a vector written in her coordinates;
-2. Use the change-of-basis matrix to **translate it into our language**;
-3. Apply $M$ to rotate it (the result is still in our language);
-4. Use $A^{-1}$ to **translate the result back into her language**.
-
-Chained together:
-
-$$
-A^{-1} M A.
-$$
-
-It takes a vector in her language and returns the rotated vector, still in her language.
+> **Derivation**: Break the whole thing into three moves:
+>
+> 1. Take a vector written in her coordinates;
+> 2. Use the change-of-basis matrix to **translate it into our language**;
+> 3. Apply $M$ to rotate it (the result is still in our language);
+> 4. Use $A^{-1}$ to **translate the result back into her language**.
+>
+> Chained together:
+>
+> $$
+> A^{-1} M A.
+> $$
+>
+> It takes a vector in her language and returns the rotated vector, still in her language.
 
 ### The numbers
 
@@ -160,7 +162,7 @@ Substituting $A$, $A^{-1}$, and $M$:
 
 $$
 A^{-1}MA =
-\begin{bmatrix} 1/3 & -\frac{2}{3} \\ \frac{5}{3} & -\frac{1}{3} \end{bmatrix}.
+\begin{bmatrix} \frac{1}{3} & -\frac{2}{3} \\ \frac{5}{3} & -\frac{1}{3} \end{bmatrix}.
 $$
 
 Its columns are $(\dfrac{1}{3}, \dfrac{5}{3})$ and $(-\dfrac{2}{3}, -\dfrac{1}{3})$.
@@ -187,6 +189,8 @@ This is not merely a metaphor. It states precisely what similar matrices mean: t
 
 The next chapter's eigenvectors put this idea to work: **find a special basis in which the same transformation becomes extremely simple** — a diagonal matrix.
 
+> **Pitfall**: The trap: geometrically the matrix turns our grid into their grid, but numerically it translates their coordinates into ours—the directions are reversed, so keep straight which side is input and which is output.
+
 ## What this chapter establishes
 
 - Coordinates depend on the basis; different people with different bases are speaking different languages about the same vectors.
@@ -201,20 +205,20 @@ The next chapter's eigenvectors put this idea to work: **find a special basis in
 
 **1. Why must the change-of-basis matrix have the other person's basis vectors as its columns?**
 
-Answer: because "describe a vector using their coordinates" means "scale each of their basis vectors by the matching coordinate and add." To write the result in our coordinates, we must know what each of their basis vectors is in our coordinates. Matrix-vector multiplication is precisely "weight the columns by the coordinates," so the columns must be their basis vectors expressed in our language.
+> **Reference answer**: because "describe a vector using their coordinates" means "scale each of their basis vectors by the matching coordinate and add." To write the result in our coordinates, we must know what each of their basis vectors is in our coordinates. Matrix-vector multiplication is precisely "weight the columns by the coordinates," so the columns must be their basis vectors expressed in our language.
 
 **2. Why is the same matrix "our grid becomes their grid" geometrically but "their language becomes ours" numerically?**
 
-Answer: because those are two faces of one linear map. Geometrically, the matrix sends our basis vectors ($\hat{\imath}$, $\hat{\jmath}$) to their basis vectors, so our grid is stretched into theirs. Numerically, the input is interpreted as "their coordinates" — weights on their basis vectors — and the output coordinates give the position in our language. The first describes where basis vectors go; the second describes what the numbers mean going in and coming out.
+> **Reference answer**: because those are two faces of one linear map. Geometrically, the matrix sends our basis vectors ($\hat{\imath}$, $\hat{\jmath}$) to their basis vectors, so our grid is stretched into theirs. Numerically, the input is interpreted as "their coordinates" — weights on their basis vectors — and the output coordinates give the position in our language. The first describes where basis vectors go; the second describes what the numbers mean going in and coming out.
 
 **3. Why can't you get Jennifer's rotation matrix by simply translating the two columns of the rotation matrix into her coordinates?**
 
-Answer: because those columns record where **our** basis vectors land, whereas Jennifer needs where **her** basis vectors land, recorded in her coordinates. Translating the columns gives "the landing spots of our basis vectors expressed in her language," not "the landing spots of her basis vectors." The correct move is $A^{-1}MA$: translate her vector in, rotate, translate back out.
+> **Reference answer**: because those columns record where **our** basis vectors land, whereas Jennifer needs where **her** basis vectors land, recorded in her coordinates. Translating the columns gives "the landing spots of our basis vectors expressed in her language," not "the landing spots of her basis vectors." The correct move is $A^{-1}MA$: translate her vector in, rotate, translate back out.
 
 **4. Why is $A^{-1}MA$ called mathematical empathy?**
 
-Answer: because its structure mirrors putting yourself in someone else's shoes: the middle $M$ is the transformation as you see it, and the outer $A$ and $A^{-1}$ translate inputs and outputs between the two languages. The product describes the same transformation as another person sees it. This is not a loose analogy; it is the precise meaning of similar matrices — two matrices representing one linear map under different bases.
+> **Reference answer**: because its structure mirrors putting yourself in someone else's shoes: the middle $M$ is the transformation as you see it, and the outer $A$ and $A^{-1}$ translate inputs and outputs between the two languages. The product describes the same transformation as another person sees it. This is not a loose analogy; it is the precise meaning of similar matrices — two matrices representing one linear map under different bases.
 
 **5. Why does the next chapter look for a "special basis"?**
 
-Answer: because the same transformation has different matrices in different bases ($A^{-1}MA$), and some bases make the matrix extremely simple, such as a diagonal one. A diagonal matrix means each basis vector is merely scaled, never rotated — and such basis vectors are exactly the eigenvectors. Finding them reduces a complicated transformation to a list of independent scalings, simplifying both computation and understanding.
+> **Reference answer**: because the same transformation has different matrices in different bases ($A^{-1}MA$), and some bases make the matrix extremely simple, such as a diagonal one. A diagonal matrix means each basis vector is merely scaled, never rotated — and such basis vectors are exactly the eigenvectors. Finding them reduces a complicated transformation to a list of independent scalings, simplifying both computation and understanding.

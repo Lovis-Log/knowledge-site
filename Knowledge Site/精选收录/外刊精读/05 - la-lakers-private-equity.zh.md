@@ -74,7 +74,7 @@ sources:
 | 20% | 单一基金可持有一支球队的上限 | 监管上限，不是持股现状 | [5] |
 | 6.9 亿美元 | 伊格 2019 年净资产估值 | 个人财富，远低于球队估值 | [5] |
 
-阅读提醒：这是专栏而非新闻报道。估值、涨价、家族纠纷是事实，但「球队被像公寓一样翻卖」「鲨鱼进场」都是作者的判断，转述时要标明立场。
+> **阅读提醒**：这是专栏而非新闻报道。估值、涨价、家族纠纷是事实，但「球队被像公寓一样翻卖」「鲨鱼进场」都是作者的判断，转述时要标明立场。
 
 ## 地道表达
 
@@ -94,6 +94,8 @@ sources:
 | **go up in flames** | [8] "went up in flames" | （计划、希望）彻底失败；原指被烧毁 | 写作 | *The merger went up in flames within weeks.* 合并几周内就彻底告吹。 |
 | **hedge against** | [8] "an important hedge against the vagaries of the US tech sector" | 对冲、防范（风险）；金融常用 | 写作 | *Farmers store grain as a hedge against drought.* 农民储存粮食以防范旱情。 |
 | **be secondary to** | [9] "Everything else in sport now is secondary to the basic imperative" | 次要于；后接名词或动名词 | 写作 | *In this scheme, safety is secondary to speed.* 在这套方案里，安全让位于速度。 |
+
+> **核心表达**：**feel compelled to**（感到非做不可）；**bicker over**（为小事争吵）；**hold out against**（顶住、抵抗压力或潮流）；**be secondary to**（次要于）。
 
 ## 术语与黑话补充
 

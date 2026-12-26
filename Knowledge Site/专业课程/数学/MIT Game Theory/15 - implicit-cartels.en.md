@@ -2,7 +2,7 @@
 slug: "15-implicit-cartels"
 title: "Implicit Cartels: Making 'Produce Less' Self-Enforcing in a Repeated Game"
 summary: "A cartel wants to coordinate on lower output and higher prices, but every member wants to overproduce, and contracts are either illegal or unenforceable. Written as an infinitely repeated Cournot game, the model compares the different equilibrium conditions for permanent Nash reversion and finite punishment."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -37,19 +37,12 @@ Cournot is of course a crude picture of OPEC: real members have different costs,
 | Time | Topic |
 | --- | --- |
 | 0:00 | Back to applications: what a cartel has to solve |
-| 0:33 | OPEC: coordinating output to keep the oil price high |
-| 1:52 | Drug cartels: limiting competition by splitting territory; violence stays outside the model |
-| 3:17 | The vitamin cartel and medical school places: the same logic |
-| 5:02 | Quebec maple syrup: government-backed, also outside the model |
 | 6:28 | The core tension: every firm wants to overproduce |
-| 6:41 | The externality: my extra output lowers the price everyone faces |
-| 8:27 | Why not use contracts: illegal at home, unenforceable abroad |
 | 10:32 | Implicit cartels and self-enforcement |
 | 21:18 | The stage-game Nash output $\dfrac{1-c}{n+1}$ |
 | 25:44 | The monopoly quantity and an even split |
 | 30:31 | Why the cartel quantity is not a Nash equilibrium |
 | 39:17 | Punishment by reverting to $q^{NE}$ |
-| 43:07 | The automaton representation and value functions |
 | 54:51 | The equilibrium condition becomes a cutoff in $\delta$ |
 | 1:02:20 | The cutoff rises with the number of firms: small cartels are steadier |
 | 1:04:07 | Carrot and stick: punishment of limited duration |
@@ -118,7 +111,7 @@ Q^{NE}=\frac{n(1-c)}{n+1},
 p^{NE}=1-Q^{NE}=\frac{1+nc}{n+1}=c+\frac{1-c}{n+1}.
 $$
 
-The last equality uses the add-and-subtract-$c$ trick: $1-Q^{NE}=(1-c)+c-Q^{NE}=c+\big[(1-c)-n(1-c)/(n+1)\big]=c+\dfrac{1-c}{n+1}$. The reading is clean — price equals cost plus a markup that shrinks as $n$ grows. Each firm's equilibrium profit is output times markup:
+The last equality uses the add-and-subtract-$c$ trick: $1-Q^{NE}=(1-c)+c-Q^{NE}=c+\big[(1-c)-n\dfrac{1-c}{n+1}\big]=c+\dfrac{1-c}{n+1}$. The reading is clean — price equals cost plus a markup that shrinks as $n$ grows. Each firm's equilibrium profit is output times markup:
 
 $$
 \pi^{NE}=\left(\frac{1-c}{n+1}\right)^{2}.
@@ -128,25 +121,25 @@ $$
 
 Can the firms do better than the Nash equilibrium? Yes. If they cared only about **total** profit, they should behave like a monopolist and set total output equal to the monopoly quantity.
 
-The reason is immediate: if firm 1 produces $q_1$, firm 2 produces $q_2$, and so on, total profit equals exactly the profit a single firm would make producing $Q=q_1+\cdots+q_n$. So maximising total profit is maximising monopoly profit:
-
-$$
-\max_{Q}\ Q(1-Q-c)
-\;\Longrightarrow\;
-Q^{M}=\frac{1-c}{2},
-$$
-
-with price $\dfrac{1+c}{2}$ and total profit $\dfrac{(1-c)^{2}}{4}$. A natural split is even, each firm producing
-
-$$
-q^{M}=\frac{1-c}{2n},
-$$
+> **Derivation** The reason is immediate: if firm 1 produces $q_1$, firm 2 produces $q_2$, and so on, total profit equals exactly the profit a single firm would make producing $Q=q_1+\cdots+q_n$. So maximising total profit is maximising monopoly profit:
+>
+> $$
+> \max_{Q}\ Q(1-Q-c)
+> \;\Longrightarrow\;
+> Q^{M}=\frac{1-c}{2},
+> $$
+>
+> with price $\dfrac{1+c}{2}$ and total profit $\dfrac{(1-c)^{2}}{4}$. A natural split is even, each firm producing
+>
+> $$
+> q^{M}=\frac{1-c}{2n},
+> $$
 
 so that total output is exactly $Q^{M}$. Ball notes that an even split is natural but not the only option: any shares summing to $Q^{M}$ will do. In the extreme, one firm could produce all of $Q^{M}$ and the rest nothing, but that hardly looks like a functioning cartel — "you all produce zero and I produce everything" is not a proposal anyone accepts, which is why real cartels split. Note that $q^{M}$ is strictly below $q^{NE}$: for $n\ge2$, $2n>n+1$, hence $\dfrac{1}{2n}<\dfrac{1}{n+1}$. Everyone produces a little less, the price is higher, and every firm earns strictly more.
 
 So why is this not a Nash equilibrium? Ball frames the puzzle sharply: we just maximised the **sum**, but an individual firm does not care about the sum. Given that everyone else produces $q^{M}$, raising my output a little increases my revenue while lowering the price only slightly — and that small loss is shared by everybody. My private gain exceeds the share of the loss I bear. In the earlier language, I create a negative externality and do not internalise it. The sum falls; I rise.
 
-The structure is worth remembering: **"maximise total profit" and "nobody wants to deviate" are different conditions**. The first is efficiency, the second is equilibrium.
+> **Key takeaway**: The structure is worth remembering: **"maximise total profit" and "nobody wants to deviate" are different conditions**. The first is efficiency, the second is equilibrium.
 
 ## Sustaining the cartel with Nash reversion
 
@@ -195,32 +188,32 @@ $$
 
 that is, the monopoly profit $\dfrac{(1-c)^{2}}{4}$ split $n$ ways, while $f(q^{NE})=(\dfrac{1-c}{n+1})^{2}$, which is smaller.
 
-Only one equilibrium condition needs checking: in state $M$, playing along must be at least as good as a one-shot deviation.
-
-$$
-v_M\ \ge\ (1-\delta)\,g(q^{M})+\delta\,v_{NE}.
-$$
-
-The right-hand side is "take the best deviation today, then sit in the punishment from tomorrow". Substituting the value functions:
-
-$$
-f(q^{M})\ \ge\ (1-\delta)g(q^{M})+\delta f(q^{NE}).
-$$
-
-Collecting the $\delta$ terms:
-
-$$
-\delta\Big[g(q^{M})-f(q^{NE})\Big]\ \ge\ g(q^{M})-f(q^{M}),
-$$
-
-that is,
-
-$$
-\delta\ \ge\ \bar\delta=\frac{g(q^{M})-f(q^{M})}{g(q^{M})-f(q^{NE})}
-=\frac{g}{g+l},
-$$
-
-where $g=g(q^{M})-f(q^{M})$ is the **one-shot gain** and $l=f(q^{M})-f(q^{NE})$ the **per-period loss**. The form is identical to the previous lecture, with "profit" in place of "payoff". By the one-shot deviation principle — it suffices to check that no single deviation at any state pays — this inequality is both necessary and sufficient: for $\delta\ge\bar\delta$ Nash reversion is a subgame perfect equilibrium, and for $\delta<\bar\delta$ deviation in state $M$ is strictly profitable (the condition for state $NE$ holds automatically; see below).
+> **Derivation** Only one equilibrium condition needs checking: in state $M$, playing along must be at least as good as a one-shot deviation.
+>
+> $$
+> v_M\ \ge\ (1-\delta)\,g(q^{M})+\delta\,v_{NE}.
+> $$
+>
+> The right-hand side is "take the best deviation today, then sit in the punishment from tomorrow". Substituting the value functions:
+>
+> $$
+> f(q^{M})\ \ge\ (1-\delta)g(q^{M})+\delta f(q^{NE}).
+> $$
+>
+> Collecting the $\delta$ terms:
+>
+> $$
+> \delta\Big[g(q^{M})-f(q^{NE})\Big]\ \ge\ g(q^{M})-f(q^{M}),
+> $$
+>
+> that is,
+>
+> $$
+> \delta\ \ge\ \bar\delta=\frac{g(q^{M})-f(q^{M})}{g(q^{M})-f(q^{NE})}
+> =\frac{g}{g+l},
+> $$
+>
+> where $g=g(q^{M})-f(q^{M})$ is the **one-shot gain** and $l=f(q^{M})-f(q^{NE})$ the **per-period loss**. The form is identical to the previous lecture, with "profit" in place of "payoff". By the one-shot deviation principle — it suffices to check that no single deviation at any state pays — this inequality is both necessary and sufficient: for $\delta\ge\bar\delta$ Nash reversion is a subgame perfect equilibrium, and for $\delta<\bar\delta$ deviation in state $M$ is strictly profitable (the condition for state $NE$ holds automatically; see below).
 
 State $NE$ needs no condition: $q^{NE}$ is a best response, and whatever I do today, tomorrow is still $NE$, so deviation cannot help.
 
@@ -232,7 +225,7 @@ Three comparative statics are intuitive:
 - Larger $g$ (bigger temptation) raises $\bar\delta$, since $\dfrac{\partial\bar\delta}{\partial g}=\dfrac{l}{(g+l)^{2}}>0$.
 - Larger $n$ raises $\bar\delta$. Substituting the formulas for $f$ and $g$ confirms it (supplementary calculation): with more firms each firm's cartel profit is thinner while the temptation grows in relative terms, so more patience is required.
 
-The last point yields a testable prediction: **cartels with fewer firms are easier to sustain and last longer**. Ball says this matches the empirical evidence — coordinating many firms is hard, and even a few firms often break down. He also insists this is not merely a mathematical story: in the 1980s Saudi Arabia grew tired of others overproducing, flooded the market, and the oil price collapsed with global consequences; a few years later production came back down and prices recovered. "Revert to Nash" is that episode.
+> **Key takeaway**: The last point yields a testable prediction: **cartels with fewer firms are easier to sustain and last longer**. Ball says this matches the empirical evidence — coordinating many firms is hard, and even a few firms often break down. He also insists this is not merely a mathematical story: in the 1980s Saudi Arabia grew tired of others overproducing, flooded the market, and the oil price collapsed with global consequences; a few years later production came back down and prices recovered. "Revert to Nash" is that episode.
 
 A numerical feel (supplementary calculation): with $n=2$ and $c=0$, $q^{M}=\dfrac{1}{4}$, $q^{NE}=\dfrac{1}{3}$, $f(q^{M})=\dfrac{1}{8}$, $f(q^{NE})=\dfrac{1}{9}$, $g(q^{M})=\dfrac{9}{64}$, so $\bar\delta=\dfrac{9}{17}\approx0.53$. A duopoly needs a discount factor above one half to sustain the monopoly output — not harsh, but not automatic either.
 
@@ -247,7 +240,7 @@ The rule is slightly more involved than Nash reversion but compresses into one s
 - In state $c$: everyone produces $q^{c}$. If everyone was observed producing $q^{c}$, stay in $c$ tomorrow; otherwise move to $s$.
 - In state $s$: everyone produces $q^{s}$. If everyone was observed producing $q^{s}$, **return** to $c$ tomorrow; otherwise stay in $s$.
 
-Note the arrow out of $s$: as soon as the punishment is carried out properly, it ends. That is where the limited duration comes from — not a rule of "punish for two periods" but a rule of "punish until it is done".
+> **Key takeaway**: Note the arrow out of $s$: as soon as the punishment is carried out properly, it ends. That is where the limited duration comes from — not a rule of "punish for two periods" but a rule of "punish until it is done".
 
 The value functions solve a system:
 
@@ -287,9 +280,9 @@ The two conditions divide the labour. The first keeps the good times stable: in 
 
 The second condition is the interesting one: it requires that even the best deviation in the punishment state be no better than complying. And $v_s=(1-\delta)f(q^{s})+\delta f(q^{c})$ exceeds $f(q^s)$ precisely because of the $\delta f(q^c)$ term — **the stick is credible because a carrot follows it**. With a permanent punishment, $v_s$ would equal $f(q^s)$ and the condition would read $f(q^s)\ge g(q^s)$, which typically fails, so nobody would carry the punishment out. This also explains why the harshest punishment in the previous lecture had to be paired with a reward phase.
 
-One easily missed detail: a one-shot deviation in state $s$ actually traces the path "deviate today, still in $s$ tomorrow (producing $q^s$ as the strategy says), back to $c$ the day after, then $c$ forever", i.e. $s,s,c,c,c,\dots$. That path is complicated, yet the formula contains only $\delta v_s$. The reason is that $v_s$ already folds in "in $s$ today, in $s$ tomorrow, in $c$ afterwards". The value function means you never track the whole path, only which state you reach tomorrow.
+> **Pitfall**: One easily missed detail: a one-shot deviation in state $s$ actually traces the path "deviate today, still in $s$ tomorrow (producing $q^s$ as the strategy says), back to $c$ the day after, then $c$ forever", i.e. $s,s,c,c,c,\dots$. That path is complicated, yet the formula contains only $\delta v_s$. The reason is that $v_s$ already folds in "in $s$ today, in $s$ tomorrow, in $c$ afterwards". The value function means you never track the whole path, only which state you reach tomorrow.
 
-If $q^{c}=q^{M}$ and $q^{s}=q^{NE}$, the condition $v_s\ge g(q^{NE})$ in state $s$ is in fact satisfied automatically: $q^{NE}$ is a best response, so $g(q^{NE})=f(q^{NE})$, and $v_s=(1-\delta)f(q^{NE})+\delta f(q^{M})\ge f(q^{NE})$. The binding condition is the one in state $c$: substituting $v_s$ gives $\delta\ge\big[g(q^{M})-f(q^{M})\big]/\big[f(q^{M})-f(q^{NE})\big]=\dfrac{g_0}{l_0}$ with $g_0=g(q^{M})-f(q^{M})$ and $l_0=f(q^{M})-f(q^{NE})$, and this ratio exceeds 1 ($\dfrac{\dfrac{1}{64}}{1/72}=\dfrac{9}{8}$ when $n=2$, $c=0$), so a one-period return to Nash is too mild a punishment and no amount of patience sustains $q^{M}$. For carrot and stick to work with $q^{c}=q^{M}$, the state-$s$ and state-$c$ conditions must hold together; taking $q^{s}$ harsher than $q^{NE}$, the state-$s$ condition reads $\delta\ge\big[g(q^{s})-f(q^{s})\big]/\big[f(q^{M})-f(q^{s})\big]$. The real value of the design is that the punishment need not be permanent, which is closer to observed behaviour.
+If $q^{c}=q^{M}$ and $q^{s}=q^{NE}$, the condition $v_s\ge g(q^{NE})$ in state $s$ is in fact satisfied automatically: $q^{NE}$ is a best response, so $g(q^{NE})=f(q^{NE})$, and $v_s=(1-\delta)f(q^{NE})+\delta f(q^{M})\ge f(q^{NE})$. The binding condition is the one in state $c$: substituting $v_s$ gives $\delta\ge\dfrac{g(q^{M})-f(q^{M})}{f(q^{M})-f(q^{NE})}=\dfrac{g_0}{l_0}$ with $g_0=g(q^{M})-f(q^{M})$ and $l_0=f(q^{M})-f(q^{NE})$, and this ratio exceeds 1 ($\dfrac{\dfrac{1}{64}}{\dfrac{1}{72}}=\dfrac{9}{8}$ when $n=2$, $c=0$), so a one-period return to Nash is too mild a punishment and no amount of patience sustains $q^{M}$. For carrot and stick to work with $q^{c}=q^{M}$, the state-$s$ and state-$c$ conditions must hold together; taking $q^{s}$ harsher than $q^{NE}$, the state-$s$ condition reads $\delta\ge\dfrac{g(q^{s})-f(q^{s})}{f(q^{M})-f(q^{s})}$. The real value of the design is that the punishment need not be permanent, which is closer to observed behaviour.
 
 ## What this lecture establishes
 
@@ -304,24 +297,24 @@ If $q^{c}=q^{M}$ and $q^{s}=q^{NE}$, the condition $v_s\ge g(q^{NE})$ in state $
 
 **1. Why is the cartel quantity $q^{M}$ jointly optimal yet not a Nash equilibrium?**
 
-Because maximising the sum and having no profitable deviation are different conditions. Given that everyone else produces $q^{M}$, raising my output increases my revenue while lowering the price slightly, and the price loss is shared across all $n$ firms. My private gain exceeds my share of the loss, so deviation pays. The sum falls while I rise — the definition of a negative externality.
+> **Reference answer**: Because maximising the sum and having no profitable deviation are different conditions. Given that everyone else produces $q^{M}$, raising my output increases my revenue while lowering the price slightly, and the price loss is shared across all $n$ firms. My private gain exceeds my share of the loss, so deviation pays. The sum falls while I rise — the definition of a negative externality.
 
 **2. Starting from $q^{NE}=\dfrac{1-c}{n+1}$, where does $p^{NE}=c+\dfrac{1-c}{n+1}$ come from?**
 
-Total output is $Q^{NE}=\dfrac{n(1-c)}{n+1}$ and the price is $1-Q^{NE}$. Add and subtract $c$: $1-Q^{NE}=c+\big[(1-c)-n(1-c)/(n+1)\big]=c+(1-c)\big[1-n/(n+1)\big]=c+\dfrac{1-c}{n+1}$. The reading is cost plus a markup of $\dfrac{1}{n+1}$, falling in $n$. Profit per firm is output times markup, $(\dfrac{1-c}{n+1})^{2}$.
+> **Reference answer**: Total output is $Q^{NE}=\dfrac{n(1-c)}{n+1}$ and the price is $1-Q^{NE}$. Add and subtract $c$: $1-Q^{NE}=c+\big[(1-c)-n\dfrac{1-c}{n+1}\big]=c+(1-c)\big[1-\dfrac{n}{n+1}\big]=c+\dfrac{1-c}{n+1}$. The reading is cost plus a markup of $\dfrac{1}{n+1}$, falling in $n$. Profit per firm is output times markup, $(\dfrac{1-c}{n+1})^{2}$.
 
 **3. Why does state $NE$ need no deviation check while state $M$ does?**
 
-In state $NE$ the strategy prescribes $q^{NE}$, which is a best response, so deviating cannot improve today's profit; and whatever happens today, tomorrow is still $NE$, so the future is unaffected. Together, deviation cannot pay. In state $M$ the prescribed $q^{M}$ is not a best response, so deviating pays immediately and the cost is the punishment from tomorrow on — the two must be compared.
+> **Reference answer**: In state $NE$ the strategy prescribes $q^{NE}$, which is a best response, so deviating cannot improve today's profit; and whatever happens today, tomorrow is still $NE$, so the future is unaffected. Together, deviation cannot pay. In state $M$ the prescribed $q^{M}$ is not a best response, so deviating pays immediately and the cost is the punishment from tomorrow on — the two must be compared.
 
 **4. In carrot and stick, why does the condition for deviating in state $s$ collapse to $v_s\ge g(q^{s})$?**
 
-Because after a deviation in $s$ the state tomorrow is still $s$ — the rule is "if you did not comply, stay at the stick". So $\delta v_s$ appears on both sides of $v_s\ge(1-\delta)g(q^{s})+\delta v_s$ and cancels, leaving $(1-\delta)v_s\ge(1-\delta)g(q^{s})$, i.e. $v_s\ge g(q^{s})$.
+> **Reference answer**: Because after a deviation in $s$ the state tomorrow is still $s$ — the rule is "if you did not comply, stay at the stick". So $\delta v_s$ appears on both sides of $v_s\ge(1-\delta)g(q^{s})+\delta v_s$ and cancels, leaving $(1-\delta)v_s\ge(1-\delta)g(q^{s})$, i.e. $v_s\ge g(q^{s})$.
 
 **5. If the punishment were permanent, would carrot and stick still work?**
 
-No. With a permanent punishment $v_s=f(q^{s})$, and the condition becomes $f(q^{s})\ge g(q^{s})$ — complying with the stick is better than the best deviation — which typically fails, so the punisher would not carry it out. Limited punishment is credible precisely because it is followed by a return to the profitable $q^{c}$, and that future reward compensates for the present loss.
+> **Reference answer**: No. With a permanent punishment $v_s=f(q^{s})$, and the condition becomes $f(q^{s})\ge g(q^{s})$ — complying with the stick is better than the best deviation — which typically fails, so the punisher would not carry it out. Limited punishment is credible precisely because it is followed by a return to the profitable $q^{c}$, and that future reward compensates for the present loss.
 
 **6. Does the assumption that past quantities are observed matter?**
 
-A great deal, and it is strong in practice. OPEC's recurring argument is "you overproduced" versus "I did not", and what is really observable is often just the price. With a noisy signal the question becomes "the price fell, but who did it" — and (supplement) a price fall may also come from weaker demand rather than overproduction, which makes inference harder still. Handling that requires quite different tools, and the mathematics is much harder. Ball calls it a direction for modern research, outside this course.
+> **Reference answer**: A great deal, and it is strong in practice. OPEC's recurring argument is "you overproduced" versus "I did not", and what is really observable is often just the price. With a noisy signal the question becomes "the price fell, but who did it" — and (supplement) a price fall may also come from weaker demand rather than overproduction, which makes inference harder still. Handling that requires quite different tools, and the mathematics is much harder. Ball calls it a direction for modern research, outside this course.

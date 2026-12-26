@@ -2,7 +2,7 @@
 slug: "02-paradox-of-the-derivative"
 title: "The Paradox of the Derivative: Instantaneous Speed Does Not Exist"
 summary: "Speed at a single instant is a contradiction in terms — speed needs two moments. The derivative slips past the paradox: it never asks about an instant, only about what the ratio approaches as the step shrinks."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [derivative, limits, tangent-line, instantaneous-rate]
@@ -19,6 +19,8 @@ sources:
 Lecture 1 already used a derivative: the tiny change in an area function, divided by the tiny change in its input, is approximately the height of the graph. This lecture turns around and asks the more basic question — **what is that ratio, really?**
 
 The answer: it is not a ratio but the number a family of ratios approaches. That sounds like a verbal nicety, but it dissolves a genuine paradox. "Instantaneous speed" is self-contradictory as a phrase: speed needs two moments, and an instant has only one. The derivative is clever because it never touches the instant — it only lets two moments slide closer together.
+
+> **Key takeaway**: The paradox of instantaneous speed is resolved by a limit: the derivative is neither a quotient at some tiny $dt$ nor substitution of 0, but the tangent slope approached by secants as $dt\to0$—the best local constant-velocity approximation.
 
 ## Timeline
 
@@ -108,43 +110,43 @@ That survives scrutiny. The derivative tells you: if you insist on replacing the
 
 ## Computing one: $t^3$ at $t=2$
 
-With the definition in hand, compute something concrete. Let the distance function be $s(t) = t^3$ (1 metre after 1 second, 8 metres after 2 seconds, and so on). Find the speed at $t = 2$.
-
-Let $dt$ be a concrete number first; it goes to zero only at the end. The average speed between the two points is
-
-$$
-\frac{s(2+dt) - s(2)}{dt} = \frac{(2+dt)^3 - 2^3}{dt}.
-$$
-
-Expand the numerator:
-
-$$
-(2+dt)^3 = 8 + 12\,dt + 6\,dt^2 + dt^3 .
-$$
-
-Subtract $8$; the $8$ cancels, leaving
-
-$$
-12\,dt + 6\,dt^2 + dt^3 .
-$$
-
-Every term carries a $dt$, so it cancels against the denominator:
-
-$$
-\frac{12\,dt + 6\,dt^2 + dt^3}{dt} = 12 + 6\,dt + dt^2 .
-$$
-
-Now let $dt \to 0$. Both remaining terms contain $dt$ and vanish, leaving
-
-$$
-12 .
-$$
-
-So the tangent at $t = 2$ has slope 12 — which is $3 \cdot 2^2$. Nothing is special about 2; replace it with a general $t$ and the same expansion yields $3t^2$. Hence
-
-$$
-\frac{d}{dt}\left(t^3\right) = 3t^2 .
-$$
+> **Derivation**: With the definition in hand, compute something concrete. Let the distance function be $s(t) = t^3$ (1 metre after 1 second, 8 metres after 2 seconds, and so on). Find the speed at $t = 2$.
+>
+> Let $dt$ be a concrete number first; it goes to zero only at the end. The average speed between the two points is
+>
+> $$
+> \frac{s(2+dt) - s(2)}{dt} = \frac{(2+dt)^3 - 2^3}{dt}.
+> $$
+>
+> Expand the numerator:
+>
+> $$
+> (2+dt)^3 = 8 + 12\,dt + 6\,dt^2 + dt^3 .
+> $$
+>
+> Subtract $8$; the $8$ cancels, leaving
+>
+> $$
+> 12\,dt + 6\,dt^2 + dt^3 .
+> $$
+>
+> Every term carries a $dt$, so it cancels against the denominator:
+>
+> $$
+> \frac{12\,dt + 6\,dt^2 + dt^3}{dt} = 12 + 6\,dt + dt^2 .
+> $$
+>
+> Now let $dt \to 0$. Both remaining terms contain $dt$ and vanish, leaving
+>
+> $$
+> 12 .
+> $$
+>
+> So the tangent at $t = 2$ has slope 12 — which is $3 \cdot 2^2$. Nothing is special about 2; replace it with a general $t$ and the same expansion yields $3t^2$. Hence
+>
+> $$
+> \frac{d}{dt}\left(t^3\right) = 3t^2 .
+> $$
 
 ### Why the whole derivation is worth watching
 
@@ -174,6 +176,8 @@ Concrete numbers settle it. Between $0$ and $0.1$ seconds the car does move: $0.
 
 So the car has always been moving, just extremely slowly. Treating its motion as rest is a decent approximation near $t = 0$, and nothing more.
 
+> **Pitfall**: Getting $(t^3)'=3t^2=0$ at $t=0$ only says the best local constant-velocity approximation there is zero—not that the car is at rest; terms containing $dt$ can be dropped only because a limit is finally taken.
+
 ## What this lecture establishes
 
 - "Instantaneous speed" is contradictory on its face: speed needs two moments, an instant has one.
@@ -188,20 +192,20 @@ So the car has always been moving, just extremely slowly. Treating its motion as
 
 **1. Why is "instantaneous speed" contradictory, and how does the derivative avoid the contradiction?**
 
-Answer: speed is defined as change in distance divided by change in time, which needs two moments; "instantaneous" supplies only one, so the interval has zero length and the ratio is undefined. The derivative never defines speed at an instant. It considers a family of average speeds $\dfrac{ds}{dt}$ over ever-shorter intervals and asks what that ratio approaches as the interval contracts. Every member of the family has $dt \neq 0$; only the limit is taken, so "displacement over zero time" is never computed.
+> **Reference answer**: speed is defined as change in distance divided by change in time, which needs two moments; "instantaneous" supplies only one, so the interval has zero length and the ratio is undefined. The derivative never defines speed at an instant. It considers a family of average speeds $\dfrac{ds}{dt}$ over ever-shorter intervals and asks what that ratio approaches as the interval contracts. Every member of the family has $dt \neq 0$; only the limit is taken, so "displacement over zero time" is never computed.
 
 **2. When computing the derivative of $t^3$ at $t=2$, why do $6\,dt$ and $dt^2$ disappear? Is that "ignoring error"?**
 
-Answer: they do not get ignored; they genuinely go to zero. The expression $12 + 6\,dt + dt^2$ is a function of $dt$, and as $dt \to 0$ that function tends to 12 — that is the definition of the limit, not an approximation. The distinction matters: at a fixed $dt = 0.01$ the value $12.0601$ is only approximate and the $0.0601$ error is real; but the derivative is not the value at any fixed $dt$, it is the limit of the whole family, and that limit is exactly 12.
+> **Reference answer**: they do not get ignored; they genuinely go to zero. The expression $12 + 6\,dt + dt^2$ is a function of $dt$, and as $dt \to 0$ that function tends to 12 — that is the definition of the limit, not an approximation. The distinction matters: at a fixed $dt = 0.01$ the value $12.0601$ is only approximate and the $0.0601$ error is real; but the derivative is not the value at any fixed $dt$, it is the limit of the whole family, and that limit is exactly 12.
 
 **3. If the derivative is "the slope of the tangent," how is the tangent defined? Isn't that circular?**
 
-Answer: the tangent is not defined by a loose geometric description like "touches the curve at one point." It is defined as the limiting position of secants. A secant is determined by two distinct points and is perfectly well defined; let the second point slide along the curve toward the first, and the secant's slope tends to a definite value. The line in that limiting position is the tangent. So the tangent is a product of the limit, not a prior object, and there is no circularity.
+> **Reference answer**: the tangent is not defined by a loose geometric description like "touches the curve at one point." It is defined as the limiting position of secants. A secant is determined by two distinct points and is perfectly well defined; let the second point slide along the curve toward the first, and the secant's slope tends to a definite value. The line in that limiting position is the tangent. So the tangent is a product of the limit, not a prior object, and there is no circularity.
 
 **4. Why can't a zero derivative be read as "the object is at rest"?**
 
-Answer: the derivative is the best constant approximation nearby, not the actual speed at an instant. For $s(t)=t^3$ at $t=0$ the derivative is 0, meaning that over any short interval starting there the average speed is small and gets smaller as the interval shortens. But the displacement over any positive interval is non-zero (0.001 m from 0 to 0.1 s), so the car is always moving. Rest would require zero displacement over an interval of positive length, which is much stronger than a zero derivative.
+> **Reference answer**: the derivative is the best constant approximation nearby, not the actual speed at an instant. For $s(t)=t^3$ at $t=0$ the derivative is 0, meaning that over any short interval starting there the average speed is small and gets smaller as the interval shortens. But the displacement over any positive interval is non-zero (0.001 m from 0 to 0.1 s), so the car is always moving. Rest would require zero displacement over an interval of positive length, which is much stronger than a zero derivative.
 
 **5. Why does taking the limit make the computation simpler rather than harder?**
 
-Answer: at a fixed $dt$, the expression for $\dfrac{ds}{dt}$ keeps every order — $12 + 6dt + dt^2$ — because each term contributes. After the limit, every term containing a positive power of $dt$ vanishes, leaving only the $dt$-independent part. The limit collapses the infinitely many possible choices of $dt$ into a single definite number, and legally discards whatever varied with $dt$. That is why every derivative formula later in the series can be written in such compact form.
+> **Reference answer**: at a fixed $dt$, the expression for $\dfrac{ds}{dt}$ keeps every order — $12 + 6dt + dt^2$ — because each term contributes. After the limit, every term containing a positive power of $dt$ vanishes, leaving only the $dt$-independent part. The limit collapses the infinitely many possible choices of $dt$ into a single definite number, and legally discards whatever varied with $dt$. That is why every derivative formula later in the series can be written in such compact form.

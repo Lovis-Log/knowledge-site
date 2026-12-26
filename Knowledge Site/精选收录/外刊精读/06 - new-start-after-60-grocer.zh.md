@@ -75,7 +75,7 @@ sources:
 | [12]–[14] | 展开 | 母亲教过他的生活技能在蔬果工作中重新用上 | 事实 + 观点 |
 | [15]–[16] | 收束 | 身体变强、心里更平静；他说这是自己做过最好的工作 | 事实 + 观点（本人说法） |
 
-阅读提醒：这篇的「事实」几乎都来自受访者的自述，文中未出现记者对健康状况或求职经历的独立核实；引语中的评价属于他本人，不是报道结论。读的时候还要留意，记者的提问没有出现在文中，我们只能从回答的语气推断采访的走向。
+> **阅读提醒**：这篇的「事实」几乎都来自受访者的自述，文中未出现记者对健康状况或求职经历的独立核实；引语中的评价属于他本人，不是报道结论。读的时候还要留意，记者的提问没有出现在文中，我们只能从回答的语气推断采访的走向。
 
 ## 地道表达
 
@@ -95,6 +95,8 @@ sources:
 | **roll over in one's grave** | [11] "My mother would roll over in her grave." | 若泉下有知会气得翻身；表达强烈不认同 | 口语 | *Grandad would roll over in his grave if he saw this.* 爷爷要是看到这个，在九泉之下都会气得翻身。 |
 | **pitch a tantrum** | [12] "when he'd pitch a tantrum" | 发脾气；更常见说法是 throw a tantrum | 口语 | *The child pitched a tantrum in the aisle.* 孩子在过道上大发脾气。 |
 | **come back to someone** | [14] "all these things ... are coming back" | （技能、记忆）重新浮现、重新派上用场 | 写作 | *The skills came back to him after years away.* 隔了多年，这些技能又回到他身上。 |
+
+> **核心表达**：**have one's hours cut**（工时被削减）；**aspire to**（渴望成为）；**a stint at**（一段（工作或学习）经历）；**come back to someone**（技能或记忆重新浮现、重新派上用场）。
 
 ## 术语与黑话补充
 

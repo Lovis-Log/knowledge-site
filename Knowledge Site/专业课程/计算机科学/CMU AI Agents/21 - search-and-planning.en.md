@@ -2,7 +2,7 @@
 slug: "21-search-and-planning"
 title: "Search, World Models, and Structured Planning for AI Agents"
 summary: "Why classical tree search and AlphaGo-style self-play struggle to transfer to LLMs, where environment-grounded search and world models (WebDreamer, Code World Models) actually help, and how recursive delegation and DAG planner-executors reframe search as parallel task decomposition."
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "ai-agents"
@@ -76,6 +76,8 @@ When the lecturer asks why the AlphaGo Zero loop has not reproduced the same bre
 | Action space | Small set of discrete legal moves | Vocabulary of hundreds of thousands of tokens over long sequences |
 | Intermediate value | Clear rules and strong win/loss signal | Hard to judge whether an intermediate step or token is good |
 
+> **Key takeaway**: Classical self-play tree search (AlphaGo Zero) relies on compact states, cheap deterministic simulators, small legal move sets, and zero-sum objectives — none of which hold cleanly for general LLM agents.
+
 ## Search for LLMs without a real environment
 
 Despite those obstacles, three influential papers explored explicit search over language-model reasoning — mostly on structured toy benchmarks like the **Game of 24** (Countdown: combine four given numbers exactly once with arithmetic to make 24).
@@ -132,6 +134,17 @@ In JY Koh's web-navigation experiments, assuming backtracking is possible, addin
 
 Coding/SWE environments are occasionally more forgiving because local sandboxes can be reset offline, whereas computer use and physical robotics rarely permit true backtracking.
 
+> **Pitfall**: Environment-grounded search delivers real gains ($30\%$–$40\%$ relative boost on web navigation when backtracking works), but real environments bring side effects, latency, and irreversible actions.
+
+> **Architecture comparison: pure LLM search versus environment-grounded search**
+>
+> | Dimension | Pure LLM search | Environment-grounded search |
+> | --- | --- | --- |
+> | State | Text and reasoning tokens | Real web pages, repositories or desktops |
+> | Strength | Fast, side-effect free, easy to backtrack | Real feedback that verifies the final result |
+> | Cost | Works on toy tasks; limited transfer to real work | High latency, side effects and irreversible actions |
+> | More practical form | Train it into sequential reasoning | Combine with structured decomposition, world models or backtrackable subtasks |
+
 ## World models: searching without touching the real world
 
 If acting in the real world is slow, risky, or irreversible, the natural alternative — long studied in robotics — is a **world model**: given the current state $s_t$ and a candidate action $a_t$, predict the next state $\hat{s}_{t+1}$ (and optionally a reward or value score) **without executing $a_t$ in the real environment**.
@@ -160,6 +173,8 @@ The empirical result reveals both the promise and the limit of current text worl
 - **2- or 3-step rollouts** (conditioning the world model on its own predicted pages): performance **drops**, because imperfections in the predicted state compound rapidly across steps.
 
 In Q&A, the speaker adds a helpful nuance on pixel versus text world models: for computer use and coding, predicting high-level semantic state ("a search results page appears") is usually enough without generating pixels, whereas in robotics and autonomous driving, visual/video world models (such as Transfusion, Google Genie, or Waymo's simulators) are much more important.
+
+> **Key takeaway**: World models let agents look ahead without mutating the real world: 1-step imagination in WebDreamer raised success from $26\%$ to $37\%$, though multi-step rollouts quickly suffer compounding error drift.
 
 ## Structured decomposition and parallel planning
 
@@ -201,37 +216,34 @@ Another family builds an explicit **directed acyclic graph (DAG)** of subtasks a
 
 ## Takeaways
 
-- Classical self-play tree search (AlphaGo Zero) relies on compact states, cheap deterministic simulators, small legal move sets, and zero-sum objectives — none of which hold cleanly for general LLM agents.
 - Pure-LLM search (ToT, GoT, Stream of Search) proved that explicit search and backtracking boost reasoning on toy puzzles; frontier reasoning models (o1, R1) absorbed this insight into RL-trained sequential reasoning tokens.
-- Environment-grounded search delivers real gains ($30\%$–$40\%$ relative boost on web navigation when backtracking works), but real environments bring side effects, latency, and irreversible actions.
-- World models let agents look ahead without mutating the real world: 1-step imagination in WebDreamer raised success from $26\%$ to $37\%$, though multi-step rollouts quickly suffer compounding error drift.
 - For complex agentic work, structured decomposition (RLM, RL-trained async delegation, DAG planner-executors) is often more practical than open-ended tree search — provided the task is parallelizable enough not to be bottlenecked by a long sequential critical path.
 
 ## Check your understanding
 
 **1. Why hasn't AlphaGo Zero's self-play MCTS loop produced the same breakthrough for general LLM agents?**
 
-Reference answer: Four structural assumptions break down. First, Go is a two-player zero-sum game with strong game-theoretic equilibrium properties, whereas language and agent tasks are generally not zero-sum. Second, board states are compact and simulators are fast and deterministic, while agent rollouts (like coding or web interaction) are slow and expensive. Third, the action space explodes from a handful of board moves to hundreds of thousands of vocabulary tokens over long sequences. Fourth, it is difficult to tell whether an intermediate token or agent action is good.
+> **Reference answer**: Four structural assumptions break down. First, Go is a two-player zero-sum game with strong game-theoretic equilibrium properties, whereas language and agent tasks are generally not zero-sum. Second, board states are compact and simulators are fast and deterministic, while agent rollouts (like coding or web interaction) are slow and expensive. Third, the action space explodes from a handful of board moves to hundreds of thousands of vocabulary tokens over long sequences. Fourth, it is difficult to tell whether an intermediate token or agent action is good.
 
 **2. How does Stream of Search differ structurally from Tree of Thoughts, and why must its training data keep failed branches?**
 
-Reference answer: Tree of Thoughts relies on an external Python loop that repeatedly prompts an LLM to propose actions and score states, maintaining the frontier outside the model. Stream of Search linearizes the entire search process — states, operations, dead ends, and explicit backtracking — into a single text stream so search happens purely through token sampling. Keeping failed branches that the trace backtracked from (before eventually finding a valid answer) is essential because training only on optimal shortest paths never teaches the model how to detect a dead end and backtrack; Stream of Search more than doubled accuracy over optimal-path-only training.
+> **Reference answer**: Tree of Thoughts relies on an external Python loop that repeatedly prompts an LLM to propose actions and score states, maintaining the frontier outside the model. Stream of Search linearizes the entire search process — states, operations, dead ends, and explicit backtracking — into a single text stream so search happens purely through token sampling. Keeping failed branches that the trace backtracked from (before eventually finding a valid answer) is essential because training only on optimal shortest paths never teaches the model how to detect a dead end and backtrack; Stream of Search more than doubled accuracy over optimal-path-only training.
 
 **3. Why is environment-grounded tree search so hard to deploy on real web tasks like shopping or booking flights?**
 
-Reference answer: Three real-world issues intervene. First, exploration can cause external side effects — searching 100 flights on Google Flights can shift dynamic pricing. Second, real web/OS transitions incur heavy latency compared to instant math checks. Third, many actions are irreversible: submitting an Amazon checkout order writes to the backend database, so clicking the browser Back button visually returns to the form without undoing the order.
+> **Reference answer**: Three real-world issues intervene. First, exploration can cause external side effects — searching 100 flights on Google Flights can shift dynamic pricing. Second, real web/OS transitions incur heavy latency compared to instant math checks. Third, many actions are irreversible: submitting an Amazon checkout order writes to the backend database, so clicking the browser Back button visually returns to the form without undoing the order.
 
 **4. In WebDreamer, why did 1-step world-model lookahead boost accuracy from $26\%$ to $37\%$ while 2- to 3-step lookahead made performance worse?**
 
-Reference answer: At 1 step, using GPT-4o (prompted as a text world model) to imagine the immediate page resulting from each candidate action is accurate enough to rank options and avoid bad clicks without touching the live site. When rolling out 2 or 3 steps — feeding the world model's own imperfect text predictions back in as the next state — small prediction errors compound rapidly ("drift"), causing multi-step rankings to degrade below 1-step lookahead.
+> **Reference answer**: At 1 step, using GPT-4o (prompted as a text world model) to imagine the immediate page resulting from each candidate action is accurate enough to rank options and avoid bad clicks without touching the live site. When rolling out 2 or 3 steps — feeding the world model's own imperfect text predictions back in as the next state — small prediction errors compound rapidly ("drift"), causing multi-step rankings to degrade below 1-step lookahead.
 
 **5. Why did RL-trained async sub-agent delegation speed up TextCraft dramatically yet run slower than a single agent on DeepDive web search?**
 
-Reference answer: Parallelism is bounded by the task's critical path. TextCraft contains independent crafting subtasks that sub-agents can execute concurrently in a wide tree, cutting wall-clock time. DeepDive web search has sequential dependencies where later sub-agents need results from earlier searches, producing a deep chain rather than a wide tree and adding coordination overhead without parallel speedup.
+> **Reference answer**: Parallelism is bounded by the task's critical path. TextCraft contains independent crafting subtasks that sub-agents can execute concurrently in a wide tree, cutting wall-clock time. DeepDive web search has sequential dependencies where later sub-agents need results from earlier searches, producing a deep chain rather than a wide tree and adding coordination overhead without parallel speedup.
 
 **6. According to the lecturer, why do explicit dependency graphs currently outperform decentralized agent swarms even though swarms are more flexible in principle?**
 
-Reference answer: Decentralized swarms let agents self-organize by messaging each other, which is more flexible in theory. However, current models are not well trained to collaborate — in practice, agents in a swarm tend to do their own thing rather than coordinate cleanly. An explicit dependency graph bakes the division of labor and handoffs into the task structure upfront, making collaboration reliable today until future models are trained specifically for swarm coordination.
+> **Reference answer**: Decentralized swarms let agents self-organize by messaging each other, which is more flexible in theory. However, current models are not well trained to collaborate — in practice, agents in a swarm tend to do their own thing rather than coordinate cleanly. An explicit dependency graph bakes the division of labor and handoffs into the task structure upfront, making collaboration reliable today until future models are trained specifically for swarm coordination.
 
 ## Connections
 

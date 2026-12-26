@@ -2,7 +2,7 @@
 slug: "16-bayesian-games"
 title: "Bayesian Games: Writing 'I Don't Know Who You Are' as a Move by Nature"
 summary: "Incomplete information is not the same as imperfect information. When relevant information is already asymmetric at the start of the game, payoffs alone are not enough — you must also say who believes what. Harsanyi's device is to let nature deal first: private information becomes a type, types become a prior, and Bayes' rule turns the prior into beliefs."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -40,18 +40,11 @@ The analogy has an interpretive awkwardness: in poker, "before the deal" is a we
 | --- | --- |
 | 0:00 | A new phase: incomplete information, and the terminological trap |
 | 1:14 | Perfect information: singleton information sets, chess |
-| 1:58 | Imperfect information: simultaneous moves and poker |
 | 4:01 | The criterion for complete information: symmetry at the start |
-| 7:43 | Used cars: the seller knows the condition, the buyer knows how much he needs it |
-| 10:30 | Health insurance: the buyer knows his history, the insurer knows its claims process |
-| 13:33 | Auctions and bargaining: valuations and political constraints |
 | 15:49 | Harsanyi: modelling incomplete information as a deal by nature |
-| 19:55 | The group project: $\theta$ is the difficulty, effort is the action |
-| 23:46 | The case where only player 1 knows $\theta$ |
 | 26:26 | The regress: I know that you know that I know |
 | 33:34 | The type as a player's complete mental state |
 | 40:03 | The prior $P$ and the four states of the world |
-| 47:05 | Example two: a noisy signal with accuracy $q$ |
 | 58:47 | Bayes' rule turns the prior into beliefs |
 | 1:01:09 | The definition of Bayesian Nash equilibrium |
 | 1:17:07 | Equivalence with Nash equilibrium of a strategic-form game |
@@ -69,7 +62,7 @@ Put the four concepts side by side and the distinction is plain:
 
 The first two rows describe **information sets**: whether a player, when called upon to move, knows what has already happened. The last two describe the **starting point**: whether the relevant information everyone holds is the same.
 
-The trap is that "imperfect" sounds milder than "incomplete", yet the two are orthogonal. Poker is imperfect but complete: you cannot see the opponent's cards (imperfect), but the rules and preferences are common knowledge at the start (complete). A used car sale is complete but imperfect: the condition is private information that exists from the outset (incomplete), and during the bargaining neither side sees the other's hand (imperfect). A game can be both at once.
+> **Pitfall**: The trap is that "imperfect" sounds milder than "incomplete", yet the two are orthogonal. Poker is imperfect but complete: you cannot see the opponent's cards (imperfect), but the rules and preferences are common knowledge at the start (complete). A used car sale is complete but imperfect: the condition is private information that exists from the outset (incomplete), and during the bargaining neither side sees the other's hand (imperfect). A game can be both at once.
 
 Ball adds a technical caveat: strictly speaking we never have complete information, because there is always irrelevant information — your birthday, say — that only you know. So "information" in the definition must be read as **relevant** information, the part that bears on payoffs and strategies.
 
@@ -125,10 +118,10 @@ $$
 **Example one (perfect observation)**: suppose the two difficulties are equally likely and this is common knowledge. The four states of the world have probabilities
 
 $$
-P(\theta_H,t_H,t_0)=\tfrac12,\quad
+P(\theta_H,t_H,t_0)=\frac12,\quad
 P(\theta_H,t_E,t_0)=0,\quad
 P(\theta_E,t_H,t_0)=0,\quad
-P(\theta_E,t_E,t_0)=\tfrac12 .
+P(\theta_E,t_E,t_0)=\frac12 .
 $$
 
 Why are the middle two zero? Because "player 1 knows $\theta$" means his belief must be correct: if the project really is hard, he cannot believe he is facing an easy one. If $P(\theta_H,t_E,t_0)>0$ were allowed, player 1 would merely be guessing, not knowing. "Knowing" is thus written directly as a restriction on the support of the prior.
@@ -136,13 +129,13 @@ Why are the middle two zero? Because "player 1 knows $\theta$" means his belief 
 **Example two (a noisy signal)**: realistically player 1 cannot see the difficulty at a glance, he only has an impression. Suppose he receives a signal with accuracy $q\in[\dfrac{1}{2},1]$: when the project is hard he receives the "hard" signal with probability $q$ and is misled with probability $1-q$, symmetrically when it is easy. The type space is unchanged but the interpretation shifts: $t_H$ no longer means "certainly hard" but "looks more like hard". The prior becomes
 
 $$
-P(\theta_H,t_H,t_0)=\tfrac{q}{2},\quad
-P(\theta_H,t_E,t_0)=\tfrac{1-q}{2},\quad
-P(\theta_E,t_H,t_0)=\tfrac{1-q}{2},\quad
-P(\theta_E,t_E,t_0)=\tfrac{q}{2}.
+P(\theta_H,t_H,t_0)=\frac{q}{2},\quad
+P(\theta_H,t_E,t_0)=\frac{1-q}{2},\quad
+P(\theta_E,t_H,t_0)=\frac{1-q}{2},\quad
+P(\theta_E,t_E,t_0)=\frac{q}{2}.
 $$
 
-A check: the first two terms sum to $\tfrac{q}{2}+\tfrac{1-q}{2}=\tfrac12$, which is exactly $P(\theta=\theta_H)$. Summing over types given the physical state recovers the marginal on the physical state, as it must.
+A check: the first two terms sum to $\dfrac{q}{2}+\dfrac{1-q}{2}=\dfrac12$, which is exactly $P(\theta=\theta_H)$. Summing over types given the physical state recovers the marginal on the physical state, as it must.
 
 Two extremes are worth remembering. At $q=1$ the middle rows vanish and we are back to example one: perfect observation. At $q=\dfrac{1}{2}$ all four cells are $\dfrac{1}{4}$: the distribution of the signal is the same whichever state obtains, so the signal carries no information and player 1's hunch is useless. Ball remarks that this is a rather good model of how retail stock traders operate.
 
@@ -158,20 +151,20 @@ $$
 s_i:T_i\to A_i .
 $$
 
-Why is the domain only my own type? Because a strategy is a complete contingent plan and can only condition on what I observe. In poker I cannot write "if the opponent's hand is weaker than mine, bet heavily" — a magnificent strategy, but not executable, since I cannot see his hand. Likewise $s_i$ cannot depend on $\theta$ or on anyone else's type.
+> **Pitfall**: Why is the domain only my own type? Because a strategy is a complete contingent plan and can only condition on what I observe. In poker I cannot write "if the opponent's hand is weaker than mine, bet heavily" — a magnificent strategy, but not executable, since I cannot see his hand. Likewise $s_i$ cannot depend on $\theta$ or on anyone else's type.
 
 Ball acknowledges an interpretive awkwardness: a strategy is a plan fixed before you know your type. In the used-car example, "what I would do if I had been born liking red, and what I would do if I had been born disliking brown" is a strange hypothetical. His response: in reality each player has one type and takes one action; but **others do not know** which type you are, so for them to form a judgement about you, the theory must write down your action at every type.
 
-**Beliefs**. Suppose I am player $i$ and I know my type $t_i$. I need a view on two things: the physical state $\theta$ and the other players' types $t_{-i}$. Bayes' rule gives
+> **Derivation** **Beliefs**. Suppose I am player $i$ and I know my type $t_i$. I need a view on two things: the physical state $\theta$ and the other players' types $t_{-i}$. Bayes' rule gives
+>
+> $$
+> \pi_i(\theta,t_{-i}\mid t_i)
+> =\frac{P(\theta,t_i,t_{-i})}{\displaystyle\sum_{\theta'\in\Theta}\ \sum_{t'_{-i}\in T_{-i}}P(\theta',t_i,t'_{-i})}.
+> $$
+>
+> The numerator is the joint probability that the world is exactly this; the denominator is the marginal probability of my type. The formula turns the public prior $P$ into a private map. Plug example two in and the weights become visible: $\pi_1(\theta_H\mid t_H)=\dfrac{\dfrac{q}{2}}{\dfrac{q}{2}+\dfrac{1-q}{2}}=q$ — the prior $\dfrac12$ times the likelihood $q$, divided by the sum of that product over the two states — while $t_E$ gives $1-q$. Player 2 has a single type, and conditioning gives $\pi_2(t_H\mid t_0)=\dfrac{\dfrac{q}{2}+\dfrac{1-q}{2}}{1}=\dfrac12$ regardless of $q$, since the prior is even and the signal symmetric; when he takes an expectation he uses the four joint probabilities themselves, because $\theta$ and $t_1$ are correlated and $\mathbb{E}[\theta e_1]$ does not factor into a product of marginal expectations.
 
-$$
-\pi_i(\theta,t_{-i}\mid t_i)
-=\frac{P(\theta,t_i,t_{-i})}{\displaystyle\sum_{\theta'\in\Theta}\ \sum_{t'_{-i}\in T_{-i}}P(\theta',t_i,t'_{-i})}.
-$$
-
-The numerator is the joint probability that the world is exactly this; the denominator is the marginal probability of my type. The formula turns the public prior $P$ into a private map. Plug example two in and the weights become visible: $\pi_1(\theta_H\mid t_H)=\frac{\dfrac{q}{2}}{\dfrac{q}{2}+\dfrac{1-q}{2}}=q$ — the prior $\tfrac12$ times the likelihood $q$, divided by the sum of that product over the two states — while $t_E$ gives $1-q$. Player 2 has a single type, and conditioning gives $\pi_2(t_H\mid t_0)=\frac{\dfrac{q}{2}+\dfrac{1-q}{2}}{1}=\tfrac12$ regardless of $q$, since the prior is even and the signal symmetric; when he takes an expectation he uses the four joint probabilities themselves, because $\theta$ and $t_1$ are correlated and $\mathbb{E}[\theta e_1]$ does not factor into a product of marginal expectations.
-
-Why do I care about $\theta$? Because it enters my payoff directly — if the project is hard, effort may not be worth it. Why do I care about others' types? **Not because their mental states affect my payoff directly, but because their types affect their actions, and their actions affect my payoff.** That chain is the key to reading Bayesian games: I form beliefs about your type, then use the equilibrium strategy to translate your type into an action.
+> **Key takeaway**: Why do I care about $\theta$? Because it enters my payoff directly — if the project is hard, effort may not be worth it. Why do I care about others' types? **Not because their mental states affect my payoff directly, but because their types affect their actions, and their actions affect my payoff.** That chain is the key to reading Bayesian games: I form beliefs about your type, then use the equilibrium strategy to translate your type into an action.
 
 One more point deserves emphasis: $\pi_i$ is a **property of the game**, not part of the equilibrium. It is pinned down by $P$ alone and is independent of how anyone plays. What the equilibrium supplies is the other half — the map from types to actions, which lets me go from "your type" to "your action".
 
@@ -208,6 +201,8 @@ with the expectation under the **unconditional** prior $P$, not conditional on $
 
 The intuition: if my plan goes wrong at some type, then viewed from the position of not yet knowing my type, the plan is not optimal — there is a positive-probability contingency on which it performs badly. Conversely, if it is optimal at every type, it is certainly optimal ex ante. Ball suggests verifying the algebra as a homework exercise.
 
+> **Theorem (Equivalent formulation of BNE)** A strategy profile $s^\ast$ is a BNE of the Bayesian game if and only if it is a Nash equilibrium of the strategic-form game whose pure strategies are maps from types to actions.
+
 ## What this lecture establishes
 
 1. Perfect and imperfect describe **information sets** (whether a player knows what has already happened); complete and incomplete describe the **starting point** (whether relevant information is symmetric at the outset). The two dimensions are orthogonal: poker is imperfect but complete, a used car sale is complete but imperfect.
@@ -221,24 +216,24 @@ The intuition: if my plan goes wrong at some type, then viewed from the position
 
 **1. Is poker a game of perfect or of complete information?**
 
-Imperfect but complete. When betting you cannot see the opponent's cards, so some information sets are not singletons — imperfect. But before the deal, the rules, the objective, and the fact that everyone wants to win money are common knowledge, so information at the start is symmetric — complete. The two words describe different dimensions, so "imperfect but complete" is not a contradiction.
+> **Reference answer**: Imperfect but complete. When betting you cannot see the opponent's cards, so some information sets are not singletons — imperfect. But before the deal, the rules, the objective, and the fact that everyone wants to win money are common knowledge, so information at the start is symmetric — complete. The two words describe different dimensions, so "imperfect but complete" is not a contradiction.
 
 **2. Why must $P(\theta_H,t_E,t_0)$ equal zero in example one?**
 
-Because player 1 is assumed to **know** $\theta$, and knowing means believing correctly: if the project really is hard, he cannot hold the belief that it is easy. If that cell had positive probability, player 1 would sometimes believe he faces an easy project when it is hard — that is guessing, not knowing. "Knowing" is thus encoded as a restriction on the support of the prior.
+> **Reference answer**: Because player 1 is assumed to **know** $\theta$, and knowing means believing correctly: if the project really is hard, he cannot hold the belief that it is easy. If that cell had positive probability, player 1 would sometimes believe he faces an easy project when it is hard — that is guessing, not knowing. "Knowing" is thus encoded as a restriction on the support of the prior.
 
 **3. What does $q=\dfrac{1}{2}$ mean in example two, and why are all four cells $\dfrac{1}{4}$?**
 
-At $q=\dfrac{1}{2}$ the probability of receiving the "hard" signal is one half whichever state obtains. The signal's distribution does not depend on the state, so it carries no information. Substituting: each cell is $\tfrac12\cdot\tfrac12=\tfrac14$. Player 1's posterior then equals the prior and his hunch is worthless.
+> **Reference answer**: At $q=\dfrac{1}{2}$ the probability of receiving the "hard" signal is one half whichever state obtains. The signal's distribution does not depend on the state, so it carries no information. Substituting: each cell is $\dfrac12\cdot\dfrac12=\dfrac14$. Player 1's posterior then equals the prior and his hunch is worthless.
 
 **4. Why is a strategy's domain only the player's own type?**
 
-Because a strategy must be an executable contingent plan, conditioning only on what the player observes. "If the opponent's hand is weaker than mine, bet heavily" is excellent on paper and impossible in practice. For the same reason $s_i$ cannot depend on $\theta$ or on others' types. This is not a technical restriction but part of what "strategy" means.
+> **Reference answer**: Because a strategy must be an executable contingent plan, conditioning only on what the player observes. "If the opponent's hand is weaker than mine, bet heavily" is excellent on paper and impossible in practice. For the same reason $s_i$ cannot depend on $\theta$ or on others' types. This is not a technical restriction but part of what "strategy" means.
 
 **5. What is the core difference between BNE and ordinary Nash equilibrium?**
 
-BNE requires optimality at **every type of every player**, not merely on average. A player with two types faces two optimality conditions, because in the two mental states he holds different beliefs and may choose differently. In the language of the equivalence theorem: BNE is Nash equilibrium of a strategic-form game whose pure strategies are functions from types to actions, so "optimal at every point of the strategy space" becomes "optimal at every type".
+> **Reference answer**: BNE requires optimality at **every type of every player**, not merely on average. A player with two types faces two optimality conditions, because in the two mental states he holds different beliefs and may choose differently. In the language of the equivalence theorem: BNE is Nash equilibrium of a strategic-form game whose pure strategies are functions from types to actions, so "optimal at every point of the strategy space" becomes "optimal at every type".
 
 **6. Why is the belief $\pi_i$ not part of the equilibrium?**
 
-Because $\pi_i$ is fully determined by the prior $P$ and Bayes' rule, independently of how anyone plays. It is a description of the game, not part of its solution. The equilibrium determines the map from types to actions; combining that map with $\pi_i$ yields "what I think you will do". Ball insists on the distinction: beliefs about the world are data, beliefs about behaviour are the equilibrium object.
+> **Reference answer**: Because $\pi_i$ is fully determined by the prior $P$ and Bayes' rule, independently of how anyone plays. It is a description of the game, not part of its solution. The equilibrium determines the map from types to actions; combining that map with $\pi_i$ yields "what I think you will do". Ball insists on the distinction: beliefs about the world are data, beliefs about behaviour are the equilibrium object.

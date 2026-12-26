@@ -2,7 +2,7 @@
 slug: 16-source-coding-entropy
 title: "Data Compression and Shannon’s Noiseless Coding Theorem"
 summary: "Compression is defined as a map from messages to binary strings, and entropy measures the limit. We prove the converse (no code beats nH) and then build a typical-set code achieving nH + o(n), so entropy is the best asymptotic per-symbol length for a first-order source."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [information-theory, entropy, source-coding, compression]
@@ -31,15 +31,11 @@ Shannon answered in 1948, in the same building: the limit is **entropy**. The le
 | 0:00 | History: telegram code books, texting abbreviations; information theory born in MIT Building 2 in 1948 |
 | 5:19 | Definition of a first-order source: alphabet plus distribution, IID sampling |
 | 8:14 | Coding functions and decodability; one-shot block codes and the `END` marker |
-| 11:34 | Example: $k=2$, $p=(\dfrac{7}{8},\dfrac{1}{8})$, $n=2$; naive versus improved code |
 | 17:21 | Definition of binary entropy |
 | 18:38 | The two directions of Shannon's noiseless coding theorem |
 | 22:47 | Intuition: the uniform distribution is hardest to compress |
-| 26:41 | Lemma: under a uniform distribution the expected length is at least $\log m-O(1)$ (binary tree argument) |
 | 30:33 | Fixing symbol counts; the multinomial count $M$ |
 | 37:48 | Stirling's formula turns $\log M$ into $nH+O(\log n)$ |
-| 44:11 | $\varepsilon$-typical strings and the Chebyshev bound |
-| 47:46 | Assembling the lower bound with the law of total expectation |
 | 55:12 | Upper bound: an explicit two-branch code |
 | 1:05:51 | Why this construction is impractical; the road to Huffman codes |
 
@@ -152,11 +148,11 @@ For uniform $p_i=\dfrac{1}{k}$, $H=\log_2 k$, and the naive code already uses ab
 
 ### Step 1: a lemma for uniform distributions
 
-**Lemma.** For $m$ equally likely messages, every injective code has expected length at least $\log_2 m-O(1)$.
+> **Lemma**: For $m$ equally likely messages, every injective code has expected length at least $\log_2 m-O(1)$.
 
-**Proof idea.** View codewords as nodes of a binary tree: the root is the empty string, appending 0 or 1 goes left or right. Injectivity means assigning $m$ distinct nodes. To minimize average depth, fill the tree level by level: 1 node at depth 0, 2 at depth 1, 4 at depth 2, and so on. Most of the $m$ messages end up at depth $\lfloor\log_2 m\rfloor$ or $\lceil\log_2 m\rceil$, so the average differs from $\log_2 m$ by a constant.
-
-Equivalently, there are at most $2^d$ nodes at depth $d$; if every codeword had depth below $\log_2 m-c$, the total capacity would be less than $m$, a contradiction.
+> **Proof** (idea): View codewords as nodes of a binary tree: the root is the empty string, appending 0 or 1 goes left or right. Injectivity means assigning $m$ distinct nodes. To minimize average depth, fill the tree level by level: 1 node at depth 0, 2 at depth 1, 4 at depth 2, and so on. Most of the $m$ messages end up at depth $\lfloor\log_2 m\rfloor$ or $\lceil\log_2 m\rceil$, so the average differs from $\log_2 m$ by a constant.
+>
+> Equivalently, there are at most $2^d$ nodes at depth $d$; if every codeword had depth below $\log_2 m-c$, the total capacity would be less than $m$, a contradiction.
 
 ### Step 2: fix the symbol counts
 
@@ -299,6 +295,10 @@ The code in the proof is a **lookup table**: every possible message is assigned 
 
 The next lecture changes the approach. Instead of fixing $n$ and encoding the whole block at once, Huffman codes design a **symbol-by-symbol prefix code** represented by a tree, so encoding and decoding cost depend only on the alphabet size, not on $n$.
 
+> **Key takeaway**: For a first-order source the shortest asymptotic per-symbol code length is the entropy $H(p)$: the converse counts typical sequences with Stirling's formula, while achievability uses an explicit typical/non-typical two-branch code with $O(\log n)$ overhead.
+
+> **Pitfall**: Here the code is a one-shot block code: the encoding function must be injective for unique decoding but need not be prefix-free; Shannon's theorem is asymptotic as $n\to\infty$, and for small $n$ the $o(n)$ term may exceed the main term.
+
 ## What this lecture establishes
 
 - A first-order source is an alphabet, a distribution, and IID sampling.
@@ -309,77 +309,77 @@ The next lecture changes the approach. Instead of fixing $n$ and encoding the wh
 - The result is $\mathbb E[L]=nH(p)\pm o(n)$, i.e. $H(p)$ bits per symbol.
 - The code is optimal but exponentially large; practical schemes use Huffman-type constructions.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. This lecture only requires injectivity, not prefix-freeness. Why do Huffman codes require prefix-freeness?**
 
-Reference answer: This lecture studies **one-shot block coding**: $n$ is fixed, the entire length-$n$ message is mapped to one binary string, then `END` is sent, and the decoder looks the whole string up in the codebook. Boundaries come from an external marker, so prefix relations among codewords do not create ambiguity.
-
-Huffman codes handle **streaming, symbol-by-symbol encoding**: the message length is unknown in advance and the receiver must split the bit stream on the fly. If one codeword were a prefix of another, the decoder could not tell where the current codeword ends. Prefix-freeness (equivalently, codewords at leaves of a binary tree) guarantees a unique parsing of every bit stream.
+> **Reference answer**: This lecture studies **one-shot block coding**: $n$ is fixed, the entire length-$n$ message is mapped to one binary string, then `END` is sent, and the decoder looks the whole string up in the codebook. Boundaries come from an external marker, so prefix relations among codewords do not create ambiguity.
+>
+> Huffman codes handle **streaming, symbol-by-symbol encoding**: the message length is unknown in advance and the receiver must split the bit stream on the fly. If one codeword were a prefix of another, the decoder could not tell where the current codeword ends. Prefix-freeness (equivalently, codewords at leaves of a binary tree) guarantees a unique parsing of every bit stream.
 
 **2. In the example $k=2$, $p=(\dfrac{7}{8},\dfrac{1}{8})$, $n=2$, verify that the improved code has expected length $\dfrac{87}{64}$, and explain why large $n$ is still needed to approach entropy.**
 
-Reference answer: The probabilities are $\dfrac{49}{64},\dfrac{7}{64},\dfrac{7}{64},\dfrac{1}{64}$ with lengths $1,2,3,3$, so
-
-$$
-\mathbb E[L]=\frac{49\cdot1+7\cdot2+7\cdot3+1\cdot3}{64}=\frac{87}{64}\approx1.359.
-$$
-
-That is about $0.680$ bits per symbol against an entropy of about $0.544$. The gap is the $o(n)$ term: codewords have integer lengths, and for a block as small as $n=2$ the overhead of the signature and boundary information is large relative to the payload. As $n$ grows this overhead is amortized, and the average approaches $H$.
+> **Reference answer**: The probabilities are $\dfrac{49}{64},\dfrac{7}{64},\dfrac{7}{64},\dfrac{1}{64}$ with lengths $1,2,3,3$, so
+>
+> $$
+> \mathbb E[L]=\frac{49\cdot1+7\cdot2+7\cdot3+1\cdot3}{64}=\frac{87}{64}\approx1.359.
+> $$
+>
+> That is about $0.680$ bits per symbol against an entropy of about $0.544$. The gap is the $o(n)$ term: codewords have integer lengths, and for a block as small as $n=2$ the overhead of the signature and boundary information is large relative to the payload. As $n$ grows this overhead is amortized, and the average approaches $H$.
 
 **3. Why is the uniform distribution hardest to compress? Give both the intuitive and the entropy argument.**
 
-Reference answer: Intuitively, compression gains come from giving frequent events short codewords. Under a uniform distribution no symbol is frequent, every symbol is interchangeable, and any shortening forces another codeword to lengthen, so the expected length cannot improve.
-
-Formally, $H(p)=-\sum_i p_i\log p_i$ is maximized on the simplex at $p_i=\dfrac{1}{k}$, with value $\log_2 k$. Shannon's theorem says the optimal per-symbol length approaches $H$, so maximal entropy means maximal length. The naive code already uses about $\log_2 k$ bits per symbol and therefore attains this bound.
+> **Reference answer**: Intuitively, compression gains come from giving frequent events short codewords. Under a uniform distribution no symbol is frequent, every symbol is interchangeable, and any shortening forces another codeword to lengthen, so the expected length cannot improve.
+>
+> Formally, $H(p)=-\sum_i p_i\log p_i$ is maximized on the simplex at $p_i=\dfrac{1}{k}$, with value $\log_2 k$. Shannon's theorem says the optimal per-symbol length approaches $H$, so maximal entropy means maximal length. The naive code already uses about $\log_2 k$ bits per symbol and therefore attains this bound.
 
 **4. Why must the lower-bound proof first fix the signature $(n_1,\dots,n_k)$? Why not apply the uniform lemma to the whole message space?**
 
-Reference answer: The distribution over messages is **not uniform** — probabilities differ enormously (in the example, $\dfrac{49}{64}$ versus $\dfrac{1}{64}$). The uniform lemma does not apply.
-
-Conditioning on a signature makes all strings with that signature equally likely, each with probability $p_1^{n_1}\cdots p_k^{n_k}$, so they become $M$ equiprobable objects and the lemma gives $\log M-O(1)$. What remains is to argue that some signature family occurs with high probability — that is typicality, which guarantees $\dfrac{n_i}{n}\approx p_i$ and hence $\log M\approx nH(p)$.
+> **Reference answer**: The distribution over messages is **not uniform** — probabilities differ enormously (in the example, $\dfrac{49}{64}$ versus $\dfrac{1}{64}$). The uniform lemma does not apply.
+>
+> Conditioning on a signature makes all strings with that signature equally likely, each with probability $p_1^{n_1}\cdots p_k^{n_k}$, so they become $M$ equiprobable objects and the lemma gives $\log M-O(1)$. What remains is to argue that some signature family occurs with high probability — that is typicality, which guarantees $\dfrac{n_i}{n}\approx p_i$ and hence $\log M\approx nH(p)$.
 
 **5. Derive $\log M=nH(\dfrac{n_1}{n},\dots,\dfrac{n_k}{n})+O(\log n)$ with Stirling's formula, and identify where $\sum_i n_i=n$ is used.**
 
-Reference answer:
-
-$$
-\log M=\log n!-\sum_i\log n_i!
-=n\log n-n\log e-\sum_i\big(n_i\log n_i-n_i\log e\big)+O(\log n).
-$$
-
-The exponential terms are $-n\log e$ and $+\big(\sum_i n_i\big)\log e$. **This is the only place where $\sum_i n_i=n$ is used**; they cancel, leaving
-
-$$
-\log M=n\log n-\sum_i n_i\log n_i+O(\log n).
-$$
-
-Writing $n=\sum_i n_i$,
-
-$$
-\log M=\sum_i n_i\log\frac{n}{n_i}+O(\log n)
-=n\left(-\sum_i\frac{n_i}{n}\log\frac{n_i}{n}\right)+O(\log n)=nH\!\left(\frac{n_1}{n},\dots,\frac{n_k}{n}\right)+O(\log n).
-$$
-
-The $O(\log n)$ comes from the error term in Stirling; the $\sqrt{2\pi n}$ factor contributes only $O(\log n)$ after taking logs, which is absorbed by $o(n)$.
+> **Reference answer**: 
+>
+> $$
+> \log M=\log n!-\sum_i\log n_i!
+> =n\log n-n\log e-\sum_i\big(n_i\log n_i-n_i\log e\big)+O(\log n).
+> $$
+>
+> The exponential terms are $-n\log e$ and $+\big(\sum_i n_i\big)\log e$. **This is the only place where $\sum_i n_i=n$ is used**; they cancel, leaving
+>
+> $$
+> \log M=n\log n-\sum_i n_i\log n_i+O(\log n).
+> $$
+>
+> Writing $n=\sum_i n_i$,
+>
+> $$
+> \log M=\sum_i n_i\log\frac{n}{n_i}+O(\log n)
+> =n\left(-\sum_i\frac{n_i}{n}\log\frac{n_i}{n}\right)+O(\log n)=nH\!\left(\frac{n_1}{n},\dots,\frac{n_k}{n}\right)+O(\log n).
+> $$
+>
+> The $O(\log n)$ comes from the error term in Stirling; the $\sqrt{2\pi n}$ factor contributes only $O(\log n)$ after taking logs, which is absorbed by $o(n)$.
 
 **6. In the upper bound, why can the $k\log_2 n$ bits for the signature be ignored? The atypical branch costs $n\log_2 k$ bits, so why can that be ignored too?**
 
-Reference answer: The first is $o(n)$: $k$ is fixed and $\log_2 n$ grows far slower than $n$, so $k\log_2 n=o(n)$ and it fits inside the $nH\pm o(n)$ slack.
-
-The second looks linear, but it is used only on atypical strings, an event of probability $O(\dfrac{k}{\varepsilon^2n})$ by Chebyshev. Multiplying,
-
-$$
-\frac{k}{\varepsilon^2 n}\cdot n\log_2 k=\frac{k\log_2 k}{\varepsilon^2},
-$$
-
-which is independent of $n$, hence a constant and also $o(n)$. The key is that **atypicality is rare**: however wasteful the fallback, its contribution to the expectation vanishes.
+> **Reference answer**: The first is $o(n)$: $k$ is fixed and $\log_2 n$ grows far slower than $n$, so $k\log_2 n=o(n)$ and it fits inside the $nH\pm o(n)$ slack.
+>
+> The second looks linear, but it is used only on atypical strings, an event of probability $O(\dfrac{k}{\varepsilon^2n})$ by Chebyshev. Multiplying,
+>
+> $$
+> \frac{k}{\varepsilon^2 n}\cdot n\log_2 k=\frac{k\log_2 k}{\varepsilon^2},
+> $$
+>
+> which is independent of $n$, hence a constant and also $o(n)$. The key is that **atypicality is rare**: however wasteful the fallback, its contribution to the expectation vanishes.
 
 **7. The theorem says the optimal length is $nH$. Why can this code not be used to compress a file?**
 
-Reference answer: The coding function is a codebook assigning a codeword to every message in $A^n$. There are $k^n$ messages, exponentially many, so storing and searching the table is infeasible, and the sender must know the whole message before encoding.
-
-Practical schemes must be incremental and decodable on the fly. Huffman codes use one tree of size comparable to the alphabet, encoding each symbol independently and decoding by walking the tree, with storage and time depending only on $k$. The price is that Huffman achieves between $H$ and $H+1$ bits per symbol rather than the asymptotic $H+o(1)$ — usually an acceptable trade.
+> **Reference answer**: The coding function is a codebook assigning a codeword to every message in $A^n$. There are $k^n$ messages, exponentially many, so storing and searching the table is infeasible, and the sender must know the whole message before encoding.
+>
+> Practical schemes must be incremental and decodable on the fly. Huffman codes use one tree of size comparable to the alphabet, encoding each symbol independently and decoding by walking the tree, with storage and time depending only on $k$. The price is that Huffman achieves between $H$ and $H+1$ bits per symbol rather than the asymptotic $H+o(1)$ — usually an acceptable trade.
 
 ## Relation to neighbouring lectures
 

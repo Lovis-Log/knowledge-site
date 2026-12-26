@@ -2,7 +2,7 @@
 slug: "03-linear-transformations"
 title: "Linear Transformations and Matrices: Just Watch the Two Basis Vectors"
 summary: "A linear transformation moves space while keeping grid lines parallel and evenly spaced and the origin fixed. It is fully determined by where î and ĵ land — stack those four numbers into columns and matrix-vector multiplication is nothing but \"use the coordinates as weights and add the columns.\""
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [linear-transformation, matrix, basis-vectors, matrix-vector-product]
@@ -23,6 +23,8 @@ The question becomes: how do you describe "moving space" with numbers?
 The answer is startlingly small: **record only where the two basis vectors land**. Four numbers, arranged in a $2\times2$ table, is a matrix. And the rule for matrix-vector multiplication — the one usually memorized — is just "weight the columns by the coordinates and add."
 
 Once that clicks, a matrix stops being a grid of numbers to process and becomes **an action on space**.
+
+> **Key takeaway**: A linear transformation keeps the grid parallel and evenly spaced with the origin fixed, and is determined entirely by where $\hat{\imath}$ and $\hat{\jmath}$ land; placing those landings as columns gives the matrix, and matrix-vector multiplication just weights the columns by coordinates.
 
 ## Timeline
 
@@ -153,6 +155,12 @@ $$
 
 A shear looks like pushing a stack of paper sideways: horizontal lines stay horizontal, vertical lines tilt, and the further right you go the further they lean.
 
+Drag the landings of $\hat{\imath}$ and $\hat{\jmath}$ or switch the rotation, shear, and singular presets to see the whole grid deform while staying parallel and evenly spaced, and read off the two columns and signed area.
+
+```interactive
+scene: linear-transform
+```
+
 ## Reading a transformation off a matrix
 
 Go the other way: given a matrix, say with columns $(1,2)$ and $(3,1)$, how do you picture it?
@@ -171,6 +179,8 @@ Geometrically: **two-dimensional space collapses into one dimension**.
 
 This reappears when determinants arrive: a zero determinant is precisely the algebraic signature of space being flattened.
 
+> **Pitfall**: "Lines stay lines" alone is not enough for linearity—the origin must stay fixed and the grid must remain parallel and evenly spaced; when the two columns are linearly dependent the whole plane collapses onto a line, the geometric version of $\det=0$.
+
 ## What this chapter establishes
 
 - A transformation is a function; the word is chosen to suggest motion in space.
@@ -187,20 +197,20 @@ This reappears when determinants arrive: a zero determinant is precisely the alg
 
 **1. Why does recording the two basis vectors' landing spots suffice?**
 
-Answer: because every vector is uniquely $\vec v = x\hat{\imath}+y\hat{\jmath}$, and linearity guarantees "the image of a combination equals the combination of the images," so $T(\vec v)=xT(\hat{\imath})+yT(\hat{\jmath})$. Knowing $T(\hat{\imath})$ and $T(\hat{\jmath})$ therefore fixes every vector's image — which is why four numbers are enough.
+> **Reference answer**: because every vector is uniquely $\vec v = x\hat{\imath}+y\hat{\jmath}$, and linearity guarantees "the image of a combination equals the combination of the images," so $T(\vec v)=xT(\hat{\imath})+yT(\hat{\jmath})$. Knowing $T(\hat{\imath})$ and $T(\hat{\jmath})$ therefore fixes every vector's image — which is why four numbers are enough.
 
 **2. Why is "lines stay lines" insufficient to define linearity? What else is needed?**
 
-Answer: the origin must also stay fixed, and more strongly the grid must stay parallel and evenly spaced. Some maps keep horizontal and vertical grid lines straight while bending a diagonal into a curve (their restrictions to the axes happen to be linear). And even if all lines stayed straight, a translation would move the origin and fail linearity, since a linear map must send zero to zero. The correct criterion is "grid lines parallel and evenly spaced, origin fixed."
+> **Reference answer**: the origin must also stay fixed, and more strongly the grid must stay parallel and evenly spaced. Some maps keep horizontal and vertical grid lines straight while bending a diagonal into a curve (their restrictions to the axes happen to be linear). And even if all lines stayed straight, a translation would move the origin and fail linearity, since a linear map must send zero to zero. The correct criterion is "grid lines parallel and evenly spaced, origin fixed."
 
 **3. Where does the formula $\begin{bmatrix}a&b\\c&d\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}ax+by\\cx+dy\end{bmatrix}$ come from?**
 
-Answer: from weighting the columns. The first column $(a,c)$ is where $\hat{\imath}$ lands and the second $(b,d)$ where $\hat{\jmath}$ lands. The vector $(x,y)$ means $x\hat{\imath}+y\hat{\jmath}$, and linearity sends it to $x(a,c)+y(b,d)$, which is $(ax+by,\,cx+dy)$ term by term. So the formula is not a convention but a direct translation of "the basis vectors determine the map."
+> **Reference answer**: from weighting the columns. The first column $(a,c)$ is where $\hat{\imath}$ lands and the second $(b,d)$ where $\hat{\jmath}$ lands. The vector $(x,y)$ means $x\hat{\imath}+y\hat{\jmath}$, and linearity sends it to $x(a,c)+y(b,d)$, which is $(ax+by,\,cx+dy)$ term by term. So the formula is not a convention but a direct translation of "the basis vectors determine the map."
 
 **4. Why does matrix multiplication always send the zero vector to zero, and how does that relate to the fixed origin?**
 
-Answer: substituting $(x,y)=(0,0)$ gives $(a\cdot0+b\cdot0,\ c\cdot0+d\cdot0)=(0,0)$; any matrix times zero is zero. This is the algebraic face of the geometric requirement that the origin stay fixed. It also explains why a translation — which moves the origin — cannot be written as matrix multiplication, except by tricks such as homogeneous coordinates.
+> **Reference answer**: substituting $(x,y)=(0,0)$ gives $(a\cdot0+b\cdot0,\ c\cdot0+d\cdot0)=(0,0)$; any matrix times zero is zero. This is the algebraic face of the geometric requirement that the origin stay fixed. It also explains why a translation — which moves the origin — cannot be written as matrix multiplication, except by tricks such as homogeneous coordinates.
 
 **5. If the matrix's two columns are linearly dependent, what happens geometrically, and why?**
 
-Answer: the whole plane is flattened onto a single line through the origin. The columns are the images of the basis vectors, so collinear columns mean only one independent direction survives after the map; the image of $x\hat{\imath}+y\hat{\jmath}$ lies on that line. This is also the geometric reason such a map is not invertible: flattening destroys information that cannot be recovered.
+> **Reference answer**: the whole plane is flattened onto a single line through the origin. The columns are the images of the basis vectors, so collinear columns mean only one independent direction survives after the map; the image of $x\hat{\imath}+y\hat{\jmath}$ lies on that line. This is also the geometric reason such a map is not invertible: flattening destroys information that cannot be recovered.

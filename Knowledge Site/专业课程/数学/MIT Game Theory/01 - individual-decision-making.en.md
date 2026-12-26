@@ -2,7 +2,7 @@
 slug: "01-individual-decision-making"
 title: "Individual Decision Making: From Preferences to Expected Utility"
 summary: "Game theory studies people whose decisions interact. Before adding interaction, the course isolates a single decision maker: under certainty utility is only an ordering, while under uncertainty the numbers themselves start to matter."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -33,22 +33,13 @@ One person, one set of preferences, two different notions of utility. That line 
 | --- | --- |
 | 0:21 | Myerson's and Aumann's definitions of game theory |
 | 1:12 | The beauty contest: guess closest to two-thirds of the average |
-| 2:24 | Round one: average about 36, winning guess about 24 |
-| 4:06 | Round two: average 21, winning guess 14 |
 | 5:00 | The infinite regress of interactive reasoning |
-| 6:00 | How preferences and stakes distort predictions |
 | 12:17 | Rationality as consistency, not as preference content |
-| 17:02 | A three-way choice problem at a cafe |
 | 19:12 | Preferences defined by choice behaviour |
 | 20:44 | Ordinal utility and its non-uniqueness |
-| 25:10 | Decision making under uncertainty |
 | 28:35 | Forming beliefs in the face of uncertainty |
-| 29:55 | The expected utility assumption and its limits |
 | 33:23 | Cardinal utility and the VNM function |
-| 36:07 | Expected utility for walking versus the subway |
 | 41:11 | The VNM setting: outcome set $Z$ and lotteries $\Delta Z$ |
-| 45:50 | Lotteries and expected utility defined |
-| 51:46 | Money lotteries as a special case |
 | 55:29 | Concavity and risk aversion |
 
 ## What game theory is
@@ -65,7 +56,7 @@ Ball unpacks it from the easiest word to the hardest.
 
 In ordinary speech, saying "it is so irrational for that person to support that candidate" evaluates the **content of their preferences**. Game theory never says that. In the rational choice model, **preferences cannot be irrational** — if you like chocolate ice cream, that is simply what you like; how much weight you put on income versus leisure is your business. What can be irrational is a **choice**: if your preference is chocolate and you order vanilla, that is irrational, because you are not maximising your own objective.
 
-So the operative meaning of rationality here is **consistency**: the agent acts with an eye to some coherent objective. Ball is candid that he has only moved the burden from "rational" to "consistent", and that this assumption also holds sometimes and fails sometimes. Over a lifetime, your preferences at twenty differ from your preferences at two, and the model would be a poor description; over today and tomorrow, it is a very good one.
+> **Key takeaway**: So the operative meaning of rationality here is **consistency**: the agent acts with an eye to some coherent objective. Ball is candid that he has only moved the burden from "rational" to "consistent", and that this assumption also holds sometimes and fails sometimes. Over a lifetime, your preferences at twenty differ from your preferences at two, and the model would be a poor description; over today and tomorrow, it is a very good one.
 
 **Interacting.** This is what separates game theory from other decision problems. It is not that many people are choosing — on a morning commute everyone chooses when to leave, but your choice and mine do not affect each other, so that is not a game. The distinguishing feature is **strategic interdependence**: when I choose, I must take account of what you will do, because your action changes my outcome. Penalty kicks and tennis serves are the cleanest illustration. There is no inherent reason to shoot left rather than right; it depends on which way the keeper dives.
 
@@ -128,7 +119,7 @@ Two consequences follow:
 - The same preferences have **infinitely many** utility representations.
 - The **units and magnitudes carry no meaning**. People sometimes call the unit a "util", but from the preference standpoint the claim "I like coffee more in this world than in that one" has no content — the two numberings are two notations for one fact.
 
-A student raises a modelling trap: if tea makes you miserable, must you include a "drink nothing" option? Yes. When you write down a choice problem, **every available option belongs in the set**. And if you can order both coffee and espresso, the bundle is a separate option in its own right, not something to be fudged by adding two utilities together.
+> **Pitfall**: A question in class exposed a modelling trap: if tea makes you miserable, should you add a "nothing" option? Yes. When writing down a choice problem, **every possible option must be in the set**; if you can order coffee and also coffee-plus-espresso, then "coffee plus espresso" is a separate option and cannot be fudged by adding two utilities.
 
 ## Individual decision making: uncertainty
 
@@ -158,21 +149,21 @@ Ball is explicit that this is an **assumption**, not a theorem. The lecture note
 
 ### Walking or the subway: a worked example
 
-With sunny probability $p$,
+> **Derivation** With sunny probability $p$,
+>
+> $$
+> U(W)=7p+2(1-p)=2+5p,\qquad U(T)=5p+5(1-p)=5 .
+> $$
+>
+> The subway's expected utility is 5 regardless of the weather, since it pays 5 either way. Walking rises linearly in $p$. Comparing,
+>
+> $$
+> 2+5p \ge 5 \iff p \ge \frac{3}{5}.
+> $$
+>
+> So you walk whenever you believe the chance of sun exceeds 60 percent.
 
-$$
-U(W)=7p+2(1-p)=2+5p,\qquad U(T)=5p+5(1-p)=5 .
-$$
-
-The subway's expected utility is 5 regardless of the weather, since it pays 5 either way. Walking rises linearly in $p$. Comparing,
-
-$$
-2+5p \ge 5 \iff p \ge \tfrac{3}{5}.
-$$
-
-So you walk whenever you believe the chance of sun exceeds 60 percent.
-
-A student asks what happens exactly at $p=\tfrac{3}{5}$. Ball concedes the board was written loosely and gives the correct statement: there are **three** possibilities — strictly prefer walking, strictly prefer the subway, or be **indifferent**. At $p=\tfrac{3}{5}$ both expected utilities equal 5, so there is no intrinsic reason to favour either; the person might randomise, might pick one, might pick the other, and the model takes no position on behaviour under indifference.
+A student asks what happens exactly at $p=\dfrac{3}{5}$. Ball concedes the board was written loosely and gives the correct statement: there are **three** possibilities — strictly prefer walking, strictly prefer the subway, or be **indifferent**. At $p=\dfrac{3}{5}$ both expected utilities equal 5, so there is no intrinsic reason to favour either; the person might randomise, might pick one, might pick the other, and the model takes no position on behaviour under indifference.
 
 Where did the 60 percent come from? From the numbers in the utility table. Raise the sunny-walking payoff from 7 to 700 and you walk unless rain is nearly certain. **That is precisely what cardinal utility means: the magnitudes change the conclusion.**
 
@@ -185,7 +176,7 @@ The earlier claim that numbers are meaningless is not contradicted here; the set
 
 Why must the second be cardinal? Because expected utility takes a weighted average. If $u(W\mid\text{sun})$ changes from 7 to 700, then $7p+2(1-p)$ becomes $700p+2(1-p)$ and the answer flips. **Anything that gets averaged must support addition and multiplication, and therefore must treat its values as meaningful.**
 
-Almost the entire course lives under uncertainty, so its utility functions are cardinal. The formal name is the **Von Neumann–Morgenstern utility function**, or VNM.
+> **Key takeaway**: Almost the entire course lives under uncertainty, so its utility functions are cardinal. The formal name is the **Von Neumann–Morgenstern utility function**, or VNM.
 
 ## The VNM setting
 
@@ -294,24 +285,24 @@ If $u$ is convex the person is risk loving; if $u$ is linear, so that utility is
 
 **1. A classmate objects: "I don't buy the rationality assumption, because I know plenty of people who buy lottery tickets that obviously lose money." Does the objection land?**
 
-Not really. Buying a ticket can be perfectly consistent: if the days spent imagining the win are worth enough to that person, then under their utility function the ticket maximises expected utility. Game theory does not police preference content; it requires choices to be consistent with preferences. A sharper objection would be **inconsistency** — the same person buying lottery tickets (risk loving) and full insurance (risk averse) with no belief difference to explain it. Behavioural economics documents such patterns; that is a separate argument.
+> **Reference answer**: Not really. Buying a ticket can be perfectly consistent: if the days spent imagining the win are worth enough to that person, then under their utility function the ticket maximises expected utility. Game theory does not police preference content; it requires choices to be consistent with preferences. A sharper objection would be **inconsistency** — the same person buying lottery tickets (risk loving) and full insurance (risk averse) with no belief difference to explain it. Behavioural economics documents such patterns; that is a separate argument.
 
 **2. Under ordinal utility, $u(C)=5,u(E)=4,u(T)=1$ and $u'(C)=100,u'(E)=50,u'(T)=0$ represent the same preferences. What about $u''(C)=5,u''(E)=4.9,u''(T)=1$?**
 
-Also the same preferences. The only test is whether the induced pairwise comparisons agree, and all three order $C \succ E \succ T$. Note that $u'$ stretches the gap between $C$ and $E$ from 1 to 50 and $u''$ compresses it to 0.1; in an ordinal world that is meaningless. Under uncertainty those gaps would enter an expected-utility comparison, and the three functions would no longer be equivalent.
+> **Reference answer**: Also the same preferences. The only test is whether the induced pairwise comparisons agree, and all three order $C \succ E \succ T$. Note that $u'$ stretches the gap between $C$ and $E$ from 1 to 50 and $u''$ compresses it to 0.1; in an ordinal world that is meaningless. Under uncertainty those gaps would enter an expected-utility comparison, and the three functions would no longer be equivalent.
 
 **3. In the walking example, if the sunny payoff to walking rises to 12 with everything else unchanged, what is the new threshold?**
 
-$U(W)=12p+2(1-p)=2+10p$, so $2+10p\ge 5$ gives $p\ge 0.3$. The threshold falls from 60 to 30 percent: raising the sunny payoff from 7 to 12 makes this person willing to walk even when they expect rain more often than not. This is cardinal utility doing visible work.
+> **Reference answer**: $U(W)=12p+2(1-p)=2+10p$, so $2+10p\ge 5$ gives $p\ge 0.3$. The threshold falls from 60 to 30 percent: raising the sunny payoff from 7 to 12 makes this person willing to walk even when they expect rain more often than not. This is cardinal utility doing visible work.
 
 **4. Why does the VNM outcome set have four elements rather than two (walk, subway)?**
 
-Because an outcome must record the full combination of action and state. Walking in sun and walking in rain are different consequences with utilities 7 and 2. With only two outcomes you could not express that the same action pays differently in different states, and expected utility could not be computed at all. Confusing **actions** with **outcomes** is the most common beginner's modelling error here.
+> **Reference answer**: Because an outcome must record the full combination of action and state. Walking in sun and walking in rain are different consequences with utilities 7 and 2. With only two outcomes you could not express that the same action pays differently in different states, and expected utility could not be computed at all. Confusing **actions** with **outcomes** is the most common beginner's modelling error here.
 
 **5. What shape does a risk-neutral utility function have, and which lottery would such a person pick above?**
 
-Linear: $u(x)=ax+b$ with $a>0$. Then $U(p)=a\sum p_i z_i+b$, a monotone transform of expected money, so maximising expected utility is the same as maximising expected money. This person picks B, whose expected value of 10 beats A's 9.90. Only strict concavity produces the willingness to trade expected value for lower variance.
+> **Reference answer**: Linear: $u(x)=ax+b$ with $a>0$. Then $U(p)=a\sum p_i z_i+b$, a monotone transform of expected money, so maximising expected utility is the same as maximising expected money. This person picks B, whose expected value of 10 beats A's 9.90. Only strict concavity produces the willingness to trade expected value for lower variance.
 
 **6. Why did some students guess 100 in the classroom game, and what does that reveal about modelling?**
 
-Their objective was not to win but to scramble the result and amuse their friends. The model's **preference specification** was wrong for them: assuming everyone maximises the probability of winning produces systematically bad predictions. The lesson is to establish participants' actual objectives before writing the game, and to watch the **stakes** — when the prize is pride, mischief is cheap; when it is a hundred thousand dollars, almost nobody sabotages. Extrapolating lab results to the world usually goes wrong exactly here.
+> **Reference answer**: Their objective was not to win but to scramble the result and amuse their friends. The model's **preference specification** was wrong for them: assuming everyone maximises the probability of winning produces systematically bad predictions. The lesson is to establish participants' actual objectives before writing the game, and to watch the **stakes** — when the prize is pride, mischief is cheap; when it is a hundred thousand dollars, almost nobody sabotages. Extrapolating lab results to the world usually goes wrong exactly here.

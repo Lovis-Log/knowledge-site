@@ -2,7 +2,7 @@
 slug: "34-final-review"
 title: "Final Review: Six Old Problems That Span the Course"
 summary: "From rank and solvability, four subspaces, and matrix multiplication to orthogonal projection, Markov processes, and least squares, every problem traces back to the same four-subspace picture."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -28,23 +28,13 @@ Below, the problems are grouped by type. The point is not the answer but **what 
 | Time | Topic |
 | --- | --- |
 | 0:07 | The format of the final review |
-| 1:18 | Problem one: inferring $m,n,r$ from $Ax=b$ |
 | 3:26 | Pivots and solvability |
-| 5:01 | Constructing a matrix with prescribed properties |
-| 7:33 | Invertibility and the rank of $A^{\mathsf T}A$ |
 | 10:26 | The nullspace of $A^{\mathsf T}A$ |
-| 14:40 | $A^{\mathsf T}y=c$ and the nullspace of $A^{\mathsf T}$ |
 | 17:06 | Dimensions of the four subspaces |
-| 18:28 | Combinations, independence, nullspace |
 | 21:29 | Uniqueness is decided by the nullspace |
-| 22:53 | Nearest point and projection |
 | 25:02 | Eigenvalues, trace, determinant |
-| 26:54 | Steady state of a Markov matrix |
-| 28:22 | Computing the steady state eigenvector |
 | 32:16 | Building a matrix from its properties |
-| 34:26 | Using $S\Lambda S^{-1}$ |
 | 35:43 | Orthogonal eigenvectors without symmetry |
-| 38:49 | Least squares solution and residual |
 | 41:07 | Changing $b$ so the least squares solution changes |
 
 ## Type one: recover m, n, r from solvability
@@ -106,25 +96,26 @@ False. $AA^{\mathsf T}$ is $3\times3$ but has rank $r=n<3$, so it is singular an
 
 In the example, the first row of $AA^{\mathsf T}$ is entirely zero, so it certainly is not positive definite.
 
-## Type three: proving $A^{\mathsf T}y=c$ is always solvable
+> **Proof**: $A^{mathsf T}y=c$ is always solvable
+>
+> $A^{\mathsf T}$ is $n\times3$. Since the columns of $A$ are independent, the rows of $A^{\mathsf T}$ are independent, so
+>
+> $$
+> \operatorname{rank}(A^{\mathsf T})=n.
+> $$
+>
+> Full row rank means every right side is solvable.
+>
+> Why infinitely many? The null space of $A^{\mathsf T}$ has dimension
+>
+> $$
+> m-r=3-r>0.
+> $$
+>
+> So once one solution exists, adding any null-space vector gives another.
+>
+> > This problem combines two facts: full row rank implies solvability, and the left null space has dimension $m-r$.
 
-$A^{\mathsf T}$ is $n\times3$. Since the columns of $A$ are independent, the rows of $A^{\mathsf T}$ are independent, so
-
-$$
-\operatorname{rank}(A^{\mathsf T})=n.
-$$
-
-Full row rank means every right side is solvable.
-
-Why infinitely many? The null space of $A^{\mathsf T}$ has dimension
-
-$$
-m-r=3-r>0.
-$$
-
-So once one solution exists, adding any null-space vector gives another.
-
-> This problem combines two facts: full row rank implies solvability, and the left null space has dimension $m-r$.
 
 ## Type four: matrix multiplication and null spaces
 
@@ -265,7 +256,7 @@ $$
 Solving the normal equations:
 
 $$
-\hat x=\begin{bmatrix}11/3\\-1\end{bmatrix}.
+\hat x=\begin{bmatrix}\frac{11}{3}\\-1\end{bmatrix}.
 $$
 
 ### 2. The projection
@@ -275,7 +266,7 @@ The projection is the optimal combination:
 $$
 p=A\hat x=\frac{11}{3}\begin{bmatrix}1\\1\\1\end{bmatrix}
 -\begin{bmatrix}0\\1\\2\end{bmatrix}
-=\begin{bmatrix}11/3\\8/3\\5/3\end{bmatrix}.
+=\begin{bmatrix}\frac{11}{3}\\\frac{8}{3}\\\frac{5}{3}\end{bmatrix}.
 $$
 
 ### 3. The corresponding line
@@ -309,6 +300,8 @@ So $b'$ is orthogonal to both columns, its projection is zero, and the least-squ
 
 ## One thread through the whole course
 
+> **Key takeaway**: One thread runs through the course: rank governs solvability and uniqueness, the four subspaces organize coordinates, and SVD reduces a general matrix to diagonal form.
+
 Put together, the problems repeat a single pattern:
 
 1. **Rank governs everything**: solvability, uniqueness, and the kind of inverse all follow from how $r$ compares with $m$ and $n$.
@@ -318,35 +311,37 @@ Put together, the problems repeat a single pattern:
 5. **Special matrices have special spectra**: symmetric (real, orthogonal eigenvectors), skew-symmetric (purely imaginary), orthogonal (unit modulus), projection ($0$ or $1$), Markov ($1$ and no larger).
 6. **SVD reduces any matrix to diagonal form**: pseudoinverses, least squares, and bases for all four subspaces follow from it.
 
+> **Pitfall**: Revising as isolated formulas: for every problem first ask about rank and the four subspaces, then choose projection, eigenvalues, or SVD.
+
 ## Check your understanding
 
 **1. How do "one right side unsolvable, another uniquely solvable" imply $r=n<m$?**
 
-Reference answer: The right side is a three-dimensional vector, so $m=3$. The existence of an unsolvable right side $Ax=(1,0,0)^{\mathsf T}$ means $A$ cannot be solved for every $\mathbf b\in\mathbb R^3$; the column space is not all of $\mathbb R^3$, hence $r<m$, i.e. $r<3$. On the other hand $Ax=(0,1,0)^{\mathsf T}$ has exactly one solution, so the null space is trivial (otherwise adding any null-space vector would produce more solutions) and the columns are independent, $r=n$. Combining gives $r=n<3$. Here $n$ may be $1$ or $2$, but it must equal $r$.
+> **Reference answer**: The right side is a three-dimensional vector, so $m=3$. The existence of an unsolvable right side $Ax=(1,0,0)^{\mathsf T}$ means $A$ cannot be solved for every $\mathbf b\in\mathbb R^3$; the column space is not all of $\mathbb R^3$, hence $r<m$, i.e. $r<3$. On the other hand $Ax=(0,1,0)^{\mathsf T}$ has exactly one solution, so the null space is trivial (otherwise adding any null-space vector would produce more solutions) and the columns are independent, $r=n$. Combining gives $r=n<3$. Here $n$ may be $1$ or $2$, but it must equal $r$.
 
 **2. Why is $A^{\mathsf T}A$ invertible while $AA^{\mathsf T}$ is not positive definite?**
 
-Reference answer: $A$ is $3\times n$ with $r=n$, so its columns are independent and $A^{\mathsf T}A$ is $n\times n$ of full rank, hence invertible; it is even positive definite, since $x^{\mathsf T}A^{\mathsf T}Ax=\lVert Ax\rVert^2>0$ for $x\ne0$. But $AA^{\mathsf T}$ is $3\times3$ with rank $r=n<3$, so it is singular, has a zero eigenvalue, and is at most positive semidefinite — never positive definite. The two products differ in both size and rank and cannot be treated interchangeably; they are both invertible only when $A$ is square and invertible.
+> **Reference answer**: $A$ is $3\times n$ with $r=n$, so its columns are independent and $A^{\mathsf T}A$ is $n\times n$ of full rank, hence invertible; it is even positive definite, since $x^{\mathsf T}A^{\mathsf T}Ax=\lVert Ax\rVert^2>0$ for $x\ne0$. But $AA^{\mathsf T}$ is $3\times3$ with rank $r=n<3$, so it is singular, has a zero eigenvalue, and is at most positive semidefinite — never positive definite. The two products differ in both size and rank and cannot be treated interchangeably; they are both invertible only when $A$ is square and invertible.
 
 **3. If $v_1-v_2+v_3=0$, is the solution of $Ax=v_1$ unique? Why?**
 
-Reference answer: No. The condition says $Ac=v_1-v_2+v_3=0$ for $c=(1,-1,1)^{\mathsf T}$, so $c\in N(A)$ and $c\ne0$ — the null space is nontrivial. The system $Ax=v_1$ has the obvious solution $x=e_1=(1,0,0)^{\mathsf T}$ (the coefficient on the first column); then for every $k$,
-$$
-A(e_1+kc)=v_1+k\cdot0=v_1,
-$$
-giving infinitely many solutions. Uniqueness is equivalent to a trivial null space, which fails here.
+> **Reference answer**: No. The condition says $Ac=v_1-v_2+v_3=0$ for $c=(1,-1,1)^{\mathsf T}$, so $c\in N(A)$ and $c\ne0$ — the null space is nontrivial. The system $Ax=v_1$ has the obvious solution $x=e_1=(1,0,0)^{\mathsf T}$ (the coefficient on the first column); then for every $k$,
+> $$
+> A(e_1+kc)=v_1+k\cdot0=v_1,
+> $$
+> giving infinitely many solutions. Uniqueness is equivalent to a trivial null space, which fails here.
 
 **4. Why do eigenvectors of a Markov matrix for eigenvalues other than $1$ have zero component sum, and how does that determine the steady-state coefficient?**
 
-Reference answer: A Markov matrix has columns summing to $1$, i.e. $\mathbf 1^{\mathsf T}A=\mathbf 1^{\mathsf T}$. For $Ax_i=\lambda_ix_i$, left-multiply by $\mathbf 1^{\mathsf T}$:
-$$
-\lambda_i\mathbf 1^{\mathsf T}x_i=\mathbf 1^{\mathsf T}Ax_i=\mathbf 1^{\mathsf T}x_i,
-$$
-so $(\lambda_i-1)\mathbf 1^{\mathsf T}x_i=0$. If $\lambda_i\ne1$, then $\mathbf 1^{\mathsf T}x_i=0$: the components sum to zero. To get the steady-state coefficient, sum the components on both sides of $u_0=\sum c_ix_i$: every non-$1$ term contributes zero, leaving $c_2\mathbf 1^{\mathsf T}x_2=\mathbf 1^{\mathsf T}u_0$, so $c_2=\mathbf 1^{\mathsf T}u_0/\mathbf 1^{\mathsf T}x_2=\dfrac{10}{10}=1$. This avoids solving for the coefficients directly.
+> **Reference answer**: A Markov matrix has columns summing to $1$, i.e. $\mathbf 1^{\mathsf T}A=\mathbf 1^{\mathsf T}$. For $Ax_i=\lambda_ix_i$, left-multiply by $\mathbf 1^{\mathsf T}$:
+> $$
+> \lambda_i\mathbf 1^{\mathsf T}x_i=\mathbf 1^{\mathsf T}Ax_i=\mathbf 1^{\mathsf T}x_i,
+> $$
+> so $(\lambda_i-1)\mathbf 1^{\mathsf T}x_i=0$. If $\lambda_i\ne1$, then $\mathbf 1^{\mathsf T}x_i=0$: the components sum to zero. To get the steady-state coefficient, sum the components on both sides of $u_0=\sum c_ix_i$: every non-$1$ term contributes zero, leaving $c_2\mathbf 1^{\mathsf T}x_2=\mathbf 1^{\mathsf T}u_0$, so $c_2=\mathbf 1^{\mathsf T}u_0/\mathbf 1^{\mathsf T}x_2=\dfrac{10}{10}=1$. This avoids solving for the coefficients directly.
 
 **5. What is the exact condition for the least-squares solution to be zero, and how do you construct such a $b$?**
 
-Reference answer: The least-squares solution satisfies the normal equations $A^{\mathsf T}A\hat x=A^{\mathsf T}b$, so $\hat x=0$ exactly when $A^{\mathsf T}b=0$, i.e. $b$ is orthogonal to every column of $A$ — equivalently $b\in N(A^{\mathsf T})$ (the left null space), or $b\perp C(A)$. To construct one, take a nonzero left-null-space vector: here the columns of $A$ are $(1,1,1)^{\mathsf T}$ and $(0,1,2)^{\mathsf T}$, so solve $b_1+b_2+b_3=0$ and $b_2+2b_3=0$; setting $b_3=1$ gives $b_2=-2$, $b_1=1$, so $b'=(1,-2,1)^{\mathsf T}$. Then the projection $p=A\hat x=0$ and the least-squares solution is $\hat x=0$.
+> **Reference answer**: The least-squares solution satisfies the normal equations $A^{\mathsf T}A\hat x=A^{\mathsf T}b$, so $\hat x=0$ exactly when $A^{\mathsf T}b=0$, i.e. $b$ is orthogonal to every column of $A$ — equivalently $b\in N(A^{\mathsf T})$ (the left null space), or $b\perp C(A)$. To construct one, take a nonzero left-null-space vector: here the columns of $A$ are $(1,1,1)^{\mathsf T}$ and $(0,1,2)^{\mathsf T}$, so solve $b_1+b_2+b_3=0$ and $b_2+2b_3=0$; setting $b_3=1$ gives $b_2=-2$, $b_1=1$, so $b'=(1,-2,1)^{\mathsf T}$. Then the projection $p=A\hat x=0$ and the least-squares solution is $\hat x=0$.
 
 ## Closing
 

@@ -2,7 +2,7 @@
 slug: "24-quiz-2-review"
 title: "Quiz 2 Review: Tying Orthogonality, Determinants, and Eigenvalues Together"
 summary: "Seven problem types: projection matrices, projection difference equations, least squares, Gram-Schmidt, eigenvalue identities, tridiagonal recurrences, and a family of matrices."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -32,20 +32,13 @@ Differential equations (6.3) are not on this quiz.
 | Time | Topic |
 | --- | --- |
 | 0:09 | Scope of the review and exam logistics |
-| 3:28 | Working through old exam problems |
 | 6:34 | Eigenvalue questions |
-| 9:41 | Problem type 1: projection onto a line |
 | 13:02 | Expanding in eigenvectors |
-| 16:03 | Problem type 3: least squares through the origin |
 | 19:07 | The key point of least squares |
-| 22:10 | Problem type 4: Gram-Schmidt |
 | 25:17 | What a zero eigenvalue means |
 | 28:22 | Problem type 6: the tridiagonal family |
-| 31:39 | The determinant recurrence |
 | 34:52 | Setting the recurrence to zero |
-| 37:59 | Stability and the signs of $D_n$ |
 | 41:12 | The matrix $A_3$ |
-| 44:17 | Checking with the trace |
 | 47:27 | The determinant of $A_4$ |
 
 
@@ -172,7 +165,7 @@ $$
 
 ### Two pictures, not one
 
-- **The $ty$-plane picture**: the three data points and the fitted line $y=\frac{19}{7}t$. Nothing is projected onto the line here.
+- **The $ty$-plane picture**: the three data points and the fitted line $y=\dfrac{19}{7}t$. Nothing is projected onto the line here.
 - **The vector-space picture**: $b=(4,5,8)$ is projected onto the column space of $A$, which is the line spanned by $(1,2,3)$ in $\mathbb{R}^3$. The projection is $A\hat D$.
 
 The word "projection" in least squares belongs to the second picture.
@@ -239,16 +232,17 @@ $$
 D_1=1,\qquad D_2=\begin{vmatrix}1&1\\1&1\end{vmatrix}=0
 $$
 
-### A first-order system
+> **Derivation**: A first-order system
+>
+> With the vector $\begin{bmatrix}D_n\\D_{n-1}\end{bmatrix}$,
+>
+> $$
+> \begin{bmatrix}D_n\\D_{n-1}\end{bmatrix}
+> =
+> \begin{bmatrix}1&-1\\1&0\end{bmatrix}
+> \begin{bmatrix}D_{n-1}\\D_{n-2}\end{bmatrix}
+> $$
 
-With the vector $\begin{bmatrix}D_n\\D_{n-1}\end{bmatrix}$,
-
-$$
-\begin{bmatrix}D_n\\D_{n-1}\end{bmatrix}
-=
-\begin{bmatrix}1&-1\\1&0\end{bmatrix}
-\begin{bmatrix}D_{n-1}\\D_{n-2}\end{bmatrix}
-$$
 
 ### Eigenvalues
 
@@ -309,6 +303,8 @@ The lecture's conjecture: odd sizes are singular, even sizes are invertible, and
 
 ## Core review
 
+> **Key takeaway**: Projection, least squares, Gram-Schmidt, eigenvalue identities, and the tridiagonal recurrence are repeated uses of one matrix language.
+
 - Projection onto a line: $P=\dfrac{aa^T}{a^Ta}$, rank 1, eigenvalues 1 and 0.
 - A projection difference equation reaches its fixed point after one step.
 - Least squares: solve $A^TA\hat x=A^Tb$; the projection happens in the space where $b$ lives.
@@ -318,6 +314,8 @@ The lecture's conjecture: odd sizes are singular, even sizes are invertible, and
 - For a matrix family, decide invertibility first; the projection may then be trivial.
 
 ## Common misconceptions
+
+> **Pitfall**: Projecting data points onto the fitted line in least squares, skipping the projection subtraction in Gram-Schmidt, or not checking eigenvalues against trace and determinant.
 
 1. **Projecting the data points onto the fitted line in least squares.** The projection is in vector space, not in the scatter plot.
 2. **Skipping the subtraction in Gram-Schmidt.**
@@ -329,39 +327,39 @@ The lecture's conjecture: odd sizes are singular, even sizes are invertible, and
 
 **1. Why is the null space of a rank-one projection $(n-1)$-dimensional?**
 
-Reference answer: $P=\dfrac{aa^T}{a^Ta}$ has every column a multiple of $a$, so $\operatorname{rank}P=1$ (for $a\ne0$). By rank–nullity,
-$$
-\dim N(P)=n-\operatorname{rank}P=n-1 .
-$$
-Geometrically, $P$ projects onto the line $\operatorname{span}\{a\}$; only that direction survives, while the $(n-1)$-dimensional hyperplane perpendicular to $a$ is collapsed to zero. Correspondingly $\lambda=0$ has algebraic multiplicity $n-1$ and $\lambda=1$ has multiplicity 1.
+> **Reference answer**: $P=\dfrac{aa^T}{a^Ta}$ has every column a multiple of $a$, so $\operatorname{rank}P=1$ (for $a\ne0$). By rank–nullity,
+> $$
+> \dim N(P)=n-\operatorname{rank}P=n-1 .
+> $$
+> Geometrically, $P$ projects onto the line $\operatorname{span}\{a\}$; only that direction survives, while the $(n-1)$-dimensional hyperplane perpendicular to $a$ is collapsed to zero. Correspondingly $\lambda=0$ has algebraic multiplicity $n-1$ and $\lambda=1$ has multiplicity 1.
 
 **2. If $u_0$ already lies in the column space, how do $u_1$ and $u_0$ compare?**
 
-Reference answer: Since $u_0\in C(P)=\operatorname{span}\{a\}$, projecting onto the column space leaves it unchanged, so $u_1=Pu_0=u_0$. Because $P^2=P$, nothing changes afterwards: $u_k=u_0$ for all $k\ge0$. In the eigenvector expansion, $u_0$ contains only the $\lambda=1$ component; the coefficients of the two $\lambda=0$ components are zero, so no decaying term remains.
+> **Reference answer**: Since $u_0\in C(P)=\operatorname{span}\{a\}$, projecting onto the column space leaves it unchanged, so $u_1=Pu_0=u_0$. Because $P^2=P$, nothing changes afterwards: $u_k=u_0$ for all $k\ge0$. In the eigenvector expansion, $u_0$ contains only the $\lambda=1$ component; the coefficients of the two $\lambda=0$ components are zero, so no decaying term remains.
 
 **3. Solve the through-origin fit by the normal equation and interpret the units of $\hat D$.**
 
-Reference answer: $A=(1,2,3)^T$, $b=(4,5,8)^T$. The normal equation $A^TA\hat D=A^Tb$ gives
-$$
-A^TA=1+4+9=14,\qquad A^Tb=1\cdot4+2\cdot5+3\cdot8=38,
-$$
-so $\hat D=\frac{38}{14}=\frac{19}{7}$. Its unit is "$y$ unit per $t$ unit": if $y$ is in metres and $t$ in seconds, $\hat D\approx2.71\ \mathrm{m/s}$, the slope (velocity) of the line. The through-origin model has no intercept and only this one parameter.
+> **Reference answer**: $A=(1,2,3)^T$, $b=(4,5,8)^T$. The normal equation $A^TA\hat D=A^Tb$ gives
+> $$
+> A^TA=1+4+9=14,\qquad A^Tb=1\cdot4+2\cdot5+3\cdot8=38,
+> $$
+> so $\hat D=\dfrac{38}{14}=\dfrac{19}{7}$. Its unit is "$y$ unit per $t$ unit": if $y$ is in metres and $t$ in seconds, $\hat D\approx2.71\ \mathrm{m/s}$, the slope (velocity) of the line. The through-origin model has no intercept and only this one parameter.
 
 **4. Write out the first six determinants of the tridiagonal sequence.**
 
-Reference answer: With $D_n=D_{n-1}-D_{n-2}$, $D_1=1$ and $D_2=0$:
-$$
-D_1=1,\quad D_2=0,\quad D_3=0-1=-1,\quad D_4=-1-0=-1,\quad D_5=-1-(-1)=0,\quad D_6=0-(-1)=1 .
-$$
-The sequence $1,0,-1,-1,0,1,\dots$ has period 6; $D_6=D_1=1$ agrees with the eigenvalues lying on the unit circle and satisfying $\lambda^6=1$.
+> **Reference answer**: With $D_n=D_{n-1}-D_{n-2}$, $D_1=1$ and $D_2=0$:
+> $$
+> D_1=1,\quad D_2=0,\quad D_3=0-1=-1,\quad D_4=-1-0=-1,\quad D_5=-1-(-1)=0,\quad D_6=0-(-1)=1 .
+> $$
+> The sequence $1,0,-1,-1,0,1,\dots$ has period 6; $D_6=D_1=1$ agrees with the eigenvalues lying on the unit circle and satisfying $\lambda^6=1$.
 
 **5. Why is the projection onto the column space of $A_4$ the identity?**
 
-Reference answer: $A_4$ is $4\times4$ with $\det A_4=9\ne0$, so its four columns are linearly independent and its column space is all of $\mathbb{R}^4$. Every vector already lies in the column space, so projection changes nothing. In formula form,
-$$
-P=A(A^TA)^{-1}A^T=A\,A^{-1}(A^T)^{-1}A^T=I .
-$$
-More generally, for full column rank with $m\ge n$, $A(A^TA)^{-1}A^T$ projects onto $C(A)$; it equals $I$ exactly when $A$ is an invertible square matrix.
+> **Reference answer**: $A_4$ is $4\times4$ with $\det A_4=9\ne0$, so its four columns are linearly independent and its column space is all of $\mathbb{R}^4$. Every vector already lies in the column space, so projection changes nothing. In formula form,
+> $$
+> P=A(A^TA)^{-1}A^T=A\,A^{-1}(A^T)^{-1}A^T=I .
+> $$
+> More generally, for full column rank with $m\ge n$, $A(A^TA)^{-1}A^T$ projects onto $C(A)$; it equals $I$ exactly when $A$ is an invertible square matrix.
 
 ## How this connects
 

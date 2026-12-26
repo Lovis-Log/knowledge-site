@@ -2,7 +2,7 @@
 slug: "18-determinant-properties"
 title: "Properties of Determinants: Deriving Everything from Three Rules"
 summary: "Start from det I = 1, sign reversal under row exchange, and linearity in each row, then derive zero rows, triangular matrices, elimination, products, and transposes."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -31,22 +31,13 @@ Strang deliberately refuses to start with the formula. The general $n \times n$ 
 | Time | Topic |
 | --- | --- |
 | 0:00 | Where the lecture starts: properties before formulas |
-| 2:08 | The three defining properties announced |
 | 4:08 | Property 1: swapping rows flips the sign |
-| 8:37 | Property 2: linearity in one row |
 | 12:43 | Property 3: two equal rows give 0 |
-| 15:07 | Adding a multiple of one row to another changes nothing |
 | 17:37 | Why that row operation preserves the determinant |
-| 19:49 | A zero row after elimination forces determinant 0 |
-| 22:08 | Elimination to $U$: the determinant is the product of pivots |
 | 26:28 | Row-exchange count and why the sign is well defined |
-| 28:28 | $\det A=0$ exactly when $A$ is singular |
 | 32:48 | A zero pivot forces a row exchange |
-| 35:01 | $\det(A^{-1})=\dfrac{1}{\det A}$ |
 | 37:32 | $\det(AB)=\det A\det B$ |
-| 39:46 | $\det(2A)=2^n\det A$ |
 | 44:07 | Determinants through $LU$ |
-| 46:07 | $\det L=1$ and $\det U$ is the pivot product |
 | 48:23 | Permutations and the parity of exchanges |
 
 
@@ -114,7 +105,7 @@ $$
 \det A = (-1)^{\#\text{exchanges}} \, d_1 d_2 \cdots d_n
 $$
 
-Check on $2 \times 2$: the pivots are $a$ and $d-\frac{c}{a}b$, whose product is $ad-bc$. If $a=0$, an exchange is required; if no pivot can be found, the matrix is singular.
+Check on $2 \times 2$: the pivots are $a$ and $d-\dfrac{c}{a}b$, whose product is $ad-bc$. If $a=0$, an exchange is required; if no pivot can be found, the matrix is singular.
 
 ### The complete invertibility proof
 
@@ -141,13 +132,13 @@ The last one is commonly misremembered. Doubling the whole matrix doubles each o
 
 Direct check for $2 \times 2$: $ad-bc$ is unchanged by transposition.
 
-The proof uses $LU$ (ignoring row exchanges): $A = LU$ and $A^T = U^T L^T$. By property 9,
-
-$$
-\det A = \det L \det U, \qquad \det A^T = \det U^T \det L^T
-$$
-
-$L$ is lower triangular with ones on the diagonal, so $\det L = 1$, and likewise for $L^T$. $U$ and $U^T$ are triangular with the same diagonal, so property 7 makes their determinants equal. The two sides match.
+> **Proof**: The proof uses $LU$ (ignoring row exchanges): $A = LU$ and $A^T = U^T L^T$. By property 9,
+>
+> $$
+> \det A = \det L \det U, \qquad \det A^T = \det U^T \det L^T
+> $$
+>
+> $L$ is lower triangular with ones on the diagonal, so $\det L = 1$, and likewise for $L^T$. $U$ and $U^T$ are triangular with the same diagonal, so property 7 makes their determinants equal. The two sides match.
 
 The practical value: **every statement about rows is also true about columns**. Column exchanges flip the sign, a zero column kills the determinant, and linearity holds column by column, because transposing turns columns into rows and back.
 
@@ -157,11 +148,15 @@ Property 2 says one exchange flips the sign. For the definition to be consistent
 
 Strang closes by noting that every permutation is either odd or even. That fact is what makes the determinant uniquely determined by properties 1–3.
 
-![For A=[[2,1],[1,2]]: the unit square becomes a parallelogram with vertices (0,0),(2,1),(3,3),(1,2) and area 3 = det A; the right side maps area operations to determinant properties](/images/determinant-area-en.svg)
+![For A=[[2,1],[1,2]]: the unit square becomes a parallelogram with vertices (0,0),(2,1),(3,3),(1,2) and area 3 = det A; the right side maps area operations to determinant properties](/images/pro-mit-la/determinant-area-en.svg)
 
 *Figure: the determinant is the area scaling factor of a linear map; the sign records orientation, while the absolute value is the area multiplier.*
 
 ## Core review
+
+> **Key takeaway**: Three properties define the determinant: $\det I=1$, swapping two rows flips the sign, and it is linear in each row; every other rule follows.
+
+> **Theorem**: Multiplicative law: $\det(AB)=\det A\,\det B$, and $\det A^{\top}=\det A$, so every row statement holds for columns too.
 
 - Three properties define the determinant: $\det I=1$, exchange flips the sign, linear in each row.
 - Equal rows, a zero row, or proportional rows all give zero.
@@ -172,6 +167,8 @@ Strang closes by noting that every permutation is either odd or even. That fact 
 
 ## Common misconceptions
 
+> **Pitfall**: Treating row-wise linearity as global linearity ($\det(A+B)\ne\det A+\det B$), writing $\det(2A)=2\det A$ instead of $2^n\det A$, or missing the sign from row exchanges.
+
 1. **Treating row-wise linearity as global linearity.** $\det(A+B)$ is generally not $\det A+\det B$.
 2. **Forgetting the exchange sign.** An odd number of row exchanges in elimination requires a minus sign.
 3. **Writing $\det(2A)=2\det A$.** The correct value is $2^n\det A$.
@@ -181,36 +178,36 @@ Strang closes by noting that every permutation is either odd or even. That fact 
 
 **1. Use the three properties to prove that proportional rows give determinant zero.**
 
-Reference answer: First handle equal rows. If rows $i$ and $k$ coincide, swapping them leaves the matrix unchanged, so the determinant is unchanged; property 2 demands a sign flip, so $\det A=-\det A$ and hence $\det A=0$. Now suppose row $k$ equals $c$ times row $i$. By 3A the factor $c$ comes out:
-$$
-\det A=c\cdot\det A',
-$$
-where $A'$ has row $k$ equal to row $i$, so $\det A'=0$ and therefore $\det A=0$. When $c=0$ the row is zero, which 3A with $t=0$ also sends to zero.
+> **Reference answer**: First handle equal rows. If rows $i$ and $k$ coincide, swapping them leaves the matrix unchanged, so the determinant is unchanged; property 2 demands a sign flip, so $\det A=-\det A$ and hence $\det A=0$. Now suppose row $k$ equals $c$ times row $i$. By 3A the factor $c$ comes out:
+> $$
+> \det A=c\cdot\det A',
+> $$
+> where $A'$ has row $k$ equal to row $i$, so $\det A'=0$ and therefore $\det A=0$. When $c=0$ the row is zero, which 3A with $t=0$ also sends to zero.
 
 **2. Why does elimination leave the determinant unchanged? Give the full argument using 3A, 3B, and property 4.**
 
-Reference answer: One elimination step replaces row $k$ by $R_k-\ell R_i$ and leaves the other rows alone. Split the new $k$-th row as $R_k+(-\ell R_i)$; by 3B,
-$$
-\det(\text{after elimination})=
-\det A+\det(\text{matrix with row }k\text{ equal to }-\ell R_i).
-$$
-In the second determinant, 3A pulls out $-\ell$, leaving the matrix whose $k$-th row equals row $i$; by property 4 that determinant is zero. Hence
-$$
-\det(\text{after elimination})=\det A+(-\ell)\cdot 0=\det A .
-$$
-The key point is that 3B applies because only one row changes, which is exactly what elimination does.
+> **Reference answer**: One elimination step replaces row $k$ by $R_k-\ell R_i$ and leaves the other rows alone. Split the new $k$-th row as $R_k+(-\ell R_i)$; by 3B,
+> $$
+> \det(\text{after elimination})=
+> \det A+\det(\text{matrix with row }k\text{ equal to }-\ell R_i).
+> $$
+> In the second determinant, 3A pulls out $-\ell$, leaving the matrix whose $k$-th row equals row $i$; by property 4 that determinant is zero. Hence
+> $$
+> \det(\text{after elimination})=\det A+(-\ell)\cdot 0=\det A .
+> $$
+> The key point is that 3B applies because only one row changes, which is exactly what elimination does.
 
 **3. If every entry of a $5\times5$ matrix is multiplied by 3, what happens to the determinant?**
 
-Reference answer: It is multiplied by $3^5=243$. Scaling the whole matrix by 3 scales each of the five rows; 3A pulls a factor 3 out of each row, giving $3^5$. It is not just 3 times: $\det(3A)=3^n\det A$.
+> **Reference answer**: It is multiplied by $3^5=243$. Scaling the whole matrix by 3 scales each of the five rows; 3A pulls a factor 3 out of each row, giving $3^5$. It is not just 3 times: $\det(3A)=3^n\det A$.
 
 **4. If $\det A = 2$, find $\det(A^{-1})$ and $\det(A^2)$.**
 
-Reference answer: From $\det(AB)=\det A\det B$ with $B=A^{-1}$, $1=\det I=\det A\det(A^{-1})$, so $\det(A^{-1})=\dfrac{1}{2}$. Likewise $\det(A^2)=(\det A)^2=4$.
+> **Reference answer**: From $\det(AB)=\det A\det B$ with $B=A^{-1}$, $1=\det I=\det A\det(A^{-1})$, so $\det(A^{-1})=\dfrac{1}{2}$. Likewise $\det(A^2)=(\det A)^2=4$.
 
 **5. Why does property 10 imply that exchanging two columns also flips the sign?**
 
-Reference answer: Swapping two columns of $A$ is the same as swapping two rows of $A^T$. Property 2 says $\det(A^T)$ flips sign, and property 10 says $\det A=\det(A^T)$, so $\det A$ flips as well. More generally, any row statement (zero row, proportional rows, row linearity) transfers to columns by transposing.
+> **Reference answer**: Swapping two columns of $A$ is the same as swapping two rows of $A^T$. Property 2 says $\det(A^T)$ flips sign, and property 10 says $\det A=\det(A^T)$, so $\det A$ flips as well. More generally, any row statement (zero row, proportional rows, row linearity) transfers to columns by transposing.
 
 ## How this connects
 

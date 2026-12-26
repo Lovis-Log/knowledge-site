@@ -2,7 +2,7 @@
 slug: 04-taylor-swift-nyu-commencement
 title: "Taylor Swift at NYU: Choosing with Enthusiasm and Uncertainty"
 summary: A close reading of Swift's arguments about discernment, embarrassment, effort, and repairing mistakes as graduates move toward greater autonomy.
-updatedAt: 2026-11-03
+updatedAt: 2026-12-26
 content_type: opinion
 categories:
   - curated
@@ -29,20 +29,11 @@ These notes use the local transcript completed by the user. It covers the univer
 
 | Time | Topic |
 | --- | --- |
-| 0:37 | The university's introduction of artistic achievements and advocacy, before Swift speaks |
-| 3:15 | Conferral of the honorary Doctor of Fine Arts degree |
-| 4:18 | Opening with a brief self-introduction |
 | 6:12 | A patchwork-quilt image for the people who shape us |
-| 9:23 | Completing schoolwork in airports after leaving conventional high school |
-| 10:35 | Connecting an unconventional education with the graduates' pandemic experience |
-| 12:16 | Rejecting authority to prescribe other people's lives |
 | 12:59 | Life's weight and choosing what to keep or release |
 | 14:04 | Accepting future embarrassment about one's present self |
 | 15:19 | Showing enthusiasm and questioning performed indifference |
 | 16:27 | Songwriting as a compass across creative media |
-| 17:46 | Using different voices for different situations |
-| 18:56 | Unsolicited advice and pressure to be a perfect young role model |
-| 20:44 | Mistakes, rejection, and embarrassment opening new directions |
 | 21:43 | Moving to MySpace to connect with peers after label rejection |
 | 24:08 | Causing harm, acknowledging mistakes, and making repairs |
 | 25:30 | Choosing between persistence, apology, departure, and listening |
@@ -63,6 +54,8 @@ Swift presents life as a load that becomes excessive if everything must be carri
 
 The argument concerns the allocation of attention and room in one's life. It does not imply that every difficult commitment should be abandoned: the same speech endorses effort, responsibility, and facing mistakes. Difficulty alone cannot determine whether something deserves to be kept.
 
+> **Core insight**: Attention and room in life are finite. The test for what to carry is not whether it is easy, but whether it is worth carrying.
+
 **Additional exercise:** choose one recurring concern and separate the facts, actions still available, and repetitive thoughts that add no new information. Keeping responsibility for an action need not mean feeding every cycle of resentment or comparison. This is a proposed learning exercise, not a psychological model supplied by Swift.
 
 ## Allowing embarrassment makes room for effort
@@ -71,7 +64,11 @@ Swift also discusses the inevitability of cringe. Swift recalls a period of dres
 
 She moves from private discomfort to social judgment. A culture of apparent indifference can make visible desire seem uncool. She challenges that judgment and contrasts the detached people she wanted to know in high school with the highly motivated people she now wants to hire.
 
+> **Core insight**: Allowing your future self to find you embarrassing is what makes room for earnest effort now; shaming enthusiasm makes people afraid to begin.
+
 Two kinds of discomfort must remain distinct. Awkwardness about an outfit or an earnest attempt may be something to live with. Shame after harming another person calls for responsibility. Her later discussion of apology and repair prevents acceptance of imperfection from becoming permission to ignore consequences.
+
+> **Pitfall**: Accepting imperfection does not cancel responsibility. Harm caused on purpose calls for acknowledgment and repair; only the awkwardness of an outfit or a new attempt is something to live with.
 
 Similarly, enthusiasm is not a guarantee of success. The speech encourages effort and questions the status attached to looking effortless; it does not establish that wanting an outcome intensely enough will produce it.
 
@@ -123,26 +120,26 @@ The closing references to recovery and breathing bring the scale back to the pre
 
 ## Check your understanding
 
-1. **How does discernment differ from avoiding effort?**
+**1. How does discernment differ from avoiding effort?**
 
-   Reference answer: discernment asks which relationships, comparisons, and burdens deserve room. Effort concerns sustained action toward something worth doing. The speech endorses both; ease is not its sole criterion of value.
+> **Reference answer**: Discernment asks which relationships, comparisons, and burdens deserve room. Effort concerns sustained action toward something worth doing. The speech endorses both; ease is not its sole criterion of value.
 
-2. **Why does accepting cringe not mean ignoring mistakes?**
+**2. Why does accepting cringe not mean ignoring mistakes?**
 
-   Reference answer: awkwardness about a style or an earnest attempt can be tolerated as part of change. Harm to another person requires acknowledgment and repair. The later passages explicitly address pain caused and doing better.
+> **Reference answer**: Awkwardness about a style or an earnest attempt can be tolerated as part of change. Harm to another person requires acknowledgment and repair. The later passages explicitly address pain caused and doing better.
 
-3. **What connects label rejection to a later opportunity in Swift's example?**
+**3. What connects label rejection to a later opportunity in Swift's example?**
 
-   Reference answer: she changed channels by posting songs on MySpace and connecting with peers who liked country music. The mechanism includes continued creative action; rejection itself does not guarantee success.
+> **Reference answer**: She changed channels by posting songs on MySpace and connecting with peers who liked country music. The mechanism includes continued creative action; rejection itself does not guarantee success.
 
-4. **Must different writing voices imply an unstable identity?**
+**4. Must different writing voices imply an unstable identity?**
 
-   Reference answer: no. A thesis, a social post, and emails to different recipients need different forms. Tone can change while facts and underlying judgments remain consistent. Swift uses writing to illustrate the plurality of everyday expression.
+> **Reference answer**: No. A thesis, a social post, and emails to different recipients need different forms. Tone can change while facts and underlying judgments remain consistent. Swift uses writing to illustrate the plurality of everyday expression.
 
-5. **Why can the speech endorse both standing firm and backing down?**
+**5. Why can the speech endorse both standing firm and backing down?**
 
-   Reference answer: the right response depends on the situation, responsibilities, and aims. No single strategy resolves every choice. Autonomy brings freedom alongside the risk of acting without advance certainty.
+> **Reference answer**: The right response depends on the situation, responsibilities, and aims. No single strategy resolves every choice. Autonomy brings freedom alongside the risk of acting without advance certainty.
 
-6. **What limits should accompany learning from setbacks?**
+**6. What limits should accompany learning from setbacks?**
 
-   Reference answer: setbacks do not guarantee a reward, a successful person's retrospective account does not explain everyone's experience, and learning does not eliminate loss or responsibility. Look for actionable responses without romanticizing harm.
+> **Reference answer**: Setbacks do not guarantee a reward, a successful person's retrospective account does not explain everyone's experience, and learning does not eliminate loss or responsibility. Look for actionable responses without romanticizing harm.

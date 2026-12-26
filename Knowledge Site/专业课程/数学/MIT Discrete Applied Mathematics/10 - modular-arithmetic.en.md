@@ -2,7 +2,7 @@
 slug: 10-modular-arithmetic
 title: "Congruences, Euclid's algorithm and the Chinese remainder theorem"
 summary: "The division algorithm supplies the language of congruences, and congruence is equivalent to equality of remainders. Euclid's algorithm computes gcds quickly; the extended version yields Bézout identities, which decide and compute modular inverses. The lecture closes with a proof and a construction for the Chinese remainder theorem."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [number-theory, modular-arithmetic, euclidean-algorithm, chinese-remainder-theorem]
@@ -31,19 +31,12 @@ The third question is the Chinese remainder theorem, which reappears throughout 
 | 0:00 | From parity to modular arithmetic |
 | 0:57 | Definition of congruence |
 | 2:16 | The division algorithm |
-| 4:21 | Proof that congruence equals equality of remainders |
-| 9:04 | The clock picture |
 | 10:25 | Addition and multiplication modulo $n$ |
 | 16:25 | Associativity, commutativity, distributivity |
-| 18:13 | A zero-knowledge proof with playing cards |
 | 23:39 | Multiplicative inverses; the key question |
-| 27:50 | Greatest common divisors |
 | 29:54 | The lemma behind Euclid's algorithm |
-| 42:06 | A numerical example |
 | 44:06 | The extended algorithm and Bézout's identity |
-| 49:37 | Existence and computation of inverses |
 | 54:26 | The Chinese remainder theorem |
-| 1:11:08 | A constructive solution |
 | 1:14:22 | Application: fountain codes |
 
 ## Congruences and division with remainder
@@ -70,35 +63,35 @@ Here $q$ is the quotient and $r$ the remainder. Uniqueness follows because the i
 
 ### Congruence equals equality of remainders
 
-**Proposition.**
+> **Proposition**: 
+>
+> $$
+> a\equiv b\pmod n
+> \iff
+> a\bmod n=b\bmod n .
+> $$
 
-$$
-a\equiv b\pmod n
-\iff
-a\bmod n=b\bmod n .
-$$
+> **Proof** ($\Leftarrow$): Write $a=qn+r$ and $b=q'n+r$ with the same remainder $r$. Then
+>
+> $$
+> a-b=(q-q')n,
+> $$
+>
+> a multiple of $n$, so the two are congruent.
 
-**Proof ($\Leftarrow$).** Write $a=qn+r$ and $b=q'n+r$ with the same remainder $r$. Then
-
-$$
-a-b=(q-q')n,
-$$
-
-a multiple of $n$, so the two are congruent.
-
-**Proof ($\Rightarrow$).** Write $a=qn+r$, $b=q'n+r'$ and assume $a-b$ is a multiple of $n$. On the other hand
-
-$$
-a-b=(q-q')n+(r-r').
-$$
-
-Therefore $r-r'$ is also a multiple of $n$. But $0\le r,r'<n$, so
-
-$$
--n<r-r'<n .
-$$
-
-The only multiple of $n$ in this open interval is $0$, hence $r=r'$. $\square$
+> **Proof** ($\Rightarrow$): Write $a=qn+r$, $b=q'n+r'$ and assume $a-b$ is a multiple of $n$. On the other hand
+>
+> $$
+> a-b=(q-q')n+(r-r').
+> $$
+>
+> Therefore $r-r'$ is also a multiple of $n$. But $0\le r,r'<n$, so
+>
+> $$
+> -n<r-r'<n .
+> $$
+>
+> The only multiple of $n$ in this open interval is $0$, hence $r=r'$. $\square$
 
 This proposition translates an abstract relation into a concrete operation — divide and look at the remainder — and every algorithm below relies on the translation.
 
@@ -189,13 +182,13 @@ $$
 \gcd(a,b)=\gcd(a,\,b-a).
 $$
 
-**Proof.** Compare the two sets of common divisors.
-
-If $k\mid a$ and $k\mid b$, then $k\mid(b-a)$, so $k$ is a common divisor of $a$ and $b-a$.
-
-Conversely, if $k\mid a$ and $k\mid(b-a)$, then $b=(b-a)+a$ is also divisible by $k$, so $k$ is a common divisor of $a$ and $b$.
-
-The two sets of common divisors coincide, so their largest elements coincide. $\square$
+> **Proof**: Compare the two sets of common divisors.
+>
+> If $k\mid a$ and $k\mid b$, then $k\mid(b-a)$, so $k$ is a common divisor of $a$ and $b-a$.
+>
+> Conversely, if $k\mid a$ and $k\mid(b-a)$, then $b=(b-a)+a$ is also divisible by $k$, so $k$ is a common divisor of $a$ and $b$.
+>
+> The two sets of common divisors coincide, so their largest elements coincide. $\square$
 
 Logically, this is not a lower-bound argument but a **one-to-one match of common divisors**; equality of sets is stronger and cleaner than comparing sizes.
 
@@ -252,11 +245,11 @@ $$
 46\cdot47+360\cdot(-6)=2162-2160=2 .
 $$
 
-**Theorem (Bézout).** For any integers $a,b$ there exist integers $s,t$ with
-
-$$
-sa+tb=\gcd(a,b).
-$$
+> **Theorem (Bézout)**: For any integers $a,b$ there exist integers $s,t$ with
+>
+> $$
+> sa+tb=\gcd(a,b).
+> $$
 
 ### The identity is a certificate
 
@@ -333,23 +326,23 @@ $$
 
 is a bijection from $\{0,1,\dots,ab-1\}$ onto the $a\times b$ possible residue pairs.
 
-### Proof
-
-Both sides are finite sets with $ab$ elements. It suffices to prove the map is **injective**; counting then upgrades it to a bijection, settling existence and uniqueness at once.
-
-Suppose $x\ne y$ both lie in $[0,ab)$ and have identical residue pairs:
-
-$$
-x\equiv y\pmod a,\qquad x\equiv y\pmod b .
-$$
-
-Then $a\mid(x-y)$ and $b\mid(x-y)$. Since $\gcd(a,b)=1$, two coprime numbers dividing the same integer force their product to divide it:
-
-$$
-ab\mid(x-y).
-$$
-
-But $0<|x-y|<ab$ when $x\ne y$, so $ab$ cannot divide $x-y$ — a contradiction. $\square$
+> **Proof**
+>
+> Both sides are finite sets with $ab$ elements. It suffices to prove the map is **injective**; counting then upgrades it to a bijection, settling existence and uniqueness at once.
+>
+> Suppose $x\ne y$ both lie in $[0,ab)$ and have identical residue pairs:
+>
+> $$
+> x\equiv y\pmod a,\qquad x\equiv y\pmod b .
+> $$
+>
+> Then $a\mid(x-y)$ and $b\mid(x-y)$. Since $\gcd(a,b)=1$, two coprime numbers dividing the same integer force their product to divide it:
+>
+> $$
+> ab\mid(x-y).
+> $$
+>
+> But $0<|x-y|<ab$ when $x\ne y$, so $ab$ cannot divide $x-y$ — a contradiction. $\square$
 
 **Coprimality cannot be dropped.** With $a=6$ and $b=9$, the conditions $6\mid N$ and $9\mid N$ imply only $18\mid N$, not $54\mid N$; $N=18$ is a counterexample, because the two moduli share the factor $3$.
 
@@ -427,6 +420,10 @@ The outcome: **both want to watch** if and only if three red cards appear consec
 
 An observer therefore learns only whether both agree, not who wanted what: the cuts erase every distinguishable detail. This is the germ of a zero-knowledge proof — proving that a fact is known without revealing the fact itself.
 
+> **Key takeaway**: Congruence keeps only remainder structure, and modular arithmetic preserves addition, multiplication and distributivity; Euclid's algorithm reduces degrees via $\gcd(a,b)=\gcd(a,b-a)$, extended Euclid gives Bézout's identity, and inverses follow.
+
+> **Pitfall**: One cannot freely cancel a nonzero factor modulo $n$ — inverses exist only for factors coprime to the modulus; in the Chinese remainder theorem $\gcd(a,b)=1$ cannot be dropped, or the system may have no solution.
+
 ## What this lecture establishes
 
 - $a\equiv b\pmod n\iff n\mid(a-b)\iff$ the remainders on division by $n$ agree.
@@ -438,35 +435,35 @@ An observer therefore learns only whether both agree, not who wanted what: the c
 - Construction: $n=kb+t$ with $k\equiv b^{-1}(r-t)\pmod a$.
 - Application: fountain codes reconstruct a file from any sufficiently many fragments via CRT.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Prove that $a\equiv b\pmod n$ iff the remainders on division by $n$ are equal.**
 
-Reference answer: Write $a=qn+r$ and $b=q'n+r'$ with $0\le r,r'<n$. If $r=r'$, then $a-b=(q-q')n$ is a multiple of $n$, so the numbers are congruent. Conversely, if $n\mid(a-b)$, then $a-b=(q-q')n+(r-r')$ shows $n\mid(r-r')$; since $-n<r-r'<n$, the only multiple of $n$ in that range is $0$, so $r=r'$.
+> **Reference answer**: Write $a=qn+r$ and $b=q'n+r'$ with $0\le r,r'<n$. If $r=r'$, then $a-b=(q-q')n$ is a multiple of $n$, so the numbers are congruent. Conversely, if $n\mid(a-b)$, then $a-b=(q-q')n+(r-r')$ shows $n\mid(r-r')$; since $-n<r-r'<n$, the only multiple of $n$ in that range is $0$, so $r=r'$.
 
 **2. Prove $\gcd(a,b)=\gcd(a,b-a)$ for $b\ge a$, and explain why this is cleaner than comparing sizes.**
 
-Reference answer: If $k$ divides both $a$ and $b$, then $k$ divides $b-a$, so $k$ is a common divisor of $a$ and $b-a$. Conversely, if $k$ divides $a$ and $b-a$, then $k$ divides $(b-a)+a=b$, so $k$ is a common divisor of $a$ and $b$. The two common-divisor sets coincide, hence so do their maxima. Comparing sizes directly would give only a one-sided bound and require a separate argument for the reverse inequality; proving set equality settles both directions at once.
+> **Reference answer**: If $k$ divides both $a$ and $b$, then $k$ divides $b-a$, so $k$ is a common divisor of $a$ and $b-a$. Conversely, if $k$ divides $a$ and $b-a$, then $k$ divides $(b-a)+a=b$, so $k$ is a common divisor of $a$ and $b$. The two common-divisor sets coincide, hence so do their maxima. Comparing sizes directly would give only a one-sided bound and require a separate argument for the reverse inequality; proving set equality settles both directions at once.
 
 **3. Compute $\gcd(46,360)$ with Euclid's algorithm, find $s,t$ with $46s+360t=2$, and explain why the identity certifies maximality.**
 
-Reference answer: $360=7\cdot46+38$; $46=1\cdot38+8$; $38=4\cdot8+6$; $8=1\cdot6+2$; $6=3\cdot2+0$. The last nonzero remainder is $2$, so the gcd is $2$. Back-substituting: $38=360-7\cdot46$; $8=46-38=8\cdot46-360$; $6=38-4\cdot8=5\cdot360-39\cdot46$; $2=8-6=47\cdot46-6\cdot360$. Thus $s=47$, $t=-6$. If $k$ divides both $46$ and $360$, then from $2=47\cdot46-6\cdot360$ it follows that $k\mid2$, hence $k\le2$: no larger common divisor exists, without comparing against other candidates.
+> **Reference answer**: $360=7\cdot46+38$; $46=1\cdot38+8$; $38=4\cdot8+6$; $8=1\cdot6+2$; $6=3\cdot2+0$. The last nonzero remainder is $2$, so the gcd is $2$. Back-substituting: $38=360-7\cdot46$; $8=46-38=8\cdot46-360$; $6=38-4\cdot8=5\cdot360-39\cdot46$; $2=8-6=47\cdot46-6\cdot360$. Thus $s=47$, $t=-6$. If $k$ divides both $46$ and $360$, then from $2=47\cdot46-6\cdot360$ it follows that $k\mid2$, hence $k\le2$: no larger common divisor exists, without comparing against other candidates.
 
 **4. Why does $\gcd(a,n)=1$ make $a$ invertible modulo $n$? How is the inverse computed? Give examples for $4$ and $5$ modulo $7$.**
 
-Reference answer: Bézout gives integers $s,t$ with $as+nt=1$. Reducing modulo $n$ kills $nt$, leaving $as\equiv1$, so $s$ is the inverse. Computationally, run the extended Euclidean algorithm on $a$ and $n$ and read off $s$. Examples: $4\cdot2+7\cdot(-1)=1$, so $4^{-1}\equiv2$; $5\cdot3+7\cdot(-2)=1$, so $5^{-1}\equiv3$.
+> **Reference answer**: Bézout gives integers $s,t$ with $as+nt=1$. Reducing modulo $n$ kills $nt$, leaving $as\equiv1$, so $s$ is the inverse. Computationally, run the extended Euclidean algorithm on $a$ and $n$ and read off $s$. Examples: $4\cdot2+7\cdot(-1)=1$, so $4^{-1}\equiv2$; $5\cdot3+7\cdot(-2)=1$, so $5^{-1}\equiv3$.
 
 **5. Prove the Chinese remainder theorem (uniqueness in $[0,ab)$ when $\gcd(a,b)=1$).**
 
-Reference answer: Consider $n\mapsto(n\bmod a,n\bmod b)$. If $x,y\in[0,ab)$ have identical residue pairs, then $a\mid(x-y)$ and $b\mid(x-y)$. Coprimality forces $ab\mid(x-y)$. But $0<|x-y|<ab$ when $x\ne y$, so $ab$ cannot divide the difference — a contradiction. Hence the map is injective. Both sides have $ab$ elements, so injectivity implies bijectivity, giving existence and uniqueness together.
+> **Reference answer**: Consider $n\mapsto(n\bmod a,n\bmod b)$. If $x,y\in[0,ab)$ have identical residue pairs, then $a\mid(x-y)$ and $b\mid(x-y)$. Coprimality forces $ab\mid(x-y)$. But $0<|x-y|<ab$ when $x\ne y$, so $ab$ cannot divide the difference — a contradiction. Hence the map is injective. Both sides have $ab$ elements, so injectivity implies bijectivity, giving existence and uniqueness together.
 
 **6. Solve $n\equiv4\pmod5$, $n\equiv1\pmod7$ by the constructive method.**
 
-Reference answer: Take $t=1$ and write $n=7k+1$. Substituting into the first congruence, $7k+1\equiv4\pmod5$, i.e. $2k\equiv3\pmod5$. The inverse of $2$ is $3$ since $2\cdot3=6\equiv1$, so $k\equiv9\equiv4\pmod5$. With $0\le k<5$, $k=4$, hence $n=4\cdot7+1=29$.
+> **Reference answer**: Take $t=1$ and write $n=7k+1$. Substituting into the first congruence, $7k+1\equiv4\pmod5$, i.e. $2k\equiv3\pmod5$. The inverse of $2$ is $3$ since $2\cdot3=6\equiv1$, so $k\equiv9\equiv4\pmod5$. With $0\le k<5$, $k=4$, hence $n=4\cdot7+1=29$.
 
 **7. Why does the five-card demonstration achieve zero knowledge? What role does the cut play?**
 
-Reference answer: Each participant's arrangement encodes one bit (wants to watch or not), but after stacking and a random cyclic shift the two arrangements are indistinguishable. The only public information is whether three consecutive red cards appear, which happens exactly when both want to watch. The cut applies a random cyclic shift that erases all positional information about who chose what, leaving only a symmetric yes/no answer, so an observer cannot recover either private choice.
+> **Reference answer**: Each participant's arrangement encodes one bit (wants to watch or not), but after stacking and a random cyclic shift the two arrangements are indistinguishable. The only public information is whether three consecutive red cards appear, which happens exactly when both want to watch. The cut applies a random cyclic shift that erases all positional information about who chose what, leaving only a symmetric yes/no answer, so an observer cannot recover either private choice.
 
 ## Relation to neighbouring lectures
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-label="The determinant as an area scaling factor">
+  <defs>
+    <marker id="da-axis" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#8b8578"/>
+    </marker>
+  </defs>
+  <rect width="720" height="420" fill="#fbf9f5"/>
+  <text x="360" y="34" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="20" font-weight="700" fill="#1b2b45">The determinant scales area: det A = 3</text>
+
+  <line x1="95" y1="315" x2="372" y2="315" stroke="#8b8578" stroke-width="1.8" marker-end="url(#da-axis)"/>
+  <line x1="95" y1="315" x2="95" y2="52" stroke="#8b8578" stroke-width="1.8" marker-end="url(#da-axis)"/>
+
+  <polygon points="95,315 167,315 167,243 95,243" fill="#dfe7f1" stroke="#5c7a9c" stroke-width="2"/>
+  <polygon points="95,315 239,243 311,99 167,171" fill="#efe3cb" fill-opacity="0.88" stroke="#7d5a1e" stroke-width="3"/>
+  <circle cx="95" cy="315" r="4" fill="#1b2b45"/>
+  <text x="205" y="362" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="19" font-weight="700" fill="#7d5a1e">area = |det A| = 3</text>
+
+  <rect x="402" y="60" width="290" height="316" rx="14" fill="#f5f1e8" stroke="#d9d2c3" stroke-width="1.5"/>
+  <text x="547" y="94" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="700" fill="#1b2b45">How area responds</text>
+  <line x1="424" y1="112" x2="670" y2="112" stroke="#d9d2c3" stroke-width="1.5"/>
+  <text x="424" y="146" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="17" fill="#1b2b45">swap rows → sign flips</text>
+  <text x="424" y="190" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="17" fill="#1b2b45">scale a row by k → area × k</text>
+  <text x="424" y="234" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="17" fill="#1b2b45">row add → area unchanged</text>
+  <text x="424" y="278" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="17" fill="#1b2b45">equal rows → area 0</text>
+  <line x1="424" y1="304" x2="670" y2="304" stroke="#d9d2c3" stroke-width="1.5"/>
+  <text x="424" y="340" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="16.5" font-weight="700" fill="#7d5a1e">|det(AB)| = |det A| · |det B|</text>
+</svg>

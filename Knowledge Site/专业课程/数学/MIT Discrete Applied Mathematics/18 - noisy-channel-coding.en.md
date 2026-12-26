@@ -2,7 +2,7 @@
 slug: 18-noisy-channel-coding
 title: "Transmitting Reliably over a Noisy Channel: Shannon’s Coding Theorem"
 summary: "A binary symmetric channel flips each bit with probability p. Repetition codes drive the error to zero and the rate to zero with it. Shannon's theorem shows a constant positive rate 1−H(p) is achievable: random codebooks and ring decoding prove achievability, while counting and a union bound prove the converse."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [information-theory, channel-coding, shannon-theorem, probabilistic-method]
@@ -26,7 +26,7 @@ Take $p=\dfrac{1}{3}$ concretely. After compressing the message to its shortest 
 
 The straightforward idea is a **repetition code**: send each bit $T$ times and decode each block by majority vote.
 
-Choose $T=100\log_2 k$, where $k$ is the message length. A block of $T$ bits has a binomial number of flips with mean $Tp=\dfrac{T}{3}$, and majority vote fails only when more than half are flipped. Chernoff's bound makes that probability decay exponentially in $T$; a large enough constant gets it below $1/k^2$ per block. A union bound over the $k$ blocks then gives overall failure probability at most $1/k$.
+Choose $T=100\log_2 k$, where $k$ is the message length. A block of $T$ bits has a binomial number of flips with mean $Tp=\dfrac{T}{3}$, and majority vote fails only when more than half are flipped. Chernoff's bound makes that probability decay exponentially in $T$; a large enough constant gets it below $\dfrac{1}{k^2}$ per block. A union bound over the $k$ blocks then gives overall failure probability at most $\dfrac{1}{k}$.
 
 So the error does go to zero. But look at the rate:
 
@@ -46,16 +46,11 @@ Shannon's answer is yes, and there is a sharp threshold.
 | --- | --- |
 | 0:00 | Definition of the binary symmetric channel BSC(p) |
 | 3:19 | Repetition codes and majority vote; Chernoff controls per-block error |
-| 9:29 | Definition of rate $R$; repetition codes have rate tending to 0 |
 | 15:31 | Encode/decode functions and the min-max error $\lambda^*(R,n)$ |
 | 18:49 | Shannon's theorem: $R>1-H(p)$ fails, $R<1-H(p)$ succeeds |
-| 21:39 | Universality of capacity; many channels have no explicit formula |
-| 22:36 | Sanity checks for $p=\dfrac{1}{2}$, $p=\dfrac{2}{3}$, and the symmetry $p\leftrightarrow1-p$ |
 | 26:57 | Proof strategy: random codebooks |
 | 29:51 | Rings: Hamming distance near $pn$ |
 | 32:53 | Key lemma: the received vector lies in its own ring and no other |
-| 36:43 | Stirling: the exponential growth rate of $\binom{n}{pn}$ is $H(p)$ |
-| 46:19 | Proof of the key lemma: weak law plus union bound |
 | 53:37 | Probabilistic method: from "usually good" to "one fixed good codebook" |
 | 59:49 | Markov bound: discard half the codewords and keep the rate |
 | 1:03:49 | Sketch of the converse counting argument |
@@ -66,7 +61,7 @@ Write the message as $k=Rn$ bits and transmit $n$ bits. Formally:
 
 - **encoding** $\mathrm{Enc}:\{0,1\}^{Rn}\to\{0,1\}^{n}$;
 - **decoding** $\mathrm{Dec}:\{0,1\}^{n}\to\{0,1\}^{Rn}$;
-- **rate** $R=k/n\in(0,1)$.
+- **rate** $R=\dfrac{k}{n}\in(0,1)$.
 
 Message $m$ becomes $c=\mathrm{Enc}(m)$, the channel returns $\tilde c$, and the decoder produces $\hat m=\mathrm{Dec}(\tilde c)$. For fixed $R$ and $n$, define the optimal worst-case error
 
@@ -145,11 +140,11 @@ Why radius $pn$? After sending $c$, each bit flips independently with probabilit
 
 ### The key lemma
 
-**Lemma.** With a random codebook, if $c_i$ is a codeword and $\tilde c$ is its output through the BSC, then for a suitable $\gamma$ and large $n$,
-
-$$
-\Pr\Big[\tilde c\in\mathrm{Ring}_\gamma(c_i)\ \text{and}\ \tilde c\notin\bigcup_{j\ne i}\mathrm{Ring}_\gamma(c_j)\Big]\ \ge\ 1-\varepsilon,
-$$
+> **Lemma**: With a random codebook, if $c_i$ is a codeword and $\tilde c$ is its output through the BSC, then for a suitable $\gamma$ and large $n$,
+>
+> $$
+> \Pr\Big[\tilde c\in\mathrm{Ring}_\gamma(c_i)\ \text{and}\ \tilde c\notin\bigcup_{j\ne i}\mathrm{Ring}_\gamma(c_j)\Big]\ \ge\ 1-\varepsilon,
+> $$
 
 where $\varepsilon\to0$.
 
@@ -174,7 +169,7 @@ $$
 \frac{1}{p^{pn}(1-p)^{(1-p)n}}=2^{-n\big(p\log_2 p+(1-p)\log_2(1-p)\big)}=2^{nH(p)} .
 $$
 
-The second is $\Theta(1/\sqrt n)$, contributing only $O(\log n)$ after taking logs. Hence
+The second is $\Theta\left(\dfrac{1}{\sqrt n}\right)$, contributing only $O(\log n)$ after taking logs. Hence
 
 $$
 \frac1n\log_2\binom{n}{pn}\xrightarrow[n\to\infty]{}H(p).
@@ -232,7 +227,7 @@ $$
 1+n\big(R+H(p)+\gamma-1\big)=1+n\big(R-(1-H(p))+\gamma\big).
 $$
 
-If $R<1-H(p)$, choose $\gamma<\tfrac12\big(1-H(p)-R\big)$ and the exponent goes to $-\infty$ linearly. The probability vanishes.
+If $R<1-H(p)$, choose $\gamma<\dfrac12\big(1-H(p)-R\big)$ and the exponent goes to $-\infty$ linearly. The probability vanishes.
 
 Tools 2 and 3 together prove the key lemma.
 
@@ -290,10 +285,14 @@ The next lecture turns to **linear codes**: instead of listing codewords, descri
 
 A second hidden assumption is that the channel flips bits **randomly**. Under an adversary with a budget of $pn$ corruptions, the same theorem does not hold and needs separate analysis.
 
+> **Key takeaway**: Random codebooks turn existence of a good code into the probabilistic method: the key lemma says a received word lands in its own ring and in no other, with ring size from Stirling, the weak law and a union bound controlling bad events; capacity $C=1-H(p)$ is the reliable-rate threshold.
+
+> **Pitfall**: Repetition codes correct errors but their rate tends to zero, while reliable communication must keep a positive rate; the ring analysis uses mutual independence and a union bound, and "the average codebook is good" does not directly give a fixed good codebook without Markov pruning.
+
 ## What this lecture establishes
 
 - BSC(p) flips each bit independently with probability $p$; repetition codes drive the error to zero but the rate to zero.
-- Rate $R=k/n$; $\lambda^*(R,n)$ is the worst-case-over-messages, best-over-codes failure probability.
+- Rate $R=\dfrac{k}{n}$; $\lambda^*(R,n)$ is the worst-case-over-messages, best-over-codes failure probability.
 - Capacity $C=1-H(p)$: above it the error tends to 1, below it the error tends to 0.
 - At $p=\dfrac{1}{2}$, $C=0$ (the channel ignores its input); at $p=\dfrac{2}{3}$ communication is still possible via minority vote.
 - Achievability uses a random codebook with ring decoding.
@@ -301,81 +300,81 @@ A second hidden assumption is that the channel flips bits **randomly**. Under an
 - The key trick rewrites $\Pr[\tilde c\in\mathrm{Ring}(c_j)]$ as $\Pr[c_j\in\mathrm{Ring}(\tilde c)]$ to exploit uniformity.
 - The probabilistic method plus Markov's bound converts "good on average" into "a fixed codebook good for all messages".
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Why are repetition codes unsatisfactory? Give the concrete rate-error tradeoff.**
 
-Reference answer: Repeating each bit $T$ times makes the per-block majority-vote error decay exponentially in $T$ by Chernoff. With $T=100\log_2 k$, the per-block error is below $1/k^2$, and a union bound over $k$ blocks gives overall error at most $1/k$, which does tend to zero.
-
-But the rate is
-
-$$
-R=\frac{k}{kT}=\frac1T=\frac{1}{100\log_2 k}\to0 .
-$$
-
-Almost all transmitted bits are redundancy: roughly $100\log_2 k$ channel bits per information bit. Reliability and rate cannot both be won this way — exactly the intuition Shannon's theorem overturns.
+> **Reference answer**: Repeating each bit $T$ times makes the per-block majority-vote error decay exponentially in $T$ by Chernoff. With $T=100\log_2 k$, the per-block error is below $\dfrac{1}{k^2}$, and a union bound over $k$ blocks gives overall error at most $\dfrac{1}{k}$, which does tend to zero.
+>
+> But the rate is
+>
+> $$
+> R=\frac{k}{kT}=\frac1T=\frac{1}{100\log_2 k}\to0 .
+> $$
+>
+> Almost all transmitted bits are redundancy: roughly $100\log_2 k$ channel bits per information bit. Reliability and rate cannot both be won this way — exactly the intuition Shannon's theorem overturns.
 
 **2. Why is capacity zero at $p=\dfrac{1}{2}$? Why can we still communicate at $p=\dfrac{2}{3}$?**
 
-Reference answer: At $p=\dfrac{1}{2}$, the received bit is 0 or 1 with equal probability regardless of what was sent. The output distribution is independent of the input, so the receiver learns nothing, and $C=1-H(\dfrac{1}{2})=0$.
-
-At $p=\dfrac{2}{3}$, each bit flips with probability $\dfrac{2}{3}$ and $H(\dfrac{2}{3})=H(\dfrac{1}{3})$, so the capacity is $1-H(\dfrac{1}{3})\approx0.082>0$. Majority vote fails, but **minority vote** succeeds: take the opposite of the majority. Equivalently, view the channel as one that flips with probability $\dfrac{1}{3}$ and invert every received bit. Flipping and not flipping are interchangeable roles.
+> **Reference answer**: At $p=\dfrac{1}{2}$, the received bit is 0 or 1 with equal probability regardless of what was sent. The output distribution is independent of the input, so the receiver learns nothing, and $C=1-H(\dfrac{1}{2})=0$.
+>
+> At $p=\dfrac{2}{3}$, each bit flips with probability $\dfrac{2}{3}$ and $H(\dfrac{2}{3})=H(\dfrac{1}{3})$, so the capacity is $1-H(\dfrac{1}{3})\approx0.082>0$. Majority vote fails, but **minority vote** succeeds: take the opposite of the majority. Equivalently, view the channel as one that flips with probability $\dfrac{1}{3}$ and invert every received bit. Flipping and not flipping are interchangeable roles.
 
 **3. The key lemma rewrites $\Pr[\tilde c\in\mathrm{Ring}(c_j)]$ as $\Pr[c_j\in\mathrm{Ring}(\tilde c)]$. Why?**
 
-Reference answer: Before the rewrite, $\tilde c$ is random (it depends on the channel flips) while $c_j$ is treated as fixed; computing "the random output lands in a fixed codeword's ring" requires the output distribution.
-
-After the rewrite, $\tilde c$ is fixed and $c_j$ is an independent uniform vector. The probability becomes a volume ratio:
-
-$$
-\Pr[c_j\in\mathrm{Ring}(\tilde c)]=\frac{|\mathrm{Ring}(\tilde c)|}{2^n},
-$$
-
-which Tool 1 can estimate. The rewrite relies on two facts: Hamming distance is symmetric, so membership can be swapped, and the codewords are drawn independently and uniformly, so $c_j$ is independent of $\tilde c$.
+> **Reference answer**: Before the rewrite, $\tilde c$ is random (it depends on the channel flips) while $c_j$ is treated as fixed; computing "the random output lands in a fixed codeword's ring" requires the output distribution.
+>
+> After the rewrite, $\tilde c$ is fixed and $c_j$ is an independent uniform vector. The probability becomes a volume ratio:
+>
+> $$
+> \Pr[c_j\in\mathrm{Ring}(\tilde c)]=\frac{|\mathrm{Ring}(\tilde c)|}{2^n},
+> $$
+>
+> which Tool 1 can estimate. The rewrite relies on two facts: Hamming distance is symmetric, so membership can be swapped, and the codewords are drawn independently and uniformly, so $c_j$ is independent of $\tilde c$.
 
 **4. Which three tools prove the key lemma, and what does each contribute?**
 
-Reference answer:
-
-1. **Stirling's formula** estimates the binomial coefficient, giving ring volume $\le2^{(H(p)+\gamma)n}$;
-2. **the weak law / Chebyshev** shows $d_H(c_i,\tilde c)$, a sum of $n$ independent indicators with mean $pn$, lies in its own ring with probability at least $1-\dfrac{\varepsilon}{2}$;
-3. **a union bound** over the other $M-1$ codewords bounds the probability of landing in any foreign ring by $\dfrac{M\cdot2^{(H(p)+\gamma)n}}{2^n}$, which vanishes when $R<1-H(p)$.
-
-Together they give probability at least $1-\varepsilon$ of being in one's own ring and in no other.
+> **Reference answer**: 
+>
+> 1. **Stirling's formula** estimates the binomial coefficient, giving ring volume $\le2^{(H(p)+\gamma)n}$;
+> 2. **the weak law / Chebyshev** shows $d_H(c_i,\tilde c)$, a sum of $n$ independent indicators with mean $pn$, lies in its own ring with probability at least $1-\dfrac{\varepsilon}{2}$;
+> 3. **a union bound** over the other $M-1$ codewords bounds the probability of landing in any foreign ring by $\dfrac{M\cdot2^{(H(p)+\gamma)n}}{2^n}$, which vanishes when $R<1-H(p)$.
+>
+> Together they give probability at least $1-\varepsilon$ of being in one's own ring and in no other.
 
 **5. We already showed "a random codebook is good on average". Why are the probabilistic method and Markov's bound still needed?**
 
-Reference answer: The lemma averages over **random codebooks** and over **random messages**. We need one **fixed codebook** good for **every message**, so both averages must be removed.
-
-The probabilistic method removes the codebook average: a nonnegative random variable with mean at most $\varepsilon$ attains some value at most $\varepsilon$, so some codebook has average failure at most $\varepsilon$.
-
-Markov's bound removes the message average inside that codebook: if more than half the codewords had failure probability above $2\varepsilon$, the average would exceed $\varepsilon$, a contradiction. So at least half satisfy $\lambda_i\le2\varepsilon$. Deleting the rest leaves $2^{Rn}$ codewords — still an $(Rn,n)$ code — with every message's failure probability at most $2\varepsilon$.
+> **Reference answer**: The lemma averages over **random codebooks** and over **random messages**. We need one **fixed codebook** good for **every message**, so both averages must be removed.
+>
+> The probabilistic method removes the codebook average: a nonnegative random variable with mean at most $\varepsilon$ attains some value at most $\varepsilon$, so some codebook has average failure at most $\varepsilon$.
+>
+> Markov's bound removes the message average inside that codebook: if more than half the codewords had failure probability above $2\varepsilon$, the average would exceed $\varepsilon$, a contradiction. So at least half satisfy $\lambda_i\le2\varepsilon$. Deleting the rest leaves $2^{Rn}$ codewords — still an $(Rn,n)$ code — with every message's failure probability at most $2\varepsilon$.
 
 **6. Why is the ring radius chosen near $pn$? What role does $\gamma$ play?**
 
-Reference answer: Each bit flips independently with probability $p$, so $d_H(c,\tilde c)$ has mean $pn$. The weak law puts the received vector near that mean with overwhelming probability, so a shell at radius $pn$ captures almost all the probability mass.
-
-$\gamma$ is the half-width of the shell. It tends to zero as $n\to\infty$ but must be large enough for Chebyshev to apply (typically $\gamma^2n\to\infty$). It contributes only a factor $2^{\gamma n}$ to the volume estimate; as long as $\gamma$ is below half of $1-H(p)-R$, the union bound still vanishes.
+> **Reference answer**: Each bit flips independently with probability $p$, so $d_H(c,\tilde c)$ has mean $pn$. The weak law puts the received vector near that mean with overwhelming probability, so a shell at radius $pn$ captures almost all the probability mass.
+>
+> $\gamma$ is the half-width of the shell. It tends to zero as $n\to\infty$ but must be large enough for Chebyshev to apply (typically $\gamma^2n\to\infty$). It contributes only a factor $2^{\gamma n}$ to the volume estimate; as long as $\gamma$ is below half of $1-H(p)-R$, the union bound still vanishes.
 
 **7. Use a counting argument to show that rates above $1-H(p)$ cannot be reliable.**
 
-Reference answer: Suppose a scheme succeeds with probability at least $\varepsilon$. On sending $c_i$, the output lands in $\mathrm{Ring}(c_i)$ with probability close to 1, so at least an $\dfrac{\varepsilon}{2}$ fraction of that ring must decode correctly to $i$.
-
-For different $i$, the sets of vectors decoding to $i$ must be pairwise disjoint — otherwise one received vector would map to two messages, contradicting that decoding is a function.
-
-Hence the total volume is bounded by the whole space:
-
-$$
-M\cdot\frac{\varepsilon}{2}\cdot|\mathrm{Ring}|\ \le\ 2^n .
-$$
-
-With $|\mathrm{Ring}|\approx2^{H(p)n}$ this gives $\dfrac{M\le2^{(1-H(p))n}}{\varepsilon}$, i.e. $R\le1-H(p)+o(1)$. So $R>1-H(p)$ forces $\varepsilon\to0$, and success disappears.
+> **Reference answer**: Suppose a scheme succeeds with probability at least $\varepsilon$. On sending $c_i$, the output lands in $\mathrm{Ring}(c_i)$ with probability close to 1, so at least an $\dfrac{\varepsilon}{2}$ fraction of that ring must decode correctly to $i$.
+>
+> For different $i$, the sets of vectors decoding to $i$ must be pairwise disjoint — otherwise one received vector would map to two messages, contradicting that decoding is a function.
+>
+> Hence the total volume is bounded by the whole space:
+>
+> $$
+> M\cdot\frac{\varepsilon}{2}\cdot|\mathrm{Ring}|\ \le\ 2^n .
+> $$
+>
+> With $|\mathrm{Ring}|\approx2^{H(p)n}$ this gives $\dfrac{M\le2^{(1-H(p))n}}{\varepsilon}$, i.e. $R\le1-H(p)+o(1)$. So $R>1-H(p)$ forces $\varepsilon\to0$, and success disappears.
 
 **8. The random codebook is theoretically optimal but impractical. How does the next lecture fix this?**
 
-Reference answer: The codebook holds $2^{Rn}$ codewords of length $n$ — exponential storage — and decoding scans all of them at exponential cost. This mirrors the earlier compression story, where the existence proof did not yield an efficient scheme.
-
-The next lecture introduces **linear codes**: the codebook is described by a matrix $G$ and encoding is $m\mapsto mG$. Storage drops to $O(n^2)$, structure comes from linear algebra, and decoding uses a parity-check matrix and its syndrome in polynomial time. The price is that one must design good linear codes (Hamming, Reed–Solomon) rather than rely on a random draw.
+> **Reference answer**: The codebook holds $2^{Rn}$ codewords of length $n$ — exponential storage — and decoding scans all of them at exponential cost. This mirrors the earlier compression story, where the existence proof did not yield an efficient scheme.
+>
+> The next lecture introduces **linear codes**: the codebook is described by a matrix $G$ and encoding is $m\mapsto mG$. Storage drops to $O(n^2)$, structure comes from linear algebra, and decoding uses a parity-check matrix and its syndrome in polynomial time. The price is that one must design good linear codes (Hamming, Reed–Solomon) rather than rely on a random draw.
 
 ## Relation to neighbouring lectures
 

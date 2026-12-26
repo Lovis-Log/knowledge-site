@@ -2,7 +2,7 @@
 slug: 19-integrable-functions
 title: "Which Functions Are Integrable: Criterion, Uniform Continuity, and Continuity"
 summary: "The lower integral never exceeds the upper one. The Dirichlet function shows that boundedness is far from sufficient. An if-and-only-if criterion (upper minus lower sum below ε) then leads to uniform continuity: continuous functions on a closed interval are uniformly continuous by Bolzano–Weierstrass, and hence Riemann integrable."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [real-analysis, riemann-integral, uniform-continuity, compactness]
@@ -35,7 +35,6 @@ $$
 | 0:00 | Review: partitions, upper and lower sums, refinement lemma |
 | 13:32 | Definitions of upper and lower integrals |
 | 16:59 | Proof that the lower integral is at most the upper one |
-| 24:44 | A digression on Riemann |
 | 27:52 | Dirichlet's function: bounded but not integrable |
 | 31:45 | The integrability criterion via $U-L$ |
 | 41:47 | Continuous functions on closed intervals are integrable; uniform continuity introduced |
@@ -80,39 +79,39 @@ $$
 
 ## The lower integral never exceeds the upper
 
-**Proposition.** For every bounded $f$,
+> **Proposition**: For every bounded $f$,
+>
+> $$
+> \underline{\int_a^b f}\le \overline{\int_a^b f}.
+> $$
 
-$$
-\underline{\int_a^b f}\le \overline{\int_a^b f}.
-$$
-
-**Proof.** First prove a stronger statement: for **any two partitions** $P,P^*$,
-
-$$
-L(f,P)\le U(f,P^*).
-$$
-
-Take the union of the division points of $P$ and $P^*$, giving the common refinement $\bar P$. It refines both, so the refinement lemma gives
-
-$$
-L(f,P)\le L(f,\bar P)\le U(f,\bar P)\le U(f,P^*).
-$$
-
-Hence $L(f,P)\le U(f,P^*)$ for all $P,P^*$.
-
-Fix $P$. The inequality says $L(f,P)$ is a lower bound for the set $\{U(f,P^*):P^*\}$, so it does not exceed the infimum:
-
-$$
-L(f,P)\le\inf_{P^*}U(f,P^*)=\overline{\int_a^b f}.
-$$
-
-Thus $\overline{\int_a^b f}$ is an upper bound for $\{L(f,P):P\}$, and therefore at least the supremum:
-
-$$
-\sup_P L(f,P)=\underline{\int_a^b f}\le \overline{\int_a^b f}.
-$$
-
-$\square$
+> **Proof**: First prove a stronger statement: for **any two partitions** $P,P^*$,
+>
+> $$
+> L(f,P)\le U(f,P^*).
+> $$
+>
+> Take the union of the division points of $P$ and $P^*$, giving the common refinement $\bar P$. It refines both, so the refinement lemma gives
+>
+> $$
+> L(f,P)\le L(f,\bar P)\le U(f,\bar P)\le U(f,P^*).
+> $$
+>
+> Hence $L(f,P)\le U(f,P^*)$ for all $P,P^*$.
+>
+> Fix $P$. The inequality says $L(f,P)$ is a lower bound for the set $\{U(f,P^*):P^*\}$, so it does not exceed the infimum:
+>
+> $$
+> L(f,P)\le\inf_{P^*}U(f,P^*)=\overline{\int_a^b f}.
+> $$
+>
+> Thus $\overline{\int_a^b f}$ is an upper bound for $\{L(f,P):P\}$, and therefore at least the supremum:
+>
+> $$
+> \sup_P L(f,P)=\underline{\int_a^b f}\le \overline{\int_a^b f}.
+> $$
+>
+> $\square$
 
 The technique is worth remembering: **first show "any lower sum ≤ any upper sum", then apply the definitions of sup and inf once each**. The refinement lemma does all the work.
 
@@ -160,59 +159,65 @@ The example shows that boundedness — even being defined everywhere — is not 
 
 ## The integrability criterion
 
-**Theorem.** Let $f$ be bounded on $[a,b]$. Then $f$ is Riemann integrable if and only if for every $\varepsilon>0$ there is a partition $P$ with
+> **Theorem**: Let $f$ be bounded on $[a,b]$. Then $f$ is Riemann integrable if and only if for every $\varepsilon>0$ there is a partition $P$ with
+>
+> $$
+> U(f,P)-L(f,P)<\varepsilon .
+> $$
 
-$$
-U(f,P)-L(f,P)<\varepsilon .
-$$
+> **Proof** (necessity): Suppose $f$ is integrable with common value $I$. Since
+>
+> $$
+> I=\underline{\int_a^b f}=\sup_P L(f,P),
+> $$
+>
+> given $\varepsilon>0$ there is $P_1$ with
+>
+> $$
+> L(f,P_1)>I-\frac{\varepsilon}{2}.
+> $$
+>
+> (Otherwise every lower sum would be $\le I-\dfrac{\varepsilon}{2}$ and the supremum would be smaller than $I$.) Likewise, since $I=\inf_P U(f,P)$, there is $P_2$ with
+>
+> $$
+> U(f,P_2)<I+\frac{\varepsilon}{2}.
+> $$
+>
+> Take the common refinement $P$, which refines both. Then
+>
+> $$
+> L(f,P)\ge L(f,P_1)>I-\frac{\varepsilon}{2},
+> \qquad
+> U(f,P)\le U(f,P_2)<I+\frac{\varepsilon}{2}.
+> $$
+>
+> Subtracting,
+>
+> $$
+> U(f,P)-L(f,P)<\left(I+\frac{\varepsilon}{2}\right)-\left(I-\frac{\varepsilon}{2}\right)=\varepsilon .
+> $$
 
-**Proof (necessity).** Suppose $f$ is integrable with common value $I$. Since
-
-$$
-I=\underline{\int_a^b f}=\sup_P L(f,P),
-$$
-
-given $\varepsilon>0$ there is $P_1$ with
-
-$$
-L(f,P_1)>I-\frac{\varepsilon}{2}.
-$$
-
-(Otherwise every lower sum would be $\le I-\dfrac{\varepsilon}{2}$ and the supremum would be smaller than $I$.) Likewise, since $I=\inf_P U(f,P)$, there is $P_2$ with
-
-$$
-U(f,P_2)<I+\frac{\varepsilon}{2}.
-$$
-
-Take the common refinement $P$, which refines both. Then
-
-$$
-L(f,P)\ge L(f,P_1)>I-\frac{\varepsilon}{2},
-\qquad
-U(f,P)\le U(f,P_2)<I+\frac{\varepsilon}{2}.
-$$
-
-Subtracting,
-
-$$
-U(f,P)-L(f,P)<\left(I+\frac{\varepsilon}{2}\right)-\left(I-\frac{\varepsilon}{2}\right)=\varepsilon .
-$$
-
-**Proof (sufficiency).** Suppose that for every $\varepsilon>0$ some $P$ has $U(f,P)-L(f,P)<\varepsilon$. For any partition,
-
-$$
-L(f,P)\le\underline{\int_a^b f}\le\overline{\int_a^b f}\le U(f,P),
-$$
-
-so
-
-$$
-0\le\overline{\int_a^b f}-\underline{\int_a^b f}\le U(f,P)-L(f,P)<\varepsilon .
-$$
-
-Since $\varepsilon$ is arbitrary, the two integrals agree and $f$ is integrable. $\square$
+> **Proof** (sufficiency): Suppose that for every $\varepsilon>0$ some $P$ has $U(f,P)-L(f,P)<\varepsilon$. For any partition,
+>
+> $$
+> L(f,P)\le\underline{\int_a^b f}\le\overline{\int_a^b f}\le U(f,P),
+> $$
+>
+> so
+>
+> $$
+> 0\le\overline{\int_a^b f}-\underline{\int_a^b f}\le U(f,P)-L(f,P)<\varepsilon .
+> $$
+>
+> Since $\varepsilon$ is arbitrary, the two integrals agree and $f$ is integrable. $\square$
 
 The point of the criterion: **integrability needs one partition for each $\varepsilon$, not verification over all partitions**. If upper and lower sums can be brought arbitrarily close, the sup and inf are squeezed together.
+
+Switch the sampling rule and the number of pieces $n$ to watch Riemann sums approach the integral, and check how the gap between upper and lower sums shrinks below any prescribed $\varepsilon$ as the partition is refined.
+
+```interactive
+scene: riemann-sum-integral
+```
 
 ## Uniform continuity
 
@@ -265,84 +270,84 @@ Both counterexamples point to the same thing: uniform continuity depends on **co
 
 ## Continuity on a compact interval gives uniform continuity
 
-**Theorem.** If $f$ is continuous on $[a,b]$, then $f$ is uniformly continuous on $[a,b]$.
+> **Theorem**: If $f$ is continuous on $[a,b]$, then $f$ is uniformly continuous on $[a,b]$.
 
-**Proof (contradiction plus sequential compactness).** Suppose not. Negating the definition gives $\varepsilon>0$ such that for **every** $\delta>0$ there are $x,y\in[a,b]$ with
-
-$$
-|x-y|<\delta
-\quad\text{and}\quad
-|f(x)-f(y)|\ge\varepsilon .
-$$
-
-Take $\delta=\dfrac{1}{n}$ for $n=1,2,3,\dots$ to obtain sequences $x_n,y_n\in[a,b]$ with
-
-$$
-|x_n-y_n|<\frac1n,
-\qquad
-|f(x_n)-f(y_n)|\ge\varepsilon .
-$$
-
-By Bolzano–Weierstrass (a bounded sequence in a closed bounded interval has a convergent subsequence), some subsequence $x_{n_k}\to x$, and $x\in[a,b]$ because the interval is closed.
-
-Consider $y_{n_k}$. The triangle inequality gives
-
-$$
-|y_{n_k}-x|\le|y_{n_k}-x_{n_k}|+|x_{n_k}-x|
-<\frac{1}{n_k}+|x_{n_k}-x| .
-$$
-
-Both terms tend to $0$, so $y_{n_k}\to x$.
-
-Continuity of $f$ at $x$ gives
-
-$$
-f(x_{n_k})\to f(x),
-\qquad
-f(y_{n_k})\to f(x).
-$$
-
-Hence
-
-$$
-|f(x_{n_k})-f(y_{n_k})|\to0,
-$$
-
-contradicting the fact that it is $\ge\varepsilon>0$ for every $k$. Therefore $f$ is uniformly continuous. $\square$
+> **Proof** (contradiction plus sequential compactness): Suppose not. Negating the definition gives $\varepsilon>0$ such that for **every** $\delta>0$ there are $x,y\in[a,b]$ with
+>
+> $$
+> |x-y|<\delta
+> \quad\text{and}\quad
+> |f(x)-f(y)|\ge\varepsilon .
+> $$
+>
+> Take $\delta=\dfrac{1}{n}$ for $n=1,2,3,\dots$ to obtain sequences $x_n,y_n\in[a,b]$ with
+>
+> $$
+> |x_n-y_n|<\frac1n,
+> \qquad
+> |f(x_n)-f(y_n)|\ge\varepsilon .
+> $$
+>
+> By Bolzano–Weierstrass (a bounded sequence in a closed bounded interval has a convergent subsequence), some subsequence $x_{n_k}\to x$, and $x\in[a,b]$ because the interval is closed.
+>
+> Consider $y_{n_k}$. The triangle inequality gives
+>
+> $$
+> |y_{n_k}-x|\le|y_{n_k}-x_{n_k}|+|x_{n_k}-x|
+> <\frac{1}{n_k}+|x_{n_k}-x| .
+> $$
+>
+> Both terms tend to $0$, so $y_{n_k}\to x$.
+>
+> Continuity of $f$ at $x$ gives
+>
+> $$
+> f(x_{n_k})\to f(x),
+> \qquad
+> f(y_{n_k})\to f(x).
+> $$
+>
+> Hence
+>
+> $$
+> |f(x_{n_k})-f(y_{n_k})|\to0,
+> $$
+>
+> contradicting the fact that it is $\ge\varepsilon>0$ for every $k$. Therefore $f$ is uniformly continuous. $\square$
 
 This is a model compactness argument: **negate uniformity, obtain two sequences whose points converge together but whose images stay apart; use Bolzano–Weierstrass; continuity forces the images together; contradiction.**
 
 ## Continuous functions are integrable
 
-**Theorem.** If $f$ is continuous on $[a,b]$, then $f$ is Riemann integrable.
+> **Theorem**: If $f$ is continuous on $[a,b]$, then $f$ is Riemann integrable.
 
-**Proof.** By the criterion it suffices, for each $\varepsilon>0$, to construct a partition with $U-L<\varepsilon$.
-
-Assume $a<b$ (if $a=b$ the integral is zero). Uniform continuity gives $\delta>0$ such that $|x-y|<\delta$ implies
-
-$$
-|f(x)-f(y)|<\frac{\varepsilon}{b-a}.
-$$
-
-Choose a partition $P$ with every $\Delta x_i<\delta$ (for instance the uniform partition into $n>\dfrac{b-a}{\delta}$ pieces).
-
-On each $[x_{i-1},x_i]$, the function is continuous, so by the extreme value theorem $M_i$ and $m_i$ are attained at points $y_i,y_i^*$. Those points lie at distance less than $\delta$, hence
-
-$$
-M_i-m_i=f(y_i)-f(y_i^*)<\frac{\varepsilon}{b-a}.
-$$
-
-Therefore
-
-$$
-U(f,P)-L(f,P)
-=\sum_{i=1}^{n}(M_i-m_i)\Delta x_i
-<\sum_{i=1}^{n}\frac{\varepsilon}{b-a}\Delta x_i
-=\frac{\varepsilon}{b-a}\sum_{i=1}^{n}\Delta x_i
-=\varepsilon .
-$$
-
-The last step uses $\sum\Delta x_i=b-a$. The criterion gives integrability. $\square$
+> **Proof**: By the criterion it suffices, for each $\varepsilon>0$, to construct a partition with $U-L<\varepsilon$.
+>
+> Assume $a<b$ (if $a=b$ the integral is zero). Uniform continuity gives $\delta>0$ such that $|x-y|<\delta$ implies
+>
+> $$
+> |f(x)-f(y)|<\frac{\varepsilon}{b-a}.
+> $$
+>
+> Choose a partition $P$ with every $\Delta x_i<\delta$ (for instance the uniform partition into $n>\dfrac{b-a}{\delta}$ pieces).
+>
+> On each $[x_{i-1},x_i]$, the function is continuous, so by the extreme value theorem $M_i$ and $m_i$ are attained at points $y_i,y_i^*$. Those points lie at distance less than $\delta$, hence
+>
+> $$
+> M_i-m_i=f(y_i)-f(y_i^*)<\frac{\varepsilon}{b-a}.
+> $$
+>
+> Therefore
+>
+> $$
+> U(f,P)-L(f,P)
+> =\sum_{i=1}^{n}(M_i-m_i)\Delta x_i
+> <\sum_{i=1}^{n}\frac{\varepsilon}{b-a}\Delta x_i
+> =\frac{\varepsilon}{b-a}\sum_{i=1}^{n}\Delta x_i
+> =\varepsilon .
+> $$
+>
+> The last step uses $\sum\Delta x_i=b-a$. The criterion gives integrability. $\square$
 
 Each ingredient has a job: uniform continuity supplies a uniform $\delta$; the extreme value theorem guarantees that the sup and inf are actually attained (otherwise only nearby points are available and the inequality is not strict); the partition sums the local estimates, and $\sum\Delta x_i=b-a$ cancels the constant.
 
@@ -360,6 +365,10 @@ $$
 
 The last is clearest in terms of area: cutting the graph at $c$ splits the signed area into two parts whose sum is the whole.
 
+> **Key takeaway**: A bounded function is integrable iff for every $\varepsilon>0$ some partition $P$ has $U(f,P)-L(f,P)<\varepsilon$; Dirichlet's function is non-integrable because every interval has oscillation $1$.
+
+> **Pitfall**: In the proof that continuous functions are integrable, uniform continuity, the extreme value theorem and summing over partitions each do essential work; continuity on a compact interval yields uniform continuity, and $\dfrac1x$ on $(0,1]$ shows non-compact domains can fail.
+
 ## What this lecture establishes
 
 - For every bounded function, $\underline{\int}\le\overline{\int}$; the proof uses a common refinement and the definitions of sup and inf.
@@ -370,31 +379,31 @@ The last is clearest in terms of area: cutting the graph at $c$ splits the signe
 - Continuity on a compact interval implies integrability (uniform continuity, extreme value theorem, upper/lower sum estimate).
 - The integral is linear, monotone and additive over subintervals (proofs deferred).
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Prove that $L(f,P)\le U(f,P^*)$ for any two partitions, and deduce that the lower integral is at most the upper one.**
 
-Reference answer: Let $\bar P$ be the common refinement obtained from the union of the division points. The refinement lemma gives $L(f,P)\le L(f,\bar P)$ and $U(f,\bar P)\le U(f,P^*)$, while for any single partition $L(f,\bar P)\le U(f,\bar P)$. Chaining them gives $L(f,P)\le U(f,P^*)$. Fix $P$; the right side holds for every $P^*$, so $L(f,P)\le\inf_{P^*}U(f,P^*)=\overline{\int}f$. Taking the supremum over all $P$ gives $\underline{\int}f=\sup_P L(f,P)\le\overline{\int}f$.
+> **Reference answer**: Let $\bar P$ be the common refinement obtained from the union of the division points. The refinement lemma gives $L(f,P)\le L(f,\bar P)$ and $U(f,\bar P)\le U(f,P^*)$, while for any single partition $L(f,\bar P)\le U(f,\bar P)$. Chaining them gives $L(f,P)\le U(f,P^*)$. Fix $P$; the right side holds for every $P^*$, so $L(f,P)\le\inf_{P^*}U(f,P^*)=\overline{\int}f$. Taking the supremum over all $P$ gives $\underline{\int}f=\sup_P L(f,P)\le\overline{\int}f$.
 
 **2. Prove that Dirichlet's function is not Riemann integrable on $[0,1]$.**
 
-Reference answer: Take any partition $P$. Every nondegenerate subinterval contains both rationals and irrationals (both sets are dense), so $M_i=1$ and $m_i=0$. Hence $U(f,P)=\sum1\cdot\Delta x_i=1$ and $L(f,P)=\sum0\cdot\Delta x_i=0$ for every partition. The upper integral is therefore the infimum of the constant $1$, namely $1$, and the lower integral is the supremum of the constant $0$, namely $0$. They differ, so the function is not integrable.
+> **Reference answer**: Take any partition $P$. Every nondegenerate subinterval contains both rationals and irrationals (both sets are dense), so $M_i=1$ and $m_i=0$. Hence $U(f,P)=\sum1\cdot\Delta x_i=1$ and $L(f,P)=\sum0\cdot\Delta x_i=0$ for every partition. The upper integral is therefore the infimum of the constant $1$, namely $1$, and the lower integral is the supremum of the constant $0$, namely $0$. They differ, so the function is not integrable.
 
 **3. State the integrability criterion and prove its sufficiency.**
 
-Reference answer: A bounded $f$ on $[a,b]$ is Riemann integrable iff for every $\varepsilon>0$ there is a partition with $U(f,P)-L(f,P)<\varepsilon$. For sufficiency, suppose such a partition exists for each $\varepsilon$. For any partition, $L(f,P)\le\underline{\int}f\le\overline{\int}f\le U(f,P)$, hence $0\le\overline{\int}f-\underline{\int}f\le U(f,P)-L(f,P)<\varepsilon$. Since this holds for every $\varepsilon>0$, the two integrals are equal and $f$ is integrable.
+> **Reference answer**: A bounded $f$ on $[a,b]$ is Riemann integrable iff for every $\varepsilon>0$ there is a partition with $U(f,P)-L(f,P)<\varepsilon$. For sufficiency, suppose such a partition exists for each $\varepsilon$. For any partition, $L(f,P)\le\underline{\int}f\le\overline{\int}f\le U(f,P)$, hence $0\le\overline{\int}f-\underline{\int}f\le U(f,P)-L(f,P)<\varepsilon$. Since this holds for every $\varepsilon>0$, the two integrals are equal and $f$ is integrable.
 
 **4. Show that $\dfrac{1}{x}$ is continuous but not uniformly continuous on $(0,1]$, and identify the missing property of the domain.**
 
-Reference answer: Take $x_n=\dfrac{1}{n}$ and $y_n=\dfrac{1}{2n}$, both in $(0,1]$. Then $|x_n-y_n|=\dfrac{1}{2n}\to0$, while $|f(x_n)-f(y_n)|=|n-2n|=n\to\infty$. So no single $\delta$ works: arbitrarily small horizontal distances can produce arbitrarily large vertical differences. The domain $(0,1]$ is bounded but not closed (the endpoint $0$ is missing), hence not compact; compactness is exactly what upgrades continuity to uniform continuity.
+> **Reference answer**: Take $x_n=\dfrac{1}{n}$ and $y_n=\dfrac{1}{2n}$, both in $(0,1]$. Then $|x_n-y_n|=\dfrac{1}{2n}\to0$, while $|f(x_n)-f(y_n)|=|n-2n|=n\to\infty$. So no single $\delta$ works: arbitrarily small horizontal distances can produce arbitrarily large vertical differences. The domain $(0,1]$ is bounded but not closed (the endpoint $0$ is missing), hence not compact; compactness is exactly what upgrades continuity to uniform continuity.
 
 **5. Use Bolzano–Weierstrass to prove that a continuous function on $[a,b]$ is uniformly continuous.**
 
-Reference answer: Suppose not. Then there is $\varepsilon>0$ such that for every $n$ there are $x_n,y_n\in[a,b]$ with $|x_n-y_n|<\dfrac{1}{n}$ and $|f(x_n)-f(y_n)|\ge\varepsilon$. By Bolzano–Weierstrass, a subsequence $x_{n_k}$ converges to some $x\in[a,b]$. The triangle inequality gives $|y_{n_k}-x|\le|y_{n_k}-x_{n_k}|+|x_{n_k}-x|<\dfrac{1}{n_k}+|x_{n_k}-x|\to0$, so $y_{n_k}\to x$. Continuity yields $f(x_{n_k})\to f(x)$ and $f(y_{n_k})\to f(x)$, hence $|f(x_{n_k})-f(y_{n_k})|\to0$, contradicting the lower bound $\varepsilon$.
+> **Reference answer**: Suppose not. Then there is $\varepsilon>0$ such that for every $n$ there are $x_n,y_n\in[a,b]$ with $|x_n-y_n|<\dfrac{1}{n}$ and $|f(x_n)-f(y_n)|\ge\varepsilon$. By Bolzano–Weierstrass, a subsequence $x_{n_k}$ converges to some $x\in[a,b]$. The triangle inequality gives $|y_{n_k}-x|\le|y_{n_k}-x_{n_k}|+|x_{n_k}-x|<\dfrac{1}{n_k}+|x_{n_k}-x|\to0$, so $y_{n_k}\to x$. Continuity yields $f(x_{n_k})\to f(x)$ and $f(y_{n_k})\to f(x)$, hence $|f(x_{n_k})-f(y_{n_k})|\to0$, contradicting the lower bound $\varepsilon$.
 
 **6. For continuous $f$ on $[a,b]$, prove integrability from uniform continuity and the criterion, and say where the extreme value theorem enters.**
 
-Reference answer: Given $\varepsilon>0$, uniform continuity gives $\delta>0$ with $|x-y|<\delta\Rightarrow|f(x)-f(y)|<\dfrac{\varepsilon}{b-a}$. Choose a partition with every $\Delta x_i<\delta$. On each subinterval, the extreme value theorem guarantees that $M_i$ and $m_i$ are attained at points less than $\delta$ apart, so $M_i-m_i<\dfrac{\varepsilon}{b-a}$. Then $U-L=\sum(M_i-m_i)\Delta x_i<\frac{\varepsilon}{b-a}\sum\Delta x_i=\varepsilon$, and the criterion gives integrability. The extreme value theorem is what makes the sup and inf attained, producing a strict inequality; using $\dfrac{\varepsilon}{2(b-a)}$ would also work, but the extreme value theorem makes the argument direct.
+> **Reference answer**: Given $\varepsilon>0$, uniform continuity gives $\delta>0$ with $|x-y|<\delta\Rightarrow|f(x)-f(y)|<\dfrac{\varepsilon}{b-a}$. Choose a partition with every $\Delta x_i<\delta$. On each subinterval, the extreme value theorem guarantees that $M_i$ and $m_i$ are attained at points less than $\delta$ apart, so $M_i-m_i<\dfrac{\varepsilon}{b-a}$. Then $U-L=\sum(M_i-m_i)\Delta x_i<\dfrac{\varepsilon}{b-a}\sum\Delta x_i=\varepsilon$, and the criterion gives integrability. The extreme value theorem is what makes the sup and inf attained, producing a strict inequality; using $\dfrac{\varepsilon}{2(b-a)}$ would also work, but the extreme value theorem makes the argument direct.
 
 ## Relation to neighbouring lectures
 

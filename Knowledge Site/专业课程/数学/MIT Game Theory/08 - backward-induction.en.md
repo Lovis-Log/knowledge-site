@@ -2,7 +2,7 @@
 slug: "08-backward-induction"
 title: "Backward Induction: Why Nash Equilibrium Tolerates Mistakes Off the Path"
 summary: "The ultimatum game has a Nash equilibrium in which the responder refuses money handed to her — because that information set is never reached. Backward induction demands optimal play at every contingency, which rules out non-credible threats and yields a constructive proof that every perfect-information game has a pure-strategy equilibrium."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -39,22 +39,14 @@ But it is uncomfortable: **at an offer of 1 the responder refuses, giving up 1 t
 | Time | Topic |
 | --- | --- |
 | 0:00 | The ultimatum experiment: proposer and responder |
-| 1:18 | Results and fairness: low offers rejected, at a cost to the refuser |
 | 5:06 | The 3-dollar sequential version and its extensive form |
-| 8:13 | Strategic form: the responder's strategy is a four-tuple |
 | 9:50 | The common strategy $(\text{R},\text{R},\text{A},\text{A})$ and the equilibrium at 2 |
-| 13:03 | Why a "mistake" at an unreached information set is permitted |
 | 16:08 | Complete contingent plans discard the observability of deviations |
-| 19:56 | The Boston game with observed moves |
 | 25:47 | Three Nash equilibria, only one optimal everywhere |
-| 28:16 | Working backwards: start at the last layer |
 | 31:25 | Non-credible threats |
 | 33:06 | The algorithm: input, output, three properties |
 | 40:27 | Every perfect-information game has a pure-strategy Nash equilibrium |
-| 41:47 | The value of chess can only be $+1$, $-1$, or $0$ |
 | 46:21 | Stackelberg: sequential quantity competition |
-| 1:00:02 | $Q_2^\ast(q_1)=\max\{\frac{1-q_1-C}{2},\,0\}$ |
-| 1:04:47 | $q_1^\ast=\frac{1-C}{2}$ against Cournot's $\frac{1-C}{3}$ |
 | 1:10:03 | Threatening to flood the market: Nash, but not backward induction |
 
 ## The ultimatum game: a valid equilibrium with a hole in it
@@ -90,7 +82,7 @@ Now the uncomfortable part: **at the information set following an offer of 1, th
 
 Ball has the room say this and then states it precisely:
 
-> Nash equilibrium does **not** require optimal play at unreached contingencies.
+> **Key takeaway**: A Nash equilibrium **does not require optimal play at unreached contingencies**.
 
 Unpack the sentence. Nash equilibrium only checks whether anyone wants to change unilaterally **along the path that is actually played**. If an information set is off that path, whatever the player has written there does not change the payoff he actually receives, so no optimality condition is violated. Those cells of the strategic form are never opened, and their contents are free.
 
@@ -142,7 +134,7 @@ Which is the right one? Ball polls the room and the answer converges quickly on 
 
 That is exactly CR. Substituting upward: after C, player 2 follows to C and player 1 gets 2; after R, player 2 follows to R and player 1 gets 1, so player 1 chooses C at the root. In the first equilibrium player 2 claims "even after seeing R I go to C" — going alone to basketball gives 0 while following gives 2, so the claim would not be carried out if tested. The third equilibrium has the mirror-image problem.
 
-Ball calls such a claim a **non-credible threat**. Player 2 would of course like player 1 to believe "I go to baseball no matter what", because then player 1 goes to baseball himself; but once the threat is actually tested (player 1 goes to basketball), player 2 has no reason to carry it out. Backward induction **systematically eliminates** equilibria of this kind.
+> **Key takeaway**: Ball calls such a claim a **non-credible threat**. Player 2 would love player 1 to believe "I go to baseball no matter what", because then player 1 goes to baseball too; but once the threat is actually tested (player 1 goes to basketball), player 2 has no reason to carry it out. Backward induction **systematically eliminates such equilibria**.
 
 ## The algorithm: input, output, three properties
 
@@ -152,7 +144,7 @@ Write the backwards procedure as an algorithm.
 
 **Output**: a **strategy profile**. Ball hammers this because it is the most common mistake:
 
-> You walk down the tree and read off $(2,1)$. That is not the answer, it is only the payoff. The answer is "player 1 plays C, and player 2 plays C after seeing C and R after seeing R".
+> **Pitfall**: You walk down the tree and read off $(2,1)$. That is not the answer, it is only the payoff. The answer is "player 1 plays C, and player 2 plays C after seeing C and R after seeing R".
 
 **Property one**: the output is a **pure** strategy profile. One action is picked at each node; no mixing is needed.
 
@@ -162,7 +154,7 @@ Write the backwards procedure as an algorithm.
 
 The algorithm also delivers an existence theorem for free:
 
-> **Every finite extensive-form game with perfect information has a pure-strategy Nash equilibrium.**
+> **Theorem (Existence of backward induction)** Every finite extensive-form game with perfect information has a pure-strategy Nash equilibrium.
 
 This does not clash with "some games have only mixed equilibria". Rock-paper-scissors is the counterexample — but it is simultaneous, so in extensive form the first player's three nodes share one information set and it is **not** perfect information; the algorithm does not apply. Nash's theorem (every game has a mixed equilibrium) and this result coexist because perfect information is a very special class.
 
@@ -188,68 +180,68 @@ $$
 Q_2:\mathbb{R}_+\to\mathbb{R}_+,\qquad q_1\mapsto Q_2(q_1).
 $$
 
-Ball stops to correct a notation habit: **$Q_2$ is a function, $Q_2(q_1)$ is a number**. People say "firm 2's strategy is $Q_2(q_1)$", which is mathematically wrong — $Q_2(q_1)$ is the value of the function at one point, "if I observe $q_1$, I produce this much". On problem sets one must be explicit, or the reader cannot tell whether a function or a number is meant.
+> **Pitfall**: Ball stops to correct a notation habit: **$Q_2$ is a function, $Q_2(q_1)$ is a number**. People say "firm 2's strategy is $Q_2(q_1)$", which is mathematically wrong — $Q_2(q_1)$ is the value of the function at one point, "if I observe $q_1$, I produce this much". On problem sets one must be explicit, or the reader cannot tell whether a function or a number is meant.
 
 Note also that $C$ is not part of the strategy. $C$ is a **commonly known parameter** that enters the payoff functions but does not change what players can do. Ball's test: replace $C$ by 3, or rename it $\alpha$, and the strategy sets are unchanged while the payoffs differ. The distinction between strategy sets and utility functions matters throughout the course.
 
-**Step one: solve firm 2.** Given an observed $q_1$, firm 2 maximises
-
-$$
-\pi_2=q_2\,(1-q_1-q_2-C)=q_2\bigl[(1-q_1-C)-q_2\bigr].
-$$
-
-Using the familiar trick (the optimum of $x(a-x)$ is $\dfrac{a}{2}$),
-
-$$
-Q_2^\ast(q_1)=\frac{1-q_1-C}{2}.
-$$
-
-A truncation is needed. Once $q_1$ exceeds $1-C$ the price $1-q_1$ is already below the cost $C$ (larger $q_1$ only drives $P=\max\{1-Q,0\}$ to its floor), so any production loses money. Hence
-
-$$
-Q_2^\ast(q_1)=\max\left\{\frac{1-q_1-C}{2},\;0\right\}.
-$$
-
-Ball's habit: compute without the truncation, then check the sign; if positive, use it, if negative, take 0. The same "compute then truncate" move recurs later.
-
-**Step two: solve firm 1.** Firm 1 knows firm 2 will react according to $Q_2^\ast$, so its objective is
-
-$$
-\pi_1=q_1\bigl[1-q_1-Q_2^\ast(q_1)-C\bigr].
-$$
-
-This step is the heart of the example. Substituting $Q_2^\ast$ (assuming no truncation),
-
-$$
-1-q_1-C-Q_2^\ast(q_1)=1-q_1-C-\frac{1-q_1-C}{2}=\frac{1-q_1-C}{2}.
-$$
-
-Therefore
-
-$$
-\pi_1=q_1\cdot\frac{1-q_1-C}{2}.
-$$
-
-The factor $\frac12$ multiplies the objective by a constant, so it **does not change the optimum** (only the optimal value). Hence
-
-$$
-q_1^\ast=\frac{1-C}{2}.
-$$
-
-Substituting back into firm 2's reaction function:
-
-$$
-q_2^\ast=Q_2^\ast(q_1^\ast)=\frac{1-\frac{1-C}{2}-C}{2}=\frac{\frac{1-C}{2}}{2}=\frac{1-C}{4}.
-$$
+> **Derivation** **Step one: solve firm 2.** Given an observed $q_1$, firm 2 maximises
+>
+> $$
+> \pi_2=q_2\,(1-q_1-q_2-C)=q_2\bigl[(1-q_1-C)-q_2\bigr].
+> $$
+>
+> Using the familiar trick (the optimum of $x(a-x)$ is $\dfrac{a}{2}$),
+>
+> $$
+> Q_2^\ast(q_1)=\frac{1-q_1-C}{2}.
+> $$
+>
+> A truncation is needed. Once $q_1$ exceeds $1-C$ the price $1-q_1$ is already below the cost $C$ (larger $q_1$ only drives $P=\max\{1-Q,0\}$ to its floor), so any production loses money. Hence
+>
+> $$
+> Q_2^\ast(q_1)=\max\left\{\frac{1-q_1-C}{2},\;0\right\}.
+> $$
+>
+> Ball's habit: compute without the truncation, then check the sign; if positive, use it, if negative, take 0. The same "compute then truncate" move recurs later.
+>
+> **Step two: solve firm 1.** Firm 1 knows firm 2 will react according to $Q_2^\ast$, so its objective is
+>
+> $$
+> \pi_1=q_1\bigl[1-q_1-Q_2^\ast(q_1)-C\bigr].
+> $$
+>
+> This step is the heart of the example. Substituting $Q_2^\ast$ (assuming no truncation),
+>
+> $$
+> 1-q_1-C-Q_2^\ast(q_1)=1-q_1-C-\frac{1-q_1-C}{2}=\frac{1-q_1-C}{2}.
+> $$
+>
+> Therefore
+>
+> $$
+> \pi_1=q_1\cdot\frac{1-q_1-C}{2}.
+> $$
+>
+> The factor $\dfrac12$ multiplies the objective by a constant, so it **does not change the optimum** (only the optimal value). Hence
+>
+> $$
+> q_1^\ast=\frac{1-C}{2}.
+> $$
+>
+> Substituting back into firm 2's reaction function:
+>
+> $$
+> q_2^\ast=Q_2^\ast(q_1^\ast)=\frac{1-\frac{1-C}{2}-C}{2}=\frac{\frac{1-C}{2}}{2}=\frac{1-C}{4}.
+> $$
 
 Set beside Cournot, the contrast is stark:
 
 | Model | Firm 1 | Firm 2 | Total output | Price |
 | --- | --- | --- | --- | --- |
-| Cournot (simultaneous) | $\frac{1-C}{3}$ | $\frac{1-C}{3}$ | $\frac{2(1-C)}{3}$ | $C+\frac{1-C}{3}$ |
-| Stackelberg (sequential) | $\frac{1-C}{2}$ | $\frac{1-C}{4}$ | $\frac{3(1-C)}{4}$ | $C+\frac{1-C}{4}$ |
+| Cournot (simultaneous) | $\dfrac{1-C}{3}$ | $\dfrac{1-C}{3}$ | $\dfrac{2(1-C)}{3}$ | $C+\dfrac{1-C}{3}$ |
+| Stackelberg (sequential) | $\dfrac{1-C}{2}$ | $\dfrac{1-C}{4}$ | $\dfrac{3(1-C)}{4}$ | $C+\dfrac{1-C}{4}$ |
 
-The first mover produces **more**, the second mover **less**; total output rises and price falls. Profits can be computed too (these numbers are not on the board; they follow directly from the formulas above): sequentially firm 1 earns $\frac{(1-C)^2}{8}$ and firm 2 $\frac{(1-C)^2}{16}$, while under Cournot each earns $\frac{(1-C)^2}{9}$. So the **first mover is strictly better off and the second mover strictly worse off**.
+The first mover produces **more**, the second mover **less**; total output rises and price falls. Profits can be computed too (these numbers are not on the board; they follow directly from the formulas above): sequentially firm 1 earns $\dfrac{(1-C)^2}{8}$ and firm 2 $\dfrac{(1-C)^2}{16}$, while under Cournot each earns $\dfrac{(1-C)^2}{9}$. So the **first mover is strictly better off and the second mover strictly worse off**.
 
 Why? Ball asks the room for a word and settles on **influence**.
 
@@ -266,16 +258,16 @@ Firm 2's ideal outcome is for firm 1 to produce little. So it can announce a thr
 $$
 Q_2(q_1)=
 \begin{cases}
-\dfrac{1-q_1-C}{2}, & q_1\le \bar q_1,\\[6pt]
+\frac{1-q_1-C}{2}, & q_1\le \bar q_1,\\[6pt]
 100, & q_1>\bar q_1 .
 \end{cases}
 $$
 
 In words: stay at or below $\bar q_1$ and I respond optimally; exceed it and I **flood the market** — produce 100, crash the price to 0, and leave you with nothing.
 
-Given that strategy, firm 1's best choice is exactly $\bar q_1$: one unit more triggers the flood and zero payoff, one unit less wastes the allowance that does not trigger it. One premise deserves writing down: on the no-flood range firm 1 earns $q_1\frac{1-q_1-C}{2}$, which rises up to $q_1=\frac{1-C}{2}$, so choosing exactly $\bar q_1$ is optimal only if $\bar q_1\le\frac{1-C}{2}$ (the lecture's $\bar q_1=\frac{1-C}{4}$ satisfies this). So $(q_1=\bar q_1,\ Q_2)$ is a Nash equilibrium.
+Given that strategy, firm 1's best choice is exactly $\bar q_1$: one unit more triggers the flood and zero payoff, one unit less wastes the allowance that does not trigger it. One premise deserves writing down: on the no-flood range firm 1 earns $q_1\dfrac{1-q_1-C}{2}$, which rises up to $q_1=\dfrac{1-C}{2}$, so choosing exactly $\bar q_1$ is optimal only if $\bar q_1\le\dfrac{1-C}{2}$ (the lecture's $\bar q_1=\dfrac{1-C}{4}$ satisfies this). So $(q_1=\bar q_1,\ Q_2)$ is a Nash equilibrium.
 
-Someone immediately objects: is that a threat? Flooding loses firm 2 money too. Ball's answer is the point: **it is not credible, which is why it fails backward induction**. Check the unreached contingencies $q_1\in(\bar q_1,\,1-C)$: flooding yields 0 there, while producing $\frac{1-q_1-C}{2}$ yields positive profit. So firm 2 plays suboptimally at those nodes — precisely "a mistake off the path".
+Someone immediately objects: is that a threat? Flooding loses firm 2 money too. Ball's answer is the point: **it is not credible, which is why it fails backward induction**. Check the unreached contingencies $q_1\in(\bar q_1,\,1-C)$: flooding yields 0 there, while producing $\dfrac{1-q_1-C}{2}$ yields positive profit. So firm 2 plays suboptimally at those nodes — precisely "a mistake off the path".
 
 But at the **reached** contingency ($q_1=\bar q_1$) firm 2's response is optimal. So the profile is a Nash equilibrium and not a backward-induction outcome. The structure is identical to the ultimatum case: equilibrium checks the path, backward induction checks the tree.
 
@@ -288,30 +280,30 @@ Ball adds the real-world counterpart: oil cartels run on exactly this threat —
 3. **Backward induction** demands optimal play at every information set, so it eliminates equilibria containing **non-credible threats**. Of the Boston game's three Nash equilibria, only one survives.
 4. The algorithm takes a finite perfect-information extensive-form game and returns a **pure strategy profile** (not a payoff), unique absent ties, and necessarily a Nash equilibrium.
 5. Hence the existence theorem: **every finite perfect-information game has a pure-strategy Nash equilibrium**. Rock-paper-scissors is no counterexample because it is not perfect information. The value of chess can only be $+1$, $-1$, or $0$ for the same reason.
-6. Under sequential quantity competition the first mover can **influence** the second mover's output and therefore produces more: $q_1^\ast=\frac{1-C}{2}$ and $q_2^\ast=\frac{1-C}{4}$, against $\frac{1-C}{3}$ each under Cournot. The first mover strictly gains.
+6. Under sequential quantity competition the first mover can **influence** the second mover's output and therefore produces more: $q_1^\ast=\dfrac{1-C}{2}$ and $q_2^\ast=\dfrac{1-C}{4}$, against $\dfrac{1-C}{3}$ each under Cournot. The first mover strictly gains.
 
 ## Check your understanding
 
 **1. In the ultimatum game, why is $(\text{R},\text{R},\text{A},\text{A})$ with an offer of 2 a Nash equilibrium, even though "refuse 1" looks irrational?**
 
-Because given an offer of 2, the information set following an offer of 1 is never reached. Whatever the responder writes there does not change the payoff he actually receives (2), so it creates no missing profitable deviation. Nash equilibrium checks only along the equilibrium path: at an offer of 2, accepting yields 2 and rejecting 0, so accepting is optimal; given the responder's strategy, offering 2 yields 1, the highest of the four. Both conditions hold. If the responder instead accepted 1, the strategy would be $(\text{R},\text{A},\text{A},\text{A})$, still an equilibrium, but the proposer's best offer would drop to 1 with payoff 2.
+> **Reference answer**: Because given an offer of 2, the information set following an offer of 1 is never reached. Whatever the responder writes there does not change the payoff he actually receives (2), so it creates no missing profitable deviation. Nash equilibrium checks only along the equilibrium path: at an offer of 2, accepting yields 2 and rejecting 0, so accepting is optimal; given the responder's strategy, offering 2 yields 1, the highest of the four. Both conditions hold. If the responder instead accepted 1, the strategy would be $(\text{R},\text{A},\text{A},\text{A})$, still an equilibrium, but the proposer's best offer would drop to 1 with payoff 2.
 
 **2. Why does the strategic form "discard the observability of deviations"?**
 
-The strategic form compresses player 2's choice into a table filled in advance, together with a fixed belief about player 1. In that representation player 2 can never discover that he was wrong: he executes the table, and the table has no input for new information. In the real sequential game, an offer of 1 reveals that the opponent did not offer 2, and that observation should overturn the belief and trigger re-optimisation. The extensive form preserves who knows what and when; the strategic form flattens that structure, which is exactly why it tolerates arbitrary actions on unreachable branches.
+> **Reference answer**: The strategic form compresses player 2's choice into a table filled in advance, together with a fixed belief about player 1. In that representation player 2 can never discover that he was wrong: he executes the table, and the table has no input for new information. In the real sequential game, an offer of 1 reveals that the opponent did not offer 2, and that observation should overturn the belief and trigger re-optimisation. The extensive form preserves who knows what and when; the strategic form flattens that structure, which is exactly why it tolerates arbitrary actions on unreachable branches.
 
 **3. Of the Boston game's three Nash equilibria, why does only $(C,\text{CR})$ survive backward induction?**
 
-Because only it is optimal at both information sets. On seeing C, playing C gives 1 against 0 for R, so C; on seeing R, playing C gives 0 against 2 for R, so R. That is CR. $(C,\text{CC})$ requires player 2 to go to C even after seeing R, where going alone yields 0 against 2 for following — suboptimal. $(R,\text{RR})$ makes the mirror-image claim. Both are non-credible threats: they pay only as long as they are never tested.
+> **Reference answer**: Because only it is optimal at both information sets. On seeing C, playing C gives 1 against 0 for R, so C; on seeing R, playing C gives 0 against 2 for R, so R. That is CR. $(C,\text{CC})$ requires player 2 to go to C even after seeing R, where going alone yields 0 against 2 for following — suboptimal. $(R,\text{RR})$ makes the mirror-image claim. Both are non-credible threats: they pay only as long as they are never tested.
 
 **4. Why must the output of backward induction be a strategy profile rather than the terminal payoff?**
 
-Because the algorithm determines what happens at every information set, not where the play ends up. In the Boston game the terminal payoff is $(2,1)$, but different profiles can produce it while differing on unreached branches — and those differences are exactly what decides whether a profile passes the test. Reporting only the payoff discards all information about unreached contingencies, which is the entire content of the solution concept. Ball calls this the most common mistake he sees.
+> **Reference answer**: Because the algorithm determines what happens at every information set, not where the play ends up. In the Boston game the terminal payoff is $(2,1)$, but different profiles can produce it while differing on unreached branches — and those differences are exactly what decides whether a profile passes the test. Reporting only the payoff discards all information about unreached contingencies, which is the entire content of the solution concept. Ball calls this the most common mistake he sees.
 
 **5. Why does "every finite perfect-information game has a pure-strategy Nash equilibrium" not contradict "rock-paper-scissors has only a mixed equilibrium"?**
 
-Because rock-paper-scissors is not a perfect-information game. In extensive form the second mover does not know the first mover's action, so the first mover's three nodes must sit in a single information set, which is not a singleton. The precondition of backward induction fails, the algorithm does not apply, and neither does its conclusion. The two theorems describe different classes: Nash's covers all finite games but guarantees only a mixed equilibrium, backward induction covers perfect-information games but guarantees a pure one.
+> **Reference answer**: Because rock-paper-scissors is not a perfect-information game. In extensive form the second mover does not know the first mover's action, so the first mover's three nodes must sit in a single information set, which is not a singleton. The precondition of backward induction fails, the algorithm does not apply, and neither does its conclusion. The two theorems describe different classes: Nash's covers all finite games but guarantees only a mixed equilibrium, backward induction covers perfect-information games but guarantees a pure one.
 
 **6. In sequential quantity competition, why does firm 1 produce more than under Cournot?**
 
-Because its objective changed. Under Cournot firm 1 treats $q_2$ as a constant and its marginal revenue is $1-2q_1-q_2-C$; sequentially it knows $q_2$ falls with $q_1$ (since $\frac{dQ_2^\ast}{dq_1}=-\frac12$), so an extra unit costs only half as much in price. After substitution the objective becomes $q_1\frac{1-q_1-C}{2}$ with marginal revenue $\frac{1-2q_1-C}{2}$. Price falls more slowly, so the optimal quantity is larger, rising from $\frac{1-C}{3}$ to $\frac{1-C}{2}$. The second mover bears the cost: firm 2's output drops from $\frac{1-C}{3}$ to $\frac{1-C}{4}$ and its profit from $\frac{(1-C)^2}{9}$ to $\frac{(1-C)^2}{16}$.
+> **Reference answer**: Because its objective changed. Under Cournot firm 1 treats $q_2$ as a constant and its marginal revenue is $1-2q_1-q_2-C$; sequentially it knows $q_2$ falls with $q_1$ (since $\dfrac{dQ_2^\ast}{dq_1}=-\dfrac12$), so an extra unit costs only half as much in price. After substitution the objective becomes $q_1\dfrac{1-q_1-C}{2}$ with marginal revenue $\dfrac{1-2q_1-C}{2}$. Price falls more slowly, so the optimal quantity is larger, rising from $\dfrac{1-C}{3}$ to $\dfrac{1-C}{2}$. The second mover bears the cost: firm 2's output drops from $\dfrac{1-C}{3}$ to $\dfrac{1-C}{4}$ and its profit from $\dfrac{(1-C)^2}{9}$ to $\dfrac{(1-C)^2}{16}$.

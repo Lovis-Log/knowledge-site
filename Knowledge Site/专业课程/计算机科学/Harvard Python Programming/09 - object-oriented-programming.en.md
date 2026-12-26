@@ -2,7 +2,7 @@
 slug: 09-object-oriented-programming
 title: "Object-Oriented Programming: From Tuples and Dicts to Your Own Class"
 summary: "One 'student' problem, taken from tuples through lists and dictionaries to a class: __init__ constructs and validates, raise rejects bad data, __str__ controls printing, properties guard attributes, classmethods model a single Sorting Hat, inheritance with super() removes duplication, and __add__ lets two vaults be added."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [computer-science]
 tags: [python, oop, classes, inheritance, properties]
@@ -48,19 +48,12 @@ Functions add a layer of abstraction. The real trouble starts when one function 
 | Time | Topic |
 | --- | --- |
 | 10:37:47 | Three paradigms: procedural, functional, object-oriented |
-| 10:39:43 | Starting `student.py` and adding features step by step |
-| 10:44:34 | `get_student` must return two values: a tuple |
-| 10:47:22 | Tuples are immutable; editing Padma's house raises `TypeError` |
-| 10:54:06 | Switching to a list: mutable, but positional |
 | 10:56:25 | Switching to a dictionary: keyed, more expressive |
 | 11:05:46 | `class Student`: inventing a data type |
 | 11:17:00 | `__init__`, `self`, instance variables, constructor calls |
 | 11:30:23 | Validation in the class: `raise ValueError("missing name")` |
 | 11:40:30 | `__str__`: making `print` show something readable |
-| 11:46:36 | A custom method: `charm` |
 | 12:00:48 | `@property` and setters: closing the bypass |
-| 12:18:26 | Python runs on an honour system; `_house` is still writable |
-| 12:20:04 | `int`, `str`, `list`, `dict` were classes all along |
 | 12:29:15 | `@classmethod` and class variables: the Sorting Hat |
 | 12:59:02 | Inheritance: `Wizard` → `Student` / `Professor`, `super().__init__` |
 | 13:13:02 | Operator overloading: `__add__` adds two vaults |
@@ -94,6 +87,8 @@ TypeError: 'tuple' object does not support item assignment
 ```
 
 To allow modification, use a list `["Padma", "Gryffindor"]`. But lists still carry the problem that `student[0]` is the name and `student[1]` the house — a convention that lives only in the programmer's memory. With more fields, someone will get it wrong.
+
+> **Key takeaway**: Tuples are ordered and immutable; lists are mutable but positional; dictionaries are keyed but unconstrained.
 
 ## Dictionaries: better semantics, still loose
 
@@ -177,6 +172,10 @@ try:
 except ValueError as e:
     print(e)
 ```
+
+> **Key takeaway**: `__init__` initialises and validates at construction time; `self` is the current object.
+
+> **Design principle**: Failed validation should `raise ValueError`, letting callers decide, not `print` or `sys.exit`.
 
 ## `__str__`: control printing
 
@@ -367,10 +366,7 @@ The same mechanism makes `+` concatenate strings and merge lists: `str` and `lis
 
 ## Takeaways
 
-- Tuples are ordered and immutable; lists are mutable but positional; dictionaries are keyed but unconstrained.
 - A class binds data to behaviour; `class` defines the type and calling the class name creates instances.
-- `__init__` initialises and validates at construction time; `self` is the current object.
-- Failed validation should `raise ValueError`, letting callers decide, not `print` or `sys.exit`.
 - `__str__` decides what `print(obj)` shows; `__repr__` is for developers.
 - `@property` plus `@x.setter` routes both read and write through your code; the real store is `_x`.
 - Python's privacy is convention, not enforcement; the underscore is a "do not touch" signal.
@@ -382,31 +378,31 @@ The same mechanism makes `+` concatenate strings and merge lists: `str` and `lis
 
 **1. What does `return name, house` actually return, and why does `student[1] = "Ravenclaw"` fail?**
 
-Reference answer: The comma returns **one tuple**, `(name, house)`, not two independent values; the receiver's `name, house = ...` is unpacking. A tuple is an immutable sequence, so assigning to an index raises `TypeError: 'tuple' object does not support item assignment`. Return a list `[name, house]` if mutation is needed, or a dictionary or class if clearer semantics are wanted.
+> **Reference answer**: The comma returns **one tuple**, `(name, house)`, not two independent values; the receiver's `name, house = ...` is unpacking. A tuple is an immutable sequence, so assigning to an index raises `TypeError: 'tuple' object does not support item assignment`. Return a list `[name, house]` if mutation is needed, or a dictionary or class if clearer semantics are wanted.
 
 **2. Why is validation in `__init__` not enough, and what does `@property` add?**
 
-Reference answer: `__init__` runs only when the object is created. Afterwards code can write `student.house = "invalid"` and bypass all checks. `@property` turns `house` into an attribute controlled by a getter and setter: reads call the getter, assignments call the setter, and the setter re-runs validation, raising on bad values. The real value is stored in `self._house` to avoid a name collision. Both construction and later mutation therefore pass through the same validation code.
+> **Reference answer**: `__init__` runs only when the object is created. Afterwards code can write `student.house = "invalid"` and bypass all checks. `@property` turns `house` into an attribute controlled by a getter and setter: reads call the getter, assignments call the setter, and the setter re-runs validation, raising on bad values. The real value is stored in `self._house` to avoid a name collision. Both construction and later mutation therefore pass through the same validation code.
 
 **3. With properties in place, why can `student._house = ...` still bypass them? What does that say about Python's design?**
 
-Reference answer: Python has no language-level access control such as `private`; a leading underscore is only a naming convention meaning "internal, please don't touch". `_house` remains an ordinary attribute that can be assigned. Python chooses an honour system — trusting users to follow convention — rather than compiler enforcement. Encapsulation is maintained through convention, review and documentation, unlike Java's `private`.
+> **Reference answer**: Python has no language-level access control such as `private`; a leading underscore is only a naming convention meaning "internal, please don't touch". `_house` remains an ordinary attribute that can be assigned. Python chooses an honour system — trusting users to follow convention — rather than compiler enforcement. Encapsulation is maintained through convention, review and documentation, unlike Java's `private`.
 
 **4. How does `@classmethod` differ from an instance method, and why does the Sorting Hat suit it?**
 
-Reference answer: An instance method's first parameter is `self`, the specific object, so an instance must exist before it can be called. A class method is decorated with `@classmethod`, receives `cls` — the class itself — and can be called as `Hat.sort(...)` without creating a `Hat()`. The Sorting Hat exists once and holds no per-hat state; what it needs is a shared house list and a sorting action, exactly the class-variable-plus-classmethod shape. It also avoids a chicken-and-egg problem: if "get a student" were an instance method, you would need a student before you could create one.
+> **Reference answer**: An instance method's first parameter is `self`, the specific object, so an instance must exist before it can be called. A class method is decorated with `@classmethod`, receives `cls` — the class itself — and can be called as `Hat.sort(...)` without creating a `Hat()`. The Sorting Hat exists once and holds no per-hat state; what it needs is a shared house list and a sorting action, exactly the class-variable-plus-classmethod shape. It also avoids a chicken-and-egg problem: if "get a student" were an instance method, you would need a student before you could create one.
 
 **5. What duplication does `class Student(Wizard)` with `super().__init__(name)` remove? What happens without the `super()` call?**
 
-Reference answer: Both `Student` and `Professor` need to store and validate `name`. Moving that to a parent `Wizard` and calling `super().__init__(name)` reuses it, leaving each subclass with only its own field (`house`, `subject`). Without the call, the parent initialiser never runs: `self.name` is never set and validation never happens, so accessing `student.name` raises `AttributeError`. Inheritance provides the method but does not call the parent constructor for you.
+> **Reference answer**: Both `Student` and `Professor` need to store and validate `name`. Moving that to a parent `Wizard` and calling `super().__init__(name)` reuses it, leaving each subclass with only its own field (`house`, `subject`). Without the call, the parent initialiser never runs: `self.name` is never set and validation never happens, so accessing `student.name` raises `AttributeError`. Inheritance provides the method but does not call the parent constructor for you.
 
 **6. Why does `potter + weasley` need `__add__`, and what do `self` and `other` refer to?**
 
-Reference answer: `+` has no default meaning for a custom type; Python tries the left operand's `__add__` and, if missing, raises `TypeError: unsupported operand type(s) for +: 'Vault' and 'Vault'`. Defining `__add__(self, other)` makes `potter + weasley` equivalent to `potter.__add__(weasley)`: `self` is `potter` on the left, `other` is `weasley` on the right. The method reads both objects' three fields, adds them, and returns a new `Vault`. String concatenation and list merging use the same machinery.
+> **Reference answer**: `+` has no default meaning for a custom type; Python tries the left operand's `__add__` and, if missing, raises `TypeError: unsupported operand type(s) for +: 'Vault' and 'Vault'`. Defining `__add__(self, other)` makes `potter + weasley` equivalent to `potter.__add__(weasley)`: `self` is `potter` on the left, `other` is `weasley` on the right. The method reads both objects' three fields, adds them, and returns a new `Vault`. String concatenation and list merging use the same machinery.
 
 **7. Why raise `ValueError` on invalid data instead of printing a message or calling `sys.exit()`?**
 
-Reference answer: `print` only outputs text and execution continues, so the caller never learns the object is invalid and may store corrupt data. `sys.exit()` terminates the whole program — too heavy when processing many records, where one bad row should not stop the batch. `raise ValueError("Invalid house")` hands the error to the caller, which can handle it immediately or use `try/except` to skip the record and continue. An exception is a recoverable error signal; exiting the program is not.
+> **Reference answer**: `print` only outputs text and execution continues, so the caller never learns the object is invalid and may store corrupt data. `sys.exit()` terminates the whole program — too heavy when processing many records, where one bad row should not stop the batch. `raise ValueError("Invalid house")` hands the error to the caller, which can handle it immediately or use `try/except` to skip the record and continue. An exception is a recoverable error signal; exiting the program is not.
 
 ## How it connects
 

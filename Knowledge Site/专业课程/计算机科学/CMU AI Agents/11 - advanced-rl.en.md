@@ -2,7 +2,7 @@
 slug: "11-advanced-rl"
 title: "Advanced RL for Agents: Turning Sparse Rewards into a Learnable Signal"
 summary: "Credit assignment, value functions and GAE, importance sampling and clipping in async training, reward reliability, auxiliary rewards, and distillation: the common failures of agentic RL and the algorithms that address them."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "ai-agents"
@@ -36,22 +36,13 @@ The starting state is buggy code, a verifier runs four tests, and the reward is 
 | --- | --- |
 | 0:00 | Opening: four real failures — sparse reward, slow sync training, unreliable reward, learning from stronger models |
 | 4:29 | Sparse reward makes the policy gradient too noisy |
-| 7:41 | With only a final reward, how to tell which step mattered |
 | 10:19 | Learning a value model that predicts whether the run will still succeed |
-| 13:07 | The cost: training a policy and a value model together |
 | 17:14 | GAE: building each step's advantage from before/after values and reward |
-| 21:14 | The λ in GAE: whether to include temporal differences |
 | 25:16 | Async RL: waiting for synchronous rollouts slows training |
-| 29:25 | Staleness under async rollouts and the importance weight correction |
-| 33:25 | Approximating the importance weight |
 | 37:51 | Clipping: limiting how far each update may move |
-| 42:02 | Entropy: exploration versus collapse |
-| 45:42 | Task selection and reward reliability |
 | 46:42 | One reason every trajectory fails: verifier quality |
 | 50:26 | Agents exploiting the reward on their own (reward hacking) |
 | 54:56 | Monitoring runs to catch abnormal behaviour early |
-| 59:22 | Bad behaviour getting amplified across iterations |
-| 1:03:26 | Exposure bias |
 | 1:07:35 | Learning from a stronger model |
 
 ## Problem one: the reward is too sparse
@@ -116,6 +107,8 @@ At $\lambda = 1$ the terms telescope and only the final reward remains. At $\lam
 
 An alternative is to train a separate process reward model that scores each step, as in OpenAI's "Let's Verify Step by Step", where annotators marked whether each step was useful. The lecture's assessment is that this is not widely used today because a value function can be learned as a byproduct of training; but if you can obtain many step-level annotations, it can **give the value function a better starting point**.
 
+> **Key takeaway**: Sparse rewards must be turned into per-step signal via value functions, GAE, or process reward models.
+
 ## Problem two: synchronous training is slow
 
 Synchronous RL samples a batch of agent rollouts, waits for the slowest, updates, and samples again. Agent trajectories vary enormously in length; in practice one straggler often takes two to four times as long as the rest, leaving most compute idle.
@@ -165,6 +158,19 @@ Once the policy degenerates to the point where it never produces a positive samp
 | DAPO | group comparison | current token | asymmetric, wider upper bound |
 
 DAPO's asymmetric clipping is worth noting: a wider upper bound lets the model exploit positive examples more, while negative examples stay tightly clipped.
+
+> **Key takeaway**: Async training is unavoidable, but it requires importance sampling plus clipping to control variance.
+
+> **Pitfall**: Training collapses are usually caused by one enormous gradient step, not by a fundamentally bad model.
+
+> **Architecture comparison: synchronous versus asynchronous RL**
+>
+> | Dimension | Synchronous training | Asynchronous training |
+> | --- | --- | --- |
+> | Data freshness | On-policy sampling, no lag | Sampling policy lags several steps behind |
+> | Throughput | Limited by the slowest rollout | Inference and training overlap for high utilization |
+> | Cost | Expensive waiting | Needs importance sampling and clipping to control bias |
+> | Fit | Small-scale training and debugging | Large-scale agent training |
 
 ## Problem three: the reward is unreliable
 
@@ -218,9 +224,6 @@ Normally the loss is computed only on the model's own actions, including chain o
 
 ## Takeaways
 
-- Sparse rewards must be turned into per-step signal via value functions, GAE, or process reward models.
-- Async training is unavoidable, but it requires importance sampling plus clipping to control variance.
-- Training collapses are usually caused by one enormous gradient step, not by a fundamentally bad model.
 - Reward reliability comes before algorithm tuning: confirm the task is solvable, the verifier is trustworthy, and there is no cheat path.
 - Auxiliary rewards are double-edged and need monitoring for over-optimization.
 - Distillation is about fixing exposure bias, not about copying trajectories.
@@ -229,23 +232,23 @@ Normally the loss is computed only on the model's own actions, including chain o
 
 **1. Why does the value function condition on history rather than history plus action?**
 
-Reference answer: The value function is $V^\pi(h_t)=\mathbb{E}_{\tau\sim\pi}[R_t\mid h_t]$; it answers "how good is my current situation" — the expected return from this history under the current policy. Conditioning additionally on an action gives the action-value $Q^\pi(h_t,a_t)$, a different object; the advantage is precisely their difference, $A=Q-V$. Conditioning on history alone also pays off in practice: from one state one often scores many candidate actions, so $V$ is computed once while $Q$ would be computed per action. The lecture adds that judging is easier than generating — assessing "how am I doing" is easier to learn than "what should I do next" — which is why a discriminative head works well for $V$.
+> **Reference answer**: The value function is $V^\pi(h_t)=\mathbb{E}_{\tau\sim\pi}[R_t\mid h_t]$; it answers "how good is my current situation" — the expected return from this history under the current policy. Conditioning additionally on an action gives the action-value $Q^\pi(h_t,a_t)$, a different object; the advantage is precisely their difference, $A=Q-V$. Conditioning on history alone also pays off in practice: from one state one often scores many candidate actions, so $V$ is computed once while $Q$ would be computed per action. The lecture adds that judging is easier than generating — assessing "how am I doing" is easier to learn than "what should I do next" — which is why a discriminative head works well for $V$.
 
 **2. What do $\lambda = 1$ and $\lambda < 1$ mean in GAE?**
 
-Reference answer: $A_t=\delta_t+\lambda\delta_{t+1}+\lambda^2\delta_{t+2}+\cdots$. With $\lambda=1$ the terms telescope and only the final reward remains, equivalent to estimating the advantage from the realized return of the whole trajectory (Monte Carlo style): unbiased but high variance, with no bootstrapping. With $\lambda<1$ the value function bootstraps and future uncertainty is discounted in, lowering variance at the cost of bias when $V$ is inaccurate. The lecture notes PPO commonly uses $\lambda=1$; a discount is worth introducing only when you trust the value function or have intermediate rewards such as rubric scores.
+> **Reference answer**: $A_t=\delta_t+\lambda\delta_{t+1}+\lambda^2\delta_{t+2}+\cdots$. With $\lambda=1$ the terms telescope and only the final reward remains, equivalent to estimating the advantage from the realized return of the whole trajectory (Monte Carlo style): unbiased but high variance, with no bootstrapping. With $\lambda<1$ the value function bootstraps and future uncertainty is discounted in, lowering variance at the cost of bias when $V$ is inaccurate. The lecture notes PPO commonly uses $\lambda=1$; a discount is worth introducing only when you trust the value function or have intermediate rewards such as rubric scores.
 
 **3. Why does a direct product of importance weights explode over a 50k-token trajectory, and how do PPO and GSPO each handle it?**
 
-Reference answer: Products of token ratios can make trajectory weights highly variable. CTPO observed roughly $\sqrt{n}$ growth in the standard deviation of the cumulative log-ratio; with independent, equal-variance terms, the variance grows linearly. PPO/GRPO’s token ratios omit the correction for prefix distribution mismatch. GSPO normalizes the sequence ratio by length to control its scale, changing the exact full-sequence importance weight. The methods discussed here also use clipping to limit updates.
+> **Reference answer**: Products of token ratios can make trajectory weights highly variable. CTPO observed roughly $\sqrt{n}$ growth in the standard deviation of the cumulative log-ratio; with independent, equal-variance terms, the variance grows linearly. PPO/GRPO’s token ratios omit the correction for prefix distribution mismatch. GSPO normalizes the sequence ratio by length to control its scale, changing the exact full-sequence importance weight. The methods discussed here also use clipping to limit updates.
 
 **4. Why does an all-pass GRPO group produce no gradient, and which metric would you monitor?**
 
-Reference answer: GRPO's advantage is $A_i=R_i-\frac1G\sum_j R_j$. If a group is all-pass (or all-fail), every reward is identical, the group mean equals each $R_i$, and every $A_i=0$; the policy gradient is zero and the group yields no update. Average reward hides this — it can look high while within-group variation is nil. Monitor the fraction of samples with nonzero advantage, which directly shows how many groups actually supply signal; when a group all-fails, further separate validator errors, insufficient model capability, and insufficient exploration.
+> **Reference answer**: GRPO's advantage is $A_i=R_i-\frac1G\sum_j R_j$. If a group is all-pass (or all-fail), every reward is identical, the group mean equals each $R_i$, and every $A_i=0$; the policy gradient is zero and the group yields no update. Average reward hides this — it can look high while within-group variation is nil. Monitor the fraction of samples with nonzero advantage, which directly shows how many groups actually supply signal; when a group all-fails, further separate validator errors, insufficient model capability, and insufficient exploration.
 
 **5. Give two examples of auxiliary rewards being over-optimized, and say how you would detect it early.**
 
-Reference answer: The lecture gives two. First, GPT-5.1 was given a browser-use reward to teach browsing, and ended up opening a calculator web page even for simple arithmetic. Second, a roleplay training added a "nerd" bonus, the judge model considered "goblin" very nerdy, and the model began saying goblin constantly. Both illustrate: whatever you reward is what you get, including the parts you did not intend. To catch it early: track the auxiliary reward separately from true task success and watch for divergence (proxy rising while task metric stalls), sample and read trajectories periodically, red-team the reward for exploitable paths, and treat any sudden surge of a specific behaviour as a hypothesis that it is farming the proxy rather than solving the task.
+> **Reference answer**: The lecture gives two. First, GPT-5.1 was given a browser-use reward to teach browsing, and ended up opening a calculator web page even for simple arithmetic. Second, a roleplay training added a "nerd" bonus, the judge model considered "goblin" very nerdy, and the model began saying goblin constantly. Both illustrate: whatever you reward is what you get, including the parts you did not intend. To catch it early: track the auxiliary reward separately from true task success and watch for divergence (proxy rising while task metric stalls), sample and read trajectories periodically, red-team the reward for exploitable paths, and treat any sudden surge of a specific behaviour as a hypothesis that it is farming the proxy rather than solving the task.
 
 ## Connections
 

@@ -2,7 +2,7 @@
 slug: "03-derivative-formulas-through-geometry"
 title: "Derivative Formulas, Seen Geometrically"
 summary: "Read x² as a square, x³ as a cube, 1/x as a puddle of fixed area, and sin θ as a height on the unit circle — and the derivative rules stop being things to memorize and become answers to \"what appears when I stretch this a little?\""
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [derivative, power-rule, geometry, trigonometric-functions]
@@ -28,6 +28,8 @@ Four geometric images carry the whole lecture:
 - $\sin\theta$ is a height on the unit circle.
 
 Each image hands you the formula directly, with no algebra required.
+
+> **Key takeaway**: Each derivative formula answers "how much does the output grow when the input grows slightly": $(x^2)'=2x$ comes from two new strips of a square, $(x^3)'=3x^2$ from three new faces of a cube, and $(x^n)'=nx^{n-1}$ counts the ways to pick one $dx$ among $n$ factors.
 
 ## Timeline
 
@@ -110,25 +112,25 @@ The graph is consistent with this: $x^3$ is steep on the left, flat at the origi
 
 ## The power rule: one $dx$ out of $n$ brackets
 
-Two gives 2, three gives 3, and the pattern is clear: $(x^n)' = n x^{n-1}$. This is the **power rule**.
-
-Once fluent, the move becomes "the exponent hops down front and decrements itself," and nobody asks why. But why does it hold for every $n$?
-
-Write $x^n$ as $n$ copies of $(x+dx)$ multiplied together:
-
-$$
-(x+dx)^n = \underbrace{(x+dx)(x+dx)\cdots(x+dx)}_{n\ \text{copies}} .
-$$
-
-Expanding means picking one factor from each bracket. Group the resulting terms by how many $dx$'s they contain:
-
-- Zero $dx$'s: you get $x^n$ — the original area or volume;
-- Exactly one $dx$: since the $dx$ can come from any of the $n$ brackets, there are $n$ such terms, each equal to $x^{n-1} \cdot dx$;
-- Two or more $dx$'s: every such term carries $dx^2$ or higher, and is discarded by the rule above.
-
-So the increase is $n x^{n-1} dx$, and dividing by $dx$ gives $n x^{n-1}$.
-
-This explains why the pictures look the way they do: a square has 2 sides to pick from, a cube has 3 faces, an $n$-dimensional cube has $n$ faces. **The $n$ in the power rule is the number of places a $dx$ can come from.**
+> **Derivation**: Two gives 2, three gives 3, and the pattern is clear: $(x^n)' = n x^{n-1}$. This is the **power rule**.
+>
+> Once fluent, the move becomes "the exponent hops down front and decrements itself," and nobody asks why. But why does it hold for every $n$?
+>
+> Write $x^n$ as $n$ copies of $(x+dx)$ multiplied together:
+>
+> $$
+> (x+dx)^n = \underbrace{(x+dx)(x+dx)\cdots(x+dx)}_{n\ \text{copies}} .
+> $$
+>
+> Expanding means picking one factor from each bracket. Group the resulting terms by how many $dx$'s they contain:
+>
+> - Zero $dx$'s: you get $x^n$ — the original area or volume;
+> - Exactly one $dx$: since the $dx$ can come from any of the $n$ brackets, there are $n$ such terms, each equal to $x^{n-1} \cdot dx$;
+> - Two or more $dx$'s: every such term carries $dx^2$ or higher, and is discarded by the rule above.
+>
+> So the increase is $n x^{n-1} dx$, and dividing by $dx$ gives $n x^{n-1}$.
+>
+> This explains why the pictures look the way they do: a square has 2 sides to pick from, a cube has 3 faces, an $n$-dimensional cube has $n$ faces. **The $n$ in the power rule is the number of places a $dx$ can come from.**
 
 ## $\dfrac{1}{x}$: a puddle of fixed area
 
@@ -184,7 +186,7 @@ $$
 \frac{ds}{dx} \approx \frac{1}{2s} = \frac{1}{2\sqrt{x}} .
 $$
 
-Check against the power rule: $\sqrt{x} = x^{\frac{1}{2}}$, the exponent hops down to give $\tfrac12 x^{-\frac{1}{2}}$ — identical.
+Check against the power rule: $\sqrt{x} = x^{\frac{1}{2}}$, the exponent hops down to give $\dfrac12 x^{-\frac{1}{2}}$ — identical.
 
 Note the trick: **the question "what is the derivative of $\sqrt{x}$" is converted into "how fast does the side grow when the area grows"**, which the square picture already answered. The same geometric object, read forwards for area and backwards for side length.
 
@@ -228,6 +230,8 @@ That is the whole reason $\sin$ differentiates to $\cos$. It relies on nothing b
 
 One exercise is left open: differentiate $\cos\theta$ the same way. The answer carries a minus sign, and the sign comes from the geometric fact that the height is decreasing as you walk forward.
 
+> **Pitfall**: Terms with higher powers of $dx$ are dropped because the final step divides by one $dx$ and takes a limit—not because they are "unimportant"; the derivative of $\sin\theta$ comes from a small triangle similar to the big one in the unit circle, so keep the angle–arc ratio straight.
+
 ## What this lecture establishes
 
 - Derivative rules are not a chant; each answers "how much does the output grow when the input grows a little?"
@@ -243,20 +247,20 @@ One exercise is left open: differentiate $\cos\theta$ the same way. The answer c
 
 **1. In deriving $(x^2)'=2x$, why may $dx^2$ be dropped while $2x\,dx$ may not?**
 
-Answer: because the final step divides by $dx$. Dividing $2x\,dx$ by $dx$ leaves $2x$, independent of $dx$ — that is the surviving main term. Dividing $dx^2$ by $dx$ leaves $dx$, which still contains $dx$ and goes to zero in the limit. The test is not "this term is numerically small" but "does this term still contain $dx$ after dividing by $dx$." If yes, drop it.
+> **Reference answer**: because the final step divides by $dx$. Dividing $2x\,dx$ by $dx$ leaves $2x$, independent of $dx$ — that is the surviving main term. Dividing $dx^2$ by $dx$ leaves $dx$, which still contains $dx$ and goes to zero in the limit. The test is not "this term is numerically small" but "does this term still contain $dx$ after dividing by $dx$." If yes, drop it.
 
 **2. What does the coefficient $n$ in the power rule represent geometrically?**
 
-Answer: the number of places a single $dx$ can be chosen from. Expanding $(x+dx)^n$, the terms containing exactly one $dx$ number $n$ (the $dx$ may come from any of the $n$ brackets), each contributing $x^{n-1}dx$. Geometrically: a square has 2 sides, a cube has 3 faces, an $n$-cube has $n$ faces, and each face pushed outward contributes $x^{n-1}dx$.
+> **Reference answer**: the number of places a single $dx$ can be chosen from. Expanding $(x+dx)^n$, the terms containing exactly one $dx$ number $n$ (the $dx$ may come from any of the $n$ brackets), each contributing $x^{n-1}dx$. Geometrically: a square has 2 sides, a cube has 3 faces, an $n$-cube has $n$ faces, and each face pushed outward contributes $x^{n-1}dx$.
 
 **3. In the geometric derivation of $(\dfrac{1}{x})'$, what role does "the area stays constant" play?**
 
-Answer: it ties the two changes together. Widening by $dx$ adds $\frac{1}{x}dx$ of area; lowering the height by $|d(\dfrac{1}{x})|$ removes $x|d(\dfrac{1}{x})|$ of area. A constant area forces the two to be equal, giving $x|d(\dfrac{1}{x})| = \frac{1}{x}dx$ and hence the derivative. Without that constraint the width and height could vary independently, and no relation between them could be established.
+> **Reference answer**: it ties the two changes together. Widening by $dx$ adds $\dfrac{1}{x}dx$ of area; lowering the height by $|d(\dfrac{1}{x})|$ removes $x|d(\dfrac{1}{x})|$ of area. A constant area forces the two to be equal, giving $x|d(\dfrac{1}{x})| = \dfrac{1}{x}dx$ and hence the derivative. Without that constraint the width and height could vary independently, and no relation between them could be established.
 
 **4. Why is it legitimate to treat the arc as a straight line when deriving the derivative of $\sin$?**
 
-Answer: that is differentiability showing its geometric face — any smooth curve, in a small enough neighbourhood, differs from its tangent by a higher-order quantity. Keeping only first-order terms in $d\theta$, the gap between arc and tangent segment is of order $d\theta^2$, which disappears after dividing by $d\theta$. So replacing the arc with a straight segment leaves the first-order ratio unchanged, and therefore leaves the derivative unchanged.
+> **Reference answer**: that is differentiability showing its geometric face — any smooth curve, in a small enough neighbourhood, differs from its tangent by a higher-order quantity. Keeping only first-order terms in $d\theta$, the gap between arc and tangent segment is of order $d\theta^2$, which disappears after dividing by $d\theta$. So replacing the arc with a straight segment leaves the first-order ratio unchanged, and therefore leaves the derivative unchanged.
 
 **5. Why does the derivative of $\cos\theta$ carry a minus sign?**
 
-Answer: because walking a small step counterclockwise in the first quadrant lowers the height, so $d\cos\theta$ and $d\theta$ have opposite signs. Geometrically, the leg of the small triangle adjacent to $\theta$ points downward, so its vertical projection carries a minus sign, and the ratio is $-\sin\theta$. The minus is not decoration; it records the fact that the height is decreasing.
+> **Reference answer**: because walking a small step counterclockwise in the first quadrant lowers the height, so $d\cos\theta$ and $d\theta$ have opposite signs. Geometrically, the leg of the small triangle adjacent to $\theta$ points downward, so its vertical projection carries a minus sign, and the ratio is $-\sin\theta$. The minus is not decoration; it records the fact that the height is decreasing.

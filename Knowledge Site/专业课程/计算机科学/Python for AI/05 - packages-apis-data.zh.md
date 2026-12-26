@@ -2,7 +2,7 @@
 slug: 05-packages-apis-data
 title: "第三方包、API 与数据处理"
 summary: "长视频第五章：用 pip 安装与锁定依赖、管理 requirements.txt，用 requests 调用天气 API 解析嵌套字典，再把七天数据装进 pandas DataFrame。"
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [computer-science]
 tags: [python, pip, requests, api, pandas]
@@ -26,17 +26,12 @@ sources:
 | --- | --- |
 | 2:49:11 | `pip install pandas`，导入与别名 `pd` |
 | 2:50:04 | `ModuleNotFoundError` 的两个常见原因 |
-| 2:50:58 | 安装指定版本（`==`）与降级 |
-| 2:52:11 | 一次安装多个包 |
 | 2:52:42 | `requirements.txt`：`pip install -r` 与 `pip freeze` |
-| 2:54:59 | 拿到别人的项目后如何一键装依赖 |
 | 2:56:07 | 如何寻找合适的包；命名冲突的坑 |
 | 2:56:53 | API 是什么：系统之间通信的方式 |
 | 2:58:14 | 用 `requests.get` 调用天气 API |
-| 2:59:34 | 状态码 200；`response.json()` |
 | 3:01:30 | 嵌套字典逐层取值 |
 | 3:03:42 | 封装成 `get_weather(lat, lon)` 函数 |
-| 3:06:29 | 取七天数据：`datetime` 与 `timedelta` |
 | 3:11:22 | 用 pandas 转成 DataFrame |
 | 3:14:16 | 把日期字符串转成真正的日期类型 |
 
@@ -127,6 +122,12 @@ datetime.now()            # AttributeError
 ```
 
 `import` 得到的也是一个名字，重新赋值就会把它覆盖。变量命名时避开已导入的模块名（`datetime`、`random`、`json` 等）。
+
+> **关键结论**：`pip install` 装包，`import ... as ...` 导入并起别名（pandas 约定为 `pd`）。
+
+> **易错点**：`ModuleNotFoundError` 表示 Python 没找到要导入的模块。先核对解释器，再检查包是否装在该环境里、导入名是否正确。
+
+> **关键结论**：用 `==` 锁定版本；`requirements.txt` 让环境可复现，`pip freeze` 从现有环境导出。
 
 ## 调用 API
 
@@ -283,9 +284,6 @@ print(df.dtypes)
 
 ## 本章结论
 
-- `pip install` 装包，`import ... as ...` 导入并起别名（pandas 约定为 `pd`）。
-- `ModuleNotFoundError` 表示 Python 没找到要导入的模块。先核对解释器，再检查包是否装在该环境里、导入名是否正确。
-- 用 `==` 锁定版本；`requirements.txt` 让环境可复现，`pip freeze` 从现有环境导出。
 - API 调用是固定五步：构造 URL、发请求、查状态码、解析 JSON、取字段。
 - `response.json()` 得到字典，按嵌套层级用键取值。
 - 把调用逻辑封装成函数，调用方只需传参数。
@@ -295,23 +293,23 @@ print(df.dtypes)
 
 **1. 已经 `pip install pydantic`，运行时仍报 `No module named 'pydantic'`。列出两种可能原因和对应排查方法。**
 
-参考答案：其一，安装与运行不在同一环境——装包时终端没有激活 `.venv`，包装进了全局 Python；排查：看终端提示符是否有 `(.venv)`，执行 `python -c "import sys; print(sys.executable)"` 确认解释器路径，并与 VS Code 右下角显示的解释器比对。其二，包确实没有安装成功（比如安装时网络中断或命令拼错）；排查：`pip show pydantic` 看是否已安装、`pip list` 看列表里有没有。若两者都正常，重启 VS Code 刷新语言服务器。
+> **参考答案**：其一，安装与运行不在同一环境——装包时终端没有激活 `.venv`，包装进了全局 Python；排查：看终端提示符是否有 `(.venv)`，执行 `python -c "import sys; print(sys.executable)"` 确认解释器路径，并与 VS Code 右下角显示的解释器比对。其二，包确实没有安装成功（比如安装时网络中断或命令拼错）；排查：`pip show pydantic` 看是否已安装、`pip list` 看列表里有没有。若两者都正常，重启 VS Code 刷新语言服务器。
 
 **2. `requirements.txt` 解决什么问题？`pip install -r` 与 `pip freeze` 分别做什么？**
 
-参考答案：它把项目依赖及其版本固定下来，让任何人（包括未来的你）能在干净环境里装出完全一致的依赖，避免「在我机器上能跑」。`pip install -r requirements.txt` 读取文件并安装其中列出的所有包与版本；`pip freeze` 输出当前环境已安装的全部包及精确版本，通常重定向到文件：`pip freeze > requirements.txt`。前者是「按单装配」，后者是「盘点现有环境」。
+> **参考答案**：它把项目依赖及其版本固定下来，让任何人（包括未来的你）能在干净环境里装出完全一致的依赖，避免「在我机器上能跑」。`pip install -r requirements.txt` 读取文件并安装其中列出的所有包与版本；`pip freeze` 输出当前环境已安装的全部包及精确版本，通常重定向到文件：`pip freeze > requirements.txt`。前者是「按单装配」，后者是「盘点现有环境」。
 
 **3. 调用天气 API 后，`data["current"]["temperature_2m"]` 能取到值，而 `data["temperature_2m"]` 报 `KeyError`。为什么？**
 
-参考答案：`response.json()` 返回的顶层字典包含若干键（如 `latitude`、`longitude`、`current` 等），温度不在顶层，而在 `current` 这个嵌套字典里。直接用 `data["temperature_2m"]` 等于在顶层找这个键，找不到就抛 `KeyError`。正确做法是先取 `data["current"]` 得到内层字典，再取其中键；不确定结构时先打印 `data.keys()` 逐层查看。
+> **参考答案**：`response.json()` 返回的顶层字典包含若干键（如 `latitude`、`longitude`、`current` 等），温度不在顶层，而在 `current` 这个嵌套字典里。直接用 `data["temperature_2m"]` 等于在顶层找这个键，找不到就抛 `KeyError`。正确做法是先取 `data["current"]` 得到内层字典，再取其中键；不确定结构时先打印 `data.keys()` 逐层查看。
 
 **4. 为什么要把 API 调用封装成 `get_weather(latitude, longitude)`，而不是每次复制那几行？**
 
-参考答案：封装后调用方只需传经纬度，URL 拼接、请求、状态码与嵌套解析都集中在一处。好处有三个：重复调用只需一行；接口字段变化时只改函数内部；函数可以被其他模块导入复用。这也正是上一章 `return` 的意义——函数把温度交出来，调用方才能拿它参与比较或写入文件。
+> **参考答案**：封装后调用方只需传经纬度，URL 拼接、请求、状态码与嵌套解析都集中在一处。好处有三个：重复调用只需一行；接口字段变化时只改函数内部；函数可以被其他模块导入复用。这也正是上一章 `return` 的意义——函数把温度交出来，调用方才能拿它参与比较或写入文件。
 
 **5. JSON 里 `date` 字段已经是 `"2025-10-25"` 这样的字符串，为什么还要 `pd.to_datetime`？**
 
-参考答案：字符串只能按字典序比较，不能表达时间间隔，也无法被绘图库正确识别为时间轴。`pd.to_datetime` 把它转成日期时间类型后，才能按时间排序、按天/周聚合、计算间隔，并在折线图上生成连续的时间刻度。这是「数据看起来对」与「数据能参与计算」的区别。
+> **参考答案**：字符串只能按字典序比较，不能表达时间间隔，也无法被绘图库正确识别为时间轴。`pd.to_datetime` 把它转成日期时间类型后，才能按时间排序、按天/周聚合、计算间隔，并在折线图上生成连续的时间刻度。这是「数据看起来对」与「数据能参与计算」的区别。
 
 ## 与前后章的关系
 

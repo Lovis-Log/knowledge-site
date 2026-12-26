@@ -2,7 +2,7 @@
 slug: "03-solving-heat-equation"
 title: "Solving the Heat Equation: Why Sine Waves Behave So Well"
 summary: "The PDE is only one of three constraints; boundary and initial conditions supply the rest. A cosine in space times an exponential in time satisfies the first two, and higher frequencies decay faster, yielding a whole family of modes."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [heat-equation, boundary-condition, sine-wave, exponential-decay]
@@ -27,6 +27,8 @@ Fourier's contribution in 1822 can be told as three observations:
 3. Any function can be written as a sum of sine waves.
 
 Together they give a recipe: decompose the initial profile into modes, let each decay on its own, and add them back.
+
+> **Key takeaway**: Solving the heat equation requires the PDE plus boundary and initial conditions; with a spatial cosine times a time exponential, every mode decays exponentially, and higher frequencies decay faster—the rate is proportional to $\omega^2$.
 
 ## Timeline
 
@@ -161,30 +163,38 @@ The result reads cleanly: **sharper curves decay to equilibrium faster, and quad
 
 ### Harmonics
 
-For a rod of length $L$, the lowest frequency that also flattens the right end is
+> **Derivation**: For a rod of length $L$, the lowest frequency that also flattens the right end is
+>
+> $$
+> \omega=\frac{\pi}{L},
+> $$
+>
+> because as $x$ runs from $0$ to $L$ the argument of the cosine runs to $\pi$ — half a period — where the cosine sits at a trough with zero slope.
+>
+> Every other admissible frequency is an integer multiple:
+>
+> $$
+> \omega=\frac{n\pi}{L},\qquad n=0,1,2,\dots
+> $$
+>
+> $n=0$ counts too: the function becomes constant, satisfying both the PDE and the boundary conditions — a uniform rod indeed does not change.
+>
+> That gives a whole family satisfying both the PDE and the boundary conditions:
+>
+> $$
+> T_n(x,t)=\cos\!\left(\frac{n\pi x}{L}\right)
+> \exp\!\left(-\alpha\left(\frac{n\pi}{L}\right)^2 t\right).
+> $$
+>
+> These are the building blocks from which the general solution will be assembled.
 
-$$
-\omega=\frac{\pi}{L},
-$$
+> **Pitfall**: A boundary point has only one neighbour, so interior intuition fails there; an insulated end requires zero slope $\partial_x T=0$, which is why cosine modes with $\omega=\dfrac{n\pi}{L}$ appear.
 
-because as $x$ runs from $0$ to $L$ the argument of the cosine runs to $\pi$ — half a period — where the cosine sits at a trough with zero slope.
+Observe two counter-propagating waves form a standing wave, with fixed nodes and maximal antinodes, to see how boundary conditions select modes that stand still in space.
 
-Every other admissible frequency is an integer multiple:
-
-$$
-\omega=\frac{n\pi}{L},\qquad n=0,1,2,\dots
-$$
-
-$n=0$ counts too: the function becomes constant, satisfying both the PDE and the boundary conditions — a uniform rod indeed does not change.
-
-That gives a whole family satisfying both the PDE and the boundary conditions:
-
-$$
-T_n(x,t)=\cos\!\left(\frac{n\pi x}{L}\right)
-\exp\!\left(-\alpha\left(\frac{n\pi}{L}\right)^2 t\right).
-$$
-
-These are the building blocks from which the general solution will be assembled.
+```interactive
+scene: standing-wave
+```
 
 ## Takeaways
 
@@ -202,23 +212,23 @@ These are the building blocks from which the general solution will be assembled.
 
 **1. Why is "solving the heat equation" misleading, and what does the complete statement include?**
 
-Reference answer: the PDE constrains only how the function behaves at interior points, and infinitely many functions satisfy it. A real rod must also meet boundary conditions at both ends (zero slope when insulated) and start from a given initial profile. Only the three together pin down the evolution. Accepting a PDE-only solution would admit absurdities such as a straight-line profile that never changes.
+> **Reference answer**: the PDE constrains only how the function behaves at interior points, and infinitely many functions satisfy it. A real rod must also meet boundary conditions at both ends (zero slope when insulated) and start from a given initial profile. Only the three together pin down the evolution. Accepting a PDE-only solution would admit absurdities such as a straight-line profile that never changes.
 
 **2. Why does a $\sin x$ profile scale uniformly? Argue from the second derivative.**
 
-Reference answer: because $\frac{d^2}{dx^2}\sin x=-\sin x$ — the curvature at each point equals minus its height. Substituting into the heat equation gives $\partial_t T=-\alpha T$, so every point changes at the same constant times its own value. After any small time step the whole curve shrinks by a common factor and keeps its shape; iterating gives exponential decay of the entire profile.
+> **Reference answer**: because $\dfrac{d^2}{dx^2}\sin x=-\sin x$ — the curvature at each point equals minus its height. Substituting into the heat equation gives $\partial_t T=-\alpha T$, so every point changes at the same constant times its own value. After any small time step the whole curve shrinks by a common factor and keeps its shape; iterating gives exponential decay of the entire profile.
 
 **3. The straight line $T=cx$ satisfies the PDE. Why is it not a real temperature evolution?**
 
-Reference answer: its second spatial derivative is zero and its time derivative is zero, so the PDE holds trivially. But its slope at the ends is $c\ne 0$, which means heat is flowing in or out there. For an insulated rod the physical requirement is zero slope at both ends for $t>0$. In a simulation the endpoints adjust almost instantly to flatten the slope, after which the profile drifts toward the mean — the boundary condition doing its work.
+> **Reference answer**: its second spatial derivative is zero and its time derivative is zero, so the PDE holds trivially. But its slope at the ends is $c\ne 0$, which means heat is flowing in or out there. For an insulated rod the physical requirement is zero slope at both ends for $t>0$. In a simulation the endpoints adjust almost instantly to flatten the slope, after which the profile drifts toward the mean — the boundary condition doing its work.
 
 **4. Why do higher frequencies decay faster, and why quadratically?**
 
-Reference answer: differentiating $\cos(\omega x)$ twice in space produces a factor $\omega^2$, so the right-hand side becomes $-\alpha\omega^2\cos(\omega x)$ and the decay rate is $\alpha\omega^2$. Intuitively, a higher frequency means sharper curvature over the same length, larger temperature differences between neighbours, and therefore faster heat exchange. The quadratic dependence comes from the second derivative itself.
+> **Reference answer**: differentiating $\cos(\omega x)$ twice in space produces a factor $\omega^2$, so the right-hand side becomes $-\alpha\omega^2\cos(\omega x)$ and the decay rate is $\alpha\omega^2$. Intuitively, a higher frequency means sharper curvature over the same length, larger temperature differences between neighbours, and therefore faster heat exchange. The quadratic dependence comes from the second derivative itself.
 
 **5. Why are the admissible frequencies integer multiples of $\dfrac{\pi}{L}$, and what does $n=0$ correspond to?**
 
-Reference answer: $\cos(\omega x)$ already has zero slope at $x=0$; zero slope at $x=L$ requires $\sin(\omega L)=0$, hence $\omega L=n\pi$ and $\omega=\dfrac{n\pi}{L}$. At $n=0$ the function is constant, with zero second derivative and zero time derivative, satisfying both the PDE and the boundary conditions — physically, a rod at uniform temperature that no longer changes.
+> **Reference answer**: $\cos(\omega x)$ already has zero slope at $x=0$; zero slope at $x=L$ requires $\sin(\omega L)=0$, hence $\omega L=n\pi$ and $\omega=\dfrac{n\pi}{L}$. At $n=0$ the function is constant, with zero second derivative and zero time derivative, satisfying both the PDE and the boundary conditions — physically, a rod at uniform temperature that no longer changes.
 
 ## How it connects
 

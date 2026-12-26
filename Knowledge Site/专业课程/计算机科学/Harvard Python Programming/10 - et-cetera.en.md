@@ -2,7 +2,7 @@
 slug: 10-et-cetera
 title: "Et Cetera: Sets, Type Hints, argparse and Generators"
 summary: "The final chapter gathers the loose tools: sets for deduplication, global for module-level state, constants and type hints for defence, docstrings for documentation, argparse for command lines, unpacking with * and **, comprehensions and enumerate for tighter code, and yield to solve the million-sheep memory problem."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [computer-science]
 tags: [python, set, type-hints, argparse, generators]
@@ -23,11 +23,9 @@ This is chapter 10, the final chapter of the long video (about 16 hours), corres
 | 13:30:20 | `set`: a collection that removes duplicates |
 | 13:36:33 | Globals, `UnboundLocalError` and `global` |
 | 13:46:32 | Rewriting the bank with a class |
-| 13:53:15 | Constants: uppercase is only a convention |
 | 13:58:02 | Type hints: `n: int`, `-> None`, and mypy |
 | 14:16:14 | Docstrings: triple quotes and reST style |
 | 14:23:28 | Command-line arguments: `sys.argv` and `argparse` |
-| 14:39:06 | Unpacking: `*list` and `**dict` |
 | 14:57:04 | Variadic parameters: `*args` and `**kwargs` |
 | 15:06:59 | `map`, list comprehensions, `filter`, dict comprehensions |
 | 15:34:15 | `enumerate`: index and value together |
@@ -59,6 +57,8 @@ for student in students:
 Sets are unordered, so printing order is not guaranteed. For a stable order, use `sorted(houses)`.
 
 Watch spelling and case: `Slytherin` and `Slytherinn` are different strings, and the set keeps both. When data comes from users, normalise case or clean it first.
+
+> **Key takeaway**: `set` removes duplicates; create with `set()`, add with `.add()`, unordered.
 
 ## Globals and `global`
 
@@ -124,6 +124,8 @@ class Account:
 
 State and the methods that change it live together, and `_balance` signals "do not touch from outside". `global` suits tiny scripts; once the program grows, use a class.
 
+> **Key takeaway**: Assigning to a module-level variable inside a function needs `global`; for larger programs, encapsulate state in a class.
+
 ## Constants: a convention only
 
 ```python
@@ -147,6 +149,8 @@ class Cat:
 ```
 
 `cat.MEOWS` looks on the instance first and falls back to the class; `Cat.MEOWS` is explicit. Assigning to an instance attribute does not change the class attribute — a common trap.
+
+> **Pitfall**: Constants are an uppercase convention; Python does not enforce them. Class constants use `ClassName.NAME`.
 
 ## Type hints and mypy
 
@@ -368,9 +372,6 @@ Two differences from `return`:
 
 ## Takeaways
 
-- `set` removes duplicates; create with `set()`, add with `.add()`, unordered.
-- Assigning to a module-level variable inside a function needs `global`; for larger programs, encapsulate state in a class.
-- Constants are an uppercase convention; Python does not enforce them. Class constants use `ClassName.NAME`.
 - Type hints do not affect runtime; mypy and similar tools check them statically.
 - A docstring is triple-quoted on the first body line; reST conventions let tools generate documentation.
 - Hand-parsing `sys.argv` gets out of hand quickly; `argparse` handles flags, types, defaults and help.
@@ -383,31 +384,31 @@ Two differences from `return`:
 
 **1. How does deduplicating with a list differ from using a `set`, in code and in behaviour? Why can `{}` not create an empty set?**
 
-Reference answer: List deduplication requires `if x not in list: list.append(x)`, scanning on every insert, so the cost is $O(n^2)$ overall. A `set` is hash-based: `.add()` is $O(1)$ on average, duplicates collapse, so the whole loop is about $O(n)$. Behaviourally, lists preserve first-seen order while sets are unordered and print in no guaranteed order; call `sorted()` when order matters. `{}` is already the empty-dictionary literal, so sets need a distinct spelling: `set()`.
+> **Reference answer**: List deduplication requires `if x not in list: list.append(x)`, scanning on every insert, so the cost is $O(n^2)$ overall. A `set` is hash-based: `.add()` is $O(1)$ on average, duplicates collapse, so the whole loop is about $O(n)$. Behaviourally, lists preserve first-seen order while sets are unordered and print in no guaranteed order; call `sorted()` when order matters. `{}` is already the empty-dictionary literal, so sets need a distinct spelling: `set()`.
 
 **2. Why does `balance += n` inside a function raise `UnboundLocalError`, and what does `global` do?**
 
-Reference answer: Python decides a name is local if it is assigned anywhere in the function body. `balance += n` means `balance = balance + n`, so the read happens before the assignment and refers to a local that has not been bound yet, raising `UnboundLocalError`. Writing `global balance` declares the name refers to the module-level variable, so both read and write touch that one instead of creating a local. Reading a global needs no declaration; only assignment does.
+> **Reference answer**: Python decides a name is local if it is assigned anywhere in the function body. `balance += n` means `balance = balance + n`, so the read happens before the assignment and refers to a local that has not been bound yet, raising `UnboundLocalError`. Writing `global balance` declares the name refers to the module-level variable, so both read and write touch that one instead of creating a local. Reading a global needs no declaration; only assignment does.
 
 **3. Do type hints stop a wrong type at runtime? What are they for?**
 
-Reference answer: No. The `int` in `def meow(n: int)` is an annotation the interpreter ignores at runtime; passing a string still runs until `range(n)` raises `TypeError`. Their value is that static tools such as mypy analyse the code before it runs and report "expected int, got str", moving the failure into development, and they document intent for readers and IDEs. Annotations cost maintenance, so small scripts may skip them and team projects benefit more.
+> **Reference answer**: No. The `int` in `def meow(n: int)` is an annotation the interpreter ignores at runtime; passing a string still runs until `range(n)` raises `TypeError`. Their value is that static tools such as mypy analyse the code before it runs and report "expected int, got str", moving the failure into development, and they document intent for readers and IDEs. Annotations cost maintenance, so small scripts may skip them and team projects benefit more.
 
 **4. What is the difference between `*coins` and `**coins`? What do `*args` and `**kwargs` correspond to?**
 
-Reference answer: `*coins` expands a list (or tuple, or other iterable) into separate **positional** arguments, so `total(*coins)` equals `total(100, 50, 25)`. `**coins` expands a dictionary into **keyword** arguments, so `total(**coins)` equals `total(galleons=100, sickles=50, knuts=25)`, which requires the keys to match the parameter names. In a definition, `*args` collects any number of positional arguments into a tuple and `**kwargs` collects keyword arguments into a dictionary. `print(*objects, sep=" ", end="\n")` is the everyday example.
+> **Reference answer**: `*coins` expands a list (or tuple, or other iterable) into separate **positional** arguments, so `total(*coins)` equals `total(100, 50, 25)`. `**coins` expands a dictionary into **keyword** arguments, so `total(**coins)` equals `total(galleons=100, sickles=50, knuts=25)`, which requires the keys to match the parameter names. In a definition, `*args` collects any number of positional arguments into a tuple and `**kwargs` collects keyword arguments into a dictionary. `print(*objects, sep=" ", end="\n")` is the everyday example.
 
 **5. When do you use a list comprehension versus `map`/`filter`? Why does `print(map(...))` show nothing useful?**
 
-Reference answer: Comprehensions suit "transform with optional filtering" when a list is wanted and usually read better. `map` suits applying an existing function to every element, and `filter` suits keeping elements by an existing boolean predicate — both closer to functional style. `map` and `filter` return **iterators**, so `print` shows only the iterator object; convert with `list(...)` or unpack with `*` to see the elements.
+> **Reference answer**: Comprehensions suit "transform with optional filtering" when a list is wanted and usually read better. `map` suits applying an existing function to every element, and `filter` suits keeping elements by an existing boolean predicate — both closer to functional style. `map` and `filter` return **iterators**, so `print` shows only the iterator object; convert with `list(...)` or unpack with `*` to see the elements.
 
 **6. Why does the million-sheep version crash while the `yield` version does not? How do generators differ in control flow?**
 
-Reference answer: The ordinary function builds all one million strings in `flock` before returning, so memory grows with $n$ and the process is killed once it exceeds available memory. The `yield` version produces one row, pauses, and resumes later, so only the current row is held and memory is independent of $n$. In control flow, `return` ends the function with a single result; `yield` suspends at the current point, preserving local state, and the next iteration continues from there. A generator returns an iterator that can be traversed once and is empty afterwards.
+> **Reference answer**: The ordinary function builds all one million strings in `flock` before returning, so memory grows with $n$ and the process is killed once it exceeds available memory. The `yield` version produces one row, pauses, and resumes later, so only the current row is held and memory is independent of $n$. In control flow, `return` ends the function with a single result; `yield` suspends at the current point, preserving local state, and the next iteration continues from there. A generator returns an iterator that can be traversed once and is empty afterwards.
 
 **7. Why is `argparse` better than hand-written `sys.argv` checks, and what does it take over?**
 
-Reference answer: Hand-written checks must test argument counts, positions and names one by one; supporting `-n`, `--number`, optional flags and defaults produces deeply nested `if/elif`, and any change of order or new flag forces a rewrite. `argparse` declares parameters (name, type, default, help) and then parses `sys.argv`, exposing values by name, converting `type=int` automatically, generating `-h/--help`, and producing a standard usage error for invalid input. It outsources the repeated, generic parsing so the code keeps only the business logic.
+> **Reference answer**: Hand-written checks must test argument counts, positions and names one by one; supporting `-n`, `--number`, optional flags and defaults produces deeply nested `if/elif`, and any change of order or new flag forces a rewrite. `argparse` declares parameters (name, type, default, help) and then parses `sys.argv`, exposing values by name, converting `type=int` automatically, generating `-h/--help`, and producing a standard usage error for invalid input. It outsources the repeated, generic parsing so the code keeps only the business logic.
 
 ## How it connects
 

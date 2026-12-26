@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" role="img" aria-label="工具调用循环：语言模型输出调用，脚手架解析校验并分发，环境执行，观察结果带同一 call ID 写回上下文，失败同样作为观察返回">
+  <rect width="720" height="480" fill="#fbf9f5"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1b2b45"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#1b2b45" text-anchor="middle">
+    <text x="360" y="42" font-size="28" font-weight="700">工具调用循环：调用 → 校验 → 执行 → 观察</text>
+
+    <g fill="#fffdf8" stroke="#1b2b45" stroke-width="2.4">
+      <rect x="20" y="86" width="190" height="112" rx="10"/>
+      <rect x="265" y="86" width="190" height="112" rx="10"/>
+      <rect x="510" y="86" width="190" height="112" rx="10"/>
+      <rect x="250" y="260" width="260" height="96" rx="10"/>
+      <rect x="20" y="396" width="680" height="72" rx="10" fill="#f3ecdc" stroke="#7d5a1e"/>
+    </g>
+
+    <g fill="none" stroke="#1b2b45" stroke-width="2.6" marker-end="url(#arrow)">
+      <path d="M210 142 H263"/>
+      <path d="M455 142 H508"/>
+      <path d="M605 198 V310 H512"/>
+      <path d="M250 310 H115 V200"/>
+    </g>
+
+    <g font-size="21" fill="#7d5a1e" font-weight="700">
+      <text x="237" y="74">①调用</text>
+      <text x="482" y="74">②分发</text>
+      <text x="596" y="246" text-anchor="end">③执行并返回</text>
+      <text x="182" y="294">④写回</text>
+    </g>
+
+    <text x="115" y="126" font-size="28" font-weight="700">语言模型</text>
+    <text x="115" y="160" font-size="23">输出调用</text>
+    <text x="115" y="190" font-size="23">名称+参数</text>
+
+    <text x="360" y="126" font-size="28" font-weight="700">脚手架</text>
+    <text x="360" y="160" font-size="23">解析·校验</text>
+    <text x="360" y="190" font-size="23">按名分发</text>
+
+    <text x="605" y="126" font-size="28" font-weight="700">环境/工具</text>
+    <text x="605" y="160" font-size="23">真正执行</text>
+    <text x="605" y="190" font-size="21">产生副作用</text>
+
+    <text x="380" y="302" font-size="28" font-weight="700">观察结果</text>
+    <text x="380" y="336" font-size="23">带同一 call ID</text>
+
+    <text x="360" y="382" font-size="21">结果写回上下文，进入下一轮</text>
+    <text x="360" y="426" font-size="21">失败也写回观察：校验失败 · 执行失败 · 超时</text>
+    <text x="360" y="456" font-size="21">并行调用需无依赖，用 call ID 配对结果</text>
+  </g>
+</svg>

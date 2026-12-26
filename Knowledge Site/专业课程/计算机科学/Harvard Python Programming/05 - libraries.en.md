@@ -2,7 +2,7 @@
 slug: "05-libraries"
 title: "Libraries, Packages and APIs: Standing on Other People's Code"
 summary: "CS50P week 4: import random and statistics, read command-line arguments through sys.argv with proper bounds checks, install third-party packages with pip, call the iTunes API with requests and parse JSON, and turn your own functions into a module protected by __main__."
-updatedAt: "2026-11-01"
+updatedAt: "2026-12-26"
 content_type: video-course
 categories: [computer-science]
 tags:
@@ -32,26 +32,14 @@ The chapter moves outward: Python's own `random` and `statistics` first; then co
 | Time | Topic |
 | --- | --- |
 | 4:52:00 | The week's theme: what libraries and modules are |
-| 4:53:10 | Python's built-in `random` module |
 | 4:54:52 | The `import` keyword |
-| 4:55:09 | `random.choice`: flipping a coin |
 | 4:59:27 | `from ... import ...` and name collisions |
-| 5:02:36 | `random.randint`: a random integer in a range |
-| 5:04:27 | `random.shuffle`: shuffling a list in place |
 | 5:08:36 | `statistics.mean`: the average |
 | 5:10:38 | Command-line arguments and `sys.argv` |
-| 5:14:05 | Reading user input from `argv[1]` |
-| 5:17:14 | `IndexError` and checking `len(argv)` |
 | 5:24:44 | Moving error checks first and exiting with `sys.exit` |
-| 5:30:21 | Supporting several names: iterating `argv` |
-| 5:32:35 | Slicing `argv[1:]` to drop the program name |
 | 5:36:31 | Third-party packages and PyPI |
-| 5:38:27 | `pip install cowsay` |
 | 5:45:00 | APIs and `requests` |
-| 5:46:46 | The iTunes API and its JSON response |
-| 5:57:23 | Pulling `trackName` out of the JSON dictionary |
 | 6:02:20 | Writing your own module, `sayings.py` |
-| 6:05:42 | The problem of `main()` running on import |
 | 6:06:37 | `if __name__ == "__main__"` |
 
 ## Modules: code in a reusable file
@@ -109,6 +97,8 @@ print(statistics.mean([100, 90]))   # 95
 ```
 
 `mean` computes the average; `median` and `mode` are also available.
+
+> **Key takeaway**: A module is a file containing functions and variables; `import` loads it.
 
 ## Command-line arguments: input at launch
 
@@ -227,6 +217,8 @@ if len(sys.argv) == 2:
 
 > **Note:** third-party packages come from outside; confirm the source before installing. Production code usually isolates dependencies in a virtual environment, covered later.
 
+> **Design principle**: `pip install` adds third-party packages from PyPI; check that the source is trustworthy.
+
 ## APIs: having your program ask someone else's server
 
 An API (Application Programming Interface) is an interface through which programs talk to each other. Many services expose their data over HTTP; your code requests it and receives JSON.
@@ -306,14 +298,11 @@ def main():
     hello("world")
     goodbye("world")
 
-
 def hello(name):
     print(f"hello, {name}")
 
-
 def goodbye(name):
     print(f"goodbye, {name}")
-
 
 main()
 ```
@@ -345,14 +334,11 @@ def main():
     hello("world")
     goodbye("world")
 
-
 def hello(name):
     print(f"hello, {name}")
 
-
 def goodbye(name):
     print(f"goodbye, {name}")
-
 
 if __name__ == "__main__":
     main()
@@ -369,39 +355,38 @@ With the guard in place, `say.py` prints only `hello, David`.
 
 > **Takeaway:** any module that others may import should never call `main()` unconditionally at the top level.
 
+> **Key takeaway**: Guard your own modules with `if __name__ == "__main__":`.
+
 ## Chapter summary
 
-- A module is a file containing functions and variables; `import` loads it.
 - `import random` keeps the namespace; `from random import choice` brings the name in directly, each with trade-offs.
 - `random.choice` picks uniformly, `randint(a, b)` includes both ends, `shuffle` rearranges in place.
 - `sys.argv` is the list of command-line arguments, with `argv[0]` the script name.
 - Check `len(argv)` before indexing, or you get `IndexError`.
 - `sys.exit(message)` ends the program early, which is clearer than burying normal logic in `else`.
 - Slicing `argv[1:]` drops the script name; `[start:end]` may omit either end.
-- `pip install` adds third-party packages from PyPI; check that the source is trustworthy.
 - `requests.get` calls an API and `response.json()` returns a dictionary.
 - `json.dumps(..., indent=2)` pretty-prints the structure.
-- Guard your own modules with `if __name__ == "__main__":`.
 
 ## Comprehension check
 
 **1. What is the difference between `import random` and `from random import choice`, and when is each preferable?**
 
-Reference answer: `import random` brings only the module name into the namespace, so calls must be written `random.choice(...)`; `from random import choice` brings the function itself in, so `choice(...)` suffices.
-
-The first avoids name collisions: you can keep your own variable named `choice` without shadowing the module's function. The second is shorter, but if the current file also defines `choice`, one definition overwrites the other. Short scripts can use either; longer programs and library code generally keep the module prefix.
+> **Reference answer**: `import random` brings only the module name into the namespace, so calls must be written `random.choice(...)`; `from random import choice` brings the function itself in, so `choice(...)` suffices.
+>
+> The first avoids name collisions: you can keep your own variable named `choice` without shadowing the module's function. The second is shorter, but if the current file also defines `choice`, one definition overwrites the other. Short scripts can use either; longer programs and library code generally keep the module prefix.
 
 **2. Why can you not write `cards = random.shuffle(cards)`?**
 
-Reference answer: `shuffle` rearranges the list **in place** and returns `None`. Writing `cards = random.shuffle(cards)` rebinds `cards` to `None`; the list has been shuffled, but the variable no longer points to it, and a later `cards[0]` raises `TypeError`. The correct form is a bare call:
-
-```python
-random.shuffle(cards)
-```
+> **Reference answer**: `shuffle` rearranges the list **in place** and returns `None`. Writing `cards = random.shuffle(cards)` rebinds `cards` to `None`; the list has been shuffled, but the variable no longer points to it, and a later `cards[0]` raises `TypeError`. The correct form is a bare call:
+>
+> ```python
+> random.shuffle(cards)
+> ```
 
 **3. What is the first element of `sys.argv`? Why does `argv[1]` fail when the program runs with no arguments?**
 
-Reference answer: `sys.argv[0]` is the script filename, such as `name.py`. With no arguments the list has length 1, so index 1 is out of range and Python raises `IndexError: list index out of range`. Check `len(sys.argv)` first, or catch `IndexError` with `try` / `except`.
+> **Reference answer**: `sys.argv[0]` is the script filename, such as `name.py`. With no arguments the list has length 1, so index 1 is out of range and Python raises `IndexError: list index out of range`. Check `len(sys.argv)` first, or catch `IndexError` with `try` / `except`.
 
 **4. What does the following print when run as `python name.py David Malan`? Why?**
 
@@ -412,35 +397,35 @@ for arg in sys.argv[1:]:
     print("hello, my name is", arg)
 ```
 
-Reference answer:
-
-```text
-hello, my name is David
-hello, my name is Malan
-```
-
-`sys.argv` is `["name.py", "David", "Malan"]`; the slice `[1:]` drops the script name and yields `["David", "Malan"]`. The loop prints one line per element. To treat the full name as one argument, quote it on the command line: `python name.py "David Malan"`, which makes `argv` equal to `["name.py", "David Malan"]` and prints a single line.
+> **Reference answer**
+>
+> ```text
+> hello, my name is David
+> hello, my name is Malan
+> ```
+>
+> `sys.argv` is `["name.py", "David", "Malan"]`; the slice `[1:]` drops the script name and yields `["David", "Malan"]`. The loop prints one line per element. To treat the full name as one argument, quote it on the command line: `python name.py "David Malan"`, which makes `argv` equal to `["name.py", "David Malan"]` and prints a single line.
 
 **5. What is the difference between `sys.exit` and `break`?**
 
-Reference answer: `break` exits only the current loop; code after the loop still runs. `sys.exit` terminates the entire program immediately, so nothing after it executes. The first ends a loop, the second ends the program; they are not interchangeable.
+> **Reference answer**: `break` exits only the current loop; code after the loop still runs. `sys.exit` terminates the entire program immediately, so nothing after it executes. The first ends a loop, the second ends the program; they are not interchangeable.
 
 **6. Why do `hello, world` and `goodbye, world` print when importing `sayings`, and how do you prevent it?**
 
-Reference answer: `import sayings` makes Python execute `sayings.py` from top to bottom, including the unconditional `main()` at the end.
-
-Guard the call:
-
-```python
-if __name__ == "__main__":
-    main()
-```
-
-When `sayings.py` is run directly, `__name__` is `"__main__"` and `main()` runs. When it is imported, `__name__` is `"sayings"`, the condition fails, `main()` is skipped and only the function definitions are imported.
+> **Reference answer**: `import sayings` makes Python execute `sayings.py` from top to bottom, including the unconditional `main()` at the end.
+>
+> Guard the call:
+>
+> ```python
+> if __name__ == "__main__":
+>     main()
+> ```
+>
+> When `sayings.py` is run directly, `__name__` is `"__main__"` and `main()` runs. When it is imported, `__name__` is `"sayings"`, the condition fails, `main()` is skipped and only the function definitions are imported.
 
 **7. What type does `response.json()` return, and why does `o["results"][0]["trackName"]` work?**
 
-Reference answer: `response.json()` parses the JSON text into a Python dictionary when the top level is an object. The `"results"` key maps to a list, whose first element is another dictionary containing `"trackName"`. Indexing therefore proceeds dictionary → list → dictionary. The key names are defined by the service and must match exactly; a case difference raises `KeyError`.
+> **Reference answer**: `response.json()` parses the JSON text into a Python dictionary when the top level is an object. The `"results"` key maps to a list, whose first element is another dictionary containing `"trackName"`. Indexing therefore proceeds dictionary → list → dictionary. The key names are defined by the service and must match exactly; a case difference raises `KeyError`.
 
 ## Relation to neighbouring chapters
 

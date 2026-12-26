@@ -2,7 +2,7 @@
 slug: "32-quiz-3-review"
 title: "Quiz 3 Review: Eigenvalue Topics Organized by Problem Type"
 summary: "Chapter six compressed into four reusable problem types: differential equations and skew-symmetric matrices, inferring matrix properties from spectrum, SVD in both directions, and symmetric orthogonal matrices."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -28,25 +28,13 @@ The review does not restate definitions. It works old exam problems to show **wh
 | Time | Topic |
 | --- | --- |
 | 0:07 | What the third quiz covers |
-| 1:34 | Problem one: the equation $\dfrac{du}{dt}=Au$ |
-| 2:46 | Review of symmetry and definiteness |
 | 3:21 | Powers of similar matrices |
-| 5:45 | Solution structure via eigenvalues |
 | 6:56 | Singular matrices and a zero eigenvalue |
-| 8:38 | Computing a cubic characteristic polynomial |
-| 11:02 | When solutions decay and when they oscillate |
 | 13:13 | Which matrices satisfy $AA^{\mathsf T}=A^{\mathsf T}A$ |
-| 15:00 | Symmetric and orthogonal matrices both qualify |
 | 18:28 | Reconstructing a matrix from spectral data |
-| 20:33 | A symmetric example with parameter $c$ |
-| 23:22 | When $\frac12A$ is a projection |
 | 26:42 | SVD review: $A=U\Sigma V^{\mathsf T}$ |
-| 29:24 | Choosing singular values and signs |
 | 31:36 | How to fix a sign mistake |
-| 34:01 | Building a matrix from given singular values |
-| 36:23 | Reading the nullspace off a matrix |
 | 39:38 | The two key classes: symmetric and orthogonal |
-| 42:04 | Orthogonal matrices preserve length |
 | 44:04 | Matrices both symmetric and orthogonal |
 
 ## Type one: differential equations and skew-symmetric matrices
@@ -136,7 +124,7 @@ where $e^{\Lambda t}$ is diagonal with entries $e^{\lambda_it}$. The formula req
 
 ### Problem shape
 
-A $3\times3$ matrix is given by its eigenvalues (one containing a parameter $c$) and its eigenvectors. Ask: diagonalizable? symmetric? positive definite? Markov? Is $\frac12A$ a projection?
+A $3\times3$ matrix is given by its eigenvalues (one containing a parameter $c$) and its eigenvectors. Ask: diagonalizable? symmetric? positive definite? Markov? Is $\dfrac{1}{2}A$ a projection?
 
 ### The decision chain
 
@@ -148,7 +136,7 @@ A $3\times3$ matrix is given by its eigenvalues (one containing a parameter $c$)
 
 **A Markov matrix has $|\lambda|\le1$ and an eigenvalue equal to $1$.** Here one eigenvalue is $2$, so it is never Markov.
 
-**A projection matrix has eigenvalues only $0$ or $1$, and satisfies $P^2=P$, $P^{\mathsf T}=P$.** Asking whether $\frac12A$ is a projection means asking whether halving the eigenvalues leaves only $0$ and $1$. So $c=0$ or $c=2$.
+**A projection matrix has eigenvalues only $0$ or $1$, and satisfies $P^2=P$, $P^{\mathsf T}=P$.** Asking whether $\dfrac{1}{2}A$ is a projection means asking whether halving the eigenvalues leaves only $0$ and $1$. So $c=0$ or $c=2$.
 
 ### Reusable table
 
@@ -190,7 +178,7 @@ not chosen independently as eigenvectors of $AA^{\mathsf T}$. Otherwise $U\Sigma
 
 ### Problem shape
 
-Let $A$ be both symmetric and orthogonal. Decide several statements and prove that $\frac12(A+I)$ is a projection.
+Let $A$ be both symmetric and orthogonal. Decide several statements and prove that $\dfrac{1}{2}(A+I)$ is a projection.
 
 ### The eigenvalue range
 
@@ -212,34 +200,37 @@ $$
 | Diagonalizable | True | Symmetric matrices always have a full orthogonal eigenbasis |
 | Nonsingular | True | An orthogonal matrix has determinant $\pm1$ |
 
-### Proving $\frac12(A+I)$ is a projection
+> **Proof**: proving $\dfrac{1}{2}(A+I)$ is a projection
+>
+> A projection needs two properties: symmetry and idempotence.
+>
+> Symmetry is immediate. For the square:
+>
+> $$
+> \left(\frac{A+I}{2}\right)^2
+> =\frac{A^2+2A+I}{4}.
+> $$
+>
+> Because $A$ is orthogonal, $A^{\mathsf T}A=I$; because it is symmetric, $A^{\mathsf T}=A$. Hence
+>
+> $$
+> A^2=A^{\mathsf T}A=I.
+> $$
+>
+> Substituting:
+>
+> $$
+> \frac{I+2A+I}{4}=\frac{A+I}{2}.
+> $$
+>
+> So it is indeed a projection.
+>
+> > Background: eigenvalues give a shorter view. The eigenvalues of $A$ are $\pm1$, so those of $A+I$ are $0$ or $2$, and halving gives $0$ or $1$ — exactly the spectrum of a projection.
 
-A projection needs two properties: symmetry and idempotence.
-
-Symmetry is immediate. For the square:
-
-$$
-\left(\frac{A+I}{2}\right)^2
-=\frac{A^2+2A+I}{4}.
-$$
-
-Because $A$ is orthogonal, $A^{\mathsf T}A=I$; because it is symmetric, $A^{\mathsf T}=A$. Hence
-
-$$
-A^2=A^{\mathsf T}A=I.
-$$
-
-Substituting:
-
-$$
-\frac{I+2A+I}{4}=\frac{A+I}{2}.
-$$
-
-So it is indeed a projection.
-
-> Background: eigenvalues give a shorter view. The eigenvalues of $A$ are $\pm1$, so those of $A+I$ are $0$ or $2$, and halving gives $0$ or $1$ — exactly the spectrum of a projection.
 
 ## A checklist for the quiz
+
+> **Key takeaway**: Eigenvalues, symmetry/skew-symmetry/orthogonality, SVD, and definiteness interlock into one revision chain for all three problem types.
 
 1. For a differential equation, first ask whether the matrix is singular and whether it is symmetric or skew-symmetric.
 2. On seeing "orthogonal eigenvectors", think of symmetric matrices, projections, and SVD.
@@ -247,43 +238,45 @@ So it is indeed a projection.
 4. For SVD, compute $A^{\mathsf T}A$ first, then fix signs with $Av_i=\sigma_iu_i$.
 5. For "symmetric and orthogonal", the eigenvalues can only be $\pm1$.
 
+> **Pitfall**: Assuming a symmetric orthogonal matrix can have arbitrary eigenvalues — they can only be $\pm1$; and for a differential equation check singularity and symmetry before plugging into formulas.
+
 ## Check your understanding
 
 **1. Why are the eigenvalues of a skew-symmetric matrix purely imaginary, and why is the solution's norm constant?**
 
-Reference answer: Let $A^{\mathsf T}=-A$, $Ax=\lambda x$ with $x\ne0$. Left-multiply by $x^H$:
-$$
-\lambda\,x^Hx=x^HAx .
-$$
-Take the conjugate transpose of the scalar $x^HAx$:
-$$
-\overline{x^HAx}=x^HA^Hx=x^HA^{\mathsf T}x=-x^HAx .
-$$
-Hence $x^HAx$ is purely imaginary (or zero), while $x^Hx=\lVert x\rVert^2>0$, so $\lambda$ is purely imaginary. For the norm, $\frac{d}{dt}\lVert u\rVert^2=2u^{\mathsf T}u'=2u^{\mathsf T}Au$; and $u^{\mathsf T}Au$ is a scalar satisfying $(u^{\mathsf T}Au)^{\mathsf T}=u^{\mathsf T}A^{\mathsf T}u=-u^{\mathsf T}Au$, so it vanishes identically. Thus $\lVert u(t)\rVert^2$ is constant: the solution moves on a sphere, neither growing nor decaying.
+> **Reference answer**: Let $A^{\mathsf T}=-A$, $Ax=\lambda x$ with $x\ne0$. Left-multiply by $x^H$:
+> $$
+> \lambda\,x^Hx=x^HAx .
+> $$
+> Take the conjugate transpose of the scalar $x^HAx$:
+> $$
+> \overline{x^HAx}=x^HA^Hx=x^HA^{\mathsf T}x=-x^HAx .
+> $$
+> Hence $x^HAx$ is purely imaginary (or zero), while $x^Hx=\lVert x\rVert^2>0$, so $\lambda$ is purely imaginary. For the norm, $\dfrac{d}{dt}\lVert u\rVert^2=2u^{\mathsf T}u'=2u^{\mathsf T}Au$; and $u^{\mathsf T}Au$ is a scalar satisfying $(u^{\mathsf T}Au)^{\mathsf T}=u^{\mathsf T}A^{\mathsf T}u=-u^{\mathsf T}Au$, so it vanishes identically. Thus $\lVert u(t)\rVert^2$ is constant: the solution moves on a sphere, neither growing nor decaying.
 
 **2. If a matrix has $n$ orthogonal eigenvectors, does that alone imply symmetry? What else is needed?**
 
-Reference answer: Not alone — one also needs all eigenvalues to be real. If the $n$ eigenvectors are orthogonal (and can be normalized), use them as columns of an orthogonal matrix $Q$, so $A=Q\Lambda Q^{-1}=Q\Lambda Q^{\mathsf T}$. Then $A^{\mathsf T}=Q\Lambda^{\mathsf T}Q^{\mathsf T}$, and $\Lambda^{\mathsf T}=\Lambda$ only when $\Lambda$ is a real diagonal matrix, giving $A^{\mathsf T}=A$. With complex eigenvalues, $\Lambda^{\mathsf T}=\bar\Lambda\ne\Lambda$ and $A$ is generally not symmetric (a real matrix cannot even have real orthogonal eigenvectors for complex eigenvalues). The full statement of the spectral theorem is: symmetric $\iff$ $n$ orthogonal eigenvectors with real eigenvalues.
+> **Reference answer**: Not alone — one also needs all eigenvalues to be real. If the $n$ eigenvectors are orthogonal (and can be normalized), use them as columns of an orthogonal matrix $Q$, so $A=Q\Lambda Q^{-1}=Q\Lambda Q^{\mathsf T}$. Then $A^{\mathsf T}=Q\Lambda^{\mathsf T}Q^{\mathsf T}$, and $\Lambda^{\mathsf T}=\Lambda$ only when $\Lambda$ is a real diagonal matrix, giving $A^{\mathsf T}=A$. With complex eigenvalues, $\Lambda^{\mathsf T}=\bar\Lambda\ne\Lambda$ and $A$ is generally not symmetric (a real matrix cannot even have real orthogonal eigenvectors for complex eigenvalues). The full statement of the spectral theorem is: symmetric $\iff$ $n$ orthogonal eigenvectors with real eigenvalues.
 
 **3. Why does a negative number in $\Sigma$ prove the factorization is wrong?**
 
-Reference answer: Singular values are defined as $\sigma_i=\sqrt{\lambda_i(A^{\mathsf T}A)}$ with $\lambda_i\ge0$, so by definition $\sigma_i>0$ or $=0$ and can never be negative; the standard form also orders $\sigma_1\ge\sigma_2\ge\cdots$. A negative "singular value" in a computation usually means the sign of a column of $V$ was mishandled: $A^{\mathsf T}A$ fixes each $v_i$ only up to sign, and when $v_i$ is negated one must negate $u_i$ as well to preserve $A=\sum_i\sigma_iu_iv_i^{\mathsf T}$, rather than turning $\sigma_i$ negative. The sign belongs to $U$ or $V$, never to $\Sigma$.
+> **Reference answer**: Singular values are defined as $\sigma_i=\sqrt{\lambda_i(A^{\mathsf T}A)}$ with $\lambda_i\ge0$, so by definition $\sigma_i>0$ or $=0$ and can never be negative; the standard form also orders $\sigma_1\ge\sigma_2\ge\cdots$. A negative "singular value" in a computation usually means the sign of a column of $V$ was mishandled: $A^{\mathsf T}A$ fixes each $v_i$ only up to sign, and when $v_i$ is negated one must negate $u_i$ as well to preserve $A=\sum_i\sigma_iu_iv_i^{\mathsf T}$, rather than turning $\sigma_i$ negative. The sign belongs to $U$ or $V$, never to $\Sigma$.
 
-**4. If $A$ is symmetric and orthogonal, what are the eigenvalues of $A+I$, and what is the rank of $\frac12(A+I)$?**
+**4. If $A$ is symmetric and orthogonal, what are the eigenvalues of $A+I$, and what is the rank of $\dfrac{1}{2}(A+I)$?**
 
-Reference answer: Symmetry gives real eigenvalues and orthogonality gives modulus $1$, so the eigenvalues of $A$ are $\pm1$. Hence $A+I$ has eigenvalues $0$ (from $-1$) or $2$ (from $+1$), and $\frac12(A+I)$ has eigenvalues $0$ or $1$. It is a projection: it is symmetric, and
-$$
-\left(\frac{A+I}{2}\right)^2=\frac{A^2+2A+I}{4}=\frac{I+2A+I}{4}=\frac{A+I}{2},
-$$
-using $A^2=I$, which follows from orthogonality plus symmetry. The rank of a projection equals its trace, i.e. the number of eigenvalues equal to $1$; so $\operatorname{rank}\frac12(A+I)$ is the multiplicity of $+1$ as an eigenvalue of $A$ (namely $n$ if $A=I$, and $0$ if $A=-I$).
+> **Reference answer**: Symmetry gives real eigenvalues and orthogonality gives modulus $1$, so the eigenvalues of $A$ are $\pm1$. Hence $A+I$ has eigenvalues $0$ (from $-1$) or $2$ (from $+1$), and $\dfrac{1}{2}(A+I)$ has eigenvalues $0$ or $1$. It is a projection: it is symmetric, and
+> $$
+> \left(\frac{A+I}{2}\right)^2=\frac{A^2+2A+I}{4}=\frac{I+2A+I}{4}=\frac{A+I}{2},
+> $$
+> using $A^2=I$, which follows from orthogonality plus symmetry. The rank of a projection equals its trace, i.e. the number of eigenvalues equal to $1$; so $\operatorname{rank}\dfrac{1}{2}(A+I)$ is the multiplicity of $+1$ as an eigenvalue of $A$ (namely $n$ if $A=I$, and $0$ if $A=-I$).
 
 **5. Given $A=U\Sigma V^{\mathsf T}$, how do you read $U$ directly from $A$ and $V$ without diagonalizing $AA^{\mathsf T}$?**
 
-Reference answer: For each column with $\sigma_i>0$, set
-$$
-u_i=\frac{Av_i}{\sigma_i}.
-$$
-This is valid because $Av_i=\sigma_iu_i$ and $\sigma_i>0$; the resulting $u_i$ is automatically a unit vector, since $\lVert Av_i\rVert=\sigma_i\lVert v_i\rVert=\sigma_i$, and it automatically carries the sign that matches $v_i$, so no sign inconsistency can arise. For the columns with $\sigma_i=0$ ($i>r$), $Av_i=0$ gives no information about $u_i$; complete $U$ by choosing any orthonormal basis of the left null space so that $U$ becomes an $m\times m$ orthogonal matrix.
+> **Reference answer**: For each column with $\sigma_i>0$, set
+> $$
+> u_i=\frac{Av_i}{\sigma_i}.
+> $$
+> This is valid because $Av_i=\sigma_iu_i$ and $\sigma_i>0$; the resulting $u_i$ is automatically a unit vector, since $\lVert Av_i\rVert=\sigma_i\lVert v_i\rVert=\sigma_i$, and it automatically carries the sign that matches $v_i$, so no sign inconsistency can arise. For the columns with $\sigma_i=0$ ($i>r$), $Av_i=0$ gives no information about $u_i$; complete $U$ by choosing any orthonormal basis of the left null space so that $U$ becomes an $m\times m$ orthogonal matrix.
 
 ## How this connects to the course
 

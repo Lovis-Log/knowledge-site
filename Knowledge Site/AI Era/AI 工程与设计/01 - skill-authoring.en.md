@@ -2,7 +2,7 @@
 slug: 01-skill-authoring
 title: "Writing Skills: Short, Specific, Verifiable"
 summary: "What separates a Skill from a prompt is that context is a shared resource. Five threads — concision, degrees of freedom, progressive disclosure, workflows, and evaluation — plus a checklist to run before shipping."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: reference
 categories: [ai-era]
 tags: [agent-skills, instruction-design, evaluation, workflows]
@@ -38,6 +38,8 @@ The version below is roughly 150 tokens, and almost all the extra text is inform
 > PDF (Portable Document Format) files are a common file format that contains text, images, and other content. To extract text from a PDF, you'll need to use a library. There are many libraries available for PDF processing, but pdfplumber is recommended because it's easy to use and handles most cases well. First, you'll need to install it using pip. Then you can use the code below…
 
 Concision is not about saving characters. It is about writing **only what cannot be derived**: project conventions, hard-won edge cases, mandatory ordering.
+
+> **Design principle**: Assume the model already knows, and keep only what it cannot derive on its own. The context window is a shared budget across the system prompt, conversation, other Skills and the user's request; once `SKILL.md` loads, every token in it competes with conversation history. The test is not "is this paragraph true" but "does this paragraph justify its token cost".
 
 ## Degrees of freedom
 
@@ -76,6 +78,14 @@ python scripts/migrate.py --verify --backup
 Say explicitly: do not modify this command or add flags.
 
 One analogy: picture Claude as a robot walking a path. A **narrow bridge with cliffs on both sides** has exactly one safe route — supply guardrails and exact instructions. An **open field with no hazards** merely needs a direction, and Claude can find its own route. Database migrations are the bridge; code reviews are the field.
+
+> **Architecture comparison: Three degrees of freedom**
+>
+> | Freedom | Instruction form | When it fits | Example |
+> | --- | --- | --- | --- |
+> | High | Text instructions | Several approaches are valid; decisions depend on context and heuristics | Code review |
+> | Medium | Pseudocode or parameterized template | A preferred pattern exists but variation is acceptable | Report-generation template |
+> | Low | Fixed script, few or no parameters | The operation is fragile, order is fixed, consistency is critical | Database migration |
 
 ### Test across models
 
@@ -145,6 +155,8 @@ reference/marketing.md campaigns and attribution
 For simple edits, modify the XML directly. See REDLINING.md for tracked changes; see OOXML.md for OOXML details.
 ```
 
+> **Design pattern**: Progressive disclosure treats `SKILL.md` as a table of contents and overview (rule of thumb: keep the body under 500 lines) and splits details into files loaded on demand. Three common organizations: one, a high-level guide with reference pointers (FORMS.md, REFERENCE.md, EXAMPLES.md); two, splitting by domain so only the relevant schema is read; three, conditional details, with basics in the main file and advanced capabilities in separate files.
+
 ### Keep references one level deep
 
 When file A references B and B references C, Claude may preview rather than fully read — `head -100` and similar — and act on incomplete information. The rule: **every reference file links directly from `SKILL.md`, one level only.**
@@ -167,22 +179,24 @@ SKILL.md
 
 For reference files longer than 100 lines, put a table of contents at the top so even a partial read reveals the full scope.
 
+> **Pitfall**: References must stay one level deep. With A → B → C, Claude may preview B or C with `head -100` instead of reading it fully, then act on incomplete information. Link every reference file directly from `SKILL.md`.
+
 ## Workflows and feedback loops
 
 ### Checklists for complex processes
 
-Break complex operations into ordered steps and provide a checklist Claude can copy into its response and tick off:
+Break complex operations into ordered steps and provide a checklist Claude can copy into its response and tick off. Write the concrete requirement under each step; the checklist is not decoration, it stops Claude from skipping critical validation steps.
 
-```
-Research Progress:
-- [ ] Step 1: Read all source documents
-- [ ] Step 2: Identify key themes
-- [ ] Step 3: Cross-reference claims
-- [ ] Step 4: Create structured summary
-- [ ] Step 5: Verify citations
-```
-
-The checklist is not decoration: it stops Claude from skipping critical validation steps.
+> **Prompt template: Research progress checklist**
+>
+> ```
+> Research Progress:
+> - [ ] Step 1: Read all source documents
+> - [ ] Step 2: Identify key themes
+> - [ ] Step 3: Cross-reference claims
+> - [ ] Step 4: Create structured summary
+> - [ ] Step 5: Verify citations
+> ```
 
 ### Validate, fix, repeat
 
@@ -239,6 +253,8 @@ Make decision points explicit:
 ## Evaluation-driven development
 
 **Build evaluations before writing extensive documentation.** Otherwise you document imagined problems.
+
+> **Key takeaway**: Run Claude on representative tasks without a Skill first to expose real gaps and record a baseline, then write only the minimal instructions that close those gaps and compare every iteration against the baseline. Writing documentation first tends to document imagined problems: it may spend tokens on what the model already knows while missing the real failure points.
 
 The loop:
 
@@ -392,24 +408,24 @@ Testing:
 
 **1. Why does `description` often matter more than the body of `SKILL.md` for whether a Skill fires?**
 
-Reference answer: Selection happens before the body is read. Only the metadata — `name` and `description` — of every Skill is preloaded into the system prompt, and the model uses that to decide whether the current task belongs to this Skill; `SKILL.md` is read only after that decision. No matter how good the body is, if the description misses the vocabulary and contexts a user is likely to use, the Skill is never loaded. That is why the description must state both capability and trigger conditions.
+> **Reference answer**: Selection happens before the body is read. Only the metadata — `name` and `description` — of every Skill is preloaded into the system prompt, and the model uses that to decide whether the current task belongs to this Skill; `SKILL.md` is read only after that decision. No matter how good the body is, if the description misses the vocabulary and contexts a user is likely to use, the Skill is never loaded. That is why the description must state both capability and trigger conditions.
 
 **2. When should you choose low freedom — a fixed script with parameters you forbid changing?**
 
-Reference answer: When the operation is fragile or error-prone, or when order and consistency must be exact. A database migration is the canonical case: a wrong order or an added flag can cause irreversible data damage. The test is "is there only one safe path". Conversely, tasks where context determines the best approach — a code review, say — should get high freedom.
+> **Reference answer**: When the operation is fragile or error-prone, or when order and consistency must be exact. A database migration is the canonical case: a wrong order or an added flag can cause irreversible data damage. The test is "is there only one safe path". Conversely, tasks where context determines the best approach — a code review, say — should get high freedom.
 
 **3. Why must reference files stay one level deep?**
 
-Reference answer: Nested references invite partial reading. When file A references B and B references C, the model may preview rather than read fully — `head`-style — and act on incomplete information. Linking every file directly from `SKILL.md` ensures complete content is read when needed.
+> **Reference answer**: Nested references invite partial reading. When file A references B and B references C, the model may preview rather than read fully — `head`-style — and act on incomplete information. Linking every file directly from `SKILL.md` ensures complete content is read when needed.
 
 **4. What is the first step of evaluation-driven development, and why not start by writing documentation?**
 
-Reference answer: The first step is running Claude on representative tasks **without** a Skill and recording specific failures and missing context, then building evaluations and a baseline from that. Writing documentation first means solving imagined problems: you may spend effort on things the model already knows while missing the real gaps, and without a baseline you cannot tell whether a change helped.
+> **Reference answer**: The first step is running Claude on representative tasks **without** a Skill and recording specific failures and missing context, then building evaluations and a baseline from that. Writing documentation first means solving imagined problems: you may spend effort on things the model already knows while missing the real gaps, and without a baseline you cannot tell whether a change helped.
 
 **5. What situations suit `plan → validate → execute`, and what does it actually prevent? Give an example.**
 
-Reference answer: Batch operations, destructive changes, complex validation rules, and high-stakes actions. Example: updating 50 PDF form fields from a spreadsheet — Claude first analyzes the form and writes `changes.json`, a script then checks that fields exist, values do not conflict, and required fields are covered, and only then does execution happen. It prevents referencing non-existent fields, writing conflicting values, and missing required fields — errors that are hard to undo once applied.
+> **Reference answer**: Batch operations, destructive changes, complex validation rules, and high-stakes actions. Example: updating 50 PDF form fields from a spreadsheet — Claude first analyzes the form and writes `changes.json`, a script then checks that fields exist, values do not conflict, and required fields are covered, and only then does execution happen. It prevents referencing non-existent fields, writing conflicting values, and missing required fields — errors that are hard to undo once applied.
 
 **6. Why are unexplained constants unacceptable in Skill scripts?**
 
-Reference answer: The model needs to judge whether a value may be changed and under what conditions. `TIMEOUT = 47` gives no basis, so the model can neither reuse it nor adapt it when the environment changes. A comment such as "HTTP requests typically complete within 30 seconds; a longer timeout accounts for slow connections" states the reason and the boundary, which is exactly what the model needs to decide.
+> **Reference answer**: The model needs to judge whether a value may be changed and under what conditions. `TIMEOUT = 47` gives no basis, so the model can neither reuse it nor adapt it when the environment changes. A comment such as "HTTP requests typically complete within 30 seconds; a longer timeout accounts for slow connections" states the reason and the boundary, which is exactly what the model needs to decide.

@@ -2,7 +2,7 @@
 slug: 01-23-money-habits
 title: "23 Things to Do With Your Money"
 summary: A personal-finance checklist covering net worth, retirement accounts, credit and estate planning — the value lies in the ordering and the decision rules.
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 tags:
   - personal-finance
@@ -22,6 +22,8 @@ sources:
 
 Humphrey Yang, a former financial advisor, compresses personal finance into 23 concrete actions ordered roughly as: measure where you stand, control cash flow, handle credit, configure accounts, then adjust behaviour. It works best as a self-audit: go through the list and check what you actually do, rather than treating it as 23 disconnected tips.
 
+> **Core framework**: The checklist runs measure where you stand → control cash flow → handle credit → configure accounts → adjust behaviour, and inside account configuration the priority is emergency fund → 401(k) match → Roth IRA → HSA. Much of the value lies in the ordering, not in knowing the item.
+
 The thread running through the video is that **much of the value comes from the order, not from knowing the item**. The same dollar does very different work in an emergency fund versus a brokerage account, and the same hour spent optimizing a \$50,000 portfolio versus negotiating a raise returns ten times less.
 
 ## Timeline
@@ -29,27 +31,14 @@ The thread running through the video is that **much of the value comes from the 
 | Time | Topic |
 | --- | --- |
 | 0:10 | Tracking net worth against the age-based median, aiming for double |
-| 1:35 | Roth IRA: after-tax contributions, tax-free withdrawals |
 | 2:45 | Emergency fund covering 3–6 months of essentials |
-| 3:56 | Separating high-yield savings from checking |
 | 4:35 | "Affordable" is not the same as "a good purchase" |
-| 5:28 | Renegotiating recurring bills once a year |
-| 6:17 | Pricing a first-class seat in dollars per hour |
 | 7:14 | Investing in your income instead of portfolio optimization |
 | 8:08 | Keeping credit utilization under 30% |
-| 8:44 | Never carrying a credit-card balance |
 | 9:14 | Knowing the number that is "enough" for you |
 | 10:19 | Capturing the employer 401(k) match |
 | 10:56 | Expense ratios: index funds versus active funds |
-| 11:34 | The backdoor Roth for high earners |
 | 12:27 | Automating savings as a psychological barrier |
-| 13:18 | Diversification and concentrated positions |
-| 14:06 | Not lending to friends and family |
-| 14:45 | Soft pulls versus hard pulls |
-| 15:21 | Talking about money with friends |
-| 15:49 | The triple tax advantage of an HSA |
-| 16:29 | The government account for children born 2025–2028 |
-| 17:20 | A dedicated fun-money account |
 | 17:58 | Estate planning documents |
 
 ## Step one: measure where you stand
@@ -87,6 +76,8 @@ A single-income parent who owns a home hits three of the four conditions, which 
 
 **Invest in your income, not portfolio optimization.** This is the most counterintuitive item. On a \$50,000 portfolio, one extra percentage point of return is \$500 a year; a job change, promotion or salary negotiation is often \$5,000–10,000 a year, more than ten times as much. A raise also compounds, because it lifts the baseline for the next ten, twenty or thirty years. Yang's threshold: below roughly \$250,000–500,000 in investable assets, optimizing the portfolio is rarely the best use of your time.
 
+> **Key takeaway**: Early on, investing in your income beats optimizing the portfolio. One extra point on a \$50,000 portfolio is \$500 a year; a job change, promotion or raise is often \$5,000–10,000 and lifts the baseline for the next ten to thirty years.
+
 ## Step three: credit as an invisible asset
 
 **Utilization.** Balances divided by total limits, kept under 30% and ideally under 10%. Two cards with a combined \$10,000 limit and \$2,000 owed is 20%. Lenders read anything above 30% as risk, and the score drops.
@@ -106,6 +97,8 @@ A single-income parent who owns a home hits three of the four conditions, which 
 **Backdoor Roth.** In 2026, single filers earning above \$168,000 and married couples above \$252,000 cannot contribute directly to a Roth IRA. The workaround: contribute to a traditional IRA (no income limit), leave it uninvested, then convert it to a Roth inside the brokerage app. The complication is the pro rata rule — if you already hold a traditional IRA with invested funds, part of the conversion becomes taxable.
 
 **HSA.** A health savings account has three tax benefits: contributions are deductible, growth is tax-free, and withdrawals for qualified medical expenses are tax-free. Yang's priority order is emergency fund, then the 401(k) match, then the Roth IRA, then the HSA.
+
+> **Key takeaway**: The 401(k) match is the highest-return item on the list — contribute \$3,000 and the employer adds \$3,000, an immediate doubling. The rough account order is emergency fund → 401(k) match → Roth IRA → HSA.
 
 **The children's account.** The video describes a policy giving US citizen children born between 1 January 2025 and 31 December 2028 a one-time \$1,000 federal deposit into a dedicated account invested in low-cost US equity index funds (fees capped at 0.1%). The money is locked until the child turns 18, and gains are taxed as ordinary income on withdrawal. Yang's verdict: less efficient than a Roth, but free money is free money. Note that this is a US policy described in the video; eligibility and tax treatment should be confirmed against official sources.
 
@@ -127,20 +120,26 @@ The last item is the one young people skip. If anyone depends on you, or you hav
 
 ## Comprehension check
 
-1. **A house worth \$600,000 with a \$350,000 mortgage, \$40,000 in savings and a \$20,000 car loan — what is the net worth?**
-   Answer: Home equity is 600 − 350 = \$250,000; add \$40,000 and subtract \$20,000, giving \$270,000.
+**1. A house worth \$600,000 with a \$350,000 mortgage, \$40,000 in savings and a \$20,000 car loan — what is the net worth?**
 
-2. **Essentials cost \$4,000 a month, single income, renting, no children. What is the emergency-fund target?**
-   Answer: Three months of baseline is \$12,000; one extra month for single income makes four months, or \$16,000.
+> **Reference answer**: Home equity is 600 − 350 = \$250,000; add \$40,000 and subtract \$20,000, giving \$270,000.
 
-3. **Why does "invest in your income" usually beat "optimize the portfolio"? Give the video's order of magnitude.**
-   Answer: The base is too small when the portfolio is small. One extra point on \$50,000 is \$500 a year, while a raise of \$5,000–10,000 is more than ten times that and lifts the baseline for the rest of a career. The crossover is around \$250,000–500,000 in investable assets.
+**2. Essentials cost \$4,000 a month, single income, renting, no children. What is the emergency-fund target?**
 
-4. **Total credit limit \$8,000 with \$1,600 owed — what is the utilization, and where does it sit?**
-   Answer: 20%, below the 30% danger line but above the 10% ideal.
+> **Reference answer**: Three months of baseline is \$12,000; one extra month for single income makes four months, or \$16,000.
 
-5. **What is the core difference between a Roth IRA and a traditional IRA?**
-   Answer: The timing of tax. Roth uses after-tax money and is fully tax-free on withdrawal in retirement; traditional contributions are pre-tax and taxed as ordinary income when withdrawn.
+**3. Why does "invest in your income" usually beat "optimize the portfolio"? Give the video's order of magnitude.**
 
-6. **Who needs a backdoor Roth?**
-   Answer: Anyone earning above the Roth IRA limits (\$168,000 single, \$252,000 married in 2026). The method is to contribute to a traditional IRA and convert it without investing, watching the pro rata rule.
+> **Reference answer**: The base is too small when the portfolio is small. One extra point on \$50,000 is \$500 a year, while a raise of \$5,000–10,000 is more than ten times that and lifts the baseline for the rest of a career. The crossover is around \$250,000–500,000 in investable assets.
+
+**4. Total credit limit \$8,000 with \$1,600 owed — what is the utilization, and where does it sit?**
+
+> **Reference answer**: 20%, below the 30% danger line but above the 10% ideal.
+
+**5. What is the core difference between a Roth IRA and a traditional IRA?**
+
+> **Reference answer**: The timing of tax. Roth uses after-tax money and is fully tax-free on withdrawal in retirement; traditional contributions are pre-tax and taxed as ordinary income when withdrawn.
+
+**6. Who needs a backdoor Roth?**
+
+> **Reference answer**: Anyone earning above the Roth IRA limits (\$168,000 single, \$252,000 married in 2026). The method is to contribute to a traditional IRA and convert it without investing, watching the pro rata rule.

@@ -2,7 +2,7 @@
 slug: "01-geometry-of-equations"
 title: "The Geometry of Linear Equations: Rows, Columns, and Matrices"
 summary: "One system, three pictures: intersecting lines, a combination of columns, and a matrix acting on a vector. The column picture is the one that generalizes."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -32,14 +32,11 @@ They are three languages for one object. The row picture is the most visual, the
 | --- | --- |
 | 1:26 | The row picture: two lines meeting |
 | 8:39 | The column picture: combinations of columns |
-| 12:30 | Hooking the next vector onto the previous one |
 | 14:59 | Two columns fill the whole plane |
 | 16:19 | Three dimensions: three equations, three unknowns |
-| 22:04 | A linear combination of three columns |
 | 27:55 | Is there a solution for every $\mathbf{b}$? |
 | 28:43 | Can the columns fill three-dimensional space? |
 | 30:21 | An invertible matrix |
-| 32:00 | Solvable only when $\mathbf{b}$ lies in the plane |
 | 36:04 | Matrix times vector: combine the columns |
 | 38:00 | The row-by-row rule |
 
@@ -230,6 +227,8 @@ Same answer. Strang's advice: **compute by rows, understand by columns**. The co
 
 ## Takeaways
 
+> **Key takeaway**: One system has three equivalent views — rows, columns, and the matrix; the column view, "$A\mathbf{x}$ is a linear combination of the columns of $A$", is the one that survives in high dimensions.
+
 - Solving a system has three equivalent views: rows (intersecting lines or planes), columns (linear combinations), matrix ($A\mathbf{x}=\mathbf{b}$).
 - The column picture is the one that survives in high dimensions.
 - $A\mathbf{x}$ means "a linear combination of the columns of $A$".
@@ -237,33 +236,35 @@ Same answer. Strang's advice: **compute by rows, understand by columns**. The co
 - Coplanar columns make the matrix singular, and some $\mathbf{b}$ become unreachable.
 - Actually finding the solution requires elimination, not inspection.
 
+> **Pitfall**: Treating the row picture as a general tool: intersecting planes are already hard to locate in 3D and impossible to draw higher up; solvability depends on whether the columns span the whole space.
+
 ## Check your understanding
 
 **1. Explain the solution $(1,2)$ of the $2\times 2$ example in both the row and column pictures.**
 
-Reference answer: Row picture: $(x,y)=(1,2)$ is the intersection of the two lines — substituting gives $2(1)-2=0$ and $-(1)+2(2)=3$, so the point lies on both. Column picture: $(1,2)$ is the pair of weights
-$$
-1\begin{bmatrix}2\\-1\end{bmatrix}+2\begin{bmatrix}-1\\2\end{bmatrix}=\begin{bmatrix}0\\3\end{bmatrix},
-$$
-i.e. one copy of column 1 plus two copies of column 2 lands exactly on $\mathbf{b}=(0,3)$. The same two numbers, read per equation or per column.
+> **Reference answer**: Row picture: $(x,y)=(1,2)$ is the intersection of the two lines — substituting gives $2(1)-2=0$ and $-(1)+2(2)=3$, so the point lies on both. Column picture: $(1,2)$ is the pair of weights
+> $$
+> 1\begin{bmatrix}2\\-1\end{bmatrix}+2\begin{bmatrix}-1\\2\end{bmatrix}=\begin{bmatrix}0\\3\end{bmatrix},
+> $$
+> i.e. one copy of column 1 plus two copies of column 2 lands exactly on $\mathbf{b}=(0,3)$. The same two numbers, read per equation or per column.
 
 **2. Why does three coplanar columns imply that some right-hand sides have no solution? Answer in the language of linear combinations.**
 
-Reference answer: Every combination $x\mathbf{c}_1+y\mathbf{c}_2+z\mathbf{c}_3$ stays inside the span of the three columns. If they are coplanar, that span is a plane through the origin, not all of three-dimensional space. A $\mathbf{b}$ in the plane can be written as a combination and is solvable; a $\mathbf{b}$ off the plane cannot, for any choice of $x,y,z$. Combinations can only reach what the columns already span — if column three equals column one plus column two, it adds no new direction.
+> **Reference answer**: Every combination $x\mathbf{c}_1+y\mathbf{c}_2+z\mathbf{c}_3$ stays inside the span of the three columns. If they are coplanar, that span is a plane through the origin, not all of three-dimensional space. A $\mathbf{b}$ in the plane can be written as a combination and is solvable; a $\mathbf{b}$ off the plane cannot, for any choice of $x,y,z$. Combinations can only reach what the columns already span — if column three equals column one plus column two, it adds no new direction.
 
 **3. Compute $\begin{bmatrix}1 & 2\\ 3 & 4\end{bmatrix}\begin{bmatrix}2\\ 1\end{bmatrix}$ twice: once by rows, once by columns.**
 
-Reference answer: The result is $\begin{bmatrix}4\\10\end{bmatrix}$. By columns (a linear combination):
-$$
-2\begin{bmatrix}1\\3\end{bmatrix}+1\begin{bmatrix}2\\4\end{bmatrix}
-=\begin{bmatrix}2\\6\end{bmatrix}+\begin{bmatrix}2\\4\end{bmatrix}
-=\begin{bmatrix}4\\10\end{bmatrix}.
-$$
-By rows (dot products): $(1,2)\cdot(2,1)=2+2=4$ and $(3,4)\cdot(2,1)=6+4=10$. Both routes give the same vector — compute by rows, understand by columns.
+> **Reference answer**: The result is $\begin{bmatrix}4\\10\end{bmatrix}$. By columns (a linear combination):
+> $$
+> 2\begin{bmatrix}1\\3\end{bmatrix}+1\begin{bmatrix}2\\4\end{bmatrix}
+> =\begin{bmatrix}2\\6\end{bmatrix}+\begin{bmatrix}2\\4\end{bmatrix}
+> =\begin{bmatrix}4\\10\end{bmatrix}.
+> $$
+> By rows (dot products): $(1,2)\cdot(2,1)=2+2=4$ and $(3,4)\cdot(2,1)=6+4=10$. Both routes give the same vector — compute by rows, understand by columns.
 
 **4. Is "a random $9\times 9$ matrix is almost surely invertible" in tension with "it is singular if column nine equals column eight"?**
 
-Reference answer: No, they concern different things. "Almost surely" is probabilistic: singular matrices form a lower-dimensional set (the surface where the determinant vanishes), so a random draw hits it with probability zero. "Column nine equals column eight" is an exact special condition, and matrices satisfying it are indeed singular — but they are a measure-zero special case. Probability zero does not mean impossible, and the existence of counterexamples does not contradict a probability-zero statement. The accurate reading is that invertibility is generic and degeneracy is a coincidence.
+> **Reference answer**: No, they concern different things. "Almost surely" is probabilistic: singular matrices form a lower-dimensional set (the surface where the determinant vanishes), so a random draw hits it with probability zero. "Column nine equals column eight" is an exact special condition, and matrices satisfying it are indeed singular — but they are a measure-zero special case. Probability zero does not mean impossible, and the existence of counterexamples does not contradict a probability-zero statement. The accurate reading is that invertibility is generic and degeneracy is a coincidence.
 
 ## How it connects
 

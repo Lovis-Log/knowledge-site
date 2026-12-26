@@ -2,7 +2,7 @@
 slug: "20-reranking-and-critic-models"
 title: "Reranking and Critic Models: Trajectory-Level Test-Time Scaling"
 summary: "How agents spend extra inference-time compute at the trajectory level: parallel sampling and pass@k coverage, verifier-based selection and Minimum Bayes Risk, iterative refinement, combining breadth with depth via PDR and Recursive Tournament Voting, and optimizing the harness alongside model weights."
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "ai-agents"
@@ -101,6 +101,10 @@ High coverage does not guarantee high final accuracy. Two landmark results illus
 
 This yields a practical diagnostic workflow: **measure $\text{pass}@k$ first, measure how close your selector gets to $\text{pass}@k$, and invest in whichever side is the bottleneck**.
 
+> **Key takeaway**: Trajectory-level test-time scaling trades inference compute along two axes: **breadth** (parallel sampling + selection) and **depth** (sequential refinement from feedback).
+
+> **Key takeaway**: Always separate **coverage** ($\text{pass}@k$) from **selection accuracy**: if $\text{pass}@k$ is low, fix diversity; if $\text{pass}@k$ is high but accuracy is low, fix the critic/verifier.
+
 ## Selecting candidates: rerankers, critics, and consensus
 
 | Selection signal | How it works | Key examples | Main limitation |
@@ -146,6 +150,8 @@ Furthermore:
 
 - If the classifier carries **no signal**, selection performs no better than picking one sample at random.
 - If the classifier is **biased in the wrong direction**, selection performs *worse* than a single sample.
+
+> **Pitfall**: Even strong imperfect verifiers (e.g., $Q = 0.95, R = 0.10$) incur sharp drops from $\text{pass}@k$ as candidate pools grow, because false positives accumulate across many wrong candidates.
 
 ## Iterative trajectory refinement
 
@@ -221,6 +227,15 @@ Ablations on 100 SWE-bench tasks separate the contribution of each piece:
 | Parallel + random selection + summary conditioning | Aggregate randomly chosen candidates into next wave | Larger gain than single-track revision |
 | Parallel + RTV judge + summary conditioning | Select top summaries via recursive tournament voting, then refine | Best overall performance, but at very high inference cost |
 
+> **Architecture comparison: breadth versus depth**
+>
+> | Dimension | Breadth | Depth |
+> | --- | --- | --- |
+> | Approach | Sample many trajectories in parallel, then rerank with verifiers or critics | Refine one trajectory iteratively using feedback |
+> | Gain | Higher coverage $\text{pass}@k$ | Higher quality per trajectory |
+> | Bottleneck | False positives accumulate as the candidate pool grows | Flip errors, feedback quality and latency |
+> | Fit | Independent attempts that can run in parallel | Tasks that support self-debugging and verification |
+
 ## Harness optimization and co-optimizing with weights
 
 In the closing segment, the lecture steps up one level of abstraction from optimizing trajectories *inside* a fixed agent to optimizing the **agent harness itself** — the code that orchestrates prompts, few-shot examples, memory, and tool calls around a language model.
@@ -247,9 +262,6 @@ Across multiple datasets shown in the lecture, joint alternating optimization ou
 
 ## Takeaways
 
-- Trajectory-level test-time scaling trades inference compute along two axes: **breadth** (parallel sampling + selection) and **depth** (sequential refinement from feedback).
-- Always separate **coverage** ($\text{pass}@k$) from **selection accuracy**: if $\text{pass}@k$ is low, fix diversity; if $\text{pass}@k$ is high but accuracy is low, fix the critic/verifier.
-- Even strong imperfect verifiers (e.g., $Q = 0.95, R = 0.10$) incur sharp drops from $\text{pass}@k$ as candidate pools grow, because false positives accumulate across many wrong candidates.
 - Combining breadth and depth (PDR, structured trajectory summaries, Recursive Tournament Voting) improves performance on complex coding tasks when partial insights can be stitched together, at substantial inference and latency cost.
 - Treat test-time scaling as an engineered system: run oracle ablations on the generator, verifier, and refiner to pinpoint the true bottleneck.
 - Beyond individual trajectories, automated harness search (Meta-Harness) and alternating harness-plus-weight co-optimization turn harness design itself into an iterative optimization loop.
@@ -258,27 +270,27 @@ Across multiple datasets shown in the lecture, joint alternating optimization ou
 
 **1. Why is $\text{pass}@k$ still valuable as a metric even though it assumes an unrealistic oracle selector?**
 
-Reference answer: The lecture gives three reasons. First, in domains with exact verifiers — such as formal theorem proving in Lean (once the theorem is properly formalized) or coding tasks with complete reference test suites (like AlphaCode) — you genuinely can pick any passing candidate, so $\text{pass}@k$ equals actual performance. Second, in domains without exact verifiers, $\text{pass}@k$ serves as an upper bound for any reranker, diagnosing whether your bottleneck is candidate diversity (low $\text{pass}@k$) or candidate selection (high $\text{pass}@k$, low Best-of-$N$). Third, in RL training, $\text{pass}@k$ measures whether the current policy produces enough successful trajectories to provide learning signal.
+> **Reference answer**: The lecture gives three reasons. First, in domains with exact verifiers — such as formal theorem proving in Lean (once the theorem is properly formalized) or coding tasks with complete reference test suites (like AlphaCode) — you genuinely can pick any passing candidate, so $\text{pass}@k$ equals actual performance. Second, in domains without exact verifiers, $\text{pass}@k$ serves as an upper bound for any reranker, diagnosing whether your bottleneck is candidate diversity (low $\text{pass}@k$) or candidate selection (high $\text{pass}@k$, low Best-of-$N$). Third, in RL training, $\text{pass}@k$ measures whether the current policy produces enough successful trajectories to provide learning signal.
 
 **2. Suppose a model solves a problem with probability $p = 0.25$ on one try, and you sample $k$ independent attempts. How do you compute $\text{pass}@k$, and why might an imperfect judge with $Q = 0.95$ and $R = 0.10$ still drop Best-of-$N$ to around $75\%$?**
 
-Reference answer: Because attempts are independent, all $k$ fail with probability $(1 - p)^k$, so $\text{pass}@k = 1 - (1 - p)^k$ (at $p = 0.25$ and $k = 100$, this is $1 - 0.75^{100} \approx 100\%$). An imperfect verifier accepts a correct answer with probability $Q = 0.95$ and mistakenly accepts a wrong answer with probability $R = 0.10$. In a large candidate pool, wrong answers are numerous; a $10\%$ false-positive rate lets wrong candidates receive high scores and outrank or displace correct ones, pulling realized Best-of-$N$ accuracy far below the $\text{pass}@k$ ceiling (around $75\%$ in the lecture's illustration).
+> **Reference answer**: Because attempts are independent, all $k$ fail with probability $(1 - p)^k$, so $\text{pass}@k = 1 - (1 - p)^k$ (at $p = 0.25$ and $k = 100$, this is $1 - 0.75^{100} \approx 100\%$). An imperfect verifier accepts a correct answer with probability $Q = 0.95$ and mistakenly accepts a wrong answer with probability $R = 0.10$. In a large candidate pool, wrong answers are numerous; a $10\%$ false-positive rate lets wrong candidates receive high scores and outrank or displace correct ones, pulling realized Best-of-$N$ accuracy far below the $\text{pass}@k$ ceiling (around $75\%$ in the lecture's illustration).
 
 **3. How does Minimum Bayes Risk (MBR) explain both reasoning self-consistency and execution-based selection in coding agents?**
 
-Reference answer: MBR chooses the output that maximizes marginal probability after marginalizing over the different paths that produce it. For reasoning tasks, we sample multiple reasoning traces, group them by final answer, and choose the largest cluster (majority voting). For coding agents, different programs can implement the same behavior (such as summing even numbers up to $n = 12$); executing each sampled program, grouping candidates by execution output, and choosing from the largest output cluster (as in AlphaCode and MBR-Exec) applies the exact same marginalization principle to executable programs — and generalizes via pairwise similarity clustering when exact output matching is not possible.
+> **Reference answer**: MBR chooses the output that maximizes marginal probability after marginalizing over the different paths that produce it. For reasoning tasks, we sample multiple reasoning traces, group them by final answer, and choose the largest cluster (majority voting). For coding agents, different programs can implement the same behavior (such as summing even numbers up to $n = 12$); executing each sampled program, grouping candidates by execution output, and choosing from the largest output cluster (as in AlphaCode and MBR-Exec) applies the exact same marginalization principle to executable programs — and generalizes via pairwise similarity clustering when exact output matching is not possible.
 
 **4. Why can iterative refinement (like Reflexion) sometimes fail to help, and how do you diagnose where the failure lies?**
 
-Reference answer: Refinement introduces two failure points: the evaluator/reflector can give wrong judgments or misleading feedback, and the generator can fail to condition properly on feedback. As a result, correct answers flipping to incorrect can outweigh incorrect answers flipping to correct. To diagnose the bottleneck, run oracle ablations on each component: give the selector a pool guaranteed to contain a correct solution to measure selection quality, and give the refiner an incorrect solution paired with known-good feedback to test whether the model can actually use feedback to improve.
+> **Reference answer**: Refinement introduces two failure points: the evaluator/reflector can give wrong judgments or misleading feedback, and the generator can fail to condition properly on feedback. As a result, correct answers flipping to incorrect can outweigh incorrect answers flipping to correct. To diagnose the bottleneck, run oracle ablations on each component: give the selector a pool guaranteed to contain a correct solution to measure selection quality, and give the refiner an incorrect solution paired with known-good feedback to test whether the model can actually use feedback to improve.
 
 **5. Why did the Meta SWE-bench system combine structured trajectory summaries, Recursive Tournament Voting, and judge self-consistency instead of putting all 16 trajectories directly into one judge prompt?**
 
-Reference answer: Raw coding-agent trajectories contain long tool-call histories that cannot fit simultaneously inside a single judge's context window. Structured summaries compress each trajectory into key codebase discoveries (e.g., how zero-matrix addition behaves) and the solution strategy. Recursive Tournament Voting compares candidates in small brackets (such as pairs) across rounds to narrow 16 trajectories down to 4 (for cross-candidate distillation) or 1 final answer. Sampling multiple independent CoT judgments per match (e.g., 8 votes) and taking the majority suppresses randomness in the LLM judge.
+> **Reference answer**: Raw coding-agent trajectories contain long tool-call histories that cannot fit simultaneously inside a single judge's context window. Structured summaries compress each trajectory into key codebase discoveries (e.g., how zero-matrix addition behaves) and the solution strategy. Recursive Tournament Voting compares candidates in small brackets (such as pairs) across rounds to narrow 16 trajectories down to 4 (for cross-candidate distillation) or 1 final answer. Sampling multiple independent CoT judgments per match (e.g., 8 votes) and taking the majority suppresses randomness in the LLM judge.
 
 **6. What is the motivation for alternating between weight updates and harness optimization rather than optimizing only one of them?**
 
-Reference answer: Harnesses are designed around the strengths and quirks of a particular model, while fine-tuning updates a model inside a particular harness. Optimizing only the harness (Meta-Harness) leaves the model weights fixed; optimizing only the weights (rejection SFT) keeps a potentially suboptimal harness fixed. Alternating between rejection SFT (holding the harness fixed) and Meta-Harness (holding the updated weights fixed) adapts both parts to each other, outperforming either direction alone across the lecture's benchmarks.
+> **Reference answer**: Harnesses are designed around the strengths and quirks of a particular model, while fine-tuning updates a model inside a particular harness. Optimizing only the harness (Meta-Harness) leaves the model weights fixed; optimizing only the weights (rejection SFT) keeps a potentially suboptimal harness fixed. Alternating between rejection SFT (holding the harness fixed) and Meta-Harness (holding the updated weights fixed) adapts both parts to each other, outperforming either direction alone across the lecture's benchmarks.
 
 ## Connections
 

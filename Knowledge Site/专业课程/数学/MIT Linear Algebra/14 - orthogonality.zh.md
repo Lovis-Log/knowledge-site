@@ -2,7 +2,7 @@
 slug: "14-orthogonality"
 title: "正交向量与正交子空间"
 summary: "点积为零是正交的判据；行空间与零空间、列空间与左零空间分别互相垂直，并互为正交补；这直接引出最小二乘方程 AᵀA x̂ = Aᵀb。"
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -27,35 +27,36 @@ $$
 
 这是整章唯一需要记的判据。零向量与任何向量都正交，因为点积恒为 0。
 
-### 为什么点积为零等价于垂直
+> **推导**：为什么点积为零等价于垂直
+>
+> 设直角三角形两条直角边为 $\mathbf{x}$ 与 $\mathbf{y}$，斜边为 $\mathbf{x}+\mathbf{y}$。勾股定理说
+>
+> $$
+> \|\mathbf{x}\|^2+\|\mathbf{y}\|^2=\|\mathbf{x}+\mathbf{y}\|^2.
+> $$
+>
+> 把右边展开：
+>
+> $$
+> \|\mathbf{x}+\mathbf{y}\|^2
+> =(\mathbf{x}+\mathbf{y})^\top(\mathbf{x}+\mathbf{y})
+> =\mathbf{x}^\top\mathbf{x}+\mathbf{x}^\top\mathbf{y}+\mathbf{y}^\top\mathbf{x}+\mathbf{y}^\top\mathbf{y}.
+> $$
+>
+> 对实向量，$\mathbf{x}^\top\mathbf{y}=\mathbf{y}^\top\mathbf{x}$，所以
+>
+> $$
+> \|\mathbf{x}+\mathbf{y}\|^2=\|\mathbf{x}\|^2+2\mathbf{x}^\top\mathbf{y}+\|\mathbf{y}\|^2.
+> $$
+>
+> 勾股等式成立，当且仅当
+>
+> $$
+> 2\mathbf{x}^\top\mathbf{y}=0.
+> $$
+>
+> **勾股定理与点积判据是同一件事的两种写法。**
 
-设直角三角形两条直角边为 $\mathbf{x}$ 与 $\mathbf{y}$，斜边为 $\mathbf{x}+\mathbf{y}$。勾股定理说
-
-$$
-\|\mathbf{x}\|^2+\|\mathbf{y}\|^2=\|\mathbf{x}+\mathbf{y}\|^2.
-$$
-
-把右边展开：
-
-$$
-\|\mathbf{x}+\mathbf{y}\|^2
-=(\mathbf{x}+\mathbf{y})^\top(\mathbf{x}+\mathbf{y})
-=\mathbf{x}^\top\mathbf{x}+\mathbf{x}^\top\mathbf{y}+\mathbf{y}^\top\mathbf{x}+\mathbf{y}^\top\mathbf{y}.
-$$
-
-对实向量，$\mathbf{x}^\top\mathbf{y}=\mathbf{y}^\top\mathbf{x}$，所以
-
-$$
-\|\mathbf{x}+\mathbf{y}\|^2=\|\mathbf{x}\|^2+2\mathbf{x}^\top\mathbf{y}+\|\mathbf{y}\|^2.
-$$
-
-勾股等式成立，当且仅当
-
-$$
-2\mathbf{x}^\top\mathbf{y}=0.
-$$
-
-**勾股定理与点积判据是同一件事的两种写法。**
 
 ### 一个数值例子
 
@@ -84,19 +85,13 @@ $$
 | 时间 | 内容 |
 | --- | --- |
 | 0:11 | 向量正交与点积 |
-| 3:42 | 直角与内积为零 |
 | 5:33 | 勾股定理 |
-| 7:19 | 长度的平方等于 $\mathbf{x}^{T}\mathbf{x}$ |
 | 10:55 | 零向量与一切向量正交 |
 | 16:30 | 子空间正交的定义：每个向量两两正交 |
-| 23:31 | 正交补 |
 | 25:34 | 行空间与零空间互为正交补 |
-| 27:15 | 两者维数相加等于 $n$ |
 | 30:46 | 法向量与平面 |
-| 34:16 | 最小二乘：本章的主问题 |
 | 36:00 | 卫星定位的例子 |
 | 44:26 | 方程组何时可解 |
-| 46:09 | $A^{T}A$ 是否总是可逆 |
 | 48:01 | 列无关时 $A^{T}A$ 可逆 |
 
 ## 子空间正交
@@ -265,76 +260,82 @@ $$
 
 ## 本讲结论
 
+> **关键结论**：行空间与零空间互为正交补，列空间与左零空间互为正交补；无解时就解 $A^{\top}A\hat{\mathbf{x}}=A^{\top}\mathbf{b}$。
+
+> **定理**：正交补定理：$N(A)=C(A^{\top})^{\perp}$，$N(A^{\top})=C(A)^{\perp}$，互补子空间的维数之和分别为 $n$ 与 $m$。
+
 - 向量正交 $\iff$ 点积为零；勾股定理与点积判据等价。
 - 子空间正交要求「每一对向量」都正交，比交集为零更强。
 - 行空间 $\perp$ 零空间，列空间 $\perp$ 左零空间，且分别互为正交补。
 - 无解时求解 $A^\top A\hat{\mathbf{x}}=A^\top\mathbf{b}$。
 - $A^\top A$ 对称，零空间与秩都与 $A$ 相同，列无关时可逆。
 
+> **易错点**：把「子空间交集为零」当成正交：正交要求每一对向量点积为零，比只交于原点强得多。
+
 ## 理解检验
 
 **1. 为什么零向量与所有向量都正交？这与「子空间必须含零」有什么关系？**
 
-参考答案：对任意 $\mathbf{y}$，$\mathbf{0}^\top\mathbf{y}=0$，点积恒为零，所以零向量与一切向量正交。
-
-每个子空间都含零向量，因此零向量与所有子空间的所有向量都正交。但这**不**意味着任何两个子空间都正交：子空间正交要求「$S$ 中每个向量与 $T$ 中每个向量正交」，而只要 $S\cap T$ 里有非零向量 $\mathbf{v}$，就有 $\mathbf{v}^\top\mathbf{v}=\|\mathbf{v}\|^2>0$，正交性立刻失败。所以「交集只有零」是子空间正交的必要条件，这一点正是零向量与一切正交的直接后果；但它不是充分条件——三维中两块过原点的平面交集是一条直线，虽然交集不含别的，却也不正交。
+> **参考答案**：对任意 $\mathbf{y}$，$\mathbf{0}^\top\mathbf{y}=0$，点积恒为零，所以零向量与一切向量正交。
+>
+> 每个子空间都含零向量，因此零向量与所有子空间的所有向量都正交。但这**不**意味着任何两个子空间都正交：子空间正交要求「$S$ 中每个向量与 $T$ 中每个向量正交」，而只要 $S\cap T$ 里有非零向量 $\mathbf{v}$，就有 $\mathbf{v}^\top\mathbf{v}=\|\mathbf{v}\|^2>0$，正交性立刻失败。所以「交集只有零」是子空间正交的必要条件，这一点正是零向量与一切正交的直接后果；但它不是充分条件——三维中两块过原点的平面交集是一条直线，虽然交集不含别的，却也不正交。
 
 **2. 两块过原点的平面如果有非零交线，为什么一定不正交？**
 
-参考答案：设交线方向为 $\mathbf{v}\ne\mathbf{0}$。$\mathbf{v}$ 同时属于两个平面，于是取 $S$ 中的 $\mathbf{v}$ 与 $T$ 中的 $\mathbf{v}$（同一个向量），它们的点积
-$$
-\mathbf{v}^\top\mathbf{v}=\|\mathbf{v}\|^2>0
-$$
-不为零。子空间正交要求 $S$ 中**每一个**向量与 $T$ 中**每一个**向量正交，这里已经找到一对不正交的向量，所以两个平面不正交。换句话说，非零向量不可能与自身正交。
+> **参考答案**：设交线方向为 $\mathbf{v}\ne\mathbf{0}$。$\mathbf{v}$ 同时属于两个平面，于是取 $S$ 中的 $\mathbf{v}$ 与 $T$ 中的 $\mathbf{v}$（同一个向量），它们的点积
+> $$
+> \mathbf{v}^\top\mathbf{v}=\|\mathbf{v}\|^2>0
+> $$
+> 不为零。子空间正交要求 $S$ 中**每一个**向量与 $T$ 中**每一个**向量正交，这里已经找到一对不正交的向量，所以两个平面不正交。换句话说，非零向量不可能与自身正交。
 
 **3. 用 $A\mathbf{x}=\mathbf{0}$ 证明零空间与行空间正交，并说明为什么「行的组合」也正交。**
 
-参考答案：设 $\mathbf{x}\in N(A)$，即 $A\mathbf{x}=\mathbf{0}$。把 $A$ 按行写出，乘积的每个分量就是一行与 $\mathbf{x}$ 的点积：
-$$
-A\mathbf{x}=
-\begin{bmatrix}
-\text{row}_1\cdot\mathbf{x}\\
-\vdots\\
-\text{row}_m\cdot\mathbf{x}
-\end{bmatrix}
-=\mathbf{0},
-$$
-所以每一行都与 $\mathbf{x}$ 正交。
-
-行空间中的任意向量是 $\sum_i c_i\,\text{row}_i$，由点积的双线性，
-$$
-\left(\sum_i c_i\,\text{row}_i\right)\cdot\mathbf{x}
-=\sum_i c_i(\text{row}_i\cdot\mathbf{x})=\sum_i c_i\cdot 0=0 .
-$$
-因此行空间的每个向量都与 $\mathbf{x}$ 正交；$\mathbf{x}$ 又是 $N(A)$ 中任取的，故 $C(A^\top)\perp N(A)$。
+> **参考答案**：设 $\mathbf{x}\in N(A)$，即 $A\mathbf{x}=\mathbf{0}$。把 $A$ 按行写出，乘积的每个分量就是一行与 $\mathbf{x}$ 的点积：
+> $$
+> A\mathbf{x}=
+> \begin{bmatrix}
+> \text{row}_1\cdot\mathbf{x}\\
+> \vdots\\
+> \text{row}_m\cdot\mathbf{x}
+> \end{bmatrix}
+> =\mathbf{0},
+> $$
+> 所以每一行都与 $\mathbf{x}$ 正交。
+>
+> 行空间中的任意向量是 $\sum_i c_i\,\text{row}_i$，由点积的双线性，
+> $$
+> \left(\sum_i c_i\,\text{row}_i\right)\cdot\mathbf{x}
+> =\sum_i c_i(\text{row}_i\cdot\mathbf{x})=\sum_i c_i\cdot 0=0 .
+> $$
+> 因此行空间的每个向量都与 $\mathbf{x}$ 正交；$\mathbf{x}$ 又是 $N(A)$ 中任取的，故 $C(A^\top)\perp N(A)$。
 
 **4. $A^\top A$ 与 $A$ 的零空间为什么相同？写出关键的那一步。**
 
-参考答案：两个方向。
-
-若 $A\mathbf{x}=\mathbf{0}$，则 $A^\top A\mathbf{x}=A^\top\mathbf{0}=\mathbf{0}$，所以 $N(A)\subseteq N(A^\top A)$。
-
-反过来，若 $A^\top A\mathbf{x}=\mathbf{0}$，左乘 $\mathbf{x}^\top$：
-$$
-0=\mathbf{x}^\top A^\top A\mathbf{x}=(A\mathbf{x})^\top(A\mathbf{x})=\|A\mathbf{x}\|^2 .
-$$
-关键的一步是：**范数的平方为零，当且仅当向量本身为零**，于是 $A\mathbf{x}=\mathbf{0}$，即 $N(A^\top A)\subseteq N(A)$。
-
-两边合起来 $N(A^\top A)=N(A)$，维数相同，秩也相同。因此 $A^\top A$ 可逆当且仅当 $N(A)=\{\mathbf{0}\}$，也就是 $A$ 的列线性无关。
+> **参考答案**：两个方向。
+>
+> 若 $A\mathbf{x}=\mathbf{0}$，则 $A^\top A\mathbf{x}=A^\top\mathbf{0}=\mathbf{0}$，所以 $N(A)\subseteq N(A^\top A)$。
+>
+> 反过来，若 $A^\top A\mathbf{x}=\mathbf{0}$，左乘 $\mathbf{x}^\top$：
+> $$
+> 0=\mathbf{x}^\top A^\top A\mathbf{x}=(A\mathbf{x})^\top(A\mathbf{x})=\|A\mathbf{x}\|^2 .
+> $$
+> 关键的一步是：**范数的平方为零，当且仅当向量本身为零**，于是 $A\mathbf{x}=\mathbf{0}$，即 $N(A^\top A)\subseteq N(A)$。
+>
+> 两边合起来 $N(A^\top A)=N(A)$，维数相同，秩也相同。因此 $A^\top A$ 可逆当且仅当 $N(A)=\{\mathbf{0}\}$，也就是 $A$ 的列线性无关。
 
 **5. 一个 $5\times2$ 矩阵的列相关，$A^\top A$ 的秩是多少？正规方程有多少解？**
 
-参考答案：$A$ 是 $5\times2$，两列相关，所以 $\operatorname{rank}(A)\le 1$。若 $A$ 非零，则 $\operatorname{rank}(A)=1$；由 $\operatorname{rank}(A^\top A)=\operatorname{rank}(A)$，
-$$
-\operatorname{rank}(A^\top A)=1 .
-$$
-$A^\top A$ 是 $2\times2$ 但秩为 1，因此奇异不可逆，$N(A^\top A)=N(A)$ 的维数为 $2-1=1$。
-
-正规方程 $A^\top A\hat{\mathbf{x}}=A^\top\mathbf{b}$ **总是有解**（$A^\top\mathbf{b}$ 落在 $A^\top A$ 的列空间里），此时解不唯一，形如
-$$
-\hat{\mathbf{x}}=\hat{\mathbf{x}}_p+c\,\mathbf{v},
-$$
-其中 $\mathbf{v}$ 张成 $N(A)$，$c$ 任意——即有无穷多个最小二乘解。（若 $A=0$，则秩为 0，任意 $\hat{\mathbf{x}}$ 都是解。）
+> **参考答案**：$A$ 是 $5\times2$，两列相关，所以 $\operatorname{rank}(A)\le 1$。若 $A$ 非零，则 $\operatorname{rank}(A)=1$；由 $\operatorname{rank}(A^\top A)=\operatorname{rank}(A)$，
+> $$
+> \operatorname{rank}(A^\top A)=1 .
+> $$
+> $A^\top A$ 是 $2\times2$ 但秩为 1，因此奇异不可逆，$N(A^\top A)=N(A)$ 的维数为 $2-1=1$。
+>
+> 正规方程 $A^\top A\hat{\mathbf{x}}=A^\top\mathbf{b}$ **总是有解**（$A^\top\mathbf{b}$ 落在 $A^\top A$ 的列空间里），此时解不唯一，形如
+> $$
+> \hat{\mathbf{x}}=\hat{\mathbf{x}}_p+c\,\mathbf{v},
+> $$
+> 其中 $\mathbf{v}$ 张成 $N(A)$，$c$ 任意——即有无穷多个最小二乘解。（若 $A=0$，则秩为 0，任意 $\hat{\mathbf{x}}$ 都是解。）
 
 ## 与前后课程的关系
 

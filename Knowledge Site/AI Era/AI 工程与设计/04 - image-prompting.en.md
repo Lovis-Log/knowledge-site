@@ -2,7 +2,7 @@
 slug: 01-image-prompting
 title: "Image Prompting and Editing: Turning a Brief into a Verifiable Spec"
 summary: "Start with model and parameter choices, break the image into subject, composition, style, and constraints, then edit with a strict 'change only X, preserve Y' pattern. Includes templates for generation and editing, a six-step migration workflow, and an acceptance checklist."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: reference
 categories: [ai-era]
 tags: [image-generation, prompting, image-editing, evaluation]
@@ -22,10 +22,12 @@ The core instruction is one sentence: **start with the image you need, then desc
 
 There are two choices in the family:
 
-| Model | Positioning | When to start here |
-| --- | --- | --- |
-| `gpt-image-2.5-flare` | Small model, optimized for speed, quality comparable to the previous generation | An existing workflow already meets quality and you want lower latency |
-| `gpt-image-2.5-sunburst` | Base model, optimized for quality, higher quality than the previous generation | Complex use cases the previous generation cannot satisfy |
+> **Architecture comparison: Choosing between the two image models**
+>
+> | Model | Positioning | When to start here |
+> | --- | --- | --- |
+> | `gpt-image-2.5-flare` | Small model, optimized for speed, quality comparable to the previous generation | An existing workflow already meets quality and you want lower latency |
+> | `gpt-image-2.5-sunburst` | Base model, optimized for quality, higher quality than the previous generation | Complex use cases the previous generation cannot satisfy |
 
 Both support generation, editing, and transparent backgrounds. The order is **establish quality first, then optimize latency**: if Sunburst meets requirements, test Flare with the same prompts, references, and dimensions; switch only if quality remains acceptable and latency improves.
 
@@ -38,26 +40,30 @@ Migration guidance:
 
 One subtlety: **the same quality label does not imply the same image quality or latency across models.** Speed gains must be measured on your own workload; they cannot be extrapolated from someone else's results.
 
+> **Key trade-off**: Quality outranks latency. Confirm Sunburst meets the requirements first, then test Flare with the same prompts, references, and dimensions; switch only if quality stays acceptable and latency drops. If Flare fails at every acceptable quality level, keep Sunburst. A higher `quality` setting does not guarantee a better result for every prompt either — use `xhigh` or `max` only when they fix an unmet requirement within your latency budget.
+
 ## Keep parameters out of the prompt
 
-API parameters are set separately from the prompt text:
+API parameters are set separately from the prompt text.
 
-| Parameter | Values |
-| --- | --- |
-| `model` | `gpt-image-2.5-flare` or `gpt-image-2.5-sunburst` |
-| `quality` | `auto` (default), `low`, `medium`, `high`, `xhigh`, `max` |
-| `size` | `auto` or a custom resolution |
-| `background` | `auto`, `opaque`, `transparent` |
-
-Common sizes: `1024x1024` (square), `1536x1024` (landscape), `1024x1536` (portrait), `2048x2048` (2K square), `2048x1152` (2K landscape), `3840x2160` (4K landscape), `2160x3840` (4K portrait).
-
-Custom resolutions use `WIDTHxHEIGHT` and must satisfy:
-
-- Each edge no more than 3,840 pixels.
-- Both edges multiples of 16.
-- Long edge to short edge no more than 3:1.
-- Total pixels between 655,360 and 8,294,400.
-- More than 3,686,400 pixels (`2560x1440`) is experimental.
+> **Appendix: Image API parameters and custom-resolution constraints**
+>
+> | Parameter | Values |
+> | --- | --- |
+> | `model` | `gpt-image-2.5-flare` or `gpt-image-2.5-sunburst` |
+> | `quality` | `auto` (default), `low`, `medium`, `high`, `xhigh`, `max` |
+> | `size` | `auto` or a custom resolution |
+> | `background` | `auto`, `opaque`, `transparent` |
+>
+> Common sizes: `1024x1024` (square), `1536x1024` (landscape), `1024x1536` (portrait), `2048x2048` (2K square), `2048x1152` (2K landscape), `3840x2160` (4K landscape), `2160x3840` (4K portrait).
+>
+> Custom resolutions use `WIDTHxHEIGHT` and must satisfy:
+>
+> - Each edge no more than 3,840 pixels.
+> - Both edges multiples of 16.
+> - Long edge to short edge no more than 3:1.
+> - Total pixels between 655,360 and 8,294,400.
+> - More than 3,686,400 pixels (`2560x1440`) is experimental.
 
 How to tune quality: pick the model for the job first, then adjust `quality`. For the first comparison, hold quality, prompt, references, and dimensions fixed and change only the model. If output falls short, raise the setting; once it passes, test lower settings to reduce latency. Use `xhigh` or `max` only when they fix an unmet requirement within your latency budget — a higher setting does not guarantee a better result for every prompt.
 
@@ -76,13 +82,15 @@ One reality to accept: **repeated edits can still change details you meant to pr
 
 ## Seven prompting principles
 
-1. **Define the result.** Name the subject and intended use (product photo, ad, diagram), and specify composition, aspect ratio, and placement constraints. For complex requests, organize the prompt as scene, subject, details, and constraints.
-2. **Choose a maintainable format.** Short prompts, paragraphs, JSON-like structures, instructions, and tags can all express the same intent. Pick the one that is easiest to read and update; do not rely on special syntax.
-3. **Describe visible details.** Name materials, lighting, colors, and medium. Ask for "photorealistic" or "real photograph" explicitly when that is the goal, and describe framing and texture. Camera specs are cues for appearance, not physical simulation. For wide, cinematic, low-light, rainy, or neon scenes, specify scale, atmosphere, and color instead of piling up mood words.
-4. **Specify people and actions.** Describe framing, relative scale, gaze, and interaction with objects. Lines such as "full body visible, feet included", "looking down at the open book", or "hands naturally gripping the handlebars" remove ambiguity.
-5. **Quote exact text.** Put required copy in quotes and describe position and typography. Spell unusual words or brand names letter by letter when needed. Ask for no extra text, and check spelling and legibility afterwards. Compare medium and high quality for small text, dense information, or multiple fonts.
-6. **Separate changes from constraints.** For edits, say "change only X", then list what must be preserved: identity, geometry, layout, lighting, labels. State exclusions (unwanted text, logos, watermarks). For precise local edits, also freeze saturation, contrast, arrows, camera angle, and surrounding objects.
-7. **Assign roles to references.** Identify each input by number and purpose: subject, style, clothing, background. Explain how they combine and which element moves where.
+> **Design principle: Seven prompting principles**
+>
+> 1. **Define the result.** Name the subject and intended use (product photo, ad, diagram), and specify composition, aspect ratio, and placement constraints. For complex requests, organize the prompt as scene, subject, details, and constraints.
+> 2. **Choose a maintainable format.** Short prompts, paragraphs, JSON-like structures, instructions, and tags can all express the same intent. Pick the one that is easiest to read and update; do not rely on special syntax.
+> 3. **Describe visible details.** Name materials, lighting, colors, and medium. Ask for "photorealistic" or "real photograph" explicitly when that is the goal, and describe framing and texture. Camera specs are cues for appearance, not physical simulation. For wide, cinematic, low-light, rainy, or neon scenes, specify scale, atmosphere, and color instead of piling up mood words.
+> 4. **Specify people and actions.** Describe framing, relative scale, gaze, and interaction with objects. Lines such as "full body visible, feet included", "looking down at the open book", or "hands naturally gripping the handlebars" remove ambiguity.
+> 5. **Quote exact text.** Put required copy in quotes and describe position and typography. Spell unusual words or brand names letter by letter when needed. Ask for no extra text, and check spelling and legibility afterwards. Compare medium and high quality for small text, dense information, or multiple fonts.
+> 6. **Separate changes from constraints.** For edits, say "change only X", then list what must be preserved: identity, geometry, layout, lighting, labels. State exclusions (unwanted text, logos, watermarks). For precise local edits, also freeze saturation, contrast, arrows, camera angle, and surrounding objects.
+> 7. **Assign roles to references.** Identify each input by number and purpose: subject, style, clothing, background. Explain how they combine and which element moves where.
 
 For iteration: feed the previous output in as the next input, request one change, and repeat the details to preserve. References like "same style as before" carry context, but if the result drifts, restate the critical constraints in full.
 
@@ -219,6 +227,8 @@ Start from one output, inspect it, then pass it in as the next input. Keep each 
 
 A typical chain: produce a billboard mockup (quote the copy verbatim and require it to appear once), change only the weather ("make it a snowy winter evening"), then keep a character consistent by writing the appearance, proportions, outfit, and personality as reusable constraints and repeating them in each new scene with "do not redesign the character".
 
+> **Pitfall**: Repeated edits can still change details you meant to preserve — restate the constraints and inspect every result. A drawn checkerboard is not transparency, and later edits must repeat the requirement to keep the background transparent. References like "same style as before" carry context, but once the result drifts, restate the critical constraints in full. If a region must remain pixel-identical, composite the approved edit into the original instead of relying on prompting.
+
 ## Acceptance checklist
 
 Check each output before using it:
@@ -233,24 +243,24 @@ Check each output before using it:
 
 **1. Why hold quality, prompt, references, and dimensions fixed during the first model comparison?**
 
-Reference answer: All of them affect image quality and latency. Changing only the model lets you attribute differences to the model itself. If quality changes at the same time, you cannot tell whether the result came from the model or the setting; and because the same quality label is not equivalent across models, mixing them makes the comparison meaningless.
+> **Reference answer**: All of them affect image quality and latency. Changing only the model lets you attribute differences to the model itself. If quality changes at the same time, you cannot tell whether the result came from the model or the setting; and because the same quality label is not equivalent across models, mixing them makes the comparison meaningless.
 
 **2. What are the hard constraints on a custom resolution? Give an invalid example and explain why.**
 
-Reference answer: Each edge at most 3,840 pixels; both edges multiples of 16; long-to-short edge ratio at most 3:1; total pixels between 655,360 and 8,294,400. `1000x1000` is invalid because 1000 is not a multiple of 16; `4000x1000` violates the edge limit and its 4:1 ratio exceeds the 3:1 limit, but its 4,000,000 pixels remain within the budget.
+> **Reference answer**: Each edge at most 3,840 pixels; both edges multiples of 16; long-to-short edge ratio at most 3:1; total pixels between 655,360 and 8,294,400. `1000x1000` is invalid because 1000 is not a multiple of 16; `4000x1000` violates the edge limit and its 4:1 ratio exceeds the 3:1 limit, but its 4,000,000 pixels remain within the budget.
 
 **3. Why is a drawn checkerboard not transparency? What must be done at the API level?**
 
-Reference answer: A checkerboard is just pixels painted to look transparent; the file itself is an opaque RGB image and will show a white box on another background. Real transparency requires an alpha channel: set `background="transparent"`, output PNG or WebP, and do not apply `output_compression` to PNG.
+> **Reference answer**: A checkerboard is just pixels painted to look transparent; the file itself is an opaque RGB image and will show a white box on another background. Real transparency requires an alpha channel: set `background="transparent"`, output PNG or WebP, and do not apply `output_compression` to PNG.
 
 **4. Why is "change only X" insufficient without a list of things to preserve?**
 
-Reference answer: Because "don't change" is vague to the model. Explicitly listing identity, geometry, layout, lighting, and labels gives checkable constraints; otherwise the model may adjust adjacent regions while completing X. This matters even more across multiple edits, where drift accumulates, so constraints must be restated and results inspected every round.
+> **Reference answer**: Because "don't change" is vague to the model. Explicitly listing identity, geometry, layout, lighting, and labels gives checkable constraints; otherwise the model may adjust adjacent regions while completing X. This matters even more across multiple edits, where drift accumulates, so constraints must be restated and results inspected every round.
 
 **5. Why request only one change per refinement round?**
 
-Reference answer: To establish causality. With a single change, an improvement or regression can be attributed to it; with several at once, a failure gives no way to tell which change caused it or which direction to keep. Feeding the previous output in and repeating the preservation constraints moves the result toward the target step by step.
+> **Reference answer**: To establish causality. With a single change, an improvement or regression can be attributed to it; with several at once, a failure gives no way to tell which change caused it or which direction to keep. Feeding the previous output in and repeating the preservation constraints moves the result toward the target step by step.
 
 **6. When migrating, when should you stay on Sunburst instead of switching to Flare?**
 
-Reference answer: When Flare cannot meet the requirements at an acceptable quality. The procedure is to confirm Sunburst meets quality, then test Flare with the same prompts, references, and dimensions; switch only if Flare's quality stays acceptable and latency actually drops. If Flare fails at every acceptable quality level, keep Sunburst — quality outranks latency.
+> **Reference answer**: When Flare cannot meet the requirements at an acceptable quality. The procedure is to confirm Sunburst meets quality, then test Flare with the same prompts, references, and dimensions; switch only if Flare's quality stays acceptable and latency actually drops. If Flare fails at every acceptable quality level, keep Sunburst — quality outranks latency.

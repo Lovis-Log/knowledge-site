@@ -2,7 +2,7 @@
 slug: 05-packages-apis-data
 title: "Third-Party Packages, APIs and Data"
 summary: "Chapter 5 of the long-form course: install and pin dependencies with pip, reproduce environments from requirements.txt, call a weather API with requests, parse nested JSON, and load a week of data into a pandas DataFrame."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [computer-science]
 tags: [python, pip, requests, api, pandas]
@@ -26,17 +26,12 @@ The instructor calls this the point where the code starts to feel like programmi
 | --- | --- |
 | 2:49:11 | `pip install pandas`, importing with the `pd` alias |
 | 2:50:04 | The two usual causes of `ModuleNotFoundError` |
-| 2:50:58 | Installing a specific version (`==`) and downgrading |
-| 2:52:11 | Installing several packages at once |
 | 2:52:42 | `requirements.txt`: `pip install -r` and `pip freeze` |
-| 2:54:59 | Installing dependencies when you receive someone's project |
 | 2:56:07 | Finding packages; the naming-conflict trap |
 | 2:56:53 | What an API is: how systems talk to each other |
 | 2:58:14 | Calling a weather API with `requests.get` |
-| 2:59:34 | Status 200; `response.json()` |
 | 3:01:30 | Walking nested dictionaries |
 | 3:03:42 | Wrapping it in `get_weather(lat, lon)` |
-| 3:06:29 | Seven days of data: `datetime` and `timedelta` |
 | 3:11:22 | Turning the result into a pandas DataFrame |
 | 3:14:16 | Converting date strings into real dates |
 
@@ -127,6 +122,12 @@ datetime.now()            # AttributeError
 ```
 
 `import` binds a name, and reassigning it overwrites that binding. Avoid variable names that collide with imported modules (`datetime`, `random`, `json`, ...).
+
+> **Key takeaway**: `pip install` adds packages; `import ... as ...` binds them (pandas conventionally as `pd`).
+
+> **Pitfall**: `ModuleNotFoundError` means Python could not find a module it tried to import. Check the interpreter, whether the package is installed in its environment, and which import name it provides.
+
+> **Key takeaway**: Pin versions with `==`; `requirements.txt` makes an environment reproducible, and `pip freeze` exports the current one.
 
 ## Calling an API
 
@@ -283,9 +284,6 @@ At this point the data is ready to plot (the next chapter continues).
 
 ## Takeaways
 
-- `pip install` adds packages; `import ... as ...` binds them (pandas conventionally as `pd`).
-- `ModuleNotFoundError` means Python could not find a module it tried to import. Check the interpreter, whether the package is installed in its environment, and which import name it provides.
-- Pin versions with `==`; `requirements.txt` makes an environment reproducible, and `pip freeze` exports the current one.
 - An API call is five fixed steps: build the URL, send, check status, parse JSON, extract fields.
 - `response.json()` yields a dictionary; index it level by level.
 - Wrap API logic in a function so callers only pass parameters.
@@ -295,23 +293,23 @@ At this point the data is ready to plot (the next chapter continues).
 
 **1. `pip install pydantic` succeeded, but the program still raises `No module named 'pydantic'`. Give two causes and how to check each.**
 
-Reference answer: First, install and run use different environments — the terminal was not inside `.venv`, so the package went to the global Python. Check whether the prompt shows `(.venv)`, run `python -c "import sys; print(sys.executable)"` and compare it with the interpreter shown in the VS Code status bar. Second, the install itself failed (interrupted download, typo). Check with `pip show pydantic` or `pip list`. If both are fine, restart VS Code to refresh the language server.
+> **Reference answer**: First, install and run use different environments — the terminal was not inside `.venv`, so the package went to the global Python. Check whether the prompt shows `(.venv)`, run `python -c "import sys; print(sys.executable)"` and compare it with the interpreter shown in the VS Code status bar. Second, the install itself failed (interrupted download, typo). Check with `pip show pydantic` or `pip list`. If both are fine, restart VS Code to refresh the language server.
 
 **2. What problem does `requirements.txt` solve, and what do `pip install -r` and `pip freeze` each do?**
 
-Reference answer: It pins a project's dependencies and versions so anyone — including you later — can rebuild an identical environment, avoiding "works on my machine". `pip install -r requirements.txt` reads the file and installs every listed package at the listed version; `pip freeze` prints everything installed in the current environment with exact versions, usually redirected into the file. The first installs from a list; the second inventories the environment.
+> **Reference answer**: It pins a project's dependencies and versions so anyone — including you later — can rebuild an identical environment, avoiding "works on my machine". `pip install -r requirements.txt` reads the file and installs every listed package at the listed version; `pip freeze` prints everything installed in the current environment with exact versions, usually redirected into the file. The first installs from a list; the second inventories the environment.
 
 **3. After the weather call, `data["current"]["temperature_2m"]` works but `data["temperature_2m"]` raises `KeyError`. Why?**
 
-Reference answer: `response.json()` returns a top-level dictionary with keys such as `latitude`, `longitude` and `current`. The temperature is not at the top level; it lives inside the nested `current` dictionary. Indexing the top level with `"temperature_2m"` therefore fails. The correct path takes `data["current"]` first, then indexes the inner dictionary; when unsure, print `data.keys()` and descend one level at a time.
+> **Reference answer**: `response.json()` returns a top-level dictionary with keys such as `latitude`, `longitude` and `current`. The temperature is not at the top level; it lives inside the nested `current` dictionary. Indexing the top level with `"temperature_2m"` therefore fails. The correct path takes `data["current"]` first, then indexes the inner dictionary; when unsure, print `data.keys()` and descend one level at a time.
 
 **4. Why wrap the call in `get_weather(latitude, longitude)` instead of copying those lines each time?**
 
-Reference answer: After wrapping, callers pass coordinates and get a temperature; URL assembly, the request, the status code and the nested parsing live in one place. That gives three benefits: repeated calls cost one line; a change in the API's fields is fixed in one spot; and the function can be imported by other modules. It is also exactly what `return` was for — the function hands the temperature back so the caller can compare it or write it to a file.
+> **Reference answer**: After wrapping, callers pass coordinates and get a temperature; URL assembly, the request, the status code and the nested parsing live in one place. That gives three benefits: repeated calls cost one line; a change in the API's fields is fixed in one spot; and the function can be imported by other modules. It is also exactly what `return` was for — the function hands the temperature back so the caller can compare it or write it to a file.
 
 **5. The `date` field in the JSON is already `"2025-10-25"`. Why call `pd.to_datetime`?**
 
-Reference answer: As a string it can only be compared lexicographically; it cannot express intervals, and plotting libraries will not treat it as a time axis. Converting it to a datetime type enables sorting by time, aggregating by day or week, computing gaps, and drawing a continuous time axis. That is the difference between data that looks right and data that can be computed on.
+> **Reference answer**: As a string it can only be compared lexicographically; it cannot express intervals, and plotting libraries will not treat it as a time axis. Converting it to a datetime type enables sorting by time, aggregating by day or week, computing gaps, and drawing a continuous time axis. That is the difference between data that looks right and data that can be computed on.
 
 ## How it connects
 

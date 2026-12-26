@@ -2,7 +2,7 @@
 slug: "08-integration-and-ftc"
 title: "Integration and the Fundamental Theorem: Distance From a Speedometer Alone"
 summary: "Approximate changing speed as piecewise constant and each interval's distance becomes a thin rectangle; in the limit the sum becomes the area under the curve. Then let the right endpoint vary, and the area function's derivative is the curve's height — the fundamental theorem."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [integral, fundamental-theorem, antiderivative, signed-area]
@@ -26,6 +26,8 @@ The way through is to turn it back into a constant-speed problem: chop time into
 
 Then the decisive step: treat that area as a function of the right endpoint and ask for its derivative. The answer is the height of the curve. That is the **fundamental theorem of calculus**, and it turns "find an area" into "find a function with a known derivative."
 
+> **Key takeaway**: Finding distance from speed is finding an antiderivative: cutting time into small steps and approximating by constant speeds gives thin rectangles whose limit is the integral, and the area function's derivative is exactly $v(T)$.
+
 ## Timeline
 
 | Time | Topic |
@@ -37,7 +39,7 @@ Then the decisive step: treat that area as a function of the right endpoint and 
 | 6:58 | The double role of $dt$: a factor and a spacing |
 | 9:34 | Letting the right endpoint be a variable $T$ |
 | 10:23 | Adding a sliver: $ds \approx v(t)\,dt$ |
-| 12:22 | The antiderivative: $4t^2 - \tfrac13 t^3$ |
+| 12:22 | The antiderivative: $4t^2 - \dfrac13 t^3$ |
 | 15:32 | The theorem: $\int_a^b f = F(b) - F(a)$ |
 | 17:46 | Negative area and signed area |
 
@@ -111,6 +113,12 @@ And that limit is, geometrically, the area between the curve and the horizontal 
 
 **Worth pausing on**: an idea as complicated as adding up a huge number of tiny quantities ends with an answer that can be described this simply — the area under the curve.
 
+Switch functions and the left, right, midpoint, or trapezoid rule, then vary the partition count $n$ to watch the rectangle sums converge to the definite integral under the curve.
+
+```interactive
+scene: riemann-sum-integral
+```
+
 ## The area function and its sliver
 
 Someone will object: what does this help? You have traded one hard problem (find the distance) for another equally hard one (find the area).
@@ -121,25 +129,25 @@ But "area under a curve" is a **shared language** for many different problems. A
 
 ### Let the right endpoint vary
 
-Now the key move: replace the fixed 8 with a variable $T$.
-
-Then
-
-$$
-A(T) = \int_0^T v(t)\,dt
-$$
-
-is a function: input a time $T$, output the area under the curve from 0 to $T$.
-
-By definition that area is the distance travelled in $T$ seconds, so $A(T)$ is just the distance function $s(T)$.
-
-Now ask: what is the derivative of $A$?
+> **Derivation**: Now the key move: replace the fixed 8 with a variable $T$.
+>
+> Then
+>
+> $$
+> A(T) = \int_0^T v(t)\,dt
+> $$
+>
+> is a function: input a time $T$, output the area under the curve from 0 to $T$.
+>
+> By definition that area is the distance travelled in $T$ seconds, so $A(T)$ is just the distance function $s(T)$.
+>
+> Now ask: what is the derivative of $A$?
 
 ### Two readings
 
 The first comes from physics: a tiny change in distance divided by a tiny change in time is speed — that is what speed means. Hence $A'(T) = v(T)$.
 
-The second uses only the picture, and generalises far better. Nudge the right endpoint by $dt$; the area grows by a sliver, call it $ds$.
+The second uses only geometry, and generalises far better. Nudge the right endpoint by $dt$; the area grows by a sliver, call it $ds$.
 
 The sliver's height is the curve's height there, $v(t)$, and its width is $dt$. For small $dt$ it is essentially a rectangle, so
 
@@ -158,12 +166,12 @@ With that, the question becomes: which function has derivative $v(t) = t(8-t)$?
 Expand first: $v(t) = 8t - t^2$. Then guess term by term.
 
 - Which function has derivative $8t$? The derivative of $t^2$ is $2t$; scale by 4 and you get $4t^2$.
-- Which function has derivative $-t^2$? The derivative of $t^3$ is $3t^2$; shrink by a third to get $t^2$, then negate: $-\tfrac13 t^3$.
+- Which function has derivative $-t^2$? The derivative of $t^3$ is $3t^2$; shrink by a third to get $t^2$, then negate: $-\dfrac13 t^3$.
 
 Hence
 
 $$
-s(t) = 4t^2 - \tfrac13 t^3 + C .
+s(t) = 4t^2 - \frac13 t^3 + C .
 $$
 
 ### That constant
@@ -183,7 +191,7 @@ Drag the right endpoint all the way back to the left endpoint and the area must 
 So the area function must satisfy $A(0) = 0$. Substituting:
 
 $$
-4 \cdot 0^2 - \tfrac13 \cdot 0^3 + C = 0
+4 \cdot 0^2 - \frac13 \cdot 0^3 + C = 0
 \quad\Longrightarrow\quad
 C = 0 .
 $$
@@ -193,7 +201,7 @@ In this example the constant happens to be 0, because the lower limit sits at 0 
 The total distance over 8 seconds is therefore
 
 $$
-s(8) = 4 \cdot 64 - \tfrac13 \cdot 512 = 256 - 170.67 = 85.33\ \text{metres}.
+s(8) = 4 \cdot 64 - \frac13 \cdot 512 = 256 - 170.67 = 85.33\ \text{metres}.
 $$
 
 ### The general case
@@ -232,6 +240,8 @@ On the graph, a rectangle below the horizontal axis stands for distance travelle
 
 This is **signed area**: an integral does not measure area as such, it measures the signed area between the graph and the horizontal axis, with the part below the axis counted as negative.
 
+> **Pitfall**: $\int_a^b v\,dt$ is not any particular sum but the limit of all sums as $dt\to0$; $dt$ is both each term's factor and the sampling spacing, and the constant between antiderivatives is fixed by the lower bound (the integral from $a$ to $a$ is zero).
+
 ## What this lecture establishes
 
 - Finding distance from speed amounts to finding an antiderivative: a function whose derivative is $v(t)$.
@@ -248,20 +258,20 @@ This is **signed area**: an integral does not measure area as such, it measures 
 
 **1. Why may "speed times time" be read as an area, and where does that reading break down?**
 
-Answer: on a speed–time graph the rectangle's height is speed (m/s) and its width is time (s), so the product has units of metres — a length — and the geometric area matches the physical distance in both value and units. The reading breaks down whenever the vertical quantity times the horizontal quantity is not the thing you want: on a mass–volume graph the area has no physical meaning at all.
+> **Reference answer**: on a speed–time graph the rectangle's height is speed (m/s) and its width is time (s), so the product has units of metres — a length — and the geometric area matches the physical distance in both value and units. The reading breaks down whenever the vertical quantity times the horizontal quantity is not the thing you want: on a mass–volume graph the area has no physical meaning at all.
 
 **2. Why does the integral use $\int$ rather than $\Sigma$?**
 
-Answer: because $\Sigma$ denotes a definite sum, tied to a specific $dt$ and specific sample points. $\int_a^b v(t)\,dt$ is not any such sum but the limit that all of them approach as $dt \to 0$. Using $\Sigma$ would suggest a single concrete sum and lose the limiting step — and with it the reason the result is exact rather than approximate.
+> **Reference answer**: because $\Sigma$ denotes a definite sum, tied to a specific $dt$ and specific sample points. $\int_a^b v(t)\,dt$ is not any such sum but the limit that all of them approach as $dt \to 0$. Using $\Sigma$ would suggest a single concrete sum and lose the limiting step — and with it the reason the result is exact rather than approximate.
 
 **3. Why are there infinitely many antiderivatives, and what removes the ambiguity?**
 
-Answer: because the derivative of a constant is zero, so adding a constant to any antiderivative leaves the derivative unchanged. Geometrically, the curve slides up or down with every slope intact, so derivative information cannot fix its absolute height. The lower limit of the integral removes the ambiguity: requiring that the integral from the lower limit to itself be zero pins down the constant (equivalently, that the area function vanishes at the lower limit).
+> **Reference answer**: because the derivative of a constant is zero, so adding a constant to any antiderivative leaves the derivative unchanged. Geometrically, the curve slides up or down with every slope intact, so derivative information cannot fix its absolute height. The lower limit of the integral removes the ambiguity: requiring that the integral from the lower limit to itself be zero pins down the constant (equivalently, that the area function vanishes at the lower limit).
 
 **4. Why does the fundamental theorem feel like cheating?**
 
-Answer: because the integral is defined by accounting for every input in the interval — uncountably many points — yet computing it requires only the antiderivative's values at two endpoints. Compressing infinitely many contributions into two numbers defies intuition. Its legitimacy comes from the fact that the area function's derivative is the curve's height: the antiderivative has already absorbed the entire accumulation, and the endpoint values merely read it off at two places.
+> **Reference answer**: because the integral is defined by accounting for every input in the interval — uncountably many points — yet computing it requires only the antiderivative's values at two endpoints. Compressing infinitely many contributions into two numbers defies intuition. Its legitimacy comes from the fact that the area function's derivative is the curve's height: the antiderivative has already absorbed the entire accumulation, and the endpoint values merely read it off at two places.
 
 **5. If the speed is negative for part of the trip, what does the fundamental theorem return?**
 
-Answer: the **displacement** over that interval, with sign, not the total distance travelled. Each small piece contributes $v(t)\,dt$, and where $v$ is negative the contribution is negative, so reversing is subtracted in the accumulation. To obtain total distance one integrates the absolute value of the speed, counting the area below the axis as positive.
+> **Reference answer**: the **displacement** over that interval, with sign, not the total distance travelled. Each small piece contributes $v(t)\,dt$, and where $v$ is negative the contribution is negative, so reversing is subtracted in the accumulation. To obtain total distance one integrates the absolute value of the speed, counting the area below the axis as positive.

@@ -2,7 +2,7 @@
 slug: "02-elimination"
 title: "Elimination: From Equations to an Upper Triangular Matrix"
 summary: "Elimination is what every software package actually runs: use pivots to clear the entries below, then back-substitute. Written in matrix form, it produces E and U and a test for invertibility."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -33,18 +33,13 @@ It also answers a second question: **when does elimination fail?**
 | Time | Topic |
 | --- | --- |
 | 0:44 | Elimination as the method |
-| 3:26 | The multiplier |
 | 4:01 | What the multiplier is |
 | 7:38 | Wiping out the $(3,2)$ entry |
-| 10:44 | When elimination fails: a zero pivot |
 | 14:40 | Carrying the right-hand side through elimination |
-| 17:04 | Back substitution |
 | 20:50 | Writing row operations as matrices |
 | 21:55 | Row operations only |
-| 27:50 | Checking a single entry of a product |
 | 30:26 | The elimination matrix $E$ |
 | 36:58 | Permutation matrices |
-| 43:24 | The inverse of an elimination step |
 | 44:31 | An example of computing an inverse |
 
 ## A $3\times 3$ example
@@ -114,7 +109,7 @@ $$
 
 The pivots are $1,\ 2,\ 5$: all on the diagonal, none zero.
 
-> **One-sentence summary:** Elimination repeatedly uses the current pivot to clear the entries beneath it, until the matrix is upper triangular.
+> **Key takeaway**: Elimination repeatedly uses the current pivot to clear the entries beneath it, until the matrix is upper triangular.
 
 ### Back substitution
 
@@ -233,21 +228,22 @@ E_{32}=
 \end{bmatrix}.
 $$
 
-### Putting them together
+> **Derivation**: Putting them together
+>
+> $$
+> E_{32}E_{21}A=U.
+> $$
+>
+> The **associative law** lets you move the parentheses:
+>
+> $$
+> (E_{32}E_{21})A=E_{32}(E_{21}A).
+> $$
+>
+> The **commutative law fails**: $E_{21}E_{32}\neq E_{32}E_{21}$. The matrices must stay in their Gaussian order.
+>
+> This matters in practice: the order of elimination steps is part of the transformation and cannot be rearranged freely.
 
-$$
-E_{32}E_{21}A=U.
-$$
-
-The **associative law** lets you move the parentheses:
-
-$$
-(E_{32}E_{21})A=E_{32}(E_{21}A).
-$$
-
-The **commutative law fails**: $E_{21}E_{32}\neq E_{32}E_{21}$. The matrices must stay in their Gaussian order.
-
-This matters in practice: the order of elimination steps is part of the transformation and cannot be rearranged freely.
 
 ## Permutation matrices
 
@@ -303,55 +299,57 @@ The intuition is direct: **an inverse is the matrix that performs the step backw
 - Left multiplication acts on rows, right multiplication on columns; permutations swap rows or columns.
 - The inverse of an elementary matrix reverses its operation.
 
+> **Pitfall**: Treating matrix multiplication as commutative: left multiplication acts on rows and right multiplication on columns, and neither multipliers nor inverses may be reordered freely.
+
 ## Check your understanding
 
 **1. For the example, write the multiplier of the second elimination step and explain why it is that value.**
 
-Reference answer: The multiplier is $2$. The step must clear the $y$-entry in row three; the current pivot is the $2$ in position $(2,2)$, and the entry to clear is $4$. The multiplier is "entry to clear ÷ pivot", so $\dfrac{4}{2}=2$: row three minus twice row two,
-$$
-[0,4,1]-2[0,2,-2]=[0,0,5],
-$$
-with the right-hand side becoming $2-2\cdot6=-10$.
+> **Reference answer**: The multiplier is $2$. The step must clear the $y$-entry in row three; the current pivot is the $2$ in position $(2,2)$, and the entry to clear is $4$. The multiplier is "entry to clear ÷ pivot", so $\dfrac{4}{2}=2$: row three minus twice row two,
+> $$
+> [0,4,1]-2[0,2,-2]=[0,0,5],
+> $$
+> with the right-hand side becoming $2-2\cdot6=-10$.
 
 **2. Why is changing the $8$ to $6$ only a "temporary failure", while changing the bottom-right $1$ to $-4$ is a real failure?**
 
-Reference answer: A temporary failure means the pivot slot is zero but **something nonzero lies below it**, so a row swap can bring it up. With the $8$ changed to $6$, the first step makes row two $[0,0,-2]$, so position $(2,2)$ is zero; but row three still has $y$-entry $4\ne0$, and swapping rows two and three restores a pivot. A real failure means the pivot slot is zero and **everything below is zero too**. With the $1$ changed to $-4$, $\begin{bmatrix}0&4&-4\end{bmatrix}-2\begin{bmatrix}0&2&-2\end{bmatrix}=[0,0,0]$: the third row becomes entirely zero, the third pivot disappears, and the matrix is singular.
+> **Reference answer**: A temporary failure means the pivot slot is zero but **something nonzero lies below it**, so a row swap can bring it up. With the $8$ changed to $6$, the first step makes row two $[0,0,-2]$, so position $(2,2)$ is zero; but row three still has $y$-entry $4\ne0$, and swapping rows two and three restores a pivot. A real failure means the pivot slot is zero and **everything below is zero too**. With the $1$ changed to $-4$, $\begin{bmatrix}0&4&-4\end{bmatrix}-2\begin{bmatrix}0&2&-2\end{bmatrix}=[0,0,0]$: the third row becomes entirely zero, the third pivot disappears, and the matrix is singular.
 
 **3. Write the $2\times 2$ permutation matrix that swaps rows, and verify what left and right multiplication each do.**
 
-Reference answer: $P=\begin{bmatrix}0&1\\1&0\end{bmatrix}$. Left multiplication swaps rows:
-$$
-P\begin{bmatrix}a&b\\c&d\end{bmatrix}
-=\begin{bmatrix}c&d\\a&b\end{bmatrix}.
-$$
-Right multiplication swaps columns:
-$$
-\begin{bmatrix}a&b\\c&d\end{bmatrix}P
-=\begin{bmatrix}b&a\\d&c\end{bmatrix}.
-$$
-The reason is again "left acts on rows, right acts on columns".
+> **Reference answer**: $P=\begin{bmatrix}0&1\\1&0\end{bmatrix}$. Left multiplication swaps rows:
+> $$
+> P\begin{bmatrix}a&b\\c&d\end{bmatrix}
+> =\begin{bmatrix}c&d\\a&b\end{bmatrix}.
+> $$
+> Right multiplication swaps columns:
+> $$
+> \begin{bmatrix}a&b\\c&d\end{bmatrix}P
+> =\begin{bmatrix}b&a\\d&c\end{bmatrix}.
+> $$
+> The reason is again "left acts on rows, right acts on columns".
 
 **4. Why is the inverse of $E_{21}$ "add three times row one" rather than "subtract three times row one"?**
 
-Reference answer: $E_{21}$ performs "row two $\leftarrow$ row two $-3\times$ row one". Its inverse must undo exactly that, hence "row two $\leftarrow$ row two $+3\times$ row one":
-$$
-E_{21}^{-1}=\begin{bmatrix}1&0&0\\3&1&0\\0&0&1\end{bmatrix}.
-$$
-Check:
-$$
-E_{21}^{-1}E_{21}=\begin{bmatrix}1&0&0\\3&1&0\\0&0&1\end{bmatrix}\begin{bmatrix}1&0&0\\-3&1&0\\0&0&1\end{bmatrix}=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}.
-$$
-Subtracting again would repeat the operation, leaving row two as its old value minus six times row one — further from the identity, not closer.
+> **Reference answer**: $E_{21}$ performs "row two $\leftarrow$ row two $-3\times$ row one". Its inverse must undo exactly that, hence "row two $\leftarrow$ row two $+3\times$ row one":
+> $$
+> E_{21}^{-1}=\begin{bmatrix}1&0&0\\3&1&0\\0&0&1\end{bmatrix}.
+> $$
+> Check:
+> $$
+> E_{21}^{-1}E_{21}=\begin{bmatrix}1&0&0\\3&1&0\\0&0&1\end{bmatrix}\begin{bmatrix}1&0&0\\-3&1&0\\0&0&1\end{bmatrix}=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}.
+> $$
+> Subtracting again would repeat the operation, leaving row two as its old value minus six times row one — further from the identity, not closer.
 
 **5. Compute the determinant of the example from the pivots and compare with direct expansion.**
 
-Reference answer: The pivots are $1,2,5$, so $\det A=1\cdot2\cdot5=10$. Expanding along the first row:
-$$
-\det A=1\begin{vmatrix}8&1\\4&1\end{vmatrix}-2\begin{vmatrix}3&1\\0&1\end{vmatrix}+1\begin{vmatrix}3&8\\0&4\end{vmatrix}
-=1(8-4)-2(3-0)+1(12-0)
-=4-6+12=10.
-$$
-The two agree. The pivot-product rule holds when no row exchanges were used; each swap would multiply the determinant by $-1$.
+> **Reference answer**: The pivots are $1,2,5$, so $\det A=1\cdot2\cdot5=10$. Expanding along the first row:
+> $$
+> \det A=1\begin{vmatrix}8&1\\4&1\end{vmatrix}-2\begin{vmatrix}3&1\\0&1\end{vmatrix}+1\begin{vmatrix}3&8\\0&4\end{vmatrix}
+> =1(8-4)-2(3-0)+1(12-0)
+> =4-6+12=10.
+> $$
+> The two agree. The pivot-product rule holds when no row exchanges were used; each swap would multiply the determinant by $-1$.
 
 ## How it connects
 

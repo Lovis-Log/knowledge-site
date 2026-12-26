@@ -119,7 +119,7 @@ sources:
 | 约 10% | Incredible Health 由人工复核的 AI 面试比例 | 抽查比例，不是偏见检出率 | [25] |
 | 2023 年 | 纽约市要求年度偏见审计的法律生效时间 | 生效年份，不是诉讼年份 | [26] |
 
-阅读提醒：这篇报道里的话分四类，读的时候要分开，不要把它们混成一种「报道说」。
+> **阅读提醒**：这篇报道里的话分四类，读的时候要分开，不要把它们混成一种「报道说」。
 
 - **诉讼指控**（[2][3]）：指控具体公司做了什么，报道将这些说法归于原告方。[2] 末尾专门加了 according to Kistler's legal team，[3] 用 alleges／allegedly。
 - **律师主张**（[8][9][27][28]）：Dempsey 与 Yang 关于「应当像信用报告一样透明」的诉求，说的是制度应当如何，不是指认某家公司做了什么。
@@ -146,6 +146,8 @@ sources:
 | **shut out of** | [21] "shut out of jobs" | 被排除在外；后接机会、市场 | 写作 | *Small suppliers are shut out of public contracts.* 小型供应商被排除在公共合同之外。 |
 | **take effect** | [26] "a law that took effect in 2023" | （法律、规定）生效；不说 take affect | 写作 | *The ban takes effect next January.* 该禁令明年 1 月生效。 |
 | **loophole** | [26] "creating a loophole for cases where humans are part of the process" | 漏洞；常与 close、exploit 搭配 | 写作 | *Firms exploited a loophole in the rules.* 企业钻了规则的漏洞。 |
+
+> **核心表达**：**exacerbate**（使问题恶化）；**under the guise of**（假借……之名，含贬义）；**take effect**（（法律、规定）生效）；**free up**（腾出（时间、人力））。
 
 ## 术语与黑话补充
 

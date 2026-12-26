@@ -2,7 +2,7 @@
 slug: 05-generating-functions
 title: "Generating Functions: From Cayley's Tree Theorem to Mechanical Sums"
 summary: "Cayley's theorem — there are n^(n-2) labelled trees on n vertices — is proved by counting the same upgraded objects two ways. We then package a sequence into a formal power series, show that disjoint union adds and Cartesian product multiplies, work through dice and coin-change examples, and use differentiation to evaluate the sum of k times C(n,k)."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [counting, generating-functions, cayley-theorem, combinatorics]
@@ -35,7 +35,6 @@ The second topic is **generating functions**. They pack a sequence $a_0,a_1,a_2,
 | 25:52 | Equate the two counts and finish the proof |
 | 29:03 | Definition of a generating function; $x$ is only a marker |
 | 33:32 | Example one: binomial coefficients and $(1+x)^k$ |
-| 36:24 | Example two: a biased coin and $(q+px)^k$ |
 | 39:16 | Addition and multiplication of generating functions |
 | 41:55 | The sum of a six-sided and an eight-sided die |
 | 56:04 | Coin change: six pennies, one nickel, two dimes |
@@ -45,7 +44,7 @@ The second topic is **generating functions**. They pack a sequence $a_0,a_1,a_2,
 
 ### Statement and small cases
 
-**Theorem (Cayley).** The number of trees on $n$ labelled vertices is $n^{n-2}$.
+> **Theorem (Cayley)**: The number of trees on $n$ labelled vertices is $n^{n-2}$.
 
 Small values (labels $1,\dots,n$):
 
@@ -303,6 +302,10 @@ The total is $n\,2^{n-1}$.
 
 Both routes agree, but the generating-function route **does not require inventing a clever combinatorial story** — only differentiating and substituting. That is the advantage the lecture stresses: creativity can be traded for algebra.
 
+> **Key takeaway**: The proof of Cayley's formula upgrades trees to rooted trees with ordered edges, making both counts simple products before cancelling the extra structure; generating functions translate disjoint union, concatenation and sequences into addition, multiplication and reciprocal.
+
+> **Pitfall**: In a generating function $x$ is only a marker and the coefficients are the counts; multiplication encodes concatenation with sizes added, and the sequence formula $\dfrac{1}{1-A(x)}$ requires objects of size at least $1$, or constant terms make coefficients diverge.
+
 ## What this lecture establishes
 
 - Cayley's theorem: $n$ labelled vertices support $n^{n-2}$ trees.
@@ -310,46 +313,46 @@ Both routes agree, but the generating-function route **does not require inventin
 - A generating function $F(x)=\sum a_i x^i$ encodes a sequence as a formal power series; $x$ is a marker.
 - $\sum_n\binom knx^n=(1+x)^k$; a biased coin corresponds to $(q+px)^k$.
 - Disjoint union adds generating functions; Cartesian product (sizes adding) multiplies them.
-- The sum of two dice is the product of their generating functions; finite coin-change problems give polynomials, unlimited ones give $\frac{1}{(1-x)(1-x^5)(1-x^{10})}$.
+- The sum of two dice is the product of their generating functions; finite coin-change problems give polynomials, unlimited ones give $\dfrac{1}{(1-x)(1-x^5)(1-x^{10})}$.
 - Differentiation multiplies the $k$-th term by $k$, giving $\sum_k k\binom nk=n2^{n-1}$.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Check Cayley's formula at $n=5$, and count the labelled path-type and star-type trees at $n=4$.**
 
-Reference answer: The formula gives $5^{5-2}=125$. For $n=4$: the path $1-2-3-4$ has $\dfrac{4!}{2}=12$ labellings (mirror images are the same tree, hence the division by $2$); the star, with one centre joined to three leaves, has $4$ labellings (choose the centre). Total $12+4=16=4^{4-2}$, matching the formula.
+> **Reference answer**: The formula gives $5^{5-2}=125$. For $n=4$: the path $1-2-3-4$ has $\dfrac{4!}{2}=12$ labellings (mirror images are the same tree, hence the division by $2$); the star, with one centre joined to three leaves, has $4$ labellings (choose the centre). Total $12+4=16=4^{4-2}$, matching the formula.
 
 **2. In the second count for Cayley's theorem, why are there $n(n-k-1)$ choices at step $k$?**
 
-Reference answer: At the start of step $k$ the forest has $n-k$ trees. First choose the attachment point among the $n$ labelled vertices: $n$ ways. Then choose a tree to attach: it cannot be the tree containing the attachment point (that would not add an edge), leaving $n-k-1$ choices. Attaching the chosen tree's root to the attachment point determines the step uniquely. Multiplying from $k=0$ to $n-2$ gives $n^{n-1}(n-1)!$.
+> **Reference answer**: At the start of step $k$ the forest has $n-k$ trees. First choose the attachment point among the $n$ labelled vertices: $n$ ways. Then choose a tree to attach: it cannot be the tree containing the attachment point (that would not add an edge), leaving $n-k-1$ choices. Attaching the chosen tree's root to the attachment point determines the step uniquely. Multiplying from $k=0$ to $n-2$ gives $n^{n-1}(n-1)!$.
 
 **3. Why is the "add one edge at a time" construction reversible? Describe the inverse.**
 
-Reference answer: Given the final rooted labelled tree with its edge order, find the **edge added last** and cut it. This splits the tree into two components: the subtree that was attached (its root is the lower endpoint) and the remainder. This uniquely recovers the previous forest and all earlier edges. Iterating returns to $n$ isolated vertices. Since every forward step was determined by "attachment point + chosen tree", the inverse is unique as well, so the map is a bijection.
+> **Reference answer**: Given the final rooted labelled tree with its edge order, find the **edge added last** and cut it. This splits the tree into two components: the subtree that was attached (its root is the lower endpoint) and the remainder. This uniquely recovers the previous forest and all earlier edges. Iterating returns to $n$ isolated vertices. Since every forward step was determined by "attachment point + chosen tree", the inverse is unique as well, so the map is a bijection.
 
 **4. Write the generating function for the sum of a six-sided and an eight-sided die, and explain why the coefficient of $x^{10}$ is $5$.**
 
-Reference answer:
-$$
-C(x)=(x+x^2+\cdots+x^6)(x+x^2+\cdots+x^8).
-$$
-The coefficient of $x^{10}$ counts ordered pairs $(a,b)$ with $a+b=10$, $1\le a\le6$, $1\le b\le8$: $(2,8),(3,7),(4,6),(5,5),(6,4)$, five pairs. On expansion, $x^{10}$ receives exactly one contribution from each feasible pair — first factor $x^a$, second factor $x^{10-a}$ — so the coefficient is $5$.
+> **Reference answer**: 
+> $$
+> C(x)=(x+x^2+\cdots+x^6)(x+x^2+\cdots+x^8).
+> $$
+> The coefficient of $x^{10}$ counts ordered pairs $(a,b)$ with $a+b=10$, $1\le a\le6$, $1\le b\le8$: $(2,8),(3,7),(4,6),(5,5),(6,4)$, five pairs. On expansion, $x^{10}$ receives exactly one contribution from each feasible pair — first factor $x^a$, second factor $x^{10-a}$ — so the coefficient is $5$.
 
 **5. Use generating functions to prove $\sum_{k=0}^n k\binom nk=n2^{n-1}$, and explain why differentiation multiplies by $k$.**
 
-Reference answer: From $(1+x)^n=\sum_k\binom nk x^k$, differentiate both sides:
-$$
-n(1+x)^{n-1}=\sum_k k\binom nk x^{k-1}.
-$$
-At $x=1$ the right side is $\sum_k k\binom nk$ and the left is $n\cdot2^{n-1}$. Differentiation multiplies by $k$ because the derivative of $x^k$ is $kx^{k-1}$, pulling the exponent down as a coefficient; multiplying by $x$ afterwards restores the power $x^k$, which is unnecessary when substituting $x=1$.
+> **Reference answer**: From $(1+x)^n=\sum_k\binom nk x^k$, differentiate both sides:
+> $$
+> n(1+x)^{n-1}=\sum_k k\binom nk x^{k-1}.
+> $$
+> At $x=1$ the right side is $\sum_k k\binom nk$ and the left is $n\cdot2^{n-1}$. Differentiation multiplies by $k$ because the derivative of $x^k$ is $kx^{k-1}$, pulling the exponent down as a coefficient; multiplying by $x$ afterwards restores the power $x^k$, which is unnecessary when substituting $x=1$.
 
 **6. With $6$ pennies, $1$ nickel and $2$ dimes, how many ways are there to make $21$ cents? Write the generating function and justify it.**
 
-Reference answer:
-$$
-C(x)=(1+x+\cdots+x^6)(1+x^5)(1+x^{10}+x^{20}).
-$$
-The three factors record the choices of $0$–$6$ pennies, $0$–$1$ nickel and $0$–$2$ dimes respectively; the coefficient of $x^n$ after expansion counts the ways to make $n$ cents. For $x^{21}$ the only working combinations are $6+5+10=21$ and $1+20=21$, so the answer is $2$.
+> **Reference answer**: 
+> $$
+> C(x)=(1+x+\cdots+x^6)(1+x^5)(1+x^{10}+x^{20}).
+> $$
+> The three factors record the choices of $0$–$6$ pennies, $0$–$1$ nickel and $0$–$2$ dimes respectively; the coefficient of $x^n$ after expansion counts the ways to make $n$ cents. For $x^{21}$ the only working combinations are $6+5+10=21$ and $1+20=21$, so the answer is $2$.
 
 ## Relation to neighbouring lectures
 

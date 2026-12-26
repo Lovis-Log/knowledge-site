@@ -2,7 +2,7 @@
 slug: "08-git-and-github"
 title: "Git and GitHub: Version History and a Remote Backup"
 summary: "Understand Git as snapshots, tell repository, staging, commit, push, pull and clone apart, go from installation and authentication to pushing a local project to GitHub, and keep virtual environments and secrets out with .gitignore."
-updatedAt: "2026-11-01"
+updatedAt: "2026-12-26"
 content_type: video-course
 categories: [computer-science]
 tags:
@@ -31,11 +31,9 @@ This is chapter 8 of the long course, covering 4:10:04–4:44:33.
 | 4:10:04 | What Git and GitHub each are |
 | 4:12:33 | The problem version control solves, and the core concepts |
 | 4:13:57 | Repository, staging, commit, push, pull, clone |
-| 4:15:29 | Checking for and installing Git |
 | 4:16:52 | The minimal loop: init → add → commit → push |
 | 4:18:50 | Creating a GitHub account and configuring identity |
 | 4:20:30 | Authentication: GitHub CLI and SSH |
-| 4:22:40 | Cloning someone else's repository |
 | 4:28:20 | Creating a repository and a `.gitignore` |
 | 4:32:37 | Pushing a local project to GitHub, command by command |
 | 4:36:36 | The daily loop: status → add → commit → push |
@@ -61,6 +59,8 @@ Changing one digit by hand is easy; recovering a large project that suddenly sto
 The lecture puts it plainly: the vocabulary sounds technical, but underneath it is saving files, uploading and downloading — each with its own name.
 
 Also keep Git and GitHub apart: **Git is the version-control program on your computer; GitHub is a website that hosts repositories**. Git works without GitHub, but sharing and collaboration are much harder.
+
+> **Key takeaway**: Git snapshots your code; GitHub hosts those snapshots and enables collaboration.
 
 ## Install and configure
 
@@ -155,6 +155,8 @@ Line by line:
 
 The first run looks like a lot, but 80–90% of it is one-time setup. Once installed, authenticated and linked, daily work is four steps.
 
+> **Key takeaway**: Keep repositories private by default.
+
 ## The daily loop
 
 ```bash
@@ -179,48 +181,47 @@ There is a shortcut worth knowing: initialise a repository in an empty folder, a
 
 With GitHub Copilot installed, commit messages can be generated from the diff — the lecture admits that writing commit messages is one of the harder parts of being a developer.
 
+> **Key takeaway**: Daily work is `status → add → commit → push`, or two clicks in VS Code.
+
 ## Takeaways
 
-- Git snapshots your code; GitHub hosts those snapshots and enables collaboration.
 - Six core words: repository, staging, commit, push, pull, clone.
 - One-time setup: install, `user.name`/`user.email`, `gh auth login`.
 - Five commands push a project: `init`, `add`, `commit`, `branch -M main`, `remote add` plus `push -u`.
-- Daily work is `status → add → commit → push`, or two clicks in VS Code.
 - `.gitignore` must exclude the virtual environment, caches and `.env`.
-- Keep repositories private by default.
 
 ## Comprehension check
 
 **1. What is the difference between Git and GitHub? Can you use just one?**
 
-Reference answer: Git is the local version-control program that records commits, branches and history; GitHub is an online service that hosts Git repositories for backup, sharing and collaboration. Git alone is fully usable — commits stay on your machine and you can branch, merge and roll back locally — but there is no shared remote copy for another machine or collaborator. GitHub alone is not usable, because pushing and pulling are performed by local Git.
+> **Reference answer**: Git is the local version-control program that records commits, branches and history; GitHub is an online service that hosts Git repositories for backup, sharing and collaboration. Git alone is fully usable — commits stay on your machine and you can branch, merge and roll back locally — but there is no shared remote copy for another machine or collaborator. GitHub alone is not usable, because pushing and pulling are performed by local Git.
 
 **2. What do `git add` and `git commit` each do, and why are there two steps?**
 
-Reference answer: `git add` places selected changes in the staging area, deciding which files and which edits belong to the next commit. `git commit` freezes the staged content into a snapshot along with the message, author and time. The split allows precise commits: if you changed three files but only two belong together, stage those two and commit, and the history stays readable. `git add .` is the shortcut for "stage everything".
+> **Reference answer**: `git add` places selected changes in the staging area, deciding which files and which edits belong to the next commit. `git commit` freezes the staged content into a snapshot along with the message, author and time. The split allows precise commits: if you changed three files but only two belong together, stage those two and commit, and the history stays readable. `git add .` is the shortcut for "stage everything".
 
 **3. Why must `.venv/` and `.env` be listed in `.gitignore`?**
 
-Reference answer: `.venv/` contains a copy of the interpreter and dependencies, often hundreds of megabytes, and it cannot be reused across machines or Python versions; dependencies should be rebuilt from `requirements.txt` or `pyproject.toml`. `.env` holds API keys, database passwords and other secrets; once pushed to GitHub, especially to a public repository, anyone who can see the repository can take them, risking data loss or unexpected bills. Ignoring `.env` keeps the keys local.
+> **Reference answer**: `.venv/` contains a copy of the interpreter and dependencies, often hundreds of megabytes, and it cannot be reused across machines or Python versions; dependencies should be rebuilt from `requirements.txt` or `pyproject.toml`. `.env` holds API keys, database passwords and other secrets; once pushed to GitHub, especially to a public repository, anyone who can see the repository can take them, risking data loss or unexpected bills. Ignoring `.env` keeps the keys local.
 
 **4. What does the `-u` in `git push -u origin main` do?**
 
-Reference answer: `-u` (`--set-upstream`) links the local `main` branch to `origin/main` and records that link. Afterwards, on `main`, plain `git push` and `git pull` know which remote branch to use, so you do not repeat `origin main`. It only needs to be set on the first push.
+> **Reference answer**: `-u` (`--set-upstream`) links the local `main` branch to `origin/main` and records that link. Afterwards, on `main`, plain `git push` and `git pull` know which remote branch to use, so you do not repeat `origin main`. It only needs to be set on the first push.
 
 **5. You made several local commits but forgot to run `git remote add origin`. What happens when you run `git push`, and how do you fix it?**
 
-Reference answer: Git reports that no push destination is configured (something like `fatal: No configured push destination`). The commits are safe locally. Add the remote and push:
-
-```bash
-git remote add origin https://github.com/<user>/<repo>.git
-git push -u origin main
-```
-
-If the remote already has content (for example a README created with the repository), pull it in first with `git pull --rebase origin main`, then push.
+> **Reference answer**: Git reports that no push destination is configured (something like `fatal: No configured push destination`). The commits are safe locally. Add the remote and push:
+>
+> ```bash
+> git remote add origin https://github.com/<user>/<repo>.git
+> git push -u origin main
+> ```
+>
+> If the remote already has content (for example a README created with the repository), pull it in first with `git pull --rebase origin main`, then push.
 
 **6. You committed a working version on Monday and broke the code on Wednesday. How do you get back to Monday, and does Wednesday's commit disappear?**
 
-Reference answer: find Monday's hash with `git log`, then inspect it with `git checkout <hash>`, or undo the change with `git revert`. To restore the working tree to that state without rewriting history, use `git checkout <hash> -- .` or `git restore`. Wednesday's commit **still exists in the history**: ordinary commands do not delete commits, which is precisely why you no longer need `final_v2.py`. Only operations like `git reset --hard` move the branch pointer so the commit leaves the current history, and even then the objects remain locally for a while.
+> **Reference answer**: find Monday's hash with `git log`, then inspect it with `git checkout <hash>`, or undo the change with `git revert`. To restore the working tree to that state without rewriting history, use `git checkout <hash> -- .` or `git restore`. Wednesday's commit **still exists in the history**: ordinary commands do not delete commits, which is precisely why you no longer need `final_v2.py`. Only operations like `git reset --hard` move the branch pointer so the commit leaves the current history, and even then the objects remain locally for a while.
 
 ## How it connects
 

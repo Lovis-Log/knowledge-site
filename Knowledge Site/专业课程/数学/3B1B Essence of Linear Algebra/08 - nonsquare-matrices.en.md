@@ -2,7 +2,7 @@
 slug: "08-nonsquare-matrices"
 title: "Nonsquare Matrices: Transformations Between Dimensions"
 summary: "A matrix need not be square. The number of columns says how many basis vectors the input space has; the number of rows says how many coordinates describe each landing spot — so 3×2 goes from the plane into space, and 2×3 from space onto the plane."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [nonsquare-matrix, dimension, column-space, rank]
@@ -19,6 +19,8 @@ sources:
 Every matrix so far has been square: $2\times2$ kneading the plane, $3\times3$ kneading space.
 
 But a matrix need not be square. Once rows and columns differ in number, it describes a transformation **between different dimensions**. This chapter extends the "matrix = transformation" language to that case and gives a simple rule for reading a matrix's shape.
+
+> **Key takeaway**: Matrices need not be square: the number of columns is the input dimension and the number of rows the output dimension; $3\times2$ maps the plane into 3D space while $2\times3$ presses 3D space onto a plane.
 
 ## Timeline
 
@@ -76,6 +78,8 @@ That condition captures linearity in this setting: unchanged spacing means the m
 
 Such matrices play a starring role in the next chapter: a $1\times2$ matrix **is** a dot product wearing a matrix costume.
 
+> **Pitfall**: Do not import square-matrix intuitions blindly: the rank is at most $\min(\text{rows},\text{columns})$, so a $3\times2$ matrix can be full rank at 2 while its column space is still only a plane inside 3D space.
+
 ## What this chapter establishes
 
 - Matrices need not be square; nonsquare matrices describe linear maps between dimensions.
@@ -90,20 +94,20 @@ Such matrices play a starring role in the next chapter: a $1\times2$ matrix **is
 
 **1. Why is the column space of a $3\times2$ matrix a plane rather than all of 3D?**
 
-Answer: because it has only two columns, and the column space is their span. Two vectors (if not collinear) span only a two-dimensional subspace, which in 3D is a plane through the origin. Filling 3D would require three linearly independent columns.
+> **Reference answer**: because it has only two columns, and the column space is their span. Two vectors (if not collinear) span only a two-dimensional subspace, which in 3D is a plane through the origin. Filling 3D would require three linearly independent columns.
 
 **2. Why can a $3\times2$ matrix still be called "full rank"?**
 
-Answer: because rank is the dimension of the column space, and full rank means the rank equals the number of columns (the input dimension). Here the column space is 2D and there are two columns, so it is full rank. Full rank means "the input space was not squashed further," not "the output covers the whole target space." The output is only a plane inside 3D, yet no additional information was lost from the input.
+> **Reference answer**: because rank is the dimension of the column space, and full rank means the rank equals the number of columns (the input dimension). Here the column space is 2D and there are two columns, so it is full rank. Full rank means "the input space was not squashed further," not "the output covers the whole target space." The output is only a plane inside 3D, yet no additional information was lost from the input.
 
 **3. Can a $2\times3$ matrix have an inverse?**
 
-Answer: no. It crushes 3D onto 2D, necessarily losing one dimension of information, so distinct inputs land on the same output. An inverse would have to restore each output to a unique input, which is impossible. Only square matrices (with non-zero determinant) can be invertible.
+> **Reference answer**: no. It crushes 3D onto 2D, necessarily losing one dimension of information, so distinct inputs land on the same output. An inverse would have to restore each output to a unique input, which is impossible. Only square matrices (with non-zero determinant) can be invertible.
 
 **4. Why does the linearity test for a $1\times2$ matrix use "evenly spaced points stay evenly spaced"?**
 
-Answer: because the output is one-dimensional, so there is no 2D grid to watch and "grid lines parallel and evenly spaced" has nothing to grip. The essence of linearity is preserving linear combinations, which in a 1D output means scaling all distances by one common factor: if equally spaced input points remain equally spaced, the map multiplies by a constant, which is exactly what a linear map looks like in that case.
+> **Reference answer**: because the output is one-dimensional, so there is no 2D grid to watch and "grid lines parallel and evenly spaced" has nothing to grip. The essence of linearity is preserving linear combinations, which in a 1D output means scaling all distances by one common factor: if equally spaced input points remain equally spaced, the map multiplies by a constant, which is exactly what a linear map looks like in that case.
 
 **5. Why is a $1\times2$ matrix related to the dot product?**
 
-Answer: because applying it to a 2D vector computes "multiply the two coefficients by the two components and add" — the arithmetic form of a dot product. The next chapter shows that this number equals the projection of the vector onto some direction, scaled by that direction's length, which links "matrix multiplication" and "projection," two things that look unrelated.
+> **Reference answer**: because applying it to a 2D vector computes "multiply the two coefficients by the two components and add" — the arithmetic form of a dot product. The next chapter shows that this number equals the projection of the vector onto some direction, scaled by that direction's length, which links "matrix multiplication" and "projection," two things that look unrelated.

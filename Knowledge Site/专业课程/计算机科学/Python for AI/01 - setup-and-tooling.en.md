@@ -2,7 +2,7 @@
 slug: 01-setup-and-tooling
 title: "Setting Up: Python, VS Code and Virtual Environments"
 summary: "Chapter 1 of the long-form course: install Python and VS Code, configure extensions and the interpreter, create a project and workspace, isolate dependencies with venv, and run code in the Jupyter interactive window."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [computer-science]
 tags: [python, environment, venv, vscode, tooling]
@@ -25,23 +25,15 @@ The reasoning is direct. Getting an AI to write a snippet of Python is easy now;
 | Time | Topic |
 | --- | --- |
 | 0:00 | Positioning: the full path toward AI applications |
-| 1:43 | Course structure and study advice (handbook, speed, chapters) |
 | 4:13 | Installing Python on Windows — check Add Python to PATH |
-| 5:12 | Checking and installing Python on macOS |
 | 7:07 | Installing VS Code |
 | 8:56 | Installing the Python, Pylance and Jupyter extensions |
-| 10:52 | Setting: execute Python in the file's directory |
-| 13:56 | Creating the project folder and naming convention |
-| 16:01 | Saving the folder as a VS Code workspace |
 | 18:22 | Creating hello.py and the first print |
-| 20:15 | Selecting the Python interpreter |
 | 21:19 | Running the script: play button, shortcut, underlying command |
-| 28:01 | Adjusting explorer tree indentation |
 | 31:25 | Why virtual environments exist |
 | 34:05 | Creating a venv from the command palette; 37:04 from the terminal |
 | 38:55 | Installing requests with pip and importing it |
 | 44:35 | Installing ipykernel and enabling the Jupyter interactive window |
-| 49:51 | Chapter exercise: stand up a project from scratch |
 
 ## Why the environment comes first
 
@@ -91,6 +83,8 @@ Then change two settings:
 - `Explorer › Tree: Indent`: default 8; the instructor uses 20 for easier reading of deeper trees.
 
 Themes are cosmetic and optional.
+
+> **Design principle**: Install Python (Add to PATH on Windows), then VS Code plus the Python, Pylance and Jupyter extensions.
 
 ## Projects, workspaces and the first script
 
@@ -176,6 +170,8 @@ python -c "import sys; print(sys.executable)"
 
 The classic mistake: install packages first, create the venv afterwards. The old terminal still points at the global environment. Close it and open a new one.
 
+> **Key takeaway**: Give every project a `.venv`; confirm `(.venv)` in the prompt before installing.
+
 ## pip: the first package
 
 `pip` downloads packages from PyPI into the active environment.
@@ -197,6 +193,8 @@ print(response.status_code)
 ```
 
 If the editor still underlines the import, first confirm the interpreter. If it is correct, restarting VS Code usually clears it — that is a language-server cache issue, not a failed install.
+
+> **Pitfall**: `pip install` adds packages, `import` uses them; `ModuleNotFoundError` usually means the wrong interpreter or environment.
 
 ## The Jupyter interactive window
 
@@ -226,10 +224,7 @@ The interactive window keeps state in memory: variables exist only in the sessio
 
 ## Takeaways
 
-- Install Python (Add to PATH on Windows), then VS Code plus the Python, Pylance and Jupyter extensions.
 - Use kebab-case project folders; save the opened folder as `.code-workspace`.
-- Give every project a `.venv`; confirm `(.venv)` in the prompt before installing.
-- `pip install` adds packages, `import` uses them; `ModuleNotFoundError` usually means the wrong interpreter or environment.
 - The play button simply assembles a `python <file>` command.
 - Use the interactive window for exploration and the terminal for full runs.
 
@@ -237,23 +232,23 @@ The interactive window keeps state in memory: variables exist only in the sessio
 
 **1. Project A needs version 1.0 of a package and project B needs 2.0. What happens with one global Python, and how does a virtual environment prevent it?**
 
-Reference answer: A global environment has a single `site-packages`, so only one version of a package can exist. Installing 2.0 for B overwrites 1.0, and A may break on its next run because of API changes — in a project you did not touch, which makes diagnosis hard. A virtual environment gives each project its own interpreter copy and `site-packages`: A's `.venv` holds 1.0, B's holds 2.0, and each `import` resolves inside its own directory.
+> **Reference answer**: A global environment has a single `site-packages`, so only one version of a package can exist. Installing 2.0 for B overwrites 1.0, and A may break on its next run because of API changes — in a project you did not touch, which makes diagnosis hard. A virtual environment gives each project its own interpreter copy and `site-packages`: A's `.venv` holds 1.0, B's holds 2.0, and each `import` resolves inside its own directory.
 
 **2. What is the difference between the play button and running `python hello.py` in a terminal?**
 
-Reference answer: There is no essential difference. The button runs an equivalent command: change to the project directory, then execute the file's absolute path with the interpreter recorded for the workspace. Two differences remain: the button uses the interpreter VS Code has selected (possibly inside `.venv`), while `python` in a terminal depends on PATH and whether a venv is active; and the button handles paths and working directory for you. Once that is clear, running someone else's project manually is just "pick the right interpreter and give the right path".
+> **Reference answer**: There is no essential difference. The button runs an equivalent command: change to the project directory, then execute the file's absolute path with the interpreter recorded for the workspace. Two differences remain: the button uses the interpreter VS Code has selected (possibly inside `.venv`), while `python` in a terminal depends on PATH and whether a venv is active; and the button handles paths and working directory for you. Once that is clear, running someone else's project manually is just "pick the right interpreter and give the right path".
 
 **3. After `pip install requests`, `import requests` still raises ModuleNotFoundError. What is the most likely cause, and how do you check?**
 
-Reference answer: Install and run are in different environments — the terminal was not inside `.venv` when the package was installed, so it went into the global Python, or VS Code's interpreter is not the `.venv` one. Check in order: (1) does the prompt show `(.venv)`; (2) run `python -c "import sys; print(sys.executable)"` and compare with the interpreter shown in the VS Code status bar; (3) if the environment was just created, close the old terminal and open a new one; (4) if all match, restart VS Code to clear the language-server cache.
+> **Reference answer**: Install and run are in different environments — the terminal was not inside `.venv` when the package was installed, so it went into the global Python, or VS Code's interpreter is not the `.venv` one. Check in order: (1) does the prompt show `(.venv)`; (2) run `python -c "import sys; print(sys.executable)"` and compare with the interpreter shown in the VS Code status bar; (3) if the environment was just created, close the old terminal and open a new one; (4) if all match, restart VS Code to clear the language-server cache.
 
 **4. How does the `.venv` folder relate to the system Python, and what happens if you delete it?**
 
-Reference answer: `.venv` is a project-private environment holding a Python that points at (or is copied from) a base interpreter, plus its own `site-packages`. It is created with `python -m venv .venv`, and anything installed afterwards goes only into that folder. Deleting it leaves the system Python and other projects untouched; the cost is losing the project's installed dependencies, which must be recreated and reinstalled from `requirements.txt`.
+> **Reference answer**: `.venv` is a project-private environment holding a Python that points at (or is copied from) a base interpreter, plus its own `site-packages`. It is created with `python -m venv .venv`, and anything installed afterwards goes only into that folder. Deleting it leaves the system Python and other projects untouched; the cost is losing the project's installed dependencies, which must be recreated and reinstalled from `requirements.txt`.
 
 **5. When should you use the interactive window, and when should you run the whole script in a terminal?**
 
-Reference answer: The interactive window suits exploration and debugging: line-by-line execution, visible intermediate variables, output separated from code — the fastest feedback for data work and API calls. A terminal run suits final verification: it mimics real execution, starting from fresh memory and running the file once in order, which exposes problems such as relying on variables left over from an earlier session. A common workflow is to get the logic working interactively, then confirm reproducibility with a full terminal run.
+> **Reference answer**: The interactive window suits exploration and debugging: line-by-line execution, visible intermediate variables, output separated from code — the fastest feedback for data work and API calls. A terminal run suits final verification: it mimics real execution, starting from fresh memory and running the file once in order, which exposes problems such as relying on variables left over from an earlier session. A common workflow is to get the logic working interactively, then confirm reproducibility with a full terminal run.
 
 ## How it connects
 

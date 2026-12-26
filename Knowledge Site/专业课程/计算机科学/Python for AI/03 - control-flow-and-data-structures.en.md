@@ -2,7 +2,7 @@
 slug: 03-control-flow-and-data-structures
 title: "Control Flow and Data Structures"
 summary: "Chapter 3 of the long-form course: steer programs with if/elif/else and for loops, then organise many values with lists, dictionaries, tuples and sets, including zero-based indexing and how to choose between them."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [computer-science]
 tags: [python, control-flow, lists, dictionaries, data-structures]
@@ -25,10 +25,8 @@ This closes the "Python basics" section. The instructor is candid: the material 
 | Time | Topic |
 | --- | --- |
 | 1:40:34 | `elif` chains: stop at the first match, used for grading |
-| 1:42:04 | Conditions combined with `and`/`or`/`not`; nested `if` |
 | 1:43:37 | Why loops exist: repeat without copying code |
 | 1:44:09 | `for` and `range`: the counter, zero-based indexing |
-| 1:46:27 | `range`: start, stop and step |
 | 1:47:50 | Overview of containers: list, dict, tuple, set |
 | 1:49:00 | Lists: creation, indexing, slicing |
 | 1:53:13 | Changing lists: `append`, `insert`, `remove` |
@@ -93,6 +91,8 @@ else:
 ```
 
 Deep nesting gets hard to read; beyond two levels, consider a function or an early return.
+
+> **Design principle**: `elif` chains evaluate top to bottom and stop at the first match; order them strictest first.
 
 ## Loops: write the repetition once
 
@@ -281,25 +281,26 @@ Sets are unordered and cannot be indexed; their job is de-duplication and member
 print("apple" in fruits)  # True
 ```
 
+> **Key takeaway**: Indexing starts at 0; negative indices count from the end.
+
+> **Key takeaway**: Sets: unique elements, for de-duplication and membership.
+
 ## Takeaways
 
-- `elif` chains evaluate top to bottom and stop at the first match; order them strictest first.
 - `for i in range(n)` repeats work; `range` excludes the stop value and accepts a step.
-- Indexing starts at 0; negative indices count from the end.
 - Lists: ordered and mutable, square brackets, for collections.
 - Dictionaries: key-value pairs, braces to create, brackets to read by key.
 - Tuples: immutable, for values that should not change.
-- Sets: unique elements, for de-duplication and membership.
 
 ## Check your understanding
 
 **1. Which numbers does `range(1, 6)` produce? How do you get 1 through 6, and why?**
 
-Reference answer: `range(1, 6)` yields 1, 2, 3, 4, 5 — the stop value is excluded. To include 6, write `range(1, 7)`. `range(start, stop)` is a half-open interval with length `stop - start`; that convention makes `range(n)` produce exactly n values and keeps slice and loop boundaries consistent.
+> **Reference answer**: `range(1, 6)` yields 1, 2, 3, 4, 5 — the stop value is excluded. To include 6, write `range(1, 7)`. `range(start, stop)` is a half-open interval with length `stop - start`; that convention makes `range(n)` produce exactly n values and keeps slice and loop boundaries consistent.
 
 **2. Given `nums = [10, 20, 30, 40, 50]`, what are `nums[-2]` and `nums[1:4]`?**
 
-Reference answer: `nums[-2]` is `40`, since negative indices count from the end (-1 is last, -2 is second to last). `nums[1:4]` is `[20, 30, 40]`: positions 1, 2 and 3, stopping before index 4.
+> **Reference answer**: `nums[-2]` is `40`, since negative indices count from the end (-1 is last, -2 is second to last). `nums[1:4]` is `[20, 30, 40]`: positions 1, 2 and 3, stopping before index 4.
 
 **3. Why does this print B rather than A? How do you make it print A?**
 
@@ -311,7 +312,7 @@ elif score >= 90:
     print("A")
 ```
 
-Reference answer: An `elif` chain evaluates top to bottom; 95 already satisfies `>= 80`, so B prints and later branches are skipped. Put the strictest test first: `if score >= 90: print("A")` followed by `elif score >= 80: print("B")`.
+> **Reference answer**: An `elif` chain evaluates top to bottom; 95 already satisfies `>= 80`, so B prints and later branches are skipped. Put the strictest test first: `if score >= 90: print("A")` followed by `elif score >= 80: print("B")`.
 
 **4. Which storage suits "look up an age by name", and why?**
 
@@ -320,11 +321,11 @@ people_list = [("Alice", 25), ("Dave", 30)]
 people_dict = {"Alice": 25, "Dave": 30}
 ```
 
-Reference answer: The dictionary. `people_dict["Alice"]` returns 25 directly, with roughly constant-time lookup; the list requires scanning and comparing names, which grows linearly. If the requirement were to iterate over everyone in insertion order, the list would be more natural. The access pattern decides: position-based iteration favours lists, name-based lookup favours dictionaries.
+> **Reference answer**: The dictionary. `people_dict["Alice"]` returns 25 directly, with roughly constant-time lookup; the list requires scanning and comparing names, which grows linearly. If the requirement were to iterate over everyone in insertion order, the list would be more natural. The access pattern decides: position-based iteration favours lists, name-based lookup favours dictionaries.
 
 **5. Why does `scores = {90, 85, 90}` print only two elements, and what limitation does that imply?**
 
-Reference answer: Braces without key-value pairs create a set, and sets discard duplicates, so 90 appears once. The limitation is that sets are unordered: no indexing, and iteration order is not something to rely on. Elements must also be immutable (numbers, strings, tuples), so a list cannot go into a set.
+> **Reference answer**: Braces without key-value pairs create a set, and sets discard duplicates, so 90 appears once. The limitation is that sets are unordered: no indexing, and iteration order is not something to rely on. Elements must also be immutable (numbers, strings, tuples), so a list cannot go into a set.
 
 ## How it connects
 

@@ -2,7 +2,7 @@
 slug: "19-determinant-formulas"
 title: "Determinant Formulas: The Big Formula and Cofactors"
 summary: "Write the determinant as a sum over n! permutations, then reduce it to smaller determinants with cofactors; finish with a tridiagonal example whose sequence has period six."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -28,20 +28,13 @@ Neither is practical for large matrices, but both reveal the structure. Actual c
 | Time | Topic |
 | --- | --- |
 | 0:00 | Second lecture on determinants: explicit formulas |
-| 3:15 | Determinants of diagonal matrices |
 | 6:25 | Splitting each row into one nonzero entry |
-| 9:32 | The six terms in the 3×3 case |
 | 12:33 | Signs of terms and column order |
-| 15:39 | A 4×4 anti-diagonal example |
 | 18:52 | The general formula: a sum over $n!$ terms |
-| 22:02 | Why the big formula is impractical |
 | 28:08 | Grouping terms by the first row |
 | 31:19 | The two terms containing $a_{11}$ |
-| 34:24 | The terms with $a_{12}$ and their signs |
 | 37:34 | The sign $(-1)^{i+j}$ |
-| 40:47 | An alternative route to the determinant |
 | 43:51 | The cofactor formula |
-| 47:02 | A 2×2 cofactor example |
 | 50:21 | Building the cofactor matrix |
 
 
@@ -119,15 +112,16 @@ The null space also contains $(1,-1,1,-1)$. The formula gives the number; the ro
 
 ## Cofactors: reducing $n$ to $n-1$
 
-### Grouping the big formula
+> **Derivation**: Grouping the big formula
+>
+> Group the big formula by the entries of the first row. The group containing $a_{11}$ has as its remaining factor the determinant of the matrix left after deleting row 1 and column 1:
+>
+> $$
+> a_{11}\left(a_{22}a_{33} - a_{23}a_{32}\right)
+> $$
+>
+> The group containing $a_{12}$ leaves the determinant after deleting row 1 and column 2, but with an extra minus sign. Absorbing that sign into the coefficient produces the cofactor.
 
-Group the big formula by the entries of the first row. The group containing $a_{11}$ has as its remaining factor the determinant of the matrix left after deleting row 1 and column 1:
-
-$$
-a_{11}\left(a_{22}a_{33} - a_{23}a_{32}\right)
-$$
-
-The group containing $a_{12}$ leaves the determinant after deleting row 1 and column 2, but with an extra minus sign. Absorbing that sign into the coefficient produces the cofactor.
 
 ### Definition
 
@@ -218,9 +212,11 @@ $$
 
 The example shows two things: cofactor expansion turns a high-order problem into a recurrence, and the resulting sequence can be periodic rather than growing.
 
-> **Background:** The period of six follows from the characteristic equation of $x_n = x_{n-1}-x_{n-2}$, whose roots are $e^{\pm \frac{i\pi}{3}}$. The lecture does not develop this.
+> **Background:** The period of six follows from the characteristic equation of $x_n = x_{n-1}-x_{n-2}$, whose roots are $e^{\pm \dfrac{i\pi}{3}}$. The lecture does not develop this.
 
 ## Core review
+
+> **Key takeaway**: The big formula sums over $n!$ permutations with signs given by parity; cofactor expansion along any row or column reduces order $n$ to $n-1$.
 
 - The big formula sums over permutations, $n!$ terms, signed by permutation parity.
 - The three-by-three diagonal mnemonic does not generalize.
@@ -229,6 +225,8 @@ The example shows two things: cofactor expansion turns a high-order problem into
 - The all-ones tridiagonal matrix satisfies a two-term recurrence and has period six.
 
 ## Common misconceptions
+
+> **Pitfall**: Extending the $3\times3$ diagonal mnemonic to $4\times4$, or confusing the minor $\det M_{ij}$ with the signed cofactor $C_{ij}=(-1)^{i+j}\det M_{ij}$.
 
 1. **Applying the three-by-three diagonal rule to four-by-four.** The anti-diagonal sign is positive in the $4\times4$ case.
 2. **Forgetting the cofactor sign.** $C_{ij}$ already includes $(-1)^{i+j}$; do not add another sign.
@@ -239,31 +237,31 @@ The example shows two things: cofactor expansion turns a high-order problem into
 
 **1. How many terms does a $4\times4$ determinant have, and how many are positive?**
 
-Reference answer: $4!=24$ terms, one per permutation of the column indices. The sign is the parity of the permutation, and even and odd permutations are equally many, so $12$ terms are positive and $12$ negative. In general, for $n\ge2$, each sign occurs $\dfrac{n!}{2}$ times.
+> **Reference answer**: $4!=24$ terms, one per permutation of the column indices. The sign is the parity of the permutation, and even and odd permutations are equally many, so $12$ terms are positive and $12$ negative. In general, for $n\ge2$, each sign occurs $\dfrac{n!}{2}$ times.
 
 **2. Why does the three-by-three diagonal rule fail at four-by-four? Use the anti-diagonal as the example.**
 
-Reference answer: The three-by-three rule merely describes the coincidence that, at order three, main-diagonal products come out positive and anti-diagonal products negative. At order four take the anti-diagonal product $a_{14}a_{23}a_{32}a_{41}$, i.e. the permutation $(4,3,2,1)$: swapping rows $1\leftrightarrow4$ and $2\leftrightarrow3$ returns the identity in two swaps, so $\operatorname{sgn}=(-1)^2=+1$ and the term is **positive** — the opposite of what the rule predicts. The sign depends only on permutation parity, not on which way a line is drawn.
+> **Reference answer**: The three-by-three rule merely describes the coincidence that, at order three, main-diagonal products come out positive and anti-diagonal products negative. At order four take the anti-diagonal product $a_{14}a_{23}a_{32}a_{41}$, i.e. the permutation $(4,3,2,1)$: swapping rows $1\leftrightarrow4$ and $2\leftrightarrow3$ returns the identity in two swaps, so $\operatorname{sgn}=(-1)^2=+1$ and the term is **positive** — the opposite of what the rule predicts. The sign depends only on permutation parity, not on which way a line is drawn.
 
 **3. Write the expansion of a $3\times3$ determinant along its second row, with signs marked.**
 
-Reference answer: Expanding along row 2, the signs are $(-1)^{2+j}$: minus for $j=1$, plus for $j=2$, minus for $j=3$. Hence
-$$
-\det A=-a_{21}\det M_{21}+a_{22}\det M_{22}-a_{23}\det M_{23},
-$$
-where $M_{2j}$ is the $2\times2$ matrix obtained by deleting row 2 and column $j$. For instance the cofactor of $a_{21}$ is $\begin{vmatrix}a_{12}&a_{13}\\a_{32}&a_{33}\end{vmatrix}$ preceded by a minus sign.
+> **Reference answer**: Expanding along row 2, the signs are $(-1)^{2+j}$: minus for $j=1$, plus for $j=2$, minus for $j=3$. Hence
+> $$
+> \det A=-a_{21}\det M_{21}+a_{22}\det M_{22}-a_{23}\det M_{23},
+> $$
+> where $M_{2j}$ is the $2\times2$ matrix obtained by deleting row 2 and column $j$. For instance the cofactor of $a_{21}$ is $\begin{vmatrix}a_{12}&a_{13}\\a_{32}&a_{33}\end{vmatrix}$ preceded by a minus sign.
 
 **4. In the tridiagonal recurrence, where does the minus sign on the second term come from?**
 
-Reference answer: Expand along the first row, which is $(1,1,0,\dots)$. The first entry $a_{11}=1$ contributes $+1\cdot\det A_{n-1}$. The second entry is $a_{12}=1$, whose cofactor carries $(-1)^{1+2}=-1$, so it contributes $-\det M_{12}$. Deleting row 1 and column 2 leaves a zero in the top-left corner; expanding along that row leaves only the bottom-right $(n-2)$ tridiagonal block. The minus sign comes from the cofactor sign $(-1)^{1+2}$, not from the entry.
+> **Reference answer**: Expand along the first row, which is $(1,1,0,\dots)$. The first entry $a_{11}=1$ contributes $+1\cdot\det A_{n-1}$. The second entry is $a_{12}=1$, whose cofactor carries $(-1)^{1+2}=-1$, so it contributes $-\det M_{12}$. Deleting row 1 and column 2 leaves a zero in the top-left corner; expanding along that row leaves only the bottom-right $(n-2)$ tridiagonal block. The minus sign comes from the cofactor sign $(-1)^{1+2}$, not from the entry.
 
 **5. If $\det A_4=-1$ and $\det A_5=0$, find $\det A_6$.**
 
-Reference answer: With $\det A_n=\det A_{n-1}-\det A_{n-2}$ and $n=6$,
-$$
-\det A_6=\det A_5-\det A_4=0-(-1)=1 .
-$$
-This matches the period-6 sequence $1,0,-1,-1,0,1,\dots$: indeed $\det A_6=\det A_1=1$.
+> **Reference answer**: With $\det A_n=\det A_{n-1}-\det A_{n-2}$ and $n=6$,
+> $$
+> \det A_6=\det A_5-\det A_4=0-(-1)=1 .
+> $$
+> This matches the period-6 sequence $1,0,-1,-1,0,1,\dots$: indeed $\det A_6=\det A_1=1$.
 
 ## How this connects
 

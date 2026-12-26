@@ -2,7 +2,7 @@
 slug: 03-calculus-and-linear-algebra
 title: "Python在高等数学和线性代数中的应用"
 summary: "用 SymPy 和 SciPy 计算符号解、近似数值解与线性代数问题。"
-updatedAt: 2026-11-26
+updatedAt: 2026-12-26
 content_type: technical-tutorial
 sources:
   - kind: article
@@ -393,7 +393,7 @@ x - x**3/6 + x**5/120 + O(x**7)
 
 ### 5. 不定积分和定积分
 
-**例 3.10（原书 p.95）** 验证 $\displaystyle\int_0^{\pi}\sin(2x)\,dx=0$，$\displaystyle\int_0^{+\infty}\frac{\sin x}{x}\,dx=\frac{\pi}{2}$。
+**例 3.10（原书 p.95）** 验证 $\displaystyle\int_0^{\pi}\sin(2x)\,dx=0$，$\displaystyle\int_0^{+\infty}\dfrac{\sin x}{x}\,dx=\dfrac{\pi}{2}$。
 
 ```python
 # 程序文件 Pex3_10.py
@@ -406,7 +406,7 @@ print(integrate(sin(x)/x,(x,0,oo)))
 本地复现：`0` 与 `pi/2`。
 
 > **第二个积分值得多说一句**
-> $\int_0^\infty \frac{\sin x}{x}dx$ 是**条件收敛**的反常积分，原函数不能用初等函数表示（$Si(x)$ 不是初等函数）。SymPy 能给出 $\dfrac{\pi}{2}$，靠的是符号积分规则而非"求原函数再代上下限"。**这正是符号计算的价值：它能绕开"找不到原函数"的死路。** 数值方法（3.5.2）对这个积分反而棘手——被积函数在 $x\to\infty$ 时振荡衰减，`quad` 直接积到无穷会失真。
+> $\int_0^\infty \dfrac{\sin x}{x}dx$ 是**条件收敛**的反常积分，原函数不能用初等函数表示（$Si(x)$ 不是初等函数）。SymPy 能给出 $\dfrac{\pi}{2}$，靠的是符号积分规则而非"求原函数再代上下限"。**这正是符号计算的价值：它能绕开"找不到原函数"的死路。** 数值方法（3.5.2）对这个积分反而棘手——被积函数在 $x\to\infty$ 时振荡衰减，`quad` 直接积到无穷会失真。
 
 ### 6. 求解代数方程（方程组）的符号解
 
@@ -540,7 +540,7 @@ $$
 > **结果的"形"值得注意**
 > 特征根是 2 和 3，标准写法应是 $c_1e^{2x}+c_2e^{3x}$；SymPy 给的 $(c_1+c_2e^x)e^{2x}$ **完全等价**，只是把 $e^{2x}$ 提出来了。遇到"答案长得不一样"先别慌，`simplify` 或 `expand` 后再比。
 >
-> 用待定系数法可验证非齐次特解：设 $y_p=x(ax+b)e^{2x}$，代回得 $a=-\frac12$、$b=-1$，与 SymPy 的 $-\frac{x^2}{2}-x$ 一致。
+> 用待定系数法可验证非齐次特解：设 $y_p=x(ax+b)e^{2x}$，代回得 $a=-\frac12$、$b=-1$，与 SymPy 的 $-\dfrac{x^2}{2}-x$ 一致。
 
 **例 3.15（原书 p.97）** 求下列微分方程的解：(1) 初值问题 $y''-5y'+6y=0$，$y(0)=1$，$y'(0)=0$；(2) 边值问题 $y''-5y'+6y=xe^{2x}$，$y(0)=1$，$y(2)=0$。原书把第（2）问称为初值问题，两个条件实际给在不同位置，属于边值问题。
 
@@ -570,6 +570,8 @@ print("边值问题的解为: {}".format(y2))
 > `ics` 字典的键必须是方程/函数值：函数值写 `y(0):1`，**导数值要写 `diff(y(x),x).subs(x,0):0`**——即"先把导数表达式取出，再代入 0"，不能写 `y'(0)`（Python 没有这个语法）。这是 `dsolve` 初值问题最常见的卡点。
 
 ---
+
+> **关键结论**：SymPy 给出符号解与精确表达式，SciPy 给出数值解；方程求根只保证落在初值附近的局部根，换初值或多初值核对才能避免漏根。
 
 ## 3.5 高等数学问题的数值解
 
@@ -791,7 +793,7 @@ SciPy积分I3= (0.8803354170924643, 9.773686494490445e-15)
 >
 > **梯形与辛普森的结果与原书逐位一致**，`quad` 的值也与辛普森完全相同——说明原书结果可信，且辛普森在本例已达到双精度极限。
 >
-> 代码细节：`trapezoid` 里 `xi=linspace(a,b,n)` 取 $n$ 个点、步长 `h=(b-a)/(n-1)`，然后 `sum - (f(a)+f(b))/2` 实际实现了 $\frac{h}{2}[f_0+2\sum f_i+f_n]$（把首末各减一半）；`simpson` 里 `2*np.sum(xe)-f(a)-f(b)` 是把"偶数点"的系数 2 里，首末两点多余的一份减掉，从而得到式 (3.6) 的 $f_0+f_{2n}+2\sum_{i=1}^{n-1}f_{2i}$。**这两处"减掉首末"的写法，是本节最值得抄的两行技巧。**
+> 代码细节：`trapezoid` 里 `xi=linspace(a,b,n)` 取 $n$ 个点、步长 `h=(b-a)/(n-1)`，然后 `sum - (f(a)+f(b))/2` 实际实现了 $\dfrac{h}{2}[f_0+2\sum f_i+f_n]$（把首末各减一半）；`simpson` 里 `2*np.sum(xe)-f(a)-f(b)` 是把"偶数点"的系数 2 里，首末两点多余的一份减掉，从而得到式 (3.6) 的 $f_0+f_{2n}+2\sum_{i=1}^{n-1}f_{2i}$。**这两处"减掉首末"的写法，是本节最值得抄的两行技巧。**
 
 #### 2. 多重积分
 
@@ -923,7 +925,7 @@ $$
 
 $$
 x^*-x_1=x^*-x_0+\frac{f(x_0)}{f'(x_0)}
-\overset{(3.7)}{=}\frac{-f(x_0)-\dfrac{f''(\xi_0)}{2}(x^*-x_0)^2}{f'(x_0)}+\frac{f(x_0)}{f'(x_0)}
+\overset{(3.7)}{=}\frac{-f(x_0)-\frac{f''(\xi_0)}{2}(x^*-x_0)^2}{f'(x_0)}+\frac{f(x_0)}{f'(x_0)}
 =-\frac{f''(\xi_0)}{2f'(x_0)}(x^*-x_0)^2,
 $$
 
@@ -964,30 +966,32 @@ $$
 
 可以验证方程在区间 $(0,1)$ 上有一个零点。我们自己编写了二分法和牛顿迭代法的函数：
 
-```python
-# 程序文件 Pex3_21.py
-import numpy as np
-from scipy.optimize import fsolve
-def binary_search(f, eps, a, b):  # 二分法函数
-    c=(a+b)/2
-    while np.abs(f(c))>eps:
-        if f(a)*f(c)<0: b=c
-        else: a=c
-        c=(a+b)/2
-    return c
-def newton_iter(f, eps, x0, dx=1E-8):  # 牛顿迭代法函数
-    def diff(f, dx=dx):   # 求数值导数函数
-        return lambda x: (f(x+dx)-f(x-dx))/(2*dx)
-    df=diff(f,dx)
-    x1=x0-f(x0)/df(x0)
-    while np.abs(x1-x0)>=eps:
-        x1, x0=x1-f(x1)/df(x1), x1
-    return x1
-f=lambda x: x**3+1.1*x**2+0.9*x-1.4
-print("二分法求得的根为: ", binary_search(f,1E-6,0,1))
-print("牛顿迭代法求得的根为: ",newton_iter(f,1E-6,0))
-print("直接调用SciPy求得的根为: ",fsolve(f,0))
-```
+> **完整代码：3. 用 SciPy 工具库求解非线性方程（方程组）**
+>
+> ```python
+> # 程序文件 Pex3_21.py
+> import numpy as np
+> from scipy.optimize import fsolve
+> def binary_search(f, eps, a, b):  # 二分法函数
+>     c=(a+b)/2
+>     while np.abs(f(c))>eps:
+>         if f(a)*f(c)<0: b=c
+>         else: a=c
+>         c=(a+b)/2
+>     return c
+> def newton_iter(f, eps, x0, dx=1E-8):  # 牛顿迭代法函数
+>     def diff(f, dx=dx):   # 求数值导数函数
+>         return lambda x: (f(x+dx)-f(x-dx))/(2*dx)
+>     df=diff(f,dx)
+>     x1=x0-f(x0)/df(x0)
+>     while np.abs(x1-x0)>=eps:
+>         x1, x0=x1-f(x1)/df(x1), x1
+>     return x1
+> f=lambda x: x**3+1.1*x**2+0.9*x-1.4
+> print("二分法求得的根为: ", binary_search(f,1E-6,0,1))
+> print("牛顿迭代法求得的根为: ",newton_iter(f,1E-6,0))
+> print("直接调用SciPy求得的根为: ",fsolve(f,0))
+> ```
 
 运行结果（原书 p.106）：
 
@@ -1081,7 +1085,7 @@ print("极小点为: {}, 极小值为: {}".format(x0,f(x0)))
 > **这一例原书**没有印出运行结果**，但它是最有教学价值的一例**
 > `fminbound(f,0,3)` 是**有界**搜索，给出区间内的全局最小点 $1.80262$；`fmin(f,0)` 是**无约束局部**搜索，只给"从 0 出发能走到的最小点"。
 >
-> 由于 $f'(x)=e^x(\cos 2x-2\sin 2x)$，令其为 0 得 $\tan 2x=\frac12$，即 $x=0.2318+\frac{k\pi}{2}$。其中**极小点**在 $x=0.2318-\frac{\pi}{2}=-1.3390$ 与 $x=0.2318+\frac{\pi}{2}=1.8026$ 处。所以从 $x_0=0$ 出发会向左滑到 $-1.3390$，得 $f=-0.2344$——**这是个局部极小，不是全局最小**。
+> 由于 $f'(x)=e^x(\cos 2x-2\sin 2x)$，令其为 0 得 $\tan 2x=\frac12$，即 $x=0.2318+\dfrac{k\pi}{2}$。其中**极小点**在 $x=0.2318-\dfrac{\pi}{2}=-1.3390$ 与 $x=0.2318+\dfrac{\pi}{2}=1.8026$ 处。所以从 $x_0=0$ 出发会向左滑到 $-1.3390$，得 $f=-0.2344$——**这是个局部极小，不是全局最小**。
 >
 > 本地以 Nelder-Mead 一维实现（模拟 `fmin` 从 0 出发，初始单纯形步长 $2.5\times10^{-4}$）复现：收敛到 $x=-1.3390$，$f=-0.23444$。用 $4\times10^5$ 点密扫确认局部极小只有两处：$(-1.3390,-0.2344)$ 与 $(1.8026,-5.4252)$。
 >
@@ -1125,6 +1129,8 @@ print("极小点为: {}, 极小值为: {}".format(x0.x,x0.fun))
 
 > **关于 `method` 的默认值**
 > 原书列了 14 种算法。`method=None` 时，`minimize` 对无约束且无边界的问题选 BFGS，未提供梯度时用数值差分。仅有变量边界时选 L-BFGS-B，有一般约束时选 SLSQP。对比算法时应显式指定 `method`。
+
+> **易错点**：符号结果转数值画图前先用 `lambdify`；`scipy.misc` 等旧接口已移除，改用 `scipy.integrate`、`scipy.optimize` 与 `scipy.special` 下的对应函数。
 
 ## 3.6 线性代数问题的符号解和数值解
 
@@ -1324,9 +1330,9 @@ $$
 通解
 
 $$
-\boldsymbol x=c_1\begin{bmatrix}3/2\\3/2\\1\\0\end{bmatrix}
-+c_2\begin{bmatrix}-\frac{3}{4}\\7/4\\0\\1\end{bmatrix}
-+\begin{bmatrix}5/4\\-\frac{1}{4}\\0\\0\end{bmatrix},\quad c_1,c_2\in\mathbb R .
+\boldsymbol x=c_1\begin{bmatrix}\frac{3}{2}\\ \frac{3}{2}\\1\\0\end{bmatrix}
++c_2\begin{bmatrix}-\frac{3}{4}\\\frac{7}{4}\\0\\1\end{bmatrix}
++\begin{bmatrix}\frac{5}{4}\\-\frac{1}{4}\\0\\0\end{bmatrix},\quad c_1,c_2\in\mathbb R .
 $$
 
 
@@ -1651,137 +1657,131 @@ print(ab)                        # [-0.3036  27.125]
 
 ### 3.5 分块矩阵的行列式
 
-已知 $A_1=\begin{bmatrix}1&2\\3&4\\5&6\end{bmatrix}$（3×2）、$A_2=\begin{bmatrix}1&1\\2&2\\3&4\end{bmatrix}$（3×2）、$A_3=[2\ \ 6]$、$A_4=[3\ \ 2]$，求 $A=\begin{bmatrix}A_1&A_2\\A_3&A_4\end{bmatrix}$ 的 $|A|$。
-
-**思路。** 先拼后算：SymPy 用 `A1.row_join(A2)` 横拼、`.col_join(A3.row_join(A4))` 纵拼；NumPy 用 `np.block([[A1,A2],[A3,A4]])` 或 `np.vstack([np.hstack([A1,A2]), np.hstack([A3,A4])])`。拼出的 $A$ 是 4×4：
-
-$$
-A=\begin{bmatrix}1&2&1&1\\3&4&2&2\\5&6&3&4\\2&6&3&2\end{bmatrix}.
-$$
-
-
-🧩 复核：$|A|=0$、$R(A)=3$（本次计算），即拼出的 4×4 矩阵**降秩**：第 3 列恰是第 2 列的一半（$[1,2,3,3]^{\mathrm T}=\tfrac12[2,4,6,6]^{\mathrm T}$），所以行列式必为 0。**这道题的教学点其实是“分块拼接的顺序”**：`row_join`／`col_join` 的维度必须对齐：$A_1,A_2$ 都是 3×2，先横拼成 3×4；$A_3,A_4$ 都是 1×2，先横拼成 1×4；两次横拼的结果再纵拼，才能得到 4×4。顺带提醒“分块拼出来的矩阵是否可逆，与分块本身无关，取决于拼出的整阵秩”。
+> **参考答案**
+>
+> **思路。** 先拼后算：SymPy 用 `A1.row_join(A2)` 横拼、`.col_join(A3.row_join(A4))` 纵拼；NumPy 用 `np.block([[A1,A2],[A3,A4]])` 或 `np.vstack([np.hstack([A1,A2]), np.hstack([A3,A4])])`。拼出的 $A$ 是 4×4：
+>
+> $$
+> A=\begin{bmatrix}1&2&1&1\\3&4&2&2\\5&6&3&4\\2&6&3&2\end{bmatrix}.
+> $$
+>
+>
+> 🧩 复核：$|A|=0$、$R(A)=3$（本次计算），即拼出的 4×4 矩阵**降秩**：第 3 列恰是第 2 列的一半（$[1,2,3,3]^{\mathrm T}=\tfrac12[2,4,6,6]^{\mathrm T}$），所以行列式必为 0。**这道题的教学点其实是“分块拼接的顺序”**：`row_join`／`col_join` 的维度必须对齐：$A_1,A_2$ 都是 3×2，先横拼成 3×4；$A_3,A_4$ 都是 1×2，先横拼成 1×4；两次横拼的结果再纵拼，才能得到 4×4。顺带提醒“分块拼出来的矩阵是否可逆，与分块本身无关，取决于拼出的整阵秩”。
 
 ### 3.6 两个线性方程组
 
-（1）齐次：
-
-$$
-\begin{cases}
-x_1+2x_2+x_3-x_4=0,\\
-3x_1+6x_2-x_3-3x_4=0,\\
-5x_1+10x_2+x_3-5x_4=0.
-\end{cases}
-$$
-
-
-**思路。** `A.rank()` 判秩；若 $R(A)=r<n$，用 `nullspace()` 取 $n-r$ 个基向量。🧩 复核：$R(A)=2$，基础解系可取
-
-$$
-\boldsymbol\xi_1=[-2,1,0,0]^{\mathrm T},\qquad \boldsymbol\xi_2=[1,0,0,1]^{\mathrm T},
-$$
-
-
-通解 $\boldsymbol x=c_1\boldsymbol\xi_1+c_2\boldsymbol\xi_2$。注意第 2 行是第 1 行的 3 倍、第 3 行是第 1 行的 5 倍，所以秩只有 2。
-
-（2）非齐次：
-
-$$
-\begin{cases}
-2x+y-z+w=1,\\
-4x+2y-2z+w=2,\\
-2x+y-z-w=1.
-\end{cases}
-$$
-
-
-**思路。** 构造增广阵后 `rref`。🧩 复核：$R(A)=R(A,\boldsymbol b)=2<4$，行最简形为
-
-$$
-\begin{bmatrix}1&\frac{1}{2}&-\frac{1}{2}&0&\frac{1}{2}\\0&0&0&1&0\\0&0&0&0&0\end{bmatrix},
-$$
-
-
-故 $x=\tfrac12-\tfrac12y+\tfrac12z,\ w=0$，通解 $x=\tfrac12-\tfrac12c_1+\tfrac12c_2,\ y=c_1,\ z=c_2,\ w=0$。也可用 `pinv` 取最小范数解，但**不能用 `inv`**（矩阵不满秩，会报错）。
+> **参考答案**
+>
+> **思路。** `A.rank()` 判秩；若 $R(A)=r<n$，用 `nullspace()` 取 $n-r$ 个基向量。🧩 复核：$R(A)=2$，基础解系可取
+>
+> $$
+> \boldsymbol\xi_1=[-2,1,0,0]^{\mathrm T},\qquad \boldsymbol\xi_2=[1,0,0,1]^{\mathrm T},
+> $$
+>
+>
+> 通解 $\boldsymbol x=c_1\boldsymbol\xi_1+c_2\boldsymbol\xi_2$。注意第 2 行是第 1 行的 3 倍、第 3 行是第 1 行的 5 倍，所以秩只有 2。
+>
+> （2）非齐次：
+>
+> $$
+> \begin{cases}
+> 2x+y-z+w=1,\\
+> 4x+2y-2z+w=2,\\
+> 2x+y-z-w=1.
+> \end{cases}
+> $$
+>
+>
+> **思路。** 构造增广阵后 `rref`。🧩 复核：$R(A)=R(A,\boldsymbol b)=2<4$，行最简形为
+>
+> $$
+> \begin{bmatrix}1&\frac{1}{2}&-\frac{1}{2}&0&\frac{1}{2}\\0&0&0&1&0\\0&0&0&0&0\end{bmatrix},
+> $$
+>
+>
+> 故 $x=\tfrac12-\tfrac12y+\tfrac12z,\ w=0$，通解 $x=\tfrac12-\tfrac12c_1+\tfrac12c_2,\ y=c_1,\ z=c_2,\ w=0$。也可用 `pinv` 取最小范数解，但**不能用 `inv`**（矩阵不满秩，会报错）。
 
 ### 3.7 先判解的情况，再求对应解
 
-**（1）**
-
-$$
-\begin{cases}
-4x_1+2x_2-x_3=2,\\
-3x_1-x_2+2x_3=10,\\
-11x_1+3x_2=8.
-\end{cases}
-$$
-
-
-**思路与结论。** 先算 $R(A)$ 与 $R(A,\boldsymbol b)$。🧩 复核：$R(A)=2$、$R(A,\boldsymbol b)=3$，属**无解**情形，应求最小二乘解。但这里 $A$ 列不满秩（3 个未知数、秩 2），所以最小二乘解**不唯一**：`lstsq`／`pinv` 给出最小范数的那一个
-
-$$
-\boldsymbol x=[1.2130,\ -1.4478,\ 1.9565]^{\mathrm T},\qquad \|A\boldsymbol x-\boldsymbol b\|_2=2.4495\ (\text{SSE}=6).
-$$
-
-
-⚠️ 这正好暴露一个常见误解：**“无解 ⇒ 最小二乘解唯一”是错的**，唯一性需要 $A$ 列满秩（如例 3.38）。判完秩后，还要再判一次 $R(A)$ 是否等于未知数个数。
-
-**（2）**
-
-$$
-\begin{cases}
-2x+3y+z=4,\\
-x-2y+4z=-5,\\
-3x+8y-2z=13,\\
-4x-y+9z=-6.
-\end{cases}
-$$
-
-
-**思路与结论。** 4 个方程、3 个未知数。🧩 复核：$R(A)=R(A,\boldsymbol b)=2<3$，属**无穷多解**，应用 `pinv` 求最小范数解
-
-$$
-\boldsymbol x=[\frac{1}{3},\ \frac{4}{3},\ -\frac{2}{3}]^{\mathrm T},
-$$
-
-
-代回四个方程残差为 0（本次计算残差范数 $4\times10^{-15}$，即机器精度），说明它确实是精确解之一。行最简形为 $\begin{bmatrix}1&0&2&-1\\0&1&-1&2\end{bmatrix}$，故通解 $x=-1-2z,\ y=2+z$。
+> **参考答案**
+>
+> **（1）**
+>
+> $$
+> \begin{cases}
+> 4x_1+2x_2-x_3=2,\\
+> 3x_1-x_2+2x_3=10,\\
+> 11x_1+3x_2=8.
+> \end{cases}
+> $$
+>
+>
+> **思路与结论。** 先算 $R(A)$ 与 $R(A,\boldsymbol b)$。🧩 复核：$R(A)=2$、$R(A,\boldsymbol b)=3$，属**无解**情形，应求最小二乘解。但这里 $A$ 列不满秩（3 个未知数、秩 2），所以最小二乘解**不唯一**：`lstsq`／`pinv` 给出最小范数的那一个
+>
+> $$
+> \boldsymbol x=[1.2130,\ -1.4478,\ 1.9565]^{\mathrm T},\qquad \|A\boldsymbol x-\boldsymbol b\|_2=2.4495\ (\text{SSE}=6).
+> $$
+>
+>
+> ⚠️ 这正好暴露一个常见误解：**“无解 ⇒ 最小二乘解唯一”是错的**，唯一性需要 $A$ 列满秩（如例 3.38）。判完秩后，还要再判一次 $R(A)$ 是否等于未知数个数。
+>
+> **（2）**
+>
+> $$
+> \begin{cases}
+> 2x+3y+z=4,\\
+> x-2y+4z=-5,\\
+> 3x+8y-2z=13,\\
+> 4x-y+9z=-6.
+> \end{cases}
+> $$
+>
+>
+> **思路与结论。** 4 个方程、3 个未知数。🧩 复核：$R(A)=R(A,\boldsymbol b)=2<3$，属**无穷多解**，应用 `pinv` 求最小范数解
+>
+> $$
+> \boldsymbol x=[\frac{1}{3},\ \frac{4}{3},\ -\frac{2}{3}]^{\mathrm T},
+> $$
+>
+>
+> 代回四个方程残差为 0（本次计算残差范数 $4\times10^{-15}$，即机器精度），说明它确实是精确解之一。行最简形为 $\begin{bmatrix}1&0&2&-1\\0&1&-1&2\end{bmatrix}$，故通解 $x=-1-2z,\ y=2+z$。
 
 ### 3.8 特征值与特征向量
 
-$$
-A=\begin{bmatrix}6&2&4\\2&3&2\\4&2&6\end{bmatrix}.
-$$
-
-
-**思路。** `A.eigenvals()` 与 `A.eigenvects()`；对称矩阵必有实特征值、特征向量可取正交。🧩 复核：$\lambda_1=11$（单根），$\lambda_2=\lambda_3=2$（二重）；对应特征向量
-
-$$
-\lambda=11:\ [1,\ \frac{1}{2},\ 1]^{\mathrm T};\qquad
-\lambda=2:\ [-\frac{1}{2},\ 1,\ 0]^{\mathrm T},\ [-1,\ 0,\ 1]^{\mathrm T}.
-$$
-
-
-验证方法：`(A - 11*eye(3)).det() == 0`，或逐列检查 $A\boldsymbol\xi=\lambda\boldsymbol\xi$。注意 $11+2+2=15$，恰等于 $\operatorname{tr}(A)=6+3+6=15$，可作为快速自查（特征值之和等于迹）。
+> **参考答案**
+>
+> **思路。** `A.eigenvals()` 与 `A.eigenvects()`；对称矩阵必有实特征值、特征向量可取正交。🧩 复核：$\lambda_1=11$（单根），$\lambda_2=\lambda_3=2$（二重）；对应特征向量
+>
+> $$
+> \lambda=11:\ [1,\ \frac{1}{2},\ 1]^{\mathrm T};\qquad
+> \lambda=2:\ [-\frac{1}{2},\ 1,\ 0]^{\mathrm T},\ [-1,\ 0,\ 1]^{\mathrm T}.
+> $$
+>
+>
+> 验证方法：`(A - 11*eye(3)).det() == 0`，或逐列检查 $A\boldsymbol\xi=\lambda\boldsymbol\xi$。注意 $11+2+2=15$，恰等于 $\operatorname{tr}(A)=6+3+6=15$，可作为快速自查（特征值之和等于迹）。
 
 ### 3.9 二次型的正交标准形
 
-原书 p.121 给出的标准形是 $y_2^2+2y_3^2$。把题目中的两个 $x_1x_2$ 项合并后，对称矩阵的对角元均为 1，三个上三角非对角元依次为 $a+1,1,b$。
-
-目标特征值为 $0,1,2$。由二阶主子式之和等于特征值两两乘积之和，得到
-
-$$
-3-\bigl[(a+1)^2+1+b^2\bigr]=2.
-$$
-
-因此 $a=-1,b=0$。取对应特征值 $0,1,2$ 的单位特征向量作为 $Q$ 的列，即 $(1,0,-1)^{\mathrm T}/\sqrt 2$、$(0,1,0)^{\mathrm T}$、$(1,0,1)^{\mathrm T}/\sqrt 2$。代入 $x=Qy$ 即得题设标准形。
+> **参考答案**
+>
+> 原书 p.121 给出的标准形是 $y_2^2+2y_3^2$。把题目中的两个 $x_1x_2$ 项合并后，对称矩阵的对角元均为 1，三个上三角非对角元依次为 $a+1,1,b$。
+>
+> 目标特征值为 $0,1,2$。由二阶主子式之和等于特征值两两乘积之和，得到
+>
+> $$
+> 3-\bigl[(a+1)^2+1+b^2\bigr]=2.
+> $$
+>
+> 因此 $a=-1,b=0$。取对应特征值 $0,1,2$ 的单位特征向量作为 $Q$ 的列，即 $\dfrac{(1,0,-1)^{\mathrm T}}{\sqrt 2}$、$(0,1,0)^{\mathrm T}$、$\dfrac{(1,0,1)^{\mathrm T}}{\sqrt 2}$。代入 $x=Qy$ 即得题设标准形。
 
 ### 3.15 减速伞与跑道长度
 
-原题设阻力与速度成正比，$m\dot v=-kv$。用 $\dot x=v$ 消去时间，在速度为正的阶段有 $m\,\dfrac{dv}{dx}=-k$。第一架飞机在 500 m 内从 800 km/h 减至 100 km/h，速度换成 m/s 后得到
-
-$$
-k=\frac{5000(800-100)}{3.6\times500}\approx 1944.44\ \mathrm{kg/s}.
-$$
-
-第二架飞机的极限滑行距离为 $\dfrac{8000(\dfrac{600}{3.6})}{k}\approx685.7\ \mathrm m$，小于题设的 1200 m。在仅计入题设阻力的模型中，速度趋近于零时的滑行距离满足跑道长度条件。
+> **参考答案**
+>
+> 原题设阻力与速度成正比，$m\dot v=-kv$。用 $\dot x=v$ 消去时间，在速度为正的阶段有 $m\,\dfrac{dv}{dx}=-k$。第一架飞机在 500 m 内从 800 km/h 减至 100 km/h，速度换成 m/s 后得到
+>
+> $$
+> k=\frac{5000(800-100)}{3.6\times500}\approx 1944.44\ \mathrm{kg/s}.
+> $$
+>
+> 第二架飞机的极限滑行距离为 $\dfrac{8000(\dfrac{600}{3.6})}{k}\approx685.7\ \mathrm m$，小于题设的 1200 m。在仅计入题设阻力的模型中，速度趋近于零时的滑行距离满足跑道长度条件。

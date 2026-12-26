@@ -2,7 +2,7 @@
 slug: "08-supervised-fine-tuning"
 title: "Supervised Fine-Tuning for Agents: Turning Trajectories into Signal"
 summary: "SFT is the cold start for agent training: render a full trajectory as one token sequence, compute loss only on assistant tokens, and let data source, filtering, and mixture decide what the model learns."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "ai-agents"
@@ -39,23 +39,14 @@ In a public pipeline such as Kimi K3, the order is SFT to initialize agentic cap
 | --- | --- |
 | 0:00 | Opening: where SFT sits in the agent training pipeline |
 | 5:21 | SFT as the cold start before RL: tool calls, long conversations, observation format |
-| 10:50 | What a training trajectory keeps: model outputs, tool calls, observations |
 | 15:54 | Loss mask versus context-only: assistant header, end-of-turn, reasoning blocks |
-| 17:02 | Whether reasoning blocks are trained; Balanced SFT rebalances reasoning against action |
 | 20:06 | Mixing data by capability: STEM/coding, general agency, helpfulness and safety |
-| 24:34 | SWE-Gym: keeping only runs that pass their tests |
-| 25:07 | Scaling trajectory count and where it saturates |
 | 26:22 | Passing tests is not enough: redundant rerun loops and other bad behaviour |
-| 27:26 | Filtering by trajectory length and turn count (drop runs under five turns) |
 | 29:10 | Choosing the teacher: the strongest model is not always the best teacher |
 | 31:49 | Task source changes results more than any other choice |
-| 37:15 | Cover the abilities you need; Agent Data Protocol standardizes trajectory format |
-| 39:13 | Converting the unified format into the target agent's format |
 | 41:09 | Pre-training checks: tool calls parse, conversations end correctly |
 | 42:20 | Controlled study: same harness, same model, same evaluation format |
-| 52:42 | Evaluate abilities you were not optimizing for, instead of gaming one benchmark |
 | 57:48 | K2 Horizon: further fine-tuning rounds after SFT and RL |
-| 1:02:51 | Questions and discussion |
 
 ## Three ways to update an agent
 
@@ -89,6 +80,10 @@ This is teacher-forced imitation learning: at training time the model sees the r
 2. **End-of-turn is not one event.** It means ending the message, ending the tool call, and finishing the task. Kimi K3's template separates them into distinct special tokens so the model can learn when to stop.
 3. **Whether reasoning tokens count toward loss** is a model-specific choice. Reasoning is often very long; if it dominates the loss, the model may learn to think at length without acting correctly. Work such as Balanced SFT rebalances reasoning against tool calls.
 4. **Template drift is fatal.** The training template must match the serving template exactly, down to whitespace. If serving appends a conditional thinking block to history, earlier assistant turns no longer have the same prefix and the tool loop breaks.
+
+> **Key takeaway**: SFT is the cold start for agent training, not the finish line.
+
+> **Key takeaway**: The trajectory becomes one token sequence; loss falls only on assistant tokens.
 
 ## What a trajectory actually teaches
 
@@ -139,6 +134,8 @@ Choose a teacher by whether the student can learn from it, not by leaderboard ra
 ### Task source matters more than hyperparameters
 
 The same study found task source to have the largest effect: SWE-Smith contributed most to SWE-bench Verified and less to Terminal Bench. **Pick the right task sources first**, then tune everything else.
+
+> **Design principle**: Choose task sources and teachers before scaling.
 
 ## A concrete data-selection question
 
@@ -210,36 +207,42 @@ Three conclusions:
 
 SFT is best understood as building a strong enough prior that RL has something worth sharpening.
 
+> **Architecture comparison: SFT versus RL**
+>
+> | Dimension | SFT | RL |
+> | --- | --- | --- |
+> | Goal | Imitate demonstration trajectories | Maximize task return |
+> | Data | Successful or filtered trajectories | Trajectories sampled by the model with rewards |
+> | Strength | Stable cold start; learns format and tool calls | Can surpass demonstrations and explore multiple strategies |
+> | Risk | Distribution shift and bad habits | Unreliable rewards and high variance |
+
 ## Takeaways
 
-- SFT is the cold start for agent training, not the finish line.
-- The trajectory becomes one token sequence; loss falls only on assistant tokens.
 - Data source, filtering, and task distribution matter more than most hyperparameters.
 - Successful trajectories can carry bad habits; turn-count filtering is cheap but coarse.
 - Training loss cannot replace evaluation; deployment reaches states training never saw.
-- Choose task sources and teachers before scaling.
 
 ## Check your understanding
 
 **1. Why compute loss only on assistant tokens? What does training on observations gain and risk?**
 
-Reference answer: The loss sits only on assistant tokens because those are the tokens the model must produce at deployment — reasoning, tool calls, the final answer, and the stop token. System, user and observation tokens are conditions, not actions; the model never generates them. Training on observations would arguably teach a weak world model of what tool outputs look like, but the risk is worse: the model may learn to fabricate tool results rather than wait for them as the lecture insists, and long observation spans would dominate the loss and crowd out the action signal.
+> **Reference answer**: The loss sits only on assistant tokens because those are the tokens the model must produce at deployment — reasoning, tool calls, the final answer, and the stop token. System, user and observation tokens are conditions, not actions; the model never generates them. Training on observations would arguably teach a weak world model of what tool outputs look like, but the risk is worse: the model may learn to fabricate tool results rather than wait for them as the lecture insists, and long observation spans would dominate the loss and crowd out the action signal.
 
 **2. A trajectory passed the unit tests — why might it still be bad SFT data?**
 
-Reference answer: Because the loss copies every action indiscriminately, and passing the tests does not make the process clean. The lecture's examples: an edit-one-line / rerun-test loop across many turns, leftover `print` statements in the final patch, verbose narration and repeated commands. Those habits are learned alongside the correct fix. Two further risks: a teacher whose distribution is too far from the student produces trajectories that are correct but hard to imitate (GPT-5.3 Codex was the worst teacher in the OpenHands Agent study), and trajectories carry system conventions that may not transfer to another scaffold.
+> **Reference answer**: Because the loss copies every action indiscriminately, and passing the tests does not make the process clean. The lecture's examples: an edit-one-line / rerun-test loop across many turns, leftover `print` statements in the final patch, verbose narration and repeated commands. Those habits are learned alongside the correct fix. Two further risks: a teacher whose distribution is too far from the student produces trajectories that are correct but hard to imitate (GPT-5.3 Codex was the worst teacher in the OpenHands Agent study), and trajectories carry system conventions that may not transfer to another scaffold.
 
 **3. How do the curves for more samples and wider task distribution differ?**
 
-Reference answer: With a fixed task set and only more samples per task, accuracy rises and then saturates, and smaller models saturate earlier — the SWE-Gym experiments ended limited by sampling compute, not by task count. In the paired comparison, the same 10k data points of continued sampling from the same distribution flatten out, while adding new tasks or synthetic augmentation keeps rising. So breadth beats volume; the course's empirical advice is to mix 4–8 sources.
+> **Reference answer**: With a fixed task set and only more samples per task, accuracy rises and then saturates, and smaller models saturate earlier — the SWE-Gym experiments ended limited by sampling compute, not by task count. In the paired comparison, the same 10k data points of continued sampling from the same distribution flatten out, while adding new tasks or synthetic augmentation keeps rising. So breadth beats volume; the course's empirical advice is to mix 4–8 sources.
 
 **4. Why does template drift break the tool loop?**
 
-Reference answer: The chat template renders the whole trajectory into one string, and the model learns the next-token distribution under that exact prefix; the training template must match serving exactly, down to whitespace. If serving appends a conditional thinking block to the history, the prefix of earlier assistant turns changes, the input distribution no longer matches training, and the learned pattern of "emit a tool call, wait for the observation, continue" breaks — the tool loop fails.
+> **Reference answer**: The chat template renders the whole trajectory into one string, and the model learns the next-token distribution under that exact prefix; the training template must match serving exactly, down to whitespace. If serving appends a conditional thinking block to the history, the prefix of earlier assistant turns changes, the input distribution no longer matches training, and the learned pattern of "emit a tool call, wait for the observation, continue" breaks — the tool loop fails.
 
 **5. Why is SFT bounded by the teacher? What are the alternatives when no stronger teacher exists?**
 
-Reference answer: SFT is teacher-forced imitation learning, so the model can only learn behaviours and quality present in the demonstrations; the data matrix puts "strong model generates, verifier filters" at the heart of most agent SFT, which makes teacher capability and coverage the ceiling. A stronger teacher is not automatically a better one either — too large a distribution gap shrinks the gain. Alternatives without a stronger teacher: self-distillation (the model generates its own trajectories), expert iteration (filter its own successful rollouts with a verifier, covered later), shifting emphasis to RL, and widening task sources rather than piling up samples.
+> **Reference answer**: SFT is teacher-forced imitation learning, so the model can only learn behaviours and quality present in the demonstrations; the data matrix puts "strong model generates, verifier filters" at the heart of most agent SFT, which makes teacher capability and coverage the ceiling. A stronger teacher is not automatically a better one either — too large a distribution gap shrinks the gain. Alternatives without a stronger teacher: self-distillation (the model generates its own trajectories), expert iteration (filter its own successful rollouts with a verifier, covered later), shifting emphasis to RL, and widening task sources rather than piling up samples.
 
 ## How this connects to the course
 

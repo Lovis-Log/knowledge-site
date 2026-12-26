@@ -2,7 +2,7 @@
 slug: "04-exceptions"
 title: "异常：为出错的那一天提前写代码"
 summary: "CS50P 第 3 周：区分语法错误与运行时错误，用 try / except 捕获 ValueError，理解 else 与 try 的最小区间，再借 while True 与自定义 get_int 把「反复追问直到输入正确」封装成可复用函数。"
-updatedAt: "2026-11-01"
+updatedAt: "2026-12-26"
 content_type: video-course
 categories: [computer-science]
 tags:
@@ -32,24 +32,15 @@ sources:
 | 时间 | 内容 |
 | --- | --- |
 | 4:07:34 | 本周主题：什么算异常 |
-| 4:08:05 | 语法错误：未闭合的字符串字面量 |
 | 4:09:28 | 语法错误必须自己修，无法被捕获 |
 | 4:10:36 | `number.py`：`int(input(...))` 的隐患 |
-| 4:13:27 | 边界测试：0、负数、以及 `cat` |
 | 4:14:09 | `ValueError`：invalid literal for int() |
 | 4:16:05 | `try` / `except ValueError` |
 | 4:19:00 | 能不能什么都不写、捕获所有错误？（不推荐） |
 | 4:20:29 | `try` 的范围应当只包住会出错的那一行 |
-| 4:21:38 | 移动 `print` 之后出现的 `NameError` |
 | 4:25:52 | `try` / `except` / `else`：成功才继续 |
 | 4:29:41 | 用 `while True` 反复追问，而不是直接退出 |
-| 4:33:40 | `break` 的位置与 `return` 的关系 |
-| 4:36:44 | 两种写法都合理：可读性 vs 最小尝试范围 |
 | 4:37:07 | 封装 `get_int()` |
-| 4:40:39 | 用 `return` 代替 `break` 再 `return` |
-| 4:42:48 | `pass`：捕获但静默忽略 |
-| 4:48:47 | 给 `get_int` 加 `prompt` 参数 |
-| 4:51:08 | `raise` 预告 |
 
 ## 两类错误
 
@@ -87,6 +78,8 @@ ValueError: invalid literal for int() with base 10: 'cat'
 这类错误发生在运行时，因此可以在代码里提前布置处理逻辑。
 
 > **一句话总结：** 语法错误是「你写错了」，运行时错误是「世界没按你预想的方式运行」。
+
+> **易错点**：语法错误无法被捕获，必须改代码；运行时错误可以在代码里处理。
 
 ## try / except
 
@@ -162,6 +155,10 @@ NameError: name 'x' is not defined
 
 `else` 正是为了解决这个问题：**只有 `try` 成功时才执行**。
 
+> **关键结论**：`try` / `except` 把可能失败的代码与失败后的处理分开。
+
+> **易错点**：不要写裸 `except:`；明确列出错误类型。
+
 ## 用循环反复追问
 
 上面的程序遇到错误就结束，对用户不友好。更合理的做法是继续问：
@@ -204,14 +201,12 @@ def main():
     x = get_int("What's x? ")
     print(f"x is {x}")
 
-
 def get_int(prompt):
     while True:
         try:
             return int(input(prompt))
         except ValueError:
             pass
-
 
 main()
 ```
@@ -266,10 +261,7 @@ else:
 
 ## 本章结论
 
-- 语法错误无法被捕获，必须改代码；运行时错误可以在代码里处理。
 - `ValueError` 表示「值不合法」，`int("cat")` 就会触发。
-- `try` / `except` 把可能失败的代码与失败后的处理分开。
-- 不要写裸 `except:`；明确列出错误类型。
 - `try` 只包住真正可能出错的行。
 - 赋值是最后一步：右边出错，左边就没有值，后续访问会得到 `NameError`。
 - `else` 只在 `try` 成功时执行，与 `try` 绑定。
@@ -291,34 +283,34 @@ except ValueError:
 print(f"x is {x}")
 ```
 
-参考答案：会抛出 `NameError: name 'x' is not defined`。因为 `x = int(input(...))` 的执行顺序是先计算右边：`int("cat")` 抛出 `ValueError`，异常打断了这一行，右边的值没有产生，赋值从未发生，`x` 也就从未被创建。`except` 只是接住错误，并没有给 `x` 任何值。
-
-修法是用 `else`，让打印只在成功时执行：
-
-```python
-try:
-    x = int(input("What's x? "))
-except ValueError:
-    print("x is not an integer")
-else:
-    print(f"x is {x}")
-```
+> **参考答案**：会抛出 `NameError: name 'x' is not defined`。因为 `x = int(input(...))` 的执行顺序是先计算右边：`int("cat")` 抛出 `ValueError`，异常打断了这一行，右边的值没有产生，赋值从未发生，`x` 也就从未被创建。`except` 只是接住错误，并没有给 `x` 任何值。
+>
+> 修法是用 `else`，让打印只在成功时执行：
+>
+> ```python
+> try:
+>     x = int(input("What's x? "))
+> except ValueError:
+>     print("x is not an integer")
+> else:
+>     print(f"x is {x}")
+> ```
 
 **2. `else` 是与 `try` 绑定还是与 `except` 绑定？它什么时候执行？**
 
-参考答案：与 `try` 绑定。它只在 `try` 块**没有抛出任何异常**时执行。若 `try` 抛出被捕获的异常，执行 `except` 块，`else` 被跳过；若抛出未被捕获的异常，程序直接向上传播，`else` 同样不执行。
+> **参考答案**：与 `try` 绑定。它只在 `try` 块**没有抛出任何异常**时执行。若 `try` 抛出被捕获的异常，执行 `except` 块，`else` 被跳过；若抛出未被捕获的异常，程序直接向上传播，`else` 同样不执行。
 
 **3. 为什么不建议写裸 `except:`？**
 
-参考答案：裸 `except:` 会捕获所有异常，包括你根本没预料到的类型。这样做有两个问题：一是你不知道实际发生了什么，也就无法正确处理；二是它会把真正的 bug 一并吞掉，程序带着错误继续运行，问题被掩盖。正确做法是明确写出预期会出现的异常类型，例如 `except ValueError`。
+> **参考答案**：裸 `except:` 会捕获所有异常，包括你根本没预料到的类型。这样做有两个问题：一是你不知道实际发生了什么，也就无法正确处理；二是它会把真正的 bug 一并吞掉，程序带着错误继续运行，问题被掩盖。正确做法是明确写出预期会出现的异常类型，例如 `except ValueError`。
 
 **4. 把 `print(f"x is {x}")` 放进 `try` 块有什么不好？**
 
-参考答案：`print` 几乎不可能抛 `ValueError`，把它放进 `try` 会扩大「可能失败」的范围，让读者难以判断哪一行才是真正需要保护的。`try` 应当只包住会抛异常的最小代码，通常就是 `int(input(...))` 这一行。这样错误处理的边界清晰，也避免误捕获其他代码抛出的同类异常。
+> **参考答案**：`print` 几乎不可能抛 `ValueError`，把它放进 `try` 会扩大「可能失败」的范围，让读者难以判断哪一行才是真正需要保护的。`try` 应当只包住会抛异常的最小代码，通常就是 `int(input(...))` 这一行。这样错误处理的边界清晰，也避免误捕获其他代码抛出的同类异常。
 
 **5. 把 `number.py` 改成 `while True` 版本后，为什么输入 `cat` 不会退出程序？**
 
-参考答案：因为 `except ValueError` 接住了异常，`try` 失败后程序继续执行到循环末尾，`while True` 的条件仍为真，于是回到循环开头再次询问。只有当 `try` 成功、进入 `else` 执行 `break` 时，循环才会结束。异常被捕获后不再传播，所以程序不会崩溃退出。
+> **参考答案**：因为 `except ValueError` 接住了异常，`try` 失败后程序继续执行到循环末尾，`while True` 的条件仍为真，于是回到循环开头再次询问。只有当 `try` 成功、进入 `else` 执行 `break` 时，循环才会结束。异常被捕获后不再传播，所以程序不会崩溃退出。
 
 **6. 把 `get_int` 写成下面这样，有什么可以改进的地方？**
 
@@ -334,18 +326,18 @@ def get_int():
     return x
 ```
 
-参考答案：可以合并 `break` 与 `return`——`else` 里直接 `return x`，就不需要跳出循环后再返回：
-
-```python
-def get_int(prompt):
-    while True:
-        try:
-            return int(input(prompt))
-        except ValueError:
-            print("x is not an integer")
-```
-
-`return` 会同时结束循环并交回值。另外提示语被写死在函数里，只能问 `x`；加一个 `prompt` 参数后，函数可以被复用来问任意变量。若不想每次都打印提示，也可以把 `except` 块改成 `pass`。
+> **参考答案**：可以合并 `break` 与 `return`——`else` 里直接 `return x`，就不需要跳出循环后再返回：
+>
+> ```python
+> def get_int(prompt):
+>     while True:
+>         try:
+>             return int(input(prompt))
+>         except ValueError:
+>             print("x is not an integer")
+> ```
+>
+> `return` 会同时结束循环并交回值。另外提示语被写死在函数里，只能问 `x`；加一个 `prompt` 参数后，函数可以被复用来问任意变量。若不想每次都打印提示，也可以把 `except` 块改成 `pass`。
 
 ## 与前后章的关系
 

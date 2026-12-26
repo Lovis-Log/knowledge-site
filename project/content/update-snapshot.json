@@ -1,63 +1,63 @@
 {
   "agent-engineering/01-skill-authoring": {
     "title": "Skill 写作：让指令短、准、可验证",
-    "hash": "9a378e488017d5dc036f7f73d2684682cee3c8048d3a5591dbbcf999ed3d1fd2"
+    "hash": "8f01dddbdc47e7229269379a96d013451b4b08a333ad9f6f9e27e15ec28a62cc"
   },
   "agent-engineering/02-codex-agent-loop": {
     "title": "拆解 Codex 的 Agent 循环：prompt、缓存与压缩",
-    "hash": "fbbc144fa4e60d8bc83f41df89bf91be7cd494b0b5490a5b4b19c745a59e2300"
+    "hash": "80b94b0fb865f32fc3db52d39c96cb4263496dfa38c10255b082e62e8fb47e77"
   },
   "agent-engineering/03-super-agent-system-design": {
     "title": "Super-agent 系统设计：连续交互、并发任务与持久运行",
-    "hash": "910ac6615cbe28ad68d349efd8ca9f029260cf08425dc990ce52eb47e4f84027"
+    "hash": "c4c32dfa06a464fab7cdebc027fe7a6fcbbd853f5f4875c3b32303c9d138a511"
   },
   "agent-engineering/01-image-prompting": {
     "title": "图像提示与编辑：把需求写成可验收的规格",
-    "hash": "d8ff8908885ee9ca3d8edcebda0378dff12a732902a1e23da37a1d57195c2b3d"
+    "hash": "52500718fcaaa143aa6e91a8a51e85fef441accd637bff97392f65a508031995"
   },
   "agent-engineering/02-transparent-assets": {
     "title": "透明素材：生成真 alpha 通道，再验证与复用",
-    "hash": "54ac2361d08f4486b24a5e0cfc9bc66ebf16b58d36b608d733e14abad7453c3f"
+    "hash": "e2319882c86b996da797fbaa0adae294d30692257e59bab4102bbcb6c4f9f000"
   },
   "agent-engineering/03-new-full-stack-designer": {
     "title": "全栈设计师：原型比文档更快说服人",
-    "hash": "36aeb87b44daf8147694cad3c80f41c43f7566028ae354129d87b8ed606677df"
+    "hash": "ec904eaa10507f71b07f37e70b05e144be81b83c1f61890bb631df20e5d71973"
   },
   "agent-engineering/07-claude-code-review": {
     "title": "Claude Code 团队如何做代码审查",
-    "hash": "a2bd980c8f3709d00f015a48e4d4134d43dd58a2f51560dd0857e92955320420"
+    "hash": "5d227a40b254e27580ea5e74c971cd1aa6d26d9597ae7a6c68311569a8ae40c7"
   },
   "agent-engineering/08-all-code-is-slop": {
     "title": "所有代码都是垃圾（除了我的）：Lauren Tan 谈 Agent 时代的代码质量",
-    "hash": "ec713238b9d8ae0cba5f54d75c5092c88358292806bafcb040af0eccd3723dcd"
+    "hash": "fff9652f6189641eb0a5fd4c030edcb47f66615a40f01d5754c8c068a67d94b3"
   },
   "agent-engineering/09-coding-agents-manager": {
     "title": "你的编码 Agent 把你变成了管理者",
-    "hash": "4d5e03d18a7f45e97e3e4af295da332cef66d0be49f05db45a5b34cb01762665"
+    "hash": "e4a53c41dd0ff5167ce3108a2710fffee949d1b3127988e963edf642b5724cc6"
   },
   "agent-engineering/10-claude-code-practical-workflow": {
     "title": "Claude Code 实操：从一次对话到可重复的工作流",
-    "hash": "2265c93e67dc7f6d9d19a0765b95d9d1cff372a297a93ae52d0adb869c0b13c9"
+    "hash": "05da38a909a9ccfbb04e2f1bae7f5b171e20512af1b56fc91ad8a9341945efde"
   },
   "agent-engineering/03-ai-workflow-hacks": {
     "title": "把 AI 用成工作流：十一个常见问题",
-    "hash": "3a5f34aab0fcf728473084764092c2a89fd2861a4908d8210112377eb100b006"
+    "hash": "4c204a6b41db49a288efe8a888d6fe4c616337ae766ff5c4c4809ea3888e2c69"
   },
   "llm-principles/01-attention-kv-cache": {
     "title": "注意力与 KV Cache：从逐词生成到上下文管理",
-    "hash": "9698cdf521390a68b72ad416dead526b01e561fdd3868fa2c66c5b7df3ec4ec0"
+    "hash": "e07b46f2a963285c9c3f54bf7545272b74970727f8d44b66cbcd5a8b38534454"
   },
   "llm-principles/02-deep-dive-llms": {
     "title": "大语言模型全流程：预训练、后训练与强化学习",
-    "hash": "97c11406477c77ac90328bb974ef42386896b0f13d4d9dd5ff0404d2dec7cdec"
+    "hash": "98655a52a646932dc4234846f3b8228987af28a14393ebbe8d7c0578e4f35649"
   },
   "llm-principles/03-how-i-use-llms": {
     "title": "如何使用大模型：从聊天框到工具箱",
-    "hash": "0c5d45492af6eed12793622b27502d212df5e150d3d22abc94395941069baf9d"
+    "hash": "8b5fb00849c1a118c48e474cd3cb74e3539b592a00e3f88f3e0d4910aad96d8a"
   },
   "llm-principles/04-critical-thinking-agents": {
     "title": "当智能体替你做事：把批判性思维留在流程里",
-    "hash": "38db65cc460bfa72dc40d4635264844037aad47c68c084545d37855b5192adc7"
+    "hash": "ca3f5189b30f7d86ddfb8940113073d558eb68fe79152777b617751a288bfeaf"
   },
   "llm-principles/05-agent-ambition": {
     "title": "Your Ambition is your Agent's Bottleneck.",
@@ -65,7 +65,7 @@
   },
   "llm-principles/01-karpathy-llm-wiki": {
     "title": "Karpathy 的 LLM 知识库：让模型维护一份 Markdown wiki",
-    "hash": "40451b7f8a5e3d104022aa581e29add65a284c6f2c9d3380b171709fc3e686b3"
+    "hash": "925f94d3aaad1cc34737edd166844bdad0684d09ac2b97aac9d9b925080f3c6b"
   },
   "campus-engineering-drawing/01-drawing-fundamentals": {
     "title": "制图基本知识",
@@ -329,11 +329,11 @@
   },
   "society-and-reasoning/04-french-student-protests": {
     "title": "法国学生抗议：教育诉求、组织动员与媒体框架",
-    "hash": "bd7b0345715ce3dbf3e68800a4b4755e782b472af1cbccbfe035bd697b9a3623"
+    "hash": "8b844edfae4d895b12ec55bb8db97918942366ecb7cdc4debad5aab75861c2d4"
   },
   "society-and-reasoning/05-trauma-narratives-platforms": {
     "title": "创伤叙事与平台经济：承认、表演和社会问题",
-    "hash": "846f819ceea8079c82b6a167bb671bd93a632c516e1e3de11712421e2a9af62b"
+    "hash": "e2a1df8129107dab94ebee8ca73460c281869113d863252efcbb86bc655c8b2d"
   },
   "society-and-reasoning/06-advice-for-chinese-undergraduates": {
     "title": "Chat GPT给中国年轻人的信",
@@ -341,19 +341,19 @@
   },
   "society-and-reasoning/07-human-nature": {
     "title": "人性没你想的那么好，也没那么坏",
-    "hash": "50f274873aa4626e6435f1677f88426091fe42e9ee03ddc08a59652694459f19"
+    "hash": "964509dc1778a595ee741e12507b540590f5e53e2189ad043a382f51cc5106ba"
   },
   "society-and-reasoning/08-dopamine-and-curiosity": {
     "title": "为什么什么都不觉得有趣了",
-    "hash": "1baa830cbc5e54afd9985a399ccdfdb98e3f0ca225e9cc79c7b4bb93c676e9e3"
+    "hash": "508d5846807e1fd962cb2239d2bbae79f3f63e3f308e11713997da0b321c546f"
   },
   "society-and-reasoning/09-meritocracy-and-credentials": {
     "title": "聊聊优绩主义：东西方差异、如何摆脱、如何对高学历祛魅",
-    "hash": "0457a462d56ce076af3826bc5d6ae4eeb4c9b0c50ffebe5cd827097a66c7dca9"
+    "hash": "1f6ff03cb47a2e7a98865f21abbf8ced217c18b9df0d8c2f39d7531b5187a290"
   },
   "society-and-reasoning/10-idealizing-foreign-countries": {
     "title": "为什么有人会理想化国外？",
-    "hash": "1dd0c19101466e87ffd65dffa76889917af64a42c4ad302fe5675ded6380b12d"
+    "hash": "fd2f986a4bab82fbdaaa76ba8dc65656e17a345c5ffc296bf0f95c00496157aa"
   },
   "society-and-reasoning/11-self-narrative-and-action": {
     "title": "逢人就追求深度表达，本质是迷恋自我叙事",
@@ -541,23 +541,23 @@
   },
   "vibe-coding/01-git-github-practical-guide": {
     "title": "Git 与 GitHub 实战：从本地仓库到开源协作",
-    "hash": "e11ffe9ad577c4b8f231d6edc73b58deb9be27ca633681fc59bbfff3a9304647"
+    "hash": "7c524f17015c60ee02796f78757dffc7ee640c1ded3822c50416de4a5bdbdf10"
   },
   "vibe-coding/01-the-loop": {
     "title": "从零到上线：用 AI 做一个能收款的 SaaS",
-    "hash": "edbbb0ae1240c8ae3df7764aae7187e963596559a4434d5a4891875bcc43b491"
+    "hash": "8ea8beeec45794d588d48db0969f612143743cc64cc62f2360aed1f089b158ad"
   },
   "vibe-coding/02-my-ai-workflow": {
     "title": "用 AI 稳定交付：五步流程与三条不能省的原则",
-    "hash": "1bd7d73d350f2eb5386ec8fdd88c5cf584e19b4eec7ab28a0df11292664191ff"
+    "hash": "1ba8317cd70d15de87d1d318316a304210bdb38b4d9de30eed371c4edffceb55"
   },
   "vibe-coding/03-saas-ai-workflow": {
     "title": "用 AI 交付一个完整 SaaS：从规划、界面、后端到自动排错",
-    "hash": "1b7925ffd10965bf1d2a2125ee52619b55cd40701f600c537ada2da91c383d18"
+    "hash": "68469d04928f48ad5177d13a163039011072b03a0f9b09bbc99b1851bcbc4bc9"
   },
   "vibe-coding/04-ai-mobile-apps": {
     "title": "用 AI 做 iOS 与 Android 应用：计划、云端模拟器与代理自测",
-    "hash": "a16b5c75b8eb208ca5a53732370bf1835e17c81351d803cbf65bd5bd14f82058"
+    "hash": "ab1b0162c421eca065dc4560cd687ad1d7061e191fbf92e395523cbd9d1f8130"
   },
   "vibe-coding/06-building-apps-with-claude-code": {
     "title": "How I use Claude Code to build apps",
@@ -565,87 +565,87 @@
   },
   "cmu-ai-agents/01-what-is-an-agent": {
     "title": "什么是 AI Agent：把一个模型放进循环里",
-    "hash": "19a1f0ad52a6755a4a6b6ba04cf830d6f7260b6627e03d3b3f368f699cc8f470"
+    "hash": "2f37a99f5a0524ec6194dafc1b3c3044f3579289bc76e6fc7e34f201f5018473"
   },
   "cmu-ai-agents/02-tool-use": {
     "title": "工具调用：把语言模型接到外部世界",
-    "hash": "14ae9d00ef23e0b5cacd13174c85756c0a603f78b77b056c4cd92c164da6fd4e"
+    "hash": "edb4dacacafc0d4e5c3d6027a86bae410f982ce8f51ccea556b1aac33aed4998"
   },
   "cmu-ai-agents/03-long-context": {
     "title": "长上下文：容量、效率与压缩",
-    "hash": "75cdff0cd44dab0d5ee1be842125c0abc9727de415799014c3d71d4caa5b1739"
+    "hash": "29995d10272ea93b217a26f16dac440374487b7f317ba8d56586521dca69d9d0"
   },
   "cmu-ai-agents/04-memory-and-skills": {
     "title": "记忆与技能：把经验留在上下文之外",
-    "hash": "b4f156110158322262d5c090e5004ce4987b5f2063a25a0efccd101ff24ddb46"
+    "hash": "32ec0c2392ede49225ed9a5c1b2b72fc7bc36b52e2477c84ec283b56c438366f"
   },
   "cmu-ai-agents/05-planning-and-multi-agent": {
     "title": "规划、任务分解与多智能体协作",
-    "hash": "d819278bef4c405a24595178ec818f79ff8820819e9cc3af1b964b10283ad734"
+    "hash": "2e3fa99825ada19b8137394eae9fdbd9ccd3912358fdb0c279a8aaff6a07eb4b"
   },
   "cmu-ai-agents/06-coding-agents": {
     "title": "编码 Agent：从会写代码到会改仓库",
-    "hash": "bb0ea3a4d99f56a0beb6d2d0264b0f465d21cf3cd650c3de9a94bbf52ae37365"
+    "hash": "6a5cbf912258ef2730af3b7976e2e12461319457b3dee9a7bbd07e99758107bf"
   },
   "cmu-ai-agents/07-computer-use": {
     "title": "计算机使用 Agent：像人一样操作图形界面",
-    "hash": "137f99adf5faff40f29fc2da5e8c7381582ce4c97ab2ca0a3e903edb45dadc0a"
+    "hash": "25a094545c3dabde544ed514a70814268ea7dd8f6f329ab3cb1a0f6e0d351de1"
   },
   "cmu-ai-agents/08-supervised-fine-tuning": {
     "title": "Agent 的监督微调：把轨迹变成可训练的信号",
-    "hash": "7f2fbec291ec6515665c1a4239461e90f08684740b698fd1071f4736691f9583"
+    "hash": "c6a1a95f6d04f126b8555c877ed87bacf343dcc69a5e286fd559ae62af30a650"
   },
   "cmu-ai-agents/09-rl-basics": {
     "title": "强化学习基础：从策略梯度到 GRPO",
-    "hash": "524ca228993f8ae8cb7cd17fb89e62e10f4f4e2828e7d4f31a09e3fe911ff652"
+    "hash": "06d683f55806debc971546f8a83c820491f0e2e57cf2bad946161378835ad514"
   },
   "cmu-ai-agents/10-deep-research": {
     "title": "深度研究 Agent：复杂信息需求的检索、评估与训练",
-    "hash": "fe23b29dfe870e38974ed5c3a91bba0c830d7df100fc5aefd61932b2f522eb7f"
+    "hash": "1232897db82a8bcb8f7f2168b6bd97ff94060d11e25d55d6f20a9c620c1c3721"
   },
   "cmu-ai-agents/11-advanced-rl": {
     "title": "Agentic RL 的进阶算法：把稀疏奖励变成可学的信号",
-    "hash": "894b62561415ebf2d18a0cf3747a8ed90cd0d395694001efd91d91efa39305f3"
+    "hash": "b98bb8b0714eb0d7b8b6c0c7f707987ff08472536c025522b94cd154404141d5"
   },
   "cmu-ai-agents/12-rl-systems": {
     "title": "RL 系统：推理引擎与训练引擎为什么必须分开",
-    "hash": "b32b4b1ffd0414f40fb158c701bb4717b18ddd4b3c1b38f28646072110587b57"
+    "hash": "f9aa5720a6946c55a2f0f564bc86e1b565d66affb58004819e71753970902c1b"
   },
   "cmu-ai-agents/13-agentic-safety": {
     "title": "Agent 安全：威胁模型、沙箱、凭据与监控",
-    "hash": "717dffdcb625f14ad2072ebfe214998da74c35712e04a8d97d7d9f17c6ec0a38"
+    "hash": "873fda11a2e742b2cdba715c1536f5ddf977466c84f9018cf5d9b1b99b0f62f6"
   },
   "cmu-ai-agents/14-openhands-lessons": {
     "title": "从 OpenHands 学到的：单 agent、技能、界面与自动化",
-    "hash": "a497c1b5be096a63d9243cfe8025c6b486595c494df64cd441772ef62c4de041"
+    "hash": "ed1b782ca6ccb7baad5fad4a5ecd3f9ec380b24a1831a73f1325335f4854d358"
   },
   "cmu-ai-agents/15-orchestration-and-monitoring": {
     "title": "编排与监控：工作流图、LangGraph 与大规模行为调查",
-    "hash": "8cc2d29766f5860a8cd8db5db6334c94879136993bbf84dcbb2e1fb24d8f22f2"
+    "hash": "079fd9e7c7cd5940167674a39210cd770930adb9f6b839385eb4422ea4511ee6"
   },
   "cmu-ai-agents/17-ai-agents-for-human-work": {
     "title": "面向人类工作的 AI Agent：任务、环境、评测与工作的未来",
-    "hash": "f00659fe0003ae64b89d10ca2db90721c897c8f7baea281431145fe802dcb72f"
+    "hash": "9ec42fce028382d7e4f1eb5f0c43570125982eb66ec913a4dfdf9d03ff66c0eb"
   },
   "cmu-ai-agents/18-multi-agent-interaction": {
     "title": "多 agent 交互：测试时计算、与其他实体互动，以及训练与评估环境",
-    "hash": "96734ae3753c402d255d3b36995c596af450695c0dd1bd150387dd37997cacf8"
+    "hash": "1ab97563eb4cbab0511539879c08e31981140027f215dc63a5c7b08ec1dfb335"
   },
   "cmu-ai-agents/19-rethinking-human-ai-collaboration": {
     "title": "重新思考 agent 时代的人机协作",
-    "hash": "077a0e82463dc068535871ec42a72e5b9b2aca5b44f6df6eaa3fc9db843c2f54"
+    "hash": "6033b1e2dad31660dd2bc95df611ef566706471c8a308d525cf389e937ddb021"
   },
   "cmu-ai-agents/20-reranking-and-critic-models": {
     "title": "重排与评判模型：轨迹级的测试时扩展",
-    "hash": "37ad7cdab45edba8ce7296d3cde110b66bf068a7df6c60a7e5a407e10ff01d78"
+    "hash": "b758aa656ed1af069f0598df7f1cb7f58d028ea899a3d054eb545f899fdd10b9"
   },
   "cmu-ai-agents/21-search-and-planning": {
     "title": "搜索、世界模型与结构化规划",
-    "hash": "0bd1a4db1d441aafefc50c649d0e97cf042605a3bc80fe455cf83918f320783f"
+    "hash": "368ffd0b0c17c22601dcb27bcf13b33a5827c138f76606cb3405b061f61182fa"
   },
   "cmu-ai-agents/22-how-to-trust-your-ai-agents": {
     "title": "如何信任你的 AI Agent：验证阶梯、可靠性与校准信任",
-    "hash": "8f079c6c978175a0ce9031d0c08c99667fcb29880cea4d92e8b0bdeafc655e29"
+    "hash": "e386740f2807733a6c5487d8b6408ddd369a16915f23d2e7b3c4dde6e795e083"
   },
   "campus-linear-algebra-analytic-geometry/1-1-2-determinants-and-permutations": {
     "title": "1.1-1.2 二、三阶行列式、排列及其逆序数和对换",
@@ -805,23 +805,19 @@
   },
   "personal-selection/01-articulate-frameworks": {
     "title": "把话说清楚：三个表达框架",
-    "hash": "727c5f9e8a10ce611441c552430b55a475b340f55fea9504d82c998e23eefaa2"
+    "hash": "d2b0323931d9683d60d82644f7c7a2815d2c0f8837e3bc495945a90ee48cdd7f"
   },
   "personal-selection/02-jensen-huang-mindset": {
     "title": "黄仁勋：英伟达从错误中长出来的方法",
-    "hash": "864f2f72c36b159150be398f81d90b07f4bd84a9d535b928ab34d09e02311565"
-  },
-  "personal-selection/01-cli-vs-gui": {
-    "title": "为什么总有人极力推荐命令行而非图形界面",
-    "hash": "072c58116d09d00a2ba60083e1fd4747c8755a52882fc64947ac1f509b7e8575"
+    "hash": "b53f3a958f9d5fb51ce6f14bdc78b415537cb7d068c1f6957ba1e4f2878f627a"
   },
   "personal-selection/03-jensen-huang-cmu-commencement": {
     "title": "黄仁勋 CMU 毕业演讲：在 AI 时代找到值得投入的工作",
-    "hash": "b744824f6b8bd845adf5ada3497dbc412dd44d5c0b09cb45ff3b1e48c3dbc9a1"
+    "hash": "0653301705629bd3b4aac69d6bf2673b1a91b8b78b44259e32358f7ac0a914f9"
   },
   "personal-selection/04-taylor-swift-nyu-commencement": {
     "title": "Taylor Swift 纽约大学毕业演讲：带着热情与不确定性做选择",
-    "hash": "defacdfa9403ac36edbeebbf741aefc77bf921d260d7cc3caca02ed76c3f9b8d"
+    "hash": "90a5a25632fb70ffeff45554cdb23c11ea78cec2638402e326a28bb852723ae0"
   },
   "personal-selection/05-math-beyond-proof": {
     "title": "If math is more than proof, we need to better celebrate the rest of it",
@@ -833,806 +829,806 @@
   },
   "personal-selection/07-how-to-talk-like-a-native-speaker": {
     "title": "如何说得像母语者：口音、口语与文化习惯",
-    "hash": "dd0177b34c07854afc8341bcf756a650be6e846bcd37c9fc4f1f23fb5546958c"
+    "hash": "f8e2776ab82c3317029c210f7d7cc603a323955634a90ecdc6e3df80d8f3d750"
   },
   "personal-selection/08-ai-era-mathematics": {
     "title": "AI 时代的数学：解题变便宜之后，什么更值钱",
-    "hash": "03dba56811e62020d133906735bf291fd4f4ab960ff9fa8e5441abd437cc48b2"
+    "hash": "260136bc13f71ae018584cb710f599c78453a3d597abbe753fa9779d951e9e65"
   },
   "personal-selection/09-better-time-to-go-into-math": {
     "title": "现在是学数学最好的时候",
-    "hash": "afb3c3104128678a194a6f0e7b4072c86c89a695228d8bb933d32dacbc124703"
+    "hash": "30365ffdd4630ca66b2c12540396587f2e1b5d331786e9785af73732bf464313"
   },
   "personal-selection/11-active-self-education": {
     "title": "主动自学的五个方法",
-    "hash": "aca0b3fb91bb7b08340a1cd6808da3c047f7e85e15d60acb78c4ecde40cf900e"
+    "hash": "27d0f279b07c231278f908bec9c94f58d0f9e2df0ff7ce785cad7f51f15a86a9"
   },
   "english-news-reading/01-us-tech-stocks-ai-spending": {
     "title": "美科技股下跌与 AI 投资 雅思精读",
-    "hash": "10fea7c10aafe51143b8043c7c9cd097fdd1d2dbf372f88fb0655845dd33d0b8"
+    "hash": "a440b59de69ad2e89436c184f79ecb381e4a34cc1c3d8e6226b46cc914c3f9b4"
   },
   "english-news-reading/02-marco-rubio-peace-diplomacy": {
     "title": "卢比奥手握和平筹码却选择不用 雅思精读",
-    "hash": "0b2c1a33f93698457544d13d96dfd6727e3055d7495939f4eb8b99654ece26f2"
+    "hash": "7fb6d4d0da9e5bf2691a44dc897e41717c028e2824b2be46a8ac6f9500a98ca9"
   },
   "english-news-reading/03-guardian-view-global-inequality": {
     "title": "极端财富如何威胁民主 雅思精读",
-    "hash": "f1e14235f0de85b131a1dac230623e857841733f4ad4eb9f1227368589679d92"
+    "hash": "f7b762a9944b4b61a5f2bacbe0f03ee7827cfafa852e04f12aa9ca7c979aa629"
   },
   "english-news-reading/04-ai-hiring-tools-discrimination": {
     "title": "AI 招聘工具与算法歧视 雅思精读",
-    "hash": "34e6486bc7e4128c6c9616390f33493d98a452f1a9c54a0b60bd707f98227ea0"
+    "hash": "cbcb3cf0f1d812c139fd66ef511893cce306c726bc55e8538e19dbfd8cf40577"
   },
   "english-news-reading/05-la-lakers-private-equity": {
     "title": "湖人队如何变成私募基金的一笔押注 雅思精读",
-    "hash": "03da24d39d6d08f8c91fb495f1f13808e89f14e3741a3a75b04cc0bc7783915b"
+    "hash": "d1fa955cf57e59acdc2f52a39fad4830057d38a461e73a103557e1095855500e"
   },
   "english-news-reading/06-new-start-after-60-grocer": {
     "title": "六十岁重新开始：他成了蔬果采购员 雅思精读",
-    "hash": "ef1abb3c11f390bc8762cd7975e179e7d78f00f00130f828a46c8c9f56f5221a"
+    "hash": "afee16c6d5fcd861078741e45fa07554b00178d645a3d9da6eaca9af9b3c0e95"
   },
   "english-news-reading/07-dolly-parton-best-recordings": {
     "title": "多莉·帕顿十首代表作 雅思精读",
-    "hash": "c8960037a62bd2e361e12e0f50c30d11d5eff1626f8b78d930a2f531423c5804"
+    "hash": "97dd9f1552922d049c823968559d1c035e1a9ec0f1f422230a8777d1a304ea1b"
   },
   "english-news-reading/08-planetary-boundaries-breached": {
     "title": "行星边界被大规模突破 雅思精读",
-    "hash": "39e829ef2c88e489807072e572b352b2a36144fbbd03a7d0dda0b18be4ff71ff"
+    "hash": "edf02abb6d5254f1032bb62bda49f94f01045a07e5662e9fd56d0ab94785ce5b"
   },
   "english-news-reading/09-paris-pickpocketing-clan-sentenced": {
     "title": "巴黎扒窃团伙头目被判八年 雅思精读",
-    "hash": "ec8d19b96d9bc1ed2937a78ab68b18f9ed1c346355daf7047e30833a3629ca7e"
+    "hash": "b53612c929c87853d4f61032e19a79aecafb5c21ccd1499545254b660b67d361"
   },
   "english-news-reading/10-energy-of-thought": {
     "title": "心智模型为何要考虑大脑代谢",
-    "hash": "f4a8ed293a75bf7fa9a11826c288fc28d54c3b173408b107804549bf962d9649"
+    "hash": "3ff5ce810546d84cd2dfc8c603c3a8783b9b446df7d34cd376cf0b355b57087c"
   },
   "python-math-modeling/01-python-basics": {
     "title": "Python语言快速入门",
-    "hash": "c41cd49bde610c09f85d339d970bebf0bbbdf2efbfeb991d9b0f75155f5b1a6a"
+    "hash": "ea4fec9b120efcb575f1839e9115e3e14b887683adba89e71cf043f19c4b53bb"
   },
   "python-math-modeling/02-data-processing-and-visualization": {
     "title": "数据处理与可视化",
-    "hash": "64347069086ac1e6af77f5688e2f9049743fb7434b6791c30831d2e811e883f1"
+    "hash": "0c660b1a3d0c9749b542d38354304700a30af33c5f1fa92f6d336f190e42d98c"
   },
   "python-math-modeling/03-calculus-and-linear-algebra": {
     "title": "Python在高等数学和线性代数中的应用",
-    "hash": "10954ffc32b08cee1983b19473860eb41486b879a8e98f02756f7a7c2fcefa8f"
+    "hash": "46cc2159651df20e6c73f385bab033aa3dd96276f4bef4dfacd3adf40137e2a2"
   },
   "python-math-modeling/04-probability-and-statistics": {
     "title": "概率论与数理统计",
-    "hash": "3f0fb6434c5aa630a9eb36bba9f26dd1c74d6d7519279f1d13390871fcf7fcf0"
+    "hash": "87a97ebb73b7dad958d5a58e7a77b3e909b66e4cbab5bd7eed6344a8c41f8893"
   },
   "python-math-modeling/05-linear-programming": {
     "title": "线性规划",
-    "hash": "432e4ffdd63939a11efc10a0bc2cd2c10b47e46b13a340450aed7b32cc664ffd"
+    "hash": "61f3beab71d9d2616d401559bd7b4ad1f5cad365d64bce77be8970764ab69187"
   },
   "python-math-modeling/06-integer-and-nonlinear-programming": {
     "title": "整数规划与非线性规划",
-    "hash": "4097351b9a33ca98cc663cffb1ac2962c38384bcae5698e58eae64bbde0cb940"
+    "hash": "96f5ef337e3ecdab6c4a969ffa3fc21eb850953b8a6749bb6d17f3b53f3a573a"
   },
   "python-math-modeling/07-interpolation-and-fitting": {
     "title": "插值与拟合",
-    "hash": "1370ca4dc2887205d689c4abd35ae00e03887e2556ec4bececef18400897fdbf"
+    "hash": "cb70b796d83886be99d09f9e279f251a19329f9ccd98a3b65825bb7012934752"
   },
   "python-math-modeling/08-differential-equation-models": {
     "title": "微分方程模型",
-    "hash": "7d56ada5dd9f394d1ecf9de10ba0b3de31a63c411b69ad16570bf87b5e54c0e2"
+    "hash": "caf16fb5fcdb73fee7dd05e4f39716a254111bbd1245f75cfc4e05f939096622"
   },
   "python-math-modeling/09-multicriteria-evaluation": {
     "title": "综合评价方法",
-    "hash": "21741d72349c19c869a1a0080b4e1ddad0c3f38a0f4d6bef421abb8ef19313af"
+    "hash": "aefa091985d158ff110c21bfa5c624a6a05711fbb48efa7ac689e8f78611cdbd"
   },
   "python-math-modeling/10-graph-models": {
     "title": "图论模型",
-    "hash": "37480a01cf0d132f823b133d296870d3805ceaac295cf3369e806a132bfc0ad7"
+    "hash": "e148bcd3274756daaf8935cb373b1072a13eb6457648f7dcc7815087e28db4d0"
   },
   "python-math-modeling/11-multivariate-analysis": {
     "title": "多元分析",
-    "hash": "45ea0bb91a46ca09307a5f56112ad6836478b83f31052848b519f6e79b9eee16"
+    "hash": "5134a8b53bb9ecd6628a7785c3c120543272793696d4ba5e0b1d104d2df3be9b"
   },
   "python-math-modeling/12-regression-analysis": {
     "title": "回归分析",
-    "hash": "f13c7a0ed543b72598ad2a39f257f95b4872d6e2a60566e568652a6b79226c91"
+    "hash": "a126b422de25c14464aee56594f59b24bf9a9f43d574156f410df783816f9b1e"
   },
   "python-math-modeling/13-difference-equation-models": {
     "title": "差分方程模型",
-    "hash": "0588fd5dd70d82a468d10e7a2686c5e90a5e913680a0f679850d43fb330652c2"
+    "hash": "1bf8c75a5f372eebedc597a45ee408eb58cc6abb81e9d5cc533a9efc3064ce91"
   },
   "python-math-modeling/14-fuzzy-mathematics": {
     "title": "模糊数学",
-    "hash": "8e47eeebf2466f22131574e608c492ef3dbd79d57bde08a1a899de2bef10de10"
+    "hash": "634d407a64375ce141fe6254c93522167c4fa97033c2a92f427e1bc7bb2487c0"
   },
   "python-math-modeling/15-grey-system-forecasting": {
     "title": "灰色系统预测",
-    "hash": "544054a6819c902ea963499595aefa92a286f4e1445a4854812fc9ea3f7b7649"
+    "hash": "0ed4450faa30a88ac08bf2393c65b106480986f256d167ac29af82bbabef21fd"
   },
   "python-math-modeling/16-monte-carlo-simulation": {
     "title": "Monte Carlo模拟",
-    "hash": "6c4ab0358cf8062eeb869ef0c44ec013e53f7223463d935f4aff19cf8f4c1554"
+    "hash": "9bf549a179aba21d62a0ddbd34ceef7fdaed9d89bad12b541308a29f9b753c82"
   },
   "python-math-modeling/17-intelligent-algorithms": {
     "title": "智能算法",
-    "hash": "aef95d78b2d46293fbfc5129c1176db444930f12f3958b0097a054efae10307b"
+    "hash": "592a3b32348cafd77b8c40fd383964e13bfe12c6e41688211e89b4c91cc34ed6"
   },
   "python-math-modeling/18-time-series-analysis": {
     "title": "时间序列分析",
-    "hash": "833f047df306a5cd17c39e8d7bd72a939e4e5092e6c5635f770eca28d0a3839a"
+    "hash": "2055ad215a2160f96cc0f7d8ca5d6f193d56f409be1b1216b6f7fb66e6598b75"
   },
   "python-math-modeling/19-support-vector-machines": {
     "title": "支持向量机",
-    "hash": "c882c88bc3f5e1f2dfed96ad5eb092b12f089c2f597c726c6bc5f0106c0197fb"
+    "hash": "e4f0222f3e4e1ec4b69ad7a6347a6759cefe1eb2c8cf174073bf534715a1a6fc"
   },
   "python-math-modeling/20-digital-image-processing": {
     "title": "数字图像处理",
-    "hash": "378521bf2421f5a9c6b10cb2db3adacbc65ca3364c3d1f4a0fa62b13ee7bae2f"
+    "hash": "5fde58eb420eabd73ecd68b89da9bbdf135786e7def22b566c58381af39bb2f1"
   },
   "3b1b-essence-of-calculus/01-essence-of-calculus": {
     "title": "微积分的本质：从一个圆出发",
-    "hash": "a2bb4901ce0acdb7119b98c00b4d0fbb7eeb31200dec7d726b4bf2d6dfe3b9aa"
+    "hash": "6733922b90c3598b3223742143c26aecd9f6490d28fbf3475afd90eeecae62b3"
   },
   "3b1b-essence-of-calculus/02-paradox-of-the-derivative": {
     "title": "导数的悖论：瞬时速度并不存在",
-    "hash": "82d2b00185e497bee6fb3e2d702e9be5d5a0173173cbb978069d2a747f242aa5"
+    "hash": "7ad7e4645c2ef39773ee0813775167e11ba4bf38caa0e275f14dd533b891801d"
   },
   "3b1b-essence-of-calculus/03-derivative-formulas-through-geometry": {
     "title": "用几何看懂求导公式",
-    "hash": "cb4c5a57802693fdf9ca86881bb3de6a1b223a07afd03a4f083add95551330e1"
+    "hash": "fc9ecad5c4593ec186b272f4c8c7658ecf4398da8c4339e4e5fea90d0cd3e3b4"
   },
   "3b1b-essence-of-calculus/04-chain-rule-and-product-rule": {
     "title": "链式法则与乘积法则：三条数轴和一个可调的矩形",
-    "hash": "2c3226ead79fc8df017b0467b2b66258d8aff9ffc043c43ff96172b10d6aa075"
+    "hash": "19638596010f7c9f2c3836189883a0529077d00d632e461221a6d528d9fb28be"
   },
   "3b1b-essence-of-calculus/05-eulers-number-e": {
     "title": "e 为什么特殊：让导数等于自己",
-    "hash": "cfe4bae77969b8804c91e1d81f98c40a656c0d0b9a346bc8142cab1b474aa087"
+    "hash": "a937ea06458601b5758e607ef6596bf0be24c02d46b2df7ff2071699ba83937c"
   },
   "3b1b-essence-of-calculus/06-implicit-differentiation": {
     "title": "隐函数求导：为什么可以对两边同时求导",
-    "hash": "412ffa9bb5d1d09117e4051c7a25e241d5e5affd9072e1e2f70b3d00928a3cc4"
+    "hash": "f0a4620c44f0b50ac661fe29d1116824737bad2eeb102c6b36ab05cdc5201bf6"
   },
   "3b1b-essence-of-calculus/07-limits-and-lhopital": {
     "title": "极限、洛必达与 ε-δ：把「趋近」说清楚",
-    "hash": "b8824d6db3e94cb800ff1ed17aec709a617870adf4116346ebe53443792be023"
+    "hash": "398baca0769a94474658a3286cf33f0225355e032169271e03a7d16da0039c71"
   },
   "3b1b-essence-of-calculus/08-integration-and-ftc": {
     "title": "积分与基本定理：只看仪表盘怎么算路程",
-    "hash": "c6062c6b490fe40a5c530c24058de059b32e1ce1d6923f29aa8ec360a942a7e8"
+    "hash": "591c48e7c790dae750dc03a8add87db41967fa9339f0c0afab628b12229e46f6"
   },
   "3b1b-essence-of-calculus/09-average-value-and-slope": {
     "title": "平均值与斜率：为什么面积除以宽度",
-    "hash": "6fc70ef310801ad482df8e20b6b6cd03bd369cdb8a9cec45d6fb85648d42580d"
+    "hash": "574eb54e10dcb8d6a770bbc7d09c06fe51b1ea8d98fad7909288be392e9c0278"
   },
   "3b1b-essence-of-calculus/10-higher-order-derivatives": {
     "title": "高阶导数：斜率本身也在变",
-    "hash": "1c82176302feabd879ffe8c045394e1f5404427b4b296d43356bf77788fea9a7"
+    "hash": "d8227d37e89c7a76d4e1c1d55c5f709b311ab46447faf007d83d15f8fea75310"
   },
   "3b1b-essence-of-calculus/11-taylor-series": {
     "title": "泰勒级数：用多项式模仿一条曲线",
-    "hash": "39af030ee081c13fcf2d14cd05d4b62d43edb751b78287929c471562daec800a"
+    "hash": "0ffa9e256e3b04299ed2a28cab58dc98c036f7e8df14c7f82b7bc66f31e71f7e"
   },
   "3b1b-essence-of-calculus/12-transformational-view-of-derivatives": {
     "title": "另一种看导数的方式：局部的伸缩率",
-    "hash": "e6a56bd54669dc427f926c5b2985564ba61541a9ce78003e10065df333914c5d"
+    "hash": "ccc4cc9a4bf1834bf156def7258413bc4614bcad820441d85e2a08f2b42acaef"
   },
   "3b1b-essence-of-linear-algebra/01-vectors": {
     "title": "向量：箭头与数字列表是同一件事",
-    "hash": "0176cdce9a68af9a794cbd45e8cae7566ddcbd66cb56ff61f687997c8240c80a"
+    "hash": "4176481bbc09a30ad4eff7e66286f588a50f97c3e7db698e28ecb25118fe460d"
   },
   "3b1b-essence-of-linear-algebra/02-span-and-basis": {
     "title": "线性组合、张成与基：坐标到底在缩放什么",
-    "hash": "e0de49e66d4d03100f0d3872d0b2eac1ce1dbe29f8eb761b2a87ef184ebb9696"
+    "hash": "0802f13a5b54e5492da8436926785eeada45c5325dfad5ba77f42274bfddb302"
   },
   "3b1b-essence-of-linear-algebra/03-linear-transformations": {
     "title": "线性变换与矩阵：只要盯住两个基向量",
-    "hash": "eb59fe9a205fc59167ade0b48a18566bf13ef011a7278f2cd4c030998f19b4c1"
+    "hash": "4ae30e7a798aa3defc62defd7d1dde40d9004211fb6812db5a68bda6821c7a1d"
   },
   "3b1b-essence-of-linear-algebra/04-matrix-multiplication": {
     "title": "矩阵乘法就是变换的复合",
-    "hash": "288b91d1c04837deedde6aa72b59529fe6934f6ea7655489eca064edb89a987a"
+    "hash": "d564fbd37f0f0e9de529a101ec7941d764446ce452231d137f5585537bdad7af"
   },
   "3b1b-essence-of-linear-algebra/05-3d-transformations": {
     "title": "三维线性变换：九个数字就够了",
-    "hash": "fa44edb1f24ea50eedda5f4daebafbd377f3afbaf162fc8f8b48e2802aead1c1"
+    "hash": "58b0a5b2279dc238baa130a6e489437a20797188f180fe0ccae683a67669f20c"
   },
   "3b1b-essence-of-linear-algebra/06-determinant": {
     "title": "行列式：空间被拉伸了多少倍",
-    "hash": "3624bc5c3dc37835ef16ffab3db9c35e8ee14211300714413bca7e51bf405b9a"
+    "hash": "a3ebb8daf6e1ac080e15fd2baa57ce907e654e24548c396f1a59a86a6728f746"
   },
   "3b1b-essence-of-linear-algebra/07-inverse-column-null-space": {
     "title": "逆矩阵、列空间与零空间：把方程组看成几何问题",
-    "hash": "fc3cbb24397a3548c79267e128063429229f264b581d13d2fa3174974730e8d7"
+    "hash": "cf55b07b389306cce48f5594d587b63e88fb7b01777fd865094cb84ad5816bae"
   },
   "3b1b-essence-of-linear-algebra/08-nonsquare-matrices": {
     "title": "非方阵：不同维度之间的变换",
-    "hash": "bf1da65b89ef9d2ec6dc9ea3118aa691e8b0b736513c760f5686223a40a22c62"
+    "hash": "74f28d876d98d9cccd502ccd50128ee4bb2d29503d9956c84f756dc47d063702"
   },
   "3b1b-essence-of-linear-algebra/09-dot-products-and-duality": {
     "title": "点积与对偶：一个向量其实就是一次投影",
-    "hash": "688155ce6b03a4940c336e5b013aa317331b2d92b77bdffb1d59b5b839513517"
+    "hash": "a3ae90bb9a4da212c4872901c23b5f35a062bd08afb6681737b08532bf2756d5"
   },
   "3b1b-essence-of-linear-algebra/10-cross-products": {
     "title": "叉积：有向面积与右手定则",
-    "hash": "0f83cfd6c763a4cf5c8ddace063f5e1d09a48f5dd9cf2157b50cac7af184a814"
+    "hash": "7ed4a829eed379d1494f55c6578d2c81938f567500e5fd3f619ecafce18ae2a4"
   },
   "3b1b-essence-of-linear-algebra/11-cross-products-duality": {
     "title": "叉积的对偶解释：那个奇怪算法为什么成立",
-    "hash": "0ec763e0a8e742fdc02ef2ae5d92213ba3436de344d592b33769b64c0fad44ca"
+    "hash": "31a8b33dfc46c7266e88efc4070a5df6414874a06c1b2738616c4c28ad03376e"
   },
   "3b1b-essence-of-linear-algebra/12-cramers-rule": {
     "title": "克拉默法则：把坐标看成面积",
-    "hash": "52c6f6f4f0e9269eabe56fc62856ea39e8f72148669d1f85ee4c5a6879db4ce3"
+    "hash": "4d1352e1f206bc67137188002aa9a5d5a75038588b4ee01f9560c04661442091"
   },
   "3b1b-essence-of-linear-algebra/13-change-of-basis": {
     "title": "基变换：同一件事，换一种说法",
-    "hash": "98c40552bd28f8e69776d6cdbd1e6b1efc14559042d1b0d971235c478f089284"
+    "hash": "0753e19d19ebc046444da683ff52bfda50cdda06391444dfae1cfb833178af99"
   },
   "3b1b-essence-of-linear-algebra/14-eigenvectors-and-eigenvalues": {
     "title": "特征向量与特征值：变换中不转向的方向",
-    "hash": "81c094dd39a3fdbe9963050e7b02b11a57d9459b45e46594ed868740021f3dac"
+    "hash": "74fa83cfb3012fee7a2286fdedf348e6617ba9fd12ad7b9649d8b8620da691f8"
   },
   "3b1b-essence-of-linear-algebra/15-eigenvalue-trick": {
     "title": "二阶特征值的速算：均值与乘积",
-    "hash": "7e87052d48ddcaac824e008a8da9f7c87e760b07c1fb1cf135c79c3d09c96914"
+    "hash": "b7d28a898c201c3f9c9a60a10a0fb499c3c6ee8079bb5e0bd8360c9b9261705d"
   },
   "3b1b-essence-of-linear-algebra/16-abstract-vector-spaces": {
     "title": "抽象向量空间：向量到底是什么",
-    "hash": "a48267e301baf2b02b35f0c8c052e4b66ce74c5c6b6ac9b679bfbd3e06c3ef22"
+    "hash": "0bf71cb1d67c428c26393bed609c7e75ab65e1df55e361cfce3b01f3790beebc"
   },
   "finance-and-business/01-23-money-habits": {
     "title": "理财清单：23 件该做的事",
-    "hash": "03e2511d82fea4ce6ab3cc1400b7c2bffeca06b996ccbe1a7afd5472855af494"
+    "hash": "6857605fecc25c6a90b8d0e2a935c961dc836e34bfad48646405dd7dd474911a"
   },
   "finance-and-business/02-uniqlo-business-model": {
     "title": "优衣库：把基本款做成技术公司",
-    "hash": "96e6853c2f6b129581b3752e906aa7b2e36701b9150f0f7b35f74ee57b01cb98"
+    "hash": "86d4d643af8f362d4068b79aa3c11e39ee8bf5de44f6d6707f279db2e5cd8a4a"
   },
   "finance-and-business/03-war-economy-costs": {
     "title": "俄乌战争的经济账：增长、通胀与谁在买单",
-    "hash": "873dfa7c3555eeaa486983cbc98844fa09dc3f76a54811a5eb2076d9e5428783"
+    "hash": "8b0474d32e81a27ab966caad02d07103c0577357610f774599f69e5901c61625"
   },
   "finance-and-business/04-paramount-warner-acquisition": {
     "title": "派拉蒙与华纳收购案：控制权、融资与成交确定性",
-    "hash": "1947d7833af7d92d14fcfd818a5bf0604cd65502cdf590b1b6a9e3defdf7e3f1"
+    "hash": "a7c39d77b526483f1866e9f13ebb26ded2b7e474a040559f58a870d32efb6f52"
   },
   "finance-and-business/05-federal-reserve-explained": {
     "title": "一口气了解美联储",
-    "hash": "7045078cb73a4e086202415974b65c00a50d0495691243bd4937b08b72d23918"
+    "hash": "dff74db82307afda032d92d18315dbddfb0f6253839596ddb15ce62f5caa8c6c"
   },
   "finance-and-business/06-stock-market-for-beginners": {
     "title": "股市入门：从复利算术到第一笔下单",
-    "hash": "9e028c33b79e306893975e1b1763a293ff128756a351aaacdc2fd66d51231134"
+    "hash": "e23cb8126319c7458839704ddc083adb4b07c3e61868e439f65a31c747937323"
   },
   "3b1b-differential-equations/01-differential-equations-tour": {
     "title": "微分方程：描述变化的语言",
-    "hash": "dcb4173e01aa4afe9043a749792c952e624d8e423d680f92b3d9c2ccedab1952"
+    "hash": "f11e0e98064e7dc46f5ce7c95976702d496555ecabbf976fdea570246723b2fe"
   },
   "3b1b-differential-equations/02-heat-equation": {
     "title": "热方程：一个偏微分方程是怎么长出来的",
-    "hash": "ffb897c47ecab4a8caa2c8ed8d28827b70cd8615a6cd38ac1f457ae5b5c45866"
+    "hash": "e50c84ac246763367d7bfffe2de6dfd6e5d0587bd58c5f13d1c0cf7b9668a0d0"
   },
   "3b1b-differential-equations/03-solving-heat-equation": {
     "title": "解热方程：正弦波为什么这么听话",
-    "hash": "9e638576191734e55af9bba4b97a3e11e27d5a58d3c618397d3435dbc8042381"
+    "hash": "69d1b7eea2120c107aaf7b72db5db653b7077f6871e3bf2cb7403d2652c7a298"
   },
   "3b1b-differential-equations/04-fourier-series": {
     "title": "傅里叶级数：从热流到用圆圈画画",
-    "hash": "22118bffd1ce41a79cc1161e3de11e060d40097747f727fd61babdb8de130d7d"
+    "hash": "a29f6c7e0e7b049b50058227d22c7fa1170a4697e2dce2fda80fa46d925f26ba"
   },
   "3b1b-differential-equations/05-euler-formula-physics": {
     "title": "欧拉公式的物理意义：e^{st} 与 s 平面",
-    "hash": "a9cca8647954e23472e02ddf2a7fb74e5c0c4a623e5295848a53149f8f895820"
+    "hash": "cde5c8674414c0512d559b6191674c0cc71d6c4046044b45e69ef15ba3ded970"
   },
   "3b1b-differential-equations/06-laplace-transform": {
     "title": "拉普拉斯变换到底在做什么",
-    "hash": "921dbd676e90ac2248ffbf062d50fcaf6483c922a262718d8c06ed471bc2ea4a"
+    "hash": "af200249a845987558cf7deabf396e51f4ae10a3e106e1ac79682692ef7ff224"
   },
   "3b1b-differential-equations/07-why-laplace-useful": {
     "title": "拉普拉斯变换为什么好用：把微分方程变成代数",
-    "hash": "210f1c2e9ad564c221016f9cdce2c1ae03f82d1cc1cfc91a9cdb4a6157703e33"
+    "hash": "a06f3f9200838e62d29441663c5a8d4b50d3ff41dd9ac1829b155e481d8f1f80"
   },
   "3b1b-differential-equations/08-matrix-exponential": {
     "title": "矩阵指数：把 e 抬到一个矩阵上",
-    "hash": "9caa1f67628952fd70d1dd812a7b6ba61dcef20bff7a7e74144259545fa5586b"
+    "hash": "81fa355939542d8b387b2a019fa198caa65abc3429f1da13ba8deed92e2715b2"
   },
   "mit-game-theory/01-individual-decision-making": {
     "title": "个体决策：从偏好到期望效用",
-    "hash": "71d0f0f8daf8afd5943750f22240a7bebae554595596226bb3d580f154ca15db"
+    "hash": "1de24e1e2f0c32b3c3c7473e662ba030dbcc620cad4201691ae02c4f89e85f34"
   },
   "mit-game-theory/02-representation-of-games": {
     "title": "博弈的两种表示：扩展式与策略式",
-    "hash": "6ac7580cd29e93ec235de83bcae612ab191846d287cbaf2ab82367c1a6da172c"
+    "hash": "07dbabfc5f2c8f490d6da1da1f7b10c2ee1f2899034659f5c665d01ce7b29259"
   },
   "mit-game-theory/03-dominance": {
     "title": "占优：不用猜对手也能排除的策略",
-    "hash": "6c7c39a910a79168d9cb79e9a0a6a2a6507d7bdd953be850d1ea90e41fbeb6c4"
+    "hash": "0e8336a0e7b1645f9a0389f81933becd9e271738cfe03257debcdddadcd81fdb"
   },
   "mit-game-theory/04-rationalizability": {
     "title": "可理性化：把「我知道你知道」一层层剥开",
-    "hash": "eefc7fcfda860e4a431ba9f803c3f1e56579fe68dbf6e13315ed7f261214e75b"
+    "hash": "8c9af81dea7b57cdc896b7bc5054c65d2bc4f53a3d80d2378d9c13b8c8afefef"
   },
   "mit-game-theory/05-nash-equilibrium": {
     "title": "纳什均衡：把「说得通」升级成「猜得对」",
-    "hash": "8dd4872eb3a7ec255e38ff2c7906b476d422030a1e5e9352046e431e70163d8e"
+    "hash": "570cf8dc72771478f42fe84c6c999c7b143731f26c8bc9cd0126ccccdcf492fb"
   },
   "mit-game-theory/06-imperfect-competition": {
     "title": "不完全竞争：垄断加价、古诺定量与伯特兰定价",
-    "hash": "f77a8b40f946085b8049cb1e9fa2ba5ea9a4e142b10aee5cba2eee1a14330ec4"
+    "hash": "e38a1236814b854fd98d75442c9569d2e232eff2ede287bc9f397f01d68c58e6"
   },
   "mit-game-theory/07-zero-sum-games": {
     "title": "零和博弈：最坏情形保证与极小极大定理",
-    "hash": "b7757fa7549240003e26510a6c7575854cade269ec31d9bfbb5599f906e437df"
+    "hash": "68747a28156b4edc33460caa2cf6515607a1e3f032dec7715b77a8432e639f78"
   },
   "mit-game-theory/08-backward-induction": {
     "title": "逆向归纳：为什么纳什均衡允许「未到达处的错误」",
-    "hash": "5612718bd6ae37631e43d6075371c082d37c37a0a82f64a0ea04812fb6e197e3"
+    "hash": "e83750ac6d4a21f1cee9e94cd19ade3697c896524f545c4376065f3adc1f536e"
   },
   "mit-game-theory/09-negotiation": {
     "title": "谈判：交替报价、和解门槛与先出价的价值",
-    "hash": "979646be67c61a3b3b0e8dc8f65a34915953002fbf2b44f21bcf933c70f1965f"
+    "hash": "f89d82235847e79b080d020ce622609dc6624d30db86414cc71452e0b49d1ab3"
   },
   "mit-game-theory/10-subgame-perfect-equilibrium": {
     "title": "子博弈完美均衡：把不可信的威胁逐出预测",
-    "hash": "66fdadd1226108e1ac2d1185b25d4615294dd862abbab9f94f270d4384224332"
+    "hash": "2394153e262723f443d16a3ac82d8bac20292b931a715f589e03917fa2259e6a"
   },
   "mit-game-theory/11-one-shot-deviation": {
     "title": "一次性偏离原则：把无限种偏离压缩成一种",
-    "hash": "f31289b93f10a1580738da73c3d8e44c515b713f72cba271f99c646be0750f0f"
+    "hash": "a4feb52faddb0b71e179d921f75a0bc3b8392dd87bf41f08b445d4e04df30fcf"
   },
   "mit-game-theory/12-finitely-repeated-games": {
     "title": "有限重复博弈：最后一期如何吃掉所有合作",
-    "hash": "ca968ff50bc9f79bd3ef182117499bd9e8273dd07a973914f589879f0b873439"
+    "hash": "db3e22894b1b3208c1ae6113895177b33adf2a78a87840f0c4451fbbb5ce55a2"
   },
   "mit-game-theory/13-infinitely-repeated-games": {
     "title": "无限重复博弈：贴现率决定合作能不能站住",
-    "hash": "a8b8ee5679bc114bcdd0a3620148693d0a6198c3d96b77198c197edefc8e330b"
+    "hash": "9e525d9d3477e5eadfa74cbb725b64b8d574280952946b8d9890d4d5711be3b9"
   },
   "mit-game-theory/14-folk-theorem": {
     "title": "无名氏定理：只要足够有耐心，可行且个人理性的支付都能撑住",
-    "hash": "0782353df70efc05960bb3321a7459a5b535da0651710d1ed1bfc7d871408602"
+    "hash": "87e462c5ad05d9e5d2c62df0c8c30b2dff8f9c0f72e01f3d4c5e47a5a4d0a80b"
   },
   "mit-game-theory/15-implicit-cartels": {
     "title": "隐性卡特尔：让「少生产」自我执行的重复博弈",
-    "hash": "9cd3c6034e696c101493e4de7e10b8d893aecb58d364dce0f2de51061afbdf82"
+    "hash": "9dd87fb770e90e711f1377bc24654d6a2bfbe2f9363fc76730210c185caf7a22"
   },
   "mit-game-theory/16-bayesian-games": {
     "title": "贝叶斯博弈：把「我不知道你是谁」写成自然的一次出牌",
-    "hash": "5f351bfb3e4451a3e1e45fd614898345ef493983f034de6ac89cf2961efdb0d2"
+    "hash": "db9ce0ceea60633c25ea568bfa6488d4745876c926e8d054439a54f84df411c5"
   },
   "mit-game-theory/17-bayesian-nash-applications": {
     "title": "贝叶斯纳什均衡的应用：未知需求下的古诺与密封投标拍卖",
-    "hash": "ca39952ca26d935ea9203a5ae8b3539b9e3fb1d5a46dc6e1049789c7eb1d34a9"
+    "hash": "fe5f3ddb81dc209c92a1c400489ce2f3b952cf10b67d5e660658007ce3fd2e85"
   },
   "mit-game-theory/18-auctions": {
     "title": "拍卖（上）：第二价格为什么说真话，第一价格该压多少",
-    "hash": "dd649a64a101c47c794a89855c67b370a25792ebd40b8da27071d16990b6013b"
+    "hash": "5358149818cf793c2ab41cd24bb45dffbaad19899fea219e1d730bd734fb96a2"
   },
   "mit-game-theory/19-revenue-equivalence": {
     "title": "收入等价：为什么换一种拍卖规则，拍卖人还是赚同样多",
-    "hash": "cc0abd402a378d7271d481074e463d7cb5a2a7cce05971f5ba92673445aa5cd3"
+    "hash": "a7acbdbd532d5e03a0bdb13623a8ef150bc465687f92a4d8389d2ce15ff24cfd"
   },
   "mit-game-theory/20-ad-auctions": {
     "title": "广告位拍卖：为什么 GSP 让人压价，VCG 让人说真话",
-    "hash": "6c2103a6e0ee9e9c0e930f9ac602f82c14fb5cc7cde374d2e651b852f6559ee1"
+    "hash": "56a3a69170c6120f0966019214e56a4da7b4720b84c0412dc2f6a8fd850a40c7"
   },
   "mit-game-theory/21-perfect-bayesian-equilibrium": {
     "title": "完美贝叶斯均衡：把信念写进均衡的定义",
-    "hash": "fef74e51b19a7910d1780ea64fdffb283a019c39da7e1628ef02be405615bbb1"
+    "hash": "a4d3ff0b345b87d01973a6ddb39f747550f645fd815069ac1875c9c61aefc63f"
   },
   "mit-game-theory/22-signaling": {
     "title": "信号：把教育当成一张昂贵的证书",
-    "hash": "da03d2e761717b410ac7a64b2344393952455a44a016139b0f3aac71263d9a6b"
+    "hash": "6cbcda78724a40cf7498d6d67853a36103ccceb65a8bce8984228c18f237389b"
   },
   "mit-game-theory/23-bargaining-incomplete-info": {
     "title": "不完全信息下的讨价还价：为什么交易会拖、会崩",
-    "hash": "a1ade0f657c852b016fb80bdd9a1a965652e03a786c3a7c3b13b5c753bcc9050"
+    "hash": "0eb7539bfb8eafeabfcea91678fc99d7afecc566c7c30d797e11b927c19192d2"
   },
   "mit-game-theory/24-cheap-talk": {
     "title": "廉价谈话：有利益冲突时，话还能信几分",
-    "hash": "9fb01f404a6662c9a5cb0d069992369b424bf6d0a1c9c8172077636b901a80f1"
+    "hash": "32e2a365987a886e2842fd21bf9be81b0d2529de35d07136294a39f6b107d6a7"
   },
   "mit-game-theory/25-common-knowledge": {
     "title": "共同知识：为什么一句人人都知道的话仍然能改变结局",
-    "hash": "5fe700c0601e75e3a7c703233fafa424c8c4d50311e3aaa2b3f6e4eb435fde63"
+    "hash": "63eddd3f99828327bb026788c4d75c242fa5854a6d4ee356026425824c1ec353"
   },
   "mit-discrete-applied-mathematics/01-pigeonhole-principle": {
     "title": "鸽巢原理：抽屉、碰撞与证明的写法",
-    "hash": "1ee09ef08fe109d54d7e94e9f80b26e53c5d650465345c165f577ac09e4b6c92"
+    "hash": "4c46890c30e6d0a6be91e81ad0a7fdaa95958e12affc81d8a31231702e1031d0"
   },
   "mit-discrete-applied-mathematics/02-independence-conditioning": {
     "title": "条件概率、独立性与期望：从贝叶斯到骰子悖论",
-    "hash": "4ece9f09ccf47cf5b58ddde436c07cceb8ce38cb7b9c0c06c61e5c67dc4e78fb"
+    "hash": "854585db5ac06960383e39267ae2efdaaced89dd1eff63dcb3809c07f4a1f6f6"
   },
   "mit-discrete-applied-mathematics/03-inclusion-exclusion": {
     "title": "容斥原理：从错排到 1/e",
-    "hash": "225603010f434f81d15422d3242ef1c38973af78c66ed7933d109b22a6db0166"
+    "hash": "836a0c1bfc394099403fb432e88dbd741f8fcffbbc9c4efa0bfbe8c285c4b2df"
   },
   "mit-discrete-applied-mathematics/04-counting-catalan": {
     "title": "计数：二项式系数、双射与卡特兰数",
-    "hash": "9c76975ee917a0131f6f063e4cb4b20b7eb698ee8b17f84c75bdd19737ac5d2c"
+    "hash": "da0b284d1e512b53f0fa4d459064fb7d9b945d2302221180aff71b437650408f"
   },
   "mit-discrete-applied-mathematics/05-generating-functions": {
     "title": "生成函数：从凯莱树定理到求和的机械化",
-    "hash": "9ed754eb0c1eba3ebddbb68a2ef3fc58cdfc661ede6048ed0ac6e24c930c40fd"
+    "hash": "3cff0e549d056b04e74623f77393c58185020d767cf664269e19ae49fb22f002"
   },
   "mit-discrete-applied-mathematics/06-fibonacci-generating-functions": {
     "title": "生成函数、Fibonacci 数与 Pascal 三角形",
-    "hash": "96a1f0910b9e1a214a24d8fb6b811252ee2c602c64b764af6ade3343813560b9"
+    "hash": "6b28e99f0c611e268c0af7589a48528fe3ace5cafa78a48a39f2e49393280513"
   },
   "mit-discrete-applied-mathematics/07-catalan-generating-function": {
     "title": "Catalan 数的生成函数",
-    "hash": "a0828437195d365974e70ba6d41d58278aed53703d7aab3ba8d3e64ec108a374"
+    "hash": "09a1d2ba48cd42c7720e36450b9b1298bc96186e2a19fc15e6a5b8c35f20e3d9"
   },
   "mit-discrete-applied-mathematics/08-tail-bounds": {
     "title": "尾界、大数定律与概率方法",
-    "hash": "009e1f78266988f6896c7b2413f919d21a126129dfab4ebe8e8dafb488511469"
+    "hash": "cead96296e8c44c82cb0da91af3f8201261498bf97d101de97c6310a0e9c4822"
   },
   "mit-discrete-applied-mathematics/09-chernoff-bounds": {
     "title": "Chernoff 界：用指数矩控制偏差",
-    "hash": "241f43f09295c1b6b171732ae33644f366ace69f9b18d85b9182438df6ca8cd1"
+    "hash": "18a58f8161f278ee0c29a8585f87ce83a0fe8da9bb87bec1afecbb76c030403b"
   },
   "mit-discrete-applied-mathematics/10-modular-arithmetic": {
     "title": "同余、欧几里得算法与中国剩余定理",
-    "hash": "0dd65bd4e9a639f96dc609dbcf17ead0bd580a743e50653c2bc7ac7a58c58fb4"
+    "hash": "cd91b194bc6ee622e5fe6c130fcd8dc6b99a0aa06b9937b561ca8db81a23cac6"
   },
   "mit-discrete-applied-mathematics/11-group-theory": {
     "title": "群、Lagrange 定理与费马小定理",
-    "hash": "677f127cc55a6e9557bdaddc0bcf9b98fdb72c6ab4f54d8e56c2e1f38df83afe"
+    "hash": "7c360fd42ba404c62019008a595822ae92aeca289b7fdc31eb5cfb4244f43ed0"
   },
   "mit-discrete-applied-mathematics/12-linear-programming": {
     "title": "线性规划入门：建模、标准形与对偶",
-    "hash": "44b5caaf428bf47dc7e3b1e0cdebb804f058e7ea12d17e7be2eddeae28928599"
+    "hash": "718f2257906353695caa28de5954da10ba90727ba5ac75dfed7e0040dd1e996f"
   },
   "mit-discrete-applied-mathematics/13-duality-complementary-slackness": {
     "title": "一般线性规划的对偶与互补松弛",
-    "hash": "7e08fa33d4c02772999e5e342b44d4f60853e5f5e94e6d205318ff17c69c8415"
+    "hash": "d277680f3c78758150c186d837f414c4f42d0e1eed2cbaa706c2d2805179ae7d"
   },
   "mit-discrete-applied-mathematics/14-zero-sum-games": {
     "title": "零和博弈、混合策略与极小极大定理",
-    "hash": "c6ebc8d836876760db00c015d914bb1e2c7bd66de9ca0e9ad4e6002bf3c4982f"
+    "hash": "34e8ee6d80d35c3150f4bab70c18e67c74d94d87ad4707ceba24f65b728988ce"
   },
   "mit-discrete-applied-mathematics/15-max-flow-min-cut": {
     "title": "最大流最小割：对偶与增广路径",
-    "hash": "477931cc1916c47ea5c6330e6ba7687dd15487545ba0fbdc3f030aea44c2370d"
+    "hash": "2d815192d3da84e8549dec7feb3d33d51c7ef8a744eb5a6873102040f82add0a"
   },
   "mit-discrete-applied-mathematics/16-source-coding-entropy": {
     "title": "数据压缩与 Shannon 无噪声编码定理",
-    "hash": "9d22f5138b21fd93b9a3c12b0b23d4b402aca55cce0942c60c5e4232900779ba"
+    "hash": "b7d45bfabaecdb0a6099590cbd9f46124c78fcd069d6f350db34922bf31e8005"
   },
   "mit-discrete-applied-mathematics/17-huffman-coding": {
     "title": "Huffman 编码：交换论证与最优前缀码",
-    "hash": "37398f46fde61ce225e4f9cc6eaea4f183fc842fb0afa1b330a7ef5c37716664"
+    "hash": "a41bfcfd5cecaa44aee8af370bf28f781203a3e4cbac20ad8822287b441b6129"
   },
   "mit-discrete-applied-mathematics/18-noisy-channel-coding": {
     "title": "噪声信道与 Shannon 编码定理",
-    "hash": "a88124d5e4b879410f5880629ca13823ded080aaef476faad15b26f527725ab0"
+    "hash": "18538ef9cd50c58cab377c64a90329fba267202431055e673baf3824fd95afde"
   },
   "mit-discrete-applied-mathematics/19-hamming-codes": {
     "title": "线性码与 Hamming 码：从维恩图到综合解码",
-    "hash": "7c6c17ea0d78991ef9f14e336e1a4074335c7e3fcb4f2735214111a7b0f7893e"
+    "hash": "a89c6e195e476a03e5d946ff7ba8991026e1efd8b3bd3f8221a5ea032021a0dc"
   },
   "mit-discrete-applied-mathematics/20-reed-solomon": {
     "title": "Reed–Solomon 码：多项式求值与错误定位",
-    "hash": "613a717389e8d8521a05cef604bfed5c04ff8b498cb0a45c622cba44f13da9a8"
+    "hash": "ce5719b78593bb5a2e78b78ac85fe9ddc5da62dac0b70cd8a60b43db332f618e"
   },
   "mit-real-analysis/01-real-numbers": {
     "title": "实数的起点：从介值定理到有序域",
-    "hash": "6f4b7ea9dbdeebfa4671d61b31e8f8bb2e175e780a0056977f50b93388977188"
+    "hash": "83a42349ae577241a47a0598f148fecc78612597823fdfe5b4d6071b6ddd1da4"
   },
   "mit-real-analysis/02-completeness": {
     "title": "完备性：最小上界与 √2 的存在",
-    "hash": "59ec14d00d951e164b08a443a69f04cdeb190a1da95edad072cd0005cbcb8272"
+    "hash": "96fcf745e3d3ef81946c8c29b25194a758a9e5122f6cb6156ae0ac7a8177fbe6"
   },
   "mit-real-analysis/03-writing-proofs": {
     "title": "怎样写证明：上确界、√2 与阿基米德性质",
-    "hash": "03c7ef8c0b586b3d51a62a4fbf9dca4fdbfe3ed5049196ff90f4746cad8707d9"
+    "hash": "20cbcfebee1f64b13df18f12a182bfbff05bd5084c05a9158fabb903ed126ba7"
   },
   "mit-real-analysis/04-sequences-convergence": {
     "title": "数列与收敛：ε-N 定义、四则运算与子列",
-    "hash": "c97b8e7386ac7eae6ccd0c07d613c2b68ccea5ab541f8bffcf26f9037e7fe691"
+    "hash": "7035b086cab267a3bdfad2cda34067ed1f055eb5ea26c18136236db3fe94eed8"
   },
   "mit-real-analysis/05-monotone-convergence": {
     "title": "单调收敛定理：有界加单调就够了",
-    "hash": "b00591eeb903b63331cc6dd52d27fde2252cdabf77f7aa8066370f0f4b12822c"
+    "hash": "e093e8f3fd0902178658e9ca45d8e6e28be1d30a4d55f765236ae5f0dbe30a53"
   },
   "mit-real-analysis/06-cauchy-convergence": {
     "title": "柯西收敛定理：不用猜极限也能证明存在",
-    "hash": "2d28f2dd06125ebc030d3e212fadfb6d174fac46cc467b8b6885fc6705c14bf9"
+    "hash": "f958453e544444ca8c293b84381df72d0b882f326a2cf07777ad50f72305bf3a"
   },
   "mit-real-analysis/07-subsequences-and-series": {
     "title": "Bolzano–Weierstrass 定理与级数入门",
-    "hash": "69ddcb37cb411c01a5c5e10f5ab2679c43aade2f63f066d77b14b4205fdd8b32"
+    "hash": "550416c7394ed3fe2f7b6acd92333e8076667a729efc984056711b8eee9ea6cf"
   },
   "mit-real-analysis/08-series-tests-power-series": {
     "title": "级数判别法：比较、比值、根值与幂级数",
-    "hash": "8728ce426a17e40d4081ca49e41c3d157f559b29540f468a1ca0619226530590"
+    "hash": "d17f71e315eb7bf5ef41eef8256ddcfb8af840e780d8c28f7b37b8b5d5308960"
   },
   "mit-real-analysis/09-limsup-continuity": {
     "title": "limsup、收敛半径与连续函数",
-    "hash": "7e0f31c9f2b82d52d83d6a99d085174c5f380fecad54a5a83b955c8806833131"
+    "hash": "d5ce351aca2acc2ef45f3bc306e63d740be80825a86183ef6c04f2ab11d99711"
   },
   "mit-real-analysis/10-exponential-product": {
     "title": "级数乘积、指数加法公式与处处不连续的函数",
-    "hash": "a177c0fa3fdb9e24ea2f26b7b8ea187b04e61e8093f4d807942ed9c594628a44"
+    "hash": "deee40a85efe302f58287be83926088831bb2d1161814890f3a4f9546e1170cf"
   },
   "mit-real-analysis/11-value-theorems-metric-spaces": {
     "title": "极值定理、介值定理与度量空间",
-    "hash": "4bd262c614d375b800022ca71e68b4ac98e05ac4156cc2ae949d1f1234149ec6"
+    "hash": "b215cd1e0f3c5e6dcd49d2f5ed1553cb0d0416f376264bd9be0d2314c71e282b"
   },
   "mit-real-analysis/12-midterm-review": {
     "title": "期中复习：从完备性到幂级数",
-    "hash": "e84a7255370a9b75d8ab3075276ba65b8c114216b64c0a6610e53bd2e23d3be9"
+    "hash": "eebbb8cbebf7da17cd221abf434d3d210509413dc7129cd21ebf2ffc29dafbac"
   },
   "mit-real-analysis/13-metric-convergence-sets": {
     "title": "度量空间：哪些结论能搬离实数轴",
-    "hash": "69ca8978b6a270d421c63d89e2df105be7d1d878e63d4e0a395973ce3dd9db27"
+    "hash": "989b29c8470ed0f916049afe2702bd6dfa4338ac4e63c1af12af2b2087094f50"
   },
   "mit-real-analysis/14-closed-sets-compactness": {
     "title": "闭集、开覆盖与紧性",
-    "hash": "7d10b1d11c45f1de64a296ce0c73cfc782fc56d0c745e0333c35c9cf02a9e961"
+    "hash": "06c4bcf11df8c01d6fca01deae45945556075f8ade07f2c2fd6c536c8ae8ce60"
   },
   "mit-real-analysis/15-sequential-compactness": {
     "title": "紧性如何恢复 Bolzano–Weierstrass 定理",
-    "hash": "7744e8863029e23829dc20d532d0fd661d53c3c6d81f4a4e33c90d337f2f03ee"
+    "hash": "ef0bbaa0131b681b53870af2787b0c373a77a8967eac46897fffeb9b747c55fb"
   },
   "mit-real-analysis/16-derivatives-rules": {
     "title": "导数：从差商到链式法则",
-    "hash": "600f39a4a668bcbb631ea767b1eb6f86196cb5e90c01b69e4ab22aa6d521a7b8"
+    "hash": "5dd8d0ff66b94990afdb8243a4ae2eb1355f1d133d86baad4bb5d3491cea449d"
   },
   "mit-real-analysis/17-mean-value-taylor": {
     "title": "Rolle、中值定理与 Taylor 展开：把导数变成估计",
-    "hash": "17055bfebd8e495a6138c681e95c311db14be4cdc1edc3a415824d3b5aa5d485"
+    "hash": "22328ec5ef7407e6d05f696899f6e10658a44ac42d00c798bc89554f4ac1eeb6"
   },
   "mit-real-analysis/18-taylor-riemann": {
     "title": "Taylor 余项与 Riemann 积分：从近似到面积",
-    "hash": "fb6b524cbc5716cfd45595e806e1f6778e1c561f5b92232d75f4df155c63057c"
+    "hash": "f05f529483cd5c21e79398cae2e7329626fbf6287ec9860194b25223f60d26bc"
   },
   "mit-real-analysis/19-integrable-functions": {
     "title": "哪些函数可积：判据、一致连续与连续函数",
-    "hash": "5a29897b7922edc9e37e0e11593361a9f297027f9e715b57ec85bcb5cef6b725"
+    "hash": "803d0dbb084d9ab79357188040f46ae6ae75d7b05af4c9cd50e4cedcb05f4065"
   },
   "mit-real-analysis/20-fundamental-theorem": {
     "title": "微积分基本定理：把积分变成求原函数",
-    "hash": "5a8ce370868bcf437e026f201335989877c4c722172ef4d6e451855752d7ae9c"
+    "hash": "4518a65909190372edd3e0878300df852a7041d496c282e5866769dfba20327e"
   },
   "mit-real-analysis/21-uniform-convergence": {
     "title": "弧长、逐点收敛与一致收敛",
-    "hash": "6635ead6a2da5620988af2255f6c2469bd82868702cb6b8e6ea7f61e6f1997b3"
+    "hash": "d5ab824072f8a41a5e72b637e80c04e10cb46f6586a1b6ded422fcd51f8f6288"
   },
   "mit-real-analysis/22-uniform-limits-integrals": {
     "title": "一致极限：连续性的保持、完备性与积分交换",
-    "hash": "5585e0c2f1454bfef3b5080d0b8faa1037bd7bfbb0fbe1cd5904466368d2c432"
+    "hash": "c25a195994917307565093457a9164bb0bfd7986d20240113eec6493944a1a47"
   },
   "mit-real-analysis/23-power-series-odes": {
     "title": "逐项求导、逐项积分与常微分方程",
-    "hash": "3517209f41b723cc16f550495d8bcfb77f727d5eaaaf250c6c5c2141283814cf"
+    "hash": "721b206273cd39601c49c94e9428bc56e2d3db444fc8f313791d0e86546deb6b"
   },
   "mit-real-analysis/24-picard-lindelof": {
     "title": "Picard–Lindelöf 定理：把微分方程变成不动点",
-    "hash": "1022e03788eae1276c54445a5610398540a1c8a37019dd0dbe0140471e2a0057"
+    "hash": "0734d2853ee8fa4b79655123b3c748e211292896e73752f3445b036a52658b8b"
   },
   "mit-real-analysis/25-final-review": {
     "title": "Picard–Lindelöf 的收尾：连通性、唯一性与爆破",
-    "hash": "78936c9eb349ee67c417350b492f2ee69b2f9789e3a005d9a5ae2afc926832ff"
+    "hash": "17ac29c5d8c6601b801ff95c8d0d40751d5c3f85ea6b2a1f52582d46f35f0440"
   },
   "cs50-python/01-functions-and-variables": {
     "title": "函数与变量：从 hello, world 到自己的函数",
-    "hash": "5807fb341f20582f29e8db8d07e243553b5b0365dc30f926a68050474d5ce488"
+    "hash": "cd0d79844a31ba026d088caa0de5feb62209342c3f7f894eddec27fcc1a9dea3"
   },
   "cs50-python/02-conditionals": {
     "title": "条件语句：让代码在岔路口做选择",
-    "hash": "15333e0524efed44fb1d5fa27735efffffd5a45baa6248ce623802cfd9821238"
+    "hash": "a4d3de98977b9668b37c98c8b41840e6befe9eeb084c83a9c3e42cbc211a0e24"
   },
   "cs50-python/03-loops": {
     "title": "循环：让重复变成结构",
-    "hash": "2ac01be169790cb3d06e16ef929c67b91ccba4a361124991e5be01f0a0819f92"
+    "hash": "84d7ce34e594c422e031a8c5646a7c13cbe0b8a3f81e4f28d1ca9c4983c041da"
   },
   "cs50-python/04-exceptions": {
     "title": "异常：为出错的那一天提前写代码",
-    "hash": "d808241356feeb2a30a741bcfe0b628dc1ace2fba5d4b809854415804262e4db"
+    "hash": "e0d39a0c16fa3da1412ae1525689db4e587ad0feb82cead98641d5d0e85b18a4"
   },
   "cs50-python/05-libraries": {
     "title": "库、包与 API：站在别人的代码上",
-    "hash": "a22d8b99d56642ec85777235387225a766edf09ce4cb23e47708b7b916b404bf"
+    "hash": "beba0a4cdbc22f4f3763db2e09063325320e4b727839adf07a910774ad7f99f5"
   },
   "cs50-python/06-unit-tests": {
     "title": "单元测试：从 assert 到 pytest",
-    "hash": "2aa11ae997dbf2b31c0af8cfa29c862fc7eef9bf34e7d504635fca6d98ccde01"
+    "hash": "218259d6169ef3bf3d3c03e32b3a5c5cfe97cabe7d82c90c77818a1e65cc49da"
   },
   "cs50-python/07-file-io": {
     "title": "文件读写：从 names.txt 到 CSV 与图片",
-    "hash": "0786ac6ed51d078c5be705d7c57cebe8f7c41eac677d8761143184bfa8030180"
+    "hash": "305139e7045055ccf6ac2b92cb9b1f3095c82815f7c9eb1a8c854ce492c9c6f2"
   },
   "cs50-python/08-regular-expressions": {
     "title": "正则表达式：把「格式」写成模式",
-    "hash": "4e1da9dd6e69105e9932e4897df90bc485bebcdce01165beae27bc2643165d35"
+    "hash": "7b9cff3901914ffb0896cf844420e25b20bffe759d3485bbd40c0ecb17d10b44"
   },
   "cs50-python/09-object-oriented-programming": {
     "title": "面向对象：从元组、字典到自己的类",
-    "hash": "94edcf73f08780e6d743788f93b5ec8fe8d6502408f5be84b71a02492c58fb51"
+    "hash": "abe5b9a62b4f25947ced9d65a6614fe4762eda2c9acdbdb1a1b180b48d8701bd"
   },
   "cs50-python/10-et-cetera": {
     "title": "收尾工具箱：集合、类型提示、argparse 与生成器",
-    "hash": "d7d266bdc0cb6f3329440ba2f6bf8134a731fd61308c1790dcf10f32fdc87073"
+    "hash": "7619ae3737e299957339c7cb2fd868230278776cdb49790336fe4be4713ca066"
   },
   "python-for-ai/01-setup-and-tooling": {
     "title": "环境搭建：Python、VS Code 与虚拟环境",
-    "hash": "2cdff89218483535ea98605b036d82c58dcf83859e572c4277a873327647711a"
+    "hash": "de19cdefd72562f488f5c7dc43b607873c527cdf2f8968aaee007b551650d352"
   },
   "python-for-ai/02-syntax-variables-types": {
     "title": "语法、变量与数据类型",
-    "hash": "de0904676b8f562b22b59cb0a58cf2069417c7dec467250df216cf36918298d4"
+    "hash": "42e96ace875dd286e55504dddd10ff2e257ce505ed4282bf254e3ef3a82534f8"
   },
   "python-for-ai/03-control-flow-and-data-structures": {
     "title": "控制流与数据结构",
-    "hash": "a6fe4ed5874b826e1b8278ba1dd7af3870c546e4380dbbc847dee7fef0cb85a0"
+    "hash": "2ebd6e9a4453590efe0a48f92859ba9d748230643d511bc44e9512584c851e71"
   },
   "python-for-ai/04-functions-and-scope": {
     "title": "函数、参数与作用域",
-    "hash": "0ec84fffd5266eb5f0eff17dd0f5df1686f852f67d144f1ff021622960fa0832"
+    "hash": "8bdf9fed33a4f3c963ad5b3c845aae6e482e5360053193914e0718918d08c896"
   },
   "python-for-ai/05-packages-apis-data": {
     "title": "第三方包、API 与数据处理",
-    "hash": "4ebbdde8c2d4ea707dd6820d157f555fa987e7d56c21769bdb8337885e6a1a45"
+    "hash": "61fd893c560b6b6035d38f196948bc248a0a37a38e366ca45a1c35257db26838"
   },
   "python-for-ai/06-project-structure-and-errors": {
     "title": "从脚本到项目：结构、路径、文件与错误处理",
-    "hash": "b553a5aa189b19ad1dbdf546683d11139fe8d522449c1142fb209e8f9f5e9fbd"
+    "hash": "a43a2515c1be01504ec9edaea8812236e0429bf5bd50f17b317843b272d2f746"
   },
   "python-for-ai/07-classes-and-oop": {
     "title": "类与面向对象：把数据和操作打包在一起",
-    "hash": "1bea95ce0c3b65e9d19a447d43b3ff10d494e4f1586d86a921d4718eb426af9e"
+    "hash": "147978f98af525a0494c0113b0eadf7dba53ff9795160d84872f64425fb079b4"
   },
   "python-for-ai/08-git-and-github": {
     "title": "Git 与 GitHub：给代码加上版本与备份",
-    "hash": "3e08a629bbe679a83f93b602d93f94347b3961885f486a493c1d0a569d724ffa"
+    "hash": "caa0ee7f98856d4305f64b3ef67e7c571fb3b32e1e9effc5cb1698dfc115f580"
   },
   "python-for-ai/09-env-ruff-uv-workflow": {
     "title": "密钥、代码风格与依赖：.env、Ruff 与 uv",
-    "hash": "f40089a2b30b4be46dc51270a7f77810e188f220ad3da1d674ae639bcc86e74b"
+    "hash": "306421a896c7a610ac25ddaed666118e67e5f27d9af59e05d3279fcc58090681"
   },
   "mit-linear-algebra/00-interview-teaching": {
     "title": "Strang 谈教学：把数学讲成人能想明白的东西",
-    "hash": "2f2f7e24c537aad9a1f78eef5484ea550bbed07a7135d8ef2fac296f5fc76d38"
+    "hash": "b272b34ce3f34269055e0e71f7ceafe74252a8fe41b6564a0f302a50ac6239aa"
   },
   "mit-linear-algebra/01-geometry-of-equations": {
     "title": "线性方程组的三种视角：行、列与矩阵",
-    "hash": "3b546d9290f6a2b11a92e5907ffa49d299573dd4af5b1eb014a10f5850f20635"
+    "hash": "0b8d857a58504eed2d0b4a384bd31a33b655a5f6e779745ea38a9cbc13f92975"
   },
   "mit-linear-algebra/02-elimination": {
     "title": "消元法：从方程组到上三角矩阵",
-    "hash": "72eae2a0c2b1a1a70f0aaef3656649f6b5c207798c570f9f0502c78f400bdf03"
+    "hash": "4f5f75919b9f8dbe5fa3967a4cb474ce379c2821eafe7e131876b8a05d78e488"
   },
   "mit-linear-algebra/03-multiplication-and-inverses": {
     "title": "矩阵乘法与逆矩阵：五种算法与 Gauss-Jordan",
-    "hash": "c029d1e07b771303fc6e746dc64a3b79645ad9103913e17d31efcd0271b1c686"
+    "hash": "949a025e8de0c81dd46a49e951b3473aced5aeb755f1b91f4eff52b1b7e6f1e4"
   },
   "mit-linear-algebra/04-lu-factorization": {
     "title": "A = LU：把消元写成一次分解",
-    "hash": "6eabfdb2c29b4a1c350a557455a97d93bdbbac382eb233627ceb7526f3586091"
+    "hash": "7e9a286984f0ab5df6ec45e8fb696280326f07053692adfb3904f170fb23e445"
   },
   "mit-linear-algebra/05-transposes-permutations-spaces": {
     "title": "转置、排列与向量空间 R^n",
-    "hash": "6ae277e272d1d1485ab8a03c7c56784c1c1598c43ae248f57e6dc7e4d0aeffbc"
+    "hash": "6d93de5e81d00e3bbdbb827f1986b721f2d8629ddc2641ac4b11964008cd06eb"
   },
   "mit-linear-algebra/06-column-space-nullspace": {
     "title": "列空间与零空间：矩阵产生的两个子空间",
-    "hash": "d15a74194859c0bc2215b4c9c7cf091dd01302c7cf6159664741fd6858e373a7"
+    "hash": "622fc411a8bb429e8d9f6948b1aea1dfad84f87d359329226c31ad5132f6a91c"
   },
   "mit-linear-algebra/07-ax-equals-zero": {
     "title": "解 Ax = 0：主元变量、自由变量与特殊解",
-    "hash": "b115ea1b678d5f9dc9ebb172855e9efbf52ab6480e918c618d94b53a3b9d88b8"
+    "hash": "4889d6a4b5ba44ec743d932e63b181bed2714984a6c0447f1dc09293db5c5542"
   },
   "mit-linear-algebra/08-ax-equals-b": {
     "title": "解 Ax = b：特解加零空间，以及秩决定一切",
-    "hash": "6c9a9516084cb4dd1ccd4cf1813b8ba2fbcff903123b44d01599bd0f82a1bed6"
+    "hash": "72c056c507e918b01876d83ce1d8cd1274253cc0a7a56e23c677b3561b284d99"
   },
   "mit-linear-algebra/09-independence-basis-dimension": {
     "title": "线性无关、基与维数",
-    "hash": "4451cbb90c2a73a484cf1b65aa95f3c65295cdc699e351d6cd89d9684d391070"
+    "hash": "66542041113bc9c200af1294689002e6b5f9aeebb42729a707ab3ea8a5178efe"
   },
   "mit-linear-algebra/10-four-fundamental-subspaces": {
     "title": "四个基本子空间",
-    "hash": "e4a704962d4c4ab48c9e57508920bc5a05afbef3803c587223777140af4f74b7"
+    "hash": "ccfc27fc5f79702a57fe30776933d84e2d2854358320c69f07fad36fa1211e46"
   },
   "mit-linear-algebra/11-matrix-spaces-rank-one": {
     "title": "矩阵空间、秩一矩阵与小世界图",
-    "hash": "b44d8b6fdb09a71b6b731177eca93436154ce51737006e35fee28d5f924f1d64"
+    "hash": "35702f0a386bcb97959dc66066fdc496e68e9c94608f56f9154abf260828fdfc"
   },
   "mit-linear-algebra/12-graphs-networks-incidence": {
     "title": "图、网络与关联矩阵",
-    "hash": "5e84046b3c3002bb24ab29b827e14c631e4bc5308d4d466f4fc8ecdfa444dcab"
+    "hash": "7c5b663e6d5eccc0a90e9c8de8acf6957189077193db47cd7e2e427a3bc5ebfe"
   },
   "mit-linear-algebra/13-quiz-1-review": {
     "title": "第一次测验复习：按题型整理",
-    "hash": "de7183f3cb11a272e47bc49e0c68eeb636507edb34f5a6d9ac5dfe7889b45697"
+    "hash": "7f968d7bef081dd6e3f84c93191281195cc2c5fa706dd6375c736a1c6197f744"
   },
   "mit-linear-algebra/14-orthogonality": {
     "title": "正交向量与正交子空间",
-    "hash": "d2c8ba855b8569cc4d8c3392b9b79496ee3095a9a93031a2f70df49d61d7f4c8"
+    "hash": "5384bfe9ee72ec91a5014cf1c9a6570ee62520bf8ca8504f40e2d0f929daedde"
   },
   "mit-linear-algebra/15-projections": {
     "title": "投影到子空间",
-    "hash": "c3bb9d1189a8927b8c5579f01effdf319f729baba9c5d88dfe946ee3328a5244"
+    "hash": "68b0e2aa80bfbd0efe87326b5f27eb584b26cb4b3506980632c1d5c385d8056c"
   },
   "mit-linear-algebra/16-least-squares": {
     "title": "投影矩阵与最小二乘",
-    "hash": "d7617fcb903fc0e2e2bd03a3f89573fa5e092010ed48151712fba250e2a391b5"
+    "hash": "5079bd04d8a708989f95c47a20bfede818a765473bbe963fdf4bfd3702f533e7"
   },
   "mit-linear-algebra/17-gram-schmidt": {
     "title": "正交矩阵与 Gram-Schmidt",
-    "hash": "41d7a751cf53ebd9ff7c13ccaef85a079c8451f23ba77c5e3ea6bba9050a563b"
+    "hash": "ccbb375cd57b82b9fe4e9313dabb6e9b8d49a162d5955dab05dad3ac0ba12aaa"
   },
   "mit-linear-algebra/18-determinant-properties": {
     "title": "行列式的性质：用三条公理推出整个理论",
-    "hash": "48493323ce36d77b87483f29e81ef6669f27efc6b1f10258c88a1d8580ea47c0"
+    "hash": "007c1c76cdcea4e97fdf908429ad45f7f8278d2ffa8b12a0b99316b38cdc92af"
   },
   "mit-linear-algebra/19-determinant-formulas": {
     "title": "行列式的显式公式：大公式与代数余子式",
-    "hash": "df42f72814c694b32d0fdf0aa98e375ba417c6625b3d9c734435626cacb2cac6"
+    "hash": "cf7909df1e1882cbaaf1bc3316d056d4fc73d9c4b21d0f0ccb050523a4ff1471"
   },
   "mit-linear-algebra/20-cramers-rule": {
     "title": "行列式的三个应用：逆矩阵、Cramer 法则与体积",
-    "hash": "b81d287a098cc28305bc251b53aa60a6c79f77f96c6f63f4037d6aa1f35842df"
+    "hash": "c33410a6b193ab95ddc0dae8ecb9d054793c899433ac5fc5c1ef62f4bffa39f3"
   },
   "mit-linear-algebra/21-eigenvalues": {
     "title": "特征值与特征向量：矩阵作用下方向不变的向量",
-    "hash": "25b808135f64314b2ff71e2192fa105139ef05e1b4fc67d5960b0c1ccf55d1fd"
+    "hash": "7715c1ff1e6359d0520d54a025e08929b1172809aba38f47a7013ecff0d7f24e"
   },
   "mit-linear-algebra/22-diagonalization": {
     "title": "对角化与矩阵的幂：把演化拆成互不干扰的方向",
-    "hash": "18e70601bf90a105a18e6298b9b5321d30faf7a3f5a050e05d2be6637a75b86d"
+    "hash": "ccd67b2210a23eb800945e75ba354bdc69d821cd0f432c5ec476af4c0832e493"
   },
   "mit-linear-algebra/23-differential-equations": {
     "title": "微分方程与矩阵指数 e^{At}",
-    "hash": "67e05dea17c0ae14673c3cb2f935c1c5665b31f99231bdc93645f4f8758cae9c"
+    "hash": "eee4806ae96b8a7407a398ab436821ef534228062fe180eb26f45454602fbc34"
   },
   "mit-linear-algebra/24-markov-fourier": {
     "title": "Markov 矩阵与傅里叶级数：特征值的两个应用",
-    "hash": "b4fdb4a10c9039708d5c0443c525f8ca5e149d52da8c6b756b6de567901cdd0d"
+    "hash": "90f3c46e624fe7e6b9ecac24d58818b89b98e418253e97af97b3a41c8b038334"
   },
   "mit-linear-algebra/24-quiz-2-review": {
     "title": "第二次测验复习：按题型串起正交、行列式与特征值",
-    "hash": "668520b8868862599967173856a77248260b4480e847c1f795d045007a75d492"
+    "hash": "135410e46a82466ee6d75adff921f691a2c6f647a6c061f01d54e32cc31c0e17"
   },
   "mit-linear-algebra/25-symmetric-positive-definite": {
     "title": "对称矩阵与正定性：谱定理和三个等价判据",
-    "hash": "da6518f8a49d7a2911d8055f00173f1c3ed5289b25269143e76f9ac69ac06178"
+    "hash": "7ae225b2d2705c49cdbe6826fc41ee91971211e2d724505fb739e0a6e6bf9b34"
   },
   "mit-linear-algebra/26-complex-fft": {
     "title": "复矩阵与快速傅里叶变换：从 Hermitian 到 FFT",
-    "hash": "ac886f5f2507e607fa5ad609e8cc38e6f59489e3f1ab3eb3f2b86ca3a6cbffda"
+    "hash": "3f9b6b2c13917f5f8096d55242fc8a847f8c160572bb9d1bc92fdcd1c3ea30c9"
   },
   "mit-linear-algebra/27-positive-definite-minima": {
     "title": "正定矩阵与极小值：四个判据与一个碗",
-    "hash": "d2a481c64c94ed65ad29f143de5453fe342265d7f58db45d8c6fb7cf328b5cff"
+    "hash": "e86b9267abea42062d57404f45abf243a0af62deb7b45d9679f40e91ebfbf188"
   },
   "mit-linear-algebra/28-similar-jordan": {
     "title": "相似矩阵与 Jordan 形：同一特征值下的不同家族",
-    "hash": "ddbba5f6c76cd1a6fae5e6aaf1a3d07f53fdba0ac0bbb3958b1848792def8b92"
+    "hash": "638ef6f6f5d2a6dfa672a1aca4a1fac3a83f250399da6154964d21bf8daa2562"
   },
   "mit-linear-algebra/29-svd": {
     "title": "奇异值分解：给四个子空间同时选对基",
-    "hash": "5a9118cf0e9cf8a98b705aafe32f60922ab982a4921a92afa9e4c3b4051973da"
+    "hash": "732cb1389002f3835a5d0f8ea4c05447f430d7e80f189db123e79c6b3691c86e"
   },
   "mit-linear-algebra/30-linear-transformations": {
     "title": "线性变换与它的矩阵：先有变换，后有坐标",
-    "hash": "fd962e7c8786f5469a0af972efa9eac1756f3d977536f02f065b59be081144f7"
+    "hash": "355c868a7682d9c813e9e5ebf6ef14695b244aa527a1d445c812712c06b4d22b"
   },
   "mit-linear-algebra/31-change-of-basis": {
     "title": "换基与图像压缩：好基的三个标准",
-    "hash": "37ae820ad98b338725eb34f742b94d483c0c102ec5b964d164958d0af80714b0"
+    "hash": "b9d3d27c73306f984efa50b3d207cebbcc123b5617b6ec00e47ea498a3a98e6a"
   },
   "mit-linear-algebra/32-quiz-3-review": {
     "title": "第三次测验复习：按题型整理的特征值专题",
-    "hash": "c0b275207e8cb1feea3cdd7bfc30d99258dd4392d6b5d35330d7e058625388bb"
+    "hash": "9dc646c43d91cacdabe3c689b447155c6ec57816d3d4be97a772dc630c224d3e"
   },
   "mit-linear-algebra/33-pseudoinverse": {
     "title": "左逆、右逆与伪逆：按秩分类的四种「求逆」",
-    "hash": "4007dc94f96fc9baf25ca3db764b1c08df2b8e3bb1860f102facec80a3eaa3eb"
+    "hash": "1ca6bc14f78c6f7f5ad5e2f7a1f46415a77504d26eb42f525bceaec8539ae6c9"
   },
   "mit-linear-algebra/34-final-review": {
     "title": "期末总复习：用六道旧题串起整门课",
-    "hash": "222e74c8b0d7d235ca65deea48a1a1fd743a8a9921841b55daedd385f4b5f153"
+    "hash": "1817d6d5877924129f2f59cf38ecb14f9f0100a31038b29a81e2bace21540908"
   }
 }

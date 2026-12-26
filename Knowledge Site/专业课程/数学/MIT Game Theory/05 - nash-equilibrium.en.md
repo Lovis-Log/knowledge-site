@@ -2,7 +2,7 @@
 slug: "05-nash-equilibrium"
 title: "Nash Equilibrium: From \"I Can Explain It\" to \"I Got It Right\""
 summary: "Rationalizability only guarantees that each surviving strategy has some explanation, not that the explanation is true. Nash equilibrium demands that beliefs match actual play, which yields \"no one gains by deviating alone\"; it sits between the other solution concepts, collapses in pure-conflict games, needs mixed strategies and an indifference condition to survive there, and exists in every finite game by Nash's theorem."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -33,21 +33,13 @@ The rest of the lecture works out the consequences: how the definition nests wit
 | Time | Topic |
 | --- | --- |
 | 0:00 | Starting from rationalizability: $S^0$ pared down to $S^\infty$ |
-| 4:46 | What $S^\infty$ means: rationality plus knowledge of rationality at every order |
 | 6:03 | The Boston game: $(C,C)=(2,1)$, $(R,R)=(1,2)$, mismatches pay 0 |
-| 9:25 | All four profiles survive, yet CR looks like mutual error |
-| 10:31 | What rationalizability really says: each player has an explanation |
 | 12:41 | Nash adds the requirement that the explanation be true |
-| 16:37 | Equivalent form: a best response to the belief that opponents are certain to play it |
 | 18:01 | The intuitive form: no strictly profitable unilateral deviation |
-| 21:18 | Underlining: mark all best responses for both players, a double-marked cell is an equilibrium |
-| 24:44 | Counting in the Boston game: 4 rationalizable, 2 Nash, 0 dominant-strategy |
 | 26:53 | The nesting $DSE \subseteq NE \subseteq S^\infty \subseteq S$ |
 | 34:24 | Proving $NE \subseteq S^\infty$ by induction on elimination rounds |
-| 39:49 | The tempting error: inducting player by player while opponents' sets shrink |
 | 45:31 | Hide-and-seek: pure conflict, no pure-strategy equilibrium |
 | 52:01 | Defining a mixed-strategy profile, and the split between $\Sigma_i$ and $S_i$ |
-| 57:47 | Necessary condition for mixing: indifference over the strategies mixed |
 | 1:05:12 | The Boston game: $P_1$ delivers player 2's indifference, giving $\dfrac{2}{3}$ and $\dfrac{1}{3}$ |
 | 1:15:38 | Nash's existence theorem: every finite game has a mixed equilibrium |
 
@@ -105,6 +97,8 @@ Nash equilibrium adds one clause to that sentence: the explanation must accurate
 
 ### The formal statement
 
+> **Theorem (Definition of Nash equilibrium)** A strategy profile $s^\ast=(s_1^\ast,\dots,s_n^\ast)$ is a Nash equilibrium if for every player $i$ and every $s_i'\in S_i$, $u_i(s_i^\ast,s_{-i}^\ast)\ge u_i(s_i',s_{-i}^\ast)$.
+
 A strategy profile $s^\ast=(s_1^\ast,\dots,s_n^\ast)$ is a **Nash equilibrium** if for every player $i$ and every $s_i'\in S_i$,
 
 $$
@@ -143,6 +137,12 @@ Why does it work? Player 1's number is marked exactly when he is best-responding
 
 In the Boston game the diagonal is double-marked: $CC$ and $RR$. Two pure-strategy equilibria.
 
+Switch the payoffs of a two-player game and watch best responses and pure- and mixed-strategy Nash equilibria appear.
+
+```interactive
+scene: nash-payoff-matrix
+```
+
 ## How the three solution concepts nest
 
 ### Counting in the Boston game
@@ -165,17 +165,17 @@ The last inclusion is trivial — rationalizable profiles are profiles. The firs
 
 ### First inclusion: $DSE\subseteq NE$
 
-Let $s^\ast$ be a dominant-strategy equilibrium. To show it is a Nash equilibrium, fix a player $i$ and a deviation $s_i'$ and show $u_i(s_i^\ast,s_{-i}^\ast)\ge u_i(s_i',s_{-i}^\ast)$.
+> **Proof** Let $s^\ast$ be a dominant-strategy equilibrium. To show it is a Nash equilibrium, fix a player $i$ and a deviation $s_i'$ and show $u_i(s_i^\ast,s_{-i}^\ast)\ge u_i(s_i',s_{-i}^\ast)$.
+>
+> Start from the hypothesis. A $DSE$ is a profile in which every player's strategy is weakly dominant, so since $s^\ast$ is a $DSE$, $s_i^\ast$ is weakly dominant for player $i$: it weakly dominates **every** other strategy of player $i$, and in particular $s_i'$:
+>
+> $$
+> u_i(s_i^\ast,s_{-i})\ \ge\ u_i(s_i',s_{-i})\qquad \text{for all } s_{-i}.
+> $$
+>
+> That is a statement about every opponent profile. What we need is the statement at one point, $s_{-i}=s_{-i}^\ast$. Substitute and the desired inequality appears.
 
-Start from the hypothesis. A $DSE$ is a profile in which every player's strategy is weakly dominant, so since $s^\ast$ is a $DSE$, $s_i^\ast$ is weakly dominant for player $i$: it weakly dominates **every** other strategy of player $i$, and in particular $s_i'$:
-
-$$
-u_i(s_i^\ast,s_{-i})\ \ge\ u_i(s_i',s_{-i})\qquad \text{for all } s_{-i}.
-$$
-
-That is a statement about every opponent profile. What we need is the statement at one point, $s_{-i}=s_{-i}^\ast$. Substitute and the desired inequality appears.
-
-The whole proof does one thing: **it weakens "for all $s_{-i}$" to "for this one $s_{-i}$"**. Ball's phrase is that we throw information away. That also explains why the converse fails: Nash equilibrium only promises no loss at this single point, dominance promises no loss everywhere, and the latter is strictly stronger.
+> **Key takeaway**: The whole proof does one thing: **it weakens "for all $s_{-i}$" to "for this one $s_{-i}$"**. Ball's phrase is that we throw information away. That also explains why the converse fails: Nash equilibrium only promises no loss at this single point, dominance promises no loss everywhere, and the latter is strictly stronger.
 
 One logical footnote: the argument shows that *if* a $DSE$ exists it is a $NE$; it does not show that a $DSE$ exists. In the Boston game $DSE$ is empty, so the claim holds vacuously.
 
@@ -183,41 +183,43 @@ One logical footnote: the argument shows that *if* a $DSE$ exists it is a $NE$; 
 
 This one is harder, because $S^\infty$ is defined by an infinite procedure. A student suggests contradiction; Ball agrees it would work, but says induction is the natural route, since $S^\infty$ is itself defined inductively.
 
-We want $s^\ast\in S^\infty$. Since $S^\infty=\bigcap_k S^k$, that is equivalent to
-
-$$
-s^\ast\in S^k\qquad \text{for every } k.
-$$
-
-In words: the profile survives every round and makes it to the end. The route is to show it survives round 0, and that surviving round $k$ implies surviving round $k+1$.
-
-**Base case** ($k=0$): $S^0=S$ is every profile, and $s^\ast$ is a profile. True by definition, and empty of content.
-
-**Inductive step**: assume $s^\ast\in S^k$, show $s^\ast\in S^{k+1}$.
-
-First unpack the hypothesis. $S^k$ is a product, so $s^\ast\in S^k$ means every coordinate is still alive: $s_i^\ast\in S_i^k$ for all $i$.
-
-Now the step Ball flags as the standard mistake. You **cannot** argue player by player: fix $i$, assume $s_i^\ast\in S_i^k$, conclude $s_i^\ast\in S_i^{k+1}$. That goes nowhere, because the definition of $S_i^{k+1}$ refers to $S_{-i}^k$ — which of player $i$'s strategies survive round $k+1$ depends on which of the **opponents'** strategies survived round $k$. Their sets are shrinking with $k$, and staring at your own coordinate hides that.
-
-So the useful part of the hypothesis is not "$s_i^\ast$ is still in" but
-
-$$
-s_{-i}^\ast\in S_{-i}^k ,
-$$
-
-the part about the other players. From player $i$'s point of view, Ball notes, that is the information that matters: what I care about is what my opponents might play.
-
-Now just compare definitions. $S_i^{k+1}$ is the set of strategies that best-respond to some belief over $S_{-i}^k$. The definition of Nash equilibrium says outright that $s_i^\ast$ best-responds to $s_{-i}^\ast$. Since $s_{-i}^\ast\in S_{-i}^k$, take the belief putting all mass on $s_{-i}^\ast$ and conclude
-
-$$
-s_i^\ast\in S_i^{k+1}.
-$$
-
-Repeat for every $i$ and $s^\ast\in S^{k+1}$; the inductive step is done.
-
-Together: $s^\ast$ survives round 0, hence round 1, hence round 2, and so on for every $k$. Therefore $s^\ast\in S^\infty$.
+> **Proof** We want $s^\ast\in S^\infty$. Since $S^\infty=\bigcap_k S^k$, that is equivalent to
+>
+> $$
+> s^\ast\in S^k\qquad \text{for every } k.
+> $$
+>
+> In words: the profile survives every round and makes it to the end. The route is to show it survives round 0, and that surviving round $k$ implies surviving round $k+1$.
+>
+> **Base case** ($k=0$): $S^0=S$ is every profile, and $s^\ast$ is a profile. True by definition, and empty of content.
+>
+> **Inductive step**: assume $s^\ast\in S^k$, show $s^\ast\in S^{k+1}$.
+>
+> First unpack the hypothesis. $S^k$ is a product, so $s^\ast\in S^k$ means every coordinate is still alive: $s_i^\ast\in S_i^k$ for all $i$.
+>
+> Now the step Ball flags as the standard mistake. You **cannot** argue player by player: fix $i$, assume $s_i^\ast\in S_i^k$, conclude $s_i^\ast\in S_i^{k+1}$. That goes nowhere, because the definition of $S_i^{k+1}$ refers to $S_{-i}^k$ — which of player $i$'s strategies survive round $k+1$ depends on which of the **opponents'** strategies survived round $k$. Their sets are shrinking with $k$, and staring at your own coordinate hides that.
+>
+> So the useful part of the hypothesis is not "$s_i^\ast$ is still in" but
+>
+> $$
+> s_{-i}^\ast\in S_{-i}^k ,
+> $$
+>
+> the part about the other players. From player $i$'s point of view, Ball notes, that is the information that matters: what I care about is what my opponents might play.
+>
+> Now just compare definitions. $S_i^{k+1}$ is the set of strategies that best-respond to some belief over $S_{-i}^k$. The definition of Nash equilibrium says outright that $s_i^\ast$ best-responds to $s_{-i}^\ast$. Since $s_{-i}^\ast\in S_{-i}^k$, take the belief putting all mass on $s_{-i}^\ast$ and conclude
+>
+> $$
+> s_i^\ast\in S_i^{k+1}.
+> $$
+>
+> Repeat for every $i$ and $s^\ast\in S^{k+1}$; the inductive step is done.
+>
+> Together: $s^\ast$ survives round 0, hence round 1, hence round 2, and so on for every $k$. Therefore $s^\ast\in S^\infty$.
 
 The structure is worth remembering: **the inductive hypothesis has to hold for all players at once**, because what it supplies is "my opponents are still here", not "I am still here". Ball's remark is that no single step is difficult; what is difficult is keeping track of where you started and where you are going.
+
+> **Pitfall**: When proving $NE\subseteq S^\infty$, do not induct player by player and look only at your own coordinate: $S_i^{k+1}$ depends on the opponents' $S_{-i}^k$, so the inductive hypothesis must cover all players at once.
 
 ## Hide-and-seek: no pure-strategy equilibrium
 
@@ -251,7 +253,7 @@ Ball asks the room how they would take a World Cup penalty. The answer is a mixe
 So
 
 $$
-\Big(\tfrac12 A+\tfrac12 B,\ \tfrac12 A+\tfrac12 B\Big)
+\Big(\frac12 A+\frac12 B,\ \frac12 A+\frac12 B\Big)
 $$
 
 should be a mixed-strategy Nash equilibrium. But before verifying it, the notion needs a definition.
@@ -306,22 +308,22 @@ Ball states the stronger version: it is not merely that you are indifferent over
 | B | 1 |
 | C | 2 |
 
-A and B are indifferent, but mixing them pays 1 while C pays 2. Indifference is **necessary**, not sufficient. The common error is to run it backwards — "I am indifferent, so I may mix freely". No: what you mix over must itself be optimal.
+> **Pitfall**: A and B are indifferent, but mixing them pays 1 while C pays 2. Indifference is **necessary**, not sufficient. The common error is to run it backwards — "I am indifferent, so I may mix freely". No: what you mix over must itself be optimal.
 
 (Replace C with another strategy D that also pays 2 and mixing between C and D becomes fine. The test is that every strategy receiving positive probability is a best response.)
 
-### Verifying $(\tfrac12,\tfrac12)$ in hide-and-seek
+### Verifying $(\dfrac12,\dfrac12)$ in hide-and-seek
 
-The standard move is to add a row. Suppose player 1 plays $\tfrac12 A+\tfrac12 B$; player 2 then faces a new row whose payoffs are the two old rows halved and summed:
+The standard move is to add a row. Suppose player 1 plays $\dfrac12 A+\dfrac12 B$; player 2 then faces a new row whose payoffs are the two old rows halved and summed:
 
-- Player 2 looks at A: $\tfrac12(1)+\tfrac12(-1)=0$.
-- Player 2 looks at B: $\tfrac12(-1)+\tfrac12(1)=0$.
+- Player 2 looks at A: $\dfrac12(1)+\dfrac12(-1)=0$.
+- Player 2 looks at B: $\dfrac12(-1)+\dfrac12(1)=0$.
 
-Both pure strategies pay 0, so player 2 is indifferent, and since they are tied for the best payoff available to him, both are best responses. By the stronger version of the lemma — you may only mix over best responses — mixing $\tfrac12,\tfrac12$ pays 0 as well and is a best response for player 2 too.
+Both pure strategies pay 0, so player 2 is indifferent, and since they are tied for the best payoff available to him, both are best responses. By the stronger version of the lemma — you may only mix over best responses — mixing $\dfrac12,\dfrac12$ pays 0 as well and is a best response for player 2 too.
 
-The other direction is symmetric: if player 2 plays $\tfrac12 A+\tfrac12 B$, both of player 1's pure strategies pay 0, so mixing is a best response for player 1.
+The other direction is symmetric: if player 2 plays $\dfrac12 A+\dfrac12 B$, both of player 1's pure strategies pay 0, so mixing is a best response for player 1.
 
-Both directions hold, so $(\tfrac12 A+\tfrac12 B,\tfrac12 A+\tfrac12 B)$ is a mixed-strategy Nash equilibrium. Ball substitutes a check mark for the second half and notes that this is not acceptable on a problem set.
+Both directions hold, so $(\dfrac12 A+\dfrac12 B,\dfrac12 A+\dfrac12 B)$ is a mixed-strategy Nash equilibrium. Ball substitutes a check mark for the second half and notes that this is not acceptable on a problem set.
 
 ## The mixed equilibrium of the Boston game
 
@@ -341,31 +343,31 @@ $$
 u_2(R)=P_1\cdot 0+(1-P_1)\cdot 2=2(1-P_1).
 $$
 
-For player 2 to be willing to mix, he must be indifferent:
-
-$$
-P_1=2(1-P_1)\ \Longrightarrow\ 3P_1=2\ \Longrightarrow\ P_1=\tfrac23 .
-$$
-
-Player 1 next. Going to C pays $2P_2$, going to R pays $1-P_2$:
-
-$$
-u_1(C)=2P_2,\qquad u_1(R)=1-P_2,
-$$
-
-and indifference gives
-
-$$
-2P_2=1-P_2\ \Longrightarrow\ 3P_2=1\ \Longrightarrow\ P_2=\tfrac13 .
-$$
-
-So the mixed equilibrium is
-
-$$
-\left(\tfrac23 C+\tfrac13 R,\ \tfrac13 C+\tfrac23 R\right).
-$$
-
-Both solutions lie in $(0,1)$, so the assumption that both players really mix is consistent. The step also needs more than the necessity of indifference: at $P_1=\dfrac{2}{3}$ player 2's two pure strategies both pay $\dfrac{2}{3}$, tied for the maximum, so mixing $\tfrac13 C+\tfrac23 R$ also pays $\dfrac{2}{3}$ and, by the previous section's test, is a best response for player 2; at $P_2=\dfrac{1}{3}$ the same argument covers player 1.
+> **Derivation** For player 2 to be willing to mix, he must be indifferent:
+>
+> $$
+> P_1=2(1-P_1)\ \Longrightarrow\ 3P_1=2\ \Longrightarrow\ P_1=\frac23 .
+> $$
+>
+> Player 1 next. Going to C pays $2P_2$, going to R pays $1-P_2$:
+>
+> $$
+> u_1(C)=2P_2,\qquad u_1(R)=1-P_2,
+> $$
+>
+> and indifference gives
+>
+> $$
+> 2P_2=1-P_2\ \Longrightarrow\ 3P_2=1\ \Longrightarrow\ P_2=\frac13 .
+> $$
+>
+> So the mixed equilibrium is
+>
+> $$
+> \left(\frac23 C+\frac13 R,\ \frac13 C+\frac23 R\right).
+> $$
+>
+> Both solutions lie in $(0,1)$, so the assumption that both players really mix is consistent. The step also needs more than the necessity of indifference: at $P_1=\dfrac{2}{3}$ player 2's two pure strategies both pay $\dfrac{2}{3}$, tied for the maximum, so mixing $\dfrac13 C+\dfrac23 R$ also pays $\dfrac{2}{3}$ and, by the previous section's test, is a best response for player 2; at $P_2=\dfrac{1}{3}$ the same argument covers player 1.
 
 ### Whose indifference whose probability delivers
 
@@ -377,7 +379,7 @@ This yields the lecture's most counter-intuitive point. $P_1=\dfrac{2}{3}$ says 
 
 Conversely, $P_2=\dfrac{1}{3}$ is not because player 2 loves the Red Sox but because player 1 prefers the Celtics (2 against 1), so player 1 will only go to the Red Sox when convinced player 2 is likely to.
 
-Player 1's taste for the Celtics shows up in $P_2=\dfrac{1}{3}$, not in $P_1=\dfrac{2}{3}$. Each number encodes the **opponent's** preference gap. The equilibrium mixing probabilities are meshing gears, not a direct readout of anyone's tastes.
+> **Key takeaway**: Player 1's taste for the Celtics shows up in $P_2=\dfrac{1}{3}$, not in $P_1=\dfrac{2}{3}$. Each number encodes the **opponent's** preference gap. The equilibrium mixing probabilities are meshing gears, not a direct readout of anyone's tastes.
 
 ## Why anyone would actually randomise
 
@@ -398,6 +400,8 @@ Neither story is a theorem. They are what makes the definition credible.
 Hide-and-seek has no pure equilibrium but does have a mixed one. Could some stranger game have no equilibrium at all? If so the theory would have nothing to say.
 
 Nash's 1948 result says no: **every finite strategic-form game has at least one mixed-strategy Nash equilibrium**. It may have exactly one, or two, or infinitely many, but never none. Pure equilibria are the degenerate case.
+
+> **Theorem (Nash existence, 1950)** Every finite strategic-form game has at least one mixed-strategy Nash equilibrium.
 
 The theorem is not proved in the course. Ball calls it the deepest mathematical result in the course, resting on a fixed-point theorem (Brouwer or Kakutani depending on the version); the lecture notes contain a proof built on those theorems, and the real depth lives in the fixed-point theorems themselves. He adds a historical note: those tools had been proved in the early 1940s, and Nash put them to work a few years later, when the frontier of mathematics and the frontier of economics were very close together.
 
@@ -422,24 +426,24 @@ Ball does not end by treating the definition as self-evident. It is often called
 
 **1. In the Boston game, $CR$ is rationalizable but not a Nash equilibrium. Which clause of the definition does it violate?**
 
-One player is enough. Under $CR$ player 1 gets 0; holding player 2 at C, player 1 switching to C pays 2, and $2>0$. So player 1 has a strictly profitable unilateral deviation and the definition fails at $i=1$. Player 2 fails too — holding player 1 at R, switching to R pays 2 rather than 0 — but the definition only needs one failure.
+> **Reference answer**: One player is enough. Under $CR$ player 1 gets 0; holding player 2 at C, player 1 switching to C pays 2, and $2>0$. So player 1 has a strictly profitable unilateral deviation and the definition fails at $i=1$. Player 2 fails too — holding player 1 at R, switching to R pays 2 rather than 0 — but the definition only needs one failure.
 
 **2. What happens if the $\ge$ in the definition is replaced by $>$?**
 
-The equilibrium set becomes empty. Setting $s_i'=s_i^\ast$ makes both sides the same number, so a strict inequality can never hold, and no profile passes — not even $CC$, which should. The weak inequality is not there to make the definition permissive; it is there to make it consistent. What is excluded is strict improvement, not the absence of improvement.
+> **Reference answer**: The equilibrium set becomes empty. Setting $s_i'=s_i^\ast$ makes both sides the same number, so a strict inequality can never hold, and no profile passes — not even $CC$, which should. The weak inequality is not there to make the definition permissive; it is there to make it consistent. What is excluded is strict improvement, not the absence of improvement.
 
 **3. Why is $(A,A)$ not an equilibrium in hide-and-seek? Who wants to deviate?**
 
-$(A,A)$ pays $(-1,1)$. Player 1 is the hider and moves to B for 1, strictly better than $-1$. $(B,B)$ fails the same way. And $(A,B)$ pays $(1,-1)$, where player 2 moves from B to A and goes from $-1$ to 1. Check all four cells and each has someone who wants to move; that is what "no pure-strategy equilibrium" means concretely.
+> **Reference answer**: $(A,A)$ pays $(-1,1)$. Player 1 is the hider and moves to B for 1, strictly better than $-1$. $(B,B)$ fails the same way. And $(A,B)$ pays $(1,-1)$, where player 2 moves from B to A and goes from $-1$ to 1. Check all four cells and each has someone who wants to move; that is what "no pure-strategy equilibrium" means concretely.
 
 **4. Why is it enough to check pure deviations when testing a mixed profile?**
 
-Because a mixed deviation pays a weighted average of pure payoffs: $u_i(\sigma_i',\sigma_{-i}^\ast)=\sum_{s_i}\sigma_i'(s_i)u_i(s_i,\sigma_{-i}^\ast)$. If no pure payoff exceeds $u_i(\sigma_i^\ast,\sigma_{-i}^\ast)$, no weighted average can. Two premises are doing work: the weights are non-negative and sum to one, and the equilibrium strategy $\sigma_i^\ast$ itself may be mixed. The second cannot be dropped — in hide-and-seek every pure strategy is beaten, and only a mixture survives.
+> **Reference answer**: Because a mixed deviation pays a weighted average of pure payoffs: $u_i(\sigma_i',\sigma_{-i}^\ast)=\sum_{s_i}\sigma_i'(s_i)u_i(s_i,\sigma_{-i}^\ast)$. If no pure payoff exceeds $u_i(\sigma_i^\ast,\sigma_{-i}^\ast)$, no weighted average can. Two premises are doing work: the weights are non-negative and sum to one, and the equilibrium strategy $\sigma_i^\ast$ itself may be mixed. The second cannot be dropped — in hide-and-seek every pure strategy is beaten, and only a mixture survives.
 
 **5. In the Boston game, is $P_1=\dfrac{2}{3}$ because player 1 prefers the Celtics?**
 
-No. $P_1$ must satisfy player 2's indifference condition $1\cdot P_1=2(1-P_1)$, and the coefficient 2 on the right is player 2's preference for the Red Sox. Player 1's taste for the Celtics shows up in $P_2=\dfrac{1}{3}$, because what pins $P_2$ down is player 1's own indifference condition $2P_2=1-P_2$, where the 2 on the left is player 1's Celtics payoff. Each player's ratio encodes the other's preference gap: the less my opponent likes an outcome, the more often I must play it to leave him indifferent.
+> **Reference answer**: No. $P_1$ must satisfy player 2's indifference condition $1\cdot P_1=2(1-P_1)$, and the coefficient 2 on the right is player 2's preference for the Red Sox. Player 1's taste for the Celtics shows up in $P_2=\dfrac{1}{3}$, because what pins $P_2$ down is player 1's own indifference condition $2P_2=1-P_2$, where the 2 on the left is player 1's Celtics payoff. Each player's ratio encodes the other's preference gap: the less my opponent likes an outcome, the more often I must play it to leave him indifferent.
 
 **6. If a strategy is indifferent to another given a belief, may I mix between them?**
 
-Not necessarily. Indifference is necessary, not sufficient. With payoffs A = 1, B = 1, C = 2, A and B are indeed indifferent, but mixing them pays 1 while C pays 2, so the mixture is not a best response. The correct test is that **every** strategy receiving positive probability is a best response. Ball notes that students often run the implication backwards — "I am indifferent, so I may mix" — which is false.
+> **Reference answer**: Not necessarily. Indifference is necessary, not sufficient. With payoffs A = 1, B = 1, C = 2, A and B are indeed indifferent, but mixing them pays 1 while C pays 2, so the mixture is not a best response. The correct test is that **every** strategy receiving positive probability is a best response. Ball notes that students often run the implication backwards — "I am indifferent, so I may mix" — which is false.

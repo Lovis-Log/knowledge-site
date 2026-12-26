@@ -2,7 +2,7 @@
 slug: 12-linear-programming
 title: "Introduction to Linear Programming: Modelling, Standard Form and Duality"
 summary: "We build linear programs for a diet problem and a bake sale, convert freely between standard and canonical form, then derive the dual by weighting constraints and prove weak duality."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [optimization, linear-programming, duality, modeling]
@@ -30,13 +30,10 @@ This lecture does four things: writes two models, defines standard and canonical
 | 14:55 | Feasible and optimal solutions; drawing the feasible region |
 | 19:39 | Standard form and canonical form |
 | 22:16 | Four transformations that put any LP into either form |
-| 28:44 | Why two forms: simplex needs standard form, duality needs canonical form |
 | 31:17 | Basic feasible solutions and the idea of the simplex method |
 | 41:18 | Duality: upper bounds from weighted combinations of constraints |
-| 57:26 | The dual formula for canonical form |
 | 59:53 | Weak duality and its proof |
 | 1:02:26 | Strong duality (statement) |
-| 1:06:48 | The dual of the dual is the primal |
 
 ## Example 1: the diet problem
 
@@ -98,7 +95,7 @@ $$
 Ax\le b,\;\; x\ge0 .
 $$
 
-**Theorem.** Any linear program can be put into standard or canonical form.
+> **Theorem**: Any linear program can be put into standard or canonical form.
 
 Four transformations:
 
@@ -144,7 +141,7 @@ The division of labour: **the simplex method uses standard form**, since it solv
 
 ## Basic feasible solutions and the simplex method
 
-**Theorem.** If a linear program has an optimal solution, then some **basic feasible solution** is optimal.
+> **Theorem**: If a linear program has an optimal solution, then some **basic feasible solution** is optimal.
 
 Geometrically, basic feasible solutions are the **vertices** of the feasible region. The bake-sale region is a quadrilateral, and one of its four vertices maximises $20x_1+20x_2$.
 
@@ -214,23 +211,27 @@ $$
 c^Tx\le b^Ty .
 $$
 
-**Proof.** From dual feasibility $A^Ty\ge c$, left-multiply by $x^T\ge0$:
-
-$$
-c^Tx\le (A^Ty)^Tx=y^TAx .
-$$
-
-From primal feasibility $Ax\le b$ and $y\ge0$, left-multiply by $y^T$:
-
-$$
-y^TAx\le y^Tb .
-$$
-
-Chaining the two gives the claim. The whole proof rests on one fact: a non-negative weight times an inequality does not flip it.
+> **Proof**: From dual feasibility $A^Ty\ge c$, left-multiply by $x^T\ge0$:
+>
+> $$
+> c^Tx\le (A^Ty)^Tx=y^TAx .
+> $$
+>
+> From primal feasibility $Ax\le b$ and $y\ge0$, left-multiply by $y^T$:
+>
+> $$
+> y^TAx\le y^Tb .
+> $$
+>
+> Chaining the two gives the claim. The whole proof rests on one fact: a non-negative weight times an inequality does not flip it.
 
 **Strong duality (stated; proved next lecture).** If the primal optimum $z^*$ is finite, so is the dual optimum $w^*$, and $z^*=w^*$.
-
+>
 **The dual of the dual is the primal.** Put the dual $\min b^Ty$, $A^Ty\ge c$, $y\ge0$ into canonical form (negate to get a maximisation with $\le$), take the dual to get $\min -c^Tx$, $-Ax\ge-b$, $x\ge0$, then negate again to recover the primal. This is where the name comes from.
+
+> **Key takeaway**: The standard form of a linear program is $Ax=b,x\ge0$ and the canonical form is $Ax\le b,x\ge0$; four transformations convert between them, simplex handles standard form, and duality obtains upper bounds from weighted combinations of constraints.
+
+> **Pitfall**: When converting a model, split free variables into differences of two nonnegative variables and split equalities into two inequalities, preserving all sign restrictions and directions; strong duality is not automatic and needs feasibility and boundedness hypotheses.
 
 ## What this lecture establishes
 
@@ -241,45 +242,45 @@ Chaining the two gives the claim. The whole proof rests on one fact: a non-negat
 - The dual weights the constraints to bound the optimum; the weights are the certificate.
 - Weak duality: no primal feasible value exceeds any dual feasible value.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Write the full diet model and explain why non-negativity cannot be dropped.**
 
-Reference answer:
-
-$$
-\min\ 60x_1+35x_2\quad\text{s.t.}\quad 5x_1+7x_2\ge8,\;4x_1+2x_2\ge15,\;2x_1+x_2\ge7,\;x_1,x_2\ge0 .
-$$
-
-Without $x_1,x_2\ge0$, the starch and protein constraints meet at $(\dfrac{89}{18},-\dfrac{43}{18})$, which also satisfies the vitamin constraint. Adding $\dfrac{10}{9}$ times the starch constraint to $\dfrac{245}{18}$ times the protein constraint gives a cost lower bound of $3835/18$ cents. The intersection attains it, but the second ingredient has a negative amount, so the recipe cannot be made.
+> **Reference answer**: 
+>
+> $$
+> \min\ 60x_1+35x_2\quad\text{s.t.}\quad 5x_1+7x_2\ge8,\;4x_1+2x_2\ge15,\;2x_1+x_2\ge7,\;x_1,x_2\ge0 .
+> $$
+>
+> Without $x_1,x_2\ge0$, the starch and protein constraints meet at $(\dfrac{89}{18},-\dfrac{43}{18})$, which also satisfies the vitamin constraint. Adding $\dfrac{10}{9}$ times the starch constraint to $\dfrac{245}{18}$ times the protein constraint gives a cost lower bound of $\dfrac{3835}{18}$ cents. The intersection attains it, but the second ingredient has a negative amount, so the recipe cannot be made.
 
 **2. Convert to canonical form: $\min 3x_1+5x_2$ subject to $x_1+x_2\ge4$, $x_1-2x_2\le6$, $x_1\ge0$, $x_2$ free.**
 
-Reference answer: Set $x_2=x_2^+-x_2^-$ with $x_2^\pm\ge0$; negate the objective to maximise; negate the $\ge$ constraint:
-
-$$
-\max\ -3x_1-5x_2^++5x_2^-
-\quad\text{s.t.}\quad
--x_1-x_2^++x_2^-\le-4,\;\;
-x_1-2x_2^++2x_2^-\le6,\;\;
-x_1,x_2^+,x_2^-\ge0 .
-$$
+> **Reference answer**: Set $x_2=x_2^+-x_2^-$ with $x_2^\pm\ge0$; negate the objective to maximise; negate the $\ge$ constraint:
+>
+> $$
+> \max\ -3x_1-5x_2^++5x_2^-
+> \quad\text{s.t.}\quad
+> -x_1-x_2^++x_2^-\le-4,\;\;
+> x_1-2x_2^++2x_2^-\le6,\;\;
+> x_1,x_2^+,x_2^-\ge0 .
+> $$
 
 **3. Turn $x_1+3x_2\le9$ into an equation; what if it were $\ge9$?**
 
-Reference answer: For $\le$, add a slack $s\ge0$: $x_1+3x_2+s=9$. For $\ge$, subtract a surplus $s\ge0$: $x_1+3x_2-s=9$. Both preserve the solution set of the original inequality.
+> **Reference answer**: For $\le$, add a slack $s\ge0$: $x_1+3x_2+s=9$. For $\ge$, subtract a surplus $s\ge0$: $x_1+3x_2-s=9$. Both preserve the solution set of the original inequality.
 
 **4. For the bake sale, give a feasible solution, an upper-bound certificate, and the optimum.**
 
-Reference answer: $x=(3,2)$ is feasible: $3+6=9$ and $6+2=8$, objective $100$. The certificate is the dual feasible $y=(4,8)$: $4(x_1+3x_2)+8(2x_1+x_2)=20x_1+20x_2\le4\cdot9+8\cdot8=100$, with $y_1+2y_2=20\ge20$, $3y_1+y_2=20\ge20$ and $y\ge0$. The bounds agree, so the optimum is $100$.
+> **Reference answer**: $x=(3,2)$ is feasible: $3+6=9$ and $6+2=8$, objective $100$. The certificate is the dual feasible $y=(4,8)$: $4(x_1+3x_2)+8(2x_1+x_2)=20x_1+20x_2\le4\cdot9+8\cdot8=100$, with $y_1+2y_2=20\ge20$, $3y_1+y_2=20\ge20$ and $y\ge0$. The bounds agree, so the optimum is $100$.
 
 **5. Prove weak duality.**
 
-Reference answer: From $A^Ty\ge c$ and $x\ge0$ we get $c^Tx\le(A^Ty)^Tx$. Using $(A^Ty)^Tx=y^TAx$, $Ax\le b$ and $y\ge0$ gives $y^TAx\le y^Tb$. Hence $c^Tx\le y^TAx\le y^Tb$: every primal feasible value is at most every dual feasible value.
+> **Reference answer**: From $A^Ty\ge c$ and $x\ge0$ we get $c^Tx\le(A^Ty)^Tx$. Using $(A^Ty)^Tx=y^TAx$, $Ax\le b$ and $y\ge0$ gives $y^TAx\le y^Tb$. Hence $c^Tx\le y^TAx\le y^Tb$: every primal feasible value is at most every dual feasible value.
 
 **6. Why split an equation into two inequalities rather than something else?**
 
-Reference answer: $a^Tx=b$ is exactly equivalent, as a set of solutions, to "$a^Tx\le b$ and $a^Tx\ge b$", and this introduces no new variables. Since canonical form allows only $\le$, the second is rewritten as $-a^Tx\le-b$. The advantage is that every constraint now has the same orientation, so the sign rules for dual weights are uniform.
+> **Reference answer**: $a^Tx=b$ is exactly equivalent, as a set of solutions, to "$a^Tx\le b$ and $a^Tx\ge b$", and this introduces no new variables. Since canonical form allows only $\le$, the second is rewritten as $-a^Tx\le-b$. The advantage is that every constraint now has the same orientation, so the sign rules for dual weights are uniform.
 
 ## Relation to neighbouring lectures
 

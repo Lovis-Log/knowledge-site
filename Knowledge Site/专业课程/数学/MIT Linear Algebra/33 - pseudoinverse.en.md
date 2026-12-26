@@ -2,7 +2,7 @@
 slug: "33-pseudoinverse"
 title: "Left, Right, and Pseudoinverses: Four Cases by Rank"
 summary: "Whether an inverse exists depends on m, n, and r: full-rank square gives a two-sided inverse, full column rank a left inverse, full row rank a right inverse, and the general case a pseudoinverse built from SVD."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -33,22 +33,13 @@ Inverses fail exactly because **vectors in the null space are sent to zero, and 
 | Time | Topic |
 | --- | --- |
 | 0:03 | Classifying inverses by the four subspaces |
-| 2:26 | Invertible square matrices have two-sided inverses |
 | 5:59 | The left inverse when columns are independent |
-| 8:55 | $A^{\mathsf T}A$ is invertible in the full column rank case |
 | 11:42 | A rectangular matrix has no two-sided inverse |
-| 12:34 | The right inverse in the full row rank case |
 | 14:38 | The number of solutions of $Ax=b$ |
-| 16:13 | Right inverses and projection |
-| 18:56 | The matrix $A(A^{\mathsf T}A)^{-1}A^{\mathsf T}$ is a projection |
 | 23:03 | The pseudoinverse: row space to column space |
-| 24:42 | Row and column spaces share a dimension |
 | 26:21 | Definition and picture of the pseudoinverse |
-| 28:10 | $A$ is one-to-one on the row space |
 | 31:11 | The pseudoinverse and least squares |
-| 32:53 | Constructing the pseudoinverse from the SVD |
 | 35:48 | Where $\sigma\sigma^+=1$ fails: zero singular values |
-| 36:40 | Both $AA^+$ and $A^+A$ are projections |
 | 39:59 | What the pseudoinverse can and cannot do |
 
 ## Four cases
@@ -130,21 +121,22 @@ This explains why a left inverse only works from the left: the other side does n
 
 When $r<\min(m,n)$, both null spaces are nonzero and no true inverse exists. But $A$ is a perfect bijection **between the row space and the column space**.
 
-### Why it is a bijection
+> **Derivation**: Why it is a bijection
+>
+> Let $x,y$ lie in the row space and suppose $Ax=Ay$. Then
+>
+> $$
+> A(x-y)=0,
+> $$
+>
+> so $x-y$ lies in the null space. But $x-y$ is also a difference of two row-space vectors, hence lies in the row space. The null space and the row space are orthogonal complements, so their intersection is only the zero vector. Therefore
+>
+> $$
+> x-y=0.
+> $$
+>
+> So **distinct row-space vectors map to distinct column-space vectors**. Both spaces have dimension $r$, so the map is invertible. Its inverse is the **pseudoinverse** $A^+$.
 
-Let $x,y$ lie in the row space and suppose $Ax=Ay$. Then
-
-$$
-A(x-y)=0,
-$$
-
-so $x-y$ lies in the null space. But $x-y$ is also a difference of two row-space vectors, hence lies in the row space. The null space and the row space are orthogonal complements, so their intersection is only the zero vector. Therefore
-
-$$
-x-y=0.
-$$
-
-So **distinct row-space vectors map to distinct column-space vectors**. Both spaces have dimension $r$, so the map is invertible. Its inverse is the **pseudoinverse** $A^+$.
 
 ### Constructing it from SVD
 
@@ -206,12 +198,18 @@ the solution of smallest norm. That is exactly what statistical software does by
 
 ## Common mistakes
 
+> **Pitfall**: Expecting a two-sided inverse for a rectangular matrix, swapping left and right inverse formulas, or thinking the pseudoinverse is "transpose then invert"; it recovers nothing along the nullspace.
+
 1. **Expecting a rectangular matrix to have a two-sided inverse.** The dimensions forbid it: $AA_{\text{left}}$ is $m\times m$, not $I_n$.
 2. **Swapping the left and right inverse formulas.** Left uses $A^{\mathsf T}A$; right uses $AA^{\mathsf T}$.
 3. **Thinking the pseudoinverse is just "transpose then invert".** That happens only when all singular values equal one.
 4. **Ignoring null-space freedom.** The pseudoinverse cannot recover anything along the null space; no inverse could.
 
 ## Takeaways
+
+> **Key takeaway**: Full-rank square, full column rank, full row rank, and the general case correspond to two-sided, left, right, and pseudoinverses; in general $A^+=V\Sigma^+U^{\top}$.
+
+> **Theorem**: Pseudoinverse theorem: $A^+=V\Sigma^+U^{\top}$ inverts between row and column spaces, and $AA^+$, $A^+A$ are the orthogonal projections onto the column and row spaces.
 
 - The four cases are determined by the relation among $m$, $n$, and $r$.
 - Full column rank: left inverse $(A^{\mathsf T}A)^{-1}A^{\mathsf T}$; the other product is the column-space projection.
@@ -224,31 +222,31 @@ the solution of smallest norm. That is exactly what statistical software does by
 
 **1. Why can a rectangular matrix never have a two-sided inverse?**
 
-Reference answer: Let $A$ be $m\times n$. If a left inverse $B$ ($n\times m$) satisfies $BA=I_n$, then $\operatorname{rank}A\ge\operatorname{rank}(BA)=n$, and since $\operatorname{rank}A\le n$ we get $\operatorname{rank}A=n$. If at the same time a right inverse $C$ satisfies $AC=I_m$, then $\operatorname{rank}A\ge m$, so $\operatorname{rank}A=m$. Both can hold only if $m=n$. A direct algebraic proof: from $BA=I_n$ and $AC=I_m$,
-$$
-B=B(AC)=(BA)C=C,
-$$
-so $B=C$ is simultaneously a left and a right inverse, making $A$ square and invertible. Hence for $m\ne n$ at most one side can exist.
+> **Reference answer**: Let $A$ be $m\times n$. If a left inverse $B$ ($n\times m$) satisfies $BA=I_n$, then $\operatorname{rank}A\ge\operatorname{rank}(BA)=n$, and since $\operatorname{rank}A\le n$ we get $\operatorname{rank}A=n$. If at the same time a right inverse $C$ satisfies $AC=I_m$, then $\operatorname{rank}A\ge m$, so $\operatorname{rank}A=m$. Both can hold only if $m=n$. A direct algebraic proof: from $BA=I_n$ and $AC=I_m$,
+> $$
+> B=B(AC)=(BA)C=C,
+> $$
+> so $B=C$ is simultaneously a left and a right inverse, making $A$ square and invertible. Hence for $m\ne n$ at most one side can exist.
 
 **2. Why does the left inverse use $A^{\mathsf T}A$ while the right inverse uses $AA^{\mathsf T}$?**
 
-Reference answer: A left inverse must produce $I_n$ on the left, which requires an invertible $n\times n$ matrix — and $A^{\mathsf T}A$ is exactly $n\times n$. It is invertible when the columns are independent ($r=n$), because $A^{\mathsf T}Ax=0\Rightarrow x^{\mathsf T}A^{\mathsf T}Ax=\lVert Ax\rVert^2=0\Rightarrow Ax=0\Rightarrow x=0$. Hence $(A^{\mathsf T}A)^{-1}A^{\mathsf T}$ times $A$ on the left gives $I_n$. A right inverse must produce $I_m$, requiring an $m\times m$ matrix; $AA^{\mathsf T}$ is exactly that and is invertible when the rows are independent ($r=m$), so $A^{\mathsf T}(AA^{\mathsf T})^{-1}$ gives $I_m$ on the right. The dimensions dictate which product to use.
+> **Reference answer**: A left inverse must produce $I_n$ on the left, which requires an invertible $n\times n$ matrix — and $A^{\mathsf T}A$ is exactly $n\times n$. It is invertible when the columns are independent ($r=n$), because $A^{\mathsf T}Ax=0\Rightarrow x^{\mathsf T}A^{\mathsf T}Ax=\lVert Ax\rVert^2=0\Rightarrow Ax=0\Rightarrow x=0$. Hence $(A^{\mathsf T}A)^{-1}A^{\mathsf T}$ times $A$ on the left gives $I_n$. A right inverse must produce $I_m$, requiring an $m\times m$ matrix; $AA^{\mathsf T}$ is exactly that and is invertible when the rows are independent ($r=m$), so $A^{\mathsf T}(AA^{\mathsf T})^{-1}$ gives $I_m$ on the right. The dimensions dictate which product to use.
 
 **3. Prove that $A$ is injective on the row space, and identify which two subspace facts the proof uses.**
 
-Reference answer: Take $x,y$ in the row space with $Ax=Ay$. Then $A(x-y)=0$, so $x-y\in N(A)$. On the other hand the row space is closed under subtraction, so $x-y\in C(A^{\mathsf T})$. The first fact used is **$N(A)\perp C(A^{\mathsf T})$**: the null space is orthogonal to the row space. The second is that **the row space is a subspace**, hence closed under linear combinations. Two orthogonal subspaces meet only at zero, so $x-y=0$, i.e. $x=y$. Since the row and column spaces both have dimension $r$, injectivity plus equal dimensions gives a bijection, and its inverse is the pseudoinverse.
+> **Reference answer**: Take $x,y$ in the row space with $Ax=Ay$. Then $A(x-y)=0$, so $x-y\in N(A)$. On the other hand the row space is closed under subtraction, so $x-y\in C(A^{\mathsf T})$. The first fact used is **$N(A)\perp C(A^{\mathsf T})$**: the null space is orthogonal to the row space. The second is that **the row space is a subspace**, hence closed under linear combinations. Two orthogonal subspaces meet only at zero, so $x-y=0$, i.e. $x=y$. Since the row and column spaces both have dimension $r$, injectivity plus equal dimensions gives a bijection, and its inverse is the pseudoinverse.
 
 **4. Why is $AA^+$ a projection rather than the identity? What is its null space?**
 
-Reference answer: $AA^+=U\Sigma\Sigma^+U^{\mathsf T}$, where $\Sigma\Sigma^+$ is the $m\times m$ diagonal matrix with the first $r$ diagonal entries $1$ and the remaining $m-r$ entries $0$. It acts as the identity on the column space (spanned by $u_1,\dots,u_r$) and as zero on the left null space (spanned by $u_{r+1},\dots,u_m$). It equals the identity only when $r=m$; in general $m-r>0$ and the left-null-space directions are killed, so it can only be a projection. Its null space is precisely the left null space $N(A^{\mathsf T})$, of dimension $m-r$.
+> **Reference answer**: $AA^+=U\Sigma\Sigma^+U^{\mathsf T}$, where $\Sigma\Sigma^+$ is the $m\times m$ diagonal matrix with the first $r$ diagonal entries $1$ and the remaining $m-r$ entries $0$. It acts as the identity on the column space (spanned by $u_1,\dots,u_r$) and as zero on the left null space (spanned by $u_{r+1},\dots,u_m$). It equals the identity only when $r=m$; in general $m-r>0$ and the left-null-space directions are killed, so it can only be a projection. Its null space is precisely the left null space $N(A^{\mathsf T})$, of dimension $m-r$.
 
 **5. When $A^{\mathsf T}A$ is singular, why does least squares need the pseudoinverse, and what is special about the solution it selects?**
 
-Reference answer: $A^{\mathsf T}A$ singular means the columns of $A$ are dependent ($r<n$), so the normal equations $A^{\mathsf T}A\hat x=A^{\mathsf T}b$ have infinitely many solutions — they differ by arbitrary null-space vectors, and "least residual" alone cannot distinguish them. The pseudoinverse gives
-$$
-\hat x=A^+b=V\Sigma^+U^{\mathsf T}b,
-$$
-which projects away the component of $b$ in the left null space and maps the column-space component back through $\dfrac{1}{\sigma_i}$; it assigns zero on the null space. Among all least-squares solutions, $\hat x$ is therefore the one of **minimum norm** (the minimum-norm least-squares solution), which is the default that statistical software uses under collinearity.
+> **Reference answer**: $A^{\mathsf T}A$ singular means the columns of $A$ are dependent ($r<n$), so the normal equations $A^{\mathsf T}A\hat x=A^{\mathsf T}b$ have infinitely many solutions — they differ by arbitrary null-space vectors, and "least residual" alone cannot distinguish them. The pseudoinverse gives
+> $$
+> \hat x=A^+b=V\Sigma^+U^{\mathsf T}b,
+> $$
+> which projects away the component of $b$ in the left null space and maps the column-space component back through $\dfrac{1}{\sigma_i}$; it assigns zero on the null space. Among all least-squares solutions, $\hat x$ is therefore the one of **minimum norm** (the minimum-norm least-squares solution), which is the default that statistical software uses under collinearity.
 
 ## How this connects to the course
 

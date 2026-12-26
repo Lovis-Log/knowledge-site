@@ -2,7 +2,7 @@
 slug: "03-multiplication-and-inverses"
 title: "Matrix Multiplication and Inverses: Five Views and Gauss-Jordan"
 summary: "Matrix multiplication has five equivalent views — entries, columns, rows, column-times-row, and blocks. A square matrix is invertible exactly when no nonzero vector maps to zero, and Gauss-Jordan computes the inverse in one pass."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -29,18 +29,13 @@ The previous lecture used multiplication mechanically. This one opens it up, bec
 | Time | Topic |
 | --- | --- |
 | 0:08 | The rules for matrix multiplication |
-| 1:24 | The $(i,j)$ entry as a row times a column |
 | 4:57 | Rectangular matrices |
 | 7:09 | Second view: $A$ times the columns of $B$ |
-| 9:57 | Columns of $AB$ are combinations of columns of $A$ |
 | 11:27 | Rows of $AB$ are combinations of rows of $B$ |
-| 18:28 | Block multiplication |
 | 24:20 | Invertible versus singular |
 | 29:05 | A nonzero $\mathbf{x}$ with $A\mathbf{x}=\mathbf{0}$ rules out an inverse |
-| 30:02 | Columns that combine to zero rule out an inverse |
 | 36:07 | Gauss-Jordan: $n$ right-hand sides at once |
 | 38:32 | Reducing $A$ to the identity |
-| 42:01 | Checking the answer the old way |
 | 46:12 | The full algorithm for the inverse |
 
 ## Five ways to multiply
@@ -184,7 +179,7 @@ $$
 
 But $\mathbf{x}=[3,-1]^T$ is not zero. Contradiction: $A^{-1}$ does not exist.
 
-> **One-sentence summary:** A square matrix is singular exactly when some nonzero vector is crushed to zero; once information is destroyed, no matrix can restore it.
+> **Key takeaway**: A square matrix is singular exactly when some nonzero vector is crushed to zero; once information is destroyed, no matrix can restore it.
 
 This criterion later becomes "the nullspace contains only the zero vector" and "the determinant is zero".
 
@@ -258,27 +253,28 @@ A^{-1}A=
 \begin{bmatrix}1&0\\0&1\end{bmatrix}.
 $$
 
-### Why the right side becomes the inverse
+> **Derivation**: Why the right side becomes the inverse
+>
+> Write each elimination step as a matrix $E_1,E_2,\dots$, and let
+>
+> $$
+> E=E_k\cdots E_2E_1.
+> $$
+>
+> Applying $E$ to the augmented matrix:
+>
+> $$
+> E\,[A\mid I]=[EA\mid E].
+> $$
+>
+> When elimination finishes, $EA=I$. By definition of the inverse, $E=A^{-1}$. Therefore the right side is
+>
+> $$
+> E\,I=E=A^{-1}.
+> $$
+>
+> That is the whole idea: **the row operations that turn $A$ into $I$ turn $I$ into $A^{-1}$.**
 
-Write each elimination step as a matrix $E_1,E_2,\dots$, and let
-
-$$
-E=E_k\cdots E_2E_1.
-$$
-
-Applying $E$ to the augmented matrix:
-
-$$
-E\,[A\mid I]=[EA\mid E].
-$$
-
-When elimination finishes, $EA=I$. By definition of the inverse, $E=A^{-1}$. Therefore the right side is
-
-$$
-E\,I=E=A^{-1}.
-$$
-
-That is the whole idea: **the row operations that turn $A$ into $I$ turn $I$ into $A^{-1}$.**
 
 ## Takeaways
 
@@ -289,63 +285,65 @@ That is the whole idea: **the row operations that turn $A$ into $I$ turn $I$ int
 - A singular matrix has linearly dependent columns, which cannot combine to produce the identity's columns.
 - Gauss-Jordan reduces $[A\mid I]$; when the left half becomes $I$, the right half is $A^{-1}$.
 
+> **Pitfall**: Assuming singularity spoils only one equation or that row operations can restore the lost information: a singular matrix has dependent columns and cannot produce the columns of $I$.
+
 ## Check your understanding
 
 **1. Write $C_{23}$ with the summation formula and state the shape constraints on $A$ and $B$.**
 
-Reference answer:
-$$
-C_{23}=\sum_{k=1}^{n}A_{2k}B_{k3}=A_{21}B_{13}+A_{22}B_{23}+\cdots+A_{2n}B_{n3},
-$$
-the dot product of row two of $A$ with column three of $B$. If $A$ is $m\times n$ and $B$ is $n\times p$, then $C$ is $m\times p$; writing $C_{23}$ requires $m\ge2$ and $p\ge3$. The only compatibility condition is that the number of columns of $A$ equals the number of rows of $B$.
+> **Reference answer**: 
+> $$
+> C_{23}=\sum_{k=1}^{n}A_{2k}B_{k3}=A_{21}B_{13}+A_{22}B_{23}+\cdots+A_{2n}B_{n3},
+> $$
+> the dot product of row two of $A$ with column three of $B$. If $A$ is $m\times n$ and $B$ is $n\times p$, then $C$ is $m\times p$; writing $C_{23}$ requires $m\ge2$ and $p\ge3$. The only compatibility condition is that the number of columns of $A$ equals the number of rows of $B$.
 
 **2. Why must every column of $C$ be a combination of columns of $A$? Use the definition of matrix times vector.**
 
-Reference answer: Split $B$ into columns $\mathbf{b}_1,\dots,\mathbf{b}_p$; then column $j$ of $C$ is $A\mathbf{b}_j$. By definition,
-$$
-A\mathbf{b}_j=\sum_{k=1}^{n}b_{kj}\,\mathbf{a}_k,
-$$
-a linear combination of the columns $\mathbf{a}_k$ of $A$ with weights taken from column $j$ of $B$. Hence every column of $C$ lies in the span of the columns of $A$, and there are as many columns in $C$ as in $B$.
+> **Reference answer**: Split $B$ into columns $\mathbf{b}_1,\dots,\mathbf{b}_p$; then column $j$ of $C$ is $A\mathbf{b}_j$. By definition,
+> $$
+> A\mathbf{b}_j=\sum_{k=1}^{n}b_{kj}\,\mathbf{a}_k,
+> $$
+> a linear combination of the columns $\mathbf{a}_k$ of $A$ with weights taken from column $j$ of $B$. Hence every column of $C$ lies in the span of the columns of $A$, and there are as many columns in $C$ as in $B$.
 
 **3. Show that $[2,3,4]^T[1,6]$ has a one-dimensional row space and a one-dimensional column space.**
 
-Reference answer: The product is
-$$
-\begin{bmatrix}2\\3\\4\end{bmatrix}\begin{bmatrix}1&6\end{bmatrix}
-=\begin{bmatrix}2&12\\3&18\\4&24\end{bmatrix}.
-$$
-Columns: the second is $6$ times the first, so the column space is $\operatorname{span}\{[2,3,4]^T\}$, a line. Rows: they are $2[1,6]$, $3[1,6]$, $4[1,6]$, so the row space is $\operatorname{span}\{[1,6]\}$, also a line. Both dimensions are 1 — the signature of a rank-one matrix, which collapses the whole plane onto a single line.
+> **Reference answer**: The product is
+> $$
+> \begin{bmatrix}2\\3\\4\end{bmatrix}\begin{bmatrix}1&6\end{bmatrix}
+> =\begin{bmatrix}2&12\\3&18\\4&24\end{bmatrix}.
+> $$
+> Columns: the second is $6$ times the first, so the column space is $\operatorname{span}\{[2,3,4]^T\}$, a line. Rows: they are $2[1,6]$, $3[1,6]$, $4[1,6]$, so the row space is $\operatorname{span}\{[1,6]\}$, also a line. Both dimensions are 1 — the signature of a rank-one matrix, which collapses the whole plane onto a single line.
 
 **4. Use the nullspace argument to show that $\begin{bmatrix}1&3\\2&6\end{bmatrix}$ is singular.**
 
-Reference answer: Take $\mathbf{x}=[3,-1]^T\ne\mathbf{0}$. Then
-$$
-\begin{bmatrix}1&3\\2&6\end{bmatrix}\begin{bmatrix}3\\-1\end{bmatrix}
-=\begin{bmatrix}3-3\\6-6\end{bmatrix}=\begin{bmatrix}0\\0\end{bmatrix}.
-$$
-If $A^{-1}$ existed, left multiplication would give
-$$
-A^{-1}A\mathbf{x}=A^{-1}\mathbf{0}\;\Longrightarrow\;\mathbf{x}=\mathbf{0},
-$$
-a contradiction. Two different inputs ($\mathbf 0$ and $[3,-1]^T$) map to the same output, so the information is lost and cannot be recovered.
+> **Reference answer**: Take $\mathbf{x}=[3,-1]^T\ne\mathbf{0}$. Then
+> $$
+> \begin{bmatrix}1&3\\2&6\end{bmatrix}\begin{bmatrix}3\\-1\end{bmatrix}
+> =\begin{bmatrix}3-3\\6-6\end{bmatrix}=\begin{bmatrix}0\\0\end{bmatrix}.
+> $$
+> If $A^{-1}$ existed, left multiplication would give
+> $$
+> A^{-1}A\mathbf{x}=A^{-1}\mathbf{0}\;\Longrightarrow\;\mathbf{x}=\mathbf{0},
+> $$
+> a contradiction. Two different inputs ($\mathbf 0$ and $[3,-1]^T$) map to the same output, so the information is lost and cannot be recovered.
 
 **5. Run Gauss-Jordan on $A=\begin{bmatrix}1&3\\2&7\end{bmatrix}$ and verify the result.**
 
-Reference answer: Starting from the augmented matrix,
-$$
-\left[\begin{array}{cc|cc}1&3&1&0\\2&7&0&1\end{array}\right]
-\xrightarrow{R_2-2R_1}
-\left[\begin{array}{cc|cc}1&3&1&0\\0&1&-2&1\end{array}\right]
-\xrightarrow{R_1-3R_2}
-\left[\begin{array}{cc|cc}1&0&7&-3\\0&1&-2&1\end{array}\right].
-$$
-The left block is $I$, so $A^{-1}=\begin{bmatrix}7&-3\\-2&1\end{bmatrix}$. Check:
-$$
-A^{-1}A=\begin{bmatrix}7&-3\\-2&1\end{bmatrix}\begin{bmatrix}1&3\\2&7\end{bmatrix}
-=\begin{bmatrix}7-6&21-21\\-2+2&-6+7\end{bmatrix}
-=\begin{bmatrix}1&0\\0&1\end{bmatrix}.
-$$
-The reason it works: with $E$ the product of the row operations, $E[A\mid I]=[EA\mid E]=[I\mid A^{-1}]$, so whatever happens to the right block is exactly $A^{-1}$.
+> **Reference answer**: Starting from the augmented matrix,
+> $$
+> \left[\begin{array}{cc|cc}1&3&1&0\\2&7&0&1\end{array}\right]
+> \xrightarrow{R_2-2R_1}
+> \left[\begin{array}{cc|cc}1&3&1&0\\0&1&-2&1\end{array}\right]
+> \xrightarrow{R_1-3R_2}
+> \left[\begin{array}{cc|cc}1&0&7&-3\\0&1&-2&1\end{array}\right].
+> $$
+> The left block is $I$, so $A^{-1}=\begin{bmatrix}7&-3\\-2&1\end{bmatrix}$. Check:
+> $$
+> A^{-1}A=\begin{bmatrix}7&-3\\-2&1\end{bmatrix}\begin{bmatrix}1&3\\2&7\end{bmatrix}
+> =\begin{bmatrix}7-6&21-21\\-2+2&-6+7\end{bmatrix}
+> =\begin{bmatrix}1&0\\0&1\end{bmatrix}.
+> $$
+> The reason it works: with $E$ the product of the row operations, $E[A\mid I]=[EA\mid E]=[I\mid A^{-1}]$, so whatever happens to the right block is exactly $A^{-1}$.
 
 ## How it connects
 

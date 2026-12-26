@@ -2,7 +2,7 @@
 slug: "24-markov-fourier"
 title: "Markov Matrices and Fourier Series: Two Uses of Eigenvalues"
 summary: "A nonnegative matrix whose columns sum to one always has eigenvalue 1, and its positive eigenvector is the steady state; the same orthonormal-basis expansion, moved to function space, gives Fourier coefficients."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -43,20 +43,13 @@ Each column adds to 1. Both properties survive matrix multiplication, so every p
 | Time | Topic |
 | --- | --- |
 | 0:00 | Markov matrices and Fourier series |
-| 3:05 | Recap: an example with $\lambda=0$ |
 | 6:45 | Decomposing $u_k$ into $\lambda^k$ terms |
-| 9:56 | Eigenvalue 1 and the decaying terms |
 | 12:57 | Markov matrices: columns sum to 1 |
-| 16:01 | Dependent columns give a left nullvector |
 | 19:05 | Left eigenvectors and the steady state |
-| 22:29 | A population-mixing matrix |
 | 25:40 | The long-run distribution |
 | 28:46 | The second eigenvalue 0.7 |
-| 31:48 | The full decomposition of $u_k$ |
 | 35:10 | Turning to projections and Fourier |
-| 38:13 | Expanding in an orthonormal basis |
 | 41:25 | Treating functions as vectors |
-| 44:30 | The Fourier coefficients |
 | 47:36 | A worked coefficient example |
 
 
@@ -68,21 +61,22 @@ Each column adds to 1. Both properties survive matrix multiplication, so every p
 | 2 | Every other eigenvalue satisfies $|\lambda|<1$ (in exceptional cases it may equal 1, but never exceed 1) |
 | 3 | The eigenvector for $\lambda=1$ has no negative entries and gives the steady state |
 
-### Why 1 must be an eigenvalue
+> **Derivation**: Why 1 must be an eigenvalue
+>
+> Consider $A-I$. Since each column of $A$ sums to 1, each column of $A-I$ sums to 0. Adding the rows of $A-I$ therefore produces the zero row, so the rows are dependent and the matrix is singular:
+>
+> $$
+> A-I \text{ singular} \iff \det(A-I)=0 \iff \lambda=1 \text{ is an eigenvalue}
+> $$
+>
+> Another way to say it: the all-ones vector $\mathbf{1}$ satisfies
+>
+> $$
+> \mathbf{1}^T(A-I)=0
+> $$
+>
+> so $\mathbf{1}$ lies in the **left null space** of $A-I$. It is not an eigenvector of $A$ but of $A^T$. Since $A$ and $A^T$ have the same eigenvalues — $\det(A^T-\lambda I)=\det(A-\lambda I)$ — this also proves that 1 is an eigenvalue of $A$.
 
-Consider $A-I$. Since each column of $A$ sums to 1, each column of $A-I$ sums to 0. Adding the rows of $A-I$ therefore produces the zero row, so the rows are dependent and the matrix is singular:
-
-$$
-A-I \text{ singular} \iff \det(A-I)=0 \iff \lambda=1 \text{ is an eigenvalue}
-$$
-
-Another way to say it: the all-ones vector $\mathbf{1}$ satisfies
-
-$$
-\mathbf{1}^T(A-I)=0
-$$
-
-so $\mathbf{1}$ lies in the **left null space** of $A-I$. It is not an eigenvector of $A$ but of $A^T$. Since $A$ and $A^T$ have the same eigenvalues — $\det(A^T-\lambda I)=\det(A-\lambda I)$ — this also proves that 1 is an eigenvalue of $A$.
 
 ### Where the steady state comes from
 
@@ -163,7 +157,7 @@ $$
 As $k\to\infty$ the second term vanishes:
 
 $$
-u_\infty=\begin{bmatrix}2000/3\\1000/3\end{bmatrix}
+u_\infty=\begin{bmatrix}\frac{2000}{3}\\\frac{1000}{3}\end{bmatrix}
 $$
 
 The total is still 1000. A one-step check: $u_1=Au_0=(200,800)$, matching the formula.
@@ -262,7 +256,7 @@ $$
 a_0=\frac{1}{2\pi}\int_0^{2\pi} f(x)\,dx
 $$
 
-> **One-sentence summary:** Fourier coefficients are the coordinates of a function in an orthonormal basis, the exact analogue of $x_i=q_i^Tv$.
+> **Key takeaway**: Fourier coefficients are the coordinates of a function in an orthonormal basis, the exact analogue of $x_i=q_i^Tv$.
 
 ## Core review
 
@@ -275,6 +269,8 @@ $$
 
 ## Common misconceptions
 
+> **Pitfall**: Confusing column sums with row sums, or assuming every Markov matrix converges to a unique steady state: other eigenvalues of modulus one can oscillate, and reducible matrices may have several steady states.
+
 1. **Remembering "rows sum to one" instead of columns.** It depends on the vector convention; this course uses columns.
 2. **Assuming every Markov matrix converges to a unique steady state.** Other eigenvalues of modulus 1 can produce oscillation, and a reducible matrix may have several steady states.
 3. **Treating the $\lambda=1$ eigenvector as arbitrary up to scale.** The scale is fixed by the initial total.
@@ -285,44 +281,44 @@ $$
 
 **1. Prove that column sums of one force $A-I$ to be singular.**
 
-Reference answer: Write $\mathbf{1}=(1,1,\dots,1)^T$. Column sums equal to 1 mean $\mathbf{1}^TA=\mathbf{1}^T$ (each column has inner product 1 with $\mathbf{1}$). Hence
-$$
-\mathbf{1}^T(A-I)=\mathbf{1}^TA-\mathbf{1}^T=\mathbf{1}^T-\mathbf{1}^T=0 .
-$$
-Since $\mathbf{1}\ne0$ lies in the left nullspace of $A-I$, the matrix is singular: $\det(A-I)=0$ and $\lambda=1$ is an eigenvalue. Equivalently, every column of $A-I$ sums to zero, so adding its rows gives a zero row.
+> **Reference answer**: Write $\mathbf{1}=(1,1,\dots,1)^T$. Column sums equal to 1 mean $\mathbf{1}^TA=\mathbf{1}^T$ (each column has inner product 1 with $\mathbf{1}$). Hence
+> $$
+> \mathbf{1}^T(A-I)=\mathbf{1}^TA-\mathbf{1}^T=\mathbf{1}^T-\mathbf{1}^T=0 .
+> $$
+> Since $\mathbf{1}\ne0$ lies in the left nullspace of $A-I$, the matrix is singular: $\det(A-I)=0$ and $\lambda=1$ is an eigenvalue. Equivalently, every column of $A-I$ sums to zero, so adding its rows gives a zero row.
 
 **2. Why is the all-ones vector in the null space of $A^T$ rather than of $A$?**
 
-Reference answer: The relation above is $\mathbf{1}^TA=\mathbf{1}^T$; transposing gives $A^T\mathbf{1}=\mathbf{1}$. So $\mathbf{1}$ is an eigenvector of $A^T$ with eigenvalue 1, i.e. $(A^T-I)\mathbf{1}=0$, which places it in the nullspace of $A^T$. For $A$ itself, the eigenvector for $\lambda=1$ is the steady-state vector $x_1$ (nonnegative, scaled by total population), generally **not** the all-ones vector. Only matrices whose row sums are also 1 (doubly stochastic) satisfy $A\mathbf{1}=\mathbf{1}$; column and row sum conditions are different.
+> **Reference answer**: The relation above is $\mathbf{1}^TA=\mathbf{1}^T$; transposing gives $A^T\mathbf{1}=\mathbf{1}$. So $\mathbf{1}$ is an eigenvector of $A^T$ with eigenvalue 1, i.e. $(A^T-I)\mathbf{1}=0$, which places it in the nullspace of $A^T$. For $A$ itself, the eigenvector for $\lambda=1$ is the steady-state vector $x_1$ (nonnegative, scaled by total population), generally **not** the all-ones vector. Only matrices whose row sums are also 1 (doubly stochastic) satisfy $A\mathbf{1}=\mathbf{1}$; column and row sum conditions are different.
 
 **3. In the two-state model, what is the steady state if the initial population is $(1000,0)$?**
 
-Reference answer: The eigenvectors are still $x_1=(2,1)$ and $x_2=(1,-1)$. Write
-$$
-\begin{bmatrix}1000\\0\end{bmatrix}=c_1\begin{bmatrix}2\\1\end{bmatrix}+c_2\begin{bmatrix}1\\-1\end{bmatrix},
-$$
-so $2c_1+c_2=1000$ and $c_1-c_2=0$, giving $c_1=c_2=\frac{1000}{3}$. As $k\to\infty$, $(0.7)^k\to0$, and the steady state is
-$$
-u_\infty=c_1x_1=\begin{bmatrix}2000/3\\1000/3\end{bmatrix}.
-$$
-It matches the case that started entirely in Massachusetts: the steady state depends only on the total population 1000, not on the initial distribution.
+> **Reference answer**: The eigenvectors are still $x_1=(2,1)$ and $x_2=(1,-1)$. Write
+> $$
+> \begin{bmatrix}1000\\0\end{bmatrix}=c_1\begin{bmatrix}2\\1\end{bmatrix}+c_2\begin{bmatrix}1\\-1\end{bmatrix},
+> $$
+> so $2c_1+c_2=1000$ and $c_1-c_2=0$, giving $c_1=c_2=\dfrac{1000}{3}$. As $k\to\infty$, $(0.7)^k\to0$, and the steady state is
+> $$
+> u_\infty=c_1x_1=\begin{bmatrix}\frac{2000}{3}\\\frac{1000}{3}\end{bmatrix}.
+> $$
+> It matches the case that started entirely in Massachusetts: the steady state depends only on the total population 1000, not on the initial distribution.
 
 **4. Derive the formula for $b_1$ using an inner product.**
 
-Reference answer: Multiply $f(x)=a_0+\sum_{k\ge1}(a_k\cos kx+b_k\sin kx)$ by $\sin x$ and integrate over $[0,2\pi]$. Orthogonality kills everything except $b_1\sin x$ ($\int\sin x\cos kx=0$ and $\int\sin x\sin kx=0$ for $k\ne1$). What remains is
-$$
-\int_0^{2\pi}f(x)\sin x\,dx=b_1\int_0^{2\pi}\sin^2x\,dx=b_1\pi,
-$$
-hence $b_1=\frac{1}{\pi}\int_0^{2\pi}f(x)\sin x\,dx$. The normalisation $\int_0^{2\pi}\sin^2x\,dx=\pi$ (not 1) is essential.
+> **Reference answer**: Multiply $f(x)=a_0+\sum_{k\ge1}(a_k\cos kx+b_k\sin kx)$ by $\sin x$ and integrate over $[0,2\pi]$. Orthogonality kills everything except $b_1\sin x$ ($\int\sin x\cos kx=0$ and $\int\sin x\sin kx=0$ for $k\ne1$). What remains is
+> $$
+> \int_0^{2\pi}f(x)\sin x\,dx=b_1\int_0^{2\pi}\sin^2x\,dx=b_1\pi,
+> $$
+> hence $b_1=\dfrac{1}{\pi}\int_0^{2\pi}f(x)\sin x\,dx$. The normalisation $\int_0^{2\pi}\sin^2x\,dx=\pi$ (not 1) is essential.
 
 **5. In what sense is a Fourier series an expansion in an infinite orthonormal basis?**
 
-Reference answer: Treat functions as vectors with inner product $\langle f,g\rangle=\int_0^{2\pi}fg\,dx$. The functions $1,\cos x,\sin x,\cos2x,\sin2x,\dots$ are pairwise orthogonal, with squared norms $\pi$ (and $2\pi$ for the constant 1). The coefficients are therefore projections,
-$$
-a_k=\frac{\langle f,\cos kx\rangle}{\langle\cos kx,\cos kx\rangle},\qquad
-b_k=\frac{\langle f,\sin kx\rangle}{\langle\sin kx,\sin kx\rangle},
-$$
-exactly analogous to $x_i=q_i^Tv$ in finite dimensions. The only differences are that the basis is infinite and the sum becomes a series, whose convergence needs a separate argument (it holds in the square-integrable sense).
+> **Reference answer**: Treat functions as vectors with inner product $\langle f,g\rangle=\int_0^{2\pi}fg\,dx$. The functions $1,\cos x,\sin x,\cos2x,\sin2x,\dots$ are pairwise orthogonal, with squared norms $\pi$ (and $2\pi$ for the constant 1). The coefficients are therefore projections,
+> $$
+> a_k=\frac{\langle f,\cos kx\rangle}{\langle\cos kx,\cos kx\rangle},\qquad
+> b_k=\frac{\langle f,\sin kx\rangle}{\langle\sin kx,\sin kx\rangle},
+> $$
+> exactly analogous to $x_i=q_i^Tv$ in finite dimensions. The only differences are that the basis is infinite and the sum becomes a series, whose convergence needs a separate argument (it holds in the square-integrable sense).
 
 ## How this connects
 

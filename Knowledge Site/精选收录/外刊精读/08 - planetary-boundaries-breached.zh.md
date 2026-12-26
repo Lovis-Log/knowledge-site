@@ -84,7 +84,7 @@ sources:
 | [14]–[15] | 展开 | 前线社群早已感受到变化，评估只是提供数据 | 评论（Ibrahim 认为） |
 | [16]–[20] | 收束 | 气候周规模创纪录，但企业普遍不愿高调发声 | 事实 + 评论（Clarkson 认为） |
 
-阅读提醒：文中的「边界」「安全运行空间」都是科学框架下的定义量，不等于法规或政治承诺；研究者说「风险上升」与媒体说「灾难将至」程度不同，转述时要保留原话的限定词，像 potentially、may、could 这类词不能省。
+> **阅读提醒**：文中的「边界」「安全运行空间」都是科学框架下的定义量，不等于法规或政治承诺；研究者说「风险上升」与媒体说「灾难将至」程度不同，转述时要保留原话的限定词，像 potentially、may、could 这类词不能省。
 
 ## 地道表达
 
@@ -104,6 +104,8 @@ sources:
 | **act as a buffer** | [10] "act as a buffer to the worsening climate crisis" | 起缓冲作用；buffer 后接 to/against | 写作 | *Wetlands act as a buffer against flooding.* 湿地对洪水起缓冲作用。 |
 | **falter** | [10] "these natural systems are faltering" | 变弱、动摇；主语多为系统、经济、信心 | 写作 | *Demand faltered in the second half of the year.* 下半年需求走弱。 |
 | **on the edge of the abyss** | [20] "standing on the edge of the abyss" | 濒临深渊；比喻语气强烈，仅用于评论 | 仅新闻评论 | 写作改用 *at a critical point*：*The sector is at a critical point.* 该行业正处在关键节点。 |
+
+> **核心表达**：**breach**（突破限度、防线或合约）；**margin for error**（容错空间）；**make way for**（让位于）；**on the heels of**（紧随其后）。
 
 ## 术语与黑话补充
 

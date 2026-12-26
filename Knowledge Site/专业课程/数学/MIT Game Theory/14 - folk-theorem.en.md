@@ -2,7 +2,7 @@
 slug: "14-folk-theorem"
 title: "The Folk Theorem: With Enough Patience, Every Feasible and Individually Rational Payoff Is an Equilibrium"
 summary: "The previous lecture built one cooperative equilibrium by hand; this one asks where that process stops. After normalising payoffs to averages, feasibility and individual rationality give the upper bound, and three versions of the folk theorem show that the bound is attained once players are patient enough."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -20,7 +20,7 @@ sources:
 
 The previous lecture built a subgame perfect Nash equilibrium of the infinitely repeated prisoner's dilemma in which both players cooperate every period, provided the discount factor satisfies $\delta \ge \dfrac{1}{3}$. Having built one such equilibrium, the obvious question is where the process stops. Can every outcome be sustained by some SPNE, or is there a fundamental barrier that rules some outcomes out?
 
-The answer leans towards the first option: as long as players are patient enough, **any feasible and individually rational payoff vector** can be the average payoff of some SPNE. This is the folk theorem. The precise version of "anything can happen" is: any outcome can be induced by a subgame perfect Nash equilibrium, where "patient enough" means the discount factor is close enough to one.
+> **Key takeaway**: The answer leans towards the first option: as long as players are patient enough, **any feasible and individually rational payoff vector** can be the average payoff of some SPNE. This is the folk theorem. The precise version of "anything can happen" is: any outcome can be induced by a subgame perfect Nash equilibrium, where "patient enough" means the discount factor is close enough to one.
 
 The name has a history. Through the 1950s and 1960s game theorists were convinced the result was true but nobody had a formal proof, so it circulated as folk wisdom; it was formalised in the 1970s and 1980s, and Ball notes that his MIT colleague Drew Fudenberg gave one version in a well-known 1986 paper. "Folk" is therefore an accident of history and says nothing about the content.
 
@@ -33,22 +33,15 @@ The theorem itself is a **template** rather than a single result. Fix a stage ga
 | Time | Topic |
 | --- | --- |
 | 0:00 | What "anything can happen" in infinitely repeated games actually means |
-| 1:38 | The prisoner's dilemma: last lecture's cooperative equilibrium needed $\delta \ge \dfrac{1}{3}$ |
-| 2:44 | Where the name comes from: 1950s–60s folk wisdom, formalised in 1986 |
-| 5:40 | The question: which payoff vectors can some SPNE deliver |
 | 7:48 | Average discounted payoffs: multiplying by $1-\delta$ to normalise |
 | 12:03 | The feasible set as the convex hull of stage-game payoff vectors |
 | 16:43 | Individual rationality: payoffs below 0 are ruled out by always defecting |
-| 18:56 | Writing the feasible set $V(G)$ as a weighted average |
 | 23:23 | The theorem template: a patience cutoff $\bar\delta$ exists |
 | 30:34 | Version one, Nash reversion: using a Nash equilibrium as the punishment |
-| 33:56 | The proof, starting with the special case $v=u(a^\ast)$ |
 | 47:33 | The one-shot gain from deviating versus the permanent loss |
 | 52:35 | Letting $\delta \to 1$ shrinks the gain and leaves the punishment |
 | 55:44 | Version two, individualized Nash reversion: punishment depends on who deviated |
 | 1:04:29 | Version three, minmax: punishments harsher than Nash |
-| 1:11:47 | The pure minmax value as a measure of punishment severity |
-| 1:14:33 | Proof idea: minmax for a while, then reward the punishers |
 
 ## Normalising payoffs first
 
@@ -110,6 +103,10 @@ The feasible set is not yet the answer. Ball asks the room for a point that is o
 
 The resulting shape is worth computing, because it shows how tight the constraint is. The upper edge of the hull runs from $(2,2)$ to $(-1,3)$, parametrised as $(2-3s,\,2+s)$; setting $u_1=0$ gives $s=\dfrac{2}{3}$, so the edge crosses the axis at $(0,\dfrac{8}{3})$. The right edge runs from $(2,2)$ to $(3,-1)$, parametrised as $(2+t,\,2-3t)$; setting $u_2=0$ gives $t=\dfrac{2}{3}$, so it crosses at $(\dfrac{8}{3},0)$. The darker region therefore has vertices $(0,0)$, $(0,\dfrac{8}{3})$, $(2,2)$ and $(\dfrac{8}{3},0)$ — two whole triangles smaller than the hull, and $(2,2)$ survives because $2+2=4>\dfrac{8}{3}$, lying outside the line joining the two intercepts.
 
+![The convex hull of the four payoff vectors (2, 2), (−1, 3), (3, −1), (0, 0) is the feasible set; removing the u₁ < 0 and u₂ < 0 regions leaves the darker individually rational set with vertices (0, 0), (0, 8/3), (2, 2), (8/3, 0)](/images/pro-mit-gt/folk-theorem-payoffs-en.svg)
+
+*Figure: the outer dashed region is the convex hull of the payoff vectors (the feasible set); the darker region is the part where each player's average payoff is at least 0, i.e. the feasible and individually rational payoffs in the prisoner's dilemma.*
+
 Nothing is special about the number 0 here; it is simply the payoff from always defecting in this game. In another game the floor moves. The general floor is the **minmax value**:
 
 $$
@@ -124,7 +121,7 @@ Note that the definition lets player $i$ respond *after* seeing $a_{-i}$. That i
 
 Strip the three versions down to their shared skeleton:
 
-> Let $G$ be a stage game and $v\in V(G)$. Under **certain assumptions** there exists $\bar\delta\in(0,1)$ such that for every $\delta>\bar\delta$, $G(\delta)$ has an SPNE whose average payoff vector is exactly $v$.
+> **Theorem (Template for the folk theorem)** Let $G$ be a stage game and $v\in V(G)$. Under **certain assumptions** there exists $\bar\delta\in(0,1)$ such that for every $\delta>\bar\delta$, $G(\delta)$ has a SPNE whose average payoff vector is exactly $v$.
 
 "Exactly $v$" means: the equilibrium path is a sequence of action profiles, and the average discounted payoff each player derives from that sequence equals $v_i$.
 
@@ -132,7 +129,7 @@ Last lecture's result is an instance: $G$ is the prisoner's dilemma, $v=(2,2)$, 
 
 The assumptions cannot be dropped. The previous section showed that some feasible points, such as $(3,-1)$, cannot be delivered by any SPNE. Since the theorem claims to deliver $v$, those bad points must violate the assumptions. The three versions are three increasingly weak sets of assumptions.
 
-What the theorem asserts is **sufficiency**. "Some SPNE delivers $v$" is the conclusion, not a hypothesis; writing it into the assumptions would make the statement a tautology. Each version must therefore supply a condition that refers only to stage-game data — the existence of a worse Nash equilibrium, or $v$ lying above the minmax value — and then prove that the condition suffices. This also explains why the three proofs look alike: play $a^\ast$ on the path, switch to a punishment off it, and differ only in what the punishment is.
+> **Pitfall**: What the theorem asserts is **sufficiency**. "Some SPNE delivers $v$" is the conclusion, not a hypothesis; writing it into the assumptions would make the statement a tautology. Each version must therefore supply a condition that refers only to stage-game data — the existence of a worse Nash equilibrium, or $v$ lying above the minmax value — and then prove that the condition suffices. This also explains why the three proofs look alike: play $a^\ast$ on the path, switch to a punishment off it, and differ only in what the punishment is.
 
 ## Version one: Nash reversion
 
@@ -142,36 +139,38 @@ $$
 v_i>u_i(a^{NE})\quad\text{for every player } i .
 $$
 
-That is, one Nash equilibrium is worse than $v$ for *everyone*. In the prisoner's dilemma $a^{NE}=(D,D)$ pays $(0,0)$, so the assumption reduces to $v_i>0$, which is precisely the darker region in the figure. The assumption itself screens out the bad points.
+That is, one Nash equilibrium is worse than $v$ for *everyone*. In the prisoner's dilemma $a^{NE}=(D,D)$ pays $(0,0)$, so the assumption reduces to $v_i>0$, which is precisely the darker region marked in the figure. The assumption itself screens out the bad points.
 
 **Strategy**: everyone plays $a^\ast$ (with $u(a^\ast)=v$) until somebody deviates; after any deviation, everyone plays $a^{NE}$ forever. This section and the next two prove only the case where $v$ equals the payoff $u(a^\ast)$ of a single action profile. A general $v\in V(G)$ may only be a lottery over action profiles, with no single profile delivering it, so each period has to draw from that lottery — and when the lottery correlates the players' actions, a public randomisation device is needed — which adds one layer of work on mixing: messier, Ball says, but the conclusion is unchanged.
 
-**Verification**. Use the one-shot deviation principle: a profile is an SPNE exactly when no player gains from deviating once and then returning to the profile, at any history. There are infinitely many histories, so the key step is to group them — and here the strategy only distinguishes two cases.
-
-Case one: somebody has already deviated. The strategy says play $a^{NE}$ forever. Since $a^{NE}$ is a Nash equilibrium, no unilateral deviation improves the current payoff, and because play never leaves this state the future does not depend on the past either. So "play $a^{NE}$ forever" is an equilibrium of every such subgame, with no condition on $\delta$.
-
-Case two: nobody has deviated. Playing along gives $u_i(a^\ast)=v_i$ every period, hence average $v_i$. A one-shot deviation to some $a_i'\neq a_i^\ast$ yields $u_i(a_i',a^\ast_{-i})$ today and $u_i(a^{NE})$ from tomorrow on. With the normalised weights, the net gain is
-
-$$
-\Delta_i(a_i')=(1-\delta)\big[u_i(a_i',a^\ast_{-i})-u_i(a^\ast)\big]
-+\delta\big[u_i(a^{NE})-u_i(a^\ast)\big].
-$$
-
-The first term is the gain today, weighted $1-\delta$; the second is the permanent loss, weighted $\delta$. Let $g=u_i(a_i',a^\ast_{-i})-u_i(a^\ast)$ be the one-shot gain and $l=u_i(a^\ast)-u_i(a^{NE})>0$ the per-period loss. Then $\Delta_i(a_i')\le0$ iff
-
-$$
-(1-\delta)g-\delta l\le 0
-\iff g\le \delta(g+l)
-\iff \delta\ge\frac{g}{g+l}.
-$$
-
-So the threshold is **gain over gain plus loss**. If $g\le 0$ — deviating does not even pay today — the condition holds automatically.
-
-Plugging in the prisoner's dilemma: $a^\ast=(C,C)$, $a^{NE}=(D,D)$, $g=3-2=1$, $l=2-0=2$, hence $\dfrac{\delta\ge1}{3}$, matching the previous lecture.
-
-Each pair $(i,a_i')$ yields a threshold $\bar\delta_i(a_i')$. The theorem needs a single cutoff, so take the maximum: once $\delta$ exceeds the largest threshold, no deviation pays. Ball notes that finiteness is doing real work here — only finitely many pairs exist, so the maximum exists. (Supplement: with continuous action sets this step needs extra compactness or continuity, and the maximum may have to be replaced by a supremum.)
+> **Proof** **Verification**. Use the one-shot deviation principle: a profile is an SPNE exactly when no player gains from deviating once and then returning to the profile, at any history. There are infinitely many histories, so the key step is to group them — and here the strategy only distinguishes two cases.
+>
+> Case one: somebody has already deviated. The strategy says play $a^{NE}$ forever. Since $a^{NE}$ is a Nash equilibrium, no unilateral deviation improves the current payoff, and because play never leaves this state the future does not depend on the past either. So "play $a^{NE}$ forever" is an equilibrium of every such subgame, with no condition on $\delta$.
+>
+> Case two: nobody has deviated. Playing along gives $u_i(a^\ast)=v_i$ every period, hence average $v_i$. A one-shot deviation to some $a_i'\neq a_i^\ast$ yields $u_i(a_i',a^\ast_{-i})$ today and $u_i(a^{NE})$ from tomorrow on. With the normalised weights, the net gain is
+>
+> $$
+> \Delta_i(a_i')=(1-\delta)\big[u_i(a_i',a^\ast_{-i})-u_i(a^\ast)\big]
+> +\delta\big[u_i(a^{NE})-u_i(a^\ast)\big].
+> $$
+>
+> The first term is the gain today, weighted $1-\delta$; the second is the permanent loss, weighted $\delta$. Let $g=u_i(a_i',a^\ast_{-i})-u_i(a^\ast)$ be the one-shot gain and $l=u_i(a^\ast)-u_i(a^{NE})>0$ the per-period loss. Then $\Delta_i(a_i')\le0$ iff
+>
+> $$
+> (1-\delta)g-\delta l\le 0
+> \iff g\le \delta(g+l)
+> \iff \delta\ge\frac{g}{g+l}.
+> $$
+>
+> So the threshold is **gain over gain plus loss**. If $g\le 0$ — deviating does not even pay today — the condition holds automatically.
+>
+> Plugging in the prisoner's dilemma: $a^\ast=(C,C)$, $a^{NE}=(D,D)$, $g=3-2=1$, $l=2-0=2$, hence $\dfrac{\delta\ge1}{3}$, matching the previous lecture.
+>
+> Each pair $(i,a_i')$ yields a threshold $\bar\delta_i(a_i')$. The theorem needs a single cutoff, so take the maximum: once $\delta$ exceeds the largest threshold, no deviation pays. Ball notes that finiteness is doing real work here — only finitely many pairs exist, so the maximum exists. (Supplement: with continuous action sets this step needs extra compactness or continuity, and the maximum may have to be replaced by a supremum.)
 
 The economics of the threshold is now transparent: a larger $\delta$ lowers the weight $1-\delta$ on today, thinning the one-shot gain, while raising the weight $\delta$ on the punishment. "Patient enough" means the future loss outweighs today's temptation.
+
+> **Key takeaway**: The threshold has the general form $\bar\delta=\dfrac{g}{g+l}$: one-period gain divided by gain plus permanent loss. The larger $\delta$ is, the more weight future punishment carries and the easier cooperation is to sustain.
 
 ## Version two: punish according to who deviated
 
@@ -234,24 +233,24 @@ A note on why the punishment is finite (supplement): an endless punishment would
 
 **1. How does $\dfrac{\delta\ge1}{3}$ in the prisoner's dilemma come out of $\dfrac{g}{g+l}$?**
 
-$a^\ast=(C,C)$ pays 2, $a^{NE}=(D,D)$ pays 0, and the best deviation is to switch unilaterally to $D$ for 3. So the one-shot gain is $g=3-2=1$ and the per-period loss is $l=2-0=2$, giving $\dfrac{g}{g+l}=\dfrac{1}{3}$. Intuitively the deviation buys one extra unit today and costs two units every period afterwards; the future must weigh enough to cancel that.
+> **Reference answer**: $a^\ast=(C,C)$ pays 2, $a^{NE}=(D,D)$ pays 0, and the best deviation is to switch unilaterally to $D$ for 3. So the one-shot gain is $g=3-2=1$ and the per-period loss is $l=2-0=2$, giving $\dfrac{g}{g+l}=\dfrac{1}{3}$. Intuitively the deviation buys one extra unit today and costs two units every period afterwards; the future must weigh enough to cancel that.
 
 **2. How is $(1,1)$ achieved inside the feasible set, and why is $(2.5,2.5)$ impossible?**
 
-$(1,1)$ is the midpoint of $(0,0)$ and $(2,2)$: defect half the time, cooperate half the time, and the average is $(1,1)$. Strict implementation has to handle the timing bias introduced by discounting, which randomisation or long blocks take care of. $(2.5,2.5)$ lies outside the hull: the highest single-period payoff is 3, but the period in which a player gets 3 gives the opponent $-1$, so the two payoffs in any period sum to at most 4 (attained only at $(2,2)$), and averaging preserves that, so both components cannot exceed 2.
+> **Reference answer**: $(1,1)$ is the midpoint of $(0,0)$ and $(2,2)$: defect half the time, cooperate half the time, and the average is $(1,1)$. Strict implementation has to handle the timing bias introduced by discounting, which randomisation or long blocks take care of. $(2.5,2.5)$ lies outside the hull: the highest single-period payoff is 3, but the period in which a player gets 3 gives the opponent $-1$, so the two payoffs in any period sum to at most 4 (attained only at $(2,2)$), and averaging preserves that, so both components cannot exceed 2.
 
 **3. Why does the Nash reversion proof need only one cutoff, and what changes with continuous actions?**
 
-Each pair $(i,a_i')$ produces its own threshold $\bar\delta_i(a_i')$, and taking the maximum gives a single cutoff. This relies on the action set being finite: only finitely many thresholds exist, so the maximum is attained. (Supplement: with a continuum of actions one needs compactness or continuity, and the maximum becomes a supremum that may not be attained.)
+> **Reference answer**: Each pair $(i,a_i')$ produces its own threshold $\bar\delta_i(a_i')$, and taking the maximum gives a single cutoff. This relies on the action set being finite: only finitely many thresholds exist, so the maximum is attained. (Supplement: with a continuum of actions one needs compactness or continuity, and the maximum becomes a supremum that may not be attained.)
 
 **4. In what sense is the individualized version stronger than Nash reversion?**
 
-Its assumption is weaker. Nash reversion requires one equilibrium that punishes everybody at once; the individualized version only requires each player to have some equilibrium he dislikes, allowing different punishments for different deviators. Weaker assumptions cover more vectors $v$, hence a stronger conclusion. The price is a more elaborate strategy that must specify the first deviator and handle simultaneous deviations.
+> **Reference answer**: Its assumption is weaker. Nash reversion requires one equilibrium that punishes everybody at once; the individualized version only requires each player to have some equilibrium he dislikes, allowing different punishments for different deviators. Weaker assumptions cover more vectors $v$, hence a stronger conclusion. The price is a more elaborate strategy that must specify the first deviator and handle simultaneous deviations.
 
 **5. Why does the minmax version use three stages instead of permanent minmax?**
 
-Permanent minmax need not be subgame perfect: the punisher is hurt by his own punishment and has no reason to carry it out, which calls for someone to punish him, and then someone to punish that player, without end. Splitting the punishment into a finite phase followed by a reward gives the punisher a reason to comply, and the regress stops.
+> **Reference answer**: Permanent minmax need not be subgame perfect: the punisher is hurt by his own punishment and has no reason to carry it out, which calls for someone to punish him, and then someone to punish that player, without end. Splitting the punishment into a finite phase followed by a reward gives the punisher a reason to comply, and the regress stops.
 
 **6. Does the folk theorem say that anything at all can be an equilibrium of a repeated game?**
 
-Feasibility and individual rationality give necessary bounds: discounted averages cannot leave the convex hull of stage payoffs, and a player can guarantee the minmax value. Sufficiency depends on the version’s additional hypotheses, such as strict individual rationality and sufficiently patient players. Even then, the theorem describes attainable payoffs without selecting a unique equilibrium.
+> **Reference answer**: Feasibility and individual rationality give necessary bounds: discounted averages cannot leave the convex hull of stage payoffs, and a player can guarantee the minmax value. Sufficiency depends on the version’s additional hypotheses, such as strict individual rationality and sufficiently patient players. Even then, the theorem describes attainable payoffs without selecting a unique equilibrium.

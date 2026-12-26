@@ -2,7 +2,7 @@
 slug: "11-one-shot-deviation"
 title: "The One-Shot Deviation Principle: Collapsing Infinitely Many Deviations into One"
 summary: "The previous lecture's verification quietly skipped a step: deviations that also change your mind after entry. Once games are abstracted into multistage games, one can prove that no profitable one-shot deviation at any history implies no profitable deviation at all — which is what finally makes an endless bargaining problem computable."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -31,22 +31,14 @@ With the theorem in hand, the problem last lecture dodged becomes tractable: **i
 | Time | Topic |
 | --- | --- |
 | 1:16 | A step was skipped last time: complicated deviations were never checked |
-| 3:44 | What a complicated deviation looks like: enter, then change play inside the subgame |
-| 5:36 | Why no separate check is needed: the subgame is already a Nash equilibrium |
 | 7:52 | Definition of a multistage game: stages, simultaneous moves, observability |
 | 14:25 | Definition of a one-shot deviation: different at exactly one history |
-| 17:02 | One history changed, yet every history reached afterwards changes |
 | 20:09 | Subgames of a multistage game correspond one-to-one with histories |
 | 25:52 | Theorem: SPNE iff no profitable one-shot deviation at any history |
 | 31:31 | "No one-shot deviation implies no deviation" is the substance; not proved in class |
 | 36:24 | Continuity is required; discounting delivers it |
 | 38:17 | Infinite-horizon alternating-offer bargaining |
-| 41:22 | Compressing the terms of a deal into a point in utility space |
-| 46:03 | Price haggling is the triangle $x_1+x_2=1$ |
-| 49:48 | Delay is costly: agreement at date $t$ is discounted by $\delta^t$ |
-| 51:30 | Player 1 offers in even periods, player 2 in odd periods |
 | 1:03:19 | The candidate equilibrium: $\dfrac{1}{1+\delta}$ and $\dfrac{\delta}{1+\delta}$ |
-| 1:08:18 | Checking the proposer: too stingy gets rejected, too generous gives value away |
 | 1:13:56 | Checking the responder: the accept/reject threshold matches exactly |
 
 ## Filling in a skipped step
@@ -81,7 +73,7 @@ The Boston tree also fits, despite looking purely sequential: stage 0 has only p
 
 Put differently, a strategy is a complete contingent plan with one instruction written at every history where the player might be called upon. Two strategies can differ a lot, or by a single instruction. Differing by a single instruction is a one-shot deviation; if that instruction sits at $h$, it is a one-shot deviation "at $h$".
 
-**An easy misunderstanding.** Changing one history is not the same as changing one action actually taken. Ball uses the Cournot example: a firm that was going to stay out at the initial history switches to entering. That is one one-shot deviation — one instruction changed, at the initial history. But after entry the number of firms in the market changes, so every firm's stage-two quantity changes and the path is completely different.
+> **Pitfall**: Changing one history is not the same as changing the execution of one action.Changing one history is not the same as changing one action actually taken. Ball uses the Cournot example: a firm that was going to stay out at the initial history switches to entering. That is one one-shot deviation — one instruction changed, at the initial history. But after entry the number of firms in the market changes, so every firm's stage-two quantity changes and the path is completely different.
 
 The reason is that histories accumulate. What I do in period 9 becomes part of the period-10 history; once the history changes, the input fed into the strategy function changes, and the output may change with it. "One history changed" describes the **plan**; it says nothing about the **path**.
 
@@ -93,20 +85,20 @@ The reason is that histories accumulate. What I do in period 9 becomes part of t
 
 So "for every subgame" can be rewritten "for every history", and histories are objects one can handle by induction.
 
-**Theorem.** Let $s^\ast$ be a profile in a continuous multistage game. The following are equivalent:
+> **Theorem (One-shot deviation principle)** Let $s^\ast$ be a profile in a continuous multistage game. The following are equivalent:
+>
+> 1. $s^\ast$ is a subgame perfect Nash equilibrium;
+> 2. for every history $h$, the restriction of $s^\ast$ to the $h$-subgame is a Nash equilibrium of that subgame;
+> 3. for every history $h$, no player has a profitable unilateral deviation in the $h$-subgame;
+> 4. for every history $h$, no player has a profitable **one-shot** deviation in the $h$-subgame.
 
-1. $s^\ast$ is a subgame perfect Nash equilibrium;
-2. for every history $h$, the restriction of $s^\ast$ to the $h$-subgame is a Nash equilibrium of that subgame;
-3. for every history $h$, no player has a profitable unilateral deviation in the $h$-subgame;
-4. for every history $h$, no player has a profitable **one-shot** deviation in the $h$-subgame.
-
-1 and 2 are equivalent by substituting "history" for "subgame" in the definition; 2 and 3 by expanding "Nash equilibrium" into "no profitable unilateral deviation"; 3 implies 4 trivially, since a one-shot deviation is a special case of a deviation and if nothing pays, the special case cannot pay either.
-
-The substance is 4 implies 3. Ball calls it "hard, important, substantive" and does not prove it in class. The intuition: if the simplest deviations do not pay, complicated ones cannot either, because a complicated deviation can be decomposed into a chain of one-shot deviations, each unprofitable on its own. Turning that intuition into a proof for infinite games needs a technical condition.
+> **Proof** 1 and 2 are equivalent by substituting "history" for "subgame" in the definition; 2 and 3 by expanding "Nash equilibrium" into "no profitable unilateral deviation"; 3 implies 4 trivially, since a one-shot deviation is a special case of a deviation and if nothing pays, the special case cannot pay either.
+>
+> The substance is 4 implies 3. Ball calls it "hard, important, substantive" and does not prove it in class. The intuition: if the simplest deviations do not pay, complicated ones cannot either, because a complicated deviation can be decomposed into a chain of one-shot deviations, each unprofitable on its own. Turning that intuition into a proof for infinite games needs a technical condition.
 
 **The technical condition: continuity.** The theorem requires the game to be continuous. Ball's informal gloss: if everyone plays exactly the same way from the billionth period onwards, then how they play beyond a billion periods should not much affect payoffs; equivalently, to know a player's payoff it suffices to look at play a billion periods in. A discount factor delivers this automatically, since very distant payoffs are discounted to almost nothing. Everything in the course is continuous, so the condition never bites.
 
-**What the theorem saves, and what it does not.** It saves you from considering all possible deviations, a space too large to enumerate: one-shot deviations differ at a single history, so their number is "actions minus one" times the number of histories, and they can be checked one at a time. It does not save you the quantifier "for every history": every history must still be checked, including histories that never occur on the equilibrium path. That point comes back repeatedly next lecture.
+> **Key takeaway**: The theorem saves enumerating all deviations but does not save the quantifier "for every history". It saves you from considering all possible deviations, a space too large to enumerate: one-shot deviations differ at a single history, so their number is "actions minus one" times the number of histories, and they can be checked one at a time. It does not save you the quantifier "for every history": every history must still be checked, including histories that never occur on the equilibrium path. That point comes back repeatedly next lecture.
 
 ## Infinite-horizon alternating-offer bargaining
 
@@ -125,7 +117,7 @@ We then care only about points of $X$ that are weakly better than the origin for
 
 Ball notes this assumption usually holds in practice: either party can simply say "we're done".
 
-**Price haggling is exactly this picture.** One seller, one buyer who values the good at 1, both risk neutral. At price $p$:
+**Price haggling has exactly this structure.** One seller, one buyer who values the good at 1, both risk neutral. At price $p$:
 
 - seller's utility $p$, buyer's $1-p$, so $x_1+x_2=1$: a segment from $(0,1)$ to $(1,0)$;
 - $p=1$: seller gets 1, buyer 0 (paying your own valuation is like not getting the good);
@@ -160,36 +152,36 @@ The two sum to 1, so the point lies on the segment. The responder's strategy: **
 
 Worth reading the two numbers immediately. As $\delta\to 0$ the proposer keeps $\dfrac{1}{1+0}=1$ and gives nothing — the first mover takes all. As $\delta\to 1$ both tend to $\dfrac{1}{2}$ — an even split. In between, say $\delta=\dfrac{1}{2}$, the proposer keeps $\dfrac{2}{3}$ and offers $\dfrac{1}{3}$.
 
-**Where the number comes from.** If the responder rejects, next period they propose and, by the strategy, keep $\dfrac{1}{1+\delta}$ — but that is one period away, so discounted it is worth
+> **Derivation** **Where the number comes from.** If the responder rejects, next period they propose and, by the strategy, keep $\dfrac{1}{1+\delta}$ — but that is one period away, so discounted it is worth
+>
+> $$
+> \delta\cdot\frac{1}{1+\delta}=\frac{\delta}{1+\delta}.
+> $$
+>
+> That is their reservation value. Offer exactly that and the responder is indifferent; offer less and the offer is rejected; offer more and value is thrown away. So the equilibrium offers exactly that.
 
-$$
-\delta\cdot\frac{1}{1+\delta}=\frac{\delta}{1+\delta}.
-$$
-
-That is their reservation value. Offer exactly that and the responder is indifferent; offer less and the offer is rejected; offer more and value is thrown away. So the equilibrium offers exactly that.
-
-**Checking the proposer.** Suppose player 1 is proposing at some history, on path for $\dfrac{1}{1+\delta}$. Two kinds of one-shot deviation:
-
-- **Too stingy** (offering $y<\dfrac{\delta}{1+\delta}$): by the responder's strategy the offer is rejected. Next period the other player proposes and, by the strategy, gives player 1 $\dfrac{\delta}{1+\delta}$, which player 1 accepts. Discounted to today:
-
-$$
-\delta\cdot\frac{\delta}{1+\delta}=\frac{\delta^2}{1+\delta}<\frac{1}{1+\delta},
-$$
-
-since $\delta^2<1$. Strictly worse.
-
-- **Too generous** (offering $y>\dfrac{\delta}{1+\delta}$): the offer is accepted and player 1 keeps $1-y<1-\dfrac{\delta}{1+\delta}=\dfrac{1}{1+\delta}$. Also worse.
-
-So the proposer has no profitable one-shot deviation.
-
-One detail is easy to miss: whether being stingy today pays depends on what I will do tomorrow. The principle's role is precisely to let us hold "what I do tomorrow" fixed and vary only today's history. If player 1 could be stingy today and then also reject the counteroffer tomorrow, that would be a multi-shot deviation requiring separate analysis — and the theorem says it need not be analysed.
-
-**Checking the responder.** Suppose player 1 is responding to an offer of $y$.
-
-- If $y\ge\dfrac{\delta}{1+\delta}$: accept, getting $y$. Rejecting means proposing next period for $\dfrac{1}{1+\delta}$, worth $\dfrac{\delta}{1+\delta}\le y$. Accepting is no worse.
-- If $y<\dfrac{\delta}{1+\delta}$: reject, propose next period, get $\dfrac{1}{1+\delta}$ worth $\dfrac{\delta}{1+\delta}>y$. Accepting instead gives $y$ immediately, strictly worse.
-
-Both checks pass, so the profile is an SPNE. Ball notes one can also show it is the **unique** SPNE, but the argument is more involved and is deferred.
+> **Proof** **Checking the proposer.** Suppose player 1 is proposing at some history, on path for $\dfrac{1}{1+\delta}$. Two kinds of one-shot deviation:
+>
+> - **Too stingy** (offering $y<\dfrac{\delta}{1+\delta}$): by the responder's strategy the offer is rejected. Next period the other player proposes and, by the strategy, gives player 1 $\dfrac{\delta}{1+\delta}$, which player 1 accepts. Discounted to today:
+>
+> $$
+> \delta\cdot\frac{\delta}{1+\delta}=\frac{\delta^2}{1+\delta}<\frac{1}{1+\delta},
+> $$
+>
+> since $\delta^2<1$. Strictly worse.
+>
+> - **Too generous** (offering $y>\dfrac{\delta}{1+\delta}$): the offer is accepted and player 1 keeps $1-y<1-\dfrac{\delta}{1+\delta}=\dfrac{1}{1+\delta}$. Also worse.
+>
+> So the proposer has no profitable one-shot deviation.
+>
+> One detail is easy to miss: whether being stingy today pays depends on what I will do tomorrow. The principle's role is precisely to let us hold "what I do tomorrow" fixed and vary only today's history. If player 1 could be stingy today and then also reject the counteroffer tomorrow, that would be a multi-shot deviation requiring separate analysis — and the theorem says it need not be analysed.
+>
+> **Checking the responder.** Suppose player 1 is responding to an offer of $y$.
+>
+> - If $y\ge\dfrac{\delta}{1+\delta}$: accept, getting $y$. Rejecting means proposing next period for $\dfrac{1}{1+\delta}$, worth $\dfrac{\delta}{1+\delta}\le y$. Accepting is no worse.
+> - If $y<\dfrac{\delta}{1+\delta}$: reject, propose next period, get $\dfrac{1}{1+\delta}$ worth $\dfrac{\delta}{1+\delta}>y$. Accepting instead gives $y$ immediately, strictly worse.
+>
+> Both checks pass, so the profile is an SPNE. Ball notes one can also show it is the **unique** SPNE, but the argument is more involved and is deferred.
 
 **The shape of the outcome.** On the equilibrium path player 1 proposes in period 0, player 2 accepts at once, and the deal is
 
@@ -212,24 +204,24 @@ No delay, no breakdown. Ball stresses this is not assumed but follows from compl
 
 **1. Why is it enough to check only the deviation "enter and then follow the strategy"?**
 
-Because the subgame strategy is already a Nash equilibrium of that subgame. Given the opponent's behaviour there, no change inside the subgame beats following the equilibrium. So "enter and change play inside" pays at most "enter and follow the equilibrium", which has already been shown to be worse than staying out. The argument relies on optimality inside the subgame; in infinite-horizon games that needs separate handling, which is what the multistage framework provides.
+> **Reference answer**: Because the subgame strategy is already a Nash equilibrium of that subgame. Given the opponent's behaviour there, no change inside the subgame beats following the equilibrium. So "enter and change play inside" pays at most "enter and follow the equilibrium", which has already been shown to be worse than staying out. The argument relies on optimality inside the subgame; in infinite-horizon games that needs separate handling, which is what the multistage framework provides.
 
 **2. A one-shot deviation changes one history — why can the path be completely different? Give the lecture's example.**
 
-Histories accumulate: what happens in period $t$ becomes part of the period $t+1$ history. In the Cournot example a firm changes a single instruction at the initial history, from "stay out" to "enter"; the number of entrants then changes, every firm's stage-two quantity changes with it, and the whole path differs. The strategy function is unchanged; the history fed into it changed, so the output changed.
+> **Reference answer**: Histories accumulate: what happens in period $t$ becomes part of the period $t+1$ history. In the Cournot example a firm changes a single instruction at the initial history, from "stay out" to "enter"; the number of entrants then changes, every firm's stage-two quantity changes with it, and the whole path differs. The strategy function is unchanged; the history fed into it changed, so the output changed.
 
 **3. Which of the theorem's four statements is the substantive one, and why are the others easy?**
 
-The substance is "no profitable one-shot deviation implies no profitable deviation". 1 and 2 merely replace "subgame" with "history", which is legitimate because the two correspond one-to-one in a multistage game; 2 and 3 merely expand "Nash equilibrium" into "no profitable unilateral deviation"; 3 implies 4 by plain logic, since a one-shot deviation is a special case of a deviation and if none pays, the special case cannot. The converse is not obvious: why should checking one kind of deviation settle all of them?
+> **Reference answer**: The substance is "no profitable one-shot deviation implies no profitable deviation". 1 and 2 merely replace "subgame" with "history", which is legitimate because the two correspond one-to-one in a multistage game; 2 and 3 merely expand "Nash equilibrium" into "no profitable unilateral deviation"; 3 implies 4 by plain logic, since a one-shot deviation is a special case of a deviation and if none pays, the special case cannot. The converse is not obvious: why should checking one kind of deviation settle all of them?
 
 **4. In the bargaining model, why is the responder's threshold exactly $\dfrac{\delta}{1+\delta}$?**
 
-Because rejecting means proposing next period and, by the strategy, keeping $\dfrac{1}{1+\delta}$ — one period away, hence worth $\dfrac{\delta}{1+\delta}$ today. That is what rejection guarantees. Offer exactly that and the responder is indifferent; offer less and rejection is better; offer more and the proposer loses value. So the equilibrium offers exactly that.
+> **Reference answer**: Because rejecting means proposing next period and, by the strategy, keeping $\dfrac{1}{1+\delta}$ — one period away, hence worth $\dfrac{\delta}{1+\delta}$ today. That is what rejection guarantees. Offer exactly that and the responder is indifferent; offer less and rejection is better; offer more and the proposer loses value. So the equilibrium offers exactly that.
 
 **5. Where is the agreement if $\delta=0$? What if $\delta=1$?**
 
-At $\delta=0$ the proposer keeps $\dfrac{1}{1+0}=1$ and the responder gets 0, so the deal is $(1,0)$ — the first mover takes everything, because "the world ends tomorrow" leaves the responder no room to refuse. As $\delta\to1$ both shares tend to $\dfrac{1}{2}$ and the deal tends to $(\dfrac{1}{2},\dfrac{1}{2})$, but only in the limit; Ball says $\delta=1$ needs separate treatment, where multiple equilibria can appear, and is not covered.
+> **Reference answer**: At $\delta=0$ the proposer keeps $\dfrac{1}{1+0}=1$ and the responder gets 0, so the deal is $(1,0)$ — the first mover takes everything, because "the world ends tomorrow" leaves the responder no room to refuse. As $\delta\to1$ both shares tend to $\dfrac{1}{2}$ and the deal tends to $(\dfrac{1}{2},\dfrac{1}{2})$, but only in the limit; Ball says $\delta=1$ needs separate treatment, where multiple equilibria can appear, and is not covered.
 
 **6. Why does agreement happen in the first period here, while real negotiations drag on?**
 
-Because of complete information: both sides agree on exactly what each offer delivers, so the proposer knows precisely how much is needed and the responder knows rejection is worth only the discounted amount. There is no information to probe, so delay buys nothing. In reality you do not know how much utility the other side gets from a proposal, so offers get misjudged and rejected, and delay becomes a way to transmit information. Ball lists complete information explicitly as a premise of the result.
+> **Reference answer**: Because of complete information: both sides agree on exactly what each offer delivers, so the proposer knows precisely how much is needed and the responder knows rejection is worth only the discounted amount. There is no information to probe, so delay buys nothing. In reality you do not know how much utility the other side gets from a proposal, so offers get misjudged and rejected, and delay becomes a way to transmit information. Ball lists complete information explicitly as a premise of the result.

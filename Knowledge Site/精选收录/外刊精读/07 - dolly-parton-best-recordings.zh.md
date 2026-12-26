@@ -87,7 +87,7 @@ sources:
 | [8]–[9] | 展开 | 《Two Doors Down》源于减肥时听乐队聚餐；《Why'd You Come in Here》体现她的态度与机锋 | 事实 |
 | [10]–[11] | 收束 | 七十多岁仍在高产；最后一支单曲写给刚去世的丈夫，情绪与脆弱并存 | 事实 + 评论 |
 
-阅读提醒：这是纪念性特写，作者对每首歌的评价都带明显褒扬，不是客观评分。选曲标准也未说明，属编辑趣味；「十大」不等于销量或评论界共识。文末的编者更正还提示了一点：连这种看似简单的作品介绍也可能出错，读引语与事实陈述时要留意媒体后来是否作了修改。读完后不妨自问：这十首里，哪一首最能代表她的哪一面？
+> **阅读提醒**：这是纪念性特写，作者对每首歌的评价都带明显褒扬，不是客观评分。选曲标准也未说明，属编辑趣味；「十大」不等于销量或评论界共识。文末的编者更正还提示了一点：连这种看似简单的作品介绍也可能出错，读引语与事实陈述时要留意媒体后来是否作了修改。读完后不妨自问：这十首里，哪一首最能代表她的哪一面？
 
 ## 地道表达
 
@@ -107,6 +107,8 @@ sources:
 | **peter out** | [10] "Most artists slow down, peter out, sell out" | 逐渐消失、无疾而终 | 写作 | *Interest in the campaign petered out after a month.* 这场运动的热度一个月后就消退了。 |
 | **put one's own mark on** | [10] "had to put her own mark on the project" | 在……上留下自己的印记 | 写作 | *The new director put her own mark on the production.* 新导演在这部作品上留下了自己的印记。 |
 | **let one's hair down** | [11] "as much as she was unafraid to let her hair down" | 放松、不设防；口语色彩 | 口语 | *After the exams we finally let our hair down.* 考试结束后我们终于放松下来。 |
+
+> **核心表达**：**straddle the line between**（介于两者之间、两边都占）；**in light of**（鉴于、考虑到）；**strike a chord with**（引起共鸣）；**let one's hair down**（放松、不设防）。
 
 ## 术语与黑话补充
 

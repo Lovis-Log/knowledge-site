@@ -119,7 +119,7 @@ sources:
 | 2200 亿美元 | Amazon 本年度承诺支出 | 与 8000 亿是整体与个别的关系 | [14] |
 | 2.8% / 7.8% | 纳斯达克当日收盘跌幅与过去一年涨幅 | 两个时间尺度，不能互相替代 | [28] |
 
-阅读提醒：报道讨论的是「泡沫会不会破」的担忧，不是「泡沫已破」的结论；几家公司的下跌原因各不相同，不要把个别公司的业绩问题读成全行业事实。
+> **阅读提醒**：报道讨论的是「泡沫会不会破」的担忧，不是「泡沫已破」的结论；几家公司的下跌原因各不相同，不要把个别公司的业绩问题读成全行业事实。
 
 ## 地道表达
 
@@ -139,6 +139,8 @@ sources:
 | **ups and downs** | [24] "many ups and downs in AI trade" | 起伏；固定用复数，不说 up and down | 口语 | *Every investment has its ups and downs.* 每项投资都有起伏。 |
 | **in the crosshairs** | [26] "companies like Alphabet and Intel are in the crosshairs" | 成为被瞄准的对象；军事比喻，仅见于评论语体 | 仅新闻评论 | 写作改用 *under close scrutiny*：*The company is under close scrutiny.* 该公司正受到密切关注。 |
 | **past its peak** | [30] "the AI trade is past its peak" | 已过顶峰；past 后直接接名词 | 口语 | *Demand for the device may be past its peak.* 该设备的需求可能已过顶峰。 |
+
+> **核心表达**：**meet analysts' expectations**（达到分析师预期）；**ramp up investment**（大幅增加投入）；**lower-than-expected revenue**（低于预期的营收）；**past its peak**（已过顶峰）。
 
 ## 术语与黑话补充
 

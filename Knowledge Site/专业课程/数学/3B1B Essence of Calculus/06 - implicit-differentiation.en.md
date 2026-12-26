@@ -2,7 +2,7 @@
 slug: "06-implicit-differentiation"
 title: "Implicit Differentiation: Why You May Differentiate Both Sides"
 summary: "A circle is not a function graph and y is not an output, so ordinary differentiation does not apply. Read x²+y² as a two-input function instead: 2x dx + 2y dy is how much it changes under any small step — and staying on the curve just means that change is zero."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [implicit-differentiation, related-rates, multivariable, natural-log]
@@ -29,6 +29,8 @@ and rearrange to get $\dfrac{dy}{dx} = -\dfrac{x}{y}$.
 Many people find this baffling the first time: **what does it mean to differentiate an expression in two variables, and why may you casually attach $dx$ and $dy$ like that?**
 
 This lecture answers exactly that. The answer comes in two steps: a ladder problem first establishes a setting where differentiating both sides is clearly legitimate, and then the circle turns out to be that setting with the time parameter stripped away.
+
+> **Key takeaway**: Differentiating both sides is legal because the equation holds at every step, so both sides' changes must agree; viewing $x^2+y^2$ as a two-input function $S(x,y)$ and requiring $dS=0$ along the curve yields $2x\,dx+2y\,dy=0$.
 
 ## Timeline
 
@@ -246,41 +248,43 @@ Note the result involves both $x$ and $y$. That is natural: a point on the curve
 
 ## Using implicit differentiation to get the derivative of $\ln x$
 
-Implicit differentiation has another important use: **deriving new derivative formulas**.
+> **Derivation**: Implicit differentiation has another important use: **deriving new derivative formulas**.
+>
+> We know $e^x$ is its own derivative. What about its inverse, $\ln x$?
+>
+> The graph of $\ln x$ can be read as an implicit curve: all points with $y = \ln x$. Its slope is the derivative of $\ln x$.
+>
+> Rewrite the equation in exponential form:
+>
+> $$
+> e^y = x .
+> $$
+>
+> That is just the definition of the natural logarithm: $y$ is the power to which $e$ must be raised to give $x$.
+>
+> Now take a small step $(dx, dy)$ on both sides. The left side $e^y$ changes by $e^y \cdot dy$ (since $e$ is its own derivative); the right side changes by $dx$. Staying on the curve forces them equal:
+>
+> $$
+> e^y\,dy = dx .
+> $$
+>
+> Rearrange:
+>
+> $$
+> \frac{dy}{dx} = \frac{1}{e^y} .
+> $$
+>
+> But on the curve, $e^y$ is $x$ by definition. Therefore
+>
+> $$
+> \frac{d}{dx}\ln x = \frac{1}{x} .
+> $$
+>
+> The derivation used only two facts: $e^y$ is its own derivative, and $\ln$ and $e$ are inverses. No extra knowledge about logarithms was needed.
+>
+> As an aside, this line of thinking is a trailer for multivariable calculus, which studies how a function changes when several inputs move at once. This lecture takes a first bite in two dimensions.
 
-We know $e^x$ is its own derivative. What about its inverse, $\ln x$?
-
-The graph of $\ln x$ can be read as an implicit curve: all points with $y = \ln x$. Its slope is the derivative of $\ln x$.
-
-Rewrite the equation in exponential form:
-
-$$
-e^y = x .
-$$
-
-That is just the definition of the natural logarithm: $y$ is the power to which $e$ must be raised to give $x$.
-
-Now take a small step $(dx, dy)$ on both sides. The left side $e^y$ changes by $e^y \cdot dy$ (since $e$ is its own derivative); the right side changes by $dx$. Staying on the curve forces them equal:
-
-$$
-e^y\,dy = dx .
-$$
-
-Rearrange:
-
-$$
-\frac{dy}{dx} = \frac{1}{e^y} .
-$$
-
-But on the curve, $e^y$ is $x$ by definition. Therefore
-
-$$
-\frac{d}{dx}\ln x = \frac{1}{x} .
-$$
-
-The derivation used only two facts: $e^y$ is its own derivative, and $\ln$ and $e$ are inverses. No extra knowledge about logarithms was needed.
-
-As an aside, this line of thinking is a trailer for multivariable calculus, which studies how a function changes when several inputs move at once. This lecture takes a first bite in two dimensions.
+> **Pitfall**: On a circle $y$ is not a function of $x$, so do not treat it as $f(x)$ and differentiate directly; an implicit derivative $\dfrac{dy}{dx}$ usually involves both $x$ and $y$ and gives the tangent slope at a point on the curve.
 
 ## What this lecture establishes
 
@@ -296,20 +300,20 @@ As an aside, this line of thinking is a trailer for multivariable calculus, whic
 
 **1. Why can't a circle be differentiated directly the way a parabola can?**
 
-Answer: direct differentiation requires writing $y$ as a function of $x$, so that "an input change $dx$ produces an output change $dy$" has a meaning. On a circle, one $x$ corresponds to two $y$ values (upper and lower arcs), so $y$ is not a function of $x$ and cannot be written as a single $f(x)$. An implicit curve only guarantees that points satisfy an equation; it does not guarantee such a functional relation.
+> **Reference answer**: direct differentiation requires writing $y$ as a function of $x$, so that "an input change $dx$ produces an output change $dy$" has a meaning. On a circle, one $x$ corresponds to two $y$ values (upper and lower arcs), so $y$ is not a function of $x$ and cannot be written as a single $f(x)$. An implicit curve only guarantees that points satisfy an equation; it does not guarantee such a functional relation.
 
 **2. In the ladder problem, why is "differentiate both sides" unambiguous, while in the circle problem it is not?**
 
-Answer: in the ladder, $x$ and $y$ are both functions of time and the equation holds at every instant, so differentiating with respect to $t$ has a definite meaning: time passes by $dt$, each side changes by some amount, and the amounts must match. The circle has no such common parameter, so $dx$ and $dy$ belong to no independent variable and "differentiate with respect to what?" has no answer — until the interpretation is changed.
+> **Reference answer**: in the ladder, $x$ and $y$ are both functions of time and the equation holds at every instant, so differentiating with respect to $t$ has a definite meaning: time passes by $dt$, each side changes by some amount, and the amounts must match. The circle has no such common parameter, so $dx$ and $dy$ belong to no independent variable and "differentiate with respect to what?" has no answer — until the interpretation is changed.
 
 **3. In $dS = 2x\,dx + 2y\,dy$, are $dx$ and $dy$ independent?**
 
-Answer: at the moment $dS$ is written, yes — they describe an arbitrary small step in any direction of the plane and may be chosen freely. Only when the step is required to stay on the curve does the constraint $dS = 0$ bind them together and fix the ratio $\dfrac{dy}{dx}$. Keeping the two stages apart matters: first allow any direction, then impose the constraint.
+> **Reference answer**: at the moment $dS$ is written, yes — they describe an arbitrary small step in any direction of the plane and may be chosen freely. Only when the step is required to stay on the curve does the constraint $dS = 0$ bind them together and fix the ratio $\dfrac{dy}{dx}$. Keeping the two stages apart matters: first allow any direction, then impose the constraint.
 
 **4. Why does $dS = 0$ strictly describe the tangent line rather than the curve?**
 
-Answer: because $dS$ is a first-order approximation — the linear part of the change in the function's value — and ignores the second-order terms $dx^2$, $dx\,dy$, $dy^2$. Moving along the tangent makes the first-order change zero while the second-order terms do not vanish, so the point drifts slightly off the curve; moving along the curve makes the total change exactly zero. The two agree only as $dx, dy \to 0$, so $dS = 0$ pins down the tangent direction.
+> **Reference answer**: because $dS$ is a first-order approximation — the linear part of the change in the function's value — and ignores the second-order terms $dx^2$, $dx\,dy$, $dy^2$. Moving along the tangent makes the first-order change zero while the second-order terms do not vanish, so the point drifts slightly off the curve; moving along the curve makes the total change exactly zero. The two agree only as $dx, dy \to 0$, so $dS = 0$ pins down the tangent direction.
 
 **5. When deriving the derivative of $\ln x$, why is it legitimate to replace $e^y$ by $x$?**
 
-Answer: because the derivation stays on the curve, and every point on that curve satisfies $e^y = x$ — that is precisely what $\ln x$ means. The slope expression $\frac{1}{e^y}$ still contains $y$, but the derivative should be a function of $x$, so $y$ must be eliminated. Using the curve's own equation for that substitution is valid, and it yields $\frac{1}{x}$.
+> **Reference answer**: because the derivation stays on the curve, and every point on that curve satisfies $e^y = x$ — that is precisely what $\ln x$ means. The slope expression $\dfrac{1}{e^y}$ still contains $y$, but the derivative should be a function of $x$, so $y$ must be eliminated. Using the curve's own equation for that substitution is valid, and it yields $\dfrac{1}{x}$.

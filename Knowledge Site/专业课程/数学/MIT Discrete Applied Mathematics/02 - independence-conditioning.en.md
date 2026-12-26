@@ -2,7 +2,7 @@
 slug: 02-independence-conditioning
 title: "Conditional Probability, Independence and Expectation: Bayes to the Dice Paradox"
 summary: "A dartboard makes conditioning intuitive, four events on two dice separate 'looks independent' from 'is independent', the law of total probability and Bayes' rule follow, real mammogram data and Mossel's dice paradox show where intuition fails, and the lecture closes with random variables, expectation and indicators."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [probability, conditional-probability, independence, expectation]
@@ -28,13 +28,10 @@ The collision is not caused by hard formulas. It is caused by **renormalising th
 | 2:51 | Conditional probability: definition and the dartboard picture |
 | 7:32 | Independence: definition, equivalent form, two-dice example |
 | 17:55 | Law of total probability: two-part and general partitions |
-| 22:17 | Tree diagrams as a picture of the law |
 | 26:48 | Monty Hall, settled by the tree |
 | 31:24 | Bayes' rule and its derivation |
 | 34:14 | Real data: mammography, $P(\text{cancer}\mid\text{positive})\approx 8\%$ |
 | 41:18 | Random variables and the definition of expectation |
-| 45:38 | Expected coin flips: $\sum \dfrac{k}{2^k}=2$ |
-| 50:33 | Mean time to failure: $E[T]=\dfrac{1}{p}$ |
 | 54:11 | Indicator functions and linearity of expectation |
 | 1:00:52 | Mossel's dice paradox: why the conditional expectation is $\dfrac{3}{2}$, not $3$ |
 
@@ -42,7 +39,7 @@ The collision is not caused by hard formulas. It is caused by **renormalising th
 
 - **Sample space** $\Omega$: the set of all possible outcomes, possibly infinite.
 - **Probability measure** $p$: $p(x)\ge0$ and $\sum_{x\in\Omega}p(x)=1$.
-- **Uniform distribution**: on a finite $S$, every outcome gets $p(x)=1/|S|$.
+- **Uniform distribution**: on a finite $S$, every outcome gets $p(x)=\dfrac{1}{|S|}$.
 - **Event**: a subset $T\subseteq\Omega$, with probability the sum of the probabilities of its outcomes.
 
 The union $T_1\cup T_2$ means "at least one happens"; the intersection $T_1\cap T_2$ means "both happen". This lecture adds a third way to combine: **given that something happened**.
@@ -218,13 +215,13 @@ $$
 P(B\mid A)=\frac{P(A\mid B)P(B)}{P(A)} .
 $$
 
-**Proof.** By definition $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$. Multiply both sides by $\dfrac{P(B)}{P(A)}$:
-
-$$
-P(A\mid B)\cdot\frac{P(B)}{P(A)}=\frac{P(A\cap B)}{P(A)} .
-$$
-
-The right-hand side is $P(B\mid A)$, since $A\cap B=B\cap A$. $\square$
+> **Proof**: By definition $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$. Multiply both sides by $\dfrac{P(B)}{P(A)}$:
+>
+> $$
+> P(A\mid B)\cdot\frac{P(B)}{P(A)}=\frac{P(A\cap B)}{P(A)} .
+> $$
+>
+> The right-hand side is $P(B\mid A)$, since $A\cap B=B\cap A$. $\square$
 
 The derivation is one line, but its use is subtle: **it converts "the chance of a positive test given disease" into "the chance of disease given a positive test"**. Those two numbers often differ by an order of magnitude.
 
@@ -316,7 +313,7 @@ $$
 \end{aligned}
 $$
 
-so the column totals are $1,\ \frac12,\ \frac14,\dots$ and
+so the column totals are $1,\ \dfrac12,\ \dfrac14,\dots$ and
 
 $$
 1+\frac12+\frac14+\cdots=2 .
@@ -418,7 +415,7 @@ Roll a fair die until the first $6$ appears, and let $T$ be the number of rolls.
 
 ### The wrong intuition: $3$
 
-A natural argument: since every roll is even, only $2,4,6$ are possible; each roll shows $6$ with probability $\dfrac{1}{3}$; so the expected number of rolls is $\dfrac{1}{1/3}=3$.
+A natural argument: since every roll is even, only $2,4,6$ are possible; each roll shows $6$ with probability $\dfrac{1}{3}$; so the expected number of rolls is $\dfrac{1}{\dfrac{1}{3}}=3$.
 
 It sounds airtight. It is wrong.
 
@@ -477,6 +474,10 @@ That is, **given that all rolls were even, the first roll was a $6$ with probabi
 
 The lesson: correctness of conditional probability can only be guaranteed by computing. Here intuition is systematically wrong.
 
+> **Key takeaway**: Conditional probability renormalises on $B$; independence must be checked by the definition $P(A\cap B)=P(A)P(B)$; the law of total probability decomposes along a partition, and Bayes reverses the conditioning direction.
+
+> **Pitfall**: Looking unrelated is not independence: $x_1-x_2=3$ is not independent of parity, while $x_1-x_2=4$ is; linearity of expectation holds for all random variables, but $\mathbb E[fg]=\mathbb E[f]\mathbb E[g]$ needs independence.
+
 ## What this lecture establishes
 
 - Conditional probability $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$ **renormalises onto $B$**; what matters is the share of $B$ occupied by $A\cap B$.
@@ -488,52 +489,52 @@ The lesson: correctness of conditional probability can only be guaranteed by com
 - $\mathbb{E}[\mathbf{1}_A]=P(A)$; linearity is unconditional, but $\mathbf{1}_A+\mathbf{1}_B$ is not the indicator of a union — the intersection is double-counted.
 - Conditional expectation can depart sharply from naive intuition: Mossel's paradox gives $\dfrac{3}{2}$, not $3$.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Using the dartboard, explain why $P(A\mid B)$ does not depend on the share of the whole sample space occupied by $A$.**
 
-Reference answer: Conditioning shrinks the world from $\Omega$ to $B$: knowing the outcome lies in $B$, we renormalise so that the total probability of $B$ becomes $1$. The only place where $A$ can still occur is $A\cap B$, so
-$$
-P(A\mid B)=\frac{P(A\cap B)}{P(B)}=\frac{\text{share of }B\text{ covered by }A\cap B}{1}.
-$$
-Any part of $A$ lying outside $B$ is excluded and contributes nothing; conversely, a small $A$ lying almost entirely inside $B$ can have a large conditional probability. The deciding quantity is the size of $A\cap B$ relative to $B$.
+> **Reference answer**: Conditioning shrinks the world from $\Omega$ to $B$: knowing the outcome lies in $B$, we renormalise so that the total probability of $B$ becomes $1$. The only place where $A$ can still occur is $A\cap B$, so
+> $$
+> P(A\mid B)=\frac{P(A\cap B)}{P(B)}=\frac{\text{share of }B\text{ covered by }A\cap B}{1}.
+> $$
+> Any part of $A$ lying outside $B$ is excluded and contributes nothing; conversely, a small $A$ lying almost entirely inside $B$ can have a large conditional probability. The deciding quantity is the size of $A\cap B$ relative to $B$.
 
 **2. Roll a fair die twice. Let $A=\{x_1\text{ odd}\}$, $C=\{x_1-x_2=3\}$, $D=\{x_1-x_2=4\}$. Verify that $A$ and $C$ are dependent while $A$ and $D$ are independent.**
 
-Reference answer: $A$ contains $18$ outcomes, $P(A)=\dfrac{1}{2}$. $C=\{(4,1),(5,2),(6,3)\}$ with $P(C)=\dfrac{3}{36}$; $A\cap C=\{(5,2)\}$ with $P(A\cap C)=\dfrac{1}{36}$. But $P(A)P(C)=\frac12\cdot\frac{3}{36}=\frac1{24}\ne\frac1{36}$, so they are dependent.
-$D=\{(5,1),(6,2)\}$ with $P(D)=\dfrac{2}{36}$; $A\cap D=\{(5,1)\}$ with $P(A\cap D)=\dfrac{1}{36}$. And $P(A)P(D)=\frac12\cdot\frac{2}{36}=\frac1{36}$, equal, so they are independent. Both events depend on $x_1$, yet independence holds — a computational property, not a causal one.
+> **Reference answer**: $A$ contains $18$ outcomes, $P(A)=\dfrac{1}{2}$. $C=\{(4,1),(5,2),(6,3)\}$ with $P(C)=\dfrac{3}{36}$; $A\cap C=\{(5,2)\}$ with $P(A\cap C)=\dfrac{1}{36}$. But $P(A)P(C)=\dfrac12\cdot\dfrac{3}{36}=\dfrac1{24}\ne\dfrac1{36}$, so they are dependent.
+> $D=\{(5,1),(6,2)\}$ with $P(D)=\dfrac{2}{36}$; $A\cap D=\{(5,1)\}$ with $P(A\cap D)=\dfrac{1}{36}$. And $P(A)P(D)=\dfrac12\cdot\dfrac{2}{36}=\dfrac1{36}$, equal, so they are independent. Both events depend on $x_1$, yet independence holds — a computational property, not a causal one.
 
 **3. State the general law of total probability and explain what each condition on the $B_i$ is needed for.**
 
-Reference answer: If $B_1,\dots,B_k$ are pairwise disjoint with $\bigcup_i B_i=\Omega$, then
-$$
-P(A)=\sum_{i=1}^{k}P(A\mid B_i)P(B_i).
-$$
-Pairwise disjointness ensures $A$ is cut into non-overlapping pieces $A\cap B_i$, so nothing is counted twice; covering $\Omega$ ensures nothing is missed, so every part of $A$ lies in some $B_i$. Without either condition the identity fails. The two-part version takes $B_1=B$, $B_2=B^c$.
+> **Reference answer**: If $B_1,\dots,B_k$ are pairwise disjoint with $\bigcup_i B_i=\Omega$, then
+> $$
+> P(A)=\sum_{i=1}^{k}P(A\mid B_i)P(B_i).
+> $$
+> Pairwise disjointness ensures $A$ is cut into non-overlapping pieces $A\cap B_i$, so nothing is counted twice; covering $\Omega$ ensures nothing is missed, so every part of $A$ lies in some $B_i$. Without either condition the identity fails. The two-part version takes $B_1=B$, $B_2=B^c$.
 
 **4. In the mammogram example, if the prevalence were $10\%$ instead of $1\%$ (all else equal), what would $P(B\mid A)$ be, and what does that show?**
 
-Reference answer: $P(A)=0.9\times0.1+0.1\times0.9=0.09+0.09=0.18$, so
-$$
-P(B\mid A)=\frac{0.9\times0.1}{0.18}=0.5 .
-$$
-Raising prevalence from $1\%$ to $10\%$ raises the post-positive probability from about $8.3\%$ to $50\%$. The test's sensitivity and false positive rate are unchanged; only the composition of the tested population changed. Ignoring the base rate is the most common conditional-probability error in medicine.
+> **Reference answer**: $P(A)=0.9\times0.1+0.1\times0.9=0.09+0.09=0.18$, so
+> $$
+> P(B\mid A)=\frac{0.9\times0.1}{0.18}=0.5 .
+> $$
+> Raising prevalence from $1\%$ to $10\%$ raises the post-positive probability from about $8.3\%$ to $50\%$. The test's sensitivity and false positive rate are unchanged; only the composition of the tested population changed. Ignoring the base rate is the most common conditional-probability error in medicine.
 
 **5. Why is $\mathbb{E}[\mathbf{1}_A+\mathbf{1}_B]=P(A)+P(B)$ true, and why does it not imply $P(A\cup B)=P(A)+P(B)$?**
 
-Reference answer: Linearity of expectation holds for arbitrary random variables with no independence requirement, so the left side indeed equals $P(A)+P(B)$. But $\mathbf{1}_A+\mathbf{1}_B$ and $\mathbf{1}_{A\cup B}$ are different random variables: on $A\cap B$ the former equals $2$ while the latter equals $1$. Hence $P(A\cup B)=\mathbb{E}[\mathbf{1}_{A\cup B}]$ is not $\mathbb{E}[\mathbf{1}_A+\mathbf{1}_B]$. The correct identity is
-$$
-P(A\cup B)=P(A)+P(B)-P(A\cap B),
-$$
-the inclusion–exclusion principle; the subtracted term is exactly the double-counted intersection.
+> **Reference answer**: Linearity of expectation holds for arbitrary random variables with no independence requirement, so the left side indeed equals $P(A)+P(B)$. But $\mathbf{1}_A+\mathbf{1}_B$ and $\mathbf{1}_{A\cup B}$ are different random variables: on $A\cap B$ the former equals $2$ while the latter equals $1$. Hence $P(A\cup B)=\mathbb{E}[\mathbf{1}_{A\cup B}]$ is not $\mathbb{E}[\mathbf{1}_A+\mathbf{1}_B]$. The correct identity is
+> $$
+> P(A\cup B)=P(A)+P(B)-P(A\cap B),
+> $$
+> the inclusion–exclusion principle; the subtracted term is exactly the double-counted intersection.
 
 **6. In Mossel's paradox, why is "only $2,4,6$ remain, so the expectation is $3$" wrong, and what is the intuitive reading of $\dfrac{3}{2}$?**
 
-Reference answer: The error is treating conditioning as "each roll is independently uniform on $\{2,4,6\}$". The event is actually "the entire sequence is even", whose probability decays like $(\dfrac{1}{3})^{k-1}$, so the conditional law heavily down-weights long sequences. Precisely,
-$$
-P(T=k\mid\text{all even})=\frac{(\frac{1}{3})^{k-1}(\frac{1}{6})}{\frac{1}{4}}=\frac23\left(\frac13\right)^{k-1},
-$$
-a geometric law with success probability $\dfrac{2}{3}$, expectation $\dfrac{3}{2}$. Intuition: under the condition, the first roll is $6$ with probability $\dfrac{P(T=1)}{P(\text{all even})}=\dfrac{\dfrac{1}{6}}{1/4}=\dfrac{2}{3}$ — a first roll of $6$ ends the experiment at once and satisfies the condition for free, while a first roll of $2$ or $4$ forces a longer run that must stay even throughout. Conditioning systematically favours early stopping.
+> **Reference answer**: The error is treating conditioning as "each roll is independently uniform on $\{2,4,6\}$". The event is actually "the entire sequence is even", whose probability decays like $(\dfrac{1}{3})^{k-1}$, so the conditional law heavily down-weights long sequences. Precisely,
+> $$
+> P(T=k\mid\text{all even})=\frac{(\frac{1}{3})^{k-1}(\frac{1}{6})}{\frac{1}{4}}=\frac23\left(\frac13\right)^{k-1},
+> $$
+> a geometric law with success probability $\dfrac{2}{3}$, expectation $\dfrac{3}{2}$. Intuition: under the condition, the first roll is $6$ with probability $\dfrac{P(T=1)}{P(\text{all even})}=\dfrac{\dfrac{1}{6}}{\dfrac{1}{4}}=\dfrac{2}{3}$ — a first roll of $6$ ends the experiment at once and satisfies the condition for free, while a first roll of $2$ or $4$ forces a longer run that must stay even throughout. Conditioning systematically favours early stopping.
 
 ## Relation to neighbouring lectures
 

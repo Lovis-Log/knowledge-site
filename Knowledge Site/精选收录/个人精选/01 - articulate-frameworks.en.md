@@ -2,7 +2,7 @@
 slug: 01-articulate-frameworks
 title: "How to Be Articulate: Three Frameworks"
 summary: "Unclear speech is usually unclear thinking. One framework for each of three situations: distillation, admitting limits, and the POP response under pressure."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: technical-tutorial
 tags:
   - communication
@@ -35,26 +35,21 @@ The third is the most common at work, and the most often mistaken for a competen
 | Time | Topic |
 | --- | --- |
 | 0:00 | Three situations where articulation breaks down |
-| 0:53 | "You don't have a speaking problem": talking and thinking are the same act |
-| 1:16 | Why experts explain badly: lots of learning, little explaining |
 | 2:51 | Framework one, step one: capture — write it down |
-| 3:52 | How a weekly newsletter forces thoughts into shape |
 | 4:24 | Step two, structure: you can only assemble a puzzle you can see |
 | 5:00 | Step three, practice: say it out loud on camera |
 | 5:57 | Step four, iterate: listen back, cut, start again |
 | 6:57 | Framework two: when the topic is unfamiliar |
-| 7:11 | Name what you know, name what is unsettled, ask a question |
-| 8:14 | A live demonstration on not knowing AI well |
-| 8:45 | When it is safe to say "I don't know" |
 | 10:12 | Framework three: the mechanics of blanking under pressure |
 | 11:17 | POP's first P: pause |
-| 11:59 | A live example where a long pause reads as confidence |
 | 13:10 | POP's O: one thought |
 | 13:45 | POP's second P: proof |
 
 ## Framework one: the distillation loop (capture → structure → practice → iterate)
 
 For "I know this well but cannot explain it".
+
+> **Core framework**: The distillation loop = capture (write it down) → structure (rearrange) → practice (say it aloud) → iterate (listen back and cut). Skip any step and simplification stalls halfway.
 
 Start with a fact: **learning and explaining are separate skills**. Engineers, doctors and lawyers spend thousands of hours learning and almost none explaining, so the self-doubt — "if I can't explain it, maybe I don't really understand it" — is usually misplaced. What is missing is the practice of distillation.
 
@@ -78,6 +73,8 @@ Both common instincts fail: pretending to know, or flatly saying "I don't know".
 2. **Name what you are still working out**, putting the boundary in the open rather than hiding it.
 3. **Ask a question that moves the conversation forward.**
 
+> **Core framework**: When a topic is unfamiliar, answer in three moves — known, unsettled, question: state what you do know, put the boundary you are still working out in the open, then ask something that moves the conversation forward.
+
 His demonstration is the question of whether AI will take everyone's jobs: acknowledge that AI is already strong on narrow, rule-based, repetitive work; name the open question — where is the limit, given that it often fails on difficult tasks; then hand the question back, asking whether the other person sees AI replacing tasks or replacing people in roles.
 
 The effect: you have not answered the question, yet you still sound thoughtful, because you have shown that you know where your knowledge ends.
@@ -89,6 +86,8 @@ He adds a side benefit: once you permit yourself to say it, the pressure drops s
 ## Framework three: POP (pause → one thought → proof)
 
 For blanking under pressure.
+
+> **Core framework**: POP = pause (wait two seconds) → one thought (name a single point) → proof (back it with one example). Pause with composure, narrow to one idea, then ground it in evidence.
 
 The mechanism: all your thoughts fire at once, the brain cannot pick a starting point, and from the outside you look frozen. To escape the silence you start talking while still searching, and so you circle and ramble. Giang compares it to opening every browser tab at once — the content is there, but too much loads simultaneously.
 
@@ -104,20 +103,26 @@ Giang's challenge: pick a topic you know well and run it through framework one e
 
 ## Comprehension check
 
-1. **Why does "I can't explain it" usually not mean "I don't understand it"?**
-   Answer: Learning and explaining are separate skills. Experts invest heavily in learning and rarely practice explaining, so what is missing is distillation and delivery, not knowledge.
+**1. Why does "I can't explain it" usually not mean "I don't understand it"?**
 
-2. **What does each step of framework one accomplish?**
-   Answer: Capture makes the thought visible; structure fixes order and granularity; practice exposes breaks that only appear when spoken; iterate finds what still needs simplifying and returns to capture, closing the loop.
+> **Reference answer**: Learning and explaining are separate skills. Experts invest heavily in learning and rarely practice explaining, so what is missing is distillation and delivery, not knowledge.
 
-3. **What are the three moves when you do not know a topic?**
-   Answer: State what you know for certain, state what is still unsettled, then ask a question that moves the conversation forward.
+**2. What does each step of framework one accomplish?**
 
-4. **Why is saying "I don't know" safe within this framework?**
-   Answer: Because credibility has already been established. At that point the admission increases trust — the listener knows you will not fabricate — whereas before credibility exists it only exposes a gap.
+> **Reference answer**: Capture makes the thought visible; structure fixes order and granularity; practice exposes breaks that only appear when spoken; iterate finds what still needs simplifying and returns to capture, closing the loop.
 
-5. **Why is pausing counterintuitive, and why does a long pause not read as insecurity?**
-   Answer: Instinct says answer immediately to look competent, but rushed answers circle. A composed pause is read as thinking; the key is that it is delivered with confidence rather than anxiety.
+**3. What are the three moves when you do not know a topic?**
 
-6. **What does "one thought" do for the speaker and for the listener?**
-   Answer: For the speaker it narrows attention and prevents paralysis across many competing points; for the listener it signals deliberate selection, which reads as judgement.
+> **Reference answer**: State what you know for certain, state what is still unsettled, then ask a question that moves the conversation forward.
+
+**4. Why is saying "I don't know" safe within this framework?**
+
+> **Reference answer**: Because credibility has already been established. At that point the admission increases trust — the listener knows you will not fabricate — whereas before credibility exists it only exposes a gap.
+
+**5. Why is pausing counterintuitive, and why does a long pause not read as insecurity?**
+
+> **Reference answer**: Instinct says answer immediately to look competent, but rushed answers circle. A composed pause is read as thinking; the key is that it is delivered with confidence rather than anxiety.
+
+**6. What does "one thought" do for the speaker and for the listener?**
+
+> **Reference answer**: For the speaker it narrows attention and prevents paralysis across many competing points; for the listener it signals deliberate selection, which reads as judgement.

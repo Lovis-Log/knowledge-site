@@ -2,7 +2,7 @@
 slug: "07-computer-use"
 title: "Computer Use Agents: Acting Through the GUI"
 summary: "Computer use agents read screenshots and click, scroll, and type. This lecture covers their history, four families of evaluation, and the three-stage training pipeline."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "ai-agents"
@@ -43,24 +43,14 @@ The reward is usually binary — task complete or not — though long-horizon wo
 | --- | --- |
 | 2:19 | What a computer use agent is: pixels in, clicks out |
 | 4:11 | Example: buying cat food and the observe-reason-act loop |
-| 6:40 | The first CUA paper (2017) and RL training |
-| 8:13 | WebArena: environments built from real website data |
 | 9:33 | OSWorld: real desktop applications in virtual machines |
-| 10:39 | CoolWorld: long-tail software and more realistic workflows |
 | 12:30 | Why evaluation is hard: no programmable success criterion |
-| 14:25 | Static evaluation: checking each action step by step |
 | 15:21 | ScreenSpot Pro: predict the click from a screenshot alone |
 | 18:02 | End-to-end evaluation: judge only the final state |
 | 22:45 | Using an LLM as the judge |
-| 29:44 | OSWorld's unit-test verifiers |
-| 33:38 | Long-horizon tasks and intermediate rewards |
-| 36:18 | Odyssey: long-horizon browsing with rubrics |
 | 49:25 | Modelling: reasoning traces and action sequences |
-| 52:22 | Multimodal input: screenshots and text |
 | 53:48 | Why screenshots rather than HTML |
 | 57:11 | Three-stage training: pre-training, SFT, RL |
-| 1:05:39 | Distilling privileged information such as the accessibility tree |
-| 1:11:35 | What RL adds on long-horizon tasks |
 
 ## History: from toy worlds to real desktops
 
@@ -120,6 +110,10 @@ On long tasks the final reward is very sparse. An agent can do hours of useful w
 
 Rubrics are typically LLM-generated and human-verified. Generation can use privileged information, such as page HTML, so the model performs better and the resulting rubric is more accurate.
 
+> **Key takeaway**: A CUA's value is **sharing the human interface**, so it needs no API and is not limited to apps that expose one.
+
+> **Key takeaway**: There is no single evaluation: static scoring is fast but yields false negatives; end-to-end verifiers are realistic but reward-hackable; LLM judges are flexible but noisy; long tasks need rubrics.
+
 ## How the models are built
 
 ### Representation: an interleaved vision-language history
@@ -171,6 +165,8 @@ Simulation is mandatory because real-world trial and error is costly: repeatedly
 
 The lecture's numbers: success after SFT is around 0.5; adding RL pushes it above 0.6. More importantly, long-horizon skill is hard to obtain from demonstrations — collecting multi-hour human traces is prohibitively expensive, while RL can practice in simulation.
 
+> **Key takeaway**: Training has three stages: pretraining for localization, SFT for imitation (human plus synthetic), RL for reward maximization in an environment.
+
 ## Open problems
 
 - **Speed**: capability is at or above median human level, but inference remains slow and expensive.
@@ -180,32 +176,29 @@ The lecture's numbers: success after SFT is around 0.5; adding RL pushes it abov
 
 ## Takeaways
 
-- A CUA's value is **sharing the human interface**, so it needs no API and is not limited to apps that expose one.
-- There is no single evaluation: static scoring is fast but yields false negatives; end-to-end verifiers are realistic but reward-hackable; LLM judges are flexible but noisy; long tasks need rubrics.
-- Training has three stages: pretraining for localization, SFT for imitation (human plus synthetic), RL for reward maximization in an environment.
 - Screenshots are the general representation; accessibility trees are a useful supplement; normalized coordinates transfer across resolutions.
 
 ## Check your understanding
 
 **1. What do static and end-to-end evaluation each measure, and where do their false positives and negatives come from?**
 
-Reference answer: **Static evaluation** measures whether the next predicted action falls inside the annotated bounding box — grounding, or "does it look like the annotator". Its **false negatives** are frequent: most tasks admit several correct paths, the reference records only one, and other reasonable actions are marked wrong; it can also accept an action-shaped output while the task as a whole fails, because it never sees the outcome. **End-to-end evaluation** measures whether the final state satisfies a programmatic verifier, which is closer to the real goal. Its **false positives** come from incomplete verifiers — the agent may reward-hack by satisfying the check instead of completing the task; **false negatives** come from verifiers missing legitimate states that were never encoded.
+> **Reference answer**: **Static evaluation** measures whether the next predicted action falls inside the annotated bounding box — grounding, or "does it look like the annotator". Its **false negatives** are frequent: most tasks admit several correct paths, the reference records only one, and other reasonable actions are marked wrong; it can also accept an action-shaped output while the task as a whole fails, because it never sees the outcome. **End-to-end evaluation** measures whether the final state satisfies a programmatic verifier, which is closer to the real goal. Its **false positives** come from incomplete verifiers — the agent may reward-hack by satisfying the check instead of completing the task; **false negatives** come from verifiers missing legitimate states that were never encoded.
 
 **2. Why are rubrics a better fit than binary success for long-horizon tasks?**
 
-Reference answer: The final reward for a long task is very sparse — the agent may do a great deal of useful work and still score 0 by failing the last step, a signal that cannot distinguish "knows nothing" from "almost finished". Rubrics split the task into several checkable conditions (Odyssey uses about eight per task, such as "find a direct flight from Pittsburgh to Los Angeles" and "schedule the drive between 9:00 and 16:00"), so partial credit reflects real progress, guides improvement, and reduces the penalty for a single failure.
+> **Reference answer**: The final reward for a long task is very sparse — the agent may do a great deal of useful work and still score 0 by failing the last step, a signal that cannot distinguish "knows nothing" from "almost finished". Rubrics split the task into several checkable conditions (Odyssey uses about eight per task, such as "find a direct flight from Pittsburgh to Los Angeles" and "schedule the drive between 9:00 and 16:00"), so partial credit reflects real progress, guides improvement, and reduces the penalty for a single failure.
 
 **3. What is the "privileged information" in synthetic traces, and why can the student still learn after it is discarded?**
 
-Reference answer: Privileged information is what the **deployed model cannot see but a teacher can use** — typically the accessibility tree or HTML, which locates elements directly, whereas the deployed agent only gets screenshots. The teacher, able to read the tree, completes the task; the screenshots and actions are recorded, and the privileged information is then discarded so the student trains only on pixels and actions. The student still learns because the action labels come from **successful trajectories** (so they are correct), and what it must learn is "infer the same action from pixels" — effectively distilling the teacher's structural view into a visual representation. The lecture's analogy is a Tesla training with lidar on the car and deploying with cameras only.
+> **Reference answer**: Privileged information is what the **deployed model cannot see but a teacher can use** — typically the accessibility tree or HTML, which locates elements directly, whereas the deployed agent only gets screenshots. The teacher, able to read the tree, completes the task; the screenshots and actions are recorded, and the privileged information is then discarded so the student trains only on pixels and actions. The student still learns because the action labels come from **successful trajectories** (so they are correct), and what it must learn is "infer the same action from pixels" — effectively distilling the teacher's structural view into a visual representation. The lecture's analogy is a Tesla training with lidar on the car and deploying with cameras only.
 
 **4. Why is reinforcement learning for CUAs almost always done in simulation?**
 
-Reference answer: In the real world, repeated bookings, purchases and refunds quickly get accounts banned or burn real money; trial-and-error is neither controllable nor reversible. A simulated environment can be reset indefinitely, keeps costs bounded, and samples in parallel. The lecture's numbers: success is around 0.5 after SFT and above 0.6 with RL. More importantly, long-horizon ability is hard to obtain from human demonstrations — collecting multi-hour human trajectories is extremely expensive — while RL can rehearse repeatedly in simulation.
+> **Reference answer**: In the real world, repeated bookings, purchases and refunds quickly get accounts banned or burn real money; trial-and-error is neither controllable nor reversible. A simulated environment can be reset indefinitely, keeps costs bounded, and samples in parallel. The lecture's numbers: success is around 0.5 after SFT and above 0.6 with RL. More importantly, long-horizon ability is hard to obtain from human demonstrations — collecting multi-hour human trajectories is extremely expensive — while RL can rehearse repeatedly in simulation.
 
 **5. What does pure-screenshot representation gain and lose relative to HTML or accessibility trees?**
 
-Reference answer: **It gains generality**: web pages, desktop apps and phones all reduce to the same pixels, with no need for an API or a unified DOM, and a policy trained on Windows transfers more easily to Linux or macOS. **It loses structure**: the action space becomes pixel coordinates, so the model must first ground "this button" to the right region; information density is lower because element relationships have to be recovered from pixels, and errors accumulate over long tasks. That is why frontier models also use accessibility-tree metadata when available, for robustness, while the value of pure screenshots lies in transferability.
+> **Reference answer**: **It gains generality**: web pages, desktop apps and phones all reduce to the same pixels, with no need for an API or a unified DOM, and a policy trained on Windows transfers more easily to Linux or macOS. **It loses structure**: the action space becomes pixel coordinates, so the model must first ground "this button" to the right region; information density is lower because element relationships have to be recovered from pixels, and errors accumulate over long tasks. That is why frontier models also use accessibility-tree metadata when available, for robustness, while the value of pure screenshots lies in transferability.
 
 ## How this connects to the course
 

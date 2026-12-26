@@ -2,7 +2,7 @@
 slug: "06-coding-agents"
 title: "Coding Agents: From Writing Code to Changing Repositories"
 summary: "Coding agents rest on three layers: code pre-training and mid-training, a localize-edit-verify agent loop, and evaluation environments that actually run tests. Edit format and test quality often matter more than the model itself."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "ai-agents"
@@ -33,25 +33,15 @@ This lecture focuses on the engineering behind the second and third. The third i
 | Time | Topic |
 | --- | --- |
 | 0:37 | Three senses of "writing code": completion, editing, full software development |
-| 4:30 | What training a coding model needs: vocabulary, code corpora, tool calls |
 | 7:42 | Pre-training: next-token prediction over code, docs and math |
-| 8:55 | Data cleaning: bad encodings, duplicated code, licenses |
-| 13:02 | Tokenizers: how indentation and whitespace are handled |
-| 14:24 | StarCoder: multilingual modelling and a default-language bias |
-| 19:15 | Mid-training: adding code while keeping general capability |
 | 22:57 | Fill-in-the-middle: putting the suffix in context too |
-| 27:55 | Data sources: commits, issues and CI tests |
 | 30:47 | Evaluation: why BLEU is not enough |
 | 34:17 | Execution as ground truth: unit tests and pass rates |
-| 42:15 | RL over test outcomes to train reasoning models |
 | 47:16 | Agentic coding: the localize, edit, verify loop |
 | 51:27 | One tool: the shell |
 | 53:49 | Editing tools: string replacement, diffs and their failure modes |
-| 58:11 | Finding relevant code: search, grep and localization |
 | 59:36 | SWE-bench: from issue to patch |
-| 1:05:38 | Mutation testing: cheap synthetic bugs |
 | 1:12:33 | Inner and outer loops: tests, maintenance, requirements |
-| 1:17:14 | Generating tests to verify a fix |
 
 ## What a model needs to write code
 
@@ -93,6 +83,8 @@ Allowing tokens to cross whitespace yields a more compact representation (about 
 
 Models also have strong language biases: without a specified language, most tasks become Python, while dashboards become React. The bias comes from ease of writing, popularity, and the interpreter used during RL.
 
+> **Key takeaway**: Coding ability comes from pre-training data, cleaning, tokenization, long context, and mid-training together.
+
 ## Mid-training: turning a general model into a coding model
 
 The public reports from Code Llama and Qwen2.5-Coder give two lessons:
@@ -114,6 +106,8 @@ From the left alone, `is_positive` could return bool, a string, or an enum; the 
 FIM rewrites the task as autoregressive generation: provide prefix and suffix, mark the hole with sentinel tokens, and generate the middle. At inference the sentinel sits between prefix and suffix. Multiple holes use multiple sentinels.
 
 This supports file-middle completion, type inference, comment generation, and variable renaming. The cited results show FIM-trained models far outperform left-to-right generation with reranking on middle completion, without losing ordinary completion ability.
+
+> **Key takeaway**: FIM lets models complete the middle of code, enabling type inference and renaming.
 
 ## What else code can teach
 
@@ -157,6 +151,17 @@ Code quality, runtime efficiency, and maintainability were largely absent from n
 ### Reinforcement learning for single-step generation
 
 With tests, RL is straightforward: sample responses, run tests, update on the result. This is a major reason reasoning models improved at competitive programming, where execution timeouts make efficiency part of the score.
+
+> **Pitfall**: Execution-based tests are the main evaluation, and test quality is the biggest bottleneck.
+
+> **Architecture comparison: text matching versus execution tests**
+>
+> | Dimension | BLEU or text similarity | Execution unit tests |
+> | --- | --- | --- |
+> | Metric | n-gram overlap | Test pass rate |
+> | Strength | Cheap, no execution required | Directly checks whether behavior is correct |
+> | Cost | Ignores semantics and executability | Depends on test quality and runtime environment |
+> | Fit | Fast diagnosis of generation distribution | Core evaluation for coding ability and agents |
 
 ## Agentic coding: localize, edit, verify
 
@@ -244,10 +249,7 @@ A counterintuitive observation: GLM 5.2, not a multimodal model, ranked first on
 
 ## Takeaways
 
-- Coding ability comes from pre-training data, cleaning, tokenization, long context, and mid-training together.
 - Pure-code continued training damages general ability; mixed data is safer.
-- FIM lets models complete the middle of code, enabling type inference and renaming.
-- Execution-based tests are the main evaluation, and test quality is the biggest bottleneck.
 - The agent loop is localize, edit, verify; the edit tool's format strongly affects success.
 - SWE-bench defines success with FAIL_TO_PASS and PASS_TO_PASS; training environments can come from PRs, mutations, or agent rollouts.
 - Software development extends far beyond the inner loop; review, deployment, and maintenance remain open problems.
@@ -256,23 +258,23 @@ A counterintuitive observation: GLM 5.2, not a multimodal model, ranked first on
 
 **1. Why must Python whitespace not be normalized during pre-training?**
 
-Reference answer: Python uses indentation to define block structure, so whitespace is **part of the grammar**, not layout. Collapsing whitespace or stripping indentation merges blocks that belong to different scopes, teaching the model a wrong mapping from syntax to meaning; generation then produces programs with different semantics. The same applies to file boundaries (how the start and end of a file are represented), keeping Markdown code blocks intact, and placing code next to the prose that explains it.
+> **Reference answer**: Python uses indentation to define block structure, so whitespace is **part of the grammar**, not layout. Collapsing whitespace or stripping indentation merges blocks that belong to different scopes, teaching the model a wrong mapping from syntax to meaning; generation then produces programs with different semantics. The same applies to file boundaries (how the start and end of a file are represented), keeping Markdown code blocks intact, and placing code next to the prose that explains it.
 
 **2. How does FIM turn middle-filling into autoregressive generation, and what does it enable?**
 
-Reference answer: The model is given a **prefix and a suffix**, with sentinel tokens marking the region to fill, and it generates the middle autoregressively as usual; at inference the sentinel sits between prefix and suffix. Several holes can be generated with several sentinels. It enables mid-file completion (where editor completions usually happen), type inference (the return type of `return x > 0` needs the right-hand context), docstring generation and variable renaming. Models trained with FIM are far better at mid-file completion than "generate left-to-right then rearrange", without losing ordinary completion ability.
+> **Reference answer**: The model is given a **prefix and a suffix**, with sentinel tokens marking the region to fill, and it generates the middle autoregressively as usual; at inference the sentinel sits between prefix and suffix. Several holes can be generated with several sentinels. It enables mid-file completion (where editor completions usually happen), type inference (the return type of `return x > 0` needs the right-hand context), docstring generation and variable renaming. Models trained with FIM are far better at mid-file completion than "generate left-to-right then rearrange", without losing ordinary completion ability.
 
 **3. What are the two error types in execution-based evaluation, and why is test quality the current bottleneck?**
 
-Reference answer: **False positives** — the tests are too weak, so a wrong implementation passes; **false negatives** — the tests check something the requirements never stated (a button's background colour), so a correct model is marked wrong. Test quality is the bottleneck because the entire evaluation rests on the tests: weak tests pass wrong code, incomplete tests fail right code, and add to that Docker isolation, dependency upgrades that break tests, and several minutes per run on large repositories. Writing good tests is the hardest part to scale.
+> **Reference answer**: **False positives** — the tests are too weak, so a wrong implementation passes; **false negatives** — the tests check something the requirements never stated (a button's background colour), so a correct model is marked wrong. Test quality is the bottleneck because the entire evaluation rests on the tests: weak tests pass wrong code, incomplete tests fail right code, and add to that Docker isolation, dependency upgrades that break tests, and several minutes per run on large repositories. Writing good tests is the hardest part to scale.
 
 **4. Why do most coding agents add a dedicated editing tool to bash? How is search-and-replace ambiguity resolved?**
 
-Reference answer: bash is a poor editing interface — `sed` replacements with many backslashes are easy to escape wrongly, and the model must choose among `sed`, a one-off Python script and `patch` each time. A dedicated tool supporting whole-file writes or search-and-replace is more reliable. Search-and-replace is ambiguous when the same snippet occurs several times (multiple `retries = 3`): the model must include enough surrounding lines to identify one location. Compared with unified diffs, search-and-replace does not rely on counting line numbers and is generally steadier. A related lesson: **the model and the harness must agree on the edit format**, since a mismatch becomes a major bottleneck.
+> **Reference answer**: bash is a poor editing interface — `sed` replacements with many backslashes are easy to escape wrongly, and the model must choose among `sed`, a one-off Python script and `patch` each time. A dedicated tool supporting whole-file writes or search-and-replace is more reliable. Search-and-replace is ambiguous when the same snippet occurs several times (multiple `retries = 3`): the model must include enough surrounding lines to identify one location. Compared with unified diffs, search-and-replace does not rely on counting line numbers and is generally steadier. A related lesson: **the model and the harness must agree on the edit format**, since a mismatch becomes a major bottleneck.
 
 **5. What do FAIL_TO_PASS and PASS_TO_PASS each protect against?**
 
-Reference answer: **FAIL_TO_PASS** tests fail before the fix and must pass after it, verifying that the feature or fix actually works — they prevent "scoring without changing anything". **PASS_TO_PASS** tests pass both before and after, guarding against regressions — they prevent "fixing this and breaking that". Together they require a patch both to solve the problem and to preserve existing behaviour.
+> **Reference answer**: **FAIL_TO_PASS** tests fail before the fix and must pass after it, verifying that the feature or fix actually works — they prevent "scoring without changing anything". **PASS_TO_PASS** tests pass both before and after, guarding against regressions — they prevent "fixing this and breaking that". Together they require a patch both to solve the problem and to preserve existing behaviour.
 
 ## How this connects to the rest of the course
 

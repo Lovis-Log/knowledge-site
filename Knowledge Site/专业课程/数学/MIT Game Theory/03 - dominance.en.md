@@ -2,7 +2,7 @@
 slug: "03-dominance"
 title: "Dominance: Eliminating Strategies Without Guessing Your Opponent"
 summary: "Starting from the prisoner's dilemma, the weakest behavioural assumption yields a first prediction: a strategy is dominant if it is better no matter what the opponent does. Beliefs and mixed strategies then give an exact split between strategies that are best responses to some belief and strategies strictly dominated by a mixture."
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "game-theory"
@@ -34,24 +34,14 @@ Formally the answers do not depend on which reading you keep in mind; only the p
 | Time | Topic |
 | --- | --- |
 | 0:00 | The three-step route: words, extensive form, strategic form |
-| 3:46 | Positive (will play) versus normative (should play) readings |
 | 6:23 | The prisoner's dilemma: M (mum) and F (fink) |
-| 9:05 | Filling the matrix: $(M,M)=(2,2)$, $(F,M)=(3,-1)$ |
 | 12:09 | Case-by-case reasoning: F is better whatever the opponent does |
-| 14:14 | Where the dilemma lies: $(F,F)$ gives $(0,0)$, $(M,M)$ gives $(2,2)$ |
 | 15:40 | A feature unique to interactive decisions: rationality can hurt everyone |
-| 17:14 | Method: weaker assumptions give safer but blunter predictions |
 | 19:28 | Notation $s=(s_i,s_{-i})$, where the minus means "everyone else" |
 | 22:25 | The definition of strict dominance |
-| 25:06 | Weak dominance: never worse, and strictly better somewhere |
 | 27:00 | Dominant strategies and dominant strategy equilibrium |
-| 34:30 | A 3×2 example where no pure strategy dominates another |
 | 36:05 | Turning to beliefs: probabilities over the opponent's strategies |
-| 41:43 | The formal definition of a belief |
 | 46:36 | The definition of a best response |
-| 50:16 | Plotting the three strategies as lines in the belief $p$ |
-| 56:01 | Reading the graph: T for $p\le\tfrac12$, B for $p\ge\tfrac12$ |
-| 58:53 | Killing M with the mixture $\tfrac12 T+\tfrac12 B$ |
 | 1:08:34 | The theorem: best response and strict dominance are exact complements |
 
 ## The prisoner's dilemma
@@ -85,7 +75,7 @@ Both cases point to F. So **F strictly beats M regardless of the opponent** — 
 
 ### Where the dilemma lies
 
-If both fink, each gets 0; if both stay mum, each gets 2. **Both strictly prefer the second outcome, yet both arrive at the first.**
+> **Key takeaway**: If both fink, each gets 0; if both stay mum, each gets 2. **Both strictly prefer the second outcome, yet both arrive at the first.**
 
 This is not irrationality. Ball puts it carefully: **I cannot control what the other does, only what I do**. Moving from $(F,F)$ to $(M,M)$ requires both to change at once, and any unilateral change makes the deviator worse off (from 0 down to −1).
 
@@ -119,7 +109,7 @@ $$
 u_i(s_i,\,s_{-i}) \;>\; u_i(s_i',\,s_{-i}) \quad \text{for all } s_{-i}\in S_{-i}.
 $$
 
-The same $s_{-i}$ appears on both sides. That is the heart of the definition: hold the opponents' behaviour fixed, compare $s_i$ with $s_i'$, and require $s_i$ to be better — for **every** fixed behaviour.
+> **Pitfall**: The same $s_{-i}$ appears on both sides. That is the heart of the definition: hold the opponents' behaviour fixed, compare $s_i$ with $s_i'$, and require $s_i$ to be better — for **every** fixed behaviour.
 
 Why write it this way? Because $s_{-i}$ is outside my control, but the opponents will do something. "Whatever they do" is formalised as "for all $s_{-i}$".
 
@@ -188,56 +178,64 @@ $$
 
 Ball calls this one of the central ideas of game theory: mathematically shallow, conceptually a step forward. **Interactive decisions split into two stages — form a belief, then choose the best action given it.**
 
-The inequality is weak, so **several strategies may be best responses to the same belief**. Forcing uniqueness requires saying *strict* best response; the course generally uses the weak sense.
+> **Key takeaway**: The inequality is weak, so **several strategies may be best responses to the same belief**. Forcing uniqueness requires saying *strict* best response; the course generally uses the weak sense.
 
-## Reading best responses off a graph
+Adjust the payoffs in the matrix to see how best responses, dominance, and Nash equilibria change with the numbers.
+
+```interactive
+scene: nash-payoff-matrix
+```
+
+## Reading best responses from the lines
 
 Let $p$ be the probability the opponent plays R (horizontal axis), with player 1's expected payoff on the vertical axis. Each strategy is a line:
 
 $$
 u_1(T,p)=2(1-p)+(-1)p = 2-3p,
 $$
+
 $$
 u_1(M,p)=0,
 $$
+
 $$
 u_1(B,p)=(-1)(1-p)+2p = 3p-1 .
 $$
 
 Expected utility is **always linear** in beliefs, so two endpoints determine the whole line.
 
-The reading rule: fix a belief on the horizontal axis, look vertically, and **whichever line is highest identifies the best response**. Joining the highest portions gives the **upper envelope**.
+The reading rule: fix a belief on the horizontal axis, compare the heights of the three lines, and **whichever line is highest identifies the best response**. Joining the highest portions gives the **upper envelope**.
 
 The result is clean:
 
-- $p<\tfrac12$: T is highest, so T is the unique best response.
-- $p>\tfrac12$: B is highest, so B is the unique best response.
-- $p=\tfrac12$: both equal $\tfrac12$, so T and B are **both** best responses.
+- $p<\dfrac12$: T is highest, so T is the unique best response.
+- $p>\dfrac12$: B is highest, so B is the unique best response.
+- $p=\dfrac12$: both equal $\dfrac12$, so T and B are **both** best responses.
 
 ## M's predicament and mixed strategies
 
-The graph makes it plain: **M is not a best response to any belief**. Should you therefore never play it?
+The three lines make it plain: **M is not a best response to any belief**. Should you therefore never play it?
 
 The trouble is that, as checked earlier, **no pure strategy dominates M** either. So M sits in an awkward middle ground — never a best response, yet not dominated. Ball calls this a genuine puzzle and resolves it: M *is* dominated, just not by a pure strategy.
 
 Consider a coin flip:
 
 $$
-\sigma = \tfrac12 T + \tfrac12 B .
+\sigma = \frac12 T + \frac12 B .
 $$
 
-- Against L: $\tfrac12(2)+\tfrac12(-1)=\tfrac12$.
-- Against R: $\tfrac12(-1)+\tfrac12(2)=\tfrac12$.
+- Against L: $\dfrac12(2)+\dfrac12(-1)=\dfrac12$.
+- Against R: $\dfrac12(-1)+\dfrac12(2)=\dfrac12$.
 
-Here $\sigma$ is a probability distribution over player 1's own strategies (weights non-negative and summing to 1); a mixture is evaluated by its expected payoff, $u_1(\sigma,s_{-1})=\tfrac12u_1(T,s_{-1})+\tfrac12u_1(B,s_{-1})$. The definition of dominance is unchanged — only $u_1$ is replaced by this expectation.
+Here $\sigma$ is a probability distribution over player 1's own strategies (weights non-negative and summing to 1); a mixture is evaluated by its expected payoff, $u_1(\sigma,s_{-1})=\dfrac12u_1(T,s_{-1})+\dfrac12u_1(B,s_{-1})$. The definition of dominance is unchanged — only $u_1$ is replaced by this expectation.
 
-Either way it pays $\tfrac12$ for sure, while M pays 0. Hence
+Either way it pays $\dfrac12$ for sure, while M pays 0. Hence
 
 $$
-u_1(\sigma,s_{-1}) = \tfrac12 > 0 = u_1(M,s_{-1}) \quad \text{for all } s_{-1},
+u_1(\sigma,s_{-1}) = \frac12 > 0 = u_1(M,s_{-1}) \quad \text{for all } s_{-1},
 $$
 
-so **M is strictly dominated by this mixture**. This also explains the picture: a mixture's payoff is a weighted average of the two lines, and here that average is exactly $\tfrac12$ across the whole range, everywhere above zero.
+so **M is strictly dominated by this mixture**. This also explains why $M$'s horizontal line (identically $0$) always lies below the upper envelope: a mixture's payoff is a weighted average of the two lines, and here that average is exactly $\dfrac12$ across the whole range, everywhere above zero.
 
 A student suggests that if you were very unsure about your belief you might play M. Ball carefully names that idea — **ambiguity aversion** — and notes that it is not risk aversion; the course does not treat it, and always assumes beliefs are well defined.
 
@@ -250,17 +248,17 @@ There are then two natural approaches:
 
 Both leave T and B here. Is that a coincidence?
 
-**Theorem** (finite strategic form games). For every player $i$ and strategy $s_i$, **exactly one** of the following holds:
+> **Theorem (The best-response dichotomy)** In a finite strategic-form game, for every player $i$ and strategy $s_i$, **exactly one** of the following holds:
 
 - $s_i$ is a best response to some belief $\beta_{-i}$;
 - $s_i$ is strictly dominated by some mixed strategy of player $i$.
 
 "Exactly one" means neither both nor neither.
 
-The proof splits in two:
-
-- **At most one** (easier): if both held, some mixture would be strictly better against **every** opponent strategy; taking expectations against any belief keeps it strictly better, so $s_i$ could not be a best response. Contradiction.
-- **At least one** (harder): requires a separating-hyperplane argument, written up in the appendix and not required for exams.
+> **Proof** The proof splits in two:
+>
+> - **At most one** (easier): if both held, some mixture would be strictly better against **every** opponent strategy; taking expectations against any belief keeps it strictly better, so $s_i$ could not be a best response. Contradiction.
+> - **At least one** (harder): requires a separating-hyperplane argument, written up in the appendix and not required for exams.
 
 Ball stresses the payoff of the theorem: **you can look for what is worth playing, or for what must be avoided, and the two searches give the same answer**. It also sets up rationalizability — repeatedly deleting dominated strategies leaves exactly those that can be justified by some belief.
 
@@ -270,35 +268,35 @@ Ball stresses the payoff of the theorem: **you can look for what is worth playin
 2. **Strict dominance** requires being strictly better against every opponent strategy; **weak dominance** requires never worse and strictly better somewhere. The strict clause is essential, or several weakly dominant strategies could coexist.
 3. The prisoner's dilemma shows that **in interactive settings rational behaviour can leave everyone worse off** — impossible with a single decision maker.
 4. Without a dominant strategy you need **beliefs**, and interactive decisions split into forming a belief and then best-responding.
-5. Expected utility is **linear** in beliefs, so best responses can be read off an upper envelope.
+5. Expected utility is **linear** in beliefs, so best responses can be read off the upper envelope of the lines.
 6. **Not being a best response** and **being dominated** are two sides of one fact: in a finite game, every strategy is either a best response to some belief or strictly dominated by some mixture.
 
 ## Check your understanding
 
 **1. In the prisoner's dilemma, if the two could agree in advance to stay mum, would the outcome change?**
 
-Not necessarily. The difficulty is **enforceability**: once in separate cells, each has an incentive to fink — payoff rises from 2 to 3. An agreement does not alter the payoff matrix, so as long as play is one-shot, unobserved, and unpunishable, $(M,M)$ is not stable. Stabilising it requires repetition, contracting, or a different payoff structure — the subject of the later lectures on repeated games.
+> **Reference answer**: Not necessarily. The difficulty is **enforceability**: once in separate cells, each has an incentive to fink — payoff rises from 2 to 3. An agreement does not alter the payoff matrix, so as long as play is one-shot, unobserved, and unpunishable, $(M,M)$ is not stable. Stabilising it requires repetition, contracting, or a different payoff structure — the subject of the later lectures on repeated games.
 
 **2. Why must the definition of weak dominance include "strictly better somewhere"?**
 
-Without it, two strategies with identical payoffs everywhere would weakly dominate each other. Two problems follow: a strategy could weakly dominate itself, and a player could have multiple weakly dominant strategies, destroying uniqueness of the prediction. With the clause, weak dominance is antisymmetric, so at most one weakly dominant strategy exists.
+> **Reference answer**: Without it, two strategies with identical payoffs everywhere would weakly dominate each other. Two problems follow: a strategy could weakly dominate itself, and a player could have multiple weakly dominant strategies, destroying uniqueness of the prediction. With the clause, weak dominance is antisymmetric, so at most one weakly dominant strategy exists.
 
 **3. In the 3×2 example, if $p=0.4$, what is player 1's best response?**
 
-$u(T)=2-3(0.4)=0.8$; $u(M)=0$; $u(B)=3(0.4)-1=0.2$. T is highest, so T is the unique best response. Intuitively $p=0.4$ means L is more likely, and T is the strategy that bets on L.
+> **Reference answer**: $u(T)=2-3(0.4)=0.8$; $u(M)=0$; $u(B)=3(0.4)-1=0.2$. T is highest, so T is the unique best response. Intuitively $p=0.4$ means L is more likely, and T is the strategy that bets on L.
 
 **4. Why are the expected-payoff curves straight lines rather than curves?**
 
-Because $u_i(s_i,\beta_{-i})=\sum \beta_{-i}(s_{-i})u_i(s_i,s_{-i})$ is **linear** in the belief — an expectation is a weighted average. With two opponent strategies it reduces to an affine function of $p$, hence a straight line. That is why knowing the payoffs at $p=0$ and $p=1$ pins down the whole line.
+> **Reference answer**: Because $u_i(s_i,\beta_{-i})=\sum \beta_{-i}(s_{-i})u_i(s_i,s_{-i})$ is **linear** in the belief — an expectation is a weighted average. With two opponent strategies it reduces to an affine function of $p$, hence a straight line. That is why knowing the payoffs at $p=0$ and $p=1$ pins down the whole line.
 
-**5. Why does the mixture $\tfrac12T+\tfrac12B$ pay exactly $\tfrac12$?**
+**5. Why does the mixture $\dfrac12T+\dfrac12B$ pay exactly $\dfrac12$?**
 
-Against L: $\tfrac12\times 2+\tfrac12\times(-1)=\tfrac12$. Against R: $\tfrac12\times(-1)+\tfrac12\times 2=\tfrac12$. Both cases agree, so the expected payoff is $\tfrac12$ whatever the belief. It is not a coincidence: T and B have exactly complementary payoffs across the two cases, and equal weighting cancels the difference.
+> **Reference answer**: Against L: $\dfrac12\times 2+\dfrac12\times(-1)=\dfrac12$. Against R: $\dfrac12\times(-1)+\dfrac12\times 2=\dfrac12$. Both cases agree, so the expected payoff is $\dfrac12$ whatever the belief. It is not a coincidence: T and B have exactly complementary payoffs across the two cases, and equal weighting cancels the difference.
 
 **6. "M is not a best response to any belief" and "M is strictly dominated by a mixture" — why do these not contradict each other?**
 
-They sound opposite: one says nobody would ever want to play it, the other says something else is always better. But the theorem says the two categories are exact complements in a finite game: every strategy is either a best response to some belief or strictly dominated by a mixture, never both and never neither. So placing M in the second category forces it out of the first.
+> **Reference answer**: They sound opposite: one says nobody would ever want to play it, the other says something else is always better. But the theorem says the two categories are exact complements in a finite game: every strategy is either a best response to some belief or strictly dominated by a mixture, never both and never neither. So placing M in the second category forces it out of the first.
 
 **7. Does the theorem survive if only pure-strategy dominance is allowed?**
 
-No. This very example is the counterexample: M is not dominated by any **pure** strategy (T is worse under R, B is worse under L), yet it is not a best response to any belief. Mixed strategies are needed to classify M as dominated. This is why mixtures are not mathematical decoration — they are what makes the theory close.
+> **Reference answer**: No. This very example is the counterexample: M is not dominated by any **pure** strategy (T is worse under R, B is worse under L), yet it is not a best response to any belief. Mixed strategies are needed to classify M as dominated. This is why mixtures are not mathematical decoration — they are what makes the theory close.

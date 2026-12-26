@@ -2,7 +2,7 @@
 slug: 15-max-flow-min-cut
 title: "Max-Flow Min-Cut: Duality and Augmenting Paths"
 summary: "We write network flow as a linear program, take its dual — a program over vertex labels — show the dual optimum can be taken 0/1 and therefore describes a cut, so strong duality yields max flow equals min cut; residual networks then explain integral flows."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [graph-theory, network-flow, optimization, min-cut]
@@ -42,14 +42,11 @@ The lecture first works a five-vertex example by hand, pushing flow along paths 
 | --- | --- |
 | 0:00 | Networks, capacities, source and sink |
 | 2:08 | Finding paths by hand to build a flow of $9$ |
-| 5:39 | A cut: bounding the flow by three edge capacities |
 | 6:57 | Definition of a cut and its capacity |
 | 8:48 | $\text{max flow}\le\text{min cut}$ |
 | 10:38 | The linear program for maximum flow |
 | 17:05 | Taking the dual |
-| 23:59 | Reading cuts out of dual solutions |
 | 31:17 | Why the dual optimum can be taken 0/1 |
-| 40:56 | Averaging over layers to prove the dual value is the min cut |
 | 49:04 | Integral flows from integer capacities |
 | 54:17 | Residual networks and the augmenting-path algorithm |
 | 1:08:26 | Application: König's theorem |
@@ -64,25 +61,31 @@ $$
 
 Edges pointing backwards do not count.
 
-**Lemma.** For every flow $x$ and every cut $C$,
+> **Lemma**: For every flow $x$ and every cut $C$,
+>
+> $$
+> z\le\operatorname{cap}(C).
+> $$
 
-$$
-z\le\operatorname{cap}(C).
-$$
-
-**Proof.** Compute the net outflow from $C$ in two ways. On one hand, conservation kills every vertex except $s$, so
-
-$$
-\sum_{i\in C}\Big(\sum_j x_{ij}-\sum_k x_{ki}\Big)
-=\sum_{i\in C,\ j\notin C}x_{ij}-\sum_{i\in C,\ k\notin C}x_{ki}
-=z .
-$$
-
-On the other hand, the first term is at most $\sum_{i\in C,j\notin C}u_{ij}$, and the second is non-negative, so $z\le\operatorname{cap}(C)$.
+> **Proof**: Compute the net outflow from $C$ in two ways. On one hand, conservation kills every vertex except $s$, so
+>
+> $$
+> \sum_{i\in C}\Big(\sum_j x_{ij}-\sum_k x_{ki}\Big)
+> =\sum_{i\in C,\ j\notin C}x_{ij}-\sum_{i\in C,\ k\notin C}x_{ki}
+> =z .
+> $$
+>
+> On the other hand, the first term is at most $\sum_{i\in C,j\notin C}u_{ij}$, and the second is non-negative, so $z\le\operatorname{cap}(C)$.
 
 Thus the hand-worked example proves its own optimality once a cut of capacity $9$ is exhibited; the lecture points to the three edges forming it.
 
-**Theorem.** $\max z=\min_C\operatorname{cap}(C)$.
+> **Theorem**: $\max z=\min_C\operatorname{cap}(C)$.
+
+The following six-vertex example makes the equality concrete: edges are labelled flow/capacity, the gold cut edges are saturated, and the cut capacity equals the total flow leaving the source.
+
+![Six-vertex directed network s, a, b, c, d, t with edges labelled flow/capacity: s→a 7/7, s→b 2/5, a→c 4/4, a→d 3/3, b→d 2/5, c→t 4/4, d→t 5/5; gold cut edges c→t and d→t are saturated and sum to capacity 9, matching total flow 9](/images/pro-mit-analysis-discrete/maxflow-mincut-en.svg)
+
+*Figure: a six-vertex example network. For the cut $C=\{s,a,b,c,d\}$, the gold edges $c\to t$ and $d\to t$ are saturated and have capacity $4+5=9$; the flow leaving $s$ is $7+2=9$, so this flow is optimal.*
 
 ## The linear program for maximum flow
 
@@ -189,7 +192,7 @@ Nothing in the proof is a combinatorial trick: write the LP, take the dual, show
 
 **Observation.** With integer capacities the minimum cut is an integer sum, so the maximum flow *value* is an integer. But an integer value does not mean every edge carries an integer — one edge could carry $6.5$ and another $1.5$ and still sum to $9$.
 
-**Theorem.** With integer capacities there is a maximum flow whose edge flows are all integers.
+> **Theorem**: With integer capacities there is a maximum flow whose edge flows are all integers.
 
 **The augmenting-path algorithm.** Start from the zero flow and repeat:
 
@@ -236,6 +239,10 @@ If some edge $vw$ had neither endpoint chosen, then $s\to v\to w\to t$ would be 
 
 By max-flow min-cut, maximum matching equals minimum vertex cover — König's theorem. The previous lecture proved it through LP integrality; this is the same fact seen through flows.
 
+> **Key takeaway**: Max-flow min-cut is read from LP duality: dual variables are vertex labels, an optimal 0/1 solution gives a cut; alternatively augmenting paths in the residual network construct an integer maximum flow and, when no path remains, the reachable set yields a minimum cut.
+
+> **Pitfall**: Cut capacity counts only edges from $C$ to $\bar C$, not backwards edges, and augmenting paths must be found in the residual network where reverse edges cancel earlier flow; greedily using only forward edges of the original graph can miss the maximum flow.
+
 ## What this lecture establishes
 
 - A flow obeys capacities and conservation; its value is the net inflow at the sink.
@@ -246,27 +253,27 @@ By max-flow min-cut, maximum matching equals minimum vertex cover — König's t
 - When no augmenting path remains, the vertices reachable from $s$ form a tight cut.
 - König's theorem is max-flow min-cut specialised to bipartite graphs.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Define a cut and its capacity, and prove that any flow is bounded by any cut.**
 
-Reference answer: A cut is a partition $(C,\bar C)$ with $s\in C$, $t\notin C$; its capacity is $\operatorname{cap}(C)=\sum_{i\in C,j\notin C}u_{ij}$. Summing the net outflow over all vertices of $C$, conservation cancels internal edges and leaves the flow value $z$. The part from $C$ to $\bar C$ is at most the corresponding capacity sum, and the part from $\bar C$ to $C$ is non-negative, so $z\le\operatorname{cap}(C)$.
+> **Reference answer**: A cut is a partition $(C,\bar C)$ with $s\in C$, $t\notin C$; its capacity is $\operatorname{cap}(C)=\sum_{i\in C,j\notin C}u_{ij}$. Summing the net outflow over all vertices of $C$, conservation cancels internal edges and leaves the flow value $z$. The part from $C$ to $\bar C$ is at most the corresponding capacity sum, and the part from $\bar C$ to $C$ is non-negative, so $z\le\operatorname{cap}(C)$.
 
 **2. Write the max-flow LP and name the dual variable attached to each constraint.**
 
-Reference answer: $\max z$ subject to $x_{ij}\le u_{ij}$ (dual $\alpha_{ij}\ge0$), $\sum_j x_{ij}-\sum_k x_{ki}=0$ (free $\beta_i$), $z-\sum_k x_{kt}=0$ (free $\gamma$), $x_{ij}\ge0$. Normalising $\beta_s=0$ and $\beta_t=\gamma$ gives the dual $\min\sum u_{ij}\alpha_{ij}$ with $\alpha_{ij}+\beta_i-\beta_j\ge0$ and $\beta_t\ge1$.
+> **Reference answer**: $\max z$ subject to $x_{ij}\le u_{ij}$ (dual $\alpha_{ij}\ge0$), $\sum_j x_{ij}-\sum_k x_{ki}=0$ (free $\beta_i$), $z-\sum_k x_{kt}=0$ (free $\gamma$), $x_{ij}\ge0$. Normalising $\beta_s=0$ and $\beta_t=\gamma$ gives the dual $\min\sum u_{ij}\alpha_{ij}$ with $\alpha_{ij}+\beta_i-\beta_j\ge0$ and $\beta_t\ge1$.
 
 **3. Why can the dual optimum be taken with $\beta_i\in\{0,1\}$?**
 
-Reference answer: For any feasible $\beta$, the objective is minimised by $\alpha_{ij}=\max(0,\beta_j-\beta_i)$. Sort the distinct values as $0=\tau_0<\dots<\tau_k=1$ and set $C_r=\{i:\beta_i\le\tau_r\}$. Each edge's contribution splits across the layers it crosses, so the objective equals $\sum_r(\tau_r-\tau_{r-1})\operatorname{cap}(C_r)$ — a convex combination of cut capacities, hence at least the minimum cut. The 0/1 indicator of a minimum cut attains that value, so a 0/1 optimum exists.
+> **Reference answer**: For any feasible $\beta$, the objective is minimised by $\alpha_{ij}=\max(0,\beta_j-\beta_i)$. Sort the distinct values as $0=\tau_0<\dots<\tau_k=1$ and set $C_r=\{i:\beta_i\le\tau_r\}$. Each edge's contribution splits across the layers it crosses, so the objective equals $\sum_r(\tau_r-\tau_{r-1})\operatorname{cap}(C_r)$ — a convex combination of cut capacities, hence at least the minimum cut. The 0/1 indicator of a minimum cut attains that value, so a 0/1 optimum exists.
 
 **4. With integer capacities, why must an integral maximum flow exist?**
 
-Reference answer: The minimum cut is a sum of integers, so the maximum flow value is an integer — but that alone does not make each edge integral. The augmenting-path algorithm starts from the zero flow and always pushes the minimum residual along a path, a difference of integers, so the flow stays integral. It stops only when no augmenting path remains, at which point the flow equals a cut capacity and is therefore maximum.
+> **Reference answer**: The minimum cut is a sum of integers, so the maximum flow value is an integer — but that alone does not make each edge integral. The augmenting-path algorithm starts from the zero flow and always pushes the minimum residual along a path, a difference of integers, so the flow stays integral. It stops only when no augmenting path remains, at which point the flow equals a cut capacity and is therefore maximum.
 
 **5. When no $s$–$t$ path remains in the residual network, how do you construct a minimum cut?**
 
-Reference answer: Let $C$ be the set of vertices reachable from $s$ in the residual network. Since $t\notin C$, $(C,\bar C)$ is a cut. Every edge $C\to\bar C$ has zero residual, so $x_{ij}=u_{ij}$; every edge $\bar C\to C$ carries zero flow (otherwise its backward residual edge would make the tail reachable). Hence the current value $v=\sum_{C\to\bar C}x_{ij}=\operatorname{cap}(C)$, and since no flow exceeds any cut, $v$ is maximal and this cut is minimal.
+> **Reference answer**: Let $C$ be the set of vertices reachable from $s$ in the residual network. Since $t\notin C$, $(C,\bar C)$ is a cut. Every edge $C\to\bar C$ has zero residual, so $x_{ij}=u_{ij}$; every edge $\bar C\to C$ carries zero flow (otherwise its backward residual edge would make the tail reachable). Hence the current value $v=\sum_{C\to\bar C}x_{ij}=\operatorname{cap}(C)$, and since no flow exceeds any cut, $v$ is maximal and this cut is minimal.
 
 ## Relation to neighbouring lectures
 

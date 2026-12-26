@@ -194,10 +194,10 @@ test("favorite-cards enforces auth, CSRF, and the 5-campus-course scope (excludi
     );
     assert.equal(noCsrf.status, 403);
 
-    // Excluded campus course (计算机工程制图) and non-campus courses are rejected.
+    // Excluded campus course (计算机工程制图) and unknown books are rejected.
     for (const [book, chapter] of [
       ["campus-engineering-drawing", "01-projection"],
-      ["llm-principles", "01-transformer"],
+      ["unknown-book", "01-intro"],
     ] as const) {
       const rejected = await f.reader.call("/api/favorite-cards", "PUT", {
         book,
@@ -211,19 +211,20 @@ test("favorite-cards enforces auth, CSRF, and the 5-campus-course scope (excludi
       assert.equal(((await rejected.json()) as { code: string }).code, "UNSUPPORTED_BOOK");
     }
 
-    // All 5 allowed campus courses succeed.
+    // Enabled books across campus, professional courses, AI Era, and curated sections succeed.
     const samples: Record<string, string> = {
       "campus-mathematical-analysis": "04-sequences",
       "campus-linear-algebra-analytic-geometry": "01-vectors",
       "campus-basic-physics": "01-kinematics",
       "campus-discrete-mathematics": "01-logic",
       "campus-cpp-programming": "01-basics",
+      "llm-principles": "01-transformer",
     };
-    assert.equal(CARD_FAVORITE_BOOKS.length, 5);
-    for (const book of CARD_FAVORITE_BOOKS) {
+    assert.equal(CARD_FAVORITE_BOOKS.length, 23);
+    for (const [book, chapter] of Object.entries(samples)) {
       const saved = await f.reader.call("/api/favorite-cards", "PUT", {
         book,
-        chapter: samples[book],
+        chapter,
         cardKey: "card-key-1",
         cardTitle: "关键结论",
         cardKind: "key",

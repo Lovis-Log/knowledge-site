@@ -2,7 +2,7 @@
 slug: "09-independence-basis-dimension"
 title: "Independence, Basis, and Dimension"
 summary: "Four words get precise meanings: independence asks whether a zero combination is unique, spanning asks for all combinations, a basis does both, and dimension is the shared size of every basis."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -45,24 +45,13 @@ This fact drives the whole lecture. It is the matrix form of "too many vectors i
 | Time | Topic |
 | --- | --- |
 | 0:09 | Opening: the four words this lecture defines |
-| 1:52 | More unknowns than equations forces free variables |
 | 3:55 | Nonzero choices of free variables give a combination equal to zero |
-| 5:36 | Combinations of $v$ and $2v$ |
-| 9:18 | Three coplanar vectors are always dependent |
 | 11:00 | Definition of independence: only zero coefficients give zero |
-| 14:33 | Column combinations written as $A\mathbf{x}$ |
 | 16:14 | Counting pivots to test the columns |
-| 17:54 | Independent exactly when the null space is trivial |
-| 21:36 | Spanning: the columns reach every vector |
 | 25:02 | The standard basis $e_1,e_2,e_3$ |
-| 26:45 | Bases are not unique |
 | 28:26 | Adding a vector off the plane gives another basis |
-| 30:19 | When three vectors in $R^3$ form a basis |
 | 33:57 | Every basis of a space has the same size |
-| 37:27 | Basis = independent and spanning |
-| 40:48 | Picking a basis: the pivot columns |
 | 42:28 | Dimensions: $r$ and $n-r$ |
-| 45:54 | Another basis: pivot columns and special solutions |
 | 49:17 | The lecture's closing formulas |
 
 ## Independence
@@ -176,13 +165,16 @@ $$
 
 The two add to the number of columns $n$, because the $n$ variables split into $r$ pivot variables and $n-r$ free variables.
 
-### A useful corollary
+> **Derivation**: A useful corollary
+>
+> If you already know a space has dimension $d$, then any $d$ independent vectors in it automatically form a basis. If they failed to span, you would need a $(d+1)$-st vector, which would have to be dependent on the first $d$ — a contradiction.
+>
+> This saves work in both exercises and engineering: **when the dimension is known, independence alone suffices**.
 
-If you already know a space has dimension $d$, then any $d$ independent vectors in it automatically form a basis. If they failed to span, you would need a $(d+1)$-st vector, which would have to be dependent on the first $d$ — a contradiction.
-
-This saves work in both exercises and engineering: **when the dimension is known, independence alone suffices**.
 
 ## Takeaways
+
+> **Key takeaway**: A basis is independent and spanning; bases are not unique, but every basis has the same number of vectors, and that number is the dimension.
 
 - Independent means the zero combination is unique; dependent means a nonzero combination gives zero.
 - Spanning means taking every linear combination; it is the smallest subspace containing the set.
@@ -190,52 +182,54 @@ This saves work in both exercises and engineering: **when the dimension is known
 - Dimension is the number of vectors in any basis.
 - The column space has dimension $r$; the null space has dimension $n-r$.
 
+> **Pitfall**: Calling a set a basis after checking only independence or only spanning: both are required; missing spanning leaves directions uncovered, missing independence means redundant vectors.
+
 ## Check your understanding
 
 **1. Why does a set containing the zero vector have to be dependent?**
 
-Reference answer: Suppose $\mathbf{v}_k=\mathbf{0}$. Choose $c_k=1$ and all other $c_i=0$. Then
-$$
-c_1\mathbf{v}_1+\cdots+c_n\mathbf{v}_n=1\cdot\mathbf{0}=\mathbf{0},
-$$
-with coefficients not all zero, so the set is dependent by definition. The zero vector supplies no new direction: it contributes nothing to the span while destroying independence.
+> **Reference answer**: Suppose $\mathbf{v}_k=\mathbf{0}$. Choose $c_k=1$ and all other $c_i=0$. Then
+> $$
+> c_1\mathbf{v}_1+\cdots+c_n\mathbf{v}_n=1\cdot\mathbf{0}=\mathbf{0},
+> $$
+> with coefficients not all zero, so the set is dependent by definition. The zero vector supplies no new direction: it contributes nothing to the span while destroying independence.
 
 **2. If three vectors in $\mathbb{R}^3$ are dependent, must one be a combination of the other two? What if two of them are collinear?**
 
-Reference answer: Yes, some one of them is a combination of the rest. Dependence gives $c_1\mathbf{v}_1+c_2\mathbf{v}_2+c_3\mathbf{v}_3=\mathbf{0}$ with some coefficient nonzero. If, say, $c_3\ne0$, then
-$$
-\mathbf{v}_3=-\frac{c_1}{c_3}\mathbf{v}_1-\frac{c_2}{c_3}\mathbf{v}_2,
-$$
-so $\mathbf{v}_3$ is a combination of the other two.
-
-If two are collinear, say $\mathbf{v}_1=\lambda\mathbf{v}_2$, then $\mathbf{v}_1-\lambda\mathbf{v}_2=\mathbf{0}$ is already a nontrivial combination, so the triple is dependent regardless of the third vector. The vector being represented is one of the collinear pair, and the third may point in a completely independent direction — the collinear pair is what spoils independence, not the third vector.
+> **Reference answer**: Yes, some one of them is a combination of the rest. Dependence gives $c_1\mathbf{v}_1+c_2\mathbf{v}_2+c_3\mathbf{v}_3=\mathbf{0}$ with some coefficient nonzero. If, say, $c_3\ne0$, then
+> $$
+> \mathbf{v}_3=-\frac{c_1}{c_3}\mathbf{v}_1-\frac{c_2}{c_3}\mathbf{v}_2,
+> $$
+> so $\mathbf{v}_3$ is a combination of the other two.
+>
+> If two are collinear, say $\mathbf{v}_1=\lambda\mathbf{v}_2$, then $\mathbf{v}_1-\lambda\mathbf{v}_2=\mathbf{0}$ is already a nontrivial combination, so the triple is dependent regardless of the third vector. The vector being represented is one of the collinear pair, and the third may point in a completely independent direction — the collinear pair is what spoils independence, not the third vector.
 
 **3. Why does a column-space basis use the pivot columns of $A$ rather than those of $R$?**
 
-Reference answer: Row operations preserve the null space but change the column space. The columns of $R$ have been rewritten, so they generally do not span $C(A)$; using them would give the wrong space.
-
-The pivot columns of $A$ satisfy both requirements:
-
-- Independence: their counterparts in $R$ are pivot columns and are independent, and row operations preserve all linear relations among columns, so the pivot columns of $A$ are independent too.
-- Spanning: every column of $R$ is a combination of its pivot columns, with coefficients unchanged by the row operations, so every column of $A$ is the same combination of the pivot columns of $A$.
-
-Independent and spanning, the pivot columns of $A$ form a basis of $C(A)$, and there are $r$ of them.
+> **Reference answer**: Row operations preserve the null space but change the column space. The columns of $R$ have been rewritten, so they generally do not span $C(A)$; using them would give the wrong space.
+>
+> The pivot columns of $A$ satisfy both requirements:
+>
+> - Independence: their counterparts in $R$ are pivot columns and are independent, and row operations preserve all linear relations among columns, so the pivot columns of $A$ are independent too.
+> - Spanning: every column of $R$ is a combination of its pivot columns, with coefficients unchanged by the row operations, so every column of $A$ is the same combination of the pivot columns of $A$.
+>
+> Independent and spanning, the pivot columns of $A$ form a basis of $C(A)$, and there are $r$ of them.
 
 **4. Why do four independent vectors in a four-dimensional space automatically form a basis?**
 
-Reference answer: Only spanning remains to be checked. If they failed to span, some vector $\mathbf{w}$ of the space would lie outside their span; adjoining $\mathbf{w}$ would produce five independent vectors (otherwise $\mathbf{w}$ would lie in the span, a contradiction). But any set of more than $d$ vectors in a $d$-dimensional space is dependent, which contradicts $\dim=4$. So the four vectors already span the space. Equivalently, every independent set extends to a basis; a basis has four vectors, and the set already has four, so there is nothing to add.
+> **Reference answer**: Only spanning remains to be checked. If they failed to span, some vector $\mathbf{w}$ of the space would lie outside their span; adjoining $\mathbf{w}$ would produce five independent vectors (otherwise $\mathbf{w}$ would lie in the span, a contradiction). But any set of more than $d$ vectors in a $d$-dimensional space is dependent, which contradicts $\dim=4$. So the four vectors already span the space. Equivalently, every independent set extends to a basis; a basis has four vectors, and the set already has four, so there is nothing to add.
 
 **5. For a $5\times7$ matrix of rank 3, what are the dimensions of the column and null spaces?**
 
-Reference answer: Here $m=5$, $n=7$ and $r=3$. The column-space dimension equals the rank:
-$$
-\dim C(A)=r=3 .
-$$
-The null-space dimension equals the number of free variables:
-$$
-\dim N(A)=n-r=7-3=4 .
-$$
-The two add to $3+4=7=n$, matching "pivot variables plus free variables equal all variables." (For reference, the row space also has dimension 3, and the left null space has dimension $m-r=2$.)
+> **Reference answer**: Here $m=5$, $n=7$ and $r=3$. The column-space dimension equals the rank:
+> $$
+> \dim C(A)=r=3 .
+> $$
+> The null-space dimension equals the number of free variables:
+> $$
+> \dim N(A)=n-r=7-3=4 .
+> $$
+> The two add to $3+4=7=n$, matching "pivot variables plus free variables equal all variables." (For reference, the row space also has dimension 3, and the left null space has dimension $m-r=2$.)
 
 ## How this connects to the course
 

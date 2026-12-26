@@ -2,7 +2,7 @@
 slug: "29-svd"
 title: "Singular Value Decomposition: The Right Bases for All Four Subspaces"
 summary: "Every matrix factors as A = UΣVᵀ; right singular vectors come from AᵀA, left ones from AAᵀ, singular values are square roots of eigenvalues, and the point is an orthonormal input basis mapped to an orthonormal output basis."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -32,26 +32,20 @@ $$
 
 This holds for **every** $m\times n$ matrix, square or not, symmetric or not, diagonalizable or not.
 
-> **One-sentence summary:** SVD finds an orthonormal input basis that $A$ maps to an orthonormal output basis, stretching each direction without coupling them.
+> **Key takeaway**: SVD finds an orthonormal input basis that $A$ maps to an orthonormal output basis, stretching each direction without coupling them.
 
 ## Timeline
 
 | Time | Topic |
 | --- | --- |
 | 0:14 | The SVD extends good-matrix ideas to any matrix |
-| 1:29 | The four subspaces and orthonormal bases |
 | 3:05 | The geometry of an arbitrary linear map |
-| 5:48 | Choosing $v_1,\dots,v_r$ with $Av_i=\sigma_i u_i$ |
 | 8:31 | The matrix form $AV=U\Sigma$ |
 | 11:02 | Splitting dimensions between row space and nullspace |
-| 13:48 | $A^{\mathsf T}A$ is symmetric and positive definite |
 | 15:17 | The $\sigma_i^2$ are eigenvalues of $A^{\mathsf T}A$ |
-| 17:12 | Get $V$ from the eigenvectors of $A^{\mathsf T}A$ |
 | 21:22 | Then get $U$ from $AA^{\mathsf T}$ |
-| 28:15 | A singular example: a rank-one matrix |
 | 31:05 | Matching nullspace with left nullspace |
 | 32:57 | Computing $u$ and $\sigma$ from $v$ |
-| 37:39 | Bases and dimensions in general |
 | 40:14 | Summary of the SVD and the four subspaces |
 
 ## The geometric goal
@@ -83,11 +77,16 @@ $$
 
 Completing both sides with the null spaces gives the full $A=U\Sigma V^{\mathsf T}$.
 
-### Why null spaces are not the difficulty
+> **Derivation**: Why null spaces are not the difficulty
+>
+> The $n-r$ dimensions outside the row space form the null space, and $A$ sends them to zero. The $m-r$ dimensions outside the column space form the left null space, the null space of $A^{\mathsf T}$. Any orthonormal bases there will do; their singular values are zero.
+>
+> So the real task is only this: **find paired orthonormal directions in the row and column spaces that $A$ stretches into each other**.
 
-The $n-r$ dimensions outside the row space form the null space, and $A$ sends them to zero. The $m-r$ dimensions outside the column space form the left null space, the null space of $A^{\mathsf T}$. Any orthonormal bases there will do; their singular values are zero.
 
-So the real task is only this: **find paired orthonormal directions in the row and column spaces that $A$ stretches into each other**.
+![SVD geometry: on the left, the unit circle with orthonormal input directions v₁, v₂; in the middle, A = UΣVᵀ only stretches along these directions; on the right, the circle maps to an ellipse whose half-axes follow the orthonormal output directions u₁, u₂ with lengths σ₁ and σ₂](/images/pro-mit-la/svd-geometry-en.svg)
+
+*Figure: the geometry of SVD — A maps orthonormal input directions to orthonormal output directions and stretches the unit circle into an ellipse whose semi-axes are the singular values.*
 
 ## How to compute: eliminate U
 
@@ -305,12 +304,16 @@ The difference from Gram-Schmidt is that Gram-Schmidt can orthogonalize any basi
 
 ## Common mistakes
 
+> **Pitfall**: Choosing signs of $U$ and $V$ independently (they must be paired), confusing singular values with eigenvalues, assuming $A^{\top}A$ is always positive definite, or forgetting to order $\sigma$ descending in both bases.
+
 1. **Choosing $U$ and $V$ independently.** They must be paired; flipping the sign of $v_i$ requires flipping $u_i$.
 2. **Confusing singular values with eigenvalues.** For non-symmetric matrices they differ, and singular values are never negative.
 3. **Assuming $A^{\mathsf T}A$ is positive definite.** With rank deficiency it has zero eigenvalues; it is only semidefinite.
 4. **Forgetting the ordering.** The standard form requires $\sigma_1\ge\sigma_2\ge\cdots$, with the columns of $U$ and $V$ reordered in step.
 
 ## Takeaways
+
+> **Theorem**: Singular value decomposition theorem: every $m\times n$ matrix factors as $A=U\Sigma V^{\top}$ with $U,V$ orthogonal and $\Sigma$ diagonal with $\sigma_1\ge\cdots\ge\sigma_r>0$.
 
 - Every matrix has an SVD: $A=U\Sigma V^{\mathsf T}$.
 - The columns of $V$ are eigenvectors of $A^{\mathsf T}A$; the columns of $U$ are eigenvectors of $AA^{\mathsf T}$; $\sigma_i$ are positive square roots of the eigenvalues.
@@ -322,31 +325,31 @@ The difference from Gram-Schmidt is that Gram-Schmidt can orthogonalize any basi
 
 **1. Why must the eigenvalues of $A^{\mathsf T}A$ be nonnegative?**
 
-Reference answer: Let $A^{\mathsf T}Av=\lambda v$ with $v\ne0$. Left-multiplying by $v^{\mathsf T}$,
-$$
-\lambda\,v^{\mathsf T}v=v^{\mathsf T}A^{\mathsf T}Av=(Av)^{\mathsf T}(Av)=\lVert Av\rVert^2\ge0 .
-$$
-Since $v^{\mathsf T}v=\lVert v\rVert^2>0$, we get $\lambda=\lVert \dfrac{Av\rVert^2}{\lVert} v\rVert^2\ge0$. The same computation shows $A^{\mathsf T}A$ is positive semidefinite, and positive definite exactly when $N(A)=\{\mathbf{0}\}$ (independent columns). The singular values are $\sigma_i=\sqrt{\lambda_i}$ precisely because the eigenvalues are nonnegative and the real square root exists.
+> **Reference answer**: Let $A^{\mathsf T}Av=\lambda v$ with $v\ne0$. Left-multiplying by $v^{\mathsf T}$,
+> $$
+> \lambda\,v^{\mathsf T}v=v^{\mathsf T}A^{\mathsf T}Av=(Av)^{\mathsf T}(Av)=\lVert Av\rVert^2\ge0 .
+> $$
+> Since $v^{\mathsf T}v=\lVert v\rVert^2>0$, we get $\lambda=\dfrac{\lVert Av\rVert^2}{\lVert v\rVert^2}\ge0$. The same computation shows $A^{\mathsf T}A$ is positive semidefinite, and positive definite exactly when $N(A)=\{\mathbf{0}\}$ (independent columns). The singular values are $\sigma_i=\sqrt{\lambda_i}$ precisely because the eigenvalues are nonnegative and the real square root exists.
 
 **2. In example one, why must $u_2$ be $\begin{bmatrix}0\\-1\end{bmatrix}$ rather than $\begin{bmatrix}0\\1\end{bmatrix}$?**
 
-Reference answer: SVD requires $Av_i=\sigma_iu_i$ with $\sigma_i>0$. In example one,
-$$
-Av_2=\frac1{\sqrt2}\begin{bmatrix}4&4\\-3&3\end{bmatrix}\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}0\\-3\sqrt2\end{bmatrix}.
-$$
-With $u_2=(0,1)^T$ this reads $Av_2=-3\sqrt2\,u_2$, a sign mismatch with $Av_2=\sigma_2u_2=3\sqrt2\,u_2$; taking $u_2=(0,-1)^T$ gives $Av_2=3\sqrt2\,u_2$. Any column of $V$ may be negated (it is still an eigenvector), but the corresponding column of $U$ must be negated with it, otherwise $U\Sigma V^{\mathsf T}$ carries an extra sign.
+> **Reference answer**: SVD requires $Av_i=\sigma_iu_i$ with $\sigma_i>0$. In example one,
+> $$
+> Av_2=\frac1{\sqrt2}\begin{bmatrix}4&4\\-3&3\end{bmatrix}\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}0\\-3\sqrt2\end{bmatrix}.
+> $$
+> With $u_2=(0,1)^T$ this reads $Av_2=-3\sqrt2\,u_2$, a sign mismatch with $Av_2=\sigma_2u_2=3\sqrt2\,u_2$; taking $u_2=(0,-1)^T$ gives $Av_2=3\sqrt2\,u_2$. Any column of $V$ may be negated (it is still an eigenvector), but the corresponding column of $U$ must be negated with it, otherwise $U\Sigma V^{\mathsf T}$ carries an extra sign.
 
 **3. How many nonzero singular values does a rank-one matrix have, and why?**
 
-Reference answer: Exactly one. The number of nonzero singular values equals $\operatorname{rank}A$, because $A$ maps the $r$-dimensional row space isomorphically onto the column space, one positive stretch factor per direction, while null-space directions give $\sigma=0$. In example two, $A=\begin{bmatrix}4&3\\8&6\end{bmatrix}$ gives $A^{\mathsf T}A=\begin{bmatrix}80&60\\60&45\end{bmatrix}$ with trace $125$ and rank $1$, so the eigenvalues are $125$ and $0$, giving $\sigma_1=5\sqrt5$ and $\sigma_2=0$.
+> **Reference answer**: Exactly one. The number of nonzero singular values equals $\operatorname{rank}A$, because $A$ maps the $r$-dimensional row space isomorphically onto the column space, one positive stretch factor per direction, while null-space directions give $\sigma=0$. In example two, $A=\begin{bmatrix}4&3\\8&6\end{bmatrix}$ gives $A^{\mathsf T}A=\begin{bmatrix}80&60\\60&45\end{bmatrix}$ with trace $125$ and rank $1$, so the eigenvalues are $125$ and $0$, giving $\sigma_1=5\sqrt5$ and $\sigma_2=0$.
 
 **4. How does the SVD of a symmetric positive definite matrix relate to its eigen-decomposition?**
 
-Reference answer: They coincide. A symmetric positive definite matrix has the spectral decomposition $A=Q\Lambda Q^{\mathsf T}$ with $Q$ orthogonal, $\Lambda=\operatorname{diag}(\lambda_i)$ and all $\lambda_i>0$. Matching this with $A=U\Sigma V^{\mathsf T}$ gives $U=V=Q$ and $\Sigma=\Lambda$, because positive eigenvalues satisfy $\sigma_i=\sqrt{\lambda_i^2}=\lambda_i$. Thus the left and right singular vectors coincide and SVD reduces to orthogonal diagonalization; for a general matrix the singular values differ from the eigenvalues, and singular values are always nonnegative.
+> **Reference answer**: They coincide. A symmetric positive definite matrix has the spectral decomposition $A=Q\Lambda Q^{\mathsf T}$ with $Q$ orthogonal, $\Lambda=\operatorname{diag}(\lambda_i)$ and all $\lambda_i>0$. Matching this with $A=U\Sigma V^{\mathsf T}$ gives $U=V=Q$ and $\Sigma=\Lambda$, because positive eigenvalues satisfy $\sigma_i=\sqrt{\lambda_i^2}=\lambda_i$. Thus the left and right singular vectors coincide and SVD reduces to orthogonal diagonalization; for a general matrix the singular values differ from the eigenvalues, and singular values are always nonnegative.
 
 **5. If $v_1$ changes sign, how must $U$, $\Sigma$, and $V$ adjust to keep the factorization valid?**
 
-Reference answer: Replace the first column of $V$ by $-v_1$ and simultaneously replace the first column of $U$ by $-u_1$; leave $\Sigma$ unchanged. The reason is $A=\sum_i\sigma_iu_iv_i^{\mathsf T}$, whose first term is $\sigma_1u_1v_1^{\mathsf T}$; under $v_1\to-v_1$, setting $u_1\to-u_1$ gives $(-u_1)(-v_1)^{\mathsf T}=u_1v_1^{\mathsf T}$, so the sum is unchanged. Changing only $V$ would flip the sign of the whole sum. Note that $\sigma_1$ must stay positive: absorbing the sign into $\Sigma$ is not allowed, since SVD requires nonnegative singular values.
+> **Reference answer**: Replace the first column of $V$ by $-v_1$ and simultaneously replace the first column of $U$ by $-u_1$; leave $\Sigma$ unchanged. The reason is $A=\sum_i\sigma_iu_iv_i^{\mathsf T}$, whose first term is $\sigma_1u_1v_1^{\mathsf T}$; under $v_1\to-v_1$, setting $u_1\to-u_1$ gives $(-u_1)(-v_1)^{\mathsf T}=u_1v_1^{\mathsf T}$, so the sum is unchanged. Changing only $V$ would flip the sign of the whole sum. Note that $\sigma_1$ must stay positive: absorbing the sign into $\Sigma$ is not allowed, since SVD requires nonnegative singular values.
 
 ## How this connects to the course
 

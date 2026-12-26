@@ -2,7 +2,7 @@
 slug: "12-cramers-rule"
 title: "Cramer's Rule: Reading Coordinates as Areas"
 summary: "In solving Ax = v, each coordinate of the input can be read as a signed area (a volume in 3D). The transformation scales every area by the same factor, det A — so the coordinate equals the transformed area divided by det A. That is Cramer's rule."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [cramers-rule, determinant, linear-systems, area]
@@ -20,6 +20,8 @@ Up front: Cramer's rule is not the best way to solve a linear system. Gaussian e
 
 So why study it? Because it exposes a lovely geometric fact: **each coordinate of the unknown vector can be understood as an area (or volume)**, and the transformation scales all those areas by one common factor, the determinant. Understanding that stitches together determinants, linear transformations, and systems of equations.
 
+> **Key takeaway**: A linear transformation scales areas (volumes) uniformly by $\det A$, so each coordinate is the determinant with the corresponding column replaced by $\vec v$, divided by $\det A$; this is Cramer's rule when $\det A\neq0$.
+
 ## Timeline
 
 | Time | Topic |
@@ -30,7 +32,7 @@ So why study it? Because it exposes a lovely geometric fact: **each coordinate o
 | 5:47 | Coordinates as areas: the parallelogram spanned by $\hat{\imath}$ and the input |
 | 6:54 | In 3D, coordinates as volumes |
 | 8:04 | All areas scale by the same factor, the determinant |
-| 8:40 | So $y = $ transformed area $/ \det A$ |
+| 8:40 | So $y = \dfrac{\text{transformed area}}{\det A}$ |
 | 9:28 | The same for $x$, replacing the first column with the output |
 | 10:13 | That is Cramer's rule |
 
@@ -103,26 +105,26 @@ The general rule: to read a given coordinate, build a parallelepiped from the ve
 
 ## The key: areas scale uniformly
 
-Now apply $A$.
-
-Those parallelogram areas change — but **all areas scale by the same factor**, namely $\det A$.
-
-Therefore:
-
-- The parallelogram spanned by $\hat{\imath}$ and $(x,y)$ becomes the one spanned by the **first column** and the **output $\vec{v}$**;
-- Its area equals $\det A \times y$.
-
-So
-
-$$
-y = \frac{\text{area of the transformed parallelogram}}{\det A}.
-$$
-
-And that area is computed by a determinant: keep $A$'s first column, replace the second with $\vec{v}$.
-
-$$
-y = \frac{\det\begin{bmatrix} a & v_x \\ c & v_y \end{bmatrix}}{\det A}.
-$$
+> **Derivation**: Now apply $A$.
+>
+> Those parallelogram areas change — but **all areas scale by the same factor**, namely $\det A$.
+>
+> Therefore:
+>
+> - The parallelogram spanned by $\hat{\imath}$ and $(x,y)$ becomes the one spanned by the **first column** and the **output $\vec{v}$**;
+> - Its area equals $\det A \times y$.
+>
+> So
+>
+> $$
+> y = \frac{\text{area of the transformed parallelogram}}{\det A}.
+> $$
+>
+> And that area is computed by a determinant: keep $A$'s first column, replace the second with $\vec{v}$.
+>
+> $$
+> y = \frac{\det\begin{bmatrix} a & v_x \\ c & v_y \end{bmatrix}}{\det A}.
+> $$
 
 ## The $x$ coordinate
 
@@ -180,6 +182,8 @@ Its value is not computational (Gaussian elimination wins), but conceptual: it t
 - The transformation scales every volume by one factor;
 - Dividing the transformed volume by that factor recovers the coordinate.
 
+> **Pitfall**: "Reading coordinates by dotting the output with the columns" works only for orthogonal maps such as rotations that preserve dot products; a general map does not, so the area/volume scaling argument is needed.
+
 ## What this chapter establishes
 
 - Cramer's rule applies when $\det A \neq 0$, where the solution is unique.
@@ -193,20 +197,20 @@ Its value is not computational (Gaussian elimination wins), but conceptual: it t
 
 **1. Why does "dot the output with each column" fail to read off the coordinates?**
 
-Answer: because that method relies on the transformation preserving dot products, which general linear maps do not. Vectors that were aligned can be pulled apart into opposition, perpendicular vectors usually stop being perpendicular, and lengths are stretched or compressed. Only orthonormal transformations — rotations and the like — preserve all dot products, so the method works only in that special case.
+> **Reference answer**: because that method relies on the transformation preserving dot products, which general linear maps do not. Vectors that were aligned can be pulled apart into opposition, perpendicular vectors usually stop being perpendicular, and lengths are stretched or compressed. Only orthonormal transformations — rotations and the like — preserve all dot products, so the method works only in that special case.
 
 **2. Why is the signed area of the parallelogram spanned by î and (x,y) equal to y?**
 
-Answer: its base is $\hat{\imath}$, of length 1, and its height is the perpendicular distance from $(x,y)$ to the $x$-axis, namely $|y|$. Area is base times height, so $|y|$. For orientation, taking $\hat{\imath}$ as the first vector makes $y>0$ correspond to positive orientation and $y<0$ to negative, so the signed area is exactly $y$.
+> **Reference answer**: its base is $\hat{\imath}$, of length 1, and its height is the perpendicular distance from $(x,y)$ to the $x$-axis, namely $|y|$. Area is base times height, so $|y|$. For orientation, taking $\hat{\imath}$ as the first vector makes $y>0$ correspond to positive orientation and $y<0$ to negative, so the signed area is exactly $y$.
 
 **3. Why does the area become exactly $\det A$ times larger after the map?**
 
-Answer: because the determinant is by definition the factor by which area (or volume) is scaled. A linear map scales every grid square by the same factor, so every region's area is multiplied by that one number, $\det A$. Hence a parallelogram of area $y$ becomes one of area $y \cdot \det A$.
+> **Reference answer**: because the determinant is by definition the factor by which area (or volume) is scaled. A linear map scales every grid square by the same factor, so every region's area is multiplied by that one number, $\det A$. Hence a parallelogram of area $y$ becomes one of area $y \cdot \det A$.
 
 **4. Why is the numerator of Cramer's rule the determinant of a matrix with one column replaced?**
 
-Answer: because the transformed parallelogram is spanned by the output vector and by whichever column was not replaced. Its area is the determinant with those two vectors as columns. Which column gets replaced depends on the coordinate being found: for $y$, the original pair was $\hat{\imath}$ and the input, becoming "first column and output," so the second column is replaced; for $x$ it is the first column that is replaced.
+> **Reference answer**: because the transformed parallelogram is spanned by the output vector and by whichever column was not replaced. Its area is the determinant with those two vectors as columns. Which column gets replaced depends on the coordinate being found: for $y$, the original pair was $\hat{\imath}$ and the input, becoming "first column and output," so the second column is replaced; for $x$ it is the first column that is replaced.
 
 **5. If faster methods exist, why learn Cramer's rule?**
 
-Answer: because its value is conceptual rather than computational. It links "solving a system" with "comparing signed volumes," letting the determinant's geometric meaning do direct work in solving equations. That connection helps integrate transformations, determinants, and systems into one picture. It is also a convenient closed-form expression in theoretical work, for instance when studying how solutions depend on parameters.
+> **Reference answer**: because its value is conceptual rather than computational. It links "solving a system" with "comparing signed volumes," letting the determinant's geometric meaning do direct work in solving equations. That connection helps integrate transformations, determinants, and systems into one picture. It is also a convenient closed-form expression in theoretical work, for instance when studying how solutions depend on parameters.

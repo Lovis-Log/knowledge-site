@@ -2,7 +2,7 @@
 slug: 08-all-code-is-slop
 title: "All Code Is Slop (Except Mine): Lauren Tan on Code Quality in the Agent Era"
 summary: "Lauren Tan uses the Grok Bot team to show that when agents let one person ship about 3,000 PRs to production in a month, quality cannot rest on line-by-line review; it rests on an environment of architecture, lint, types, runtime verification and a little prose that makes the wrong code hard to write."
-updatedAt: 2026-11-18
+updatedAt: 2026-12-26
 content_type: technical-tutorial
 categories:
   - ai-era
@@ -43,14 +43,18 @@ That investment is not free. She says it took her six months to reach a point wh
 
 The order matters: start with the codebase. Agents generate output from input, and the codebase is one of the largest inputs. Any workaround, anti-pattern, deprecated code or tech debt left in the repo is likely to be copied by the next agent because it looks like the established pattern. Her metaphor is a garden: weeds and pests spread before you notice. Make the codebase as pristine as possible so agents copy the good stuff.
 
-The operating principle follows: **whenever you correct an agent, first ask whether the correction can become a deterministic check instead of another line in the rules or `AGENTS.md`.** A constraint written in code is more reproducible and more worthy of trust.
+The operating principle follows:
 
-| Layer | Tools | What it mainly guarantees | What it cannot guarantee |
-| --- | --- | --- | --- |
-| Architecture and API | Directory boundaries, banning APIs that require nuance, refactoring | The wrong shape has nowhere to live | A wrong requirement or product call |
-| Static constraints and tests | Lint, types, compiler, unit/integration tests | Enumerable rules and covered regressions | Bad habits no rule covers; environment differences |
-| Verification | Runtime (DevTools, feature map), formal (TLA+/Lean), property tests | Real execution paths, state-space properties, UI invariants | Unmodeled flows; a wrong specification |
-| Prose | Rules, skills, `AGENTS.md` | Judgment, background and preference | Not enforceable; goes stale; can be used as an excuse |
+> **Design principle**: Whenever you correct an agent, first ask whether the correction can become a deterministic check instead of another line in the rules or `AGENTS.md`. A constraint written in code is more reproducible, more worthy of trust, and harder to argue around in prose. The same logic applies to the codebase itself: it is one of the largest inputs, so weeds left in it — workarounds, anti-patterns, deprecated code, tech debt — get copied by the next agent as the established pattern.
+
+> **Architecture comparison: Layers and limits of the trust pyramid**
+>
+> | Layer | Tools | What it mainly guarantees | What it cannot guarantee |
+> | --- | --- | --- | --- |
+> | Architecture and API | Directory boundaries, banning APIs that require nuance, refactoring | The wrong shape has nowhere to live | A wrong requirement or product call |
+> | Static constraints and tests | Lint, types, compiler, unit/integration tests | Enumerable rules and covered regressions | Bad habits no rule covers; environment differences |
+> | Verification | Runtime (DevTools, feature map), formal (TLA+/Lean), property tests | Real execution paths, state-space properties, UI invariants | Unmodeled flows; a wrong specification |
+> | Prose | Rules, skills, `AGENTS.md` | Judgment, background and preference | Not enforceable; goes stale; can be used as an excuse |
 
 This table is a **note**: the talk supplies the layers and examples; the "guarantees / cannot guarantee" framing is this draft's summary.
 
@@ -61,6 +65,8 @@ This table is a **note**: the talk supplies the layers and examples; the "guaran
 **Source fact:** Dune is the client framework they built for Grok Bot. Technically it is not that interesting — think Next.js for Electron apps. What matters is that it encodes lessons from building desktop apps into constraints and lint rules.
 
 One lesson: **anything that requires nuance to use well tends to produce slop.** Her example is React's `useEffect`. It has real use cases but is often misused; people joke that you need a PhD to use it well. Agents are not good at that kind of nuance. Their solution is to ban it in product code, allowing it only in a few places inside Dune's own APIs. The problem is categorically eliminated, and code review never has to catch it again.
+
+> **Design principle**: Ban APIs that "require nuance to use well" from product code, keeping the judgment inside a few internal implementations. Likewise imports between the top-level `electron-renderer` and `electron-main` directories are banned by a dependency graph analyzer and lint rules — simple to set up, yet they remove one more thing to worry about in review.
 
 ### Directory structure as context
 
@@ -76,9 +82,11 @@ The clearest case is again Cursor. Agents loved imperative timers — `setTimeou
 
 Worse, agents wrote large blocks of comments explaining why the patch was justified. Soon timers were everywhere and app performance suffered.
 
-In Grok Bot they banned 99% of comments: comments go stale, humans do not really read them, and they give the agent an escape hatch to justify not doing the hard thing. The deeper problem is that comments are **not enforceable** — telling the next agent not to do something is not a constraint anyone can verify.
+> **Pitfall**: Comments and Markdown docs are an escape hatch for agents. Comments go stale, humans rarely read them, and the deeper problem is that comments are **not enforceable** — telling the next agent not to do something is not a constraint anyone can verify. Agents also use prose to justify what they did not do right (e.g. `setTimeout`, `requestAnimationFrame` and `requestIdleCallback` quick patches papering over the clash between imperative and declarative styles), or over-rotate a small correction into an unbreakable hard rule. So Grok Bot bans 99% of comments.
 
-The replacement is lint rules with helpful error messages that tell the agent to fix the root cause rather than patch around it. She generalizes: every correction should become a deterministic check, or else a categorical elimination through better API design and architecture. Do it enough and there is less to look for in review; at some point there is nothing left to review, and agents can merge most of their own PRs.
+The replacement is lint rules with helpful error messages that tell the agent to fix the root cause rather than patch around it. She generalizes:
+
+> **Key takeaway**: Every correction should become a deterministic check, or else a categorical elimination through better API design and architecture. Do it enough and there is less to look for in review; at some point there is nothing left to review, and agents can merge most of their own PRs.
 
 ## Runtime verification: review becomes evidence
 
@@ -88,7 +96,7 @@ Inside their runtime verification skill is a **feature map**: a site map of ever
 
 They also wrap custom CLIs in these skills so the agent reuses the same CLI and driver every time. That cuts token usage and is testable.
 
-**Note:** this changes what "review" means. The reviewer used to read a diff; now the reviewer reads behavioral evidence. A diff answers "what changed"; evidence answers "what it does now." Evidence is better at catching a mismatch between implementation and intent, but it is also easier to cherry-pick, so how the evidence is produced has to be reproducible.
+> **Key trade-off**: Runtime verification changes the object of review from a code diff to behavioral evidence. A diff answers "what changed"; evidence answers "what it does now" — evidence is better at catching a mismatch between implementation and intent, but also easier to cherry-pick. So how the evidence is produced must itself be reproducible (fixed custom CLIs, the same driver, a re-runnable verification flow); otherwise the blind spot merely moves from the code into the screenshots.
 
 ## Formal verification and property testing: what they can and cannot check
 
@@ -98,7 +106,7 @@ For UI, they have started property-based testing with a library called Bombadil,
 
 She also built a state-chart skill in her plugin set, pstack, which visualizes state machines from the user's point of view; she finds it easier to review alongside videos and screenshots.
 
-**Note:** formal verification checks the properties you managed to write into a specification. TLA+ is strong on invariants in concurrent and cross-device state spaces; Lean is strong on algorithm-level theorems. Neither can prove that the specification matches what users want, and neither covers flows that were never modeled. The modeling and maintenance cost is real. It raises confidence; it does not replace runtime tests or human product judgment.
+> **Pitfall**: Formal verification only checks the properties you managed to write into a specification. TLA+ is strong on invariants in concurrent and cross-device state spaces; Lean is strong on algorithm-level theorems; neither can prove that the specification matches what users want, and neither covers flows that were never modeled. Modeling and maintenance cost is real. It raises confidence, but it cannot replace runtime tests or human product judgment — just another layer in the agent's environment.
 
 ## Verification is the new cost center
 
@@ -116,13 +124,15 @@ On quality, she says the number of reverted PRs has actually fallen on a relativ
 
 She also offers a comparison for review volume: in 2024 she went to work and reviewed the three PRs her colleagues wrote; today that number is more like 300.
 
-| Number | Scope | What it must not be read as |
-| --- | --- | --- |
-| 3,000 PRs/month | Tan personally, one month, a heavily automated setup | Team output, or a baseline for an average engineer |
-| 11,000 PRs/month | The Grok Bot team, same month | Company-wide output across all repositories |
-| About 0.5% | The share of that team's PRs reverted in that period | A personal metric, an incident rate, or a permanent quality floor |
-| 227 people | Contributors with at least one PR in October | The size of the core team |
-| One stable release/day | Client release cadence | The cadence of every product |
+> **Pitfall: Put the numbers in context**
+>
+> | Number | Scope | What it must not be read as |
+> | --- | --- | --- |
+> | 3,000 PRs/month | Tan personally, one month, a heavily automated setup | Team output, or a baseline for an average engineer |
+> | 11,000 PRs/month | The Grok Bot team, same month | Company-wide output across all repositories |
+> | About 0.5% | The share of that team's PRs reverted in that period | A personal metric, an incident rate, or a permanent quality floor |
+> | 227 people | Contributors with at least one PR in October | The size of the core team |
+> | One stable release/day | Client release cadence | The cadence of every product |
 
 **Note:** these numbers answer "what this team, on these foundations, did in this month." They do not answer "what agents generally deliver." Her six-month ramp, the product's stage and the specifics of an Electron client are all part of the context. Treating them as an industry benchmark produces the wrong conclusion.
 
@@ -136,16 +146,18 @@ Once the foundations exist — code, static analysis, runtime verification, form
 
 She immediately supplies the precondition: **the codebase is good enough that PRs tend to be good by default**, and most product code no longer requires deep human review. The lesson is not "auto-merge is cool"; it is "auto-merge only works when every prior layer holds."
 
+> **Key takeaway**: Foundations before software factories. The order is a lint rule that blocks new occurrences of an anti-pattern, then cleaning up the old ones, then a strong verification story; if the inner loop produces slop, automating it produces more slop and burns ever more expensive tokens. Only once the foundations (code, static analysis, runtime verification, formal verification) exist can you orchestrate hundreds or thousands of agents — and her numbers hold only on these foundations, for this team, in this month, never as an industry benchmark.
+
 ## Understanding check
 
 **1. Why is banning `useEffect` in product code more reliable than telling agents not to use it in `AGENTS.md`?**
 
-The ban is a deterministic constraint enforced at the lint or compiler layer; it does not depend on whether the agent reads, remembers or correctly interprets a sentence. A prose rule goes stale, can be ignored, and can be argued around in comments or other rules. Her principle is to turn each correction into an executable check, or eliminate the pattern through architecture.
+> **Reference answer**: The ban is a deterministic constraint enforced at the lint or compiler layer; it does not depend on whether the agent reads, remembers or correctly interprets a sentence. A prose rule goes stale, can be ignored, and can be argued around in comments or other rules. Her principle is to turn each correction into an executable check, or eliminate the pattern through architecture.
 
 **2. What do TLA+ and Lean each check, and why does she call them not a silver bullet?**
 
-TLA+ model-checks major user flows such as cross-device notifications, checking state-machine-level properties. Lean proves algorithm-level properties, for example that their virtualization library does not flicker or jitter. Each can only check what has been modeled; the specification itself can be wrong, and modeling and maintenance carry real cost. They are another layer, not a replacement for runtime tests or human product judgment.
+> **Reference answer**: TLA+ model-checks major user flows such as cross-device notifications, checking state-machine-level properties. Lean proves algorithm-level properties, for example that their virtualization library does not flicker or jitter. Each can only check what has been modeled; the specification itself can be wrong, and modeling and maintenance carry real cost. They are another layer, not a replacement for runtime tests or human product judgment.
 
 **3. What are the scopes of 3,000, 11,000 and 0.5%?**
 
-3,000 is Tan's personal count of PRs shipped to production in one month. 11,000 is the Grok Bot team's count in the same month. About 0.5% is the team revert rate she reported. Tan says the rate had fallen and then held steady at roughly that level. Do not turn 3,000 into team output, or 0.5% into a personal or company-wide metric.
+> **Reference answer**: 3,000 is Tan's personal count of PRs shipped to production in one month. 11,000 is the Grok Bot team's count in the same month. About 0.5% is the team revert rate she reported. Tan says the rate had fallen and then held steady at roughly that level. Do not turn 3,000 into team output, or 0.5% into a personal or company-wide metric.

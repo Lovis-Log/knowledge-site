@@ -2,7 +2,7 @@
 slug: "21-eigenvalues"
 title: "Eigenvalues and Eigenvectors: Directions the Matrix Leaves Alone"
 summary: "Four examples — projection, permutation, rotation, triangular — build intuition; then det(A−λI)=0 finds eigenvalues, and three failure modes appear: complex values, repeats, and too few eigenvectors."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -38,19 +38,13 @@ If $\lambda=0$, then $Ax=0$. A zero eigenvalue therefore exists exactly when $A$
 | Time | Topic |
 | --- | --- |
 | 0:07 | The big picture: eigenvalues and eigenvectors |
-| 3:10 | What it means for $Ax$ to be parallel to $x$ |
 | 6:43 | Testing whether a vector is an eigenvector |
-| 9:43 | Projection: nullspace and column-space directions |
 | 12:50 | Permutation and reflection examples |
 | 15:57 | A direction with $\lambda=-1$ |
-| 19:15 | The method: solve $\det(A-\lambda I)=0$ |
 | 22:25 | Eigenvectors form whole lines |
-| 25:32 | The 2×2 characteristic polynomial |
 | 31:34 | Shifting by $3I$ adds 3 to the eigenvalues |
-| 34:40 | Trace and determinant give the sum and product |
 | 37:49 | A $90^\circ$ rotation has complex eigenvalues |
 | 41:02 | Complex eigenvalues come in conjugate pairs |
-| 47:05 | Repeated eigenvalues and degenerate cases |
 | 50:11 | An example of a degenerate matrix |
 
 
@@ -112,23 +106,30 @@ $$
 
 whose null space is only one-dimensional, spanned by $(1,0)$. There is **only one independent eigenvector**, not enough to span the plane. A repeated eigenvalue can create a shortage.
 
+Drag the two columns of a $2\times2$ matrix to watch the grid stretch and see which directions stay unrotated — the geometry of eigenvalues and eigenvectors.
+
+```interactive
+scene: linear-transform
+```
+
 ## The method: find $\lambda$ first, then $x$
 
-### The key rearrangement
+> **Derivation**: The key rearrangement
+>
+> Move everything to one side:
+>
+> $$
+> (A-\lambda I)x=0
+> $$
+>
+> For a nonzero $x$ to exist, $A-\lambda I$ must be singular, so
+>
+> $$
+> \det(A-\lambda I)=0
+> $$
+>
+> This is the **characteristic equation**, a polynomial of degree $n$ in $\lambda$ with $n$ roots counted with multiplicity.
 
-Move everything to one side:
-
-$$
-(A-\lambda I)x=0
-$$
-
-For a nonzero $x$ to exist, $A-\lambda I$ must be singular, so
-
-$$
-\det(A-\lambda I)=0
-$$
-
-This is the **characteristic equation**, a polynomial of degree $n$ in $\lambda$ with $n$ roots counted with multiplicity.
 
 ### The convenient $2 \times 2$ form
 
@@ -232,6 +233,10 @@ Symmetric matrices are the good case: real eigenvalues and orthogonal eigenvecto
 
 ## Core review
 
+> **Key takeaway**: Eigenvectors satisfy $A\mathbf{x}=\lambda\mathbf{x}$; find $\lambda$ from $\det(A-\lambda I)=0$, then $\mathbf{x}$ from $(A-\lambda I)\mathbf{x}=\mathbf{0}$.
+
+> **Theorem**: Eigenvalues sum to the trace and multiply to the determinant: $\sum_i\lambda_i=\operatorname{tr}A$ and $\prod_i\lambda_i=\det A$, a quick check.
+
 - $Ax=\lambda x$: vectors whose direction survives the matrix.
 - A zero eigenvalue is equivalent to singularity.
 - Method: solve $\det(A-\lambda I)=0$ for $\lambda$, then $(A-\lambda I)x=0$ for $x$.
@@ -241,6 +246,8 @@ Symmetric matrices are the good case: real eigenvalues and orthogonal eigenvecto
 - Real matrices can have complex eigenvalues; repeated eigenvalues can leave too few eigenvectors.
 
 ## Common misconceptions
+
+> **Pitfall**: Adding eigenvalues of $A$ and $B$ (valid only when $B=cI$), assuming a real matrix has only real eigenvalues, or expecting a single eigenvector per eigenvalue.
 
 1. **Treating $Ax=\lambda x$ as an ordinary system to eliminate.** Two unknowns multiply; eliminate $x$ first.
 2. **Expecting a unique eigenvector.** Eigenvectors fill a space; any nonzero multiple works.
@@ -252,39 +259,39 @@ Symmetric matrices are the good case: real eigenvalues and orthogonal eigenvecto
 
 **1. Why can a projection matrix only have eigenvalues 0 and 1?**
 
-Reference answer: A projection satisfies $P^2=P$. Suppose $Px=\lambda x$ with $x\ne0$. Apply $P$ again:
-$$
-P^2x=P(\lambda x)=\lambda Px=\lambda^2 x .
-$$
-But $P^2x=Px=\lambda x$, so $\lambda^2x=\lambda x$. Since $x\ne0$, $\lambda^2=\lambda$, i.e. $\lambda(\lambda-1)=0$, hence $\lambda=0$ or $\lambda=1$. Geometrically, vectors in the target plane stay put ($\lambda=1$) and the normal direction collapses to zero ($\lambda=0$).
+> **Reference answer**: A projection satisfies $P^2=P$. Suppose $Px=\lambda x$ with $x\ne0$. Apply $P$ again:
+> $$
+> P^2x=P(\lambda x)=\lambda Px=\lambda^2 x .
+> $$
+> But $P^2x=Px=\lambda x$, so $\lambda^2x=\lambda x$. Since $x\ne0$, $\lambda^2=\lambda$, i.e. $\lambda(\lambda-1)=0$, hence $\lambda=0$ or $\lambda=1$. Geometrically, vectors in the target plane stay put ($\lambda=1$) and the normal direction collapses to zero ($\lambda=0$).
 
 **2. Use the trace and determinant to verify the eigenvalues of $\begin{bmatrix}3&1\\1&3\end{bmatrix}$.**
 
-Reference answer: Trace $=3+3=6$ and determinant $=9-1=8$. The characteristic polynomial is
-$$
-\lambda^2-(\operatorname{tr}A)\lambda+\det A=\lambda^2-6\lambda+8=(\lambda-2)(\lambda-4),
-$$
-so $\lambda=2,4$. Check: the sum $2+4=6$ equals the trace and the product $2\cdot4=8$ equals the determinant, matching the text.
+> **Reference answer**: Trace $=3+3=6$ and determinant $=9-1=8$. The characteristic polynomial is
+> $$
+> \lambda^2-(\operatorname{tr}A)\lambda+\det A=\lambda^2-6\lambda+8=(\lambda-2)(\lambda-4),
+> $$
+> so $\lambda=2,4$. Check: the sum $2+4=6$ equals the trace and the product $2\cdot4=8$ equals the determinant, matching the text.
 
 **3. Why does a $90^\circ$ rotation have no real eigenvector?**
 
-Reference answer: Geometrically, $Q\mathbf{x}$ is perpendicular to $\mathbf{x}$ and of the same length, so a nonzero vector can never be a real multiple of its image. Algebraically,
-$$
-\det(Q-\lambda I)=\begin{vmatrix}-\lambda&-1\\1&-\lambda\end{vmatrix}=\lambda^2+1,
-$$
-and $\lambda^2+1=0$ has no real solution, only $\lambda=\pm i$. Since $Q$ is antisymmetric ($Q^T=-Q$), its eigenvalues must be purely imaginary or zero.
+> **Reference answer**: Geometrically, $Q\mathbf{x}$ is perpendicular to $\mathbf{x}$ and of the same length, so a nonzero vector can never be a real multiple of its image. Algebraically,
+> $$
+> \det(Q-\lambda I)=\begin{vmatrix}-\lambda&-1\\1&-\lambda\end{vmatrix}=\lambda^2+1,
+> $$
+> and $\lambda^2+1=0$ has no real solution, only $\lambda=\pm i$. Since $Q$ is antisymmetric ($Q^T=-Q$), its eigenvalues must be purely imaginary or zero.
 
 **4. A $3\times3$ matrix has eigenvalues $2,2,5$. What are its trace and determinant?**
 
-Reference answer: Trace equals the sum of the eigenvalues: $2+2+5=9$. Determinant equals their product counted with multiplicity: $2\cdot2\cdot5=20$. Both identities hold for every matrix and are the first check when computing.
+> **Reference answer**: Trace equals the sum of the eigenvalues: $2+2+5=9$. Determinant equals their product counted with multiplicity: $2\cdot2\cdot5=20$. Both identities hold for every matrix and are the first check when computing.
 
 **5. Why does $\begin{bmatrix}3&1\\0&3\end{bmatrix}$ have only a one-dimensional eigenspace?**
 
-Reference answer: The only eigenvalue is $\lambda=3$ (double). Solve $(A-3I)x=0$:
-$$
-A-3I=\begin{bmatrix}0&1\\0&0\end{bmatrix},
-$$
-whose only equation is $x_2=0$ with $x_1$ free, so the nullspace is $\operatorname{span}\{(1,0)\}$, of dimension 1. The algebraic multiplicity is 2 but the geometric multiplicity is 1; one independent eigenvector is missing, so the matrix is not diagonalizable.
+> **Reference answer**: The only eigenvalue is $\lambda=3$ (double). Solve $(A-3I)x=0$:
+> $$
+> A-3I=\begin{bmatrix}0&1\\0&0\end{bmatrix},
+> $$
+> whose only equation is $x_2=0$ with $x_1$ free, so the nullspace is $\operatorname{span}\{(1,0)\}$, of dimension 1. The algebraic multiplicity is 2 but the geometric multiplicity is 1; one independent eigenvector is missing, so the matrix is not diagonalizable.
 
 ## How this connects
 

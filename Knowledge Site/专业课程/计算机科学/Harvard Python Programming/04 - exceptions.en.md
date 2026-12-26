@@ -2,7 +2,7 @@
 slug: "04-exceptions"
 title: "Exceptions: Writing Code for the Day Things Go Wrong"
 summary: "CS50P week 3: separate syntax errors from runtime errors, catch ValueError with try / except, understand else and the smallest possible try block, then wrap repeated input validation in a reusable get_int function."
-updatedAt: "2026-11-01"
+updatedAt: "2026-12-26"
 content_type: video-course
 categories: [computer-science]
 tags:
@@ -32,24 +32,15 @@ The chapter first separates two kinds of error: **syntax errors** you made while
 | Time | Topic |
 | --- | --- |
 | 4:07:34 | The week's theme: what counts as an exception |
-| 4:08:05 | Syntax error: an unterminated string literal |
 | 4:09:28 | Syntax errors must be fixed; they cannot be caught |
 | 4:10:36 | `number.py`: the hazard in `int(input(...))` |
-| 4:13:27 | Edge-case testing: 0, negatives, and `cat` |
 | 4:14:09 | `ValueError`: invalid literal for int() |
 | 4:16:05 | `try` / `except ValueError` |
 | 4:19:00 | Can you catch everything with a bare except? (Not advised.) |
 | 4:20:29 | Keep the `try` block around the line that can fail |
-| 4:21:38 | The `NameError` that appears after moving the `print` |
 | 4:25:52 | `try` / `except` / `else`: continue only on success |
 | 4:29:41 | Use `while True` to ask again rather than quit |
-| 4:33:40 | Where to put `break`, and its relation to `return` |
-| 4:36:44 | Both designs are valid: readability vs a minimal try block |
 | 4:37:07 | Packaging `get_int()` |
-| 4:40:39 | Replacing `break` plus `return` with a single `return` |
-| 4:42:48 | `pass`: catch it and stay quiet |
-| 4:48:47 | Adding a `prompt` parameter to `get_int` |
-| 4:51:08 | A preview of `raise` |
 
 ## Two kinds of error
 
@@ -87,6 +78,8 @@ ValueError: invalid literal for int() with base 10: 'cat'
 Runtime errors happen during execution, so they can be anticipated and handled in code.
 
 > **Takeaway:** a syntax error is "you wrote it wrong"; a runtime error is "the world did not behave as you expected".
+
+> **Pitfall**: Syntax errors cannot be caught and must be fixed; runtime errors can be handled in code.
 
 ## try / except
 
@@ -162,6 +155,10 @@ The reason is **assignment happens last**. In `x = int(input(...))`, Python eval
 
 `else` exists precisely for this: **run only when `try` succeeded**.
 
+> **Key takeaway**: `try` / `except` separates risky code from the response to failure.
+
+> **Pitfall**: Do not write a bare `except:`; name the exception types.
+
 ## Asking again in a loop
 
 The program above gives up after one bad input, which is unfriendly. Keep asking:
@@ -204,14 +201,12 @@ def main():
     x = get_int("What's x? ")
     print(f"x is {x}")
 
-
 def get_int(prompt):
     while True:
         try:
             return int(input(prompt))
         except ValueError:
             pass
-
 
 main()
 ```
@@ -266,10 +261,7 @@ One caveat: `isnumeric()` and `int()` do not accept the same inputs. Measured on
 
 ## Chapter summary
 
-- Syntax errors cannot be caught and must be fixed; runtime errors can be handled in code.
 - `ValueError` means "invalid value"; `int("cat")` raises it.
-- `try` / `except` separates risky code from the response to failure.
-- Do not write a bare `except:`; name the exception types.
 - Keep `try` around only the line that can actually fail.
 - Assignment happens last: if the right side fails, the left side never gets a value, and later access raises `NameError`.
 - `else` runs only when `try` succeeded; it belongs to `try`.
@@ -291,34 +283,34 @@ except ValueError:
 print(f"x is {x}")
 ```
 
-Reference answer: it raises `NameError: name 'x' is not defined`. In `x = int(input(...))` the right side is evaluated first: `int("cat")` raises `ValueError`, which aborts the line. The right-hand value never exists, so the assignment never happens and `x` is never created. `except` catches the error but does not assign anything.
-
-Fix it with `else`, so the print runs only on success:
-
-```python
-try:
-    x = int(input("What's x? "))
-except ValueError:
-    print("x is not an integer")
-else:
-    print(f"x is {x}")
-```
+> **Reference answer**: it raises `NameError: name 'x' is not defined`. In `x = int(input(...))` the right side is evaluated first: `int("cat")` raises `ValueError`, which aborts the line. The right-hand value never exists, so the assignment never happens and `x` is never created. `except` catches the error but does not assign anything.
+>
+> Fix it with `else`, so the print runs only on success:
+>
+> ```python
+> try:
+>     x = int(input("What's x? "))
+> except ValueError:
+>     print("x is not an integer")
+> else:
+>     print(f"x is {x}")
+> ```
 
 **2. Is `else` attached to `try` or to `except`? When does it run?**
 
-Reference answer: attached to `try`. It runs only when the `try` block raises no exception at all. If `try` raises a caught exception, the `except` block runs and `else` is skipped; if it raises an uncaught exception, the error propagates and `else` does not run either.
+> **Reference answer**: attached to `try`. It runs only when the `try` block raises no exception at all. If `try` raises a caught exception, the `except` block runs and `else` is skipped; if it raises an uncaught exception, the error propagates and `else` does not run either.
 
 **3. Why is a bare `except:` discouraged?**
 
-Reference answer: a bare `except:` catches every exception, including types you never anticipated. That causes two problems: you do not know what actually happened, so you cannot respond correctly; and it swallows genuine bugs, so the program keeps running while broken. The correct practice is to name the expected exception types, such as `except ValueError`.
+> **Reference answer**: a bare `except:` catches every exception, including types you never anticipated. That causes two problems: you do not know what actually happened, so you cannot respond correctly; and it swallows genuine bugs, so the program keeps running while broken. The correct practice is to name the expected exception types, such as `except ValueError`.
 
 **4. What is wrong with putting `print(f"x is {x}")` inside the `try` block?**
 
-Reference answer: `print` will essentially never raise `ValueError`, so including it widens the "might fail" region and makes it unclear which line is actually being protected. The `try` should cover the smallest region that can raise — normally just `int(input(...))`. That keeps the boundary of error handling explicit and avoids catching the same exception type from unrelated code.
+> **Reference answer**: `print` will essentially never raise `ValueError`, so including it widens the "might fail" region and makes it unclear which line is actually being protected. The `try` should cover the smallest region that can raise — normally just `int(input(...))`. That keeps the boundary of error handling explicit and avoids catching the same exception type from unrelated code.
 
 **5. After converting `number.py` to the `while True` version, why does entering `cat` not terminate the program?**
 
-Reference answer: because `except ValueError` catches the exception. After `try` fails, execution continues to the end of the loop body, the `while True` condition is still true, and the loop prompts again. The loop ends only when `try` succeeds and `else` runs `break`. Since the exception is caught, it no longer propagates out of the program.
+> **Reference answer**: because `except ValueError` catches the exception. After `try` fails, execution continues to the end of the loop body, the `while True` condition is still true, and the loop prompts again. The loop ends only when `try` succeeds and `else` runs `break`. Since the exception is caught, it no longer propagates out of the program.
 
 **6. How could the following `get_int` be improved?**
 
@@ -334,18 +326,18 @@ def get_int():
     return x
 ```
 
-Reference answer: merge `break` and `return` — put `return x` in `else` and the post-loop return disappears:
-
-```python
-def get_int(prompt):
-    while True:
-        try:
-            return int(input(prompt))
-        except ValueError:
-            print("x is not an integer")
-```
-
-`return` both ends the loop and hands back the value. Also, the prompt is hard-coded, so the function can only ask for `x`; adding a `prompt` parameter makes it reusable for any variable. If the repeated message is unwanted, the `except` block can become `pass`.
+> **Reference answer**: merge `break` and `return` — put `return x` in `else` and the post-loop return disappears:
+>
+> ```python
+> def get_int(prompt):
+>     while True:
+>         try:
+>             return int(input(prompt))
+>         except ValueError:
+>             print("x is not an integer")
+> ```
+>
+> `return` both ends the loop and hands back the value. Also, the prompt is hard-coded, so the function can only ask for `x`; adding a `prompt` parameter makes it reusable for any variable. If the repeated message is unwanted, the `except` block can become `pass`.
 
 ## Relation to neighbouring chapters
 

@@ -2,7 +2,7 @@
 slug: 01-real-numbers
 title: "Where the Real Numbers Begin: From the IVT to Ordered Fields"
 summary: "Starting from the intermediate value theorem, we ask which property of the reals the proof actually needs. We build addition, multiplication and order on the rationals, check that the operations are well defined, then abstract the axioms of a field and an ordered field and prove two basic results."
-updatedAt: 2026-11-01
+updatedAt: 2026-12-26
 content_type: video-course
 categories: [mathematics]
 tags: [real-analysis, ordered-fields, rational-numbers, proof]
@@ -40,7 +40,6 @@ The answer to the third question is the spine of the lecture. The reals $\mathbb
 
 | Time | Topic |
 | --- | --- |
-| 0:00 | Course logistics: 10 weekly problem sets, a midterm, a final; 50% / 20% / 30% |
 | 4:36 | Two goals: writing proofs, proving theorems; the IVT as the running example |
 | 8:40 | Why intuition is insufficient; which property of the reals is needed |
 | 11:18 | The answer: a complete ordered field; notation $\mathbb N,\mathbb Z,\mathbb Q$ |
@@ -56,7 +55,7 @@ The answer to the third question is the spine of the lecture. The reals $\mathbb
 
 - Natural numbers $\mathbb N=\{1,2,3,\dots\}$. In this course they start at $1$; zero is not included.
 - Integers $\mathbb Z=\{0,\pm1,\pm2,\pm3,\dots\}$.
-- Rationals $\mathbb Q=\{\,m/n : m\in\mathbb Z,\ n\in\mathbb N\,\}$.
+- Rationals $\mathbb Q=\left\{\,\dfrac{m}{n} : m\in\mathbb Z,\ n\in\mathbb N\,\right\}$.
 
 The denominator is taken from $\mathbb N$, so it is always positive; comparisons never need a sign discussion.
 
@@ -64,7 +63,7 @@ The denominator is taken from $\mathbb N$, so it is always positive; comparisons
 
 ### Representation and equality
 
-A rational is written as a quotient $m/n$, but the presentation is not unique: $\dfrac{1}{2}=\dfrac{2}{4}=\dfrac{3}{6}$. Two quotients denote the same rational exactly when cross-multiplication agrees:
+A rational is written as a quotient $\dfrac{m}{n}$, but the presentation is not unique: $\dfrac{1}{2}=\dfrac{2}{4}=\dfrac{3}{6}$. Two quotients denote the same rational exactly when cross-multiplication agrees:
 
 $$
 \frac{m_1}{n_1}=\frac{m_2}{n_2}
@@ -100,40 +99,40 @@ If negative denominators were allowed, the sign would need special care. Taking 
 
 Defining an operation is not just writing a formula; one must prove that **the result does not depend on the chosen representatives**.
 
-**Claim.** If
-$$
-\frac{m_1}{n_1}=\frac{m_2}{n_2},
-\qquad
-\frac{p_1}{q_1}=\frac{p_2}{q_2},
-$$
-then
-$$
-\frac{m_1}{n_1}\cdot\frac{p_1}{q_1}
-=
-\frac{m_2}{n_2}\cdot\frac{p_2}{q_2}.
-$$
+> **Proposition**: If
+> $$
+> \frac{m_1}{n_1}=\frac{m_2}{n_2},
+> \qquad
+> \frac{p_1}{q_1}=\frac{p_2}{q_2},
+> $$
+> then
+> $$
+> \frac{m_1}{n_1}\cdot\frac{p_1}{q_1}
+> =
+> \frac{m_2}{n_2}\cdot\frac{p_2}{q_2}.
+> $$
 
-**Proof.** Cross-multiplying the hypotheses gives
-
-$$
-m_1n_2=m_2n_1,
-\qquad
-p_1q_2=p_2q_1 .
-$$
-
-Multiply the two equalities:
-
-$$
-(m_1n_2)(p_1q_2)=(m_2n_1)(p_2q_1).
-$$
-
-Rearranging factors (commutativity and associativity of integer multiplication):
-
-$$
-(m_1p_1)(n_2q_2)=(m_2p_2)(n_1q_1).
-$$
-
-By the criterion for equality of rationals, the two products denote the same rational. $\square$
+> **Proof**: Cross-multiplying the hypotheses gives
+>
+> $$
+> m_1n_2=m_2n_1,
+> \qquad
+> p_1q_2=p_2q_1 .
+> $$
+>
+> Multiply the two equalities:
+>
+> $$
+> (m_1n_2)(p_1q_2)=(m_2n_1)(p_2q_1).
+> $$
+>
+> Rearranging factors (commutativity and associativity of integer multiplication):
+>
+> $$
+> (m_1p_1)(n_2q_2)=(m_2p_2)(n_1q_1).
+> $$
+>
+> By the criterion for equality of rationals, the two products denote the same rational. $\square$
 
 The proof for addition is identical in structure, only messier to write; the lecture chooses multiplication purely because it is shorter on the board.
 
@@ -175,28 +174,28 @@ It looks bland, but it is the only axiom that permits expanding a product or fac
 
 The axioms guarantee that a zero element **exists**, not that it is **unique**. The theorem supplies that.
 
-**Theorem.** In any field $F$, the additive identity is unique.
+> **Theorem**: In any field $F$, the additive identity is unique.
 
-**Proof.** Let $0_1$ and $0_2$ both be additive identities, so for every $x$,
-
-$$
-0_1+x=x,
-\qquad
-0_2+x=x .
-$$
-
-Compute the single expression $0_1+0_2$ in two ways:
-
-- Treat $0_2$ as the "arbitrary $x$" and use that $0_1$ is an identity: $0_1+0_2=0_2$.
-- First commute, treat $0_1$ as $x$, and use that $0_2$ is an identity: $0_2+0_1=0_1$.
-
-By commutativity $0_1+0_2=0_2+0_1$, hence
-
-$$
-0_2=0_1+0_2=0_2+0_1=0_1 .
-$$
-
-So $0_1=0_2$. $\square$
+> **Proof**: Let $0_1$ and $0_2$ both be additive identities, so for every $x$,
+>
+> $$
+> 0_1+x=x,
+> \qquad
+> 0_2+x=x .
+> $$
+>
+> Compute the single expression $0_1+0_2$ in two ways:
+>
+> - Treat $0_2$ as the "arbitrary $x$" and use that $0_1$ is an identity: $0_1+0_2=0_2$.
+> - First commute, treat $0_1$ as $x$, and use that $0_2$ is an identity: $0_2+0_1=0_1$.
+>
+> By commutativity $0_1+0_2=0_2+0_1$, hence
+>
+> $$
+> 0_2=0_1+0_2=0_2+0_1=0_1 .
+> $$
+>
+> So $0_1=0_2$. $\square$
 
 Three lines, but the pattern is the standard one: **find an expression that involves both objects and can be evaluated in two ways**. The lecturer notes that this style takes time to learn; struggling at first is normal.
 
@@ -206,7 +205,7 @@ The same argument, with the same skeleton, shows that additive inverses, multipl
 
 - $\mathbb Q$ is a field: addition, multiplication and order satisfy all axioms.
 - $\mathbb N$ is **not**: it does not even contain the additive identity $0$, and most elements have no additive inverse.
-- $\mathbb Z$ is **not**: it comes close but fails on multiplicative inverses. Take $2\in\mathbb Z$; if $u$ satisfied $2u=1$ then $u=\dfrac{1}{2}$, and $1/2\notin\mathbb Z$.
+- $\mathbb Z$ is **not**: it comes close but fails on multiplicative inverses. Take $2\in\mathbb Z$; if $u$ satisfied $2u=1$ then $u=\dfrac{1}{2}$, and $\dfrac{1}{2}\notin\mathbb Z$.
 
 The examples show a pattern: $\mathbb N\to\mathbb Z$ adds additive inverses, $\mathbb Z\to\mathbb Q$ adds multiplicative inverses. Each step fills in a missing kind of number.
 
@@ -239,41 +238,45 @@ These axioms generate the familiar rules of inequalities. For instance $x>0$ imp
 
 ## Theorem: multiplying an inequality by a positive number
 
-**Theorem.** Let $F$ be an ordered field, $x<y$ and $z>0$. Then $xz<yz$.
+> **Theorem**: Let $F$ be an ordered field, $x<y$ and $z>0$. Then $xz<yz$.
 
-**Proof.** Reduce the goal to the two compatibility axioms.
-
-First, rewrite. Adding $-(xz)$ to both sides and using compatibility with addition,
-
-$$
-xz<yz
-\iff
-xz+(-xz)<yz+(-xz)
-\iff
-0<yz-xz .
-$$
-
-Second, factor out $z$ with distributivity:
-
-$$
-yz-xz=(y-x)z .
-$$
-
-Third, determine the sign of $y-x$. From $x<y$, add $-x$ to both sides:
-
-$$
-0<y-x .
-$$
-
-Fourth, $y-x>0$ and $z>0$, so compatibility with multiplication gives
-
-$$
-(y-x)z>0 .
-$$
-
-Hence $0<yz-xz$, that is $xz<yz$. $\square$
+> **Proof**: Reduce the goal to the two compatibility axioms.
+>
+> First, rewrite. Adding $-(xz)$ to both sides and using compatibility with addition,
+>
+> $$
+> xz<yz
+> \iff
+> xz+(-xz)<yz+(-xz)
+> \iff
+> 0<yz-xz .
+> $$
+>
+> Second, factor out $z$ with distributivity:
+>
+> $$
+> yz-xz=(y-x)z .
+> $$
+>
+> Third, determine the sign of $y-x$. From $x<y$, add $-x$ to both sides:
+>
+> $$
+> 0<y-x .
+> $$
+>
+> Fourth, $y-x>0$ and $z>0$, so compatibility with multiplication gives
+>
+> $$
+> (y-x)z>0 .
+> $$
+>
+> Hence $0<yz-xz$, that is $xz<yz$. $\square$
 
 Nothing in this proof is "obvious": each line invokes a named axiom — additive compatibility, distributivity, additive compatibility again, multiplicative compatibility. That is the point of the axiomatic style: the conclusion no longer rests on a picture but follows mechanically from a short list of rules.
+
+> **Key takeaway**: Two threads organise the real numbers: first use ordered-field axioms for arithmetic and order, checking well-definedness before defining any operation; then use completeness to pass beyond the gaps of $\mathbb Q$.
+
+> **Pitfall**: A multiplicative inverse is required only for nonzero elements, so $0$ has none; well-definedness cannot be checked by replacing just one representative — both fractions must change simultaneously.
 
 ## What this lecture establishes
 
@@ -284,39 +287,39 @@ Nothing in this proof is "obvious": each line invokes a named axiom — additive
 - $\mathbb Q$ is an ordered field; $\mathbb N$ and $\mathbb Z$ are not fields.
 - In an ordered field, $x<y$ and $z>0$ imply $xz<yz$; multiplying by a negative reverses the inequality.
 
-## Comprehension check
+## Check Your Understanding
 
 **1. Why must both factors change representatives when checking that multiplication is well defined? Why is changing only one not enough?**
 
-Reference answer: Multiplication maps a pair of equivalence classes to a third class, and the formula is written on representatives: $[\dfrac{m_1}{n_1}]\cdot[\dfrac{p_1}{q_1}]=[\dfrac{m_1p_1}{n_1q_1}]$. Well definedness requires that any choice of representatives from the two classes gives the same resulting class. Changing one factor only shows independence from the first factor's representative; it says nothing about the second, nor about the case where both change at once. Only when both slots may be replaced freely does the formula define an operation on classes rather than on presentations.
+> **Reference answer**: Multiplication maps a pair of equivalence classes to a third class, and the formula is written on representatives: $[\dfrac{m_1}{n_1}]\cdot[\dfrac{p_1}{q_1}]=[\dfrac{m_1p_1}{n_1q_1}]$. Well definedness requires that any choice of representatives from the two classes gives the same resulting class. Changing one factor only shows independence from the first factor's representative; it says nothing about the second, nor about the case where both change at once. Only when both slots may be replaced freely does the formula define an operation on classes rather than on presentations.
 
 **2. Imitate the proof that the zero element is unique to prove that additive inverses are unique.**
 
-Reference answer: Let $x$ have additive inverses $u$ and $v$, so $x+u=0$ and $x+v=0$. Compute $u$:
-
-$$
-u=u+0=u+(x+v)=(u+x)+v=0+v=v .
-$$
-
-The steps use, in order: $0$ is the identity, $x+v=0$, associativity, $u+x=x+u=0$, and $0$ is the identity. Hence $u=v$. The skeleton is identical to the zero-element proof: build one expression and simplify it two ways.
+> **Reference answer**: Let $x$ have additive inverses $u$ and $v$, so $x+u=0$ and $x+v=0$. Compute $u$:
+>
+> $$
+> u=u+0=u+(x+v)=(u+x)+v=0+v=v .
+> $$
+>
+> The steps use, in order: $0$ is the identity, $x+v=0$, associativity, $u+x=x+u=0$, and $0$ is the identity. Hence $u=v$. The skeleton is identical to the zero-element proof: build one expression and simplify it two ways.
 
 **3. Why are the integers not a field? Name the axiom that fails and give a counterexample.**
 
-Reference answer: The multiplicative inverse axiom fails. A field requires an inverse for every nonzero element. Take $2\ne0$ in $\mathbb Z$; if $u\in\mathbb Z$ satisfied $2u=1$, then $u=\dfrac{1}{2}$, which is not an integer. So $2$ has no multiplicative inverse in $\mathbb Z$. ($\mathbb N$ fails even earlier — it lacks the additive identity.)
+> **Reference answer**: The multiplicative inverse axiom fails. A field requires an inverse for every nonzero element. Take $2\ne0$ in $\mathbb Z$; if $u\in\mathbb Z$ satisfied $2u=1$, then $u=\dfrac{1}{2}$, which is not an integer. So $2$ has no multiplicative inverse in $\mathbb Z$. ($\mathbb N$ fails even earlier — it lacks the additive identity.)
 
 **4. Suppose $x<y$ and $z<0$. Prove $xz>yz$ — the inequality reverses.**
 
-Reference answer: First determine signs. From $z<0$, add $-z$ to both sides to get $0<-z$, i.e. $-z>0$. From $x<y$ get $y-x>0$. The product of two positive elements is positive:
-
-$$
-(y-x)(-z)>0 .
-$$
-
-Expand: $(y-x)(-z)=-(y-x)z=xz-yz$. Hence $xz-yz>0$, i.e. $xz>yz$. The trick is to translate "multiply by a negative" into "multiply by the positive $-z$, then negate", which is exactly why the direction flips.
+> **Reference answer**: First determine signs. From $z<0$, add $-z$ to both sides to get $0<-z$, i.e. $-z>0$. From $x<y$ get $y-x>0$. The product of two positive elements is positive:
+>
+> $$
+> (y-x)(-z)>0 .
+> $$
+>
+> Expand: $(y-x)(-z)=-(y-x)z=xz-yz$. Hence $xz-yz>0$, i.e. $xz>yz$. The trick is to translate "multiply by a negative" into "multiply by the positive $-z$, then negate", which is exactly why the direction flips.
 
 **5. The rationals satisfy every ordered-field axiom. Why is that still not enough to prove the IVT?**
 
-Reference answer: The IVT needs **completeness** — every nonempty subset of $\mathbb R$ bounded above has a least upper bound. $\mathbb Q$ is an ordered field but has gaps: no rational $c$ satisfies $c^2=2$. Consider $f(x)=x^2-2$ on $\mathbb Q$. It takes $-1<0$ at $x=1$ and $2>0$ at $x=2$, and as a polynomial it is continuous on $\mathbb Q$, yet $x^2=2$ has no solution in $\mathbb Q$, so no $c\in\mathbb Q$ gives $f(c)=0$. Thus "continuous with opposite signs at the endpoints" does not suffice; one must also assume the number system has no gaps. Note: this standard counterexample is supplied for context, not developed in the lecture; it is precisely the situation that completeness rules out.
+> **Reference answer**: The IVT needs **completeness** — every nonempty subset of $\mathbb R$ bounded above has a least upper bound. $\mathbb Q$ is an ordered field but has gaps: no rational $c$ satisfies $c^2=2$. Consider $f(x)=x^2-2$ on $\mathbb Q$. It takes $-1<0$ at $x=1$ and $2>0$ at $x=2$, and as a polynomial it is continuous on $\mathbb Q$, yet $x^2=2$ has no solution in $\mathbb Q$, so no $c\in\mathbb Q$ gives $f(c)=0$. Thus "continuous with opposite signs at the endpoints" does not suffice; one must also assume the number system has no gaps. Note: this standard counterexample is supplied for context, not developed in the lecture; it is precisely the situation that completeness rules out.
 
 ## Relation to neighbouring lectures
 

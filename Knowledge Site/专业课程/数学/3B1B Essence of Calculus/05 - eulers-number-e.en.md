@@ -2,7 +2,7 @@
 slug: "05-eulers-number-e"
 title: "Why e Is Special: The Function Equal to Its Own Derivative"
 summary: "Every exponential has a derivative proportional to itself, and the constant of proportionality depends on the base: 0.6931 for base 2, 2.079 for base 8. Exactly one base makes that constant equal to 1, and that number is e."
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 categories: [mathematics]
 tags: [exponential-function, eulers-number, derivative, natural-log]
@@ -25,6 +25,8 @@ $$
 $$
 
 Other bases also have derivatives proportional to themselves, but the constant is not 1. For base 2 it is 0.6931, for base 3 it is 1.0986, for base 8 it is 2.079. Those numbers look arbitrary; they are all the same thing — **the natural logarithm of the base**.
+
+> **Key takeaway**: An exponential turns addition in the exponent into multiplication of outputs: $a^{t+dt}=a^t a^{dt}$, so its derivative is always proportional to itself; the unique base making the constant 1 is $e$, so $(e^t)'=e^t$.
 
 ## Timeline
 
@@ -185,33 +187,33 @@ In general, the derivative of $e^{ct}$ is $c\,e^{ct}$.
 
 ### Every base is a power of $e$
 
-What follows is pure algebra. Any positive $a$ can be written as
-
-$$
-a = e^{\ln a},
-$$
-
-which is just the definition of the natural logarithm: $\ln a$ answers "what power of $e$ gives $a$?"
-
-Therefore
-
-$$
-a^t = \left(e^{\ln a}\right)^t = e^{(\ln a)\,t} .
-$$
-
-Apply the result above with $c = \ln a$:
-
-$$
-\frac{d}{dt}a^t = (\ln a)\, a^t .
-$$
-
-The mystery constant is $\ln a$. Check:
-
-- $\ln 2 \approx 0.6931$ ✓
-- $\ln 3 \approx 1.0986$ ✓
-- $\ln 8 = 3\ln 2 \approx 2.079$ ✓ (which explains the factor of three)
-
-Three puzzles dissolved at once. The "mystery constant" is nothing but the natural logarithm of the base.
+> **Derivation**: What follows is pure algebra. Any positive $a$ can be written as
+>
+> $$
+> a = e^{\ln a},
+> $$
+>
+> which is just the definition of the natural logarithm: $\ln a$ answers "what power of $e$ gives $a$?"
+>
+> Therefore
+>
+> $$
+> a^t = \left(e^{\ln a}\right)^t = e^{(\ln a)\,t} .
+> $$
+>
+> Apply the result above with $c = \ln a$:
+>
+> $$
+> \frac{d}{dt}a^t = (\ln a)\, a^t .
+> $$
+>
+> The mystery constant is $\ln a$. Check:
+>
+> - $\ln 2 \approx 0.6931$ ✓
+> - $\ln 3 \approx 1.0986$ ✓
+> - $\ln 8 = 3\ln 2 \approx 2.079$ ✓ (which explains the factor of three)
+>
+> Three puzzles dissolved at once. The "mystery constant" is nothing but the natural logarithm of the base.
 
 ## Why everything is written as $e^{ct}$
 
@@ -226,6 +228,8 @@ Consider a broad class of phenomena: some quantity whose rate of change is propo
 In every such case the function describing the quantity over time is an exponential. Written as $e^{ct}$, the constant $c$ **is exactly the proportionality between the quantity and its rate of change**.
 
 In other words, $2^t$ and $e^{(\ln 2)t}$ describe the same curve and are fully equivalent; the second simply puts "how fast is this growing" on the surface, while the first hides it inside the base.
+
+> **Pitfall**: "$2^t$ doubles every day, so it grows twofold per second" is wrong: the proportionality constant depends on the time unit; for base $a$ it is $\ln a$, and writing $e^{ct}$ makes $c$ directly readable as the rate.
 
 ## What this lecture establishes
 
@@ -242,20 +246,20 @@ In other words, $2^t$ and $e^{(\ln 2)t}$ describe the same curve and are fully e
 
 **1. Why is the reasoning "2^t doubles every day, so its derivative is itself" wrong?**
 
-Answer: it computes the difference quotient with step size 1, $\dfrac{2^{t+1}-2^t}{1} = 2^t$, whereas a derivative takes the step to zero. That $2^t$ is the average growth rate over the whole day; since the instantaneous rate rises throughout the interval, the average sits above the value at the start. Shrinking the step stabilizes the ratio at $0.6931 \times 2^t$, somewhat smaller than the function itself.
+> **Reference answer**: it computes the difference quotient with step size 1, $\dfrac{2^{t+1}-2^t}{1} = 2^t$, whereas a derivative takes the step to zero. That $2^t$ is the average growth rate over the whole day; since the instantaneous rate rises throughout the interval, the average sits above the value at the start. Shrinking the step stabilizes the ratio at $0.6931 \times 2^t$, somewhat smaller than the function itself.
 
 **2. What role does $a^{t+dt}=a^t \cdot a^{dt}$ play in the derivation?**
 
-Answer: it converts "the input grew a little" into "the output was multiplied by a factor near 1," which lets the difference quotient factor out $a^t$. After factoring, the part depending on $t$ separates from the part depending on $dt$, and the latter tends to a constant as $dt \to 0$. Without this property there is no way to prove that the derivative is proportional to the function, and hence no way to define $e$.
+> **Reference answer**: it converts "the input grew a little" into "the output was multiplied by a factor near 1," which lets the difference quotient factor out $a^t$. After factoring, the part depending on $t$ separates from the part depending on $dt$, and the latter tends to a constant as $dt \to 0$. Without this property there is no way to prove that the derivative is proportional to the function, and hence no way to define $e$.
 
 **3. Why say that $e$ is *defined* as the base making the constant 1, rather than as the number 2.71828?**
 
-Answer: 2.71828 is a numerical manifestation, exactly as 3.14159 is for $\pi$. The essential property of $e$ is $\frac{d}{dt}e^t = e^t$; natural logarithms, the derivative of $e^{ct}$, and the compound-interest limit all follow from it. Defining it by its decimal value first would leave unexplained why that particular value has the property; defining it by the property pins down a unique base whose value is then determined.
+> **Reference answer**: 2.71828 is a numerical manifestation, exactly as 3.14159 is for $\pi$. The essential property of $e$ is $\dfrac{d}{dt}e^t = e^t$; natural logarithms, the derivative of $e^{ct}$, and the compound-interest limit all follow from it. Defining it by its decimal value first would leave unexplained why that particular value has the property; defining it by the property pins down a unique base whose value is then determined.
 
 **4. Why is the constant for base 8 exactly three times the constant for base 2?**
 
-Answer: because $8 = 2^3$, so $\ln 8 = \ln(2^3) = 3\ln 2$. Since the constant is the natural log of the base, the constant for base 8 is three times that for base 2. This also shows the constants vary logarithmically with the base rather than linearly.
+> **Reference answer**: because $8 = 2^3$, so $\ln 8 = \ln(2^3) = 3\ln 2$. Since the constant is the natural log of the base, the constant for base 8 is three times that for base 2. This also shows the constants vary logarithmically with the base rather than linearly.
 
 **5. Why do applications prefer the form $e^{ct}$?**
 
-Answer: because $c$ is directly the proportionality between the rate of change and the quantity itself. In population growth, cooling, and compound interest, the model's raw content is usually "the rate is proportional to the amount," with a known coefficient. Written as $e^{ct}$, that coefficient appears untouched in the exponent and can be read off immediately; written as $a^t$, it is buried and requires a $\ln a$ conversion to recover.
+> **Reference answer**: because $c$ is directly the proportionality between the rate of change and the quantity itself. In population growth, cooling, and compound interest, the model's raw content is usually "the rate is proportional to the amount," with a known coefficient. Written as $e^{ct}$, that coefficient appears untouched in the exponent and can be read off immediately; written as $a^t$, it is buried and requires a $\ln a$ conversion to recover.

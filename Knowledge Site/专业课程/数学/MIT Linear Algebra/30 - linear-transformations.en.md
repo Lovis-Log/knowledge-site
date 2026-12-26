@@ -2,7 +2,7 @@
 slug: "30-linear-transformations"
 title: "Linear Transformations and Their Matrices: Transformation First, Coordinates Second"
 summary: "A linear transformation is a coordinate-free map preserving addition and scaling; once input and output bases are chosen it becomes a matrix, whose j-th column is the coordinate vector of T(v_j)."
-updatedAt: "2026-10-31"
+updatedAt: "2026-12-26"
 content_type: "video-course"
 tags:
   - "linear-algebra"
@@ -31,20 +31,13 @@ A matrix is not a table of numbers that appears from nowhere. It depends on the 
 | Time | Topic |
 | --- | --- |
 | 0:07 | Linear transformations: looking at the whole space |
-| 1:39 | Example one: projection onto a line |
 | 5:37 | Example two: translation, which is not linear |
-| 7:53 | The zero vector must map to zero |
 | 10:35 | Example three: rotation |
-| 13:38 | Example four: a transformation given by a matrix |
 | 15:04 | How a matrix acts on every vector |
-| 20:30 | Every linear transformation comes from a matrix |
 | 23:58 | The input basis determines the matrix |
 | 26:21 | Coordinates come from a basis |
-| 30:09 | The general map from $\mathbb{R}^n$ to $\mathbb{R}^m$ |
 | 32:37 | A basis that simplifies the projection matrix |
-| 36:58 | An eigenvector basis makes the matrix diagonal |
 | 38:49 | Projection onto the 45 degree line |
-| 46:04 | Differentiation as a linear transformation |
 | 48:10 | The matrix of differentiation in a polynomial basis |
 
 ## What makes a transformation linear
@@ -73,7 +66,7 @@ $$
 T(0)=0.
 $$
 
-Proof: take $v=0$ and $c=3$. Then $T(0)=T(3\cdot0)=3T(0)$, so $2T(0)=0$, hence $T(0)=0$.
+> **Proof**: take $v=0$ and $c=3$. Then $T(0)=T(3\cdot0)=3T(0)$, so $2T(0)=0$, hence $T(0)=0$.
 
 This is the fastest test for non-linearity: if the origin moves, the map cannot be linear.
 
@@ -112,6 +105,12 @@ T(-v)=\lVert -v\rVert=\lVert v\rVert\neq -T(v).
 $$
 
 Scaling by a negative number fails, so it is not linear.
+
+Drag the transformed basis vectors î′ and ĵ′ to watch the grid deform, and see how the signed area $\det A$ and the real eigen-directions change with the matrix.
+
+```interactive
+scene: linear-transform
+```
 
 ## The linear transformations matrices produce
 
@@ -246,7 +245,7 @@ $$
 
 Both standard basis vectors land on the line, as projection requires.
 
-One transformation, two matrices: $\operatorname{diag}(1,0)$ in the eigenvector basis, $\frac12\begin{bmatrix}1&1\\1&1\end{bmatrix}$ in the standard basis. The matrix changes; the transformation does not.
+One transformation, two matrices: $\operatorname{diag}(1,0)$ in the eigenvector basis, $\dfrac{1}{2}\begin{bmatrix}1&1\\1&1\end{bmatrix}$ in the standard basis. The matrix changes; the transformation does not.
 
 ## Example two: differentiation is linear
 
@@ -299,12 +298,16 @@ The row-by-column rule for matrix multiplication is not an arbitrary convention.
 
 ## Common mistakes
 
+> **Pitfall**: Treating translation or length as linear, believing a matrix is uniquely tied to a transformation without specifying both bases, or confusing a vector with its coordinates.
+
 1. **Treating a translation as linear.** It moves the origin, violating $T(0)=0$.
 2. **Believing the matrix is unique.** A matrix depends on the basis; one transformation has many matrices.
 3. **Specifying only the input basis.** Constructing the matrix needs both bases; the output basis determines how columns are read off.
 4. **Confusing a vector with its coordinates.** A vector is a geometric object; coordinates are its coefficients in a chosen basis.
 
 ## Takeaways
+
+> **Key takeaway**: A linear transformation preserves addition and scaling, so $T(\mathbf{0})=\mathbf{0}$; images of a basis determine it, and column $j$ of its matrix is the output-basis coordinates of $T(\mathbf{v}_j)$.
 
 - A linear transformation preserves addition and scaling, hence all linear combinations.
 - Linearity forces $T(0)=0$; translation and length are not linear.
@@ -317,35 +320,35 @@ The row-by-column rule for matrix multiplication is not an arbitrary convention.
 
 **1. Prove $T(0)=0$ from the definition, and explain why translation fails it.**
 
-Reference answer: Apply the scaling axiom $T(cv)=c\,T(v)$ with $c=0$ and any $v$: $T(0)=0\cdot T(v)=\mathbf{0}$. Equivalently, $T(0)=T(0+0)=T(0)+T(0)$, and subtracting $T(0)$ from both sides gives $T(0)=0$. Translation $T(v)=v+v_0$ sends the zero vector to $T(0)=v_0$; whenever $v_0\ne0$ we get $T(0)\ne0$, violating this necessary condition, so translation is not linear. This is exactly why affine maps need an extra coordinate to be written as matrices.
+> **Reference answer**: Apply the scaling axiom $T(cv)=c\,T(v)$ with $c=0$ and any $v$: $T(0)=0\cdot T(v)=\mathbf{0}$. Equivalently, $T(0)=T(0+0)=T(0)+T(0)$, and subtracting $T(0)$ from both sides gives $T(0)=0$. Translation $T(v)=v+v_0$ sends the zero vector to $T(0)=v_0$; whenever $v_0\ne0$ we get $T(0)\ne0$, violating this necessary condition, so translation is not linear. This is exactly why affine maps need an extra coordinate to be written as matrices.
 
 **2. Why does "take the length" satisfy the rule for $c=2$ but fail for $c=-2$?**
 
-Reference answer: $T(v)=\lVert v\rVert$ gives $T(cv)=\lVert cv\rVert=|c|\,\lVert v\rVert=|c|\,T(v)$. For $c=2>0$ we have $|c|=c$, so $T(2v)=2T(v)$ holds. For $c=-2<0$ we get $T(-2v)=2\lVert v\rVert$, whereas $-2T(v)=-2\lVert v\rVert$; these agree only when $\lVert v\rVert=0$. The failure is precisely the negative-scaling case: a linear map must track direction, while length forgets the sign. It also violates $T(-v)=-T(v)$.
+> **Reference answer**: $T(v)=\lVert v\rVert$ gives $T(cv)=\lVert cv\rVert=|c|\,\lVert v\rVert=|c|\,T(v)$. For $c=2>0$ we have $|c|=c$, so $T(2v)=2T(v)$ holds. For $c=-2<0$ we get $T(-2v)=2\lVert v\rVert$, whereas $-2T(v)=-2\lVert v\rVert$; these agree only when $\lVert v\rVert=0$. The failure is precisely the negative-scaling case: a linear map must track direction, while length forgets the sign. It also violates $T(-v)=-T(v)$.
 
 **3. Why does knowing the images of a basis determine $T$ on every vector?**
 
-Reference answer: Let $v_1,\dots,v_n$ be a basis, so every $v$ has a unique expansion $v=\sum_jc_jv_j$. By linearity (splitting a finite sum and pulling out scalars),
-$$
-T(v)=T\Big(\sum_jc_jv_j\Big)=\sum_jc_jT(v_j).
-$$
-The coefficients $c_j$ come from the coordinates of $v$ and the $T(v_j)$ are known, so $T(v)$ is completely determined. This also explains why an $m\times n$ transformation needs only $mn$ numbers — each basis vector contributes $m$ output coordinates.
+> **Reference answer**: Let $v_1,\dots,v_n$ be a basis, so every $v$ has a unique expansion $v=\sum_jc_jv_j$. By linearity (splitting a finite sum and pulling out scalars),
+> $$
+> T(v)=T\Big(\sum_jc_jv_j\Big)=\sum_jc_jT(v_j).
+> $$
+> The coefficients $c_j$ come from the coordinates of $v$ and the $T(v_j)$ are known, so $T(v)$ is completely determined. This also explains why an $m\times n$ transformation needs only $mn$ numbers — each basis vector contributes $m$ output coordinates.
 
 **4. For the $45^\circ$ projection, what matrices arise in the eigenvector basis and in the standard basis, and why are they similar?**
 
-Reference answer: In the eigenvector basis $v_1=\frac1{\sqrt2}(1,1)^T$, $v_2=\frac1{\sqrt2}(1,-1)^T$ we have $T(v_1)=v_1$ and $T(v_2)=0$, so the matrix is $\operatorname{diag}(1,0)$. In the standard basis the projection matrix is
-$$
-P=\frac{aa^{\mathsf T}}{a^{\mathsf T}a}=\frac12\begin{bmatrix}1&1\\1&1\end{bmatrix}.
-$$
-They are similar because they are matrices of the **same** transformation in different bases: with $S=[v_1\ v_2]$ the matrix whose columns are the eigenvectors, the matrix in the new basis is $S^{-1}PS=\operatorname{diag}(1,0)$, equivalently $P=S\operatorname{diag}(1,0)S^{-1}$. The similarity invariants agree: trace $1$, determinant $0$, eigenvalues $1$ and $0$.
+> **Reference answer**: In the eigenvector basis $v_1=\dfrac{1}{\sqrt2}(1,1)^T$, $v_2=\dfrac{1}{\sqrt2}(1,-1)^T$ we have $T(v_1)=v_1$ and $T(v_2)=0$, so the matrix is $\operatorname{diag}(1,0)$. In the standard basis the projection matrix is
+> $$
+> P=\frac{aa^{\mathsf T}}{a^{\mathsf T}a}=\frac12\begin{bmatrix}1&1\\1&1\end{bmatrix}.
+> $$
+> They are similar because they are matrices of the **same** transformation in different bases: with $S=[v_1\ v_2]$ the matrix whose columns are the eigenvectors, the matrix in the new basis is $S^{-1}PS=\operatorname{diag}(1,0)$, equivalently $P=S\operatorname{diag}(1,0)S^{-1}$. The similarity invariants agree: trace $1$, determinant $0$, eigenvalues $1$ and $0$.
 
 **5. What is the null space of the derivative matrix $\begin{bmatrix}0&1&0\\0&0&2\end{bmatrix}$, and what does it correspond to among polynomials?**
 
-Reference answer: Solve $Dc=0$:
-$$
-\begin{bmatrix}0&1&0\\0&0&2\end{bmatrix}\begin{bmatrix}c_1\\c_2\\c_3\end{bmatrix}=\begin{bmatrix}c_2\\2c_3\end{bmatrix}=\begin{bmatrix}0\\0\end{bmatrix},
-$$
-so $c_2=0$, $c_3=0$, and $c_1$ is free. The null space is $\operatorname{span}\{(1,0,0)^T\}$ of dimension $1=3-\operatorname{rank}D=3-2$. In polynomial space $(c_1,0,0)$ corresponds to the constant polynomial $p(x)=c_1$, whose derivative vanishes. The null space is therefore exactly the subspace of constant functions, matching the calculus fact that a function has zero derivative precisely when it is constant.
+> **Reference answer**: Solve $Dc=0$:
+> $$
+> \begin{bmatrix}0&1&0\\0&0&2\end{bmatrix}\begin{bmatrix}c_1\\c_2\\c_3\end{bmatrix}=\begin{bmatrix}c_2\\2c_3\end{bmatrix}=\begin{bmatrix}0\\0\end{bmatrix},
+> $$
+> so $c_2=0$, $c_3=0$, and $c_1$ is free. The null space is $\operatorname{span}\{(1,0,0)^T\}$ of dimension $1=3-\operatorname{rank}D=3-2$. In polynomial space $(c_1,0,0)$ corresponds to the constant polynomial $p(x)=c_1$, whose derivative vanishes. The null space is therefore exactly the subspace of constant functions, matching the calculus fact that a function has zero derivative precisely when it is constant.
 
 ## How this connects to the course
 
