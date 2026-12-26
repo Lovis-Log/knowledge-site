@@ -221,28 +221,25 @@ export function extractCardTitle(
   return FAVORITE_CARD_KIND_LABELS[kind].zh;
 }
 
-export function extractCardExcerpt(element: Element, label: string): string {
+export function extractCardExcerpt(element: Element, label: string, bodyText?: string): string {
   const explicit = element.getAttribute("data-card-excerpt")?.trim();
   if (explicit) return normalizeCardText(explicit, CARD_EXCERPT_MAX);
 
-  const body = extractReadableCardText(element, { skipHead: true, skipFold: true });
+  const body = bodyText ?? extractReadableCardText(element, { skipHead: true, skipFold: true });
   const cleaned = stripLeadingLabel(body, label) || body;
   return normalizeCardText(cleaned, CARD_EXCERPT_MAX);
 }
 
-function nearestHeadingId(card: Element, headings: readonly Element[]): string {
-  let nearest = "";
-  for (const heading of headings) {
-    if (heading === card) continue;
-    // Node.DOCUMENT_POSITION_FOLLOWING = 4: heading precedes card.
-    const relation = heading.compareDocumentPosition(card);
-    if ((relation & 4) !== 0) {
-      nearest = heading.id || heading.textContent?.trim() || "";
-    } else {
-      break;
-    }
-  }
-  return nearest;
+// querySelectorAll returns both lists in document order. Walk each heading
+// once per view, preserving the exact preceding heading used by saved keys.
+function headingCursor(scope: Element) {
+  const headings = scope.querySelectorAll("h1, h2, h3, h4, h5, h6");
+  let index = 0;
+  return (card: Element) => {
+    while (index < headings.length && (headings[index].compareDocumentPosition(card) & 4)) index++;
+    const heading = headings[index - 1];
+    return heading?.id || heading?.textContent?.trim() || "";
+  };
 }
 
 function badgeToken(label: string): string | null {
@@ -290,16 +287,7 @@ export function discoverKnowledgeCards(
 
   const views = Array.from(root.querySelectorAll<HTMLElement>("[data-highlight-view]"));
   const multipleViews = views.length > 1;
-  const headingsByScope = new Map<Element, Element[]>();
-
-  const getHeadings = (scope: Element): Element[] => {
-    let list = headingsByScope.get(scope);
-    if (!list) {
-      list = Array.from(scope.querySelectorAll("h1, h2, h3, h4, h5, h6"));
-      headingsByScope.set(scope, list);
-    }
-    return list;
-  };
+  const cursors = new Map<Element, ReturnType<typeof headingCursor>>();
 
   const usedKeys = new Set<string>();
   const sectionKindCount = new Map<string, number>();
@@ -313,7 +301,7 @@ export function discoverKnowledgeCards(
     const kind = inferCardKind(element, label);
     const bodyText = extractReadableCardText(element, { skipHead: true, skipFold: true });
     const title = extractCardTitle(element, label, bodyText, kind);
-    const excerpt = extractCardExcerpt(element, label);
+    const excerpt = extractCardExcerpt(element, label, bodyText);
 
     const explicitKey =
       (!element.hasAttribute("data-card-generated-key")
@@ -331,7 +319,12 @@ export function discoverKnowledgeCards(
           : explicitKey;
     } else {
       generated = true;
-      const heading = nearestHeadingId(element, getHeadings(scope));
+      let preceding = cursors.get(scope);
+      if (!preceding) {
+        preceding = headingCursor(scope);
+        cursors.set(scope, preceding);
+      }
+      const heading = preceding(element);
       const sec = sectionToken(heading);
       const kindSlug = KIND_PREFIX[kind];
       const num = badgeToken(label);

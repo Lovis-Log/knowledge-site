@@ -128,6 +128,7 @@ function BookSpreadDialog({
   const tabsRef = useRef<HTMLDivElement>(null);
   const tabLineRef = useRef<HTMLSpanElement>(null);
   const rafRef = useRef(0);
+  const flipProgress = useRef(0);
   const closingRef = useRef(false);
   const diveTimerRef = useRef<number | undefined>(undefined);
   const [diving, setDiving] = useState(false);
@@ -252,9 +253,13 @@ function BookSpreadDialog({
         return;
       }
 
-      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
       const mobile = window.innerWidth <= 767;
+      // Measure the untransformed destination even when reversing mid-flight.
+      const previousTransform = spread.style.transform;
+      spread.style.transform = "none";
       const spreadRect = spread.getBoundingClientRect();
+      spread.style.transform = previousTransform;
       const srcCover = trigger?.querySelector<HTMLElement>(".book3d")?.getBoundingClientRect();
       const sx = srcCover && spreadRect.width > 0 ? (srcCover.width * 2) / spreadRect.width : 0.78;
       const sy = srcCover && spreadRect.height > 0 ? srcCover.height / spreadRect.height : 0.78;
@@ -262,12 +267,15 @@ function BookSpreadDialog({
       const dy = srcCover
         ? srcCover.top + srcCover.height / 2 - spreadRect.top - spreadRect.height / 2
         : 20;
-      const dur = reduced ? 1 : mobile ? 220 : closing ? 380 : 540;
+      const from = closing ? flipProgress.current : 0;
+      const to = closing ? 0 : 1;
+      const dur = (mobile ? 200 : closing ? 300 : 440) * Math.abs(to - from);
       const t0 = performance.now();
 
       const tick = (now: number) => {
-        const raw = Math.min(1, (now - t0) / dur);
-        const p = closing ? 1 - raw : raw;
+        const raw = motion.matches || !dur ? 1 : Math.max(0, Math.min(1, (now - t0) / dur));
+        const p = from + (to - from) * raw;
+        flipProgress.current = p;
 
         if (mobile) {
           spread.style.opacity = String(p);
@@ -333,11 +341,7 @@ function BookSpreadDialog({
         }
       };
 
-      if (reduced) {
-        tick(t0 + dur);
-      } else {
-        tick(t0);
-      }
+      tick(t0);
     },
     [onClosed, restoreTrigger, syncTabLine, trigger],
   );

@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## LovisMind 项目入口
+
+先读[仓库规则](../AGENTS.md)的性能和动效验收、前端偏好与发布约定。交互过渡使用 `app/globals.css` 的时长与曲线，命令式界面动画使用 `lib/ui-motion.ts`，教学画布沿用 `lib/motion.ts` 与[画布规范](components/interactive/README.md)。生产流程以[发布指南](RELEASING.md)为准。

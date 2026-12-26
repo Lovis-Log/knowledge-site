@@ -1,5 +1,7 @@
 "use client";
 
+import { dismissDialog } from "@/lib/ui-motion";
+
 import { UiText } from "@/components/ui-text";
 import { uiLabel } from "@/lib/ui-language";
 import { api, ApiError } from "@/lib/api";
@@ -64,7 +66,7 @@ export function DonateButton({ account }: { account?: string }) {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDialogElement>(null);
 
-  const close = () => panelRef.current?.close();
+  const close = () => dismissDialog(panelRef.current, () => panelRef.current?.close());
 
   useEffect(() => {
     const idleId = typeof window.requestIdleCallback === "function"
@@ -133,6 +135,7 @@ export function DonateButton({ account }: { account?: string }) {
               ref={panelRef}
               className="donate-modal"
               aria-labelledby="donate-title"
+              onCancel={event => { event.preventDefault(); close(); }}
               onClose={event => { if (!event.currentTarget.open) { setOpen(false); setShowNote(false); } }}
               onClick={event => { if (event.target === event.currentTarget) close(); }}
             >

@@ -10,6 +10,7 @@ import { packCatalog, unpackCatalog } from "../../content/catalog-storage";
 import { LandingLibraryLink } from "../../components/landing/library-entry";
 import { Markdown } from "../../components/markdown";
 import { landingVolumes } from "../../components/landing/landing-copy";
+import { activeHeadingIndex } from "../../lib/active-heading";
 import { buildToc } from "../../lib/toc";
 import { preloadChapterFonts } from "../chapter-fonts";
 
@@ -153,4 +154,19 @@ test("CMU lecture timelines stay plain and prose carries no timestamp links", ()
   for (const chapter of book.chapters) for (const version of Object.values(chapter.versions)) {
     assert.doesNotMatch(version.body, /\[\d+(?::\d\d){1,2}\]\(|(?:youtube\.com|youtu\.be)\/[^\s)]*[?&](?:t|start)=\d/i, chapter.slug);
   }
+});
+
+test("live TOC lookup tolerates reverse scroll, jumps, changed layout, empty views and stale hints", () => {
+  fc.assert(fc.property(
+    fc.array(fc.integer({ min: -500, max: 500 }), { maxLength: 400 }),
+    fc.integer({ min: -1, max: 500 }),
+    (tops, hint) => {
+      tops.sort((a, b) => a - b);
+      const expected = tops.length ? Math.max(0, tops.findLastIndex(top => top <= 128)) : -1;
+      assert.equal(activeHeadingIndex(tops.length, hint, i => tops[i] <= 128), expected);
+    },
+  ));
+  let reads = 0;
+  assert.equal(activeHeadingIndex(1000, 920, i => { reads++; return i <= 920; }), 920);
+  assert.equal(reads, 2);
 });

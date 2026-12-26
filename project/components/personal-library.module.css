@@ -545,7 +545,15 @@ button.star {
   border-radius: 50%;
   color: var(--muted);
 }
-button.star svg { width: 22px; height: 22px; }
+button.star svg {
+  width: 22px;
+  height: 22px;
+  fill: transparent;
+  transition: fill var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  button.star:active svg { transform: scale(.88); }
+}
 button.star[aria-pressed="true"], .page button.star[aria-pressed="true"] { color: var(--accent); }
 :global(html:not([data-theme="dark"])) button.star[aria-pressed="true"] { color: #ab7217; }
 button.star[aria-pressed="true"] svg { fill: currentColor; }

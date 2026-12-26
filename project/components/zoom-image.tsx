@@ -1,5 +1,7 @@
 "use client";
 
+import { dismissDialog } from "@/lib/ui-motion";
+
 import { uiLabel } from "@/lib/ui-language";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -91,6 +93,7 @@ export function ZoomImage({ src, alt, title, href }: ZoomImageProps) {
   const trigger = useRef<HTMLButtonElement>(null);
   const view = useRef<ImageView>({ scale: 1, x: 0, y: 0 });
 
+  function dismiss() { dismissDialog(dialog.current, () => setDisplayed(undefined)); }
   function paint() {
     const { scale, x, y } = view.current;
     if (image.current) image.current.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
@@ -195,7 +198,7 @@ export function ZoomImage({ src, alt, title, href }: ZoomImageProps) {
         delete canvas.dataset.dragging;
         if (event.type === "pointerup" && tap && tap.id === event.pointerId && !tap.moved && !tap.multi) {
           const rect = imageRect();
-          if (!rect || !pointInImage(event.clientX, event.clientY, rect)) setDisplayed(undefined);
+          if (!rect || !pointInImage(event.clientX, event.clientY, rect)) dismiss();
         }
         tap = null;
       } else if (tap) {
@@ -265,8 +268,8 @@ export function ZoomImage({ src, alt, title, href }: ZoomImageProps) {
               ref={dialog}
               className="lightbox"
               {...uiLabel(alt || "图片预览", alt || "Image preview")}
-              onClick={event => { if (event.target === event.currentTarget) setDisplayed(undefined); }}
-              onCancel={event => { event.preventDefault(); setDisplayed(undefined); }}
+              onClick={event => { if (event.target === event.currentTarget) dismiss(); }}
+              onCancel={event => { event.preventDefault(); dismiss(); }}
             >
               <div ref={stage} className="lightbox__stage">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -297,7 +300,7 @@ export function ZoomImage({ src, alt, title, href }: ZoomImageProps) {
                 {href && <a href={href} target="_blank" rel="noopener noreferrer" {...uiLabel("打开图片来源", "Open image source")}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M14 4h6v6M20 4 9 15M10 5H4v15h15v-6" /></svg>
                 </a>}
-                <button type="button" autoFocus onClick={() => setDisplayed(undefined)} {...uiLabel("关闭图片", "Close image")}>
+                <button type="button" autoFocus onClick={() => dismiss()} {...uiLabel("关闭图片", "Close image")}>
                   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg>
                 </button>
               </div>

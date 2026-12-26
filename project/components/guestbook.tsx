@@ -310,7 +310,7 @@ export function GuestbookView() {
         {hidden ? <UiText zh="返回公开留言" en="Show visible messages" /> :
           <UiText zh="查看已隐藏留言" en="Show hidden messages" />}
       </button>}
-      <dialog ref={dialog} className={styles.composer} aria-labelledby="guestbook-compose-title"
+      <dialog data-modal-motion="" ref={dialog} className={styles.composer} aria-labelledby="guestbook-compose-title"
         onCancel={event => { event.preventDefault(); closeComposer(); }}
         onClick={event => {
           if (event.target !== event.currentTarget) return;

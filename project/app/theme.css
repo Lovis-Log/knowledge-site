@@ -110,16 +110,16 @@ mark {
   height: 18px;
 }
 
-.theme-toggle__sun {
-  display: none;
+/* Keep a single icon footprint, including inside the compact landing header. */
+.theme-toggle__sun { position: absolute; }
+.theme-toggle svg {
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
-
-html[data-theme="dark"] .theme-toggle__sun {
-  display: block;
-}
-
+html:not([data-theme="dark"]) .theme-toggle__sun,
 html[data-theme="dark"] .theme-toggle__moon {
-  display: none;
+  opacity: 0;
+  transform: rotate(-25deg) scale(.78);
 }
 
 @media (max-width: 767px) {

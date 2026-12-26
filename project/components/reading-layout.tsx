@@ -42,7 +42,9 @@ function ReadingLayoutInner({ children, aside, progress }: ReadingLayoutProps) {
       onClick={() => folds?.toggleAll()}
     >
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d={allOpen ? "M7 4l5 5 5-5M7 20l5-5 5 5M3 12h18" : "M7 8l5-5 5 5M7 16l5 5 5-5M3 12h18"} />
+        <path d="M3 12h18" />
+        <path className="fold-direction" d="M7 8l5-5 5 5" />
+        <path className="fold-direction" d="M7 16l5 5 5-5" />
       </svg>
     </button>
   );

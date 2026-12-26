@@ -303,3 +303,18 @@ test("local card cache and pending offline queue isolate accounts and apply opti
     assert.equal(readLocalCardCache("alice").length, 0);
   });
 });
+
+test("card section numbering advances independently per language and skips explicit keys", () => {
+  const card = '<blockquote class="em-key"><p>Example</p></blockquote>';
+  withDom(`<main>
+    <section data-highlight-view="zh">${card}<h2 id="zh-first">First</h2>${card}${card}
+      <h3 id="zh-next">Next</h3><blockquote class="em-key" data-card-key="kept">Explicit</blockquote>${card}</section>
+    <section data-highlight-view="en">${card}<h2 id="en-first">First</h2>${card}</section>
+  </main>`, win => {
+    const root = win.document.querySelector("main") as unknown as HTMLElement;
+    assert.deepEqual(discoverKnowledgeCards(root).map(card => card.key), [
+      "card-top-key-1", "card-first-key-1", "card-first-key-2", "kept", "card-next-key-1",
+      "card-en-top-key-1", "card-en-first-key-1",
+    ]);
+  });
+});

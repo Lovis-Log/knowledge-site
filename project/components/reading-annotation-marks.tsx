@@ -334,7 +334,7 @@ export function ReadingAnnotationMarks({ root, locations, onOpen, hitAreas }: {
         schedule();
         return;
       }
-      // Wait for the 280ms CSS grid-template-rows fold transition to settle
+      // Wait for the CSS grid-template-rows fold transition to settle
       // instead of forcing repeated full-article layout mid-animation.
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(schedule, 320);

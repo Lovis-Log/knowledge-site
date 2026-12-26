@@ -1,5 +1,7 @@
 "use client";
 
+import { animateUi, enter, exit } from "@/lib/ui-motion";
+
 import {
   memo,
   useEffect,
@@ -189,6 +191,7 @@ export function ReadingAnnotationPanel({
   const unoccludedHeight = useRef(0);
   const lastReveal = useRef(-1);
   const closing = useRef(false);
+  const heightMotion = useRef<Animation | undefined>(undefined);
   const closeRef = useRef(onClose);
   closeRef.current = () => dismiss(onClose);
   const titleId = useId();
@@ -243,6 +246,8 @@ export function ReadingAnnotationPanel({
       visual?.removeEventListener("scroll", update);
     };
   }, []);
+
+  useLayoutEffect(() => () => heightMotion.current?.cancel(), [mobile, keyboard, visibleHeight]);
 
   const ready = Boolean(viewport);
   useLayoutEffect(() => {
@@ -391,25 +396,28 @@ export function ReadingAnnotationPanel({
   function dismiss(done: () => void) {
     if (closing.current) return;
     const panel = panelRef.current;
-    if (!mobile || !panel?.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return done();
+    if (!panel) return done();
+    const animation = animateUi(panel, [mobile ? { transform: "translateY(100%)", opacity: 0 } : { opacity: 0 }],
+      { ...exit, fill: "forwards" });
+    if (!animation) return done();
     closing.current = true;
     panel.inert = true;
-    const exit = panel.animate([{ transform: "translateY(100%)", opacity: 0 }],
-      { duration: 190, easing: "ease-in", fill: "forwards" });
     const finish = () => {
       closing.current = false;
       panel.inert = false;
-      exit.cancel();
-      done();
+      animation.cancel();
+      if (panel.isConnected) done();
     };
-    void exit.finished.then(finish, finish);
+    void animation.finished.then(finish, finish);
   }
 
   function toggleHeight(shrink: boolean) {
     const panel = panelRef.current;
-    if (panel?.animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      panel.animate([{ height: panel.getBoundingClientRect().height + "px" },
-        { height: (shrink ? minHeight : maxHeight) + "px" }], { duration: 230, easing: "ease-out" });
+    if (panel) {
+      const from = panel.getBoundingClientRect().height;
+      heightMotion.current?.cancel();
+      heightMotion.current = animateUi(panel, [{ height: from + "px" },
+        { height: (shrink ? minHeight : maxHeight) + "px" }], enter);
     }
     setSheetHeight(shrink ? undefined : maxHeight);
   }
@@ -433,6 +441,11 @@ export function ReadingAnnotationPanel({
     const dy = event.clientY - start.y;
     start.moved ||= Math.hypot(dx, dy) > 4;
     if (!start.moved) return;
+    // Only take over after the drag threshold so a tap can reverse the transition.
+    if (start.kind === "sheet" && heightMotion.current) {
+      heightMotion.current.cancel();
+      heightMotion.current = undefined;
+    }
     if (start.kind === "sheet") setSheetHeight(clamp(start.height - dy, minHeight, maxHeight));
     else if (start.kind === "resize") resize(start.width - dx, start.height + dy, start.position.left + start.width);
     else setPosition({

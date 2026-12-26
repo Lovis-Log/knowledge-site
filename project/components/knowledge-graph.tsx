@@ -115,7 +115,7 @@ export function KnowledgeGraph({
     layer.replaceChildren();
     if (!activeId) return;
     if (typeof window === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     type ActivePulse = {
       dot: SVGCircleElement;
@@ -154,11 +154,12 @@ export function KnowledgeGraph({
     if (!pulses.length) return;
 
     let rafId = 0;
+    let visible = true;
     const t0 = performance.now();
 
     const tick = (now: number) => {
       rafId = 0;
-      if (document.hidden) return;
+      if (document.hidden || !visible || motion.matches) return;
       const elapsed = now - t0;
       for (const p of pulses) {
         const frac = (elapsed % p.dur) / p.dur;
@@ -174,7 +175,8 @@ export function KnowledgeGraph({
     };
 
     const onVisibility = () => {
-      if (document.hidden) {
+      layer.style.visibility = motion.matches ? "hidden" : "";
+      if (document.hidden || !visible || motion.matches) {
         if (rafId) {
           cancelAnimationFrame(rafId);
           rafId = 0;
@@ -185,11 +187,20 @@ export function KnowledgeGraph({
     };
 
     // Synchronously paint frame 0 so the pulse begins moving at 0ms.
-    if (!document.hidden) tick(t0);
+    const observer = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(entries => {
+      visible = entries[entries.length - 1].isIntersecting;
+      onVisibility();
+    });
+    if (layer.ownerSVGElement) observer?.observe(layer.ownerSVGElement);
+    motion.addEventListener("change", onVisibility);
+    if (motion.matches) onVisibility();
+    else tick(t0);
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
+      observer?.disconnect();
+      motion.removeEventListener("change", onVisibility);
       document.removeEventListener("visibilitychange", onVisibility);
       layer.replaceChildren();
     };

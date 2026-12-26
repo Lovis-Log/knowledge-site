@@ -216,7 +216,7 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot }: {
         aria-valuemax={100}
         aria-valuenow={shown}
       >
-        <span style={{ width: shown + "%" }} />
+        <span style={{ transform: "scaleX(" + shown / 100 + ")" }} />
       </div>
     </div>
     {slot && canResume && account && createPortal(

@@ -42,9 +42,12 @@
   --header-h: 64px;
 
   --ease: cubic-bezier(0.19, 1, 0.22, 1);
-  --dur-fast: 0.18s;
-  --dur-base: 0.25s;
-  --dur-enter: 0.65s;
+  --dur-fast: 160ms;
+  --dur-panel: 220ms;
+  --dur-exit: 150ms;
+  --ease-exit: cubic-bezier(.4, 0, 1, 1);
+  --dur-base: 240ms;
+  --dur-enter: 320ms;
 
   --lift-1: 0 1px 2px rgba(28, 36, 56, 0.04), 0 8px 20px rgba(28, 36, 56, 0.04);
   --book-shadow:
@@ -399,7 +402,7 @@ body:has(.account-settings[data-bind-only]) .site-header .site-nav {
     0 30px 60px rgba(27, 43, 69, 0.16),
     0 2px 6px rgba(27, 43, 69, 0.06);
   text-align: center;
-  animation: donate-rise 0.32s var(--ease);
+  animation: donate-rise var(--dur-panel) var(--ease);
 }
 
 .donate-modal__close {
@@ -2857,7 +2860,7 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
   /* backwards：延迟期间保持起始态，结束后释放 transform，
      否则会盖住悬停的 translateY 抬升 */
   animation: rise-in var(--dur-enter) var(--ease) backwards;
-  animation-delay: calc(min(var(--i, 0), 12) * 55ms);
+  animation-delay: calc(min(var(--i, 0), 3) * 24ms);
 }
 
 .pager__link--next {
@@ -2872,6 +2875,7 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
   *,
   *::before,
   *::after {
+    transition-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
@@ -3212,19 +3216,16 @@ html.lm-modal-open {
   height: 3px;
   background: var(--accent);
   transform-origin: left;
-  animation: reader-navigation-progress 8s cubic-bezier(.1,.7,.1,1) forwards;
-  transition: opacity 160ms ease-out;
+  transform: scaleX(.9);
+  transition: transform 8s cubic-bezier(.1,.7,.1,1);
 }
-@keyframes reader-navigation-progress {
-  from { transform: scaleX(.12); }
-  to { transform: scaleX(.9); }
+@starting-style {
+  .navigation-feedback__line { transform: scaleX(.12); }
 }
 .navigation-feedback[data-phase="complete"] .navigation-feedback__line {
-  animation: reader-navigation-complete 160ms ease-out forwards;
-}
-@keyframes reader-navigation-complete {
-  from { transform: scaleX(.9); opacity: 1; }
-  to { transform: scaleX(1); opacity: 0; }
+  transform: scaleX(1);
+  opacity: 0;
+  transition: transform 150ms var(--ease), opacity 100ms linear 50ms;
 }
 .navigation-feedback__notice {
   position: fixed;
@@ -3270,7 +3271,7 @@ html.lm-modal-open {
   margin-block: 1rem;
 }
 @media (prefers-reduced-motion: reduce) {
-  .navigation-feedback__line { animation: none; }
+  .navigation-feedback__line { transition: none; }
   .navigation-feedback__rocket { display: none; }
   .navigation-feedback__notice > .reader-sr-only {
     position: static;
@@ -3678,22 +3679,12 @@ html body .about__email+.copy-control button{background:var(--action-bg)}
   height: 100%;
   border-radius: inherit;
   background: var(--accent);
-  transition: width 120ms linear;
+  transform-origin: left;
+  transition: transform 100ms linear;
 }
 
 .chapter-row {
-  transition: background var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease),
-    translate var(--dur-base) var(--ease);
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .chapter-row:hover {
-    position: relative;
-    translate: 0 -2px;
-    box-shadow: inset 3px 0 0 var(--gold), var(--lift-1);
-  }
-
-  .chapter-row:active { translate: none; }
+  transition: background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 
 .chapter-row__meta {
@@ -3862,3 +3853,51 @@ html[data-theme="dark"] {
 }
 
 html:is([data-reading-jumping], [data-bulk-folding]) { overflow-anchor: none; scroll-behavior: auto; }
+
+/* Motion follows state. Keep controls and focus outlines stationary. */
+.chapter-fold-toggle .fold-direction {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.chapter-fold-toggle[aria-pressed="true"] .fold-direction { transform: scaleY(-1); }
+.copy-control button {
+  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+.copy-control[data-copy-state="copied"] button { color: var(--accent-ink); background: var(--accent-soft); }
+@keyframes feedback-in { from { opacity: .35; transform: translateY(2px); } }
+@keyframes shade-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.form-error, .copy-control__error, .navigation-feedback__notice[data-slow="true"],
+      form p[role="alert"], form p[role="status"]):not(:empty, .reader-sr-only) {
+    animation: feedback-in var(--dur-fast) var(--ease);
+  }
+  dialog:is(.history-dialog, .lightbox)[open] { animation: shade-in var(--dur-panel) var(--ease); }
+  dialog:is(.history-dialog, .lightbox)[open]::backdrop { animation: shade-in var(--dur-fast) var(--ease); }
+  dialog[data-exiting]::backdrop {
+    animation: none !important;
+    opacity: 0;
+    transition: opacity var(--dur-exit) var(--ease-exit);
+  }
+
+  /* Persistent dialogs can close immediately. The browser retains the
+     top layer for the fade, and a quick reopen reverses the transition. */
+  dialog[data-modal-motion], dialog[data-modal-motion]::backdrop {
+    opacity: 0;
+    transition: opacity var(--dur-exit) var(--ease-exit), translate var(--dur-exit) var(--ease-exit),
+      display var(--dur-exit) allow-discrete, overlay var(--dur-exit) allow-discrete;
+  }
+  dialog[data-modal-motion] { translate: 0 5px; }
+  dialog[data-modal-motion][open], dialog[data-modal-motion][open]::backdrop {
+    opacity: 1;
+    translate: none;
+    transition: opacity var(--dur-panel) var(--ease), translate var(--dur-panel) var(--ease);
+  }
+  dialog[data-modal-motion]:not([open]) { pointer-events: none; }
+  @starting-style {
+    dialog[data-modal-motion][open], dialog[data-modal-motion][open]::backdrop { opacity: 0; }
+    dialog[data-modal-motion][open] { translate: 0 5px; }
+  }
+}

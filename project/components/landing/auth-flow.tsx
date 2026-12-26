@@ -133,9 +133,10 @@ export function AuthFlow({ view, next, standalone = false }: {
   }, [mode, legacy]);
 
   function captureStageHeight() {
+    // Read before cancelling so a second switch starts at the visible height.
+    prevHeightRef.current = stageRef.current?.getBoundingClientRect().height ?? 0;
     heightAnimRef.current?.cancel();
     heightAnimRef.current = null;
-    prevHeightRef.current = stageRef.current?.getBoundingClientRect().height ?? 0;
   }
 
   function go(target: AuthView) {

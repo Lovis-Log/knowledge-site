@@ -1,5 +1,7 @@
 "use client";
 
+import { animateUi, exit } from "@/lib/ui-motion";
+
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Book } from "@/content/types";
@@ -91,12 +93,12 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
     if (closing.current || !sheet) return;
     closing.current = true;
     const finish = () => { if (sheet.isConnected) setOpen(false); };
-    if (!sheet.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
+    const animation = animateUi(sheet, [{ transform: "translateY(100%)", opacity: 0 }],
+      { ...exit, fill: "forwards" });
+    if (!animation) return finish();
     sheet.dataset.closing = "";
     sheet.style.pointerEvents = "none";
-    const exit = sheet.animate([{ transform: "translateY(100%)", opacity: 0 }],
-      { duration: 180, easing: "ease-in", fill: "forwards" });
-    void exit.finished.then(finish, finish);
+    void animation.finished.then(finish, finish);
   }
 
   const hits = !open || !term ? sections : sections.filter(section => normalize(section.text).includes(term));

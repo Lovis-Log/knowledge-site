@@ -211,7 +211,7 @@ export function AccountSettings() {
           </div>}
         </div>}
       </div>)}
-      <dialog ref={signOutDialog} className="account-settings__signout-dialog" aria-labelledby="account-signout-title"
+      <dialog data-modal-motion="" ref={signOutDialog} className="account-settings__signout-dialog" aria-labelledby="account-signout-title"
         onCancel={event => { if (lock.current) event.preventDefault(); }}
         onClose={() => signOutButton.current?.focus({ preventScroll: true })}>
         <h2 id="account-signout-title"><UiText zh="确定要退出登录吗？" en="Sign out of your account?" /></h2>

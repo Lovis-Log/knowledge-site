@@ -82,8 +82,8 @@ export interface CardTemplateProfile {
 
 /**
  * Reusable template profile aligned with module 4.3 & 5.5.
- * Currently active for the five campus courses; extending to AI Era or English
- * News later only requires registering their book slugs and profile mapping.
+ * Shared by the study books listed in STUDY_BOOKS. The caller also checks
+ * chapter eligibility so original-source pages keep their original markup.
  */
 export const CAMPUS_CARD_TEMPLATE: CardTemplateProfile = {
   id: "campus-stem",

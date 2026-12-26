@@ -38,9 +38,6 @@
   backdrop-filter: blur(5px);
 }
 
-.dialog[open] {
-  animation: submission-open 180ms ease-out;
-}
 
 .panel {
   display: grid;
@@ -516,12 +513,6 @@
   margin-top: 1.1rem;
 }
 
-@keyframes submission-open {
-  from {
-    opacity: 0.5;
-    transform: translateY(8px);
-  }
-}
 
 @media (max-width: 767px) {
   .trigger {
@@ -548,10 +539,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dialog[open] {
-    animation: none;
-  }
-
   .form,
   .submit,
   .listToggle,

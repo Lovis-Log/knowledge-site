@@ -1,5 +1,7 @@
 "use client";
 
+import { dismissDialog } from "@/lib/ui-motion";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ReaderLink as Link } from "@/components/navigation-feedback";
@@ -255,6 +257,7 @@ export function ReadingHistoryDialog({
     [bookCounts, bookMap],
   );
 
+  const dismiss = () => dismissDialog(dialogRef.current, onClose);
   const dialogNode = (
     <dialog
       ref={dialogRef}
@@ -263,10 +266,10 @@ export function ReadingHistoryDialog({
       onCancel={(event) => {
         event.preventDefault();
         if (confirming) dismissClear();
-        else onClose();
+        else dismiss();
       }}
       onClick={(event) => {
-        if (event.target === dialogRef.current) onClose();
+        if (event.target === dialogRef.current) dismiss();
       }}
     >
       <div className="history-dialog__head">
@@ -281,7 +284,7 @@ export function ReadingHistoryDialog({
           </button>
           <span id="history-clear-tip" role="tooltip"><UiText zh="清理一个月以前的阅读记录，保留进度" en="Hide history older than one month and keep reading progress" /></span>
         </div>
-        <button type="button" className="lm-pill-btn" onClick={onClose}>
+        <button type="button" className="lm-pill-btn" onClick={dismiss}>
           <UiText zh="关闭" en="Close" />
         </button>
       </div>

@@ -6,6 +6,7 @@ import { uiLabel } from "@/lib/ui-language";
 import { isReadingJumping, READING_JUMP_DONE_EVENT, smartScrollToElement } from "@/lib/reading-scroll";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { activeHeadingIndex } from "@/lib/active-heading";
 import type { TocItem } from "@/lib/toc";
 
 export function TableOfContents({ items }: { items: TocItem[] }) {
@@ -22,6 +23,8 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
     let frame = 0;
     let resizeTimer = 0;
     let visible: HTMLElement[] = [];
+    let cursor = -1;
+    const passed = (index: number) => visible[index].getBoundingClientRect().top <= 128;
 
     const refreshVisible = () => {
       // 双语页面两版正文同时在 DOM 中，只缓存当前可见的那一版，避免每次滚动全量查布局
@@ -33,12 +36,8 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
       if (lockedId.current || isReadingJumping()) return;
       if (!visible.length) return;
 
-      let current = "";
-      for (const heading of visible) {
-        if (heading.getBoundingClientRect().top > 128) break;
-        current = heading.id;
-      }
-      const next = current || visible[0].id;
+      cursor = activeHeadingIndex(visible.length, cursor, passed);
+      const next = visible[cursor].id;
       setActiveId((prev) => (prev === next ? prev : next));
     };
 

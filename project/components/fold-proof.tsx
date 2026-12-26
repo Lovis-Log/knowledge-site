@@ -22,9 +22,14 @@ interface FoldEntry {
   setOpen: (next: boolean) => void;
 }
 
-interface CampusFoldContextValue {
+interface FoldRegistry {
   register: (id: string, entry: FoldEntry) => () => void;
-  notify: () => void;
+  notify: (id: string, open: boolean) => void;
+}
+
+const RegistryContext = createContext<FoldRegistry | null>(null);
+
+interface CampusFoldContextValue {
   count: number;
   allOpen: boolean;
   toggleAll: () => void;
@@ -43,34 +48,35 @@ function findViewportReadingAnchor(): { element: HTMLElement; top: number } | nu
   );
   const anchorLine = Math.max(0, headerBottom) + 16;
 
-  // Prefer stable top-level blocks/headings/cards or fold trigger buttons — never an element
-  // inside `.fold-proof-body` that could collapse to 0 height during "Collapse all".
-  const candidates = article.querySelectorAll<HTMLElement>(
-    ":scope > h2, :scope > h3, :scope > h4, :scope > p, :scope > ul, :scope > ol, :scope > blockquote, :scope > .katex-display, :scope > .table-wrap, :scope > .code-block, :scope > .math-item-card, :scope > .fold-proof > .fold-proof-btn",
-  );
-
-  let best: { element: HTMLElement; top: number } | null = null;
-  for (const el of candidates) {
-    const rect = el.getBoundingClientRect();
-    if (rect.height <= 0) continue;
-    if (rect.bottom >= anchorLine) {
-      // If we are inside a tall card, try to anchor on a visible heading/statement/fold-button inside it.
-      if (el.classList.contains("math-item-card") && rect.top < anchorLine - 40) {
-        const inner = el.querySelectorAll<HTMLElement>(
-          ":scope > h3, :scope > h4, :scope > p, :scope > ul, :scope > ol, :scope > .katex-display, :scope > .fold-proof > .fold-proof-btn",
-        );
-        for (const child of inner) {
-          const childRect = child.getBoundingClientRect();
-          if (childRect.height > 0 && childRect.bottom >= anchorLine) {
-            return { element: child, top: childRect.top };
-          }
-        }
-      }
-      best = { element: el, top: rect.top };
-      break;
-    }
+  // Probe top-level boxes only. Reading a nested button's bounds in every
+  // preceding card would force the browser to lay out skipped subtrees.
+  const blocks = article.children;
+  let low = 0;
+  let high = blocks.length;
+  while (low < high) {
+    const mid = (low + high) >>> 1;
+    const rect = blocks[mid].getBoundingClientRect();
+    if (!rect.height) break; // hidden child: scan the remaining interval in order
+    if (rect.bottom < anchorLine) low = mid + 1;
+    else high = mid;
   }
-  return best;
+  for (let i = low; i < blocks.length; i++) {
+    const block = blocks[i];
+    if (!(block instanceof HTMLElement) ||
+        !block.matches("h2,h3,h4,p,ul,ol,blockquote,.katex-display,.table-wrap,.code-block,.math-item-card,.fold-proof")) continue;
+    const rect = block.getBoundingClientRect();
+    if (!rect.height || rect.bottom < anchorLine) continue;
+    if (block.matches(".math-item-card") && rect.top < anchorLine - 40) {
+      for (const child of block.children) {
+        if (!(child instanceof HTMLElement) ||
+            !child.matches("h3,h4,p,ul,ol,.katex-display,.fold-proof")) continue;
+        const bounds = child.getBoundingClientRect();
+        if (bounds.height && bounds.bottom >= anchorLine) return { element: child, top: bounds.top };
+      }
+    }
+    return { element: block, top: rect.top };
+  }
+  return null;
 }
 
 function warmAnswer(box: Element) {
@@ -85,30 +91,32 @@ export function CampusFoldProvider({ children }: { children: ReactNode }) {
   const [summary, setSummary] = useState({ count: 0, allOpen: false });
   const bulkClearFrame = useRef(0);
 
-  const recompute = useCallback(() => {
-    const entries = entriesRef.current;
-    const count = entries.size;
-    let openCount = 0;
-    for (const entry of entries.values()) {
-      if (entry.getOpen()) openCount += 1;
-    }
-    const allOpen = count > 0 && openCount === count;
-    setSummary((prev) =>
-      prev.count === count && prev.allOpen === allOpen ? prev : { count, allOpen },
-    );
+  const openCount = useRef(0);
+  const publish = useCallback(() => {
+    const count = entriesRef.current.size;
+    const allOpen = count > 0 && openCount.current === count;
+    setSummary(prev => prev.count === count && prev.allOpen === allOpen ? prev : { count, allOpen });
   }, []);
 
-  const register = useCallback(
-    (id: string, entry: FoldEntry) => {
+  // Each registration, removal and individual toggle is constant work. Only
+  // a bulk action visits the whole registry, and it publishes exactly once.
+  const registry = useMemo<FoldRegistry>(() => ({
+    register(id, entry) {
       entriesRef.current.set(id, entry);
-      recompute();
+      if (entry.getOpen()) openCount.current++;
+      publish();
       return () => {
-        entriesRef.current.delete(id);
-        recompute();
+        if (!entriesRef.current.delete(id)) return;
+        if (entry.getOpen()) openCount.current--;
+        publish();
       };
     },
-    [recompute],
-  );
+    notify(id, open) {
+      if (!entriesRef.current.has(id)) return;
+      openCount.current += open ? 1 : -1;
+      publish();
+    },
+  }), [publish]);
 
   // Native lazy loading cannot see through a closed grid clip. Warm only
   // nearby answers, retaining the browser's responsive image selection.
@@ -175,14 +183,7 @@ export function CampusFoldProvider({ children }: { children: ReactNode }) {
   const toggleAll = useCallback(() => {
     const entries = entriesRef.current;
     if (!entries.size) return;
-    let everyOpen = true;
-    for (const entry of entries.values()) {
-      if (!entry.getOpen()) {
-        everyOpen = false;
-        break;
-      }
-    }
-    const target = !everyOpen;
+    const target = openCount.current !== entries.size;
     const anchor = window.scrollY > 24 ? findViewportReadingAnchor() : null;
 
     if (bulkClearFrame.current) window.cancelAnimationFrame?.(bulkClearFrame.current);
@@ -192,7 +193,8 @@ export function CampusFoldProvider({ children }: { children: ReactNode }) {
       for (const entry of entries.values()) {
         entry.setOpen(target);
       }
-      recompute();
+      openCount.current = target ? entries.size : 0;
+      publish();
     });
 
     const alignAnchor = () => {
@@ -224,20 +226,20 @@ export function CampusFoldProvider({ children }: { children: ReactNode }) {
     } else {
       finishBulk();
     }
-  }, [recompute]);
+  }, [publish]);
 
   const value = useMemo<CampusFoldContextValue>(
     () => ({
-      register,
-      notify: recompute,
       count: summary.count,
       allOpen: summary.allOpen,
       toggleAll,
     }),
-    [register, recompute, summary.count, summary.allOpen, toggleAll],
+    [summary.count, summary.allOpen, toggleAll],
   );
 
-  return <CampusFoldContext.Provider value={value}>{children}</CampusFoldContext.Provider>;
+  return <RegistryContext.Provider value={registry}>
+    <CampusFoldContext.Provider value={value}>{children}</CampusFoldContext.Provider>
+  </RegistryContext.Provider>;
 }
 
 export function useCampusFolds() {
@@ -289,16 +291,16 @@ export function FoldProof({
 
   const boxRef = useRef<HTMLDivElement>(null);
   const clipRef = useRef<HTMLDivElement>(null);
-  const { register, notify } = useCampusFolds() ?? {};
+  const { register, notify } = useContext(RegistryContext) ?? {};
 
   const updateOpen = useCallback(
     (next: boolean) => {
       if (openRef.current === next) return;
       openRef.current = next;
       setOpenState(next);
-      notify?.();
+      notify?.(reactId, next);
     },
-    [notify],
+    [notify, reactId],
   );
 
   // Register with ReadingLayout so the right-rail Expand All / Collapse All stays in sync.
@@ -319,7 +321,9 @@ export function FoldProof({
     const clip = clipRef.current;
     if (!clip) return;
     setDescendantsTabbable(clip, open);
-    if (open) {
+    // The find-in-page scroll handler resets its own clip. Bulk opening
+    // must not synchronously measure scroll offsets of every hidden answer.
+    if (open && !document.documentElement.hasAttribute("data-bulk-folding")) {
       if (clip.scrollTop !== 0) clip.scrollTop = 0;
       if (clip.scrollLeft !== 0) clip.scrollLeft = 0;
     }

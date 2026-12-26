@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-12-26",
+    "version": "1.22.1",
+    "features": [
+      {
+        "zh": "长章节滚动和批量展开解答更流畅。翻书途中可以直接合上，手机批注面板在收展时也能接着拖动。",
+        "en": "Smoother scrolling and bulk expansion in long chapters. Close a book mid-turn or drag the mobile annotation panel while it is resizing."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-26",
     "version": "1.22.0",
     "features": [
       {

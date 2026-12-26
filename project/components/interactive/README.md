@@ -7,7 +7,7 @@
    - Mark `"use client"`.
    - Accept `{ sceneId }: SceneComponentProps`.
    - Render inside `<InteractiveFrame>` (which handles `data-highlight-ignore="true"`, bilingual `<UiText>` titles, dark/light theme tokens, 390px layout, and `tabular-nums` readouts).
-   - Drive the `<canvas>` through `createCanvasLoop()` from `@/lib/motion` so `draw()` returns `false` once settled (0% idle CPU) and automatically redraws on resize, theme switch (`data-theme`), and UI language switch (`data-ui-lang`).
+   - Drive the `<canvas>` through `createCanvasLoop()` from `@/lib/motion` so `draw()` returns `false` once settled (no further frames requested by that loop) and automatically redraws on resize, theme switch (`data-theme`), and UI language switch (`data-ui-lang`).
    - Support pointer/touch (`>= 24px` hit radius + `setPointerCapture` for draggable handles) and keyboard (`tabIndex={0}` + arrow keys / Space / `R`).
 3. **Register the scene** in `registry.ts`. Give the component its own `lazy(() => import(...))` entry and append a `SceneDefinition` to `BUILTIN_SCENES`. Use a unique kebab-case ID and the exact course slug. Runtime registrations are for temporary extensions only.
 4. **Embed in Markdown** with a standard fenced code block:

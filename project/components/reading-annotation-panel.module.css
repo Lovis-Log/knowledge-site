@@ -36,7 +36,7 @@
 
 .floating {
   border-radius: 16px;
-  animation: panel-in 150ms var(--ease) both;
+  animation: panel-in var(--dur-fast) var(--ease) backwards;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -62,8 +62,7 @@
   border-radius: 18px 18px 0 0;
   box-shadow: 0 -14px 36px rgba(27, 43, 69, 0.16);
   contain: layout style;
-  will-change: transform, opacity;
-  animation: panel-sheet 175ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: panel-sheet var(--dur-panel) var(--ease) backwards;
 }
 
 .panel .resize {

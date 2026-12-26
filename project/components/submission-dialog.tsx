@@ -87,6 +87,7 @@ export function SubmissionDialog({ account, verified, ready, lookupError, onRetr
       {mounted ? createPortal(
       <dialog
         ref={dialogRef}
+        data-modal-motion=""
         className={styles.dialog}
         aria-labelledby="submission-dialog-title"
         onCancel={(event) => {

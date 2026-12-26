@@ -1,5 +1,7 @@
 "use client";
 
+import { animateUi, enter } from "@/lib/ui-motion";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps } from "react";
@@ -210,8 +212,9 @@ export function NavigationFeedback() {
     }
     const hasPageEntry = ["/about/", "/guestbook/", "/library/"].includes(pathname) ||
       Boolean(document.querySelector("#main [data-page-entry]"));
-    if (!hasPageEntry && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const animation = document.querySelector("#main")?.animate([{ opacity: 0.86 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
+    const main = changed && !hasPageEntry && document.querySelector("#main");
+    if (main) {
+      const animation = animateUi(main, [{ opacity: 0.86 }, { opacity: 1 }], enter);
       return () => animation?.cancel();
     }
   }, [pathname]);
