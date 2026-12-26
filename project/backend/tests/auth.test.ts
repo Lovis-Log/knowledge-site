@@ -409,6 +409,9 @@ test("anonymous website, payloads, attachments and content API enforce the publi
 test("every rendered landing image is an existing public asset without exposing private cover paths", async () => {
   const anonymous = client();
   const html = await readFile("out/index.html", "utf8");
+  const revisions = [...html.matchAll(/<(?:img|source)\b[^>]*\bsrc(?:set)?="\/images\/landing\/[^"?]+\?v=([a-f0-9]{12})"/gi)];
+  assert.ok(revisions.length >= publicLandingAssets.length, "Built landing images must have a cache revision");
+  assert.equal(new Set(revisions.map(match => match[1])).size, 1);
   const rendered = new Set([...html.matchAll(/<(?:img|source)\b[^>]*\bsrc(?:set)?="(\/[^"?#]+)(?:\?v=[a-f0-9]{12})?"/gi)].map((match) => match[1]));
   for (const asset of publicLandingAssets) assert.ok(rendered.has(asset), `Public marketing asset must appear in the built homepage: ${asset}`);
   for (const asset of rendered) {

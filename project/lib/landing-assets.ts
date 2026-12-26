@@ -13,7 +13,8 @@ export function hasMobile(name: Screenshot) {
   return name === "shelf" || name === "read" || name === "mark" || name === "panel";
 }
 export function landingImage(path: string) {
-  return path + "?v=" + process.env.LANDING_REVISION;
+  const revision = process.env.LANDING_REVISION;
+  return revision ? path + "?v=" + revision : path;
 }
 
 function screenshotPath(name: Screenshot, variant: (typeof variants)[number], mobile = false) {
