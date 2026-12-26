@@ -49,11 +49,11 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
     };
 
     const onResize = () => {
+      // Heading visibility only changes with language or reading view (handled
+      // by MutationObserver); calling getClientRects() across all headings on
+      // every layout resize forces offscreen content-visibility subtrees open.
       window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(() => {
-        refreshVisible();
-        onScroll();
-      }, 90);
+      resizeTimer = window.setTimeout(onScroll, 90);
     };
 
     const onJumpDone = () => {

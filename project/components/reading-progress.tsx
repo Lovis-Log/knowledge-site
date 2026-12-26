@@ -220,8 +220,12 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot }: {
       </div>
     </div>
     {slot && canResume && account && createPortal(
-      <button type="button" className="reader-action chapter-position-action" onClick={() => navigateProgress.current?.()}>
+      <button type="button" className="chapter-position-action" onClick={() => navigateProgress.current?.()}>
         <UiText zh="继续上次阅读" en="Resume reading" />
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+          strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 10h14m-6-6 6 6-6 6" />
+        </svg>
       </button>, slot)}</>
   );
 }

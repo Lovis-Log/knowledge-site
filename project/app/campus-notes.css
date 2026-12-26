@@ -398,6 +398,9 @@ html[data-theme="dark"] [data-study-blocks] .prose .fold-proof[data-fold-kind="t
   width: 1em;
   text-align: center;
   line-height: 1;
+}
+
+[data-study-blocks] .prose .fold-proof[data-fold-animate="1"] .fold-chev {
   transition: transform var(--dur-base) var(--ease);
 }
 
@@ -408,6 +411,11 @@ html[data-theme="dark"] [data-study-blocks] .prose .fold-proof[data-fold-kind="t
 [data-study-blocks] .prose .fold-proof-body {
   display: grid;
   grid-template-rows: 0fr;
+}
+
+/* Animate grid-template-rows only on individual manual clicks so bulk toggles
+   and content-visibility reveals never replay delayed transitions offscreen. */
+[data-study-blocks] .prose .fold-proof[data-fold-animate="1"] .fold-proof-body {
   transition: grid-template-rows var(--dur-base) var(--ease);
 }
 
@@ -432,7 +440,8 @@ html[data-bulk-folding="1"] [data-study-blocks] .prose .fold-chev {
 @media screen {
   .fold-proof > .fold-proof-body > .fold-proof-clip > .fold-proof-inner {
     content-visibility: auto;
-    contain-intrinsic-block-size: auto 10em;
+    contain-intrinsic-block-size: 170px;
+    contain-intrinsic-block-size: auto 170px;
   }
 }
 

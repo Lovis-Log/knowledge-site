@@ -18,7 +18,7 @@ import { LANG_STORAGE_KEY } from "@/lib/language";
 export type SegmentedOption<T extends string> = {
   value: T;
   label: ReactNode;
-  attrs: Record<string, string>;
+  attrs: Record<string, string | boolean | undefined>;
 };
 
 type Pill = { x: number; y: number; width: number; height: number };
@@ -59,6 +59,9 @@ export function Segmented<T extends string>({
   const [selected, setSelected] = useState<T | null>(null);
   const [pill, setPill] = useState<Pill | null>(null);
   const [settled, setSettled] = useState(false);
+  const selectedRef = useRef<T | null>(null);
+  selectedRef.current = selected;
+  const measuredForRef = useRef<T | null>(null);
   const attribute = dataAttribute(preference);
   const values = options.map((option) => option.value).join("|");
 
@@ -66,18 +69,19 @@ export function Segmented<T extends string>({
     setSelected(readPreference(preference, options, fallback));
   }, [preference, fallback, values]);
 
-  const measure = useCallback(() => {
+  const measure = useCallback((override?: T) => {
     const element = container.current;
     if (!element) return;
-    // Read the live preference rather than a render value: the html attribute
-    // changes in the same tick as the click, before the observer callback.
-    const value = readPreference(preference, options, fallback);
+    // Prefer the clicked value when passed so a deferred html attribute update
+    // (such as fontSize) does not force a synchronous layout after invalidation.
+    const value = override ?? readPreference(preference, options, fallback);
     const button = element.querySelector<HTMLElement>(`[data-segmented-value="${value}"]`);
     if (!button) return;
     // Fractional rects keep the pill aligned with variable-width labels that
     // land on subpixel boundaries.
     const containerRect = element.getBoundingClientRect();
     const buttonRect = button.getBoundingClientRect();
+    measuredForRef.current = value;
     const next: Pill = {
       x: buttonRect.left - containerRect.left,
       y: buttonRect.top - containerRect.top,
@@ -96,7 +100,7 @@ export function Segmented<T extends string>({
   }, [preference, fallback, values]);
 
   useIsomorphicLayoutEffect(() => {
-    measure();
+    measure(selected ?? undefined);
   }, [measure, selected]);
 
   // Enable sliding only after the pill has been placed once, so hydration
@@ -114,7 +118,7 @@ export function Segmented<T extends string>({
     const scheduleMeasure = () => {
       if (!frame) frame = requestAnimationFrame(() => {
         frame = 0;
-        measure();
+        measure(selectedRef.current ?? undefined);
       });
     };
     const observer = new ResizeObserver(scheduleMeasure);
@@ -123,8 +127,10 @@ export function Segmented<T extends string>({
       .querySelectorAll<HTMLElement>(".segmented__btn")
       .forEach((button) => observer.observe(button));
     const sync = () => {
-      setSelected(readPreference(preference, options, fallback));
-      measure();
+      const next = readPreference(preference, options, fallback);
+      if (next === selectedRef.current && next === measuredForRef.current) return;
+      setSelected(next);
+      measure(next);
     };
     const rootObserver = new MutationObserver(sync);
     rootObserver.observe(document.documentElement, { attributes: true, attributeFilter: [attribute] });

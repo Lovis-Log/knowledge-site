@@ -27,40 +27,64 @@ export function indexHighlightText(
   mode: HighlightIndex["mode"] = "rendered",
   formulaText?: (source: string) => string,
 ): HighlightIndex {
-  // Skip entire hidden subtrees once. Repeating closest() on every KaTeX
-  // descendant is particularly expensive on long chapters and touch devices.
+  // Skip entire hidden subtrees once using direct tag/class checks instead of
+  // calling element.matches() on 100k+ KaTeX spans. Also record which text
+  // nodes actually live inside a `.katex-display .mtable` so visualOrder()
+  // skips calling complex .closest() selectors on the other 99%+ of nodes.
   const nodes: Segment["node"][] = [];
-  function collect(parent: Element, math = false) {
+  const tableNodes = mode === "visual" ? new Set<Segment["node"]>() : null;
+  function collect(parent: Element, math = false, inDisplayMath = false, inDisplayTable = false) {
     for (let node = parent.firstChild; node; node = node.nextSibling) {
-      if (node instanceof Text) { nodes.push(node); continue; }
-      if (!(node instanceof Element) || node.matches("button, svg, .reader-sr-only, [hidden], [data-highlight-ignore='true']")) continue;
-      if (node.classList.contains("katex")) {
+      if (node instanceof Text) {
+        nodes.push(node);
+        if (inDisplayTable && tableNodes) tableNodes.add(node);
+        continue;
+      }
+      if (!(node instanceof Element)) continue;
+      const tag = node.tagName;
+      if (math) {
+        if (tag === "svg" || tag === "SVG" || tag === "BUTTON") continue;
+        const cl = node.classList;
+        if (mode === "visual" && cl.contains("vlist-s")) continue;
+        if (node.hasAttribute("hidden") || node.getAttribute("data-highlight-ignore") === "true" || cl.contains("reader-sr-only")) continue;
+        collect(node, true, inDisplayMath, inDisplayTable || (inDisplayMath && cl.contains("mtable")));
+        continue;
+      }
+      if (tag === "BUTTON" || tag === "SVG" || tag === "svg") continue;
+      if (node.hasAttribute("hidden") || node.getAttribute("data-highlight-ignore") === "true") continue;
+      const cl = node.classList;
+      if (cl.contains("reader-sr-only")) continue;
+      if (cl.contains("katex")) {
         if (mode === "formula" || mode === "annotation") nodes.push(node);
         else if (mode !== "legacy") {
           const rendered = node.querySelector(".katex-html");
-          if (rendered) collect(rendered, true);
+          if (rendered) collect(rendered, true, inDisplayMath, false);
         }
         continue;
       }
-      if (math ? mode === "visual" && node.classList.contains("vlist-s") : node.getAttribute("aria-hidden") === "true") continue;
-      collect(node, math);
+      if (node.getAttribute("aria-hidden") === "true") continue;
+      collect(node, false, inDisplayMath || cl.contains("katex-display"), false);
     }
   }
   collect(root);
   const segments: Segment[] = [];
   const byNode = new Map<Node, Segment>();
-  let text = "";
-  for (const node of mode === "visual" && root.querySelector(".katex-display .mtable") ? visualOrder(nodes) : nodes) {
+  const ordered = tableNodes && tableNodes.size > 0 ? visualOrder(nodes, tableNodes) : nodes;
+  const parts: string[] = [];
+  let offset = 0;
+  for (const node of ordered) {
     const source = node instanceof Text ? node.data
       : node.querySelector('annotation[encoding="application/x-tex"]')?.textContent ?? node.textContent ?? "";
     const value = node instanceof Text ? source
       : formulaBoundary + (formulaText?.(source) ?? source) + formulaBoundary;
     if (!value.length) continue;
-    const segment = { node, start: text.length, end: text.length + value.length };
-    text += value;
+    const segment = { node, start: offset, end: offset + value.length };
+    offset += value.length;
+    parts.push(value);
     segments.push(segment);
     byNode.set(node, segment);
   }
+  const text = parts.join("");
   return { text, segments, domSegments: mode === "visual" ? nodes.flatMap((node) => {
     const segment = byNode.get(node);
     return segment ? [segment] : [];
@@ -69,12 +93,16 @@ export function indexHighlightText(
 
 const alignmentCell = ".mtable > [class^='col-align-'] > .vlist-t > .vlist-r:first-child > .vlist > span";
 
-function visualOrder(nodes: Segment["node"][]) {
+function visualOrder(nodes: Segment["node"][], tableNodes: ReadonlySet<Segment["node"]>) {
   const result: Segment["node"][] = [];
   const tables = new Map<Element, Map<number, Segment["node"][]>>();
   const rowNumbers = new Map<Element, number>();
   const tableOffsets = new Map<Element, number>();
   for (const node of nodes) {
+    if (!tableNodes.has(node)) {
+      result.push(node);
+      continue;
+    }
     let cell = node.parentElement?.closest(alignmentCell);
     if (!cell?.closest(".katex-display")) {
       result.push(node);

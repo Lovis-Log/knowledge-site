@@ -389,6 +389,13 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
         setEditorNotice(undefined);
         setReveal((value) => value + 1);
       },
+      onPrepareClose: () => {
+        if (!flush.current()) {
+          setEditorNotice(valid ? "error" : "limit");
+          return false;
+        }
+        return true;
+      },
       onClose: () => {
         if (!flush.current()) {
           setEditorNotice(valid ? "error" : "limit");

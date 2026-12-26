@@ -8,7 +8,9 @@ export function animateUi(element: Element, frames: Keyframe[], timing: Keyframe
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   if (motion.matches) return;
   const animation = element.animate(frames, timing);
-  const finish = () => animation.finish();
+  const finish = () => {
+    if (motion.matches && animation.playState === "running") animation.finish();
+  };
   const clean = () => motion.removeEventListener("change", finish);
   motion.addEventListener("change", finish);
   void animation.finished.then(clean, clean);
@@ -24,10 +26,14 @@ export function dismissDialog(dialog: HTMLDialogElement | null, close: () => voi
   dialog.dataset.exiting = "";
   dialog.inert = true;
   const finish = () => {
+    const stillOpen = dialog.isConnected && dialog.open;
+    // Close the top-layer dialog while opacity is still held at 0 so React's
+    // asynchronous unmount never exposes a 1-frame flash after cancel().
+    if (stillOpen) dialog.close();
     dialog.inert = false;
     delete dialog.dataset.exiting;
     animation.cancel();
-    if (dialog.isConnected && dialog.open) close();
+    if (stillOpen) close();
   };
   void animation.finished.then(finish, finish);
 }

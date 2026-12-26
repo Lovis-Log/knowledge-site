@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-12-26",
+    "version": "1.22.2",
+    "features": [
+      {
+        "zh": "进一步提速长章节首屏打开、字号切换与批注交互，修复批量折叠锚点与面板拖动跟手细节。",
+        "en": "Faster long-chapter opening, font-size switching, and annotation interactions, with steadier bulk-fold anchoring and smoother panel drag handoff."
+      },
+      {
+        "zh": "统一全站按钮尺度与非按钮静态标签样式；手机阅读页将「继续上次阅读」置于字号右侧，查找折叠解答会自动展开并定位；「关于」页改为独立分节与短段落排版。",
+        "en": "Unified button sizing and static metadata tags across the site, placed Resume reading alongside mobile text controls, scrolled folded search matches into view, and reorganized the About page into scannable sections."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-26",
     "version": "1.22.1",
     "features": [
       {

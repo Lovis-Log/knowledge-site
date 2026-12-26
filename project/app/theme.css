@@ -80,6 +80,7 @@ mark {
 /* ---------- theme toggle ---------- */
 
 .theme-toggle {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -241,7 +242,7 @@ html[data-theme="dark"] .guestbook-page dialog::backdrop {
 /* ---------- reader: prose, code, math and figure chrome ---------- */
 
 @media screen {
-  html[data-theme="dark"] .prose[data-highlight-view] :is(strong, b),
+  html[data-theme="dark"] .prose :is(strong, b),
   html[data-theme="dark"] .chapter-lede :is(strong, b) {
     color: color-mix(in srgb, var(--accent-ink) 78%, var(--ink));
   }

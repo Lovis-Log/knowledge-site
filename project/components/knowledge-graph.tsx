@@ -202,6 +202,7 @@ export function KnowledgeGraph({
       observer?.disconnect();
       motion.removeEventListener("change", onVisibility);
       document.removeEventListener("visibilitychange", onVisibility);
+      layer.style.visibility = "";
       layer.replaceChildren();
     };
   }, [activeId, edges]);

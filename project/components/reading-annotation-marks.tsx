@@ -309,8 +309,10 @@ export function ReadingAnnotationMarks({ root, locations, onOpen, hitAreas }: {
     let active = true;
     let frame = 0;
     let resizeTimer = 0;
+    let lastHeight = article.offsetHeight;
     function update() {
       frame = 0;
+      lastHeight = article!.offsetHeight;
       const next = measureAnnotationMarks(article!, locations);
       hitAreas.current = next.areas;
       setGeometry(next);
@@ -323,10 +325,18 @@ export function ReadingAnnotationMarks({ root, locations, onOpen, hitAreas }: {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(schedule, 90);
     }
-    function onContentVisibility() {
+    function onContentVisibility(event: Event) {
       // Skip intermediate blocks flying past during a programmatic jump;
       // measure once when the jump finishes at the destination.
-      if (!isReadingJumping()) schedule();
+      if (isReadingJumping()) return;
+      const target = event.target;
+      const touchesAnnotated = target instanceof Element && locations.some(({ ranges }) =>
+        ranges.some((range) => target.contains(range.startContainer)));
+      if (touchesAnnotated) {
+        schedule();
+        return;
+      }
+      if (article!.offsetHeight !== lastHeight) scheduleSettled();
     }
     function onFoldChange() {
       if (!active) return;

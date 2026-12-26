@@ -53,10 +53,21 @@ const READING_VIEW_OPTIONS: SegmentedOption<ReadingView>[] = [
   { value: "translation", label: <UiText zh="原文翻译" />, attrs: { "data-view": "translation" } },
 ];
 
+const COMPACT_FONT_EN: Record<FontSize, string> = {
+  sm: "S",
+  md: "M",
+  lg: "L",
+};
+
 const FONT_OPTIONS: SegmentedOption<FontSize>[] = FONT_SIZES.map((item) => ({
   value: item.value,
-  label: <UiText zh={item.label} />,
-  attrs: { "data-size": item.value },
+  label: (
+    <>
+      <span className="segmented__full"><UiText zh={item.label} /></span>
+      <span className="segmented__compact" aria-hidden="true">{COMPACT_FONT_EN[item.value]}</span>
+    </>
+  ),
+  attrs: { "data-size": item.value, ...uiLabel(item.label) },
 }));
 
 const TOC_OPTIONS: SegmentedOption<TocChoice>[] = [

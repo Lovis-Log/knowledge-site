@@ -6,7 +6,7 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import remarkBreaks from "remark-breaks";
 import { remarkAnnotationFormat } from "@/lib/annotation-format";
-import rehypeHighlight from "rehype-highlight";
+import { rehypeCodeHighlight } from "@/lib/rehype-code-highlight";
 import rehypeSlug from "rehype-slug";
 import type { Lang } from "@/content/types";
 import { recoverUnfencedCode } from "@/lib/annotation-code-recovery";
@@ -268,7 +268,7 @@ export const AnnotationMarkdown = memo(function AnnotationMarkdown({ markdown }:
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm, remarkMath, remarkAnnotationFormat, remarkBreaks]}
-      rehypePlugins={[rehypeAnnotationSpacing, [rehypeHighlight, { detect: false, ignoreMissing: true }]]}
+      rehypePlugins={[rehypeAnnotationSpacing, rehypeCodeHighlight]}
       components={annotationComponents}
     >
       {recoverUnfencedCode(markdown)}
@@ -383,7 +383,7 @@ export const Markdown = memo(function Markdown({
     rehypeDropHomeworkTopics,
     rehypeSlug,
     [rehypeArticleElements, { lang }],
-    [rehypeHighlight, { detect: false, ignoreMissing: true }],
+    rehypeCodeHighlight,
     ...(activeProfile
       ? [[rehypeStudyBlocks, { profile: activeProfile, inlineTranslations }] as [typeof rehypeStudyBlocks, { profile: StudyBlockProfile; inlineTranslations?: ReadonlyMap<number, string> }]]
       : []),

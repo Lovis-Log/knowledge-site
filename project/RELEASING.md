@@ -102,7 +102,7 @@ npm run release -- --resume
 生产 D1 保留当前内容版及上一个通过健康检查、内容摘要不同的生产版。排除已撤回的版本时，可给 `prepare` 传入已核对的上一版 Pages 部署地址。仅归档发布产生的版本号及对应章节、目录；账号与其他站务数据、独立的受保护内容使用原有存储。
 
 1. 发布脚本验收生产后自动运行 `npm run content:retention -- prepare`。需要单独继续时可运行同一命令。命令打印压缩归档路径、SHA-256、大小和保留版本。待清理的旧版本积压时，发布脚本会在导入新快照前停止，留出处理备份的空间。
-2. 将归档上传到私有 [Lovismind 内容版本备份](https://drive.google.com/drive/folders/19-1W7vkvjwPnRFFP63Pf43KBTDZ6qvF5)。Codex 用 Google Drive 回读文件所属文件夹、文件名和大小，并核对云端 SHA-256 或用回读的文件计算 SHA-256。用核对后的值建立本地回执，字段为 `id`、`parent`、`name`、`size`（字节数）和 `sha256`。归档和回执放在被忽略的 `.backend-build/content-backups/`。
+2. 将归档上传到私有 [Lovismind 内容版本备份](https://drive.google.com/drive/folders/19-1W7vkvjwPnRFFP63Pf43KBTDZ6qvF5)。由维护者或当前 Agent 通过 Google Drive 回读文件所属文件夹、文件名和大小，并核对云端 SHA-256 或用回读的文件计算 SHA-256。用核对后的值建立本地回执，字段为 `id`、`parent`、`name`、`size`（字节数）和 `sha256`。归档和回执放在被忽略的 `.backend-build/content-backups/`。
 3. 执行 `npm run content:retention -- prune <归档路径> <回执路径>`。清理命令验证归档内容和回执，并在各批次核对生产提交、D1 内容指针及待删版本。上传或核对失败时保留 D1 原数据。完成后核对线上健康检查和保留的上一版。
 
 恢复更老的版本时，从 Drive 下载对应归档并核对摘要。用 `npm run content:retention -- restore <归档路径> <内容版本ID> <输出.sql>` 生成该版本的 D1 导入 SQL，核对目标环境后导入，再验证历史部署的 `/api/release` 和登录阅读流程。恢复命令生成导入文件，旧部署切换仍按上节进行。
@@ -122,4 +122,4 @@ npx wrangler d1 migrations apply DB --remote --env production
 
 ## 搜索、投稿与更新公告
 
-元数据搜索在浏览器内执行；留言板的投稿仅本人及管理员可见。账号设置中改密码和永久注销由环境开关控制，需通过预览平台 CPU 测量才可启用。内容公告工具、隐私规则、迁移与免费额度验收见 [轻量功能说明](docs/lightweight-features.md)。
+元数据搜索在浏览器内执行；留言板的投稿仅本人及管理员可见。账号设置中改密码和永久注销由环境开关控制，现已在生产启用；新环境启用或调整口令算法时仍须先通过预览平台 CPU 测量。内容公告工具、隐私规则、迁移与免费额度验收见 [轻量功能说明](docs/lightweight-features.md)。

@@ -55,7 +55,34 @@ html body button.ui-language-toggle {
 .chapter-personal-controls .favorite-control { margin-block: 0; }
 .reading-annotation-entry { white-space: nowrap; }
 .chapter-resume-slot:empty { display: none; }
-.chapter-position-action { white-space: nowrap; }
+.chapter-position-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: end;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-ink);
+  font: 650 .875rem/1.4 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chapter-position-action svg { transition: transform var(--dur-fast) var(--ease); }
+.chapter-position-action:active { opacity: .72; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .chapter-position-action:hover svg { transform: translateX(2px); }
+}
+@media (min-width: 768px) {
+  .chapter-controls .chapter-personal-controls, .chapter-rail-actions { align-items: center; }
+  .chapter-controls .reading-annotation-entry, .chapter-rail-actions .reading-annotation-entry {
+    min-height: 40px;
+    font: 600 .875rem/1.4 var(--sans);
+    padding-inline: 14px;
+    border-radius: 999px;
+  }
+}
 .chapter-rail-actions {
   display: flex;
   flex-wrap: wrap;
@@ -121,8 +148,8 @@ html body .reading-annotation-marks :is(button.reading-annotation-line, .reading
 @media print {
   .reading-annotation-marks, .reading-annotation-entry, .reading-selection-tools { display: none; }
 }
-.about__email + .copy-control { display: inline-flex; vertical-align: middle; margin-inline-start: 18px; }
-.about__email + .copy-control button { min-height: 34px; min-width: 68px; padding: 7px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--pill); color: var(--ink); font: 600 .78rem/1.2 var(--sans); box-shadow: none; transition: background 160ms ease, border-color 160ms ease, color 160ms ease; }
+.about__email + .copy-control { display: inline-flex; vertical-align: middle; margin-inline-start: 0; }
+.about__email + .copy-control button { min-height: var(--btn-h); min-width: 68px; padding: 7px 14px; border: 1px solid var(--line-strong); border-radius: var(--btn-radius); background: var(--action-bg); color: var(--ink); font: var(--btn-font); box-shadow: none; transition: background 160ms ease, border-color 160ms ease, color 160ms ease; }
 .about__email + .copy-control button:hover { border-color: var(--accent); background: var(--accent-soft); }
 .about__email + .copy-control button:active { opacity: .82; }
 .about__email + .copy-control[data-copy-state="copied"] button { background: var(--accent-soft); border-color: var(--accent); animation: copy-confirm 260ms ease; }
@@ -208,7 +235,7 @@ html body :is(button, input[type="submit"], input[type="button"], .feature-tabs 
 html body :is(button, input[type="submit"], input[type="button"], .feature-tabs a, .site-nav > a, .reader-action, summary):focus-visible {
   outline: 2px solid var(--accent); outline-offset: 4px;
 }
-.feature-tabs a[aria-current="page"] { background: var(--accent-soft); box-shadow: inset 0 -2px 0 var(--accent); }
+
 html body .guestbook-page :is(textarea, input) {
   transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease), background-color 180ms var(--ease);
 }
@@ -228,7 +255,6 @@ html body .guestbook-page :is(textarea, input) {
     box-shadow: none;
   }
   .account-settings__controls button[aria-expanded="false"]:not([aria-disabled="true"]):hover::after { opacity: .35; }
-  .feature-tabs a:hover { background: var(--accent-soft); border-color: var(--accent); }
   .reading-highlight-action button:hover:not(:disabled) {
     border-color: var(--ink);
     filter: brightness(0.96);
@@ -266,10 +292,14 @@ html body .guestbook-page :is(textarea, input) {
   .library-preview > .book-shelf { scroll-snap-type: none; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
   .library-preview .book-card { scroll-snap-align: none; }
   .book-shelf .book-cover { transition: none; }
-  .chapter-controls { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; margin-top: 16px; }
-  .chapter-controls .reading-toolbar { min-width: 0; gap: 10px; }
-  .chapter-controls .control-group { gap: 7px; }
+  .chapter-controls { gap: 6px 10px; margin-top: 12px; }
+  /* Let each preference wrap as a unit alongside the resume action.
+     The fixed mobile bar stays outside this flex layout. */
+  .chapter-controls .reading-toolbar { display: contents; }
+  .chapter-controls .control-group { gap: 6px; }
+  .chapter-controls .control-label { letter-spacing: 0.04em; }
   .chapter-controls .segmented__btn { min-width: 32px; padding: 7px 10px; }
+  .chapter-position-action { font-size: .84rem; }
   .chapter-personal-controls {
     display: grid;
     grid-auto-flow: column;
@@ -341,6 +371,11 @@ html body .guestbook-page :is(textarea, input) {
   align-items: center;
   justify-content: center;
   transition: translate 180ms var(--ease);
+}
+.segmented__compact { display: none; }
+@media (max-width: 520px) {
+  html[data-ui-lang="en"] .segmented__full { display: none; }
+  html[data-ui-lang="en"] .segmented__compact { display: inline; }
 }
 @media (hover: hover) and (pointer: fine) {
   html body .segmented__btn:hover:not(:disabled) .segmented__label { translate: 0 -2px; }

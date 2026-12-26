@@ -13,6 +13,7 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import { FOLD_OPEN_EVENT, openAncestorFolds } from "@/lib/campus-folds";
+import { smartScroll } from "@/lib/reading-scroll";
 import { UiText } from "./ui-text";
 
 export const BULK_FOLD_DONE_EVENT = "lovismind:bulk-fold-done";
@@ -37,6 +38,44 @@ interface CampusFoldContextValue {
 
 const CampusFoldContext = createContext<CampusFoldContextValue | null>(null);
 
+function resolveFoldAnchor(
+  block: HTMLElement,
+  anchorLine: number,
+  fallbackRef: { current: { element: HTMLElement; top: number } | null },
+): { element: HTMLElement; top: number } | null {
+  if (block.matches(".fold-proof")) {
+    const btn = block.querySelector<HTMLElement>(":scope > .fold-proof-btn");
+    if (!btn) return null;
+    const btnRect = btn.getBoundingClientRect();
+    if (!btnRect.height) return null;
+    // Never anchor to a fold whose header has scrolled above the viewport:
+    // collapsing it would yank visible content up by the entire answer height.
+    if (btnRect.bottom >= anchorLine) return { element: btn, top: btnRect.top };
+    fallbackRef.current = { element: btn, top: Math.max(anchorLine, btnRect.top) };
+    return null;
+  }
+  const rect = block.getBoundingClientRect();
+  if (!rect.height || rect.bottom < anchorLine) return null;
+  if (block.matches(".math-item-card") && rect.top < anchorLine - 40) {
+    for (const child of block.children) {
+      if (!(child instanceof HTMLElement) ||
+          !child.matches("h3,h4,p,ul,ol,blockquote,.table-wrap,.code-block,.katex-display,.fold-proof")) continue;
+      const resolved = resolveFoldAnchor(child, anchorLine, fallbackRef);
+      if (resolved) return resolved;
+    }
+    return null;
+  }
+  if (block.matches(".ielts-card-list") && rect.top < anchorLine - 40) {
+    for (const child of block.children) {
+      if (!(child instanceof HTMLElement)) continue;
+      const resolved = resolveFoldAnchor(child, anchorLine, fallbackRef);
+      if (resolved) return resolved;
+    }
+    return null;
+  }
+  return { element: block, top: rect.top };
+}
+
 function findViewportReadingAnchor(): { element: HTMLElement; top: number } | null {
   if (typeof window === "undefined") return null;
   const article = Array.from(document.querySelectorAll<HTMLElement>(".reading-main .prose"))
@@ -48,8 +87,8 @@ function findViewportReadingAnchor(): { element: HTMLElement; top: number } | nu
   );
   const anchorLine = Math.max(0, headerBottom) + 16;
 
-  // Probe top-level boxes only. Reading a nested button's bounds in every
-  // preceding card would force the browser to lay out skipped subtrees.
+  // Probe top-level boxes only. Reading nested bounds in preceding cards
+  // would force the browser to lay out skipped offscreen subtrees.
   const blocks = article.children;
   let low = 0;
   let high = blocks.length;
@@ -60,23 +99,15 @@ function findViewportReadingAnchor(): { element: HTMLElement; top: number } | nu
     if (rect.bottom < anchorLine) low = mid + 1;
     else high = mid;
   }
+  const fallbackRef: { current: { element: HTMLElement; top: number } | null } = { current: null };
   for (let i = low; i < blocks.length; i++) {
     const block = blocks[i];
     if (!(block instanceof HTMLElement) ||
-        !block.matches("h2,h3,h4,p,ul,ol,blockquote,.katex-display,.table-wrap,.code-block,.math-item-card,.fold-proof")) continue;
-    const rect = block.getBoundingClientRect();
-    if (!rect.height || rect.bottom < anchorLine) continue;
-    if (block.matches(".math-item-card") && rect.top < anchorLine - 40) {
-      for (const child of block.children) {
-        if (!(child instanceof HTMLElement) ||
-            !child.matches("h3,h4,p,ul,ol,.katex-display,.fold-proof")) continue;
-        const bounds = child.getBoundingClientRect();
-        if (bounds.height && bounds.bottom >= anchorLine) return { element: child, top: bounds.top };
-      }
-    }
-    return { element: block, top: rect.top };
+        !block.matches("h2,h3,h4,p,ul,ol,blockquote,.katex-display,.table-wrap,.code-block,.math-item-card,.fold-proof,.ielts-card-list")) continue;
+    const resolved = resolveFoldAnchor(block, anchorLine, fallbackRef);
+    if (resolved) return resolved;
   }
-  return null;
+  return fallbackRef.current;
 }
 
 function warmAnswer(box: Element) {
@@ -91,10 +122,12 @@ export function CampusFoldProvider({ children }: { children: ReactNode }) {
   const [summary, setSummary] = useState({ count: 0, allOpen: false });
   const bulkClearFrame = useRef(0);
 
-  const openCount = useRef(0);
+  // Track open fold IDs in a Set so duplicate registrations or notifications
+  // stay O(1) and idempotent with zero counter drift.
+  const openIdsRef = useRef<Set<string>>(new Set());
   const publish = useCallback(() => {
     const count = entriesRef.current.size;
-    const allOpen = count > 0 && openCount.current === count;
+    const allOpen = count > 0 && openIdsRef.current.size === count;
     setSummary(prev => prev.count === count && prev.allOpen === allOpen ? prev : { count, allOpen });
   }, []);
 
@@ -103,17 +136,19 @@ export function CampusFoldProvider({ children }: { children: ReactNode }) {
   const registry = useMemo<FoldRegistry>(() => ({
     register(id, entry) {
       entriesRef.current.set(id, entry);
-      if (entry.getOpen()) openCount.current++;
+      if (entry.getOpen()) openIdsRef.current.add(id);
+      else openIdsRef.current.delete(id);
       publish();
       return () => {
         if (!entriesRef.current.delete(id)) return;
-        if (entry.getOpen()) openCount.current--;
+        openIdsRef.current.delete(id);
         publish();
       };
     },
     notify(id, open) {
       if (!entriesRef.current.has(id)) return;
-      openCount.current += open ? 1 : -1;
+      if (open) openIdsRef.current.add(id);
+      else openIdsRef.current.delete(id);
       publish();
     },
   }), [publish]);
@@ -152,6 +187,7 @@ export function CampusFoldProvider({ children }: { children: ReactNode }) {
       }
     };
 
+    let findFrame = 0;
     const checkSelection = () => {
       const selection = window.getSelection();
       if (!selection || !selection.rangeCount) return;
@@ -159,8 +195,29 @@ export function CampusFoldProvider({ children }: { children: ReactNode }) {
       const focus = selection.focusNode;
       const anchorEl = anchor instanceof Element ? anchor : anchor?.parentElement;
       const focusEl = focus instanceof Element ? focus : focus?.parentElement;
-      if (anchorEl?.closest('.fold-proof[data-open="false"]')) {
+      const closed = anchorEl?.closest('.fold-proof[data-open="false"]');
+      if (closed && anchorEl) {
         openAncestorFolds(anchorEl);
+        // Find can select text in a zero-height clip without scrolling the
+        // viewport. Only follow a match wholly inside the newly opened body.
+        // Leave cross-block selections and already visible hits undisturbed.
+        if (!selection.isCollapsed && focusEl && closed.contains(focusEl) && anchorEl.closest(".fold-proof-body")) {
+          const range = selection.getRangeAt(0);
+          window.cancelAnimationFrame(findFrame);
+          findFrame = window.requestAnimationFrame(() => {
+            findFrame = 0;
+            const current = () => closed.isConnected && closed.getAttribute("data-open") === "true" &&
+              selection.rangeCount && selection.getRangeAt(0) === range;
+            if (!current()) return;
+            const rect = range.getBoundingClientRect();
+            if (rect.bottom > 120 && rect.top < window.innerHeight) return;
+            smartScroll(() => {
+              if (!current()) return null;
+              const top = window.scrollY + range.getBoundingClientRect().top - window.innerHeight * .4;
+              return Math.min(top, document.documentElement.scrollHeight - window.innerHeight);
+            });
+          });
+        }
       }
       if (focusEl && focusEl !== anchorEl && focusEl.closest('.fold-proof[data-open="false"]')) {
         openAncestorFolds(focusEl);
@@ -175,6 +232,7 @@ export function CampusFoldProvider({ children }: { children: ReactNode }) {
     return () => {
       window.removeEventListener("hashchange", checkHash);
       document.removeEventListener("selectionchange", checkSelection);
+      if (findFrame) window.cancelAnimationFrame(findFrame);
       if (bulkClearFrame.current) window.cancelAnimationFrame?.(bulkClearFrame.current);
       delete document.documentElement.dataset.bulkFolding;
     };
@@ -183,17 +241,18 @@ export function CampusFoldProvider({ children }: { children: ReactNode }) {
   const toggleAll = useCallback(() => {
     const entries = entriesRef.current;
     if (!entries.size) return;
-    const target = openCount.current !== entries.size;
+    const target = openIdsRef.current.size !== entries.size;
     const anchor = window.scrollY > 24 ? findViewportReadingAnchor() : null;
 
     if (bulkClearFrame.current) window.cancelAnimationFrame?.(bulkClearFrame.current);
     document.documentElement.dataset.bulkFolding = "1";
 
     flushSync(() => {
-      for (const entry of entries.values()) {
+      openIdsRef.current.clear();
+      for (const [id, entry] of entries.entries()) {
         entry.setOpen(target);
+        if (target) openIdsRef.current.add(id);
       }
-      openCount.current = target ? entries.size : 0;
       publish();
     });
 
@@ -291,16 +350,35 @@ export function FoldProof({
 
   const boxRef = useRef<HTMLDivElement>(null);
   const clipRef = useRef<HTMLDivElement>(null);
+  const clipScrolledRef = useRef(false);
+  const animTimerRef = useRef(0);
   const { register, notify } = useContext(RegistryContext) ?? {};
 
+  const animateManualToggle = useCallback(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    box.dataset.foldAnimate = "1";
+    window.clearTimeout(animTimerRef.current);
+    animTimerRef.current = window.setTimeout(() => {
+      animTimerRef.current = 0;
+      if (boxRef.current) delete boxRef.current.dataset.foldAnimate;
+    }, 320);
+  }, []);
+
+  useEffect(() => () => {
+    window.clearTimeout(animTimerRef.current);
+  }, []);
+
   const updateOpen = useCallback(
-    (next: boolean) => {
+    (next: boolean, manual = false) => {
       if (openRef.current === next) return;
+      if (manual) animateManualToggle();
+      else if (boxRef.current) delete boxRef.current.dataset.foldAnimate;
       openRef.current = next;
       setOpenState(next);
       notify?.(reactId, next);
     },
-    [notify, reactId],
+    [animateManualToggle, notify, reactId],
   );
 
   // Register with ReadingLayout so the right-rail Expand All / Collapse All stays in sync.
@@ -309,6 +387,7 @@ export function FoldProof({
     return register(reactId, {
       getOpen: () => openRef.current,
       setOpen: (next) => {
+        if (boxRef.current) delete boxRef.current.dataset.foldAnimate;
         openRef.current = next;
         setOpenState(next);
       },
@@ -321,9 +400,10 @@ export function FoldProof({
     const clip = clipRef.current;
     if (!clip) return;
     setDescendantsTabbable(clip, open);
-    // The find-in-page scroll handler resets its own clip. Bulk opening
-    // must not synchronously measure scroll offsets of every hidden answer.
-    if (open && !document.documentElement.hasAttribute("data-bulk-folding")) {
+    // Avoid forcing synchronous scroll-offset reads on offscreen bulk-opened folds,
+    // while still resetting any clip that was previously scrolled while closed.
+    if (open && (clipScrolledRef.current || !document.documentElement.hasAttribute("data-bulk-folding"))) {
+      clipScrolledRef.current = false;
       if (clip.scrollTop !== 0) clip.scrollTop = 0;
       if (clip.scrollLeft !== 0) clip.scrollLeft = 0;
     }
@@ -362,6 +442,7 @@ export function FoldProof({
     const clip = clipRef.current;
     if (!clip || openRef.current) return;
     if (clip.scrollTop !== 0 || clip.scrollLeft !== 0) {
+      clipScrolledRef.current = true;
       clip.scrollTop = 0;
       clip.scrollLeft = 0;
       updateOpen(true);
@@ -386,7 +467,7 @@ export function FoldProof({
         aria-controls={bodyId}
         onPointerDown={() => { if (boxRef.current) warmAnswer(boxRef.current); }}
         onFocus={() => { if (boxRef.current) warmAnswer(boxRef.current); }}
-        onClick={() => updateOpen(!openRef.current)}
+        onClick={() => updateOpen(!openRef.current, true)}
       >
         <span className="fold-proof-left">
           <span className="fold-chev" aria-hidden="true">▸</span>
@@ -395,7 +476,17 @@ export function FoldProof({
           </span>
         </span>
       </button>
-      <div className="fold-proof-body" id={bodyId}>
+      <div
+        className="fold-proof-body"
+        id={bodyId}
+        onTransitionEnd={(event) => {
+          if (event.target === event.currentTarget && event.propertyName === "grid-template-rows" && boxRef.current) {
+            window.clearTimeout(animTimerRef.current);
+            animTimerRef.current = 0;
+            delete boxRef.current.dataset.foldAnimate;
+          }
+        }}
+      >
         <div
           ref={clipRef}
           className="fold-proof-clip"

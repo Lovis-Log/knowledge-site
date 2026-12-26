@@ -349,6 +349,7 @@ function BookSpreadDialog({
   const requestClose = useCallback(() => {
     if (closingRef.current) return;
     closingRef.current = true;
+    if (spreadRef.current) spreadRef.current.inert = true;
     runFlip(true);
   }, [runFlip]);
 
@@ -356,6 +357,7 @@ function BookSpreadDialog({
     const dialog = dialogRef.current;
     if (!dialog) return;
     closingRef.current = false;
+    if (spreadRef.current) spreadRef.current.inert = false;
     if (!dialog.open) dialog.showModal();
     trigger?.classList.add("is-vanished");
     runFlip(false);
@@ -363,6 +365,7 @@ function BookSpreadDialog({
     return () => {
       cancelAnimationFrame(rafRef.current);
       if (diveTimerRef.current !== undefined) window.clearTimeout(diveTimerRef.current);
+      if (spreadRef.current) spreadRef.current.inert = false;
       if (dialog.open) dialog.close();
       restoreTrigger();
     };
@@ -373,7 +376,9 @@ function BookSpreadDialog({
       if (!isPlainLeftClick(event)) return;
       event.preventDefault();
       if (closingRef.current) return;
+      cancelAnimationFrame(rafRef.current);
       closingRef.current = true;
+      if (spreadRef.current) spreadRef.current.inert = true;
       setDiving(true);
       startNavigation(href, { resetScroll: true });
       router.push(href, { scroll: false });
@@ -381,6 +386,7 @@ function BookSpreadDialog({
       // Fallback cleanup only triggers if navigation is aborted and the page never changes.
       diveTimerRef.current = window.setTimeout(() => {
         closingRef.current = false;
+        if (spreadRef.current) spreadRef.current.inert = false;
         setDiving(false);
       }, 6000);
     },

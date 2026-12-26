@@ -107,9 +107,9 @@ export function GuestbookView() {
   }
   function closeComposer() {
     if (writing.current) return;
+    // Keep reply heading and form copy steady during the 150ms dialog exit;
+    // openComposer() resets target and error state on the next open.
     setComposerOpen(false);
-    setReplyingTo(null);
-    setTargetMissing(false);
     setError((current) => (current?.kind === "publish" ? null : current));
   }
   function cancelReply() {
@@ -178,7 +178,6 @@ export function GuestbookView() {
           ...(target ? { parentId: target.id } : {}),
         });
         setMessage("");
-        setReplyingTo(null);
         setTargetMissing(false);
         setComposerOpen(false);
         if (target) {

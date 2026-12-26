@@ -81,6 +81,10 @@ export default function ChapterView({
   const effectiveOutline = showStandaloneTranslation
     ? outline
     : { ...outline, hasTranslation: false, translationToc: [] };
+  const bodyChars =
+    langs.reduce((sum, lang) => sum + chapter.versions[lang]!.body.length, 0) +
+    (showStandaloneTranslation ? chapter.translation!.body.length : 0);
+  const longChapter = bodyChars >= 16_000;
   const grade = studyPeriodLabel(book);
 
   const langBlock = (lang: Lang): Record<string, string> =>
@@ -258,6 +262,7 @@ export default function ChapterView({
 
         <div
           className="reading-annotation-content"
+          data-long-chapter={longChapter ? "" : undefined}
           data-cpp-exercises={book.slug === "campus-cpp-programming" && groupId === "homework" ? "" : undefined}
           ref={article}
         >

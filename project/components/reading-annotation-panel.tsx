@@ -149,7 +149,7 @@ export function computeListAlignment({
 
 export function ReadingAnnotationPanel({
   mode, items, openIds, activeId, draft, notice, reveal, onSelect, onCollapseAll, onEdit, onDelete, onGoTo,
-  onChange, onTitleChange, onSave, onCancel, onClose, onRetry, original, autosave, onAutosave, saving,
+  onChange, onTitleChange, onSave, onCancel, onClose, onPrepareClose, onRetry, original, autosave, onAutosave, saving,
 }: {
   mode: AnnotationPanelMode;
   items: readonly AnnotationPanelItem[];
@@ -169,6 +169,7 @@ export function ReadingAnnotationPanel({
   onSave: () => void;
   onCancel: () => void;
   onClose: () => void;
+  onPrepareClose?: () => boolean;
   onRetry?: () => void;
   autosave: boolean;
   onAutosave: (enabled: boolean) => void;
@@ -191,9 +192,10 @@ export function ReadingAnnotationPanel({
   const unoccludedHeight = useRef(0);
   const lastReveal = useRef(-1);
   const closing = useRef(false);
+  const exitMotion = useRef<Animation | undefined>(undefined);
   const heightMotion = useRef<Animation | undefined>(undefined);
   const closeRef = useRef(onClose);
-  closeRef.current = () => dismiss(onClose);
+  closeRef.current = () => dismiss(onClose, onPrepareClose);
   const titleId = useId();
   const markdownId = useId();
   const inputTitleId = useId();
@@ -248,6 +250,21 @@ export function ReadingAnnotationPanel({
   }, []);
 
   useLayoutEffect(() => () => heightMotion.current?.cancel(), [mobile, keyboard, visibleHeight]);
+
+  // If the reader clicks another annotation or reopens during the 150ms exit,
+  // interrupt the exit animation cleanly so the new selection is never closed.
+  useLayoutEffect(() => {
+    if (!exitMotion.current) return;
+    exitMotion.current.cancel();
+    exitMotion.current = undefined;
+    closing.current = false;
+    if (panelRef.current) panelRef.current.inert = false;
+  }, [reveal, mode, activeId]);
+
+  useEffect(() => () => {
+    exitMotion.current?.cancel();
+    exitMotion.current = undefined;
+  }, []);
 
   const ready = Boolean(viewport);
   useLayoutEffect(() => {
@@ -393,19 +410,24 @@ export function ReadingAnnotationPanel({
     setPosition({ left: clamp(right - nextWidth, 12, maxWidth + 12 - nextWidth), top });
   }
 
-  function dismiss(done: () => void) {
+  function dismiss(done: () => void, prepare?: () => boolean) {
     if (closing.current) return;
+    // Validate and flush synchronously before starting any exit motion so save
+    // is never delayed by 150ms and validation errors never fade out then flash back.
+    if (prepare && !prepare()) return;
     const panel = panelRef.current;
     if (!panel) return done();
     const animation = animateUi(panel, [mobile ? { transform: "translateY(100%)", opacity: 0 } : { opacity: 0 }],
       { ...exit, fill: "forwards" });
     if (!animation) return done();
     closing.current = true;
+    exitMotion.current = animation;
     panel.inert = true;
     const finish = () => {
+      if (exitMotion.current !== animation) return;
+      exitMotion.current = undefined;
       closing.current = false;
-      panel.inert = false;
-      animation.cancel();
+      // Keep fill: "forwards" active through React's unmount to avoid a 1-frame flash.
       if (panel.isConnected) done();
     };
     void animation.finished.then(finish, finish);
@@ -437,15 +459,24 @@ export function ReadingAnnotationPanel({
   function moveDrag(event: ReactPointerEvent<HTMLElement>) {
     const start = drag.current;
     if (!start || start.id !== event.pointerId) return;
-    const dx = event.clientX - start.x;
-    const dy = event.clientY - start.y;
-    start.moved ||= Math.hypot(dx, dy) > 4;
-    if (!start.moved) return;
-    // Only take over after the drag threshold so a tap can reverse the transition.
-    if (start.kind === "sheet" && heightMotion.current) {
-      heightMotion.current.cancel();
-      heightMotion.current = undefined;
+    let dx = event.clientX - start.x;
+    let dy = event.clientY - start.y;
+    const crossedThreshold = !start.moved && Math.hypot(dx, dy) > 4;
+    if (crossedThreshold) {
+      start.moved = true;
+      // Only take over after the drag threshold so a tap can reverse the transition,
+      // and re-sample the live mid-animation height right before canceling so the
+      // sheet never jumps back to its pointerdown height.
+      if (start.kind === "sheet" && heightMotion.current) {
+        const live = panelRef.current?.getBoundingClientRect();
+        if (live) start.height = live.height;
+        start.y = event.clientY;
+        dy = 0;
+        heightMotion.current.cancel();
+        heightMotion.current = undefined;
+      }
     }
+    if (!start.moved) return;
     if (start.kind === "sheet") setSheetHeight(clamp(start.height - dy, minHeight, maxHeight));
     else if (start.kind === "resize") resize(start.width - dx, start.height + dy, start.position.left + start.width);
     else setPosition({
@@ -518,7 +549,7 @@ export function ReadingAnnotationPanel({
           {...uiLabel(maximized ? "恢复半屏" : "展开至全屏", maximized ? "Restore half height" : "Expand to full height")}>
           <Chevron />
         </button>}
-        <button type="button" className={styles.close} onClick={() => dismiss(onClose)} {...uiLabel("关闭批注面板", "Close annotations")}>
+        <button type="button" className={styles.close} onClick={() => dismiss(onClose, onPrepareClose)} {...uiLabel("关闭批注面板", "Close annotations")}>
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             strokeWidth="1.8" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>

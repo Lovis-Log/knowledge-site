@@ -8,7 +8,17 @@ import type { HighlightView } from "./reading-state-types";
 const encoder = new TextEncoder();
 const formulaBoundary = "\ufffc";
 const excerptLimit = 1000;
-const fingerprint = (value: string) => bytesToHex(sha256(encoder.encode(value)));
+const fingerprintCache = new Map<string, string>();
+const fingerprint = (value: string) => {
+  const cached = value.length <= 256 ? fingerprintCache.get(value) : undefined;
+  if (cached !== undefined) return cached;
+  const hash = bytesToHex(sha256(encoder.encode(value)));
+  if (value.length <= 256) {
+    if (fingerprintCache.size >= 4096) fingerprintCache.clear();
+    fingerprintCache.set(value, hash);
+  }
+  return hash;
+};
 
 export function indexAnnotations(element: HTMLElement) {
   const index = indexHighlightText(element, "annotation", fingerprint);
