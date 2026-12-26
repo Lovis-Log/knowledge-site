@@ -6,13 +6,14 @@ LovisMind — 从 Obsidian vault 发布的知识网站。Next.js 预生成页面
 
 ## 阅读与交流功能
 
-- 书库按现有分类展示书籍和章节，校内课程支持「课程目录 / 作业目录」分组切换并记住当前分组（从作业文章返回自动回到作业目录）；篇内目录在静态构建时使用与正文相同的 Markdown 标题 ID，带代码、强调或重复名称的标题也可跳转。
-- 书籍和章节收藏、阅读进度、高亮与私有批注随账号保存在 D1 并跨设备同步；界面语言、正文语言、主题、字号和侧栏目录展开状态保存在当前浏览器。
-- 正文数学公式使用 KaTeX 渲染，行内分式自动以清晰水平分数线呈现，`\sum`、`\prod`、`\lim` 等带上下标的大运算符保持舒适行距；正文配图支持点击进入灯箱浏览（手机双指缩放、电脑滚轮缩放、点击图片外空白区域退出）。
-- 留言板采用可自动增高的紧凑输入框，显示字数并支持中英文提示。发布限额为每账号每分钟 20 条，达到限额时保留草稿并显示重试倒计时；本人可删除留言，管理员可隐藏或恢复。
+- 书库页顶部提供「最近学习」卡片与固定尺寸的「全部记录」阅读历史弹窗（支持按书筛选、时段分组与手动清理一个月前的历史条目，保留进度与续读位置）；下方为统一单行书库工具栏（分类标签、领域筛选、模糊/子序列搜索与交互式知识图谱切换）。书架使用满版全出血 3D 精装封面，左键点击以 3D 翻页打开双页目录预览弹窗，也可进入独立书目页；校内课程支持「课程目录 / 作业目录」分组切换并记住当前分组。
+- 全站四类内容（排除《计算机工程制图》与原文收录篇目）接入模块四学习能力：可收藏的知识卡片（支持块级公式与对比表）、整横条可折叠证明/解答/参考答案、23 个按需懒加载的交互式 Canvas 实验画布，以及右侧/移动端一键「展开全部 / 收起全部」图标按钮（锁定视口锚点）。外刊精读自动将 `.translation.md` 注入对应英文段下方的可折叠译文，并将「地道表达」与「术语与黑话补充」拆分为独立知识卡片。
+- 书籍、文章与知识卡片收藏、阅读进度、高亮与私有批注随账号保存在 D1 并跨设备同步；提供独立的「我的收藏」（`/favorites/`）与「我的批注」（`/annotations/`）管理页，按大类与 3D 书封卡片分组，支持折叠切换、实时搜索与批注原文数学公式排版还原。界面语言、正文语言、主题、桌面字号与侧栏目录状态保存在当前浏览器；手机阅读页固定舒适小号正文，顶栏下方提供吸顶单行工具栏与全书可折叠/可搜索底部目录，全站右下角提供全局悬浮回顶按钮。
+- 正文数学公式使用 KaTeX 渲染，行内分式自动以清晰水平分数线呈现，`\sum`、`\prod`、`\lim` 等带上下标的大运算符保持舒适行距；正文配图支持点击进入灯箱浏览（手机双指缩放、电脑滚轮缩放、点击图片外空白区域退出）。长章节通过静态 `data-long-chapter` 标记启用 CSS `content-visibility: auto` 虚拟化以保持滚动与折叠流畅。
+- 留言板采用可自动增高的紧凑输入框，显示字数并支持中英文提示。发布限额为每账号每分钟 20 条，达到限额时保留草稿并显示重试倒计时；本人可删除留言，管理员可隐藏或恢复。「投稿与反馈」弹窗挂载在顶层文档，记录仅本人及管理员可见。
 - 账号认证在 `AUTH_MODE=email` 下使用 6 位邮箱验证码完成注册、找回密码和旧账号绑定；旧邀请码与人工重置凭据仅保留作兼容/历史记录。
 - 公开静态资源（`/_next/static/*`、`/brand/*`、Landing 配图）配置长效缓存，鉴权后的站内图片使用仅限浏览器的私有缓存（`private, max-age=86400`），HTML、RSC 导航数据与 API 维持 `private, no-store`。
-- 导航提供进度条和慢请求入口，打开文章从篇首开始（显式段落锚点优先），点击「继续上次阅读」平滑跳回保存位置。关于页说明功能、账号隐私与 AI 辅助内容的局限；邮箱为可选中的纯文本，外部致谢和源码链接在新标签页打开。
+- 导航提供进度条和慢请求入口，打开文章从篇首开始（显式段落锚点优先），点击「继续上次阅读」、篇内目录或回顶执行智能平滑跳转并校准落点。关于页说明功能、账号隐私与 AI 辅助内容的局限；邮箱为可选中的纯文本，外部致谢和源码链接在新标签页打开。
 
 ## 仓库与内容边界
 
@@ -33,6 +34,7 @@ LovisMind — 从 Obsidian vault 发布的知识网站。Next.js 预生成页面
 - Next.js 16（App Router，`output: 'export'` 静态导出，`trailingSlash: true`）
 - React 19 / TypeScript 5.9
 - react-markdown + remark-gfm + remark-math + KaTeX + highlight.js（按需裁剪核心语法高亮）+ rehype-slug
+- CodeMirror 6（批注实时排版编辑）+ GSAP（书库与书本交互动效）
 - 全局 CSS 变量，无 Tailwind；Pages Worker + D1 提供运行时后端
 
 ## 本地开发
@@ -73,16 +75,19 @@ npm run build
 
 ```
 project/
-├─ app/                     # 路由：/、/books/[book]/、/books/[book]/[chapter]/、/about/
-├─ components/              # 页头、书卡、章节页组件与客户端小岛
+├─ app/                     # 路由：/、/library/、/books/[book]/[chapter]/、/favorites/、/annotations/、/guestbook/、/about/、/settings/、认证与管理页
+├─ components/              # 页头、3D 书封与书架、知识图谱、章节阅读器、批注面板与客户端小岛
+│  └─ interactive/          # 23 个按需懒加载的交互式实验画布及注册表
 ├─ content/
 │  ├─ types.ts              # Book / Chapter / Source 类型
 │  └─ index.ts              # 唯一数据接缝（按分类分组、章节查询）
 ├─ lib/
 │  ├─ notes.ts              # Knowledge Site/ Markdown 加载器
 │  └─ content-labels.ts     # content_type 的中文标签
-├─ public/images/           # 示意图（SVG）
-└─ scripts/                 # 内容导入、Worker 构建与受保护导出检查
+├─ public/
+│  ├─ covers/               # 全出血 3D 书封插画与响应式缩略图
+│  └─ images/               # 教学示意图（SVG）
+└─ scripts/                 # 内容导入、Worker 构建、受保护导出与发布编排脚本
 ```
 
 构建和内容导出通过 `content/index.ts` 读取文件；页面通过 `content/client.tsx` 使用目录上下文。HTML 和 RSC 导航数据均经 Worker 鉴权后返回，运行时收藏、留言和账号操作使用鉴权 API。构建脚本记录分段导航请求与静态导出文件的精确映射，避免预取 404。Markdown 解析集中在 `lib/notes.ts`。默认读取仓库根目录的 `Knowledge Site/`，可用环境变量 `KNOWLEDGE_SITE_DIR` 覆盖。
@@ -109,6 +114,7 @@ project/
 
 - [RELEASING.md](RELEASING.md) — 唯一现行发布、验证与恢复流程
 - [backend/README.md](backend/README.md) — 账号系统、接口与数据库配置
+- [components/interactive/README.md](components/interactive/README.md) — 交互式实验画布注册与开发说明
 - [plan.md](./plan.md) — 历史静态站实施计划
 - [Knowledge Site/README.md](../Knowledge%20Site/README.md) — 笔记目录、命名与 frontmatter 约定
 
