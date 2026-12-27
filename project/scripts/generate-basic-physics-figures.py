@@ -9,7 +9,11 @@ from __future__ import annotations
 
 import math
 import os
+import sys
 from xml.sax.saxutils import escape
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from svg_math_text import has_rich_math, render_math_text
 
 W = 1120
 FONT = "'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI Symbol', Helvetica, Arial, sans-serif"
@@ -38,7 +42,22 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "public", "images", "basic-p
 
 
 def T(x, y, s, size=22, fill=INK, bold=False, anchor="start", italic=False, opacity=1.0):
-    s = escape(str(s))
+    raw = str(s)
+    if has_rich_math(raw, slash_fractions=True):
+        return render_math_text(
+            raw,
+            x=x,
+            y=y,
+            size=size,
+            fill=fill,
+            weight="bold" if bold else None,
+            anchor=anchor,
+            font_family=FONT,
+            italic=italic,
+            opacity=opacity,
+            slash_fractions=True,
+        )
+    s = escape(raw)
     w = ' font-weight="bold"' if bold else ""
     it = ' font-style="italic"' if italic else ""
     op = "" if opacity == 1.0 else f' opacity="{opacity}"'
@@ -233,8 +252,15 @@ def quad_pts(p0, p1, p2, n=48):
 
 def doc2(title, subtitle, height, t1, b1, t2, b2, left_w=510, y=148):
     hp = height - y - 42
-    body = panel(36, y, left_w, hp, t1, "1") + b1 + panel(574, y, 510, hp, t2, "2") + b2
-    return svg_doc(title, subtitle, height, body)
+    # Many figures already put their own panel call at the start of b1 / b2.
+    # Only synthesize a panel when the body does not already start with one,
+    # otherwise the card, badge, heading and rule are painted twice.
+    def has_panel(body, px, width):
+        return body.startswith(f'<rect x="{px:.2f}" y="{y:.2f}" width="{width:.2f}"')
+
+    left = b1 if has_panel(b1, 36, left_w) else panel(36, y, left_w, hp, t1, "1") + b1
+    right = b2 if has_panel(b2, 574, 510) else panel(574, y, 510, hp, t2, "2") + b2
+    return svg_doc(title, subtitle, height, left + right)
 
 FIGURES = []
 
@@ -441,10 +467,10 @@ def f_04_work():
 def f_04_paths():
     b = []
     a, e = (146, 250), (432, 492)
-    b.append(line(102, 250, 102, 540, GRAY, 1.6, dash="5 5"))
-    b.append(line(102, 492, 480, 492, GRAY, 1.6, dash="5 5"))
-    b.append(arrow(102, 512, 102, 242, GRAY, 2.0, 10, both=True))
-    b.append(T(92, 380, "hₐ − h_b", 20, GRAY, True, "end"))
+    b.append(line(120, 250, 120, 540, GRAY, 1.6, dash="5 5"))
+    b.append(line(120, 492, 480, 492, GRAY, 1.6, dash="5 5"))
+    b.append(arrow(120, 512, 120, 242, GRAY, 2.0, 10, both=True))
+    b.append(T(116, 380, "hₐ − h_b", 18, GRAY, True, "end"))
     b.append(T(88, 316, "hₐ", 20, GRAY, True))
     b.append(T(88, 466, "h_b", 20, GRAY, True))
     p1 = quad_pts(a, (270, 345), e)
@@ -455,8 +481,7 @@ def f_04_paths():
     b.append(curve_arrow(p1, GOLD, 3.0, 12))
     b.append(circle(*a, 7, fill="white", stroke=INK, sw=2.4))
     b.append(circle(*e, 7, fill="white", stroke=INK, sw=2.4))
-    b.append(T(a[0] - 18, a[1] - 12, "a", 25, INK, True, "end"))
-    b.append(T(e[0] + 18, e[1] + 12, "b", 25, INK, True))
+    b.append(T(a[0] - 10, a[1] + 8, "a", 24, INK, True, "end"))
     b.append(T(70, 226, "重力：三条路径初末位置相同", 20, INK, True))
     b.append(rect(70, 560, 442, 62, GREEN_BG, "none", 12))
     b.append(T(88, 586, "A_ab = mg(hₐ − h_b)", 23, GREEN, True))
@@ -470,7 +495,7 @@ def f_04_paths():
     b.append(circle(*e2, 7, fill="white", stroke=INK, sw=2.4))
     b.append(T(a2[0] - 16, a2[1] + 8, "a", 24, INK, True, "end"))
     b.append(T(e2[0] + 16, e2[1] + 8, "b", 24, INK, True))
-    b.append(T(820, 238, "路径 1：L₁", 19, BLUE, True, "middle"))
+    b.append(T(820, 254, "路径 1：L₁", 19, BLUE, True, "middle"))
     b.append(T(820, 584, "路径 2：L₂ > L₁", 20, RED, True, "middle"))
     b.append(rect(606, 604, 450, 64, RED_BG, "none", 12))
     b.append(T(622, 630, "A_f = −μmgL < 0", 22, RED, True))
@@ -750,7 +775,7 @@ def f_06_energy():
     ymax = 230
     b.append(arrow(gx - 12, gy, gx + gw + 16, gy, GRAY, 2.2, 10))
     b.append(arrow(x0, gy + 10, x0, gy - gh - 14, GRAY, 2.2, 10))
-    b.append(T(gx + gw + 8, gy + 32, "x", 21, GRAY, True, "end"))
+    b.append(T(gx + gw + 22, gy + 6, "x", 21, GRAY, True, "start"))
     b.append(line(gx, gy - ymax, gx + gw, gy - ymax, GOLD, 3.2))
     b.append(T(gx + gw + 4, gy - ymax + 6, "E", 22, GOLD, True))
     pts_k, pts_p = [], []
@@ -812,13 +837,13 @@ def f_06_energy():
 @fig("06-rotating-vector-basic.svg")
 def f_06_phasor():
     b = []
-    cx, cy, R = 292, 420, 178
+    cx, cy, R = 292, 430, 168
     # axes
     b.append(arrow(cx - R - 28, cy, cx + R + 48, cy, GRAY, 2.0, 10))
     b.append(arrow(cx, cy + R + 16, cx, cy - R - 28, GRAY, 2.0, 10))
     b.append(circle(cx, cy, R, fill="none", stroke=LINE, sw=2))
     b.append(T(cx + R + 50, cy + 28, "x", 22, GRAY, True))
-    b.append(T(cx + 14, cy - R - 24, "y", 22, GRAY, True))
+    b.append(T(cx + 14, cy - R - 12, "y", 22, GRAY, True))
     alpha = math.radians(52)
     px, py = cx + R * math.cos(alpha), cy - R * math.sin(alpha)
     b.append(line(cx, cy, px, py, BLUE, 4.0))
@@ -832,8 +857,8 @@ def f_06_phasor():
     b.append(T(cx + 80, cy - 20, "α = ωt + φ", 21, RED, True))
     b.append(arc_arrow(cx, cy, R + 26, 118, 148, RED, 2.8, 11))
     b.append(T(cx - 128, cy - R + 12, "ω", 24, RED, True))
-    b.append(T(70, 222, "长度 = 振幅 A；夹角 = 相位 α", 20, INK, True))
-    b.append(T(70, 630, "端点在 x 轴上的投影位置，就是简谐运动的位移 x。", 20, MUTED, True))
+    b.append(T(70, 224, "长度 = 振幅 A；夹角 = 相位 α", 20, INK, True))
+    b.append(T(70, 634, "端点在 x 轴上的投影位置，就是简谐运动的位移 x。", 20, MUTED, True))
     n1 = len(b)
     rows = [
         ("矢量长度", "振幅 A", BLUE),
@@ -864,12 +889,12 @@ def f_06_phasor():
 @fig("06-rotating-vector-example65.svg")
 def f_06_phasor65():
     b = []
-    cx, cy, R = 300, 418, 176
+    cx, cy, R = 300, 432, 168
     b.append(arrow(cx - R - 26, cy, cx + R + 48, cy, GRAY, 2.0, 10))
     b.append(arrow(cx, cy + R + 18, cx, cy - R - 28, GRAY, 2.0, 10))
     b.append(circle(cx, cy, R, fill="none", stroke=LINE, sw=2))
     b.append(T(cx + R + 50, cy + 28, "x", 22, GRAY, True))
-    b.append(T(cx + 14, cy - R - 24, "y", 22, GRAY, True))
+    b.append(T(cx + 14, cy - R - 16, "y", 22, GRAY, True))
     # initial vector at -45 deg
     a0 = math.radians(-45)
     p0 = (cx + R * math.cos(a0), cy - R * math.sin(a0))
@@ -896,7 +921,7 @@ def f_06_phasor65():
     # projection marker x0=0.3 when A=0.42 => 0.3/0.42*R = 126
     x0pix = cx + R * (0.3 / 0.42)
     b.append(circle(x0pix, cy, 5, fill=BLUE, stroke=BLUE, sw=1))
-    b.append(T(70, 226, "A = 0.42 cm，ω = 10 rad/s；逆时针转动", 20, INK, True))
+    b.append(T(70, 224, "A = 0.42 cm，ω = 10 rad/s；逆时针转动", 20, INK, True))
     b.append(T(70, 634, "先转 π/4，再转 π/2，共 0.236 s 到平衡位置。", 19, MUTED, True))
     n1 = len(b)
     steps = [
@@ -906,12 +931,12 @@ def f_06_phasor65():
     ]
     yy = 228
     for title, l1, l2, col, bg in steps:
-        b.append(rect(600, yy, 456, 118, bg, "none", 14))
-        b.append(T(622, yy + 36, title, 23, col, True))
+        b.append(rect(600, yy, 456, 122, bg, "none", 14))
+        b.append(T(622, yy + 32, title, 23, col, True))
         b.append(T(622, yy + 68, l1, 20, INK))
-        b.append(T(622, yy + 98, l2, 19, MUTED))
-        yy += 134
-    b.append(T(606, 642, "角度沿逆时针量；第一次过 x = 0 取 90°。", 19, MUTED, True))
+        b.append(T(622, yy + 106, l2, 19, MUTED))
+        yy += 136
+    b.append(T(606, 646, "角度沿逆时针量；第一次过 x = 0 取 90°。", 19, MUTED, True))
     return doc2(
         "例 6.5：用旋转矢量数转角，不必解三角方程",
         "从 φ₀ = −45° 出发，求第一次到达正最大位移和第一次经过平衡位置的时间",
@@ -1008,11 +1033,11 @@ def f_07_waveenergy():
     b.append(arrow(gx - 12, gy, gx + gw + 14, gy, GRAY, 2.2, 10))
     b.append(arrow(gx, gy + 10, gx, gy - gh - 22, GRAY, 2.2, 10))
     b.append(T(gx + gw + 4, gy - 10, "t", 21, GRAY, True, "middle"))
-    b.append(T(gx + 8, gy - gh - 26, "能量密度", 20, GRAY, True))
-    b.append(line(608, 238, 632, 238, GREEN, 3.2))
-    b.append(T(640, 244, "Eₖ = Eₚ", 20, GREEN, True))
-    b.append(line(806, 238, 830, 238, GOLD, 2.8))
-    b.append(T(838, 244, "ΔE = Eₖ + Eₚ", 20, GOLD, True))
+    b.append(T(gx + 8, gy - gh - 14, "能量密度", 20, GRAY, True))
+    b.append(line(608, 218, 632, 218, GREEN, 3.2))
+    b.append(T(640, 224, "Eₖ = Eₚ", 20, GREEN, True))
+    b.append(line(806, 218, 830, 218, GOLD, 2.8))
+    b.append(T(838, 224, "ΔE = Eₖ + Eₚ", 20, GOLD, True))
     pts1, pts2 = [], []
     for i in range(161):
         u = i / 160
@@ -1210,7 +1235,7 @@ def f_23_singleslit():
     n1 = len(b)
     b.append(rect(600, 216, 456, 112, BLUE_BG, BLUE_ST, 12))
     b.append(T(620, 252, "I = I₀ (sinα ÷ α)²", 25, BLUE, True))
-    b.append(T(620, 286, "α = π a sinθ ÷ λ", 21, MUTED))
+    b.append(T(620, 296, "α = π a sinθ ÷ λ", 21, MUTED))
     b.append(T(620, 360, "旁瓣放大（纵轴 0 ~ 0.055）", 21, INK, True))
     zx, zy, zw, zh = 646, 522, 380, 118
     ymaxz = 0.055
@@ -1380,7 +1405,7 @@ def f_hw01_q6():
     b.append(T(px - 12, py + 128, "mg（g 向下）", 19, RED, True, "end"))
     # tangential component opposite v (down-left)
     b.append(arrow(px, py, px - 68 * ux, py - 68 * uy, GOLD, 3.0, 12, dash="6 4"))
-    b.append(T(px - 78 * ux - 4, py - 78 * uy + 34, "切向：g sin30°", 18, GOLD, True, "end"))
+    b.append(T(px - 70 * ux - 2, py - 78 * uy + 34, "切向：g sin30°", 17, GOLD, True, "end"))
     # normal component along n
     b.append(arrow(px, py, px + 108 * nx, py + 108 * ny, PURPLE, 3.0, 12, dash="6 4"))
     b.append(T(px + 116 * nx + 2, py + 116 * ny + 8, "法向：g cos30°", 18, PURPLE, True))
@@ -1511,8 +1536,8 @@ def f_hw01_q15():
     b.append(curve_arrow(pts, RED, 3.4, 13))
     xc, yc = X(0.5), Yy(0.5)
     b.append(circle(xc, yc, 6, fill="white", stroke=RED, sw=2.4))
-    b.append(T(xc + 12, yc - 8, "河心 (v₀d ÷ 4u)", 18, RED, True))
-    b.append(T(X(1) + 10, y_far + 24, "对岸 x = v₀d ÷ 2u", 18, RED, True))
+    b.append(T(xc + 14, yc + 52, "河心 (v₀d ÷ 4u)", 18, RED, True))
+    b.append(T(305, y_far + 38, "对岸 x = v₀d ÷ 2u", 18, RED, True))
     # boat velocity and flow arrows
     b.append(arrow(x0 + 32, y_bank - 8, x0 + 32, y_bank - 72, GREEN, 3.0, 12))
     b.append(T(x0 + 42, y_bank - 54, "u（垂直河岸）", 19, GREEN, True))
@@ -1528,12 +1553,12 @@ def f_hw01_q15():
         y = y_bank - eta * d
         vw = 2 * eta if eta <= 0.5 else 2 * (1 - eta)
         b.append(arrow(px, y, px + vw * 160, y, BLUE, 2.6, 10))
-    b.append(T(px + 160, ymid - 14, "v₀（河心最大）", 19, BLUE, True, "middle"))
+    b.append(T(px + 146, ymid - 14, "v₀（河心最大）", 19, BLUE, True, "middle"))
     # formula box
-    b.append(rect(740, 548, 316, 108, GOLD_BG, "none", 14))
-    b.append(T(758, 580, "半程：v_w = 2v₀y ÷ d", 21, GOLD, True))
-    b.append(T(758, 612, "dx ÷ dy = v_w ÷ u", 21, INK, True))
-    b.append(T(758, 642, "x = v₀ y² ÷ (ud)（抛物线）", 21, RED, True))
+    b.append(rect(700, 550, 378, 130, GOLD_BG, "none", 14))
+    b.append(T(718, 581, "半程：v_w = 2v₀y ÷ d", 21, GOLD, True))
+    b.append(T(718, 619, "dx ÷ dy = v_w ÷ u", 21, INK, True))
+    b.append(T(718, 661, "x = v₀ y² ÷ (ud)（抛物线）", 21, RED, True))
     b.append(T(70, 606, "过河心后流速对称减小，轨迹反向弯曲；到对岸总漂移为河心处的 2 倍。", 20, MUTED, True))
     b.append(T(70, 642, "船速 u 始终垂直河岸；水流只造成横向 x 方向漂移。", 20, MUTED, True))
     return svg_doc(
@@ -1842,9 +1867,9 @@ def f_hw05_q8():
     # rotation arrow CCW around O
     b.append(arc_arrow(ox, oy, 76, -60, 75, BLUE, 2.8, 11))
     b.append(T(ox + 18, oy - 82, "ω₀", 21, BLUE, True))
-    b.append(T(ox + L / 2, oy + 32, "L（均匀细棒，线密度 m ÷ L）", 19, MUTED, True, "middle"))
+    b.append(T(ox + L / 2, oy + 34, "L（线密度 m ÷ L）", 18, MUTED, True, "middle"))
     b.append(T(70, 226, "取距 O 为 r、宽 dr 的质元 dm = (m ÷ L) dr", 20, INK, True))
-    b.append(T(70, 630, "摩擦与运动反向；离轴越远，力臂 r 越大、力矩贡献越大。", 19, MUTED, True))
+    b.append(T(70, 630, "摩擦与运动反向；离轴越远，r 越大、力矩贡献越大。", 18, MUTED, True))
     n1 = len(b)
     b.append(rect(600, 214, 456, 180, GOLD_BG, "none", 12))
     b.append(T(620, 250, "dM = r df = μ m g r dr ÷ L", 22, GOLD, True))
@@ -1855,9 +1880,9 @@ def f_hw05_q8():
     b.append(T(620, 450, "J = m L² ÷ 3", 22, BLUE, True))
     b.append(T(620, 486, "α = M_f ÷ J = 3μg ÷ (2L)", 21, BLUE, True))
     b.append(T(620, 520, "角加速度与角速度反向", 19, MUTED))
-    b.append(T(604, 584, "t = ω₀ ÷ |α| = 2ω₀L ÷ (3μg)", 24, INK, True))
-    b.append(T(604, 622, "积分结果说明：均匀支持力下，摩擦力矩等效于", 19, MUTED))
-    b.append(T(604, 650, "全部摩擦力集中在杆中点（力臂 L ÷ 2）。", 19, MUTED))
+    b.append(T(604, 578, "t = ω₀ ÷ |α| = 2ω₀L ÷ (3μg)", 24, INK, True))
+    b.append(T(604, 610, "积分结果说明：均匀支持力下，摩擦力矩等效于", 19, MUTED))
+    b.append(T(604, 640, "全部摩擦力集中在杆中点（力臂 L ÷ 2）。", 19, MUTED))
     return doc2(
         "粗糙桌面上的旋转杆：摩擦力矩为什么要积分？",
         "质量 m、长 L 的匀质杆绕端点 O 在桌面旋转；滑动摩擦系数 μ，初始角速度 ω₀",
@@ -1890,7 +1915,7 @@ def f_hw06_q3():
     b.append(arrow(cmx, cmy, cmx, cmy + 118, RED, 3.6, 14))
     b.append(T(cmx + 12, cmy + 122, "mg", 23, RED, True))
     b.append(arrow(Ox, cmy + 84, cmx, cmy + 84, GOLD, 2.6, 11))
-    b.append(T((Ox + cmx) / 2 + 12, cmy + 76, "力臂 (l ÷ 2) sinθ", 18, GOLD, True, "middle"))
+    b.append(T(Ox - 12, cmy + 80, "力臂 (l ÷ 2) sinθ", 18, GOLD, True, "end"))
     b.append(T(70, 226, "重力矩使杆回到竖直位置：M = −mg(l÷2)sinθ", 19, INK, True))
     b.append(T(70, 600, "小角度 sinθ ≈ θ，得到简谐振动方程。", 19, MUTED, True))
     b.append(T(70, 630, "J 取绕悬点 O 的值 ml² ÷ 3，不能取绕质心值。", 19, MUTED, True))
@@ -2251,11 +2276,11 @@ def f_hw09_q14():
     def Y(y): return xL + y / 0.68 * (xR - xL)
     # axis
     b.append(arrow(xL - 22, y0, xR + 20, y0, GRAY, 2.2, 10))
-    b.append(T((xL + xR) / 2, y0 + 34, "屏上位置 y（m，由中央 O 向上量）", 20, GRAY, True, "middle"))
+    b.append(T((xL + xR) / 2, y0 + 54, "屏上位置 y（m，由中央 O 向上量）", 20, GRAY, True, "middle"))
     for yv in [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6]:
         x = Y(yv)
         b.append(line(x, y0 - 5, x, y0 + 5, GRAY, 1.5))
-        b.append(T(x, y0 - 12, f"{yv:g}", 17, MUTED, False, "middle"))
+        b.append(T(x, y0 + 22, f"{yv:g}", 17, MUTED, False, "middle"))
     # gradients
     b.append('<defs><linearGradient id="spec" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7b3fb5"/><stop offset="0.45" stop-color="#3d8f6a"/><stop offset="0.75" stop-color="#d6a52c"/><stop offset="1" stop-color="#b3392f"/></linearGradient></defs>')
     y2a, y2b = 0.2025, 0.4004
@@ -2277,9 +2302,9 @@ def f_hw09_q14():
     b.append(arrow(Y(y2a), 236, Y(y2b), 236, BLUE, 2.2, 10, both=True))
     b.append(T((Y(y2a) + Y(y2b)) / 2, 222, "第二级宽度 19.7 cm", 19, BLUE, True, "middle"))
     b.append(T(70, 226, "d = 4.8 μm，f = 1.2 m", 20, INK, True))
-    b.append(T(70, 568, "y = f tanθ，sinθ = kλ ÷ d；波长 400–760 nm，颜色由紫到红。", 19, MUTED, True))
-    b.append(T(70, 602, "重叠区：θ₃,紫 ≈ 14.5° 到 θ₂,红 ≈ 18.4°，对应 0.310 m 到 0.400 m。", 20, INK, True))
-    b.append(T(70, 634, "重叠宽度 ΔL = f(tanθ₂max − tanθ₃min) = 1.2×(0.333 − 0.258) ≈ 0.09 m。", 20, RED, True))
+    b.append(T(70, 584, "y = f tanθ，sinθ = kλ ÷ d；波长 400–760 nm，颜色由紫到红。", 19, MUTED, True))
+    b.append(T(70, 614, "重叠区：θ₃,紫 ≈ 14.5° 到 θ₂,红 ≈ 18.4°，对应 0.310 m 到 0.400 m。", 20, INK, True))
+    b.append(T(70, 642, "重叠宽度 ΔL = f(tanθ₂max − tanθ₃min) = 1.2×(0.333 − 0.258) ≈ 0.09 m。", 20, RED, True))
     return svg_doc(
         "光栅光谱重叠：第二级与第三级在哪里交叠？",
         "复色可见光垂直入射光栅，透镜焦距 f = 1.2 m；仅画中央 O 上方一侧，另一侧对称",
@@ -2436,9 +2461,9 @@ def f_hw11_q12():
     b.append(T(604, 454, "ε̄ₖ = (1 ÷ N) ∫ ½ m v² · 4πA v² dv", 20, INK, True))
     b.append(T(604, 496, "= 3 m v_f² ÷ 10", 26, RED, True))
     b.append(T(604, 536, "= (3 ÷ 5) ε_F，其中 ε_F = ½ m v_f²", 21, GOLD, True))
-    b.append(rect(600, 566, 456, 60, GREEN_BG, "none", 12))
-    b.append(T(620, 594, "注意：本题把 f(v) 读作 dN ÷ dv，上限 v_f。", 19, GREEN, True))
-    b.append(T(620, 616, "若当作概率密度，则 A = 3 ÷ (4π v_f³)。", 18, MUTED))
+    b.append(rect(600, 560, 462, 78, GREEN_BG, "none", 12))
+    b.append(T(618, 588, "注意：本题把 f(v) 读作 dN ÷ dv，上限 v_f。", 19, GREEN, True))
+    b.append(T(618, 624, "若当作概率密度，则 A = 3 ÷ (4π v_f³)。", 18, MUTED))
     return doc2(
         "费米速率分布：抛物线被 v_f 截断",
         "导体中 N 个自由电子的速率分布 f(v) = 4πAv²（0 ≤ v ≤ v_f）；求常数 A 与平均动能",

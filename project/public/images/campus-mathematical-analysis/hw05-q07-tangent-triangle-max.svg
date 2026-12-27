@@ -67,8 +67,8 @@
 <text x="448.21" y="264.29" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#9c4a2f" text-anchor="start">B(1, 8/9)</text>
 <rect x="190.46" y="471.61" width="77.92" height="28.06" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
 <text x="229.42" y="490.57" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#9c4a2f" text-anchor="middle">A(x/2,0)</text>
-<rect x="304.32" y="392.14" width="133.7" height="30.42" fill="#faf4e9" rx="6" fill-opacity="0.93"/>
-<text x="371.17" y="412.86" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#7d5a1e" text-anchor="middle">S_max = 8/27</text>
+<rect x="308.31" y="386.82" width="125.71" height="37.45" fill="#faf4e9" rx="6" fill-opacity="0.93"/>
+<g data-math="rich" fill="#7d5a1e" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" aria-label="S_max = 8/27"><text x="315.31" y="412.86" font-size="19" xml:space="preserve">S</text><text x="326.98" y="417.42" font-size="12.92" xml:space="preserve">max</text><text x="355.24" y="412.86" font-size="19" xml:space="preserve"> = 8/27</text></g>
 <rect x="572" y="120" width="512" height="414" fill="#fffdf9" rx="16" stroke="#d8d0c1" stroke-width="2"/>
 <rect x="592" y="134" width="66.88" height="34" fill="#f3ead9" rx="10"/>
 <text x="625.44" y="158" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">函数</text>

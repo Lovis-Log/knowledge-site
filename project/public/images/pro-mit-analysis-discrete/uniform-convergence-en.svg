@@ -39,7 +39,7 @@
 <rect x="28" y="420" width="664" height="140" rx="14" fill="#f3eee4" stroke="#d8d0c2" stroke-width="1.5"/>
 <g font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" fill="#1b2b45">
 <text x="48" y="450">Pointwise: fixed x, xⁿ→f(x); N may depend on x.</text>
-<text x="48" y="478">Not uniform: xₙ=(1/2)^(1/n)→1 gives xₙⁿ=1/2.</text>
+<text x="48" y="478">Not uniform: xₙ=(1/2)<tspan dy="-6" font-size="11.5">1/n</tspan><tspan dy="6">→1 gives xₙⁿ=1/2.</tspan></text>
 <text x="48" y="506">The error |xₙⁿ−f(xₙ)| therefore stays 1/2;</text>
 <text x="48" y="534">no single N can control the whole interval [0,1].</text>
 </g>

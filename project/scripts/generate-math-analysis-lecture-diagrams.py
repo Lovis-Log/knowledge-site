@@ -42,7 +42,15 @@ def validate_svg(filename: str, svg_text: str) -> list[str]:
     ns = "{http://www.w3.org/2000/svg}"
     boxes: list[tuple[float, float, float, float, str]] = []
     text_count = 0
+    rich_children = {
+        id(child)
+        for g in root.iter(f"{ns}g")
+        if g.attrib.get("data-math") == "rich"
+        for child in list(g)
+    }
     for elem in root.iter(f"{ns}text"):
+        if id(elem) in rich_children:
+            continue  # rich math is checked by check-svg-math-layout.py
         text_count += 1
         txt = elem.text or ""
         fs = float(elem.attrib.get("font-size", "0"))

@@ -1005,7 +1005,7 @@ def gen_18_extrema_global() -> str:
         p1.dot(xv, yv, r=5.4, fill=col)
         p1.label(xv, yv, lbl, dx=dx, dy=dy, size=17.5, fill=col, anchor=anc)
     p1.hline(3 / 8, 0, 2.5, color=C["rust"], width=1.4, dash="4,4")
-    svg.text(x + w / 2, y + 382, "极值是局部概念；闭区间最值须把端点与驻点一起比较", size=19, fill=C["ink"], weight="700", anchor="middle")
+    svg.text(x + w / 2, y + 382, "极值是局部概念；闭区间最值须把端点与驻点一起比较", size=18, fill=C["ink"], weight="700", anchor="middle", max_width=w - 28)
 
     # Right: Example 2 f(x) = ln x / x comparing e^pi vs pi^e + f''(0)=0 inset
     x, y, w, h = svg.card(570, y0, 514, 464, "例 2：f(x) = ln x / x 在 x = e 取唯一峰值", title_color=C["olive"], num="②")
@@ -1034,7 +1034,7 @@ def gen_18_extrema_global() -> str:
     p2.label(math.pi, math.log(math.pi) / math.pi, "(π, ln π/π≈0.364)", dx=10, dy=20, size=18, fill=C["teal"])
     p2.label(1.6, 0.16, "f'>0 严格增", size=18, fill=C["olive"], anchor="middle")
     p2.label(4.9, 0.24, "f'<0 严格减", size=18, fill=C["teal"], anchor="middle")
-    svg.text(x + w / 2, y + 382, "ln e / e > ln π / π  ⇔  π ln e > e ln π  ⇔  e^π > π^e", size=19.5, fill=C["ink"], weight="700", anchor="middle")
+    svg.text(x + w / 2, y + 382, "ln e / e > ln π / π  ⇔  π ln e > e ln π  ⇔  e^π > π^e", size=17.5, fill=C["ink"], weight="700", anchor="middle", max_width=w - 24)
 
     svg.footer_notes(
         652,
@@ -1257,7 +1257,7 @@ def gen_19_jensen_young() -> str:
     p1.label(xm, ym_avg, "重心 Σλᵢ ln xᵢ ≈ 0.81", dx=10, dy=12, size=18, fill=C["rust"])
     p1.label(0.8, ys[0], "x₁", dx=8, dy=10, size=18, fill=C["teal"])
     p1.label(5.7, ys[2], "x₃", dx=-8, dy=-12, size=18, fill=C["teal"], anchor="end")
-    svg.text(x + w / 2, y + 382, "Σλᵢ ln xᵢ ≤ ln(Σλᵢ xᵢ)  ⇒  ⁿ√(x₁⋯xₙ) ≤ (x₁+⋯+xₙ)/n", size=19, fill=C["ink"], weight="700", anchor="middle")
+    svg.text(x + w / 2, y + 382, "Σλᵢ ln xᵢ ≤ ln(Σλᵢ xᵢ)  ⇒  ⁿ√(x₁⋯xₙ) ≤ (x₁+⋯+xₙ)/n", size=17.5, fill=C["ink"], weight="700", anchor="middle", max_width=w - 24)
 
     # Right: Young's inequality geometric area view (p = 3, q = 3/2, y = x^(p-1) = x^2)
     x, y, w, h = svg.card(570, y0, 514, 464, "例 2：Young 不等式 ab ≤ aᵖ/p + bᑫ/q 面积图", title_color=C["olive"], num="②")
@@ -1617,7 +1617,7 @@ def gen_23_antideriv_trigsub() -> str:
         svg.text((tx0 + tx1) / 2, ty0 + 18, adj.replace("邻边 ", ""), size=15.5, fill=C["muted"], weight="700", anchor="middle")
         # Text specs on right side
         rx_t = x + 266
-        svg.text(rx_t, ry + 32, f"{head}  {sub}", size=18, fill=fg, weight="700", max_width=w - 282)
+        svg.text(rx_t, ry + 32, f"{head}  {sub}", size=18, fill=fg, weight="700", max_width=w - 300)
         svg.text(rx_t, ry + 62, "按三角形边比直接回代：", size=16.5, fill=C["muted"])
         svg.text(rx_t, ry + 90, back, size=18, fill=C["ink"], weight="700", math_font=True, max_width=w - 282)
 

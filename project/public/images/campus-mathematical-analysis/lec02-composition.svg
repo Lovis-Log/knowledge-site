@@ -14,19 +14,19 @@
   </style>
 
   <text x="40" y="34" class="ink" font-size="18" font-weight="600">复合映射 f ∘ g：先 g，后 f</text>
-  <text x="40" y="58" class="muted" font-size="15">能复合的关键条件：R_g ⊆ U₂ = D_f</text>
+  <g data-math="rich" fill="#6b7280" font-family="'Microsoft YaHei','Noto Sans SC',sans-serif" class="muted" aria-label="能复合的关键条件：R_g ⊆ U₂ = D_f"><text x="40" y="58" font-size="15" xml:space="preserve">能复合的关键条件：R</text><text x="184.97" y="61.6" font-size="11" xml:space="preserve">g</text><text x="192.28" y="58" font-size="15" xml:space="preserve"> ⊆ U₂ = D</text><text x="261.04" y="61.6" font-size="11" xml:space="preserve">f</text></g>
 
   <ellipse cx="110" cy="185" rx="80" ry="76" class="ell"/>
   <text x="110" y="192" class="ink" font-size="17" text-anchor="middle">X</text>
-  <text x="110" y="292" class="muted" font-size="14" text-anchor="middle">D_g</text>
+  <g data-math="rich" fill="#6b7280" font-family="'Microsoft YaHei','Noto Sans SC',sans-serif" class="muted" aria-label="D_g"><text x="100.68" y="292" font-size="14" xml:space="preserve">D</text><text x="111.54" y="295.36" font-size="11" xml:space="preserve">g</text></g>
 
   <ellipse cx="390" cy="125" rx="92" ry="75" class="dashed"/>
   <text x="390" y="72" class="ink" font-size="16" text-anchor="middle">U₁</text>
   <ellipse cx="390" cy="245" rx="92" ry="75" class="dashed"/>
-  <text x="390" y="302" class="ink" font-size="16" text-anchor="middle">U₂ = D_f</text>
+  <g data-math="rich" fill="#1f2937" font-family="'Microsoft YaHei','Noto Sans SC',sans-serif" class="ink" aria-label="U₂ = D_f"><text x="361.16" y="302" font-size="16" xml:space="preserve">U₂ = D</text><text x="414.22" y="305.84" font-size="11" xml:space="preserve">f</text></g>
 
   <rect x="330" y="155" width="120" height="58" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
-  <text x="390" y="190" class="ink" font-size="16" text-anchor="middle" fill="#b91c1c">R_g</text>
+  <g data-math="rich" fill="#b91c1c" font-family="'Microsoft YaHei','Noto Sans SC',sans-serif" class="ink" aria-label="R_g"><text x="380.75" y="190" font-size="16" xml:space="preserve">R</text><text x="391.38" y="193.84" font-size="11" xml:space="preserve">g</text></g>
 
   <ellipse cx="740" cy="185" rx="82" ry="76" class="ell"/>
   <text x="740" y="192" class="ink" font-size="17" text-anchor="middle">Y</text>
@@ -36,5 +36,5 @@
   <text x="248" y="132" class="ink" font-size="15" text-anchor="middle">g</text>
   <path d="M452,182 L652,182" class="arrow"/>
   <text x="552" y="170" class="ink" font-size="15" text-anchor="middle">f</text>
-  <text x="390" y="344" class="muted" font-size="13" text-anchor="middle">中间变量 u = g(x)；f ∘ g 的定义域是 { x ∈ D_g : g(x) ∈ D_f }。</text>
+  <g data-math="rich" fill="#6b7280" font-family="'Microsoft YaHei','Noto Sans SC',sans-serif" class="muted" aria-label="中间变量 u = g(x)；f ∘ g 的定义域是 { x ∈ D_g : g(x) ∈ D_f }。"><text x="211.08" y="344" font-size="13" xml:space="preserve">中间变量 u = g(x)；f ∘ g 的定义域是 { x ∈ D</text><text x="473.84" y="347.12" font-size="11" xml:space="preserve">g</text><text x="481.12" y="344" font-size="13" xml:space="preserve"> : g(x) ∈ D</text><text x="542.66" y="347.12" font-size="11" xml:space="preserve">f</text><text x="546.7" y="344" font-size="13" xml:space="preserve"> }。</text></g>
 </svg>

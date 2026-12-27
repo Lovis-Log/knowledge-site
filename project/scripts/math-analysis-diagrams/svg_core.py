@@ -9,7 +9,12 @@ from __future__ import annotations
 
 import html
 import math
+import sys
+from pathlib import Path
 from typing import Callable, Iterable, Sequence
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import svg_math_text as smt
 
 FONT_SANS = (
     "'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', "
@@ -66,6 +71,8 @@ def esc(text: str) -> str:
 
 
 def estimate_text_width(text: str, font_size: float) -> float:
+    if smt.has_rich_math(text, slash_fractions=False):
+        return smt.rich_width(text, font_size, bold=True, slash_fractions=False, font_family=FONT_SANS)
     w = 0.0
     for ch in text:
         code = ord(ch)
@@ -338,6 +345,24 @@ class SvgCanvas:
             if est > max_width and est > 0:
                 actual_size = max(16.0, size * (max_width / est))
         ff = FONT_MATH if math_font else FONT_SANS
+        if smt.has_rich_math(content, slash_fractions=False):
+            self.body.append(
+                smt.render_math_text(
+                    content,
+                    x=x,
+                    y=y,
+                    size=actual_size,
+                    fill=fill,
+                    weight=weight,
+                    anchor=anchor,
+                    font_family=ff,
+                    italic=italic,
+                    halo=halo,
+                    halo_width=halo_width,
+                    slash_fractions=False,
+                )
+            )
+            return
         attrs = [
             f'x="{fmt(x)}"',
             f'y="{fmt(y)}"',
@@ -370,6 +395,8 @@ class SvgCanvas:
         height: float = 34,
         anchor: str = "start",
     ) -> float:
+        if smt.has_rich_math(label, slash_fractions=False):
+            height = max(height, 50)
         w = max(height, estimate_text_width(label, size) + 2 * pad_x)
         bx = x if anchor == "start" else (x - w / 2 if anchor == "middle" else x - w)
         self.rect(bx, y, w, height, rx=height / 2, fill=bg, stroke=bd, stroke_width=1.4)
@@ -416,7 +443,8 @@ class SvgCanvas:
         return (x + 18, y + 64, w - 36, h - 78)
 
     def footer_notes(self, y: float, bullets: Sequence[str], *, accent: str = C["teal"]) -> float:
-        line_h = 34
+        rich = any(smt.has_rich_math(f"• {b}", slash_fractions=False) for b in bullets)
+        line_h = 42 if rich else 34
         box_h = 54 + len(bullets) * line_h + 14
         self.rect(36, y, self.width - 72, box_h, rx=16, fill=C["gold_bg"], stroke=C["gold_bd"], stroke_width=1.6)
         self.rect(52, y + 16, 7, box_h - 32, rx=3.5, fill=accent, stroke="none")

@@ -105,8 +105,8 @@
 <circle cx="758.59" cy="347.81" r="6.5" fill="#fffdf9" stroke="#9c4a2f" stroke-width="3"/>
 <circle cx="1023.51" cy="408.93" r="8" fill="#fffdf9" stroke="#7d5a1e" stroke-width="2.6"/>
 <circle cx="1023.51" cy="408.93" r="4.5" fill="#7d5a1e"/>
-<rect x="784.7" y="285.35" width="215.2" height="31.6" fill="#f5e6df" rx="6" fill-opacity="0.93"/>
-<text x="791.7" y="306.95" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#9c4a2f" text-anchor="start">lim_{x→0} θ(x) = 1/2</text>
+<rect x="784.7" y="279.75" width="186.94" height="39" fill="#f5e6df" rx="6" fill-opacity="0.93"/>
+<g data-math="rich" fill="#9c4a2f" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" aria-label="lim_{x→0} θ(x) = 1/2"><text x="791.7" y="306.95" font-size="20" xml:space="preserve">lim</text><text x="823.86" y="311.75" font-size="13.6" xml:space="preserve">x→0</text><text x="854.5" y="306.95" font-size="20" xml:space="preserve"> θ(x) = 1/2</text></g>
 <rect x="901.74" y="426.54" width="115.52" height="29.24" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
 <text x="1010.26" y="446.38" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#7d5a1e" text-anchor="end">θ(2) ≈ 0.410</text>
 <rect x="36" y="534" width="1048" height="146" fill="#faf4e9" rx="14" stroke="#e0b878" stroke-width="2"/>

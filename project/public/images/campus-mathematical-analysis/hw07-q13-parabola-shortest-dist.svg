@@ -51,14 +51,14 @@
 <circle cx="304" cy="471.6" r="5" fill="#46633a"/>
 <rect x="312.14" y="350.56" width="63.4" height="30.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
 <text x="319.14" y="371.28" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#9c4a2f" text-anchor="start">(0, b)</text>
-<rect x="312.14" y="408.32" width="114.32" height="30.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
-<text x="319.14" y="429.04" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#9c4a2f" text-anchor="start">d_min = |b|</text>
+<rect x="312.14" y="403" width="105.22" height="37.45" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<g data-math="rich" fill="#9c4a2f" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" aria-label="d_min = |b|"><text x="319.14" y="429.04" font-size="19" xml:space="preserve">d</text><text x="331.97" y="433.6" font-size="12.92" xml:space="preserve">min</text><text x="357.47" y="429.04" font-size="19" xml:space="preserve"> = |b|</text></g>
 <rect x="398.5" y="225.92" width="89.62" height="30.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
 <text x="443.31" y="246.64" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#24527a" text-anchor="middle">y = x²/4</text>
 <rect x="572" y="120" width="512" height="414" fill="#fffdf9" rx="16" stroke="#d8d0c1" stroke-width="2"/>
 <rect x="592" y="134" width="76.12" height="34" fill="#f3ead9" rx="10"/>
 <text x="630.06" y="158" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">b &gt; 2</text>
-<text x="682.12" y="159" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1b2b45" text-anchor="start">b = 3.5：对称切于两侧，d_min = 2√(b−1)</text>
+<g data-math="rich" fill="#1b2b45" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" aria-label="b = 3.5：对称切于两侧，d_min = 2√(b−1)"><text x="682.12" y="159" font-size="20.5" xml:space="preserve">b = 3.5：对称切于两侧，d</text><text x="933.98" y="163.92" font-size="13.94" xml:space="preserve">min</text><text x="961.5" y="159" font-size="20.5" xml:space="preserve"> = 2</text><path d="M 1003.07 153.26 L 1006.15 154.08 L 1010.04 159.41 L 1014.96 141.37 L 1062.6 141.37" fill="none" stroke="#1b2b45" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><text x="1017.01" y="159" font-size="20.5" xml:space="preserve">b−1</text></g>
 <line x1="590" y1="178" x2="1066" y2="178" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
 <line x1="647.27" y1="198" x2="647.27" y2="502" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
 <line x1="743.64" y1="198" x2="743.64" y2="502" stroke="#ebe5da" stroke-width="1.2" stroke-linecap="round"/>
@@ -97,10 +97,10 @@
 <circle cx="721.98" cy="405.49" r="5" fill="#46633a"/>
 <rect x="845.05" y="271.38" width="63.4" height="30.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
 <text x="852.05" y="292.1" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#9c4a2f" text-anchor="start">(0, b)</text>
-<rect x="791.99" y="413.07" width="180.26" height="28.06" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
-<text x="965.25" y="432.03" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#46633a" text-anchor="end">切点 (±2√(b−2), b−2)</text>
-<rect x="672.91" y="313.27" width="109.04" height="29.24" fill="#f5e6df" rx="6" fill-opacity="0.93"/>
-<text x="774.95" y="333.11" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#9c4a2f" text-anchor="end">2√(b−1) &lt; b</text>
+<rect x="786.45" y="408.31" width="185.8" height="34.35" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<g data-math="rich" fill="#46633a" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" aria-label="切点 (±2√(b−2), b−2)"><text x="793.45" y="432.03" font-size="17" xml:space="preserve">切点 (±2</text><path d="M 863.55 427.27 L 866.1 427.95 L 869.33 432.37 L 873.41 417.41 L 912.92 417.41" fill="none" stroke="#46633a" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><text x="875.11" y="432.03" font-size="17" xml:space="preserve">b−2</text><text x="912.92" y="432.03" font-size="17" xml:space="preserve">, b−2)</text></g>
+<rect x="666.94" y="308.23" width="115.02" height="35.9" fill="#f5e6df" rx="6" fill-opacity="0.93"/>
+<g data-math="rich" fill="#9c4a2f" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" aria-label="2√(b−1) &lt; b"><text x="673.94" y="333.11" font-size="18" xml:space="preserve">2</text><path d="M 685.62 328.07 L 688.32 328.79 L 691.74 333.47 L 696.06 317.63 L 737.89 317.63" fill="none" stroke="#9c4a2f" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><text x="697.86" y="333.11" font-size="18" xml:space="preserve">b−1</text><text x="737.89" y="333.11" font-size="18" xml:space="preserve"> &lt; b</text></g>
 <rect x="36" y="552" width="1048" height="146" fill="#faf4e9" rx="14" stroke="#e0b878" stroke-width="2"/>
 <rect x="52" y="566" width="76" height="34" fill="#f3ead9" rx="10"/>
 <text x="90" y="590" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7d5a1e" text-anchor="middle">读图</text>

@@ -35,7 +35,7 @@
 <text x="562" y="128" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9c4a2f" text-anchor="middle">凹腔 (挖去)</text>
 <text x="562" y="162" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9c4a2f" text-anchor="middle">x² = y² − 1</text>
 <line x1="484" y1="146" x2="377.6" y2="152.2" stroke="#9c4a2f" stroke-width="2.2" marker-end="url(#arr-rust)"/>
-<text x="562" y="232" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1e4b7a" text-anchor="middle">y = √(1+x²)</text>
+<g data-math="rich" fill="#1e4b7a" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" aria-label="y = √(1+x²)"><text x="496.64" y="232" font-size="24" xml:space="preserve">y = </text><path d="M 544.11 225.28 L 547.71 226.24 L 552.27 232.48 L 558.03 211.36 L 627.36 211.36" fill="none" stroke="#1e4b7a" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round"/><text x="560.43" y="232" font-size="24" xml:space="preserve">1+x²</text></g>
 <text x="562" y="294" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#3a3630" text-anchor="middle">整圆柱 √2π</text>
 <text x="562" y="330" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#9c4a2f" text-anchor="middle">− 凹腔体积</text>
 </svg>

@@ -15,11 +15,15 @@ from __future__ import annotations
 
 import math
 import os
+import sys
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 from typing import Callable, Iterable, Sequence
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import svg_math_text as smt
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = REPO_ROOT / "project" / "public" / "images" / "campus-mathematical-analysis"
@@ -56,6 +60,8 @@ def fmt(v: float) -> str:
 
 
 def estimate_text_width(text: str, font_size: float) -> float:
+    if smt.has_rich_math(text, slash_fractions=False):
+        return smt.rich_width(text, font_size, bold=True, slash_fractions=False, font_family=FONT)
     w = 0.0
     for ch in text:
         if ord(ch) > 127 and ch not in "−·×πθξαβεδ√≤≥≠≈∞±°′²³⁴⁵⁶⁷⁸⁹⁰₁₂₃₄₅₆₇₈₉₀":
@@ -308,6 +314,21 @@ class SvgCanvas:
         fill: str = INK,
         anchor: str = "start",
     ) -> None:
+        if smt.has_rich_math(content, slash_fractions=False):
+            self.body.append(
+                smt.render_math_text(
+                    content,
+                    x=x,
+                    y=y,
+                    size=size,
+                    fill=fill,
+                    weight=weight,
+                    anchor=anchor,
+                    font_family=FONT,
+                    slash_fractions=False,
+                )
+            )
+            return
         self.body.append(
             f'<text x="{fmt(x)}" y="{fmt(y)}" font-family="{escape(FONT)}" '
             f'font-size="{fmt(size)}" font-weight="{weight}" fill="{fill}" '
@@ -329,6 +350,7 @@ class SvgCanvas:
         pad_y: float = 4,
         border: str = "none",
     ) -> None:
+        rich = smt.has_rich_math(content, slash_fractions=False)
         tw = estimate_text_width(content, size)
         rw = tw + 2 * pad_x
         rh = size * 1.18 + 2 * pad_y
@@ -339,6 +361,9 @@ class SvgCanvas:
         else:
             rx = x - pad_x
         ry = y - size * 0.88 - pad_y
+        if rich:
+            rh = max(rh, size * 1.55 + 2 * pad_y)
+            ry = y - size * 1.16 - pad_y
         self.rect(
             rx,
             ry,
@@ -371,7 +396,7 @@ class SvgCanvas:
         wrapped: list[str] = []
         for line in lines:
             wrapped.extend(wrap_text(line.removeprefix("读图："), max_w, fs))
-        line_h = 30
+        line_h = 40 if any(smt.has_rich_math(line, slash_fractions=False) for line in wrapped) else 30
         h = 26 + line_h * len(wrapped)
         needed_h = int(math.ceil(y + h + 22))
         if needed_h > self.height:

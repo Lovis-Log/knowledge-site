@@ -39,7 +39,7 @@
 <rect x="28" y="420" width="664" height="140" rx="14" fill="#f3eee4" stroke="#d8d0c2" stroke-width="1.5"/>
 <g font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" fill="#1b2b45">
 <text x="52" y="450">逐点收敛：固定 x 后，xⁿ 最终靠近 f(x)（N 可依赖 x）。</text>
-<text x="48" y="478">不一致收敛：半高点 xₙ=(1/2)^(1/n) 满足 xₙ→1 且 xₙⁿ=1/2。</text>
+<text x="48" y="478">不一致收敛：半高点 xₙ=(1/2)<tspan dy="-6" font-size="11.5">1/n</tspan><tspan dy="6"> 满足 xₙ→1 且 xₙⁿ=1/2。</tspan></text>
 <text x="48" y="506">这些点的误差 |xₙⁿ−f(xₙ)| 恒为 1/2；</text>
 <text x="48" y="534">所以同一个 N 无法同时管住整个区间 [0,1]。</text>
 </g>

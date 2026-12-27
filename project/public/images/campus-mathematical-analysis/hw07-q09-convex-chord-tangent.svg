@@ -12,7 +12,7 @@
 </defs>
 <rect x="0" y="0" width="1120" height="680" fill="#fbf9f5"/>
 <text x="36" y="50" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="31" font-weight="700" fill="#1b2b45" text-anchor="start">题 9　严格下凸函数的两条几何特征：弦在曲线上方，切线在曲线下方</text>
-<text x="36" y="84" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21.5" font-weight="400" fill="#57534c" text-anchor="start">左图：f(x) &lt; h(x) ≤ max{f(a), f(b)}，最大值只在端点；右图：割线斜率单调增 k_AC &lt; f&#x27;(x₀) &lt; k_CB</text>
+<g data-math="rich" fill="#57534c" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="400" aria-label="左图：f(x) &lt; h(x) ≤ max{f(a), f(b)}，最大值只在端点；右图：割线斜率单调增 k_AC &lt; f'(x₀) &lt; k_CB"><text x="36" y="84" font-size="21.5" xml:space="preserve">左图：f(x) &lt; h(x) ≤ max{f(a), f(b)}，最大值只在端点；右图：割线斜率单调增 k</text><text x="798.5" y="89.16" font-size="14.62" xml:space="preserve">AC</text><text x="819.03" y="84" font-size="21.5" xml:space="preserve"> &lt; f'(x₀) &lt; k</text><text x="937.24" y="89.16" font-size="14.62" xml:space="preserve">CB</text></g>
 <line x1="36" y1="100" x2="1084" y2="100" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
 <rect x="36" y="120" width="512" height="404" fill="#fffdf9" rx="16" stroke="#d8d0c1" stroke-width="2"/>
 <rect x="56" y="134" width="82.72" height="34" fill="#f3ead9" rx="10"/>
@@ -75,10 +75,10 @@
 <circle cx="842" cy="433.43" r="5" fill="#46633a"/>
 <circle cx="992.22" cy="337.28" r="8" fill="#fffdf9" stroke="#9c4a2f" stroke-width="2.6"/>
 <circle cx="992.22" cy="337.28" r="4.5" fill="#9c4a2f"/>
-<rect x="713.67" y="338.94" width="89.6" height="29.24" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
-<text x="720.67" y="358.78" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#25666b" text-anchor="start">k_AC &lt; k</text>
-<rect x="857.62" y="270.04" width="89.6" height="29.24" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
-<text x="940.22" y="289.88" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#9c4a2f" text-anchor="end">k_CB &gt; k</text>
+<rect x="713.67" y="333.9" width="79.28" height="35.9" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<g data-math="rich" fill="#25666b" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" aria-label="k_AC &lt; k"><text x="720.67" y="358.78" font-size="18" xml:space="preserve">k</text><text x="731.72" y="363.1" font-size="12.24" xml:space="preserve">AC</text><text x="749.54" y="358.78" font-size="18" xml:space="preserve"> &lt; k</text></g>
+<rect x="868.81" y="265" width="78.41" height="35.9" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
+<g data-math="rich" fill="#9c4a2f" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" aria-label="k_CB &gt; k"><text x="875.81" y="289.88" font-size="18" xml:space="preserve">k</text><text x="886.86" y="294.19" font-size="12.24" xml:space="preserve">CB</text><text x="903.81" y="289.88" font-size="18" xml:space="preserve"> &gt; k</text></g>
 <rect x="832.94" y="420.75" width="191.46" height="30.42" fill="#e7eee2" rx="6" fill-opacity="0.93"/>
 <text x="928.67" y="441.47" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#46633a" text-anchor="middle">切线 y = g(x) ≤ f(x)</text>
 <rect x="36" y="542" width="1048" height="116" fill="#faf4e9" rx="14" stroke="#e0b878" stroke-width="2"/>

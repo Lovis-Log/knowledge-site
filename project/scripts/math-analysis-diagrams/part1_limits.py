@@ -579,7 +579,7 @@ def gen_04_squeeze_monotone() -> str:
     p2.label(4.2, 4.3, "y = x", size=18, fill=C["muted"], anchor="end")
     p2.label(L2, L2, "L₂≈2.56", dx=-10, dy=-12, size=18, fill=C["rust"], anchor="end")
     p2.label(L1, L1, "L₁≈1.62", dx=10, dy=18, size=18, fill=C["teal"])
-    svg.text(x + w / 2, y + 382, "单调方向由首两项决定，极限统一满足 L = √(a + L)", size=20, fill=C["ink"], weight="700", anchor="middle")
+    svg.text(x + w / 2, y + 390, "单调方向由首两项决定，极限统一满足 L = √(a + L)", size=20, fill=C["ink"], weight="700", anchor="middle")
 
     svg.footer_notes(
         652,
