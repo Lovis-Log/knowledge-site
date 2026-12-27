@@ -298,10 +298,6 @@ html[data-theme="dark"] .prose pre {
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.34);
 }
 
-html[data-theme="dark"] .prose code:not(pre code) {
-  background: #33343a;
-}
-
 html[data-theme="dark"] .prose th {
   background: var(--code-bg);
 }

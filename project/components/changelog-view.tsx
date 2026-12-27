@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { UiText } from './ui-text';
 import { ReaderLink as Link } from './navigation-feedback';
 import { SiteUptime } from './site-uptime';
@@ -23,11 +23,19 @@ export function AboutTabs({ children, entries }: { children: ReactNode; entries:
     return () => window.removeEventListener('hashchange', read);
   }, []);
 
+  function selectTab(event: MouseEvent<HTMLAnchorElement>, updates: boolean) {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
+    const hash = event.currentTarget.hash;
+    if (location.hash !== hash) history.pushState(history.state, "", hash);
+    setLog(updates);
+  }
+
   return <>
     <div className="about-tools">
       <nav className="feature-tabs" aria-label="关于 / About">
-        <a href="#intro" onClick={() => setLog(false)} aria-current={!log ? 'page' : undefined}><UiText zh="介绍" en="Introduction" /></a>
-        <a href="#updates" onClick={() => setLog(true)} aria-current={log ? 'page' : undefined}><UiText zh="更新日志" en="Updates" /></a>
+        <a href="#intro" onClick={(event) => selectTab(event, false)} aria-current={!log ? 'page' : undefined}><UiText zh="介绍" en="Introduction" /></a>
+        <a href="#updates" onClick={(event) => selectTab(event, true)} aria-current={log ? 'page' : undefined}><UiText zh="更新日志" en="Updates" /></a>
       </nav>
       <SiteUptime />
     </div>

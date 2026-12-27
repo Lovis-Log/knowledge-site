@@ -20,6 +20,12 @@ test("independent calculus questions retain the shared instruction and just thei
   const v = versionOf("campus-mathematical-analysis", "44-chapter-04-exercises");
   const parts = v.questions.filter(q => questionText(v.body, q).prompt.includes("## 第 6 题"));
   assert.equal(parts.length, 2);
+  const html = renderToStaticMarkup(createElement(Markdown, {
+    markdown: v.body, lang: "zh", studyProfile: "campus-stem", questions: v.questions,
+  }));
+  for (const part of parts) {
+    assert.equal(html.split('data-question-key="' + part.key + '"').length, 2);
+  }
   assert.notEqual(parts[0].key, parts[1].key);
   assert.match(parts[0].title ?? "", /第 6（1）题/);
   const first = questionText(v.body, parts[0]);
@@ -30,7 +36,7 @@ test("independent calculus questions retain the shared instruction and just thei
   assert.doesNotMatch(first.answer, /\*\*（2）\*\*/);
 });
 
-test("OJ preserves legacy keys, hides corrections, and returns full samples without the solution", () => {
+test("OJ preserves legacy keys, shows independent figures and pitfalls, and returns full samples without the solution", () => {
   const win = new Window();
   try {
     for (const slug of ["23-oj-final-review-02", "24-oj-final-exam-02"]) {
@@ -54,9 +60,14 @@ test("OJ preserves legacy keys, hides corrections, and returns full samples with
         assert.match(prompt,/样例输出/);
         assert.doesNotMatch(prompt,/\*\*解答\*\*/);
         assert.match(answer,/\*\*解析\*\*/);
+        assert.doesNotMatch(answer, /易错点|理解关键|!\[/);
+        assert.match(answer, /#include/);
       }
       for (const fold of root.querySelectorAll(".fold-proof")) fold.remove();
-      assert.doesNotMatch(root.textContent, /链式重叠漏合并|一维数组把|多算了第 11 次|#include/);
+      assert.doesNotMatch(root.textContent, /链式重叠漏合并|#include/);
+      assert.match(root.textContent, /易错点/);
+      assert.ok(root.querySelector("img"));
+      if (slug.startsWith("23")) assert.match(root.textContent, /多算了第 11 次/);
     }
   } finally { void win.close(); }
 });
@@ -83,4 +94,36 @@ test("previously saved example 4.25 and IELTS reading questions remain addressab
   assert.doesNotMatch(prompt,/定位：|依据：|答案：/);
   assert.match(answer,/定位：/);
   assert.match(answer,/答案：/);
+});
+
+test("physics homework frames each prompt and keeps diagrams outside answers", () => {
+  const v = versionOf("campus-basic-physics", "homework-12");
+  const win = new Window();
+  try {
+    const root = win.document.createElement("div");
+    root.innerHTML = renderToStaticMarkup(createElement(Markdown, {
+      markdown: v.body, lang: "zh", studyProfile: "campus-stem", questions: v.questions,
+    }));
+    const prompts = root.querySelectorAll('[data-question-key][data-card-kind="question"]');
+    assert.equal(prompts.length, v.questions.length);
+    assert.match(prompts[2].textContent, /卡诺循环/);
+    assert.ok(prompts[2].querySelector("img"));
+    assert.ok(root.querySelector('img[src*="thermo43-three-paths"]'));
+    assert.equal(root.querySelector(".fold-proof img, .fold-proof [data-card-kind=pitfall]"), null);
+    assert.equal(root.querySelector('[data-card-kind="question"] .fold-proof'), null);
+    assert.doesNotMatch(questionText(v.body, v.questions[1]).answer, /理解关键|补充说明|thermo43/);
+  } finally { void win.close(); }
+});
+
+test("legacy answer-only notes and diagrams survive review filtering", () => {
+  for (const book of books) for (const chapter of book.chapters) {
+    for (const v of Object.values(chapter.versions)) for (const q of v.questions ?? []) {
+      const original = v.body.slice(q.answer, q.end).trim();
+      const { prompt, answer } = questionText(v.body, q);
+      if (original) assert.ok(answer, chapter.slug + " " + q.key);
+      if (original.startsWith("> **补充说明**")) {
+        assert.doesNotMatch(prompt, /\*\*输出：\*\*\s*```text/);
+      }
+    }
+  }
 });

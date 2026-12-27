@@ -36,7 +36,7 @@
   padding: 14px 16px 14px 23px;
   border: 1px solid var(--study-amber-border);
   border-radius: 12px;
-  background: var(--study-amber-bg);
+  background: transparent;
   overflow-wrap: anywhere;
 }
 
@@ -200,6 +200,8 @@
 
 .answerSection button.answerBtn:active { opacity: .74; }
 .answerChevron {
+  width: 16px;
+  height: 16px;
   flex: none;
   transition: transform var(--dur-fast) var(--ease);
 }

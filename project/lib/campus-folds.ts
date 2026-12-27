@@ -1,3 +1,4 @@
+import { isDiagramGuide } from "./study-aids";
 import type { Element as HtmlElement, Root as HtmlRoot, RootContent } from "hast";
 import {
   campusBlockquoteFold,
@@ -606,8 +607,7 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
           }
           if (headingDepth(next) !== undefined || next.tagName === "hr" || isInteractivePre(next)) break;
 
-          // In OJ notes the analysis includes diagnostics, diagrams and bold subheadings.
-          // Keep the whole explanation inside the same fold until the next problem/section.
+          // Retain the source range for indexing. The rendering pass separates study aids.
           if (problemSolution && meta.zh === "解答与解析") {
             if (next.tagName === "blockquote" && blockquoteLeadLabel(next).label === "题目") break;
             group.push(next);
@@ -1651,10 +1651,70 @@ function transformEnglishNews(
   return out;
 }
 
-/**
- * Rehype plugin that transforms study blocks according to the active domain profile
- * while keeping every text node and KaTeX expression in exact DOM order.
- */
+// Keep source order when a figure interrupts a solution. A continuation gets
+// its own fold so the diagram and its caption remain visible in either state.
+function separateStudyFigures(nodes: RootContent[]): RootContent[] {
+  return nodes.flatMap((node): RootContent[] => {
+    if (!isElement(node)) return [node];
+    if (node.tagName === "p" && /^(易错点|易混点|理解关键|关键结论)/.test(leadingStrongInfo(node)?.label ?? "")) {
+      return [{ type: "element", tagName: "blockquote", properties: {}, children: [node] }];
+    }
+    if (!isCampusFoldWrapper(node)) {
+      if (node.tagName === "div") {
+        node.children = separateStudyFigures(node.children) as HtmlElement["children"];
+      }
+      return [node];
+    }
+    if (!["solution", "analysis", "proof"].includes(String(node.properties["data-fold-kind"]))) return [node];
+    const parts: RootContent[] = [];
+    let pending: HtmlElement["children"] = [];
+    const flush = () => {
+      if (pending.some(child => !isWhitespaceText(child))) {
+        parts.push({ ...node, properties: { ...node.properties }, children: pending });
+      } else parts.push(...pending);
+      pending = [];
+    };
+    let afterImage = false;
+    const visible = (child: RootContent) => {
+      if (!isElement(child)) return false;
+      if (child.tagName === "blockquote") {
+        return ["pitfall", "key"].includes(classifyBlockquote(blockquoteLeadLabel(child).label).cardKind ?? "");
+      }
+      if (child.tagName !== "p") return child.tagName === "figure";
+      const label = leadingStrongInfo(child)?.label;
+      const image = child.children.some(c => c.type === "element" &&
+        (c.tagName === "img" || (c.tagName === "a" && c.children.some(t => t.type === "element" && t.tagName === "img"))));
+      return image || (label && /^(?:易错点|易混点|理解关键|关键结论|Pitfalls?\b|Key takeaway\b)/i.test(label)) || isDiagramGuide(plainText(child).trim(), afterImage);
+    };
+    for (const child of node.children) {
+      const show = visible(child);
+      if (isElement(child)) afterImage = isImageOnlyParagraph(child);
+      if (show) {
+        flush();
+        parts.push(...separateStudyFigures([child]));
+      } else if (isElement(child) && child.tagName === "blockquote" && child.children.some(visible)) {
+        let inner: HtmlElement["children"] = [];
+        const quote = () => {
+          if (inner.some(c => !isWhitespaceText(c))) pending.push({ ...child, children: inner });
+          else pending.push(...inner);
+          inner = [];
+        };
+        for (const c of child.children) {
+          if (visible(c)) { quote(); flush(); parts.push(c); }
+          else inner.push(c);
+        }
+        quote();
+      } else pending.push(child);
+    }
+    flush();
+    return parts;
+  });
+}
+
+export function rehypeVisibleStudyAids() {
+  return (tree: HtmlRoot) => { tree.children = separateStudyFigures(tree.children); };
+}
+
 export function rehypeStudyBlocks(options?: {
   profile?: StudyBlockProfile;
   inlineTranslations?: ReadonlyMap<number, string>;

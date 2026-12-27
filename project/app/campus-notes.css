@@ -145,7 +145,7 @@
 [data-study-blocks] .prose [data-card-kind="problem"],
 [data-study-blocks] .prose [data-card-kind="question"],
 [data-study-blocks] .prose [data-card-kind="example"] {
-  --study-bg: var(--study-amber-bg);
+  --study-bg: transparent;
   --study-tone: var(--study-amber-ink);
   --study-border: var(--study-amber-border);
 }
@@ -226,7 +226,7 @@
   blockquote.em-note,
   blockquote[data-note-emphasis="key"],
   blockquote[data-note-emphasis="proof"]
-) > p:first-child > strong:first-child,
+) > p:nth-child(1 of :not(.reading-math-highlight)) > strong:nth-child(1 of :not(.reading-math-highlight)),
 [data-study-blocks] .prose .math-item-card:not(blockquote) > :is(h2, h3, h4, h5, h6) {
   color: var(--study-tone);
 }

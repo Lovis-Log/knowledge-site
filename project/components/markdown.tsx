@@ -13,7 +13,7 @@ import { recoverUnfencedCode } from "@/lib/annotation-code-recovery";
 import { dropHomeworkTopicComments } from "@/lib/homework-topic";
 import { enhanceInlineMath, escapeXmlText } from "@/lib/math-display";
 import { rehypeQuestions, type Question } from "@/lib/questions";
-import { rehypeStudyBlocks } from "@/lib/campus-folds";
+import { rehypeStudyBlocks, rehypeVisibleStudyAids } from "@/lib/campus-folds";
 import { classifyBlockquote, defaultNoteEmphasis as noteEmphasis } from "@/lib/note-emphasis";
 import { FoldProof } from "./fold-proof";
 import { ZoomImage } from "./zoom-image";
@@ -391,6 +391,7 @@ export const Markdown = memo(function Markdown({
       ? [[rehypeStudyBlocks, { profile: activeProfile, inlineTranslations }] as [typeof rehypeStudyBlocks, { profile: StudyBlockProfile; inlineTranslations?: ReadonlyMap<number, string> }]]
       : []),
     ...(activeProfile && questions ? [[rehypeQuestions, questions] as [typeof rehypeQuestions, Question[]]] : []),
+    ...(activeProfile ? [rehypeVisibleStudyAids] : []),
   ];
 
   const activeComponents = enableStudy

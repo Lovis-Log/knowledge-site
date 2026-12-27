@@ -247,6 +247,7 @@ export function QuestionReview({
                     >
                       <svg
                         className={styles.answerChevron}
+                        width="16" height="16"
                         aria-hidden="true"
                         viewBox="0 0 16 16"
                         fill="none"

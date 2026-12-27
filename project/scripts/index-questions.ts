@@ -17,7 +17,7 @@ import {
 } from "../lib/homework-topic";
 import { classifyBlockquote } from "../lib/note-emphasis";
 import { discoverKnowledgeCards } from "../lib/favorite-cards-dom";
-import { sourceStart, questionText, type Question } from "../lib/questions";
+import { sourceStart, questionStem, type Question } from "../lib/questions";
 
 // Persist identities beside the generated locations. Only the first import adopts legacy DOM keys.
 const file = "content/question-index.json";
@@ -140,7 +140,7 @@ for (const book of loadBooks())
       const prior = previous[path]?.questions ?? [];
       const used = new Set<string>();
       function add(q: Omit<Question, "key">, legacy?: string) {
-        const prompt = questionText(body, { ...q, key: "" }).prompt;
+        const prompt = questionStem(body, { ...q, key: "" });
         if (!prompt || q.answer <= q.start || q.end < q.answer) return;
         const fingerprint = hash(
           prompt
