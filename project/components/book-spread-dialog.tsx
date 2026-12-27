@@ -16,6 +16,7 @@ import {
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import type { Book, Chapter } from "@/content/types";
+import type { ReadingState } from "@/lib/reading-state-types";
 import { useContent } from "@/content/client";
 import { BookCover } from "@/components/book-cover";
 import { FavoriteButton } from "@/components/favorites";
@@ -88,7 +89,7 @@ function collectBookTags(book: Book): string[] {
   return tags;
 }
 
-export function BookSpreadProvider({ children }: { children: ReactNode }) {
+export function BookSpreadProvider({ children, readingState }: { children: ReactNode; readingState: ReadingState | null }) {
   const [active, setActive] = useState<{ book: Book; trigger: HTMLElement | null } | null>(null);
   const openBook = useCallback((book: Book, triggerEl?: HTMLElement | null) => {
     setActive({ book, trigger: triggerEl ?? null });
@@ -101,7 +102,14 @@ export function BookSpreadProvider({ children }: { children: ReactNode }) {
   return (
     <BookSpreadContext.Provider value={value}>
       {children}
-      {active && <BookSpreadDialog book={active.book} trigger={active.trigger} onClosed={handleClosed} />}
+      {active && (
+        <BookSpreadDialog
+          book={active.book}
+          trigger={active.trigger}
+          readingState={readingState}
+          onClosed={handleClosed}
+        />
+      )}
     </BookSpreadContext.Provider>
   );
 }
@@ -109,15 +117,19 @@ export function BookSpreadProvider({ children }: { children: ReactNode }) {
 function BookSpreadDialog({
   book,
   trigger,
+  readingState,
   onClosed,
 }: {
   book: Book;
   trigger: HTMLElement | null;
+  readingState: ReadingState | null;
   onClosed: () => void;
 }) {
   const router = useRouter();
   const { sections, taxonomyEnglish, bookEnglish } = useContent();
-  const { state } = useReadingState(book.slug);
+  // The shelf only has recent entries. Refresh older books and per-chapter progress.
+  const { state: fullBook } = useReadingState(book.slug);
+  const state = fullBook ?? readingState;
 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
@@ -151,6 +163,7 @@ function BookSpreadDialog({
   const progressMap = useMemo(() => {
     const map = new Map<string, { resume: number; furthest: number; lastReadAt: number }>();
     for (const entry of state?.progress ?? []) {
+      if (entry.book !== book.slug) continue;
       map.set(entry.chapter, {
         resume: entry.resume,
         furthest: entry.furthest,
@@ -158,11 +171,12 @@ function BookSpreadDialog({
       });
     }
     return map;
-  }, [state]);
+  }, [book.slug, state]);
 
   const latestProgress = useMemo(() => {
     let best: { chapter: Chapter; resume: number; lastReadAt: number } | null = null;
     for (const entry of state?.progress ?? []) {
+      if (entry.book !== book.slug) continue;
       const chapter = book.chapters.find((c) => c.slug === entry.chapter);
       if (!chapter) continue;
       if (!best || entry.lastReadAt > best.lastReadAt) {

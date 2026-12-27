@@ -180,30 +180,30 @@ sources:
 
 **阅读**
 
-1. 索洛蒙为什么会转到蔬果区工作？
-   定位：[1]–[2]
-   依据："in 2022 he left the nonprofit and hunted for grocery positions"
-   答案：疫情期间工时被削减后他在食品合作社兼职，体会到这份「最普通的工作」的可贵；疫情结束后离开非营利组织，转而寻找食品零售岗位。
+1. Why did Solomon move into produce work?
+   Location: [1]–[2]
+   Evidence: "in 2022 he left the nonprofit and hunted for grocery positions"
+   Answer: When his hours were cut during the pandemic, he took a part-time job at a food cooperative and discovered that this "most ordinary job" was what made it special; after the pandemic ended, he left the nonprofit and looked for grocery positions.
 
-2. 他所说的「低幻想的工作」是什么意思？
-   定位：[6]
-   依据："I spend most of my time working, not fantasising about ... how I'll get famous"
-   答案：指不需要靠想象自我包装的工作——他把时间花在实际操作上，而不是幻想这份工作会带来名气。
+2. What does he mean by a "low-fantasy job"?
+   Location: [6]
+   Evidence: "I spend most of my time working, not fantasising about ... how I'll get famous"
+   Answer: He means a job that does not require him to build himself up in his imagination: he spends most of his time working rather than fantasising about what a wonderful job he is doing and how he will become famous for it.
 
-3. 他此前多次转行为什么都没成功？
-   定位：[10]–[11]
-   依据："In each case things went terribly wrong"
-   答案：据他自述，每次尝试都出了问题；文中举了应聘急救员一例——他拒绝越过罢工纠察线，申请随即落空。
+3. Why did his earlier attempts to change careers fail?
+   Location: [10]–[11]
+   Evidence: "In each case things went terribly wrong"
+   Answer: By his own account, each attempt went badly wrong. The article gives the example of his application to become an emergency medical technician: he refused to cross a picket line, and the application came to nothing.
 
-4. 母亲的经历与他的工作有什么关系？
-   定位：[13]–[14]
-   依据："all these things I learned from her that she didn't mean to teach me are coming back"
-   答案：母亲小时候家里开小店，会杀鸡、洗生菜、挑苹果；她无意中教给他的手艺，如今在蔬果工作中重新派上用场。
+4. What is the connection between his mother's experience and his work?
+   Location: [13]–[14]
+   Evidence: "all these things I learned from her that she didn't mean to teach me are coming back"
+   Answer: When his mother was a girl, her family had a small shop at home and she learned to kill a chicken, clean lettuce and pick a good apple; the practical skills she taught him without intending to are now proving useful again in his produce work.
 
-5. 他如何描述这份工作带来的变化？
-   定位：[15]–[16]
-   依据："I feel quieter mentally. My knees hurt less. I feel stronger."
-   答案：起初下班在地铁上难以起身，如今身体更强、膝盖不那么疼、心里更平静；但他也承认无法保证还能工作多久。
+5. How does he describe the changes the job has brought?
+   Location: [15]–[16]
+   Evidence: "I feel quieter mentally. My knees hurt less. I feel stronger."
+   Answer: At first he found it hard to stand up again on the subway home, but now he feels physically stronger, his knees hurt less and his mind is quieter; he also admits there is no guarantee how long he will be able to keep working.
 
 ## 口语延伸
 

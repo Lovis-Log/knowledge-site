@@ -26,7 +26,7 @@ test("independent calculus questions retain the shared instruction and just thei
   for (const part of parts) {
     assert.equal(html.split('data-question-key="' + part.key + '"').length, 2);
   }
-  assert.notEqual(parts[0].key, parts[1].key);
+  assert.deepEqual(parts.map(q => q.key), ["card-q-2a749178-0176", "card-q-faa5e77b-5003"]);
   assert.match(parts[0].title ?? "", /第 6（1）题/);
   const first = questionText(v.body, parts[0]);
   assert.match(first.prompt, /求下列函数的导数/);
@@ -91,9 +91,9 @@ test("previously saved example 4.25 and IELTS reading questions remain addressab
   assert.match(questionText(cpp.body,example).prompt,/例 4.25/);
   const reading = versionOf("english-news-reading","01-us-tech-stocks-ai-spending");
   const {prompt, answer} = questionText(reading.body,reading.questions[0]);
-  assert.doesNotMatch(prompt,/定位：|依据：|答案：/);
-  assert.match(answer,/定位：/);
-  assert.match(answer,/答案：/);
+  assert.doesNotMatch(prompt,/Location:|Evidence:|Answer:/);
+  assert.match(answer,/Location:/);
+  assert.match(answer,/Answer:/);
 });
 
 test("physics homework frames each prompt and keeps diagrams outside answers", () => {
@@ -124,6 +124,43 @@ test("legacy answer-only notes and diagrams survive review filtering", () => {
       if (original.startsWith("> **补充说明**")) {
         assert.doesNotMatch(prompt, /\*\*输出：\*\*\s*```text/);
       }
+    }
+  }
+});
+
+test("every IELTS reading exercise has five English prompts with answers kept separate", () => {
+  const news = books.find(b => b.slug === "english-news-reading")!;
+  assert.ok(news.chapters.length >= 10);
+  const original = versionOf(news.slug, "10-energy-of-thought");
+  assert.deepEqual(original.questions.map(q => q.key), [
+    "card-q-24f652db-c4dc", "card-q-ab5e2bd3-9000", "card-q-98661b94-a09d",
+    "card-q-cd64e480-b4b6", "card-q-794d961c-dc22",
+  ]);
+  const html = renderToStaticMarkup(createElement(Markdown, {
+    markdown: original.body, lang: "zh", studyProfile: "english-news", questions: original.questions,
+  }));
+  const win = new Window();
+  try {
+    win.document.body.innerHTML = html;
+    for (const q of original.questions) {
+      const item = win.document.querySelector('[data-question-key="' + q.key + '"]');
+      assert.ok(item);
+      const fold = item.querySelector('.fold-proof[data-open="false"]');
+      assert.ok(fold);
+      assert.match(fold.textContent, /Location:[\s\S]*Evidence:[\s\S]*Answer:/);
+      fold.remove();
+      assert.doesNotMatch(item.textContent, /Location:|Answer:/);
+      assert.match(item.textContent, /[A-Za-z]/);
+    }
+  } finally { win.close(); }
+  for (const chapter of news.chapters) {
+    const reading = versionOf(news.slug, chapter.slug);
+    assert.equal(reading.questions.length, 5, chapter.slug);
+    for (const q of reading.questions) {
+      const { prompt, answer } = questionText(reading.body, q);
+      assert.doesNotMatch(prompt, /Location:|Evidence:|Answer:/);
+      assert.doesNotMatch(prompt + answer, /\p{Script=Han}/u, chapter.slug);
+      assert.match(answer, /^Location: *\[\d+\][\s\S]+Evidence: .+[\s\S]+Answer: .+/);
     }
   }
 });

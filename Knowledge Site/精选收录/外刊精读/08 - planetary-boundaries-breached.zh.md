@@ -193,30 +193,30 @@ sources:
 
 **阅读**
 
-1. 报告的核心结论是什么？
-   定位：[2]
-   依据："seven are being breached at their highest ever levels of transgression"
-   答案：九条行星边界中有七条被突破，且突破程度为有记录以来最高。
+1. What is the report's core conclusion?
+   Location: [2]
+   Evidence: "seven are being breached at their highest ever levels of transgression"
+   Answer: Seven of the nine planetary boundaries are being breached, and the level of transgression is the highest ever recorded.
 
-2. 哪些领域有所改善，作者为何仍保留警惕？
-   定位：[4]
-   依据："although researchers warn that atmospheric aerosols ... are still a problem"
-   答案：平流层臭氧消耗与大气气溶胶负荷有所改善，但气溶胶在若干地区仍构成空气污染问题。
+2. Which areas have improved, and why does the article remain cautious?
+   Location: [4]
+   Evidence: "although researchers warn that atmospheric aerosols ... are still a problem"
+   Answer: Stratospheric ozone depletion and atmospheric aerosol loading have shown improvement, but the article remains cautious because researchers warn that atmospheric aerosols, which can form air pollution, are still a problem in several regions.
 
-3. 为什么说自然的缓冲能力可能被高估？
-   定位：[10]
-   依据："weakening and may be significantly overestimated"
-   答案：森林与海洋虽然吸收了大量二氧化碳，但已有迹象显示这些系统在减弱，其承接能力可能没有原先估计的那么强。
+3. Why is nature's buffering capacity said to be possibly overestimated?
+   Location: [10]
+   Evidence: "weakening and may be significantly overestimated"
+   Answer: Forests and oceans have absorbed vast amounts of carbon dioxide, but there are signs that these natural systems are weakening, so their capacity to act as a buffer may be significantly overestimated.
 
-4. 亚马逊雨林的例子说明了什么风险？
-   定位：[11]
-   依据："could reach a tipping point where it becomes a savannah"
-   答案：说明关键生态系统可能越过临界点，面临不可逆转变的风险，进而影响气候稳定、粮食与水安全以及人类健康。
+4. What risk does the Amazon rainforest example illustrate?
+   Location: [11]
+   Evidence: "could reach a tipping point where it becomes a savannah"
+   Answer: It shows that a crucial ecosystem could cross a tipping point and undergo potentially irreversible change—the rainforest, for instance, could turn into savannah—with serious consequences for climate stability, food and water security, and human health worldwide.
 
-5. 报道结尾揭示的矛盾是什么？
-   定位：[17]–[19]
-   依据："I've not seen this level of 'green-hushing' before"
-   答案：气候周参会人数创纪录，但企业普遍不愿高调谈论气候问题，公众关注与实际行动之间存在落差。
+5. What contradiction does the report reveal at the end?
+   Location: [17]–[19]
+   Evidence: "I've not seen this level of 'green-hushing' before"
+   Answer: Climate Week attracted record numbers of attendees, yet companies were generally reluctant to talk openly about climate issues, exposing a gap between public attention to the problem and real action.
 
 ## 口语延伸
 

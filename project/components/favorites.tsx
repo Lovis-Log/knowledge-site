@@ -1,7 +1,7 @@
 "use client";
 
 import { ReaderLink as Link } from "@/components/navigation-feedback";
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import type { Book, Chapter } from "@/content/types";
 import { api } from "@/lib/api";
 import { bookTitle } from "@/lib/book-titles";
@@ -245,15 +245,19 @@ function FavoriteBookFold({
     onOpenChange,
   });
   const title = book ? <UiText {...bookTitle(book)} /> : slug;
+  const toggle = () => setOpen((prev) => !prev);
+  const toggleFromRow = (event: ReactMouseEvent<HTMLDivElement>) => {
+    if ((event.target as Element).closest("button, a")) return;
+    toggle();
+  };
 
   return (
     <div className={styles.bookVolume} data-open={open}>
-      <div className={styles.bookVolumeHead}>
+      <div className={styles.bookVolumeHead} onClick={toggleFromRow}>
         {book && (
           <div
             className={`${styles.cover} ${styles.bookCoverHit}`}
             aria-hidden="true"
-            onClick={() => setOpen((prev) => !prev)}
           >
             <BookCover3D book={book} eager={eager} />
           </div>
@@ -264,7 +268,7 @@ function FavoriteBookFold({
             data-flat-control=""
             className={styles.bookToggle}
             aria-expanded={open}
-            onClick={() => setOpen((prev) => !prev)}
+            onClick={toggle}
           >
             <span className={styles.bookToggleText}>
               <span className={`${styles.bookToggleTitle} ${local.bookTitleRow}`}>

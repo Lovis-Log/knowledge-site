@@ -318,3 +318,23 @@ test("card section numbering advances independently per language and skips expli
     ]);
   });
 });
+
+test("rapid toggles on exercise 6(1) preserve only the final intent for that account", () => {
+  withDom("", () => {
+    const payload = {
+      book: "campus-mathematical-analysis", chapter: "44-chapter-04-exercises",
+      cardKey: "card-q-2a749178-0176", cardTitle: "第 6（1）题", cardKind: "question" as const,
+      excerpt: "求下列函数的导数",
+    };
+    const { book, chapter, cardKey } = payload;
+    for (let i = 1; i <= 9; i++) {
+      const queuedAt = 1000 + i;
+      enqueuePendingCardOp("alice", i % 2 ? { action: "put", payload, queuedAt }
+        : { action: "delete", book, chapter, cardKey, queuedAt });
+      const queue = readPendingCardOps("alice");
+      assert.equal(queue.length, 1);
+      assert.equal(applyPendingCardOps([], queue).length, i % 2);
+      assert.equal(readPendingCardOps("bob").length, 0);
+    }
+  });
+});

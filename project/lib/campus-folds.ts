@@ -1114,11 +1114,11 @@ function splitReadingQuestionItem(li: HtmlElement): HtmlElement {
 
   const splitInlineNodes = (inlineChildren: HtmlElement["children"]): [HtmlElement, HtmlElement] | null => {
     const splitIndex = inlineChildren.findIndex(
-      (child) => child.type === "text" && /\r?\n\s*定位\s*[：:]/.test(child.value),
+      (child) => child.type === "text" && /\r?\n\s*(?:定位|Location)\s*[：:]/.test(child.value),
     );
     if (splitIndex < 0) return null;
     const targetNode = inlineChildren[splitIndex] as { type: "text"; value: string };
-    const match = /(\r?\n\s*)(定位\s*[：:][\s\S]*)$/.exec(targetNode.value);
+    const match = /(\r?\n\s*)((?:定位|Location)\s*[：:][\s\S]*)$/.exec(targetNode.value);
     if (!match) return null;
     const beforeText = targetNode.value.slice(0, match.index);
     const afterText = match[2];
@@ -1131,7 +1131,15 @@ function splitReadingQuestionItem(li: HtmlElement): HtmlElement {
       ...inlineChildren.slice(splitIndex + 1),
     ];
     const questionP: HtmlElement = { type: "element", tagName: "p", properties: {}, children: questionChildren };
-    const answerP: HtmlElement = { type: "element", tagName: "p", properties: {}, children: answerChildren };
+    const fields: HtmlElement["children"] = [];
+    for (const node of answerChildren) {
+      if (node.type !== "text") { fields.push(node); continue; }
+      for (const [index, value] of node.value.split(/\r?\n\s*(?=(?:Evidence|Answer):)/).entries()) {
+        if (index) fields.push({ type: "element", tagName: "br", properties: {}, children: [] });
+        fields.push({ type: "text", value });
+      }
+    }
+    const answerP: HtmlElement = { type: "element", tagName: "p", properties: {}, children: fields };
     return [questionP, answerP];
   };
 
@@ -1142,7 +1150,7 @@ function splitReadingQuestionItem(li: HtmlElement): HtmlElement {
     const pair = splitInlineNodes(firstEl.children);
     if (pair) {
       const fold = makeFoldWrapper(
-        { zh: "答案与定位", en: "Answer & location", kind: "solution" },
+        { zh: "Answer & evidence", en: "Answer & evidence", kind: "solution" },
         [pair[1]],
       );
       return { ...li, children: [pair[0], fold] };
@@ -1154,7 +1162,7 @@ function splitReadingQuestionItem(li: HtmlElement): HtmlElement {
     const pair = splitInlineNodes(li.children);
     if (pair) {
       const fold = makeFoldWrapper(
-        { zh: "答案与定位", en: "Answer & location", kind: "solution" },
+        { zh: "Answer & evidence", en: "Answer & evidence", kind: "solution" },
         [pair[1]],
       );
       return { ...li, children: [pair[0], fold] };
@@ -1163,11 +1171,11 @@ function splitReadingQuestionItem(li: HtmlElement): HtmlElement {
 
   // Case C: Multiple `<p>` children inside `<li>`, where a later `<p>` starts with `定位：`.
   const locIdx = children.findIndex(
-    (c) => isElement(c) && c.tagName === "p" && /^\s*定位\s*[：:]/.test(plainText(c)),
+    (c) => isElement(c) && c.tagName === "p" && /^\s*(?:定位|Location)\s*[：:]/.test(plainText(c)),
   );
   if (locIdx > 0) {
     const fold = makeFoldWrapper(
-      { zh: "答案与定位", en: "Answer & location", kind: "solution" },
+      { zh: "Answer & evidence", en: "Answer & evidence", kind: "solution" },
       children.slice(locIdx),
     );
     return { ...li, children: [...children.slice(0, locIdx), fold] as HtmlElement["children"] };
@@ -1684,7 +1692,7 @@ function separateStudyFigures(nodes: RootContent[]): RootContent[] {
       const label = leadingStrongInfo(child)?.label;
       const image = child.children.some(c => c.type === "element" &&
         (c.tagName === "img" || (c.tagName === "a" && c.children.some(t => t.type === "element" && t.tagName === "img"))));
-      return image || (label && /^(?:易错点|易混点|理解关键|关键结论|Pitfalls?\b|Key takeaway\b)/i.test(label)) || isDiagramGuide(plainText(child).trim(), afterImage);
+      return image || isFigureCaptionParagraph(child) || (label && /^(?:易错点|易混点|理解关键|关键结论|Pitfalls?\b|Key takeaway\b)/i.test(label)) || isDiagramGuide(plainText(child).trim(), afterImage);
     };
     for (const child of node.children) {
       const show = visible(child);
@@ -1711,8 +1719,44 @@ function separateStudyFigures(nodes: RootContent[]): RootContent[] {
   });
 }
 
+// Keep the original inline nodes (especially math, links and code) intact.
+function breakStudyPoints(node: HtmlElement, note = false) {
+  const label = node.tagName === "p" ? leadingStrongInfo(node)?.label : "";
+  const lead = node.tagName === "blockquote" ? blockquoteLeadLabel(node).label : label;
+  const inside = note || /^(?:理解关键|总结|小结|要点|关键结论|核心结论|易错点|易混点|常见错误|补充说明|阅读提醒|Key takeaway|Summary|Pitfalls?)/i.test(lead ?? "")
+    || ["key", "pitfall", "note", "summary"].includes(String(node.properties["data-card-kind"]));
+  if (inside && node.tagName === "p") {
+    const marker = /[（(](\d{1,2})[）)]/g;
+    const numbers = node.children.flatMap(c => c.type === "text"
+      ? [...c.value.matchAll(marker)].map(m => Number(m[1])) : []);
+    if (numbers[0] !== 1 || !numbers.includes(2)) return;
+    let expected = 1;
+    const out: HtmlElement["children"] = [];
+    for (const c of node.children) {
+      if (c.type !== "text") { out.push(c); continue; }
+      let start = 0;
+      for (const m of c.value.matchAll(marker)) {
+        if (Number(m[1]) !== expected) continue;
+        expected++;
+        const prefix = c.value.slice(start, m.index);
+        if (prefix) out.push({ type: "text", value: prefix });
+        if (out.length && !(out.length === 1 && !prefix.trim() && out[0].type === "text"))
+          out.push({ type: "element", tagName: "br", properties: {}, children: [] });
+        start = m.index!;
+      }
+      out.push({ type: "text", value: c.value.slice(start) });
+    }
+    node.children = out;
+    return;
+  }
+  for (const child of node.children) if (isElement(child)) breakStudyPoints(child, inside);
+}
+
 export function rehypeVisibleStudyAids() {
-  return (tree: HtmlRoot) => { tree.children = separateStudyFigures(tree.children); };
+  return (tree: HtmlRoot) => {
+    tree.children = separateStudyFigures(tree.children);
+    for (const node of tree.children) if (isElement(node)) breakStudyPoints(node);
+  };
 }
 
 export function rehypeStudyBlocks(options?: {

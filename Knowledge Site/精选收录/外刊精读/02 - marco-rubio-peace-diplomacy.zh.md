@@ -171,30 +171,30 @@ sources:
 
 **阅读**
 
-1. 作者认为卢比奥本可以借哪些机会确立政治地位？
-   定位：[3]、[9]–[10]
-   依据："propel ... into pole position in the 2028 Republican presidential nomination race"
-   答案：处理伊朗、乌克兰与加沙的谈判，促成停火与新方案，从而以和平斡旋者的形象冲击 2028 年提名。
+1. Which opportunities could Rubio have seized to establish his political standing?
+   Location: [3], [9]–[10]
+   Evidence: "propel ... into pole position in the 2028 Republican presidential nomination race"
+   Answer: He could have handled negotiations on Iran, Ukraine and Gaza, helping to bring about a ceasefire and new plans, and thereby presented himself as a peacemaker with a strong claim to the 2028 Republican presidential nomination.
 
-2. 作者如何概括卢比奥的外交方式？
-   定位：[5]
-   依据："he projects brute US power to impose take-it-or-leave-it 'solutions'"
-   答案：以实力施压，逼迫对方接受不容谈判的方案，作者称之为「现代形式的帝国主义」；在伊朗，作者称其政策是「政权顺从」而非更迭。
+2. How does the author describe Rubio's approach to diplomacy?
+   Location: [5]
+   Evidence: "he projects brute US power to impose take-it-or-leave-it 'solutions'"
+   Answer: He uses brute US power to force other countries to accept non-negotiable "solutions" that advance US interests as defined by Trump, which the author calls a modern form of imperialism; in Iran, the author adds, the policy is "regime compliance" rather than regime change.
 
-3. 为什么作者说他危险？
-   定位：[11]
-   依据："Rubio is dangerous because he can look and sound reasonable"
-   答案：他不像其他官员那样激进外露，而是「看上去讲道理」，因此更容易为极端主张提供体面的包装。
+3. Why does the author call him dangerous?
+   Location: [11]
+   Evidence: "Rubio is dangerous because he can look and sound reasonable"
+   Answer: Because he does not appear as openly extreme as other officials and can look and sound reasonable, which makes it easier for him to give extreme positions a respectable, pseudo-intellectual gloss.
 
-4. 作者用慕尼黑讲话说明了什么？
-   定位：[6]
-   依据："It sounded a death knell for diplomacy"
-   答案：说明其外交观是旧式的美国至上主义，否定谈判本身，作者据此判断专业外交空间被压缩。
+4. What does the author use the Munich speech to show?
+   Location: [6]
+   Evidence: "It sounded a death knell for diplomacy"
+   Answer: The speech shows that his foreign policy outlook is an old-fashioned doctrine of US primacy that dismisses diplomacy itself, leading the author to conclude that the space for professional diplomacy has narrowed.
 
-5. 结尾对卢比奥的前景给出了确定判断吗？
-   定位：[12]
-   依据："Maybe, before that happens, he will change again"
-   答案：没有。结尾用两个 maybe 并列可能性：他可能改变，也可能成为比肩甚至超过特朗普的问题。
+5. Does the ending reach a definite conclusion about Rubio's prospects?
+   Location: [12]
+   Evidence: "Maybe, before that happens, he will change again"
+   Answer: No. The ending places two possibilities side by side, each introduced by "maybe": he may change, or he may become a problem as great as Trump, or even greater.
 
 ## 口语延伸
 

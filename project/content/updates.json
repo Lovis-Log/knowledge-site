@@ -1,5 +1,30 @@
 [
   {
+    "date": "2026-12-28",
+    "version": "1.25.0",
+    "features": [
+      {
+        "zh": "在同一设备上继续阅读时优先回到上次读到的段落。收起解答时，批注和高亮随正文一起收起。",
+        "en": "Resume at the last paragraph on the same device. Annotations and highlights now fold away with solutions."
+      },
+      {
+        "zh": "图注留在图片下方，理解关键和总结分点显示，修复中文加粗偶尔露出星号的问题。",
+        "en": "Captions stay with figures, numbered takeaways start on separate lines, and bold Chinese text displays without stray asterisks."
+      },
+      {
+        "zh": "手机上拖动知识图谱时保留已点亮的关系。收藏和批注里的书籍分组可点击整行展开。",
+        "en": "Pan the graph on mobile without losing selected connections. Click anywhere on a book row in Favorites or Annotations to expand it."
+      }
+    ],
+    "content": [
+      {
+        "title": "外刊精读的阅读题与解析改用英语 / Reading questions and explanations are now in English",
+        "href": "/books/english-news-reading/",
+        "kind": "更新 / Updated"
+      }
+    ]
+  },
+  {
     "date": "2026-12-27",
     "version": "1.24.0",
     "features": [

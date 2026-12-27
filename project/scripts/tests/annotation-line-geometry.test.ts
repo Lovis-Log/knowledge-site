@@ -346,3 +346,24 @@ test("large inline-syntax display formula with numbering and punctuation draws o
   assert.deepEqual(geometry.lines[0].ids, ["inline-note"]);
   assert.deepEqual(geometry.areas.every((area) => area.id === "inline-note"), true);
 });
+
+test("folding removes underline hit areas and opening clips them until the line appears", (t) => {
+  const doc = withDom(t).document as unknown as Document;
+  const article = doc.createElement("div");
+  article.innerHTML = '<div class="fold-proof" data-open="true"><div class="fold-proof-clip"><p>solution</p></div></div>';
+  doc.body.append(article);
+  const fold = article.firstElementChild!;
+  const clip = fold.firstElementChild!;
+  const p = clip.firstElementChild!;
+  setBox(article, rectOf(0, 0, 700, 800));
+  setBox(p, rectOf(10, 100, 600, 32));
+  const range = textRange(doc, p.firstChild as Text, rectOf(10, 104, 120, 20));
+  const measure = () => measureAnnotationMarks(article, [{ id: "answer", ranges: [range] }]);
+  setBox(clip, rectOf(0, 80, 700, 12));
+  assert.equal(measure().lines.length, 0);
+  setBox(clip, rectOf(0, 80, 700, 100));
+  assert.equal(measure().lines.length, 1);
+  fold.setAttribute("data-open", "false");
+  assert.equal(measure().areas.length, 0);
+  assert.equal(measure().lines.length, 0);
+});

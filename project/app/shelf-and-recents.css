@@ -1759,6 +1759,7 @@ html[data-theme="dark"] .spread-block {
 }
 
 .spread-left-foot {
+  flex: none;
   margin-top: auto;
   padding-top: 12px;
   border-top: 1px solid var(--rule);
@@ -1922,6 +1923,7 @@ html[data-theme="dark"] .spread-block {
 }
 
 .spread-pagefoot-actions {
+  min-height: 36px;
   display: flex;
   align-items: center;
   gap: 8px;

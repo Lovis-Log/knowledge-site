@@ -2,6 +2,7 @@ import type { Root as HtmlRoot, Element as HtmlElement } from "hast";
 import ReactMarkdown, { defaultUrlTransform, type ExtraProps, type Options } from "react-markdown";
 import { memo, type ReactNode } from "react";
 import katex from "katex";
+import remarkCjkFriendly from "remark-cjk-friendly/parseOnly";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import remarkBreaks from "remark-breaks";
@@ -400,7 +401,7 @@ export const Markdown = memo(function Markdown({
 
   return (
     <ReactMarkdown
-      remarkPlugins={[remarkGfm, remarkMath]}
+      remarkPlugins={[remarkGfm, remarkMath, remarkCjkFriendly]}
       rehypePlugins={rehypePlugins}
       components={activeComponents}
     >

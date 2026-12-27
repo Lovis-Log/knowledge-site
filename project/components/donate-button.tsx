@@ -182,6 +182,9 @@ export function DonateButton({ account }: { account?: string }) {
                 <button className="donate-note-toggle" type="button" aria-expanded={showNote} aria-controls="donate-note" onClick={() => setShowNote(value => !value)}>
                   <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 6 9 7 9-7" /></svg>
                   <UiText zh="捎信（可选）" en="Send a note (optional)" />
+                  <svg className="donate-note-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m5 2 6 6-6 6" />
+                  </svg>
                 </button>
                 {showNote && !account && <p id="donate-note" className="donate-note"><Link href="/login/" onClick={close}>
                   <UiText zh="登录后捎信" en="Sign in to send a note" />

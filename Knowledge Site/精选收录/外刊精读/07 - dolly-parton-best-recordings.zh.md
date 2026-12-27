@@ -192,30 +192,30 @@ sources:
 
 **阅读**
 
-1. 为什么说《Jolene》介于强硬与脆弱之间？
-   定位：[2]
-   依据："straddles the line between tough and vulnerable"
-   答案：它取材于帕顿真实的焦虑——丈夫认识的一位女性令她感到威胁——歌词锋利，却建立在不安全感之上，因此两种气质并存。
+1. Why is "Jolene" described as both tough and vulnerable?
+   Location: [2]
+   Evidence: "straddles the line between tough and vulnerable"
+   Answer: It draws on Parton's real anxiety: she felt threatened by a woman her husband knew, so the lyrics are sharp yet rest on insecurity, and the two qualities coexist in the song.
 
-2. 《I Will Always Love You》真正的写作对象是谁？
-   定位：[3]
-   依据："it was an ode to mentor Porter Wagoner"
-   答案：不是丈夫，而是她的导师、乡村歌手波特·瓦格纳，写于她决定单飞之际。
+2. Who was the real subject of "I Will Always Love You"?
+   Location: [3]
+   Evidence: "it was an ode to mentor Porter Wagoner"
+   Answer: Not her husband, but her mentor, country singer Porter Wagoner; she wrote it as she was preparing to go solo after working closely with him.
 
-3. 帕顿为什么一度不愿录《Here You Come Again》？
-   定位：[7]
-   依据："she was very nervous that it would turn off the country market"
-   答案：她觉得这首歌太像稳中的流行金曲，担心会让乡村听众以为她要背弃乡村音乐。
+3. Why was Parton at first reluctant to record "Here You Come Again"?
+   Location: [7]
+   Evidence: "she was very nervous that it would turn off the country market"
+   Answer: She thought it sounded like a surefire pop hit and worried that it would turn off country fans, making them think she was turning her back on country music.
 
-4. 《Two Doors Down》的灵感来自什么？
-   定位：[8]
-   依据："it was inspired by a diet Parton was on at the time"
-   答案：来自她减肥期间的真实处境——乐队在隔壁大快朵颐，她只能喝液体蛋白，于是写下这段「两门之隔」的歌词。
+4. What inspired "Two Doors Down"?
+   Location: [8]
+   Evidence: "it was inspired by a diet Parton was on at the time"
+   Answer: It came from a real situation while she was on a diet: her band was feasting down the hall while she could only drink liquid protein, and she turned that experience into the "two doors down" lyric.
 
-5. 作者用《If You Hadn't Been There》说明什么？
-   定位：[11]
-   依据："that yin and yang is a golden encapsulation of what made her so special"
-   答案：说明她既敢放松也敢脆弱，两种气质并存正是她的独特之处；结尾把歌名反问到听众身上作收束。
+5. What does the author use "If You Hadn't Been There" to show?
+   Location: [11]
+   Evidence: "that yin and yang is a golden encapsulation of what made her so special"
+   Answer: It shows that she was both unafraid to let her hair down and fearlessly vulnerable, and that this blend of opposites was central to what made her special; the article ends by turning the song's title into a question for her fans.
 
 ## 口语延伸
 

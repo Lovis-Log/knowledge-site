@@ -1,6 +1,7 @@
 import type { Element as HtmlElement, Root as HtmlRoot } from "hast";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
+import remarkCjkFriendly from "remark-cjk-friendly/parseOnly";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import remarkRehype from "remark-rehype";
@@ -353,7 +354,7 @@ export function indexFavoriteCardContents(
     if (!version || typeof version.body !== "string") continue;
     let processor = unified()
       .use(remarkParse)
-      .use(remarkGfm)
+      .use(remarkGfm).use(remarkCjkFriendly)
       .use(remarkMath)
       .use(remarkRehype, { allowDangerousHtml: true })
       .use(rehypeDropHomeworkTopics)

@@ -7,6 +7,7 @@ import { BookCard } from "@/components/book-card";
 import { warmBookCovers } from "@/components/book-cover";
 import { BookShelf } from "@/components/book-shelf";
 import { BookSpreadProvider } from "@/components/book-spread-dialog";
+import { useReadingState } from "@/lib/reading-state-client";
 import { ContinueReading } from "@/components/continue-reading";
 import { LibraryToolbar } from "@/components/library-toolbar";
 import { ReaderLink as Link } from "@/components/navigation-feedback";
@@ -197,14 +198,15 @@ export default function LibraryView({ initialSection = "all" }: { initialSection
     void loadKnowledgeGraph();
   }, []);
 
+  const { state: readingState } = useReadingState();
   return (
-    <BookSpreadProvider>
+    <BookSpreadProvider readingState={readingState}>
       <div className="shell library-page">
         <h1 className="reader-sr-only">
           <UiText zh="书库" en="Library" />
         </h1>
 
-        <ContinueReading />
+        <ContinueReading state={readingState} />
 
         <LibraryToolbar
           books={books}

@@ -12,8 +12,7 @@ import { bookTitle } from "@/lib/book-titles";
 import { chapterGroupOf, chapterNumberLabel } from "@/lib/chapter-label";
 import { contentTypeLabel } from "@/lib/content-labels";
 import { pickVersion } from "@/lib/language";
-import { useReadingState } from "@/lib/reading-state-client";
-import type { ReadingProgressEntry } from "@/lib/reading-state-types";
+import type { ReadingProgressEntry, ReadingState } from "@/lib/reading-state-types";
 import { uiLabel } from "@/lib/ui-language";
 
 type BadgeText = { zh: string; en: string };
@@ -41,9 +40,8 @@ function chapterBadge(book: Book, chapter: Chapter): BadgeText {
   return { zh: "阅读", en: "Notes" };
 }
 
-export function ContinueReading() {
+export function ContinueReading({ state }: { state: ReadingState | null }) {
   const { books } = useContent();
-  const { state } = useReadingState();
   const [historyOpen, setHistoryOpen] = useState(false);
 
   const cards = useMemo(() => {

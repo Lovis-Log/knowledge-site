@@ -1325,7 +1325,7 @@ test("english-news profile injects inline paragraph translations, sentence cards
 
     const readingFold = Array.from(root.querySelectorAll("ol li .fold-proof"));
     assert.equal(readingFold.length, 1);
-    assert.match(readingFold[0].textContent ?? "", /答案与定位/);
+    assert.match(readingFold[0].textContent ?? "", /Answer & evidence/);
 
     const reminderCard = root.querySelector('blockquote.em-key[data-card-kind="key"]');
     assert.ok(reminderCard, "阅读提醒 becomes a bookmarkable key card");
@@ -1376,4 +1376,30 @@ test("ai-engineering profile keeps main prose fluid while supporting pattern car
   } finally {
     cleanup();
   }
+});
+
+test("thermodynamics emphasis and numbered takeaways render without changing inline math", async () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const source = await readFile(join(REPO_ROOT, "Knowledge Site/校内课程/基础物理/10 - 10-thermodynamics.zh.md"), "utf8");
+    const samples = source.split(/\r?\n/).filter(line => line.includes("任何过程（任何循环）") ||
+      line.startsWith("> **理解关键**（多段折线题"));
+    assert.equal(samples.length, 2);
+    const root = renderCampusMarkdown(win, samples.join("\n\n"));
+    assert.ok(Array.from(root.querySelectorAll("strong")).some(el => el.textContent === "任何过程（任何循环）"));
+    assert.equal(root.querySelectorAll("blockquote br").length, 3);
+    assert.ok(root.querySelector("blockquote .katex"));
+  } finally { cleanup(); }
+});
+
+test("the semicircle caption remains visible below its figure with the solution closed", async () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const source = await readFile(join(REPO_ROOT, "Knowledge Site/校内课程/工科数学分析/40 - physical-applications.zh.md"), "utf8");
+    const root = renderCampusMarkdown(win, matter(source).content);
+    const caption = Array.from(root.querySelectorAll("em")).find(el => el.textContent?.startsWith("图 2：半径"));
+    assert.ok(caption);
+    assert.equal(caption.closest(".fold-proof"), null);
+    assert.ok(root.querySelector(".fold-proof"));
+  } finally { cleanup(); }
 });

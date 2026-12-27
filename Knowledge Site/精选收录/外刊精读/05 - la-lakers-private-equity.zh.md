@@ -178,30 +178,30 @@ sources:
 
 **阅读**
 
-1. 作者用什么对比说明湖人的转变？
-   定位：[1]、[9]
-   依据："Once the Lakers were Showtime; now they are Insurance Time"
-   答案：过去是「表演时刻」——运动与娱乐结合、家族长期持有；现在是「保险时刻」——被当作对冲风险的资产反复买卖。
+1. What contrast does the author use to describe the Lakers' transformation?
+   Location: [1], [9]
+   Evidence: "Once the Lakers were Showtime; now they are Insurance Time"
+   Answer: They were once "Showtime", combining sport with entertainment under long-term family ownership; now they are "Insurance Time", an asset bought and sold repeatedly as a hedge against risk.
 
-2. 为什么说这笔交易显示「耐心资本」正在消失？
-   定位：[3]
-   依据："comes a little over a year after the franchise was sold to an entirely different set"
-   答案：一年多前球队刚易主，如今又传出转手报价，估值抬升约 25 亿美元，说明持有者追求的是转手获利而非长期经营。
+2. Why does the deal suggest that "patient capital" is disappearing?
+   Location: [3]
+   Evidence: "comes a little over a year after the franchise was sold to an entirely different set"
+   Answer: The team changed hands only a little over a year ago, and a new sale is now being discussed at a valuation about $2.5bn higher, showing that the current owners are seeking a quick profit from a resale rather than long-term stewardship.
 
-3. 伊格与库什纳为什么要组财团、安排复杂结构？
-   定位：[5]
-   依据："to get around their own comparative poverty and the restrictions the NBA places"
-   答案：两人个人财富远低于球队估值，且联盟规定单一基金持股不得超过 20%，因此需要多方出资并混合债务与现金。
+3. Why do Iger and Kushner need a consortium and a complex deal structure?
+   Location: [5]
+   Evidence: "to get around their own comparative poverty and the restrictions the NBA places"
+   Answer: Their personal wealth is far below the team's valuation, and the NBA forbids any single fund from holding more than 20% of a single team, so they need contributions from several parties and a mix of debt and cash.
 
-4. 作者认为私募从体育中想要什么？
-   定位：[6]
-   依据："If all that's required ... is to sit back ... then exit the scene"
-   答案：回报。作者指出即便球队成绩与商业表现下滑，只要坐等估值上升再卖出就能获利，这本身就是问题。
+4. What does the author think private equity wants from sport?
+   Location: [6]
+   Evidence: "If all that's required ... is to sit back ... then exit the scene"
+   Answer: Returns. The author notes that even if a team's results and commercial performance decline, an owner can make a large profit simply by sitting back, waiting for the valuation to rise and then selling, which is itself the problem.
 
-5. 库什纳的投资为什么被称为「对冲」？
-   定位：[8]
-   依据："an important hedge against the vagaries of the US tech sector"
-   答案：他的主业集中在科技与 AI 相关公司，买入球队这类「无法被技术复制」的资产，可以对冲科技行业的波动风险。
+5. Why is Kushner's investment described as a "hedge"?
+   Location: [8]
+   Evidence: "an important hedge against the vagaries of the US tech sector"
+   Answer: His main business is concentrated in technology and AI-related companies, so buying assets like a sports team that "cannot be replicated by technology" hedges against the risks and fluctuations of the US tech sector.
 
 ## 口语延伸
 

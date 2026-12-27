@@ -270,15 +270,26 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
           (range) => !range.startContainer.parentElement?.closest('.fold-proof[data-open="false"]'),
         ),
       );
+    const observed = new Set<HTMLElement>();
+    const resize = next.length ? new ResizeObserver(() => scheduleLayers()) : null;
     const renderLayers = () => {
       const areas = drawMathHighlights(layers, visibleSelections());
       for (const [index, item] of next.entries()) item.math = areas[index];
+      for (const block of observed) {
+        if (!layers.has(block)) {
+          resize?.unobserve(block);
+          observed.delete(block);
+        }
+      }
+      for (const block of layers.keys()) {
+        if (!observed.has(block)) resize?.observe(block);
+        observed.add(block);
+      }
     };
     renderLayers();
     const registered = paint(savedPaint, ranges);
     let active = true;
     let layerFrame = 0;
-    let layerTimer = 0;
     const scheduleLayers = () => {
       if (!active || layerFrame) return;
       layerFrame = requestAnimationFrame(() => {
@@ -286,25 +297,17 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
         if (active) renderLayers();
       });
     };
-    const scheduleLayersSettled = () => {
-      if (!active) return;
-      window.clearTimeout(layerTimer);
-      layerTimer = window.setTimeout(scheduleLayers, document.documentElement.dataset.bulkFolding === "1" ? 16 : 320);
-    };
-    const resize = layers.size ? new ResizeObserver(scheduleLayers) : null;
     const fontObserver = next.length ? new MutationObserver(scheduleLayers) : null;
     fontObserver?.observe(document.documentElement, { attributes: true, attributeFilter: ["data-font-size"] });
-    const foldObserver = next.length ? new MutationObserver(scheduleLayersSettled) : null;
+    const foldObserver = next.length ? new MutationObserver(scheduleLayers) : null;
     if (foldObserver) {
       foldObserver.observe(article, { subtree: true, attributes: true, attributeFilter: ["data-open"] });
     }
-    if (layers.size && document.fonts.status === "loading")
+    if (next.length && document.fonts.status === "loading")
       void document.fonts.ready.then(() => { if (active) scheduleLayers(); });
-    for (const block of layers.keys()) resize?.observe(block);
     return () => {
       active = false;
       cancelAnimationFrame(layerFrame);
-      window.clearTimeout(layerTimer);
       resize?.disconnect();
       foldObserver?.disconnect();
       fontObserver?.disconnect();

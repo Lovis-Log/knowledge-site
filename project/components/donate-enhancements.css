@@ -1,6 +1,8 @@
 .donate-note-toggle, .donate-note button { min-height: var(--btn-h); font: var(--btn-font); padding: 8px 16px; border: 1px solid var(--action-border); border-radius: var(--btn-radius); cursor: pointer; background: var(--action-bg); color: var(--ink); }
 .donate-note-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; }
 .donate-note-toggle svg { flex: none; }
+.donate-note-toggle .donate-note-arrow { width: 14px; height: 14px; transition: transform 180ms var(--ease); }
+.donate-note-toggle[aria-expanded="true"] .donate-note-arrow { transform: rotate(90deg); }
 .donate-note { margin-top: 16px; text-align: left; }
 .donate-note label { display: block; font-weight: 700; margin-bottom: 8px; }
 .donate-note textarea { width: 100%; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 10px; padding: 12px; font: inherit; resize: vertical; }
@@ -10,3 +12,7 @@
 .donate-note button:hover:not(:disabled) { opacity: .88; }
 .donate-note button:disabled { opacity: .55; cursor: default; }
 .site-nav__submission { display: inline-flex; align-items: center; gap: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .donate-note-toggle .donate-note-arrow { transition: none; }
+}

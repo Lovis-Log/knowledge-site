@@ -222,30 +222,30 @@ sources:
 
 **阅读**
 
-1. 作者认为主流心智模型共同漏掉了什么？
-   定位：[2]
-   依据："something essential to how the human mind functions: metabolism"
-   答案：代谢，即大脑获取能量、维持稳态和清除废物的工作；模型只描述计算或信号，没有描述这些代谢工作。
+1. What do the authors say nearly all models of the mind overlook?
+   Location: [2]
+   Evidence: "something essential to how the human mind functions: metabolism"
+   Answer: They overlook metabolism: the work by which the brain acquires energy, maintains homeostasis and disposes of waste. The models describe what the mind computes or how its neurons signal, but not this metabolic work.
 
-2. 2% 与 20% 的对比说明什么？
-   定位：[5]
-   依据："it consumes about 20 per cent of its calories"
-   答案：大脑体重占比小，热量消耗占比却很高，说明单位体重对应的能耗较高。作者接着讨论了供能如何限制大脑可执行的过程。
+2. What does the comparison between 2% and 20% show?
+   Location: [5]
+   Evidence: "it consumes about 20 per cent of its calories"
+   Answer: The brain makes up around 2% of an adult's body mass but consumes about 20% of the body's calories, showing that it uses a great deal of energy relative to its weight. The authors then discuss how energy supply limits the processes the brain can carry out.
 
-3. 作者如何重新定位多重可实现性与媒介独立性？
-   定位：[10]
-   依据："we should think of them as working hypotheses"
-   答案：不再把它们当作固定的形而上学承诺，而当作可随新研究修正的工作假说。
+3. How do the authors reframe multiple realisability and medium independence?
+   Location: [10]
+   Evidence: "we should think of them as working hypotheses"
+   Answer: They argue that these ideas should be treated not as firm metaphysical commitments but as working hypotheses: useful starting points that can be revised in the light of new research.
 
-4. 作者为什么认为「烧杯模型」难以成立？
-   定位：[16]–[17]
-   依据："settling into equilibrium means death"
-   答案：该模型假设突触内的生化过程会趋于平衡，但生命系统必须远离平衡；达到平衡的神经元会失去组织与功能，无法长期存储记忆。
+4. Why do the authors consider the "beaker model" implausible?
+   Location: [16]–[17]
+   Evidence: "settling into equilibrium means death"
+   Answer: The model assumes that biochemical processes in the synapse level out and reach equilibrium over time, but living systems must stay away from equilibrium; a neuron that reaches it loses its organisation and can no longer perform functions such as storing memories.
 
-5. 作者为什么说芯片与大脑是否在算「同一个」计算不能预设？
-   定位：[26]
-   依据："whether a chip and a brain are running ‘the same’ computation cannot simply be assumed"
-   答案：在人脑中，能量约束会影响执行哪些计算。作者问人工系统是否也如此，芯片与大脑在具体任务中的计算方式有待检验。
+5. Why do the authors say it cannot simply be assumed that a chip and a brain are running "the same" computation?
+   Location: [26]
+   Evidence: "whether a chip and a brain are running ‘the same’ computation cannot simply be assumed"
+   Answer: In the brain, energy constraints help determine which computations are performed in the first place. The authors ask whether the same holds for artificial systems; if it does, whether a chip and a brain are running the same computation in a given task must be investigated rather than assumed.
 
 ## 口语延伸
 

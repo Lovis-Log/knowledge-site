@@ -230,30 +230,30 @@ sources:
 
 **阅读**
 
-1. 基斯特勒的诉讼核心主张是什么？
-   定位：[2]
-   依据："automated screening functions as an undisclosed consumer report or applicant dossier"
-   答案：她主张自动化筛选实际上是一份未披露的申请人档案，在未告知、也不给查看或质疑机会的情况下给人评分排序。
+1. What is the core claim in Kistler's lawsuit?
+   Location: [2]
+   Evidence: "automated screening functions as an undisclosed consumer report or applicant dossier"
+   Answer: She argues that automated screening functions as an undisclosed consumer report or applicant dossier, ranking job applicants on their likelihood of success without telling them or giving them a chance to see or challenge the results.
 
-2. 为什么报道说现行法律存在空白？
-   定位：[5]
-   依据："There's actually no law requiring a notice or disclosure"
-   答案：法律并未要求企业告知求职者正在被 AI 评估，因此企业不一定会主动说明。
+2. Why does the report say there is a gap in the law?
+   Location: [5]
+   Evidence: "There's actually no law requiring a notice or disclosure"
+   Answer: There is no law requiring employers to tell job applicants that they are being evaluated by AI, so companies do not necessarily disclose it.
 
-3. 亚马逊的案例说明了什么？
-   定位：[15]
-   依据："Amazon discontinued its use after discovering the issue"
-   答案：说明 AI 会复制历史数据中的偏见——因为高绩效者多为男性，系统就压低女性简历；发现后亚马逊停用了该工具。
+3. What does the Amazon case illustrate?
+   Location: [15]
+   Evidence: "Amazon discontinued its use after discovering the issue"
+   Answer: It shows that AI can reproduce biases in historical data: because the company's top performers were mostly men, the system downranked women's résumés. Amazon stopped using the tool after discovering the problem.
 
-4. 什么叫「算法黑名单」？
-   定位：[20]
-   依据："remembers the decision that was already made and makes it again for the sake of efficiency"
-   答案：一旦被跨公司使用的算法系统标记，系统会延续此前的负面判断，使求职者在多家公司反复被淘汰。
+4. What is meant by "algorithmic blacklisting"?
+   Location: [20]
+   Evidence: "remembers the decision that was already made and makes it again for the sake of efficiency"
+   Answer: When a worker is flagged by an algorithmic system used across companies, the system carries that negative judgement forward and repeats it for efficiency, so the candidate is repeatedly screened out at different companies.
 
-5. 报道给出哪些可行的改进方向？
-   定位：[23]–[28]
-   依据："hiring managers shouldn't allow AI to make decisions"
-   答案：[23]–[25] 主张 AI 只收集信息、由人决定，并对 AI 面试做人工抽查；[26] 纽约市要求年度偏见审计与提前告知（只覆盖实质协助决策的软件），伊利诺伊与科罗拉多则禁止导致非法歧视的 AI 工具；[27][28] 律师进一步主张让候选人看到自己的算法档案——最后一条目前是主张，不是现行规定。
+5. What feasible reforms does the report suggest?
+   Location: [23]–[28]
+   Evidence: "hiring managers shouldn't allow AI to make decisions"
+   Answer: Paragraphs [23]–[25] call for AI to collect information only, with humans making the decisions, and for a sample of AI interviews to be audited by people. Paragraph [26] notes that New York City requires annual bias audits and advance notice, though only for software that "substantially assists" or replaces decision-making, while Illinois and Colorado prohibit AI tools that lead to unlawful discrimination. In paragraphs [27][28], lawyers go further and argue that candidates should be able to see their algorithmic dossiers—a proposal, not an existing rule.
 
 ## 口语延伸
 

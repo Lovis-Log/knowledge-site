@@ -3,6 +3,7 @@ import { randomUUID, createHash } from "node:crypto";
 import type { Element, Root } from "hast";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
+import remarkCjkFriendly from "remark-cjk-friendly/parseOnly";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import remarkRehype from "remark-rehype";
@@ -34,6 +35,7 @@ const hash = (s: string) =>
 const parser = unified()
   .use(remarkParse)
   .use(remarkGfm)
+  .use(remarkCjkFriendly)
   .use(remarkMath)
   .use(remarkRehype, { allowDangerousHtml: true })
   .use(rehypeSlug);
@@ -84,7 +86,7 @@ for (const book of loadBooks())
                 ),
               )
               .filter((n) =>
-                /\n\s*(?:\*\*)?定位[：:]/.test(
+                /\n\s*(?:\*\*)?(?:定位|Location)\s*[：:]/.test(
                   body.slice(sourceStart(n), lastOffset(n)),
                 ),
               )
@@ -168,7 +170,7 @@ for (const book of loadBooks())
         const start = sourceStart(li)!;
         const end = lastOffset(li);
         const answer =
-          start + body.slice(start, end).search(/\n\s*(?:\*\*)?定位[：:]/);
+          start + body.slice(start, end).search(/\n\s*(?:\*\*)?(?:定位|Location)\s*[：:]/);
         add({ start, answer, end });
       }
       const starts = rows.map((r) => r.start);

@@ -229,30 +229,30 @@ sources:
 
 **阅读**
 
-1. 报道为什么把 Alphabet 与英特尔的下跌分开叙述？
-   定位：[6]–[12]
-   依据："the AI summaries it now provides ... were affecting its core search advertising revenue"
-   答案：两者原因不同。Alphabet 是核心搜索广告收入受到自家 AI 摘要影响；英特尔是电脑需求走弱，同时仍计划加大 AI 支出。
+1. Why does the report discuss Alphabet's and Intel's declines separately?
+   Location: [6]–[12]
+   Evidence: "the AI summaries it now provides ... were affecting its core search advertising revenue"
+   Answer: Their reasons were different. Alphabet's core search advertising revenue was being affected by its own AI summaries, while Intel faced weaker demand for computers and still planned to increase its spending on AI.
 
-2. 为什么单日跌幅不能说明这些公司一年来的表现？
-   定位：[27]–[28]
-   依据："it is up 7.8% over the last year"
-   答案：报道同时给出单日与年度两个尺度。纳斯达克当日收跌 2.8%，但过去一年仍上涨，短期波动不能代表长期趋势。
+2. Why does a single day's fall not show how these companies have performed over the past year?
+   Location: [27]–[28]
+   Evidence: "it is up 7.8% over the last year"
+   Answer: The report gives both daily and annual figures. The Nasdaq closed 2.8% lower that day but was still up 7.8% over the past year, so short-term movements do not represent the longer trend.
 
-3. 报道用什么说明投资者态度的变化？
-   定位：[24]–[26]
-   依据："Investors have turned ruthless, punishing any signs of disappointment"
-   答案：引用 XTB 研究主管 Kathleen Brookes 的判断，说投资者对任何不及预期的迹象都会惩罚，Alphabet 与英特尔成为焦点。
+3. What does the report use to show that investors' attitudes have changed?
+   Location: [24]–[26]
+   Evidence: "Investors have turned ruthless, punishing any signs of disappointment"
+   Answer: It quotes Kathleen Brookes, research director at XTB, who says investors have become ruthless and punish any sign of disappointing quarterly earnings, with Alphabet and Intel now in the crosshairs.
 
-4. 文中的「AI 泡沫」指什么？
-   定位：[22]–[23]
-   依据："will not be able to justify their sky-high valuations"
-   答案：指一种担忧——部分公司的估值高于其未来业务可能支撑的水平，因为建设与开发成本可能超过能赚回的钱。
+4. What does the article mean by the "AI bubble"?
+   Location: [22]–[23]
+   Evidence: "will not be able to justify their sky-high valuations"
+   Answer: It refers to the worry that some tech firms will not be able to justify their extremely high valuations, because building AI data centres and developing software may cost more than they can earn from it.
 
-5. 报道对泡沫是否已破裂给出结论了吗？
-   定位：[27]、[30]
-   依据："it could suggest the AI trade is past its peak"
-   答案：没有下定论。用词是 could suggest，属于对可能性的描述；报道还指出多数公司股价仍高于一年前。
+5. Does the report conclude that the bubble has already burst?
+   Location: [27], [30]
+   Evidence: "it could suggest the AI trade is past its peak"
+   Answer: No. The wording "could suggest" describes a possibility rather than a firm conclusion, and the report also notes that many of these companies' share prices remain well above their levels a year ago.
 
 ## 口语延伸
 

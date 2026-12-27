@@ -177,30 +177,30 @@ sources:
 
 **阅读**
 
-1. 加州这项税为什么被社论称为对民主的检验？
-   定位：[1]
-   依据："whether extreme wealth can buy the political power to defeat a popular redistributive policy"
-   答案：因为它检验的是：当财富大到能影响政治进程时，选民是否仍能对超级富豪征税。
+1. Why does the editorial call California's proposed tax a test of democracy?
+   Location: [1]
+   Evidence: "whether extreme wealth can buy the political power to defeat a popular redistributive policy"
+   Answer: Because it tests whether voters can still impose costs on the super-rich once their fortunes are large enough to shape the political process.
 
-2. 社论引用 G20 报告的哪些结论？
-   定位：[2]
-   依据："a human-made crisis corroding democracy and social cohesion"
-   答案：报告认为贫富差距是人为危机，会腐蚀民主与社会凝聚力，并阻碍应对气候变化的努力。
+2. Which conclusions from the G20 report does the editorial cite?
+   Location: [2]
+   Evidence: "a human-made crisis corroding democracy and social cohesion"
+   Answer: The report warns that the gap between rich and poor is a human-made crisis that is eroding democracy and social cohesion while blocking efforts to tackle the climate emergency.
 
-3. 英国的不平等数据说明了什么？
-   定位：[3]
-   依据："those families command an astonishing 25% of the country's GDP"
-   答案：最富的约 200 个家庭财富占 GDP 比重从 1989 年的 5% 升到如今的 25%，说明财富集中显著加剧。
+3. What does the UK inequality data show?
+   Location: [3]
+   Evidence: "those families command an astonishing 25% of the country's GDP"
+   Answer: It shows that about 200 of the richest families held wealth worth 5% of GDP in 1989 and now control 25%, a striking rise in wealth concentration.
 
-4. 作者为什么提到英美之间的税收争端？
-   定位：[5]
-   依据："Policy disagreement need not poison the relationship."
-   答案：为了说明英国在数字服务税等问题上与美国存在分歧，但政策分歧不必破坏英美关系。
+4. Why does the author mention the tax dispute between the UK and the US?
+   Location: [5]
+   Evidence: "Policy disagreement need not poison the relationship."
+   Answer: To show that although Britain and the US disagree over issues such as the digital services tax, policy disagreements need not damage their relationship.
 
-5. 结尾用纽约市长的例子想说明什么？
-   定位：[6]
-   依据："being true to himself may work"
-   答案：说明公开坚持立场未必损害合作，反而可能赢得尊重，借此鼓励伯纳姆坚持自己的主张。
+5. What point does the author make with the New York mayor example?
+   Location: [6]
+   Evidence: "being true to himself may work"
+   Answer: It suggests that openly standing by one's convictions need not harm cooperation and may even earn respect, so Burnham should stay true to himself.
 
 ## 口语延伸
 

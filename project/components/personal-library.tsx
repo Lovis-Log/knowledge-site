@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import type { Book } from "@/content/types";
 import { bookTitle } from "@/lib/book-titles";
 import { ReaderLink } from "./navigation-feedback";
@@ -242,15 +242,19 @@ export function VolumeFold({
 }) {
   const [open, setOpen] = useCollapsible({ defaultOpen, forceOpen, collapseSignal, expandSignal, onOpenChange });
   const title = book ? <UiText {...bookTitle(book)} /> : slug;
+  const toggle = () => setOpen((prev) => !prev);
+  const toggleFromRow = (event: ReactMouseEvent<HTMLDivElement>) => {
+    if ((event.target as Element).closest("button, a")) return;
+    toggle();
+  };
 
   return (
     <div className={styles.bookVolume} data-open={open}>
-      <div className={styles.bookVolumeHead}>
+      <div className={styles.bookVolumeHead} onClick={toggleFromRow}>
         {book && (
           <div
             className={`${styles.cover} ${styles.bookCoverHit}`}
             aria-hidden="true"
-            onClick={() => setOpen((prev) => !prev)}
           >
             <BookCover3D book={book} eager={eager} />
           </div>
@@ -261,7 +265,7 @@ export function VolumeFold({
             data-flat-control=""
             className={styles.bookToggle}
             aria-expanded={open}
-            onClick={() => setOpen((prev) => !prev)}
+            onClick={toggle}
           >
             <span className={styles.bookToggleText}>
               <span className={styles.bookToggleTitle}>{title}</span>

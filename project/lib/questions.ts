@@ -55,8 +55,8 @@ export function questionText(body: string, q: Question) {
   // Older exam sheets put the entire solution under a generic note label.
   const explained = source.replace(/^>\s*\*\*补充说明\*\*[：:]?\s*(?:>\s*\n)?/, "");
   let answer = reviewAnswer(explained)
-    .replace(/^(定位[：:][^\n]*)\n\s*/, "$1\n\n")
-    .replace(/\n\s+(?=(?:依据|答案)[：:])/g, "\n\n");
+    .replace(/^((?:定位|Location)[：:][^\n]*)\n\s*/, "$1\n\n")
+    .replace(/\n\s+(?=(?:依据|答案|Evidence|Answer)[：:])/g, "\n\n");
   // In graph problems the complete answer can be a single diagram.
   if (!answer && /^!\[/.test(source)) answer = source;
   const output = prompt.match(/\n\*\*输出[：:]\*\*\s*```text\b[\s\S]*$/);

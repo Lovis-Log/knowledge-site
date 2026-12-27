@@ -56,6 +56,7 @@ export function KnowledgeGraph({
   const [activeId, setActiveId] = useState<string | null>(null);
   const touchSelection = useRef<string | null>(null);
   const touchPointer = useRef(false);
+  const blankTap = useRef<{ id: number; x: number; y: number } | null>(null);
   const [manualNight, setManualNight] = useState(false);
   const [pageDark, setPageDark] = useState(false);
 
@@ -350,12 +351,31 @@ export function KnowledgeGraph({
         </div>
       )}
 
-      <div className="atlas-scroll" onPointerDown={event => {
-        if (!(event.target as Element).closest(".course-orb")) {
+      <div
+        className="atlas-scroll"
+        onPointerDown={event => {
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          if ((event.target as Element).closest(".course-orb")) {
+            blankTap.current = null;
+            return;
+          }
+          blankTap.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        }}
+        onPointerMove={event => {
+          const tap = blankTap.current;
+          if (!tap || tap.id !== event.pointerId) return;
+          if (Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > 8) blankTap.current = null;
+        }}
+        onPointerUp={event => {
+          const tap = blankTap.current;
+          if (!tap || tap.id !== event.pointerId) return;
+          blankTap.current = null;
+          if (Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > 8) return;
           touchSelection.current = null;
           setActiveId(null);
-        }
-      }}>
+        }}
+        onPointerCancel={() => { blankTap.current = null; }}
+      >
         <div
           className={`atlas-canvas${spec.showStageColumns ? "" : " atlas-canvas--plain"}`}
           style={{ height: `${spec.height}px` }}
@@ -503,7 +523,11 @@ export function KnowledgeGraph({
                 }}
                 onPointerLeave={event => { if (event.pointerType !== "touch") setActiveId(null); }}
                 onFocus={() => setActiveId(node.id)}
-                onBlur={() => { touchSelection.current = null; setActiveId(null); }}
+                onBlur={() => {
+                  // Touch selection survives horizontal scrolling; a blank tap clears it.
+                  if (touchSelection.current) return;
+                  setActiveId(null);
+                }}
                 onClick={event => {
                   if (event.detail && touchPointer.current && touchSelection.current !== node.id) {
                     touchSelection.current = node.id;

@@ -181,6 +181,8 @@ export function measureAnnotationMarks(article: HTMLElement, locations: readonly
     if (iconOnly) {
       for (const { range, formula, display } of classified) {
         if (!display || !visible(display)) continue;
+        const clip = display.closest(".fold-proof-clip");
+        if (clip && rect(display).top >= rect(clip).bottom) continue;
         if (display.matches(".code-block")) {
           const codeBounds = codeRangeBounds(range, rect(display));
           const entry: CodeAnnotationBounds = { id, draft, top: codeBounds.top, bottom: codeBounds.bottom };
@@ -225,6 +227,7 @@ export function measureAnnotationMarks(article: HTMLElement, locations: readonly
       if (!visible(block)) continue;
 
       const scrollbox = element.closest<HTMLElement>(".table-wrap, pre");
+      const answerClip = element.closest(".fold-proof-clip");
       const clip = scrollbox && rect(scrollbox);
       const clipLeft = clip && scrollbox ? clip.left + scrollbox.clientLeft : 0;
       const clipRight = scrollbox ? clipLeft + scrollbox.clientWidth : viewportWidth;
@@ -232,6 +235,7 @@ export function measureAnnotationMarks(article: HTMLElement, locations: readonly
       const add = (box: DOMRect, baseline: number) => {
         const left = Math.max(0, box.left, clipLeft) - x;
         const right = Math.min(viewportWidth, box.right, clipRight) - x;
+        if (answerClip && box.bottom > rect(answerClip).bottom) return;
         if (right <= left || box.bottom <= box.top) return;
         const fragment = { id, draft, left, right, top: box.top - y, bottom: box.bottom - y, baseline: baseline - y, size };
         const fragments = blocks.get(block);
@@ -338,19 +342,13 @@ export function ReadingAnnotationMarks({ root, locations, onOpen, hitAreas }: {
       }
       if (article!.offsetHeight !== lastHeight) scheduleSettled();
     }
+    // Redraw before the next paint and follow the moving clip throughout the transition.
     function onFoldChange() {
-      if (!active) return;
-      if (document.documentElement.dataset.bulkFolding === "1") {
-        schedule();
-        return;
-      }
-      // Wait for the CSS grid-template-rows fold transition to settle
-      // instead of forcing repeated full-article layout mid-animation.
       window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(schedule, 320);
+      schedule();
     }
     update();
-    const observer = new ResizeObserver(scheduleSettled);
+    const observer = new ResizeObserver(schedule);
     observer.observe(article);
     const folds = new MutationObserver(onFoldChange);
     folds.observe(article, { subtree: true, attributes: true, attributeFilter: ["data-open"] });

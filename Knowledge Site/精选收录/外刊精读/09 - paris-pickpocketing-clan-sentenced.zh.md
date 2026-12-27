@@ -202,30 +202,30 @@ sources:
 
 **阅读**
 
-1. 报道如何描述这个团伙的收益与受害者的处境？
-   定位：[2]、[4]
-   依据："brought in an average of €25,000 a day"
-   答案：警方称儿童每天平均带回约 2.5 万欧元；而成年人过着奢侈生活，女孩们却被安置在廉价旅馆或破败的占屋。
+1. How does the report describe the gang's proceeds and the victims' conditions?
+   Location: [2], [4]
+   Evidence: "brought in an average of €25,000 a day"
+   Answer: According to the police, the children brought in an average of €25,000 a day, while the adults lived in luxury and the girls were put up in budget hotels or dilapidated squats.
 
-2. 七名被告面临哪些罪名？
-   定位：[5]
-   依据："human trafficking, organised theft, corruption of minors, money laundering and criminal association"
-   答案：人口贩运、有组织盗窃、腐蚀未成年人、洗钱与犯罪团伙罪；七人均否认指控。
+2. What charges did the seven defendants face?
+   Location: [5]
+   Evidence: "human trafficking, organised theft, corruption of minors, money laundering and criminal association"
+   Answer: They faced charges of human trafficking, organised theft, corruption of minors, money laundering and criminal association; all seven denied the charges.
 
-3. 为什么让孩子对警方谎报年龄？
-   定位：[9]
-   依据："a year below the age of criminal responsibility in France"
-   答案：谎称 12 岁低于法国刑责年龄，警方只能放人，从而使团伙逃避追责。
+3. Why did the gang have the children lie about their age to the police?
+   Location: [9]
+   Evidence: "a year below the age of criminal responsibility in France"
+   Answer: The children were told to claim they were 12—a year below the age of criminal responsibility in France—so that the police would have to release them, allowing the gang to avoid accountability.
 
-4. 检察官所说的「决定论」指什么？
-   定位：[17]–[18]
-   依据："They went from being victims to perpetrators"
-   答案：七名被告童年时也被父母逼去偷窃，长大后转而驱使更小的孩子，形成受害者变施害者的循环。
+4. What does the prosecutor mean by "determinism"?
+   Location: [17]–[18]
+   Evidence: "They went from being victims to perpetrators"
+   Answer: The seven defendants had themselves been forced to steal by their parents as children and, once grown, went on to send younger children out to steal, creating a cycle in which victims become perpetrators.
 
-5. 辩方与受害儿童后续情况如何？
-   定位：[21]–[22]
-   依据："The sentences are too severe because they relate to the crime ... for which there was no tangible evidence"
-   答案：辩护律师认为量刑过重、贩运罪缺乏实证；而数十名儿童中许多人失联，近一半逃走。
+5. What did the defence argue, and what happened to the child victims afterwards?
+   Location: [21]–[22]
+   Evidence: "The sentences are too severe because they relate to the crime ... for which there was no tangible evidence"
+   Answer: The defence lawyer argued that the sentences were too severe and that there was no tangible evidence for the human trafficking charge, while many of the dozens of child victims disappeared and nearly half are believed to have run away.
 
 ## 口语延伸
 

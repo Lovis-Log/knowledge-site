@@ -456,6 +456,7 @@
   display: flex;
   align-items: center;
   gap: 24px;
+  cursor: pointer;
 }
 .bookCoverHit {
   cursor: pointer;
@@ -512,6 +513,17 @@
 .bookToggle:hover .bookChevron,
 .bookToggle:focus-visible .bookChevron {
   color: var(--accent);
+}
+/* Light paper needs a warmer, clearer title shift than the muted accent ink. */
+:global(html:not([data-theme="dark"])) .bookToggle:hover .bookToggleTitle,
+:global(html:not([data-theme="dark"])) .bookToggle:focus-visible .bookToggleTitle,
+:global(html:not([data-theme="dark"])) .bookVolumeHead:hover .bookToggleTitle,
+:global(html:not([data-theme="dark"])) .bookVolumeHead:focus-within .bookToggleTitle,
+:global(html:not([data-theme="dark"])) .bookToggle:hover .bookChevron,
+:global(html:not([data-theme="dark"])) .bookToggle:focus-visible .bookChevron,
+:global(html:not([data-theme="dark"])) .bookVolumeHead:hover .bookChevron,
+:global(html:not([data-theme="dark"])) .bookVolumeHead:focus-within .bookChevron {
+  color: #a3540c;
 }
 .bookToggle:active { opacity: .72; }
 .bookReveal {

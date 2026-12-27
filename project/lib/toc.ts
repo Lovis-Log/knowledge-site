@@ -1,5 +1,6 @@
 import katex from "katex";
 import rehypeSlug from "rehype-slug";
+import remarkCjkFriendly from "remark-cjk-friendly/parseOnly";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import remarkParse from "remark-parse";
@@ -10,7 +11,7 @@ import type { Book, Chapter, Lang } from "@/content/types";
 import { chapterNumberLabel } from "./chapter-label";
 import { availableLangs } from "./language";
 
-const headingParser = unified().use(remarkParse).use(remarkGfm).use(remarkMath)
+const headingParser = unified().use(remarkParse).use(remarkGfm).use(remarkCjkFriendly).use(remarkMath)
   .use(remarkRehype, { allowDangerousHtml: true })
   .use(() => dropHomeworkTopicComments).use(rehypeSlug);
 
