@@ -6,7 +6,7 @@ import remarkMath from "remark-math";
 import remarkRehype from "remark-rehype";
 import rehypeSlug from "rehype-slug";
 import type { Chapter, Lang } from "@/content/types";
-import { rehypeStudyBlocks, parseNumberedTranslations } from "./campus-folds";
+import { rehypeStudyBlocks, rehypeVisibleStudyAids, parseNumberedTranslations } from "./campus-folds";
 import { discoverKnowledgeCards } from "./favorite-cards-dom";
 import { dropHomeworkTopicComments } from "./homework-topic";
 import { availableLangs } from "./language";
@@ -142,6 +142,7 @@ function serializeHast(node: HastNode): string {
   let attributes = "";
   for (const [key, raw] of Object.entries(node.properties ?? {})) {
     if (raw === undefined || raw === null || raw === false) continue;
+    if (["src", "srcSet", "poster"].includes(key)) continue;
     const name = serializeAttributeName(key);
     if (raw === true) {
       if (BOOLEAN_ATTRIBUTES.has(name) || name.startsWith("data-") || name.startsWith("aria-")) {
@@ -362,7 +363,7 @@ export function indexFavoriteCardContents(
     if (version.questions) {
       processor = processor.use(rehypeQuestions, version.questions);
     }
-    processor = processor.use(rehypeClassifyBlockquotes);
+    processor = processor.use(rehypeVisibleStudyAids).use(rehypeClassifyBlockquotes);
 
     const tree = processor.runSync(processor.parse(version.body)) as unknown as HtmlRoot;
     const root = tree as unknown as HastNode;

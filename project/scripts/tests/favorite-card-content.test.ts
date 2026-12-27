@@ -327,3 +327,26 @@ test("card content extractor preserves full formatting and formulas beyond saved
     void window.close();
   }
 });
+
+test("the linked-list pitfall resolves by its article key through the final line", async () => {
+  const { loadBooks } = await import("../../lib/notes");
+  const { Markdown } = await import("../../components/markdown");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { discoverKnowledgeCards } = await import("../../lib/favorite-cards-dom");
+  const book = loadBooks().find(item => item.slug === "campus-cpp-programming")!;
+  const chapter = book.chapters.find(item => item.slug === "23-oj-final-review-02")!;
+  const version = chapter.versions.zh!;
+  await withDom(async (window) => {
+    const root = window.document.createElement("div");
+    root.innerHTML = renderToStaticMarkup(createElement(Markdown, {
+      markdown: version.body, lang: "zh", studyProfile: "campus-stem", questions: version.questions,
+    }));
+    const card = discoverKnowledgeCards(root as unknown as HTMLElement)
+      .find(item => item.kind === "pitfall" && item.element.textContent?.includes("可能改动表头"));
+    assert.ok(card);
+    const original = indexFavoriteCardContents(chapter, book.slug).get(card.key);
+    assert.ok(original);
+    assert.match(original.markdown, /以免与下一批输出粘连/);
+    assert.doesNotMatch(original.markdown, /#include|技能互补搭档/);
+  });
+});
