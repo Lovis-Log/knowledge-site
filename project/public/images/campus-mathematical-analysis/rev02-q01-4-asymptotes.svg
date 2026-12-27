@@ -3,7 +3,7 @@
 <polyline points="12.00,141.00 308.00,141.00" fill="none" stroke="#777" stroke-width="1.6" stroke-dasharray="none"/>
 <polyline points="165.00,33.00 165.00,245.00" fill="none" stroke="#ac4224" stroke-width="1.6" stroke-dasharray="5 3"/>
 <polyline points="12.00,124.51 308.00,124.51" fill="none" stroke="#996400" stroke-width="1.6" stroke-dasharray="5 3"/>
-<text x="12" y="108">y = π/4</text>
+<g data-math="rich" fill="#000000" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI Symbol', Helvetica, Arial, sans-serif" aria-label="y = π/4"><text x="12" y="108" font-size="16" xml:space="preserve">y =</text><text x="37.78" y="99.68" font-size="14.5" xml:space="preserve">π</text><text x="39.28" y="114.22" font-size="14.5" xml:space="preserve">4</text><line x1="35.86" y1="103.2" x2="50.64" y2="103.2" stroke="#000000" stroke-width="1.35" stroke-linecap="round"/></g>
 <text x="173" y="248">x = 0</text>
 <text x="76" y="157">−2</text>
 <text x="205" y="157">1</text>

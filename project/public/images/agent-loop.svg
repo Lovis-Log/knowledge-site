@@ -15,11 +15,11 @@
   </defs>
   <g fill="#1F1E1B" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">
     <text x="155" y="192" font-size="22">观察</text>
-    <text x="155" y="220" font-size="12" fill="#6E6A63">环境返回的新状态</text>
+    <text x="139.00" y="220" font-size="12" fill="#6E6A63">环境返回的新状态</text>
     <text x="400" y="192" font-size="22">决策</text>
     <text x="400" y="220" font-size="12" fill="#6E6A63">选择下一个动作</text>
     <text x="645" y="192" font-size="22">行动</text>
-    <text x="645" y="220" font-size="12" fill="#6E6A63">调用工具、改变世界</text>
+    <text x="617.00" y="220" font-size="12" fill="#6E6A63">调用工具、改变世界</text>
     <text x="400" y="362" font-size="12" fill="#6E6A63">循环直到任务完成，或预算耗尽</text>
   </g>
 </svg>

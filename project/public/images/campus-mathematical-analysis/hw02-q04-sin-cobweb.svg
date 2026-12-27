@@ -11,7 +11,7 @@
 </defs>
 <rect x="0" y="0" width="1120" height="670" fill="#fbf9f5"/>
 <text x="36" y="50" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="31" font-weight="700" fill="#1b2b45" text-anchor="start">题 4　递推数列 x₁ = 2，xₙ = sin xₙ₋₁ 的蛛网迭代过程</text>
-<text x="36" y="84" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21.5" font-weight="400" fill="#57534c" text-anchor="start">首项 x₁ = 2 落在 (π/2, π) 内，第一步跳入 (0, 1) 后进入 0 &lt; sin t &lt; t 的单调递减通道</text>
+<g data-math="rich" fill="#57534c" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="400" aria-label="首项 x₁ = 2 落在 (π/2, π) 内，第一步跳入 (0, 1) 后进入 0 &lt; sin t &lt; t 的单调递减通道"><text x="36" y="84" font-size="21.5" xml:space="preserve">首项 x₁ = 2 落在 (</text><text x="214.51" y="72.82" font-size="18.49" xml:space="preserve">π</text><text x="215.96" y="91.6" font-size="18.49" xml:space="preserve">2</text><line x1="211.93" y1="77.55" x2="231.05" y2="77.55" stroke="#57534c" stroke-width="1.51" stroke-linecap="round"/><text x="231.91" y="84" font-size="21.5" xml:space="preserve">, π) 内，第一步跳入 (0, 1) 后进入 0 &lt; sin t &lt; t 的单调递减通道</text></g>
 <line x1="36" y1="100" x2="1084" y2="100" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
 <rect x="36" y="120" width="1048" height="414" fill="#fffdf9" rx="16" stroke="#d8d0c1" stroke-width="2"/>
 <rect x="56" y="134" width="66.88" height="34" fill="#f3ead9" rx="10"/>
@@ -41,7 +41,7 @@
 <text x="388.37" y="523.93" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#57534c" text-anchor="middle">1</text>
 <line x1="532.81" y1="491.93" x2="532.81" y2="501.93" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
 <rect x="514.37" y="506.21" width="36.88" height="24.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
-<text x="532.81" y="523.93" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#57534c" text-anchor="middle">π/2</text>
+<g data-math="rich" fill="#57534c" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" aria-label="π/2"><text x="526.64" y="514.05" font-size="16.34" xml:space="preserve">π</text><text x="527.67" y="530.65" font-size="16.34" xml:space="preserve">2</text><line x1="524.36" y1="518.23" x2="541.26" y2="518.23" stroke="#57534c" stroke-width="1.35" stroke-linecap="round"/></g>
 <line x1="641.43" y1="491.93" x2="641.43" y2="501.93" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
 <rect x="631.92" y="506.21" width="19.02" height="24.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
 <text x="641.43" y="523.93" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#57534c" text-anchor="middle">2</text>

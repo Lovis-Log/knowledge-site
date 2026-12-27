@@ -13,11 +13,11 @@
 <rect x="106" y="104" width="72" height="40" rx="15" fill="#26465e"/><text x="142" y="131" fill="white">35</text>
 <rect x="425" y="104" width="72" height="40" rx="15" fill="#26465e"/><text x="461" y="131" fill="white">65</text>
 <rect x="41" y="196" width="72" height="40" rx="15" fill="#26465e"/><text x="77" y="223" fill="white">15</text>
-<rect x="175" y="196" width="72" height="40" rx="15" fill="#16645d"/><text x="211" y="223" fill="white">c · 20</text>
+<rect x="175" y="196" width="72" height="40" rx="15" fill="#16645d"/><text x="194.96" y="223" fill="white">c · 20</text>
 <rect x="357" y="196" width="72" height="40" rx="15" fill="#26465e"/><text x="393" y="223" fill="white">30</text>
-<rect x="493" y="196" width="72" height="40" rx="15" fill="#16645d"/><text x="529" y="223" fill="white">a · 35</text>
-<rect x="5" y="290" width="72" height="40" rx="15" fill="#16645d"/><text x="41" y="317" fill="white">f · 5</text>
-<rect x="83" y="290" width="72" height="40" rx="15" fill="#16645d"/><text x="119" y="317" fill="white">d · 10</text>
-<rect x="317" y="290" width="72" height="40" rx="15" fill="#16645d"/><text x="353" y="317" fill="white">b · 15</text>
-<rect x="401" y="290" width="72" height="40" rx="15" fill="#16645d"/><text x="437" y="317" fill="white">e · 15</text>
+<rect x="493" y="196" width="72" height="40" rx="15" fill="#16645d"/><text x="512.96" y="223" fill="white">a · 35</text>
+<rect x="5" y="290" width="72" height="40" rx="15" fill="#16645d"/><text x="34.32" y="317" fill="white">f · 5</text>
+<rect x="83" y="290" width="72" height="40" rx="15" fill="#16645d"/><text x="102.96" y="317" fill="white">d · 10</text>
+<rect x="317" y="290" width="72" height="40" rx="15" fill="#16645d"/><text x="336.96" y="317" fill="white">b · 15</text>
+<rect x="401" y="290" width="72" height="40" rx="15" fill="#16645d"/><text x="420.96" y="317" fill="white">e · 15</text>
 </svg>

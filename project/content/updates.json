@@ -1,6 +1,31 @@
 [
   {
     "date": "2026-12-27",
+    "version": "1.24.0",
+    "features": [
+      {
+        "zh": "「我的收藏」可按书折叠，知识卡片完整显示，题卡只保留题目和解答。",
+        "en": "Collapse individual books in My favorites, read full knowledge cards and review questions with just their solutions."
+      },
+      {
+        "zh": "题目改用透明线框。收起解析后，仍能查看配图和易错点。",
+        "en": "Questions now have a simple outline. Diagrams and common pitfalls stay visible when you collapse a solution."
+      },
+      {
+        "zh": "「我的投稿」可滚动查看更多。切换介绍与更新日志时，页面保持原位。",
+        "en": "Scroll through My submissions. Switching between Introduction and Updates keeps your place."
+      }
+    ],
+    "content": [
+      {
+        "title": "调整教学配图中的公式排版，更新 C++ 期末第二次考试复盘 / Improved formula layout in diagrams and revised the second C++ final exam review",
+        "href": "/books/campus-cpp-programming/24-oj-final-exam-02/",
+        "kind": "更新 / Updated"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
     "version": "1.23.0",
     "features": [
       {

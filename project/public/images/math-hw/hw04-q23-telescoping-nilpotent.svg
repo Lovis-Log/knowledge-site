@@ -15,7 +15,7 @@
 <rect x="36" y="122" width="1048" height="366" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
 <text x="58" y="163" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">错位抵消视图（以 k = 4，A⁴ = 0 为例）</text>
 <line x1="54" y1="180" x2="1066" y2="180" stroke="#e7e1d6" stroke-width="1.5" stroke-linecap="round"/>
-<text x="64" y="260" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#24527a" text-anchor="start">E · S：</text>
+<text x="40" y="260" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="16.00" font-weight="700" fill="#24527a" text-anchor="start">E · S：</text>
 <text x="64" y="376" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#9c4a2f" text-anchor="start">−A · S：</text>
 <rect x="100" y="220" width="112" height="62" rx="12" fill="#e7eee2" stroke="#46633a" stroke-width="2"/>
 <text x="174.0" y="260.52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#46633a" text-anchor="middle">+E</text>

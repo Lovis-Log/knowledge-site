@@ -14,7 +14,7 @@
 
   <text x="40" y="32" class="ink" font-size="18" font-weight="600">符号函数与取整函数</text>
 
-  <text x="190" y="62" class="ink" font-size="16" text-anchor="middle">y = sgn x</text>
+  <text x="190" y="53.28" class="ink" font-size="16" text-anchor="middle">y = sgn x</text>
   <line x1="70" y1="170" x2="340" y2="170" class="axis" marker-end="url(#ax)"/>
   <line x1="200" y1="290" x2="200" y2="70" class="axis" marker-end="url(#ax)"/>
   <text x="346" y="176" class="ink" font-size="14">x</text>
@@ -29,7 +29,7 @@
   <text x="178" y="106" class="muted" font-size="13" text-anchor="end">1</text>
   <text x="190" y="188" class="muted" font-size="13" text-anchor="end">O</text>
 
-  <text x="640" y="62" class="ink" font-size="16" text-anchor="middle">y = [x]</text>
+  <text x="640" y="43.28" class="ink" font-size="16" text-anchor="middle">y = [x]</text>
   <line x1="500" y1="170" x2="810" y2="170" class="axis" marker-end="url(#ax)"/>
   <line x1="620" y1="300" x2="620" y2="60" class="axis" marker-end="url(#ax)"/>
   <text x="816" y="176" class="ink" font-size="14">x</text>

@@ -63,7 +63,7 @@
 <rect x="333.15" y="231.32" width="83.6" height="31.6" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
 <text x="409.75" y="252.92" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#24527a" text-anchor="end">y = eˣ</text>
 <rect x="143.84" y="332.36" width="137.88" height="30.42" fill="#fffdf9" rx="6" fill-opacity="0.93"/>
-<text x="150.84" y="353.08" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#9c4a2f" text-anchor="start">y = ax²+bx+c</text>
+<text x="150.84" y="330.24" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#9c4a2f" text-anchor="start">y = ax²+bx+c</text>
 <rect x="347.13" y="413.13" width="167.52" height="30.42" fill="#faf4e9" rx="6" fill-opacity="0.93"/>
 <text x="430.89" y="433.85" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#7d5a1e" text-anchor="middle">3 个交点（极限）</text>
 <rect x="584" y="120" width="500" height="404" fill="#fffdf9" rx="16" stroke="#d8d0c1" stroke-width="2"/>

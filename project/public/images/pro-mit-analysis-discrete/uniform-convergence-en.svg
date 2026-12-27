@@ -14,10 +14,10 @@
 <path d="M 640 370 l -10 -5 v 10 z" fill="#1b2b45"/>
 <path d="M 96 118 l -5 10 h 10 z" fill="#1b2b45"/>
 <text x="78" y="138" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" fill="#5d6574" text-anchor="end">1</text>
-<text x="78" y="258" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" fill="#7d5a1e" text-anchor="end">1/2</text>
+<g data-math="rich" fill="#7d5a1e" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" aria-label="1/2"><text x="64.36" y="247.92" font-size="19.2" xml:space="preserve">1</text><text x="64.36" y="266.06" font-size="19.2" xml:space="preserve">2</text><line x1="62.02" y1="252.24" x2="77.22" y2="252.24" stroke="#7d5a1e" stroke-width="1.68" stroke-linecap="round"/></g>
 <text x="78" y="378" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" fill="#5d6574" text-anchor="end">0</text>
 <text x="96" y="408" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" fill="#5d6574" text-anchor="middle">0</text>
-<text x="363" y="408" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" fill="#5d6574" text-anchor="middle">1/2</text>
+<g data-math="rich" fill="#5d6574" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" aria-label="1/2"><text x="357.74" y="397.92" font-size="19.2" xml:space="preserve">1</text><text x="357.74" y="416.06" font-size="19.2" xml:space="preserve">2</text><line x1="355.4" y1="402.24" x2="370.6" y2="402.24" stroke="#5d6574" stroke-width="1.68" stroke-linecap="round"/></g>
 <text x="630" y="408" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" fill="#5d6574" text-anchor="middle">1</text>
 <text x="650" y="378" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="25" font-style="italic" fill="#5d6574">x</text>
 <text x="84" y="116" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="25" font-style="italic" fill="#5d6574">y</text>
@@ -40,7 +40,7 @@
 <g font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="24" fill="#1b2b45">
 <text x="48" y="450">Pointwise: fixed x, xⁿ→f(x); N may depend on x.</text>
 <text x="48" y="478">Not uniform: xₙ=(1/2)<tspan dy="-6" font-size="11.5">1/n</tspan><tspan dy="6">→1 gives xₙⁿ=1/2.</tspan></text>
-<text x="48" y="506">The error |xₙⁿ−f(xₙ)| therefore stays 1/2;</text>
+<g data-math="rich" fill="#000000" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI Symbol', Helvetica, Arial, sans-serif" aria-label="The error |xₙⁿ−f(xₙ)| therefore stays 1/2;"><text x="48" y="506" font-size="16" xml:space="preserve">The error |xₙⁿ−f(xₙ)|</text><text x="190.64" y="497.68" font-size="14.5" xml:space="preserve">therefore stays 1</text><text x="240.53" y="512.22" font-size="14.5" xml:space="preserve">2</text><line x1="188.72" y1="501.2" x2="300.3" y2="501.2" stroke="#000000" stroke-width="1.35" stroke-linecap="round"/><text x="300.94" y="506" font-size="16" xml:space="preserve">;</text></g>
 <text x="48" y="534">no single N can control the whole interval [0,1].</text>
 </g>
 </svg>

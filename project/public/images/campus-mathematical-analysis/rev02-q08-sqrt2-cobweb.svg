@@ -7,7 +7,7 @@
 <polyline points="286.00,241.00 286.00,135.25 168.75,135.25 168.75,167.24 123.15,167.24 123.15,174.17 113.27,174.17 113.27,174.53 112.75,174.53 112.75,174.53 112.75,174.53" fill="none" stroke="#ac4224" stroke-width="1.6" stroke-dasharray="none"/>
 <text x="209" y="65">y = x</text>
 <text x="132" y="195">最低点 (√2, √2)</text>
-<text x="218" y="108">y = 1/x + x/2</text>
+<g data-math="rich" fill="#000000" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI Symbol', Helvetica, Arial, sans-serif" aria-label="y = 1/x + x/2"><text x="211.32" y="108" font-size="16" xml:space="preserve">y =</text><text x="237.1" y="99.68" font-size="14.5" xml:space="preserve">1</text><text x="237.68" y="114.22" font-size="14.5" xml:space="preserve">x</text><line x1="235.18" y1="103.2" x2="246.96" y2="103.2" stroke="#000000" stroke-width="1.35" stroke-linecap="round"/><text x="247.6" y="108" font-size="16" xml:space="preserve"> +</text><text x="266.17" y="99.68" font-size="14.5" xml:space="preserve">x</text><text x="265.59" y="114.22" font-size="14.5" xml:space="preserve">2</text><line x1="263.67" y1="103.2" x2="275.45" y2="103.2" stroke="#000000" stroke-width="1.35" stroke-linecap="round"/></g>
 <text x="276" y="256">4</text>
 <text x="173" y="150">2.25</text>
 </g></svg>

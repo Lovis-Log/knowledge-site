@@ -11,7 +11,7 @@
 </defs>
 <rect x="0" y="0" width="1120" height="680" fill="#fbf9f5"/>
 <text x="36" y="50" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="31" font-weight="700" fill="#1b2b45" text-anchor="start">题 6　单调增函数积分不等式 ∫ₐᵇ (x − m) f(x) dx ≥ 0 的对折配对图</text>
-<text x="36" y="84" font-family="&#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, &#x27;Noto Sans SC&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif" font-size="21.5" font-weight="400" fill="#57534c" text-anchor="start">关于中点 m = (a+b)/2 对折后，右侧权重 +(x−m) 乘较大的 f(x)，左侧权重 −(x−m) 乘较小的 f(2m−x)</text>
+<g data-math="rich" fill="#57534c" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="400" aria-label="关于中点 m = (a+b)/2 对折后，右侧权重 +(x−m) 乘较大的 f(x)，左侧权重 −(x−m) 乘较小的 f(2m−x)"><text x="36" y="84" font-size="21.5" xml:space="preserve">关于中点 m =</text><text x="175.17" y="72.82" font-size="18.49" xml:space="preserve">a+b</text><text x="187.74" y="91.6" font-size="18.49" xml:space="preserve">2</text><line x1="172.59" y1="77.55" x2="213.97" y2="77.55" stroke="#57534c" stroke-width="1.51" stroke-linecap="round"/><text x="214.83" y="84" font-size="21.5" xml:space="preserve"> 对折后，右侧权重 +(x−m) 乘较大的 f(x)，左侧权重 −(x−m) 乘较小的 f(2m−x)</text></g>
 <line x1="36" y1="100" x2="1084" y2="100" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
 <rect x="36" y="120" width="1048" height="404" fill="#fffdf9" rx="16" stroke="#d8d0c1" stroke-width="2"/>
 <rect x="56" y="134" width="66.88" height="34" fill="#f3ead9" rx="10"/>

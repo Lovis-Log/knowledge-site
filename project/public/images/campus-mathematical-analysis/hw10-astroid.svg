@@ -10,7 +10,7 @@
 <polyline points="408.0,154.8 394.1,152.9 396.9,166.7" fill="none" stroke="#00766e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
 <text x="551" y="201" text-anchor="middle" font-family="Georgia,serif" font-size="29" font-style="italic" fill="#233b57">(a, 0)</text>
 <text x="277" y="60" text-anchor="middle" font-family="Georgia,serif" font-size="29" font-style="italic" fill="#233b57">(0, a)</text>
-<text x="524" y="117" text-anchor="middle" font-family="Georgia,serif" font-size="29" font-style="italic" fill="#00766e">0 ≤ t ≤ π/2</text>
+<g data-math="rich" fill="#00766e" font-family="Georgia,serif" font-style="italic" aria-label="0 ≤ t ≤ π/2"><text x="465.01" y="117" font-size="29" xml:space="preserve">0 ≤ t ≤</text><text x="563.46" y="105.98" font-size="20.88" xml:space="preserve">π</text><text x="565.62" y="125.24" font-size="20.88" xml:space="preserve">2</text><line x1="560.63" y1="110.62" x2="582.05" y2="110.62" stroke="#00766e" stroke-width="2.03" stroke-linecap="round"/></g>
 <text x="319" y="240" text-anchor="middle" font-family="Georgia,serif" font-size="29" font-style="italic" fill="#233b57">O</text>
 <circle cx="500.0" cy="212.0" r="5" fill="#233b57"/>
 <circle cx="340.0" cy="52.0" r="5" fill="#233b57"/>
