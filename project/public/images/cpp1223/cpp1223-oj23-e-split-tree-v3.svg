@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="496" viewBox="0 0 840 496" role="img" font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#20324b">
+<title>拆到 n ≤ k 就停：4 批里有 3 批满额</title>
+<desc>n=11，k=3。11&gt;3 拆成 a=11/2=5 和 b=11-5=6；5&gt;3 拆成 a=2 和 b=3；6&gt;3 拆成 a=3 和 b=3。叶子 2、3、3、3 都满足 n≤k，各抽检 1 次，total=4；其中 3 个叶子恰好 n=k=3，full=3，其余一个 2&lt;3 非满额。输出总批数 4 和满额批数 3。</desc>
+<defs><marker id="ah-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#20324b"/></marker><marker id="ah-gold" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b07a24"/></marker><marker id="ah-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#17604f"/></marker><marker id="ah-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#536478"/></marker></defs>
+<rect x="0" y="0" width="840" height="496" rx="0" fill="#fbf9f5" stroke="none"/>
+<text x="36" y="50" fill="#20324b" font-size="39" font-weight="700">拆到 n ≤ k 就停：4 批里有 3 批满额</text>
+<text x="37" y="92" fill="#536478" font-size="26" font-weight="500">n = 11，k = 3：n &gt; k 就拆成 a = n / 2 与 b = n − a（整除）</text>
+<rect x="32" y="114" width="536" height="362" rx="18" fill="#f4f1ea" stroke="#e2dccd" stroke-width="2"/>
+<line x1="278" y1="189" x2="177" y2="223" stroke="#7f8b9b" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<line x1="322" y1="189" x2="423" y2="223" stroke="#7f8b9b" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<line x1="154" y1="282" x2="120" y2="345" stroke="#7f8b9b" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<line x1="174" y1="282" x2="212" y2="345" stroke="#7f8b9b" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<line x1="426" y1="282" x2="384" y2="345" stroke="#7f8b9b" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<line x1="446" y1="282" x2="484" y2="345" stroke="#7f8b9b" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="254" y="134" width="92" height="54" rx="13" fill="#20324b" stroke="none"/>
+<text x="300" y="173" text-anchor="middle" fill="#fffefa" font-size="35" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">11</text>
+<text x="362" y="170" fill="#536478" font-size="25" font-weight="600">11 &gt; 3 → 拆成两批</text>
+<text x="194" y="213" text-anchor="end" fill="#17604f" font-size="27" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">a = 5</text>
+<text x="405" y="213" fill="#8a5a12" font-size="27" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">b = 6</text>
+<text x="122" y="320" text-anchor="end" fill="#17604f" font-size="27" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">a = 2</text>
+<text x="208" y="320" fill="#8a5a12" font-size="27" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">b = 3</text>
+<text x="388" y="320" text-anchor="end" fill="#17604f" font-size="27" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">a = 3</text>
+<text x="480" y="320" fill="#8a5a12" font-size="27" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">b = 3</text>
+<rect x="120" y="227" width="88" height="54" rx="13" fill="#fffefa" stroke="#a9b8c8" stroke-width="2.4"/>
+<text x="164" y="266" text-anchor="middle" fill="#20324b" font-size="34" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">5</text>
+<rect x="392" y="227" width="88" height="54" rx="13" fill="#fffefa" stroke="#a9b8c8" stroke-width="2.4"/>
+<text x="436" y="266" text-anchor="middle" fill="#20324b" font-size="34" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">6</text>
+<rect x="58" y="348" width="92" height="70" rx="13" fill="#fffefa" stroke="#a9b8c8" stroke-width="2.4"/>
+<text x="104" y="381" text-anchor="middle" fill="#20324b" font-size="34" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">2</text>
+<text x="104" y="408" text-anchor="middle" fill="#536478" font-size="24" font-weight="700">非满额</text>
+<rect x="178" y="348" width="92" height="70" rx="13" fill="#f9efdc" stroke="#b07a24" stroke-width="2.4"/>
+<text x="224" y="381" text-anchor="middle" fill="#8a5a12" font-size="34" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">3</text>
+<text x="224" y="408" text-anchor="middle" fill="#8a5a12" font-size="24" font-weight="700">满额</text>
+<rect x="330" y="348" width="92" height="70" rx="13" fill="#f9efdc" stroke="#b07a24" stroke-width="2.4"/>
+<text x="376" y="381" text-anchor="middle" fill="#8a5a12" font-size="34" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">3</text>
+<text x="376" y="408" text-anchor="middle" fill="#8a5a12" font-size="24" font-weight="700">满额</text>
+<rect x="450" y="348" width="92" height="70" rx="13" fill="#f9efdc" stroke="#b07a24" stroke-width="2.4"/>
+<text x="496" y="381" text-anchor="middle" fill="#8a5a12" font-size="34" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">3</text>
+<text x="496" y="408" text-anchor="middle" fill="#8a5a12" font-size="24" font-weight="700">满额</text>
+<text x="300" y="454" text-anchor="middle" fill="#536478" font-size="25" font-weight="600">叶子 n ≤ k：total++；若 n == k 再 full++</text>
+<rect x="584" y="114" width="224" height="112" rx="16" fill="#fffefa" stroke="#d6cec0" stroke-width="2"/>
+<text x="604" y="160" fill="#20324b" font-size="31" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">total = 4</text>
+<text x="604" y="199" fill="#536478" font-size="24" font-weight="500">4 个叶子各 +1</text>
+<rect x="584" y="236" width="224" height="112" rx="16" fill="#f9efdc" stroke="#d9b26a" stroke-width="2"/>
+<text x="604" y="282" fill="#8a5a12" font-size="31" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">full = 3</text>
+<text x="604" y="321" fill="#8a5a12" font-size="24" font-weight="600">3 个叶子 n == k</text>
+<rect x="584" y="358" width="224" height="118" rx="16" fill="#e3f0e9" stroke="#bed6cb" stroke-width="2"/>
+<text x="696" y="416" text-anchor="middle" fill="#17604f" font-size="36" font-weight="700">输出：4 3</text>
+<text x="696" y="452" text-anchor="middle" fill="#536478" font-size="22" font-weight="500">总批数 · 满额批数</text>
+</svg>

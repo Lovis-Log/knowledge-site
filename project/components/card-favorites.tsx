@@ -152,6 +152,9 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
 
       cancelAnimationFrame(jumpFrame.current);
       window.clearTimeout(jumpTimer.current);
+      // A saved question may be in the other language. Reveal it before measuring its position.
+      const view = card.element.closest<HTMLElement>("[data-lang-block]")?.dataset.langBlock;
+      if (view === "zh" || view === "en") document.documentElement.dataset.lang = view;
       const expanded = expandFoldProofAncestors(card.element, template);
       const scrollNow = () => {
         if (!card.element.isConnected) return;

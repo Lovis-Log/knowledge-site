@@ -260,8 +260,21 @@ for (const book of loadBooks())
             ? [at(parent), at(sharedEnd)]
             : undefined;
         const title = isHeading(s) ? s.replace(/^#+\s*/, "") : "";
+        const partNumber = sub
+          ? s.match(/[（(]\s*(\d+)\s*[)）]/)?.[1]
+          : undefined;
+        const parentNumber = common
+          ? rows[parent].s.match(/第\s*(\d+)\s*题/)?.[1]
+          : undefined;
+        const label =
+          parentNumber && partNumber
+            ? "第 " + parentNumber + "（" + partNumber + "）题"
+            : title;
+        const oj =
+          example?.tagName === "blockquote" &&
+          /^## [A-Z]$/.test(rows[i - 1]?.s ?? "");
         const topic = body
-          .slice(start, at(i + 1))
+          .slice(oj ? at(i - 1) : common ? at(parent) : start, at(i + 1))
           .split("\n")
           .map(parseHomeworkTopic)
           .find(Boolean);
@@ -284,7 +297,14 @@ for (const book of loadBooks())
             answer,
             end,
             common,
-            title: topic && title ? title + " · " + topic : undefined,
+            title:
+              oj && topic
+                ? rows[i - 1].s.slice(3) + " · " + topic
+                : label && topic
+                  ? label + " · " + topic
+                  : parentNumber && partNumber
+                    ? label
+                    : undefined,
           },
           offsetKeys.get(start),
         );

@@ -498,7 +498,7 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   {...uiLabel("搜索收藏", "Search favorites")}
-                  {...uiPlaceholder("搜索书名、文章或知识卡片", "Search books, articles or cards")}
+                  {...uiPlaceholder("搜索书名、文章、卡片或题目", "Search books, articles, cards or questions")}
                 />
               </div>
             </div>

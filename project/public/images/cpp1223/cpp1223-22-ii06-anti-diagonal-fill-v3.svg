@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="580" viewBox="0 0 900 580" role="img" aria-labelledby="fig-title fig-desc" font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#22344b">
+  <title id="fig-title">按副对角线填入 1 至 15</title>
+  <desc id="fig-desc">int a[5][5] = {0}；外层 i 从 0 到 4，内层 j 从 i 递减到 0，把递增的 k 写入 a[j][i−j]。被写位置满足 行 r + 列 c = i：i=0 填 a[0][0]=1；i=1 填 a[1][0]=2、a[0][1]=3；i=2 填 4、5、6；i=3 填 7、8、9、10；i=4 填 11、12、13、14、15。输出矩阵其余位置仍为 0。</desc>
+  <defs></defs>
+  <rect width="900" height="580" fill="#fbf9f5"/>
+  <text x="34" y="56" font-size="50" font-weight="700" fill="#22344b" text-anchor="start">按副对角线填入 1 至 15</text>
+  <text x="35" y="100" font-size="38" font-weight="400" fill="#526071" text-anchor="start">固定 i：j 从 i 递减到 0，填入 a[j][i−j] = k</text>
+  <text x="138" y="142" font-size="28" font-weight="400" fill="#526071" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">c=0</text>
+  <text x="212" y="142" font-size="28" font-weight="400" fill="#526071" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">c=1</text>
+  <text x="286" y="142" font-size="28" font-weight="400" fill="#526071" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">c=2</text>
+  <text x="360" y="142" font-size="28" font-weight="400" fill="#526071" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">c=3</text>
+  <text x="434" y="142" font-size="28" font-weight="400" fill="#526071" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">c=4</text>
+  <text x="92" y="200" font-size="28" font-weight="400" fill="#526071" text-anchor="end" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">r=0</text>
+  <text x="92" y="274" font-size="28" font-weight="400" fill="#526071" text-anchor="end" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">r=1</text>
+  <text x="92" y="348" font-size="28" font-weight="400" fill="#526071" text-anchor="end" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">r=2</text>
+  <text x="92" y="422" font-size="28" font-weight="400" fill="#526071" text-anchor="end" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">r=3</text>
+  <text x="92" y="496" font-size="28" font-weight="400" fill="#526071" text-anchor="end" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">r=4</text>
+  <rect x="104" y="156" width="68" height="68" rx="12" fill="#f4e4c5" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="138" y="204" font-size="40" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">1</text>
+  <rect x="178" y="156" width="68" height="68" rx="12" fill="#dce8f6" stroke="#7fa3cc" stroke-width="2.5"/>
+  <text x="212" y="204" font-size="40" font-weight="700" fill="#1f4f85" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">3</text>
+  <rect x="252" y="156" width="68" height="68" rx="12" fill="#dcefe2" stroke="#7eb292" stroke-width="2.5"/>
+  <text x="286" y="204" font-size="40" font-weight="700" fill="#1f5f3c" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">6</text>
+  <rect x="326" y="156" width="68" height="68" rx="12" fill="#f8e0dc" stroke="#d69a90" stroke-width="2.5"/>
+  <text x="360" y="204" font-size="40" font-weight="700" fill="#8f2c22" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">10</text>
+  <rect x="400" y="156" width="68" height="68" rx="12" fill="#e8e2f3" stroke="#a695c9" stroke-width="2.5"/>
+  <text x="434" y="204" font-size="40" font-weight="700" fill="#4f3d78" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">15</text>
+  <rect x="104" y="230" width="68" height="68" rx="12" fill="#dce8f6" stroke="#7fa3cc" stroke-width="2.5"/>
+  <text x="138" y="278" font-size="40" font-weight="700" fill="#1f4f85" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">2</text>
+  <rect x="178" y="230" width="68" height="68" rx="12" fill="#dcefe2" stroke="#7eb292" stroke-width="2.5"/>
+  <text x="212" y="278" font-size="40" font-weight="700" fill="#1f5f3c" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">5</text>
+  <rect x="252" y="230" width="68" height="68" rx="12" fill="#f8e0dc" stroke="#d69a90" stroke-width="2.5"/>
+  <text x="286" y="278" font-size="40" font-weight="700" fill="#8f2c22" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">9</text>
+  <rect x="326" y="230" width="68" height="68" rx="12" fill="#e8e2f3" stroke="#a695c9" stroke-width="2.5"/>
+  <text x="360" y="278" font-size="40" font-weight="700" fill="#4f3d78" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">14</text>
+  <rect x="400" y="230" width="68" height="68" rx="12" fill="#f0ede6" stroke="#cbc4b6" stroke-width="2.5"/>
+  <text x="434" y="276" font-size="34" font-weight="500" fill="#5f6b79" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">0</text>
+  <rect x="104" y="304" width="68" height="68" rx="12" fill="#dcefe2" stroke="#7eb292" stroke-width="2.5"/>
+  <text x="138" y="352" font-size="40" font-weight="700" fill="#1f5f3c" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">4</text>
+  <rect x="178" y="304" width="68" height="68" rx="12" fill="#f8e0dc" stroke="#d69a90" stroke-width="2.5"/>
+  <text x="212" y="352" font-size="40" font-weight="700" fill="#8f2c22" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">8</text>
+  <rect x="252" y="304" width="68" height="68" rx="12" fill="#e8e2f3" stroke="#a695c9" stroke-width="2.5"/>
+  <text x="286" y="352" font-size="40" font-weight="700" fill="#4f3d78" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">13</text>
+  <rect x="326" y="304" width="68" height="68" rx="12" fill="#f0ede6" stroke="#cbc4b6" stroke-width="2.5"/>
+  <text x="360" y="350" font-size="34" font-weight="500" fill="#5f6b79" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">0</text>
+  <rect x="400" y="304" width="68" height="68" rx="12" fill="#f0ede6" stroke="#cbc4b6" stroke-width="2.5"/>
+  <text x="434" y="350" font-size="34" font-weight="500" fill="#5f6b79" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">0</text>
+  <rect x="104" y="378" width="68" height="68" rx="12" fill="#f8e0dc" stroke="#d69a90" stroke-width="2.5"/>
+  <text x="138" y="426" font-size="40" font-weight="700" fill="#8f2c22" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">7</text>
+  <rect x="178" y="378" width="68" height="68" rx="12" fill="#e8e2f3" stroke="#a695c9" stroke-width="2.5"/>
+  <text x="212" y="426" font-size="40" font-weight="700" fill="#4f3d78" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">12</text>
+  <rect x="252" y="378" width="68" height="68" rx="12" fill="#f0ede6" stroke="#cbc4b6" stroke-width="2.5"/>
+  <text x="286" y="424" font-size="34" font-weight="500" fill="#5f6b79" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">0</text>
+  <rect x="326" y="378" width="68" height="68" rx="12" fill="#f0ede6" stroke="#cbc4b6" stroke-width="2.5"/>
+  <text x="360" y="424" font-size="34" font-weight="500" fill="#5f6b79" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">0</text>
+  <rect x="400" y="378" width="68" height="68" rx="12" fill="#f0ede6" stroke="#cbc4b6" stroke-width="2.5"/>
+  <text x="434" y="424" font-size="34" font-weight="500" fill="#5f6b79" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">0</text>
+  <rect x="104" y="452" width="68" height="68" rx="12" fill="#e8e2f3" stroke="#a695c9" stroke-width="2.5"/>
+  <text x="138" y="500" font-size="40" font-weight="700" fill="#4f3d78" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">11</text>
+  <rect x="178" y="452" width="68" height="68" rx="12" fill="#f0ede6" stroke="#cbc4b6" stroke-width="2.5"/>
+  <text x="212" y="498" font-size="34" font-weight="500" fill="#5f6b79" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">0</text>
+  <rect x="252" y="452" width="68" height="68" rx="12" fill="#f0ede6" stroke="#cbc4b6" stroke-width="2.5"/>
+  <text x="286" y="498" font-size="34" font-weight="500" fill="#5f6b79" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">0</text>
+  <rect x="326" y="452" width="68" height="68" rx="12" fill="#f0ede6" stroke="#cbc4b6" stroke-width="2.5"/>
+  <text x="360" y="498" font-size="34" font-weight="500" fill="#5f6b79" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">0</text>
+  <rect x="400" y="452" width="68" height="68" rx="12" fill="#f0ede6" stroke="#cbc4b6" stroke-width="2.5"/>
+  <text x="434" y="498" font-size="34" font-weight="500" fill="#5f6b79" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">0</text>
+  <rect x="492" y="136" width="378" height="400" rx="18" fill="#fffdf9" stroke="#d5cbb9" stroke-width="2.5"/>
+  <text x="514" y="182" font-size="32" font-weight="700" fill="#22344b" text-anchor="start">每组填一条副对角线</text>
+  <text x="514" y="220" font-size="28" font-weight="400" fill="#526071" text-anchor="start">行 r + 列 c = i，k 逐格加 1</text>
+  <rect x="514" y="242" width="84" height="40" rx="11" fill="#f4e4c5" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="556" y="272.65" font-size="30" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">i=0</text>
+  <text x="614" y="273" font-size="32" font-weight="700" fill="#7a5112" text-anchor="start">1</text>
+  <rect x="514" y="290" width="84" height="40" rx="11" fill="#dce8f6" stroke="#7fa3cc" stroke-width="2.5"/>
+  <text x="556" y="320.65" font-size="30" font-weight="700" fill="#1f4f85" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">i=1</text>
+  <text x="614" y="321" font-size="32" font-weight="700" fill="#1f4f85" text-anchor="start">2  3</text>
+  <rect x="514" y="338" width="84" height="40" rx="11" fill="#dcefe2" stroke="#7eb292" stroke-width="2.5"/>
+  <text x="556" y="368.65" font-size="30" font-weight="700" fill="#1f5f3c" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">i=2</text>
+  <text x="614" y="369" font-size="32" font-weight="700" fill="#1f5f3c" text-anchor="start">4  5  6</text>
+  <rect x="514" y="386" width="84" height="40" rx="11" fill="#f8e0dc" stroke="#d69a90" stroke-width="2.5"/>
+  <text x="556" y="416.65" font-size="30" font-weight="700" fill="#8f2c22" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">i=3</text>
+  <text x="614" y="417" font-size="32" font-weight="700" fill="#8f2c22" text-anchor="start">7  8  9  10</text>
+  <rect x="514" y="434" width="84" height="40" rx="11" fill="#e8e2f3" stroke="#a695c9" stroke-width="2.5"/>
+  <text x="556" y="464.65" font-size="30" font-weight="700" fill="#4f3d78" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">i=4</text>
+  <text x="614" y="465" font-size="32" font-weight="700" fill="#4f3d78" text-anchor="start">11  12  13  14  15</text>
+  <text x="514" y="518" font-size="28" font-weight="400" fill="#526071" text-anchor="start">其余格保持初始值 0</text>
+</svg>

@@ -58,6 +58,7 @@ export function QuestionReview({
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<ReviewStatus>("idle");
   const [data, setData] = useState<QuestionResponse | null>(null);
+  const [answerMounted, setAnswerMounted] = useState(false);
   const [answerOpen, setAnswerOpen] = useState(false);
   const [error, setError] = useState<Error | null>(null);
   const [authExpired, setAuthExpired] = useState(false);
@@ -84,6 +85,7 @@ export function QuestionReview({
     setOpen(false);
     setStatus("idle");
     setData(null);
+    setAnswerMounted(false);
     setAnswerOpen(false);
     setError(null);
     setAuthExpired(false);
@@ -151,6 +153,7 @@ export function QuestionReview({
         requestIdRef.current += 1;
         setStatus("idle");
       }
+      setAnswerOpen(false);
       setOpen(false);
       return;
     }
@@ -240,7 +243,7 @@ export function QuestionReview({
                       className={styles.answerBtn}
                       aria-expanded={answerOpen}
                       aria-controls={answerPanelId}
-                      onClick={() => setAnswerOpen((prev) => !prev)}
+                      onClick={() => { setAnswerMounted(true); setAnswerOpen((prev) => !prev); }}
                     >
                       <svg
                         className={styles.answerChevron}
@@ -263,16 +266,18 @@ export function QuestionReview({
                       </span>
                     </button>
 
-                    {answerOpen && (
-                      <div id={answerPanelId} className={styles.answerBody}>
-                        <div
-                          className={`prose ${styles.prose}`}
-                          lang={data.lang === "en" ? "en" : "zh-CN"}
-                        >
-                          <Markdown markdown={data.answer} lang={data.lang} />
-                        </div>
+                    <div id={answerPanelId} className={styles.panelReveal} data-open={answerOpen}
+                      aria-hidden={!answerOpen} inert={!answerOpen}>
+                      <div className={styles.panelRevealInner}>
+                        {answerMounted && (
+                          <div className={styles.answerBody}>
+                            <div className={`prose ${styles.prose}`} lang={data.lang === "en" ? "en" : "zh-CN"}>
+                              <Markdown markdown={data.answer} lang={data.lang} />
+                            </div>
+                          </div>
+                        )}
                       </div>
-                    )}
+                    </div>
                   </div>
                 ) : (
                   <p className={styles.noAnswer}>

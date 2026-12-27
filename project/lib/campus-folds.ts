@@ -585,6 +585,9 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
         let hintPending = isHintMeta(meta);
         const group: RootContent[] = [node];
         let j = i + 1;
+        const previous = out.findLast(n => !isWhitespaceText(n));
+        const problemSolution = start.meta.zh === "解答" && previous && isElement(previous) &&
+          previous.tagName === "blockquote" && blockquoteLeadLabel(previous).label === "题目";
         const startedWithAnswer = start.meta.zh === "答案";
         let stoppedByQed = endsWithQed(node);
         let absorbedAnswerNote = false;
@@ -603,15 +606,18 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
           }
           if (headingDepth(next) !== undefined || next.tagName === "hr" || isInteractivePre(next)) break;
 
+          // In OJ notes the analysis includes diagnostics, diagrams and bold subheadings.
+          // Keep the whole explanation inside the same fold until the next problem/section.
+          if (problemSolution && meta.zh === "解答与解析") {
+            if (next.tagName === "blockquote" && blockquoteLeadLabel(next).label === "题目") break;
+            group.push(next);
+            j += 1;
+            continue;
+          }
+
           if (next.tagName === "blockquote") {
             // Multiple-choice answers (`**答案：D。**`) followed immediately by `> **补充说明**`.
             const { label } = blockquoteLeadLabel(next);
-            // OJ diagnostics belong to the solution, including consecutive corrections.
-            if (meta.zh === "解答与解析" && /^(易错点|原参考程序|勘误|补充说明)/.test(label)) {
-              group.push(next);
-              j += 1;
-              continue;
-            }
             if (startedWithAnswer && !absorbedAnswerNote && /^补充说明(?:$|\s*[：:]|\s*[（(])/.test(label)) {
               meta = { zh: "答案与解析", en: "Answer & analysis", kind: "solution" };
               absorbedAnswerNote = true;

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="530" viewBox="0 0 900 530" role="img" aria-labelledby="fig-title fig-desc" font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#22344b">
+  <title id="fig-title">原地改写：ababcdc → afcfdbd</title>
+  <desc id="fig-desc">char s[] = "ababcdc"；先输出 *s 得到首字符 a。循环从 i = 1 到 6：b 加 4 变 f，a 加 2 变 c，b 加 4 变 f，c 加 1 变 d，d 减 2 变 b，c 加 1 变 d。s[0] 不进入循环，保持 a；改写后 s 为 afcfdbd。</desc>
+  <defs><marker id="arr-b5853e" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M0.6 0.4 L11.6 6 L0.6 11.6 Z" fill="#b5853e"/></marker></defs>
+  <rect width="900" height="530" fill="#fbf9f5"/>
+  <text x="34" y="56" font-size="50" font-weight="700" fill="#22344b" text-anchor="start">原地改写：ababcdc → afcfdbd</text>
+  <text x="35" y="100" font-size="38" font-weight="400" fill="#526071" text-anchor="start">循环从 i = 1 开始；s[0] 的 'a' 不参与改写</text>
+  <rect x="40" y="129" width="196" height="46" rx="23" fill="#fbf1df" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="138" y="163.005" font-size="31" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">a → c  +2</text>
+  <rect x="248" y="129" width="196" height="46" rx="23" fill="#fbf1df" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="346" y="163.005" font-size="31" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">b → f  +4</text>
+  <rect x="456" y="129" width="196" height="46" rx="23" fill="#fbf1df" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="554" y="163.005" font-size="31" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">c → d  +1</text>
+  <rect x="664" y="129" width="196" height="46" rx="23" fill="#fbf1df" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="762" y="163.005" font-size="31" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">d → b  −2</text>
+  <text x="92" y="214" font-size="30" font-weight="400" fill="#526071" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">i=0</text>
+  <rect x="48" y="228" width="88" height="68" rx="13" fill="#fffdf9" stroke="#d5cbb9" stroke-width="2.5"/>
+  <text x="92" y="278" font-size="46" font-weight="700" fill="#22344b" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">a</text>
+  <line x1="92" y1="300" x2="92" y2="360" stroke="#cbc4b6" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="5 7"/>
+  <rect x="56" y="312" width="72" height="34" rx="17" fill="#f0ede6" stroke="#cbc4b6" stroke-width="2.5"/>
+  <text x="92" y="338.94" font-size="28" font-weight="700" fill="#5f6b79" text-anchor="middle">不改</text>
+  <rect x="48" y="362" width="88" height="68" rx="13" fill="#f0ede6" stroke="#cbc4b6" stroke-width="2.5"/>
+  <text x="92" y="412" font-size="46" font-weight="700" fill="#5f6b79" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">a</text>
+  <text x="212" y="214" font-size="30" font-weight="400" fill="#526071" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">i=1</text>
+  <rect x="168" y="228" width="88" height="68" rx="13" fill="#fffdf9" stroke="#d5cbb9" stroke-width="2.5"/>
+  <text x="212" y="278" font-size="46" font-weight="700" fill="#22344b" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">b</text>
+  <path d="M212 300 L212 355.5" fill="none" stroke="#b5853e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-b5853e)"/>
+  <rect x="180" y="312" width="64" height="34" rx="17" fill="#fbf1df" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="212" y="339.295" font-size="29" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">+4</text>
+  <rect x="168" y="362" width="88" height="68" rx="13" fill="#f4e4c5" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="212" y="412" font-size="46" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">f</text>
+  <text x="332" y="214" font-size="30" font-weight="400" fill="#526071" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">i=2</text>
+  <rect x="288" y="228" width="88" height="68" rx="13" fill="#fffdf9" stroke="#d5cbb9" stroke-width="2.5"/>
+  <text x="332" y="278" font-size="46" font-weight="700" fill="#22344b" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">a</text>
+  <path d="M332 300 L332 355.5" fill="none" stroke="#b5853e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-b5853e)"/>
+  <rect x="300" y="312" width="64" height="34" rx="17" fill="#fbf1df" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="332" y="339.295" font-size="29" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">+2</text>
+  <rect x="288" y="362" width="88" height="68" rx="13" fill="#f4e4c5" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="332" y="412" font-size="46" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">c</text>
+  <text x="452" y="214" font-size="30" font-weight="400" fill="#526071" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">i=3</text>
+  <rect x="408" y="228" width="88" height="68" rx="13" fill="#fffdf9" stroke="#d5cbb9" stroke-width="2.5"/>
+  <text x="452" y="278" font-size="46" font-weight="700" fill="#22344b" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">b</text>
+  <path d="M452 300 L452 355.5" fill="none" stroke="#b5853e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-b5853e)"/>
+  <rect x="420" y="312" width="64" height="34" rx="17" fill="#fbf1df" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="452" y="339.295" font-size="29" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">+4</text>
+  <rect x="408" y="362" width="88" height="68" rx="13" fill="#f4e4c5" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="452" y="412" font-size="46" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">f</text>
+  <text x="572" y="214" font-size="30" font-weight="400" fill="#526071" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">i=4</text>
+  <rect x="528" y="228" width="88" height="68" rx="13" fill="#fffdf9" stroke="#d5cbb9" stroke-width="2.5"/>
+  <text x="572" y="278" font-size="46" font-weight="700" fill="#22344b" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">c</text>
+  <path d="M572 300 L572 355.5" fill="none" stroke="#b5853e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-b5853e)"/>
+  <rect x="540" y="312" width="64" height="34" rx="17" fill="#fbf1df" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="572" y="339.295" font-size="29" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">+1</text>
+  <rect x="528" y="362" width="88" height="68" rx="13" fill="#f4e4c5" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="572" y="412" font-size="46" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">d</text>
+  <text x="692" y="214" font-size="30" font-weight="400" fill="#526071" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">i=5</text>
+  <rect x="648" y="228" width="88" height="68" rx="13" fill="#fffdf9" stroke="#d5cbb9" stroke-width="2.5"/>
+  <text x="692" y="278" font-size="46" font-weight="700" fill="#22344b" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">d</text>
+  <path d="M692 300 L692 355.5" fill="none" stroke="#b5853e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-b5853e)"/>
+  <rect x="660" y="312" width="64" height="34" rx="17" fill="#fbf1df" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="692" y="339.295" font-size="29" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">−2</text>
+  <rect x="648" y="362" width="88" height="68" rx="13" fill="#f4e4c5" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="692" y="412" font-size="46" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">b</text>
+  <text x="812" y="214" font-size="30" font-weight="400" fill="#526071" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">i=6</text>
+  <rect x="768" y="228" width="88" height="68" rx="13" fill="#fffdf9" stroke="#d5cbb9" stroke-width="2.5"/>
+  <text x="812" y="278" font-size="46" font-weight="700" fill="#22344b" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">c</text>
+  <path d="M812 300 L812 355.5" fill="none" stroke="#b5853e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-b5853e)"/>
+  <rect x="780" y="312" width="64" height="34" rx="17" fill="#fbf1df" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="812" y="339.295" font-size="29" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">+1</text>
+  <rect x="768" y="362" width="88" height="68" rx="13" fill="#f4e4c5" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="812" y="412" font-size="46" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">d</text>
+  <rect x="30" y="456" width="840" height="54" rx="16" fill="#fbf1df" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="54" y="494" font-size="34" font-weight="400" fill="#7a5112" text-anchor="start"><tspan font-weight="700">改写后　</tspan><tspan font-weight="700" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">s = afcfdbd</tspan></text>
+  <text x="846" y="493" font-size="30" font-weight="400" fill="#526071" text-anchor="end">首行 *s 输出 a</text>
+</svg>

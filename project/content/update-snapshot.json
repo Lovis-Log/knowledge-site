@@ -1,4 +1,104 @@
 {
+  "campus-cpp-programming/01-computer-fundamentals": {
+    "title": "计算机基础",
+    "hash": "1a4d0a003c909c68b606e2e4aca4a1b7170a587b46dbc1cdc4da4dec5baa4a04"
+  },
+  "campus-cpp-programming/02-basic-syntax": {
+    "title": "基本语法",
+    "hash": "93faadbdde4d73b089b9b51ac06d6dcc0e5b13edb771e9e86e5baa0b74eed783"
+  },
+  "campus-cpp-programming/03-control-flow": {
+    "title": "流程控制",
+    "hash": "4a442236aff527a14c1155fda225e26636bd45a9908ca8b1a0e169092aab0a16"
+  },
+  "campus-cpp-programming/04-functions": {
+    "title": "函数",
+    "hash": "9efb1c55d46019d7f2675911da143e5d2c205e5b88b06461e558df4f2d800638"
+  },
+  "campus-cpp-programming/05-pointers": {
+    "title": "指针",
+    "hash": "e5dfded12c173bf9809231e0b6518fa71da7c2e2ae2454747dc048352cfef01f"
+  },
+  "campus-cpp-programming/06-bitwise-operations-and-structures": {
+    "title": "位运算与结构",
+    "hash": "fd0e7482ad4da0a33105860b76d0156ee473c749e061fddba01703d0fc17f2bf"
+  },
+  "campus-cpp-programming/06-oj-homework-01": {
+    "title": "第一次作业（字符输出、基本运算与拆位）",
+    "hash": "0fb23720391ac7f9022f4a75c2730dbceba52897758d6b8e59f3e1046d581a33"
+  },
+  "campus-cpp-programming/07-oj-lab-01": {
+    "title": "第一次线下实验（条件分支、分类与计费）",
+    "hash": "b1bbb748db7c56fe720d1a46ac7c343c19f0335ef1169883fc470d154593b7e4"
+  },
+  "campus-cpp-programming/08-oj-homework-03-supplement": {
+    "title": "第 3 次作业补充（日期、字符与过程模拟）",
+    "hash": "10102eb60d776d85113bae4d7090b4d2aef7f70d205f816a966932345e20b7bb"
+  },
+  "campus-cpp-programming/09-oj-homework-04-supplement": {
+    "title": "第四次作业补充（数位计数、递推与搜索）",
+    "hash": "6cde7481ebfd3b5b80c8e0ab1ef531a80654d2fcb6524ff3b3d43de1087ae067"
+  },
+  "campus-cpp-programming/10-oj-practice-02": {
+    "title": "第二次 OJ 练习（分段函数与条件判断）",
+    "hash": "49de32b49d0d7192c1550b1f9dd7e9bfc8af884e91a3e0dfd7f3ab973cb83b34"
+  },
+  "campus-cpp-programming/11-oj-homework-03": {
+    "title": "第三次作业（函数、递推与搜索）",
+    "hash": "d61a2faa9051aabf11ad9217042c39d8c75b47d390f2ffbd1879dccfde3d30a0"
+  },
+  "campus-cpp-programming/12-oj-homework-05": {
+    "title": "第五次作业（数组、动态存储与矩阵）",
+    "hash": "4dd11e1ff2d833a436cfd76eceb976a1d0a47b78222b9dd0aa5cc110bcec2a8f"
+  },
+  "campus-cpp-programming/13-oj-midterm-review": {
+    "title": "期中考试复盘（日期、数位与素数）",
+    "hash": "bfaa2d9589e1f3d3d96d08971b5d90ed8350757ca6d94deaf51ae69b9c567559"
+  },
+  "campus-cpp-programming/14-oj-homework-05-supplement": {
+    "title": "第五次作业补充（字符串、模拟与前后缀）",
+    "hash": "51643b6558bab04329a0b4cf5ecc414088e5f842f1715ef0e1d12bf6b0e92b16"
+  },
+  "campus-cpp-programming/15-oj-homework-06": {
+    "title": "第六次作业（单链表、结构体与位运算）",
+    "hash": "59d28125e5ffd19db47c6d9426757bf2bc700d2ce72c2ce4b552be65fdfa5532"
+  },
+  "campus-cpp-programming/16-final-review-classroom": {
+    "title": "总复习（一）· 课堂习题",
+    "hash": "4a485395212dc953ef284082592a0a9cf741c2e5ddc1c5374f1bd0ba77c270fa"
+  },
+  "campus-cpp-programming/17-final-review-exam-a": {
+    "title": "总复习（一）· 2024–2025 学年第一学期期末 A 卷",
+    "hash": "2dc820b6496c55f9aa9cbd7528dfe9592312bb48553491856a8569a3d0b6cdac"
+  },
+  "campus-cpp-programming/18-final-review-exercise-3": {
+    "title": "总复习（一）· 习题 3（流程控制）",
+    "hash": "75e4e877e87e3066bf00cfa5402e10920ff210dc7e6b518d4e973bb66e531754"
+  },
+  "campus-cpp-programming/19-final-review-exercise-4": {
+    "title": "总复习（一）· 习题 4（函数）",
+    "hash": "c48b087349d70a28dedaf730aada23e3ec94bf10f431f0d40ae6cd5d5d02ed15"
+  },
+  "campus-cpp-programming/20-oj-final-review-01": {
+    "title": "期末复习题 1（模拟、双指针与贪心）",
+    "hash": "cad72eb5c6105efcec852def4cde2c16627c0f2e75cbc67446c8b2b66c836a17"
+  },
+  "campus-cpp-programming/21-oj-final-exam-01": {
+    "title": "期末第一次考试复盘（数位、矩阵、温度、分数、区间与二分）",
+    "hash": "26b2b628bc38ce82d94059151e84afd98e5abd18f20a9de506623a6ec37ae256"
+  },
+  "campus-cpp-programming/22-final-review-exercise-5": {
+    "title": "总复习（一）· 习题 5（数组、指针与动态存储）",
+    "hash": "a858f77cbaf81bdadd662e4d6d3947093f3b838d5783eaf7b64c9758208160dc"
+  },
+  "campus-cpp-programming/23-oj-final-review-02": {
+    "title": "期末复习题 2（回文数、链表、位运算与动态规划）",
+    "hash": "77bce96de7f7cef0bedc914c59152eb1c426848762670a566fd0effd7e0e41a1"
+  },
+  "campus-cpp-programming/24-oj-final-exam-02": {
+    "title": "期末第二次考试复盘（温度、字符、矩阵、进制、位运算与区间合并）",
+    "hash": "93b12b2ea15f74e98f37a114da7084b05f79e5e6936f268d0f6120c673743c3c"
+  },
   "campus-mathematical-analysis/00-course-introduction": {
     "title": "课程介绍",
     "hash": "1f7be1ff6dc7151859aa98f7dc4828d29cc787ffacec31eb54aebd17b6c9709b"
@@ -274,102 +374,6 @@
   "campus-engineering-drawing/07-standard-and-common-parts": {
     "title": "标准件和常用件",
     "hash": "303f70899f5eec7a44b8a9e4dee764fdf4481e97d2aa4ab5f1aa9d189e9b3c95"
-  },
-  "campus-cpp-programming/01-computer-fundamentals": {
-    "title": "计算机基础",
-    "hash": "1a4d0a003c909c68b606e2e4aca4a1b7170a587b46dbc1cdc4da4dec5baa4a04"
-  },
-  "campus-cpp-programming/02-basic-syntax": {
-    "title": "基本语法",
-    "hash": "93faadbdde4d73b089b9b51ac06d6dcc0e5b13edb771e9e86e5baa0b74eed783"
-  },
-  "campus-cpp-programming/03-control-flow": {
-    "title": "流程控制",
-    "hash": "4a442236aff527a14c1155fda225e26636bd45a9908ca8b1a0e169092aab0a16"
-  },
-  "campus-cpp-programming/04-functions": {
-    "title": "函数",
-    "hash": "9efb1c55d46019d7f2675911da143e5d2c205e5b88b06461e558df4f2d800638"
-  },
-  "campus-cpp-programming/05-pointers": {
-    "title": "指针",
-    "hash": "e5dfded12c173bf9809231e0b6518fa71da7c2e2ae2454747dc048352cfef01f"
-  },
-  "campus-cpp-programming/06-bitwise-operations-and-structures": {
-    "title": "位运算与结构",
-    "hash": "fd0e7482ad4da0a33105860b76d0156ee473c749e061fddba01703d0fc17f2bf"
-  },
-  "campus-cpp-programming/06-oj-homework-01": {
-    "title": "第一次作业（字符输出、基本运算与拆位）",
-    "hash": "0fb23720391ac7f9022f4a75c2730dbceba52897758d6b8e59f3e1046d581a33"
-  },
-  "campus-cpp-programming/07-oj-lab-01": {
-    "title": "第一次线下实验（条件分支、分类与计费）",
-    "hash": "b1bbb748db7c56fe720d1a46ac7c343c19f0335ef1169883fc470d154593b7e4"
-  },
-  "campus-cpp-programming/08-oj-homework-03-supplement": {
-    "title": "第 3 次作业补充（日期、字符与过程模拟）",
-    "hash": "10102eb60d776d85113bae4d7090b4d2aef7f70d205f816a966932345e20b7bb"
-  },
-  "campus-cpp-programming/09-oj-homework-04-supplement": {
-    "title": "第四次作业补充（数位计数、递推与搜索）",
-    "hash": "6cde7481ebfd3b5b80c8e0ab1ef531a80654d2fcb6524ff3b3d43de1087ae067"
-  },
-  "campus-cpp-programming/10-oj-practice-02": {
-    "title": "第二次 OJ 练习（分段函数与条件判断）",
-    "hash": "49de32b49d0d7192c1550b1f9dd7e9bfc8af884e91a3e0dfd7f3ab973cb83b34"
-  },
-  "campus-cpp-programming/11-oj-homework-03": {
-    "title": "第三次作业（函数、递推与搜索）",
-    "hash": "d61a2faa9051aabf11ad9217042c39d8c75b47d390f2ffbd1879dccfde3d30a0"
-  },
-  "campus-cpp-programming/12-oj-homework-05": {
-    "title": "第五次作业（数组、动态存储与矩阵）",
-    "hash": "4dd11e1ff2d833a436cfd76eceb976a1d0a47b78222b9dd0aa5cc110bcec2a8f"
-  },
-  "campus-cpp-programming/13-oj-midterm-review": {
-    "title": "期中考试复盘（日期、数位与素数）",
-    "hash": "bfaa2d9589e1f3d3d96d08971b5d90ed8350757ca6d94deaf51ae69b9c567559"
-  },
-  "campus-cpp-programming/14-oj-homework-05-supplement": {
-    "title": "第五次作业补充（字符串、模拟与前后缀）",
-    "hash": "51643b6558bab04329a0b4cf5ecc414088e5f842f1715ef0e1d12bf6b0e92b16"
-  },
-  "campus-cpp-programming/15-oj-homework-06": {
-    "title": "第六次作业（单链表、结构体与位运算）",
-    "hash": "59d28125e5ffd19db47c6d9426757bf2bc700d2ce72c2ce4b552be65fdfa5532"
-  },
-  "campus-cpp-programming/16-final-review-classroom": {
-    "title": "总复习（一）· 课堂习题",
-    "hash": "4a485395212dc953ef284082592a0a9cf741c2e5ddc1c5374f1bd0ba77c270fa"
-  },
-  "campus-cpp-programming/17-final-review-exam-a": {
-    "title": "总复习（一）· 2024–2025 学年第一学期期末 A 卷",
-    "hash": "2dc820b6496c55f9aa9cbd7528dfe9592312bb48553491856a8569a3d0b6cdac"
-  },
-  "campus-cpp-programming/18-final-review-exercise-3": {
-    "title": "总复习（一）· 习题 3（流程控制）",
-    "hash": "75e4e877e87e3066bf00cfa5402e10920ff210dc7e6b518d4e973bb66e531754"
-  },
-  "campus-cpp-programming/19-final-review-exercise-4": {
-    "title": "总复习（一）· 习题 4（函数）",
-    "hash": "c48b087349d70a28dedaf730aada23e3ec94bf10f431f0d40ae6cd5d5d02ed15"
-  },
-  "campus-cpp-programming/20-oj-final-review-01": {
-    "title": "期末复习题 1（模拟、双指针与贪心）",
-    "hash": "cad72eb5c6105efcec852def4cde2c16627c0f2e75cbc67446c8b2b66c836a17"
-  },
-  "campus-cpp-programming/21-oj-final-exam-01": {
-    "title": "期末第一次考试复盘（数位、矩阵、温度、分数、区间与二分）",
-    "hash": "26b2b628bc38ce82d94059151e84afd98e5abd18f20a9de506623a6ec37ae256"
-  },
-  "campus-cpp-programming/22-final-review-exercise-5": {
-    "title": "总复习（一）· 习题 5（数组、指针与动态存储）",
-    "hash": "8e5549f6b50e4e95b734c7e75f79af43f78c81cd1558a325e89eb72cc85b7575"
-  },
-  "campus-cpp-programming/23-oj-final-review-02": {
-    "title": "期末复习题 2（回文数、链表、位运算与动态规划）",
-    "hash": "fe5d2dbabe478a9e5b55cf018aa54e193653255b0b358ff68ad5b8765941459a"
   },
   "campus-basic-physics/01-kinematics": {
     "title": "质点运动学",

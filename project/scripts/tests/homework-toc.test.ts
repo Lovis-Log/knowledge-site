@@ -111,7 +111,7 @@ test("C++ OJ and final review outlines retain their question anchors", () => {
     assert.ok(chapter.sources.length > 0, chapter.slug);
     assert.doesNotMatch(chapter.versions.zh!.body, /^(?:#{1,6}\s*|\*\*)来源(?:\*\*|[：:\s]|$)/m, chapter.slug);
   }
-  const counts = [6, 8, 6, 7, 6, 10, 10, 6, 6, 10, 9, 6, 6];
+  const counts = [6, 8, 6, 7, 6, 10, 10, 6, 6, 10, 9, 6, 6, 6];
   assert.equal(homework.length, counts.length);
 
   for (const chapter of book.chapters.filter(item => item.group === "homework")) {

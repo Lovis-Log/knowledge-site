@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="fig-title fig-desc" font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#22344b">
+  <title id="fig-title">引用与指针：d1 变 6.28，d2 变 10</title>
+  <desc id="fig-desc">语句 *p_d1 = *p_d1 * *p_d2 让 d1 由 3.14 乘以 d2 的 2 变为 6.28，r_d1 引用 d1、p_d1 指向 d1，都读到 6.28。double *&amp; rt = p_d2 让 rt 成为指针 p_d2 的引用，*rt = 10 把 d2 由 2 改为 10，*p_d2 与 *rt 都读到 10。输出 r_d1=6.28、*p_d2=10、*p_d2=10、*rt=10。</desc>
+  <defs><marker id="arr-205c4c" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M0.6 0.4 L11.6 6 L0.6 11.6 Z" fill="#205c4c"/></marker><marker id="arr-a8762f" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M0.6 0.4 L11.6 6 L0.6 11.6 Z" fill="#a8762f"/></marker></defs>
+  <rect width="900" height="600" fill="#fbf9f5"/>
+  <text x="34" y="56" font-size="50" font-weight="700" fill="#22344b" text-anchor="start">引用与指针：d1 变 6.28，d2 变 10</text>
+  <text x="35" y="100" font-size="38" font-weight="400" fill="#526071" text-anchor="start">r_d1 是 d1 的引用；rt 与 p_d2 是同一个指针</text>
+  <rect x="30" y="112" width="840" height="188" rx="20" fill="#edf4ee" stroke="#b6cec1" stroke-width="2.5"/>
+  <text x="56" y="156" font-size="38" font-weight="400" fill="#22344b" text-anchor="start"><tspan fill="#205c4c" font-weight="700">① </tspan><tspan fill="#205c4c" font-weight="700" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">*p_d1 = *p_d1 * *p_d2</tspan></text>
+  <rect x="56" y="172" width="180" height="106" rx="13" fill="#fffdf9" stroke="#9ebfb1" stroke-width="2.5"/>
+  <text x="146" y="210" font-size="32" font-weight="400" fill="#526071" text-anchor="middle">d1 原值</text>
+  <text x="146" y="263" font-size="56" font-weight="700" fill="#22344b" text-anchor="middle">3.14</text>
+  <path d="M246 227 L363.5 227" fill="none" stroke="#205c4c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-205c4c)"/>
+  <text x="306" y="211" font-size="44" font-weight="700" fill="#205c4c" text-anchor="middle">× 2</text>
+  <text x="306" y="268" font-size="32" font-weight="400" fill="#526071" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">d2 = 2</text>
+  <rect x="372" y="172" width="214" height="106" rx="13" fill="#205c4c"/>
+  <text x="479" y="210" font-size="32" font-weight="400" fill="#cfe3da" text-anchor="middle">d1 新值</text>
+  <text x="479" y="263" font-size="56" font-weight="700" fill="#ffffff" text-anchor="middle">6.28</text>
+  <rect x="612" y="180" width="234" height="42" rx="11" fill="#e1ecf8" stroke="#7fa3cc" stroke-width="2.5"/>
+  <text x="729" y="211" font-size="32" font-weight="700" fill="#1f4f85" text-anchor="middle">r_d1 引用 d1</text>
+  <rect x="612" y="230" width="234" height="42" rx="11" fill="#e1ecf8" stroke="#7fa3cc" stroke-width="2.5"/>
+  <text x="729" y="261" font-size="32" font-weight="700" fill="#1f4f85" text-anchor="middle">p_d1 指向 d1</text>
+  <rect x="30" y="312" width="840" height="188" rx="20" fill="#fbf2e2" stroke="#e3c99b" stroke-width="2.5"/>
+  <text x="56" y="356" font-size="36" font-weight="400" fill="#22344b" text-anchor="start"><tspan fill="#7a5112" font-weight="700">② </tspan><tspan fill="#7a5112" font-weight="700" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">double *&amp; rt = p_d2;  *rt = 10</tspan></text>
+  <rect x="56" y="372" width="180" height="106" rx="13" fill="#fffdf9" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="146" y="410" font-size="32" font-weight="400" fill="#526071" text-anchor="middle">d2 原值</text>
+  <text x="146" y="463" font-size="56" font-weight="700" fill="#22344b" text-anchor="middle">2</text>
+  <path d="M246 426 L363.5 426" fill="none" stroke="#a8762f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-a8762f)"/>
+  <text x="304" y="410" font-size="36" font-weight="700" fill="#7a5112" text-anchor="middle">写入 10</text>
+  <rect x="372" y="372" width="214" height="106" rx="13" fill="#a8762f"/>
+  <text x="479" y="410" font-size="32" font-weight="400" fill="#f3e2c2" text-anchor="middle">d2 新值</text>
+  <text x="479" y="463" font-size="56" font-weight="700" fill="#ffffff" text-anchor="middle">10</text>
+  <rect x="612" y="397" width="234" height="56" rx="12" fill="#fbf1df" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="729" y="436" font-size="36" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">p_d2 ≡ rt</text>
+  <rect x="30" y="514" width="840" height="78" rx="14" fill="#fffdf9" stroke="#d5cbb9" stroke-width="2.5"/>
+  <text x="54" y="562" font-size="32" font-weight="700" fill="#205c4c" text-anchor="start">输出</text>
+  <text x="140" y="546" font-size="30" font-weight="600" fill="#22344b" text-anchor="start" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">r_d1=6.28    *p_d2=10</text>
+  <text x="140" y="579" font-size="30" font-weight="600" fill="#22344b" text-anchor="start" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">*p_d2=10    *rt=10</text>
+</svg>

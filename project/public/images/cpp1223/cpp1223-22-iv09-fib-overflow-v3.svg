@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="576" viewBox="0 0 900 576" role="img" aria-labelledby="fig-title fig-desc" font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#22344b">
+  <title id="fig-title">32 位 int 上限：F46 还在，F47 溢出</title>
+  <desc id="fig-desc">下标从 0 开始，F0 = 0、F1 = 1。按 0 到 3,200,000,000 的比例画出：F46 = 1,836,311,903 仍在 INT_MAX = 2,147,483,647 之内；F47 = F45 + F46 = 1,134,903,170 + 1,836,311,903 = 2,971,215,073，越过 INT_MAX，32 位 int 无法表示。样例 n = 24 只取 F0 到 F23，其中的素数是 2、3、5、13、89、233、1597、28657。</desc>
+  <defs></defs>
+  <rect width="900" height="576" fill="#fbf9f5"/>
+  <text x="34" y="56" font-size="50" font-weight="700" fill="#22344b" text-anchor="start">32 位 int 上限：F46 还在，F47 溢出</text>
+  <text x="35" y="100" font-size="36" font-weight="400" fill="#526071" text-anchor="start">下标从 0 开始；样例 n = 24 只算 F0 到 F23</text>
+  <rect x="583.449" y="168" width="256.551" height="56" rx="12" fill="#f0ede6" stroke="#cbc4b6" stroke-width="2.5"/>
+  <rect x="60" y="168" width="523.449" height="56" rx="12" fill="#e1ecf8" stroke="#7fa3cc" stroke-width="2.5"/>
+  <text x="80" y="206" font-size="30" font-weight="700" fill="#1f4f85" text-anchor="start">int 能表示的范围</text>
+  <text x="599.449" y="205" font-size="28" font-weight="600" fill="#923f29" text-anchor="start">超出即溢出</text>
+  <line x1="583.449" y1="156" x2="583.449" y2="250" stroke="#923f29" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <text x="846" y="146" font-size="30" font-weight="700" fill="#923f29" text-anchor="end" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">INT_MAX = 2,147,483,647</text>
+  <circle cx="507.6" cy="196" r="10" fill="#1f4f85" stroke="#fbf9f5" stroke-width="3"/>
+  <circle cx="784.2" cy="196" r="10" fill="#923f29" stroke="#fbf9f5" stroke-width="3"/>
+  <text x="507.601" y="264" font-size="34" font-weight="700" fill="#1f4f85" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">F46</text>
+  <text x="784.234" y="264" font-size="34" font-weight="700" fill="#923f29" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">F47</text>
+  <rect x="30" y="286" width="840" height="86" rx="16" fill="#edf4ee" stroke="#b6cec1" stroke-width="2.5"/>
+  <text x="56" y="324" font-size="36" font-weight="700" fill="#22344b" text-anchor="start" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">F46 = 1,836,311,903</text>
+  <text x="56" y="360" font-size="26" font-weight="400" fill="#526071" text-anchor="start" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">= F44 + F45 = 701,408,733 + 1,134,903,170</text>
+  <rect x="706" y="294" width="140" height="42" rx="21" fill="#205c4c"/>
+  <text x="776" y="325" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">在 int 内</text>
+  <rect x="30" y="386" width="840" height="86" rx="16" fill="#f9ece4" stroke="#e2c5b3" stroke-width="2.5"/>
+  <text x="56" y="424" font-size="36" font-weight="700" fill="#923f29" text-anchor="start" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">F47 = F45 + F46 = 2,971,215,073</text>
+  <text x="56" y="460" font-size="26" font-weight="400" fill="#526071" text-anchor="start" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">= 1,134,903,170 + 1,836,311,903</text>
+  <rect x="726" y="394" width="120" height="42" rx="21" fill="#923f29"/>
+  <text x="786" y="425" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">溢出</text>
+  <rect x="30" y="488" width="840" height="66" rx="16" fill="#fbf1df" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="56" y="531" font-size="30" font-weight="400" fill="#22344b" text-anchor="start"><tspan fill="#7a5112" font-weight="700">样例 n = 24 的素数：</tspan><tspan fill="#22344b" font-weight="700" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">2 3 5 13 89 233 1597 28657</tspan></text>
+</svg>

@@ -1,7 +1,6 @@
 import { readPrereqs, supportsStudyBlocks, validatePrereqs } from "./study-blocks";
 import { createHash } from "node:crypto";
 import type { Question } from "./questions";
-import questionIndex from "../content/question-index.json";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -341,9 +340,9 @@ function readChapterFile(file: string) {
   return { data, body: moveTimelineToEnd(parsed.content.trim().replace(/\r\n/g, "\n")) };
 }
 
-const indexedQuestions = questionIndex as Record<string, { digest: string; questions: Question[] }>;
+type QuestionIndex = Record<string, { digest: string; questions: Question[] }>;
 
-function loadBook(bookDir: string, folder: string): Book | null {
+function loadBook(bookDir: string, folder: string, indexedQuestions: QuestionIndex): Book | null {
   const bookFile = path.join(bookDir, "_book.md");
   const bookMeta = fs.existsSync(bookFile)
     ? (matter(fs.readFileSync(bookFile, "utf8")).data as Record<string, unknown>)
@@ -487,13 +486,18 @@ function loadBook(bookDir: string, folder: string): Book | null {
 export function loadBooks(): Book[] {
   const root = siteDir();
   if (!fs.existsSync(root)) return [];
+  // CLI and dev reads must follow index edits just like edits to the Markdown.
+  const indexPath = path.join(process.cwd(), "content", "question-index.json");
+  const indexedQuestions: QuestionIndex = fs.existsSync(indexPath)
+    ? JSON.parse(fs.readFileSync(indexPath, "utf8"))
+    : {};
   const books: Book[] = [];
   function visit(directory: string) {
     const entries = fs.readdirSync(directory, { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
     const isBook = entries.some((entry) => entry.isFile() &&
       (entry.name === "_book.md" || CHAPTER_FILE.test(entry.name)));
     if (directory !== root && isBook) {
-      const book = loadBook(directory, path.basename(directory));
+      const book = loadBook(directory, path.basename(directory), indexedQuestions);
       if (book) books.push(book);
       return;
     }

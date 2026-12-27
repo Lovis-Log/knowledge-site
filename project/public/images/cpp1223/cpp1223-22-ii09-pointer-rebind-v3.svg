@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="fig-title fig-desc" font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#22344b">
+  <title id="fig-title">指针引用：p 改指堆上的 new int(10)</title>
+  <desc id="fig-desc">main 中 int a = 9, *p = &amp;a。newvar1(p) 的形参 a1 是 p 的副本，也指向 a，*a1 *= 20 把 a 改为 180，输出 9、*a1 = 180、180。newvar2(p) 的形参 int *&amp; a2 是 p 的引用，a2 = new int(10) 把 p 改指向堆上新块 10，旧变量 a = 180 仍在栈上但 p 不再指向它，输出 *a2 = 10、10。</desc>
+  <defs><marker id="arr-1f4f85" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M0.6 0.4 L11.6 6 L0.6 11.6 Z" fill="#1f4f85"/></marker><marker id="arr-a8762f" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M0.6 0.4 L11.6 6 L0.6 11.6 Z" fill="#a8762f"/></marker></defs>
+  <rect width="900" height="600" fill="#fbf9f5"/>
+  <text x="34" y="56" font-size="50" font-weight="700" fill="#22344b" text-anchor="start">指针引用：p 改指堆上的 new int(10)</text>
+  <text x="35" y="100" font-size="38" font-weight="400" fill="#526071" text-anchor="start">newvar1 的 a1 是副本；newvar2 的 a2 是 p 的引用</text>
+  <rect x="30" y="122" width="408" height="358" rx="20" fill="#fffdf9" stroke="#d5cbb9" stroke-width="2.5"/>
+  <text x="52" y="170" font-size="32" font-weight="400" fill="#22344b" text-anchor="start"><tspan fill="#205c4c" font-weight="700">① </tspan><tspan fill="#205c4c" font-weight="700" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">newvar1(int *a1)</tspan></text>
+  <rect x="50" y="186" width="196" height="104" rx="13" fill="#fbf1df" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="148" y="224" font-size="28" font-weight="400" fill="#7a5112" text-anchor="middle">a（原值 9）</text>
+  <text x="148" y="278" font-size="56" font-weight="700" fill="#22344b" text-anchor="middle">180</text>
+  <rect x="318" y="196" width="94" height="50" rx="11" fill="#e1ecf8" stroke="#7fa3cc" stroke-width="2.5"/>
+  <text x="365" y="232" font-size="36" font-weight="700" fill="#1f4f85" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">p</text>
+  <path d="M314 221 L252.5 221" fill="none" stroke="#1f4f85" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-1f4f85)"/>
+  <rect x="318" y="270" width="94" height="50" rx="11" fill="#fffdf9" stroke="#9ebfb1" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <text x="365" y="306" font-size="34" font-weight="700" fill="#205c4c" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">a1</text>
+  <path d="M314 295 L252.5 295" fill="none" stroke="#1f4f85" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-1f4f85)"/>
+  <text x="52" y="348" font-size="30" font-weight="600" fill="#22344b" text-anchor="start">*a1 *= 20 → a = 180</text>
+  <text x="52" y="392" font-size="28" font-weight="400" fill="#526071" text-anchor="start">a1 只是 p 的副本，仍指向 a</text>
+  <text x="52" y="430" font-size="28" font-weight="400" fill="#526071" text-anchor="start">p 的指向不变</text>
+  <rect x="462" y="122" width="408" height="358" rx="20" fill="#fffdf9" stroke="#d5cbb9" stroke-width="2.5"/>
+  <text x="484" y="170" font-size="32" font-weight="400" fill="#22344b" text-anchor="start"><tspan fill="#7a5112" font-weight="700">② </tspan><tspan fill="#7a5112" font-weight="700" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">newvar2(int *&amp; a2)</tspan></text>
+  <rect x="482" y="186" width="200" height="80" rx="13" fill="#f0ede6" stroke="#cbc4b6" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <text x="582" y="226" font-size="36" font-weight="700" fill="#5f6b79" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">a = 180</text>
+  <text x="582" y="255" font-size="26" font-weight="400" fill="#526071" text-anchor="middle">p 不再指向它</text>
+  <line x1="560" y1="270" x2="560" y2="330" stroke="#923f29" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M550 289 L570 309 M570 289 L550 309" fill="none" stroke="#923f29" stroke-width="4" stroke-linecap="round"/>
+  <text x="584" y="309" font-size="30" font-weight="700" fill="#923f29" text-anchor="start">已断开</text>
+  <rect x="482" y="330" width="140" height="64" rx="12" fill="#fbf1df" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="552" y="372" font-size="32" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">p ≡ a2</text>
+  <rect x="718" y="326" width="138" height="76" rx="12" fill="#f4e4c5" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="787" y="358" font-size="26" font-weight="500" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">new int</text>
+  <text x="787" y="396" font-size="42" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">10</text>
+  <path d="M626 364 L711.5 364" fill="none" stroke="#a8762f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-a8762f)"/>
+  <text x="670" y="348" font-size="28" font-weight="700" fill="#7a5112" text-anchor="middle">改指</text>
+  <text x="484" y="436" font-size="29" font-weight="600" fill="#22344b" text-anchor="start">a2 = new int(10) 改写 p</text>
+  <text x="484" y="467" font-size="27" font-weight="400" fill="#526071" text-anchor="start">a 留在栈上，但 p 不再指向它</text>
+  <rect x="30" y="496" width="840" height="88" rx="16" fill="#fffdf9" stroke="#d5cbb9" stroke-width="2.5"/>
+  <text x="52" y="532" font-size="32" font-weight="400" fill="#22344b" text-anchor="start"><tspan fill="#205c4c" font-weight="700">① 输出　</tspan><tspan font-weight="600" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">9 → *a1 = 180 → 180</tspan></text>
+  <text x="52" y="570" font-size="32" font-weight="400" fill="#22344b" text-anchor="start"><tspan fill="#7a5112" font-weight="700">② 输出　</tspan><tspan font-weight="600" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">*a2 = 10 → 10</tspan></text>
+</svg>

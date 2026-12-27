@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="fig-title fig-desc" font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#22344b">
+  <title id="fig-title">并列行最大：只查第一列会漏掉鞍点</title>
+  <desc id="fig-desc">2×2 反例：行 0 的两个 5 并列最大，真正鞍点是 (0,1)：它既是行最大又是列 1 最小（5 &lt; 6）。参考程序第 0 行用严格 &gt; 只记下首个最大值所在的 col = 0；检查列 0 时发现 1 &lt; 5，判定不是列最小。第 1 行最大值为 6（列 1），检查列 1 时发现 a[0][1] = 5 &lt; 6，也失败；函数返回 (-1, -1)，主函数输出“没有鞍点”，漏掉了 (0,1)。</desc>
+  <defs></defs>
+  <rect width="900" height="600" fill="#fbf9f5"/>
+  <text x="34" y="56" font-size="50" font-weight="700" fill="#22344b" text-anchor="start">并列行最大：只查第一列会漏掉鞍点</text>
+  <text x="35" y="100" font-size="36" font-weight="400" fill="#526071" text-anchor="start">反例：鞍点在 (0,1)，程序却输出“没有鞍点”</text>
+  <text x="146" y="148" font-size="30" font-weight="600" fill="#526071" text-anchor="middle">列 0</text>
+  <text x="268" y="148" font-size="30" font-weight="600" fill="#526071" text-anchor="middle">列 1</text>
+  <text x="72" y="233" font-size="30" font-weight="600" fill="#526071" text-anchor="end">行 0</text>
+  <text x="72" y="355" font-size="30" font-weight="600" fill="#526071" text-anchor="end">行 1</text>
+  <rect x="90" y="166" width="112" height="112" rx="14" fill="#e1ecf8" stroke="#7fa3cc" stroke-width="3"/>
+  <text x="146" y="238" font-size="46" font-weight="700" fill="#1f4f85" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">5</text>
+  <rect x="212" y="166" width="112" height="112" rx="14" fill="#f4e4c5" stroke="#b5853e" stroke-width="3"/>
+  <text x="268" y="238" font-size="46" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">5</text>
+  <rect x="90" y="288" width="112" height="112" rx="14" fill="#fffdf9" stroke="#d5cbb9" stroke-width="3"/>
+  <text x="146" y="360" font-size="46" font-weight="700" fill="#22344b" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">1</text>
+  <rect x="212" y="288" width="112" height="112" rx="14" fill="#fffdf9" stroke="#d5cbb9" stroke-width="3"/>
+  <text x="268" y="360" font-size="46" font-weight="700" fill="#22344b" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">6</text>
+  <text x="207" y="434" font-size="29" font-weight="700" fill="#1f4f85" text-anchor="middle">程序只检查 (0,0)</text>
+  <text x="207" y="472" font-size="29" font-weight="700" fill="#7a5112" text-anchor="middle">真鞍点 (0,1) 被漏掉</text>
+  <rect x="356" y="132" width="514" height="346" rx="20" fill="#fffdf9" stroke="#d5cbb9" stroke-width="2.5"/>
+  <text x="380" y="178" font-size="34" font-weight="700" fill="#22344b" text-anchor="start">参考程序的实际路径</text>
+  <circle cx="400" cy="218" r="17" fill="#f4e4c5" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="400" y="228" font-size="29" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">1</text>
+  <text x="430" y="228" font-size="32" font-weight="700" fill="#22344b" text-anchor="start">行 0：最大值 5（并列）</text>
+  <text x="430" y="264" font-size="28" font-weight="400" fill="#923f29" text-anchor="start">严格 &gt; 只保留第一个：col = 0</text>
+  <circle cx="400" cy="300" r="17" fill="#f4e4c5" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="400" y="310" font-size="29" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">2</text>
+  <text x="430" y="310" font-size="32" font-weight="700" fill="#22344b" text-anchor="start">查列 0：下方是 1</text>
+  <text x="430" y="346" font-size="28" font-weight="400" fill="#923f29" text-anchor="start">1 &lt; 5 → 不是列最小，本行无解</text>
+  <circle cx="400" cy="382" r="17" fill="#f4e4c5" stroke="#b5853e" stroke-width="2.5"/>
+  <text x="400" y="392" font-size="29" font-weight="700" fill="#7a5112" text-anchor="middle" font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace">3</text>
+  <text x="430" y="392" font-size="32" font-weight="700" fill="#22344b" text-anchor="start">行 1：最大值 6（列 1）</text>
+  <text x="430" y="428" font-size="28" font-weight="400" fill="#923f29" text-anchor="start">列 1 中 a[0][1] = 5 &lt; 6 → 也失败</text>
+  <rect x="30" y="492" width="840" height="94" rx="16" fill="#f9ece4" stroke="#e2c5b3" stroke-width="2.5"/>
+  <text x="54" y="528" font-size="30" font-weight="700" fill="#923f29" text-anchor="start">程序结果：返回 (-1, -1)，输出“没有鞍点”</text>
+  <text x="54" y="564" font-size="30" font-weight="400" fill="#22344b" text-anchor="start"><tspan fill="#7a5112" font-weight="700">漏掉 (0,1)：</tspan><tspan fill="#22344b" font-weight="600">行 0 并列最大，又是列 1 最小（5 &lt; 6）</tspan></text>
+</svg>

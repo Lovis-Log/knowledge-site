@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="510" viewBox="0 0 840 510" role="img" font-family="Segoe UI, Microsoft YaHei, sans-serif"><title>同一个任务，怎么会选了两次？</title><desc>任务占 3 GB、收益 4 元。更新 dp[6] 时，读到哪个 dp[3]？</desc>
+<rect x="0" y="0" width="840" height="510" rx="0" fill="#fbf9f5" stroke="none" stroke-width="2"/>
+<text x="36" y="56" text-anchor="start" fill="#20324b" font-size="39" font-weight="700">同一个任务，怎么会选了两次？</text>
+<text x="37" y="101" text-anchor="start" fill="#536478" font-size="26" font-weight="500">任务占 3 GB、收益 4 元。更新 dp[6] 时，读到哪个 dp[3]？</text>
+<rect x="32" y="134" width="378" height="346" rx="18" fill="#e3f0e9" stroke="#bed6cb" stroke-width="2"/>
+<text x="221" y="184" text-anchor="middle" fill="#17604f" font-size="31" font-weight="700">倒序 · 先算容量 6</text>
+<text x="116" y="241" text-anchor="middle" fill="#20324b" font-size="29" font-weight="650">dp[3]</text>
+<rect x="62" y="260" width="108" height="70" rx="12" fill="#fffefa" stroke="#bed6cb" stroke-width="2"/>
+<text x="116" y="310" text-anchor="middle" fill="#17604f" font-size="42" font-weight="700">3</text>
+<text x="326" y="241" text-anchor="middle" fill="#20324b" font-size="29" font-weight="650">dp[6]</text>
+<rect x="272" y="260" width="108" height="70" rx="12" fill="#17604f" stroke="none" stroke-width="2"/>
+<text x="326" y="310" text-anchor="middle" fill="#fffefa" font-size="42" font-weight="700">7</text>
+<path d="M185 304H257m-12-11 12 11 -12 11" stroke="#17604f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="221" y="284" text-anchor="middle" fill="#17604f" font-size="28" font-weight="700">+ 4</text>
+<text x="221" y="392" text-anchor="middle" fill="#20324b" font-size="27" font-weight="550">读到上一轮的 3</text>
+<text x="221" y="442" text-anchor="middle" fill="#17604f" font-size="28" font-weight="700">两个任务各用一次</text>
+<rect x="430" y="134" width="378" height="346" rx="18" fill="#f8e8df" stroke="#e4c6b6" stroke-width="2"/>
+<text x="619" y="184" text-anchor="middle" fill="#983e27" font-size="31" font-weight="700">正序 · 先改容量 3</text>
+<text x="514" y="241" text-anchor="middle" fill="#20324b" font-size="29" font-weight="650">dp[3]</text>
+<rect x="460" y="260" width="108" height="70" rx="12" fill="#fffefa" stroke="#e4c6b6" stroke-width="2"/>
+<text x="514" y="310" text-anchor="middle" fill="#983e27" font-size="42" font-weight="700">4</text>
+<text x="724" y="241" text-anchor="middle" fill="#20324b" font-size="29" font-weight="650">dp[6]</text>
+<rect x="670" y="260" width="108" height="70" rx="12" fill="#983e27" stroke="none" stroke-width="2"/>
+<text x="724" y="310" text-anchor="middle" fill="#fffefa" font-size="42" font-weight="700">8</text>
+<path d="M583 304H655m-12-11 12 11 -12 11" stroke="#983e27" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="619" y="284" text-anchor="middle" fill="#983e27" font-size="28" font-weight="700">+ 4</text>
+<text x="619" y="392" text-anchor="middle" fill="#20324b" font-size="27" font-weight="550">读到本轮刚写的 4</text>
+<text x="619" y="442" text-anchor="middle" fill="#983e27" font-size="28" font-weight="700">同一个任务用了两次</text>
+</svg>

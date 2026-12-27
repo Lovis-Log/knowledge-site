@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="568" viewBox="0 0 840 568" role="img" font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#20324b">
+<title>有序插入：先接后继，再接前驱</title>
+<desc>有序单链表在 3 与 7 之间插入新结点 5。插入前 pre 指向 3，p 指向 7，temp 是新结点 5，3 仍直接指向 7。第一步 temp-&gt;next = p，让 5 先接上后继 7；第二步 pre-&gt;next = temp，让 3 改指 5，链表变为 3、5、7、12。若已有 5 则直接返回，若 pre 为空则改 head = temp。</desc>
+<defs><marker id="ah-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#20324b"/></marker><marker id="ah-gold" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b07a24"/></marker><marker id="ah-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#17604f"/></marker><marker id="ah-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#536478"/></marker></defs>
+<rect x="0" y="0" width="840" height="568" rx="0" fill="#fbf9f5" stroke="none"/>
+<text x="36" y="47" fill="#20324b" font-size="39" font-weight="700">有序插入：先接后继，再接前驱</text>
+<text x="37" y="88" fill="#536478" font-size="26" font-weight="500">在 3 与 7 之间插入 5：pre 停在 3，p 停在 7，temp 是新结点 5</text>
+<g transform="translate(0,104)">
+<rect x="24" y="0" width="792" height="136" rx="16" fill="#f4f1ea" stroke="#e2dccd" stroke-width="2"/>
+<text x="42" y="28" fill="#20324b" font-size="28" font-weight="700">插入前：先找 pre 与 p</text>
+<text x="798" y="28" text-anchor="end" fill="#536478" font-size="25" font-weight="700">5 还没有接进链表</text>
+<rect x="118" y="60" width="58" height="32" rx="9" fill="#eef1f4" stroke="#b9c4d0" stroke-width="2"/>
+<text x="147" y="84" text-anchor="middle" fill="#20324b" font-size="23" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">head</text>
+<line x1="178" y1="76" x2="202" y2="76" stroke="#20324b" stroke-width="3.0" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+<rect x="204" y="52" width="76" height="48" rx="10" fill="#fffefa" stroke="#cfc6b6" stroke-width="2"/>
+<line x1="248" y1="59" x2="248" y2="93" stroke="#d9d1c2" stroke-width="1.6" stroke-linecap="round"/>
+<text x="226" y="86" text-anchor="middle" fill="#20324b" font-size="31" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">3</text>
+<rect x="314" y="52" width="76" height="48" rx="10" fill="#fffefa" stroke="#b07a24" stroke-width="2.6"/>
+<line x1="358" y1="59" x2="358" y2="93" stroke="#d9b26a" stroke-width="1.6" stroke-linecap="round"/>
+<text x="336" y="86" text-anchor="middle" fill="#7a5112" font-size="31" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">5</text>
+<rect x="424" y="52" width="76" height="48" rx="10" fill="#fffefa" stroke="#cfc6b6" stroke-width="2"/>
+<line x1="468" y1="59" x2="468" y2="93" stroke="#d9d1c2" stroke-width="1.6" stroke-linecap="round"/>
+<text x="446" y="86" text-anchor="middle" fill="#20324b" font-size="31" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">7</text>
+<rect x="534" y="52" width="76" height="48" rx="10" fill="#fffefa" stroke="#cfc6b6" stroke-width="2"/>
+<line x1="578" y1="59" x2="578" y2="93" stroke="#d9d1c2" stroke-width="1.6" stroke-linecap="round"/>
+<text x="556" y="86" text-anchor="middle" fill="#20324b" font-size="31" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">12</text>
+<line x1="242" y1="103" x2="242" y2="108" stroke="#b07a24" stroke-width="2.4" stroke-linecap="round"/>
+<text x="242" y="126" text-anchor="middle" fill="#8a5a12" font-size="26" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">pre</text>
+<line x1="352" y1="103" x2="352" y2="108" stroke="#b07a24" stroke-width="2.4" stroke-linecap="round"/>
+<text x="352" y="126" text-anchor="middle" fill="#8a5a12" font-size="26" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">temp</text>
+<line x1="462" y1="103" x2="462" y2="108" stroke="#b07a24" stroke-width="2.4" stroke-linecap="round"/>
+<text x="462" y="126" text-anchor="middle" fill="#8a5a12" font-size="26" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">p</text>
+<path d="M281 76 C308 28 396 28 423 76" stroke="#20324b" stroke-width="2.8" fill="none" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+<line x1="501" y1="76" x2="532" y2="76" stroke="#20324b" stroke-width="3.0" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+<line x1="611" y1="76" x2="634" y2="76" stroke="#20324b" stroke-width="3.0" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+<text x="641" y="84" fill="#536478" font-size="24" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">NULL</text>
+</g>
+<g transform="translate(0,248)">
+<rect x="24" y="0" width="792" height="136" rx="16" fill="#f9efdc" stroke="#d9b26a" stroke-width="2"/>
+<text x="42" y="28" fill="#8a5a12" font-size="28" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">① temp-&gt;next = p;</text>
+<text x="798" y="28" text-anchor="end" fill="#8a5a12" font-size="25" font-weight="700">先接后继：5 指向 7</text>
+<rect x="118" y="60" width="58" height="32" rx="9" fill="#eef1f4" stroke="#b9c4d0" stroke-width="2"/>
+<text x="147" y="84" text-anchor="middle" fill="#20324b" font-size="23" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">head</text>
+<line x1="178" y1="76" x2="202" y2="76" stroke="#20324b" stroke-width="3.0" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+<rect x="204" y="52" width="76" height="48" rx="10" fill="#fffefa" stroke="#cfc6b6" stroke-width="2"/>
+<line x1="248" y1="59" x2="248" y2="93" stroke="#d9d1c2" stroke-width="1.6" stroke-linecap="round"/>
+<text x="226" y="86" text-anchor="middle" fill="#20324b" font-size="31" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">3</text>
+<rect x="314" y="52" width="76" height="48" rx="10" fill="#fffefa" stroke="#b07a24" stroke-width="2.6"/>
+<line x1="358" y1="59" x2="358" y2="93" stroke="#d9b26a" stroke-width="1.6" stroke-linecap="round"/>
+<text x="336" y="86" text-anchor="middle" fill="#7a5112" font-size="31" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">5</text>
+<rect x="424" y="52" width="76" height="48" rx="10" fill="#fffefa" stroke="#cfc6b6" stroke-width="2"/>
+<line x1="468" y1="59" x2="468" y2="93" stroke="#d9d1c2" stroke-width="1.6" stroke-linecap="round"/>
+<text x="446" y="86" text-anchor="middle" fill="#20324b" font-size="31" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">7</text>
+<rect x="534" y="52" width="76" height="48" rx="10" fill="#fffefa" stroke="#cfc6b6" stroke-width="2"/>
+<line x1="578" y1="59" x2="578" y2="93" stroke="#d9d1c2" stroke-width="1.6" stroke-linecap="round"/>
+<text x="556" y="86" text-anchor="middle" fill="#20324b" font-size="31" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">12</text>
+<line x1="242" y1="103" x2="242" y2="108" stroke="#b07a24" stroke-width="2.4" stroke-linecap="round"/>
+<text x="242" y="126" text-anchor="middle" fill="#8a5a12" font-size="26" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">pre</text>
+<line x1="352" y1="103" x2="352" y2="108" stroke="#b07a24" stroke-width="2.4" stroke-linecap="round"/>
+<text x="352" y="126" text-anchor="middle" fill="#8a5a12" font-size="26" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">temp</text>
+<line x1="462" y1="103" x2="462" y2="108" stroke="#b07a24" stroke-width="2.4" stroke-linecap="round"/>
+<text x="462" y="126" text-anchor="middle" fill="#8a5a12" font-size="26" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">p</text>
+<path d="M281 76 C308 28 396 28 423 76" stroke="#20324b" stroke-width="2.8" fill="none" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+<line x1="501" y1="76" x2="532" y2="76" stroke="#20324b" stroke-width="3.0" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+<line x1="611" y1="76" x2="634" y2="76" stroke="#20324b" stroke-width="3.0" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+<text x="641" y="84" fill="#536478" font-size="24" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">NULL</text>
+<line x1="391" y1="76" x2="422" y2="76" stroke="#b07a24" stroke-width="4.4" stroke-linecap="round" marker-end="url(#ah-gold)"/>
+</g>
+<g transform="translate(0,392)">
+<rect x="24" y="0" width="792" height="136" rx="16" fill="#e3f0e9" stroke="#bed6cb" stroke-width="2"/>
+<text x="42" y="28" fill="#17604f" font-size="28" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">② pre-&gt;next = temp;</text>
+<text x="798" y="28" text-anchor="end" fill="#17604f" font-size="25" font-weight="700">再接前驱：3 改指 5，完成</text>
+<rect x="118" y="60" width="58" height="32" rx="9" fill="#eef1f4" stroke="#b9c4d0" stroke-width="2"/>
+<text x="147" y="84" text-anchor="middle" fill="#20324b" font-size="23" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">head</text>
+<line x1="178" y1="76" x2="202" y2="76" stroke="#20324b" stroke-width="3.0" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+<rect x="204" y="52" width="76" height="48" rx="10" fill="#fffefa" stroke="#cfc6b6" stroke-width="2"/>
+<line x1="248" y1="59" x2="248" y2="93" stroke="#d9d1c2" stroke-width="1.6" stroke-linecap="round"/>
+<text x="226" y="86" text-anchor="middle" fill="#20324b" font-size="31" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">3</text>
+<rect x="314" y="52" width="76" height="48" rx="10" fill="#fffefa" stroke="#b07a24" stroke-width="2.6"/>
+<line x1="358" y1="59" x2="358" y2="93" stroke="#d9b26a" stroke-width="1.6" stroke-linecap="round"/>
+<text x="336" y="86" text-anchor="middle" fill="#7a5112" font-size="31" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">5</text>
+<rect x="424" y="52" width="76" height="48" rx="10" fill="#fffefa" stroke="#cfc6b6" stroke-width="2"/>
+<line x1="468" y1="59" x2="468" y2="93" stroke="#d9d1c2" stroke-width="1.6" stroke-linecap="round"/>
+<text x="446" y="86" text-anchor="middle" fill="#20324b" font-size="31" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">7</text>
+<rect x="534" y="52" width="76" height="48" rx="10" fill="#fffefa" stroke="#cfc6b6" stroke-width="2"/>
+<line x1="578" y1="59" x2="578" y2="93" stroke="#d9d1c2" stroke-width="1.6" stroke-linecap="round"/>
+<text x="556" y="86" text-anchor="middle" fill="#20324b" font-size="31" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">12</text>
+<line x1="242" y1="103" x2="242" y2="108" stroke="#b07a24" stroke-width="2.4" stroke-linecap="round"/>
+<text x="242" y="126" text-anchor="middle" fill="#8a5a12" font-size="26" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">pre</text>
+<line x1="352" y1="103" x2="352" y2="108" stroke="#b07a24" stroke-width="2.4" stroke-linecap="round"/>
+<text x="352" y="126" text-anchor="middle" fill="#8a5a12" font-size="26" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">temp</text>
+<line x1="462" y1="103" x2="462" y2="108" stroke="#b07a24" stroke-width="2.4" stroke-linecap="round"/>
+<text x="462" y="126" text-anchor="middle" fill="#8a5a12" font-size="26" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">p</text>
+<line x1="501" y1="76" x2="532" y2="76" stroke="#20324b" stroke-width="3.0" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+<line x1="611" y1="76" x2="634" y2="76" stroke="#20324b" stroke-width="3.0" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+<text x="641" y="84" fill="#536478" font-size="24" font-weight="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">NULL</text>
+<line x1="281" y1="76" x2="312" y2="76" stroke="#b07a24" stroke-width="4.4" stroke-linecap="round" marker-end="url(#ah-gold)"/>
+<line x1="391" y1="76" x2="422" y2="76" stroke="#b07a24" stroke-width="4.4" stroke-linecap="round" marker-end="url(#ah-gold)"/>
+</g>
+<text x="36" y="556" fill="#536478" font-size="24" font-weight="500">若已有 5 → return；pre == nullptr → head = temp（插在表头）</text>
+</svg>

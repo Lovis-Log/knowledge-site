@@ -271,8 +271,8 @@ test("favorites search filters books, articles and knowledge cards and expands m
       assert.ok(search, "favorites search input should exist");
       assert.equal(search.getAttribute("aria-label"), "Search favorites");
       assert.equal(search.getAttribute("data-ui-aria-zh"), "搜索收藏");
-      assert.equal(search.getAttribute("data-ui-placeholder-zh"), "搜索书名、文章或知识卡片");
-      assert.equal(search.getAttribute("data-ui-placeholder-en"), "Search books, articles or cards");
+      assert.equal(search.getAttribute("data-ui-placeholder-zh"), "搜索书名、文章、卡片或题目");
+      assert.equal(search.getAttribute("data-ui-placeholder-en"), "Search books, articles, cards or questions");
       assert.ok(document.querySelector('button[aria-label="Collapse all"]'));
 
       const bodyText = () => document.body.textContent ?? "";

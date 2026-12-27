@@ -2,7 +2,11 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { getAllBooks } from '../content/index';
 import { contentJson } from './content-json';
-const snapshot = Object.fromEntries(getAllBooks().flatMap(b => b.chapters.map(c => [`${b.slug}/${c.slug}`, { title: c.versions.zh?.title ?? c.versions.en?.title ?? c.slug, hash: createHash('sha256').update(contentJson({ versions: c.versions, translation: c.translation, sources: c.sources })).digest('hex') }])));
+// Question locations change independently of the authored text.
+function editorialVersions(versions: import("../content/types").Chapter["versions"]) {
+    return Object.fromEntries(Object.entries(versions).map(([lang, { questions: _questions, ...version }]) => [lang, version]));
+}
+const snapshot = Object.fromEntries(getAllBooks().flatMap(b => b.chapters.map(c => [`${b.slug}/${c.slug}`, { title: c.versions.zh?.title ?? c.versions.en?.title ?? c.slug, hash: createHash('sha256').update(contentJson({ versions: editorialVersions(c.versions), translation: c.translation, sources: c.sources })).digest('hex') }])));
 const file = 'content/update-snapshot.json';
 let previous: typeof snapshot = {};
 try {
