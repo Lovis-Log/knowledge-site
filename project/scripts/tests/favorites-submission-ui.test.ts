@@ -84,7 +84,7 @@ async function withDom(
   }
 }
 
-test("favorites collapse/expand-all icon toggles groups in both directions and keeps category filters working", async () => {
+test("favorites folds books by default and expand/collapse-all matches annotations while keeping filters working", async () => {
   const fetchMock = (async (input: RequestInfo | URL) => {
     const url = String(input);
     if (url === "/api/favorites") {
@@ -106,28 +106,30 @@ test("favorites collapse/expand-all icon toggles groups in both directions and k
 
       const toggleAll = () =>
         document.querySelector('button[aria-label="Collapse all"], button[aria-label="Expand all"]') as unknown as HTMLButtonElement;
+      const expandedButtons = () =>
+        [...document.querySelectorAll('button[aria-expanded]')] as unknown as HTMLButtonElement[];
       assert.ok(toggleAll(), "toggle-all button should exist");
-      assert.equal(toggleAll().getAttribute("aria-label"), "Collapse all");
-      assert.equal(toggleAll().getAttribute("data-ui-aria-zh"), "全部收起");
+      assert.equal(toggleAll().getAttribute("aria-label"), "Expand all");
+      assert.equal(toggleAll().getAttribute("data-ui-aria-zh"), "全部展开");
       assert.equal(toggleAll().textContent?.trim(), "", "toggle-all should be icon-only");
       assert.equal(toggleAll().querySelector("svg")?.getAttribute("aria-hidden"), "true");
       assert.equal(toggleAll().getAttribute("aria-disabled"), "false");
 
-      const group = document.querySelector('button[aria-expanded]') as unknown as HTMLButtonElement;
-      assert.equal(group.getAttribute("aria-expanded"), "true");
+      // Categories start open, individual books start collapsed.
+      assert.deepEqual(expandedButtons().map((btn) => btn.getAttribute("aria-expanded")), ["true", "false"]);
 
       await act(async () => { toggleAll().click(); });
       await flush();
-      assert.equal(group.getAttribute("aria-expanded"), "false");
-      assert.equal(toggleAll().getAttribute("aria-label"), "Expand all");
-      assert.equal(toggleAll().getAttribute("data-ui-aria-zh"), "全部展开");
-      assert.equal(toggleAll().getAttribute("aria-disabled"), "false");
-
-      await act(async () => { toggleAll().click(); });
-      await flush();
-      assert.equal(group.getAttribute("aria-expanded"), "true");
+      assert.deepEqual(expandedButtons().map((btn) => btn.getAttribute("aria-expanded")), ["true", "true"]);
       assert.equal(toggleAll().getAttribute("aria-label"), "Collapse all");
-      assert.equal(toggleAll().getAttribute("aria-disabled"), "false");
+      assert.equal(toggleAll().getAttribute("data-ui-aria-zh"), "全部收起");
+      assert.ok(document.body.textContent?.includes("测试书"));
+
+      // Collapse all only closes books and leaves the category open.
+      await act(async () => { toggleAll().click(); });
+      await flush();
+      assert.deepEqual(expandedButtons().map((btn) => btn.getAttribute("aria-expanded")), ["true", "false"]);
+      assert.equal(toggleAll().getAttribute("aria-label"), "Expand all");
 
       const filters = [...document.querySelectorAll('button[aria-pressed]')] as unknown as HTMLButtonElement[];
       const books = filters.find((button) => button.textContent?.includes("书籍"))!;
@@ -135,9 +137,9 @@ test("favorites collapse/expand-all icon toggles groups in both directions and k
       await act(async () => { books.click(); });
       await flush();
       assert.equal(books.getAttribute("aria-pressed"), "true");
-      assert.equal(document.querySelector('button[aria-expanded]')?.getAttribute("aria-expanded"), "true");
+      assert.deepEqual(expandedButtons().map((btn) => btn.getAttribute("aria-expanded")), ["true", "false"]);
       assert.equal(toggleAll().getAttribute("aria-disabled"), "false");
-      assert.ok(document.body.textContent?.includes("unknown-book"));
+      assert.ok(document.body.textContent?.includes("测试书"));
 
       const articles = [...document.querySelectorAll('button[aria-pressed]')]
         .find((button) => button.textContent?.includes("文章")) as unknown as HTMLButtonElement;
@@ -149,8 +151,17 @@ test("favorites collapse/expand-all icon toggles groups in both directions and k
       const all = filters.find((button) => button.textContent?.includes("全部"))!;
       await act(async () => { all.click(); });
       await flush();
-      assert.equal(document.querySelector('button[aria-expanded]')?.getAttribute("aria-expanded"), "true");
+      assert.deepEqual(expandedButtons().map((btn) => btn.getAttribute("aria-expanded")), ["true", "false"]);
       assert.equal(toggleAll().getAttribute("aria-disabled"), "false");
+
+      // Searching expands the matching book automatically.
+      const search = document.querySelector('input[type="search"]') as unknown as HTMLInputElement;
+      await act(async () => {
+        Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")!.set!.call(search, "测试");
+        search.dispatchEvent(new window.Event("input", { bubbles: true }) as unknown as Event);
+      });
+      await flush();
+      assert.deepEqual(expandedButtons().map((btn) => btn.getAttribute("aria-expanded")), ["true", "true"]);
     });
   } finally {
     globalThis.fetch = previousFetch;

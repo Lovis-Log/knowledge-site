@@ -1,10 +1,12 @@
 "use client";
 
 import { ReaderLink as Link } from "@/components/navigation-feedback";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import type { Book, Chapter } from "@/content/types";
 import { api } from "@/lib/api";
 import { bookTitle } from "@/lib/book-titles";
 import { FAVORITE_CARD_KIND_LABELS, type FavoriteCardItem } from "@/lib/favorite-cards";
+import type { FavoriteCardContent } from "@/lib/favorite-card-content";
 import {
   cardCompositeKey,
   fetchFavoriteCards,
@@ -14,8 +16,10 @@ import {
 import { uiLabel, uiPlaceholder } from "@/lib/ui-language";
 import { InlineMarkdown } from "./markdown";
 import { DestinationIcon, PageHeading } from "./page-heading";
-import { groupLibrary, LibraryGroup, Volume, type Shelf } from "./personal-library";
+import { BookCover3D, groupLibrary, LibraryGroup, type Shelf } from "./personal-library";
 import styles from "./personal-library.module.css";
+import local from "./favorites.module.css";
+import { SavedKnowledgeCard } from "./favorite-card-content";
 import { QuestionReview } from "./question-review";
 import { RocketLoader } from "./rocket-loader";
 import { isAuthError, SessionRecovery, toError } from "./session-recovery";
@@ -157,6 +161,143 @@ function Star({
   );
 }
 
+function useFavoriteFold({
+  defaultOpen,
+  forceOpen,
+  collapseSignal,
+  expandSignal,
+  onOpenChange,
+}: {
+  defaultOpen: boolean;
+  forceOpen?: boolean;
+  collapseSignal?: number;
+  expandSignal?: number;
+  onOpenChange?: (open: boolean) => void;
+}) {
+  const [open, setOpen] = useState(() => (forceOpen ? true : defaultOpen));
+  const prevForceOpen = useRef(Boolean(forceOpen));
+  const prevCollapse = useRef(collapseSignal);
+  const prevExpand = useRef(expandSignal);
+  const onOpenChangeRef = useRef(onOpenChange);
+  onOpenChangeRef.current = onOpenChange;
+
+  useEffect(() => {
+    if (forceOpen && !prevForceOpen.current) setOpen(true);
+    else if (!forceOpen && prevForceOpen.current) setOpen(defaultOpen);
+    prevForceOpen.current = Boolean(forceOpen);
+  }, [forceOpen, defaultOpen]);
+
+  useEffect(() => {
+    if (collapseSignal !== undefined && collapseSignal !== prevCollapse.current) {
+      prevCollapse.current = collapseSignal;
+      setOpen(false);
+    }
+  }, [collapseSignal]);
+
+  useEffect(() => {
+    if (expandSignal !== undefined && expandSignal !== prevExpand.current) {
+      prevExpand.current = expandSignal;
+      setOpen(true);
+    }
+  }, [expandSignal]);
+
+  useEffect(() => {
+    onOpenChangeRef.current?.(open);
+  }, [open]);
+
+  useEffect(() => () => { onOpenChangeRef.current?.(false); }, []);
+
+  return [open, setOpen] as const;
+}
+
+function FavoriteBookFold({
+  book,
+  slug,
+  eager = false,
+  titlePrefix,
+  action,
+  meta,
+  defaultOpen = false,
+  forceOpen,
+  collapseSignal,
+  expandSignal,
+  onOpenChange,
+  children,
+}: {
+  book?: Book;
+  slug: string;
+  eager?: boolean;
+  titlePrefix?: ReactNode;
+  action?: ReactNode;
+  meta?: ReactNode;
+  defaultOpen?: boolean;
+  forceOpen?: boolean;
+  collapseSignal?: number;
+  expandSignal?: number;
+  onOpenChange?: (open: boolean) => void;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useFavoriteFold({
+    defaultOpen,
+    forceOpen,
+    collapseSignal,
+    expandSignal,
+    onOpenChange,
+  });
+  const title = book ? <UiText {...bookTitle(book)} /> : slug;
+
+  return (
+    <div className={styles.bookVolume} data-open={open}>
+      <div className={styles.bookVolumeHead}>
+        {book && (
+          <div
+            className={`${styles.cover} ${styles.bookCoverHit}`}
+            aria-hidden="true"
+            onClick={() => setOpen((prev) => !prev)}
+          >
+            <BookCover3D book={book} eager={eager} />
+          </div>
+        )}
+        <div role="heading" aria-level={3} className={styles.bookHeadingSlot}>
+          <button
+            type="button"
+            data-flat-control=""
+            className={styles.bookToggle}
+            aria-expanded={open}
+            onClick={() => setOpen((prev) => !prev)}
+          >
+            <span className={styles.bookToggleText}>
+              <span className={`${styles.bookToggleTitle} ${local.bookTitleRow}`}>
+                {titlePrefix}
+                {title}
+              </span>
+              {meta && <span className={styles.bookToggleMeta}>{meta}</span>}
+            </span>
+            <svg
+              className={styles.bookChevron}
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="m5 2 6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+        {action && <div className={local.bookAction}>{action}</div>}
+      </div>
+      <div className={styles.bookReveal} inert={!open} data-open={open}>
+        <div className={styles.bookRevealInner}>
+          <div className={styles.bookArticles}>{children}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
   const [filter, setFilter] = useState<FilterKind>("all");
   const [bookFilter, setBookFilter] = useState<string>("all");
@@ -173,6 +314,7 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
   const [expandSignal, setExpandSignal] = useState(0);
   const [openKeys, setOpenKeys] = useState<Set<string>>(() => new Set());
   const writing = useRef(false);
+  const chapterCache = useRef<Map<string, Promise<Map<string, FavoriteCardContent>>>>(new Map());
   const reportOpen = useCallback((key: string, open: boolean) => {
     setOpenKeys((prev) => {
       if (open ? prev.has(key) : !prev.has(key)) return prev;
@@ -181,6 +323,24 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
       else next.delete(key);
       return next;
     });
+  }, []);
+  const loadCardContents = useCallback((account: string, book: string, chapter: string) => {
+    const key = `${account}\u0000${book}\u0000${chapter}`;
+    const cached = chapterCache.current.get(key);
+    if (cached) return cached;
+    const request = api<Chapter>(
+      `/api/content/chapters/${encodeURIComponent(book)}/${encodeURIComponent(chapter)}`,
+    )
+      .then(async (data) => {
+        const { indexFavoriteCardContents } = await import("@/lib/favorite-card-content");
+        return indexFavoriteCardContents(data, book);
+      })
+      .catch((caught: unknown) => {
+        chapterCache.current.delete(key);
+        throw caught;
+      });
+    chapterCache.current.set(key, request);
+    return request;
   }, []);
 
   useEffect(() => {
@@ -193,6 +353,8 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
       setFailed(null);
       setBookFilter("all");
       setQuery("");
+      setOpenKeys(new Set());
+      chapterCache.current.clear();
       retry((value) => value + 1);
     };
     let cardRequest = 0;
@@ -565,9 +727,7 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                 count={groupCount}
                 defaultOpen={true}
                 forceOpen={searching}
-                collapseSignal={collapseSignal}
                 expandSignal={expandSignal}
-                onOpenChange={(open) => reportOpen(`${filter}:${bookFilter}:${slug}`, open)}
               >
                 {[...books].map(([key, { book, items: entries }], bookIndex) => {
                   const favorites = entries.filter(
@@ -578,16 +738,46 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                   );
                   const savedBook = favorites.find((entry) => !entry.item.chapter)?.item;
                   const savedArticles = favorites.filter((entry) => entry.item.chapter).map((entry) => entry.item);
+                  const articleCount = savedArticles.length;
+                  const cardCount = volumeCards.length;
+                  const bookKey = `book:${key}`;
+                  const bookOpen = openKeys.has(bookKey);
 
                   return (
-                    <Volume
+                    <FavoriteBookFold
                       key={key}
                       book={book}
                       slug={key}
                       eager={groupIndex === 0 && bookIndex < 4}
-                      titlePrefix={savedBook ? <span className={styles.typeTag}><UiText zh="书籍" en="Book" /></span> : undefined}
+                      defaultOpen={false}
+                      forceOpen={searching}
+                      collapseSignal={collapseSignal}
+                      expandSignal={expandSignal}
+                      onOpenChange={(open) => reportOpen(bookKey, open)}
                       action={savedBook && starFavorite(savedBook)}
+                      meta={
+                        <UiText
+                          zh={`${articleCount} 篇文章 · ${cardCount} 张卡片`}
+                          en={`${articleCount} ${articleCount === 1 ? "article" : "articles"} · ${cardCount} ${cardCount === 1 ? "card" : "cards"}`}
+                        />
+                      }
                     >
+                      {savedBook && (
+                        <div className={`${styles.row} ${styles.articleRow}`} key="book">
+                          <div className={styles.articleMain}>
+                            <span className={styles.typeTag}><UiText zh="书籍" en="Book" /></span>
+                            {savedBook.href && savedBook.title ? (
+                              <Link prefetch={false} href={savedBook.href} className={styles.articleLink}>
+                                <UiText {...savedBook.title} />
+                              </Link>
+                            ) : (
+                              <span className={styles.articleUnavailable}>
+                                <UiText zh="内容已下架" en="Content unavailable" />
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      )}
                       {savedArticles.map((item) => (
                         <div className={`${styles.row} ${styles.articleRow}`} key={`art:${item.chapter}`}>
                           <div className={styles.articleMain}>
@@ -654,26 +844,29 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                                   </div>
                                   {starCard(card, isQuestion)}
                                 </div>
-                                <div className={styles.cardTitle}>
-                                  <InlineMarkdown>{card.cardTitle}</InlineMarkdown>
-                                </div>
                                 {isQuestion ? (
-                                  <QuestionReview
-                                    account={account}
-                                    book={card.book}
-                                    chapter={card.chapter}
-                                    cardKey={card.cardKey}
-                                    available={card.available}
-                                    excerpt={showExcerpt ? card.excerpt : ""}
-                                    action={goAction}
-                                  />
+                                  <>
+                                    <div className={styles.cardTitle}>
+                                      <InlineMarkdown>{card.cardTitle}</InlineMarkdown>
+                                    </div>
+                                    <QuestionReview
+                                      account={account}
+                                      book={card.book}
+                                      chapter={card.chapter}
+                                      cardKey={card.cardKey}
+                                      available={card.available}
+                                      excerpt={showExcerpt ? card.excerpt : ""}
+                                      action={goAction}
+                                    />
+                                  </>
                                 ) : (
                                   <>
-                                    {showExcerpt && (
-                                      <p className={styles.cardExcerpt}>
-                                        <InlineMarkdown>{card.excerpt}</InlineMarkdown>
-                                      </p>
-                                    )}
+                                    <SavedKnowledgeCard
+                                      account={account}
+                                      card={card}
+                                      expanded={bookOpen}
+                                      loadContents={loadCardContents}
+                                    />
                                     <div className={styles.savedCardFoot}>{goAction}</div>
                                   </>
                                 )}
@@ -682,7 +875,7 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                           })}
                         </div>
                       )}
-                    </Volume>
+                    </FavoriteBookFold>
                   );
                 })}
               </LibraryGroup>

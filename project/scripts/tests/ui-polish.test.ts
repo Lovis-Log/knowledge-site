@@ -273,14 +273,16 @@ test("favorites search filters books, articles and knowledge cards and expands m
       assert.equal(search.getAttribute("data-ui-aria-zh"), "搜索收藏");
       assert.equal(search.getAttribute("data-ui-placeholder-zh"), "搜索书名、文章、卡片或题目");
       assert.equal(search.getAttribute("data-ui-placeholder-en"), "Search books, articles, cards or questions");
-      assert.ok(document.querySelector('button[aria-label="Collapse all"]'));
+      assert.ok(document.querySelector('button[aria-label="Expand all"]'));
+      const bookToggle = () => document.querySelectorAll('button[aria-expanded]')[1] as unknown as HTMLButtonElement;
+      assert.equal(bookToggle().getAttribute("aria-expanded"), "false");
 
       const bodyText = () => document.body.textContent ?? "";
       assert.ok(bodyText().includes("序列与收敛"));
       assert.ok(bodyText().includes("夹逼定理"));
       assert.ok(bodyText().includes("孤立卡片"));
 
-      // Collapse the matching group first, then search; matching groups auto-expand.
+      // Collapse the matching group first, then search; matching groups and books auto-expand.
       const group = document.querySelector('button[aria-expanded]') as unknown as HTMLButtonElement;
       await act(async () => { group.click(); });
       await flush();
@@ -289,6 +291,7 @@ test("favorites search filters books, articles and knowledge cards and expands m
       await typeInto(window, search, "test book");
       await flush();
       assert.equal(group.getAttribute("aria-expanded"), "true");
+      assert.equal(bookToggle().getAttribute("aria-expanded"), "true");
       assert.ok(bodyText().includes("序列与收敛"), "article in matching book stays visible");
       assert.ok(bodyText().includes("夹逼定理"), "card in matching book stays visible");
       assert.equal(bodyText().includes("孤立卡片"), false, "card from another book is filtered out");
@@ -315,6 +318,7 @@ test("favorites search filters books, articles and knowledge cards and expands m
       assert.ok(bodyText().includes("夹逼定理"));
       assert.ok(bodyText().includes("孤立卡片"));
       assert.equal(document.querySelector('button[aria-expanded]')?.getAttribute("aria-expanded"), "true");
+      assert.equal(bookToggle().getAttribute("aria-expanded"), "false");
     });
   } finally {
     globalThis.fetch = previousFetch;

@@ -1,0 +1,66 @@
+.bookAction {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+
+.bookTitleRow {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cardContent {
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.cardContent :global(.prose) {
+  max-width: none;
+}
+
+.cardContent :global(.prose > :first-child) {
+  margin-top: 0;
+}
+
+.cardContent :global(.prose > :last-child) {
+  margin-bottom: 0;
+}
+
+.cardContent :global(.prose .katex-display) {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.cardState,
+.cardNotice {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font: 400 0.84rem/1.55 var(--sans);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cardRetry {
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: 600 0.84rem/1.4 var(--sans);
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.cardRetry:hover,
+.cardRetry:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
