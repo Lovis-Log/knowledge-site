@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-12-28",
+    "version": "1.25.1",
+    "features": [
+      {
+        "zh": "更新讲义时可更快准备插图预览，图片清晰度和放大方式保持不变。",
+        "en": "Illustration previews can be prepared faster when notes are updated, with the same image quality and zoom controls."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-28",
     "version": "1.25.0",
     "features": [
       {
