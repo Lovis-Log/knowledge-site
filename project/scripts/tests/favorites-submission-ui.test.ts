@@ -363,7 +363,9 @@ test("member submissions start collapsed with a smooth disclosure, while admin l
       assert.equal(body.getAttribute("data-open"), "false");
       assert.equal(body.hasAttribute("inert"), true);
       assert.ok(body.textContent?.includes("测试投稿"));
-      assert.ok(document.body.textContent?.includes("上一页"));
+      assert.equal(document.body.textContent?.includes("上一页"), false);
+      assert.equal(document.body.textContent?.includes("下一页"), false);
+      assert.ok(document.querySelector("[data-submissions-scroll]"), "member list should render a scroll container");
 
       await act(async () => { toggle.click(); });
       await flush();
@@ -385,6 +387,88 @@ test("member submissions start collapsed with a smooth disclosure, while admin l
       assert.equal(toggle.getAttribute("aria-expanded"), "true");
       assert.equal(document.getElementById("submission-list-body")!.hasAttribute("inert"), false);
       assert.ok(toggle.textContent?.includes("全部投稿"));
+      assert.ok(document.body.textContent?.includes("上一页"));
+      assert.ok(document.body.textContent?.includes("下一页"));
+    });
+  } finally {
+    globalThis.fetch = previousFetch;
+  }
+});
+
+test("member submissions scroll to load more without paging buttons and keep empty state button-free", async () => {
+  const makeItem = (id: number, title: string) => ({
+    id, title, summary: "", message: `正文 ${id}`, url: "",
+    status: "pending", note: "", source: "submission", version: 1, created_at: 1766700000,
+  });
+  const requests: string[] = [];
+  const fetchMock = (async (input: RequestInfo | URL) => {
+    const url = String(input);
+    if (!url.startsWith("/api/submissions")) throw new Error(`unexpected request ${url}`);
+    requests.push(url);
+    if (url.includes("before=2")) return json({ items: [makeItem(1, "第二页投稿")], next: null });
+    return json({ items: [makeItem(3, "第一页投稿 A"), makeItem(2, "第一页投稿 B")], next: 2 });
+  }) as typeof fetch;
+  const previousFetch = globalThis.fetch;
+  globalThis.fetch = fetchMock;
+  try {
+    await withDom(async (window, render, flush) => {
+      await render(createElement(Submissions, { account: "u1", available: true }));
+      await flush();
+      const { document } = window;
+      const toggle = document.querySelector('[aria-controls="submission-list-body"]') as unknown as HTMLButtonElement;
+      assert.equal(toggle.getAttribute("aria-expanded"), "false");
+      await act(async () => { toggle.click(); });
+      await flush();
+
+      const body = document.getElementById("submission-list-body")!;
+      const scroller = body.querySelector("[data-submissions-scroll]") as unknown as HTMLElement;
+      assert.ok(scroller, "member list should scroll inside its own container");
+      const labels = [...document.querySelectorAll("button")].map((button) => button.textContent?.trim() ?? "");
+      assert.equal(labels.some((label) => label.includes("上一页") || label.includes("下一页")), false);
+      assert.ok(body.textContent?.includes("第一页投稿 A"));
+      assert.equal(requests.length, 1);
+
+      Object.defineProperties(scroller, {
+        scrollHeight: { configurable: true, value: 600 },
+        clientHeight: { configurable: true, value: 200 },
+        scrollTop: { configurable: true, writable: true, value: 100 },
+      });
+      // Mid-list scroll should not fetch another page.
+      await act(async () => { scroller.dispatchEvent(new window.Event("scroll") as unknown as Event); });
+      await flush();
+      assert.equal(requests.length, 1);
+
+      // Reaching the bottom loads the next page and appends it in place.
+      scroller.scrollTop = 400;
+      await act(async () => { scroller.dispatchEvent(new window.Event("scroll") as unknown as Event); });
+      await flush();
+      await flush();
+      assert.equal(requests.length, 2);
+      assert.ok(requests.some((url) => url.includes("before=2")));
+      assert.ok(body.textContent?.includes("第一页投稿 A"));
+      assert.ok(body.textContent?.includes("第二页投稿"));
+      assert.equal(body.textContent?.includes("上一页") || body.textContent?.includes("下一页"), false);
+
+      // Already at the end of the list: further scrolling does not refetch.
+      await act(async () => { scroller.dispatchEvent(new window.Event("scroll") as unknown as Event); });
+      await flush();
+      assert.equal(requests.length, 2);
+    });
+
+    await withDom(async (window, render, flush) => {
+      globalThis.fetch = (async (input: RequestInfo | URL) => {
+        if (String(input).startsWith("/api/submissions")) return json({ items: [], next: null });
+        throw new Error(`unexpected request ${String(input)}`);
+      }) as typeof fetch;
+      await render(createElement(Submissions, { account: "u1", available: true }));
+      await flush();
+      const { document } = window;
+      const toggle = document.querySelector('[aria-controls="submission-list-body"]') as unknown as HTMLButtonElement;
+      await act(async () => { toggle.click(); });
+      await flush();
+      const body = document.getElementById("submission-list-body")!;
+      assert.ok(body.textContent?.includes("暂无投稿"));
+      assert.equal(body.querySelectorAll("button").length, 0, "empty member list should not render buttons");
     });
   } finally {
     globalThis.fetch = previousFetch;

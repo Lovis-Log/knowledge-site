@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type UIEvent } from "react";
 import { api, ApiError } from "@/lib/api";
 import { errorMessage, isAuthError, SessionRecovery } from "./session-recovery";
 import { UiText } from "./ui-text";
@@ -68,6 +68,8 @@ export function Submissions({ mode = "member", account, available = true }: Subm
   const [pages, setPages] = useState<number[]>([]);
   const [revision, setRevision] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [moreError, setMoreError] = useState<SubmissionFailure | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<SubmissionFailure | null>(null);
   const authBlocked = Boolean(error?.authExpired);
@@ -78,6 +80,9 @@ export function Submissions({ mode = "member", account, available = true }: Subm
   const lock = useRef(false);
   const requestId = useRef("");
   const form = useRef<HTMLFormElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const moreLock = useRef(false);
+  const generation = useRef(0);
 
   const before = pages.at(-1);
   const endpoint = admin ? "/api/admin/submissions" : "/api/submissions";
@@ -85,7 +90,11 @@ export function Submissions({ mode = "member", account, available = true }: Subm
   useEffect(() => {
     if (!available) return;
     let live = true;
+    generation.current += 1;
+    moreLock.current = false;
     setLoading(true);
+    setLoadingMore(false);
+    setMoreError(null);
     setBoard(null);
     const query = new URLSearchParams();
     if (before) query.set("before", String(before));
@@ -105,6 +114,55 @@ export function Submissions({ mode = "member", account, available = true }: Subm
       .finally(() => { if (live) setLoading(false); });
     return () => { live = false; };
   }, [endpoint, before, revision, admin, mode, account, available]);
+
+  async function loadMore() {
+    if (admin || !available || moreLock.current || loading || !board || board.next === null) return;
+    const cursor = board.next;
+    const current = generation.current;
+    moreLock.current = true;
+    setLoadingMore(true);
+    const query = new URLSearchParams();
+    query.set("before", String(cursor));
+    if (account) query.set("account", account);
+    try {
+      const value = await api<Board>(`${endpoint}?${query}`);
+      if (current !== generation.current) return;
+      setMoreError(null);
+      setBoard((previous) => {
+        if (!previous || previous.next !== cursor) return previous;
+        const seen = new Set(previous.items.map((item) => item.id));
+        return {
+          items: [...previous.items, ...value.items.filter((item) => !seen.has(item.id))],
+          next: value.next,
+        };
+      });
+    } catch (caught: unknown) {
+      if (current !== generation.current) return;
+      verifyChangedAccount(caught);
+      setMoreError(submissionFailure("load", caught));
+    } finally {
+      if (current === generation.current) {
+        moreLock.current = false;
+        setLoadingMore(false);
+      }
+    }
+  }
+
+  function onListScroll(event: UIEvent<HTMLDivElement>) {
+    if (moreError) return;
+    const element = event.currentTarget;
+    if (element.scrollHeight - element.scrollTop - element.clientHeight <= 120) void loadMore();
+  }
+
+  useEffect(() => {
+    if (admin || !listOpen || !available || !board || board.next === null || loadingMore || moreError) return;
+    const element = scrollRef.current;
+    if (!element || element.clientHeight === 0) return;
+    if (element.scrollHeight - element.clientHeight <= 120) void loadMore();
+    // loadMore reads current board/account state on every render; the guard keeps
+    // automatic filling from retrying after a failure until the reader asks again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [admin, listOpen, available, board, loadingMore, moreError]);
 
   async function act(path: string, data: unknown) {
     if (!available || lock.current) return;
@@ -192,6 +250,72 @@ export function Submissions({ mode = "member", account, available = true }: Subm
     setRevision((value) => value + 1);
   }
 
+  function retryMore() {
+    setMoreError(null);
+    void loadMore();
+  }
+
+  function renderItem(item: Item) {
+    return (
+      <li className={styles.item} key={item.id}>
+        <div className={styles.itemTop}>
+          <h3>{item.title}</h3>
+          {item.source !== "donation" && <span className={styles.status} data-status={item.status}>
+            <UiText zh={statuses[item.status]?.[0] ?? "待处理"} en={statuses[item.status]?.[1] ?? "Pending"} />
+          </span>}
+        </div>
+        <div className={styles.itemMeta}>
+          {item.author && <strong>{item.author}</strong>}
+          {item.source === "donation" && (
+            <span className={styles.sourceBadge}><UiText zh="来自打赏入口" en="From the donation entry" /></span>
+          )}
+          <time dateTime={new Date(item.created_at * 1000).toISOString()}>
+            {new Date(item.created_at * 1000).toLocaleString()}
+          </time>
+        </div>
+        {item.summary && <p className={styles.body}>{item.summary}</p>}
+        {item.message && <p className={styles.body}>{item.message}</p>}
+        {item.url && <a className={styles.link} href={item.url} target="_blank" rel="noopener noreferrer">{item.url}</a>}
+        {mode === "member" && item.note && <p className={styles.note}><UiText zh="处理说明" en="Review note" />: {item.note}</p>}
+        {admin ? (
+          <form className={styles.review} key={`${item.id}:${item.version}`} onSubmit={(event) => {
+            event.preventDefault();
+            const data = Object.fromEntries(new FormData(event.currentTarget));
+            void act(endpoint, {
+              ...data, id: item.id, version: item.version,
+            });
+          }}>
+            <label>
+              <UiText zh="状态" en="Status" />
+              <select name="status" defaultValue={item.status} disabled={busy}>
+                {Object.keys(statuses).map((value) => (
+                  <option key={value} value={value}>{statuses[value][0]} / {statuses[value][1]}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <UiText zh="处理说明" en="Review note" />
+              <textarea name="note" defaultValue={item.note} maxLength={300} rows={2} disabled={busy} />
+            </label>
+            <button type="submit" className={styles.inlineAction} disabled={busy}>
+              <UiText zh="保存" en="Save" />
+            </button>
+          </form>
+        ) : item.status !== "adopted" && (
+          <div className={styles.actions}>
+            <button type="button" className={styles.inlineAction} disabled={busy}
+              onClick={() => {
+                if (window.confirm("撤回此投稿？ / Withdraw this submission?"))
+                  void act("/api/submissions", { account, action: "withdraw", id: item.id });
+              }}>
+              <UiText zh="撤回" en="Withdraw" />
+            </button>
+          </div>
+        )}
+      </li>
+    );
+  }
+
   if (!available) return null;
 
   return (
@@ -268,69 +392,12 @@ export function Submissions({ mode = "member", account, available = true }: Subm
           <div className={styles.listRevealInner}>
             {loading && !board
               ? <div className={styles.loading}><RocketLoader compact /></div>
-              : board && <>
+              : board && (admin ? <>
                 {board.items.length === 0 && <p className={styles.empty}>
                   <UiText zh="暂无投稿" en="No submissions yet" />
                 </p>}
                 <ul className={styles.list}>
-                  {board.items.map((item) => (
-                    <li className={styles.item} key={item.id}>
-                      <div className={styles.itemTop}>
-                        <h3>{item.title}</h3>
-                        {item.source !== "donation" && <span className={styles.status} data-status={item.status}>
-                          <UiText zh={statuses[item.status]?.[0] ?? "待处理"} en={statuses[item.status]?.[1] ?? "Pending"} />
-                        </span>}
-                      </div>
-                      <div className={styles.itemMeta}>
-                        {item.author && <strong>{item.author}</strong>}
-                        {item.source === "donation" && (
-                          <span className={styles.sourceBadge}><UiText zh="来自打赏入口" en="From the donation entry" /></span>
-                        )}
-                        <time dateTime={new Date(item.created_at * 1000).toISOString()}>
-                          {new Date(item.created_at * 1000).toLocaleString()}
-                        </time>
-                      </div>
-                      {item.summary && <p className={styles.body}>{item.summary}</p>}
-                      {item.message && <p className={styles.body}>{item.message}</p>}
-                      {item.url && <a className={styles.link} href={item.url} target="_blank" rel="noopener noreferrer">{item.url}</a>}
-                      {mode === "member" && item.note && <p className={styles.note}><UiText zh="处理说明" en="Review note" />: {item.note}</p>}
-                      {admin ? (
-                        <form className={styles.review} key={`${item.id}:${item.version}`} onSubmit={(event) => {
-                          event.preventDefault();
-                          const data = Object.fromEntries(new FormData(event.currentTarget));
-                          void act(endpoint, {
-                            ...data, id: item.id, version: item.version,
-                          });
-                        }}>
-                          <label>
-                            <UiText zh="状态" en="Status" />
-                            <select name="status" defaultValue={item.status} disabled={busy}>
-                              {Object.keys(statuses).map((value) => (
-                                <option key={value} value={value}>{statuses[value][0]} / {statuses[value][1]}</option>
-                              ))}
-                            </select>
-                          </label>
-                          <label>
-                            <UiText zh="处理说明" en="Review note" />
-                            <textarea name="note" defaultValue={item.note} maxLength={300} rows={2} disabled={busy} />
-                          </label>
-                          <button type="submit" className={styles.inlineAction} disabled={busy}>
-                            <UiText zh="保存" en="Save" />
-                          </button>
-                        </form>
-                      ) : item.status !== "adopted" && (
-                        <div className={styles.actions}>
-                          <button type="button" className={styles.inlineAction} disabled={busy}
-                            onClick={() => {
-                              if (window.confirm("撤回此投稿？ / Withdraw this submission?"))
-                                void act("/api/submissions", { account, action: "withdraw", id: item.id });
-                            }}>
-                            <UiText zh="撤回" en="Withdraw" />
-                          </button>
-                        </div>
-                      )}
-                    </li>
-                  ))}
+                  {board.items.map(renderItem)}
                 </ul>
                 <div className={styles.pager}>
                   <button type="button" className={styles.inlineAction} disabled={busy || pages.length === 0}
@@ -342,7 +409,29 @@ export function Submissions({ mode = "member", account, available = true }: Subm
                     <UiText zh="下一页" en="Next" />
                   </button>
                 </div>
-              </>}
+              </> : board.items.length === 0
+                ? <p className={styles.empty}>
+                  <UiText zh="暂无投稿" en="No submissions yet" />
+                </p>
+                : <div
+                  ref={scrollRef}
+                  className={styles.scrollArea}
+                  data-submissions-scroll=""
+                  aria-busy={loadingMore}
+                  onScroll={onListScroll}
+                >
+                  <ul className={styles.list}>
+                    {board.items.map(renderItem)}
+                  </ul>
+                  {loadingMore && <div className={styles.loadMore}><RocketLoader compact /></div>}
+                  {moreError && (moreError.authExpired
+                    ? <SessionRecovery error={moreError.message} onRetry={retryMore} />
+                    : <p className={styles.moreError} role="alert">{moreError.message}{" "}
+                      <button type="button" className={styles.inlineAction} disabled={loadingMore} onClick={retryMore}>
+                        <UiText zh="重试加载" en="Retry loading" />
+                      </button>
+                    </p>)}
+                </div>)}
           </div>
         </div>
       </section>
