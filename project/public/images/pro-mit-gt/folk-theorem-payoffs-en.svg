@@ -30,10 +30,10 @@
 
 <!-- vertex labels -->
 <text x="155" y="152" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="end">(−1, 3)</text>
-<text x="276" y="150" font-size="28" font-weight="700" fill="#7d5a1e" text-anchor="start">(0, 8/3)</text>
+<g data-math="rich" fill="#7d5a1e" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI Symbol', Helvetica, Arial, sans-serif" font-weight="700" aria-label="(0, 8/3)"><text x="276" y="150" font-size="28" xml:space="preserve">(0, </text><text x="322.28" y="139.36" font-size="20.16" xml:space="preserve">8</text><text x="322.28" y="157.95" font-size="20.16" xml:space="preserve">3</text><line x1="319.55" y1="143.84" x2="336.89" y2="143.84" stroke="#7d5a1e" stroke-width="1.96" stroke-linecap="round"/><text x="337.8" y="150" font-size="28" xml:space="preserve">)</text></g>
 <text x="462" y="208" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">(2, 2)</text>
 <text x="316" y="436" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="middle">(0, 0)</text>
-<text x="488" y="436" font-size="28" font-weight="700" fill="#7d5a1e" text-anchor="end">(8/3, 0)</text>
+<g data-math="rich" fill="#7d5a1e" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI Symbol', Helvetica, Arial, sans-serif" font-weight="700" aria-label="(8/3, 0)"><text x="415.67" y="436" font-size="28" xml:space="preserve">(</text><text x="429.84" y="425.36" font-size="20.16" xml:space="preserve">8</text><text x="429.84" y="443.95" font-size="20.16" xml:space="preserve">3</text><line x1="427.11" y1="429.84" x2="444.45" y2="429.84" stroke="#7d5a1e" stroke-width="1.96" stroke-linecap="round"/><text x="445.36" y="436" font-size="28" xml:space="preserve">, 0)</text></g>
 <text x="548" y="508" font-size="28" font-weight="700" fill="#1b2b45" text-anchor="start">(3, −1)</text>
 
 <!-- legend -->

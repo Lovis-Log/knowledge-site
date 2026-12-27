@@ -38,11 +38,6 @@ import svg_math_text as smt  # noqa: E402
 REPO_ROOT = SCRIPT_DIR.parents[1]
 IMAGE_ROOT = REPO_ROOT / "project" / "public" / "images"
 
-# Handled by another owner in this task; scanned for the count but not flagged/fixed.
-EXCLUDED_RELATIVE = {
-    "campus-cpp-programming/oj24-f-interval-merge-zh.svg",
-}
-
 # Folders dominated by source code identifiers; underscores/carets there are code.
 CODE_DIRS = {
     "cpp1223",
@@ -478,9 +473,6 @@ def scan_all(deep_geometry: bool = True, root: Path | None = None) -> tuple[list
     for p in paths:
         path = Path(p)
         rel = path.relative_to(image_root).as_posix()
-        if rel in EXCLUDED_RELATIVE:
-            infos.append({"path": rel, "excluded": True})
-            continue
         fs, info = audit_svg(path, rel, deep_geometry=deep_geometry)
         findings.extend(fs)
         infos.append(info)

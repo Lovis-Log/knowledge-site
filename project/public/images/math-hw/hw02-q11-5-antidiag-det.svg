@@ -10,7 +10,7 @@
 </defs>
 <rect x="0" y="0" width="1120" height="644" fill="#fbf9f5" rx="0"/>
 <text x="36" y="52" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2b45" text-anchor="start">题 11.(5)　副对角线行列式：列反序转主对角再消元</text>
-<text x="36" y="86" font-family="&#39;Microsoft YaHei&#39;, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#57534c" text-anchor="start">首尾对换 ⌊n/2⌋ 次与相邻对换 n(n−1)/2 次奇偶相同，先把副对角翻成主对角</text>
+<g data-math="rich" fill="#57534c" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="400" aria-label="首尾对换 ⌊n/2⌋ 次与相邻对换 n(n−1)/2 次奇偶相同，先把副对角翻成主对角"><text x="36" y="86" font-size="23" xml:space="preserve">首尾对换 ⌊n/2⌋ 次与相邻对换 </text><text x="358.6" y="76.34" font-size="18.4" xml:space="preserve">n(n−1)</text><text x="383.47" y="93.73" font-size="18.4" xml:space="preserve">2</text><line x1="356.36" y1="80.48" x2="421.6" y2="80.48" stroke="#57534c" stroke-width="1.61" stroke-linecap="round"/><text x="422.34" y="86" font-size="23" xml:space="preserve"> 次奇偶相同，先把副对角翻成主对角</text></g>
 <line x1="36" y1="102" x2="1084" y2="102" stroke="#e7e1d6" stroke-width="2" stroke-linecap="round"/>
 <rect x="36" y="122" width="276" height="360" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2"/>
 <rect x="58" y="136" width="40" height="36" rx="10" fill="#f3ead9" stroke="none" stroke-width="0"/>
