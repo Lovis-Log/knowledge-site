@@ -23,6 +23,7 @@ export function isCardFavoriteBook(book: string): boolean {
 }
 
 export const FAVORITE_CARD_KINDS = [
+  "question",
   "example",
   "property",
   "theorem",
@@ -39,6 +40,7 @@ export type FavoriteCardKind = (typeof FAVORITE_CARD_KINDS)[number];
 const validKindSet: ReadonlySet<string> = new Set(FAVORITE_CARD_KINDS);
 
 export const FAVORITE_CARD_KIND_LABELS: Record<FavoriteCardKind, { zh: string; en: string }> = {
+  question: { zh: "题目", en: "Question" },
   example: { zh: "例题", en: "Example" },
   property: { zh: "性质", en: "Property" },
   theorem: { zh: "定理", en: "Theorem" },
@@ -87,7 +89,7 @@ export interface CardTemplateProfile {
  */
 export const CAMPUS_CARD_TEMPLATE: CardTemplateProfile = {
   id: "campus-stem",
-  selector: '.math-item-card, blockquote.em-key, blockquote[data-note-emphasis="key"]',
+  selector: '[data-question-key], .math-item-card, blockquote.em-key, blockquote[data-note-emphasis="key"]',
   defaultKind: "card",
   headSelector: ":scope > .math-item-head",
   badgeSelector: ".math-item-badge",

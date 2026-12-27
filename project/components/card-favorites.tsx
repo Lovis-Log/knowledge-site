@@ -302,8 +302,8 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
           if (byId) return;
           pendingHashRef.current = "";
           showToast(
-            "未找到对应知识卡片，该卡片可能已调整或移除。",
-            "Knowledge card not found; it may have been revised or removed.",
+            "未找到收藏的题目或知识卡片，内容可能已调整或移除。",
+            "This question or card may have been revised or removed.",
             "error",
             4500,
           );
@@ -503,7 +503,8 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
                     "Saved locally; will sync when online",
                   );
                 } else {
-                  showToast("已收藏知识卡片", "Saved knowledge card");
+                  if (card.kind === "question" || card.kind === "example") showToast("已收藏题目", "Question saved");
+                  else showToast("已收藏知识卡片", "Saved knowledge card");
                 }
               }
             } else {
@@ -586,7 +587,9 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
               event.stopPropagation();
               void toggleCard(card);
             }}
-            {...(isSaved
+            {...(card.kind === "question" || card.kind === "example"
+              ? isSaved ? uiLabel("取消收藏题目", "Remove question from favorites") : uiLabel("收藏题目", "Save question")
+              : isSaved
               ? uiLabel("取消收藏知识卡片", "Remove knowledge card from favorites")
               : uiLabel("收藏知识卡片", "Save knowledge card"))}
           >

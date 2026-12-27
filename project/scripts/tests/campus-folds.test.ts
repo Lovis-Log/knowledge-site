@@ -443,17 +443,13 @@ test("campus-notes.css defines grid fold animation, dark mode, mobile target, an
   assert.match(css, /html\[data-bulk-folding="1"\][\s\S]*\.fold-proof-body/);
 });
 
-test("light-mode knowledge cards have a legible warm outline while dark mode stays quiet", async () => {
+test("study cards share rounded outlines and semantic tones across themes", async () => {
   const css = await readFile(join(REPO_ROOT, "project/app/campus-notes.css"), "utf8");
-  const lightCard = /\.math-item-card:not\(blockquote\)\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
-  assert.match(lightCard, /border:\s*1px solid color-mix\(in srgb, var\(--line-strong\)/);
-  assert.match(lightCard, /box-shadow:\s*[\s\S]*rgba\(27, 43, 69/);
-  const darkCard =
-    /html\[data-theme="dark"\]\s+\[data-study-blocks\]\s+\.prose\s+\.math-item-card:not\(blockquote\)\s*\{([^}]*)\}/.exec(
-      css,
-    )?.[1] ?? "";
-  assert.match(darkCard, /border-color:\s*var\(--rule\)/);
-  assert.match(darkCard, /box-shadow:\s*none/);
+  const theme = await readFile(join(REPO_ROOT, "project/app/theme.css"), "utf8");
+  assert.match(css, /border: 1px solid var\(--study-border\);\s*border-radius: 12px;/);
+  for (const tone of ["amber","jade","brick","navy","paper"]) {
+    assert.ok(theme.split("--study-" + tone + "-bg:").length >= 3, tone);
+  }
 });
 
 function renderCampusMarkdown(win: Window, markdown: string) {

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="480" viewBox="0 0 344 480" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" role="img"><title>从 7 号灯读到 0 号灯</title>
+<rect width="344" height="480" fill="#fbf9f5"/><rect x="6" y="42" width="332" height="281" rx="10" fill="#fffdf9" stroke="#d8d0c1"/>
+<rect x="16" y="14" width="4" height="18" rx="2" fill="#b88c45"/>
+<text x="172" y="29" fill="#0e192b" font-size="18" font-weight="700">从 7 号灯读到 0 号灯</text>
+<text x="35" y="63" fill="#0e192b" font-size="16" font-weight="700">灯号</text>
+<text x="78" y="63" fill="#0e192b" font-size="17" font-weight="500">7</text>
+<text x="111" y="63" fill="#0e192b" font-size="17" font-weight="500">6</text>
+<text x="144" y="63" fill="#0e192b" font-size="17" font-weight="500">5</text>
+<text x="177" y="63" fill="#0e192b" font-size="17" font-weight="500">4</text>
+<text x="210" y="63" fill="#0e192b" font-size="17" font-weight="500">3</text>
+<text x="243" y="63" fill="#0e192b" font-size="17" font-weight="500">2</text>
+<text x="276" y="63" fill="#0e192b" font-size="17" font-weight="500">1</text>
+<text x="309" y="63" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<text x="35" y="98" fill="#0e192b" font-size="16" font-weight="700">计划</text>
+<rect x="64" y="75" width="28" height="30" rx="6" fill="#e4eaf2"/>
+<text x="78" y="98" fill="#284969" font-size="17" font-weight="700">1</text>
+<rect x="97" y="75" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="111" y="98" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="130" y="75" width="28" height="30" rx="6" fill="#e4eaf2"/>
+<text x="144" y="98" fill="#284969" font-size="17" font-weight="700">1</text>
+<rect x="163" y="75" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="177" y="98" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="196" y="75" width="28" height="30" rx="6" fill="#e4eaf2"/>
+<text x="210" y="98" fill="#284969" font-size="17" font-weight="700">1</text>
+<rect x="229" y="75" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="243" y="98" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="262" y="75" width="28" height="30" rx="6" fill="#e4eaf2"/>
+<text x="276" y="98" fill="#284969" font-size="17" font-weight="700">1</text>
+<rect x="295" y="75" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="309" y="98" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<text x="35" y="133" fill="#0e192b" font-size="16" font-weight="700">实际</text>
+<rect x="64" y="110" width="28" height="30" rx="6" fill="#e4eaf2"/>
+<text x="78" y="133" fill="#284969" font-size="17" font-weight="700">1</text>
+<rect x="97" y="110" width="28" height="30" rx="6" fill="#e4eaf2"/>
+<text x="111" y="133" fill="#284969" font-size="17" font-weight="700">1</text>
+<rect x="130" y="110" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="144" y="133" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="163" y="110" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="177" y="133" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="196" y="110" width="28" height="30" rx="6" fill="#e4eaf2"/>
+<text x="210" y="133" fill="#284969" font-size="17" font-weight="700">1</text>
+<rect x="229" y="110" width="28" height="30" rx="6" fill="#e4eaf2"/>
+<text x="243" y="133" fill="#284969" font-size="17" font-weight="700">1</text>
+<rect x="262" y="110" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="276" y="133" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="295" y="110" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="309" y="133" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<text x="35" y="168" fill="#0e192b" font-size="16" font-weight="700">故障</text>
+<rect x="64" y="145" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="78" y="168" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="97" y="145" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="111" y="168" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="130" y="145" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="144" y="168" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="163" y="145" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="177" y="168" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="196" y="145" width="28" height="30" rx="6" fill="#e4eaf2"/>
+<text x="210" y="168" fill="#284969" font-size="17" font-weight="700">1</text>
+<rect x="229" y="145" width="28" height="30" rx="6" fill="#e4eaf2"/>
+<text x="243" y="168" fill="#284969" font-size="17" font-weight="700">1</text>
+<rect x="262" y="145" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="276" y="168" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="295" y="145" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="309" y="168" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<text x="35" y="203" fill="#0e192b" font-size="16" font-weight="700">a</text>
+<rect x="64" y="180" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="78" y="203" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="97" y="180" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="111" y="203" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="130" y="180" width="28" height="30" rx="6" fill="#e4eaf2"/>
+<text x="144" y="203" fill="#284969" font-size="17" font-weight="700">1</text>
+<rect x="163" y="180" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="177" y="203" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="196" y="180" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="210" y="203" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="229" y="180" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="243" y="203" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="262" y="180" width="28" height="30" rx="6" fill="#e4eaf2"/>
+<text x="276" y="203" fill="#284969" font-size="17" font-weight="700">1</text>
+<rect x="295" y="180" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="309" y="203" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<text x="35" y="238" fill="#0e192b" font-size="16" font-weight="700">b</text>
+<rect x="64" y="215" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="78" y="238" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="97" y="215" width="28" height="30" rx="6" fill="#e4eaf2"/>
+<text x="111" y="238" fill="#284969" font-size="17" font-weight="700">1</text>
+<rect x="130" y="215" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="144" y="238" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="163" y="215" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="177" y="238" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="196" y="215" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="210" y="238" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="229" y="215" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="243" y="238" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="262" y="215" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="276" y="238" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="295" y="215" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="309" y="238" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<text x="35" y="273" fill="#0e192b" font-size="16" font-weight="700">c</text>
+<rect x="64" y="250" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="78" y="273" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="97" y="250" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="111" y="273" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="130" y="250" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="144" y="273" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="163" y="250" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="177" y="273" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="196" y="250" width="28" height="30" rx="6" fill="#f3ead9"/>
+<text x="210" y="273" fill="#284969" font-size="17" font-weight="700">1</text>
+<rect x="229" y="250" width="28" height="30" rx="6" fill="#f3ead9"/>
+<text x="243" y="273" fill="#284969" font-size="17" font-weight="700">1</text>
+<rect x="262" y="250" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="276" y="273" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<rect x="295" y="250" width="28" height="30" rx="6" fill="#f5f1ea"/>
+<text x="309" y="273" fill="#0e192b" font-size="17" font-weight="500">0</text>
+<text x="172" y="300" fill="#284969" font-size="16" font-weight="700">只计 a、b 两行中的 1，共 3 盏。</text>
+<rect x="6" y="332" width="332" height="63" rx="9" fill="#f3ead9"/>
+<text x="18" y="356" text-anchor="start" fill="#674916" font-weight="700" font-size="15">a   计划亮、实际灭、无故障   5 和 1 号</text>
+<text x="18" y="380" text-anchor="start" fill="#352f26" font-size="15">b   计划灭、实际亮、无故障   6 号</text>
+<rect x="6" y="403" width="332" height="63" rx="9" fill="#e9ecdf"/>
+<text x="18" y="427" text-anchor="start" fill="#395632" font-weight="700" font-size="15">c   故障灯仍亮   3 和 2 号</text>
+<text x="18" y="451" text-anchor="start" fill="#352f26" font-size="15">故障灯单列，不计入前两组。</text>
+</svg>

@@ -16,9 +16,23 @@ import { InlineMarkdown } from "./markdown";
 import { DestinationIcon, PageHeading } from "./page-heading";
 import { groupLibrary, LibraryGroup, Volume, type Shelf } from "./personal-library";
 import styles from "./personal-library.module.css";
+import { QuestionReview } from "./question-review";
 import { RocketLoader } from "./rocket-loader";
 import { isAuthError, SessionRecovery, toError } from "./session-recovery";
 import { UiText } from "./ui-text";
+
+type FilterKind = "all" | "books" | "articles" | "cards" | "questions";
+
+
+function isQuestionKind(kind: string): boolean {
+  return kind === "example" || kind === "question";
+}
+
+function cardKindLabel(kind: string): { zh: string; en: string } {
+  const known = (FAVORITE_CARD_KIND_LABELS as Record<string, { zh: string; en: string } | undefined>)[kind];
+  if (known) return known;
+  return FAVORITE_CARD_KIND_LABELS.card;
+}
 
 type Target = { book: string; chapter?: string };
 type Favorite = Required<Target> & {
@@ -144,7 +158,7 @@ function Star({
 }
 
 export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
-  const [filter, setFilter] = useState<"all" | "books" | "articles" | "cards">("all");
+  const [filter, setFilter] = useState<FilterKind>("all");
   const [bookFilter, setBookFilter] = useState<string>("all");
   const [query, setQuery] = useState("");
   const [items, setItems] = useState<Favorite[] | null>(null);
@@ -231,9 +245,19 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
     };
   }, [attempt]);
 
+  const knowledgeCards = useMemo(
+    () => (cards ?? []).filter((card) => !isQuestionKind(card.cardKind)),
+    [cards],
+  );
+  const questionCards = useMemo(
+    () => (cards ?? []).filter((card) => isQuestionKind(card.cardKind)),
+    [cards],
+  );
+  const activeBookCards = filter === "questions" ? questionCards : knowledgeCards;
+
   const cardBooks = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const card of cards ?? []) {
+    for (const card of activeBookCards) {
       counts.set(card.book, (counts.get(card.book) ?? 0) + 1);
     }
     const ordered: Array<{ slug: string; label: { zh: string; en: string }; count: number }> = [];
@@ -251,13 +275,17 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
       ordered.push({ slug, label: { zh: slug, en: slug }, count });
     }
     return ordered;
-  }, [cards, shelves]);
+  }, [activeBookCards, shelves]);
 
   useEffect(() => {
-    if (bookFilter !== "all" && !cardBooks.some((entry) => entry.slug === bookFilter)) {
+    if (
+      (filter === "cards" || filter === "questions") &&
+      bookFilter !== "all" &&
+      !cardBooks.some((entry) => entry.slug === bookFilter)
+    ) {
       setBookFilter("all");
     }
-  }, [bookFilter, cardBooks]);
+  }, [filter, bookFilter, cardBooks]);
 
   async function removeFavorite(item: Favorite) {
     if (writing.current) return;
@@ -319,8 +347,9 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
   const loaded = items !== null && cards !== null;
   const bookCount = items?.filter((item) => !item.chapter).length ?? 0;
   const articleCount = (items?.length ?? 0) - bookCount;
-  const cardCount = cards?.length ?? 0;
-  const total = bookCount + articleCount + cardCount;
+  const cardCount = knowledgeCards.length;
+  const questionCount = questionCards.length;
+  const total = bookCount + articleCount + cardCount + questionCount;
 
   const searching = query.trim().length > 0;
   const needle = query.trim().toLowerCase();
@@ -344,11 +373,25 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
       visibleEntries.push({ kind: "favorite", book: item.book, item });
     }
   }
-  if (cards && (filter === "all" || filter === "cards")) {
+  if (cards && (filter === "all" || filter === "cards" || filter === "questions")) {
     for (const card of cards) {
-      if (filter === "cards" && bookFilter !== "all" && card.book !== bookFilter) continue;
-      const kindLabel = FAVORITE_CARD_KIND_LABELS[card.cardKind];
-      if (!matches(bookNames.get(card.book), card.cardTitle, card.excerpt, card.chapterTitle?.zh, card.chapterTitle?.en, kindLabel?.zh, kindLabel?.en)) continue;
+      const isQuestion = isQuestionKind(card.cardKind);
+      if (filter === "cards" && isQuestion) continue;
+      if (filter === "questions" && !isQuestion) continue;
+      if ((filter === "cards" || filter === "questions") && bookFilter !== "all" && card.book !== bookFilter) continue;
+      const kindLabel = cardKindLabel(card.cardKind);
+      if (
+        !matches(
+          bookNames.get(card.book),
+          card.cardTitle,
+          card.excerpt,
+          card.chapterTitle?.zh,
+          card.chapterTitle?.en,
+          kindLabel.zh,
+          kindLabel.en,
+          isQuestion ? "题目 question" : undefined,
+        )
+      ) continue;
       visibleEntries.push({ kind: "card", book: card.book, item: card });
     }
   }
@@ -364,13 +407,13 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
       onClick={() => void removeFavorite(item)}
     />
   );
-  const starCard = (item: FavoriteCardItem) => (
+  const starCard = (item: FavoriteCardItem, isQuestion: boolean) => (
     <Star
       saved
       busy={busy === "card:" + cardCompositeKey(item.book, item.chapter, item.cardKey)}
       disabled={!!busy || authExpired}
-      labelZh="取消收藏知识卡片"
-      labelEn="Remove knowledge card from favorites"
+      labelZh={isQuestion ? "取消收藏题目" : "取消收藏知识卡片"}
+      labelEn={isQuestion ? "Remove question from favorites" : "Remove knowledge card from favorites"}
       onClick={() => void removeCard(item)}
     />
   );
@@ -414,6 +457,7 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                 ["books", "书籍", "Books", bookCount],
                 ["articles", "文章", "Articles", articleCount],
                 ["cards", "知识卡片", "Knowledge cards", cardCount],
+                ["questions", "题目", "Questions", questionCount],
               ] as const
             ).map(([key, zh, en, count]) => (
               <button
@@ -460,8 +504,14 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
             </div>
           </div>
 
-          {filter === "cards" && cardBooks.length > 0 && (
-            <div className={styles.bookFilters} role="group" {...uiLabel("按书目筛选", "Filter by book")}>
+          {(filter === "cards" || filter === "questions") && cardBooks.length > 0 && (
+            <div
+              className={styles.bookFilters}
+              role="group"
+              {...(filter === "questions"
+                ? uiLabel("按书目筛选题目", "Filter questions by book")
+                : uiLabel("按书目筛选", "Filter by book"))}
+            >
               <button
                 type="button"
                 data-flat-control=""
@@ -470,7 +520,7 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                 onClick={() => setBookFilter("all")}
               >
                 <UiText zh="全部课程" en="All courses" />
-                <small>{cardCount}</small>
+                <small>{filter === "questions" ? questionCount : cardCount}</small>
               </button>
               {cardBooks.map((entry) => (
                 <button
@@ -493,8 +543,14 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
               <p className={styles.empty}>
                 {searching ? (
                   <UiText zh="没有匹配的收藏" en="No matching favorites" />
+                ) : filter === "questions" ? (
+                  <UiText zh="暂无收藏的题目" en="No saved questions yet" />
                 ) : filter === "cards" ? (
                   <UiText zh="暂无收藏的知识卡片" en="No saved knowledge cards yet" />
+                ) : filter === "books" ? (
+                  <UiText zh="暂无收藏的书籍" en="No saved books yet" />
+                ) : filter === "articles" ? (
+                  <UiText zh="暂无收藏的文章" en="No saved articles yet" />
                 ) : (
                   <UiText zh="暂无收藏" en="No favorites yet" />
                 )}
@@ -552,17 +608,34 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                       {volumeCards.length > 0 && (
                         <div className={styles.savedCardList}>
                           {volumeCards.map(({ item: card }) => {
-                            const kindLabel = FAVORITE_CARD_KIND_LABELS[card.cardKind] ?? FAVORITE_CARD_KIND_LABELS.card;
+                            const isQuestion = isQuestionKind(card.cardKind);
+                            const kindLabel = cardKindLabel(card.cardKind);
                             const cardKeyId = cardCompositeKey(card.book, card.chapter, card.cardKey);
                             const showExcerpt = Boolean(card.excerpt && card.excerpt !== card.cardTitle);
-                            const showSubKind = card.cardKind !== "card";
+                            const showSubKind =
+                              card.cardKind !== "card" &&
+                              (!isQuestion || card.cardKind !== "question");
+                            const goAction = card.href ? (
+                              <Link prefetch={false} href={card.href} className={styles.goButton}>
+                                <UiText zh="前往" en="Go to" />
+                                <span aria-hidden="true">↗</span>
+                              </Link>
+                            ) : (
+                              <span className={styles.cardUnavailable}>
+                                <UiText zh="原内容已下架" en="Source unavailable" />
+                              </span>
+                            );
 
                             return (
-                              <article className={styles.savedCard} key={`card:${cardKeyId}`}>
+                              <article className={styles.savedCard} key={`card:${account ?? "none"}:${cardKeyId}`}>
                                 <div className={styles.savedCardHead}>
                                   <div className={styles.cardMeta}>
                                     <span className={styles.typeTag}>
-                                      <UiText zh="知识卡片" en="Card" />
+                                      {isQuestion ? (
+                                        <UiText zh="题目" en="Question" />
+                                      ) : (
+                                        <UiText zh="知识卡片" en="Card" />
+                                      )}
                                     </span>
                                     {showSubKind && (
                                       <span className={styles.cardPill}>
@@ -579,28 +652,31 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                                       </span>
                                     )}
                                   </div>
-                                  {starCard(card)}
+                                  {starCard(card, isQuestion)}
                                 </div>
                                 <div className={styles.cardTitle}>
                                   <InlineMarkdown>{card.cardTitle}</InlineMarkdown>
                                 </div>
-                                {showExcerpt && (
-                                  <p className={styles.cardExcerpt}>
-                                    <InlineMarkdown>{card.excerpt}</InlineMarkdown>
-                                  </p>
+                                {isQuestion ? (
+                                  <QuestionReview
+                                    account={account}
+                                    book={card.book}
+                                    chapter={card.chapter}
+                                    cardKey={card.cardKey}
+                                    available={card.available}
+                                    excerpt={showExcerpt ? card.excerpt : ""}
+                                    action={goAction}
+                                  />
+                                ) : (
+                                  <>
+                                    {showExcerpt && (
+                                      <p className={styles.cardExcerpt}>
+                                        <InlineMarkdown>{card.excerpt}</InlineMarkdown>
+                                      </p>
+                                    )}
+                                    <div className={styles.savedCardFoot}>{goAction}</div>
+                                  </>
                                 )}
-                                <div className={styles.savedCardFoot}>
-                                  {card.href ? (
-                                    <Link prefetch={false} href={card.href} className={styles.goButton}>
-                                      <UiText zh="前往" en="Go to" />
-                                      <span aria-hidden="true">↗</span>
-                                    </Link>
-                                  ) : (
-                                    <span className={styles.cardUnavailable}>
-                                      <UiText zh="原内容已下架" en="Source unavailable" />
-                                    </span>
-                                  )}
-                                </div>
                               </article>
                             );
                           })}

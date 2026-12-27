@@ -10,6 +10,25 @@
   --reader-note-border: var(--gold);
   --code-ink: #24292e;
   --theme-overlay: rgba(18, 16, 12, 0.52);
+
+  /* Semantic palettes for prose learning blocks (see campus-notes.css). */
+  --study-amber-bg: #fbf1dc;
+  --study-amber-ink: #744a12;
+  --study-amber-border: #e8d4ae;
+  --study-jade-bg: #e7f3ee;
+  --study-jade-ink: #1b5e54;
+  --study-jade-border: #c5dfd5;
+  --study-brick-bg: #faece8;
+  --study-brick-ink: #8a3d32;
+  --study-brick-border: #e8c8bf;
+  --study-navy-bg: #eef2f7;
+  --study-navy-ink: #243d61;
+  --study-navy-border: #ced8e6;
+  --study-paper-bg: #f4f1ea;
+  --study-paper-ink: #4d4840;
+  --study-paper-border: #dfd8ca;
+  --study-code-bg: rgba(255, 253, 249, 0.78);
+  --study-code-border: color-mix(in srgb, var(--line-strong) 85%, transparent);
 }
 
 html {
@@ -68,6 +87,24 @@ html[data-theme="dark"] {
   --reader-highlight-ink: #fff4de;
   --code-ink: #dcdcda;
   --theme-overlay: rgba(0, 0, 0, 0.66);
+
+  --study-amber-bg: #2f291f;
+  --study-amber-ink: #f0ce91;
+  --study-amber-border: #4e422e;
+  --study-jade-bg: #1d2f2e;
+  --study-jade-ink: #98d8c9;
+  --study-jade-border: #2f4d4b;
+  --study-brick-bg: #302224;
+  --study-brick-ink: #f0b2a5;
+  --study-brick-border: #52373b;
+  --study-navy-bg: #1f2733;
+  --study-navy-ink: #a8c2e6;
+  --study-navy-border: #344359;
+  --study-paper-bg: #222427;
+  --study-paper-ink: #c4c4bf;
+  --study-paper-border: #37393e;
+  --study-code-bg: rgba(12, 13, 15, 0.44);
+  --study-code-border: rgba(255, 255, 255, 0.09);
 }
 
 mark {
@@ -505,5 +542,30 @@ html[data-theme="dark"] .account-settings__danger button[type="submit"] {
   html[data-theme="dark"] .hljs * {
     color: #24292e !important;
     background: transparent !important;
+  }
+}
+
+/* Printed learning blocks drop their tinted fills and keep a thin neutral
+   outline plus the semantic colour bar, so grayscale printing stays crisp. */
+@media print {
+  :root,
+  html[data-theme="dark"] {
+    --study-amber-bg: #fff;
+    --study-amber-ink: #744a12;
+    --study-amber-border: #d8d0c1;
+    --study-jade-bg: #fff;
+    --study-jade-ink: #1b5e54;
+    --study-jade-border: #d8d0c1;
+    --study-brick-bg: #fff;
+    --study-brick-ink: #8a3d32;
+    --study-brick-border: #d8d0c1;
+    --study-navy-bg: #fff;
+    --study-navy-ink: #243d61;
+    --study-navy-border: #d8d0c1;
+    --study-paper-bg: #fff;
+    --study-paper-ink: #4d4840;
+    --study-paper-border: #d8d0c1;
+    --study-code-bg: transparent;
+    --study-code-border: #d8d0c1;
   }
 }

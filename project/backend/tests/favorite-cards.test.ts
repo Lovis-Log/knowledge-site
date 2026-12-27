@@ -429,3 +429,22 @@ test("favorite-cards works for legacy accounts and cascades cleanly when an acco
     await f.mf.dispose();
   }
 });
+
+test("question review is private, account scoped and returns only the requested slice", async () => {
+  const f = await fixture();
+  try {
+    const path = "/api/question?book=campus-mathematical-analysis&chapter=04-sequences&key=card-q-1&account=reader";
+    await f.db.prepare("INSERT INTO content_entries VALUES(?,?,?)").bind(testContentVersion,
+      "chapters/campus-mathematical-analysis/04-sequences",
+      JSON.stringify({versions:{zh:{body:"共享甲乙解略",questions:[
+        {key:"card-q-1",common:[0,2],start:3,answer:4,end:5},
+      ]}}})).run();
+    assert.equal((await f.anon.call(path)).status,401);
+    assert.equal((await f.other.call(path)).status,409);
+    const res = await f.reader.call(path);
+    assert.equal(res.status,200);
+    assert.match(res.headers.get("Cache-Control") ?? "",/private, no-store/);
+    assert.deepEqual(await res.json(),{lang:"zh",prompt:"共享\n\n乙",answer:"解"});
+    assert.equal((await f.reader.call(path.replace("card-q-1","card-missing"))).status,404);
+  } finally { await f.mf.dispose(); }
+});

@@ -240,3 +240,12 @@
     animation: none;
   }
 }
+
+/* The star on a short question shares the first line without covering the next row. */
+.positionedCard:is(p, li, h2, h3, h4, h5, h6)[data-question-key] {
+  min-block-size: 36px;
+}
+.positionedCard:is(p, li, h2, h3, h4, h5, h6)[data-question-key] > .floatingHost {
+  top: 0;
+  right: 0;
+}

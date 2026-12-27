@@ -405,3 +405,48 @@ test("submission entry tooltip and accessible name read 投稿与反馈", async 
     assert.ok(trigger.textContent?.includes("Submissions & feedback"));
   });
 });
+
+test("saved questions include legacy examples and reveal solutions only on request", async () => {
+  const previous = globalThis.fetch;
+  let reads = 0;
+  globalThis.fetch = (async (input) => {
+    const url = String(input);
+    if (url === "/api/favorites") return json({ items: [] });
+    if (url === "/api/favorite-cards") return json({ account: "u1", items:
+      ["question","example","key"].map((cardKind,i) => ({
+        book:"campus-cpp-programming", chapter:"23-oj-final-review-02", cardKey:"card-"+i,
+        cardKind, cardTitle:["链表","旧例题","知识点"][i], excerpt:"摘要", createdAt:123,
+        available:true, chapterTitle:{zh:"期末",en:"Final"}, href:"/books/campus-cpp-programming/23-oj-final-review-02/#card-"+i,
+      })) });
+    if (url.startsWith("/api/question?")) {
+      assert.match(url,/account=u1/);
+      reads++;
+      return json({ prompt:"完整题干", answer:"折叠的参考程序", lang:"zh" });
+    }
+    throw Error(url);
+  }) as typeof fetch;
+  try {
+    await withDom(async ({document},render,flush)=>{
+      await render(createElement(FavoritesView,{shelves:[]}));
+      await flush();
+      const click = async (label:string) => {
+        const button = [...document.querySelectorAll("button")].find(el=>el.textContent.includes(label));
+        assert.ok(button,label);
+        await act(async()=>{button.click();});
+        await flush();
+      };
+      await click("题目");
+      assert.equal(document.querySelectorAll("article").length,2);
+      assert.equal(reads,0);
+      await click("查看题目");
+      assert.equal(reads,1);
+      assert.match(document.body.textContent,/完整题干/);
+      assert.doesNotMatch(document.body.textContent,/折叠的参考程序/);
+      await click("查看参考答案");
+      assert.match(document.body.textContent,/折叠的参考程序/);
+      await click("收起题目");
+      await click("知识卡片");
+      assert.equal(document.querySelectorAll("article").length,1);
+    });
+  } finally { globalThis.fetch=previous; }
+});

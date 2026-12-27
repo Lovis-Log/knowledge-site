@@ -1,6 +1,27 @@
 [
   {
     "date": "2026-12-27",
+    "version": "1.23.0",
+    "features": [
+      {
+        "zh": "作业、例题和独立小问可以单独收藏。在「我的收藏」的「题目」里先读题，再展开答案或回到原题。",
+        "en": "Save exercises, examples and individual parts. Open Questions in My favorites to review the prompt, reveal the answer or return to the source."
+      },
+      {
+        "zh": "题目、解答和易错点等学习区块改用圆角和不同的提示色。",
+        "en": "Rounded corners and distinct colors help you tell questions, solutions and common pitfalls apart."
+      }
+    ],
+    "content": [
+      {
+        "title": "C++ 程序设计教程新增期末第二次考试复盘，更新期末复习题 2 的链表解答 / Added the second C++ final exam review and updated the linked list solution in Final Review 2",
+        "href": "/books/campus-cpp-programming/",
+        "kind": "更新 / Updated"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
     "version": "1.22.4",
     "features": [],
     "content": [

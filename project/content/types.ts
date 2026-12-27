@@ -13,6 +13,7 @@ export interface ChapterVersion {
   title: string;
   summary?: string;
   body: string;
+  questions?: import("../lib/questions").Question[];
 }
 
 /** 书本目录里的分组，如「课程」「作业」；旧书不设置 */

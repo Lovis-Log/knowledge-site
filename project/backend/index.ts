@@ -1,5 +1,8 @@
 import { clearOldHistory, getReadingHistory, getReadingState, importReadingProgress, saveReadingState } from "./reading-state";
 import { annotationPage, annotationPageExcerpts, getReadingAnnotations, saveReadingAnnotation } from "./reading-annotations";
+import { questionText } from "../lib/questions";
+import type { Chapter } from "../content/types";
+import { isValidCardKey } from "../lib/favorite-cards";
 import { deleteFavoriteCard, listFavoriteCards, upsertFavoriteCard, type CardTargetResolver } from "./favorite-cards";
 import { migrateChapterMoves } from "./chapter-moves";
 import { chapterTarget, legacyChapterRedirect } from "../lib/chapter-moves";
@@ -570,6 +573,21 @@ const favoriteCardResolver: CardTargetResolver = {
   chapterPath: favoritePath,
   chapterTitle: (path) => (Object.hasOwn(FAVORITE_TITLES, path) ? FAVORITE_TITLES[path] : undefined),
 };
+
+async function questionApi(request: Request, db: DB, emailAuth: boolean) {
+  const user = await requireUser(request, db, false, emailAuth);
+  const query = new URL(request.url).searchParams;
+  if (query.get("account") !== user.id) fail(409, "ACCOUNT_CHANGED", "账号已切换 / Account changed");
+  const { book, chapter } = favoriteTarget(query.get("book") ?? "", query.get("chapter") ?? "");
+  const key = query.get("key");
+  if (!chapter || !isValidCardKey(key)) return fail(400, "INVALID_TARGET", "题目标识无效 / Invalid question");
+  const data = await (await content(db, `chapters/${book}/${chapter}`)).json() as Chapter;
+  for (const [lang, version] of Object.entries(data.versions)) {
+    const q = version?.questions?.find(item => item.key === key);
+    if (q && version) return json({ lang, ...questionText(version.body, q) });
+  }
+  return fail(404, "NOT_FOUND", "原题已调整 / Question unavailable");
+}
 
 async function favoriteCardsApi(request: Request, db: DB) {
   const user = await requireUser(request, db);
@@ -1204,6 +1222,7 @@ async function api(request: Request, db: DB, path: string, env: AppEnv, ctx: Exe
     return guestbookApi(request, db, path);
   if (path === "/api/favorites" || path === "/api/favorites/status")
     return favoritesApi(request, db, path);
+  if (path === "/api/question" && request.method === "GET") return questionApi(request, db, emailAuth);
   if (path === "/api/favorite-cards")
     return favoriteCardsApi(request, db);
   const ip = request.headers.get("CF-Connecting-IP") ?? "local";

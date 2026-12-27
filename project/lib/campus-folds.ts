@@ -606,6 +606,12 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
           if (next.tagName === "blockquote") {
             // Multiple-choice answers (`**答案：D。**`) followed immediately by `> **补充说明**`.
             const { label } = blockquoteLeadLabel(next);
+            // OJ diagnostics belong to the solution, including consecutive corrections.
+            if (meta.zh === "解答与解析" && /^(易错点|原参考程序|勘误|补充说明)/.test(label)) {
+              group.push(next);
+              j += 1;
+              continue;
+            }
             if (startedWithAnswer && !absorbedAnswerNote && /^补充说明(?:$|\s*[：:]|\s*[（(])/.test(label)) {
               meta = { zh: "答案与解析", en: "Answer & analysis", kind: "solution" };
               absorbedAnswerNote = true;

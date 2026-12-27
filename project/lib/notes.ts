@@ -1,4 +1,7 @@
 import { readPrereqs, supportsStudyBlocks, validatePrereqs } from "./study-blocks";
+import { createHash } from "node:crypto";
+import type { Question } from "./questions";
+import questionIndex from "../content/question-index.json";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -335,8 +338,10 @@ export function moveTimelineToEnd(markdown: string): string {
 function readChapterFile(file: string) {
   const parsed = matter(fs.readFileSync(file, "utf8"));
   const data = parsed.data as Record<string, unknown>;
-  return { data, body: moveTimelineToEnd(parsed.content.trim()) };
+  return { data, body: moveTimelineToEnd(parsed.content.trim().replace(/\r\n/g, "\n")) };
 }
+
+const indexedQuestions = questionIndex as Record<string, { digest: string; questions: Question[] }>;
 
 function loadBook(bookDir: string, folder: string): Book | null {
   const bookFile = path.join(bookDir, "_book.md");
@@ -406,7 +411,12 @@ function loadBook(bookDir: string, folder: string): Book | null {
     if (!acc.contentType && data.content_type) acc.contentType = String(data.content_type);
     if (!acc.tags.length && Array.isArray(data.tags)) acc.tags = data.tags.map(String);
 
-    const version = { title, summary: data.summary ? String(data.summary) : undefined, body };
+    const entryQuestions = indexedQuestions[[bookMeta.slug, slug, lang].join("/")];
+    const questions = entryQuestions && !acc.tags.includes("原文") &&
+      createHash("sha256").update(body).digest("hex").startsWith(entryQuestions.digest)
+      ? entryQuestions.questions.map(({ key, start, answer, end, common, title }) => ({ key, start, answer, end, common, title }))
+      : undefined;
+    const version = { questions, title, summary: data.summary ? String(data.summary) : undefined, body };
     if (lang) acc.versions[lang] = version;
     else acc.translation = version;
   }

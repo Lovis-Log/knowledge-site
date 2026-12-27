@@ -13,6 +13,7 @@ import {
 } from "./favorite-cards";
 
 const KIND_PREFIX: Record<FavoriteCardKind, string> = {
+  question: "q",
   example: "ex",
   property: "prop",
   theorem: "thm",
@@ -298,12 +299,13 @@ export function discoverKnowledgeCards(
     const view = viewElement?.dataset.highlightView ?? "zh";
     const scope = viewElement ?? root;
     const label = leadingCueLabel(element, profile.badgeSelector);
-    const kind = inferCardKind(element, label);
+    const questionKey = sanitizeCardKey(element.dataset.questionKey ?? "");
+    const kind = questionKey ? "question" : inferCardKind(element, label);
     const bodyText = extractReadableCardText(element, { skipHead: true, skipFold: true });
     const title = extractCardTitle(element, label, bodyText, kind);
     const excerpt = extractCardExcerpt(element, label, bodyText);
 
-    const explicitKey =
+    const explicitKey = questionKey ??
       (!element.hasAttribute("data-card-generated-key")
         ? sanitizeCardKey(element.getAttribute("data-card-key") ?? "")
         : null) ??
@@ -314,7 +316,7 @@ export function discoverKnowledgeCards(
     let generated = false;
     if (explicitKey) {
       baseKey =
-        multipleViews && view !== "zh" && !explicitKey.startsWith(`${view}-`)
+        !questionKey && multipleViews && view !== "zh" && !explicitKey.startsWith(`${view}-`)
           ? `${view}-${explicitKey}`
           : explicitKey;
     } else {

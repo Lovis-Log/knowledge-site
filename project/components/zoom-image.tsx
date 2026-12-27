@@ -238,6 +238,10 @@ export function ZoomImage({ src, alt, title, href }: ZoomImageProps) {
   }, [displayed]);
 
   if (!src) return null;
+  // The exam diagrams have a smaller composition. The lightbox keeps the full original.
+  const mobileDiagram = /^\/images\/campus-cpp-programming\/oj24-[acdef]-[\w-]+-zh\.svg$/.test(src)
+    ? src.replace(/\.svg$/, ".mobile.svg")
+    : undefined;
 
   return (
     <>
@@ -254,10 +258,19 @@ export function ZoomImage({ src, alt, title, href }: ZoomImageProps) {
         aria-haspopup="dialog"
         {...uiLabel(alt ? `放大图片：${alt}` : "放大图片", alt ? `Enlarge image: ${alt}` : "Enlarge image")}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt ?? ""} title={title} loading="lazy" decoding="async"
-          {...preview} sizes={preview?.srcSet ? "auto, (max-width: 767px) 90vw, 850px" : undefined}
-          onError={event => { event.currentTarget.removeAttribute("srcset"); }} />
+        {mobileDiagram ? (
+          <picture>
+            <source media="(max-width: 767px)" srcSet={mobileDiagram} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={src} alt={alt ?? ""} title={title} loading="lazy" decoding="async"
+              onError={event => event.currentTarget.previousElementSibling?.removeAttribute("srcset")} />
+          </picture>
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={src} alt={alt ?? ""} title={title} loading="lazy" decoding="async"
+            {...preview} sizes={preview?.srcSet ? "auto, (max-width: 767px) 90vw, 850px" : undefined}
+            onError={event => { event.currentTarget.removeAttribute("srcset"); }} />
+        )}
         <span className="zoomable__icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5M7.5 10.5h6m-3-3v6" /></svg>
         </span>

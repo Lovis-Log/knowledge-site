@@ -1,0 +1,356 @@
+.excerpt {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font: 400 0.94rem/1.68 var(--sans);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.panelReveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--dur-panel, 220ms) var(--ease, cubic-bezier(0.19, 1, 0.22, 1)),
+    opacity var(--dur-fast, 160ms) var(--ease, cubic-bezier(0.19, 1, 0.22, 1));
+}
+
+.panelReveal[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.panelRevealInner {
+  min-height: 0;
+  min-width: 0;
+  overflow: clip;
+}
+
+.panel {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--paper) 68%, var(--surface));
+  overflow-wrap: anywhere;
+}
+
+:global(html[data-theme="dark"]) .panel {
+  background: color-mix(in srgb, var(--paper) 55%, var(--surface));
+  border-color: var(--line-strong);
+}
+
+.stateRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  color: var(--muted);
+  font: 400 0.9rem/1.6 var(--sans);
+}
+
+.stateMessage {
+  margin: 0;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.errorText {
+  color: var(--danger, #a63f32);
+}
+
+:global(html[data-theme="dark"]) .errorText {
+  color: #e69588;
+}
+
+.stateRow button.retryBtn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: var(--btn-h-sm, 34px);
+  padding: 5px 12px;
+  border-radius: var(--btn-radius-sm, 8px);
+  border: 1px solid var(--action-border, var(--line-strong));
+  background: var(--action-bg, var(--surface));
+  color: var(--accent);
+  font: var(--btn-font-sm, 600 0.8125rem/1.35 var(--sans));
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--dur-fast, 160ms) var(--ease, cubic-bezier(0.19, 1, 0.22, 1)),
+    background-color var(--dur-fast, 160ms) var(--ease, cubic-bezier(0.19, 1, 0.22, 1)),
+    border-color var(--dur-fast, 160ms) var(--ease, cubic-bezier(0.19, 1, 0.22, 1));
+}
+
+.stateRow button.retryBtn:hover,
+.stateRow button.retryBtn:focus-visible {
+  background: var(--action-hover, var(--hover));
+  border-color: color-mix(in srgb, var(--gold) 65%, var(--action-border, var(--line-strong)));
+  color: var(--accent-ink, var(--accent));
+}
+
+.stateRow button.retryBtn:active {
+  opacity: 0.72;
+}
+
+.spinner {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-top-color: var(--accent);
+  animation: q-spin 720ms linear infinite;
+}
+
+@keyframes q-spin {
+  to { transform: rotate(360deg); }
+}
+
+.prose {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.prose :global(.katex-display) {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding-block: 4px;
+}
+
+.prose :global(.table-wrap) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.prose :global(.code-block) {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.prose :global(.zoomable) {
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.prose :global(img) {
+  max-width: 100%;
+  height: auto;
+}
+
+.answerSection {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.answerSection button.answerBtn {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: var(--btn-radius-sm, 8px);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 0.86rem/1.35 var(--sans);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--dur-fast, 160ms) var(--ease, cubic-bezier(0.19, 1, 0.22, 1)),
+    background-color var(--dur-fast, 160ms) var(--ease, cubic-bezier(0.19, 1, 0.22, 1)),
+    border-color var(--dur-fast, 160ms) var(--ease, cubic-bezier(0.19, 1, 0.22, 1));
+}
+
+.answerSection button.answerBtn:hover,
+.answerSection button.answerBtn:focus-visible {
+  background: var(--hover);
+  border-color: color-mix(in srgb, var(--gold) 60%, var(--line-strong));
+  color: var(--accent-ink, var(--ink));
+}
+
+.answerSection button.answerBtn:active {
+  opacity: 0.74;
+}
+
+.answerSection button.answerBtn[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--gold) 62%, var(--line-strong));
+  background: var(--accent-soft);
+}
+
+.answerChevron {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+  transition:
+    transform var(--dur-fast, 160ms) var(--ease, cubic-bezier(0.19, 1, 0.22, 1)),
+    color var(--dur-fast, 160ms) var(--ease, cubic-bezier(0.19, 1, 0.22, 1));
+}
+
+.answerSection button.answerBtn[aria-expanded="true"] .answerChevron {
+  transform: rotate(90deg);
+  color: var(--accent);
+}
+
+.answerBody {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--surface) 92%, var(--paper));
+  animation: q-enter var(--dur-panel, 220ms) var(--ease, cubic-bezier(0.19, 1, 0.22, 1));
+}
+
+:global(html[data-theme="dark"]) .answerBody {
+  background: color-mix(in srgb, var(--surface) 88%, var(--paper));
+}
+
+@keyframes q-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.noAnswer {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--rule);
+  color: var(--muted);
+  font: 400 0.84rem/1.5 var(--sans);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+
+.footerEnd {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer button.toggleBtn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--action-border, var(--line-strong));
+  background: transparent;
+  color: var(--ink);
+  font: 600 0.84rem/1.2 var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--dur-fast, 160ms) var(--ease, cubic-bezier(0.19, 1, 0.22, 1)),
+    background-color var(--dur-fast, 160ms) var(--ease, cubic-bezier(0.19, 1, 0.22, 1)),
+    border-color var(--dur-fast, 160ms) var(--ease, cubic-bezier(0.19, 1, 0.22, 1));
+}
+
+.footer button.toggleBtn:hover,
+.footer button.toggleBtn:focus-visible {
+  background: var(--hover);
+  border-color: color-mix(in srgb, var(--gold) 65%, var(--action-border, var(--line-strong)));
+  color: var(--accent-ink, var(--ink));
+}
+
+.footer button.toggleBtn:active {
+  opacity: 0.72;
+}
+
+.footer button.toggleBtn[aria-expanded="true"] {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--gold) 65%, var(--action-border, var(--line-strong)));
+  color: var(--accent-ink, var(--ink));
+}
+
+.footer button.toggleBtn:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+@media (max-width: 640px) {
+  .excerpt {
+    font-size: 0.89rem;
+    line-height: 1.62;
+  }
+
+  .panel {
+    padding: 12px 12px;
+    border-radius: 9px;
+  }
+
+  .prose {
+    font-size: 0.93rem;
+    line-height: 1.7;
+  }
+
+  .answerSection button.answerBtn {
+    min-height: 42px;
+    padding: 8px 11px;
+  }
+
+  .answerBody {
+    padding: 10px 11px;
+  }
+
+  .footer button.toggleBtn {
+    min-height: 38px;
+    padding: 6px 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panelReveal,
+  .answerChevron,
+  .answerSection button.answerBtn,
+  .footer button.toggleBtn,
+  .stateRow button.retryBtn {
+    transition: none;
+  }
+
+  .answerBody,
+  .spinner {
+    animation: none;
+  }
+}

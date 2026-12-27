@@ -2,7 +2,7 @@
 slug: "23-oj-final-review-02"
 title: "期末复习题 2（回文数、链表、位运算与动态规划）"
 summary: "六道 OJ 参考代码：反转相加回文数、有序器材编号链表、技能互补搭档、GPU 任务 0-1 背包、样品递归拆分与座位区间循环右移。"
-updatedAt: "2026-12-23"
+updatedAt: "2026-12-27"
 content_type: "reference"
 group: "homework"
 displayNumber: "18"
@@ -169,11 +169,11 @@ void insert(node*& head, int id) {
         return;
     }
 
-    node* temp;  // 正式开始插入
+    node* temp = new node;  // 正式开始插入
     temp->id = id;
     temp->next = p;
 
-    if (pre == nullptr) {  // 如果 pre==nullptr，说明要在链表最前面插入，此时必须修改 head
+    if (pre == nullptr) {  // 如果 pre == nullptr，说明要在链表最前面插入，此时必须修改 head
         head = temp;
     } else {
         pre->next = temp;
@@ -202,13 +202,14 @@ void remove(node*& head, int id) {
     delete p;
 }
 
-bool search(node*& head, int id) {
-    for (node* p = head; p != nullptr && p->id < id; p = p->next) {
-        if (p->id == id) {
-            return 0;
-        }
+bool search(node* head, int id) {
+    node* p = head;
+
+    while (p != nullptr && p->id < id) {
+        p = p->next;
     }
-    return 0;
+
+    return p != nullptr && p->id == id;
 }
 
 void print(node*& head) {
@@ -222,6 +223,7 @@ void print(node*& head) {
                 cout << " ";
             }
         }
+        cout << endl;
     }
 }
 
@@ -259,26 +261,47 @@ int main() {
         }
     }
 }
+
+/*
+有序链表寻找目标位置的通用模板
+
+node* p = head;
+node* pre = nullptr;
+
+while (p != nullptr && p->id < id) {
+    pre = p;
+    p = p->next;
+}
+
+关于 new 之后释放内存：
+new 创建的对象，必须在不再使用时释放。创建节点和释放节点可以在不同的函数中进行。
+链表中的节点通常在删除节点时 delete，或者在清空链表时统一 delete
+new 对应 delete，new[] 对应 delete[]。释放的是动态申请的内存，不是指针变量本身
+
+1. 两个指针可以指向同一个节点。
+2. delete 释放的是节点，不是指针变量本身。
+3. 通过其中一个指针释放节点后，其他指向该节点的指针也都会成为悬空指针。
+*/
 ```
 
 **解析**
 
-题意要求维护一条始终有序且不含重复编号的单向链表，并支持插入、删除、查询、批量输出与释放。先看算法设计，再看原代码中的实现缺陷。
+题意要求维护一条始终有序且不含重复编号的单向链表，并支持插入、删除、查询、批量输出与释放。
 
-`insert` 用双指针寻找插入位置：`p` 从 `head` 向后走，`pre` 紧跟在 `p` 前面，循环在 `p` 指向第一个不小于 `id` 的结点时停止。此时若 `p` 存在且 `p->id == id`，说明编号已存在，直接返回；否则新结点应插在 `pre` 与 `p` 之间——先让 `temp->next = p` 接上后继，若有前驱，再让 `pre->next = temp` 指向新结点。如果 `pre` 仍为 `nullptr`，说明链表为空或新编号比所有现有编号都小，应直接修改表头 `head = temp`。`remove` 用同样的双指针查找：若最终 `p` 为空或 `p->id != id`，说明编号不存在，直接返回；否则把前驱（或表头）越过 `p`，再 `delete p`。`print` 遍历输出每个编号，最后一个数后不加空格；空链表输出 `EMPTY`；`clear` 逐个删除结点并把 `head` 置空，为下一批操作重置清单。
+`insert` 用双指针寻找插入位置：`p` 从 `head` 向后走，`pre` 紧跟在 `p` 前面，循环在 `p` 指向第一个不小于 `id` 的结点时停止。此时若 `p` 存在且 `p->id == id`，说明编号已存在，直接返回；否则用 `new node` 申请新结点并插在 `pre` 与 `p` 之间——先让 `temp->next = p` 接上后继，若有前驱，再让 `pre->next = temp` 指向新结点。如果 `pre` 仍为 `nullptr`，说明链表为空或新编号比所有现有编号都小，应直接修改表头 `head = temp`。
+
+`remove` 与 `search` 复用同样的有序定位模板：循环都在第一个 `p->id >= id` 的结点（或表尾 `nullptr`）处停下。`remove` 若发现 `p == nullptr || p->id != id` 就直接返回，否则越过 `p` 并 `delete p`；`search` 直接返回 `p != nullptr && p->id == id`，借助有序性提前终止遍历。`print` 遍历输出每个编号并在末尾补换行，最后一个数后不加空格，空链表输出 `EMPTY`；`clear` 逐个释放结点并把 `head` 置空，为下一批操作重置清单。
 
 ![有序单链表插入新结点的接法：pre 与 p 定位后，先让 temp->next = p 接上后继 7，再让 pre->next = temp 接上前驱 3；若 pre 为空则 head = temp，新结点成为表头](/images/cpp1223/cpp1223-oj23-b-linked-list-insert-v2.svg)
 
-图中先接后继 7，再让前驱 3 指向新结点 5。原代码在这两步之前还缺少一次内存分配，直接写入未初始化指针所指的内存会触发未定义行为。
+图中先接后继 7，再让前驱 3 指向新结点 5。
 
-样例第一行表示一批操作：`Q 7` 时清单为空输出 `NO`；`I 7`、`I 3` 后链表为 `3 → 7`；`Q 7` 输出 `YES`；`D 7` 后剩 `3`；`Q 7` 输出 `NO`；`E` 输出剩余编号 `3` 并清空。第二行重新开始：`I 9`、`I 4`、`I 9`（重复 9 被忽略）得到 `4 → 9`；`Q 6` 输出 `NO`；`E` 输出 `4 9`。正确实现的单次操作时间为 $O(n)$，整批 $O(nq)$，空间 $O(n)$。
+样例第一行表示一批操作：`Q 7` 时清单为空输出 `NO`；`I 7`、`I 3` 后链表为 `3 → 7`；`Q 7` 输出 `YES`；`D 7` 后剩 `3`；`Q 7` 输出 `NO`；`E` 输出剩余编号 `3` 并清空。第二行重新开始：`I 9`、`I 4`、`I 9`（重复 9 被忽略）得到 `4 → 9`；`Q 6` 输出 `NO`；`E` 输出 `4 9`。单次操作时间为 $O(n)$，整批 $O(nq)$，空间 $O(n)$。
 
-> **原参考程序与题意不符之处**
->
-> 1. **插入结点没有申请内存，样例在第一次插入时崩溃**：`insert` 中写作 `node* temp;` 后直接执行 `temp->id = id; temp->next = p;`。`temp` 是未初始化的局部指针，不能通过它访问结点。用当前代码测样例，第一行 `Q 7` 输出 `NO` 后，执行 `I 7` 时即发生段错误 / 访问违例（Windows 退出码 3221225477，即 0xC0000005；Git Bash 中显示 139），后续输出全部没有产生。应改为 `node* temp = new node;`（或 `new node{id, p}`）再链接。
-> 2. **`search` 恒返回 `false`**：循环条件 `p != nullptr && p->id < id` 使 `p` 只会在“编号严格小于 `id`”的结点上停留，循环体内的 `if (p->id == id)` 永远不会成立，而且函数末尾无条件 `return 0;`。因此每次 `Q` 都会输出 `NO`，即使编号存在。正确做法是让 `for` 循环沿着 `p->next` 走到链表末尾（或走到第一个 `p->id >= id` 的结点后停下），循环结束后返回 `p != nullptr && p->id == id`；也可以直接 `for (node* p = head; p != nullptr; p = p->next) if (p->id == id) return 1; return 0;`。
-> 3. **非空清单输出缺少换行**：`print` 的 `else` 分支输出完编号后没有 `cout << endl;`，即使插入和查询修好，`E` 行的列表也会与下一条查询结果粘在同一行。空表分支已有 `endl`。
-> 4. **`remove` 与 `clear` 本身逻辑正确**：删除不存在编号时直接返回，删除表头时更新 `head`，删除中间结点时 `pre->next = p->next`，最后 `delete p`；`clear` 在每批 `E` 后释放全部结点并留下空的 `head`，符合“每批开始时清单为空”的要求。
+> **易错点**：
+> - **可能改动表头时必须传指针引用 `node*& head`**：`insert`（空表或头插）、`remove`（删表头）和 `clear`（清空置空）都会改写 `head` 本身，若写成值传递 `node* head`，`main` 里的 `head` 不会更新；只读遍历的 `search` 传 `node* head` 即可。
+> - **循环条件 `p->id < id` 退出后才能判等**：有序定位循环只在“严格小于”时前进，因此是否命中目标要在循环结束后的 `p != nullptr && p->id == id` 里判断，而且必须先判 `p != nullptr` 避免空指针解引用。
+> - **动态结点与释放配对**：插入必须先 `new node` 再写成员，删除或批次结束 `E` 时必须先保存或推进 `next` 再 `delete`，防止内存泄漏与访问悬空指针；非空链表输出末尾也要补 `cout << endl`，以免与下一批输出粘连。
 
 ## C
 

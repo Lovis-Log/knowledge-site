@@ -2,6 +2,7 @@
    cards, semantic blockquotes, and fold blocks apply to every book with data-study-blocks. */
 
 /* Keep the magnifier clear of edge labels on compact, full-bleed diagrams. */
+[data-reading-preset="campus-notes"] .zoomable picture:has(> img[src^="/images/campus-cpp-programming/oj24-"]) + .zoomable__icon,
 [data-reading-preset="campus-notes"] .zoomable img:is([src^="/images/cpp1223/"], [src^="/images/dm23-"])[src$=".svg"] + .zoomable__icon {
   position: static;
   margin: 0 6px 2px auto;
@@ -54,14 +55,22 @@
   margin-block: 0.45em;
 }
 
-/* A quiet rule preserves quoted theorem boundaries without filled cards. */
+/* A quiet rule preserves quoted theorem boundaries without filled cards.
+   Ordinary quotes keep a slim round-capped rule instead of a hard left edge. */
 [data-reading-preset="campus-notes"] .prose blockquote {
   margin: 1.65em 0;
-  padding: 0.2em 0 0.2em 1em;
-  border-left: 2px solid color-mix(in srgb, var(--gold) 58%, var(--line-strong));
+  padding: 0.2em 0 0.2em 1.15em;
+  border: 0;
   border-radius: 0;
   background: none;
   color: var(--ink);
+}
+
+[data-reading-preset="campus-notes"] .prose blockquote::before {
+  inset: 0.35em auto 0.35em 2px;
+  width: 2px;
+  background: color-mix(in srgb, var(--gold) 58%, var(--line-strong));
+  opacity: 0.8;
 }
 
 [data-reading-preset="campus-notes"] .prose blockquote p {
@@ -78,27 +87,153 @@
 
 /* ===== Module 4 Universal Study Blocks (Campus, Pro Courses, AI Era, English News, Curated Notes) ===== */
 
-/* Use the warm fill for labelled problems, takeaways, patterns, expressions, and pitfalls. */
-[data-study-blocks] .prose blockquote[data-note-emphasis="key"],
-[data-study-blocks] .prose blockquote.em-key {
+/* Semantic palettes inherit from these tokens. Only real block containers receive
+   card chrome below, so ordinary heading rows are never turned into framed cards. */
+[data-study-blocks] .prose :where(
+  blockquote[data-card-kind],
+  blockquote.em-key,
+  blockquote.em-note,
+  blockquote[data-note-emphasis="key"],
+  blockquote[data-note-emphasis="proof"],
+  .math-item-card:not(blockquote),
+  .fold-proof
+) {
+  --study-bg: var(--study-paper-bg);
+  --study-tone: var(--study-paper-ink);
+  --study-border: var(--study-paper-border);
+}
+
+/* Shared shell for semantic blockquotes, knowledge cards, and fold blocks:
+   12px symmetric corners, 1px tinted border, and an inset round-capped bar. */
+[data-study-blocks] .prose :is(
+  blockquote[data-card-kind],
+  blockquote.em-key,
+  blockquote.em-note,
+  blockquote[data-note-emphasis="key"],
+  blockquote[data-note-emphasis="proof"],
+  .math-item-card:not(blockquote),
+  .fold-proof
+) {
   position: relative;
-  margin: 1.55em 0;
-  padding: 14px 20px;
-  border-left: 3px solid var(--gold);
-  border-radius: 0 10px 10px 0;
-  background: var(--accent-soft);
+  border: 1px solid var(--study-border);
+  border-radius: 12px;
+  background: var(--study-bg);
   color: var(--ink);
+  box-shadow: none;
   scroll-margin-top: calc(var(--header-h) + 28px);
 }
 
-[data-study-blocks] .prose blockquote[data-note-emphasis="key"] > :first-child,
-[data-study-blocks] .prose blockquote.em-key > :first-child {
+[data-study-blocks] .prose :is(
+  blockquote[data-card-kind],
+  blockquote.em-key,
+  blockquote.em-note,
+  blockquote[data-note-emphasis="key"],
+  blockquote[data-note-emphasis="proof"],
+  .math-item-card:not(blockquote),
+  .fold-proof
+)::before {
+  content: "";
+  position: absolute;
+  inset: 12px auto 12px 9px;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--study-tone);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* ① Warm amber: problem statements, examples, and question cards. */
+[data-study-blocks] .prose [data-card-kind="problem"],
+[data-study-blocks] .prose [data-card-kind="question"],
+[data-study-blocks] .prose [data-card-kind="example"] {
+  --study-bg: var(--study-amber-bg);
+  --study-tone: var(--study-amber-ink);
+  --study-border: var(--study-amber-border);
+}
+
+/* ② Calm jade: solutions, proofs, analyses, and supplemental proofs. */
+[data-study-blocks] .prose .fold-proof,
+[data-study-blocks] .prose blockquote[data-note-emphasis="proof"] {
+  --study-bg: var(--study-jade-bg);
+  --study-tone: var(--study-jade-ink);
+  --study-border: var(--study-jade-border);
+}
+
+/* ③ Warm terracotta: pitfalls, corrections, and cautions. */
+[data-study-blocks] .prose [data-card-kind="pitfall"] {
+  --study-bg: var(--study-brick-bg);
+  --study-tone: var(--study-brick-ink);
+  --study-border: var(--study-brick-border);
+}
+
+/* ④ Deep ink blue: key conclusions, theorems, properties, patterns, and expressions. */
+[data-study-blocks] .prose [data-card-kind="key"],
+[data-study-blocks] .prose [data-card-kind="theorem"],
+[data-study-blocks] .prose [data-card-kind="property"],
+[data-study-blocks] .prose [data-card-kind="pattern"],
+[data-study-blocks] .prose [data-card-kind="expression"],
+[data-study-blocks] .prose :is(blockquote[data-note-emphasis="key"], blockquote.em-key):not([data-card-kind]) {
+  --study-bg: var(--study-navy-bg);
+  --study-tone: var(--study-navy-ink);
+  --study-border: var(--study-navy-border);
+}
+
+/* ⑤ Pale paper gray: translations, appendices, notes, and IELTS entry cards. */
+[data-study-blocks] .prose blockquote.em-note,
+[data-study-blocks] .prose .fold-proof[data-fold-kind="translation"],
+[data-study-blocks] .prose .fold-proof[data-fold-kind="appendix"],
+[data-study-blocks] .prose .ielts-entry-card {
+  --study-bg: var(--study-paper-bg);
+  --study-tone: var(--study-paper-ink);
+  --study-border: var(--study-paper-border);
+}
+
+/* Semantic blockquotes (problems, pitfalls, key conclusions, notes, proofs). */
+[data-study-blocks] .prose :is(
+  blockquote[data-card-kind],
+  blockquote.em-key,
+  blockquote.em-note,
+  blockquote[data-note-emphasis="key"],
+  blockquote[data-note-emphasis="proof"]
+) {
+  margin: 1.55em 0;
+  padding: 14px 20px 14px 24px;
+}
+
+[data-study-blocks] .prose :is(
+  blockquote[data-card-kind],
+  blockquote.em-key,
+  blockquote.em-note,
+  blockquote[data-note-emphasis="key"],
+  blockquote[data-note-emphasis="proof"]
+) > :first-child {
   margin-top: 0;
 }
 
-[data-study-blocks] .prose blockquote[data-note-emphasis="key"] > :last-child,
-[data-study-blocks] .prose blockquote.em-key > :last-child {
+[data-study-blocks] .prose :is(
+  blockquote[data-card-kind],
+  blockquote.em-key,
+  blockquote.em-note,
+  blockquote[data-note-emphasis="key"],
+  blockquote[data-note-emphasis="proof"]
+) > :last-child {
   margin-bottom: 0;
+}
+
+/* Card headings pick up the semantic tone while body copy stays on the ink colour. */
+[data-study-blocks] .prose :is(
+  blockquote[data-card-kind],
+  blockquote.em-key,
+  blockquote.em-note,
+  blockquote[data-note-emphasis="key"],
+  blockquote[data-note-emphasis="proof"]
+) > p:first-child > strong:first-child,
+[data-study-blocks] .prose .math-item-card:not(blockquote) > :is(h2, h3, h4, h5, h6) {
+  color: var(--study-tone);
+}
+
+[data-study-blocks] .prose .math-item-card:not(blockquote) > :is(h2, h3, h4, h5, h6) :is(strong, b) {
+  color: inherit;
 }
 
 /* Architecture comparison / pattern blockquote cards may contain a Markdown table. */
@@ -107,44 +242,10 @@
   margin-block: 0.9em 0.2em;
 }
 
-/* Supplemental proofs use a double vertical rule instead of the key card, so
-   they read as an aside in both light and dark themes without a second fill. */
-[data-study-blocks] .prose blockquote[data-note-emphasis="proof"] {
-  padding: 0.35em 0 0.35em 1.1em;
-  border-left: 3px double color-mix(in srgb, var(--accent) 68%, var(--gold));
-  border-radius: 0;
-  background: color-mix(in srgb, var(--accent-soft) 42%, transparent);
-  color: var(--ink);
-}
-
-html[data-theme="dark"] [data-study-blocks] .prose blockquote[data-note-emphasis="key"],
-html[data-theme="dark"] [data-study-blocks] .prose blockquote.em-key {
-  background: color-mix(in srgb, var(--accent) 19%, var(--page-sheet));
-}
-
-html[data-theme="dark"] [data-study-blocks] .prose blockquote[data-note-emphasis="proof"] {
-  border-left-color: color-mix(in srgb, var(--accent) 82%, var(--line-strong));
-  background: color-mix(in srgb, var(--accent) 12%, var(--page-sheet));
-}
-
 /* Knowledge cards for theorems, properties, examples, patterns, and sentence breakdowns. */
 [data-study-blocks] .prose .math-item-card:not(blockquote) {
-  position: relative;
   margin: 1.55em 0;
-  padding: 16px 20px;
-  border: 1px solid color-mix(in srgb, var(--line-strong) 78%, var(--accent) 22%);
-  border-radius: 10px;
-  background: var(--surface);
-  box-shadow:
-    0 1px 3px rgba(27, 43, 69, 0.06),
-    0 4px 12px rgba(27, 43, 69, 0.03);
-  scroll-margin-top: calc(var(--header-h) + 28px);
-}
-
-html[data-theme="dark"] [data-study-blocks] .prose .math-item-card:not(blockquote) {
-  background: color-mix(in srgb, var(--surface) 92%, var(--page-sheet));
-  border-color: var(--rule);
-  box-shadow: none;
+  padding: 14px 20px 14px 24px;
 }
 
 [data-study-blocks] .prose .math-item-card:not(blockquote) > :first-child {
@@ -166,16 +267,8 @@ html[data-theme="dark"] [data-study-blocks] .prose .math-item-card:not(blockquot
 
 [data-study-blocks] .prose .math-item-card.ielts-entry-card {
   margin: 0;
-  padding: 11px 16px 13px;
-  border-left: 3px solid color-mix(in srgb, var(--gold) 62%, var(--line-strong));
-  border-radius: 10px;
-  box-shadow:
-    0 1px 2px rgba(27, 43, 69, 0.05),
-    0 3px 10px rgba(27, 43, 69, 0.025);
-}
-
-[data-study-blocks] .prose .math-item-card.ielts-entry-card--term {
-  border-left-color: color-mix(in srgb, var(--accent) 46%, var(--line-strong));
+  padding: 12px 16px 13px 24px;
+  border-radius: 12px;
 }
 
 [data-study-blocks] .prose .ielts-entry-card__head {
@@ -194,12 +287,13 @@ html[data-theme="dark"] [data-study-blocks] .prose .math-item-card:not(blockquot
   font-size: 1.04em;
   font-weight: 700;
   line-height: 1.45;
-  color: var(--ink);
+  color: var(--study-tone);
   overflow-wrap: anywhere;
 }
 
 [data-study-blocks] .prose .ielts-entry-card__title strong {
   font-weight: 700;
+  color: inherit;
 }
 
 [data-study-blocks] .prose .ielts-entry-card__pill {
@@ -253,7 +347,7 @@ html[data-theme="dark"] [data-study-blocks] .prose .ielts-entry-card__pill[data-
   flex-direction: column;
   gap: 6px;
   padding-top: 9px;
-  border-top: 1px solid color-mix(in srgb, var(--rule) 88%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--study-border) 88%, transparent);
   font-size: 0.93em;
   line-height: 1.72;
   color: var(--ink);
@@ -269,7 +363,7 @@ html[data-theme="dark"] [data-study-blocks] .prose .ielts-entry-card__pill[data-
 }
 
 [data-study-blocks] .prose .ielts-entry-card__key {
-  color: var(--accent-ink);
+  color: var(--study-tone);
   font-family: var(--sans);
   font-size: 0.78rem;
   font-weight: 600;
@@ -284,60 +378,43 @@ html[data-theme="dark"] [data-study-blocks] .prose .ielts-entry-card__pill[data-
   color: var(--ink);
 }
 
-html[data-theme="dark"] [data-study-blocks] .prose .math-item-card.ielts-entry-card {
-  border-left-color: color-mix(in srgb, var(--gold) 58%, var(--line-strong));
-  box-shadow: none;
-}
-
-html[data-theme="dark"] [data-study-blocks] .prose .math-item-card.ielts-entry-card--term {
-  border-left-color: color-mix(in srgb, var(--accent) 52%, var(--line-strong));
-}
-
 /* Full-width clickable fold blocks for proofs, solutions, appendices, and inline translations.
    Uses CSS grid-template-rows so text nodes stay mounted for Ctrl+F and anchor offsets. */
 [data-study-blocks] .prose .fold-proof {
   margin: 1.2em 0;
-  border-left: 3px double color-mix(in srgb, var(--accent) 68%, var(--gold));
-  border-radius: 0 8px 8px 0;
-  background: color-mix(in srgb, var(--accent-soft) 40%, transparent);
+  padding: 0;
+  border-radius: 12px;
 }
 
 /* Inline paragraph translations sit snug under their paired English paragraph. */
 [data-study-blocks] .prose .fold-proof[data-fold-kind="translation"] {
   margin: -0.55em 0 1.35em;
-  border-left: 2px solid color-mix(in srgb, var(--gold) 72%, var(--accent) 28%);
-  background: color-mix(in srgb, var(--accent-soft) 30%, transparent);
 }
 
 [data-study-blocks] .prose .fold-proof[data-fold-kind="translation"] .fold-proof-btn {
   min-height: 34px;
-  padding: 6px 12px;
+  padding: 6px 12px 6px 22px;
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--study-tone);
 }
 
 [data-study-blocks] .prose .fold-proof[data-fold-kind="translation"][data-open="true"] .fold-proof-btn {
-  color: var(--accent-ink);
+  color: var(--study-tone);
 }
 
 [data-study-blocks] .prose .math-item-card > .fold-proof {
   margin-top: 12px;
   margin-bottom: 0;
+  border-radius: 10px;
 }
 
 [data-study-blocks] .prose .math-item-card > .fold-proof + .fold-proof {
   margin-top: 10px;
 }
 
-html[data-theme="dark"] [data-study-blocks] .prose .fold-proof {
-  border-left-color: color-mix(in srgb, var(--accent) 82%, var(--line-strong));
-  background: color-mix(in srgb, var(--accent) 11%, var(--page-sheet));
-}
-
-html[data-theme="dark"] [data-study-blocks] .prose .fold-proof[data-fold-kind="translation"] {
-  border-left-color: color-mix(in srgb, var(--gold) 65%, var(--line-strong));
-  background: color-mix(in srgb, var(--accent) 9%, var(--page-sheet));
+[data-study-blocks] .prose .math-item-card > .fold-proof > .fold-proof-btn {
+  border-radius: 9px;
 }
 
 [data-study-blocks] .prose .fold-proof-btn {
@@ -348,11 +425,11 @@ html[data-theme="dark"] [data-study-blocks] .prose .fold-proof[data-fold-kind="t
   gap: 8px;
   width: 100%;
   min-height: 42px;
-  padding: 10px 14px;
+  padding: 10px 14px 10px 22px;
   border: 0;
-  border-radius: 0 8px 8px 0;
+  border-radius: 11px;
   background: transparent;
-  color: var(--accent-ink);
+  color: var(--study-tone);
   font-family: var(--sans);
   font-size: 0.87rem;
   font-weight: 700;
@@ -367,8 +444,8 @@ html[data-theme="dark"] [data-study-blocks] .prose .fold-proof[data-fold-kind="t
 
 @media (hover: hover) and (pointer: fine) {
   [data-study-blocks] .prose .fold-proof-btn:hover {
-    background: color-mix(in srgb, var(--accent-soft) 68%, transparent);
-    color: var(--ink);
+    background: color-mix(in srgb, var(--study-tone) 7%, transparent);
+    color: var(--study-tone);
     box-shadow: none;
     translate: none;
   }
@@ -381,7 +458,7 @@ html[data-theme="dark"] [data-study-blocks] .prose .fold-proof[data-fold-kind="t
 }
 
 [data-study-blocks] .prose .fold-proof-btn:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--study-tone);
   outline-offset: -2px;
 }
 
@@ -447,7 +524,7 @@ html[data-bulk-folding="1"] [data-study-blocks] .prose .fold-chev {
 
 [data-study-blocks] .prose .fold-proof-inner {
   position: relative;
-  padding: 2px 16px 14px;
+  padding: 2px 16px 14px 22px;
   font-size: 0.96em;
   color: var(--ink);
 }
@@ -460,14 +537,50 @@ html[data-bulk-folding="1"] [data-study-blocks] .prose .fold-chev {
   margin-bottom: 0;
 }
 
-/* Prevent double left border / double tint when a blockquote proof is wrapped inside .fold-proof. */
-[data-study-blocks] .prose .fold-proof-inner > blockquote,
-html[data-theme="dark"] [data-study-blocks] .prose .fold-proof-inner > blockquote {
+/* Clear only the plain wrapper blockquote that repeats a fold's own label;
+   real semantic sub-blocks (pitfall / note / key) keep their own rounded card. */
+[data-study-blocks] .prose .fold-proof-inner > blockquote:not([data-card-kind]):not(.em-note):not(.em-key):not([data-note-emphasis="key"]) {
   margin: 0;
   padding: 0;
-  border-left: 0;
+  border: 0;
   border-radius: 0;
   background: transparent;
+  color: var(--ink);
+}
+
+[data-study-blocks] .prose .fold-proof-inner > blockquote:not([data-card-kind]):not(.em-note):not(.em-key):not([data-note-emphasis="key"])::before {
+  content: none;
+  display: none;
+}
+
+/* Nested semantic sub-cards sit slightly tighter with concentric 10px corners. */
+[data-study-blocks] .prose .fold-proof-inner :is(
+  blockquote[data-card-kind],
+  blockquote.em-note,
+  blockquote.em-key,
+  blockquote[data-note-emphasis="key"]
+) {
+  margin: 12px 0;
+  padding: 10px 14px 11px 22px;
+  border-radius: 10px;
+}
+
+[data-study-blocks] .prose .fold-proof-inner :is(
+  blockquote[data-card-kind],
+  blockquote.em-note,
+  blockquote.em-key,
+  blockquote[data-note-emphasis="key"]
+)::before {
+  inset: 10px auto 10px 8px;
+}
+
+[data-study-blocks] .prose .fold-proof-inner > :is(
+  blockquote[data-card-kind],
+  blockquote.em-note,
+  blockquote.em-key,
+  blockquote[data-note-emphasis="key"]
+):last-child {
+  margin-bottom: 0;
 }
 
 /* Tuck redundant solo cue paragraphs (`**解答**`, `### 解`) out of view while keeping their text
@@ -489,6 +602,55 @@ html[data-theme="dark"] [data-study-blocks] .prose .fold-proof-inner > blockquot
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Colored study cards give nested code and tables a quiet sunken surface. */
+[data-study-blocks] .prose :is(
+  blockquote[data-card-kind],
+  blockquote.em-key,
+  blockquote.em-note,
+  blockquote[data-note-emphasis="key"],
+  blockquote[data-note-emphasis="proof"],
+  .math-item-card:not(blockquote),
+  .fold-proof
+) pre {
+  background: var(--study-code-bg);
+  border: 1px solid var(--study-code-border);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+[data-study-blocks] .prose :is(
+  blockquote[data-card-kind],
+  blockquote.em-key,
+  blockquote.em-note,
+  blockquote[data-note-emphasis="key"],
+  blockquote[data-note-emphasis="proof"],
+  .math-item-card:not(blockquote),
+  .fold-proof
+) .code-block {
+  margin: 10px 0 0;
+}
+
+/* Ordinary untyped quotes stay lightweight and unframed on study-block pages. */
+[data-study-blocks] .prose blockquote:where(
+  :not([data-card-kind]):not(.em-key):not(.em-note):not([data-note-emphasis="key"]):not([data-note-emphasis="proof"])
+) {
+  margin: 1.55em 0;
+  padding: 0.2em 0 0.2em 1.15em;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+[data-study-blocks] .prose blockquote:where(
+  :not([data-card-kind]):not(.em-key):not(.em-note):not([data-note-emphasis="key"]):not([data-note-emphasis="proof"])
+)::before {
+  inset: 0.35em auto 0.35em 2px;
+  width: 2px;
+  background: color-mix(in srgb, var(--gold) 58%, var(--line-strong));
+  opacity: 0.8;
 }
 
 .chapter-fold-toggle {
@@ -549,7 +711,17 @@ html[data-toc="closed"] .chapter-fold-mobile {
   }
 
   [data-reading-preset="campus-notes"] .prose blockquote {
-    padding-left: 0.8em;
+    padding-left: 1em;
+  }
+
+  [data-study-blocks] .prose :is(
+    blockquote[data-card-kind],
+    blockquote.em-key,
+    blockquote.em-note,
+    blockquote[data-note-emphasis="key"],
+    blockquote[data-note-emphasis="proof"]
+  ) {
+    padding: 12px 14px 13px 22px;
   }
 
   [data-reading-preset="campus-notes"] .prose li > p {
@@ -565,11 +737,11 @@ html[data-toc="closed"] .chapter-fold-mobile {
   }
 
   [data-study-blocks] .prose .math-item-card:not(blockquote) {
-    padding: 14px 14px;
+    padding: 12px 14px 13px 22px;
   }
 
   [data-study-blocks] .prose .math-item-card.ielts-entry-card {
-    padding: 10px 12px 12px;
+    padding: 11px 12px 12px 22px;
   }
 
   [data-study-blocks] .prose .ielts-entry-card__row {
@@ -584,16 +756,25 @@ html[data-toc="closed"] .chapter-fold-mobile {
 
   [data-study-blocks] .prose .fold-proof-btn {
     min-height: 44px;
-    padding: 11px 12px;
+    padding: 11px 12px 11px 22px;
   }
 
   [data-study-blocks] .prose .fold-proof[data-fold-kind="translation"] .fold-proof-btn {
     min-height: 38px;
-    padding: 8px 12px;
+    padding: 8px 12px 8px 22px;
   }
 
   [data-study-blocks] .prose .fold-proof-inner {
-    padding: 2px 12px 12px;
+    padding: 2px 12px 14px 20px;
+  }
+
+  [data-study-blocks] .prose .fold-proof-inner :is(
+    blockquote[data-card-kind],
+    blockquote.em-note,
+    blockquote.em-key,
+    blockquote[data-note-emphasis="key"]
+  ) {
+    padding: 9px 12px 10px 20px;
   }
 
   .chapter-fold-mobile {

@@ -274,6 +274,7 @@ export default function ChapterView({
             {langs.map((lang) => (
               <div key={lang} className="prose lang-block" data-highlight-view={lang} {...langBlock(lang)}>
                 <Markdown
+                  questions={chapter.versions[lang]!.questions}
                   studyProfile={studyProfile}
                   inlineTranslations={inlineTranslations}
                   markdown={chapter.versions[lang]!.body}
