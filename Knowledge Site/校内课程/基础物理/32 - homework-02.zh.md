@@ -2,7 +2,7 @@
 slug: "homework-02"
 title: "第 2 次作业（质点动力学）"
 summary: "质点动力学的原题与解析。"
-updatedAt: "2026-11-19"
+updatedAt: "2026-12-28"
 content_type: "reference"
 group: "homework"
 displayNumber: "02"
@@ -25,9 +25,9 @@ sources: [{"kind": "article", "title": "2 质点动力学习题.pdf", "url": "ht
 
 ![弹簧连接的 A、B](/course-materials/campus-basic-physics/figures/32-01.webp)
 
-**答案：C**
+**解答**　C
 
-**解：** 剪断前系统静止，设弹簧伸长量为 $x_0$。对 $A$：
+剪断前系统静止，设弹簧伸长量为 $x_0$。对 $A$：
 $$
 T=Mg+kx_0,
 $$
@@ -47,6 +47,8 @@ $$
 a_B=0 .
 $$
 
+> **易错点**　剪断后，绳的拉力立即消失。若有弹簧，瞬间长度来不及改变，弹力仍取剪断前的值。不要把剪断前的平衡方程沿用到剪断后。
+
 ### 题目 2 · 选择题 2
 
 <!-- homework-topic: 用恒力代替重物后系统加速度的比较 -->
@@ -55,9 +57,9 @@ $$
 
 （A）$a'=a$；（B）$a'>a$；（C）$a'<a$；（D）条件不足，无法确定。
 
-**答案：B**
+**解答**　B
 
-**解：** 原来两物体系在绳两端，设绳中张力为 $T$，取 $m_1$ 向下、$m_2$ 向上为正：
+原来两物体系在绳两端，设绳中张力为 $T$，取 $m_1$ 向下、$m_2$ 向上为正：
 $$
 m_1g-T=m_1a,\qquad T-m_2g=m_2a .
 $$
@@ -76,6 +78,8 @@ $$
 a'>a .
 $$
 原因是原来 $m_1$ 本身也要被加速，绳中张力小于 $m_1g$；改成恒力后，绳端获得完整的 $m_1g$。
+
+> **理解关键**　重物下落要加速自身，绳的张力小于重力。改用大小等于重力的恒力，轻绳直接传递这个力，被拉物体的加速度因此改变。
 
 ### 题目 3 · 选择题 3
 
@@ -96,9 +100,9 @@ $$
 
 ![升降机内的 A、B 系统](/course-materials/campus-basic-physics/figures/32-02.webp)
 
-**答案：（1）D；（2）C。**
+**解答**　（1）D；（2）C。
 
-**解：** 取升降机为非惯性参考系，其向上加速度为 $a=\dfrac{g}{2}$，故等效重力加速度
+取升降机为非惯性参考系，其向上加速度为 $a=\dfrac{g}{2}$，故等效重力加速度
 $$
 g_{\text{eff}}=g+a=\frac32g,
 $$
@@ -155,9 +159,9 @@ $$
 
 ![半球碗内的小球](/course-materials/campus-basic-physics/figures/32-03.webp)
 
-**答案：$H=R\left(1-\dfrac{g}{\omega^{2}R}\right)$（需 $\omega^{2}R>g$）。**
+**解答**　$H=R\left(1-\dfrac{g}{\omega^{2}R}\right)$（需 $\omega^{2}R>g$）。
 
-**解：** 设小球与球心的连线跟竖直方向夹角为 $\theta$，圆周半径
+设小球与球心的连线跟竖直方向夹角为 $\theta$，圆周半径
 $$
 r=R\sin\theta .
 $$
@@ -182,15 +186,17 @@ H=R-R\cos\theta
 =R\left(1-\frac{g}{\omega^{2}R}\right).
 $$
 
+> **理解关键**　先找圆周运动的圆心。它在小球所在的水平面内，支持力的竖直分量平衡重力，水平分量提供向心力。
+
 ### 题目 5 · 填空题 2
 
 <!-- homework-topic: 变力 $F_0(1-kt)$ 下的运动微分方程与 $v$、$x$ -->
 
 质量为 $m$ 的质点在变力 $F=F_0(1-kt)$（$F_0$、$k$ 为常量）作用下沿 $Ox$ 轴作直线运动。若 $t=0$ 时，质点在坐标原点，速度为 $v_0$，则质点运动微分方程为 $\underline{\qquad}$；速度随时间变化规律为 $v=\underline{\qquad}$；质点运动学方程 $x=\underline{\qquad}$。
 
-**答案：$\dfrac{\mathrm{d}^{2}x}{\mathrm{d}t^{2}}=\dfrac{F_0}{m}(1-kt)$；$v=v_0+\dfrac{F_0}{m}\left(t-\dfrac12kt^{2}\right)$；$x=v_0t+\dfrac{F_0}{2m}\left(t^{2}-\dfrac13kt^{3}\right)$。**
+**解答**　$\dfrac{\mathrm{d}^{2}x}{\mathrm{d}t^{2}}=\dfrac{F_0}{m}(1-kt)$；$v=v_0+\dfrac{F_0}{m}\left(t-\dfrac12kt^{2}\right)$；$x=v_0t+\dfrac{F_0}{2m}\left(t^{2}-\dfrac13kt^{3}\right)$。
 
-**解：** 由牛顿第二定律
+由牛顿第二定律
 $$
 F=ma=m\frac{\mathrm{d}^{2}x}{\mathrm{d}t^{2}},
 $$
@@ -222,9 +228,9 @@ $$
 
 ![桌面上的物体与细绳](/course-materials/campus-basic-physics/figures/32-04.webp)
 
-**答案：（1）$T_0=\dfrac{M}{m+M}F$；（2）$T(x)=\dfrac{F}{m+M}\left(M+\dfrac{m}{L}x\right)$。**
+**解答**　（1）$T_0=\dfrac{M}{m+M}F$；（2）$T(x)=\dfrac{F}{m+M}\left(M+\dfrac{m}{L}x\right)$。
 
-**解：** （1）物体与绳不可伸长，整体加速度相同。对整体：
+（1）物体与绳不可伸长，整体加速度相同。对整体：
 $$
 a=\frac{F}{m+M}.
 $$
@@ -243,7 +249,8 @@ $$
 T(x)=\left(M+\frac{m}{L}x\right)a
 =\frac{F}{m+M}\left(M+\frac{m}{L}x\right).
 $$
-校验：$x=0$ 时 $T=T_0=\dfrac{MF}{m+M}$；$x=L$ 时 $T=F$，符合边界条件。
+
+> **理解关键**　在求张力的位置把绳截开，只研究截面一侧的绳段。不同截面需要带动的质量不同，有质量的绳各处张力一般不同。
 
 ### 题目 7 · 计算题 2
 
@@ -253,9 +260,9 @@ $$
 
 ![斜面上的拉力](/course-materials/campus-basic-physics/figures/32-05.webp)
 
-**答案：$F\ge45.3\ \mathrm{N}$，方向与斜面成 $\theta=21.8^\circ$ 向上（在斜面与法线之间）。**
+**解答**　$F\ge45.3\ \mathrm{N}$，方向与斜面成 $\theta=21.8^\circ$ 向上（在斜面与法线之间）。
 
-**解：** 取沿斜面向上为 $x$ 轴、垂直斜面向外为 $y$ 轴。刚要向上滑动时，摩擦力沿斜面向下并达到最大值 $f_r=\mu_sN$。平衡方程（临界状态）为
+取沿斜面向上为 $x$ 轴、垂直斜面向外为 $y$ 轴。刚要向上滑动时，摩擦力沿斜面向下并达到最大值 $f_r=\mu_sN$。平衡方程（临界状态）为
 $$
 F\cos\theta-mg\sin\alpha-f_r=0,
 $$
@@ -301,15 +308,17 @@ F\ge45.3\ \mathrm{N},
 $$
 且拉力方向取与斜面成 $21.8^\circ$ 向上时最省力。此时 $F\sin\theta\approx16.8\ \mathrm{N}<mg\cos\alpha\approx97.5\ \mathrm{N}$，物体不会离开斜面，解有效。
 
+> **易错点**　斜向上拉会减小支持力，摩擦力也随角度改变。求出极值后还要检查支持力非负，否则物体已经离开斜面。
+
 ### 题目 8 · 计算题 3
 
 <!-- homework-topic: 有空气阻力时竖直上抛到最高点的时间 -->
 
 质量为 $m$ 的石块，以初速 $v_0$ 垂直上抛，设空气阻力为 $f_r=-kv$（$k$ 为比例常数），试求石块上升到最高点所需的时间。
 
-**答案：$t=\dfrac{m}{k}\ln\left(1+\dfrac{kv_0}{mg}\right)$。**
+**解答**　$t=\dfrac{m}{k}\ln\left(1+\dfrac{kv_0}{mg}\right)$。
 
-**解：** 取竖直向上为 $y$ 轴正方向。上升过程中石块受重力 $mg$ 向下、阻力 $kv$ 向下，运动方程
+取竖直向上为 $y$ 轴正方向。上升过程中石块受重力 $mg$ 向下、阻力 $kv$ 向下，运动方程
 $$
 -mg-kv=m\frac{\mathrm{d}v}{\mathrm{d}t}.
 $$
@@ -324,3 +333,10 @@ t=\int_{v_0}^{0}\frac{m\,\mathrm{d}v}{-mg-kv}
 =\frac{m}{k}\ln\left(1+\frac{kv_0}{mg}\right).
 $$
 到达最高点后石块开始下落，阻力方向改变，运动方程随之改变；本题只求上升时间。
+
+> **易错点**　上升阶段重力和空气阻力都向下。到最高点时速度为零，阻力消失，加速度仍为重力加速度。
+
+## 总结
+
+1. 受力图只画真实作用力，向心力是合力在法向上的分量。
+2. 研究绳、弹簧或滑轮时，先确定约束和研究对象。变力问题再根据力依赖时间还是速度选择积分变量。

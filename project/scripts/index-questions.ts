@@ -201,7 +201,8 @@ for (const book of loadBooks())
           )
         )
           return true;
-        if (!homework) return false;
+        // Lecture exercise sets can also pair a numbered subheading with its own solution.
+        if (!homework && !/^###\s+[（(]\d+[）)]$/.test(s)) return false;
         if (/^###\s+(?:\d+[.．、]|教材第\s*\d+\s*题)/.test(s)) return true;
         if (
           isHeading(s) &&

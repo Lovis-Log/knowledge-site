@@ -2,7 +2,7 @@
 slug: "homework-06"
 title: "第 6 次作业（机械振动）"
 summary: "机械振动的原题与解析。"
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-28"
 content_type: "reference"
 group: "homework"
 displayNumber: "06"
@@ -10,7 +10,7 @@ tags: ["基础物理"]
 sources: [{"kind": "article", "title": "6 机械振动习题.pdf", "url": "https://drive.google.com/file/d/1KOF_o7xoGH_gCq0aRHcDq1Rl-RVMRF0d/view?usp=drivesdk"}, {"kind": "article", "title": "6 机械振动习题详解.pdf", "url": "https://drive.google.com/file/d/1K1zArlNlk3CQ99bPzPDRh0Ea77l0dkF4/view?usp=drivesdk"}]
 ---
 
-填空题第 5 题教师详解未收，附补充解答；其余各题在详解基础上核对并补出关键步骤，题号、题干与配图保持原样。
+填空题第 5 题未附原解，题下另列补充解答。
 
 ## 一、选择题
 
@@ -24,9 +24,9 @@ sources: [{"kind": "article", "title": "6 机械振动习题.pdf", "url": "https
 
 （C）$x_2=A\cos\left(\omega t+\alpha-\dfrac{3\pi}{2}\right)$；（D）$x_2=A\cos(\omega t+\alpha+\pi)$。
 
-答案：B
+**解答**　B
 
-解：第一个质点自正位移处回到平衡位置，此刻其位移为零、速度沿 $-x$ 方向，相位为 $\dfrac{\pi}{2}$（若取 $-\dfrac{\pi}{2}$ 则速度为正，不符）。第二个质点此刻在最大正位移处，相位为 $0$。
+第一个质点自正位移处回到平衡位置，此刻其位移为零、速度沿 $-x$ 方向，相位为 $\dfrac{\pi}{2}$（若取 $-\dfrac{\pi}{2}$ 则速度为正，不符）。第二个质点此刻在最大正位移处，相位为 $0$。
 
 两质点同频，同一时刻的相位之差就是初相之差。第二个质点的相位比第一个少 $\dfrac{\pi}{2}$，故初相为 $\alpha-\dfrac{\pi}{2}$，选 B。
 
@@ -42,9 +42,9 @@ sources: [{"kind": "article", "title": "6 机械振动习题.pdf", "url": "https
 
 （C）$T=2\pi\sqrt{\dfrac{m(k_1+k_2)}{k_1k_2}}$；（D）$T=2\pi\sqrt{\dfrac{2m}{k_1+k_2}}$。
 
-答案：C
+**解答**　C
 
-解：两弹簧串联，各处张力相同，总伸长等于两段伸长之和：
+两弹簧串联，各处张力相同，总伸长等于两段伸长之和：
 
 $$
 \frac{F}{k}=\frac{F}{k_1}+\frac{F}{k_2}\ \Longrightarrow\ \frac{1}{k}=\frac{1}{k_1}+\frac{1}{k_2}\ \Longrightarrow\ k=\frac{k_1k_2}{k_1+k_2}
@@ -58,6 +58,8 @@ $$
 
 故答案为 C。选项（D）是"两弹簧并联"的错误写法（并联才使 $k=k_1+k_2$，周期变短），可作对照记忆。
 
+> **易错点**　串联弹簧受力相同，伸长量相加。并联弹簧伸长量相同，回复力相加。先辨认约束，再求等效劲度系数。
+
 ### 题目 3 · 选择题 3
 
 <!-- homework-topic: 均匀细棒作复摆的微小振动周期 -->
@@ -66,9 +68,9 @@ $$
 
 （A）$2\pi\sqrt{\dfrac{l}{g}}$；（B）$2\pi\sqrt{\dfrac{l}{2g}}$；（C）$2\pi\sqrt{\dfrac{2l}{3g}}$；（D）$\pi\sqrt{\dfrac{l}{3g}}$。
 
-答案：C
+**解答**　C
 
-解：复摆作微小振动时，重力矩 $M=-mgd\sin\theta\approx-mgd\theta$，与角位移成正比而反向，故
+复摆作微小振动时，重力矩 $M=-mgd\sin\theta\approx-mgd\theta$，与角位移成正比而反向，故
 
 $$
 T=2\pi\sqrt{\frac{J}{mgd}}
@@ -94,15 +96,17 @@ $$
 
 ![旋转矢量图四个选项](/course-materials/campus-basic-physics/figures/36-01.webp)
 
-答案：B
+**解答**　B
 
-解：由 $x_0=A\cos\varphi_0=\dfrac{1}{2}A$ 得 $\cos\varphi_0=\dfrac{1}{2}$，即 $\varphi_0=\pm\dfrac{\pi}{3}$；又 $v_0=-A\omega\sin\varphi_0>0$，要求 $\sin\varphi_0<0$，故
+由 $x_0=A\cos\varphi_0=\dfrac{1}{2}A$ 得 $\cos\varphi_0=\dfrac{1}{2}$，即 $\varphi_0=\pm\dfrac{\pi}{3}$；又 $v_0=-A\omega\sin\varphi_0>0$，要求 $\sin\varphi_0<0$，故
 
 $$
 \varphi_0=-\frac{\pi}{3}\quad\left(\text{或}\ \frac{5\pi}{3}\right)
 $$
 
 旋转矢量位于第四象限、矢量端点在 $x$ 轴下方偏右，选 B。四个选项中只有 B 的投影为 $+\frac{A}{2}$ 且箭头（速度方向）指向 $+x$。
+
+> **理解关键**　用余弦表示位移时，初位移只能确定初相的余弦。再看初速度的符号，由 $v_0=-A\omega\sin\varphi$ 选定象限。
 
 ### 题目 5 · 选择题 5
 
@@ -112,9 +116,9 @@ $$
 
 （A）1:4；（B）1:2；（C）1:1；（D）2:1。
 
-答案：D
+**解答**　D
 
-解：速度为 $v=-A\omega\sin\left(\omega t+\dfrac{\pi}{2}\right)$，动能
+速度为 $v=-A\omega\sin\left(\omega t+\dfrac{\pi}{2}\right)$，动能
 
 $$
 E_k=\frac{1}{2}mA^2\omega^2\sin^2\left(\omega t+\frac{\pi}{2}\right)=\frac{1}{2}mA^2\omega^2\cos^2\omega t
@@ -134,9 +138,9 @@ $t=0$ 时 $\cos^2 0=1$，$E_{k0}=\dfrac{1}{2}mA^2\omega^2$，即动能为总能�
 
 ![x-t 振动曲线](/course-materials/campus-basic-physics/figures/36-02.webp)
 
-答案：10；$\dfrac{\pi}{6}$；$\dfrac{\pi}{3}$
+**解答**　10；$\dfrac{\pi}{6}$；$\dfrac{\pi}{3}$
 
-解：由曲线直接读出振幅 $A=10\ \text{cm}$（峰值到横轴的距离）。
+由曲线直接读出振幅 $A=10\ \text{cm}$（峰值到横轴的距离）。
 
 定周期：曲线在 $t=1\ \text{s}$ 与 $t=7\ \text{s}$ 两次过零（一次向下、一次向上），相邻两次过零的间隔恰为半个周期，故 $\dfrac{T}{2}=6\ \text{s}$，$T=12\ \text{s}$，
 
@@ -156,9 +160,9 @@ $$
 
 ![带 a–f 标记的 x-t 曲线](/course-materials/campus-basic-physics/figures/36-03.webp)
 
-答案：（b，f）；（a，e）
+**解答**　（b，f）；（a，e）
 
-解：位移为零、速度取负的最大值 $-\omega A$ 时，振子正以最大速率向 $-x$ 方向通过平衡点，加速度与弹性力均为零，对应曲线上向下穿过 $t$ 轴的点，即 b 与 f。
+位移为零、速度取负的最大值 $-\omega A$ 时，振子正以最大速率向 $-x$ 方向通过平衡点，加速度与弹性力均为零，对应曲线上向下穿过 $t$ 轴的点，即 b 与 f。
 
 位移绝对值为 $A$、速度为零、加速度和弹性力都为负的最大值，即 $x=+A$、$a=-\omega^2A$、$F=-kA$，对应曲线上的正峰值 a 与 e。
 
@@ -172,9 +176,9 @@ $$
 
 ![x1(t) 与 x2(t) 两条曲线](/course-materials/campus-basic-physics/figures/36-04.png)
 
-答案：$A_2-A_1$；$x=(A_2-A_1)\cos\left(\dfrac{2\pi}{T}t+\dfrac{\pi}{2}\right)$
+**解答**　$A_2-A_1$；$x=(A_2-A_1)\cos\left(\dfrac{2\pi}{T}t+\dfrac{\pi}{2}\right)$
 
-解：由曲线可见两振动同时过零且方向相反（一条向上、一条向下穿过原点），相位差为 $\pi$，即反相。反相合成的振幅为两振幅之差，图中 $A_2>A_1$，故
+由曲线可见两振动同时过零且方向相反（一条向上、一条向下穿过原点），相位差为 $\pi$，即反相。反相合成的振幅为两振幅之差，图中 $A_2>A_1$，故
 
 $$
 A=A_2-A_1
@@ -186,7 +190,9 @@ $$
 x=(A_2-A_1)\cos\left(\frac{2\pi}{T}t+\frac{\pi}{2}\right)
 $$
 
-> 与详解核对：详解把两条曲线的初相写成 $\varphi_1=\frac{\pi}{2}$、$\varphi_2=\frac{3\pi}{2}$，与图中走向相反（图中 $x_1$ 在 $t=0$ 向上、$x_2$ 向下）。若照它的取值代入，会得 $\varphi=-\frac{\pi}{2}$；按图中实际走向取值（$\varphi_1=-\frac{\pi}{2}$、$\varphi_2=\frac{\pi}{2}$）才得到 $\frac{\pi}{2}$，与所给答案一致。结论没错，中间标注需按图纠正。
+> 详解把两条曲线的初相写成 $\varphi_1=\frac{\pi}{2}$、$\varphi_2=\frac{3\pi}{2}$，与图中走向相反（图中 $x_1$ 在 $t=0$ 向上、$x_2$ 向下）。若照它的取值代入，会得 $\varphi=-\frac{\pi}{2}$；按图中实际走向取值（$\varphi_1=-\frac{\pi}{2}$、$\varphi_2=\frac{\pi}{2}$）才得到 $\frac{\pi}{2}$，与所给答案一致。结论没错，中间标注需按图纠正。
+
+> **易错点**　反相时合振幅是两振幅之差的绝对值。较大振幅对应的相位决定合振动初相，振幅相等时合振动为零。
 
 ### 题目 9 · 填空题 4
 
@@ -194,9 +200,9 @@ $$
 
 在一竖直轻弹簧下端悬挂质量 $m=5\ \text{g}$ 的小球，弹簧伸长 $l=1\ \text{cm}$ 而平衡。经推动后，该小球在竖直方向作振幅为 $A=4\ \text{cm}$ 的振动，则小球的振动周期为 ______；振动能量为 ______。
 
-答案：$0.201\ \text{s}$；$3.92\times10^{-3}\ \text{J}$
+**解答**　$0.201\ \text{s}$；$3.92\times10^{-3}\ \text{J}$
 
-解：平衡时 $k\Delta l=mg$，故 $k=\dfrac{mg}{\Delta l}=4.9\ \text{N/m}$。
+平衡时 $k\Delta l=mg$，故 $k=\dfrac{mg}{\Delta l}=4.9\ \text{N/m}$。
 
 （1）周期只由 $k$、$m$ 决定，与振幅无关：
 
@@ -228,9 +234,9 @@ $$
 
 由此可确定音叉 $C$ 的频率为 ______。
 
-答案：$802\ \text{Hz}$
+**补充解答**　$802\ \text{Hz}$
 
-【补充解答】详解未收此题。拍频等于两频率之差：
+拍频等于两频率之差：
 
 $$
 |\nu_C-800|=2\ \Longrightarrow\ \nu_C=798\ \text{或}\ 802\ \text{Hz}
@@ -248,6 +254,8 @@ $$
 
 *图：一次拍频测量留下两个候选值。在同一频率轴上对齐两组候选，唯一重合点是 $802\,\mathrm{Hz}$。*
 
+> **理解关键**　一次拍频只给出频率差的绝对值。分别列出两种可能，再用另一组拍频的条件取交集。
+
 ## 三、计算题
 
 ### 题目 11 · 计算题 1
@@ -256,9 +264,9 @@ $$
 
 在一竖直轻弹簧的下端悬挂一小球，弹簧被拉长 $l_0=1.2\ \text{cm}$ 而平衡。再经拉动后，该小球在竖直方向作振幅为 $A=2\ \text{cm}$ 的振动，试证此振动为简谐振动；选小球在正最大位移处开始计时，写出此振动的数值表达式。
 
-答案：$x=2\times10^{-2}\cos(9.1\pi t)$（SI）
+**解答**　$x=2\times10^{-2}\cos(9.1\pi t)$（SI）
 
-解：设小球质量为 $m$，平衡时弹簧劲度系数
+设小球质量为 $m$，平衡时弹簧劲度系数
 
 $$
 k=\frac{mg}{l_0}
@@ -290,6 +298,8 @@ $$
 
 > 检验：$9.1\pi=28.59$，与 $\sqrt{\dfrac{9.8}{0.012}}=28.58$ 只差舍入，数值表达式与时长的量级都自洽（$T\approx0.22\ \text{s}$）。
 
+> **理解关键**　用静平衡位置作原点。重力与静伸长产生的弹力抵消后，合力只剩与偏离平衡位置的位移成正比的回复力。
+
 ### 题目 12 · 计算题 2
 
 <!-- homework-topic: 由初始条件求周期、初速、初相与振动方程 -->
@@ -302,9 +312,9 @@ $$
 
 （3）写出振动方程表达式。
 
-答案：（1）$T=0.63\ \text{s}$，$\omega=10\ \text{rad/s}$；（2）$v_0=-1.3\ \text{m/s}$，$\varphi=\dfrac{\pi}{3}$；（3）$x=15\times10^{-2}\cos\left(10t+\dfrac{\pi}{3}\right)$（SI）
+**解答**　（1）$T=0.63\ \text{s}$，$\omega=10\ \text{rad/s}$；（2）$v_0=-1.3\ \text{m/s}$，$\varphi=\dfrac{\pi}{3}$；（3）$x=15\times10^{-2}\cos\left(10t+\dfrac{\pi}{3}\right)$（SI）
 
-解：（1）
+（1）
 
 $$
 \omega=\sqrt{\frac{k}{m}}=\sqrt{\frac{25}{0.25}}=10\ \text{rad/s},\qquad T=\frac{2\pi}{\omega}=0.63\ \text{s}
@@ -358,9 +368,9 @@ $$
 
 （2）质点从平衡位置移动到上述位置所需最短时间为多少？
 
-答案：（1）$x=\pm4.24\times10^{-2}\ \text{m}$；（2）$0.75\ \text{s}$
+**解答**　（1）$x=\pm4.24\times10^{-2}\ \text{m}$；（2）$0.75\ \text{s}$
 
-解：（1）势能 $W_p=\dfrac{1}{2}kx^2$，总能量 $E=\dfrac{1}{2}kA^2$。令 $W_p=\dfrac{1}{2}E$，即 $\dfrac{1}{2}kx^2=\dfrac{1}{4}kA^2$：
+（1）势能 $W_p=\dfrac{1}{2}kx^2$，总能量 $E=\dfrac{1}{2}kA^2$。令 $W_p=\dfrac{1}{2}E$，即 $\dfrac{1}{2}kx^2=\dfrac{1}{4}kA^2$：
 
 $$
 x=\pm\frac{A}{\sqrt{2}}=\pm\frac{6.0\times10^{-2}}{\sqrt{2}}=\pm4.24\times10^{-2}\ \text{m}
@@ -380,6 +390,8 @@ $$
 
 > 用能量算更快：$W_p=\frac12E$ 对应 $\cos^2\theta=\frac12$，即 $|\cos\theta|=1/\sqrt2$，相位差 $\dfrac{\pi}{4}$，正是 $\dfrac{T}{8}$。
 
+> **易错点**　势能为总能量一半时，平衡点两侧各有一个位置。求最短时间还要看初速度方向，选择沿运动方向先到达的相位。
+
 ### 题目 14 · 计算题 4
 
 <!-- homework-topic: 子弹射入悬挂重物后的振动方程与总能量 -->
@@ -392,9 +404,9 @@ $$
 
 ![弹簧、重物 M 与自下而上的子弹 m，x 轴向下](/course-materials/campus-basic-physics/figures/36-05.png)
 
-答案：（1）$x=0.152\cos\left(10t+\dfrac{\pi}{2}\right)$（SI）；（2）$E=4.62\ \text{J}$
+**解答**　（1）$x=0.152\cos\left(10t+\dfrac{\pi}{2}\right)$（SI）；（2）$E=4.62\ \text{J}$
 
-解：（1）子弹射入为完全非弹性碰撞，碰撞瞬间弹簧尚未变形，动量守恒：
+（1）子弹射入为完全非弹性碰撞，碰撞瞬间弹簧尚未变形，动量守恒：
 
 $$
 mv=(M+m)V\ \Longrightarrow\ V=\frac{mv}{M+m}=\frac{0.040\times152}{4.00}=1.52\ \text{m/s}
@@ -430,6 +442,8 @@ $$
 
 > 若计入 $40\ \text{g}$ 带来的平衡位置下移 $\Delta=mg/k=0.98\ \text{mm}$，则碰撞点已偏离新平衡位置 $-\Delta$，能量应写成 $\frac12k(A^2-\Delta^2)$ 并重新定振幅，结果与 $4.62\ \text{J}$ 只差千分之一量级。题设既然允许忽略，就用最简写法。
 
+> **理解关键**　子弹嵌入的瞬间先用动量守恒求共同速度。再以碰后总质量计算角频率，用新的平衡位置确定初位移。
+
 ### 题目 15 · 计算题 5
 
 <!-- homework-topic: 用旋转矢量求两同向简谐振动的合振动 -->
@@ -442,9 +456,9 @@ $$
 
 画出两振动的旋转矢量图，并求合振动的振动方程。
 
-答案：合振动 $x=2\times10^{-2}\cos\left(4t+\dfrac{\pi}{3}\right)$（SI）
+**解答**　合振动 $x=2\times10^{-2}\cos\left(4t+\dfrac{\pi}{3}\right)$（SI）
 
-解：先把 $x_2$ 化为余弦形式，正弦化余弦需减去 $\dfrac{\pi}{2}$：
+先把 $x_2$ 化为余弦形式，正弦化余弦需减去 $\dfrac{\pi}{2}$：
 
 $$
 x_2=3\times10^{-2}\cos\left(4t-\frac{\pi}{6}-\frac{\pi}{2}\right)=3\times10^{-2}\cos\left(4t-\frac{2\pi}{3}\right)
@@ -486,9 +500,9 @@ $$
 
 ![x 轴上 −0.08、−0.04、0.04、0.08 及 v 方向](/course-materials/campus-basic-physics/figures/36-06.webp)
 
-答案：（1）$x=-0.069\ \text{m}$，$F=1.70\times10^{-3}\ \text{N}$（沿 $+x$ 方向）；（2）$0.667\ \text{s}$
+**解答**　（1）$x=-0.069\ \text{m}$，$F=1.70\times10^{-3}\ \text{N}$（沿 $+x$ 方向）；（2）$0.667\ \text{s}$
 
-解：角频率 $\omega=\dfrac{2\pi}{T}=\dfrac{\pi}{2}\ \text{rad/s}$。设 $x=A\cos(\omega t+\varphi)$，$t=0$ 时 $x_0=0.04\ \text{m}=\dfrac{A}{2}$、$v_0<0$，故 $\varphi=\dfrac{\pi}{3}$：
+角频率 $\omega=\dfrac{2\pi}{T}=\dfrac{\pi}{2}\ \text{rad/s}$。设 $x=A\cos(\omega t+\varphi)$，$t=0$ 时 $x_0=0.04\ \text{m}=\dfrac{A}{2}$、$v_0<0$，故 $\varphi=\dfrac{\pi}{3}$：
 
 $$
 x=(0.08\ \text{m})\cos\left[\left(\frac{\pi}{2}\ \text{s}^{-1}\right)t+\frac{\pi}{3}\right]
@@ -520,3 +534,8 @@ $$
 也可由旋转矢量图直接读出：初矢量在 $\dfrac{\pi}{3}$，末矢量在 $\dfrac{2\pi}{3}$，夹角 $\dfrac{\pi}{3}$ 即最短时间。若取末相位 $\frac{4\pi}{3}$（同一位置但向 $+x$ 运动），时间会变成 $2\ \text{s}$，那是"再次到达"而非"第一次到达"。
 
 ---
+
+## 总结
+
+1. 确定简谐运动方程需要初位移和初速度。只读位移，通常会剩下两个可能的初相。
+2. 比较能量时用相对平衡位置的位移。求首次到达时间时，沿相位增加的方向找最近的目标状态。

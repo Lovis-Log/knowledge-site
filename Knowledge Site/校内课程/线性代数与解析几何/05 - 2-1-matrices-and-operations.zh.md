@@ -2,7 +2,7 @@
 slug: "2-1-matrices-and-operations"
 title: "2.1 矩阵与矩阵的运算"
 summary: "矩阵的定义、线性运算、乘法与转置。"
-updatedAt: "2026-11-17"
+updatedAt: "2026-12-28"
 content_type: "reference"
 group: "course"
 displayNumber: "2.1"
@@ -591,8 +591,6 @@ $$
 $$
 B^{T}A^{T}=\begin{pmatrix}0 & 17\\14 & 13\\-3 & 10\end{pmatrix}=(AB)^{T},
 $$
-
-两种算法结果一致，可用作验算。
 
 ### 7. 对称矩阵与反对称矩阵
 

@@ -2,7 +2,7 @@
 slug: "4-5-rank-of-a-vector-set"
 title: "4.5 向量组的秩"
 summary: "向量组的秩与极大线性无关组。"
-updatedAt: "2026-11-17"
+updatedAt: "2026-12-28"
 content_type: "reference"
 group: "course"
 displayNumber: "4.5"
@@ -262,8 +262,6 @@ $$
 \alpha_4=-\frac13(\alpha_1+\alpha_2+\alpha_3),\qquad
 \alpha_5=\alpha_2+\alpha_3.
 $$
-
-验算 $\alpha_4$：$-\frac13[(2,1,2,2,-4)+(1,1,-1,0,2)+(0,1,2,1,-1)]=-\frac13(3,3,3,3,-3)=(-1,-1,-1,-1,1)$ ✓。
 
 极大无关组也可以取 $\alpha_1,\alpha_2,\alpha_4$ 等（只要三个向量线性无关），但 $\alpha_1,\alpha_2,\alpha_3$ 由首元列直接读出，最省事。
 

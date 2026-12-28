@@ -2,7 +2,7 @@
 slug: "2-4-inverse-of-a-matrix"
 title: "2.4 矩阵的逆"
 summary: "逆矩阵的概念、可逆条件、求法与分块求逆。"
-updatedAt: "2026-11-17"
+updatedAt: "2026-12-28"
 content_type: "reference"
 group: "course"
 displayNumber: "2.4"
@@ -302,8 +302,6 @@ A^{*}=\begin{pmatrix}5 & -2 & -1\\-1 & 1 & 2\\1 & -1 & 1\end{pmatrix},
 \qquad
 A^{-1}=\frac{1}{3}\begin{pmatrix}5 & -2 & -1\\-1 & 1 & 2\\1 & -1 & 1\end{pmatrix}.
 $$
-
-验算：$AA^{-1}$ 的第一个对角元为 $\dfrac{5-1-1}{3}=1$，第一个非对角元为 $\dfrac{-2+1+1}{3}=0$，其余同理，结果确为单位矩阵。
 
 **推论** 若 $n$ 阶矩阵 $A,B$ 满足 $AB=E$（或 $BA=E$），则 $A$ 可逆且 $A^{-1}=B$。
 

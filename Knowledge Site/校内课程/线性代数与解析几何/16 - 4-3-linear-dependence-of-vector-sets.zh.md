@@ -2,7 +2,7 @@
 slug: "4-3-linear-dependence-of-vector-sets"
 title: "4.3 向量组的线性相关性"
 summary: "向量组线性相关与线性无关的判定。"
-updatedAt: "2026-11-17"
+updatedAt: "2026-12-28"
 content_type: "reference"
 group: "course"
 displayNumber: "4.3"
@@ -186,13 +186,7 @@ $$
 \beta=-\frac{69}{12}\alpha_1+\frac{67}{12}\alpha_2-\frac83\alpha_3.
 $$
 
-（课件把 $x_2$ 写成了 $\frac{87}{12}$，按回代应为 $\frac{67}{12}$。代回第二式验算：
-
-$$
-4\cdot\frac{67}{12}+11\cdot\left(-\frac83\right)=\frac{67}{3}-\frac{88}{3}=-7,
-$$
-
-与右端相符；若取 $\frac{87}{12}$，则 $29-\frac{88}{3}=-\frac13\ne-7$，故以 $\frac{67}{12}$ 为准。）
+> **易错点**　第二式为 $4x_2+11x_3=-7$。代入 $x_3=-\dfrac83$ 后，$4x_2=-7+\dfrac{88}{3}=\dfrac{67}{3}$，故 $x_2=\dfrac{67}{12}$。课件此处误写为 $\dfrac{87}{12}$。
 
 **注意**：判断线性表示时只能作行变换。因为行变换对应方程组的同解变形，不改变"列向量之间能否线性表示"这一事实；列变换相当于换未知量，会破坏原来的对应关系。
 

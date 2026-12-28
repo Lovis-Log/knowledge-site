@@ -1,6 +1,38 @@
 [
   {
     "date": "2026-12-28",
+    "version": "1.25.2",
+    "features": [
+      {
+        "zh": "收起解答和证明后，仍能看到完整题干、下一小问和易错点。",
+        "en": "Collapsing a solution or proof keeps the full question, the next part and common pitfalls visible."
+      }
+    ],
+    "content": [
+      {
+        "title": "补充 C++ 作业与试卷的边界案例和解题要点 / Added edge cases and solution notes to C++ exercises and exams",
+        "href": "/books/campus-cpp-programming/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "精修基础物理作业，补全第 11、12 次详解并重绘卡诺循环图 / Revised physics assignments, added solutions for sets 11 and 12 and redrew the Carnot cycles",
+        "href": "/books/campus-basic-physics/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "精修数学分析阶段测试与总习题 / Revised the mathematical analysis test and chapter exercises",
+        "href": "/books/campus-mathematical-analysis/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "精简线代例题推导，拆分课件习题的小问 / Streamlined linear algebra solutions and separated exercise parts",
+        "href": "/books/campus-linear-algebra-analytic-geometry/",
+        "kind": "更新 / Updated"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-28",
     "version": "1.25.1",
     "features": [
       {

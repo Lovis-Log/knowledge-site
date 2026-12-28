@@ -1,16 +1,16 @@
 ---
 slug: "homework-11"
 title: "第 11 次作业（气体动理论）"
-summary: "14 道气体动理论原题与补充解答，涵盖速率分布、均分定理、碰撞频率与费米电子气。"
-updatedAt: "2026-12-22"
+summary: "从速率分布求平均动能，用分子碰撞解释压强，并辨析电子数分布与概率密度。"
+updatedAt: "2026-12-28"
 content_type: "reference"
 group: "homework"
 displayNumber: "11"
 tags: ["基础物理"]
-sources: [{"kind": "article", "title": "11 气体动理论习题.pdf", "url": "https://drive.google.com/file/d/1KDXadH78YYfHalHAbHuwQXgwAPu_ZbvV/view?usp=drivesdk"}]
+sources: [{"kind": "article", "title": "11 气体动理论习题.pdf", "url": "https://drive.google.com/file/d/1KDXadH78YYfHalHAbHuwQXgwAPu_ZbvV/view?usp=drivesdk"}, {"kind": "article", "title": "习题十一详解.pdf", "url": "https://drive.google.com/file/d/1EkBzDPvrkWIGF235kWyRvLdnvpxpEX75/view?usp=drivesdk"}]
 ---
 
-原卷标题为「习题十一　气体动力学」，各题「答案」栏均留空，本页解析均为**补充解答**。原卷填空题编号为 1、2、4、5，计算题编号为 1–5，按原编号保留。
+原卷填空题从第 2 题跳到第 4 题。第 3 题取自《习题十一详解》，其余题号沿用原卷。
 
 ---
 
@@ -24,15 +24,15 @@ sources: [{"kind": "article", "title": "11 气体动理论习题.pdf", "url": "h
 
 （A）$\displaystyle\int_0^\infty N f(v)\,dv$；（B）$\displaystyle\int_0^\infty \frac12 m v^2 f(v)\,dv$；（C）$\displaystyle\int_0^\infty \frac12 m v^2 N f(v)\,dv$；（D）$\displaystyle\int_0^\infty \frac12 m v f(v)\,dv$。
 
-> **补充解答**　B。
->
-> 速率分布函数 $f(v)$ 满足归一化 $\int_0^\infty f(v)\,dv=1$，$f(v)\,dv$ 是速率落在 $v\sim v+dv$ 的概率（即分子数占总数的比例）。单个分子平动动能为 $\frac12 m v^2$，对概率加权求平均：
+> **解答**　选 B。速率在 $v$ 到 $v+\mathrm dv$ 之间的分子有 $Nf(v)\,\mathrm dv$ 个。先累加各区间的平动动能，再除以总分子数，得到
 >
 > $$
-> \bar{\varepsilon}_k=\int_0^\infty \frac12 m v^2 f(v)\,dv
-> $$
 >
-> 其余选项的含义：A 积分后等于 $N$（总分子数）；C 等于 $N\bar{\varepsilon}_k$，是**总**平动动能；D 中被积函数只有 $mv$ 的一次方，量纲不是能量。
+> \overline{\varepsilon_k}=\frac{1}{N}\int_0^\infty\frac12mv^2Nf(v)\,\mathrm dv
+>
+> =\int_0^\infty\frac12mv^2 f(v)\,\mathrm dv.
+>
+> $$
 
 ### 题目 2 · 选择题 2
 
@@ -45,11 +45,7 @@ sources: [{"kind": "article", "title": "11 气体动理论习题.pdf", "url": "h
 （C）分子速率分布函数 $f(v)$ 取极大值时所对应的速率就是 $v_p$；
 （D）在相同速率间隔条件下分子处在 $v_p$ 所在的那个间隔内的分子数最多。
 
-> **补充解答**　A。
->
-> $v_p$ 由 $\dfrac{df}{dv}=0$ 定出，是 $f(v)$ 的极大值点，即在 $v_p$ 附近单位速率区间内的分子数（概率）最大。取相同的小间隔 $\Delta v$，$\Delta N=Nf(v)\Delta v$，在 $v_p$ 处对应的 $\Delta N$ 最大，所以 C、D 与 B 表述的是同一件事，均正确。
->
-> 速率分布曲线在 $v>v_p$ 一侧只是逐渐衰减、并不截断，理论上分子速率可以任意大（只是概率极小），所以 $v_p$ 不是“可能具有的最大速率”。麦克斯韦分布也没有上限。
+> **解答**　选 A。$v_p$ 是概率密度 $f(v)$ 取得最大值时的速率。在宽度相同且足够窄的区间中，峰顶附近的分子最多。麦克斯韦分布在 $v_p$ 右侧仍有延伸，模型中没有有限的最大速率。
 
 ### 题目 3 · 选择题 3
 
@@ -60,7 +56,7 @@ sources: [{"kind": "article", "title": "11 气体动理论习题.pdf", "url": "h
 （A）氧气的温度比氢气的高；（B）氢气的温度比氧气的高；
 （C）两种气体的温度相同；（D）两种气体的压强相同。
 
-> **补充解答**　A。
+> **解答**　A。
 >
 > 方均根速率由能量均分和理想气体状态方程给出：
 >
@@ -96,7 +92,7 @@ sources: [{"kind": "article", "title": "11 气体动理论习题.pdf", "url": "h
 
 *图：$U$–$p$ 图。直线（及其反向延长线）过原点，表示 $U\propto p$。*
 
-> **补充解答**　C。
+> **解答**　C。
 >
 > 对一定量 $\nu$ 的理想气体，由 $U=\nu\dfrac{i}{2}RT$ 和 $pV=\nu RT$ 得
 >
@@ -122,7 +118,7 @@ sources: [{"kind": "article", "title": "11 气体动理论习题.pdf", "url": "h
 
 （A）$\left(\dfrac{U}{V}\right)_A<\left(\dfrac{U}{V}\right)_B$；（B）$\left(\dfrac{U}{V}\right)_A>\left(\dfrac{U}{V}\right)_B$；（C）$\left(\dfrac{U}{V}\right)_A=\left(\dfrac{U}{V}\right)_B$；（D）无法判断。
 
-> **补充解答**　A。
+> **解答**　A。
 >
 > 由 $U=\nu\dfrac{i}{2}RT$ 及 $pV=\nu RT$：
 >
@@ -155,7 +151,7 @@ sources: [{"kind": "article", "title": "11 气体动理论习题.pdf", "url": "h
 2）分子平动动能的平均值______；
 3）多次观察某一分子速率，发现其速率大于 $100\ \mathrm{m/s}$ 的概率______。
 
-> **补充解答**
+> **解答**
 >
 > 1）$\displaystyle N\int_{100}^{\infty}f(v)\,dv$；
 >
@@ -175,20 +171,19 @@ sources: [{"kind": "article", "title": "11 气体动理论习题.pdf", "url": "h
 
 *图：氢气在不同温度下的速率分布曲线。曲线 1 的峰靠左且高，曲线 2 的峰靠右且低。*
 
-> **补充解答**　小于。
->
-> 麦克斯韦速率分布函数为
->
-> $$
-> f(v)=4\pi\left(\frac{M}{2\pi RT}\right)^{\frac{3}{2}}v^2
-> \exp\!\left(-\frac{Mv^2}{2RT}\right)
-> $$
->
-> 最概然速率 $v_p=\sqrt{\dfrac{2RT}{M}}\propto\sqrt{T}$，峰值满足 $f(v_p)\propto T^{-\frac{1}{2}}$。温度升高时，曲线峰值向右移动（$v_p$ 增大），同时变矮、变宽，但曲线下面积始终为 $1$。图中曲线 1 的峰值在更小的速率处且更高，说明它对应较低的温度，故
->
-> $$
-> T_1<T_2
-> $$
+> **解答**　小于。两条曲线都对应氢气，分子质量相同。由 $v_p=\sqrt{\dfrac{2kT}{m}}$，曲线 1 的峰在曲线 2 左侧，故 $v_{p1}<v_{p2}$，即 $T_1<T_2$。
+
+> **理解关键**　横坐标给出最概然速率，峰高给出该处的概率密度。两条曲线下的总面积都是 $1$。详解末句把温度顺序写反了，图和填空答案一致。
+
+### 填空题 3（详解增列）
+
+<!-- homework-topic: 能量均分与分子平均动能 -->
+
+温度为 $T$ 的热平衡态下，物质分子的每个自由度具有的平均动能为______；温度为 $T$ 的热平衡态下，每个分子的平均总能量______；温度为 $T$ 的热平衡态下，$\nu$ mol（$\nu=\dfrac{m_0}{M}$ 为摩尔数）分子的平均总能量______；温度为 $T$ 的热平衡态下，每个分子的平均动能______。
+
+> **解答**　依次为 $\dfrac12 kT$、$\dfrac{i}{2}kT$、$\dfrac{i}{2}\nu RT$、$\dfrac32 kT$。
+
+> **易错点**　末空按详解指平动动能，只计三个平动自由度。若计入刚性分子的转动，平均总动能还要包含转动项。这里 $i$ 是参与能量均分的自由度数。
 
 ### 题目 8 · 填空题 4
 
@@ -196,7 +191,7 @@ sources: [{"kind": "article", "title": "11 气体动理论习题.pdf", "url": "h
 
 质量为 $50.0\ \mathrm{g}$、温度为 $18.0\ ^\circ\mathrm{C}$ 的氦气装在容积为 $10.0$ 升的封闭容器内，容器以 $v=200\ \mathrm{m/s}$ 的速率做匀速直线运动。若容器突然停止，定向运动的动能全部转化为分子热运动的动能，则平衡后氦气的温度将增加______$\mathrm{K}$；压强将增加______$\mathrm{Pa}$。
 
-> **补充解答**　约为 $6.42\ \mathrm{K}$；约为 $6.67\times10^4\ \mathrm{Pa}$。
+> **解答**　约为 $6.42\ \mathrm{K}$；约为 $6.67\times10^4\ \mathrm{Pa}$。
 >
 > 氦气是单原子理想气体，$i=3$，摩尔质量 $M=4.0\times10^{-3}\ \mathrm{kg/mol}$。质量 $m_{\text{总}}=50.0\ \mathrm{g}=0.0500\ \mathrm{kg}$，物质的量
 >
@@ -241,7 +236,7 @@ sources: [{"kind": "article", "title": "11 气体动理论习题.pdf", "url": "h
 
 一定量的理想气体，在温度不变的情况下，当压强降低时，分子的平均碰撞次数 $Z$ 的变化情况是 $Z$______（填“减小”、“增大”或“不变”），平均自由程 $\lambda$ 的变化情况是 $\lambda$______（填“减小”、“增大”或“不变”）。
 
-> **补充解答**　减小；增大。
+> **解答**　减小；增大。
 >
 > 平均碰撞频率和平均自由程分别为
 >
@@ -264,7 +259,7 @@ sources: [{"kind": "article", "title": "11 气体动理论习题.pdf", "url": "h
 
 设想每秒有 $10^{23}$ 个氧分子（质量为 $32$ 原子质量单位）以 $500\ \mathrm{m\cdot s^{-1}}$ 的速度沿着与器壁法线成 $45^\circ$ 角的方向撞在面积为 $2\times10^{-4}\ \mathrm{m^3}$ 的器壁上，求这群分子作用在器壁上的压强。
 
-> **补充解答**　约为 $1.88\times10^4\ \mathrm{Pa}$。
+> **解答**　约为 $1.88\times10^4\ \mathrm{Pa}$。
 >
 > 每个氧分子质量
 >
@@ -308,7 +303,11 @@ sources: [{"kind": "article", "title": "11 气体动理论习题.pdf", "url": "h
 >
 > **补充说明**（碰撞模型）　压强结果依赖碰撞是否弹性：气体动理论把器壁碰撞视为弹性反射，故冲量取 $2mv\cos45^\circ$；若分子撞后被吸收或粘在壁面上，冲量只有 $mv\cos45^\circ$，压强减半为 $9.4\times10^3\ \mathrm{Pa}$。本题按弹性反射估算。
 
-> **易错点**　（1）只需取速度沿法线的分量 $v\cos45^\circ$，不能用 $v$ 代替，也不能取 $\sin45^\circ$（此处恰好相等，但若角度不同就会出错；法向分量总对应 $\cos\theta$）。（2）弹性碰撞的动量变化是“入射减反射” $mv_n-(-mv_n)=2mv_n$，因子 $2$ 不能漏。（3）面积要换算成 $\mathrm{m^2}$ 并与压强单位 $\mathrm{Pa}=\mathrm{N/m^2}$ 对应。
+> **易错点**　（1）只需取速度沿法线的分量 $v\cos45^\circ$，不能用 $v$ 代替，也不能取 $\sin45^\circ$（此处恰好相等，但若角度不同就会出错；法向分量总对应 $\cos\theta$）。
+>
+> （2）弹性碰撞的动量变化是“入射减反射” $mv_n-(-mv_n)=2mv_n$，因子 $2$ 不能漏。
+>
+> （3）面积要换算成 $\mathrm{m^2}$ 并与压强单位 $\mathrm{Pa}=\mathrm{N/m^2}$ 对应。
 
 ![分子斜撞器壁示意图：器壁竖直，水平虚线为法线；分子以 45° 入射，速度 v 可分解为沿法线向右的 v cos45° 与沿切向向上的 v sin45°；弹性反射后切向分量不变、法向分量反向，反射速度 v′ 向左上；每个分子给器壁的冲量沿法线向右，大小 2mv cos45°](/images/basic-physics/hw11-molecule-wall.svg)
 
@@ -320,58 +319,19 @@ sources: [{"kind": "article", "title": "11 气体动理论习题.pdf", "url": "h
 
 设氢气的温度为 $300\ ^\circ\mathrm{C}$。求速度大小在 $3000\ \mathrm{m/s}$ 到 $3010\ \mathrm{m/s}$ 之间的分子数 $N_1$ 与速度大小在 $v_p$ 到 $v_p+10\ \mathrm{m/s}$ 之间的分子数 $N_2$ 之比。
 
-> **补充解答**　$N_1:N_2\approx0.774:1$（约 $0.77$）。
+> **解答**　约 $0.78$。取 $T=573\ \mathrm K$，氢气的最概然速率为 $v_p=\sqrt{\dfrac{2RT}{M}}\approx2182\ \mathrm{m/s}$。
 >
-> 温度换算成热力学温度 $T=300+273=573\ \mathrm{K}$，氢气摩尔质量 $M=2.0\times10^{-3}\ \mathrm{kg/mol}$。麦克斯韦速率分布下，速率在 $v\sim v+\Delta v$ 内（$\Delta v$ 很小）的分子数为
->
-> $$
-> \Delta N=N f(v)\Delta v,\qquad
-> f(v)=4\pi\left(\frac{M}{2\pi RT}\right)^{\frac{3}{2}}
-> v^2 e^{-\frac{Mv^2}{2RT}}
-> $$
->
-> 最概然速率
+> 麦克斯韦分布为 $f(v)=4\pi\left(\dfrac{m}{2\pi kT}\right)^{\frac32}v^2 e^{-\frac{mv^2}{2kT}}$。两个区间等宽且很窄，按详解用左端点作矩形近似，$N_1\approx N f(3000)\Delta v$，$N_2\approx N f(v_p)\Delta v$。令 $v=3000\ \mathrm{m/s}$，则
 >
 > $$
-> v_p=\sqrt{\frac{2RT}{M}}
-> =\sqrt{\frac{2\times8.31\times573}{2.0\times10^{-3}}}
-> \approx2.18\times10^3\ \mathrm{m/s}
-> $$
 >
-> 两段速率间隔相同（都是 $10\ \mathrm{m/s}$），公共常数和 $\Delta v$ 在比值中约掉：
+> \frac{N_1}{N_2}\approx\frac{f(v)}{f(v_p)}
+>
+> =\frac{v^2}{v_p^2}\exp\left(1-\frac{v^2}{v_p^2}\right)\approx0.78.
 >
 > $$
-> \frac{N_1}{N_2}
-> =\frac{v_1^2 e^{-\frac{Mv_1^2}{2RT}}\Delta v}
-> {v_p^2 e^{-\frac{Mv_p^2}{2RT}}\Delta v}
-> $$
->
-> 在 $v=v_p$ 处指数因子 $e^{-\frac{Mv_p^2}{2RT}}=e^{-1}$，则
->
-> $$
-> \frac{N_1}{N_2}
-> =\frac{v_1^2}{v_p^2}
-> \exp\!\left(1-\frac{v_1^2}{v_p^2}\right)
-> $$
->
-> $3000\sim3010\ \mathrm{m/s}$ 区间很窄，取其中值 $v_1\approx3005\ \mathrm{m/s}$：
->
-> $$
-> \frac{v_1}{v_p}=\frac{3005}{2182}\approx1.377,\qquad
-> \frac{v_1^2}{v_p^2}\approx1.896
-> $$
->
-> $$
-> \frac{N_1}{N_2}
-> \approx1.896\times e^{1-1.896}
-> =1.896\times e^{-0.896}
-> \approx1.896\times0.408
-> \approx0.774
-> $$
->
-> 即 $N_1:N_2\approx0.77:1$。
 
-> **补充说明**（近似与取值）　因 $10\ \mathrm{m/s}$ 远小于 $3000\ \mathrm{m/s}$，在区间内用端点或中点代入 $v^2e^{-\frac{Mv^2}{2RT}}$ 差别很小：用 $3000\ \mathrm{m/s}$ 代替 $3005\ \mathrm{m/s}$ 得约 $0.777$，用 $3010\ \mathrm{m/s}$ 得约 $0.771$，均约 $0.77$；这正是把 $\Delta N=\int f(v)dv$ 用矩形 $f(v)\Delta v$ 近似。另外温度必须用 $573\ \mathrm{K}$，不能代 $300$；$v_p$ 就在 $2180\ \mathrm{m/s}$ 附近，而 $v_1$ 比 $v_p$ 大，处在峰值右侧，所以 $N_1<N_2$，比值小于 $1$。
+> **理解关键**　分子数对应曲线下的面积。两个区间宽度相等，才可以在窄区间近似下直接比较高度。若分别对两段积分，比值约为 $0.774$。
 
 ### 题目 12 · 计算题 3
 
@@ -389,47 +349,37 @@ $$
 
 式中 $A$ 为常量，求：（1）用 $N$ 和 $v_f$ 确定常数 $A$；（2）电子气中一个自由电子的平均动能。
 
-> **补充解答**　（1）$\displaystyle A=\frac{3N}{4\pi v_f^3}$；（2）$\displaystyle \bar{\varepsilon}_k=\frac{3}{10}mv_f^2=\frac35\varepsilon_F$，其中 $\displaystyle \varepsilon_F=\frac12 mv_f^2$。
->
-> （1）题设 $f(v)$ 表示速率在 $v\sim v+dv$ 内的电子数，即 $dN=f(v)dv=4\pi Av^2dv$。全部电子数 $N$ 应等于分布曲线下的总面积：
+> **解答**　（1）详解把 $f(v)$ 定义为单个电子的速率概率密度。因此
 >
 > $$
-> N=\int_0^{v_f}4\pi A v^2\,dv
-> =4\pi A\cdot\frac{v_f^3}{3}
-> $$
 >
-> 解得
+> 1=\int_0^{v_f}4\pi Av^2\,\mathrm dv=\frac{4\pi A v_f^3}{3},
 >
-> $$
-> A=\frac{3N}{4\pi v_f^3}
-> $$
->
-> （2）每个电子的动能为 $\frac12 mv^2$，先对所有电子求和再除以 $N$：
+> \qquad A=\frac{3}{4\pi v_f^3}.
 >
 > $$
-> \bar{\varepsilon}_k
-> =\frac1N\int_0^{v_f}\frac12 mv^2\cdot4\pi A v^2\,dv
-> =\frac{2\pi mA}{N}\int_0^{v_f}v^4\,dv
-> =\frac{2\pi mA}{N}\cdot\frac{v_f^5}{5}
-> $$
 >
-> 代入 $A=\dfrac{3N}{4\pi v_f^3}$：
+> （2）对动能按概率加权，得
 >
 > $$
-> \bar{\varepsilon}_k
-> =\frac{2\pi m}{5N}\cdot\frac{3N v_f^5}{4\pi v_f^3}
-> =\frac{3}{10}mv_f^2
+>
+> \overline{\varepsilon_k}=\int_0^{v_f}\frac12m_e v^2 f(v)\,\mathrm dv
+>
+> =\frac{2\pi A m_e v_f^5}{5}
+>
+> =\frac{3}{10}m_e v_f^2=\frac35\varepsilon_F.
+>
 > $$
 >
-> 令 $\varepsilon_F=\dfrac12 mv_f^2$（费米能），则 $\bar{\varepsilon}_k=\dfrac35\varepsilon_F$。
+> 这里 $\varepsilon_F=\dfrac12m_e v_f^2$ 是费米能。
 
-> **补充说明**（分布函数是否归一化到 1）　本题问“用 $N$ 和 $v_f$ 确定 $A$”，所以把题给的 $f(v)$ 读作**电子数按速率的分布** $\mathrm dN/\mathrm dv$，积分得 $N$。若把同一题面中的 $f(v)$ 当作归一化概率密度（$\int f\,dv=1$），则同一表达式里的常数会是 $A_0=\frac{3}{4\pi v_f^3}$（与 $N$ 无关），而 $\mathrm dN=Nf\,dv$ 对应 $A=NA_0$；两种写法下平均动能都同为 $\frac{3}{10}mv_f^2$。本页按题面“用 $N$ 和 $v_f$”取前一种读法。
+> **理解关键**　题干提到 $N$，关键在于纵轴表示什么。若用电子数密度 $g(v)=Nf(v)$，则曲线下面积为 $N$，$g(v)=4\pi A_N v^2$ 的系数是 $A_N=\dfrac{3N}{4\pi v_f^3}$。用它计算平均动能时还要除以 $N$。
 
-> **易错点**　（1）积分上限是 $v_f$ 而不是 $\infty$，$v>v_f$ 时 $f(v)=0$；但若先按 $N=1$ 归一化，就会漏掉 $N$，与题目要求不符。（2）平均动能是 $\frac12mv^2$ 对电子数加权，不能先求方均根速率再代；这里 $\overline{v^2}=\int \dfrac{v^2\mathrm dN}{N}=\dfrac{3v_f^2}{5}$，所以 $\bar{\varepsilon}_k=\frac12 m\overline{v^2}=\frac{3}{10}mv_f^2$，两种做法一致。
+> **易错点**　应先求 $v^2$ 的平均值。可以用方均根速率算动能，直接把平均速率平方则会低估结果。详解末行的 $v_f^3$ 应为 $v_f^2$，否则量纲与能量不符。
 
-![费米速率分布图：横轴 v 从 0 到大于 v_f，纵轴 f(v)=dN÷dv；0 到 v_f 区间 f(v)=4πA v² 为过原点开口向上抛物线，在 v_f 达峰值 3N÷v_f 后骤降为零，曲线下面积标为总电子数 N](/images/basic-physics/hw11-fermi-distribution.svg)
+![费米速率分布的两种纵轴，左图概率密度的面积为 1，右图电子数密度的面积为 N，两图都在费米速率处截止](/images/basic-physics/hw11-fermi-distribution.svg)
 
-*图：曲线下面积是电子总数 $N$，由此确定 $A=\dfrac{3N}{4\pi v_f^3}$。用每个速率对应的动能 $\dfrac12mv^2$ 加权，再除以 $N$，得到平均动能 $\dfrac{3mv_f^2}{10}$。*
+*图：沿同一速率比较两幅图，右图纵坐标是左图的 $N$ 倍。分布的形状和截止速率不变。*
 
 ### 题目 13 · 计算题 4
 
@@ -437,7 +387,7 @@ $$
 
 将 $1\ \mathrm{mol}$ 温度为 $T$ 的水蒸气分解为同温度的氢气和氧气，试求氢气和氧气的热力学能（内能）之和比水蒸气的热力学能增加了多少？（所有气体分子均视为刚性分子）。
 
-> **补充解答**　增加了 $\dfrac34RT$（约 $6.24T\ \mathrm{J}$）。
+> **解答**　增加了 $\dfrac34RT$（约 $6.24T\ \mathrm{J}$）。
 >
 > 刚性理想气体分子的热力学能为 $U=\nu\dfrac{i}{2}RT$，其中 $\nu$ 为摩尔数，$i$ 为自由度：
 >
@@ -475,7 +425,11 @@ $$
 >
 > 所以氢气和氧气的内能之和比水蒸气增加了 $\dfrac34RT$，为正值（若 $T=300\ \mathrm{K}$，约 $1.87\times10^3\ \mathrm{J}$）。
 
-> **易错点**　（1）$1\ \mathrm{mol\ H_2O}$ 只生成 $\frac12\ \mathrm{mol}$ 氧气，不是 $1\ \mathrm{mol}$，氧气内能项前有系数 $\frac12$。（2）水是 V 形非线性三原子分子，$i=6$，不是 $3$ 或 $5$。（3）题目比较的是同温度下这些**理想气体**内能之和，不考虑化学键能与外界加热；分解实际需要吸收能量，但这里只按题设计算内能差。
+> **易错点**　（1）$1\ \mathrm{mol\ H_2O}$ 只生成 $\frac12\ \mathrm{mol}$ 氧气，不是 $1\ \mathrm{mol}$，氧气内能项前有系数 $\frac12$。
+>
+> （2）水是 V 形非线性三原子分子，$i=6$，不是 $3$ 或 $5$。
+>
+> （3）题目比较的是同温度下这些**理想气体**内能之和，不考虑化学键能与外界加热；分解实际需要吸收能量，但这里只按题设计算内能差。
 
 ### 题目 14 · 计算题 5
 
@@ -483,7 +437,7 @@ $$
 
 在半径为 $R$ 的球形容器里贮有分子有效直径为 $d$ 的气体，试求该容器中最多可以容纳多少个分子，才能使气体分子间不至于相碰？
 
-> **补充解答**　$\displaystyle N_{\max}=\frac{\sqrt2}{3}\frac{R^2}{d^2}\approx0.471\frac{R^2}{d^2}$。
+> **解答**　$\displaystyle N_{\max}=\frac{\sqrt2}{3}\frac{R^2}{d^2}\approx0.471\frac{R^2}{d^2}$。
 >
 > 气体分子间“不至于相碰”是统计意义：使分子的平均自由程不小于它穿越容器所需的特征距离。取该距离为球形容器的直径 $2R$，即要求
 >
@@ -522,6 +476,12 @@ $$
 >
 > 分子数只能取整数，实际取不超过该值的最大整数。
 
-> **补充说明**（建模条件与自洽性）　“不至于相碰”没有绝对判据，本题按平均自由程模型取 $\lambda\ge2R$。由于平均自由程并不保证每个分子的飞行距离都超过容器直径，结果系数 $0.47$ 是模型系数；若把特征距离改取半径 $R$，结果加倍为 $0.943\,\dfrac{R^2}{d^2}$。当 $d\ll R$ 时，所得 $N_{\max}$ 对应气体非常稀薄，分子本身占据的体积 $N\cdot\frac\pi6 d^3\propto R^2d$ 远小于容器体积，平均自由程公式适用的稀薄条件自洽。
+> **理解关键**　取直径 $2R$ 作为容器内最长的直线路程，以 $\lambda\ge 2R$ 估计稀薄程度。平均自由程是统计平均值，即使满足这个条件，个别分子仍可能相碰。
 
-> **易错点**　（1）$\lambda=\dfrac{1}{\sqrt2\pi d^2n}$ 中的 $d$ 是分子有效直径，不是半径；碰撞截面是 $\pi d^2$，它等于半径为 $d$ 的圆面积，而不是分子几何截面 $\dfrac{\pi d^2}{4}$。（2）球体积是 $\frac43\pi R^3$，不要把 $R$ 误代成直径。（3）由 $\lambda\ge2R$ 推出的是数密度上限 $n\le n_{\max}$，最大分子数取等号 $N_{\max}=n_{\max}V$，代入的应是 $n_{\max}$ 而不是把不等号方向颠倒。
+> **易错点**　两个分子的中心相距 $d$ 时就会接触，碰撞截面是 $\pi d^2$。把单个分子的投影面积 $\dfrac{\pi d^2}{4}$ 代入会把容许的分子数高估四倍。
+
+## 总结
+
+1. **先看分布的面积。** 面积为 $1$ 时，区间积分给概率。面积为 $N$ 时，积分给粒子数，求平均还要除以 $N$。
+2. **按物理量选择权重。** 平动动能取决于速率平方，器壁受力取决于法向动量的变化。斜碰时，切向速度不贡献法向冲量。
+3. **分清整体运动与热运动。** 容器骤停使定向动能转化为内能。等温降压则改变数密度，分子平均速率不变，碰撞间隔变长。
