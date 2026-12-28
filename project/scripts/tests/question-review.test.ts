@@ -164,3 +164,64 @@ test("every IELTS reading exercise has five English prompts with answers kept se
     }
   }
 });
+
+test("proof-colon stems, subquestions, and study-aid prompts keep review boundaries intact", () => {
+  const quiz = versionOf("campus-mathematical-analysis", "34-classroom-quiz-01");
+  const q3 = quiz.questions.find((q) => q.key === "card-q-8c4b2b25-f2e7");
+  assert.ok(q3);
+  const q3Text = questionText(quiz.body, q3!);
+  assert.match(q3Text.prompt, /第 3 题/);
+  assert.match(q3Text.prompt, /原题/);
+  assert.doesNotMatch(q3Text.prompt, /易错点/);
+  assert.match(q3Text.answer, /^\*\*解答\*\*/);
+  assert.match(q3Text.answer, /补充解答/);
+
+  const la10 = versionOf("campus-linear-algebra-analytic-geometry", "homework-10");
+  const part1 = la10.questions.find((q) => q.key === "card-q-f474e541-1afa");
+  const part2 = la10.questions.find((q) => q.key === "card-q-f676f1fa-a0af");
+  assert.ok(part1 && part2);
+  const part1Text = questionText(la10.body, part1!);
+  const part2Text = questionText(la10.body, part2!);
+  assert.match(part1Text.prompt, /正定/);
+  assert.doesNotMatch(part1Text.prompt, /负定/);
+  assert.doesNotMatch(part1Text.answer, /负定/);
+  assert.match(part2Text.prompt, /负定/);
+  assert.doesNotMatch(part2Text.prompt, /正定/);
+  assert.match(part2Text.answer, /负定等价于/);
+
+  const la03 = versionOf("campus-linear-algebra-analytic-geometry", "homework-03");
+  for (const key of [
+    "card-q-dca9bcb4-f207",
+    "card-q-6a4b4da5-1a23",
+    "card-q-1faaa21d-526d",
+  ]) {
+    const q = la03.questions.find((item) => item.key === key);
+    assert.ok(q, key);
+    const text = questionText(la03.body, q!);
+    assert.match(text.prompt, /证明：/);
+    assert.match(text.answer, /补充解答/);
+    assert.doesNotMatch(text.answer, /^\s*证明：/);
+  }
+
+  const hw01 = versionOf("campus-mathematical-analysis", "24-homework-01");
+  const hw01q2 = hw01.questions.find((q) => q.key === "card-q-2f40cc26-2671");
+  assert.ok(hw01q2);
+  const hw01Text = questionText(hw01.body, hw01q2!);
+  assert.match(hw01Text.prompt, /证明：/);
+  assert.match(hw01Text.answer, /^\*\*解答\*\*/);
+
+  const hw03 = versionOf("campus-mathematical-analysis", "26-homework-03");
+  const hw03q5 = hw03.questions.find((q) => q.key === "card-q-2cb5764e-489a");
+  assert.ok(hw03q5);
+  const hw03Text = questionText(hw03.body, hw03q5!);
+  assert.match(hw03Text.prompt, /证明：若/);
+  assert.match(hw03Text.answer, /补充解答/);
+  assert.doesNotMatch(hw03Text.answer, /^\s*证明：/);
+
+  // A proof answer on a lecture example must stay in the answer.
+  const convexity = versionOf("campus-mathematical-analysis", "19-convexity-of-functions");
+  const example = convexity.questions.find((q) => q.key === "card-sbdd1fc-ex-1");
+  assert.ok(example);
+  const exampleText = questionText(convexity.body, example!);
+  assert.match(exampleText.answer, /^证明：若/);
+});

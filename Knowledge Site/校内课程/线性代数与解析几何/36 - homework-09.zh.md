@@ -2,7 +2,7 @@
 slug: "homework-09"
 title: "第 9 次作业（正交对角化与特征值性质）"
 summary: "实对称矩阵的正交对角化、幂等矩阵的谱、迹与行列式定谱、AB 与 BA 的特征值、同时对角化，收录 6 道原题与补充解答。"
-updatedAt: "2026-11-25"
+updatedAt: "2026-12-28"
 content_type: "reference"
 group: "homework"
 displayNumber: "09"
@@ -98,7 +98,7 @@ $$
 \end{pmatrix}.
 $$
 
-（把第二行乘 $-\tfrac12$ 化为 $(1,-4,1)$；第一行减 $5$ 倍它得 $(0,18,-9)$，约去 $9$ 得 $(0,2,-1)$；第三行加 $4$ 倍它得 $(0,-18,9)$，与上一行成比例，化为零行；再把 $(0,2,-1)$ 的 $2$ 倍加到 $(1,-4,1)$ 上，得 $(1,0,-1)$。）
+（把第二行乘 $-\dfrac12$ 化为 $(1,-4,1)$；第一行减 $5$ 倍它得 $(0,18,-9)$，约去 $9$ 得 $(0,2,-1)$；第三行加 $4$ 倍它得 $(0,-18,9)$，与上一行成比例，化为零行；再把 $(0,2,-1)$ 的 $2$ 倍加到 $(1,-4,1)$ 上，得 $(1,0,-1)$。）
 
 由 $x_1=x_3$、$2x_2=x_3$，取 $x_3=2$，得
 
@@ -175,9 +175,9 @@ $$
 $$
 T=(\eta_1,\eta_2,\eta_3)=
 \begin{pmatrix}
-\dfrac23&\dfrac{1}{\sqrt2}&\dfrac{1}{3\sqrt2}\\[6pt]
-\dfrac13&0&-\dfrac{4}{3\sqrt2}\\[6pt]
-\dfrac23&-\dfrac{1}{\sqrt2}&\dfrac{1}{3\sqrt2}
+\frac23&\frac{1}{\sqrt2}&\frac{1}{3\sqrt2}\\[6pt]
+\frac13&0&-\frac{4}{3\sqrt2}\\[6pt]
+\frac23&-\frac{1}{\sqrt2}&\frac{1}{3\sqrt2}
 \end{pmatrix},
 $$
 
@@ -186,18 +186,6 @@ $$
 $$
 T^{-1}AT=T^{\mathrm T}AT=\operatorname{diag}(11,2,2).
 $$
-
-**验算**：三列两两正交且长度均为 $1$，故 $T^{\mathrm T}T=E$；$A\alpha_1=11\alpha_1$、$A\beta_2=2\beta_2$、$A\beta_3=2\beta_3$ 可逐一代入。例如
-
-$$
-A(2,1,2)^{\mathrm T}=(12+2+8,\ 4+3+4,\ 8+2+12)^{\mathrm T}=(22,11,22)^{\mathrm T}=11(2,1,2)^{\mathrm T},
-$$
-
-$$
-A(1,-4,1)^{\mathrm T}=(6-8+4,\ 2-12+2,\ 4-8+6)^{\mathrm T}=(2,-8,2)^{\mathrm T}=2(1,-4,1)^{\mathrm T}.
-$$
-
-再由 $\operatorname{tr}A=15=11+2+2$、$|A|=44=11\cdot2\cdot2$ 复核谱。
 
 > **注意**：$T$ 不唯一。$\lambda=2$ 的特征子空间是二维平面 $2x_1+x_2+2x_3=0$，在其中任取一组标准正交基都可以，本题只是选了计算最省的一组。
 
@@ -289,10 +277,10 @@ $$
 $$
 T=(\eta_1,\eta_2,\eta_3,\eta_4)=
 \begin{pmatrix}
-\dfrac{1}{\sqrt2}&\dfrac{1}{\sqrt6}&-\dfrac{1}{2\sqrt3}&\dfrac12\\[6pt]
-\dfrac{1}{\sqrt2}&-\dfrac{1}{\sqrt6}&\dfrac{1}{2\sqrt3}&-\dfrac12\\[6pt]
-0&\dfrac{2}{\sqrt6}&\dfrac{1}{2\sqrt3}&-\dfrac12\\[6pt]
-0&0&\dfrac{3}{2\sqrt3}&\dfrac12
+\frac{1}{\sqrt2}&\frac{1}{\sqrt6}&-\frac{1}{2\sqrt3}&\frac12\\[6pt]
+\frac{1}{\sqrt2}&-\frac{1}{\sqrt6}&\frac{1}{2\sqrt3}&-\frac12\\[6pt]
+0&\frac{2}{\sqrt6}&\frac{1}{2\sqrt3}&-\frac12\\[6pt]
+0&0&\frac{3}{2\sqrt3}&\frac12
 \end{pmatrix},
 $$
 
@@ -301,16 +289,6 @@ $$
 $$
 T^{-1}AT=T^{\mathrm T}AT=\operatorname{diag}(3,3,3,7).
 $$
-
-**验算**：$\eta_1,\eta_2,\eta_3$ 已正交（构造时逐次减去了前面各方向的投影），且
-
-$$
-(\eta_4,\eta_1)=\frac{1}{2\sqrt2}(1-1)=0,\quad
-(\eta_4,\eta_2)=\frac{1}{2\sqrt6}(1+1-2)=0,\quad
-(\eta_4,\eta_3)=\frac{1}{4\sqrt3}(-1-1-1+3)=0,
-$$
-
-故 $T^{\mathrm T}T=E$；再由 $A\eta_i=\lambda_i\eta_i$ 得 $T^{\mathrm T}AT=\operatorname{diag}(3,3,3,7)$。
 
 > **理解关键**：写成 $3E+\alpha_4\alpha_4^{\mathrm T}$ 后，只需区分 $\alpha_4$ 的方向和它的正交补。秩一项在正交补上一律为零，因此这里直接得到三维特征子空间。
 
@@ -373,22 +351,7 @@ $$
 
 **补充说明**：$T$ 的前 $r$ 列是 $\lambda=1$ 的单位特征向量，它们张成 $A$ 的列空间（即 $A$ 的像）；后 $n-r$ 列是 $\lambda=0$ 的单位特征向量，张成 $\ker A$。因此 $\mathbb R^n$ 被正交地分解为“$A$ 作用的平面”与“被 $A$ 压平的方向”两部分，这正是“投影矩阵”的几何含义。
 
-**验算（二阶投影矩阵）**：取
-
-$$
-A=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad
-T=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
-$$
-
-直接验算 $A^2=A$（每行之和为 $1$，故 $A\boldsymbol e=\boldsymbol e$，$\boldsymbol e=(1,1)^{\mathrm T}$）；$A$ 对称，$r(A)=1$；$T$ 的两列都是单位向量且互相正交，故 $T$ 正交。计算
-
-$$
-T^{\mathrm T}AT=\begin{pmatrix}1&0\\0&0\end{pmatrix}=\operatorname{diag}(E_1,0),
-$$
-
-与结论相符。
-
-> **易错点**：不能只验证“$A$ 的特征值只有 $0,1$”就断言结论。例如 $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ 不满足 $A^2=A$（$A^2=\begin{pmatrix}1&2\\0&1\end{pmatrix}$），而 $A=\begin{pmatrix}1&0\\0&1\end{pmatrix}$ 与 $A=0$ 虽都是幂等的，却都不是“一般情形”。关键是实对称提供了**正交**矩阵 $T$，幂等提供了对角元只能是 $0,1$，两者缺一不可。
+> **易错点**　不能只由特征值只有 $0$, $1$ 就断言存在正交对角化：幂等性保证矩阵可对角化且特征值只能为 $0$ 或 $1$，实对称性才保证可选一组正交特征向量。比如 $\begin{pmatrix}1&1\\0&0\end{pmatrix}$ 幂等但不对称，只能非正交地对角化。
 
 ![题 15　实对称幂等矩阵的几何实质：正交投影 TᵀAT = diag(Eᵣ, 0)](/images/math-hw/hw09-q15-orthogonal-projection.svg)
 
@@ -421,15 +384,7 @@ $$
 \lambda=0\quad\text{或}\quad \lambda=1 .
 $$
 
-**补充（更强的结论）**：$A^2=A$ 时 $A$ 一定可对角化，且
-
-$$
-\operatorname{tr}A=r(A).
-$$
-
-理由：任意向量 $x$ 可写成 $x=Ax+(x-Ax)$。因为 $A(Ax)=Ax$，$A(x-Ax)=0$，两部分分别落在 $\lambda=1$ 与 $\lambda=0$ 的解空间。两个空间的交只有零向量，合并各自的基便得到对角化所需的一组基。对角矩阵上 $1$ 的个数同时等于迹和秩。
-
-**反例检验（条件不能省）**：若去掉 $A^2=A$，结论不再成立。例如 $A=\begin{pmatrix}2&0\\0&3\end{pmatrix}$ 的特征值为 $2,3$，都不在 $\{0,1\}$ 中。
+**补充说明**：$A^2=A$ 时还可推出 $A$ 必可对角化，且 $\operatorname{tr}A=r(A)$。任一向量可写成 $x=Ax+(x-Ax)$，其中 $Ax\in\ker(A-E)$，$x-Ax\in\ker A$，且两子空间的交只有零向量，故全空间是二者的直和。取两个子空间的基合并，即得 $A$ 的特征向量基；对角线上 $1$ 的个数等于 $\operatorname{tr}A$ 与 $r(A)$。
 
 > **易错点**：证明中必须用“$\boldsymbol x\ne\boldsymbol 0$”才能从 $(\lambda^2-\lambda)\boldsymbol x=\boldsymbol 0$ 推出 $\lambda^2-\lambda=0$。若允许 $\boldsymbol x=\boldsymbol 0$，任何 $\lambda$ 都满足等式，推理就失效了。
 
@@ -460,7 +415,7 @@ $$
 \lambda_1=2,\qquad \lambda_2=6 .
 $$
 
-**说明与检验**：$2+6=8=\operatorname{tr}A$，$2\cdot6=12=|A|$，与性质 1.2 一致。判别式 $64-48=16>0$，两个特征值互异且为实数，所以 $A$ 一定可对角化（二阶矩阵有两个互异实特征值）。注意题目没有给出 $A$ 的元素，谱却由迹与行列式完全确定——这是二阶矩阵特有的性质；三阶及以上，迹与行列式不足以定谱，还需要二阶主子式之和（见第 8 次作业第 1 题的做法）。
+二阶方阵的特征多项式只由迹与行列式决定，因此即使不知道矩阵元素也能确定特征值；三阶及以上还需二阶主子式之和。两个特征值互异，故 $A$ 必可对角化。
 
 > **易错点**：不要把 $|A|$ 误当成“特征值之和”。二阶时 $|A|=\lambda_1\lambda_2$，$\operatorname{tr}A=\lambda_1+\lambda_2$；写成 $\lambda^2-8\lambda-12$ 会得到错误的两根。
 
@@ -503,39 +458,6 @@ $$
 
 所以 $\mu$ 也是 $AB$ 的特征值。两边合起来即得“非零特征值相同”。
 
-**补充（更强的结论）**：$A,B$ 为同阶方阵时，$AB$ 与 $BA$ 的特征多项式相同，因而连同 $0$ 在内的全部特征值都相同。证明可用分块行列式：对 $\lambda\ne0$，
-
-$$
-\det\begin{pmatrix}\lambda E&A\\B&E\end{pmatrix}
-=\det(\lambda E)\cdot\det\bigl(E-B(\lambda E)^{-1}A\bigr)
-=\det(\lambda E-BA),
-$$
-
-按另一条分块消元路径又得
-
-$$
-\det\begin{pmatrix}\lambda E&A\\B&E\end{pmatrix}
-=\det(E)\cdot\det(\lambda E-AB)=\det(\lambda E-AB).
-$$
-
-于是 $\lambda\ne0$ 时 $\det(\lambda E-AB)=\det(\lambda E-BA)$；两边都是 $\lambda$ 的多项式，在无穷多个 $\lambda$ 上相等，故作为多项式恒等，$AB$ 与 $BA$ 的特征多项式相同。
-
-**验算**：取
-
-$$
-A=\begin{pmatrix}1&2\\0&3\end{pmatrix},\qquad
-B=\begin{pmatrix}0&1\\1&0\end{pmatrix},
-$$
-
-则
-
-$$
-AB=\begin{pmatrix}2&1\\3&0\end{pmatrix},\qquad
-BA=\begin{pmatrix}0&3\\1&2\end{pmatrix}.
-$$
-
-$\operatorname{tr}(AB)=2=\operatorname{tr}(BA)$，$\det(AB)=-3=\det(BA)$，特征多项式同为 $\lambda^2-2\lambda-3=(\lambda-3)(\lambda+1)$，谱为 $3,-1$，与结论一致。
-
 > **易错点**：第一步不能省。若不作“$B\boldsymbol x\ne\boldsymbol 0$”的论证，就无法确认 $B\boldsymbol x$ 是特征向量；而当 $\lambda=0$ 时这一步确实会失效，这正是本题要求“非零特征值”的原因（零特征值的情形由下一小题单独处理，但结论在 $n$ 阶方阵时也成立）。
 
 ![题 21.(1)　AB 与 BA 的非零特征值传递：Bx 映射环路](/images/math-hw/hw09-q21-1-ab-ba-nonzero.svg)
@@ -565,17 +487,7 @@ $$
 
 于是 $|0\cdot E-BA|=0$，即 $0$ 是 $BA$ 的特征值。
 
-**另证（用上一小题的分块恒等式）**：由 21.(1) 的补充，$AB$ 与 $BA$ 的特征多项式相同；$AB$ 有根 $0$，故 $BA$ 的特征多项式也有根 $0$。
-
 **说明**：这一小题不能照搬 21.(1) 的“$B\boldsymbol x$ 法”，因为当 $\lambda=0$ 时 $AB\boldsymbol x=\boldsymbol 0$ 完全可以由 $B\boldsymbol x=\boldsymbol 0$ 造成，此时 $B\boldsymbol x$ 不是非零向量，无法作为特征向量。改用“行列式为 $0$”就绕开了这个障碍，这也是两小题解法不同的原因。
-
-**验算**：取 $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$，$B=\begin{pmatrix}0&1\\0&0\end{pmatrix}$。则
-
-$$
-AB=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad BA=\begin{pmatrix}0&0\\0&0\end{pmatrix},
-$$
-
-$\det(AB)=0$，$\det(BA)=0$，两者都以 $0$ 为特征值（$BA$ 的特征值为 $0,0$）。
 
 > **易错点**：$A,B$ 必须是**同阶方阵**，否则 $\det(AB)$ 与 $\det(BA)$ 尺寸不同，$\det(AB)=\det(A)\det(B)$ 也无法使用。另外“$\det=0$”只说明 $0$ 是特征值，不能由此推出其他特征值也相同。
 
@@ -655,6 +567,8 @@ $$
 
 ---
 
-## 本次小结
+> **理解关键**　同一个基下的两个对角矩阵相乘时对应对角元分别相乘，因此可交换。若两个矩阵各自用不同的基对角化，就不能直接作这个比较。
 
-本次作业的六道题分别落在三条线上。第一条是正交对角化（14(1)、14(3)、15）：实对称矩阵必可正交对角化，步骤是先求谱、再求特征向量、在同一重特征值内部施密特正交化并单位化、把单位特征向量按列排成 $T$，且 $T$ 的列次序必须与对角元次序一致。第二条是由矩阵方程定谱（17、19、21）：$A^2=A$ 迫使 $\lambda\in\{0,1\}$，二阶矩阵由迹与行列式完全定谱，$AB$ 与 $BA$ 的非零特征值相同（零特征值另用行列式处理）。第三条是同时对角化（23）：同一个 $P$ 把两个矩阵都化成对角形，则 $AB=BA$。易错点集中在三处：正交化只能在同一特征值内部进行；$T$ 不唯一，但列必须与对角元对应；$AB$ 与 $BA$ 的论证中“$B\boldsymbol x\ne\boldsymbol 0$”不能省，$\lambda=0$ 时要换用 $\det(AB)=0$ 的通道。
+## 总结
+
+实对称矩阵的正交对角化按固定流程进行：求特征值，解 $(\lambda E-A)x=0$ 得特征向量，在同一特征子空间内作施密特正交化，再把所有特征向量单位化并按特征值顺序排成正交矩阵。不同特征值的特征向量自动正交。证明特征值性质时，常从特征向量定义式入手，注意非零条件；证明正定矩阵性质时回到二次型定义或谱分解。处理 $AB$ 与 $BA$ 的特征值关系时，非零情形可构造 $Bx$ 为 $BA$ 的特征向量并证明其非零，零特征值情形改用行列式。若同一个可逆矩阵 $P$ 将 $A,B$ 同时对角化，则对角矩阵可交换，从而 $AB=BA$。

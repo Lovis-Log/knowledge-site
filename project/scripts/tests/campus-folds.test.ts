@@ -105,7 +105,10 @@ test("semantic emphasis covers five-course variants while rejecting false positi
   assert.equal(classifyBlockquote("补充说明").className, "em-note");
 
   assert.equal(campusBlockquoteFold("补充解答")?.zh, "补充解答");
-  assert.equal(campusBlockquoteFold("教师解答")?.zh, "教师解答");
+  assert.equal(campusBlockquoteFold("教师解答")?.zh, "解答");
+  assert.equal(campusBlockquoteFold("教师解答")?.en, "Solution");
+  assert.equal(campusBlockquoteFold("教师证明")?.zh, "证明");
+  assert.equal(campusBlockquoteFold("教师证明")?.en, "Proof");
   assert.equal(campusBlockquoteFold("补充证明（反证法）")?.zh, "补充证明");
   assert.equal(campusBlockquoteFold("补充说明"), undefined);
 
@@ -467,6 +470,38 @@ function foldLabels(root: {
   return Array.from(root.querySelectorAll(".fold-proof-label [data-ui-block='zh']")).map(
     (el) => el.textContent?.trim() ?? "",
   );
+}
+
+function foldLabelsEn(root: {
+  querySelectorAll: (selector: string) => ArrayLike<{ textContent?: string | null }>;
+}): string[] {
+  return Array.from(root.querySelectorAll(".fold-proof-label [data-ui-block='en']")).map(
+    (el) => el.textContent?.trim() ?? "",
+  );
+}
+
+async function renderRealChapter(
+  win: Window,
+  bookSlug: string,
+  chapterSlug: string,
+  lang: "zh" | "en" = "zh",
+) {
+  const { loadBooks } = await import("../../lib/notes");
+  const book = loadBooks().find((item) => item.slug === bookSlug);
+  const chapter = book?.chapters.find((item) => item.slug === chapterSlug);
+  const version = chapter?.versions[lang];
+  assert.ok(version, `${bookSlug}/${chapterSlug}/${lang} should exist`);
+  const root = win.document.createElement("div");
+  root.className = "prose";
+  root.innerHTML = renderToStaticMarkup(
+    React.createElement(Markdown, {
+      markdown: version.body,
+      lang,
+      campusInteractive: true,
+      questions: version.questions,
+    }),
+  );
+  return { root, version, chapter, book };
 }
 
 test("display math stays inside theorem and example card statements and folds still attach", () => {
@@ -1402,4 +1437,478 @@ test("the semicircle caption remains visible below its figure with the solution 
     assert.equal(caption.closest(".fold-proof"), null);
     assert.ok(root.querySelector(".fold-proof"));
   } finally { cleanup(); }
+});
+
+test("34 classroom quiz folds teacher proofs, keeps 易错点 outside the question card after solutions, and preserves proof steps around notes", async () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const { root, version, chapter, book } = await renderRealChapter(
+      win,
+      "campus-mathematical-analysis",
+      "34-classroom-quiz-01",
+    );
+    const labels = foldLabels(root);
+    assert.ok(labels.includes("证明"), "第三、四大题的教师证明应折叠为证明");
+    assert.ok(labels.includes("解答"), "教师解答应显示为解答");
+    assert.ok(labels.includes("另解"), "教师另解应显示为另解");
+    assert.ok(labels.every((label) => !/教师|老师|教材|课件/.test(label)));
+    assert.equal(foldLabelsEn(root).includes("Proof"), true);
+
+    const folds = Array.from(root.querySelectorAll(".fold-proof"));
+    const proofFolds = folds.filter(
+      (fold) => fold.querySelector(".fold-proof-label [data-ui-block='zh']")?.textContent?.trim() === "证明",
+    );
+    const thirdProof = proofFolds.find((fold) => (fold.textContent ?? "").includes("为求上确界"));
+    assert.ok(thirdProof, "第三大题应生成教师证明折叠");
+    assert.match(thirdProof.textContent ?? "", /最大值/);
+    assert.match(thirdProof.textContent ?? "", /等号成立/, "证明中间的补充说明不得截断后续证明");
+    const fourthProof = proofFolds.find((fold) => (fold.textContent ?? "").includes("不一致连续"));
+    assert.ok(fourthProof, "第四大题应生成教师证明折叠");
+    assert.match(fourthProof.textContent ?? "", /一致连续/);
+
+    const fifthSolution = folds.find((fold) => (fold.textContent ?? "").includes("原卷没有写初值"));
+    assert.ok(fifthSolution);
+    assert.equal(
+      fifthSolution.querySelector(".fold-proof-label [data-ui-block='zh']")?.textContent?.trim(),
+      "解答",
+    );
+    assert.match(fifthSolution.textContent ?? "", /初值/);
+    assert.match(fifthSolution.textContent ?? "", /因此/, "教师解答中的补充说明后仍继续折叠其余步骤");
+
+    const q3Key = "card-q-8c4b2b25-f2e7";
+    const q3Card = root.querySelector(`.math-item-card[data-question-key="${q3Key}"]`);
+    assert.ok(q3Card);
+    assert.doesNotMatch(q3Card.textContent ?? "", /易错点/);
+    const pitfall = Array.from(root.querySelectorAll("blockquote")).find((node) =>
+      (node.textContent ?? "").trimStart().startsWith("易错点"),
+    );
+    assert.ok(pitfall, "填空 3 的易错点应保持独立可见块");
+    assert.equal(pitfall.closest(".fold-proof"), null);
+    assert.equal(pitfall.closest(".math-item-card"), null);
+    const answerFold = q3Card.nextElementSibling;
+    assert.ok(answerFold?.matches(".fold-proof"));
+    const supplementFold = folds.find((fold) =>
+      (fold.textContent ?? "").includes("从取整函数的双边不等式"),
+    );
+    assert.ok(answerFold && supplementFold);
+    assert.ok((answerFold.compareDocumentPosition(pitfall) & 4) !== 0, "易错点应位于教师解答之后");
+    assert.ok((supplementFold.compareDocumentPosition(pitfall) & 4) !== 0, "易错点应位于补充解答之后");
+
+    for (const term of ["理解关键"]) {
+      const aid = Array.from(root.querySelectorAll("blockquote")).find((node) =>
+        (node.textContent ?? "").trimStart().startsWith(term),
+      );
+      assert.ok(aid, `${term} 应独立可见`);
+      assert.equal(aid.closest(".fold-proof"), null);
+      assert.equal(aid.closest(".math-item-card"), null);
+    }
+
+    const { indexFavoriteCardContents } = await import("../../lib/favorite-card-content");
+    const favorite = indexFavoriteCardContents(chapter!, book!.slug).get(q3Key);
+    assert.ok(favorite);
+    assert.match(favorite.markdown, /取整函数与两侧夹逼/);
+    assert.match(favorite.markdown, /原题/);
+    assert.doesNotMatch(favorite.markdown, /易错点/);
+    assert.ok(version.questions?.some((q) => q.key === q3Key));
+  } finally {
+    cleanup();
+  }
+});
+
+test("31 classroom quiz folds 教师证明一/二 as 证明 and keeps the pitfall outside the question card", async () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const { root } = await renderRealChapter(win, "campus-mathematical-analysis", "31-classroom-quiz");
+    const folds = Array.from(root.querySelectorAll(".fold-proof"));
+    const proofFolds = folds.filter(
+      (fold) => fold.querySelector(".fold-proof-label [data-ui-block='zh']")?.textContent?.trim() === "证明",
+    );
+    assert.ok(proofFolds.some((fold) => (fold.textContent ?? "").includes("Cantor 定理")));
+    assert.ok(proofFolds.some((fold) => (fold.textContent ?? "").includes("平方差")));
+    assert.ok(proofFolds.length >= 2);
+    assert.ok(foldLabels(root).every((label) => !/教师|老师|教材|课件/.test(label)));
+    const pitfall = Array.from(root.querySelectorAll("blockquote")).find((node) =>
+      (node.textContent ?? "").trimStart().startsWith("易错点：当"),
+    );
+    assert.ok(pitfall);
+    assert.equal(pitfall.closest(".fold-proof"), null);
+    assert.equal(pitfall.closest(".math-item-card"), null);
+  } finally {
+    cleanup();
+  }
+});
+
+test("linear algebra homework-10 keeps subquestions 9(2) and 12(2) out of the previous answer fold", async () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const { root, chapter, book } = await renderRealChapter(
+      win,
+      "campus-linear-algebra-analytic-geometry",
+      "homework-10",
+    );
+    const folds = Array.from(root.querySelectorAll(".fold-proof"));
+    const q9a = root.querySelector('.math-item-card[data-question-key="card-q-f474e541-1afa"]');
+    const q9b = root.querySelector('.math-item-card[data-question-key="card-q-f676f1fa-a0af"]');
+    assert.ok(q9a && q9b);
+    assert.match(q9a.textContent ?? "", /正定/);
+    assert.doesNotMatch(q9a.textContent ?? "", /负定/);
+    assert.match(q9b.textContent ?? "", /负定/);
+    assert.equal(q9b.closest(".fold-proof"), null);
+    const q9aAnswer = folds.find((fold) => (fold.textContent ?? "").includes("正定要求各阶顺序主子式"));
+    assert.ok(q9aAnswer);
+    assert.doesNotMatch(q9aAnswer.textContent ?? "", /负定/);
+    const q9bAnswer = folds.find((fold) => (fold.textContent ?? "").includes("负定等价于"));
+    assert.ok(q9bAnswer);
+    assert.match(q9bAnswer.textContent ?? "", /负定等价于/);
+
+    const q12a = root.querySelector('.math-item-card[data-question-key="card-q-98264eb6-bace"]');
+    const q12b = root.querySelector('.math-item-card[data-question-key="card-q-a9512b95-4ff4"]');
+    assert.ok(q12a && q12b);
+    assert.match(q12b.textContent ?? "", /伴随矩阵/);
+    assert.equal(q12b.closest(".fold-proof"), null);
+    const q12aAnswer = folds.find((fold) => (fold.textContent ?? "").includes("本课程的正定矩阵"));
+    assert.ok(q12aAnswer);
+    assert.doesNotMatch(q12aAnswer.textContent ?? "", /伴随矩阵/);
+    const pitfall = Array.from(root.querySelectorAll("blockquote")).find((node) =>
+      (node.textContent ?? "").trimStart().startsWith("易错点"),
+    );
+    assert.ok(pitfall);
+    assert.equal(pitfall.closest(".fold-proof"), null);
+    assert.equal(pitfall.closest(".math-item-card"), null);
+
+    const { indexFavoriteCardContents } = await import("../../lib/favorite-card-content");
+    const cards = indexFavoriteCardContents(chapter!, book!.slug);
+    const first = cards.get("card-q-f474e541-1afa");
+    const second = cards.get("card-q-f676f1fa-a0af");
+    assert.ok(first && second);
+    assert.doesNotMatch(first.markdown, /负定|\(2\)/);
+    assert.match(second.markdown, /负定/);
+    assert.doesNotMatch(second.markdown, /负定等价于/);
+    const adjugate = cards.get("card-q-a9512b95-4ff4");
+    assert.ok(adjugate);
+    assert.match(adjugate.markdown, /伴随矩阵/);
+    assert.doesNotMatch(adjugate.markdown, /参考答案|易错点|补充证明/);
+  } finally {
+    cleanup();
+  }
+});
+
+test("linear algebra homework-03 treats 证明：... statements as question stems, not proof folds", async () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const { root, version, chapter, book } = await renderRealChapter(
+      win,
+      "campus-linear-algebra-analytic-geometry",
+      "homework-03",
+    );
+    const cases: Array<[string, RegExp]> = [
+      ["card-q-dca9bcb4-f207", /证明：与任意/],
+      ["card-q-6a4b4da5-1a23", /证明：若/],
+      ["card-q-1faaa21d-526d", /证明：任一方阵/],
+    ];
+    for (const [key, stem] of cases) {
+      const card = root.querySelector(`.math-item-card[data-question-key="${key}"]`);
+      assert.ok(card, key);
+      assert.match(card.textContent ?? "", stem, `${key} 题卡应保留证明题干`);
+      assert.match(card.textContent ?? "", /证明：/);
+      assert.equal(card.querySelector(".fold-proof"), null);
+      assert.ok(!foldLabels(root).includes("证明"), "题干不得生成证明折叠");
+    }
+    const { questionText } = await import("../../lib/questions");
+    for (const [key, stem] of cases) {
+      const question = version.questions?.find((q) => q.key === key);
+      assert.ok(question);
+      const text = questionText(version.body, question!);
+      assert.match(text.prompt, stem);
+      assert.match(text.prompt, /证明：/);
+      assert.match(text.answer, /补充解答/);
+      assert.doesNotMatch(text.answer, /^证明：/);
+    }
+    const q6 = version.questions?.find((q) => q.key === "card-q-dca9bcb4-f207");
+    assert.ok(q6);
+    const q6Text = questionText(version.body, q6!);
+    assert.match(q6Text.prompt, /## 6\./);
+    assert.doesNotMatch(q6Text.answer, /数量矩阵只能是数量矩阵/);
+    const { indexFavoriteCardContents } = await import("../../lib/favorite-card-content");
+    const favorite = indexFavoriteCardContents(chapter!, book!.slug).get("card-q-dca9bcb4-f207");
+    assert.ok(favorite);
+    assert.match(favorite.markdown, /证明：与任意/);
+  } finally {
+    cleanup();
+  }
+});
+
+test("legacy instructor and AI supplement labels normalize to 解答/证明/补充 in Chinese and English", () => {
+  const cases: Array<[string, string, string, string]> = [
+    ["教师解答", "解答", "Solution", "solution"],
+    ["教师答案", "解答", "Solution", "solution"],
+    ["课件解答", "解答", "Solution", "solution"],
+    ["教材答案", "解答", "Solution", "solution"],
+    ["教师解答（$b_1=1$）", "解答", "Solution", "solution"],
+    ["教师另解", "另解", "Alternative solution", "solution"],
+    ["教师证明", "证明", "Proof", "proof"],
+    ["教师证明一（补齐拼接条件）", "证明", "Proof", "proof"],
+    ["教师证明二（补齐端点）", "证明", "Proof", "proof"],
+    ["Instructor solution", "解答", "Solution", "solution"],
+    ["Teacher's solution", "解答", "Solution", "solution"],
+    ["Slide solution", "解答", "Solution", "solution"],
+    ["Textbook answer", "解答", "Solution", "solution"],
+    ["Teacher's proof", "证明", "Proof", "proof"],
+    ["Instructor's proof", "证明", "Proof", "proof"],
+    ["AI补充", "补充", "Supplement", "solution"],
+    ["AI 补充解答", "补充解答", "Supplemental solution", "solution"],
+    ["AI补充证明", "补充证明", "Supplemental proof", "proof"],
+    ["AI supplemental proof", "补充证明", "Supplemental proof", "proof"],
+    ["AI supplement solution", "补充解答", "Supplemental solution", "solution"],
+    ["补充解答", "补充解答", "Supplemental solution", "solution"],
+    ["补充证明", "补充证明", "Supplemental proof", "proof"],
+  ];
+  for (const [label, zh, en, kind] of cases) {
+    const blockquote = campusBlockquoteFold(label);
+    assert.deepEqual(blockquote, { zh, en, kind }, `blockquote ${label}`);
+    const prose = campusProseFold(label);
+    assert.deepEqual(prose, { zh, en, kind }, `prose ${label}`);
+    const plain = campusPlainProseFold(`${label}：说明。`);
+    assert.equal(plain?.meta.zh, zh, `plain ${label}`);
+    assert.equal(plain?.meta.en, en, `plain ${label}`);
+  }
+  assert.equal(campusProseFold("证明的思路"), undefined);
+  assert.equal(campusProseFold("教师解答与说明"), undefined);
+});
+
+test("legacy and AI labels render normalized fold bars in both languages", () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const markdown = [
+      "### 教师证明",
+      "由定义得证。",
+      "",
+      "> **教师解答**",
+      "> 答案为 D。",
+      "",
+      "**AI 补充解答** 额外说明。",
+      "",
+      "**AI补充** 继续说明。",
+      "",
+      "**Instructor solution** English explanation.",
+      "",
+      "**Teacher's proof** English proof.",
+      "",
+      "**AI supplemental proof** English supplement.",
+    ].join("\n\n");
+    const root = renderCampusMarkdown(win, markdown);
+    assert.deepEqual(foldLabels(root), ["证明", "解答", "补充解答", "补充", "解答", "证明", "补充证明"]);
+    assert.deepEqual(foldLabelsEn(root), [
+      "Proof",
+      "Solution",
+      "Supplemental solution",
+      "Supplement",
+      "Solution",
+      "Proof",
+      "Supplemental proof",
+    ]);
+  } finally {
+    cleanup();
+  }
+});
+
+test("study aids stay visible outside folds and cards, after solutions, while proof steps stay contiguous", () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const midProof = [
+      "### 例 1",
+      "",
+      "题干：求值。",
+      "",
+      "**解** 第一步。",
+      "",
+      "> **理解关键**：中间提示。",
+      "",
+      "第二步完成。",
+      "",
+      "> **总结**：独立总结。",
+      "",
+      "> **易错点**：常见错误。",
+    ].join("\n");
+    const root = renderCampusMarkdown(win, midProof);
+    const folds = Array.from(root.querySelectorAll(".fold-proof"));
+    assert.equal(folds.length, 1);
+    assert.match(folds[0].textContent ?? "", /第一步/);
+    assert.match(folds[0].textContent ?? "", /第二步完成/);
+    assert.doesNotMatch(folds[0].textContent ?? "", /理解关键|总结|易错点/);
+    const cards = Array.from(root.querySelectorAll("div.math-item-card"));
+    assert.equal(cards.length, 1);
+    assert.doesNotMatch(cards[0].textContent ?? "", /理解关键|总结|易错点/);
+    const aids = Array.from(root.querySelectorAll("blockquote.em-key"));
+    assert.equal(aids.length, 3);
+    for (const aid of aids) {
+      assert.equal(aid.closest(".fold-proof"), null);
+      assert.equal(aid.closest(".math-item-card"), null);
+    }
+    assert.match(aids[0].textContent ?? "", /理解关键/);
+    assert.match(aids[1].textContent ?? "", /总结/);
+    assert.match(aids[2].textContent ?? "", /易错点/);
+
+    const beforeSolution = [
+      "**例 3** 题目：求极限。",
+      "",
+      "> **易错点**：先看条件。",
+      "",
+      "**解** 计算完成。",
+    ].join("\n");
+    const root2 = renderCampusMarkdown(win, beforeSolution);
+    const card2 = root2.querySelector("div.math-item-card");
+    const fold2 = root2.querySelector(".fold-proof");
+    const pitfall2 = root2.querySelector("blockquote.em-key");
+    assert.ok(card2 && fold2 && pitfall2);
+    assert.doesNotMatch(card2.textContent ?? "", /易错点/);
+    assert.equal(pitfall2.closest(".fold-proof"), null);
+    assert.equal(pitfall2.closest(".math-item-card"), null);
+    assert.ok((fold2.compareDocumentPosition(pitfall2) & 4) !== 0, "易错点应常显在对应解答之后");
+  } finally {
+    cleanup();
+  }
+});
+
+test("all five campus courses render without swallowed question starts, hidden study aids, or legacy fold labels", async () => {
+  const { unified } = await import("unified");
+  const remarkParse = (await import("remark-parse")).default;
+  const remarkGfm = (await import("remark-gfm")).default;
+  const remarkMath = (await import("remark-math")).default;
+  const remarkCjkFriendly = (await import("remark-cjk-friendly/parseOnly")).default;
+  const remarkRehype = (await import("remark-rehype")).default;
+  const { dropHomeworkTopicComments } = await import("../../lib/homework-topic");
+  const { rehypeQuestions, sourceStart } = await import("../../lib/questions");
+  const { rehypeStudyBlocks, rehypeVisibleStudyAids } = await import("../../lib/campus-folds");
+  const { loadBooks } = await import("../../lib/notes");
+  const { classifyBlockquote } = await import("../../lib/note-emphasis");
+
+  type Node = any;
+  const plain = (node: Node): string =>
+    !node ? "" : node.type === "text" ? node.value ?? "" : (node.children ?? []).map(plain).join("");
+  const classNames = (node: Node): string[] => {
+    const raw = node?.properties?.className;
+    return Array.isArray(raw) ? raw.map(String) : typeof raw === "string" ? raw.split(/\s+/) : [];
+  };
+  const isElement = (node: Node): boolean => node?.type === "element";
+  const isFold = (node: Node): boolean =>
+    isElement(node) && node.properties?.["data-campus-fold"] === "true";
+  const blockquoteLabel = (node: Node): string => {
+    const p = (node.children ?? []).find((c: Node) => isElement(c) && c.tagName === "p");
+    const first = (p?.children ?? []).find((c: Node) => c.type !== "text" || (c.value ?? "").trim());
+    return first?.type === "element" && first.tagName === "strong" ? plain(first).trim() : "";
+  };
+  const aidLabel =
+    /^(?:易错点|易混点|常见错误|常见误区|理解关键|关键结论|核心结论|要点|总结|小结|本章小结|阅读提醒|注意事项|Pitfalls?|Common (?:pitfall|mistake)s?|Key (?:takeaway|conclusion|insight)|Summary|Recap)(?=$|\s*[：:]|\s*[（(]|\u3000)/i;
+  const isAid = (node: Node): boolean => {
+    if (!isElement(node)) return false;
+    if (node.tagName === "blockquote") {
+      const label = blockquoteLabel(node);
+      const meta = classifyBlockquote(label);
+      return meta.cardKind === "pitfall" || meta.cardKind === "key" || aidLabel.test(label);
+    }
+    if (node.tagName === "p") {
+      const first = (node.children ?? []).find((c: Node) => c.type !== "text" || (c.value ?? "").trim());
+      if (first?.type === "element" && first.tagName === "strong") {
+        const label = plain(first).trim();
+        return aidLabel.test(label);
+      }
+    }
+    return false;
+  };
+
+  const books = loadBooks();
+  let scanned = 0;
+  for (const bookSlug of CAMPUS_INTERACTIVE_BOOKS) {
+    const book = books.find((item) => item.slug === bookSlug);
+    assert.ok(book, bookSlug);
+    for (const chapter of book!.chapters) {
+      if (chapter.tags?.includes("原文")) continue;
+      for (const [lang, version] of Object.entries(chapter.versions)) {
+        let processor = unified()
+          .use(remarkParse)
+          .use(remarkGfm)
+          .use(remarkCjkFriendly)
+          .use(remarkMath)
+          .use(remarkRehype, { allowDangerousHtml: true })
+          .use(() => (tree: Node) => dropHomeworkTopicComments(tree))
+          .use(rehypeStudyBlocks, { profile: "campus-stem" });
+        if (version.questions) processor = processor.use(rehypeQuestions, version.questions);
+        processor = processor.use(rehypeVisibleStudyAids);
+        const tree = processor.runSync(processor.parse(version.body)) as Node;
+        scanned += 1;
+
+        const parent = new Map<Node, Node>();
+        const starts = new Map<number, Node>();
+        const visit = (node: Node, par?: Node) => {
+          if (par) parent.set(node, par);
+          if (isElement(node)) {
+            const start = sourceStart(node);
+            if (start !== undefined && !starts.has(start)) starts.set(start, node);
+          }
+          for (const child of node.children ?? []) visit(child, node);
+        };
+        visit(tree);
+        const ancestors = (node: Node): Node[] => {
+          const out: Node[] = [];
+          let current: Node | undefined = node;
+          while (current) {
+            out.push(current);
+            current = parent.get(current);
+          }
+          return out;
+        };
+
+        const walk = (node: Node, inFold: Node | undefined, inCard: Node | undefined) => {
+          if (!isElement(node)) return;
+          const fold = isFold(node) ? node : inFold;
+          const isCard =
+            classNames(node).includes("math-item-card") ||
+            node.properties?.["data-question-key"] ||
+            node.properties?.["data-card-kind"] === "question";
+          const card = isCard ? node : inCard;
+          if (isFold(node)) {
+            const label = String(node.properties?.["data-fold-label"] ?? "");
+            assert.ok(
+              !/^(?:教师|老师|课件|教材)|^AI/.test(label),
+              `${bookSlug}/${chapter.slug}/${lang}: legacy fold label ${label}`,
+            );
+          }
+          if (isAid(node)) {
+            assert.equal(
+              fold,
+              undefined,
+              `${bookSlug}/${chapter.slug}/${lang}: study aid inside fold: ${plain(node).trim().slice(0, 40)}`,
+            );
+            assert.equal(
+              card,
+              undefined,
+              `${bookSlug}/${chapter.slug}/${lang}: study aid inside card: ${plain(node).trim().slice(0, 40)}`,
+            );
+          }
+          for (const child of node.children ?? []) walk(child, fold, card);
+        };
+        walk(tree, undefined, undefined);
+
+        for (const q of version.questions ?? []) {
+          const node = starts.get(q.start);
+          assert.ok(node, `${bookSlug}/${chapter.slug}/${lang}: question start missing ${q.key}`);
+          const chain = ancestors(node);
+          assert.equal(
+            chain.find(isFold),
+            undefined,
+            `${bookSlug}/${chapter.slug}/${lang}: question ${q.key} starts inside a fold`,
+          );
+          const card = chain.find(
+            (item) =>
+              item.properties?.["data-question-key"] === q.key ||
+              (classNames(item).includes("math-item-card") &&
+                item.properties?.["data-card-kind"] === "question"),
+          );
+          assert.ok(card, `${bookSlug}/${chapter.slug}/${lang}: question ${q.key} has no card`);
+        }
+      }
+    }
+  }
+  assert.ok(scanned > 100, `expected to scan all five courses, got ${scanned}`);
 });

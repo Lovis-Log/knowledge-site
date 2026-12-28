@@ -84,9 +84,9 @@ $$
 k_{\max}=\frac{d}{\lambda}=\frac{2.5\times10^{-3}}{600\times10^{-6}}\approx4.17
 $$
 
-取整数得 $k_{\max}=4$。又由题意知缺级条件 $k=\dfrac{a+b}{a}k'=2k'$，所以呈现的全部光谱级数为 $0$、$\pm1$、$\pm3$（第 2 级缺，第 4 级接近 $90^\circ$ 衍射角，不能观看）。
+取整数得 $k_{\max}=4$。由于 $a=b$，单缝暗纹与光栅主极大重合的条件为 $k=2k'$，其中 $k'$ 为非零整数。故 $\pm2$、$\pm4$ 级缺失，只能看到 $0$、$\pm1$、$\pm3$ 级。
 
-> **补充说明**：$\dfrac{d}{\lambda}=4.17$，几何上 $k=0,\pm1,\pm2,\pm3,\pm4$ 都可能出现；其中 $\pm2$ 与 $\pm4$ 同时满足缺级条件 $k=2k'$（$\pm4$ 也是单缝衍射的缺级，且衍射角已接近 $90^\circ$），故只呈现 $0,\pm1,\pm3$，选 B。
+> **易错点**　第 4 级对应 $\sin\theta=0.96$，衍射角约为 $73.7^\circ$。它落在单缝第二级暗纹上，缺级的原因是单缝衍射相消。
 
 > **理解关键**　先用光栅方程列出可能的主极大，再剔除恰好落在单缝暗纹上的级次。遗漏第二步会把缺级也算进去。
 
@@ -103,20 +103,20 @@ $$
 光栅方程 $d\sin\theta=k\lambda$。$k=1$，$\theta_1=\sin^{-1}\dfrac{\lambda}{d}$。
 
 $$
-\lambda_v=400\ \text{nm},\quad \theta_{1v}=\sin^{-1}\frac{\lambda_v}{d}=\sin^{-1}\frac{400\times10^{-9}}{2.4\times10^{-6}}=\sin^{-1}0.17=9.5^\circ
+\theta_{1v}=\arcsin\frac{400}{2400}\approx9.59^\circ
 $$
 
 $$
-\lambda_r=760\ \text{nm},\quad \theta_{1r}=\sin^{-1}\frac{\lambda_r}{d}=\sin^{-1}\frac{760\times10^{-9}}{2.4\times10^{-6}}=\sin^{-1}0.32=18.3^\circ
+\theta_{1r}=\arcsin\frac{760}{2400}\approx18.46^\circ
 $$
 
 第一级光谱张角：
 
 $$
-\Delta\theta_1=\theta_{1r}-\theta_{1v}=8.8^\circ
+\Delta\theta_1=\theta_{1r}-\theta_{1v}\approx8.87^\circ
 $$
 
-选 C。
+最接近的选项是（C）$8.8^\circ$。
 
 > **补充说明**：详解题干此处印作“$2.0\times10^{-4}\ \text{cm}$”，但解答代入的是 $d=2.4\times10^{-6}\ \text{m}$；原卷为 $2.4\times10^{-4}\ \text{cm}$，本页题面保留原卷数值。
 

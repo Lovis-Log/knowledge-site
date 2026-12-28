@@ -1,8 +1,8 @@
 ---
 slug: "32-homework-08"
 title: "第 8 次作业（第三章总习题与不定积分）"
-summary: "第 8 次作业的原题与解析：第三章《总习题（3）》第 1–28 题自测，另附 27 道不定积分的教师解答与重点推导。"
-updatedAt: "2026-12-22"
+summary: "第 8 次作业的原题与解析：第三章《总习题（3）》第 1–28 题自测，另附 27 道不定积分的解答与重点推导。"
+updatedAt: "2026-12-28"
 content_type: "reference"
 group: "homework"
 displayNumber: "08"
@@ -16,7 +16,7 @@ sources:
 
 > 交作业截止时间：**12 月 6 日 23:59**。
 >
-> 书后给出的结果和提示标为「教材答案」或「教材提示」。第 1 题自测附补充解答。第 2–7 题附教师解答，第 6 题（3）的递推式下另有勘误。
+> 书后给出的结果和提示标为「教材答案」或「教材提示」。第 1 题自测附补充解答。第 2–7 题附解答，第 6 题（3）的递推式下另有勘误。
 
 ## 第 1 题
 
@@ -30,10 +30,10 @@ sources:
 
 **（1）** 设 $f(x)$ 在 $x=a$ 的某邻域内有定义，则 $f(x)$ 在 $x=a$ 处可导的一个充分条件是（　）。
 
-- （A）$\displaystyle\lim_{h\to+\infty}h\left[f\left(a+\frac1h\right)-f(a)\right]$ 存在
-- （B）$\displaystyle\lim_{h\to0}\frac{f(a+2h)-f(a+h)}{h}$ 存在
-- （C）$\displaystyle\lim_{h\to0}\frac{f(a+h)-f(a-h)}{2h}$ 存在
-- （D）$\displaystyle\lim_{h\to0}\frac{f(a)-f(a-h)}{h}$ 存在
+- （A）$\displaystyle\lim_{h\to+\infty}h\left[f\left(a+\dfrac1h\right)-f(a)\right]$ 存在
+- （B）$\displaystyle\lim_{h\to0}\dfrac{f(a+2h)-f(a+h)}{h}$ 存在
+- （C）$\displaystyle\lim_{h\to0}\dfrac{f(a+h)-f(a-h)}{2h}$ 存在
+- （D）$\displaystyle\lim_{h\to0}\dfrac{f(a)-f(a-h)}{h}$ 存在
 
 **教材答案**：（D）。
 
@@ -67,7 +67,7 @@ sources:
 >
 > 这正是双侧差商的导数定义，所以（D）是充分条件。
 >
-> **易错点**：（A）的 $h\to+\infty$ 只是把 $t=\frac1h\to0^+$ 换了个写法，仍是一侧；（C）的对称差商存在是"对称导数存在"，比可导弱，$|x|$ 就是标准反例。
+> **易错点**：（A）的 $h\to+\infty$ 只是把 $t=\dfrac1h\to0^+$ 换了个写法，仍是一侧；（C）的对称差商存在是"对称导数存在"，比可导弱，$|x|$ 就是标准反例。
 
 **（2）** 设
 $$
@@ -198,7 +198,7 @@ $$
 >
 > **易错点**：（B）的方向恰好相反。$x\to-\infty$ 时 $f'(x)\to-\infty$ 意味着"往左走函数在上升"，所以 $f(x)\to+\infty$，$f(x)=x^2$ 就是这一情形。判断方向时先想"导数符号决定走向"，再想"极限在哪个端点"。
 
-**（2）** 已知 $f(x)$ 在 $x=0$ 的某邻域内连续，且 $f(0)=0$，$\displaystyle\lim_{x\to0}\frac{f(x)}{1-\cos x}=2$，则在 $x=0$ 处 $f(x)$（　）。
+**（2）** 已知 $f(x)$ 在 $x=0$ 的某邻域内连续，且 $f(0)=0$，$\displaystyle\lim_{x\to0}\dfrac{f(x)}{1-\cos x}=2$，则在 $x=0$ 处 $f(x)$（　）。
 
 - （A）不可导
 - （B）可导且 $f'(0)\neq0$
@@ -217,7 +217,7 @@ $$
 >
 > 从而 $f(x)>0=f(0)$。所以 $f(0)$ 是严格极小值，选（D）。
 >
-> **易错点**：还可用差商判断（A）和（B）。由 $\frac{f(x)}{x}=\frac{f(x)}{1-\cos x}\frac{1-\cos x}{x}\to2\cdot0=0$，得 $f'(0)=0$。证明极小值仍要用附近函数值的正负。
+> **易错点**：还可用差商判断（A）和（B）。由 $\dfrac{f(x)}{x}=\dfrac{f(x)}{1-\cos x}\dfrac{1-\cos x}{x}\to2\cdot0=0$，得 $f'(0)=0$。证明极小值仍要用附近函数值的正负。
 
 **（3）** 设 $f(x)$ 与 $g(x)$ 都在 $x=a$ 处取得极大值，则函数 $F(x)=f(x)g(x)$ 在 $x=a$ 处（　）。
 
@@ -296,7 +296,7 @@ $$
 
 选择题（四个答案中只有一个是正确的）：
 
-**（1）** 设 $f(x)\in C^{(2)}$，且 $f'(0)=0$，$\displaystyle\lim_{x\to0}\frac{f''(x)}{|x|}=1$，则（　）。
+**（1）** 设 $f(x)\in C^{(2)}$，且 $f'(0)=0$，$\displaystyle\lim_{x\to0}\dfrac{f''(x)}{|x|}=1$，则（　）。
 
 - （A）$f(0)$ 是 $f(x)$ 的极大值
 - （B）$f(0)$ 是 $f(x)$ 的极小值
@@ -379,13 +379,13 @@ $$
 
 ### 教材第 4 题
 
-设 $f(x)$ 在 $x=0$ 处连续，且 $\displaystyle\lim_{x\to0}\frac{f(x)}{x}$ 存在，证明：$f(x)$ 在 $x=0$ 处可导。
+设 $f(x)$ 在 $x=0$ 处连续，且 $\displaystyle\lim_{x\to0}\dfrac{f(x)}{x}$ 存在，证明：$f(x)$ 在 $x=0$ 处可导。
 
 **教材提示**：先证明 $f(0)=0$。
 
 > **补充解答**
 >
-> 记 $L=\displaystyle\lim_{x\to0}\frac{f(x)}{x}$（存在即有限）。由
+> 记 $L=\displaystyle\lim_{x\to0}\dfrac{f(x)}{x}$（存在即有限）。由
 >
 > $$
 > f(x)=x\cdot\frac{f(x)}{x}\longrightarrow0\cdot L=0\qquad(x\to0),
@@ -405,7 +405,7 @@ $$
 >
 > 极限存在，故 $f$ 在 $0$ 处可导且 $f'(0)=L$。
 >
-> **补充说明**：条件"连续"只用来确定点值，条件"$\frac{f(x)}{x}$ 的极限存在"提供可导性与导数值，两者缺一不可。若去掉连续，$f(0)$ 可能取别的值，题设极限就与 $f'(0)$ 无关了。
+> **补充说明**：条件"连续"只用来确定点值，条件"$\dfrac{f(x)}{x}$ 的极限存在"提供可导性与导数值，两者缺一不可。若去掉连续，$f(0)$ 可能取别的值，题设极限就与 $f'(0)$ 无关了。
 
 ### 教材第 5 题
 
@@ -472,17 +472,17 @@ $$
 
 > **补充解答**
 >
-> **构造怎么想到**：把抛物线写成标准形 $y^2=2px$（$p>0$），轴就是 $x$ 轴，焦点是 $\left(\frac p2,0\right)$。过焦点且垂直于轴的弦所在直线是直线 $x=\frac p2$，代入即可得两个交点，不必设一般弦。切线用"以代半"公式：在点 $(x_1,y_1)$ 处的切线为 $yy_1=p(x+x_1)$。
+> **构造怎么想到**：把抛物线写成标准形 $y^2=2px$（$p>0$），轴就是 $x$ 轴，焦点是 $\left(\dfrac p2,0\right)$。过焦点且垂直于轴的弦所在直线是直线 $x=\dfrac p2$，代入即可得两个交点，不必设一般弦。切线用"以代半"公式：在点 $(x_1,y_1)$ 处的切线为 $yy_1=p(x+x_1)$。
 >
-> 取 $x=\frac p2$，得 $y^2=p^2$，两个交点为
+> 取 $x=\dfrac p2$，得 $y^2=p^2$，两个交点为
 >
 > $$
 > A\left(\frac p2,\,p\right),\qquad B\left(\frac p2,\,-p\right).
 > $$
 >
-> $A$ 处切线：$py=p\left(x+\frac p2\right)$，即 $y=x+\frac p2$，斜率 $1$。
+> $A$ 处切线：$py=p\left(x+\dfrac p2\right)$，即 $y=x+\dfrac p2$，斜率 $1$。
 >
-> $B$ 处切线：$-py=p\left(x+\frac p2\right)$，即 $y=-x-\frac p2$，斜率 $-1$。
+> $B$ 处切线：$-py=p\left(x+\dfrac p2\right)$，即 $y=-x-\dfrac p2$，斜率 $-1$。
 >
 > 两条切线斜率之积为 $1\cdot(-1)=-1$，故互相垂直。
 >
@@ -570,7 +570,7 @@ $$
 > \frac{y'}{y}=\frac{2}{x+1}+\frac13\cdot\frac{3}{3x-2}-\frac23\cdot\frac{1}{x-3}=\frac{2}{x+1}+\frac{1}{3x-2}-\frac{2}{3(x-3)}.
 > $$
 >
-> 原函数的定义域是 $x\ne3$。对数求导先在 $x\ne-1,\frac23,3$ 时使用。在 $x=-1$，把 $y$ 写成 $(x+1)^2$ 乘以在该点连续的因子，直接用差商得 $y'(-1)=0$。在 $x=\frac23$，其余因子趋于非零常数，立方根因子的差商绝对值趋于无穷，所以该点不可导。
+> 原函数的定义域是 $x\ne3$。对数求导先在 $x\ne-1,\dfrac23,3$ 时使用。在 $x=-1$，把 $y$ 写成 $(x+1)^2$ 乘以在该点连续的因子，直接用差商得 $y'(-1)=0$。在 $x=\dfrac23$，其余因子趋于非零常数，立方根因子的差商绝对值趋于无穷，所以该点不可导。
 >
 > **易错点**：对数求导时需要 $y\ne0$。遇到原函数的零点，回到原式单独判断可导性。
 
@@ -602,7 +602,7 @@ $$
 >
 > **易错点**：$\cos(x-y)$ 求导是 $-\sin(x-y)\cdot(1-y')$，外层负号与内层 $1-y'$ 两个符号都要写上——只写 $-\sin(x-y)$ 会得到错误结果。
 
-**（5）** $e^{\arctan\frac yx}=\sqrt{x^2+y^2}$，求 $\dfrac{d^2y}{dx^2}$。
+**（5）** $e^{\arctan\dfrac yx}=\sqrt{x^2+y^2}$，求 $\dfrac{d^2y}{dx^2}$。
 
 **教材答案**：$\dfrac{2(x^2+y^2)}{(x-y)^3}$。
 
@@ -614,7 +614,7 @@ $$
 > \arctan\frac yx=\frac12\ln(x^2+y^2).
 > $$
 >
-> 左边求导：$\dfrac{d}{dx}\arctan\dfrac yx=\dfrac{\frac{y'x-y}{x^2}}{1+\frac{y^2}{x^2}}=\dfrac{y'x-y}{x^2+y^2}$。右边求导：$\dfrac{x+yy'}{x^2+y^2}$。两式相等，分母相同，故
+> 左边求导：$\dfrac{d}{dx}\arctan\dfrac yx=\dfrac{\dfrac{y'x-y}{x^2}}{1+\dfrac{y^2}{x^2}}=\dfrac{y'x-y}{x^2+y^2}$。右边求导：$\dfrac{x+yy'}{x^2+y^2}$。两式相等，分母相同，故
 >
 > $$
 > y'x-y=x+yy'\Longrightarrow y'(x-y)=x+y\Longrightarrow y'=\frac{x+y}{x-y}.
@@ -642,7 +642,7 @@ $$
 > \frac{d^2y}{dx^2}=\frac{2(x^2+y^2)}{(x-y)^3}.
 > $$
 >
-> **补充说明**：原式要求 $x\ne0$。对方程 $F(x,y)=\arctan(\dfrac{y}{x})-\frac12\ln(x^2+y^2)=0$，有 $F_y=\dfrac{x-y}{x^2+y^2}$，故当 $x\ne y$ 时可局部解为 $y=y(x)$。
+> **补充说明**：原式要求 $x\ne0$。对方程 $F(x,y)=\arctan(\dfrac{y}{x})-\dfrac12\ln(x^2+y^2)=0$，有 $F_y=\dfrac{x-y}{x^2+y^2}$，故当 $x\ne y$ 时可局部解为 $y=y(x)$。
 >
 > **易错点**：$y''$ 是"对 $x$ 求导"，不是"对 $y$ 求导"；商法则里 $x+y$ 也含 $y$，必须整项求导，不能只对分子求导。
 
@@ -668,7 +668,7 @@ $$
 >
 > 其中第二步用了 $\left(\dfrac{3t^2-1}{2t}\right)'=\dfrac{6t\cdot2t-(3t^2-1)\cdot2}{4t^2}=\dfrac{6t^2+2}{4t^2}$。
 >
-> **补充说明**：教材给出的式子化简为 $-\frac{3(t^2+1)}{8t^4}$。上面的逐阶求导表明，最后还要除以 $2t$，所以正确分母是 $8t^5$，公式适用于 $t\ne0$。
+> **补充说明**：教材给出的式子化简为 $-\dfrac{3(t^2+1)}{8t^4}$。上面的逐阶求导表明，最后还要除以 $2t$，所以正确分母是 $8t^5$，公式适用于 $t\ne0$。
 >
 > **易错点**：参数方程的二阶、三阶导数不是"对 $t$ 求两次导"，每升一阶必须再除一次 $\dfrac{dx}{dt}$，这一步漏掉就会整体差一个 $t$ 的幂。
 
@@ -766,7 +766,7 @@ $$
 > y^{(n)}=4^{n-1}x\cos\left(4x+\frac{n\pi}{2}\right)+n4^{n-2}\cos\left(4x+\frac{(n-1)\pi}{2}\right),\qquad n\geqslant2.
 > $$
 >
-> **补充说明**：$n\geqslant2$ 时 $\left(\frac34x\right)$ 的导数已为零，公式如上；$n=1$ 时要补上 $\frac34$，即
+> **补充说明**：$n\geqslant2$ 时 $\left(\dfrac34x\right)$ 的导数已为零，公式如上；$n=1$ 时要补上 $\dfrac34$，即
 >
 > $$
 > y'=\frac34+\frac14\cos4x-x\sin4x.
@@ -774,7 +774,7 @@ $$
 >
 > 直接用 $n=1$ 代入书上的公式会漏掉这一项。
 >
-> **易错点**：$(\cos4x)^{(n)}=4^n\cos\left(4x+\frac{n\pi}{2}\right)$，系数 $4^n$ 与相位 $\frac{n\pi}{2}$ 都不能少；Leibniz 展开在 $n\geqslant2$ 时只有两项，因为 $x$ 的二阶及以上导数全为零。
+> **易错点**：$(\cos4x)^{(n)}=4^n\cos\left(4x+\dfrac{n\pi}{2}\right)$，系数 $4^n$ 与相位 $\dfrac{n\pi}{2}$ 都不能少；Leibniz 展开在 $n\geqslant2$ 时只有两项，因为 $x$ 的二阶及以上导数全为零。
 
 ### 教材第 8 题
 
@@ -798,11 +798,11 @@ $$
 > \mathrm dy=\frac{\mathrm dx}{\sqrt{x^2-1}}.
 > $$
 >
-> 定义域：$x^2-1>0$ 且 $x+\sqrt{x^2-1}>0$，即 $x>1$（$x<-1$ 时对数内为负，无定义）。这正是反双曲余弦 $\operatorname{arcosh}x$ 的导数。
+> 函数定义域为 $x\ge1$（$x=1$ 时对数内为 $1>0$；$x<-1$ 时对数内为负，无定义）。导数公式中的分母 $\sqrt{x^2-1}$ 要求 $x>1$，故在 $x>1$ 上可导，且这正是反双曲余弦 $\operatorname{arcosh}x$ 的导数。
 >
 > **易错点**：$x<-1$ 时 $\sqrt{x^2-1}$ 有定义，但对数没有定义，不能把定义域写成 $|x|>1$。
 
-**（2）** $y=\ln\sin\dfrac x2$，求 $\left.\mathrm dy\right|_{x=\frac\pi3,\ \mathrm dx=\frac{\pi}{12}}$。
+**（2）** $y=\ln\sin\dfrac x2$，求 $\left.\mathrm dy\right|_{x=\dfrac\pi3,\ \mathrm dx=\dfrac{\pi}{12}}$。
 
 **教材答案**：$\dfrac{\sqrt3\pi}{24}$。
 
@@ -982,7 +982,7 @@ $$
 >
 > **补充说明**：也可以用罗尔定理。若 $h(x_1)<0$，在 $h(x_1)$ 与 $0$ 之间取一个数。利用 $h(0)=0$、$h(X)>h(x_1)$，可在两侧取到 $u<x_1<v$，使 $h(u)=h(v)$，再在 $[u,v]$ 上应用罗尔定理。
 >
-> **易错点**：先从等式右端认出 $\frac{x}{1+x^2}$ 的导数，再对差 $h(x)$ 应用极值定理或罗尔定理。
+> **易错点**：先从等式右端认出 $\dfrac{x}{1+x^2}$ 的导数，再对差 $h(x)$ 应用极值定理或罗尔定理。
 
 ### 教材第 11 题
 
@@ -1125,7 +1125,7 @@ $$
 
 ### 教材第 14 题
 
-设 $\displaystyle\lim_{x\to0}\frac{f(x)}{x}=1$，且 $f''(x)>0$，证明 $f(x)\geqslant x$。
+设 $\displaystyle\lim_{x\to0}\dfrac{f(x)}{x}=1$，且 $f''(x)>0$，证明 $f(x)\geqslant x$。
 
 **教材提示**：考察 $f(x)$ 在 $x=0$ 的泰勒公式。
 
@@ -1258,7 +1258,7 @@ $$
 
 求极限。
 
-**（1）** $\displaystyle\lim_{x\to0}\frac{\ln(1+x+x^2)+\ln(1-x+x^2)}{\sec x-\cos x}$。
+**（1）** $\displaystyle\lim_{x\to0}\dfrac{\ln(1+x+x^2)+\ln(1-x+x^2)}{\sec x-\cos x}$。
 
 **教材答案**：$1$。
 
@@ -1286,7 +1286,7 @@ $$
 >
 > **易错点**：不要分别对两个对数作等价替换再相减——那样会把 $x^4$ 阶信息丢掉。先合并成一个对数，才能看出主项是 $x^2$。
 
-**（2）** $\displaystyle\lim_{x\to0}\frac{(1+x)^{\frac1x}-e}{x}$。
+**（2）** $\displaystyle\lim_{x\to0}\dfrac{(1+x)^{\dfrac1x}-e}{x}$。
 
 **教材答案**：$-\dfrac e2$。
 
@@ -1314,11 +1314,11 @@ $$
 > \frac{(1+x)^{\frac1x}-e}{x}=e\left(-\frac12+O(x)\right)\longrightarrow-\frac e2.
 > $$
 >
-> **易错点**：$(1+x)^{\frac{1}{x}}$ 的极限是 $e$，但本题要的是它偏离 $e$ 的**一阶**速率，必须把 $\dfrac{\ln(1+x)}{x}$ 展开到 $x$ 的一次项，只写极限 $e$ 就得不到答案。
+> **易错点**：$(1+x)^{\dfrac{1}{x}}$ 的极限是 $e$，但本题要的是它偏离 $e$ 的**一阶**速率，必须把 $\dfrac{\ln(1+x)}{x}$ 展开到 $x$ 的一次项，只写极限 $e$ 就得不到答案。
 
-**（3）** $\displaystyle\lim_{x\to0}\left(\frac{\sin x}{x}\right)^{\frac{1}{x^2}}$。
+**（3）** $\displaystyle\lim_{x\to0}\left(\dfrac{\sin x}{x}\right)^{\dfrac{1}{x^2}}$。
 
-**教材答案**：$e^{-\frac16}$。
+**教材答案**：$e^{-\dfrac16}$。
 
 > **补充解答**
 >
@@ -1334,11 +1334,11 @@ $$
 > \frac{\sin x}{x}=1-\frac{x^2}{6}+O(x^4),\qquad \ln\frac{\sin x}{x}=-\frac{x^2}{6}+O(x^4).
 > $$
 >
-> 故对数趋于 $-\dfrac16$，原极限为 $e^{-\frac{1}{6}}$。
+> 故对数趋于 $-\dfrac16$，原极限为 $e^{-\dfrac{1}{6}}$。
 >
 > **易错点**：$\ln(1+u)$ 中的 $u=-\dfrac{x^2}{6}+\cdots$，只保留首项即可，因为外面还要除以 $x^2$；若把 $\dfrac{\sin x}{x}$ 当成 $1$ 处理，对数就成 $0$。
 
-**（4）** $\displaystyle\lim_{x\to0}\left[\frac{a^x-b^x}{x^2}-\frac{\ln a-\ln b}{x}\right]$。
+**（4）** $\displaystyle\lim_{x\to0}\left[\dfrac{a^x-b^x}{x^2}-\dfrac{\ln a-\ln b}{x}\right]$。
 
 **教材答案**：$\dfrac12\left(\ln^2a-\ln^2b\right)$。
 
@@ -1530,7 +1530,7 @@ $$
 >
 > 于是 $y$ 在 $\left(\dfrac12,1\right)$ 上升，在 $(-\infty,0)$、$\left(0,\dfrac12\right)$、$(1,+\infty)$ 下降。
 >
-> **易错点**：不要把 $(-\infty,0)\cup\left(0,\frac12\right)$ 合并写成 $\left(-\infty,\frac12\right)$——$x=0$ 不在定义域内，且函数在 $0$ 的两侧分别趋于 $-\infty$ 和 $+\infty$，中间断开。
+> **易错点**：不要把 $(-\infty,0)\cup\left(0,\dfrac12\right)$ 合并写成 $\left(-\infty,\dfrac12\right)$——$x=0$ 不在定义域内，且函数在 $0$ 的两侧分别趋于 $-\infty$ 和 $+\infty$，中间断开。
 
 **（2）** $y=\sqrt[3]{(2x-a)(a-x)^2}$（$a>0$）。
 
@@ -1544,7 +1544,7 @@ $$
 > y=\left[(2x-a)(a-x)^2\right]^{\frac{1}{3}}.
 > $$
 >
-> 求导，外层 $\dfrac13u^{-\frac{2}{3}}$：
+> 求导，外层 $\dfrac13u^{-\dfrac{2}{3}}$：
 >
 > $$
 > y'=\frac13\left[(2x-a)(a-x)^2\right]^{-\frac{2}{3}}\cdot\left[2(a-x)^2+(2x-a)\cdot2(a-x)(-1)\right].
@@ -1562,7 +1562,7 @@ $$
 > y'=\frac{2(a-x)(2a-3x)}{3\left[(2x-a)(a-x)^2\right]^{\frac{2}{3}}}.
 > $$
 >
-> 分母中的 $u^{\frac{2}{3}}\geqslant0$，在 $x\neq\dfrac a2,\ a$ 时严格为正，所以 $y'$ 的符号就是 $(a-x)(2a-3x)$ 的符号。列表：
+> 分母中的 $u^{\dfrac{2}{3}}\geqslant0$，在 $x\neq\dfrac a2,\ a$ 时严格为正，所以 $y'$ 的符号就是 $(a-x)(2a-3x)$ 的符号。列表：
 >
 > | 区间 | $x<\dfrac a2$ | $\dfrac a2<x<\dfrac{2a}{3}$ | $\dfrac{2a}{3}<x<a$ | $x>a$ |
 > |---|---|---|---|---|
@@ -1573,7 +1573,7 @@ $$
 >
 > 与教材答案一致。$x=\dfrac a2$ 与 $x=a$ 处 $y'$ 不存在（切线竖直或尖点），$x=\dfrac{2a}{3}$ 是唯一的驻点，为极大值点。
 >
-> **易错点**：分母是 $u^{\frac{2}{3}}$ 而不是 $u$，所以立方根内的零点不会让导数变号，只是让导数不存在；把 $x=\frac a2$ 当成极值点会多出一个结论。
+> **易错点**：分母是 $u^{\dfrac{2}{3}}$ 而不是 $u$，所以立方根内的零点不会让导数变号，只是让导数不存在；把 $x=\dfrac a2$ 当成极值点会多出一个结论。
 
 ### 教材第 21 题
 
@@ -1637,7 +1637,7 @@ $$
 >
 > 反证。若存在 $y\in[a,b]$ 使 $f(y)>f(x_0)$，分两种情形。
 >
-> **情形一：$y>x_0$。** 在闭区间 $[x_0,y]$ 上 $f$ 连续，设最小值在 $w$ 处取得。因 $f(x_0)<f(y)$，最小值满足 $m\leqslant f(x_0)<f(y)$，故 $w\neq y$；又 $x_0$ 是极大值点，在它右侧任意充分小的区间都能取到 $f(t)<f(x_0)$。否则右侧会有一段恒等于 $f(x_0)$，其中的内点也都是局部极值点，违反唯一性。因此 $f(x_0)$ 不是 $[x_0,y]$ 上的最小值，$w\neq x_0$。于是 $w\in(x_0,y)$ 是内部点，因而是极小值点，且 $w\neq x_0$，与"只有一个极值点"矛盾。
+> **情形一：$y>x_0$。** 在闭区间 $[x_0,y]$ 上 $f$ 连续，设最小值在 $w$ 处取得。因 $f(x_0)<f(y)$，最小值满足 $m\leqslant f(x_0)<f(y)$，故 $w\neq y$。下面说明 $w\neq x_0$：若 $w=x_0$，则对一切 $t\in[x_0,y]$ 有 $f(t)\geqslant f(x_0)$；另一方面，$x_0$ 是极大值点，存在 $\eta>0$，使 $t\in[x_0,x_0+\eta)$ 时 $f(t)\leqslant f(x_0)$。两者合起来，$f$ 在 $[x_0,x_0+\eta)$ 上恒等于 $f(x_0)$，该区间内任一点都是局部极值点，且不同于 $x_0$，这与“只有一个极值点”矛盾。因此 $w\neq x_0$，于是 $w\in(x_0,y)$ 是内部点，因而是极小值点，仍与唯一性矛盾。
 >
 > **情形二：$y<x_0$。** 同理，在 $[y,x_0]$ 上取最小值点，必落在 $(y,x_0)$ 内部，得到另一个极值点，同样矛盾。
 >
@@ -1653,7 +1653,7 @@ $$
 
 **（1）** $y=e^x\sin x$，$x\in(0,2\pi)$。
 
-**教材答案**：极大值为 $y\left(\dfrac{3\pi}{4}\right)=\dfrac{\sqrt2}{2}e^{\frac{3\pi}{4}}$，极小值为 $y\left(\dfrac{7\pi}{4}\right)=-\dfrac{\sqrt2}{2}e^{\frac{7\pi}{4}}$。
+**教材答案**：极大值为 $y\left(\dfrac{3\pi}{4}\right)=\dfrac{\sqrt2}{2}e^{\dfrac{3\pi}{4}}$，极小值为 $y\left(\dfrac{7\pi}{4}\right)=-\dfrac{\sqrt2}{2}e^{\dfrac{7\pi}{4}}$。
 
 > **补充解答**
 >
@@ -1675,7 +1675,7 @@ $$
 >
 > 前者为极大值，后者为极小值。端点处 $y(0^+)=0$、$y(2\pi^-)=0$，都小于极大值、大于极小值，不影响内点结论。
 >
-> **易错点**：$\sin x+\cos x=\sqrt2\sin\left(x+\frac\pi4\right)$，相位是 $+\frac\pi4$；若写成 $\sqrt2\sin(x-\frac\pi4)$，驻点会整体错位 $\frac\pi2$。
+> **易错点**：$\sin x+\cos x=\sqrt2\sin\left(x+\dfrac\pi4\right)$，相位是 $+\dfrac\pi4$；若写成 $\sqrt2\sin(x-\dfrac\pi4)$，驻点会整体错位 $\dfrac\pi2$。
 
 **（2）** $y=\cos x+\dfrac12\cos2x$，$x\in(0,2\pi)$。
 
@@ -1689,7 +1689,7 @@ $$
 >
 > 在 $(0,2\pi)$ 内 $y'=0$ 给出 $\sin x=0$（$x=\pi$）或 $\cos x=-\dfrac12$（$x=\dfrac{2\pi}{3},\dfrac{4\pi}{3}$）。列表：
 >
-> | 区间 | $(0,\frac{2\pi}{3})$ | $(\frac{2\pi}{3},\pi)$ | $(\pi,\frac{4\pi}{3})$ | $(\frac{4\pi}{3},2\pi)$ |
+> | 区间 | $(0,\dfrac{2\pi}{3})$ | $(\dfrac{2\pi}{3},\pi)$ | $(\pi,\dfrac{4\pi}{3})$ | $(\dfrac{4\pi}{3},2\pi)$ |
 > |---|---|---|---|---|
 > | $\sin x$ | $+$ | $+$ | $-$ | $-$ |
 > | $1+2\cos x$ | $+$ | $-$ | $-$ | $+$ |
@@ -2121,25 +2121,25 @@ $$
 
 求不定积分。
 
-### （1）$\displaystyle\int\frac{\mathrm dx}{\sin^2x\cos^2x}$
+### （1）$\displaystyle\int\dfrac{\mathrm dx}{\sin^2x\cos^2x}$
 
-**教师解答**
+**解答**
 
 $$
 \int\frac{\sin^2x+\cos^2x}{\sin^2x\cos^2x}\,dx=\int(\sec^2x+\csc^2x)\,dx=\tan x-\cot x+C.
 $$
 
-### （2）$\displaystyle\int\left(2^x+\frac{1}{3^x}\right)^2\mathrm dx$
+### （2）$\displaystyle\int\left(2^x+\dfrac{1}{3^x}\right)^2\mathrm dx$
 
-**教师解答**
+**解答**
 
 $$
 \int[4^x+2(\frac{2}{3})^x+9^{-x}]\,dx=\frac{4^x}{\ln4}+\frac{2(\frac{2}{3})^x}{\ln(\frac{2}{3})}-\frac{9^{-x}}{\ln9}+C.
 $$
 
-### （3）$\displaystyle\int\frac{\cos2x}{\cos x-\sin x}\mathrm dx$
+### （3）$\displaystyle\int\dfrac{\cos2x}{\cos x-\sin x}\mathrm dx$
 
-**教师解答**
+**解答**
 
 $$
 \int\frac{\cos^2x-\sin^2x}{\cos x-\sin x}\,dx=\int(\cos x+\sin x)\,dx=\sin x-\cos x+C.
@@ -2155,9 +2155,9 @@ $$
 
 求不定积分。
 
-### （1）$\displaystyle\int\frac{\mathrm dx}{\sqrt{1-2x^2}}$
+### （1）$\displaystyle\int\dfrac{\mathrm dx}{\sqrt{1-2x^2}}$
 
-**教师解答**
+**解答**
 
 令 $u=\sqrt2 x$，则
 
@@ -2167,7 +2167,7 @@ $$
 
 ### （2）$\displaystyle\int\sin^5x\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 令 $u=\cos x$，$du=-\sin x\,dx$。
 
@@ -2181,7 +2181,7 @@ $$
 
 ### （3）$\displaystyle\int\tan^{10}x\sec^2x\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 令 $u=\tan x$，$du=\sec^2x\,dx$。
 
@@ -2189,17 +2189,17 @@ $$
 \int u^{10}du=\frac1{11}\tan^{11}x+C.
 $$
 
-### （4）$\displaystyle\int\frac{\mathrm dx}{x^2-2x+2}$
+### （4）$\displaystyle\int\dfrac{\mathrm dx}{x^2-2x+2}$
 
-**教师解答**
+**解答**
 
 $$
 \int\frac{dx}{(x-1)^2+1}=\arctan(x-1)+C.
 $$
 
-### （5）$\displaystyle\int\frac{\sin x\cos x}{1+\sin^4x}\,\mathrm dx$
+### （5）$\displaystyle\int\dfrac{\sin x\cos x}{1+\sin^4x}\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 令 $u=\sin^2x$，$du=2\sin x\cos x\,dx$。
 
@@ -2207,9 +2207,9 @@ $$
 \frac12\int\frac{du}{1+u^2}=\frac12\arctan(\sin^2x)+C.
 $$
 
-### （6）$\displaystyle\int\frac{\arctan\sqrt x}{\sqrt x(1+x)}\,\mathrm dx$
+### （6）$\displaystyle\int\dfrac{\arctan\sqrt x}{\sqrt x(1+x)}\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 令 $u=\sqrt x$，则 $dx/\sqrt x=2du$。再令 $v=\arctan u$。
 
@@ -2225,7 +2225,7 @@ $$
 
 ### （1）$\displaystyle\int x^2(x+1)^n\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 令 $t=x+1$，则 $x=t-1$。
 
@@ -2237,11 +2237,11 @@ $$
 
 > **补充说明**
 >
-> 按 $n=-1,-2,-3$ 的顺序，三种原函数分别为 $\frac12t^2-2t+\ln|t|+C$、$t-2\ln|t|-\dfrac{1}{t}+C$、$\ln|t|+\dfrac{2}{t}-\dfrac{1}{2t^2}+C$。
+> 按 $n=-1,-2,-3$ 的顺序，三种原函数分别为 $\dfrac12t^2-2t+\ln|t|+C$、$t-2\ln|t|-\dfrac{1}{t}+C$、$\ln|t|+\dfrac{2}{t}-\dfrac{1}{2t^2}+C$。
 
-### （2）$\displaystyle\int\frac{\mathrm dx}{x^4\sqrt{1+x^2}}$
+### （2）$\displaystyle\int\dfrac{\mathrm dx}{x^4\sqrt{1+x^2}}$
 
-**教师解答**
+**解答**
 
 令 $x=\tan t$，则 $\sqrt{1+x^2}=\sec t$，$dx=\sec^2t\,dt$。再令 $u=\sin t$。
 
@@ -2273,9 +2273,9 @@ $$
 > \frac{\sqrt{1+x^2}}{x}-\frac{(1+x^2)^{\frac{3}{2}}}{3x^3}+C.
 > $$
 
-### （3）$\displaystyle\int\frac{\sqrt{x^2-9}}{x}\,\mathrm dx$
+### （3）$\displaystyle\int\dfrac{\sqrt{x^2-9}}{x}\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 令 $x=3\sec t$，则 $\sqrt{x^2-9}=3\tan t$。
 
@@ -2294,11 +2294,11 @@ $$
 > =3\tan t-3t+C.
 > $$
 >
-> 由 $x=3\sec t$ 得 $\cos t=\dfrac{3}{x}$，在 $t\in\left(0,\dfrac{\pi}{2}\right)$ 上 $t=\arccos\dfrac{3}{x}$、$3\tan t=\sqrt{x^2-9}$，即得教师解答。在 $x<-3$ 上应另取分支，两侧可统一写为 $\sqrt{x^2-9}-3\arccos\dfrac{3}{|x|}+C$（常数分区间选取）。
+> 由 $x=3\sec t$ 得 $\cos t=\dfrac{3}{x}$，在 $t\in\left(0,\dfrac{\pi}{2}\right)$ 上 $t=\arccos\dfrac{3}{x}$、$3\tan t=\sqrt{x^2-9}$，即得原解答。在 $x<-3$ 上应另取分支，两侧可统一写为 $\sqrt{x^2-9}-3\arccos\dfrac{3}{|x|}+C$（常数分区间选取）。
 
-### （4）$\displaystyle\int\frac{\mathrm dx}{\left(x^2+a^2\right)^{\frac{3}{2}}}$
+### （4）$\displaystyle\int\dfrac{\mathrm dx}{\left(x^2+a^2\right)^{\dfrac{3}{2}}}$
 
-**教师解答**
+**解答**
 
 令 $x=a\tan t$，则 $\sqrt{x^2+a^2}=a\sec t$。
 
@@ -2308,7 +2308,7 @@ $$
 
 > **补充说明**
 >
-> **展开与回代**：设 $a>0$，令 $x=a\tan t$，则 $\mathrm dx=a\sec^2 t\,\mathrm dt$、$(x^2+a^2)^{\frac{3}{2}}=a^3\sec^3 t$，代入得
+> **展开与回代**：设 $a>0$，令 $x=a\tan t$，则 $\mathrm dx=a\sec^2 t\,\mathrm dt$、$(x^2+a^2)^{\dfrac{3}{2}}=a^3\sec^3 t$，代入得
 >
 > $$
 > \int\frac{a\sec^2 t\,\mathrm dt}{a^3\sec^3 t}
@@ -2323,9 +2323,9 @@ $$
 >
 > *读图说明：积分结束后不必死记回代公式——按换元定义在直角三角形上标出两条已知边，再用勾股定理补出第三边（恰为原题根式），即可直接读出 $\sin t$、$\cos t$、$\tan t$ 的代数表达式。*
 
-### （5）$\displaystyle\int\frac{\mathrm dx}{1+\sqrt{1-x^2}}$
+### （5）$\displaystyle\int\dfrac{\mathrm dx}{1+\sqrt{1-x^2}}$
 
-**教师解答**
+**解答**
 
 令 $x=\sin t$，有理化后可得
 
@@ -2345,11 +2345,11 @@ $$
 >    =t-\tan\frac{t}{2}+C.
 >    $$
 >    回代时利用半角恒等式 $\tan\dfrac{t}{2}=\dfrac{1-\cos t}{\sin t}=\dfrac{1-\sqrt{1-x^2}}{x}$，即得 $\arcsin x+\dfrac{\sqrt{1-x^2}-1}{x}+C$（写成 $\arcsin x-\dfrac{x}{1+\sqrt{1-x^2}}+C$ 在 $x=0$ 处也有意义）。
-> 2. **先分母有理化再拆项**：分子分母同乘 $1-\sqrt{1-x^2}$ 得 $\displaystyle\int\frac{1-\sqrt{1-x^2}}{x^2}\,\mathrm dx=-\frac{1}{x}-\int\frac{\sqrt{1-x^2}}{x^2}\,\mathrm dx$；后项令 $x=\sin t$ 得 $\displaystyle\int\frac{\cos^2 t}{\sin^2 t}\,\mathrm dt=\int(\csc^2 t-1)\,\mathrm dt=-\cot t-t=-\frac{\sqrt{1-x^2}}{x}-\arcsin x$，两项相减即与上式一致。
+> 2. **先分母有理化再拆项**：分子分母同乘 $1-\sqrt{1-x^2}$ 得 $\displaystyle\int\dfrac{1-\sqrt{1-x^2}}{x^2}\,\mathrm dx=-\dfrac{1}{x}-\int\dfrac{\sqrt{1-x^2}}{x^2}\,\mathrm dx$；后项令 $x=\sin t$ 得 $\displaystyle\int\dfrac{\cos^2 t}{\sin^2 t}\,\mathrm dt=\int(\csc^2 t-1)\,\mathrm dt=-\cot t-t=-\dfrac{\sqrt{1-x^2}}{x}-\arcsin x$，两项相减即与上式一致。
 
-### （6）$\displaystyle\int\frac{x^{15}}{\left(x^4-1\right)^3}\,\mathrm dx$
+### （6）$\displaystyle\int\dfrac{x^{15}}{\left(x^4-1\right)^3}\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 令 $u=x^4$，$du=4x^3dx$，则 $x^{15}dx=\tfrac14u^3du$。再令 $v=u-1$。
 
@@ -2365,7 +2365,7 @@ $$
 
 ### （1）$\displaystyle\int\ln^2x\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 分部积分，取 $u=\ln^2x$，$dv=dx$。
 
@@ -2402,7 +2402,7 @@ $$
 
 ### （2）$\displaystyle\int x^2\sin(3x)\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 两次分部积分，得
 
@@ -2442,9 +2442,9 @@ $$
 > =-\frac{x^2\cos 3x}{3}+\frac{2x\sin 3x}{9}+\frac{2\cos 3x}{27}+C.
 > $$
 
-### （3）$\displaystyle\int\frac{\arcsin x}{\sqrt{1-x}}\,\mathrm dx$
+### （3）$\displaystyle\int\dfrac{\arcsin x}{\sqrt{1-x}}\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 分部积分，取 $u=\arcsin x$，$dv=\dfrac{dx}{\sqrt{1-x}}$，则 $v=-2\sqrt{1-x}$。
 
@@ -2454,17 +2454,17 @@ $$
 
 > **补充说明**
 >
-> 选 $\arcsin x$ 做 $u$，因为求导后就能和另一项约分。它的导数是 $\dfrac{1}{\sqrt{1-x^2}}=\dfrac{1}{\sqrt{1-x}\sqrt{1+x}}$；而另一部分 $(1-x)^{-\frac{1}{2}}$ 可以直接积分：
+> 选 $\arcsin x$ 做 $u$，因为求导后就能和另一项约分。它的导数是 $\dfrac{1}{\sqrt{1-x^2}}=\dfrac{1}{\sqrt{1-x}\sqrt{1+x}}$；而另一部分 $(1-x)^{-\dfrac{1}{2}}$ 可以直接积分：
 >
 > $$
 > v=\int(1-x)^{-\frac{1}{2}}\,\mathrm dx=-\int(1-x)^{-\frac{1}{2}}\,\mathrm d(1-x)=-2\sqrt{1-x}
 > $$
 >
-> （注意 $\mathrm d(1-x)=-\mathrm dx$ 带来的负号）。代入 $uv-\displaystyle\int v\,\mathrm du$ 后，减号与 $-2$ 相消变成 $+2$，且 $\sqrt{1-x}$ 恰好把分母里的 $\sqrt{1-x}$ 约掉，剩下 $2\displaystyle\int(1+x)^{-\frac{1}{2}}\,\mathrm dx=4\sqrt{1+x}+C$。
+> （注意 $\mathrm d(1-x)=-\mathrm dx$ 带来的负号）。代入 $uv-\displaystyle\int v\,\mathrm du$ 后，减号与 $-2$ 相消变成 $+2$，且 $\sqrt{1-x}$ 恰好把分母里的 $\sqrt{1-x}$ 约掉，剩下 $2\displaystyle\int(1+x)^{-\dfrac{1}{2}}\,\mathrm dx=4\sqrt{1+x}+C$。
 
 ### （4）$\displaystyle\int e^{-x}\sin(5x)\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 利用公式 $\int e^{ax}\sin bx\,dx=\dfrac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C$，取 $a=-1$，$b=5$，得
 
@@ -2501,7 +2501,7 @@ $$
 
 ### （5）$\displaystyle\int\cos(\ln x)\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 设 $I=\int\cos(\ln x)\,dx$，两次分部积分，解得
 
@@ -2532,7 +2532,7 @@ $$
 
 ### （6）$\displaystyle\int\ln\left(x+\sqrt{1+x^2}\right)\mathrm dx$
 
-**教师解答**
+**解答**
 
 分部积分，取 $u=\ln(x+\sqrt{1+x^2})$，$dv=dx$，注意 $du=\dfrac{dx}{\sqrt{1+x^2}}$。
 
@@ -2567,7 +2567,7 @@ $$
 
 ### （1）$I_n=\displaystyle\int\sin^n x\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 分部积分可得
 
@@ -2599,7 +2599,7 @@ $$
 
 ### （2）$I_n=\displaystyle\int x\ln^n x\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 分部积分，取 $u=\ln^nx$，$dv=x\,dx$。
 
@@ -2613,11 +2613,11 @@ $$
 >
 > 取 $u=\ln^n x$ 得 $\mathrm du=n\ln^{n-1}x\cdot\dfrac{\mathrm dx}{x}$，取 $\mathrm dv=x\,\mathrm dx$ 得 $v=\dfrac{x^2}{2}$。代入 $uv-\displaystyle\int v\,\mathrm du$ 时，$\dfrac{x^2}{2}$ 与 $\dfrac{1}{x}$ 约去一个 $x$，剩下 $\dfrac{n}{2}\displaystyle\int x\ln^{n-1}x\,\mathrm dx=\dfrac{n}{2}I_{n-1}$，对数次数正好降 $1$。
 
-### （3）$I_n=\displaystyle\int\frac{\mathrm dx}{x^n\sqrt{1+x}}$
+### （3）$I_n=\displaystyle\int\dfrac{\mathrm dx}{x^n\sqrt{1+x}}$
 
-**教师解答**
+**解答**
 
-考虑 $\dfrac d{dx}\left(\dfrac{\sqrt{1+x}}{x^{n-1}}\right)$ 并积分。教师原式为
+考虑 $\dfrac d{dx}\left(\dfrac{\sqrt{1+x}}{x^{n-1}}\right)$ 并积分。原式为
 
 $$
 I_n=\frac{2n-3}{2(n-1)}I_{n-1}-\frac{\sqrt{1+x}}{(n-1)x^{n-1}}\quad(n\ge2).
@@ -2627,7 +2627,7 @@ $$
 
 > **补充说明**
 >
-> **勘误**：教师原式第一项的符号应为**负号**。怎么想到对 $F(x)=\dfrac{\sqrt{1+x}}{x^{n-1}}=x^{1-n}(1+x)^{\frac{1}{2}}$ 求导？因为 $I_n$ 的分母有 $x^n$ 和 $\sqrt{1+x}$，想把 $x^{-n}$ 降成 $x^{-(n-1)}$，反向看 $x^{1-n}$ 求导恰会出现 $x^{-n}$，配上一个 $(1+x)^{\frac{1}{2}}$ 求导又恰会出现 $\dfrac{1}{\sqrt{1+x}}$。
+> **勘误**：原式第一项的符号应为**负号**。怎么想到对 $F(x)=\dfrac{\sqrt{1+x}}{x^{n-1}}=x^{1-n}(1+x)^{\dfrac{1}{2}}$ 求导？因为 $I_n$ 的分母有 $x^n$ 和 $\sqrt{1+x}$，想把 $x^{-n}$ 降成 $x^{-(n-1)}$，反向看 $x^{1-n}$ 求导恰会出现 $x^{-n}$，配上一个 $(1+x)^{\dfrac{1}{2}}$ 求导又恰会出现 $\dfrac{1}{\sqrt{1+x}}$。
 >
 > 逐步按乘积法则求导并通分到公分母 $2x^n\sqrt{1+x}$：
 >
@@ -2653,7 +2653,7 @@ $$
 > \boxed{I_n=-\frac{2n-3}{2(n-1)}I_{n-1}-\frac{\sqrt{1+x}}{(n-1)x^{n-1}}}\quad(n\ge2).
 > $$
 >
-> 初值 $I_1$ 可令 $t=\sqrt{1+x}$（$x=t^2-1$，$\mathrm dx=2t\,\mathrm dt$），化为 $\displaystyle\int\frac{2t\,\mathrm dt}{(t^2-1)t}=\int\left(\frac{1}{t-1}-\frac{1}{t+1}\right)\mathrm dt=\ln\left|\frac{t-1}{t+1}\right|+C$；另有 $I_0=2\sqrt{1+x}+C$。
+> 初值 $I_1$ 可令 $t=\sqrt{1+x}$（$x=t^2-1$，$\mathrm dx=2t\,\mathrm dt$），化为 $\displaystyle\int\dfrac{2t\,\mathrm dt}{(t^2-1)t}=\int\left(\dfrac{1}{t-1}-\dfrac{1}{t+1}\right)\mathrm dt=\ln\left|\dfrac{t-1}{t+1}\right|+C$；另有 $I_0=2\sqrt{1+x}+C$。
 
 ## 第 7 题
 
@@ -2661,9 +2661,9 @@ $$
 
 求不定积分。
 
-### （1）$\displaystyle\int\frac{1+\ln x}{(x\ln x)^2}\,\mathrm dx$
+### （1）$\displaystyle\int\dfrac{1+\ln x}{(x\ln x)^2}\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 注意 $d(x\ln x)=(1+\ln x)dx$，令 $u=x\ln x$。
 
@@ -2671,9 +2671,9 @@ $$
 \int\frac{du}{u^2}=-\frac1{x\ln x}+C.
 $$
 
-### （2）$\displaystyle\int\frac{(x-1)\,\mathrm dx}{\sqrt{x^2+x+1}}$
+### （2）$\displaystyle\int\dfrac{(x-1)\,\mathrm dx}{\sqrt{x^2+x+1}}$
 
-**教师解答**
+**解答**
 
 写成 $x-1=\tfrac12(2x+1)-\tfrac32$，记 $Q=x^2+x+1$。
 
@@ -2683,13 +2683,13 @@ $$
 
 > **补充说明**
 >
-> 形如 $\displaystyle\int\frac{px+q}{\sqrt{ax^2+bx+c}}\,\mathrm dx$ 的固定套路是把分子写成“$k\cdot Q'(x)+\text{常数}$”。这里 $Q'=2x+1$，先配一次项系数得 $\dfrac12(2x+1)=x+\dfrac12$，再减去 $\dfrac32$ 补回 $x-1$。
+> 形如 $\displaystyle\int\dfrac{px+q}{\sqrt{ax^2+bx+c}}\,\mathrm dx$ 的固定套路是把分子写成“$k\cdot Q'(x)+\text{常数}$”。这里 $Q'=2x+1$，先配一次项系数得 $\dfrac12(2x+1)=x+\dfrac12$，再减去 $\dfrac32$ 补回 $x-1$。
 >
-> 第一项直接凑微分 $\dfrac{1}{2}\displaystyle\int Q^{-\frac{1}{2}}\,\mathrm dQ=\sqrt Q$；第二项把 $Q$ 配方成 $\left(x+\dfrac{1}{2}\right)^2+\dfrac{3}{4}$，令 $u=x+\dfrac{1}{2}$ 套公式 $\displaystyle\int\frac{\mathrm du}{\sqrt{u^2+a^2}}=\ln\bigl|u+\sqrt{u^2+a^2}\bigr|+C$，即得 $-\dfrac{3}{2}\ln\left|x+\dfrac{1}{2}+\sqrt{x^2+x+1}\right|+C$。
+> 第一项直接凑微分 $\dfrac{1}{2}\displaystyle\int Q^{-\dfrac{1}{2}}\,\mathrm dQ=\sqrt Q$；第二项把 $Q$ 配方成 $\left(x+\dfrac{1}{2}\right)^2+\dfrac{3}{4}$，令 $u=x+\dfrac{1}{2}$ 套公式 $\displaystyle\int\dfrac{\mathrm du}{\sqrt{u^2+a^2}}=\ln\bigl|u+\sqrt{u^2+a^2}\bigr|+C$，即得 $-\dfrac{3}{2}\ln\left|x+\dfrac{1}{2}+\sqrt{x^2+x+1}\right|+C$。
 
 ### （3）$\displaystyle\int(x-1)\sqrt{x^2+2x-5}\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 记 $Q=x^2+2x-5$，写成 $x-1=(x+1)-2$。其中 $Q=(x+1)^2-6$，于是
 
@@ -2701,7 +2701,7 @@ $$
 >
 > 与上题同样先按 $Q'=2(x+1)$ 拆分子：$x-1=(x+1)-2$。
 >
-> 1. 第一项直接凑微分：$\displaystyle\int(x+1)\sqrt Q\,\mathrm dx=\frac{1}{2}\int Q^{\frac{1}{2}}\,\mathrm dQ=\frac{1}{3}Q^{\frac{3}{2}}$。
+> 1. 第一项直接凑微分：$\displaystyle\int(x+1)\sqrt Q\,\mathrm dx=\dfrac{1}{2}\int Q^{\dfrac{1}{2}}\,\mathrm dQ=\dfrac{1}{3}Q^{\dfrac{3}{2}}$。
 > 2. 第二项令 $u=x+1$，记 $J=\displaystyle\int\sqrt{u^2-6}\,\mathrm du$。用分部积分，取 $U=\sqrt{u^2-6}$（$\mathrm dU=\dfrac{u}{\sqrt{u^2-6}}\,\mathrm du$）、$\mathrm dV=\mathrm du$（$V=u$）：
 >    $$
 >    J=u\sqrt{u^2-6}-\int\frac{u^2}{\sqrt{u^2-6}}\,\mathrm du.
@@ -2716,4 +2716,10 @@ $$
 >    $$
 >    2J=u\sqrt{u^2-6}-6\ln\bigl|u+\sqrt{u^2-6}\bigr|+C_1.
 >    $$
->    原式里正好是 $-2J$，直接取负号并回代 $u=x+1$，即得教师解答中的 $-(x+1)\sqrt Q+6\ln|x+1+\sqrt Q|+C$。
+>    原式里正好是 $-2J$，直接取负号并回代 $u=x+1$，即得原解答中的 $-(x+1)\sqrt Q+6\ln|x+1+\sqrt Q|+C$。
+
+> **理解关键**　根式换元时，先确定新变量的范围。把平方根化简为绝对值后，再根据这个范围决定符号。
+
+## 总结
+
+第三章总习题贯穿一条主线：先核对定义域与可导、连续条件，再选择导数、微分、中值定理或 Taylor 公式。讨论单调性、极值与凹凸性时，先把驻点、不可导点和定义域端点列全，再用一阶、二阶导数的符号表判断，不能只看驻点。证明不等式或唯一性时，把“存在性”和“唯一性”分开：前者用零点定理、Rolle 定理或最值定理，后者用严格单调性。变限积分求导前先看积分变量是否与求导变量混淆；换元后上下限必须同步改变。不定积分先识别结构（凑微分、换元、分部积分、有理化），做完后求导回验；分部积分要写清代入与回代，递推公式要保留积分常数和适用下标。奇偶性、对称性与周期性能显著减少计算，但使用前要确认区间和函数的对称条件。

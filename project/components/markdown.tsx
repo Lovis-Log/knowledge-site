@@ -189,8 +189,8 @@ const components: Options["components"] = {
   code: inlineCode,
   strong: ({ node, children, ...props }) => {
     const label = codeText(node).trimStart();
-    const cue = /^(?:定义|定理|引理|命题|推论|证明(?:思路)?|例题|解答|解|注意|提示|说明|结论)(?=$|[\s\d：:。．（(、])/u.test(label) ||
-      /^(?:definition|theorem|lemma|proposition|corollary|proof(?: idea| sketch)?|example|solution|note|remark)(?=$|[\d\s.:。(（,])/i.test(label);
+    const cue = /^(?:定义|定理|引理|命题|推论|证明(?:思路)?|例题|解答|解|注意|提示|说明|结论|教师解答|教师证明|教师答案|AI\s*补充(?:解答|证明)?)(?=$|[\s\d：:。．（(、])/u.test(label) ||
+      /^(?:definition|theorem|lemma|proposition|corollary|proof(?: idea| sketch)?|example|solution|note|remark|instructor(?:['’]s)? (?:solution|proof)|teacher(?:['’]s)? (?:solution|proof)|ai[\s-]*supplement(?:al)?(?:\s+(?:solution|proof))?)(?=$|[\d\s.:。(（,])/i.test(label);
     return <strong {...props} data-reading-cue={cue ? "" : undefined}>{children}</strong>;
   },
   blockquote: ({ node, children, ...props }) => {

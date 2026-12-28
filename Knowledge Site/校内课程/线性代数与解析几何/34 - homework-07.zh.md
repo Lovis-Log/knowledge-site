@@ -2,7 +2,7 @@
 slug: "homework-07"
 title: "第 7 次作业（向量组的秩与解的结构）"
 summary: "第 7 次作业 7 道题的题面与补充解答。"
-updatedAt: "2026-11-17"
+updatedAt: "2026-12-28"
 content_type: "reference"
 group: "homework"
 displayNumber: "07"
@@ -67,7 +67,7 @@ $$
 \boldsymbol\xi_5=\boldsymbol\xi_1+\boldsymbol\xi_2+\boldsymbol\xi_4
 $$
 
-（验证：$(1,-1,2,4)+(0,3,1,2)+(1,-1,2,0)=(2,1,5,6)$ ✓），故五个向量都在这三个向量的张成空间内，秩为 $3$。
+，故五个向量都在这三个向量的张成空间内，秩为 $3$。
 
 因此包含 $\boldsymbol\xi_1,\boldsymbol\xi_2$ 的极大线性无关组为
 
@@ -126,7 +126,7 @@ $$
 \boldsymbol\alpha_4=-\frac13\bigl(\boldsymbol\alpha_1+\boldsymbol\alpha_2+\boldsymbol\alpha_3\bigr),
 $$
 
-其中 $\boldsymbol\alpha_1+\boldsymbol\alpha_2+\boldsymbol\alpha_3=(3,3,3,3,-3)$，乘以 $-\frac13$ 得 $(-1,-1,-1,-1,1)$，正是 $\boldsymbol\alpha_4$。于是五个向量都落在 $\operatorname{span}\{\boldsymbol\alpha_1,\boldsymbol\alpha_2,\boldsymbol\alpha_3\}$ 中，$r\le3$。
+其中 $\boldsymbol\alpha_1+\boldsymbol\alpha_2+\boldsymbol\alpha_3=(3,3,3,3,-3)$，乘以 $-\dfrac13$ 得 $(-1,-1,-1,-1,1)$，正是 $\boldsymbol\alpha_4$。于是五个向量都落在 $\operatorname{span}\{\boldsymbol\alpha_1,\boldsymbol\alpha_2,\boldsymbol\alpha_3\}$ 中，$r\le3$。
 
 所以
 
@@ -134,7 +134,7 @@ $$
 r=3,\qquad \text{极大线性无关组取 } \{\boldsymbol\alpha_1,\boldsymbol\alpha_2,\boldsymbol\alpha_3\},
 $$
 
-且 $\boldsymbol\alpha_4=-\frac13(\boldsymbol\alpha_1+\boldsymbol\alpha_2+\boldsymbol\alpha_3)$，$\boldsymbol\alpha_5=\boldsymbol\alpha_2+\boldsymbol\alpha_3$。
+且 $\boldsymbol\alpha_4=-\dfrac13(\boldsymbol\alpha_1+\boldsymbol\alpha_2+\boldsymbol\alpha_3)$，$\boldsymbol\alpha_5=\boldsymbol\alpha_2+\boldsymbol\alpha_3$。
 
 **补充说明**：若用矩阵化简，把 $\boldsymbol\alpha_i$ 作列排成的矩阵化为行最简形为
 
@@ -258,8 +258,6 @@ x=c_1\boldsymbol\eta_1+c_2\boldsymbol\eta_2
 =\bigl(-2c_1+c_2,\ c_1,\ 0,\ c_2\bigr)^{\mathrm T},\qquad c_1,c_2\in\mathbb{R}.
 $$
 
-**验算**：把 $\boldsymbol\eta_1$ 代入原方程组：$-2+2+0-0=0$ ✓；$-6+6-0-0=0$ ✓；$-10+10+0-0=0$ ✓。$\boldsymbol\eta_2$ 代入：$1+0+0-1=0$ ✓；$3-3=0$ ✓；$5-5=0$ ✓。
-
 ---
 
 ## 20.
@@ -288,7 +286,7 @@ $$
 r_3=r_2-3r_1,\qquad r_4=-7r_1+2r_2 .
 $$
 
-逐项核对第 4 个方程：$-7\cdot2+2\cdot9=4$，$-7\cdot(-1)+2\cdot(-1)=5$，$-7\cdot3+2\cdot14=7$，$-7\cdot2+2\cdot2=-10$，右端 $-7\cdot0+2\cdot1=2$ ✓，与第 4 式完全一致。
+第 4 个方程的左端系数满足 $-7(2,-1,3,2)+2(9,-1,14,2)=(4,5,7,-10)$，右端也满足 $-7\cdot0+2\cdot1=2$，与第 4 式完全一致。
 
 故方程组与下面两式等价：
 
@@ -341,10 +339,6 @@ $$
 x=\boldsymbol\eta^{*}+c_1\boldsymbol\eta_1+c_2\boldsymbol\eta_2
 =\left(\frac17-11c_1,\ \frac27-c_1+2c_2,\ 7c_1,\ c_2\right)^{\mathrm T},\qquad c_1,c_2\in\mathbb{R}.
 $$
-
-**验算**：特解代入：$2\cdot\frac17-\frac27=0$ ✓；$9\cdot\frac17-\frac27=1$ ✓；$3\cdot\frac17+2\cdot\frac27=1$ ✓；$4\cdot\frac17+5\cdot\frac27=2$ ✓。
-$\boldsymbol\eta_1=(-11,-1,7,0)$：$-22+1+21=0$ ✓，$-99+1+98=0$ ✓，$-33-2+35=0$ ✓，$-44-5+49=0$ ✓。
-$\boldsymbol\eta_2=(0,2,0,1)$：第一式 $0-2+0+2=0$ ✓，第二式 $0-2+0+2=0$ ✓，第三式 $0+4+0-4=0$ ✓，第四式 $0+10+0-10=0$ ✓。
 
 ![题 20　非齐次解集结构：特解 η* 平移导出组的二维解平面](/images/math-hw/hw07-q20-affine-solution-space.svg)
 
@@ -422,8 +416,6 @@ $$
 (x_1,x_2,x_3,x_4)=(-1+4c_1-c_2,\ 1-2c_1-2c_2,\ c_1,\ c_2),\qquad c_1,c_2\in\mathbb{R}.
 $$
 
-**验算**：取 $t=-2,\ p=0$ 与特解 $(-1,1,0,0)$ 代入原方程组：第 1 式 $-1+1=0$ ✓；第 2 式 $-2+1=-1$ ✓；第 3 式 $-3+2=-1$ ✓；第 4 式 $-1-1=-2=t$ ✓。再验 $\boldsymbol\eta=(-1,-2,0,1)$ 使导出组为零：$-1-2+3=0$ ✓，$-2-2+4=0$ ✓，$-3-4+7=0$ ✓，$-1+2-1=0$ ✓。
-
 **说明**：行列式 $|A|=0$ 对一切 $p$ 成立（第 4 行可由前两行线性表示），所以本题不可能出现唯一解；「有解」时必为无穷多解。这一点从上面的行变换看得最清楚，不必单独算行列式。
 
 ![题 22　含参方程组的两层分岔：先由 t 判有解，再由 p 判自由度](/images/math-hw/hw07-q22-param-bifurcation.svg)
@@ -469,10 +461,8 @@ $$
 
 ---
 
-## 易错点
+> **理解关键**　若秩恰为 $n-1$，至少一个 $n-1$ 阶子式非零，所以伴随矩阵非零。又因 $AA^*=0$，它的列都落在一维零空间中，故秩恰为 $1$。
 
-1. 求极大无关组时，「包含指定的两个无关向量」并不等于「把它们所在的原组前几列直接拿来」，必须验证补进来的向量与它们仍线性无关（本题 $\boldsymbol\xi_3$ 就被排除）。
-2. 20 题的自由未知量不是随便取的：必须取**非主元列**对应的未知量，否则无法把其余未知量解出来。
-3. 22 题讨论参数要分两层：先用 $t$ 判相容性，再用 $p$ 判秩；漏掉「$p=-8$ 时自由未知量增至 2 个」是常见失分点。
-4. 证明 $r(A^*)=1$ 时，「$r(A^*)\ge1$」不能省——只说「列在核空间里」只能得到上界。
-5. 通解写成「特解 + 基础解系的线性组合」时，特解与基础解系必须都真正代回验算过，尤其含参数的情形。
+## 总结
+
+求含指定向量的极大线性无关组时，先验证指定组线性无关，再逐个判断其余向量能否由当前组线性表示；不能表示才扩充。证明向量组秩或伴随矩阵秩时，常同时给出上界与下界：$AB=0$ 可推出 $r(A)+r(B)\le n$，而 $A-(A-E)=E$ 可由秩的次可加性给出反向不等式。解线性方程组先对增广矩阵作行变换，确定 $r(A)$ 与 $r(A,b)$ 后分类；有解时取非主元变量为自由未知量，基础解系由自由变量依次取标准值得到，非齐次通解写成一个特解加导出组通解。含参数方程组按“先判相容、再判自由度”的层次讨论，边界参数要单独处理。

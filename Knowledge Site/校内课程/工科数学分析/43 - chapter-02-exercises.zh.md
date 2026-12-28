@@ -414,13 +414,13 @@ sources:
 > - 当 $x=-1$ 时，$\sin(-\pi)=0$，原式 $=\dfrac{(-1)\cdot 1^n+0}{1^n+1}=-\dfrac{1}{2}$。
 > - 当 $x=1$ 时，$\sin\pi=0$，原式 $=\dfrac{1\cdot 1^n+0}{1^n+1}=\dfrac{1}{2}$。
 
-![第 4 题（5）底数 q(x) = 1 + sin(πx) 与极限函数 L(x) 对照图（图 1）](/images/campus-mathematical-analysis/rev02-q04-5-piecewise-limit.svg)
+![底数 q 在区间 (−1,0) 低于 1，在 (0,1) 高于 1，在 −1、0、1 处等于 1。](/images/campus-mathematical-analysis/rev02-q04-5-piecewise-limit.svg)
 
-![第 4 题（5）底数 q(x) = 1 + sin(πx) 与极限函数 L(x) 对照图（图 2）](/images/campus-mathematical-analysis/rev02-q04-5-piecewise-limit-2.svg)
+![极限函数左段是正弦曲线，右段是直线，两段在原点相接，左右端点分别取 −½ 和 ½。](/images/campus-mathematical-analysis/rev02-q04-5-piecewise-limit-2.svg)
 
 *读图说明：上图把 $[-1,1]$ 按 $q(x)$ 相对临界线 $q=1$ 的大小切成两段和三个临界点；下图直观显示为什么 $x=0$ 处单独算出的 $0$ 恰好把两段连上，而 $x=\pm 1$ 处出现孤立跳跃点。*
 
-> **理解关键**：把 $q(x)=1+\sin\pi x$ 当作公比，按「$0<q<1$、$q>1$、$q=1$」三种情形分别处理：前两种分别让 $q^n\to0$ 和同除 $q^n$，$q=1$ 时只能逐点代入。$x=0$ 算出的 $0$ 正好与左段 $\sin\pi x$ 在 $0$ 处的值衔接；$x=\pm1$ 处算出的 $-\dfrac{1}{2}$ 与 $\dfrac{1}{2}$ 则各自孤立，不能并进任何一段开区间。
+> **理解关键**　令 $q=1+\sin\pi x$。当 $0\le q<1$ 时，$q^n\to0$，其中 $x=-\dfrac12$ 时每一项都为零。当 $q>1$ 时，分子分母同除以 $q^n$。当 $q=1$ 时，分别代入 $x=-1,0,1$。
 
 > **易错点**：$x=-1,0,1$ 三点都满足 $q(x)=1$，都要单独代入检验；切忌因为 $x=0$ 能并入区间就顺手把 $x=\pm 1$ 也并入。
 
@@ -672,7 +672,7 @@ sources:
 > \lim_{x\to 0^+}\left(\frac{2^x+3^x}{5}\right)^{\frac{1}{x}}=e^{-\infty}=0.
 > $$
 
-> **易错点**：本题常与第 25 题（4）$\left(\dfrac{a^x+b^x+c^x}{3}\right)^{\frac{1}{x}}$ 混淆——那里分母等于项数 $3$，底数趋于 $1$ 才是 $1^\infty$ 型；本题分母是 $5$ 而非 $2$，若盲目套 $e^{\lim\frac{1}{x}(\text{底数}-1)}$ 就会出错。
+> **易错点**　第 25 题（4）的底数趋于 $1$，这里的底数却趋于 $\dfrac25$。把底数记为 $u$，则 $\ln u$ 趋于负常数，除以趋于 $0$ 的正数 $x$ 后趋于 $-\infty$。直接把 $\ln u$ 换成 $u-1$ 虽碰巧得到同一答案，却不满足等价替换所需的 $u\to1$。
 
 ## 第 7 题
 
@@ -1387,13 +1387,13 @@ $$
 >
 >      两列函数值极限不同，故 $\lim\limits_{x\to 0^+}y$ 不存在（$\alpha=0$ 时在 $[-1,1]$ 内有界振荡，$\alpha<0$ 时无界振荡）。因此函数在 $x=0$ 处**左连续、右不连续**，$x=0$ 为**第二类间断点（振荡间断点）**。
 
-![第 19 题参数 α 与 β 决定 x = 0 处连续、跳跃与振荡间断的三情形对照图（图 1）](/images/campus-mathematical-analysis/rev02-q19-param-continuity.svg)
+![α=1、β=−1 时，左右两支在原点连续相接。](/images/campus-mathematical-analysis/rev02-q19-param-continuity.svg)
 
-![第 19 题参数 α 与 β 决定 x = 0 处连续、跳跃与振荡间断的三情形对照图（图 2）](/images/campus-mathematical-analysis/rev02-q19-param-continuity-2.svg)
+![α=1、β=0 时，左极限为 1，右极限为 0，在原点跳跃。](/images/campus-mathematical-analysis/rev02-q19-param-continuity-2.svg)
 
-![第 19 题参数 α 与 β 决定 x = 0 处连续、跳跃与振荡间断的三情形对照图（图 3）](/images/campus-mathematical-analysis/rev02-q19-param-continuity-3.svg)
+![α=0、β=−1 时，右支在 −1 与 1 之间振荡，没有右极限。](/images/campus-mathematical-analysis/rev02-q19-param-continuity-3.svg)
 
-*读图说明：左支蓝线 $e^x+\beta$ 始终以实心点落在 $(0,1+\beta)$，保持左连续；右支振幅由金色虚线包络 $\pm x^\alpha$ 锁住——$\alpha>0$ 时包络收拢于原点，$\alpha\leqslant 0$ 时包络不再收拢导致无限振荡。*
+*读图说明：蓝色实心点给出函数值和左极限 $1+\beta$。前两图中 $\alpha>0$，右极限为 $0$，是否连续取决于蓝点是否在原点。第三图取 $\alpha=0$，右支在 $[-1,1]$ 内有界振荡。若 $\alpha<0$，振幅 $x^\alpha$ 在 $x\to0^+$ 时趋于无穷大，右支无界振荡。*
 
 > **易错点**：题目括号里明确要求讨论「包括左、右连续性以及间断点的类型」，答完分类后一定要点出**在所有情形下 $x=0$ 处均左连续**；另外 $\alpha=0$ 归入第二类间断点，不要误以为 $x^0=1$ 就能让极限存在。
 
@@ -1569,9 +1569,9 @@ $$
 >
 > 因为 $\xi_1\in(1,2)$、$\xi_2\in(2,3)$ 均不等于 $1,2,3$，所以分母 $(x-1)(x-2)(x-3)$ 在 $\xi_1,\xi_2$ 处均非零，回除即知 $\xi_1,\xi_2$ 都是原方程的根。
 
-![第 24 题原分式 g(x) 渐近线跳变与去分母多项式 P(x) 闭区间异号对照图（图 1）](/images/campus-mathematical-analysis/rev02-q24-pole-roots.svg)
+![分式在 1、2、3 处无定义，在相邻两条渐近线之间各穿过横轴一次。](/images/campus-mathematical-analysis/rev02-q24-pole-roots.svg)
 
-![第 24 题原分式 g(x) 渐近线跳变与去分母多项式 P(x) 闭区间异号对照图（图 2）](/images/campus-mathematical-analysis/rev02-q24-pole-roots-2.svg)
+![去分母后的抛物线 P(x)=28x²−101x+83 依次经过 (1,10)、(2,−7)、(3,32)。](/images/campus-mathematical-analysis/rev02-q24-pole-roots-2.svg)
 
 *读图说明：上图 $g(x)$ 在两条相邻渐近线之间从 $+\infty$ 连续降到 $-\infty$，必穿过 $x$ 轴，但端点处无定义；下图乘去分母得到光滑抛物线 $P(x)$，在 $x=1,2,3$ 处取值 $+10,-7,+32$ 依次异号，可直接用闭区间零点定理锁定同一对实根 $\xi_1\approx 1.27$ 与 $\xi_2\approx 2.34$。*
 

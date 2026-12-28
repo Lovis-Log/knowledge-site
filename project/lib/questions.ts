@@ -13,6 +13,94 @@ export interface Question {
 
 // Keep fenced programs verbatim. Independent study notes and explanatory
 // figures belong to the chapter. Images in the question itself are essential.
+const PROMPT_STUDY_AID =
+  /^(?:易错点|易混点|常见错误|常见误区|理解关键|关键结论|核心结论|要点|总结|小结|本章小结|阅读提醒|注意事项|Pitfalls?|Common (?:pitfall|mistake)s?|Key (?:takeaway|conclusion|insight)|Summary|Recap)(?=$|\s*[：:]|\s*[（(]|\u3000)/i;
+
+function stripPromptStudyAids(markdown: string): string {
+  const lines = markdown.split(/\r?\n/);
+  const out: string[] = [];
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+    const quote = /^>\s*\*\*([^*]+)\*\*/.exec(trimmed);
+    const plain = /^\*\*([^*]+)\*\*/.exec(trimmed);
+    const label = (quote?.[1] ?? plain?.[1])?.trim();
+    if (label && PROMPT_STUDY_AID.test(label)) {
+      if (quote) {
+        while (i < lines.length && lines[i].trim().startsWith(">")) i += 1;
+      } else {
+        while (i < lines.length && lines[i].trim()) i += 1;
+      }
+      continue;
+    }
+    out.push(line);
+    i += 1;
+  }
+  return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+function isSolutionOpenerLine(raw: string): boolean {
+  const line = raw.trim();
+  if (!line) return false;
+  const heading = /^#{2,6}\s+(.*)$/.exec(line);
+  if (heading) {
+    const text = heading[1].trim().replace(/^\d+(?:\.\d+)*\s+/, "");
+    if (/^[（(]\s*\d+\s*[）)]/.test(text)) return true;
+    return /^(?:解|证明|解答|解析|证法|解法|另解|补充解答|补充解析|补充证明|教师解答|教师证明|教师答案|课件解答|教材答案|AI\s*补充)/.test(
+      text,
+    );
+  }
+  const body = line.replace(/^>\s*/, "").trim();
+  const bold = /^\*\*([^*]+)\*\*/.exec(body);
+  const label = bold?.[1] ?? /^(?:解|答|证)\s*[：:]/.exec(body)?.[0];
+  if (!label) return false;
+  const clean = label.trim().replace(/\s*[：:]$/, "");
+  if (/^(?:补充说明|注|说明|注意|易错点|理解关键|关键结论|总结|小结)/.test(clean)) return false;
+  if (/^AI\s*补充/.test(clean)) return true;
+  if (
+    /^(?:(?:参考|教师|教材|课件|补充|标准|原书|官方)?(?:解答|答案|解析|证明|解法|思路|分析|参考程序|解题思路)|解|证|答)(?:$|[\s：:.。（(])/.test(
+      clean,
+    )
+  ) {
+    return true;
+  }
+  if (
+    /^(?:Instructor(?:['’]s)?|Teacher(?:['’]s)?|Lecturer(?:['’]s)?|Slide|Textbook)\s+(?:worked\s+)?(?:solutions?|answers?|proofs?)(?:$|[\s：:.(])/i.test(
+      clean,
+    ) ||
+    /^(?:AI[\s-]*)?supplement(?:al|ary)?(?:\s+(?:solutions?|answers?|proofs?))?(?:$|[\s：:.(])/i.test(
+      clean,
+    )
+  ) {
+    return true;
+  }
+  return /^[（(]\s*\d+\s*[）)]/.test(clean);
+}
+
+/**
+ * Older indexing treated a plain paragraph beginning `证明：...` as the answer
+ * start even when it is the question's own statement ("Prove that ..."). Split
+ * that leading statement back into the prompt and keep the real solution (which
+ * starts at the next explicit opener) as the answer.
+ */
+function splitLeadingProofStem(source: string): { stem: string; rest: string } | undefined {
+  if (!/^\s*证明\s*[：:]/.test(source)) return undefined;
+  if (/^\s*\*\*/.test(source)) return undefined;
+  const lines = source.split(/\r?\n/);
+  let offset = 0;
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    if (i > 0 && isSolutionOpenerLine(line)) {
+      const stem = source.slice(0, offset).trim();
+      const rest = source.slice(offset).trim();
+      if (stem && rest) return { stem, rest };
+    }
+    offset += line.length + 1;
+  }
+  return undefined;
+}
+
 function reviewAnswer(markdown: string) {
   let fence = "";
   let skipNote = false;
@@ -51,7 +139,11 @@ export function questionStem(body: string, q: Question) {
 
 export function questionText(body: string, q: Question) {
   let prompt = questionStem(body, q);
-  const source = body.slice(q.answer, q.end).trim();
+  const sourceSlice = body.slice(q.answer, q.end).trim();
+  const split = splitLeadingProofStem(sourceSlice);
+  const source = split ? split.rest : sourceSlice;
+  if (split) prompt = [prompt, split.stem].filter(Boolean).join("\n\n");
+  prompt = stripPromptStudyAids(prompt);
   // Older exam sheets put the entire solution under a generic note label.
   const explained = source.replace(/^>\s*\*\*补充说明\*\*[：:]?\s*(?:>\s*\n)?/, "");
   let answer = reviewAnswer(explained)
@@ -84,12 +176,26 @@ export function rehypeQuestions(questions: readonly Question[]) {
       const q = byStart.get(sourceStart(first) ?? -1);
       if (!q) continue;
       let end = i + 1;
+      let proofStem = false;
       while (end < tree.children.length) {
         const next = tree.children[end];
-        if (next.type === "element" && (next.properties["data-campus-fold"] ||
-            (sourceStart(next) ?? Infinity) >= q.answer ||
-            byStart.has(sourceStart(next) ?? -1))) break;
-        end++;
+        if (next.type === "element") {
+          if (next.properties["data-campus-fold"]) break;
+          const start = sourceStart(next);
+          if (byStart.has(start ?? -1)) break;
+          if (next.properties["data-question-stem"]) {
+            proofStem = true;
+            end += 1;
+            continue;
+          }
+          if (proofStem) {
+            if (/^h[1-6]$/.test(next.tagName) || next.tagName === "hr") break;
+            end += 1;
+            continue;
+          }
+          if ((start ?? Infinity) >= q.answer) break;
+        }
+        end += 1;
       }
       const children = tree.children.slice(i, end) as Element["children"];
       tree.children.splice(i, end - i, {

@@ -2,7 +2,7 @@
 slug: "28-homework-05"
 title: "第 5 次作业（导数、微分与相关变化率）"
 summary: "第 5 次作业的原题与解析。"
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-28"
 content_type: "reference"
 group: "homework"
 displayNumber: "05"
@@ -27,15 +27,15 @@ sources:
 
 利用等价替换方法求下列极限，其中 $a>0,\ b>0$。
 
-(1) $\displaystyle\lim_{x\to0}\frac{\sqrt[3]{1+x^2}-\cos x}{(\mathrm e^x-1)\ln(1+x)}$；
+(1) $\displaystyle\lim_{x\to0}\dfrac{\sqrt[3]{1+x^2}-\cos x}{(\mathrm e^x-1)\ln(1+x)}$；
 
 (2) $\displaystyle\lim_{n\to\infty}n\left(\sqrt[n]{a}-1\right)$；
 
-(3) $\displaystyle\lim_{x\to0}\left(\frac{a^x+b^x}{2}\right)^{\frac1x}$。
+(3) $\displaystyle\lim_{x\to0}\left(\dfrac{a^x+b^x}{2}\right)^{\dfrac1x}$。
 
 **思路** 三小题的分子或分母都是"两个相近的量相减"，直接代换会得到 $0$，要把每个量展开到足够高的阶。(1) 分母 $(e^x-1)\ln(1+x)\sim x^2$，所以分子必须展开到 $x^2$ 项，两个二阶展开相减后一次项抵消，留下 $x^2$ 的系数。(2) 是 $0\cdot\infty$ 型，令 $t=\dfrac{1}{n}$ 把离散的 $n$ 变成连续变量，凑成 $\dfrac{a^t-1}{t}$。(3) 是 $1^\infty$ 型，先取对数把指数降下来，再用 $\ln(1+u)\sim u$。
 
-**解** (1) 由
+**解答** (1) 由
 
 $$
 \sqrt[3]{1+x^2}=1+\frac13x^2+o(x^2),\qquad \cos x=1-\frac12x^2+o(x^2),
@@ -72,7 +72,7 @@ $$
 \lim_{n\to\infty}n\left(\sqrt[n]{a}-1\right)=\ln a.
 $$
 
-(3) 记 $G(x)=\left(\dfrac{a^x+b^x}{2}\right)^{\frac{1}{x}}$。由于 $a,b>0$，可以先对底数取对数。令 $u(x)=\dfrac{a^x+b^x-2}{2}$，对 $a^x=\mathrm e^{x\ln a}$ 和 $b^x$ 作一阶展开，得到
+(3) 记 $G(x)=\left(\dfrac{a^x+b^x}{2}\right)^{\dfrac{1}{x}}$。由于 $a,b>0$，可以先对底数取对数。令 $u(x)=\dfrac{a^x+b^x-2}{2}$，对 $a^x=\mathrm e^{x\ln a}$ 和 $b^x$ 作一阶展开，得到
 $$
 u(x)=\frac{x}{2}(\ln a+\ln b)+o(x).
 $$
@@ -93,7 +93,7 @@ $$
 
 **思路** 一条直线要同时是两条曲线的切线，需要两个条件：斜率等于两条曲线在各自切点处的导数；并且这条直线在两条曲线上是"同一条"，即截距相同。所以设两个切点，列出斜率和截距两组方程。
 
-**解** 设直线与 $f$ 切于 $A(x_1,x_1^2)$，与 $g$ 切于 $B(x_2,x_2^2-2x_2)$。
+**解答** 设直线与 $f$ 切于 $A(x_1,x_1^2)$，与 $g$ 切于 $B(x_2,x_2^2-2x_2)$。
 
 切线斜率条件：
 
@@ -151,7 +151,7 @@ $$
 
 **思路** 隐函数求导：$y$ 是 $x$ 的函数，遇到 $y$ 就用链式法则。求二阶导时不要试图直接对 $y'$ 的商式求导，那会很繁琐；正确做法是对一阶导所满足的等式再求一次导，得到含 $y''$ 的线性方程，解出 $y''$，最后代回 $y'$。
 
-**解** (1) 两边对 $x$ 求导：
+**解答** (1) 两边对 $x$ 求导：
 
 $$
 \mathrm e^yy'+y+xy'=0 . \tag{1}
@@ -186,7 +186,6 @@ $$
 y''&=-\frac{\mathrm e^y\dfrac{y^2}{(\mathrm e^y+x)^2}-\dfrac{2y}{\mathrm e^y+x}}{\mathrm e^y+x}\\
 &=\frac{2y(\mathrm e^y+x)-\mathrm e^yy^2}{(\mathrm e^y+x)^3}.
 \end{aligned}
-
 $$
 
 (2) 点 $(0,1)$ 满足方程：$\mathrm e^1+0=\mathrm e$。代入 (2)、(3)：
@@ -211,7 +210,7 @@ $$
 
 **思路** 一阶导用 $\dfrac{\mathrm dy}{\mathrm dx}=\dfrac{\psi'(t)}{\varphi'(t)}$。二阶导不能对 $t$ 求两次导就完事，要把 $\dfrac{\mathrm dy}{\mathrm dx}$ 看成新的因变量，和 $x=\varphi(t)$ 组成新的参数方程，再对 $x$ 求一次导，分母仍是 $\varphi'(t)$。
 
-**解** 先求一阶导：
+**解答** 先求一阶导：
 
 $$
 \begin{aligned}
@@ -228,7 +227,7 @@ $$
 \frac{\mathrm d^2y}{\mathrm dx^2}=\frac{\left(\dfrac t2\right)'}{(\ln(1+t^2))'}=\frac{\dfrac12}{\dfrac{2t}{1+t^2}}=\frac{1+t^2}{4t},\qquad t\ne0 .
 $$
 
-在 $t=0$ 处 $x'=0$，公式失效；此时 $\dfrac{\mathrm dy}{\mathrm dx}=0$，曲线有水平切线，而 $\dfrac{\mathrm d^2y}{\mathrm dx^2}$ 不存在（$t\to0^+$ 时趋于 $+\infty$）。
+在 $t=0$ 处 $x'=0$，公式失效；此时 $\dfrac{\mathrm dy}{\mathrm dx}=0$，曲线有水平切线，而有限的 $\dfrac{\mathrm d^2y}{\mathrm dx^2}$ 不存在：$t\to0^+$ 时它趋于 $+\infty$，$t\to0^-$ 时它趋于 $-\infty$。
 
 ---
 
@@ -242,9 +241,9 @@ $$
 
 (2) 求曲线 $C$ 在 $\theta=\dfrac\pi2$ 处的切线方程（直角坐标系下）。
 
-**思路** 极坐标方程没有直接的求导公式，先化成以 $\theta$ 为参数的参数方程 $x=r(\theta)\cos\theta,\ y=r(\theta)\sin\theta$，再用参数方程求导。切线方程需要切点坐标和斜率，把 $\theta=\frac\pi2$ 代入参数方程和导数即可。
+**思路** 极坐标方程没有直接的求导公式，先化成以 $\theta$ 为参数的参数方程 $x=r(\theta)\cos\theta,\ y=r(\theta)\sin\theta$，再用参数方程求导。切线方程需要切点坐标和斜率，把 $\theta=\dfrac\pi2$ 代入参数方程和导数即可。
 
-**解** (1) 由
+**解答** (1) 由
 
 $$
 \begin{cases}x=a(1+\cos\theta)\cos\theta,\\ y=a(1+\cos\theta)\sin\theta,\end{cases}
@@ -266,13 +265,13 @@ $$
 \frac{\mathrm dy}{\mathrm dx}=-\frac{\cos\theta+\cos2\theta}{\sin\theta(1+2\cos\theta)}=-\frac{\cos\theta+\cos2\theta}{\sin\theta+\sin2\theta}.
 $$
 
-用和差化积化简：
+当 $\sin\theta+\sin2\theta\ne0$ 且 $\cos\dfrac{\theta}{2}\ne0$ 时，用和差化积并约去公共因子：
 
 $$
-\frac{\mathrm dy}{\mathrm dx}=-\cot\frac{3\theta}{2}.
+\frac{\mathrm dy}{\mathrm dx}=-\frac{2\cos\frac{3\theta}{2}\cos\frac{\theta}{2}}{2\sin\frac{3\theta}{2}\cos\frac{\theta}{2}}=-\cot\frac{3\theta}{2}.
 $$
 
-公式在 $\theta=0,\ \dfrac{2\pi}{3},\ \pi,\ \dfrac{4\pi}{3}$ 处失效：$\theta=\pi$ 对应心脏线的尖点（$x'=y'=0$，曲线回到原点），其余三处 $x'=0$、切线竖直。
+公式在 $\theta=0,\ \dfrac{2\pi}{3},\ \pi,\ \dfrac{4\pi}{3}$ 处失效：$\theta=\pi$ 对应心脏线的尖点（$x'=y'=0$，曲线回到原点），其余三处 $x'=0$、切线竖直。$\theta=\pi$ 处不能直接代入参数求导公式，但沿曲线从两侧趋近时割线斜率的极限为 $0$，故尖点处切线方向为水平。
 
 (2) 当 $\theta=\dfrac\pi2$ 时，
 
@@ -320,7 +319,7 @@ $$
 
 **思路** $x^2$ 求三次导就为零，$\mathrm e^{2x}$ 求多少阶都保持指数形式，这是 Leibniz 公式最典型的用法：和式中只有前三项非零。$\mathrm e^{2x}$ 的 $n$ 阶导每次多一个因子 $2$，所以是 $2^n\mathrm e^{2x}$。
 
-**解** (1) 取 $f=x^2$，$g=\mathrm e^{2x}$，则
+**解答** (1) 取 $f=x^2$，$g=\mathrm e^{2x}$，则
 
 $$
 f'=2x,\qquad f''=2,\qquad f^{(k)}=0\ (k\ge3),
@@ -338,7 +337,6 @@ y^{(n)}&=x^2\cdot2^n\mathrm e^{2x}+C_n^1\cdot2x\cdot2^{n-1}\mathrm e^{2x}+C_n^2\
 &=2^nx^2\mathrm e^{2x}+n\cdot2^n x\,\mathrm e^{2x}+n(n-1)2^{n-2}\mathrm e^{2x}\\
 &=2^{n-2}\left(4x^2+4nx+n^2-n\right)\mathrm e^{2x}.
 \end{aligned}
-
 $$
 
 最后一步是把前两项的 $2^n$ 写成 $4\cdot2^{n-2}$ 与 $2\cdot2^{n-2}\cdot2n=4n\cdot2^{n-2}$。
@@ -357,9 +355,9 @@ $$
 
 在抛物线 $y=x^2$ 上取一点 $P$（横坐标满足 $0<x\le1$），过 $P$ 作该抛物线的切线。若该切线与 $x$ 轴及直线 $x=1$ 围成一个三角形，求此三角形面积的最大值，并求取到最大值时点 $P$ 的坐标。
 
-**思路** 先把面积写成 $P$ 的横坐标 $x$ 的函数。切线与两条边界线的交点都能由切线方程算出，三角形是直角三角形，底和高分别是 $1-\frac x2$ 与 $2x-x^2$。面积函数是三次多项式，求导找驻点，再和端点比较——因为是闭区间（$0<x\le1$，左端取极限），必须检查端点。
+**思路** 先把面积写成 $P$ 的横坐标 $x$ 的函数。切线与两条边界线的交点都能由切线方程算出，三角形是直角三角形，底和高分别是 $1-\dfrac x2$ 与 $2x-x^2$。面积函数是三次多项式，求导找驻点，再和端点比较——因为是闭区间（$0<x\le1$，左端取极限），必须检查端点。
 
-**解** 设 $P(x,x^2)$，$0<x\le1$。切线斜率 $2x$，切线方程
+**解答** 设 $P(x,x^2)$，$0<x\le1$。切线斜率 $2x$，切线方程
 
 $$
 Y-x^2=2x(X-x),\qquad \text{即}\quad Y=2xX-x^2 .
@@ -429,7 +427,7 @@ $$
 
 **思路** 取 $f(x)=\sqrt x$，在已知点 $x_0=2.89$ 处用线性近似 $f(x)\approx f(x_0)+f'(x_0)(x-x_0)$。$x_0$ 要尽量接近 $3$，且函数值和导数值都容易算，$2.89=1.7^2$ 正好满足。
 
-**解** 取 $f(x)=\sqrt x$，$x_0=2.89$，$x=3$。由
+**解答** 取 $f(x)=\sqrt x$，$x_0=2.89$，$x=3$。由
 
 $$
 f'(x)=\frac{1}{2\sqrt x},\qquad f'(2.89)=\frac{1}{2\times1.7}=\frac{1}{3.4},
@@ -443,7 +441,6 @@ $$
 &=1.7+\frac{0.11}{3.4}\\
 &=1.7+0.03235\cdots=1.73235\cdots .
 \end{aligned}
-
 $$
 
 保留三位小数：
@@ -452,7 +449,7 @@ $$
 \sqrt3\approx1.732 .
 $$
 
-> **补充说明**：线性微分近似本质上是在 $x_0=2.89$ 处取一阶 Taylor 多项式，所忽略的主误差为二阶项 $\dfrac12 f''(x_0)(x-x_0)^2=-\dfrac{1}{8}x_0^{-\frac{3}{2}}(0.11)^2$，因 $|x-x_0|=0.11$ 很小，误差被压在 $10^{-3}$ 量级以内。
+> **补充说明**：线性微分近似本质上是在 $x_0=2.89$ 处取一阶 Taylor 多项式，所忽略的主误差为二阶项 $\dfrac12 f''(x_0)(x-x_0)^2=-\dfrac{1}{8}x_0^{-\dfrac{3}{2}}(0.11)^2$，因 $|x-x_0|=0.11$ 很小，误差被压在 $10^{-3}$ 量级以内。
 
 ---
 
@@ -464,7 +461,7 @@ $$
 
 **思路** 这是相关变化率问题：光束的转角随时间匀速变化（每分钟 $2\pi$），光斑在岸边的位置由转角决定，两者由直角三角形的正切关系联系。对时间求导，就得到光斑速度与角速度的关系。注意"光束与岸边成 $60^\circ$"是与海岸线的夹角，而公式里的角应取光束与垂线的夹角。
 
-**解** 设灯塔为 $L$，到海岸的垂足为 $O$，$|LO|=5$。某时刻光束与垂线 $LO$ 的夹角为 $\alpha$，光斑位置为 $P$，$|OP|=y$。则
+**解答** 设灯塔为 $L$，到海岸的垂足为 $O$，$|LO|=5$。某时刻光束与垂线 $LO$ 的夹角为 $\alpha$，光斑位置为 $P$，$|OP|=y$。则
 
 $$
 y=5\tan\alpha .
@@ -506,9 +503,9 @@ $$
 
 (4) $y=\tan x$；(5) $y=x\ln x$；(6) $y=\dfrac{\arcsin x}{\sqrt{1-x^2}}$。
 
-**思路** 前五题是基本公式加四则运算的直接应用，逐次求导即可。第 (6) 题是商与复合的叠加，第一次求导后会出现 $\arcsin x$ 与 $(1-x^2)^{-\frac{3}{2}}$ 的乘积，第二次求导要对两项分别用乘积法则，并把同分母的项合并。
+**思路** 前五题是基本公式加四则运算的直接应用，逐次求导即可。第 (6) 题是商与复合的叠加，第一次求导后会出现 $\arcsin x$ 与 $(1-x^2)^{-\dfrac{3}{2}}$ 的乘积，第二次求导要对两项分别用乘积法则，并把同分母的项合并。
 
-**解** (1) $y'=6x+\dfrac1x$，
+**解答** (1) $y'=6x+\dfrac1x$，
 
 $$
 y''=6-\frac{1}{x^2}.
@@ -538,14 +535,13 @@ $$
 y''=\frac1x .
 $$
 
-(6) 先把 $y$ 写成 $y=\arcsin x\cdot(1-x^2)^{-\frac{1}{2}}$，用乘积法则：
+(6) 先把 $y$ 写成 $y=\arcsin x\cdot(1-x^2)^{-\dfrac{1}{2}}$，用乘积法则：
 
 $$
 \begin{aligned}
 y'&=(1-x^2)^{-\frac{1}{2}}\cdot(1-x^2)^{-\frac{1}{2}}+\arcsin x\cdot x(1-x^2)^{-\frac{3}{2}}\\
 &=\frac{1}{1-x^2}+\frac{x\arcsin x}{(1-x^2)^{\frac{3}{2}}} .
 \end{aligned}
-
 $$
 
 再求导。第一项：
@@ -562,7 +558,6 @@ $$
 &=\frac{\arcsin x}{(1-x^2)^{\frac{3}{2}}}+\frac{x}{(1-x^2)^{\frac{1}{2}}}\cdot\frac{1}{(1-x^2)^{\frac{3}{2}}}+\frac{x\arcsin x\cdot3x}{(1-x^2)^{\frac{5}{2}}}\\
 &=\frac{\arcsin x}{(1-x^2)^{\frac{3}{2}}}+\frac{x}{(1-x^2)^2}+\frac{3x^2\arcsin x}{(1-x^2)^{\frac{5}{2}}} .
 \end{aligned}
-
 $$
 
 合并 $\dfrac{1}{(1-x^2)^2}$ 的两项：$\dfrac{2x+x}{(1-x^2)^2}=\dfrac{3x}{(1-x^2)^2}$。合并 $\arcsin x$ 的两项：
@@ -578,3 +573,9 @@ y''=\frac{3x}{(1-x^2)^2}+\frac{(1+2x^2)\arcsin x}{(1-x^2)^{\frac{5}{2}}} .
 $$
 
 ---
+
+> **理解关键**　求二阶导数时，第一次使用链式法则产生的内层导数也要参与第二次求导。它随自变量变化时，漏用乘积法则就会少一项。
+
+## 总结
+
+求导前先确认函数在点附近有定义：幂指函数的底数需为正，偶次根号内需非负，分母不能为零。隐函数求导把 $y$ 看成 $x$ 的函数，求导后解出 $y'$；二阶导再对 $x$ 求导。参数方程用 $\dfrac{\mathrm dy}{\mathrm dx}=\dfrac{y'(t)}{x'(t)}$，二阶导必须再除以 $x'(t)$；当 $x'(t)=0$ 时不能直接套公式，应回到定义或割线极限单独判断。高阶导数用 Leibniz 公式时，逐项写清组合数对应的导数阶数。极坐标曲线先化为参数方程，再求切线与斜率；出现尖点或 $0/0$ 时要单独讨论。最值应用题先明确变量取值范围，再在内部驻点与端点之间比较；线性近似需同时给出取值与误差阶。

@@ -2,7 +2,7 @@
 slug: "homework-03"
 title: "第 3 次作业（矩阵运算与秩）"
 summary: "第 3 次作业 8 道题的题面与补充解答。"
-updatedAt: "2026-11-17"
+updatedAt: "2026-12-28"
 content_type: "reference"
 group: "homework"
 displayNumber: "03"
@@ -64,8 +64,6 @@ $$
 A^n=\begin{pmatrix}\cos n\alpha&-\sin n\alpha\\ \sin n\alpha&\cos n\alpha\end{pmatrix}.
 $$
 
-**验算**：取 $\alpha=\dfrac{\pi}{6}$、$n=3$，则 $A^3$ 应为 $\begin{pmatrix}\cos\frac{\pi}{2}&-\sin\frac{\pi}{2}\\ \sin\frac{\pi}{2}&\cos\frac{\pi}{2}\end{pmatrix}=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$；直接乘两次也得到该矩阵 ✓。
-
 ![题 1.(5)　旋转矩阵 Aⁿ 的几何累加（以 α = π/6 = 30° 为例）](/images/math-hw/hw03-q1-5-rotation-power.svg)
 
 *图：每左乘一次 A 就把列向量逆时针旋转 α：转 k 次再转 1 次，总转角必为 (k+1)α。*
@@ -111,20 +109,6 @@ f(A)=A^3-3A^2-2A+2E=
 \begin{pmatrix}0&-2&-2\\4&0&-4\\8&4&-4\end{pmatrix}.
 $$
 
-**捷径核验**：先算 $A$ 的特征多项式
-
-$$
-|\lambda E-A|=\lambda^3-\lambda^2+2=(\lambda+1)(\lambda^2-2\lambda+2),
-$$
-
-由 Cayley–Hamilton 定理 $A^3=A^2-2E$。代入 $f$：
-
-$$
-f(A)=(A^2-2E)-3A^2-2A+2E=-2A^2-2A=-2(A^2+A).
-$$
-
-而 $A^2+A=\begin{pmatrix}0&1&1\\-2&0&2\\-4&-2&2\end{pmatrix}$，乘以 $-2$ 恰为上式，两种算法一致 ✓。
-
 ---
 
 ## 4.
@@ -135,42 +119,31 @@ $$
 
 **补充解答**
 
-设 $M=\begin{pmatrix}a&b\\c&d\end{pmatrix}$，写出 $AM$ 与 $MA$：
-
+设 $M=\begin{pmatrix}a&b\\c&d\end{pmatrix}$，其中 $a,b,c,d\in\mathbb R$。直接计算
 $$
 AM=\begin{pmatrix}3a+c&3b+d\\-2a+2c&-2b+2d\end{pmatrix},\qquad
 MA=\begin{pmatrix}3a-2b&a+2b\\3c-2d&c+2d\end{pmatrix}.
 $$
-
-逐元令其相等：
-
+$M$ 与 $A$ 可交换当且仅当四个位置的元素分别相等，即
 $$
-(1,1):\ 3a+c=3a-2b\ \Rightarrow\ c=-2b,
+\begin{aligned}
+(1,1):&\quad 3a+c=3a-2b &&\Longrightarrow\quad c=-2b,\\
+(1,2):&\quad 3b+d=a+2b &&\Longrightarrow\quad d=a-b,\\
+(2,1):&\quad -2a+2c=3c-2d &&\Longrightarrow\quad c=2d-2a,\\
+(2,2):&\quad -2b+2d=c+2d &&\Longrightarrow\quad c=-2b.
+\end{aligned}
 $$
-$$
-(1,2):\ 3b+d=a+2b\ \Rightarrow\ d=a-b,
-$$
-$$
-(2,1):\ -2a+2c=3c-2d\ \Rightarrow\ c=2d-2a,
-$$
-$$
-(2,2):\ -2b+2d=c+2d\ \Rightarrow\ c=-2b .
-$$
-
-(1,1) 与 (2,2) 给出同一条件 $c=-2b$；(2,1) 在代入 $c=-2b,\ d=a-b$ 后也化为 $c=2(a-b)-2a=-2b$，自动满足。所以
-
+其中 $(1,1)$ 与 $(2,2)$ 给出同一个条件 $c=-2b$。把 $c=-2b$、$d=a-b$ 代入 $(2,1)$，其右边化为 $2(a-b)-2a=-2b=c$，所以 $(2,1)$ 自动成立。反过来，只要 $c=-2b$、$d=a-b$，上面四个等式就全部成立；这里没有对 $a,b$ 增加任何限制，因此该形式对任意 $a,b\in\mathbb R$ 都成立。故
 $$
 M=\begin{pmatrix}a&b\\-2b&a-b\end{pmatrix}
 =aE+b\begin{pmatrix}0&1\\-2&-1\end{pmatrix},
+\qquad a,b\in\mathbb R.
 $$
-
-其中 $a,b\in\mathbb{R}$。
-
-即全体可交换矩阵是 $E$ 与 $A-3E$ 的线性组合（注意 $\begin{pmatrix}0&1\\-2&-1\end{pmatrix}=A-3E$），这与「$A$ 的特征值互异时，中心化子（与 $A$ 可交换的矩阵全体）恰为 $A$ 的多项式全体」这一结论相符（由 $A^2=5A-8E$ 知高次项都可降阶）。
-
-**验算**：取 $a=1,b=1$，则 $M=E+(A-3E)=A-2E=\begin{pmatrix}1&1\\-2&0\end{pmatrix}$。计算
-$AM=\begin{pmatrix}3&1\\-2&2\end{pmatrix}\begin{pmatrix}1&1\\-2&0\end{pmatrix}=\begin{pmatrix}1&3\\-6&-2\end{pmatrix}$，
-$MA=\begin{pmatrix}1&1\\-2&0\end{pmatrix}\begin{pmatrix}3&1\\-2&2\end{pmatrix}=\begin{pmatrix}1&3\\-6&-2\end{pmatrix}$，相等 ✓。
+又 $\begin{pmatrix}0&1\\-2&-1\end{pmatrix}=A-3E$，所以全体与 $A$ 可交换的矩阵恰为
+$$
+\{aE+b(A-3E):a,b\in\mathbb R\},
+$$
+它是 $E$ 与 $A-3E$ 张成的二维线性空间。
 
 ---
 
@@ -184,7 +157,7 @@ $MA=\begin{pmatrix}1&1\\-2&0\end{pmatrix}\begin{pmatrix}3&1\\-2&2\end{pmatrix}=\
 
 设 $A=(a_{ij})$ 与一切 $n$ 阶矩阵可交换。取基本矩阵 $E_{ij}$（只有 $(i,j)$ 位置为 1，其余为 0），由题设 $AE_{ij}=E_{ij}A$。
 
-分别写出两边的元素。$AE_{ij}$ 的第 $k$ 行只有第 $j$ 列非零，等于 $a_{ki}$；$E_{ij}A$ 的第 $i$ 行等于 $A$ 的第 $j$ 行，其余行为零。于是对任意 $k,l$：
+分别写出两边的元素。$AE_{ij}$ 的第 $k$ 行只有第 $j$ 列可能非零，等于 $a_{ki}$；$E_{ij}A$ 的第 $i$ 行等于 $A$ 的第 $j$ 行，其余行为零。于是对任意 $k,l$：
 
 $$
 (AE_{ij})_{kl}=
@@ -308,7 +281,7 @@ $$
 \end{pmatrix}.
 $$
 
-交换第 3、4 行并把第 3 行乘 $-\tfrac14$，得阶梯形
+交换第 3、4 行并把第 3 行乘 $-\dfrac14$，得阶梯形
 
 $$
 \begin{pmatrix}
@@ -320,17 +293,6 @@ $$
 $$
 
 非零行数为 3，故 $r(A)=3$。
-
-（若继续化为行最简形：第 2 行乘 $-\tfrac17$，用第 3 行消去第 2 行第 4 列的元素；再用第 2 行消去第 1 行第 2 列的元素、用第 3 行消去第 1 行第 4 列的元素，得
-$\begin{pmatrix}1&0&-\frac47&0\\0&1&\frac{13}{7}&0\\0&0&0&1\\0&0&0&0\end{pmatrix}$，与行最简形定义一致。）
-
-**验算**：消元中出现的全零行 $r_3-2r_2=0$ 等价于
-
-$$
-r_3=r_1+2r_2=(1,3,5,-1)+2(2,-1,-3,4)=(5,1,-1,7),
-$$
-
-与原矩阵第 3 行完全吻合，说明化阶梯形的过程没有算错；又第 4 行经消元后出现非零元 $-4$，故四个行向量中恰有 3 个线性无关，$r(A)=3$。
 
 ![题 14.(1)　初等行变换化阶梯形与主元台阶](/images/math-hw/hw03-q14-1-echelon-steps.svg)
 
@@ -386,19 +348,14 @@ A^2=\begin{pmatrix}
 \end{pmatrix}.
 $$
 
-**验算**：以 $B^2$ 的第一行为例，$(1,2,-1)$ 分别与 $B$ 的三列作内积：
-$1+6-5=2$，$2+8+3=13$，$-1-4-1=-6$ ✓，与所填一致。
-
 ![题 20　分块对角矩阵平方：各对角块独立自乘](/images/math-hw/hw03-q20-block-diag-sq.svg)
 
 *图：非对角零块让交叉项 B·0 + 0·C 恒为零，6×6 乘法直接拆成两块 3×3 平方。*
 
 ---
 
-## 易错点
+> **理解关键**　对角块只与自身相乘，因为其余块均为零。块内仍是矩阵乘法，不能把每个元素分别平方。
 
-1. $A^n$ 的归纳证明里，必须把四个元素都用和角公式化开再合并，只写「显然等于旋转 $n\alpha$」不算证明。
-2. 矩阵多项式 $f(A)$ 中的常数项要写成 $2E$ 而不是 $2$，矩阵与数不能相加。
-3. $A^2=0\Rightarrow A=0$ 只在实对称（或更一般的「可对角化于实特征值」）情形成立，一般矩阵有反例，答题时要写出迹为正平方和这一步。
-4. 化阶梯形只允许三类初等行变换；第 II 类必须乘非零数，第 III 类是「把某一行的倍数加到另一行」，不能把两行相加后同时替换两行。若同时在算行列式，还要记录第 II 类带来的倍数变化。
-5. 分块矩阵乘法要求内维匹配，本题是分块对角，交叉块直接为零矩阵，不能把 $B\cdot0$ 与 $0\cdot C$ 混成非零。
+## 总结
+
+矩阵的高次幂常用归纳法证明，也可利用几何意义先猜后证；矩阵多项式中的常数项必须写成数乘单位矩阵。判断与给定矩阵可交换的全部矩阵时，设出一般矩阵并逐元比较 $AM$ 与 $MA$，最后要说明所得条件既必要又充分，并且对参数取任意值都成立。证明交换矩阵必为数量矩阵时可取基本矩阵 $E_{ij}$ 作为“探针”；证明实对称矩阵的平方为零只能推出零矩阵时，可利用迹将全部元素之和化为非负平方和。

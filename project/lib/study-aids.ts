@@ -4,4 +4,4 @@ export function isDiagramGuide(text: string, followsImage: boolean) {
     (followsImage && /^(?:先看|先读|从上往下看|从树顶|看第二组样例|看左图|看右图)/.test(text));
 }
 
-export const studyNoteLabel = /^(?:易错点|易混点|常见错误|理解关键|关键结论|补充说明|注意事项|Pitfalls?\b|Key takeaway\b|Common mistakes?\b)/i;
+export const studyNoteLabel = /^(?:易错点|易混点|常见错误|常见误区|理解关键|关键结论|核心结论|要点|总结|小结|本章小结|补充说明|注意事项|Pitfalls?\b|Common (?:pitfall|mistake)s?\b|Key (?:takeaway|conclusion|insight)\b|Summary\b|Recap\b)/i;

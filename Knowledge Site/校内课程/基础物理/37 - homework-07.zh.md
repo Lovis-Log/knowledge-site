@@ -220,13 +220,15 @@ $$
 
 一平面简谐波，频率为 $1.0\times10^{3}\ \text{Hz}$，波速为 $1.0\times10^{3}\ \text{m/s}$，振幅为 $1.0\times10^{-4}\ \text{m}$，在截面积为 $4.0\times10^{-4}\ \text{m}^2$ 的管内介质中传播，若介质的密度为 $8.0\times10^{2}\ \text{kg}\cdot\text{m}^{-3}$，则该波的能量密度 ______；该波在 $60\ \text{s}$ 内垂直通过截面的总能量为 ______。
 
-**解答**　$1.58\times10^{5}\ \text{W}\cdot\text{m}^{-2}$；$3.79\times10^{3}\ \text{J}$。
+**解答**　平均能量密度 $\bar w\approx1.58\times10^2\ \mathrm{J\cdot m^{-3}}$，通过截面的能量约为 $3.79\times10^3\ \mathrm J$。
 
-（1）
+（1）先求平均能流密度，再除以波速得到平均能量密度。
 
 $$
 I=\frac{1}{2}\rho vA^2\omega^2=2\pi^2\rho vA^2\nu^2=1.58\times10^{5}\ \text{W}\cdot\text{m}^{-2}
 $$
+
+故 $\bar w=\dfrac Iu\approx1.58\times10^2\ \mathrm{J\cdot m^{-3}}$。
 
 （2）
 

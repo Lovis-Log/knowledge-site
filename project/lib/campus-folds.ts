@@ -153,28 +153,15 @@ function headingFoldMeta(el: HtmlElement): CampusFoldMeta | undefined {
   const raw = plainText(el).trim();
   // Allow leading section numbers such as `### 2.2 证明（…）` or `### 4.2.1 推导`.
   const text = raw.replace(/^\d+(?:\.\d+)*\s+/, "");
-  if (/^(?:补充证明|另证)(?:$|[\s（(：:])/.test(text)) {
-    return text.startsWith("另证")
-      ? { zh: "另证", en: "Alternative proof", kind: "proof" }
-      : { zh: "补充证明", en: "Supplemental proof", kind: "proof" };
+  const meta = campusProseFold(text);
+  if (meta) {
+    // Only solution/proof-like headings fold; `### 思路` / `### 分析` stay ordinary headings.
+    if (/^(?:补充证明|另证|证明|推导|补充解答|补充解析|另解|解答|解答与解析|解析|补充)$/.test(meta.zh)) {
+      return meta;
+    }
   }
-  if (/^证明(?:$|[\s（(：:])/.test(text)) {
-    return { zh: "证明", en: "Proof", kind: "proof" };
-  }
-  if (/^(?:推导|引理推导)(?:$|[\s（(：:])/.test(text)) {
+  if (/^引理推导(?:$|[\s（(：:])/.test(text)) {
     return { zh: "推导", en: "Derivation", kind: "proof" };
-  }
-  if (/^补充解答(?:$|[\s（(：:])/.test(text)) {
-    return { zh: "补充解答", en: "Supplemental solution", kind: "solution" };
-  }
-  if (/^(?:教师解答|另解)(?:$|[\s（(：:])/.test(text)) {
-    return { zh: text.startsWith("另解") ? "另解" : "教师解答", en: text.startsWith("另解") ? "Alternative solution" : "Instructor solution", kind: "solution" };
-  }
-  if (/^(?:解答|解)(?:$|[\s（(：:])/.test(text)) {
-    return { zh: "解答", en: "Solution", kind: "solution" };
-  }
-  if (/^解析(?:$|[\s（(：:])/.test(text)) {
-    return { zh: "解析", en: "Analysis", kind: "analysis" };
   }
   return undefined;
 }
@@ -238,16 +225,18 @@ function isSupplementalNoteBlockquote(bq: HtmlElement): boolean {
 }
 
 /**
- * Allows an inline `> **补充说明**` blockquote to stay inside an open proof/derivation
- * fold when the very next meaningful block explicitly continues the same proof
- * (e.g. `**$(4)\Rightarrow(5)$**` or `**充分性**`). Trailing notes stay outside.
+ * Keeps an inline `> **补充说明**` blockquote inside an open proof/solution fold
+ * when the proof continues immediately after it. Earlier revisions only accepted
+ * bold continuation leads such as `**$(4)\Rightarrow(5)$**`; real manuscripts also
+ * resume with display math or a plain paragraph (e.g. `即 ...`). A trailing note
+ * followed by a new item, heading, study aid, blockquote or fold still stays outside.
  */
-function hasExplicitProofContinuationAfterNote(
+function continuesFoldAfterSupplementalNote(
   nodes: RootContent[],
   startIndex: number,
   currentMeta: CampusFoldMeta,
 ): boolean {
-  if (currentMeta.kind !== "proof") return false;
+  if (!["proof", "solution", "analysis"].includes(currentMeta.kind)) return false;
   let k = startIndex;
   while (k < nodes.length) {
     const n = nodes[k];
@@ -256,21 +245,35 @@ function hasExplicitProofContinuationAfterNote(
       continue;
     }
     if (!isElement(n)) return false;
-    if (n.tagName === "blockquote" && isSupplementalNoteBlockquote(n)) {
-      k += 1;
-      continue;
-    }
-    if (n.tagName !== "p") return false;
-    const info = leadingStrongInfo(n);
-    if (!info) return false;
-    if (
-      campusCardStarter(info.label) ||
-      HARD_STOP_BOLD.test(info.label) ||
-      campusProseFold(info.label)
-    ) {
+    if (n.tagName === "blockquote") {
+      if (isSupplementalNoteBlockquote(n) || isStudyAidElement(n)) {
+        k += 1;
+        continue;
+      }
       return false;
     }
-    return INLINE_PROOF_CONTINUATION_BOLD.test(info.label);
+    if (headingDepth(n) !== undefined || n.tagName === "hr" || isInteractivePre(n)) return false;
+    if (n.tagName === "pre") return isDisplayMathPre(n);
+    if (n.tagName === "ul" || n.tagName === "ol" || n.tagName === "table") return true;
+    if (n.tagName !== "p") return false;
+    if (isImageOnlyParagraph(n) || isFigureCaptionParagraph(n) || isStudyAidElement(n)) return false;
+    const info = leadingStrongInfo(n);
+    if (info) {
+      if (
+        campusCardStarter(info.label) ||
+        HARD_STOP_BOLD.test(info.label) ||
+        campusProseFold(info.label)
+      ) {
+        return false;
+      }
+      return INLINE_PROOF_CONTINUATION_BOLD.test(info.label);
+    }
+    if (leadingPlainFold(n)) return false;
+    // A plain continuation paragraph (e.g. `即 |b_n-b| ...`) or the next part
+    // of the proof keeps the note inside; a new numbered item does not.
+    const text = plainText(n).trimStart();
+    if (/^(?:[（(]\s*\d+\s*[）)]|\d+\s*[.．、](?!\d))/.test(text)) return false;
+    return true;
   }
   return false;
 }
@@ -314,12 +317,12 @@ function isMergeableFollowupFold(current: CampusFoldMeta, nextLabel: string): Ca
   }
   // `答案：C` + `解：` / `解析` -> `答案与解析` (Physics & C++ choice/fill-in questions).
   if (
-    (current.zh === "答案" || current.zh === "教师解答") &&
+    current.zh === "答案" &&
     /^(?:解|解答|解析|补充解析)(?:$|\s*[：:.。]|\s*[（(])/.test(v)
   ) {
     return {
-      zh: current.zh === "教师解答" ? "教师解答" : "答案与解析",
-      en: current.zh === "教师解答" ? "Instructor solution" : "Answer & analysis",
+      zh: "答案与解析",
+      en: "Answer & analysis",
       kind: "solution",
     };
   }
@@ -375,15 +378,15 @@ const SUBPART_SOLUTION = /^解\s*(?:[（(]\s*(?:\d+|[一二三四五六七八九
 const SUBPART_PROOF = /^(?:证明|证)\s*(?:[（(]\s*(?:\d+|[一二三四五六七八九十]+)\s*[）)]|\d+)/;
 
 function isHintMergeTarget(start: FoldStart): boolean {
-  const value = start.label.trim();
-  if (/^(?:证明|证)(?:$|\s*[：:.。]|\s*[（(])/.test(value)) return true;
-  if (/^解(?![法题])(?:$|\s*[：:.。]|\s*[（(]|\s*\d+)/.test(value)) return true;
+  if (start.meta.kind === "proof") return true;
+  if (start.meta.kind === "solution") {
+    return /^(?:解答|补充解答|另解|解答与解析)$/.test(start.meta.zh);
+  }
   return false;
 }
 
 function hintMergeMeta(start: FoldStart): CampusFoldMeta {
-  const value = start.label.trim();
-  if (/^(?:证明|证)(?:$|\s*[：:.。]|\s*[（(])/.test(value)) {
+  if (start.meta.kind === "proof") {
     return { zh: "证明", en: "Proof", kind: "proof" };
   }
   return { zh: "解答", en: "Solution", kind: "solution" };
@@ -404,12 +407,13 @@ function isCompanionContinuation(current: CampusFoldMeta, next: FoldStart): bool
     return nextZh === "思路" || nextZh === "分析" || nextZh === "解析";
   }
   if (
-    /^(?:解答|解答与解析|补充解答|教师解答|课件解答|教材答案|参考答案|参考程序|答案|答案与解析|证明|补充证明|另证|推导)$/.test(
+    /^(?:解答|解答与解析|补充解答|教师解答|课件解答|教材答案|参考答案|参考程序|答案|答案与解析|证明|补充证明|另证|推导|补充|补充解析|另解)$/.test(
       current.zh,
     )
   ) {
     return (
       nextZh === "解析" ||
+      nextZh === "补充解析" ||
       nextZh === "思路" ||
       nextZh === "分析" ||
       nextZh === "推导" ||
@@ -438,7 +442,7 @@ function isFigureCaptionParagraph(el: HtmlElement): boolean {
   const only = meaningful[0];
   if (only.type !== "element" || only.tagName !== "em") return false;
   const text = plainText(only).trim();
-  return /^(?:图|读图说明)[：:\s]/u.test(text);
+  return /^(?:图|读图说明|Figure|Fig\.?)[：:\s]/iu.test(text);
 }
 
 function isCampusFoldWrapper(node: RootContent): boolean {
@@ -482,6 +486,142 @@ function markSoloLead(el: HtmlElement): void {
 
 function isWhitespaceText(node: RootContent): boolean {
   return node.type === "text" && !node.value.trim();
+}
+
+function looksLikeQuestionHeading(el: HtmlElement): boolean {
+  if (headingDepth(el) === undefined) return false;
+  const text = plainText(el).trim();
+  return /^(?:第\s*\d+\s*题|题目?\s*\d+|教材第\s*\d+\s*题|\d+\s*[.．、)]?(?:\s*[（(]\s*\d+\s*[）)])?$|[（(]\s*\d+\s*[）)])/.test(
+    text,
+  );
+}
+
+function looksLikeSolutionHeadingText(text: string): boolean {
+  const value = text.trim().replace(/^\d+(?:\.\d+)*\s+/, "");
+  if (!value) return false;
+  if (/^[（(]\s*\d+\s*[）)]/.test(value)) return true;
+  const meta = campusProseFold(value);
+  return Boolean(
+    meta &&
+      /^(?:解答|解答与解析|补充解答|教师解答|课件解答|教材答案|参考答案|参考程序|答案|答案与解析|证明|补充证明|另证|另解|推导|补充|补充解析|解析)$/.test(
+        meta.zh,
+      ),
+  );
+}
+
+function isSolutionOpenerElement(el: HtmlElement): boolean {
+  if (headingDepth(el) !== undefined) {
+    return looksLikeSolutionHeadingText(plainText(el));
+  }
+  if (el.tagName === "blockquote") {
+    const { label } = blockquoteLeadLabel(el);
+    const meta = campusBlockquoteFold(label);
+    if (meta && ["solution", "proof", "analysis"].includes(meta.kind)) return true;
+    return /^(?:思路|分析|解析)(?:$|\s*[：:]|\s*[（(])/.test(label);
+  }
+  if (el.tagName === "p") {
+    const info = leadingStrongInfo(el);
+    if (info) {
+      const meta = campusProseFold(info.label);
+      return Boolean(meta && ["solution", "proof", "analysis"].includes(meta.kind));
+    }
+    const plain = leadingPlainFold(el);
+    if (plain) return ["solution", "analysis"].includes(plain.meta.kind);
+  }
+  return false;
+}
+
+/**
+ * A plain paragraph beginning `证明：...` inside a numbered question is the
+ * problem statement ("Prove that ..."), not a proof fold. It is followed by
+ * the actual solution opener (sometimes after display math or continuation
+ * paragraphs). Lecture proofs follow a theorem/example statement instead.
+ */
+function isPlainProofQuestionStem(nodes: RootContent[], index: number): boolean {
+  const node = nodes[index];
+  if (!isElement(node) || node.tagName !== "p") return false;
+  if (leadingStrongInfo(node)) return false;
+  const first = firstMeaningfulChild(node);
+  if (!first || first.type !== "text" || typeof first.value !== "string") return false;
+  if (!/^证明\s*[：:]/.test(first.value.trimStart())) return false;
+
+  let prevIndex = index - 1;
+  while (prevIndex >= 0 && isWhitespaceText(nodes[prevIndex])) prevIndex -= 1;
+  const previous = prevIndex >= 0 ? nodes[prevIndex] : undefined;
+  if (previous && isElement(previous) && looksLikeQuestionHeading(previous)) return true;
+
+  for (let k = index + 1; k < nodes.length; k++) {
+    const next = nodes[k];
+    if (isWhitespaceText(next)) continue;
+    if (!isElement(next)) return false;
+    if (headingDepth(next) !== undefined) {
+      return looksLikeSolutionHeadingText(plainText(next));
+    }
+    if (next.tagName === "hr" || isInteractivePre(next)) return false;
+    if (next.tagName === "blockquote") {
+      const { label } = blockquoteLeadLabel(next);
+      const meta = campusBlockquoteFold(label);
+      if (meta) return ["solution", "proof", "analysis"].includes(meta.kind);
+      if (isSupplementalNoteBlockquote(next)) continue;
+      return false;
+    }
+    if (next.tagName === "p") {
+      if (isStudyAidElement(next) || isFigureCaptionParagraph(next)) return false;
+      const info = leadingStrongInfo(next);
+      if (info) {
+        const meta = campusProseFold(info.label);
+        if (meta) return ["solution", "proof", "analysis"].includes(meta.kind);
+        if (campusCardStarter(info.label) || isStandaloneTopicBold(next)) return false;
+        if (/^[（(]?\s*\d+\s*[）).．、]/.test(info.label)) return false;
+        continue;
+      }
+      const plain = leadingPlainFold(next);
+      if (plain) {
+        if (["solution", "analysis"].includes(plain.meta.kind)) return true;
+        if (plain.meta.kind === "proof") return false;
+        continue;
+      }
+      if (isImageOnlyParagraph(next)) return false;
+      continue;
+    }
+    if (next.tagName === "ul" || next.tagName === "ol" || next.tagName === "table") continue;
+    if (next.tagName === "pre") {
+      if (isInteractivePre(next)) return false;
+      continue;
+    }
+    return false;
+  }
+  return false;
+}
+
+/**
+ * Break an open solution before a new numbered sub-question such as
+ * `**(2) 当 a 取何值时 ...？**` that is immediately followed by its own
+ * solution/proof opener. Ordinary solution steps (`**(2) 迹：**`) stay inside.
+ */
+function isSubquestionStart(nodes: RootContent[], index: number): boolean {
+  const node = nodes[index];
+  if (!isElement(node) || node.tagName !== "p") return false;
+  const info = leadingStrongInfo(node);
+  if (!info) return false;
+  const match = /^(?:[（(]\s*\d+\s*[）)]|\d+\s*[.．、)])\s*(\S[\s\S]*)$/.exec(info.label.trim());
+  if (!match) return false;
+  const rest = match[1].trim();
+  if (!rest) return false;
+  // Exclude proof implication steps (`(2)\Rightarrow(1)`) and continuation
+  // labels that happen to start with a number (`(2) 解法一：...`).
+  if (/^(?:\\Rightarrow|\\Leftarrow|\\Leftrightarrow|\\to|⇒|⇐|⇔|→|\$)/.test(rest)) return false;
+  if (/^(?:解法|方法|法[一二三四五六七八九十\d]|证法|第[一二三四五六七八九十\d]+[步问]|思路|分析|解析)/.test(rest)) {
+    return false;
+  }
+  const questionLike =
+    /[？?]\s*$/.test(rest) ||
+    /^(?:当|若|设|已知|证明|求|讨论|判断|确定|计算|化简|写出|叙述|说明|列举|举例|画|作出|选择)/.test(rest);
+  if (!questionLike) return false;
+  let k = index + 1;
+  while (k < nodes.length && isWhitespaceText(nodes[k])) k += 1;
+  const next = k < nodes.length ? nodes[k] : undefined;
+  return Boolean(next && isElement(next) && isSolutionOpenerElement(next));
 }
 
 /**
@@ -534,8 +674,8 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
           if (next.tagName === "hr") break;
           if (next.tagName === "blockquote") {
             if (
-              isSupplementalNoteBlockquote(next) &&
-              hasExplicitProofContinuationAfterNote(nodes, j + 1, hMeta)
+              (isSupplementalNoteBlockquote(next) || isStudyAidElement(next)) &&
+              continuesFoldAfterSupplementalNote(nodes, j + 1, hMeta)
             ) {
               group.push(next);
               j += 1;
@@ -544,6 +684,7 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
             break;
           }
           if (isInteractivePre(next)) break;
+          if (next.tagName === "p" && isSubquestionStart(nodes, j)) break;
           if (next.tagName === "p" && isStandaloneTopicBold(next)) break;
         }
         group.push(next);
@@ -567,6 +708,12 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
 
     // Rule F3: Prose-level proof / solution / homework analysis block
     if (node.tagName === "p") {
+      if (isPlainProofQuestionStem(nodes, i)) {
+        node.properties = { ...node.properties, "data-question-stem": "proof" };
+        out.push(node);
+        i += 1;
+        continue;
+      }
       const strongInfo = leadingStrongInfo(node);
       const strongStart = leadingStrongFold(node);
       const plainStart = strongStart ? undefined : leadingPlainFold(node);
@@ -606,6 +753,7 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
             continue;
           }
           if (headingDepth(next) !== undefined || next.tagName === "hr" || isInteractivePre(next)) break;
+          if (next.tagName === "p" && isSubquestionStart(nodes, j)) break;
 
           // Retain the source range for indexing. The rendering pass separates study aids.
           if (problemSolution && meta.zh === "解答与解析") {
@@ -626,8 +774,8 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
               continue;
             }
             if (
-              isSupplementalNoteBlockquote(next) &&
-              hasExplicitProofContinuationAfterNote(nodes, j + 1, meta)
+              (isSupplementalNoteBlockquote(next) || isStudyAidElement(next)) &&
+              continuesFoldAfterSupplementalNote(nodes, j + 1, meta)
             ) {
               group.push(next);
               j += 1;
@@ -1659,22 +1807,128 @@ function transformEnglishNews(
   return out;
 }
 
+const STUDY_AID_LABEL =
+  /^(?:易错点|易混点|常见错误|常见误区|避坑|理解关键|关键结论|核心结论|核心要点|核心观点|核心框架|核心判断|要点|总结|小结|本章小结|阅读提醒|注意事项|Pitfalls?|Common (?:pitfall|mistake)s?|Key (?:takeaway|conclusion|insight)|Summary|Recap|Caution|Watch out)(?=$|\s*[：:]|\s*[（(]|\u3000)/i;
+
+function isStudyAidLabel(label: string): boolean {
+  const value = label.trim();
+  if (!value) return false;
+  const meta = classifyBlockquote(value);
+  if (meta.cardKind === "pitfall" || meta.cardKind === "key") return true;
+  return STUDY_AID_LABEL.test(value);
+}
+
+function isStudyAidElement(node: RootContent): boolean {
+  if (!isElement(node)) return false;
+  if (node.tagName === "blockquote") {
+    return isStudyAidLabel(blockquoteLeadLabel(node).label);
+  }
+  if (node.tagName === "p") {
+    return isStudyAidLabel(leadingStrongInfo(node)?.label ?? "");
+  }
+  return false;
+}
+
+function wrapStudyAidParagraph(node: HtmlElement): HtmlElement {
+  return {
+    type: "element",
+    tagName: "blockquote",
+    properties: {},
+    children: [node],
+  };
+}
+
+function extractStudyAidsFromNode(child: RootContent): {
+  node?: RootContent;
+  aids: RootContent[];
+} {
+  if (isStudyAidElement(child)) {
+    if (!isElement(child)) return { aids: [] };
+    return {
+      aids: [child.tagName === "p" ? wrapStudyAidParagraph(child) : child],
+    };
+  }
+  const containerTags = new Set(["blockquote", "div", "li", "ul", "ol", "section", "td", "th"]);
+  if (isElement(child) && containerTags.has(child.tagName)) {
+    const nested = extractStudyAidsFromList(child.children as RootContent[]);
+    if (nested.aids.length) {
+      if (!nested.kept.some((item) => !isWhitespaceText(item))) {
+        return { aids: nested.aids };
+      }
+      child.children = nested.kept as HtmlElement["children"];
+      return { node: child, aids: nested.aids };
+    }
+  }
+  return { node: child, aids: [] };
+}
+
+function extractStudyAidsFromList(nodes: RootContent[]): {
+  kept: RootContent[];
+  aids: RootContent[];
+} {
+  const kept: RootContent[] = [];
+  const aids: RootContent[] = [];
+  for (let i = 0; i < nodes.length; i += 1) {
+    const child = nodes[i];
+    if (isStudyAidElement(child)) {
+      if (isElement(child)) {
+        aids.push(child.tagName === "p" ? wrapStudyAidParagraph(child) : child);
+        // Keep the source's trailing separator with the extracted card so
+        // highlight/annotation text offsets stay identical to static rendering.
+        while (i + 1 < nodes.length && isWhitespaceText(nodes[i + 1])) {
+          i += 1;
+          aids.push(nodes[i]);
+        }
+      }
+      continue;
+    }
+    const extracted = extractStudyAidsFromNode(child);
+    if (extracted.node) kept.push(extracted.node);
+    aids.push(...extracted.aids);
+  }
+  return { kept, aids };
+}
+
 // Keep source order when a figure interrupts a solution. A continuation gets
 // its own fold so the diagram and its caption remain visible in either state.
+// Study aids (易错点 / 理解关键 / 总结 ...) are never buried in a fold or a
+// question card: remove them from the fold, keep the fold contiguous, and
+// surface them as independent visible blocks afterwards.
 function separateStudyFigures(nodes: RootContent[]): RootContent[] {
   return nodes.flatMap((node): RootContent[] => {
     if (!isElement(node)) return [node];
-    if (node.tagName === "p" && /^(易错点|易混点|理解关键|关键结论)/.test(leadingStrongInfo(node)?.label ?? "")) {
-      return [{ type: "element", tagName: "blockquote", properties: {}, children: [node] }];
+    if (node.tagName === "p" && isStudyAidElement(node)) {
+      return [wrapStudyAidParagraph(node)];
     }
     if (!isCampusFoldWrapper(node)) {
       if (node.tagName === "div") {
-        node.children = separateStudyFigures(node.children) as HtmlElement["children"];
+        const processed = separateStudyFigures(node.children as RootContent[]);
+        const classes = Array.isArray(node.properties?.className)
+          ? node.properties.className
+          : [];
+        const isCard = Array.isArray(classes) && classes.includes("math-item-card");
+        if (isCard) {
+          const kept: RootContent[] = [];
+          const hoisted: RootContent[] = [];
+          for (const child of processed) {
+            if (isStudyAidElement(child)) hoisted.push(child);
+            else kept.push(child);
+          }
+          node.children = kept as HtmlElement["children"];
+          if (hoisted.length) return [node, ...hoisted];
+        } else {
+          node.children = processed as HtmlElement["children"];
+        }
       }
       return [node];
     }
     if (!["solution", "analysis", "proof"].includes(String(node.properties["data-fold-kind"]))) return [node];
+
     const parts: RootContent[] = [];
+    const pendingAids: RootContent[] = [];
+    const emitAids = () => {
+      if (pendingAids.length) parts.push(...pendingAids.splice(0));
+    };
     let pending: HtmlElement["children"] = [];
     const flush = () => {
       if (pending.some(child => !isWhitespaceText(child))) {
@@ -1686,19 +1940,34 @@ function separateStudyFigures(nodes: RootContent[]): RootContent[] {
     const visible = (child: RootContent) => {
       if (!isElement(child)) return false;
       if (child.tagName === "blockquote") {
-        return ["pitfall", "key"].includes(classifyBlockquote(blockquoteLeadLabel(child).label).cardKind ?? "");
+        return isStudyAidElement(child);
       }
       if (child.tagName !== "p") return child.tagName === "figure";
       const label = leadingStrongInfo(child)?.label;
       const image = child.children.some(c => c.type === "element" &&
         (c.tagName === "img" || (c.tagName === "a" && c.children.some(t => t.type === "element" && t.tagName === "img"))));
-      return image || isFigureCaptionParagraph(child) || (label && /^(?:易错点|易混点|理解关键|关键结论|Pitfalls?\b|Key takeaway\b)/i.test(label)) || isDiagramGuide(plainText(child).trim(), afterImage);
+      return image || isFigureCaptionParagraph(child) || isStudyAidLabel(label ?? "") || isDiagramGuide(plainText(child).trim(), afterImage);
     };
-    for (const child of node.children) {
+    const foldChildren = node.children as RootContent[];
+    for (let index = 0; index < foldChildren.length; index += 1) {
+      const originalChild = foldChildren[index];
+      const extracted = extractStudyAidsFromNode(originalChild);
+      if (extracted.aids.length) {
+        pendingAids.push(...extracted.aids);
+        // Keep whitespace separators that originally followed this child on
+        // the same side of the extracted card as in static rendering.
+        while (index + 1 < foldChildren.length && isWhitespaceText(foldChildren[index + 1])) {
+          index += 1;
+          pendingAids.push(foldChildren[index]);
+        }
+      }
+      const child = extracted.node;
+      if (!child) continue;
       const show = visible(child);
       if (isElement(child)) afterImage = isImageOnlyParagraph(child);
       if (show) {
         flush();
+        emitAids();
         parts.push(...separateStudyFigures([child]));
       } else if (isElement(child) && child.tagName === "blockquote" && child.children.some(visible)) {
         let inner: HtmlElement["children"] = [];
@@ -1708,15 +1977,69 @@ function separateStudyFigures(nodes: RootContent[]): RootContent[] {
           inner = [];
         };
         for (const c of child.children) {
-          if (visible(c)) { quote(); flush(); parts.push(c); }
-          else inner.push(c);
+          if (visible(c)) {
+            quote();
+            flush();
+            emitAids();
+            parts.push(...separateStudyFigures([c]));
+          } else inner.push(c);
         }
         quote();
-      } else pending.push(child);
+      } else pending.push(child as HtmlElement["children"][number]);
     }
     flush();
+    emitAids();
     return parts;
   });
+}
+
+function isSolutionFoldWrapper(node: RootContent): boolean {
+  if (!isCampusFoldWrapper(node) || !isElement(node)) return false;
+  return ["solution", "analysis", "proof"].includes(String(node.properties?.["data-fold-kind"]));
+}
+
+// Keep study aids visible after their matching solution/proof folds. A card
+// that was followed by solution folds gets its extracted aid after those folds;
+// an aid nested in a split solution moves after the complete fold.
+function moveStudyAidsAfterSolutionFolds(nodes: RootContent[]): RootContent[] {
+  const out: RootContent[] = [];
+  let i = 0;
+  while (i < nodes.length) {
+    const node = nodes[i];
+    if (isElement(node) && isStudyAidElement(node)) {
+      let scan = i;
+      while (true) {
+        scan += 1;
+        while (scan < nodes.length && isWhitespaceText(nodes[scan])) scan += 1;
+        if (scan < nodes.length && isElement(nodes[scan]) && isStudyAidElement(nodes[scan])) continue;
+        break;
+      }
+      if (scan < nodes.length && isSolutionFoldWrapper(nodes[scan])) {
+        let k = scan;
+        let lastFold = scan;
+        while (k < nodes.length) {
+          if (isWhitespaceText(nodes[k])) {
+            k += 1;
+            continue;
+          }
+          if (isSolutionFoldWrapper(nodes[k])) {
+            lastFold = k;
+            k += 1;
+            continue;
+          }
+          break;
+        }
+        out.push(...nodes.slice(scan, lastFold + 1));
+        out.push(...nodes.slice(i, scan));
+        out.push(...nodes.slice(lastFold + 1, k));
+        i = k;
+        continue;
+      }
+    }
+    out.push(node);
+    i += 1;
+  }
+  return out;
 }
 
 // Keep the original inline nodes (especially math, links and code) intact.
@@ -1754,7 +2077,7 @@ function breakStudyPoints(node: HtmlElement, note = false) {
 
 export function rehypeVisibleStudyAids() {
   return (tree: HtmlRoot) => {
-    tree.children = separateStudyFigures(tree.children);
+    tree.children = moveStudyAidsAfterSolutionFolds(separateStudyFigures(tree.children));
     for (const node of tree.children) if (isElement(node)) breakStudyPoints(node);
   };
 }

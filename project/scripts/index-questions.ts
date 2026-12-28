@@ -42,7 +42,7 @@ const parser = unified()
 const win = new Window();
 const doc = win.document;
 const answerCue =
-  /^(?:>\s*)?(?:#{2,6}\s+)?(?:\*\*)?(?:(?:参考|教师|教材|补充|标准|原书|官方|原题|老师)?(?:解答|答案|解析|证明|解法|参考程序|解题思路)|补充说明|解|答|证|Reference answer|Suggested answer|Solution|Answer|Proof)(?=[*（(：:\s.。]|$)/i;
+  /^(?:>\s*)?(?:#{2,6}\s+)?(?:\*\*)?(?:(?:参考|教师|教材|课件|补充|标准|原书|官方|原题|老师)?(?:解答|答案|解析|证明|解法|参考程序|解题思路)|(?:AI|人工智能)\s*补充(?:解答|答案|解析|证明|解|证)?|补充说明|解|答|证|(?:Instructor(?:['’]s)?|Teacher(?:['’]s)?|Lecturer(?:['’]s)?|Slide|Textbook)\s+(?:worked\s+)?(?:solution|answer|proof)s?|AI[\s-]*supplement(?:al)?(?:\s+(?:solution|proof))?|Reference answer|Suggested answer|Solution|Answer|Proof)(?=[*（(：:\s.。]|$)/i;
 const part = /^(?:#{2,6}\s+|\*\*)(?:\d+[.．])?[（(]\s*\d+\s*[)）]/;
 const isHeading = (s: string) => /^#{2,6}\s/.test(s);
 function lastOffset(node: Element): number {

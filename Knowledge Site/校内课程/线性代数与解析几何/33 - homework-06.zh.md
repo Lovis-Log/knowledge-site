@@ -2,7 +2,7 @@
 slug: "homework-06"
 title: "第 6 次作业（线性方程组与向量组）"
 summary: "第 6 次作业 8 道题的题面与补充解答。"
-updatedAt: "2026-11-17"
+updatedAt: "2026-12-28"
 content_type: "reference"
 group: "homework"
 displayNumber: "06"
@@ -75,8 +75,6 @@ $$
 (x_1,x_2,x_3,x_4,x_5)=(1,1,1,1,2).
 $$
 
-**验算（代回五式）**：$1+2-5+4+2=4$ ✓；$3+7-1-3+4=10$ ✓；$-1-13-2+2=-14$ ✓；$1-16+4=-11$ ✓；$2+10=12$ ✓。
-
 **说明**：上面的消元只用了「某行减去另一行的倍数」，行列式不变，最终矩阵为上三角且对角元全为 $1$，故系数行列式 $|A|=1\ne0$，方程组有唯一解，回代过程中不会出现自由未知量。
 
 ![题 1.(1)　五元近三角形方程组：三步向下消元 + 五步向上回代](/images/math-hw/hw06-q1-1-near-triangular.svg)
@@ -134,8 +132,6 @@ $$
 &-\frac14\boldsymbol\alpha_3-\frac14\boldsymbol\alpha_4 .
 \end{aligned}
 $$
-
-**验算**：右边第一个分量为 $\frac14(5+1-1-1)=1$，第二个为 $\frac14(5+1+1+1)=2$，第三个为 $\frac14(5-1-1+1)=1$，第四个为 $\frac14(5-1+1-1)=1$，恰为 $\boldsymbol\beta$ ✓。
 
 ![题 2　Hadamard 正交基：用内积投影直读线性组合系数](/images/math-hw/hw06-q2-hadamard-projection.svg)
 
@@ -227,14 +223,6 @@ $$
 
 由第一式 $x_3=0$，代入第二式得 $x_2=0$，再代入第三式得 $x_1=0$。于是只有零解，向量组线性无关。
 
-**另一种写法（矩阵角度）**：新组由旧组经过渡矩阵
-
-$$
-C=\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}
-$$
-
-线性表示（$(\boldsymbol\beta_1,\boldsymbol\beta_2,\boldsymbol\beta_3)=(\boldsymbol\alpha_1,\boldsymbol\alpha_2,\boldsymbol\alpha_3)C$），而 $|C|=1\ne0$，故两组的秩相同，均为 $3$，新组也线性无关。
-
 ---
 
 ## 6.
@@ -265,7 +253,7 @@ $$
 
 即 $C$ 的第 $j$ 列就是 $\boldsymbol\beta_j$ 在基 $\{\boldsymbol\alpha_i\}$ 下的坐标。记 $A,B$ 分别是以 $\boldsymbol\alpha_i$、$\boldsymbol\beta_j$ 为列的矩阵，则 $B=AC$，故 $C=A^{-1}B$。
 
-按定义直接做，要分别解三个以 $A$ 为系数矩阵、右端为 $\boldsymbol\beta_1,\boldsymbol\beta_2,\boldsymbol\beta_3$ 的方程组；把三块右端并排，就是对 $(A\mid B)$ 作行变换。下面先求 $A^{-1}$ 再乘 $B$；也可直接把 $(A\mid B)$ 消成 $(E\mid A^{-1}B)$，一遍行变换同时完成三次求解（同 4.4 节方法 2）。
+按定义直接做，要分别解三个以 $A$ 为系数矩阵、右端为 $\boldsymbol\beta_1,\boldsymbol\beta_2,\boldsymbol\beta_3$ 的方程组；把三块右端并排，就是对 $(A\mid B)$ 作行变换。下面先求 $A^{-1}$ 再乘 $B$；也可直接把 $(A\mid B)$ 消成 $(E\mid A^{-1}B)$，一遍行变换同时完成三次求解。
 
 $$
 A=\begin{pmatrix}1&1&-1\\2&-1&2\\-1&1&1\end{pmatrix},\qquad
@@ -283,26 +271,11 @@ $$
 $$
 C=A^{-1}B=
 \begin{pmatrix}
-\dfrac58&\dfrac18&-\dfrac18\\[4pt]
-\dfrac32&\dfrac12&\dfrac32\\[4pt]
-\dfrac18&\dfrac58&\dfrac38
+\frac58&\frac18&-\frac18\\[4pt]
+\frac32&\frac12&\frac32\\[4pt]
+\frac18&\frac58&\frac38
 \end{pmatrix}.
 $$
-
-**验算**：$C$ 的三列应分别把 $\boldsymbol\alpha_1,\boldsymbol\alpha_2,\boldsymbol\alpha_3$ 组合回 $\boldsymbol\beta_1,\boldsymbol\beta_2,\boldsymbol\beta_3$：
-
-$$
-\begin{aligned}
-\tfrac58\boldsymbol\alpha_1+\tfrac32\boldsymbol\alpha_2+\tfrac18\boldsymbol\alpha_3
-&=(2,0,1)=\boldsymbol\beta_1,\\
-\tfrac18\boldsymbol\alpha_1+\tfrac12\boldsymbol\alpha_2+\tfrac58\boldsymbol\alpha_3
-&=(0,1,1)=\boldsymbol\beta_2,\\
--\tfrac18\boldsymbol\alpha_1+\tfrac32\boldsymbol\alpha_2+\tfrac38\boldsymbol\alpha_3
-&=(1,-1,2)=\boldsymbol\beta_3.
-\end{aligned}
-$$
-
-三列都回到原题给出的 $\boldsymbol\beta_j$，说明矩阵与题目数据一致。
 
 ![题 6　过渡矩阵的方向与并行消元法：B = AC ⇒ C = A⁻¹B](/images/math-hw/hw06-q6-transition-matrix.svg)
 
@@ -352,16 +325,25 @@ $$
 \text{坐标为 }(1,-1,1)^{\mathrm T}.
 $$
 
-在基 $\{\boldsymbol\beta_i\}$ 下的坐标 $y$ 满足 $By=(1,0,1)^{\mathrm T}$。解之得
-
+在基 $\{\boldsymbol\beta_i\}$ 下的坐标 $y$ 满足 $By=(1,0,1)^{\mathrm T}$。对增广矩阵作行变换：
+$$
+\left(\begin{array}{ccc|c}
+1&2&3&1\\
+2&3&1&0\\
+3&1&2&1
+\end{array}\right)
+\longrightarrow
+\left(\begin{array}{ccc|c}
+1&2&3&1\\
+0&-1&-5&-2\\
+0&0&18&8
+\end{array}\right).
+$$
+回代得 $y_3=\dfrac49$，$y_2=-\dfrac29$，$y_1=\dfrac19$，即
 $$
 y=\left(\frac19,-\frac29,\frac49\right)^{\mathrm T}.
 $$
-
-**验算**：$\frac19\boldsymbol\beta_1-\frac29\boldsymbol\beta_2+\frac49\boldsymbol\beta_3
-=\frac19\bigl[(1,2,3)-2(2,3,1)+4(3,1,2)\bigr]=\frac19(9,0,9)=(1,0,1)$ ✓。
-
-**补充说明**：同一向量在两基下的坐标由 $y=C^{-1}x$ 联系，也可用上式直接验算 $C y=x$：$C(\dfrac{1}{9},-\dfrac{2}{9},\dfrac{4}{9})^{\mathrm T}=(1,-1,1)^{\mathrm T}$ ✓。
+这与两组坐标之间的变换关系 $y=C^{-1}x$ 一致。
 
 ![题 7　基变换与坐标变换的反向关系：β = αC  ↔  y = C⁻¹x](/images/math-hw/hw06-q7-coord-transform.svg)
 
@@ -421,9 +403,6 @@ $$
 x_2=\frac{1-165}{2}=-82,\qquad x_3=\frac{14\cdot33}{3}=154 .
 $$
 
-**验算**：$33\boldsymbol\alpha_1-82\boldsymbol\alpha_2+154\boldsymbol\alpha_3$
-$=(33,99,165)-(492,246,164)+(462,154,0)=(3,7,1)$ ✓。
-
 故所求坐标为
 
 $$
@@ -482,19 +461,12 @@ $$
 x_1=x_2=x_3=-t,\qquad x_4=t .
 $$
 
-取 $t=1$ 得 $x=(-1,-1,-1,1)^{\mathrm T}$，于是
-
+取 $t=1$ 得 $x=(-1,-1,-1,1)^{\mathrm T}$，对应
 $$
-\boldsymbol\gamma=-\boldsymbol\beta_1-\boldsymbol\beta_2-\boldsymbol\beta_3+\boldsymbol\beta_4 .
+\boldsymbol\gamma=-\boldsymbol\beta_1-\boldsymbol\beta_2-\boldsymbol\beta_3+\boldsymbol\beta_4
+=(-1,-1,-1,1).
 $$
-
-**计算与验算**：
-
-$$
-\boldsymbol\gamma=-(2,1,-1,1)-(0,3,1,0)-(5,3,2,1)+(6,6,1,3)=(-1,-1,-1,1).
-$$
-
-它在标准基下的坐标显然是 $(-1,-1,-1,1)$；而在基 $\{\boldsymbol\beta_i\}$ 下的坐标也是 $(-1,-1,-1,1)$（上式就是按这些系数组合的），故坐标相同 ✓。
+它在标准基下的坐标是 $(-1,-1,-1,1)$，而在基 $\{\boldsymbol\beta_i\}$ 下的组合系数也正是 $(-1,-1,-1,1)$，故两组基下坐标相同。
 
 **说明**：$t\ne0$ 时 $t(-1,-1,-1,1)$ 都满足要求，题目只要求「找一个」，故取 $t=1$ 最简单。
 
@@ -504,10 +476,8 @@ $$
 
 ---
 
-## 易错点
+> **理解关键**　把两组基按列排成 $A,B$，坐标相同意味着存在同一列 $c$ 使 $Ac=Bc$。先解 $(A-B)c=0$，再用 $Ac$ 还原向量。
 
-1. 过渡矩阵的方向：$(\boldsymbol\beta_1,\cdots,\boldsymbol\beta_n)=(\boldsymbol\alpha_1,\cdots,\boldsymbol\alpha_n)C$，求 $C$ 要解 $AC=B$，写成 $C=BA^{-1}$ 就错了。
-2. 向量在两组基下的坐标由 $y=C^{-1}x$ 联系，不要把 $C$ 直接作用在坐标上（方向反了）。
-3. 证明「$\boldsymbol\alpha_1,\boldsymbol\alpha_1+\boldsymbol\alpha_2,\boldsymbol\alpha_1+\boldsymbol\alpha_2+\boldsymbol\alpha_3$ 无关」时，必须把组合系数化到 $\boldsymbol\alpha_i$ 的系数再比较，不能凭「看起来像三角形」直接下结论。
-4. 求极大无关组时，题目若指定「包含某几个向量」，必须逐一检查这些向量是否真在组内且线性无关，不能只按秩的最大性挑选。
-5. 找「两组基下坐标相同」的向量，本质是解 $(E-B)x=0$；只有当 $|E-B|=0$ 时才有非零解，若算出 $|E-B|\ne0$ 应立刻回查矩阵是否抄错。
+## 总结
+
+求含指定向量的极大线性无关组时，先验证指定组线性无关，再逐个判断其余向量是否属于当前张成空间：属于则删去，不属于则扩充。向量组构造成方阵时可算行列式判断线性无关；证明两组基之间的过渡矩阵，先写清定义 $(eta_1,\dots,eta_n)=(lpha_1,\dots,lpha_n)C$，再对 $(A\mid B)$ 作初等行变换求 $C=A^{-1}B$。求同一向量在两组基下的坐标，可分别解 $Ax=lpha$ 与 $By=lpha$；求在两组基下坐标相同的向量，转化为齐次方程 $(E-B)x=0$ 的非零解。注意过渡矩阵与坐标变换的方向相反。

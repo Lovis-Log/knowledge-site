@@ -1,8 +1,8 @@
 ---
 slug: "37-homework-09"
 title: "第 9 次作业（不定积分、定积分与变限积分）"
-summary: "第 9 次作业的原题与解析：以教师解答为主，覆盖 6 道不定积分、12 道定积分、对称性与周期性、凸性与单调性、变限求导、极限与不等式，并附 4 处勘误与重点说明。"
-updatedAt: "2026-12-26"
+summary: "第 9 次作业的原题与解析：以解答为主，覆盖 6 道不定积分、12 道定积分、对称性与周期性、凸性与单调性、变限求导、极限与不等式，并附 4 处勘误与重点说明。"
+updatedAt: "2026-12-28"
 content_type: "reference"
 group: "homework"
 displayNumber: "09"
@@ -19,7 +19,7 @@ sources:
 
 > 交作业截止时间：**12 月 20 日 23:59**。
 >
-> 每题均附教师解答与重点说明。其中第 1 题（6）、第 7 题（1）教师答案所解题面与原作业不符，第 2 题（7）、第 2 题（10）教师计算有误，均原样保留教师解答并在下方另附更正与原题解答。
+> 每题均附原解答与重点说明。其中第 1 题（6）、第 7 题（1）原答案所解题面与原作业不符，第 2 题（7）、第 2 题（10）原计算有误，均原样保留原解答并在下方另附更正与原题解答。
 
 ## 第 1 题
 
@@ -29,7 +29,7 @@ sources:
 
 ### （1）$\displaystyle\int\dfrac{\mathrm dx}{\sqrt{1+e^x}}$
 
-**教师解答**
+**解答**
 
 令 $t=\sqrt{1+e^x}$，则 $t^2=1+e^x$，$e^x=t^2-1$，且 $2t\,\mathrm dt=e^x\,\mathrm dx=(t^2-1)\,\mathrm dx$，故
 
@@ -57,7 +57,7 @@ $$
 
 ### （2）$\displaystyle\int\dfrac{x}{1+\cos x}\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 由 $1+\cos x=2\cos^2\dfrac{x}{2}$，且 $\mathrm d\left(\tan\dfrac{x}{2}\right)=\dfrac{1}{2}\sec^2\dfrac{x}{2}\,\mathrm dx=\dfrac{\mathrm dx}{1+\cos x}$，分部积分得
 
@@ -85,7 +85,7 @@ $$
 
 ### （3）$\displaystyle\int\dfrac{\mathrm dx}{(x^2+1)(x^2+x)}$
 
-**教师解答**
+**解答**
 
 被积函数分母为 $x(x+1)(x^2+1)$，作部分分式分解：
 
@@ -115,11 +115,11 @@ $$
 > \int\frac{x+1}{x^2+1}\,\mathrm dx=\frac{1}{2}\int\frac{\mathrm d(x^2+1)}{x^2+1}+\int\frac{\mathrm dx}{x^2+1}=\frac{1}{2}\ln(x^2+1)+\arctan x+C_1,
 > $$
 >
-> 乘以 $-\dfrac{1}{2}$ 即得教师解答。不可约二次因子 $x^2+1$ 对应的分子必须设为一次式 $Cx+D$。
+> 乘以 $-\dfrac{1}{2}$ 即得原解答。不可约二次因子 $x^2+1$ 对应的分子必须设为一次式 $Cx+D$。
 
 ### （4）$\displaystyle\int\tan^3 x\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 $$
 \tan^3 x=\tan x(\sec^2 x-1)=\tan x\sec^2 x-\tan x,
@@ -139,7 +139,7 @@ $$
 
 ### （5）$\displaystyle\int\dfrac{\mathrm dx}{2+\sin x}$
 
-**教师解答**
+**解答**
 
 令万能代换 $t=\tan\dfrac{x}{2}$，则 $\sin x=\dfrac{2t}{1+t^2}$，$\mathrm dx=\dfrac{2\,\mathrm dt}{1+t^2}$。于是
 
@@ -159,9 +159,9 @@ $$
 
 ### （6）$\displaystyle\int\dfrac{\mathrm dx}{(1+\sqrt[3]{x})\sqrt x}$
 
-**教师解答**
+**解答**
 
-（注：教师答案将原题分母中的 $\sqrt[3]{x}$ 误写为 $\dfrac{3}{\sqrt{x}}$，以下保留教师原解。）
+（注：原答案将原题分母中的 $\sqrt[3]{x}$ 误写为 $\dfrac{3}{\sqrt{x}}$，以下保留原解。）
 
 令 $t=\sqrt{x}$，则 $\mathrm dx=2t\,\mathrm dt$，于是
 
@@ -177,7 +177,7 @@ $$
 
 > **补充说明**
 >
-> **勘误**：原作业题面为 $\displaystyle\int\dfrac{\mathrm dx}{(1+\sqrt[3]{x})\sqrt{x}}$，而非 $\displaystyle\int\dfrac{\mathrm dx}{\left(1+\dfrac{3}{\sqrt{x}}\right)\sqrt{x}}$。教师解答对其改写后题目的推导本身无误，但与原题不同；原题正确解答见下方补充解答。
+> **勘误**：原作业题面为 $\displaystyle\int\dfrac{\mathrm dx}{(1+\sqrt[3]{x})\sqrt{x}}$，而非 $\displaystyle\int\dfrac{\mathrm dx}{\left(1+\dfrac{3}{\sqrt{x}}\right)\sqrt{x}}$。原解答对其改写后题目的推导本身无误，但与原题不同；原题正确解答见下方补充解答。
 
 > **补充解答**
 >
@@ -207,7 +207,7 @@ $$
 
 ### （1）$\displaystyle\int_1^4 x\sqrt{x^2+4}\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 令 $u=x^2+4$，$\mathrm du=2x\,\mathrm dx$。当 $x=1$ 时 $u=5$，当 $x=4$ 时 $u=20$。
 
@@ -221,7 +221,7 @@ $$
 
 ### （2）$\displaystyle\int_{-2}^{0}\dfrac{2x+4}{x^2+4x+5}\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 令 $u=x^2+4x+5$，$\mathrm du=(2x+4)\,\mathrm dx$。$x=-2$ 时 $u=1$，$x=0$ 时 $u=5$。
 
@@ -235,7 +235,7 @@ $$
 
 ### （3）$\displaystyle\int_1^9 x\sqrt[3]{1-x}\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 令 $t=\sqrt[3]{1-x}$，则 $x=1-t^3$，$\mathrm dx=-3t^2\,\mathrm dt$；$x=1$ 时 $t=0$，$x=9$ 时 $t=-2$。
 
@@ -252,7 +252,7 @@ $$
 
 ### （4）$\displaystyle\int_1^{e^2}\dfrac{\mathrm dx}{x\sqrt{1+\ln x}}$
 
-**教师解答**
+**解答**
 
 令 $u=1+\ln x$，$\mathrm du=\dfrac{\mathrm dx}{x}$。$x=1$ 时 $u=1$，$x=e^2$ 时 $u=3$。
 
@@ -266,7 +266,7 @@ $$
 
 ### （5）$\displaystyle\int_{-\dfrac{\pi}{2}}^{\dfrac{\pi}{2}}\sqrt{\cos\theta-\cos^3\theta}\,\mathrm d\theta$
 
-**教师解答**
+**解答**
 
 被积函数为偶函数，且
 
@@ -292,7 +292,7 @@ $$
 
 ### （6）$\displaystyle\int_2^3\dfrac{e^{\dfrac{1}{x}}}{x^2}\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 令 $u=\dfrac{1}{x}$，$\mathrm du=-\dfrac{\mathrm dx}{x^2}$。$x=2$ 时 $u=\dfrac{1}{2}$，$x=3$ 时 $u=\dfrac{1}{3}$。
 
@@ -306,7 +306,7 @@ $$
 
 ### （7）$\displaystyle\int_0^\pi(\cos\theta+1)^5\,\mathrm d\theta$
 
-**教师解答**
+**解答**
 
 由 $1+\cos\theta=2\cos^2\dfrac{\theta}{2}$，令 $u=\dfrac{\theta}{2}$，则
 
@@ -322,7 +322,7 @@ $$
 
 > **补充说明**
 >
-> **勘误**：教师原解在换元这一步把外系数算大了一倍。由 $2^5=32$ 及 $u=\dfrac{\theta}{2}$ 得 $\mathrm d\theta=2\,\mathrm du$，外系数应为 $32\times 2=64$，而非 $128$：
+> **勘误**：原解在换元这一步把外系数算大了一倍。由 $2^5=32$ 及 $u=\dfrac{\theta}{2}$ 得 $\mathrm d\theta=2\,\mathrm du$，外系数应为 $32\times 2=64$，而非 $128$：
 >
 > $$
 > I=32\cdot 2\int_0^{\frac{\pi}{2}}\cos^{10}u\,\mathrm du
@@ -335,7 +335,7 @@ $$
 
 ### （8）$\displaystyle\int_{-\dfrac{\pi}{2}}^{\dfrac{\pi}{2}}\dfrac{e^x}{1+e^x}\sin^4 x\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 记该积分为 $I$。作代换 $x\mapsto -x$，得
 
@@ -365,7 +365,7 @@ $$
 
 ### （9）$\displaystyle\int_0^a\sqrt{\dfrac{a-x}{a+x}}\,\mathrm dx$（$x=a\sin t$）
 
-**教师解答**
+**解答**
 
 令 $x=a\sin t$，$\mathrm dx=a\cos t\,\mathrm dt$；$x=0$ 时 $t=0$，$x=a$ 时 $t=\dfrac{\pi}{2}$。在 $\left[0,\dfrac{\pi}{2}\right]$ 上
 
@@ -391,7 +391,7 @@ $$
 
 ### （10）$\displaystyle\int_0^1\dfrac{\ln(1+x)}{(2-x)^2}\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 分部积分：令 $u=\ln(1+x)$，$\mathrm dv=\dfrac{\mathrm dx}{(2-x)^2}$，则 $v=\dfrac{1}{2-x}$。
 
@@ -419,7 +419,7 @@ $$
 
 > **补充说明**
 >
-> **勘误**：教师原解在计算第二项定积分时漏算了 $x=0$ 处的下限取值。逐项代入上下限：
+> **勘误**：原解在计算第二项定积分时漏算了 $x=0$ 处的下限取值。逐项代入上下限：
 >
 > - $x=1$ 时：$-\ln(2-1)+\ln(1+1)=-\ln 1+\ln 2=\ln 2$；
 > - $x=0$ 时：$-\ln(2-0)+\ln(1+0)=-\ln 2+\ln 1=-\ln 2$。
@@ -440,7 +440,7 @@ $$
 
 ### （11）$\displaystyle\int_0^{\dfrac{1}{2}} x\ln\dfrac{1+x}{1-x}\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 分部积分：令 $u=\ln\dfrac{1+x}{1-x}$，$\mathrm dv=x\,\mathrm dx$，则 $v=\dfrac{x^2}{2}$，且 $u'=\dfrac{1}{1+x}+\dfrac{1}{1-x}=\dfrac{2}{1-x^2}$。
 
@@ -472,7 +472,7 @@ $$
 
 ### （12）$\displaystyle\int_0^2\dfrac{\mathrm dx}{\sqrt{|x^2-1|}}$
 
-**教师解答**
+**解答**
 
 以 $x=1$ 为分界分段：
 
@@ -510,7 +510,7 @@ $$
 
 ### （1）$\displaystyle\int_0^{\dfrac{\pi}{2}}f(\sin x)\,\mathrm dx=\int_0^{\dfrac{\pi}{2}}f(\cos x)\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 设 $f(x)\in C[0,\pi]$。令 $t=\dfrac{\pi}{2}-x$，则
 
@@ -530,7 +530,7 @@ $$
 
 ### （2）$\displaystyle\int_0^\pi xf(\sin x)\,\mathrm dx=\dfrac{\pi}{2}\int_0^\pi f(\sin x)\,\mathrm dx$，并由此计算 $\displaystyle\int_0^\pi\dfrac{x\sin x}{1+\cos^2 x}\,\mathrm dx$
 
-**教师解答**
+**解答**
 
 令 $t=\pi-x$，则
 
@@ -578,7 +578,7 @@ $$
 
 设 $f(x)$ 是以 $T$ 为周期的连续函数，证明积分 $\displaystyle\int_a^{a+T}f(x)\,\mathrm dx$ 的值与 $a$ 无关。
 
-**教师解答**
+**解答**
 
 设 $f(x)$ 是以 $T$ 为周期的连续函数。记
 
@@ -634,7 +634,7 @@ $$
 \int_a^b f(x)\,\mathrm dx\ge f\left(\frac{a+b}{2}\right)(b-a).
 $$
 
-**教师解答**
+**解答**
 
 设 $f(x)\in C[a,b]$ 为下凸（凸）函数。由积分形式的 Jensen 不等式，对区间上的平均点 $\bar{x}=\dfrac{a+b}{2}$ 有
 
@@ -684,7 +684,7 @@ $$
 \int_a^b xf(x)\,\mathrm dx\ge\frac{a+b}{2}\int_a^b f(x)\,\mathrm dx.
 $$
 
-**教师解答**
+**解答**
 
 设 $f(x)\in C[a,b]$ 单调增加，记 $c=\dfrac{a+b}{2}$。考虑
 
@@ -754,9 +754,9 @@ $$
 
 ### （1）设 $f(x)$ 连续，$F(x)=\displaystyle\int_{\dfrac{1}{x}}^{\ln x}f(t)\,\mathrm dt$，求 $F'(x)$
 
-**教师解答**
+**解答**
 
-（注：教师答案将原题误写为 $F(x)=\displaystyle\int_1^x\ln x\,f(t)\,\mathrm dx$，且该行积分微元排为 $\mathrm dx$，下文仍按 $\mathrm dt$ 书写；以下保留教师原解。）
+（注：原答案将原题误写为 $F(x)=\displaystyle\int_1^x\ln x\,f(t)\,\mathrm dx$，且该行积分微元排为 $\mathrm dx$，下文仍按 $\mathrm dt$ 书写；以下保留原解。）
 
 被积表达式中 $\ln x$ 与积分变量 $t$ 无关，可提出积分号：
 
@@ -772,7 +772,7 @@ $$
 
 > **补充说明**
 >
-> **勘误**：原作业题面为上下限均含 $x$ 的变限积分 $F(x)=\displaystyle\int_{\dfrac{1}{x}}^{\ln x}f(t)\,\mathrm dt$，并非 $\displaystyle\int_1^x\ln x\,f(t)\,\mathrm dt$。教师解答对其误写后的函数求导本身无误；原题正确解答见下方补充解答。
+> **勘误**：原作业题面为上下限均含 $x$ 的变限积分 $F(x)=\displaystyle\int_{\dfrac{1}{x}}^{\ln x}f(t)\,\mathrm dt$，并非 $\displaystyle\int_1^x\ln x\,f(t)\,\mathrm dt$。原解答对其误写后的函数求导本身无误；原题正确解答见下方补充解答。
 
 > **补充解答**
 >
@@ -790,7 +790,7 @@ $$
 
 ### （2）求 $\displaystyle\dfrac{\mathrm d}{\mathrm dx}\int_a^b\sin x^2\,\mathrm dx$；$\displaystyle\dfrac{\mathrm d}{\mathrm da}\int_a^b\sin x^2\,\mathrm dx$；$\displaystyle\dfrac{\mathrm d}{\mathrm db}\int_a^b\sin x^2\,\mathrm dx$（本题考察变量符号的理解）
 
-**教师解答**
+**解答**
 
 - 视 $a,b$ 为常数，被积函数 $\sin x^2$ 与求导变量无关，故
   $$
@@ -813,7 +813,7 @@ $$
 
 ### （3）$\displaystyle\dfrac{\mathrm d}{\mathrm dx}\left(\int_0^{x^2}tf(t-x)\,\mathrm dt\right)$，其中 $f(x)$ 为连续函数（本题需通过换元法消去被积函数中 $x$）
 
-**教师解答**
+**解答**
 
 先换元消去被积函数中的 $x$。令 $u=t-x$，则 $t=u+x$，$\mathrm dt=\mathrm du$；$t=0$ 时 $u=-x$，$t=x^2$ 时 $u=x^2-x$。于是
 
@@ -838,13 +838,13 @@ $$
 
 > **补充说明**
 >
-> **展开教师的一步求导**：若只用一元变限积分求导公式，可先将 $G(x)$ 拆成不含参变量 $x$ 的两项：
+> **展开原解答中的一步求导**：若只用一元变限积分求导公式，可先将 $G(x)$ 拆成不含参变量 $x$ 的两项：
 >
 > $$
 > G(x)=\int_{-x}^{x^2-x}uf(u)\,\mathrm du+x\int_{-x}^{x^2-x}f(u)\,\mathrm du.
 > $$
 >
-> 第一项直接求导得 $(x^2-x)(2x-1)f(x^2-x)-xf(-x)$；第二项按乘积法则求导得 $\displaystyle\int_{-x}^{x^2-x}f(u)\,\mathrm du+x(2x-1)f(x^2-x)+xf(-x)$。两项相加时 $-xf(-x)$ 与 $+xf(-x)$ 相互抵消，$(x^2-x)+x=x^2$，正好解释了教师解答中的合并结果。
+> 第一项直接求导得 $(x^2-x)(2x-1)f(x^2-x)-xf(-x)$；第二项按乘积法则求导得 $\displaystyle\int_{-x}^{x^2-x}f(u)\,\mathrm du+x(2x-1)f(x^2-x)+xf(-x)$。两项相加时 $-xf(-x)$ 与 $+xf(-x)$ 相互抵消，$(x^2-x)+x=x^2$，正好解释了原解答中的合并结果。
 
 ## 第 8 题
 
@@ -854,7 +854,7 @@ $$
 
 ### （1）$\displaystyle\lim_{x\to+\infty}\dfrac{\int_0^x(\arctan t)^2\,\mathrm dt}{\sqrt{x^2+1}}$
 
-**教师解答**
+**解答**
 
 由洛必达法则，
 
@@ -868,7 +868,7 @@ $$
 
 ### （2）$\displaystyle\lim_{x\to+\infty}\dfrac{\int_1^x\sqrt{t+\dfrac{1}{t}}\,\mathrm dt}{x\sqrt x}$
 
-**教师解答**
+**解答**
 
 由洛必达法则，
 
@@ -882,7 +882,7 @@ $$
 
 ### （3）$\displaystyle\lim_{n\to\infty}\dfrac{1^p+2^p+\cdots+n^p}{n^{p+1}}$（$p\ge 1$）
 
-**教师解答**
+**解答**
 
 化为黎曼和：
 
@@ -896,7 +896,7 @@ $$
 
 ### （4）$\displaystyle\lim_{n\to\infty}\left(\dfrac{1}{n+1}+\dfrac{1}{n+2}+\cdots+\dfrac{1}{n+n}\right)$
 
-**教师解答**
+**解答**
 
 $$
 \sum_{k=1}^n\frac{1}{n+k}=\frac{1}{n}\sum_{k=1}^n\frac{1}{1+\frac{k}{n}}\longrightarrow\int_0^1\frac{\mathrm dx}{1+x}=\ln 2.
@@ -908,7 +908,7 @@ $$
 
 ### （5）$\displaystyle\lim_{x\to 0}\dfrac{\int_0^x tf(x^2-t^2)\,\mathrm dt}{x^4}$，其中 $f(x)$ 在 $x=0$ 的某邻域内连续，且 $f(0)=0$，$f'(0)=1$
 
-**教师解答**
+**解答**
 
 令 $u=x^2-t^2$，$\mathrm du=-2t\,\mathrm dt$，则
 
@@ -940,7 +940,7 @@ $$
 \int_0^1\left[f'(x)\right]^2\,\mathrm dx\ge 1.
 $$
 
-**教师解答**
+**解答**
 
 设 $f(x)$ 在 $[0,1]$ 上有连续导函数，且 $f(1)-f(0)=1$。由柯西–施瓦茨不等式，
 
@@ -978,7 +978,7 @@ $$
 
 在 $(0,+\infty)$ 内为单调增加的函数。
 
-**教师解答**
+**解答**
 
 设 $f(x)\in C[0,+\infty)$，且 $f(x)>0$。记
 
@@ -1011,3 +1011,9 @@ $$
 > **关键手法与直觉**：分子表面上是两个变上限积分之差，提取公因子 $f(x)$ 后再把与 $t$ 无关的 $x$ 放回积分号内，合并成单一积分 $\displaystyle\int_0^x(x-t)f(t)\,\mathrm dt$，被积函数在 $[0,x)$ 上严格为正且连续，符号立判（物理上，$F(x)$ 正是密度为 $f(t)>0$ 的细杆 $[0,x]$ 的质心位置，右端不断加质量，质心自然严格右移）。
 >
 > **易错点**：分母严格为正依赖 $f$ 连续且恒正；对分子积分求导时，$\dfrac{\mathrm d}{\mathrm dx}\displaystyle\int_0^x tf(t)\,\mathrm dt=xf(x)$，不要误写成 $tf(t)$。
+
+> **理解关键**　判断积分之商的导数符号时，先把端点值乘区间长度写成常函数的积分，就可以在同一区间比较被积函数。
+
+## 总结
+
+不定积分先看被积函数的结构：复合函数的导数痕迹用凑微分，含 $\sqrt[n]{x}$ 或 $\sqrt{x}$ 的混合根式取各根指数的最小公倍数换元，三角有理式可用半角代换。定积分换元必须同步换上下限，并检查换元是否可逆；分部积分把边界项与剩余积分分开写，代入上下限时尤其注意下限不为零。对称区间先利用奇偶性或 $x\mapsto a-x$ 的对称性；周期函数先拆出一个完整周期再处理剩余区间。反常积分先在有限截断上计算，再对每段分别取极限，只有各段都收敛才能相加。变限积分求导先辨认积分变量，若积分限或被积式含参变量，先换元把它化为标准形式。证明积分不等式或单调性时，构造差函数、求导并判断符号；使用积分中值定理或柯西不等式前核对连续与可积条件。

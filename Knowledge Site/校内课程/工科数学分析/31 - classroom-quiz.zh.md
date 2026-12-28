@@ -1,8 +1,8 @@
 ---
 slug: "31-classroom-quiz"
 title: "课堂测验（极限、连续与微分）"
-summary: "2026 年 11 月课堂测验，共 9 题，附教师解答和关键推导。"
-updatedAt: "2026-12-22"
+summary: "2026 年 11 月课堂测验，共 9 题，附解答和关键推导。"
+updatedAt: "2026-12-28"
 content_type: "reference"
 group: "homework"
 displayNumber: "测验"
@@ -23,7 +23,7 @@ sources:
 
 **原题**：写出 $\lim_{x\to\infty}f(x)=A$ 的 $\varepsilon$ 语言表述。
 
-**教师答案**
+**解答**
 
 $$
 \forall\varepsilon>0,\quad \exists X>0:\qquad |x|>X\ \Longrightarrow\ |f(x)-A|<\varepsilon .
@@ -38,7 +38,7 @@ $$
 
 **原题**：设 $[x]$ 表示不超过 $x$ 的最大整数，则函数 $f(x)=[\sin x]$ 在 $(0,2\pi)$ 内的全体间断点为 $\underline{\qquad}$，它们分别是 $\underline{\qquad}$ 间断点、$\underline{\qquad}$ 间断点。
 
-**教师答案**
+**解答**
 
 $$
 x_1=\frac{\pi}{2},\qquad x_2=\pi,
@@ -66,7 +66,7 @@ $$
 > \lim_{x\to\pi^-}f(x)=0,\qquad \lim_{x\to\pi^+}f(x)=-1,
 > $$
 >
-> 左右极限都存在但不相等，故 $x=\pi$ 是跳跃间断点。按右极限减左极限计算，跃度为 $-1-0=-1$。
+> 这里 $f(\pi)=\lfloor 0\rfloor=0$。左右极限都存在但不相等，故 $x=\pi$ 是跳跃间断点。按右极限减左极限计算，跃度为 $-1-0=-1$。
 >
 > 其余各点处 $f$ 在某个邻域内取常值，因而连续：$x\in\left(0,\dfrac{\pi}{2}\right)\cup\left(\dfrac{\pi}{2},\pi\right)$ 时 $f(x)\equiv0$，$x\in(\pi,2\pi)$ 时 $f(x)\equiv-1$。特别地 $x=\dfrac{3\pi}{2}$ 处 $\sin x=-1$，而它两侧的 $\sin x$ 都略大于 $-1$，取整仍为 $-1$，函数值不变，所以 $f$ 在该点连续。因此间断点恰为 $x=\dfrac{\pi}{2}$ 与 $x=\pi$ 两点。
 
@@ -75,7 +75,7 @@ $$
 
 **原题**：设 $x=a\cos t$，$y=b\sin t$，则 $\dfrac{d^2y}{dx^2}=\underline{\qquad}$。
 
-**教师答案**
+**解答**
 
 $$
 \frac{d^2y}{dx^2}=-\frac{b}{a^2\sin^3t}\qquad (a\ne0,\ \sin t\ne0).
@@ -100,7 +100,7 @@ $$
 
 **原题**：写出函数 $\sqrt{1+x}$ 在 $x=0$ 点的泰勒公式。
 
-**教师答案**
+**解答**
 
 $$
 \sqrt{1+x}=1+\frac12x-\frac18x^2+\frac1{16}x^3+o(x^3),\qquad x\to0.
@@ -108,7 +108,7 @@ $$
 
 > **补充解答**
 >
-> 由 $(1+x)^\alpha=\sum\limits_{k=0}^{n}\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}x^k+o(x^n)$ 取 $\alpha=\dfrac12$、$n=3$，前三项系数为
+> 由 $(1+x)^\alpha=\sum\limits_{k=0}^{n}\dfrac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}x^k+o(x^n)$ 取 $\alpha=\dfrac12$、$n=3$，前三项系数为
 >
 > $$
 > \frac12,\qquad \frac{\frac12\left(-\frac12\right)}{2!}=-\frac18,\qquad
@@ -123,7 +123,7 @@ $$
 \lim_{n\to\infty}\sqrt[n]{\sin^21+\sin^22+\cdots+\sin^2n}=\ \underline{\qquad}.
 $$
 
-**教师答案**：$1$。
+**解答**：$1$。
 
 > **补充解答**
 >
@@ -167,9 +167,9 @@ $$
 \lim_{x\to0}\left[\frac{(1+x)^{\frac1x}}{e}\right]^{\frac1x}.
 $$
 
-**教师解答**
+**解答**
 
-记 $f(x)=\left[\dfrac{(1+x)^{\frac{1}{x}}}{e}\right]^{\dfrac1x}$，则
+记 $f(x)=\left[\dfrac{(1+x)^{\dfrac{1}{x}}}{e}\right]^{\dfrac1x}$，则
 
 $$
 \ln f(x)=\frac1x\ln\frac{(1+x)^{\frac{1}{x}}}{e}=\frac{\ln(1+x)-x}{x^2}.
@@ -204,7 +204,7 @@ $$
 
 收敛。
 
-**教师解答（校正原答案中的求和下标）**
+**解答**（校正原答案中的求和下标）
 
 对 $n,p\ge1$，两项相减只留下从 $n+1$ 到 $n+p$ 的尾和。
 
@@ -227,7 +227,7 @@ $$
 
 **原题**：证明函数 $f(x)=\sqrt{x}$ 在区间 $[0,+\infty)$ 上一致连续。
 
-**教师证明一（补齐拼接条件）**
+**证明**（补齐拼接条件）
 
 $\sqrt{x}$ 在 $[0,2]$ 上连续，由 Cantor 定理在这个闭区间上一致连续。给定 $\varepsilon>0$，记这一步得到的距离阈值为 $\delta_0$。在 $[1,+\infty)$ 上，利用平方差可得
 
@@ -239,7 +239,7 @@ $$
 
 取 $\delta=\min\{1,2\varepsilon,\delta_0\}$。若 $x_1,x_2\ge0$ 且 $|x_2-x_1|<\delta$，则两点同落在 $[0,2]$ 或 $[1,+\infty)$ 中。对应的不等式都给出 $|\sqrt{x_2}-\sqrt{x_1}|<\varepsilon$。
 
-**教师证明二（补齐端点）**
+**证明**（补齐端点）
 
 设 $x_2\ge x_1\ge0$。由 $(\sqrt{x_1}+\sqrt{x_2-x_1})^2\ge x_2$，得 $|\sqrt{x_2}-\sqrt{x_1}|\le\sqrt{|x_2-x_1|}$。取 $\delta=\varepsilon^2$ 即可在 $[0,+\infty)$ 上得到一致连续。
 
@@ -258,7 +258,7 @@ $$
 
 **（1）证明数列收敛到零**
 
-**教师证明**
+**证明**
 
 易见数列 $\{a_n\}$ 单调递减，且有下界 $0$，所以 $\lim\limits_{n\to\infty}a_n$ 存在，记 $\lim\limits_{n\to\infty}a_n=a\in[0,1]$。
 
@@ -270,7 +270,7 @@ $$
 
 **（2）求缩放后的极限**
 
-**教师解答（用 Stolz 定理，过程也蕴含极限存在性）**
+**解答**（用 Stolz 定理，过程也蕴含极限存在性）
 
 先求
 
@@ -304,3 +304,9 @@ $$
 ![课堂测验填空第 2 题与计算第 4 题综合图解：左栏绘制取整函数 floor(sin x) 在 (0,2π) 上的阶梯图像，标出 x=π/2 可去间断点、x=π 跳跃间断点（跃度 −1）以及 x=3π/2 连续点；右栏绘制正弦迭代数列 aₙ 缓慢趋零与缩放序列 √n·aₙ 渐近逼近 √3≈1.732 的精确数值曲线](/images/math-ma-lectures/31-quiz-floor-sinx-and-sine-iter.svg)
 
 *图：左栏对照参考正弦虚线核对为何 x=3π/2 处取整不变因而是连续点；右栏观察 n=1..40 的数值轨迹，直观看到 Stolz 定理如何捕捉 aₙ ~ √(3/n) 的精确衰减阶。*
+
+> **理解关键**　迭代式两端同时取极限，需要先证明极限存在。只解出不动点，还无法排除振荡。
+
+## 总结
+
+判断题干中的量词是极限题的第一关：$\varepsilon$-$\delta$ 定义要求对每个正数 $\varepsilon$ 找到正数 $\delta$，且 $x$ 落在去心邻域内；$x\to\infty$ 则使用 $|x|>X$。分段或取整函数先逐段化简，再单独计算分界点处的左右极限与函数值；跳跃间断点与可去间断点的区别正在于左右极限是否相等。参数方程求二阶导时，记住除以 $x'(t)$，并写明 $x'(t)\ne0$ 的条件。一致连续可用“分段拼接”或“全局不等式估计”，前者必须保证分界附近的两点落入同一段。迭代数列先证明单调有界或压缩，再对递推式取极限；Stolz 定理使用前核对分母严格递增趋于无穷，等价无穷小只能替换乘除因子。

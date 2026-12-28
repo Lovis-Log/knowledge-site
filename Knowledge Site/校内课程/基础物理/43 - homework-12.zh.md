@@ -417,7 +417,7 @@ sources: [{"kind": "article", "title": "12 热力学第一定律习题.pdf", "ur
 >
 > $$
 >
-> （2）平衡时 $pS=p_0 S+mg$，故 $p\approx1.04\times10^5\ \mathrm{Pa}$。代入上一步的近似值，$\Delta V=\dfrac{A}{p}\approx1.42\times10^{-2}\ \mathrm{m^3}$。
+> （2）活塞平衡时 $pS=p_0 S+mg$。取 $g=9.8\ \mathrm{m/s^2}$，得 $p=1.0392\times10^5\ \mathrm{Pa}$。保留中间精度，$\Delta V=\dfrac{A}{p}\approx1.43\times10^{-2}\ \mathrm{m^3}$。
 >
 > （3）氮气按刚性双原子气体处理，$\Delta U=\dfrac52\nu R\Delta T\approx3.7\times10^3\ \mathrm J$。
 
@@ -427,7 +427,7 @@ sources: [{"kind": "article", "title": "12 热力学第一定律习题.pdf", "ur
 
 > **理解关键**　汽缸问题先看活塞受力：大气压和活塞重力一起向下压着气体，所以气体压强是 $p_0+\dfrac{mg}{S}$，不是大气压 $p_0$。只要活塞上负载不变、缓慢移动，气体就是等压过程；等压过程的功 $A=p\Delta V=\nu R\Delta T$ 与内能 $\Delta U=\nu C_{V,m}\Delta T$ 都能用，但氮气是双原子分子，$C_{V,m}=\dfrac{5}{2}R$。
 
-> **易错点**　气体在等压下升温，计算内能增量仍要用 $C_{V,m}$。图中保留中间数值到最后再舍入，体积增量为 $1.43\times10^{-2}\ \mathrm{m^3}$，与详解的差别来自中间舍入。
+> **易错点**　计算内能增量仍用 $C_{V,m}$。详解先把功和压强分别舍入为 $1480\ \mathrm J$ 和 $104000\ \mathrm{Pa}$，体积增量写成 $1.42\times10^{-2}\ \mathrm{m^3}$。
 
 ### 题目 12 · 计算题 2
 
@@ -580,9 +580,7 @@ $1\ \mathrm{mol}$ 单原子分子的理想气体，在 $P$—$V$ 图上完成由
 >
 > （2）$-13\ ^\circ\mathrm{C}$ 要换算成 $260\ \mathrm{K}$（取 $0\ ^\circ\mathrm{C}=273\ \mathrm{K}$）；
 >
-> （3）第
->
-> （2）问的 $2.09\times10^2\ \mathrm{J/s}$ 是每秒从冷冻室取走的热量，不是电功率；电功率 $P=\dfrac{q_2}{\omega}$ 是取热速率的 $\dfrac{1}{6.5}$；
+> （3）每秒取热 $209\ \mathrm J$ 表示制冷量随时间的变化率。输入电功率还须除以制冷系数，得到 $32.2\ \mathrm W$。
 >
 > （4）由 $Q_1=Q_2+A\approx2.41\times10^5\ \mathrm{J}$ 可顺便核对向房间放出的热量，题目不要求。
 

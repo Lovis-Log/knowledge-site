@@ -34,9 +34,9 @@ export interface BlockquoteCardMeta {
 
 // Key takeaways, pitfalls, patterns, expressions, and notices (optionally carrying a subtitle via `：` or `（...）`).
 const KEY_TAKEAWAY_LABELS =
-  /^(?:关键结论|理解关键|核心结论|核心要点|核心观点|核心框架|核心判断|要点|阅读提醒|参数题的通用原则|Key takeaway|Key conclusion|Core insight|Core principle|Core framework|Takeaway)(?:$|\s*[：:]|\s*[（(])/i;
+  /^(?:关键结论|理解关键|核心结论|核心要点|核心观点|核心框架|核心判断|要点|总结|小结|本章小结|阅读提醒|参数题的通用原则|Key takeaway|Key conclusion|Core insight|Core principle|Core framework|Takeaway|Summary|Recap)(?=$|\s*[：:]|\s*[（(]|\u3000)/i;
 const PITFALL_LABELS =
-  /^(?:易错点|易混点|注意|常见误区|避坑|边界与局限|原参考程序与题意不符之处|Pitfall|Common pitfall|Common mistake|Caution|Watch out|Limitation)(?:$|\s*[：:]|\s*[（(])/i;
+  /^(?:易错点|易混点|注意|常见误区|常见错误|避坑|边界与局限|原参考程序与题意不符之处|Pitfall|Common pitfall|Common mistake|Caution|Watch out|Limitation)(?=$|\s*[：:]|\s*[（(]|\u3000)/i;
 const PATTERN_LABELS =
   /^(?:架构对比|设计模式|设计原则|核心\s*Trade-?off|关键权衡|工程实践|工作流模式|决策原则|Architecture comparison|Design pattern|Design principle|Key trade-?off|Trade-?off|Engineering pattern|Workflow pattern)(?:$|\s*[：:]|\s*[（(])/i;
 const EXPRESSION_LABELS =
@@ -77,9 +77,104 @@ function theoremPropertyKind(value: string): "theorem" | "property" | undefined 
   return undefined;
 }
 
-// Proof blockquotes (`补充证明` / `另证`, optionally followed by punctuation or parenthetical note).
-// Deliberately does NOT match `证明` or `补充证明与说明`.
-const PROOF_BLOCKQUOTE_LABELS = /^(?:补充证明|另证)(?:$|\s*[：:]|\s*[（(])/;
+// Proof blockquotes (`补充证明` / `另证` / legacy instructor proofs / AI supplements,
+// optionally followed by punctuation or parenthetical note). Deliberately does NOT
+// match bare `证明` or `补充证明与说明`.
+const PROOF_BLOCKQUOTE_LABELS =
+  /^(?:补充证明|另证|(?:教师|老师|课件|教材)\s*证明(?:[一二三四五六七八九十\d]+)?|AI\s*补充\s*证明|(?:AI[\s-]*)?supplement(?:al|ary)?\s+proof|(?:Instructor(?:['’]s)?|Teacher(?:['’]s)?|Lecturer(?:['’]s)?|Slide|Textbook)\s+proofs?)(?=$|\s*[：:]|\s*[（(]|\s)/i;
+
+// Older notes used source-qualified labels (`教师解答`, `教师证明`, `课件解答`,
+// `教材答案`, ...), while AI-written supplements carry `AI补充` / `AI 补充解答`.
+// Recognise both families everywhere and render neutral fold labels: 解答 / 证明,
+// except supplemental labels, which keep 「补充」 (and English equivalents).
+interface FoldLabelMatch {
+  meta: CampusFoldMeta;
+  label: string;
+}
+
+function legacyLabelBoundary(rest: string): boolean {
+  return !rest || /^[\s　A-Da-d：:.。，,；;（(、\-—]/.test(rest);
+}
+
+function legacyOrAiFoldMeta(value: string): FoldLabelMatch | undefined {
+  const input = value.trim();
+  if (!input) return undefined;
+
+  const result = (meta: CampusFoldMeta, label: string): FoldLabelMatch => ({ meta, label });
+
+  const solution = (label: string) => result({ zh: "解答", en: "Solution", kind: "solution" }, label);
+  const proof = (label: string) => result({ zh: "证明", en: "Proof", kind: "proof" }, label);
+  const alternative = (label: string) =>
+    result({ zh: "另解", en: "Alternative solution", kind: "solution" }, label);
+
+  // Legacy instructor / slide / textbook markers (Chinese).
+  let match = /^(?:教师|老师|课件|教材)\s*(?:解答|答案|题解)/.exec(input);
+  if (match && legacyLabelBoundary(input.slice(match[0].length))) return solution(match[0].trim());
+
+  match = /^(?:教师|老师|课件|教材)\s*(?:证明|证法)(?:[一二三四五六七八九十\d]+)?/.exec(input);
+  if (match && legacyLabelBoundary(input.slice(match[0].length))) return proof(match[0].trim());
+
+  match = /^(?:教师|老师)\s*另解/.exec(input);
+  if (match && legacyLabelBoundary(input.slice(match[0].length))) return alternative(match[0].trim());
+
+  match = /^(?:教师|老师)\s*另证/.exec(input);
+  if (match && legacyLabelBoundary(input.slice(match[0].length))) {
+    return result({ zh: "另证", en: "Alternative proof", kind: "proof" }, match[0].trim());
+  }
+
+  // AI supplements (Chinese): keep 「补充」 in the displayed label.
+  match = /^(?:AI|人工智能)\s*补充\s*(?:证明|证)/i.exec(input);
+  if (match && legacyLabelBoundary(input.slice(match[0].length))) {
+    return result({ zh: "补充证明", en: "Supplemental proof", kind: "proof" }, match[0].trim());
+  }
+  match = /^(?:AI|人工智能)\s*补充\s*(?:解析|分析)/i.exec(input);
+  if (match && legacyLabelBoundary(input.slice(match[0].length))) {
+    return result({ zh: "补充解析", en: "Supplemental analysis", kind: "analysis" }, match[0].trim());
+  }
+  match = /^(?:AI|人工智能)\s*补充\s*(?:解答|答案|求解|解)/i.exec(input);
+  if (match && legacyLabelBoundary(input.slice(match[0].length))) {
+    return result({ zh: "补充解答", en: "Supplemental solution", kind: "solution" }, match[0].trim());
+  }
+  match = /^(?:AI|人工智能)\s*补充/i.exec(input);
+  if (match && legacyLabelBoundary(input.slice(match[0].length))) {
+    return result({ zh: "补充", en: "Supplement", kind: "solution" }, match[0].trim());
+  }
+
+  // Legacy instructor / slide / textbook markers (English).
+  match = /^(?:Instructor(?:['’]s)?|Teacher(?:['’]s)?|Lecturer(?:['’]s)?|Slide|Textbook)\s+(?:worked\s+)?(?:solutions?|answers?)/i.exec(input);
+  if (match && legacyLabelBoundary(input.slice(match[0].length))) return solution(match[0].trim());
+
+  match = /^(?:Instructor(?:['’]s)?|Teacher(?:['’]s)?|Lecturer(?:['’]s)?|Slide|Textbook)\s+proofs?/i.exec(input);
+  if (match && legacyLabelBoundary(input.slice(match[0].length))) return proof(match[0].trim());
+
+  match = /^(?:Instructor(?:['’]s)?|Teacher(?:['’]s)?)\s+(?:alternative|alternate)\s+solutions?/i.exec(input);
+  if (match && legacyLabelBoundary(input.slice(match[0].length))) return alternative(match[0].trim());
+
+  match = /^(?:Instructor(?:['’]s)?|Teacher(?:['’]s)?)\s+(?:alternative|alternate)\s+proofs?/i.exec(input);
+  if (match && legacyLabelBoundary(input.slice(match[0].length))) {
+    return result({ zh: "另证", en: "Alternative proof", kind: "proof" }, match[0].trim());
+  }
+
+  // Supplemental / AI supplements (English): keep "Supplemental"/"Supplement".
+  match = /^(?:AI[\s-]*)?supplement(?:al|ary)?\s+proofs?/i.exec(input);
+  if (match && legacyLabelBoundary(input.slice(match[0].length))) {
+    return result({ zh: "补充证明", en: "Supplemental proof", kind: "proof" }, match[0].trim());
+  }
+  match = /^(?:AI[\s-]*)?supplement(?:al|ary)?\s+(?:solutions?|answers?)/i.exec(input);
+  if (match && legacyLabelBoundary(input.slice(match[0].length))) {
+    return result({ zh: "补充解答", en: "Supplemental solution", kind: "solution" }, match[0].trim());
+  }
+  match = /^(?:AI[\s-]*)?supplement(?:al|ary)?\s+(?:analys[ie]s|explanation)/i.exec(input);
+  if (match && legacyLabelBoundary(input.slice(match[0].length))) {
+    return result({ zh: "补充解析", en: "Supplemental analysis", kind: "analysis" }, match[0].trim());
+  }
+  match = /^AI[\s-]*supplement(?:al|ary)?/i.exec(input);
+  if (match && legacyLabelBoundary(input.slice(match[0].length))) {
+    return result({ zh: "补充", en: "Supplement", kind: "solution" }, match[0].trim());
+  }
+
+  return undefined;
+}
 
 export function noteEmphasis(label: string): NoteEmphasis | undefined {
   const value = label.trim();
@@ -177,20 +272,25 @@ export function classifyBlockquote(label: string): BlockquoteCardMeta {
 export function campusBlockquoteFold(label: string): CampusFoldMeta | undefined {
   const value = label.trim();
   if (!value) return undefined;
+  const legacy = legacyOrAiFoldMeta(value);
+  if (legacy) return legacy.meta;
   if (/^补充证明(?:$|\s*[：:]|\s*[（(])/.test(value)) {
     return { zh: "补充证明", en: "Supplemental proof", kind: "proof" };
   }
   if (/^另证(?:$|\s*[：:]|\s*[（(])/.test(value)) {
     return { zh: "另证", en: "Alternative proof", kind: "proof" };
   }
+  if (/^另解(?:$|\s*[：:]|\s*[（(])/.test(value)) {
+    return { zh: "另解", en: "Alternative solution", kind: "solution" };
+  }
   if (/^补充解答(?:$|\s*[：:]|\s*[（(])/.test(value)) {
     return { zh: "补充解答", en: "Supplemental solution", kind: "solution" };
   }
   if (/^教师解答(?:$|\s*[：:]|\s*[（(])/.test(value)) {
-    return { zh: "教师解答", en: "Instructor solution", kind: "solution" };
+    return { zh: "解答", en: "Solution", kind: "solution" };
   }
   if (/^课件解答(?:$|\s*[：:]|\s*[（(])/.test(value)) {
-    return { zh: "课件解答", en: "Slide solution", kind: "solution" };
+    return { zh: "解答", en: "Solution", kind: "solution" };
   }
   if (/^(?:证明|推导)(?:$|\s*[：:]|\s*[（(])/.test(value)) {
     return value.startsWith("推导")
@@ -279,11 +379,16 @@ function variantFold(value: string, wholeLabel: boolean): { meta: CampusFoldMeta
 export function campusProseFold(label: string): CampusFoldMeta | undefined {
   const value = label.trim();
   if (!value) return undefined;
+  const legacy = legacyOrAiFoldMeta(value);
+  if (legacy) return legacy.meta;
   if (/^补充证明(?:$|\s*[：:.。]|\s*[（(])/.test(value)) {
     return { zh: "补充证明", en: "Supplemental proof", kind: "proof" };
   }
   if (/^另证(?:$|\s*[：:.。]|\s*[（(])/.test(value)) {
     return { zh: "另证", en: "Alternative proof", kind: "proof" };
+  }
+  if (/^另解(?:$|\s*[：:.。]|\s*[（(])/.test(value)) {
+    return { zh: "另解", en: "Alternative solution", kind: "solution" };
   }
   if (/^(?:原证明|证明要点|证明|证)(?:$|\s*[：:.。]|\s*[（(])/.test(value)) {
     return { zh: "证明", en: "Proof", kind: "proof" };
@@ -295,13 +400,13 @@ export function campusProseFold(label: string): CampusFoldMeta | undefined {
     return { zh: "补充解答", en: "Supplemental solution", kind: "solution" };
   }
   if (/^(?:教师解答|教师答案)(?:$|[\s　A-Da-d（(：:.。])/.test(value)) {
-    return { zh: "教师解答", en: "Instructor solution", kind: "solution" };
+    return { zh: "解答", en: "Solution", kind: "solution" };
   }
   if (/^课件解答(?:$|\s*[：:.。]|\s*[（(])/.test(value)) {
-    return { zh: "课件解答", en: "Slide solution", kind: "solution" };
+    return { zh: "解答", en: "Solution", kind: "solution" };
   }
   if (/^教材答案(?:$|\s*[：:.。]|\s*[（(])/.test(value)) {
-    return { zh: "教材答案", en: "Textbook answer", kind: "solution" };
+    return { zh: "解答", en: "Solution", kind: "solution" };
   }
   if (/^参考答案(?:$|\s*[：:.。]|\s*[（(])/.test(value)) {
     return { zh: "参考答案", en: "Reference answer", kind: "solution" };
@@ -356,6 +461,8 @@ export function campusPlainProseFold(
 ): { meta: CampusFoldMeta; label: string } | undefined {
   const value = text.trimStart();
   if (!value) return undefined;
+  const legacy = legacyOrAiFoldMeta(value);
+  if (legacy) return legacy;
   const keyword = (
     re: RegExp,
     meta: CampusFoldMeta,
@@ -375,13 +482,14 @@ export function campusPlainProseFold(
   return (
     keyword(/^补充证明(?=$|\s*[：:.。]|\s*[（(])/, { zh: "补充证明", en: "Supplemental proof", kind: "proof" }) ??
     keyword(/^另证(?=$|\s*[：:.。]|\s*[（(])/, { zh: "另证", en: "Alternative proof", kind: "proof" }) ??
+    keyword(/^另解(?=$|\s*[：:.。]|\s*[（(])/, { zh: "另解", en: "Alternative solution", kind: "solution" }) ??
     parenthetical() ??
     keyword(/^(?:原证明|证明要点|证明|证)(?=$|\s*[：:.。]|\s*[（(])/, { zh: "证明", en: "Proof", kind: "proof" }) ??
     keyword(/^推导(?=$|\s*[：:.。]|\s*[（(])/, { zh: "推导", en: "Derivation", kind: "proof" }) ??
     keyword(/^补充解答(?=$|\s*[：:.。]|\s*[（(])/, { zh: "补充解答", en: "Supplemental solution", kind: "solution" }) ??
-    keyword(/^(?:教师解答|教师答案)(?=$|[\s　A-Da-d（(：:.。])/, { zh: "教师解答", en: "Instructor solution", kind: "solution" }) ??
-    keyword(/^课件解答(?=$|\s*[：:.。]|\s*[（(])/, { zh: "课件解答", en: "Slide solution", kind: "solution" }) ??
-    keyword(/^教材答案(?=$|\s*[：:.。]|\s*[（(])/, { zh: "教材答案", en: "Textbook answer", kind: "solution" }) ??
+    keyword(/^(?:教师解答|教师答案)(?=$|[\s　A-Da-d（(：:.。])/, { zh: "解答", en: "Solution", kind: "solution" }) ??
+    keyword(/^课件解答(?=$|\s*[：:.。]|\s*[（(])/, { zh: "解答", en: "Solution", kind: "solution" }) ??
+    keyword(/^教材答案(?=$|\s*[：:.。]|\s*[（(])/, { zh: "解答", en: "Solution", kind: "solution" }) ??
     keyword(/^参考答案(?=$|\s*[：:.。]|\s*[（(])/, { zh: "参考答案", en: "Reference answer", kind: "solution" }) ??
     keyword(/^参考程序(?=$|\s*[：:.。]|\s*[（(])/, { zh: "参考程序", en: "Reference code", kind: "solution" }) ??
     (() => {
@@ -441,11 +549,11 @@ export function campusCardStarter(
   return undefined;
 }
 
-const KEY_LABELS = /^(题目|关键结论|理解关键|注意|易错点|易混点)$/;
+const KEY_LABELS = /^(题目|关键结论|理解关键|总结|小结|注意|易错点|易混点)$/;
 
 export function defaultNoteEmphasis(label: string): NoteEmphasis | undefined {
   const value = label.trim();
   // Both `**补充证明**：` and `**补充证明：**` are used in the notes.
-  if (/^补充证明\s*[：:]?$/.test(value)) return "proof";
+  if (/^(?:补充证明|教师证明|AI\s*补充证明)\s*[：:]?$/.test(value)) return "proof";
   return KEY_LABELS.test(value) ? "key" : undefined;
 }

@@ -301,7 +301,7 @@ $$
 \forall x(P(x,t)\land Q(t,z))\land\exists uR(u,t)\land\forall yS(y).
 $$
 
-![公式 ∀x∀y(P(x,y)∧Q(y,z))∧∃xR(x,y) 的辖域嵌套：z 在 Q(y,z) 中自由，右侧 R(x,y) 的 y 也自由；换名与代入后得到 ∀x(P(x,t)∧Q(t,z))∧∃uR(u,t)∧∀yS(y)，约束变元 ∃x 改为 ∃u，三处自由 y 全改为 t](/images/math-dm/ch02-scope-binding-renaming.svg)
+![公式 ∀x(P(x,y)∧Q(y,z))∧∃xR(x,y)∧∀yS(y) 的辖域与自由变元：z 在 Q(y,z) 中自由，P、Q、R 中的 y 是自由变元；把 ∃x 换名为 ∃u，并把三处自由 y 代入为 t，得到 ∀x(P(x,t)∧Q(t,z))∧∃uR(u,t)∧∀yS(y)](/images/math-dm/ch02-scope-binding-renaming.svg)
 
 *图：怎样划分量词辖域、辨认约束与自由变元，并正确完成换名与代入？*
 
