@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 816" width="1120" height="816" role="img" lang="en" aria-label="2D span contrast: left independent vectors (2,1) and (-1,2) tile the whole plane; right collinear vectors (1,1) and (2,2) stay trapped on line y=x, leaving (-1,2) unreachable">
+  <defs>
+  <marker id="arr-axis" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#746e64"/></marker>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#1b2b45"/></marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#1f5c73"/></marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#274c77"/></marker>
+  <marker id="arr-rust" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-olive" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#446338"/></marker>
+  <pattern id="hatch-rust" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f5e6df"/><line x1="0" y1="0" x2="0" y2="8" stroke="#9c4a2f" stroke-width="1.4" opacity="0.32"/></pattern>
+  <pattern id="hatch-olive" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#e7efe0"/><line x1="0" y1="0" x2="0" y2="8" stroke="#446338" stroke-width="1.4" opacity="0.28"/></pattern>
+  </defs>
+  <rect x="0" y="0" width="1120" height="816" fill="#fbf9f5"/>
+  <text x="36" y="54" font-size="36" fill="#1b2b45" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Span Contrast: Whole Plane vs. Trapped on a Single Line</text>
+  <text x="36" y="88" font-size="22" fill="#57534c" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Compare independent vs. collinear pairs to see when a·v + b·w covers all of R² or stays on one line</text>
+  <line x1="36" y1="106" x2="1084" y2="106" stroke="#d8d0c1" stroke-width="1.3" stroke-linecap="round"/>
+  <rect x="36" y="124" width="514" height="522" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.4"/>
+  <circle cx="68" cy="156" r="15" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <text x="68" y="162.5" font-size="18" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="92" y="164" font-size="24" fill="#1f5c73" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Independent: Two Directions Cover R²</text>
+  <line x1="54" y1="178" x2="532" y2="178" stroke="#e7e1d6" stroke-width="1.1" stroke-linecap="round"/>
+  <rect x="112" y="196" width="344" height="344" fill="#e3f0f4" fill-opacity="0.45"/>
+  <line x1="431.43" y1="540" x2="456" y2="527.71" stroke="#b9d6df" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="124.29" y1="540" x2="112" y2="515.43" stroke="#b9d6df" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="185.71" y1="540" x2="456" y2="404.86" stroke="#b9d6df" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="247.14" y1="540" x2="112" y2="269.71" stroke="#b9d6df" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="112" y1="454" x2="456" y2="282" stroke="#b9d6df" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="370" y1="540" x2="198" y2="196" stroke="#b9d6df" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="112" y1="331.14" x2="382.29" y2="196" stroke="#b9d6df" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="456" y1="466.29" x2="320.86" y2="196" stroke="#b9d6df" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="112" y1="208.29" x2="136.57" y2="196" stroke="#b9d6df" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="456" y1="220.57" x2="443.71" y2="196" stroke="#b9d6df" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="108" y1="368" x2="464" y2="368" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="284" y1="544" x2="284" y2="188" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <text x="464" y="374" font-size="19" fill="#57534c" font-style="italic" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif">x</text>
+  <text x="292" y="192" font-size="19" fill="#57534c" font-style="italic" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif">y</text>
+  <line x1="382.29" y1="318.86" x2="333.14" y2="220.57" stroke="#9c4a2f" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/>
+  <line x1="234.86" y1="269.71" x2="333.14" y2="220.57" stroke="#1f5c73" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/>
+  <line x1="284" y1="368" x2="382.29" y2="318.86" stroke="#1f5c73" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+  <line x1="284" y1="368" x2="234.86" y2="269.71" stroke="#9c4a2f" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+  <circle cx="333.14" cy="220.57" r="6" fill="#446338" stroke="#fffdf9" stroke-width="2"/>
+  <text x="389.66" y="336.06" font-size="18" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">v = (2, 1)</text>
+  <text x="222.57" y="257.43" font-size="18" fill="#9c4a2f" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">w = (−1, 2)</text>
+  <text x="343.95" y="222.54" font-size="18" fill="#446338" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">P(1, 3) = v + w</text>
+  <text x="205.37" y="500.69" font-size="18" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">Every point reachable</text>
+  <rect x="54" y="556" width="478" height="74" rx="10" fill="#e3f0f4" stroke="#b9d6df" stroke-width="1.2"/>
+  <text x="70" y="584" font-size="18" fill="#1b2b45" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Free a, b move along 2 directions → tiles R²</text>
+  <text x="70" y="612" font-size="18" fill="#1f5c73" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">No redundancy → (v, w) forms a basis of R²</text>
+  <rect x="570" y="124" width="514" height="522" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.4"/>
+  <circle cx="602" cy="156" r="15" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <text x="602" y="162.5" font-size="18" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">2</text>
+  <text x="626" y="164" font-size="24" fill="#9c4a2f" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Collinear: Trapped on One Line</text>
+  <line x1="588" y1="178" x2="1066" y2="178" stroke="#e7e1d6" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="670.57" y1="196" x2="670.57" y2="540" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="719.71" y1="196" x2="719.71" y2="540" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="768.86" y1="196" x2="768.86" y2="540" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="818" y1="196" x2="818" y2="540" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="867.14" y1="196" x2="867.14" y2="540" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="916.29" y1="196" x2="916.29" y2="540" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="965.43" y1="196" x2="965.43" y2="540" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="646" y1="515.43" x2="990" y2="515.43" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="646" y1="466.29" x2="990" y2="466.29" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="646" y1="417.14" x2="990" y2="417.14" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="646" y1="368" x2="990" y2="368" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="646" y1="318.86" x2="990" y2="318.86" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="646" y1="269.71" x2="990" y2="269.71" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="646" y1="220.57" x2="990" y2="220.57" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="642" y1="368" x2="998" y2="368" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="818" y1="544" x2="818" y2="188" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <text x="998" y="374" font-size="19" fill="#57534c" font-style="italic" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif">x</text>
+  <text x="826" y="192" font-size="19" fill="#57534c" font-style="italic" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif">y</text>
+  <line x1="653.37" y1="532.63" x2="982.63" y2="203.37" stroke="#f7eedc" stroke-width="16" stroke-linecap="round"/>
+  <line x1="653.37" y1="532.63" x2="982.63" y2="203.37" stroke="#7d5a1e" stroke-width="3" stroke-linecap="round"/>
+  <line x1="818" y1="368" x2="916.29" y2="269.71" stroke="#9c4a2f" stroke-width="3.4" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+  <line x1="818" y1="368" x2="867.14" y2="318.86" stroke="#1f5c73" stroke-width="3.4" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+  <text x="877.95" y="340.97" font-size="18" fill="#1f5c73" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">v = (1, 1)</text>
+  <text x="922.18" y="251.04" font-size="18" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">w = (2, 2) = 2v</text>
+  <text x="732" y="503.14" font-size="18" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">Span = line y = x</text>
+  <line x1="761.86" y1="262.71" x2="775.86" y2="276.71" stroke="#9c4a2f" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="761.86" y1="276.71" x2="775.86" y2="262.71" stroke="#9c4a2f" stroke-width="2.8" stroke-linecap="round"/>
+  <text x="768.86" y="305.71" font-size="18" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">Q(−1, 2) unreachable</text>
+  <rect x="588" y="556" width="478" height="74" rx="10" fill="#f5e6df" stroke="#dfbdb0" stroke-width="1.2"/>
+  <text x="604" y="584" font-size="18" fill="#9c4a2f" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">a·v + b·w = a·v + b(2v) = (a + 2b)·v</text>
+  <text x="604" y="612" font-size="18" fill="#3a3630" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Only 1 direction; removing w leaves span unchanged</text>
+  <rect x="36" y="664" width="1048" height="132" rx="12" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <rect x="50" y="678" width="5" height="104" rx="2.5" fill="#446338"/>
+  <text x="68" y="700" font-size="22" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">How to Read</text>
+  <text x="68" y="732" font-size="20" fill="#3a3630" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">• Span dimension = number of independent directions: left spans R², right collapses to a line.</text>
+  <text x="68" y="768" font-size="20" fill="#3a3630" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">• Test: if one vector lies in the others' span (w = 2v), it is dependent and cannot join a basis.</text>
+</svg>

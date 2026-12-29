@@ -80,6 +80,10 @@ Shorten the step — half a day, an hour, a second, a billionth of a second — 
 
 So "the derivative equals itself" mistook "step size 1" for "step size approaching 0." It returns 8, a systematic overestimate.
 
+![On m(t)=2^t at t=3, comparing the 1-day secant slope 8 over [3,4] against the tangent slope 5.55, alongside shrinking Δt showing the proportionality factor falling from 1 to ln 2 ≈ 0.6931](/images/visuals-3b1b/calc-05-exp-timescale-en.svg)
+
+*Figure: Left, on $m(t)=2^t$, the full-day secant over $[3,4]$ has slope $8$ while the tangent at $t=3$ is flatter ($8\ln 2\approx 5.55$) because upward curvature accelerates growth later in the day; right, shrinking $\Delta t$ from $1$ day toward $0$ drops the factor from $1$ to $\ln 2\approx 0.6931$.*
+
 ## Shrinking the day to $dt$
 
 Write the derivative honestly:

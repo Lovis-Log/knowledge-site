@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840" role="img" lang="en" aria-label="Matrix A=[[1,1],[2,2]] flattens the plane onto line y=2x: inputs (1,0), (0,1), (2,-1) lie on one fiber x+y=1, their difference (-1,1) lies in the null space x+y=0 and maps to the origin">
+  <defs>
+  <marker id="arr-axis" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#746e64"/></marker>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#1b2b45"/></marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#1f5c73"/></marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#274c77"/></marker>
+  <marker id="arr-rust" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-olive" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#446338"/></marker>
+  <pattern id="hatch-rust" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f5e6df"/><line x1="0" y1="0" x2="0" y2="8" stroke="#9c4a2f" stroke-width="1.4" opacity="0.32"/></pattern>
+  <pattern id="hatch-olive" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#e7efe0"/><line x1="0" y1="0" x2="0" y2="8" stroke="#446338" stroke-width="1.4" opacity="0.28"/></pattern>
+  </defs>
+  <rect x="0" y="0" width="1120" height="840" fill="#fbf9f5"/>
+  <text x="36" y="54" font-size="36" fill="#1b2b45" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Null Space: Different Inputs Land on the Same Point</text>
+  <text x="36" y="88" font-size="22" fill="#57534c" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Flatten the plane onto y = 2x: (1, 0) and (0, 1) both land on (1, 2), and (1, −1) maps to (0, 0)</text>
+  <line x1="36" y1="106" x2="1084" y2="106" stroke="#d8d0c1" stroke-width="1.3" stroke-linecap="round"/>
+  <rect x="36" y="124" width="514" height="530" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.4"/>
+  <circle cx="68" cy="156" r="15" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <text x="68" y="162.5" font-size="18" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="92" y="164" font-size="24" fill="#1f5c73" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Input: a whole fiber of solutions</text>
+  <line x1="54" y1="178" x2="532" y2="178" stroke="#e7e1d6" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="146.33" y1="196" x2="146.33" y2="526" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="219.67" y1="196" x2="219.67" y2="526" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="366.33" y1="196" x2="366.33" y2="526" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="439.67" y1="196" x2="439.67" y2="526" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="128" y1="507.67" x2="458" y2="507.67" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="128" y1="434.33" x2="458" y2="434.33" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="128" y1="287.67" x2="458" y2="287.67" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="128" y1="214.33" x2="458" y2="214.33" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="124" y1="361" x2="466" y2="361" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="293" y1="530" x2="293" y2="188" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <text x="466" y="367" font-size="19" fill="#57534c" font-style="italic" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif">x</text>
+  <text x="301" y="192" font-size="19" fill="#57534c" font-style="italic" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif">y</text>
+  <line x1="128" y1="196" x2="458" y2="526" stroke="#f7eedc" stroke-width="11" stroke-linecap="round"/>
+  <line x1="130.2" y1="198.2" x2="455.8" y2="523.8" stroke="#7d5a1e" stroke-width="2.8" stroke-linecap="round"/>
+  <text x="223.33" y="460" font-size="18" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">Null space x + y = 0</text>
+  <line x1="205" y1="199.67" x2="454.33" y2="449" stroke="#1f5c73" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 5"/>
+  <text x="326" y="232.67" font-size="18" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">Fiber x + y = 1</text>
+  <line x1="293" y1="361" x2="366.33" y2="361" stroke="#1f5c73" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+  <line x1="293" y1="361" x2="293" y2="287.67" stroke="#9c4a2f" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+  <circle cx="366.33" cy="361" r="5" fill="#1f5c73" stroke="#fffdf9" stroke-width="1.8"/>
+  <circle cx="293" cy="287.67" r="5" fill="#9c4a2f" stroke="#fffdf9" stroke-width="1.8"/>
+  <circle cx="439.67" cy="434.33" r="5.5" fill="#274c77" stroke="#fffdf9" stroke-width="1.8"/>
+  <line x1="359.97" y1="354.64" x2="300.07" y2="294.74" stroke="#7d5a1e" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-amber)"/>
+  <g data-math="rich" data-math-base-size="18" fill="#1f5c73" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round" aria-label="x_0 = (1, 0)"><text x="372.2" y="383" font-size="18" xml:space="preserve">x</text><text x="382.33" y="387.32" font-size="14" xml:space="preserve">0</text><text x="390.76" y="383" font-size="18" xml:space="preserve"> = (1, 0)</text></g>
+  <g data-math="rich" data-math-base-size="18" fill="#9c4a2f" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round" aria-label="x_1 = (0, 1)"><text x="303.27" y="269.33" font-size="18" xml:space="preserve">x</text><text x="313.4" y="273.65" font-size="14" xml:space="preserve">1</text><text x="321.83" y="269.33" font-size="18" xml:space="preserve"> = (0, 1)</text></g>
+  <g data-math="rich" data-math-base-size="18" fill="#274c77" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round" aria-label="x_2 = (2, −1)"><text x="345.87" y="413.8" font-size="18" xml:space="preserve">x</text><text x="356.01" y="418.12" font-size="14" xml:space="preserve">2</text><text x="364.43" y="413.8" font-size="18" xml:space="preserve"> = (2, −1)</text></g>
+  <text x="342.87" y="315.53" font-size="18" fill="#7d5a1e" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">d = (−1, 1)</text>
+  <rect x="54" y="548" width="478" height="90" rx="10" fill="#faf4e9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <g data-math="rich" data-math-base-size="18" fill="#1b2b45" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" aria-label="A x_0 = A x_1 = (1, 2);  d = x_1 − x_0 = (−1, 1)"><text x="70" y="580" font-size="18" xml:space="preserve">A x</text><text x="98.03" y="584.32" font-size="14" xml:space="preserve">0</text><text x="106.45" y="580" font-size="18" xml:space="preserve"> = A x</text><text x="157.68" y="584.32" font-size="14" xml:space="preserve">1</text><text x="166.11" y="580" font-size="18" xml:space="preserve"> = (1, 2);  d = x</text><text x="293.91" y="584.32" font-size="14" xml:space="preserve">1</text><text x="302.33" y="580" font-size="18" xml:space="preserve"> − x</text><text x="336.64" y="584.32" font-size="14" xml:space="preserve">0</text><text x="345.07" y="580" font-size="18" xml:space="preserve"> = (−1, 1)</text></g>
+  <text x="70" y="612" font-size="18" fill="#9c4a2f" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">A d = (0, 0): the difference is crushed to the origin</text>
+  <rect x="570" y="124" width="514" height="530" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.4"/>
+  <circle cx="602" cy="156" r="15" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <text x="602" y="162.5" font-size="18" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">2</text>
+  <text x="626" y="164" font-size="24" fill="#9c4a2f" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Output: three inputs, one point</text>
+  <line x1="588" y1="178" x2="1066" y2="178" stroke="#e7e1d6" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="680.33" y1="196" x2="680.33" y2="526" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="753.67" y1="196" x2="753.67" y2="526" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="900.33" y1="196" x2="900.33" y2="526" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="973.67" y1="196" x2="973.67" y2="526" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="662" y1="507.67" x2="992" y2="507.67" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="662" y1="434.33" x2="992" y2="434.33" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="662" y1="287.67" x2="992" y2="287.67" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="662" y1="214.33" x2="992" y2="214.33" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="658" y1="361" x2="1000" y2="361" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="827" y1="530" x2="827" y2="188" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <text x="1000" y="367" font-size="19" fill="#57534c" font-style="italic" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif">x</text>
+  <text x="835" y="192" font-size="19" fill="#57534c" font-style="italic" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif">y</text>
+  <line x1="746.33" y1="522.33" x2="907.67" y2="199.67" stroke="#e3f0f4" stroke-width="12" stroke-linecap="round"/>
+  <line x1="744.87" y1="525.27" x2="909.13" y2="196.73" stroke="#1f5c73" stroke-width="2.8" stroke-linecap="round"/>
+  <text x="812.33" y="489.33" font-size="18" fill="#1f5c73" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">Column space: the line y = 2x</text>
+  <line x1="827" y1="361" x2="900.33" y2="214.33" stroke="#446338" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+  <circle cx="900.33" cy="214.33" r="6" fill="#446338" stroke="#fffdf9" stroke-width="2"/>
+  <g data-math="rich" data-math-base-size="18" fill="#446338" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round" aria-label="A x_0 = A x_1 = (1, 2)"><text x="714.45" y="234.87" font-size="18" xml:space="preserve">A x</text><text x="742.47" y="239.19" font-size="14" xml:space="preserve">0</text><text x="750.9" y="234.87" font-size="18" xml:space="preserve"> = A x</text><text x="802.13" y="239.19" font-size="14" xml:space="preserve">1</text><text x="810.55" y="234.87" font-size="18" xml:space="preserve"> = (1, 2)</text></g>
+  <circle cx="827" cy="361" r="11" fill="none" stroke="#7d5a1e" stroke-width="2.4" stroke-dasharray="4 3"/>
+  <circle cx="827" cy="361" r="3" fill="#7d5a1e"/>
+  <text x="841.67" y="385.93" font-size="18" fill="#7d5a1e" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">whole null space → (0, 0)</text>
+  <rect x="588" y="548" width="478" height="90" rx="10" fill="#faf4e9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <g data-math="rich" data-math-base-size="18" fill="#1b2b45" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" aria-label="A(x_0 + t·d) = A x_0 + t·A d = (1, 2) for every t"><text x="604" y="580" font-size="18" xml:space="preserve">A(x</text><text x="633.68" y="584.32" font-size="14" xml:space="preserve">0</text><text x="642.11" y="580" font-size="18" xml:space="preserve"> + t·d) = A x</text><text x="749.84" y="584.32" font-size="14" xml:space="preserve">0</text><text x="758.26" y="580" font-size="18" xml:space="preserve"> + t·A d = (1, 2) for every t</text></g>
+  <g data-math="rich" data-math-base-size="18" fill="#9c4a2f" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" aria-label="All solutions = x_0 + null space (a line through x_0)"><text x="604" y="612" font-size="18" xml:space="preserve">All solutions = x</text><text x="733.11" y="616.32" font-size="14" xml:space="preserve">0</text><text x="740.97" y="612" font-size="18" xml:space="preserve"> + null space (a line through x</text><text x="980.65" y="616.32" font-size="14" xml:space="preserve">0</text><text x="988.51" y="612" font-size="18" xml:space="preserve">)</text></g>
+  <rect x="36" y="672" width="1048" height="132" rx="12" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <rect x="50" y="686" width="5" height="104" rx="2.5" fill="#446338"/>
+  <text x="68" y="708" font-size="22" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">How to Read</text>
+  <text x="68" y="740" font-size="20" fill="#3a3630" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">• Null space = every input x with Ax = 0; here the line x + y = 0, direction (1, −1).</text>
+  <g data-math="rich" data-math-base-size="20" fill="#3a3630" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" aria-label="• Given one solution x_0, all solutions are x_0 + null space: the line through x_0 parallel to it."><text x="68" y="776" font-size="20" xml:space="preserve">• Given one solution x</text><text x="269.74" y="780.8" font-size="14" xml:space="preserve">0</text><text x="277.61" y="776" font-size="20" xml:space="preserve">, all solutions are x</text><text x="442.39" y="780.8" font-size="14" xml:space="preserve">0</text><text x="450.26" y="776" font-size="20" xml:space="preserve"> + null space: the line through x</text><text x="733.64" y="780.8" font-size="14" xml:space="preserve">0</text><text x="741.52" y="776" font-size="20" xml:space="preserve"> parallel to it.</text></g>
+</svg>

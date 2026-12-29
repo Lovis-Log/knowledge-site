@@ -74,6 +74,10 @@ The thickness $dr$ has no fixed value; it is whatever fineness you chose for the
 >
 > The approximation drops $\pi (dr)^2$. At $r=3$ with $dr = 0.1$ that term is $0.0314$, about $1.7\%$ of $2\pi r\,dr$; at $dr = 0.01$ it falls to $0.17\%$. **Each ring's error shrinks like $(dr)^2$, faster than $dr$ itself**, so summing across all $\sim \dfrac{R}{dr}$ rings leaves a total error proportional to $dr$ that still vanishes as $dr \to 0$. That is the technical reason the whole scheme works.
 
+![Finite-thickness ring sliced from a radius-3 disk and unrolled into a main rectangle 2πr·dr plus two end triangles of combined area π(dr)², comparing dr=0.1 and dr=0.01 at r=3](/images/visuals-3b1b/calc-01-ring-unroll-en.svg)
+
+*Figure: Read left to right — cutting a finite-thickness ring and flattening it produces a trapezoid whose core rectangle has area $2\pi r\,dr$ and whose two slanted wedges add up to $\pi(dr)^2$; at $r=3$, shrinking $dr$ from $0.1$ to $0.01$ cuts the relative error from $1.7\%$ to $0.17\%$, so the total error over all rings vanishes as $dr\to 0$.*
+
 ## Standing the rings upright
 
 You now have a pile of areas: for every inner radius from $0$ up to just under $3$, spaced $dr$ apart, the area is roughly $2\pi r \cdot dr$. Adding them all up should approximate the area of the whole circle.

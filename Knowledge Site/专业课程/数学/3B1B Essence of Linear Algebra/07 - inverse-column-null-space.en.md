@@ -165,6 +165,10 @@ In general, given one particular solution $\vec{x}_0$, every solution can be wri
 
 As a supplement, this explains why a non-unique solution set is a line or a plane: it is the null space translated to sit at one particular solution.
 
+![The matrix A=[[1,1],[2,2]] flattens the plane onto line y=2x: inputs (1,0), (0,1), (2,−1) lie on fiber x+y=1 and their difference (−1,1) lies in the null space x+y=0, mapping to the origin; in the output plane all three inputs land on the single point (1,2)](/images/visuals-3b1b/la-07-nullspace-fiber-en.svg)
+
+*Figure: Left, the inputs x₀=(1,0) and x₁=(0,1) (plus x₂=(2,−1)) sit on one fiber x+y=1 parallel to the null space, and their difference d=(−1,1) points along the null space x+y=0. Right, the output plane keeps only the landing point (1,2), while the whole null space collapses to the origin. Hence all solutions are x₀ + null space: $A(x_0+td)=(1,2)$ for every $t$.*
+
 > **Pitfall**: $\det A=0$ means no inverse, not necessarily no solution: if $\vec v$ lies in the column space a solution can still exist, just not uniquely; the null space is the set of all vectors sent to the origin.
 
 ## What this chapter establishes

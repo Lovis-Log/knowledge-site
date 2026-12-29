@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 872" width="1120" height="872" role="img" lang="en" aria-label="3D 90-degree counterclockwise rotation about the +y axis: ĵ=(0,1,0) stays fixed on the axis, î lands at (0,0,-1), and k̂ lands at (1,0,0), forming the three columns of the 3x3 rotation matrix">
+  <defs>
+  <marker id="arr-axis" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#746e64"/></marker>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#1b2b45"/></marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#1f5c73"/></marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#274c77"/></marker>
+  <marker id="arr-rust" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-olive" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#446338"/></marker>
+  <pattern id="hatch-rust" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f5e6df"/><line x1="0" y1="0" x2="0" y2="8" stroke="#9c4a2f" stroke-width="1.4" opacity="0.32"/></pattern>
+  <pattern id="hatch-olive" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#e7efe0"/><line x1="0" y1="0" x2="0" y2="8" stroke="#446338" stroke-width="1.4" opacity="0.28"/></pattern>
+  </defs>
+  <rect x="0" y="0" width="1120" height="872" fill="#fbf9f5"/>
+  <text x="36" y="54" font-size="36" fill="#1b2b45" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">3D Rotation About +y by 90°: Basis Tips Form the Matrix</text>
+  <text x="36" y="88" font-size="22" fill="#57534c" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Right-hand rule fixes +90° about +y: ĵ stays fixed while î and k̂ rotate in the xz-plane</text>
+  <line x1="36" y1="106" x2="1084" y2="106" stroke="#d8d0c1" stroke-width="1.3" stroke-linecap="round"/>
+  <rect x="36" y="124" width="492" height="530" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.4"/>
+  <circle cx="68" cy="156" r="15" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <text x="68" y="162.5" font-size="18" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="92" y="164" font-size="24" fill="#1f5c73" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Before: Standard Basis &amp; +y Axis</text>
+  <line x1="54" y1="178" x2="510" y2="178" stroke="#e7e1d6" stroke-width="1.1" stroke-linecap="round"/>
+  <polygon points="186.71,294.85 373.29,213.52 373.29,443.15 186.71,524.48" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1.1" stroke-linejoin="round" fill-opacity="0.55"/>
+  <line x1="280" y1="369" x2="377.34" y2="326.57" stroke="#d8d0c1" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <line x1="280" y1="369" x2="210.11" y2="345.7" stroke="#d8d0c1" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <line x1="280" y1="369" x2="280" y2="503.78" stroke="#746e64" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+  <line x1="280" y1="369" x2="164.81" y2="419.21" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="280" y1="369" x2="409.29" y2="412.1" stroke="#446338" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+  <line x1="280" y1="369" x2="280" y2="231.22" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <text x="156.81" y="427.21" font-size="18" fill="#57534c" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">+x</text>
+  <text x="417.29" y="420.1" font-size="18" fill="#446338" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">+y</text>
+  <text x="280" y="225.22" font-size="18" fill="#57534c" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">+z</text>
+  <text x="280" y="523.78" font-size="18" fill="#57534c" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">−z</text>
+  <line x1="280" y1="369" x2="198.88" y2="404.36" stroke="#1f5c73" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+  <line x1="280" y1="369" x2="367.36" y2="398.12" stroke="#446338" stroke-width="3.8" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+  <line x1="280" y1="369" x2="280" y2="269.16" stroke="#9c4a2f" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+  <path d="M 267.83 314.24 L 265.65 315.93 L 263.49 317.73 L 261.36 319.63 L 259.28 321.63 L 257.23 323.73 L 255.23 325.92 L 253.29 328.2 L 251.39 330.56 L 249.56 333 L 247.78 335.51 L 246.08 338.09 L 244.44 340.73 L 242.87 343.43 L 241.38 346.18 L 239.97 348.98 L 238.63 351.82 L 237.39 354.7 L 236.23 357.6 L 235.15 360.53 L 234.17 363.47 L 233.29 366.42 L 232.49 369.38 L 231.8 372.34 L 231.2 375.3" fill="none" stroke="#7d5a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)"/>
+  <text x="226" y="335" font-size="18" fill="#7d5a1e" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">+90° CCW</text>
+  <circle cx="280" cy="369" r="4.5" fill="#1b2b45"/>
+  <text x="188.88" y="394.36" font-size="18" fill="#1f5c73" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">î = (1, 0, 0)</text>
+  <text x="292" y="432.12" font-size="18" fill="#446338" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">ĵ = (0, 1, 0)</text>
+  <text x="292" y="277.16" font-size="18" fill="#9c4a2f" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">k̂ = (0, 0, 1)</text>
+  <rect x="54" y="554" width="456" height="84" rx="10" fill="#e7efe0" stroke="#c5d6b7" stroke-width="1.2"/>
+  <text x="70" y="584" font-size="18" fill="#446338" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Right-hand thumb points along the fixed +y axis</text>
+  <text x="70" y="614" font-size="18" fill="#3a3630" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Fingers curl +z → +x, then +x → −z</text>
+  <rect x="548" y="124" width="536" height="530" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.4"/>
+  <circle cx="580" cy="156" r="15" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <text x="580" y="162.5" font-size="18" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">2</text>
+  <text x="604" y="164" font-size="24" fill="#9c4a2f" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">After +90°: Three Tips = 3×3 Matrix</text>
+  <line x1="566" y1="178" x2="1066" y2="178" stroke="#e7e1d6" stroke-width="1.1" stroke-linecap="round"/>
+  <polygon points="622.71,294.85 809.29,213.52 809.29,443.15 622.71,524.48" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1.1" stroke-linejoin="round" fill-opacity="0.55"/>
+  <line x1="716" y1="369" x2="813.34" y2="326.57" stroke="#d8d0c1" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <line x1="716" y1="369" x2="646.11" y2="345.7" stroke="#d8d0c1" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <line x1="716" y1="369" x2="716" y2="503.78" stroke="#746e64" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+  <line x1="716" y1="369" x2="600.81" y2="419.21" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="716" y1="369" x2="845.29" y2="412.1" stroke="#446338" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+  <line x1="716" y1="369" x2="716" y2="231.22" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <text x="592.81" y="427.21" font-size="18" fill="#57534c" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">+x</text>
+  <text x="853.29" y="420.1" font-size="18" fill="#446338" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">+y</text>
+  <text x="716" y="225.22" font-size="18" fill="#57534c" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">+z</text>
+  <text x="716" y="523.78" font-size="18" fill="#57534c" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">−z</text>
+  <path d="M 703.83 314.24 L 701.65 315.93 L 699.49 317.73 L 697.36 319.63 L 695.28 321.63 L 693.23 323.73 L 691.23 325.92 L 689.29 328.2 L 687.39 330.56 L 685.56 333 L 683.78 335.51 L 682.08 338.09 L 680.44 340.73 L 678.87 343.43 L 677.38 346.18 L 675.97 348.98 L 674.63 351.82 L 673.39 354.7 L 672.23 357.6 L 671.15 360.53 L 670.17 363.47 L 669.29 366.42 L 668.49 369.38 L 667.8 372.34 L 667.2 375.3" fill="none" stroke="#9c4a2f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#arr-rust)"/>
+  <path d="M 666.8 403.31 L 667.34 405.88 L 667.99 408.37 L 668.74 410.77 L 669.59 413.08 L 670.54 415.3 L 671.59 417.42 L 672.74 419.43 L 673.98 421.33 L 675.31 423.12 L 676.73 424.79 L 678.23 426.34 L 679.82 427.77 L 681.49 429.07 L 683.23 430.24 L 685.04 431.28 L 686.91 432.18 L 688.85 432.94 L 690.85 433.57 L 692.91 434.06 L 695.01 434.4 L 697.16 434.61 L 699.35 434.67 L 701.58 434.59 L 703.83 434.37" fill="none" stroke="#1f5c73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#arr-teal)"/>
+  <line x1="716" y1="369" x2="716" y2="468.84" stroke="#1f5c73" stroke-width="3.8" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+  <line x1="716" y1="369" x2="803.36" y2="398.12" stroke="#446338" stroke-width="3.8" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+  <line x1="716" y1="369" x2="634.88" y2="404.36" stroke="#9c4a2f" stroke-width="3.8" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+  <circle cx="716" cy="369" r="4.5" fill="#1b2b45"/>
+  <text x="630.88" y="394.36" font-size="19" fill="#9c4a2f" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">k̂′</text>
+  <text x="734" y="492.84" font-size="19" fill="#1f5c73" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">î′</text>
+  <text x="797.36" y="428.12" font-size="18" fill="#446338" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">ĵ′ fixed</text>
+  <rect x="896" y="194" width="172" height="214" rx="10" fill="#faf4e9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <text x="982" y="222" font-size="18" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">Columns = Tips</text>
+  <text x="940" y="250" font-size="18" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">î′</text>
+  <text x="982" y="250" font-size="18" fill="#446338" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">ĵ′</text>
+  <text x="1024" y="250" font-size="18" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">k̂′</text>
+  <path d="M 915 258 L 907 258 L 907 349 L 915 349" fill="none" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 1049 258 L 1057 258 L 1057 349 L 1049 349" fill="none" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="940" y="282.44" font-size="19" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">0</text>
+  <text x="940" y="309.44" font-size="19" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">0</text>
+  <text x="940" y="336.44" font-size="19" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">−1</text>
+  <text x="982" y="282.44" font-size="19" fill="#446338" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">0</text>
+  <text x="982" y="309.44" font-size="19" fill="#446338" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="982" y="336.44" font-size="19" fill="#446338" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">0</text>
+  <text x="1024" y="282.44" font-size="19" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="1024" y="309.44" font-size="19" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">0</text>
+  <text x="1024" y="336.44" font-size="19" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">0</text>
+  <text x="982" y="378" font-size="18" fill="#446338" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">det = +1</text>
+  <text x="982" y="400" font-size="18" fill="#57534c" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">(x,y,z)→(z,y,−x)</text>
+  <rect x="566" y="554" width="500" height="84" rx="10" fill="#f5e6df" stroke="#dfbdb0" stroke-width="1.2"/>
+  <text x="582" y="584" font-size="18" fill="#1b2b45" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Axis check: rotation around y keeps column 2 = (0, 1, 0)</text>
+  <text x="582" y="614" font-size="18" fill="#9c4a2f" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Swapping signs of î′ and k̂′ flips the turn to −90°</text>
+  <rect x="36" y="672" width="1048" height="132" rx="12" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <rect x="50" y="686" width="5" height="104" rx="2.5" fill="#446338"/>
+  <text x="68" y="708" font-size="22" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">How to Read</text>
+  <text x="68" y="740" font-size="20" fill="#3a3630" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">• Tracking 3 basis vectors fixes all of 3D: î→(0,0,−1), ĵ→(0,1,0), k̂→(1,0,0) form the 3 columns.</text>
+  <text x="68" y="776" font-size="20" fill="#3a3630" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">• Any (x, y, z) lands at x·î′ + y·ĵ′ + z·k̂′ = (z, y, −x); its y-component stays fixed.</text>
+</svg>

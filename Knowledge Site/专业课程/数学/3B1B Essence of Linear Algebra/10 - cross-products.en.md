@@ -120,6 +120,10 @@ $$
 v \times w = -4\hat{\imath}.
 $$
 
+![The 3D cross product: v=(0,0,2) and w=(0,2,0) span a square of area 4; v×w=−4î is perpendicular to the plane, pointing along −x; swapping the inputs gives w×v=+4î with the same length and opposite direction](/images/visuals-3b1b/la-10-cross-product-en.svg)
+
+*Figure: Left, v=(0,0,2) and w=(0,2,0) span a square of side 2 and area $2\times2=4$; the cross product $v\times w=-4\hat{\imath}$ has length 4 (the area) and is perpendicular to the plane of v and w. Right, swapping the inputs gives $w\times v=+4\hat{\imath}$: the area is still 4, but the normal flips to the opposite direction along the x-axis.*
+
 ## The strange recipe
 
 A common way to compute the 3D cross product: write a $3\times3$ matrix with $v$ and $w$ in the second and third columns, and $\hat{\imath}$, $\hat{\jmath}$, $\hat{k}$ in the first:

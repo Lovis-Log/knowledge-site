@@ -107,6 +107,10 @@ In two dimensions there are only three possibilities:
 
 The second case deserves a moment. Why can't collinear vectors escape the line? Because both provide information about the same direction only. Scaling and adding them keeps the result in that direction. **Without a second independent direction, there is no way off the line.**
 
+![Span contrast in 2D: left, independent vectors (2,1) and (−1,2) fill the whole plane and reach (1,3)=v+w; right, collinear vectors (1,1) and (2,2) span only line y=x, leaving (−1,2) unreachable](/images/visuals-3b1b/la-02-span-contrast-en.svg)
+
+*Figure: Left, the slanted mesh of $a\vec{v}+b\vec{w}$ with independent directions fills the whole plane, so P(1,3)=v+w is reachable. Right, collinear vectors keep every combination on line y=x, leaving Q(−1,2) unreachable. Whether the span is a plane, a line, or a point depends on how many independent directions are supplied.*
+
 ## Vectors as points
 
 When discussing a whole family of vectors, arrows get in the way: one arrow is fine, but thousands crowd and occlude each other.

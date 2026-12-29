@@ -88,6 +88,10 @@ Hence $(x^2)' = 2x$. Starting at $x=3$, each extra unit of side length adds 6 un
 
 A useful rule of thumb: **any term containing $dx$ to a power above 1 can be discarded**. You are going to divide by one $dx$ at the end, and whatever $dx$ remains goes to zero in the limit. This rule reappears in every section below.
 
+![To-scale stretched square at x=3 and dx=0.5 separating two first-order strips x·dx from the second-order corner dx², paired with dF/dx = 6 + dx shrinking toward 6 as dx drops from 0.5 to 0.01](/images/visuals-3b1b/calc-03-square-stretch-en.svg)
+
+*Figure: Left, drawn to exact $6:1$ scale ($x=3, dx=0.5$), the two first-order strips contribute $x\cdot dx=1.5$ each while the corner adds $dx^2=0.25$; right, shrinking $dx$ from $0.5$ to $0.01$ raises the strip-to-corner ratio from $12\times$ to $600\times$ and drives $\dfrac{dF}{dx}=6+dx$ to $6$.*
+
 ## $x^3$: a cube being stretched
 
 Same idea, one dimension up. $x^3$ is the volume of a cube with side $x$.

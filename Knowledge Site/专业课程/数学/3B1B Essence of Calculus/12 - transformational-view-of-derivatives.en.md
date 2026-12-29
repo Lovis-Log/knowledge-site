@@ -138,6 +138,10 @@ The resulting zigzag looks like a spider web, hence the name.
 
 It works, but it is awkward: every step you have to stop and remember whether to go across or up first. And to judge convergence you must watch whether the web spirals inward or outward.
 
+![Cobweb diagram for y=1+1/x and y=x starting at x0=1/2 with three numbered alternating vertical-to-curve and horizontal-to-diagonal steps 1/2 -> 3 -> 4/3 -> 7/4 spiraling into φ ≈ 1.618](/images/visuals-3b1b/calc-12-cobweb-steps-en.svg)
+
+*Figure: Starting at $x_0=\dfrac{1}{2}$, each numbered step goes vertically to $y=1+\dfrac{1}{x}$ (output) and horizontally to $y=x$ (next input), producing $x_1=3$, $x_2=\dfrac{4}{3}$, and $x_3=\dfrac{7}{4}$; the table on the right tracks the shrinking gap to $\varphi\approx 1.618$ and previews why $f'(\varphi)\approx -0.382$ flips and contracts the neighborhood.*
+
 ## Explaining stability with stretch factors
 
 > **Derivation**: The transformational view is far more direct.

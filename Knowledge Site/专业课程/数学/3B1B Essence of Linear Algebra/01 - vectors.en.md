@@ -111,6 +111,10 @@ $$
 
 In general: **add component by component**.
 
+![Adding (1,2) and (3,-1) two ways: left composes the arrows tip-to-tail to reach (4,1); right splits the walk into axis steps and merges horizontal and vertical legs to reach the same tip (4,1)](/images/visuals-3b1b/la-01-vector-addition-en.svg)
+
+*Figure: Left, slide w's tail onto v's tip; the combined arrow lands on (4, 1). Right, split the same trip into four axis legs +1, +2, +3, −1 and merge them: horizontal $1+3=4$, vertical $2-1=1$, the same tip (4, 1). Tip-to-tail composition and componentwise addition describe the same motion.*
+
 ## Scalar multiplication
 
 The other operation multiplies a vector by a number.

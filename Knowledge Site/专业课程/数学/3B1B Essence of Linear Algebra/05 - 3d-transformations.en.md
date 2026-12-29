@@ -92,6 +92,10 @@ $$
 >
 > Its three columns are the three landing spots, in order.
 
+![Basis vectors before and after a 90° counterclockwise rotation about +y: ĵ=(0,1,0) stays fixed on the axis, î=(1,0,0) lands at (0,0,−1), and k̂=(0,0,1) lands at (1,0,0); the three tips become the columns of the 3×3 matrix](/images/visuals-3b1b/la-05-3d-rotation-y-en.svg)
+
+*Figure: Left, the right-hand rule fixes +90° about +y (fingers curl +z toward +x) with ĵ fixed on the axis. Right, track the three tips: î→(0,0,−1), ĵ→(0,1,0), k̂→(1,0,0); placed as columns they form the 3×3 matrix, and any $(x,y,z)$ lands at $(z,y,-x)$ with its y-component unchanged.*
+
 ## How to use it
 
 Given $(x,y,z)$, where does it land?

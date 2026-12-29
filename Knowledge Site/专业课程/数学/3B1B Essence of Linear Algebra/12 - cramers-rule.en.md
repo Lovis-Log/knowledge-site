@@ -164,6 +164,10 @@ Substituting back into the original system gives $2(-2) + 1(0) = -4$ and $1(-2) 
 
 (The video works a different example and obtains $x=3$, $y=2$; the reasoning is identical.)
 
+![Coordinates as oriented areas: in the input plane the area (î, x) equals y=1 and (x, ĵ) equals x=2; under A=[[3,1],[1,2]] (det A=5) they scale to 5 and 10, and dividing by det A=5 recovers y=1 and x=2](/images/visuals-3b1b/la-12-cramer-area-en.svg)
+
+*Figure: Left, in the input plane with x=(2,1), parallelogram (î, x) has oriented area 1 = y and (x, ĵ) has area 2 = x. Right, under the map with columns c₁=(3,1) and c₂=(1,2) ($\det A = 3\times2 - 1\times1 = 5\neq 0$), both areas scale by 5 to 5 and 10; dividing by $\det A$ gives $y=\dfrac{5}{5}=1$ and $x=\dfrac{10}{5}=2$, matching v=(7,4).*
+
 ## That is Cramer's rule
 
 Write the argument generally: for $A\vec{x}=\vec{v}$, the $k$-th unknown is

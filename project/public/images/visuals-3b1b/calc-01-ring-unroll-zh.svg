@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 816" width="1120" height="816" role="img" lang="zh" aria-label="半径为 3 的圆中取有限厚度圆环展开成曲边梯形，分为主体矩形 2πr·dr 与两端总面积 π(dr)² 的三角形误差">
+  <defs>
+  <marker id="arr-axis" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#746e64"/></marker>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#1b2b45"/></marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#1f5c73"/></marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#274c77"/></marker>
+  <marker id="arr-rust" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-olive" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#446338"/></marker>
+  <pattern id="hatch-rust" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f5e6df"/><line x1="0" y1="0" x2="0" y2="8" stroke="#9c4a2f" stroke-width="1.4" opacity="0.32"/></pattern>
+  <pattern id="hatch-olive" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#e7efe0"/><line x1="0" y1="0" x2="0" y2="8" stroke="#446338" stroke-width="1.4" opacity="0.28"/></pattern>
+  </defs>
+  <rect x="0" y="0" width="1120" height="816" fill="#fbf9f5"/>
+  <text x="36" y="54" font-size="36" fill="#1b2b45" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif">圆环展平近似：为什么误差随厚度 dr 消失？</text>
+  <text x="36" y="88" font-size="22" fill="#57534c" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif">保留有限厚度 dr，对照圆环真值与矩形近似 2πr·dr，看清多出的 π(dr)² 来自何处</text>
+  <line x1="36" y1="106" x2="1084" y2="106" stroke="#d8d0c1" stroke-width="1.3" stroke-linecap="round"/>
+  <rect x="36" y="124" width="444" height="520" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.4"/>
+  <circle cx="68" cy="156" r="15" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <text x="68" y="162.5" font-size="18" fill="#7d5a1e" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="92" y="164" font-size="24" fill="#1f5c73" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif">从半径 3 的圆切出一圈有限厚环</text>
+  <line x1="54" y1="178" x2="462" y2="178" stroke="#e7e1d6" stroke-width="1.1" stroke-linecap="round"/>
+  <circle cx="258" cy="352" r="135" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1.8"/>
+  <circle cx="258" cy="352" r="29.25" fill="none" stroke="#d8d0c1" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="258" cy="352" r="51.75" fill="none" stroke="#d8d0c1" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="258" cy="352" r="117" fill="none" stroke="#d8d0c1" stroke-width="1" stroke-dasharray="4 4"/>
+  <path d="M 354.75 352 A 96.75 96.75 0 1 0 161.25 352 A 96.75 96.75 0 1 0 354.75 352 Z M 332.25 352 A 74.25 74.25 0 1 1 183.75 352 A 74.25 74.25 0 1 1 332.25 352 Z" fill="#e3f0f4" stroke="#1f5c73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="258" cy="352" r="74.25" fill="none" stroke="#1f5c73" stroke-width="2.4"/>
+  <circle cx="258" cy="352" r="96.75" fill="none" stroke="#9c4a2f" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <line x1="258" y1="279.75" x2="258" y2="245.25" stroke="#9c4a2f" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <text x="268" y="241.25" font-size="18" fill="#9c4a2f" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">沿半径剪开</text>
+  <circle cx="258" cy="352" r="4.5" fill="#1b2b45"/>
+  <line x1="258" y1="352" x2="318.84" y2="316.88" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+  <text x="294" y="330" font-size="21" fill="#1b2b45" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-weight="700" font-style="italic" paint-order="stroke" stroke="#faf4e9" stroke-width="4" stroke-linejoin="round">r</text>
+  <line x1="326.84" y1="379.81" x2="347.71" y2="388.24" stroke="#9c4a2f" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="359.71" y="398.24" font-size="20" fill="#9c4a2f" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-weight="700" font-style="italic" paint-order="stroke" stroke="#faf4e9" stroke-width="4" stroke-linejoin="round">dr</text>
+  <line x1="258" y1="352" x2="144.55" y2="417.5" stroke="#746e64" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <text x="156" y="368" font-size="19" fill="#57534c" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#faf4e9" stroke-width="4" stroke-linejoin="round">R = 3</text>
+  <text x="252" y="414.25" font-size="18" fill="#1f5c73" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#faf4e9" stroke-width="4" stroke-linejoin="round">内圈 2πr</text>
+  <text x="258" y="472.75" font-size="18" fill="#9c4a2f" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">外圈 2π(r + dr)</text>
+  <rect x="54" y="532" width="408" height="94" rx="10" fill="#e3f0f4" stroke="#b9d6df" stroke-width="1.2"/>
+  <text x="70" y="566" font-size="20" fill="#1b2b45" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif">环的真实面积 = 外圆 − 内圆</text>
+  <text x="70" y="600" font-size="20" fill="#1f5c73" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif">π(r + dr)² − πr² = 2πr·dr + π(dr)²</text>
+  <rect x="500" y="124" width="584" height="520" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.4"/>
+  <circle cx="532" cy="156" r="15" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <text x="532" y="162.5" font-size="18" fill="#7d5a1e" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">2</text>
+  <text x="556" y="164" font-size="24" fill="#9c4a2f" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif">展平为梯形：矩形主体 + 两端误差角</text>
+  <line x1="518" y1="178" x2="1066" y2="178" stroke="#e7e1d6" stroke-width="1.1" stroke-linecap="round"/>
+  <polygon points="627,238 627,322 563,322" fill="url(#hatch-rust)" stroke="#9c4a2f" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="957,238 957,322 1021,322" fill="url(#hatch-rust)" stroke="#9c4a2f" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="627" y="238" width="330" height="84" fill="#e3f0f4" stroke="#1f5c73" stroke-width="2.4"/>
+  <line x1="627" y1="224" x2="957" y2="224" stroke="#1f5c73" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="627" y1="218" x2="627" y2="230" stroke="#1f5c73" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="957" y1="218" x2="957" y2="230" stroke="#1f5c73" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="792" y="214" font-size="19" fill="#1f5c73" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">内圈周长 = 2πr</text>
+  <text x="792" y="276" font-size="19" fill="#1b2b45" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">近似矩形面积</text>
+  <text x="792" y="304" font-size="21" fill="#1f5c73" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">2πr · dr</text>
+  <line x1="1035" y1="238" x2="1035" y2="322" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="1030" y1="238" x2="1040" y2="238" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="1030" y1="322" x2="1040" y2="322" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="1045" y="286" font-size="20" fill="#1b2b45" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-weight="700" font-style="italic">dr</text>
+  <line x1="563" y1="338" x2="1021" y2="338" stroke="#9c4a2f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="563" y1="332" x2="563" y2="344" stroke="#9c4a2f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="1021" y1="332" x2="1021" y2="344" stroke="#9c4a2f" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="792" y="364" font-size="19" fill="#9c4a2f" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">外圈周长 = 2π(r + dr)（底边共多出 2π·dr）</text>
+  <rect x="520" y="386" width="544" height="74" rx="10" fill="#f5e6df" stroke="#dfbdb0" stroke-width="1.2"/>
+  <g data-math="rich" data-math-base-size="20" fill="#9c4a2f" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" aria-label="两端三角合拼 = \frac{1}{2} · (2π·dr) · dr = π(dr)²"><text x="536" y="430" font-size="20" xml:space="preserve">两端三角合拼 = </text><text x="686.78" y="419.6" font-size="17.2" xml:space="preserve">1</text><text x="686.78" y="437.07" font-size="17.2" xml:space="preserve">2</text><line x1="684.38" y1="424" x2="700" y2="424" stroke="#9c4a2f" stroke-width="1.4" stroke-linecap="round"/><text x="700.8" y="430" font-size="20" xml:space="preserve"> · (2π·dr) · dr = π(dr)²</text></g>
+  <rect x="520" y="478" width="544" height="148" rx="10" fill="#faf4e9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <text x="536" y="508" font-size="19" fill="#1b2b45" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">代入本讲算例 r = 3：误差占比 = π(dr)² 与 2πr·dr 之比</text>
+  <line x1="534" y1="520" x2="1050" y2="520" stroke="#d8d0c1" stroke-width="1" stroke-linecap="round"/>
+  <g data-math="rich" data-math-base-size="19" fill="#3a3630" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" aria-label="dr = 0.1 ：主项 1.885，误差 0.0314（占比 \frac{dr}{2r} ≈ 1.7%）"><text x="536" y="556" font-size="19" xml:space="preserve">dr = 0.1 ：主项 1.885，误差 0.0314（占比 </text><text x="917.75" y="546.12" font-size="16.34" xml:space="preserve">dr</text><text x="918.16" y="562.72" font-size="16.34" xml:space="preserve">2r</text><line x1="915.47" y1="550.3" x2="936.96" y2="550.3" stroke="#3a3630" stroke-width="1.35" stroke-linecap="round"/><text x="937.72" y="556" font-size="19" xml:space="preserve"> ≈ 1.7%）</text></g>
+  <g data-math="rich" data-math-base-size="19" fill="#446338" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" aria-label="dr = 0.01：主项 0.189，误差 0.0003（占比 \frac{dr}{2r} ≈ 0.17%）"><text x="536" y="600" font-size="19" xml:space="preserve">dr = 0.01：主项 0.189，误差 0.0003（占比 </text><text x="934.56" y="590.12" font-size="16.34" xml:space="preserve">dr</text><text x="934.9" y="606.72" font-size="16.34" xml:space="preserve">2r</text><line x1="932.28" y1="594.3" x2="954.75" y2="594.3" stroke="#446338" stroke-width="1.35" stroke-linecap="round"/><text x="955.51" y="600" font-size="19" xml:space="preserve"> ≈ 0.17%）</text></g>
+  <rect x="36" y="662" width="1048" height="136" rx="12" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <rect x="50" y="676" width="5" height="108" rx="2.5" fill="#446338"/>
+  <text x="68" y="698" font-size="22" fill="#1b2b45" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">读图要点</text>
+  <g data-math="rich" data-math-base-size="20" fill="#3a3630" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" aria-label="• 单环误差 π(dr)² 按 dr 的二次方缩小；把约 \frac{R}{dr} 个环全部加起来，总误差 πR·dr 仍随 dr → 0 归零。"><text x="68" y="730" font-size="20" xml:space="preserve">• 单环误差 π(dr)² 按 dr 的二次方缩小；把约 </text><text x="487.25" y="719.6" font-size="17.2" xml:space="preserve">R</text><text x="484.02" y="737.07" font-size="17.2" xml:space="preserve">dr</text><line x1="481.62" y1="724" x2="504.24" y2="724" stroke="#3a3630" stroke-width="1.4" stroke-linecap="round"/><text x="505.04" y="730" font-size="20" xml:space="preserve"> 个环全部加起来，总误差 πR·dr 仍随 dr → 0 归零。</text></g>
+  <text x="68" y="768" font-size="20" fill="#3a3630" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif">• 真正让近似变成精确的是：圆的真实面积不依赖 dr，只能等于唯一极限 πR²。</text>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 816" width="1120" height="816" role="img" lang="zh" aria-label="边长从 x 撑大到 x+dx 的正方形分解：原正方形 x²、两条一阶边带 x·dx 与一个二阶角块 dx²，按 x=3, dx=0.5 比例绘制">
+  <defs>
+  <marker id="arr-axis" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#746e64"/></marker>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#1b2b45"/></marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#1f5c73"/></marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#274c77"/></marker>
+  <marker id="arr-rust" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-olive" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#446338"/></marker>
+  <pattern id="hatch-rust" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f5e6df"/><line x1="0" y1="0" x2="0" y2="8" stroke="#9c4a2f" stroke-width="1.4" opacity="0.32"/></pattern>
+  <pattern id="hatch-olive" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#e7efe0"/><line x1="0" y1="0" x2="0" y2="8" stroke="#446338" stroke-width="1.4" opacity="0.28"/></pattern>
+  </defs>
+  <rect x="0" y="0" width="1120" height="816" fill="#fbf9f5"/>
+  <text x="36" y="54" font-size="36" fill="#1b2b45" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif">正方形撑大一点点：一阶边带与二阶角块</text>
+  <text x="36" y="88" font-size="22" fill="#57534c" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif">按比例绘制 x = 3、dx = 0.5，分色拆解新增面积 dF = 2x·dx + dx² 为何除以 dx 后只剩 2x</text>
+  <line x1="36" y1="106" x2="1084" y2="106" stroke="#d8d0c1" stroke-width="1.3" stroke-linecap="round"/>
+  <rect x="36" y="124" width="536" height="520" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.4"/>
+  <circle cx="68" cy="156" r="15" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <text x="68" y="162.5" font-size="18" fill="#7d5a1e" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="92" y="164" font-size="24" fill="#1f5c73" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif">几何拆解（严格比例 x : dx = 6 : 1）</text>
+  <line x1="54" y1="178" x2="554" y2="178" stroke="#e7e1d6" stroke-width="1.1" stroke-linecap="round"/>
+  <rect x="128" y="279" width="246" height="246" fill="#f3ead9" stroke="#1b2b45" stroke-width="2.4"/>
+  <rect x="128" y="238" width="246" height="41" fill="#e7efe0" stroke="#446338" stroke-width="2.2"/>
+  <rect x="374" y="279" width="41" height="246" fill="#e3f0f4" stroke="#1f5c73" stroke-width="2.2"/>
+  <rect x="374" y="238" width="41" height="41" fill="url(#hatch-rust)" stroke="#9c4a2f" stroke-width="2.4"/>
+  <g data-math="rich" data-math-base-size="30" fill="#1b2b45" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" aria-label="x^2"><text x="234.81" y="398" font-size="30" xml:space="preserve">x</text><text x="252.63" y="385.4" font-size="21" xml:space="preserve">2</text></g>
+  <text x="251" y="430" font-size="19" fill="#57534c" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif">原面积 = 9</text>
+  <text x="251" y="267" font-size="19" fill="#446338" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">上边带：x · dx = 1.5</text>
+  <line x1="417" y1="402" x2="439" y2="402" stroke="#1f5c73" stroke-width="2" stroke-linecap="round"/>
+  <text x="443" y="396" font-size="19" fill="#1f5c73" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">右边带</text>
+  <text x="443" y="422" font-size="19" fill="#1f5c73" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">x · dx = 1.5</text>
+  <line x1="413" y1="244" x2="441" y2="216" stroke="#9c4a2f" stroke-width="2" stroke-linecap="round"/>
+  <g data-math="rich" data-math-base-size="19" fill="#9c4a2f" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" aria-label="角块 dx^2 = 0.25"><text x="355.91" y="212" font-size="19" xml:space="preserve">角块 dx</text><text x="423.7" y="204.02" font-size="14" xml:space="preserve">2</text><text x="432.69" y="212" font-size="19" xml:space="preserve"> = 0.25</text></g>
+  <line x1="128" y1="543" x2="374" y2="543" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="128" y1="537" x2="128" y2="549" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="374" y1="537" x2="374" y2="549" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="251" y="569" font-size="20" fill="#1b2b45" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">x = 3</text>
+  <line x1="374" y1="543" x2="415" y2="543" stroke="#9c4a2f" stroke-width="2" stroke-linecap="round"/>
+  <line x1="415" y1="537" x2="415" y2="549" stroke="#9c4a2f" stroke-width="2" stroke-linecap="round"/>
+  <text x="394.5" y="569" font-size="20" fill="#9c4a2f" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-weight="700" font-style="italic">dx</text>
+  <line x1="110" y1="279" x2="110" y2="525" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="104" y1="279" x2="116" y2="279" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="104" y1="525" x2="116" y2="525" stroke="#1b2b45" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="98" y="408" font-size="21" fill="#1b2b45" text-anchor="end" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-weight="700" font-style="italic">x</text>
+  <line x1="110" y1="238" x2="110" y2="279" stroke="#9c4a2f" stroke-width="2" stroke-linecap="round"/>
+  <line x1="104" y1="238" x2="116" y2="238" stroke="#9c4a2f" stroke-width="2" stroke-linecap="round"/>
+  <text x="98" y="264.5" font-size="20" fill="#9c4a2f" text-anchor="end" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-weight="700" font-style="italic">dx</text>
+  <text x="304" y="622" font-size="19" fill="#3a3630" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">两条一阶边带合占 2x·dx = 3.00，二阶角块仅 0.25</text>
+  <rect x="592" y="124" width="492" height="520" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.4"/>
+  <circle cx="624" cy="156" r="15" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <text x="624" y="162.5" font-size="18" fill="#7d5a1e" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">2</text>
+  <text x="648" y="164" font-size="24" fill="#9c4a2f" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif">除以 dx 后：边带留住，角块归零</text>
+  <line x1="610" y1="178" x2="1066" y2="178" stroke="#e7e1d6" stroke-width="1.1" stroke-linecap="round"/>
+  <rect x="612" y="196" width="452" height="86" rx="10" fill="#e3f0f4" stroke="#b9d6df" stroke-width="1.2"/>
+  <g data-math="rich" data-math-base-size="21" fill="#1b2b45" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" aria-label="dF/dx = (2x·dx + dx²)/dx = 2x + dx → 2x"><text x="631.55" y="235.08" font-size="18.06" xml:space="preserve">dF</text><text x="631.36" y="253.43" font-size="18.06" xml:space="preserve">dx</text><line x1="628.84" y1="239.7" x2="656.62" y2="239.7" stroke="#1b2b45" stroke-width="1.47" stroke-linecap="round"/><text x="657.46" y="246" font-size="21" xml:space="preserve"> =</text><text x="683.39" y="235.08" font-size="18.06" xml:space="preserve">2x·dx + dx²</text><text x="728.23" y="253.43" font-size="18.06" xml:space="preserve">dx</text><line x1="680.87" y1="239.7" x2="798.32" y2="239.7" stroke="#1b2b45" stroke-width="1.47" stroke-linecap="round"/><text x="799.16" y="246" font-size="21" xml:space="preserve"> = 2x + dx → 2x</text></g>
+  <text x="616" y="318" font-size="20" fill="#1b2b45" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">固定 x = 3（2x = 6），逐步缩小 dx：</text>
+  <rect x="616" y="340" width="444" height="82" rx="10" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1.1"/>
+  <text x="630" y="368" font-size="19" fill="#1b2b45" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">dx = 0.5</text>
+  <text x="746" y="368" font-size="18" fill="#57534c" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">边带 : 角块 = 12×</text>
+  <rect x="630" y="382" width="210" height="24" rx="4" fill="#e3f0f4" stroke="#1f5c73" stroke-width="1.8"/>
+  <rect x="840" y="382" width="35" height="24" rx="3" fill="#f5e6df" stroke="#9c4a2f" stroke-width="1.8"/>
+  <text x="735" y="400" font-size="18" fill="#1f5c73" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">2x = 6</text>
+  <text x="885" y="400" font-size="18" fill="#9c4a2f" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">6 + 0.5 = 6.50</text>
+  <rect x="616" y="434" width="444" height="82" rx="10" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1.1"/>
+  <text x="630" y="462" font-size="19" fill="#1b2b45" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">dx = 0.1</text>
+  <text x="746" y="462" font-size="18" fill="#57534c" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">边带 : 角块 = 60×</text>
+  <rect x="630" y="476" width="210" height="24" rx="4" fill="#e3f0f4" stroke="#1f5c73" stroke-width="1.8"/>
+  <rect x="840" y="476" width="7" height="24" rx="3" fill="#f5e6df" stroke="#9c4a2f" stroke-width="1.8"/>
+  <text x="735" y="494" font-size="18" fill="#1f5c73" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">2x = 6</text>
+  <text x="857" y="494" font-size="18" fill="#9c4a2f" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">6 + 0.1 = 6.10</text>
+  <rect x="616" y="528" width="444" height="82" rx="10" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1.1"/>
+  <text x="630" y="556" font-size="19" fill="#1b2b45" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">dx = 0.01</text>
+  <text x="746" y="556" font-size="18" fill="#57534c" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">边带 : 角块 = 600×</text>
+  <rect x="630" y="570" width="210" height="24" rx="4" fill="#e3f0f4" stroke="#1f5c73" stroke-width="1.8"/>
+  <rect x="840" y="570" width="5" height="24" rx="3" fill="#f5e6df" stroke="#9c4a2f" stroke-width="1.8"/>
+  <text x="735" y="588" font-size="18" fill="#1f5c73" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">2x = 6</text>
+  <text x="855" y="588" font-size="18" fill="#9c4a2f" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">6 + 0.01 = 6.01</text>
+  <text x="838" y="630" font-size="18" fill="#446338" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">dx → 0 时，边带占比恒为 2x = 6，角块项 +dx 彻底消失</text>
+  <rect x="36" y="662" width="1048" height="136" rx="12" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <rect x="50" y="676" width="5" height="108" rx="2.5" fill="#446338"/>
+  <text x="68" y="698" font-size="22" fill="#1b2b45" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">读图要点</text>
+  <text x="68" y="730" font-size="20" fill="#3a3630" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif">• 两条边带的面积各为 x·dx，与 dx 成一次正比；右上角块 dx² 随 dx 按二次方缩小。</text>
+  <text x="68" y="768" font-size="20" fill="#3a3630" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif">• 误区：丢掉 dx² 与 0.0001 有多小无关；除以 dx 后它仍残留一次 dx，取极限必然归零。</text>
+</svg>

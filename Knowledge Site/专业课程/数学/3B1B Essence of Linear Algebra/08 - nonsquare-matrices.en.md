@@ -66,6 +66,10 @@ Three columns mean three input basis vectors — a 3D input. Two coordinates per
 
 So it crushes all of 3D onto a plane. Imagining an object passing through such a map is genuinely uncomfortable — one dimension of space is squeezed out of existence.
 
+![Reading non-square matrix shapes: the 3×2 matrix A sends the plane into 3D, its two columns (1,0,1) and (0,1,1) spanning a plane; the 2×3 matrix B flattens 3D onto the plane, with column (1,1) equal to the sum of (1,0) and (0,1)](/images/visuals-3b1b/la-08-nonsquare-dims-en.svg)
+
+*Figure: Read the shape first — columns = input dimension, rows = output dimension. Left, the 3×2 matrix has 2 columns (2 input basis vectors) and 3 rows (3 coordinates per tip): columns (1,0,1) and (0,1,1) span a plane in space, rank $2=\min(3,2)$. Right, the 2×3 matrix has 3 input columns and only 2 output coordinates: col 3 = col 1 + col 2, so space is crushed onto a plane while rank stays $2=\min(2,3)$.*
+
 ## $1\times2$: from the plane to a number line
 
 One-dimensional space is just the number line. A $1\times2$ matrix has two columns, each with a single entry.

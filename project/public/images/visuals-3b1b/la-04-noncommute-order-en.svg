@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 872" width="1120" height="872" role="img" lang="en" aria-label="Applying shear S and 90-degree rotation R in opposite orders to an asymmetric L shape: RS (shear then rotate, 45 deg) vs SR (rotate then shear, 135 deg), all stages drawn at equal scale">
+  <defs>
+  <marker id="arr-axis" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#746e64"/></marker>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#1b2b45"/></marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#1f5c73"/></marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#274c77"/></marker>
+  <marker id="arr-rust" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-olive" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#446338"/></marker>
+  <pattern id="hatch-rust" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f5e6df"/><line x1="0" y1="0" x2="0" y2="8" stroke="#9c4a2f" stroke-width="1.4" opacity="0.32"/></pattern>
+  <pattern id="hatch-olive" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#e7efe0"/><line x1="0" y1="0" x2="0" y2="8" stroke="#446338" stroke-width="1.4" opacity="0.28"/></pattern>
+  </defs>
+  <rect x="0" y="0" width="1120" height="872" fill="#fbf9f5"/>
+  <text x="36" y="54" font-size="36" fill="#1b2b45" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Order Matters: Shear-Rotate (RS) ≠ Rotate-Shear (SR)</text>
+  <text x="36" y="88" font-size="22" fill="#57534c" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Matrices act right to left: swapping S and R on the same L gives different results</text>
+  <line x1="36" y1="106" x2="1084" y2="106" stroke="#d8d0c1" stroke-width="1.3" stroke-linecap="round"/>
+  <rect x="36" y="122" width="1048" height="284" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.4"/>
+  <circle cx="68" cy="154" r="15" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <text x="68" y="160.5" font-size="18" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="92" y="162" font-size="24" fill="#1f5c73" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">RS: Apply Right Matrix S (Shear) First, Then Left R (Rotate 90°)</text>
+  <line x1="54" y1="176" x2="1066" y2="176" stroke="#e7e1d6" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="85" y1="200" x2="85" y2="368" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="145" y1="200" x2="145" y2="368" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="205" y1="200" x2="205" y2="368" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="64" y1="293" x2="232" y2="293" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="64" y1="233" x2="232" y2="233" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="60" y1="293" x2="240" y2="293" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="145" y1="372" x2="145" y2="192" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <polygon points="145,293 205,293 205,272.6 166.6,272.6 166.6,233 145,233" fill="#f3ead9" stroke="#7d5a1e" stroke-width="2.2" stroke-linejoin="round" fill-opacity="0.82"/>
+  <circle cx="155.8" cy="243.8" r="4.5" fill="#1b2b45"/>
+  <line x1="145" y1="293" x2="205" y2="293" stroke="#1f5c73" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+  <line x1="145" y1="293" x2="145" y2="233" stroke="#9c4a2f" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+  <text x="148" y="188" font-size="18" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">Original L</text>
+  <text x="148" y="392" font-size="18" fill="#57534c" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">î=(1,0), ĵ=(0,1)</text>
+  <line x1="246" y1="284" x2="292" y2="284" stroke="#1f5c73" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+  <text x="269" y="272" font-size="18" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1st: S</text>
+  <line x1="327" y1="200" x2="327" y2="368" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="387" y1="200" x2="387" y2="368" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="447" y1="200" x2="447" y2="368" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="306" y1="293" x2="474" y2="293" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="306" y1="233" x2="474" y2="233" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="302" y1="293" x2="482" y2="293" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="387" y1="372" x2="387" y2="192" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <polygon points="387,293 447,293 467.4,272.6 429,272.6 468.6,233 447,233" fill="#e3f0f4" stroke="#1f5c73" stroke-width="2.2" stroke-linejoin="round" fill-opacity="0.82"/>
+  <circle cx="447" cy="243.8" r="4.5" fill="#1b2b45"/>
+  <line x1="387" y1="293" x2="447" y2="293" stroke="#1f5c73" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+  <line x1="387" y1="293" x2="447" y2="233" stroke="#9c4a2f" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+  <text x="390" y="188" font-size="18" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">After Shear S</text>
+  <text x="390" y="392" font-size="18" fill="#57534c" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">î=(1,0), ĵ=(1,1)</text>
+  <line x1="488" y1="284" x2="534" y2="284" stroke="#1f5c73" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+  <text x="511" y="272" font-size="18" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">2nd: R</text>
+  <line x1="569" y1="200" x2="569" y2="368" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="629" y1="200" x2="629" y2="368" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="689" y1="200" x2="689" y2="368" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="548" y1="293" x2="716" y2="293" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="548" y1="233" x2="716" y2="233" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="544" y1="293" x2="724" y2="293" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="629" y1="372" x2="629" y2="192" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <polygon points="629,293 629,233 608.6,212.6 608.6,251 569,211.4 569,233" fill="#e7efe0" stroke="#446338" stroke-width="2.2" stroke-linejoin="round" fill-opacity="0.82"/>
+  <circle cx="579.8" cy="233" r="4.5" fill="#1b2b45"/>
+  <line x1="629" y1="293" x2="629" y2="233" stroke="#1f5c73" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+  <line x1="629" y1="293" x2="569" y2="233" stroke="#9c4a2f" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+  <text x="632" y="188" font-size="18" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">Final R(S(L))</text>
+  <text x="632" y="392" font-size="18" fill="#57534c" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">Angle 45°</text>
+  <rect x="762" y="200" width="292" height="188" rx="10" fill="#e3f0f4" stroke="#b9d6df" stroke-width="1.2"/>
+  <text x="908" y="226" font-size="19" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">Product Matrix RS</text>
+  <text x="792" y="276" font-size="21" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">RS =</text>
+  <path d="M 864 238 L 856 238 L 856 304 L 864 304" fill="none" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 964 238 L 972 238 L 972 304 L 964 304" fill="none" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="891" y="263.16" font-size="20" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">0</text>
+  <text x="891" y="291.16" font-size="20" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="937" y="263.16" font-size="20" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">−1</text>
+  <text x="937" y="291.16" font-size="20" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="908" y="334" font-size="18" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">î → (0, 1), ĵ → (−1, 1)</text>
+  <text x="908" y="366" font-size="18" fill="#446338" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">Columns 45° apart (acute)</text>
+  <rect x="36" y="422" width="1048" height="284" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.4"/>
+  <circle cx="68" cy="454" r="15" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <text x="68" y="460.5" font-size="18" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">2</text>
+  <text x="92" y="462" font-size="24" fill="#9c4a2f" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">SR: Apply Right Matrix R (Rotate 90°) First, Then Left S (Shear)</text>
+  <line x1="54" y1="476" x2="1066" y2="476" stroke="#e7e1d6" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="85" y1="500" x2="85" y2="668" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="145" y1="500" x2="145" y2="668" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="205" y1="500" x2="205" y2="668" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="64" y1="593" x2="232" y2="593" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="64" y1="533" x2="232" y2="533" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="60" y1="593" x2="240" y2="593" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="145" y1="672" x2="145" y2="492" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <polygon points="145,593 205,593 205,572.6 166.6,572.6 166.6,533 145,533" fill="#f3ead9" stroke="#7d5a1e" stroke-width="2.2" stroke-linejoin="round" fill-opacity="0.82"/>
+  <circle cx="155.8" cy="543.8" r="4.5" fill="#1b2b45"/>
+  <line x1="145" y1="593" x2="205" y2="593" stroke="#1f5c73" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+  <line x1="145" y1="593" x2="145" y2="533" stroke="#9c4a2f" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+  <text x="148" y="488" font-size="18" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">Original L</text>
+  <text x="148" y="692" font-size="18" fill="#57534c" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">î=(1,0), ĵ=(0,1)</text>
+  <line x1="246" y1="584" x2="292" y2="584" stroke="#9c4a2f" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+  <text x="269" y="572" font-size="18" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1st: R</text>
+  <line x1="327" y1="500" x2="327" y2="668" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="387" y1="500" x2="387" y2="668" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="447" y1="500" x2="447" y2="668" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="306" y1="593" x2="474" y2="593" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="306" y1="533" x2="474" y2="533" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="302" y1="593" x2="482" y2="593" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="387" y1="672" x2="387" y2="492" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <polygon points="387,593 387,533 366.6,533 366.6,571.4 327,571.4 327,593" fill="#e4eaf2" stroke="#274c77" stroke-width="2.2" stroke-linejoin="round" fill-opacity="0.82"/>
+  <circle cx="337.8" cy="582.2" r="4.5" fill="#1b2b45"/>
+  <line x1="387" y1="593" x2="387" y2="533" stroke="#1f5c73" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+  <line x1="387" y1="593" x2="327" y2="593" stroke="#9c4a2f" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+  <text x="390" y="488" font-size="18" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">After Rotate R</text>
+  <text x="390" y="692" font-size="18" fill="#57534c" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">î=(0,1), ĵ=(−1,0)</text>
+  <line x1="488" y1="584" x2="534" y2="584" stroke="#9c4a2f" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+  <text x="511" y="572" font-size="18" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">2nd: S</text>
+  <line x1="569" y1="500" x2="569" y2="668" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="629" y1="500" x2="629" y2="668" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="689" y1="500" x2="689" y2="668" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="548" y1="593" x2="716" y2="593" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="548" y1="533" x2="716" y2="533" stroke="#ece6dc" stroke-width="1" stroke-linecap="round"/>
+  <line x1="544" y1="593" x2="724" y2="593" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="629" y1="672" x2="629" y2="492" stroke="#746e64" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <polygon points="629,593 689,533 668.6,533 630.2,571.4 590.6,571.4 569,593" fill="#f5e6df" stroke="#9c4a2f" stroke-width="2.2" stroke-linejoin="round" fill-opacity="0.82"/>
+  <circle cx="590.6" cy="582.2" r="4.5" fill="#1b2b45"/>
+  <line x1="629" y1="593" x2="689" y2="533" stroke="#1f5c73" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+  <line x1="629" y1="593" x2="569" y2="593" stroke="#9c4a2f" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+  <text x="632" y="488" font-size="18" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">Final S(R(L))</text>
+  <text x="632" y="692" font-size="18" fill="#57534c" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">Angle 135°</text>
+  <rect x="762" y="500" width="292" height="188" rx="10" fill="#f5e6df" stroke="#dfbdb0" stroke-width="1.2"/>
+  <text x="908" y="526" font-size="19" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">Product Matrix SR</text>
+  <text x="792" y="576" font-size="21" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">SR =</text>
+  <path d="M 864 538 L 856 538 L 856 604 L 864 604" fill="none" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 964 538 L 972 538 L 972 604 L 964 604" fill="none" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="891" y="563.16" font-size="20" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="891" y="591.16" font-size="20" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="937" y="563.16" font-size="20" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">−1</text>
+  <text x="937" y="591.16" font-size="20" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">0</text>
+  <text x="908" y="634" font-size="18" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">î → (1, 1), ĵ → (−1, 0)</text>
+  <text x="908" y="666" font-size="18" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">Columns 135° apart (obtuse)</text>
+  <rect x="36" y="718" width="1048" height="128" rx="12" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <rect x="50" y="732" width="5" height="100" rx="2.5" fill="#446338"/>
+  <text x="68" y="754" font-size="22" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">How to Read</text>
+  <text x="68" y="786" font-size="20" fill="#3a3630" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">• Matrix products read right to left like f(g(x)): RS shears then rotates; SR rotates then shears.</text>
+  <text x="68" y="820" font-size="20" fill="#3a3630" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">• Track just teal î and rust ĵ: RS ends at 45° while SR ends at 135°, proving RS ≠ SR.</text>
+</svg>

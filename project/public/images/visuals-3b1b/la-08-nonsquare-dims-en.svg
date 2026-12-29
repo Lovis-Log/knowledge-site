@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 848" width="1120" height="848" role="img" lang="en" aria-label="Non-square matrix shapes: a 3x2 matrix has two columns of three numbers, lifting the plane into 3D where columns (1,0,1) and (0,1,1) span a plane; a 2x3 matrix has three columns of two numbers, flattening 3D onto the plane with column 3 = column 1 + column 2">
+  <defs>
+  <marker id="arr-axis" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#746e64"/></marker>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#1b2b45"/></marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#1f5c73"/></marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#274c77"/></marker>
+  <marker id="arr-rust" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-olive" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 1 1.4 L 9.2 5 L 1 8.6 z" fill="#446338"/></marker>
+  <pattern id="hatch-rust" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f5e6df"/><line x1="0" y1="0" x2="0" y2="8" stroke="#9c4a2f" stroke-width="1.4" opacity="0.32"/></pattern>
+  <pattern id="hatch-olive" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#e7efe0"/><line x1="0" y1="0" x2="0" y2="8" stroke="#446338" stroke-width="1.4" opacity="0.28"/></pattern>
+  </defs>
+  <rect x="0" y="0" width="1120" height="848" fill="#fbf9f5"/>
+  <text x="36" y="54" font-size="36" fill="#1b2b45" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Matrix Shape: 3×2 Lifts the Plane, 2×3 Flattens Space</text>
+  <text x="36" y="88" font-size="22" fill="#57534c" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Columns = input dimension (basis vectors), rows = output dimension (coordinates per tip)</text>
+  <line x1="36" y1="106" x2="1084" y2="106" stroke="#d8d0c1" stroke-width="1.3" stroke-linecap="round"/>
+  <rect x="36" y="124" width="514" height="540" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.4"/>
+  <circle cx="68" cy="156" r="15" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <text x="68" y="162.5" font-size="18" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="92" y="164" font-size="24" fill="#1f5c73" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">3×2: Plane → Space (2 cols, 3 rows)</text>
+  <line x1="54" y1="178" x2="532" y2="178" stroke="#e7e1d6" stroke-width="1.1" stroke-linecap="round"/>
+  <polygon points="93.25,338.75 155.75,338.75 155.75,276.25 93.25,276.25" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="93.25" y1="338.75" x2="155.75" y2="338.75" stroke="#1f5c73" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+  <line x1="93.25" y1="338.75" x2="93.25" y2="276.25" stroke="#446338" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+  <text x="125.75" y="351.25" font-size="18" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">î</text>
+  <text x="85.75" y="304.38" font-size="18" fill="#446338" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">ĵ</text>
+  <text x="137" y="406" font-size="18" fill="#57534c" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">Input: plane (2D)</text>
+  <line x1="222" y1="295" x2="276" y2="295" stroke="#1b2b45" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+  <text x="249" y="282" font-size="21" fill="#1b2b45" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-weight="700" font-style="italic">A</text>
+  <line x1="418" y1="360" x2="466.36" y2="338.92" stroke="#d8d0c1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <line x1="418" y1="360" x2="376.34" y2="346.11" stroke="#d8d0c1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <line x1="418" y1="360" x2="418" y2="419.52" stroke="#d8d0c1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <line x1="418" y1="360" x2="352.71" y2="388.46" stroke="#746e64" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="418" y1="360" x2="488.31" y2="383.44" stroke="#746e64" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="418" y1="360" x2="418" y2="263.58" stroke="#746e64" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <text x="464.36" y="356.92" font-size="18" fill="#57534c" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">−x</text>
+  <text x="496.31" y="391.44" font-size="18" fill="#57534c" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">+y</text>
+  <text x="344.71" y="396.46" font-size="18" fill="#57534c" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">+x</text>
+  <text x="418" y="257.58" font-size="18" fill="#57534c" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">+z</text>
+  <polygon points="418,360 369.64,321.56 421.72,279.4 470.08,317.84" fill="#e3f0f4" stroke="#1f5c73" stroke-width="2" stroke-linejoin="round" fill-opacity="0.72"/>
+  <line x1="418" y1="360" x2="369.64" y2="321.56" stroke="#1f5c73" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+  <line x1="418" y1="360" x2="470.08" y2="317.84" stroke="#9c4a2f" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+  <g data-math="rich" data-math-base-size="18" fill="#1f5c73" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round" aria-label="c_1"><text x="343.73" y="315.56" font-size="18" xml:space="preserve">c</text><text x="352.58" y="319.88" font-size="14" xml:space="preserve">1</text></g>
+  <g data-math="rich" data-math-base-size="18" fill="#9c4a2f" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round" aria-label="c_2"><text x="478.08" y="311.84" font-size="18" xml:space="preserve">c</text><text x="486.94" y="316.16" font-size="14" xml:space="preserve">2</text></g>
+  <text x="418" y="424" font-size="18" fill="#57534c" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">Output: space (3D)</text>
+  <text x="72" y="498" font-size="21" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">A =</text>
+  <path d="M 134 444 L 126 444 L 126 538 L 134 538" fill="none" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 234 444 L 242 444 L 242 538 L 234 538" fill="none" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="161" y="469.16" font-size="20" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="161" y="497.16" font-size="20" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">0</text>
+  <text x="161" y="525.16" font-size="20" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="207" y="469.16" font-size="20" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">0</text>
+  <text x="207" y="497.16" font-size="20" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="207" y="525.16" font-size="20" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="258" y="470" font-size="18" fill="#1f5c73" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">col 1 → (1, 0, 1): tip of î</text>
+  <text x="258" y="502" font-size="18" fill="#9c4a2f" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">col 2 → (0, 1, 1): tip of ĵ</text>
+  <text x="258" y="534" font-size="18" fill="#3a3630" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">3 rows → 3 coordinates per tip</text>
+  <rect x="54" y="560" width="478" height="88" rx="10" fill="#e3f0f4" stroke="#b9d6df" stroke-width="1.2"/>
+  <text x="70" y="592" font-size="18" fill="#1b2b45" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">3×2: 2 cols = 2 inputs; 3 rows = 3 outputs</text>
+  <text x="70" y="624" font-size="18" fill="#1f5c73" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">The two columns span a plane; rank 2 = min(3, 2)</text>
+  <rect x="570" y="124" width="514" height="540" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.4"/>
+  <circle cx="602" cy="156" r="15" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <text x="602" y="162.5" font-size="18" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">2</text>
+  <text x="626" y="164" font-size="24" fill="#9c4a2f" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">2×3: Space → Plane (3 cols, 2 rows)</text>
+  <line x1="588" y1="178" x2="1066" y2="178" stroke="#e7e1d6" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="698" y1="332" x2="733.88" y2="316.36" stroke="#d8d0c1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <line x1="698" y1="332" x2="667.09" y2="321.7" stroke="#d8d0c1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <line x1="698" y1="332" x2="698" y2="387.2" stroke="#746e64" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 4"/>
+  <line x1="698" y1="332" x2="651.36" y2="352.33" stroke="#746e64" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="698" y1="332" x2="748.23" y2="348.74" stroke="#746e64" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="698" y1="332" x2="698" y2="274.59" stroke="#746e64" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <text x="643.36" y="360.33" font-size="18" fill="#57534c" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">+x</text>
+  <text x="756.23" y="356.74" font-size="18" fill="#57534c" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">+y</text>
+  <text x="698" y="268.59" font-size="18" fill="#57534c" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">+z</text>
+  <text x="698" y="407.2" font-size="18" fill="#57534c" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">−z</text>
+  <line x1="698" y1="332" x2="662.12" y2="347.64" stroke="#1f5c73" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+  <line x1="698" y1="332" x2="736.64" y2="344.88" stroke="#446338" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+  <line x1="698" y1="332" x2="698" y2="287.84" stroke="#9c4a2f" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+  <text x="659.12" y="349.64" font-size="18" fill="#1f5c73" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">î</text>
+  <text x="740.64" y="346.88" font-size="18" fill="#446338" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">ĵ</text>
+  <text x="708" y="295.84" font-size="18" fill="#9c4a2f" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round">k̂</text>
+  <text x="698" y="442" font-size="18" fill="#57534c" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">Input: space (3D)</text>
+  <line x1="802" y1="314" x2="854" y2="314" stroke="#1b2b45" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+  <text x="828" y="301" font-size="21" fill="#1b2b45" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-weight="700" font-style="italic">B</text>
+  <polygon points="912,372 988,372 988,296 912,296" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="988" y1="372" x2="988" y2="296" stroke="#446338" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <line x1="912" y1="296" x2="988" y2="296" stroke="#446338" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <line x1="912" y1="372" x2="988" y2="372" stroke="#1f5c73" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+  <line x1="912" y1="372" x2="912" y2="296" stroke="#446338" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arr-olive)"/>
+  <line x1="912" y1="372" x2="988" y2="296" stroke="#9c4a2f" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+  <g data-math="rich" data-math-base-size="18" fill="#1f5c73" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round" aria-label="b_1"><text x="992.56" y="384.16" font-size="18" xml:space="preserve">b</text><text x="1003.97" y="388.48" font-size="14" xml:space="preserve">1</text></g>
+  <g data-math="rich" data-math-base-size="18" fill="#446338" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round" aria-label="b_2"><text x="882.41" y="292.96" font-size="18" xml:space="preserve">b</text><text x="893.82" y="297.28" font-size="14" xml:space="preserve">2</text></g>
+  <g data-math="rich" data-math-base-size="18" fill="#9c4a2f" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" paint-order="stroke" stroke="#fffdf9" stroke-width="4" stroke-linejoin="round" aria-label="b_3"><text x="994.08" y="306.64" font-size="18" xml:space="preserve">b</text><text x="1005.49" y="310.96" font-size="14" xml:space="preserve">3</text></g>
+  <text x="969" y="442" font-size="18" fill="#57534c" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">Output: plane (2D)</text>
+  <text x="602" y="498" font-size="21" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">B =</text>
+  <path d="M 662 458 L 654 458 L 654 524 L 662 524" fill="none" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 790 458 L 798 458 L 798 524 L 790 524" fill="none" stroke="#1b2b45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="686" y="483.16" font-size="20" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="686" y="511.16" font-size="20" fill="#1f5c73" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">0</text>
+  <text x="726" y="483.16" font-size="20" fill="#446338" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">0</text>
+  <text x="726" y="511.16" font-size="20" fill="#446338" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="766" y="483.16" font-size="20" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="766" y="511.16" font-size="20" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">1</text>
+  <text x="816" y="476" font-size="18" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">3 cols → 3 basis vectors</text>
+  <text x="816" y="506" font-size="18" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">2 rows → 2 coords per tip</text>
+  <text x="816" y="536" font-size="18" fill="#9c4a2f" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">col 3 = col 1 + col 2 (flat)</text>
+  <rect x="588" y="560" width="478" height="88" rx="10" fill="#f5e6df" stroke="#dfbdb0" stroke-width="1.2"/>
+  <text x="604" y="592" font-size="18" fill="#1b2b45" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">2×3: 3 cols = 3 inputs; 2 rows = 2 outputs</text>
+  <text x="604" y="624" font-size="18" fill="#9c4a2f" font-weight="700" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">3D flattens to a plane: col 3 = col 1 + col 2, rank 2</text>
+  <rect x="36" y="682" width="1048" height="132" rx="12" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <rect x="50" y="696" width="5" height="104" rx="2.5" fill="#446338"/>
+  <text x="68" y="718" font-size="22" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">How to Read</text>
+  <text x="68" y="750" font-size="20" fill="#3a3630" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">• Columns = inputs, rows = outputs: 3×2 maps plane→space, 2×3 maps space→plane.</text>
+  <text x="68" y="786" font-size="20" fill="#3a3630" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">• A and B are transposes: transposing swaps input and output; both have rank 2.</text>
+</svg>

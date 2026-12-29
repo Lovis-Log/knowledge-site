@@ -109,6 +109,10 @@ A typical trip: the car pulls away from rest, speeds up, reaches a maximum, then
 
 This also explains why second derivatives are everywhere in physics: the $a$ in Newton's $F = ma$ is the second derivative of position, so force is tied directly to the second time-derivative of distance.
 
+![Stacked position s(t)=3t²−(1/2)t³, velocity v(t), and acceleration a(t) aligned on t in [0,4], contrasting v=0 with a=±6 at t=0,4 against a=0 with peak speed v=6 at t=2](/images/visuals-3b1b/calc-10-motion-triple-en.svg)
+
+*Figure: Follow the dashed verticals at $t=0,2,4$ from top to bottom — each curve's slope is the height below it. For $s(t)=3t^2-\dfrac{1}{2}t^3$, velocity vanishes at the ends ($t=0,4$) while $a=\pm 6\neq 0$, whereas acceleration vanishes at the inflection $t=2$ right when speed peaks at $v=6$.*
+
 ## The third derivative
 
 Differentiate once more.

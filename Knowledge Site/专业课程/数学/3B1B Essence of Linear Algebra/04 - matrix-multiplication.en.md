@@ -174,6 +174,10 @@ The logic here is worth pausing on. The claim being refuted is "matrix multiplic
 
 Note, incidentally, that this judgment **requires no matrix multiplication at all**. Just imagine where the two basis vectors go. That is the payoff of seeing matrices as transformations.
 
+![Shear S and 90° rotation R applied to the same asymmetric L in both orders: row 1 (RS, shear then rotate) sends î to (0,1) and ĵ to (−1,1), 45° apart; row 2 (SR, rotate then shear) sends î to (1,1) and ĵ to (−1,0), 135° apart, all stages drawn at equal scale](/images/visuals-3b1b/la-04-noncommute-order-en.svg)
+
+*Figure: Read each row left to right, tracking only teal î and rust ĵ. Shear then rotate (RS) gives columns (0,1) and (−1,1), 45° apart; rotate then shear (SR) gives columns (1,1) and (−1,0), 135° apart. Matrices act right to left, so swapping the order changes both the shape and the angle: $SR\neq RS$.*
+
 ## Why associativity is obvious
 
 Linear algebra courses love the homework problem: prove that matrix multiplication is associative,
