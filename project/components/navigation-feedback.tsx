@@ -1,6 +1,7 @@
 "use client";
 
 import { animateUi, enter } from "@/lib/ui-motion";
+import { cancelReadingJump, revealAnchorTarget, smartScrollToElement } from "@/lib/reading-scroll";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -12,6 +13,7 @@ const navigationEvent = "lovismind:navigate";
 type Navigation = { href: string; resetScroll?: boolean };
 type Pending = Navigation & { phase: "pending" | "complete" };
 type AnchorDocument = { getElementById(id: string): { scrollIntoView(): void } | null };
+type AnchorScrollOptions = { instant?: boolean; settle?: boolean };
 const rocketDelay = 200;
 
 function pagePath(pathname: string) {
@@ -28,10 +30,22 @@ export function anchorIdFromHash(hash: string) {
   }
 }
 
-export function scrollToAnchor(hash: string, document: AnchorDocument) {
+export function scrollToAnchor(hash: string, document: AnchorDocument, options: AnchorScrollOptions = {}) {
   const id = anchorIdFromHash(hash);
   const element = id ? document.getElementById(id) : null;
   if (!element) return false;
+  const HtmlElement =
+    typeof window !== "undefined"
+      ? (window as unknown as { HTMLElement?: typeof HTMLElement }).HTMLElement
+      : undefined;
+  if (HtmlElement && element instanceof HtmlElement) {
+    revealAnchorTarget(element);
+    smartScrollToElement(element, {
+      instant: options.instant,
+      settle: options.settle ?? true,
+    });
+    return true;
+  }
   element.scrollIntoView();
   return true;
 }
@@ -112,7 +126,7 @@ export function ReaderLink({
     const target = new URL(href, location.href);
     if (target.origin !== location.origin) return;
     if (pagePath(target.pathname) === pagePath(location.pathname)) {
-      if (target.hash && scroll !== false) scrollToAnchor(target.hash, document);
+      if (target.hash && scroll !== false) scrollToAnchor(target.hash, document, { settle: true });
       return;
     }
     startNavigation(target.pathname + target.search + target.hash, { resetScroll: scroll !== false });
@@ -150,6 +164,7 @@ export function NavigationFeedback() {
       begin({ href: link.href });
     };
     const history = () => {
+      cancelReadingJump(false);
       cancel();
       // Start from the last rendered route and let history restore its own scroll.
       begin({ href: location.href }, new URL(previous.current, location.origin).href);
@@ -195,8 +210,12 @@ export function NavigationFeedback() {
         // The destination route has committed, so its headings are in the DOM.
         // Preserve explicit anchors and let the browser handle back/forward restoration.
         if (navigation.resetScroll) {
-          if (destination.hash) scrollToAnchor(destination.hash, document);
-          else if (!location.hash) window.scrollTo({ top: 0, behavior: "instant" });
+          if (destination.hash) {
+            scrollToAnchor(destination.hash, document, { instant: true, settle: true });
+          } else if (!location.hash) {
+            cancelReadingJump(false);
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }
         }
         const complete: Pending = { ...navigation, phase: "complete" };
         current.current = complete;

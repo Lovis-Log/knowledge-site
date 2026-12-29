@@ -637,7 +637,7 @@ function BookSpreadDialog({
                             ? "Course contents"
                             : group.id === "homework"
                               ? "Homework"
-                              : group.heading
+                              : group.id === "exam" ? "Exams" : group.heading
                         }
                       />
                     </button>

@@ -4,7 +4,13 @@ import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { queueReadingWrite } from "@/lib/reading-state-client";
 import { nextObservedAt } from "@/lib/reading-queue-policy";
-import { capturePosition, positionKey, positionResolver } from "@/lib/reading-position";
+import {
+  capturePosition,
+  positionKey,
+  positionResolver,
+  readSavedPosition,
+  type SavedPosition,
+} from "@/lib/reading-position";
 import { cancelReadingJump, smartScroll, articlePercentTarget, isReadingJumping, READING_JUMP_DONE_EVENT } from "@/lib/reading-scroll";
 import type { ReadingProgressEntry } from "@/lib/reading-state-types";
 import { uiLabel } from "@/lib/ui-language";
@@ -51,8 +57,11 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot }: {
     let opened = false;
     let resumePoint: number | undefined;
     let resumeTime = 0;
+    let savedPosition: SavedPosition | null = null;
     let anchorTimer = 0;
-    let anchor: ReturnType<typeof capturePosition> = null;
+    let anchor: SavedPosition | null = null;
+    let anchorScrollY = 0;
+    let lastAnchorCaptureAt = 0;
     let restoring = false;
     let lastScrollY = window.scrollY;
     let furthest = 0;
@@ -63,13 +72,38 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot }: {
     let layoutTimer = 0;
 
     const isCurrentArticle = () => article.isConnected && window.location.pathname === pathname;
+    const captureCurrentAnchor = (entry: ReadingProgressEntry) => {
+      const captured = capturePosition(article, entry.observedAt, entry.resume);
+      if (captured) {
+        anchor = captured;
+        anchorScrollY = window.scrollY;
+        lastAnchorCaptureAt = Date.now();
+      }
+      return captured;
+    };
+
     const flush = () => {
       window.clearTimeout(saveTimer);
       saveTimer = 0;
       if (!owner || !dirty) return;
       window.clearTimeout(anchorTimer);
-      if (anchor?.observedAt !== dirty.observedAt && isCurrentArticle() && lastScrollY === window.scrollY)
-        anchor = capturePosition(article, dirty.observedAt);
+      anchorTimer = 0;
+      if (anchor?.observedAt !== dirty.observedAt) {
+        if (isCurrentArticle() && Math.abs(lastScrollY - window.scrollY) <= 4) {
+          captureCurrentAnchor(dirty);
+        }
+        if (anchor && anchor.observedAt !== dirty.observedAt && Math.abs(lastScrollY - anchorScrollY) <= 360) {
+          // If the user navigated away before the 120ms trailing capture fired,
+          // shift the last captured block offset by the delta scrolled since capture.
+          anchor = {
+            ...anchor,
+            observedAt: dirty.observedAt,
+            resume: dirty.resume,
+            offset: anchor.offset - (lastScrollY - anchorScrollY),
+          };
+          anchorScrollY = lastScrollY;
+        }
+      }
       if (anchor?.observedAt === dirty.observedAt) {
         try { localStorage.setItem(positionKey(owner, book, chapter), JSON.stringify(anchor)); }
         catch { /* Storage unavailable. The synced percentage still works. */ }
@@ -99,8 +133,10 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot }: {
       if (target === undefined || !isCurrentArticle()) return;
       if (window.location.hash) history.replaceState(history.state, "", window.location.pathname + window.location.search);
       restoring = true;
-      const resolve = owner && positionResolver(article, positionKey(owner, book, chapter), resumeTime);
+      const resolve = owner && positionResolver(article, positionKey(owner, book, chapter), resumeTime, target, savedPosition);
       smartScroll(resolve || (() => articlePercentTarget(article, target)), {
+        settle: true,
+        observe: article,
         onDone() {
           restoring = false;
           lastScrollY = window.scrollY;
@@ -132,10 +168,15 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot }: {
       if (restoring) return;
       furthest = Math.max(furthest, position);
       observedAt = nextObservedAt(observedAt);
-      dirty = { book, chapter, resume: position, furthest, observedAt, lastReadAt: Date.now() };
+      const nextDirty: ReadingProgressEntry = { book, chapter, resume: position, furthest, observedAt, lastReadAt: Date.now() };
+      dirty = nextDirty;
+      if (!anchor || Date.now() - lastAnchorCaptureAt >= 260) {
+        captureCurrentAnchor(nextDirty);
+      }
       window.clearTimeout(anchorTimer);
       anchorTimer = window.setTimeout(() => {
-        if (dirty && isCurrentArticle()) anchor = capturePosition(article, dirty.observedAt);
+        anchorTimer = 0;
+        if (dirty && isCurrentArticle()) captureCurrentAnchor(dirty);
       }, 120);
       if (!saveTimer) saveTimer = window.setTimeout(flush, 3500);
     };
@@ -174,18 +215,28 @@ export function ReadingProgress({ book, chapter, account, entry, resumeSlot }: {
         restoring = false;
         cancelReadingJump(false);
         resumePoint = undefined;
+        resumeTime = 0;
+        savedPosition = null;
+        anchor = null;
+        anchorScrollY = 0;
+        lastAnchorCaptureAt = 0;
         lastScrollY = window.scrollY;
       }
       if (nextOwner) owner = nextOwner;
       if (nextOwner && entry && (resumePoint === undefined || entry.observedAt > observedAt)) {
         resumePoint = entry.resume;
         resumeTime = entry.observedAt;
+        savedPosition = readSavedPosition(positionKey(nextOwner, book, chapter));
       }
       furthest = Math.max(furthest, entry?.furthest ?? 0);
       observedAt = Math.max(observedAt, entry?.observedAt ?? 0);
       if (dirty && entry && dirty.observedAt <= entry.observedAt) {
+        const previousObservedAt = dirty.observedAt;
         observedAt = nextObservedAt(observedAt);
         dirty = { ...dirty, observedAt, furthest };
+        if (anchor?.observedAt === previousObservedAt) {
+          anchor = { ...anchor, observedAt, resume: dirty.resume };
+        }
       }
       open();
       flush();

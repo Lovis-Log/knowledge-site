@@ -100,7 +100,7 @@ export function ChapterGroupTabs({ book, groups, progress, summaries }: {
             onClick={() => choose(index)}
             onKeyDown={(event) => onKeyDown(event, index)}
           >
-            <UiText zh={group.heading} en={group.id === "course" ? "Course contents" : group.id === "homework" ? "Homework contents" : group.heading} />
+            <UiText zh={group.heading} en={group.id === "course" ? "Course contents" : group.id === "homework" ? "Homework contents" : group.id === "exam" ? "Exams" : group.heading} />
           </button>
         ))}
       </div>

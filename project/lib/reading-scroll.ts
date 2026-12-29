@@ -1,11 +1,18 @@
 "use client";
 
+import { openAncestorFolds } from "./open-folds";
+
 export const READING_JUMP_DONE_EVENT = "lovismind:reading-jump-done";
 export const LONG_JUMP_MIN_PX = 1600;
 export const LONG_JUMP_VIEWPORTS = 2.2;
 export const LEAD_IN_MAX_PX = 420;
 export const LEAD_IN_RATIO = 0.55;
-export const CALIBRATION_TOLERANCE_PX = 6;
+export const CALIBRATION_TOLERANCE_PX = 1;
+const MAX_STAGE_HOPS = 6;
+const MAX_CALIBRATIONS = 6;
+const MAX_INSTANT_PASSES = 8;
+const SETTLE_WINDOW_MS = 1200;
+const SETTLE_MAX_ADJUSTMENTS = 12;
 
 export type SmartJumpPlan =
   | { mode: "instant"; firstTop: number }
@@ -33,10 +40,78 @@ export function planSmartJump(
   return { mode: "staged", firstTop: nearTop, finalTop: clampedTarget };
 }
 
+/**
+ * Measure the bottom edge of fixed top reading chrome (`.site-header` plus
+ * `.reader-mobile-bar` when fixed on mobile). Reads only the two bar boxes,
+ * never scanning article content.
+ */
+export function fixedTopChromeOffset(): number {
+  if (typeof document === "undefined" || typeof window === "undefined") return 0;
+  let bottom = 0;
+  const header = document.querySelector<HTMLElement>(".site-header");
+  if (header) {
+    const rect = header.getBoundingClientRect();
+    if (rect.height > 0 && rect.bottom > 0 && rect.top <= 4) {
+      bottom = Math.max(bottom, rect.bottom);
+    }
+  }
+  const mobileBar = document.querySelector<HTMLElement>(".reader-mobile-bar");
+  if (mobileBar) {
+    const style = typeof getComputedStyle === "function" ? getComputedStyle(mobileBar) : null;
+    if (style?.position === "fixed" || style?.position === "sticky") {
+      const rect = mobileBar.getBoundingClientRect();
+      if (rect.height > 0 && rect.bottom > 0 && rect.top <= bottom + 4) {
+        bottom = Math.max(bottom, rect.bottom);
+      }
+    }
+  }
+  return Math.max(0, bottom);
+}
+
+/**
+ * Ensure an anchor element is visible before measuring it: switch hidden
+ * bilingual/translation containers if needed and open enclosing folds.
+ */
+export function revealAnchorTarget(element: HTMLElement): boolean {
+  let revealed = false;
+  if (typeof document !== "undefined") {
+    const root = document.documentElement;
+    const readingBlock = element.closest<HTMLElement>("[data-reading-block]")?.dataset.readingBlock;
+    if (readingBlock === "translation" && root.dataset.readingView !== "translation") {
+      root.dataset.readingView = "translation";
+      revealed = true;
+    } else if (readingBlock === "notes" && root.dataset.readingView === "translation") {
+      root.dataset.readingView = "notes";
+      revealed = true;
+    }
+    const langBlock = element.closest<HTMLElement>("[data-lang-block]")?.dataset.langBlock;
+    if ((langBlock === "zh" || langBlock === "en") && root.dataset.lang !== langBlock) {
+      root.dataset.lang = langBlock;
+      revealed = true;
+    }
+  }
+  return openAncestorFolds(element) || revealed;
+}
+
 export function elementScrollTarget(element: HTMLElement): number | null {
   if (!element.isConnected) return null;
-  const margin = parseFloat(getComputedStyle(element).scrollMarginTop) || 96;
-  const raw = element.getBoundingClientRect().top + window.scrollY - margin;
+  const rect = element.getBoundingClientRect();
+  if (
+    typeof element.getClientRects === "function" &&
+    element.getClientRects().length === 0 &&
+    rect.width === 0 &&
+    rect.height === 0 &&
+    rect.top === 0 &&
+    rect.left === 0
+  ) {
+    return null;
+  }
+  const style = typeof getComputedStyle === "function" ? getComputedStyle(element) : null;
+  const cssMargin = style ? parseFloat(style.scrollMarginTop) || 0 : 0;
+  const chromeFloor = fixedTopChromeOffset();
+  const minMargin = chromeFloor > 0 ? chromeFloor + 14 : 0;
+  const margin = Math.max(cssMargin || 96, minMargin);
+  const raw = rect.top + window.scrollY - margin;
   const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
   return Math.max(0, Math.min(max, raw));
 }
@@ -49,19 +124,123 @@ export function articlePercentTarget(article: Element, percent: number): number 
 }
 
 let activeCancel: ((stopScroll?: boolean) => void) | null = null;
+let activeSettleCancel: (() => void) | null = null;
+let settleAdjusting = false;
 
 export function isReadingJumping() {
-  return activeCancel !== null;
+  return activeCancel !== null || settleAdjusting;
 }
 
 export function cancelReadingJump(stopScroll = false) {
+  activeSettleCancel?.();
   activeCancel?.(stopScroll);
 }
 
 type SmartScrollOptions = {
   toTop?: boolean;
+  instant?: boolean;
+  settle?: boolean;
+  observe?: Element | null;
   onDone?: (cancelled: boolean) => void;
 };
+
+function startPostLandingSettle(resolveTarget: () => number | null, observe?: Element | null) {
+  activeSettleCancel?.();
+
+  let done = false;
+  let adjustments = 0;
+  let rafId = 0;
+  let releaseFrame = 0;
+  let expectedScrollY = window.scrollY;
+  const abort = new AbortController();
+  const { signal } = abort;
+  const root = document.documentElement;
+  const target = observe ?? document.querySelector(".reading-main") ?? root;
+
+  const stop = () => {
+    if (done) return;
+    done = true;
+    abort.abort();
+    cancelAnimationFrame(rafId);
+    cancelAnimationFrame(releaseFrame);
+    window.clearTimeout(endTimer);
+    observer?.disconnect();
+    if (settleAdjusting) {
+      settleAdjusting = false;
+      if (!activeCancel) delete root.dataset.readingJumping;
+    }
+    if (activeSettleCancel === stop) activeSettleCancel = null;
+  };
+  activeSettleCancel = stop;
+
+  const checkDrift = () => {
+    rafId = 0;
+    if (done || activeCancel || root.dataset.bulkFolding === "1") {
+      if (root.dataset.bulkFolding === "1") stop();
+      return;
+    }
+    const exact = resolveTarget();
+    if (exact === null) {
+      stop();
+      return;
+    }
+    if (Math.abs(exact - window.scrollY) <= CALIBRATION_TOLERANCE_PX) {
+      expectedScrollY = window.scrollY;
+      return;
+    }
+    if (adjustments >= SETTLE_MAX_ADJUSTMENTS) {
+      stop();
+      return;
+    }
+    adjustments++;
+    settleAdjusting = true;
+    root.dataset.readingJumping = "1";
+    window.scrollTo({ top: exact, behavior: "instant" });
+    expectedScrollY = window.scrollY;
+    cancelAnimationFrame(releaseFrame);
+    releaseFrame = requestAnimationFrame(() => {
+      releaseFrame = 0;
+      settleAdjusting = false;
+      if (!activeCancel) delete root.dataset.readingJumping;
+      expectedScrollY = window.scrollY;
+      window.dispatchEvent(new CustomEvent(READING_JUMP_DONE_EVENT, { detail: { cancelled: false } }));
+    });
+  };
+
+  const scheduleCheck = () => {
+    if (done || rafId || activeCancel) return;
+    rafId = requestAnimationFrame(checkDrift);
+  };
+
+  const onUserScroll = () => {
+    if (done || settleAdjusting || activeCancel) return;
+    if (Math.abs(window.scrollY - expectedScrollY) > 12) stop();
+  };
+
+  const onKey = (event: KeyboardEvent) => {
+    if (/^(Arrow|Page|Home$|End$| $)/.test(event.key)) stop();
+  };
+
+  window.addEventListener("wheel", stop, { passive: true, signal });
+  window.addEventListener("touchstart", stop, { passive: true, signal });
+  window.addEventListener("pointerdown", stop, { passive: true, signal });
+  window.addEventListener("keydown", onKey, { signal });
+  window.addEventListener("scroll", onUserScroll, { passive: true, signal });
+
+  const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(scheduleCheck);
+  if (target) {
+    observer?.observe(target);
+    target.addEventListener("load", scheduleCheck, { capture: true, passive: true, signal });
+    target.addEventListener("contentvisibilityautostatechange", scheduleCheck, { capture: true, passive: true, signal });
+  }
+  const fonts = (document as Document & { fonts?: { status?: string; ready?: Promise<unknown> } }).fonts;
+  if (fonts?.ready && fonts.status !== "loaded") {
+    void fonts.ready.then(() => scheduleCheck(), () => {});
+  }
+
+  const endTimer = window.setTimeout(stop, SETTLE_WINDOW_MS);
+  return stop;
+}
 
 export function smartScroll(resolveTarget: () => number | null, options: SmartScrollOptions = {}) {
   cancelReadingJump(false);
@@ -73,6 +252,7 @@ export function smartScroll(resolveTarget: () => number | null, options: SmartSc
   }
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const forceInstant = Boolean(reduced || options.instant);
   const root = document.documentElement;
   root.dataset.readingJumping = "1";
 
@@ -83,6 +263,8 @@ export function smartScroll(resolveTarget: () => number | null, options: SmartSc
   let settleTimer = 0;
   let hops = 0;
   let calibrations = 0;
+  let instantPasses = 0;
+  let quietFrames = 0;
   const abort = new AbortController();
   const { signal } = abort;
 
@@ -101,6 +283,9 @@ export function smartScroll(resolveTarget: () => number | null, options: SmartSc
     }
     window.dispatchEvent(new CustomEvent(READING_JUMP_DONE_EVENT, { detail: { cancelled } }));
     options.onDone?.(cancelled);
+    if (!cancelled && options.settle && !options.toTop && !activeCancel) {
+      startPostLandingSettle(resolveTarget, options.observe);
+    }
   }
 
   function cancel(stopScroll = false) {
@@ -122,21 +307,14 @@ export function smartScroll(resolveTarget: () => number | null, options: SmartSc
     const exact = resolveTarget();
     if (exact === null) return cleanup(false);
     const drift = exact - window.scrollY;
-    if (Math.abs(drift) > CALIBRATION_TOLERANCE_PX && calibrations < 3) {
+    if (Math.abs(drift) > CALIBRATION_TOLERANCE_PX && calibrations < MAX_CALIBRATIONS) {
       calibrations++;
-      if (!instantOnly && !reduced && Math.abs(drift) <= LEAD_IN_MAX_PX * 1.2) {
+      if (!instantOnly && !forceInstant && Math.abs(drift) <= LEAD_IN_MAX_PX * 1.2 && calibrations <= 2) {
         smoothAndWait(exact);
         return;
       }
       window.scrollTo({ top: exact, behavior: "instant" });
-      frame = requestAnimationFrame(() => {
-        if (finished) return;
-        const after = resolveTarget();
-        if (after !== null && Math.abs(after - window.scrollY) > CALIBRATION_TOLERANCE_PX) {
-          window.scrollTo({ top: after, behavior: "instant" });
-        }
-        cleanup(false);
-      });
+      frame = requestAnimationFrame(() => finishWithCalibration(true));
       return;
     }
     cleanup(false);
@@ -146,12 +324,14 @@ export function smartScroll(resolveTarget: () => number | null, options: SmartSc
     if (finished) return;
     window.clearTimeout(idleTimer);
     window.clearTimeout(capTimer);
-    if (Math.abs(target - window.scrollY) <= 1) {
+    const startY = window.scrollY;
+    if (Math.abs(target - startY) <= 1) {
       finishWithCalibration(false);
       return;
     }
 
     let arrived = false;
+    let moved = false;
     const waitAbort = new AbortController();
     const onAbort = () => waitAbort.abort();
     signal.addEventListener("abort", onAbort, { once: true });
@@ -167,15 +347,23 @@ export function smartScroll(resolveTarget: () => number | null, options: SmartSc
     };
 
     const bumpIdle = () => {
+      if (Math.abs(window.scrollY - startY) > 1) moved = true;
       window.clearTimeout(idleTimer);
       idleTimer = window.setTimeout(onArrived, 140);
     };
 
-    window.addEventListener("scrollend", onArrived, { once: true, signal: waitAbort.signal });
+    const onScrollEnd = () => {
+      // Ignore a stale scrollend emitted by a preceding instant staging hop.
+      if (!moved && Math.abs(target - window.scrollY) > CALIBRATION_TOLERANCE_PX) return;
+      onArrived();
+    };
+
+    window.addEventListener("scrollend", onScrollEnd, { signal: waitAbort.signal });
     window.addEventListener("scroll", bumpIdle, { passive: true, signal: waitAbort.signal });
     bumpIdle();
     capTimer = window.setTimeout(onArrived, 950);
     window.scrollTo({ top: target, behavior: "smooth" });
+    if (Math.abs(window.scrollY - startY) > 1) moved = true;
   }
 
   function stageToward(target: number) {
@@ -189,7 +377,7 @@ export function smartScroll(resolveTarget: () => number | null, options: SmartSc
       const refreshed = resolveTarget();
       if (refreshed === null) return cleanup(false);
       const remaining = Math.abs(refreshed - window.scrollY);
-      if (remaining > leadIn * 1.8 && hops < 2) {
+      if (remaining > leadIn * 1.8 && hops < MAX_STAGE_HOPS) {
         hops++;
         stageToward(refreshed);
         return;
@@ -198,7 +386,30 @@ export function smartScroll(resolveTarget: () => number | null, options: SmartSc
     });
   }
 
-  const plan = planSmartJump(window.scrollY, initial, window.innerHeight, reduced);
+  function settleInstant(afterTimer: boolean) {
+    if (finished) return;
+    const refreshed = resolveTarget();
+    if (refreshed === null) return cleanup(false);
+    if (Math.abs(refreshed - window.scrollY) > CALIBRATION_TOLERANCE_PX && instantPasses < MAX_INSTANT_PASSES) {
+      instantPasses++;
+      quietFrames = 0;
+      window.scrollTo({ top: refreshed, behavior: "instant" });
+      frame = requestAnimationFrame(() => settleInstant(afterTimer));
+      return;
+    }
+    if (!afterTimer) {
+      if (quietFrames < 1) {
+        quietFrames++;
+        frame = requestAnimationFrame(() => settleInstant(false));
+        return;
+      }
+      settleTimer = window.setTimeout(() => settleInstant(true), 90);
+      return;
+    }
+    cleanup(false);
+  }
+
+  const plan = planSmartJump(window.scrollY, initial, window.innerHeight, forceInstant);
   if (options.toTop) {
     // A staged instant scroll can emit scrollend during the smooth leg. Drive
     // this fixed destination by elapsed time, independent of scroll events.
@@ -221,14 +432,7 @@ export function smartScroll(resolveTarget: () => number | null, options: SmartSc
     frame = requestAnimationFrame(duration ? tick : land);
   } else if (plan.mode === "instant") {
     window.scrollTo({ top: plan.firstTop, behavior: "instant" });
-    frame = requestAnimationFrame(() => {
-      if (finished) return;
-      const refreshed = resolveTarget();
-      if (refreshed !== null && Math.abs(refreshed - window.scrollY) > CALIBRATION_TOLERANCE_PX) {
-        window.scrollTo({ top: refreshed, behavior: "instant" });
-      }
-      settleTimer = window.setTimeout(() => finishWithCalibration(true), 90);
-    });
+    frame = requestAnimationFrame(() => settleInstant(false));
   } else if (plan.mode === "staged") {
     stageToward(plan.finalTop);
   } else {

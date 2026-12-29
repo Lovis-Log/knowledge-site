@@ -7,10 +7,9 @@ import { createPortal } from "react-dom";
 import type { Book, Lang } from "@/content/types";
 import type { buildChapterOutline, DirectoryItem, DirectorySection } from "@/lib/toc";
 import { bookTitle } from "@/lib/book-titles";
-import { openAncestorFolds } from "@/lib/campus-folds";
 import { bookGroupHref } from "@/lib/crumbs";
 import { chapterPath } from "@/lib/language";
-import { smartScrollToElement } from "@/lib/reading-scroll";
+import { revealAnchorTarget, smartScrollToElement } from "@/lib/reading-scroll";
 import { uiLabel, uiPlaceholder } from "@/lib/ui-language";
 import { ReaderLink } from "./navigation-feedback";
 import { UiText } from "./ui-text";
@@ -53,12 +52,20 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const closing = useRef(false);
+  const previousOverflow = useRef<string | null>(null);
+  const navigating = useRef(false);
   const current = directory.find(item => item.slug === chapter);
   const currentSections: DirectorySection[] = translation ? outline.translationToc :
     (outline.tocs.find(toc => toc.lang === lang) ?? outline.tocs[0])?.items ?? [];
   const title = (item: DirectoryItem) => (lang === "en" ? item.en : item.zh) ?? item.zh ?? item.en ?? "";
   const here = currentSections.find(section => section.id === active);
   const term = normalize(search);
+
+  const unlockOverflow = () => {
+    if (previousOverflow.current === null) return;
+    document.documentElement.style.overflow = previousOverflow.current;
+    previousOverflow.current = null;
+  };
 
   const sectionsFor = (item: DirectoryItem): DirectorySection[] => {
     if (item.slug === chapter) return currentSections;
@@ -69,6 +76,9 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
   useEffect(() => {
     setExpanded(new Set([chapter]));
     setMountedChapters(new Set([chapter]));
+    unlockOverflow();
+    if (dialog.current?.open) dialog.current.close();
+    setOpen(false);
   }, [chapter]);
 
   useEffect(() => {
@@ -98,9 +108,10 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
     const sheet = dialog.current;
     if (!open || !sheet) return;
     const root = document.documentElement;
-    const previous = root.style.overflow;
+    previousOverflow.current = root.style.overflow;
     root.style.overflow = "hidden";
     closing.current = false;
+    navigating.current = false;
     sheet.showModal();
     const body = sheet.querySelector<HTMLElement>(".mobile-directory-list");
     const selected = sheet.querySelector<HTMLElement>('[aria-current="location"],[aria-current="page"],.mobile-directory-chapter[data-current]');
@@ -110,14 +121,19 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
       body.scrollTop += targetRect.top - bodyRect.top - Math.round(body.clientHeight * .26);
     }
     return () => {
-      root.style.overflow = previous;
+      unlockOverflow();
       sheet.close();
-      trigger.current?.focus({ preventScroll: true });
+      if (!navigating.current) trigger.current?.focus({ preventScroll: true });
+      navigating.current = false;
     };
   }, [open]);
 
-  function close() {
+  function close(isNavigation = false) {
     const sheet = dialog.current;
+    if (isNavigation) navigating.current = true;
+    // Restore document scroll immediately so same-chapter smartScroll and
+    // cross-chapter anchor positioning never execute while html is overflow:hidden.
+    unlockOverflow();
     if (closing.current || !sheet) return;
     closing.current = true;
     const finish = () => {
@@ -192,8 +208,8 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
       onClick={event => { if (event.target === dialog.current) close(); }}>
       <div className="mobile-directory-inner">
         <header>
-          <h2 id="directory-title"><ReaderLink href={bookGroupHref(book.slug, current?.group)} prefetch={false} onNavigate={close}><UiText {...bookTitle(book)} /></ReaderLink></h2>
-          <button type="button" onClick={close} {...uiLabel("关闭目录", "Close contents")}>×</button>
+          <h2 id="directory-title"><ReaderLink href={bookGroupHref(book.slug, current?.group)} prefetch={false} onNavigate={() => close(true)}><UiText {...bookTitle(book)} /></ReaderLink></h2>
+          <button type="button" onClick={() => close()} {...uiLabel("关闭目录", "Close contents")}>×</button>
         </header>
         <input type="search" value={search} onChange={event => {
           setSearch(event.currentTarget.value);
@@ -213,7 +229,7 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
             const label = <><small>{item.number}</small><span>{chapterTitle}</span></>;
             return <div key={item.slug} className="mobile-directory-chapter" data-current={selected ? "" : undefined} data-expanded={isExpanded ? "" : undefined}>
               {group && group.id !== results[i - 1]?.item.group && <h3><UiText zh={group.heading}
-                en={group.id === "homework" ? "Homework" : group.id === "course" ? "Course" : group.heading} /></h3>}
+                en={group.id === "homework" ? "Homework" : group.id === "course" ? "Course" : group.id === "exam" ? "Exams" : group.heading} /></h3>}
               <div className="mobile-directory-chapter-row">
                 {hasSections ? (
                   <button
@@ -240,7 +256,8 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
                     onClick={() => {
                       close();
                       history.replaceState(history.state, "", location.pathname + location.search);
-                      smartScrollToElement(document.querySelector<HTMLElement>(".chapter-header")!);
+                      const header = document.querySelector<HTMLElement>(".chapter-header");
+                      if (header) smartScrollToElement(header);
                     }}
                   >
                     {label}
@@ -250,7 +267,7 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
                     href={chapterPath(book.slug, item.slug)}
                     prefetch={false}
                     className="mobile-directory-chapter-link"
-                    onNavigate={close}
+                    onNavigate={() => close(true)}
                   >
                     {label}
                   </ReaderLink>
@@ -278,8 +295,8 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
                               event.preventDefault();
                               close();
                               if (location.hash !== "#" + section.id) history.pushState(history.state, "", "#" + section.id);
-                              openAncestorFolds(target);
-                              smartScrollToElement(target);
+                              revealAnchorTarget(target);
+                              smartScrollToElement(target, { settle: true });
                             }}
                           >
                             {content}
@@ -294,7 +311,7 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
                           data-depth={section.depth}
                           href={`${chapterPath(book.slug, item.slug)}#${section.id}`}
                           prefetch={false}
-                          onNavigate={close}
+                          onNavigate={() => close(true)}
                         >
                           {content}
                           <SectionChevron />

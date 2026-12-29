@@ -2,16 +2,17 @@
 import Link from "next/link";
 import { studyBlockProfile } from "@/lib/study-blocks";
 import { CardFavorites } from "./card-favorites";
-import { openAncestorFolds, parseNumberedTranslations } from "@/lib/campus-folds";
+import { parseNumberedTranslations } from "@/lib/campus-folds";
 import { UiText } from "@/components/ui-text";
 import { notFound } from "next/navigation";
 import { ChapterPager } from "@/components/chapter-pager";
 import { InlineMarkdown, Markdown } from "@/components/markdown";
 import { MobileContents, type DirectoryItem } from "./mobile-contents";
+import { anchorIdFromHash } from "@/components/navigation-feedback";
 import { ReadingLayout } from "@/components/reading-layout";
 import { useEffect, useRef, type MouseEvent } from "react";
 import { useReadingState } from "@/lib/reading-state-client";
-import { smartScrollToElement } from "@/lib/reading-scroll";
+import { isReadingJumping, revealAnchorTarget, smartScrollToElement } from "@/lib/reading-scroll";
 import { useHighlightQueue } from "@/lib/reading-highlight-queue";
 import { ReadingHighlights } from "@/components/reading-highlights";
 import { useLongChapterLayout } from "@/components/long-chapter-layout";
@@ -30,6 +31,8 @@ import { bookGroupStorageKey } from "@/lib/crumbs";
 import { chapterGroupOf, chapterHeading } from "@/lib/chapter-label";
 import { studyPeriodLabel } from "@/lib/study-period";
 import type { buildChapterOutline } from "@/lib/toc";
+
+let initialHashAligned = false;
 
 export default function ChapterView({
   bookSlug,
@@ -62,6 +65,19 @@ export default function ChapterView({
       // Storage may be unavailable; returning links still carry ?group=.
     }
   }, [bookSlug, groupId]);
+
+  useEffect(() => {
+    if (initialHashAligned) return;
+    initialHashAligned = true;
+    if (isReadingJumping() || !window.location.hash) return;
+    const navEntry = performance.getEntriesByType?.("navigation")?.[0] as PerformanceNavigationTiming | undefined;
+    if (navEntry?.type === "back_forward") return;
+    const id = anchorIdFromHash(window.location.hash);
+    const target = id ? document.getElementById(id) : null;
+    if (!target || !article.current?.contains(target)) return;
+    revealAnchorTarget(target);
+    smartScrollToElement(target, { instant: true, settle: true, observe: article.current });
+  }, [bookSlug, chapterSlug]);
   if (!book || !chapter || !outline.langs.length) notFound();
   const { langs, bilingual, hasTranslation, tocs, translationToc } = outline;
 
@@ -103,8 +119,8 @@ export default function ChapterView({
     if (window.location.hash !== hash) {
       history.pushState(history.state, "", hash);
     }
-    openAncestorFolds(target);
-    smartScrollToElement(target);
+    revealAnchorTarget(target);
+    smartScrollToElement(target, { settle: true });
   }
 
   return (
@@ -267,7 +283,7 @@ export default function ChapterView({
         <div
           className="reading-annotation-content"
           data-long-chapter={longChapter ? "" : undefined}
-          data-cpp-exercises={book.slug === "campus-cpp-programming" && groupId === "homework" ? "" : undefined}
+          data-cpp-exercises={book.slug === "campus-cpp-programming" && (groupId === "homework" || groupId === "exam") ? "" : undefined}
           ref={article}
         >
           <div data-reading-block="notes">

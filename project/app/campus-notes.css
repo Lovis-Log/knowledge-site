@@ -235,6 +235,31 @@
   color: inherit;
 }
 
+[data-study-blocks] .prose :is([data-card-kind="question"], [data-card-kind="problem"], [data-card-kind="example"]) :is(strong, b) {
+  color: inherit;
+}
+
+/* The amber rail identifies questions. A subquestion heading may contain
+   the entire prompt, including a single unbreakable KaTeX expression. */
+[data-study-blocks] .prose .math-item-card:is([data-card-kind="question"], [data-card-kind="problem"], [data-card-kind="example"]) > :is(h2, h3, h4, h5, h6),
+[data-study-blocks] .prose .math-item-card [data-question-key]:is(h2, h3, h4, h5, h6) {
+  color: var(--ink);
+}
+
+[data-study-blocks] .prose .math-item-card[data-card-kind="question"] > :is(h3, h4, h5, h6):has(.katex) {
+  font: inherit;
+}
+
+[data-study-blocks] .prose .math-item-card:is([data-card-kind="question"], [data-card-kind="problem"], [data-card-kind="example"]) :not(.katex-display) > .katex,
+[data-study-blocks] .prose .math-item-card:is([data-card-kind="question"], [data-card-kind="problem"], [data-card-kind="example"]) > .katex {
+  display: inline-block;
+  vertical-align: middle;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  padding-block: 0.16em;
+  overscroll-behavior-x: contain;
+}
+
 /* Architecture comparison / pattern blockquote cards may contain a Markdown table. */
 [data-study-blocks] .prose blockquote.math-item-card .table-wrap,
 [data-study-blocks] .prose .math-item-card .table-wrap {

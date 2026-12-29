@@ -1835,6 +1835,11 @@ test("all five campus courses render without swallowed question starts, hidden s
           .use(rehypeStudyBlocks, { profile: "campus-stem" });
         if (version.questions) processor = processor.use(rehypeQuestions, version.questions);
         processor = processor.use(rehypeVisibleStudyAids);
+        // Raw underscores can silently turn the text between two blanks into emphasis.
+        if (bookSlug !== "campus-cpp-programming") {
+          assert.doesNotMatch(version.body.replace(/^\x60{3}.*?^\x60{3}/gms, ""), /_{4,}/,
+            bookSlug + "/" + chapter.slug + ": escape Markdown fill-in blanks");
+        }
         const tree = processor.runSync(processor.parse(version.body)) as Node;
         scanned += 1;
 
@@ -1911,4 +1916,28 @@ test("all five campus courses render without swallowed question starts, hidden s
     }
   }
   assert.ok(scanned > 100, `expected to scan all five courses, got ${scanned}`);
+});
+
+test("study notes keep resumed numbering on a new line after math without splitting decimals", () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const root = renderCampusMarkdown(win, [
+      "> **补充说明**", ">", "> 1. 第一项", "> 2. 第二项", ">",
+      "> $$", "> x=2", "> $$", ">", "> 结果为 $x$。", "> 3. **下一项**", "> 3.14 是近似值。",
+    ].join("\n"));
+    assert.equal(root.querySelectorAll("blockquote br").length, 1);
+    assert.match(root.querySelector("blockquote br")?.nextSibling?.textContent ?? "", /^3\./);
+    assert.ok(root.querySelector(".katex-display"));
+  } finally { cleanup(); }
+});
+
+test("physics fill-in lines remain visible without emphasizing intervening prose", async () => {
+  const { win, cleanup } = setupDom();
+  try {
+    const { root } = await renderRealChapter(win, "campus-basic-physics", "homework-12");
+    const p = Array.from(root.querySelectorAll("p")).find(el => el.textContent?.includes("1-2′-3 过程中，吸收的热量"));
+    assert.ok(p);
+    assert.equal(p.textContent?.match(/_{6}/g)?.length, 2);
+    assert.equal(p.querySelector("strong, em"), null);
+  } finally { cleanup(); }
 });

@@ -26,6 +26,7 @@ function chapterBadge(book: Book, chapter: Chapter): BadgeText {
   const group = chapterGroupOf(chapter, book.groups);
   if (group) {
     if (group.id === "course") return { zh: group.title || "课程", en: "Course" };
+    if (group.id === "exam") return { zh: group.title || "试卷", en: "Exams" };
     if (group.id === "homework") return { zh: group.title || "作业", en: "Homework" };
     return { zh: group.title, en: group.title };
   }

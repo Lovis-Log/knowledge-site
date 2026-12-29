@@ -42,28 +42,7 @@ export function parseNumberedTranslations(markdown?: string): Map<number, string
   return map;
 }
 
-export const FOLD_OPEN_EVENT = "lovismind:fold-open";
-
-/**
- * Expands any closed `.fold-proof` ancestors of `node` (used for programmatic
- * jumps such as annotations, favorites, or deep-link hashes).
- */
-export function openAncestorFolds(node: Node | null): boolean {
-  if (!node) return false;
-  let el: Element | null = node instanceof Element ? node : node.parentElement;
-  let opened = false;
-  while (el) {
-    const fold = el.closest<HTMLElement>(".fold-proof");
-    if (!fold) break;
-    if (fold.dataset.open !== "true") {
-      fold.dataset.open = "true";
-      fold.dispatchEvent(new CustomEvent(FOLD_OPEN_EVENT, { bubbles: true }));
-      opened = true;
-    }
-    el = fold.parentElement;
-  }
-  return opened;
-}
+export { FOLD_OPEN_EVENT, openAncestorFolds } from "./open-folds";
 
 type HastNode = {
   type?: string;
@@ -2049,6 +2028,17 @@ function breakStudyPoints(node: HtmlElement, note = false) {
   const inside = note || /^(?:理解关键|总结|小结|要点|关键结论|核心结论|易错点|易混点|常见错误|补充说明|阅读提醒|Key takeaway|Summary|Pitfalls?)/i.test(lead ?? "")
     || ["key", "pitfall", "note", "summary"].includes(String(node.properties["data-card-kind"]));
   if (inside && node.tagName === "p") {
+    // CommonMark treats "3. ..." after a paragraph as a soft continuation.
+    // Restore the line boundary without re-parsing math or changing source offsets.
+    node.children = node.children.flatMap((child): HtmlElement["children"] => {
+      if (child.type !== "text" || !child.value.includes("\n")) return [child];
+      const parts = child.value.split(/\n(?=[ \t]*(?:\d{1,3}[.．、](?!\d)|[（(]\d{1,3}[）)]))/);
+      if (parts.length === 1) return [child];
+      return parts.flatMap((value, i): HtmlElement["children"] => [
+        ...(i ? [{ type: "element" as const, tagName: "br", properties: {}, children: [] }] : []),
+        { type: "text", value },
+      ]);
+    });
     const marker = /[（(](\d{1,2})[）)]/g;
     const numbers = node.children.flatMap(c => c.type === "text"
       ? [...c.value.matchAll(marker)].map(m => Number(m[1])) : []);
@@ -2063,7 +2053,8 @@ function breakStudyPoints(node: HtmlElement, note = false) {
         expected++;
         const prefix = c.value.slice(start, m.index);
         if (prefix) out.push({ type: "text", value: prefix });
-        if (out.length && !(out.length === 1 && !prefix.trim() && out[0].type === "text"))
+        const previous = out.at(-1);
+        if (previous && !(isElement(previous) && previous.tagName === "br") && !(out.length === 1 && !prefix.trim() && out[0].type === "text"))
           out.push({ type: "element", tagName: "br", properties: {}, children: [] });
         start = m.index!;
       }

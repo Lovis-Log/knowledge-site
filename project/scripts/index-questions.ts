@@ -144,18 +144,21 @@ for (const book of loadBooks())
       function add(q: Omit<Question, "key">, legacy?: string) {
         const prompt = questionStem(body, { ...q, key: "" });
         if (!prompt || q.answer <= q.start || q.end < q.answer) return;
-        const fingerprint = hash(
-          prompt
+        const normalized = prompt
             .replace(/<!--.*?-->/g, "")
             .replace(
               /^(?:#+\s*|\*\*)?(?:第\s*\d+\s*题|[（(]\d+[）)]|[A-Z]\b)/gm,
               "",
             )
-            .replace(/\s/g, ""),
-        );
-        const existing = prior.find(
-          (item) => item.fingerprint === fingerprint && !used.has(item.key),
-        );
+            .replace(/\s/g, "");
+        const fingerprint = hash(normalized);
+        // A literal blank used to be written as raw underscores. Reuse that
+        // key only when an exact match for the escaped prompt is unavailable.
+        const findUnused = (id: string) =>
+          prior.find((item) => item.fingerprint === id && !used.has(item.key));
+        const legacyBlank = normalized.replace(/(?:\\_){3,}/g, (line) => line.replaceAll("\\", ""));
+        const existing = findUnused(fingerprint) ??
+          (legacyBlank !== normalized ? findUnused(hash(legacyBlank)) : undefined);
         const key =
           existing?.key ??
           (legacy && !prior.length
@@ -176,7 +179,7 @@ for (const book of loadBooks())
       const starts = rows.map((r) => r.start);
       const at = (i: number) => starts[i] ?? body.length;
       const solutions = rows.map((r) => answerCue.test(r.s));
-      const homework = chapter.group === "homework";
+      const homework = chapter.group === "homework" || chapter.group === "exam";
       let selfCheck = false;
       const checks = rows.map(({ s }, i) => {
         if (/^##\s/.test(s))

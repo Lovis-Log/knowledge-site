@@ -1,9 +1,14 @@
 "use client";
 
-import { openAncestorFolds } from "@/lib/campus-folds";
 import { UiText } from "@/components/ui-text";
 import { uiLabel } from "@/lib/ui-language";
-import { isReadingJumping, READING_JUMP_DONE_EVENT, smartScrollToElement } from "@/lib/reading-scroll";
+import {
+  fixedTopChromeOffset,
+  isReadingJumping,
+  READING_JUMP_DONE_EVENT,
+  revealAnchorTarget,
+  smartScrollToElement,
+} from "@/lib/reading-scroll";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { activeHeadingIndex } from "@/lib/active-heading";
@@ -24,7 +29,8 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
     let resizeTimer = 0;
     let visible: HTMLElement[] = [];
     let cursor = -1;
-    const passed = (index: number) => visible[index].getBoundingClientRect().top <= 128;
+    let threshold = 128;
+    const passed = (index: number) => visible[index].getBoundingClientRect().top <= threshold;
 
     const refreshVisible = () => {
       // 双语页面两版正文同时在 DOM 中，只缓存当前可见的那一版，避免每次滚动全量查布局
@@ -36,6 +42,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
       if (lockedId.current || isReadingJumping()) return;
       if (!visible.length) return;
 
+      threshold = Math.max(128, fixedTopChromeOffset() + 28);
       cursor = activeHeadingIndex(visible.length, cursor, passed);
       const next = visible[cursor].id;
       setActiveId((prev) => (prev === next ? prev : next));
@@ -70,8 +77,9 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
       if (!target || !headings.includes(target)) return;
       lockedId.current = id;
       setActiveId(id);
-      openAncestorFolds(target);
+      revealAnchorTarget(target);
       smartScrollToElement(target, {
+        settle: true,
         onDone(cancelled) {
           if (lockedId.current === id) lockedId.current = null;
           if (cancelled) updateRef.current?.();
@@ -122,8 +130,9 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
     }
     lockedId.current = id;
     setActiveId(id);
-    openAncestorFolds(target);
+    revealAnchorTarget(target);
     smartScrollToElement(target, {
+      settle: true,
       onDone(cancelled) {
         if (lockedId.current === id) lockedId.current = null;
         if (cancelled) updateRef.current?.();
