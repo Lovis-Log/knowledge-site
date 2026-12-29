@@ -99,6 +99,12 @@ $$\delta=\min\{\ln(1+\varepsilon),\,-\ln(1-\varepsilon)\}>0,$$
 
 *图：左栏先看红框如何把去心邻域内的曲线完全包住（中心点值可另取或缺失）；右栏对照 eˣ 的不对称性，理解为何 δ 取两个半宽的最小值。*
 
+```interactive
+scene: epsilon-delta
+```
+
+*读图说明：沿用例 1 的 $e^x$ 与精确门限 $\delta^*(\varepsilon)=\ln(1+\varepsilon)$：固定 $\varepsilon$ 后拖动 $\delta$，不超过 $\delta^*$ 时去心邻域内的点都严格落在值带内，越过 $\delta^*$ 就会出现反例点。把中心点 $x=0$ 的取值依次换成 $1$、$1.5$ 或无定义，判定为什么不变？再取 $\varepsilon=0.5$，口算 $\delta^*$ 并核对滑块读数。*
+
 **例 2** 设 $s(t)=t^3$，证明 $\lim\limits_{t\to1}\dfrac{s(t)-s(1)}{t-1}=3$。
 
 **证明** 任给 $\varepsilon>0$，要找 $\delta>0$，使 $0<|t-1|<\delta$ 时

@@ -239,6 +239,12 @@ This inequality is used in almost every estimate: it replaces a signed sum by a 
 
 The structure is a **squeeze**: the integral sits between two rectangles, the quotient between $\inf$ and $\sup$, and both converge to $f(x_0)$. Continuity is used exactly once — to make $M,m\to f(x_0)$.
 
+```interactive
+scene: area-rate
+```
+
+*Figure: The top panel shows the signed area and the bottom panel the accumulation function with its tangent; drag the upper limit $x$ and both panels move together. Now drag the integration start $a$: the curve shifts vertically by a constant $C$, and at the same $x$ the two tangents stay parallel with slope $f(x)$. Switch to the step-discontinuity case: why is $F$ still continuous yet has no derivative at $x=\dfrac{1}{2}$? Move $x$ to either side of the jump and check the left and right slopes.*
+
 ## The fundamental theorem, version 2
 
 > **Theorem**: Let $F$ be differentiable on $[a,b]$ and suppose $f=F'$ is Riemann integrable on $[a,b]$. Then

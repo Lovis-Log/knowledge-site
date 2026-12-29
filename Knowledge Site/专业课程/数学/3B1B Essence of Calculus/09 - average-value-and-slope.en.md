@@ -151,6 +151,12 @@ And the average of a pile of tangent slopes equals the total slope from start to
 
 As a supplement: the rigorous version of this intuition is the **mean value theorem** — for a function continuous on $[a,b]$ and differentiable on $(a,b)$, some point $c\in(a,b)$ has a tangent slope exactly equal to the slope between the endpoints. So "average slope" is not merely a metaphor; some tangent actually attains it.
 
+```interactive
+scene: mean-value
+```
+
+*Figure: The top panel shows the antiderivative $F(x)=-\cos x$ with its chord and parallel tangents; the bottom panel shows its derivative $\sin x$ together with the average-height line $y=\dfrac{2}{\pi}$, meeting the same tangent points $c$. Drag $a$ and $b$ to change the interval: how does the average height change? Why are there two parallel tangencies on $[0,\pi]$, and what symmetry pairs them?*
+
 ## The general formula
 
 Generalise to any $f$ on $[a,b]$:
