@@ -1,3 +1,4 @@
+import { buildSceneSnapshots } from "@/lib/scene-snapshots";
 import { readFileSync } from "node:fs";
 import type { ReactNode } from "react";
 import { ReadingImageProvider, type ReadingImages } from "@/components/zoom-image";
@@ -66,6 +67,8 @@ export default async function Page({
         {langs.map((lang) => (
           <div key={lang} className="prose lang-block" data-highlight-view={lang} {...langBlock(lang)}>
             <ServerMarkdown
+              sceneContext={{ book, chapter }}
+              sceneSnapshots={studyProfile ? buildSceneSnapshots({ book, chapter }, lang, entry.versions[lang]!.body) : undefined}
               questions={entry.versions[lang]!.questions}
               studyProfile={studyProfile}
               inlineTranslations={inlineTranslations}

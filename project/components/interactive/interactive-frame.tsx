@@ -14,7 +14,9 @@ export interface InteractiveFrameProps {
   toolbar?: ReactNode;
   probe?: ReactNode;
   readout?: ReactNode;
-  stageHeight?: number;
+  inline?: boolean;
+  announcement?: ReactNode;
+  stageHeight?: number | "auto";
   mobileStageHeight?: number;
   children: ReactNode;
 }
@@ -27,11 +29,13 @@ export function InteractiveFrame({
   toolbar,
   probe,
   readout,
+  inline,
+  announcement,
   stageHeight = 320,
   mobileStageHeight = 285,
   children,
 }: InteractiveFrameProps) {
-  const stageStyle = {
+  const stageStyle = stageHeight === "auto" ? { height: "auto" } : {
     "--stage-h": `${stageHeight}px`,
     "--stage-h-mobile": `${mobileStageHeight}px`,
   } as CSSProperties;
@@ -39,6 +43,7 @@ export function InteractiveFrame({
   return (
     <figure
       className={styles.frame}
+      data-inline={inline || undefined}
       data-interactive-scene={sceneId}
       data-highlight-ignore="true"
       {...uiLabel(title.zh, title.en)}
@@ -63,12 +68,13 @@ export function InteractiveFrame({
 
       {probe || readout ? (
         <figcaption className={styles.footer}>
-          <span className={styles.probe} aria-live="polite">
+          <span className={styles.probe} aria-live={inline ? "off" : "polite"}>
             {probe}
           </span>
           {readout ? <span className={styles.readout}>{readout}</span> : null}
         </figcaption>
       ) : null}
+      {inline && <span className={styles.srOnly} role="status">{announcement}</span>}
     </figure>
   );
 }

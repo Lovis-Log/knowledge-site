@@ -19,6 +19,8 @@ import { rehypeCodeHighlight } from "@/lib/rehype-code-highlight";
 import { parseScene, type StudyBlockProfile } from "@/lib/study-blocks";
 import { CodeBlock } from "./code-block";
 import { FoldProof } from "./fold-proof";
+import type { SceneSource } from "./interactive/types";
+import { sceneProps } from "./interactive/scene-source";
 import { StudyScene } from "./study-scene";
 import { ZoomImage } from "./zoom-image";
 
@@ -339,7 +341,7 @@ function renderHastNode(
   node: RootContent,
   key: number,
   islands: WeakSet<HtmlElement>,
-  opts: { enableStudy: boolean; numberedParagraphs: boolean },
+  opts: { enableStudy: boolean; numberedParagraphs: boolean; source: SceneSource; lang: Lang },
 ): ReactNode {
   if (node.type === "text") return node.value;
   if (node.type === "comment") return null;
@@ -380,7 +382,10 @@ function renderHastNode(
   // Pre: StudyScene island, static display math, or CodeBlock island
   if (node.tagName === "pre") {
     const scene = isStudyScenePre(node, opts.enableStudy);
-    if (scene) return <StudyScene key={key} {...scene} />;
+    if (scene) {
+      const props = sceneProps(scene, opts.source, opts.lang, node.position?.start.line);
+      return <StudyScene key={props.instance} {...props} />;
+    }
     const mathChild = isDisplayMathPre(node);
     if (mathChild) {
       const html = renderKatexMarkup(codeText(mathChild as unknown as CodeTextNode), true);
@@ -515,6 +520,7 @@ function renderHastNode(
  */
 export function ServerMarkdown({
   markdown,
+  sceneContext, sceneSnapshots,
   lang,
   numberedParagraphs = false,
   questions,
@@ -527,7 +533,7 @@ export function ServerMarkdown({
   questions?: Question[];
   studyProfile?: StudyBlockProfile | null;
   inlineTranslations?: ReadonlyMap<number, string>;
-}) {
+} & SceneSource) {
   const activeProfile: StudyBlockProfile | null = studyProfile ?? null;
   const enableStudy = Boolean(activeProfile);
 
@@ -552,7 +558,7 @@ export function ServerMarkdown({
 
   const tree = processor.runSync(processor.parse(markdown)) as HtmlRoot;
   const islands = markIslands(tree, enableStudy);
-  const opts = { enableStudy, numberedParagraphs };
+  const opts = { enableStudy, numberedParagraphs, source: { sceneContext, sceneSnapshots }, lang };
 
   return (
     <>

@@ -52,6 +52,8 @@ export interface CanvasDrawFrame {
 
 export interface CanvasLoopOptions {
   maxDpr?: number;
+  onFirstFrame?: () => void;
+  onError?: (error: unknown) => void;
   onActiveChange?: (active: boolean) => void;
 }
 
@@ -261,154 +263,122 @@ export function createCanvasLoop(
   draw: (frame: CanvasDrawFrame) => boolean,
   options: CanvasLoopOptions = {},
 ): CanvasLoopHandle {
-  const ctx = canvas.getContext("2d");
-  const maxDpr = options.maxDpr ?? 2;
-
+  let destroyed = false;
   let rafId = 0;
   let lastTs = 0;
-  let width = 0;
-  let height = 0;
-  let visible = true;
-  let destroyed = false;
-  let palette = readInteractivePalette();
-  let lang = readUiLang();
-  let reducedMotion = prefersReducedMotion();
-
-  const notifyActive = (active: boolean) => {
-    options.onActiveChange?.(active);
-  };
-
-  const resize = () => {
-    if (destroyed || !ctx) return;
-    const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-    width = Math.max(1, Math.round(rect.width || canvas.clientWidth || 320));
-    height = Math.max(1, Math.round(rect.height || canvas.clientHeight || 260));
-    const pixelW = Math.round(width * dpr);
-    const pixelH = Math.round(height * dpr);
-    if (canvas.width !== pixelW || canvas.height !== pixelH) {
-      canvas.width = pixelW;
-      canvas.height = pixelH;
-    }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
-
+  let width = 0, height = 0;
+  let painted = false;
+  let visible = typeof IntersectionObserver === "undefined";
+  const cleanups: (() => void)[] = [];
   const stop = () => {
-    if (rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = 0;
-    }
-    lastTs = 0;
-    notifyActive(false);
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = lastTs = 0;
+    options.onActiveChange?.(false);
   };
-
-  const step = (ts: number) => {
-    rafId = 0;
-    if (destroyed || !ctx) return;
-    if (!visible || document.hidden) {
-      lastTs = 0;
-      notifyActive(false);
-      return;
-    }
-    if (width <= 1 || height <= 1) resize();
-    const rawDt = lastTs ? Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000)) : 0.016;
-    lastTs = ts;
-
-    const keepGoing = draw({
-      ctx,
-      width,
-      height,
-      dt: reducedMotion ? 1 : rawDt,
-      rawDt,
-      palette,
-      lang,
-      reducedMotion,
+  const destroy = () => {
+    if (destroyed) return;
+    destroyed = true;
+    for (const dispose of cleanups.splice(0)) dispose();
+    stop();
+  };
+  const fail = (error: unknown) => {
+    if (destroyed) return;
+    destroy();
+    let cancelled = false;
+    const owner = canvas.closest?.("[data-study-scene]");
+    queueMicrotask(() => {
+      if (cancelled) return;
+      if (options.onError) options.onError(error);
+      else if (owner) owner.dispatchEvent(new Event("study-failed"));
+      else throw error;
     });
-
-    if (keepGoing && visible && !document.hidden && !destroyed) {
-      rafId = requestAnimationFrame(step);
-    } else {
-      lastTs = 0;
-      notifyActive(false);
-    }
+    return () => { cancelled = true; };
   };
-
-  const kick = () => {
-    if (destroyed || !ctx || !visible || document.hidden) return;
-    if (!rafId) {
-      notifyActive(true);
-      rafId = requestAnimationFrame(step);
-    }
+  let cancelFailure: (() => void) | undefined;
+  const handle: CanvasLoopHandle = {
+    kick: () => {}, resize: () => {}, isRunning: () => Boolean(rafId),
+    destroy: () => { cancelFailure?.(); destroy(); },
   };
-
-  const ro =
-    typeof ResizeObserver !== "undefined"
-      ? new ResizeObserver(() => {
-          resize();
-          kick();
-        })
-      : null;
-  ro?.observe(canvas);
-
-  const io =
-    typeof IntersectionObserver !== "undefined"
-      ? new IntersectionObserver(
-          (entries) => {
-            const entry = entries[0];
-            if (!entry) return;
-            visible = entry.isIntersecting;
-            if (visible) kick();
-            else stop();
-          },
-          { threshold: 0.01 },
-        )
-      : null;
-  io?.observe(canvas);
-
-  const mo =
-    typeof MutationObserver !== "undefined"
-      ? new MutationObserver(() => {
-          palette = readInteractivePalette();
-          lang = readUiLang();
-          kick();
-        })
-      : null;
-  mo?.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["data-theme", "data-ui-lang"],
-  });
-
-  const motionQuery =
-    typeof window !== "undefined" && typeof window.matchMedia === "function"
-      ? window.matchMedia("(prefers-reduced-motion: reduce)")
-      : null;
-  const onMotionChange = () => {
-    reducedMotion = motionQuery?.matches ?? false;
+  try {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas 2D context unavailable");
+    const maxDpr = options.maxDpr ?? 2;
+    let palette = readInteractivePalette();
+    let lang = readUiLang();
+    let reducedMotion = prefersReducedMotion();
+    const guard = <Args extends unknown[]>(fn: (...args: Args) => void) => (...args: Args) => {
+      if (destroyed) return;
+      try { fn(...args); } catch (error) { cancelFailure = fail(error); }
+    };
+    const resize = guard(() => {
+      const rect = canvas.getBoundingClientRect();
+      width = Math.round(rect.width || canvas.clientWidth);
+      height = Math.round(rect.height || canvas.clientHeight);
+      if (!(width > 0 && height > 0)) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      const pixelW = Math.round(width * dpr), pixelH = Math.round(height * dpr);
+      if (canvas.width !== pixelW || canvas.height !== pixelH) {
+        canvas.width = pixelW;
+        canvas.height = pixelH;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    });
+    const step = guard((ts: number) => {
+      rafId = 0;
+      if (!visible || document.hidden) return stop();
+      if (!width || !height) resize();
+      if (destroyed || !width || !height) return stop();
+      const rawDt = lastTs ? clamp((ts - lastTs) / 1000, 0.001, 0.05) : 0.016;
+      lastTs = ts;
+      const moving = draw({ ctx, width, height, dt: reducedMotion ? 1 : rawDt,
+        rawDt, palette, lang, reducedMotion });
+      if (!painted && !destroyed) {
+        painted = true;
+        if (options.onFirstFrame) options.onFirstFrame();
+        else canvas.dispatchEvent(new Event("study-drawn", { bubbles: true }));
+      }
+      if (moving && visible && !document.hidden && !destroyed && !rafId) rafId = requestAnimationFrame(step);
+      if (!rafId) stop();
+    });
+    const kick = guard(() => {
+      if (visible && !document.hidden && !rafId) {
+        options.onActiveChange?.(true);
+        rafId = requestAnimationFrame(step);
+      }
+    });
+    handle.resize = resize;
+    handle.kick = kick;
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(() => { resize(); kick(); });
+      cleanups.push(() => ro.disconnect());
+      ro.observe(canvas);
+    }
+    if (typeof IntersectionObserver !== "undefined") {
+      const io = new IntersectionObserver(guard((entries: IntersectionObserverEntry[]) => {
+        visible = Boolean(entries.at(-1)?.isIntersecting);
+        if (visible) kick(); else stop();
+      }));
+      cleanups.push(() => io.disconnect());
+      io.observe(canvas);
+    }
+    if (typeof MutationObserver !== "undefined") {
+      const mo = new MutationObserver(guard(() => {
+        palette = readInteractivePalette();
+        lang = readUiLang();
+        kick();
+      }));
+      cleanups.push(() => mo.disconnect());
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-ui-lang"] });
+    }
+    const motion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const change = () => { reducedMotion = motion?.matches ?? false; kick(); };
+    motion?.addEventListener?.("change", change);
+    cleanups.push(() => motion?.removeEventListener?.("change", change));
+    const visibility = () => { if (document.hidden) stop(); else kick(); };
+    document.addEventListener("visibilitychange", visibility);
+    cleanups.push(() => document.removeEventListener("visibilitychange", visibility));
+    resize();
     kick();
-  };
-  motionQuery?.addEventListener?.("change", onMotionChange);
-
-  const onVisibility = () => {
-    if (document.hidden) stop();
-    else kick();
-  };
-  document.addEventListener("visibilitychange", onVisibility);
-
-  resize();
-  kick();
-
-  return {
-    kick,
-    resize,
-    isRunning: () => rafId !== 0,
-    destroy: () => {
-      destroyed = true;
-      stop();
-      ro?.disconnect();
-      io?.disconnect();
-      mo?.disconnect();
-      motionQuery?.removeEventListener?.("change", onMotionChange);
-      document.removeEventListener("visibilitychange", onVisibility);
-    },
-  };
+  } catch (error) { cancelFailure = fail(error); }
+  return handle;
 }

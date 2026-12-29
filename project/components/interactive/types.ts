@@ -5,12 +5,32 @@ export interface BilingualText {
   en: string;
 }
 
+export interface SceneContext { book: string; chapter: string }
+export interface SceneSnapshot {
+  scene: string;
+  title: string;
+  takeaway: string;
+  rows?: string[][];
+  alt?: string;
+  jobs?: import("./scenes/knapsack-order-model").Job[];
+  comparison?: import("./scenes/knapsack-order-model").Comparison;
+}
+
+export interface SceneSource {
+  sceneContext?: SceneContext;
+  sceneSnapshots?: Record<string, SceneSnapshot>;
+}
+
 export interface InteractiveProps {
   scene: string;
 }
 
 export interface SceneComponentProps {
   sceneId: string;
+  sceneContext?: SceneContext;
+  snapshot?: SceneSnapshot;
+  onFirstFrame?: () => void;
+  onError?: (error: unknown) => void;
 }
 
 export interface SceneDefinition {

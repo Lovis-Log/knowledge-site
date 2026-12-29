@@ -369,3 +369,16 @@
     transition: none !important;
   }
 }
+
+.frame[data-inline] {
+  margin: 0;
+  border: 0;
+  border-block: 1px solid var(--line-strong);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  overflow: visible;
+}
+.frame[data-inline] :is(.header,.stage,.toolbar) { background: transparent; }
+.frame[data-inline] .btn { min-height: 40px; border-radius: 9px; font-size: 1rem; }
+.frame[data-inline] .readout { font-size: 1rem; font-variant-numeric: tabular-nums; }

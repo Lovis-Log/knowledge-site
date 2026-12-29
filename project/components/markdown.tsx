@@ -1,6 +1,6 @@
 import type { Root as HtmlRoot, Element as HtmlElement } from "hast";
 import ReactMarkdown, { defaultUrlTransform, type ExtraProps, type Options } from "react-markdown";
-import { memo, type ReactNode } from "react";
+import { memo, useMemo, type ReactNode } from "react";
 import katex from "katex";
 import remarkCjkFriendly from "remark-cjk-friendly/parseOnly";
 import remarkGfm from "remark-gfm";
@@ -19,6 +19,8 @@ import { classifyBlockquote, defaultNoteEmphasis as noteEmphasis } from "@/lib/n
 import { FoldProof } from "./fold-proof";
 import { ZoomImage } from "./zoom-image";
 import { parseScene, type StudyBlockProfile } from "@/lib/study-blocks";
+import { sceneProps } from "./interactive/scene-source";
+import type { SceneSource } from "./interactive/types";
 import { StudyScene } from "./study-scene";
 import { CodeBlock } from "./code-block";
 
@@ -177,12 +179,14 @@ function displayMath(node: ExtraProps["node"]) {
     : undefined;
 }
 
-function studyScene(node: ExtraProps["node"]) {
+function studyScene(node: ExtraProps["node"], source: SceneSource, lang: Lang) {
   const child = node?.children[0];
   const classes = child?.type === "element" && child.properties.className;
   if (!Array.isArray(classes) || !classes.includes("language-interactive")) return;
   const config = parseScene(codeText(node));
-  return config && <StudyScene {...config} />;
+  if (!config) return;
+  const props = sceneProps(config, source, lang, node?.position?.start.line);
+  return <StudyScene key={props.instance} {...props} />;
 }
 
 const components: Options["components"] = {
@@ -349,7 +353,6 @@ const campusOverrides: MarkdownComponents = {
       </blockquote>
     );
   },
-  pre: ({ node, children, ...props }) => studyScene(node) ?? displayMath(node) ?? <CodeBlock code={codeText(node)} {...props}>{children}</CodeBlock>,
   div: campusFoldDiv,
 };
 
@@ -365,6 +368,7 @@ const numberedCampusInteractiveComponents: Options["components"] = {
 
 export const Markdown = memo(function Markdown({
   markdown,
+  sceneContext, sceneSnapshots,
   lang,
   numberedParagraphs,
   campusInteractive,
@@ -379,7 +383,7 @@ export const Markdown = memo(function Markdown({
   questions?: Question[];
   studyProfile?: StudyBlockProfile | null;
   inlineTranslations?: ReadonlyMap<number, string>;
-}) {
+} & SceneSource) {
   const activeProfile: StudyBlockProfile | null =
     studyProfile ?? (campusInteractive ? "campus-stem" : null);
   const enableStudy = Boolean(activeProfile);
@@ -395,9 +399,13 @@ export const Markdown = memo(function Markdown({
     ...(activeProfile ? [rehypeVisibleStudyAids] : []),
   ];
 
-  const activeComponents = enableStudy
-    ? (numberedParagraphs ? numberedCampusInteractiveComponents : campusInteractiveComponents)
-    : (numberedParagraphs ? numberedParagraphComponents : components);
+  const activeComponents = useMemo(() => enableStudy
+    ? {
+        ...(numberedParagraphs ? numberedCampusInteractiveComponents : campusInteractiveComponents),
+        pre: (({ node, children, ...props }) => studyScene(node, {sceneContext, sceneSnapshots}, lang) ??
+          displayMath(node) ?? <CodeBlock code={codeText(node)} {...props}>{children}</CodeBlock>) as MarkdownComponents["pre"],
+      }
+    : (numberedParagraphs ? numberedParagraphComponents : components), [enableStudy, numberedParagraphs, sceneContext, sceneSnapshots, lang]);
 
   return (
     <ReactMarkdown

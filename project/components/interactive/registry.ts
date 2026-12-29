@@ -1,5 +1,6 @@
 "use client";
 
+import { sceneLoaders } from "./scene-loaders";
 import { lazy } from "react";
 import type { SceneDefinition } from "./types";
 const EpsilonNCompareScene = lazy(() => import("./scenes/epsilon-n-compare").then(module => ({ default: module.EpsilonNCompareScene })));
@@ -27,6 +28,12 @@ const AgentLoopBudgetScene = lazy(() => import("./scenes/agent-loop-budget").the
 const MonteCarloPiScene = lazy(() => import("./scenes/monte-carlo-pi").then(module => ({ default: module.MonteCarloPiScene })));
 
 const BUILTIN_SCENES: readonly SceneDefinition[] = [
+  {
+    id: "knapsack-order", course: "campus-cpp-programming",
+    title: { zh: "背包的更新顺序", en: "Knapsack update order" },
+    summary: { zh: "对齐写入容量，追溯读格的轮次。", en: "Match writes by capacity and trace each source cell." },
+    Component: lazy(sceneLoaders["knapsack-order"]),
+  },
   {
     id: "epsilon-n-compare",
     course: "campus-mathematical-analysis",
