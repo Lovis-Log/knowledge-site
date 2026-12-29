@@ -1642,6 +1642,15 @@ cout << n << endl;
 
 `i = 0` 时 `i % 3 == 0`，`n` 变为 1；`i = 1` 时 `i % 3` 非零，执行 `break`，循环立即结束，输出 1。
 
+```interactive
+scene: loop-control
+fallback: /images/cpp-course-rework/03-break-continue-flow.webp
+```
+
+*读图说明：同一个 `for` 循环只把 `continue` 换成 `break`。先选 `continue`，用「下一步 / 上一步」或方向键逐轮查看 `i % 3` 的条件、`n` 的更新和最后的输出；再切到 `break`，比较它在同一条件为真时是跳过本轮还是立即退出循环。*
+
+**迁移题**　把条件 `i % 3` 改成 `i % 4`，或者把循环上限改成 `i < 12`，`continue` 与 `break` 的输出分别是多少？如果把 `for` 改成 `while` 并把 `i++` 写在循环体末尾，`continue` 还会执行 `i++` 吗？
+
 **课堂练习 14** 执行以下程序段后，`x` 的值是（ ）。
 
 ```cpp
