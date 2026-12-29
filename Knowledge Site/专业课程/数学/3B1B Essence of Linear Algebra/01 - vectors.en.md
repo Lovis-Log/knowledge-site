@@ -167,7 +167,7 @@ So the skill is not picking a side but **switching freely**. Every later chapter
 
 **3. Are $\begin{bmatrix}1\\2\end{bmatrix}$ and $\begin{bmatrix}2\\1\end{bmatrix}$ the same vector?**
 
-> **Reference answer**: no. As arrows, the first is "right 1, up 2" and the second is "right 2, up 1" — different directions. As lists, a different order is a different list. Both views agree here. Only in the purely physical reading, where position is irrelevant and only length and direction matter, would one need a separate check — and even then they differ in direction, so they remain distinct.
+> **Reference answer**: no. As arrows, the first is "right 1, up 2" and the second is "right 2, up 1" — different directions. As lists, a different order is a different list. Both views agree here. Even in the purely physical reading, where position is irrelevant and only length and direction matter, they share length $\sqrt{5}$ but differ in direction, so they remain distinct.
 
 **4. What do multiplying by $-1$ and by $1$ do geometrically?**
 

@@ -73,14 +73,14 @@ sources:
 反例：$X=1$ 与 $X=-1$ 各以 $\dfrac{1}{2}$ 的概率取值，则 $\mathbb E[X]=0$。取 $C=1$，则
 
 $$
-\mathbb P(X\ge1)=\tfrac12>0=\frac{\mathbb E[X]}{C}.
+\mathbb P(X\ge1)=\frac12>0=\frac{\mathbb E[X]}{C}.
 $$
 
 界彻底失效。期望为 $0$ 时右边没有任何约束力。
 
 ### 推论形式
 
-令 $C'=\dfrac{C}{\mathbb E[X]}$，即取 $C=C'\mathbb E[X]$：
+当 $\mathbb E[X]>0$ 时，令 $C'=\dfrac{C}{\mathbb E[X]}$，即取 $C=C'\mathbb E[X]$：
 
 $$
 \mathbb P\big(X\ge C'\,\mathbb E[X]\big)\le\frac{1}{C'}.
@@ -100,7 +100,7 @@ $138$ 英寸约合 $11$ 英尺 $6$ 英寸。这个界在数学上正确，却没
 
 ## Chebyshev 不等式
 
-> **定理**：对任意随机变量 $X$（**不要求非负**），
+> **定理**：对任意方差有限的随机变量 $X$（**不要求非负**）及任意 $C>0$，
 >
 > $$
 > \mathbb P\big(|X-\mathbb E[X]|\ge C\big)\le\frac{\operatorname{Var}(X)}{C^2}.
@@ -216,16 +216,16 @@ $$
 $$
 (1-p)-p=0.0141
 \Longrightarrow
-p=0.4929 .
+p=0.49295 .
 $$
 
 每局的期望收益是
 
 $$
-1\cdot p+(-1)\cdot(1-p)=2p-1=-0.0142<0 .
+1\cdot p+(-1)\cdot(1-p)=2p-1=-0.0141<0 .
 $$
 
-由弱大数定律，局数 $n$ 很大时，平均每局收益以概率 $1$ 逼近 $-0.0142$。累计收益约为 $-0.0142n$，随 $n$ 线性下降。
+由弱大数定律，局数 $n$ 很大时，平均每局收益以趋近于 $1$ 的概率落入 $-0.0141$ 附近（依概率收敛到 $-0.0141$）。累计收益约为 $-0.0141n$，随 $n$ 线性下降。
 
 **赌徒破产（gambler's ruin）的通俗表述**：任何负期望的游戏，长期玩下去一定破产。直觉上你也许担心「万一运气特别好，一直赢呢」——大数定律说的正是：这种情形发生的概率趋于 $0$。
 
@@ -236,7 +236,7 @@ $$
 把第 $i$ 次运行的结果记为 $X_i\in\{0,1\}$，$X_i=1$ 表示正确，$\mathbb E[X_i]=\dfrac{2}{3}$。取多数票，即看平均值 $S_n$ 是否低于 $\dfrac{1}{2}$。失败意味着
 
 $$
-\Big|S_n-\tfrac23\Big|\ge\tfrac16 .
+\left|S_n-\frac23\right|\ge\frac16 .
 $$
 
 取 $\varepsilon=\dfrac{1}{9}<\dfrac16$，则失败事件包含在事件 $\{|S_n-\dfrac23|\ge\varepsilon\}$ 之中，所以对这个更大事件的上界也是失败概率的上界。
@@ -244,7 +244,7 @@ $$
 方差：
 
 $$
-\operatorname{Var}(X_i)=\tfrac23\cdot\tfrac13=\tfrac29 .
+\operatorname{Var}(X_i)=\frac23\cdot\frac13=\frac29 .
 $$
 
 Chebyshev 给出
@@ -324,7 +324,7 @@ $$
 a,\ a+b,\ a+2b,\ \dots,\ a+(k-1)b
 $$
 
-的整数集合。
+的整数集合（其中公差 $b\ge1$ 为正整数）。
 
 > **定理（van der Waerden）**：对任意 $k$，存在 $n$，使得把 $1,2,\dots,n$ 任意染成红蓝两色，都必然出现一个**单色**的 $k$ 项等差数列。
 
@@ -372,7 +372,7 @@ $$
 > \mathbb E[X]<\frac{(k-1)2^{k-1}}{k-1}\cdot\frac{1}{2^{k-1}}=1 .
 > $$
 >
-> 由概率方法引理，$\mathbb P(X=0)>0$：存在一种染色，没有任何单色 $k$ 项等差数列。因此 $W(k)>n$，取下确界即得所述下界。$\square$
+> 由概率方法引理，$\mathbb P(X=0)>0$：存在一种染色，没有任何单色 $k$ 项等差数列。因此对满足 $n<\sqrt{k-1}\cdot2^{\frac{k-1}{2}}$ 的最大整数 $n=\left\lceil\sqrt{k-1}\cdot2^{\frac{k-1}{2}}\right\rceil-1$ 仍有 $W(k)>n$；由于 $W(k)$ 为整数，故 $W(k)\ge\left\lceil\sqrt{k-1}\cdot2^{\frac{k-1}{2}}\right\rceil\ge\sqrt{k-1}\cdot2^{\frac{k-1}{2}}$。$\square$
 
 这个证明的妙处在于：**我们不知道那种染色长什么样，却知道它一定存在**。概率方法把「构造」问题转化成了「算期望」问题。
 
@@ -409,10 +409,10 @@ $$
 > $\operatorname{Var}(\sum_iX_i)=\sum_i\operatorname{Var}(X_i)+2\sum_{i<j}\operatorname{Cov}(X_i,X_j)$，
 > 而成对独立保证每个 $\operatorname{Cov}(X_i,X_j)=0$，于是方差仍然相加。因此只需要成对独立，不需要所有子集的相互独立。
 
-**4. 用 Chebyshev 估计「重复运行 2/3 正确率的算法 n 次、多数投票」的失败率，并算出达到 $10^{-10}$ 所需的 $n$。**
+**4. 用 Chebyshev 估计「重复运行 $\dfrac{2}{3}$ 正确率的算法 $n$ 次、多数投票」的失败率，并算出达到 $10^{-10}$ 所需的 $n$。**
 
 > **参考答案**：$X_i$ 为第 $i$ 次是否正确，$\operatorname{Var}(X_i)=\dfrac23\cdot\dfrac13=\dfrac29$。多数投票失败意味着 $S_n<\dfrac{1}{2}$，即 $|S_n-\dfrac23|>\dfrac{1}{6}$。取 $\varepsilon=\dfrac19$，失败事件包含于 $\{|S_n-\dfrac23|\ge\dfrac19\}$，Chebyshev 给出
-> $\mathbb P(\text{失败})\le\dfrac{\dfrac{2}{9}}{n\cdot(\dfrac{1}{81})}=\dfrac{18}{n}$。
+> $\mathbb P(\text{失败})\le\dfrac{\frac{2}{9}}{n\cdot\frac{1}{81}}=\dfrac{18}{n}$。
 > 令 $\dfrac{18}{n}\le10^{-10}$，得 $n\ge1.8\times10^{11}$，约 $10^{11}$ 量级，实践上不可行。
 
 **5. 证明概率方法引理：$X$ 非负整数值且 $\mathbb E[X]<1$，则 $\mathbb P(X=0)>0$。**

@@ -138,6 +138,8 @@ The answer is not self-punishment but **anticipating the other's punishment**. P
 
 **Verification.** There are infinitely many histories, so they cannot be checked one by one; they are grouped according to the strategy's own structure.
 
+A quick technical note: last lecture's one-shot deviation principle requires the game to be continuous, and discounting delivers that automatically — distant payoffs shrink to almost nothing, so play trillions of periods out cannot overturn everything. The principle therefore applies directly.
+
 > **Derivation** **Group one: histories already containing $D$.** By the strategy both defect today, tomorrow, and forever. Consider a one-shot deviation by player 1 (switching to cooperate):
 >
 > - No deviation: $(D,D)$ today, 0, and 0 forever after.
@@ -174,7 +176,7 @@ the same condition read differently. Ball notes this reading is useful in exams:
 
 > **Theorem (Grim-trigger equilibrium)** In the infinitely repeated prisoner's dilemma, the grim-trigger strategy is a subgame-perfect Nash equilibrium if and only if $\delta\ge\dfrac{1}{3}$.
 
-**Outcome and strategy must be separated.** A student asks whether, since the equilibrium has us cooperating forever, one may say "the equilibrium is cooperate forever". Ball says no. The **outcome** is $(C,C),(C,C),\dots$, the path the profile generates; the **strategy** is the piecewise function above, which prescribes very different behaviour at histories that would follow a deviation. And the profile's **outcome** is permanent cooperation for every $\delta$; it is an **equilibrium** only when $\dfrac{\delta\ge1}{3}$. The two statements must be kept apart.
+**Outcome and strategy must be separated.** A student asks whether, since the equilibrium has us cooperating forever, one may say "the equilibrium is cooperate forever". Ball says no. The **outcome** is $(C,C),(C,C),\dots$, the path the profile generates; the **strategy** is the piecewise function above, which prescribes very different behaviour at histories that would follow a deviation. And the profile's **outcome** is permanent cooperation for every $\delta$; it is an **equilibrium** only when $\delta\ge\dfrac{1}{3}$. The two statements must be kept apart.
 
 ## Tit for tat: why a gentler punishment fails
 
@@ -217,7 +219,7 @@ Ball notes that "copy the opponent's last action" does not yet define a strategy
 > \frac{2}{1-\delta}=\frac{3-\delta}{1-\delta^2}=\frac{3-\delta}{(1-\delta)(1+\delta)} .
 > $$
 >
-> Cancelling $\dfrac{1}{1-\delta}$ gives $2=\dfrac{3-\delta}{1+\delta}$, i.e. $2+2\delta=3-\delta$, hence $3\delta=1$ and $\delta=\dfrac13$.
+> Cancelling $\dfrac{1}{1-\delta}$ gives $2=\dfrac{3-\delta}{1+\delta}$, i.e. $2+2\delta=3-\delta$, hence $3\delta=1$ and $\delta=\dfrac13$. (The remaining two groups, $(D,C)$ and $(D,D)$, compare $0$ against the alternating stream $\dfrac{-1+3\delta}{1-\delta^2}$, which likewise tie precisely at $\delta=\dfrac{1}{3}$, so $\delta=\dfrac{1}{3}$ is both necessary and sufficient.)
 >
 > This is the check Ball invites: **tit for tat is subgame perfect only when $\delta$ is exactly $\dfrac{1}{3}$.** Slightly higher or lower and it breaks.
 
@@ -231,7 +233,7 @@ Ball adds that this explains why TFT does well in real prisoner's dilemma tourna
 2. Payoffs are discounted sums $\sum_t\delta^t u_i(a^t)$; $\delta$ can be read as an interest rate, a survival probability, or pure impatience, and the mathematics does not depend on which.
 3. Every subgame in an infinite game has an equally long future, so they are structurally identical; after factoring the past out as a constant, a subgame depends only on the discounted sum from today.
 4. Always-defect remains an SPNE, but **every** history must be checked, including unreached ones — otherwise non-credible threats slip through.
-5. Grim trigger is an SPNE whenever $\dfrac{\delta\ge1}{3}$, with permanent cooperation on path; the threshold compares a one-shot gain of 1 with a permanent loss of 2.
+5. Grim trigger is an SPNE whenever $\delta\ge\dfrac{1}{3}$, with permanent cooperation on path; the threshold compares a one-shot gain of 1 with a permanent loss of 2.
 6. Tit for tat also yields permanent cooperation, but is an SPNE only at $\delta=\dfrac{1}{3}$: too weak or too costly a punishment both break it, which makes it a knife-edge case.
 
 ## Check your understanding
@@ -244,9 +246,9 @@ Ball adds that this explains why TFT does well in real prisoner's dilemma tourna
 
 > **Reference answer**: Because SPNE requires a Nash equilibrium in every subgame, including subgames that are never reached. A history may be unreachable precisely because someone is required there to do something they would not want to do after the fact — which is exactly a non-credible threat. Checking only the realised path would miss all of that. It is also why the grouping must cover all histories, not just those on the equilibrium path.
 
-**3. Why is the grim trigger threshold $\dfrac{\delta\ge1}{3}$?**
+**3. Why is the grim trigger threshold $\delta\ge\dfrac{1}{3}$?**
 
-> **Reference answer**: Because defecting once gains $3-2=1$ today and costs $2-0=2$ every period afterwards. The present value of losing 2 forever is $\dfrac{\delta\cdot2}{1-\delta}$; requiring it to cover 1 gives $\dfrac{\delta\ge1}{3}$. The other route compares the two streams: cooperation pays $\dfrac{2}{1-\delta}$ and defection pays 3, and the former must be at least the latter — the same threshold.
+> **Reference answer**: Because defecting once gains $3-2=1$ today and costs $2-0=2$ every period afterwards. The present value of losing 2 forever is $\dfrac{\delta\cdot2}{1-\delta}$; requiring it to cover 1 gives $\delta\ge\dfrac{1}{3}$. The other route compares the two streams: cooperation pays $\dfrac{2}{1-\delta}$ and defection pays 3, and the former must be at least the latter — the same threshold.
 
 **4. Under grim trigger, after $(C,D)$ in period 0, why does even the defector defect in period 1?**
 

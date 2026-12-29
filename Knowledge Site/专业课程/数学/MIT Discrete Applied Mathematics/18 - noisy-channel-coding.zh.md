@@ -96,7 +96,7 @@ $$
 取 $p=\dfrac{1}{3}$：
 
 $$
-H\!\left(\tfrac13\right)=-\tfrac13\log_2\tfrac13-\tfrac23\log_2\tfrac23\approx0.918,
+H\!\left(\frac13\right)=-\frac13\log_2\frac13-\frac23\log_2\frac23\approx0.918,
 \qquad
 C\approx0.082 .
 $$
@@ -140,13 +140,11 @@ $$
 
 ### 关键引理
 
-> **引理**：设码本随机抽取，$c_i$ 是其中一条码字，$\tilde c$ 是 $c_i$ 经过 BSC 的输出。则对适当选取的 $\gamma$，当 $n$ 充分大时
+> **引理**：设速率 $R<1-H(p)$，码本随机抽取，$c_i$ 是其中一条码字，$\tilde c$ 是 $c_i$ 经过 BSC 的输出。则对任意 $\varepsilon>0$ 及适当选取的 $\gamma$，当 $n$ 充分大时，
 >
 > $$
-> \Pr\Big[\tilde c\in\mathrm{Ring}_\gamma(c_i)\ \text{且}\ \tilde c\notin\bigcup_{j\ne i}\mathrm{Ring}_\gamma(c_j)\Big]\ \ge\ 1-\varepsilon,
+> \Pr\Big[\tilde c\in\mathrm{Ring}_\gamma(c_i)\ \text{且}\ \tilde c\notin\bigcup_{j\ne i}\mathrm{Ring}_\gamma(c_j)\Big]\ \ge\ 1-\varepsilon.
 > $$
-
-其中 $\varepsilon\to0$。
 
 **为什么这条引理足够？** 若事件发生，解码就有一个明确的规则：收到 $\tilde c$ 后，检查它落在哪个码字的环里；引理保证恰好只有一个这样的码字，那就是 $c_i$，于是解出 $m_i$。解码器只需要遍历码本、计算 Hamming 距离。
 
@@ -175,10 +173,10 @@ $$
 \frac1n\log_2\binom{n}{pn}\xrightarrow[n\to\infty]{}H(p).
 $$
 
-把 $|d-pn|\le\gamma n$ 的所有距离层加起来，层数至多 $2\gamma n+1$，每层不超过最大值，得到
+把 $|d-pn|\le\gamma n$ 的所有距离层加起来，层数至多 $2\gamma n+1$，由二元熵的连续性，对任意预先给定的 $\eta>0$，只要 $\gamma$ 充分小且 $n$ 充分大，就有
 
 $$
-\big|\mathrm{Ring}_\gamma(c)\big|\ \le\ 2^{(H(p)+\gamma)n}.
+\big|\mathrm{Ring}_\gamma(c)\big|\ \le\ 2^{(H(p)+\eta)n}.
 $$
 
 这就是熵在信道编码里出现的位置：**环的体积由熵决定**。
@@ -208,7 +206,7 @@ $$
 $$
 \Pr\big[\tilde c\in\mathrm{Ring}_\gamma(c_j)\big]
 =\frac{\big|\mathrm{Ring}_\gamma(\tilde c)\big|}{2^n}
-\le\frac{2^{(H(p)+\gamma)n}}{2^n}.
+\le\frac{2^{(H(p)+\eta)n}}{2^n}.
 $$
 
 这一步是整个证明的技巧核心：如果不改写，就要分析「收到的东西恰好落在某个特定随机码字的环里」；改写之后，变成了「一个均匀随机的串落在固定集合里」，概率就是体积比。
@@ -217,17 +215,17 @@ $$
 
 $$
 \Pr\Big[\tilde c\in\bigcup_{j\ne i}\mathrm{Ring}_\gamma(c_j)\Big]
-\le M\cdot\frac{2^{(H(p)+\gamma)n}}{2^n}
-=2^{1+Rn}\cdot 2^{(H(p)+\gamma)n-n}.
+\le M\cdot\frac{2^{(H(p)+\eta)n}}{2^n}
+=2^{1+Rn}\cdot 2^{(H(p)+\eta)n-n}.
 $$
 
 指数部分是
 
 $$
-1+n\big(R+H(p)+\gamma-1\big)=1+n\big(R-(1-H(p))+\gamma\big).
+1+n\big(R+H(p)+\eta-1\big)=1+n\big(R-(1-H(p))+\eta\big).
 $$
 
-只要 $R<1-H(p)$，取 $\gamma<\dfrac12\big(1-H(p)-R\big)$，指数以线性速度趋于 $-\infty$，概率趋于 0。
+只要 $R<1-H(p)$，先取 $\eta<\dfrac12\big(1-H(p)-R\big)$（并据此取充分小的 $\gamma$），指数以线性速度趋于 $-\infty$，概率趋于 0。
 
 把工具二与工具三合起来，就得到关键引理。
 
@@ -247,7 +245,7 @@ $$
 
 ### 第二步：Markov 界剪掉坏码字
 
-现在有了一个「平均好」的码本，但个别码字可能很糟。设坏码字（$\lambda_i>2\varepsilon$）的比例为 $\alpha$。平均值至少是 $\alpha\cdot2\varepsilon$，而已知平均值不超过 $\varepsilon$，于是 $\dfrac{\alpha\le1}{2}$：至少一半码字的失败概率不超过 $2\varepsilon$。
+现在有了一个「平均好」的码本，但个别码字可能很糟。设坏码字（$\lambda_i>2\varepsilon$）的比例为 $\alpha$。平均值至少是 $\alpha\cdot2\varepsilon$，而已知平均值不超过 $\varepsilon$，于是 $\alpha\le\dfrac{1}{2}$：至少一半码字的失败概率不超过 $2\varepsilon$。
 
 把坏码字全部删掉，保留至少 $\dfrac{M}{2}=2^{Rn}$ 个码字。这仍然是一个 $(Rn,n)$ 编码：消息数正好是 $2^{Rn}$。对保留下来的每个码字，失败概率都不超过 $2\varepsilon$。重命名消息后，得到一个对所有消息失败概率都不超过 $2\varepsilon$ 的编解码方案。
 
@@ -257,7 +255,7 @@ $$
 
 逆定理的完整证明需要一些技术引理，课程只给直觉。设存在一个速率 $R$、成功概率至少为 $\varepsilon$ 的方案。
 
-考虑发送 $c_i$ 时收到的向量。它落在 $\mathrm{Ring}_\gamma(c_i)$ 内的概率接近 1（工具二）。既然整体成功概率至少是 $\varepsilon$，那么在环内也必须有一批被正确解码的输出，至少占环的 $\dfrac{\varepsilon}{2}$ 比例（丢掉环外的部分，比例只会略降）。
+考虑发送 $c_i$ 时收到的向量。它落在 $\mathrm{Ring}_\gamma(c_i)$ 内的概率接近 1（工具二）。既然整体成功概率至少是 $\varepsilon$，那么在环内也必须有一批被正确解码的输出，至少占环的 $\dfrac{\varepsilon}{2}$ 比例（丢掉环外的部分，比例只会略降；且环内各输出概率近似相等，因此概率质量可转为体积占比）。
 
 现在看不同 $i$ 的这些「被解码为 $i$ 的环内向量」集合。它们必须**两两不交**：解码函数把每个收到的向量映到唯一一条消息，不可能同时属于两条消息的解码集。
 
@@ -285,7 +283,7 @@ $$
 
 另一个隐含假设是信道**随机**翻转。若换成对手模型——对手有预算地挑选至多 $pn$ 个位置破坏——同样的定理不再成立，需要另作分析。
 
-> **关键结论**：随机码本把「存在好码」化为概率方法：码字落在本环内且不与别的环重叠是关键引理，Stirling 估计环大小、弱大数定律与并集界控制坏事件；容量 $C=1-H(p)$ 是可可靠通信的速率阈值。
+> **关键结论**：随机码本把「存在好码」化为概率方法：码字落在本环内且不与别的环重叠是关键引理，Stirling 估计环大小、弱大数定律与并集界控制坏事件；容量 $C=1-H(p)$ 是可靠通信的速率阈值。
 
 > **误区**：重复码虽能纠错但速率趋于 $0$，可靠通信必须同时保住正速率；环内/环外分析用到相互独立与并集界，不能把「平均码本好」直接当成「某个特定随机码本好」，还需 Markov 剪枝。
 
@@ -336,9 +334,9 @@ $$
 
 > **参考答案**：
 >
-> 1. **Stirling 公式**：估计二项式系数，得到环的体积 $\le2^{(H(p)+\gamma)n}$；
+> 1. **Stirling 公式**：估计二项式系数，结合熵的连续性得到环的体积 $\le2^{(H(p)+\eta)n}$（$\gamma$ 充分小时 $\eta$ 可任意小）；
 > 2. **弱大数定律 / Chebyshev**：$d_H(c_i,\tilde c)$ 是 $n$ 个独立指示变量之和，期望 $pn$，所以以概率 $\ge1-\dfrac{\varepsilon}{2}$ 落在自己的环内；
-> 3. **并集界**：对 $M-1$ 个其他码字逐个估计「落进其环」的概率，再求和，得到总失败概率 $\le \dfrac{M\cdot2^{(H(p)+\gamma)n}}{2^n}$，在 $R<1-H(p)$ 时趋于 0。
+> 3. **并集界**：对 $M-1$ 个其他码字逐个估计「落进其环」的概率，再求和，得到总失败概率 $\le \dfrac{M\cdot2^{(H(p)+\eta)n}}{2^n}$，在 $R<1-H(p)$ 时趋于 0。
 >
 > 三者合起来给出「落在自己环内、且不落在任何别的环内」的概率 $\ge1-\varepsilon$。
 
@@ -354,7 +352,7 @@ $$
 
 > **参考答案**：发送 $c$ 后，每一位独立地以概率 $p$ 翻转，所以 Hamming 距离 $d_H(c,\tilde c)$ 的期望是 $pn$。实际收到的向量几乎必然落在期望附近（弱大数定律），所以把解码区域设为以 $pn$ 为半径的壳层是自然的——大部分概率质量都在这里。
 >
-> $\gamma$ 是壳层的半宽，随 $n\to\infty$ 趋于 0，但取得足够大以保证 Chebyshev 界有效（典型地 $\gamma^2n\to\infty$）。它给「附近」留出容差，同时在体积估计里只贡献 $2^{\gamma n}$ 的因子；只要 $\gamma$ 小于 $1-H(p)-R$ 的一半，并集界仍然趋于 0。
+> $\gamma$ 是壳层的半宽，随 $n\to\infty$ 趋于 0，但取得足够大以保证 Chebyshev 界有效（典型地 $\gamma^2n\to\infty$）。它给「附近」留出容差，同时只要 $\gamma$ 充分小，在体积估计里只贡献任意小的额外指数因子 $2^{\eta n}$；只要 $\eta$ 小于 $1-H(p)-R$ 的一半，并集界仍然趋于 0。
 
 **7. 用计数论证说明：速率超过 $1-H(p)$ 时不可能可靠通信。**
 
@@ -368,7 +366,7 @@ $$
 > M\cdot\frac{\varepsilon}{2}\cdot|\mathrm{Ring}|\ \le\ 2^n .
 > $$
 >
-> 代入 $|\mathrm{Ring}|\approx2^{H(p)n}$，得 $\dfrac{M\le2^{(1-H(p))n}}{\varepsilon}$，即 $R\le1-H(p)+o(1)$。所以 $R>1-H(p)$ 会迫使 $\varepsilon\to0$，成功概率消失。
+> 代入 $|\mathrm{Ring}|\approx2^{H(p)n}$，得 $M\le\dfrac{2\cdot2^{(1-H(p))n}}{\varepsilon}$，即 $R\le1-H(p)+o(1)$。所以 $R>1-H(p)$ 会迫使 $\varepsilon\to0$，成功概率消失。
 
 **8. 随机码本在理论上最优，为什么实际不能用？下一讲怎么解决？**
 

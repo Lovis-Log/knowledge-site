@@ -4,6 +4,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Window } from "happy-dom";
 import { Markdown } from "../../components/markdown";
+import { buildHomeworkToc } from "../../lib/toc";
 import { loadBooks } from "../../lib/notes";
 import { questionText } from "../../lib/questions";
 import { discoverKnowledgeCards } from "../../lib/favorite-cards-dom";
@@ -257,4 +258,47 @@ test("proof-colon stems, subquestions, and study-aid prompts keep review boundar
   assert.ok(example);
   const exampleText = questionText(convexity.body, example!);
   assert.match(exampleText.answer, /^证明：若/);
+});
+
+test("topic-titled discrete questions keep their choices and folds separate", () => {
+  const v = versionOf("campus-discrete-mathematics", "10-final-review");
+  const win = new Window();
+  try {
+    const root = win.document.createElement("div");
+    root.innerHTML = renderToStaticMarkup(createElement(Markdown, {
+      markdown: v.body, lang: "zh", studyProfile: "campus-stem", questions: v.questions,
+    }));
+    const cards = Array.from(root.querySelectorAll('[data-card-kind="question"][data-question-key]'));
+    assert.equal(cards.length, 140);
+    assert.equal(root.querySelectorAll(".fold-proof [data-question-key]").length, 0);
+    const choices = cards.filter(card => /【(?:单选|多选)题】/.test(card.textContent));
+    assert.equal(choices.length, 72);
+    for (const name of ["永真式辨析", "命题公式等值辨析"]) {
+      const card = choices.find(node => node.textContent.includes(name));
+      assert.ok(card, name);
+      assert.equal(card.querySelectorAll("li").length, 4);
+      assert.equal(card.querySelector(".fold-proof"), null);
+    }
+  } finally { void win.close(); }
+});
+
+test("C++ review outline and calculus finals expose named questions", () => {
+  const cpp = versionOf("campus-cpp-programming", "19-final-review-exercise-4");
+  const topics = buildHomeworkToc(cpp.body, "zh").filter(item => item.depth === 3);
+  assert.equal(topics.length, 37);
+  assert.equal(topics[5].text, "题目 6 · 函数重载");
+  for (const year of [2023, 2024]) for (const paper of ["a", "b"]) {
+    const v = versionOf("campus-mathematical-analysis", 'final-exam-' + paper + '-' + year + '-' + (year + 1));
+    assert.equal(v.questions.length, year === 2023 ? 15 : 14);
+    const html = renderToStaticMarkup(createElement(Markdown, {
+      markdown: v.body, lang: "zh", studyProfile: "campus-stem", questions: v.questions,
+    }));
+    assert.doesNotMatch(html, /katex-error|homework-topic/);
+    assert.equal((html.match(/data-card-kind="question"/g) ?? []).length, v.questions.length);
+    for (const q of v.questions) {
+      const parts = questionText(v.body, q);
+      assert.match(parts.prompt, /原题/);
+      assert.match(parts.answer, /补充(?:解答|证明)/);
+    }
+  }
 });

@@ -59,11 +59,11 @@ $$
 a=qn+r,\qquad 0\le r<n .
 $$
 
-Here $q$ is the quotient and $r$ the remainder. Uniqueness follows because the interval $[0,n-1]$ has length $n$: two solutions would differ by a multiple of $n$ of absolute value less than $n$, hence by $0$.
+Here $q$ is the quotient and $r$ the remainder. Uniqueness follows because the allowed remainders $\{0,1,\dots,n-1\}$ span $n$ consecutive integers (any two differ by strictly less than $n$): two solutions would differ by a multiple of $n$ of absolute value less than $n$, hence by $0$.
 
 ### Congruence equals equality of remainders
 
-> **Proposition**: 
+> **Proposition**:
 >
 > $$
 > a\equiv b\pmod n
@@ -176,7 +176,7 @@ The brute-force method tries every integer from $1$ to $\min(a,b)$, which is hop
 
 ### Lemma 1: subtracting one copy preserves the gcd
 
-For $b\ge a$,
+For $b\ge a>0$,
 
 $$
 \gcd(a,b)=\gcd(a,\,b-a).
@@ -194,7 +194,7 @@ Logically, this is not a lower-bound argument but a **one-to-one match of common
 
 ### Lemma 2: subtract all at once
 
-Write $b=qa+r$ by the division algorithm. Applying Lemma 1 repeatedly,
+Write $b=qa+r$ ($a>0$) by the division algorithm. Applying Lemma 1 repeatedly,
 
 $$
 \gcd(a,b)=\gcd(a,b-a)=\gcd(a,b-2a)=\cdots=\gcd(a,b-qa)=\gcd(a,r).
@@ -245,7 +245,7 @@ $$
 46\cdot47+360\cdot(-6)=2162-2160=2 .
 $$
 
-> **Theorem (Bézout)**: For any integers $a,b$ there exist integers $s,t$ with
+> **Theorem (Bézout)**: For any integers $a,b$ not both zero, there exist integers $s,t$ with
 >
 > $$
 > sa+tb=\gcd(a,b).
@@ -350,7 +350,7 @@ is a bijection from $\{0,1,\dots,ab-1\}$ onto the $a\times b$ possible residue p
 
 Uniqueness is only a guarantee; to compute $n$, proceed as follows.
 
-Let $t=s$ be the residue modulo $b$ and write
+Let $t=s\bmod b$ (so $0\le t<b$) be the residue modulo $b$ and write
 
 $$
 n=kb+t,\qquad 0\le k<a .
@@ -416,11 +416,11 @@ Five cards (three red, two black) support a small experiment.
 - Each participant decides privately whether they want to watch a certain embarrassing movie. If yes, they place their red card adjacent to the centre card and their black card outside; if no, the order is reversed.
 - The cards are stacked and each participant performs a random cut, i.e. a cyclic shift.
 
-The outcome: **both want to watch** if and only if three red cards appear consecutively in the cyclic order. If only one wants to, there is no run of three reds.
+The outcome: **both want to watch** if and only if three red cards appear consecutively in the cyclic order. Whenever at most one wants to watch (either one or neither), all three cases yield the same cyclic pattern with no run of three reds.
 
 An observer therefore learns only whether both agree, not who wanted what: the cuts erase every distinguishable detail. This is the germ of a zero-knowledge proof — proving that a fact is known without revealing the fact itself.
 
-> **Key takeaway**: Congruence keeps only remainder structure, and modular arithmetic preserves addition, multiplication and distributivity; Euclid's algorithm reduces degrees via $\gcd(a,b)=\gcd(a,b-a)$, extended Euclid gives Bézout's identity, and inverses follow.
+> **Key takeaway**: Congruence keeps only remainder structure, and modular arithmetic preserves addition, multiplication and distributivity; Euclid's algorithm shrinks the numbers via $\gcd(a,b)=\gcd(a,b\bmod a)$, extended Euclid gives Bézout's identity, and inverses follow.
 
 > **Pitfall**: One cannot freely cancel a nonzero factor modulo $n$ — inverses exist only for factors coprime to the modulus; in the Chinese remainder theorem $\gcd(a,b)=1$ cannot be dropped, or the system may have no solution.
 

@@ -96,7 +96,7 @@ Together: **capacity is the exact rate at which reliable communication is possib
 For $p=\dfrac{1}{3}$,
 
 $$
-H\!\left(\tfrac13\right)=-\tfrac13\log_2\tfrac13-\tfrac23\log_2\tfrac23\approx0.918,
+H\!\left(\frac13\right)=-\frac13\log_2\frac13-\frac23\log_2\frac23\approx0.918,
 \qquad
 C\approx0.082 .
 $$
@@ -140,13 +140,11 @@ Why radius $pn$? After sending $c$, each bit flips independently with probabilit
 
 ### The key lemma
 
-> **Lemma**: With a random codebook, if $c_i$ is a codeword and $\tilde c$ is its output through the BSC, then for a suitable $\gamma$ and large $n$,
+> **Lemma**: When $R<1-H(p)$, with a random codebook, if $c_i$ is a codeword and $\tilde c$ is its output through the BSC, then for any $\varepsilon>0$ and a suitable $\gamma$, for sufficiently large $n$,
 >
 > $$
-> \Pr\Big[\tilde c\in\mathrm{Ring}_\gamma(c_i)\ \text{and}\ \tilde c\notin\bigcup_{j\ne i}\mathrm{Ring}_\gamma(c_j)\Big]\ \ge\ 1-\varepsilon,
+> \Pr\Big[\tilde c\in\mathrm{Ring}_\gamma(c_i)\ \text{and}\ \tilde c\notin\bigcup_{j\ne i}\mathrm{Ring}_\gamma(c_j)\Big]\ \ge\ 1-\varepsilon.
 > $$
-
-where $\varepsilon\to0$.
 
 **Why this suffices.** If the event holds, decoding has a simple rule: on receiving $\tilde c$, check which codeword's ring contains it. The lemma guarantees exactly one such codeword, namely $c_i$, so the message is recovered. The decoder only walks the codebook computing Hamming distances.
 
@@ -175,10 +173,10 @@ $$
 \frac1n\log_2\binom{n}{pn}\xrightarrow[n\to\infty]{}H(p).
 $$
 
-Summing over the distances with $|d-pn|\le\gamma n$ adds at most $2\gamma n+1$ layers, so
+Summing over the distances with $|d-pn|\le\gamma n$ adds at most $2\gamma n+1$ layers; by continuity of binary entropy, for any $\eta>0$, once $\gamma$ is sufficiently small and $n$ sufficiently large,
 
 $$
-\big|\mathrm{Ring}_\gamma(c)\big|\ \le\ 2^{(H(p)+\gamma)n}.
+\big|\mathrm{Ring}_\gamma(c)\big|\ \le\ 2^{(H(p)+\eta)n}.
 $$
 
 This is where entropy enters channel coding: **the volume of a ring is governed by entropy**.
@@ -208,7 +206,7 @@ because the ring condition only involves Hamming distance, which is symmetric. A
 $$
 \Pr\big[\tilde c\in\mathrm{Ring}_\gamma(c_j)\big]
 =\frac{\big|\mathrm{Ring}_\gamma(\tilde c)\big|}{2^n}
-\le\frac{2^{(H(p)+\gamma)n}}{2^n}.
+\le\frac{2^{(H(p)+\eta)n}}{2^n}.
 $$
 
 This is the technical heart of the proof. Without the rewrite we would need the distribution of the received vector; with it, the probability is a simple volume ratio.
@@ -217,17 +215,17 @@ A union bound over all $j\ne i$ gives
 
 $$
 \Pr\Big[\tilde c\in\bigcup_{j\ne i}\mathrm{Ring}_\gamma(c_j)\Big]
-\le M\cdot\frac{2^{(H(p)+\gamma)n}}{2^n}
-=2^{1+Rn}\cdot 2^{(H(p)+\gamma)n-n}.
+\le M\cdot\frac{2^{(H(p)+\eta)n}}{2^n}
+=2^{1+Rn}\cdot 2^{(H(p)+\eta)n-n}.
 $$
 
 The exponent is
 
 $$
-1+n\big(R+H(p)+\gamma-1\big)=1+n\big(R-(1-H(p))+\gamma\big).
+1+n\big(R+H(p)+\eta-1\big)=1+n\big(R-(1-H(p))+\eta\big).
 $$
 
-If $R<1-H(p)$, choose $\gamma<\dfrac12\big(1-H(p)-R\big)$ and the exponent goes to $-\infty$ linearly. The probability vanishes.
+If $R<1-H(p)$, choose $\eta<\dfrac12\big(1-H(p)-R\big)$ (and $\gamma$ small enough for that $\eta$) and the exponent goes to $-\infty$ linearly. The probability vanishes.
 
 Tools 2 and 3 together prove the key lemma.
 
@@ -257,7 +255,7 @@ Letting $n\to\infty$ so that $\varepsilon\to0$ gives $\lambda^*(R,n)\to0$. Achie
 
 The lecture sketches the converse; a full proof needs additional technical lemmas. Suppose a scheme with rate $R$ succeeds with probability at least $\varepsilon$.
 
-Send $c_i$. The received vector lies in $\mathrm{Ring}_\gamma(c_i)$ with probability close to 1 (Tool 2). Since the overall success probability is at least $\varepsilon$, at least an $\dfrac{\varepsilon}{2}$ fraction of the ring must decode correctly to $i$ (discarding the part outside the ring changes the fraction only slightly).
+Send $c_i$. The received vector lies in $\mathrm{Ring}_\gamma(c_i)$ with probability close to 1 (Tool 2). Since the overall success probability is at least $\varepsilon$, at least an $\dfrac{\varepsilon}{2}$ fraction of the ring must decode correctly to $i$ (discarding the part outside the ring changes the fraction only slightly, and outputs in the ring have nearly equal probability, turning probability mass into volume share).
 
 Now consider the sets "ring vectors that decode to $i$" for different $i$. They must be **pairwise disjoint**: the decoder maps each received vector to a single message, so one vector cannot belong to two messages' decoding sets.
 
@@ -336,9 +334,9 @@ A second hidden assumption is that the channel flips bits **randomly**. Under an
 
 > **Reference answer**: 
 >
-> 1. **Stirling's formula** estimates the binomial coefficient, giving ring volume $\le2^{(H(p)+\gamma)n}$;
+> 1. **Stirling's formula** estimates the binomial coefficient and, by continuity of entropy, gives ring volume $\le2^{(H(p)+\eta)n}$ (with $\eta$ arbitrarily small for small $\gamma$);
 > 2. **the weak law / Chebyshev** shows $d_H(c_i,\tilde c)$, a sum of $n$ independent indicators with mean $pn$, lies in its own ring with probability at least $1-\dfrac{\varepsilon}{2}$;
-> 3. **a union bound** over the other $M-1$ codewords bounds the probability of landing in any foreign ring by $\dfrac{M\cdot2^{(H(p)+\gamma)n}}{2^n}$, which vanishes when $R<1-H(p)$.
+> 3. **a union bound** over the other $M-1$ codewords bounds the probability of landing in any foreign ring by $\dfrac{M\cdot2^{(H(p)+\eta)n}}{2^n}$, which vanishes when $R<1-H(p)$.
 >
 > Together they give probability at least $1-\varepsilon$ of being in one's own ring and in no other.
 
@@ -354,7 +352,7 @@ A second hidden assumption is that the channel flips bits **randomly**. Under an
 
 > **Reference answer**: Each bit flips independently with probability $p$, so $d_H(c,\tilde c)$ has mean $pn$. The weak law puts the received vector near that mean with overwhelming probability, so a shell at radius $pn$ captures almost all the probability mass.
 >
-> $\gamma$ is the half-width of the shell. It tends to zero as $n\to\infty$ but must be large enough for Chebyshev to apply (typically $\gamma^2n\to\infty$). It contributes only a factor $2^{\gamma n}$ to the volume estimate; as long as $\gamma$ is below half of $1-H(p)-R$, the union bound still vanishes.
+> $\gamma$ is the half-width of the shell. It tends to zero as $n\to\infty$ but must be large enough for Chebyshev to apply (typically $\gamma^2n\to\infty$). Once $\gamma$ is small enough, it contributes only an arbitrarily small extra exponential factor $2^{\eta n}$ to the volume estimate; as long as $\eta$ is below half of $1-H(p)-R$, the union bound still vanishes.
 
 **7. Use a counting argument to show that rates above $1-H(p)$ cannot be reliable.**
 
@@ -368,7 +366,7 @@ A second hidden assumption is that the channel flips bits **randomly**. Under an
 > M\cdot\frac{\varepsilon}{2}\cdot|\mathrm{Ring}|\ \le\ 2^n .
 > $$
 >
-> With $|\mathrm{Ring}|\approx2^{H(p)n}$ this gives $\dfrac{M\le2^{(1-H(p))n}}{\varepsilon}$, i.e. $R\le1-H(p)+o(1)$. So $R>1-H(p)$ forces $\varepsilon\to0$, and success disappears.
+> With $|\mathrm{Ring}|\approx2^{H(p)n}$ this gives $M\le\dfrac{2\cdot2^{(1-H(p))n}}{\varepsilon}$, i.e. $R\le1-H(p)+o(1)$. So $R>1-H(p)$ forces $\varepsilon\to0$, and success disappears.
 
 **8. The random codebook is theoretically optimal but impractical. How does the next lecture fix this?**
 

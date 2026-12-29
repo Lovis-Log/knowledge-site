@@ -73,7 +73,7 @@ How to remember which side is positive? Use the basis vectors: **$\hat{\imath}$ 
 >
 > After the map, that unit square becomes precisely the parallelogram spanned by $v$ and $w$. Since the starting area is 1, the determinant hands you the final area directly.
 >
-> The sign comes for free: if $v$ is left of $w$, orientation was flipped during the map, so the determinant is negative — exactly as in the previous chapter.
+> The sign comes for free: if $v$ is left of $w$, orientation was flipped during the map, so the determinant is negative — exactly as in chapter 6.
 
 ### An example
 

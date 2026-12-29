@@ -233,10 +233,10 @@ $$
 > \mathrm{WG}(\sigma_1)\;<\;\mathrm{WG}(\sigma_1^\ast)=v .
 > $$
 >
-> 而 $\mathrm{WG}(\sigma_1)\le u(\sigma_1,\sigma_2)$（最坏值不超过实际值），$\mathrm{WG}(\sigma_1^\ast)\le u(\sigma_1^\ast,\sigma_2)$。把三个不等式串起来：
+> 另一方面，因为 $(\sigma_1,\sigma_2)$ 是纳什均衡，玩家 2 的 $\sigma_2$ 是在给定 $\sigma_1$ 下最小化 $u$ 的最优反应，所以 $u(\sigma_1,\sigma_2)=\min_{\sigma_2'}u(\sigma_1,\sigma_2')=\mathrm{WG}(\sigma_1)$；同时由 $\mathrm{WG}$ 的定义有 $\mathrm{WG}(\sigma_1^\ast)\le u(\sigma_1^\ast,\sigma_2)$。把三者串起来：
 >
 > $$
-> u(\sigma_1,\sigma_2)\;\ge\;\mathrm{WG}(\sigma_1)\;<\;\mathrm{WG}(\sigma_1^\ast)\;\le\;u(\sigma_1^\ast,\sigma_2),
+> u(\sigma_1,\sigma_2)\;=\;\mathrm{WG}(\sigma_1)\;<\;\mathrm{WG}(\sigma_1^\ast)\;\le\;u(\sigma_1^\ast,\sigma_2),
 > $$
 >
 > 于是 $u(\sigma_1^\ast,\sigma_2)>u(\sigma_1,\sigma_2)$，玩家 1 有严格有利的偏离，与纳什均衡矛盾。所以均衡里的策略必然是安全策略。$\sigma_2$ 那一侧对称。

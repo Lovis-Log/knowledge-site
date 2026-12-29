@@ -145,7 +145,7 @@ That is the standard assembly line for building complicated continuous functions
 
 **Intermediate value theorem.** If $f$ is continuous on $[a,b]$ and $y$ lies between $f(a)$ and $f(b)$, then some $x\in[a,b]$ satisfies $f(x)=y$.
 
-Both proofs use the same parts: BW (extract a convergent subsequence), "continuity preserves sequential limits", and the supremum property of the reals. All three are needed.
+Both proofs rely on completeness of $\mathbb R$ and continuity: the extreme value theorem combines BW with "continuity preserves sequential limits", while the intermediate value theorem takes the supremum of $E=\{x\in[a,b]:f\le0\text{ on }[a,x]\}$ and applies continuity. Every ingredient is needed.
 
 ## Fourth chain: series
 
@@ -182,7 +182,7 @@ Another useful convergent series is $\sum \dfrac{1}{n^2}$, the yardstick for the
 
 $\sum a_n$ is **absolutely convergent** if $\sum|a_n|$ converges. Absolute convergence implies convergence, but not conversely (the alternating harmonic series).
 
-Absolute convergence buys two extra properties: the sum is unchanged under any reordering, and the product of two absolutely convergent series converges. The course uses exactly this when estimating remainder terms.
+Absolute convergence buys two extra properties: the sum is unchanged under any reordering, and the product of two absolutely convergent series converges absolutely to the product of their sums (which is how the course proves the exponential addition formula $E(x+y)=E(x)E(y)$).
 
 ### Three tests
 
@@ -201,7 +201,7 @@ Both the ratio and root tests are descendants of the geometric series: the idea 
 A series $\sum a_nx^n$ is an ordinary series for each fixed $x$. Define
 
 $$
-R=\frac{1}{\limsup\sqrt[n]{|a_n|}}\quad(\frac{\text{with }1}{0}=\infty,\ \frac{1}{\infty}=0).
+R=\frac{1}{\limsup\sqrt[n]{|a_n|}}\quad\left(\text{with }\frac{1}{0}=\infty,\ \frac{1}{\infty}=0\right).
 $$
 
 Then
@@ -351,7 +351,7 @@ The hypothesis $a_n\ge0$ is essential; without it, $a_n<\dfrac{1}{n^2}$ holds fo
 
 **7. Why does "Cauchy implies convergent" fail in a general metric space? Illustrate with $X=(0,1]$.**
 
-> **Reference answer**: Cauchy-ness only says the tail bunches together; it does not say the point it is heading for belongs to the space. In $X=(0,1]$ take $x_n=\dfrac{1}{n}$. For any $\varepsilon>0$, choose $N>\dfrac{1}{\varepsilon}$; then $m,n\ge N$ gives $|\dfrac{1}{m}-\dfrac{1}{n}|<\dfrac{1}{N}<\varepsilon$, so the sequence is Cauchy. Its only candidate limit in $\mathbb R$ is $0$, which is not in $X$, so it does not converge in $X$. The Cauchy convergence theorem in $\mathbb R$ holds precisely because $\mathbb R$ is complete and has no such missing points.
+> **Reference answer**: Cauchy-ness only says the tail bunches together; it does not say the point it is heading for belongs to the space. In $X=(0,1]$ take $x_n=\dfrac{1}{n}$. For any $\varepsilon>0$, choose $N>\dfrac{1}{\varepsilon}$; then $m,n\ge N$ gives $\left|\dfrac{1}{m}-\dfrac{1}{n}\right|<\dfrac{1}{N}<\varepsilon$, so the sequence is Cauchy. Its only candidate limit in $\mathbb R$ is $0$, which is not in $X$, so it does not converge in $X$. The Cauchy convergence theorem in $\mathbb R$ holds precisely because $\mathbb R$ is complete and has no such missing points.
 
 ## Relation to neighbouring lectures
 

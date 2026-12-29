@@ -142,7 +142,7 @@ $$
 \boxed{\ \arccos x=\int_x^1\frac{ds}{\sqrt{1-s^2}}\ }
 $$
 
-The formula is not memorized; it follows from "angle equals arc length" combined with the arc length formula.
+The formula is not memorized; it follows from "angle equals arc length" combined with the arc length formula (for $x\in(-1,1)$, with the upper limit $s=1$ a convergent improper integral).
 
 ### The derivative of arccos comes for free
 
@@ -215,7 +215,7 @@ The only change: **the same $N$ must work for every $x$** — that is, $N=N(\var
 
 The converse fails; the next example shows it.
 
-Putting the two kinds of convergence side by side: on the left the entire curve $f_n$ lies inside the $\varepsilon$-band around $f$ once $n\ge N$; on the right, $x^n$ converges pointwise yet keeps escaping the $\varepsilon$-band near $x=1$, with error $1/2$ at the half-height points $x_n=(1/2)^{1/n}$.
+Putting the two kinds of convergence side by side: on the left the entire curve $f_n$ lies inside the $\varepsilon$-band around $f$ once $n\ge N$; on the right, $x^n$ converges pointwise yet keeps escaping the $\varepsilon$-band near $x=1$, with error $\dfrac{1}{2}$ at the half-height points $x_n=\left(\dfrac{1}{2}\right)^{\frac{1}{n}}$.
 
 ![Left-right contrast: on the left, the entire curve fₙ(x) stays inside the shaded ε-band around the limit curve f(x) for n ≥ N; on the right, the limit f(x)=0 for x<1 with f(1)=1 is plotted with x², x⁵ and x²⁰ on the interval from 0 to 1, which escape the ε-band y<1/4 near x=1, while the three half-height points (xₙ, 1/2) move right as n grows and keep error 1/2](/images/pro-math/mit-ra-uniform-convergence-en.svg)
 
@@ -241,12 +241,6 @@ As above, $f_n(x)=x^n\to f$ pointwise, where $f(1)=1$ and $f(x)=0$ for $x<1$. Bu
 
 Geometrically, every $f_n$ climbs from $0$ to $1$ and must pass through $\dfrac12$; that "half-height point" moves right toward $1$ as $n$ grows. The limit function is $0$ there, so the error stays at $\dfrac12$ no matter how large $n$ is. **Pointwise convergence only promises that each fixed point eventually becomes accurate; it does not promise that the whole interval becomes accurate at once.**
 
-When reading the plot, watch the right edge: each $x^n$ steepens near $x=1$, and the three dots on the golden dashed line mark the half-height points $x_n$ for $n=2,5,20$. Their vertical coordinate is always $\dfrac12$, while the limit function equals $0$ there.
-
-![Curves xⁿ on [0,1] for n=2, 5 and 20 converge pointwise to the limit 0 for x<1 and 1 at x=1; the golden dashed line y=1/2 meets the curves at half-height points that move right as n grows, showing non-uniform convergence](/images/pro-mit-analysis-discrete/uniform-convergence-en.svg)
-
-*Figure: $x^n$ on $[0,1]$ converges pointwise but not uniformly. The half-height points $x_n=\left(\dfrac{1}{2}\right)^{\frac{1}{n}}$ move right as $n$ grows, while the error $|x_n^n-f(x_n)|=\dfrac12$ never drops.*
-
 This also explains why the limit of $x^n$ is discontinuous: uniformity is exactly what would let continuity pass to the limit.
 
 That is not just a figure of speech: if every $f_n$ is continuous and $f_n\to f$ uniformly, then $f$ is continuous — in the sandwich $|f(x)-f(y)|\le|f(x)-f_n(x)|+|f_n(x)-f_n(y)|+|f_n(y)-f(y)|$ the first and third terms are made small for **all** $x$ (including $y$) by the same $N$, and the middle term by continuity of $f_n$ at $y$. Under mere pointwise convergence the $N$ in the first term moves with $x$, so $x\to y$ and $n\to\infty$ cannot be run together.
@@ -259,8 +253,8 @@ That is not just a figure of speech: if every $f_n$ is continuous and $f_n\to f$
 > |f_n(x)|\le M_n
 > \quad\text{for all }x\in I,
 > $$
-
-and $\sum_{n=0}^\infty M_n<\infty$. Then $\sum_{n=0}^\infty f_n(x)$ converges uniformly on $I$.
+>
+> and $\sum_{n=0}^\infty M_n<\infty$. Then $\sum_{n=0}^\infty f_n(x)$ converges uniformly on $I$.
 
 > **Proof**: Let
 >

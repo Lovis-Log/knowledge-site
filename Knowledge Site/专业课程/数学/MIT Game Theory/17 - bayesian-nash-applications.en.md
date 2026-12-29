@@ -56,10 +56,10 @@ $$
 where $t_L$ means "firm 1 knows demand is low". To save notation we write $q_1(\theta_L)$ and $q_1(\theta_H)$, but the meaning must stay clear: this is the output of the **type who knows the state is $\theta_L$** (respectively $\theta_H$).
 
 > **Pitfall**: **Step one is to work out what a strategy is.** Ball says this is usually the hardest step and the commonest mistake in exams. In reality firm 1 chooses a single number — he wakes up, sees whether demand is high, and sets an output. But a strategy must be a complete contingent plan, so it specifies two numbers:
-
-$$
-s_1=\big(q_1(\theta_L),\,q_1(\theta_H)\big),\qquad s_2=q_2 .
-$$
+>
+> $$
+> s_1=\big(q_1(\theta_L),\,q_1(\theta_H)\big),\qquad s_2=q_2 .
+> $$
 
 Firm 2 has one type, so his strategy is a single number. If firm 1's strategy did not specify both, firm 2 could not form expectations at all: without knowing what the opponent produces in the high state, he cannot compute his best response.
 
@@ -133,10 +133,10 @@ The third deserves a closer look. Firm 2 does not know the state, so he takes an
 > Hence
 >
 > $$
-> q_2=\frac{q_1(\theta_L)+q_1(\theta_H)}{2},
+> q_2=\frac{q_1(\theta_L)+q_1(\theta_H)}{2}.
 > $$
 
-> **Key takeaway**: which is exactly Ball's remark in class: **the uninformed firm produces the average of the informed firm's two type-contingent outputs**. This matches the ex ante intuition — I face high demand with probability one half and low demand with probability one half, so I plan for the average.
+> **Key takeaway**: In the unknown-demand Cournot equilibrium, **the uninformed firm produces the exact average of the informed firm's two type-contingent outputs**: $q_2=\dfrac{q_1(\theta_L)+q_1(\theta_H)}{2}$. This matches the ex ante intuition — I face high demand with probability one half and low demand with probability one half, so I plan for the average.
 
 One coincidence is worth recording: in a complete-information game with the intercept set to the mean $\bar\theta=\dfrac{\theta_L+\theta_H}{2}$ and known to both, the symmetric Cournot equilibrium ($n=2$, $c=0$) is $\dfrac{\bar\theta}{3}=\dfrac{\theta_L+\theta_H}{6}$, precisely $q_2$. Ball calls this a detail, but it shows that "take expectations" here coincides with "run the complete-information analysis at the average parameter".
 
@@ -256,7 +256,7 @@ The coefficient should lie between 0 and 1: bids cannot be negative, and one wan
 
 > **Key takeaway**: The trade-off behind the result deserves its own paragraph. **Bid higher**: you earn less when you win, but you win more often. **Bid lower**: you earn more when you win, but you win less often. The optimal bid balances the two. The derivative makes it concrete: differentiating $b_1(v_1-b_1)$ gives $v_1-2b_1$, zero at $b_1=\dfrac{v_1}{2}$, and the second derivative is $-2<0$, so this is a maximum. The expression $v_1-2b_1$ reads as "the marginal benefit of one more unit of bid (a higher chance of winning) minus the marginal cost (less profit when winning)"; the two are equal at $b_1=\dfrac{v_1}{2}$. Note that the objective is not to win but to earn a lot when winning — bidding the valuation would win more often and earn exactly nothing.
 
-Finally, back to the methodological point: we have only shown that within the linear family the best response is $\dfrac{v}{2}$. Strictly, one must also rule out nonlinear deviations. Here the objective $\dfrac{(v_1-b_1)b_1}{\alpha}$ is concave in $b_1$, so the first-order condition identifies the global maximum and the worry dissolves. Ball leaves the verification as an exercise.
+Finally, back to the methodological point: because we optimised for each fixed $v_1$ over **arbitrary** non-negative bids $b_1$, nonlinear deviations are already ruled out at the same time. On $[0,\alpha]$ the objective $\dfrac{(v_1-b_1)b_1}{\alpha}$ is strictly concave in $b_1$, so the first-order condition $b_1=\dfrac{v_1}{2}$ achieves the maximum; above $\alpha$ winning is already certain and the payoff $v_1-b_1$ decreases strictly in $b_1$, so no bid above $\alpha$ can beat $b_1=\alpha$ or the interior optimum $\dfrac{v_1}{2}$. Hence no deviation — linear or nonlinear — can improve on $b^\ast(v)=\dfrac{v}{2}$. Ball leaves the full global check as an exercise.
 
 ## What this lecture establishes
 

@@ -100,25 +100,25 @@ Every proof uses the same move: **swap two symbols' positions**. A swap leaves t
 
 > **Lemma**: If $d$ has the second smallest probability, then $\ell_d$ is also maximal.
 
-> **Proof**in two steps
+> **Proof** (in two steps):
 >
 > First, the parent $P$ of $b$ must have another child. If $P$ had only $b$, detach $b$ and attach it to $P$'s parent. Since $P$ carries no symbol (prefix-freeness), deleting it loses nothing, while $b$'s codeword shortens by one, strictly improving $L$ — a contradiction.
 >
-> Let $c$ be the symbol at $P$'s other child, so $\ell_c=\ell_b$.
+> Because $b$ is already at maximum depth, $P$'s other child cannot be an internal node and must be a leaf carrying some symbol $c$, so $\ell_c=\ell_b$.
 >
-> Second, suppose $\ell_d<\ell_b$. Swap the codewords of $d$ and $c$. The same computation gives
+> Second, if $c=d$ we are done; otherwise suppose $\ell_d<\ell_b$ and swap the codewords of $d$ and $c$. The same computation gives
 >
 > $$
 > \Delta L=(p_d-p_c)(\ell_c-\ell_d).
 > $$
 >
-> Here $\ell_c-\ell_d>0$ and $p_d<p_c$ (since $d$ is second smallest and $c$ is not the smallest), so $\Delta L<0$, again contradicting optimality.
+> Here $\ell_c-\ell_d>0$ and $p_d<p_c$ (since $d$ is second smallest and $c\notin\{b,d\}$), so $\Delta L<0$, again contradicting optimality.
 >
 > Hence $\ell_d=\ell_b$, and both sit at the deepest level. $\square$
 
 ### Corollary: they can be made siblings
 
-By the two lemmas, both $b$ and $d$ are deepest. The parent $P$ of $b$ has another child $c$ at the same depth. Swap the positions of $b$ and $c$: depths are equal, so $L$ is unchanged, and now $b$ and $d$ share the parent $P$.
+By the two lemmas, both $b$ and $d$ are deepest. The parent $P$ of $b$ has another child $c$ at the same depth ($\ell_c=\ell_b=\ell_d$). If $c\ne d$, swap the positions of $d$ and $c$: depths are equal, so $L$ is unchanged, and now $b$ and $d$ share the parent $P$.
 
 Thus **without loss of generality, the two least likely symbols are siblings** in an optimal tree. This is what makes the contraction below legitimate.
 
@@ -337,7 +337,7 @@ This improves Shannon's bound: Shannon's error was $o(n)$ (possibly $\dfrac{n}{\
 
 > **Reference answer**: If the parent $P$ had only $b$, then $P$ carries no symbol (otherwise prefix-freeness fails). Detaching $b$ and attaching it to $P$'s parent deletes $P$, keeps a valid prefix code, and shortens $b$'s codeword by one, strictly improving $L$ — a contradiction.
 >
-> The consequence is that $P$'s other child $c$ has the same depth as $b$. That gives a symbol at $b$'s depth to swap with the second least likely symbol $d$, proving $d$ is also deepest; swapping $b$ into $c$'s position then makes $b$ and $d$ siblings.
+> The consequence is that $P$'s other child $c$ has the same depth as $b$. That gives a symbol at $b$'s depth to swap with the second least likely symbol $d$, proving $d$ is also deepest; swapping $d$ into $c$'s position then makes $b$ and $d$ siblings.
 
 **4. Let $T$ be optimal and $T'$ its contraction. Prove $T'$ is optimal for the subproblem, and explain why $L=L'+p_b+p_d$.**
 

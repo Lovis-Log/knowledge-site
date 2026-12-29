@@ -98,18 +98,18 @@ $$
 
 A **mixed Nash equilibrium** is a pair $(x,y)$ with $x\in\Delta_m$, $y\in\Delta_n$ such that neither player has a profitable deviation:
 
-- row: for all $i'$, $(C^Ty)_{i'}\le x^TCy$;
-- column: for all $j'$, $(Cx)_{j'}\ge x^TCy$.
+- row: for all $i'$, $(Cy)_{i'}\le x^TCy$;
+- column: for all $j'$, $(C^Tx)_{j'}\ge x^TCy$.
 
 ### Why checking deviations to pure strategies suffices
 
 The definition checks "deviate from $x$ to some pure strategy $i'$" and never checks another distribution $x'$. The reason is an averaging identity:
 
 $$
-(x')^TCy=\sum_{i'}x'_{i'}(C^Ty)_{i'} .
+(x')^TCy=\sum_{i'}x'_{i'}(Cy)_{i'} .
 $$
 
-If every pure payoff $(C^Ty)_{i'}$ is at most $x^TCy$, then every weighted average is too. Conversely, if some distribution $x'$ did better, some coordinate with positive probability would have to do better. So **checking pure deviations is equivalent to checking all deviations**, and the constraints collapse from infinitely many to finitely many.
+If every pure payoff $(Cy)_{i'}$ is at most $x^TCy$, then every weighted average is too. Conversely, if some distribution $x'$ did better, some coordinate with positive probability would have to do better. So **checking pure deviations is equivalent to checking all deviations**, and the constraints collapse from infinitely many to finitely many.
 
 That reduction is what makes the game writable as a linear program.
 
@@ -137,7 +137,7 @@ With pure strategies the order matters enormously: in matching pennies, if Alice
 
 ### Corollary: every zero-sum game has a mixed equilibrium
 
-Take $x^*$ optimal for the inner problem on the right and $y^*$ optimal for the inner problem on the left. By the meaning of the value,
+Take $x^*$ optimal for the outer $\max_x$ on the left and $y^*$ optimal for the outer $\min_y$ on the right. By the meaning of the value,
 
 $$
 \text{for all }y\in\Delta_n:\quad (x^*)^TCy\ge\lambda^*,
@@ -219,16 +219,16 @@ Feeding the matrix to a solver (or solving by hand) gives
 
 $$
 \lambda^*=\frac13,\qquad
-x^*=\Big(\tfrac59,0,\tfrac49\Big),\qquad
-y^*=\Big(0,\tfrac23,\tfrac13\Big).
+x^*=\left(\frac59,0,\frac49\right),\qquad
+y^*=\left(0,\frac23,\frac13\right).
 $$
 
 Check:
 
 $$
-(x^*)^TC=\Big(\tfrac23,\tfrac13,\tfrac13\Big),
+(x^*)^TC=\left(\frac23,\frac13,\frac13\right),
 \qquad
-Cy^*=\Big(\tfrac13,\tfrac13,\tfrac13\Big)^T,
+Cy^*=\left(\frac13,\frac13,\frac13\right)^T,
 $$
 
 so $(x^*)^TCy^*=\dfrac59\cdot\dfrac13+\dfrac49\cdot\dfrac13=\dfrac13$.
@@ -274,7 +274,7 @@ The game-theoretic reading is: **optimal strategies and the vectors of expected 
 
 **2. Why is it enough to check deviations to pure strategies in a mixed equilibrium?**
 
-> **Reference answer**: Fix $y$. The payoff of any distribution $x'$ is $(x')^TCy=\sum_i x'_i(C^Ty)_i$, a weighted average of pure-strategy payoffs. If every pure payoff is at most $x^TCy$, so is every average; conversely, a better distribution implies a better pure strategy with positive weight. The two conditions are therefore equivalent.
+> **Reference answer**: Fix $y$. The payoff of any distribution $x'$ is $(x')^TCy=\sum_i x'_i(Cy)_i$, a weighted average of pure-strategy payoffs. If every pure payoff is at most $x^TCy$, so is every average; conversely, a better distribution implies a better pure strategy with positive weight. The two conditions are therefore equivalent.
 
 **3. State the minimax theorem and explain the game-theoretic meaning of the two orders.**
 
@@ -286,7 +286,7 @@ The game-theoretic reading is: **optimal strategies and the vectors of expected 
 
 **5. For the $3\times3$ example verify $x^*=(\dfrac{5}{9},0,\dfrac{4}{9})$, $y^*=(0,\dfrac{2}{3},\dfrac{1}{3})$ gives value $\dfrac{1}{3}$, and explain $y^*_1=0$ via complementary slackness.**
 
-> **Reference answer**: $(x^*)^TC=\dfrac59(2,-1,3)+\dfrac49(-1,2,-3)=(\dfrac{2}{3},\dfrac{1}{3},\dfrac{1}{3})$ and $Cy^*=\dfrac23(-1,2,2)+\dfrac13(3,-3,-3)=(\dfrac{1}{3},\dfrac{1}{3},\dfrac{1}{3})$. Hence $(x^*)^TCy^*=\dfrac59\cdot\dfrac13+\dfrac49\cdot\dfrac13=\dfrac13$. Since the first component of $(x^*)^TC$ is $\dfrac{2}{3}>\dfrac{1}{3}$, that dual constraint is not tight, so complementary slackness forces $y^*_1=0$; otherwise Bob's weight on column 1 would raise Alice's payoff above the value.
+> **Reference answer**: $(x^*)^TC=\dfrac59(2,-1,3)+\dfrac49(-1,2,-3)=(\dfrac{2}{3},\dfrac{1}{3},\dfrac{1}{3})$ and $Cy^*=\dfrac23(-1,2,2)+\dfrac13(3,-3,-3)=(\dfrac{1}{3},\dfrac{1}{3},\dfrac{1}{3})$. Hence $(x^*)^TCy^*=\dfrac59\cdot\dfrac13+\dfrac49\cdot\dfrac13=\dfrac13$. Since the first component of $(x^*)^TC$ is $\dfrac{2}{3}>\dfrac{1}{3}$, the constraint $x^TCe_1\ge\lambda$ is not tight, so complementary slackness forces $y^*_1=0$; otherwise Bob's weight on column 1 would raise Alice's payoff above the value.
 
 ## Relation to neighbouring lectures
 

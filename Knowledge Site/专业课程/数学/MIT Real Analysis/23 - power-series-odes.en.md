@@ -44,15 +44,15 @@ The course does not give a counterexample but instead supplies a stronger **suff
 ## Theorem: differentiation commutes when derivatives converge uniformly
 
 > **Theorem**: Let $f_n$ be differentiable on $(A,B)$ with $f_n'$ continuous. Assume:
-
-1. for some $x_0\in(A,B)$, the sequence $f_n(x_0)$ converges to a number $c$;
-2. $f_n'$ converges uniformly on $(A,B)$ to a function $g$.
-
-Then there is a function $f$ such that:
-
-- $f$ is differentiable and $f'$ is continuous;
-- $f_n\to f$ uniformly on each bounded subinterval $[a,b]\subset(A,B)$;
-- $f_n'\to f'$ uniformly on the same subinterval.
+>
+> 1. for some $x_0\in(A,B)$, the sequence $f_n(x_0)$ converges to a number $c$;
+> 2. $f_n'$ converges uniformly on $(A,B)$ to a function $g$.
+>
+> Then there is a function $f$ such that:
+>
+> - $f$ is differentiable and $f'$ is continuous;
+> - $f_n\to f$ uniformly on each bounded subinterval $[a,b]\subset(A,B)$;
+> - $f_n'\to f'$ uniformly on the same subinterval.
 
 ### Step 1: build the limit function
 
@@ -241,19 +241,19 @@ the factors that drop down at each differentiation. Each step preserves the same
 ### Theorem: power series are smooth inside the radius
 
 > **Theorem**: Let a power series have radius $R>0$ and let $0<L<R$. Then:
-
-1. the partial sums $f_n(x)=\sum_{k=0}^{n}a_kx^k$ converge uniformly to $f$ on $[-L,L]$;
-2. for every $m\ge1$, the $m$-th derivatives of $f_n$ converge uniformly on $[-L,L]$ to
-
-$$
-\sum_{k=m}^{\infty}\frac{k!}{(k-m)!}\,a_k\,x^{k-m}.
-$$
-
-Consequently $f$ is infinitely differentiable on $(-R,R)$ and
-
-$$
-f^{(m)}(x)=\sum_{k=m}^{\infty}\frac{k!}{(k-m)!}\,a_k\,x^{k-m}.
-$$
+>
+> 1. the partial sums $f_n(x)=\sum_{k=0}^{n}a_kx^k$ converge uniformly to $f$ on $[-L,L]$;
+> 2. for every $m\ge1$, the $m$-th derivatives of $f_n$ converge uniformly on $[-L,L]$ to
+>
+> $$
+> \sum_{k=m}^{\infty}\frac{k!}{(k-m)!}\,a_k\,x^{k-m}.
+> $$
+>
+> Consequently $f$ is infinitely differentiable on $(-R,R)$ and
+>
+> $$
+> f^{(m)}(x)=\sum_{k=m}^{\infty}\frac{k!}{(k-m)!}\,a_k\,x^{k-m}.
+> $$
 
 > **Proof** (idea): Take $m=1$. By the Weierstrass $M$-test, both $\sum_k a_kx^k$ and $\sum_k k a_kx^{k-1}$ converge uniformly on $[-L,L]$; that is, the partial sums $f_n$ and their derivatives $f_n'$ both converge uniformly. At $x_0=0$, $f_n(0)=a_0$ converges. The differentiation theorem then gives $f_n\to f$ and $f_n'\to f'$ uniformly, and the limit of $f_n'$ is the term-by-term derivative. Induct on $m$. $\square$
 
@@ -312,7 +312,7 @@ Then $f(x)-1=-\dfrac{1}{x}$, whose square is $\dfrac{1}{x^2}$, while $f'(x)=\dfr
 
 Note: the lecture transcript mishears this example as something like "$f'$ minus $f$ squared"; checking the algebra, the equation is $f'=(f-1)^2$, matching the board after the instructor corrected a sign in the middle.
 
-**Example 3.** $f\,f'\,f''=0$. At every point at least one factor vanishes; by continuity one of them must vanish identically on the whole interval. So the solutions fall into two classes: $f'\equiv0$ (constants) or $f''\equiv0$ (linear functions, constants included). All solutions are therefore linear, $f(x)=ax+b$.
+**Example 3.** $f\,f'\,f''=0$ (twice continuously differentiable on an interval). If $f''\ne0$ at some point, then by continuity $f''$ is nonzero on an open subinterval, where $ff'=0$, i.e. $(f^2)'=0$; hence $f$ is constant there, forcing $f''\equiv0$, a contradiction. Thus $f''\equiv0$ everywhere, so all solutions are linear functions $f(x)=ax+b$ (including constants).
 
 An **ordinary** differential equation (ODE) is one whose unknown depends on a single variable. If it depends on several variables and partial derivatives appear, it is a partial differential equation.
 
@@ -342,8 +342,8 @@ Two questions:
 > \qquad
 > y(0)=a
 > $$
-
-has a solution on $(-\delta,\delta)$, and the solution on $(-\delta,\delta)$ is unique.
+>
+> has a solution on $(-\delta,\delta)$, and the solution on $(-\delta,\delta)$ is unique.
 
 The essential word is **local**: the conclusion is only that a solution exists on a small interval around the origin. How large the interval can be depends on $f$ and $g$, and in general it cannot be extended to all of $\mathbb R$. The next lecture gives an example where the solution blows up at a finite point and cannot be extended.
 
@@ -351,7 +351,7 @@ The essential word is **local**: the conclusion is only that a solution exists o
 
 The proof does not construct the solution directly. Instead it writes the solution as a fixed point of a map.
 
-**Definition.** Let $(X,d)$ be a metric space and $T:X\to X$. If there is a constant $c<1$ such that
+**Definition.** Let $(X,d)$ be a metric space and $T:X\to X$. If there is a constant $0\le c<1$ such that
 
 $$
 d\bigl(T(x),T(y)\bigr)\le c\,d(x,y)
@@ -399,7 +399,12 @@ The difficulty: this $T$ is **not** a contraction on the whole space of continuo
 
 **3. In proving $E'=E$, which facts supply the three hypotheses of the theorem?**
 
-> **Reference answer**: (1) Convergence at a point: take $x_0=0$, then $E_n(0)=1$ for all $n$, so it converges to $1$. (2) Uniform convergence of derivatives: $E_n'=E_{n-1}$, and by the Weierstrass $M$-test $E_{n-1}\to E$ uniformly on every $[-L,L]$. (3) Continuity of derivatives: $E_n'=E_{n-1}$ is a polynomial. The theorem then gives a differentiable limit with derivative equal to the limit of $E_{n-1}$, namely $E$; hence $E'=E$.
+> **Reference answer**:
+> 1. Convergence at a point: take $x_0=0$, then $E_n(0)=1$ for all $n$, so it converges to $1$.
+> 2. Uniform convergence of derivatives: $E_n'=E_{n-1}$, and by the Weierstrass $M$-test $E_{n-1}\to E$ uniformly on every $[-L,L]$.
+> 3. Continuity of derivatives: $E_n'=E_{n-1}$ is a polynomial.
+>
+> The theorem then gives a differentiable limit with derivative equal to the limit of $E_{n-1}$, namely $E$; hence $E'=E$.
 
 **4. Why is the radius of convergence unchanged by term-by-term differentiation? Write the key limit.**
 

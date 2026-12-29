@@ -124,7 +124,7 @@ In 3D the determinant measures how **volume** is scaled.
 
 Watch the unit cube spanned by $\hat{\imath}$, $\hat{\jmath}$, and $\hat{k}$ (volume 1). After the map it becomes a slanted box — a parallelepiped, one of the great names in mathematics.
 
-Since the volume starts at 1, **the determinant equals the volume of that parallelepiped**.
+Since the volume starts at 1, **the absolute value of the determinant equals the volume of that parallelepiped** (while the sign records whether orientation was inverted).
 
 - Determinant 0: space is crushed to a plane, a line, or a point, with zero volume — equivalent to the three columns being linearly dependent.
 - Negative determinant: orientation is inverted.
@@ -141,7 +141,7 @@ $$
 
 The intuition: if $b=c=0$ the matrix is a pure scaling, with $a$ the horizontal factor and $d$ the vertical one, so the area factor is plainly $ad$.
 
-If only one of $b$, $c$ is zero, the resulting parallelogram still has base $a$ and height $d$, so the area remains $ad$.
+If only one of $b$, $c$ is zero, the resulting parallelogram still has signed area $ad$ (with base and height given by $a$ and $d$).
 
 When both are nonzero, the $-bc$ term corrects for the extra area contributed by the diagonal stretch.
 

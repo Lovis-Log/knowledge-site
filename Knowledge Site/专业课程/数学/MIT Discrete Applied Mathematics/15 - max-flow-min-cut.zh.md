@@ -67,7 +67,7 @@ $$
 > z\le\operatorname{cap}(C).
 > $$
 
-> **证明**：把从 $C$ 到 $\bar C$ 的净流出算两遍。一方面，由流量守恒，除 $s$ 之外的节点净流出为零，所以
+> **证明**：把从 $C$ 到 $\bar C$ 的净流出算两遍。一方面，由流量守恒，除 $s$ 之外的 $C$ 中节点净流出为零（且全图流量守恒保证源点净流出等于汇点净流入 $z$），所以
 >
 > $$
 > \sum_{i\in C}\Big(\sum_j x_{ij}-\sum_k x_{ki}\Big)
@@ -98,7 +98,7 @@ $$
 & x_{ij}\le u_{ij} &&\forall(i,j)\in E &&(\alpha_{ij}\ge0)\\
 & \sum_{j}x_{ij}-\sum_{k}x_{ki}=0 &&\forall i\ne s,t &&(\beta_i\ \text{自由})\\
 & z-\sum_{k}x_{kt}=0 && &&(\gamma\ \text{自由})\\
-& x_{ij}\ge0 .
+& x_{ij}\ge0,\quad z\ge0 .
 \end{aligned}
 $$
 
@@ -157,13 +157,13 @@ $$
 
 ### 为什么最优解可以取 0/1
 
-任取一个对偶可行解 $\beta$（$\beta_s=0$、$\beta_t=1$）。把 $\beta$ 的取值排序：
+任取一个对偶可行解 $\beta$（$\beta_s=0$、$\beta_t=1$）。若某些顶点的 $\beta_i$ 落在 $[0,1]$ 之外，将其截断为 $\min(1,\max(0,\beta_i))$ 保持 $\beta_s=0$、$\beta_t=1$ 且不会增大任何边的 $\max(0,\beta_j-\beta_i)$，因此不妨设所有 $\beta_i\in[0,1]$。把 $\beta$ 的不同取值排序：
 
 $$
 0=\tau_0<\tau_1<\cdots<\tau_k=1,
 $$
 
-并令 $C_r=\{i:\beta_i\le\tau_r\}$。这样得到一串嵌套的割 $C_1\subseteq C_2\subseteq\cdots\subseteq C_k$，其中 $C_k$ 含 $s$ 不含 $t$。
+并令 $C_r=\{i:\beta_i<\tau_r\}$（$r=1,\dots,k$）。这样得到一串嵌套的割 $C_1\subseteq C_2\subseteq\cdots\subseteq C_k$，每个 $C_r$ 都含 $s$（$\beta_s=0<\tau_r$）且不含 $t$（$\beta_t=1\ge\tau_r$）。
 
 一条从 $\beta_i$ 层跨到 $\beta_j$ 层的边，贡献 $\beta_j-\beta_i$ 乘容量；把它按经过的每一层拆开，恰好是每层「跨过该层的容量」乘以层间距。于是
 
@@ -241,7 +241,7 @@ $$
 \text{顶点覆盖}=\{v\in L:\ s\to v\ \text{被切断}\}\cup\{w\in R:\ w\to t\ \text{被切断}\}.
 $$
 
-若某条中间边 $vw$ 的两端都没被选，则 $s\to v\to w\to t$ 会是一条容量为正的增广路径，与「割已切断所有路径」矛盾。所以这个集合确实覆盖所有边，且大小等于割容量。
+若某条中间边 $vw$ 的两端都没被选，则 $v\in C$ 且 $w\notin C$，于是容量为 $\infty$ 的边 $v\to w$ 必然穿过该割（路径 $s\to v\to w\to t$ 上其余边未被切断），与割容量有限矛盾。所以这个集合确实覆盖所有边，且大小等于割容量。
 
 由最大流最小割，最大匹配等于最小顶点覆盖——这就是 König 定理。上一讲用 LP 的整数性证明了它，这一讲用网络流再证明一次；两条路线本质相同。
 
@@ -267,11 +267,11 @@ $$
 
 **2. 写出最大流的线性规划，并指出每条约束对应的对偶变量。**
 
-> **参考答案**：$\max z$，约束 $x_{ij}\le u_{ij}$（对偶 $\alpha_{ij}\ge0$）、$\sum_j x_{ij}-\sum_k x_{ki}=0$（$\beta_i$ 自由）、$z-\sum_k x_{kt}=0$（$\gamma$ 自由）、$x_{ij}\ge0$。规范 $\beta_s=0$、$\beta_t=\gamma$ 后得到对偶 $\min\sum u_{ij}\alpha_{ij}$，约束 $\alpha_{ij}+\beta_i-\beta_j\ge0$、$\beta_t\ge1$。
+> **参考答案**：$\max z$，约束 $x_{ij}\le u_{ij}$（对偶 $\alpha_{ij}\ge0$）、$\sum_j x_{ij}-\sum_k x_{ki}=0$（$\beta_i$ 自由）、$z-\sum_k x_{kt}=0$（$\gamma$ 自由）、$x_{ij}\ge0$、$z\ge0$。规范 $\beta_s=0$、$\beta_t=\gamma$ 后得到对偶 $\min\sum u_{ij}\alpha_{ij}$，约束 $\alpha_{ij}+\beta_i-\beta_j\ge0$、$\beta_t\ge1$。
 
 **3. 对偶最优解为什么可以取 $\beta_i\in\{0,1\}$？**
 
-> **参考答案**：给定任意可行 $\beta$，取 $\alpha_{ij}=\max(0,\beta_j-\beta_i)$ 使目标最小。把 $\beta$ 的不同取值排序为 $0=\tau_0<\dots<\tau_k=1$，令 $C_r=\{i:\beta_i\le\tau_r\}$。每条边跨越的层数贡献可拆成各层的容量乘以层间距，于是对偶目标等于 $\sum_r(\tau_r-\tau_{r-1})\operatorname{cap}(C_r)$，是若干割容量的凸组合，因此不小于最小割。取最小割的 0/1 指示又恰好达到该值，所以存在 0/1 最优解。
+> **参考答案**：给定任意可行 $\beta$，取 $\alpha_{ij}=\max(0,\beta_j-\beta_i)$ 使目标最小；将 $\beta_i$ 截断到 $[0,1]$ 不会增大目标。把 $\beta$ 的不同取值排序为 $0=\tau_0<\dots<\tau_k=1$，令 $C_r=\{i:\beta_i<\tau_r\}$（$r=1,\dots,k$）。每条边跨越的层数贡献可拆成各层的容量乘以层间距，于是对偶目标等于 $\sum_r(\tau_r-\tau_{r-1})\operatorname{cap}(C_r)$，是若干割容量的凸组合，因此不小于最小割。取最小割的 0/1 指示又恰好达到该值，所以存在 0/1 最优解。
 
 **4. 整数容量下，为什么一定存在每条边流量都是整数的最大流？**
 

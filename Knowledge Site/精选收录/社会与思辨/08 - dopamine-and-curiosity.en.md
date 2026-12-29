@@ -114,6 +114,8 @@ Tonight, instead of opening your feed, pick one thing that caught your attention
 
 > "You do not actually lack curiosity. You lack the dopamine to act on it. Do a dopamine reset, move your body, and go on a 20-minute rabbit hole about some topic you find interesting. Being interested in things — being genuinely deeply interested in the world around you — it's the most attractive, the most creative, and the most life-changing thing you can be. Because being interested is being interesting."
 
+> **Pitfall**: A "dopamine fast" does not literally deplete brain dopamine; it is a behavioral reset that cuts high-stimulation, rapid-reward habits to rebuild attention. The video's receptor-count framing is a simplified pop-neuroscience model—if persistent loss of interest (anhedonia) comes with low mood, sleep disruption, or impaired daily functioning, seek clinical evaluation rather than treating phone reduction as medical care.
+
 ## Key Takeaways
 
 - **Curiosity ≠ dopamine**: Curiosity is the "hunger" your brain produces when it detects an information gap, driving you to seek new information. Dopamine is the chemical push that converts that hunger into actual action. The curiosity system can be perfectly intact, but if the dopamine baseline is lowered, you won't have enough push to pursue normal things.

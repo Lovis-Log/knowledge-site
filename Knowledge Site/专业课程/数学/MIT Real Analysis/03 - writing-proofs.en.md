@@ -55,7 +55,7 @@ Example: $A=(0,1)\subset\mathbb R$. Then $1$ is an upper bound and $0$ is a lowe
 
 In general, suprema and infima may also lie outside $A$. They may belong to $A$, but that is not required.
 
-## A subtle example: which set is A a subset of?
+## A subtle example: which set is $A$ a subset of?
 
 One move inside the definition is easy to miss: all bounds must be taken from $S$, not from all of $\mathbb R$.
 
@@ -80,9 +80,9 @@ Symmetrically, if $A$ is bounded below, the **greatest lower bound** $m=\inf A$ 
 1. $m$ is a lower bound;
 2. $m_1\le m$ for every lower bound $m_1$.
 
-**Definition.** An ordered set $S$ is **complete** if every subset bounded above has a least upper bound.
+**Definition.** An ordered set $S$ is **complete** if every nonempty subset bounded above has a least upper bound in $S$.
 
-$\mathbb R$ is complete, so every bounded subset has both a supremum and an infimum, related by
+$\mathbb R$ is complete, so every nonempty bounded subset has both a supremum and an infimum, related by
 
 $$
 \inf A=-\sup(-A),
@@ -271,7 +271,7 @@ The list above is increasing, $a_n<a_{n+1}$, and $\sqrt2=\lim_{n\to\infty}a_n$. 
 
 - Upper and lower bounds must come from the ambient set $S$ and need not belong to $A$.
 - $(0,1)$ has an upper bound but no lower bound inside $S=(0,\infty)$; inside $\mathbb R$ it has the lower bound $0$.
-- Complete = every subset bounded above has a supremum; $\inf A=-\sup(-A)$.
+- Complete = every nonempty subset bounded above has a supremum; $\inf A=-\sup(-A)$.
 - A formal proof proceeds: state the theorem → build the set → verify nonempty and bounded → take the supremum → argue in two parts by contradiction.
 - A quantity such as $h$ that appears "from nowhere" comes from scratch work; the formal draft suppresses the motivation.
 - The Archimedean property follows from completeness: $\sup\mathbb N$ would make $\alpha-1$ an upper bound too.
@@ -297,7 +297,7 @@ The list above is increasing, $a_n<a_{n+1}$, and $\sqrt2=\lim_{n\to\infty}a_n$. 
 
 **5. In part two, where exactly is the known fact $\alpha\ge1$ used?**
 
-> **Reference answer**: Twice. First, to bound $h$: $h=\dfrac{2-\alpha^2}{4\alpha}\le\dfrac{2-\alpha^2}{2}$, which needs $4\alpha\ge2$, i.e. $\dfrac{\alpha\ge1}{2}$; $\alpha\ge1$ is more than enough. Second, to obtain $h<1$ and hence $h^2<h$, which absorbs the quadratic term in $(\alpha+h)^2$. Without that bound the estimate $\alpha_2^2<2$ fails.
+> **Reference answer**: Twice. First, to bound $h$: $h=\dfrac{2-\alpha^2}{4\alpha}\le\dfrac{2-\alpha^2}{2}$, which needs $4\alpha\ge2$, i.e. $\alpha\ge\dfrac{1}{2}$; $\alpha\ge1$ is more than enough. Second, to obtain $h<1$ and hence $h^2<h$, which absorbs the quadratic term in $(\alpha+h)^2$. Without that bound the estimate $\alpha_2^2<2$ fails.
 
 ## Relation to neighbouring lectures
 

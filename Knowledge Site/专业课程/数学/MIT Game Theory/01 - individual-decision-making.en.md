@@ -260,13 +260,13 @@ This answers a puzzle dating to the eighteenth century: if B has the higher expe
 
 ### Concavity and the definition of risk aversion
 
-Formally, a person is risk averse if, between a lottery $p$ and the certain receipt of that lottery's expected value, they always prefer the latter:
+Formally, a person is **strictly risk averse** if, between a lottery $p$ and the certain receipt of that lottery's expected value, they always strictly prefer the latter:
 
 $$
 u\!\left(\sum_i p_i z_i\right) \;>\; \sum_i p_i\, u(z_i)
 $$
 
-for every non-degenerate lottery (non-degenerate meaning it is not "outcome $z$ with probability one"). The left side takes the expected value first and then applies utility; the right side applies utility first and then averages. **A concave function makes the left side larger** — this is Jensen's inequality.
+for every non-degenerate lottery (non-degenerate meaning it is not "outcome $z$ with probability one"). The left side takes the expected value first and then applies utility; the right side applies utility first and then averages. **A strictly concave function makes the left side strictly larger** (weak concavity yields $\ge$, which includes the risk-neutral linear boundary) — this is Jensen's inequality.
 
 The definition compares a lottery with the certain receipt of that lottery's expected value: applied to lottery A, it gives $u(9.90) > U(A)$. It does not by itself rank A against B — that depends on how sharply $u$ bends; concavity says the person will pay something to remove the variance.
 
@@ -279,7 +279,7 @@ If $u$ is convex the person is risk loving; if $u$ is linear, so that utility is
 3. **Certainty calls for ordinal utility.** Only the order counts; one preference ordering has infinitely many representations; magnitudes and units mean nothing.
 4. **Uncertainty calls for cardinal (VNM) utility.** Because a weighted average is taken, magnitudes and gaps must count. This is the working environment for the rest of the course.
 5. **Decision making has two steps**: form beliefs about the uncertainty, then maximise expected utility given those beliefs. Optimism and pessimism belong in the beliefs, not the rule.
-6. **Expected utility is not expected money.** A person with a concave utility function is risk averse and will give up expected value to remove variance.
+6. **Expected utility is not expected money.** A person with a strictly concave utility function is strictly risk averse and is willing to give up some expected value to remove variance.
 
 ## Check your understanding
 

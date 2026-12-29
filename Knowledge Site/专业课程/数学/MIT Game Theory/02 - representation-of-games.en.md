@@ -50,7 +50,7 @@ Three symbols must be solid:
 - $u: Z \to \mathbb{R}$: the VNM utility, a real number for each **consequence**.
 - $U: \Delta Z \to \mathbb{R}$: expected utility, a real number for each **lottery**, $U(p)=\sum_i p_i u(z_i)$.
 
-Ball also repairs a notational slip from last time: $p$ was used both for a probability and for a vector. The convention is that **the bold $p$ is the vector and the small $p_i$ are numbers**. The course uses this throughout.
+Ball also repairs a notational slip from last time: $p$ was used both for a probability and for a vector. The convention is that **the bold $\mathbf{p}$ is the vector and the components $p_i$ are numbers**. The course uses this throughout.
 
 ## Two examples
 

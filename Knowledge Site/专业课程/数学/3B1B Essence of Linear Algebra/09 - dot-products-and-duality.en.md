@@ -168,7 +168,7 @@ The left panel recalls the geometric definition — project $w$ onto the directi
 
 ![Side-by-side comparison: on the left, vectors v and w start at O, and a perpendicular from w's tip to v gives the projection with a right-angle mark and v·w = |v| × projection length; on the right, a tilted number line marked 0 to 4 carries the unit vector û, v projects perpendicularly to the reading L(v), and û's components uₓ, u_y form the matrix in L(v) = uₓvₓ + u_yv_y = û·v](/images/pro-math/3b1b-la-dot-duality-en.svg)
 
-*Figure: the geometric projection and the 1×2 matrix are the same thing — dotting with û is just reading v's landing on the tilted number line.*
+*Figure: the geometric projection and the $1\times2$ matrix are the same thing — dotting with $\hat{u}$ is just reading $v$'s landing on the tilted number line.*
 
 ## Duality
 
@@ -221,7 +221,7 @@ The cross product, next chapter, is another lovely instance of this duality in a
 
 > **Reference answer**: because projection preserves even spacing: points equally spaced along one line project to points equally spaced along another, with spacing shrunk by the same factor (the cosine of the angle between the lines). There is no bunching or spreading. It also sends the zero vector to zero, since the origin lies on the number line — both requirements of linearity.
 
-**3. When finding the first column by symmetry, why do "project î onto û" and "project û onto the x-axis" give the same length?**
+**3. When finding the first column by symmetry, why do "project $\hat{\imath}$ onto $\hat{u}$" and "project $\hat{u}$ onto the $x$-axis" give the same length?**
 
 > **Reference answer**: because both are projections between two unit vectors at the same angle. If $\hat{\imath}$ makes angle $\theta$ with $\hat{u}$, the projection length is $\cos\theta$; $\hat{u}$ also makes angle $\theta$ with the $x$-axis, so its projection length is $\cos\theta$ as well. Equal lengths, both unit — perfectly symmetric. And $\hat{u}$'s projection onto the $x$-axis is just its $x$-coordinate.
 

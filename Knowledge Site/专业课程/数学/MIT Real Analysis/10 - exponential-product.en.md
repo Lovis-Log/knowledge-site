@@ -104,7 +104,7 @@ Proof: by the triangle inequality,
 $$
 |c_n|=\left|\sum_{i=0}^{n}a_ib_{n-i}\right|\le\sum_{i=0}^{n}|a_i|\,|b_{n-i}| .
 $$
-The right side is exactly the product series formed from the non-negative series $\sum|a_n|$ and $\sum|b_n|$, which converges by the theorem. Comparison gives convergence of $\sum|c_n|$.
+The right side is exactly the product series formed from the non-negative series $\sum|a_n|$ and $\sum|b_n|$, which converges by the theorem. Comparison gives convergence of $\sum|c_n|$. Moreover, letting $\bar S_n^a,\bar S_n^b,\bar S_n^c$ be the partial sums of the corresponding absolute-value series, $|S_n^aS_n^b-S_n^c|\le\sum_{i\le n,\,j\le n,\,i+j>n}|a_i|\,|b_j|=\bar S_n^a\bar S_n^b-\bar S_n^c\to0$, so $\sum c_n=(\sum a_n)(\sum b_n)$.
 
 This corollary is precisely what extends the addition formula beyond $x,y\ge0$.
 
@@ -276,7 +276,7 @@ The pattern matches the product rule's "first prove boundedness": **push the den
 - Product theorem: for non-negative series, $c_n=\sum_{i=0}^{n}a_ib_{n-i}$ gives $\sum c_n=(\sum a_n)(\sum b_n)$, proved by $S_n^c\le S_n^aS_n^b\le S_{2n}^c$.
 - Products of absolutely convergent series converge absolutely.
 - Non-negativity cannot be dropped: rearrangements change the sum of a conditionally convergent series, even arbitrarily.
-- The binomial theorem writes $(\dfrac{(x+y)^n}{n!})$ as a product series, giving $E(x+y)=E(x)E(y)$.
+- The binomial theorem writes $\dfrac{(x+y)^n}{n!}$ as the general term of a product series, giving $E(x+y)=E(x)E(y)$.
 - The Dirichlet function is discontinuous at rational and irrational points alike, because each set is dense in the other.
 - Compositions pass $\delta$ from outside in; reciprocals are handled by first keeping the denominator above $\dfrac{|f(x_0)|}{2}$ in absolute value.
 

@@ -54,7 +54,7 @@ The final fifteen minutes abstract the mechanism: a decision $x$ from some set $
 The previous derivation used three things, and Ball names each one:
 
 1. **Independent private values.** Independence means one bidder's valuation is statistically unrelated to another's; private values means each bidder knows exactly what the object is worth to her, and information held by others does not enter that valuation. Ball notes that "private" is a misleading word and that "known values" would describe it better.
-2. **Values on an interval.** The formula contains an integral, so valuations must be continuously distributed. If a valuation could only be \$1 or \$2, integrating over $[1,2]$ would be meaningless and the formula would fail.
+2. **Values on an interval.** The formula contains an integral, so valuations must be continuously distributed. If a valuation could only be 1 dollar or 2 dollars, integrating over $[1,2]$ would be meaningless and the formula would fail.
 3. **Differentiability of $\hat Q$.** This is a technical hypothesis needed for the first-order condition. Ball is explicit that it is technical: a more involved proof delivers a substantially similar result without it.
 
 The first two are substantive; the third is not. So the interesting question becomes: **when do private values fail**?
@@ -230,9 +230,7 @@ One technical note: computing the externality requires knowing how much the othe
 > w_k=\frac{\alpha^{k-1}-\alpha^{k}}{\alpha^{j}} .
 > $$
 >
-> ### What the weights are
->
-> First the sign: $\alpha^{k-1}>\alpha^{k}$ because higher slots are clicked more, so every $w_k>0$. The price is a **weighted average of all bids below mine**, with strictly positive weights.
+> **What the weights are.** First the sign: $\alpha^{k-1}\ge\alpha^{k}$ (strictly decreasing across actual slots, with positions beyond $m$ treated as fictitious slots of click-through rate 0 when $n>m$), so every $w_k\ge 0$ (strictly positive for $k\le m+1$, and 0 beyond). The price is a **weighted average of all bids below mine**, with nonnegative weights.
 >
 > Now the total. Summing from $k=j+1$ to $n$,
 >
@@ -315,7 +313,7 @@ Two properties are worth stating:
 
 ### Truthfulness
 
-> **Theorem (Truthfulness of VCG)**  in this mechanism, for every $i$ and every true valuation function $v_i$, reporting $\hat v_i=v_i$ is weakly dominant — whatever anyone else reports.
+> **Theorem (Truthfulness of VCG)** In this mechanism, for every $i$ and every true valuation function $v_i$, reporting $\hat v_i=v_i$ is weakly dominant — whatever anyone else reports.
 
 Ball says the proof is three lines but dense, and leaves it to the notes. Intuitively: your report affects the outcome only through $x^{*}$, which maximises the sum of reports, and what you pay is exactly the loss your report imposes on others. Together these mean that any gain from pretending to want something more is exactly offset by a higher payment. It is the same logic as the single-item second price.
 
@@ -350,7 +348,7 @@ This also closes the arc: second price, then revenue equivalence, then GSP's fai
 
 **5. Why do the VCG weights sum to at most one?**
 
-> **Reference answer**: Because $w_k=\dfrac{\alpha^{k-1}-\alpha^k}{\alpha^j}$ forms a telescoping sum: interior terms cancel and only $\dfrac{\alpha^j-\alpha^n}{\alpha^j}=1-\dfrac{\alpha^n}{\alpha^j}$ survives, which is at most 1 with equality iff the last slot has click-through rate zero. A total below one means the price is strictly below what it would be if every lower bid equalled $b^{(j+1)}$ — that is, strictly below GSP.
+> **Reference answer**: Because $w_k=\dfrac{\alpha^{k-1}-\alpha^k}{\alpha^j}$ forms a telescoping sum: interior terms cancel and only $\dfrac{\alpha^j-\alpha^n}{\alpha^j}=1-\dfrac{\alpha^n}{\alpha^j}$ survives, which is at most 1 with equality iff $\alpha^n=0$ (i.e. there are more advertisers than slots, so the $n$-th advertiser gets a fictitious slot with click-through rate zero). Whenever $b^{(j+1)}>0$, a total strictly below one means the price is strictly below what it would be if every lower bid equalled $b^{(j+1)}$ — that is, strictly below GSP.
 
 **6. When all slots are identical, both GSP and VCG raise zero. What is the difference?**
 

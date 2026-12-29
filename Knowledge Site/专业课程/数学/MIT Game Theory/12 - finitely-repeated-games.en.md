@@ -158,7 +158,7 @@ Everything that rewards or punishes lives in the second. The theorem works by sh
 
 ## Stag hunt: rewards need more than one equilibrium
 
-Ball calls this one of the oldest formalised games, discussed by Rousseau in the seventeenth century. Two hunters can each hunt hare (easy, one person suffices) or hunt stag together (which requires both).
+Ball calls this one of the oldest formalised games, discussed by Rousseau in the eighteenth century. Two hunters can each hunt hare (easy, one person suffices) or hunt stag together (which requires both).
 
 | | Hunt stag S | Hunt hare H |
 | --- | --- | --- |
@@ -244,6 +244,6 @@ The equality is tight, and it is worth seeing exactly where: staying on path giv
 
 > **Reference answer**: Because reaching $(S,H)$ from $(H,S)$ requires both players to change action at once, which is not a unilateral deviation. Nash equilibrium constrains only unilateral deviations, so this cell affects nobody's incentive. The one restriction is that it must hold a Nash equilibrium (here $(S,S)$ or $(H,H)$); otherwise that period-1 subgame is not in equilibrium and the profile is not an SPNE.
 
-**6. If the horizon went from 2 to 3, could stag hunt still support a first period that is not an equilibrium?**
+**6. If the game ran for 3 periods instead of 2, could stag hunt still support a first period that is not an equilibrium?**
 
-> **Reference answer**: Yes, and with more instruments. The last period must still pick one of the two Nash equilibria, and the intermediate periods can also carry rewards and punishments. Ball only works $T=1$, but the pattern is the same: as long as the final period has several equilibria to choose from, the punishment signal can be carried all the way back. Supplement: this is a directional judgement; the lecture does not construct the $T=3$ case.
+> **Reference answer**: Yes, and with more instruments. The last period must still pick one of the two Nash equilibria, and the intermediate periods can also carry rewards and punishments. Ball only works the two-period case ($T=1$), but the pattern is the same: as long as the final period has several equilibria to choose from, the punishment signal can be carried all the way back. Supplement: this is a directional judgement; the lecture does not construct the three-period ($T=2$) case.

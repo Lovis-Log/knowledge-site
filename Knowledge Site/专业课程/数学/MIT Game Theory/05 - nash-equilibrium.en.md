@@ -79,17 +79,17 @@ Best responses, one player at a time. Player 1: if the opponent goes to C, C pay
 
 So nothing is ever eliminated and $S^\infty$ holds all four profiles: $CC$, $CR$, $RC$, $RR$, with player 1's letter first.
 
-$CR$ means player 1 at the Red Sox, player 2 at the Celtics. Someone in the room spots the problem immediately: both are losing. Player 1 gets 0 and would get 2 by switching to the Celtics; player 2 gets 0 and would get 1 by switching to the Red Sox. **Both want to move alone.**
+$RC$ means player 1 at the Red Sox, player 2 at the Celtics. Someone in the room spots the problem immediately: both are losing. Player 1 gets 0 and would get 2 by switching to the Celtics; player 2 gets 0 and would get 2 by switching to the Red Sox. **Both want to move alone.**
 
 ### Why it is still rationalizable
 
-Here is the hinge of the lecture. $CR$ survives because it satisfies a weaker condition: given that player 1 believes player 2 will go to R, going to R is indeed optimal (1 beats 0); given that player 2 believes player 1 will go to C, going to C is optimal (1 beats 0).
+Here is the hinge of the lecture. $RC$ survives because it satisfies a weaker condition: given that player 1 believes player 2 will go to R, going to R is indeed optimal (1 beats 0); given that player 2 believes player 1 will go to C, going to C is optimal (1 beats 0).
 
 The two beliefs are mutually inconsistent, but each choice is optimal relative to the belief behind it. Ball puts the point plainly: **rationalizability means the player has an explanation**.
 
 And the explanation can be deepened without limit. Why do you believe she is going to R? Because I believe she believes I am going to R. Why do you believe that? Because... It is the child who keeps asking why, one layer further each time. Rationalizability guarantees the chain never hits a contradiction — if it did, the strategy would already have been eliminated.
 
-Then the cost: **the explanation may exist and still be wrong**. In $CR$, player 1's explanation is "she will go to the Red Sox", and she went to the Celtics. The deeper the chain, the less reason to trust any of it.
+Then the cost: **the explanation may exist and still be wrong**. In $RC$, player 1's explanation is "she will go to the Red Sox", and she went to the Celtics. The deeper the chain, the less reason to trust any of it.
 
 Nash equilibrium adds one clause to that sentence: the explanation must accurately describe what opponents actually do.
 
@@ -399,7 +399,7 @@ Neither story is a theorem. They are what makes the definition credible.
 
 Hide-and-seek has no pure equilibrium but does have a mixed one. Could some stranger game have no equilibrium at all? If so the theory would have nothing to say.
 
-Nash's 1948 result says no: **every finite strategic-form game has at least one mixed-strategy Nash equilibrium**. It may have exactly one, or two, or infinitely many, but never none. Pure equilibria are the degenerate case.
+Nash's 1950 result says no: **every finite strategic-form game has at least one mixed-strategy Nash equilibrium**. It may have exactly one, or two, or infinitely many, but never none. Pure equilibria are the degenerate case.
 
 > **Theorem (Nash existence, 1950)** Every finite strategic-form game has at least one mixed-strategy Nash equilibrium.
 
@@ -420,13 +420,13 @@ Ball does not end by treating the definition as self-evident. It is often called
 3. The three concepts nest in this order, though none of the inclusions need be strict: $DSE\subseteq NE\subseteq S^\infty\subseteq S$. Counting only pure profiles, the Boston game has 0, 2, 4 and 4, respectively. It also has a mixed Nash equilibrium.
 4. The two inclusions are proved differently. $DSE\subseteq NE$ weakens "for all opponent profiles" to "for this one profile". $NE\subseteq S^\infty$ needs induction on elimination rounds, and the inductive hypothesis must cover all players at once, because what determines my survival is what my opponents still have.
 5. Pure-conflict games may have no pure-strategy equilibrium. Mixed strategies fill the gap, with a precise asymmetry: the equilibrium strategy may mix, while deviations need only be checked in pure strategies. Indifference over what you mix is necessary, and sufficient only when everything you mix over is a best response.
-6. My mixing probability in equilibrium is pinned down by my **opponent's** indifference condition, so it encodes his preference gap, not mine. Every finite game has a mixed-strategy equilibrium (Nash 1948).
+6. My mixing probability in equilibrium is pinned down by my **opponent's** indifference condition, so it encodes his preference gap, not mine. Every finite game has a mixed-strategy equilibrium (Nash 1950).
 
 ## Check your understanding
 
-**1. In the Boston game, $CR$ is rationalizable but not a Nash equilibrium. Which clause of the definition does it violate?**
+**1. In the Boston game, $RC$ is rationalizable but not a Nash equilibrium. Which clause of the definition does it violate?**
 
-> **Reference answer**: One player is enough. Under $CR$ player 1 gets 0; holding player 2 at C, player 1 switching to C pays 2, and $2>0$. So player 1 has a strictly profitable unilateral deviation and the definition fails at $i=1$. Player 2 fails too — holding player 1 at R, switching to R pays 2 rather than 0 — but the definition only needs one failure.
+> **Reference answer**: One player is enough. Under $RC$ player 1 gets 0; holding player 2 at C, player 1 switching to C pays 2, and $2>0$. So player 1 has a strictly profitable unilateral deviation and the definition fails at $i=1$. Player 2 fails too — holding player 1 at R, switching to R pays 2 rather than 0 — but the definition only needs one failure.
 
 **2. What happens if the $\ge$ in the definition is replaced by $>$?**
 

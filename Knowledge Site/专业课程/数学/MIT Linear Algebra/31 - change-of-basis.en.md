@@ -217,7 +217,7 @@ This is why diagonalization matters: it writes the transformation as independent
 
 **5. If $B=M^{-1}AM$, what do the columns of $M$ represent in the new basis?**
 
-> **Reference answer**: The columns of $M$ are the coordinates of the new basis vectors expressed in the old basis. If the old basis is $v_1,\dots,v_n$ and the new one is $w_1,\dots,w_n$, column $j$ holds the coefficients of $w_j$ in the old basis. Thus $M$ converts new coordinates to old ones: if $x_{\text{new}}$ holds the coordinates of a vector in the new basis, then $x_{\text{old}}=Mx_{\text{new}}$. The formula $B=M^{-1}AM$ says exactly this: translate new coordinates to old with $M$, apply $A$, and translate back with $M^{-1}$.
+> **Reference answer**: Be careful with the direction: the columns of $M$ are the coordinates of the **new** basis vectors expressed in the **old** basis (not the other way around). If the old basis is $v_1,\dots,v_n$ and the new one is $w_1,\dots,w_n$, column $j$ holds the coefficients of $w_j$ in the old basis. Thus $M$ converts new coordinates to old ones: if $x_{\text{new}}$ holds the coordinates of a vector in the new basis, then $x_{\text{old}}=Mx_{\text{new}}$. The formula $B=M^{-1}AM$ says exactly this: translate new coordinates to old with $M$, apply $A$, and translate back with $M^{-1}$.
 
 ## How this connects to the course
 

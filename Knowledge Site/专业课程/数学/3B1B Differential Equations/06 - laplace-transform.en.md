@@ -230,7 +230,7 @@ On the imaginary axis the Laplace transform is essentially the Fourier transform
 
 **4. Why do poles expose exponential pieces? Illustrate with $\cos t$.**
 
-> **Reference answer**: since $\mathcal{L}\{e^{at}\}=\dfrac{1}{s-a}$ has a pole at $s=a$, each pole location corresponds to one exponential $e^{at}$ in the original. For $\cos t=\dfrac12e^{it}+\dfrac12e^{-it}$, the transform is $\dfrac{\frac{1}{2}}{s-i}+\dfrac{\frac{1}{2}}{s+i}$ with poles at $i$ and $-i$, matching the two exponentials; the coefficients $\dfrac12$ are read off the partial-fraction numerators. Pole positions give the frequencies, residues give the weights.
+> **Reference answer**: since $\mathcal{L}\{e^{at}\}=\dfrac{1}{s-a}$ has a pole at $s=a$, each pole location corresponds to one exponential $e^{at}$ in the original. For $\cos t=\dfrac12e^{it}+\dfrac12e^{-it}$, the transform is $\dfrac{\tfrac{1}{2}}{s-i}+\dfrac{\tfrac{1}{2}}{s+i}$ with poles at $i$ and $-i$, matching the two exponentials; the coefficients $\dfrac12$ are read off the partial-fraction numerators. Pole positions give the frequencies, residues give the weights.
 
 **5. How does the Laplace transform on the imaginary axis differ from the Fourier transform?**
 

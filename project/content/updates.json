@@ -1,6 +1,33 @@
 [
   {
     "date": "2026-12-29",
+    "version": "1.28.0",
+    "features": [],
+    "content": [
+      {
+        "title": "新增工科数学分析两学年期末 A、B 卷及逐题讲解 / Four calculus finals with worked solutions",
+        "href": "/books/campus-mathematical-analysis/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "离散数学期末复习题可逐题收藏 / Save individual discrete math review questions",
+        "href": "/books/campus-discrete-mathematics/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "C++ 复习题目录显示短题名 / C++ review outlines now show question topics",
+        "href": "/books/campus-cpp-programming/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "校订专业课程与精选收录 / Revised course and selected reading notes",
+        "href": "/books/mit-real-analysis/",
+        "kind": "更新 / Updated"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-29",
     "version": "1.27.0",
     "features": [
       {

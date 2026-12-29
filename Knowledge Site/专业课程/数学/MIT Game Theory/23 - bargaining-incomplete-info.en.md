@@ -183,19 +183,19 @@ $$
 
 > **Key takeaway**: **Only people whose cost exceeds the threshold buy.** This is **adverse selection**: you post a price and the customers who show up are exactly the ones most expensive to cover. Below we take $\alpha=0.1$ and $\beta=2$ as a numerical example.
 
-Ball tells the story he tells every year: in the 1990s an airline offered a lifetime unlimited-flying pass, roughly \$200,000 in today's money. The company's arithmetic was that most people do not fly that much. The product was a disaster — one customer bought it and then flew first class around the world almost every day for the rest of his life. The airline ended up in court trying to void the contract.
+Ball tells the story he tells every year: in the 1990s an airline offered a lifetime unlimited-flying pass, roughly 200,000 dollars in today's money. The company's arithmetic was that most people do not fly that much. The product was a disaster — one customer bought it and then flew first class around the world almost every day for the rest of his life. The airline ended up in court trying to void the contract.
 
-The logic is adverse selection: the person willing to pay \$200,000 for unlimited flying is not the average traveller but someone who **loves flying**, which is exactly the person for whom the product is most expensive. For Ball himself the airline would probably have made money; for that customer it lost a fortune.
+The logic is adverse selection: the person willing to pay 200,000 dollars for unlimited flying is not the average traveller but someone who **loves flying**, which is exactly the person for whom the product is most expensive. For Ball himself the airline would probably have made money; for that customer it lost a fortune.
 
 The same logic applies in financial markets. If you hold a mortgage-backed security and someone offers to buy it, the willingness to buy is itself evidence that it is valuable and you are selling too cheap. **Always ask why the other side wants this trade.**
 
 ### Getting the expectation right
 
 > **Pitfall**: Now compute profit. The previous formula was margin times sale probability, but $c$ is no longer a constant, it is a distribution. The classic mistake is to use the **population** average cost; the correct object is the average among **buyers**:
-
-$$
-\pi(p)=\Big(p-\mathbb{E}\big[c\ \big|\ c\ge \frac{p-\alpha}{\beta}\big]\Big)\cdot\Pr\Big(c\ge \frac{p-\alpha}{\beta}\Big).
-$$
+>
+> $$
+> \pi(p)=\Big(p-\mathbb{E}\big[c\ \big|\ c\ge \frac{p-\alpha}{\beta}\big]\Big)\cdot\Pr\Big(c\ge \frac{p-\alpha}{\beta}\Big).
+> $$
 
 > **Derivation** Write $c^\ast=\dfrac{p-\alpha}{\beta}$. Since $c$ is uniform, the conditional expectation is the midpoint:
 >
@@ -228,7 +228,7 @@ The net is $1-\dfrac{1}{2\beta}$. In Ball's words: I raise the price by a dollar
 
 Supplementary: with $\alpha=0.1$ and $\beta=2$, the coefficient is $0.75$. At $p=1$ the threshold is $c^\ast=0.45$, mean buyer cost $0.725$, margin $0.275$, sale probability $0.55$, profit about $0.151$. The optimum is near $p=1.37$, with threshold $0.63$, mean cost $0.82$, sale probability $0.37$ and profit about $0.20$. Raising the price does pay, just far less than "a dollar per sale" would suggest.
 
-### How large β is decides whether the market exists
+### How large $\beta$ is decides whether the market exists
 
 $\beta$ is the sensitivity of value to cost, the slope of the line. It governs how bad adverse selection is:
 
@@ -323,7 +323,7 @@ Separation means $p_L\neq p_H$. Both prices are on-path, so beliefs are pinned: 
 
 > **Reference answer**: Because buyers are not random, they **select in**. At a price $p$, only people with values above $p$ buy, and under interdependent values those are exactly the high-cost people. So the average cost among buyers is strictly above the population average. Using the population average systematically understates cost and overstates profit — Ball notes that firms have historically made precisely this mistake.
 
-**4. As β rises, does adverse selection get worse or milder? Why?**
+**4. As $\beta$ rises, does adverse selection get worse or milder? Why?**
 
 > **Reference answer**: Milder. $\beta$ is the slope of $v$ in $c$: a large $\beta$ means "a bit more value" corresponds to "only a bit more cost", so the composition of buyers is insensitive to price. Algebraically, the effect of price on mean cost is $\dfrac{1}{2\beta}$, decreasing in $\beta$, and the coefficient $1-\dfrac{1}{2\beta}$ approaches 1, the no-adverse-selection benchmark. Conversely, with a small $\beta$, anyone who values the good slightly more is drastically more expensive, and a price rise loses money.
 

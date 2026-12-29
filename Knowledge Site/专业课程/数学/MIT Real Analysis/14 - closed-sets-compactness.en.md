@@ -76,7 +76,7 @@ $$
 \bigcap_{n=1}^{\infty}O_n=\{0\}
 $$
 
-is not open. The reason is sharp: $\dfrac{\inf_n 1}{n}=0$, there is no positive lower bound, and the `min` step has no infinite analogue.
+is not open. The reason is sharp: $\inf_n \dfrac{1}{n}=0$, there is no positive lower bound, and the `min` step has no infinite analogue.
 
 The counterexample returns later — it also shows why "infinite intersection of open sets" and "infinite union of closed sets" both need a finiteness restriction.
 
@@ -91,8 +91,8 @@ Two immediate facts: $\varnothing$ and $X$ are both closed (they are each other'
 > $$
 > E=\{y\in X : d(y,x)>r\}
 > $$
-
-is open.
+>
+> is open.
 
 > **Proof**: Take $y\in E$, so $d(y,x)>r$. Put
 >
@@ -153,10 +153,10 @@ A consequence of the last point: every finite set is closed (a finite union of s
 
 ## Union and intersection rules for closed sets
 
-> **Theorem**: 
-
-- The intersection of **arbitrarily many** closed sets is closed: if $\{C_\alpha\}$ is closed, so is $\bigcap_\alpha C_\alpha$.
-- The union of **finitely many** closed sets is closed: if $C_1,\dots,C_n$ are closed, so is $\bigcup_{i=1}^n C_i$.
+> **Theorem**:
+>
+> - The intersection of **arbitrarily many** closed sets is closed: if $\{C_\alpha\}$ is closed, so is $\bigcap_\alpha C_\alpha$.
+> - The union of **finitely many** closed sets is closed: if $C_1,\dots,C_n$ are closed, so is $\bigcup_{i=1}^n C_i$.
 
 The statements are **exactly dual** to those for open sets: open sets allow arbitrary unions and finite intersections; closed sets allow arbitrary intersections and finite unions.
 
@@ -214,11 +214,11 @@ $$
 
 "Finite" appears in the **conclusion**: however large or awkward the open cover someone hands you, you can always extract finitely many sets that finish the job. That is the power of compactness — it compresses an infinite problem into a finite one.
 
-The two interval pictures contrast compact with non-compact: finitely many overlapping open intervals already cover $[0,1]$, whereas on $(0,1]$ the open cover $U_n=(1/n,1]$ creeps toward $0$ and any finite subcollection has union $U_N=(1/N,1]$, always missing $(0,1/N]$.
+The two interval pictures contrast compact with non-compact: finitely many overlapping open intervals already cover $[0,1]$, whereas on $(0,1]$ the open cover $U_n=\left(\dfrac{1}{n},1\right]$ creeps toward $0$ and any finite subcollection has union $U_N=\left(\dfrac{1}{N},1\right]$, always missing $\left(0,\dfrac{1}{N}\right]$.
 
 ![Two stacked interval-cover pictures: on the closed interval from 0 to 1, four overlapping open intervals U₁ to U₄ together cover the whole interval; on the half-open interval from 0 to 1 (excluding 0, including 1), the nested open cover U₂, U₃ and U_N has left endpoints 1/2, 1/3 and 1/N with right endpoint 1, and the dashed gap marks the stretch from 0 to 1/N (including 1/N) missed by any finite subcollection](/images/pro-math/mit-ra-compact-cover-en.svg)
 
-*Figure: compactness in contrast — any open cover of [0,1] has a finite subcover, while the open cover {Uₙ = (1/n, 1]} of (0,1] has none.*
+*Figure: compactness in contrast — any open cover of $[0,1]$ has a finite subcover, while the open cover $\left\{U_n=\left(\dfrac{1}{n},1\right]\right\}$ of $(0,1]$ has none.*
 
 ### Why compactness is needed
 
@@ -234,7 +234,7 @@ Compactness is exactly the hypothesis that repairs this: **on a compact set ever
 
 ### Boundedness
 
-For each $y\in A$ take the open ball $B_1(y)$. These balls cover $A$ (each point lies in its own ball) and are open.
+If $A=\varnothing$ it is trivially bounded; assume $A\ne\varnothing$. For each $y\in A$ take the open ball $B_1(y)$. These balls cover $A$ (each point lies in its own ball) and are open.
 
 By compactness there are finitely many $y_1,\dots,y_k\in A$ with
 
@@ -359,7 +359,7 @@ Short, but it uses two essential facts: $C$ closed (so the complement is open an
 
 **7. In $\mathbb R$, $[0,1]$ is compact but $(0,1]$ is not. Give an open cover of $(0,1]$ with no finite subcover.**
 
-> **Reference answer**: Take $U_n=(\dfrac{1}{n},1]$ for $n\in\mathbb N$. Each $U_n$ is open in $(0,1]$ (relative to that space). For any $x\in(0,1]$, choose $n>\dfrac{1}{x}$; then $\dfrac{1}{n}<x$, so $x\in U_n$, and the family covers $(0,1]$. Given finitely many $U_{n_1},\dots,U_{n_k}$, let $N=\max n_i$; their union is $U_N=(\dfrac{1}{N},1]$, and $\dfrac{1}{N+1}\in(0,1]$ lies outside it. So no finite subcover exists.
+> **Reference answer**: Take $U_n=\left(\dfrac{1}{n},1\right]$ for $n\in\mathbb N$. Each $U_n$ is open in $(0,1]$ (relative to that space; to use open sets in $\mathbb R$, simply enlarge the right endpoint to $U_n=\left(\dfrac{1}{n},2\right)$, whose intersection with $(0,1]$ is $\left(\dfrac{1}{n},1\right]$). For any $x\in(0,1]$, choose $n>\dfrac{1}{x}$; then $\dfrac{1}{n}<x$, so $x\in U_n$, and the family covers $(0,1]$. Given finitely many $U_{n_1},\dots,U_{n_k}$, let $N=\max n_i$; their union is $U_N=\left(\dfrac{1}{N},1\right]$, and $\dfrac{1}{N+1}\in(0,1]$ lies outside it. So no finite subcover exists.
 
 ## Relation to neighbouring lectures
 

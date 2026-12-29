@@ -50,7 +50,7 @@ The route of the proof is unexpected: it uses metric spaces. Specifically, the s
 | 36:20 | Turning the ODE into a fixed point of an integral operator |
 | 46:47 | Restricting to a closed ball: the constants $R$, $L_1$, $L_2$, $\delta_0$ |
 | 1:11:08 | Defining $M$ and the final $\delta$; beginning the contraction estimate |
-| 1:19:30 | The mean value theorem gives $M|y_1-y_2|$ |
+| 1:19:30 | The mean value theorem gives $M\lvert y_1-y_2\rvert$ |
 
 ## Two tools
 
@@ -68,7 +68,7 @@ One more simple fact is needed: **a closed subset of a complete space is complet
 
 ### Tool two: contractions
 
-**Definition.** Let $(X,d)$ be a metric space and $T:X\to X$. If there is a constant $c<1$ with
+**Definition.** Let $(X,d)$ be a metric space and $T:X\to X$. If there is a constant $0\le c<1$ with
 
 $$
 d\bigl(T(x),T(y)\bigr)\le c\,d(x,y)
@@ -441,7 +441,7 @@ $$
 \le \delta M\,d(y_1,y_2).
 $$
 
-Since $\dfrac{\delta\le1}{2M+1}$,
+Since $\delta\le\dfrac{1}{2M+1}$,
 
 $$
 \delta M\le\frac{M}{2M+1}<\frac12 .

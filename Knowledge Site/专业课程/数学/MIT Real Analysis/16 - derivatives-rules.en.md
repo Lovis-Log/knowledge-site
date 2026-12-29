@@ -263,9 +263,10 @@ The same trick appeared when proving that the product of two convergent sequence
 > g(x_0)\bigl(f(x)-f(x_0)\bigr)-f(x_0)\bigl(g(x)-g(x_0)\bigr).
 > $$
 >
-> Divide term by term:
+> Dividing through by $(x-x_0)\,g(x)g(x_0)$ gives
 >
 > $$
+> \frac{\dfrac{f(x)}{g(x)}-\dfrac{f(x_0)}{g(x_0)}}{x-x_0}
 > =
 > \frac{1}{g(x)}\cdot\frac{f(x)-f(x_0)}{x-x_0}
 > -\frac{f(x_0)}{g(x)g(x_0)}\cdot\frac{g(x)-g(x_0)}{x-x_0}.
@@ -355,12 +356,19 @@ $$
 
 ### The remaining case: zero derivative
 
-If $f'(x_0)=0$, split into two subcases.
+If $f'(x_0)=0$, estimate each $x\ne x_0$ according to whether $y=f(x)$ equals $y_0$:
 
-- **$y=y_0$:** the numerator of the composite difference quotient is $g(y_0)-g(y_0)=0$, so the quotient is identically $0$ and the limit is $0=g'(y_0)\cdot0$.
-- **$y\ne y_0$:** use the factorisation above. The second factor tends to $f'(x_0)=0$; the first factor $\dfrac{g(y)-g(y_0)}{y-y_0}$ is **bounded** near $y_0$ — as $y\to y_0$ with $y\ne y_0$ it tends to the finite number $g'(y_0)$, so taking $\varepsilon=1$ in the definition of the limit keeps it below $|g'(y_0)|+1$ on some punctured neighbourhood of $y_0$. A bounded quantity times one tending to zero tends to $0$.
+- **$y=y_0$:** the numerator of the composite difference quotient is $g(y_0)-g(y_0)=0$, so the quotient is $0$.
+- **$y\ne y_0$:** use the factorisation above. The first factor $\dfrac{g(y)-g(y_0)}{y-y_0}$ is **bounded** near $y_0$ — as $y\to y_0$ with $y\ne y_0$ it tends to the finite number $g'(y_0)$, so taking $\varepsilon=1$ in the definition of the limit keeps it below $|g'(y_0)|+1$ on some punctured neighbourhood of $y_0$.
 
-Both subcases give the limit $0=g'(y_0)f'(x_0)$. $\square$
+By continuity of $f$ at $x_0$, $y=f(x)$ stays in this neighbourhood for $x$ sufficiently close to $x_0$, so in either case we have the unified bound
+
+$$
+\left|\frac{g(f(x))-g(f(x_0))}{x-x_0}\right|
+\le \bigl(|g'(y_0)|+1\bigr)\left|\frac{f(x)-f(x_0)}{x-x_0}\right|\to 0 .
+$$
+
+Hence the limit is $0=g'(y_0)f'(x_0)$. $\square$
 
 **Why not divide by $y-y_0$ from the start?** Because it can happen that $f(x)=f(x_0)$ with $x\ne x_0$, making the denominator zero and the factorisation meaningless. Assuming $f'(x_0)\ne0$ rules this out (a quotient staying away from zero forces $f$ to separate nearby points), and the zero-derivative case is handled separately. This is a standard analytic strategy: **push the technical obstruction aside with an extra hypothesis, then return and patch it**.
 

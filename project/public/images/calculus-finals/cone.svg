@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380"><title>圆锥轴截面是等腰三角形，内切圆的半径垂直于斜边。</title><rect width="640" height="380" rx="14" fill="#fcfaf5"/><g font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle"><path d="M320.00 24.00 L206.86 344.00 L433.14 344.00 L320.00 24.00" stroke="#203c55" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="320" cy="264" r="80" fill="none" stroke="#17658f" stroke-width="3"/>
+<path d="M320.00 24.00 L320.00 344.00" stroke="#17658f" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<path d="M320.00 264.00 L395.42 237.33" stroke="#b14029" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<text x="368" y="281" fill="#b14029">r</text>
+<text x="278" y="169" fill="#203c55">h − r</text>
+<text x="376" y="371" fill="#203c55">R</text>
+<text x="412" y="221" fill="#b14029">切点</text>
+</g></svg>

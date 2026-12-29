@@ -37,7 +37,7 @@ sources:
 | 35:43 | 有正交特征向量但不对称的矩阵 |
 | 41:07 | 让最小二乘解改变的右端向量 |
 
-## 题型一：由可解性反推 m、n、r
+## 题型一：由可解性反推 $m$、$n$、$r$
 
 ### 题目
 
@@ -98,7 +98,11 @@ $$
 
 对应的例子中 $AA^{\mathsf T}$ 的第一行全为零，显然不正定。
 
-> **证明**：$A^{mathsf T}mathbf{y}=mathbf{c}$ 总有解
+## 题型三：$A^{\mathsf T}\mathbf{y}=\mathbf{c}$ 的可解性
+
+在同样条件（$A$ 为 $3\times n$ 且 $r=n<3$）下，讨论 $A^{\mathsf T}\mathbf{y}=\mathbf{c}$ 的解。
+
+> **证明**：$A^{\mathsf T}\mathbf{y}=\mathbf{c}$ 总有解且有无穷多解
 >
 > $A^{\mathsf T}$ 是 $n\times3$。因为 $A$ 的列线性无关，$A^{\mathsf T}$ 的行线性无关，所以
 >
@@ -115,8 +119,8 @@ $$
 > $$
 >
 > 所以只要有一个解，就能加上零空间中的任意向量，得到无穷多个解。
->
-> > 这道题把「行满秩 $\Rightarrow$ 总有解」与「零空间维数 $=m-r$」两条结论合在一起，是典型的综合题。
+
+这道题把「行满秩 $\Rightarrow$ 总有解」与「零空间维数 $=m-r$」两条结论合在一起，是典型的综合题。
 
 
 ## 题型四：矩阵乘法与零空间
@@ -324,7 +328,7 @@ $$
 
 **2. 为什么 $A^{\mathsf T}A$ 可逆而 $AA^{\mathsf T}$ 不正定？**
 
-> **参考答案**：$A$ 是 $3\times n$ 且 $r=n$，列线性无关，所以 $A^{\mathsf T}A$ 是 $n\times n$ 且满秩，可逆；由 $x^{\mathsf T}A^{\mathsf T}Ax=\lVert Ax\rVert^2>0$（$x\ne0$）它还正定。而 $AA^{\mathsf T}$ 是 $3\times3$，秩只有 $r=n<3$，所以奇异，必有零特征值，最多半正定，不可能正定。两者尺寸和秩都不同，不能混用；只有 $A$ 为方阵且可逆时，两者才都可逆并互为转置关系。
+> **参考答案**：$A$ 是 $3\times n$ 且 $r=n$，列线性无关，所以 $A^{\mathsf T}A$ 是 $n\times n$ 且满秩，可逆；由 $x^{\mathsf T}A^{\mathsf T}Ax=\lVert Ax\rVert^2>0$（$x\ne0$）它还正定。而 $AA^{\mathsf T}$ 是 $3\times3$，秩只有 $r=n<3$，所以奇异，必有零特征值，最多半正定，不可能正定。两者尺寸和秩都不同，不能混用；只有 $A$ 为方阵且可逆时，两者才都可逆（且彼此相似：$AA^{\mathsf T}=A(A^{\mathsf T}A)A^{-1}$）。
 
 **3. 若 $v_1-v_2+v_3=0$，$Ax=v_1$ 的解是否唯一？为什么？**
 
@@ -340,7 +344,7 @@ $$
 > $$
 > \lambda_i\mathbf 1^{\mathsf T}x_i=\mathbf 1^{\mathsf T}Ax_i=\mathbf 1^{\mathsf T}x_i,
 > $$
-> 所以 $(\lambda_i-1)\mathbf 1^{\mathsf T}x_i=0$。当 $\lambda_i\ne1$ 时必有 $\mathbf 1^{\mathsf T}x_i=0$，即分量和为零。求稳态系数时把 $u_0=\sum c_ix_i$ 两边取分量和：非 $1$ 项贡献为零，只剩 $c_2\mathbf 1^{\mathsf T}x_2=\mathbf 1^{\mathsf T}u_0$，于是 $c_2=\mathbf 1^{\mathsf T}u_0/\mathbf 1^{\mathsf T}x_2=\dfrac{10}{10}=1$。这避免了真正解方程组求系数。
+> 所以 $(\lambda_i-1)\mathbf 1^{\mathsf T}x_i=0$。当 $\lambda_i\ne1$ 时必有 $\mathbf 1^{\mathsf T}x_i=0$，即分量和为零。求稳态系数时把 $u_0=\sum c_ix_i$ 两边取分量和：非 $1$ 项贡献为零，只剩 $c_2\mathbf 1^{\mathsf T}x_2=\mathbf 1^{\mathsf T}u_0$，于是 $c_2=\dfrac{\mathbf 1^{\mathsf T}u_0}{\mathbf 1^{\mathsf T}x_2}=\dfrac{10}{10}=1$。这避免了真正解方程组求系数。
 
 **5. 最小二乘解为零的充要条件是什么？如何构造这样的 $b$？**
 

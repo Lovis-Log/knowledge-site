@@ -141,7 +141,7 @@ The division of labour: **the simplex method uses standard form**, since it solv
 
 ## Basic feasible solutions and the simplex method
 
-> **Theorem**: If a linear program has an optimal solution, then some **basic feasible solution** is optimal.
+> **Theorem**: If a linear program in standard form has an optimal solution, then some **basic feasible solution** is optimal.
 
 Geometrically, basic feasible solutions are the **vertices** of the feasible region. The bake-sale region is a quadrilateral, and one of its four vertices maximises $20x_1+20x_2$.
 
@@ -226,12 +226,12 @@ $$
 > Chaining the two gives the claim. The whole proof rests on one fact: a non-negative weight times an inequality does not flip it.
 
 **Strong duality (stated; proved next lecture).** If the primal optimum $z^*$ is finite, so is the dual optimum $w^*$, and $z^*=w^*$.
->
+
 **The dual of the dual is the primal.** Put the dual $\min b^Ty$, $A^Ty\ge c$, $y\ge0$ into canonical form (negate to get a maximisation with $\le$), take the dual to get $\min -c^Tx$, $-Ax\ge-b$, $x\ge0$, then negate again to recover the primal. This is where the name comes from.
 
 > **Key takeaway**: The standard form of a linear program is $Ax=b,x\ge0$ and the canonical form is $Ax\le b,x\ge0$; four transformations convert between them, simplex handles standard form, and duality obtains upper bounds from weighted combinations of constraints.
 
-> **Pitfall**: When converting a model, split free variables into differences of two nonnegative variables and split equalities into two inequalities, preserving all sign restrictions and directions; strong duality is not automatic and needs feasibility and boundedness hypotheses.
+> **Pitfall**: When converting a model to standard or canonical form, split free variables into differences of two nonnegative variables, and for canonical form split equalities into two inequalities, preserving all sign restrictions and directions; strong duality is not automatic and needs feasibility and boundedness hypotheses.
 
 ## What this lecture establishes
 

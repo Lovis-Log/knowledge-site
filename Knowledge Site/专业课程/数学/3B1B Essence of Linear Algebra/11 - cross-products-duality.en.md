@@ -46,7 +46,7 @@ Four steps:
 
 ## Duality recap
 
-The previous chapter's core result:
+Chapter 9's core result:
 
 > Any linear map from a space to the number line corresponds to a unique vector in that space, such that applying the map and dotting with that vector are the same operation.
 

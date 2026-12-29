@@ -86,10 +86,10 @@ $$
 So the two numbers are
 
 $$
-m \pm \sqrt{m^2 - p}.
+m \pm \sqrt{m^2 - p}
 $$
 
-That is fact three. It is a rewrite of the difference-of-squares identity, easy to re-derive if forgotten.
+(if $m^2 < p$, the square root yields a conjugate pair of complex eigenvalues $m \pm i\sqrt{p-m^2}$). That is fact three. It is a rewrite of the difference-of-squares identity, easy to re-derive if forgotten.
 
 ## How to use it
 
@@ -159,7 +159,7 @@ $$
 a\sigma_x + b\sigma_y + c\sigma_z
 $$
 
-with $a^2+b^2+c^2=1$. Its trace is still 0 and its determinant is still $-1$, so its eigenvalues are again $\pm1$.
+with real numbers $a^2+b^2+c^2=1$. Its trace is still 0 and its determinant is still $-1$, so its eigenvalues are again $\pm1$.
 
 **That is where the trick really pays off**: computing the characteristic polynomial of such a combination is laborious, while "trace 0, determinant $-1$" is visible at a glance.
 

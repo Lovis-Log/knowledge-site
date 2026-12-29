@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380"><title>球的大圆截面中内接一个矩形，从球心连到矩形右上角得到半径。</title><rect width="640" height="380" rx="14" fill="#fcfaf5"/><g font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle"><circle cx="320" cy="190" r="170" fill="none" stroke="#17658f" stroke-width="3"/>
+<path d="M184.00 88.00 L456.00 88.00 L456.00 292.00 L184.00 292.00 L184.00 88.00" stroke="#17658f" stroke-width="3" stroke-linejoin="round" fill="#d8eaf3"/>
+<path d="M320.00 190.00 L456.00 88.00" stroke="#b14029" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<path d="M320.00 190.00 L456.00 190.00" stroke="#203c55" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<text x="379" y="128" fill="#b14029">R</text>
+<text x="508" y="148" fill="#203c55">半高</text>
+<text x="388" y="221" fill="#203c55">底半径</text>
+<text x="298" y="198" fill="#203c55">O</text>
+</g></svg>

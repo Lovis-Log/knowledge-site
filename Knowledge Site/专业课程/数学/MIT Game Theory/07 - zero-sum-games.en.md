@@ -20,7 +20,7 @@ sources:
 
 Every solution concept so far rests on "form a belief, then best-respond", with the belief supplied from outside. This lecture takes a different road: never mind what the opponent will do, ask **what can I guarantee**. The road is narrow — it only works for zero-sum games — but it runs a long way, all the way to a striking theorem.
 
-Zero-sum means **interests in complete conflict**: one player gains a unit exactly when the other loses one, so payoffs sum to zero. Ball stresses at the outset that "gain" and "loss" refer to utility, not money. Chess and checkers are the standard examples (assuming players care only about winning): win 1, lose −1, draw 0. Monetary exchange can also be zero-sum, but only under two conditions: **no money enters or leaves** (if someone's parents hand us cash mid-negotiation, it stops being zero-sum), and **both players are risk neutral**. The second is easy to miss: if both are risk averse, a "fair" bet can reduce both players' expected utility, so money is conserved while utility is not, and the game is no longer zero-sum. Risk neutrality here means precisely that the von Neumann–Morgenstern utility of money is linear, making you indifferent between $10 for sure and a lottery paying 0 or 20 with equal probability.
+Zero-sum means **interests in complete conflict**: one player gains a unit exactly when the other loses one, so payoffs sum to zero. Ball stresses at the outset that "gain" and "loss" refer to utility, not money. Chess and checkers are the standard examples (assuming players care only about winning): win 1, lose −1, draw 0. Monetary exchange can also be zero-sum, but only under two conditions: **no money enters or leaves** (if someone's parents hand us cash mid-negotiation, it stops being zero-sum), and **both players are risk neutral**. The second is easy to miss: if both are risk averse, a "fair" bet can reduce both players' expected utility, so money is conserved while utility is not, and the game is no longer zero-sum. Risk neutrality here means precisely that the von Neumann–Morgenstern utility of money is linear, making you indifferent between 10 dollars for sure and a lottery paying 0 or 20 with equal probability.
 
 Historically, zero-sum games were the **first** games studied, by mathematicians motivated by chess and checkers. Economists arrived later, and most economic settings are not zero-sum — Ball quotes the politician's line that "this is not a zero-sum game, there is some arrangement that makes us both better off". So today the course steps backwards to lay the earliest foundation. The foundation is elegant: clean conclusions, short proofs, and a payoff at the end that explains why bluffing is rational.
 
@@ -54,6 +54,8 @@ Ball notes that this looks like one equation but is really a **family** of equat
 Hence the convention. Set $u=u_1$ and record **only that number** from now on. Each cell of the strategic-form matrix drops from two numbers to one, and that number carries a double meaning: it is player 1's gain and simultaneously player 2's loss. Ball is careful here: a high $u$ is good for player 1 and bad for player 2, so the same number means opposite things to the two of them.
 
 Two scope restrictions also matter. Everything today happens in **finite** two-player strategic-form games. Finiteness is technical and many results extend beyond it, but **two players** is essential — with three or more players, even pairwise-opposed interests behave quite differently, and none of today's conclusions carry over. Restricting attention to the strategic form is a modelling choice: chess is naturally an extensive-form game, but any extensive form can be reduced to a strategic form, and today we assume that reduction has been done.
+
+Hence "each player maximises their own utility" turns in a zero-sum game into "player 1 maximises $u$ and player 2 minimises $u$". This asymmetry is not a modelling choice but a direct consequence of the zero-sum assumption, and every min and max that follows comes from it.
 
 Worth keeping one counterexample in mind, because it shows how strong the assumption is: the prisoner's dilemma is not zero-sum. Both stay mum gives $(2,2)$, both fink gives $(0,0)$; the sums are 4 and 0. That is exactly why cooperation can improve both players there, and why it cannot in a zero-sum game, where one player's gain is by construction the other's loss.
 
@@ -231,10 +233,10 @@ $$
 > \mathrm{WG}(\sigma_1)\;<\;\mathrm{WG}(\sigma_1^\ast)=v .
 > $$
 >
-> Also $\mathrm{WG}(\sigma_1)\le u(\sigma_1,\sigma_2)$ (the worst case is no better than the realised payoff) and $\mathrm{WG}(\sigma_1^\ast)\le u(\sigma_1^\ast,\sigma_2)$. Chaining the three:
+> On the other hand, because $(\sigma_1,\sigma_2)$ is a Nash equilibrium, $\sigma_2$ minimises $u(\sigma_1,\cdot)$ given $\sigma_1$, so $u(\sigma_1,\sigma_2)=\min_{\sigma_2'}u(\sigma_1,\sigma_2')=\mathrm{WG}(\sigma_1)$; meanwhile, by the definition of $\mathrm{WG}$, $\mathrm{WG}(\sigma_1^\ast)\le u(\sigma_1^\ast,\sigma_2)$. Chaining the three:
 >
 > $$
-> u(\sigma_1,\sigma_2)\;\ge\;\mathrm{WG}(\sigma_1)\;<\;\mathrm{WG}(\sigma_1^\ast)\;\le\;u(\sigma_1^\ast,\sigma_2),
+> u(\sigma_1,\sigma_2)\;=\;\mathrm{WG}(\sigma_1)\;<\;\mathrm{WG}(\sigma_1^\ast)\;\le\;u(\sigma_1^\ast,\sigma_2),
 > $$
 >
 > so $u(\sigma_1^\ast,\sigma_2)>u(\sigma_1,\sigma_2)$: player 1 has a strictly profitable deviation, contradicting equilibrium. Hence equilibrium strategies are security strategies, and the argument for $\sigma_2$ is symmetric.

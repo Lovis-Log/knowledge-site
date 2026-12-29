@@ -134,8 +134,10 @@ Can the firms do better than the Nash equilibrium? Yes. If they cared only about
 > $$
 > q^{M}=\frac{1-c}{2n},
 > $$
+>
+> so that total output is exactly $Q^{M}$.
 
-so that total output is exactly $Q^{M}$. Ball notes that an even split is natural but not the only option: any shares summing to $Q^{M}$ will do. In the extreme, one firm could produce all of $Q^{M}$ and the rest nothing, but that hardly looks like a functioning cartel — "you all produce zero and I produce everything" is not a proposal anyone accepts, which is why real cartels split. Note that $q^{M}$ is strictly below $q^{NE}$: for $n\ge2$, $2n>n+1$, hence $\dfrac{1}{2n}<\dfrac{1}{n+1}$. Everyone produces a little less, the price is higher, and every firm earns strictly more.
+Under this even split each firm produces $q^{M}=\dfrac{1-c}{2n}$, summing to $Q^{M}$. Ball notes that an even split is natural but not the only option: any shares summing to $Q^{M}$ will do. In the extreme, one firm could produce all of $Q^{M}$ and the rest nothing, but that hardly looks like a functioning cartel — "you all produce zero and I produce everything" is not a proposal anyone accepts, which is why real cartels split. Note that $q^{M}$ is strictly below $q^{NE}$: for $n\ge2$, $2n>n+1$, hence $\dfrac{1}{2n}<\dfrac{1}{n+1}$. Everyone produces a little less, the price is higher, and every firm earns strictly more.
 
 So why is this not a Nash equilibrium? Ball frames the puzzle sharply: we just maximised the **sum**, but an individual firm does not care about the sum. Given that everyone else produces $q^{M}$, raising my output a little increases my revenue while lowering the price only slightly — and that small loss is shared by everybody. My private gain exceeds the share of the loss I bear. In the earlier language, I create a negative externality and do not internalise it. The sum falls; I rise.
 
@@ -282,7 +284,7 @@ The second condition is the interesting one: it requires that even the best devi
 
 > **Pitfall**: One easily missed detail: a one-shot deviation in state $s$ actually traces the path "deviate today, still in $s$ tomorrow (producing $q^s$ as the strategy says), back to $c$ the day after, then $c$ forever", i.e. $s,s,c,c,c,\dots$. That path is complicated, yet the formula contains only $\delta v_s$. The reason is that $v_s$ already folds in "in $s$ today, in $s$ tomorrow, in $c$ afterwards". The value function means you never track the whole path, only which state you reach tomorrow.
 
-If $q^{c}=q^{M}$ and $q^{s}=q^{NE}$, the condition $v_s\ge g(q^{NE})$ in state $s$ is in fact satisfied automatically: $q^{NE}$ is a best response, so $g(q^{NE})=f(q^{NE})$, and $v_s=(1-\delta)f(q^{NE})+\delta f(q^{M})\ge f(q^{NE})$. The binding condition is the one in state $c$: substituting $v_s$ gives $\delta\ge\dfrac{g(q^{M})-f(q^{M})}{f(q^{M})-f(q^{NE})}=\dfrac{g_0}{l_0}$ with $g_0=g(q^{M})-f(q^{M})$ and $l_0=f(q^{M})-f(q^{NE})$, and this ratio exceeds 1 ($\dfrac{\dfrac{1}{64}}{\dfrac{1}{72}}=\dfrac{9}{8}$ when $n=2$, $c=0$), so a one-period return to Nash is too mild a punishment and no amount of patience sustains $q^{M}$. For carrot and stick to work with $q^{c}=q^{M}$, the state-$s$ and state-$c$ conditions must hold together; taking $q^{s}$ harsher than $q^{NE}$, the state-$s$ condition reads $\delta\ge\dfrac{g(q^{s})-f(q^{s})}{f(q^{M})-f(q^{s})}$. The real value of the design is that the punishment need not be permanent, which is closer to observed behaviour.
+If $q^{c}=q^{M}$ and $q^{s}=q^{NE}$, the condition $v_s\ge g(q^{NE})$ in state $s$ is in fact satisfied automatically: $q^{NE}$ is a best response, so $g(q^{NE})=f(q^{NE})$, and $v_s=(1-\delta)f(q^{NE})+\delta f(q^{M})\ge f(q^{NE})$. The binding condition is the one in state $c$: substituting $v_s$ gives $\delta\ge\dfrac{g(q^{M})-f(q^{M})}{f(q^{M})-f(q^{NE})}=\dfrac{g_0}{l_0}$ with $g_0=g(q^{M})-f(q^{M})$ and $l_0=f(q^{M})-f(q^{NE})$, and this ratio exceeds 1 ($\dfrac{\tfrac{1}{64}}{\tfrac{1}{72}}=\dfrac{9}{8}$ when $n=2$, $c=0$), so a one-period return to Nash is too mild a punishment and no amount of patience sustains $q^{M}$. For carrot and stick to work with $q^{c}=q^{M}$, the state-$s$ and state-$c$ conditions must hold together; taking $q^{s}$ harsher than $q^{NE}$, the state-$s$ condition reads $\delta\ge\dfrac{g(q^{s})-f(q^{s})}{f(q^{M})-f(q^{s})}$. The real value of the design is that the punishment need not be permanent, which is closer to observed behaviour.
 
 ## What this lecture establishes
 
@@ -301,7 +303,7 @@ If $q^{c}=q^{M}$ and $q^{s}=q^{NE}$, the condition $v_s\ge g(q^{NE})$ in state $
 
 **2. Starting from $q^{NE}=\dfrac{1-c}{n+1}$, where does $p^{NE}=c+\dfrac{1-c}{n+1}$ come from?**
 
-> **Reference answer**: Total output is $Q^{NE}=\dfrac{n(1-c)}{n+1}$ and the price is $1-Q^{NE}$. Add and subtract $c$: $1-Q^{NE}=c+\big[(1-c)-n\dfrac{1-c}{n+1}\big]=c+(1-c)\big[1-\dfrac{n}{n+1}\big]=c+\dfrac{1-c}{n+1}$. The reading is cost plus a markup of $\dfrac{1}{n+1}$, falling in $n$. Profit per firm is output times markup, $(\dfrac{1-c}{n+1})^{2}$.
+> **Reference answer**: Total output is $Q^{NE}=\dfrac{n(1-c)}{n+1}$ and the price is $1-Q^{NE}$. Add and subtract $c$: $1-Q^{NE}=c+\big[(1-c)-n\dfrac{1-c}{n+1}\big]=c+(1-c)\big[1-\dfrac{n}{n+1}\big]=c+\dfrac{1-c}{n+1}$. The reading is cost plus a markup of $\dfrac{1-c}{n+1}$, falling in $n$. Profit per firm is output times markup, $(\dfrac{1-c}{n+1})^{2}$.
 
 **3. Why does state $NE$ need no deviation check while state $M$ does?**
 

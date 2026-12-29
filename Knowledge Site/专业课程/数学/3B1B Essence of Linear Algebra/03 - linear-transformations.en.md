@@ -153,7 +153,7 @@ $$
 \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}.
 $$
 
-A shear looks like pushing a stack of paper sideways: horizontal lines stay horizontal, vertical lines tilt, and the further right you go the further they lean.
+A shear looks like pushing a stack of paper sideways: horizontal lines stay horizontal, every vertical line tilts by the same angle (staying parallel), and the higher up you go the further right points are pushed.
 
 Drag the landings of $\hat{\imath}$ and $\hat{\jmath}$ or switch the rotation, shear, and singular presets to see the whole grid deform while staying parallel and evenly spaced, and read off the two columns and signed area.
 
@@ -173,7 +173,7 @@ Those two moves determine the entire transformation. Nothing else is needed.
 
 What if the two landing spots are **linearly dependent** — say the second column is a multiple of the first?
 
-Recall the previous chapter: two collinear vectors span only a line. Since the whole plane is governed by these two directions, every point is crushed onto that line.
+Recall the previous chapter: two collinear vectors span only a line (or just the origin if both columns are zero). Since the whole plane is governed by these two directions, every point is crushed onto that line (or onto the origin).
 
 Geometrically: **two-dimensional space collapses into one dimension**.
 
@@ -213,4 +213,4 @@ This reappears when determinants arrive: a zero determinant is precisely the alg
 
 **5. If the matrix's two columns are linearly dependent, what happens geometrically, and why?**
 
-> **Reference answer**: the whole plane is flattened onto a single line through the origin. The columns are the images of the basis vectors, so collinear columns mean only one independent direction survives after the map; the image of $x\hat{\imath}+y\hat{\jmath}$ lies on that line. This is also the geometric reason such a map is not invertible: flattening destroys information that cannot be recovered.
+> **Reference answer**: the whole plane is flattened onto a single line through the origin (or onto the origin alone if both columns are zero). The columns are the images of the basis vectors, so collinear columns mean at most one independent direction survives after the map; the image of $x\hat{\imath}+y\hat{\jmath}$ lies on that line (or at the origin). This is also the geometric reason such a map is not invertible: flattening destroys information that cannot be recovered.

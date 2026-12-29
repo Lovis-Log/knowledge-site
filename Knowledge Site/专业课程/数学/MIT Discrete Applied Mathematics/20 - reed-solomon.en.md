@@ -87,7 +87,7 @@ $$
 
 All arithmetic is in $\mathbb F_q$. For $q=13$, for instance, $27\bmod13=1$, so entries never grow without bound.
 
-This is a **Vandermonde matrix**: each column holds the powers of one evaluation point. Since the points are distinct, it has full column rank. The codeword of $m$ is $mG$, whose $i$-th entry is exactly $p(\alpha_i)$.
+This is a **Vandermonde matrix**: each column holds the powers of one evaluation point. Since the points are distinct, it has full row rank (rank $k$, with any $k$ columns forming an invertible $k\times k$ submatrix). The codeword of $m$ is $mG$, whose $i$-th entry is exactly $p(\alpha_i)$.
 
 ## Minimum distance: $n-k+1$
 
@@ -194,9 +194,7 @@ $$
 
 unknowns and $n$ equations. At the critical rate $n=k+2e$, there is **one more unknown than equation**.
 
-A homogeneous system with more unknowns than equations has a nonzero solution. Because the generator matrix is a full-rank Vandermonde matrix, one shows these equations also have full rank, so the solution space is exactly one-dimensional.
-
-To pin down the scale, use the leading coefficient of $f$: if exactly $e$ errors occurred, $\deg f=e$, so normalize $f_e=1$. The solution is then unique.
+A homogeneous system with more unknowns than equations has a nonzero solution, and any nonzero solution must have $f\not\equiv0$ (otherwise $q$ vanishes at all $n>k+e-1$ points, forcing $q\equiv0$). When exactly $e$ errors occurred, one shows these equations have full rank and a one-dimensional solution space; then $\deg f=e$, and normalizing $f_e=1$ uniquely determines $(q,f)$.
 
 Finally,
 
@@ -208,9 +206,7 @@ and polynomial division recovers the message coefficients.
 
 ### When fewer than $e$ errors occur
 
-The normalization assumed $l=e$. If fewer errors occurred, $\deg f<e$ and $f_e=0$, so normalizing $f_e=1$ fails.
-
-One fix is to try $l=0,1,\dots,e$ in turn and check consistency; another is to use a more refined algorithm (Berlekamp–Massey or the Euclidean algorithm) that determines the actual degree. The linear-algebra method is conceptually simple but not the most efficient.
+The uniqueness above assumed $l=e$. If $l<e$, multiplying the true pair $(pf_0,f_0)$ by any polynomial $h(x)$ of degree at most $e-l$ still yields a solution within the degree bounds, so the solution space has dimension $e-l+1>1$ and normalizing $f_e=1$ still has solutions but no longer uniquely. Remarkably, for any two nonzero solutions $(q_1,f_1)$ and $(q_2,f_2)$, the polynomial $q_1f_2-q_2f_1$ has degree at most $k+2e-1<n$ yet vanishes at all $n$ evaluation points, so it is identically zero and $\dfrac{q_1}{f_1}=\dfrac{q_2}{f_2}=p(x)$: any nonzero solution (in particular any solution with $f_e=1$) still recovers the same $p(x)$. One may also try $l=0,1,\dots,e$ in turn, or use Berlekamp–Massey or the Euclidean algorithm for greater efficiency.
 
 ## Concatenated codes: making RS practical
 
@@ -248,7 +244,7 @@ $$
 1-\sum_{j=0}^{3}\binom{19}{j}(0.1)^j(0.9)^{19-j}\approx0.115 .
 $$
 
-Let $p$ be that block probability. The number of blocks beyond the inner code’s guarantee is $X\sim\operatorname{Bin}(256,p)$, with mean about 29.44. The outer code guarantees correction of up to 53 byte errors, so the overall decoding failure probability is bounded by $\Pr(X\ge54)=\sum_{j=54}^{256}\binom{256}{j}p^j(1-p)^{256-j}\approx7.9\times10^{-6}$. The lecture gives $10^{-60}$ at 59:07. The stated parameters do not reproduce that figure.
+Let $p$ be that block probability. The number of blocks beyond the inner code’s guarantee is $X\sim\operatorname{Bin}(256,p)$, with mean about 29.44. The outer code guarantees correction of up to 53 byte errors, so the overall decoding failure probability is bounded by $\Pr(X\ge54)=\sum_{j=54}^{256}\binom{256}{j}p^j(1-p)^{256-j}\approx7.9\times10^{-6}$. The lecture quotes $10^{-60}$ in this estimate. The stated parameters do not reproduce that figure.
 
 The cost is bandwidth: 1200 bits become 4864, about a factor of four. Shannon's capacity $1-H(0.1)\approx0.53$ says an ideal code would need only about a factor of two. Being within a factor of two was good enough in the 1970s, and RS codes stayed in service for decades — in CDs, DVDs, deep-space links, and QR codes.
 
@@ -259,9 +255,9 @@ The cost is bandwidth: 1200 bits become 4864, about a factor of four. Shannon's 
 ## What this lecture establishes
 
 - An RS codeword is a degree-$\le k-1$ polynomial evaluated at $n\le q$ distinct points.
-- It is linear, with a full-column-rank Vandermonde generator matrix.
+- It is linear, with a full-row-rank (rank-$k$) Vandermonde generator matrix.
 - A nonzero polynomial has at most $k-1$ roots, so $d=n-k+1$; RS codes meet the Singleton bound and are MDS.
-- They correct $\lfloor\dfrac{n-k}{2\rfloor}$ symbol errors.
+- They correct $\left\lfloor\dfrac{n-k}{2}\right\rfloor$ symbol errors.
 - The decoding theorem uses the error locator $f=\prod(x-i_j)$ and $q=pf$, giving $q(i)=r_if(i)$ at every point.
 - These identities are linear in the coefficients; with one more unknown than equation, normalizing $f_e=1$ yields a unique solution, and $p=\dfrac{q}{f}$.
 - With the $(19,8,7)$ inner code and independent 10% bit errors, the binomial probability of exceeding the correction guarantee bounds the overall decoding failure probability by about $7.9\times10^{-6}$.
@@ -292,15 +288,15 @@ The cost is bandwidth: 1200 bits become 4864, about a factor of four. Shannon's 
 
 **3. Why is the generator matrix Vandermonde, and why is it full rank?**
 
-> **Reference answer**: Row $j$ lists the values of $x^j$ at the evaluation points, $(1^j,2^j,\dots,(n-1)^j)$ in this lecture's ordering. Stacking the rows, each column holds increasing powers of one point — the Vandermonde structure.
+> **Reference answer**: Row $j$ ($j=0,\dots,k-1$) lists the values of $x^j$ at the evaluation points, $(0^j,1^j,2^j,\dots,(n-1)^j)$ in this lecture's ordering (with $0^0=1$). Stacking the rows, each column holds increasing powers of one point — the Vandermonde structure.
 >
-> It has full column rank because the Vandermonde determinant of any $k$ distinct points is
+> It has full row rank (rank $k$) because the Vandermonde determinant of any $k$ columns is
 >
 > $$
 > \prod_{i<j}(\alpha_j-\alpha_i)\ne0 .
 > $$
 >
-> Hence values at any $k$ distinct points are linearly independent and the rank is $k$. This is precisely why the evaluation points must be distinct.
+> Hence the $k$ rows are linearly independent and the rank is $k$. This is precisely why the evaluation points must be distinct.
 
 **4. In the decoding theorem, how are $f$ and $q$ defined, and why does $q(i)=r_if(i)$ hold at every point?**
 
@@ -315,11 +311,9 @@ The cost is bandwidth: 1200 bits become 4864, about a factor of four. Shannon's 
 
 **5. The system has $k+2e+1$ unknowns but only $n=k+2e$ equations. Why is the solution still unique?**
 
-> **Reference answer**: A homogeneous system with more unknowns than equations always has a nonzero solution, and here the solution space has dimension at least one. The equations have full rank, so the space is exactly one-dimensional: every solution is a scalar multiple of one nonzero solution.
+> **Reference answer**: A homogeneous system with more unknowns than equations always has a nonzero solution, and any nonzero solution has $f\not\equiv0$. When exactly $e$ errors occurred, the equations have full rank and the solution space is one-dimensional — every solution is a scalar multiple of $(pf_0,f_0)$ — so normalizing $f_e=1$ pins down the unique solution.
 >
-> Multiplying both $f$ and $q$ by a constant leaves $q(i)=r_if(i)$ unchanged, so a scale must be fixed externally. When exactly $e$ errors occurred, $\deg f=e$ and $f_e\ne0$; normalizing $f_e=1$ fixes the multiple and makes the solution unique.
->
-> If fewer than $e$ errors occurred, $f_e=0$ and this normalization fails, so one tries each $l$ or uses Berlekamp–Massey.
+> If fewer than $e$ errors occurred ($l<e$), the solution space has dimension $e-l+1$ and normalizing $f_e=1$ is no longer unique (multiplying by any monic degree-$(e-l)$ polynomial works), yet every nonzero solution still yields the same quotient $p(x)=\dfrac{q(x)}{f(x)}$; in practice one may also try each $l$ or use Berlekamp–Massey.
 
 **6. Why does a single RS code fail at a 10% bit error rate? How does concatenation fix it?**
 
@@ -331,13 +325,13 @@ The cost is bandwidth: 1200 bits become 4864, about a factor of four. Shannon's 
 >
 > An RS code corrects a fraction $\dfrac{n-k}{2n}<\dfrac{1}{2}$ of symbols; for the example, $\dfrac{53}{256}\approx0.207$. Since $0.57$ far exceeds $0.207$, the outer code is overwhelmed.
 >
-> Concatenation protects each byte with a 19-bit block whose inner code can correct up to three bit errors. The chance that a block exceeds this guarantee is about 11.5%. For 256 independent blocks, use the binomial tail in the Effects section to bound the chance of exceeding the outer code’s correction budget of 53 bytes.
+> Concatenation protects each byte with a 19-bit block whose inner code can correct up to three bit errors. The chance that a block exceeds this guarantee is about 11.5%. For 256 independent blocks, use the binomial tail in the Performance section to bound the chance of exceeding the outer code’s correction budget of 53 bytes.
 
 **7. RS codes attain the Singleton bound (MDS). Why do they still fall short of Shannon capacity?**
 
 > **Reference answer**: The two bounds optimize different things. The Singleton bound $d\le n-k+1$ fixes $n$ and $k$ and asks for the largest possible distance at that length and dimension; RS codes attain it and are optimal in that sense.
 >
-> Shannon capacity asks a different question: as $n\to\infty$ with a growing alphabet, what is the largest **rate** at which reliable communication is possible? Attaining capacity needs $q$ growing with $n$ and very long codes, while RS codes require $n\le q$; in the classical construction $q$ and $n$ are comparable and decoding cost grows with $n$, so capacity is out of reach. Concatenation narrows the gap to a constant factor; turbo, LDPC, and polar codes close it.
+> Shannon capacity asks a different question: over a **fixed binary alphabet** $\{0,1\}$, as block length $n\to\infty$, what is the largest **rate** at which reliable communication is possible? RS codes require field size $q\ge n$ growing with $n$; when each symbol is sent as $\log_2 q$ bits over an independent binary symmetric channel, the per-symbol error probability $1-(1-p)^{\log_2 q}\to 1$ as $q\to\infty$, so bare RS codes cannot approach binary Shannon capacity. Concatenation narrows the gap to a constant factor; turbo, LDPC, and polar codes close it.
 
 **8. Why can the inner code be decoded by table lookup? What did that mean for 1977 hardware?**
 

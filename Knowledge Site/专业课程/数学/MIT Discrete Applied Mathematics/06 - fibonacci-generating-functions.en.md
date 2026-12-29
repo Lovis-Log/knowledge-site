@@ -16,7 +16,7 @@ sources:
 
 ## What this lecture is for
 
-The previous lecture counted Catalan numbers with generating functions. This one turns the method into a **translation machine**: on one side sit combinatorial objects, on the other formal power series. Union, size-additive concatenation and sequences become addition, multiplication and $\dfrac{1}{1-A}$.
+Lecture 4 counted Catalan numbers via Dyck paths, and the previous lecture introduced generating functions with addition, multiplication and differentiation. This one turns the method into a **translation machine**: on one side sit combinatorial objects, on the other formal power series. Union, size-additive concatenation and sequences become addition, multiplication and $\dfrac{1}{1-A}$.
 
 With the machine in hand we attack a classical question: how many dot-and-dash messages of length $n$ are there? The answer is a Fibonacci number. Then we push one step further — **how large is the $n$-th Fibonacci number?** The generating function yields a closed formula, and the formula yields an information rate.
 
@@ -327,7 +327,7 @@ $$
 Choose the $k$ positions of the dashes among $n-k$ slots; the rest are dots. This gives $\binom{n-k}{k}$ messages, and summing over $k$:
 
 $$
-f_n=\sum_{k=0}^{\lfloor \frac{n}{2\rfloor}}\binom{n-k}{k}.
+f_n=\sum_{k=0}^{\lfloor \frac{n}{2}\rfloor}\binom{n-k}{k}.
 $$
 
 Two independent routes meet at the same identity — a typical sanity check in combinatorics.
@@ -373,7 +373,7 @@ Two independent routes meet at the same identity — a typical sanity check in c
 
 **5. Prove $f_n=\sum_k\binom{n-k}{k}$ by counting the same set two ways.**
 
-> **Reference answer**: On one hand, the number of dot-and-dash messages of length $n$ is $f_n$ by definition. On the other hand, classify by the number of dashes $k$: the dashes occupy $2k$ units, the remaining $n-2k$ units are dots, so there are $n-k$ symbols; choosing which $k$ of them are dashes gives $\binom{n-k}{k}$ messages. Summing over $0\le k\le\lfloor \dfrac{n}{2\rfloor}$ counts the same set, so the two expressions are equal.
+> **Reference answer**: On one hand, the number of dot-and-dash messages of length $n$ is $f_n$ by definition. On the other hand, classify by the number of dashes $k$: the dashes occupy $2k$ units, the remaining $n-2k$ units are dots, so there are $n-k$ symbols; choosing which $k$ of them are dashes gives $\binom{n-k}{k}$ messages. Summing over $0\le k\le\left\lfloor \dfrac{n}{2}\right\rfloor$ counts the same set, so the two expressions are equal.
 
 **6. Read off the recurrence and initial values from $B(x)=\dfrac{1-x^2}{1-x^2-2x^3}$, and explain why $b_2=0$ while $b_0=1$.**
 
@@ -381,6 +381,6 @@ Two independent routes meet at the same identity — a typical sanity check in c
 
 ## Relation to neighbouring lectures
 
-The previous lecture obtained $C(x)=1+xC(x)^2$ twice for Catalan numbers, once by decomposing full binary trees and once by decomposing Dyck paths. This lecture pushes the same language to linear recurrences, extracting closed formulas and growth rates.
+The previous lecture introduced generating functions via addition, multiplication and differentiation. This lecture adds the sequence operation and pushes the same language to linear recurrences, extracting closed formulas and growth rates.
 
 The next lecture applies generating functions to Catalan numbers: solving the recurrence gives $C(x)=\dfrac{1-\sqrt{1-4x}}{2x}$, and the binomial theorem turns it into $C_n=\dfrac{1}{n+1}\binom{2n}{n}$. After that the course turns to probability, where generating functions reappear as moment-generating functions.

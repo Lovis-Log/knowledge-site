@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380"><title>旋转轴在圆盘左侧。从轴到截线的近端与远端分别给出内半径与外半径。</title><rect width="640" height="380" rx="14" fill="#fcfaf5"/><g font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle"><circle cx="386" cy="185" r="130" fill="none" stroke="#17658f" stroke-width="3"/>
+<path d="M100.00 22.00 L100.00 356.00" stroke="#203c55" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<text x="53" y="56" fill="#203c55">x = −b</text>
+<path d="M100.00 185.00 L386.00 185.00" stroke="#203c55" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<text x="198" y="173" fill="#203c55">b</text>
+<path d="M282.00 107.00 L490.00 107.00" stroke="#b14029" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<path d="M100.00 107.00 L282.00 107.00" stroke="#b87920" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<text x="190" y="95" fill="#b87920">b − s</text>
+<text x="386" y="94" fill="#b14029">2s</text>
+<text x="386" y="213" fill="#203c55">O</text>
+<text x="396" y="352" fill="#203c55">圆盘截面</text>
+</g></svg>

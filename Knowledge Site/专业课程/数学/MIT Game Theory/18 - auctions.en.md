@@ -274,9 +274,7 @@ The trade-off is unchanged: raising $b_1$ lowers the first factor (less surplus 
 > \beta'(v)G(v)+\beta(v)g(v)=v\,g(v).
 > $$
 >
-> ### Reading the first-order condition without calculus
->
-> Before solving, Ball offers a version that needs no derivatives, and it is worth keeping.
+> **Reading the first-order condition without calculus.** Before solving, Ball offers a version that needs no derivatives, and it is worth keeping.
 >
 > Suppose my valuation is $v$ and I am meant to bid $\beta(v)$. Consider raising the bid slightly — bidding $\beta(v+\varepsilon)$ as if my valuation were $v+\varepsilon$, with $\varepsilon>0$ small. By Taylor expansion the extra bid is about $\varepsilon\beta'(v)$.
 >
@@ -293,7 +291,7 @@ The trade-off is unchanged: raising $b_1$ lowers the first factor (less surplus 
 >
 > This reading is more durable than the algebra: it maps each term onto a marginal cost and a marginal benefit, and it can be redone for other auction formats.
 >
-> ### The left side is a product derivative
+> **The left side is a product derivative.**
 >
 > $$
 > \frac{d}{dv}\big[\beta(v)G(v)\big]=\beta'(v)G(v)+\beta(v)g(v).

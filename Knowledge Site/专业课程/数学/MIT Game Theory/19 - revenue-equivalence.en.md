@@ -291,9 +291,7 @@ Why this family of deviations in particular? Because it is the only family that 
 > v_1\,\hat Q_1(v_1)-\hat T_1(v_1)\ \ge\ v_1\,\hat Q_1(v_1')-\hat T_1(v_1')\qquad\text{for all }v_1,v_1'.
 > $$
 >
-> ### The first-order condition
->
-> Fix $v_1$ and read the right side as a function of $v_1'$. The inequality says that function attains its maximum at $v_1'=v_1$. Hence
+> **The first-order condition.** Fix $v_1$ and read the right side as a function of $v_1'$. The inequality says that function attains its maximum at $v_1'=v_1$. Hence
 >
 > $$
 > v_1\in\arg\max_{z}\big[v_1\hat Q_1(z)-\hat T_1(z)\big],
@@ -309,15 +307,13 @@ Why this family of deviations in particular? Because it is the only family that 
 >
 > Ball flags a notational trap: $\hat Q_1'$ is a derivative, whereas the prime in $v_1'$ is just part of a name. Renaming $v_1'$ as $z$ changes nothing.
 >
-> ### Integrating
->
-> Rename $v_1$ as $x$ and integrate both sides from $\underline v$ to $v_1$:
+> **Integrating.** Rename $v_1$ as $x$ and integrate both sides from $\underline v$ to $v_1$:
 >
 > $$
 > \hat T_1(v_1)-\hat T_1(\underline v)=\int_{\underline v}^{v_1}x\,\hat Q_1'(x)\,dx .
 > $$
 
-> **Theorem (Revenue equivalence formula)** > **Theorem (Revenue equivalence formula)** In equilibrium, the expected payment of each type satisfies
+> **Theorem (Revenue equivalence formula)** In equilibrium, the expected payment of each type satisfies
 >
 > $$
 > \hat T_1(v_1)=\hat T_1(\underline v)+\int_{\underline v}^{v_1}x\,\hat Q_1'(x)\,dx .
@@ -357,7 +353,7 @@ $$
 =v\hat Q(v)-\int_{\underline v}^{v}\hat Q(x)\,dx,
 $$
 
-using $\hat Q(\underline v)=0$ (the lowest type cannot win). Substituting back into the revenue formula also uses condition one from the previous section, $\hat T(\underline v)=0$; without it the right-hand side carries an extra $-\hat T(\underline v)$.
+using $\hat Q(\underline v)=0$ (the lowest type cannot win). Substituting back into the revenue formula also uses condition one from the previous section, $\hat T(\underline v)=0$; without it the right-hand side carries an extra $+\hat T(\underline v)$.
 
 $$
 \hat T(v)=v\hat Q(v)-\int_{\underline v}^{v}\hat Q(x)\,dx .
@@ -381,8 +377,8 @@ Rules: the allocation rule is the same as the first price (highest bidder wins),
 
 Guess a symmetric equilibrium $\beta$ with $\beta(0)=0$ and $\beta$ strictly increasing. Check the two conditions:
 
-- $\beta(0)=0$ means the zero-valuation bidder pays nothing, so $\hat T(0)=0$. ✓
-- $\beta$ strictly increasing means the highest bidder is the highest-valuation bidder, so $\hat Q(v)=G(v)$. ✓
+- $\beta(0)=0$ means the zero-valuation bidder pays nothing, so $\hat T(0)=0$.
+- $\beta$ strictly increasing means the highest bidder is the highest-valuation bidder, so $\hat Q(v)=G(v)$.
 
 Both hold, so the revenue formula gives
 

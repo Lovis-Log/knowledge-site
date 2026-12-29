@@ -165,10 +165,10 @@ Two errors are split in half, and the thresholds are combined by taking the maxi
 
 ### (3) Products: insert a middle term
 
-Comparing $a_nb_n$ with $ab$ directly is hard because both factors move. The trick is to insert $ab_n$:
+Comparing $a_nb_n$ with $ab$ directly is hard because both factors move. The trick is to insert $a_nb$:
 
 $$
-a_nb_n-ab=a_nb_n-ab_n+ab_n-ab=a_n(b_n-b)+b(a_n-a).
+a_nb_n-ab=a_nb_n-a_nb+a_nb-ab=a_n(b_n-b)+b(a_n-a).
 $$
 
 Each piece now has only one moving factor:
@@ -294,7 +294,7 @@ Note that a single convergent subsequence does **not** imply convergence of the 
 - $a_n\to a$ means: $\forall\varepsilon>0\ \exists N\ \forall n\ge N$, $|a_n-a|<\varepsilon$; $N$ may depend on $\varepsilon$, not on $n$.
 - Convergence constrains only the tail; finitely many exceptions are irrelevant, and the limit need not be a term.
 - Convergent implies bounded; bounded does not imply convergent.
-- Limit laws: scale $\varepsilon$ by $|c|$; split $\dfrac{\varepsilon}{2}$ and take the maximum threshold for sums; insert $ab_n$ and use boundedness for products; use $|a_n|>\dfrac{|a|}{2}$ for reciprocals.
+- Limit laws: scale $\varepsilon$ by $|c|$; split $\dfrac{\varepsilon}{2}$ and take the maximum threshold for sums; insert $a_nb$ and use boundedness for products; use $|a_n|>\dfrac{|a|}{2}$ for reciprocals.
 - A subsequence comes from a strictly increasing index map; it preserves order and never repeats.
 - Convergence is equivalent to every subsequence converging to the same limit; two different subsequential limits prove divergence.
 
@@ -312,9 +312,9 @@ Note that a single convergent subsequence does **not** imply convergence of the 
 
 > **Reference answer**: Taking $\varepsilon=1$ yields $|a_n|<|a|+1$ only for $n\ge N_0$; it says nothing about the finitely many earlier terms, which may be arbitrarily large and unrelated to $a$. Those must be handled separately: they form a finite set, so take $C$ to be their maximum absolute value, then take the maximum of $C$ and $|a|+1$ to cover everything. Without this step one only proves eventual boundedness, not boundedness of the whole sequence.
 
-**4. In the product proof, why insert $ab_n$, and why prove boundedness of $(a_n)$ first?**
+**4. In the product proof, why insert $a_nb$, and why prove boundedness of $(a_n)$ first?**
 
-> **Reference answer**: Directly estimating $|a_nb_n-ab|$ leaves two varying factors that cannot be separated. Inserting $ab_n$ splits it into $a_n(b_n-b)+b(a_n-a)$: the first piece has only $b_n-b$ varying, the second only $a_n-a$ varying, with $b$ constant. Controlling the first piece requires replacing $|a_n|$ by a constant $C$, which is exactly what boundedness supplies. Without it the bound for the first piece would itself vary with $n$ and could not be made uniformly less than $\dfrac{\varepsilon}{2}$.
+> **Reference answer**: Directly estimating $|a_nb_n-ab|$ leaves two varying factors that cannot be separated. Inserting $a_nb$ splits it into $a_n(b_n-b)+b(a_n-a)$: the first piece has only $b_n-b$ varying, the second only $a_n-a$ varying, with $b$ constant. Controlling the first piece requires replacing $|a_n|$ by a constant $C$, which is exactly what boundedness supplies. Without it the bound for the first piece would itself vary with $n$ and could not be made uniformly less than $\dfrac{\varepsilon}{2}$.
 
 **5. If two subsequences converge to different limits, does the original sequence converge? Conversely, does one convergent subsequence imply convergence?**
 

@@ -31,8 +31,8 @@ This note is therefore organized as a knowledge map, the core arguments, typical
 | --- | --- |
 | 0:00 | Restating the ODE, the initial condition, and the contraction mapping theorem |
 | 6:03 | The integral operator $T$; fixed points are solutions |
-| 11:22 | Recalling the closed ball $\|y\|\le R$ and the self-map property |
-| 16:57 | Shrinking the interval; completing the contraction with $\dfrac{\delta\le1}{2L}$ |
+| 11:22 | Recalling the closed ball $\lVert y\rVert\le R$ and the self-map property |
+| 16:57 | Shrinking the interval; completing the contraction with $\delta\le\dfrac{1}{2L}$ |
 | 30:43 | Definition of connectedness |
 | 33:04 | Theorem: an interval is connected |
 | 46:34 | Lemma: continuous functions that agree locally agree everywhere |
@@ -107,7 +107,7 @@ $$
 \le \delta L\,d(y_1,y_2).
 $$
 
-Since $\dfrac{\delta\le1}{2L}$,
+Since $\delta\le\dfrac{1}{2L}$,
 
 $$
 \delta L\le\frac12 .
@@ -161,7 +161,7 @@ In any space the empty set and the whole space are both open and closed, so the 
 >
 > **Step 1: $y_0\in A$.** By definition of the supremum there is a sequence $y_n\in B$ with $y_n\to y_0$. Each $y_n\in A$ and $A$ is closed, so the limit $y_0\in A$.
 >
-> **Step 2: $y_0\in B$, i.e. $[x_0,y_0]\subseteq A$.** Take $z\in[x_0,y_0]$. Since $y_n\to y_0$, for large $n$ we have $y_n\ge z$. And $y_n\in B$ means $[x_0,y_n]\subseteq A$, so $z\in A$. Hence the whole of $[x_0,y_0]$ lies in $A$, so $y_0\in B$.
+> **Step 2: $y_0\in B$, i.e. $[x_0,y_0]\subseteq A$.** Take $z\in[x_0,y_0)$. Since $y_n\to y_0>z$, for large $n$ we have $y_n\ge z$. And $y_n\in B$ means $[x_0,y_n]\subseteq A$, so $z\in A$; combined with $y_0\in A$ from Step 1, the whole of $[x_0,y_0]$ lies in $A$, so $y_0\in B$.
 >
 > **Step 3: $y_0$ must be the right endpoint of $I$.** Suppose not. Since $A$ is open and $y_0\in A$, there is $\varepsilon>0$ with
 >
@@ -182,11 +182,11 @@ Each step uses one property: Step 1 uses **closedness**, Step 2 uses the definit
 Connectedness is used through the following lemma.
 
 > **Lemma**: Let $I$ be an interval and $u_1,u_2:I\to\mathbb R$ continuous. Assume:
-
-1. $u_1(x_0)=u_2(x_0)$ for some $x_0\in I$;
-2. whenever $u_1(x)=u_2(x)$ at some $x\in I$, there is $\varepsilon>0$ (allowed to depend on $x$) with $u_1=u_2$ on the whole interval $(x-\varepsilon,x+\varepsilon)$.
-
-Then $u_1=u_2$ everywhere on $I$.
+>
+> 1. $u_1(x_0)=u_2(x_0)$ for some $x_0\in I$;
+> 2. whenever $u_1(x)=u_2(x)$ at some $x\in I$, there is $\varepsilon>0$ (allowed to depend on $x$) with $u_1=u_2$ on the whole set $(x-\varepsilon,x+\varepsilon)\cap I$.
+>
+> Then $u_1=u_2$ everywhere on $I$.
 
 > **Proof**
 >
@@ -229,8 +229,8 @@ The lemma is a discrete version of analytic continuation: two continuous functio
 > \qquad
 > y(0)=a
 > $$
-
-on some interval $I$ containing $0$. Then $y_1=y_2$.
+>
+> on some interval $I$ containing $0$. Then $y_1=y_2$.
 
 > **Proof**: The two solutions coincide at $0$:
 >
@@ -240,11 +240,11 @@ on some interval $I$ containing $0$. Then $y_1=y_2$.
 >
 > This is condition 1 of the lemma. It remains to check condition 2.
 >
-> Suppose $y_1(x_0)=y_2(x_0)$ for some $x_0\in I$. Regard the problem as an initial value problem starting at $x_0$: both solutions have the same initial value and satisfy the same equation. Take the $\delta>0$ from the previous lecture (depending only on $f,g$ and the initial value, not on the starting point). On $(x_0-\delta,x_0+\delta)$ the contraction mapping theorem gives a **unique** solution. Since $y_1$ and $y_2$ both solve on that small interval, they must coincide:
+> Suppose $y_1(x_0)=y_2(x_0)=a_0$ for some $x_0\in I$. Regard the problem as an initial value problem starting at $x_0$: both solutions have the same initial value and satisfy the same equation. Take the radius $R=|a_0|+2$ and half-length $\delta>0$ from the previous lecture (depending on $f,g$, the point $x_0$, and the value $a_0$); by continuity of $y_1,y_2$ at $x_0$, shrink to $\delta'\in(0,\delta]$ so that both satisfy $|y_i(x)|\le R$ on $J=(x_0-\delta',x_0+\delta')\cap I$. On $J$ the contraction mapping theorem gives a **unique** solution satisfying $|y|\le R$, and both $y_1$ and $y_2$ lie in that ball, so they must coincide:
 >
 > $$
 > y_1=y_2
-> \quad\text{on }(x_0-\delta,x_0+\delta).
+> \quad\text{on }(x_0-\delta',x_0+\delta')\cap I.
 > $$
 >
 > This is condition 2. By the lemma, $y_1=y_2$ on all of $I$. $\square$
@@ -373,7 +373,7 @@ For instance $y'=y^2$, $y(x_0)=a>0$. Separate variables, integrate, solve for $y
 
 **1. In the connectedness proof, why does $y_0=\sup B$ belong to $A$? Why does it belong to $B$?**
 
-> **Reference answer**: Since $y_0$ is the supremum of $B$, there are $y_n\in B$ with $y_n\to y_0$. Each $y_n\in A$ and $A$ is closed, so the limit $y_0\in A$. To get $y_0\in B$ we also need $[x_0,y_0]\subseteq A$: take $z\in[x_0,y_0]$; since $y_n\to y_0$, for large $n$ we have $y_n\ge z$, and $[x_0,y_n]\subseteq A$, so $z\in A$. Hence all of $[x_0,y_0]$ lies in $A$, and by the definition of $B$, $y_0\in B$.
+> **Reference answer**: Since $y_0$ is the supremum of $B$, there are $y_n\in B$ with $y_n\to y_0$. Each $y_n\in A$ and $A$ is closed, so the limit $y_0\in A$. To get $y_0\in B$ we also need $[x_0,y_0]\subseteq A$: take $z\in[x_0,y_0)$; since $y_n\to y_0>z$, for large $n$ we have $y_n\ge z$, and $[x_0,y_n]\subseteq A$, so $z\in A$; combined with $y_0\in A$, all of $[x_0,y_0]$ lies in $A$, and by the definition of $B$, $y_0\in B$.
 
 **2. Prove the lemma that agreeing locally forces agreeing everywhere, and identify where connectedness is used.**
 

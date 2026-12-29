@@ -18,7 +18,7 @@ sources:
 
 The previous lecture proved the Cauchy convergence theorem: every Cauchy sequence converges. But that proof borrowed another result —
 
-> **Bolzano–Weierstrass theorem.** Every bounded sequence $(a_n)$ has a convergent subsequence $(a_{n_k})$.
+> **Theorem (Bolzano–Weierstrass)**: Every bounded sequence $(a_n)$ has a convergent subsequence $(a_{n_k})$.
 
 The route was: a Cauchy sequence is bounded (proved there) ⇒ Bolzano–Weierstrass supplies a convergent subsequence ⇒ show that the subsequence's limit is the limit of the whole sequence.
 
@@ -289,7 +289,7 @@ Induction complete.
 
 Thus every partial sum of the form $s_{2^n-1}$ is at most $\sum_{i\ge0}2^{-i}=2$. Since the terms are non-negative, $(s_n)$ is increasing; and for any $m$ we may choose $n$ with $2^n-1\ge m$, which gives $s_m\le s_{2^n-1}<2$. Hence the whole sequence is bounded by $2$ and the series converges.
 
-The proof is the exact mirror of the harmonic argument: the harmonic series uses the **smallest** term of each block to get a lower bound, $\dfrac{\sum1}{n^2}$ uses the **largest** to get an upper bound. One bisection scheme, two opposite conclusions.
+The proof is the exact mirror of the harmonic argument: the harmonic series uses the **smallest** term of each block to get a lower bound, $\sum\dfrac{1}{n^2}$ uses the **largest** to get an upper bound. One bisection scheme, two opposite conclusions.
 
 ## The standard tests
 
@@ -322,7 +322,7 @@ It is used in both directions: to prove convergence by comparing with a known co
 - Terms not tending to zero ⇒ divergence; tending to zero is not sufficient.
 - Non-negative series converge iff partial sums are bounded above.
 - Absolute convergence ⇒ convergence; the alternating harmonic series shows the converse fails.
-- $\dfrac{\sum1}{n^2}$ converges, by the same block trick used for the harmonic series but with an upper bound.
+- $\sum\dfrac{1}{n^2}$ converges, by the same block trick used for the harmonic series but with an upper bound.
 
 ## Check Your Understanding
 
@@ -336,7 +336,7 @@ It is used in both directions: to prove convergence by comparing with a known co
 
 **3. Use the sum formula to prove $\sum_{i=0}^{\infty}c^i=\dfrac{1}{1-c}$ for $|c|<1$, and explain why the formula fails at $c=1$.**
 
-> **Reference answer**: For $c\ne1$, $(1-c)\sum_{i=0}^{n}c^i=1-c^{n+1}$, so $s_n=\dfrac{1-c^{n+1}}{1-c}$. If $|c|<1$ then $|c|^{n+1}\to0$, hence $\dfrac{s_n\to1}{1-c}$. At $c=1$ the derivation divides by $1-c=0$, which is illegal; directly, $s_n=n+1\to\infty$, so the series diverges and no sum exists.
+> **Reference answer**: For $c\ne1$, $(1-c)\sum_{i=0}^{n}c^i=1-c^{n+1}$, so $s_n=\dfrac{1-c^{n+1}}{1-c}$. If $|c|<1$ then $|c|^{n+1}\to0$, hence $s_n\to\dfrac{1}{1-c}$. At $c=1$ the derivation divides by $1-c=0$, which is illegal; directly, $s_n=n+1\to\infty$, so the series diverges and no sum exists.
 
 **4. In the harmonic proof, why choose the subsequence at indices $2^n-1$?**
 

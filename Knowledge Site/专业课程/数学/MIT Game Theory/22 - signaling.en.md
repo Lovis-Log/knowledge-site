@@ -268,13 +268,13 @@ With $e_l=0$, two constraints remain.
 > e_h^{2}\ge l(h-l).
 > $$
 
-> **Theorem (Feasible interval for separation)** > **Theorem (Feasible interval for separation)** The two constraints together are equivalent to
+> **Theorem (Feasible interval for separation)** The two constraints together are equivalent to
 >
 > $$
 > l(h-l)\;\le\;e_h^{2}\;\le\;h(h-l).
 > $$
 
-The two inequalities can hold at once only because of the **single-crossing** (Spence–Mirrlees) condition: the marginal cost of a unit of schooling is $\dfrac{2e}{l}$ for the low type and $\dfrac{2e}{h}$ for the high type, larger for the low type at every $e$, so the two indifference curves cross only once. In the inequalities the condition shows up as the different coefficients on the same $e_h$ — $\dfrac{1}{l}e_h^{2}$ for the low type, $\dfrac{1}{h}e_h^{2}$ for the high type — which is why the two bounds differ by $(h-l)^{2}>0$ and the interval is nonempty: every $e_h$ inside it separates the types.
+The two inequalities can hold at once only because of the **single-crossing** (Spence–Mirrlees) condition: the marginal cost of a unit of schooling is $\dfrac{2e}{l}$ for the low type and $\dfrac{2e}{h}$ for the high type, larger for the low type at every $e>0$, so the two indifference curves cross only once. In the inequalities the condition shows up as the different coefficients on the same $e_h$ — $\dfrac{1}{l}e_h^{2}$ for the low type, $\dfrac{1}{h}e_h^{2}$ for the high type — which is why the two bounds differ by $(h-l)^{2}>0$ and the interval is nonempty: every $e_h$ inside it separates the types.
 
 The constant on the right is $h$, not $\mu$: the separating premium is $h-l$, larger than the pooling premium $\mu-l$, because high education now **fully reveals** the high type and the market pays $h$.
 
@@ -288,7 +288,7 @@ $$
 e^{\ast 2}\le l(\mu-l)\;<\;l(h-l)\;\le\;e_h^{2}.
 $$
 
-The strict inequality in the middle follows from $\mu<h$ ($\mu$ is a weighted average of $l$ and $h$, strictly below $h$ whenever $\pi>0$). Hence
+The strict inequality in the middle follows from $\mu<h$ ($\mu$ is a weighted average of $l$ and $h$, strictly below $h$ whenever $\pi<1$). Hence
 
 $$
 e^\ast<e_h .
@@ -359,7 +359,7 @@ The graph plots the algebra on the $(e,w)$ plane: the low type's indifference cu
 
 **4. If $\pi=1$ (everyone is a high type), what happens to the pooling condition?**
 
-> **Reference answer**: Then $\mu=h$, and the condition $e^{\ast 2}\le l(\mu-l)$ becomes $e^{\ast 2}\le l(h-l)$, matching the separating upper bound. But the type is now known, so beliefs carry no information and the model collapses to complete information: the firm pays $h$ directly and no schooling is needed as proof. The bound can still be computed, but its meaning has changed — $e^\ast=0$ is also an equilibrium and is the only sensible one.
+> **Reference answer**: As $\pi\to 1^{-}$, $\mu\to h$, and the low type's pooling condition $e^{\ast 2}\le l(\mu-l)$ approaches $e^{\ast 2}\le l(h-l)$, matching the separating **lower** bound. At $\pi=1$ itself every worker is a high type, so there is no uncertainty and the model collapses to complete information: the firm knows the type is $h$, pays $h$ directly, and the low type no longer appears (if one checks only the high type, the condition becomes $e^{\ast 2}\le h(h-l)$); no schooling is needed as proof, and $e^\ast=0$ is also an equilibrium and the only sensible one.
 
 **5. Why is the low type's indifference curve steeper than the high type's?**
 

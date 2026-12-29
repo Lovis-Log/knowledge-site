@@ -38,7 +38,7 @@ The view is then used to settle a puzzle about continued fractions, and to answe
 | 5:44 | The continued fraction $1+\dfrac{1}{1+\dfrac{1}{1+\cdots}}$ |
 | 6:36 | Two fixed points: $\varphi$ and $-\dfrac{1}{\varphi}$ |
 | 8:50 | Cobweb diagrams: across to $y=x$, then up to the curve |
-| 11:41 | At $\varphi$ the derivative is $-0.38$, so points are pulled in |
+| 11:41 | At $\varphi$ the derivative is about $-0.382$, so points are pulled in |
 | 12:23 | $\lvert f' \rvert < 1$ stable, $>1$ unstable |
 
 ## The derivative is a slope — but only one reading
@@ -118,9 +118,9 @@ $$
 
 then ask what the sequence approaches.
 
-Under that reading, seeding with $-0.618$ does work in a trivial sense: it is a fixed point, $f(-0.618) = -0.618$, so iterating leaves it exactly where it is.
+Under that reading, seeding at the exact value $-\dfrac{1}{\varphi}$ does work in a trivial sense: it is a fixed point, $f\!\left(-\dfrac{1}{\varphi}\right) = -\dfrac{1}{\varphi}$, so iterating leaves it exactly where it is.
 
-But one decisive fact remains: **from any other seed, the iteration runs to $1.618$**.
+But one decisive fact remains: **apart from $-\dfrac{1}{\varphi}$ and the special negative seeds $0,-1,-\dfrac{1}{2},-\dfrac{2}{3},\dots$ that hit $0$ (division by zero) in finitely many steps, every other seed runs to $\varphi \approx 1.618$**.
 
 Try it on a calculator. Pick any number and press "$1 + \dfrac{1}{x}$" over and over. Positive, negative, or extremely close to $-0.618$ — everything is eventually pulled back to $1.618$.
 
@@ -154,10 +154,10 @@ It works, but it is awkward: every step you have to stop and remember whether to
 >
 > Its magnitude is less than 1, which means **points in the neighbourhood are pulled closer on every iteration**. Two points 0.1 apart end up about 0.038 apart, then closer still. The neighbourhood contracts and everything is drawn toward $\varphi$.
 >
-> Now near $-0.618$:
+> Now near $-\dfrac{1}{\varphi} \approx -0.618$:
 >
 > $$
-> f'(-0.618) = -\frac{1}{0.382} \approx -2.618 .
+> f'\!\left(-\frac{1}{\varphi}\right) = -\varphi^2 \approx -2.618 .
 > $$
 >
 > Magnitude greater than 1, which means **points are pushed away on every iteration**, at least doubling their distance, with a flip as well. So even a seed a millionth away is flung out within a few iterations and eventually lands at $\varphi$.
@@ -168,7 +168,7 @@ It works, but it is awkward: every step you have to stop and remember whether to
 
 A useful rule falls out:
 
-> For the iteration $x_{n+1} = f(x_n)$, a fixed point $x^*$ is **stable** if $\lvert f'(x^*)\rvert < 1$, and **unstable** if $\lvert f'(x^*)\rvert > 1$.
+> For the iteration $x_{n+1} = f(x_n)$, a fixed point $x^*$ is **stable** if $\lvert f'(x^*)\rvert < 1$, and **unstable** if $\lvert f'(x^*)\rvert > 1$ (when $\lvert f'(x^*)\rvert = 1$, the first derivative alone is inconclusive).
 
 Stable means a small perturbation returns; unstable means a small perturbation is amplified and carried away.
 
@@ -199,8 +199,8 @@ The shared language of all three is "derivative = local linear approximation / s
 - For $x^2$: stretch 2 at $x=1$, 6 at $x=3$, compression by half at $x=\dfrac{1}{4}$, collapse at $x=0$ — derivatives $2,6,\dfrac12,0$.
 - A negative derivative means a local flip; the magnitude is still the stretch factor.
 - The continued fraction satisfies $x = 1+\dfrac{1}{x}$, giving $\varphi \approx 1.618$ and $-\dfrac{1}{\varphi} \approx -0.618$.
-- Iterating $f(x)=1+\dfrac{1}{x}$ sends every seed except $-0.618$ to $\varphi$.
-- $\lvert f'(\varphi)\rvert \approx 0.382 < 1$ makes $\varphi$ stable; $\lvert f'(-0.618)\rvert \approx 2.618 > 1$ makes the other unstable.
+- Iterating $f(x)=1+\dfrac{1}{x}$ sends every seed — apart from $-\dfrac{1}{\varphi}$ and the discrete negative seeds that hit $0$ — to $\varphi$.
+- $\lvert f'(\varphi)\rvert \approx 0.382 < 1$ makes $\varphi$ stable; $\lvert f'(-\dfrac{1}{\varphi})\rvert = \varphi^2 \approx 2.618 > 1$ makes the other unstable.
 - General criterion: a fixed point is stable when the derivative's magnitude there is below 1, unstable when above.
 - The view generalises: Jacobians in multivariable calculus, stretch and rotation in complex analysis, tangent maps in differential geometry.
 

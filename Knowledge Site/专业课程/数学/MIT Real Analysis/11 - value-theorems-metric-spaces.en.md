@@ -218,7 +218,7 @@ There is a pleasant interplay here: defining this metric needs the EVT, whose pr
 $$
 d(n,m)=\left|\frac1n-\frac1m\right| .
 $$
-Positive definiteness and symmetry are clear. The triangle inequality need not be checked by hand: the map $\dfrac{n\mapsto1}{n}$ injects $\mathbb Z\setminus\{0\}$ into $\mathbb R$, and this distance is simply the usual distance pulled back along that injection, so the triangle inequality is inherited.
+Positive definiteness and symmetry are clear. The triangle inequality need not be checked by hand: the map $n\mapsto\dfrac{1}{n}$ injects $\mathbb Z\setminus\{0\}$ into $\mathbb R$, and this distance is simply the usual distance pulled back along that injection, so the triangle inequality is inherited.
 
 The effect is counterintuitive: $1000$ and $1001$ are one unit apart in the usual sense but about $10^{-6}$ apart here. **Distance is added structure, not something a set carries by itself.**
 
@@ -256,7 +256,7 @@ X=(0,1],\qquad d(x,y)=|x-y|,
 $$
 and $x_n=\dfrac{1}{n}$. In $\mathbb R$ it converges to $0$, so it is Cauchy; but $0$ is not in $X$, so it does not converge in $X$.
 
-A metric space in which every Cauchy sequence converges is **complete**. $\mathbb R$ is complete (that is the Cauchy convergence theorem); $(0,1]$ is not. A natural question is whether the space can be enlarged so that all Cauchy sequences converge — sometimes yes (completion), sometimes no. The lecture leaves this as a direction for later.
+A metric space in which every Cauchy sequence converges is **complete**. $\mathbb R$ is complete (that is the Cauchy convergence theorem); $(0,1]$ is not. A natural question is whether the space can be enlarged so that all Cauchy sequences converge — in fact every metric space embeds into a complete metric space (its completion), sometimes concretely (completing $(0,1]$ to $[0,1]$) and in general via an abstract construction. The lecture leaves this as a direction for later.
 
 ## Continuous functions on metric spaces
 

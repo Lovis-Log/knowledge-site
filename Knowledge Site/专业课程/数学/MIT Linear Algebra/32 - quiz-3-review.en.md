@@ -146,7 +146,7 @@ A $3\times3$ matrix is given by its eigenvalues (one containing a parameter $c$)
 | Symmetric | Real eigenvalues and orthogonally choosable eigenvectors |
 | Positive definite | Every eigenvalue $>0$ |
 | Positive semidefinite | Every eigenvalue $\ge0$ |
-| Markov | $|\lambda|\le1$, with $1$ an eigenvalue |
+| Markov | $\lvert\lambda\rvert\le1$ with $1$ an eigenvalue (necessary; entries must also be nonnegative with column sums $1$) |
 | Projection | Eigenvalues only $0,1$, and the matrix symmetric |
 
 ## Type three: SVD, forward and backward
@@ -230,7 +230,7 @@ $$
 
 ## A checklist for the quiz
 
-> **Key takeaway**: Eigenvalues, symmetry/skew-symmetry/orthogonality, SVD, and definiteness interlock into one revision chain for all three problem types.
+> **Key takeaway**: Eigenvalues, symmetry/skew-symmetry/orthogonality, SVD, and definiteness interlock into one revision chain for all four problem types.
 
 1. For a differential equation, first ask whether the matrix is singular and whether it is symmetric or skew-symmetric.
 2. On seeing "orthogonal eigenvectors", think of symmetric matrices, projections, and SVD.
@@ -256,7 +256,7 @@ $$
 
 **2. If a matrix has $n$ orthogonal eigenvectors, does that alone imply symmetry? What else is needed?**
 
-> **Reference answer**: Not alone — one also needs all eigenvalues to be real. If the $n$ eigenvectors are orthogonal (and can be normalized), use them as columns of an orthogonal matrix $Q$, so $A=Q\Lambda Q^{-1}=Q\Lambda Q^{\mathsf T}$. Then $A^{\mathsf T}=Q\Lambda^{\mathsf T}Q^{\mathsf T}$, and $\Lambda^{\mathsf T}=\Lambda$ only when $\Lambda$ is a real diagonal matrix, giving $A^{\mathsf T}=A$. With complex eigenvalues, $\Lambda^{\mathsf T}=\bar\Lambda\ne\Lambda$ and $A$ is generally not symmetric (a real matrix cannot even have real orthogonal eigenvectors for complex eigenvalues). The full statement of the spectral theorem is: symmetric $\iff$ $n$ orthogonal eigenvectors with real eigenvalues.
+> **Reference answer**: Not alone — one also needs all eigenvalues to be real. If the $n$ eigenvectors are orthogonal (and normalized into a unitary matrix $Q$ with $Q^{-1}=Q^H$), then $A=Q\Lambda Q^H$ (a normal matrix). Taking the Hermitian transpose gives $A^H=Q\Lambda^HQ^H=Q\bar\Lambda Q^H$; we get $A^H=A$ (and for real $A$, symmetry $A^{\mathsf T}=A$) only when every eigenvalue is real ($\bar\Lambda=\Lambda$). With non-real eigenvalues (such as the $90^\circ$ rotation $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$, which has complex orthogonal eigenvectors), $\bar\Lambda\ne\Lambda$ and $A$ is not symmetric. The full spectral theorem is: real symmetric $\iff$ $n$ real orthogonal eigenvectors with real eigenvalues.
 
 **3. Why does a negative number in $\Sigma$ prove the factorization is wrong?**
 

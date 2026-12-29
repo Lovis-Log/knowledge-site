@@ -348,7 +348,7 @@ Ball adds a technical note at the end: if the questioning continued, the answers
 
 **4. What if the teacher had announced "at least two hats are red"?**
 
-> **Reference answer**: Yes. At 111 the first student still says no: both 011 and 111 survive the announcement in her information cell. The second student initially considers 101 and 111. At 101 the first student would see a white hat and a red one and, given the announcement, would know her own hat is red. Hearing no rules out 101, so the second student says yes. If asked, the third can likewise rule out 110 from the first answer. The first yes comes on the second question instead of the third.
+> **Reference answer**: At 111 the first "yes" moves up from the third question to the second. After the announcement removes every state with fewer than two red hats, the first student still says no, since both 011 and 111 survive in her information cell. The second student initially considers 101 and 111: at 101 the first student would see one white hat and one red hat and, given the announcement, would know her own hat is red. Hearing no rules out 101, so the second student says yes. If asked, the third can likewise rule out 110 from the first student's answer.
 
 **5. Why is "deleting 000" the same as "changing the partition"?**
 

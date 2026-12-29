@@ -37,7 +37,7 @@ Below, the problems are grouped by type. The point is not the answer but **what 
 | 35:43 | Orthogonal eigenvectors without symmetry |
 | 41:07 | Changing $b$ so the least squares solution changes |
 
-## Type one: recover m, n, r from solvability
+## Type one: recover $m$, $n$, $r$ from solvability
 
 ### Problem
 
@@ -96,7 +96,11 @@ False. $AA^{\mathsf T}$ is $3\times3$ but has rank $r=n<3$, so it is singular an
 
 In the example, the first row of $AA^{\mathsf T}$ is entirely zero, so it certainly is not positive definite.
 
-> **Proof**: $A^{mathsf T}y=c$ is always solvable
+## Type three: solvability of $A^{\mathsf T}\mathbf{y}=\mathbf{c}$
+
+Under the same assumptions ($A$ is $3\times n$ with $r=n<3$), consider the solutions of $A^{\mathsf T}\mathbf{y}=\mathbf{c}$.
+
+> **Proof**: $A^{\mathsf T}\mathbf{y}=\mathbf{c}$ is always solvable with infinitely many solutions
 >
 > $A^{\mathsf T}$ is $n\times3$. Since the columns of $A$ are independent, the rows of $A^{\mathsf T}$ are independent, so
 >
@@ -113,8 +117,8 @@ In the example, the first row of $AA^{\mathsf T}$ is entirely zero, so it certai
 > $$
 >
 > So once one solution exists, adding any null-space vector gives another.
->
-> > This problem combines two facts: full row rank implies solvability, and the left null space has dimension $m-r$.
+
+This problem combines two facts: full row rank implies solvability, and the left null space has dimension $m-r$.
 
 
 ## Type four: matrix multiplication and null spaces
@@ -337,7 +341,7 @@ Put together, the problems repeat a single pattern:
 > $$
 > \lambda_i\mathbf 1^{\mathsf T}x_i=\mathbf 1^{\mathsf T}Ax_i=\mathbf 1^{\mathsf T}x_i,
 > $$
-> so $(\lambda_i-1)\mathbf 1^{\mathsf T}x_i=0$. If $\lambda_i\ne1$, then $\mathbf 1^{\mathsf T}x_i=0$: the components sum to zero. To get the steady-state coefficient, sum the components on both sides of $u_0=\sum c_ix_i$: every non-$1$ term contributes zero, leaving $c_2\mathbf 1^{\mathsf T}x_2=\mathbf 1^{\mathsf T}u_0$, so $c_2=\mathbf 1^{\mathsf T}u_0/\mathbf 1^{\mathsf T}x_2=\dfrac{10}{10}=1$. This avoids solving for the coefficients directly.
+> so $(\lambda_i-1)\mathbf 1^{\mathsf T}x_i=0$. If $\lambda_i\ne1$, then $\mathbf 1^{\mathsf T}x_i=0$: the components sum to zero. To get the steady-state coefficient, sum the components on both sides of $u_0=\sum c_ix_i$: every non-$1$ term contributes zero, leaving $c_2\mathbf 1^{\mathsf T}x_2=\mathbf 1^{\mathsf T}u_0$, so $c_2=\dfrac{\mathbf 1^{\mathsf T}u_0}{\mathbf 1^{\mathsf T}x_2}=\dfrac{10}{10}=1$. This avoids solving for the coefficients directly.
 
 **5. What is the exact condition for the least-squares solution to be zero, and how do you construct such a $b$?**
 

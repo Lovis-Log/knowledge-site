@@ -160,7 +160,7 @@ $$
 y = \det\begin{bmatrix} 2 & -4 \\ 1 & -2 \end{bmatrix} = -4 + 4 = 0.
 $$
 
-Check: $2(-2) + 1(0) = -4$ ✓ and $1(-2) + 1(0) = -2$ ✓.
+Substituting back into the original system gives $2(-2) + 1(0) = -4$ and $1(-2) + 1(0) = -2$, as required.
 
 (The video works a different example and obtains $x=3$, $y=2$; the reasoning is identical.)
 
@@ -199,7 +199,7 @@ Its value is not computational (Gaussian elimination wins), but conceptual: it t
 
 > **Reference answer**: because that method relies on the transformation preserving dot products, which general linear maps do not. Vectors that were aligned can be pulled apart into opposition, perpendicular vectors usually stop being perpendicular, and lengths are stretched or compressed. Only orthonormal transformations — rotations and the like — preserve all dot products, so the method works only in that special case.
 
-**2. Why is the signed area of the parallelogram spanned by î and (x,y) equal to y?**
+**2. Why is the signed area of the parallelogram spanned by $\hat{\imath}$ and $(x,y)$ equal to $y$?**
 
 > **Reference answer**: its base is $\hat{\imath}$, of length 1, and its height is the perpendicular distance from $(x,y)$ to the $x$-axis, namely $|y|$. Area is base times height, so $|y|$. For orientation, taking $\hat{\imath}$ as the first vector makes $y>0$ correspond to positive orientation and $y<0$ to negative, so the signed area is exactly $y$.
 

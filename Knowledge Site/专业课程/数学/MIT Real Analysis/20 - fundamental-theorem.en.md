@@ -106,7 +106,7 @@ $$
 L(f,P)+L(g,P)\le L(f+g,P)\le U(f+g,P)\le U(f,P)+U(g,P).
 $$
 
-Taking suprema and infima over $P$, the ends give $\int f+\int g$, so the middle is squeezed:
+Using the common refinement $P$ above, both ends lie within $\varepsilon$ of $\int_a^b f+\int_a^b g$, squeezing $\int_a^b(f+g)$ in between:
 
 $$
 \int_a^b(f+g)=\int_a^b f+\int_a^b g .
@@ -202,12 +202,12 @@ This inequality is used in almost every estimate: it replaces a signed sum by a 
 > F(x)=\int_a^x f(s)\,ds,
 > \qquad x\in[a,b].
 > $$
-
-Then $F$ is differentiable on $(a,b)$ and
-
-$$
-F'(x)=f(x).
-$$
+>
+> Then $F$ is differentiable on $(a,b)$ and
+>
+> $$
+> F'(x)=f(x).
+> $$
 
 > **Proof**: Fix $x_0$ and first take $x>x_0$. Additivity gives
 >
@@ -434,7 +434,7 @@ Adding all these small pieces gives the integral. It is still only a definition;
 
 **1. Prove that $f+g$ is integrable with $\int(f+g)=\int f+\int g$. Why is $\sup(f+g)\le\sup f+\sup g$ usually strict?**
 
-> **Reference answer**: Given $\varepsilon>0$, choose a partition $P$ making both $U(f,P)-L(f,P)<\dfrac{\varepsilon}{2}$ and $U(g,P)-L(g,P)<\dfrac{\varepsilon}{2}$ (take partitions for each function, then their common refinement). On every subinterval $\sup(f+g)\le\sup f+\sup g$ and $\inf(f+g)\ge\inf f+\inf g$, so $U(f+g,P)-L(f+g,P)\le[U(f,P)-L(f,P)]+[U(g,P)-L(g,P)]<\varepsilon$, and the criterion gives integrability. The equality follows by squeezing: $L(f,P)+L(g,P)\le L(f+g,P)\le U(f+g,P)\le U(f,P)+U(g,P)$, then taking suprema and infima. The supremum inequality is usually strict: if $g=-f$, then $f+g\equiv0$ and $\sup(f+g)=0$, while $\sup f+\sup g$ can be positive because $f$ takes both signs on the interval.
+> **Reference answer**: Given $\varepsilon>0$, choose a partition $P$ making both $U(f,P)-L(f,P)<\dfrac{\varepsilon}{2}$ and $U(g,P)-L(g,P)<\dfrac{\varepsilon}{2}$ (take partitions for each function, then their common refinement). On every subinterval $\sup(f+g)\le\sup f+\sup g$ and $\inf(f+g)\ge\inf f+\inf g$, so $U(f+g,P)-L(f+g,P)\le[U(f,P)-L(f,P)]+[U(g,P)-L(g,P)]<\varepsilon$, and the criterion gives integrability. The equality follows by squeezing $L(f,P)+L(g,P)\le L(f+g,P)\le\int(f+g)\le U(f+g,P)\le U(f,P)+U(g,P)$ with a common refinement $P$ so both ends approach $\int f+\int g$. The supremum inequality is usually strict: if $g=-f$, then $f+g\equiv0$ and $\sup(f+g)=0$, while $\sup f+\sup g$ can be positive because $f$ takes both signs on the interval.
 
 **2. Prove that integrability on $[a,b]$ implies integrability on $[a,c]$. What role does refinement play?**
 
@@ -460,7 +460,7 @@ Adding all these small pieces gives the integral. It is still only a definition;
 
 **6. Determine convergence of $\int_1^\infty x^{-2}\,dx$ and $\int_1^\infty x^{-1}\,dx$, and explain the difference.**
 
-> **Reference answer**: $\int_1^b x^{-2}\,dx=[-\dfrac{1}{x}]_1^b=1-\dfrac{1}{b}\to1$, convergent; $\int_1^b x^{-1}\,dx=[\log x]_1^b=\log b\to\infty$, divergent. Both integrands tend to $0$; the difference is speed. The tail area of $x^{-2}$ decays like $\dfrac{1}{b}$ and has finite total; the logarithm grows without bound, slowly but surely. In partition language, $x^{-1}$ contributes roughly $\dfrac{1}{k}$ on the unit interval far out, and the harmonic series $\dfrac{\sum1}{k}$ diverges — the integral and the series draw the same boundary.
+> **Reference answer**: $\int_1^b x^{-2}\,dx=[-\dfrac{1}{x}]_1^b=1-\dfrac{1}{b}\to1$, convergent; $\int_1^b x^{-1}\,dx=[\log x]_1^b=\log b\to\infty$, divergent. Both integrands tend to $0$; the difference is speed. The tail area of $x^{-2}$ decays like $\dfrac{1}{b}$ and has finite total; the logarithm grows without bound, slowly but surely. In partition language, $x^{-1}$ contributes roughly $\dfrac{1}{k}$ on the unit interval far out, and the harmonic series $\sum\dfrac{1}{k}$ diverges — the integral and the series draw the same boundary.
 
 ## Relation to neighbouring lectures
 

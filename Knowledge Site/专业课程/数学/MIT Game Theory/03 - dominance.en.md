@@ -249,9 +249,9 @@ There are then two natural approaches:
 Both leave T and B here. Is that a coincidence?
 
 > **Theorem (The best-response dichotomy)** In a finite strategic-form game, for every player $i$ and strategy $s_i$, **exactly one** of the following holds:
-
-- $s_i$ is a best response to some belief $\beta_{-i}$;
-- $s_i$ is strictly dominated by some mixed strategy of player $i$.
+>
+> - $s_i$ is a best response to some belief $\beta_{-i}$;
+> - $s_i$ is strictly dominated by some mixed strategy of player $i$.
 
 "Exactly one" means neither both nor neither.
 

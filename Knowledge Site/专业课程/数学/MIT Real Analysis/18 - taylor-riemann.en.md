@@ -72,12 +72,12 @@ which is the ordinary theorem. Cauchy's form is genuinely stronger; the gain onl
 > \qquad
 > \lim_{x\to a}\frac{f'(x)}{g'(x)}=L,
 > $$
-
-then
-
-$$
-\lim_{x\to a}\frac{f(x)}{g(x)}=L .
-$$
+>
+> then
+>
+> $$
+> \lim_{x\to a}\frac{f(x)}{g(x)}=L .
+> $$
 
 All three hypotheses matter: both functions tend to zero (otherwise the quotient is not indeterminate), the denominator and its derivative never vanish (otherwise neither the quotient nor Cauchy's theorem applies), and the ratio of derivatives has a limit.
 
@@ -97,7 +97,7 @@ All three hypotheses matter: both functions tend to zero (otherwise the quotient
 >
 > Now let $y\to a$. The right side tends to $\dfrac{f(x)}{g(x)}$, because the numerator and denominator tend to $f(x)$ and $g(x)$. On the left, $x_0$ lies in $(y,x)$, so as $y\to a$ the point $x_0$ tends to $a$ as well.
 >
-> Care is needed here: $x_0$ depends on $y$ and does not simply equal $a$. The rigorous route is an $\varepsilon$ argument. Given $\varepsilon>0$, the hypothesis on $\dfrac{f'}{g'}$ gives $\delta>0$ such that $|z-a|<\delta$ implies $|f'\dfrac{z}{g'(z)}-L|<\varepsilon$. Fix $x$ with $x<a+\delta$ and take $y$ with $a<y<a+\delta$; then $x_0\in(y,x)$ also lies in $(a,a+\delta)$, so
+> Care is needed here: $x_0$ depends on $y$ and does not simply equal $a$. The rigorous route is an $\varepsilon$ argument. Given $\varepsilon>0$, the hypothesis on $\dfrac{f'}{g'}$ gives $\delta>0$ such that $a<z<a+\delta$ implies $\left|\dfrac{f'(z)}{g'(z)}-L\right|<\varepsilon$. Fix $x$ with $a<x<a+\delta$ and take $y$ with $a<y<x$; then $x_0\in(y,x)$ also lies in $(a,a+\delta)$, so
 >
 > $$
 > \left|\frac{f'(x_0)}{g'(x_0)}-L\right|<\varepsilon .
@@ -193,11 +193,10 @@ $$
 and every further derivative has the form "a polynomial in $\dfrac{1}{x}$ times $e^{-\frac{1}{x^2}}$". Write $f^{(n)}(x)=P_n(\dfrac{1}{x})e^{-\frac{1}{x^2}}$ with $P_n$ a polynomial. Then
 
 $$
-f^{(n+1)}(0)=\lim_{h\to0}\frac{f^{(n)}(h)-0}{h}
-=\lim_{h\to0}\frac{P_n(\frac{1}{h})}{h}e^{-\frac{1}{h^2}}=0,
+f^{(n+1)}(0)=\lim_{h\to0}\frac{f^{(n)}(h)-0}{h}=0,
 $$
 
-For $h>0$, $f^{(n)}(h)=P_n(\dfrac{1}{h})e^{-\frac{1}{h^2}}$ and the exponential decays faster than any power, so the right limit is $0$; for $h<0$, $f^{(n)}(h)=0$ and the numerator vanishes, so the left limit is $0$ as well. Induction gives the claim.
+because for $h>0$, $\lim_{h\to0^+}\dfrac{P_n(\frac{1}{h})}{h}e^{-\frac{1}{h^2}}=0$ (the exponential decays faster than any power), so the right limit is $0$; for $h<0$, $f^{(n)}(h)=0$ and the numerator vanishes, so the left limit is $0$ as well. Induction gives the claim.
 
 Consequently the Taylor polynomial at $0$ is
 
@@ -352,7 +351,7 @@ The definition does not say when equality holds. The lecture notes:
 - **Continuous functions are integrable**, the main theorem of the next lecture.
 - Continuity is sufficient, not necessary; bounded non-integrable functions exist (an example is in the notes but was not covered).
 
-> **Key takeaway**: Taylor remainders follow from Cauchy's mean value theorem with $x$ fixed and $y\to a$; the Riemann integral is defined through suprema and infima of upper and lower sums, with rectangle area as the one known quantity.
+> **Key takeaway**: L'Hôpital's rule follows from Cauchy's mean value theorem with $x$ fixed and $y\to a$, while estimating a Taylor remainder requires eliminating the unknown point $c$; the Riemann integral is defined through suprema and infima of upper and lower sums, with rectangle area as the one known quantity.
 
 > **Pitfall**: All three hypotheses of L'Hôpital are needed: numerator and denominator tend to zero, the denominator derivative is nonzero, and the quotient of derivatives has a limit; $e^{-\frac{1}{x^2}}$ is smooth yet has identically zero Taylor series at $0$, so smoothness does not imply approximability.
 
@@ -376,10 +375,10 @@ The definition does not say when equality holds. The lecture notes:
 > **Reference answer**: for $x>0$, $f'(x)=\dfrac{2}{x^3}e^{-\frac{1}{x^2}}$, and inductively $f^{(n)}(x)=P_n(\dfrac{1}{x})e^{-\frac{1}{x^2}}$ for some polynomial $P_n$. Hence
 >
 > $$
-> f^{(n+1)}(0)=\lim_{h\to0}\frac{P_n(\frac{1}{h})}{h}e^{-\frac{1}{h^2}}=0,
+> \lim_{h\to0^+}\frac{f^{(n)}(h)-0}{h}=\lim_{h\to0^+}\frac{P_n(\frac{1}{h})}{h}e^{-\frac{1}{h^2}}=0,
 > $$
 >
-> because as $h\to0^+$ the exponential decays faster than any power of $\dfrac{1}{h}$. By induction every $f^{(n)}(0)=0$. Thus the Taylor polynomial of degree $k-1$ at $0$ is $\sum 0\cdot x^i=0$ for every $k$. Taylor's formula collapses to $f(x)=R_k(x)$: the remainder carries the whole value of the function, and the polynomial gives no approximation. So a function can be infinitely smooth at a point and still not be analytic there.
+> because as $h\to0^+$ the exponential decays faster than any power of $\dfrac{1}{h}$, while for $h<0$ we have $f^{(n)}(h)\equiv0$, so the left limit is also $0$. By induction every $f^{(n)}(0)=0$. Thus the Taylor polynomial of degree $k-1$ at $0$ is $\sum 0\cdot x^i=0$ for every $k$. Taylor's formula collapses to $f(x)=R_k(x)$: the remainder carries the whole value of the function, and the polynomial gives no approximation. So a function can be infinitely smooth at a point and still not be analytic there.
 
 **3. For $f(x)=x^2+1$ on $[-2,2]$ with partition $\{-2,-1,0,1,2\}$, compute the upper and lower sums and explain the gap.**
 

@@ -60,8 +60,8 @@ But some vectors stay on their own line, merely stretched or squashed, exactly a
 In this example:
 
 - $\hat{\imath}$ is one. Its span is the $x$-axis, and the first column says it lands at $(3,0)$ — still on the $x$-axis, three times as long;
-- By linearity, **every** vector on the $x$-axis is stretched by 3, so that whole axis consists of eigenvectors;
-- A subtler one is $(-1,1)$. It lands at $(3\cdot(-1)+1\cdot1,\ 0\cdot(-1)+2\cdot1) = (-2,2)$, exactly twice itself. So every vector on the diagonal line it spans is stretched by 2.
+- By linearity, **every non-zero vector** on the $x$-axis is stretched by 3, so all non-zero vectors along that axis are eigenvectors (eigenvectors are required to be non-zero by definition, since $\vec{0}$ satisfies $A\vec{0}=\lambda\vec{0}$ for every $\lambda$);
+- A subtler one is $(-1,1)$. It lands at $(3\cdot(-1)+1\cdot1,\ 0\cdot(-1)+2\cdot1) = (-2,2)$, exactly twice itself. So every non-zero vector on the diagonal line it spans is stretched by 2.
 
 Those two families are all of them. Every other vector is turned off its line.
 
@@ -146,7 +146,7 @@ $$
 A - 2I = \begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix}.
 $$
 
-Which vectors does it send to zero? Solve $x + y = 0$: all vectors of the form $(-t, t)$, that is, the diagonal line spanned by $(-1,1)$.
+Which non-zero vectors does it send to zero? Solve $x + y = 0$: all vectors of the form $(-t, t)$ with $t\neq 0$, that is, all non-zero vectors on the diagonal line spanned by $(-1,1)$.
 
 Which matches the geometric observation exactly: vectors on that line are stretched by 2.
 
@@ -158,7 +158,7 @@ The algebra agrees: $A-\lambda I = \begin{bmatrix} -\lambda & -1 \\ 1 & -\lambda
 
 **A shear** $\begin{bmatrix}1&1\\0&1\end{bmatrix}$: only $\lambda = 1$, and the eigenvectors are just those on the $x$-axis, because the shear pushes every other vector off its line.
 
-**Uniform scaling by 2**: only $\lambda = 2$, yet **every** vector is an eigenvector. So a single eigenvalue does not mean a single line of eigenvectors.
+**Uniform scaling by 2**: only $\lambda = 2$, yet **every non-zero** vector is an eigenvector. So a single eigenvalue does not mean a single line of eigenvectors.
 
 ## Diagonal matrices and eigenbases
 
@@ -227,7 +227,7 @@ So computing high powers has a standard route: switch to an eigenbasis, take the
 
 **4. Why does "only one eigenvalue" not imply "eigenvectors occupy only one line"?**
 
-> **Reference answer**: because the two facts are independent; it depends on the transformation. The shear $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ has only $\lambda=1$, and its eigenvectors really do occupy just the $x$-axis. But uniform scaling $\begin{bmatrix}2&0\\0&2\end{bmatrix}$ also has only one eigenvalue, 2, yet every vector in the plane is an eigenvector. So the size of the eigenvector set is a question about the dimension of the eigenspace, not about how many eigenvalues exist.
+> **Reference answer**: because the two facts are independent; it depends on the transformation. The shear $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ has only $\lambda=1$, and its eigenvectors really do occupy just the non-zero vectors on the $x$-axis. But uniform scaling $\begin{bmatrix}2&0\\0&2\end{bmatrix}$ also has only one eigenvalue, 2, yet every non-zero vector in the plane is an eigenvector. So the size of the eigenvector set is a question about the dimension of the eigenspace, not about how many eigenvalues exist.
 
 **5. Why must the matrix be diagonal in an eigenbasis?**
 

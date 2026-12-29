@@ -137,7 +137,7 @@ $$
 
 **$b_n\ge c_n$.** Both are taken over the same set, and a supremum is at least the infimum.
 
-So $b_n$ decreases and is bounded below by $c_n$, while $c_n$ increases and is bounded above by $b_n$. The monotone convergence theorem gives
+So $b_n$ decreases and is bounded below by $c_1$, while $c_n$ increases and is bounded above by $b_1$. The monotone convergence theorem gives
 
 $$
 b_n\downarrow b,
@@ -253,7 +253,7 @@ $$
 |T(x)-T(y)|\le c|x-y|
 $$
 
-for some constant $0<c<1$ and all $x,y$, then $T$ has a unique fixed point $x=T(x)$. The condition $c<1$ is essential: with $c=1$ the conclusion fails (the translation $T(x)=x+1$ has no fixed point). The theorem holds in general metric spaces and is the standard tool for existence and uniqueness of ODE solutions; Lecture 24's Picard–Lindelöf theorem uses it.
+for some constant $0\le c<1$ and all $x,y$, then $T$ has a unique fixed point $x=T(x)$. The condition $c<1$ is essential: with $c=1$ the conclusion fails (the translation $T(x)=x+1$ has no fixed point). The theorem holds in general metric spaces and is the standard tool for existence and uniqueness of ODE solutions; Lecture 24's Picard–Lindelöf theorem uses it.
 
 > **Key takeaway**: Monotone convergence makes boundedness a sufficient condition: an increasing sequence bounded above converges to its supremum, and a decreasing sequence bounded below to its infimum.
 

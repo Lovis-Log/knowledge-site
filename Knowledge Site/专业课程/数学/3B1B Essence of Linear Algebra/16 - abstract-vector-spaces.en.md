@@ -152,7 +152,7 @@ In general each polynomial has finitely many terms, so its coordinates are finit
 > \end{bmatrix}.
 > $$
 >
-> Why? Because $b_n = x^n$ differentiates to $n x^{n-1}$, which is $n$ copies of $b_{n-1}$. So column $n$ has an $n$ in row $n-1$.
+> Why? Using 0-based indexing matching $b_0, b_1, \dots$, $b_0 = 1$ differentiates to $0$ (so column 0 is all zeros), while for $n\ge 1$, $b_n = x^n$ differentiates to $n x^{n-1}$ — $n$ copies of $b_{n-1}$ — so column $n$ has an $n$ in row $n-1$.
 
 ### Trying it out
 

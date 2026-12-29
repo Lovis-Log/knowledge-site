@@ -73,14 +73,14 @@ A tail bound answers: **how likely is a random variable to be far from its expec
 Counterexample: let $X=1$ and $X=-1$ each with probability $\dfrac{1}{2}$, so $\mathbb E[X]=0$. With $C=1$,
 
 $$
-\mathbb P(X\ge1)=\tfrac12>0=\frac{\mathbb E[X]}{C}.
+\mathbb P(X\ge1)=\frac12>0=\frac{\mathbb E[X]}{C}.
 $$
 
 The bound fails completely. When the expectation is zero the right side constrains nothing.
 
 ### Corollary form
 
-Put $C'=\dfrac{C}{\mathbb E[X]}$, i.e. $C=C'\mathbb E[X]$:
+When $\mathbb E[X]>0$, put $C'=\dfrac{C}{\mathbb E[X]}$, i.e. $C=C'\mathbb E[X]$:
 
 $$
 \mathbb P\big(X\ge C'\,\mathbb E[X]\big)\le\frac{1}{C'}.
@@ -100,7 +100,7 @@ That is about $11$ feet $6$ inches. The bound is mathematically correct but prac
 
 ## Chebyshev's inequality
 
-> **Theorem**: For any random variable $X$ (non-negativity **not** required),
+> **Theorem**: For any random variable $X$ with finite variance (non-negativity **not** required) and any $C>0$,
 >
 > $$
 > \mathbb P\big(|X-\mathbb E[X]|\ge C\big)\le\frac{\operatorname{Var}(X)}{C^2}.
@@ -216,16 +216,16 @@ In craps, the closest bet to even money has a house edge of about $0.0141$. Let 
 $$
 (1-p)-p=0.0141
 \Longrightarrow
-p=0.4929 .
+p=0.49295 .
 $$
 
 The expected gain per round is
 
 $$
-1\cdot p+(-1)\cdot(1-p)=2p-1=-0.0142<0 .
+1\cdot p+(-1)\cdot(1-p)=2p-1=-0.0141<0 .
 $$
 
-By the weak law, for large $n$ the average gain per round approaches $-0.0142$ with probability $1$, so cumulative winnings fall roughly linearly at $-0.0142n$.
+By the weak law, for large $n$ the average gain per round falls arbitrarily close to $-0.0141$ with probability approaching $1$ (convergence in probability), so cumulative winnings fall roughly linearly at $-0.0141n$.
 
 **Gambler's ruin**, informally: a game with negative expectation eventually bankrupts you. One might hope for a lucky streak, but the law of large numbers says the probability of sustaining one vanishes.
 
@@ -236,13 +236,13 @@ Suppose a randomized algorithm $\mathcal A$ returns the correct answer with prob
 Let $X_i\in\{0,1\}$ indicate a correct run, so $\mathbb E[X_i]=\dfrac{2}{3}$. Take a majority vote, i.e. check whether the average $S_n$ falls below $\dfrac{1}{2}$. Failure implies
 
 $$
-\Big|S_n-\tfrac23\Big|\ge\tfrac16 .
+\left|S_n-\frac23\right|\ge\frac16 .
 $$
 
 Choose $\varepsilon=\dfrac{1}{9}<\dfrac16$; then the failure event is contained in $\{|S_n-\dfrac23|\ge\varepsilon\}$, so a bound on the larger event bounds the failure probability. Since
 
 $$
-\operatorname{Var}(X_i)=\tfrac23\cdot\tfrac13=\tfrac29 ,
+\operatorname{Var}(X_i)=\frac23\cdot\frac13=\frac29 ,
 $$
 
 Chebyshev gives
@@ -319,8 +319,10 @@ Ramsey theory in general: **in a large enough object, certain ordered substructu
 A $k$-term arithmetic progression is a set of integers
 
 $$
-a,\ a+b,\ a+2b,\ \dots,\ a+(k-1)b .
+a,\ a+b,\ a+2b,\ \dots,\ a+(k-1)b
 $$
+
+with a positive integer common difference $b\ge1$.
 
 > **Theorem (van der Waerden)**: For every $k$ there is an $n$ such that every red-blue colouring of $1,2,\dots,n$ contains a **monochromatic** $k$-term arithmetic progression.
 
@@ -368,7 +370,7 @@ One checks all progressions with common difference $b=1,2,3$. Proving that $1,\d
 > \mathbb E[X]<\frac{(k-1)2^{k-1}}{k-1}\cdot\frac{1}{2^{k-1}}=1 .
 > $$
 >
-> The lemma then gives $\mathbb P(X=0)>0$: some colouring has no monochromatic $k$-term progression. Hence $W(k)>n$, and taking the supremum over admissible $n$ yields the stated bound. $\square$
+> The lemma then gives $\mathbb P(X=0)>0$: some colouring has no monochromatic $k$-term progression. Hence $W(k)>n$ for the largest integer $n<\sqrt{k-1}\cdot2^{\frac{k-1}{2}}$, namely $n=\left\lceil\sqrt{k-1}\cdot2^{\frac{k-1}{2}}\right\rceil-1$; since $W(k)$ is an integer, $W(k)\ge\left\lceil\sqrt{k-1}\cdot2^{\frac{k-1}{2}}\right\rceil\ge\sqrt{k-1}\cdot2^{\frac{k-1}{2}}$. $\square$
 
 The remarkable feature: **we never learn what that colouring looks like, only that it must exist**. The probabilistic method turns a construction problem into an expectation computation.
 
@@ -408,7 +410,7 @@ The remarkable feature: **we never learn what that colouring looks like, only th
 **4. Use Chebyshev to bound the failure probability of majority vote over $n$ runs of a $\dfrac{2}{3}$-correct algorithm, and compute the $n$ needed for $10^{-10}$.**
 
 > **Reference answer**: Let $X_i$ indicate a correct run, so $\operatorname{Var}(X_i)=\dfrac23\cdot\dfrac13=\dfrac29$. Majority vote fails when $S_n<\dfrac{1}{2}$, i.e. $|S_n-\dfrac23|>\dfrac{1}{6}$. Taking $\varepsilon=\dfrac19$, the failure event lies inside $\{|S_n-\dfrac23|\ge\dfrac19\}$, so Chebyshev gives
-> $\mathbb P(\text{failure})\le\dfrac{\dfrac{2}{9}}{n\cdot(\dfrac{1}{81})}=\dfrac{18}{n}$.
+> $\mathbb P(\text{failure})\le\dfrac{\frac{2}{9}}{n\cdot\frac{1}{81}}=\dfrac{18}{n}$.
 > Requiring $\dfrac{18}{n}\le10^{-10}$ gives $n\ge1.8\times10^{11}$ — impractical.
 
 **5. Prove the probabilistic-method lemma: if $X\ge0$ is integer-valued and $\mathbb E[X]<1$, then $\mathbb P(X=0)>0$.**

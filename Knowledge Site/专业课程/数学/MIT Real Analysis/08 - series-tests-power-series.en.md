@@ -120,7 +120,7 @@ Since $\dfrac1n\le1$,
 $$
 0\le\frac{2^{-n}}{n}\le 2^{-n}.
 $$
-The right side is a geometric series with $c=\dfrac12$, hence convergent. By comparison, $\dfrac{\sum2^{-n}}{n}$ converges.
+The right side is a geometric series with $c=\dfrac12$, hence convergent. By comparison, $\sum\dfrac{2^{-n}}{n}$ converges.
 
 The pattern: extract a known-convergent skeleton and check that the remaining factor is uniformly bounded.
 
@@ -143,7 +143,7 @@ Take $a_n=\dfrac{1}{n^2-1}$ (for $n\ge2$) and $b_n=\dfrac{1}{n^2}$. Then
 $$
 \frac{a_n}{b_n}=\frac{n^2}{n^2-1}=\frac{1}{1-\frac{1}{n^2}}\to1 .
 $$
-Since $1\in(0,\infty)$ and $\dfrac{\sum1}{n^2}$ converges, the given series converges.
+Since $1\in(0,\infty)$ and $\sum\dfrac{1}{n^2}$ converges, the given series converges.
 
 The first form would require an explicit inequality such as $\dfrac{1}{n^2-1}\le\dfrac{2}{n^2}$ for $n\ge2$ — doable, but more roundabout.
 
@@ -189,7 +189,7 @@ The hypothesis requires that **the limit exists**; when it does not, this form c
 
 ### Why $a=1$ is inconclusive
 
-Both $\dfrac{\sum1}{n}$ and $\dfrac{\sum1}{n^2}$ have ratios tending to $1$, yet the first diverges and the second converges. At $a=1$ the ratio test carries no information.
+Both $\sum\dfrac{1}{n}$ and $\sum\dfrac{1}{n^2}$ have ratios tending to $1$, yet the first diverges and the second converges. At $a=1$ the ratio test carries no information.
 
 ## Root test
 
@@ -260,7 +260,7 @@ Note carefully: $x$ is a fixed parameter and $n$ is what tends to infinity. Firs
 
 > **Key takeaway**: For series with nonnegative terms, first ask whether partial sums are bounded above: comparison, ratio and root tests all push the series under some geometric series.
 
-> **Pitfall**: A ratio or root limit of $1$ gives no information (both the harmonic series and $\sum\dfrac{1}{n^2}$ give $1$, yet one diverges and one converges); vanishing terms can disprove divergence, not prove convergence.
+> **Pitfall**: A ratio or root limit of $1$ gives no information (both the harmonic series and $\sum\dfrac{1}{n^2}$ give $1$, yet one diverges and one converges); non-vanishing terms prove divergence, whereas vanishing terms alone do not prove convergence.
 
 ## What this lecture establishes
 
@@ -269,7 +269,7 @@ Note carefully: $x$ is a fixed parameter and $n$ is what tends to infinity. Firs
 - Absolute convergence ⇒ convergence; the alternating harmonic series shows the converse fails.
 - Non-negative series converge iff partial sums are bounded above.
 - Comparison test, first form: $0\le a_n\le b_n$ transfers convergence downward; second form: $\dfrac{a_n}{b_n}\to L\in(0,\infty)$ makes the two series share their fate.
-- Ratio test: $|\dfrac{a_{n+1}}{a_n}|\to a$; $a<1$ absolute convergence, $a>1$ divergence, $a=1$ inconclusive.
+- Ratio test: $\left|\dfrac{a_{n+1}}{a_n}\right|\to a$; $a<1$ absolute convergence, $a>1$ divergence, $a=1$ inconclusive.
 - Root test: $|a_n|^{\frac{1}{n}}\to c$; same three cases.
 - Both tests push the series under a geometric series; one uses consecutive ratios, the other an $n$-th root.
 - Power series: fix $x$ and apply a test; the exponential series converges for every $x$.
@@ -280,9 +280,9 @@ Note carefully: $x$ is a fixed parameter and $n$ is what tends to infinity. Firs
 
 > **Reference answer**: If a series converges then $a_n=s_n-s_{n-1}\to0$, a necessary condition. It is not sufficient: the harmonic series has $\dfrac{1}{n}\to0$ yet diverges (shown last lecture via $s_{2^n-1}\ge \dfrac{n}{2}$). So $a_n\to0$ settles nothing and further tests are needed, while $a_n\not\to0$ immediately proves divergence.
 
-**2. Use the comparison test to prove $\dfrac{\sum2^{-n}}{n}$ converges, and explain why the test cannot be used in the opposite direction.**
+**2. Use the comparison test to prove $\sum\dfrac{2^{-n}}{n}$ converges, and explain why the test cannot be used in the opposite direction.**
 
-> **Reference answer**: Since $\dfrac{1}{n}\le1$, we have $\dfrac{0\le2^{-n}}{n}\le2^{-n}$; the right side is the geometric series with $c=\dfrac{1}{2}$, which converges, so by the first comparison test $\dfrac{\sum2^{-n}}{n}$ converges. The reverse use fails: if all you know is $a_n\le b_n$, divergence of $\sum b_n$ says nothing about $\sum a_n$ — the smaller series may still converge. Proving divergence requires the inequality the other way round: $0\le b_n\le a_n$ with $\sum b_n$ divergent.
+> **Reference answer**: Since $\dfrac{1}{n}\le1$, we have $0\le\dfrac{2^{-n}}{n}\le2^{-n}$; the right side is the geometric series with $c=\dfrac{1}{2}$, which converges, so by the first comparison test $\sum\dfrac{2^{-n}}{n}$ converges. The reverse use fails: if all you know is $a_n\le b_n$, divergence of $\sum b_n$ says nothing about $\sum a_n$ — the smaller series may still converge. Proving divergence requires the inequality the other way round: $0\le b_n\le a_n$ with $\sum b_n$ divergent.
 
 **3. Why does limit comparison require $L$ to be neither $0$ nor $\infty$? Give an example where $L=0$ changes the conclusion.**
 
@@ -290,7 +290,7 @@ Note carefully: $x$ is a fixed parameter and $n$ is what tends to infinity. Firs
 
 **4. Why is the ratio test inconclusive at $a=1$? Illustrate with two series.**
 
-> **Reference answer**: At $a=1$ the ratio only says consecutive terms are comparable in size; it cannot distinguish sufficiently fast decay from insufficient decay. For $\dfrac{\sum1}{n}$ the ratio is $\dfrac{n}{n+1}\to1$ and the series diverges; for $\dfrac{\sum1}{n^2}$ the ratio is $\dfrac{n^2}{(n+1)^2}\to1$ and the series converges. The same limit gives opposite conclusions, so no information is available.
+> **Reference answer**: At $a=1$ the ratio only says consecutive terms are comparable in size; it cannot distinguish sufficiently fast decay from insufficient decay. For $\sum\dfrac{1}{n}$ the ratio is $\dfrac{n}{n+1}\to1$ and the series diverges; for $\sum\dfrac{1}{n^2}$ the ratio is $\dfrac{n^2}{(n+1)^2}\to1$ and the series converges. The same limit gives opposite conclusions, so no information is available.
 
 **5. Prove the root test for $c<1$, and identify where the comparison test is used.**
 

@@ -164,7 +164,7 @@ That is, one Nash equilibrium is worse than $v$ for *everyone*. In the prisoner'
 >
 > So the threshold is **gain over gain plus loss**. If $g\le 0$ — deviating does not even pay today — the condition holds automatically.
 >
-> Plugging in the prisoner's dilemma: $a^\ast=(C,C)$, $a^{NE}=(D,D)$, $g=3-2=1$, $l=2-0=2$, hence $\dfrac{\delta\ge1}{3}$, matching the previous lecture.
+> Plugging in the prisoner's dilemma: $a^\ast=(C,C)$, $a^{NE}=(D,D)$, $g=3-2=1$, $l=2-0=2$, hence $\delta\ge\dfrac{1}{3}$, matching the previous lecture.
 >
 > Each pair $(i,a_i')$ yields a threshold $\bar\delta_i(a_i')$. The theorem needs a single cutoff, so take the maximum: once $\delta$ exceeds the largest threshold, no deviation pays. Ball notes that finiteness is doing real work here — only finitely many pairs exist, so the maximum exists. (Supplement: with continuous action sets this step needs extra compactness or continuity, and the maximum may have to be replaced by a supremum.)
 
@@ -202,7 +202,7 @@ $$
 v_i>\underline{v}_i\quad\text{for every player } i,
 $$
 
-plus a technical condition: $V(G)$ has full rank. Ball says explicitly that this will not be examined; he includes it only to avoid stating something false.
+plus a technical condition: $V(G)$ has full rank (strictly, full dimensionality — dimension $n$ in $\mathbb{R}^n$). Ball says explicitly that this will not be examined; he includes it only to avoid stating something false.
 
 These assumptions are weaker than both earlier sets: $v_i$ need not exceed any Nash equilibrium payoff, only the harshest punishment. So more vectors qualify, and the theorem is stronger.
 
@@ -222,7 +222,7 @@ A note on why the punishment is finite (supplement): an endless punishment would
 
 ## What this lecture establishes
 
-1. Before analysing a repeated game, change units: use the average discounted payoff $(1-\delta)\sum_t\delta^t u_i(a^t)$, so that "x every period" reads $x$ and the weights are $1-\delta$ today, $\delta$ for the future.
+1. Before analysing a repeated game, change units: use the average discounted payoff $(1-\delta)\sum_t\delta^t u_i(a^t)$, so that "$x$ every period" reads $x$ and the weights are $1-\delta$ today, $\delta$ for the future.
 2. The **feasible set** is the convex hull of the stage game's payoff vectors. Points outside it are unreachable because each period produces a single vertex.
 3. **Individual rationality** requires each player's average payoff to be at least his minmax value $\underline{v}_i$; below that he can improve by switching strategy. In the prisoner's dilemma the line is 0, but 0 is not special.
 4. The folk theorem is a template: given a feasible $v$ and a set of assumptions, there is a cutoff $\bar\delta$ beyond which some SPNE delivers $v$. Weaker assumptions give a stronger theorem and a harder proof.
@@ -231,7 +231,7 @@ A note on why the punishment is finite (supplement): an endless punishment would
 
 ## Check your understanding
 
-**1. How does $\dfrac{\delta\ge1}{3}$ in the prisoner's dilemma come out of $\dfrac{g}{g+l}$?**
+**1. How does $\delta\ge\dfrac{1}{3}$ in the prisoner's dilemma come out of $\dfrac{g}{g+l}$?**
 
 > **Reference answer**: $a^\ast=(C,C)$ pays 2, $a^{NE}=(D,D)$ pays 0, and the best deviation is to switch unilaterally to $D$ for 3. So the one-shot gain is $g=3-2=1$ and the per-period loss is $l=2-0=2$, giving $\dfrac{g}{g+l}=\dfrac{1}{3}$. Intuitively the deviation buys one extra unit today and costs two units every period afterwards; the future must weigh enough to cancel that.
 

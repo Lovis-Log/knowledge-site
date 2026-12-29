@@ -336,7 +336,7 @@ The largest distance over which it does propagate is called the **radius of conv
 
 **4. In the area interpretation, where does the triangle come from?**
 
-> **Reference answer**: pushing the right endpoint from $a$ to $x$, the first-order estimate counts only a rectangle of height $f(a)$. But the curve has a slope at $a$, so it rises (or falls) away from the rectangle, leaving an extra (or missing) region above (or below) it. That region is bounded by the curve, the rectangle's top, and the vertical line at $x=a$; it is approximately a triangle with base $x-a$ and height equal to slope times base, $f'(a)(x-a)$. Since $f' = A''$, its area is $\dfrac12 A''(a)(x-a)^2$ — precisely the quadratic Taylor term.
+> **Reference answer**: pushing the right endpoint from $a$ to $x$, the first-order estimate counts only a rectangle of height $f(a)$. But the curve has a slope at $a$, so it rises (or falls) away from the rectangle, leaving an extra (or missing) region above (or below) it. That region is bounded by the curve, the rectangle's top, and the vertical line at the right endpoint $x$; it is approximately a triangle with base $x-a$ and height equal to slope times base, $f'(a)(x-a)$. Since $f' = A''$, its area is $\dfrac12 A''(a)(x-a)^2$ — precisely the quadratic Taylor term.
 
 **5. Why does the series for $\ln x$ around $x=1$ work only on $(0,2]$, while the series for $e^x$ works everywhere?**
 

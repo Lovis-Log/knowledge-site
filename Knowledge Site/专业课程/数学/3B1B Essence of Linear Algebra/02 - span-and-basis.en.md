@@ -134,7 +134,7 @@ In the second case the three free scalars match the three dimensions exactly, no
 
 ## Linear dependence and independence
 
-That second case needs a word: **at least one vector is redundant**, and removing it leaves the span unchanged.
+The first case above — where the third vector lies on the plane — needs a word: **at least one vector is redundant**, and removing it leaves the span unchanged.
 
 Such a set is **linearly dependent**. An equivalent phrasing: one of the vectors can be written as a linear combination of the others — because it already lives in their span.
 
@@ -195,5 +195,5 @@ In 2D, any two non-collinear vectors form a basis; in 3D, three vectors that do 
 **5. Why does a basis require both "independent" and "spanning"?**
 
 > **Reference answer**: spanning without independence means redundant vectors, so coordinate representations are not unique — the same vector has several coefficient sets, and the system is unreliable as a coordinate frame. Independence without spanning means too few vectors, so some vectors cannot be represented at all. With both, "a representation exists" (spanning) and "the representation is unique" (independence) hold together, which is what a legitimate set of axes requires.
-
-As a supplement, uniqueness follows like this: if one vector had two coefficient sets, subtracting them would give a non-trivial linear combination equal to zero — which is precisely linear dependence. So independence is equivalent to uniqueness of representation.
+>
+> As a supplement, uniqueness follows like this: if one vector had two coefficient sets, subtracting them would give a non-trivial linear combination equal to zero — which is precisely linear dependence. So independence is equivalent to uniqueness of representation.

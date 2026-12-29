@@ -243,11 +243,13 @@ gives the right answer. This is **not a proof** — independence fails — but i
 
 > **Proof**: Induct on $n$. The case $n=2$ is the Venn-diagram identity.
 >
-> Assume the formula holds for $n$, and set $C=A_1\cup\cdots\cup A_n$. Consider the formula for $n+1$ events and split its terms into those **not containing** $A_{n+1}$ and those **containing** $A_{n+1}$.
+> Assume the formula holds for $n$, and set $C=A_1\cup\cdots\cup A_n$. Consider the formula for $n+1$ events and split its terms into three parts: those **not containing** $A_{n+1}$, the single term $+P(A_{n+1})$ **alone**, and those **containing $A_{n+1}$ together with at least one $A_i$ ($i\le n$)**.
 >
 > The terms not containing $A_{n+1}$ are precisely the inclusion–exclusion formula for the first $n$ events, so by the induction hypothesis they sum to $P(C)$.
 >
-> The terms containing $A_{n+1}$ have the opposite sign to their counterparts in the $n$-event formula. Define helper events
+> The single term containing only $A_{n+1}$ contributes $+P(A_{n+1})$.
+>
+> The remaining terms containing $A_{n+1}$ and at least one $A_i$ ($i\le n$) have the opposite sign to their counterparts in the $n$-event formula. Define helper events
 >
 > $$
 > B_i=A_i\cap A_{n+1}\qquad(i=1,\dots,n).
@@ -267,7 +269,7 @@ gives the right answer. This is **not a proof** — independence fails — but i
 > =-P(C\cap A_{n+1}).
 > $$
 >
-> Adding the two groups gives
+> Adding all three parts gives
 >
 > $$
 > P(C)+P(A_{n+1})-P(C\cap A_{n+1}),
@@ -338,12 +340,12 @@ $$
 where $H_n=\sum_{k=1}^{n}\dfrac{1}{k}$ is the $n$-th harmonic number. For $n=365$,
 
 $$
-H_{365}\approx6.47,
+H_{365}\approx6.48,
 \qquad
-\mathbb{E}[T]\approx6.47\times365\approx2361 .
+\mathbb{E}[T]=365H_{365}\approx2365 .
 $$
 
-So about $2361$ students must be asked to cover all $365$ birthdays — roughly $6.5$ times the number of days.
+So about $2365$ students must be asked to cover all $365$ birthdays — roughly $6.5$ times the number of days.
 
 ### Asymptotics
 
@@ -452,7 +454,7 @@ The middle line uses one key fact: $\mathbb{E}[f]$ is a **constant**, not a rand
 ### Two basic properties
 
 - **Non-negativity**: $\operatorname{Var}(f)\ge0$, since it is the expectation of a non-negative random variable.
-- **Zero means constant**: $\operatorname{Var}(f)=0$ if and only if $f$ is constant. If the variance is zero, the expectation of $(f-\mathbb{E}[f])^2$ is zero; being non-negative, it must vanish identically, so $f=\mathbb{E}[f]$ everywhere.
+- **Zero means constant**: $\operatorname{Var}(f)=0$ if and only if $f$ is constant on all outcomes of positive probability. If the variance is zero, the expectation of $(f-\mathbb{E}[f])^2$ is zero; being non-negative, it must vanish on every outcome with positive probability, so $f=\mathbb{E}[f]$ with probability $1$.
 
 ### Variances add for independent variables
 
@@ -511,10 +513,10 @@ The variance decays like $\dfrac{1}{n}$, so the standard deviation decays like $
 
 - Inclusion–exclusion: the probability of a union equals "singles − pairs + triples − …", with alternating signs.
 - Why signs alternate: an outcome in exactly $r$ events is counted $\sum_{k=1}^r(-1)^{k+1}\binom rk=1$ time.
-- Derangements: $P(\text{nobody correct})=\sum_{r=0}^{n}\dfrac{(-1)^r}{r!}\dfrac{\to1}{e}$.
+- Derangements: $P(\text{nobody correct})=\sum_{r=0}^{n}\dfrac{(-1)^r}{r!}\to\dfrac{1}{e}$.
 - Binomial coefficients $\binom nr=\dfrac{n(n-1)\cdots(n-r+1)}{r!}$ count the terms at level $r$.
 - Linearity of expectation needs no independence: the expected number of correct returns is always $1$.
-- Coupon collector: split into stages to get $\mathbb{E}[T]=nH_n\approx n\ln n$; about $2361$ for $n=365$.
+- Coupon collector: split into stages to get $\mathbb{E}[T]=nH_n\approx n\ln n$; about $2365$ for $n=365$.
 - Independent random variables satisfy $\mathbb{E}[fg]=\mathbb{E}[f]\mathbb{E}[g]$; without independence it can fail ($\mathbf{1}_A$ and $\mathbf{1}_{A^c}$).
 - Variance $\operatorname{Var}(f)=\mathbb{E}[(f-\mathbb{E}f)^2]=\mathbb{E}[f^2]-(\mathbb{E}f)^2\ge0$, zero exactly for constants.
 - Variances of independent random variables add; without independence the cross term is generally nonzero.

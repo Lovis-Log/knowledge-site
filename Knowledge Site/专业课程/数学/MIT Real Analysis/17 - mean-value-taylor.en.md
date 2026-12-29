@@ -244,7 +244,7 @@ $$
 
 It matches value and first derivative: $P_1(a)=f(a)$ and $P_1'(a)=f'(a)$. The question is the size of the error.
 
-> **Theorem (first-order Taylor)**: Let $f$ be twice differentiable on an interval containing $a$ and $b$. Then some $c$ strictly between $a$ and $b$ satisfies
+> **Theorem (first-order Taylor)**: Let $a\ne b$, and let $f$ be twice differentiable on an interval containing $a$ and $b$. Then some $c$ strictly between $a$ and $b$ satisfies
 >
 > $$
 > f(b)=P_1(b)+\frac{f''(c)}{2}(b-a)^2 .
@@ -252,7 +252,7 @@ It matches value and first derivative: $P_1(a)=f(a)$ and $P_1'(a)=f'(a)$. The qu
 
 The remainder $\dfrac{f''(c)}{2}(b-a)^2$ is controllable as soon as a bound on $f''$ is known.
 
-> **Proof** (Rolle twice): Fix $a,b$ and define the number
+> **Proof** (Rolle twice): Fix $a,b$ (assuming $a<b$; the case $b<a$ is symmetric) and define the number
 >
 > $$
 > M=\frac{2\big(f(b)-P_1(b)\big)}{(b-a)^2},
@@ -312,7 +312,7 @@ The remainder $\dfrac{f''(c)}{2}(b-a)^2$ is controllable as soon as a bound on $
 
 ## The general Taylor formula
 
-Repeating the argument $k$ times gives the $k$-th order version. Let $f$ be $k$ times differentiable on an interval containing $a$ and $b$, and define the Taylor polynomial of degree $k-1$
+Repeating the argument $k$ times gives the $k$-th order version. Let $a\ne b$, and let $f$ be $k$ times differentiable on an interval containing $a$ and $b$, and define the Taylor polynomial of degree $k-1$
 
 $$
 P_{k-1}(x)=\sum_{i=0}^{k-1}\frac{f^{(i)}(a)}{i!}(x-a)^i
@@ -327,7 +327,7 @@ $$
 
 The last term is the **remainder**. For $k=2$ this is the previous result, since $P_1$ is the polynomial of degree $1$ and the remainder is divided by $2!$.
 
-> **Proof** (sketch): Identical to the case $k=2$, just repeated.
+> **Proof** (sketch): Identical to the case $k=2$ (again assuming $a<b$), just repeated.
 >
 > 1. Put $M=\dfrac{k!\,\big(f(b)-P_{k-1}(b)\big)}{(b-a)^k}$, so that $h(b)=0$ for
 >
@@ -371,7 +371,7 @@ If the same $C$ bounds the derivatives of all orders under consideration, the fa
 
 > **Key takeaway**: Fermat gives the necessary condition at a local extremum, Rolle produces a horizontal tangent, and repeated mean value arguments on auxiliary functions yield Taylor's formula and remainder estimates.
 
-> **Pitfall**: $f'(x_0)=0$ is only necessary and not sufficient for an extremum ($x^3$ at $0$); a one-sided extremum controls only one side of the difference quotient, so both sides must be treated separately.
+> **Pitfall**: $f'(x_0)=0$ is only necessary and not sufficient for an extremum ($x^3$ at $0$); an endpoint extremum controls only one side of the difference quotient, so Fermat's lemma requires an interior point to inspect both sides.
 
 ## What this lecture establishes
 

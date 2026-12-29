@@ -222,7 +222,7 @@ $$
 d(y_{k+1},y_k)\le d(y_{k+1},q)+d(q,y_k)<r_{k+1}+r_k .
 $$
 
-For any $w\in B_{2r_{k+1}}(y_{k+1})$,
+For any $w\in\overline{B_{2r_{k+1}}(y_{k+1})}$,
 
 $$
 d(w,y_k)\le d(w,y_{k+1})+d(y_{k+1},y_k)<2r_{k+1}+r_{k+1}+r_k=3r_{k+1}+r_k .
@@ -234,7 +234,7 @@ $$
 3\cdot\frac{r_k}{4}+r_k=\frac{7r_k}{4}<2r_k .
 $$
 
-So $B_{2r_{k+1}}(y_{k+1})\subseteq B_{2r_k}(y_k)$, hence $C_{k+1}\subseteq C_k$.
+So $\overline{B_{2r_{k+1}}(y_{k+1})}\subseteq B_{2r_k}(y_k)\subseteq\overline{B_{2r_k}(y_k)}$, hence $C_{k+1}\subseteq C_k$.
 
 **That is why the ball is doubled.** Using $B_{r_{k+1}}$ directly, part of it could stick outside the previous ball and nestedness would fail; after doubling to $2r_{k+1}=\dfrac{r_k}{2}$, the triangle inequality fits it inside the ball of radius $2r_k$. Since $r_k$ quarters at each step, $2r_k\to0$.
 
@@ -269,7 +269,7 @@ Nothing assumes completeness: the limit $p$ is **constructed** from nested close
 
 **1. Why does the closed unit ball of $C[0,1]$ contain infinitely many functions pairwise at distance $1$? Verify $d(f_n,f_m)=1$.**
 
-> **Reference answer**: Take the step functions $f_n$: equal to $1$ on $[0,\dfrac{1}{n+1}]$, $0$ on $[\dfrac{1}{n},1]$, linear in between. Let $n<m$. At $x=\dfrac{1}{n+1}$, $f_n(x)=1$; and since $m\ge n+1$ we have $\dfrac{x\ge1}{m}$, so $f_m(x)=0$. The difference is $1$, hence $d(f_n,f_m)\ge1$. Both functions take values in $[0,1]$, so the difference never exceeds $1$ and $d\le1$. Therefore $d(f_n,f_m)=1$.
+> **Reference answer**: Take the step functions $f_n$: equal to $1$ on $[0,\dfrac{1}{n+1}]$, $0$ on $[\dfrac{1}{n},1]$, linear in between. Let $n<m$. At $x=\dfrac{1}{n+1}$, $f_n(x)=1$; and since $m\ge n+1$ we have $x=\dfrac{1}{n+1}\ge\dfrac{1}{m}$, so $f_m(x)=0$. The difference is $1$, hence $d(f_n,f_m)\ge1$. Both functions take values in $[0,1]$, so the difference never exceeds $1$ and $d\le1$. Therefore $d(f_n,f_m)=1$.
 
 **2. Use this family to show the closed unit ball is not compact.**
 
@@ -281,7 +281,7 @@ Nothing assumes completeness: the limit $p$ is **constructed** from nested close
 
 **4. In the BW proof, why must the ball of radius $r_{k+1}$ be doubled to $2r_{k+1}$?**
 
-> **Reference answer**: The small balls covering $C_k$ are centred inside $C_k$ and may stick partly outside the previous ball $B_{r_k}(y_k)$, so they cannot be used directly to get nestedness. After doubling, for $w\in B_{2r_{k+1}}(y_{k+1})$ the triangle inequality gives
+> **Reference answer**: The small balls covering $C_k$ are centred inside $C_k$ and may stick partly outside the previous ball $B_{r_k}(y_k)$, so they cannot be used directly to get nestedness. After doubling, for $w\in\overline{B_{2r_{k+1}}(y_{k+1})}$ the triangle inequality gives
 >
 > $$
 > d(w,y_k)<3r_{k+1}+r_k=\frac{7r_k}{4}<2r_k,

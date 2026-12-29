@@ -67,7 +67,7 @@ Edges pointing backwards do not count.
 > z\le\operatorname{cap}(C).
 > $$
 
-> **Proof**: Compute the net outflow from $C$ in two ways. On one hand, conservation kills every vertex except $s$, so
+> **Proof**: Compute the net outflow from $C$ in two ways. On one hand, conservation kills every vertex in $C$ except $s$ (and summing conservation over all vertices shows the net outflow at $s$ equals the net inflow $z$ at $t$), so
 >
 > $$
 > \sum_{i\in C}\Big(\sum_j x_{ij}-\sum_k x_{ki}\Big)
@@ -98,7 +98,7 @@ $$
 & x_{ij}\le u_{ij} &&\forall(i,j)\in E &&(\alpha_{ij}\ge0)\\
 & \sum_{j}x_{ij}-\sum_{k}x_{ki}=0 &&\forall i\ne s,t &&(\beta_i\ \text{free})\\
 & z-\sum_{k}x_{kt}=0 && &&(\gamma\ \text{free})\\
-& x_{ij}\ge0 .
+& x_{ij}\ge0,\quad z\ge0 .
 \end{aligned}
 $$
 
@@ -157,13 +157,13 @@ So **a 0/1 dual solution is a cut, and the dual objective is its capacity**.
 
 ### Why the optimum can be taken 0/1
 
-Take any dual feasible $\beta$ with $\beta_s=0$, $\beta_t=1$. Sort its distinct values:
+Take any dual feasible $\beta$ with $\beta_s=0$, $\beta_t=1$. Clamping any $\beta_i$ outside $[0,1]$ to $\min(1,\max(0,\beta_i))$ preserves $\beta_s=0$, $\beta_t=1$ and never increases $\max(0,\beta_j-\beta_i)$ on any edge, so we may assume $\beta_i\in[0,1]$ for all $i$. Sort its distinct values:
 
 $$
 0=\tau_0<\tau_1<\cdots<\tau_k=1,
 $$
 
-and let $C_r=\{i:\beta_i\le\tau_r\}$. This gives nested cuts $C_1\subseteq C_2\subseteq\cdots\subseteq C_k$, with $C_k$ containing $s$ but not $t$.
+and let $C_r=\{i:\beta_i<\tau_r\}$ for $r=1,\dots,k$. This gives nested cuts $C_1\subseteq C_2\subseteq\cdots\subseteq C_k$, each containing $s$ (since $\beta_s=0<\tau_r$) and excluding $t$ (since $\beta_t=1\ge\tau_r$).
 
 An edge from level $\beta_i$ to level $\beta_j$ contributes $(\beta_j-\beta_i)$ times its capacity; splitting that difference across the layers it crosses gives, layer by layer, the capacity crossing that layer times the gap between layers. Hence
 
@@ -241,7 +241,7 @@ $$
 \text{cover}=\{v\in L:\ s\to v\ \text{is cut}\}\cup\{w\in R:\ w\to t\ \text{is cut}\}.
 $$
 
-If some edge $vw$ had neither endpoint chosen, then $s\to v\to w\to t$ would be a path of positive capacity, contradicting that the cut separates $s$ from $t$. So the set covers every edge and its size equals the cut capacity.
+If some edge $vw$ had neither endpoint chosen, then $v\in C$ and $w\notin C$, so the capacity-$\infty$ edge $v\to w$ would cross the cut (no other edge on $s\to v\to w\to t$ is cut), contradicting finite cut capacity. So the set covers every edge and its size equals the cut capacity.
 
 By max-flow min-cut, maximum matching equals minimum vertex cover — König's theorem. The previous lecture proved it through LP integrality; this is the same fact seen through flows.
 
@@ -267,11 +267,11 @@ By max-flow min-cut, maximum matching equals minimum vertex cover — König's t
 
 **2. Write the max-flow LP and name the dual variable attached to each constraint.**
 
-> **Reference answer**: $\max z$ subject to $x_{ij}\le u_{ij}$ (dual $\alpha_{ij}\ge0$), $\sum_j x_{ij}-\sum_k x_{ki}=0$ (free $\beta_i$), $z-\sum_k x_{kt}=0$ (free $\gamma$), $x_{ij}\ge0$. Normalising $\beta_s=0$ and $\beta_t=\gamma$ gives the dual $\min\sum u_{ij}\alpha_{ij}$ with $\alpha_{ij}+\beta_i-\beta_j\ge0$ and $\beta_t\ge1$.
+> **Reference answer**: $\max z$ subject to $x_{ij}\le u_{ij}$ (dual $\alpha_{ij}\ge0$), $\sum_j x_{ij}-\sum_k x_{ki}=0$ (free $\beta_i$), $z-\sum_k x_{kt}=0$ (free $\gamma$), $x_{ij}\ge0$, $z\ge0$. Normalising $\beta_s=0$ and $\beta_t=\gamma$ gives the dual $\min\sum u_{ij}\alpha_{ij}$ with $\alpha_{ij}+\beta_i-\beta_j\ge0$ and $\beta_t\ge1$.
 
 **3. Why can the dual optimum be taken with $\beta_i\in\{0,1\}$?**
 
-> **Reference answer**: For any feasible $\beta$, the objective is minimised by $\alpha_{ij}=\max(0,\beta_j-\beta_i)$. Sort the distinct values as $0=\tau_0<\dots<\tau_k=1$ and set $C_r=\{i:\beta_i\le\tau_r\}$. Each edge's contribution splits across the layers it crosses, so the objective equals $\sum_r(\tau_r-\tau_{r-1})\operatorname{cap}(C_r)$ — a convex combination of cut capacities, hence at least the minimum cut. The 0/1 indicator of a minimum cut attains that value, so a 0/1 optimum exists.
+> **Reference answer**: For any feasible $\beta$, the objective is minimised by $\alpha_{ij}=\max(0,\beta_j-\beta_i)$, and clamping $\beta_i$ to $[0,1]$ cannot increase it. Sort the distinct values as $0=\tau_0<\dots<\tau_k=1$ and set $C_r=\{i:\beta_i<\tau_r\}$ ($r=1,\dots,k$). Each edge's contribution splits across the layers it crosses, so the objective equals $\sum_r(\tau_r-\tau_{r-1})\operatorname{cap}(C_r)$ — a convex combination of cut capacities, hence at least the minimum cut. The 0/1 indicator of a minimum cut attains that value, so a 0/1 optimum exists.
 
 **4. With integer capacities, why must an integral maximum flow exist?**
 

@@ -37,7 +37,7 @@ The naive "blocks of four" scheme has a limit: to send a million bits at a one-p
 | 8:29 | Venn-diagram construction of the (7,4) code: four message bits plus three parity bits |
 | 15:48 | Definition of a linear code: closed under addition and scalar multiplication |
 | 18:10 | Generator matrix $G$; encoding $c=mG$ |
-| 26:51 | Theorem: a code of minimum distance $d$ corrects $\lfloor\dfrac{d-1}{2\rfloor}$ errors |
+| 26:51 | Theorem: a code of minimum distance $d$ corrects $\left\lfloor\dfrac{d-1}{2}\right\rfloor$ errors |
 | 37:38 | The general Hamming family: $n=2^s-1$, $k=2^s-1-s$ |
 | 49:31 | Generator and parity-check matrices; $GH^T=0$ |
 | 1:02:15 | The syndrome depends only on the error |
@@ -198,8 +198,8 @@ Indeed $d_H(c_1,c_2)=w(c_1-c_2)$, and since the code is closed under subtraction
 > $$
 > t=\left\lfloor\frac{d-1}{2}\right\rfloor
 > $$
-
-errors.
+>
+> errors.
 
 > **Proof**: Suppose it cannot. Then some received vector $\tilde c$ lies within distance $t$ of two distinct codewords $c_1\ne c_2$:
 >
@@ -217,7 +217,7 @@ errors.
 >
 > contradicting the definition of $d$. $\square$
 
-Geometrically, the balls of radius $t$ around distinct codewords are disjoint. A received vector inside one ball has a unique owner; near an overlap it would not. The value $t=\lfloor\dfrac{d-1}{2\rfloor}$ is exactly what can be guaranteed: $d=3$ gives $t=1$, $d=7$ gives $t=3$.
+Geometrically, the balls of radius $t$ around distinct codewords are disjoint. A received vector inside one ball has a unique owner; near an overlap it would not. The value $t=\left\lfloor\dfrac{d-1}{2}\right\rfloor$ is exactly what can be guaranteed: $d=3$ gives $t=1$, $d=7$ gives $t=3$.
 
 ## The general Hamming family
 
@@ -229,9 +229,9 @@ n=2^s-1,
 k=2^s-1-s .
 $$
 
-Build $G=[I_k\mid P]$ where the columns of $P$ run through all length-$s$ binary vectors with **at least two 1s**.
+Build $G=[I_k\mid P]$, where $P$ is a $k\times s$ matrix whose rows run through all length-$s$ binary vectors with **at least two 1s** (equivalently, the columns of $P^T$ in $H=[P^T\mid I_s]$).
 
-Why exactly $k$ columns? There are $2^s$ binary strings of length $s$; remove the all-zero string (one) and the unit vectors (s), leaving $2^s-1-s$. And $n=k+s$ is the number of message plus parity positions.
+Why exactly $k$ rows? There are $2^s$ binary strings of length $s$; remove the all-zero string (one) and the unit vectors ($s$), leaving $2^s-1-s$. And $n=k+s$ is the number of message plus parity positions.
 
 - $s=3$: $k=4$, $n=7$ — the (7,4) code;
 - $s=4$: $k=11$, $n=15$ — the (15,11) code;
@@ -239,13 +239,13 @@ Why exactly $k$ columns? There are $2^s$ binary strings of length $s$; remove th
 
 **The minimum distance is 3.** Three cases:
 
-1. **A single row**: the identity block contributes one 1, and the corresponding column of $P$ has at least two 1s, so the weight is at least 3.
-2. **A sum of two rows**: the identity block has exactly two 1s; the parity part is the XOR of two distinct columns, which is nonzero, so at least one more 1. Weight at least 3.
+1. **A single row**: the identity block contributes one 1, and the corresponding row of $P$ has at least two 1s, so the weight is at least 3.
+2. **A sum of two rows**: the identity block has exactly two 1s; the parity part is the XOR of two distinct rows, which is nonzero, so at least one more 1. Weight at least 3.
 3. **A sum of three or more rows**: the identity block alone has at least three 1s.
 
-So $d=3$ and $\lfloor\dfrac{3-1}{2\rfloor}=1$ error is corrected.
+So $d=3$ and $\left\lfloor\dfrac{3-1}{2}\right\rfloor=1$ error is corrected.
 
-This also explains why the columns of $P$ must be **distinct**: two equal columns would XOR to zero, dropping the weight of that two-row sum to 2 and the minimum distance to 2, which detects but cannot correct.
+This also explains why the rows of $P$ (the columns of $P^T$ in $H$) must be **distinct**: two equal rows would XOR to zero, dropping the weight of that two-row sum to 2 and the minimum distance to 2, which detects but cannot correct.
 
 ## Syndrome decoding
 
@@ -280,7 +280,7 @@ For a general linear code there is no efficient universal way to invert $\sigma\
 A Hamming code corrects one bit, so only weight-one errors matter. If $e$ has its 1 in position $j$, then
 
 $$
-eH^{T}=H^{T}\text{'s }j\text{-th column}.
+eH^{T}=\text{row }j\text{ of }H^{T}=(\text{column }j\text{ of }H)^{T}.
 $$
 
 So **the syndrome is literally column $j$ of $H$**. Since the columns are all nonzero vectors and therefore distinct, a lookup locates the error, which is then flipped.
@@ -330,7 +330,7 @@ $$
 
 the $(23,12,7)$ **Golay code**, connected to finite simple groups and other deep structures. Over $\mathbb F_3$ there is the $(11,6,5)$ ternary Golay code. Perfect codes are extremely rare, so one cannot rely on perfection for all correction needs.
 
-> **Key takeaway**: A linear code is described by a generator matrix $G$ and parity-check matrix $H$ with $GH^T=0$; the syndrome $\sigma=\tilde c H^T$ depends only on the error, and minimum distance $d$ corrects $t=\lfloor\dfrac{d-1}{2}\rfloor$ errors.
+> **Key takeaway**: A linear code is described by a generator matrix $G$ and parity-check matrix $H$ with $GH^T=0$; the syndrome $\sigma=\tilde c H^T$ depends only on the error, and minimum distance $d$ corrects $t=\left\lfloor\dfrac{d-1}{2}\right\rfloor$ errors.
 
 > **Pitfall**: Minimum distance equals the minimum weight of a nonzero codeword; the parity-check columns of a Hamming code must be distinct and nonzero, or the minimum distance drops and single-error localisation fails.
 
@@ -339,10 +339,10 @@ the $(23,12,7)$ **Golay code**, connected to finite simple groups and other deep
 - Random codebooks are unimplementable and nearest-codeword decoding is generally exponential or NP-hard; structured linear codes are needed.
 - A linear code is closed under addition and scalar multiplication, contains zero, and is described by a generator matrix $G$ with $c=mG$.
 - A parity-check matrix satisfies $GH^T=0$, and the syndrome $\sigma=\tilde cH^T=eH^T$ depends only on the error.
-- Minimum distance $d$ gives correction of $\lfloor\dfrac{d-1}{2\rfloor}$ errors; for linear codes $d$ is the minimum nonzero weight.
+- Minimum distance $d$ gives correction of $\left\lfloor\dfrac{d-1}{2}\right\rfloor$ errors; for linear codes $d$ is the minimum nonzero weight.
 - Hamming codes have $n=2^s-1$, $k=2^s-1-s$, $d=3$, and correct one error; their parity-check columns are all nonzero $s$-bit vectors.
 - Hamming decoding is "which column equals the syndrome", costing polynomial time.
-- Hamming codes are perfect: $2^s$ syndromes match "no error plus $n$ single-bit errors"; the only binary perfect codes are Hamming and Golay.
+- Hamming codes are perfect: $2^s$ syndromes match "no error plus $n$ single-bit errors"; the only nontrivial binary perfect codes are Hamming and Golay.
 
 ## Check Your Understanding
 
@@ -350,7 +350,7 @@ the $(23,12,7)$ **Golay code**, connected to finite simple groups and other deep
 
 > **Reference answer**: The three parity circles produce three check bits, and each position has a distinct pattern of circle membership. The seven positions (four message, three parity) have seven distinct patterns, so three check bits identify a single flipped position — equivalently, the seven columns of the parity-check matrix are distinct.
 >
-> Two errors cannot be corrected because two different pairs may yield the same check result: flipping positions $x,y$ gives the XOR of two columns, and another pair $x',y'$ could give the same XOR, making them indistinguishable. More fundamentally, the minimum distance is 3, so the theorem guarantees only $\lfloor\dfrac{3-1}{2\rfloor}=1$.
+> Two errors cannot be corrected because two different pairs may yield the same check result: flipping positions $x,y$ gives the XOR of two columns, and another pair $x',y'$ could give the same XOR, making them indistinguishable. More fundamentally, the minimum distance is 3, so the theorem guarantees only $\left\lfloor\dfrac{3-1}{2}\right\rfloor=1$.
 
 **2. Why must a linear code contain the all-zero vector? Use this to show that minimum distance equals minimum nonzero weight.**
 
@@ -358,9 +358,9 @@ the $(23,12,7)$ **Golay code**, connected to finite simple groups and other deep
 >
 > For distinct codewords $c_1\ne c_2$, the difference $c_1-c_2$ is a nonzero codeword (closure under additive inverses). Since $d_H(c_1,c_2)=w(c_1-c_2)$, the set of pairwise distances equals the set of weights of nonzero codewords, so their minima agree.
 
-**3. Prove that a code of minimum distance $d$ corrects $\lfloor\dfrac{d-1}{2\rfloor}$ errors.**
+**3. Prove that a code of minimum distance $d$ corrects $\left\lfloor\dfrac{d-1}{2}\right\rfloor$ errors.**
 
-> **Reference answer**: Let $t=\lfloor\dfrac{d-1}{2\rfloor}$, so $2t\le d-1$. Suppose some received vector $\tilde c$ is within distance $t$ of two distinct codewords $c_1,c_2$. The triangle inequality gives
+> **Reference answer**: Let $t=\left\lfloor\dfrac{d-1}{2}\right\rfloor$, so $2t\le d-1$. Suppose some received vector $\tilde c$ is within distance $t$ of two distinct codewords $c_1,c_2$. The triangle inequality gives
 >
 > $$
 > d_H(c_1,c_2)\le d_H(c_1,\tilde c)+d_H(\tilde c,c_2)\le2t\le d-1<d,
@@ -425,7 +425,7 @@ the $(23,12,7)$ **Golay code**, connected to finite simple groups and other deep
 >
 > the ball volume on the left, the space size divided by the code size on the right. For binary Hamming codes with $t=1$, the left side is $1+n=1+(2^s-1)=2^s$, matching $q^{n-k}=2^s$.
 >
-> Perfect codes are rare because this is a very tight Diophantine equation in $n$, $t$, and $q$. Over the binary alphabet only Hamming codes and the $(23,12,7)$ Golay code qualify; over $\mathbb F_3$ there is additionally the $(11,6,5)$ ternary Golay code. For most parameters the balls must overlap or leave gaps.
+> Perfect codes are rare because this is a very tight Diophantine equation in $n$, $t$, and $q$. Over the binary alphabet only Hamming codes and the $(23,12,7)$ Golay code qualify among nontrivial codes; over $\mathbb F_3$ there is additionally the $(11,6,5)$ ternary Golay code. For most parameters the balls must overlap or leave gaps.
 
 ## Relation to neighbouring lectures
 

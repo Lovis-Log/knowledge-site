@@ -218,9 +218,9 @@ $$
 
 Because both types submit, the essay event screens nothing and the posterior equals the prior.
 
-The school's expected payoff: admitting gives $\dfrac12(3)+\dfrac12(-2)=0.5>0$, rejecting gives 0. So admitting is optimal. ✓
+The school's expected payoff: admitting gives $\dfrac12(3)+\dfrac12(-2)=0.5>0$, rejecting gives 0. So admitting is optimal.
 
-Now the students. Given "essay means admit, no essay means reject", a passionate student gets $2-c$ from submitting and 0 from not, so she submits whenever $c<2$; an unenthusiastic student gets $1-c$ versus 0, so she submits whenever $c<1$. Under $c<1$ both hold. ✓
+Now the students. Given "essay means admit, no essay means reject", a passionate student gets $2-c$ from submitting and 0 from not, so she submits whenever $c<2$; an unenthusiastic student gets $1-c$ versus 0, so she submits whenever $c<1$. Under $c<1$ both hold.
 
 Everything looks consistent. But there is a hole: **what does the school believe at the "no essay" information set?**
 
@@ -265,7 +265,7 @@ The equilibrium becomes: both types submit; the school admits on an essay and re
 
 So for any $p\le \dfrac{2}{5}$ — with $c<1$ still in force, so that both types want to submit — this is a perfect Bayesian equilibrium. Ball's phrasing: we have constructed a **family** of equilibria — same strategies, with the belief varying continuously over an interval.
 
-> **Pitfall**: There is a mistake students often make, and Ball singles it out: **"p can be anything" does not mean "p can be omitted"**. Writing down an equilibrium requires choosing a specific $p$. The freedom is real, but the choice must actually be made.
+> **Pitfall**: There is a mistake students often make, and Ball singles it out: **"$p$ can be anything" does not mean "$p$ can be omitted"**. Writing down an equilibrium requires choosing a specific $p$. The freedom is real, but the choice must actually be made.
 
 ### The separating equilibrium: making the essay a signal
 
@@ -377,7 +377,7 @@ Looking back at the two examples, the division of labour is clear:
 
 **3. In the pooling equilibrium, why can't Bayes' rule compute the belief at the "no essay" information set?**
 
-> **Reference answer**: Because under that equilibrium both types submit, so the event "no essay" has probability zero. Bayes' rule reads $\Pr(A\mid B)=\Pr\dfrac{A\cap B}{\Pr(B)}$, undefined when the denominator is zero. This is not a computational inconvenience: conditional probability is simply not defined for zero-probability events.
+> **Reference answer**: Because under that equilibrium both types submit, so the event "no essay" has probability zero. Bayes' rule reads $\Pr(A\mid B)=\dfrac{\Pr(A\cap B)}{\Pr(B)}$, undefined when the denominator is zero. This is not a computational inconvenience: conditional probability is simply not defined for zero-probability events.
 
 **4. Why does the pooling equilibrium require $p\le \dfrac{2}{5}$ rather than allowing any $p$?**
 

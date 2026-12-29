@@ -128,7 +128,7 @@ $$
 =\frac{(-1)^{k-1}(2k-3)!!}{2^k\,k!}\quad(k\ge1),
 $$
 
-and $(2k-3)!!=1\cdot3\cdot5\cdots(2k-3)$ is the double factorial. Substituting $a=-4x$:
+and $(2k-3)!!=1\cdot3\cdot5\cdots(2k-3)$ is the double factorial (with $(-1)!!=1$ so the formula also holds for $k=1$). Substituting $a=-4x$:
 
 $$
 \binom{\frac{1}{2}}{k}(-4x)^k
@@ -171,7 +171,7 @@ C_n=\frac{(2n)!}{2^n n!}\cdot\frac{2^n}{(n+1)!}
 =\frac{1}{n+1}\binom{2n}{n}.
 $$
 
-Check: $n=3$ gives $\dfrac14\binom63=\dfrac{20}{4}=5$, and $5!!\dfrac{\cdot2^3}{4!}=\dfrac{15\cdot8}{24}=5$. Also $C_4=\dfrac15\binom84=\dfrac{70}{5}=14$, matching the enumeration.
+Check: $n=3$ gives $\dfrac14\binom63=\dfrac{20}{4}=5$, and $\dfrac{5!!\cdot2^3}{4!}=\dfrac{15\cdot8}{24}=5$. Also $C_4=\dfrac15\binom84=\dfrac{70}{5}=14$, matching the enumeration.
 
 ## A second route: decomposing Dyck paths
 
@@ -268,7 +268,7 @@ $$
 
 That $b_2=0$ rather than $1$ reflects the fact that adding a piece of length $2$ to the empty tiling is not allowed — the shortest indecomposable piece has length $3$. As in the previous lecture's tiling example, the denominator encodes the recurrence and the numerator encodes the initial conditions.
 
-The recurrence is also visible directly: any nonempty tiling ends either with a vertical piece of length $2$ ($b_{n-2}$ ways) or with a length-$3$ indecomposable piece in one of two orientations ($2b_{n-3}$ ways).
+Classifying by the last indecomposable piece directly gives $b_n=2b_{n-3}+2b_{n-5}+2b_{n-7}+\cdots$; subtracting $b_{n-2}=2b_{n-5}+2b_{n-7}+\cdots$ yields $b_n=b_{n-2}+2b_{n-3}$ (there is no standalone vertical piece of length $2$).
 
 > **Key takeaway**: The Catalan generating function comes from the binary-tree decomposition $C(x)=1+xC(x)^2$, with $C(0)=1$ selecting the minus root; expanding $\sqrt{1-4x}$ binomially yields $C_n=\dfrac{1}{n+1}\binom{2n}{n}$.
 
@@ -392,7 +392,7 @@ $$
 
 **5. In the tiling problem, why is $a_{2k}=0$ but $a_{2k+1}=2$? Why is $b_2=0$?**
 
-> **Reference answer**: An indecomposable piece admits no vertical cut into two tileable strips. The two tile shapes force odd length: the shortest case has length $3$, and each extra pair of "Z" pieces adds $2$ while the ends must be capped by mirror-image "L" pieces. So only lengths $2k+1$ occur, each in exactly two mirror forms, giving $a_{2k+1}=2$ and $a_{2k}=0$. $b_2=0$ because the empty tiling cannot be extended to length $2$ by adding an indecomposable piece — the shortest has length $3$; the recurrence itself only starts at $n=3$.
+> **Reference answer**: An indecomposable piece admits no vertical cut into two tileable strips. The two tile shapes force odd length: the shortest case has length $3$, and each extra "Z" piece adds $2$ while the ends must be capped by mirror-image "L" pieces. So only lengths $2k+1$ occur, each in exactly two mirror forms, giving $a_{2k+1}=2$ and $a_{2k}=0$. $b_2=0$ because the empty tiling cannot be extended to length $2$ by adding an indecomposable piece — the shortest has length $3$; the recurrence itself only starts at $n=3$.
 
 **6. Why does the sequence theorem require objects of size at least $1$? What goes wrong otherwise?**
 

@@ -60,7 +60,7 @@ Intuitively, the limsup is the smallest eventual upper bound: every number large
 | 0:00 | Tail suprema; monotonicity; definition of limsup and liminf |
 | 11:49 | Radius of convergence: why convergence occupies one interval |
 | 14:16 | Root test 2.0 (limsup version) and its proof |
-| 21:08 | $R=\dfrac{1}{\limsup}|a_n|^{\frac{1}{n}}$ and the boundary cases |
+| 21:08 | $R=\dfrac{1}{\limsup\lvert a_n\rvert^{\frac{1}{n}}}$ and the boundary cases |
 | 37:23 | Defining the exponential by a power series |
 | 43:35 | Defining $e=E(1)$; checking integer and rational powers |
 | 54:58 | Continuity as the bridge from $\mathbb Q$ to $\mathbb R$ |
@@ -250,7 +250,7 @@ If $f,g$ are continuous, then:
 
 These parallel the algebra of limits of sequences, and so do the proofs: split the error into two parts and allot $\dfrac{\varepsilon}{2}$ to each.
 
-> **Proof** of the product rule (rule 3): Estimate
+> **Proof** (product rule): Estimate
 > $$
 > f(x)g(x)-f(x_0)g(x_0).
 > $$
@@ -322,13 +322,13 @@ If a continuous function admits a $\delta$ depending only on $\varepsilon$, unif
 
 > **Key takeaway**: limsup is the infimum of tail suprema and exists for every sequence; replacing the limit in the root test by limsup handles cases where the limit fails to exist and gives radius $R=\dfrac{1}{\limsup |a_n|^{\frac{1}{n}}}$.
 
-> **Pitfall**: At an endpoint $|x|=R$ of a power series the convergence question must be checked separately; the continuity threshold $\delta$ may depend on $x_0$, and openness must always be read relative to the ambient space.
+> **Pitfall**: At an endpoint $|x|=R$ of a power series the convergence question must be checked separately rather than inferred from the interior; the continuity threshold $\delta$ may depend on $x_0$ (as with $\dfrac{1}{x}$, where $\delta$ contains $x_0^2$), and continuity is only defined at points of the domain.
 
 ## What this lecture establishes
 
 - The limsup is the infimum of tail suprema and always exists; the liminf is defined symmetrically.
 - Root test 2.0 uses the limsup instead of a limit and applies to any series.
-- Radius of convergence $R=\dfrac{1}{\limsup}|a_n|^{\frac{1}{n}}$; absolute convergence for $|x|<R$, divergence for $|x|>R$, endpoints checked separately.
+- Radius of convergence $R=\dfrac{1}{\limsup|a_n|^{\frac{1}{n}}}$; absolute convergence for $|x|<R$, divergence for $|x|>R$, endpoints checked separately.
 - The convergence set is always an interval centred at $0$, never a scattered set.
 - $E(x)=\sum \dfrac{x^n}{n!}$ is defined on all of $\mathbb R$ and is everywhere positive (positivity at negative $x$ borrows the next lecture's addition formula).
 - $e=E(1)$; for integers and rationals $q$, $e^q=E(q)$.
@@ -348,7 +348,7 @@ If a continuous function admits a $\delta$ depending only on $\varepsilon$, unif
 
 **3. Why must the convergence set of a power series be an interval centred at $0$, and not something like "converges at $x=5$, diverges at $x=10$, converges again at $x=20$"?**
 
-> **Reference answer**: The root test gives the criterion $|x|\cdot\limsup|a_n|^{\frac{1}{n}}<1$ or $>1$, i.e. $|x|<R$ or $|x|>R$, where $R$ depends only on the coefficients, not on $x$. Convergence therefore depends only on how $|x|$ compares with the single threshold $R$. If $x=20$ converges then $20<R$, so every $y$ with $|y|<20$ also has $|y|<R$ and converges — contradicting divergence at $x=10$. Such an alternating pattern is impossible.
+> **Reference answer**: The root test gives the criterion $|x|\cdot\limsup|a_n|^{\frac{1}{n}}<1$ or $>1$, i.e. $|x|<R$ or $|x|>R$, where $R$ depends only on the coefficients, not on $x$. Convergence therefore depends only on how $|x|$ compares with the single threshold $R$. If $x=20$ converges then $20\le R$, so every $y$ with $|y|<20$ also has $|y|<R$ and converges — contradicting divergence at $x=10$. Such an alternating pattern is impossible.
 
 **4. With $E$ defined by its power series, why does positivity at negative $x$ need an extra step, and what does that step rely on?**
 

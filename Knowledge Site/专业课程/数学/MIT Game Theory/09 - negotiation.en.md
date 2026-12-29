@@ -123,7 +123,7 @@ $$
 
 One step further, period $2n-4$ is the plaintiff proposing again, so $c_d$ is added. The pattern emerges. For $k\ge 1$:
 
-- **Odd periods** $2n-2k-1$ (defendant proposes):
+- **Odd periods** $2n-2k+1$ (defendant proposes):
 
 $$
 s^\ast=J-\hat C_p+(k-1)(c_d-c_p).
@@ -135,7 +135,7 @@ $$
 s^\ast=J-\hat C_p+k\,c_d-(k-1)\,c_p .
 $$
 
-Check $k=1$: the odd formula gives $J-\hat C_p$, the last period, and the even formula gives $J-\hat C_p+c_d$, period $2n-2$. Both match.
+Check $k=1$: the odd formula at period $2n-1$ gives $J-\hat C_p$, the last period, and the even formula at period $2n-2$ gives $J-\hat C_p+c_d$, the period before it. Both match.
 
 **What actually happens?** Period 0 is even, corresponding to $2n-2k=0$, i.e. $k=n$. The plaintiff offers
 

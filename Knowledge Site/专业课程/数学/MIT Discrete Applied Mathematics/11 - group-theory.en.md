@@ -55,14 +55,14 @@ The axioms do not state that the identity or the inverse is unique — both foll
 | $\mathbb Z$ under addition | Yes | Identity $0$, inverse $-a$, commutative |
 | $\mathbb Z$ under multiplication | No | $2$ has inverse $\dfrac{1}{2}\notin\mathbb Z$; $0$ has none |
 | $\mathbb Q\setminus\{0\}$ under multiplication | Yes | Inverse is the reciprocal, identity $1$ |
-| $\mathbb Z_n$ under modular addition | Yes | Identity $0$, inverse $n-a$ |
+| $\mathbb Z_n$ under modular addition | Yes | Identity $0$, inverse $(-a)\bmod n$ |
 | $\mathbb Z_n\setminus\{0\}$ under modular multiplication | Only when $n$ is prime | See below |
 
 ### Why $\mathbb Z_n\setminus\{0\}$ is a group exactly when $n$ is prime
 
-**If $n$ is prime, it is a group.** Closure follows from the definition of modular multiplication: a product of two residues, reduced again, is a residue. Associativity is inherited from integer multiplication. The identity is $1$. The only nontrivial axiom is the inverse: by the lemma from last lecture, $a$ has an inverse whenever $\gcd(a,n)=1$. For prime $n$ and $a\in\{1,\dots,n-1\}$ we have $\gcd(a,n)=1$, so every nonzero element is invertible.
+**If $n$ is prime, it is a group.** Closure: for any $a,b\in\{1,\dots,n-1\}$, since $n$ is prime, $n\nmid a$ and $n\nmid b$ imply $n\nmid ab$, so $ab\bmod n\ne0$ and the product stays in $\mathbb Z_n\setminus\{0\}$. Associativity is inherited from integer multiplication. The identity is $1$. The only nontrivial axiom is the inverse: by the lemma from last lecture, $a$ has an inverse whenever $\gcd(a,n)=1$. For prime $n$ and $a\in\{1,\dots,n-1\}$ we have $\gcd(a,n)=1$, so every nonzero element is invertible.
 
-**If $n$ is composite, it is not a group.** Write $n=pq$ with $p,q>1$. Then $p\in\mathbb Z_n\setminus\{0\}$ and $\gcd(p,n)=p\ne1$. By the contrapositive of the same lemma, $p$ has no multiplicative inverse, so the inverse axiom fails.
+**If $n$ is not prime, it is not a group.** When $n=1$ the set is empty and has no identity. When $n$ is composite, write $n=pq$ with $p,q>1$. Then $p\in\mathbb Z_n\setminus\{0\}$ and $\gcd(p,n)=p\ne1$. By the contrapositive of the same lemma, $p$ has no multiplicative inverse, so the inverse axiom fails (and $pq\equiv0$ breaks closure as well).
 
 The lesson: **being a group depends not only on the set but on the operation attached to it.**
 
@@ -149,7 +149,7 @@ $$
 
 It is surjective by definition of $xH$. Hence $|xH|=|H|$. This argument uses the inverse, associativity and the identity — all of the group axioms appear here.
 
-**Step 2: distinct cosets are disjoint.** Suppose $x_iH$ and $x_jH$ share an element, so
+**Step 2: distinct cosets are disjoint.** Suppose $x_iH$ and $x_jH$ share an element, assuming without loss of generality that $i<j$ (so $x_iH$ was removed before $x_j$ was chosen), and write
 
 $$
 x_ih_1=x_jh_2
@@ -193,9 +193,9 @@ Together: $G$ is partitioned into $k$ disjoint blocks of size $|H|$, so $|G|=k|H
 > a^{j-i}\equiv1\pmod p .
 > $$
 >
-> So $k=j-i$ works. The invertibility of $a$ — which comes from $p$ being prime — is what makes this step valid.
+> This shows that at least one positive integer (namely $j-i$) satisfies $a^m\equiv1\pmod p$, so a smallest such positive integer $k$ exists. The invertibility of $a$ — which comes from $p$ being prime — is what makes this step valid.
 >
-> **The powers form a subgroup.** Let $H=\{a^0,a^1,\dots,a^{k-1}\}$. It is closed under multiplication (add exponents, reduce modulo $k$), contains the identity $a^0=1$, and the inverse of $a^m$ is $a^{k-m}$. Hence $H$ is a subgroup with $|H|=k$, since minimality of $k$ makes $a^0,\dots,a^{k-1}$ distinct.
+> **The powers form a subgroup.** Let $H=\{a^0,a^1,\dots,a^{k-1}\}$. It is closed under multiplication (add exponents, reduce modulo $k$), contains the identity $a^0=1$, and the inverse of $a^0$ is $a^0=1$ while the inverse of $a^m$ ($1\le m<k$) is $a^{k-m}$. Hence $H$ is a subgroup with $|H|=k$, since minimality of $k$ makes $a^0,\dots,a^{k-1}$ distinct.
 >
 > **Finish with Lagrange.** $H\le\mathbb Z_p\setminus\{0\}$ and $|\mathbb Z_p\setminus\{0\}|=p-1$, so $k\mid p-1$. Write $p-1=ck$. Then
 >
@@ -238,7 +238,7 @@ So "a degree-$d$ polynomial has at most $d$ roots" is not special to the reals; 
 
 > **Key takeaway**: Organising invertible elements into a group lets Lagrange relate subgroup order to group order via equinumerous cosets; suitable finite groups then yield Fermat's little theorem and Euler's theorem at once.
 
-> **Pitfall**: $\mathbb Z_n\setminus\{0\}$ is a multiplicative group only when $n$ is prime; for composite $n$ one must use $\mathbb Z_n^*$. A subgroup must be closed under the operation and contain inverses — closure alone is insufficient.
+> **Pitfall**: $\mathbb Z_n\setminus\{0\}$ is a multiplicative group only when $n$ is prime; for composite $n$ one must use $\mathbb Z_n^*$. A subgroup must be nonempty, closed under the operation, and contain inverses — closure alone is insufficient.
 
 ## What this lecture establishes
 
@@ -253,7 +253,7 @@ So "a degree-$d$ polynomial has at most $d$ roots" is not special to the reals; 
 
 **1. Prove that $\mathbb Z_n\setminus\{0\}$ is a group under multiplication if and only if $n$ is prime.**
 
-> **Reference answer**: If $n$ is prime, closure, associativity and the identity $1$ are immediate; for any $a\in\{1,\dots,n-1\}$ we have $\gcd(a,n)=1$, so the extended-Euclid lemma gives $b$ with $ab\equiv1$, hence every element is invertible. If $n$ is composite, write $n=pq$ with $1<p,q<n$; then $p$ is not coprime to $n$, so by the contrapositive of the lemma $p$ is not invertible and the inverse axiom fails.
+> **Reference answer**: If $n$ is prime, $a,b\in\{1,\dots,n-1\}$ implies $n\nmid ab$, giving closure; associativity and the identity $1$ are immediate; and for any $a\in\{1,\dots,n-1\}$ we have $\gcd(a,n)=1$, so the extended-Euclid lemma gives $b$ with $ab\equiv1$, hence every element is invertible. If $n=1$ the set is empty and has no identity. If $n$ is composite, write $n=pq$ with $1<p,q<n$; then $p$ is not coprime to $n$, so by the contrapositive of the lemma $p$ is not invertible and the inverse axiom fails (and $pq\equiv0$ breaks closure as well).
 
 **2. Compute $|\mathbb Z_{pq}^*|$ and justify each counting step.**
 
@@ -269,7 +269,7 @@ So "a degree-$d$ polynomial has at most $d$ roots" is not special to the reals; 
 
 **4. Prove Fermat's little theorem using Lagrange's theorem, and explain why the existence of $k$ needs the pigeonhole principle.**
 
-> **Reference answer**: Let $k$ be the least positive integer with $a^k\equiv1\pmod p$. Pigeonhole gives $i<j$ with $a^i\equiv a^j$; since $p$ is prime and $p\nmid a$, $a$ is invertible, so multiplying by $a^{-i}$ yields $a^{j-i}\equiv1$, and $k=j-i$ exists. Let $H=\{a^0,\dots,a^{k-1}\}$; it is closed under multiplication, contains the identity and has inverses $a^{k-m}$, so it is a subgroup of $\mathbb Z_p\setminus\{0\}$ of order $k$. Lagrange gives $k\mid p-1$; writing $p-1=ck$ gives $a^{p-1}=(a^k)^c\equiv1$.
+> **Reference answer**: Let $k$ be the least positive integer with $a^k\equiv1\pmod p$. Pigeonhole gives $i<j$ with $a^i\equiv a^j$; since $p$ is prime and $p\nmid a$, $a$ is invertible, so multiplying by $a^{-i}$ yields $a^{j-i}\equiv1$, so at least one positive exponent (namely $j-i$) works, and hence a smallest positive integer $k$ exists. Let $H=\{a^0,\dots,a^{k-1}\}$; it is closed under multiplication, contains the identity and has inverses $a^0=1$ and $a^{k-m}$ ($1\le m<k$), so it is a subgroup of $\mathbb Z_p\setminus\{0\}$ of order $k$. Lagrange gives $k\mid p-1$; writing $p-1=ck$ gives $a^{p-1}=(a^k)^c\equiv1$.
 
 **5. A group has $6$ elements. Can it have a subgroup of order $4$? Of order $3$?**
 

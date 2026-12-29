@@ -415,7 +415,7 @@ Roll a fair die until the first $6$ appears, and let $T$ be the number of rolls.
 
 ### The wrong intuition: $3$
 
-A natural argument: since every roll is even, only $2,4,6$ are possible; each roll shows $6$ with probability $\dfrac{1}{3}$; so the expected number of rolls is $\dfrac{1}{\dfrac{1}{3}}=3$.
+A natural argument: since every roll is even, only $2,4,6$ are possible; each roll shows $6$ with probability $\dfrac{1}{3}$; so the expected number of rolls is $\dfrac{1}{\frac{1}{3}}=3$.
 
 It sounds airtight. It is wrong.
 
@@ -534,7 +534,7 @@ The lesson: correctness of conditional probability can only be guaranteed by com
 > $$
 > P(T=k\mid\text{all even})=\frac{(\frac{1}{3})^{k-1}(\frac{1}{6})}{\frac{1}{4}}=\frac23\left(\frac13\right)^{k-1},
 > $$
-> a geometric law with success probability $\dfrac{2}{3}$, expectation $\dfrac{3}{2}$. Intuition: under the condition, the first roll is $6$ with probability $\dfrac{P(T=1)}{P(\text{all even})}=\dfrac{\dfrac{1}{6}}{\dfrac{1}{4}}=\dfrac{2}{3}$ — a first roll of $6$ ends the experiment at once and satisfies the condition for free, while a first roll of $2$ or $4$ forces a longer run that must stay even throughout. Conditioning systematically favours early stopping.
+> a geometric law with success probability $\dfrac{2}{3}$, expectation $\dfrac{3}{2}$. Intuition: under the condition, the first roll is $6$ with probability $\dfrac{P(T=1)}{P(\text{all even})}=\dfrac{\frac{1}{6}}{\frac{1}{4}}=\dfrac{2}{3}$ — a first roll of $6$ ends the experiment at once and satisfies the condition for free, while a first roll of $2$ or $4$ forces a longer run that must stay even throughout. Conditioning systematically favours early stopping.
 
 ## Relation to neighbouring lectures
 

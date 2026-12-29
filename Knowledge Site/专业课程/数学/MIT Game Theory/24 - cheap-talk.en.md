@@ -111,6 +111,8 @@ Now stand in the advisor's shoes. If the state is $t$ and the receiver will set 
 
 Ball gives two real versions. An advisor who favours intervention does not say "I favour intervention"; she says "this conflict is extremely serious, you must step in". Someone who wants rate cuts does not say "I like low rates"; he says "inflation is simply not a problem". **Dressing a preference as a fact** is the direct consequence of a bias.
 
+The argument can be stated more formally. Suppose a fully revealing equilibrium exists, so $m(t)=t$ is optimal for the sender in every state $t$. Given the receiver's strategy $y(m)=m$, in any state $t<1$ shading the report upward (for example reporting $t+\beta$ when $t+\beta\le 1$, gaining $\beta^2>0$, or reporting $1$ when $t+\beta>1$) moves the decision strictly closer to $t+\beta$. Full revelation therefore fails almost everywhere — which already anticipates the structure ahead: every equilibrium must leave some noise in the decision, and that noise is the price of deterring deviations.
+
 So we face a puzzle: full transparency is impossible, yet total silence is plainly not the whole of reality. Is there anything in between?
 
 ## Two-cell talk
@@ -150,10 +152,10 @@ Now check sender optimality. The key observation: if the cutoff is $t_1$, then a
 The indifference condition can be read straight off the symmetry of the quadratic loss. The advisor's payoff as a function of the decision is
 
 $$
-u_S(y)=-\big(y-(t_1+\beta)\big)^{2},
+u_S(y)=-\big(y-(t_1+\beta)\big)^{2}.
 $$
 
-> **Derivation** a parabola peaking at $t_1+\beta$ and symmetric about it. For the two decisions $y(L)$ and $y(H)$ to yield the same payoff, they must be **equidistant from the peak**:
+> **Derivation** This is a parabola in $y$, peaking at $t_1+\beta$ and symmetric about it. For the two decisions $y(L)$ and $y(H)$ to yield the same payoff, they must be **equidistant from the peak**:
 >
 > $$
 > t_1+\beta=\frac{y(L)+y(H)}{2}.
@@ -174,13 +176,13 @@ $$
 
 Supplementary: take $\beta=0.1$, giving $t_1=0.3$, $y(L)=0.15$, $y(H)=0.65$ and $t_1+\beta=0.4$. One can check that $0.4$ is exactly the average of $0.15$ and $0.65$.
 
-The check at $t=t_1$ alone covers every state: the payoff difference between the two messages is $\big(y(H)-y(L)\big)\cdot 2(t_1-t)$, linear and decreasing in $t$ and zero exactly at $t_1$, so every $t<t_1$ prefers low and every $t>t_1$ prefers high.
+The check at $t=t_1$ alone covers every state: the payoff difference $u_S(y(L))-u_S(y(H))$ is $\big(y(H)-y(L)\big)\cdot 2(t_1-t)$, linear and decreasing in $t$ and zero exactly at $t_1$, so every $t<t_1$ prefers low and every $t>t_1$ prefers high.
 
 ### Why the threshold leans left
 
 In $t_1=\dfrac12-2\beta$, one thing stands out: for any $\beta>0$ the threshold sits **below** $\dfrac12$, so the right cell is longer.
 
-Here is the intuition. Suppose the threshold were exactly $\dfrac12$. The cells would be equal, the two midpoints would be symmetric about $\dfrac12$, and the advisor standing at $\dfrac12$ would compare two decisions equidistant from her ideal point $t_1+\beta$. But her ideal point is to the right, so she prefers the higher decision — every state would want to say "high", and the cutoff collapses.
+Here is the intuition. Suppose the threshold were exactly $\dfrac12$. The cells would be equal, the two midpoints would be symmetric about $\dfrac12$, and the advisor standing at $\dfrac12$ would compare two decisions equidistant from $\dfrac12$. Because her ideal point $\dfrac12+\beta$ sits to the right, she strictly prefers the higher decision — every state would want to say "high", and the cutoff collapses.
 
 To block that, the right cell must be **longer**. The longer the cell, the further its midpoint from its left endpoint, so saying "high" produces a much higher decision — high enough that even the biased advisor finds it too high and prefers to say "low". The threshold slides left until the two midpoints straddle $t_1+\beta$ symmetrically.
 
@@ -204,7 +206,7 @@ Supplementary: the value of coarse talk can be computed. The receiver's expected
 
 $$
 0.3\cdot\frac{0.3^2}{12}+0.7\cdot\frac{0.7^2}{12}
-=0.00225+0.02858\approx0.031 .
+=\frac{0.37}{12}\approx0.031 .
 $$
 
 Under babbling there is no information and the loss is the variance of $U[0,1]$, namely $\dfrac{1}{12}\approx0.083$. So two-cell talk removes more than sixty percent of the loss — the quantitative version of "you cannot believe all of it, but it is not nothing".
@@ -213,7 +215,7 @@ By symmetry, a negative bias (the advisor always wants a lower decision) gives $
 
 ## Partition equilibria
 
-### k cells
+### $k$ cells
 
 Two cells are a special case. In general, cut $[0,1]$ into $k$ pieces:
 
@@ -251,13 +253,13 @@ $$
 t_{j+1}-t_j=(t_j-t_{j-1})+4\beta .
 $$
 
-Check against the two-cell case: the first cell has length $t_1=\dfrac12-2\beta$ and the second $1-t_1=\dfrac12+2\beta$, a difference of exactly $4\beta$. ✓
+Check against the two-cell case: the first cell has length $t_1=\dfrac12-2\beta$ and the second $1-t_1=\dfrac12+2\beta$, a difference of exactly $4\beta$.
 
 > **Key takeaway**: So every partition equilibrium has the same shape: **cells grow longer from left to right, each by $4\beta$**. The first has length $\delta$, the second $\delta+4\beta$, the third $\delta+8\beta$, and the last must land exactly on 1.
 
 ### The existence theorem
 
-> **Theorem (Existence of partition equilibria)** > **Theorem (Existence of partition equilibria)** A $k$-cell partition equilibrium exists if and only if
+> **Theorem (Existence of partition equilibria)** A $k$-cell partition equilibrium exists if and only if
 >
 > $$
 > \beta<\frac{1}{2k(k-1)} .
@@ -303,15 +305,15 @@ That yields a testable prediction: in an environment with a given bias, expect t
 
 > **Reference answer**: $t_1=0.5-0.2=0.3$, $y(L)=0.15$, $y(H)=0.65$. Check indifference: $t_1+\beta=0.4$ and $\dfrac{0.15+0.65}{2}=0.4$. Check the boundary: just below $0.3$ the ideal point is just below $0.4$, closer to $0.15$ than to $0.65$, so low is better; just above $0.3$ the reverse. The partition is self-consistent.
 
-**3. Why must the threshold be below 1/2 rather than above it?**
+**3. Why must the threshold be below $\dfrac{1}{2}$ rather than above it?**
 
 > **Reference answer**: Because the bias is positive. If the threshold exceeded $\dfrac12$, the left cell would be longer and the right shorter, so the decision induced by "high" would sit close to the threshold while the one induced by "low" would sit far away. An advisor at the threshold has an ideal point $t_1+\beta$, to the right, and would find the high decision closer — so she would say high and the cutoff would not hold. Only a sufficiently long right cell pushes the high decision far enough that even the biased advisor finds it too high.
 
-**4. If β rises from 0.1 to 0.2, does two-cell talk survive?**
+**4. If $\beta$ rises from 0.1 to 0.2, does two-cell talk survive?**
 
 > **Reference answer**: Yes. The condition is $\beta<\dfrac14=0.25$, and $0.2$ satisfies it, so two cells survive — but the threshold becomes $t_1=0.5-0.4=0.1$, the left cell is only $0.1$ wide against $0.9$, and the information content is poor. At $\beta\ge0.25$ we get $t_1\le0$, two-cell talk vanishes, and only babbling remains. So $0.2$ is "alive but bad" and $0.25$ is the boundary.
 
-**5. Why does the requirement on β become so much stricter (quadratically) as k grows?**
+**5. Why does the requirement on $\beta$ become so much stricter (quadratically) as $k$ grows?**
 
 > **Reference answer**: Because finer cuts make cells narrower and midpoints closer to endpoints. Lying up one cell buys a decision change of roughly half a cell width, which shrinks like $\dfrac1k$; meanwhile indifference at each cutoff requires adjacent cells to differ in length by a **fixed** $4\beta$. To fit $k$ cells with lengths differing by $4\beta$ into an interval of length 1, the cumulative difference is about $4\beta\cdot\dfrac{k(k-1)}{2}$, and requiring this to stay below 1 gives $\beta<\dfrac{1}{2k(k-1)}$. A fixed difference spread over more and more cells needs a smaller $\beta$.
 

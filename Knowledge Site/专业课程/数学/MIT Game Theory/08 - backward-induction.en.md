@@ -22,7 +22,7 @@ Nash equilibrium carries a hidden premise: the game is a table of strategies, ev
 
 Ball opens with a classroom experiment. The ultimatum game: there is a pot (100 dollars in class), a proposer decides how to split it, and a responder can only accept or reject; accepting splits as proposed, rejecting leaves both with nothing. The results are stable: **higher offers are more likely to be accepted, low offers more likely to be rejected**, and somebody offered zero. Two student accounts capture the range. One responder says she accepts any positive amount, since otherwise she gets nothing — the ultra-rational line. Another says that if nobody offers him 50 he is annoyed and refuses — **fairness** at work.
 
-Ball's comment on the second is measured: it is a **cheap punishment**, costing the refuser little while denying the other side too. He adds a limit: if the stake were 50,000 and the offer 49,000, you would probably still accept. So the strength of fairness depends on the amount, which is also why rejections show up with 100 dollars in a lab but large settlements rarely collapse in practice.
+Ball's comment on the second is measured: it is a **cheap punishment**, costing the refuser little while denying the other side too. He adds a limit: if the stake were 50,000 and the proposer kept 49,000 while offering you 1,000, you would probably still accept. So the strength of fairness depends on the amount, which is also why rejections show up with 100 dollars in a lab but large settlements rarely collapse in practice.
 
 He then narrows the question: today only the **static, one-shot version**, with no reputation effect from "if I reject now, he will offer more next round" — that belongs to repeated games.
 
@@ -110,7 +110,7 @@ $$
 
 Same payoffs, different timing, very different equilibria — the same phenomenon as the comparison between Cournot and Stackelberg later in this lecture.
 
-In the strategic form player 1 has two strategies, C and R; player 2 has two information sets (after C, after R), so a strategy is a four-tuple CC, CR, RC, RR, where the first letter says what he does on seeing C and the second what he does on seeing R.
+In the strategic form player 1 has two strategies, C and R; player 2 has two information sets (after C, after R), so there are four strategies, each a pair — CC, CR, RC, RR — where the first letter says what he does on seeing C and the second what he does on seeing R.
 
 | | CC | CR | RC | RR |
 | --- | --- | --- | --- | --- |
@@ -162,7 +162,7 @@ The algorithm also delivers an existence theorem for free:
 
 > **Theorem (Existence of backward induction)** Every finite extensive-form game with perfect information has a pure-strategy Nash equilibrium.
 
-This does not clash with "some games have only mixed equilibria". Rock-paper-scissors is the counterexample — but it is simultaneous, so in extensive form the first player's three nodes share one information set and it is **not** perfect information; the algorithm does not apply. Nash's theorem (every game has a mixed equilibrium) and this result coexist because perfect information is a very special class.
+This does not clash with "some games have only mixed equilibria". Rock-paper-scissors is the counterexample — but it is simultaneous, so in extensive form the second player's three nodes share one information set and it is **not** perfect information; the algorithm does not apply. Nash's theorem (every game has a mixed equilibrium) and this result coexist because perfect information is a very special class.
 
 This also settles a question left open last lecture: why can the value of chess only be $+1$, $-1$, or $0$, and never $0.7$? Because chess is finite, perfect information, and zero-sum. Perfect information makes backward induction deliver a **pure** equilibrium, zero-sum makes equilibrium strategies **security strategies**, so the value equals the payoff at some terminal node. Chess terminals pay only 1, −1, or 0. Hence the value lies in that set. Likewise the value of standard checkers is 0 — optimal play draws (Ball notes that variants may differ and that he had not checked).
 
@@ -271,9 +271,9 @@ $$
 
 In words: stay at or below $\bar q_1$ and I respond optimally; exceed it and I **flood the market** — produce 100, crash the price to 0, and leave you with nothing.
 
-Given that strategy, firm 1's best choice is exactly $\bar q_1$: one unit more triggers the flood and zero payoff, one unit less wastes the allowance that does not trigger it. One premise deserves writing down: on the no-flood range firm 1 earns $q_1\dfrac{1-q_1-C}{2}$, which rises up to $q_1=\dfrac{1-C}{2}$, so choosing exactly $\bar q_1$ is optimal only if $\bar q_1\le\dfrac{1-C}{2}$ (the lecture's $\bar q_1=\dfrac{1-C}{4}$ satisfies this). So $(q_1=\bar q_1,\ Q_2)$ is a Nash equilibrium.
+Given that strategy, firm 1's best choice is exactly $\bar q_1$: one unit more triggers the flood, crashing the price to 0 and turning profit negative ($-Cq_1<0$), while one unit less wastes the allowance that does not trigger it. One premise deserves writing down: on the no-flood range firm 1 earns $q_1\dfrac{1-q_1-C}{2}$, which rises up to $q_1=\dfrac{1-C}{2}$, so choosing exactly $\bar q_1$ is optimal only if $\bar q_1\le\dfrac{1-C}{2}$ (the lecture's $\bar q_1=\dfrac{1-C}{4}$ satisfies this). So $(q_1=\bar q_1,\ Q_2)$ is a Nash equilibrium.
 
-Someone immediately objects: is that a threat? Flooding loses firm 2 money too. Ball's answer is the point: **it is not credible, which is why it fails backward induction**. Check the unreached contingencies $q_1\in(\bar q_1,\,1-C)$: flooding yields 0 there, while producing $\dfrac{1-q_1-C}{2}$ yields positive profit. So firm 2 plays suboptimally at those nodes — precisely "a mistake off the path".
+Someone immediately objects: is that a threat? Flooding loses firm 2 money too. Ball's answer is the point: **it is not credible, which is why it fails backward induction**. Check the unreached contingencies $q_1\in(\bar q_1,\,1-C)$: flooding incurs a loss of $-100C<0$ there, while producing $\dfrac{1-q_1-C}{2}$ yields positive profit. So firm 2 plays suboptimally at those nodes — precisely "a mistake off the path".
 
 But at the **reached** contingency ($q_1=\bar q_1$) firm 2's response is optimal. So the profile is a Nash equilibrium and not a backward-induction outcome. The structure is identical to the ultimatum case: equilibrium checks the path, backward induction checks the tree.
 
@@ -292,7 +292,7 @@ Ball adds the real-world counterpart: oil cartels run on exactly this threat —
 
 **1. In the ultimatum game, why is $(\text{R},\text{R},\text{A},\text{A})$ with an offer of 2 a Nash equilibrium, even though "refuse 1" looks irrational?**
 
-> **Reference answer**: Because given an offer of 2, the information set following an offer of 1 is never reached. Whatever the responder writes there does not change the payoff he actually receives (2), so it creates no missing profitable deviation. Nash equilibrium checks only along the equilibrium path: at an offer of 2, accepting yields 2 and rejecting 0, so accepting is optimal; given the responder's strategy, offering 2 yields 1, the highest of the four. Both conditions hold. If the responder instead accepted 1, the strategy would be $(\text{R},\text{A},\text{A},\text{A})$, still an equilibrium, but the proposer's best offer would drop to 1 with payoff 2.
+> **Reference answer**: Because given an offer of 2, the information set following an offer of 1 is never reached. Whatever the responder writes there does not change the payoff he actually receives (2), so it creates no missing profitable deviation. Nash equilibrium checks only along the equilibrium path: at an offer of 2, accepting yields 2 and rejecting 0, so accepting is optimal; given the responder's strategy, offering 2 yields 1, the highest of the four. Both conditions hold. If the responder switched to accepting 1 — strategy $(\text{R},\text{A},\text{A},\text{A})$ — then the proposer's best offer would drop to 1 (payoff 2), and $(1,\,(\text{R},\text{A},\text{A},\text{A}))$ would form a different Nash equilibrium.
 
 **2. Why does the strategic form "discard the observability of deviations"?**
 
@@ -308,7 +308,7 @@ Ball adds the real-world counterpart: oil cartels run on exactly this threat —
 
 **5. Why does "every finite perfect-information game has a pure-strategy Nash equilibrium" not contradict "rock-paper-scissors has only a mixed equilibrium"?**
 
-> **Reference answer**: Because rock-paper-scissors is not a perfect-information game. In extensive form the second mover does not know the first mover's action, so the first mover's three nodes must sit in a single information set, which is not a singleton. The precondition of backward induction fails, the algorithm does not apply, and neither does its conclusion. The two theorems describe different classes: Nash's covers all finite games but guarantees only a mixed equilibrium, backward induction covers perfect-information games but guarantees a pure one.
+> **Reference answer**: Because rock-paper-scissors is not a perfect-information game. In extensive form the second mover does not know the first mover's action, so the second mover's three nodes must sit in a single information set, which is not a singleton. The precondition of backward induction fails, the algorithm does not apply, and neither does its conclusion. The two theorems describe different classes: Nash's covers all finite games but guarantees only a mixed equilibrium, backward induction covers perfect-information games but guarantees a pure one.
 
 **6. In sequential quantity competition, why does firm 1 produce more than under Cournot?**
 

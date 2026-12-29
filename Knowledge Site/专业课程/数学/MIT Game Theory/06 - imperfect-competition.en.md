@@ -148,6 +148,8 @@ The first term is cost; the second is the **markup** — the gap between what yo
 
 It is also worth confirming that the optimum is interior. At $p=1$ nobody buys and profit is 0; at $p=c$ many buy but nothing is earned per unit and profit is again 0; at $p<c$ revenue falls below cost and profit is negative. All three endpoints are worse than an interior point, and $\pi$ is concave, so the first-order solution is the global maximum. That habit — solve the interior case, then verify the boundary — recurs throughout the applications.
 
+Note too that as $c$ approaches 1, $Q^\ast$ approaches 0: when cost nearly equals the highest consumer valuation, the market all but disappears. That is why assuming $c\in(0,1)$ is not overly restrictive — it simply guarantees an interior solution.
+
 ## Cournot competition: quantities chosen simultaneously
 
 Two firms simultaneously decide how many apples to bring to market. **Firms choose quantities; the market sets the price** — exactly the oil example from earlier: the US pumps more, the price falls, and the US takes that price.
@@ -162,7 +164,7 @@ Notice why this is a game: **my profit per unit depends on how much the rival sh
 
 A trick recurs here that is worth memorising: maximising $x(a-x)$ with $a>0$ always gives $x=\dfrac{a}{2}$, since the derivative is $a-2x$. Geometrically it is the square again — the two pieces $x$ and $a-x$ sum to a constant, and the product is largest when they are equal.
 
-Writing $\pi_1$ as $q_1\bigl[(1-q_2-c)-q_1\bigr]$ reveals $a=1-q_2-c$, so
+Writing $\pi_1$ as $q_1\bigl[(1-q_2-c)-q_1\bigr]$ reveals $a=1-q_2-c$, so for $q_2\le 1-c$ (if $q_2>1-c$, the price is already pushed below cost and optimal output is $0$),
 
 $$
 \mathrm{BR}_1(q_2)=\frac{1-q_2-c}{2},\qquad
@@ -234,14 +236,14 @@ Any quantity below $1-c$ is inefficient: some people value the good above $c$ an
 
 Swap the strategic variable from quantity to price, keeping everything else. Two firms post prices, all consumers go to the cheaper one, and if prices are equal the market splits by convention. The picture is two shops side by side.
 
-The payoff is therefore piecewise:
+The payoff is therefore piecewise (with demand truncated at $0$ via $\max\{1-p_1,0\}$ when $p_1>1$):
 
 $$
 \pi_1(p_1,p_2)=
 \begin{cases}
 0, & p_1>p_2,\\[2pt]
-(p_1-c)(1-p_1), & p_1<p_2,\\[2pt]
-\frac{(p_1-c)(1-p_1)}{2}, & p_1=p_2 .
+(p_1-c)\max\{1-p_1,0\}, & p_1<p_2,\\[2pt]
+\frac{(p_1-c)\max\{1-p_1,0\}}{2}, & p_1=p_2 .
 \end{cases}
 $$
 
@@ -283,7 +285,7 @@ $$
 p_1^\ast=p_2^\ast=c .
 $$
 
-Verify it: given a rival at $c$, charging more sells nothing (profit 0), charging less loses money on every unit (negative profit), charging $c$ earns 0. Nothing is strictly better, so it is a Nash equilibrium. Uniqueness takes longer: if both are above $c$ but unequal, the higher-priced firm sells nothing and can take the whole market by pricing below $\min\{p_2,1\}$; if they are equal and above $c$, each wants to shave a hair and take everything; if one sits exactly at $c$ and the other is higher, the low one can raise its price slightly, stay under the rival, and earn a positive profit; if either is below $c$, that firm is losing money and prefers to move to $c$. Every other configuration is eliminated.
+Verify it: given a rival at $c$, charging more sells nothing (profit 0), charging less loses money on every unit (negative profit), charging $c$ earns 0. Nothing is strictly better, so it is a Nash equilibrium. Uniqueness takes longer: if both are above $c$ but unequal, the higher-priced firm sells nothing and can take the whole market with positive profit by pricing strictly between $c$ and $\min\{p_{\text{low}},1\}$; if they are equal and above $c$, then when $p\le 1$ each wants to shave a hair and take everything (and when $p\ge 1$, dropping to the monopoly price earns positive profit); if one sits exactly at $c$ and the other is higher, the low one can price strictly between $c$ and $\min\{p_{\text{high}},1\}$ and earn a positive profit; if either is below $c$, that firm is losing money and prefers to move to $c$. Every other configuration is eliminated.
 
 > **Key takeaway**: The second substantive conclusion follows: **the competitive outcome that Cournot reaches only in the limit, Bertrand reaches with two firms**. The motive to "cut by a hair and take the entire market" is extremely strong, and it pushes the price all the way to cost. Model choice is therefore not a technicality — with the same two firms, one model predicts a markup of $\dfrac{1-c}{3}$ and the other predicts zero.
 
@@ -302,7 +304,7 @@ Finally, the boundaries. Bertrand's conclusion rests on three assumptions: perfe
 
 **1. With $c=0.2$, what are the monopoly price, the two-firm Cournot price, and the Bertrand price?**
 
-> **Reference answer**: Monopoly: $p^\ast=\dfrac{1+0.2}{2}=0.6$. Cournot: each produces $q^\ast=\dfrac{0.8}{3}\approx0.267$, total $0.533$, price $1-0.533\approx0.467$; the formula gives $c+\dfrac{1-c}{3}=0.2+0.267=0.467$. Bertrand: $p=c=0.2$. Side by side, the markups are $0.4$, $0.267$, $0$ — the skeleton of the lecture.
+> **Reference answer**: Monopoly: $p^\ast=\dfrac{1+0.2}{2}=0.6$. Cournot: each produces $q^\ast=\dfrac{0.8}{3}=\dfrac{4}{15}\approx 0.267$, total $\dfrac{8}{15}\approx 0.533$, price $1-\dfrac{8}{15}=\dfrac{7}{15}\approx 0.467$; the formula gives $c+\dfrac{1-c}{3}=0.2+\dfrac{4}{15}=\dfrac{7}{15}\approx 0.467$. Bertrand: $p=c=0.2$. Side by side, the markups are $0.4$, $\dfrac{4}{15}\approx 0.267$, $0$ — the skeleton of the lecture.
 
 **2. Why does the monopolist's optimal price make the profit rectangle a square?**
 
@@ -314,7 +316,7 @@ Finally, the boundaries. Bertrand's conclusion rests on three assumptions: perfe
 
 **4. In Bertrand, why is there no best response when $c<p_2\le\dfrac{1+c}{2}$? What happens on a discrete price grid?**
 
-> **Reference answer**: Because the best thing to do is undercut by as little as possible, and "as little as possible" has no minimum in the reals: any $\varepsilon>0$ can be replaced by $\dfrac{\varepsilon}{2}$. The set of optimal prices is therefore empty, though a supremum exists (namely $p_2$, which is not attained). Restrict prices to whole cents and the best response becomes "one cent below $p_2$", the set is non-empty, and the equilibrium is still $p_1=p_2=c$. So it is a technical artefact, not a hole in the economics.
+> **Reference answer**: Because the best thing to do is undercut by as little as possible, and "as little as possible" has no minimum in the reals: any $\varepsilon>0$ can be replaced by $\dfrac{\varepsilon}{2}$. The set of optimal prices is therefore empty, though a supremum exists (namely $p_2$, which is not attained). Restrict prices to whole cents (with $c$ on the grid): when $p_2$ is more than one cent above $c$, the best response becomes "one cent below $p_2$" (while at one cent above $c$, matching and splitting positive profit beats undercutting to $c$ for zero), so the set is non-empty and the equilibria are $p_1=p_2=c$ and $p_1=p_2=c+1\text{ cent}$ — both converging to $c$ as the grid refines. So the empty set is a technical artefact, not a hole in the economics.
 
 **5. Why does Cournot need $n\to\infty$ to approach marginal cost while Bertrand needs only two firms?**
 

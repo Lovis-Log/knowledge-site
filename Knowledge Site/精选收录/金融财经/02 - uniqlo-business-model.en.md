@@ -69,7 +69,7 @@ Through that partnership Uniqlo produced its best-selling proprietary lines, sev
 
 ## Four defining products
 
-**The 1998 fleece jacket.** Bell dates modern Uniqlo from here, even though it is not the most famous item. Fleece had been a luxury textile in the 1980s; a market downturn made buying it in bulk cheap. Uniqlo bet on it, sourcing large volumes of polyester fibre from Toray, and sold the jacket for $20 when similar products elsewhere cost about $100. Sales went from 2 million units in 1998 to 8.5 million in 1999 and 26 million in 2000. That bet made the brand a household name.
+**The 1998 fleece jacket.** Bell dates modern Uniqlo from here, even though it is not the most famous item. Fleece had been a luxury textile in the 1980s; a market downturn made buying it in bulk cheap. Uniqlo bet on it, sourcing large volumes of polyester fibre from Toray, and sold the jacket for \$20 when similar products elsewhere cost about \$100. Sales went from 2 million units in 1998 to 8.5 million in 1999 and 26 million in 2000. That bet made the brand a household name.
 
 **HeatTech in 2003.** A thin thermal innerwear line developed with Toray. It traps body moisture in micro air pockets in the fabric and converts it into heat. The line has sold more than a billion units worldwide and is the clearest example of Uniqlo's "technology you cannot see".
 
@@ -97,7 +97,7 @@ Read Uniqlo's cost structure as two tracks that meet: the design side concentrat
 
 ## Scale and real-time data
 
-Revenue was $11.2 billion (1.77 trillion yen) in 2021 and $18.6 billion in 2025, a 66% increase. Store count grew only 9% over the same period, so the growth came from higher sales per store, e-commerce and flagship performance rather than from opening stores.
+Revenue was \$11.2 billion (1.77 trillion yen) in 2021 and \$18.6 billion in 2025, a 66% increase. Store count grew only 9% over the same period, so the growth came from higher sales per store, e-commerce and flagship performance rather than from opening stores.
 
 The mix shifted too. Japan is now a mature market; it used to be about half of revenue, while international sales are now two-thirds. Growth therefore comes mainly from abroad.
 
@@ -146,7 +146,7 @@ Bell's conclusion: Uniqlo holds high-quality science-backed clothing, affordable
 
 **2. Why could the 1998 fleece jacket sell for $20?**
 
-> **Reference answer**: Fleece had been a luxury textile, and a market downturn made bulk purchasing cheap. Uniqlo bought polyester fibre in large volume from Toray, and the jacket sold for $20 against roughly $100 elsewhere. Units went from 2 million to 26 million between 1998 and 2000.
+> **Reference answer**: Fleece had been a luxury textile, and a market downturn made bulk purchasing cheap. Uniqlo bought polyester fibre in large volume from Toray, and the jacket sold for \$20 against roughly \$100 elsewhere. Units went from 2 million to 26 million between 1998 and 2000.
 
 **3. How does HeatTech work?**
 

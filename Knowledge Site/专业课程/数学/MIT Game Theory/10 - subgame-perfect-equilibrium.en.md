@@ -182,7 +182,7 @@ The comparison with the previous lecture makes it sharper: Nash equilibrium does
 
 ## Cournot competition with entry costs
 
-**The setting.** $n$ firms, constant marginal cost $c$, inverse demand $P(Q)=\max\{1-Q,\,0\}$. In stage one each firm simultaneously decides whether to enter, paying a fixed cost $F$; in stage two the firms that entered observe who else did and simultaneously choose quantities.
+**The setting.** $n$ firms, constant marginal cost $c\in(0,1)$, inverse demand $P(Q)=\max\{1-Q,\,0\}$. In stage one each firm simultaneously decides whether to enter, paying a fixed cost $F$; in stage two the firms that entered observe who else did and simultaneously choose quantities.
 
 The information assumption has to be stated. Ball deliberately pauses to ask "what have I left out?", and the answer is information: entry is **observed**. This cannot be dropped — if you are setting a quantity, the first thing your market research does is check who is present. If entry were unobserved, the stage-two subgames would not exist at all (nobody would know which history they are in) and the analysis would have to be rebuilt.
 
@@ -243,7 +243,7 @@ Since $\pi_k$ is strictly decreasing in $k$ (the denominator is squared), the in
 
 **The qualitative conclusion.** Industries with high fixed costs end up with few firms. Ball's examples are mobile networks and utilities: building the network is enormously expensive, but once built the marginal cost is tiny. The first entrant earns monopoly profit above the fixed cost; a second entrant pays the same $F$ but earns only the duopoly profit $\pi_2$, which does not justify it. Industries with low fixed costs are the opposite and can support many firms.
 
-**What is left open.** The equilibrium says "k firms enter", not "which k". All firms are identical ex ante, so any subset of size $k$ works — which also means the model does not answer the coordination question: every firm wants to be one of the $k$. Ball leaves it as a question to think about: should they mix? Flip a coin? Or is something missing from the model?
+**What is left open.** The equilibrium says "$k$ firms enter", not "which $k$". All firms are identical ex ante, so any subset of size $k$ works — which also means the model does not answer the coordination question: every firm wants to be one of the $k$. Ball leaves it as a question to think about: should they mix? Flip a coin? Or is something missing from the model?
 
 ## What this lecture establishes
 
@@ -262,7 +262,7 @@ Since $\pi_k$ is strictly decreasing in $k$ (the denominator is squared), the in
 
 **2. What does each of the two subgame conditions rule out? Illustrate with this lecture's example.**
 
-> **Reference answer**: The singleton condition rules out a starting node inside a multi-node information set, guaranteeing that everyone knows we are at this history. The no-cutting condition rules out a subgame whose players share an information set with players outside it, guaranteeing the block is closed. In the example, the two nodes inside player 1's information set violate both at once: neither is singleton, and collecting successors from either one slices player 1's two-node information set.
+> **Reference answer**: The singleton condition rules out a starting node inside a multi-node information set, guaranteeing that everyone knows we are at this exact history. The no-cutting condition rules out any information set with some nodes inside the subgame and some outside it, guaranteeing that the block is self-contained. In the example, the two nodes inside player 1's information set violate both at once: neither is singleton, and collecting successors from either one slices player 1's two-node information set.
 
 **3. Why is the whole game always a subgame, and what is that good for?**
 

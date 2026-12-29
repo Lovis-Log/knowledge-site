@@ -237,7 +237,7 @@ A "good initial guess" now has a precise meaning: near the starting point, $\dfr
 
 ## The Bolzano–Weierstrass theorem
 
-> **Theorem.** Every bounded sequence has a convergent subsequence.
+> **Theorem (Bolzano–Weierstrass)**: Every bounded sequence has a convergent subsequence.
 
 The proof comes in the next lecture. It has already been used twice here: to derive the Cauchy convergence theorem and to prove the extreme value theorem. It is equivalent to completeness — another way of saying that the real line has no gaps.
 
@@ -279,7 +279,7 @@ This translates continuity into "limits may pass through $f$": $\lim f(x_n)=f(\l
 >
 > Because $a\le x_n\le b$, the sequence $(x_n)$ is bounded. Bolzano–Weierstrass gives a subsequence $x_{n_k}\to X$. Since $[a,b]$ is closed, $X\in[a,b]$ (limits preserve non-strict inequalities: $a\le x_{n_k}\le b$ gives $a\le X\le b$).
 >
-> By the sequential characterisation, $f(x_{n_k})\to f(X)$. On the other hand $(f(x_{n_k}))$ is a subsequence of a sequence converging to $S$, hence also converges to $S$. Limits are unique, so
+> By the sequential characterisation, $f(x_{n_k})\to f(X)$ (a finite real number). On the other hand, if $S=+\infty$ then $f(x_{n_k})\to+\infty$, contradicting $f(x_{n_k})\to f(X)$, so $S$ must be finite; then $(f(x_{n_k}))$ is a subsequence of a sequence converging to $S$, hence also converges to $S$, and uniqueness of limits gives
 >
 > $$
 > S=f(X).
@@ -299,7 +299,7 @@ This translates continuity into "limits may pass through $f$": $\lim f(x_n)=f(\l
 - In $\mathbb R$, Cauchy ⇔ convergent, via Bolzano–Weierstrass.
 - A contraction uses one $c<1$ for all pairs; it has at most one fixed point since $(1-c)|x-y|\le0$.
 - The iteration satisfies $|a_m-a_n|\le\dfrac{c^n}{1-c}|a_1-a_0|$, hence is Cauchy, yielding existence of a fixed point.
-- Newton's method turns $f(x)=0$ into the fixed-point equation $T(x)=x-\dfrac{f}{f'}$, contracting when $\left|T'\right|=\left|\dfrac{ff''}{(f')^2}\right|\le c<1$ on the interval.
+- Newton's method turns $f(x)=0$ into the fixed-point equation $T(x)=x-\dfrac{f}{f'}$; if $f'$ is nonzero on a closed interval $I$, $T(I)\subseteq I$, and $|T'|=\left|\dfrac{ff''}{(f')^2}\right|\le c<1$ on $I$, then iteration from $I$ converges to the unique zero in $I$.
 - Continuity ⇔ limits may pass through $f$; hence a continuous function on a closed interval attains its extrema.
 
 ## Check Your Understanding
@@ -318,7 +318,7 @@ This translates continuity into "limits may pass through $f$": $\lim f(x_n)=f(\l
 
 **4. Where does the geometric series come from in the Cauchy estimate, and where is $c\ge0$ used?**
 
-> **Reference answer**: From $|a_{k+1}-a_k|\le c^k|a_1-a_0|$, the triangle inequality expands $|a_m-a_n|$ into a sum of consecutive differences over $k=n,\dots,m-1$, giving $\sum c^k|a_1-a_0|$ — a geometric series bounded by $\dfrac{c^n}{1-c}|a_1-a_0|$. The condition $c\ge0$ makes $c^n$ decrease monotonically to $0$ and keeps the power estimates free of sign changes; for negative $c$ one usually replaces $c$ by $|c|$.
+> **Reference answer**: From $|a_{k+1}-a_k|\le c^k|a_1-a_0|$, the triangle inequality expands $|a_m-a_n|$ into a sum of consecutive differences over $k=n,\dots,m-1$, giving $\sum_{k=n}^{m-1} c^k|a_1-a_0|$ — a geometric series bounded by $\dfrac{c^n}{1-c}|a_1-a_0|$. The condition $c\ge0$ ensures every term $c^k\ge0$, so the finite sum can be bounded by the full geometric series and $c^n$ decays monotonically to $0$; in fact if $c<0$, then $c|x-y|<0\le|T(x)-T(y)|$ for any $x\ne y$, so the contraction inequality could never hold.
 
 **5. Why must the extreme value theorem require a closed interval? Which step of the proof fails otherwise?**
 

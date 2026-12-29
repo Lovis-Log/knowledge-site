@@ -20,7 +20,7 @@ The previous lecture bounded the failure probability of a randomized algorithm b
 
 The trouble is information: Chebyshev uses only the variance. This lecture uses **all moments**, upgrading tail decay from $\dfrac{1}{n}$ to $e^{-cn}$. Three ingredients:
 
-1. An exponential change of variable, turning " $X$ is large" into " $e^{bX}$ is large" and thereby producing a non-negative random variable;
+1. An exponential change of variable, turning "$X$ is large" into "$e^{bX}$ is large" and thereby producing a non-negative random variable;
 2. The moment-generating function $\mathbb E[e^{bX}]$, whose Taylor expansion encodes every moment;
 3. Mutual independence, which factorises the moment-generating function of a sum.
 
@@ -270,7 +270,7 @@ The details are in the course notes; the structure matches the upper tail, with 
 
 ## Application: from polynomial to logarithmic repetition
 
-Return to the randomized algorithm. Each run is correct with probability $\dfrac{2}{3}$, so $p_i=\dfrac{2}{3}$ and $\mu=\dfrac{2n}{3}$. Failure means the average drops below $\dfrac{1}{2}$, a deviation of $\dfrac{1}{6}=\dfrac14\mu$; thus $\delta=\dfrac{1}{4}$. The combined bound gives
+Return to the randomized algorithm. Each run is correct with probability $\dfrac{2}{3}$, so $p_i=\dfrac{2}{3}$ and $\mu=\dfrac{2n}{3}$. Failure means $X\le\dfrac{n}{2}=\dfrac{3}{4}\mu$, a deviation of $\dfrac{1}{4}\mu$ from the mean; thus $\delta=\dfrac{1}{4}$. The combined bound gives
 
 $$
 \mathbb P(\text{failure})\le2e^{-\frac{\mu\delta^2}{3}}
@@ -284,7 +284,7 @@ $$
 n\ge72\ln\frac{2}{\varepsilon}.
 $$
 
-Compare Chebyshev's $\dfrac{n\approx18}{\varepsilon}$: for $\varepsilon=10^{-10}$ the former needs about $1.8\times10^{11}$ runs, the latter about $1.7\times10^{3}$ — eight orders of magnitude apart.
+Compare Chebyshev's $n\approx\dfrac{18}{\varepsilon}$: for $\varepsilon=10^{-10}$ the former needs about $1.8\times10^{11}$ runs, the latter about $1.7\times10^{3}$ — eight orders of magnitude apart.
 
 This is why randomized primality testing is practical: thousands of repetitions, not hundreds of billions. **Exponential tails are what turn "theoretically possible" into "practically possible".**
 
@@ -337,7 +337,7 @@ The lesson is not that the bound is wrong, but that **knowing when a tool fails 
 
 **3. Prove Lemma 2 and explain the role of $1+y\le e^y$.**
 
-> **Reference answer**: $M_{X_i}(b)=p_ie^b+(1-p_i)=1+p_i(e^b-1)$. With $y=p_i(e^b-1)$, the inequality gives $M_{X_i}(b)\le e^{p_i(e^b-1)}$. Its role is to turn "one plus a positive quantity" into a pure exponential, so that when the factors multiply the exponents add and $\sum_ip_i=\mu$ appears. Stopping at $1+p_i(e^b-1)$ would still be valid but would not collapse the product into a function of $\mu$.
+> **Reference answer**: $M_{X_i}(b)=p_ie^b+(1-p_i)=1+p_i(e^b-1)$. With $y=p_i(e^b-1)$, the inequality gives $M_{X_i}(b)\le e^{p_i(e^b-1)}$. Its role is to turn "one plus something" into a pure exponential, so that when the factors multiply the exponents add and $\sum_ip_i=\mu$ appears. Stopping at $1+p_i(e^b-1)$ would still be valid but would not collapse the product into a function of $\mu$.
 
 **4. With $a=(1+\delta)\mu$ and $b=\ln(1+\delta)$, derive the upper-tail expression.**
 

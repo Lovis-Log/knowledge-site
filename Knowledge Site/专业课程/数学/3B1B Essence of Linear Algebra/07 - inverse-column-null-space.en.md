@@ -143,7 +143,7 @@ The name is transparent: the columns are where the basis vectors land, and the s
 
 So another definition of rank: **the dimension of the column space**.
 
-When the rank reaches its maximum possible value (equal to the number of columns), the matrix is **full rank**.
+When the rank reaches its maximum possible value (for a square matrix, equal to the number of rows and columns), the matrix is **full rank**.
 
 One detail: the zero vector always belongs to the column space, because a linear transformation must keep the origin fixed.
 
@@ -186,7 +186,7 @@ As a supplement, this explains why a non-unique solution set is a line or a plan
 
 **2. When there is no inverse, what possibilities remain for $A\vec{x}=\vec{v}$?**
 
-> **Reference answer**: two. If $\vec{v}$ is not in the column space (nothing lands on it), there is no solution. If $\vec{v}$ is in the column space, solutions exist and are typically infinitely many, because adding any null-space vector to a particular solution leaves the landing spot unchanged. So "no inverse" rules out uniqueness, not existence.
+> **Reference answer**: two. If $\vec{v}$ is not in the column space (nothing lands on it), there is no solution. If $\vec{v}$ is in the column space, solutions exist and there are always infinitely many — because a square matrix with $\det A = 0$ has an at least one-dimensional null space, and adding any null-space vector to a particular solution leaves the landing spot unchanged. So "no inverse" rules out uniqueness, not existence.
 
 **3. How do rank and determinant relate?**
 

@@ -56,7 +56,7 @@ Two columns mean the input space has two basis vectors — the input is 2D. Thre
 
 So it maps the plane into three-dimensional space. All possible landing spots form **a plane through the origin in 3D**, since only two independent directions are available.
 
-Interestingly, this matrix is **still full rank**. Rank is the dimension of the column space, which here is 2 — equal to the input dimension. Full rank means "the input was not squashed further," not "the output fills the whole target space."
+Interestingly, provided its two columns are not collinear, this matrix is **still full rank**. Rank is the dimension of the column space, which here is 2 — the maximum possible $\min(3,2)=2$ (full column rank). Full rank here means "the input was not squashed further," not "the output fills the whole target space."
 
 ## $2\times3$: from space onto the plane
 
@@ -74,7 +74,7 @@ It takes a 2D vector and returns a number.
 
 Here "grid lines stay parallel and evenly spaced" is awkward to draw, because the squashing is so severe. The more useful test for linearity: **a line of evenly spaced dots remains evenly spaced after mapping onto the number line**.
 
-That condition captures linearity in this setting: unchanged spacing means the map is "multiply by a constant," exactly what a linear map looks like when the output is one-dimensional.
+Together with sending the origin to $0$, that condition captures linearity in this setting: keeping points evenly spaced along any line means scaling distances along it by a constant factor — exactly what a linear map looks like when the output is one-dimensional.
 
 Such matrices play a starring role in the next chapter: a $1\times2$ matrix **is** a dot product wearing a matrix costume.
 
@@ -98,7 +98,7 @@ Such matrices play a starring role in the next chapter: a $1\times2$ matrix **is
 
 **2. Why can a $3\times2$ matrix still be called "full rank"?**
 
-> **Reference answer**: because rank is the dimension of the column space, and full rank means the rank equals the number of columns (the input dimension). Here the column space is 2D and there are two columns, so it is full rank. Full rank means "the input space was not squashed further," not "the output covers the whole target space." The output is only a plane inside 3D, yet no additional information was lost from the input.
+> **Reference answer**: because rank is the dimension of the column space, and full rank means the rank reaches its maximum possible value $\min(\text{rows},\text{columns})$, which for a $3\times2$ matrix is the column count 2 (full column rank). Provided the two columns are not collinear, the column space is 2D, so it is full rank. Full rank here means "the input space was not squashed further," not "the output covers the whole target space." The output is only a plane inside 3D, yet no additional information was lost from the input.
 
 **3. Can a $2\times3$ matrix have an inverse?**
 
@@ -106,7 +106,7 @@ Such matrices play a starring role in the next chapter: a $1\times2$ matrix **is
 
 **4. Why does the linearity test for a $1\times2$ matrix use "evenly spaced points stay evenly spaced"?**
 
-> **Reference answer**: because the output is one-dimensional, so there is no 2D grid to watch and "grid lines parallel and evenly spaced" has nothing to grip. The essence of linearity is preserving linear combinations, which in a 1D output means scaling all distances by one common factor: if equally spaced input points remain equally spaced, the map multiplies by a constant, which is exactly what a linear map looks like in that case.
+> **Reference answer**: because the output is one-dimensional, so there is no 2D grid to watch and "grid lines parallel and evenly spaced" has nothing to grip. The essence of linearity is preserving linear combinations, which in a 1D output means keeping the origin at zero and scaling distances along any line by a constant factor: if equally spaced input points remain equally spaced and zero maps to zero, that characterizes a linear map into 1D.
 
 **5. Why is a $1\times2$ matrix related to the dot product?**
 

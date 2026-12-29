@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380"><title>对角线把单位正方形分成两个三角形，镜像位置上的函数值一正一负。</title><rect width="640" height="380" rx="14" fill="#fcfaf5"/><g font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle"><path d="M170.00 340.00 L470.00 340.00 L470.00 40.00 L170.00 340.00" stroke="#17658f" stroke-width="3" stroke-linejoin="round" fill="#d1e9f4"/>
+<path d="M170.00 340.00 L170.00 40.00 L470.00 40.00 L170.00 340.00" stroke="#b14029" stroke-width="3" stroke-linejoin="round" fill="#f7dace"/>
+<path d="M170.00 340.00 L470.00 40.00" stroke="#203c55" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<path d="M245.00 115.00 L395.00 265.00" stroke="#203c55" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<text x="247" y="104" fill="#b14029">(y, x)  −</text>
+<text x="399" y="296" fill="#17658f">(x, y)  +</text>
+<text x="144" y="347" fill="#203c55">0</text>
+<text x="480" y="366" fill="#203c55">1</text>
+<text x="145" y="48" fill="#203c55">1</text>
+<text x="512" y="343" fill="#203c55">x</text>
+<text x="172" y="27" fill="#203c55">y</text>
+</g></svg>

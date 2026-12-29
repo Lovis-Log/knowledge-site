@@ -144,7 +144,7 @@ For the maximization primal under the convention above, the same conclusion hold
 > (A^Ty-c)^Tx\ge0 .
 > $$
 >
-> Equality forces this non-negative quantity to be $0$. It is a sum of $m$ non-negative terms $\sum_j (A^Ty-c)_jx_j$, so every term is zero: for each $j$, either $x_j=0$ or $(A^Ty)_j=c_j$.
+> Equality forces this non-negative quantity to be $0$. It is a sum of non-negative terms $\sum_j (A^Ty-c)_jx_j$, so every term is zero: for each $j$, either $x_j=0$ or $(A^Ty)_j=c_j$.
 >
 > For the second: $b-Ax\ge0$ and $y\ge0$, so
 >
@@ -160,13 +160,13 @@ For the maximization primal under the convention above, the same conclusion hold
 
 Return to the example. Suppose $x=(4,4,0)$ is known to be optimal (check: $4+4=8$ tight, $4-0=4\ge1$ slack, $4+0=4$ tight; objective $3\cdot4+5\cdot4-2\cdot0=32$).
 
-Complementary slackness gives:
+Complementary slackness (using the first general-form dual $\min 8y_1+y_2+4y_3$ above) gives:
 
 - $x_1=4\ne0$, so dual constraint 1 is tight: $y_1+y_2=3$.
-- $x_2=4\ne0$, so dual constraint 2 is tight: $y_1+y_3=5$.
+- $x_2$ is free, so dual constraint 2 is already an equality: $y_1+y_3=5$.
 - Primal constraint 2 is slack ($4>1$), so $y_2=0$.
 
-Solving gives $y_1=3$, $y_3=2$, $y_2=0$. Dual objective: $8\cdot3-1\cdot0+4\cdot2=24+8=32$, equal to the primal value — strong duality confirmed.
+Solving gives $y_1=3$, $y_3=2$, $y_2=0$ (which also satisfies dual constraint 3, $-y_2+y_3=2\ge-2$, and the sign rules). Dual objective: $8\cdot3+1\cdot0+4\cdot2=24+8=32$, equal to the primal value — strong duality confirmed.
 
 The practical lesson: **you do not have to solve a second LP; write down the linear system and solve it.**
 
@@ -180,15 +180,15 @@ The lecture lists three routes:
 
 ### The mechanical proof
 
-Treat each constraint $A_ix\ge b_i$ as a hyperplane. Gravity points in the direction $\min c^Tx$, pulling the ball down until it comes to rest at the lowest point of the feasible region — the optimum.
+Treat each constraint $A_ix\ge b_i$ as a hyperplane (for the primal $\min c^Tx$ subject to $Ax\ge b$, whose dual is $\max b^Ty$ subject to $A^Ty=c,\ y\ge0$). Gravity pulls the ball in the direction $-c$ until it comes to rest at the lowest point of the feasible region — the optimum.
 
-Rest means force balance: **the support forces from all hyperplanes the ball touches sum to the gravitational force**. Let the force from hyperplane $i$ be
+Rest means force balance: **the support forces from all hyperplanes the ball touches balance gravity**. Let the force from hyperplane $i$ be
 
 $$
 \text{force}_i=y_i\,A_i,\qquad y_i\ge0,
 $$
 
-along the normal $A_i$ (pointing out of the feasible region) with magnitude $y_i$. Balance reads
+along the inward normal $A_i$ (pointing into the feasible region $A_ix\ge b_i$) with non-negative multiplier $y_i$. Force balance $-c+\sum_i y_iA_i=0$ reads
 
 $$
 \sum_i y_iA_i=c,
@@ -242,13 +242,13 @@ $$
 
 That is a fractional vertex cover.
 
-**Why can the optimum be integral?** Given a fractional solution, follow an alternating path or an even cycle of fractional edges and add $\pm\varepsilon$ alternately. Vertex constraints stay satisfied and the objective is unchanged; choosing $\varepsilon$ maximal drives some variable to $0$ or $1$. Bipartiteness rules out odd cycles, so the adjustment always exists, and all fractional values eventually disappear. Hence the matching LP has an integral optimum; the same argument works for the dual. The two integral optima are equal, which is König's theorem.
+**Why can the optimum be integral?** Given a fractional optimum, follow a maximal alternating path or an even cycle of fractional edges (entries in $(0,1)$) and add $\pm\varepsilon$ alternately in a direction that does not decrease the objective. Vertex constraints stay satisfied and the objective stays optimal; choosing $\varepsilon$ maximal drives some variable to $0$ or $1$. Bipartiteness rules out odd cycles, so the adjustment always exists, and all fractional values eventually disappear. Hence the matching LP has an integral optimum; the same argument works for the dual. The two integral optima are equal, which is König's theorem.
 
 The lecture does not finish every detail, but the skeleton is complete: **write the combinatorial problem as an LP, show the relaxation still has integral optima, and let strong duality do the counting.**
 
 > **Key takeaway**: The dual of any linear program follows a sign table; complementary slackness couples constraint slack with dual weight and primal variables with dual slack, and both strong duality and König's theorem emerge from LP duality.
 
-> **Pitfall**: Sign rules for the general dual are error-prone, so converting to canonical form first is safer; in complementary slackness "$x_j=0$ or the dual constraint is tight" is not a free choice — a dual constraint corresponding to a free variable is always tight.
+> **Pitfall**: Sign rules for the general dual are error-prone, so converting to canonical form first is safer; in complementary slackness "$x_j=0$ or the dual constraint is tight" applies to sign-constrained variables (and both can hold simultaneously), whereas a dual constraint corresponding to a free variable is already an equality and is always tight.
 
 ## What this lecture establishes
 
@@ -267,7 +267,7 @@ The lecture does not finish every detail, but the skeleton is complete: **write 
 
 **2. Use complementary slackness: primal $\max 3x_1+5x_2-2x_3$ with $x_1+x_2\le8$, $x_1-x_3\ge1$, $x_2+x_3=4$, and $x=(4,4,0)$ optimal.**
 
-> **Reference answer**: $x_1,x_2\ne0$ make dual constraints 1 and 2 tight; primal constraint 2 is slack ($4>1$), so $y_2=0$. Then $y_1+y_2=3$ gives $y_1=3$, and $y_1+y_3=5$ gives $y_3=2$. The dual objective is $8y_1-y_2+4y_3=24+0+8=32$, matching the primal value $32$.
+> **Reference answer**: Using the general-form dual $\min 8y_1+y_2+4y_3$: $x_1=4\ne0$ makes dual constraint 1 tight, and $x_2$ is free so dual constraint 2 is already an equality; primal constraint 2 is slack ($4>1$), so $y_2=0$. Then $y_1+y_2=3$ gives $y_1=3$, and $y_1+y_3=5$ gives $y_3=2$ (satisfying $-y_2+y_3=2\ge-2$). The dual objective is $8y_1+y_2+4y_3=24+0+8=32$, matching the primal value $32$.
 
 **3. Prove complementary slackness in canonical form.**
 
@@ -275,11 +275,11 @@ The lecture does not finish every detail, but the skeleton is complete: **write 
 
 **4. In the mechanical proof, what is $y_i$, and why does "no contact" mean $y_i=0$?**
 
-> **Reference answer**: $y_i$ is the magnitude of the support force exerted by hyperplane $i$ on the ball, directed along the normal $A_i$. Without contact there is no force, so $y_i=0$; with contact the constraint is tight, $(Ax)_i=b_i$. Together these are complementary slackness. Force balance $\sum_i y_iA_i=c$ gives $A^Ty=c$, hence $c^Tx=y^TAx=y^Tb$ and strong duality.
+> **Reference answer**: $y_i\ge0$ is the non-negative multiplier of the support force exerted by hyperplane $i$ on the ball, directed along the inward normal $A_i$ (its magnitude when $A_i$ is a unit normal). Without contact there is no force, so $y_i=0$; with contact the constraint is tight, $(Ax)_i=b_i$. Together these are complementary slackness. Force balance $-c+\sum_i y_iA_i=0$ gives $A^Ty=c$, hence $c^Tx=y^TAx=y^Tb$ and strong duality.
 
 **5. Why does the LP relaxation of bipartite matching always have an integral optimum?**
 
-> **Reference answer**: Take a fractional optimum. If a fractional edge exists, there is an alternating path or even cycle of fractional edges (bipartiteness excludes odd cycles). Add $\pm\varepsilon$ alternately along it: vertex constraints remain satisfied and the objective is unchanged, while the maximal feasible $\varepsilon$ sends at least one variable to $0$ or $1$. Iterating eliminates all fractional values, yielding an integral optimum. The same holds for the dual, so the two integral optima agree — König's theorem.
+> **Reference answer**: Take a fractional optimum. If a fractional edge exists, there is a maximal alternating path or even cycle of fractional edges (bipartiteness excludes odd cycles). Add $\pm\varepsilon$ alternately along it in a direction that does not decrease the objective (optimality rules out any strict increase): vertex constraints remain satisfied and the objective is unchanged, while the maximal feasible $\varepsilon$ sends at least one variable to $0$ or $1$. Iterating eliminates all fractional values, yielding an integral optimum. The same holds for the dual, so the two integral optima agree — König's theorem.
 
 ## Relation to neighbouring lectures
 

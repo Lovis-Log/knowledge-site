@@ -196,6 +196,10 @@ for (const book of loadBooks())
       const anchors = rows.map(({ s, start }, i) => {
         if (checks[i] || examples.has(start)) return true;
         if (solutions[i]) return false;
+        // Review sheets can name a question by topic instead of assigning it a number.
+        if (/^###\s/.test(s) && (/^【(?:单选|多选|判断|填空)题】/.test(rows[i + 1]?.s ?? "") ||
+            (book.slug === "campus-discrete-mathematics" && chapter.slug === "10-final-review" &&
+             !/^###\s+知识点/.test(s)))) return true;
         if (/^>\s*\*\*(?:题目|Problem)\*\*/i.test(s)) return true;
         if (
           isHeading(s) &&
@@ -239,7 +243,7 @@ for (const book of loadBooks())
         let j = i + 1,
           a = -1;
         while (j < rows.length) {
-          if (anchors[j] || (/^##\s/.test(rows[j].s) && !solutions[j])) break;
+          if (anchors[j] || /^###\s+知识点/.test(rows[j].s) || (/^##\s/.test(rows[j].s) && !solutions[j])) break;
           if (a < 0 && solutions[j]) a = j;
           j++;
         }

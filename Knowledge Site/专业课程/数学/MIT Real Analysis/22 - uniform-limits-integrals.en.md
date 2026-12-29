@@ -41,7 +41,7 @@ $$
 Every $f_n$ is continuous, yet $f$ jumps at $1$. Why is the convergence not uniform? By the intermediate value theorem, for each $n$ there is $x_n$ with $x_n^n=\dfrac12$, so
 
 $$
-|f_n(x_n)-f(x_n)|=\tfrac12 .
+|f_n(x_n)-f(x_n)|=\frac12 .
 $$
 
 This error does not shrink with $n$; hence $\sup_x|f_n(x)-f(x)|\ge\dfrac12$ and cannot tend to $0$.
@@ -220,7 +220,7 @@ Let $f_n$ be integrable on $[a,b]$ and $f_n\to f$ uniformly. The theorem asserts
 1. $f$ is integrable;
 2. $\displaystyle\lim_{n\to\infty}\int_a^b f_n=\int_a^b f$; in particular the limit on the left exists.
 
-Only integrability of $f_n$ is assumed, not continuity. The limit $f$ may be discontinuous (as with $x^n$), so the conclusion cannot be smuggled in through "continuous implies integrable".
+Only integrability of $f_n$ is assumed, not continuity. The limit $f$ may be discontinuous (for instance, a uniform limit of step functions), so the conclusion cannot be smuggled in through "continuous implies integrable".
 
 ### Idea of the proof
 
@@ -381,7 +381,7 @@ So uniform convergence licenses swapping an infinite sum with an integral. Finit
 
 > **Key takeaway**: Uniform limits preserve continuity: one choice of $N$ controls $|f(x)-f_N(x)|$ and $|f(y)-f_N(y)|$ simultaneously; uniform convergence is convergence in the sup metric, under which $C([a,b])$ is complete.
 
-> **Pitfall**: To prove the limit function continuous one must use $\sup$, not $\max$, since continuity of $f$ is not yet known; the interchange theorem assumes only integrable $f_n$, not continuous ones, so upper and lower sum estimates cannot be avoided.
+> **Pitfall**: When proving completeness of $C([a,b])$, one must use $\sup$ rather than $\max$ before continuity of $f$ is established; the interchange theorem assumes only integrable $f_n$, not continuous ones, so upper and lower sum estimates cannot be avoided.
 
 ## What this lecture establishes
 
@@ -396,7 +396,7 @@ So uniform convergence licenses swapping an infinite sum with an integral. Finit
 
 **1. Use $f_n(x)=x^n$ to explain why pointwise convergence does not preserve continuity. Write down the points that make uniform convergence fail.**
 
-> **Reference answer**: The pointwise limit is $f(0\le x<1)=0$, $f(1)=1$, which is discontinuous at $1$, although every $f_n$ is continuous. Take $x_n=2^{-\frac{1}{n}}\in(0,1)$; then $f_n(x_n)=\dfrac{1}{2}$ while $f(x_n)=0$, so $|f_n(x_n)-f(x_n)|=\dfrac{1}{2}$. Hence $\sup_x|f_n(x)-f(x)|\dfrac{\ge1}{2}$ for every $n$, which does not tend to $0$; uniform convergence fails.
+> **Reference answer**: The pointwise limit is $f(0\le x<1)=0$, $f(1)=1$, which is discontinuous at $1$, although every $f_n$ is continuous. Take $x_n=2^{-\frac{1}{n}}\in(0,1)$; then $f_n(x_n)=\dfrac{1}{2}$ while $f(x_n)=0$, so $|f_n(x_n)-f(x_n)|=\dfrac{1}{2}$. Hence $\sup_x|f_n(x)-f(x)|\ge\dfrac{1}{2}$ for every $n$, which does not tend to $0$; uniform convergence fails.
 
 **2. Prove that $f_n\to f$ uniformly if and only if $d(f_n,f)\to0$, and identify where the proof uses "for all $x$ simultaneously".**
 

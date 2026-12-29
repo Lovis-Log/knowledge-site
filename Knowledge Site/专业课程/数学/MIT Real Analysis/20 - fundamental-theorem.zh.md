@@ -106,7 +106,7 @@ $$
 L(f,P)+L(g,P)\le L(f+g,P)\le U(f+g,P)\le U(f,P)+U(g,P).
 $$
 
-对 $P$ 取上确界与下确界，两端分别给出 $\int f+\int g$，中间被夹住，所以
+利用上述公共加细 $P$，两端可同时与 $\int_a^b f+\int_a^b g$ 相差小于 $\varepsilon$，中间的 $\int_a^b(f+g)$ 被夹住，所以
 
 $$
 \int_a^b(f+g)=\int_a^b f+\int_a^b g .
@@ -204,12 +204,12 @@ $$
 > F(x)=\int_a^x f(s)\,ds,
 > \qquad x\in[a,b].
 > $$
-
-则 $F$ 在 $(a,b)$ 上可导，且
-
-$$
-F'(x)=f(x).
-$$
+>
+> 则 $F$ 在 $(a,b)$ 上可导，且
+>
+> $$
+> F'(x)=f(x).
+> $$
 
 > **证明**：固定 $x_0$，先看 $x>x_0$。由区间可加，
 >
@@ -436,7 +436,7 @@ $$
 
 **1. 证明 $f+g$ 可积且 $\int(f+g)=\int f+\int g$。为什么 $\sup(f+g)\le\sup f+\sup g$ 一般不是等式？**
 
-> **参考答案**：给定 $\varepsilon>0$，取分割 $P$ 同时使 $U(f,P)-L(f,P)<\dfrac{\varepsilon}{2}$ 与 $U(g,P)-L(g,P)<\dfrac{\varepsilon}{2}$（先分别取分割，再取公共加细）。在每段上 $\sup(f+g)\le\sup f+\sup g$、$\inf(f+g)\ge\inf f+\inf g$，故 $U(f+g,P)-L(f+g,P)\le[U(f,P)-L(f,P)]+[U(g,P)-L(g,P)]<\varepsilon$，由判据可积。等式由 $L(f,P)+L(g,P)\le L(f+g,P)\le U(f+g,P)\le U(f,P)+U(g,P)$ 对 $P$ 取确界夹逼得到。不等式一般取不到等号：若 $g=-f$，则 $f+g\equiv0$，$\sup(f+g)=0$，而 $\sup f+\sup g$ 可能为正，因为 $f$ 在区间上可以既有正也有负。
+> **参考答案**：给定 $\varepsilon>0$，取分割 $P$ 同时使 $U(f,P)-L(f,P)<\dfrac{\varepsilon}{2}$ 与 $U(g,P)-L(g,P)<\dfrac{\varepsilon}{2}$（先分别取分割，再取公共加细）。在每段上 $\sup(f+g)\le\sup f+\sup g$、$\inf(f+g)\ge\inf f+\inf g$，故 $U(f+g,P)-L(f+g,P)\le[U(f,P)-L(f,P)]+[U(g,P)-L(g,P)]<\varepsilon$，由判据可积。等式由 $L(f,P)+L(g,P)\le L(f+g,P)\le\int(f+g)\le U(f+g,P)\le U(f,P)+U(g,P)$ 结合公共加细使两端任意逼近 $\int f+\int g$ 夹逼得到。不等式一般取不到等号：若 $g=-f$，则 $f+g\equiv0$，$\sup(f+g)=0$，而 $\sup f+\sup g$ 可能为正，因为 $f$ 在区间上可以既有正也有负。
 
 **2. 证明：$f$ 在 $[a,b]$ 上可积，则 $f$ 在 $[a,c]$ 上可积。加细在这里起什么作用？**
 
@@ -462,7 +462,7 @@ $$
 
 **6. 判断 $\int_1^\infty x^{-2}\,dx$ 与 $\int_1^\infty x^{-1}\,dx$ 的收敛性，并解释差异的来源。**
 
-> **参考答案**：$\int_1^b x^{-2}\,dx=[-\dfrac{1}{x}]_1^b=1-\dfrac{1}{b}\to1$，收敛；$\int_1^b x^{-1}\,dx=[\log x]_1^b=\log b\to\infty$，发散。两者都趋于 $0$，差别在速度：$x^{-2}$ 的尾部面积按 $\dfrac{1}{b}$ 衰减，总和有限；$x^{-1}$ 的对数增长虽然极慢，却无界。用分割的话说，$x^{-1}$ 在每个远处的单位区间上贡献约 $\dfrac{1}{k}$，而调和级数 $\dfrac{\sum1}{k}$ 发散——积分与级数在这里给出同样的分界。
+> **参考答案**：$\int_1^b x^{-2}\,dx=[-\dfrac{1}{x}]_1^b=1-\dfrac{1}{b}\to1$，收敛；$\int_1^b x^{-1}\,dx=[\log x]_1^b=\log b\to\infty$，发散。两者都趋于 $0$，差别在速度：$x^{-2}$ 的尾部面积按 $\dfrac{1}{b}$ 衰减，总和有限；$x^{-1}$ 的对数增长虽然极慢，却无界。用分割的话说，$x^{-1}$ 在每个远处的单位区间上贡献约 $\dfrac{1}{k}$，而调和级数 $\sum\dfrac{1}{k}$ 发散——积分与级数在这里给出同样的分界。
 
 ## 与前后课的关系
 

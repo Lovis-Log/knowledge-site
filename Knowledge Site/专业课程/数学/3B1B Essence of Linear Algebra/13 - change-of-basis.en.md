@@ -141,12 +141,11 @@ A common mistake: translate the two columns of $M$ into her coordinates. **That 
 
 ### The correct three steps
 
-> **Derivation**: Break the whole thing into three moves:
+> **Derivation**: Starting from a vector written in her coordinates, break the whole thing into three moves:
 >
-> 1. Take a vector written in her coordinates;
-> 2. Use the change-of-basis matrix to **translate it into our language**;
-> 3. Apply $M$ to rotate it (the result is still in our language);
-> 4. Use $A^{-1}$ to **translate the result back into her language**.
+> 1. Use the change-of-basis matrix $A$ to **translate it into our language**;
+> 2. Apply $M$ to rotate it (the result is still in our language);
+> 3. Use $A^{-1}$ to **translate the result back into her language**.
 >
 > Chained together:
 >
@@ -173,7 +172,7 @@ The three translations form a commutative square: the top arrow goes straight fr
 
 ![Commutative square: Jennifer's coordinates at top-left connect to her rotated coordinates at top-right by the arrow A⁻¹MA; the left downward arrow A translates into our coordinates, the bottom arrow M (90° counterclockwise rotation) leads to our rotated coordinates, and the right upward arrow A⁻¹ translates back into her language; a check line traces (5/3,1/3) → A → (3,2) → M → (−2,3) → A⁻¹ → (1/3,8/3)](/images/pro-math/3b1b-la-change-of-basis-en.svg)
 
-*Figure: the change-of-basis commutative square — A⁻¹MA is the path from her coordinates through our language, through M, and back.*
+*Figure: the change-of-basis commutative square — $A^{-1}MA$ is the path from her coordinates through our language, through $M$, and back.*
 
 ## Mathematical empathy
 

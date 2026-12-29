@@ -200,7 +200,7 @@ Yang discusses taxes as one part of an investing decision. For US federal rules,
 ## What to take away
 
 - **Motivation:** compare cash purchasing power and investment returns with attention to inflation, the measurement period and risk.
-- **Arithmetic:** \$5,000 to start, \$1,000 a month, 8% assumed, 30 years → about \$1.54 million on \$365,000 of contributions, with growth concentrated in the final decade.
+- **Arithmetic:** \$5,000 to start, \$1,000 a month, 8% assumed, 30 years → about \$1.545 million on \$365,000 of contributions, with growth concentrated in the final decade.
 - **Language:** seven terms — bull/bear, market cap, index, froth, blue chip, penny stock, dividend.
 - **Structure:** index funds are the default, individual stocks an optional sleeve, the three-fund portfolio the simplest multi-asset version.
 - **Wrapper:** decide between a taxable brokerage and a Roth IRA before deciding what to buy.
@@ -239,7 +239,7 @@ For readers outside the US, substitute local rules for the account and tax secti
 
 > **Reference answer**: The result describes a historical US stock sample, with dividends reinvested and inflation taken out. Change the market, sample window or holding period and the observed result can change. Even a 20- or 30-year horizon does not guarantee a positive return.
 
-## Common traps
+## Common pitfalls
 
 - **Reading "long-term upward" as "up every year"** — 2022 was down close to 18%; 8–10% is an average, not a promise.
 - **Treating an index fund as loss-proof** — it removes single-stock risk, not market risk.

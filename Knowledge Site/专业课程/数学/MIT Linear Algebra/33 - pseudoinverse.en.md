@@ -47,9 +47,9 @@ Inverses fail exactly because **vectors in the null space are sent to zero, and 
 | Case | Rank | Null spaces | Solutions | Kind of inverse |
 | --- | --- | --- | --- | --- |
 | Full-rank square | $r=m=n$ | trivial on both sides | unique | two-sided $A^{-1}$ |
-| Full column rank | $r=n\le m$ | null space of $A$ trivial | zero or one | left inverse |
-| Full row rank | $r=m\le n$ | null space of $A^{\mathsf T}$ trivial | always, infinitely many | right inverse |
-| General | $r<\min(m,n)$ | both nontrivial | — | pseudoinverse |
+| Full column rank | $r=n<m$ | null space of $A$ trivial | zero or one | left inverse |
+| Full row rank | $r=m<n$ | null space of $A^{\mathsf T}$ trivial | always, infinitely many | right inverse |
+| General | $r<\min(m,n)$ | both nontrivial | zero or infinitely many | pseudoinverse |
 
 ### Case one: full-rank square
 
@@ -95,7 +95,7 @@ $$
 AA_{\text{right}}=I_m.
 $$
 
-Since $r=m<n$, the null space has dimension $n-m>0$, so whenever $Ax=b$ is solvable it has infinitely many solutions.
+Since $r=m<n$, the column space is all of $\mathbb R^m$ and the null space has dimension $n-m>0$, so $Ax=b$ is always solvable and has infinitely many solutions.
 
 ## The other product is a projection
 
@@ -200,7 +200,7 @@ the solution of smallest norm. That is exactly what statistical software does by
 
 > **Pitfall**: Expecting a two-sided inverse for a rectangular matrix, swapping left and right inverse formulas, or thinking the pseudoinverse is "transpose then invert"; it recovers nothing along the nullspace.
 
-1. **Expecting a rectangular matrix to have a two-sided inverse.** The dimensions forbid it: $AA_{\text{left}}$ is $m\times m$, not $I_n$.
+1. **Expecting a rectangular matrix to have a two-sided inverse.** When $n<m$, $AA_{\text{left}}$ is $m\times m$ with rank at most $n<m$, so it cannot equal $I_m$.
 2. **Swapping the left and right inverse formulas.** Left uses $A^{\mathsf T}A$; right uses $AA^{\mathsf T}$.
 3. **Thinking the pseudoinverse is just "transpose then invert".** That happens only when all singular values equal one.
 4. **Ignoring null-space freedom.** The pseudoinverse cannot recover anything along the null space; no inverse could.
@@ -222,11 +222,11 @@ the solution of smallest norm. That is exactly what statistical software does by
 
 **1. Why can a rectangular matrix never have a two-sided inverse?**
 
-> **Reference answer**: Let $A$ be $m\times n$. If a left inverse $B$ ($n\times m$) satisfies $BA=I_n$, then $\operatorname{rank}A\ge\operatorname{rank}(BA)=n$, and since $\operatorname{rank}A\le n$ we get $\operatorname{rank}A=n$. If at the same time a right inverse $C$ satisfies $AC=I_m$, then $\operatorname{rank}A\ge m$, so $\operatorname{rank}A=m$. Both can hold only if $m=n$. A direct algebraic proof: from $BA=I_n$ and $AC=I_m$,
+> **Reference answer**: Let $A$ be $m\times n$. If a left inverse $B$ ($n\times m$) satisfies $BA=I_n$, then $\operatorname{rank}A\ge\operatorname{rank}(BA)=n$, and since $\operatorname{rank}A\le n$ we get $\operatorname{rank}A=n$. If at the same time a right inverse $C$ satisfies $AC=I_m$, then $\operatorname{rank}A\ge m$, so $\operatorname{rank}A=m$. Both can hold only if $m=n$, so $A$ must be square. Moreover, once both a left inverse and a right inverse exist, associativity gives
 > $$
 > B=B(AC)=(BA)C=C,
 > $$
-> so $B=C$ is simultaneously a left and a right inverse, making $A$ square and invertible. Hence for $m\ne n$ at most one side can exist.
+> so $B=C$: the left and right inverses must coincide and equal the unique two-sided inverse $A^{-1}$. Hence for $m\ne n$ at most one side can exist.
 
 **2. Why does the left inverse use $A^{\mathsf T}A$ while the right inverse uses $AA^{\mathsf T}$?**
 

@@ -95,8 +95,8 @@ This is below $2$. The four codewords are distinct and none is a prefix of anoth
 What is the limit? For this source,
 
 $$
-H\!\left(\tfrac78,\tfrac18\right)
-=-\tfrac78\log_2\tfrac78-\tfrac18\log_2\tfrac18
+H\!\left(\frac78,\frac18\right)
+=-\frac78\log_2\frac78-\frac18\log_2\frac18
 \approx0.169+0.375=0.544\ \text{bits per symbol}.
 $$
 
@@ -261,7 +261,7 @@ The converse says nobody can do better; achievability must exhibit a code that d
 **Bit 1**: is the message $\varepsilon$-typical?
 
 **If typical**:
-- write the signature $(n_1,\dots,n_k)$ using $k\log_2 n$ bits — each $n_i$ has at most $n$ values, so $\log_2 n$ bits each;
+- write the signature $(n_1,\dots,n_k)$ using $k\log_2 n$ bits — each $n_i\in\{0,\dots,n\}$ has $n+1$ values, taking $\lceil\log_2(n+1)\rceil$ bits (written simply as $\log_2 n$ below, dropping rounding and the $+1$);
 - write the index of the string among those with this signature, using $\log_2 M'$ bits, where $M'$ is the largest multinomial over $\varepsilon$-typical signatures.
 
 **If not typical**: fall back to the naive code at $\log_2 k$ bits per symbol, $n\log_2 k$ bits total.
@@ -295,7 +295,7 @@ The code in the proof is a **lookup table**: every possible message is assigned 
 
 The next lecture changes the approach. Instead of fixing $n$ and encoding the whole block at once, Huffman codes design a **symbol-by-symbol prefix code** represented by a tree, so encoding and decoding cost depend only on the alphabet size, not on $n$.
 
-> **Key takeaway**: For a first-order source the shortest asymptotic per-symbol code length is the entropy $H(p)$: the converse counts typical sequences with Stirling's formula, while achievability uses an explicit typical/non-typical two-branch code with $O(\log n)$ overhead.
+> **Key takeaway**: For a first-order source the shortest asymptotic per-symbol code length is the entropy $H(p)$: the converse counts typical sequences with Stirling's formula, while achievability uses an explicit typical/non-typical two-branch code with $o(n)$ overhead.
 
 > **Pitfall**: Here the code is a one-shot block code: the encoding function must be injective for unique decoding but need not be prefix-free; Shannon's theorem is asymptotic as $n\to\infty$, and for small $n$ the $o(n)$ term may exceed the main term.
 
