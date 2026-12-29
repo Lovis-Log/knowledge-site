@@ -163,7 +163,7 @@ Three dimensions has a formula too, but a heavier one. Grant's position: hand co
 
 ## What this chapter establishes
 
-- The determinant is the factor by which a linear transformation scales area, and volume in 3D.
+- The absolute value of the determinant is the scale factor for area in 2D or volume in 3D. Its sign records orientation.
 - It suffices to watch the unit square (or cube) spanned by the basis vectors, since every region scales by the same factor.
 - A zero determinant means space is flattened to a lower dimension, equivalent to linearly dependent columns.
 - A negative determinant means orientation is flipped (check whether $\hat{\jmath}$ moved to the right of $\hat{\imath}$ in 2D; use the right-hand rule in 3D); the absolute value is the scaling factor.
