@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="202" viewBox="0 0 540 202" role="img"><title>完全图与两种不同构的生成树</title><rect width="100%" height="100%" rx="14" fill="#fffcf4"/><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="context-stroke"/></marker></defs><g font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="middle">
+<path d="M90 22L22 140" stroke="#1c3850" stroke-width="3" />
+<path d="M90 22L90 100" stroke="#1c3850" stroke-width="3" />
+<path d="M90 22L158 140" stroke="#1c3850" stroke-width="3" />
+<path d="M22 140L90 100" stroke="#1c3850" stroke-width="3" />
+<path d="M22 140L158 140" stroke="#1c3850" stroke-width="3" />
+<path d="M90 100L158 140" stroke="#1c3850" stroke-width="3" />
+<circle cx="90" cy="22" r="8" fill="#e2f1eb" stroke="#14655c" stroke-width="2.5"/>
+<circle cx="22" cy="140" r="8" fill="#e2f1eb" stroke="#14655c" stroke-width="2.5"/>
+<circle cx="90" cy="100" r="8" fill="#e2f1eb" stroke="#14655c" stroke-width="2.5"/>
+<circle cx="158" cy="140" r="8" fill="#e2f1eb" stroke="#14655c" stroke-width="2.5"/>
+<text x="90" y="183.5" fill="#1c3850" font-size="22" font-weight="600">K₄</text>
+<path d="M270 100L270 22" stroke="#1c3850" stroke-width="3" />
+<path d="M270 100L202 140" stroke="#1c3850" stroke-width="3" />
+<path d="M270 100L338 140" stroke="#1c3850" stroke-width="3" />
+<circle cx="270" cy="22" r="8" fill="#e2f1eb" stroke="#14655c" stroke-width="2.5"/>
+<circle cx="202" cy="140" r="8" fill="#e2f1eb" stroke="#14655c" stroke-width="2.5"/>
+<circle cx="270" cy="100" r="8" fill="#e2f1eb" stroke="#14655c" stroke-width="2.5"/>
+<circle cx="338" cy="140" r="8" fill="#e2f1eb" stroke="#14655c" stroke-width="2.5"/>
+<text x="270" y="183.5" fill="#1c3850" font-size="22" font-weight="600">星形</text>
+<path d="M450 22L382 140" stroke="#1c3850" stroke-width="3" />
+<path d="M382 140L450 100" stroke="#1c3850" stroke-width="3" />
+<path d="M450 100L518 140" stroke="#1c3850" stroke-width="3" />
+<circle cx="450" cy="22" r="8" fill="#e2f1eb" stroke="#14655c" stroke-width="2.5"/>
+<circle cx="382" cy="140" r="8" fill="#e2f1eb" stroke="#14655c" stroke-width="2.5"/>
+<circle cx="450" cy="100" r="8" fill="#e2f1eb" stroke="#14655c" stroke-width="2.5"/>
+<circle cx="518" cy="140" r="8" fill="#e2f1eb" stroke="#14655c" stroke-width="2.5"/>
+<text x="450" y="183.5" fill="#1c3850" font-size="22" font-weight="600">路径形</text>
+</g></svg>

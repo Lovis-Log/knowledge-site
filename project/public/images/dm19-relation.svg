@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="244" viewBox="0 0 460 244" role="img"><title>关系图与补充的自环</title><rect width="100%" height="100%" rx="14" fill="#fffcf4"/><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="context-stroke"/></marker></defs><g font-family="Arial, Microsoft YaHei, sans-serif" text-anchor="middle">
+<path d="M65 114L201.0 114.0" stroke="#1c3850" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M65 114L204.25051717043215 194.93936310531367" stroke="#1c3850" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M225 114L225.0 183.0" stroke="#1c3850" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M50 97c-60 -83 90 -83 30 0" stroke="#1c3850"  fill="none" stroke-width="2.5" marker-end="url(#arr)"/>
+<circle cx="65" cy="114" r="22" fill="#e2f1eb" stroke="#14655c" stroke-width="2.5"/>
+<text x="65" y="121.5" fill="#1c3850" font-size="22" font-weight="600">a</text>
+<path d="M370 97c-60 -83 90 -83 30 0" stroke="#1c3850"  fill="none" stroke-width="2.5" marker-end="url(#arr)"/>
+<circle cx="385" cy="114" r="22" fill="#e2f1eb" stroke="#14655c" stroke-width="2.5"/>
+<text x="385" y="121.5" fill="#1c3850" font-size="22" font-weight="600">b</text>
+<path d="M210 97c-60 -83 90 -83 30 0" stroke="#a04c2a" stroke-dasharray="6 4" fill="none" stroke-width="2.5" marker-end="url(#arr)"/>
+<circle cx="225" cy="114" r="22" fill="#e2f1eb" stroke="#14655c" stroke-width="2.5"/>
+<text x="225" y="121.5" fill="#1c3850" font-size="22" font-weight="600">c</text>
+<path d="M242 192c65 -62 65 56 0 30" stroke="#a04c2a" stroke-dasharray="6 4" fill="none" stroke-width="2.5" marker-end="url(#arr)"/>
+<circle cx="225" cy="207" r="22" fill="#e2f1eb" stroke="#14655c" stroke-width="2.5"/>
+<text x="225" y="214.5" fill="#1c3850" font-size="22" font-weight="600">d</text>
+</g></svg>

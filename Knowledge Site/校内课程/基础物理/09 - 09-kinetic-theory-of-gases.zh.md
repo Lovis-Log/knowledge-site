@@ -602,7 +602,7 @@ $$
 由 $p=nkT\rightarrow n=\dfrac{p}{kT}$，得 $1\ \mathrm{cm^3}$ 体积内的分子数（保留原件算式与结果）：
 
 $$
-N=nV=\frac{p}{kT}V=3.21\times10^{16}
+N=nV=\frac{p}{kT}V=3.21\times10^{14}
 $$
 
 每个分子的平均平动动能为
@@ -617,20 +617,7 @@ $$
 u=N\overline{\varepsilon_t}=\frac{3}{2}NkT=\frac{3}{2}pV=2\times10^{-6}\ \mathrm{J}
 $$
 
-> **补充说明**（原件数量级核对与思路说明）
->
-> 1. **第一问数值核对**：原件给出 $N=3.21\times10^{16}$，疑似存在两个数量级的笔误。按国际单位代入 $V=1\ \mathrm{cm^3}=1\times10^{-6}\ \mathrm{m^3}$、$k=1.38\times10^{-23}\ \mathrm{J\cdot K^{-1}}$、$T=300\ \mathrm{K}$、$p=1.33\ \mathrm{Pa}$：
->
-> $$
-> n=\frac{p}{kT}=\frac{1.33}{1.38\times10^{-23}\times300}\approx3.21\times10^{20}\ \mathrm{m^{-3}}
-> $$
->
-> $$
-> N=nV=3.21\times10^{20}\times10^{-6}=3.21\times10^{14}
-> $$
->
-> 2. **与第二问的自洽性验证**：第二问化简成 $u=\frac{3}{2}pV$ 后，直接用 $p=1.33\ \mathrm{Pa}$ 与 $V=10^{-6}\ \mathrm{m^3}$ 算得 $u=\frac{3}{2}\times1.33\times10^{-6}\approx2.0\times10^{-6}\ \mathrm{J}$，结果正确。若用 $N=3.21\times10^{14}$ 乘以单个分子平均平动动能 $\frac{3}{2}kT=6.21\times10^{-21}\ \mathrm{J}$，恰好得 $1.99\times10^{-6}\ \mathrm{J}$；若用 $3.21\times10^{16}$ 则会大出 100 倍。
-> 3. **为什么第二问优先写成 $\frac{3}{2}pV$**：用 $NkT=pV$ 代换后无需依赖中间量 $N$ 和 $k$，一步到位且减少舍入误差。
+> **补充说明**　原件将分子数误写为 $3.21\times10^{16}$。第二问直接用 $NkT=pV$，无需先求分子数。
 
 ## 9.8 能量均分定理
 
@@ -1294,7 +1281,7 @@ $$
 
 *图：左为 $\mathrm{O_2}$ 与 $\mathrm{H_2}$ 相对分子数密度 $\dfrac{n}{n_0}$ 随高度 $h$ 的衰减对比；右为 $\mathrm{O_2}$ 的 $h$–$\dfrac{n}{n_0}$ 曲线，标出含氧量减半高度（约 $5500\ \mathrm{m}$）与珠峰高度 $8844\ \mathrm{m}$（$\dfrac{n}{n_0}\approx0.33$）。*
 
-> **补充说明**（曲线数值核对与物理图像）　利用 $\frac{m}{k}=\frac{M}{R}$，可把指数改写为 $-\frac{Mgz}{RT}$。对氧气（$M=0.032\ \mathrm{kg/mol}$），在常温 $T\approx300\ \mathrm{K}$ 下特征高度 $H=\frac{RT}{Mg}\approx7950\ \mathrm{m}$，含氧量减半高度 $h_{\frac{1}{2}}=H\ln2\approx5510\ \mathrm{m}$，在珠峰 $8844\ \mathrm{m}$ 处 $\dfrac{n}{n_0}=e^{-\frac{8844}{7950}}\approx0.33$，与右图标注吻合。同时，分子质量小的气体（如 $\mathrm{H_2}$）衰减极慢，在高层大气中相对占比显著增大。
+> **理解关键**　将指数写成 $-\dfrac{z}{H}$，其中 $H=\dfrac{RT}{Mg}$。同温下，摩尔质量越小，特征高度越大，分子数密度随高度下降得越慢。
 
 ### 9.11.4 大气压强随高度的分布
 
