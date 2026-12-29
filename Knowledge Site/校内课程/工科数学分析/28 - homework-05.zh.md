@@ -2,7 +2,7 @@
 slug: "28-homework-05"
 title: "第 5 次作业（导数、微分与相关变化率）"
 summary: "第 5 次作业的原题与解析。"
-updatedAt: "2026-12-28"
+updatedAt: "2026-12-29"
 content_type: "reference"
 group: "homework"
 displayNumber: "05"
@@ -15,6 +15,9 @@ sources:
   - kind: article
     title: "第5次作业解答.pdf"
     url: "https://drive.google.com/file/d/1eE94yVSM2s1SNUBEV6Adw0pcmHMXB80I/view?usp=drivesdk"
+  - kind: article
+    title: "习题选讲.pdf"
+    url: "https://drive.google.com/file/d/1p-fJDMjb-kOEBqgEi1FtpioGZIRIcuJ4/view"
 ---
 
 本份作业覆盖导数与微分的整块内容：等价无穷小求极限（第 1 题）、公切线（第 2 题，用到导数的几何意义）、隐函数求导与二阶导（第 3 题）、参数方程求导（第 4 题）、极坐标求导（第 5 题）、Leibniz 公式（第 6 题）、用导数求最值（第 7 题）、微分近似（第 8 题）、相关变化率（第 9 题）、二阶导数计算（第 10 题）。题面与解答逐题核对过，十道题全部对应。

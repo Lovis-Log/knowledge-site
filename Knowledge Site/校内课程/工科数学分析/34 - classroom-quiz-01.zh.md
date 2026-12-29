@@ -1,18 +1,18 @@
 ---
 slug: "34-classroom-quiz-01"
 title: "课堂测验 1（极限与连续）"
-summary: "五道填空与四道解答题，含递推数列所有实数初值的分类。"
-updatedAt: "2026-12-28"
+summary: "课堂测验 1 与《课堂测验 2 解答》共用的五道填空与四道解答题，含递推数列所有实数初值的分类。"
+updatedAt: "2026-12-29"
 content_type: "reference"
 group: "homework"
 displayNumber: "测验 1"
 tags: ["数学分析"]
-sources: [{"kind": "article", "title": "2026级工科数学分析（一）课堂测验-1.pdf", "url": "https://drive.google.com/file/d/1zTUK6mmb1l3SL2ZR_QFHFKrumt4juHjH/view?usp=drivesdk"}, {"kind": "article", "title": "2026级工科数学分析（一）课堂测验-1解答.pdf", "url": "https://drive.google.com/file/d/1tc-25wjW0sQ5kvoF2Ge9m-IoQrObegn2/view?usp=drivesdk"}]
+sources: [{"kind": "article", "title": "2026级工科数学分析（一）课堂测验-1.pdf", "url": "https://drive.google.com/file/d/1zTUK6mmb1l3SL2ZR_QFHFKrumt4juHjH/view?usp=drivesdk"}, {"kind": "article", "title": "2026级工科数学分析（一）课堂测验-1解答.pdf", "url": "https://drive.google.com/file/d/1tc-25wjW0sQ5kvoF2Ge9m-IoQrObegn2/view?usp=drivesdk"}, {"kind": "article", "title": "31课堂测验2解答.pdf", "url": "https://drive.google.com/file/d/1bCbFHRkjPiqfcnGeGTGneAMD-jIadf7t/view"}, {"kind": "article", "title": "习题选讲.pdf", "url": "https://drive.google.com/file/d/1p-fJDMjb-kOEBqgEi1FtpioGZIRIcuJ4/view"}]
 ---
 
 华南理工大学本科生阶段考试《工科数学分析（一）》2026—2027 学年第一学期「极限与连续」试卷。考试形式为闭卷，答案写在答题纸上；共 5 个大题，满分 100 分，考试时间 90 分钟。
 
-参考答案日期为 2026 年 10 月 29 日。填空题附推导，第五题分别讨论参考答案指定的初值和原卷未限定的初值。
+《课堂测验 2 解答》与本卷题目相同，合并列在来源中。填空题附推导，第五题分别讨论参考答案指定的初值和原卷未限定的初值。
 
 ## 一、填空题（共 5 小题，每小题 6 分，共 30 分）
 

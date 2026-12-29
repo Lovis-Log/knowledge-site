@@ -589,19 +589,15 @@ $$
 =a^2\int_0^{\frac\pi2}\sin^2t\,\mathrm dt.
 $$
 
-课件下一行写为
+由 $\sin^2t=\dfrac{1-\cos 2t}{2}$ 得
 
 $$
-\frac{a^2}{2}\left(a+\frac{\sin2t}{2}\right)\Big|_0^{\frac\pi2}=\frac{\pi a^2}{4}.
+a^2\int_0^{\frac\pi2}\sin^2t\,\mathrm dt
+=\frac{a^2}{2}\left(t-\frac{\sin2t}{2}\right)\Big|_0^{\frac\pi2}
+=\frac{\pi a^2}{4}.
 $$
 
-> **补充说明**：这行计算的原函数有两处笔误。括号中的 $a$ 应为积分变量 $t$，加号应为减号。由 $\sin^2t=\dfrac{1-\cos2t}{2}$ 可得
->
-> $$
-> a^2\int_0^{\frac\pi2}\sin^2t\,\mathrm dt
-> =\frac{a^2}{2}\left(t-\frac{\sin2t}{2}\right)\Big|_0^{\frac\pi2}
-> =\frac{\pi a^2}{4}.
-> $$
+> **补充说明**　课件括号内的 $a$ 和加号应分别为 $t$ 和减号。
 
 所以，整个圆的面积为 $S=\pi a^2$。
 

@@ -2,7 +2,7 @@
 slug: "37-homework-09"
 title: "第 9 次作业（不定积分、定积分与变限积分）"
 summary: "第 9 次作业的原题与解析：以解答为主，覆盖 6 道不定积分、12 道定积分、对称性与周期性、凸性与单调性、变限求导、极限与不等式，并附 4 处勘误与重点说明。"
-updatedAt: "2026-12-28"
+updatedAt: "2026-12-29"
 content_type: "reference"
 group: "homework"
 displayNumber: "09"
@@ -15,6 +15,9 @@ sources:
   - kind: article
     title: "第9次作业.pdf"
     url: "https://drive.google.com/file/d/16aViXxZjTyD8yIZzijULdAvhZAZEdV2O/view?usp=drivesdk"
+  - kind: article
+    title: "习题选讲.pdf"
+    url: "https://drive.google.com/file/d/1p-fJDMjb-kOEBqgEi1FtpioGZIRIcuJ4/view"
 ---
 
 > 交作业截止时间：**12 月 20 日 23:59**。

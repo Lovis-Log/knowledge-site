@@ -1,8 +1,8 @@
 ---
 slug: "44-chapter-04-exercises"
 title: "第四章总习题（一元函数积分学）"
-summary: "第四章《总习题（4）》全 30 题的原题、教材答案提示与逐题补充解答：原函数与可积性概念辨析、不定积分与定积分计算、变限积分求导与单调性、中值定理与积分不等式证明、反常积分、几何与物理应用。"
-updatedAt: "2026-12-28"
+summary: "第四章《总习题（4）》全 30 题的原题、教材答案提示、选讲证明与补充解答：原函数与可积性概念辨析、不定积分与定积分计算、变限积分求导与单调性、中值定理与积分不等式证明、反常积分、几何与物理应用。"
+updatedAt: "2026-12-29"
 content_type: "reference"
 group: "homework"
 displayNumber: "总习题四"
@@ -12,9 +12,15 @@ sources:
   - kind: article
     title: "第四章总习题原图（第 245–250 页）"
     url: "https://drive.google.com/drive/folders/1fA9a7lEAXbXCGLh_j4FTwc8ajHahhurD"
+  - kind: article
+    title: "32课本总习题4选讲.pdf"
+    url: "https://drive.google.com/file/d/1gbLoVuKJC203fPOzNZVnLy-5uOdF_Tdb/view"
+  - kind: article
+    title: "习题选讲.pdf"
+    url: "https://drive.google.com/file/d/1p-fJDMjb-kOEBqgEi1FtpioGZIRIcuJ4/view"
 ---
 
-> 第四章《总习题（4）》共 30 题（对应教材第 245–250 页）。每小题均保留完整印刷题面并紧附补充解答与教材答案/提示；对教材第 6（1）、27、28 题的答案印刷偏差以及第 5（5）、9 题的隐含条件在对应解答中已作说明。
+> 第四章《总习题（4）》共 30 题（对应教材第 245–250 页）。第 11–14、16、18、20 题合入课堂选讲的解法。对教材第 6（1）、27、28 题的答案印刷偏差以及第 5（5）、9 题的隐含条件在对应解答中已作说明。
 
 ## 第 1 题
 
@@ -943,41 +949,34 @@ sources:
 设 $f(x)\in C[0,1]$，单调减少且取正值，求证：对于满足 $0<\alpha<\beta<1$ 的任何 $\alpha,\beta$，都有
 
 $$
-\beta\int_0^\alpha f(x)\,\mathrm dx>\alpha\int_\alpha^\beta f(x)\,\mathrm dx.
+\beta\int_0^\alpha f(x)\,\mathrm dx>\alpha\int_0^\beta f(x)\,\mathrm dx.
 $$
 
-> **补充解答**
+> **证明**
 >
-> **思路**：左端积分区间是 $[0,\alpha]$（长 $\alpha$），右端积分区间是 $[\alpha,\beta]$（长 $\beta-\alpha$），且两段相邻。用积分第一中值定理把两个积分分别换成“区间长度 $\times$ 中值点函数值”，系数立刻露出 $\alpha\beta$ 与 $\alpha(\beta-\alpha)$，配合 $f$ 单调减少和严格正值即可一步放缩。
->
-> 因为 $f(x)\in C[0,1]$，在 $[0,\alpha]$ 与 $[\alpha,\beta]$ 上分别应用积分中值定理，存在 $\xi_1\in[0,\alpha]$ 与 $\xi_2\in[\alpha,\beta]$，使得
+> 利用积分中值定理，由积分对区间的可加性，
 >
 > $$
-> \int_0^\alpha f(x)\,\mathrm dx=\alpha f(\xi_1),\qquad
-> \int_\alpha^\beta f(x)\,\mathrm dx=(\beta-\alpha)f(\xi_2).
+> \int_0^\beta f(x)\,\mathrm dx=\int_0^\alpha f(x)\,\mathrm dx+\int_\alpha^\beta f(x)\,\mathrm dx=\alpha f(\xi)+(\beta-\alpha)f(\eta),
 > $$
 >
-> 因为 $0\le\xi_1\le\alpha\le\xi_2\le\beta$，且 $f$ 在 $[0,1]$ 上单调减少、取正值，所以
+> 其中 $\xi\in(0,\alpha)$，$\eta\in(\alpha,\beta)$。因为 $f$ 单调减少且取正值，所以 $f(\eta)<f(\xi)$，从而
 >
 > $$
-> f(\xi_1)\ge f(\xi_2)>0.
+> \begin{aligned}
+> \int_0^\beta f(x)\,\mathrm dx
+> &=\alpha f(\xi)+(\beta-\alpha)f(\eta)\\
+> &<\alpha f(\xi)+(\beta-\alpha)f(\xi)
+> =\beta f(\xi)
+> =\frac{\beta}{\alpha}\int_0^\alpha f(x)\,\mathrm dx.
+> \end{aligned}
 > $$
 >
-> 又由 $0<\alpha<\beta$ 知 $\beta>\beta-\alpha>0$，于是
->
-> $$
-> \beta\int_0^\alpha f(x)\,\mathrm dx
-> =\alpha\beta f(\xi_1)
-> \ge\alpha\beta f(\xi_2)
-> \gt \alpha(\beta-\alpha)f(\xi_2)
-> =\alpha\int_\alpha^\beta f(x)\,\mathrm dx.
-> $$
->
-> 证毕。
+> 两边同乘 $\alpha>0$，即得 $\alpha\displaystyle\int_0^\beta f(x)\,\mathrm dx<\beta\int_0^\alpha f(x)\,\mathrm dx$。证毕。
 >
 > **教材提示**：利用积分中值定理。
 
-> **易错点**：一是看清右端积分下限是 $\alpha$ 而非 $0$；二是严格不等号的关键来自 $\beta>\beta-\alpha$ 与 $f(\xi_2)>0$，这也解释了题设为何特意给出“取正值”（若 $f\equiv 0$ 则两端相等，严格不等号不成立）。
+> **易错点**　这里的单调减少指严格递减。若只要求不增，正常数函数就会使两端相等。
 
 ## 第 12 题
 
@@ -985,41 +984,23 @@ $$
 
 设 $f(x)$ 在 $[0,1]$ 上可微，且 $f(1)=2\displaystyle\int_0^{\frac{1}{2}}x f(x)\,\mathrm dx$。试证：$\exists\,\xi\in(0,1)$，使 $f(\xi)+\xi f'(\xi)=0$。
 
-> **补充解答**
+> **证明**
 >
-> **思路**：观察结论 $f(\xi)+\xi f'(\xi)=0$，可以看出它是乘积函数 $g(x)=x f(x)$ 的导数 $g'(\xi)=0$！再把已知条件改写成 $g$ 的形式：$g(1)=2\displaystyle\int_0^{\frac{1}{2}}g(x)\,\mathrm dx$。右边恰好是 $g$ 在 $\left[0,\dfrac{1}{2}\right]$ 上的积分平均值，用积分中值定理就能找到一点 $c\in\left[0,\dfrac{1}{2}\right]$ 使 $g(c)=g(1)$，最后在 $[c,1]$ 上用罗尔定理收尾。
->
-> 构造辅助函数
+> 首先，由积分中值定理，存在 $\eta\in\left(0,\dfrac{1}{2}\right)$，使得
 >
 > $$
-> g(x)=x f(x),\qquad x\in[0,1].
+> f(1)=2\int_0^{\frac{1}{2}}x f(x)\,\mathrm dx=2\cdot\frac{1}{2}\cdot\eta f(\eta)=\eta f(\eta).
 > $$
 >
-> 由 $f$ 在 $[0,1]$ 上可微知 $g$ 在 $[0,1]$ 上连续、可微，且 $g'(x)=f(x)+x f'(x)$，同时 $g(1)=f(1)$。
->
-> 在 $\left[0,\dfrac{1}{2}\right]$ 上对连续函数 $g(x)$ 应用积分中值定理，存在 $c\in\left[0,\dfrac{1}{2}\right]$，使得
+> 记 $g(x)=x f(x)$，则 $g(\eta)=\eta f(\eta)$，而 $g(1)=1\cdot f(1)=\eta f(\eta)$，于是 $g(\eta)=g(1)$。由罗尔定理，存在 $\xi\in(\eta,1)\subset(0,1)$，使得 $g'(\xi)=0$，即
 >
 > $$
-> \int_0^{\frac{1}{2}}g(x)\,\mathrm dx=\frac{1}{2}g(c).
-> $$
->
-> 代入题设 $f(1)=2\displaystyle\int_0^{\frac{1}{2}}x f(x)\,\mathrm dx$，得
->
-> $$
-> g(1)=f(1)=2\cdot\frac{1}{2}g(c)=g(c).
-> $$
->
-> 因为 $c\le\dfrac{1}{2}<1$，区间 $[c,1]$ 是 $[0,1]$ 的非退化子区间。在 $[c,1]$ 上对 $g(x)$ 应用罗尔定理，必存在 $\xi\in(c,1)\subset(0,1)$，使得
->
-> $$
-> g'(\xi)=f(\xi)+\xi f'(\xi)=0.
+> f(\xi)+\xi f'(\xi)=0.
 > $$
 >
 > 证毕。
 >
 > **教材提示**：利用积分中值定理和罗尔定理。
-
-> **易错点**：不必纠结积分中值点 $c$ 能否取到端点 $0$——即使 $c=0$，$[0,1]$ 依然满足罗尔定理条件，得到的 $\xi\in(c,1)$ 仍严格落在开区间 $(0,1)$ 内。
 
 > **理解关键**　结论中的 $f(x)+xf'(x)$ 是 $xf(x)$ 的导数。积分中值定理先提供函数值相等的两点，罗尔定理再提供导数为零的内点。
 
@@ -1029,40 +1010,31 @@ $$
 
 设 $f'(x)\in C[a,b]$，$f(a)=0$，求证 $\left(\displaystyle\max_{a\le x\le b}f(x)\right)^2\le(b-a)\displaystyle\int_a^b\left[f'(x)\right]^2\,\mathrm dx$。
 
-> **补充解答**
+> **证明**
 >
-> **思路**：一边是函数值（平方），一边是导数平方的积分，连接它们的桥梁是牛顿-莱布尼茨公式 $f(x)=\displaystyle\int_a^x f'(t)\,\mathrm dt$；再把“积分的平方”放大为“平方的积分”，标准工具就是柯西-施瓦茨不等式。
->
-> 因为 $f'\in C[a,b]$ 且 $f(a)=0$，所以 $f\in C[a,b]$，且在 $[a,b]$ 上必存在最大值点 $x_0\in[a,b]$，满足 $f(x_0)=\displaystyle\max_{a\le x\le b}f(x)$。
->
-> 由牛顿-莱布尼茨公式，
+> 利用 Cauchy–Schwarz 不等式，有
 >
 > $$
-> f(x_0)=f(x_0)-f(a)=\int_a^{x_0}1\cdot f'(t)\,\mathrm dt.
+> (b-a)\int_a^b\left[f'(x)\right]^2\,\mathrm dx=\int_a^b 1^2\,\mathrm dx\cdot\int_a^b\left[f'(x)\right]^2\,\mathrm dx\ge\left(\int_a^b|f'(x)\cdot1|\,\mathrm dx\right)^2.
 > $$
 >
-> 对 $[a,x_0]$ 上的积分应用柯西-施瓦茨不等式：
+> 由连续函数性质，存在 $c\in[a,b]$，使得 $f(c)=\max\limits_{a\le x\le b}f(x)\ge f(a)=0$。所以由积分对区间的可加性、积分绝对值不等式和牛顿–莱布尼茨公式，
 >
 > $$
-> \bigl[f(x_0)\bigr]^2
-> =\left(\int_a^{x_0}1\cdot f'(t)\,\mathrm dt\right)^2
-> \le\left(\int_a^{x_0}1^2\,\mathrm dt\right)\left(\int_a^{x_0}\left[f'(t)\right]^2\,\mathrm dt\right)
-> =(x_0-a)\int_a^{x_0}\left[f'(t)\right]^2\,\mathrm dt.
+> \int_a^b|f'(x)\cdot1|\,\mathrm dx\ge\int_a^c|f'(x)|\,\mathrm dx\ge\int_a^c f'(x)\,\mathrm dx=f(c)-f(a)=\max_{a\le x\le b}f(x).
 > $$
 >
-> 因为 $a\le x_0\le b$ 且 $\left[f'(t)\right]^2\ge 0$，有 $x_0-a\le b-a$ 及 $\displaystyle\int_a^{x_0}\left[f'(t)\right]^2\,\mathrm dt\le\int_a^b\left[f'(t)\right]^2\,\mathrm dt$，故
+> 两边平方即得
 >
 > $$
-> \left(\max_{a\le x\le b}f(x)\right)^2
-> =\bigl[f(x_0)\bigr]^2
-> \le(b-a)\int_a^b\left[f'(x)\right]^2\,\mathrm dx.
+> \left(\max_{a\le x\le b}f(x)\right)^2\le(b-a)\int_a^b\left[f'(x)\right]^2\,\mathrm dx.
 > $$
 >
 > 证毕。
 >
-> **教材提示**：注意到 $f(x)=\displaystyle\int_a^x f'(t)\,\mathrm dt$，并利用柯西-许瓦兹不等式。
+> **教材提示**：注意到 $f(x)=\displaystyle\int_a^x f'(t)\,\mathrm dt$，并利用柯西–许瓦兹不等式。
 
-> **易错点**：如果把 $x_0$ 直接写成 $b$ 就只能估到 $[f(b)]^2$，而不是最大值；必须先取到最大值点 $x_0\in[a,b]$，再把 $[a,x_0]$ 放大到 $[a,b]$。
+> **易错点**　若把最大值点直接换成端点 $b$，只能得到 $[f(b)]^2$ 的估计，而 $|f(b)|$ 未必是最大值；必须先取到最大值点 $c$，再把 $[a,c]$ 上的积分放大到 $[a,b]$。
 
 ## 第 14 题
 
@@ -1070,9 +1042,31 @@ $$
 
 设 $f(x)\in C[a,b]$，单调增加，求证 $\displaystyle\int_a^b x f(x)\,\mathrm dx\ge\dfrac{a+b}{2}\int_a^b f(x)\,\mathrm dx$。
 
-> **补充解答**
+> **证明**
 >
-> **思路**：按教材提示，把常量上限 $b$ 改为变量 $t\in[a,b]$ 构造差函数 $F(t)$，转化为验证 $F(a)=0$ 与 $F'(t)\ge 0$。求导后发现恰好能凑出 $\dfrac{1}{2}\displaystyle\int_a^t\bigl[f(t)-f(x)\bigr]\,\mathrm dx$，利用 $f$ 单调增加一眼定号。
+> 记 $\dfrac{a+b}{2}=c$，将积分区间分段，证明原不等式等价于证明如下不等式：
+>
+> $$
+> \int_c^b(x-c)f(x)\,\mathrm dx\ge\int_a^c(c-x)f(x)\,\mathrm dx. \qquad\qquad (*)
+> $$
+>
+> 利用积分的不等式性质，及 $f(x)$ 单调增加，可有：
+>
+> $$
+> \text{(*) 左边}\ge\int_c^b(x-c)f(c)\,\mathrm dx=f(c)\cdot\frac12(b-c)^2=\frac18(b-a)^2f(c);
+> $$
+>
+> $$
+> \text{(*) 右边}\le\int_a^c(c-x)f(c)\,\mathrm dx=f(c)\cdot\frac12(c-a)^2=\frac18(b-a)^2f(c).
+> $$
+>
+> 所以 (*) 成立，结论得证。
+>
+> **教材提示**：将 $b$ 换成 $t$，用微分学的方法证明不等式。
+
+> **补充解答**（按教材提示的变上限微分法）
+>
+> **思路**：把常量上限 $b$ 改为变量 $t\in[a,b]$ 构造差函数 $F(t)$，转化为验证 $F(a)=0$ 与 $F'(t)\ge 0$。求导后发现恰好能凑出 $\dfrac{1}{2}\displaystyle\int_a^t\bigl[f(t)-f(x)\bigr]\,\mathrm dx$，利用 $f$ 单调增加一眼定号。
 >
 > 对 $t\in[a,b]$ 构造函数
 >
@@ -1097,10 +1091,6 @@ $$
 > $$
 >
 > 即 $\displaystyle\int_a^b x f(x)\,\mathrm dx\ge\dfrac{a+b}{2}\int_a^b f(x)\,\mathrm dx$。证毕。
->
-> （注：本题也可用第 9 次作业第 6 题的中点 $m=\dfrac{a+b}{2}$ 对折代换法证明，两种思路分别展示了“变上限微分法”与“对称配对法”的典型用法。）
->
-> **教材提示**：将 $b$ 换成 $t$，用微分学的方法证明不等式。
 
 ## 第 15 题
 
@@ -1426,20 +1416,15 @@ $$
 
 **（1）** 设 $f(x)\in C[a,b]$，求证 $\displaystyle\int_a^b f(x)\,\mathrm dx=\int_a^b f(b+a-x)\,\mathrm dx$，并由此导出等式 $\displaystyle\int_0^\pi x f(\sin x)\,\mathrm dx=\dfrac{\pi}{2}\int_0^\pi f(\sin x)\,\mathrm dx$；
 
-> **补充解答**
+> **证明**
 >
-> **思路**：第一问是区间翻折代换 $t=b+a-x$；第二问利用 $\sin(\pi-x)=\sin x$，把第一问的公式套到 $x f(\sin x)$ 上，翻转后出现 $(\pi-x)f(\sin x)$，与原积分相加即可把 $x$ 消成常数 $\pi$。
->
-> **第一问**：令 $t=b+a-x$，则 $x=b+a-t$，$\mathrm dx=-\mathrm dt$。当 $x=a$ 时 $t=b$，当 $x=b$ 时 $t=a$。于是
+> **第一式**（课本总习题 4 选讲）换元，令 $a+b-x=t$，则 $\mathrm dx=-\mathrm dt$；当 $x=a$ 时 $t=b$，当 $x=b$ 时 $t=a$。于是
 >
 > $$
-> \int_a^b f(x)\,\mathrm dx
-> =\int_b^a f(b+a-t)\,(-\mathrm dt)
-> =\int_a^b f(b+a-t)\,\mathrm dt
-> =\int_a^b f(b+a-x)\,\mathrm dx.
+> \int_a^b f(a+b-x)\,\mathrm dx=\int_b^a f(t)(-\mathrm dt)=\int_a^b f(t)\,\mathrm dt=\int_a^b f(x)\,\mathrm dx.
 > $$
 >
-> **第二问**（隐含 $f\in C[0,1]$，使 $f(\sin x)$ 在 $[0,\pi]$ 上连续）：记 $I=\displaystyle\int_0^\pi x f(\sin x)\,\mathrm dx$。在 $[0,\pi]$ 上对连续函数 $g(x)=x f(\sin x)$ 应用第一问结论（取 $a=0,b=\pi$），并利用 $\sin(\pi-x)=\sin x$：
+> **第二式**（隐含 $f\in C[0,1]$，使 $f(\sin x)$ 在 $[0,\pi]$ 上连续）记 $I=\displaystyle\int_0^\pi x f(\sin x)\,\mathrm dx$。在 $[0,\pi]$ 上对连续函数 $g(x)=x f(\sin x)$ 应用第一式（取 $a=0,b=\pi$），并利用 $\sin(\pi-x)=\sin x$：
 >
 > $$
 > I=\int_0^\pi (\pi-x)f\bigl(\sin(\pi-x)\bigr)\,\mathrm dx
@@ -1457,31 +1442,30 @@ $$
 
 **（2）** 设 $f''(x)>0\;(x\in[a,b])$，求证 $\dfrac{1}{b-a}\displaystyle\int_a^b f(x)\,\mathrm dx\le\dfrac{f(a)+f(b)}{2}$；
 
-> **补充解答**
+> **证明**（课本总习题 4 选讲：下凸函数的两侧估计）
 >
-> **思路**：两边同乘 $b-a$，右端 $\dfrac{f(a)+f(b)}{2}(b-a)$ 正是连接 $(a,f(a))$ 与 $(b,f(b))$ 的弦下方梯形的面积！而 $f''(x)>0$ 说明函数下凸，整段曲线都压在弦的下方，直接证明 $f(x)\le L(x)$ 再两边积分即可。
->
-> 连接端点 $(a,f(a))$ 与 $(b,f(b))$ 的割线（弦）方程为
+> 由 $f''(x)>0$ 知 $f$ 在 $[a,b]$ 上为下凸函数。对任意 $x\in[a,b]$，由下凸性，
 >
 > $$
-> L(x)=f(a)+\frac{f(b)-f(a)}{b-a}(x-a),\qquad x\in[a,b].
+> f(x)+f(a+b-x)\ge 2f\left(\frac{a+b}{2}\right).
 > $$
 >
-> 构造差函数 $h(x)=f(x)-L(x)$，则 $h(a)=h(b)=0$，且在 $[a,b]$ 上 $h''(x)=f''(x)>0$。
->
-> 由罗尔定理，存在 $c\in(a,b)$ 使 $h'(c)=0$。因为 $h''(x)>0$，所以 $h'(x)$ 在 $[a,b]$ 上严格单调增加，从而在 $[a,c)$ 上 $h'(x)<0$，在 $(c,b]$ 上 $h'(x)>0$。故 $h(x)$ 在 $[a,c]$ 上严格递减、在 $[c,b]$ 上严格递增，因此在 $[a,b]$ 上恒有
+> 根据 (1) 的对称公式 $\displaystyle\int_a^b f(a+b-x)\,\mathrm dx=\int_a^b f(x)\,\mathrm dx$，两边在 $[a,b]$ 上积分得
 >
 > $$
-> h(x)\le\max\{h(a),h(b)\}=0,\qquad\text{即 }f(x)\le L(x)
+> \int_a^b f(x)\,\mathrm dx=\int_a^b\frac{f(x)+f(a+b-x)}{2}\,\mathrm dx\ge\int_a^b f\left[\frac{x+(a+b-x)}{2}\right]\mathrm dx=f\left(\frac{a+b}{2}\right)(b-a).
 > $$
 >
-> （且在开区间 $(a,b)$ 内严格成立 $f(x)<L(x)$）。两边在 $[a,b]$ 上积分（$a<b$）：
+> 这是下界（本题只要求上界）。因函数下凸，故有
 >
 > $$
-> \int_a^b f(x)\,\mathrm dx
-> \le\int_a^b L(x)\,\mathrm dx
-> =\int_a^b\left[f(a)+\frac{f(b)-f(a)}{b-a}(x-a)\right]\mathrm dx
-> =\frac{f(a)+f(b)}{2}(b-a).
+> f(x)\le g(x)=\frac{f(b)-f(a)}{b-a}(x-a)+f(a),
+> $$
+>
+> 即弧在弦下方，从而
+>
+> $$
+> \int_a^b f(x)\,\mathrm dx\le\int_a^b g(x)\,\mathrm dx=\left[\frac{f(a)+f(b)}{2}\right](b-a).
 > $$
 >
 > 两边同除以 $b-a>0$，即得
@@ -1515,66 +1499,67 @@ $$
 
 **（4）** 证明 $\displaystyle\int_1^a\dfrac{1}{x}f\left(x^2+\dfrac{a^2}{x^2}\right)\mathrm dx=\int_1^a\dfrac{1}{x}f\left(x+\dfrac{a^2}{x}\right)\mathrm dx$；
 
-> **补充解答**
+> **证明**
 >
-> **思路**：左端自变量是 $x^2+\dfrac{a^2}{x^2}$，右端是 $x+\dfrac{a^2}{x}$！第一步自然是令 $u=x^2$ 把二次变一次，此时上限从 $a$ 变成 $a^2$、前面多出因子 $\dfrac{1}{2}$；接着把 $[1,a^2]$ 在 $a$ 处劈成 $[1,a]$ 与 $[a,a^2]$ 两段，并对第二段做倒数翻折 $u=\dfrac{a^2}{t}$——注意到 $u+\dfrac{a^2}{u}$ 与 $\dfrac{\mathrm du}{u}$ 在此代换下都保持不变，两段正好相等，抵消掉 $\dfrac{1}{2}$！
->
-> 题设隐含 $a>0$（且 $f$ 在相关取值区间上连续）。在左端作换元 $u=x^2$，则 $\mathrm du=2x\,\mathrm dx\implies\dfrac{\mathrm dx}{x}=\dfrac{\mathrm du}{2u}$；当 $x=1$ 时 $u=1$，当 $x=a$ 时 $u=a^2$。因此
+> 换元，令 $x^2=t$，则 $\mathrm dx=\mathrm d\sqrt t=\dfrac{\mathrm dt}{2\sqrt t}$，$\dfrac{\mathrm dx}{x}=\dfrac{\mathrm dt}{2t}$。当 $x=1$ 时 $t=1$，当 $x=a$ 时 $t=a^2$。于是
 >
 > $$
 > \begin{aligned}
 > \int_1^a\frac{1}{x}f\left(x^2+\frac{a^2}{x^2}\right)\mathrm dx
-> &=\frac{1}{2}\int_1^{a^2}\frac{1}{u}f\left(u+\frac{a^2}{u}\right)\mathrm du\\
-> &=\frac{1}{2}\int_1^a\frac{1}{u}f\left(u+\frac{a^2}{u}\right)\mathrm du+\frac{1}{2}\int_a^{a^2}\frac{1}{u}f\left(u+\frac{a^2}{u}\right)\mathrm du.
+> &=\int_1^{a^2}\frac{1}{\sqrt t}f\left(t+\frac{a^2}{t}\right)\mathrm d\sqrt t\\
+> &=\int_1^{a^2}\frac{1}{2t}f\left(t+\frac{a^2}{t}\right)\mathrm dt\\
+> &=\frac12\left[\int_1^a\frac{1}{t}f\left(t+\frac{a^2}{t}\right)\mathrm dt+\int_a^{a^2}\frac{1}{t}f\left(t+\frac{a^2}{t}\right)\mathrm dt\right].
 > \end{aligned}
 > $$
 >
-> 对第二个积分作倒数代换 $u=\dfrac{a^2}{t}$，则 $\mathrm du=-\dfrac{a^2}{t^2}\,\mathrm dt\implies\dfrac{\mathrm du}{u}=-\dfrac{\mathrm dt}{t}$；当 $u=a$ 时 $t=a$，当 $u=a^2$ 时 $t=1$，且 $u+\dfrac{a^2}{u}=\dfrac{a^2}{t}+t$。于是
+> 对第二个积分，令 $u=\dfrac{a^2}{t}$，则 $t=\dfrac{a^2}{u}$，$\mathrm dt=-\dfrac{a^2}{u^2}\,\mathrm du$，$\dfrac{\mathrm du}{u}=-\dfrac{\mathrm dt}{t}$；当 $t=a$ 时 $u=a$，当 $t=a^2$ 时 $u=1$。于是
 >
 > $$
-> \int_a^{a^2}\frac{1}{u}f\left(u+\frac{a^2}{u}\right)\mathrm du
-> =\int_a^1 f\left(\frac{a^2}{t}+t\right)\left(-\frac{\mathrm dt}{t}\right)
-> =\int_1^a\frac{1}{t}f\left(t+\frac{a^2}{t}\right)\mathrm dt.
+> \begin{aligned}
+> \int_a^{a^2}\frac{1}{t}f\left(t+\frac{a^2}{t}\right)\mathrm dt
+> &=\int_a^1\frac{u}{a^2}f\left(\frac{a^2}{u}+u\right)\mathrm d\left(\frac{a^2}{u}\right)\\
+> &=\int_a^1\frac{u}{a^2}f\left(u+\frac{a^2}{u}\right)\left(-\frac{a^2}{u^2}\right)\mathrm du\\
+> &=\int_1^a\frac{1}{u}f\left(u+\frac{a^2}{u}\right)\mathrm du.
+> \end{aligned}
 > $$
 >
-> 将此结果代回上式，两段积分相等并合并：
+> 代回上式，两个积分相等并合并，得
 >
 > $$
-> \int_1^a\frac{1}{x}f\left(x^2+\frac{a^2}{x^2}\right)\mathrm dx
-> =\frac{1}{2}\cdot 2\int_1^a\frac{1}{x}f\left(x+\frac{a^2}{x}\right)\mathrm dx
-> =\int_1^a\frac{1}{x}f\left(x+\frac{a^2}{x}\right)\mathrm dx.
+> \int_1^a\frac{1}{x}f\left(x^2+\frac{a^2}{x^2}\right)\mathrm dx=\int_1^a\frac{1}{x}f\left(x+\frac{a^2}{x}\right)\mathrm dx.
 > $$
 >
 > 证毕。
 
-> **易错点**：$\dfrac{\mathrm du}{u}$ 是乘法群上的不变微分，作 $u=\dfrac{a^2}{t}$ 时不仅要换被积式，还要把上下限从 $[a,a^2]$ 翻转成 $[a,1]$，负号与翻转相消后两段才相加成 $2$ 倍。该证明对 $0<a<1$、$a=1$ 和 $a>1$ 均成立。
+![换元 x²=t 后在 t=a 处拆成两段，再用 tu=a² 把右段翻转成同形积分的示意图](/images/campus-mathematical-analysis/rev04-q16-4-inversion-split.svg)
+
+*图：沿红段从 $a$ 走到 $a^2$，对应的 $u=\dfrac{a^2}{t}$ 从 $a$ 减到 $1$。反向读蓝段，就能看出两段积分为何相等。*
+
+> **易错点**　作 $u=\dfrac{a^2}{t}$ 时，上下限要从 $[a,a^2]$ 翻成 $[a,1]$，再借负号回到 $[1,a]$；只换被积式而不换限，会漏掉方向翻转。
 
 **（5）** 证明 $\ln\dfrac{p}{q}\le\dfrac{p-q}{\sqrt{pq}}$，其中 $p\ge q>0$。
 
-> **补充解答**
+> **证明**
 >
-> **思路**：不等式对 $p,q$ 是零次齐次的（分子分母同除以 $q$ 后只与比值 $\dfrac{p}{q}$ 有关）。看到右端分母是 $\sqrt{pq}$，令 $u=\sqrt{\dfrac{p}{q}}\ge 1$，立刻把双变量不等式压成单变量不等式 $2\ln u\le u-\dfrac{1}{u}$，求导或直接写成平方积分即证！
->
-> 令 $u=\sqrt{\dfrac{p}{q}}$，由 $p\ge q>0$ 知 $u\ge 1$，且
+> 当 $p=q$ 时两边均为 $0$，等号成立。下面设 $p>q>0$。原不等式等价于
 >
 > $$
-> \ln\frac{p}{q}=\ln(u^2)=2\ln u,\qquad
-> \frac{p-q}{\sqrt{pq}}=\sqrt{\frac{p}{q}}-\sqrt{\frac{q}{p}}=u-\frac{1}{u}.
+> \ln\frac{p}{q}<\sqrt{\frac{p}{q}}-\sqrt{\frac{q}{p}}.
 > $$
 >
-> 构造辅助函数 $\varphi(u)=u-\dfrac{1}{u}-2\ln u$（$u\ge 1$）。显然 $\varphi(1)=1-1-0=0$，求导得
+> 令 $x=\sqrt{\dfrac{p}{q}}>1$，则等价于证明
 >
 > $$
-> \varphi'(u)=1+\frac{1}{u^2}-\frac{2}{u}=\left(1-\frac{1}{u}\right)^2\ge 0\qquad(u\ge 1).
+> 2\ln x<x-\frac{1}{x},\qquad x>1.
 > $$
 >
-> 故 $\varphi(u)$ 在 $[1,+\infty)$ 上单调增加，从而对一切 $u\ge 1$ 有 $\varphi(u)\ge\varphi(1)=0$（等价于直接积分形式 $u-\dfrac{1}{u}-2\ln u=\displaystyle\int_1^u\left(1-\dfrac{1}{t}\right)^2\mathrm dt\ge 0$），即 $2\ln u\le u-\dfrac{1}{u}$。回代 $u=\sqrt{\dfrac{p}{q}}$ 得
+> 记 $f(x)=x-\dfrac{1}{x}-2\ln x$，$x\ge1$，则 $f(1)=0$。求导得
 >
 > $$
-> \ln\frac{p}{q}\le\frac{p-q}{\sqrt{pq}}.
+> f'(x)=1+\frac{1}{x^2}-\frac{2}{x}=\left(1-\frac{1}{x}\right)^2>0,\qquad x>1.
 > $$
 >
-> 证毕（当且仅当 $p=q$ 时取等号）。
+> 所以 $f(x)$ 在 $[1,+\infty)$ 上单调增加，从而 $f(x)>f(1)=0$（$x>1$），即 $2\ln x<x-\dfrac{1}{x}$。回代 $x=\sqrt{\dfrac{p}{q}}$ 即得 $\ln\dfrac{p}{q}<\dfrac{p-q}{\sqrt{pq}}$；$p=q$ 时取等号。证毕。
 
 ## 第 17 题
 
@@ -1656,37 +1641,21 @@ $$
 \int_a^\xi f(x)\,\mathrm dx=\int_\xi^b f(x)\,\mathrm dx=\frac{1}{2}\int_a^b f(x)\,\mathrm dx.
 $$
 
-> **补充解答**
+> **证明**
 >
-> **思路**：只要找到 $\xi\in[a,b]$ 使得左半段积分等于总积分的一半，右半段就自动等于另一半。构造连续的变上限积分差函数 $F(t)=\displaystyle\int_a^t f(x)\,\mathrm dx-\dfrac{1}{2}\int_a^b f(x)\,\mathrm dx$，检查两端点异号后用零点定理即可。
->
-> 若 $a=b$，取 $\xi=a$，三者均为 $0$，等式平凡成立。下面设 $a<b$，记 $I=\displaystyle\int_a^b f(x)\,\mathrm dx$。由 $f\in C[a,b]$ 且 $f(x)>0$ 知 $I>0$。
->
-> 在 $[a,b]$ 上构造函数
->
-> $$
-> F(t)=\int_a^t f(x)\,\mathrm dx-\frac{1}{2}I,\qquad t\in[a,b].
-> $$
->
-> 由变上限积分的连续性知 $F(t)\in C[a,b]$，且端点取值满足
->
-> $$
-> F(a)=0-\frac{1}{2}I=-\frac{1}{2}I<0,\qquad F(b)=I-\frac{1}{2}I=\frac{1}{2}I>0.
-> $$
->
-> 由闭区间连续函数的零点定理，存在 $\xi\in(a,b)\subset[a,b]$，使得 $F(\xi)=0$，即
+> 下述证明不需要条件 $f(x)>0$。记 $g(t)=\displaystyle\int_a^t f(x)\,\mathrm dx$，$t\in[a,b]$，并记 $c=\displaystyle\int_a^b f(x)\,\mathrm dx$。则 $g(a)=0$，$g(b)=c$。不论 $c>0$、$c=0$ 还是 $c<0$，$\dfrac{c}{2}$ 都介于 $0$ 和 $c$ 之间。由 $g(t)$ 的连续性（变上限积分连续），存在 $\xi\in[a,b]$，使得 $g(\xi)=\dfrac{c}{2}$，即
 >
 > $$
 > \int_a^\xi f(x)\,\mathrm dx=\frac{1}{2}\int_a^b f(x)\,\mathrm dx.
 > $$
 >
-> 又由定积分的区间可加性，
+> 此时，也有
 >
 > $$
 > \int_\xi^b f(x)\,\mathrm dx=\int_a^b f(x)\,\mathrm dx-\int_a^\xi f(x)\,\mathrm dx=\frac{1}{2}\int_a^b f(x)\,\mathrm dx.
 > $$
 >
-> 证毕。（进一步，由于 $F'(t)=f(t)>0$，该平分点 $\xi$ 实际上还是唯一的。注：教材「答案与提示」中未列本题答案。）
+> 证毕。（注：教材「答案与提示」中未列本题答案。）
 
 > **理解关键**　把分点当作变量。左侧积分随分点连续变化，两端的差值异号时才可以应用零点定理。
 
@@ -1755,59 +1724,41 @@ $$
 
 设 $f(x)$ 连续，$g(x)=\displaystyle\int_0^1 f(xt)\,\mathrm dt$，且 $\displaystyle\lim_{x\to 0}\dfrac{f(x)}{x}=A$（$A$ 为常数）。求 $g'(x)$，并讨论 $g'(x)$ 在 $x=0$ 处的连续性。
 
-> **补充解答**
+> **解答**
 >
-> **思路**：先由极限条件读出隐含信息 $f(0)=0$；求 $g'(x)$ 必须分 $x\neq 0$ 与 $x=0$ 两段处理——$x\neq 0$ 时作代换 $u=xt$ 化为变上限积分用商法则求导，$x=0$ 处则只能回导数定义；最后核对 $\displaystyle\lim_{x\to 0}g'(x)$ 是否等于 $g'(0)$ 时，把 $g'(x)$ 拆成两项极限分别算，避免误对未知可导性的 $f(x)$ 求导！
->
-> **第一步：提取 $f(0)$ 与分情况化简 $g(x)$**。
->
-> 由 $\displaystyle\lim_{x\to 0}\dfrac{f(x)}{x}=A$ 有限且 $f$ 连续，必有 $f(0)=\displaystyle\lim_{x\to 0}f(x)=0$。
->
-> - 当 $x=0$ 时，$g(0)=\displaystyle\int_0^1 f(0)\,\mathrm dt=0$；
-> - 当 $x\neq 0$ 时，令 $u=xt$（$\mathrm du=x\,\mathrm dt$；$t=0\implies u=0$，$t=1\implies u=x$），得
->   $$
->   g(x)=\frac{1}{x}\int_0^x f(u)\,\mathrm du.
->   $$
->
-> **第二步：求 $g'(x)$**。
->
-> - 当 $x\neq 0$ 时，由商的求导法则与变上限求导得
->   $$
->   g'(x)=\frac{x f(x)-\int_0^x f(u)\,\mathrm du}{x^2}=\frac{1}{x^2}\left[x f(x)-\int_0^x f(u)\,\mathrm du\right].
->   $$
-> - 当 $x=0$ 时，由导数定义与洛必达法则（$\dfrac{0}{0}$ 型，分子因 $f$ 连续而可导）得
->   $$
->   g'(0)=\lim_{x\to 0}\frac{g(x)-g(0)}{x-0}
->   =\lim_{x\to 0}\frac{\int_0^x f(u)\,\mathrm du}{x^2}
->   =\lim_{x\to 0}\frac{f(x)}{2x}
->   =\frac{A}{2}.
->   $$
->
-> 综合得
+> 为计算 $g'(x)$，需整理 $g(x)$ 如下。由 $\displaystyle\lim_{x\to0}\dfrac{f(x)}{x}=A$ 有限且 $f$ 连续，得 $f(0)=0$。于是
 >
 > $$
-> g'(x)=
+> g(x)=
 > \begin{cases}
-> \frac{1}{x^2}\left[x f(x)-\int_0^x f(u)\,\mathrm du\right], & x\neq 0,\\
-> \frac{A}{2}, & x=0.
+> \dfrac{1}{x}\displaystyle\int_0^1 f(xt)\,\mathrm d(xt)=\dfrac{1}{x}\int_0^x f(u)\,\mathrm du, & x\neq 0,\\[8pt]
+> f(0)=0, & x=0.
 > \end{cases}
 > $$
 >
-> **第三步：讨论 $g'(x)$ 在 $x=0$ 处的连续性**。
->
-> 将 $x\neq 0$ 时的 $g'(x)$ 拆成两项，分别利用已知极限与上一步已算出的极限：
+> 当 $x\neq 0$ 时，
 >
 > $$
-> \lim_{x\to 0}g'(x)
-> =\lim_{x\to 0}\left[\frac{f(x)}{x}-\frac{\int_0^x f(u)\,\mathrm du}{x^2}\right]
-> =A-\frac{A}{2}=\frac{A}{2}=g'(0).
+> g'(x)=-\frac{1}{x^2}\int_0^x f(u)\,\mathrm du+\frac{1}{x}f(x);
 > $$
 >
-> 因此 $g'(x)$ 在 $x=0$ 处**连续**。
+> 当 $x=0$ 时，由导数定义和洛必达法则，
 >
-> **教材答案**：$g'(x)=\dfrac{1}{x^2}\left[x f(x)-\displaystyle\int_0^x f(u)\,\mathrm du\right]$（$x\neq 0$），$g'(0)=\dfrac{A}{2}$，$g'(x)$ 在 $x=0$ 处连续。
+> $$
+> g'(0)=\lim_{x\to0}\frac{g(x)-g(0)}{x-0}=\lim_{x\to0}\frac{\int_0^x f(u)\,\mathrm du}{x^2}=\lim_{x\to0}\frac{f(x)}{2x}=\frac{A}{2}.
+> $$
+>
+> 下面讨论 $g'(x)$ 在 $x=0$ 处的连续性。
+>
+> $$
+> \lim_{x\to0}g'(x)=\lim_{x\to0}\frac{-\int_0^x f(u)\,\mathrm du}{x^2}+A=\lim_{x\to0}\frac{-f(x)}{2x}+A=-\frac{A}{2}+A=\frac{A}{2}=g'(0),
+> $$
+>
+> 所以 $g'(x)$ 在 $x=0$ 处连续。
+>
+> **教材答案**：$g'(x)=\dfrac{1}{x^2}\left[xf(x)-\displaystyle\int_0^x f(u)\,\mathrm du\right]$（$x\neq0$），$g'(0)=\dfrac{A}{2}$，$g'(x)$ 在 $x=0$ 处连续。
 
-> **易错点**：计算 $\displaystyle\lim_{x\to 0}\dfrac{x f(x)-\int_0^x f(u)\,\mathrm du}{x^2}$ 时，绝不能把分子整体直接套洛必达法则写成 $f(x)+x f'(x)-f(x)$——题目没有假设 $f$ 在 $0$ 的去心邻域内可导！拆成 $\dfrac{f(x)}{x}-\dfrac{\int_0^x f(u)\,\mathrm du}{x^2}$ 才是严格合法的做法。
+> **易错点**　题设没有保证 $f$ 在原点附近可导，不能直接对 $xf(x)$ 求导。把分式拆开，只对含积分的一项用洛必达法则。
 
 > **理解关键**　题设只给出 $f$ 连续，不能在积分号内直接对 $f(xt)$ 求导。先换元消去被积函数中的参数，原点处再用导数定义。
 
