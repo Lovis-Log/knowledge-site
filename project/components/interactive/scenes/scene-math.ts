@@ -11,7 +11,8 @@ export function ex1Sequence(n: number): number {
 
 /** Lecture 04 Ex.1 threshold: N = max(2, floor(5 / (9 * eps)) + 1). */
 export function ex1ThresholdN(eps: number): number {
-  return Math.max(2, Math.floor(5 / (9 * eps)) + 1);
+  const safeEps = Math.max(1e-12, eps);
+  return Math.max(2, Math.floor(5 / (9 * safeEps) + 1e-12) + 1);
 }
 
 export function alternatingSign(n: number): number {

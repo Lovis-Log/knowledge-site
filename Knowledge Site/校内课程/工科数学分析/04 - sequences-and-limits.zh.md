@@ -114,18 +114,14 @@ $$\left|x_n-\frac13\right|<\frac{5n}{9n^2}=\frac{5}{9n}.$$
 
 这里放大的思路值得记住：分子用 $|10-5n|<5n$ 把常数项扔掉，分母只留最高次项并夸大（去掉正项使分母变小、整个分式变大），剩下 $\frac{5}{9n}$ 就能解出 $n$。
 
-> **补充说明**：这里的 $N$ 同时要保证 $n\ge3$（使分母的估计成立）和 $n>\dfrac{5}{9\varepsilon}$（使误差小于 $\varepsilon$）。因为条件写的是 $n>N$，取 $N=\max\{2,\dfrac{\lfloor5}{(9\varepsilon)\rfloor}\}$ 已经足够。
-
-![数列极限 ε–N 带状几何意义与发散对照图：左栏绘制例 1 数列 xₙ=(n²−n+2)/(3n²+2n−4) 在 ε=0.05 邻域带内的点列分布，n>11 后全部落入 (1/3−ε,1/3+ε)；右栏绘制 (−1)ⁿ 在 ±1 间跳动，任意 ε<1 窄带外恒有无穷多项](/images/math-ma-lectures/04-epsilon-n-strip.svg)
-
-*图：先在左栏看蓝带 (1/3−ε, 1/3+ε) 与红线门限 N=11（有限项可在带外），再对照右栏理解“有无穷多项落入带内”不能代替“某项后全落入”。*
+> **补充说明**：这里的 $N$ 同时要保证 $n\ge3$（使分母的估计成立）和 $n>\dfrac{5}{9\varepsilon}$（使误差小于 $\varepsilon$）。因为条件写的是 $n>N$，取 $N=\max\left\{2,\left\lfloor\dfrac{5}{9\varepsilon}\right\rfloor\right\}$ 已经足够；例如 $\varepsilon=0.05$ 时证明取 $N=12$，取 $11$ 也足够，门限不唯一（两者都是充分门限，不是最小门限）。
 
 ```interactive
 scene: epsilon-n-compare
-fallback: /images/math-ma-lectures/04-epsilon-n-strip.svg
+fallback: /images/math-ma-lectures/04-epsilon-n-strip-v2.svg
 ```
 
-*读图说明：拖动 $\varepsilon$ 滑块收窄邻域带，观察左栏红色门限 $N=\max\left\{2,\left\lfloor\dfrac{5}{9\varepsilon}\right\rfloor+1\right\}$ 如何右移，并悬停或点按点列核对 $n>N$ 之后的每一项都满足 $\left|x_n-\dfrac{1}{3}\right|<\varepsilon$；同时对照右栏 $(-1)^n$ 在 $\pm 1$ 间跳动，体会发散数列为何无法用任何门限 $N$ 框进窄带。*
+*读图说明：图取 $\varepsilon=0.05$，沿用证明的充分门限 $N=12$（$n>12$ 后每一项都落入 $\left(\dfrac{1}{3}-\varepsilon,\dfrac{1}{3}+\varepsilon\right)$）；取 $11$ 也足够，门限不唯一，$N$ 不是最小门限。拖动 $\varepsilon$ 滑块或点按常用精度，聚焦画布后可用方向键微调、Home/End 到边界、R 重置：左栏红色门限线按整数 $N=\max\left\{2,\left\lfloor\dfrac{5}{9\varepsilon}\right\rfloor+1\right\}$ 直接跳变，悬停或点按点列可核对 $\left|x_n-\dfrac{1}{3}\right|$ 与 $\varepsilon$ 的大小；图上只画前 30 项，有限点不能替代尾部证明。右栏检验候选极限 $+1$：开带为 $(1-\varepsilon,1+\varepsilon)$，偶项恒为 $+1$ 而入带（实心圆），奇项恒为 $-1$ 而始终在带外（菱形），轴线 $0$ 仅作参考；奇、偶子列分别恒为 $-1$、$+1$，排除一切候选极限，所以 $(-1)^n$ 发散——“有无穷多项在带内”不能推出“某项之后全部在带内”。*
 
 **例 2** 设 $0<|q|<1$，证明 $\lim\limits_{n\to\infty}q^n=0$。
 
