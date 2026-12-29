@@ -167,6 +167,12 @@ $$
 
 The bounds meet, so the optimum is exactly $100$. Those weights form a **dual optimal solution** and act as a certificate of optimality.
 
+```interactive
+scene: lp-support
+```
+
+*Figure: keep the bake sale constraints and objective, and drag the objective line z = 20x₁ + 20x₂ across the feasible region. What are the egg and sugar slacks at the optimal corner (3, 2), and how many cups of flour remain? Why does the dual bound of 100 dollars from y = (4, 8, 0) equal the optimum?*
+
 In general, for canonical form
 
 $$
