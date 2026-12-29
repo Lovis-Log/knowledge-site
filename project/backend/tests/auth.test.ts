@@ -1339,3 +1339,16 @@ test("static asset caching accelerates public and authenticated images without e
   assert.equal(protectedHtml.status, 200);
   assert.equal(protectedHtml.headers.get("Cache-Control"), "private, no-store");
 });
+
+test("legacy lovismind.pages.dev redirects to lovismind.top without affecting deployment preview hosts", async () => {
+  const redirect = await mf.dispatchFetch("https://lovismind.pages.dev/library/?from=bookmark", { redirect: "manual" });
+  assert.equal(redirect.status, 301);
+  assert.equal(redirect.headers.get("Location"), "https://lovismind.top/library/?from=bookmark");
+
+  const doubleSlash = await mf.dispatchFetch("https://lovismind.pages.dev//evil.example", { redirect: "manual" });
+  assert.equal(doubleSlash.status, 301);
+  assert.equal(doubleSlash.headers.get("Location"), "https://lovismind.top//evil.example");
+
+  const deploymentPreview = await mf.dispatchFetch("https://a1b2c3d4.lovismind.pages.dev/", { redirect: "manual" });
+  assert.equal(deploymentPreview.status, 200);
+});

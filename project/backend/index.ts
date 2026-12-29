@@ -1708,6 +1708,13 @@ export default {
   ): Promise<Response> {
     try {
       const url = new URL(request.url);
+      if (url.hostname === "lovismind.pages.dev") {
+        const target = new URL(url.href);
+        target.protocol = "https:";
+        target.hostname = "lovismind.top";
+        target.port = "";
+        return Response.redirect(target.href, 301);
+      }
       let path: string;
       try {
         path = decodeURIComponent(url.pathname).replace(/\/+$/, "") || "/";
