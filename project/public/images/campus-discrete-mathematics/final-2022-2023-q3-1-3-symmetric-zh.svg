@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#0e192b"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#9c4a2f"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#6d4c14"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="440" rx="14" fill="#fbf9f5" stroke="#d8d0c1" stroke-width="1.5"/>
+  <text x="34" y="46" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" font-weight="700" fill="#0e192b">对称闭包 s(R) 的关系图</text>
+  <text x="34" y="74" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15.5" fill="#564f46">s(R) = R ∪ R⁻¹：为每条单向有向边补齐反向有向边，已有双向边与自环无需重复添加</text>
+  <line x1="34" y1="88" x2="886" y2="88" stroke="#e7e1d6" stroke-width="1.2"/>
+  <rect x="34" y="106" width="852" height="244" rx="12" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.2"/>
+  <path d="M 129.6 213.7 Q 182.5 196.0 235.4 213.7" fill="none" stroke="#0e192b" stroke-width="2.4" marker-end="url(#arr-ink)"/>
+  <path d="M 284.8 214.2 Q 342.5 196.0 400.2 214.2" fill="none" stroke="#0e192b" stroke-width="2.4" marker-end="url(#arr-ink)"/>
+  <path d="M 447.9 209.6 Q 525.0 168.0 602.1 209.6" fill="none" stroke="#0e192b" stroke-width="2.4" marker-end="url(#arr-ink)"/>
+  <path d="M 602.1 234.4 Q 525.0 276.0 447.9 234.4" fill="none" stroke="#0e192b" stroke-width="2.4" marker-end="url(#arr-ink)"/>
+  <path d="M 267.0 246.0 L 267.0 294.0 L 788.0 294.0 L 788.0 249.0" fill="none" stroke="#0e192b" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arr-ink)"/>
+  <path d="M 784.8 199.2 C 771.0 145.0, 819.0 145.0, 806.0 197.3" fill="none" stroke="#0e192b" stroke-width="2.4" marker-end="url(#arr-ink)"/>
+  <path d="M 235.4 230.3 Q 182.5 248.0 129.6 230.3" fill="none" stroke="#9c4a2f" stroke-width="2.6" stroke-dasharray="6,4" marker-end="url(#arr-rust)"/>
+  <path d="M 400.2 229.8 Q 342.5 248.0 284.8 229.8" fill="none" stroke="#9c4a2f" stroke-width="2.6" stroke-dasharray="6,4" marker-end="url(#arr-rust)"/>
+  <path d="M 803.0 246.0 L 803.0 320.0 L 252.0 320.0 L 252.0 249.0" fill="none" stroke="#9c4a2f" stroke-width="2.6" stroke-dasharray="6,4" stroke-linejoin="round" marker-end="url(#arr-rust)"/>
+  <circle cx="105.0" cy="222.0" r="23" fill="#fffdf9" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="105.0" y="229.1" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="21" font-weight="700" fill="#0e192b">a</text>
+  <circle cx="260.0" cy="222.0" r="23" fill="#fffdf9" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="260.0" y="229.1" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="21" font-weight="700" fill="#0e192b">b</text>
+  <circle cx="425.0" cy="222.0" r="23" fill="#fffdf9" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="425.0" y="229.1" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="21" font-weight="700" fill="#0e192b">c</text>
+  <circle cx="625.0" cy="222.0" r="23" fill="#fffdf9" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="625.0" y="229.1" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="21" font-weight="700" fill="#0e192b">d</text>
+  <circle cx="795.0" cy="222.0" r="23" fill="#fffdf9" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="795.0" y="229.1" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="21" font-weight="700" fill="#0e192b">e</text>
+  <line x1="54" y1="128" x2="84" y2="128" stroke="#0e192b" stroke-width="2.6"/>
+  <text x="92" y="133" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="14.5" fill="#3a3630">原关系 R 的 6 条边（c↔d 与 e→e 已对称）</text>
+  <line x1="420" y1="128" x2="450" y2="128" stroke="#9c4a2f" stroke-width="2.6" stroke-dasharray="6,4"/>
+  <text x="458" y="133" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="14.5" fill="#3a3630">新增 3 条反向边：⟨b,a⟩, ⟨c,b⟩, ⟨e,b⟩</text>
+  <rect x="34" y="372" width="852" height="48" rx="10" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1.2"/>
+  <rect x="34" y="372" width="5" height="48" rx="2.5" fill="#6d4c14"/>
+  <text x="52" y="401" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#3a3630">对称闭包共 6 + 3 = 9 条有向边；矩阵对应 M<tspan baseline-shift="sub" font-size="72%">s(R)</tspan> = M<tspan baseline-shift="sub" font-size="72%">R</tspan> ∨ M<tspan baseline-shift="sub" font-size="72%">R</tspan><tspan baseline-shift="super" font-size="72%">T</tspan>。</text>
+</svg>

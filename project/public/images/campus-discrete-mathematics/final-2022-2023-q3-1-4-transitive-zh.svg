@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#0e192b"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#9c4a2f"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#6d4c14"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="980" height="520" rx="14" fill="#fbf9f5" stroke="#d8d0c1" stroke-width="1.5"/>
+  <text x="34" y="46" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" font-weight="700" fill="#0e192b">传递闭包 t(R) 的关系图</text>
+  <text x="34" y="74" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15.5" fill="#564f46">凡存在长度 ≥ 1 的有向通路 u →⋯→ v，均在 t(R) 中连出有向边 ⟨u, v⟩</text>
+  <line x1="34" y1="88" x2="946" y2="88" stroke="#e7e1d6" stroke-width="1.2"/>
+  <rect x="34" y="106" width="912" height="300" rx="12" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.2"/>
+  <line x1="122.0" y1="268.0" x2="236.0" y2="268.0" stroke="#0e192b" stroke-width="2.4" marker-end="url(#arr-ink)"/>
+  <line x1="288.0" y1="268.0" x2="422.0" y2="268.0" stroke="#0e192b" stroke-width="2.4" marker-end="url(#arr-ink)"/>
+  <path d="M 472.4 259.1 Q 552.0 230.0 631.6 259.1" fill="none" stroke="#0e192b" stroke-width="2.4" marker-end="url(#arr-ink)"/>
+  <path d="M 631.6 276.9 Q 552.0 306.0 472.4 276.9" fill="none" stroke="#0e192b" stroke-width="2.4" marker-end="url(#arr-ink)"/>
+  <path d="M 262.0 293.0 L 262.0 344.0 L 840.0 344.0 L 840.0 296.0" fill="none" stroke="#0e192b" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arr-ink)"/>
+  <path d="M 837.8 245.2 C 825.0 193.0, 871.0 193.0, 859.0 243.3" fill="none" stroke="#0e192b" stroke-width="2.4" marker-end="url(#arr-ink)"/>
+  <path d="M 120.1 258.2 Q 272.0 196.0 423.9 258.2" fill="none" stroke="#9c4a2f" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arr-rust)"/>
+  <text x="272" y="218" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="13" font-weight="700" fill="#9c4a2f">⟨a,c⟩</text>
+  <path d="M 118.4 254.9 Q 376.0 104.0 633.6 254.9" fill="none" stroke="#9c4a2f" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arr-rust)"/>
+  <text x="376" y="170" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="13" font-weight="700" fill="#9c4a2f">⟨a,d⟩</text>
+  <path d="M 285.5 256.8 Q 459.0 174.0 632.5 256.8" fill="none" stroke="#9c4a2f" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arr-rust)"/>
+  <text x="530" y="232" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="13" font-weight="700" fill="#9c4a2f">⟨b,d⟩</text>
+  <path d="M 96.0 293.0 L 96.0 376.0 L 858.0 376.0 L 858.0 296.0" fill="none" stroke="#9c4a2f" stroke-width="2.4" stroke-dasharray="6,4" stroke-linejoin="round" marker-end="url(#arr-rust)"/>
+  <text x="476" y="370.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="13" font-weight="700" fill="#9c4a2f">⟨a,e⟩</text>
+  <path d="M 446.3 292.9 C 433.2 340.5, 396.1 320.8, 426.7 284.6" fill="none" stroke="#9c4a2f" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arr-rust)"/>
+  <text x="390.0" y="322.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="13" font-weight="700" fill="#9c4a2f">⟨c,c⟩</text>
+  <path d="M 675.7 283.4 C 707.9 320.8, 670.8 340.5, 657.9 294.9" fill="none" stroke="#9c4a2f" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arr-rust)"/>
+  <text x="714.0" y="322.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="13" font-weight="700" fill="#9c4a2f">⟨d,d⟩</text>
+  <circle cx="96.0" cy="268.0" r="23" fill="#fffdf9" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="96.0" y="275.1" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="21" font-weight="700" fill="#0e192b">a</text>
+  <circle cx="262.0" cy="268.0" r="23" fill="#fffdf9" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="262.0" y="275.1" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="21" font-weight="700" fill="#0e192b">b</text>
+  <circle cx="448.0" cy="268.0" r="23" fill="#e4eaf2" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="448.0" y="275.1" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="21" font-weight="700" fill="#0e192b">c</text>
+  <circle cx="656.0" cy="268.0" r="23" fill="#e4eaf2" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="656.0" y="275.1" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="21" font-weight="700" fill="#0e192b">d</text>
+  <circle cx="848.0" cy="268.0" r="23" fill="#fffdf9" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="848.0" y="275.1" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="21" font-weight="700" fill="#0e192b">e</text>
+  <line x1="54" y1="128" x2="84" y2="128" stroke="#0e192b" stroke-width="2.6"/>
+  <text x="92" y="133" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="14.5" fill="#3a3630">原关系 R（6 条边）</text>
+  <line x1="256" y1="128" x2="286" y2="128" stroke="#9c4a2f" stroke-width="2.6" stroke-dasharray="6,4"/>
+  <text x="294" y="133" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="14.5" fill="#3a3630">新增传递边（6 条）：⟨a,c⟩, ⟨a,d⟩, ⟨a,e⟩, ⟨b,d⟩ 及环路自环 ⟨c,c⟩, ⟨d,d⟩</text>
+  <rect x="34" y="428" width="912" height="72" rx="10" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1.2"/>
+  <rect x="34" y="428" width="5" height="72" rx="2.5" fill="#6d4c14"/>
+  <text x="52" y="457" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#3a3630">从 a 出发可达 b, c, d, e；从 b 可达 c, d, e；c ↔ d 双向环路产生自环 ⟨c,c⟩ 与 ⟨d,d⟩。</text>
+  <text x="52" y="481" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#3a3630">传递闭包共 6 + 6 = 12 条有向边；注意 a, b 无回路故不产生自环。</text>
+</svg>

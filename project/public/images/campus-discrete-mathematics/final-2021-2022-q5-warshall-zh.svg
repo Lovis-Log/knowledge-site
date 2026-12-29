@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 520" width="1040" height="520">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#0e192b"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#9c4a2f"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#6d4c14"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="520" rx="14" fill="#fbf9f5" stroke="#d8d0c1" stroke-width="1.5"/>
+  <text x="34" y="46" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" font-weight="700" fill="#0e192b">Warshall 算法传递闭包演化：R 与 t(R) 关系图对照</text>
+  <text x="34" y="74" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15.5" fill="#564f46">2 ↔ 4 构成双向环路，先后在 k=2 与 k=4 时催生跨步边 ⟨1,4⟩ 与自环 ⟨4,4⟩、⟨2,2⟩</text>
+  <line x1="34" y1="88" x2="1006" y2="88" stroke="#e7e1d6" stroke-width="1.2"/>
+  <rect x="34" y="106" width="468" height="290" rx="12" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.2"/>
+  <text x="54" y="138" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" font-weight="700" fill="#0e192b">① 原关系 R（5 条有向边）</text>
+  <rect x="538" y="106" width="468" height="290" rx="12" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.2"/>
+  <text x="558" y="138" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" font-weight="700" fill="#0e192b">② 传递闭包 t(R)（新增 3 条边）</text>
+  <line x1="506" y1="252" x2="532" y2="252" stroke="#6d4c14" stroke-width="2.6" marker-end="url(#arr-accent)"/>
+  <path d="M 116.6 211.0 C 102.0 159.0, 150.0 159.0, 136.2 209.2" fill="none" stroke="#0e192b" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+  <line x1="150.0" y1="232.0" x2="234.0" y2="232.0" stroke="#0e192b" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+  <path d="M 279.5 221.4 Q 327.0 198.0 374.5 221.4" fill="none" stroke="#0e192b" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+  <path d="M 374.5 242.6 Q 327.0 266.0 279.5 242.6" fill="none" stroke="#0e192b" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+  <line x1="208.0" y1="344.0" x2="324.0" y2="344.0" stroke="#0e192b" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+  <circle cx="126.0" cy="232.0" r="21" fill="#fffdf9" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="126.0" y="238.8" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700" fill="#0e192b">1</text>
+  <circle cx="258.0" cy="232.0" r="21" fill="#fffdf9" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="258.0" y="238.8" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700" fill="#0e192b">2</text>
+  <circle cx="396.0" cy="232.0" r="21" fill="#fffdf9" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="396.0" y="238.8" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700" fill="#0e192b">4</text>
+  <circle cx="184.0" cy="344.0" r="21" fill="#fffdf9" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="184.0" y="350.8" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700" fill="#0e192b">3</text>
+  <circle cx="348.0" cy="344.0" r="21" fill="#fffdf9" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="348.0" y="350.8" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700" fill="#0e192b">5</text>
+  <path d="M 620.6 211.0 C 606.0 159.0, 654.0 159.0, 640.2 209.2" fill="none" stroke="#0e192b" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+  <line x1="654.0" y1="232.0" x2="738.0" y2="232.0" stroke="#0e192b" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+  <path d="M 783.5 221.4 Q 831.0 198.0 878.5 221.4" fill="none" stroke="#0e192b" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+  <path d="M 878.5 242.6 Q 831.0 266.0 783.5 242.6" fill="none" stroke="#0e192b" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+  <line x1="712.0" y1="344.0" x2="828.0" y2="344.0" stroke="#0e192b" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+  <path d="M 649.6 218.1 Q 765.0 136.0 880.4 218.1" fill="none" stroke="#9c4a2f" stroke-width="2.6" stroke-dasharray="7,4" marker-end="url(#arr-rust)"/>
+  <text x="765.0" y="172" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="13.5" font-weight="700" fill="#9c4a2f">k=2: ⟨1,4⟩</text>
+  <path d="M 921.0 222.6 C 975.0 207.0, 975.0 257.0, 922.8 242.2" fill="none" stroke="#9c4a2f" stroke-width="2.6" stroke-dasharray="7,4" marker-end="url(#arr-rust)"/>
+  <text x="946.0" y="200.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="13.5" font-weight="700" fill="#9c4a2f">k=2: ⟨4,4⟩</text>
+  <path d="M 771.4 253.0 C 784.0 301.0, 740.0 301.0, 751.8 254.8" fill="none" stroke="#9c4a2f" stroke-width="2.6" stroke-dasharray="7,4" marker-end="url(#arr-rust)"/>
+  <text x="816.0" y="298.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="13.5" font-weight="700" fill="#9c4a2f">k=4: ⟨2,2⟩</text>
+  <circle cx="630.0" cy="232.0" r="21" fill="#fffdf9" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="630.0" y="238.8" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700" fill="#0e192b">1</text>
+  <circle cx="762.0" cy="232.0" r="21" fill="#e4eaf2" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="762.0" y="238.8" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700" fill="#0e192b">2</text>
+  <circle cx="900.0" cy="232.0" r="21" fill="#e4eaf2" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="900.0" y="238.8" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700" fill="#0e192b">4</text>
+  <circle cx="688.0" cy="344.0" r="21" fill="#fffdf9" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="688.0" y="350.8" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700" fill="#0e192b">3</text>
+  <circle cx="852.0" cy="344.0" r="21" fill="#fffdf9" stroke="#0e192b" stroke-width="2.2"/>
+  <text x="852.0" y="350.8" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700" fill="#0e192b">5</text>
+  <line x1="620" y1="378" x2="650" y2="378" stroke="#0e192b" stroke-width="2.6"/>
+  <text x="658" y="383" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="14.5" fill="#3a3630">原关系边</text>
+  <line x1="755" y1="378" x2="785" y2="378" stroke="#9c4a2f" stroke-width="2.6" stroke-dasharray="6,4"/>
+  <text x="793" y="383" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="14.5" fill="#3a3630">Warshall 新增边</text>
+  <rect x="34" y="428" width="972" height="72" rx="10" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1.2"/>
+  <rect x="34" y="428" width="5" height="72" rx="2.5" fill="#6d4c14"/>
+  <text x="52" y="457" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#3a3630">仅 k=2（引入 ⟨1,4⟩、⟨4,4⟩）与 k=4（引入 ⟨2,2⟩）更新矩阵；k=1, 3, 5 均不产生新边。</text>
+  <text x="52" y="481" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#3a3630">孤立分量 3 → 5 无后续出边，传递闭包中保持不变；最终 t(R) 共含 8 个有序偶。</text>
+</svg>

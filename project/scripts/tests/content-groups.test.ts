@@ -99,24 +99,26 @@ test("linear algebra keeps the courseware exercises and ten image-based homework
   assert.equal(book.contentType, "reference");
   assert.deepEqual(
     book.groups?.map((group) => [group.id, group.heading]),
-    [["course", "课程目录"], ["homework", "作业目录"]],
+    [["course", "课程目录"], ["homework", "作业目录"], ["exam", "试卷目录"]],
   );
-  assert.equal(book.chapters.length, 39);
+  assert.equal(book.chapters.length, 42);
 
   const courses = book.chapters.filter((chapter) => chapter.group === "course");
   const homework = book.chapters.filter((chapter) => chapter.group === "homework");
   assert.equal(courses.length, 28);
-  assert.equal(homework.length, 11);
+  assert.equal(homework.length, 10);
   assert.deepEqual(
     courses.map((chapter) => chapter.displayNumber),
     ["1.1-1.2", "1.3", "1.4", "1.5", "2.1", "2.2", "2.3", "2.4", "2.5", "3.1", "3.2", "3.3", "3.4", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "5.1", "5.2", "5.3", "6.1", "6.2", "6.3", "6.4", "习题", "复习"],
   );
   assert.deepEqual(
     homework.map((chapter) => chapterNumberLabel(chapter)),
-    ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "期末 A"],
+    ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"],
   );
-  assert.equal(homework.at(-2)?.slug, "homework-10");
-  assert.equal(homework.at(-1)?.slug, "final-exam-a-2025-2026");
+  assert.equal(homework.at(-1)?.slug, "homework-10");
+  const exams = book.chapters.filter((chapter) => chapter.group === "exam");
+  assert.equal(exams.length, 4);
+  assert.ok(exams.some((chapter) => chapter.slug === "final-exam-a-2025-2026"));
   assert.equal(courses.at(-1)?.slug, "linear-algebra-review");
   assert.equal(courses.at(-2)?.slug, "exercise-slides");
   assert.equal(courses.at(-2)?.versions.zh?.title, "课件习题");
@@ -133,8 +135,24 @@ test("discrete mathematics preserves the supplied chapter numbers and has no hom
   const book = getAllBooks().find((item) => item.slug === "campus-discrete-mathematics");
   assert.ok(book);
   assert.equal(book.studyPeriod, "大一");
-  assert.deepEqual(book.groups?.map((group) => group.id), ["course"]);
-  assert.deepEqual(book.chapters.map((chapter) => chapter.number), [1, 2, 3, 4, 7, 8, 9, 10]);
-  assert.deepEqual(book.chapters.map(chapterNumberLabel), ["01", "02", "03", "04", "07", "08", "09", "复习"]);
-  assert.ok(book.chapters.every((chapter) => chapter.group === "course" && chapter.versions.zh?.body));
+  assert.deepEqual(book.groups?.map((group) => group.id), ["course", "exam"]);
+  const courses = book.chapters.filter((chapter) => chapter.group === "course");
+  assert.deepEqual(courses.map((chapter) => chapter.number), [1, 2, 3, 4, 7, 8, 9, 10]);
+  assert.deepEqual(courses.map(chapterNumberLabel), ["01", "02", "03", "04", "07", "08", "09", "复习"]);
+  assert.ok(book.chapters.every((chapter) => chapter.versions.zh?.body));
+  assert.deepEqual(book.chapters.filter(c => c.group === "exam").map(c => c.number), [11, 12, 13]);
+});
+
+test("exam directories include originals and indexed questions", () => {
+  for (const [slug, count] of [["campus-basic-physics", 2], ["campus-cpp-programming", 2],
+    ["campus-discrete-mathematics", 3], ["campus-linear-algebra-analytic-geometry", 4]] as const) {
+    const book = getAllBooks().find(b => b.slug === slug)!;
+    assert.equal(book.groups?.find(g => g.id === "exam")?.heading, "试卷目录");
+    const exams = book.chapters.filter(c => c.group === "exam");
+    assert.equal(exams.length, count, slug);
+    for (const exam of exams) {
+      assert.ok(exam.sources.length, exam.slug);
+      assert.ok(exam.versions.zh?.questions?.length, exam.slug);
+    }
+  }
 });

@@ -1,6 +1,43 @@
 [
   {
     "date": "2026-12-29",
+    "version": "1.26.0",
+    "features": [
+      {
+        "zh": "校准续读和手机目录跨章跳转的位置。题干和公式沿用正文颜色，手机上可横滑查看长公式。",
+        "en": "Improved resume positions and cross-chapter jumps on mobile. Questions use the regular text color, and long formulas scroll horizontally."
+      }
+    ],
+    "content": [
+      {
+        "title": "新增两套基础物理期末 B 卷，精简讲义勘误与验算 / Added two physics final exams and shortened corrections in the notes",
+        "href": "/books/campus-basic-physics/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "补齐三个学年的线代解几期末 A 卷解析 / Added three years of linear algebra and analytic geometry exam solutions",
+        "href": "/books/campus-linear-algebra-analytic-geometry/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "补充数分第四章总习题证明，合并测验与选讲资料 / Added proofs for Chapter 4 and consolidated quiz and exercise materials in mathematical analysis",
+        "href": "/books/campus-mathematical-analysis/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "新增三套离散数学期末试卷与解析 / Added three discrete mathematics finals with solutions",
+        "href": "/books/campus-discrete-mathematics/",
+        "kind": "更新 / Updated"
+      },
+      {
+        "title": "新增两套 C++ 笔试卷、解析与评分标准 / Added two C++ exams with solutions and grading criteria",
+        "href": "/books/campus-cpp-programming/",
+        "kind": "更新 / Updated"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-29",
     "version": "1.25.3",
     "features": [
       {
