@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="608" viewBox="0 0 840 608" role="img" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" fill="#22344b">
+<title>第 1 次操作：[2, 5] 右移 1 格</title>
+<desc>样例第一次操作：输入区间 [2, 5] 右移 1 格，座位号从 1 开始，内部下标从 0 开始，i=1、r=4、len=4、k=1。固定下标行 0 到 4：操作前 a=[11,22,33,44,55]。区间下标 1 到 4 内，1→2、2→3、3→4、4→1，下标 0 不动。金色 55 从下标 4 绕回下标 1，因为 1+(4−1+1)%4=1+0=1。操作后 a=[11,55,22,33,44]。</desc>
+<rect x="0" y="0" width="840" height="608" fill="#fbf9f5"/>
+<text x="36" y="50" font-size="38" fill="#22344b" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">第 1 次操作：[2, 5] 右移 1 格</text>
+<text x="37" y="90" font-size="23" fill="#556476" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">座位号 1 起：区间 [2, 5] → 内部下标 0 起：i = 1，r = 4</text>
+<rect x="32" y="110" width="776" height="416" rx="18" fill="#f4f1ea" stroke="#e2dccd" stroke-width="2"/>
+<text x="52" y="150" font-size="24" fill="#556476" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">下标 j</text>
+<text x="230" y="150" font-size="26" fill="#556476" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">0</text>
+<text x="350" y="150" font-size="26" fill="#556476" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">1</text>
+<text x="470" y="150" font-size="26" fill="#556476" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">2</text>
+<text x="590" y="150" font-size="26" fill="#556476" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">3</text>
+<text x="710" y="150" font-size="26" fill="#556476" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">4</text>
+<line x1="176" y1="164" x2="764" y2="164" stroke="#d8d1c2" stroke-width="1.4" stroke-linecap="round"/>
+<text x="52" y="216" font-size="25" fill="#22344b" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">操作前 a</text>
+<rect x="176" y="178" width="108" height="60" rx="12" fill="#f1eee7" stroke="#d9d1c2" stroke-width="1.8"/>
+<text x="230" y="220" font-size="34" fill="#556476" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">11</text>
+<rect x="296" y="178" width="108" height="60" rx="12" fill="#fffefa" stroke="#9db6c8" stroke-width="2.2"/>
+<text x="350" y="220" font-size="34" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">22</text>
+<rect x="416" y="178" width="108" height="60" rx="12" fill="#fffefa" stroke="#9db6c8" stroke-width="2.2"/>
+<text x="470" y="220" font-size="34" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">33</text>
+<rect x="536" y="178" width="108" height="60" rx="12" fill="#fffefa" stroke="#9db6c8" stroke-width="2.2"/>
+<text x="590" y="220" font-size="34" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">44</text>
+<rect x="656" y="178" width="108" height="60" rx="12" fill="#f9efdc" stroke="#b07a24" stroke-width="2.8"/>
+<text x="710" y="220" font-size="34" fill="#8a5a12" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">55</text>
+<text x="52" y="276" font-size="25" fill="#22344b" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">搬到</text>
+<text x="230" y="279" font-size="23" fill="#556476" font-weight="600" text-anchor="middle" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">不动</text>
+<text x="350" y="280" font-size="24" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">1→2</text>
+<text x="470" y="280" font-size="24" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">2→3</text>
+<text x="590" y="280" font-size="24" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">3→4</text>
+<text x="710" y="281" font-size="26" fill="#8a5a12" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">4→1</text>
+<text x="52" y="344" font-size="25" fill="#22344b" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">操作后 a</text>
+<rect x="176" y="306" width="108" height="60" rx="12" fill="#f1eee7" stroke="#d9d1c2" stroke-width="1.8"/>
+<text x="230" y="348" font-size="34" fill="#556476" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">11</text>
+<rect x="296" y="306" width="108" height="60" rx="12" fill="#f9efdc" stroke="#b07a24" stroke-width="2.8"/>
+<text x="350" y="348" font-size="34" fill="#8a5a12" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">55</text>
+<rect x="416" y="306" width="108" height="60" rx="12" fill="#fffefa" stroke="#9db6c8" stroke-width="2.2"/>
+<text x="470" y="348" font-size="34" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">22</text>
+<rect x="536" y="306" width="108" height="60" rx="12" fill="#fffefa" stroke="#9db6c8" stroke-width="2.2"/>
+<text x="590" y="348" font-size="34" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">33</text>
+<rect x="656" y="306" width="108" height="60" rx="12" fill="#fffefa" stroke="#9db6c8" stroke-width="2.2"/>
+<text x="710" y="348" font-size="34" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">44</text>
+<rect x="48" y="384" width="744" height="126" rx="12" fill="#f9efdc" stroke="#d9b26a" stroke-width="1.8"/>
+<text x="64" y="418" font-size="21" fill="#556476" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">len = r − i + 1 = 4，k = 1；新下标 = i + (j − i + k) % len</text>
+<text x="64" y="452" font-size="22" fill="#22344b" font-weight="600" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">追踪 55（j = 4）：1 + (4 − 1 + 1) % 4 = 1 + 0 = 1</text>
+<text x="64" y="486" font-size="22" fill="#8a5a12" font-weight="600" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">下标 4 → 1：55 越过区间右端，绕回左端下标 1</text>
+<rect x="32" y="540" width="776" height="46" rx="13" fill="#f9efdc" stroke="#d9b26a" stroke-width="1.8"/>
+<text x="420" y="571" font-size="26" fill="#8a5a12" font-weight="700" text-anchor="middle" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">第 1 次操作后：a = [11, 55, 22, 33, 44]</text>
+</svg>

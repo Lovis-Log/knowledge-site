@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="548" viewBox="0 0 840 548" role="img" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" fill="#22344b">
+<title>87 加 4 次，怎么变成回文数 4884？</title>
+<desc>样例 87 不是回文（8≠7）。第 1 次 87+78=165，不是回文；第 2 次 165+561=726；第 3 次 726+627=1353；第 4 次 1353+3531=4884，4=4、8=8，是回文，停止。右侧把 4884 与 reverse(4884)=4884 逐位对照，两行相同即满足 n == reverse(n)，输出 4 4884。</desc>
+<rect x="0" y="0" width="840" height="548" fill="#fbf9f5"/>
+<text x="36" y="50" font-size="38" fill="#22344b" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">87 加 4 次，怎么变成回文数 4884？</text>
+<text x="37" y="90" font-size="24" fill="#556476" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">样例 87：每次把 n 与 reverse(n) 相加；左侧圆标是已经相加的次数 count</text>
+<rect x="32" y="112" width="478" height="408" rx="18" fill="#f4f1ea" stroke="#e2dccd" stroke-width="2"/>
+<rect x="94" y="122" width="398" height="72" rx="13" fill="#fffefa" stroke="#d6cec0" stroke-width="2"/>
+<rect x="42" y="138" width="40" height="40" rx="20" fill="#fffefa" stroke="#9aa9ba" stroke-width="2.2"/>
+<text x="62" y="167" font-size="27" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">0</text>
+<text x="108" y="155" font-size="30" fill="#22344b" font-weight="700" text-anchor="start" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">初始 87</text>
+<text x="108" y="184" font-size="23" fill="#556476" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">87：8 ≠ 7，不是回文</text>
+<rect x="94" y="200" width="398" height="72" rx="13" fill="#fffefa" stroke="#d6cec0" stroke-width="2"/>
+<rect x="42" y="216" width="40" height="40" rx="20" fill="#fffefa" stroke="#9aa9ba" stroke-width="2.2"/>
+<text x="62" y="245" font-size="27" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">1</text>
+<text x="108" y="233" font-size="30" fill="#22344b" font-weight="700" text-anchor="start" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">87 + 78 = 165</text>
+<text x="108" y="262" font-size="23" fill="#556476" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">165：1 ≠ 5，不是回文</text>
+<rect x="94" y="278" width="398" height="72" rx="13" fill="#fffefa" stroke="#d6cec0" stroke-width="2"/>
+<rect x="42" y="294" width="40" height="40" rx="20" fill="#fffefa" stroke="#9aa9ba" stroke-width="2.2"/>
+<text x="62" y="323" font-size="27" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">2</text>
+<text x="108" y="311" font-size="30" fill="#22344b" font-weight="700" text-anchor="start" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">165 + 561 = 726</text>
+<text x="108" y="340" font-size="23" fill="#556476" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">726：7 ≠ 6，不是回文</text>
+<rect x="94" y="356" width="398" height="72" rx="13" fill="#fffefa" stroke="#d6cec0" stroke-width="2"/>
+<rect x="42" y="372" width="40" height="40" rx="20" fill="#fffefa" stroke="#9aa9ba" stroke-width="2.2"/>
+<text x="62" y="401" font-size="27" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">3</text>
+<text x="108" y="389" font-size="30" fill="#22344b" font-weight="700" text-anchor="start" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">726 + 627 = 1353</text>
+<text x="108" y="418" font-size="23" fill="#556476" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">1353：1 ≠ 3，不是回文</text>
+<rect x="94" y="434" width="398" height="72" rx="13" fill="#f9efdc" stroke="#d9b26a" stroke-width="2.4"/>
+<rect x="42" y="450" width="40" height="40" rx="20" fill="#f9efdc" stroke="#b07a24" stroke-width="2.4"/>
+<text x="62" y="479" font-size="27" fill="#8a5a12" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">4</text>
+<text x="108" y="467" font-size="30" fill="#22344b" font-weight="700" text-anchor="start" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">1353 + 3531 = 4884</text>
+<text x="108" y="496" font-size="23" fill="#205c4c" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">4884：4 = 4，8 = 8，是回文</text>
+<rect x="528" y="112" width="280" height="246" rx="16" fill="#e3f0e9" stroke="#b7d3c7" stroke-width="2"/>
+<text x="548" y="148" font-size="25" fill="#205c4c" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">终止判据：是回文？</text>
+<text x="550" y="186" font-size="26" fill="#22344b" font-weight="700" text-anchor="start" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">n = 4884</text>
+<rect x="572" y="198" width="42" height="42" rx="9" fill="#fffefa" stroke="#b7d3c7" stroke-width="2"/>
+<text x="593" y="229" font-size="29" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">4</text>
+<rect x="622" y="198" width="42" height="42" rx="9" fill="#fffefa" stroke="#b7d3c7" stroke-width="2"/>
+<text x="643" y="229" font-size="29" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">8</text>
+<rect x="672" y="198" width="42" height="42" rx="9" fill="#fffefa" stroke="#b7d3c7" stroke-width="2"/>
+<text x="693" y="229" font-size="29" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">8</text>
+<rect x="722" y="198" width="42" height="42" rx="9" fill="#fffefa" stroke="#b7d3c7" stroke-width="2"/>
+<text x="743" y="229" font-size="29" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">4</text>
+<text x="548" y="270" font-size="23" fill="#22344b" font-weight="700" text-anchor="start" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">reverse(n) = 4884</text>
+<rect x="572" y="280" width="42" height="42" rx="9" fill="#fffefa" stroke="#b7d3c7" stroke-width="2"/>
+<text x="593" y="311" font-size="29" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">4</text>
+<rect x="622" y="280" width="42" height="42" rx="9" fill="#fffefa" stroke="#b7d3c7" stroke-width="2"/>
+<text x="643" y="311" font-size="29" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">8</text>
+<rect x="672" y="280" width="42" height="42" rx="9" fill="#fffefa" stroke="#b7d3c7" stroke-width="2"/>
+<text x="693" y="311" font-size="29" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">8</text>
+<rect x="722" y="280" width="42" height="42" rx="9" fill="#fffefa" stroke="#b7d3c7" stroke-width="2"/>
+<text x="743" y="311" font-size="29" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">4</text>
+<text x="550" y="346" font-size="23" fill="#205c4c" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">两行相同，是回文</text>
+<rect x="528" y="370" width="280" height="150" rx="16" fill="#f9efdc" stroke="#d9b26a" stroke-width="2"/>
+<text x="668" y="440" font-size="36" fill="#8a5a12" font-weight="700" text-anchor="middle" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">输出：4 4884</text>
+<text x="668" y="486" font-size="22" fill="#556476" font-weight="400" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">count = 4，n = 4884</text>
+</svg>

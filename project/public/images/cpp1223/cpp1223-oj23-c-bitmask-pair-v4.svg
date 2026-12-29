@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="540" viewBox="0 0 840 540" role="img" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" fill="#22344b">
+<title>为什么编号 40 与 10 既够用又不重复？</title>
+<desc>第一组样例：编号 40 的技能 3=0011，编号 10 的技能 4=0100，目标 r=7=0111。逐列按 b3、b2、b1、b0 对齐：两人至少一人会的技能（并集）为 0111，目标 0111 的 b2、b1、b0 三列都被覆盖，打勾并注明覆盖全部要求；两人都会的技能（交集）为 0000，共同技能 0 项，没有重复。结论：编号 40 与 10 覆盖全部要求且没有重复技能，是六对候选中的最优搭档（输出 10 40）。低 4 位 b3–b0 是本例展示范围，题目技能值共 8 位，本例高 4 位均为 0。</desc>
+<rect x="0" y="0" width="840" height="540" fill="#fbf9f5"/>
+<text x="36" y="50" font-size="38" fill="#22344b" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">为什么这两人既够用又不重复？</text>
+<text x="37" y="90" font-size="23" fill="#556476" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">编号 40 技能 3、编号 10 技能 4，要求 r = 7；只画低 4 位 b3–b0</text>
+<rect x="32" y="112" width="776" height="400" rx="18" fill="#f4f1ea" stroke="#e2dccd" stroke-width="2"/>
+<text x="52" y="156" font-size="21" fill="#556476" font-weight="600" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">技能位（左高右低）</text>
+<text x="302" y="157" font-size="25" fill="#556476" font-weight="700" text-anchor="middle" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">b3</text>
+<text x="376" y="157" font-size="25" fill="#556476" font-weight="700" text-anchor="middle" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">b2</text>
+<text x="450" y="157" font-size="25" fill="#556476" font-weight="700" text-anchor="middle" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">b1</text>
+<text x="524" y="157" font-size="25" fill="#556476" font-weight="700" text-anchor="middle" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">b0</text>
+<line x1="52" y1="172" x2="796" y2="172" stroke="#d5cdbe" stroke-width="1.6" stroke-linecap="round"/>
+<text x="52" y="210" font-size="26" fill="#22344b" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">编号 40</text>
+<text x="52" y="235" font-size="24" fill="#556476" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">技能 3</text>
+<rect x="270" y="184" width="64" height="52" rx="10" fill="#fffefa" stroke="#d6cec0" stroke-width="2"/>
+<text x="302" y="220" font-size="34" fill="#4f5f73" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">0</text>
+<rect x="344" y="184" width="64" height="52" rx="10" fill="#fffefa" stroke="#d6cec0" stroke-width="2"/>
+<text x="376" y="220" font-size="34" fill="#4f5f73" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">0</text>
+<rect x="418" y="184" width="64" height="52" rx="10" fill="#fffefa" stroke="#d6cec0" stroke-width="2"/>
+<text x="450" y="220" font-size="34" fill="#205c4c" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">1</text>
+<rect x="492" y="184" width="64" height="52" rx="10" fill="#fffefa" stroke="#d6cec0" stroke-width="2"/>
+<text x="524" y="220" font-size="34" fill="#205c4c" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">1</text>
+<text x="52" y="272" font-size="26" fill="#22344b" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">编号 10</text>
+<text x="52" y="297" font-size="24" fill="#556476" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">技能 4</text>
+<rect x="270" y="246" width="64" height="52" rx="10" fill="#fffefa" stroke="#d6cec0" stroke-width="2"/>
+<text x="302" y="282" font-size="34" fill="#4f5f73" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">0</text>
+<rect x="344" y="246" width="64" height="52" rx="10" fill="#fffefa" stroke="#d6cec0" stroke-width="2"/>
+<text x="376" y="282" font-size="34" fill="#205c4c" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">1</text>
+<rect x="418" y="246" width="64" height="52" rx="10" fill="#fffefa" stroke="#d6cec0" stroke-width="2"/>
+<text x="450" y="282" font-size="34" fill="#4f5f73" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">0</text>
+<rect x="492" y="246" width="64" height="52" rx="10" fill="#fffefa" stroke="#d6cec0" stroke-width="2"/>
+<text x="524" y="282" font-size="34" fill="#4f5f73" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">0</text>
+<line x1="52" y1="312" x2="796" y2="312" stroke="#e2dccd" stroke-width="1.4" stroke-linecap="round"/>
+<text x="52" y="348" font-size="26" fill="#8a5a12" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">目标 r = 7</text>
+<text x="52" y="373" font-size="22" fill="#556476" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">要求 b2、b1、b0</text>
+<rect x="270" y="322" width="64" height="52" rx="10" fill="#f9efdc" stroke="#b07a24" stroke-width="2.2"/>
+<text x="302" y="358" font-size="34" fill="#8a5a12" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">0</text>
+<rect x="344" y="322" width="64" height="52" rx="10" fill="#f9efdc" stroke="#b07a24" stroke-width="2.2"/>
+<text x="376" y="358" font-size="34" fill="#8a5a12" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">1</text>
+<rect x="418" y="322" width="64" height="52" rx="10" fill="#f9efdc" stroke="#b07a24" stroke-width="2.2"/>
+<text x="450" y="358" font-size="34" fill="#8a5a12" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">1</text>
+<rect x="492" y="322" width="64" height="52" rx="10" fill="#f9efdc" stroke="#b07a24" stroke-width="2.2"/>
+<text x="524" y="358" font-size="34" fill="#8a5a12" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">1</text>
+<text x="576" y="355" font-size="24" fill="#556476" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">b2、b1、b0 须为 1</text>
+<text x="52" y="410" font-size="26" fill="#205c4c" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">至少一人会</text>
+<text x="52" y="435" font-size="23" fill="#556476" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">并 a | b：逐位或</text>
+<rect x="270" y="384" width="64" height="52" rx="10" fill="#e3f0e9" stroke="#205c4c" stroke-width="2.6"/>
+<text x="302" y="420" font-size="34" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">0</text>
+<rect x="344" y="384" width="64" height="52" rx="10" fill="#e3f0e9" stroke="#205c4c" stroke-width="2.6"/>
+<text x="376" y="420" font-size="34" fill="#205c4c" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">1</text>
+<rect x="418" y="384" width="64" height="52" rx="10" fill="#e3f0e9" stroke="#205c4c" stroke-width="2.6"/>
+<text x="450" y="420" font-size="34" fill="#205c4c" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">1</text>
+<rect x="492" y="384" width="64" height="52" rx="10" fill="#e3f0e9" stroke="#205c4c" stroke-width="2.6"/>
+<text x="524" y="420" font-size="34" fill="#205c4c" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">1</text>
+<path d="M 578 413 L 586 421 L 602 403" fill="none" stroke="#205c4c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="614" y="420" font-size="24" fill="#205c4c" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">覆盖全部要求</text>
+<text x="52" y="472" font-size="26" fill="#205c4c" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">两人都会</text>
+<text x="52" y="497" font-size="23" fill="#556476" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">交 a &amp; b：逐位与</text>
+<rect x="270" y="446" width="64" height="52" rx="10" fill="#e3f0e9" stroke="#205c4c" stroke-width="2.6"/>
+<text x="302" y="482" font-size="34" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">0</text>
+<rect x="344" y="446" width="64" height="52" rx="10" fill="#e3f0e9" stroke="#205c4c" stroke-width="2.6"/>
+<text x="376" y="482" font-size="34" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">0</text>
+<rect x="418" y="446" width="64" height="52" rx="10" fill="#e3f0e9" stroke="#205c4c" stroke-width="2.6"/>
+<text x="450" y="482" font-size="34" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">0</text>
+<rect x="492" y="446" width="64" height="52" rx="10" fill="#e3f0e9" stroke="#205c4c" stroke-width="2.6"/>
+<text x="524" y="482" font-size="34" fill="#22344b" font-weight="700" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace">0</text>
+<path d="M 578 475 L 586 483 L 602 465" fill="none" stroke="#205c4c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="614" y="482" font-size="24" fill="#205c4c" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">共同技能 0 项</text>
+</svg>
