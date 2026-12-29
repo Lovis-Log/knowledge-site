@@ -12,7 +12,13 @@
         "en": "Short formulas no longer show scrollbars in questions. Long formulas still scroll horizontally. Chinese pitfall labels have been shortened."
       }
     ],
-    "content": []
+    "content": [
+      {
+        "title": "重绘基础物理作业 12 的热力学图解 / Redrawn thermodynamics diagrams for Physics Homework 12",
+        "href": "/books/campus-basic-physics/",
+        "kind": "更新 / Updated"
+      }
+    ]
   },
   {
     "date": "2026-12-29",

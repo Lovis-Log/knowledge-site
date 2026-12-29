@@ -60,12 +60,12 @@ test("OJ preserves legacy keys, shows independent figures and pitfalls, and retu
         assert.match(prompt,/样例输出/);
         assert.doesNotMatch(prompt,/\*\*解答\*\*/);
         assert.match(answer,/\*\*解析\*\*/);
-        assert.doesNotMatch(answer, /易错点|理解关键|!\[/);
+        assert.doesNotMatch(answer, /误区|理解关键|!\[/);
         assert.match(answer, /#include/);
       }
       for (const fold of root.querySelectorAll(".fold-proof")) fold.remove();
       assert.doesNotMatch(root.textContent, /链式重叠漏合并|#include/);
-      assert.match(root.textContent, /易错点/);
+      assert.match(root.textContent, /误区/);
       assert.ok(root.querySelector("img"));
       if (slug.startsWith("23")) assert.match(root.textContent, /多算了第 11 次/);
     }
@@ -172,7 +172,7 @@ test("proof-colon stems, subquestions, and study-aid prompts keep review boundar
   const q3Text = questionText(quiz.body, q3!);
   assert.match(q3Text.prompt, /第 3 题/);
   assert.match(q3Text.prompt, /原题/);
-  assert.doesNotMatch(q3Text.prompt, /易错点/);
+  assert.doesNotMatch(q3Text.prompt, /误区/);
   assert.match(q3Text.answer, /^\*\*解答\*\*/);
   assert.match(q3Text.answer, /补充解答/);
 
