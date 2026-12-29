@@ -177,6 +177,12 @@ $$
 
 The determinant lecture proves this properly; here it arrives as a by-product of elimination.
 
+```interactive
+scene: row-reduction
+```
+
+*Figure: Start from the lecture example and click the row-operation buttons one at a time: track the multiplier, the matching update of the augmented column $b$, and why the current system keeps the same solutions. Then switch to "Change 8 to 6" to see how swapping $r_2\leftrightarrow r_3$ rescues a zero pivot, and to "Change 1 to -4" to find the contradictory row. Why does a zero pivot not always mean the matrix is singular, and what do skipping a column, swapping rows, and reaching $0=-10$ each tell you?*
+
 ## Rewriting elimination in matrix language
 
 So far elimination is "operations on rows". The key move in linear algebra is to write the operations themselves as matrices.

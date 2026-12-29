@@ -1,0 +1,680 @@
+/* Shared styling for the discrete logic, relation closure and row-reduction scenes.
+   Inline study-scene surface: no canvas frame, native DOM tables, 16px readouts. */
+
+.root {
+  --vd-jade: var(--study-jade-ink);
+  --vd-jade-bg: var(--study-jade-bg);
+  --vd-jade-border: var(--study-jade-border);
+  --vd-brick: var(--study-brick-ink);
+  --vd-brick-bg: var(--study-brick-bg);
+  --vd-brick-border: var(--study-brick-border);
+  --vd-amber-bg: var(--study-amber-bg);
+  --vd-amber-ink: var(--study-amber-ink);
+  --vd-amber-border: var(--study-amber-border);
+  --vd-panel-bg: color-mix(in srgb, var(--study-paper-bg) 55%, transparent);
+  --vd-panel-border: var(--rule);
+  min-width: 0;
+  padding: 12px 14px 14px;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.root svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 4px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 160ms var(--ease),
+    border-color 160ms var(--ease),
+    color 160ms var(--ease),
+    opacity 160ms var(--ease);
+}
+
+.btn:focus-visible,
+.rowPick:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn[aria-pressed="true"],
+.btnActive {
+  background: var(--accent-soft);
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.btnPrimary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled) {
+    background: var(--action-hover);
+    border-color: var(--accent-ink);
+  }
+
+  .btnPrimary:hover:not(:disabled) {
+    background: var(--accent-ink);
+    border-color: var(--accent-ink);
+    color: var(--paper);
+  }
+
+  .rowPick:hover {
+    background: var(--action-hover);
+    border-color: var(--accent-ink);
+  }
+}
+
+.toggle {
+  min-width: 5.4em;
+  font-family: var(--mono);
+}
+
+.stepLabel {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px 14px;
+  align-items: start;
+}
+
+.boardWide {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+}
+
+@container study (width < 36rem) {
+  .board,
+  .boardWide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .board,
+  .boardWide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.panel {
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--vd-panel-border);
+  border-radius: 10px;
+  background: var(--vd-panel-bg);
+}
+
+.panelTitle {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.tableWrap {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.root .table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.root .table th,
+.root .table td {
+  padding: 4px 6px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.root .table thead th {
+  background: color-mix(in srgb, var(--study-paper-bg) 70%, transparent);
+  border-bottom-color: var(--line-strong);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  line-height: 1.3;
+}
+
+.root .table th[scope="row"] {
+  padding: 3px 4px;
+  text-align: center;
+  background: transparent;
+  border-color: var(--rule);
+  white-space: normal;
+}
+
+.root .table tr[data-selected] td {
+  background: var(--accent-soft);
+}
+
+.root .table tr[data-selected] th {
+  background: transparent;
+}
+
+.root .table td[data-bad] {
+  background: var(--vd-brick-bg);
+  color: var(--vd-brick);
+  font-weight: 700;
+}
+
+.root .table td[data-conv-bad] {
+  background: var(--vd-amber-bg);
+  color: var(--vd-amber-ink);
+  font-weight: 700;
+}
+
+.rowPick {
+  appearance: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 40px;
+  min-width: 3.8em;
+  padding: 2px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 160ms var(--ease),
+    border-color 160ms var(--ease),
+    color 160ms var(--ease);
+}
+
+.rowPick[aria-pressed="true"] {
+  border-color: var(--accent-ink);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.bits {
+  font-family: var(--mono);
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.badgeBad,
+.badgeConv {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.badgeBad {
+  color: var(--vd-brick);
+}
+
+.badgeConv {
+  color: var(--vd-amber-ink);
+}
+
+.readout {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.line {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.verdict {
+  font-weight: 700;
+}
+
+.badText {
+  color: var(--vd-brick);
+}
+
+.amberText {
+  color: var(--vd-amber-ink);
+}
+
+.okText {
+  color: var(--vd-jade);
+}
+
+.mutedText {
+  color: var(--muted);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Relation closure */
+
+.graphPanel {
+  margin: 0;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 6px 0 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.swatch {
+  display: inline-block;
+  width: 28px;
+  height: 0;
+  border-top: 2px solid var(--ink);
+}
+
+.swatchDerived {
+  border-top: 2px dashed var(--vd-jade);
+}
+
+.swatchNew {
+  border-top: 3px dashed var(--vd-jade);
+}
+
+.graphEdge {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.edgeOriginal {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.edgeDerived {
+  stroke: var(--vd-jade);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.edgeNew {
+  stroke-width: 3.2;
+}
+
+.headOriginal {
+  fill: var(--ink);
+}
+
+.headDerived {
+  fill: var(--vd-jade);
+}
+
+.graphNode {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.graphNodeText {
+  fill: var(--ink);
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.root .matrixTable {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 3px;
+}
+
+.root .matrixTable th,
+.root .matrixTable td {
+  padding: 3px 2px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.root .matrixTable thead th {
+  background: transparent;
+  border-color: transparent;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.root .matrixTable tbody th {
+  background: transparent;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.root .matrixTable td.cellZero {
+  color: var(--muted);
+  background: transparent;
+  border-color: var(--rule);
+  font-weight: 500;
+}
+
+.root .matrixTable td.cellOrig {
+  color: var(--ink);
+  border-color: var(--ink);
+  font-weight: 700;
+}
+
+.root .matrixTable td.cellDerived {
+  color: var(--vd-jade);
+  background: var(--vd-jade-bg);
+  border: 1px dashed var(--vd-jade);
+  font-weight: 700;
+}
+
+.root .matrixTable td.cellNew {
+  border: 2px dashed var(--vd-jade);
+  box-shadow: inset 0 -3px 0 var(--vd-jade);
+  font-weight: 800;
+}
+
+/* Row reduction */
+
+.root .augMatrix {
+  width: auto;
+  min-width: min(100%, 20rem);
+  margin: 0 auto;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.root .augMatrix th,
+.root .augMatrix td {
+  min-width: 2.3rem;
+  padding: 5px 8px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.root .augMatrix thead th {
+  background: var(--study-paper-bg);
+  border-bottom-color: var(--line-strong);
+}
+
+.root .augMatrix th.rowHead,
+.root .augMatrix thead th.corner {
+  border-color: transparent;
+  background: transparent;
+  padding-right: 2px;
+}
+
+.root .augMatrix td.augCell,
+.root .augMatrix th.augHead {
+  border-left: 3px solid var(--ink);
+  padding-left: 10px;
+}
+
+.root .augMatrix td.pivotCell {
+  background: var(--vd-amber-bg);
+  border: 2px solid var(--accent-ink);
+  color: var(--ink);
+  font-weight: 800;
+  box-shadow: inset 0 0 0 1px var(--surface);
+}
+
+.root .augMatrix td.zeroPivotCell {
+  background: var(--vd-brick-bg);
+  border: 2px dashed var(--vd-brick);
+  color: var(--vd-brick);
+  font-weight: 800;
+}
+
+.root .augMatrix td.recentCell {
+  box-shadow: inset 0 -3px 0 var(--vd-jade);
+}
+
+.equations {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.equation {
+  display: block;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.systemNote {
+  margin-top: 8px;
+}
+
+.equationBad {
+  color: var(--vd-brick);
+  font-weight: 700;
+}
+
+.equationTag {
+  margin-left: 4px;
+  padding: 0 6px;
+  border: 1px solid var(--vd-brick-border);
+  border-radius: 999px;
+  background: var(--vd-brick-bg);
+  color: var(--vd-brick);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.choiceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  min-width: 0;
+}
+
+.choiceList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.choiceHint {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.frac {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  font-size: 1em;
+  line-height: 1;
+}
+
+.fracBody {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.fracSign {
+  font-size: 1em;
+  line-height: 1;
+}
+
+.fracStack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4em;
+  line-height: 1.05;
+}
+
+.fracNum,
+.fracDen {
+  display: block;
+  padding: 0 2px;
+  font-size: 1em;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.fracBar {
+  display: block;
+  width: 100%;
+  min-width: 1.2em;
+  height: 1px;
+  margin: 1px 0;
+  background: currentColor;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.recheck {
+  justify-content: flex-start;
+  margin: 8px 0 0;
+}
+
+@media (max-width: 767px) {
+  .root {
+    padding: 10px 10px 12px;
+  }
+
+  .panel {
+    padding: 8px 8px;
+  }
+
+  .root .table th,
+  .root .table td {
+    padding: 3px 4px;
+  }
+
+  .root .augMatrix th,
+  .root .augMatrix td {
+    min-width: 2.1rem;
+    padding: 4px 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .rowPick {
+    transition: none !important;
+  }
+}
