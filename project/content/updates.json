@@ -4,8 +4,8 @@
     "version": "1.25.3",
     "features": [
       {
-        "zh": "启用新域名 lovismind.top，原 lovismind.pages.dev 仍可访问；站内联系与投稿附件邮箱更新为 contact@lovismind.top。",
-        "en": "Launched the new domain lovismind.top while keeping lovismind.pages.dev accessible, and updated the site contact and attachment email to contact@lovismind.top."
+        "zh": "启用新域名 lovismind.top，访问原 lovismind.pages.dev 会自动跳转至新域名；站内联系与投稿附件邮箱更新为 contact@lovismind.top。",
+        "en": "Launched the new domain lovismind.top with automatic redirects from lovismind.pages.dev, and updated the site contact and attachment email to contact@lovismind.top."
       }
     ],
     "content": []
