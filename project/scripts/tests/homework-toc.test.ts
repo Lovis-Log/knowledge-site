@@ -62,19 +62,21 @@ test("math homework outlines show each topic at its original question anchor", (
 test("linear algebra homework outlines keep the original numbering and include topics", () => {
   const book = getAllBooks().find((item) => item.slug === "campus-linear-algebra-analytic-geometry")!;
   const homework = book.chapters.filter((chapter) => chapter.group === "homework");
-  assert.equal(homework.length, 11);
+  const exams = book.chapters.filter((chapter) => chapter.group === "exam");
+  assert.equal(homework.length, 10);
+  assert.equal(exams.length, 4);
   const labels: string[][] = [];
-  for (const chapter of homework) {
+  for (const chapter of [...homework, ...exams]) {
     const body = chapter.versions.zh!.body;
     const originalIds = new Set(buildToc(body, "zh").map((item) => item.id));
     const items = buildHomeworkToc(body, "zh");
     assert.ok(items.length > 0, chapter.slug);
-    if (chapter.slug === "final-exam-a-2025-2026") {
+    if (chapter.group === "exam") {
       assert.equal(items.filter(item => item.depth === 3).length, 11);
       assert.equal(items.filter(item => item.depth === 2).length, 7);
       assert.equal(new Set(items.map(item => item.id)).size, 18);
       assert.ok(items.every(item => originalIds.has(item.id)));
-      assert.equal(chapter.sources.length, 2);
+      assert.equal(chapter.sources.length, chapter.slug === "final-exam-a-2025-2026" ? 2 : 1);
       continue;
     }
     assert.ok(items.every((item) => item.depth === 2 && originalIds.has(item.id)));

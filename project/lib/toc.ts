@@ -224,7 +224,7 @@ export function buildChapterOutline(book: string, chapter: Chapter) {
   const bilingual = langs.length > 1;
   const translation = bilingual ? undefined : chapter.translation;
   const toc = chapter.group === "homework" ||
-    (book === "campus-linear-algebra-analytic-geometry" && chapter.slug === "exercise-slides")
+    (book === "campus-linear-algebra-analytic-geometry" && (chapter.slug === "exercise-slides" || chapter.group === "exam"))
     ? buildHomeworkToc : buildToc;
   return {
     langs,
