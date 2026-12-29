@@ -233,7 +233,7 @@ $$
 >
 > 因此 $N(A^\top A)=\{\mathbf{0}\}$，$A^\top A$ 可逆。
 >
-> ### 反向
+> **反向**：
 >
 > 若列相关，存在非零 $\mathbf{x}$ 使 $A\mathbf{x}=\mathbf{0}$，于是 $A^\top A\mathbf{x}=\mathbf{0}$，不可逆。所以
 >

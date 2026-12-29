@@ -31,8 +31,8 @@ Strang deliberately refuses to start with the formula. The general $n \times n$ 
 | Time | Topic |
 | --- | --- |
 | 0:00 | Where the lecture starts: properties before formulas |
-| 4:08 | Property 1: swapping rows flips the sign |
-| 12:43 | Property 3: two equal rows give 0 |
+| 4:08 | Property 2: swapping rows flips the sign |
+| 12:43 | Property 4: two equal rows give 0 |
 | 17:37 | Why that row operation preserves the determinant |
 | 26:28 | Row-exchange count and why the sign is well defined |
 | 32:48 | A zero pivot forces a row exchange |
@@ -138,7 +138,7 @@ Direct check for $2 \times 2$: $ad-bc$ is unchanged by transposition.
 > \det A = \det L \det U, \qquad \det A^T = \det U^T \det L^T
 > $$
 >
-> $L$ is lower triangular with ones on the diagonal, so $\det L = 1$, and likewise for $L^T$. $U$ and $U^T$ are triangular with the same diagonal, so property 7 makes their determinants equal. The two sides match.
+> $L$ is lower triangular with ones on the diagonal, so $\det L = 1$, and likewise for $L^T$. $U$ and $U^T$ are triangular with the same diagonal, so property 7 makes their determinants equal. The two sides match. When row exchanges are needed, $PA=LU$ and $A^T P^T = U^T L^T$; since $P^T=P^{-1}$ and $\det P=\pm 1$, we have $\det P^T=\det P$, so the same argument still holds.
 
 The practical value: **every statement about rows is also true about columns**. Column exchanges flip the sign, a zero column kills the determinant, and linearity holds column by column, because transposing turns columns into rows and back.
 

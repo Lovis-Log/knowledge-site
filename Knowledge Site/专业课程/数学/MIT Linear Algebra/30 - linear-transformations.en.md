@@ -182,7 +182,7 @@ $$
 
 The resulting matrix satisfies: **input coordinates multiplied by $A$ give output coordinates**.
 
-### Why the j-th column is exactly that
+### Why the $j$-th column is exactly that
 
 Take the input coordinate vector $(0,\dots,1,\dots,0)$ with a one in position $j$. The corresponding input vector is $v_j$. Multiplying by $A$ returns the $j$-th column. By construction, that column is the output coordinate vector of $T(v_j)$. The two agree.
 

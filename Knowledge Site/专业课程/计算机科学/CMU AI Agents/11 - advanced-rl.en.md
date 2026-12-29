@@ -22,7 +22,7 @@ sources:
 
 ## What this lecture is for
 
-The previous lecture built the RL loop: sample trajectories, score them, update the policy. This one is organized differently. The instructor listed **the failures he actually hit while training agents over the past year or two**, and paired each one with an algorithm that fixes it. Nothing in the lecture addresses a problem he has not personally encountered.
+Lecture 9 built the RL loop: sample trajectories, score them, update the policy. This one is organized differently. The instructor listed **the failures he actually hit while training agents over the past year or two**, and paired each one with an algorithm that fixes it. Nothing in the lecture addresses a problem he has not personally encountered.
 
 The running example is a bug fix:
 
@@ -101,7 +101,7 @@ $$
 A_t = \delta_t + \lambda \delta_{t+1} + \lambda^2 \delta_{t+2} + \cdots
 $$
 
-At $\lambda = 1$ the terms telescope and only the final reward remains. At $\lambda < 1$ the value function bootstraps the future. The lecture notes that PPO often uses $\lambda = 1$; discounting pays off when you trust the value function or have intermediate rewards such as rubric scores.
+At $\lambda = 1$ the intermediate value terms telescope, leaving the realized return minus the baseline, $R_t - V(h_t)$ (the final reward minus $V(h_t)$ when rewards are terminal-only). At $\lambda < 1$ the value function bootstraps the future. The lecture notes that PPO often uses $\lambda = 1$; discounting pays off when you trust the value function or have intermediate rewards such as rubric scores.
 
 ### Process reward models
 
@@ -236,7 +236,7 @@ Normally the loss is computed only on the model's own actions, including chain o
 
 **2. What do $\lambda = 1$ and $\lambda < 1$ mean in GAE?**
 
-> **Reference answer**: $A_t=\delta_t+\lambda\delta_{t+1}+\lambda^2\delta_{t+2}+\cdots$. With $\lambda=1$ the terms telescope and only the final reward remains, equivalent to estimating the advantage from the realized return of the whole trajectory (Monte Carlo style): unbiased but high variance, with no bootstrapping. With $\lambda<1$ the value function bootstraps and future uncertainty is discounted in, lowering variance at the cost of bias when $V$ is inaccurate. The lecture notes PPO commonly uses $\lambda=1$; a discount is worth introducing only when you trust the value function or have intermediate rewards such as rubric scores.
+> **Reference answer**: $A_t=\delta_t+\lambda\delta_{t+1}+\lambda^2\delta_{t+2}+\cdots$. With $\lambda=1$ the intermediate value terms telescope to $R_t - V(h_t)$, equivalent to estimating the advantage from the realized return of the whole trajectory minus the baseline (Monte Carlo style): unbiased but high variance, with no bootstrapping from future values. With $\lambda<1$ the value function bootstraps and future uncertainty is discounted in, lowering variance at the cost of bias when $V$ is inaccurate. The lecture notes PPO commonly uses $\lambda=1$; a discount is worth introducing only when you trust the value function or have intermediate rewards such as rubric scores.
 
 **3. Why does a direct product of importance weights explode over a 50k-token trajectory, and how do PPO and GSPO each handle it?**
 
@@ -244,7 +244,7 @@ Normally the loss is computed only on the model's own actions, including chain o
 
 **4. Why does an all-pass GRPO group produce no gradient, and which metric would you monitor?**
 
-> **Reference answer**: GRPO's advantage is $A_i=R_i-\frac1G\sum_j R_j$. If a group is all-pass (or all-fail), every reward is identical, the group mean equals each $R_i$, and every $A_i=0$; the policy gradient is zero and the group yields no update. Average reward hides this — it can look high while within-group variation is nil. Monitor the fraction of samples with nonzero advantage, which directly shows how many groups actually supply signal; when a group all-fails, further separate validator errors, insufficient model capability, and insufficient exploration.
+> **Reference answer**: GRPO's advantage is $A_i=R_i-\dfrac{1}{G}\sum_j R_j$. If a group is all-pass (or all-fail), every reward is identical, the group mean equals each $R_i$, and every $A_i=0$; the policy gradient is zero and the group yields no update. Average reward hides this — it can look high while within-group variation is nil. Monitor the fraction of samples with nonzero advantage, which directly shows how many groups actually supply signal; when a group all-fails, further separate validator errors, insufficient model capability, and insufficient exploration.
 
 **5. Give two examples of auxiliary rewards being over-optimized, and say how you would detect it early.**
 
@@ -252,4 +252,4 @@ Normally the loss is computed only on the model's own actions, including chain o
 
 ## Connections
 
-The previous lecture covered RL basics and GRPO. This one addresses algorithmic stability and signal quality. The next moves to systems: inference engines, trainer engines, weight synchronization, parallelism, and the design of frameworks built for agent training.
+Lecture 9 covered RL basics and GRPO, and lecture 10 applied them to deep research. This one addresses algorithmic stability and signal quality. The next moves to systems: inference engines, trainer engines, weight synchronization, parallelism, and the design of frameworks built for agent training.

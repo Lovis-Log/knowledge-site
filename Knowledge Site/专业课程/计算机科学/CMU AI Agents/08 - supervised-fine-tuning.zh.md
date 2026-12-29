@@ -159,7 +159,7 @@ OpenHands Agent 的研究里，当时基准最强的 GPT-5.3 Codex 反而是**�
 
 - Nemotron 3 Ultra：把约 294k token 打包成序列，batch 64，学习率衰减；
 - MAI 自蒸馏：128k 序列，大 batch，先 warm-up 再衰减；
-- K2 Horizon：512k 序列，分三个阶段，在高量子集上衰减学习率。
+- K2 Horizon：512k 序列，分三个阶段，在高质量子集上衰减学习率。
 
 这些都不是参数高效微调，而是全量训练。
 

@@ -78,10 +78,10 @@ $$
 and rearranging,
 
 $$
-\frac{dy}{dx} = -\frac{x}{y} .
+\frac{dy}{dx} = -\frac{x}{y} \qquad (y \neq 0).
 $$
 
-At $(3,4)$ that gives $-\dfrac{3}{4}$, matching the geometric shortcut.
+(At $y=0$, namely $(\pm 5, 0)$, the tangent is vertical.) At $(3,4)$ that gives $-\dfrac{3}{4}$, matching the geometric shortcut.
 
 The answer is right, but the process is unsettling: **what is being differentiated, and with respect to what?**
 
@@ -212,7 +212,7 @@ Put the radius, the tangent direction and a small step $(dx,dy)$ together at $(3
 
 ![The circle x²+y²=25 at the point (3,4): the radius r from the origin meets the tangent at a right angle, and a small step (dx,dy) along the tangent forms a right triangle with horizontal dx and vertical dy, giving dy/dx=−x/y=−3/4; the panel on the right shows S(x,y)=x²+y², dS=2x dx+2y dy=0 and dy/dx=−x/y](/images/pro-math/3b1b-calc-implicit-circle-en.svg)
 
-*Figure: stepping along the circle keeps the radius perpendicular to the tangent, and dS = 2x dx + 2y dy = 0 gives the slope dy/dx = −x/y.*
+*Figure: stepping along the circle keeps the radius perpendicular to the tangent, and $dS = 2x\,dx + 2y\,dy = 0$ gives the slope $\dfrac{dy}{dx} = -\dfrac{x}{y}$.*
 
 ## A second example
 
@@ -247,7 +247,7 @@ $$
 so
 
 $$
-\frac{dy}{dx} = \frac{1 - y^2\cos x}{2y\sin x} .
+\frac{dy}{dx} = \frac{1 - y^2\cos x}{2y\sin x} \qquad (y\sin x \neq 0).
 $$
 
 Note the result involves both $x$ and $y$. That is natural: a point on the curve is fixed by two coordinates, so the slope may well depend on both.
@@ -280,10 +280,10 @@ Note the result involves both $x$ and $y$. That is natural: a point on the curve
 > \frac{dy}{dx} = \frac{1}{e^y} .
 > $$
 >
-> But on the curve, $e^y$ is $x$ by definition. Therefore
+> But on the curve, $e^y$ is $x$ ($x>0$) by definition. Therefore
 >
 > $$
-> \frac{d}{dx}\ln x = \frac{1}{x} .
+> \frac{d}{dx}\ln x = \frac{1}{x} \qquad (x>0).
 > $$
 >
 > The derivation used only two facts: $e^y$ is its own derivative, and $\ln$ and $e$ are inverses. No extra knowledge about logarithms was needed.

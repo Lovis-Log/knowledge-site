@@ -9,7 +9,7 @@ tags: ["ai-coding", "saas", "workflow", "code-review", "deployment"]
 sources:
   - kind: "video"
     title: "The Ultimate Vibe Coding Tutorial for Beginners"
-    url: "https://www.youtube.com/watch?v=XLhdE-qV87E&t=3421s"
+    url: "https://www.youtube.com/watch?v=XLhdE-qV87E"
     author: "Codesistency"
     publishedAt: "2026-10-16"
 ---
@@ -307,7 +307,7 @@ AI 会自己写 `.env`、建表、接认证。遇到不确定的控制台界面�
 4. 把 product ID 与 token 写进 `.env`；
 5. 运行它给的命令获取 **webhook secret**，终端要保持运行；
 6. 删掉演示用的计费逻辑；
-7. 告诉 AI「四步都做完了」，让它完成接入。
+7. 告诉 AI「前面这些步骤都做完了」，让它完成接入。
 
 ### webhook 是什么
 
@@ -333,7 +333,7 @@ CodeRabbit 的 AI Deep Scan 不只扫描当前 PR，而是**整个代码库**，
 
 每条发现都能看到具体代码行，可以直接修复、生成工单、忽略，或者分享给 AI 与队友。
 
-> **误区：代码审查通过不等于安全**：AI 生成代码时不会主动考虑安全，尤其是你自己一边写一边改的时候，几乎不可能逐条检查 IDOR、授权绕过、XSS、注入这类问题；而 CodeRabbit 的 AI Deep Scan 不只扫当前 PR，而是覆盖整个代码库（含旧代码）并可定时执行。不依赖 AI 的自觉，也不依赖人的逐行检查，靠工具补上安全这一层。
+> **误区（代码审查通过不等于安全）**：AI 生成代码时不会主动考虑安全，尤其是你自己一边写一边改的时候，几乎不可能逐条检查 IDOR、授权绕过、XSS、注入这类问题；而 CodeRabbit 的 AI Deep Scan 不只扫当前 PR，而是覆盖整个代码库（含旧代码）并可定时执行。不依赖 AI 的自觉，也不依赖人的逐行检查，靠工具补上安全这一层。
 
 ## 法律页面
 

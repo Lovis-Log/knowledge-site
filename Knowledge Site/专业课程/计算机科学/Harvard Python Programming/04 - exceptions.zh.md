@@ -21,7 +21,7 @@ sources:
 
 ## 这一章在讲什么
 
-这是长视频的第 4 章，对应 CS50P 第 3 周（04:07:34–04:52:00），主题是**异常**。
+这是长视频的第 4 章，对应 CS50P 第 3 周，主题是**异常**。
 
 「异常」在日常英语里是「例外、特别」，在编程里恰恰相反：它指**出了错**。上一章末尾已经埋下伏笔——`while True` 要求用户输入正数，可如果用户输入的是 `cat` 呢？`int("cat")` 会直接崩溃，而这个崩溃发生在你写完代码很久之后，由别人触发。
 
@@ -77,7 +77,7 @@ ValueError: invalid literal for int() with base 10: 'cat'
 
 这类错误发生在运行时，因此可以在代码里提前布置处理逻辑。
 
-> **一句话总结：** 语法错误是「你写错了」，运行时错误是「世界没按你预想的方式运行」。
+> **关键结论**：语法错误是「你写错了」，运行时错误是「世界没按你预想的方式运行」。
 
 > **误区**：语法错误无法被捕获，必须改代码；运行时错误可以在代码里处理。
 
@@ -155,11 +155,11 @@ NameError: name 'x' is not defined
 
 `else` 正是为了解决这个问题：**只有 `try` 成功时才执行**。
 
-下图把这段代码的执行路径画成控制流：无异常时 `try` 成功后进入 `else` 并跳过 `except`；抛出 `ValueError` 时 `try` 中断、进入 `except` 并跳过 `else`。本章用 `while True` 或 `pass` 处理重试，`finally` 的必执行清理见第 6 章并在图中作为补充标出。
+下图把这段代码的执行路径画成控制流：无异常时 `try` 成功后进入 `else` 并跳过 `except`；抛出 `ValueError` 时 `try` 中断、进入 `except` 并跳过 `else`。本章用 `while True` 或 `pass` 处理重试，图中另将 `finally`（无论成功或异常都会执行的清理块）作为补充标出。
 
 ![Python try/except/else 控制流：try 块 x=int(input(...)) 若抛 ValueError 则进入 except 并跳过 else；无异常则进入 else 并跳过 except；补充 finally 无论成功或异常都会执行](/images/pro-cs-ai/cs50-py-exception-flow-zh.svg)
 
-*图：Python 的 try / except / else 控制流。抛出 ValueError 时进入 except 并跳过 else，无异常时进入 else 并跳过 except；finally 作为第 6 章补充标出。*
+*图：Python 的 try / except / else 控制流。抛出 ValueError 时进入 except 并跳过 else，无异常时进入 else 并跳过 except；`finally`（无论成功或异常均执行的清理块）作为补充标出。*
 
 > **关键结论**：`try` / `except` 把可能失败的代码与失败后的处理分开。
 

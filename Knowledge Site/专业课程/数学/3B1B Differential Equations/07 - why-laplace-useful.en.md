@@ -36,7 +36,7 @@ The Laplace transform answers all three at once.
 | --- | --- |
 | 0:00 | A driven oscillator simulation with an irregular start |
 | 0:52 | Three questions: the startup, the transition time, the steady amplitude |
-| 4:43 | Third property: the transform of a derivative is s times the transform, minus the initial value |
+| 4:43 | Third property: the transform of a derivative is $s$ times the transform, minus the initial value |
 | 6:13 | The driven oscillator: adding a cosine force |
 | 10:19 | The left side becomes a polynomial — the heart of the method |
 | 12:24 | Four roots of the denominator, in two groups |
@@ -154,7 +154,7 @@ Pushing a child on a swing is the right analogy: your pushes need not match the 
 
 For an explicit formula the work is routine if tedious.
 
-Knowing the four roots, split $X(s)$ into four terms whose denominators are $s-s_k$:
+Knowing the four roots (assuming they are distinct), split $X(s)$ into four terms whose denominators are $s-s_k$:
 
 $$
 X(s)=\frac{A_1}{s-s_1}+\frac{A_2}{s-s_2}+\frac{A_3}{s-s_3}+\frac{A_4}{s-s_4}.
@@ -195,12 +195,12 @@ This checks one function, but the seed is general: any combination of exponentia
 
 ### Second explanation: integration by parts
 
-From the definition,
+From the definition (for $\operatorname{Re}(s)$ large enough that $f(t)e^{-st}\to 0$ as $t\to\infty$),
 
 $$
-\mathcal{L}\{f'\}=\int_0^\infty f'(t)e^{-st}dt
+\mathcal{L}\{f'\}=\int_0^\infty f'(t)e^{-st}\,dt
 =\Big[f(t)e^{-st}\Big]_0^\infty
-+s\int_0^\infty f(t)e^{-st}dt
++s\int_0^\infty f(t)e^{-st}\,dt
 =sF(s)-f(0).
 $$
 
@@ -210,7 +210,7 @@ Short and tidy. But 3B1B's complaint is fair: the moment integration by parts ap
 
 The satisfying account needs the **inverse transform**: what happens when the result cannot be split into clean fractions, or when the original function is not a discrete sum of exponentials at all?
 
-That is the next lecture, which introduces contour integrals and reinvents the transform from the wish to have a rule turning differentiation into multiplication.
+That is the topic planned for the third part of the Laplace trilogy, which introduces contour integrals and reinvents the transform from the wish to have a rule turning differentiation into multiplication.
 
 > **Pitfall**: Poles farther left decay faster while imaginary-axis poles do not decay; the four denominator roots come from the spring itself (left half-plane, transient) and from the forcing (imaginary axis, steady state)—do not merge the two.
 
@@ -250,4 +250,4 @@ That is the next lecture, which introduces contour integrals and reinvents the t
 
 ## How it connects
 
-This lecture puts the transform to work and leaves one visible gap: inversion is convenient only when the result splits into clean fractions. What if it does not? The next lecture closes that gap, reinventing the transform from the wish to turn differentiation into multiplication, introducing contour integrals, and relating the whole construction to the Fourier transform and its inversion. With that, the main arc on differential equations is complete, and the final lecture generalizes exponentials to matrices to give a unified view of linear systems.
+This lecture puts the transform to work and leaves one visible gap: inversion is convenient only when the result splits into clean fractions. What if it does not? The planned continuation of the Laplace trilogy closes that gap with contour-integral inversion and its link to the Fourier transform; in this book's final chapter, we instead generalize exponentials to matrices to return to a unified view of linear systems.

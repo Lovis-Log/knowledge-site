@@ -157,7 +157,7 @@ $$
 
 It is always symmetric, because mixed partials do not depend on the order of differentiation: $f_{xy}=f_{yx}$.
 
-For $f(x,y)=2x^2+12xy+20y^2$, the Hessian is exactly $A$. The gradient vanishes at the origin and the Hessian is positive definite, so the origin is a strict minimum.
+For $f(x,y)=2x^2+12xy+20y^2$, the Hessian is $2A=\begin{bmatrix}4&12\\12&40\end{bmatrix}$ (it equals $A$ itself for $\dfrac{1}{2}x^{\mathsf T}Ax=x^2+6xy+10y^2$). The gradient vanishes at the origin and the Hessian is positive definite, so the origin is a strict minimum.
 
 In two variables this becomes the familiar test
 
@@ -298,4 +298,4 @@ A larger eigenvalue means a steeper direction, hence a shorter semi-axis.
 
 ## How this connects to the course
 
-The previous lecture diagonalized symmetric matrices. This one unifies symmetry, positive definiteness, quadratic forms, and minima. The next lecture first finishes positive definiteness with inverses, sums, and the least-squares matrix $A^{\mathsf T}A$, then turns to similar matrices and Jordan form.
+Lecture 25 diagonalized symmetric matrices. This one unifies symmetry, positive definiteness, quadratic forms, and minima. The next lecture first finishes positive definiteness with inverses, sums, and the least-squares matrix $A^{\mathsf T}A$, then turns to similar matrices and Jordan form.

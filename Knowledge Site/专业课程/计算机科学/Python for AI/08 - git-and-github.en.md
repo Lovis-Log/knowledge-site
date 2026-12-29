@@ -22,7 +22,7 @@ sources:
 
 Writing code raises two questions: how do you get back to a working version after breaking something, and how do you hand the code to someone else. Git answers the first; GitHub answers the second. This chapter covers the part used every day — roughly 80–90% of what you need — and leaves the rest to a cheat sheet.
 
-This is chapter 8 of the long course, covering 4:10:04–4:44:33.
+This is chapter 8 of the long course.
 
 ## Timeline
 
@@ -193,7 +193,7 @@ With GitHub Copilot installed, commit messages can be generated from the diff �
 
 - Six core words: repository, staging, commit, push, pull, clone.
 - One-time setup: install, `user.name`/`user.email`, `gh auth login`.
-- Five commands push a project: `init`, `add`, `commit`, `branch -M main`, `remote add` plus `push -u`.
+- Six commands push a project: `init`, `add`, `commit`, `branch -M main`, `remote add`, `push -u`.
 - `.gitignore` must exclude the virtual environment, caches and `.env`.
 
 ## Comprehension check
@@ -231,4 +231,4 @@ With GitHub Copilot installed, commit messages can be generated from the diff �
 
 ## How it connects
 
-The previous chapter organized code with classes; this one adds version history and a remote backup. The next chapter covers the other two everyday essentials: `.env` to move secrets out of the code, Ruff to standardize style, and uv to replace pip for dependency management. Together the three chapters form a project skeleton you can hand to a client.
+The previous chapter organized code with classes; this one adds version history and a remote backup. The next chapter covers the other three everyday essentials: `.env` to move secrets out of the code, Ruff to standardize style, and uv to replace pip for dependency management. Together the three chapters form a project skeleton you can hand to a client.

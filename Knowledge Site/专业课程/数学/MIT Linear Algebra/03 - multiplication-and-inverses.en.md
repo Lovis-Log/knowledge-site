@@ -129,7 +129,7 @@ A_{21}B_{11}+A_{22}B_{21} & A_{21}B_{12}+A_{22}B_{22}
 \end{bmatrix}.
 $$
 
-The rule is the usual one with scalars replaced by blocks. All five routes agree.
+The rule is the usual one with scalars replaced by blocks, provided the column partition of $A$ matches the row partition of $B$ so that every block product $A_{ik}B_{kj}$ is defined. All five routes agree.
 
 ## Inverses: the central question for square matrices
 
@@ -141,7 +141,7 @@ $$
 A^{-1}A=I,
 $$
 
-then $A$ is invertible, or nonsingular. For square matrices there is a non-obvious fact: **a left inverse is also a right inverse**, so $A^{-1}A=I$ implies $AA^{-1}=I$. For rectangular matrices this fails, simply because the shapes do not allow it.
+then $A$ is invertible, or nonsingular. For square matrices there is a non-obvious fact: **a left inverse is also a right inverse**, so $A^{-1}A=I$ implies $AA^{-1}=I$. For rectangular matrices this fails: if $m>n$, $A$ may have an $n\times m$ left inverse with $BA=I_n$, yet the $m\times m$ product $AB$ has columns lying in the span of the $n$ columns of $A$ (at most $n$-dimensional) and can never equal $I_m$.
 
 ### Singular matrices: columns that combine to zero
 

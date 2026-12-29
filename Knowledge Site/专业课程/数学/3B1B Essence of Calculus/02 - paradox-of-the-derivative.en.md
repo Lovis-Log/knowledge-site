@@ -214,4 +214,4 @@ So the car has always been moving, just extremely slowly. Treating its motion as
 
 **5. Why does taking the limit make the computation simpler rather than harder?**
 
-> **Reference answer**: at a fixed $dt$, the expression for $\dfrac{ds}{dt}$ keeps every order — $12 + 6dt + dt^2$ — because each term contributes. After the limit, every term containing a positive power of $dt$ vanishes, leaving only the $dt$-independent part. The limit collapses the infinitely many possible choices of $dt$ into a single definite number, and legally discards whatever varied with $dt$. That is why every derivative formula later in the series can be written in such compact form.
+> **Reference answer**: at a fixed $dt$, the expression for $\dfrac{ds}{dt}$ keeps every order — $12 + 6\,dt + dt^2$ — because each term contributes. After the limit, every term containing a positive power of $dt$ vanishes, leaving only the $dt$-independent part. The limit collapses the infinitely many possible choices of $dt$ into a single definite number, and legally discards whatever varied with $dt$. That is why every derivative formula later in the series can be written in such compact form.

@@ -124,7 +124,7 @@ To see what is actually going on, write the equation down properly.
 > \ddot\theta = -\frac{g}{L}\sin\theta.
 > $$
 >
-> A quick sanity check: at $\theta = 0$, $\sin\theta = 0$, so there is no tangential acceleration at the bottom of the swing; at $\theta = 90°$, $\sin\theta = 1$, and the acceleration matches free fall. Both check out.
+> A quick sanity check: at $\theta = 0$, $\sin\theta = 0$, so there is no tangential acceleration at the bottom of the swing; at $\theta = \dfrac{\pi}{2}$ ($90^\circ$), $\sin\theta = 1$, and the acceleration matches free fall. Both check out.
 
 ### Adding damping
 
@@ -134,7 +134,7 @@ $$
 \ddot\theta = -\frac{g}{L}\sin\theta - \mu\dot\theta,
 $$
 
-where $\mu$ bundles air resistance, friction, and anything else that drains energy from the pendulum.
+where $\mu > 0$ bundles air resistance, friction, and anything else that drains energy from the pendulum.
 
 This equation rewards a second look. At first glance you might assume the $\sin$ in the equation produces the sine-shaped swing; the truth is the opposite — **the presence of that $\sin$ is exactly why real pendulums do not swing as sine waves**. In the equation, $\sin$ is a function applied to $\theta$; in the textbook approximation, $\theta$ is the output of a sine.
 
@@ -156,7 +156,7 @@ The state of the pendulum is fully described by two numbers: the angle $\theta$ 
 
 Know the initial angle and angular velocity, and the future evolution is fixed.
 
-These diagrams take some getting used to. The inward spiral in the phase portrait is a typical trajectory for the damped pendulum: at the start $\theta$ decreases while $\dot\theta$ (the vertical coordinate) grows more negative, which makes sense — the bob moves fastest as it swings left toward the bottom. One easy confusion to flag: the bob's physical velocity points left, but in this space the magnitude of velocity is always carried by the vertical axis.
+These diagrams take some getting used to. The inward spiral in the phase portrait is a typical trajectory for the damped pendulum: at the start $\theta$ decreases while $\dot\theta$ (the vertical coordinate) grows more negative, which makes sense — the bob moves fastest as it swings left toward the bottom. One easy confusion to flag: the bob's physical velocity points left, but in this space both the magnitude and the sign (direction) of the angular velocity are always carried by the vertical axis.
 
 It also helps to remember that the state space is abstract, distinct from the physical space where the pendulum swings.
 
@@ -215,7 +215,7 @@ James Gleick, in *Chaos*, calls phase space "one of the most powerful inventions
 
 ### Fixed points and stability
 
-The origin corresponds to the pendulum hanging still; the point at $\theta = \pi$ corresponds to it balanced perfectly upright. Both are **fixed points** — states that stay put.
+The origin $(0, 0)$ corresponds to the pendulum hanging still; the point $(\pi, 0)$ corresponds to it balanced perfectly upright (and because $\theta$ is periodic modulo $2\pi$, these two equilibria repeat periodically at $(2k\pi, 0)$ and $((2k+1)\pi, 0)$). Both are **fixed points** — states that stay put.
 
 The natural question is whether they are stable: nudge the system slightly, and does it drift back toward the fixed point or away from it?
 
@@ -232,10 +232,10 @@ $$
 Your sweetheart is the exact opposite, drawn to you when you seem uninterested and turned off once you seem too keen:
 
 $$
-\dot J = -bR.
+\dot J = -bR,
 $$
 
-The phase portrait looks very much like the central region of the pendulum's phase portrait: the two of you cycle endlessly between affection and repulsion. Calling your feelings pendulum swings would not just be a metaphor; it would be mathematically verified.
+with constants $a, b > 0$. The phase portrait looks very much like the central region of the pendulum's phase portrait: the two of you cycle endlessly between affection and repulsion. Calling your feelings pendulum swings would not just be a metaphor; it would be mathematically verified.
 
 Add one more term — they pull back when they notice they are falling too hard, say out of a fear of being made vulnerable — and that plays the role of friction in the pendulum. The pair of you are then destined for an inward spiral toward mutual ambivalence.
 

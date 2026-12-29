@@ -188,7 +188,7 @@ The matrix $A$ in the opening example equals $\pi M$. Setting $t=\pi$ in $e^{Mt}
 
 The example is perfectly isomorphic to imaginary exponents.
 
-The whole Romeo and Juliet system could be packaged into a single complex number whose rate of change is $i$ times itself, since multiplying by $i$ is also a 90-degree rotation. The same analytic and geometric reasoning would produce "e^{it} describes rotation".
+The whole Romeo and Juliet system could be packaged into a single complex number whose rate of change is $i$ times itself, since multiplying by $i$ is also a 90-degree rotation. The same analytic and geometric reasoning would produce "$e^{it}$ describes rotation".
 
 The pattern recurs across mathematics and physics: quaternions, many matrices in quantum mechanics. The general picture is:
 
@@ -216,7 +216,7 @@ $$
 M=\begin{bmatrix}0.6 & 1\\ 1 & 0.6\end{bmatrix}.
 $$
 
-This matrix has one positive and one negative eigenvalue. Along one diagonal the feelings feed each other and both run to infinity; along the other they cancel and decay to zero.
+This matrix has one positive eigenvalue $\lambda_1=1.6$ (along $(1,1)$) and one negative eigenvalue $\lambda_2=-0.4$ (along $(1,-1)$). Along the main diagonal the feelings feed each other and both run to infinity; along the anti-diagonal they cancel and decay to zero.
 
 So even without computing the exponential, the outcome is predictable: $e^{Mt}$ should stretch along one direction and squeeze along the other, ever more extremely as $t$ grows.
 
@@ -240,7 +240,7 @@ So even without computing the exponential, the outcome is predictable: $e^{Mt}$ 
 > \dot{\mathbf x}=M\left(I+Mt+\frac{M^2t^2}{2!}+\cdots\right)\mathbf x_0=M\mathbf x .
 > $$
 >
-> So it does satisfy the equation. (Convergence is the detail swept under the rug, but the main idea is here.)
+> So it does satisfy the equation, and at $t=0$ we have $\mathbf x(0)=I\mathbf x_0=\mathbf x_0$, matching the initial condition. (Since $\|M^n t^n\|\le\|M\|^n|t|^n$ for any square matrix, the power series converges absolutely for all $t$, rigorously justifying term-by-term differentiation.)
 
 > **Pitfall**: $e^{Mt}$ is defined only for square matrices because powers $M^k$ are required, and it is not the entrywise exponential. For a 90-degree rotation the series reduces to $\cos$ and $\sin$ because $M^4=I$ cycles the powers.
 

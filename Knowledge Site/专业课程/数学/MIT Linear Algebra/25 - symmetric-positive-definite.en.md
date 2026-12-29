@@ -120,7 +120,7 @@ Each $q_iq_i^T$ is the projection onto the line through $q_i$, since $q_i$ is a 
 >
 > Hence $\lambda=\bar\lambda$, which means $\lambda$ is real.
 >
-> ### The complex generalization
+> **The complex generalization**:
 >
 > For a complex matrix, transposition must be paired with conjugation. Define the **Hermitian transpose**
 >
@@ -133,7 +133,7 @@ Each $q_iq_i^T$ is the projection onto the line through $q_i$, since $q_i$ is a 
 
 ## Pivots and eigenvalues have the same signs
 
-This is special to symmetric matrices: **the number of positive pivots equals the number of positive eigenvalues**.
+This is special to symmetric matrices: **when no row exchanges are needed (so $A=LDL^T$), the number of positive pivots equals the number of positive eigenvalues**.
 
 It does not say pivots equal eigenvalues. For a $2\times2$ matrix the pivots are $a$ and $\dfrac{\det A}{a}$, while the eigenvalues are roots of a quadratic and usually irrational.
 

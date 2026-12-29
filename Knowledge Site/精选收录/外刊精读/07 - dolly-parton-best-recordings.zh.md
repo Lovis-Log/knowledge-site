@@ -100,7 +100,7 @@ sources:
 | **land on a list** | [2] "Landing on multiple lists that rank the greatest songs" | 上榜、被列入榜单；land on 也可指「落在」 | 写作 | *The album landed on several year-end lists.* 这张专辑进入多个年终榜单。 |
 | **get something out of one's head** | [6] "impossible to get the earworm out of your head" | 把……从脑中赶走、忘掉；否定式才表示挥之不去 | 口语 | *I can't get that tune out of my head.* 那支曲子在我脑子里挥之不去。 |
 | **a bona fide** | [6] "a bona fide karaoke staple" | 名副其实的、真正的；置于名词前 | 写作 | *She is a bona fide expert in the field.* 她是该领域名副其实的专家。 |
-| **strike a chord with** | [9] "she would strike a chord with a song" | 引起共鸣；后接人 | 写作 | *The speech struck a chord with younger voters.* 这番话引起了年轻选民的共鸣。 |
+| **strike a chord with** | [9] "she would strike a chord with a song" | 引起共鸣；后接人表「引起某人共鸣」（原句 with a song 表「凭借一首歌引起共鸣」） | 写作 | *The speech struck a chord with younger voters.* 这番话引起了年轻选民的共鸣。 |
 | **flip the narrative** | [9] "she flips the narrative" | 反转叙事、把视角倒过来 | 写作 | *The novel flips the narrative by telling the story from the child's side.* 这部小说从孩子的视角讲述，反转了叙事。 |
 | **peter out** | [10] "Most artists slow down, peter out, sell out" | 逐渐消失、无疾而终 | 写作 | *Interest in the campaign petered out after a month.* 这场运动的热度一个月后就消退了。 |
 | **put one's own mark on** | [10] "had to put her own mark on the project" | 在……上留下自己的印记 | 写作 | *The new director put her own mark on the production.* 新导演在这部作品上留下了自己的印记。 |

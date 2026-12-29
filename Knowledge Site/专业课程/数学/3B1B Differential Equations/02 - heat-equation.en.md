@@ -39,7 +39,7 @@ Step four is the heart of it. The equation is not handed down; it is the continu
 | 5:14 | The partial in $x$: how fast temperature changes along the rod |
 | 5:34 | The partial in $t$: how fast one point changes with time |
 | 6:52 | The heat equation: $\partial_t T$ proportional to $\partial_x^2 T$ |
-| 8:18 | The core intuition: hotter than the neighbours' average means warming |
+| 8:18 | The core intuition: warmer neighbours mean warming, cooler neighbours mean cooling |
 | 10:54 | The second difference measures departure from the neighbours' average |
 | 11:29 | Continuum limit: second difference becomes second derivative |
 | 14:31 | Higher dimensions and the Laplacian |
@@ -86,7 +86,7 @@ $$
 = \alpha\,\frac{\partial^2 T}{\partial x^2}.
 $$
 
-In words: **the rate at which temperature changes in time is proportional to its second partial derivative in space.**
+In words: **the rate at which temperature changes in time is proportional to its second partial derivative in space**, where the constant $\alpha > 0$ is the thermal diffusivity controlling how fast heat spreads through the material.
 
 The high-level intuition is that where the temperature profile curves, it tends to change faster in the direction of that curvature. Because the rule is written with partial derivatives, it is called a partial differential equation.
 
@@ -112,31 +112,31 @@ Positive means warming, negative means cooling, and the larger the difference th
 
 ### The second difference
 
-> **Derivation**: To move toward derivatives, rewrite the right-hand side, factoring out $\dfrac12$:
+> **Derivation**: To move toward derivatives, rewrite the right-hand side by factoring out $\dfrac12$ and grouping consecutive differences along $+x$:
 >
 > $$
 > \frac{T_1+T_3}{2}-T_2
-> =\frac{1}{2}\Big[(T_1-T_2)+(T_3-T_2)\Big].
+> =\frac{1}{2}\Big[(T_3-T_2)-(T_2-T_1)\Big].
 > $$
 >
-> The two forms agree: the top has half of $T_1$, and the bottom's two minus signs make the $T_1$ coefficient $+\dfrac12$; likewise for $T_3$; and the bottom's $-T_2$ appears twice, so half of it is the single $-T_2$ on top.
+> The two sides agree: the right-hand side has $\dfrac12 T_3$, the two minus signs on $-(-T_1)$ give $+\dfrac12 T_1$, and $-T_2$ appears twice so half of it is the single $-T_2$ on the left.
 >
-> The point of rewriting is that it edges closer to the language of derivatives. Name the two gaps
+> The point of rewriting is that it directly mirrors the language of difference quotients. Name the two consecutive first differences moving right along the rod:
 >
 > $$
-> \Delta_1 = T_1-T_2,\qquad \Delta_2 = T_3-T_2 ,
+> \Delta_1 = T_2-T_1,\qquad \Delta_2 = T_3-T_2 ,
 > $$
 >
 > so that
 >
 > $$
-> \frac{dT_2}{dt}\propto \frac{1}{2}\left(\Delta_1+\Delta_2\right).
+> \frac{dT_2}{dt}\propto \frac{1}{2}\left(\Delta_2-\Delta_1\right).
 > $$
 >
-> The perspective has shifted: instead of "neighbours' average versus itself", it is now a combination of two first differences. Add them:
+> The perspective has shifted: instead of "neighbours' average versus itself", it is now **the difference of two consecutive first differences** (how the slope changes). Expanding gives
 >
 > $$
-> \Delta_1+\Delta_2 = (T_1-T_2)+(T_3-T_2) = T_1-2T_2+T_3,
+> \Delta_2-\Delta_1 = (T_3-T_2)-(T_2-T_1) = T_1-2T_2+T_3,
 > $$
 >
 > which is exactly twice "neighbours' average minus itself". This quantity is the **second difference**, written $\Delta\Delta T$.
@@ -153,7 +153,7 @@ Positive means warming, negative means cooling, and the larger the difference th
 
 Push the discrete picture to the continuum: the analogue of the second difference is the second derivative.
 
-Shrink the step to zero. Absolute differences also go to zero, so calculus stops talking about absolute differences and talks about **rates**: how much temperature changes per unit distance. And remember there are two rates at play — change in time and change along the rod.
+Shrink the grid spacing $\Delta x$ to zero. Absolute differences also go to zero, so calculus stops talking about absolute differences and talks about **rates**: dividing each first difference by $\Delta x$ approximates the slope, and dividing their difference by $\Delta x$ again yields $\dfrac{T_1-2T_2+T_3}{(\Delta x)^2}$, which tends to the second partial derivative as $\Delta x \to 0$ (absorbing constant factors into $\alpha$). And remember there are two rates at play — change in time and change along the rod.
 
 The core intuition is unchanged from the discrete case: to know how a point differs from its neighbours, look not just at how the function changes from point to point, but at how that rate of change itself changes.
 
@@ -171,7 +171,7 @@ Sketching three neighbouring temperatures on the rod makes the sign of "neighbou
 
 ![Discrete rod with three neighbouring points T₁, T₂, T₃: when the neighbours' average (T₁+T₃)/2 lies above T₂, ΔT > 0 and the middle point warms; the two lower panels contrast a concave-down curve (neighbours' average below the middle point, ∂²T/∂x² < 0, cooling) with a concave-up curve (neighbours' average above the middle point, ∂²T/∂x² > 0, warming)](/images/pro-math/3b1b-de-heat-stencil-en.svg)
 
-*Figure: how the sign of (T₁+T₃)/2 − T₂ and of ∂²T/∂x² decides whether a point warms or cools.*
+*Figure: how the sign of $\dfrac{T_1+T_3}{2} - T_2$ and of $\dfrac{\partial^2 T}{\partial x^2}$ decides whether a point warms or cools.*
 
 Now the heat equation reads naturally: curved regions move in the direction of their curvature, so **bumps get flattened and dips get filled**. But there is something more satisfying than that slogan — the PDE falls out almost mechanically from the rule that every point drifts toward its neighbours' average.
 
@@ -221,7 +221,7 @@ It is the multivariable version of the second derivative, and the intuition carr
 
 **2. Explain the difference between $\dfrac{\partial T}{\partial x}$ and $\dfrac{\partial T}{\partial t}$, and why each is only partial information.**
 
-> **Reference answer**: $\dfrac{\partial T}{\partial x}$ holds time fixed and looks along the rod, measuring how much temperature changes over a small step in space. $\dfrac{\partial T}{\partial t}$ holds position fixed and looks along time, measuring how fast one point changes. Both are slopes of the same surface sliced in one direction; neither determines the surface by itself, which is why they are called partial derivatives.
+> **Reference answer**: $\dfrac{\partial T}{\partial x}$ holds time fixed and looks along the rod, measuring how much temperature changes over a small step in space. $\dfrac{\partial T}{\partial t}$ holds position fixed and looks along time, measuring how fast one point changes. Both are slopes of the same surface sliced in one direction; each captures variation along only one coordinate (and even together at a single point they fix only the tangent plane, not the curved surface), which is why they are called partial derivatives.
 
 **3. Three neighbouring points have temperatures $T_1=10$, $T_2=6$, $T_3=10$. Does the middle point warm or cool? What if $T_1=2$, $T_2=6$, $T_3=10$?**
 

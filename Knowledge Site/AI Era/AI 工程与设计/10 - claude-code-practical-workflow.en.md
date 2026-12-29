@@ -31,6 +31,7 @@ His claim is that most people get generic output not because the model is weak b
 Scope first: the feature descriptions below follow the video's demo (recorded around November 2026). Claude Code's entry points, plan mode, and skill folder/file conventions can change between versions. The video is also promotional: the paid community and free goal skill the author promotes are his own offerings with their own terms, not part of Claude. These notes take the method and do not treat the video's speed numbers as promises.
 
 ![Five-step workflow from context and plan through brief and build to a skill, with a dashed loop back to the next run](/images/claude-code-practical-workflow/claude-code-workflow-loop.svg)
+
 *Figure. How one successful run becomes the starting point for the next; the skill carries what worked back to the start of the loop.*
 
 ## Timeline
@@ -167,7 +168,7 @@ Pulled together, the video's judgments make a decision table:
 
 This table is not in the video; it collects judgments scattered across the talk. The thresholds (such as "three or more steps") are the author's experience, not hard rules.
 
-> **Pitfall: Pitfalls and limits**
+> **Pitfall: Operational traps and limits**
 >
 > - **Using Claude Code as a chat box.** A one-sentence goal buys one-sentence depth. The point is not a magic prompt but the pipeline: context, plan, goal, skill.
 > - **Packing everything into `CLAUDE.md`.** A longer file dilutes the important parts and carries stale information. Use an index plus single-topic files, and let Claude load only the relevant slice.

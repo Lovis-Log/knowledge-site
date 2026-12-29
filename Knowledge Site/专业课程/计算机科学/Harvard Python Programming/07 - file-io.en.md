@@ -14,7 +14,7 @@ sources:
     publishedAt: 2023-05-01
 ---
 
-This is chapter 7 of the long video (about 16 hours), corresponding to CS50P lecture 6, "File I/O", covering 7:00:32–8:32:47. Everything before this chapter kept data in variables and lists, which vanish when the program exits. This chapter puts data on disk: plain text first, then CSV, and finally a binary image.
+This is chapter 7 of the long video (about 16 hours), corresponding to CS50P lecture 6, "File I/O". Everything before this chapter kept data in variables and lists, which vanish when the program exits. This chapter puts data on disk: plain text first, then CSV, and finally a binary image.
 
 ## The core problem
 
@@ -203,20 +203,19 @@ for student in sorted(students, key=lambda student: student["name"]):
 
 `key` takes a function; `sorted` calls it on each element and compares the return values. Here a lambda stands in for `def get_name(student): return student["name"]`, since the function is used once and needs no name.
 
-Note the quoting: the f-string uses double quotes outside, so dictionary keys use single quotes inside — `{student['name']}`. Using double quotes on both sides confuses the parser.
+Note the quoting: the f-string uses double quotes outside, so dictionary keys use single quotes inside — `{student['name']}`. Before Python 3.12, reusing double quotes inside raised a syntax error; even in 3.12+, mixing single and double quotes remains clearer.
 
 ### Where hand-written parsing breaks
 
-Change the column from house to home:
+Change the column from house to home (still without a header row, and quoting the address containing a comma per CSV rules):
 
 ```
-name,home
-Harry,Number Four, Privet Drive
+Harry,"Number Four, Privet Drive"
 Ron,The Burrow
 Draco,Malfoy Manor
 ```
 
-The program fails immediately:
+Running the hand-written `split(",")` parser from above fails immediately:
 
 ```
 ValueError: too many values to unpack (expected 2)
@@ -224,7 +223,7 @@ ValueError: too many values to unpack (expected 2)
 
 The comma inside `Number Four, Privet Drive` is treated as a field separator, so `split` produces three pieces while two variables wait for them.
 
-Workarounds are all fragile: switch to a pipe character and the data will eventually contain a pipe; quote fields containing commas and the parser must then learn that "a comma inside quotes is not a separator". At this point the conclusion is: **this is a solved problem — use the standard library**.
+Workarounds are all fragile: switch to a pipe character and the data will eventually contain a pipe; even after quoting fields that contain commas, a bare `split(",")` still ignores quotes, so your parser would have to learn that "a comma inside quotes is not a separator". At this point the conclusion is: **this is a solved problem — use the standard library**.
 
 ## The `csv` module
 
@@ -240,7 +239,7 @@ with open("students.csv") as file:
         students.append({"name": name, "home": home})
 ```
 
-`reader` yields each row as a list of fields, handling quotes, commas and line endings correctly. Unpacking still works.
+`reader` yields each row as a list of fields, handling quotes, commas and line endings correctly (provided fields containing commas are properly quoted in the CSV, as in `Harry,"Number Four, Privet Drive"`). Unpacking still works.
 
 ### `csv.DictReader`
 
@@ -248,7 +247,7 @@ Add a header row:
 
 ```
 name,home
-Harry,Number Four, Privet Drive
+Harry,"Number Four, Privet Drive"
 ```
 
 ```python

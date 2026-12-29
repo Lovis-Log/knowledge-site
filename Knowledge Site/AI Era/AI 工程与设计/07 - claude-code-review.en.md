@@ -105,9 +105,9 @@ The last layer is fast detection and fast undo. Flags turn off without a deploy;
 
 The article is explicit about what does not exist yet: there are no circuit breakers that automatically tighten approval when revert or incident numbers move, and engineers want them before more code moves to zero-human merges. It also preserves a colleague's observation: slowing down does lower your error rate, but mostly because you are doing less of everything.
 
-## Three metrics that should not be conflated
+## Four metrics that should not be conflated
 
-> **Pitfall: Do not conflate the three metrics**
+> **Pitfall: Do not conflate the four metrics**
 >
 > | Metric | The question it answers | What the article reports | Common misreading |
 > | --- | --- | --- | --- |

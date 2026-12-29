@@ -21,7 +21,7 @@ sources:
 
 ## What this chapter covers
 
-This is chapter 3 of the long video, covering CS50P week 2 (02:46:38–04:07:34) and the subject of **loops**.
+This is chapter 3 of the long video, covering CS50P week 2 and the subject of **loops**.
 
 The starting point is a small defect: to make a cat meow three times, the simplest thing is three lines of `print("meow")`. It runs, but ask for fifty meows, five hundred, or a change from "meow" to "woof", and the code collapses. Loops exist to handle this entire class of problem: doing the same thing repeatedly.
 
@@ -165,7 +165,7 @@ This prints three lines. `"meow\n"` is one unit including its newline; multiplyi
 
 The line is short, but less readable than a loop. The lecture's stance: **it works, but do not sacrifice readability for cleverness.**
 
-Loops express repetition as iteration; recursion expresses it through function calls. Step through the call stack of $factorial(n)$ below to watch frames push and multiply back after the base case, and compare with an equivalent `for` loop.
+Loops express repetition as iteration; recursion expresses it through function calls. Step through the call stack of `factorial(n)` below to watch frames push and multiply back after the base case, and compare with an equivalent `for` loop.
 
 ```interactive
 scene: recursion-stack

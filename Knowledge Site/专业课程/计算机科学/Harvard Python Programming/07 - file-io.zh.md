@@ -5,7 +5,7 @@ summary: "内存随程序退出而清空，文件让数据留下来。本章从�
 updatedAt: 2026-12-26
 content_type: video-course
 categories: [computer-science]
-tags: [python, file-io, csv, pillow, pathlib]
+tags: [python, file-io, csv, pillow]
 sources:
   - kind: video
     title: "Harvard CS50’s Introduction to Programming with Python（第 7 章）"
@@ -14,7 +14,7 @@ sources:
     publishedAt: 2023-05-01
 ---
 
-这是长视频（约 16 小时）的第 7 章，对应 CS50P 第 6 次讲座「File I/O」，时间区间 7:00:32–8:32:47。前六章的程序把数据放在变量和列表里，程序一退出就全没了。这一章让数据落到磁盘上：先处理纯文本，再处理 CSV，最后碰一次二进制图片。
+这是长视频（约 16 小时）的第 7 章，对应 CS50P 第 6 次讲座「File I/O」。前六章的程序把数据放在变量和列表里，程序一退出就全没了。这一章让数据落到磁盘上：先处理纯文本，再处理 CSV，最后碰一次二进制图片。
 
 ## 核心问题
 
@@ -206,20 +206,19 @@ for student in sorted(students, key=lambda student: student["name"]):
 
 `key` 接受一个函数，`sorted` 会对每个元素调用它，用返回值比较大小。这里用 `lambda` 写匿名函数，等价于先定义 `def get_name(student): return student["name"]`，只是不需要名字。
 
-注意 f-string 外层是双引号，字典键用单引号：`{student['name']}`。如果内外都用双引号，Python 会分不清边界。
+注意 f-string 外层是双引号，字典键用单引号：`{student['name']}`。在 Python 3.12 之前内外都用双引号会直接报语法错误；即便在 3.12+ 允许复用引号，内外区分依然更易读。
 
 ### 手写解析的崩溃点
 
-把 home 从学院改成家庭住址：
+把 home 从学院改成家庭住址（此时仍无表头，按 CSV 规范给含逗号的地址加上双引号）：
 
 ```
-name,home
-Harry,Number Four, Privet Drive
+Harry,"Number Four, Privet Drive"
 Ron,The Burrow
 Draco,Malfoy Manor
 ```
 
-运行立刻报错：
+如果仍用上一节的手写 `split(",")`，运行立刻报错：
 
 ```
 ValueError: too many values to unpack (expected 2)
@@ -227,7 +226,7 @@ ValueError: too many values to unpack (expected 2)
 
 `Number Four, Privet Drive` 里的逗号被当成了字段分隔符，`split` 切出三段，两个变量接不住。
 
-绕开的办法都不可靠：换成竖线，数据里迟早出现竖线；给含逗号的字段加引号，解析代码就要自己处理「引号内的逗号不算分隔符」。到这一步应该意识到：**这是一个已经被解决过无数次的问题，应该用标准库**。
+绕开的办法都不可靠：换成竖线，数据里迟早出现竖线；给含逗号的字段加引号后，手写 `split` 仍然不懂引号规则，解析代码就要自己处理「引号内的逗号不算分隔符」。到这一步应该意识到：**这是一个已经被解决过无数次的问题，应该用标准库**。
 
 ## `csv` 模块
 
@@ -243,7 +242,7 @@ with open("students.csv") as file:
         students.append({"name": name, "home": home})
 ```
 
-`reader` 逐行返回字段列表，并正确处理引号、逗号、换行。仍可用解包。
+`reader` 逐行返回字段列表，并正确处理引号、逗号、换行（前提是含逗号的字段在 CSV 中按规范用双引号包裹，如 `Harry,"Number Four, Privet Drive"`）。仍可用解包。
 
 ### `csv.DictReader`
 
@@ -251,7 +250,7 @@ with open("students.csv") as file:
 
 ```
 name,home
-Harry,Number Four, Privet Drive
+Harry,"Number Four, Privet Drive"
 ```
 
 ```python

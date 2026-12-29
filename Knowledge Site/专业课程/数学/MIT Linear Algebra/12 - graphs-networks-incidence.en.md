@@ -78,7 +78,7 @@ $$
 
 If $x_i$ is the potential at node $i$, then $A\mathbf{x}$ is exactly the **potential difference across each edge**.
 
-Setting $A\mathbf{x}=\mathbf{0}$ forces every difference to vanish. The constant vector $(1,1,1,1)$ works, and so does any constant vector. Hence
+Setting $A\mathbf{x}=\mathbf{0}$ forces every difference to vanish. The constant vector $(1,1,1,1)$ works, and so does any constant vector; because the graph is connected, there are no other solutions. Hence
 
 $$
 N(A)=\operatorname{span}\{(1,1,1,1)\},\qquad \dim N(A)=1.

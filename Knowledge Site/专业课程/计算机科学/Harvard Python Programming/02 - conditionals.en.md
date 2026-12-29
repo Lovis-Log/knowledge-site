@@ -21,7 +21,7 @@ sources:
 
 ## What this chapter covers
 
-This is chapter 2 of the long video, covering CS50P week 1 (01:50:39–02:46:38) and the subject of **conditionals**.
+This is chapter 2 of the long video, covering CS50P week 1 and the subject of **conditionals**.
 
 Functions and variables, from the previous chapter, let a program run straight down a single path. Conditionals add forks: depending on whether a question is true or false, a different block of code runs. The chapter starts with comparison operators and boolean expressions, then rebuilds the same program three times with `if`, `elif` and `else`, comparing their control-flow diagrams. It then tightens conditions with `and`, `or` and chained comparisons, writes `is_even` using modulo and boolean return values, and finishes with `match` / `case`.
 
@@ -196,7 +196,7 @@ else:
 
 One question per branch, and the code reads the way a person decides.
 
-> **Trap:** this only works with `elif`. Replace them with independent `if`s and a score of 95 satisfies `>= 90`, `>= 80`, `>= 70` and `>= 60`, printing four lines. **Mutual exclusion comes from the reasoning you did, not automatically from the syntax.**
+> **Pitfall**: This only works with `elif`. Replace them with independent `if`s and a score of 95 satisfies `>= 90`, `>= 80`, `>= 70` and `>= 60`, printing four lines. **Mutual exclusion comes from the reasoning you did, not automatically from the syntax.**
 
 ## Parity: the boolean type and custom functions
 

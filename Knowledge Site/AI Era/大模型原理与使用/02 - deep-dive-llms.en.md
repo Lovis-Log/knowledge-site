@@ -86,7 +86,7 @@ Internally the network is a giant mathematical expression with billions of param
 
 Once training ends, parameters are frozen. At inference, a prefix goes in, a distribution comes out, one token is sampled and appended, and the process repeats.
 
-Because sampling is stochastic, the same prompt gives different continuations. This is also why models do not simply regurgitate training text: each step can branch, so the output quickly diverges into something statistically similar but not identical.
+With stochastic sampling enabled, the same prompt can yield different continuations. Token-by-token generation can produce novel text, or it can reproduce memorized training passages — as in the zebra Wikipedia example below.
 
 ## GPT-2 and Llama 3.1: two snapshots
 
@@ -99,7 +99,7 @@ GPT-2 (2019) is the first recognizably modern stack; Llama 3.1 sits at the other
 > | Parameters | 1.6B | 405B |
 > | Context window | 1024 | Larger (not covered in this lecture) |
 > | Training tokens | About 100 billion | 15 trillion |
-> | Training cost order | About $40,000 in 2019; about $600 per day reproduced on eight H100s, possibly $100 after optimisation | A completely different order of scale and engineering |
+> | Training cost order | About \$40,000 in 2019; about \$600 per day reproduced on eight H100s, possibly \$100 after optimisation | A completely different order of scale and engineering |
 >
 > The drop comes from better data, faster hardware and much better software; the architecture did not change, only scale and engineering rigour.
 
@@ -184,7 +184,7 @@ To make the model describe itself correctly, engineers add a few hundred hard-co
 
 For every token, the network performs a fixed, small amount of computation. You cannot expect it to complete a complex derivation inside a single token.
 
-The canonical contrast: "Emily buys three apples and two oranges, each orange costs $2, the total is $13, what does each apple cost?"
+The canonical contrast: "Emily buys three apples and two oranges, each orange costs \$2, the total is \$13, what does each apple cost?"
 
 - Bad label: "The answer is 3", squeezing all the work into one token;
 - Good label: "Oranges cost $4; 13 − 4 = 9; 9 ÷ 3 = 3", spreading the work across tokens.

@@ -125,7 +125,9 @@ For **people**, we calibrate trust through track records, credentials, audits, a
 2. **Benchmark targeted review pointers**: nobody can audit every artifact of a week-long run. Measure how accurately an agent flags the exact uncertain decisions, risky diffs, or edge cases where scarce human attention should focus.
 3. **Graduated autonomy rungs**: rather than treating autonomy as binary, structure both evaluation and deployment in progressive rungs — starting with executing human-specified steps, advancing to drafting work for human approval, and earning broader autonomy over time as reliability is demonstrated.
 
-> **Design principle**: Reaching the **high-reliability + easy-verification** quadrant requires two pillars: (1) continuous, large-scale, full-trajectory reliability testing, and (2) calibrated trust built through verifiable evidence, targeted review pointers, and graduated autonomy rungs.
+> **Design principle**: Reaching the **high-reliability + easy-verification** quadrant requires two pillars:
+> 1. continuous, large-scale, full-trajectory reliability testing;
+> 2. calibrated trust built through verifiable evidence, targeted review pointers, and graduated autonomy rungs.
 
 ## Key insights from the class Q&A
 
@@ -165,7 +167,16 @@ The extended Q&A sharpened several practical tensions in the framework:
 
 **5. What are the two pillars Karthik proposes to escape the choice between "impossible manual review" and "YOLO mode," and what concrete mechanisms belong to each?**
 
-> **Reference answer**: Pillar 1 is **Reliability**: (a) continuous, auto-updating benchmarks (like SWE-bench Live / LiveCodeBench) instead of static ones, (b) treating reliability metrics like $\text{pass}^k$ as first-class citizens, (c) scaling simulated testing to thousands or millions of runs (analogous to autonomous-driving miles) using smart heuristics, and (d) verifying full trajectories/processes rather than only final outcomes. Pillar 2 is **Calibrated Trust**: (a) benchmarking how well agents produce checkable evidence (citations, logs), (b) benchmarking how accurately agents point scarce human reviewers to specific uncertain or risky spots, and (c) structuring deployment in graduated autonomy rungs that expand freedom over time.
+> **Reference answer**: Pillar 1 is **Reliability**:
+> 1. continuous, auto-updating benchmarks (like SWE-bench Live / LiveCodeBench) instead of static ones;
+> 2. treating reliability metrics like $\text{pass}^k$ as first-class citizens;
+> 3. scaling simulated testing to thousands or millions of runs (analogous to autonomous-driving miles) using smart heuristics;
+> 4. verifying full trajectories/processes rather than only final outcomes.
+>
+> Pillar 2 is **Calibrated Trust**:
+> 1. benchmarking how well agents produce checkable evidence (citations, logs);
+> 2. benchmarking how accurately agents point scarce human reviewers to specific uncertain or risky spots;
+> 3. structuring deployment in graduated autonomy rungs that expand freedom over time.
 
 ## Connections
 

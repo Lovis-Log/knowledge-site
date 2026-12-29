@@ -134,17 +134,17 @@ Check: all three columns are multiples of $(1,2,1)^\top$, so the rank is 1 and t
 
 > **Derivation**: Why a sum of invertible matrices can be singular
 >
-> Take
+> Take two invertible matrices (determinants $1$ and $-1$):
 >
 > $$
 > \begin{bmatrix}1&0\\0&1\end{bmatrix}
 > +
-> \begin{bmatrix}0&0\\0&-1\end{bmatrix}
+> \begin{bmatrix}1&0\\0&-1\end{bmatrix}
 > =
-> \begin{bmatrix}1&0\\0&0\end{bmatrix},
+> \begin{bmatrix}2&0\\0&0\end{bmatrix},
 > $$
 >
-> which is singular. A simpler argument: the set of invertible matrices does not contain the zero matrix, and a subspace must contain zero, so the set cannot be a subspace at all.
+> whose sum is singular (or simply $I+(-I)=0$). A simpler argument: the set of invertible matrices does not contain the zero matrix, and a subspace must contain zero, so the set cannot be a subspace at all.
 
 
 ## Type 5: null space of a product
@@ -230,7 +230,7 @@ This is the doorway to the next lecture: the row space and null space are not on
 > $$
 > A=\begin{bmatrix}0&1\\0&0\end{bmatrix}.
 > $$
-> Its row space is the $(0,1)$ direction (second row), while its column space is the $(1,0)$ direction (first column).
+> Its row space is the $(0,1)$ direction (first row), while its column space is the $(1,0)^\top$ direction (second column).
 >
 > They coincide when $A$ is symmetric ($A=A^\top$), since then rows and columns are the same vectors. For example
 > $$

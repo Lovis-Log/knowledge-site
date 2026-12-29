@@ -149,7 +149,7 @@ So "the average of $\sin x$" can be restated as "**the average of all tangent sl
 
 And the average of a pile of tangent slopes equals the total slope from start to end. That is intuitively obvious: your average speed over a trip is total distance over total time, and you never need to know the speed at each moment.
 
-As a supplement: the rigorous version of this intuition is the **mean value theorem** — for a differentiable function on a closed interval, some point has a tangent slope exactly equal to the slope between the endpoints. So "average slope" is not merely a metaphor; some tangent actually attains it.
+As a supplement: the rigorous version of this intuition is the **mean value theorem** — for a function continuous on $[a,b]$ and differentiable on $(a,b)$, some point $c\in(a,b)$ has a tangent slope exactly equal to the slope between the endpoints. So "average slope" is not merely a metaphor; some tangent actually attains it.
 
 ## The general formula
 
@@ -206,7 +206,7 @@ This happens constantly in probability — an expected value is the integral of 
 
 ## Check your understanding
 
-**1. Why can't "add up infinitely many values of sin x and divide by infinity" serve as the definition of the average?**
+**1. Why can't "add up infinitely many values of $\sin x$ and divide by infinity" serve as the definition of the average?**
 
 > **Reference answer**: because neither step is defined. An infinite sum of real numbers does not converge to a finite value here (the sum diverges), and "dividing by infinity" is not a legal arithmetic operation. An average must be defined on finite samples and then extended by a limit; operating directly on infinity produces something meaningless.
 

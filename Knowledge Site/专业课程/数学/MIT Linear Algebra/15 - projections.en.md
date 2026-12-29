@@ -217,7 +217,7 @@ The price is sensitivity to **outliers**: a point far from the line has its erro
 > **Key takeaway**: A projection is determined by one condition — the error is orthogonal to the target subspace: in 1D $P=\dfrac{\mathbf{a}\mathbf{a}^{\top}}{\mathbf{a}^{\top}\mathbf{a}}$, in general $P=A(A^{\top}A)^{-1}A^{\top}$, with $P^{\top}=P$ and $P^2=P$.
 
 - The only geometric condition for a projection is that the error is perpendicular to the target subspace.
-- One dimension: $x=\mathbf{a}^\top\dfrac{\mathbf{b}}{\mathbf{a}^\top\mathbf{a}}$ and $P=\dfrac{\mathbf{a}\mathbf{a}^\top}{\mathbf{a}^\top\mathbf{a}}$.
+- One dimension: $x=\dfrac{\mathbf{a}^\top\mathbf{b}}{\mathbf{a}^\top\mathbf{a}}$ and $P=\dfrac{\mathbf{a}\mathbf{a}^\top}{\mathbf{a}^\top\mathbf{a}}$.
 - Higher dimensions: $A^\top A\hat{\mathbf{x}}=A^\top\mathbf{b}$ and $P=A(A^\top A)^{-1}A^\top$.
 - Projection matrices are symmetric and idempotent: $P^\top=P$ and $P^2=P$.
 - The error lies in the left null space, orthogonal to the column space.

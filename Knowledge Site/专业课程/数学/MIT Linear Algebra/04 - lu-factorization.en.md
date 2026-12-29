@@ -243,6 +243,7 @@ $$
 The permutation records the row order first, and $L$ and $U$ keep the same structure.
 
 ## Takeaways
+
 > **Key takeaway**: With no row exchanges, $L$ is a ledger of multipliers — whatever multiplier elimination used goes straight into the corresponding slot of $L$.
 
 - $(AB)^{-1}=B^{-1}A^{-1}$: the order reverses.

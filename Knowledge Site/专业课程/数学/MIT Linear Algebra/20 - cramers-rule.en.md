@@ -161,7 +161,7 @@ The sign encodes orientation: exchanging two rows exchanges two edges, leaving t
 
 ### Proof via the three defining properties
 
-The determinant is unique given its defining properties. Here we check four conditions, since the third property splits into scaling and additivity. So it suffices to check that "volume" satisfies them too.
+The determinant is unique given its defining properties. Here we check four conditions, since the third property splits into scaling and additivity. So it suffices to check that signed volume satisfies them too.
 
 1. **Identity.** The edges are the coordinate unit vectors, spanning the unit cube. Signed volume 1 matches $\det I=1$.
 2. **Exchanging two rows.** Swap two of the edges: the parallelepiped itself is unchanged, but the signed volume changes sign, because a right-handed frame becomes left-handed. This corresponds to property 2.

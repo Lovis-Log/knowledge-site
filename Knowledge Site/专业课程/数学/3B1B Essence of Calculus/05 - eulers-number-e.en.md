@@ -139,7 +139,7 @@ and for $8^t$ the constant is 2.079.
 
 Now a pattern-hunting game: how are 0.6931, 1.0986, and 2.079 related?
 
-$2.079 \div 0.6931 = 3.000$. And the base is 8, with $8 = 2^3$. So **the constant for base 8 is three times the constant for base 2**, the factor being the exponent 3.
+$2.079 \div 0.6931 \approx 3$. And the base is 8, with $8 = 2^3$. So **the constant for base 8 is three times the constant for base 2**, the factor being the exponent 3.
 
 That is informative: the constants are not random, they vary with the base in some logarithmic way. But to see through the pattern, one more question is needed.
 
@@ -207,11 +207,11 @@ In general, the derivative of $e^{ct}$ is $c\,e^{ct}$.
 > \frac{d}{dt}a^t = (\ln a)\, a^t .
 > $$
 >
-> The mystery constant is $\ln a$. Check:
+> The mystery constant is $\ln a$. Matching the three values found above:
 >
-> - $\ln 2 \approx 0.6931$ ✓
-> - $\ln 3 \approx 1.0986$ ✓
-> - $\ln 8 = 3\ln 2 \approx 2.079$ ✓ (which explains the factor of three)
+> - $\ln 2 \approx 0.6931$
+> - $\ln 3 \approx 1.0986$
+> - $\ln 8 = 3\ln 2 \approx 2.079$ (which explains the factor of three)
 >
 > Three puzzles dissolved at once. The "mystery constant" is nothing but the natural logarithm of the base.
 
@@ -229,12 +229,12 @@ In every such case the function describing the quantity over time is an exponent
 
 In other words, $2^t$ and $e^{(\ln 2)t}$ describe the same curve and are fully equivalent; the second simply puts "how fast is this growing" on the surface, while the first hides it inside the base.
 
-> **Pitfall**: "$2^t$ doubles every day, so it grows twofold per second" is wrong: the proportionality constant depends on the time unit; for base $a$ it is $\ln a$, and writing $e^{ct}$ makes $c$ directly readable as the rate.
+> **Pitfall**: "$2^t$ doubles every day, so its derivative is itself" mistakes a step-size-1 average gain for an instantaneous derivative; for any base $a>0$ the proportionality constant is $\ln a$, and writing $e^{ct}$ makes $c$ directly readable as the relative growth rate (rate divided by current size).
 
 ## What this lecture establishes
 
 - The core property of exponentials is $a^{t+dt} = a^t \cdot a^{dt}$, turning addition in the exponent into multiplication of outputs.
-- Hence $\dfrac{d}{dt}a^t = a^t \cdot \dfrac{a^{dt}-1}{dt}$, with the $t$-part and the $dt$-part fully separated.
+- Hence $\dfrac{d}{dt}a^t = a^t \cdot \lim_{dt\to 0}\dfrac{a^{dt}-1}{dt}$, with the $t$-part and the $dt$-part fully separated.
 - The second factor tends to a constant, so an exponential's derivative is always proportional to itself.
 - The constant is 0.6931 for base 2, 1.0986 for base 3, 2.079 for base 8.
 - Exactly one base makes that constant 1: $e \approx 2.71828$, and $e^t$ being its own derivative is the definition of $e$.
@@ -244,7 +244,7 @@ In other words, $2^t$ and $e^{(\ln 2)t}$ describe the same curve and are fully e
 
 ## Check your understanding
 
-**1. Why is the reasoning "2^t doubles every day, so its derivative is itself" wrong?**
+**1. Why is the reasoning "$2^t$ doubles every day, so its derivative is itself" wrong?**
 
 > **Reference answer**: it computes the difference quotient with step size 1, $\dfrac{2^{t+1}-2^t}{1} = 2^t$, whereas a derivative takes the step to zero. That $2^t$ is the average growth rate over the whole day; since the instantaneous rate rises throughout the interval, the average sits above the value at the start. Shrinking the step stabilizes the ratio at $0.6931 \times 2^t$, somewhat smaller than the function itself.
 

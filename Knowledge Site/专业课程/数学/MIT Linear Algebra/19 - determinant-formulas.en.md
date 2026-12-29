@@ -186,7 +186,7 @@ A_4 =
 \end{bmatrix}
 $$
 
-Expand along the first row. The first 1 has cofactor $\det A_{n-1}$. The second 1 has a cofactor whose matrix, after deleting row 1 and column 2, has a zero in the upper-left corner; expanding further leaves a block identical to $A_{n-2}$, with a minus sign. Therefore
+Expand along the first row. The first 1 has cofactor $\det A_{n-1}$. The second 1 carries the cofactor sign $(-1)^{1+2}=-1$, and deleting row 1 and column 2 leaves a matrix $M_{12}$ whose first column is $(1,0,\dots,0)^\top$; expanding along that first column leaves only the bottom-right $(n-2)\times(n-2)$ tridiagonal block $A_{n-2}$. Therefore
 
 $$
 \det A_n = \det A_{n-1} - \det A_{n-2}
@@ -212,7 +212,7 @@ $$
 
 The example shows two things: cofactor expansion turns a high-order problem into a recurrence, and the resulting sequence can be periodic rather than growing.
 
-> **Background:** The period of six follows from the characteristic equation of $x_n = x_{n-1}-x_{n-2}$, whose roots are $e^{\pm \dfrac{i\pi}{3}}$. The lecture does not develop this.
+> **Background:** The period of six follows from the characteristic equation of $x_n = x_{n-1}-x_{n-2}$, whose roots are $e^{\pm \frac{i\pi}{3}}$. The lecture does not develop this.
 
 ## Core review
 
@@ -253,7 +253,7 @@ The example shows two things: cofactor expansion turns a high-order problem into
 
 **4. In the tridiagonal recurrence, where does the minus sign on the second term come from?**
 
-> **Reference answer**: Expand along the first row, which is $(1,1,0,\dots)$. The first entry $a_{11}=1$ contributes $+1\cdot\det A_{n-1}$. The second entry is $a_{12}=1$, whose cofactor carries $(-1)^{1+2}=-1$, so it contributes $-\det M_{12}$. Deleting row 1 and column 2 leaves a zero in the top-left corner; expanding along that row leaves only the bottom-right $(n-2)$ tridiagonal block. The minus sign comes from the cofactor sign $(-1)^{1+2}$, not from the entry.
+> **Reference answer**: Expand along the first row, which is $(1,1,0,\dots)$. The first entry $a_{11}=1$ contributes $+1\cdot\det A_{n-1}$. The second entry is $a_{12}=1$, whose cofactor carries $(-1)^{1+2}=-1$, so it contributes $-\det M_{12}$. Deleting row 1 and column 2 leaves $M_{12}$ with first column $(1,0,\dots,0)^\top$; expanding along that first column leaves only the bottom-right $(n-2)$ tridiagonal block $A_{n-2}$, giving $-\det A_{n-2}$. The minus sign comes from the cofactor sign $(-1)^{1+2}$, not from the entry.
 
 **5. If $\det A_4=-1$ and $\det A_5=0$, find $\det A_6$.**
 

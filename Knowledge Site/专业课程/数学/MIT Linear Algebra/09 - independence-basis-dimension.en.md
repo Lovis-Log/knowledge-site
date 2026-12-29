@@ -167,7 +167,7 @@ The two add to the number of columns $n$, because the $n$ variables split into $
 
 > **Derivation**: A useful corollary
 >
-> If you already know a space has dimension $d$, then any $d$ independent vectors in it automatically form a basis. If they failed to span, you would need a $(d+1)$-st vector, which would have to be dependent on the first $d$ — a contradiction.
+> If you already know a space has dimension $d$, then any $d$ independent vectors in it automatically form a basis. If they failed to span, some vector in the space would lie outside their span; adjoining it would give $d+1$ linearly independent vectors in a $d$-dimensional space — a contradiction.
 >
 > This saves work in both exercises and engineering: **when the dimension is known, independence alone suffices**.
 

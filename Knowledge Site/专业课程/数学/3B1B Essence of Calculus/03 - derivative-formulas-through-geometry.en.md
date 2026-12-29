@@ -112,7 +112,7 @@ The graph is consistent with this: $x^3$ is steep on the left, flat at the origi
 
 ## The power rule: one $dx$ out of $n$ brackets
 
-> **Derivation**: Two gives 2, three gives 3, and the pattern is clear: $(x^n)' = n x^{n-1}$. This is the **power rule**.
+> **Derivation**: Two gives 2, three gives 3, and for positive integers $n$ the pattern is clear: $(x^n)' = n x^{n-1}$. This is the **power rule**.
 >
 > Once fluent, the move becomes "the exponent hops down front and decrements itself," and nobody asks why. But why does it hold for every $n$?
 >
@@ -150,18 +150,18 @@ $$
 \text{gained} = \frac{1}{x} \cdot dx .
 $$
 
-But the total area must remain 1, so an equal amount must be shaved off the top. Let the height change be $d(\dfrac{1}{x})$ — a negative number. The area lost is
+But the total area must remain 1, so an equal amount must be shaved off the top (again dropping the second-order corner piece $dx \cdot d\!\left(\dfrac{1}{x}\right)$). Let the height change be $d\!\left(\dfrac{1}{x}\right)$ — a negative number. The area lost is
 
 $$
-\text{lost} = x \cdot \left| d(\frac{1}{x}) \right| .
+\text{lost} = x \cdot \left| d\!\left(\frac{1}{x}\right) \right| .
 $$
 
 Set them equal:
 
 $$
-x \cdot \left| d(\frac{1}{x}) \right| = \frac{1}{x}\,dx
+x \cdot \left| d\!\left(\frac{1}{x}\right) \right| = \frac{1}{x}\,dx
 \quad\Longrightarrow\quad
-\frac{d(\frac{1}{x})}{dx} = -\frac{1}{x^2} .
+\frac{d\!\left(\frac{1}{x}\right)}{dx} = -\frac{1}{x^2} .
 $$
 
 The sign is negative because the height is shrinking.
@@ -194,7 +194,7 @@ Note the trick: **the question "what is the derivative of $\sqrt{x}$" is convert
 
 The last example is trigonometric, with $\sin$ as the protagonist.
 
-The prerequisite is the unit circle: radius 1, centred at the origin. For a given angle $\theta$, walk counterclockwise from the rightmost point until you have covered arc length $\theta$ (radius 1, so arc length equals angle). Then $\sin\theta$ is the height of that point above the horizontal axis.
+The prerequisite is the unit circle: radius 1, centred at the origin. For a given angle $\theta$ (measured in radians), walk counterclockwise from the rightmost point until you have covered arc length $\theta$ (radius 1, so arc length equals the angle in radians). Then $\sin\theta$ is the vertical coordinate (height) of that point, and $\cos\theta$ is its horizontal coordinate.
 
 As $\theta$ grows, the point travels and its height bobs between $-1$ and $1$ — the sine wave.
 
@@ -228,7 +228,7 @@ The last step is the definition of cosine: on the unit circle, $\cos\theta$ is t
 
 That is the whole reason $\sin$ differentiates to $\cos$. It relies on nothing but "a circle zoomed in looks straight" and "similar triangles" — both middle-school material.
 
-One exercise is left open: differentiate $\cos\theta$ the same way. The answer carries a minus sign, and the sign comes from the geometric fact that the height is decreasing as you walk forward.
+One exercise is left open: differentiate $\cos\theta$ the same way. The answer carries a minus sign, and the sign comes from the geometric fact that as you walk counterclockwise in the first quadrant, the point moves left so its horizontal coordinate $\cos\theta$ is decreasing.
 
 > **Pitfall**: Terms with higher powers of $dx$ are dropped because the final step divides by one $dx$ and takes a limit—not because they are "unimportant"; the derivative of $\sin\theta$ comes from a small triangle similar to the big one in the unit circle, so keep the angle–arc ratio straight.
 
@@ -263,4 +263,4 @@ One exercise is left open: differentiate $\cos\theta$ the same way. The answer c
 
 **5. Why does the derivative of $\cos\theta$ carry a minus sign?**
 
-> **Reference answer**: because walking a small step counterclockwise in the first quadrant lowers the height, so $d\cos\theta$ and $d\theta$ have opposite signs. Geometrically, the leg of the small triangle adjacent to $\theta$ points downward, so its vertical projection carries a minus sign, and the ratio is $-\sin\theta$. The minus is not decoration; it records the fact that the height is decreasing.
+> **Reference answer**: because $\cos\theta$ is the **horizontal coordinate** on the unit circle; walking a small step $d\theta$ counterclockwise in the first quadrant moves the point leftward as well as upward, so $\cos\theta$ decreases and $d\cos\theta$ has the opposite sign to $d\theta$. Geometrically, the horizontal leg of the small right triangle lies **opposite** angle $\theta$, has length $d\theta\cdot\sin\theta$, and points left (negative $x$-direction), so $\dfrac{d\cos\theta}{d\theta}=-\sin\theta$. The minus is not decoration; it records the fact that the horizontal coordinate is decreasing.

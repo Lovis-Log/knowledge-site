@@ -108,7 +108,7 @@ Q=\frac12\begin{bmatrix}
 \end{bmatrix}.
 $$
 
-A Hadamard matrix has entries $\pm1$ and mutually orthogonal rows, so $HH^\top=nI$. Scaling by $1/\sqrt n$ makes it an orthogonal matrix. Its order must be 1, 2, or a multiple of 4. Whether every multiple of 4 occurs is the Hadamard conjecture.
+A Hadamard matrix has entries $\pm1$ and mutually orthogonal rows, so $HH^\top=nI$. Scaling by $\dfrac{1}{\sqrt n}$ makes it an orthogonal matrix. Its order must be 1, 2, or a multiple of 4. Whether every multiple of 4 occurs is the Hadamard conjecture.
 
 ### Rectangular case
 
@@ -203,17 +203,17 @@ $$
 
 Finally normalize:
 
-The left panel draws $\mathbf{B}=\mathbf{b}-\frac{\mathbf{A}^\top\mathbf{b}}{\mathbf{A}^\top\mathbf{A}}\mathbf{A}$ as a geometric move: measure $\mathbf{b}$'s projection along $\mathbf{A}=\mathbf{a}$, subtract it, and the remaining $\mathbf{B}$ is perpendicular to $\mathbf{A}$; dividing each direction by its length gives the orthonormal vectors on the right and the upper-triangular $R$ in $A=QR$.
-
-![Gram-Schmidt geometry: vectors A = a and b from O, with b's projection onto A marked by a right angle and the vector B = b − projection running from the projection point to b's tip, perpendicular to A; the right panel shows the normalizations q₁ = A/‖A‖, q₂ = B/‖B‖, A = QR, and the upper-triangular R with first row q₁ᵀa, q₁ᵀb and second row 0, q₂ᵀb; the example a = (1,1,1), b = (1,0,2) gives B = (0,−1,1)](/images/pro-math/mit-la-gram-schmidt-en.svg)
-
-*Figure: Gram-Schmidt subtracts b's projection onto A to get the orthogonal direction B, then normalizes to q₁, q₂ and writes A = QR.*
-
 $$
 \mathbf{q}_1=\frac{\mathbf{A}}{\|\mathbf{A}\|},
 \qquad
 \mathbf{q}_2=\frac{\mathbf{B}}{\|\mathbf{B}\|}.
 $$
+
+The left panel draws $\mathbf{B}=\mathbf{b}-\dfrac{\mathbf{A}^\top\mathbf{b}}{\mathbf{A}^\top\mathbf{A}}\mathbf{A}$ as a geometric move: measure $\mathbf{b}$'s projection along $\mathbf{A}=\mathbf{a}$, subtract it, and the remaining $\mathbf{B}$ is perpendicular to $\mathbf{A}$; dividing each direction by its length gives the orthonormal vectors on the right and the upper-triangular $R$ in $A=QR$.
+
+![Gram-Schmidt geometry: vectors A = a and b from O, with b's projection onto A marked by a right angle and the vector B = b − projection running from the projection point to b's tip, perpendicular to A; the right panel shows the normalizations q₁ = A/‖A‖, q₂ = B/‖B‖, A = QR, and the upper-triangular R with first row q₁ᵀa, q₁ᵀb and second row 0, q₂ᵀb; the example a = (1,1,1), b = (1,0,2) gives B = (0,−1,1)](/images/pro-math/mit-la-gram-schmidt-en.svg)
+
+*Figure: Gram-Schmidt subtracts b's projection onto A to get the orthogonal direction B, then normalizes to q₁, q₂ and writes A = QR.*
 
 > **Derivation**: Three vectors
 >

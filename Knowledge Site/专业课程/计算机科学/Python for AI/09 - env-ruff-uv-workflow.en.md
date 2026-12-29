@@ -23,7 +23,7 @@ sources:
 
 The final chapter is not about the language but about the tooling a real project needs. Three things: how to store API keys safely, how to keep code style consistent, and how to manage a project, its dependencies and its virtual environment with one command.
 
-They belong together because they jointly decide whether someone else can run your project. This is chapter 9 of the long course, covering 4:44:33–5:15:15.
+They belong together because they jointly decide whether someone else can run your project. This is chapter 9 of the long course.
 
 ## Timeline
 

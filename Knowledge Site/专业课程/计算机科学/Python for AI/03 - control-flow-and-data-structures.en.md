@@ -16,7 +16,7 @@ sources:
 
 ## What this chapter covers
 
-This is chapter 3 of the long-form video, covering 1:40:34–2:06:10. The previous chapter ended with a first `if`; this one finishes branching (`elif` chains and nesting), adds the "repeat" action (`for` loops), and then moves to data structures: when a variable must hold many values, Python offers lists, dictionaries, tuples and sets, each with a clear purpose.
+This is chapter 3 of the long-form video. The previous chapter ended with a first `if`; this one finishes branching (`elif` chains and nesting), adds the "repeat" action (`for` loops), and then moves to data structures: when a variable must hold many values, Python offers lists, dictionaries, tuples and sets, each with a clear purpose.
 
 This closes the "Python basics" section. The instructor is candid: the material is abstract at first and does not need memorising — the point is a first exposure that later project work will keep reinforcing.
 
@@ -212,7 +212,7 @@ print(person["name"])  # Alice
 print(person["age"])   # 25
 ```
 
-The rule: **create with braces, read with square brackets and a key**. Keys are usually strings, but any immutable type works.
+The rule: **create with braces, read with square brackets and a key**. Keys are usually strings, though any immutable, hashable type (such as numbers or tuples of hashable items) works.
 
 Update, insert, delete:
 
@@ -325,7 +325,7 @@ people_dict = {"Alice": 25, "Dave": 30}
 
 **5. Why does `scores = {90, 85, 90}` print only two elements, and what limitation does that imply?**
 
-> **Reference answer**: Braces without key-value pairs create a set, and sets discard duplicates, so 90 appears once. The limitation is that sets are unordered: no indexing, and iteration order is not something to rely on. Elements must also be immutable (numbers, strings, tuples), so a list cannot go into a set.
+> **Reference answer**: Braces without key-value pairs create a set, and sets discard duplicates, so 90 appears once. The limitation is that sets are unordered: no indexing, and iteration order is not something to rely on. Elements must also be hashable (such as numbers, strings, or tuples of hashable items), so a list cannot go into a set.
 
 ## How it connects
 

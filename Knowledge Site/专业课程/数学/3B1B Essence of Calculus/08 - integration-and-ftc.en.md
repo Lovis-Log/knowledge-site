@@ -201,7 +201,7 @@ In this example the constant happens to be 0, because the lower limit sits at 0 
 The total distance over 8 seconds is therefore
 
 $$
-s(8) = 4 \cdot 64 - \frac13 \cdot 512 = 256 - 170.67 = 85.33\ \text{metres}.
+s(8) = 4 \cdot 64 - \frac13 \cdot 512 = 256 - \frac{512}{3} = \frac{256}{3} \approx 85.33\ \text{metres}.
 $$
 
 ### The general case
@@ -218,7 +218,7 @@ Note that the choice of antiderivative does not matter. If $F$ carried an extra 
 
 ## The fundamental theorem
 
-Write the conclusion in general form. If $F$ is any antiderivative of $f$, meaning $F' = f$, then
+Write the conclusion in general form. For a function $f$ continuous on $[a,b]$, if $F$ is any antiderivative of $f$ (meaning $F' = f$), then
 
 $$
 \int_a^b f(x)\,dx = F(b) - F(a) .

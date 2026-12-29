@@ -31,7 +31,7 @@ Solutions of constant-coefficient linear equations are **exponentials**, so $e^{
 
 | Time | Topic |
 | --- | --- |
-| 0:00 | Systems $\mathrm{d}u/\mathrm{d}t=Au$ |
+| 0:00 | Systems $\dfrac{\mathrm{d}u}{\mathrm{d}t}=Au$ |
 | 6:13 | Steady states correspond to $\lambda=0$ |
 | 12:51 | Negative eigenvalues decay |
 | 19:04 | Stability requires $\operatorname{Re}\lambda<0$ |
@@ -141,7 +141,7 @@ The eigenvalues predicted this at the outset: a zero eigenvalue produces the ste
 | Behavior | Eigenvalue condition | Long-term outcome |
 | --- | --- | --- |
 | Stable | $\operatorname{Re}\lambda<0$ for all | $u(t)\to0$ |
-| Steady state | One $\lambda=0$, others $\operatorname{Re}\lambda<0$ | Converges to a nonzero constant vector |
+| Steady state | One $\lambda=0$, others $\operatorname{Re}\lambda<0$ | Converges to a constant steady state (nonzero for generic initial data) |
 | Blow-up | Any $\operatorname{Re}\lambda>0$ | At least one component grows exponentially |
 
 > **Derivation**: Why the real part, not the modulus
@@ -327,7 +327,7 @@ which is the original characteristic equation. The trick generalizes to any orde
 
 **3. Use trace and determinant to decide whether $\begin{bmatrix}-1&2\\1&-2\end{bmatrix}$ is stable.**
 
-> **Reference answer**: $\operatorname{tr}A=-1+(-2)=-3<0$ and $\det A=(-1)(-2)-2\cdot1=2-2=0$. The stability test requires $\operatorname{tr}<0$ **and** $\det>0$; here $\det=0$, so the test fails and the system is **not asymptotically stable**. Computing directly: the characteristic polynomial is $\lambda^2+3\lambda=\lambda(\lambda+3)$, so $\lambda_1=0$ and $\lambda_2=-3$. The zero eigenvalue gives a steady state and the negative one decays, so the solution stays bounded and converges to a nonzero steady vector (in the text, $\left[\tfrac23,\tfrac13\right]^T$) rather than to zero.
+> **Reference answer**: $\operatorname{tr}A=-1+(-2)=-3<0$ and $\det A=(-1)(-2)-2\cdot1=2-2=0$. The stability test requires $\operatorname{tr}<0$ **and** $\det>0$; here $\det=0$, so the test fails and the system is **not asymptotically stable**. Computing directly: the characteristic polynomial is $\lambda^2+3\lambda=\lambda(\lambda+3)$, so $\lambda_1=0$ and $\lambda_2=-3$. The zero eigenvalue gives a steady state and the negative one decays, so the solution stays bounded and converges to a nonzero steady vector (in the text, $\left[\dfrac{2}{3},\dfrac{1}{3}\right]^T$) rather than to zero.
 
 **4. Write the first-order system and characteristic equation for $y''+3y'+2y=0$.**
 

@@ -97,8 +97,8 @@ So $f(x)$ is the area of that rectangle. Differentiating asks: **push $x$ a litt
 Increasing $x$ by $dx$ changes the width by $d\sin x$ and the height by $d(x^2)$. Where does the new area sit?
 
 - A vertical strip on the right: height $x^2$, width $d\sin x$, area $x^2 \cdot d\sin x$;
-- A horizontal strip along the bottom: width $\sin x$, height $d(x^2)$, area $\sin x \cdot d(x^2)$;
-- A small square in the corner: area proportional to $dx^2$, negligible.
+- A horizontal strip along the top: width $\sin x$, height $d(x^2)$, area $\sin x \cdot d(x^2)$;
+- A small square in the top-right corner: area proportional to $dx^2$, negligible.
 
 Substitute the two known derivatives:
 
@@ -124,7 +124,7 @@ Many people memorize it as "left d right, right d left."
 
 Out of context, that sounds like an incantation. But back in the rectangle, every symbol has a place:
 
-- **Left d right** ($\sin x \cdot 2x$) is the **bottom horizontal strip** — its width from the left function, its height from the change in the right one;
+- **Left d right** ($\sin x \cdot 2x$) is the **top horizontal strip** — its width from the left function, its height from the change in the right one;
 - **Right d left** ($x^2 \cdot \cos x$) is the **right vertical strip** — its height from the right function, its width from the change in the left one.
 
 The chant is just the names of those two areas. Hold the picture and the chant becomes unnecessary.
@@ -139,7 +139,7 @@ $$
 
 The constant comes straight out front. This also follows from the product rule: let $g(x)=2$, so $g'=0$, and $(fg)' = f g' + g f'$ collapses to $2f'$.
 
-Geometrically: the rectangle's width is fixed, so only the "right vertical strip" exists and the "bottom horizontal strip" disappears — the side along that direction is not changing.
+Geometrically: the rectangle's height is fixed, so only the "right vertical strip" exists and the "top horizontal strip" disappears — the side along that direction is not changing.
 
 ## The chain rule: three number lines
 
@@ -219,7 +219,7 @@ Recall the three lines:
 
 The first ratio $\dfrac{dh}{dx}$ is the amplification of the first transmission; the second $\dfrac{dg}{dh}$ is the amplification of the second. The total amplification is their product — and $dh$, being a single intermediate quantity, is literally the same number in both places. Cancelling it just writes that fact down.
 
-If the two $dh$'s referred to different quantities, the cancellation would be invalid. It works because the middle step has exactly one change to report.
+If the two $dh$'s referred to different quantities, the cancellation would be invalid. It works because the middle step has exactly one change to report (a rigorous proof also handles the $dh=0$ edge case, with the same conclusion).
 
 The left panel puts the nudges $dx$, $dh$ and $dg$ on three parallel number lines, while the right panel splits the product rule into the two new strips of a growing box; together they show why amplifications multiply and why only the second-order corner is dropped.
 
@@ -233,7 +233,7 @@ The left panel puts the nudges $dx$, $dh$ and $dg$ on three parallel number line
 
 - Functions combine in only three basic ways: addition, multiplication, composition; subtraction and division reduce to these.
 - Sum rule: $(f+g)' = f' + g'$, because the two heights change independently.
-- Product rule: $(fg)' = f g' + g f'$, the two terms being the bottom strip and the right strip of the growing rectangle; the corner piece is negligible.
+- Product rule: $(fg)' = f g' + g f'$, the two terms being the top strip and the right strip of the growing rectangle; the corner piece is negligible.
 - Constant multiples are a special case: $(cf)' = c f'$, because one side of the rectangle does not move.
 - Chain rule: $(g\circ h)' = g'(h)\cdot h'$, amplification factors multiplying along the chain.
 - The outer derivative must be evaluated at the inner function's value — that is what $\dfrac{dg}{dh}$ encodes.
@@ -248,7 +248,7 @@ The left panel puts the nudges $dx$, $dh$ and $dg$ on three parallel number line
 
 **2. Which piece of the rectangle does each term of the product rule correspond to?**
 
-> **Reference answer**: $f \cdot g'$ is the bottom horizontal strip — width $f$ (the side that is not changing in that term), height $dg$ (the change in $g$). $g \cdot f'$ is the right vertical strip — height $g$, width $df$. The small corner square, produced when both sides change at once, scales as $dx^2$; dividing by $dx$ still leaves a $dx$, so it vanishes.
+> **Reference answer**: $f \cdot g'$ is the top horizontal strip — width $f$ (the side that is not changing in that term), height $dg$ (the change in $g$). $g \cdot f'$ is the right vertical strip — height $g$, width $df$. The small top-right corner square, produced when both sides change at once, scales as $dx^2$; dividing by $dx$ still leaves a $dx$, so it vanishes.
 
 **3. In the chain rule, why is the outer derivative written $g'(h(x))$ rather than $g'(x)$?**
 

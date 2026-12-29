@@ -247,12 +247,12 @@ Symmetric matrices are the good case: real eigenvalues and orthogonal eigenvecto
 
 ## Common misconceptions
 
-> **Pitfall**: Adding eigenvalues of $A$ and $B$ (valid only when $B=cI$), assuming a real matrix has only real eigenvalues, or expecting a single eigenvector per eigenvalue.
+> **Pitfall**: Adding eigenvalues of $A$ and $B$ (a shared eigenvector allows you to add its two corresponding eigenvalues), assuming a real matrix has only real eigenvalues, or expecting a single eigenvector per eigenvalue.
 
 1. **Treating $Ax=\lambda x$ as an ordinary system to eliminate.** Two unknowns multiply; eliminate $x$ first.
 2. **Expecting a unique eigenvector.** Eigenvectors fill a space; any nonzero multiple works.
 3. **Missing the geometry of a zero eigenvalue.** It is the null space.
-4. **Adding eigenvalues of $A$ and $B$.** Only valid when one matrix is a multiple of $I$.
+4. **Adding eigenvalues of $A$ and $B$.** This fails in general. If $Av=av$ and $Bv=bv$ for the same nonzero $v$, then $(A+B)v=(a+b)v$.
 5. **Assuming a real matrix has real eigenvalues.** The rotation matrix is the counterexample.
 
 ## Check your understanding

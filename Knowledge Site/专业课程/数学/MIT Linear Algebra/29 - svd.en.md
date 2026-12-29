@@ -94,7 +94,7 @@ Adjust the matrix in the interactive canvas and watch the unit circle stretch, s
 scene: svd-geometry
 ```
 
-## How to compute: eliminate U
+## How to compute: eliminate $U$
 
 Starting from
 

@@ -62,7 +62,7 @@ Fourier's achievement was to build a set of knobs and dials for navigating that 
 ## Fourier's three observations
 
 1. **Certain sine waves are extremely simple solutions.** Not any sine wave — specific frequencies.
-2. **Solutions add.** If two functions satisfy the equation (and the boundary conditions), so does their sum.
+2. **Solutions add.** Because both the heat equation and the insulated boundary conditions are homogeneous and linear, any linear combination of solutions is again a solution.
 3. **Any function is a sum of sine waves.** A pedantic mathematician will note pathological exceptions, but essentially any distribution met in practice — discontinuous ones included — can be written as a sum, possibly infinite.
 
 The third is what the name "Fourier series" refers to. Why would anyone want to decompose a function into sine waves? Because in many settings sine waves are easier to handle than anything else, and differential equations are the setting where this pays off most visibly: their second derivatives are exceptionally clean, so each mode can be solved separately and then added back.

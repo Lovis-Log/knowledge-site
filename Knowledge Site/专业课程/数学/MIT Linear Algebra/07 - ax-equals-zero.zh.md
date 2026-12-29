@@ -370,7 +370,7 @@ $A$ 与 $A^T$ 的秩相同。本例中原来 $A$ 是 $3\times4$、秩 $2$；$A^T
 > $$
 > N=\begin{bmatrix}-F\\ I\end{bmatrix}.
 > $$
-> 它的每一列就是一个特殊解，列数 $n-r$ 就是零空间的维数。本例中 $F=\begin{bmatrix}2&-2\\0&2\end{bmatrix}$，所以 $N=\begin{bmatrix}-2&2\\1&0\\0&-2\\0&1\end{bmatrix}$，两列正是 $\mathbf{s}_1,\mathbf{s}_2$。
+> 它的每一列就是一个特殊解，列数 $n-r$ 就是零空间的维数。本例中 $F=\begin{bmatrix}2&-2\\0&2\end{bmatrix}$，按原变量顺序把 $-F$（对应 $x_1,x_3$）与 $I$（对应 $x_2,x_4$）的行插回，即得 $N=\begin{bmatrix}-2&2\\1&0\\0&-2\\0&1\end{bmatrix}$，两列正是 $\mathbf{s}_1,\mathbf{s}_2$。
 
 **3. 第二个例子中，为什么交换行之后秩仍然是 $2$？**
 

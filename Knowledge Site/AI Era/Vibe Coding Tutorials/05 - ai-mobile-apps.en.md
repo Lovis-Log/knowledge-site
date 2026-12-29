@@ -61,7 +61,7 @@ That yields a precise pair of claims:
 > - Not supportable: **the app passes on both iOS and Android.** The agent's first report covers iOS only and offers to repeat the run on Android; the author does not take it up. Android is only started, far enough to see the app on screen.
 > - Even less supportable: **it is ready to ship.** Signing, store listings, review, and privacy disclosures are all outside the scope; the tutorial ends with a landing page and legal pages.
 >
-> A conclusion must state platform, SDK version, build type and evidence form together; the scope of those three decides how strong the conclusion is.
+> A conclusion must state platform, SDK version, build type and evidence form together; the scope of those four decides how strong the conclusion is.
 
 > **Pitfall: Cloud simulator testing was a paid capability at recording time.** The author says cloud simulators were, at recording time, available only on paid plans; he mentions a $19/month tier as sufficient and says he is on a higher one, while also saying the free plan is fine for demo projects. Read together: writing code and demoing can be free, but **letting an agent test inside a cloud simulator had a paywall when this was recorded**. His spoken tier prices do not quite agree with each other, so treat them as an order of magnitude, check the pricing page of the day, and do not record them as a lasting fact.
 

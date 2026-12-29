@@ -149,17 +149,15 @@ Three dimensions has a formula too, but a heavier one. Grant's position: hand co
 
 ## A lovely property
 
-> **Proof**: One question to close:
+> **Problem**: Let $A$ and $B$ be real square matrices of the same size. Use linear transformations to prove
 >
 > $$
-> \det(AB) = \det(A)\det(B).
+> \det(AB)=\det(A)\det(B).
 > $$
+
+> **Proof**: Start with an oriented unit cube. Applying $B$ multiplies its signed volume by $\det(B)$. Applying $A$ to the resulting parallelepiped multiplies that signed volume by $\det(A)$. Their product is therefore the signed volume factor of $AB$.
 >
-> Verifying it numerically is painful. In the language of transformations it takes one sentence:
->
-> Do $B$ then $A$; areas are first scaled by $\det(B)$, then by $\det(A)$, so the total factor is their product.
->
-> That is why the property must hold — it is simply "factors multiply" written another way.
+> A negative sign records an orientation reversal, so two reversals cancel. If either map collapses space to a lower dimension, the final volume and both sides of the identity are zero.
 
 > **Pitfall**: A negative determinant does not mean negative area: the magnitude is the scale factor and the sign records an orientation flip; zero determinant means space collapses to a lower dimension and the columns are linearly dependent.
 

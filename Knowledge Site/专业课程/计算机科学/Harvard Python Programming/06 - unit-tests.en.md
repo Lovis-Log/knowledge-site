@@ -14,7 +14,7 @@ sources:
     publishedAt: 2023-05-01
 ---
 
-This is chapter 6 of the long single video (about 16 hours), corresponding to CS50P lecture 5, "Unit Tests", covering 6:09:37–7:00:32. The previous chapters wrote code and tested it by hand; this one turns testing itself into code and brings in pytest to automate it.
+This is chapter 6 of the long single video (about 16 hours), corresponding to CS50P lecture 5, "Unit Tests". The previous chapters wrote code and tested it by hand; this one turns testing itself into code and brings in pytest to automate it.
 
 ## Why tests should be code
 
@@ -166,7 +166,7 @@ Run it:
 pytest test_calculator.py
 ```
 
-One character per test: `.` means pass, `F` means fail. After fixing the bug the output is `.....`, five passing assertions.
+One character per test function: `.` means pass, `F` means fail. Since all five assertions above live inside one `test_square` function, fixing the bug outputs a single `.` (`1 passed`); after splitting into three test functions below, passing all three outputs `...` (`3 passed`).
 
 ### Reading a failure
 
@@ -333,4 +333,4 @@ Note: CS50's own `check50` is similar in spirit — it runs a set of automated c
 
 ## How it connects
 
-Chapter 5 extended programs with libraries such as `sys`, `random` and `csv`; this chapter hands the job of checking the program to a library too — pytest. The next chapter moves to file I/O, where programs interact with data on disk, and the testing habit carries straight over (for example, testing what happens when a file does not exist). Chapters 8 and 9 — regular expressions and classes — are tested the same way.
+Chapter 5 extended programs with libraries such as `sys`, `random` and `requests`; this chapter hands the job of checking the program to a library too — pytest. The next chapter moves to file I/O, where programs interact with data on disk, and the testing habit carries straight over (for example, testing what happens when a file does not exist). Chapters 8 and 9 — regular expressions and classes — are tested the same way.

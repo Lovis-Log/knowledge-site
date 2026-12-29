@@ -31,7 +31,7 @@ $$
 
 | 时间 | 内容 |
 | --- | --- |
-| 0:00 | 微分方程组 $\mathrm{d}u/\mathrm{d}t=Au$ |
+| 0:00 | 微分方程组 $\dfrac{\mathrm{d}u}{\mathrm{d}t}=Au$ |
 | 6:13 | 稳态对应零特征值 |
 | 12:51 | 负特征值项随时间衰减 |
 | 19:04 | 稳定性判据：$\operatorname{Re}\lambda<0$ |
@@ -141,7 +141,7 @@ $$
 | 情形 | 特征值条件 | 长期行为 |
 | --- | --- | --- |
 | 稳定 | 所有 $\operatorname{Re}\lambda<0$ | $u(t)\to0$ |
-| 稳态 | 一个 $\lambda=0$，其余 $\operatorname{Re}\lambda<0$ | 收敛到非零常数向量 |
+| 稳态 | 一个 $\lambda=0$，其余 $\operatorname{Re}\lambda<0$ | 收敛到常数稳态（一般初值下非零） |
 | 发散 | 任一 $\operatorname{Re}\lambda>0$ | 至少一个分量指数增长 |
 
 > **推导**：为什么看实部而不是模
@@ -178,7 +178,7 @@ $$
 
 迹为 $-1<0$，但特征值是 $-2$ 与 $1$，仍然发散。所以行列式条件不能省。
 
-## 用 S 和 Λ 解耦
+## 用 $S$ 和 $\Lambda$ 解耦
 
 把 $u=Sv$ 代入 $\dfrac{du}{dt}=Au$：
 

@@ -199,7 +199,7 @@ These are exactly the normal equations. Squaring pays off here: the derivative s
 
 A point far from the line has its error squared, so it can dominate and drag the fit. Statisticians call such a point an **outlier** and have developed robust regression in response. Least squares remains the most widely used method, but it is not the only one.
 
-> **Proof**: AᵀA is invertible when the columns are independent
+> **Proof**: $A^\top A$ is invertible when the columns are independent
 >
 > This is the central fact of the chapter, since the whole computation depends on $(A^\top A)^{-1}$ existing.
 >
@@ -233,7 +233,7 @@ A point far from the line has its error squared, so it can dominate and drag the
 >
 > Hence $N(A^\top A)=\{\mathbf{0}\}$ and $A^\top A$ is invertible.
 >
-> ### The converse
+> **Converse**:
 >
 > If the columns are dependent, some nonzero $\mathbf{x}$ has $A\mathbf{x}=\mathbf{0}$, hence $A^\top A\mathbf{x}=\mathbf{0}$, so $A^\top A$ is singular. Therefore
 >

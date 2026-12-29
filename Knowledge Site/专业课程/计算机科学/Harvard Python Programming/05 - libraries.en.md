@@ -21,7 +21,7 @@ sources:
 
 ## What this chapter covers
 
-This is chapter 5 of the long video, covering CS50P week 4 (04:52:00–06:09:37), on **libraries**.
+This is chapter 5 of the long video, covering CS50P week 4, on **libraries**.
 
 So far all code has lived in one file, using functions you wrote yourself or that Python provides (`print`, `input`, `int`). Real programs cannot build everything from scratch: random numbers, statistics, HTTP requests and JSON parsing have all been solved better than you would solve them.
 
@@ -187,7 +187,7 @@ for arg in sys.argv[1:]:
     print("hello, my name is", arg)
 ```
 
-`argv[1:]` means "from index 1 to the end". The syntax is `[start:end]`, and either end may be omitted: `[1:]` omits the end, `[:2]` omits the start, `[-1]` takes the last element.
+`argv[1:]` means "from index 1 to the end". The slice syntax is `[start:end]`, and either end may be omitted: `[1:]` omits the end, `[:2]` omits the start, `[:-1]` drops the last element (while negative indexing `[-1]` fetches the last element directly).
 
 On the command line, quote a name containing spaces so it stays one argument:
 

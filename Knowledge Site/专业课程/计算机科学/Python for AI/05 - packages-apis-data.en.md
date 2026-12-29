@@ -16,7 +16,7 @@ sources:
 
 ## What this chapter covers
 
-This is chapter 5 of the long-form video, covering 2:49:11–3:14:58. The previous chapter introduced `import`; this one puts it to work: install third-party packages, reproduce an environment with `requirements.txt`, call a real API, parse the JSON into a dictionary, and turn it into a table with pandas.
+This is chapter 5 of the long-form video. The previous chapter introduced `import`; this one puts it to work: install third-party packages, reproduce an environment with `requirements.txt`, call a real API, parse the JSON into a dictionary, and turn it into a table with pandas.
 
 The instructor calls this the point where the code starts to feel like programming: once the basic blocks (variables, loops, functions) exist, a few dozen lines plus someone else's package can do what used to take hundreds. The API section matters most — an AI system essentially reads data from one system, processes it, and writes to another, and that step almost always happens through an API.
 
@@ -25,7 +25,7 @@ The instructor calls this the point where the code starts to feel like programmi
 | Time | Topic |
 | --- | --- |
 | 2:49:11 | `pip install pandas`, importing with the `pd` alias |
-| 2:50:04 | The two usual causes of `ModuleNotFoundError` |
+| 2:50:04 | Common causes of `ModuleNotFoundError` |
 | 2:52:42 | `requirements.txt`: `pip install -r` and `pip freeze` |
 | 2:56:07 | Finding packages; the naming-conflict trap |
 | 2:56:53 | What an API is: how systems talk to each other |
@@ -49,7 +49,7 @@ import pandas as pd
 
 `as pd` is a community convention; nearly all pandas code uses it, and reading others' code assumes it.
 
-### Two causes of ModuleNotFoundError
+### Common causes of ModuleNotFoundError
 
 ```python
 from pydantic import BaseModel
@@ -116,9 +116,9 @@ This matters because the code only runs as expected with matching versions; vers
 ### Naming conflicts
 
 ```python
-import datetime
-datetime = "2025-01-01"   # overwrites the module name
-datetime.now()            # AttributeError
+from datetime import datetime
+datetime = "2025-01-01"   # overwrites the imported class name
+datetime.now()            # AttributeError: 'str' object has no attribute 'now'
 ```
 
 `import` binds a name, and reassigning it overwrites that binding. Avoid variable names that collide with imported modules (`datetime`, `random`, `json`, ...).
@@ -156,7 +156,7 @@ print(response.status_code)
 # 200
 ```
 
-`200` means success. Status codes follow HTTP: 2xx succeeds, 4xx means the request is wrong (bad parameters, no permission), 5xx means the server failed. The f-string that inserts latitude and longitude reuses the previous chapter's syntax.
+`200` means success. Status codes follow HTTP: 2xx succeeds, 4xx means the request is wrong (bad parameters, no permission), 5xx means the server failed. The f-string that inserts latitude and longitude reuses syntax from earlier chapters.
 
 ### Parsing JSON
 
@@ -166,7 +166,7 @@ print(type(data))
 # <class 'dict'>
 ```
 
-`response.json()` turns the returned JSON text into a Python dictionary. Use the indexing from the previous chapter to walk it:
+`response.json()` turns the returned JSON text into a Python dictionary. Use the dictionary indexing from earlier chapters to walk it:
 
 ```python
 print(data["current"]["temperature_2m"])

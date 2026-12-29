@@ -16,7 +16,7 @@ sources:
 
 ## What this chapter covers
 
-This is the first chapter of a single 5-hour-15-minute video, covering 0:00–52:07. The course ships without chapters, so this note is one of nine thematic divisions. The chapter does exactly one thing: it builds a Python working environment you can keep using.
+This is the first chapter of a single 5-hour-15-minute video. The course ships without chapters, so this note is one of nine thematic divisions. The chapter does exactly one thing: it builds a Python working environment you can keep using.
 
 The reasoning is direct. Getting an AI to write a snippet of Python is easy now; knowing where the code lives, which interpreter runs it, where dependencies are installed and how to reproduce a project is the hard part. Most tutorials install Python and jump straight into isolated examples, and learners cannot start a project on their own afterwards. So the chapter deliberately covers the whole toolchain: install Python, install VS Code, configure extensions, create a project and a workspace, create a virtual environment, install the first package, and run code in the interactive window.
 
@@ -31,7 +31,7 @@ The reasoning is direct. Getting an AI to write a snippet of Python is easy now;
 | 18:22 | Creating hello.py and the first print |
 | 21:19 | Running the script: play button, shortcut, underlying command |
 | 31:25 | Why virtual environments exist |
-| 34:05 | Creating a venv from the command palette; 37:04 from the terminal |
+| 34:05 | Creating a venv from the command palette or the terminal |
 | 38:55 | Installing requests with pip and importing it |
 | 44:35 | Installing ipykernel and enabling the Jupyter interactive window |
 
@@ -240,7 +240,11 @@ The interactive window keeps state in memory: variables exist only in the sessio
 
 **3. After `pip install requests`, `import requests` still raises ModuleNotFoundError. What is the most likely cause, and how do you check?**
 
-> **Reference answer**: Install and run are in different environments — the terminal was not inside `.venv` when the package was installed, so it went into the global Python, or VS Code's interpreter is not the `.venv` one. Check in order: (1) does the prompt show `(.venv)`; (2) run `python -c "import sys; print(sys.executable)"` and compare with the interpreter shown in the VS Code status bar; (3) if the environment was just created, close the old terminal and open a new one; (4) if all match, restart VS Code to clear the language-server cache.
+> **Reference answer**: Install and run are in different environments — the terminal was not inside `.venv` when the package was installed, so it went into the global Python, or VS Code's interpreter is not the `.venv` one. Check in order:
+> 1. does the prompt show `(.venv)`;
+> 2. run `python -c "import sys; print(sys.executable)"` and compare with the interpreter shown in the VS Code status bar;
+> 3. if the environment was just created, close the old terminal and open a new one;
+> 4. if all match, restart VS Code to clear the language-server cache.
 
 **4. How does the `.venv` folder relate to the system Python, and what happens if you delete it?**
 

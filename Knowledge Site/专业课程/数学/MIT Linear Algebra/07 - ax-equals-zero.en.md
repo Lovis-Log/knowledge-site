@@ -107,7 +107,7 @@ $$
 
 "Free" means they may be assigned arbitrarily; the equations then determine the pivot variables uniquely.
 
-> **Key takeaway**: Elimination finds the r genuinely independent equations; the remaining n-r directions are free choices, and they span the nullspace.
+> **Key takeaway**: Elimination finds the $r$ genuinely independent equations; the remaining $n-r$ directions are free choices, and they span the nullspace.
 
 ## Special solutions: give free variables 1 and 0
 
@@ -370,7 +370,7 @@ Rank equals the number of pivots, and also the number of independent directions 
 > $$
 > N=\begin{bmatrix}-F\\ I\end{bmatrix}.
 > $$
-> Each column is one special solution, and there are $n-r$ of them, the dimension of the nullspace. Here $F=\begin{bmatrix}2&-2\\0&2\end{bmatrix}$, so $N=\begin{bmatrix}-2&2\\1&0\\0&-2\\0&1\end{bmatrix}$, whose columns are exactly $\mathbf{s}_1,\mathbf{s}_2$.
+> Each column is one special solution, and there are $n-r$ of them, the dimension of the nullspace. Here $F=\begin{bmatrix}2&-2\\0&2\end{bmatrix}$; placing the rows of $-F$ (for $x_1,x_3$) and $I$ (for $x_2,x_4$) back into the original variable order gives $N=\begin{bmatrix}-2&2\\1&0\\0&-2\\0&1\end{bmatrix}$, whose columns are exactly $\mathbf{s}_1,\mathbf{s}_2$.
 
 **3. In the second example, why is the rank still $2$ after the row exchange?**
 

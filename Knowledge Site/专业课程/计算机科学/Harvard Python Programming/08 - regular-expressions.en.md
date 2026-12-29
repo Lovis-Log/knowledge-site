@@ -14,7 +14,7 @@ sources:
     publishedAt: 2023-05-01
 ---
 
-This is chapter 8 of the long video (about 16 hours), corresponding to CS50P lecture 7, "Regular Expressions", covering 8:32:47–10:37:47. A regular expression (regex) is a **description of the shape of text**. With it a program can decide whether a string looks like an email address, normalise messy input into one format, or pull the part it wants out of a longer string.
+This is chapter 8 of the long video (about 16 hours), corresponding to CS50P lecture 7, "Regular Expressions". A regular expression (regex) is a **description of the shape of text**. With it a program can decide whether a string looks like an email address, normalise messy input into one format, or pull the part it wants out of a longer string.
 
 ## Starting without regex
 
@@ -97,7 +97,7 @@ else:
 | `{m}` | exactly m repetitions |
 | `{m,n}` | between m and n repetitions |
 
-`.*@.*` means "any characters, an at-sign, any characters". It still accepts a lone `@`, because `*` permits zero repetitions. Change to `.+.+` and both sides need at least one character:
+`.*@.*` means "any characters, an at-sign, any characters". It still accepts a lone `@`, because `*` permits zero repetitions. Change to `.+@.+` and both sides need at least one character:
 
 ```python
 if re.search(r".+@.+", email):
@@ -325,14 +325,14 @@ This generalises beyond regex: in any dense-expression, vague-error domain — r
 - `.` any character, `*` zero or more, `+` one or more, `?` optional, `{m,n}` a repetition range.
 - A literal dot is `\.`; write patterns as raw strings `r"..."`.
 - `^`/`$` anchor start and end; `^` inside brackets means negation.
-- `[a-z0-9_]` equals `\w`; `\w` excludes dots, so it is not "valid email characters".
+- For ASCII characters, `[a-zA-Z0-9_]` equals `\w`; `\w` excludes dots, so it is not "valid email characters".
 - Captures are read with `.group(n)`; numbering starts at 1, and `group(0)` is the whole match.
 - `re.sub` performs pattern-based replacement; `re.split` and `re.findall` split and find all.
 - The `re.IGNORECASE` flag makes matching case-insensitive without changing the string.
 
 ## Comprehension check
 
-**1. Why does `.+@.+\.edu` accept `malan@harvard?edu`, and how do you fix it?**
+**1. Why does `.+@.+.edu` accept `malan@harvard?edu`, and how do you fix it?**
 
 > **Reference answer**: `.` is the metacharacter for "any character", and the dot in `.edu` was left unescaped, so it matched `?`. The fix is to write `r".+@.+\.edu"`, escaping the dot so the engine treats it as a literal period. This is also why regex strings are raw strings: otherwise Python's own string escaping may consume the backslash before the engine sees it.
 

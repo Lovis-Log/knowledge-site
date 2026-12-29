@@ -141,7 +141,7 @@ $$
 A=\mathbf{u}\mathbf{v}^\top,
 $$
 
-where $\mathbf{u}$ is a column and $\mathbf{v}^\top$ is a row. Every column of the product is a multiple of $\mathbf{u}$.
+where $\mathbf{u}$ is a nonzero column and $\mathbf{v}^\top$ is a nonzero row. Every column of the product is a multiple of $\mathbf{u}$.
 
 ### Example
 
@@ -295,7 +295,7 @@ The mathematical interest is that **a few shortcuts collapse the distances drama
 
 > **Reference answer**: Use the **adjacency matrix** $A$: rows and columns index people, with $a_{ij}=1$ if person $i$ and person $j$ are friends and $a_{ij}=0$ otherwise, and $a_{ii}=0$ by convention. Friendship is undirected, so $a_{ij}=a_{ji}$ and $A$ is symmetric with zero diagonal.
 >
-> Powers of the adjacency matrix record path counts: $(A^2)_{ij}$ is the number of length-two paths from $i$ to $j$, and $(A^k)_{ij}$ counts paths of length $k$ — which is why "six degrees of separation" is a matrix question. Note: the next lecture uses the **incidence matrix** instead (rows are nodes, columns are edges), where the four subspaces have direct network meanings, such as the null space describing circulations.
+> Powers of the adjacency matrix record path counts: $(A^2)_{ij}$ is the number of length-two paths from $i$ to $j$, and $(A^k)_{ij}$ counts paths of length $k$ — which is why "six degrees of separation" is a matrix question. Note: the next lecture uses the **incidence matrix** instead (rows are edges, columns are nodes), where the four subspaces have direct network meanings, such as the null space describing constant potentials and the left null space describing loops and circulations.
 
 ## How this connects to the course
 

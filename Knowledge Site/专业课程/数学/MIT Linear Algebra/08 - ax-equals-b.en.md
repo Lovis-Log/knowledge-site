@@ -308,9 +308,9 @@ One sentence: **rank tells you the structure of the solution set; the actual ent
 - Particular solution: set all free variables to zero and back-substitute.
 - General solution: $\mathbf{x}=\mathbf{x}_p+\mathbf{x}_n$, with $\mathbf{x}_n$ ranging over the nullspace.
 - The solution set is a translate of the nullspace; it misses the origin, so it is not a subspace.
-- Full column rank: zero or one. Full row rank: always infinitely many. Full square rank: exactly one. General: zero or infinitely many.
+- Full column rank ($r=n<m$): zero or one. Full row rank ($r=m<n$): always infinitely many. Full square rank ($r=m=n$): exactly one. General ($r<m,\ r<n$): zero or infinitely many.
 
-> **Pitfall**: Confusing "infinitely many solutions" with "always solvable": full column rank gives zero or one solution, full row rank gives infinitely many, and the general case gives zero or infinitely many.
+> **Pitfall**: Confusing "infinitely many solutions" with "always solvable": full column rank ($r=n<m$) gives zero or one solution, full row rank with $n>m$ gives infinitely many, and the general case gives zero or infinitely many.
 
 ## Check your understanding
 

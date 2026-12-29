@@ -16,6 +16,39 @@ function versionOf(book: string, chapter: string) {
   return { ...version, questions: version.questions };
 }
 
+test("professional examples keep the full prompt in both the chapter and favorites", () => {
+  const cases = [
+    ["3b1b-essence-of-linear-algebra", "06-determinant", "zh", "同阶实方阵", "有向体积"],
+    ["3b1b-essence-of-linear-algebra", "06-determinant", "en", "real square matrices", "signed volume"],
+    ["python-math-modeling", "13-difference-equation-models", "zh", "斐波那契数列", "特征方程"],
+    ["python-math-modeling", "13-difference-equation-models", "zh", "养殖场分龄养殖", "假设与变量"],
+    ["python-math-modeling", "13-difference-equation-models", "zh", "酵母培养物增长", "问题分析"],
+  ] as const;
+  const win = new Window();
+  try {
+    for (const [book, slug, lang, stem, solution] of cases) {
+      const version = books.find(b => b.slug === book)?.chapters.find(c => c.slug === slug)?.versions[lang];
+      assert.ok(version?.questions, slug);
+      const q = version.questions.find(item => questionText(version.body, item).prompt.includes(stem));
+      assert.ok(q, stem);
+      const { prompt, answer } = questionText(version.body, q);
+      const required = stem === "斐波那契数列" ? "F_1=F_2=1" : stem === "养殖场分龄养殖" ? "五年内" :
+        stem === "酵母培养物增长" ? "661.8" : "\\det(AB)";
+      assert.ok(prompt.includes(required), stem);
+      assert.ok(!prompt.includes(solution) && answer.includes(solution), stem);
+      const root = win.document.createElement("div");
+      root.innerHTML = renderToStaticMarkup(createElement(Markdown, {
+        markdown: version.body, lang, studyProfile: "pro-stem", questions: version.questions,
+      }));
+      const card = root.querySelector('[data-question-key="' + q.key + '"]');
+      assert.ok(card, stem);
+      for (const fold of root.querySelectorAll(".fold-proof")) fold.remove();
+      assert.ok(card.isConnected || root.contains(card));
+      assert.ok(card.textContent.includes(required), stem);
+    }
+  } finally { void win.close(); }
+});
+
 test("independent calculus questions retain the shared instruction and just their own answer", () => {
   const v = versionOf("campus-mathematical-analysis", "44-chapter-04-exercises");
   const parts = v.questions.filter(q => questionText(v.body, q).prompt.includes("## 第 6 题"));

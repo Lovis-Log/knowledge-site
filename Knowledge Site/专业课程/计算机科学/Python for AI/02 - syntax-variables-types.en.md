@@ -16,7 +16,7 @@ sources:
 
 ## What this chapter covers
 
-This is chapter 2 of the long-form video, covering 52:07–1:40:34. The previous chapter built the workbench; this one starts writing Python: what basic actions a program is made of, the hard rules and style conventions of the syntax, how to read an error, how variables hold data, the basic data types, and the operators that let data drive decisions.
+This is chapter 2 of the long-form video. The previous chapter built the workbench; this one starts writing Python: what basic actions a program is made of, the hard rules and style conventions of the syntax, how to read an error, how variables hold data, the basic data types, and the operators that let data drive decisions.
 
 The framing is explicit: every concept here is small on its own and can even look pointless, but combining four actions — storing, deciding, repeating and calculating — is enough to build a support-ticket router or a document summariser. The goal of the chapter is familiarity, not memorisation.
 
@@ -306,6 +306,7 @@ Combined conditions read almost like English:
 ```python
 is_drunk = False
 can_drive = age >= 16 and has_license and not is_drunk
+print(can_drive)  # True (continuing with age = 25, has_license = True)
 ```
 
 Note that a boolean variable is already a truth value; `has_license` is enough, no `== True` needed. Both work, the shorter form is idiomatic.

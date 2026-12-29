@@ -926,6 +926,39 @@ function isBareExampleHeading(el: HtmlElement): boolean {
   return /^(?:课堂)?(?:例题|例)$/.test(text);
 }
 
+// A separate problem label can introduce several paragraphs and data tables.
+// Use the same boundary for the reader and the persisted question index.
+const problemLead = /^(?:问题与数据|题目|问题|数据|已知条件|Problem|Question)(?=$|[\s：:。．（(])/i;
+const solutionStep = /^(?:假设与变量|问题分析|模型(?:建立|求解)?|建模|求解过程|算法(?:设计)?|程序(?:实现)?|解答?|分析|Solution|Approach)(?=$|[\s：:。．（(])/i;
+
+function professionalPromptEnd(group: RootContent[], initial: number): number {
+  let end = initial;
+  const title = plainText(group[0]).trim();
+  let data = false;
+  for (let i = initial; i < group.length; i++) {
+    const child = group[i];
+    if (isWhitespaceText(child)) continue;
+    if (!isElement(child) || isCampusFoldWrapper(child)) break;
+    const text = plainText(child).trim();
+    if (solutionStep.test(text) || (child.tagName === "pre" && !isDisplayMathPre(child))) break;
+    if (end === initial && problemLead.test(text)) {
+      data = /^(?:问题与数据|数据)/.test(text) || /^(?:问题|题目|Problem|Question)\s*[：:]?$/i.test(text);
+    } else if (data) {
+      if (child.tagName === "p" && leadingStrongInfo(child) && !/^(?:表\s*\d|任务|要求)/.test(text)) break;
+    } else if (end > initial) {
+      // Text following the formula may complete the interrupted question.
+      if (!/^(?:的(?:特征值|数值解|特解|解|随机抽样|最大值)|其中\s*\\|在.+(?:的数值解|的解)|表\s*\d)/.test(text)
+        && child.tagName !== "table") break;
+    } else if (!isDisplayMathPre(child) || !/^例/.test(title) ||
+      !(/(?:下列|如下|方程组|求解|积分|检验|求指数分布|计算$|求$)/.test(title) ||
+        /^(?:\\(?:min|max|begin\{cases\})|A(?:\^.*)?=\\begin\{bmatrix\}|\(v_)/.test(text))) {
+      break;
+    }
+    end = i + 1;
+  }
+  return end;
+}
+
 // Verbs that turn a bold `**例…**` paragraph into a genuine problem prompt rather
 // than an inline illustrative sentence.
 const TASK_CUE =
@@ -935,7 +968,7 @@ const TASK_CUE =
  * Pass 2: Wrap theorem, property, corollary, lemma, and example statements
  * (plus their immediately attached proof/solution fold) in `.math-item-card`.
  */
-function groupCards(nodes: RootContent[]): RootContent[] {
+function groupCards(nodes: RootContent[], professional: boolean): RootContent[] {
   const out: RootContent[] = [];
   let i = 0;
 
@@ -977,7 +1010,7 @@ function groupCards(nodes: RootContent[]): RootContent[] {
     }
 
     const starterText = node.tagName === "p" ? plainText(node) : "";
-    const promptHasTask = TASK_CUE.test(starterText);
+    let promptHasTask = TASK_CUE.test(starterText);
     let derivationLike = false;
     const group: RootContent[] = [node];
     let j = i + 1;
@@ -987,6 +1020,7 @@ function groupCards(nodes: RootContent[]): RootContent[] {
     let contentBlocks = 0;
     let promptEnd = 1;
     let promptBlock = false;
+    let labelledProblem = false;
 
     while (j < nodes.length) {
       const next = nodes[j];
@@ -1035,6 +1069,9 @@ function groupCards(nodes: RootContent[]): RootContent[] {
 
       if (next.tagName === "p") {
         const nextStrong = leadingStrongInfo(next);
+        const problemIntro = professional && cardInfo.kind === "example" && !contentBlocks &&
+          problemLead.test(plainText(next).trim());
+        if (problemIntro) labelledProblem = promptHasTask = true;
         if (nextStrong) {
           // Stop on any new card, definition, problem, or unrelated section header.
           const mergedExamplePrompt =
@@ -1053,7 +1090,8 @@ function groupCards(nodes: RootContent[]): RootContent[] {
             cardInfo.kind === "example"
               ? isExampleCardBoundaryBold(nextStrong.label, nextStrong.hasRest)
               : isStandaloneTopicBold(next) || Boolean(campusCardStarter(nextStrong.label));
-          if (!prompt && boundaryBold) break;
+          const modelStep = labelledProblem && solutionStep.test(nextStrong.label);
+          if (!prompt && !problemIntro && !modelStep && boundaryBold) break;
           if (campusProseFold(nextStrong.label)) break;
           if (
             !prompt &&
@@ -1126,10 +1164,13 @@ function groupCards(nodes: RootContent[]): RootContent[] {
     // Heading and prose examples without an explicit solution/proof fold keep their prompt
     // visible and collapse the following derivation into an implicit 「解答」 fold.
     let cardGroup = group;
-    if (cardInfo.kind === "example" && !seenFold) {
-      let bodyStart = Math.max(1, promptEnd);
+    if (cardInfo.kind === "example" && (!seenFold || labelledProblem)) {
+      let bodyStart = professional ? professionalPromptEnd(group, promptEnd) : promptEnd;
       while (bodyStart < group.length && isWhitespaceText(group[bodyStart])) bodyStart += 1;
-      const body = group.slice(bodyStart);
+      // Complete-code folds can follow a still-unfolded model derivation.
+      const existingFold = group.findIndex(child => isElement(child) && isCampusFoldWrapper(child));
+      const bodyEnd = existingFold < 0 ? group.length : existingFold;
+      const body = group.slice(bodyStart, bodyEnd);
       const hasBody = body.some((child) => !isWhitespaceText(child));
       const shouldFold = isHeadingCard || promptHasTask || derivationLike;
       if (hasBody && shouldFold) {
@@ -1137,7 +1178,7 @@ function groupCards(nodes: RootContent[]): RootContent[] {
           { zh: "解答", en: "Solution", kind: "solution" },
           body,
         );
-        cardGroup = [...group.slice(0, bodyStart), fold];
+        cardGroup = [...group.slice(0, bodyStart), fold, ...group.slice(bodyEnd)];
       }
     }
 
@@ -2083,7 +2124,7 @@ export function rehypeStudyBlocks(options?: {
     if (!Array.isArray(tree.children)) return;
     if (profile === "campus-stem" || profile === "pro-stem") {
       const folded = groupFolds(tree.children);
-      tree.children = groupCards(folded);
+      tree.children = groupCards(folded, profile === "pro-stem");
       return;
     }
     if (profile === "english-news") {

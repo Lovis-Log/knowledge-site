@@ -117,7 +117,7 @@ In physics it has an informal but vivid name: **jerk**.
 
 A nonzero jerk means **the acceleration itself is changing**. The lurching discomfort of a bad driver usually comes not from the size of the acceleration but from its sudden changes — that is, from jerk.
 
-Beyond that, higher derivatives add no new concept; they repeat the same operation. They matter greatly in Taylor series, where a function's behaviour near a point is completely determined by its derivatives there.
+Beyond that, higher derivatives add no new concept; they repeat the same operation. They matter greatly in Taylor series, where for most familiar smooth (analytic) functions, the behaviour near a point is completely determined by the derivatives there.
 
 > **Pitfall**: The notation $\dfrac{d^2f}{dx^2}$ is not squaring $d$ but shorthand for a difference of first differences divided by $dx^2$; higher derivatives are no new operation, just repeated differentiation.
 
@@ -142,7 +142,7 @@ Beyond that, higher derivatives add no new concept; they repeat the same operati
 
 **3. Someone says "the car is slowing down." Which sign of the second derivative does that correspond to?**
 
-> **Reference answer**: slowing down means the velocity is decreasing, so the derivative of velocity is negative, i.e. the second derivative of position is negative. Note the distinction: the velocity itself may be positive (the car still moves forward) while shrinking. So "slowing down" corresponds to $s'' < 0$, which can hold together with $s' > 0$.
+> **Reference answer**: when the car is moving forward ($s' > 0$), slowing down means velocity is decreasing, so its derivative is negative, i.e. $s'' < 0$ (even though $s'$ itself stays positive while shrinking). Worth noting: if the car were reversing ($s' < 0$), slowing down would mean velocity increasing toward zero, so $s'' > 0$ — in general, slowing down means velocity and acceleration have opposite signs.
 
 **4. Why does a nonzero jerk feel unpleasant?**
 

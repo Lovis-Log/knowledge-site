@@ -202,4 +202,4 @@ The lecture's numbers: success after SFT is around 0.5; adding RL pushes it abov
 
 ## How this connects to the course
 
-This lecture turns "environment understanding" into the GUI. Tool calls from the previous lecture become clicks and keystrokes. The next lecture revisits imitation learning through supervised fine-tuning, and lectures 9 and 11 expand the reinforcement learning sketched here.
+This lecture turns "environment understanding" into the GUI. Tool calls from earlier lectures (lectures 2 and 6) become clicks and keystrokes. The next lecture (lecture 8) revisits imitation learning through supervised fine-tuning, and lectures 9 and 11 expand the reinforcement learning sketched here.

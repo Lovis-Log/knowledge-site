@@ -112,7 +112,7 @@ $$
 \lim_{h\to 0}\frac{(2+h)^3-8}{h} = 12 ,
 $$
 
-matching the $3\cdot 2^2 = 12$ computed in the previous lecture.
+matching the $3\cdot 2^2 = 12$ computed in lecture 2.
 
 ## ε-δ: making "approach" precise
 
@@ -210,7 +210,7 @@ Check: $-\dfrac{\pi}{2} \approx -1.5708$, consistent with the $-1.57$ found at $
 
 ### The general form
 
-> **Derivation**: Abstract the procedure. Let $f$ and $g$ both vanish at $x=a$, and both be differentiable there (each looks like a line when zoomed in).
+> **Derivation**: Abstract the procedure. Let $f$ and $g$ both vanish at $x=a$, both be differentiable there (each looks like a line when zoomed in), and satisfy $g'(a) \neq 0$.
 >
 > Near $a$, write $x = a + dx$. Since $f(a)=0$,
 >
@@ -230,7 +230,7 @@ Check: $-\dfrac{\pi}{2} \approx -1.5708$, consistent with the $-1.57$ found at $
 > \lim_{x\to a}\frac{f(x)}{g(x)} = \frac{f'(a)}{g'(a)} .
 > $$
 >
-> That is **L'Hôpital's rule**: for a $\dfrac{0}{0}$ limit, differentiate numerator and denominator separately and substitute the troublesome point.
+> That is the most direct version of **L'Hôpital's rule**: for a $\dfrac{0}{0}$ limit, differentiate numerator and denominator separately and evaluate at the point (if $f'(a)=g'(a)=0$ as well, the rule can be applied repeatedly to $\dfrac{f'(x)}{g'(x)}$ under standard differentiability and limit-existence conditions).
 >
 > A historical footnote: the rule was discovered by Johann Bernoulli. L'Hôpital was a wealthy nobleman who paid Bernoulli for the rights to some of his mathematical discoveries, so the name went to the patron.
 

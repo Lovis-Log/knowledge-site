@@ -22,7 +22,7 @@ sources:
 
 The previous chapter showed how to call an API, process data with pandas and draw charts — but the code still lived in unrelated scripts. This chapter turns those pieces into a project: how to lay out folders, where Python looks for files, how to read and write several data formats, how to split code into reusable modules, and how to keep a program running when something fails.
 
-This is chapter 6 of the long course, covering 3:14:58–3:45:49. The first few minutes finish the visualization example from the previous chapter before the "Practical Python" section begins.
+This is chapter 6 of the long course. The first few minutes finish the visualization example from the previous chapter before the "Practical Python" section begins.
 
 ## Timeline
 

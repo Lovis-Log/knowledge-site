@@ -258,7 +258,11 @@ The lesson: **passing a benchmark is not the same as being usable; compaction mu
 
 **1. Why does "supports 1M tokens" not imply "uses 1M tokens well"?**
 
-> **Reference answer**: The claim answers only the **capacity** question — the window fits the tokens. Using them well is a different problem with four parts: (1) architecture, whether attention actually carries information across that distance, given the $O(n^2)$ cost and the trade-offs of sparse or linear approximations; (2) positional encoding and length extrapolation, since training only saw distances up to $L$ and relative positions break beyond that without fixes such as PI or YaRN; (3) training data, because genuinely coherent 128k documents are rare — the bottleneck is data, not compute; (4) evaluation, since passing a needle-in-a-haystack retrieval test says nothing about long-range reasoning or instruction persistence.
+> **Reference answer**: The claim answers only the **capacity** question — the window fits the tokens. Using them well is a different problem with four parts:
+> 1. architecture, whether attention actually carries information across that distance, given the $O(n^2)$ cost and the trade-offs of sparse or linear approximations;
+> 2. positional encoding and length extrapolation, since training only saw distances up to $L$ and relative positions break beyond that without fixes such as PI or YaRN;
+> 3. training data, because genuinely coherent 128k documents are rare — the bottleneck is data, not compute;
+> 4. evaluation, since passing a needle-in-a-haystack retrieval test says nothing about long-range reasoning or instruction persistence.
 
 **2. What does linear attention gain and lose by removing softmax?**
 

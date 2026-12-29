@@ -90,7 +90,7 @@ $$
 
 with coefficients $1,-\dfrac13,\dfrac15,-\dfrac17,\dots$ on the odd frequencies only, all scaled by $\dfrac{4}{\pi}$.
 
-The phrase "the infinite sum equals" needs unpacking. Consider numbers: $\sum \dfrac{(-1)^{k}}{2k+1}=\dfrac{\pi}{4}$. Every partial sum is rational and never actually equals the irrational $\dfrac{\pi}{4}$, yet they get **arbitrarily close** and stay there. "Equals" is shorthand for that mouthful.
+The phrase "the infinite sum equals" needs unpacking. Consider numbers: $\sum_{k=0}^{\infty} \dfrac{(-1)^{k}}{2k+1}=\dfrac{\pi}{4}$. Every partial sum is rational and never actually equals the irrational $\dfrac{\pi}{4}$, yet they get **arbitrarily close** and stay there. "Equals" is shorthand for that mouthful.
 
 Functions work the same way, with many values converging in parallel. Fix an input $x$:
 
@@ -116,7 +116,7 @@ A real-valued function is just a very boring drawing — a one-dimensional penci
 
 ### A counter-rotating pair
 
-Decompose such a one-dimensional drawing and something special happens: the vectors at frequency $1$ and $-1$ have equal length and are horizontal mirror images. As they rotate, their sum stays on the real axis and oscillates up and down — **that is a sine wave**.
+Decompose such a one-dimensional drawing and something special happens: the vectors at frequency $1$ and $-1$ have equal length and are mirror images across the real axis (complex conjugates). As they rotate in opposite directions, their imaginary parts always cancel, so their sum stays on the real axis and oscillates back and forth (tilt the real axis vertically and you recover the familiar up-and-down wave) — **that is a sine wave**.
 
 This can feel like a strange way to think about a sine wave, since we are used to its graph rather than to a point wandering along the real axis. But in the broader setting of complex-valued functions, this oscillation on a line is what a sine wave is.
 
@@ -136,7 +136,11 @@ $$
 
 with $n$ ranging over all integers. As $t$ goes from $0$ to $1$ the exponent covers $n\cdot 2\pi$, that is, $n$ full turns. At $n=0$ it does not move, which is exactly the constant term — writing it as $e^0$ looks silly but keeps the pattern uniform.
 
-The knobs available are each vector's **initial length and direction**, set by multiplying by a complex constant $c_n$.
+The knobs available are each vector's **initial length and direction**, set by multiplying by a complex constant $c_n$; summing over all integer frequencies gives
+
+$$
+f(t) = \sum_{n=-\infty}^{\infty} c_n e^{\,n\cdot 2\pi i t}.
+$$
 
 ## Extracting the coefficients
 
@@ -195,7 +199,7 @@ scene: fourier-epicycles
 - The complex Fourier series writes a function as a sum of vectors rotating at integer frequencies; initial lengths and angles can be tuned to draw any shape.
 - "Decomposing a real function into sine waves" is a special case: a sine wave is a pair of counter-rotating vectors.
 - The heat equation is linear, so solutions superpose and scale; high frequencies decay faster, so profiles smooth out.
-- Discontinuous profiles such as the step function still have cosine series, with coefficients $\dfrac{4}{\pi}\left(1,-\dfrac13,\dfrac15,\dots\right)$.
+- Discontinuous profiles such as the step function still have cosine series, with coefficients $\dfrac{4}{\pi}\left(1,-\dfrac13,\dfrac15,\dots\right)$ on the odd frequencies.
 - "The infinite sum equals" means partial sums approach the limit arbitrarily closely; at a jump the series takes the midpoint.
 - The complex exponential $e^{2\pi int}$ is the building block, with $n=0$ giving the constant term.
 - $c_0$ is the average of the function over $[0,1]$.
@@ -206,7 +210,7 @@ scene: fourier-epicycles
 
 **1. Why can no finite sum of sine waves represent a step function exactly?**
 
-> **Reference answer**: a finite sum of continuous functions is continuous, while the step function jumps at $x=0.5$, so no finite sum can equal it. A finite sum of cosines is also smooth and cannot be perfectly flat on an interval. Only an infinite sum, with a limit process, can produce the qualitative change of a discontinuity — the same phenomenon as partial sums staying rational while the limit is irrational.
+> **Reference answer**: a finite sum of continuous functions is continuous, while the step function jumps at $x=0.5$, so no finite sum can equal it. A non-constant finite sum of cosines is also analytic and cannot be perfectly flat on any non-empty interval. Only an infinite sum, with a limit process, can produce the qualitative change of a discontinuity — the same phenomenon as partial sums staying rational while the limit is irrational.
 
 **2. What does "the infinite sum equals $\dfrac{\pi}{4}$" mean precisely?**
 
@@ -216,7 +220,7 @@ scene: fourier-epicycles
 
 > **Reference answer**: because the series' limit there is fixed by the cosines. At $x=0.5$ every $\cos(k\pi x)$ with odd $k$ equals $0$, so every partial sum is $0$ and the limit is $0$. For the identity to hold, the step function must take the midpoint of the jump at that point. The series converges to a version of the function that agrees almost everywhere, with isolated points needing separate conventions.
 
-**4. Why does $\int_0^1 f(t)e^{-2\pi int}dt$ isolate $c_n$?**
+**4. Why does $\int_0^1 f(t)e^{-2\pi int}\,dt$ isolate $c_n$?**
 
 > **Reference answer**: multiplying by $e^{-2\pi int}$ shifts every frequency down by $n$. A term originally at frequency $k$ becomes $k-n$, completes $k-n$ whole turns over $[0,1]$, and therefore integrates to zero; only the $k=n$ term becomes frequency zero, stops rotating, and integrates to exactly its coefficient $c_n$. In essence this exploits the orthogonality of complex exponentials on $[0,1]$.
 

@@ -213,7 +213,7 @@ $$
 
 Because the baseline depends only on the prompt and the model, the estimate stays unbiased. Group comparison happens within one task, so difficulty is never mixed across tasks.
 
-The pipeline below traces one GRPO update: a prompt $q$ samples $G\approx 8$ rollouts, rewards $r_i\in\{0,1\}$ are scored, and the group mean $\bar R=\frac1G\sum r_j$ alone serves as the baseline for $A_i=R_i-\bar R$ before a clipped and KL-regularized policy-gradient step. Note the DR-GRPO correction: no division by group std or length.
+The pipeline below traces one GRPO update: a prompt $q$ samples $G\approx 8$ rollouts, rewards $r_i\in\{0,1\}$ are scored, and the group mean $\bar R=\dfrac{1}{G}\sum r_j$ alone serves as the baseline for $A_i=R_i-\bar R$ before a clipped and KL-regularized policy-gradient step. Note the DR-GRPO correction: no division by group std or length.
 
 ![Five-step GRPO pipeline: prompt q → G rollouts → rewards r_i∈{0,1} → group-mean advantage A_i=R_i−R̄ → clipped + KL policy gradient; highlights no separate Critic model and DR-GRPO dropping std/length normalization](/images/pro-cs-ai/cmu-rl-grpo-pipeline-en.svg)
 
@@ -224,7 +224,7 @@ The pipeline below traces one GRPO update: a prompt $q$ samples $G\approx 8$ rol
 - **Do not divide by the group standard deviation.** Dividing standardizes across difficulties and strips the advantage of any sense of task difficulty. Subtract the mean only.
 - **Do not divide by generation length.** Normalizing by token count favors long wrong answers. Divide by a constant — the maximum possible generation length.
 
-The original GRPO also includes importance-ratio clipping and a KL penalty against the initial policy for stability; those come in the next lecture.
+The original GRPO also includes importance-ratio clipping and a KL penalty against the initial policy for stability; those come in lecture 11.
 
 ### All-correct or all-wrong groups carry no signal
 
@@ -287,4 +287,4 @@ The cost is real interaction with the environment: slow, expensive, and noisy in
 
 ## How this connects to the course
 
-The previous lecture's SFT provides the cold-start checkpoint; this one gives the basic policy gradient. The next lecture handles off-policy data, clipping, KL regularization, and stability; the one after that covers the rollout, inference, and training systems that support these algorithms.
+The previous lecture's SFT provides the cold-start checkpoint; this one gives the basic policy gradient. Lecture 10 applies these ideas to deep research; lecture 11 handles off-policy data, clipping, KL regularization, and stability; lecture 12 covers the rollout, inference, and training systems that support these algorithms.

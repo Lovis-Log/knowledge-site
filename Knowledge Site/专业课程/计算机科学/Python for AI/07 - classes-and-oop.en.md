@@ -22,7 +22,7 @@ sources:
 
 This is the most advanced chapter in the course. The goal is not to make you write elaborate class hierarchies immediately, but to build correct intuitions: what a class is, why `self` exists, and when a class is worth the trouble. The lecture repeats that all it asks is for you to see the syntax enough times to recognise it later.
 
-This is chapter 7 of the long course, covering 3:45:49–4:10:04.
+This is chapter 7 of the long course.
 
 ## Timeline
 

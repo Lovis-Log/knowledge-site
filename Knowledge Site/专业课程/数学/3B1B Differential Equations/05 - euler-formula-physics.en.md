@@ -203,13 +203,13 @@ The **fundamental theorem of algebra** guarantees that, as long as roots may be 
 
 The mathematics is saying that $e^{st}$ is a valid solution whenever $s$ takes one of those values. The equation is linear, so scaling each exponential and adding gives the full family. The constants are free knobs, real or complex, controlling amplitude and phase, with values fixed by initial conditions. (Repeated roots carry a nuance that is glossed over here.)
 
-## Beyond the linear case: forced oscillation
+## Beyond the homogeneous case: forced oscillation
 
 Most real equations are not simple linear homogeneous ones.
 
-The prism example is a case in point: charges in glass modelled as damped oscillators, driven by an incoming light wave whose frequency generally has nothing to do with the oscillator's natural frequency. The equation gains one extra term — a cosine driving force.
+The prism example is a case in point: charges in glass modelled as damped oscillators, driven by an incoming light wave whose frequency generally has nothing to do with the oscillator's natural frequency. The equation is still linear, but it gains one extra term on the right — a cosine driving force.
 
-The solution family is no longer a freely tuned combination of exponentials, and guessing $e^{st}$ no longer works. Yet the answer is closer than expected: solutions still look like a combination of four specific exponentials, only with coefficients that cannot be tuned freely. The whole substance of the prism comes down to how those coefficients depend on the driving frequency.
+The solution family is no longer just a freely tuned homogeneous combination of exponentials, and guessing $e^{st}$ alone is no longer enough. Yet the answer is closer than expected: solutions still look like a combination of four specific exponentials (two natural-frequency terms with coefficients set by initial conditions, plus two driving-frequency terms whose coefficients are fixed by the equation). The whole substance of the prism comes down to how those driving-frequency coefficients depend on the frequency of incoming light.
 
 This is a common outcome: real-world differential equations tend to have solutions that are particular combinations of exponentials. That ubiquity is why engineers benefit from reading points on the $s$-plane as growth, decay, and oscillation.
 
@@ -236,7 +236,7 @@ This is a common outcome: real-world differential equations tend to have solutio
 
 **2. Why must $e^{it}$ move on a circle?**
 
-> **Reference answer**: multiplying by $i$ rotates by 90 degrees, so the equation demands that velocity be perpendicular to position and of equal length. Perpendicularity means the length of the position vector does not change (its rate of change is the dot product of position and velocity, which vanishes when they are perpendicular), confining the path to a circle about the origin. Equal length means constant speed of 1, one unit of arc per unit of time. Together they give uniform circular motion.
+> **Reference answer**: multiplying by $i$ rotates by 90 degrees, so the equation demands that velocity be perpendicular to position and of equal length. Perpendicularity means the length of the position vector does not change (the rate of change of half the squared length is the dot product of position and velocity, which vanishes when they are perpendicular), confining the path to a circle about the origin. Equal length means constant speed of 1, one unit of arc per unit of time. Together they give uniform circular motion.
 
 **3. What happens when $x=e^{st}$ is substituted into $m\ddot x+\mu\dot x+kx=0$, and why can the exponential be dropped?**
 
@@ -248,7 +248,7 @@ This is a common outcome: real-world differential equations tend to have solutio
 
 **5. Why does damping push the roots off the imaginary axis, and why does strong damping put them back on the real axis?**
 
-> **Reference answer**: the damping term contributes $\mu s$ to the polynomial, reducing the discriminant. While the discriminant stays negative the roots form a conjugate pair with real part $-\dfrac{\mu}{2m}<0$, so the motion oscillates and decays — the roots move from the imaginary axis into the left half-plane. Once damping is large enough that the discriminant is non-negative, the roots become two negative real numbers, the imaginary part disappears, and the motion is pure decay without oscillation, which is overdamping. In every case the roots stay in the left half-plane, reflecting energy loss.
+> **Reference answer**: the damping term contributes $\mu s$ to the characteristic polynomial, giving the roots a real part $-\dfrac{\mu}{2m}<0$ while the discriminant $\Delta=\mu^2-4mk$ increases with $\mu$ from negative values toward $0$. While $\mu^2<4mk$ (negative discriminant), the roots form a conjugate pair, so the motion oscillates and decays — the roots move from the imaginary axis into the left half-plane. Once damping increases past $\mu^2>4mk$ (positive discriminant), the roots become two distinct negative real numbers, the imaginary part disappears, and the motion is pure decay without oscillation, which is overdamping (the boundary $\mu^2=4mk$ gives a repeated negative real root, critical damping). In every case the roots stay in the left half-plane, reflecting energy loss.
 
 ## How it connects
 

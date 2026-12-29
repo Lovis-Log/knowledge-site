@@ -95,7 +95,7 @@ The integrand is complex-valued, so what does its integral mean?
 
 ### A real warm-up
 
-Let $s$ be real and consider $\int_0^\infty e^{-st}dt$. With the familiar area reading: at $s=1$ the result is $1$, meaning the area under the curve is exactly $1$ — the infinite tail just fills out the unit square.
+Let $s$ be real and consider $\int_0^\infty e^{-st}\,dt$. With the familiar area reading: at $s=1$ the result is $1$, meaning the area under the curve is exactly $1$ — the infinite tail just fills out the unit square.
 
 Other values of $s$ squash the graph horizontally, and the area becomes $\dfrac{1}{s}$. **As $s$ shrinks toward $0$ the area grows, diverging quickly.**
 
@@ -107,7 +107,7 @@ Then each interval $[1,2]$, $[2,3]$, and so on has its own average; adding all t
 
 When $s$ is complex, $e^{-st}$ spirals around the plane while decaying (or growing). Over a unit interval, take the centre of mass of all the outputs — the average for that interval, drawn as an arrow.
 
-Stack those arrows tip to tail in a separate complex plane: the limit of this spiralling sum is $\int_0^\infty e^{-st}dt$.
+Stack those arrows tip to tail in a separate complex plane: the limit of this spiralling sum is $\int_0^\infty e^{-st}\,dt$.
 
 Sanity check: move $s$ to $1$. With no imaginary part there is no oscillation, and all the little arrows stack neatly onto the number $1$ — matching the area computation.
 
@@ -121,19 +121,19 @@ Plot the **length** of that limit above the corresponding $s$ and the magnitude 
 - larger imaginary parts mean more cancellation and smaller magnitude;
 - the **left half-plane is left blank**: there $e^{-st}$ grows exponentially and the integral diverges.
 
-On the boundary — $s$ purely imaginary — it also fails to converge: $e^{-st}$ merely rotates around the unit circle and the vector sum circles forever. But give $s$ even a little positive real part and the integral converges to a definite value; let the real part shrink back to zero and those values approach a clear limit.
+On the boundary — $s$ purely imaginary — it also fails to converge: $e^{-st}$ merely rotates around the unit circle and the vector sum circles forever. But give $s$ even a little positive real part and the integral converges to a definite value; as long as $s\neq 0$, letting the real part shrink back to zero approaches a clear limit.
 
 Placing $s=\sigma+i\omega$ back on the complex plane shows two things at once: the real part $\sigma$ of the exponential $e^{st}$ decides decay versus growth, and the region where the defining integral converges always lies to the right of a vertical line $\operatorname{Re}(s)=\sigma_0$.
 
 ![Complex s-plane: the left half-plane σ<0 shows a decaying spiral for e^{st}, the imaginary axis σ=0 shows pure oscillation with the two poles s=±i of cos t, and the right half-plane σ>0 shows exponential growth; a blue shaded region marks the region of convergence Re(s)>σ₀ with dashed boundary Re(s)=σ₀](/images/pro-math/3b1b-de-laplace-s-plane-en.svg)
 
-*Figure: the three behaviours of e^{st} in the s-plane and the region of convergence Re(s) > σ₀; the poles mark the exponential ingredients.*
+*Figure: the three behaviours of $e^{st}$ in the $s$-plane and the region of convergence $\operatorname{Re}(s) > \sigma_0$; the poles mark the exponential ingredients.*
 
 ## Analytic continuation
 
-For real $s$ we computed $\int_0^\infty e^{-st}dt=\dfrac{1}{s}$. The identity survives into the complex case, though that is not obvious. Check one point: as $s$ approaches $i$, the integral approaches $-i$, and indeed $\dfrac{1}{i}=-i$.
+For real $s$ we computed $\int_0^\infty e^{-st}\,dt=\dfrac{1}{s}$. The identity survives into the complex case, though that is not obvious. Check one point: as $s$ approaches $i$, the integral approaches $-i$, and indeed $\dfrac{1}{i}=-i$.
 
-The trouble is that the right-hand side, $\dfrac{1}{s}$, is defined everywhere except $s=0$, while the left side converges only on the right half-plane. At $s=-1$ the right side says $-1$, yet $\int_0^\infty e^{t}dt$ is plainly not $-1$.
+The trouble is that the right-hand side, $\dfrac{1}{s}$, is defined everywhere except $s=0$, while the left side converges only on the right half-plane. At $s=-1$ the right side says $-1$, yet $\int_0^\infty e^{t}\,dt$ is plainly not $-1$.
 
 This leads to **analytic continuation**, one of the sharpest differences between real and complex functions.
 
@@ -160,10 +160,10 @@ $$
 essentially the same object shifted by $1.5$. Every picture is unchanged; only the location of the blow-up moves from $s=0$ to $s=1.5$. Hence
 
 $$
-\mathcal{L}\{e^{at}\}(s)=\frac{1}{s-a},
+\mathcal{L}\{e^{at}\}(s)=\frac{1}{s-a} \qquad (\operatorname{Re}(s)>\operatorname{Re}(a)),
 $$
 
-with a pole at $s=a$.
+with a pole at $s=a$ (the defining integral converges for $\operatorname{Re}(s)>\operatorname{Re}(a)$, and analytic continuation extends it elsewhere).
 
 If you remember one fact from this lecture, make it this: **the transform of $e^{at}$ is $\dfrac{1}{s-a}$, with a simple pole at $s=a$. Poles expose the exponential pieces of the original.**
 
@@ -189,7 +189,7 @@ The picture agrees. The path of $\cos t\cdot e^{-st}$ is far messier, swinging l
 
 > **Derivation**: The reasoning can be reversed, and that direction is closer to actual practice:
 >
-> 1. Compute $\int_0^\infty \cos t\,e^{-st}dt=\dfrac{s}{s^2+1}$ directly by parts;
+> 1. Compute $\int_0^\infty \cos t\,e^{-st}\,dt=\dfrac{s}{s^2+1}$ ($\operatorname{Re}(s)>0$) directly by parts;
 > 2. Split it with **partial fractions**;
 > 3. The poles at $i$ and $-i$ appear immediately, together with the coefficients $\dfrac12$;
 > 4. Hence the original contains $e^{it}$ and $e^{-it}$.
@@ -216,9 +216,9 @@ On the imaginary axis the Laplace transform is essentially the Fourier transform
 
 ## Check your understanding
 
-**1. Why does $\int_0^\infty \cos t\,e^{-st}dt$ diverge at $s=i$?**
+**1. Why does $\int_0^\infty \cos t\,e^{-st}\,dt$ diverge at $s=i$?**
 
-> **Reference answer**: writing $\cos t=\dfrac12e^{it}+\dfrac12e^{-it}$ puts a term $e^{(i-s)t}$ in the integrand. At $s=i$ its exponent is zero, so it becomes the constant $1$, whose integral over $0$ to infinity diverges. The other terms still oscillate or decay and cause no divergence. That divergence is exactly the pole: it marks the presence of an exponential component at frequency $i$.
+> **Reference answer**: writing $\cos t=\dfrac12e^{it}+\dfrac12e^{-it}$ puts a term $e^{(i-s)t}$ in the integrand. At $s=i$ its exponent is zero, so it becomes the constant $1$, whose integral over $0$ to infinity grows linearly without bound; meanwhile the other term $e^{-2it}$ merely oscillates with bounded partial integrals. That blow-up is exactly the pole: it marks the presence of an exponential component at frequency $i$.
 
 **2. Use the "average vectors stacked tip to tail" picture to explain why larger imaginary parts give smaller magnitudes.**
 
@@ -230,7 +230,7 @@ On the imaginary axis the Laplace transform is essentially the Fourier transform
 
 **4. Why do poles expose exponential pieces? Illustrate with $\cos t$.**
 
-> **Reference answer**: since $\mathcal{L}\{e^{at}\}=\dfrac{1}{s-a}$ has a pole at $s=a$, each pole location corresponds to one exponential $e^{at}$ in the original. For $\cos t=\dfrac12e^{it}+\dfrac12e^{-it}$, the transform is $\dfrac{\dfrac12}{s-i}+\dfrac{\dfrac12}{s+i}$ with poles at $i$ and $-i$, matching the two exponentials; the coefficients $\dfrac12$ are read off the partial-fraction numerators. Pole positions give the frequencies, residues give the weights.
+> **Reference answer**: since $\mathcal{L}\{e^{at}\}=\dfrac{1}{s-a}$ has a pole at $s=a$, each pole location corresponds to one exponential $e^{at}$ in the original. For $\cos t=\dfrac12e^{it}+\dfrac12e^{-it}$, the transform is $\dfrac{\frac{1}{2}}{s-i}+\dfrac{\frac{1}{2}}{s+i}$ with poles at $i$ and $-i$, matching the two exponentials; the coefficients $\dfrac12$ are read off the partial-fraction numerators. Pole positions give the frequencies, residues give the weights.
 
 **5. How does the Laplace transform on the imaginary axis differ from the Fourier transform?**
 

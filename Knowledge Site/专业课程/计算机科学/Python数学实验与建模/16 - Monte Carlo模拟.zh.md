@@ -93,7 +93,9 @@ f(x)=\begin{cases}\lambda e^{-\lambda x},&x>0,\\0,&x\le0\end{cases}
 $$
 
 
-的随机抽样。由 (16.1)：
+的随机抽样。
+
+由 (16.1)：
 
 $$
 R_i=\int_0^{x_i}\lambda e^{-\lambda x}\,\mathrm dx=1-e^{-\lambda x_i}

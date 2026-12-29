@@ -161,7 +161,7 @@ scene: agent-loop-budget
 > - A request has `instructions`, `tools`, and `input`; Codex assembles `input` and places the user message after the system-level items.
 > - After each tool call, the old prompt is an exact prefix of the new prompt, enabling cache hits.
 > - Cache misses come mainly from changes to tools, model, sandbox, or cwd; MCP tool ordering is a classic trap.
-> - Sampling dominates cost; caching turns quadratic growth into linear.
+> - Inference cost dominates network transfer; caching turns repeated-input quadratic growth into linear.
 > - Compaction trades lossy summarization for the ability to continue, so durable facts belong in files.
 
 ## Comprehension check
@@ -172,7 +172,7 @@ scene: agent-loop-budget
 
 **2. Why does the "old prompt is an exact prefix" property matter?**
 
-> **Reference answer**: Prompt caching only hits on exact prefixes. After each tool call Codex appends the tool output to the end of the original prompt, leaving everything before it unchanged, so the next request can reuse the previous sampling computation and cost grows linearly instead of quadratically. Any edit in the middle — reordering tool definitions, for example — breaks the prefix and the cache.
+> **Reference answer**: Prompt caching only hits on exact prefixes. After each tool call Codex appends the tool output to the end of the original prompt, leaving everything before it unchanged, so the next request can reuse prior input processing (prefill / KV cache) and repeated-input cost grows linearly instead of quadratically. Any edit in the middle — reordering tool definitions, for example — breaks the prefix and the cache.
 
 **3. Name three operations that cause a cache miss and explain why.**
 

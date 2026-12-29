@@ -14,7 +14,7 @@ sources:
     publishedAt: 2023-05-01
 ---
 
-This is chapter 9 of the long video (about 16 hours), corresponding to CS50P lecture 8, "Object-Oriented Programming", covering 10:37:47–13:29:08. Earlier chapters were largely procedural: order the steps, then extract functions. This chapter adds a third paradigm — object orientation — bundling related data and behaviour into a class.
+This is chapter 9 of the long video (about 16 hours), corresponding to CS50P lecture 8, "Object-Oriented Programming". Earlier chapters were largely procedural: order the steps, then extract functions. This chapter adds a third paradigm — object orientation — bundling related data and behaviour into a class.
 
 ## A concrete problem: storing a student
 
@@ -103,7 +103,7 @@ def main():
     print(f"{student['name']} from {student['house']}")
 ```
 
-Keys replace indices and readability improves at once. Mind the quoting in the f-string: with double quotes outside, the keys must use single quotes, or Python cannot tell where the string ends.
+Keys replace indices and readability improves at once. Mind the quoting in the f-string: with double quotes outside, use single quotes for the keys (before Python 3.12, reusing double quotes inside raised a syntax error; even in 3.12+, mixing them stays clearer).
 
 The dictionary's weakness is that **it accepts anything**. Any key, any value, no validation, no behaviour. "A student must belong to one of four houses" or "the name cannot be empty" is simply not expressible as a constraint on a dict.
 
@@ -256,7 +256,7 @@ How it works:
 
 ### Python's honour system
 
-Even so, `student._house = "..."` bypasses everything. Python has no `private` keyword as Java does. A leading underscore is a **convention**: one underscore means "please don't touch", two means "really, don't touch", but nothing enforces it.
+Even so, `student._house = "..."` bypasses everything. Python has no `private` keyword as Java does. A leading underscore is a **convention**: one underscore means "please don't touch", two means "really, don't touch" (and triggers name mangling to `_ClassName__attr` to avoid subclass collisions), though the language still does not forbid outside access.
 
 This is a design stance rather than an oversight: Python assumes adults are using it. Real encapsulation relies on convention, review and documentation rather than the compiler.
 

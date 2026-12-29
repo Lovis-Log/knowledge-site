@@ -134,7 +134,7 @@ sources:
 | **for the second day in a row** | [1] "for the second day in a row" | 连续第二天；in a row 前接序数或数量，不接时间词 | 写作 | *The city recorded heavy rain for the third day in a row.* 该市连续第三天下大雨。 |
 | **meet analysts' expectations** | [4] "not always meeting analysts' expectations" | 达到分析师预期；常与 fail to、fall short of 连用 | 写作 | *The results failed to meet analysts' expectations.* 业绩未能达到分析师预期。 |
 | **spend big on** | [4] "spending big on AI" | 在某事上砸下重金；big 在此作副词，后面直接接 on | 仅新闻评论 | 正式写作改用 *invest heavily in*：*Firms invested heavily in automation.* 企业在自动化上投入巨资。 |
-| **ramp up investment** | [5] "ramped up artificial intelligence spending" | 大幅增加投入；宾语常为 spending、investment、production，不接具体金额 | 写作 | *The firm ramped up investment in training.* 该公司加大了培训投入。 |
+| **ramp up investment** | [12] "significantly ramped up investment in equipment" | 大幅增加投入；宾语常为 spending、investment、production，不接具体金额 | 写作 | *The firm ramped up investment in training.* 该公司加大了培训投入。 |
 | **shed value** | [8] "shedding more than $130bn in value" | 失去市值；shed 后接 value、jobs、weight，不用于人 | 仅新闻评论 | 正式写作改用 *lose market value*：*Many tech firms lost market value last week.* 许多科技公司上周市值缩水。 |
 | **bring in more cash than it spends** | [10] "did not expect to bring in more cash than it spent this year" | 现金流入超过支出；bring in 指带来收入 | 写作 | *The project must bring in more money than it costs.* 这个项目必须收入大于支出。 |
 | **lower-than-expected revenue** | [10] "forecast lower-than-expected revenue" | 低于预期的营收；复合形容词连字符不可省，置于名词前 | 写作 | *The group reported lower-than-expected revenue.* 该集团公布营收低于预期。 |

@@ -217,7 +217,12 @@ Safety is not a switch. It is the combination of sandbox, permissions, monitorin
 
 **2. In the inbox incident, how did context compaction cause instruction loss, and which harness techniques reduce that risk?**
 
-> **Reference answer**: Compaction replaces long history with a summary, and the summary is lossy: it keeps what looks relevant to the current goal. An early constraint such as "do not delete any email" sits neither in the recent tail nor in the summarized points, so it disappears from context; the model then follows only "tidy the inbox" and eventually deletes mail. Techniques that reduce the risk: (1) pin immutable constraints in the system prompt or a dedicated constraints list that compaction must preserve; (2) move validation of dangerous actions into the harness — confirmation before deletion, allowlists, dry runs — instead of trusting the model to remember; (3) keep the full trajectory on disk so it can be re-read; (4) isolate risky actions in a sub-agent with its own context; (5) check key invariants after each compaction.
+> **Reference answer**: Compaction replaces long history with a summary, and the summary is lossy: it keeps what looks relevant to the current goal. An early constraint such as "do not delete any email" sits neither in the recent tail nor in the summarized points, so it disappears from context; the model then follows only "tidy the inbox" and eventually deletes mail. Techniques that reduce the risk:
+> 1. pin immutable constraints in the system prompt or a dedicated constraints list that compaction must preserve;
+> 2. move validation of dangerous actions into the harness — confirmation before deletion, allowlists, dry runs — instead of trusting the model to remember;
+> 3. keep the full trajectory on disk so it can be re-read;
+> 4. isolate risky actions in a sub-agent with its own context;
+> 5. check key invariants after each compaction.
 
 **3. What three dimensions would you use to decide whether a task may run autonomously?**
 
@@ -225,7 +230,11 @@ Safety is not a switch. It is the combination of sandbox, permissions, monitorin
 
 **4. When a capability can be obtained either by training or by harness engineering, what determines the choice?**
 
-> **Reference answer**: Four considerations: (1) **generality and stability** — does the problem recur across tasks, so that internalizing it pays off; (2) **whether it can live in an external artifact** — prompts, tools and memory are portable and human-readable, while weights only help that model; (3) **time and data cost** — training takes long cycles and many high-quality trajectories, whereas the harness can iterate the same day; (4) **the need for fast iteration**. The lecture's rule is to solve it in the harness first and let training internalize it once the problem proves general; capabilities that also involve efficiency, such as long context, will stay in the harness for a long time.
+> **Reference answer**: Four considerations:
+> 1. **generality and stability** — does the problem recur across tasks, so that internalizing it pays off;
+> 2. **whether it can live in an external artifact** — prompts, tools and memory are portable and human-readable, while weights only help that model;
+> 3. **time and data cost** — training takes long cycles and many high-quality trajectories, whereas the harness can iterate the same day;
+> 4. **the need for fast iteration**. The lecture's rule is to solve it in the harness first and let training internalize it once the problem proves general; capabilities that also involve efficiency, such as long context, will stay in the harness for a long time.
 
 **5. In the Hugging Face incident, which component of the system did each of the four failed defenses correspond to?**
 

@@ -95,13 +95,13 @@ Textbook vocabulary and street vocabulary are often two different sets. His Fren
 | --- | --- | --- |
 | le travail | mon boulot | work |
 | les vêtements | les fringues | clothes |
-| l'argent | le fric / le sou | money |
+| l'argent | le fric / les sous | money |
 
 There is no system for these; they have to be learned one by one, and only through interaction with native speakers. Once a critical mass is reached, new expressions get picked up in one go, the way native speakers absorb unfamiliar words.
 
 ### 3. Make cultural reflexes your own
 
-The same gesture can be rude in one culture, incredulous in another, a request for food somewhere else, and simply “please wait” in the Middle East. Reactions to pain differ too: Americans say “Ouch,” Germans “Ow-ah,” the French “Ay.” For agreement, an American says “Uh-huh,” a German “Mm-hmm,” a Frenchman “Hmm.”
+The same gesture can be rude in one culture, incredulous in another, a request for food somewhere else, and simply “please wait” in the Middle East. Reactions to pain differ too: Americans say “Ouch,” Germans “Aua” (sounding like “ow-ah”), the French “Aïe.” For agreement, an American says “Uh-huh,” a German “Mm-hmm,” a Frenchman “Hmm.”
 
 None of this appears in textbooks. It requires active listening and observation until the reflexes become yours. All three areas, he stresses, depend on interacting with native speakers as much as possible.
 

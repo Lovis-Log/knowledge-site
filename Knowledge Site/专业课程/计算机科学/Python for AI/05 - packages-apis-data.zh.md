@@ -16,7 +16,7 @@ sources:
 
 ## 这一章在讲什么
 
-这是长视频的第五章，对应 2:49:11–3:14:58。上一章末尾已经出现 `import`，本章把它用起来：安装第三方包、用 `requirements.txt` 复现环境、调用真实 API 拿数据、把 JSON 解析成字典、再用 pandas 变成表格。
+这是长视频的第五章。上一章末尾已经出现 `import`，本章把它用起来：安装第三方包、用 `requirements.txt` 复现环境、调用真实 API 拿数据、把 JSON 解析成字典、再用 pandas 变成表格。
 
 作者把这一章称为「开始像程序员」的地方：先有底层积木（变量、循环、函数），再借助别人写好的包，几十行代码就能做出以前要几百行才能完成的事。API 部分尤其重要——AI 系统本质上就是从一个系统取数据、处理、再写回另一个系统，而这一步几乎都通过 API 完成。
 
@@ -25,7 +25,7 @@ sources:
 | 时间 | 内容 |
 | --- | --- |
 | 2:49:11 | `pip install pandas`，导入与别名 `pd` |
-| 2:50:04 | `ModuleNotFoundError` 的两个常见原因 |
+| 2:50:04 | `ModuleNotFoundError` 的常见原因 |
 | 2:52:42 | `requirements.txt`：`pip install -r` 与 `pip freeze` |
 | 2:56:07 | 如何寻找合适的包；命名冲突的坑 |
 | 2:56:53 | API 是什么：系统之间通信的方式 |
@@ -49,7 +49,7 @@ import pandas as pd
 
 `as pd` 是社区约定，几乎所有 pandas 代码都这么写，读别人的代码时也按这个来。
 
-### ModuleNotFoundError 的两种原因
+### ModuleNotFoundError 的常见原因
 
 ```python
 from pydantic import BaseModel
@@ -116,9 +116,9 @@ pip freeze > requirements.txt
 ### 命名冲突
 
 ```python
-import datetime
-datetime = "2025-01-01"   # 覆盖了模块名
-datetime.now()            # AttributeError
+from datetime import datetime
+datetime = "2025-01-01"   # 覆盖了导入的类名
+datetime.now()            # AttributeError: 'str' object has no attribute 'now'
 ```
 
 `import` 得到的也是一个名字，重新赋值就会把它覆盖。变量命名时避开已导入的模块名（`datetime`、`random`、`json` 等）。
@@ -156,7 +156,7 @@ print(response.status_code)
 # 200
 ```
 
-`200` 表示成功。状态码是 HTTP 的约定：2xx 成功，4xx 请求有问题（如参数错、无权限），5xx 服务端出错。这里用 f-string 把经纬度拼进 URL，正好复用了上一章的语法。
+`200` 表示成功。状态码是 HTTP 的约定：2xx 成功，4xx 请求有问题（如参数错、无权限），5xx 服务端出错。这里用 f-string 把经纬度拼进 URL，正好复用了前面章节的语法。
 
 ### 解析 JSON
 
@@ -166,7 +166,7 @@ print(type(data))
 # <class 'dict'>
 ```
 
-`response.json()` 把返回的 JSON 文本解析成 Python 字典。用上一章学的索引方式逐层取值：
+`response.json()` 把返回的 JSON 文本解析成 Python 字典。用前面章节学的字典索引方式逐层取值：
 
 ```python
 print(data["current"]["temperature_2m"])

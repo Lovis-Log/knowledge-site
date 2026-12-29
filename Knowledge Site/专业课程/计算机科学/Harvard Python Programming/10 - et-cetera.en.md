@@ -14,7 +14,7 @@ sources:
     publishedAt: 2023-05-01
 ---
 
-This is chapter 10, the final chapter of the long video (about 16 hours), corresponding to CS50P lecture 9, "Et Cetera", covering 13:29:08–15:57:18. The first nine chapters covered functions, conditionals, loops, exceptions, libraries, testing, files, regex and objects; this one collects the tools that did not belong to any of those themes but will eventually be needed.
+This is chapter 10, the final chapter of the long video (about 16 hours), corresponding to CS50P lecture 9, "Et Cetera". The first nine chapters covered functions, conditionals, loops, exceptions, libraries, testing, files, regex and objects; this one collects the tools that did not belong to any of those themes but will eventually be needed.
 
 ## Timeline
 
@@ -412,4 +412,4 @@ Two differences from `return`:
 
 ## How it connects
 
-This chapter closes the toolbox: `set` extends the data structures of chapter 7; `global` and class constants complete the encapsulation story of chapter 9; type hints and docstrings extend chapter 6's engineering habits to interfaces; `argparse` takes chapter 5's library use to the point of writing your own command-line tools; comprehensions and generators compress the loop patterns that recurred throughout. Combined with chapter 8's regex and chapter 7's file I/O, `argparse` completes a full command-line data-processing script.
+This chapter closes the toolbox: `set` extends the data structures of chapter 3; `global` and class constants complete the encapsulation story of chapter 9; type hints and docstrings extend chapter 6's engineering habits to interfaces; `argparse` takes chapter 5's library use to the point of writing your own command-line tools; comprehensions and generators compress the loop patterns that recurred throughout. Combined with chapter 8's regex and chapter 7's file I/O, `argparse` completes a full command-line data-processing script.

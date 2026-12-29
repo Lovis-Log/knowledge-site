@@ -192,7 +192,7 @@ Every other matrix with eigenvalues $4,4$ lies in one big class, and $\begin{bma
 
 ### More members
 
-Keep the trace at $8$ and the determinant at $16$, and you stay in the same class, for example
+Keep the trace at $8$ and the determinant at $16$ (excluding $4I$ itself), and you stay in the same class, for example
 
 $$
 \begin{bmatrix}5&1\\-1&3\end{bmatrix},\qquad
@@ -256,7 +256,7 @@ The key property: **a Jordan block has exactly one eigenvector**. The larger the
 
 ### The theorem
 
-> Every square matrix $A$ is similar to a Jordan matrix $J$, built from Jordan blocks along the diagonal.
+> Over $\mathbb{C}$, every square matrix $A$ is similar to a Jordan matrix $J$, built from Jordan blocks along the diagonal.
 
 $$
 J=\begin{bmatrix}

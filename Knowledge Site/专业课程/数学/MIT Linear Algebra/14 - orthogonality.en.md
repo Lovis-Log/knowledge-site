@@ -170,7 +170,7 @@ $$
 
 "Complement" means more than "contains some orthogonal vectors": the null space consists of **all** vectors orthogonal to the row space, no more and no fewer.
 
-This is part two of the fundamental theorem of linear algebra. Part one is dimensions; part two is orthogonality; part three, next lecture, is orthogonal bases.
+This is part two of the fundamental theorem of linear algebra. Part one is dimensions; part two is orthogonality; part three (later, via the SVD) gives orthogonal bases for all four spaces.
 
 ### Example: a rank-one matrix
 
@@ -278,7 +278,7 @@ the rank is 1 and $A^\top A$ is singular. The columns are dependent and the norm
 
 > **Reference answer**: For any $\mathbf{y}$, $\mathbf{0}^\top\mathbf{y}=0$, so the dot product always vanishes and the zero vector is orthogonal to every vector.
 >
-> Every subspace contains zero, so zero is orthogonal to every vector in every subspace. That does **not** make arbitrary subspaces orthogonal: subspace orthogonality requires every vector of $S$ to be orthogonal to every vector of $T$, and if $S\cap T$ contains a nonzero $\mathbf{v}$ then $\mathbf{v}^\top\mathbf{v}=\|\mathbf{v}\|^2>0$, so orthogonality fails at once. "The intersection is only zero" is therefore necessary for orthogonal subspaces — exactly because zero is orthogonal to everything — but not sufficient: two planes through the origin in three dimensions meet in a line and are not orthogonal.
+> Every subspace contains zero, so zero is orthogonal to every vector in every subspace. That does **not** make arbitrary subspaces orthogonal: subspace orthogonality requires every vector of $S$ to be orthogonal to every vector of $T$, and if $S\cap T$ contains a nonzero $\mathbf{v}$ then $\mathbf{v}^\top\mathbf{v}=\|\mathbf{v}\|^2>0$, so orthogonality fails at once. "The intersection is only zero" is therefore necessary for orthogonal subspaces, but not sufficient: two lines through the origin meeting at $45^\circ$ intersect only at zero yet are not orthogonal.
 
 **2. If two planes through the origin share a nonzero line, why can they not be orthogonal?**
 
@@ -339,4 +339,4 @@ the rank is 1 and $A^\top A$ is singular. The columns are dependent and the norm
 
 ## How this connects to the course
 
-The previous lecture showed only that the row and null spaces intersect at zero. This one proves they are perpendicular orthogonal complements. The next lecture constructs orthogonal bases with Gram-Schmidt and gives the full geometry of least squares.
+The previous lecture showed only that the row and null spaces intersect at zero. This one proves they are perpendicular orthogonal complements. The next lecture builds projections on this foundation, leading into least squares and Gram-Schmidt orthogonalization.

@@ -256,7 +256,7 @@ $$
 a_0=\frac{1}{2\pi}\int_0^{2\pi} f(x)\,dx
 $$
 
-> **Key takeaway**: Fourier coefficients are the coordinates of a function in an orthonormal basis, the exact analogue of $x_i=q_i^Tv$.
+> **Key takeaway**: Fourier coefficients are the coordinates of a function in an orthogonal basis, the exact analogue of $x_i=q_i^Tv$ (with each basis function's squared norm as the normalizing denominator).
 
 Assemble a chain of rotating vectors in the interactive canvas, adjust the coefficient of each frequency, and watch the tip trace the corresponding function curve in the complex plane.
 
@@ -268,7 +268,7 @@ scene: fourier-epicycles
 
 - A Markov matrix is nonnegative with columns summing to one; its powers are Markov too.
 - Column sums of one make $A-I$ singular, so 1 is an eigenvalue.
-- Every other eigenvalue has modulus below 1, so $A^k$ converges to the $\lambda=1$ direction.
+- For a strictly positive Markov matrix every other eigenvalue has modulus below 1 (in general $|\lambda|\le 1$), so whenever all other $|\lambda|<1$, $A^k$ converges to the $\lambda=1$ direction.
 - The steady-state vector is nonnegative, scaled by the initial total.
 - In an orthonormal basis, coefficients are single inner products: $x_i=q_i^Tv$.
 - Function inner products are integrals; Fourier coefficients are projection coordinates.
@@ -293,9 +293,9 @@ scene: fourier-epicycles
 > $$
 > Since $\mathbf{1}\ne0$ lies in the left nullspace of $A-I$, the matrix is singular: $\det(A-I)=0$ and $\lambda=1$ is an eigenvalue. Equivalently, every column of $A-I$ sums to zero, so adding its rows gives a zero row.
 
-**2. Why is the all-ones vector in the null space of $A^T$ rather than of $A$?**
+**2. Why is the all-ones vector in the null space of $A^T-I$ but not necessarily in the null space of $A-I$?**
 
-> **Reference answer**: The relation above is $\mathbf{1}^TA=\mathbf{1}^T$; transposing gives $A^T\mathbf{1}=\mathbf{1}$. So $\mathbf{1}$ is an eigenvector of $A^T$ with eigenvalue 1, i.e. $(A^T-I)\mathbf{1}=0$, which places it in the nullspace of $A^T$. For $A$ itself, the eigenvector for $\lambda=1$ is the steady-state vector $x_1$ (nonnegative, scaled by total population), generally **not** the all-ones vector. Only matrices whose row sums are also 1 (doubly stochastic) satisfy $A\mathbf{1}=\mathbf{1}$; column and row sum conditions are different.
+> **Reference answer**: The relation above is $\mathbf{1}^TA=\mathbf{1}^T$; transposing gives $A^T\mathbf{1}=\mathbf{1}$. So $\mathbf{1}$ is an eigenvector of $A^T$ with eigenvalue 1, i.e. $(A^T-I)\mathbf{1}=0$, which places it in the nullspace of $A^T-I$. For $A$ itself, the eigenvector for $\lambda=1$ is the steady-state vector $x_1$ (nonnegative, scaled by total population), satisfying $(A-I)x_1=0$, and is generally **not** the all-ones vector. Only matrices whose row sums are also 1 (doubly stochastic) satisfy $A\mathbf{1}=\mathbf{1}$; column and row sum conditions are different.
 
 **3. In the two-state model, what is the steady state if the initial population is $(1000,0)$?**
 
@@ -317,7 +317,7 @@ scene: fourier-epicycles
 > $$
 > hence $b_1=\dfrac{1}{\pi}\int_0^{2\pi}f(x)\sin x\,dx$. The normalisation $\int_0^{2\pi}\sin^2x\,dx=\pi$ (not 1) is essential.
 
-**5. In what sense is a Fourier series an expansion in an infinite orthonormal basis?**
+**5. In what sense is a Fourier series an expansion in an infinite orthogonal basis?**
 
 > **Reference answer**: Treat functions as vectors with inner product $\langle f,g\rangle=\int_0^{2\pi}fg\,dx$. The functions $1,\cos x,\sin x,\cos2x,\sin2x,\dots$ are pairwise orthogonal, with squared norms $\pi$ (and $2\pi$ for the constant 1). The coefficients are therefore projections,
 > $$

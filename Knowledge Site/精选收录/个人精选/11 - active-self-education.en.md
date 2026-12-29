@@ -27,7 +27,7 @@ That sets up the question the whole video works on: **if I am taking in this muc
 
 The author's claim is that the activities which feel most like learning often teach the least, and that people who can teach themselves almost anything are not consuming more than you. What separates them is what happens after the input stops. The video earns that claim in three stages: research showing why the feeling is unreliable and why knowledge compounds; two traps that stop most self-learners; then five moves.
 
-**A note on evidence:** every study below is reported as the video reports it, and I have not checked the original papers. The video itself flags that some of these effects are contested (the Dunning–Kruger effect in particular). Where I add background or an analogy to make something click, I mark it as a supplement. "Dangerously self-educated" in the title is rhetoric, not a measurable state.
+These notes follow the video's sequence. Links to the Harvard physics study, the curiosity study, and the learning-by-teaching paper appear in the relevant sections. Extensions from the studies and editorial supplements are marked as such.
 
 ## Timeline
 
@@ -191,7 +191,7 @@ You do not need a classroom. Write a short post. Record a two-minute voice note 
 
 In 2006, Peter Gollwitzer and Paschal Sheeran combined nearly a hundred studies on **implementation intentions**. These are simple if-then plans: "When I finish dinner, I will read for twenty minutes at the kitchen table." Across those studies, people who wrote such plans were noticeably more likely to reach their goals than people who only intended to.
 
-So do not decide to learn more. Decide **when, where and what**. The video offers an arithmetic: twenty focused minutes a day is more than 120 hours a year (20 × 365 ≈ 121.7 hours). The video says this is enough to move from beginner to genuinely capable in a surprising number of skills — but it is still arithmetic, not a promise of results. More on that boundary below.
+So do not decide to learn more. Decide **when, where and what**. The video offers an arithmetic: twenty focused minutes a day is more than 120 hours a year (20 min × 365 days ≈ 121.7 hours). The video says this is enough to move from beginner to genuinely capable in a surprising number of skills — but it is still arithmetic, not a promise of results. More on that boundary below.
 
 ## A worked example: two weeks, one question
 

@@ -1347,7 +1347,9 @@ A=\begin{bmatrix}0&-2&2\\-2&-3&4\\2&4&-3\end{bmatrix}
 $$
 
 
-的特征值与特征向量。用 `A.eigenvals()`、`A.eigenvects()`，得 $\lambda_1=-8$，$\lambda_2=\lambda_3=1$；对应 $-8$ 的特征向量 $\boldsymbol\xi_1=[-\dfrac{1}{2},-1,1]^{\mathrm T}$；对应 $\lambda=1$ 的两个线性无关特征向量 $\boldsymbol\xi_2=[-2,1,0]^{\mathrm T}$、$\boldsymbol\xi_3=[2,0,1]^{\mathrm T}$ ✅。
+的特征值与特征向量。
+
+用 `A.eigenvals()`、`A.eigenvects()`，得 $\lambda_1=-8$，$\lambda_2=\lambda_3=1$；对应 $-8$ 的特征向量 $\boldsymbol\xi_1=[-\dfrac{1}{2},-1,1]^{\mathrm T}$；对应 $\lambda=1$ 的两个线性无关特征向量 $\boldsymbol\xi_2=[-2,1,0]^{\mathrm T}$、$\boldsymbol\xi_3=[2,0,1]^{\mathrm T}$ ✅。
 
 > 🔍 原书 p.112 正文把三个特征值写成“$\lambda_1=-8,\ \lambda_1=\lambda_2=1$”，第二个等号左边应为 $\lambda_2$（排印重复下标）。以 `eigenvals()` 的输出 `{-8: 1, 1: 2}` 为准。
 

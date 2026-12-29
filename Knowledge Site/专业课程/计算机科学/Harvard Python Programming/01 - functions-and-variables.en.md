@@ -21,7 +21,7 @@ sources:
 
 ## What this chapter covers
 
-This is the first of ten CS50P lectures, on **functions and variables**. The course was originally published as one very long, unchaptered video of about sixteen hours; this chapter covers the opening overview and week 0 (00:00–1:50:39).
+This is the first of ten CS50P lectures, on **functions and variables**. The course was originally published as one very long, unchaptered video of about sixteen hours; this chapter covers the opening overview and week 0.
 
 The overview maps the whole course: functions and variables → conditionals → loops → exceptions → libraries → unit tests → file I/O → regular expressions → object-oriented programming → a final round of tools. The lecture then starts from a single `print` line and walks the full loop of writing, running, breaking and fixing code, before adding input, variables, string manipulation, numeric types, and finally custom functions and scope.
 
@@ -207,7 +207,7 @@ Methods can be chained on one line:
 name = input("What's your name? ").strip().title()
 ```
 
-Evaluation goes right to left: call `input`, then `strip`, then `title`, and finally assign to the left-hand side.
+Evaluation works on the right-hand side from left to right — call `input`, then `strip`, then `title` — and finally assigns the result to the left-hand side.
 
 Some common methods:
 
@@ -331,7 +331,7 @@ Breaking it down:
 - the colon and indentation delimit the body;
 - the `name` passed at the call site is an **argument**, while `to` inside the function is a **parameter** — different variables.
 
-On a call, the argument's value is copied into the parameter, so changing `to` inside does not affect `name` outside.
+On a call, the parameter binds to the passed object, so rebinding `to` inside the function does not affect `name` outside (and strings are immutable).
 
 ### Order matters
 

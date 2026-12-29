@@ -16,7 +16,7 @@ sources:
 
 ## What this chapter covers
 
-This is chapter 4 of the long-form video, covering 2:06:10–2:49:11. The previous three chapters gathered the parts; this one assembles them — naming a piece of logic, packaging it, calling it repeatedly. It covers defining and calling functions, parameters (positional, keyword, defaults), local versus global variables, return values, and finally modules and `import`, the real entrance to Python's ecosystem.
+This is chapter 4 of the long-form video. The previous three chapters gathered the parts; this one assembles them — naming a piece of logic, packaging it, calling it repeatedly. It covers defining and calling functions, parameters (positional, keyword, defaults), local versus global variables, return values, and finally modules and `import`, the real entrance to Python's ecosystem.
 
 One distinction drives the whole chapter and all later code: **`print` only displays a value; `return` hands it back to the caller**. Without that distinction, functions cannot be composed.
 
@@ -28,7 +28,7 @@ One distinction drives the whole chapter and all later code: **`print` only disp
 | 2:07:40 | Syntax: `def`, name, parentheses, colon, indentation |
 | 2:09:11 | Calling; defining alone does nothing |
 | 2:14:52 | Parameters: giving functions input |
-| 2:17:34 | Positional parameters and order; 2:19:23 keyword arguments |
+| 2:17:34 | Positional parameters, argument order and keyword arguments |
 | 2:19:48 | Defaults: parameters without defaults must come first |
 | 2:23:01 | Local versus global variables |
 | 2:29:07 | `return`: handing the result back |

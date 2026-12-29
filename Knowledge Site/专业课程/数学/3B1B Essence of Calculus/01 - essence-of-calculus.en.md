@@ -72,7 +72,7 @@ The thickness $dr$ has no fixed value; it is whatever fineness you chose for the
 > \pi(r+dr)^2 - \pi r^2 = 2\pi r\,dr + \pi (dr)^2 .
 > $$
 >
-> The approximation drops $\pi (dr)^2$. At $r=3$ with $dr = 0.1$ that term is $0.0314$, about $1.7\%$ of $2\pi r\,dr$; at $dr = 0.01$ it falls to $0.17\%$. The error is not merely small — **its size shrinks like $dr^2$, faster than $dr$ itself**. That is the technical reason the whole scheme works.
+> The approximation drops $\pi (dr)^2$. At $r=3$ with $dr = 0.1$ that term is $0.0314$, about $1.7\%$ of $2\pi r\,dr$; at $dr = 0.01$ it falls to $0.17\%$. **Each ring's error shrinks like $(dr)^2$, faster than $dr$ itself**, so summing across all $\sim \dfrac{R}{dr}$ rings leaves a total error proportional to $dr$ that still vanishes as $dr \to 0$. That is the technical reason the whole scheme works.
 
 ## Standing the rings upright
 
@@ -171,7 +171,7 @@ $A(x)$ is still unknown, but it must satisfy a property: its instantaneous rate 
 
 That is a lot of information. It converts a geometry problem (find an area) into an algebra problem (given the rate of change, recover the function) — precisely the inverse of differentiation.
 
-As a supplement, the answer can be checked directly here. If $A(x) = \dfrac{x^3}{3}$, then
+As a supplement, the answer can be checked directly here. If $A(x) = \dfrac{x^3}{3}$, it satisfies $A(0) = 0$ and
 
 $$
 \frac{dA}{dx} = \frac{3x^2}{3} = x^2 ,
@@ -183,7 +183,7 @@ which matches. So the area under $x^2$ from $0$ to $x$ is $\dfrac{x^3}{3}$ — f
 
 The ratio $\dfrac{dA}{dx}$ has a name: the **derivative** of $A$. Technically it is the limit of that ratio as $dx \to 0$; intuitively it measures how sensitive a function is to small changes in its input.
 
-This lecture needs only one use of it. Notice that nothing above depended on $x^2$ specifically — **any** function defined as the area under a graph has a derivative equal to the height of that graph at the input. That is the first link between area and slope, and lecture 9 pulls it apart completely.
+This lecture needs only one use of it. Notice that nothing above depended on $x^2$ specifically — for a continuous curve, **any** function defined as the area under a graph has a derivative equal to the height of that graph at the input. That is the first link between area and slope, and lecture 9 pulls it apart completely.
 
 And once you are comfortable differentiating, you can run it backwards: see "the derivative should be $x^2$" and guess that the function is $\dfrac{x^3}{3}$. The hard area problem is simply sidestepped.
 

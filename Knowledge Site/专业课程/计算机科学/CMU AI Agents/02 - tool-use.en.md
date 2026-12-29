@@ -229,7 +229,11 @@ The practical lesson: **"same model" does not mean "same agent"**.
 
 **5. Why can two providers of the "same model" differ by orders of magnitude in tool-call error rate?**
 
-> **Reference answer**: The lecture lists four sources: (1) **quantization** — FP8 is typically far less error-prone than FP4, which is cheaper but degrades quality; (2) **speculative decoding** — lossless versions should not change results, lossy ones do; (3) **constrained decoding** — some providers enforce the grammar, others rely on the model behaving; (4) **service reliability** — timeouts and outages are counted as failures. So "same model" does not mean "same agent": choose by measured tool-call error rate, not by model name.
+> **Reference answer**: The lecture lists four sources:
+> 1. **quantization** — FP8 is typically far less error-prone than FP4, which is cheaper but degrades quality;
+> 2. **speculative decoding** — lossless versions should not change results, lossy ones do;
+> 3. **constrained decoding** — some providers enforce the grammar, others rely on the model behaving;
+> 4. **service reliability** — timeouts and outages are counted as failures. So "same model" does not mean "same agent": choose by measured tool-call error rate, not by model name.
 
 ## How this connects to the rest of the course
 

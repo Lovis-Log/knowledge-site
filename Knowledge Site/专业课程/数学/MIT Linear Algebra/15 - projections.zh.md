@@ -163,7 +163,7 @@ $$
 (A^\top A)^{-1}=A^{-1}(A^\top)^{-1}.
 $$
 
-这是错的，因为** $A$ 不是方阵，根本没有逆**。这正是本章的典型情形：$A$ 行多列少。只有当 $A$ 是方阵且可逆时才可以这样拆，而那时列空间是整个 $\mathbb{R}^n$，投影矩阵是单位矩阵 $I$。
+这是错的，因为 **$A$ 不是方阵，根本没有逆**。这正是本章的典型情形：$A$ 行多列少。只有当 $A$ 是方阵且可逆时才可以这样拆，而那时列空间是整个 $\mathbb{R}^n$，投影矩阵是单位矩阵 $I$。
 
 ## 最小二乘：用一条直线拟合三个点
 
@@ -217,7 +217,7 @@ $$
 > **关键结论**：投影由「误差与目标子空间正交」唯一确定：一维 $P=\dfrac{\mathbf{a}\mathbf{a}^{\top}}{\mathbf{a}^{\top}\mathbf{a}}$，一般 $P=A(A^{\top}A)^{-1}A^{\top}$，且 $P^{\top}=P$、$P^2=P$。
 
 - 投影的唯一几何条件是误差向量垂直于目标子空间。
-- 一维：$x=\mathbf{a}^\top\dfrac{\mathbf{b}}{\mathbf{a}^\top\mathbf{a}}$，$P=\dfrac{\mathbf{a}\mathbf{a}^\top}{\mathbf{a}^\top\mathbf{a}}$。
+- 一维：$x=\dfrac{\mathbf{a}^\top\mathbf{b}}{\mathbf{a}^\top\mathbf{a}}$，$P=\dfrac{\mathbf{a}\mathbf{a}^\top}{\mathbf{a}^\top\mathbf{a}}$。
 - 多维：正规方程 $A^\top A\hat{\mathbf{x}}=A^\top\mathbf{b}$，$P=A(A^\top A)^{-1}A^\top$。
 - 投影矩阵对称且幂等：$P^\top=P$，$P^2=P$。
 - 误差向量属于左零空间，与列空间正交。

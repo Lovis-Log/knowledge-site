@@ -9,7 +9,7 @@ tags: ["ai-coding", "saas", "workflow", "code-review", "deployment"]
 sources:
   - kind: "video"
     title: "The Ultimate Vibe Coding Tutorial for Beginners"
-    url: "https://www.youtube.com/watch?v=XLhdE-qV87E&t=3421s"
+    url: "https://www.youtube.com/watch?v=XLhdE-qV87E"
     author: "Codesistency"
     publishedAt: "2026-10-16"
 ---
@@ -308,7 +308,7 @@ Roughly:
 4. Put the product ID and token into `.env`.
 5. Run the command it gives you to obtain the **webhook secret**; keep that terminal running.
 6. Remove the demo billing logic.
-7. Tell the agent "all four steps are done" and let it finish the integration.
+7. Tell the agent "the setup steps are done" and let it finish the integration.
 
 ### What a webhook is
 
@@ -334,7 +334,7 @@ To prove it works, the author created a separate repository, had the agent plant
 
 Each finding points at the exact line and can be fixed, turned into a ticket, dismissed, or handed to an AI agent or teammate.
 
-> **Pitfall: A clean code review does not mean you are secure**: AI does not think about security while generating code, and nobody reviewing their own live-coded changes catches IDOR, authorization bypass, XSS or injection by eye. CodeRabbit's AI Deep Scan does not just look at the current PR — it covers the whole codebase (including old code) and can be scheduled. Do not trust the AI's own diligence, nor rely on a human line-by-line read; let a tool cover the security layer.
+> **Pitfall (a clean code review does not mean you are secure)**: AI does not think about security while generating code, and nobody reviewing their own live-coded changes catches IDOR, authorization bypass, XSS or injection by eye. CodeRabbit's AI Deep Scan does not just look at the current PR — it covers the whole codebase (including old code) and can be scheduled. Do not trust the AI's own diligence, nor rely on a human line-by-line read; let a tool cover the security layer.
 
 ## Legal pages
 

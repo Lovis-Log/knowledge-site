@@ -16,7 +16,7 @@ sources:
 
 ## 这一章在讲什么
 
-这是长视频的第二章，对应 52:07–1:40:34。前一章把工作台搭好，这一章开始写真正的 Python：程序由哪些基本动作组成、语法的硬规则与风格约定、读错误的方法、变量如何存数据、Python 的几种基本数据类型，以及让数据参与判断的运算符。
+这是长视频的第二章。前一章把工作台搭好，这一章开始写真正的 Python：程序由哪些基本动作组成、语法的硬规则与风格约定、读错误的方法、变量如何存数据、Python 的几种基本数据类型，以及让数据参与判断的运算符。
 
 作者的定位很明确：这一章出现的每个概念单独看都很小，甚至显得没用；但把存数据、做判断、重复执行、做运算这四件事组合起来，就能搭出聊天机器人、票据分流、文档摘要这类系统。所以本章的目标是熟悉语法和手感，而不是背下来。
 
@@ -306,7 +306,7 @@ print(not has_license)  # False
 ```python
 is_drunk = False
 can_drive = age >= 16 and has_license and not is_drunk
-print(can_drive)  # False（若 has_license 为 False）
+print(can_drive)  # True（接上文 age = 25、has_license = True）
 ```
 
 注意：布尔变量本身已经是真值，不必写 `has_license == True`，直接写 `has_license` 即可，两种写法都能运行，后者更简洁。

@@ -31,7 +31,7 @@ There is one governing rule: **conjugate whenever you transpose**.
 | 4:01 | Complex vector space $\mathbb{C}^n$ |
 | 8:40 | The complex inner product $\bar x^{\mathsf T}y$ |
 | 13:56 | Unitary matrices: $U^{\mathsf H}U=I$ |
-| 21:28 | Powers of $w$ are the $n$-th roots of unity |
+| 21:28 | Powers of $W$ are the $n$-th roots of unity |
 | 24:53 | The concrete $F_4$ and orthogonality of its columns |
 | 31:56 | The inverse: $F^{-1}$ conjugates the entries |
 | 36:42 | The diagonal correction matrix $D$ |
@@ -255,7 +255,7 @@ About a 200-fold speedup. That is why the FFT changed entire industries.
 
 - Complex length uses $z^Hz$; the inner product is $y^Hx$; conjugation is mandatory.
 - Symmetry generalizes to Hermitian ($A=A^H$), orthogonality to unitary ($Q^HQ=I$).
-- The Fourier matrix is $(F_n)_{ij}=W^{ij}$ with $W=e^{\dfrac{2\pi i}{n}}$.
+- The Fourier matrix is $(F_n)_{ij}=W^{ij}$ with $W=e^{\frac{2\pi i}{n}}$.
 - Its columns are orthogonal with squared length $n$, and $F_n^{-1}=\dfrac{1}{n}F_n^H$.
 - The FFT uses $W_{2n}^2=W_n$ to recurse, cutting $n^2$ to $\dfrac{n}{2}\log_2 n$.
 
@@ -277,7 +277,7 @@ About a 200-fold speedup. That is why the FFT changed entire industries.
 
 **2. Write $F_4$ and verify that columns 2 and 3 are orthogonal, remembering the conjugate.**
 
-> **Reference answer**: With $W=e^{\dfrac{2\pi i}{4}}=i$,
+> **Reference answer**: With $W=e^{\frac{2\pi i}{4}}=i$,
 > $$
 > F_4=\begin{bmatrix}1&1&1&1\\1&i&-1&-i\\1&-1&1&-1\\1&-i&-1&i\end{bmatrix}.
 > $$

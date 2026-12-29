@@ -19,12 +19,12 @@ sources:
 
 ## Starting from the two subspace tests
 
-A set is a subspace when it satisfies two conditions:
+A **nonempty** set is a subspace when it satisfies two conditions:
 
 1. closed under addition: if $v,w$ are in the set, so is $v+w$;
 2. closed under scalar multiplication: if $v$ is in the set, so is $cv$.
 
-Together: **closed under linear combinations**. These two conditions also force the zero vector into the set (take $c=0$).
+Together: **nonempty and closed under linear combinations**. These conditions also force the zero vector into the set (pick any vector in the set and take $c=0$).
 
 In $R^3$ the subspaces are exactly: the whole space, a plane through the origin, a line through the origin, and the zero vector alone.
 
@@ -220,7 +220,7 @@ Both recur throughout the course: the column space is the image, and the nullspa
 
 **1. Prove that the intersection of two subspaces is a subspace, and give an example showing the union need not be.**
 
-> **Reference answer**: Let $S,T$ be subspaces and $\mathbf{v},\mathbf{w}\in S\cap T$. Since $S$ is a subspace, $\mathbf{v}+\mathbf{w}\in S$; since $T$ is a subspace, $\mathbf{v}+\mathbf{w}\in T$; hence $\mathbf{v}+\mathbf{w}\in S\cap T$. The same holds for scaling: $c\mathbf{v}\in S$ and $c\mathbf{v}\in T$. So the intersection is closed and is a subspace.
+> **Reference answer**: Let $S,T$ be subspaces and $\mathbf{v},\mathbf{w}\in S\cap T$. Since $S$ is a subspace, $\mathbf{v}+\mathbf{w}\in S$; since $T$ is a subspace, $\mathbf{v}+\mathbf{w}\in T$; hence $\mathbf{v}+\mathbf{w}\in S\cap T$. The same holds for scaling: $c\mathbf{v}\in S$ and $c\mathbf{v}\in T$. Since both subspaces contain the zero vector, $S\cap T$ is nonempty (it contains at least $\mathbf{0}$), closed, and therefore a subspace.
 > For the union, take in $R^3$ the plane $P=\{(x,y,0)\}$ and the line $L=\{(0,0,z)\}$. Then $\mathbf{u}=(1,0,0)\in P$ and $\mathbf{w}=(0,0,1)\in L$, but
 > $$
 > \mathbf{u}+\mathbf{w}=(1,0,1),

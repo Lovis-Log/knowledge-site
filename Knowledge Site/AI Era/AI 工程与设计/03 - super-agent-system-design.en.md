@@ -109,7 +109,7 @@ This adds recovery and inspection capability, not a guarantee that the watchdog 
 
 ## 8. What the experiments measure
 
-The authors explicitly call the evidence preliminary. Each end-to-end run contains roughly 300 messages, about 20 of them work requests; each design runs five times. Coding execution is simulated by a time-consuming tool. The experiment measures scheduling and coordination, not real code correctness.The reported setup also compresses message intervals and work duration to a quarter, while model call time is left unscaled.
+The authors explicitly call the evidence preliminary. Each end-to-end run contains roughly 300 messages, about 20 of them work requests; each design runs five times. Coding execution is simulated by a time-consuming tool. The experiment measures scheduling and coordination, not real code correctness. The reported setup also compresses message intervals and work duration to a quarter, while model call time is left unscaled.
 
 | Design | Completion time p50 / p95, minutes | Cache-read tokens per run, all sessions |
 | --- | --- | --- |

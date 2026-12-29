@@ -174,7 +174,7 @@ The comparison is instructive:
 
 With a data file uploaded, the model writes code, computes statistics and draws charts. It produces figures quickly, but it also makes assumptions silently.
 
-Karpathy's example: plotting OpenAI's valuation over time, the 2015 entry was N/A, and the model wrote 0.1 (i.e. $100M) into the code without saying so. Later, extrapolating to 2030, the narrative claimed $1.7 trillion while the printed variable implied a different order of magnitude entirely.
+Karpathy's example: plotting OpenAI's valuation over time, the 2015 entry was N/A, and the model wrote 0.1 (i.e. \$100M) into the code without saying so. Later, extrapolating to 2030, the narrative claimed \$1.7 trillion while the printed variable implied a different order of magnitude entirely.
 
 The lesson: **treat it as an absent-minded junior analyst**. Read the code, check the assumptions, and do not trust the conclusion alone.
 
@@ -284,7 +284,7 @@ The key is that the prompt contains **concrete examples** (few-shot), not just a
 
 **5. What risk does the Advanced Data Analysis example illustrate, and what should you inspect?**
 
-> **Reference answer**: The model silently replaced a missing N/A value with 0.1 ($100M) in the code, and later reported an extrapolated 2030 valuation of $1.7 trillion while the printed variable implied a different order of magnitude. The risks are **silent assumptions** and **inconsistency between the narrative and the code output**. Inspect three things: how missing values and outliers were handled; whether key constants and units in the code are correct; and whether the stated conclusion matches what the code actually prints. Treat the model as a careless junior analyst.
+> **Reference answer**: The model silently replaced a missing N/A value with 0.1 (\$100M) in the code, and later reported an extrapolated 2030 valuation of \$1.7 trillion while the printed variable implied a different order of magnitude. The risks are **silent assumptions** and **inconsistency between the narrative and the code output**. Inspect three things: how missing values and outliers were handled; whether key constants and units in the code are correct; and whether the stated conclusion matches what the code actually prints. Treat the model as a careless junior analyst.
 
 **6. Why do Custom GPTs and custom instructions improve results, and what are they really?**
 

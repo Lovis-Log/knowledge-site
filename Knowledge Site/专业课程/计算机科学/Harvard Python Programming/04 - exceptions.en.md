@@ -21,7 +21,7 @@ sources:
 
 ## What this chapter covers
 
-This is chapter 4 of the long video, covering CS50P week 3 (04:07:34–04:52:00), on **exceptions**.
+This is chapter 4 of the long video, covering CS50P week 3, on **exceptions**.
 
 In everyday English an "exception" is something special or rare; in programming it is the opposite — something has **gone wrong**. The previous chapter left a loose end: `while True` insists that the user enter a positive number, but what if the user types `cat`? `int("cat")` crashes, and it crashes long after you wrote the code, triggered by someone else.
 
@@ -155,11 +155,11 @@ The reason is **assignment happens last**. In `x = int(input(...))`, Python eval
 
 `else` exists precisely for this: **run only when `try` succeeded**.
 
-The diagram turns this code into a control-flow graph: a clean `try` runs `else` and skips `except`, while a `ValueError` aborts `try`, runs `except`, and skips `else`. This chapter handles retries with `while True` or `pass`; `finally` is shown as an extension covered in chapter 6.
+The diagram turns this code into a control-flow graph: a clean `try` runs `else` and skips `except`, while a `ValueError` aborts `try`, runs `except`, and skips `else`. This chapter handles retries with `while True` or `pass`; `finally` (a cleanup block that always runs) is shown as an extension.
 
 ![Python try/except/else control flow: ValueError raised in try leads to except and skips else; clean execution runs else and skips except; an extension box notes finally always runs](/images/pro-cs-ai/cs50-py-exception-flow-en.svg)
 
-*Figure: Python's try / except / else control flow. ValueError goes to except and skips else; clean execution goes to else and skips except; finally is marked as a chapter 6 extension.*
+*Figure: Python's try / except / else control flow. ValueError goes to except and skips else; clean execution goes to else and skips except; `finally` (cleanup that always runs) is marked as an extension.*
 
 > **Key takeaway**: `try` / `except` separates risky code from the response to failure.
 

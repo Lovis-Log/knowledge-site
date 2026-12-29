@@ -32,7 +32,7 @@ AS = \begin{bmatrix} \lambda_1 x_1 & \lambda_2 x_2 & \cdots & \lambda_n x_n \end
 = S\Lambda
 $$
 
-where $\Lambda$ is diagonal with entries $\lambda_1,\dots,\lambda_n$. Left-multiply by $S^{-1}$:
+where $\Lambda$ is diagonal with entries $\lambda_1,\dots,\lambda_n$. Multiplying on the right or on the left by $S^{-1}$ gives
 
 $$
 A = S\Lambda S^{-1}, \qquad \Lambda = S^{-1}AS
@@ -98,7 +98,7 @@ $$
 |\lambda_i| < 1 \quad \text{for all } i
 $$
 
-The reason is that $S$ and $S^{-1}$ are fixed while only $\Lambda^k$ changes. Numbers below 1 shrink, numbers equal to 1 persist, numbers above 1 blow up. Eigenvalues may be negative or complex, so the absolute value is essential.
+For a diagonalizable matrix the reason is immediate: $S$ and $S^{-1}$ are fixed while only $\Lambda^k$ changes. Numbers below 1 shrink, numbers equal to 1 persist, numbers above 1 blow up. Eigenvalues may be negative or complex, so the absolute value is essential. (The same criterion holds even without diagonalizability, via Jordan form.)
 
 ## Which matrices diagonalize
 
