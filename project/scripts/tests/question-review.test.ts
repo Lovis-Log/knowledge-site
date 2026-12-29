@@ -330,3 +330,22 @@ test("QuestionReview strips nested warm-gold blockquote chrome inside prompt and
   assert.match(css, /border:\s*0;/);
   assert.match(css, /::before[\s\S]*?display:\s*none;/);
 });
+
+test("review drops only closed, valid labs and their guides, retaining fenced programs", () => {
+  const answer = (body: string) => questionText(body, { key: "test", start: 0, answer: 0, end: body.length }).answer;
+  const lab = "~~~interactive\nscene: knapsack-order\n~~~~";
+  for (const prefix of ["", "> ", "> > "]) {
+    const block = lab.split("\n").map(line => prefix + line).join("\n");
+    assert.equal(answer(block + "\n\n*先看右侧。*\n\n推演"), "推演");
+  }
+  for (const bad of [lab.slice(0, -2), lab.replace("~~~~", "> ~~~~"), lab.replace("scene:", "evil:"),
+    "~~~~~text\n" + lab + "\n~~~~~"]) {
+    assert.equal(answer(bad + "\n下文"), bad + "\n下文");
+  }
+  assert.equal(answer(lab + "\n~~~cpp\nint i;\n~~~\n先看条件"), "~~~cpp\nint i;\n~~~\n先看条件");
+  const v = versionOf("campus-cpp-programming", "23-oj-final-review-02");
+  const q = v.questions.find(q => q.key === "card-s3e5c8b-ex-1")!;
+  const text = questionText(v.body, q).answer;
+  for (const term of ["#include", "结合样例第一组", "处理完的任务", "dp[8] = 10"]) assert.ok(text.includes(term));
+  assert.doesNotMatch(text, /knapsack-order|knapsack-descending|读图说明/);
+});

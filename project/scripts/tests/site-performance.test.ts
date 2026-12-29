@@ -245,3 +245,29 @@ test("live TOC lookup tolerates reverse scroll, jumps, changed layout, empty vie
   assert.equal(activeHeadingIndex(1000, 920, i => { reads++; return i <= 920; }), 920);
   assert.equal(reads, 2);
 });
+
+test("OJ 23 D keeps its figure visible and its derivation folded at both entry points", async () => {
+  const { Window } = await import("happy-dom");
+  const v = getBook("campus-cpp-programming")!.chapters.find(c => c.slug === "23-oj-final-review-02")!.versions.zh!;
+  const markdown = v.body.replace(/^!\[[^\n]*\]\(\/images\/cpp1223\/cpp1223-oj23-d-.*?(?=结合样例第一组)/ms,
+    "~~~interactive\nscene: knapsack-order\n~~~\n\n*读图说明：比较正序。*\n\n");
+  const win = new Window();
+  for (const C of [Markdown, ServerMarkdown]) {
+    const div = win.document.createElement("div");
+    div.innerHTML = renderToStaticMarkup(createElement(C, { markdown, lang: "zh", studyProfile: "campus-stem",
+      questions: markdown === v.body ? v.questions : undefined }));
+    const scene = div.querySelectorAll('[data-study-scene="knapsack-order"]');
+    assert.equal(scene.length, 1);
+    assert.ok(!scene[0].closest('[data-fold-kind],[data-card-kind="question"]'));
+    const paragraphs = [...div.querySelectorAll("p")];
+    const guide = paragraphs.find(p => p.textContent.includes("读图说明") && p.textContent.includes("正序"));
+    assert.ok(guide && !guide.closest("[data-fold-kind]"));
+    for (const key of ["结合样例第一组", "dp[8] = 10", "处理完的任务"]) {
+      const el = [...paragraphs, ...div.querySelectorAll("table")].find(p => p.textContent.includes(key));
+      assert.ok(el?.closest('[data-fold-kind="solution"],[data-fold-kind="analysis"]'), key);
+    }
+    const ids = [...div.querySelectorAll(".fold-proof-btn[aria-controls]")].map(b => b.getAttribute("aria-controls"));
+    assert.equal(new Set(ids).size, ids.length);
+  }
+  void win.close();
+});

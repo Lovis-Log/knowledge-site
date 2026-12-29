@@ -1,3 +1,4 @@
+import { studyFences } from "../../lib/study-fences";
 ﻿import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
@@ -45,8 +46,8 @@ test("real lesson fences resolve to a scene permitted for that course", () => {
   const used = new Set<string>();
   for (const book of getAllBooks()) for (const chapter of book.chapters) {
     for (const version of Object.values(chapter.versions)) {
-      for (const [, body] of version.body.matchAll(/^```interactive\s*\n([\s\S]*?)^```/gm)) {
-        const spec = parseScene(body);
+      for (const { interactive, spec } of studyFences(version.body.split(/\r?\n/))) {
+        if (!interactive) continue;
         assert.ok(spec, chapter.slug);
         if (spec.fallback) assert.ok(existsSync("public" + spec.fallback), spec.fallback);
         const def = scenes.find(item => item.id === spec.scene);

@@ -760,3 +760,11 @@ test("real Sharp previews match the original pipeline byte for byte and are reus
     assert.deepEqual(await readFile(join(harness.outputDir, name)), bytes);
   }
 });
+
+test("reading images include fence-only fallbacks but ignore code samples", async () => {
+  const { readingImageSources } = await import("../reading-image-sources");
+  const lab = "~~~interactive\nscene: demo\nfallback: /images/only.svg\n~~~";
+  const input = ["![dp[3]](/images/dp.svg)", lab, lab,
+    "~~~~text\n" + lab.replace("only", "literal") + "\n~~~~", lab.replace("demo", "bad/path").replace("only", "bad")];
+  assert.deepEqual([...readingImageSources(input.join("\n\n"))].sort(), ["/images/dp.svg", "/images/only.svg"]);
+});

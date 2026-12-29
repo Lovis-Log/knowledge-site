@@ -1,3 +1,4 @@
+import { studyFences } from "./study-fences";
 import { isDiagramGuide, studyNoteLabel } from "./study-aids";
 import type { Element, Root } from "hast";
 
@@ -102,23 +103,29 @@ function splitLeadingProofStem(source: string): { stem: string; rest: string } |
 }
 
 function reviewAnswer(markdown: string) {
-  let fence = "";
+  const lines = markdown.split("\n");
+  const blocks = new Map([...studyFences(lines)].map(block => [block.start, block]));
   let skipNote = false;
   let afterImage = false;
-  return markdown.split("\n").filter(line => {
-    const text = line.replace(/^\s*(?:>\s*)?/, "");
-    const marker = text.match(/^(`{3,}|~{3,})/)?.[1];
-    if (fence) {
-      if (marker?.startsWith(fence) && text.trim() === marker) fence = "";
-      return !skipNote;
-    }
+  let end = 0;
+  let skipBlock = false;
+  return lines.filter((line, i) => {
+    if (i < end) return !skipBlock;
+    const text = line.replace(/^\s*(?:>\s*)*/, "");
     const quoted = /^\s*>/.test(line);
     if (!quoted) skipNote = false;
+    const block = blocks.get(i);
+    if (block) {
+      end = block.end;
+      afterImage = Boolean(block.spec);
+      skipBlock = skipNote || afterImage;
+      return !skipBlock;
+    }
     if ((text.startsWith("**") && studyNoteLabel.test(text.slice(2))) || /^(?:误区|易错点)[：:]/.test(text)) {
+      afterImage = false;
       skipNote = quoted;
       return false;
     }
-    if (marker) fence = marker;
     const image = /^\[?!\[.*?\]\(/.test(text);
     const guide = isDiagramGuide(text.replace(/^\*+/, ""), afterImage);
     if (text.trim()) afterImage = image;

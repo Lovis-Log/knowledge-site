@@ -1941,3 +1941,16 @@ test("physics fill-in lines remain visible without emphasizing intervening prose
     assert.equal(p.querySelector("strong, em"), null);
   } finally { cleanup(); }
 });
+
+test("a standalone lab adjacent to a solution cannot absorb the next lesson", () => {
+  for (const tail of ["下一节讲数组。", "---\n\n结合样例继续。", "> **题目**：下一题", "## 后记\n\n结合样例继续。"]) {
+    const markdown = ["> **题目**：计算。", "**解答**", "程序。", "**解析**", "先推导。",
+      "~~~interactive\nscene: knapsack-order\n~~~", "*读图说明：比较两列。*", tail].join("\n\n");
+    const win = new Window();
+    const div = win.document.createElement("div");
+    div.innerHTML = renderToStaticMarkup(React.createElement(Markdown, { markdown, studyProfile: "campus-stem", lang: "zh" }));
+    assert.ok(div.querySelector("[data-study-scene]"));
+    for (const fold of div.querySelectorAll("[data-fold-kind]")) assert.doesNotMatch(fold.textContent, /下一节|下一题|结合样例/);
+    void win.close();
+  }
+});

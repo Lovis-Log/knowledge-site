@@ -9,6 +9,7 @@ import {
   type CampusFoldMeta,
 } from "./note-emphasis";
 import {
+  parseScene,
   CAMPUS_STUDY_BOOKS,
   supportsStudyBlocks,
   type StudyBlockProfile,
@@ -731,7 +732,9 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
             j += 1;
             continue;
           }
-          if (headingDepth(next) !== undefined || next.tagName === "hr" || isInteractivePre(next)) break;
+          if (headingDepth(next) !== undefined || next.tagName === "hr") break;
+          if (isInteractivePre(next) && !(problemSolution && meta.zh === "解答与解析" &&
+              isSceneFigure(next) && resumesExample(nodes, j))) break;
           if (next.tagName === "p" && isSubquestionStart(nodes, j)) break;
 
           // Retain the source range for indexing. The rendering pass separates study aids.
@@ -866,6 +869,21 @@ function nextMeaningfulAt(
     return { node: n, index: k };
   }
   return undefined;
+}
+
+function isSceneFigure(el: HtmlElement) {
+  return isInteractivePre(el) && Boolean(parseScene(plainText(el)));
+}
+
+// A standalone lab still ends the solution. Require both a reading guide
+// and an explicit continuation of the worked example after the figure.
+function resumesExample(nodes: RootContent[], index: number) {
+  const guide = nextMeaningfulAt(nodes, index + 1);
+  if (!guide || !isElement(guide.node) || guide.node.tagName !== "p" ||
+      !isDiagramGuide(plainText(guide.node).trim(), true)) return false;
+  const tail = nextMeaningfulAt(nodes, guide.index + 1);
+  return tail && isElement(tail.node) && tail.node.tagName === "p" &&
+    /^(?:结合样例|回到本题|继续分析|代入样例|本题中|对于样例)/.test(plainText(tail.node).trim());
 }
 
 // True when the upcoming block is (or leads into) an interactive figure canvas.
@@ -1962,7 +1980,7 @@ function separateStudyFigures(nodes: RootContent[]): RootContent[] {
       if (child.tagName === "blockquote") {
         return isStudyAidElement(child);
       }
-      if (child.tagName !== "p") return child.tagName === "figure";
+      if (child.tagName !== "p") return child.tagName === "figure" || isSceneFigure(child);
       const label = leadingStrongInfo(child)?.label;
       const image = child.children.some(c => c.type === "element" &&
         (c.tagName === "img" || (c.tagName === "a" && c.children.some(t => t.type === "element" && t.tagName === "img"))));
@@ -1984,7 +2002,7 @@ function separateStudyFigures(nodes: RootContent[]): RootContent[] {
       const child = extracted.node;
       if (!child) continue;
       const show = visible(child);
-      if (isElement(child)) afterImage = isImageOnlyParagraph(child);
+      if (isElement(child)) afterImage = isImageOnlyParagraph(child) || isSceneFigure(child);
       if (show) {
         flush();
         emitAids();
