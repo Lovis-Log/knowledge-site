@@ -94,6 +94,10 @@ $$
 
 Geometrically: walk one copy of $[2,-1]$ from the origin, then two copies of $[-1,2]$, and the endpoint is $(0,3)$. This is a **linear combination** — multiply vectors by coefficients and add. Strang calls it the most fundamental operation in the course.
 
+![Row and column pictures of the same system sharing the solution (1, 2): left, lines 2x − y = 0 and −x + 2y = 3 meet at (1, 2) in the x-y plane; right, in the b₁-b₂ plane, 1 copy of c₁ = (2, −1) plus 2 copies of c₂ = (−1, 2) reaches b = (0, 3), with a dashed parallelogram](/images/visuals-mit/mit-la-01-row-column-picture-en.svg)
+
+*How to read: in the left panel the lines meet at $(1,2)$, which satisfies $2(1)-2=0$ and $-(1)+2(2)=3$; the right panel reads the same numbers as coefficients on the columns: $1\mathbf{c}_1+2\mathbf{c}_2=(2,-1)+(-2,4)=(0,3)=\mathbf{b}$. The row picture draws one line per equation; the column picture combines columns to reach $\mathbf{b}$. Both describe the same solution $(x,y)=(1,2)$, unique since $\det A=3\ne0$.*
+
 ### Where all combinations can reach
 
 If $x$ and $y$ range over all real numbers, the combinations of these two columns fill the whole plane. For this matrix, **every** right-hand side $\mathbf{b}$ can be represented. That question — does the set of all combinations fill the space? — returns throughout the course under the name of the column space.

@@ -186,6 +186,10 @@ $$
 
 In $\mathbb{R}^3$ a line and a plane can be perpendicular with dimensions summing to 3. Two perpendicular lines have dimensions summing only to 2, so they are not orthogonal complements.
 
+![Orthogonality of the four fundamental subspaces for the rank-one matrix A = [1 2 5]: in input ℝ³ the row space span{(1, 2, 5)} is a line perpendicular to the nullspace plane x₁ + 2x₂ + 5x₃ = 0 (1 + 2 = 3); in output ℝ¹ the column space is all of ℝ¹ and the left nullspace is {0} (1 + 0 = 1)](/images/visuals-mit/mit-la-14-four-subspaces-orthogonal-en.svg)
+
+*How to read: for the rank-one matrix $A=[1\ 2\ 5]$, start in input ℝ³ on the left: the row space is the line spanned by the normal $\mathbf{n}=(1,2,5)$ ($\dim=1$), and the nullspace is the perpendicular plane $x_1+2x_2+5x_3=0$ ($\dim=2$), with basis $\mathbf{u}=(2,-1,0)$, $\mathbf{w}=(1,2,-1)$ satisfying $\mathbf{n}\cdot\mathbf{u}=\mathbf{n}\cdot\mathbf{w}=0$ and $\mathbf{u}\times\mathbf{w}=\mathbf{n}$; the dimensions add to $1+2=3=n$, so they are orthogonal complements. On the right, output ℝ¹ has column space equal to the whole line ($\dim=1$) and left nullspace $\{0\}$ ($\dim=0$), giving $1+0=1=m$.*
+
 ## Least squares: the main problem of the chapter
 
 When $A\mathbf{x}=\mathbf{b}$ has no solution, a best approximation is still required.

@@ -242,6 +242,10 @@ $$
 
 The permutation records the row order first, and $L$ and $U$ keep the same structure.
 
+![PA = LU when a pivot is zero: left, a 3×3 matrix A has a₁₁ = 0 and left-multiplying by permutation P (swapping rows 1 and 2) produces PA; right, eliminating PA gives lower triangular L with multipliers 2, −1 and upper triangular U with pivots 2, 1, 7, verifying L·U = PA and A = PᵀLU](/images/visuals-mit/mit-la-04-pa-equals-lu-en.svg)
+
+*How to read: for the $3\times3$ matrix $A$ with rows $(0,1,2)$, $(2,3,1)$, $(4,5,7)$, the corner entry $a_{11}=0$ cannot be a pivot — without $P$, $U_{11}=a_{11}=0$ would force $\det U=0$, contradicting $\det A=-14\ne0$. Left-multiplying by $P$ (swap rows 1 and 2) gives $PA$, then elimination stores multipliers $2$ and $-1$ in $L$ and leaves pivots $2,1,7$ on the diagonal of $U$. Multiplying back gives $LU=PA$; left-multiplying by $P^{\top}=P$ restores the row order, so $A=P^{\top}LU$.*
+
 ## Takeaways
 
 > **Key takeaway**: With no row exchanges, $L$ is a ledger of multipliers — whatever multiplier elimination used goes straight into the corresponding slot of $L$.

@@ -104,6 +104,10 @@ Now split into cases.
 
 The two cases exhaust all possibilities, so the claim holds. $\square$
 
+![Party-handshake degree-bin diagram for n = 5: left panel shows Case 1 where vertex v₁ has degree 4, locking out bin 0 so 5 vertices enter 4 bins {1,2,3,4} and collide at d = 2 (v₂, v₄); right panel shows Case 2 where max degree is at most 3, locking out bin 4 so 5 vertices enter 4 bins {0,1,2,3} and collide at d = 2 (v₁, v₃)](/images/visuals-mit/mit-dm-01-party-handshake-en.svg)
+
+*How to read: compare the two 5-vertex simple graphs with their degree bins below — in Case 1, $v_1$ connects to all $4$ others and locks out bin $0$; in Case 2, nobody reaches degree $4$, so bin $4$ stays empty. In both cases at most $n-1=4$ bins remain open for $5$ vertices, forcing a degree collision (at $d=2$ in both examples).*
+
 The lesson: pigeons and holes do not come for free. One must first find the right abstraction (a graph), then correct the count of holes. The lecture deliberately keeps the failed first attempt, because real proofs are found this way.
 
 ## Application 2: equal-sum subsets among twenty four-digit numbers

@@ -119,6 +119,10 @@ $$
 
 This matches $\dfrac{D_3}{3!}=\dfrac{2}{6}=\dfrac{1}{3}$, where $D_3$ is the number of derangements.
 
+![Three-stage Venn diagram for n = 3 inclusion-exclusion: Step 1 adds three singles so single regions have count 1, pairwise overlaps 2, and center triple overlap x has 3; Step 2 subtracts three pairwise overlaps, fixing pairwise regions to 1 while dropping center x to 3 − 3 = 0; Step 3 adds back the triple intersection so every region has exact count 1, with the Lecture 3 n = 3 check P(union) = 2/3 and P(nobody correct) = 1/3](/images/visuals-mit/mit-dm-03-inclusion-exclusion-triple-en.svg)
+
+*How to read: follow the circled triple-overlap point $x\in A_1\cap A_2\cap A_3$ across the three steps — Step 1 counts it $+3$ times; Step 2 fixes every pairwise overlap to $2-1=1$ but wipes out the center to $3-3=0$; Step 3 adds back $+P(A_1\cap A_2\cap A_3)$ so every region is counted exactly once, matching the $n=3$ hand-back check $P(\text{union})=\dfrac{2}{3}$ and $P(\text{nobody correct})=\dfrac{1}{3}$.*
+
 ### The general formula
 
 For arbitrary events $A_1,\dots,A_n$,

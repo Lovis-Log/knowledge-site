@@ -90,6 +90,10 @@ and $\Lambda^k$ is just the diagonal matrix of $k$-th powers.
 
 This is the payoff. Computing $A^{100}$ from $LU$ would mean multiplying a hundred $LU$ factors; eigen-decomposition reduces it to taking powers of scalars.
 
+![Diagonalization and powers diagram: left, in the x₁-x₂ plane eigenvectors v₁ = (1, 1) (eigenvalue 3) and v₂ = (1, −1) (eigenvalue 1) give x = (2, 0) = v₁ + v₂ and A x = 3v₁ + v₂ = (4, 2); right, A = SΛS⁻¹ with columns of S equal to v₁, v₂, Λ = diag(3, 1), S⁻¹ = ½S, traced for two applications: first c = (1, 1) → Λc = (3, 1) → A x = (4, 2), second Λc = (9, 1) → A²x = (10, 8)](/images/visuals-mit/mit-la-22-diagonalization-powers-en.svg)
+
+*How to read: split the action of $A$ (rows $(2,1)$, $(1,2)$) into three steps — change to the eigenbasis: the columns of $S$ are the eigenvectors $v_1=(1,1)$ and $v_2=(1,-1)$, and $c=S^{-1}x=(1,1)$ expresses $x=(2,0)=v_1+v_2$; scale along the eigen-directions: $\Lambda=\operatorname{diag}(3,1)$ multiplies the two coefficients by $3$ and $1$, giving $\Lambda c=(3,1)$ on the first pass and $\Lambda^2c=(9,1)$ on the second; return with $S$: $A x=3v_1+v_2=(4,2)$ and $A^2x=9v_1+v_2=(10,8)$. The right panel checks $A=S\Lambda S^{-1}$ (here $S^{-1}=\dfrac{1}{2}S$); both returns match direct multiplication, which is $A^k=S\Lambda^k S^{-1}$.*
+
 ### The stability theorem
 
 $A^k \to 0$ exactly when every eigenvalue has absolute value below 1:

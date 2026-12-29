@@ -270,6 +270,10 @@ This also explains the curious value $b_2=0$. Applied at $n=2$, the recurrence w
 
 Counting by the final indecomposable piece gives $b_n=\sum_{j\ge1}a_j b_{n-j}$. The shortest such piece has length 3. The two-term recurrence above comes from simplifying the generating function for this count.
 
+![2 by n L-and-Z tiling split by first indecomposable block: left panel draws the length-3 (L + L, a₃ = 2) and length-5 (L + Z + L, a₅ = 2) indecomposable blocks; right panel splits all nonempty tilings into Group A with first block length 3 followed by length n − 3 (2b_{n−3} ways; at n = 8, 2b₅ = 4) and Group B with first block length at least 5 where dropping 1 Z-tile bijects onto all nonempty length-(n − 2) tilings (b_{n−2} ways; at n = 8, b₆ = 4), yielding b_n = b_{n−2} + 2b_{n−3} and b₈ = 8](/images/visuals-mit/mit-dm-06-tiling-first-block-en.svg)
+
+*How to read: the left panel shows the indecomposable blocks (length $3$ from two interlocking L-triominoes, length $5$ by inserting one Z-tetromino, each additional Z adding $+2$ columns). The right panel splits any nonempty $2\times n$ tiling by its first block: length $3$ gives $2b_{n-3}$ tilings, while length $\ge 5$ drops one Z-tile to match all nonempty length-$(n-2)$ tilings ($b_{n-2}$ ways). Checking $n=8$ gives $b_8=b_6+2b_5=4+4=8$, and the empty strip has no first block to receive a Z-tile, explaining $b_2=0\ne b_0$.*
+
 ## Pascal's triangle and Fibonacci numbers
 
 Consider the two-variable generating function

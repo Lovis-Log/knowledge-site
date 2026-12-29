@@ -141,6 +141,10 @@ $$
 
 Two lessons follow. Picking the third vector by geometric intuition is unreliable. And **relations among rows constrain the columns** — the seed of the next lecture on row space.
 
+![Deleting a redundant column from a spanning set: left, in plane P the three vectors v₁ = (1, 1, 2), v₂ = (2, 2, 5), v₃ = v₁ + v₂ are dependent (v₃′ = 2v₂ − v₁ also lies in P); middle, after deleting v₃, v₁ and v₂ still span P and are independent, so they form a basis; right, columns 1 and 2 of A = [v₁ v₂ v₃] are pivot columns (rank 2), column 3 is free, so dim C(A) = 2 and dim N(A) = 3 − 2 = 1](/images/visuals-mit/mit-la-09-redundant-span-to-basis-en.svg)
+
+*How to read: $v_1,v_2,v_3$ all lie in the plane $P$ through the origin, and $v_3=v_1+v_2$ only repeats a direction (switching to $v_3'=2v_2-v_1$ still stays in $P$); deleting $v_3$ leaves $\{v_1,v_2\}$ spanning the same $P$, and they are not multiples: rows 1 and 3 give $2\times2$ minor $5-4=1\ne0$, so they are independent and form a basis of $P$ ($\dim P=2$). On the right, the pivot columns $c_1,c_2$ of $A$ form a basis of the column space, the free column count $3-2=1$ gives $\dim N(A)=1$ with nullspace basis $(1,1,-1)$.*
+
 ## Dimension
 
 Any two bases of a given space contain the same number of vectors. That number is the **dimension** of the space.

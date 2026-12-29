@@ -165,6 +165,9 @@ Geometrically, this is a line through the origin in $R^3$.
 >
 > The nullspace is closed under linear combinations, hence a subspace.
 
+![Column space and null space map: left, in input ℝ³ the nullspace is the line span{(1, 1, −1)} through the origin, and every point on the parallel coset x_p + c(1, 1, −1), including x_p = (1, 0, 0) and (0, −1, 1), maps to the same b; right, output ℝ⁴ is drawn in c₁, c₂ coordinates as the plane C(A), where b = c₁ is reachable and (0, 0, 1, 0)ᵀ lies outside and has no solution](/images/visuals-mit/mit-la-06-column-null-space-map-en.svg)
+
+*How to read: keep the input and output domains separate — on the left the olive line is $N(A)=\{c(1,1,-1)\}$ with $A\mathbf{n}=\mathbf{0}$, all of it mapped to the origin $0$ on the right; every point on the parallel teal line $x_p+c\mathbf{n}$ also maps to the same $b=\mathbf{c}_1=(1,2,3,4)^{\top}$, for instance $x_p=(1,0,0)$ and $(0,-1,1)$. On the right the plane $C(A)$ is drawn in coordinates of its basis $\mathbf{c}_1,\mathbf{c}_2$: it is a two-dimensional subspace of ℝ⁴ ($\mathbf{c}_3=\mathbf{c}_1+\mathbf{c}_2$ stays inside), so $b$ inside the plane is reachable while $(0,0,1,0)^{\top}$ outside has no solution.*
 
 ## The key contrast: solutions of $A\mathbf{x}=\mathbf{b}$ are not a subspace
 

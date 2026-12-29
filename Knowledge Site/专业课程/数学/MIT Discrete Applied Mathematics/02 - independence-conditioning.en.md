@@ -65,6 +65,10 @@ Draw the sample space as a rectangle, with probability corresponding to "a dart 
 
 The key sentence: **what matters is not how much of $S$ that $A$ occupies, but how much of $B$ that $A\cap B$ occupies**. A set $A$ of fixed size has a small conditional probability if most of it lies outside $B$, and a large one if most of it lies inside.
 
+![20-cell uniform dartboard diagram of conditional probability: left panel shows full sample space Ω (20 cells) with |A| = 6, |B| = 8, and |A ∩ B| = 4 giving P(A) = 3/10 and P(A ∩ B) = 1/5; right panel conditions on B by crossing out the 12 cells outside B, leaving the 4 cells of A ∩ B intact while the denominator shrinks from 20 to 8, giving P(A | B) = 4/8 = 1/2](/images/visuals-mit/mit-dm-02-conditional-space-en.svg)
+
+*How to read: in the left panel on full $\Omega$ ($20$ cells), $|A|=6$, $|B|=8$, and $|A\cap B|=4$, so $P(A)=\dfrac{6}{20}=\dfrac{3}{10}$. Following the arrow to the right panel, conditioning on $B$ discards the $12$ cells outside $B$: the numerator $|A\cap B|=4$ stays unchanged while the denominator shrinks from $20$ to $8$, giving $P(A\mid B)=\dfrac{4}{8}=\dfrac{1}{2}$.*
+
 ## Independence: conditioning changes nothing
 
 ### Definition and equivalent form

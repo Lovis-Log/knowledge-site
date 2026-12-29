@@ -188,6 +188,10 @@ $$
 
 **Combinatorial "choose one, then another, sizes add" becomes algebraic multiplication.**
 
+![Anti-diagonal coefficient collection for multiplying generating functions: left panel shows the 3 by 3 term-by-term product grid of A(x) = 1 + 2x + 3x² and B(x) = 2 + x + 4x², highlighting the diagonal i + j = 2 with 4x², 2x², and 6x²; right panel collects degrees n = 0..4 into c₀=2, c₁=5, c₂=12, c₃=11, c₄=12 and verifies A(1)B(1) = 6 × 7 = 42](/images/visuals-mit/mit-dm-05-gf-product-diagonals-en.svg)
+
+*How to read: in the left $3\times 3$ grid for $A(x)=1+2x+3x^2$ and $B(x)=2+x+4x^2$, cells sharing total degree $i+j=n$ line up on one anti-diagonal (the highlighted $i+j=2$ diagonal collects $4x^2+2x^2+6x^2=12x^2$). The right panel sums each diagonal into $C(x)=2+5x+12x^2+11x^3+12x^4$, illustrating $c_n=\sum_{k=0}^n a_k b_{n-k}$ and verifying $A(1)B(1)=6\times 7=42$.*
+
 ### Example three: the sum of two dice
 
 A six-sided die ($1$–$6$) has generating function
