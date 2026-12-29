@@ -148,7 +148,7 @@ export function computeListAlignment({
 }
 
 export function ReadingAnnotationPanel({
-  mode, items, openIds, activeId, draft, notice, reveal, onSelect, onCollapseAll, onEdit, onDelete, onGoTo,
+  mode, items, openIds, activeId, draft, notice, reveal, onSelect, onSetOpenIds, onEdit, onDelete, onGoTo,
   onChange, onTitleChange, onSave, onCancel, onClose, onPrepareClose, onRetry, original, autosave, onAutosave, saving,
 }: {
   mode: AnnotationPanelMode;
@@ -159,7 +159,7 @@ export function ReadingAnnotationPanel({
   original?: readonly AnnotationExcerptPart[];
   notice?: AnnotationPanelNotice;
   reveal: number;
-  onCollapseAll: () => void;
+  onSetOpenIds: (ids: string[]) => void;
   onSelect: (id: string) => void;
   onEdit: (id: string) => void;
   onDelete: (id: string) => void;
@@ -179,6 +179,13 @@ export function ReadingAnnotationPanel({
   const [position, setPosition] = useState<Position>();
   const [sheetHeight, setSheetHeight] = useState<number>();
   const [size, setSize] = useState<Size>();
+  const [query, setQuery] = useState("");
+  const term = query.trim().normalize("NFKC").toLowerCase();
+  const matches = term ? items.filter(item =>
+    [item.title, item.excerpt, item.original?.map(part => part.text).join(""), item.markdown]
+      .some(text => text?.normalize("NFKC").toLowerCase().includes(term))) : items;
+  const matchedIds = new Set(matches.map(item => item.id));
+  const allOpen = matches.length > 0 && matches.every(item => openIds.includes(item.id));
   const [confirming, setConfirming] = useState<string>();
   const [revealedIds, setRevealedIds] = useState<ReadonlySet<string>>(() => new Set());
   const [previewing, setPreviewing] = useState(false);
@@ -301,7 +308,8 @@ export function ReadingAnnotationPanel({
       ? new Set([...previous, ...openIds]) : previous);
   }, [openIds]);
 
-  const hasActive = Boolean(activeId && items.some((item) => item.id === activeId));
+  useLayoutEffect(() => { setQuery(""); }, [reveal]);
+  const hasActive = Boolean(activeId && matchedIds.has(activeId));
   useLayoutEffect(() => {
     const body = bodyRef.current;
     const spacer = spacerRef.current;
@@ -451,7 +459,7 @@ export function ReadingAnnotationPanel({
 
   function startDrag(event: ReactPointerEvent<HTMLElement>, kind: Drag["kind"]) {
     if (!event.isPrimary || event.button !== 0 || (kind === "sheet" && keyboard) ||
-        (kind === "move" && (event.target as Element).closest("button"))) return;
+        (kind === "move" && (event.target as Element).closest("button, input"))) return;
     const frame = panelRef.current?.getBoundingClientRect();
     if (!frame) return;
     ignoreClick.current = false;
@@ -540,14 +548,30 @@ export function ReadingAnnotationPanel({
       <header className={styles.header} onPointerDown={mobile ? undefined : (event) => startDrag(event, "move")} {...dragEvents}>
         <h2 className={styles.title} id={titleId}><UiText zh={heading[0]} en={heading[1]} /></h2>
         {!isEdit && (
-          <button type="button" className={[styles.close, styles.collapse].join(" ")}
-            aria-disabled={!openIds.length} {...uiLabel("全部收起", "Collapse all")}
-            onClick={() => { if (openIds.length) { setConfirming(undefined); onCollapseAll(); } }}>
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m7 5 5 5 5-5M7 19l5-5 5 5" />
-            </svg>
-          </button>
+          <>
+            <button type="button" className={`${styles.close} ${styles.collapse}`}
+              disabled={!matches.length}
+              {...uiLabel(allOpen ? "全部收起" : "全部展开", allOpen ? "Collapse all" : "Expand all")}
+              onClick={() => {
+                setConfirming(undefined);
+                onSetOpenIds(allOpen ? openIds.filter(id => !matchedIds.has(id))
+                  : [...new Set([...openIds, ...matchedIds])]);
+              }}>
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d={allOpen ? "m7 5 5 5 5-5M7 19l5-5 5 5" : "m7 9 5-5 5 5M7 15l5 5 5-5"} />
+              </svg>
+            </button>
+            <input className={styles.search} type="search" value={query}
+              {...uiLabel("搜索标题、原文或批注", "Search titles, quotes or annotations")}
+              {...uiPlaceholder("搜索批注", "Search notes")}
+              onChange={event => {
+                setQuery(event.target.value);
+                setConfirming(undefined);
+                if (activeId) onSetOpenIds([...openIds]);
+                if (bodyRef.current) bodyRef.current.scrollTop = 0;
+              }} />
+          </>
         )}
         {mobile && !keyboard && <button type="button" className={`${styles.close} ${styles.expand}`}
           aria-expanded={maximized} onClick={() => toggleHeight(maximized)}
@@ -569,9 +593,9 @@ export function ReadingAnnotationPanel({
             )}
           </div>
         )}
-        {!isEdit && (items.length ? (
+        {!isEdit && (matches.length ? (
           <ul className={styles.list} onKeyDown={listKeys}>
-            {items.map((item) => {
+            {matches.map((item) => {
               const open = openIds.includes(item.id);
               const [zhView, enView] = viewText[item.view];
               const date = item.createdAt > 0 ? new Date(item.createdAt) : undefined;
@@ -624,6 +648,8 @@ export function ReadingAnnotationPanel({
               );
             })}
           </ul>
+        ) : term ? (
+          <p role="status" className={styles.empty}><UiText zh="没有匹配的批注" en="No matching annotations" /></p>
         ) : !noticeCopy && (
           <p className={styles.empty}><UiText zh="还没有批注。选中正文即可添加。" en="No annotations yet. Select text in the article to add one." /></p>
         ))}

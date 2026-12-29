@@ -1787,7 +1787,7 @@ function transformEnglishNews(
 }
 
 const STUDY_AID_LABEL =
-  /^(?:易错点|易混点|常见错误|常见误区|避坑|理解关键|关键结论|核心结论|核心要点|核心观点|核心框架|核心判断|要点|总结|小结|本章小结|阅读提醒|注意事项|Pitfalls?|Common (?:pitfall|mistake)s?|Key (?:takeaway|conclusion|insight)|Summary|Recap|Caution|Watch out)(?=$|\s*[：:]|\s*[（(]|\u3000)/i;
+  /^(?:误区|易错点|易混点|常见错误|常见误区|避坑|理解关键|关键结论|核心结论|核心要点|核心观点|核心框架|核心判断|要点|总结|小结|本章小结|阅读提醒|注意事项|Pitfalls?|Common (?:pitfall|mistake)s?|Key (?:takeaway|conclusion|insight)|Summary|Recap|Caution|Watch out)(?=$|\s*[：:]|\s*[（(]|\u3000)/i;
 
 function isStudyAidLabel(label: string): boolean {
   const value = label.trim();
@@ -2025,7 +2025,7 @@ function moveStudyAidsAfterSolutionFolds(nodes: RootContent[]): RootContent[] {
 function breakStudyPoints(node: HtmlElement, note = false) {
   const label = node.tagName === "p" ? leadingStrongInfo(node)?.label : "";
   const lead = node.tagName === "blockquote" ? blockquoteLeadLabel(node).label : label;
-  const inside = note || /^(?:理解关键|总结|小结|要点|关键结论|核心结论|易错点|易混点|常见错误|补充说明|阅读提醒|Key takeaway|Summary|Pitfalls?)/i.test(lead ?? "")
+  const inside = note || /^(?:理解关键|总结|小结|要点|关键结论|核心结论|误区|易错点|易混点|常见错误|补充说明|阅读提醒|Key takeaway|Summary|Pitfalls?)/i.test(lead ?? "")
     || ["key", "pitfall", "note", "summary"].includes(String(node.properties["data-card-kind"]));
   if (inside && node.tagName === "p") {
     // CommonMark treats "3. ..." after a paragraph as a soft continuation.

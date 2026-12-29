@@ -459,4 +459,4 @@ $$
 - **转置**：先转块的位置，再转每个子块。
 - **准对角矩阵**：行列式逐块相乘；乘法、求逆可逐块处理，是大矩阵计算"降维"的主要手段。
 - **定理 2.1**：$\lvert AB\rvert=\lvert A\rvert\lvert B\rvert$，证明靠构造 $\begin{pmatrix}A&O\\-E&B\end{pmatrix}$ 并用不改变行列式的列变换把 $O$ 变成 $AB$。
-- **易错点**：$\lvert A+B\rvert\neq\lvert A\rvert+\lvert B\rvert$；分块乘法中子块顺序不能交换；转置时漏掉子块本身的转置。
+- **误区**：$\lvert A+B\rvert\neq\lvert A\rvert+\lvert B\rvert$；分块乘法中子块顺序不能交换；转置时漏掉子块本身的转置。

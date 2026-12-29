@@ -38,7 +38,7 @@ $$
 
 注意有界性依赖于区间。例如 $\sin x$ 在 $[-\pi,\pi]$ 上有界；$\frac1x$ 在 $(0,4)$ 上无界，但在 $[1,+\infty)$ 上有界。
 
-> **易错点**：说“这个函数有界”而不指明区间，通常是不完整的。
+> **误区**：说“这个函数有界”而不指明区间，通常是不完整的。
 
 六个常见的有界函数：
 
@@ -323,7 +323,7 @@ $$
 y=\operatorname{arccot}x,\qquad -\infty<x<+\infty,\quad 0<y<\pi.
 $$
 
-> **易错点**：反三角函数的值域是规定好的，不能随意取别的分支。例如 $\arcsin\frac12=\frac\pi6$，而不是 $\frac{5\pi}6$。
+> **误区**：反三角函数的值域是规定好的，不能随意取别的分支。例如 $\arcsin\frac12=\frac\pi6$，而不是 $\frac{5\pi}6$。
 
 ![反三角函数主值区间图像对照：左栏绘制闭区间 −1 到 1 上的 y=arcsin x（值域 −π/2 到 π/2）与 y=arccos x（值域 0 到 π）并标明二者之和恒为 π/2；右栏绘制 R 上的 y=arctan x 与 y=arccot x 及其水平渐近线 y=±π/2、y=0 和 y=π](/images/math-ma-lectures/03-inverse-trig-branches.svg)
 

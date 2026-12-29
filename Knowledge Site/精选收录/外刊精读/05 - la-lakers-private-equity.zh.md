@@ -62,7 +62,7 @@ sources:
 
 原文数字集中在估值与持股，口径容易混：
 
-| 数字 | 所指对象与时间 | 口径与易错点 | 段号 |
+| 数字 | 所指对象与时间 | 口径与误区 | 段号 |
 | --- | --- | --- | --- |
 | 1600 万美元 | 巴斯 1979 年买下湖人的价格 | 历史成交价，不是估值 | [1] |
 | 10 亿美元 | 2013 年巴斯去世时的球队估值 | 估值，不是出售价 | [2] |
@@ -110,7 +110,7 @@ sources:
 
 **主干**：两个并列分句 `the NBA was built on ...` 与 `no team captured ... better than the Lakers`。
 
-**层次与易错点**：`patient money` 与 `marketing pizzazz` 是并列的两种要素，`that curious mixture` 指的就是这个组合；`no team ... better than` 是「没有球队比……更能体现」的否定比较，实际意思是「湖人最能体现」。易错点：把 no ... better than 直译成「没有球队更好」会造成语义空转；captured 在此是「体现、抓住（特质）」，不是「捕获」。
+**层次与误区**：`patient money` 与 `marketing pizzazz` 是并列的两种要素，`that curious mixture` 指的就是这个组合；`no team ... better than` 是「没有球队比……更能体现」的否定比较，实际意思是「湖人最能体现」。误区：把 no ... better than 直译成「没有球队更好」会造成语义空转；captured 在此是「体现、抓住（特质）」，不是「捕获」。
 
 **逻辑关系**：并列 + 否定比较的强调。
 
@@ -124,7 +124,7 @@ sources:
 
 **主干**：主语 `The disappearance ... can have no better advertisement than the fact that ...`；that 从句作 the fact 的同位语。
 
-**层次与易错点**：主语里套了一个 that 从句修饰 sporting capital；`no better advertisement than the fact that` 表示「最好的例证就是……这一事实」，是否定形式的最高级表达；从句内部 `a little over a year after` 给出时间差。易错点：can have no better X than Y 不能直译为「不能有更好的广告」，这里的 advertisement 是「例证」；主语极长，容易在读 that 从句时迷失主语。
+**层次与误区**：主语里套了一个 that 从句修饰 sporting capital；`no better advertisement than the fact that` 表示「最好的例证就是……这一事实」，是否定形式的最高级表达；从句内部 `a little over a year after` 给出时间差。误区：can have no better X than Y 不能直译为「不能有更好的广告」，这里的 advertisement 是「例证」；主语极长，容易在读 that 从句时迷失主语。
 
 **逻辑关系**：论证——用「一年内两度易手」这一事实证明「耐心资本消失」。
 
@@ -138,7 +138,7 @@ sources:
 
 **主干**：分号前后是两个独立分句。前半句讲交易状态与审批；后半句讲家族内部分歧。
 
-**层次与易错点**：`under negotiation` 表示仍在谈，尚未成交；`whether to join the stampede` 中 stampede 是「蜂拥而上」，带讽刺；`which has added ...` 的先行词是前面整件事，不是 stake。易错点：把 which 理解为修饰 stake 会读成「股权增添了情节」；把 under negotiation 当成「谈判中已定」会误判交易状态。
+**层次与误区**：`under negotiation` 表示仍在谈，尚未成交；`whether to join the stampede` 中 stampede 是「蜂拥而上」，带讽刺；`which has added ...` 的先行词是前面整件事，不是 stake。误区：把 which 理解为修饰 stake 会读成「股权增添了情节」；把 under negotiation 当成「谈判中已定」会误判交易状态。
 
 **逻辑关系**：并列 + 因果补充（家族争吵使交易更复杂）。
 
@@ -152,7 +152,7 @@ sources:
 
 **主干**：主句 `The investment ... will go through Thrive Eternal`；后接同位语与关系从句说明这家子公司。
 
-**层次与易错点**：`a subsidiary of the main investment firm` 是 Thrive Eternal 的同位语；`which ... formed` 的先行词是 Thrive Eternal，不是 main investment firm——从语义看，formed 的动作主体是库什纳与合伙人，宾语是这家子公司。易错点：which 紧邻 firm，很容易误指母公司；`in a ploy to` 含「算计」意味，比 in order to 更带评价。
+**层次与误区**：`a subsidiary of the main investment firm` 是 Thrive Eternal 的同位语；`which ... formed` 的先行词是 Thrive Eternal，不是 main investment firm——从语义看，formed 的动作主体是库什纳与合伙人，宾语是这家子公司。误区：which 紧邻 firm，很容易误指母公司；`in a ploy to` 含「算计」意味，比 in order to 更带评价。
 
 **逻辑关系**：补充说明（这家子公司是什么、为何设立）。
 

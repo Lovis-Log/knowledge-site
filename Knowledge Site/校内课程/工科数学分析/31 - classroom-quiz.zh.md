@@ -220,7 +220,7 @@ $$
 
 给定 $\varepsilon>0$，取 $N=\left\lfloor1/\varepsilon\right\rfloor+1$。任意 $n>N$ 和 $p\ge1$ 都满足 $|x_{n+p}-x_n|<\dfrac{1}{n}<\varepsilon$，所以数列由 Cauchy 收敛准则收敛。
 
-> **易错点**：尾和分子从 $\cos(n+1)$ 开始。原答案印成了 $\cos1,\cos2,\ldots,\cos n$，这里按题干通项校正。
+> **误区**：尾和分子从 $\cos(n+1)$ 开始。原答案印成了 $\cos1,\cos2,\ldots,\cos n$，这里按题干通项校正。
 
 ### 第 3 题　平方根函数的一致连续性
 <!-- homework-topic: 平方根函数的一致连续性 -->
@@ -243,7 +243,7 @@ $$
 
 设 $x_2\ge x_1\ge0$。由 $(\sqrt{x_1}+\sqrt{x_2-x_1})^2\ge x_2$，得 $|\sqrt{x_2}-\sqrt{x_1}|\le\sqrt{|x_2-x_1|}$。取 $\delta=\varepsilon^2$ 即可在 $[0,+\infty)$ 上得到一致连续。
 
-> **易错点**：当 $x_1=0$ 时上式可以取等号。原答案末句中的 $[1,+\infty)$ 应为 $[0,+\infty)$。
+> **误区**：当 $x_1=0$ 时上式可以取等号。原答案末句中的 $[1,+\infty)$ 应为 $[0,+\infty)$。
 
 ![平方根函数 √x 在零到正无穷一致连续的两段重叠拼接法图解：左栏展示近端 0 到 2（Cantor 定理得 δ₀）与远端 1 到正无穷（斜率不超过 1/2 得 δ=2ε）中间留出宽为 1 的重叠带 1 到 2，使 δ=min(1,2ε,δ₀) 保证任意近邻点对同属一段；右栏对比拼接法与全局不等式 |√x₂−√x₁|≤√|x₂−x₁|](/images/math-ma-lectures/31-quiz-sqrt-uniform-cont.svg)
 

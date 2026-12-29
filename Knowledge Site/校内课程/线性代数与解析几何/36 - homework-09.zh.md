@@ -351,7 +351,7 @@ $$
 
 **补充说明**：$T$ 的前 $r$ 列是 $\lambda=1$ 的单位特征向量，它们张成 $A$ 的列空间（即 $A$ 的像）；后 $n-r$ 列是 $\lambda=0$ 的单位特征向量，张成 $\ker A$。因此 $\mathbb R^n$ 被正交地分解为“$A$ 作用的平面”与“被 $A$ 压平的方向”两部分，这正是“投影矩阵”的几何含义。
 
-> **易错点**　不能只由特征值只有 $0$, $1$ 就断言存在正交对角化：幂等性保证矩阵可对角化且特征值只能为 $0$ 或 $1$，实对称性才保证可选一组正交特征向量。比如 $\begin{pmatrix}1&1\\0&0\end{pmatrix}$ 幂等但不对称，只能非正交地对角化。
+> **误区**　不能只由特征值只有 $0$, $1$ 就断言存在正交对角化：幂等性保证矩阵可对角化且特征值只能为 $0$ 或 $1$，实对称性才保证可选一组正交特征向量。比如 $\begin{pmatrix}1&1\\0&0\end{pmatrix}$ 幂等但不对称，只能非正交地对角化。
 
 ![题 15　实对称幂等矩阵的几何实质：正交投影 TᵀAT = diag(Eᵣ, 0)](/images/math-hw/hw09-q15-orthogonal-projection.svg)
 
@@ -386,7 +386,7 @@ $$
 
 **补充说明**：$A^2=A$ 时还可推出 $A$ 必可对角化，且 $\operatorname{tr}A=r(A)$。任一向量可写成 $x=Ax+(x-Ax)$，其中 $Ax\in\ker(A-E)$，$x-Ax\in\ker A$，且两子空间的交只有零向量，故全空间是二者的直和。取两个子空间的基合并，即得 $A$ 的特征向量基；对角线上 $1$ 的个数等于 $\operatorname{tr}A$ 与 $r(A)$。
 
-> **易错点**：证明中必须用“$\boldsymbol x\ne\boldsymbol 0$”才能从 $(\lambda^2-\lambda)\boldsymbol x=\boldsymbol 0$ 推出 $\lambda^2-\lambda=0$。若允许 $\boldsymbol x=\boldsymbol 0$，任何 $\lambda$ 都满足等式，推理就失效了。
+> **误区**：证明中必须用“$\boldsymbol x\ne\boldsymbol 0$”才能从 $(\lambda^2-\lambda)\boldsymbol x=\boldsymbol 0$ 推出 $\lambda^2-\lambda=0$。若允许 $\boldsymbol x=\boldsymbol 0$，任何 $\lambda$ 都满足等式，推理就失效了。
 
 ---
 
@@ -417,7 +417,7 @@ $$
 
 二阶方阵的特征多项式只由迹与行列式决定，因此即使不知道矩阵元素也能确定特征值；三阶及以上还需二阶主子式之和。两个特征值互异，故 $A$ 必可对角化。
 
-> **易错点**：不要把 $|A|$ 误当成“特征值之和”。二阶时 $|A|=\lambda_1\lambda_2$，$\operatorname{tr}A=\lambda_1+\lambda_2$；写成 $\lambda^2-8\lambda-12$ 会得到错误的两根。
+> **误区**：不要把 $|A|$ 误当成“特征值之和”。二阶时 $|A|=\lambda_1\lambda_2$，$\operatorname{tr}A=\lambda_1+\lambda_2$；写成 $\lambda^2-8\lambda-12$ 会得到错误的两根。
 
 ---
 
@@ -458,7 +458,7 @@ $$
 
 所以 $\mu$ 也是 $AB$ 的特征值。两边合起来即得“非零特征值相同”。
 
-> **易错点**：第一步不能省。若不作“$B\boldsymbol x\ne\boldsymbol 0$”的论证，就无法确认 $B\boldsymbol x$ 是特征向量；而当 $\lambda=0$ 时这一步确实会失效，这正是本题要求“非零特征值”的原因（零特征值的情形由下一小题单独处理，但结论在 $n$ 阶方阵时也成立）。
+> **误区**：第一步不能省。若不作“$B\boldsymbol x\ne\boldsymbol 0$”的论证，就无法确认 $B\boldsymbol x$ 是特征向量；而当 $\lambda=0$ 时这一步确实会失效，这正是本题要求“非零特征值”的原因（零特征值的情形由下一小题单独处理，但结论在 $n$ 阶方阵时也成立）。
 
 ![题 21.(1)　AB 与 BA 的非零特征值传递：Bx 映射环路](/images/math-hw/hw09-q21-1-ab-ba-nonzero.svg)
 
@@ -489,7 +489,7 @@ $$
 
 **说明**：这一小题不能照搬 21.(1) 的“$B\boldsymbol x$ 法”，因为当 $\lambda=0$ 时 $AB\boldsymbol x=\boldsymbol 0$ 完全可以由 $B\boldsymbol x=\boldsymbol 0$ 造成，此时 $B\boldsymbol x$ 不是非零向量，无法作为特征向量。改用“行列式为 $0$”就绕开了这个障碍，这也是两小题解法不同的原因。
 
-> **易错点**：$A,B$ 必须是**同阶方阵**，否则 $\det(AB)$ 与 $\det(BA)$ 尺寸不同，$\det(AB)=\det(A)\det(B)$ 也无法使用。另外“$\det=0$”只说明 $0$ 是特征值，不能由此推出其他特征值也相同。
+> **误区**：$A,B$ 必须是**同阶方阵**，否则 $\det(AB)$ 与 $\det(BA)$ 尺寸不同，$\det(AB)=\det(A)\det(B)$ 也无法使用。另外“$\det=0$”只说明 $0$ 是特征值，不能由此推出其他特征值也相同。
 
 ![题 21.(2)　λ = 0 为何要换道行列式：Bx 通道失效 vs det 通道直通](/images/math-hw/hw09-q21-2-ab-ba-zero.svg)
 

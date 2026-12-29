@@ -112,7 +112,7 @@ sources:
 
 **主干**：主句 `he got an extra job at a food cooperative`；When 从句给出背景。
 
-**层次与易错点**：两个破折号之间是插入的说明，解释他当时在做什么；句末 `helping to stock the store` 是现在分词作伴随状语，说明这份额外工作的内容。易错点：插入语把 When 从句和主句隔开，读到 he got 时容易以为句子已结束；`helping` 的逻辑主语是 he，不是 job。
+**层次与误区**：两个破折号之间是插入的说明，解释他当时在做什么；句末 `helping to stock the store` 是现在分词作伴随状语，说明这份额外工作的内容。误区：插入语把 When 从句和主句隔开，读到 he got 时容易以为句子已结束；`helping` 的逻辑主语是 he，不是 job。
 
 **逻辑关系**：时间背景 → 结果。
 
@@ -126,7 +126,7 @@ sources:
 
 **主干**：主句 `Solomon was asked if he would cross a picket line`；前置成分给出场景与前提。
 
-**层次与易错点**：`At an interview to be ...` 是场景状语，`having scored an A` 是完成式分词，说明在面试前已经取得的成绩——用完成式是为了强调先后。易错点：这一结构容易与虚拟语气混淆，但它只是陈述事实；`if` 在此引导宾语从句，意思是「是否」，不是条件。
+**层次与误区**：`At an interview to be ...` 是场景状语，`having scored an A` 是完成式分词，说明在面试前已经取得的成绩——用完成式是为了强调先后。误区：这一结构容易与虚拟语气混淆，但它只是陈述事实；`if` 在此引导宾语从句，意思是「是否」，不是条件。
 
 **逻辑关系**：让步意味的背景——即便成绩优秀，仍因立场被拒。
 
@@ -140,7 +140,7 @@ sources:
 
 **主干**：转折并列句。后半句主句是引语中的 `all these things ... are coming back`。
 
-**层次与易错点**：`I learned from her` 与 `that she didn't mean to teach me` 都修饰 things；`didn't mean to` 表示「并非有意」。易错点：两个修饰成分连续出现，容易把 that 从句误当成 learned 的宾语；are coming back 是被动语态形式之外的最大干扰项——它是进行时，不是被动。
+**层次与误区**：`I learned from her` 与 `that she didn't mean to teach me` 都修饰 things；`didn't mean to` 表示「并非有意」。误区：两个修饰成分连续出现，容易把 that 从句误当成 learned 的宾语；are coming back 是被动语态形式之外的最大干扰项——它是进行时，不是被动。
 
 **逻辑关系**：转折 + 意外收获。
 
@@ -154,7 +154,7 @@ sources:
 
 **主干**：主句 `he's remembered one of his mother's sayings`；when 从句说明这句俗语出现的场合。
 
-**层次与易错点**：`when he'd pitch a tantrum` 中的 'd 是 would，表示过去反复发生的习惯，不是 had；冒号后是俗语原文。易错点：would 表示「过去常常」，与虚拟语气无关；`a chicken with your head cut off` 是固定比喻，指慌乱乱窜，直译「被砍了头的鸡」时要补出「慌乱乱窜」的意思，不能只取字面。
+**层次与误区**：`when he'd pitch a tantrum` 中的 'd 是 would，表示过去反复发生的习惯，不是 had；冒号后是俗语原文。误区：would 表示「过去常常」，与虚拟语气无关；`a chicken with your head cut off` 是固定比喻，指慌乱乱窜，直译「被砍了头的鸡」时要补出「慌乱乱窜」的意思，不能只取字面。
 
 **逻辑关系**：举例说明（这句俗语何时被说起）。
 

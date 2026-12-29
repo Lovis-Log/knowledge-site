@@ -124,7 +124,7 @@ sources:
 
 **主干**：主句 `Parton's impressive musical output ... was built on a foundation of her undeniable knack for songwriting`。
 
-**层次与易错点**：主语后面跟了两个并列的修饰成分——`across a 60-year career` 与 `and a whopping 50 albums`，注意后者不是与 output 并列的主语；冒号后 `ranging from ... to ...` 补充说明 knack 的具体表现。易错点：把 and a whopping 50 albums 当成第二个主语会找不到谓语；a whopping 是「高达、数量惊人」的口语强调，不是「巨大的」修饰专辑本身。
+**层次与误区**：主语后面跟了两个并列的修饰成分——`across a 60-year career` 与 `and a whopping 50 albums`，注意后者不是与 output 并列的主语；冒号后 `ranging from ... to ...` 补充说明 knack 的具体表现。误区：把 and a whopping 50 albums 当成第二个主语会找不到谓语；a whopping 是「高达、数量惊人」的口语强调，不是「巨大的」修饰专辑本身。
 
 **逻辑关系**：总述 + 具体化（冒号后给出例证）。
 
@@ -138,7 +138,7 @@ sources:
 
 **主干**：主句 `the music legend turned her anxiety into some of the sharpest lines of her career`；句首是过去分词短语作状语。
 
-**层次与易错点**：`Based on a real person` 是状语开头，随后 `Parton felt threatened by` 是省略了关系词的定语从句修饰 person，`that her late husband ... knew` 又是另一个定语从句，同样修饰 person；句末 `which hum along ...` 修饰 lines。易错点：连续两个定语从句都指向 person，容易把第二个理解成修饰 husband；`hum along` 是说歌词朗朗上口，不是「哼着唱」。另一个常见误读是把 `felt threatened by` 当作主句谓语——真正的谓语是后面的 turned，前面整段都只是状语。
+**层次与误区**：`Based on a real person` 是状语开头，随后 `Parton felt threatened by` 是省略了关系词的定语从句修饰 person，`that her late husband ... knew` 又是另一个定语从句，同样修饰 person；句末 `which hum along ...` 修饰 lines。误区：连续两个定语从句都指向 person，容易把第二个理解成修饰 husband；`hum along` 是说歌词朗朗上口，不是「哼着唱」。另一个常见误读是把 `felt threatened by` 当作主句谓语——真正的谓语是后面的 turned，前面整段都只是状语。
 
 **逻辑关系**：来源 + 转化（把焦虑变成歌词）。
 
@@ -152,7 +152,7 @@ sources:
 
 **主干**：冒号前是结论 `Parton need not have worried`，冒号后用事实说明为什么不必担心。
 
-**层次与易错点**：`need not have worried` 表示「本不必担心」（对过去的判断），与 need not worry 不同；`so much that` 引出结果；`later winning` 是分词作补充结果。易错点：把 need not have worried 理解为「不必担心（将来）」会丢掉「事后证明」的语气；lodged 在此是「停留在（某个名次）」，不是「寄宿」。另外，冒号后的两个分句各有主语——country fans 与 it，不要读成一句连续的动作。
+**层次与误区**：`need not have worried` 表示「本不必担心」（对过去的判断），与 need not worry 不同；`so much that` 引出结果；`later winning` 是分词作补充结果。误区：把 need not have worried 理解为「不必担心（将来）」会丢掉「事后证明」的语气；lodged 在此是「停留在（某个名次）」，不是「寄宿」。另外，冒号后的两个分句各有主语——country fans 与 it，不要读成一句连续的动作。
 
 **逻辑关系**：结论 + 证据。
 
@@ -166,7 +166,7 @@ sources:
 
 **主干**：主句 `The late-career song is a perfect example of ...`；冒号后用 `as much as ... , she was also ...` 作解释。
 
-**层次与易错点**：as much as 在此不是「和……一样多」，而是「尽管、虽然」，等于 although；前后两项是对照：敢于放松 vs 敢于脆弱。易错点：把 as much as 当比较结构会读成「她放松的程度和她脆弱的程度一样」，句意虽不荒谬却丢掉让步关系；unbridled、fearlessly 都是程度加强词。
+**层次与误区**：as much as 在此不是「和……一样多」，而是「尽管、虽然」，等于 although；前后两项是对照：敢于放松 vs 敢于脆弱。误区：把 as much as 当比较结构会读成「她放松的程度和她脆弱的程度一样」，句意虽不荒谬却丢掉让步关系；unbridled、fearlessly 都是程度加强词。
 
 **逻辑关系**：让步 + 并列补充。
 

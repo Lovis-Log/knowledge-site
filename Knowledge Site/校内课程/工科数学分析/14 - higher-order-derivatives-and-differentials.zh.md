@@ -345,7 +345,7 @@ $$
 \left(\mathrm e^u\right)''\big|_{u=\sin x}\cdot(\sin x)''=\mathrm e^{\sin x}\cdot(-\sin x),
 $$
 
-> **易错点**：与正确答案相差一项 $\mathrm e^{\sin x}\cos^2x$。多出来的这一项来自 $g'(x)$ 的平方：外层函数在内层的取值处弯曲，内层本身的变化率又要平方。
+> **误区**：与正确答案相差一项 $\mathrm e^{\sin x}\cos^2x$。多出来的这一项来自 $g'(x)$ 的平方：外层函数在内层的取值处弯曲，内层本身的变化率又要平方。
 
 ## 隐函数的二阶导数
 
@@ -451,7 +451,7 @@ y''(x)=\frac{\mathrm d\xi}{\mathrm dx}=\frac{\xi'(t)}{\varphi'(t)}=\frac{\dfrac{
 =\frac{\psi''(t)\varphi'(t)-\psi'(t)\varphi''(t)}{[\varphi'(t)]^3}.
 $$
 
-> **易错点**：注意 $y''(x)\ne\dfrac{\psi''(t)}{\varphi''(t)}$。二阶导数是"对 $x$ 求两次导"，不是"对 $t$ 求两次导再相除"。
+> **误区**：注意 $y''(x)\ne\dfrac{\psi''(t)}{\varphi''(t)}$。二阶导数是"对 $x$ 求两次导"，不是"对 $t$ 求两次导再相除"。
 
 **例 8** 求旋轮线
 

@@ -112,7 +112,7 @@ $$
 \alpha=\arccos\frac{\Delta x}{|\Delta\vec r|},\qquad \beta=\arccos\frac{\Delta y}{|\Delta\vec r|},\qquad \gamma=\arccos\frac{\Delta z}{|\Delta\vec r|}
 $$
 
-**位移与路程的区别（易错点）** 设质点沿曲线从 $p_1$ 到 $p_2$：
+**位移与路程的区别（误区）** 设质点沿曲线从 $p_1$ 到 $p_2$：
 
 ![](/course-materials/campus-basic-physics/figures/01-01.webp)
 
@@ -351,7 +351,7 @@ $$
 \Delta s=|x_{0.5}-x_0|+|x_1-x_{0.5}|=0.75+0.75=1.5\ \text{m}
 $$
 
-易错点：第 (3) 问位移为零、平均速度为零，但第 (4) 问路程不为零。凡是"求路程"，必须先检查区间内 $v$ 是否变号。
+误区：第 (3) 问位移为零、平均速度为零，但第 (4) 问路程不为零。凡是"求路程"，必须先检查区间内 $v$ 是否变号。
 
 ![例 1.4 的两幅图：左图 x=6+3t−3t² 从 t=0 的 6 m 升到 t=0.5 s 的 6.75 m 再回到 t=1 s 的 6 m，t=0.5 s 处 v=0；右图在 x 轴上标出 6 与 6.75 两处位置，往返路程 0.75+0.75，而位移为 0](/images/basic-physics/01-example-reversal.svg)
 

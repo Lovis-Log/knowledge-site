@@ -106,8 +106,14 @@ test("Back keeps other annotations open and flushes exact whitespace before coll
     assert.deepEqual(requests, [text]);
     assert.equal(state.panel!.mode, "list");
     assert.deepEqual(state.panel!.openIds, ids);
-    await act(async () => state.panel!.onCollapseAll());
+    await act(async () => state.panel!.onSetOpenIds([]));
     assert.deepEqual(state.panel!.openIds, []);
+    assert.equal(state.panel!.activeId, undefined);
+    await act(async () => state.panel!.onSelect(ids[1]));
+    assert.deepEqual(state.panel!.openIds, [ids[1]]);
+    assert.equal(state.panel!.activeId, undefined);
+    await act(async () => state.panel!.onSetOpenIds(ids));
+    assert.deepEqual(state.panel!.openIds, ids);
     assert.equal(state.panel!.activeId, undefined);
     assert.equal(state.panel!.items.length, 2);
   } finally {

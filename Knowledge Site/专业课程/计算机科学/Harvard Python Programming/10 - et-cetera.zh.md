@@ -150,7 +150,7 @@ class Cat:
 
 写成 `cat.MEOWS` 会在实例上查找，找不到再回到类；写成 `Cat.MEOWS` 更明确。修改实例属性不会影响类属性，这也是容易踩的坑。
 
-> **易错点**：常量只是大写约定，Python 不强制；类常量写成 `ClassName.NAME`。
+> **误区**：常量只是大写约定，Python 不强制；类常量写成 `ClassName.NAME`。
 
 ## 类型提示与 mypy
 

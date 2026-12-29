@@ -67,7 +67,7 @@ export function inferCardKind(
   }
   if (
     matchesCue(
-      /^(?:易错点|易混点|注意|警示|避坑|反例)(?=$|[\s\d：:·.。(（、—\-])/u,
+      /^(?:误区|易错点|易混点|注意|警示|避坑|反例)(?=$|[\s\d：:·.。(（、—\-])/u,
       /^(?:pitfall|caution|warning)\b/i,
     )
   ) {

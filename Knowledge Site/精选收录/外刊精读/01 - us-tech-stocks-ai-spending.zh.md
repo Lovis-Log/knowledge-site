@@ -107,7 +107,7 @@ sources:
 
 原文数字密集且口径易混，对照如下：
 
-| 数字 | 所指对象与时间 | 口径与易错点 | 段号 |
+| 数字 | 所指对象与时间 | 口径与误区 | 段号 |
 | --- | --- | --- | --- |
 | 28% | 英特尔周五单日股价跌幅 | 股价变动，不是公司支出比例 | [2] |
 | 12% / 1.4% | Alphabet 周四、周五两日跌幅 | 两天各跌一次，不是一次性累计 | [2] |
@@ -161,7 +161,7 @@ sources:
 
 **主干**：主句是 `their earnings are not always meeting analysts' expectations`，由 While 引导的让步从句限定；句末两个 -ing 短语作结果状语，逻辑主语是整个主句所述情况。
 
-**层次与易错点**：第一层是 While 从句与主句的对照；第二层是 `not always` 构成的部分否定；第三层是两个并列分词短语 `spooking...` 与 `creating...`，说明这种落差造成的后果。易错点：把 While 读成时间状语会译成「当企业大举投入时，业绩没有达标」，丢掉让步关系，也读不出作者的立场——投入在涨，预期没跟上。
+**层次与误区**：第一层是 While 从句与主句的对照；第二层是 `not always` 构成的部分否定；第三层是两个并列分词短语 `spooking...` 与 `creating...`，说明这种落差造成的后果。误区：把 While 读成时间状语会译成「当企业大举投入时，业绩没有达标」，丢掉让步关系，也读不出作者的立场——投入在涨，预期没跟上。
 
 **逻辑关系**：让步 + 结果。
 
@@ -175,7 +175,7 @@ sources:
 
 **主干**：`said` 后接一个宾语从句，从句内有两个并列谓语 `did not expect to...` 与 `forecast...`，共用主语 the firm。
 
-**层次与易错点**：宾语从句第一层是 `did not expect` + 宾语 `to bring in more cash than it spent this year`，其中 `than it spent` 是比较从句；第二层是与 `did not expect` 并列的 `forecast lower-than-expected revenue for its fourth quarter`。易错点：`and forecast` 只与 `did not expect` 并列，不被否定词管辖；若把 forecast 读进否定范围，会译成「公司没有预测第四季度营收会低于预期」，意思正好相反。
+**层次与误区**：宾语从句第一层是 `did not expect` + 宾语 `to bring in more cash than it spent this year`，其中 `than it spent` 是比较从句；第二层是与 `did not expect` 并列的 `forecast lower-than-expected revenue for its fourth quarter`。误区：`and forecast` 只与 `did not expect` 并列，不被否定词管辖；若把 forecast 读进否定范围，会译成「公司没有预测第四季度营收会低于预期」，意思正好相反。
 
 **逻辑关系**：两个谓语由 and 并列，共同说明同一次表态，不是因果或转折。
 
@@ -189,7 +189,7 @@ sources:
 
 **主干**：主句是 `The worry is that...`，表语从句里套一个 because 引导的原因状语从句；原因从句的主语是 `the cost of building AI data centres and developing the software`。
 
-**层次与易错点**：第一层 `be able to justify` 表示「证明……合理」；第二层原因从句里，`will end up being greater than` 把成本与收入作比较；第三层 `the money they can make from it` 中 they 指科技公司，it 指前文的 AI，不是紧邻的 software。易错点：把 it 误指 software 会读成「从软件中赚钱」，把范围缩小了一层；把 greater than 看成修饰 valuations 也会整句错位。
+**层次与误区**：第一层 `be able to justify` 表示「证明……合理」；第二层原因从句里，`will end up being greater than` 把成本与收入作比较；第三层 `the money they can make from it` 中 they 指科技公司，it 指前文的 AI，不是紧邻的 software。误区：把 it 误指 software 会读成「从软件中赚钱」，把范围缩小了一层；把 greater than 看成修饰 valuations 也会整句错位。
 
 **逻辑关系**：因果——担忧的内容正是由其理由支撑的。
 
@@ -203,7 +203,7 @@ sources:
 
 **主干**：主句 `it is up 7.8% over the last year`，it 指纳斯达克指数；While 从句给出短期表现，与主句形成对照。
 
-**层次与易错点**：`closed 2.8% lower` 里，2.8% lower 是说明 closed 结果的程度补语；`is up` 里的 up 是形容词作表语，不是动词。易错点：把 up 当作动词虽不妨碍大意，但会漏掉「当前处于上涨状态」这一层；把 While 理解为时间会丢掉短长期对照。
+**层次与误区**：`closed 2.8% lower` 里，2.8% lower 是说明 closed 结果的程度补语；`is up` 里的 up 是形容词作表语，不是动词。误区：把 up 当作动词虽不妨碍大意，但会漏掉「当前处于上涨状态」这一层；把 While 理解为时间会丢掉短长期对照。
 
 **逻辑关系**：对照——短期下跌与长期上涨并列呈现，提醒读者两者不可互相替代。
 

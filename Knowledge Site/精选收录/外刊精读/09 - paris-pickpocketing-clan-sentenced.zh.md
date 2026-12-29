@@ -87,7 +87,7 @@ sources:
 
 文中同时出现刑期、罚金、涉案金额与年龄，口径各不相同：
 
-| 数字 | 所指对象与时间 | 口径与易错点 | 段号 |
+| 数字 | 所指对象与时间 | 口径与误区 | 段号 |
 | --- | --- | --- | --- |
 | 2.5 万欧元 / 天 | 警方称团伙日均非法收入 | 日收入，不是人均收入 | [2] |
 | 10 岁 | 部分被利用儿童的最低年龄 | 实际年龄，与谎报年龄相对 | [2] |
@@ -134,7 +134,7 @@ sources:
 
 **主干**：主句 `the girls were put up in budget hotels or dilapidated squats`；While 从句给出对照面。
 
-**层次与易错点**：While 从句的主语由同位语 `the patriarch of a Roma family of Bosnian origins` 隔开，真正的并列主语是 Hamidovic 与 the adult family members；两个破折号之间是一串动名词，说明「奢侈生活」的具体内容。易错点：同位语插在主语与 and 之间，容易漏掉后半主语；put up 在此是「安置」，不是「举起」。
+**层次与误区**：While 从句的主语由同位语 `the patriarch of a Roma family of Bosnian origins` 隔开，真正的并列主语是 Hamidovic 与 the adult family members；两个破折号之间是一串动名词，说明「奢侈生活」的具体内容。误区：同位语插在主语与 and 之间，容易漏掉后半主语；put up 在此是「安置」，不是「举起」。
 
 **逻辑关系**：对照——同一家庭里，成年人与孩子过着两个世界的生活。
 
@@ -148,7 +148,7 @@ sources:
 
 **主干**：主句 `his nephew Roberto took control of the clan`；After 从句交代时间与前提。
 
-**层次与易错点**：`believed to be responsible for ...` 是过去分词短语，修饰的是 clan（即这个团伙被认为应对七成五的盗窃负责），而不是 Roberto 本人——从语义上两者都说得通，但英语中这种后置分词通常依附最近的名词。易错点：把 believed 理解成「Roberto 被认为」会缩小范围；up to 75% 是上限，不是确切比例。
+**层次与误区**：`believed to be responsible for ...` 是过去分词短语，修饰的是 clan（即这个团伙被认为应对七成五的盗窃负责），而不是 Roberto 本人——从语义上两者都说得通，但英语中这种后置分词通常依附最近的名词。误区：把 believed 理解成「Roberto 被认为」会缩小范围；up to 75% 是上限，不是确切比例。
 
 **逻辑关系**：时间承接 + 补充说明。
 
@@ -162,7 +162,7 @@ sources:
 
 **主干**：`Guillet said (that) the only way ... was to impose long prison sentences ...`；宾语从句的主语是 the only way，表语是 to impose。
 
-**层次与易错点**：`with which ...` 是「介词 + 关系代词」引导的定语从句，修饰 impunity——他们正是「带着这种不受惩罚的状态」继续运作；`through three generations` 与 `in defiance of ...` 都是插入的状语。易错点：with which 容易被误读成修饰 way；句子的表语是不定式，不是 was impunity。
+**层次与误区**：`with which ...` 是「介词 + 关系代词」引导的定语从句，修饰 impunity——他们正是「带着这种不受惩罚的状态」继续运作；`through three generations` 与 `in defiance of ...` 都是插入的状语。误区：with which 容易被误读成修饰 way；句子的表语是不定式，不是 was impunity。
 
 **逻辑关系**：条件与手段——要打破这种免罚状态，只能靠重刑加驱逐。
 
@@ -176,7 +176,7 @@ sources:
 
 **主干**：主句 `Many of the dozens of children ... disappeared`；after 从句给出时间。
 
-**层次与易错点**：`used as pickpockets` 修饰 children，`who were not called ...` 是说明他们为何未出庭的非限定定语从句。主句用 `or` 并列 `disappeared after the seven were arrested` 和 `were taken by social services and placed in foster homes`，两种情况都说的是这些孩子。`after` 从句止于 `were arrested`；被捕的是七名被告，被带走的是孩子。
+**层次与误区**：`used as pickpockets` 修饰 children，`who were not called ...` 是说明他们为何未出庭的非限定定语从句。主句用 `or` 并列 `disappeared after the seven were arrested` 和 `were taken by social services and placed in foster homes`，两种情况都说的是这些孩子。`after` 从句止于 `were arrested`；被捕的是七名被告，被带走的是孩子。
 
 **逻辑关系**：原因 + 结果（未被传唤作证，随后失联）。
 

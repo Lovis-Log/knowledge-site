@@ -45,7 +45,7 @@ export const FAVORITE_CARD_KIND_LABELS: Record<FavoriteCardKind, { zh: string; e
   property: { zh: "性质", en: "Property" },
   theorem: { zh: "定理", en: "Theorem" },
   key: { zh: "关键结论", en: "Key takeaway" },
-  pitfall: { zh: "易错点", en: "Pitfall" },
+  pitfall: { zh: "误区", en: "Pitfall" },
   pattern: { zh: "设计模式", en: "Pattern" },
   expression: { zh: "地道表达", en: "Expression" },
   term: { zh: "术语", en: "Term" },

@@ -109,7 +109,7 @@ sources:
 
 文中出现过两类容易被混为一谈的百分比与刻度，对照如下：
 
-| 数字 | 所指对象与时间 | 口径与易错点 | 段号 |
+| 数字 | 所指对象与时间 | 口径与误区 | 段号 |
 | --- | --- | --- | --- |
 | 90% | 去年使用某种招聘自动化的雇主比例 | 雇主使用比例，不是候选人被拒比例 | [6] |
 | 0 到 5 分 | Eightfold 给候选人的预测评分刻度 | 是预测表现的分值，不是录用概率 | [7] |
@@ -162,7 +162,7 @@ sources:
 
 **主干**：主句 `The case ... is one of the first to argue that ...`；argue 后接宾语从句 `automated screening functions as ...`。
 
-**层次与易错点**：`filed in January in California court` 是插入的过去分词，修饰 case；宾语从句后接 `ranking ...` 与 `without giving ...` 两个说明动作；句末 `according to ...` 标明这一指控的出处。易错点：`functions as` 里的 functions 是动词（起……的作用），不是名词「功能」；读到句末的 according to 要意识到整段指控属于原告律师的说法，而非记者认定。
+**层次与误区**：`filed in January in California court` 是插入的过去分词，修饰 case；宾语从句后接 `ranking ...` 与 `without giving ...` 两个说明动作；句末 `according to ...` 标明这一指控的出处。误区：`functions as` 里的 functions 是动词（起……的作用），不是名词「功能」；读到句末的 according to 要意识到整段指控属于原告律师的说法，而非记者认定。
 
 **逻辑关系**：定义 + 限定来源——报道先给出指控内容，再声明它来自谁。
 
@@ -176,7 +176,7 @@ sources:
 
 **主干**：主句 `experts ... say ...`；宾语从句 `it can also introduce or exacerbate bias`；bias 后接关系从句 `that could follow candidates across companies`。
 
-**层次与易错点**：`who study this type of software` 修饰 experts；宾语从句里的 it 指前面提到的 AI；`follow candidates across companies` 意为「跟着候选人跨越不同公司」。易错点：把 that 从句理解成修饰 software 会读成「软件会跟随候选人」；`across companies` 是跨公司，不是「在公司内部」。
+**层次与误区**：`who study this type of software` 修饰 experts；宾语从句里的 it 指前面提到的 AI；`follow candidates across companies` 意为「跟着候选人跨越不同公司」。误区：把 that 从句理解成修饰 software 会读成「软件会跟随候选人」；`across companies` 是跨公司，不是「在公司内部」。
 
 **逻辑关系**：转折（前面说效率与客观）+ 递进后果。
 
@@ -190,7 +190,7 @@ sources:
 
 **主干**：主句是一个引语结构 `"the magnitude of bias is even stronger," says Xuechunzi Bai ...`；前面 While 从句作让步背景。
 
-**层次与易错点**：破折号之间是举例说明「不公平」；引语内的对比对象由前文提供，即人类招聘经理的偏见；`says Xuechunzi Bai` 后接同位语说明身份。易错点：英文引语把说话人放在后面（says X），中文习惯先说人；方括号 [with AI] 是记者补入的说明，不是受访者原话。
+**层次与误区**：破折号之间是举例说明「不公平」；引语内的对比对象由前文提供，即人类招聘经理的偏见；`says Xuechunzi Bai` 后接同位语说明身份。误区：英文引语把说话人放在后面（says X），中文习惯先说人；方括号 [with AI] 是记者补入的说明，不是受访者原话。
 
 **逻辑关系**：让步 + 转折强调——人类也会偏见，但 AI 的幅度更大。
 
@@ -204,7 +204,7 @@ sources:
 
 **主干**：主句 `The law ... only applies to software`；software 后接关系从句说明限制条件。
 
-**层次与易错点**：`creating a loophole ...` 是现在分词作结果状语，逻辑主语是前面整句所述的法律适用范围；`where humans are part of the process` 修饰 cases。易错点：把 creating 当成修饰 software 会读成「软件制造漏洞」；`substantially assists` 加了引号，说明这是法条原文用语，含义比 assist 更强。
+**层次与误区**：`creating a loophole ...` 是现在分词作结果状语，逻辑主语是前面整句所述的法律适用范围；`where humans are part of the process` 修饰 cases。误区：把 creating 当成修饰 software 会读成「软件制造漏洞」；`substantially assists` 加了引号，说明这是法条原文用语，含义比 assist 更强。
 
 **逻辑关系**：结果——正因为法条只覆盖「实质协助或取代」决策的软件，人在流程中时便出现漏洞。
 

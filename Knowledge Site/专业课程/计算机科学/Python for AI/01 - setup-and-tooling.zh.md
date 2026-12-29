@@ -194,7 +194,7 @@ print(response.status_code)
 
 如果编辑器仍显示导入警告（波浪线），先确认解释器选对了；若确认无误，重启 VS Code 通常即可消除——这是语言服务器的缓存问题，不是安装失败。
 
-> **易错点**：`pip install` 装包，`import` 使用；`ModuleNotFoundError` 大多源于解释器或环境选错。
+> **误区**：`pip install` 装包，`import` 使用；`ModuleNotFoundError` 大多源于解释器或环境选错。
 
 ## Jupyter 交互窗口
 

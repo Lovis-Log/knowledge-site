@@ -36,7 +36,7 @@ export interface BlockquoteCardMeta {
 const KEY_TAKEAWAY_LABELS =
   /^(?:关键结论|理解关键|核心结论|核心要点|核心观点|核心框架|核心判断|要点|总结|小结|本章小结|阅读提醒|参数题的通用原则|Key takeaway|Key conclusion|Core insight|Core principle|Core framework|Takeaway|Summary|Recap)(?=$|\s*[：:]|\s*[（(]|\u3000)/i;
 const PITFALL_LABELS =
-  /^(?:易错点|易混点|注意|常见误区|常见错误|避坑|边界与局限|原参考程序与题意不符之处|Pitfall|Common pitfall|Common mistake|Caution|Watch out|Limitation)(?=$|\s*[：:]|\s*[（(]|\u3000)/i;
+  /^(?:误区|易错点|易混点|注意|常见误区|常见错误|避坑|边界与局限|原参考程序与题意不符之处|Pitfall|Common pitfall|Common mistake|Caution|Watch out|Limitation)(?=$|\s*[：:]|\s*[（(]|\u3000)/i;
 const PATTERN_LABELS =
   /^(?:架构对比|设计模式|设计原则|核心\s*Trade-?off|关键权衡|工程实践|工作流模式|决策原则|Architecture comparison|Design pattern|Design principle|Key trade-?off|Trade-?off|Engineering pattern|Workflow pattern)(?:$|\s*[：:]|\s*[（(])/i;
 const EXPRESSION_LABELS =
@@ -549,7 +549,7 @@ export function campusCardStarter(
   return undefined;
 }
 
-const KEY_LABELS = /^(题目|关键结论|理解关键|总结|小结|注意|易错点|易混点)$/;
+const KEY_LABELS = /^(题目|关键结论|理解关键|总结|小结|注意|误区|易错点|易混点)$/;
 
 export function defaultNoteEmphasis(label: string): NoteEmphasis | undefined {
   const value = label.trim();

@@ -56,7 +56,7 @@ $$
 >
 > 根号里含 $e^x$，只令 $u=e^x$ 仍会留根号；把**整个根号**设为 $t$，才能同时把 $e^x$ 与 $\mathrm dx$ 都化成 $t$ 的有理式。因为 $t=\sqrt{1+e^x}>1$，恒有 $t-1>0$、$t+1>0$，回代时绝对值可以直接去掉。
 >
-> **易错点**：$2\displaystyle\int\dfrac{\mathrm dt}{t^2-1}$ 用部分分式得 $\ln\left|\dfrac{t-1}{t+1}\right|$，不要与分母为 $t^2+1$ 的 $\arctan$ 型混淆。
+> **误区**：$2\displaystyle\int\dfrac{\mathrm dt}{t^2-1}$ 用部分分式得 $\ln\left|\dfrac{t-1}{t+1}\right|$，不要与分母为 $t^2+1$ 的 $\arctan$ 型混淆。
 
 ### （2）$\displaystyle\int\dfrac{x}{1+\cos x}\,\mathrm dx$
 
@@ -84,7 +84,7 @@ $$
 >
 > 表达式在 $x\ne(2k+1)\pi$ 上有效。
 >
-> **易错点**：$v=\tan\dfrac{x}{2}$ 中的系数 $\dfrac{1}{2}$ 已被吸收进微分，不要多乘 $2$；计算 $\displaystyle\int\tan\dfrac{x}{2}\,\mathrm dx$ 时也不要漏掉因子 $-2$。
+> **误区**：$v=\tan\dfrac{x}{2}$ 中的系数 $\dfrac{1}{2}$ 已被吸收进微分，不要多乘 $2$；计算 $\displaystyle\int\tan\dfrac{x}{2}\,\mathrm dx$ 时也不要漏掉因子 $-2$。
 
 ### （3）$\displaystyle\int\dfrac{\mathrm dx}{(x^2+1)(x^2+x)}$
 
@@ -138,7 +138,7 @@ $$
 >
 > 正切高次幂的常用思路是借 $\tan^2 x=\sec^2 x-1$ 拆出 $\sec^2 x\,\mathrm dx=\mathrm d(\tan x)$ 降阶。
 >
-> **易错点**：$\displaystyle\int\tan x\,\mathrm dx=-\ln|\cos x|+C_1$ 自带负号，前有减号时负负得正，结果为 $+\ln|\cos x|$。
+> **误区**：$\displaystyle\int\tan x\,\mathrm dx=-\ln|\cos x|+C_1$ 自带负号，前有减号时负负得正，结果为 $+\ln|\cos x|$。
 
 ### （5）$\displaystyle\int\dfrac{\mathrm dx}{2+\sin x}$
 
@@ -439,7 +439,7 @@ $$
 > \boxed{I=\ln 2-\frac{2}{3}\ln 2=\frac{1}{3}\ln 2.}
 > $$
 >
-> **易错点**：$v=\displaystyle\int(2-x)^{-2}\,\mathrm dx=-\int(2-x)^{-2}\,\mathrm d(2-x)=\dfrac{1}{2-x}$（两个负号相消），而 $\displaystyle\int\dfrac{\mathrm dx}{2-x}=-\ln(2-x)$ 带出一个负号；代入下限 $x=0$ 时 $-\ln(2-0)=-\ln 2$ 不为零，不可略去。
+> **误区**：$v=\displaystyle\int(2-x)^{-2}\,\mathrm dx=-\int(2-x)^{-2}\,\mathrm d(2-x)=\dfrac{1}{2-x}$（两个负号相消），而 $\displaystyle\int\dfrac{\mathrm dx}{2-x}=-\ln(2-x)$ 带出一个负号；代入下限 $x=0$ 时 $-\ln(2-0)=-\ln 2$ 不为零，不可略去。
 
 ### （11）$\displaystyle\int_0^{\dfrac{1}{2}} x\ln\dfrac{1+x}{1-x}\,\mathrm dx$
 
@@ -789,7 +789,7 @@ $$
 > \end{aligned}
 > $$
 >
-> **易错点**：下限 $\dfrac{1}{x}$ 的导数为 $-\dfrac{1}{x^2}$，与公式前面的减号相乘变加号。
+> **误区**：下限 $\dfrac{1}{x}$ 的导数为 $-\dfrac{1}{x^2}$，与公式前面的减号相乘变加号。
 
 ### （2）求 $\displaystyle\dfrac{\mathrm d}{\mathrm dx}\int_a^b\sin x^2\,\mathrm dx$；$\displaystyle\dfrac{\mathrm d}{\mathrm da}\int_a^b\sin x^2\,\mathrm dx$；$\displaystyle\dfrac{\mathrm d}{\mathrm db}\int_a^b\sin x^2\,\mathrm dx$（本题考察变量符号的理解）
 
@@ -812,7 +812,7 @@ $$
 >
 > 定积分 $\displaystyle\int_a^b\sin x^2\,\mathrm dx$ 中的 $x$ 只是积分哑变量，改写为 $A(a,b)=\displaystyle\int_a^b\sin t^2\,\mathrm dt$ 后一眼可知它只依赖于 $a,b$、与外面的 $x$ 无关，因此对 $x$ 求导恒为 $0$。
 >
-> **易错点**：切忌把哑变量 $x$ 当成自由变量去“积分号下求导”或套变上限公式；动笔前先把积分哑变量换个字母，即可避免混淆。
+> **误区**：切忌把哑变量 $x$ 当成自由变量去“积分号下求导”或套变上限公式；动笔前先把积分哑变量换个字母，即可避免混淆。
 
 ### （3）$\displaystyle\dfrac{\mathrm d}{\mathrm dx}\left(\int_0^{x^2}tf(t-x)\,\mathrm dt\right)$，其中 $f(x)$ 为连续函数（本题需通过换元法消去被积函数中 $x$）
 
@@ -931,7 +931,7 @@ $$
 >
 > **为何先换元再洛必达**：被积函数内含有求导变量 $x$，不能直接套变上限求导；恰好外面有因子 $t$，令 $u=x^2-t^2$ 不仅把 $x$ 移到了积分上限，还把 $t\,\mathrm dt=-\dfrac{1}{2}\,\mathrm du$ 完整吸收（$t=0\Rightarrow u=x^2$，$t=x\Rightarrow u=0$，负号与上下限翻转相消）。
 >
-> **易错点**：题目只给了 $f$ 在 $0$ 点可导，并未假设 $f$ 在 $0$ 附近处处可导，因此化到 $\displaystyle\lim_{x\to 0}\dfrac{f(x^2)}{4x^2}$ 后应直接用导数定义 $\dfrac{f(x^2)-f(0)}{x^2-0}\to f'(0)=1$，不要再次套用洛必达法则。
+> **误区**：题目只给了 $f$ 在 $0$ 点可导，并未假设 $f$ 在 $0$ 附近处处可导，因此化到 $\displaystyle\lim_{x\to 0}\dfrac{f(x^2)}{4x^2}$ 后应直接用导数定义 $\dfrac{f(x^2)-f(0)}{x^2-0}\to f'(0)=1$，不要再次套用洛必达法则。
 
 ## 第 9 题
 
@@ -967,7 +967,7 @@ $$
 >
 > **思路**：题设等价于给定一次积分 $\displaystyle\int_0^1 f'(x)\,\mathrm dx=1$，要求估计平方积分 $\displaystyle\int_0^1[f'(x)]^2\,\mathrm dx$ 的下界——这正是配常数函数 $1$ 用 Cauchy–Schwarz 不等式的标准情形（也可直接展开 $\displaystyle\int_0^1\bigl[f'(x)-1\bigr]^2\,\mathrm dx\ge 0$ 一步得到）。当且仅当 $f'(x)\equiv 1$，即 $f(x)=x+C$ 时等号成立。
 >
-> **易错点**：不能假定 $f'(x)\ge 0$ 逐点放缩，题目只约束积分值，$f'$ 在局部完全可以取负。
+> **误区**：不能假定 $f'(x)\ge 0$ 逐点放缩，题目只约束积分值，$f'$ 在局部完全可以取负。
 
 ## 第 10 题
 
@@ -1013,7 +1013,7 @@ $$
 >
 > **关键手法与直觉**：分子表面上是两个变上限积分之差，提取公因子 $f(x)$ 后再把与 $t$ 无关的 $x$ 放回积分号内，合并成单一积分 $\displaystyle\int_0^x(x-t)f(t)\,\mathrm dt$，被积函数在 $[0,x)$ 上严格为正且连续，符号立判（物理上，$F(x)$ 正是密度为 $f(t)>0$ 的细杆 $[0,x]$ 的质心位置，右端不断加质量，质心自然严格右移）。
 >
-> **易错点**：分母严格为正依赖 $f$ 连续且恒正；对分子积分求导时，$\dfrac{\mathrm d}{\mathrm dx}\displaystyle\int_0^x tf(t)\,\mathrm dt=xf(x)$，不要误写成 $tf(t)$。
+> **误区**：分母严格为正依赖 $f$ 连续且恒正；对分子积分求导时，$\dfrac{\mathrm d}{\mathrm dx}\displaystyle\int_0^x tf(t)\,\mathrm dt=xf(x)$，不要误写成 $tf(t)$。
 
 > **理解关键**　判断积分之商的导数符号时，先把端点值乘区间长度写成常函数的积分，就可以在同一区间比较被积函数。
 

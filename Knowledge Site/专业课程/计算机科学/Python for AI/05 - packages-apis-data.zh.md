@@ -125,7 +125,7 @@ datetime.now()            # AttributeError
 
 > **关键结论**：`pip install` 装包，`import ... as ...` 导入并起别名（pandas 约定为 `pd`）。
 
-> **易错点**：`ModuleNotFoundError` 表示 Python 没找到要导入的模块。先核对解释器，再检查包是否装在该环境里、导入名是否正确。
+> **误区**：`ModuleNotFoundError` 表示 Python 没找到要导入的模块。先核对解释器，再检查包是否装在该环境里、导入名是否正确。
 
 > **关键结论**：用 `==` 锁定版本；`requirements.txt` 让环境可复现，`pip freeze` 从现有环境导出。
 

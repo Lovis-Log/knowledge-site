@@ -103,7 +103,7 @@ sources:
 
 **主干**：主句 `These are challenges`，后接关系从句 `that ... could propel ... into pole position`；`propel A into B` 是「把 A 推向 B」。
 
-**层次与易错点**：关系从句的主语是 that（即 challenges），谓语 could propel 被插入的条件从句 `if successfully tackled` 隔开；propel 的宾语是一个很长的名词短语，核心词是 son 与 senator，由 and 并列。易错点：看到 `that, if...` 时容易把 if 从句当成主句的条件，从而找不到 could propel 的主语；`successfully tackled` 是省略了 they are 的被动形式，不是主动。
+**层次与误区**：关系从句的主语是 that（即 challenges），谓语 could propel 被插入的条件从句 `if successfully tackled` 隔开；propel 的宾语是一个很长的名词短语，核心词是 son 与 senator，由 and 并列。误区：看到 `that, if...` 时容易把 if 从句当成主句的条件，从而找不到 could propel 的主语；`successfully tackled` 是省略了 they are 的被动形式，不是主动。
 
 **逻辑关系**：条件 + 结果——如果处理得当，这些挑战会变成机会。
 
@@ -117,7 +117,7 @@ sources:
 
 **主干**：主语 `This perception`，谓语 `is reinforced by his record`；中间一大串都是 perception 的后置修饰。
 
-**层次与易错点**：`of a political chameleon` 说明是什么样的印象，`lacking firm principles, consistent opinions and a strong moral compass` 是现在分词短语修饰 chameleon，三个并列宾语共用 lacking。易错点：主语与谓语相隔 15 词，读到 lacking 时容易误以为它是谓语；而真正的谓语是被动语态，逻辑是「他的履历加强了这种印象」。
+**层次与误区**：`of a political chameleon` 说明是什么样的印象，`lacking firm principles, consistent opinions and a strong moral compass` 是现在分词短语修饰 chameleon，三个并列宾语共用 lacking。误区：主语与谓语相隔 15 词，读到 lacking 时容易误以为它是谓语；而真正的谓语是被动语态，逻辑是「他的履历加强了这种印象」。
 
 **逻辑关系**：因果（履历 → 印象被强化），被动句把结果放在句首。
 
@@ -131,7 +131,7 @@ sources:
 
 **主干**：主句 `The irony, or tragedy, of the Rubio conundrum is ...`，is 后接表语从句 `he has the power to do great good`，that 被省略。
 
-**层次与易错点**：`or tragedy` 是插入的同位成分，不影响结构；`if only` 引导虚拟语气，表示与事实相反的愿望。易错点：省略 that 后，`is he has` 这样的连续结构会让人误读为倒装疑问句；`if only he would` 不能理解为「只要他愿意就能」，它带有「可惜他没有」的遗憾语气。
+**层次与误区**：`or tragedy` 是插入的同位成分，不影响结构；`if only` 引导虚拟语气，表示与事实相反的愿望。误区：省略 that 后，`is he has` 这样的连续结构会让人误读为倒装疑问句；`if only he would` 不能理解为「只要他愿意就能」，它带有「可惜他没有」的遗憾语气。
 
 **逻辑关系**：转折 + 虚拟愿望——讽刺之处在于他有能力，却没有做。
 
@@ -145,7 +145,7 @@ sources:
 
 **主干**：主语是 `The fact that ...`（同位语从句作主语），谓语 `marks him out as ...`。
 
-**层次与易错点**：同位语从句里，Rubio 与 is unlikely 之间插入了 `despite his ostensibly uniquely powerful position`；`ostensibly` 是「表面上」，暗示作者不认可这个「强大」；`marks him out as` 意为「使他显得是」。易错点：把 despite 短语当主句状语会丢掉「按理说权力很大」与「实际上不做」的对照；把 ostensibly 漏译会让句子变成纯褒义。
+**层次与误区**：同位语从句里，Rubio 与 is unlikely 之间插入了 `despite his ostensibly uniquely powerful position`；`ostensibly` 是「表面上」，暗示作者不认可这个「强大」；`marks him out as` 意为「使他显得是」。误区：把 despite 短语当主句状语会丢掉「按理说权力很大」与「实际上不做」的对照；把 ostensibly 漏译会让句子变成纯褒义。
 
 **逻辑关系**：让步（尽管职位显赫）+ 因果（正因如此才显出危险）。
 

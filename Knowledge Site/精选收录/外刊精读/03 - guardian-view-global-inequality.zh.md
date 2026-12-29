@@ -54,7 +54,7 @@ sources:
 
 文中数字密集且口径不同（税率、金额、财富份额、概率倍数），对照如下：
 
-| 数字 | 所指对象与时间 | 口径与易错点 | 段号 |
+| 数字 | 所指对象与时间 | 口径与误区 | 段号 |
 | --- | --- | --- | --- |
 | 5% | 加州拟对身家超 10 亿美元者征收的一次性税率 | 税率，不是财富份额 | [1] |
 | 1000 亿美元 | 该税预计可筹集的总额 | 是预计收入，不是个人缴纳额 | [1] |
@@ -109,7 +109,7 @@ sources:
 
 **主干**：主语是 `Whether voters can impose costs on the super-rich ...`，谓语 `is now an open question`。
 
-**层次与易错点**：主语从句内部先有 `once their fortunes are big enough to shape the political process` 这个条件从句，再有 `to shape` 作 enough 的补足语。易错点：once 在此是「一旦」，不是「一次」；主语从句很长，读到 voters 时容易把它当成谓语的主语，实际上整个 whether 从句才是主语。
+**层次与误区**：主语从句内部先有 `once their fortunes are big enough to shape the political process` 这个条件从句，再有 `to shape` 作 enough 的补足语。误区：once 在此是「一旦」，不是「一次」；主语从句很长，读到 voters 时容易把它当成谓语的主语，实际上整个 whether 从句才是主语。
 
 **逻辑关系**：条件 + 判断——一旦财富大到能左右政治，选民还能否对其课以成本，尚无定论。
 
@@ -123,7 +123,7 @@ sources:
 
 **主干**：主句 `the prime minister should heed the call`；`from prominent progressive academics` 说明谁发出的呼吁。
 
-**层次与易错点**：两个破折号之间的 `led by ...` 修饰的是 academics，表示由谁牵头；后半 `urging Britain to join ...` 是现在分词短语，同样修饰 academics，说明呼吁的内容。易错点：若把 urging 看成修饰 call 或 prime minister，句意会跑偏；破折号内的 Nobel prize winner 是同位语，不是另一个人。
+**层次与误区**：两个破折号之间的 `led by ...` 修饰的是 academics，表示由谁牵头；后半 `urging Britain to join ...` 是现在分词短语，同样修饰 academics，说明呼吁的内容。误区：若把 urging 看成修饰 call 或 prime minister，句意会跑偏；破折号内的 Nobel prize winner 是同位语，不是另一个人。
 
 **逻辑关系**：补充说明——谁在呼吁、呼吁什么。
 
@@ -137,7 +137,7 @@ sources:
 
 **主干**：主句 `This stems from the ... report`；which 引导非限定性关系从句，其内部主句是 `the yawning gap ... was a human-made crisis`。
 
-**层次与易错点**：`corroding democracy and social cohesion` 是现在分词修饰 crisis，`while blocking efforts ...` 与 corroding 并列，同为 crisis 造成的影响。易错点：while 在此表「同时」，不是让步；若把 blocking 当作 warned 的宾语，会漏掉「腐蚀」与「阻碍」这两个并列后果。
+**层次与误区**：`corroding democracy and social cohesion` 是现在分词修饰 crisis，`while blocking efforts ...` 与 corroding 并列，同为 crisis 造成的影响。误区：while 在此表「同时」，不是让步；若把 blocking 当作 warned 的宾语，会漏掉「腐蚀」与「阻碍」这两个并列后果。
 
 **逻辑关系**：原因（报告内容）+ 并列后果。
 
@@ -151,7 +151,7 @@ sources:
 
 **主干**：`Prof Stiglitz argues that ...`；宾语从句主句是 `extreme inequality is a policy choice`。
 
-**层次与易错点**：`turbocharged by ...` 是过去分词短语，修饰 choice，说明这一「选择」被哪些政策放大；三个并列名词共用 by。易错点：turbocharged 原意是「加装涡轮增压」，此处引申为「被极大加速」，不能直译为「被涡轮增压」；把三个并列项看成选择的内容而非原因，也会读错。
+**层次与误区**：`turbocharged by ...` 是过去分词短语，修饰 choice，说明这一「选择」被哪些政策放大；三个并列名词共用 by。误区：turbocharged 原意是「加装涡轮增压」，此处引申为「被极大加速」，不能直译为「被涡轮增压」；把三个并列项看成选择的内容而非原因，也会读错。
 
 **逻辑关系**：因果——不平等并非自然结果，而是政策选择被某些政策放大的产物。
 

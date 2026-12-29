@@ -1130,7 +1130,7 @@ print("极小点为: {}, 极小值为: {}".format(x0.x,x0.fun))
 > **关于 `method` 的默认值**
 > 原书列了 14 种算法。`method=None` 时，`minimize` 对无约束且无边界的问题选 BFGS，未提供梯度时用数值差分。仅有变量边界时选 L-BFGS-B，有一般约束时选 SLSQP。对比算法时应显式指定 `method`。
 
-> **易错点**：符号结果转数值画图前先用 `lambdify`；`scipy.misc` 等旧接口已移除，改用 `scipy.integrate`、`scipy.optimize` 与 `scipy.special` 下的对应函数。
+> **误区**：符号结果转数值画图前先用 `lambdify`；`scipy.misc` 等旧接口已移除，改用 `scipy.integrate`、`scipy.optimize` 与 `scipy.special` 下的对应函数。
 
 ## 3.6 线性代数问题的符号解和数值解
 

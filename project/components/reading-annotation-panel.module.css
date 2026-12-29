@@ -192,8 +192,15 @@
   padding: 10px 14px 10px;
 }
 .header:has(.collapse) .title { flex: 0 1 auto; }
-.collapse { margin-inline-end: auto; }
-.collapse[aria-disabled="true"] { opacity: .45; cursor: default; }
+.search { flex: 1; min-width: 0; height: 34px; align-self: center; border: 1px solid var(--rule); border-radius: 9px; background: transparent; color: var(--ink); padding-inline: 9px; font: inherit; font-size: 14px; }
+.sheet .search { font-size: 16px; }
+.sheet .header:has(.search) { padding-inline: 8px; }
+@media (max-width: 420px) {
+  .sheet .header:has(.search) { flex-wrap: wrap; }
+  .sheet .search { order: 1; flex-basis: 100%; }
+  .sheet .collapse { margin-inline-end: auto; }
+}
+.collapse:disabled { opacity: .45; cursor: default; }
 .panel[data-mode="list"] .body {
   --fold-ease: cubic-bezier(.35, .05, .25, 1);
   overflow-anchor: none;

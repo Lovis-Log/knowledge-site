@@ -14,7 +14,7 @@ export interface Question {
 // Keep fenced programs verbatim. Independent study notes and explanatory
 // figures belong to the chapter. Images in the question itself are essential.
 const PROMPT_STUDY_AID =
-  /^(?:易错点|易混点|常见错误|常见误区|理解关键|关键结论|核心结论|要点|总结|小结|本章小结|阅读提醒|注意事项|Pitfalls?|Common (?:pitfall|mistake)s?|Key (?:takeaway|conclusion|insight)|Summary|Recap)(?=$|\s*[：:]|\s*[（(]|\u3000)/i;
+  /^(?:误区|易错点|易混点|常见错误|常见误区|理解关键|关键结论|核心结论|要点|总结|小结|本章小结|阅读提醒|注意事项|Pitfalls?|Common (?:pitfall|mistake)s?|Key (?:takeaway|conclusion|insight)|Summary|Recap)(?=$|\s*[：:]|\s*[（(]|\u3000)/i;
 
 function stripPromptStudyAids(markdown: string): string {
   const lines = markdown.split(/\r?\n/);
@@ -56,7 +56,7 @@ function isSolutionOpenerLine(raw: string): boolean {
   const label = bold?.[1] ?? /^(?:解|答|证)\s*[：:]/.exec(body)?.[0];
   if (!label) return false;
   const clean = label.trim().replace(/\s*[：:]$/, "");
-  if (/^(?:补充说明|注|说明|注意|易错点|理解关键|关键结论|总结|小结)/.test(clean)) return false;
+  if (/^(?:补充说明|注|说明|注意|误区|易错点|理解关键|关键结论|总结|小结)/.test(clean)) return false;
   if (/^AI\s*补充/.test(clean)) return true;
   if (
     /^(?:(?:参考|教师|教材|课件|补充|标准|原书|官方)?(?:解答|答案|解析|证明|解法|思路|分析|参考程序|解题思路)|解|证|答)(?:$|[\s：:.。（(])/.test(
@@ -114,7 +114,7 @@ function reviewAnswer(markdown: string) {
     }
     const quoted = /^\s*>/.test(line);
     if (!quoted) skipNote = false;
-    if ((text.startsWith("**") && studyNoteLabel.test(text.slice(2))) || /^易错点[：:]/.test(text)) {
+    if ((text.startsWith("**") && studyNoteLabel.test(text.slice(2))) || /^(?:误区|易错点)[：:]/.test(text)) {
       skipNote = quoted;
       return false;
     }

@@ -126,7 +126,7 @@ S=6\cdot\frac{a^2}2\int_0^{\frac{\pi}{6}}\sin^23\theta\,\mathrm d\theta
 =a^2\int_0^{\frac{\pi}{2}}\sin^2\varphi\,\mathrm d\varphi=\frac{\pi a^2}4.
 $$
 
-> **易错点**
+> **误区**
 >
 > 当 $\dfrac\pi3<\theta<\dfrac{2\pi}3$ 时，极径为负，点在射线的反向，描出下方一叶。把参数区间延长到 $2\pi$ 会重复描线，积分也会重复计数。
 
@@ -233,7 +233,7 @@ s&=4\int_0^{\frac{\pi}{2}}\sqrt{x'^2+y'^2}\,\mathrm dt\\
 \end{aligned}
 $$
 
-> **易错点**　开方得到 $3a|\cos t\sin t|$。先限定象限才能去掉绝对值。尖点处速度为零，可分段计算后取端点极限。
+> **误区**　开方得到 $3a|\cos t\sin t|$。先限定象限才能去掉绝对值。尖点处速度为零，可分段计算后取端点极限。
 
 ### 空间曲线的弧长
 

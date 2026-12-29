@@ -127,7 +127,7 @@ function withTopic(item: ScannedTocItem, label: QuestionLabel): TocItem {
 
 /** Sections that must never become a question-type group even if they contain h3 steps. */
 const NON_QUESTION_SECTIONS =
-  /^(解|解答|解析|小结|课堂小结|本章小结|本次小结|资料|相关资料|说明|易错点|本章要点|待确认清单|原始资料)$/;
+  /^(解|解答|解析|小结|课堂小结|本章小结|本次小结|资料|相关资料|说明|误区|易错点|本章要点|待确认清单|原始资料)$/;
 
 /**
  * Homework navigation keeps question anchors and, for grouped outlines, the

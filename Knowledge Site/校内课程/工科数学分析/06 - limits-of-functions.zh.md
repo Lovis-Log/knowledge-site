@@ -245,7 +245,7 @@ $$\exists\varepsilon_0>0,\ \forall\delta>0,\ \exists x\ (0<|x-x_0|<\delta):\ |f(
 
 于是得到数列 $\{x_n\}$，满足 $x_n\ne x_0$、$\lim\limits_{n\to\infty}x_n=x_0$，但 $\{f(x_n)\}$ 不可能以 $A$ 为极限。这与题设矛盾，故假定不成立。
 
-> **易错点**：否命题的写法值得单独练一遍。$\forall\varepsilon\exists\delta\forall x$ 的否定是 $\exists\varepsilon\forall\delta\exists x$，量词逐个翻转，"$<$"变成"$\ge$"。写错否命题是这类证明最常见的失分点。
+> **误区**：否命题的写法值得单独练一遍。$\forall\varepsilon\exists\delta\forall x$ 的否定是 $\exists\varepsilon\forall\delta\exists x$，量词逐个翻转，"$<$"变成"$\ge$"。写错否命题是这类证明最常见的失分点。
 
 **例 5** 证明 $\sin\dfrac1x$ 在 $x=0$ 没有极限。
 
@@ -355,7 +355,7 @@ $$\frac{x^2}{x-1}<\frac{1}{4(x-1)}<-\frac{1}{4\delta}\le-G .$$
 
 故极限为 $-\infty$。
 
-> **易错点**：这里的方向必须看清：$x-1<0$ 使分母为负，所以 $x^2>\frac14$ 会让整个分式**更小**（更负），这正是我们需要的方向。若分子分母的符号关系搞反，放缩方向就错了。
+> **误区**：这里的方向必须看清：$x-1<0$ 使分母为负，所以 $x^2>\frac14$ 会让整个分式**更小**（更负），这正是我们需要的方向。若分子分母的符号关系搞反，放缩方向就错了。
 
 ![单侧极限实例与 6×4 = 24 种函数极限定义速查图：左栏上下分别绘制例 5 分段函数左右极限同为 2 以及例 7 中 x²/(x−1) 在 x→1⁻ 趋于 −∞；右栏列出 6 种自变量门限（δ/X）与 4 种函数值控制式（ε/G）的组合矩阵](/images/math-ma-lectures/06-one-sided-and-24-types.svg)
 

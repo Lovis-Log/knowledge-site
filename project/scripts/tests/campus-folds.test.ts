@@ -1439,7 +1439,7 @@ test("the semicircle caption remains visible below its figure with the solution 
   } finally { cleanup(); }
 });
 
-test("34 classroom quiz folds teacher proofs, keeps 易错点 outside the question card after solutions, and preserves proof steps around notes", async () => {
+test("34 classroom quiz folds teacher proofs, keeps 误区 outside the question card after solutions, and preserves proof steps around notes", async () => {
   const { win, cleanup } = setupDom();
   try {
     const { root, version, chapter, book } = await renderRealChapter(
@@ -1478,11 +1478,11 @@ test("34 classroom quiz folds teacher proofs, keeps 易错点 outside the questi
     const q3Key = "card-q-8c4b2b25-f2e7";
     const q3Card = root.querySelector(`.math-item-card[data-question-key="${q3Key}"]`);
     assert.ok(q3Card);
-    assert.doesNotMatch(q3Card.textContent ?? "", /易错点/);
+    assert.doesNotMatch(q3Card.textContent ?? "", /误区/);
     const pitfall = Array.from(root.querySelectorAll("blockquote")).find((node) =>
-      (node.textContent ?? "").trimStart().startsWith("易错点"),
+      (node.textContent ?? "").trimStart().startsWith("误区"),
     );
-    assert.ok(pitfall, "填空 3 的易错点应保持独立可见块");
+    assert.ok(pitfall, "填空 3 的误区应保持独立可见块");
     assert.equal(pitfall.closest(".fold-proof"), null);
     assert.equal(pitfall.closest(".math-item-card"), null);
     const answerFold = q3Card.nextElementSibling;
@@ -1491,8 +1491,8 @@ test("34 classroom quiz folds teacher proofs, keeps 易错点 outside the questi
       (fold.textContent ?? "").includes("从取整函数的双边不等式"),
     );
     assert.ok(answerFold && supplementFold);
-    assert.ok((answerFold.compareDocumentPosition(pitfall) & 4) !== 0, "易错点应位于教师解答之后");
-    assert.ok((supplementFold.compareDocumentPosition(pitfall) & 4) !== 0, "易错点应位于补充解答之后");
+    assert.ok((answerFold.compareDocumentPosition(pitfall) & 4) !== 0, "误区应位于教师解答之后");
+    assert.ok((supplementFold.compareDocumentPosition(pitfall) & 4) !== 0, "误区应位于补充解答之后");
 
     for (const term of ["理解关键"]) {
       const aid = Array.from(root.querySelectorAll("blockquote")).find((node) =>
@@ -1508,7 +1508,7 @@ test("34 classroom quiz folds teacher proofs, keeps 易错点 outside the questi
     assert.ok(favorite);
     assert.match(favorite.markdown, /取整函数与两侧夹逼/);
     assert.match(favorite.markdown, /原题/);
-    assert.doesNotMatch(favorite.markdown, /易错点/);
+    assert.doesNotMatch(favorite.markdown, /误区/);
     assert.ok(version.questions?.some((q) => q.key === q3Key));
   } finally {
     cleanup();
@@ -1528,7 +1528,7 @@ test("31 classroom quiz folds 教师证明一/二 as 证明 and keeps the pitfal
     assert.ok(proofFolds.length >= 2);
     assert.ok(foldLabels(root).every((label) => !/教师|老师|教材|课件/.test(label)));
     const pitfall = Array.from(root.querySelectorAll("blockquote")).find((node) =>
-      (node.textContent ?? "").trimStart().startsWith("易错点：当"),
+      (node.textContent ?? "").trimStart().startsWith("误区：当"),
     );
     assert.ok(pitfall);
     assert.equal(pitfall.closest(".fold-proof"), null);
@@ -1570,7 +1570,7 @@ test("linear algebra homework-10 keeps subquestions 9(2) and 12(2) out of the pr
     assert.ok(q12aAnswer);
     assert.doesNotMatch(q12aAnswer.textContent ?? "", /伴随矩阵/);
     const pitfall = Array.from(root.querySelectorAll("blockquote")).find((node) =>
-      (node.textContent ?? "").trimStart().startsWith("易错点"),
+      (node.textContent ?? "").trimStart().startsWith("误区"),
     );
     assert.ok(pitfall);
     assert.equal(pitfall.closest(".fold-proof"), null);
@@ -1587,7 +1587,7 @@ test("linear algebra homework-10 keeps subquestions 9(2) and 12(2) out of the pr
     const adjugate = cards.get("card-q-a9512b95-4ff4");
     assert.ok(adjugate);
     assert.match(adjugate.markdown, /伴随矩阵/);
-    assert.doesNotMatch(adjugate.markdown, /参考答案|易错点|补充证明/);
+    assert.doesNotMatch(adjugate.markdown, /参考答案|误区|补充证明/);
   } finally {
     cleanup();
   }
@@ -1799,7 +1799,7 @@ test("all five campus courses render without swallowed question starts, hidden s
     return first?.type === "element" && first.tagName === "strong" ? plain(first).trim() : "";
   };
   const aidLabel =
-    /^(?:易错点|易混点|常见错误|常见误区|理解关键|关键结论|核心结论|要点|总结|小结|本章小结|阅读提醒|注意事项|Pitfalls?|Common (?:pitfall|mistake)s?|Key (?:takeaway|conclusion|insight)|Summary|Recap)(?=$|\s*[：:]|\s*[（(]|\u3000)/i;
+    /^(?:误区|易混点|常见错误|常见误区|理解关键|关键结论|核心结论|要点|总结|小结|本章小结|阅读提醒|注意事项|Pitfalls?|Common (?:pitfall|mistake)s?|Key (?:takeaway|conclusion|insight)|Summary|Recap)(?=$|\s*[：:]|\s*[（(]|\u3000)/i;
   const isAid = (node: Node): boolean => {
     if (!isElement(node)) return false;
     if (node.tagName === "blockquote") {

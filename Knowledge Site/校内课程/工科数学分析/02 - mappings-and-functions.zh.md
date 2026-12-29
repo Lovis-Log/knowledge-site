@@ -259,7 +259,7 @@ $$
 \arcsin(\sin x)=x,\quad x\in\left[-\frac\pi2,\frac\pi2\right].
 $$
 
-> **易错点**：$\arcsin(\sin x)=x$ 只在 $x\in[-\frac\pi2,\frac\pi2]$ 上成立。换到别的区间它会“折回”，例如 $\arcsin(\sin\frac{3\pi}{4})=\frac{\pi}{4}$。写反函数恒等式时，必须把两边各自的定义域一起写清。
+> **误区**：$\arcsin(\sin x)=x$ 只在 $x\in[-\frac\pi2,\frac\pi2]$ 上成立。换到别的区间它会“折回”，例如 $\arcsin(\sin\frac{3\pi}{4})=\frac{\pi}{4}$。写反函数恒等式时，必须把两边各自的定义域一起写清。
 
 ## 函数
 
@@ -431,7 +431,7 @@ $$
 
 这些等式都在复合有意义的定义域上成立。本例中，$f\circ g$ 要求 $x\ne0,1$，$g\circ h$ 要求 $x\ne0$，而 $(f\circ g)\circ h$ 与 $f\circ(g\circ h)$ 都要求 $x\ne0$。
 
-> **易错点**：写复合函数的表达式时，不能只做代数化简而丢掉这些限制。
+> **误区**：写复合函数的表达式时，不能只做代数化简而丢掉这些限制。
 
 ### 反函数
 

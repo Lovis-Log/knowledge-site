@@ -16,7 +16,7 @@ test("lecture exercise favorites keep their shared conditions and only their own
   const projections = parts.filter(p => p.prompt.includes("P(2,-2,5)"));
   assert.equal(projections.length, 5);
   assert.match(projections[1].prompt, /的模/);
-  assert.doesNotMatch(projections[1].prompt.replace(/<!--.*?-->/g, "") + projections[1].answer, /方向余弦|易错点|理解关键/);
+  assert.doesNotMatch(projections[1].prompt.replace(/<!--.*?-->/g, "") + projections[1].answer, /方向余弦|误区|易错点|理解关键/);
   for (const part of parts) {
     assert.ok(part.answer.trim());
     assert.doesNotMatch(part.prompt, /\*\*(?:解答|补充解答|证明)\*\*/);
@@ -34,6 +34,6 @@ test("physics answer sheets keep the added item, original numbering and distinct
   assert.match(heat[3].answer, /补充解答/);
   for (const part of [...gas, ...heat]) {
     assert.doesNotMatch(part.prompt, /\*\*(?:解答|补充解答)\*\*/);
-    assert.doesNotMatch(part.answer, /易错点|理解关键|## 总结/);
+    assert.doesNotMatch(part.answer, /误区|易错点|理解关键|## 总结/);
   }
 });

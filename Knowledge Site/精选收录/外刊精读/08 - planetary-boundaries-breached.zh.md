@@ -125,7 +125,7 @@ sources:
 
 **主干**：主句 `The planetary life support systems ... have deteriorated to their worst levels ever recorded`。
 
-**层次与易错点**：`relied upon by humans` 是过去分词短语修饰 systems；`ever recorded` 修饰 levels；`amid ...` 与句末 `according to ...` 分别交代背景与消息来源。易错点：主语与谓语之间隔着过去分词短语，容易把 relied 误当作谓语；according to 属报道用语，提示这是引用评估结论而非记者判断。
+**层次与误区**：`relied upon by humans` 是过去分词短语修饰 systems；`ever recorded` 修饰 levels；`amid ...` 与句末 `according to ...` 分别交代背景与消息来源。误区：主语与谓语之间隔着过去分词短语，容易把 relied 误当作谓语；according to 属报道用语，提示这是引用评估结论而非记者判断。
 
 **逻辑关系**：结果 + 归因（依据年度评估）。
 
@@ -139,7 +139,7 @@ sources:
 
 **主干**：主句 `The seven key indicators ... include ...`，后面是一串并列宾语。
 
-**层次与易错点**：七个并列项由逗号分隔，最后一个前用 and；`for the first time last year` 插在 and 与最后一项之间，说明海洋酸化是新增项。易错点：插入语打断了 and 与 ocean acidification 的连接，容易漏读最后一项；`novel entities` 不是「小说实体」，而是新出现的化学物质与材料。另需注意列举里有几组是同构表达（change、modification、introduction），中文不必逐词对应，可按「变化、改变、引入」统一处理。
+**层次与误区**：七个并列项由逗号分隔，最后一个前用 and；`for the first time last year` 插在 and 与最后一项之间，说明海洋酸化是新增项。误区：插入语打断了 and 与 ocean acidification 的连接，容易漏读最后一项；`novel entities` 不是「小说实体」，而是新出现的化学物质与材料。另需注意列举里有几组是同构表达（change、modification、introduction），中文不必逐词对应，可按「变化、改变、引入」统一处理。
 
 **逻辑关系**：总述 + 列举（最后一项带时间标记）。
 
@@ -153,7 +153,7 @@ sources:
 
 **主干**：主句 `Only two of the assessed areas ... have shown improvement`；although 从句作让步。
 
-**层次与易错点**：两个逗号之间的内容是 areas 的同位语，说明是哪两项；although 从句里又套了 which 引导的非限定从句修饰 aerosols。易错点：同位语被逗号隔开，容易把 stratospheric ozone depletion 误读成主句主语的一部分；only two 与 although 连用，形成「略有改善，但仍有问题」的双重限定。
+**层次与误区**：两个逗号之间的内容是 areas 的同位语，说明是哪两项；although 从句里又套了 which 引导的非限定从句修饰 aerosols。误区：同位语被逗号隔开，容易把 stratospheric ozone depletion 误读成主句主语的一部分；only two 与 although 连用，形成「略有改善，但仍有问题」的双重限定。
 
 **逻辑关系**：让步——即便有改善，也不代表问题解决。
 
@@ -167,7 +167,7 @@ sources:
 
 **主干**：主语 `The ability of ... to cope with this and act as a buffer ...`，谓语是引语中的 `is weakening and may be significantly overestimated`。
 
-**层次与易错点**：主语中心词是 ability，后接两个并列不定式 `to cope with` 与 `act as`；谓语被引号包住，句末 `the new report warns` 是倒装的引述语。易错点：`may be significantly overestimated` 说的是「这种能力可能被高估」，不是「能力正在高估」；引语提前会让读者一时找不到谓语。
+**层次与误区**：主语中心词是 ability，后接两个并列不定式 `to cope with` 与 `act as`；谓语被引号包住，句末 `the new report warns` 是倒装的引述语。误区：`may be significantly overestimated` 说的是「这种能力可能被高估」，不是「能力正在高估」；引语提前会让读者一时找不到谓语。
 
 **逻辑关系**：转折 + 警告。
 

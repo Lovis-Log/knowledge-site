@@ -354,10 +354,10 @@ export function useChapterAnnotations(root: RefObject<HTMLDivElement | null>, ac
         setPanel((current) => {
           if (current?.mode !== "list") return current;
           if (current.ids.includes(id)) return { mode: "list", ids: current.ids.filter((openId) => openId !== id) };
-          return { mode: "list", ids: [...current.ids, id], active: id };
+          return { mode: "list", ids: [...current.ids, id] };
         });
       },
-      onCollapseAll: () => setPanel({ mode: "list", ids: [] }),
+      onSetOpenIds: (ids: string[]) => setPanel({ mode: "list", ids }),
       onEdit: edit,
       onDelete: remove,
       onGoTo: goTo,

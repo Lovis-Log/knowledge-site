@@ -109,7 +109,7 @@ sources:
 | [25]–[28] | 展开 | 用 AI 讨论能量需求如何影响可实现的计算及其验证方式 | 评论（作者认为） |
 | [29] | 收束 | 呼吁研究者在建模时把代谢列入解释 | 评论（作者认为） |
 
-| 数字 | 所指对象与时间 | 口径与易错点 | 段号 |
+| 数字 | 所指对象与时间 | 口径与误区 | 段号 |
 | --- | --- | --- | --- |
 | 约 2% | 成年人大脑占体重的比例 | 质量占比 | [5] |
 | 约 20% | 大脑消耗的热量占人体热量消耗的比例 | 能量占比，分母是人体的总消耗 | [5] |
@@ -154,7 +154,7 @@ sources:
 
 **主干**：主语 They；谓语 describe；后面是三个并列宾语：what the mind computes、how its neurons signal、the metabolic work...；but not 只否定第三项。
 
-**层次与易错点**：what 与 how 分别引导宾语从句；the metabolic work 后接 by which 定语从句，从句里的 acquires、maintains、disposes of 三个谓语共用 the brain。易错点：把 but not 的否定范围扩大到前两项，读成「模型既不描述计算，也不描述信号」；原意是前两项已经描述，第三项才被漏掉。另一个易错点是把 by which 的 which 误指 the brain；它指 the metabolic work。
+**层次与误区**：what 与 how 分别引导宾语从句；the metabolic work 后接 by which 定语从句，从句里的 acquires、maintains、disposes of 三个谓语共用 the brain。误区：把 but not 的否定范围扩大到前两项，读成「模型既不描述计算，也不描述信号」；原意是前两项已经描述，第三项才被漏掉。另一个误区是把 by which 的 which 误指 the brain；它指 the metabolic work。
 
 **逻辑关系**：对照与补充：先承认模型描述了什么，再指出漏掉了什么。
 
@@ -168,7 +168,7 @@ sources:
 
 **主干**：主句 our models are in danger of becoming untethered from real-world constraints；Without... 是条件状语；turning... 是结果状语。
 
-**层次与易错点**：Without + 动名词表示「如果不……」；in danger of + 动名词；becoming untethered from 是系表结构；turning 的逻辑主语是整个主句所述情况，不是 constraints。易错点：turning 承接前面的整体结果。「模型可能脱离现实约束」会连带削弱研究目标的可达性。
+**层次与误区**：Without + 动名词表示「如果不……」；in danger of + 动名词；becoming untethered from 是系表结构；turning 的逻辑主语是整个主句所述情况，不是 constraints。误区：turning 承接前面的整体结果。「模型可能脱离现实约束」会连带削弱研究目标的可达性。
 
 **逻辑关系**：条件 → 结果。
 
@@ -182,7 +182,7 @@ sources:
 
 **主干**：主句 Ego depletion was undone partly by metabolic evidence；冒号后解释证据：the brain’s glucose use barely changes during demanding tasks, far too little for...to...
 
-**层次与易错点**：was undone 是被动语态，undone 在这里意为「被推翻」，不是「未完成」；partly by 表示部分原因；冒号后是独立分句；far too little 补充说明变化量之小；for an afternoon of self-control to run it down 是 for + 名词 + to do 的复合结构，逻辑主语是 an afternoon of self-control。易错点：把 undone 读成「没有做」；把 far too little 理解成「时间太少」，而它说的是葡萄糖变化量太小；把 to run it down 的主语误认成 the brain。
+**层次与误区**：was undone 是被动语态，undone 在这里意为「被推翻」，不是「未完成」；partly by 表示部分原因；冒号后是独立分句；far too little 补充说明变化量之小；for an afternoon of self-control to run it down 是 for + 名词 + to do 的复合结构，逻辑主语是 an afternoon of self-control。误区：把 undone 读成「没有做」；把 far too little 理解成「时间太少」，而它说的是葡萄糖变化量太小；把 to run it down 的主语误认成 the brain。
 
 **逻辑关系**：结论 + 证据解释（冒号）。
 
@@ -196,7 +196,7 @@ sources:
 
 **主干**：主句 computational models face metabolic questions of their own；because 从句的主语是动名词短语 weighing the costs and benefits of staying on task，谓语 is，表语 work。
 
-**层次与易错点**：of their own 表示「自身也有的」；weighing 是动名词作主语，不是现在分词；that must be paid for 修饰 work。易错点：把 weighing 当作伴随动作，结果找不到从句的主语；把 paid for 理解成「付钱给某人」，而这里指「付出代价」；忽略 of their own 的「反过来也」含义。
+**层次与误区**：of their own 表示「自身也有的」；weighing 是动名词作主语，不是现在分词；that must be paid for 修饰 work。误区：把 weighing 当作伴随动作，结果找不到从句的主语；把 paid for 理解成「付钱给某人」，而这里指「付出代价」；忽略 of their own 的「反过来也」含义。
 
 **逻辑关系**：因果：计算模型也要消耗代谢资源，所以不能把代谢排除在建模之外。
 

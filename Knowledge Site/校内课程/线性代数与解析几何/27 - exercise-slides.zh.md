@@ -164,7 +164,7 @@ $\cos\alpha=\dfrac{-3}{\sqrt{77}},\quad \cos\beta=\dfrac{8}{\sqrt{77}},\quad \co
 
 $\overrightarrow{PQ}^0=\dfrac{1}{|\overrightarrow{PQ}|}\overrightarrow{PQ}=\dfrac{1}{\sqrt{77}}\{-3,8,2\}$。
 
-> **易错点**　“平行”允许两个相反方向，答案有 $\pm\dfrac{1}{\sqrt{77}}\{-3,8,2\}$ 两个。若要求与 $\overrightarrow{PQ}$ 同向，只取正号。
+> **误区**　“平行”允许两个相反方向，答案有 $\pm\dfrac{1}{\sqrt{77}}\{-3,8,2\}$ 两个。若要求与 $\overrightarrow{PQ}$ 同向，只取正号。
 
 ### （5）
 
@@ -356,7 +356,7 @@ $$
 
 > **理解关键**　非退化三角形的两条高不平行，可以先取它们的交点 $O$。把两个垂直条件写成数量积等于零，相加时利用数量积的对称性消去交叉项，剩下的就是第三条高所需的条件。
 
-> **易错点**　若 $O=C$，向量 $\overrightarrow{CO}$ 没有确定方向，此时第三条高本来就经过 $O$。只有 $O\ne C$ 时才需要由数量积为零推出两条直线垂直。
+> **误区**　若 $O=C$，向量 $\overrightarrow{CO}$ 没有确定方向，此时第三条高本来就经过 $O$。只有 $O\ne C$ 时才需要由数量积为零推出两条直线垂直。
 
 ---
 
@@ -516,7 +516,7 @@ $$
 
 ---
 
-## 总结与易错点
+## 总结与误区
 
 1. 向量不能比较大小、不能作除数：$|\vec a|>|\vec b|$ 推不出「$\vec a>\vec b$」，$\vec a/\vec b$ 没有定义。
 2. 数量积不满足消去律与结合律：$\vec a\cdot\vec b=\vec c\cdot\vec b$ 只能得 $(\vec a-\vec c)\perp\vec b$；$(\vec a\cdot\vec b)\vec c\ne\vec a(\vec b\cdot\vec c)$。

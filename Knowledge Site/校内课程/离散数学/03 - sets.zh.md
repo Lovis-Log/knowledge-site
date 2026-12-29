@@ -236,7 +236,7 @@ $$
 
 对任意 $x$，前件 $x\in\varnothing$ 为假，所以蕴含式 $x\in\varnothing\rightarrow x\in A$ 为真；由于这对一切 $x$ 都成立，$\forall x(x\in\varnothing\rightarrow x\in A)$ 为真，故 $\varnothing\subseteq A$。
 
-> **易错点**：这里用的是"前件假则蕴含真"，不是"存在一个元素"。空集没有元素，谈不上"取出一个元素来验证"，只能从定义出发判断整个全称命题的真假。
+> **误区**：这里用的是"前件假则蕴含真"，不是"存在一个元素"。空集没有元素，谈不上"取出一个元素来验证"，只能从定义出发判断整个全称命题的真假。
 
 **推论**
 
@@ -320,7 +320,7 @@ $$
 
 第三式按"每个元素取或不取"核对：两个元素分别是 $\varnothing$ 与 $\{\varnothing\}$，四种组合恰好是空集、只取第一个、只取第二个、两个都取。
 
-> **易错点**：$P(\varnothing)=\{\varnothing\}\ne\varnothing$，且 $|P(\varnothing)|=1=2^0$。每取一次幂集，外层就多一层花括号，元素个数翻倍；把 $P(\varnothing)$ 误写成 $\varnothing$ 是这一节最常见的错误。
+> **误区**：$P(\varnothing)=\{\varnothing\}\ne\varnothing$，且 $|P(\varnothing)|=1=2^0$。每取一次幂集，外层就多一层花括号，元素个数翻倍；把 $P(\varnothing)$ 误写成 $\varnothing$ 是这一节最常见的错误。
 
 ![P({a,b,c}) 的二选一决策树：按是否取 a、b、c 得到 000 到 111 八个编码，对应 ∅、{c}、{b}、{b,c}、{a}、{a,c}、{a,b}、{a,b,c}，按大小分布 1-3-3-1；连续幂集 P(∅)={∅}、P({∅})={∅,{∅}}、P({∅,{∅}}) 有 4 个元素](/images/math-dm/ch03-powerset-binary-tree.svg)
 
