@@ -195,7 +195,10 @@ Drag the initial state on the phase plane and watch the point flow along the fie
 
 ```interactive
 scene: ode-phase-field
+fallback: /images/ode-phase/ode-phase-pendulum-en.svg
 ```
+
+*How to read: The horizontal axis $\theta$ and the vertical axis $\dot\theta$ (that is, $\omega$) are state variables, not time; the phase path shows how the state evolves, not the bob's trajectory in physical space. The scene opens paused on the full trajectory: start at the gold point $(2.3, 0)$ and its green local arrow — here $\dot\theta=\omega=0$ and $\dot\omega=-\mu\omega-\sin\theta<0$, so the arrow points down. Press "Play trace" or "Step" to watch the forward Heun path stay tangent to the field arrows as it spirals clockwise inward to the origin $(0, 0)$. The blue dashed curve comes from backward integration and is only an approximation of the past, not an exact record. Drag the point, tap anywhere on the plot, or switch presets to compare the harmonic oscillator, saddle and Lotka–Volterra fields.*
 
 ## How general phase space is
 

@@ -1,10 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { UiText } from "@/components/ui-text";
 import {
-  clamp,
   createCanvasLoop,
+  prefersReducedMotion,
   type CanvasDrawFrame,
   type CanvasLoopHandle,
 } from "@/lib/motion";
@@ -13,196 +22,202 @@ import { InteractiveFrame } from "../interactive-frame";
 import { useUiLang } from "../use-ui-lang";
 import type { SceneComponentProps } from "../types";
 import {
+  ODE_MAX_DPR,
+  ODE_OFFSCREEN_RELEASE_MS,
   ODE_PRESETS,
-  analyzeOde,
+  advanceOdeProgress,
+  buildOdeBackgroundKey,
+  cancelOdeDrag,
+  clientToWorld,
+  computeOdeLayout,
+  createOdeSceneCache,
+  createOdeTransform,
+  finishOdeDrag,
+  formatOdeNumber,
+  formatOdeReadoutWithEnergy,
   getOdePreset,
-  odeEnergy,
-  odeEquilibria,
-  odeField,
-  odeNullclines,
-  odeTrajectory,
+  isOdeDragPointer,
+  moveOdeDrag,
+  odeDefaultState,
+  odeEnergyShortLabel,
+  odeFieldDensity,
+  odeHandleHitTest,
+  odeKeyboardNudge,
+  odeProbeStatus,
+  odeTapPoint,
+  odeTopPad,
+  refreshOdeDragTransform,
+  shouldReleaseOdeCache,
+  startOdeDrag,
+  stepOdeProgress,
+  takeOdeDragInput,
+  toggleOdePlayback,
+  type OdeDragSession,
   type OdePresetId,
-  type PlaneBounds,
-} from "./scene-math";
+  type OdeSceneCache,
+  type OdeState,
+  type OdeUiState,
+} from "./ode-phase-model";
+import { drawOdeForeground, renderOdeBackground } from "./ode-phase-render";
+import { analyzeOde, odeEnergy, odeField } from "./scene-math";
 import styles from "../interactive.module.css";
+import sceneStyles from "./ode-phase-field.module.css";
 
-const HIT_RADIUS_PX = 24;
-const TRACE_SECONDS = 1.25;
-
-function odeTopPad(w: number): number {
-  return w < 520 ? 46 : 32;
-}
-
-function computeOdeLayout(w: number, h: number, bounds: PlaneBounds, topPad: number) {
-  const padL = 34;
-  const padR = 14;
-  const padB = 24;
-  const availW = Math.max(60, w - padL - padR);
-  const availH = Math.max(60, h - topPad - padB);
-  const worldW = bounds.xMax - bounds.xMin;
-  const worldH = bounds.yMax - bounds.yMin;
-  const scale = Math.min(availW / worldW, availH / worldH);
-  const plotW = worldW * scale;
-  const plotH = worldH * scale;
-  const ox = padL + (availW - plotW) / 2;
-  const oy = topPad + (availH - plotH) / 2;
-  return {
-    ox,
-    oy,
-    plotW,
-    plotH,
-    scale,
-    toPx: (x: number, y: number): [number, number] => [
-      ox + (x - bounds.xMin) * scale,
-      oy + (bounds.yMax - y) * scale,
-    ],
-    fromPx: (px: number, py: number): [number, number] => [
-      bounds.xMin + (px - ox) / scale,
-      bounds.yMax - (py - oy) / scale,
-    ],
-  };
-}
-
-function formatValue(v: number): string {
-  if (!Number.isFinite(v)) return "—";
-  if (Math.abs(v) >= 1000) return v.toExponential(2);
-  return v.toFixed(2);
-}
-
-function clampToBounds(x: number, y: number, bounds: PlaneBounds): [number, number] {
-  const snap = (v: number) => Math.round(v * 20) / 20;
-  return [
-    clamp(snap(x), bounds.xMin + 0.05, bounds.xMax - 0.05),
-    clamp(snap(y), bounds.yMin + 0.05, bounds.yMax - 0.05),
-  ];
-}
-
-interface OdeState {
-  presetId: OdePresetId;
-  param: number;
-  x0: number;
-  y0: number;
-  forward: Array<[number, number]>;
-  backward: Array<[number, number]>;
-  progress: number;
+interface RuntimeState extends OdeState {
   playing: boolean;
+  progress: number;
   dragging: boolean;
 }
 
-export function OdePhaseFieldScene({ sceneId }: SceneComponentProps) {
+interface BackgroundLayer {
+  key: string;
+  canvas: HTMLCanvasElement;
+  ctx: CanvasRenderingContext2D;
+}
+
+const INITIAL_STATE: OdeState = odeDefaultState();
+const INITIAL_READOUT = formatOdeReadoutWithEnergy(
+  INITIAL_STATE.presetId,
+  INITIAL_STATE.param,
+  INITIAL_STATE.x0,
+  INITIAL_STATE.y0,
+);
+
+export function OdePhaseFieldScene({ sceneId, onFirstFrame, onError }: SceneComponentProps) {
   const lang = useUiLang();
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const handleRef = useRef<HTMLDivElement>(null);
+  const readoutRef = useRef<HTMLSpanElement>(null);
   const loopRef = useRef<CanvasLoopHandle | null>(null);
+  const bgRef = useRef<BackgroundLayer | null>(null);
+  const dragRef = useRef<OdeDragSession | null>(null);
+  const hoverRef = useRef(false);
+  const detachDragListenersRef = useRef<(() => void) | null>(null);
 
-  const initialPreset = ODE_PRESETS[0];
-  const [presetId, setPresetId] = useState<OdePresetId>(initialPreset.id);
-  const [param, setParam] = useState(initialPreset.paramDefault);
-  const [init, setInit] = useState<[number, number]>([...initialPreset.defaultState]);
-  const [playing, setPlaying] = useState(true);
+  const cacheRef = useRef<OdeSceneCache | null>(null);
+  if (!cacheRef.current) cacheRef.current = createOdeSceneCache();
+  const cache = cacheRef.current;
 
-  const stateRef = useRef<OdeState>({
-    presetId: initialPreset.id,
-    param: initialPreset.paramDefault,
-    x0: initialPreset.defaultState[0],
-    y0: initialPreset.defaultState[1],
-    forward: [],
-    backward: [],
-    progress: 0,
-    playing: true,
+  const stateRef = useRef<RuntimeState>({
+    presetId: INITIAL_STATE.presetId,
+    param: INITIAL_STATE.param,
+    x0: INITIAL_STATE.x0,
+    y0: INITIAL_STATE.y0,
+    playing: false,
+    progress: 1,
     dragging: false,
   });
 
-  const rebuildTrajectories = () => {
+  const [ui, setUi] = useState<OdeUiState>(() => ({
+    presetId: INITIAL_STATE.presetId,
+    param: INITIAL_STATE.param,
+    x0: INITIAL_STATE.x0,
+    y0: INITIAL_STATE.y0,
+    playing: false,
+  }));
+
+  const callbacksRef = useRef({ onFirstFrame, onError });
+  callbacksRef.current = { onFirstFrame, onError };
+  const emitFirstFrame = useCallback(() => {
+    callbacksRef.current.onFirstFrame?.();
+  }, []);
+  const emitError = useCallback((error: unknown) => {
+    callbacksRef.current.onError?.(error);
+  }, []);
+
+  const syncUi = useCallback(() => {
     const st = stateRef.current;
-    const meta = getOdePreset(st.presetId);
-    st.forward = odeTrajectory(
-      st.presetId,
-      st.param,
-      st.x0,
-      st.y0,
-      meta.dt,
-      meta.maxSteps,
-      meta.bounds,
+    setUi({
+      presetId: st.presetId,
+      param: st.param,
+      x0: st.x0,
+      y0: st.y0,
+      playing: st.playing,
+    });
+  }, []);
+
+  const syncPlaying = useCallback((playing: boolean) => {
+    setUi((prev) => (prev.playing === playing ? prev : { ...prev, playing }));
+  }, []);
+
+  const refreshDragTransform = useCallback((session: OdeDragSession) => {
+    const canvas = canvasRef.current;
+    if (!canvas || !session.active) return;
+    const rect = canvas.getBoundingClientRect();
+    const bounds = getOdePreset(stateRef.current.presetId).bounds;
+    refreshOdeDragTransform(
+      session,
+      createOdeTransform(rect.left, rect.top, rect.width, rect.height, bounds),
     );
-    st.backward = odeTrajectory(
-      st.presetId,
-      st.param,
-      st.x0,
-      st.y0,
-      -meta.dt,
-      meta.backSteps,
-      meta.bounds,
-    );
+  }, []);
+
+  const detachDragListeners = () => {
+    detachDragListenersRef.current?.();
+    detachDragListenersRef.current = null;
   };
 
-  const restartTrace = () => {
+  const releaseDragCapture = (pointerId: number) => {
+    const handle = handleRef.current;
+    if (!handle) return;
+    handle.removeAttribute("data-dragging");
+    try {
+      if (handle.hasPointerCapture(pointerId)) handle.releasePointerCapture(pointerId);
+    } catch {
+      // Pointer capture may already be gone after cancel/unmount.
+    }
+  };
+
+  const cancelActiveDrag = (announce = true) => {
+    const session = dragRef.current;
+    if (!session) return;
+    const restored = cancelOdeDrag(session);
+    dragRef.current = null;
+    detachDragListeners();
+    releaseDragCapture(session.pointerId);
     const st = stateRef.current;
-    if (st.forward.length === 0) rebuildTrajectories();
-    st.progress = 0;
-    st.playing = true;
-    setPlaying(true);
+    if (restored) {
+      st.presetId = restored.presetId;
+      st.param = restored.param;
+      st.x0 = restored.x0;
+      st.y0 = restored.y0;
+      st.playing = session.startPlaying;
+      st.progress = session.startProgress;
+    }
+    st.dragging = false;
+    hoverRef.current = false;
+    if (announce) syncUi();
     loopRef.current?.kick();
   };
 
+  const attachDragListeners = () => {
+    detachDragListeners();
+    const onViewportChange = () => {
+      const session = dragRef.current;
+      if (!session || !session.active) return;
+      session.transformDirty = true;
+      loopRef.current?.kick();
+    };
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const session = dragRef.current;
+      if (!session || !isOdeDragPointer(session, session.pointerId)) return;
+      e.preventDefault();
+      cancelActiveDrag();
+    };
+    window.addEventListener("scroll", onViewportChange, true);
+    window.addEventListener("resize", onViewportChange);
+    window.addEventListener("keydown", onKey);
+    detachDragListenersRef.current = () => {
+      window.removeEventListener("scroll", onViewportChange, true);
+      window.removeEventListener("resize", onViewportChange);
+      window.removeEventListener("keydown", onKey);
+    };
+  };
+
+  // ---- Canvas loop: background cache, batched field, on-demand sleep ----
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-
-    // Prepare the initial trajectory before the loop's first frame.
-    const st = stateRef.current;
-    st.forward = odeTrajectory(
-      st.presetId,
-      st.param,
-      st.x0,
-      st.y0,
-      getOdePreset(st.presetId).dt,
-      getOdePreset(st.presetId).maxSteps,
-      getOdePreset(st.presetId).bounds,
-    );
-    st.backward = odeTrajectory(
-      st.presetId,
-      st.param,
-      st.x0,
-      st.y0,
-      -getOdePreset(st.presetId).dt,
-      getOdePreset(st.presetId).backSteps,
-      getOdePreset(st.presetId).bounds,
-    );
-
-    const drawArrow = (
-      ctx: CanvasRenderingContext2D,
-      x0: number,
-      y0: number,
-      x1: number,
-      y1: number,
-      color: string,
-      width: number,
-      head: number,
-    ) => {
-      const dx = x1 - x0;
-      const dy = y1 - y0;
-      const len = Math.hypot(dx, dy);
-      if (len < 1.2) return;
-      const ux = dx / len;
-      const uy = dy / len;
-      const h = Math.min(head, len * 0.6);
-      ctx.save();
-      ctx.strokeStyle = color;
-      ctx.fillStyle = color;
-      ctx.lineWidth = width;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(x0, y0);
-      ctx.lineTo(x1 - ux * h * 0.7, y1 - uy * h * 0.7);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x1 - ux * h - uy * h * 0.46, y1 - uy * h + ux * h * 0.46);
-      ctx.lineTo(x1 - ux * h + uy * h * 0.46, y1 - uy * h - ux * h * 0.46);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    };
 
     const draw = ({
       ctx,
@@ -212,586 +227,484 @@ export function OdePhaseFieldScene({ sceneId }: SceneComponentProps) {
       palette: P,
       lang: curLang,
       reducedMotion,
-    }: CanvasDrawFrame) => {
-      const state = stateRef.current;
-      const meta = getOdePreset(state.presetId);
+    }: CanvasDrawFrame): boolean => {
+      const st = stateRef.current;
+      const meta = getOdePreset(st.presetId);
       const bounds = meta.bounds;
-      let moving = false;
 
-      if (state.playing && !state.dragging) {
-        if (reducedMotion) {
-          state.progress = 1;
-        } else {
-          state.progress = Math.min(1, state.progress + rawDt / TRACE_SECONDS);
-        }
-        if (state.progress >= 1) {
-          state.progress = 1;
-          state.playing = false;
-          setPlaying(false);
-        } else {
-          moving = true;
-        }
-      }
-
-      ctx.fillStyle = P.pageSheet;
-      ctx.fillRect(0, 0, w, h);
-
-      const topPad = odeTopPad(w);
-      const layout = computeOdeLayout(w, h, bounds, topPad);
-      const { ox, oy, plotW, plotH, scale, toPx } = layout;
-      const worldW = bounds.xMax - bounds.xMin;
-      const worldH = bounds.yMax - bounds.yMin;
-
-      // ---- Legend (wraps to two rows on narrow screens) ----
-      const legendFont =
-        w < 420
-          ? "600 10.5px system-ui, -apple-system, sans-serif"
-          : "600 11px system-ui, -apple-system, sans-serif";
-      const legendItems: Array<{ text: string; color: string }> = [
-        {
-          text: curLang === "en" ? "— Forward Heun" : "— 正向 Heun",
-          color: P.accent,
-        },
-        {
-          text: curLang === "en" ? "— Backward Heun" : "— 反向 Heun",
-          color: P.blue,
-        },
-        {
-          text: curLang === "en" ? "○ Center" : "○ 中心",
-          color: P.accent,
-        },
-        {
-          text: curLang === "en" ? "● Sink" : "● 汇",
-          color: P.green,
-        },
-        {
-          text: curLang === "en" ? "◆ Saddle" : "◆ 鞍点",
-          color: P.danger,
-        },
-      ];
-      ctx.save();
-      ctx.font = legendFont;
-      const legendGap = w < 420 ? 10 : 14;
-      const legendLeft = 12;
-      const legendMaxX = w - 12;
-      const legendRows: Array<Array<{ text: string; color: string; x: number }>> = [[]];
-      let cursorX = legendLeft;
-      for (const item of legendItems) {
-        const itemW = ctx.measureText(item.text).width;
-        const row = legendRows[legendRows.length - 1];
-        if (row.length > 0 && cursorX + itemW > legendMaxX) {
-          legendRows.push([{ text: item.text, color: item.color, x: legendLeft }]);
-          cursorX = legendLeft + itemW + legendGap;
-        } else {
-          row.push({ text: item.text, color: item.color, x: cursorX });
-          cursorX += itemW + legendGap;
-        }
-      }
-      legendRows.forEach((row, rIdx) => {
-        const ly = 16 + rIdx * 15;
-        for (const item of row) {
-          ctx.fillStyle = item.color;
-          ctx.fillText(item.text, item.x, ly);
-        }
-      });
-      ctx.restore();
-
-      // ---- Plot background, grid, ticks, axes ----
-      ctx.save();
-      ctx.fillStyle = P.isDark ? "rgba(255,255,255,0.018)" : "rgba(20,34,56,0.022)";
-      ctx.fillRect(ox, oy, plotW, plotH);
-      ctx.strokeStyle = P.rule;
-      ctx.lineWidth = 1;
-      ctx.strokeRect(ox + 0.5, oy + 0.5, plotW - 1, plotH - 1);
-
-      const gridStep = scale >= 26 ? 1 : scale >= 13 ? 2 : 5;
-      const xTickStart = Math.ceil(bounds.xMin / gridStep) * gridStep;
-      const yTickStart = Math.ceil(bounds.yMin / gridStep) * gridStep;
-      ctx.strokeStyle = P.rule;
-      ctx.globalAlpha = 0.75;
-      ctx.lineWidth = 1;
-      for (let gx = xTickStart; gx <= bounds.xMax + 1e-9; gx += gridStep) {
-        const [px] = toPx(gx, 0);
-        ctx.beginPath();
-        ctx.moveTo(px, oy);
-        ctx.lineTo(px, oy + plotH);
-        ctx.stroke();
-      }
-      for (let gy = yTickStart; gy <= bounds.yMax + 1e-9; gy += gridStep) {
-        const [, py] = toPx(0, gy);
-        ctx.beginPath();
-        ctx.moveTo(ox, py);
-        ctx.lineTo(ox + plotW, py);
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-
-      // Axes at x = 0, y = 0 when in range
-      ctx.strokeStyle = P.lineStrong;
-      ctx.lineWidth = 1.15;
-      if (bounds.xMin <= 0 && bounds.xMax >= 0) {
-        const [ax] = toPx(0, 0);
-        ctx.beginPath();
-        ctx.moveTo(ax, oy);
-        ctx.lineTo(ax, oy + plotH);
-        ctx.stroke();
-      }
-      if (bounds.yMin <= 0 && bounds.yMax >= 0) {
-        const [, ay] = toPx(0, 0);
-        ctx.beginPath();
-        ctx.moveTo(ox, ay);
-        ctx.lineTo(ox + plotW, ay);
-        ctx.stroke();
-      }
-
-      // Axis tick labels
-      ctx.font = "10px ui-monospace, monospace";
-      ctx.fillStyle = P.muted;
-      const tickEvery = scale * gridStep < 26 ? 2 : 1;
-      let tickIdx = 0;
-      ctx.textAlign = "center";
-      for (let gx = xTickStart; gx <= bounds.xMax + 1e-9; gx += gridStep) {
-        if (tickIdx % tickEvery === 0 && Math.abs(gx) > 1e-9) {
-          const [px] = toPx(gx, 0);
-          ctx.fillText(String(Math.round(gx * 100) / 100), px, oy + plotH + 15);
-        }
-        tickIdx++;
-      }
-      tickIdx = 0;
-      ctx.textAlign = "right";
-      for (let gy = yTickStart; gy <= bounds.yMax + 1e-9; gy += gridStep) {
-        if (tickIdx % tickEvery === 0 && Math.abs(gy) > 1e-9) {
-          const [, py] = toPx(0, gy);
-          ctx.fillText(String(Math.round(gy * 100) / 100), ox - 6, py + 3.5);
-        }
-        tickIdx++;
-      }
-      ctx.textAlign = "left";
-      ctx.restore();
-
-      // ---- Clipped plotting area ----
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(ox, oy, plotW, plotH);
-      ctx.clip();
-
-      // Nullclines
-      const nulls = odeNullclines(state.presetId, state.param, bounds);
-      const strokePolyline = (
-        pts: Array<[number, number]>,
-        color: string,
-        width: number,
-        dashed: boolean,
-        alpha: number,
-      ) => {
-        if (pts.length < 2) return;
-        ctx.save();
-        ctx.strokeStyle = color;
-        ctx.globalAlpha = alpha;
-        ctx.lineWidth = width;
-        ctx.lineJoin = "round";
-        ctx.lineCap = "round";
-        if (dashed) ctx.setLineDash([4, 4]);
-        ctx.beginPath();
-        pts.forEach(([x, y], i) => {
-          const [px, py] = toPx(x, y);
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        });
-        ctx.stroke();
-        ctx.restore();
-      };
-      for (const line of nulls.dxZero) strokePolyline(line, P.blue, 1.1, true, 0.42);
-      for (const line of nulls.dyZero) strokePolyline(line, P.purple, 1.1, true, 0.42);
-
-      // Direction field arrows
-      const cols = Math.max(7, Math.floor(plotW / 30));
-      const rows = Math.max(5, Math.floor(plotH / 28));
-      const fieldSamples: Array<{ x: number; y: number; dx: number; dy: number; sp: number }> = [];
-      let maxSpeed = 1e-6;
-      for (let i = 0; i < cols; i++) {
-        for (let j = 0; j < rows; j++) {
-          const wx = bounds.xMin + ((i + 0.5) / cols) * worldW;
-          const wy = bounds.yMin + ((j + 0.5) / rows) * worldH;
-          const [dx, dy] = odeField(state.presetId, wx, wy, state.param);
-          const sp = Math.hypot(dx, dy);
-          if (Number.isFinite(sp) && sp > maxSpeed) maxSpeed = sp;
-          if (Number.isFinite(sp)) fieldSamples.push({ x: wx, y: wy, dx, dy, sp });
-        }
-      }
-      const maxArrowPx = Math.min(plotW / cols, plotH / rows) * 0.68;
-      const fieldColor = P.muted;
-      ctx.save();
-      ctx.globalAlpha = P.isDark ? 0.46 : 0.42;
-      for (const s of fieldSamples) {
-        if (s.sp < 1e-7) continue;
-        const lenPx = Math.min(
-          maxArrowPx,
-          6 + maxArrowPx * 0.66 * Math.sqrt(s.sp / maxSpeed),
-        );
-        const ux = s.dx / s.sp;
-        const uy = -s.dy / s.sp;
-        const [px, py] = toPx(s.x, s.y);
-        drawArrow(
-          ctx,
-          px - (ux * lenPx) / 2,
-          py - (uy * lenPx) / 2,
-          px + (ux * lenPx) / 2,
-          py + (uy * lenPx) / 2,
-          fieldColor,
-          1.1,
-          Math.min(5.2, lenPx * 0.45),
-        );
-      }
-      ctx.restore();
-
-      // Trajectories (Heun forward & backward)
-      const reveal = state.dragging ? 1 : clamp(state.progress, 0, 1);
-      const drawTrajectory = (
-        pts: Array<[number, number]>,
-        color: string,
-        width: number,
-        withArrow: boolean,
-      ) => {
-        if (pts.length < 2 || reveal <= 0) return 0;
-        const total = pts.length - 1;
-        const steps = Math.max(1, Math.floor(total * reveal));
-        ctx.save();
-        ctx.strokeStyle = color;
-        ctx.lineWidth = width;
-        ctx.lineJoin = "round";
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        for (let i = 0; i <= steps; i++) {
-          const [px, py] = toPx(pts[i][0], pts[i][1]);
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.stroke();
-
-        if (withArrow && steps >= 6) {
-          const midIdx = Math.min(steps - 1, Math.max(1, Math.floor(steps * 0.58)));
-          const [ax, ay] = toPx(pts[midIdx][0], pts[midIdx][1]);
-          const [bx, by] = toPx(pts[midIdx + 1][0], pts[midIdx + 1][1]);
-          const ang = Math.atan2(by - ay, bx - ax);
-          const size = 5.5;
-          ctx.fillStyle = color;
-          ctx.beginPath();
-          ctx.moveTo(ax + Math.cos(ang) * size, ay + Math.sin(ang) * size);
-          ctx.lineTo(
-            ax + Math.cos(ang + Math.PI - 0.52) * size,
-            ay + Math.sin(ang + Math.PI - 0.52) * size,
-          );
-          ctx.lineTo(
-            ax + Math.cos(ang + Math.PI + 0.52) * size,
-            ay + Math.sin(ang + Math.PI + 0.52) * size,
-          );
-          ctx.closePath();
-          ctx.fill();
-        }
-        ctx.restore();
-        return steps;
-      };
-
-      drawTrajectory(state.backward, P.blue, 1.9, false);
-      if (state.backward.length >= 2 && reveal > 0) {
-        const bSteps = Math.max(
-          1,
-          Math.floor((state.backward.length - 1) * reveal),
-        );
-        const [bx, by] = toPx(state.backward[bSteps][0], state.backward[bSteps][1]);
-        ctx.beginPath();
-        ctx.arc(bx, by, 3.8, 0, Math.PI * 2);
-        ctx.fillStyle = P.pageSheet;
-        ctx.fill();
-        ctx.strokeStyle = P.blue;
-        ctx.lineWidth = 1.8;
-        ctx.stroke();
-      }
-
-      const fwdSteps = drawTrajectory(state.forward, P.accent, 2.6, true);
-      if (state.forward.length >= 2 && reveal > 0) {
-        const headIdx = Math.min(
-          state.forward.length - 1,
-          Math.max(1, fwdSteps),
-        );
-        const [hx, hy] = toPx(state.forward[headIdx][0], state.forward[headIdx][1]);
-        ctx.beginPath();
-        ctx.arc(hx, hy, 5, 0, Math.PI * 2);
-        ctx.fillStyle = P.accent;
-        ctx.fill();
-        ctx.strokeStyle = P.pageSheet;
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
-      }
-
-      // Equilibria markers
-      for (const eq of odeEquilibria(state.presetId, state.param)) {
+      // 1. Consume the latest pointer input once per frame.
+      const session = dragRef.current;
+      if (session && session.active) {
         if (
-          eq.x < bounds.xMin - 1e-9 ||
-          eq.x > bounds.xMax + 1e-9 ||
-          eq.y < bounds.yMin - 1e-9 ||
-          eq.y > bounds.yMax + 1e-9
+          session.transformDirty ||
+          Math.round(session.transform.width) !== Math.round(w) ||
+          Math.round(session.transform.height) !== Math.round(h)
         ) {
-          continue;
+          refreshDragTransform(session);
         }
-        const [px, py] = toPx(eq.x, eq.y);
-        if (eq.kind === "saddle") {
-          ctx.save();
-          ctx.translate(px, py);
-          ctx.rotate(Math.PI / 4);
-          ctx.fillStyle = P.danger;
-          ctx.fillRect(-4.2, -4.2, 8.4, 8.4);
-          ctx.strokeStyle = P.pageSheet;
-          ctx.lineWidth = 1.2;
-          ctx.strokeRect(-4.2, -4.2, 8.4, 8.4);
-          ctx.restore();
-        } else if (eq.kind === "center") {
-          ctx.beginPath();
-          ctx.arc(px, py, 5, 0, Math.PI * 2);
-          ctx.fillStyle = P.pageSheet;
-          ctx.fill();
-          ctx.strokeStyle = P.accent;
-          ctx.lineWidth = 2;
-          ctx.stroke();
+        const next = takeOdeDragInput(session, bounds);
+        if (next) {
+          st.x0 = next[0];
+          st.y0 = next[1];
+        }
+      }
+
+      // 2. Same-frame trajectory pair (at most one rebuild per frame; playback reuses it).
+      const pair = cache.trajectories(st.presetId, st.param, st.x0, st.y0, meta);
+
+      // 3. Advance playback only while playing and not dragging.
+      let moving = false;
+      if (st.playing && !st.dragging) {
+        const step = advanceOdeProgress(st.progress, rawDt, reducedMotion);
+        st.progress = step.progress;
+        if (step.finished) {
+          st.playing = false;
+          syncPlaying(false);
         } else {
-          ctx.beginPath();
-          ctx.arc(px, py, 4.8, 0, Math.PI * 2);
-          ctx.fillStyle = P.green;
-          ctx.fill();
-          ctx.strokeStyle = P.pageSheet;
-          ctx.lineWidth = 1.3;
-          ctx.stroke();
+          moving = step.moving;
         }
       }
 
-      ctx.restore(); // end clip
-
-      // ---- Initial condition handle & local vector arrow ----
-      const [ix, iy] = toPx(state.x0, state.y0);
-      const [fx, fy] = odeField(state.presetId, state.x0, state.y0, state.param);
-      const fSpeed = Math.hypot(fx, fy);
-      if (fSpeed > 1e-6) {
-        const vecLen = 24 + 18 * Math.min(1, fSpeed / maxSpeed);
-        const ux = fx / fSpeed;
-        const uy = -fy / fSpeed;
-        drawArrow(
-          ctx,
-          ix,
-          iy,
-          ix + ux * vecLen,
-          iy + uy * vecLen,
-          P.green,
-          2.2,
-          7,
-        );
+      // 4. Layout and cached static background layer.
+      const layout = computeOdeLayout(w, h, bounds, odeTopPad(w));
+      const dpr = Math.min(
+        typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1,
+        ODE_MAX_DPR,
+      );
+      const density = odeFieldDensity(layout.plotW, layout.plotH);
+      const bgKey = buildOdeBackgroundKey({
+        presetId: st.presetId,
+        param: st.param,
+        bounds,
+        width: Math.round(w),
+        height: Math.round(h),
+        dpr,
+        lang: curLang,
+        palette: P,
+        cols: density.cols,
+        rows: density.rows,
+      });
+      let bg = bgRef.current;
+      if (!bg || bg.key !== bgKey) {
+        const pixelW = Math.max(1, Math.round(w * dpr));
+        const pixelH = Math.max(1, Math.round(h * dpr));
+        if (!bg) {
+          const bgCanvas = document.createElement("canvas");
+          const bgCtx = bgCanvas.getContext("2d");
+          if (!bgCtx) {
+            throw new Error("2D canvas context unavailable for ODE phase background");
+          }
+          bg = { key: "", canvas: bgCanvas, ctx: bgCtx };
+          bgRef.current = bg;
+        }
+        if (bg.canvas.width !== pixelW || bg.canvas.height !== pixelH) {
+          bg.canvas.width = pixelW;
+          bg.canvas.height = pixelH;
+        }
+        bg.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        bg.ctx.clearRect(0, 0, w, h);
+        renderOdeBackground(bg.ctx, {
+          width: w,
+          height: h,
+          presetId: st.presetId,
+          param: st.param,
+          bounds,
+          layout,
+          palette: P,
+          lang: curLang,
+          cache,
+        });
+        bg.key = bgKey;
       }
 
-      // Hit halo + handle ring
+      // 5. Blit background, then paint trajectories and the movable handle.
       ctx.save();
-      if (state.dragging) {
-        ctx.beginPath();
-        ctx.arc(ix, iy, 15, 0, Math.PI * 2);
-        ctx.fillStyle = P.accentSoft;
-        ctx.fill();
-      }
-      ctx.beginPath();
-      ctx.arc(ix, iy, 8, 0, Math.PI * 2);
-      ctx.fillStyle = P.pageSheet;
-      ctx.fill();
-      ctx.strokeStyle = P.accent;
-      ctx.lineWidth = 2.4;
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(ix, iy, 2.6, 0, Math.PI * 2);
-      ctx.fillStyle = P.accent;
-      ctx.fill();
-
-      // Keep a 24px+ effective grab target visible as a subtle crosshair
-      ctx.strokeStyle = P.accent;
-      ctx.globalAlpha = 0.35;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(ix - 13, iy);
-      ctx.lineTo(ix - 10, iy);
-      ctx.moveTo(ix + 10, iy);
-      ctx.lineTo(ix + 13, iy);
-      ctx.moveTo(ix, iy - 13);
-      ctx.lineTo(ix, iy - 10);
-      ctx.moveTo(ix, iy + 10);
-      ctx.lineTo(ix, iy + 13);
-      ctx.stroke();
+      ctx.drawImage(bg.canvas, 0, 0, w, h);
       ctx.restore();
 
-      // Subtle progress bar while tracing
-      if (state.playing && !reducedMotion && state.progress < 1) {
-        const barW = 86;
-        const barH = 3;
-        const bx = w - barW - 14;
-        const by = h - 10;
-        ctx.save();
-        ctx.fillStyle = P.rule;
-        ctx.fillRect(bx, by, barW, barH);
-        ctx.fillStyle = P.accent;
-        ctx.fillRect(bx, by, barW * state.progress, barH);
-        ctx.restore();
+      drawOdeForeground(ctx, {
+        width: w,
+        height: h,
+        layout,
+        bounds,
+        presetId: st.presetId,
+        param: st.param,
+        x0: st.x0,
+        y0: st.y0,
+        pair,
+        progress: st.progress,
+        dragging: st.dragging,
+        hovered: hoverRef.current,
+        playing: st.playing && !st.dragging,
+        reducedMotion,
+        palette: P,
+      });
+
+      // 6. Move the DOM handle and write the readout leaf in the same frame.
+      const handle = handleRef.current;
+      if (handle) {
+        const [hx, hy] = layout.toPx(st.x0, st.y0);
+        handle.style.transform = `translate3d(${hx.toFixed(2)}px, ${hy.toFixed(2)}px, 0)`;
+      }
+      const readout = readoutRef.current;
+      if (readout) {
+        readout.textContent = formatOdeReadoutWithEnergy(st.presetId, st.param, st.x0, st.y0);
       }
 
       return moving;
     };
 
-    const loop = createCanvasLoop(canvas, draw);
+    const loop = createCanvasLoop(canvas, draw, {
+      onFirstFrame: emitFirstFrame,
+      onError: emitError,
+    });
     loopRef.current = loop;
     return () => {
       loop.destroy();
       loopRef.current = null;
     };
-  }, []);
+  }, [cache, emitError, emitFirstFrame, refreshDragTransform, syncPlaying]);
 
+  // ---- Release large caches after long offscreen/hidden periods under pressure ----
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    let offscreen = false;
+    let timer = 0;
+    const schedule = () => {
+      if (timer) {
+        window.clearTimeout(timer);
+        timer = 0;
+      }
+      if (!(offscreen || document.hidden)) return;
+      timer = window.setTimeout(() => {
+        timer = 0;
+        if (!(offscreen || document.hidden)) return;
+        const perf = performance as Performance & {
+          memory?: { usedJSHeapSize: number; jsHeapSizeLimit: number };
+        };
+        const heapUsedRatio =
+          perf.memory && perf.memory.jsHeapSizeLimit > 0
+            ? perf.memory.usedJSHeapSize / perf.memory.jsHeapSizeLimit
+            : undefined;
+        const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+        if (
+          shouldReleaseOdeCache({
+            offscreenMs: ODE_OFFSCREEN_RELEASE_MS,
+            deviceMemory,
+            heapUsedRatio,
+          })
+        ) {
+          cache.releaseLarge();
+          const bg = bgRef.current;
+          if (bg) {
+            bg.canvas.width = 0;
+            bg.canvas.height = 0;
+          }
+          bgRef.current = null;
+        }
+      }, ODE_OFFSCREEN_RELEASE_MS);
+    };
+    const io =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              const entry = entries[0];
+              if (!entry) return;
+              offscreen = !entry.isIntersecting;
+              schedule();
+            },
+            { threshold: 0.01 },
+          )
+        : null;
+    io?.observe(canvas);
+    const onVisibility = () => schedule();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      io?.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+      if (timer) window.clearTimeout(timer);
+    };
+  }, [cache]);
+
+  // ---- Unmount: detach listeners, stop loop, drop caches ----
+  useEffect(() => {
+    return () => {
+      detachDragListenersRef.current?.();
+      detachDragListenersRef.current = null;
+      dragRef.current = null;
+      hoverRef.current = false;
+      cache.clear();
+      const bg = bgRef.current;
+      if (bg) {
+        bg.canvas.width = 0;
+        bg.canvas.height = 0;
+      }
+      bgRef.current = null;
+    };
+  }, [cache]);
+
+  // ---- Discrete commits (React state mirrors the semantic state) ----
   const applyPreset = (id: OdePresetId) => {
-    const meta = getOdePreset(id);
+    if (dragRef.current) cancelActiveDrag(false);
+    const def = odeDefaultState(id);
     const st = stateRef.current;
-    st.presetId = id;
-    st.param = meta.paramDefault;
-    st.x0 = meta.defaultState[0];
-    st.y0 = meta.defaultState[1];
-    setPresetId(id);
-    setParam(meta.paramDefault);
-    setInit([meta.defaultState[0], meta.defaultState[1]]);
-    rebuildTrajectories();
-    restartTrace();
+    st.presetId = def.presetId;
+    st.param = def.param;
+    st.x0 = def.x0;
+    st.y0 = def.y0;
+    st.playing = false;
+    st.progress = 1;
+    st.dragging = false;
+    syncUi();
+    loopRef.current?.kick();
   };
 
   const updateParam = (raw: string | number) => {
-    const meta = getOdePreset(stateRef.current.presetId);
-    const value = clamp(Number(raw), meta.paramMin, meta.paramMax);
-    if (!Number.isFinite(value)) return;
-    stateRef.current.param = value;
-    setParam(value);
-    rebuildTrajectories();
-    restartTrace();
-  };
-
-  const setInitial = (x: number, y: number, restart: boolean) => {
     const st = stateRef.current;
-    const bounds = getOdePreset(st.presetId).bounds;
-    const [cx, cy] = clampToBounds(x, y, bounds);
-    st.x0 = cx;
-    st.y0 = cy;
-    setInit([cx, cy]);
-    rebuildTrajectories();
-    if (restart) {
-      restartTrace();
+    const meta = getOdePreset(st.presetId);
+    const value = Number(raw);
+    if (!Number.isFinite(value)) return;
+    st.param = Math.min(meta.paramMax, Math.max(meta.paramMin, value));
+    if (st.playing) {
+      st.progress = 0;
     } else {
       st.progress = 1;
-      loopRef.current?.kick();
     }
+    syncUi();
+    loopRef.current?.kick();
   };
 
   const togglePlay = () => {
     const st = stateRef.current;
-    if (st.playing) {
-      st.playing = false;
-      setPlaying(false);
-    } else {
-      if (st.progress >= 1) st.progress = 0;
-      st.playing = true;
-      setPlaying(true);
-    }
+    const next = toggleOdePlayback(st.progress, st.playing);
+    st.playing = next.playing;
+    st.progress = next.progress;
+    syncUi();
     loopRef.current?.kick();
   };
 
-  const canvasPointToWorld = (clientX: number, clientY: number) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return null;
-    const rect = canvas.getBoundingClientRect();
-    const bounds = getOdePreset(stateRef.current.presetId).bounds;
-    const layout = computeOdeLayout(rect.width, rect.height, bounds, odeTopPad(rect.width));
-    const px = clientX - rect.left;
-    const py = clientY - rect.top;
-    const handlePx = layout.toPx(stateRef.current.x0, stateRef.current.y0);
-    const distToHandle = Math.hypot(px - handlePx[0], py - handlePx[1]);
-    const insidePlot =
-      px >= layout.ox &&
-      px <= layout.ox + layout.plotW &&
-      py >= layout.oy &&
-      py <= layout.oy + layout.plotH;
-    const [wx, wy] = layout.fromPx(px, py);
-    return { distToHandle, insidePlot, wx, wy };
+  const stepTrace = () => {
+    const st = stateRef.current;
+    st.playing = false;
+    st.progress = stepOdeProgress(st.progress, prefersReducedMotion());
+    syncUi();
+    loopRef.current?.kick();
   };
 
-  const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    const hit = canvasPointToWorld(e.clientX, e.clientY);
-    if (!hit) return;
-    if (hit.distToHandle <= HIT_RADIUS_PX || hit.insidePlot) {
+  // ---- Pointer / keyboard input ----
+  const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    try {
+      if (dragRef.current) return; // ignore additional pointers while active
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      const canvas = canvasRef.current;
+      const handle = handleRef.current;
+      if (!canvas || !handle) return;
       const st = stateRef.current;
+      const meta = getOdePreset(st.presetId);
+      const rect = canvas.getBoundingClientRect();
+      const transform = createOdeTransform(
+        rect.left,
+        rect.top,
+        rect.width,
+        rect.height,
+        meta.bounds,
+      );
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      if (!odeHandleHitTest(transform.layout, st.x0, st.y0, px, py)) return;
+      const [wx, wy] = clientToWorld(transform, e.clientX, e.clientY);
+      const session = startOdeDrag(
+        { presetId: st.presetId, param: st.param, x0: st.x0, y0: st.y0 },
+        e.pointerId,
+        [wx, wy],
+        transform,
+        st.playing,
+        st.progress,
+      );
+      dragRef.current = session;
       st.dragging = true;
       st.playing = false;
-      setPlaying(false);
-      e.currentTarget.setPointerCapture(e.pointerId);
-      if (hit.insidePlot) {
-        setInitial(hit.wx, hit.wy, false);
-      } else {
+      st.progress = 1;
+      handle.setAttribute("data-dragging", "true");
+      try {
+        handle.setPointerCapture(e.pointerId);
+      } catch {
+        // Synthetic or already-released pointers cannot be captured.
+      }
+      canvas.focus({ preventScroll: true });
+      attachDragListeners();
+      e.preventDefault();
+      loopRef.current?.kick();
+    } catch (error) {
+      emitError(error);
+    }
+  };
+
+  const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    try {
+      const session = dragRef.current;
+      if (!session) return;
+      // No solving, no setState, no layout read here: overwrite latest input and kick.
+      if (moveOdeDrag(session, e.pointerId, e.clientX, e.clientY)) {
         loopRef.current?.kick();
       }
+    } catch (error) {
+      emitError(error);
     }
   };
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (!stateRef.current.dragging) return;
-    const hit = canvasPointToWorld(e.clientX, e.clientY);
-    if (!hit) return;
-    setInitial(hit.wx, hit.wy, false);
-  };
-
-  const endDrag = (e?: React.PointerEvent<HTMLCanvasElement>) => {
-    const st = stateRef.current;
-    if (!st.dragging) return;
-    st.dragging = false;
-    if (e && e.currentTarget.hasPointerCapture(e.pointerId)) {
-      e.currentTarget.releasePointerCapture(e.pointerId);
+  const handlePointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+    try {
+      const session = dragRef.current;
+      if (!session || session.pointerId !== e.pointerId) return;
+      const st = stateRef.current;
+      const meta = getOdePreset(st.presetId);
+      if (session.transformDirty) refreshDragTransform(session);
+      // Consume the final coordinate first, then commit once and release capture.
+      const point = finishOdeDrag(session, e.pointerId, e.clientX, e.clientY, meta.bounds);
+      dragRef.current = null;
+      detachDragListeners();
+      releaseDragCapture(e.pointerId);
+      if (point) {
+        st.x0 = point[0];
+        st.y0 = point[1];
+      }
+      st.dragging = false;
+      if (session.startPlaying) {
+        st.playing = true;
+        st.progress = 0;
+      } else {
+        st.playing = false;
+        st.progress = 1;
+      }
+      syncUi();
+      loopRef.current?.kick();
+    } catch (error) {
+      emitError(error);
     }
-    restartTrace();
   };
 
-  const handleKeyDown = (e: KeyboardEvent<HTMLCanvasElement>) => {
-    if (e.key === " ") {
-      e.preventDefault();
-      togglePlay();
+  const handlePointerCancel = (e: ReactPointerEvent<HTMLDivElement>) => {
+    try {
+      const session = dragRef.current;
+      if (!session || session.pointerId !== e.pointerId) return;
+      cancelActiveDrag();
+    } catch (error) {
+      emitError(error);
+    }
+  };
+
+  const handleLostPointerCapture = (e: ReactPointerEvent<HTMLDivElement>) => {
+    try {
+      const session = dragRef.current;
+      if (!isOdeDragPointer(session, e.pointerId)) return;
+      cancelActiveDrag();
+    } catch (error) {
+      emitError(error);
+    }
+  };
+
+  const handlePointerEnter = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    if (
+      typeof window === "undefined" ||
+      typeof window.matchMedia !== "function" ||
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
       return;
     }
-    if (e.key === "r" || e.key === "R") {
-      e.preventDefault();
-      applyPreset(stateRef.current.presetId);
-      return;
-    }
-    const step = e.shiftKey ? 0.5 : 0.15;
-    let dx = 0;
-    let dy = 0;
-    if (e.key === "ArrowLeft") dx = -step;
-    else if (e.key === "ArrowRight") dx = step;
-    else if (e.key === "ArrowUp") dy = step;
-    else if (e.key === "ArrowDown") dy = -step;
-    else return;
-    e.preventDefault();
-    setInitial(stateRef.current.x0 + dx, stateRef.current.y0 + dy, true);
+    hoverRef.current = true;
+    loopRef.current?.kick();
   };
 
-  const meta = getOdePreset(presetId);
-  const analysis = analyzeOde(presetId, param);
-  const [vx, vy] = odeField(presetId, init[0], init[1], param);
-  const energy = odeEnergy(presetId, init[0], init[1], param);
-  const energyShort =
-    presetId === "lotka-volterra" ? "H" : presetId === "saddle" ? "" : "E";
-  const pct = ((param - meta.paramMin) / (meta.paramMax - meta.paramMin)) * 100;
+  const handlePointerLeave = () => {
+    if (!hoverRef.current) return;
+    hoverRef.current = false;
+    loopRef.current?.kick();
+  };
 
-  const probeText =
+  const handleCanvasClick = (e: ReactMouseEvent<HTMLCanvasElement>) => {
+    try {
+      if (dragRef.current) return;
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const st = stateRef.current;
+      const meta = getOdePreset(st.presetId);
+      const rect = canvas.getBoundingClientRect();
+      const layout = computeOdeLayout(
+        rect.width,
+        rect.height,
+        meta.bounds,
+        odeTopPad(rect.width),
+      );
+      const point = odeTapPoint(
+        layout,
+        e.clientX - rect.left,
+        e.clientY - rect.top,
+        meta.bounds,
+      );
+      if (!point) return;
+      st.x0 = point[0];
+      st.y0 = point[1];
+      st.progress = st.playing ? 0 : 1;
+      syncUi();
+      loopRef.current?.kick();
+    } catch (error) {
+      emitError(error);
+    }
+  };
+
+  const handleKeyDown = (e: ReactKeyboardEvent<HTMLCanvasElement>) => {
+    try {
+      if (dragRef.current) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const st = stateRef.current;
+      if (e.key === " " || e.key === "Spacebar") {
+        e.preventDefault();
+        togglePlay();
+        return;
+      }
+      if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        applyPreset(st.presetId);
+        return;
+      }
+      const next = odeKeyboardNudge(
+        { presetId: st.presetId, param: st.param, x0: st.x0, y0: st.y0 },
+        e.key,
+        e.shiftKey,
+      );
+      if (!next) return;
+      e.preventDefault();
+      st.x0 = next.x0;
+      st.y0 = next.y0;
+      st.progress = st.playing ? 0 : 1;
+      syncUi();
+      loopRef.current?.kick();
+    } catch (error) {
+      emitError(error);
+    }
+  };
+
+  // ---- Render (committed UI state) ----
+  const meta = getOdePreset(ui.presetId);
+  const analysis = analyzeOde(ui.presetId, ui.param);
+  const energy = odeEnergy(ui.presetId, ui.x0, ui.y0, ui.param);
+  const energyShort = odeEnergyShortLabel(ui.presetId);
+  const pct = ((ui.param - meta.paramMin) / (meta.paramMax - meta.paramMin)) * 100;
+  const valueText =
+    lang === "en" ? `${meta.paramEn} ${ui.param.toFixed(2)}` : `${meta.paramZh} ${ui.param.toFixed(2)}`;
+  const probeText = [
+    lang === "en" ? analysis.summaryEn : analysis.summaryZh,
+    energy && energyShort ? `${energyShort} = ${formatOdeNumber(energy.value)}` : "",
+    odeProbeStatus(ui.playing, lang),
     lang === "en"
-      ? `${analysis.summaryEn}${energy ? ` · ${energy.labelEn} = ${formatValue(energy.value)}` : ""} · drag or tap to set (x₀, y₀)`
-      : `${analysis.summaryZh}${energy ? ` · ${energy.labelZh} = ${formatValue(energy.value)}` : ""} · 拖动或点按设置 (x₀, y₀)`;
-  const readoutText = `(x₀, y₀) = (${init[0].toFixed(2)}, ${init[1].toFixed(2)}) · (x′, y′) = (${vx.toFixed(2)}, ${vy.toFixed(2)})${
-    energy && energyShort ? ` · ${energyShort} = ${formatValue(energy.value)}` : ""
-  }`;
+      ? "drag the point or tap the plot to set the initial state"
+      : "拖动起点或点按图内设置初值",
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <InteractiveFrame
@@ -814,11 +727,12 @@ export function OdePhaseFieldScene({ sceneId }: SceneComponentProps) {
             min={meta.paramMin}
             max={meta.paramMax}
             step={meta.paramStep}
-            value={param}
+            value={ui.param}
+            aria-valuetext={valueText}
             onChange={(e) => updateParam(e.target.value)}
             {...uiLabel(`调节${meta.paramZh}`, `Adjust ${meta.paramEn}`)}
           />
-          <span className={styles.sliderVal}>{param.toFixed(2)}</span>
+          <span className={styles.sliderVal}>{ui.param.toFixed(2)}</span>
         </label>
       }
       toolbar={
@@ -829,7 +743,7 @@ export function OdePhaseFieldScene({ sceneId }: SceneComponentProps) {
                 key={p.id}
                 type="button"
                 className={styles.btn}
-                aria-pressed={presetId === p.id}
+                aria-pressed={ui.presetId === p.id}
                 onClick={() => applyPreset(p.id)}
               >
                 <UiText zh={p.zh} en={p.en} />
@@ -840,42 +754,54 @@ export function OdePhaseFieldScene({ sceneId }: SceneComponentProps) {
             <button
               type="button"
               className={`${styles.btn} ${styles.btnPrimary}`}
-              aria-pressed={playing}
+              aria-pressed={ui.playing}
               onClick={togglePlay}
             >
-              {playing ? (
+              {ui.playing ? (
                 <UiText zh="暂停" en="Pause" />
               ) : (
                 <UiText zh="播放轨迹" en="Play trace" />
               )}
             </button>
-            <button
-              type="button"
-              className={styles.btn}
-              onClick={() => applyPreset(presetId)}
-            >
+            <button type="button" className={styles.btn} onClick={stepTrace}>
+              <UiText zh="单步" en="Step" />
+            </button>
+            <button type="button" className={styles.btn} onClick={() => applyPreset(ui.presetId)}>
               <UiText zh="重置" en="Reset" />
             </button>
           </div>
         </div>
       }
       probe={probeText}
-      readout={readoutText}
+      readout={
+        <span ref={readoutRef} className={sceneStyles.readoutText}>
+          {INITIAL_READOUT}
+        </span>
+      }
     >
       <canvas
         ref={canvasRef}
         tabIndex={0}
-        className={`${styles.canvas} ${styles.canvasInteractive}`}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
-        onLostPointerCapture={() => endDrag()}
+        className={`${styles.canvas} ${sceneStyles.canvas}`}
+        onClick={handleCanvasClick}
         onKeyDown={handleKeyDown}
         {...uiLabel(
-          "二维微分方程相图与 Heun 轨迹交互画布，点击或拖动设置初始条件，方向键微调，空格键播放或暂停，R 键重置",
-          "Interactive 2D ODE phase portrait and Heun trajectory; click or drag to set the initial condition, arrow keys nudge, Space plays or pauses, R resets",
+          "二维微分方程相图交互画布；拖动暖金起点或点按图内改变初值，方向键微调，Home/End 到左右边界，空格键播放或暂停，R 键重置",
+          "Interactive 2D ODE phase portrait; drag the gold starting point or tap the plot to change the initial condition, arrow keys nudge, Home/End jump to the left/right boundary, Space plays or pauses, R resets",
         )}
+      />
+      <div
+        ref={handleRef}
+        className={sceneStyles.handle}
+        data-ode-handle="true"
+        aria-hidden="true"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
+        onLostPointerCapture={handleLostPointerCapture}
+        onPointerEnter={handlePointerEnter}
+        onPointerLeave={handlePointerLeave}
       />
     </InteractiveFrame>
   );

@@ -195,7 +195,10 @@ $$
 
 ```interactive
 scene: ode-phase-field
+fallback: /images/ode-phase/ode-phase-pendulum-zh.svg
 ```
+
+*读图说明：横轴 $\theta$、纵轴 $\dot\theta$（即 $\omega$）都是状态变量，不是时间轴；相点路径表示状态随时间的演化，不是摆锤在空间中的运动轨迹。默认停在完整轨迹上：先看暖金起点 $(2.3,\,0)$ 与脚边的绿色局部箭头——此处 $\dot\theta=\omega=0$、$\dot\omega=-\mu\omega-\sin\theta<0$，箭头朝下；按「播放轨迹」或「单步」观察正向 Heun 轨迹如何处处贴着方向场箭头顺时针内旋、收向原点 $(0,0)$。蓝色虚线由反向积分得到，是反推近似，只作参考，不应视作精确的真实过去。拖动起点、点按图内任意位置或切换预设，可对比谐振子、鞍点与 Lotka–Volterra 的方向场。*
 
 ## 相空间的通用性
 

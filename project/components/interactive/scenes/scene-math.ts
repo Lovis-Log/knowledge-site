@@ -898,12 +898,15 @@ export function analyzeOde(id: OdePresetId, param: number): OdeAnalysis {
           summaryEn: "Undamped conservative pendulum: center at 0, saddles at ±π; energy E conserved",
         };
       }
+      const critical = Math.abs(param - 2) < 1e-9;
       const kind: OdeEquilibriumKind = param < 2 ? "spiral-sink" : "node-sink";
+      const regimeZh = critical ? "临界阻尼" : param < 2 ? "欠阻尼" : "过阻尼";
+      const regimeEn = critical ? "Critically damped" : param < 2 ? "Underdamped" : "Overdamped";
       return {
         kind,
         conserved: false,
-        summaryZh: `${param < 2 ? "欠阻尼" : "过阻尼"}：原点为${param < 2 ? "稳定螺旋汇" : "稳定结点"}，±π 为鞍点；dE/dt = −μω² < 0`,
-        summaryEn: `${param < 2 ? "Underdamped" : "Overdamped"}: ${param < 2 ? "stable spiral" : "stable node"} at 0, saddles at ±π; dE/dt = −μω² < 0`,
+        summaryZh: `${regimeZh}：原点为${param < 2 ? "稳定螺旋汇" : "稳定结点"}，±π 为鞍点；dE/dt = −μω² < 0`,
+        summaryEn: `${regimeEn}: ${param < 2 ? "stable spiral" : "stable node (non-rotating)"} at 0, saddles at ±π; dE/dt = −μω² < 0`,
       };
     }
     case "harmonic": {
@@ -915,12 +918,15 @@ export function analyzeOde(id: OdePresetId, param: number): OdeAnalysis {
           summaryEn: "Undamped SHM: center at origin with closed circular orbits; E = ½(x² + v²) conserved",
         };
       }
+      const critical = Math.abs(param - 2) < 1e-9;
       const kind: OdeEquilibriumKind = param < 2 ? "spiral-sink" : "node-sink";
+      const regimeZh = critical ? "临界阻尼" : param < 2 ? "欠阻尼" : "过阻尼";
+      const regimeEn = critical ? "Critically damped" : param < 2 ? "Underdamped" : "Overdamped";
       return {
         kind,
         conserved: false,
-        summaryZh: `${param < 2 ? "欠阻尼" : "过阻尼"}谐振：原点为${param < 2 ? "稳定螺旋汇" : "稳定结点"}，dE/dt = −μv² < 0`,
-        summaryEn: `${param < 2 ? "Underdamped" : "Overdamped"} oscillator: ${param < 2 ? "stable spiral" : "stable node"} at origin; dE/dt = −μv² < 0`,
+        summaryZh: `${regimeZh}谐振：原点为${param < 2 ? "稳定螺旋汇" : "稳定结点"}，dE/dt = −μv² < 0`,
+        summaryEn: `${regimeEn} oscillator: ${param < 2 ? "stable spiral" : "stable node (non-rotating)"} at origin; dE/dt = −μv² < 0`,
       };
     }
     case "saddle": {
