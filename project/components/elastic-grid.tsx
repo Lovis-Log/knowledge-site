@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
 type Ripple = { x: number; y: number; t0: number };
 
@@ -22,11 +23,17 @@ export function ElasticGrid({
   tone?: "auto" | "dark";
   contained?: boolean;
 }) {
+  const pathname = usePathname();
+  const suspended = !contained && pathname === "/";
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [active, setActive] = useState(false);
 
   useEffect(() => {
+    if (suspended) {
+      setActive(false);
+      return;
+    }
     const hoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -42,7 +49,7 @@ export function ElasticGrid({
       hoverQuery.removeEventListener("change", sync);
       motionQuery.removeEventListener("change", sync);
     };
-  }, []);
+  }, [suspended]);
 
   useEffect(() => {
     if (!active) return;

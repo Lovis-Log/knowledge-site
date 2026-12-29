@@ -17,10 +17,14 @@ import { annotationMarkdownLimit, annotationTitleLimit } from "@/lib/reading-ann
 import type { AnnotationExcerptPart } from "@/lib/reading-annotation-anchor";
 import { uiLabel, uiPlaceholder } from "@/lib/ui-language";
 import { AnnotationMarkdown, MathFormula } from "./markdown";
+import { AnnotationTitle, registerMathFormula } from "./annotation-title";
 import AnnotationEditor from "./annotation-editor";
 import { trackAnnotationSelection } from "./annotation-selection";
 import { UiText } from "./ui-text";
 import styles from "./reading-annotation-panel.module.css";
+
+registerMathFormula(MathFormula);
+export { AnnotationTitle };
 
 export type AnnotationPanelMode = "list" | "edit";
 export type AnnotationPanelStatus = "pending" | "conflict" | "error";
@@ -189,22 +193,6 @@ const SourceQuote = memo(function SourceQuote({ parts, excerpt }: { parts?: read
     if (part.kind === "inline-code") return <code key={index}>{part.text}</code>;
     return part.text;
   }) : excerpt?.trim() || "…"}</blockquote>;
-});
-
-export const AnnotationTitle = memo(function AnnotationTitle({ item }: { item: Pick<AnnotationPanelItem, "original" | "title" | "excerpt"> }) {
-  if (!item.title && item.original?.length) {
-    return item.original.map((part, i) => part.kind === "math"
-      ? <MathFormula key={i} tex={part.text} /> : part.text);
-  }
-  const title = item.title || item.excerpt.trim() || "…";
-  const pattern = /(?<!\\)(\${1,2})(.+?)\1|\\\((.+?)\\\)|\\\[(.+?)\\\]/g;
-  const parts = [];
-  let at = 0;
-  for (const match of title.matchAll(pattern)) {
-    parts.push(title.slice(at, match.index), <MathFormula key={match.index} tex={match[2] ?? match[3] ?? match[4]} />);
-    at = match.index + match[0].length;
-  }
-  return [...parts, title.slice(at)];
 });
 
 export function computeListAlignment({

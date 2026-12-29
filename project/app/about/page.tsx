@@ -1,5 +1,4 @@
 import { AboutTabs } from "@/components/changelog-view";
-import updates from "@/content/updates.json";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ReaderLink as Link } from "@/components/navigation-feedback";
@@ -32,40 +31,40 @@ export default function AboutPage() {
       <PageHeading kind="about" zh="关于这个网站" en="About this website" />
       <p className="page-lede"><UiText
         zh={`${site.name} 是 Lovis 的个人知识库，记录我在课堂、AI 实践和日常阅读中学到的东西，也方便日后复习和查找原文。`}
-        en={`${site.name} is Lovis’s personal knowledge base. It collects what I learn in class, through hands-on AI work, and through everyday reading, so I can revisit the ideas and find the originals later.`} /></p>
+        en={`${site.name} is Lovis’s personal knowledge base. It collects what I learn in class, through hands-on AI work, and through everyday reading, so I can revisit ideas and locate originals later.`} /></p>
     </header>
-    <div className="prose prose--page"><AboutTabs entries={updates}>
+    <div className="prose prose--page"><AboutTabs>
       <AboutSection zh="内容与来源" en="Notes and sources">
         <p><UiText
-          zh="书库分为校内课程、专业课程、AI Era 和精选收录。课程按讲次整理笔记、例题和作业，证明与解答可以折叠。五门校内核心课程还配有交互图解和前置知识链接。"
-          en="The library covers campus courses, online courses, AI Era, and selected reading. Course books group notes, examples, and homework by lecture. You can expand proofs and solutions. Five core campus courses also include interactive diagrams and links to prerequisites." /></p>
+          zh="书库分为校内课程、专业课程、AI Era 和精选收录四个大类。校内与专业课程按讲次整理课堂笔记、例题、作业与试卷解析，证明与解答默认折叠，并配有教学图解、前置知识链接与交互式实验画布；外刊精读提供逐段折叠译文、地道表达与术语知识卡片。"
+          en="The library spans Campus Courses, Courses, AI Era, and Selected Reading. Course books organize notes, examples, homework, and exams with collapsible proofs and solutions, diagrams, prerequisite links, and interactive canvases. Close-reading articles pair each English paragraph with a collapsible Chinese translation and saveable expression cards." /></p>
         <p><UiText
-          zh="其他内容按主题整理成书，直接收录的文章在目录中标为「原文」。每篇开头的「来源」链接到原文、视频或课件。部分笔记由 AI 辅助整理，引用或使用代码前请核对原始资料。"
-          en="Other books are organized by topic. Complete reprints are marked Original in the contents. Sources at the start of a chapter link to the article, video, or slides. AI helped prepare some notes. Check the original before citing a claim or using code." /></p>
+          zh="直接收录的文章在目录中标为「原文」，保持纯粹阅读体验。每篇开头的「来源」链接到原文、视频或课件。部分笔记由 AI 辅助整理，引用或使用代码前请核对原始资料。"
+          en="Complete reprints are marked Original in the contents for distraction-free reading. Sources at the start of each chapter link to the article, video, or slides. AI helped organize some notes; verify against the original before citing claims or reusing code." /></p>
       </AboutSection>
 
       <AboutSection zh="阅读与交流" en="Reading and discussion">
         <p><UiText
-          zh="书库顶部的「最近学习」可以接着读，也能查看完整阅读记录。按分类、领域或关键词找书，点书封翻开双页目录，或切换到「知识图谱」查看课程之间的联系。"
-          en="Pick up a book from Recent reading or open your full history. Find books by category, field, or keyword. Select a cover to preview the contents on a two-page spread, or explore connections in the Knowledge Graph." /></p>
+          zh="书库顶部的「最近学习」和「全部记录」方便续读与按书筛选历史；书架支持分类、领域与关键词搜索、3D 翻页双页目录预览，以及查看课程先修脉络的交互式知识图谱。"
+          en="Recent reading and All history at the top of the library let you pick up where you left off or filter past sessions. Browse shelves by section, discipline, or search, flip open a 3D two-page contents spread, or switch to the Knowledge Graph to trace prerequisites." /></p>
         <p><UiText
-          zh="校内课程分设「课程目录」和「作业目录」。从作业返回时，会直接回到「作业目录」。打开读过的章节，点「继续上次阅读」回到上次停下的位置。阅读时可以调整字号、切换主题和正文语言。点图放大后，手机用双指缩放，电脑用滚轮。长页面右下角的箭头可以回到顶部。"
-          en="Campus courses have separate course and homework tabs. Returning from an assignment opens the homework tab. Choose Resume reading to return to your saved position. Adjust text size, theme, or language as you read. Open an image and pinch or use the mouse wheel to zoom. The arrow at the bottom right takes you back to the top." /></p>
+          zh="校内课程分设「课程目录」「作业目录」和「试卷目录」，从作业或试卷返回时自动回到对应分组。阅读页支持一键展开或收起全部折叠块、切换主题、桌面端字号与双语对照、点击配图缩放浏览，以及右下角快速回顶。"
+          en="Campus courses separate Course, Homework, and Exam tabs and remember your tab when you return. Chapters offer one-click expand/collapse all, theme, desktop text size, bilingual switching, lightbox image zoom, and a quick back-to-top button." /></p>
         <p><UiText
-          zh="点五角星收藏书籍、文章或知识卡片。在头像菜单的「我的收藏」里，可以按分类展开查看。选中文字、代码或公式即可高亮或写批注，支持 Markdown、公式和代码。进度、高亮和批注随账号同步。"
-          en="Use the star to save a book, article, or knowledge card. Browse by category in My favorites from the account menu. Select prose, code, or equations to highlight or annotate them. Notes support Markdown, math, and code. Your progress, highlights, and annotations sync across devices." /></p>
+          zh="点五角星可收藏书籍、文章、知识卡片与独立题目；在「我的收藏」与「我的批注」里，均按大类、书籍与章节逐级折叠并支持全文搜索。选中文字、公式或代码即可高亮或写批注，桌面批注浮窗支持四边四角直接拖动缩放，支持 Markdown、公式与代码实时排版，全部数据随账号跨设备同步。"
+          en="Star books, articles, knowledge cards, or individual questions. Both My favorites and My annotations fold by category, book, and chapter with live search. Select text, equations, or code to highlight or annotate in a resizable floating panel supporting live Markdown, math, and code—synced across devices." /></p>
         <p><UiText
-          zh="「我的批注」按书分组，可以搜索、编辑、删除或跳回原文。想与其他读者讨论，可以在留言板发言。推荐资料或反馈问题，请用「投稿与反馈」。"
-          en="My annotations groups notes by book. Search, edit, delete, or jump to the original passage. Join the guestbook to talk with other readers, or use Submissions & feedback to recommend material or report a problem." /></p>
+          zh="想与其他读者交流，可以在「留言板」发言与回复；推荐资料或反馈问题，可使用顶栏的「投稿与反馈」。"
+          en="Join the guestbook to talk with other readers, or use Submissions & feedback in the header to suggest material or report an issue." /></p>
       </AboutSection>
 
       <AboutSection zh="账号与隐私" en="Accounts and privacy">
         <p><UiText
-          zh="新用户验证邮箱后即可注册。老用户先用原用户名和密码登录，绑定邮箱后改用邮箱和原密码登录。邮箱用于登录、身份验证、找回密码和账号管理。"
-          en="Verify your email to register. If you have an older account, sign in with your username and password to link an email. Then sign in with that address and your existing password. Your email is used for sign-in, verification, password recovery, and account management." /></p>
+          zh="通过邮箱验证码即可注册账号，使用邮箱和密码登录，忘记密码同样通过邮箱验证码重置。邮箱仅用于登录、身份验证、找回密码与账号管理。"
+          en="Register with an email verification code, sign in with your email and password, and reset your password via email code when needed. Your email is used strictly for sign-in, verification, password recovery, and account management." /></p>
         <p><UiText
-          zh="本站不会向其他读者公开你的邮箱，也不会出售或擅自披露你的个人信息。密码以加盐哈希保存。收藏和批注归个人账号，投稿和打赏捎信仅本人及管理员可见，留言向站内读者公开。注销会删除账号及个人数据，已独立发布的笔记保留。"
-          en="We do not show your email to other readers, sell your personal information, or disclose it without authorization. Passwords are stored as salted hashes. Favorites and annotations are private. Only you and administrators can see your submissions and donation messages. Guestbook posts are visible to readers. Deleting your account removes personal data and leaves independently published notes in place." /></p>
+          zh="本站不会向其他读者公开你的邮箱，也不会出售或擅自披露你的个人信息。密码以加盐哈希保存。收藏、进度、高亮和批注归个人私有，投稿和打赏捎信仅本人及管理员可见，留言向站内读者公开。注销会永久删除账号及个人数据，已独立发布的笔记保留。"
+          en="We never show your email to other readers, sell your personal information, or disclose it without authorization. Passwords are stored as salted hashes. Favorites, progress, highlights, and annotations are private. Only you and administrators can see your submissions and donation messages. Guestbook posts are visible to signed-in readers. Deleting your account permanently removes personal data while leaving independently published notes in place." /></p>
       </AboutSection>
 
       <AboutSection zh="技术架构" en="Built with">

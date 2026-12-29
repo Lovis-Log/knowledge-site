@@ -164,7 +164,12 @@ export function CampusFoldProvider({ children }: { children: ReactNode }) {
         observer.unobserve(target);
       }
     }, { rootMargin: "700px 0px" });
-    for (const box of document.querySelectorAll(".reading-main .fold-proof:has(.zoomable img)")) observer.observe(box);
+    const boxes = new Set<Element>();
+    for (const img of document.querySelectorAll(".reading-main .fold-proof .zoomable img")) {
+      const box = img.closest(".fold-proof");
+      if (box) boxes.add(box);
+    }
+    for (const box of boxes) observer.observe(box);
     return () => observer.disconnect();
   }, [summary.count]);
 

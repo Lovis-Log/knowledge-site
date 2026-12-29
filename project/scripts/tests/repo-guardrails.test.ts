@@ -1,0 +1,245 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { dirname, extname, join, relative, resolve } from "node:path";
+import { test } from "node:test";
+import { bookEnglish } from "../../lib/content-translations";
+
+const PROJECT_DIR = resolve(process.cwd());
+const REPO_ROOT = resolve(PROJECT_DIR, "..");
+const KNOWLEDGE_SITE = resolve(process.env.KNOWLEDGE_SITE_DIR || join(REPO_ROOT, "Knowledge Site"));
+
+function walkFiles(dir: string, ext: string): string[] {
+  if (!existsSync(dir)) return [];
+  const results: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) results.push(...walkFiles(full, ext));
+    else if (entry.isFile() && extname(entry.name).toLowerCase() === ext) results.push(full);
+  }
+  return results;
+}
+
+function githubSlug(heading: string): string {
+  return heading
+    .trim()
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[*_~]/g, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s_-]/gu, "")
+    .replace(/\s+/g, "-");
+}
+
+function collectHeadingSlugs(markdown: string): Set<string> {
+  const slugs = new Set<string>();
+  const counts = new Map<string, number>();
+  let inFence = false;
+  for (const line of markdown.split(/\r?\n/)) {
+    if (/^\s*(?:```|~~~)/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+    const match = /^#{1,6}\s+(.+?)\s*#*$/.exec(line);
+    if (!match) continue;
+    const base = githubSlug(match[1]);
+    const seen = counts.get(base) ?? 0;
+    counts.set(base, seen + 1);
+    slugs.add(seen === 0 ? base : `${base}-${seen}`);
+  }
+  return slugs;
+}
+
+function stripNonProse(markdown: string): string {
+  return markdown
+    .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "")
+    .replace(/```[\s\S]*?```/g, "")
+    .replace(/~~~[\s\S]*?~~~/g, "")
+    .replace(/\$\$[\s\S]*?\$\$/g, "")
+    .replace(/`[^`\n]+`/g, "")
+    .replace(/(?<!\\)\$(?!\s)[^$\n]+?(?<!\s)\$/g, "")
+    .replace(/\]\((?:[^()\\]|\\.)*\)/g, "]()")
+    .replace(/<[^>]+>/g, "");
+}
+
+// D-06: Governance single-source-of-truth budget & live relative link / anchor check.
+test("D-06: AGENTS.md stays under 10 KB and all governance doc relative links and anchors resolve", () => {
+  const agentsPath = join(REPO_ROOT, "AGENTS.md");
+  const agentsBytes = statSync(agentsPath).size;
+  assert.ok(agentsBytes < 10_240, `AGENTS.md is ${agentsBytes} bytes (limit < 10240)`);
+
+  const docs = [
+    join(REPO_ROOT, "AGENTS.md"),
+    join(REPO_ROOT, "README.md"),
+    join(KNOWLEDGE_SITE, "README.md"),
+    join(PROJECT_DIR, "README.md"),
+    join(PROJECT_DIR, "RELEASING.md"),
+    join(PROJECT_DIR, "backend", "README.md"),
+    join(PROJECT_DIR, "docs", "defect-ledger.md"),
+  ].filter(existsSync);
+
+  const headingCache = new Map<string, Set<string>>();
+  const headingsOf = (filePath: string) => {
+    let set = headingCache.get(filePath);
+    if (!set) {
+      set = collectHeadingSlugs(readFileSync(filePath, "utf8"));
+      headingCache.set(filePath, set);
+    }
+    return set;
+  };
+
+  const broken: string[] = [];
+  for (const doc of docs) {
+    const content = readFileSync(doc, "utf8").replace(/```[\s\S]*?```/g, "");
+    const relDoc = relative(REPO_ROOT, doc).replaceAll("\\", "/");
+    for (const match of content.matchAll(/\[[^\]]+\]\((<[^>]+>|[^)\s]+)\)/g)) {
+      const rawTarget = match[1].replace(/^<|>$/g, "");
+      if (/^(?:https?:|mailto:|file:|#)/i.test(rawTarget)) continue;
+      const [filePart, anchorPart] = rawTarget.split("#");
+      const decodedPath = decodeURIComponent(filePart);
+      const targetPath = resolve(dirname(doc), decodedPath);
+      if (!existsSync(targetPath)) {
+        broken.push(`${relDoc} -> missing path: ${rawTarget}`);
+        continue;
+      }
+      if (anchorPart && statSync(targetPath).isFile() && targetPath.endsWith(".md")) {
+        const expected = githubSlug(decodeURIComponent(anchorPart));
+        if (!headingsOf(targetPath).has(expected)) {
+          broken.push(`${relDoc} -> missing anchor #${anchorPart} in ${relative(REPO_ROOT, targetPath)}`);
+        }
+      }
+    }
+  }
+  assert.deepEqual(broken, [], `Broken governance links:\n${broken.join("\n")}`);
+});
+
+// D-03: Zero prohibited prose labels (教师解答/易错点) or unescaped fill-in-the-blank underscores.
+test("D-03: Knowledge Site prose has zero 教师* labels, 易错点 labels, or unescaped blank lines", () => {
+  const mdFiles = walkFiles(KNOWLEDGE_SITE, ".md").filter((f) => !f.endsWith("README.md"));
+  assert.ok(mdFiles.length > 0, "Expected Knowledge Site markdown files");
+  const violations: string[] = [];
+  for (const file of mdFiles) {
+    const rel = relative(REPO_ROOT, file).replaceAll("\\", "/");
+    const prose = stripNonProse(readFileSync(file, "utf8"));
+    if (/^>\s*\*\*(?:教师解答|教师解析|教师证明|教师答案)/m.test(prose)) {
+      violations.push(`${rel}: prohibited 教师* solution label`);
+    }
+    if (/^>\s*\*\*(?:易错点|易错提醒)/m.test(prose)) {
+      violations.push(`${rel}: prohibited 易错点/易错提醒 label (use 误区)`);
+    }
+    for (const line of prose.split(/\r?\n/)) {
+      if (/^\s*_{3,}\s*$/.test(line)) continue;
+      if (/(?<!\\)_{4,}/.test(line)) {
+        violations.push(`${rel}: unescaped ____ blank -> ${line.trim().slice(0, 80)}`);
+        break;
+      }
+    }
+  }
+  assert.deepEqual(violations, [], `D-03 prose violations:\n${violations.join("\n")}`);
+});
+
+// D-02: Any new SVG outside the legacy allowlist must pass check-svg-math-layout.py --new-spec.
+test("D-02: All new teaching SVGs outside svg-legacy-allowlist.json pass --new-spec check", () => {
+  const allowlistPath = join(PROJECT_DIR, "scripts", "svg-legacy-allowlist.json");
+  assert.ok(existsSync(allowlistPath), "Missing scripts/svg-legacy-allowlist.json");
+  const parsed = JSON.parse(readFileSync(allowlistPath, "utf8")) as { files: string[] };
+  const allowlist = new Set(parsed.files.map((p) => p.replaceAll("\\", "/")));
+  assert.ok(allowlist.size > 0, "Expected legacy SVG entries in allowlist");
+
+  const publicDir = join(PROJECT_DIR, "public");
+  const svgs = [
+    ...walkFiles(join(publicDir, "images"), ".svg"),
+    ...walkFiles(join(publicDir, "course-materials"), ".svg"),
+  ];
+  const newSvgs = svgs.filter((file) => !allowlist.has(relative(publicDir, file).replaceAll("\\", "/")));
+  if (newSvgs.length > 0) {
+    const checker = join(PROJECT_DIR, "scripts", "check-svg-math-layout.py");
+    assert.ok(existsSync(checker), "Missing scripts/check-svg-math-layout.py");
+    execFileSync("python", ["-X", "utf8", checker, "--new-spec", "--files", ...newSvgs], {
+      cwd: REPO_ROOT,
+      stdio: "pipe",
+    });
+  }
+});
+
+// D-08: Anti-AI copy, campus book descriptions without hardcoded counts, and pure email auth UI.
+test("D-08: Campus descriptions omit hardcoded counts and auth UI omits legacy username/bind flows", () => {
+  const zhCountPattern = /[一二三四五六七八九十两百千\d]+\s*(?:章|讲|份作业|份课件|套(?:笔试|期末)?卷|个学年|次期末|组期末|道题)/;
+  const enCountPattern = /\b(?:eleven|ten|nine|eight|seven|six|five|four|three|two|\d+)\s+(?:chapters?|sets?|assignments?|problems?|exams?|papers?|years?)\b/i;
+
+  const campusDir = join(KNOWLEDGE_SITE, "校内课程");
+  const campusBooks = walkFiles(campusDir, ".md").filter((f) => f.endsWith("_book.md"));
+  assert.ok(campusBooks.length >= 6, `Expected >=6 campus _book.md files, got ${campusBooks.length}`);
+  for (const file of campusBooks) {
+    const content = readFileSync(file, "utf8");
+    const rel = relative(REPO_ROOT, file).replaceAll("\\", "/");
+    for (const field of ["description", "longDescription"]) {
+      const m = new RegExp(`^${field}:\\s*(.+)$`, "m").exec(content);
+      if (m) {
+        assert.doesNotMatch(m[1], zhCountPattern, `${rel} ${field} should not hardcode counts: ${m[1]}`);
+      }
+    }
+  }
+  for (const [slug, entry] of Object.entries(bookEnglish)) {
+    if (!slug.startsWith("campus-")) continue;
+    assert.doesNotMatch(entry.description, enCountPattern, `bookEnglish.${slug}.description should not hardcode counts`);
+    assert.doesNotMatch(entry.longDescription, enCountPattern, `bookEnglish.${slug}.longDescription should not hardcode counts`);
+  }
+
+  const authFlow = readFileSync(join(PROJECT_DIR, "components", "landing", "auth-flow.tsx"), "utf8");
+  assert.doesNotMatch(authFlow, /使用旧用户名登录|useLegacy|authSub|legacyRow/);
+
+  const settings = readFileSync(join(PROJECT_DIR, "components", "account-settings.tsx"), "utf8");
+  assert.doesNotMatch(settings, /bindEmail|绑定邮箱|data-bind-only|EmailCodeFields/);
+
+  const globalsCss = readFileSync(join(PROJECT_DIR, "app", "globals.css"), "utf8");
+  assert.doesNotMatch(globalsCss, /data-bind-only/);
+  assert.match(globalsCss, /:where\(html\[data-ui-lang="zh"\]\)\s+\.about-section/);
+});
+
+// D-09: Static module boundaries & post-build route payload guardrails.
+test("D-09: Heavy modules stay decoupled from Library, Book, Chapter, Annotations, and About routes", () => {
+  const read = (...parts: string[]) => readFileSync(join(PROJECT_DIR, ...parts), "utf8");
+  for (const file of ["book-spread-dialog.tsx", "book-view.tsx", "chapter-view.tsx"]) {
+    const src = read("components", file);
+    assert.doesNotMatch(src, /from\s+["'](?:\.\/|@\/components\/)favorites["']/, `${file} must import FavoriteButton from favorite-button.tsx, not favorites.tsx`);
+    assert.doesNotMatch(src, /from\s+["'](?:\.\/|@\/components\/)markdown["']/, `${file} must not eagerly import client markdown.tsx`);
+  }
+  const annotationsSrc = read("components", "annotations.tsx");
+  assert.doesNotMatch(
+    annotationsSrc,
+    /^\s*import\s+[^;]*from\s+["'](?:\.\/|@\/components\/)reading-annotation-panel["']/m,
+    "annotations.tsx must dynamically import reading-annotation-panel.tsx so CodeMirror stays off initial load",
+  );
+  const chapterPageSrc = read("app", "books", "[book]", "[chapter]", "page.tsx");
+  assert.doesNotMatch(chapterPageSrc, /from\s+["'](?:\.\/|@\/components\/)markdown["']/, "chapter page.tsx must use server-markdown.tsx, not client markdown.tsx");
+  const aboutSrc = read("app", "about", "page.tsx");
+  assert.doesNotMatch(aboutSrc, /updates\.json/, "app/about/page.tsx must not statically bundle updates.json");
+
+  // Post-build payload budgets (checked whenever out/ exists, e.g., during release:check).
+  const outAbout = join(PROJECT_DIR, "out", "about", "index.html");
+  if (existsSync(outAbout)) {
+    const aboutSize = statSync(outAbout).size;
+    assert.ok(aboutSize < 60_000, `out/about/index.html is ${aboutSize} bytes (budget < 60 KB; updates.json must stay lazy)`);
+  }
+  const routeJsBytes = (htmlPath: string) => {
+    const html = readFileSync(htmlPath, "utf8");
+    const scripts = [...new Set([...html.matchAll(/src="(\/_next\/static\/chunks\/[^"]+\.js)"/g)].map((m) => m[1]))];
+    return scripts.reduce((sum, script) => {
+      const full = join(PROJECT_DIR, "out", script.replace(/^\//, ""));
+      return sum + (existsSync(full) ? statSync(full).size : 0);
+    }, 0);
+  };
+  for (const [label, rel, maxBytes] of [
+    ["/library/", join("library", "index.html"), 850_000],
+    ["/favorites/", join("favorites", "index.html"), 800_000],
+    ["/annotations/", join("annotations", "index.html"), 800_000],
+  ] as const) {
+    const full = join(PROJECT_DIR, "out", rel);
+    if (existsSync(full)) {
+      const bytes = routeJsBytes(full);
+      assert.ok(bytes < maxBytes, `${label} initial JS bundle is ${bytes} bytes (budget < ${maxBytes})`);
+    }
+  }
+});

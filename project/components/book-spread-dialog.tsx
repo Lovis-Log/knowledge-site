@@ -19,7 +19,7 @@ import type { Book, Chapter } from "@/content/types";
 import type { ReadingState } from "@/lib/reading-state-types";
 import { useContent } from "@/content/client";
 import { BookCover } from "@/components/book-cover";
-import { FavoriteButton } from "@/components/favorites";
+import { FavoriteButton } from "@/components/favorite-button";
 import { ReaderLink as Link, startNavigation } from "@/components/navigation-feedback";
 import { UiCount, UiText } from "@/components/ui-text";
 import { bookTitle } from "@/lib/book-titles";

@@ -18,8 +18,8 @@ const views = {
 };
 
 const statuses: Record<string, { zh: string; en: string }> = {
-  pending: { zh: "原账号申请仍在等待审核。", en: "Your previous application is awaiting review." },
-  rejected: { zh: "原账号申请未通过审核。", en: "Your previous application was declined." },
+  pending: { zh: "账号申请仍在等待审核。", en: "Your application is awaiting review." },
+  rejected: { zh: "账号申请未通过审核。", en: "Your application was declined." },
   disabled: { zh: "账号已被禁用，请联系管理员。", en: "Your account is disabled. Contact the administrator." },
 };
 
@@ -43,9 +43,8 @@ export function AuthFlow({ view, next, standalone = false }: {
   standalone?: boolean;
 }) {
   const [mode, setMode] = useState(view);
-  const [legacy, setLegacy] = useState(false);
   const [email, setEmail] = useState("");
-  const [notice, setNotice] = useState<"register" | "reset-password" | "linked" | null>(null);
+  const [notice, setNotice] = useState<"register" | "reset-password" | null>(null);
   const [accountStatus, setAccountStatus] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -80,7 +79,6 @@ export function AuthFlow({ view, next, standalone = false }: {
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
     setCurrentNext(next ?? query.get("next") ?? undefined);
-    if (view === "login" && query.get("email-linked") === "1") setNotice("linked");
     const resume = (event: PageTransitionEvent) => {
       if (event.persisted) { submitting.current = false; setBusy(false); }
     };
@@ -116,21 +114,21 @@ export function AuthFlow({ view, next, standalone = false }: {
       animation.cancel();
       clear();
     };
-  }, [mode, legacy]);
+  }, [mode]);
 
   useEffect(() => {
     const intent = focusIntentRef.current;
     focusIntentRef.current = null;
     if (!intent) return;
     if (intent === "input") {
-      const input = formRef.current?.querySelector<HTMLInputElement>('input[name="username"], input[name="email"]');
+      const input = formRef.current?.querySelector<HTMLInputElement>('input[name="email"]');
       if (input) {
         input.focus({ preventScroll: true });
         return;
       }
     }
     headingRef.current?.focus({ preventScroll: true });
-  }, [mode, legacy]);
+  }, [mode]);
 
   function captureStageHeight() {
     // Read before cancelling so a second switch starts at the visible height.
@@ -144,18 +142,6 @@ export function AuthFlow({ view, next, standalone = false }: {
     focusIntentRef.current = "heading";
     clearCooldown();
     setMode(target);
-    setLegacy(false);
-    setError("");
-    setAccountStatus("");
-    setNotice(null);
-    setTransitionKey((count) => count + 1);
-  }
-
-  function toggleLegacy() {
-    captureStageHeight();
-    focusIntentRef.current = "input";
-    clearCooldown();
-    setLegacy((current) => !current);
     setError("");
     setAccountStatus("");
     setNotice(null);
@@ -179,8 +165,7 @@ export function AuthFlow({ view, next, standalone = false }: {
     try {
       await api(`/api/auth/${mode}`, "POST", values);
       if (login) {
-        const target = safeNext(currentNext ?? null);
-        navigateDocument(legacy ? "/settings/" : target);
+        navigateDocument(safeNext(currentNext ?? null));
         leaving = true;
       } else {
         go("login");
@@ -205,38 +190,31 @@ export function AuthFlow({ view, next, standalone = false }: {
 
   return <div className={standalone ? `${styles.authPane} ${styles.authPanePage}` : styles.authPane}>
     <div ref={stageRef} className={styles.authStage}>
-      <div key={`${mode}-${legacy}`} className={styles.authView} data-switching={transitionKey > 0 ? "true" : undefined}>
+      <div key={mode} className={styles.authView} data-switching={transitionKey > 0 ? "true" : undefined}>
         <Heading ref={headingRef} className={styles.authTitle} id="authHeading" tabIndex={-1}>
           <UiText zh={selected.zh} en={selected.en} />
         </Heading>
-        <p className={styles.authSub}>
-          {login ? <UiText zh={legacy ? "登录系统已升级。请先用原用户名和密码登录，再绑定邮箱。" : "登录书库，继续阅读，查看你的笔记与批注。"}
-            en={legacy ? "We’ve upgraded sign-in. Use your original username and password, then link an email." : "Sign in to the library to keep reading and view your notes and annotations."} /> :
-            reset ? <UiText zh="输入账号已绑定的邮箱，通过验证码重设密码。"
-              en="Enter the email linked to your account to reset your password with a verification code." /> :
-              <UiText zh="使用邮箱注册，保存你的阅读进度、高亮与批注。"
-                en="Sign up with your email to save your reading progress, highlights, and annotations." />}
-        </p>
         {error && <p className={styles.formError} role="alert">{error}</p>}
         {login && remaining > 0 && <p className={styles.formError}>
           <UiText zh={`此账号或网络的登录尝试过多，请在 ${remaining} 秒后重试。`}
             en={`Too many sign-in attempts for this account or network. Try again in ${remaining}s.`} />
         </p>}
         {statuses[accountStatus] && <p className={styles.formError} role="alert"><UiText {...statuses[accountStatus]} /></p>}
-        {notice && <p className={styles.formNotice} role="status">{notice === "linked" ? <UiText zh="邮箱已绑定，请用邮箱和原密码登录。" en="Email linked. Sign in with it and your existing password." /> :
+        {notice && <p className={styles.formNotice} role="status">
           <UiText zh={notice === "register" ? "注册成功，请登录。" : "密码已重置，请重新登录。"}
-            en={notice === "register" ? "Account created. Sign in to continue." : "Password reset. Sign in with your new password."} />}</p>}
+            en={notice === "register" ? "Account created. Sign in to continue." : "Password reset. Sign in with your new password."} />
+        </p>}
         <form ref={formRef} onSubmit={submit} method="post" autoComplete="on">
-          {login && !legacy && <div className={styles.field}>
+          {login && <div className={styles.field}>
             <label htmlFor="lm-email"><UiText zh="邮箱" en="Email" /></label>
             <input id="lm-email" name="email" type="email" required maxLength={254} defaultValue={email} autoComplete="username"
               onChange={clearCooldown} autoCapitalize="none" spellCheck={false} />
           </div>}
           {!login && <EmailCodeFields purpose={reset ? "reset" : "register"} defaultEmail={email} fieldClassName={styles.field} disabled={busy} />}
-          {(login && legacy || mode === "register") && <div className={styles.field}>
+          {mode === "register" && <div className={styles.field}>
             <label htmlFor="lm-username"><UiText zh="用户名" en="Username" /></label>
             <input id="lm-username" name="username" required minLength={3} maxLength={32} pattern="[a-zA-Z0-9_]{3,32}"
-              onChange={clearCooldown} autoComplete={login ? "username" : "off"} autoCapitalize="none" spellCheck={false} />
+              onChange={clearCooldown} autoComplete="off" autoCapitalize="none" spellCheck={false} />
           </div>}
           <div className={styles.field}>
             <label htmlFor="lm-password"><UiText zh={reset ? "新密码" : "密码"} en={reset ? "New password" : "Password"} /></label>
@@ -261,11 +239,6 @@ export function AuthFlow({ view, next, standalone = false }: {
               {modeLink("reset-password", { zh: "忘记密码？", en: "Forgot password?" }, styles.switchSecondary)}
             </> : modeLink("login", { zh: "返回登录", en: "Back to sign in" }, styles.switchPrimary)}
           </div>
-          {login && <div className={styles.legacyRow}>
-            <button type="button" className={styles.switchSubtle} disabled={busy} onClick={toggleLegacy}>
-              <UiText zh={legacy ? "使用邮箱登录" : "使用旧用户名登录"} en={legacy ? "Sign in with email" : "Sign in with a legacy username"} />
-            </button>
-          </div>}
         </div>
       </div>
     </div>

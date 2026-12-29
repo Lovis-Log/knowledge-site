@@ -104,11 +104,10 @@ test("the standalone login page reuses the modal form and keeps registration and
     assert.deepEqual(hrefs.map(href => href?.split("?")[0]), ["/register/", "/reset-password/"]);
     assert.match(document.querySelector(".authPane")!.textContent!, /注册账号/);
     assert.match(document.querySelector(".authPane")!.textContent!, /Forgot password/);
+    assert.equal(document.querySelector(".authSub"), null, "filler auth subtitle should stay removed");
     const legacy = [...document.querySelectorAll('button[type="button"]')].find(button => button.textContent?.includes("使用旧用户名登录"));
-    assert.ok(legacy);
-    await act(async () => (legacy as unknown as HTMLElement).click());
-    assert.ok(document.querySelector('input[name="username"]'));
-    assert.equal(document.querySelector('input[name="email"]'), null);
+    assert.equal(legacy, undefined, "legacy username sign-in button should stay removed");
+    assert.equal(document.querySelector('input[name="username"]'), null);
   });
 });
 

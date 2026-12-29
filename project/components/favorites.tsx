@@ -14,19 +14,21 @@ import {
   subscribeFavoriteCardsSync,
 } from "@/lib/favorite-cards-client";
 import { uiLabel, uiPlaceholder } from "@/lib/ui-language";
-import { InlineMarkdown } from "./markdown";
-import { DestinationIcon, PageHeading } from "./page-heading";
+import { FavoriteButton, Star } from "./favorite-button";
+import { LazyInlineMarkdown, warmMarkdownModule } from "./lazy-markdown";
+import { PageHeading } from "./page-heading";
 import { BookCover3D, groupLibrary, LibraryGroup, type Shelf } from "./personal-library";
 import styles from "./personal-library.module.css";
 import local from "./favorites.module.css";
 import { SavedKnowledgeCard } from "./favorite-card-content";
 import { normalizeQuestionResponse, QuestionReview, type QuestionResponse } from "./question-review";
 import { RocketLoader } from "./rocket-loader";
-import { isAuthError, SessionRecovery, toError } from "./session-recovery";
+import { isAuthError, isNotFoundError, SessionRecovery, toError } from "./session-recovery";
 import { UiText } from "./ui-text";
 
-type FilterKind = "all" | "books" | "articles" | "cards" | "questions";
+export { FavoriteButton };
 
+type FilterKind = "all" | "books" | "articles" | "cards" | "questions";
 
 function isQuestionKind(kind: string): boolean {
   return kind === "example" || kind === "question";
@@ -52,113 +54,52 @@ type LibraryEntry =
   | { kind: "favorite"; book: string; item: Favorite }
   | { kind: "card"; book: string; item: FavoriteCardItem };
 
-export function FavoriteButton({ book, chapter = "" }: Target) {
-  return <FavoriteToggle key={book + "/" + chapter} book={book} chapter={chapter} />;
-}
+type ChapterBucket = {
+  chapter: string;
+  title: { zh: string; en: string } | null;
+  savedArticle?: Favorite;
+  cards: FavoriteCardItem[];
+};
 
-function FavoriteToggle({ book, chapter }: Required<Target>) {
-  const [saved, setSaved] = useState<boolean | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<Error | null>(null);
-  const [authExpired, setAuthExpired] = useState(false);
-  const [attempt, retry] = useState(0);
-  const writing = useRef(false);
-
-  useEffect(() => {
-    let active = true;
-    const query = new URLSearchParams({ book, chapter });
-    api<{ saved: boolean }>("/api/favorites/status?" + query)
-      .then((value) => {
-        if (!active) return;
-        setSaved(value.saved);
-        setError(null);
-        setAuthExpired(false);
-      })
-      .catch((caught: unknown) => {
-        if (!active) return;
-        setError(toError(caught));
-        setAuthExpired(isAuthError(caught));
-      });
-    return () => { active = false; };
-  }, [book, chapter, attempt]);
-
-  function retryStatus() {
-    setError(null);
-    setAuthExpired(false);
-    retry(attempt + 1);
-  }
-
-  async function toggle() {
-    if (saved === null || writing.current || authExpired) return;
-    writing.current = true;
-    const next = !saved;
-    setBusy(true);
-    setError(null);
-    setAuthExpired(false);
-    setSaved(next);
-    try {
-      await api("/api/favorites", "POST", { book, chapter, saved: next });
-    } catch (caught: unknown) {
-      setSaved(!next);
-      setError(toError(caught));
-      setAuthExpired(isAuthError(caught));
-    } finally {
-      writing.current = false;
-      setBusy(false);
+function groupBookChapters(
+  savedArticles: readonly Favorite[],
+  volumeCards: readonly FavoriteCardItem[],
+  book?: Book,
+): ChapterBucket[] {
+  const buckets = new Map<string, ChapterBucket>();
+  const ensure = (chapter: string, title: { zh: string; en: string } | null) => {
+    let bucket = buckets.get(chapter);
+    if (!bucket) {
+      bucket = { chapter, title, cards: [] };
+      buckets.set(chapter, bucket);
+    } else if (!bucket.title && title) {
+      bucket.title = title;
     }
+    return bucket;
+  };
+
+  for (const article of savedArticles) {
+    const bucket = ensure(article.chapter, article.title);
+    bucket.savedArticle = article;
+  }
+  for (const card of volumeCards) {
+    const bucket = ensure(card.chapter, card.chapterTitle);
+    bucket.cards.push(card);
   }
 
-  return (
-    <div className="favorite-control">
-      <Star
-        saved={saved}
-        busy={busy}
-        disabled={authExpired || (saved === null && !error)}
-        retry={saved === null && !!error}
-        onClick={saved === null ? retryStatus : toggle}
-      />
-      {error && !authExpired && <small role="alert">{error.message}</small>}
-      {authExpired && <SessionRecovery error={error?.message} onRetry={retryStatus} />}
-    </div>
-  );
-}
-
-function Star({
-  saved,
-  busy,
-  disabled,
-  retry,
-  labelZh,
-  labelEn,
-  onClick,
-}: {
-  saved: boolean | null;
-  busy: boolean;
-  disabled: boolean;
-  retry?: boolean;
-  labelZh?: string;
-  labelEn?: string;
-  onClick: () => void;
-}) {
-  const accessible = retry
-    ? uiLabel("重试", "Retry")
-    : saved
-      ? uiLabel(labelZh ?? "取消收藏", labelEn ?? "Remove from favorites")
-      : uiLabel("收藏", "Add to favorites");
-  return (
-    <button
-      type="button"
-      data-flat-control=""
-      className={styles.star}
-      aria-pressed={saved ?? undefined}
-      aria-busy={busy}
-      disabled={busy || disabled}
-      onClick={onClick}
-      {...accessible}
-    >
-      <DestinationIcon kind="favorites" />
-    </button>
-  );
+  const order = new Map(book?.chapters.map((ch, idx) => [ch.slug, idx] as const) ?? []);
+  const entries = [...buckets.values()];
+  if (order.size > 0) {
+    entries.sort((a, b) => {
+      const ia = order.get(a.chapter);
+      const ib = order.get(b.chapter);
+      if (ia !== undefined && ib !== undefined) return ia - ib;
+      if (ia !== undefined) return -1;
+      if (ib !== undefined) return 1;
+      return 0;
+    });
+  }
+  return entries;
 }
 
 function useFavoriteFold({
@@ -313,6 +254,70 @@ function FavoriteBookFold({
   );
 }
 
+function FavoriteChapterFold({
+  heading,
+  action,
+  defaultOpen = false,
+  forceOpen,
+  collapseSignal,
+  expandSignal,
+  onOpenChange,
+  onWarm,
+  children,
+}: {
+  heading: ReactNode;
+  action?: ReactNode;
+  defaultOpen?: boolean;
+  forceOpen?: boolean;
+  collapseSignal?: number;
+  expandSignal?: number;
+  onOpenChange?: (open: boolean) => void;
+  onWarm?: () => void;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useFavoriteFold({
+    defaultOpen,
+    forceOpen,
+    collapseSignal,
+    expandSignal,
+    onOpenChange,
+  });
+  const toggle = () => {
+    if (!open) onWarm?.();
+    setOpen((prev) => !prev);
+  };
+
+  return (
+    <div className={styles.fold} data-level={4}>
+      <div
+        className={local.chapterFoldHead}
+        onPointerEnter={onWarm}
+        onPointerDown={onWarm}
+      >
+        <div role="heading" aria-level={4} className={local.chapterHeadingSlot}>
+          <button
+            className={styles.disclosure}
+            type="button"
+            data-flat-control=""
+            aria-expanded={open}
+            onFocus={onWarm}
+            onClick={toggle}
+          >
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <path d="m5 2 6 6-6 6" />
+            </svg>
+            <span>{heading}</span>
+          </button>
+        </div>
+        {action && <div className={local.chapterFoldActions}>{action}</div>}
+      </div>
+      <div className={styles.reveal} inert={!open} data-open={open}>
+        <div>{children}</div>
+      </div>
+    </div>
+  );
+}
+
 export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
   const [filter, setFilter] = useState<FilterKind>("all");
   const [bookFilter, setBookFilter] = useState<string>("all");
@@ -347,11 +352,12 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
     const key = `${acct}\u0000${book}\u0000${chapter}`;
     const cached = chapterCache.current.get(key);
     if (cached) return cached;
-    const request = api<Chapter>(
-      `/api/content/chapters/${encodeURIComponent(book)}/${encodeURIComponent(chapter)}`,
-    )
-      .then(async (data) => {
-        const { indexFavoriteCardContents } = await import("@/lib/favorite-card-content");
+    const request = Promise.all([
+      api<Chapter>(`/api/content/chapters/${encodeURIComponent(book)}/${encodeURIComponent(chapter)}`),
+      import("@/lib/favorite-card-content"),
+      warmMarkdownModule(),
+    ])
+      .then(([data, { indexFavoriteCardContents }]) => {
         const indexed = indexFavoriteCardContents(data, book);
         if (chapterCache.current.get(key) === request) {
           resolvedChapterCache.current.set(key, indexed);
@@ -360,7 +366,7 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
         return indexed;
       })
       .catch((caught: unknown) => {
-        if (chapterCache.current.get(key) === request) {
+        if (chapterCache.current.get(key) === request && !isNotFoundError(caught)) {
           chapterCache.current.delete(key);
         }
         throw caught;
@@ -373,8 +379,11 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
     const cached = questionCache.current.get(key);
     if (cached) return cached;
     const params = new URLSearchParams({ book, chapter, key: cardKey, account: acct });
-    const request = api<QuestionResponse>(`/api/question?${params.toString()}`)
-      .then((raw) => {
+    const request = Promise.all([
+      api<QuestionResponse>(`/api/question?${params.toString()}`),
+      warmMarkdownModule(),
+    ])
+      .then(([raw]) => {
         const normalized = normalizeQuestionResponse(raw);
         if (questionCache.current.get(key) === request) {
           resolvedQuestionCache.current.set(key, normalized);
@@ -391,10 +400,24 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
     questionCache.current.set(key, request);
     return request;
   }, []);
-  const warmBookCards = useCallback((acct: string | null, volumeCards: ReadonlyArray<Extract<LibraryEntry, { kind: "card" }>>) => {
+  const warmChapterCards = useCallback((acct: string | null, chapterCards: ReadonlyArray<FavoriteCardItem>) => {
+    if (!acct) return;
+    const hasKnowledgeCard = chapterCards.some((card) => card.available && !isQuestionKind(card.cardKind));
+    if (!hasKnowledgeCard) {
+      if (chapterCards.some((card) => card.available)) void warmMarkdownModule().catch(() => {});
+      return;
+    }
+    const first = chapterCards.find((card) => card.available && !isQuestionKind(card.cardKind));
+    if (first) {
+      void loadCardContents(acct, first.book, first.chapter).catch(() => {
+        /* Handled cleanly when the card renders. */
+      });
+    }
+  }, [loadCardContents]);
+  const warmBookCards = useCallback((acct: string | null, volumeCards: ReadonlyArray<FavoriteCardItem>) => {
     if (!acct) return;
     const seenChapters = new Set<string>();
-    for (const { item: card } of volumeCards) {
+    for (const card of volumeCards) {
       if (!card.available || isQuestionKind(card.cardKind)) continue;
       const chapterKey = `${card.book}\u0000${card.chapter}`;
       if (seenChapters.has(chapterKey)) continue;
@@ -402,6 +425,7 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
       void loadCardContents(acct, card.book, card.chapter).catch(() => {
         /* Handled cleanly when the card renders. */
       });
+      if (seenChapters.size >= 3) break;
     }
   }, [loadCardContents]);
 
@@ -482,7 +506,7 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
   );
 
   // Warm the card parser and up to 4 chapters on real-browser idle so expanding
-  // a book renders full colored cards without waiting on chunk/network round trips.
+  // a chapter renders full colored cards without waiting on chunk/network round trips.
   useEffect(() => {
     if (!account || !knowledgeCards.length) return;
     if (typeof window === "undefined" || typeof window.requestIdleCallback !== "function") return;
@@ -490,6 +514,7 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
     const idleId = window.requestIdleCallback(() => {
       if (cancelled) return;
       void import("@/lib/favorite-card-content").catch(() => {});
+      void warmMarkdownModule().catch(() => {});
       const seen = new Set<string>();
       for (const card of knowledgeCards) {
         if (!card.available) continue;
@@ -811,187 +836,250 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
             {groups.map(({ slug, label, books }, groupIndex) => {
               const groupCount = [...books.values()].reduce((sum, entry) => sum + entry.items.length, 0);
               return (
-              <LibraryGroup
-                key={slug}
-                label={label}
-                count={groupCount}
-                defaultOpen={true}
-                forceOpen={searching}
-                expandSignal={expandSignal}
-              >
-                {[...books].map(([key, { book, items: entries }], bookIndex) => {
-                  const favorites = entries.filter(
-                    (entry): entry is Extract<LibraryEntry, { kind: "favorite" }> => entry.kind === "favorite",
-                  );
-                  const volumeCards = entries.filter(
-                    (entry): entry is Extract<LibraryEntry, { kind: "card" }> => entry.kind === "card",
-                  );
-                  const savedBook = favorites.find((entry) => !entry.item.chapter)?.item;
-                  const savedArticles = favorites.filter((entry) => entry.item.chapter).map((entry) => entry.item);
-                  const articleCount = savedArticles.length;
-                  const cardCount = volumeCards.length;
-                  const bookKey = `book:${key}`;
-                  const bookOpen = openKeys.has(bookKey);
+                <LibraryGroup
+                  key={slug}
+                  label={label}
+                  count={groupCount}
+                  defaultOpen={true}
+                  forceOpen={searching}
+                  expandSignal={expandSignal}
+                >
+                  {[...books].map(([key, { book, items: entries }], bookIndex) => {
+                    const favorites = entries.filter(
+                      (entry): entry is Extract<LibraryEntry, { kind: "favorite" }> => entry.kind === "favorite",
+                    );
+                    const volumeCards = entries
+                      .filter((entry): entry is Extract<LibraryEntry, { kind: "card" }> => entry.kind === "card")
+                      .map((entry) => entry.item);
+                    const savedBook = favorites.find((entry) => !entry.item.chapter)?.item;
+                    const savedArticles = favorites.filter((entry) => entry.item.chapter).map((entry) => entry.item);
+                    const chapterBuckets = groupBookChapters(savedArticles, volumeCards, book);
+                    const volumeQuestionCount = volumeCards.filter((card) => isQuestionKind(card.cardKind)).length;
+                    const volumeKnowledgeCount = volumeCards.length - volumeQuestionCount;
+                    const bookKey = `book:${key}`;
+                    const bookOpen = openKeys.has(bookKey);
 
-                  return (
-                    <FavoriteBookFold
-                      key={key}
-                      book={book}
-                      slug={key}
-                      eager={groupIndex === 0 && bookIndex < 4}
-                      defaultOpen={false}
-                      forceOpen={searching}
-                      collapseSignal={collapseSignal}
-                      expandSignal={expandSignal}
-                      onOpenChange={(open) => reportOpen(bookKey, open)}
-                      onWarm={() => warmBookCards(account, volumeCards)}
-                      action={savedBook && starFavorite(savedBook)}
-                      meta={
-                        <UiText
-                          zh={`${articleCount} 篇文章 · ${cardCount} 张卡片`}
-                          en={`${articleCount} ${articleCount === 1 ? "article" : "articles"} · ${cardCount} ${cardCount === 1 ? "card" : "cards"}`}
-                        />
-                      }
-                    >
-                      {savedBook && (
-                        <div className={`${styles.row} ${styles.articleRow}`} key="book">
-                          <div className={styles.articleMain}>
-                            <span className={styles.typeTag}><UiText zh="书籍" en="Book" /></span>
-                            {savedBook.href && savedBook.title ? (
-                              <Link prefetch={false} href={savedBook.href} className={styles.articleLink}>
-                                <UiText {...savedBook.title} />
-                              </Link>
-                            ) : (
-                              <span className={styles.articleUnavailable}>
-                                <UiText zh="内容已下架" en="Content unavailable" />
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                      )}
-                      {savedArticles.map((item) => (
-                        <div className={`${styles.row} ${styles.articleRow}`} key={`art:${item.chapter}`}>
-                          <div className={styles.articleMain}>
-                            <span className={styles.typeTag}><UiText zh="文章" en="Article" /></span>
-                            {item.href && item.title ? (
-                              <Link prefetch={false} href={item.href} className={styles.articleLink}>
-                                <UiText {...item.title} />
-                              </Link>
-                            ) : (
-                              <span className={styles.articleUnavailable}>
-                                <UiText zh="内容已下架" en="Content unavailable" /> · {item.chapter}
-                              </span>
-                            )}
-                          </div>
-                          {starFavorite(item)}
-                        </div>
-                      ))}
-                      {volumeCards.length > 0 && (
-                        <div className={styles.savedCardList}>
-                          {volumeCards.map(({ item: card }) => {
-                            const isQuestion = isQuestionKind(card.cardKind);
-                            const kindLabel = cardKindLabel(card.cardKind);
-                            const cardKeyId = cardCompositeKey(card.book, card.chapter, card.cardKey);
-                            const showExcerpt = Boolean(card.excerpt && card.excerpt !== card.cardTitle);
-                            const showSubKind =
-                              card.cardKind !== "card" &&
-                              (!isQuestion || card.cardKind !== "question");
-                            const goAction = card.href ? (
-                              <Link prefetch={false} href={card.href} className={styles.goButton}>
-                                <UiText zh="前往" en="Go to" />
-                                <span aria-hidden="true">↗</span>
-                              </Link>
-                            ) : (
-                              <span className={styles.cardUnavailable}>
-                                <UiText zh="原内容已下架" en="Source unavailable" />
-                              </span>
-                            );
+                    const metaPartsZh: string[] = [];
+                    const metaPartsEn: string[] = [];
+                    if (savedArticles.length > 0) {
+                      metaPartsZh.push(`${savedArticles.length} 篇文章`);
+                      metaPartsEn.push(`${savedArticles.length} ${savedArticles.length === 1 ? "article" : "articles"}`);
+                    }
+                    if (volumeKnowledgeCount > 0) {
+                      metaPartsZh.push(`${volumeKnowledgeCount} 张卡片`);
+                      metaPartsEn.push(`${volumeKnowledgeCount} ${volumeKnowledgeCount === 1 ? "card" : "cards"}`);
+                    }
+                    if (volumeQuestionCount > 0) {
+                      metaPartsZh.push(`${volumeQuestionCount} 道题目`);
+                      metaPartsEn.push(`${volumeQuestionCount} ${volumeQuestionCount === 1 ? "question" : "questions"}`);
+                    }
+                    if (!metaPartsZh.length && savedBook) {
+                      metaPartsZh.push("已收藏书籍");
+                      metaPartsEn.push("Saved book");
+                    }
 
+                    return (
+                      <FavoriteBookFold
+                        key={key}
+                        book={book}
+                        slug={key}
+                        eager={groupIndex === 0 && bookIndex < 4}
+                        defaultOpen={false}
+                        forceOpen={searching}
+                        collapseSignal={collapseSignal}
+                        expandSignal={expandSignal}
+                        onOpenChange={(open) => reportOpen(bookKey, open)}
+                        onWarm={() => warmBookCards(account, volumeCards)}
+                        action={savedBook && starFavorite(savedBook)}
+                        meta={<UiText zh={metaPartsZh.join(" · ")} en={metaPartsEn.join(" · ")} />}
+                      >
+                        {savedBook && (
+                          <div className={`${styles.row} ${styles.articleRow}`} key="book">
+                            <div className={styles.articleMain}>
+                              <span className={styles.typeTag}><UiText zh="书籍" en="Book" /></span>
+                              {savedBook.href && savedBook.title ? (
+                                <Link prefetch={false} href={savedBook.href} className={styles.articleLink}>
+                                  <UiText {...savedBook.title} />
+                                </Link>
+                              ) : (
+                                <span className={styles.articleUnavailable}>
+                                  <UiText zh="内容已下架" en="Content unavailable" />
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        )}
+                        {chapterBuckets.map((bucket) => {
+                          // Chapters with only a saved article (no saved cards/questions) stay
+                          // one-click direct rows rather than empty folds.
+                          if (bucket.cards.length === 0 && bucket.savedArticle) {
+                            const item = bucket.savedArticle;
                             return (
-                              <article className={styles.savedCard} key={`card:${account ?? "none"}:${cardKeyId}`}>
-                                <div className={styles.savedCardHead}>
-                                  <div className={styles.cardMeta}>
-                                    <span className={styles.typeTag}>
-                                      {isQuestion ? (
-                                        <UiText zh="题目" en="Question" />
-                                      ) : (
-                                        <UiText zh="知识卡片" en="Card" />
-                                      )}
+                              <div className={`${styles.row} ${styles.articleRow}`} key={`art:${item.chapter}`}>
+                                <div className={styles.articleMain}>
+                                  <span className={styles.typeTag}><UiText zh="文章" en="Article" /></span>
+                                  {item.href && item.title ? (
+                                    <Link prefetch={false} href={item.href} className={styles.articleLink}>
+                                      <UiText {...item.title} />
+                                    </Link>
+                                  ) : (
+                                    <span className={styles.articleUnavailable}>
+                                      <UiText zh="内容已下架" en="Content unavailable" /> · {item.chapter}
                                     </span>
-                                    {showSubKind && (
-                                      <span className={styles.cardPill}>
-                                        <UiText {...kindLabel} />
-                                      </span>
-                                    )}
-                                    {card.chapterTitle ? (
-                                      <span className={styles.cardChapter}>
-                                        <UiText {...card.chapterTitle} />
-                                      </span>
-                                    ) : (
-                                      <span className={styles.cardUnavailable}>
-                                        <UiText zh="内容已下架" en="Content unavailable" /> · {card.chapter}
-                                      </span>
-                                    )}
-                                  </div>
-                                  {starCard(card, isQuestion)}
+                                  )}
                                 </div>
-                                {isQuestion ? (
-                                  <>
-                                    <div className={styles.cardTitle}>
-                                      <InlineMarkdown>{card.cardTitle}</InlineMarkdown>
-                                    </div>
-                                    <QuestionReview
-                                      account={account}
-                                      book={card.book}
-                                      chapter={card.chapter}
-                                      cardKey={card.cardKey}
-                                      available={card.available}
-                                      excerpt={showExcerpt ? card.excerpt : ""}
-                                      action={goAction}
-                                      cachedQuestion={
-                                        account
-                                          ? resolvedQuestionCache.current.get(
-                                              `${account}\u0000${card.book}\u0000${card.chapter}\u0000${card.cardKey}`,
-                                            )
-                                          : undefined
-                                      }
-                                      loadQuestionData={loadQuestionData}
-                                      onWarmQuestion={
-                                        account && card.available
-                                          ? () => {
-                                              void loadQuestionData(account, card.book, card.chapter, card.cardKey).catch(() => {});
-                                            }
-                                          : undefined
-                                      }
-                                    />
-                                  </>
-                                ) : (
-                                  <>
-                                    <SavedKnowledgeCard
-                                      account={account}
-                                      card={card}
-                                      expanded={bookOpen}
-                                      cachedContent={
-                                        account
-                                          ? resolvedChapterCache.current
-                                              .get(`${account}\u0000${card.book}\u0000${card.chapter}`)
-                                              ?.get(card.cardKey)
-                                          : undefined
-                                      }
-                                      loadContents={loadCardContents}
-                                    />
-                                    <div className={styles.savedCardFoot}>{goAction}</div>
-                                  </>
-                                )}
-                              </article>
+                                {starFavorite(item)}
+                              </div>
                             );
-                          })}
-                        </div>
-                      )}
-                    </FavoriteBookFold>
-                  );
-                })}
-              </LibraryGroup>
+                          }
+
+                          const chapterKey = `chapter:${key}/${bucket.chapter}`;
+                          const chapterOpen = openKeys.has(chapterKey);
+                          const savedArticle = bucket.savedArticle;
+
+                          return (
+                            <FavoriteChapterFold
+                              key={`ch:${bucket.chapter}`}
+                              defaultOpen={false}
+                              forceOpen={searching}
+                              collapseSignal={collapseSignal}
+                              expandSignal={expandSignal}
+                              onOpenChange={(open) => reportOpen(chapterKey, open)}
+                              onWarm={() => warmChapterCards(account, bucket.cards)}
+                              heading={
+                                <>
+                                  {bucket.title ? (
+                                    <UiText {...bucket.title} />
+                                  ) : (
+                                    <span className={styles.cardUnavailable}>
+                                      <UiText zh="内容已下架" en="Content unavailable" /> · {bucket.chapter}
+                                    </span>
+                                  )}
+                                  <small>{bucket.cards.length}</small>
+                                </>
+                              }
+                              action={
+                                savedArticle ? (
+                                  <>
+                                    {savedArticle.href && (
+                                      <Link
+                                        prefetch={false}
+                                        href={savedArticle.href}
+                                        className={local.chapterArticleLink}
+                                        {...uiLabel("打开收藏的文章", "Open saved article")}
+                                      >
+                                        <UiText zh="文章" en="Article" />
+                                        <span aria-hidden="true">↗</span>
+                                      </Link>
+                                    )}
+                                    {starFavorite(savedArticle)}
+                                  </>
+                                ) : undefined
+                              }
+                            >
+                              <div className={styles.savedCardList}>
+                                {bucket.cards.map((card) => {
+                                  const isQuestion = isQuestionKind(card.cardKind);
+                                  const kindLabel = cardKindLabel(card.cardKind);
+                                  const cardKeyId = cardCompositeKey(card.book, card.chapter, card.cardKey);
+                                  const showExcerpt = Boolean(card.excerpt && card.excerpt !== card.cardTitle);
+                                  const showSubKind =
+                                    card.cardKind !== "card" &&
+                                    (!isQuestion || card.cardKind !== "question");
+                                  const goAction = card.href ? (
+                                    <Link prefetch={false} href={card.href} className={styles.goButton}>
+                                      <UiText zh="前往" en="Go to" />
+                                      <span aria-hidden="true">↗</span>
+                                    </Link>
+                                  ) : (
+                                    <span className={styles.cardUnavailable}>
+                                      <UiText zh="原内容已下架" en="Source unavailable" />
+                                    </span>
+                                  );
+
+                                  return (
+                                    <article className={styles.savedCard} key={`card:${account ?? "none"}:${cardKeyId}`}>
+                                      <div className={styles.savedCardHead}>
+                                        <div className={styles.cardMeta}>
+                                          <span className={styles.typeTag}>
+                                            {isQuestion ? (
+                                              <UiText zh="题目" en="Question" />
+                                            ) : (
+                                              <UiText zh="知识卡片" en="Card" />
+                                            )}
+                                          </span>
+                                          {showSubKind && (
+                                            <span className={styles.cardPill}>
+                                              <UiText {...kindLabel} />
+                                            </span>
+                                          )}
+                                          {!card.chapterTitle && (
+                                            <span className={styles.cardUnavailable}>
+                                              <UiText zh="内容已下架" en="Content unavailable" /> · {card.chapter}
+                                            </span>
+                                          )}
+                                        </div>
+                                        {starCard(card, isQuestion)}
+                                      </div>
+                                      {isQuestion ? (
+                                        <>
+                                          <div className={styles.cardTitle}>
+                                            <LazyInlineMarkdown>{card.cardTitle}</LazyInlineMarkdown>
+                                          </div>
+                                          <QuestionReview
+                                            account={account}
+                                            book={card.book}
+                                            chapter={card.chapter}
+                                            cardKey={card.cardKey}
+                                            available={card.available}
+                                            excerpt={showExcerpt ? card.excerpt : ""}
+                                            action={goAction}
+                                            cachedQuestion={
+                                              account
+                                                ? resolvedQuestionCache.current.get(
+                                                    `${account}\u0000${card.book}\u0000${card.chapter}\u0000${card.cardKey}`,
+                                                  )
+                                                : undefined
+                                            }
+                                            loadQuestionData={loadQuestionData}
+                                            onWarmQuestion={
+                                              account && card.available
+                                                ? () => {
+                                                    void loadQuestionData(account, card.book, card.chapter, card.cardKey).catch(() => {});
+                                                  }
+                                                : undefined
+                                            }
+                                          />
+                                        </>
+                                      ) : (
+                                        <>
+                                          <SavedKnowledgeCard
+                                            account={account}
+                                            card={card}
+                                            expanded={bookOpen && chapterOpen}
+                                            cachedContent={
+                                              account
+                                                ? resolvedChapterCache.current
+                                                    .get(`${account}\u0000${card.book}\u0000${card.chapter}`)
+                                                    ?.get(card.cardKey)
+                                                : undefined
+                                            }
+                                            loadContents={loadCardContents}
+                                          />
+                                          <div className={styles.savedCardFoot}>{goAction}</div>
+                                        </>
+                                      )}
+                                    </article>
+                                  );
+                                })}
+                              </div>
+                            </FavoriteChapterFold>
+                          );
+                        })}
+                      </FavoriteBookFold>
+                    );
+                  })}
+                </LibraryGroup>
               );
             })}
           </div>

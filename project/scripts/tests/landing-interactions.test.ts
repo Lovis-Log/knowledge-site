@@ -15,7 +15,7 @@ const css = registerHooks({
     return next(url, context);
   },
 });
-const [{ AuthModal }, { LandingStory }, { LandingAuth }, { landingCopy, landingQuestions }] = await Promise.all([
+const [{ AuthModal }, { LandingStory }, { LandingAuth }, { landingCopy, landingQuestions, landingScenes }] = await Promise.all([
   import("../../components/landing/auth-modal"),
   import("../../components/landing/landing-story"),
   import("../../components/landing/auth-entry"),
@@ -180,11 +180,13 @@ test("failed or pending account chunks offer a direct page with the original des
   ), { numRuns: 14 });
 });
 
-test("landing page keeps trimmed copy without filler subtitles and exposes 3 concise FAQs mentioning AI assistance", async () => {
+test("landing page keeps trimmed copy without filler subtitles and highlights the sharing line", async () => {
   const keys = Object.keys(landingCopy);
   for (const removed of ["heroDescription", "storyDescription", "collectionDescription", "closingDescription"]) {
     assert.equal(keys.includes(removed), false, `${removed} should stay removed`);
   }
+  assert.doesNotMatch(landingScenes[0].description.zh, /既可以从头系统学习|也可以直接翻到想了解的部分/);
+  assert.doesNotMatch(landingScenes[0].description.en, /start from the beginning|jump directly to a topic/i);
   assert.equal(landingQuestions.length, 3);
   assert.match(landingQuestions[1].answer.zh, /AI/);
   assert.match(landingQuestions[1].answer.en, /AI/);
@@ -192,5 +194,11 @@ test("landing page keeps trimmed copy without filler subtitles and exposes 3 con
     assert.doesNotMatch(q.question.zh, /我的阅读记录和批注会公开吗|如何进入书库/);
   }
   const pageSrc = await readFile(new URL("../../components/landing/landing-page.tsx", import.meta.url), "utf8");
+  const headerBlock = pageSrc.slice(pageSrc.indexOf("<header"), pageSrc.indexOf("</header>"));
+  assert.doesNotMatch(headerBlock, /brandDescription|个人知识库|Personal knowledge/);
+  assert.match(pageSrc, /<strong><UiText zh="分享给志同道合的朋友"/);
   assert.doesNotMatch(pageSrc, /heroStageNote|heroDescription|collectionDescription|closingDescription|学过的知识会渐渐淡忘|简洁的版面，顺手的阅读工具/);
+  const cssSrc = await readFile(new URL("../../components/landing/landing-redesign.module.css", import.meta.url), "utf8");
+  assert.match(cssSrc, /\.reflectionCopy strong\s*\{[^}]*font-weight:\s*700[^}]*color:\s*var\(--lm-gold-deep\)/s);
+  assert.match(cssSrc, /data-theme="dark"\]\)\s+\.reflectionCopy strong\s*\{[^}]*color:\s*var\(--lm-gold\)/s);
 });

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FavoriteCardContent } from "@/lib/favorite-card-content";
 import type { FavoriteCardItem } from "@/lib/favorite-cards";
 import { isAuthError, isNotFoundError, SessionRecovery, toError } from "./session-recovery";
-import { InlineMarkdown, Markdown } from "./markdown";
+import { LazyInlineMarkdown, LazyMarkdown, warmMarkdownModule } from "./lazy-markdown";
 import { UiText } from "./ui-text";
 import styles from "./personal-library.module.css";
 import local from "./favorites.module.css";
@@ -77,8 +77,8 @@ export function SavedKnowledgeCard({
     const currentId = ++requestIdRef.current;
     setStatus("loading");
     setError(null);
-    void loadContents(account, card.book, card.chapter)
-      .then((contents) => {
+    void Promise.all([loadContents(account, card.book, card.chapter), warmMarkdownModule()])
+      .then(([contents]) => {
         if (!active || requestIdRef.current !== currentId) return;
         const found = contents.get(card.cardKey);
         if (!found) {
@@ -123,7 +123,7 @@ export function SavedKnowledgeCard({
     return (
       <div className={local.cardContent} data-study-blocks={content.profile}>
         <div className="prose">
-          <Markdown
+          <LazyMarkdown
             markdown={content.markdown}
             lang={content.lang}
             studyProfile={content.profile}
@@ -137,11 +137,11 @@ export function SavedKnowledgeCard({
   return (
     <div className={local.cardShell} data-tone={tone}>
       <div className={`${styles.cardTitle} ${local.cardShellTitle}`}>
-        <InlineMarkdown>{card.cardTitle}</InlineMarkdown>
+        <LazyInlineMarkdown>{card.cardTitle}</LazyInlineMarkdown>
       </div>
       {showExcerpt && (
         <p className={`${styles.cardExcerpt} ${local.cardShellExcerpt}`}>
-          <InlineMarkdown>{card.excerpt}</InlineMarkdown>
+          <LazyInlineMarkdown>{card.excerpt}</LazyInlineMarkdown>
         </p>
       )}
       {status === "loading" && (

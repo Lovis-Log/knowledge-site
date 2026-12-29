@@ -1,9 +1,10 @@
-import { clearOldHistory, getReadingHistory, getReadingState, importReadingProgress, saveReadingState } from "./reading-state";
-import { annotationPage, annotationPageExcerpts, getReadingAnnotations, saveReadingAnnotation } from "./reading-annotations";
+import { chapterReadingQueries, clearOldHistory, getReadingHistory, getReadingState, importReadingProgress, mapHighlightRows, saveReadingState } from "./reading-state";
+import { annotationPage, annotationPageExcerpts, getReadingAnnotations, mapReadingAnnotationRows, readingAnnotationsChapterQuery, saveReadingAnnotation } from "./reading-annotations";
 import { questionText } from "../lib/questions";
 import type { Chapter } from "../content/types";
+import type { ReadingHighlight, ReadingProgressEntry } from "../lib/reading-state-types";
 import { isValidCardKey } from "../lib/favorite-cards";
-import { deleteFavoriteCard, listFavoriteCards, upsertFavoriteCard, type CardTargetResolver } from "./favorite-cards";
+import { chapterFavoriteCardsQuery, deleteFavoriteCard, listFavoriteCards, mapFavoriteCardRows, upsertFavoriteCard, type CardTargetResolver, type FavoriteCardRow } from "./favorite-cards";
 import { migrateChapterMoves } from "./chapter-moves";
 import { chapterTarget, legacyChapterRedirect } from "../lib/chapter-moves";
 import {
@@ -416,31 +417,56 @@ async function bindAccountEmail(request: Request, db: DB, env: AppEnv) {
 }
 // Immutable build-hashed content entries cached per Worker isolate after auth (LRU).
 const contentEntryCache = new Map<string, string>();
+const parsedChapterCache = new Map<string, Chapter>();
 const CONTENT_CACHE_LIMIT = 64;
+const PARSED_CHAPTER_CACHE_LIMIT = 32;
 
-async function content(db: DB, key: string) {
+async function contentPayload(db: DB, key: string): Promise<string> {
   const cacheKey = `${CONTENT_VERSION}:${key}`;
   let payload = contentEntryCache.get(cacheKey);
   if (payload !== undefined) {
     // Promote hot entries to most-recently-used.
     contentEntryCache.delete(cacheKey);
     contentEntryCache.set(cacheKey, payload);
-  } else {
-    const entry = await db
-      .prepare(
-        "SELECT json FROM content_entries WHERE version_id=? AND key=?",
-      )
-      .bind(CONTENT_VERSION, key)
-      .first<{ json: string }>();
-    if (!entry)
-      fail(404, "NOT_FOUND", "内容不存在或尚未导入 / Content not found");
-    payload = key === "catalog" ? catalogResponseBody(entry.json) : entry.json;
-    if (contentEntryCache.size >= CONTENT_CACHE_LIMIT) {
-      const oldest = contentEntryCache.keys().next().value;
-      if (oldest !== undefined) contentEntryCache.delete(oldest);
-    }
-    contentEntryCache.set(cacheKey, payload);
+    return payload;
   }
+  const entry = await db
+    .prepare(
+      "SELECT json FROM content_entries WHERE version_id=? AND key=?",
+    )
+    .bind(CONTENT_VERSION, key)
+    .first<{ json: string }>();
+  if (!entry)
+    fail(404, "NOT_FOUND", "内容不存在或尚未导入 / Content not found");
+  payload = key === "catalog" ? catalogResponseBody(entry.json) : entry.json;
+  if (contentEntryCache.size >= CONTENT_CACHE_LIMIT) {
+    const oldest = contentEntryCache.keys().next().value;
+    if (oldest !== undefined) contentEntryCache.delete(oldest);
+  }
+  contentEntryCache.set(cacheKey, payload);
+  return payload;
+}
+
+async function parsedChapter(db: DB, book: string, chapter: string): Promise<Chapter> {
+  const key = `chapters/${book}/${chapter}`;
+  const cacheKey = `${CONTENT_VERSION}:${key}`;
+  const cached = parsedChapterCache.get(cacheKey);
+  if (cached) {
+    parsedChapterCache.delete(cacheKey);
+    parsedChapterCache.set(cacheKey, cached);
+    return cached;
+  }
+  const parsed = JSON.parse(await contentPayload(db, key)) as Chapter;
+  if (parsedChapterCache.size >= PARSED_CHAPTER_CACHE_LIMIT) {
+    const oldest = parsedChapterCache.keys().next().value;
+    if (oldest !== undefined) parsedChapterCache.delete(oldest);
+  }
+  parsedChapterCache.set(cacheKey, parsed);
+  return parsed;
+}
+
+async function content(db: DB, key: string) {
+  const payload = await contentPayload(db, key);
   return new Response(payload, {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
@@ -581,12 +607,63 @@ async function questionApi(request: Request, db: DB, emailAuth: boolean) {
   const { book, chapter } = favoriteTarget(query.get("book") ?? "", query.get("chapter") ?? "");
   const key = query.get("key");
   if (!chapter || !isValidCardKey(key)) return fail(400, "INVALID_TARGET", "题目标识无效 / Invalid question");
-  const data = await (await content(db, `chapters/${book}/${chapter}`)).json() as Chapter;
+  const data = await parsedChapter(db, book, chapter);
   for (const [lang, version] of Object.entries(data.versions)) {
     const q = version?.questions?.find(item => item.key === key);
     if (q && version) return json({ lang, ...questionText(version.body, q) });
   }
   return fail(404, "NOT_FOUND", "原题已调整 / Question unavailable");
+}
+
+async function chapterBootstrapApi(request: Request, db: DB, emailAuth: boolean) {
+  const user = await requireUser(request, db, false, emailAuth);
+  const query = new URL(request.url).searchParams;
+  const requested = favoriteTarget(query.get("book"), query.get("chapter") ?? "");
+  if (!requested.chapter) fail(400, "INVALID_TARGET", "请指定章节 / Chapter required");
+  const target = canonicalTarget(requested.book, requested.chapter);
+  if (!Object.hasOwn(FAVORITE_TITLES, favoritePath(target.book, target.chapter)))
+    fail(404, "NOT_FOUND", "内容已下架 / Content unavailable");
+  await migrateChapterMoves(db, user.id, target);
+  const { progress, highlights } = chapterReadingQueries(db, user.id, target);
+  const books = favoriteBookKeys(target.book);
+  const favStatus = db.prepare(
+    `SELECT 1 AS found FROM favorites WHERE user_id=? AND book IN (${books.map(() => "?").join(",")}) AND chapter=?`,
+  ).bind(user.id, ...books, target.chapter);
+  const favCards = chapterFavoriteCardsQuery(db, user.id, target, favoriteCardResolver);
+  const annotations = readingAnnotationsChapterQuery(db, user.id, target);
+  const [progressRes, highlightsRes, favStatusRes, favCardsRes, annotationsRes] = await db.batch([
+    progress,
+    highlights,
+    favStatus,
+    favCards,
+    annotations,
+  ]);
+  const existingCsrf = cookie(request, CSRF);
+  const hasCsrf = /^[a-f0-9]{64}$/.test(existingCsrf);
+  const csrfToken = hasCsrf ? existingCsrf : randomToken();
+  const headers: Record<string, string> = hasCsrf ? {} : { "Set-Cookie": setCookie(CSRF, csrfToken, 3600) };
+  return json(
+    {
+      user: publicUser(user),
+      csrfToken,
+      readingState: {
+        account: user.id,
+        progress: (progressRes.results ?? []) as ReadingProgressEntry[],
+        highlights: mapHighlightRows((highlightsRes.results ?? []) as ReadingHighlight[]),
+      },
+      favoriteSaved: Boolean((favStatusRes.results ?? []).length),
+      favoriteCards: {
+        account: user.id,
+        items: mapFavoriteCardRows((favCardsRes.results ?? []) as FavoriteCardRow[], favoriteCardResolver),
+      },
+      annotations: {
+        account: user.id,
+        annotations: mapReadingAnnotationRows((annotationsRes.results ?? []) as Parameters<typeof mapReadingAnnotationRows>[0]),
+      },
+    },
+    200,
+    headers,
+  );
 }
 
 async function favoriteCardsApi(request: Request, db: DB) {
@@ -1220,6 +1297,8 @@ async function api(request: Request, db: DB, path: string, env: AppEnv, ctx: Exe
   if (path.startsWith("/api/account/")) return accountApi(request,db,path,env);
   if (path === "/api/guestbook" || path === "/api/admin/guestbook")
     return guestbookApi(request, db, path);
+  if (path === "/api/chapter-bootstrap" && method === "GET")
+    return chapterBootstrapApi(request, db, emailAuth);
   if (path === "/api/favorites" || path === "/api/favorites/status")
     return favoritesApi(request, db, path);
   if (path === "/api/question" && request.method === "GET") return questionApi(request, db, emailAuth);

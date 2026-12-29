@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { Lang } from "@/content/types";
 import { api } from "@/lib/api";
-import { InlineMarkdown, Markdown } from "./markdown";
+import { LazyInlineMarkdown, LazyMarkdown, warmMarkdownModule } from "./lazy-markdown";
 import { isAuthError, isNotFoundError, SessionRecovery, toError } from "./session-recovery";
 import { UiText } from "./ui-text";
 import styles from "./question-review.module.css";
@@ -146,8 +146,8 @@ export function QuestionReview({
           return api<QuestionResponse>(`/api/question?${params.toString()}`).then(normalizeQuestionResponse);
         })();
 
-    void request
-      .then((normalized) => {
+    void Promise.all([request, warmMarkdownModule()])
+      .then(([normalized]) => {
         if (
           !mountedRef.current ||
           requestIdRef.current !== currentId ||
@@ -203,7 +203,7 @@ export function QuestionReview({
     <>
       {showExcerpt && (
         <p className={styles.excerpt}>
-          <InlineMarkdown>{excerpt}</InlineMarkdown>
+          <LazyInlineMarkdown>{excerpt}</LazyInlineMarkdown>
         </p>
       )}
 
@@ -264,7 +264,7 @@ export function QuestionReview({
                   className={`prose ${styles.prose} ${styles.promptProse}`}
                   lang={data.lang === "en" ? "en" : "zh-CN"}
                 >
-                  <Markdown markdown={data.prompt} lang={data.lang} />
+                  <LazyMarkdown markdown={data.prompt} lang={data.lang} />
                 </div>
 
                 {hasAnswer ? (
@@ -305,7 +305,7 @@ export function QuestionReview({
                         {answerMounted && (
                           <div className={styles.answerBody}>
                             <div className={`prose ${styles.prose} ${styles.answerProse}`} lang={data.lang === "en" ? "en" : "zh-CN"}>
-                              <Markdown markdown={data.answer} lang={data.lang} />
+                              <LazyMarkdown markdown={data.answer} lang={data.lang} />
                             </div>
                           </div>
                         )}

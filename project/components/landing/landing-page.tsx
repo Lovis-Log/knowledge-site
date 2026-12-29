@@ -140,7 +140,7 @@ export function LandingPage() {
       <header className={styles.header}>
         <div className={`${styles.shell} ${styles.headerInner}`}>
           <a href="#top" className={styles.brand} {...uiLabel("LovisMind 首页", "LovisMind home")}>
-            <img src="/brand/lovismind-mark-144.webp" width={36} height={36} alt="" /><span>LovisMind</span><span className={styles.brandDescription}><UiText zh="个人知识库" en="Lovis’s personal knowledge vault" /></span>
+            <img src="/brand/lovismind-mark-144.webp" width={36} height={36} alt="" /><span>LovisMind</span>
           </a>
           <nav className={styles.sectionNav} {...uiLabel("页面导航", "Page navigation")}>
             <a href="#vault-preview"><UiText zh="阅读方式" en="How to read" /></a>
@@ -222,8 +222,8 @@ export function LandingPage() {
               <span className={`${styles.titleLine} ${styles.lineReveal}`} data-landing-reveal="visible" style={{ transitionDelay: "90ms" }}><UiText zh="加深理解" en="Understand it better." /></span>
             </h2>
             <p className={styles.fadePart} data-landing-reveal="visible" style={{ transitionDelay: "160ms" }}>
-              <UiText zh="我把学过的课程、读过的文章和零散的思考收录在这里，随着学习不断补充与修订。方便自己日后查阅，也" en="I keep my course notes, reading and scattered thoughts here, revising them as I learn. I can return to them later and " />
-              <strong><UiText zh="分享给志同道合的朋友" en="share them with friends who have similar interests" /></strong><UiText zh="。" en="." />
+              <UiText zh="这里收录我学过的课程、读过的文章与思考，随学习持续修订，方便日后查阅，也" en="A living archive of my courses, reading, and notes—kept for later review and " />
+              <strong><UiText zh="分享给志同道合的朋友" en="shared with friends who share the same curiosity" /></strong><UiText zh="。" en="." />
             </p>
             <span className={`${styles.handwritten} ${styles.handwrittenReveal}`} data-landing-reveal="visible" style={{ transitionDelay: "280ms" }}><UiText zh="积累，沉淀" en="Gather and reflect" /></span>
           </div>

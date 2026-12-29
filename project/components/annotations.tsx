@@ -11,13 +11,26 @@ import { PageHeading } from "./page-heading";
 import { Fold, groupLibrary, LibraryGroup, VolumeFold, type Shelf } from "./personal-library";
 import { isAuthError, SessionRecovery, toError } from "./session-recovery";
 import { RocketLoader } from "./rocket-loader";
-import { AnnotationMarkdown } from "./markdown";
-import { AnnotationTitle, ReadingAnnotationPanel } from "./reading-annotation-panel";
+import { LazyAnnotationMarkdown } from "./lazy-markdown";
+import { AnnotationTitle } from "./annotation-title";
 import { useChapterAnnotations } from "./use-chapter-annotations";
 import panelStyles from "./reading-annotation-panel.module.css";
 import styles from "./personal-library.module.css";
 
-const NoteBody = memo(AnnotationMarkdown);
+const NoteBody = memo(LazyAnnotationMarkdown);
+type PanelComponent = typeof import("./reading-annotation-panel").ReadingAnnotationPanel;
+let cachedPanel: PanelComponent | null = null;
+let panelPromise: Promise<PanelComponent> | null = null;
+function loadPanel(): Promise<PanelComponent> {
+  if (cachedPanel) return Promise.resolve(cachedPanel);
+  if (!panelPromise) {
+    panelPromise = import("./reading-annotation-panel").then((mod) => {
+      cachedPanel = mod.ReadingAnnotationPanel;
+      return mod.ReadingAnnotationPanel;
+    });
+  }
+  return panelPromise;
+}
 
 type Item = Pick<ReadingAnnotation, "id" | "excerpt" | "markdown" | "revision" | "updatedAt"> & {
   book: string; chapter: string; title: string | null; start: number;
@@ -33,8 +46,17 @@ function EditNote({ account, item, finish }: {
 }) {
   const root = useRef<HTMLDivElement>(null);
   const state = useChapterAnnotations(root, account, item.book, item.chapter, 0);
+  const [Panel, setPanel] = useState<PanelComponent | null>(() => cachedPanel);
   const started = useRef(false);
   const entry = state.entries.get(item.id);
+  useEffect(() => {
+    if (Panel) return;
+    let active = true;
+    void loadPanel().then((loaded) => {
+      if (active) setPanel(() => loaded);
+    });
+    return () => { active = false; };
+  }, [Panel]);
   useEffect(() => {
     if (!state.loaded || entry?.status === "pending" || state.authExpired) return;
     if (!started.current && entry) {
@@ -43,7 +65,7 @@ function EditNote({ account, item, finish }: {
     } else if (started.current && state.panel?.mode !== "edit" && !entry?.status) finish();
   }, [state, entry, finish, item.id]);
 
-  if (state.panel?.mode === "edit") return <ReadingAnnotationPanel {...state.panel} />;
+  if (state.panel?.mode === "edit" && Panel) return <Panel {...state.panel} />;
   const pending = entry?.status === "pending";
   return <div className={styles.notice} role="status">
     {pending ? <UiText zh="批注待同步，联网后会自动重试。" en="Pending sync. Will retry when online." /> :

@@ -1,6 +1,7 @@
 "use client";
 
 import { accountSessionChange, api, ApiError } from "./api";
+import { consumeChapterBootstrapSlice } from "./chapter-bootstrap";
 import {
   isValidCardKey,
   isValidCardKind,
@@ -335,7 +336,15 @@ export async function fetchFavoriteCards(filter?: {
   const url = query ? `${FAVORITE_CARDS_ENDPOINT}?${query}` : FAVORITE_CARDS_ENDPOINT;
 
   try {
-    const response = await api<{ account: string; items: FavoriteCardItem[] }>(url);
+    const bootstrap =
+      filter?.book && filter?.chapter && !filter.kind
+        ? consumeChapterBootstrapSlice(filter.book, filter.chapter, "favoriteCards")
+        : null;
+    const response = bootstrap
+      ? await bootstrap
+          .then((payload) => payload.favoriteCards)
+          .catch(() => api<{ account: string; items: FavoriteCardItem[] }>(url))
+      : await api<{ account: string; items: FavoriteCardItem[] }>(url);
     const { account } = response;
 
     let items = response.items;

@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useState } from "react";
 import { accountSessionChange, api, ApiError } from "./api";
+import { consumeChapterBootstrapSlice } from "./chapter-bootstrap";
 import { chapterTarget } from "./chapter-moves";
 import { readLastRead, readProgress } from "./progress";
 import { flushAccountHighlights } from "./reading-highlight-queue";
@@ -310,11 +311,16 @@ export function useReadingState(book?: string, chapter?: string) {
       if (retryTimer) clearTimeout(retryTimer);
       retryTimer = undefined;
     };
-    const refresh = async () => {
+    const refresh = async (allowBootstrap = false) => {
       const id = ++requestId;
       clearRetry();
       try {
-        let value = await api<ReadingState>(path);
+        const bootstrap = allowBootstrap && book && chapter
+          ? consumeChapterBootstrapSlice(book, chapter, "readingState")
+          : null;
+        let value = bootstrap
+          ? await bootstrap.then((payload) => payload.readingState).catch(() => api<ReadingState>(path))
+          : await api<ReadingState>(path);
         if (!active || requestId !== id) return;
         attempts = 0;
         if (await migrateLegacy(value.account)) value = await api<ReadingState>(path);
@@ -361,20 +367,21 @@ export function useReadingState(book?: string, chapter?: string) {
         } catch { /* The next attempt also rechecks the account. */ }
       }
     };
-    const onVisible = () => { if (document.visibilityState === "visible") void refresh(); };
+    const onOnline = () => { void refresh(false); };
+    const onVisible = () => { if (document.visibilityState === "visible") void refresh(false); };
     const onPositionSaved = (event: Event) => {
       // The contents request can finish before the chapter's exit write.
-      if (!book || (event as CustomEvent<string>).detail === book) void refresh();
+      if (!book || (event as CustomEvent<string>).detail === book) void refresh(false);
     };
     const onAccountReset = () => {
       clearReadingRecentCache();
       setSnapshot({ key, value: null });
-      void refresh();
+      void refresh(false);
     };
     const onStorage = (event: StorageEvent) => {
       if (event.key === accountSessionChange) onAccountReset();
     };
-    void refresh();
+    void refresh(revision === 0);
     // Share the header's in-flight identity check. A local position may
     // arrive before the server's chapter highlights, but never before auth.
     if (book && chapter) {
@@ -391,7 +398,7 @@ export function useReadingState(book?: string, chapter?: string) {
       }
     }
     document.addEventListener("visibilitychange", onVisible);
-    window.addEventListener("online", refresh);
+    window.addEventListener("online", onOnline);
     window.addEventListener("account:updated", onAccountReset);
     window.addEventListener("storage", onStorage);
     if (!chapter) window.addEventListener(positionSavedEvent, onPositionSaved);
@@ -399,7 +406,7 @@ export function useReadingState(book?: string, chapter?: string) {
       active = false;
       clearRetry();
       document.removeEventListener("visibilitychange", onVisible);
-      window.removeEventListener("online", refresh);
+      window.removeEventListener("online", onOnline);
       window.removeEventListener("account:updated", onAccountReset);
       window.removeEventListener("storage", onStorage);
       window.removeEventListener(positionSavedEvent, onPositionSaved);

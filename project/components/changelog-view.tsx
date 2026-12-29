@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type MouseEvent, type ReactNode } from 'react';
+import { api } from '@/lib/api';
 import { UiText } from './ui-text';
 import { ReaderLink as Link } from './navigation-feedback';
+import { RocketLoader } from './rocket-loader';
+import { isAuthError, SessionRecovery, toError } from './session-recovery';
 import { SiteUptime } from './site-uptime';
 import { PageEntry } from './page-entry';
 import styles from './changelog.module.css';
@@ -14,14 +17,79 @@ export type Change = {
   content: { title: string; href?: string; kind: string }[];
 };
 
-export function AboutTabs({ children, entries }: { children: ReactNode; entries: Change[] }) {
+let cachedUpdates: Change[] | null = null;
+let updatesPromise: Promise<Change[]> | null = null;
+
+export function clearUpdatesCache() {
+  cachedUpdates = null;
+  updatesPromise = null;
+}
+
+function fetchUpdates(): Promise<Change[]> {
+  if (cachedUpdates) return Promise.resolve(cachedUpdates);
+  if (!updatesPromise) {
+    updatesPromise = api<{ entries: Change[] }>('/api/content/updates')
+      .then((res) => {
+        const list = res.entries;
+        cachedUpdates = list;
+        return list;
+      })
+      .catch((caught: unknown) => {
+        updatesPromise = null;
+        throw caught;
+      });
+  }
+  return updatesPromise;
+}
+
+export function AboutTabs({ children, entries: initialEntries }: { children: ReactNode; entries?: Change[] }) {
   const [log, setLog] = useState(false);
+  const [entries, setEntries] = useState<Change[] | null>(() => initialEntries ?? cachedUpdates);
+  const [error, setError] = useState<Error | null>(null);
+  const [authExpired, setAuthExpired] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
   useEffect(() => {
     const read = () => setLog(location.hash === '#updates');
+    const reset = () => { clearUpdatesCache(); };
+    const onPageShow = (event: PageTransitionEvent) => { if (event.persisted) clearUpdatesCache(); };
     read();
     window.addEventListener('hashchange', read);
-    return () => window.removeEventListener('hashchange', read);
+    window.addEventListener('account:updated', reset);
+    window.addEventListener('pageshow', onPageShow);
+    return () => {
+      window.removeEventListener('hashchange', read);
+      window.removeEventListener('account:updated', reset);
+      window.removeEventListener('pageshow', onPageShow);
+    };
   }, []);
+
+  const load = useCallback(() => {
+    let active = true;
+    setError(null);
+    setAuthExpired(false);
+    void fetchUpdates()
+      .then((list) => {
+        if (!active) return;
+        setEntries(list);
+      })
+      .catch((caught: unknown) => {
+        if (!active) return;
+        setError(toError(caught));
+        setAuthExpired(isAuthError(caught));
+      });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    if (!log || entries) return;
+    return load();
+  }, [log, entries, attempt, load]);
+
+  function warm() {
+    if (entries) return;
+    void fetchUpdates().catch(() => { /* Handled if the tab is opened. */ });
+  }
 
   function selectTab(event: MouseEvent<HTMLAnchorElement>, updates: boolean) {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
@@ -35,11 +103,19 @@ export function AboutTabs({ children, entries }: { children: ReactNode; entries:
     <div className="about-tools">
       <nav className="feature-tabs" aria-label="关于 / About">
         <a href="#intro" onClick={(event) => selectTab(event, false)} aria-current={!log ? 'page' : undefined}><UiText zh="介绍" en="Introduction" /></a>
-        <a href="#updates" onClick={(event) => selectTab(event, true)} aria-current={log ? 'page' : undefined}><UiText zh="更新日志" en="Updates" /></a>
+        <a
+          href="#updates"
+          onPointerEnter={warm}
+          onFocus={warm}
+          onClick={(event) => selectTab(event, true)}
+          aria-current={log ? 'page' : undefined}
+        >
+          <UiText zh="更新日志" en="Updates" />
+        </a>
       </nav>
       <SiteUptime />
     </div>
-    {log ? <PageEntry className={styles.log} stagger>
+    {log ? (entries ? <PageEntry className={styles.log} stagger>
       <section id="updates">
         <header className={styles.heading}>
           <h2><UiText zh="更新日志" en="Release notes" /></h2>
@@ -62,6 +138,13 @@ export function AboutTabs({ children, entries }: { children: ReactNode; entries:
           </li>)}
         </ol>
       </section>
-    </PageEntry> : <div id="intro">{children}</div>}
+    </PageEntry> : error ? (authExpired ? <SessionRecovery error={error.message} onRetry={() => setAttempt((v) => v + 1)} /> : (
+      <p role="alert">
+        {error.message}{' '}
+        <button type="button" className="reader-action" onClick={() => setAttempt((v) => v + 1)}>
+          <UiText zh="重试" en="Retry" />
+        </button>
+      </p>
+    )) : <div style={{ padding: '40px 0' }}><RocketLoader compact /></div>) : <div id="intro">{children}</div>}
   </>;
 }

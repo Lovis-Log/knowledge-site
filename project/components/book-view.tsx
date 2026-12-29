@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { BookCover } from "@/components/book-cover";
 import { ChapterList } from "@/components/chapter-list";
 import { ChapterGroupTabs } from "@/components/chapter-group-tabs";
-import { FavoriteButton } from "@/components/favorites";
+import { FavoriteButton } from "@/components/favorite-button";
 import { PageEntry } from "@/components/page-entry";
 import { useContent } from "@/content/client";
 import { useReadingState } from "@/lib/reading-state-client";

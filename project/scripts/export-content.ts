@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { getPageCatalog } from "../content/catalog";
 import { packCatalog } from "../content/catalog-storage";
@@ -15,9 +15,12 @@ export function assertContentFitsD1(key: string, value: string, version: string)
 
 export async function exportContent() {
   const books = getAllBooks();
+  const updates = JSON.parse(await readFile("content/updates.json", "utf8"));
   const entries: [string, string][] = [
     ["catalog", contentJson(packCatalog(getPageCatalog({}, books)))],
+    ["updates", contentJson({ entries: updates })],
   ];
+  const chapterCount = books.reduce((sum, book) => sum + book.chapters.length, 0);
   for (const book of books)
     for (const chapter of book.chapters)
       entries.push([
@@ -59,11 +62,11 @@ export async function exportContent() {
       entries: entries.length,
       bytes: entries.reduce((total, [, value]) => total + Buffer.byteLength(value), 0),
       books: books.length,
-      chapters: entries.length - 1,
+      chapters: chapterCount,
     }),
   );
   console.log(
-    `Prepared ${books.length} books and ${entries.length - 1} chapters, version ${version}. No content is written to out/.`,
+    `Prepared ${books.length} books and ${chapterCount} chapters, version ${version}. No content is written to out/.`,
   );
   return { version, books };
 }

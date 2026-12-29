@@ -1,6 +1,25 @@
 [
   {
     "date": "2026-12-30",
+    "version": "1.30.0",
+    "features": [
+      {
+        "zh": "底层性能架构全面升级：章节正文改为服务端直出，打开章节由单次引导请求聚合进度、高亮、收藏与批注，书库、批注与关于页按需拆分加载，大幅降低首屏脚本体积与长章渲染耗时。",
+        "en": "Major performance upgrade: chapter prose now renders on the server, chapter state loads in a single bootstrap request, and Library, Annotations, and About defer heavy modules for much lighter initial loads."
+      },
+      {
+        "zh": "「我的收藏」新增按书内章节逐级折叠，与「我的批注」层级一致；同章同时收藏文章与卡片或题目时在章节标题行提供直达链接与独立收藏开关。",
+        "en": "My favorites now folds per chapter inside each book to match My annotations, with direct article links and independent star toggles on chapter headers when both the chapter and its cards or questions are saved."
+      },
+      {
+        "zh": "精简首页与校内课程简介文案，移除左上角副标题并突出展示分享寄语；统一为纯邮箱登录与注册入口；更新「关于」页内容并收紧小标题与正文间距。",
+        "en": "Tightened landing and campus book copy, highlighted the sharing line, unified sign-in around email accounts, and updated the About page with closer heading-to-body spacing."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-30",
     "version": "1.29.0",
     "features": [
       {

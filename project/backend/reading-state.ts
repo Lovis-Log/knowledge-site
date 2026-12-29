@@ -13,6 +13,25 @@ const highlightLimit = 250;
 // of retired chapters can be skipped, including for clients that read only progress[0].
 const recentLimit = 8;
 
+export function chapterReadingQueries(
+  db: D1DatabaseSession,
+  account: string,
+  target: Target,
+) {
+  return {
+    progress: db.prepare(
+      "SELECT " + progressColumns + " FROM reading_progress WHERE user_id=? AND book=? AND chapter=?",
+    ).bind(account, target.book, target.chapter),
+    highlights: db.prepare(
+      "SELECT id,view,start,quote,prefix,suffix,anchor_format AS format FROM reading_highlights WHERE user_id=? AND book=? AND chapter=? ORDER BY start,id",
+    ).bind(account, target.book, target.chapter),
+  };
+}
+
+export function mapHighlightRows(rows: readonly ReadingHighlight[]): ReadingHighlight[] {
+  return rows.map(({ format, ...mark }) => (format === 1 ? { ...mark, format } : mark));
+}
+
 export async function getReadingState(
   db: D1DatabaseSession,
   account: string,

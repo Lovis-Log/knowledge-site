@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 import { accountSessionChange, api, ApiError } from "./api";
+import { consumeChapterBootstrapSlice } from "./chapter-bootstrap";
 import { classifyReadingFailure, readingRetryDelay } from "./reading-queue-policy";
 import { annotationBodyLimit, annotationEndpoint, type AnnotationChange, type NewAnnotation, type ReadingAnnotation } from "./reading-annotation-types";
 
@@ -105,9 +106,19 @@ async function load(store: Store) {
   const { account, book, chapter } = store.target;
   const sequence = ++store.epoch;
   try {
-    const { account: owner, annotations } = await api<{ account: string; annotations: ReadingAnnotation[] }>(
-      annotationEndpoint + "?" + new URLSearchParams({ book, chapter }),
-    );
+    const bootstrap =
+      !store.snapshot.loaded ? consumeChapterBootstrapSlice(book, chapter, "annotations") : null;
+    const { account: owner, annotations } = bootstrap
+      ? await bootstrap
+          .then((payload) => payload.annotations)
+          .catch(() =>
+            api<{ account: string; annotations: ReadingAnnotation[] }>(
+              annotationEndpoint + "?" + new URLSearchParams({ book, chapter }),
+            ),
+          )
+      : await api<{ account: string; annotations: ReadingAnnotation[] }>(
+          annotationEndpoint + "?" + new URLSearchParams({ book, chapter }),
+        );
     if (sequence !== store.epoch) return;
     if (owner !== account) {
       publish(store, { notes: [], auth: true, loaded: false });

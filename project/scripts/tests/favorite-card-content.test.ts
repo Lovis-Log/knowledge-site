@@ -138,17 +138,22 @@ test("saved knowledge cards load their full original card from the protected cha
       const { document } = window;
       const text = () => document.body.textContent ?? "";
       const bookToggle = () => document.querySelectorAll('button[aria-expanded]')[1] as unknown as HTMLButtonElement;
+      const chapterToggle = () => document.querySelectorAll('button[aria-expanded]')[2] as unknown as HTMLButtonElement;
 
       assert.equal(bookToggle().getAttribute("aria-expanded"), "false");
+      assert.equal(chapterToggle().getAttribute("aria-expanded"), "false");
       assert.equal(contentReads, 0);
       assert.ok(text().includes("旧标题"));
       assert.ok(text().includes("截断的旧摘要"));
       assert.equal(text().includes("完整尾部标记"), false);
 
       await act(async () => { bookToggle().click(); });
+      await act(async () => { chapterToggle().click(); });
+      await flush();
       await flush();
       await flush();
       assert.equal(bookToggle().getAttribute("aria-expanded"), "true");
+      assert.equal(chapterToggle().getAttribute("aria-expanded"), "true");
       assert.equal(contentReads, 1);
       assert.ok(text().includes("完整尾部标记"), "full original card content should render untruncated");
       assert.equal(text().includes("截断的旧摘要"), false, "stored truncated excerpt must not duplicate the full card");
@@ -157,9 +162,9 @@ test("saved knowledge cards load their full original card from the protected cha
       assert.ok(document.querySelector('a[href="/books/test-book/02-limits/#card-limits-key-1"]')?.textContent?.includes("前往"));
       assert.ok(document.querySelector('button[aria-label="Remove knowledge card from favorites"]'));
 
-      await act(async () => { bookToggle().click(); });
+      await act(async () => { chapterToggle().click(); });
       await flush();
-      await act(async () => { bookToggle().click(); });
+      await act(async () => { chapterToggle().click(); });
       await flush();
       assert.equal(contentReads, 1);
       assert.ok(text().includes("完整尾部标记"));
@@ -202,7 +207,10 @@ test("saved knowledge cards fall back safely when the original card is unavailab
       await flush();
       const { document } = window;
       const bookToggle = () => document.querySelectorAll('button[aria-expanded]')[1] as unknown as HTMLButtonElement;
+      const chapterToggle = () => document.querySelectorAll('button[aria-expanded]')[2] as unknown as HTMLButtonElement;
       await act(async () => { bookToggle().click(); });
+      await act(async () => { chapterToggle().click(); });
+      await flush();
       await flush();
       await flush();
       assert.equal(contentReads, 1);
@@ -263,7 +271,10 @@ test("saved knowledge card chapter cache resets on account change and stays acco
       await flush();
       const { document } = window;
       const bookToggle = () => document.querySelectorAll('button[aria-expanded]')[1] as unknown as HTMLButtonElement;
+      const chapterToggle = () => document.querySelectorAll('button[aria-expanded]')[2] as unknown as HTMLButtonElement;
       await act(async () => { bookToggle().click(); });
+      await act(async () => { chapterToggle().click(); });
+      await flush();
       await flush();
       await flush();
       assert.deepEqual(reads, ["/api/content/chapters/test-book/02-limits"]);
@@ -276,9 +287,13 @@ test("saved knowledge card chapter cache resets on account change and stays acco
       const text = document.body.textContent ?? "";
       assert.equal(text.includes("账号一完整内容标记"), false);
       assert.equal(text.includes("账号一"), false);
-      const nextToggle = () => document.querySelectorAll('button[aria-expanded]')[1] as unknown as HTMLButtonElement;
-      assert.equal(nextToggle().getAttribute("aria-expanded"), "false");
-      await act(async () => { nextToggle().click(); });
+      const nextBookToggle = () => document.querySelectorAll('button[aria-expanded]')[1] as unknown as HTMLButtonElement;
+      const nextChapterToggle = () => document.querySelectorAll('button[aria-expanded]')[2] as unknown as HTMLButtonElement;
+      assert.equal(nextBookToggle().getAttribute("aria-expanded"), "false");
+      assert.equal(nextChapterToggle().getAttribute("aria-expanded"), "false");
+      await act(async () => { nextBookToggle().click(); });
+      await act(async () => { nextChapterToggle().click(); });
+      await flush();
       await flush();
       await flush();
       assert.deepEqual(reads, [
@@ -382,6 +397,7 @@ test("saved knowledge cards render semantic tinted shells immediately, prewarm o
       await flush();
       const { document } = window;
       const bookToggle = () => document.querySelectorAll('button[aria-expanded]')[1] as unknown as HTMLButtonElement;
+      const chapterToggle = () => document.querySelectorAll('button[aria-expanded]')[2] as unknown as HTMLButtonElement;
 
       // Frame 0 (before fetch): semantic brick shell is already present for pitfall cards.
       const shellBefore = document.querySelector('[data-tone="brick"]');
@@ -395,14 +411,16 @@ test("saved knowledge cards render semantic tinted shells immediately, prewarm o
 
       // Expand -> collapse -> re-expand while request is still in flight (must not deadlock).
       await act(async () => { bookToggle().click(); });
+      await act(async () => { chapterToggle().click(); });
       assert.ok(document.querySelector('[data-tone="brick"]'), "loading state retains semantic tinted shell");
-      await act(async () => { bookToggle().click(); });
-      await act(async () => { bookToggle().click(); });
+      await act(async () => { chapterToggle().click(); });
+      await act(async () => { chapterToggle().click(); });
 
       resolveChapter(json({
         slug: "02-limits", number: 2, updatedAt: "2026-01-01", sources: [],
         versions: { zh: { title: "极限", body: "## limits\n\n> **误区**：完整渲染后的误区正文标记。" } },
       }));
+      await flush();
       await flush();
       await flush();
       assert.equal(contentReads, 1);

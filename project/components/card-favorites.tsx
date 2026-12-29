@@ -283,7 +283,7 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
       }
       hostsByCardRef.current.clear();
       for (const cardEl of styledCardsRef.current) {
-        cardEl.classList.remove(styles.positionedCard, styles.keyCard, styles.flashTarget);
+        cardEl.classList.remove(styles.positionedCard, styles.floatingCard, styles.keyCard, styles.flashTarget);
       }
       styledCardsRef.current.clear();
     };
@@ -341,7 +341,7 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
       }
       for (const cardEl of styledCardsRef.current) {
         if (!activeElements.has(cardEl) || !cardEl.isConnected) {
-          cardEl.classList.remove(styles.positionedCard, styles.keyCard, styles.flashTarget);
+          cardEl.classList.remove(styles.positionedCard, styles.floatingCard, styles.keyCard, styles.flashTarget);
           styledCardsRef.current.delete(cardEl);
         }
       }
@@ -357,8 +357,10 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
 
         if (isKeyQuote) {
           card.element.classList.add(styles.keyCard);
+          card.element.classList.remove(styles.floatingCard);
         } else {
           card.element.classList.add(styles.positionedCard);
+          card.element.classList.toggle(styles.floatingCard, !head);
         }
         styledCardsRef.current.add(card.element);
 

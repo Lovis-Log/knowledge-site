@@ -107,7 +107,8 @@ test("favorites folds books by default and expand/collapse-all matches annotatio
       const toggleAll = () =>
         document.querySelector('button[aria-label="Collapse all"], button[aria-label="Expand all"]') as unknown as HTMLButtonElement;
       const expandedButtons = () =>
-        [...document.querySelectorAll('button[aria-expanded]')] as unknown as HTMLButtonElement[];
+        [...document.querySelectorAll('button[aria-expanded]')]
+          .filter((btn) => !btn.textContent?.includes("查看题目") && !btn.textContent?.includes("收起题目")) as unknown as HTMLButtonElement[];
       assert.ok(toggleAll(), "toggle-all button should exist");
       assert.equal(toggleAll().getAttribute("aria-label"), "Expand all");
       assert.equal(toggleAll().getAttribute("data-ui-aria-zh"), "全部展开");
@@ -168,6 +169,131 @@ test("favorites folds books by default and expand/collapse-all matches annotatio
   }
 });
 
+test("favorites folds chapters inside each book like annotations and unifies saved articles with saved cards", async () => {
+  const fetchMock = (async (input: RequestInfo | URL) => {
+    const url = String(input);
+    if (url === "/api/favorites") {
+      return json({
+        items: [
+          {
+            book: "unknown-book",
+            chapter: "01-limits",
+            href: "/books/unknown-book/01-limits/",
+            title: { zh: "极限与连续", en: "Limits" },
+          },
+          {
+            book: "unknown-book",
+            chapter: "03-integrals",
+            href: "/books/unknown-book/03-integrals/",
+            title: { zh: "定积分", en: "Definite integrals" },
+          },
+        ],
+      });
+    }
+    if (url.startsWith("/api/favorite-cards")) {
+      return json({
+        account: "u1",
+        items: [
+          {
+            book: "unknown-book",
+            chapter: "01-limits",
+            cardKey: "card-1",
+            cardKind: "key",
+            cardTitle: "夹逼准则",
+            excerpt: "摘要一",
+            createdAt: 1,
+            available: true,
+            chapterTitle: { zh: "极限与连续", en: "Limits" },
+            href: "/books/unknown-book/01-limits/#card-1",
+          },
+          {
+            book: "unknown-book",
+            chapter: "02-derivatives",
+            cardKey: "card-2",
+            cardKind: "question",
+            cardTitle: "求导练习",
+            excerpt: "摘要二",
+            createdAt: 2,
+            available: true,
+            chapterTitle: { zh: "导数与微分", en: "Derivatives" },
+            href: "/books/unknown-book/02-derivatives/#card-2",
+          },
+        ],
+      });
+    }
+    if (url.startsWith("/api/content/chapters/")) {
+      return json({
+        slug: "01-limits",
+        number: 1,
+        updatedAt: "2026-01-01",
+        sources: [],
+        versions: { zh: { title: "极限与连续", body: "## limits\n\n> **关键结论**：夹逼准则。" } },
+      });
+    }
+    throw new Error(`unexpected request ${url}`);
+  }) as typeof fetch;
+  const previousFetch = globalThis.fetch;
+  globalThis.fetch = fetchMock;
+  try {
+    await withDom(async (window, render, flush) => {
+      await render(createElement(FavoritesView, { shelves: [] }));
+      await flush();
+      const { document } = window;
+
+      const toggleAll = () =>
+        document.querySelector('button[aria-label="Collapse all"], button[aria-label="Expand all"]') as unknown as HTMLButtonElement;
+      const expandedButtons = () =>
+        [...document.querySelectorAll('button[aria-expanded]')]
+          .filter((btn) => !btn.textContent?.includes("查看题目") && !btn.textContent?.includes("收起题目")) as unknown as HTMLButtonElement[];
+
+      // Category open, Book collapsed, 2 chapters with cards/questions collapsed (03-integrals is article-only direct row).
+      assert.deepEqual(
+        expandedButtons().map((btn) => btn.getAttribute("aria-expanded")),
+        ["true", "false", "false", "false"],
+      );
+
+      // Chapter 01 has both saved article and card -> chapter header exposes direct article link + independent unstar.
+      const articleHeaderLink = document.querySelector('a[href="/books/unknown-book/01-limits/"]');
+      assert.ok(articleHeaderLink, "chapter with both saved article and card should expose article link on chapter header");
+      assert.ok(articleHeaderLink.textContent?.includes("文章"));
+      // Article-only chapter 03 stays a 1-click row without an extra fold toggle.
+      const articleOnlyLink = document.querySelector('a[href="/books/unknown-book/03-integrals/"]');
+      assert.ok(articleOnlyLink);
+      assert.ok(articleOnlyLink.textContent?.includes("定积分"));
+
+      // Expand all opens Category + Book + both foldable chapters.
+      await act(async () => { toggleAll().click(); });
+      await flush();
+      assert.deepEqual(
+        expandedButtons().map((btn) => btn.getAttribute("aria-expanded")),
+        ["true", "true", "true", "true"],
+      );
+
+      // Collapse all closes Book + both chapters while leaving Category open.
+      await act(async () => { toggleAll().click(); });
+      await flush();
+      assert.deepEqual(
+        expandedButtons().map((btn) => btn.getAttribute("aria-expanded")),
+        ["true", "false", "false", "false"],
+      );
+
+      // Searching for a question auto-expands the matching Book and Chapter.
+      const search = document.querySelector('input[type="search"]') as unknown as HTMLInputElement;
+      await act(async () => {
+        Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")!.set!.call(search, "求导练习");
+        search.dispatchEvent(new window.Event("input", { bubbles: true }) as unknown as Event);
+      });
+      await flush();
+      assert.deepEqual(
+        expandedButtons().map((btn) => btn.getAttribute("aria-expanded")),
+        ["true", "true", "true"],
+      );
+    });
+  } finally {
+    globalThis.fetch = previousFetch;
+  }
+});
+
 test("annotations expand/collapse-all opens categories, books and articles, then collapses books and articles while keeping categories open", async () => {
   const fetchMock = (async (input: RequestInfo | URL) => {
     const url = String(input);
@@ -203,7 +329,8 @@ test("annotations expand/collapse-all opens categories, books and articles, then
       const toggleAll = () =>
         document.querySelector('button[aria-label="Collapse all"], button[aria-label="Expand all"]') as unknown as HTMLButtonElement;
       const expandedButtons = () =>
-        [...document.querySelectorAll('button[aria-expanded]')] as unknown as HTMLButtonElement[];
+        [...document.querySelectorAll('button[aria-expanded]')]
+          .filter((btn) => !btn.textContent?.includes("查看题目") && !btn.textContent?.includes("收起题目")) as unknown as HTMLButtonElement[];
 
       // Default: category open, book & article closed -> button offers Expand all.
       assert.equal(toggleAll().getAttribute("aria-label"), "Expand all");

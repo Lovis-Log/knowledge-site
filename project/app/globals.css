@@ -315,12 +315,6 @@ button {
   background: var(--hover);
 }
 
-/* An older account links an email before it can keep reading. Until then the
-   header keeps only the site mark, so no right-hand control is offered. */
-body:has(.account-settings[data-bind-only]) .site-header .site-nav {
-  display: none;
-}
-
 /* ---------- donate ---------- */
 
 .donate {
@@ -3513,9 +3507,13 @@ html.lm-modal-open {
 .feature-tabs a[aria-current="page"]::after { transform: scaleX(1); }
 .about-section {
   display: grid;
-  grid-template-columns: 10rem minmax(0, 43em);
-  gap: 12px clamp(24px, 5vw, 72px);
+  grid-template-columns: 8.5rem minmax(0, 45em);
+  gap: 10px clamp(16px, 2vw, 24px);
   padding-block: 1.75em;
+}
+:where(html[data-ui-lang="zh"]) .about-section {
+  grid-template-columns: 7.2rem minmax(0, 45em);
+  gap: 10px clamp(14px, 1.8vw, 22px);
 }
 .about-section + .about-section { border-top: 1px solid var(--rule); }
 .prose .about-section h2 {

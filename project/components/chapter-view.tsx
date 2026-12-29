@@ -1,17 +1,15 @@
 "use client";
 import Link from "next/link";
-import { studyBlockProfile } from "@/lib/study-blocks";
-import { CardFavorites } from "./card-favorites";
-import { parseNumberedTranslations } from "@/lib/campus-folds";
-import { UiText } from "@/components/ui-text";
+import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 import { notFound } from "next/navigation";
+import { UiText } from "@/components/ui-text";
 import { ChapterPager } from "@/components/chapter-pager";
-import { InlineMarkdown, Markdown } from "@/components/markdown";
 import { MobileContents, type DirectoryItem } from "./mobile-contents";
 import { anchorIdFromHash } from "@/components/navigation-feedback";
 import { ReadingLayout } from "@/components/reading-layout";
-import { useEffect, useRef, type MouseEvent } from "react";
+import { CardFavorites } from "./card-favorites";
 import { useReadingState } from "@/lib/reading-state-client";
+import { primeChapterBootstrap } from "@/lib/chapter-bootstrap";
 import { isReadingJumping, revealAnchorTarget, smartScrollToElement } from "@/lib/reading-scroll";
 import { useHighlightQueue } from "@/lib/reading-highlight-queue";
 import { ReadingHighlights } from "@/components/reading-highlights";
@@ -21,7 +19,7 @@ import { ReadingToolbar } from "@/components/reading-toolbar";
 import { SessionRecovery } from "@/components/session-recovery";
 import { SourceList } from "@/components/source-list";
 import { TableOfContents } from "@/components/table-of-contents";
-import { FavoriteButton } from "@/components/favorites";
+import { FavoriteButton } from "@/components/favorite-button";
 import { useContent } from "@/content/client";
 import type { Lang } from "@/content/types";
 import { contentTypeLabel } from "@/lib/content-labels";
@@ -30,6 +28,7 @@ import { formatDate, paddedNumber } from "@/lib/format";
 import { bookGroupStorageKey } from "@/lib/crumbs";
 import { chapterGroupOf, chapterHeading } from "@/lib/chapter-label";
 import { studyPeriodLabel } from "@/lib/study-period";
+import type { StudyBlockProfile } from "@/lib/study-blocks";
 import type { buildChapterOutline } from "@/lib/toc";
 
 let initialHashAligned = false;
@@ -39,12 +38,29 @@ export default function ChapterView({
   chapterSlug,
   outline,
   directory,
+  summaries,
+  articleContent,
+  studyProfile,
+  showStandaloneTranslation,
+  longChapter,
 }: {
   directory: DirectoryItem[];
   bookSlug: string;
   chapterSlug: string;
   outline: ReturnType<typeof buildChapterOutline>;
+  summaries: Partial<Record<Lang, ReactNode>>;
+  articleContent: ReactNode;
+  studyProfile: StudyBlockProfile | null;
+  showStandaloneTranslation: boolean;
+  longChapter: boolean;
 }) {
+  // Start one batched chapter bootstrap request before child hooks run so
+  // AccountMenu, ReadingState, FavoriteButton, CardFavorites, and Annotations
+  // share a single HTTP request and a single D1 batch.
+  if (typeof window !== "undefined") {
+    primeChapterBootstrap(bookSlug, chapterSlug);
+  }
+
   const article = useRef<HTMLDivElement>(null);
   const annotationSlot = useRef<HTMLDivElement>(null);
   const railAnnotationSlot = useRef<HTMLDivElement>(null);
@@ -79,28 +95,15 @@ export default function ChapterView({
     smartScrollToElement(target, { instant: true, settle: true, observe: article.current });
   }, [bookSlug, chapterSlug]);
   if (!book || !chapter || !outline.langs.length) notFound();
-  const { langs, bilingual, hasTranslation, tocs, translationToc } = outline;
+  const { langs, bilingual, tocs, translationToc } = outline;
 
   const grouped = Boolean(group);
   const heading = chapterHeading(chapter, book.groups);
   const campusReading = book.category === "campus-courses";
-  const isOriginal = Boolean(chapter.tags?.includes("原文"));
-  const studyProfile = studyBlockProfile(book.slug, { isOriginal });
   const studyInteractive = Boolean(studyProfile);
-  const numberedParagraphs = book.slug === "english-news-reading";
-  const inlineTranslations =
-    studyProfile === "english-news" && chapter.translation
-      ? parseNumberedTranslations(chapter.translation.body)
-      : undefined;
-  const usesInlineTranslations = Boolean(inlineTranslations && inlineTranslations.size > 0);
-  const showStandaloneTranslation = hasTranslation && !usesInlineTranslations;
   const effectiveOutline = showStandaloneTranslation
     ? outline
     : { ...outline, hasTranslation: false, translationToc: [] };
-  const bodyChars =
-    langs.reduce((sum, lang) => sum + chapter.versions[lang]!.body.length, 0) +
-    (showStandaloneTranslation ? chapter.translation!.body.length : 0);
-  const longChapter = bodyChars >= 16_000;
   const grade = studyPeriodLabel(book);
 
   const langBlock = (lang: Lang): Record<string, string> =>
@@ -161,12 +164,13 @@ export default function ChapterView({
           </p>
           {langs.map((lang) => {
             const version = chapter.versions[lang]!;
+            const renderedSummary = summaries[lang];
             return (
               <div key={lang} {...langBlock(lang)}>
                 <h1 className="chapter-title">{version.title}</h1>
-                {version.summary && (
+                {renderedSummary && (
                   <div className="chapter-lede">
-                    <InlineMarkdown>{version.summary}</InlineMarkdown>
+                    {renderedSummary}
                   </div>
                 )}
               </div>
@@ -286,30 +290,7 @@ export default function ChapterView({
           data-cpp-exercises={book.slug === "campus-cpp-programming" && (groupId === "homework" || groupId === "exam") ? "" : undefined}
           ref={article}
         >
-          <div data-reading-block="notes">
-            {langs.map((lang) => (
-              <div key={lang} className="prose lang-block" data-highlight-view={lang} {...langBlock(lang)}>
-                <Markdown
-                  questions={chapter.versions[lang]!.questions}
-                  studyProfile={studyProfile}
-                  inlineTranslations={inlineTranslations}
-                  markdown={chapter.versions[lang]!.body}
-                  lang={lang}
-                  numberedParagraphs={numberedParagraphs}
-                />
-              </div>
-            ))}
-          </div>
-          {showStandaloneTranslation && (
-            <div
-              data-reading-block="translation"
-              data-highlight-view="translation"
-              className="prose lang-block"
-              lang="zh-CN"
-            >
-              <Markdown markdown={chapter.translation!.body} lang="en" numberedParagraphs={numberedParagraphs} />
-            </div>
-          )}
+          {articleContent}
         </div>
         {studyInteractive && <CardFavorites root={article} key={"cards/" + book.slug + "/" + chapter.slug}
           book={book.slug} chapter={chapter.slug} />}

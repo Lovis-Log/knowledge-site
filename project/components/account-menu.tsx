@@ -11,6 +11,7 @@ import { AccountAvatar } from "@/components/account-avatar";
 import { DestinationIcon } from "@/components/page-heading";
 import { RocketLoader } from "@/components/rocket-loader";
 import { accountSessionChange, api } from "@/lib/api";
+import "@/lib/chapter-bootstrap";
 import { uiLabel } from "@/lib/ui-language";
 
 type Account = {

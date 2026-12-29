@@ -63,12 +63,24 @@ function getCsrf() {
   });
 }
 
+export function primeCsrfToken(token: string) {
+  if (/^[a-f0-9]{64}$/.test(token)) {
+    csrfToken = Promise.resolve(token);
+  }
+}
+
 // Deduplicate concurrent in-flight /api/auth/me checks (e.g. header + protected shell
 // on tab resume) without caching settled responses across subsequent fail-closed checks.
 let authMeInflight: Promise<unknown> | undefined;
+let authMeInterceptor: (() => Promise<unknown> | null) | undefined;
+
+export function registerAuthMeBootstrap(fn: () => Promise<unknown> | null) {
+  authMeInterceptor = fn;
+}
 
 export function clearAuthMeCache() {
   authMeInflight = undefined;
+  csrfToken = undefined;
 }
 
 async function send<T>(
@@ -133,7 +145,11 @@ export async function api<T>(
   if (method === "GET") {
     if (path === "/api/auth/me" && typeof window !== "undefined") {
       if (!authMeInflight) {
-        const request = send<T>(path, method, data).finally(() => {
+        const bootstrapped = authMeInterceptor?.();
+        const request = (bootstrapped
+          ? bootstrapped.catch(() => send<T>(path, method, data))
+          : send<T>(path, method, data)
+        ).finally(() => {
           if (authMeInflight === request) authMeInflight = undefined;
         });
         authMeInflight = request;

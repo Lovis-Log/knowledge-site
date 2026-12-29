@@ -33,8 +33,21 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
     const passed = (index: number) => visible[index].getBoundingClientRect().top <= threshold;
 
     const refreshVisible = () => {
-      // 双语页面两版正文同时在 DOM 中，只缓存当前可见的那一版，避免每次滚动全量查布局
-      visible = headings.filter((heading) => heading.getClientRects().length > 0);
+      // Check visibility at the 1–3 top-level `.prose` language/view containers
+      // instead of calling `getClientRects()` on every heading: calling layout
+      // APIs on headings nested inside `[data-long-chapter] .math-item-card`
+      // forces Chromium to un-skip offscreen `content-visibility: auto` subtrees.
+      const proseVisibility = new Map<Element, boolean>();
+      visible = headings.filter((heading) => {
+        const container = heading.closest(".prose");
+        if (!container) return heading.getClientRects().length > 0;
+        let shown = proseVisibility.get(container);
+        if (shown === undefined) {
+          shown = container.getClientRects().length > 0;
+          proseVisibility.set(container, shown);
+        }
+        return shown;
+      });
     };
 
     const update = () => {

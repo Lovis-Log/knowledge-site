@@ -5,7 +5,7 @@ author: ""
 subtitle: 大一
 coverImage: /covers/editorial-campus-cpp-programming-v1.webp
 description: 大一 C++ 程序设计课程的课堂笔记与 OJ 作业解析。
-longDescription: 依据课件整理计算机基础、基本语法、流程控制、函数、指针、位运算与结构，配合图示梳理参数传递、递归、数组和动态存储。作业目录包括 OJ 作业、实验、两组期末复习题、两次期末考试复盘与总复习（一）。试卷目录收录两套笔试卷，逐题附答案和评分标准。
+longDescription: 依据课件整理计算机基础、基本语法、流程控制、函数、指针、位运算与结构，配合图示梳理参数传递、递归、数组和动态存储，附 OJ 作业、实验、期末复习与笔试卷解析。
 category: campus-courses
 studyPeriod: 大一
 updatedAt: "2026-12-29"

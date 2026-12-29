@@ -629,17 +629,29 @@ export async function annotationPageExcerpts(
   return excerpts;
 }
 
-export async function getReadingAnnotations(
+export function readingAnnotationsChapterQuery(
   db: D1DatabaseSession,
   account: string,
   { book, chapter }: Target,
 ) {
-  const { results } = await db.prepare(
+  return db.prepare(
     `SELECT ${annotationColumns} FROM reading_annotations
      WHERE user_id=? AND book=? AND chapter=? AND deleted=0
      ORDER BY start,id`,
-  ).bind(account, book, chapter).all<AnnotationRow>();
-  return { account, annotations: results.map(toAnnotation) };
+  ).bind(account, book, chapter);
+}
+
+export function mapReadingAnnotationRows(rows: readonly AnnotationRow[]): ReadingAnnotation[] {
+  return rows.map(toAnnotation);
+}
+
+export async function getReadingAnnotations(
+  db: D1DatabaseSession,
+  account: string,
+  target: Target,
+) {
+  const { results } = await readingAnnotationsChapterQuery(db, account, target).all<AnnotationRow>();
+  return { account, annotations: mapReadingAnnotationRows(results) };
 }
 
 export async function saveReadingAnnotation(

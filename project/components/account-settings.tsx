@@ -6,10 +6,11 @@ import { UiText } from '@/components/ui-text';
 import { AccountAvatar } from '@/components/account-avatar';
 import { PageHeading } from '@/components/page-heading';
 import { PasswordInput } from '@/components/password-input';
-import { EmailCodeFields } from '@/components/email-code-fields';
 import { RocketLoader } from '@/components/rocket-loader';
 import { navigateDocument } from '@/components/navigation-feedback';
 import { clearReadingRecentCache } from '@/lib/reading-state-client';
+import { clearChapterBootstrap } from '@/lib/chapter-bootstrap';
+import { clearUpdatesCache } from '@/components/changelog-view';
 
 type Settings = { username: string; email?: string | null; role: string; features: { changePassword: boolean; deleteAccount: boolean } };
 type Action = 'profile' | 'password' | 'delete';
@@ -32,7 +33,7 @@ export function AccountSettings() {
   const [settings, setSettings] = useState<Settings | null>(null);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [busy, setBusy] = useState<Action | 'email' | 'signout' | null>(null);
+  const [busy, setBusy] = useState<Action | 'signout' | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [panel, setPanel] = useState<Action | null>('profile');
   const [panelMotion, setPanelMotion] = useState<PanelMotion | null>(null);
@@ -46,7 +47,6 @@ export function AccountSettings() {
     api<Settings>('/api/account/settings').then(value => {
       if (live) {
         setSettings(value);
-        if (value.email === null) setPanel(null);
         setError('');
       }
     }).catch(caught => {
@@ -75,6 +75,8 @@ export function AccountSettings() {
     try {
       await api('/api/auth/logout', 'POST', {});
       clearReadingRecentCache();
+      clearChapterBootstrap();
+      clearUpdatesCache();
       navigateDocument('/');
     } catch (caught) {
       setSignOutError(caught instanceof Error ? caught.message : '退出失败 / Unable to sign out');
@@ -113,6 +115,8 @@ export function AccountSettings() {
       } else {
         await api('/api/account/delete', 'POST', values);
         clearReadingRecentCache();
+        clearChapterBootstrap();
+        clearUpdatesCache();
         try { localStorage.removeItem('shufang:progress'); localStorage.removeItem('shufang:last-read'); } catch { /* Storage may be unavailable. */ }
       }
       navigateDocument('/login/');
@@ -120,24 +124,7 @@ export function AccountSettings() {
     finally { lock.current = false; setBusy(null); }
   }
 
-  async function bindEmail(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (lock.current) return;
-    const values = Object.fromEntries(new FormData(event.currentTarget));
-    lock.current = true;
-    setBusy('email');
-    setError('');
-    try {
-      await api('/api/account/email', 'POST', values);
-      navigateDocument('/login/?email-linked=1');
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : '绑定失败 / Could not link email');
-      lock.current = false;
-      setBusy(null);
-    }
-  }
-
-  return <section className="shell feature-page account-settings" data-bind-only={!settings || settings.email === null ? "" : undefined}>
+  return <section className="shell feature-page account-settings">
     <PageHeading kind="settings" zh="账号设置" en="Account settings" />
     {error && <p role="alert">{error}</p>}{notice && <p role="status">{notice}</p>}
     {!settings ? error ? <button type="button" onClick={() => { setError(''); setAttempt(value => value + 1); }}><UiText zh="重新加载" en="Retry" /></button> : <RocketLoader /> : <>
@@ -159,7 +146,7 @@ export function AccountSettings() {
           <UiText zh="退出登录" en="Sign out" />
         </button>
       </div>
-      {settings.email !== null && <div className="account-settings__controls">
+      <div className="account-settings__controls">
         {panels.map(({ id, zh, en }) => <button key={id} ref={node => { triggers.current[id] = node; }} type="button"
           id={`account-trigger-${id}`} aria-disabled={busy !== null} aria-expanded={panel === id} aria-controls={`account-panel-${id}`} onClick={() => {
             if (lock.current) return;
@@ -175,19 +162,8 @@ export function AccountSettings() {
             setPanelMotion(panel ? (panelOrder(id) > panelOrder(panel) ? 'forward' : 'back') : null);
             setPanel(id);
           }}><UiText zh={zh} en={en} /></button>)}
-      </div>}
-      {settings.email === null && <section className="account-settings__email account-settings__panel" aria-labelledby="link-email-heading">
-        <h2 id="link-email-heading"><UiText zh="绑定邮箱" en="Link an email" /></h2>
-        <p><UiText zh="登录系统已升级，需要绑定邮箱。绑定后请用邮箱和原密码重新登录，即可继续阅读。" en="We’ve upgraded sign-in. Link your email, then sign in again with that address and your existing password to keep reading." /></p>
-        <form onSubmit={bindEmail} method="post">
-          <fieldset disabled={busy !== null}>
-            <EmailCodeFields purpose="bind" disabled={busy !== null} />
-            <label htmlFor="link-email-password"><UiText zh="当前密码" en="Current password" /></label><FreshPassword id="link-email-password" />
-            <div className="account-settings__actions"><button type="submit"><UiText zh={busy === 'email' ? '绑定中…' : '绑定并重新登录'} en={busy === 'email' ? 'Linking…' : 'Link email and sign in again'} /></button></div>
-          </fieldset>
-        </form>
-      </section>}
-      {settings.email !== null && panels.map(({ id }) => <div key={id} id={`account-panel-${id}`} className="account-settings__disclosure"
+      </div>
+      {panels.map(({ id }) => <div key={id} id={`account-panel-${id}`} className="account-settings__disclosure"
         role="region" aria-labelledby={`account-trigger-${id}`} hidden={panel !== id}
         data-panel-slide={panel === id && panelMotion ? panelMotion : undefined}>
         {panel === id && <div className="account-settings__panel">

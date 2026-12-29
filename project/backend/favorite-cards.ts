@@ -20,7 +20,7 @@ export type CardTargetResolver = {
   chapterTitle: (path: string) => ChapterTitle | undefined;
 };
 
-type FavoriteCardRow = {
+export type FavoriteCardRow = {
   book: string;
   chapter: string;
   cardKey: string;
@@ -32,6 +32,36 @@ type FavoriteCardRow = {
 
 const cardColumns =
   "book,chapter,card_key AS cardKey,card_title AS cardTitle,card_kind AS cardKind,excerpt,created_at AS createdAt";
+
+export function chapterFavoriteCardsQuery(
+  db: DB,
+  account: string,
+  target: { book: string; chapter: string },
+  resolver: CardTargetResolver,
+) {
+  const keys = resolver.bookKeys(target.book);
+  return db
+    .prepare(
+      `SELECT ${cardColumns} FROM favorite_cards WHERE user_id=? AND book IN (${keys.map(() => "?").join(",")}) AND chapter=? ORDER BY created_at DESC, rowid DESC`,
+    )
+    .bind(account, ...keys, target.chapter);
+}
+
+export function mapFavoriteCardRows(
+  rows: readonly FavoriteCardRow[],
+  resolver: CardTargetResolver,
+): FavoriteCardItem[] {
+  const seen = new Set<string>();
+  const items: FavoriteCardItem[] = [];
+  for (const row of rows) {
+    const item = toItem(row, resolver);
+    const dedupKey = `${item.book}\u0000${item.chapter}\u0000${item.cardKey}`;
+    if (seen.has(dedupKey)) continue;
+    seen.add(dedupKey);
+    items.push(item);
+  }
+  return items;
+}
 
 function toItem(row: FavoriteCardRow, resolver: CardTargetResolver): FavoriteCardItem {
   const target = resolver.canonicalTarget(row.book, row.chapter);

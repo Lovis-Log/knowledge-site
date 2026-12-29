@@ -9,6 +9,7 @@ import { getPackedPageCatalog, getPageCatalog } from "../../content/catalog";
 import { packCatalog, unpackCatalog } from "../../content/catalog-storage";
 import { LandingLibraryLink } from "../../components/landing/library-entry";
 import { Markdown } from "../../components/markdown";
+import { ServerMarkdown } from "../../components/server-markdown";
 import { landingVolumes } from "../../components/landing/landing-copy";
 import { activeHeadingIndex } from "../../lib/active-heading";
 import { buildToc } from "../../lib/toc";
@@ -73,6 +74,21 @@ test("packed catalogs preserve section order and shared book references", () => 
     for (const entry of actual) {
       const body = entry.versions.zh?.body || entry.versions.en?.body;
       assert.equal(Boolean(body), entry.slug === chapter);
+    }
+    const bodyless = unpackCatalog(getPackedPageCatalog({ book: book.slug, chapter, includeBody: false }));
+    for (const entry of bodyless.books[0].chapters) {
+      assert.equal(entry.versions.zh?.body ?? "", "");
+      assert.equal(entry.versions.en?.body ?? "", "");
+    }
+  }
+  const slim = unpackCatalog(getPackedPageCatalog({ slim: true }));
+  assert.equal(slim.books.length, full.books.length);
+  for (const entry of slim.books) {
+    assert.equal(entry.links, undefined);
+    for (const ch of entry.chapters) {
+      assert.deepEqual(ch.sources, []);
+      assert.equal(ch.prereqs, undefined);
+      assert.equal(ch.translation, undefined);
     }
   }
 });
@@ -154,6 +170,65 @@ test("CMU lecture timelines stay plain and prose carries no timestamp links", ()
   for (const chapter of book.chapters) for (const version of Object.values(chapter.versions)) {
     assert.doesNotMatch(version.body, /\[\d+(?::\d\d){1,2}\]\(|(?:youtube\.com|youtu\.be)\/[^\s)]*[?&](?:t|start)=\d/i, chapter.slug);
   }
+});
+
+test("ServerMarkdown matches Markdown output for math, study blocks, headings, linked images and XSS safety", () => {
+  const sample = [
+    "## 基本概念",
+    "",
+    "行内公式 $\\frac{1}{2} + \\sum_{k=1}^{n} k$ 与块级公式：",
+    "",
+    "$$",
+    "\\int_0^1 x^2 \\, dx = \\frac{1}{3}",
+    "$$",
+    "",
+    "> **例 1**：求极限 $\\lim_{x \\to 0} \\frac{\\sin x}{x}$。",
+    "",
+    "> **解答**：由夹逼准则得结果为 $1$。",
+    "",
+    "> **误区**：不能直接代入 $0/0$。",
+    "",
+    "> **关键结论**：重要极限成立。",
+    "",
+    "[![Plot](/images/graph.png)](https://example.org/src)",
+    "",
+    "```ts",
+    "const x = 1;",
+    "```",
+  ].join("\n");
+  const serverHtml = renderToStaticMarkup(createElement(ServerMarkdown, {
+    markdown: sample, lang: "zh", studyProfile: "campus-stem",
+  }));
+  const clientHtml = renderToStaticMarkup(createElement(Markdown, {
+    markdown: sample, lang: "zh", studyProfile: "campus-stem",
+  }));
+  assert.match(serverHtml, /id="zh-基本概念"/);
+  assert.match(serverHtml, /class="katex-mathml".*?<math[ >]/s);
+  assert.match(serverHtml, /data-fold-kind="solution"/);
+  assert.match(serverHtml, /data-card-kind="pitfall"/);
+  assert.match(serverHtml, /data-card-kind="key"/);
+  assert.match(serverHtml, /<button[^>]+class="zoomable"[^>]*><img[^>]+loading="lazy"/);
+  assert.doesNotMatch(serverHtml, /<a[^>]*><button/);
+  assert.match(serverHtml, /class="hljs/);
+  // Normalized HTML (ignoring React useId suffixes) must match client Markdown output.
+  const normalize = (html: string) => html.replace(/fold-body-[^"]+/g, "fold-body-ID");
+  assert.equal(normalize(serverHtml), normalize(clientHtml));
+  // Heading IDs and KaTeX TeX annotations must match client Markdown identically.
+  const extract = (html: string, re: RegExp) => [...html.matchAll(re)].map((m) => m[1]);
+  assert.deepEqual(
+    extract(serverHtml, /<h[23] id="([^"]+)">/g),
+    extract(clientHtml, /<h[23] id="([^"]+)">/g),
+  );
+  assert.deepEqual(
+    extract(serverHtml, /<annotation encoding="application\/x-tex">([^<]+)<\/annotation>/g),
+    extract(clientHtml, /<annotation encoding="application\/x-tex">([^<]+)<\/annotation>/g),
+  );
+  // Untrusted KaTeX expressions remain XSS-safe on the server path too.
+  const unsafe = renderToStaticMarkup(createElement(ServerMarkdown, {
+    markdown: "$\\href{javascript:alert(1)}{x} \\frac{<marker-9>}$", lang: "zh",
+  }));
+  assert.doesNotMatch(unsafe, /<marker-9>|<a\b/);
+  assert.match(unsafe, /class="katex-error"/);
 });
 
 test("live TOC lookup tolerates reverse scroll, jumps, changed layout, empty views and stale hints", () => {
