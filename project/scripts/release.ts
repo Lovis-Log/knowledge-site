@@ -10,7 +10,7 @@ if (args.some((arg) => !["--check", "--resume"].includes(arg)))
 const checkOnly = args.includes("--check");
 const resume = args.includes("--resume");
 if (checkOnly && resume) throw new Error("Choose --check or --resume");
-const base = "https://lovismind.pages.dev";
+const base = "https://lovismind.top";
 const wrangler = "node_modules/wrangler/bin/wrangler.js";
 const databaseLimit = 500_000_000;
 const databaseReserve = 30_000_000;

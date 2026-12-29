@@ -82,7 +82,7 @@ export default function AboutPage() {
         en={<>These notes draw on public courses, documentation, and my own study. Copyright remains with the original authors; rights holders may contact me for removal.</>} /></p>
       </AboutSection>
       <AboutSection zh="联系站主" en="Contact">
-        <p className="about-contact"><span className="about__email">aspiration653@gmail.com</span><CopyButton value="aspiration653@gmail.com" /></p>
+        <p className="about-contact"><span className="about__email">contact@lovismind.top</span><CopyButton value="contact@lovismind.top" /></p>
       </AboutSection>
       <p className="about__back"><Link className="text-link" href="/library/"><UiText zh="← 回到书库" /></Link></p>
     </AboutTabs></div>

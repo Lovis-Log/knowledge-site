@@ -26,7 +26,7 @@ const ENV_CONFIGS: Record<TargetEnv, EnvConfig> = {
   production: {
     env: "production",
     project: "lovismind",
-    liveUrl: "https://lovismind.pages.dev",
+    liveUrl: "https://lovismind.top",
     deploymentUrl: /^https:\/\/[0-9a-f]{8}\.lovismind\.pages\.dev$/,
     archivePrefix: "lovismind-content",
   },

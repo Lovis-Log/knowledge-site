@@ -9,7 +9,7 @@ import styles from "./submissions.module.css";
 import { RocketLoader } from "./rocket-loader";
 import { CopyButton } from "./copy-button";
 
-const attachmentsEmail = "aspiration653@gmail.com";
+const attachmentsEmail = "contact@lovismind.top";
 
 type Item = {
   id: number;

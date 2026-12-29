@@ -69,7 +69,7 @@ export async function sendVerificationMail(
   try {
     await socket.opened;
     await expect(220);
-    await command("hello", "EHLO lovismind.pages.dev", 250);
+    await command("hello", "EHLO lovismind.top", 250);
     await command("authenticate", "AUTH LOGIN", 334);
     await command("authenticate", base64(sender), 334);
     await command("authenticate", base64(authorizationCode), 235);
