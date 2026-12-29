@@ -1,12 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380"><title>旋转轴在圆盘左侧。从轴到截线的近端与远端分别给出内半径与外半径。</title><rect width="640" height="380" rx="14" fill="#fcfaf5"/><g font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle"><circle cx="386" cy="185" r="130" fill="none" stroke="#17658f" stroke-width="3"/>
-<path d="M100.00 22.00 L100.00 356.00" stroke="#203c55" stroke-width="3" stroke-linejoin="round" fill="none"/>
-<text x="53" y="56" fill="#203c55">x = −b</text>
-<path d="M100.00 185.00 L386.00 185.00" stroke="#203c55" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
-<text x="198" y="173" fill="#203c55">b</text>
-<path d="M282.00 107.00 L490.00 107.00" stroke="#b14029" stroke-width="3" stroke-linejoin="round" fill="none"/>
-<path d="M100.00 107.00 L282.00 107.00" stroke="#b87920" stroke-width="3" stroke-linejoin="round" fill="none"/>
-<text x="190" y="95" fill="#b87920">b − s</text>
-<text x="386" y="94" fill="#b14029">2s</text>
-<text x="386" y="213" fill="#203c55">O</text>
-<text x="396" y="352" fill="#203c55">圆盘截面</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 812" role="img" lang="zh-CN">
+  <title>左图从轴到近端的绿线扫出右图的圆孔，红色截线旋转后形成橙色圆环。</title>
+  <rect width="1120" height="812" fill="#fbf9f5" />
+  <g font-family="Microsoft YaHei, sans-serif">
+    <rect x="36" y="23" width="364" height="38" rx="19" stroke="#c5d6b7" stroke-width="1.5" fill="#e7efe0" />
+    <text x="53" y="50" font-size="21" fill="#446338" font-weight="700">工科数学分析 · 圆盘绕外轴旋转</text>
+    <text x="36" y="106" font-size="36" fill="#1b2b45" font-weight="700">截线的两个端点扫出内圆和外圆</text>
+    <text x="36" y="145" font-size="23" fill="#1b2b45" font-weight="500">旋转轴在圆盘左侧，截线的每一点都与轴有一段距离。</text>
+    <rect x="36" y="164" width="1048" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e1d9cb" />
+    <rect x="36" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
+    <rect x="54" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
+    <text x="59" y="226" font-size="25" fill="#795322" font-weight="700">①</text>
+    <text x="102" y="226" font-size="25" fill="#126988" font-weight="700">取一条水平截线</text>
+    <rect x="54" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
+    <rect x="570" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
+    <rect x="588" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
+    <text x="593" y="226" font-size="25" fill="#795322" font-weight="700">②</text>
+    <text x="636" y="226" font-size="25" fill="#436538" font-weight="700">绕左侧竖轴转一周</text>
+    <rect x="588" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
+    <svg x="67" y="256" width="452" height="407" viewBox="0 60 400 366">
+      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
+        <ellipse cx="246" cy="232" rx="118" ry="118" stroke="#007c76" stroke-width="3" fill="#dbedeb" />
+        <path d="M63.00 86.00 L63.00 374.00" fill="none" stroke="#233e60" stroke-width="3" />
+        <text x="77" y="93" font-size="20" fill="#233e60">旋转轴</text>
+        <path d="M63.00 232.00 L246.00 232.00" fill="none" stroke="#233e60" stroke-width="2" stroke-dasharray="8 8" />
+        <text x="148" y="260" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">b</text>
+        <path d="M63.00 161.20 L151.60 161.20" fill="none" stroke="#167867" stroke-width="5" />
+        <path d="M151.60 161.20 L340.40 161.20" fill="none" stroke="#bb5519" stroke-width="6" />
+        <circle cx="151.6" cy="161.2" r="6" fill="#167867" />
+        <circle cx="340.4" cy="161.2" r="6" fill="#bb5519" />
+        <text x="102" y="147" font-size="26" fill="#167867" font-family="Cambria Math, Georgia, serif" font-style="italic">b − s</text>
+        <text x="246" y="195" font-size="26" fill="#bb5519" font-family="Cambria Math, Georgia, serif" font-style="italic">2s</text>
+        <text x="245" y="394" font-size="24" fill="#007c76">圆盘</text>
+      </g>
+    </svg>
+    <svg x="601" y="256" width="452" height="407" viewBox="400 60 400 366">
+      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
+        <ellipse cx="600" cy="232" rx="153" ry="153" stroke="#bb5519" stroke-width="3" fill="#f9dec7" />
+        <ellipse cx="600" cy="232" rx="49" ry="49" stroke="#167867" stroke-width="3" fill="#fcf9f1" />
+        <path d="M600.00 232.00 L753.00 232.00" fill="none" stroke="#bb5519" stroke-width="4" />
+        <path d="M600.00 232.00 L551.00 232.00" fill="none" stroke="#167867" stroke-width="4" />
+        <circle cx="600" cy="232" r="6" fill="#233e60" />
+        <text x="696" y="217" font-size="26" fill="#bb5519" font-family="Cambria Math, Georgia, serif" font-style="italic">b + s</text>
+        <text x="600" y="265" font-size="20" fill="#167867">孔</text>
+        <text x="600" y="415" font-size="24" fill="#bb5519">圆环截面</text>
+      </g>
+    </svg>
+    <rect x="36" y="697" width="1048" height="91" rx="14" stroke="#e1d2b6" stroke-width="1.5" fill="#f3ead8" />
+    <rect x="54" y="711" width="6" height="62" rx="3" stroke="none" stroke-width="1.5" fill="#126988" />
+    <text x="76" y="731" font-size="23" fill="#446338" font-weight="700">读图要点</text>
+    <text x="76" y="766" font-size="21" fill="#1b2b45" font-weight="500">近端绕轴画出小圆，远端画出大圆。中央白孔没有被扫过，要从大圆面积中扣除。</text>
+  </g>
+</svg>

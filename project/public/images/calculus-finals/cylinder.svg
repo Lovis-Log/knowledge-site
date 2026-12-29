@@ -1,9 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380"><title>球的大圆截面中内接一个矩形，从球心连到矩形右上角得到半径。</title><rect width="640" height="380" rx="14" fill="#fcfaf5"/><g font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle"><circle cx="320" cy="190" r="170" fill="none" stroke="#17658f" stroke-width="3"/>
-<path d="M184.00 88.00 L456.00 88.00 L456.00 292.00 L184.00 292.00 L184.00 88.00" stroke="#17658f" stroke-width="3" stroke-linejoin="round" fill="#d8eaf3"/>
-<path d="M320.00 190.00 L456.00 88.00" stroke="#b14029" stroke-width="3" stroke-linejoin="round" fill="none"/>
-<path d="M320.00 190.00 L456.00 190.00" stroke="#203c55" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
-<text x="379" y="128" fill="#b14029">R</text>
-<text x="550" y="148" fill="#203c55">半高</text>
-<text x="388" y="221" fill="#203c55">底半径</text>
-<text x="298" y="198" fill="#203c55">O</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 812" role="img" lang="zh-CN">
+  <title>左图标出半径、半高和球半径；右图将圆柱沿母线剪开，侧面展开为长方形，另有两个底面。</title>
+  <rect width="1120" height="812" fill="#fbf9f5" />
+  <g font-family="Microsoft YaHei, sans-serif">
+    <rect x="36" y="23" width="324" height="38" rx="19" stroke="#c5d6b7" stroke-width="1.5" fill="#e7efe0" />
+    <text x="53" y="50" font-size="21" fill="#446338" font-weight="700">工科数学分析 · 球内接圆柱</text>
+    <text x="36" y="106" font-size="36" fill="#1b2b45" font-weight="700">半高用于截面，全高用于侧面</text>
+    <text x="36" y="145" font-size="23" fill="#1b2b45" font-weight="500">左图确定半径与高度的关系，右图把两个底面和侧面分别摊开。</text>
+    <rect x="36" y="164" width="1048" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e1d9cb" />
+    <rect x="36" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
+    <rect x="54" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
+    <text x="59" y="226" font-size="25" fill="#795322" font-weight="700">①</text>
+    <text x="102" y="226" font-size="25" fill="#126988" font-weight="700">过球心作轴截面</text>
+    <rect x="54" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
+    <rect x="570" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
+    <rect x="588" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
+    <text x="593" y="226" font-size="25" fill="#795322" font-weight="700">②</text>
+    <text x="636" y="226" font-size="25" fill="#436538" font-weight="700">展开圆柱的表面</text>
+    <rect x="588" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
+    <svg x="67" y="256" width="452" height="407" viewBox="0 60 400 366">
+      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
+        <ellipse cx="199" cy="245" rx="154" ry="154" stroke="#007c76" stroke-width="3" fill="none" />
+        <path d="M75.80 152.60 L322.20 152.60 L322.20 337.40 L75.80 337.40 L75.80 152.60" fill="#dbedeb" stroke="#007c76" stroke-width="2" />
+        <path d="M199.00 245.00 L322.20 245.00 L322.20 152.60 L199.00 245.00" fill="#fae2bc" stroke="#bb5519" stroke-width="2" />
+        <circle cx="199" cy="245" r="6" fill="#bb5519" />
+        <text x="248" y="184" font-size="26" fill="#bb5519" font-family="Cambria Math, Georgia, serif" font-style="italic">R</text>
+        <text x="260" y="273" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">r</text>
+        <text x="291" y="231" font-size="19" fill="#233e60">半高</text>
+        <path d="M60.00 152.60 L60.00 337.40" fill="none" stroke="#91a4af" stroke-width="2" stroke-dasharray="8 8" />
+        <text x="32" y="238" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">h</text>
+      </g>
+    </svg>
+    <svg x="601" y="256" width="452" height="407" viewBox="400 60 400 366">
+      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
+        <path d="M433.00 188.00 L767.00 188.00 L767.00 268.00 L433.00 268.00 L433.00 188.00" fill="#dfefe8" stroke="#167867" stroke-width="2" />
+        <ellipse cx="600" cy="135" rx="53" ry="53" stroke="#007c76" stroke-width="3" fill="#dbedeb" />
+        <ellipse cx="600" cy="321" rx="53" ry="53" stroke="#007c76" stroke-width="3" fill="#dbedeb" />
+        <text x="600" y="142" font-size="24" fill="#007c76">底面</text>
+        <text x="600" y="330" font-size="24" fill="#007c76">底面</text>
+        <text x="600" y="236" font-size="24" fill="#167867">侧面</text>
+        <text x="497" y="176" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">2πr</text>
+        <text x="744" y="234" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">h</text>
+      </g>
+    </svg>
+    <rect x="36" y="697" width="1048" height="91" rx="14" stroke="#e1d2b6" stroke-width="1.5" fill="#f3ead8" />
+    <rect x="54" y="711" width="6" height="62" rx="3" stroke="none" stroke-width="1.5" fill="#126988" />
+    <text x="76" y="731" font-size="23" fill="#446338" font-weight="700">读图要点</text>
+    <text x="76" y="766" font-size="21" fill="#1b2b45" font-weight="500">从球心向截面右上角连线。把圆柱剪开展平，两个底面都要保留。</text>
+  </g>
+</svg>

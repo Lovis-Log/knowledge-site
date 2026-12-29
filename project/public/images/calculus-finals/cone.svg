@@ -1,9 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380"><title>圆锥轴截面是等腰三角形，内切圆的半径垂直于斜边。</title><rect width="640" height="380" rx="14" fill="#fcfaf5"/><g font-family="Microsoft YaHei, sans-serif" font-size="23" text-anchor="middle"><path d="M320.00 24.00 L206.86 344.00 L433.14 344.00 L320.00 24.00" stroke="#203c55" stroke-width="3" stroke-linejoin="round" fill="none"/>
-<circle cx="320" cy="264" r="80" fill="none" stroke="#17658f" stroke-width="3"/>
-<path d="M320.00 24.00 L320.00 344.00" stroke="#17658f" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
-<path d="M320.00 264.00 L395.42 237.33" stroke="#b14029" stroke-width="3" stroke-linejoin="round" fill="none"/>
-<text x="368" y="281" fill="#b14029">r</text>
-<text x="194" y="165" fill="#203c55">h − r</text>
-<text x="376" y="371" fill="#203c55">R</text>
-<text x="450" y="212" fill="#b14029">切点</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 812" role="img" lang="zh-CN">
+  <title>左图为球与圆锥，右图标出球心 O、切点 T、顶点 A 和底面半径 BC，OT 垂直于斜边。</title>
+  <rect width="1120" height="812" fill="#fbf9f5" />
+  <g font-family="Microsoft YaHei, sans-serif">
+    <rect x="36" y="23" width="344" height="38" rx="19" stroke="#c5d6b7" stroke-width="1.5" fill="#e7efe0" />
+    <text x="53" y="50" font-size="21" fill="#446338" font-weight="700">工科数学分析 · 球的外切圆锥</text>
+    <text x="36" y="106" font-size="36" fill="#1b2b45" font-weight="700">切点处的直角怎样联系球半径与锥高？</text>
+    <text x="36" y="145" font-size="23" fill="#1b2b45" font-weight="500">沿轴线剖开圆锥，内切球变成内切圆。</text>
+    <rect x="36" y="164" width="1048" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e1d9cb" />
+    <rect x="36" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
+    <rect x="54" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
+    <text x="59" y="226" font-size="25" fill="#795322" font-weight="700">①</text>
+    <text x="102" y="226" font-size="25" fill="#126988" font-weight="700">球与外切圆锥</text>
+    <rect x="54" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
+    <rect x="570" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
+    <rect x="588" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
+    <text x="593" y="226" font-size="25" fill="#795322" font-weight="700">②</text>
+    <text x="636" y="226" font-size="25" fill="#436538" font-weight="700">取轴截面的一半</text>
+    <rect x="588" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
+    <svg x="67" y="256" width="452" height="407" viewBox="0 60 400 366">
+      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
+        <ellipse cx="198" cy="364" rx="115" ry="32" stroke="#007c76" stroke-width="3" fill="none" />
+        <path d="M198.00 55.00 L83.00 364.00" fill="none" stroke="#233e60" stroke-width="3" />
+        <path d="M198.00 55.00 L313.00 364.00" fill="none" stroke="#233e60" stroke-width="3" />
+        <ellipse cx="198" cy="278" rx="86" ry="86" stroke="#007c76" stroke-width="3" fill="#dbedeb" />
+        <ellipse cx="198" cy="278" rx="86" ry="22" stroke="#007c76" stroke-width="2" fill="none" />
+        <path d="M198.00 55.00 L198.00 364.00" fill="none" stroke="#91a4af" stroke-width="2" stroke-dasharray="8 8" />
+        <circle cx="198" cy="278" r="6" fill="#bb5519" />
+        <text x="231" y="255" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">O</text>
+      </g>
+    </svg>
+    <svg x="601" y="256" width="452" height="407" viewBox="400 60 400 366">
+      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
+        <path d="M485.00 81.00 L485.00 369.00 L586.82 369.00 L485.00 81.00" fill="#dfefe8" stroke="#167867" stroke-width="2" />
+        <path d="M485.00 81.00 L485.00 297.00 L552.88 273.00 L485.00 81.00" fill="#dbedeb" stroke="#007c76" stroke-width="2" />
+        <path d="M485.00 297.00 L552.88 273.00" fill="none" stroke="#bb5519" stroke-width="4" />
+        <path d="M485.00 369.00 L586.82 369.00" fill="none" stroke="#bb5519" stroke-width="4" />
+        <circle cx="552.8822509939085" cy="273.0" r="6" fill="#bb5519" />
+        <text x="466" y="91" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">A</text>
+        <text x="464" y="304" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">O</text>
+        <text x="485" y="400" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">B</text>
+        <text x="601.8233764908629" y="386" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">C</text>
+        <text x="578.8822509939085" y="276.0" font-size="26" fill="#bb5519" font-family="Cambria Math, Georgia, serif" font-style="italic">T</text>
+        <text x="447" y="190" font-size="26" fill="#007c76" font-family="Cambria Math, Georgia, serif" font-style="italic">h − r</text>
+        <text x="526" y="315" font-size="26" fill="#bb5519" font-family="Cambria Math, Georgia, serif" font-style="italic">r</text>
+        <text x="536" y="399" font-size="26" fill="#bb5519" font-family="Cambria Math, Georgia, serif" font-style="italic">R</text>
+        <text x="458" y="347" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">r</text>
+        <path d="M691.00 81.00 L691.00 369.00" fill="none" stroke="#91a4af" stroke-width="2" />
+        <path d="M678.00 81.00 L704.00 81.00" fill="none" stroke="#233e60" stroke-width="3" />
+        <path d="M678.00 369.00 L704.00 369.00" fill="none" stroke="#233e60" stroke-width="3" />
+        <text x="719" y="232" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">h</text>
+        <path d="M548.55 260.74 L536.29 265.08 L540.63 277.33" fill="none" stroke="#bb5519" stroke-width="2" />
+      </g>
+    </svg>
+    <rect x="36" y="697" width="1048" height="91" rx="14" stroke="#e1d2b6" stroke-width="1.5" fill="#f3ead8" />
+    <rect x="54" y="711" width="6" height="62" rx="3" stroke="none" stroke-width="1.5" fill="#126988" />
+    <text x="76" y="731" font-size="23" fill="#446338" font-weight="700">读图要点</text>
+    <text x="76" y="766" font-size="21" fill="#1b2b45" font-weight="500">小三角形的斜边是 AO，大三角形的斜边是 AC。对应边要从相同的角出发找。</text>
+  </g>
+</svg>

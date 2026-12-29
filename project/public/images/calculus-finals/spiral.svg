@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 812" role="img" lang="zh-CN">
+  <title>螺线在 P 点的切向速度分解为橙色径向分量与绿色圆周方向分量，放大后构成等腰直角三角形。</title>
+  <rect width="1120" height="812" fill="#fbf9f5" />
+  <g font-family="Microsoft YaHei, sans-serif">
+    <rect x="36" y="23" width="304" height="38" rx="19" stroke="#c5d6b7" stroke-width="1.5" fill="#e7efe0" />
+    <text x="53" y="50" font-size="21" fill="#446338" font-weight="700">工科数学分析 · 对数螺线</text>
+    <text x="36" y="106" font-size="36" fill="#1b2b45" font-weight="700">弧长微分里的两个垂直分量</text>
+    <text x="36" y="145" font-size="23" fill="#1b2b45" font-weight="500">把螺线上的瞬时运动分解到径向和圆周方向。</text>
+    <rect x="36" y="164" width="1048" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e1d9cb" />
+    <rect x="36" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
+    <rect x="54" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
+    <text x="59" y="226" font-size="25" fill="#795322" font-weight="700">①</text>
+    <text x="102" y="226" font-size="25" fill="#126988" font-weight="700">分解切向速度</text>
+    <rect x="54" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
+    <rect x="570" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
+    <rect x="588" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
+    <text x="593" y="226" font-size="25" fill="#795322" font-weight="700">②</text>
+    <text x="636" y="226" font-size="25" fill="#436538" font-weight="700">放大速度三角形</text>
+    <rect x="588" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
+    <svg x="67" y="256" width="452" height="407" viewBox="0 60 400 366">
+      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
+        <path d="M116.60 288.38 L116.51 288.37 L116.41 288.37 L116.31 288.37 L116.21 288.37 L116.11 288.38 L116.00 288.39 L115.89 288.40 L115.77 288.42 L115.66 288.44 L115.54 288.47 L115.42 288.50 L115.29 288.53 L115.17 288.57 L115.04 288.62 L114.90 288.67 L114.77 288.73 L114.63 288.79 L114.49 288.86 L114.35 288.93 L114.21 289.01 L114.06 289.10 L113.92 289.20 L113.77 289.30 L113.62 289.41 L113.47 289.53 L113.32 289.65 L113.16 289.79 L113.01 289.93 L112.86 290.09 L112.71 290.25 L112.55 290.42 L112.40 290.60 L112.25 290.80 L112.10 291.00 L111.96 291.21 L111.81 291.44 L111.67 291.67 L111.53 291.92 L111.40 292.18 L111.26 292.45 L111.14 292.74 L111.02 293.03 L110.90 293.34 L110.79 293.66 L110.68 294.00 L110.59 294.35 L110.50 294.71 L110.42 295.08 L110.35 295.47 L110.29 295.87 L110.24 296.29 L110.20 296.72 L110.17 297.17 L110.16 297.63 L110.16 298.10 L110.18 298.59 L110.21 299.09 L110.26 299.61 L110.32 300.14 L110.40 300.69 L110.51 301.24 L110.63 301.82 L110.78 302.40 L110.94 303.00 L111.14 303.61 L111.35 304.24 L111.59 304.87 L111.86 305.52 L112.16 306.18 L112.49 306.85 L112.85 307.53 L113.24 308.22 L113.66 308.92 L114.12 309.63 L114.61 310.34 L115.14 311.06 L115.71 311.78 L116.32 312.51 L116.97 313.24 L117.66 313.98 L118.40 314.71 L119.18 315.44 L120.00 316.18 L120.88 316.90 L121.80 317.63 L122.78 318.34 L123.80 319.05 L124.88 319.74 L126.01 320.43 L127.20 321.10 L128.45 321.75 L129.75 322.38 L131.11 322.99 L132.53 323.58 L134.02 324.14 L135.56 324.67 L137.17 325.17 L138.84 325.64 L140.58 326.07 L142.38 326.45 L144.25 326.79 L146.19 327.09 L148.19 327.33 L150.27 327.52 L152.41 327.65 L154.62 327.71 L156.90 327.71 L159.24 327.64 L161.66 327.49 L164.14 327.27 L166.69 326.95 L169.31 326.56 L172.00 326.06 L174.75 325.47 L177.57 324.78 L180.45 323.97 L183.39 323.06 L186.39 322.02 L189.45 320.86 L192.56 319.57 L195.73 318.14 L198.96 316.57 L202.23 314.85 L205.54 312.98 L208.90 310.95 L212.29 308.76 L215.72 306.39 L219.18 303.85 L222.66 301.12 L226.17 298.20 L229.69 295.08 L233.22 291.76 L236.75 288.23 L240.28 284.48 L243.79 280.51 L247.30 276.31 L250.77 271.87 L254.21 267.20 L257.62 262.27 L260.97 257.09 L264.26 251.65 L267.48 245.94 L270.62 239.96 L273.67 233.71 L276.61 227.16 L279.45 220.33 L282.15 213.21 L284.72 205.79 L287.13 198.06 L289.37 190.02 L291.43 181.67 L293.30 173.01 L294.95 164.03 L296.37 154.72 L297.54 145.09 L298.45 135.13 L299.08 124.84 L299.41 114.23 L299.42 103.28 L299.08 92.00" fill="none" stroke="#007c76" stroke-width="4" />
+        <path d="M118.00 290.00 L235.00 290.00" fill="none" stroke="#91a4af" stroke-width="3" stroke-dasharray="8 8" />
+        <path d="M235.00 290.00 L319.00 290.00" fill="none" stroke="#bb5519" stroke-width="5" />
+        <path d="M319.00 290.00 L319.00 206.00" fill="none" stroke="#167867" stroke-width="5" />
+        <path d="M235.00 290.00 L319.00 206.00" fill="none" stroke="#233e60" stroke-width="4" />
+        <circle cx="235" cy="290" r="6" fill="#bb5519" />
+        <text x="94" y="329" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">O</text>
+        <text x="236" y="326" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">P</text>
+        <text x="255" y="391" font-size="24" fill="#233e60">切线方向</text>
+      </g>
+    </svg>
+    <svg x="601" y="256" width="452" height="407" viewBox="400 60 400 366">
+      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
+        <path d="M472.00 331.00 L702.00 331.00 L702.00 101.00 L472.00 331.00" fill="#dbedeb" stroke="#007c76" stroke-width="2" />
+        <path d="M472.00 331.00 L702.00 331.00" fill="none" stroke="#bb5519" stroke-width="5" />
+        <path d="M702.00 331.00 L702.00 101.00" fill="none" stroke="#167867" stroke-width="5" />
+        <text x="588" y="370" font-size="24" fill="#bb5519">径向分量</text>
+        <text x="740" y="223" font-size="24" fill="#167867">切向</text>
+        <text x="558" y="201" font-size="24" fill="#233e60">合速度</text>
+      </g>
+    </svg>
+    <rect x="36" y="697" width="1048" height="91" rx="14" stroke="#e1d2b6" stroke-width="1.5" fill="#f3ead8" />
+    <rect x="54" y="711" width="6" height="62" rx="3" stroke="none" stroke-width="1.5" fill="#126988" />
+    <text x="76" y="731" font-size="23" fill="#446338" font-weight="700">读图要点</text>
+    <text x="76" y="766" font-size="21" fill="#1b2b45" font-weight="500">橙线与绿线等长且互相垂直。沿斜边量出的合速度，决定单位参数变化对应的弧长。</text>
+  </g>
+</svg>

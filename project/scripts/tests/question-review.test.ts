@@ -295,6 +295,18 @@ test("C++ review outline and calculus finals expose named questions", () => {
     }));
     assert.doesNotMatch(html, /katex-error|homework-topic/);
     assert.equal((html.match(/data-card-kind="question"/g) ?? []).length, v.questions.length);
+    const win = new Window();
+    try {
+      const root = win.document.createElement("div");
+      root.innerHTML = html;
+      assert.equal(root.querySelectorAll(".fold-proof").length, v.questions.length);
+      assert.equal(root.querySelectorAll('.fold-proof img, .fold-proof [data-card-kind="pitfall"], [data-card-kind="question"] img').length, 0);
+      assert.ok(root.querySelectorAll('[data-card-kind="pitfall"]').length > 0);
+      assert.ok(root.querySelectorAll('img[src*="calculus-finals"]').length > 0);
+      for (const fold of root.querySelectorAll(".fold-proof")) fold.remove();
+      assert.equal(root.querySelectorAll('[data-card-kind="question"]').length, v.questions.length);
+      assert.doesNotMatch(root.textContent, /补充解答|补充证明/);
+    } finally { void win.close(); }
     for (const q of v.questions) {
       const parts = questionText(v.body, q);
       assert.match(parts.prompt, /原题/);

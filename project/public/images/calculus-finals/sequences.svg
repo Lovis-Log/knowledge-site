@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 812" role="img" lang="zh-CN">
+  <title>两列数的前六项，一列从 10 递减趋向 3，一列从 1 递增趋向 4，横轴为项数。</title>
+  <rect width="1120" height="812" fill="#fbf9f5" />
+  <g font-family="Microsoft YaHei, sans-serif">
+    <rect x="36" y="23" width="344" height="38" rx="19" stroke="#c5d6b7" stroke-width="1.5" fill="#e7efe0" />
+    <text x="53" y="50" font-size="21" fill="#446338" font-weight="700">工科数学分析 · 根式递推数列</text>
+    <text x="36" y="106" font-size="36" fill="#1b2b45" font-weight="700">从初值看递推方向</text>
+    <text x="36" y="145" font-size="23" fill="#1b2b45" font-weight="500">横向是项数，橙点标出前六项。两幅图的纵向刻度不同。</text>
+    <rect x="36" y="164" width="1048" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e1d9cb" />
+    <rect x="36" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
+    <rect x="54" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
+    <text x="59" y="226" font-size="25" fill="#795322" font-weight="700">①</text>
+    <text x="102" y="226" font-size="25" fill="#126988" font-weight="700">从上方逐步下降</text>
+    <rect x="54" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
+    <rect x="570" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
+    <rect x="588" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
+    <text x="593" y="226" font-size="25" fill="#795322" font-weight="700">②</text>
+    <text x="636" y="226" font-size="25" fill="#436538" font-weight="700">从下方逐步上升</text>
+    <rect x="588" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
+    <svg x="67" y="256" width="452" height="407" viewBox="0 60 400 366">
+      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
+        <path d="M37.00 345.00 L373.00 345.00" fill="none" stroke="#167867" stroke-width="3" stroke-dasharray="8 8" />
+        <text x="357" y="373" font-size="26" fill="#167867" font-family="Cambria Math, Georgia, serif" font-style="italic">3</text>
+        <path d="M52.00 107.00 L109.00 311.00 L166.00 339.48 L223.00 344.08 L280.00 344.85 L337.00 344.97" fill="none" stroke="#007c76" stroke-width="4" />
+        <circle cx="52" cy="107" r="5" fill="#bb5519" />
+        <text x="52" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">1</text>
+        <circle cx="109" cy="311.0" r="5" fill="#bb5519" />
+        <text x="109" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">2</text>
+        <circle cx="166" cy="339.4825595542751" r="5" fill="#bb5519" />
+        <text x="166" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">3</text>
+        <circle cx="223" cy="344.08453481058035" r="5" fill="#bb5519" />
+        <text x="223" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">4</text>
+        <circle cx="280" cy="344.84753641521775" r="5" fill="#bb5519" />
+        <text x="280" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">5</text>
+        <circle cx="337" cy="344.97459256693656" r="5" fill="#bb5519" />
+        <text x="337" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">6</text>
+        <text x="86" y="103" font-size="26" fill="#bb5519" font-family="Cambria Math, Georgia, serif" font-style="italic">10</text>
+      </g>
+    </svg>
+    <svg x="601" y="256" width="452" height="407" viewBox="400 60 400 366">
+      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
+        <path d="M437.00 105.00 L773.00 105.00" fill="none" stroke="#167867" stroke-width="3" stroke-dasharray="8 8" />
+        <text x="757" y="92" font-size="26" fill="#167867" font-family="Cambria Math, Georgia, serif" font-style="italic">4</text>
+        <path d="M452.00 348.00 L509.00 214.69 L566.00 149.14 L623.00 122.00 L680.00 111.44 L737.00 107.42" fill="none" stroke="#007c76" stroke-width="4" />
+        <circle cx="452" cy="348" r="5" fill="#bb5519" />
+        <text x="452" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">1</text>
+        <circle cx="509" cy="214.69414380376816" r="5" fill="#bb5519" />
+        <text x="509" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">2</text>
+        <circle cx="566" cy="149.14231642550112" r="5" fill="#bb5519" />
+        <text x="566" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">3</text>
+        <circle cx="623" cy="121.99932067077893" r="5" fill="#bb5519" />
+        <text x="623" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">4</text>
+        <circle cx="680" cy="111.43872232748413" r="5" fill="#bb5519" />
+        <text x="680" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">5</text>
+        <circle cx="737" cy="107.42358532625352" r="5" fill="#bb5519" />
+        <text x="737" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">6</text>
+        <text x="489" y="354" font-size="26" fill="#bb5519" font-family="Cambria Math, Georgia, serif" font-style="italic">1</text>
+      </g>
+    </svg>
+    <rect x="36" y="697" width="1048" height="91" rx="14" stroke="#e1d2b6" stroke-width="1.5" fill="#f3ead8" />
+    <rect x="54" y="711" width="6" height="62" rx="3" stroke="none" stroke-width="1.5" fill="#126988" />
+    <text x="76" y="731" font-size="23" fill="#446338" font-weight="700">读图要点</text>
+    <text x="76" y="766" font-size="21" fill="#1b2b45" font-weight="500">先看第一项在哪一侧，再比较相邻两项。图中趋势给出猜想，归纳法说明它一直成立。</text>
+  </g>
+</svg>
