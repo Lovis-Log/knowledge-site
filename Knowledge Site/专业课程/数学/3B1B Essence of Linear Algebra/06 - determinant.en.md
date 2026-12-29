@@ -65,6 +65,12 @@ $\hat{\imath}$ stays put and $\hat{\jmath}$ slides to $(1,1)$. The unit square i
 
 The shear distorts the shape without changing its area.
 
+```interactive
+scene: linear-transform
+```
+
+*Start with the rectangle above. Choose Flatten, then Flip, and follow the second basis vector through the origin. The determinant goes from 6 to 0 to −6. Why does the area return to 6?*
+
 ## Why one square speaks for everything
 
 Only the unit square was computed. Why does it represent every region?

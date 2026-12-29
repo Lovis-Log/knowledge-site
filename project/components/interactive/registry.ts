@@ -3,7 +3,7 @@
 import { sceneLoaders } from "./scene-loaders";
 import { lazy } from "react";
 import type { SceneDefinition } from "./types";
-const EpsilonNCompareScene = lazy(() => import("./scenes/epsilon-n-compare").then(module => ({ default: module.EpsilonNCompareScene })));
+const EpsilonNCompareScene = lazy(sceneLoaders["epsilon-n-compare"]);
 const TaylorApproxScene = lazy(() => import("./scenes/taylor-approx").then(module => ({ default: module.TaylorApproxScene })));
 const LinearTransformScene = lazy(() => import("./scenes/linear-transform").then(module => ({ default: module.LinearTransformScene })));
 const ShmPhasorScene = lazy(() => import("./scenes/shm-phasor").then(module => ({ default: module.ShmPhasorScene })));
@@ -15,12 +15,12 @@ const QuadraticPrincipalAxesScene = lazy(() => import("./scenes/quadratic-princi
 const EulerHandshakeScene = lazy(() => import("./scenes/euler-handshake").then(module => ({ default: module.EulerHandshakeScene })));
 const RiemannSumIntegralScene = lazy(() => import("./scenes/riemann-sum-integral").then(module => ({ default: module.RiemannSumIntegralScene })));
 const YoungInterferenceScene = lazy(() => import("./scenes/young-interference").then(module => ({ default: module.YoungInterferenceScene })));
-const OdePhaseFieldScene = lazy(() => import("./scenes/ode-phase-field").then(module => ({ default: module.OdePhaseFieldScene })));
+const OdePhaseFieldScene = lazy(sceneLoaders["ode-phase-field"]);
 const GradientDescentScene = lazy(() => import("./scenes/gradient-descent").then(module => ({ default: module.GradientDescentScene })));
 const NashPayoffMatrixScene = lazy(() => import("./scenes/nash-payoff-matrix").then(module => ({ default: module.NashPayoffMatrixScene })));
 const AttentionWeightsScene = lazy(() => import("./scenes/attention-weights").then(module => ({ default: module.AttentionWeightsScene })));
 const FourierEpicyclesScene = lazy(() => import("./scenes/fourier-epicycles").then(module => ({ default: module.FourierEpicyclesScene })));
-const DerivativeSecantScene = lazy(() => import("./scenes/derivative-secant").then(module => ({ default: module.DerivativeSecantScene })));
+const DerivativeSecantScene = lazy(sceneLoaders["derivative-secant"]);
 const SvdGeometryScene = lazy(() => import("./scenes/svd-geometry").then(module => ({ default: module.SvdGeometryScene })));
 const MaxFlowAugmentScene = lazy(() => import("./scenes/max-flow-augment").then(module => ({ default: module.MaxFlowAugmentScene })));
 const HuffmanTreeBuilderScene = lazy(() => import("./scenes/huffman-tree-builder").then(module => ({ default: module.HuffmanTreeBuilderScene })));
@@ -28,6 +28,18 @@ const AgentLoopBudgetScene = lazy(() => import("./scenes/agent-loop-budget").the
 const MonteCarloPiScene = lazy(() => import("./scenes/monte-carlo-pi").then(module => ({ default: module.MonteCarloPiScene })));
 
 const BUILTIN_SCENES: readonly SceneDefinition[] = [
+  {
+    id: "backward-choice", course: "mit-game-theory",
+    title: { zh: "从回应倒推报价", en: "Work back to the offer" },
+    summary: { zh: "在零报价处切换回应，倒推最优报价。", en: "Resolve indifference at zero and derive the optimal offer." },
+    Component: lazy(sceneLoaders["backward-choice"]),
+  },
+  {
+    id: "heat-stencil", course: "3b1b-differential-equations",
+    title: { zh: "热杆的同步更新", en: "Heat diffusion on a rod" },
+    summary: { zh: "观察相邻点同步升温，检查边界与稳定步长。", en: "Compare neighbouring nodes with fixed boundaries and a stable step." },
+    Component: lazy(sceneLoaders["heat-stencil"]),
+  },
   {
     id: "knapsack-order", course: "campus-cpp-programming",
     title: { zh: "背包的更新顺序", en: "Knapsack update order" },

@@ -729,8 +729,8 @@ def fig39() -> str:
         svg.text(x + 22, y0 + 322, f"近似值 I = {approx:.9f}", size=20.5, fill=C["ink"], weight="700")
         svg.text(x + 22, y0 + 350, f"误差 I − I* = {err:+.6f}", size=20, fill=C["rust"], weight="700")
 
-    draw_panel(36, "① 粗网格：n = 2（2 个梯形）", 2, coarse, err_c, C["rust"], "①")
-    draw_panel(570, "② 细网格：n = 16（16 个梯形）", 16, fine, err_f, C["teal"], "②")
+    draw_panel(36, "粗网格：n = 2（2 个梯形）", 2, coarse, err_c, C["rust"], "①")
+    draw_panel(570, "细网格：n = 16（16 个梯形）", 16, fine, err_f, C["teal"], "②")
 
     cy, chh = 548, 160
     svg.rect(36, cy, 1048, chh, rx=14, fill=C["card"], stroke=C["border"], sw=1.6)
@@ -1483,7 +1483,7 @@ def fig46() -> str:
     svg = Svg(1120, 878)
     y0 = svg.header(
         "Python 数学实验与建模 · 第 17 章 17.1 模拟退火",
-        "同一上坡候选：高温更愿接受劣解，低温几乎只走下坡",
+        "同一上坡候选：温度越低，接受劣解的概率越小",
         "最小化约定下 ΔC = C(新) − C(旧) = +2 时，比较 T=10 与 T=1 的 Metropolis 接受概率",
         "gold",
     )

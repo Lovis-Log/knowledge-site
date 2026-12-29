@@ -86,6 +86,12 @@ Ball has the room say this and then states it precisely:
 
 Unpack the sentence. Nash equilibrium only checks whether anyone wants to change unilaterally **along the path that is actually played**. If an information set is off that path, whatever the player has written there does not change the payoff he actually receives, so no optimality condition is violated. Those cells of the strategic form are never opened, and their contents are free.
 
+```interactive
+scene: backward-choice
+```
+
+*Now require an optimal reply at every node. Inspect offers 0 through 3. Compare the second payoff at each leaf, then the first payoff across the surviving branches. Only the reply to zero is a tie. Without the threat to reject 1, would the proposer still offer 2?*
+
 ## What the strategic form throws away
 
 Ball pushes one level deeper: where does the hole come from? His answer is that it comes from **the representation itself**, from complete contingent plans.

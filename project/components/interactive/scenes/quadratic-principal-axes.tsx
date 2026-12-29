@@ -142,14 +142,15 @@ function polyPath(points: Array<[number, number]>, close = false): string {
   return close ? `${body} Z` : body;
 }
 
-export function QuadraticPrincipalAxesScene({ sceneId }: SceneComponentProps) {
+export function QuadraticPrincipalAxesScene({ sceneId, sceneContext }: SceneComponentProps) {
   const lang = useUiLang();
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const clipId = `${uid}-plot-clip`;
   const [wrapRef, size] = useStageSize(600, 320);
 
-  const [abc, setAbc] = useState({ a: PRESETS[0].a, b: PRESETS[0].b, c: PRESETS[0].c });
-  const [presetId, setPresetId] = useState<string | null>(PRESETS[0].id);
+  const initial = sceneContext?.chapter === "6-2-positive-definite-quadratic-forms" ? PRESETS[3] : PRESETS[0];
+  const [abc, setAbc] = useState({ a: initial.a, b: initial.b, c: initial.c });
+  const [presetId, setPresetId] = useState<string | null>(initial.id);
 
   const an = analyzeQuad(abc.a, abc.b, abc.c);
   const { w, h } = size;
@@ -405,13 +406,14 @@ export function QuadraticPrincipalAxesScene({ sceneId }: SceneComponentProps) {
               <UiText zh={p.zh} en={p.en} />
             </button>
           ))}
-          <button type="button" className={styles.btn} onClick={() => applyPreset(PRESETS[0])}>
+          <button type="button" className={styles.btn} onClick={() => applyPreset(initial)}>
             <UiText zh="重置" en="Reset" />
           </button>
         </div>
       }
       probe={probeText}
-      readout={readoutText}
+      readout={<>{readoutText}{Math.abs(an.l1 - an.l2) < 1e-9 &&
+        <UiText zh=" · 重根，主轴方向不唯一" en=" · Repeated eigenvalue, axes are not unique" />}</>}
     >
       <div ref={wrapRef} style={{ width: "100%", height: "100%" }}>
         <svg

@@ -1,3 +1,4 @@
+import { workedExample } from "./scene-examples";
 import { studyFences } from "./study-fences";
 import { instanceKey } from "@/components/interactive/scene-source";
 import type { SceneContext, SceneSnapshot } from "@/components/interactive/types";
@@ -11,6 +12,8 @@ export function buildSceneSnapshots(context: SceneContext, lang: string, markdow
     if (!spec) continue;
     const { scene } = spec;
     const key = instanceKey(context, lang, scene, start + 1);
+    const example = workedExample(scene, context, lang);
+    if (example) snapshots[key] = example;
     if (scene === "knapsack-order" && context.book === "campus-cpp-programming" && context.chapter === "23-oj-final-review-02") {
       const jobs = [{ id: "A", weight: 2, value: 3 }, { id: "B", weight: 3, value: 4 }];
       snapshots[key] = {

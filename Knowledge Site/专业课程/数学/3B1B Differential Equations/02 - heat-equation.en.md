@@ -149,6 +149,12 @@ Positive means warming, negative means cooling, and the larger the difference th
 >
 > In other words, the second difference is a compact way of saying "how far this point sits from its neighbours' average", differing only by a constant factor of 2 — which does not matter, since the equation is written with an unspecified proportionality constant anyway.
 
+```interactive
+scene: heat-stencil
+```
+
+*Fix both ends at $0\,^\circ\mathrm{C}$. With $r=\dfrac{\alpha\Delta t}{(\Delta x)^2}$ and $0\le r\le 0.5$, add $r$ times the second difference to each old temperature. Set the centre to 100 °C. Do both neighbours warm up together? Would overwriting values from left to right preserve the symmetry?*
+
 ### From second difference to second derivative
 
 Push the discrete picture to the continuum: the analogue of the second difference is the second derivative.

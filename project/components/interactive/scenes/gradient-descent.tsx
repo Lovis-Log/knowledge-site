@@ -180,7 +180,7 @@ export function GradientDescentScene({ sceneId }: SceneComponentProps) {
   const [, setStart] = useState<[number, number]>([...INITIAL_PRESET.defaultStart]);
   const [mode, setMode] = useState<GdDisplayMode>("both");
   const [step, setStep] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(false);
 
   const stateRef = useRef<GdState>({
     presetId: INITIAL_PRESET.id,
@@ -193,7 +193,7 @@ export function GradientDescentScene({ sceneId }: SceneComponentProps) {
     mode: "both",
     step: 0,
     stepFloat: 0,
-    playing: true,
+    playing: false,
     dragging: false,
   });
 

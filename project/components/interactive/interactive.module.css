@@ -382,3 +382,16 @@
 .frame[data-inline] :is(.header,.stage,.toolbar) { background: transparent; }
 .frame[data-inline] .btn { min-height: 40px; border-radius: 9px; font-size: 1rem; }
 .frame[data-inline] .readout { font-size: 1rem; font-variant-numeric: tabular-nums; }
+
+.basisHandle {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  touch-action: pinch-zoom;
+}
+@media (hover: hover) and (pointer: fine) {
+  .basisHandle:hover { cursor: grab !important; background: radial-gradient(var(--accent-soft), transparent 70%); }
+  .basisHandle:active { cursor: grabbing !important; }
+}
