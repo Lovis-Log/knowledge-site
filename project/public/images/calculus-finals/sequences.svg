@@ -1,65 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 812" role="img" lang="zh-CN">
-  <title>两列数的前六项，一列从 10 递减趋向 3，一列从 1 递增趋向 4，横轴为项数。</title>
-  <rect width="1120" height="812" fill="#fbf9f5" />
-  <g font-family="Microsoft YaHei, sans-serif">
-    <rect x="36" y="23" width="344" height="38" rx="19" stroke="#c5d6b7" stroke-width="1.5" fill="#e7efe0" />
-    <text x="53" y="50" font-size="21" fill="#446338" font-weight="700">工科数学分析 · 根式递推数列</text>
-    <text x="36" y="106" font-size="36" fill="#1b2b45" font-weight="700">从初值看递推方向</text>
-    <text x="36" y="145" font-size="23" fill="#1b2b45" font-weight="500">横向是项数，橙点标出前六项。两幅图的纵向刻度不同。</text>
-    <rect x="36" y="164" width="1048" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e1d9cb" />
-    <rect x="36" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
-    <rect x="54" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
-    <text x="59" y="226" font-size="25" fill="#795322" font-weight="700">①</text>
-    <text x="102" y="226" font-size="25" fill="#126988" font-weight="700">从上方逐步下降</text>
-    <rect x="54" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
-    <rect x="570" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
-    <rect x="588" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
-    <text x="593" y="226" font-size="25" fill="#795322" font-weight="700">②</text>
-    <text x="636" y="226" font-size="25" fill="#436538" font-weight="700">从下方逐步上升</text>
-    <rect x="588" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
-    <svg x="67" y="256" width="452" height="407" viewBox="0 60 400 366">
-      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
-        <path d="M37.00 345.00 L373.00 345.00" fill="none" stroke="#167867" stroke-width="3" stroke-dasharray="8 8" />
-        <text x="357" y="373" font-size="26" fill="#167867" font-family="Cambria Math, Georgia, serif" font-style="italic">3</text>
-        <path d="M52.00 107.00 L109.00 311.00 L166.00 339.48 L223.00 344.08 L280.00 344.85 L337.00 344.97" fill="none" stroke="#007c76" stroke-width="4" />
-        <circle cx="52" cy="107" r="5" fill="#bb5519" />
-        <text x="52" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">1</text>
-        <circle cx="109" cy="311.0" r="5" fill="#bb5519" />
-        <text x="109" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">2</text>
-        <circle cx="166" cy="339.4825595542751" r="5" fill="#bb5519" />
-        <text x="166" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">3</text>
-        <circle cx="223" cy="344.08453481058035" r="5" fill="#bb5519" />
-        <text x="223" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">4</text>
-        <circle cx="280" cy="344.84753641521775" r="5" fill="#bb5519" />
-        <text x="280" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">5</text>
-        <circle cx="337" cy="344.97459256693656" r="5" fill="#bb5519" />
-        <text x="337" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">6</text>
-        <text x="86" y="103" font-size="26" fill="#bb5519" font-family="Cambria Math, Georgia, serif" font-style="italic">10</text>
-      </g>
-    </svg>
-    <svg x="601" y="256" width="452" height="407" viewBox="400 60 400 366">
-      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
-        <path d="M437.00 105.00 L773.00 105.00" fill="none" stroke="#167867" stroke-width="3" stroke-dasharray="8 8" />
-        <text x="757" y="92" font-size="26" fill="#167867" font-family="Cambria Math, Georgia, serif" font-style="italic">4</text>
-        <path d="M452.00 348.00 L509.00 214.69 L566.00 149.14 L623.00 122.00 L680.00 111.44 L737.00 107.42" fill="none" stroke="#007c76" stroke-width="4" />
-        <circle cx="452" cy="348" r="5" fill="#bb5519" />
-        <text x="452" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">1</text>
-        <circle cx="509" cy="214.69414380376816" r="5" fill="#bb5519" />
-        <text x="509" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">2</text>
-        <circle cx="566" cy="149.14231642550112" r="5" fill="#bb5519" />
-        <text x="566" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">3</text>
-        <circle cx="623" cy="121.99932067077893" r="5" fill="#bb5519" />
-        <text x="623" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">4</text>
-        <circle cx="680" cy="111.43872232748413" r="5" fill="#bb5519" />
-        <text x="680" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">5</text>
-        <circle cx="737" cy="107.42358532625352" r="5" fill="#bb5519" />
-        <text x="737" y="407" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">6</text>
-        <text x="489" y="354" font-size="26" fill="#bb5519" font-family="Cambria Math, Georgia, serif" font-style="italic">1</text>
-      </g>
-    </svg>
-    <rect x="36" y="697" width="1048" height="91" rx="14" stroke="#e1d2b6" stroke-width="1.5" fill="#f3ead8" />
-    <rect x="54" y="711" width="6" height="62" rx="3" stroke="none" stroke-width="1.5" fill="#126988" />
-    <text x="76" y="731" font-size="23" fill="#446338" font-weight="700">读图要点</text>
-    <text x="76" y="766" font-size="21" fill="#1b2b45" font-weight="500">先看第一项在哪一侧，再比较相邻两项。图中趋势给出猜想，归纳法说明它一直成立。</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img">
+  <defs>
+  <marker id="arr-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#746e64"/></marker>
+  <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1f5c73"/></marker>
+  <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-olive" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#446338"/></marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#274c77"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="820" fill="#fbf9f5"/>
+  <rect x="36" y="20" width="382" height="32" rx="16" fill="#e7efe0" stroke="#c5d6b7" stroke-width="1.2"/>
+  <text x="227.0" y="42" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#446338">2023 级期末 A/B 卷 · 解答第 1 题</text>
+  <text x="36" y="92" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="30.5" font-weight="700" fill="#1b2b45">根式递推数列：先看初值在不动点哪一侧，再证单调有界</text>
+  <text x="36" y="123" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="17" fill="#57534c">平方差因式分解同时揭示单调方向与不变区间；必须先证明收敛，再由连续性解不动点方程</text>
+  <line x1="36" y1="140" x2="1084" y2="140" stroke="#d8d0c1" stroke-width="1.2"/>
+  <rect x="36" y="158" width="512" height="506" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.3"/>
+  <circle cx="66" cy="190" r="13.5" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.1"/>
+  <text x="66" y="195.5" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#7d5a1e">1</text>
+  <text x="88" y="197" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="18.5" font-weight="700" fill="#1f5c73">A 卷：x<tspan dy="3.5" font-size="13.3">1</tspan><tspan dy="-3.5" font-size="18.5">&#8203;</tspan> = 10, x<tspan dy="3.5" font-size="13.3">n+1</tspan><tspan dy="-3.5" font-size="18.5">&#8203;</tspan> = √(6 + x<tspan dy="3.5" font-size="13.3">n</tspan><tspan dy="-3.5" font-size="18.5">&#8203;</tspan>)（递减下界 3）</text>
+  <line x1="54" y1="212" x2="530" y2="212" stroke="#e7e1d6" stroke-width="1.1"/>
+  <line x1="98" y1="494" x2="524" y2="494" stroke="#746e64" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="98" y1="494" x2="98" y2="240" stroke="#746e64" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <text x="530" y="499" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="17" font-weight="normal" fill="#57534c" font-style="italic">n</text>
+  <text x="88" y="234" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="17" font-weight="normal" fill="#57534c" font-style="italic">x<tspan dy="3.5" font-size="12.2">n</tspan><tspan dy="-3.5" font-size="17.0">&#8203;</tspan></text>
+  <line x1="93" y1="494" x2="98" y2="494" stroke="#746e64" stroke-width="1.3" stroke-linecap="round"/>
+  <text x="86" y="499" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">0</text>
+  <line x1="93" y1="428.55" x2="98" y2="428.55" stroke="#746e64" stroke-width="1.3" stroke-linecap="round"/>
+  <text x="86" y="433.55" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">3</text>
+  <line x1="93" y1="363.09" x2="98" y2="363.09" stroke="#746e64" stroke-width="1.3" stroke-linecap="round"/>
+  <text x="86" y="368.09" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">6</text>
+  <line x1="93" y1="275.82" x2="98" y2="275.82" stroke="#746e64" stroke-width="1.3" stroke-linecap="round"/>
+  <text x="86" y="280.82" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">10</text>
+  <line x1="98" y1="428.55" x2="510" y2="428.55" stroke="#446338" stroke-width="2" stroke-linecap="round" stroke-dasharray="7,5"/>
+  <text x="502" y="419.55" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#446338">下界不动点 L = 3</text>
+  <path d="M 132.33 275.82 L 201 406.73 L 269.67 425 L 338.33 427.96 L 407 428.45 L 475.67 428.53" fill="none" stroke="#1f5c73" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="132.33" cy="275.82" r="5.5" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2"/>
+  <text x="132.33" y="515" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">1</text>
+  <circle cx="201" cy="406.73" r="5.5" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2"/>
+  <text x="201" y="515" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">2</text>
+  <circle cx="269.67" cy="425" r="5.5" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2"/>
+  <text x="269.67" y="515" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">3</text>
+  <circle cx="338.33" cy="427.96" r="5.5" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2"/>
+  <text x="338.33" y="515" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">4</text>
+  <circle cx="407" cy="428.45" r="5.5" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2"/>
+  <text x="407" y="515" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">5</text>
+  <circle cx="475.67" cy="428.53" r="5.5" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2"/>
+  <text x="475.67" y="515" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">6</text>
+  <text x="144.33" y="279.82" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#9c4a2f">x<tspan dy="3.5" font-size="11.2">1</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan> = 10</text>
+  <text x="211" y="394.73" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#1f5c73">x<tspan dy="3.5" font-size="11.2">2</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan> = 4</text>
+  <text x="275.67" y="411" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#1f5c73">x<tspan dy="3.5" font-size="10.8">3</tspan><tspan dy="-3.5" font-size="15.0">&#8203;</tspan> ≈ 3.16</text>
+  <rect x="54" y="548" width="476" height="98" rx="10" fill="#e7efe0" stroke="#c5d6b7" stroke-width="1.1"/>
+  <text x="68" y="574.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#1f5c73">归纳下界：</tspan><tspan fill="#1b2b45">x<tspan dy="3.5" font-size="11.2">1</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan> = 10 &gt; 3，若 x<tspan dy="3.5" font-size="11.2">n</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan> &gt; 3 则 x<tspan dy="3.5" font-size="11.2">n+1</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan> = √(6+x<tspan dy="3.5" font-size="11.2">n</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan>) &gt; 3</tspan></text>
+  <text x="68" y="602.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#9c4a2f">单调递减：</tspan><tspan fill="#1b2b45">x<tspan dy="3.5" font-size="11.2">n</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan>² − x<tspan dy="3.5" font-size="11.2">n+1</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan>² = (x<tspan dy="3.5" font-size="11.2">n</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan> − 3)(x<tspan dy="3.5" font-size="11.2">n</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan> + 2) &gt; 0 ⇒ x<tspan dy="3.5" font-size="11.2">n+1</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan> &lt; x<tspan dy="3.5" font-size="11.2">n</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan></tspan></text>
+  <text x="68" y="630.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#446338">连续求限：</tspan><tspan fill="#1b2b45">L = √(6+L) 且 L ≥ 3 ⇒ 舍负根 −2，得 L = 3</tspan></text>
+  <rect x="572" y="158" width="512" height="506" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.3"/>
+  <circle cx="602" cy="190" r="13.5" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.1"/>
+  <text x="602" y="195.5" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#7d5a1e">2</text>
+  <text x="624" y="197" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="18.5" font-weight="700" fill="#446338">B 卷：x<tspan dy="3.5" font-size="13.3">1</tspan><tspan dy="-3.5" font-size="18.5">&#8203;</tspan> = 1, x<tspan dy="3.5" font-size="13.3">n+1</tspan><tspan dy="-3.5" font-size="18.5">&#8203;</tspan> = √(4 + 3x<tspan dy="3.5" font-size="13.3">n</tspan><tspan dy="-3.5" font-size="18.5">&#8203;</tspan>)（递增上界 4）</text>
+  <line x1="590" y1="212" x2="1066" y2="212" stroke="#e7e1d6" stroke-width="1.1"/>
+  <line x1="634" y1="494" x2="1060" y2="494" stroke="#746e64" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="634" y1="494" x2="634" y2="240" stroke="#746e64" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <text x="1066" y="499" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="17" font-weight="normal" fill="#57534c" font-style="italic">n</text>
+  <text x="624" y="234" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="17" font-weight="normal" fill="#57534c" font-style="italic">x<tspan dy="3.5" font-size="12.2">n</tspan><tspan dy="-3.5" font-size="17.0">&#8203;</tspan></text>
+  <line x1="629" y1="494" x2="634" y2="494" stroke="#746e64" stroke-width="1.3" stroke-linecap="round"/>
+  <text x="622" y="499" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">0</text>
+  <line x1="629" y1="446" x2="634" y2="446" stroke="#746e64" stroke-width="1.3" stroke-linecap="round"/>
+  <text x="622" y="451" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">1</text>
+  <line x1="629" y1="398" x2="634" y2="398" stroke="#746e64" stroke-width="1.3" stroke-linecap="round"/>
+  <text x="622" y="403" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">2</text>
+  <line x1="629" y1="350" x2="634" y2="350" stroke="#746e64" stroke-width="1.3" stroke-linecap="round"/>
+  <text x="622" y="355" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">3</text>
+  <line x1="629" y1="302" x2="634" y2="302" stroke="#746e64" stroke-width="1.3" stroke-linecap="round"/>
+  <text x="622" y="307" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">4</text>
+  <line x1="634" y1="302" x2="1046" y2="302" stroke="#446338" stroke-width="2" stroke-linecap="round" stroke-dasharray="7,5"/>
+  <text x="1038" y="293" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#446338">上界不动点 L = 4</text>
+  <path d="M 668.33 446 L 737 367 L 805.67 328.16 L 874.33 312.07 L 943 305.82 L 1011.67 303.44" fill="none" stroke="#274c77" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="668.33" cy="446" r="5.5" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2"/>
+  <text x="668.33" y="515" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">1</text>
+  <circle cx="737" cy="367" r="5.5" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2"/>
+  <text x="737" y="515" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">2</text>
+  <circle cx="805.67" cy="328.16" r="5.5" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2"/>
+  <text x="805.67" y="515" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">3</text>
+  <circle cx="874.33" cy="312.07" r="5.5" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2"/>
+  <text x="874.33" y="515" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">4</text>
+  <circle cx="943" cy="305.82" r="5.5" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2"/>
+  <text x="943" y="515" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">5</text>
+  <circle cx="1011.67" cy="303.44" r="5.5" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2"/>
+  <text x="1011.67" y="515" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#57534c">6</text>
+  <text x="680.33" y="451" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#9c4a2f">x<tspan dy="3.5" font-size="11.2">1</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan> = 1</text>
+  <text x="749" y="377" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#274c77">x<tspan dy="3.5" font-size="11.2">2</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan> ≈ 2.65</text>
+  <text x="813.67" y="350.16" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="normal" fill="#274c77">x<tspan dy="3.5" font-size="10.8">3</tspan><tspan dy="-3.5" font-size="15.0">&#8203;</tspan> ≈ 3.46</text>
+  <rect x="590" y="548" width="476" height="98" rx="10" fill="#e4eaf2" stroke="#c9d5e6" stroke-width="1.1"/>
+  <text x="604" y="574.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#274c77">归纳上界：</tspan><tspan fill="#1b2b45">x<tspan dy="3.5" font-size="11.2">1</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan> = 1 &lt; 4，若 x<tspan dy="3.5" font-size="11.2">n</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan> &lt; 4 则 x<tspan dy="3.5" font-size="11.2">n+1</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan> = √(4+3x<tspan dy="3.5" font-size="11.2">n</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan>) &lt; 4</tspan></text>
+  <text x="604" y="602.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#9c4a2f">单调递增：</tspan><tspan fill="#1b2b45">x<tspan dy="3.5" font-size="11.2">n+1</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan>² − x<tspan dy="3.5" font-size="11.2">n</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan>² = (4 − x<tspan dy="3.5" font-size="11.2">n</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan>)(x<tspan dy="3.5" font-size="11.2">n</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan> + 1) &gt; 0 ⇒ x<tspan dy="3.5" font-size="11.2">n+1</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan> &gt; x<tspan dy="3.5" font-size="11.2">n</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan></tspan></text>
+  <text x="604" y="630.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#446338">连续求限：</tspan><tspan fill="#1b2b45">L = √(4+3L) 且 L ≥ 1 ⇒ 舍负根 −1，得 L = 4</tspan></text>
+  <rect x="36" y="682" width="1048" height="116" rx="12" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <rect x="52" y="698" width="4.5" height="84" rx="2.2" fill="#1f5c73"/>
+  <text x="68" y="719" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="19" font-weight="700" fill="#1b2b45">读图要点</text>
+  <text x="68" y="749" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16"><tspan font-weight="700" fill="#1b2b45">• 先判单调有界，后解方程：</tspan><tspan fill="#3a3630">直接假设极限存在代入方程只能得到候选值，必须先用数学归纳法保住不变区间并证明单调性。</tspan></text>
+  <text x="68" y="779" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16"><tspan font-weight="700" fill="#1b2b45">• 初值决定方向：</tspan><tspan fill="#3a3630">两题差式都能分解出因子 (x<tspan dy="3.5" font-size="11.5">n</tspan><tspan dy="-3.5" font-size="16.0">&#8203;</tspan> − L)，初值高于 L 则递减逼近（A 卷），低于 L 则递增逼近（B 卷）。</tspan></text>
 </svg>

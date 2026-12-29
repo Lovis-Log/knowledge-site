@@ -1,55 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 812" role="img" lang="zh-CN">
-  <title>两图在同一个点作绿色切线，用不同步长作橙色割线。缩短步长后两条线的方向接近。</title>
-  <rect width="1120" height="812" fill="#fbf9f5" />
-  <g font-family="Microsoft YaHei, sans-serif">
-    <rect x="36" y="23" width="324" height="38" rx="19" stroke="#c5d6b7" stroke-width="1.5" fill="#e7efe0" />
-    <text x="53" y="50" font-size="21" fill="#446338" font-weight="700">工科数学分析 · 导数的极限</text>
-    <text x="36" y="106" font-size="36" fill="#1b2b45" font-weight="700">用割线斜率逼近切线斜率</text>
-    <text x="36" y="145" font-size="23" fill="#1b2b45" font-weight="500">保持左端点不变，向左移动右端点，比较两条直线的方向。</text>
-    <rect x="36" y="164" width="1048" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e1d9cb" />
-    <rect x="36" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
-    <rect x="54" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
-    <text x="59" y="226" font-size="25" fill="#795322" font-weight="700">①</text>
-    <text x="102" y="226" font-size="25" fill="#126988" font-weight="700">同一段上的两种斜率</text>
-    <rect x="54" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
-    <rect x="570" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
-    <rect x="588" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
-    <text x="593" y="226" font-size="25" fill="#795322" font-weight="700">②</text>
-    <text x="636" y="226" font-size="25" fill="#436538" font-weight="700">减小步长，割线靠近切线</text>
-    <rect x="588" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
-    <svg x="67" y="256" width="452" height="407" viewBox="0 60 400 366">
-      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
-        <path d="M46.00 341.00 L47.93 336.52 L49.86 332.12 L51.79 327.82 L53.72 323.60 L55.65 319.46 L57.58 315.41 L59.51 311.44 L61.44 307.55 L63.37 303.74 L65.30 300.01 L67.23 296.35 L69.16 292.76 L71.09 289.25 L73.02 285.80 L74.95 282.43 L76.88 279.12 L78.80 275.88 L80.73 272.71 L82.66 269.60 L84.59 266.55 L86.52 263.56 L88.45 260.64 L90.38 257.77 L92.31 254.96 L94.24 252.20 L96.17 249.51 L98.10 246.86 L100.03 244.27 L101.96 241.73 L103.89 239.24 L105.82 236.81 L107.75 234.42 L109.68 232.08 L111.61 229.78 L113.54 227.53 L115.47 225.33 L117.40 223.17 L119.33 221.06 L121.26 218.99 L123.19 216.96 L125.12 214.97 L127.05 213.02 L128.98 211.11 L130.91 209.23 L132.84 207.40 L134.77 205.60 L136.70 203.84 L138.62 202.11 L140.55 200.42 L142.48 198.77 L144.41 197.14 L146.34 195.55 L148.27 193.99 L150.20 192.46 L152.13 190.97 L154.06 189.50 L155.99 188.06 L157.92 186.65 L159.85 185.27 L161.78 183.92 L163.71 182.59 L165.64 181.29 L167.57 180.02 L169.50 178.77 L171.43 177.55 L173.36 176.36 L175.29 175.18 L177.22 174.03 L179.15 172.91 L181.08 171.80 L183.01 170.72 L184.94 169.66 L186.87 168.62 L188.80 167.60 L190.73 166.61 L192.66 165.63 L194.59 164.67 L196.52 163.73 L198.45 162.81 L200.38 161.91 L202.30 161.03 L204.23 160.16 L206.16 159.32 L208.09 158.48 L210.02 157.67 L211.95 156.87 L213.88 156.09 L215.81 155.33 L217.74 154.57 L219.67 153.84 L221.60 153.12 L223.53 152.41 L225.46 151.72 L227.39 151.04 L229.32 150.38 L231.25 149.73 L233.18 149.09 L235.11 148.46 L237.04 147.85 L238.97 147.25 L240.90 146.66 L242.83 146.09 L244.76 145.52 L246.69 144.97 L248.62 144.43 L250.55 143.89 L252.48 143.37 L254.41 142.86 L256.34 142.36 L258.27 141.87 L260.20 141.39 L262.12 140.92 L264.05 140.46 L265.98 140.01 L267.91 139.57 L269.84 139.13 L271.77 138.71 L273.70 138.29 L275.63 137.89 L277.56 137.49 L279.49 137.09 L281.42 136.71 L283.35 136.33 L285.28 135.96 L287.21 135.60 L289.14 135.25 L291.07 134.90 L293.00 134.56 L294.93 134.23 L296.86 133.90 L298.79 133.58 L300.72 133.27 L302.65 132.96 L304.58 132.66 L306.51 132.37 L308.44 132.08 L310.37 131.80 L312.30 131.52 L314.23 131.25 L316.16 130.98 L318.09 130.72 L320.02 130.46 L321.95 130.21 L323.88 129.97 L325.80 129.73 L327.73 129.49 L329.66 129.26 L331.59 129.03 L333.52 128.81 L335.45 128.59 L337.38 128.38 L339.31 128.17 L341.24 127.97 L343.17 127.77 L345.10 127.57 L347.03 127.38 L348.96 127.19 L350.89 127.01 L352.82 126.82 L354.75 126.65" fill="none" stroke="#007c76" stroke-width="4" />
-        <path d="M76.40 279.93 L188.40 89.02" fill="none" stroke="#167867" stroke-width="4" />
-        <path d="M76.40 279.93 L323.40 130.03" fill="none" stroke="#bb5519" stroke-width="4" />
-        <circle cx="76.4" cy="279.93123526743307" r="6" fill="#233e60" />
-        <circle cx="323.4" cy="130.0272122679794" r="6" fill="#bb5519" />
-        <path d="M76.40 279.93 L76.40 356.00" fill="none" stroke="#91a4af" stroke-width="2" stroke-dasharray="8 8" />
-        <path d="M323.40 130.03 L323.40 356.00" fill="none" stroke="#91a4af" stroke-width="2" stroke-dasharray="8 8" />
-        <text x="76.4" y="389" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">x</text>
-        <text x="323.4" y="389" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">x + h</text>
-        <text x="282" y="295" font-size="24" fill="#bb5519">割线</text>
-        <text x="282" y="332" font-size="24" fill="#167867">切线</text>
-      </g>
-    </svg>
-    <svg x="601" y="256" width="452" height="407" viewBox="400 60 400 366">
-      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
-        <path d="M446.00 341.00 L447.93 336.52 L449.86 332.12 L451.79 327.82 L453.72 323.60 L455.65 319.46 L457.58 315.41 L459.51 311.44 L461.44 307.55 L463.37 303.74 L465.30 300.01 L467.23 296.35 L469.16 292.76 L471.09 289.25 L473.02 285.80 L474.95 282.43 L476.88 279.12 L478.80 275.88 L480.73 272.71 L482.66 269.60 L484.59 266.55 L486.52 263.56 L488.45 260.64 L490.38 257.77 L492.31 254.96 L494.24 252.20 L496.17 249.51 L498.10 246.86 L500.03 244.27 L501.96 241.73 L503.89 239.24 L505.82 236.81 L507.75 234.42 L509.68 232.08 L511.61 229.78 L513.54 227.53 L515.47 225.33 L517.40 223.17 L519.33 221.06 L521.26 218.99 L523.19 216.96 L525.12 214.97 L527.05 213.02 L528.98 211.11 L530.91 209.23 L532.84 207.40 L534.77 205.60 L536.70 203.84 L538.62 202.11 L540.55 200.42 L542.48 198.77 L544.41 197.14 L546.34 195.55 L548.27 193.99 L550.20 192.46 L552.13 190.97 L554.06 189.50 L555.99 188.06 L557.92 186.65 L559.85 185.27 L561.78 183.92 L563.71 182.59 L565.64 181.29 L567.57 180.02 L569.50 178.77 L571.43 177.55 L573.36 176.36 L575.29 175.18 L577.22 174.03 L579.15 172.91 L581.08 171.80 L583.01 170.72 L584.94 169.66 L586.87 168.62 L588.80 167.60 L590.73 166.61 L592.66 165.63 L594.59 164.67 L596.52 163.73 L598.45 162.81 L600.38 161.91 L602.30 161.03 L604.23 160.16 L606.16 159.32 L608.09 158.48 L610.02 157.67 L611.95 156.87 L613.88 156.09 L615.81 155.33 L617.74 154.57 L619.67 153.84 L621.60 153.12 L623.53 152.41 L625.46 151.72 L627.39 151.04 L629.32 150.38 L631.25 149.73 L633.18 149.09 L635.11 148.46 L637.04 147.85 L638.97 147.25 L640.90 146.66 L642.83 146.09 L644.76 145.52 L646.69 144.97 L648.62 144.43 L650.55 143.89 L652.48 143.37 L654.41 142.86 L656.34 142.36 L658.27 141.87 L660.20 141.39 L662.12 140.92 L664.05 140.46 L665.98 140.01 L667.91 139.57 L669.84 139.13 L671.77 138.71 L673.70 138.29 L675.63 137.89 L677.56 137.49 L679.49 137.09 L681.42 136.71 L683.35 136.33 L685.28 135.96 L687.21 135.60 L689.14 135.25 L691.07 134.90 L693.00 134.56 L694.93 134.23 L696.86 133.90 L698.79 133.58 L700.72 133.27 L702.65 132.96 L704.58 132.66 L706.51 132.37 L708.44 132.08 L710.37 131.80 L712.30 131.52 L714.23 131.25 L716.16 130.98 L718.09 130.72 L720.02 130.46 L721.95 130.21 L723.88 129.97 L725.80 129.73 L727.73 129.49 L729.66 129.26 L731.59 129.03 L733.52 128.81 L735.45 128.59 L737.38 128.38 L739.31 128.17 L741.24 127.97 L743.17 127.77 L745.10 127.57 L747.03 127.38 L748.96 127.19 L750.89 127.01 L752.82 126.82 L754.75 126.65" fill="none" stroke="#007c76" stroke-width="4" />
-        <path d="M476.40 279.93 L588.40 89.02" fill="none" stroke="#167867" stroke-width="4" />
-        <path d="M476.40 279.93 L558.10 186.52" fill="none" stroke="#bb5519" stroke-width="4" />
-        <circle cx="476.4" cy="279.93123526743307" r="6" fill="#233e60" />
-        <circle cx="558.1" cy="186.52315870805228" r="6" fill="#bb5519" />
-        <path d="M476.40 279.93 L476.40 356.00" fill="none" stroke="#91a4af" stroke-width="2" stroke-dasharray="8 8" />
-        <path d="M558.10 186.52 L558.10 356.00" fill="none" stroke="#91a4af" stroke-width="2" stroke-dasharray="8 8" />
-        <text x="476.4" y="389" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">x</text>
-        <text x="558.1" y="389" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">x + h</text>
-        <text x="682" y="295" font-size="24" fill="#bb5519">割线</text>
-        <text x="682" y="332" font-size="24" fill="#167867">切线</text>
-      </g>
-    </svg>
-    <rect x="36" y="697" width="1048" height="91" rx="14" stroke="#e1d2b6" stroke-width="1.5" fill="#f3ead8" />
-    <rect x="54" y="711" width="6" height="62" rx="3" stroke="none" stroke-width="1.5" fill="#126988" />
-    <text x="76" y="731" font-size="23" fill="#446338" font-weight="700">读图要点</text>
-    <text x="76" y="766" font-size="21" fill="#1b2b45" font-weight="500">步长控制两种斜率之差。固定步长后，再把整个区间向右平移，利用函数值的收敛性。</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img">
+  <defs>
+  <marker id="arr-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#746e64"/></marker>
+  <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1f5c73"/></marker>
+  <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-olive" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#446338"/></marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#274c77"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="820" fill="#fbf9f5"/>
+  <rect x="36" y="20" width="368" height="32" rx="16" fill="#e7efe0" stroke="#c5d6b7" stroke-width="1.2"/>
+  <text x="220.0" y="42" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#446338">2024 级期末 B 卷 · 证明第 13 题</text>
+  <text x="36" y="92" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="30.5" font-weight="700" fill="#1b2b45">为何 f(x) → L 且 |f''| ≤ M 能推出 f'(x) → 0？</text>
+  <text x="36" y="123" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="17" fill="#57534c">Taylor 展开将切线斜率夹在“割线斜率 + 弯曲误差 Mh/2”内；先固定小步长 h 控弯曲，再令 x → +∞ 压平割线</text>
+  <line x1="36" y1="140" x2="1084" y2="140" stroke="#d8d0c1" stroke-width="1.2"/>
+  <rect x="36" y="158" width="512" height="506" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.3"/>
+  <circle cx="66" cy="190" r="13.5" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.1"/>
+  <text x="66" y="195.5" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#7d5a1e">1</text>
+  <text x="88" y="197" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="18.8" font-weight="700" fill="#1f5c73">步长 h 较大时：弯曲误差 Mh/2 使割线偏离切线</text>
+  <line x1="54" y1="212" x2="530" y2="212" stroke="#e7e1d6" stroke-width="1.1"/>
+  <line x1="84" y1="492" x2="508" y2="492" stroke="#746e64" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="84" y1="500" x2="84" y2="256" stroke="#746e64" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <text x="512" y="497" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="16" font-weight="normal" fill="#57534c" font-style="italic">x</text>
+  <path d="M 84 453.04 L 88.83 449.86 L 93.66 446.74 L 98.48 443.69 L 103.31 440.69 L 108.14 437.76 L 112.97 434.89 L 117.8 432.09 L 122.62 429.35 L 127.45 426.67 L 132.28 424.05 L 137.11 421.5 L 141.94 419.01 L 146.77 416.59 L 151.59 414.22 L 156.42 411.92 L 161.25 409.68 L 166.08 407.51 L 170.91 405.4 L 175.73 403.35 L 180.56 401.37 L 185.39 399.44 L 190.22 397.58 L 195.05 395.79 L 199.88 394.05 L 204.7 392.38 L 209.53 390.78 L 214.36 389.23 L 219.19 387.75 L 224.02 386.33 L 228.84 384.98 L 233.67 383.68 L 238.5 382.45 L 243.33 381.29 L 248.16 380.18 L 252.98 379.14 L 257.81 378.17 L 262.64 377.25 L 267.47 376.4 L 272.3 375.61 L 277.12 374.89 L 281.95 374.22 L 286.78 373.63 L 291.61 373.09 L 296.44 372.62 L 301.27 372.2 L 306.09 371.86 L 310.92 371.57 L 315.75 371.35 L 320.58 371.19 L 325.41 371.1 L 330.23 371.07 L 335.06 371.1 L 339.89 371.19 L 344.72 371.35 L 349.55 371.57 L 354.38 371.85 L 359.2 372.19 L 364.03 372.6 L 368.86 373.07 L 373.69 373.61 L 378.52 374.21 L 383.34 374.87 L 388.17 375.59 L 393 376.38 L 397.83 377.23 L 402.66 378.14 L 407.48 379.11 L 412.31 380.15 L 417.14 381.25 L 421.97 382.42 L 426.8 383.65 L 431.62 384.94 L 436.45 386.29 L 441.28 387.71 L 446.11 389.19 L 450.94 390.73 L 455.77 392.34 L 460.59 394 L 465.42 395.74 L 470.25 397.53" fill="none" stroke="#1f5c73" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="148.38" y1="415.79" x2="399.44" y2="292.35" stroke="#446338" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="148.38" y1="415.79" x2="399.44" y2="377.52" stroke="#9c4a2f" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="7,4"/>
+  <line x1="399.44" y1="377.52" x2="399.44" y2="292.35" stroke="#7d5a1e" stroke-width="3" stroke-linecap="round"/>
+  <line x1="148.38" y1="492" x2="148.38" y2="415.79" stroke="#746e64" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4,4"/>
+  <line x1="399.44" y1="492" x2="399.44" y2="377.52" stroke="#746e64" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4,4"/>
+  <circle cx="148.38" cy="415.79" r="5.5" fill="#1b2b45" stroke="#fffdf9" stroke-width="2"/>
+  <circle cx="399.44" cy="377.52" r="5.5" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2"/>
+  <text x="148.38" y="512" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="16" font-weight="700" fill="#1b2b45" font-style="italic">x</text>
+  <text x="399.44" y="512" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="16" font-weight="700" fill="#9c4a2f" font-style="italic">x + h</text>
+  <text x="387.44" y="280.35" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#446338">切线斜率 f'(x)</text>
+  <text x="283.91" y="420.66" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#9c4a2f">割线斜率</text>
+  <text x="409.44" y="339.94" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#7d5a1e">余项 ½h²f''(ξ)</text>
+  <rect x="54" y="544" width="476" height="102" rx="10" fill="#faf4e9" stroke="#dfd1b8" stroke-width="1.1"/>
+  <text x="68" y="572.2" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.3"><tspan font-weight="700" fill="#1f5c73">Taylor 展开：</tspan><tspan fill="#1b2b45">f(x+h) = f(x) + h f'(x) + (h²/2) f''(ξ)</tspan></text>
+  <text x="68" y="600.2" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.3"><tspan font-weight="700" fill="#9c4a2f">除以 h 估界：</tspan><tspan fill="#1b2b45">|f'(x)| ≤ |f(x+h) − f(x)| / h + Mh / 2</tspan></text>
+  <text x="68" y="628.2" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.3"><tspan font-weight="700" fill="#446338">矛盾核心：</tspan><tspan fill="#1b2b45">h 太大会让弯曲项 Mh/2 过大；h 随 x → 0 会爆掉分母</tspan></text>
+  <rect x="572" y="158" width="512" height="506" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.3"/>
+  <circle cx="602" cy="190" r="13.5" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.1"/>
+  <text x="602" y="195.5" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#7d5a1e">2</text>
+  <text x="624" y="197" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="18.8" font-weight="700" fill="#446338">先固定小步长 h，再令 x &gt; X 落入极限水平带</text>
+  <line x1="590" y1="212" x2="1066" y2="212" stroke="#e7e1d6" stroke-width="1.1"/>
+  <line x1="620" y1="492" x2="1044" y2="492" stroke="#746e64" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="620" y1="500" x2="620" y2="256" stroke="#746e64" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <text x="1048" y="497" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="16" font-weight="normal" fill="#57534c" font-style="italic">x</text>
+  <rect x="746" y="346" width="286" height="48" fill="#e7efe0" stroke="#c5d6b7" stroke-width="1.2"/>
+  <line x1="620" y1="370" x2="1032" y2="370" stroke="#446338" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6,4"/>
+  <text x="612" y="375" text-anchor="end" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="16" font-weight="700" fill="#446338" font-style="italic">L</text>
+  <text x="1026" y="338" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#446338">收敛带 L ± εh/4（x &gt; X）</text>
+  <line x1="746" y1="492" x2="746" y2="268" stroke="#274c77" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6,4"/>
+  <text x="746" y="512" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="16" font-weight="700" fill="#274c77" font-style="italic">X</text>
+  <path d="M 620 296 L 624.12 299.24 L 628.24 302.73 L 632.36 306.4 L 636.48 310.24 L 640.6 314.19 L 644.72 318.21 L 648.84 322.28 L 652.96 326.35 L 657.08 330.41 L 661.2 334.42 L 665.32 338.36 L 669.44 342.21 L 673.56 345.95 L 677.68 349.55 L 681.8 353.01 L 685.92 356.31 L 690.04 359.44 L 694.16 362.39 L 698.28 365.16 L 702.4 367.74 L 706.52 370.13 L 710.64 372.32 L 714.76 374.33 L 718.88 376.14 L 723 377.76 L 727.12 379.19 L 731.24 380.45 L 735.36 381.53 L 739.48 382.44 L 743.6 383.19 L 747.72 383.78 L 751.84 384.23 L 755.96 384.54 L 760.08 384.73 L 764.2 384.79 L 768.32 384.75 L 772.44 384.6 L 776.56 384.37 L 780.68 384.05 L 784.8 383.65 L 788.92 383.2 L 793.04 382.68 L 797.16 382.12 L 801.28 381.51 L 805.4 380.88 L 809.52 380.21 L 813.64 379.53 L 817.76 378.84 L 821.88 378.14 L 826 377.44 L 830.12 376.74 L 834.24 376.05 L 838.36 375.37 L 842.48 374.71 L 846.6 374.07 L 850.72 373.45 L 854.84 372.86 L 858.96 372.3 L 863.08 371.76 L 867.2 371.26 L 871.32 370.78 L 875.44 370.34 L 879.56 369.93 L 883.68 369.56 L 887.8 369.22 L 891.92 368.91 L 896.04 368.64 L 900.16 368.39 L 904.28 368.18 L 908.4 368 L 912.52 367.84 L 916.64 367.72 L 920.76 367.62 L 924.88 367.54 L 929 367.49 L 933.12 367.46 L 937.24 367.45 L 941.36 367.46 L 945.48 367.49 L 949.6 367.53 L 953.72 367.59 L 957.84 367.66 L 961.96 367.74 L 966.08 367.83 L 970.2 367.93 L 974.32 368.03 L 978.44 368.14 L 982.56 368.25 L 986.68 368.37 L 990.8 368.49 L 994.92 368.61 L 999.04 368.73 L 1003.16 368.85 L 1007.28 368.97 L 1011.4 369.09 L 1015.52 369.2 L 1019.64 369.31 L 1023.76 369.42 L 1027.88 369.52 L 1032 369.62" fill="none" stroke="#1f5c73" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="850" y1="492" x2="850" y2="373.56" stroke="#746e64" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4,4"/>
+  <line x1="938" y1="492" x2="938" y2="367.45" stroke="#746e64" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4,4"/>
+  <line x1="826" y1="378.56" x2="962" y2="362.45" stroke="#446338" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="850" y1="373.56" x2="938" y2="367.45" stroke="#9c4a2f" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="850" cy="373.56" r="5" fill="#1b2b45" stroke="#fffdf9" stroke-width="2"/>
+  <circle cx="938" cy="367.45" r="5" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2"/>
+  <text x="850" y="512" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="15.5" font-weight="700" fill="#1b2b45" font-style="italic">x</text>
+  <text x="938" y="512" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="15.5" font-weight="700" fill="#9c4a2f" font-style="italic">x + h</text>
+  <text x="894" y="418" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#9c4a2f">固定小步长 h，割线近乎水平</text>
+  <rect x="590" y="544" width="476" height="102" rx="10" fill="#e7efe0" stroke="#c5d6b7" stroke-width="1.1"/>
+  <text x="604" y="572.2" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.3"><tspan font-weight="700" fill="#1f5c73">① 先定步长：</tspan><tspan fill="#1b2b45">取常数 h = ε/[2(M+1)] ⇒ 弯曲项 Mh/2 &lt; ε/2</tspan></text>
+  <text x="604" y="600.2" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.3"><tspan font-weight="700" fill="#274c77">② 再推远端：</tspan><tspan fill="#1b2b45">由 f → L，取 X 使 x &gt; X 时 |f(x+h)−f(x)| &lt; εh/2</tspan></text>
+  <text x="604" y="628.2" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.3"><tspan font-weight="700" fill="#446338">③ 两项合成：</tspan><tspan fill="#1b2b45">|f'(x)| &lt; (εh/2)/h + ε/2 = ε ⇒ f'(x) → 0</tspan></text>
+  <rect x="36" y="682" width="1048" height="116" rx="12" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <rect x="52" y="698" width="4.5" height="84" rx="2.2" fill="#446338"/>
+  <text x="68" y="719" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="19" font-weight="700" fill="#1b2b45">读图要点</text>
+  <text x="68" y="749" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16"><tspan font-weight="700" fill="#1b2b45">• 量词次序是得分核心：</tspan><tspan fill="#3a3630">必须先依据 ε 与 M 锁定常数步长 h，再去选充分大的 X；绝不能让 h 随 x 变化，否则分母 h 会失控。</tspan></text>
+  <text x="68" y="779" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16"><tspan font-weight="700" fill="#1b2b45">• 反例警示（为何需 |f''| ≤ M）：</tspan><tspan fill="#3a3630">f(x) = sin(x²)/x → 0 但振荡频率越来越快（二阶导无界），导数含 2cos(x²) 不趋于零。</tspan></text>
 </svg>

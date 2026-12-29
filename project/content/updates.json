@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-29",
+    "version": "1.28.2",
+    "features": [],
+    "content": [
+      {
+        "title": "重绘工科数学分析四套期末卷的 17 张教学图解，并重写各卷末的考点总览与复习总结 / Redrawn 17 visual diagrams and rewritten end-of-paper review summaries for four calculus finals",
+        "href": "/books/campus-mathematical-analysis/?group=exam",
+        "kind": "更新 / Updated"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-29",
     "version": "1.28.1",
     "features": [],
     "content": [

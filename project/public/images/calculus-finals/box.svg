@@ -1,55 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 812" role="img" lang="zh-CN">
-  <title>底面俯视图中从中心到顶点的红线，成为右侧半球截面直角三角形的水平边。</title>
-  <rect width="1120" height="812" fill="#fbf9f5" />
-  <g font-family="Microsoft YaHei, sans-serif">
-    <rect x="36" y="23" width="364" height="38" rx="19" stroke="#c5d6b7" stroke-width="1.5" fill="#e7efe0" />
-    <text x="53" y="50" font-size="21" fill="#446338" font-weight="700">工科数学分析 · 半球内接长方体</text>
-    <text x="36" y="106" font-size="36" fill="#1b2b45" font-weight="700">截面为什么要沿底面对角线切开？</text>
-    <text x="36" y="145" font-size="23" fill="#1b2b45" font-weight="500">从俯视图看底面对角线，再沿它切开半球，得到直角三角形。</text>
-    <rect x="36" y="164" width="1048" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e1d9cb" />
-    <rect x="36" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
-    <rect x="54" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
-    <text x="59" y="226" font-size="25" fill="#795322" font-weight="700">①</text>
-    <text x="102" y="226" font-size="25" fill="#126988" font-weight="700">从底面找对角线</text>
-    <rect x="54" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
-    <rect x="570" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
-    <rect x="588" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
-    <text x="593" y="226" font-size="25" fill="#795322" font-weight="700">②</text>
-    <text x="636" y="226" font-size="25" fill="#436538" font-weight="700">沿对角线竖直切开</text>
-    <rect x="588" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
-    <svg x="67" y="256" width="452" height="407" viewBox="0 60 400 366">
-      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
-        <path d="M65.00 115.00 L335.00 115.00 L335.00 385.00 L65.00 385.00 L65.00 115.00" fill="#dbedeb" stroke="#007c76" stroke-width="2" />
-        <path d="M65.00 385.00 L335.00 115.00" fill="none" stroke="#bb5519" stroke-width="4" />
-        <circle cx="200" cy="250" r="6" fill="#bb5519" />
-        <text x="200" y="99" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">a</text>
-        <text x="177" y="234" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">O</text>
-        <text x="308" y="165" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">
-</text>
-        <text x="353" y="112" font-size="26" fill="#bb5519" font-family="Cambria Math, Georgia, serif" font-style="italic">P</text>
-        <text x="203" y="370" font-size="24" fill="#bb5519">半条对角线</text>
-        <path d="M236.00 337.00 L254.00 196.00" fill="none" stroke="#bb5519" stroke-width="2" stroke-dasharray="8 8" />
-      </g>
-    </svg>
-    <svg x="601" y="256" width="452" height="407" viewBox="400 60 400 366">
-      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
-        <path d="M766.00 318.00 L765.97 314.74 L765.87 311.48 L765.71 308.23 L765.49 304.98 L765.20 301.73 L764.85 298.49 L764.43 295.26 L763.96 292.03 L763.41 288.82 L762.81 285.62 L762.14 282.42 L761.41 279.25 L760.62 276.09 L759.77 272.94 L758.85 269.81 L757.88 266.70 L756.84 263.61 L755.74 260.54 L754.58 257.50 L753.36 254.47 L752.09 251.48 L750.75 248.50 L749.36 245.56 L747.91 242.64 L746.40 239.75 L744.83 236.89 L743.21 234.06 L741.54 231.27 L739.81 228.50 L738.02 225.78 L736.19 223.08 L734.30 220.43 L732.36 217.81 L730.36 215.23 L728.32 212.69 L726.23 210.19 L724.09 207.73 L721.90 205.32 L719.66 202.95 L717.38 200.62 L715.05 198.34 L712.68 196.10 L710.27 193.91 L707.81 191.77 L705.31 189.68 L702.77 187.64 L700.19 185.64 L697.57 183.70 L694.92 181.81 L692.22 179.98 L689.50 178.19 L686.73 176.46 L683.94 174.79 L681.11 173.17 L678.25 171.60 L675.36 170.09 L672.44 168.64 L669.50 167.25 L666.52 165.91 L663.53 164.64 L660.50 163.42 L657.46 162.26 L654.39 161.16 L651.30 160.12 L648.19 159.15 L645.06 158.23 L641.91 157.38 L638.75 156.59 L635.58 155.86 L632.38 155.19 L629.18 154.59 L625.97 154.04 L622.74 153.57 L619.51 153.15 L616.27 152.80 L613.02 152.51 L609.77 152.29 L606.52 152.13 L603.26 152.03 L600.00 152.00 L596.74 152.03 L593.48 152.13 L590.23 152.29 L586.98 152.51 L583.73 152.80 L580.49 153.15 L577.26 153.57 L574.03 154.04 L570.82 154.59 L567.62 155.19 L564.42 155.86 L561.25 156.59 L558.09 157.38 L554.94 158.23 L551.81 159.15 L548.70 160.12 L545.61 161.16 L542.54 162.26 L539.50 163.42 L536.47 164.64 L533.48 165.91 L530.50 167.25 L527.56 168.64 L524.64 170.09 L521.75 171.60 L518.89 173.17 L516.06 174.79 L513.27 176.46 L510.50 178.19 L507.78 179.98 L505.08 181.81 L502.43 183.70 L499.81 185.64 L497.23 187.64 L494.69 189.68 L492.19 191.77 L489.73 193.91 L487.32 196.10 L484.95 198.34 L482.62 200.62 L480.34 202.95 L478.10 205.32 L475.91 207.73 L473.77 210.19 L471.68 212.69 L469.64 215.23 L467.64 217.81 L465.70 220.43 L463.81 223.08 L461.98 225.78 L460.19 228.50 L458.46 231.27 L456.79 234.06 L455.17 236.89 L453.60 239.75 L452.09 242.64 L450.64 245.56 L449.25 248.50 L447.91 251.48 L446.64 254.47 L445.42 257.50 L444.26 260.54 L443.16 263.61 L442.12 266.70 L441.15 269.81 L440.23 272.94 L439.38 276.09 L438.59 279.25 L437.86 282.42 L437.19 285.62 L436.59 288.82 L436.04 292.03 L435.57 295.26 L435.15 298.49 L434.80 301.73 L434.51 304.98 L434.29 308.23 L434.13 311.48 L434.03 314.74 L434.00 318.00" fill="none" stroke="#233e60" stroke-width="3" />
-        <path d="M427.00 318.00 L773.00 318.00" fill="none" stroke="#233e60" stroke-width="3" />
-        <path d="M464.46 318.00 L464.46 222.16 L735.54 222.16 L735.54 318.00 L464.46 318.00" fill="#dbedeb" stroke="#007c76" stroke-width="2" />
-        <path d="M600.00 318.00 L735.54 318.00 L735.54 222.16 L600.00 318.00" fill="#fae2bc" stroke="#bb5519" stroke-width="2" />
-        <circle cx="600" cy="318" r="6" fill="#bb5519" />
-        <text x="600" y="347" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">O</text>
-        <text x="773" y="211" font-size="26" fill="#bb5519" font-family="Cambria Math, Georgia, serif" font-style="italic">Q</text>
-        <text x="740" y="351" font-size="26" fill="#203956" font-style="italic" font-family="Cambria Math,serif">P</text>
-        <text x="659" y="258" font-size="26" fill="#bb5519" font-family="Cambria Math, Georgia, serif" font-style="italic">R</text>
-        <text x="711" y="284" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">h</text>
-        <text x="663" y="391" font-size="24" fill="#bb5519">半条对角线</text>
-        <path d="M665.00 362.00 L665.00 321.00" fill="none" stroke="#bb5519" stroke-width="2" stroke-dasharray="8 8" />
-      </g>
-    </svg>
-    <rect x="36" y="697" width="1048" height="91" rx="14" stroke="#e1d2b6" stroke-width="1.5" fill="#f3ead8" />
-    <rect x="54" y="711" width="6" height="62" rx="3" stroke="none" stroke-width="1.5" fill="#126988" />
-    <text x="76" y="731" font-size="23" fill="#446338" font-weight="700">读图要点</text>
-    <text x="76" y="766" font-size="21" fill="#1b2b45" font-weight="500">从底面中心连到顶点，再找到它正上方的顶角。红色斜边是半球半径。</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img">
+  <defs>
+  <marker id="arr-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#746e64"/></marker>
+  <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1f5c73"/></marker>
+  <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-olive" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#446338"/></marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#274c77"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="820" fill="#fbf9f5"/>
+  <rect x="36" y="20" width="368" height="32" rx="16" fill="#e7efe0" stroke="#c5d6b7" stroke-width="1.2"/>
+  <text x="220.0" y="42" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#446338">2024 级期末 A 卷 · 综合第 12 题</text>
+  <text x="36" y="92" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="30.5" font-weight="700" fill="#1b2b45">半球内接正四棱柱：为何必须沿底面对角线竖直剖开？</text>
+  <text x="36" y="123" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="17" fill="#57534c">顶面四个角点离中轴最远，距离是半条对角线 (√2/2)a 而非半边 a/2；沿对角线剖开才露出真实球半径 R</text>
+  <line x1="36" y1="140" x2="1084" y2="140" stroke="#d8d0c1" stroke-width="1.2"/>
+  <rect x="36" y="158" width="512" height="506" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.3"/>
+  <circle cx="66" cy="190" r="13.5" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.1"/>
+  <text x="66" y="195.5" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#7d5a1e">1</text>
+  <text x="88" y="197" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="18.8" font-weight="700" fill="#1f5c73">底面俯视图：中心 O 到顶角 P 的距离是 (√2/2)a</text>
+  <line x1="54" y1="212" x2="530" y2="212" stroke="#e7e1d6" stroke-width="1.1"/>
+  <circle cx="292.0" cy="384.0" r="132.0" fill="#faf4e9" stroke="#d8d0c1" stroke-width="2" stroke-dasharray="6,4"/>
+  <rect x="206.0" y="298.0" width="172.0" height="172.0" fill="#e3f0f4" stroke="#1f5c73" stroke-width="2.6"/>
+  <line x1="206" y1="470" x2="378" y2="298" stroke="#7d5a1e" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6,4"/>
+  <line x1="292" y1="384" x2="378" y2="298" stroke="#9c4a2f" stroke-width="3.6" stroke-linecap="round"/>
+  <line x1="292" y1="384" x2="378" y2="384" stroke="#746e64" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4,4"/>
+  <circle cx="292" cy="384" r="5.5" fill="#1b2b45" stroke="#fffdf9" stroke-width="2"/>
+  <circle cx="378" cy="298" r="6" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2"/>
+  <circle cx="378" cy="384" r="4.5" fill="#746e64" stroke="#fffdf9" stroke-width="2"/>
+  <text x="292" y="286" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#1f5c73">正方形底面边长 a</text>
+  <text x="274" y="390" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="17" font-weight="700" fill="#1b2b45" font-style="italic">O</text>
+  <text x="390" y="294" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#9c4a2f">角点 P</text>
+  <text x="304" y="332" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#9c4a2f">OP = (√2/2)a</text>
+  <text x="338" y="408" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="normal" fill="#57534c">a/2（非最远点）</text>
+  <text x="292" y="532" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="normal" fill="#57534c">外虚圆：半球底圆（半径 R）</text>
+  <rect x="54" y="552" width="476" height="94" rx="10" fill="#faf4e9" stroke="#dfd1b8" stroke-width="1.1"/>
+  <text x="68" y="577.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#1f5c73">为何看角点：</tspan><tspan fill="#1b2b45">正方形四角的水平距离最大，最先顶到球面</tspan></text>
+  <text x="68" y="604.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#9c4a2f">半对角线：</tspan><tspan fill="#1b2b45">对角线长 √2 a 且在中心平分 ⇒ OP = (√2/2)a</tspan></text>
+  <text x="68" y="631.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#446338">居中原理：</tspan><tspan fill="#1b2b45">若底面偏离球心，必有一角更远，只能缩小边长</tspan></text>
+  <rect x="572" y="158" width="512" height="506" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.3"/>
+  <circle cx="602" cy="190" r="13.5" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.1"/>
+  <text x="602" y="195.5" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#7d5a1e">2</text>
+  <text x="624" y="197" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="19" font-weight="700" fill="#446338">沿对角线竖直剖面：勾股定理锁定 a² 与 h</text>
+  <line x1="590" y1="212" x2="1066" y2="212" stroke="#e7e1d6" stroke-width="1.1"/>
+  <path d="M 646.0 488.0 A 166.0 166.0 0 0 1 978.0 488.0 Z" fill="#faf4e9" stroke="#1b2b45" stroke-width="2.6"/>
+  <rect x="676.46" y="392.16" width="271.08" height="95.84" fill="#e3f0f4" stroke="#1f5c73" stroke-width="2.4"/>
+  <path d="M 812 488 L 947.54 488 L 947.54 392.16 Z" fill="#f5e6df" stroke="#9c4a2f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 933.54 488 L 933.54 474 L 947.54 474" fill="none" stroke="#9c4a2f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="812" cy="488" r="5.5" fill="#1b2b45" stroke="#fffdf9" stroke-width="2"/>
+  <circle cx="947.54" cy="392.16" r="6" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2"/>
+  <circle cx="947.54" cy="488" r="5" fill="#1f5c73" stroke="#fffdf9" stroke-width="2"/>
+  <text x="812" y="512" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="17" font-weight="700" fill="#1b2b45" font-style="italic">O</text>
+  <text x="947.54" y="512" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="17" font-weight="700" fill="#1f5c73" font-style="italic">P</text>
+  <text x="957.54" y="382.16" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#9c4a2f">顶角 Q</text>
+  <text x="957.54" y="402.16" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="14" font-weight="normal" fill="#9c4a2f">(落球面)</text>
+  <text x="867.77" y="430.08" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#9c4a2f">OQ = R</text>
+  <text x="959.54" y="452.08" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="17.5" font-weight="700" fill="#1b2b45" font-style="italic">h</text>
+  <text x="879.77" y="512" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#9c4a2f">(√2/2)a</text>
+  <rect x="590" y="544" width="476" height="102" rx="10" fill="#e7efe0" stroke="#c5d6b7" stroke-width="1.1"/>
+  <text x="604" y="572.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#9c4a2f">勾股约束：</tspan><tspan fill="#1b2b45">[(√2/2)a]² + h² = R² ⇒ 底面积 a² = 2(R² − h²)</tspan></text>
+  <text x="604" y="600.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#1f5c73">一元体积：</tspan><tspan fill="#1b2b45">V(h) = a²h = 2h(R² − h²)，V'(h) = 2R² − 6h² = 0</tspan></text>
+  <text x="604" y="628.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#446338">最优尺寸：</tspan><tspan fill="#1b2b45">h = R/√3，a = 2R/√3 ⇒ V<tspan dy="3.5" font-size="11.2">max</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan> = 4R³ / (3√3)</tspan></text>
+  <rect x="36" y="682" width="1048" height="116" rx="12" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <rect x="52" y="698" width="4.5" height="84" rx="2.2" fill="#9c4a2f"/>
+  <text x="68" y="719" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="19" font-weight="700" fill="#1b2b45">读图要点</text>
+  <text x="68" y="749" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16"><tspan font-weight="700" fill="#1b2b45">• 高频误区：</tspan><tspan fill="#3a3630">若沿底边中点切开并写 (a/2)² + h² = R²，会推出 a² = 4(R²−h²)，把允许底面积高估一倍并让四个顶角戳出球外。</tspan></text>
+  <text x="68" y="779" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16"><tspan font-weight="700" fill="#1b2b45">• 立体最值通用步骤：</tspan><tspan fill="#3a3630">先找最先受边界限制的极端点 → 作包含该点与对称轴的平面截面 → 消去多余变量化为一元函数求导。</tspan></text>
 </svg>

@@ -1,50 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 812" role="img" lang="zh-CN">
-  <title>左图标出半径、半高和球半径；右图将圆柱沿母线剪开，侧面展开为长方形，另有两个底面。</title>
-  <rect width="1120" height="812" fill="#fbf9f5" />
-  <g font-family="Microsoft YaHei, sans-serif">
-    <rect x="36" y="23" width="324" height="38" rx="19" stroke="#c5d6b7" stroke-width="1.5" fill="#e7efe0" />
-    <text x="53" y="50" font-size="21" fill="#446338" font-weight="700">工科数学分析 · 球内接圆柱</text>
-    <text x="36" y="106" font-size="36" fill="#1b2b45" font-weight="700">半高用于截面，全高用于侧面</text>
-    <text x="36" y="145" font-size="23" fill="#1b2b45" font-weight="500">左图确定半径与高度的关系，右图把两个底面和侧面分别摊开。</text>
-    <rect x="36" y="164" width="1048" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e1d9cb" />
-    <rect x="36" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
-    <rect x="54" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
-    <text x="59" y="226" font-size="25" fill="#795322" font-weight="700">①</text>
-    <text x="102" y="226" font-size="25" fill="#126988" font-weight="700">过球心作轴截面</text>
-    <rect x="54" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
-    <rect x="570" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
-    <rect x="588" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
-    <text x="593" y="226" font-size="25" fill="#795322" font-weight="700">②</text>
-    <text x="636" y="226" font-size="25" fill="#436538" font-weight="700">展开圆柱的表面</text>
-    <rect x="588" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
-    <svg x="67" y="256" width="452" height="407" viewBox="0 60 400 366">
-      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
-        <ellipse cx="199" cy="245" rx="154" ry="154" stroke="#007c76" stroke-width="3" fill="none" />
-        <path d="M75.80 152.60 L322.20 152.60 L322.20 337.40 L75.80 337.40 L75.80 152.60" fill="#dbedeb" stroke="#007c76" stroke-width="2" />
-        <path d="M199.00 245.00 L322.20 245.00 L322.20 152.60 L199.00 245.00" fill="#fae2bc" stroke="#bb5519" stroke-width="2" />
-        <circle cx="199" cy="245" r="6" fill="#bb5519" />
-        <text x="248" y="184" font-size="26" fill="#bb5519" font-family="Cambria Math, Georgia, serif" font-style="italic">R</text>
-        <text x="260" y="273" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">r</text>
-        <text x="291" y="231" font-size="19" fill="#233e60">半高</text>
-        <path d="M60.00 152.60 L60.00 337.40" fill="none" stroke="#91a4af" stroke-width="2" stroke-dasharray="8 8" />
-        <text x="32" y="238" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">h</text>
-      </g>
-    </svg>
-    <svg x="601" y="256" width="452" height="407" viewBox="400 60 400 366">
-      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
-        <path d="M433.00 188.00 L767.00 188.00 L767.00 268.00 L433.00 268.00 L433.00 188.00" fill="#dfefe8" stroke="#167867" stroke-width="2" />
-        <ellipse cx="600" cy="135" rx="53" ry="53" stroke="#007c76" stroke-width="3" fill="#dbedeb" />
-        <ellipse cx="600" cy="321" rx="53" ry="53" stroke="#007c76" stroke-width="3" fill="#dbedeb" />
-        <text x="600" y="142" font-size="24" fill="#007c76">底面</text>
-        <text x="600" y="330" font-size="24" fill="#007c76">底面</text>
-        <text x="600" y="236" font-size="24" fill="#167867">侧面</text>
-        <text x="497" y="176" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">2πr</text>
-        <text x="744" y="234" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">h</text>
-      </g>
-    </svg>
-    <rect x="36" y="697" width="1048" height="91" rx="14" stroke="#e1d2b6" stroke-width="1.5" fill="#f3ead8" />
-    <rect x="54" y="711" width="6" height="62" rx="3" stroke="none" stroke-width="1.5" fill="#126988" />
-    <text x="76" y="731" font-size="23" fill="#446338" font-weight="700">读图要点</text>
-    <text x="76" y="766" font-size="21" fill="#1b2b45" font-weight="500">从球心向截面右上角连线。把圆柱剪开展平，两个底面都要保留。</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" role="img">
+  <defs>
+  <marker id="arr-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#746e64"/></marker>
+  <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1f5c73"/></marker>
+  <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-olive" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#446338"/></marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#274c77"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="820" fill="#fbf9f5"/>
+  <rect x="36" y="20" width="368" height="32" rx="16" fill="#e7efe0" stroke="#c5d6b7" stroke-width="1.2"/>
+  <text x="220.0" y="42" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#446338">2024 级期末 B 卷 · 综合第 12 题</text>
+  <text x="36" y="92" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="30.5" font-weight="700" fill="#1b2b45">球内接圆柱最大表面积：半高建约束，全高算侧面，别漏两底面</text>
+  <text x="36" y="123" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="17" fill="#57534c">过球心剖开得直角三角形 r² + (h/2)² = R²，三角参数化 r = R cos t, h = 2R sin t 化为辅助角最值</text>
+  <line x1="36" y1="140" x2="1084" y2="140" stroke="#d8d0c1" stroke-width="1.2"/>
+  <rect x="36" y="158" width="496" height="506" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.3"/>
+  <circle cx="66" cy="190" r="13.5" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.1"/>
+  <text x="66" y="195.5" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#7d5a1e">1</text>
+  <text x="88" y="197" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="19.5" font-weight="700" fill="#1f5c73">过球心轴截面：半径 r 与半高 h/2 满足勾股</text>
+  <line x1="54" y1="212" x2="514" y2="212" stroke="#e7e1d6" stroke-width="1.1"/>
+  <circle cx="284.0" cy="384.0" r="136.0" fill="#faf4e9" stroke="#1b2b45" stroke-width="2.5"/>
+  <rect x="168.31" y="312.5" width="231.38" height="143" fill="#e3f0f4" stroke="#1f5c73" stroke-width="2.5"/>
+  <path d="M 284 384 L 399.69 384 L 399.69 312.5 Z" fill="#f5e6df" stroke="#9c4a2f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 386.69 384 L 386.69 371 L 399.69 371" fill="none" stroke="#9c4a2f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="284" y1="240" x2="284" y2="528" stroke="#746e64" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="5,4"/>
+  <circle cx="284" cy="384" r="5" fill="#1b2b45" stroke="#fffdf9" stroke-width="2"/>
+  <circle cx="399.69" cy="312.5" r="5.5" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2"/>
+  <text x="270" y="390" text-anchor="end" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="17" font-weight="700" fill="#1b2b45" font-style="italic">O</text>
+  <text x="312" y="377" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="16" font-weight="700" fill="#7d5a1e" font-style="italic">t</text>
+  <text x="341.84" y="405" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#9c4a2f">底半径 r</text>
+  <text x="411.69" y="353.25" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#9c4a2f">半高 h/2</text>
+  <text x="329.84" y="338.25" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="17" font-weight="700" fill="#1b2b45" font-style="italic">R</text>
+  <line x1="146.31" y1="312.5" x2="146.31" y2="455.5" stroke="#1f5c73" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="141.31" y1="312.5" x2="151.31" y2="312.5" stroke="#1f5c73" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="141.31" y1="455.5" x2="151.31" y2="455.5" stroke="#1f5c73" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="136.31" y="389" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1f5c73">全高 h</text>
+  <rect x="54" y="546" width="460" height="100" rx="10" fill="#faf4e9" stroke="#dfd1b8" stroke-width="1.1"/>
+  <text x="68" y="573.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#9c4a2f">球面约束：</tspan><tspan fill="#1b2b45">球心在轴中点 ⇒ r² + (h/2)² = R²</tspan></text>
+  <text x="68" y="601.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#1f5c73">三角换元：</tspan><tspan fill="#1b2b45">令 r = R cos t，h = 2R sin t（0 &lt; t &lt; π/2）</tspan></text>
+  <text x="68" y="629.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#446338">优势所在：</tspan><tspan fill="#1b2b45">自动消除根号，把双变量化为单角 t</tspan></text>
+  <rect x="552" y="158" width="532" height="506" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.3"/>
+  <circle cx="582" cy="190" r="13.5" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.1"/>
+  <text x="582" y="195.5" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#7d5a1e">2</text>
+  <text x="604" y="197" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="19.5" font-weight="700" fill="#446338">表面积展开图（2 底面 + 侧面）与辅助角求极值</text>
+  <line x1="570" y1="212" x2="1066" y2="212" stroke="#e7e1d6" stroke-width="1.1"/>
+  <rect x="602.0" y="326.0" width="290.0" height="122.0" rx="4" fill="#f3ead9" stroke="#7d5a1e" stroke-width="2.4"/>
+  <text x="747" y="383" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#1b2b45">矩形侧面展开</text>
+  <text x="747" y="409" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#9c4a2f">面积 = 2πr · h（用全高！）</text>
+  <text x="747" y="316" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#7d5a1e">周长 2πr</text>
+  <text x="590" y="392" text-anchor="end" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="17" font-weight="700" fill="#1b2b45" font-style="italic">h</text>
+  <circle cx="986.0" cy="312.0" r="54" fill="#e3f0f4" stroke="#1f5c73" stroke-width="2.4"/>
+  <text x="986" y="317" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#1f5c73">上底 πr²</text>
+  <circle cx="986.0" cy="454.0" r="54" fill="#e3f0f4" stroke="#1f5c73" stroke-width="2.4"/>
+  <text x="986" y="459" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#1f5c73">下底 πr²</text>
+  <text x="914" y="392" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#1b2b45">+</text>
+  <rect x="570" y="524" width="496" height="122" rx="10" fill="#e7efe0" stroke="#c5d6b7" stroke-width="1.1"/>
+  <text x="584" y="549.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.3"><tspan font-weight="700" fill="#1f5c73">全表面积：</tspan><tspan fill="#1b2b45">S = 2πr² + 2πrh = 2πR²(cos²t + 2 sin t cos t)</tspan></text>
+  <text x="584" y="576.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.3"><tspan font-weight="700" fill="#274c77">倍角化简：</tspan><tspan fill="#1b2b45">S = πR²(1 + cos 2t + 2 sin 2t)（0 &lt; 2t &lt; π）</tspan></text>
+  <text x="584" y="603.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.3"><tspan font-weight="700" fill="#9c4a2f">辅助角上界：</tspan><tspan fill="#1b2b45">cos 2t + 2 sin 2t ≤ √(1² + 2²) = √5（cos 2t = 1/√5）</tspan></text>
+  <text x="584" y="630.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.3"><tspan font-weight="700" fill="#446338">最终结果：</tspan><tspan fill="#1b2b45">S<tspan dy="3.5" font-size="11.0">max</tspan><tspan dy="-3.5" font-size="15.3">&#8203;</tspan> = (1 + √5)πR²，最优高 h = R√(2 − 2/√5)</tspan></text>
+  <rect x="36" y="682" width="1048" height="116" rx="12" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <rect x="52" y="698" width="4.5" height="84" rx="2.2" fill="#446338"/>
+  <text x="68" y="719" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="19" font-weight="700" fill="#1b2b45">读图要点</text>
+  <text x="68" y="749" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16"><tspan font-weight="700" fill="#1b2b45">• 半高与全高别混淆：</tspan><tspan fill="#3a3630">轴截面直角三角形的竖边是半高 h/2（推出 h = 2R sin t），而侧面积展开矩形用的是全高 h。</tspan></text>
+  <text x="68" y="779" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16"><tspan font-weight="700" fill="#1b2b45">• 别漏掉上下两底面：</tspan><tspan fill="#3a3630">题目求圆柱表面积（含 2πr²）；若只算侧面积 2πrh，最优高会变成 √2 R，答案完全偏离。</tspan></text>
 </svg>

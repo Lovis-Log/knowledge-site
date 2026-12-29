@@ -1,53 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 812" role="img" lang="zh-CN">
-  <title>左图从轴到近端的绿线扫出右图的圆孔，红色截线旋转后形成橙色圆环。</title>
-  <rect width="1120" height="812" fill="#fbf9f5" />
-  <g font-family="Microsoft YaHei, sans-serif">
-    <rect x="36" y="23" width="364" height="38" rx="19" stroke="#c5d6b7" stroke-width="1.5" fill="#e7efe0" />
-    <text x="53" y="50" font-size="21" fill="#446338" font-weight="700">工科数学分析 · 圆盘绕外轴旋转</text>
-    <text x="36" y="106" font-size="36" fill="#1b2b45" font-weight="700">截线的两个端点扫出内圆和外圆</text>
-    <text x="36" y="145" font-size="23" fill="#1b2b45" font-weight="500">旋转轴在圆盘左侧，截线的每一点都与轴有一段距离。</text>
-    <rect x="36" y="164" width="1048" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e1d9cb" />
-    <rect x="36" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
-    <rect x="54" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
-    <text x="59" y="226" font-size="25" fill="#795322" font-weight="700">①</text>
-    <text x="102" y="226" font-size="25" fill="#126988" font-weight="700">取一条水平截线</text>
-    <rect x="54" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
-    <rect x="570" y="184" width="514" height="493" rx="14" stroke="#ded5c6" stroke-width="1.5" fill="#fffdf9" />
-    <rect x="588" y="201" width="36" height="32" rx="10" stroke="none" stroke-width="1.5" fill="#f3ead8" />
-    <text x="593" y="226" font-size="25" fill="#795322" font-weight="700">②</text>
-    <text x="636" y="226" font-size="25" fill="#436538" font-weight="700">绕左侧竖轴转一周</text>
-    <rect x="588" y="249" width="478" height="1" rx="0" stroke="none" stroke-width="1.5" fill="#e8dfd1" />
-    <svg x="67" y="256" width="452" height="407" viewBox="0 60 400 366">
-      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
-        <ellipse cx="246" cy="232" rx="118" ry="118" stroke="#007c76" stroke-width="3" fill="#dbedeb" />
-        <path d="M63.00 86.00 L63.00 374.00" fill="none" stroke="#233e60" stroke-width="3" />
-        <text x="77" y="93" font-size="20" fill="#233e60">旋转轴</text>
-        <path d="M63.00 232.00 L246.00 232.00" fill="none" stroke="#233e60" stroke-width="2" stroke-dasharray="8 8" />
-        <text x="148" y="260" font-size="26" fill="#233e60" font-family="Cambria Math, Georgia, serif" font-style="italic">b</text>
-        <path d="M63.00 161.20 L151.60 161.20" fill="none" stroke="#167867" stroke-width="5" />
-        <path d="M151.60 161.20 L340.40 161.20" fill="none" stroke="#bb5519" stroke-width="6" />
-        <circle cx="151.6" cy="161.2" r="6" fill="#167867" />
-        <circle cx="340.4" cy="161.2" r="6" fill="#bb5519" />
-        <text x="102" y="147" font-size="26" fill="#167867" font-family="Cambria Math, Georgia, serif" font-style="italic">b − s</text>
-        <text x="246" y="195" font-size="26" fill="#bb5519" font-family="Cambria Math, Georgia, serif" font-style="italic">2s</text>
-        <text x="245" y="394" font-size="24" fill="#007c76">圆盘</text>
-      </g>
-    </svg>
-    <svg x="601" y="256" width="452" height="407" viewBox="400 60 400 366">
-      <g font-family="Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)">
-        <ellipse cx="600" cy="232" rx="153" ry="153" stroke="#bb5519" stroke-width="3" fill="#f9dec7" />
-        <ellipse cx="600" cy="232" rx="49" ry="49" stroke="#167867" stroke-width="3" fill="#fcf9f1" />
-        <path d="M600.00 232.00 L753.00 232.00" fill="none" stroke="#bb5519" stroke-width="4" />
-        <path d="M600.00 232.00 L551.00 232.00" fill="none" stroke="#167867" stroke-width="4" />
-        <circle cx="600" cy="232" r="6" fill="#233e60" />
-        <text x="696" y="217" font-size="26" fill="#bb5519" font-family="Cambria Math, Georgia, serif" font-style="italic">b + s</text>
-        <text x="600" y="265" font-size="20" fill="#167867">孔</text>
-        <text x="600" y="415" font-size="24" fill="#bb5519">圆环截面</text>
-      </g>
-    </svg>
-    <rect x="36" y="697" width="1048" height="91" rx="14" stroke="#e1d2b6" stroke-width="1.5" fill="#f3ead8" />
-    <rect x="54" y="711" width="6" height="62" rx="3" stroke="none" stroke-width="1.5" fill="#126988" />
-    <text x="76" y="731" font-size="23" fill="#446338" font-weight="700">读图要点</text>
-    <text x="76" y="766" font-size="21" fill="#1b2b45" font-weight="500">近端绕轴画出小圆，远端画出大圆。中央白孔没有被扫过，要从大圆面积中扣除。</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 800" width="1120" height="800" role="img">
+  <defs>
+  <marker id="arr-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#746e64"/></marker>
+  <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1b2b45"/></marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1f5c73"/></marker>
+  <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9c4a2f"/></marker>
+  <marker id="arr-olive" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#446338"/></marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7d5a1e"/></marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#274c77"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="800" fill="#fbf9f5"/>
+  <rect x="36" y="20" width="354" height="32" rx="16" fill="#e7efe0" stroke="#c5d6b7" stroke-width="1.2"/>
+  <text x="213.0" y="42" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#446338">2023 级期末 B 卷 · 解答第 4 题</text>
+  <text x="36" y="92" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="30.5" font-weight="700" fill="#1b2b45">圆盘绕外轴 x = −b 旋转：水平截线怎样扫出同心圆环？</text>
+  <text x="36" y="123" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="17" fill="#57534c">在高度 y 处圆盘水平截线为 [−s, s]（s = √(a²−y²)），绕左侧外轴旋转后内半径 b − s、外半径 b + s</text>
+  <line x1="36" y1="140" x2="1084" y2="140" stroke="#d8d0c1" stroke-width="1.2"/>
+  <rect x="36" y="158" width="520" height="488" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.3"/>
+  <circle cx="66" cy="190" r="13.5" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.1"/>
+  <text x="66" y="195.5" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#7d5a1e">1</text>
+  <text x="88" y="197" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="19.5" font-weight="700" fill="#1f5c73">纵剖面：读出截线到外轴的近端与远端距离</text>
+  <line x1="54" y1="212" x2="538" y2="212" stroke="#e7e1d6" stroke-width="1.1"/>
+  <line x1="122" y1="232" x2="122" y2="514" stroke="#9c4a2f" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8,5"/>
+  <text x="122" y="224" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#9c4a2f">旋转轴 x = −b</text>
+  <path d="M 98.0 252 A 28 10 0 1 0 146.0 252" fill="none" stroke="#9c4a2f" stroke-width="2" marker-end="url(#arr-rust)"/>
+  <circle cx="348.0" cy="384.0" r="110.0" fill="#e3f0f4" stroke="#1f5c73" stroke-width="2.8"/>
+  <line x1="108" y1="384" x2="492" y2="384" stroke="#746e64" stroke-width="1.3" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <line x1="348" y1="508" x2="348" y2="256" stroke="#746e64" stroke-width="1.3" stroke-linecap="round" marker-end="url(#arr-axis)"/>
+  <text x="498" y="389" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="16" font-weight="normal" fill="#57534c" font-style="italic">x</text>
+  <text x="358" y="262" text-anchor="start" font-family="Georgia, 'Times New Roman', 'STIX Two Text', serif" font-size="16" font-weight="normal" fill="#57534c" font-style="italic">y</text>
+  <circle cx="348" cy="384" r="4" fill="#1b2b45" stroke="#fffdf9" stroke-width="2"/>
+  <line x1="250.02" y1="334" x2="445.98" y2="334" stroke="#9c4a2f" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="250.02" cy="334" r="5" fill="#1f5c73" stroke="#fffdf9" stroke-width="2"/>
+  <circle cx="445.98" cy="334" r="5" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2"/>
+  <text x="348" y="320" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#1b2b45">水平截线 [−s, s]，s = √(a²−y²)</text>
+  <line x1="122" y1="334" x2="250.02" y2="334" stroke="#1f5c73" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4,3"/>
+  <text x="186.01" y="354" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1f5c73">r<tspan dy="3.5" font-size="10.8">内</tspan><tspan dy="-3.5" font-size="15.0">&#8203;</tspan> = b − s</text>
+  <line x1="122" y1="522" x2="445.98" y2="522" stroke="#9c4a2f" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-rust)" marker-start="url(#arr-rust)"/>
+  <line x1="445.98" y1="334" x2="445.98" y2="526" stroke="#9c4a2f" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4,4"/>
+  <text x="283.99" y="514" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#9c4a2f">外半径 r<tspan dy="3.5" font-size="11.2">外</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan> = b + s</text>
+  <rect x="54" y="552" width="484" height="78" rx="10" fill="#faf4e9" stroke="#dfd1b8" stroke-width="1.1"/>
+  <text x="68" y="582.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#1f5c73">外轴条件：</tspan><tspan fill="#1b2b45">b &gt; a &gt; 0 保证整个圆盘在轴右侧，不与轴相交</tspan></text>
+  <text x="68" y="610.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#9c4a2f">近远端点：</tspan><tspan fill="#1b2b45">近端距轴 b − s（内孔），远端距轴 b + s（外缘）</tspan></text>
+  <rect x="576" y="158" width="508" height="488" rx="14" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.3"/>
+  <circle cx="606" cy="190" r="13.5" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.1"/>
+  <text x="606" y="195.5" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#7d5a1e">2</text>
+  <text x="628" y="197" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="19.5" font-weight="700" fill="#446338">高度 y 处的水平截面：圆环面积与积分</text>
+  <line x1="594" y1="212" x2="1066" y2="212" stroke="#e7e1d6" stroke-width="1.1"/>
+  <circle cx="830.0" cy="368.0" r="126.0" fill="#f3ead9" stroke="#9c4a2f" stroke-width="2.8"/>
+  <circle cx="830.0" cy="368.0" r="62.0" fill="#fffdf9" stroke="#1f5c73" stroke-width="2.5"/>
+  <circle cx="830" cy="368" r="4.5" fill="#9c4a2f" stroke="#fffdf9" stroke-width="2"/>
+  <text x="830" y="388" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="normal" fill="#57534c">白孔（未扫过）</text>
+  <line x1="830" y1="368" x2="777.3" y2="335.76" stroke="#1f5c73" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+  <text x="758" y="320" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#1f5c73">b − s</text>
+  <line x1="830" y1="368" x2="940.88" y2="310.04" stroke="#9c4a2f" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-rust)"/>
+  <text x="910" y="300" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#9c4a2f">b + s</text>
+  <text x="830" y="466" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#7d5a1e">橙色圆环截面 A(y)</text>
+  <rect x="594" y="524" width="472" height="106" rx="10" fill="#e7efe0" stroke="#c5d6b7" stroke-width="1.1"/>
+  <text x="608" y="552.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#9c4a2f">圆环面积：</tspan><tspan fill="#1b2b45">A(y) = π[(b+s)² − (b−s)²] = 4πb·s = 4πb√(a²−y²)</tspan></text>
+  <text x="608" y="582.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#1f5c73">半圆几何：</tspan><tspan fill="#1b2b45">∫<tspan dy="3.5" font-size="11.2">−a</tspan><tspan dy="-3.5" font-size="15.5">&#8203;</tspan><tspan dy="-5.5" font-size="11.2">a</tspan><tspan dy="5.5" font-size="15.5">&#8203;</tspan> √(a² − y²) dy = πa² / 2（半径 a 的半圆）</tspan></text>
+  <text x="608" y="612.27" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="15.5"><tspan font-weight="700" fill="#446338">旋转体积：</tspan><tspan fill="#1b2b45">V = 4πb · (πa²/2) = 2π²a²b（圆环体体积）</tspan></text>
+  <rect x="36" y="664" width="1048" height="116" rx="12" fill="#f3ead9" stroke="#dfd1b8" stroke-width="1.2"/>
+  <rect x="52" y="680" width="4.5" height="84" rx="2.2" fill="#9c4a2f"/>
+  <text x="68" y="701" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="19" font-weight="700" fill="#1b2b45">读图要点</text>
+  <text x="68" y="731" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16"><tspan font-weight="700" fill="#1b2b45">• 切勿错减半径再平方：</tspan><tspan fill="#3a3630">圆环面积是外圆减内圆 π(r<tspan dy="3.5" font-size="11.5">外</tspan><tspan dy="-3.5" font-size="16.0">&#8203;</tspan>² − r<tspan dy="3.5" font-size="11.5">内</tspan><tspan dy="-3.5" font-size="16.0">&#8203;</tspan>²)；若写成 π(r<tspan dy="3.5" font-size="11.5">外</tspan><tspan dy="-3.5" font-size="16.0">&#8203;</tspan> − r<tspan dy="3.5" font-size="11.5">内</tspan><tspan dy="-3.5" font-size="16.0">&#8203;</tspan>)² = 4πs²，连轴距 b 都会丢失。</tspan></text>
+  <text x="68" y="761" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Segoe UI', sans-serif" font-size="16"><tspan font-weight="700" fill="#1b2b45">• 古尔丁定理验算：</tspan><tspan fill="#3a3630">圆盘面积 πa² 乘圆心绕轴一周轨迹长 2πb，直接得 2π²a²b，可用来快速核对积分结果。</tspan></text>
 </svg>
