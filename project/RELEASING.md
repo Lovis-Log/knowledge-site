@@ -1,6 +1,6 @@
 # 发布与恢复指南
 
-这是 LovisMind 唯一的现行发布指南。根 README 介绍项目，`project/README.md` 介绍开发，`Knowledge Site/README.md` 规定内容格式，`backend/README.md` 说明账号与数据库。历史计划、验收报告和部署记录仅供追溯。
+这是 LovisMind 唯一的现行发布指南。根 README 介绍项目，`project/README.md` 介绍开发，`Knowledge Site/README.md` 规定内容格式，`backend/README.md` 说明账号与数据库，`docs/defect-ledger.md` 记录高频复发缺陷与防回归门禁。历史计划、验收报告和部署记录仅供追溯。
 
 ## 日常发布
 
@@ -106,7 +106,7 @@ npm run release -- --resume
 生产 D1 保留当前内容版及上一个通过健康检查、内容摘要不同的生产版。排除已撤回的版本时，可给 `prepare` 传入已核对的上一版 Pages 部署地址。仅归档发布产生的版本号及对应章节、目录；账号与其他站务数据、独立的受保护内容使用原有存储。
 
 1. 发布脚本验收生产后自动运行 `npm run content:retention -- prepare`。需要单独继续时可运行同一命令。命令打印压缩归档路径、SHA-256、大小和保留版本。待清理的旧版本积压时，发布脚本会在导入新快照前停止，留出处理备份的空间。
-2. 将归档上传到私有 [Lovismind 内容版本备份](https://drive.google.com/drive/folders/19-1W7vkvjwPnRFFP63Pf43KBTDZ6qvF5)。由维护者或当前 Agent 通过 Google Drive 回读文件所属文件夹、文件名和大小，并核对云端 SHA-256 或用回读的文件计算 SHA-256。用核对后的值建立本地回执，字段为 `id`、`parent`、`name`、`size`（字节数）和 `sha256`。归档和回执放在被忽略的 `.backend-build/content-backups/`。
+2. 将归档上传到私有 [Lovismind 内容版本备份](https://drive.google.com/drive/folders/19-1W7vkvjwPnRFFP63Pf43KBTDZ6qvF5)。若当前会话未挂载 Google Drive MCP 连接器，优先探测并使用本机已预授权的 `gdrive` CLI（例如先运行 `gdrive account current` 确认账号，再用 `gdrive files upload --parent 19-1W7vkvjwPnRFFP63Pf43KBTDZ6qvF5 <归档路径>` 上传，并通过 `gdrive files info <文件ID>` 回读元数据），不要在未探测本机 `gdrive` CLI 前误报无法上传。由维护者或当前 Agent 回读文件所属文件夹、文件名和大小，并核对云端 SHA-256 或用回读的文件计算 SHA-256。用核对后的值建立本地回执，字段为 `id`、`parent`、`name`、`size`（字节数）和 `sha256`。归档和回执放在被忽略的 `.backend-build/content-backups/`。
 3. 执行 `npm run content:retention -- prune <归档路径> <回执路径>`。清理命令验证归档内容和回执，并在各批次核对生产提交、D1 内容指针及待删版本。上传或核对失败时保留 D1 原数据。完成后核对线上健康检查和保留的上一版。
 
 恢复更老的版本时，从 Drive 下载对应归档并核对摘要。用 `npm run content:retention -- restore <归档路径> <内容版本ID> <输出.sql>` 生成该版本的 D1 导入 SQL，核对目标环境后导入，再验证历史部署的 `/api/release` 和登录阅读流程。恢复命令生成导入文件，旧部署切换仍按上节进行。

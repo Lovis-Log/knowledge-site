@@ -10,4 +10,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## LovisMind 项目入口
 
-先读[仓库规则](../AGENTS.md)的性能和动效验收、前端偏好与发布约定。交互过渡使用 `app/globals.css` 的时长与曲线，命令式界面动画使用 `lib/ui-motion.ts`，教学画布沿用 `lib/motion.ts` 与[画布规范](components/interactive/README.md)。生产流程以[发布指南](RELEASING.md)为准。
+先读[仓库规则](../AGENTS.md)、[缺陷复发台账](docs/defect-ledger.md)与共享技能 `lovismind-ui`。交互过渡使用 `app/globals.css` 的时长与曲线，命令式界面动画使用 `lib/ui-motion.ts`，教学画布沿用 `lib/motion.ts` 与[画布规范](components/interactive/README.md)。生产发布、预览与 D1 备份流程以[发布指南](RELEASING.md)为准。

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import { test } from "node:test";
 import { act, createElement, useState, type ReactNode } from "react";
@@ -14,10 +15,11 @@ const css = registerHooks({
     return next(url, context);
   },
 });
-const [{ AuthModal }, { LandingStory }, { LandingAuth }] = await Promise.all([
+const [{ AuthModal }, { LandingStory }, { LandingAuth }, { landingCopy, landingQuestions }] = await Promise.all([
   import("../../components/landing/auth-modal"),
   import("../../components/landing/landing-story"),
   import("../../components/landing/auth-entry"),
+  import("../../components/landing/landing-copy"),
 ]);
 css.deregister();
 
@@ -176,4 +178,19 @@ test("failed or pending account chunks offer a direct page with the original des
       assert.equal(document.activeElement, trigger);
     }),
   ), { numRuns: 14 });
+});
+
+test("landing page keeps trimmed copy without filler subtitles and exposes 3 concise FAQs mentioning AI assistance", async () => {
+  const keys = Object.keys(landingCopy);
+  for (const removed of ["heroDescription", "storyDescription", "collectionDescription", "closingDescription"]) {
+    assert.equal(keys.includes(removed), false, `${removed} should stay removed`);
+  }
+  assert.equal(landingQuestions.length, 3);
+  assert.match(landingQuestions[1].answer.zh, /AI/);
+  assert.match(landingQuestions[1].answer.en, /AI/);
+  for (const q of landingQuestions) {
+    assert.doesNotMatch(q.question.zh, /我的阅读记录和批注会公开吗|如何进入书库/);
+  }
+  const pageSrc = await readFile(new URL("../../components/landing/landing-page.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(pageSrc, /heroStageNote|heroDescription|collectionDescription|closingDescription|学过的知识会渐渐淡忘|简洁的版面，顺手的阅读工具/);
 });

@@ -3,16 +3,12 @@
 export const landingCopy = {
   heroTitle: { zh: "持续学习，", en: "Keep learning." },
   heroAccent: { zh: "沉淀知识。", en: "Build knowledge." },
-  heroDescription: { zh: "这里是 Lovis 的个人知识库。整理课堂与公开课的学习笔记，收录外刊精读、AI 实践与个人选读，记录一路积累的知识与思考。", en: "Lovis’s personal knowledge vault brings together notes from university classes and open courses, close readings of English articles, hands-on AI projects and selected reading." },
   enter: { zh: "进入书库", en: "Enter the library" },
   createAccount: { zh: "创建账号", en: "Create an account" },
   join: { zh: "邮箱注册", en: "Sign up by email" },
   storyTitle: { zh: "从书架到页边。", en: "From the shelf to the margin." },
-  storyDescription: { zh: "从一门课程开始，循着章节深入阅读，留下自己的理解。", en: "Pick a course, follow the chapters and add your own notes as you go." },
   collectionTitle: { zh: "书架一角。", en: "A corner of the library." },
-  collectionDescription: { zh: "从程序设计到数学与语言学习，挑选三本不同方向的笔记。", en: "Three selections from the shelves, covering programming, mathematics and English." },
   closingTitle: { zh: "从这里，开始阅读。", en: "Start reading here." },
-  closingDescription: { zh: "验证邮箱并注册，登录即可进入书库。", en: "Verify your email to create an account, then sign in to enter the library." },
 } as const;
 
 export const landingStoryCourse = {
@@ -76,8 +72,6 @@ export const landingFeatures = [
 
 export const landingQuestions = [
   { question: { zh: "这里主要收录哪些内容？", en: "What’s in the library?" }, answer: { zh: "校内课程、公开课、AI 技术与实践、外刊精读，以及个人精选的文章、访谈与演讲。", en: "Notes from university classes and open courses, AI projects, close readings and a selection of articles, interviews and talks." } },
-  { question: { zh: "这些笔记是如何整理的？", en: "How are the notes written?" }, answer: { zh: "结合课程讲授、原始资料与个人理解，整理概念、推导、例题及相关思考，并随学习进程持续修订。", en: "I use lectures and original materials to explain concepts, work through examples and record my own observations. I revise the notes as I learn." } },
+  { question: { zh: "这些笔记是如何整理的？", en: "How are the notes written?" }, answer: { zh: "结合课程讲授、原始资料与个人理解，并借助 AI 工具辅助整理概念、推导与例题，随学习进程持续修订。", en: "Built from lectures, primary materials and my own notes, with AI tools assisting in organizing concepts, derivations and worked examples, revised as I keep learning." } },
   { question: { zh: "可以查看原始资料吗？", en: "Can I consult the original materials?" }, answer: { zh: "文章保留相应的来源链接，方便查阅原始课程、课件与文献。正式引用请以原始资料为准。", en: "Follow the source links to lectures, slides and articles. Please cite the original materials for academic work." } },
-  { question: { zh: "我的阅读记录和批注会公开吗？", en: "Can others see my progress or annotations?" }, answer: { zh: "不会。阅读进度、高亮与批注按个人账号保存，仅自己可见。", en: "No. Your reading progress, highlights and annotations are private to your account." } },
-  { question: { zh: "如何进入书库？", en: "How do I enter the library?" }, answer: { zh: "使用邮箱注册并完成验证，登录后即可阅读。", en: "Sign up with your email address, verify it and sign in to read." } },
 ] as const;

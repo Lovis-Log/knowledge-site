@@ -159,8 +159,7 @@ export function LandingPage() {
       <section id="top" className={`${styles.hero} ${styles.shell}`} aria-labelledby="landing-title">
         <div className={styles.heroCopy}>
           <h1 id="landing-title"><span className={styles.heroLine} data-landing-entry><UiText {...copy.heroTitle} /></span><span className={`${styles.heroLine} ${styles.heroAccent}`} data-landing-entry style={{ animationDelay: "90ms" }}><UiText {...copy.heroAccent} /></span></h1>
-          <p className={styles.heroDescription} data-landing-entry style={{ animationDelay: "160ms" }}><UiText {...copy.heroDescription} /></p>
-          <div className={styles.actions} data-landing-entry style={{ animationDelay: "220ms" }}>
+          <div className={styles.actions} data-landing-entry style={{ animationDelay: "160ms" }}>
             {entrance(styles.primary)}
             <LandingLibraryLink href="/register/" className={styles.registerLink} onOpen={(_, trigger) => {
               setAuth({ view: "register", trigger, next: "/library/" });
@@ -169,10 +168,9 @@ export function LandingPage() {
           <noscript><p><a href="/login/"><UiText zh="登录" en="Sign in" /></a></p></noscript>
         </div>
         <div className={styles.heroArt} aria-hidden="true">
-          <div className={styles.heroStageNote}><UiText zh="学习、阅读与思考的记录。" en="Notes on learning, reading and reflection." /></div>
-          <div className={styles.heroDesktopLayer} data-landing-entry style={{ animationDelay: "150ms" }}><LandingPicture name="campus" width={1216} height={385} priority /></div>
-          <div className={styles.heroMobileLayer} data-landing-entry style={{ animationDelay: "210ms" }}><LandingPicture name="phone" width={420} height={900} eager /></div>
-          <div className={styles.heroResumeLayer} data-landing-entry style={{ animationDelay: "270ms" }}><LandingPicture name="excerpt" width={410} height={138} eager /></div>
+          <div className={styles.heroDesktopLayer} data-landing-entry style={{ animationDelay: "170ms" }}><LandingPicture name="campus" width={1216} height={385} priority /></div>
+          <div className={styles.heroMobileLayer} data-landing-entry style={{ animationDelay: "230ms" }}><LandingPicture name="phone" width={420} height={900} eager /></div>
+          <div className={styles.heroResumeLayer} data-landing-entry style={{ animationDelay: "290ms" }}><LandingPicture name="excerpt" width={410} height={138} eager /></div>
         </div>
       </section>
 
@@ -181,7 +179,6 @@ export function LandingPage() {
       <section id="reading-features" className={`${styles.features} ${styles.shell}`} aria-labelledby="features-title">
         <div className={`${styles.featureCopy} ${styles.reveal}`} data-landing-reveal="visible">
           <h2 id="features-title"><UiText zh="专注阅读，" en="Read closely." /><br /><span><UiText zh="随手记录。" en="Take notes." /></span></h2>
-          <p><UiText zh="简洁的版面，顺手的阅读工具，留出更多空间给正文与思考。" en="A clean layout and simple tools leave room for the text and your thoughts." /></p>
           <a href="#collections" className={styles.featureLink}><UiText zh="浏览藏书" en="View the shelves" /><Arrow /></a>
         </div>
         <div className={styles.featureWorkbench}>
@@ -192,7 +189,7 @@ export function LandingPage() {
 
       <section id="collections" className={styles.collectionSection} aria-labelledby="collection-title">
         <div className={`${styles.collection} ${styles.shell}`}>
-          <div className={styles.collectionHeading}><h2 id="collection-title"><UiText {...copy.collectionTitle} /></h2><p><UiText {...copy.collectionDescription} /></p></div>
+          <div className={styles.collectionHeading}><h2 id="collection-title"><UiText {...copy.collectionTitle} /></h2></div>
           <div className={styles.volumes}>
             {landingVolumes.map((volume) => {
               const label = uiLabel(`${volume.title.zh}笔记`, `${volume.title.en} notes`);
@@ -225,13 +222,10 @@ export function LandingPage() {
               <span className={`${styles.titleLine} ${styles.lineReveal}`} data-landing-reveal="visible" style={{ transitionDelay: "90ms" }}><UiText zh="加深理解" en="Understand it better." /></span>
             </h2>
             <p className={styles.fadePart} data-landing-reveal="visible" style={{ transitionDelay: "160ms" }}>
-              <UiText zh="学过的知识会渐渐淡忘，而整理笔记的过程，往往也是重新理解的过程。" en="What I’ve learned can fade with time. Writing up my notes often helps me see it more clearly." />
-            </p>
-            <p className={styles.fadePart} data-landing-reveal="visible" style={{ transitionDelay: "240ms" }}>
               <UiText zh="我把学过的课程、读过的文章和零散的思考收录在这里，随着学习不断补充与修订。方便自己日后查阅，也" en="I keep my course notes, reading and scattered thoughts here, revising them as I learn. I can return to them later and " />
               <strong><UiText zh="分享给志同道合的朋友" en="share them with friends who have similar interests" /></strong><UiText zh="。" en="." />
             </p>
-            <span className={`${styles.handwritten} ${styles.handwrittenReveal}`} data-landing-reveal="visible" style={{ transitionDelay: "360ms" }}><UiText zh="积累，沉淀" en="Gather and reflect" /></span>
+            <span className={`${styles.handwritten} ${styles.handwrittenReveal}`} data-landing-reveal="visible" style={{ transitionDelay: "280ms" }}><UiText zh="积累，沉淀" en="Gather and reflect" /></span>
           </div>
         </div>
       </section>
@@ -245,7 +239,7 @@ export function LandingPage() {
         <ElasticGrid tone="dark" contained />
         <div className={styles.shell}>
           <div className={styles.entranceTop}>
-            <div><h2><UiText {...copy.closingTitle} /></h2><p><UiText {...copy.closingDescription} /></p></div>
+            <div><h2><UiText {...copy.closingTitle} /></h2></div>
             <div className={styles.actions}>
               {entrance(styles.goldButton)}
               <button type="button" className={styles.lightAction} onClick={(event) => setAuth({ view: "register", trigger: event.currentTarget })}><UiText {...copy.join} /><Arrow /></button>

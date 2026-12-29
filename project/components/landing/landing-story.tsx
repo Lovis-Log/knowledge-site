@@ -136,7 +136,7 @@ export function LandingStory({ paused, loadMotion = loadStoryMotion }: {
   return (
     <section ref={root} id="vault-preview" className={styles.story} data-animated={Boolean(motion)} aria-labelledby="story-title">
       <div className={`${styles.storyIntro} ${styles.shell}`}>
-        <h2 id="story-title"><UiText {...landingCopy.storyTitle} /></h2><p><UiText {...landingCopy.storyDescription} /></p>
+        <h2 id="story-title"><UiText {...landingCopy.storyTitle} /></h2>
       </div>
       {motion ? <div className={styles.storyTrack}>
         <div className={`${styles.storyStage} ${styles.shell}`}>

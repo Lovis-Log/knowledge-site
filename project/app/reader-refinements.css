@@ -278,6 +278,14 @@ html body .guestbook-page :is(textarea, input) {
   html body input:is([type="button"],[type="submit"],[type="checkbox"],[type="radio"]) { cursor: url('/brand/cursor-ring.svg') 16 16, pointer !important; }
   html body :is(button:disabled,input:disabled,textarea:disabled,select:disabled,[aria-disabled="true"]),
   html body :is(button:disabled,[aria-disabled="true"]) * { cursor: not-allowed !important; }
+  html body [data-annotation-resize="ew"],
+  html[data-resize-cursor="ew"], html[data-resize-cursor="ew"] body, html[data-resize-cursor="ew"] body * { cursor: url('/brand/cursor-resize-ew.svg') 14 14, ew-resize !important; }
+  html body [data-annotation-resize="ns"],
+  html[data-resize-cursor="ns"], html[data-resize-cursor="ns"] body, html[data-resize-cursor="ns"] body * { cursor: url('/brand/cursor-resize-ns.svg') 14 14, ns-resize !important; }
+  html body [data-annotation-resize="nwse"],
+  html[data-resize-cursor="nwse"], html[data-resize-cursor="nwse"] body, html[data-resize-cursor="nwse"] body * { cursor: url('/brand/cursor-resize-nwse.svg') 14 14, nwse-resize !important; }
+  html body [data-annotation-resize="nesw"],
+  html[data-resize-cursor="nesw"], html[data-resize-cursor="nesw"] body, html[data-resize-cursor="nesw"] body * { cursor: url('/brand/cursor-resize-nesw.svg') 14 14, nesw-resize !important; }
 }
 @media (max-width: 767px) {
   .site-header :is(.brand__tip, .donate__tip, .site-nav__tip) { display: none; }

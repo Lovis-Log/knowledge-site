@@ -15,6 +15,7 @@ Scans every SVG under project/public/images and reports:
 Run:
   python -X utf8 project/scripts/check-svg-math-layout.py
   python -X utf8 project/scripts/check-svg-math-layout.py --json report.json
+  python -X utf8 project/scripts/check-svg-math-layout.py --new-spec --files path/to/new-figure.svg
   python -X utf8 project/scripts/check-svg-math-layout.py --self-test
 """
 
@@ -124,10 +125,184 @@ def _local(tag: str) -> str:
 def _float(value: str | None, default: float = 0.0) -> float:
     if value is None:
         return default
+    cleaned = value.strip()
+    if cleaned.endswith("px"):
+        cleaned = cleaned[:-2].strip()
     try:
-        return float(value)
+        return float(cleaned)
     except ValueError:
         return default
+
+
+_STYLE_RULE_RE = re.compile(r"([^{]+)\{([^}]*)\}")
+_FONT_SIZE_DECL_RE = re.compile(r"font-size\s*:\s*([0-9.]+)\s*(?:px)?", re.I)
+
+
+def _parse_style_font_sizes(root: ET.Element) -> tuple[dict[str, float], float | None]:
+    """Extract simple `.class` and `text` font-size rules from inline <style> tags."""
+    class_sizes: dict[str, float] = {}
+    tag_size: float | None = None
+    for el in root.iter():
+        if _local(el.tag) != "style":
+            continue
+        css = "".join(el.itertext())
+        for sel_group, body in _STYLE_RULE_RE.findall(css):
+            match = _FONT_SIZE_DECL_RE.search(body)
+            if not match:
+                continue
+            size = _float(match.group(1), 0.0)
+            if size <= 0:
+                continue
+            for sel in sel_group.split(","):
+                token = sel.strip()
+                if token.startswith(".") and " " not in token and ":" not in token:
+                    class_sizes[token[1:]] = size
+                elif token == "text":
+                    tag_size = size
+    return class_sizes, tag_size
+
+
+def _inline_style_font_size(style_attr: str | None) -> float | None:
+    if not style_attr:
+        return None
+    match = _FONT_SIZE_DECL_RE.search(style_attr)
+    if not match:
+        return None
+    size = _float(match.group(1), 0.0)
+    return size if size > 0 else None
+
+
+def _resolve_font_size(
+    el: ET.Element,
+    inherited: float | None,
+    class_sizes: dict[str, float],
+    tag_size: float | None,
+    *,
+    default: float = 16.0,
+) -> float:
+    inline = _inline_style_font_size(el.attrib.get("style"))
+    if inline is not None:
+        return inline
+    if "font-size" in el.attrib:
+        attr_size = _float(el.attrib.get("font-size"), 0.0)
+        if attr_size > 0:
+            return attr_size
+    for cls in el.attrib.get("class", "").split():
+        if cls in class_sizes:
+            return class_sizes[cls]
+    if _local(el.tag) == "text" and tag_size is not None:
+        return tag_size
+    if inherited is not None:
+        return inherited
+    return default
+
+
+def _audit_font_sizes(
+    root: ET.Element,
+    rel: str,
+    min_font: float,
+    script_min_font: float,
+) -> list[Finding]:
+    """Enforce readable font-size floors for newly authored teaching diagrams."""
+    findings: list[Finding] = []
+    class_sizes, tag_size = _parse_style_font_sizes(root)
+
+    def walk(el: ET.Element, inherited: float | None, in_rich: bool) -> None:
+        tag = _local(el.tag)
+        own_inline = _inline_style_font_size(el.attrib.get("style"))
+        own_attr = _float(el.attrib.get("font-size"), 0.0) if "font-size" in el.attrib else 0.0
+        next_inherited = own_inline or (own_attr if own_attr > 0 else inherited)
+        for cls in el.attrib.get("class", "").split():
+            if own_inline is None and own_attr <= 0 and cls in class_sizes:
+                next_inherited = class_sizes[cls]
+
+        if tag == "g" and el.attrib.get("data-math") == "rich":
+            base_attr = _float(el.attrib.get("data-math-base-size"), 0.0)
+            child_texts = [c for c in el.iter() if _local(c.tag) == "text" and "".join(c.itertext()).strip()]
+            child_sizes = [
+                _resolve_font_size(c, next_inherited, class_sizes, tag_size)
+                for c in child_texts
+            ]
+            has_bar = any(_local(c.tag) == "line" for c in el.iter())
+            if base_attr > 0:
+                effective_base = base_attr
+            elif child_sizes:
+                max_sz = max(child_sizes)
+                effective_base = (max_sz / 0.80) if (has_bar and max_sz < min_font) else max_sz
+            else:
+                effective_base = min_font
+            label = (el.attrib.get("aria-label") or "".join(el.itertext())).strip()
+            if effective_base + 0.05 < min_font:
+                findings.append(
+                    Finding(
+                        "small_font",
+                        rel,
+                        f"rich math base {effective_base:.1f}px < {min_font:.0f}px: '{label[:36]}'",
+                    )
+                )
+            for child, sz in zip(child_texts, child_sizes):
+                # Allow nested script-in-fraction down to 12px when base >= min_font;
+                # flag single-level scripts/numerators below script_min_font.
+                floor = min(script_min_font, 12.0) if has_bar else script_min_font
+                if sz + 0.05 < floor:
+                    ctext = "".join(child.itertext()).strip()
+                    findings.append(
+                        Finding(
+                            "small_font",
+                            rel,
+                            f"rich math sub-glyph {sz:.1f}px < {floor:.0f}px: '{ctext[:24]}' in '{label[:28]}'",
+                        )
+                    )
+            return
+
+        if tag == "text" and not in_rich:
+            text_val = "".join(el.itertext()).strip()
+            if text_val:
+                sz = _resolve_font_size(el, inherited, class_sizes, tag_size)
+                if sz + 0.05 < min_font:
+                    findings.append(
+                        Finding(
+                            "small_font",
+                            rel,
+                            f"{sz:.1f}px < {min_font:.0f}px: '{text_val[:36]}'",
+                        )
+                    )
+                for tspan in el.iter():
+                    if _local(tspan.tag) != "tspan":
+                        continue
+                    ttext = "".join(tspan.itertext()).strip()
+                    if not ttext:
+                        continue
+                    has_own_size = (
+                        "font-size" in tspan.attrib
+                        or _inline_style_font_size(tspan.attrib.get("style")) is not None
+                        or any(c in class_sizes for c in tspan.attrib.get("class", "").split())
+                    )
+                    if not has_own_size:
+                        continue
+                    tsz = _resolve_font_size(tspan, sz, class_sizes, None, default=sz)
+                    is_script = (
+                        "dy" in tspan.attrib
+                        or "baseline-shift" in tspan.attrib
+                        or ("sub" in tspan.attrib.get("class", "").lower())
+                        or ("sup" in tspan.attrib.get("class", "").lower())
+                    )
+                    limit = script_min_font if is_script else min_font
+                    if tsz + 0.05 < limit:
+                        findings.append(
+                            Finding(
+                                "small_font",
+                                rel,
+                                f"tspan {tsz:.1f}px < {limit:.0f}px: '{ttext[:24]}' in '{text_val[:28]}'",
+                            )
+                        )
+            return
+
+        for child in list(el):
+            walk(child, next_inherited, in_rich)
+
+    walk(root, None, False)
+    return findings
 
 
 def _is_code_path(rel: str) -> bool:
@@ -289,7 +464,14 @@ def _panel_rects(root: ET.Element) -> list[tuple[float, float, float, float, str
     return rects
 
 
-def audit_svg(path: Path, rel: str, *, deep_geometry: bool = True) -> tuple[list[Finding], dict]:
+def audit_svg(
+    path: Path,
+    rel: str,
+    *,
+    deep_geometry: bool = True,
+    new_spec: bool = False,
+    min_font: float = 0.0,
+) -> tuple[list[Finding], dict]:
     findings: list[Finding] = []
     raw = path.read_text(encoding="utf-8")
     info: dict = {"path": rel, "bytes": len(raw.encode("utf-8"))}
@@ -311,6 +493,11 @@ def audit_svg(path: Path, rel: str, *, deep_geometry: bool = True) -> tuple[list
     full_text = "\n".join(texts)
     info["text_count"] = len(text_elements)
     code_path = _is_code_path(rel)
+
+    effective_min_font = min_font if min_font > 0 else (18.0 if new_spec else 0.0)
+    if effective_min_font > 0:
+        script_floor = max(12.0, effective_min_font - 4.0)
+        findings.extend(_audit_font_sizes(root, rel, effective_min_font, script_floor))
 
     # --- Pattern checks -----------------------------------------------------
     if not code_path:
@@ -358,7 +545,7 @@ def audit_svg(path: Path, rel: str, *, deep_geometry: bool = True) -> tuple[list
                 "slash_math_candidate",
                 rel,
                 f"{len(slash_hits)} line(s): " + " | ".join(slash_hits[:3]),
-                severity="info",
+                severity="error" if new_spec else "info",
             )
         )
 
@@ -465,15 +652,36 @@ def audit_svg(path: Path, rel: str, *, deep_geometry: bool = True) -> tuple[list
     return findings, info
 
 
-def scan_all(deep_geometry: bool = True, root: Path | None = None) -> tuple[list[Finding], list[dict]]:
+def scan_all(
+    deep_geometry: bool = True,
+    root: Path | None = None,
+    *,
+    files: list[Path] | None = None,
+    new_spec: bool = False,
+    min_font: float = 0.0,
+) -> tuple[list[Finding], list[dict]]:
     image_root = root or IMAGE_ROOT
-    paths = sorted(glob.glob(str(image_root / "**" / "*.svg"), recursive=True))
+    if files:
+        paths = [str(p.resolve()) for p in files]
+    else:
+        paths = sorted(glob.glob(str(image_root / "**" / "*.svg"), recursive=True))
     findings: list[Finding] = []
     infos: list[dict] = []
     for p in paths:
         path = Path(p)
-        rel = path.relative_to(image_root).as_posix()
-        fs, info = audit_svg(path, rel, deep_geometry=deep_geometry)
+        if path.is_relative_to(image_root):
+            rel = path.relative_to(image_root).as_posix()
+        elif path.is_relative_to(REPO_ROOT):
+            rel = path.relative_to(REPO_ROOT).as_posix()
+        else:
+            rel = path.name
+        fs, info = audit_svg(
+            path,
+            rel,
+            deep_geometry=deep_geometry,
+            new_spec=new_spec,
+            min_font=min_font,
+        )
         findings.extend(fs)
         infos.append(info)
     return findings, infos
@@ -534,6 +742,41 @@ def self_test() -> int:
     # Unicode unit/slash label unchanged output shape
     plain = smt.render_math_text("v = 500 m/s", x=10, y=20, size=18)
     check(plain.startswith("<text ") and "v = 500 m/s" in plain, "plain label changed")
+
+    # --new-spec checks: minimum font size (>=18px, scripts >=14px) & slash fractions as errors
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        bad_svg = Path(td) / "bad.svg"
+        bad_svg.write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 400">'
+            '<style>.lbl{font-size:15px}</style>'
+            '<text x="40" y="60" font-size="16">Too small attr</text>'
+            '<text x="40" y="120" class="lbl">Too small css</text>'
+            '<text x="40" y="180" font-size="20">x<tspan font-size="11" dy="5">0</tspan> = 4R³ / (3√3)</text>'
+            '</svg>',
+            encoding="utf-8",
+        )
+        bad_findings, _ = audit_svg(bad_svg, "math/bad.svg", deep_geometry=False, new_spec=True)
+        small_hits = [f for f in bad_findings if f.kind == "small_font" and f.severity == "error"]
+        slash_errs = [f for f in bad_findings if f.kind == "slash_math_candidate" and f.severity == "error"]
+        check(len(small_hits) == 3, f"expected 3 small_font errors, got {len(small_hits)}: {small_hits}")
+        check(len(slash_errs) == 1, f"expected 1 slash_math_candidate error under --new-spec, got {slash_errs}")
+
+        good_svg = Path(td) / "good.svg"
+        rich_frac = smt.render_math_text("V = 4R³ / (3√3)", x=40, y=140, size=22, slash_fractions=True)
+        rich_sub = smt.render_math_text("a_n = (1 + 1/n)^n", x=40, y=240, size=20, slash_fractions=True)
+        good_svg.write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 400">'
+            '<text x="40" y="56" font-size="36" font-weight="bold">Title</text>'
+            '<text x="40" y="96" font-size="20">v = 500 m/s</text>'
+            f"{rich_frac}{rich_sub}"
+            '</svg>',
+            encoding="utf-8",
+        )
+        good_findings, _ = audit_svg(good_svg, "math/good.svg", deep_geometry=False, new_spec=True)
+        good_errors = [f for f in good_findings if f.severity == "error"]
+        check(not good_errors, f"expected 0 errors on compliant new-spec SVG, got: {good_errors}")
+
     if failures:
         print("SELF-TEST FAILED")
         for f in failures:
@@ -547,6 +790,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", type=Path, help="write full JSON report")
     parser.add_argument("--root", type=Path, help="scan another images directory (for baseline comparison)")
+    parser.add_argument("--files", nargs="+", type=Path, help="audit only specific SVG file(s)")
+    parser.add_argument("--new-spec", action="store_true", help="enforce new diagram standard (font >= 18px, scripts >= 14px, slash math fractions as error, exits non-zero on error)")
+    parser.add_argument("--min-font", type=float, default=0.0, help="override minimum font-size floor in px (default 18 under --new-spec)")
     parser.add_argument("--self-test", action="store_true", help="run renderer unit checks and exit")
     parser.add_argument("--category", help="limit output to one image folder")
     parser.add_argument("--kind", help="limit output to one finding kind")
@@ -557,7 +803,13 @@ def main() -> int:
     if args.self_test:
         return self_test()
 
-    findings, infos = scan_all(deep_geometry=not args.no_geometry, root=args.root)
+    findings, infos = scan_all(
+        deep_geometry=not args.no_geometry,
+        root=args.root,
+        files=args.files,
+        new_spec=args.new_spec,
+        min_font=args.min_font,
+    )
     scan_root = args.root or IMAGE_ROOT
     total = len(infos)
     excluded = [i["path"] for i in infos if i.get("excluded")]
@@ -565,7 +817,11 @@ def main() -> int:
     by_dir = collections.Counter(f.path.split("/")[0] if "/" in f.path else "." for f in findings if f.severity == "error")
     slash_files = [i for i in infos if i.get("slash_math_candidates")]
 
-    shown_root = scan_root.relative_to(REPO_ROOT).as_posix() if scan_root.is_relative_to(REPO_ROOT) else str(scan_root)
+    shown_root = (
+        f"{len(args.files)} explicit file(s)"
+        if args.files
+        else (scan_root.relative_to(REPO_ROOT).as_posix() if scan_root.is_relative_to(REPO_ROOT) else str(scan_root))
+    )
     print(f"Scanned {total} SVGs under {shown_root} ({total - len(excluded)} audited, {len(excluded)} excluded)")
     for ex in excluded:
         print(f"  excluded: {ex}")
@@ -596,7 +852,7 @@ def main() -> int:
         if not args.kind and shown >= 400:
             print("... (truncated; use --json for the full list)")
             break
-    return 1 if (args.strict and by_kind) else 0
+    return 1 if ((args.strict or args.new_spec) and by_kind) else 0
 
 
 if __name__ == "__main__":

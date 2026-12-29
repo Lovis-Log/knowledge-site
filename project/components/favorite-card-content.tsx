@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FavoriteCardContent } from "@/lib/favorite-card-content";
 import type { FavoriteCardItem } from "@/lib/favorite-cards";
 import { isAuthError, isNotFoundError, SessionRecovery, toError } from "./session-recovery";
@@ -16,26 +16,52 @@ type LoadContents = (
 ) => Promise<Map<string, FavoriteCardContent>>;
 
 type Status = "idle" | "loading" | "loaded" | "unavailable" | "error" | "auth";
+type CardTone = "navy" | "brick" | "paper";
+
+function cardToneOf(kind: string): CardTone {
+  if (kind === "pitfall") return "brick";
+  if (kind === "expression" || kind === "term") return "paper";
+  return "navy";
+}
 
 export function SavedKnowledgeCard({
   account,
   card,
   expanded,
+  cachedContent,
   loadContents,
 }: {
   account: string | null;
   card: FavoriteCardItem;
   expanded: boolean;
+  cachedContent?: FavoriteCardContent;
   loadContents: LoadContents;
 }) {
-  const [status, setStatus] = useState<Status>("idle");
-  const [content, setContent] = useState<FavoriteCardContent | null>(null);
+  const [status, setStatus] = useState<Status>(() => (cachedContent ? "loaded" : "idle"));
+  const [content, setContent] = useState<FavoriteCardContent | null>(() => cachedContent ?? null);
   const [error, setError] = useState<Error | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const requestIdRef = useRef(0);
   const showExcerpt = Boolean(card.excerpt && card.excerpt !== card.cardTitle);
+  const tone = cardToneOf(card.cardKind);
+
+  useEffect(() => {
+    if (cachedContent && status !== "loaded") {
+      setContent(cachedContent);
+      setStatus("loaded");
+      setError(null);
+    }
+  }, [cachedContent, status]);
 
   useEffect(() => {
     if (!expanded) return;
+    if (cachedContent) {
+      setContent(cachedContent);
+      setStatus("loaded");
+      setError(null);
+      return;
+    }
+    if (status === "loaded") return;
     if (!account) {
       setError(new Error("无法确认当前账号，请刷新页面重试 / Unable to verify current account; please refresh and retry"));
       setStatus("error");
@@ -46,14 +72,14 @@ export function SavedKnowledgeCard({
       setError(null);
       return;
     }
-    if (status !== "idle") return;
 
     let active = true;
+    const currentId = ++requestIdRef.current;
     setStatus("loading");
     setError(null);
     void loadContents(account, card.book, card.chapter)
       .then((contents) => {
-        if (!active) return;
+        if (!active || requestIdRef.current !== currentId) return;
         const found = contents.get(card.cardKey);
         if (!found) {
           setContent(null);
@@ -64,7 +90,7 @@ export function SavedKnowledgeCard({
         setStatus("loaded");
       })
       .catch((caught: unknown) => {
-        if (!active) return;
+        if (!active || requestIdRef.current !== currentId) return;
         setContent(null);
         if (isAuthError(caught)) {
           setStatus("auth");
@@ -79,6 +105,7 @@ export function SavedKnowledgeCard({
       });
     return () => {
       active = false;
+      requestIdRef.current += 1;
     };
   }, [
     expanded,
@@ -87,6 +114,7 @@ export function SavedKnowledgeCard({
     card.book,
     card.chapter,
     card.cardKey,
+    cachedContent,
     attempt,
     loadContents,
   ]);
@@ -107,12 +135,12 @@ export function SavedKnowledgeCard({
   }
 
   return (
-    <>
-      <div className={styles.cardTitle}>
+    <div className={local.cardShell} data-tone={tone}>
+      <div className={`${styles.cardTitle} ${local.cardShellTitle}`}>
         <InlineMarkdown>{card.cardTitle}</InlineMarkdown>
       </div>
       {showExcerpt && (
-        <p className={styles.cardExcerpt}>
+        <p className={`${styles.cardExcerpt} ${local.cardShellExcerpt}`}>
           <InlineMarkdown>{card.excerpt}</InlineMarkdown>
         </p>
       )}
@@ -158,6 +186,6 @@ export function SavedKnowledgeCard({
           }}
         />
       )}
-    </>
+    </div>
   );
 }

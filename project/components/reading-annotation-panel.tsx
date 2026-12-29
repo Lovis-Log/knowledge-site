@@ -40,7 +40,101 @@ export type AnnotationPanelItem = {
 
 type Position = { left: number; top: number };
 type Size = { width: number; height: number };
-type Drag = Size & { id: number; x: number; y: number; position: Position; kind: "sheet" | "move" | "resize"; moved: boolean };
+type ResizeDir = "n" | "s" | "e" | "w" | "nw" | "ne" | "sw" | "se";
+type ResizeAxis = "ew" | "ns" | "nwse" | "nesw";
+type Drag = Size & {
+  id: number;
+  x: number;
+  y: number;
+  position: Position;
+  kind: "sheet" | "move" | "resize";
+  dir?: ResizeDir;
+  moved: boolean;
+};
+
+const RESIZE_HANDLES: ReadonlyArray<{
+  dir: ResizeDir;
+  axis: ResizeAxis;
+  zh: string;
+  en: string;
+}> = [
+  { dir: "n", axis: "ns", zh: "向上或向下调整批注面板高度", en: "Resize annotation panel height from top" },
+  { dir: "s", axis: "ns", zh: "向上或向下调整批注面板高度", en: "Resize annotation panel height from bottom" },
+  { dir: "w", axis: "ew", zh: "向左或向右调整批注面板宽度", en: "Resize annotation panel width from left" },
+  { dir: "e", axis: "ew", zh: "向左或向右调整批注面板宽度", en: "Resize annotation panel width from right" },
+  { dir: "nw", axis: "nwse", zh: "从左上角调整批注面板大小", en: "Resize annotation panel from top-left" },
+  { dir: "ne", axis: "nesw", zh: "从右上角调整批注面板大小", en: "Resize annotation panel from top-right" },
+  { dir: "sw", axis: "nesw", zh: "从左下角调整批注面板大小", en: "Resize annotation panel from bottom-left" },
+  { dir: "se", axis: "nwse", zh: "从右下角调整批注面板大小", en: "Resize annotation panel from bottom-right" },
+];
+
+function resizeAxisOf(dir: ResizeDir): ResizeAxis {
+  if (dir === "e" || dir === "w") return "ew";
+  if (dir === "n" || dir === "s") return "ns";
+  if (dir === "nw" || dir === "se") return "nwse";
+  return "nesw";
+}
+
+export function computeResizedFrame({
+  startLeft,
+  startTop,
+  startWidth,
+  startHeight,
+  dx,
+  dy,
+  dir,
+  minWidth,
+  maxWidth,
+  minHeight,
+  maxHeight,
+  viewportWidth,
+  viewportHeight,
+  margin = 12,
+}: {
+  startLeft: number;
+  startTop: number;
+  startWidth: number;
+  startHeight: number;
+  dx: number;
+  dy: number;
+  dir: ResizeDir;
+  minWidth: number;
+  maxWidth: number;
+  minHeight: number;
+  maxHeight: number;
+  viewportWidth: number;
+  viewportHeight: number;
+  margin?: number;
+}) {
+  const startRight = startLeft + startWidth;
+  const startBottom = startTop + startHeight;
+
+  let width = startWidth;
+  let left = startLeft;
+  if (dir.includes("w")) {
+    const cap = Math.min(maxWidth, startRight - margin);
+    width = clamp(startWidth - dx, minWidth, Math.max(minWidth, cap));
+    left = clamp(startRight - width, margin, viewportWidth - width - margin);
+  } else if (dir.includes("e")) {
+    const cap = Math.min(maxWidth, viewportWidth - margin - startLeft);
+    width = clamp(startWidth + dx, minWidth, Math.max(minWidth, cap));
+    left = startLeft;
+  }
+
+  let height = startHeight;
+  let top = startTop;
+  if (dir.includes("n")) {
+    const cap = Math.min(maxHeight, startBottom - margin);
+    height = clamp(startHeight - dy, minHeight, Math.max(minHeight, cap));
+    top = clamp(startBottom - height, margin, viewportHeight - height - margin);
+  } else if (dir.includes("s")) {
+    const cap = Math.min(maxHeight, viewportHeight - margin - startTop);
+    height = clamp(startHeight + dy, minHeight, Math.max(minHeight, cap));
+    top = startTop;
+  }
+
+  return { left, top, width, height };
+}
 const mobileQuery = "(max-width: 767px), (pointer: coarse)";
 const encoder = new TextEncoder();
 const dateOptions = { dateStyle: "medium", timeStyle: "short" } as const;
@@ -271,6 +365,7 @@ export function ReadingAnnotationPanel({
   useEffect(() => () => {
     exitMotion.current?.cancel();
     exitMotion.current = undefined;
+    delete document.documentElement.dataset.resizeCursor;
   }, []);
 
   const ready = Boolean(viewport);
@@ -412,10 +507,14 @@ export function ReadingAnnotationPanel({
     }
   }, [keyboard, visibleHeight]);
 
-  function resize(width: number, height: number, right: number) {
-    const nextWidth = clamp(width, minWidth, maxWidth);
-    setSize({ width: nextWidth, height: clamp(height, minHeight, maxHeight) });
-    setPosition({ left: clamp(right - nextWidth, 12, maxWidth + 12 - nextWidth), top });
+  function resize(nextWidth: number, nextHeight: number, right: number, nextTop = top) {
+    const clampedWidth = clamp(nextWidth, minWidth, maxWidth);
+    const clampedHeight = clamp(nextHeight, minHeight, maxHeight);
+    setSize({ width: clampedWidth, height: clampedHeight });
+    setPosition({
+      left: clamp(right - clampedWidth, 12, maxWidth + 12 - clampedWidth),
+      top: clamp(nextTop, 12, (viewport?.layoutHeight ?? 0) - clampedHeight - 12),
+    });
   }
 
   function dismiss(done: () => void, prepare?: () => boolean) {
@@ -457,16 +556,19 @@ export function ReadingAnnotationPanel({
     setSheetHeight(shrink ? undefined : maxHeight);
   }
 
-  function startDrag(event: ReactPointerEvent<HTMLElement>, kind: Drag["kind"]) {
+  function startDrag(event: ReactPointerEvent<HTMLElement>, kind: Drag["kind"], dir?: ResizeDir) {
     if (!event.isPrimary || event.button !== 0 || (kind === "sheet" && keyboard) ||
         (kind === "move" && (event.target as Element).closest("button, input"))) return;
     const frame = panelRef.current?.getBoundingClientRect();
     if (!frame) return;
     ignoreClick.current = false;
     drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY,
-      position: { left: frame.left, top: frame.top }, width: frame.width, height: frame.height, kind, moved: false };
+      position: { left: frame.left, top: frame.top }, width: frame.width, height: frame.height, kind, dir, moved: false };
     event.currentTarget.setPointerCapture(event.pointerId);
-    if (kind === "move") event.preventDefault();
+    if (kind === "move" || kind === "resize") event.preventDefault();
+    if (kind === "resize" && dir) {
+      document.documentElement.dataset.resizeCursor = resizeAxisOf(dir);
+    }
   }
 
   function moveDrag(event: ReactPointerEvent<HTMLElement>) {
@@ -491,7 +593,25 @@ export function ReadingAnnotationPanel({
     }
     if (!start.moved) return;
     if (start.kind === "sheet") setSheetHeight(clamp(start.height - dy, minHeight, maxHeight));
-    else if (start.kind === "resize") resize(start.width - dx, start.height + dy, start.position.left + start.width);
+    else if (start.kind === "resize") {
+      const next = computeResizedFrame({
+        startLeft: start.position.left,
+        startTop: start.position.top,
+        startWidth: start.width,
+        startHeight: start.height,
+        dx,
+        dy,
+        dir: start.dir ?? "sw",
+        minWidth,
+        maxWidth,
+        minHeight,
+        maxHeight,
+        viewportWidth: viewport?.width ?? 0,
+        viewportHeight: viewport?.layoutHeight ?? 0,
+      });
+      setSize({ width: next.width, height: next.height });
+      setPosition({ left: next.left, top: next.top });
+    }
     else setPosition({
       left: clamp(start.position.left + dx, 12, (viewport?.width ?? 0) - width - 12),
       top: clamp(start.position.top + dy, 12, (viewport?.layoutHeight ?? 0) - height - 12),
@@ -502,6 +622,7 @@ export function ReadingAnnotationPanel({
     const start = drag.current;
     if (!start || start.id !== event.pointerId) return;
     drag.current = undefined;
+    delete document.documentElement.dataset.resizeCursor;
     ignoreClick.current = start.kind === "sheet" && start.moved && event.type === "pointerup";
   }
 
@@ -721,19 +842,29 @@ export function ReadingAnnotationPanel({
           }} disabled={!canSave}><UiText zh="保存" en="Save" /></button>
         </footer>
       )}
-      {!mobile && <button type="button" className={styles.resize}
-        {...uiLabel("调整批注面板大小", "Resize annotation panel")}
-        onPointerDown={(event) => startDrag(event, "resize")} {...dragEvents}
-        onKeyDown={(event) => {
-          const change = { ArrowLeft: [24, 0], ArrowRight: [-24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[event.key];
-          if (!change) return;
-          event.preventDefault();
-          resize(width + change[0], height + change[1], left + width);
-        }}>
-        <svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeLinecap="round">
-          <path d="m3 13 10-10M3 8l5-5" />
-        </svg>
-      </button>}
+      {!mobile && RESIZE_HANDLES.map(({ dir, axis, zh, en }) => {
+        const isPrimaryKeyHandle = dir === "sw";
+        return (
+          <div
+            key={dir}
+            role={isPrimaryKeyHandle ? "separator" : undefined}
+            aria-hidden={isPrimaryKeyHandle ? undefined : true}
+            tabIndex={isPrimaryKeyHandle ? 0 : undefined}
+            className={`${styles.resizeHandle} ${styles[`resize_${dir}`]}`}
+            data-annotation-resize={axis}
+            data-resize-dir={dir}
+            {...(isPrimaryKeyHandle ? uiLabel("调整批注面板大小", "Resize annotation panel") : uiLabel(zh, en))}
+            onPointerDown={(event) => startDrag(event, "resize", dir)}
+            {...dragEvents}
+            onKeyDown={isPrimaryKeyHandle ? (event) => {
+              const change = { ArrowLeft: [24, 0], ArrowRight: [-24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[event.key];
+              if (!change) return;
+              event.preventDefault();
+              resize(width + change[0], height + change[1], left + width);
+            } : undefined}
+          />
+        );
+      })}
     </div>,
     document.body,
   );

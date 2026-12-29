@@ -20,7 +20,7 @@ import { BookCover3D, groupLibrary, LibraryGroup, type Shelf } from "./personal-
 import styles from "./personal-library.module.css";
 import local from "./favorites.module.css";
 import { SavedKnowledgeCard } from "./favorite-card-content";
-import { QuestionReview } from "./question-review";
+import { normalizeQuestionResponse, QuestionReview, type QuestionResponse } from "./question-review";
 import { RocketLoader } from "./rocket-loader";
 import { isAuthError, SessionRecovery, toError } from "./session-recovery";
 import { UiText } from "./ui-text";
@@ -222,6 +222,7 @@ function FavoriteBookFold({
   collapseSignal,
   expandSignal,
   onOpenChange,
+  onWarm,
   children,
 }: {
   book?: Book;
@@ -235,6 +236,7 @@ function FavoriteBookFold({
   collapseSignal?: number;
   expandSignal?: number;
   onOpenChange?: (open: boolean) => void;
+  onWarm?: () => void;
   children: ReactNode;
 }) {
   const [open, setOpen] = useFavoriteFold({
@@ -245,7 +247,10 @@ function FavoriteBookFold({
     onOpenChange,
   });
   const title = book ? <UiText {...bookTitle(book)} /> : slug;
-  const toggle = () => setOpen((prev) => !prev);
+  const toggle = () => {
+    if (!open) onWarm?.();
+    setOpen((prev) => !prev);
+  };
   const toggleFromRow = (event: ReactMouseEvent<HTMLDivElement>) => {
     if ((event.target as Element).closest("button, a")) return;
     toggle();
@@ -253,7 +258,12 @@ function FavoriteBookFold({
 
   return (
     <div className={styles.bookVolume} data-open={open}>
-      <div className={styles.bookVolumeHead} onClick={toggleFromRow}>
+      <div
+        className={styles.bookVolumeHead}
+        onClick={toggleFromRow}
+        onPointerEnter={onWarm}
+        onPointerDown={onWarm}
+      >
         {book && (
           <div
             className={`${styles.cover} ${styles.bookCoverHit}`}
@@ -268,6 +278,7 @@ function FavoriteBookFold({
             data-flat-control=""
             className={styles.bookToggle}
             aria-expanded={open}
+            onFocus={onWarm}
             onClick={toggle}
           >
             <span className={styles.bookToggleText}>
@@ -317,8 +328,12 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
   const [collapseSignal, setCollapseSignal] = useState(0);
   const [expandSignal, setExpandSignal] = useState(0);
   const [openKeys, setOpenKeys] = useState<Set<string>>(() => new Set());
+  const [, setCacheRevision] = useState(0);
   const writing = useRef(false);
   const chapterCache = useRef<Map<string, Promise<Map<string, FavoriteCardContent>>>>(new Map());
+  const resolvedChapterCache = useRef<Map<string, Map<string, FavoriteCardContent>>>(new Map());
+  const questionCache = useRef<Map<string, Promise<QuestionResponse>>>(new Map());
+  const resolvedQuestionCache = useRef<Map<string, QuestionResponse>>(new Map());
   const reportOpen = useCallback((key: string, open: boolean) => {
     setOpenKeys((prev) => {
       if (open ? prev.has(key) : !prev.has(key)) return prev;
@@ -328,8 +343,8 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
       return next;
     });
   }, []);
-  const loadCardContents = useCallback((account: string, book: string, chapter: string) => {
-    const key = `${account}\u0000${book}\u0000${chapter}`;
+  const loadCardContents = useCallback((acct: string, book: string, chapter: string) => {
+    const key = `${acct}\u0000${book}\u0000${chapter}`;
     const cached = chapterCache.current.get(key);
     if (cached) return cached;
     const request = api<Chapter>(
@@ -337,15 +352,58 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
     )
       .then(async (data) => {
         const { indexFavoriteCardContents } = await import("@/lib/favorite-card-content");
-        return indexFavoriteCardContents(data, book);
+        const indexed = indexFavoriteCardContents(data, book);
+        if (chapterCache.current.get(key) === request) {
+          resolvedChapterCache.current.set(key, indexed);
+          setCacheRevision((v) => v + 1);
+        }
+        return indexed;
       })
       .catch((caught: unknown) => {
-        chapterCache.current.delete(key);
+        if (chapterCache.current.get(key) === request) {
+          chapterCache.current.delete(key);
+        }
         throw caught;
       });
     chapterCache.current.set(key, request);
     return request;
   }, []);
+  const loadQuestionData = useCallback((acct: string, book: string, chapter: string, cardKey: string) => {
+    const key = `${acct}\u0000${book}\u0000${chapter}\u0000${cardKey}`;
+    const cached = questionCache.current.get(key);
+    if (cached) return cached;
+    const params = new URLSearchParams({ book, chapter, key: cardKey, account: acct });
+    const request = api<QuestionResponse>(`/api/question?${params.toString()}`)
+      .then((raw) => {
+        const normalized = normalizeQuestionResponse(raw);
+        if (questionCache.current.get(key) === request) {
+          resolvedQuestionCache.current.set(key, normalized);
+          setCacheRevision((v) => v + 1);
+        }
+        return normalized;
+      })
+      .catch((caught: unknown) => {
+        if (questionCache.current.get(key) === request) {
+          questionCache.current.delete(key);
+        }
+        throw caught;
+      });
+    questionCache.current.set(key, request);
+    return request;
+  }, []);
+  const warmBookCards = useCallback((acct: string | null, volumeCards: ReadonlyArray<Extract<LibraryEntry, { kind: "card" }>>) => {
+    if (!acct) return;
+    const seenChapters = new Set<string>();
+    for (const { item: card } of volumeCards) {
+      if (!card.available || isQuestionKind(card.cardKind)) continue;
+      const chapterKey = `${card.book}\u0000${card.chapter}`;
+      if (seenChapters.has(chapterKey)) continue;
+      seenChapters.add(chapterKey);
+      void loadCardContents(acct, card.book, card.chapter).catch(() => {
+        /* Handled cleanly when the card renders. */
+      });
+    }
+  }, [loadCardContents]);
 
   useEffect(() => {
     let active = true;
@@ -359,6 +417,9 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
       setQuery("");
       setOpenKeys(new Set());
       chapterCache.current.clear();
+      resolvedChapterCache.current.clear();
+      questionCache.current.clear();
+      resolvedQuestionCache.current.clear();
       retry((value) => value + 1);
     };
     let cardRequest = 0;
@@ -419,6 +480,31 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
     () => (cards ?? []).filter((card) => isQuestionKind(card.cardKind)),
     [cards],
   );
+
+  // Warm the card parser and up to 4 chapters on real-browser idle so expanding
+  // a book renders full colored cards without waiting on chunk/network round trips.
+  useEffect(() => {
+    if (!account || !knowledgeCards.length) return;
+    if (typeof window === "undefined" || typeof window.requestIdleCallback !== "function") return;
+    let cancelled = false;
+    const idleId = window.requestIdleCallback(() => {
+      if (cancelled) return;
+      void import("@/lib/favorite-card-content").catch(() => {});
+      const seen = new Set<string>();
+      for (const card of knowledgeCards) {
+        if (!card.available) continue;
+        const chapterKey = `${card.book}\u0000${card.chapter}`;
+        if (seen.has(chapterKey)) continue;
+        seen.add(chapterKey);
+        void loadCardContents(account, card.book, card.chapter).catch(() => {});
+        if (seen.size >= 4) break;
+      }
+    }, { timeout: 1200 });
+    return () => {
+      cancelled = true;
+      window.cancelIdleCallback?.(idleId);
+    };
+  }, [account, knowledgeCards, loadCardContents]);
   const activeBookCards = filter === "questions" ? questionCards : knowledgeCards;
 
   const cardBooks = useMemo(() => {
@@ -758,6 +844,7 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                       collapseSignal={collapseSignal}
                       expandSignal={expandSignal}
                       onOpenChange={(open) => reportOpen(bookKey, open)}
+                      onWarm={() => warmBookCards(account, volumeCards)}
                       action={savedBook && starFavorite(savedBook)}
                       meta={
                         <UiText
@@ -861,6 +948,21 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                                       available={card.available}
                                       excerpt={showExcerpt ? card.excerpt : ""}
                                       action={goAction}
+                                      cachedQuestion={
+                                        account
+                                          ? resolvedQuestionCache.current.get(
+                                              `${account}\u0000${card.book}\u0000${card.chapter}\u0000${card.cardKey}`,
+                                            )
+                                          : undefined
+                                      }
+                                      loadQuestionData={loadQuestionData}
+                                      onWarmQuestion={
+                                        account && card.available
+                                          ? () => {
+                                              void loadQuestionData(account, card.book, card.chapter, card.cardKey).catch(() => {});
+                                            }
+                                          : undefined
+                                      }
                                     />
                                   </>
                                 ) : (
@@ -869,6 +971,13 @@ export function FavoritesView({ shelves }: { shelves: Shelf[] }) {
                                       account={account}
                                       card={card}
                                       expanded={bookOpen}
+                                      cachedContent={
+                                        account
+                                          ? resolvedChapterCache.current
+                                              .get(`${account}\u0000${card.book}\u0000${card.chapter}`)
+                                              ?.get(card.cardKey)
+                                          : undefined
+                                      }
                                       loadContents={loadCardContents}
                                     />
                                     <div className={styles.savedCardFoot}>{goAction}</div>

@@ -350,3 +350,74 @@ test("the linked-list pitfall resolves by its article key through the final line
     assert.doesNotMatch(original.markdown, /#include|技能互补搭档/);
   });
 });
+
+test("saved knowledge cards render semantic tinted shells immediately, prewarm on hover, survive mid-flight toggle, and reuse cache across filter tabs", async () => {
+  let contentReads = 0;
+  let resolveChapter!: (res: Response) => void;
+  const fetchMock = (async (input: RequestInfo | URL) => {
+    const url = String(input);
+    if (url === "/api/favorites") return json({ items: [] });
+    if (url === "/api/favorite-cards") {
+      return json({
+        account: "u1",
+        items: [{
+          book: "test-book", chapter: "02-limits", cardKey: "card-limits-pit-1",
+          cardKind: "pitfall", cardTitle: "常见误区", excerpt: "不要忽略定义域条件。",
+          createdAt: 1, href: "/books/test-book/02-limits/#card-limits-pit-1",
+          chapterTitle: { zh: "极限", en: "Limits" }, available: true,
+        }],
+      });
+    }
+    if (url === "/api/content/chapters/test-book/02-limits") {
+      contentReads++;
+      return await new Promise<Response>((resolve) => { resolveChapter = resolve; });
+    }
+    throw new Error(`unexpected request ${url}`);
+  }) as typeof fetch;
+  const previousFetch = globalThis.fetch;
+  globalThis.fetch = fetchMock;
+  try {
+    await withDom(async (window, render, flush) => {
+      await render(createElement(FavoritesView, { shelves }));
+      await flush();
+      const { document } = window;
+      const bookToggle = () => document.querySelectorAll('button[aria-expanded]')[1] as unknown as HTMLButtonElement;
+
+      // Frame 0 (before fetch): semantic brick shell is already present for pitfall cards.
+      const shellBefore = document.querySelector('[data-tone="brick"]');
+      assert.ok(shellBefore, "pitfall card should render a semantic brick shell before hydration");
+
+      // Focus/pointerdown prewarms the chapter before the user clicks open.
+      await act(async () => {
+        bookToggle().focus();
+      });
+      assert.equal(contentReads, 1, "focusing or hovering the book header prewarms its knowledge card chapter");
+
+      // Expand -> collapse -> re-expand while request is still in flight (must not deadlock).
+      await act(async () => { bookToggle().click(); });
+      assert.ok(document.querySelector('[data-tone="brick"]'), "loading state retains semantic tinted shell");
+      await act(async () => { bookToggle().click(); });
+      await act(async () => { bookToggle().click(); });
+
+      resolveChapter(json({
+        slug: "02-limits", number: 2, updatedAt: "2026-01-01", sources: [],
+        versions: { zh: { title: "极限", body: "## limits\n\n> **误区**：完整渲染后的误区正文标记。" } },
+      }));
+      await flush();
+      await flush();
+      assert.equal(contentReads, 1);
+      assert.ok((document.body.textContent ?? "").includes("完整渲染后的误区正文标记"));
+
+      // Switch to the knowledge-cards filter: remounted card must hydrate synchronously from cache without loading flash.
+      const buttons = Array.from(document.querySelectorAll("button")) as unknown as HTMLButtonElement[];
+      const cardsTab = buttons.find((btn) => (btn.textContent ?? "").includes("知识卡片"))!;
+      assert.ok(cardsTab);
+      await act(async () => { cardsTab.click(); });
+      assert.equal(contentReads, 1);
+      assert.ok((document.body.textContent ?? "").includes("完整渲染后的误区正文标记"));
+      assert.equal((document.body.textContent ?? "").includes("正在载入原卡片"), false);
+    });
+  } finally {
+    globalThis.fetch = previousFetch;
+  }
+});

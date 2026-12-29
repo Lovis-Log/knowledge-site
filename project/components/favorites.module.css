@@ -13,7 +13,7 @@
 }
 
 .cardContent {
-  margin-top: 8px;
+  margin-top: 10px;
   color: var(--ink);
   font-size: 0.95rem;
   line-height: 1.75;
@@ -32,9 +32,73 @@
   margin-bottom: 0;
 }
 
+/* Synthetic IELTS section heading is only needed to invoke the table/list parser. */
+.cardContent :global(.prose > h2:first-child:has(+ .ielts-card-list)) {
+  display: none;
+}
+
+.cardContent :global(.prose > h2:first-child + .ielts-card-list) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
 .cardContent :global(.prose .katex-display) {
   overflow-x: auto;
   overflow-y: hidden;
+}
+
+/* Match campus-notes.css semantic card chrome immediately before chapter hydration finishes. */
+.cardShell {
+  --study-bg: var(--study-navy-bg);
+  --study-tone: var(--study-navy-ink);
+  --study-border: var(--study-navy-border);
+  position: relative;
+  margin-top: 10px;
+  padding: 14px 20px 14px 24px;
+  border: 1px solid var(--study-border);
+  border-radius: 12px;
+  background: var(--study-bg);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.cardShell::before {
+  content: "";
+  position: absolute;
+  inset: 12px auto 12px 9px;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--study-tone);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.cardShell[data-tone="brick"] {
+  --study-bg: var(--study-brick-bg);
+  --study-tone: var(--study-brick-ink);
+  --study-border: var(--study-brick-border);
+}
+
+.cardShell[data-tone="paper"] {
+  --study-bg: var(--study-paper-bg);
+  --study-tone: var(--study-paper-ink);
+  --study-border: var(--study-paper-border);
+}
+
+.cardShellTitle {
+  margin-top: 0;
+  color: var(--study-tone);
+}
+
+.cardShellExcerpt {
+  color: var(--ink);
+  -webkit-line-clamp: 4;
+}
+
+@media (max-width: 767px) {
+  .cardShell {
+    padding: 12px 14px 13px 22px;
+  }
 }
 
 .cardState,

@@ -1,5 +1,6 @@
 ﻿import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Window } from "happy-dom";
@@ -313,4 +314,19 @@ test("C++ review outline and calculus finals expose named questions", () => {
       assert.match(parts.answer, /补充(?:解答|证明)/);
     }
   }
+});
+
+test("QuestionReview strips nested warm-gold blockquote chrome inside prompt and jade answer blocks", () => {
+  const v = versionOf("campus-discrete-mathematics", "10-final-review");
+  const target = v.questions.find((q) => questionText(v.body, q).prompt.includes("主析取范式的极小项个数"));
+  assert.ok(target, "discrete math final review sample question should exist");
+  const { answer } = questionText(v.body, target!);
+  assert.match(answer, /^>\s*\*\*补充解答\*\*/);
+
+  const css = readFileSync(new URL("../../components/question-review.module.css", import.meta.url), "utf8");
+  assert.match(css, /\.promptProse\s*>\s*:global\(blockquote\)/);
+  assert.match(css, /\.answerProse\s*>\s*:global\(blockquote\)/);
+  assert.match(css, /background:\s*transparent;/);
+  assert.match(css, /border:\s*0;/);
+  assert.match(css, /::before[\s\S]*?display:\s*none;/);
 });

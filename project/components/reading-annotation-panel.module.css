@@ -65,25 +65,109 @@
   animation: panel-sheet var(--dur-panel) var(--ease) backwards;
 }
 
-.panel .resize {
+.resizeHandle {
   position: absolute;
-  inset: auto auto 0 0;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: 0;
+  z-index: 30;
   background: transparent;
-  color: var(--muted);
-  cursor: nesw-resize;
   touch-action: none;
+  user-select: none;
 }
 
-:global(html body) .panel .resize:is(:hover, :active) {
-  cursor: nesw-resize;
-  translate: none;
-  box-shadow: none;
+.resizeHandle::after {
+  content: "";
+  position: absolute;
+  opacity: 0;
+  background: color-mix(in srgb, var(--gold) 72%, var(--accent));
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .resizeHandle:hover::after,
+  .resizeHandle:active::after {
+    opacity: 0.72;
+  }
+}
+
+.resize_n {
+  inset: 0 14px auto 14px;
+  height: 7px;
+}
+
+.resize_n::after {
+  inset: 0 0 auto 0;
+  height: 2px;
+}
+
+.resize_s {
+  inset: auto 14px 0 14px;
+  height: 7px;
+}
+
+.resize_s::after {
+  inset: auto 0 0 0;
+  height: 2px;
+}
+
+.resize_w {
+  inset: 14px auto 14px 0;
+  width: 7px;
+}
+
+.resize_w::after {
+  inset: 0 auto 0 0;
+  width: 2px;
+}
+
+.resize_e {
+  inset: 14px 0 14px auto;
+  width: 7px;
+}
+
+.resize_e::after {
+  inset: 0 0 0 auto;
+  width: 2px;
+}
+
+.resize_nw,
+.resize_ne,
+.resize_sw,
+.resize_se {
+  z-index: 31;
+  width: 14px;
+  height: 14px;
+}
+
+.resize_nw { inset: 0 auto auto 0; }
+.resize_ne { inset: 0 0 auto auto; }
+.resize_sw { inset: auto auto 0 0; }
+.resize_se { inset: auto 0 0 auto; }
+
+.resize_nw::after,
+.resize_ne::after,
+.resize_sw::after,
+.resize_se::after {
+  inset: 2px;
+  border-radius: 3px;
+  background: transparent;
+  border: 2px solid transparent;
+}
+
+.resize_nw::after { border-top-color: var(--gold); border-left-color: var(--gold); border-top-left-radius: 12px; }
+.resize_ne::after { border-top-color: var(--gold); border-right-color: var(--gold); border-top-right-radius: 12px; }
+.resize_sw::after { border-bottom-color: var(--gold); border-left-color: var(--gold); border-bottom-left-radius: 12px; }
+.resize_se::after { border-bottom-color: var(--gold); border-right-color: var(--gold); border-bottom-right-radius: 12px; }
+
+.resizeHandle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resizeHandle::after {
+    transition: none;
+  }
 }
 
 @keyframes panel-in {

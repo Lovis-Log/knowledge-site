@@ -8,7 +8,7 @@ import { isAuthError, isNotFoundError, SessionRecovery, toError } from "./sessio
 import { UiText } from "./ui-text";
 import styles from "./question-review.module.css";
 
-interface QuestionResponse {
+export interface QuestionResponse {
   prompt: string;
   answer: string;
   lang: Lang;
@@ -24,9 +24,17 @@ export interface QuestionReviewProps {
   available: boolean;
   excerpt: string;
   action?: ReactNode;
+  cachedQuestion?: QuestionResponse;
+  loadQuestionData?: (
+    account: string,
+    book: string,
+    chapter: string,
+    cardKey: string,
+  ) => Promise<QuestionResponse>;
+  onWarmQuestion?: () => void;
 }
 
-function normalizeQuestionResponse(value: unknown): QuestionResponse {
+export function normalizeQuestionResponse(value: unknown): QuestionResponse {
   if (!value || typeof value !== "object") {
     throw new Error("题目内容格式无效 / Invalid question response");
   }
@@ -49,6 +57,9 @@ export function QuestionReview({
   available,
   excerpt,
   action,
+  cachedQuestion,
+  loadQuestionData,
+  onWarmQuestion,
 }: QuestionReviewProps) {
   const reactId = useId();
   const safeId = reactId.replace(/[^a-zA-Z0-9_-]/g, "");
@@ -56,8 +67,8 @@ export function QuestionReview({
   const answerPanelId = `question-answer-${safeId}`;
 
   const [open, setOpen] = useState(false);
-  const [status, setStatus] = useState<ReviewStatus>("idle");
-  const [data, setData] = useState<QuestionResponse | null>(null);
+  const [status, setStatus] = useState<ReviewStatus>(() => (cachedQuestion ? "loaded" : "idle"));
+  const [data, setData] = useState<QuestionResponse | null>(() => cachedQuestion ?? null);
   const [answerMounted, setAnswerMounted] = useState(false);
   const [answerOpen, setAnswerOpen] = useState(false);
   const [error, setError] = useState<Error | null>(null);
@@ -83,18 +94,35 @@ export function QuestionReview({
     prevScopeRef.current = scopeKey;
     requestIdRef.current += 1;
     setOpen(false);
-    setStatus("idle");
-    setData(null);
+    setStatus(cachedQuestion ? "loaded" : "idle");
+    setData(cachedQuestion ?? null);
     setAnswerMounted(false);
     setAnswerOpen(false);
     setError(null);
     setAuthExpired(false);
-  }, [scopeKey]);
+  }, [scopeKey, cachedQuestion]);
+
+  useEffect(() => {
+    if (cachedQuestion && status !== "loaded") {
+      setData(cachedQuestion);
+      setStatus("loaded");
+      setError(null);
+      setAuthExpired(false);
+    }
+  }, [cachedQuestion, status]);
 
   const loadQuestion = useCallback(() => {
     if (!account) {
       setStatus("error");
       setError(new Error("无法确认当前账号，请刷新页面重试 / Unable to verify current account; please refresh and retry"));
+      setAuthExpired(false);
+      return;
+    }
+
+    if (cachedQuestion) {
+      setData(cachedQuestion);
+      setStatus("loaded");
+      setError(null);
       setAuthExpired(false);
       return;
     }
@@ -106,15 +134,20 @@ export function QuestionReview({
     setAuthExpired(false);
     setAnswerOpen(false);
 
-    const params = new URLSearchParams({
-      book,
-      chapter,
-      key: cardKey,
-      account,
-    });
+    const request = loadQuestionData
+      ? loadQuestionData(account, book, chapter, cardKey)
+      : (() => {
+          const params = new URLSearchParams({
+            book,
+            chapter,
+            key: cardKey,
+            account,
+          });
+          return api<QuestionResponse>(`/api/question?${params.toString()}`).then(normalizeQuestionResponse);
+        })();
 
-    void api<QuestionResponse>(`/api/question?${params.toString()}`)
-      .then((raw) => {
+    void request
+      .then((normalized) => {
         if (
           !mountedRef.current ||
           requestIdRef.current !== currentId ||
@@ -122,7 +155,6 @@ export function QuestionReview({
         ) {
           return;
         }
-        const normalized = normalizeQuestionResponse(raw);
         setData(normalized);
         setStatus("loaded");
       })
@@ -145,7 +177,7 @@ export function QuestionReview({
         setError(toError(caught));
         setAuthExpired(isAuthError(caught));
       });
-  }, [account, book, chapter, cardKey]);
+  }, [account, book, chapter, cardKey, cachedQuestion, loadQuestionData]);
 
   function handleToggle() {
     if (open) {
@@ -229,7 +261,7 @@ export function QuestionReview({
             {status === "loaded" && data && (
               <>
                 <div
-                  className={`prose ${styles.prose}`}
+                  className={`prose ${styles.prose} ${styles.promptProse}`}
                   lang={data.lang === "en" ? "en" : "zh-CN"}
                 >
                   <Markdown markdown={data.prompt} lang={data.lang} />
@@ -272,7 +304,7 @@ export function QuestionReview({
                       <div className={styles.panelRevealInner}>
                         {answerMounted && (
                           <div className={styles.answerBody}>
-                            <div className={`prose ${styles.prose}`} lang={data.lang === "en" ? "en" : "zh-CN"}>
+                            <div className={`prose ${styles.prose} ${styles.answerProse}`} lang={data.lang === "en" ? "en" : "zh-CN"}>
                               <Markdown markdown={data.answer} lang={data.lang} />
                             </div>
                           </div>
@@ -300,6 +332,9 @@ export function QuestionReview({
             aria-expanded={open}
             aria-controls={panelId}
             aria-busy={open && status === "loading"}
+            onPointerEnter={onWarmQuestion}
+            onFocus={onWarmQuestion}
+            onPointerDown={onWarmQuestion}
             onClick={handleToggle}
           >
             {open ? (

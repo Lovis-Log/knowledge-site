@@ -1,5 +1,24 @@
 [
   {
+    "date": "2026-12-30",
+    "version": "1.29.0",
+    "features": [
+      {
+        "zh": "「我的收藏」展开书籍与切换筛选时即刻以带底色卡片呈现知识卡片并支持预热；修复收藏题卡解答区嵌套暖金色块的问题。",
+        "en": "Saved study cards in Favorites now render in their colored card style right away with prewarming, and question answers no longer show nested tinted boxes."
+      },
+      {
+        "zh": "桌面端批注浮窗支持直接拖动四边与四角调节大小，悬停显示定制双向箭头光标。",
+        "en": "Desktop annotation panels can now be resized directly from any edge or corner with custom double-arrow cursors."
+      },
+      {
+        "zh": "精简首页冗余说明文案与常见问题，微调各区块间距。",
+        "en": "Trimmed explanatory micro-copy and FAQs on the landing page with refined section spacing."
+      }
+    ],
+    "content": []
+  },
+  {
     "date": "2026-12-29",
     "version": "1.28.2",
     "features": [],

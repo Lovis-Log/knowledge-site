@@ -559,6 +559,8 @@ def estimate_width(text: str, size: float, bold: bool = False) -> float:
 
 
 def _script_size(size: float) -> float:
+    if size >= 18.0:
+        return max(14.0, size * 0.70)
     return max(11.0, size * 0.68)
 
 
@@ -832,7 +834,7 @@ def render_math_text(
         left = x
     children: list[str] = []
     _emit_nodes(nodes, left, y, size, style, children)
-    group_attrs = [f'data-math="rich"', f'{_style_string(style)}']
+    group_attrs = [f'data-math="rich"', f'data-math-base-size="{_fmt(size)}"', f'{_style_string(style)}']
     if opacity not in (None, 1, 1.0, "1"):
         group_attrs.append(f'opacity="{opacity}"')
     if halo:

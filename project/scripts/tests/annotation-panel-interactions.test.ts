@@ -16,7 +16,7 @@ const cssHooks = registerHooks({
 });
 
 const { default: AnnotationEditor, computeFormatBarPosition } = await import("../../components/annotation-editor");
-const { computeListAlignment, ReadingAnnotationPanel } = await import("../../components/reading-annotation-panel");
+const { computeListAlignment, computeResizedFrame, ReadingAnnotationPanel } = await import("../../components/reading-annotation-panel");
 cssHooks.deregister();
 
 function setupDom(t: import("node:test").TestContext, reducedMotion = false) {
@@ -504,4 +504,96 @@ test("formatBar CSS portals cleanly above editor rail without translateX transfo
   assert.doesNotMatch(formatBarBlock, /transform:\s*translateX/);
   assert.doesNotMatch(css, /\.body(?::not\(\[data-aligned\]\))?::after/);
   assert.match(css, /\.tailSpacer\s*\{[^}]*flex:\s*none;[^}]*height:\s*0;/);
+});
+
+test("computeResizedFrame resizes accurately from all 8 edges and corners with min-size and viewport clamping", () => {
+  const base = {
+    startLeft: 400,
+    startTop: 120,
+    startWidth: 500,
+    startHeight: 600,
+    minWidth: 430,
+    maxWidth: 1256,
+    minHeight: 540,
+    maxHeight: 816,
+    viewportWidth: 1280,
+    viewportHeight: 840,
+  };
+
+  assert.deepEqual(computeResizedFrame({ ...base, dir: "e", dx: 80, dy: 0 }), { left: 400, top: 120, width: 580, height: 600 });
+  assert.deepEqual(computeResizedFrame({ ...base, dir: "s", dx: 0, dy: 70 }), { left: 400, top: 120, width: 500, height: 670 });
+  assert.deepEqual(computeResizedFrame({ ...base, dir: "w", dx: -60, dy: 0 }), { left: 340, top: 120, width: 560, height: 600 });
+  assert.deepEqual(computeResizedFrame({ ...base, dir: "n", dx: 0, dy: -40 }), { left: 400, top: 80, width: 500, height: 640 });
+  assert.deepEqual(computeResizedFrame({ ...base, dir: "nw", dx: -50, dy: -30 }), { left: 350, top: 90, width: 550, height: 630 });
+  assert.deepEqual(computeResizedFrame({ ...base, dir: "ne", dx: 50, dy: -30 }), { left: 400, top: 90, width: 550, height: 630 });
+  assert.deepEqual(computeResizedFrame({ ...base, dir: "sw", dx: -50, dy: 40 }), { left: 350, top: 120, width: 550, height: 640 });
+  assert.deepEqual(computeResizedFrame({ ...base, dir: "se", dx: 50, dy: 40 }), { left: 400, top: 120, width: 550, height: 640 });
+
+  // Clamps at minimum dimensions (430 x 540) without sliding the opposite edge.
+  const minW = computeResizedFrame({ ...base, dir: "w", dx: 200, dy: 0 });
+  assert.equal(minW.width, 430);
+  assert.equal(minW.left + minW.width, base.startLeft + base.startWidth);
+  const minN = computeResizedFrame({ ...base, dir: "n", dx: 0, dy: 200 });
+  assert.equal(minN.height, 540);
+  assert.equal(minN.top + minN.height, base.startTop + base.startHeight);
+
+  // Clamps to viewport inset (12px) on left/top and right/bottom.
+  const clampedNW = computeResizedFrame({ ...base, dir: "nw", dx: -900, dy: -900 });
+  assert.equal(clampedNW.left, 12);
+  assert.equal(clampedNW.top, 12);
+  const clampedSE = computeResizedFrame({ ...base, dir: "se", dx: 900, dy: 900 });
+  assert.equal(clampedSE.left + clampedSE.width, base.viewportWidth - 12);
+  assert.equal(clampedSE.top + clampedSE.height, base.viewportHeight - 12);
+});
+
+test("ReadingAnnotationPanel exposes 8 edge/corner resize handles with authorized custom double-arrow SVG cursors", async (t) => {
+  const win = setupDom(t, false);
+  const doc = win.document as unknown as Document;
+  const host = doc.createElement("div");
+  doc.body.appendChild(host);
+  const root = createRoot(host);
+
+  try {
+    await act(async () => {
+      root.render(createElement(ReadingAnnotationPanel, {
+        mode: "list",
+        items: [],
+        openIds: [],
+        reveal: 1,
+        autosave: true,
+        saving: false,
+        onSetOpenIds: noop,
+        onSelect: noop,
+        onEdit: noop,
+        onDelete: noop,
+        onGoTo: noop,
+        onChange: noop,
+        onTitleChange: noop,
+        onSave: noop,
+        onCancel: noop,
+        onClose: noop,
+        onAutosave: noop,
+      }));
+    });
+    const handles = Array.from(doc.querySelectorAll<HTMLElement>("[data-annotation-resize]"));
+    assert.equal(handles.length, 8, "all 4 edges and 4 corners should be directly resizable");
+    assert.deepEqual(
+      handles.map((el) => `${el.dataset.resizeDir}:${el.dataset.annotationResize}`),
+      ["n:ns", "s:ns", "w:ew", "e:ew", "nw:nwse", "ne:nesw", "sw:nesw", "se:nwse"],
+    );
+    const separator = doc.querySelector<HTMLElement>('[data-resize-dir="sw"][role="separator"]');
+    assert.ok(separator, "keyboard separator accessibility remains available");
+    assert.equal(doc.querySelector("button.resize"), null, "legacy corner resize button should be removed");
+  } finally {
+    await act(async () => root.unmount());
+    host.remove();
+  }
+
+  const refinementsCss = await readFile(new URL("../../app/reader-refinements.css", import.meta.url), "utf8");
+  for (const kind of ["ew", "ns", "nwse", "nesw"]) {
+    assert.match(refinementsCss, new RegExp(`data-annotation-resize="${kind}"`));
+    assert.match(refinementsCss, new RegExp(`data-resize-cursor="${kind}"`));
+    const svg = await readFile(new URL(`../../public/brand/cursor-resize-${kind}.svg`, import.meta.url), "utf8");
+    assert.match(svg, /^<svg\b/);
+  }
 });
