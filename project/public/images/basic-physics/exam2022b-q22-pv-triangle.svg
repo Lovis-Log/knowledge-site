@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 656" width="1120" height="656" role="img" lang="zh">
+<rect width="1120" height="656" fill="#fbf9f5"/>
+<text x="36.0" y="56.0" font-size="31.0" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">p–V 三角形循环：面积直接读功，状态方程算内能</text>
+<text x="36.0" y="92.0" font-size="19.5" fill="#564f46" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">单原子理想气体（i = 3），横纵单位乘积 10⁵ Pa × 10⁻³ m³ = 100 J，全程无需代入 R 或 ν</text>
+<line x1="36.0" y1="112.0" x2="1084.0" y2="112.0" stroke="#d8d0c1" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="36.0" y="132.0" width="514.0" height="488.0" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.8"/>
+<rect x="56.0" y="146.0" width="38.0" height="30.0" rx="8" fill="#f3ead9" stroke="none" stroke-width="1.5"/>
+<text x="75.0" y="168.0" font-size="19.0" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+<text x="106.0" y="168.0" font-size="22.5" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">p–V 图面积几何分解（单位格 = 100 J）</text>
+<line x1="54.0" y1="186.0" x2="532.0" y2="186.0" stroke="#e7e1d6" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="114.0" y1="502.0" x2="114.0" y2="220.0" stroke="#564f46" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="114.0,210.0 118.5,220.0 109.5,220.0" fill="#564f46"/>
+<line x1="108.0" y1="496.0" x2="492.0" y2="496.0" stroke="#564f46" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="502.0,496.0 492.0,500.5 492.0,491.5" fill="#564f46"/>
+<text x="126.0" y="222.0" font-size="17.0" fill="#564f46" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">p (10</text>
+<text x="166.6" y="222.0" font-size="17.0" fill="#564f46" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"></text>
+<text x="166.6" y="215.9" font-size="11.9" fill="#564f46" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">5</text>
+<text x="175.5" y="222.0" font-size="17.0" fill="#564f46" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> Pa)</text>
+<text x="413.0" y="484.0" font-size="16.5" fill="#564f46" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">V (10</text>
+<text x="454.4" y="484.0" font-size="16.5" fill="#564f46" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"></text>
+<text x="454.4" y="478.1" font-size="11.5" fill="#564f46" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">−3</text>
+<text x="471.4" y="484.0" font-size="16.5" fill="#564f46" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> m</text>
+<text x="491.5" y="484.0" font-size="16.5" fill="#564f46" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"></text>
+<text x="491.5" y="478.1" font-size="11.5" fill="#564f46" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">3</text>
+<text x="500.2" y="484.0" font-size="16.5" fill="#564f46" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">)</text>
+<text x="102.0" y="518.0" font-size="17.0" fill="#564f46" text-anchor="end" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">O</text>
+<polygon points="248.0,416.0 382.0,416.0 382.0,496.0 248.0,496.0" fill="#e4eaf2" stroke="none" stroke-width="1.5" fill-opacity="0.75"/>
+<polygon points="248.0,416.0 382.0,256.0 382.0,416.0" fill="#f5e6df" stroke="none" stroke-width="1.5" fill-opacity="0.85"/>
+<line x1="248.0" y1="496.0" x2="248.0" y2="256.0" stroke="#d8d0c1" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="248.0" y="522.0" font-size="18.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+<line x1="382.0" y1="496.0" x2="382.0" y2="256.0" stroke="#d8d0c1" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="382.0" y="522.0" font-size="18.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2</text>
+<line x1="114.0" y1="416.0" x2="382.0" y2="416.0" stroke="#d8d0c1" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="102.0" y="422.0" font-size="18.0" fill="#1b2b45" text-anchor="end" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+<line x1="114.0" y1="336.0" x2="382.0" y2="336.0" stroke="#d8d0c1" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="102.0" y="342.0" font-size="18.0" fill="#1b2b45" text-anchor="end" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2</text>
+<line x1="114.0" y1="256.0" x2="382.0" y2="256.0" stroke="#d8d0c1" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="102.0" y="262.0" font-size="18.0" fill="#1b2b45" text-anchor="end" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">3</text>
+<line x1="248.0" y1="416.0" x2="374.9" y2="264.4" stroke="#9c4a2f" stroke-width="3.6" stroke-linecap="round"/>
+<polygon points="382.0,256.0 378.7,267.6 371.1,261.3" fill="#9c4a2f"/>
+<line x1="382.0" y1="256.0" x2="382.0" y2="405.0" stroke="#475c34" stroke-width="3.6" stroke-linecap="round"/>
+<polygon points="382.0,416.0 377.1,405.0 386.9,405.0" fill="#475c34"/>
+<line x1="382.0" y1="416.0" x2="259.0" y2="416.0" stroke="#274c77" stroke-width="3.6" stroke-linecap="round"/>
+<polygon points="248.0,416.0 259.0,411.1 259.0,420.9" fill="#274c77"/>
+<circle cx="248.0" cy="416.0" r="5.5" fill="#1b2b45" stroke="#1b2b45" stroke-width="2.0"/>
+<text x="210.0" y="408.0" font-size="17.5" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">A(1,1)</text>
+<circle cx="382.0" cy="256.0" r="5.5" fill="#1b2b45" stroke="#1b2b45" stroke-width="2.0"/>
+<text x="410.0" y="248.0" font-size="17.5" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">B(2,3)</text>
+<circle cx="382.0" cy="416.0" r="5.5" fill="#1b2b45" stroke="#1b2b45" stroke-width="2.0"/>
+<text x="414.0" y="428.0" font-size="17.5" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">C(2,1)</text>
+<text x="340.0" y="376.0" font-size="16.5" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">净功</text>
+<text x="340.0" y="398.0" font-size="16.5" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">+100 J</text>
+<text x="259.8" y="462.0" font-size="16.5" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">W</text>
+<text x="275.0" y="466.1" font-size="11.9" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">CA</text>
+<text x="293.6" y="462.0" font-size="16.5" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> = −100 J</text>
+<text x="82.9" y="568.0" font-size="16.0" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">W</text>
+<text x="97.6" y="572.0" font-size="11.5" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">AB</text>
+<text x="115.7" y="568.0" font-size="16.0" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> = 梯形面积 = +200 J；净功 = 三角形面积 = +100 J</text>
+<rect x="570.0" y="132.0" width="514.0" height="488.0" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.8"/>
+<rect x="590.0" y="146.0" width="38.0" height="30.0" rx="8" fill="#f3ead9" stroke="none" stroke-width="1.5"/>
+<text x="609.0" y="168.0" font-size="19.0" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2</text>
+<text x="640.0" y="168.0" font-size="22.5" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">三过程 ΔE、W、Q 一览</text>
+<line x1="588.0" y1="186.0" x2="1066.0" y2="186.0" stroke="#e7e1d6" stroke-width="1.4" stroke-linecap="round"/>
+<text x="672.7" y="218.0" font-size="17.5" fill="#7d5a1e" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">单原子气体内能增量：ΔE = </text>
+<text x="914.5" y="208.9" font-size="14.7" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">3</text>
+<line x1="904.2" y1="212.9" x2="924.8" y2="212.9" stroke="#7d5a1e" stroke-width="1.45" stroke-linecap="round"/>
+<text x="914.5" y="226.4" font-size="14.7" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2</text>
+<text x="932.8" y="218.0" font-size="17.5" fill="#7d5a1e" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> Δ(pV)</text>
+<rect x="594.0" y="240.0" width="466.0" height="40.0" rx="8" fill="#f3ead9" stroke="none" stroke-width="1.5"/>
+<text x="656.0" y="267.0" font-size="17.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">过程</text>
+<text x="772.0" y="267.0" font-size="17.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">做功 W</text>
+<text x="880.0" y="267.0" font-size="17.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">内能 ΔE</text>
+<text x="997.0" y="267.0" font-size="17.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">吸热 Q</text>
+<rect x="594.0" y="286.0" width="466.0" height="50.0" rx="8" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.2"/>
+<text x="656.0" y="318.0" font-size="16.5" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">A → B</text>
+<text x="772.0" y="318.0" font-size="17.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">+200 J</text>
+<text x="880.0" y="318.0" font-size="17.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">+750 J</text>
+<text x="997.0" y="318.0" font-size="17.0" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">+950 J</text>
+<rect x="594.0" y="342.0" width="466.0" height="50.0" rx="8" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1.2"/>
+<text x="656.0" y="374.0" font-size="16.5" fill="#475c34" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">B → C (等体)</text>
+<text x="772.0" y="374.0" font-size="17.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">0 J</text>
+<text x="880.0" y="374.0" font-size="17.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">−600 J</text>
+<text x="997.0" y="374.0" font-size="17.0" fill="#475c34" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">−600 J</text>
+<rect x="594.0" y="398.0" width="466.0" height="50.0" rx="8" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.2"/>
+<text x="656.0" y="430.0" font-size="16.5" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">C → A (等压)</text>
+<text x="772.0" y="430.0" font-size="17.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">−100 J</text>
+<text x="880.0" y="430.0" font-size="17.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">−150 J</text>
+<text x="997.0" y="430.0" font-size="17.0" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">−250 J</text>
+<rect x="594.0" y="454.0" width="466.0" height="50.0" rx="8" fill="#f5e6df" stroke="#d8d0c1" stroke-width="1.2"/>
+<text x="656.0" y="486.0" font-size="16.5" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">循环合计</text>
+<text x="772.0" y="486.0" font-size="17.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">+100 J</text>
+<text x="880.0" y="486.0" font-size="17.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">0 J</text>
+<text x="997.0" y="486.0" font-size="17.0" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">+100 J</text>
+<rect x="594.0" y="518.0" width="466.0" height="82.0" rx="12" fill="#e4eaf2" stroke="#274c77" stroke-width="1.4"/>
+<text x="612.0" y="550.0" font-size="16.5" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">循环回到初态 A ⇒ 总内能增量 </text>
+<text x="844.0" y="550.0" font-size="16.5" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">ΔE</text>
+<text x="867.4" y="554.1" font-size="11.9" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">总</text>
+<text x="881.8" y="550.0" font-size="16.5" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> = 0</text>
+<text x="612.0" y="584.0" font-size="15.5" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">第 (5) 问求“吸热和放热之和”即净吸热：</text>
+<text x="915.2" y="584.0" font-size="15.5" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">Q</text>
+<text x="926.0" y="587.9" font-size="11.2" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">总</text>
+<text x="939.6" y="584.0" font-size="15.5" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> = </text>
+<text x="957.9" y="584.0" font-size="15.5" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">W</text>
+<text x="972.2" y="587.9" font-size="11.2" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">总</text>
+<text x="985.8" y="584.0" font-size="15.5" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> = +100 J</text>
+</svg>

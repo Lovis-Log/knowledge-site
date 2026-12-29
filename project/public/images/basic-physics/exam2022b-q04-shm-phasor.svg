@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 656" width="1120" height="656" role="img" lang="zh">
+<rect width="1120" height="656" fill="#fbf9f5"/>
+<text x="36.0" y="56.0" font-size="31.0" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">由简谐振动曲线定方程：旋转矢量一步锁定 φ₀ 与 ω</text>
+<text x="36.0" y="92.0" font-size="19.5" fill="#564f46" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">t = 0 时 x = −1 cm 且向 −2 cm 运动 ⇒ 矢量在第二象限；t = 1 s 达波峰 ⇒ 逆时针扫过 240°</text>
+<line x1="36.0" y1="112.0" x2="1084.0" y2="112.0" stroke="#d8d0c1" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="36.0" y="132.0" width="514.0" height="488.0" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.8"/>
+<rect x="56.0" y="146.0" width="38.0" height="30.0" rx="8" fill="#f3ead9" stroke="none" stroke-width="1.5"/>
+<text x="75.0" y="168.0" font-size="19.0" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+<text x="106.0" y="168.0" font-size="22.5" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">原题 x–t 曲线的关键信息</text>
+<line x1="54.0" y1="186.0" x2="532.0" y2="186.0" stroke="#e7e1d6" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="114.0" y1="466.0" x2="114.0" y2="220.0" stroke="#564f46" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="114.0,210.0 118.5,220.0 109.5,220.0" fill="#564f46"/>
+<line x1="78.0" y1="342.0" x2="492.0" y2="342.0" stroke="#564f46" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="502.0,342.0 492.0,346.5 492.0,337.5" fill="#564f46"/>
+<text x="126.0" y="222.0" font-size="17.5" fill="#564f46" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">x (cm)</text>
+<text x="500.0" y="368.0" font-size="17.5" fill="#564f46" text-anchor="end" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">t (s)</text>
+<text x="102.0" y="364.0" font-size="17.0" fill="#564f46" text-anchor="end" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">O</text>
+<path d="M 87.6 344.1 L 89.8 348.3 L 92.0 352.5 L 94.2 356.6 L 96.4 360.7 L 98.6 364.8 L 100.8 368.9 L 103.0 372.9 L 105.2 376.9 L 107.4 380.8 L 109.6 384.6 L 111.8 388.3 L 114.0 392.0 L 116.2 395.6 L 118.4 399.1 L 120.6 402.5 L 122.8 405.7 L 125.0 408.9 L 127.2 412.0 L 129.4 414.9 L 131.6 417.7 L 133.8 420.4 L 136.0 422.9 L 138.2 425.3 L 140.4 427.5 L 142.6 429.6 L 144.8 431.6 L 147.0 433.4 L 149.2 435.0 L 151.4 436.4 L 153.6 437.7 L 155.8 438.9 L 158.0 439.8 L 160.2 440.6 L 162.4 441.2 L 164.6 441.6 L 166.8 441.9 L 169.0 442.0 L 171.2 441.9 L 173.4 441.6 L 175.6 441.2 L 177.8 440.6 L 180.0 439.8 L 182.2 438.9 L 184.4 437.7 L 186.6 436.4 L 188.8 435.0 L 191.0 433.4 L 193.2 431.6 L 195.4 429.6 L 197.6 427.5 L 199.8 425.3 L 202.0 422.9 L 204.2 420.4 L 206.4 417.7 L 208.6 414.9 L 210.8 412.0 L 213.0 408.9 L 215.2 405.7 L 217.4 402.5 L 219.6 399.1 L 221.8 395.6 L 224.0 392.0 L 226.2 388.3 L 228.4 384.6 L 230.6 380.8 L 232.8 376.9 L 235.0 372.9 L 237.2 368.9 L 239.4 364.8 L 241.6 360.7 L 243.8 356.6 L 246.0 352.5 L 248.2 348.3 L 250.4 344.1 L 252.6 339.9 L 254.8 335.7 L 257.0 331.5 L 259.2 327.4 L 261.4 323.3 L 263.6 319.2 L 265.8 315.1 L 268.0 311.1 L 270.2 307.1 L 272.4 303.2 L 274.6 299.4 L 276.8 295.7 L 279.0 292.0 L 281.2 288.4 L 283.4 284.9 L 285.6 281.5 L 287.8 278.3 L 290.0 275.1 L 292.2 272.0 L 294.4 269.1 L 296.6 266.3 L 298.8 263.6 L 301.0 261.1 L 303.2 258.7 L 305.4 256.5 L 307.6 254.4 L 309.8 252.4 L 312.0 250.6 L 314.2 249.0 L 316.4 247.6 L 318.6 246.3 L 320.8 245.1 L 323.0 244.2 L 325.2 243.4 L 327.4 242.8 L 329.6 242.4 L 331.8 242.1 L 334.0 242.0 L 336.2 242.1 L 338.4 242.4 L 340.6 242.8 L 342.8 243.4 L 345.0 244.2 L 347.2 245.1 L 349.4 246.3 L 351.6 247.6 L 353.8 249.0 L 356.0 250.6 L 358.2 252.4 L 360.4 254.4 L 362.6 256.5 L 364.8 258.7 L 367.0 261.1 L 369.2 263.6 L 371.4 266.3 L 373.6 269.1 L 375.8 272.0 L 378.0 275.1 L 380.2 278.3 L 382.4 281.5 L 384.6 284.9 L 386.8 288.4 L 389.0 292.0 L 391.2 295.7 L 393.4 299.4 L 395.6 303.2 L 397.8 307.1 L 400.0 311.1 L 402.2 315.1 L 404.4 319.2 L 406.6 323.3 L 408.8 327.4 L 411.0 331.5 L 413.2 335.7 L 415.4 339.9 L 417.6 344.1 L 419.8 348.3 L 422.0 352.5 L 424.2 356.6 L 426.4 360.7 L 428.6 364.8 L 430.8 368.9 L 433.0 372.9 L 435.2 376.9 L 437.4 380.8 L 439.6 384.6 L 441.8 388.3 L 444.0 392.0 L 446.2 395.6 L 448.4 399.1 L 450.6 402.5 L 452.8 405.7 L 455.0 408.9 L 457.2 412.0 L 459.4 414.9 L 461.6 417.7 L 463.8 420.4 L 466.0 422.9 L 468.2 425.3 L 470.4 427.5 L 472.6 429.6 L 474.8 431.6" fill="none" stroke="#274c77" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="114.0" cy="392.0" r="6.0" fill="#9c4a2f" stroke="#1b2b45" stroke-width="2.0"/>
+<text x="102.0" y="398.0" font-size="17.5" fill="#9c4a2f" text-anchor="end" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">−1</text>
+<line x1="122.0" y1="398.0" x2="141.0" y2="421.8" stroke="#9c4a2f" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="146.0,428.0 138.2,424.0 143.8,419.5" fill="#9c4a2f"/>
+<line x1="114.0" y1="442.0" x2="169.0" y2="442.0" stroke="#d8d0c1" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+<line x1="169.0" y1="342.0" x2="169.0" y2="442.0" stroke="#d8d0c1" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="102.0" y="448.0" font-size="17.5" fill="#1b2b45" text-anchor="end" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">−2</text>
+<text x="203.0" y="456.0" font-size="16.0" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">初速度 </text>
+<text x="257.7" y="456.0" font-size="16.0" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">v</text>
+<text x="267.0" y="460.0" font-size="11.5" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">0</text>
+<text x="275.7" y="456.0" font-size="16.0" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> &lt; 0（向波谷运动）</text>
+<line x1="334.0" y1="342.0" x2="334.0" y2="242.0" stroke="#475c34" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/>
+<line x1="114.0" y1="242.0" x2="334.0" y2="242.0" stroke="#d8d0c1" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+<circle cx="334.0" cy="242.0" r="6.0" fill="#475c34" stroke="#1b2b45" stroke-width="2.0"/>
+<text x="334.0" y="368.0" font-size="18.0" fill="#475c34" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+<text x="102.0" y="248.0" font-size="17.5" fill="#475c34" text-anchor="end" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">+2</text>
+<text x="346.0" y="242.0" font-size="16.0" fill="#475c34" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">t = 1 s 达波峰（A = 2 cm）</text>
+<rect x="58.0" y="496.0" width="470.0" height="102.0" rx="12" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1.4"/>
+<text x="76.0" y="534.0" font-size="16.5" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">① 振幅 A = 2 cm；t = 0 时 </text>
+<text x="290.5" y="534.0" font-size="16.5" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">x</text>
+<text x="300.1" y="538.1" font-size="11.9" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">0</text>
+<text x="309.0" y="534.0" font-size="16.5" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> = −1 cm = −</text>
+<text x="424.8" y="525.2" font-size="13.9" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">A</text>
+<line x1="414.9" y1="529.2" x2="434.6" y2="529.2" stroke="#1b2b45" stroke-width="1.45" stroke-linecap="round"/>
+<text x="424.8" y="542.0" font-size="13.9" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2</text>
+<text x="76.0" y="578.0" font-size="16.0" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">② 曲线向下进入波谷 ⇒ </text>
+<text x="251.7" y="578.0" font-size="16.0" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">v</text>
+<text x="261.0" y="582.0" font-size="11.5" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">0</text>
+<text x="269.6" y="578.0" font-size="16.0" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> &lt; 0 ⇒ 旋转矢量在第二象限</text>
+<rect x="570.0" y="132.0" width="514.0" height="488.0" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.8"/>
+<rect x="590.0" y="146.0" width="38.0" height="30.0" rx="8" fill="#f3ead9" stroke="none" stroke-width="1.5"/>
+<text x="609.0" y="168.0" font-size="19.0" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2</text>
+<text x="640.0" y="168.0" font-size="22.5" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">旋转矢量圆：逆时针扫过 240°</text>
+<line x1="588.0" y1="186.0" x2="1066.0" y2="186.0" stroke="#e7e1d6" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="820.0" cy="336.0" r="100.0" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2.0"/>
+<line x1="694.0" y1="336.0" x2="942.0" y2="336.0" stroke="#564f46" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="952.0,336.0 942.0,340.5 942.0,331.5" fill="#564f46"/>
+<line x1="820.0" y1="458.0" x2="820.0" y2="220.0" stroke="#564f46" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="820.0,210.0 824.5,220.0 815.5,220.0" fill="#564f46"/>
+<text x="956.0" y="342.0" font-size="17.0" fill="#564f46" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">x 轴</text>
+<line x1="820.0" y1="336.0" x2="775.0" y2="258.1" stroke="#9c4a2f" stroke-width="3.4" stroke-linecap="round"/>
+<polygon points="770.0,249.4 778.9,255.8 771.1,260.3" fill="#9c4a2f"/>
+<line x1="770.0" y1="249.4" x2="770.0" y2="336.0" stroke="#9c4a2f" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/>
+<circle cx="770.0" cy="336.0" r="5.0" fill="#9c4a2f" stroke="#1b2b45" stroke-width="2.0"/>
+<text x="756.0" y="360.0" font-size="16.5" fill="#9c4a2f" text-anchor="end" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">−1</text>
+<text x="634.0" y="241.4" font-size="16.0" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">t = 0 (</text>
+<text x="681.8" y="241.4" font-size="16.0" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">φ</text>
+<text x="693.4" y="245.4" font-size="11.5" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">0</text>
+<text x="702.0" y="241.4" font-size="16.0" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> = </text>
+<text x="735.7" y="232.8" font-size="13.4" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2π</text>
+<line x1="724.9" y1="236.8" x2="746.4" y2="236.8" stroke="#9c4a2f" stroke-width="1.45" stroke-linecap="round"/>
+<text x="735.7" y="249.1" font-size="13.4" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">3</text>
+<text x="754.4" y="241.4" font-size="16.0" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">)</text>
+<line x1="820.0" y1="336.0" x2="910.0" y2="336.0" stroke="#475c34" stroke-width="3.4" stroke-linecap="round"/>
+<polygon points="920.0,336.0 910.0,340.5 910.0,331.5" fill="#475c34"/>
+<text x="838.0" y="320.0" font-size="16.0" fill="#475c34" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">t = 1 s (φ = 2π)</text>
+<path d="M 796.0 294.4 A 48.0 48.0 0 1 0 868.0 336.0" fill="none" stroke="#274c77" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="690.8" y="408.0" font-size="16.5" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">Δφ = </text>
+<text x="749.0" y="399.2" font-size="13.9" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">4π</text>
+<line x1="738.0" y1="403.2" x2="760.0" y2="403.2" stroke="#274c77" stroke-width="1.45" stroke-linecap="round"/>
+<text x="749.0" y="416.0" font-size="13.9" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">3</text>
+<rect x="592.0" y="488.0" width="470.0" height="110.0" rx="12" fill="#e4eaf2" stroke="#274c77" stroke-width="1.5"/>
+<text x="608.0" y="532.0" font-size="16.0" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">ω = </text>
+<text x="654.1" y="523.4" font-size="13.4" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">Δφ</text>
+<line x1="642.4" y1="527.4" x2="665.8" y2="527.4" stroke="#1b2b45" stroke-width="1.45" stroke-linecap="round"/>
+<text x="654.1" y="539.7" font-size="13.4" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">Δt</text>
+<text x="673.8" y="532.0" font-size="16.0" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> = </text>
+<text x="707.4" y="523.4" font-size="13.4" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">4π</text>
+<line x1="696.6" y1="527.4" x2="718.1" y2="527.4" stroke="#274c77" stroke-width="1.45" stroke-linecap="round"/>
+<text x="707.4" y="539.7" font-size="13.4" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">3</text>
+<text x="726.1" y="532.0" font-size="16.0" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> rad/s ⇒ x = 2 cos(</text>
+<text x="887.7" y="523.4" font-size="13.4" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">4</text>
+<line x1="878.1" y1="527.4" x2="897.3" y2="527.4" stroke="#9c4a2f" stroke-width="1.45" stroke-linecap="round"/>
+<text x="887.7" y="539.7" font-size="13.4" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">3</text>
+<text x="905.3" y="532.0" font-size="16.0" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">πt + </text>
+<text x="958.6" y="523.4" font-size="13.4" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2</text>
+<line x1="949.0" y1="527.4" x2="968.2" y2="527.4" stroke="#9c4a2f" stroke-width="1.45" stroke-linecap="round"/>
+<text x="958.6" y="539.7" font-size="13.4" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">3</text>
+<text x="976.2" y="532.0" font-size="16.0" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">π)</text>
+<text x="608.0" y="582.0" font-size="15.0" fill="#3a3630" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">易错：若错取 −</text>
+<text x="731.1" y="573.6" font-size="12.6" fill="#564f46" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">2π</text>
+<line x1="720.9" y1="577.6" x2="741.3" y2="577.6" stroke="#564f46" stroke-width="1.45" stroke-linecap="round"/>
+<text x="731.1" y="589.2" font-size="12.6" fill="#564f46" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">3</text>
+<text x="749.3" y="582.0" font-size="15.0" fill="#3a3630" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">（第三象限），t = 0 处应向上运动，与图不符</text>
+</svg>

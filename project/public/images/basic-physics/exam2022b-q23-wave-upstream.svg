@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 634" width="1120" height="634" role="img" lang="zh">
+<rect width="1120" height="634" fill="#fbf9f5"/>
+<text x="36.0" y="56.0" font-size="31.0" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">已知下游 P 点推上游 O 点：谁超前、谁落后？</text>
+<text x="36.0" y="92.0" font-size="19.5" fill="#564f46" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">波沿 +x 方向从 O 传向 P，距离 L = 0.5 m ⇒ O 点相位超前 P 点四分之一周期</text>
+<line x1="36.0" y1="112.0" x2="1084.0" y2="112.0" stroke="#d8d0c1" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="36.0" y="132.0" width="514.0" height="466.0" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.8"/>
+<rect x="56.0" y="146.0" width="38.0" height="30.0" rx="8" fill="#f3ead9" stroke="none" stroke-width="1.5"/>
+<text x="75.0" y="168.0" font-size="19.0" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+<text x="106.0" y="168.0" font-size="22.5" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">空间位置与相位超前关系</text>
+<line x1="54.0" y1="186.0" x2="532.0" y2="186.0" stroke="#e7e1d6" stroke-width="1.4" stroke-linecap="round"/>
+<text x="278.0" y="212.0" font-size="17.0" fill="#475c34" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">波沿 +x 方向传播（λ = 2 m）</text>
+<line x1="212.0" y1="224.0" x2="334.0" y2="224.0" stroke="#475c34" stroke-width="3.2" stroke-linecap="round"/>
+<polygon points="344.0,224.0 334.0,228.5 334.0,219.5" fill="#475c34"/>
+<line x1="78.0" y1="324.0" x2="506.0" y2="324.0" stroke="#1b2b45" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="516.0,324.0 506.0,328.5 506.0,319.5" fill="#1b2b45"/>
+<text x="516.0" y="350.0" font-size="19.0" fill="#1b2b45" text-anchor="end" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">x</text>
+<circle cx="178.0" cy="324.0" r="7.0" fill="#274c77" stroke="#1b2b45" stroke-width="2.0"/>
+<circle cx="378.0" cy="324.0" r="7.0" fill="#9c4a2f" stroke="#1b2b45" stroke-width="2.0"/>
+<text x="178.0" y="358.0" font-size="17.5" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">O（上游，先振动）</text>
+<text x="378.0" y="358.0" font-size="17.5" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">P（下游，后振动）</text>
+<line x1="178.0" y1="280.0" x2="178.0" y2="312.0" stroke="#564f46" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="378.0" y1="280.0" x2="378.0" y2="312.0" stroke="#564f46" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="187.0" y1="296.0" x2="369.0" y2="296.0" stroke="#7d5a1e" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="178.0,296.0 187.0,300.1 187.0,291.9" fill="#7d5a1e"/>
+<polygon points="378.0,296.0 369.0,300.1 369.0,291.9" fill="#7d5a1e"/>
+<text x="214.7" y="270.0" font-size="17.0" fill="#7d5a1e" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">L = 0.5 m = </text>
+<text x="327.2" y="261.1" font-size="14.3" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">λ</text>
+<line x1="317.1" y1="265.1" x2="337.3" y2="265.1" stroke="#7d5a1e" stroke-width="1.45" stroke-linecap="round"/>
+<text x="327.2" y="278.2" font-size="14.3" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">4</text>
+<rect x="58.0" y="392.0" width="470.0" height="186.0" rx="12" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1.5"/>
+<text x="76.0" y="428.0" font-size="17.0" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">波从 O 传到 P 需时 Δt = </text>
+<text x="287.6" y="419.1" font-size="14.3" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">L</text>
+<line x1="277.5" y1="423.1" x2="297.7" y2="423.1" stroke="#1b2b45" stroke-width="1.45" stroke-linecap="round"/>
+<text x="287.6" y="436.2" font-size="14.3" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">u</text>
+<text x="305.7" y="428.0" font-size="17.0" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> = </text>
+<text x="339.8" y="419.1" font-size="14.3" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">T</text>
+<line x1="329.8" y1="423.1" x2="349.9" y2="423.1" stroke="#1b2b45" stroke-width="1.45" stroke-linecap="round"/>
+<text x="339.8" y="436.2" font-size="14.3" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">4</text>
+<text x="357.9" y="428.0" font-size="17.0" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">：</text>
+<text x="76.0" y="470.0" font-size="17.0" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">• P 点在 t = 0 达负最大位移 ⇒ </text>
+<text x="329.6" y="470.0" font-size="17.0" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">φ</text>
+<text x="341.9" y="474.2" font-size="12.2" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">P</text>
+<text x="352.4" y="470.0" font-size="17.0" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> = π</text>
+<text x="76.0" y="514.0" font-size="17.0" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">• O 点超前 P 点 Δφ = </text>
+<text x="278.5" y="505.1" font-size="14.3" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2πL</text>
+<line x1="262.2" y1="509.1" x2="294.8" y2="509.1" stroke="#274c77" stroke-width="1.45" stroke-linecap="round"/>
+<text x="278.5" y="522.2" font-size="14.3" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">λ</text>
+<text x="302.8" y="514.0" font-size="17.0" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> = </text>
+<text x="336.9" y="505.1" font-size="14.3" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">π</text>
+<line x1="326.9" y1="509.1" x2="347.0" y2="509.1" stroke="#274c77" stroke-width="1.45" stroke-linecap="round"/>
+<text x="336.9" y="522.2" font-size="14.3" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2</text>
+<text x="355.0" y="514.0" font-size="17.0" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">：</text>
+<text x="100.0" y="560.0" font-size="17.0" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">φ</text>
+<text x="112.2" y="564.2" font-size="12.2" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">O</text>
+<text x="122.8" y="560.0" font-size="17.0" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> = </text>
+<text x="142.9" y="560.0" font-size="17.0" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">φ</text>
+<text x="155.1" y="564.2" font-size="12.2" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">P</text>
+<text x="165.7" y="560.0" font-size="17.0" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> + </text>
+<text x="199.8" y="551.1" font-size="14.3" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">π</text>
+<line x1="189.7" y1="555.1" x2="209.9" y2="555.1" stroke="#274c77" stroke-width="1.45" stroke-linecap="round"/>
+<text x="199.8" y="568.2" font-size="14.3" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2</text>
+<text x="217.9" y="560.0" font-size="17.0" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> = </text>
+<text x="253.2" y="551.1" font-size="14.3" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">3π</text>
+<line x1="241.9" y1="555.1" x2="264.5" y2="555.1" stroke="#274c77" stroke-width="1.45" stroke-linecap="round"/>
+<text x="253.2" y="568.2" font-size="14.3" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2</text>
+<text x="272.5" y="560.0" font-size="17.0" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">（等价于 −</text>
+<text x="374.6" y="551.1" font-size="14.3" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">π</text>
+<line x1="364.6" y1="555.1" x2="384.7" y2="555.1" stroke="#274c77" stroke-width="1.45" stroke-linecap="round"/>
+<text x="374.6" y="568.2" font-size="14.3" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2</text>
+<text x="392.7" y="560.0" font-size="17.0" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">）</text>
+<rect x="570.0" y="132.0" width="514.0" height="466.0" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.8"/>
+<rect x="590.0" y="146.0" width="38.0" height="30.0" rx="8" fill="#f3ead9" stroke="none" stroke-width="1.5"/>
+<text x="609.0" y="168.0" font-size="19.0" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2</text>
+<text x="640.0" y="168.0" font-size="22.5" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">旋转矢量圆：O 比 P 逆时针超前 90°</text>
+<line x1="588.0" y1="186.0" x2="1066.0" y2="186.0" stroke="#e7e1d6" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="827.0" cy="332.0" r="102.0" fill="#fffdf9" stroke="#d8d0c1" stroke-width="2.0"/>
+<line x1="699.0" y1="332.0" x2="951.0" y2="332.0" stroke="#564f46" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="961.0,332.0 951.0,336.5 951.0,327.5" fill="#564f46"/>
+<line x1="827.0" y1="456.0" x2="827.0" y2="214.0" stroke="#564f46" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="827.0,204.0 831.5,214.0 822.5,214.0" fill="#564f46"/>
+<text x="965.0" y="338.0" font-size="17.0" fill="#564f46" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">y 轴</text>
+<line x1="827.0" y1="332.0" x2="735.0" y2="332.0" stroke="#9c4a2f" stroke-width="3.6" stroke-linecap="round"/>
+<polygon points="725.0,332.0 735.0,327.5 735.0,336.5" fill="#9c4a2f"/>
+<text x="729.0" y="316.0" font-size="17.0" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">P (</text>
+<text x="752.0" y="316.0" font-size="17.0" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">φ</text>
+<text x="764.2" y="320.2" font-size="12.2" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">P</text>
+<text x="774.8" y="316.0" font-size="17.0" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> = π)</text>
+<text x="719.0" y="358.0" font-size="17.0" fill="#9c4a2f" text-anchor="end" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">−A</text>
+<line x1="827.0" y1="332.0" x2="827.0" y2="424.0" stroke="#274c77" stroke-width="3.6" stroke-linecap="round"/>
+<polygon points="827.0,434.0 822.5,424.0 831.5,424.0" fill="#274c77"/>
+<text x="841.0" y="430.0" font-size="16.5" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">O (</text>
+<text x="863.3" y="430.0" font-size="16.5" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">φ</text>
+<text x="875.2" y="434.1" font-size="11.9" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">O</text>
+<text x="885.5" y="430.0" font-size="16.5" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> = </text>
+<text x="920.0" y="421.2" font-size="13.9" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">3π</text>
+<line x1="908.9" y1="425.2" x2="931.0" y2="425.2" stroke="#274c77" stroke-width="1.45" stroke-linecap="round"/>
+<text x="920.0" y="438.0" font-size="13.9" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2</text>
+<text x="939.0" y="430.0" font-size="16.5" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> 或 −</text>
+<text x="991.7" y="421.2" font-size="13.9" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">π</text>
+<line x1="981.9" y1="425.2" x2="1001.6" y2="425.2" stroke="#274c77" stroke-width="1.45" stroke-linecap="round"/>
+<text x="991.7" y="438.0" font-size="13.9" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2</text>
+<text x="1009.6" y="430.0" font-size="16.5" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">)</text>
+<path d="M 777.0 332.0 A 50.0 50.0 0 0 0 827.0 382.0" fill="none" stroke="#475c34" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="665.1" y="388.0" font-size="16.5" fill="#475c34" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">+</text>
+<text x="688.5" y="379.2" font-size="13.9" fill="#475c34" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">π</text>
+<line x1="678.7" y1="383.2" x2="698.4" y2="383.2" stroke="#475c34" stroke-width="1.45" stroke-linecap="round"/>
+<text x="688.5" y="396.0" font-size="13.9" fill="#475c34" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2</text>
+<text x="706.4" y="388.0" font-size="16.5" fill="#475c34" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">（超前）</text>
+<rect x="592.0" y="478.0" width="470.0" height="98.0" rx="12" fill="#e4eaf2" stroke="#274c77" stroke-width="1.5"/>
+<text x="668.6" y="518.0" font-size="18.5" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">y(x, t) = 2 cos(πt − πx − </text>
+<text x="914.2" y="508.6" font-size="15.5" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">π</text>
+<line x1="903.4" y1="512.6" x2="925.0" y2="512.6" stroke="#1b2b45" stroke-width="1.45" stroke-linecap="round"/>
+<text x="914.2" y="526.9" font-size="15.5" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2</text>
+<text x="933.0" y="518.0" font-size="18.5" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">)  (SI)</text>
+<text x="638.2" y="562.0" font-size="15.5" fill="#3a3630" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">等价：2 cos(πt − πx + </text>
+<text x="826.1" y="553.5" font-size="13.0" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">3π</text>
+<line x1="815.6" y1="557.5" x2="836.5" y2="557.5" stroke="#274c77" stroke-width="1.45" stroke-linecap="round"/>
+<text x="826.1" y="569.5" font-size="13.0" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">2</text>
+<text x="844.5" y="562.0" font-size="15.5" fill="#3a3630" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">)（沿 +x 传，x 项为负）</text>
+</svg>

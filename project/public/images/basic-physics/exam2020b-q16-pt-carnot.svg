@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 650" width="1120" height="650" role="img" lang="zh">
+<rect width="1120" height="650" fill="#fbf9f5"/>
+<text x="36.0" y="56.0" font-size="31.0" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">p–T 图识别卡诺循环：直接读出高低温热源温度</text>
+<text x="36.0" y="92.0" font-size="19.5" fill="#564f46" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">两条竖直线对应恒温热源 T₁ = 400 K、T₂ = 300 K，另两段绝热 ⇒ 可逆卡诺循环</text>
+<line x1="36.0" y1="112.0" x2="1084.0" y2="112.0" stroke="#d8d0c1" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="36.0" y="132.0" width="514.0" height="482.0" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.8"/>
+<rect x="56.0" y="146.0" width="38.0" height="30.0" rx="8" fill="#f3ead9" stroke="none" stroke-width="1.5"/>
+<text x="75.0" y="168.0" font-size="19.0" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+<text x="106.0" y="168.0" font-size="22.5" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">原题 p–T 图（识别恒温吸放热段）</text>
+<line x1="54.0" y1="186.0" x2="532.0" y2="186.0" stroke="#e7e1d6" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="114.0" y1="482.0" x2="114.0" y2="222.0" stroke="#564f46" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="114.0,212.0 118.5,222.0 109.5,222.0" fill="#564f46"/>
+<line x1="108.0" y1="476.0" x2="486.0" y2="476.0" stroke="#564f46" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="496.0,476.0 486.0,480.5 486.0,471.5" fill="#564f46"/>
+<text x="106.0" y="206.0" font-size="17.5" fill="#564f46" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">p (atm)</text>
+<text x="496.0" y="504.0" font-size="17.5" fill="#564f46" text-anchor="end" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">T (K)</text>
+<text x="102.0" y="498.0" font-size="17.0" fill="#564f46" text-anchor="end" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">O</text>
+<line x1="248.0" y1="476.0" x2="248.0" y2="248.0" stroke="#d8d0c1" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="396.0" y1="476.0" x2="396.0" y2="248.0" stroke="#d8d0c1" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="248.0" y="502.0" font-size="18.0" fill="#274c77" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">300</text>
+<text x="396.0" y="502.0" font-size="18.0" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">400</text>
+<line x1="114.0" y1="326.0" x2="248.0" y2="326.0" stroke="#d8d0c1" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="102.0" y="332.0" font-size="18.0" fill="#564f46" text-anchor="end" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">5</text>
+<path d="M 248 326 Q 332 308 396 254" fill="none" stroke="#475c34" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="336.0" y1="294.0" x2="336.0" y2="294.0" stroke="#475c34" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="344.0,290.0 337.8,297.6 334.1,290.4" fill="#475c34"/>
+<line x1="396.0" y1="254.0" x2="396.0" y2="342.0" stroke="#9c4a2f" stroke-width="3.4" stroke-linecap="round"/>
+<polygon points="396.0,352.0 391.5,342.0 400.5,342.0" fill="#9c4a2f"/>
+<path d="M 396 352 Q 332 388 248 404" fill="none" stroke="#475c34" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="320.0" y1="386.0" x2="320.4" y2="385.8" stroke="#475c34" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="312.0,389.0 319.0,382.0 321.8,389.6" fill="#475c34"/>
+<line x1="248.0" y1="404.0" x2="248.0" y2="336.0" stroke="#274c77" stroke-width="3.4" stroke-linecap="round"/>
+<polygon points="248.0,326.0 252.5,336.0 243.5,336.0" fill="#274c77"/>
+<circle cx="248.0" cy="326.0" r="5.0" fill="#1b2b45" stroke="#1b2b45" stroke-width="2.0"/>
+<text x="232.0" y="320.0" font-size="19.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">a</text>
+<circle cx="396.0" cy="254.0" r="5.0" fill="#1b2b45" stroke="#1b2b45" stroke-width="2.0"/>
+<text x="410.0" y="250.0" font-size="19.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">b</text>
+<circle cx="396.0" cy="352.0" r="5.0" fill="#1b2b45" stroke="#1b2b45" stroke-width="2.0"/>
+<text x="410.0" y="366.0" font-size="19.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">c</text>
+<circle cx="248.0" cy="404.0" r="5.0" fill="#1b2b45" stroke="#1b2b45" stroke-width="2.0"/>
+<text x="232.0" y="416.0" font-size="19.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">d</text>
+<text x="318.0" y="266.0" font-size="16.5" fill="#475c34" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">绝热压缩</text>
+<text x="324.0" y="418.0" font-size="16.5" fill="#475c34" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">绝热膨胀</text>
+<text x="412.0" y="296.0" font-size="16.0" fill="#9c4a2f" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">等温膨胀</text>
+<text x="412.0" y="320.0" font-size="16.0" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">吸热 </text>
+<text x="448.8" y="320.0" font-size="16.0" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">Q</text>
+<text x="459.7" y="324.0" font-size="11.5" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+<text x="234.0" y="366.0" font-size="16.0" fill="#274c77" text-anchor="end" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">等温压缩</text>
+<text x="178.9" y="390.0" font-size="16.0" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">放热 </text>
+<text x="215.7" y="390.0" font-size="16.0" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">Q</text>
+<text x="226.5" y="394.0" font-size="11.5" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2</text>
+<rect x="58.0" y="526.0" width="470.0" height="68.0" rx="12" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1.4"/>
+<text x="293.0" y="556.0" font-size="16.5" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">注意：p = 5 atm 是冗余数据，不参与效率计算</text>
+<text x="293.0" y="582.0" font-size="15.5" fill="#3a3630" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">b→c 中 T 恒定且 p 降低 ⇒ 体积 V 增大（膨胀吸热）</text>
+<rect x="570.0" y="132.0" width="514.0" height="482.0" rx="16" fill="#fffdf9" stroke="#d8d0c1" stroke-width="1.8"/>
+<rect x="590.0" y="146.0" width="38.0" height="30.0" rx="8" fill="#f3ead9" stroke="none" stroke-width="1.5"/>
+<text x="609.0" y="168.0" font-size="19.0" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2</text>
+<text x="640.0" y="168.0" font-size="22.5" fill="#1b2b45" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">映射回 p–V 图与效率计算</text>
+<line x1="588.0" y1="186.0" x2="1066.0" y2="186.0" stroke="#e7e1d6" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="640.0" y1="418.0" x2="640.0" y2="222.0" stroke="#564f46" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="640.0,212.0 644.5,222.0 635.5,222.0" fill="#564f46"/>
+<line x1="634.0" y1="412.0" x2="1010.0" y2="412.0" stroke="#564f46" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="1020.0,412.0 1010.0,416.5 1010.0,407.5" fill="#564f46"/>
+<text x="628.0" y="214.0" font-size="18.0" fill="#564f46" text-anchor="end" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">p</text>
+<text x="1024.0" y="418.0" font-size="18.0" fill="#564f46" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">V</text>
+<polygon points="725.0,244.0 805.0,278.0 885.0,304.0 945.0,372.0 855.0,355.0 772.0,332.0" fill="#f3ead9" stroke="none" stroke-width="1.5" fill-opacity="0.45"/>
+<path d="M 725 244 Q 800 284 885 304" fill="none" stroke="#9c4a2f" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="804.0" y1="278.0" x2="805.6" y2="278.7" stroke="#9c4a2f" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="814.0,282.0 804.1,282.4 807.1,274.9" fill="#9c4a2f"/>
+<path d="M 885 304 Q 912 344 945 372" fill="none" stroke="#475c34" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="918.0" y1="344.0" x2="919.2" y2="345.6" stroke="#475c34" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="924.0,352.0 916.3,347.8 922.1,343.4" fill="#475c34"/>
+<path d="M 945 372 Q 852 360 772 332" fill="none" stroke="#274c77" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="852.0" y1="355.0" x2="850.6" y2="354.6" stroke="#274c77" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="842.0,352.0 851.8,350.7 849.5,358.5" fill="#274c77"/>
+<path d="M 772 332 Q 744 294 725 244" fill="none" stroke="#475c34" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="745.0" y1="290.0" x2="743.6" y2="287.2" stroke="#475c34" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="740.0,280.0 746.8,285.5 740.4,288.8" fill="#475c34"/>
+<circle cx="725.0" cy="244.0" r="5.0" fill="#1b2b45" stroke="#1b2b45" stroke-width="2.0"/>
+<text x="711.0" y="240.0" font-size="18.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">b</text>
+<circle cx="885.0" cy="304.0" r="5.0" fill="#1b2b45" stroke="#1b2b45" stroke-width="2.0"/>
+<text x="899.0" y="300.0" font-size="18.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">c</text>
+<circle cx="945.0" cy="372.0" r="5.0" fill="#1b2b45" stroke="#1b2b45" stroke-width="2.0"/>
+<text x="959.0" y="386.0" font-size="18.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">d</text>
+<circle cx="772.0" cy="332.0" r="5.0" fill="#1b2b45" stroke="#1b2b45" stroke-width="2.0"/>
+<text x="756.0" y="344.0" font-size="18.0" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">a</text>
+<text x="840.0" y="254.0" font-size="16.5" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">T</text>
+<text x="851.2" y="258.1" font-size="11.9" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">1</text>
+<text x="858.9" y="254.0" font-size="16.5" fill="#9c4a2f" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> = 400 K（吸热）</text>
+<text x="772.0" y="394.0" font-size="16.5" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">T</text>
+<text x="783.3" y="398.1" font-size="11.9" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">2</text>
+<text x="790.9" y="394.0" font-size="16.5" fill="#274c77" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> = 300 K（放热）</text>
+<text x="830.0" y="326.0" font-size="16.0" fill="#7d5a1e" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">顺时针正循环</text>
+<rect x="596.0" y="448.0" width="462.0" height="146.0" rx="14" fill="#faf4e9" stroke="#d8d0c1" stroke-width="1.5"/>
+<text x="653.6" y="502.0" font-size="21.0" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">η = 1 − </text>
+<text x="752.8" y="491.9" font-size="17.6" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">T₂</text>
+<line x1="740.6" y1="495.9" x2="765.0" y2="495.9" stroke="#1b2b45" stroke-width="1.45" stroke-linecap="round"/>
+<text x="752.8" y="512.1" font-size="17.6" fill="#1b2b45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">T₁</text>
+<text x="772.0" y="502.0" font-size="21.0" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> = 1 − </text>
+<text x="854.8" y="491.9" font-size="17.6" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">300</text>
+<line x1="838.0" y1="495.9" x2="871.7" y2="495.9" stroke="#9c4a2f" stroke-width="1.45" stroke-linecap="round"/>
+<text x="854.8" y="512.1" font-size="17.6" fill="#9c4a2f" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold">400</text>
+<text x="878.7" y="502.0" font-size="21.0" fill="#1b2b45" xml:space="preserve" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif" font-weight="bold"> = 0.25 (25%)</text>
+<text x="827.0" y="566.0" font-size="16.0" fill="#3a3630" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Helvetica, Arial, sans-serif">卡诺循环效率只取决于高、低温热源的热力学温度之比</text>
+</svg>
