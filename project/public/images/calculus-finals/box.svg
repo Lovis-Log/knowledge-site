@@ -3,7 +3,7 @@
 <path d="M100.00 322.00 L100.00 165.48 L540.00 165.48 L540.00 322.00" stroke="#17658f" stroke-width="3" stroke-linejoin="round" fill="#daedf2"/>
 <path d="M320.00 322.00 L540.00 165.48" stroke="#b14029" stroke-width="3" stroke-linejoin="round" fill="none"/>
 <text x="434" y="225" fill="#b14029">R</text>
-<text x="570" y="251" fill="#203c55">h</text>
+<text x="609" y="251" fill="#203c55">h</text>
 <text x="431" y="355" fill="#203c55">半条对角线</text>
 <text x="320" y="355" fill="#203c55">O</text>
 </g></svg>

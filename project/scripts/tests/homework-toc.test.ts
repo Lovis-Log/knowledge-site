@@ -166,7 +166,8 @@ test("C++ OJ and final review outlines retain their question anchors", () => {
     const body = chapter.versions.zh!.body;
     const originalIds = new Set(buildToc(body, "zh").map((item) => item.id));
     const items = buildHomeworkToc(body, "zh");
-    const questions = items.filter((item) => /^题目 \d+$/.test(item.text));
+    const expectedLabel = index === 0 ? /^题目 \d+$/ : /^题目 \d+ · .+$/;
+    const questions = items.filter((item) => expectedLabel.test(item.text));
     assert.equal(questions.length, [14, 31, 36, 37, 53][index], chapter.slug);
     assert.equal(items.length - questions.length, index === 0 ? 0 : 4, chapter.slug);
     assert.equal(new Set(items.map((item) => item.id)).size, items.length, chapter.slug);

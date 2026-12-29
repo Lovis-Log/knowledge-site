@@ -3,7 +3,7 @@
 <path d="M320.00 190.00 L456.00 88.00" stroke="#b14029" stroke-width="3" stroke-linejoin="round" fill="none"/>
 <path d="M320.00 190.00 L456.00 190.00" stroke="#203c55" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
 <text x="379" y="128" fill="#b14029">R</text>
-<text x="508" y="148" fill="#203c55">半高</text>
+<text x="550" y="148" fill="#203c55">半高</text>
 <text x="388" y="221" fill="#203c55">底半径</text>
 <text x="298" y="198" fill="#203c55">O</text>
 </g></svg>

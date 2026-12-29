@@ -11,9 +11,10 @@ test("campus course keeps explicit course and homework groups with independent n
   assert.equal(book.contentType, "reference");
   assert.deepEqual(
     book.groups?.map((group) => group.heading),
-    ["课程目录", "作业目录"],
+    ["课程目录", "作业目录", "试卷目录"],
   );
-  assert.equal(book.chapters.length, 45);
+  assert.equal(book.chapters.length, 49);
+  assert.equal(book.chapters.filter(chapter => chapter.group === "exam").length, 4);
 
   const courses = book.chapters.filter((chapter) => chapter.group === "course");
   const homework = book.chapters.filter((chapter) => chapter.group === "homework");

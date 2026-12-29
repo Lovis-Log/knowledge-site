@@ -3,7 +3,7 @@
 <path d="M320.00 24.00 L320.00 344.00" stroke="#17658f" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
 <path d="M320.00 264.00 L395.42 237.33" stroke="#b14029" stroke-width="3" stroke-linejoin="round" fill="none"/>
 <text x="368" y="281" fill="#b14029">r</text>
-<text x="278" y="169" fill="#203c55">h − r</text>
+<text x="194" y="165" fill="#203c55">h − r</text>
 <text x="376" y="371" fill="#203c55">R</text>
-<text x="412" y="221" fill="#b14029">切点</text>
+<text x="450" y="212" fill="#b14029">切点</text>
 </g></svg>
