@@ -158,6 +158,14 @@ $$
 
 *图 23-2　$P_1$、$P_2$ 为 $\pm1$ 级暗纹，$\Delta\theta=\dfrac{2\lambda}{a}$，$\Delta y=\dfrac{2f\lambda}{a}$*
 
+```interactive
+scene: slit-width
+```
+
+*读图说明：固定波长 $\lambda=600\ \mathrm{nm}$ 和焦距 $f=1.00\ \mathrm{m}$，拖动上方单缝右边缘的手柄（或调节「缝宽 a」滑块）缩小缝宽，追踪下方光强曲线两侧陶砖色虚线标出的一级暗纹 $\pm\theta_1$ 与青绿色中央亮纹。注意一级暗纹由 $a\sin\theta_1=\pm\lambda$ 决定，并检查它是否仍在 $\pm5^\circ$ 有效角域内；近轴近似 $\sin\theta\approx\tan\theta\approx\theta$ 只在这个角域内可靠。*
+
+*换条件：把缝宽缩小为原来的一半，一级暗纹的角位置和中央亮纹的线宽度各变为原来的几倍？若保持缝宽不变而把波长增大到原来的 2 倍，一级暗纹和中央亮纹如何移动？*
+
 ### 23.2.6 各级明纹的角宽度与白光入射
 
 同侧旁瓣的近似峰位满足 $\lvert a\sin\theta_k\rvert\approx\dfrac{(2k+1)\lambda}{2}$。近轴条件下，相邻旁瓣的角间距为
