@@ -57,6 +57,12 @@ $$
 
 *图：a·b = |a||b|cos θ = a₁b₁+a₂b₂+a₃b₃；内积相等只保证投影相同，不保证向量相等。*
 
+```interactive
+scene: dot-projection
+```
+
+*读图说明：拖动向量 $a=(2,2)$ 的端点或用滑杆旋转 $a$，比较有向投影 $\Pi_b a=a\cdot b^0$ 与投影长度 $|\Pi_b a|$：$\theta=90^\circ$ 时投影为 $0$，$\theta$ 为钝角时投影箭头与 $b$ 反向，有向投影取负而长度仍为正。把 $a$ 转到 $\theta=180^\circ$，核对 $a\cdot b=|b|\cdot\Pi_b a$；再想为什么 $b=0$ 时投影方向 $b^0$ 不存在？*
+
 ### 内积的性质
 
 对任意向量 $\vec a,\vec b,\vec c$ 和实数 $\lambda$：

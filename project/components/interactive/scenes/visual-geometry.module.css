@@ -1,0 +1,494 @@
+/* Shared layout and readout styling for the E2 visual-geometry scenes
+   (basis-coordinates, dot-projection, quadric-slices). */
+
+.stage {
+  padding: 12px 16px 14px;
+  font-size: 1rem;
+  min-width: 0;
+}
+
+.layout {
+  display: grid;
+  gap: 12px;
+  align-items: start;
+  min-width: 0;
+}
+
+@container (min-width: 704px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+.layoutSingle {
+  display: grid;
+  gap: 12px;
+  align-items: start;
+  min-width: 0;
+}
+
+.plot {
+  min-width: 0;
+  width: 100%;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.axisLabel {
+  fill: var(--muted);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.svgLabel {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--page-sheet);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.svgLabelAmber { fill: var(--study-amber-ink); }
+.svgLabelJade { fill: var(--study-jade-ink); }
+.svgLabelBrick { fill: var(--study-brick-ink); }
+.svgLabelInk { fill: var(--ink); }
+.svgLabelMuted { fill: var(--muted); }
+
+.gridLine {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.newGrid {
+  stroke: color-mix(in srgb, var(--accent-ink) 34%, var(--rule));
+  stroke-width: 1;
+}
+
+.axisLine {
+  stroke: var(--line-strong);
+  stroke-width: 1.25;
+}
+
+.axisArrow {
+  fill: var(--line-strong);
+}
+
+.vecStroke {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vecInk { stroke: var(--ink); }
+.vecAmber { stroke: var(--study-amber-ink); }
+.vecJade { stroke: var(--study-jade-ink); }
+.vecBrick { stroke: var(--study-brick-ink); }
+.vecMuted { stroke: var(--muted); }
+
+.arrowFillInk { fill: var(--ink); }
+.arrowFillAmber { fill: var(--study-amber-ink); }
+.arrowFillJade { fill: var(--study-jade-ink); }
+.arrowFillBrick { fill: var(--study-brick-ink); }
+.arrowFillMuted { fill: var(--muted); }
+
+.guideLine {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.guideJade {
+  stroke: var(--study-jade-ink);
+  stroke-dasharray: 5 4;
+}
+
+.guideAmber {
+  stroke: var(--study-amber-ink);
+  stroke-dasharray: 5 4;
+}
+
+.guideMuted {
+  stroke: var(--muted);
+  stroke-dasharray: 4 4;
+  opacity: 0.7;
+}
+
+.guideBrick {
+  stroke: var(--study-brick-ink);
+  stroke-dasharray: 5 4;
+}
+
+.panelBox {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.rightAngle {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.2;
+}
+
+.angleArc {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.4;
+}
+
+.surfaceHoop {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.surfaceHoopFront {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.surfaceSilhouette {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+}
+
+.surfaceBody {
+  fill: color-mix(in srgb, var(--accent-ink) 7%, transparent);
+  stroke: none;
+}
+
+.cutPlane {
+  fill: color-mix(in srgb, var(--accent-ink) 8%, transparent);
+  stroke: color-mix(in srgb, var(--accent-ink) 45%, var(--rule));
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.sectionCurve {
+  fill: none;
+  stroke: var(--study-jade-ink);
+  stroke-width: 2.6;
+}
+
+.sectionPoint {
+  fill: var(--study-brick-ink);
+  stroke: var(--page-sheet);
+  stroke-width: 2;
+}
+
+.sectionEmptyLabel {
+  fill: var(--study-brick-ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--page-sheet);
+  stroke-width: 3px;
+}
+
+.panelLabel {
+  fill: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--page-sheet);
+  stroke-width: 3px;
+}
+
+/* Draggable handles: local touch-action only; the blank SVG keeps page scrolling. */
+.hitCircle {
+  fill: transparent;
+  pointer-events: all;
+}
+
+.dragHandle {
+  touch-action: none;
+  cursor: default;
+}
+
+.dragHandle:focus {
+  outline: none;
+}
+
+.handleHalo {
+  fill: var(--accent-soft);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.handleDot {
+  fill: var(--gold);
+  stroke: var(--accent-ink);
+  stroke-width: 2;
+}
+
+.focusRing {
+  fill: none;
+  stroke: var(--accent-ink);
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dragHandle:focus-visible .focusRing {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dragHandle {
+    cursor: grab;
+  }
+
+  .dragHandle:hover .handleHalo {
+    opacity: 1;
+  }
+
+  .dragging {
+    cursor: grabbing;
+  }
+}
+
+.panel {
+  container-type: inline-size;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 68%, transparent);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.panel .status {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.panel .status b,
+.warn {
+  color: var(--study-brick-ink);
+  font-weight: 700;
+}
+
+.ok {
+  color: var(--study-jade-ink);
+  font-weight: 700;
+}
+
+.panel .table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel .table th,
+.panel .table td {
+  padding: 5px 6px;
+  text-align: left;
+  vertical-align: top;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink);
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.panel .table tr:first-child > th,
+.panel .table tr:first-child > td {
+  border-top: 0;
+}
+
+/* Beat html[data-theme="dark"] .prose th (0,2,2) without leaking to prose tables. */
+.panel .table tr > th:first-child {
+  background: transparent;
+}
+
+.panel .table th {
+  width: 28%;
+  font-weight: 600;
+}
+
+.panel .table td.value {
+  width: 32%;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel .table td.note {
+  width: 40%;
+  color: var(--muted);
+}
+
+.panel .table tr[data-active="true"] > th:first-child,
+.panel .table tr[data-active="true"] > td {
+  background: var(--accent-soft);
+}
+
+.panel .table tr[data-active="true"] > th:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.panel .table tr[data-active="true"] > td:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+@container (width < 368px) {
+  .panel .table,
+  .panel .table tbody,
+  .panel .table tr,
+  .panel .table th,
+  .panel .table td {
+    display: block;
+    width: auto;
+  }
+
+  .panel .table tr {
+    padding: 6px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .panel .table tr:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .panel .table tr:last-child {
+    padding-bottom: 0;
+  }
+
+  .panel .table th,
+  .panel .table td,
+  .panel .table td.value,
+  .panel .table td.note {
+    border: 0;
+    padding: 1px 0;
+    width: auto;
+  }
+
+  .panel .table tr[data-active="true"] {
+    padding-inline: 6px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+  }
+
+  .panel .table tr[data-active="true"] > th:first-child,
+  .panel .table tr[data-active="true"] > td {
+    background: transparent;
+    border-radius: 0;
+  }
+}
+
+.matrixWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  font-family: var(--mono);
+  font-size: 1rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.matrix {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  column-gap: 8px;
+  padding: 1px 7px;
+  white-space: nowrap;
+}
+
+.matrix::before,
+.matrix::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border: 1.5px solid var(--ink);
+}
+
+.matrix::before {
+  left: 0;
+  border-right: 0;
+}
+
+.matrix::after {
+  right: 0;
+  border-left: 0;
+}
+
+.toolbarWrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.sliderGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  min-width: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .handleHalo,
+  .handleDot,
+  .focusRing {
+    transition: none;
+  }
+}
+
+@media print {
+  .stage {
+    padding: 0;
+  }
+}

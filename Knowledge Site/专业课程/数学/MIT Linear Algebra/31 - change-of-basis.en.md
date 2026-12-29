@@ -177,6 +177,12 @@ This is why diagonalization matters: it writes the transformation as independent
 
 > For image compression, the eigenvector basis would be optimal in theory, but finding eigenvectors of a $512^2$-dimensional matrix is far too expensive. Practice chooses a basis that is good enough and fast, such as wavelets or Fourier.
 
+```interactive
+scene: basis-coordinates
+```
+
+*Reading guide: keep the linear map $A$ fixed, drag the new basis vectors $w_1,w_2$ or switch presets to watch $B=M^{-1}AM$ change, and slide $v_1,v_2$ to compare the two routes: changing coordinates then applying, $B(M^{-1}v)$, versus applying then changing coordinates, $M^{-1}(Av)$. Why does the eigenvector basis $(1,1)$, $(1,-1)$ make $B$ diagonal? What happens if $w_2$ is dragged collinear with $w_1$?*
+
 ## Common mistakes
 
 > **Pitfall**: Thinking a basis change alters the vector or causes compression: changes of basis are lossless, compression comes from thresholding small coefficients, and orthogonal bases need not be sparse.
