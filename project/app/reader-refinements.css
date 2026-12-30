@@ -18,8 +18,6 @@ html body button.ui-language-toggle {
 @media (prefers-reduced-motion: reduce) {
   .ui-language-toggle .ui-language-toggle__label { translate: none !important; transition: none; }
 }
-.library-page > .library-nav { margin-block: 0; padding-block: 12px; }
-.library-page > .library-search { margin-block: 22px; }
 .library-page .library { padding-top: 12px; }
 .library-page > .continue + .library { padding-top: clamp(24px, 3vw, 36px); }
 .brand, .site-nav__destination { position: relative; }
@@ -155,8 +153,6 @@ html body .reading-annotation-marks :is(button.reading-annotation-line, .reading
 .about__email + .copy-control[data-copy-state="copied"] button { background: var(--accent-soft); border-color: var(--accent); animation: copy-confirm 260ms ease; }
 @keyframes copy-confirm { 0% { transform: scale(.94); } 65% { transform: scale(1.04); } 100% { transform: scale(1); } }
 .about__email { overflow-wrap: anywhere; }
-.library-search form { transition: border-color 180ms ease; }
-.library-search:hover form, .library-search form:focus-within { border-color: var(--accent); }
 .book-header { row-gap: 0; padding-bottom: 20px; }
 .book-header > .book-cover { grid-column: 1; grid-row: 1 / 3; }
 .book-header__heading { grid-column: 2; min-width: 0; }
@@ -367,7 +363,7 @@ input[type="search"]::-webkit-search-decoration {
 @media (prefers-reduced-motion: reduce) {
   .brand__tip, .site-header .donate__tip, .site-nav__tip { transition: none; }
   .account-settings__controls button::after { transition: none; }
-  .about__email + .copy-control button, .library-search form { transition: none; animation: none !important; }
+  .about__email + .copy-control button { transition: none; animation: none !important; }
 }
 
 /* Reader preferences: one pill slides between options of different widths. */

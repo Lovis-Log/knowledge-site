@@ -612,62 +612,6 @@ button {
 /* ---------- home ---------- */
 .library-page .continue { margin-top: 20px; }
 
-.library-nav {
-  display: flex;
-  justify-content: center;
-  gap: 32px;
-  overflow-x: auto;
-  padding: 8px 0 0;
-  scrollbar-width: thin;
-}
-
-.library-nav a {
-  position: relative;
-  flex: 0 0 auto;
-  padding: 16px 2px 14px;
-  color: var(--muted);
-  font-size: 0.95rem;
-  font-weight: 600;
-  transition: color var(--dur-base) var(--ease), text-shadow var(--dur-base) var(--ease);
-}
-
-.library-nav a:hover,
-.library-nav a[aria-current="page"] {
-  color: var(--ink);
-}
-
-.library-nav a::after {
-  content: "";
-  position: absolute;
-  bottom: 4px;
-  left: 2px;
-  right: 2px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--gold);
-  opacity: 0;
-  transform: scaleX(0.65);
-  transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
-}
-
-.library-nav a:hover,
-.library-nav a:focus-visible {
-  color: var(--ink);
-  text-shadow: 0 2px 12px rgba(125, 90, 30, 0.16);
-}
-
-.library-nav a:hover::after,
-.library-nav a:focus-visible::after {
-  opacity: 0.35;
-  transform: scaleX(1);
-  box-shadow: 0 2px 8px rgba(125, 90, 30, 0.16);
-}
-
-.library-nav a[aria-current="page"]::after {
-  opacity: 1;
-  transform: scaleX(1);
-}
-
 .library-preview + .library-preview {
   margin-top: 72px;
 }
@@ -707,10 +651,6 @@ button {
 
 .category-page {
   padding-bottom: 96px;
-}
-
-.category-page > .library-nav {
-  margin-bottom: 42px;
 }
 
 .category-page__head {
@@ -2636,12 +2576,9 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
     padding-inline: 10px;
   }
 
-  .library-nav { gap: 22px; justify-content: safe center; }
-  .library-nav a { font-size: 0.86rem; }
   .library-preview__head { align-items: flex-start; flex-direction: column; gap: 14px; }
   .library-preview__actions { width: 100%; justify-content: space-between; }
   .library-preview + .library-preview { margin-top: 48px; }
-  .category-page > .library-nav { margin-bottom: 28px; }
   .category-page__head { align-items: flex-start; }
   .category-page__head .section-count { flex-shrink: 0; margin-top: 8px; }
   .category-page { padding-bottom: 72px; }

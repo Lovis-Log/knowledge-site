@@ -364,14 +364,8 @@ test("anonymous website, payloads, attachments and content API enforce the publi
     "/login/index.txt",
     "/register/__next.register/__PAGE__.txt",
     "/_next/static/app.js",
-    "/images/hero-scene.webp",
-    "/images/lovismind-cover.webp",
-    "/images/preface-warm-light.webp",
-    "/images/preface-book-cutout-v1.webp",
-    "/images/vault-preview/agent.webp",
-    "/images/vault-preview/ai-shelf.webp",
-    "/images/vault-preview/linear-algebra.webp",
-    "/images/vault-preview/mobile.webp",
+    ...publicLandingAssets.slice(0, 4),
+    "/images/wechat-pay.png",
     "/images/alipay.jpg",
   ])
     assert.equal((await c.call(path)).status, 200, path);

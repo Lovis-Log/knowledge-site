@@ -1832,21 +1832,6 @@ export default {
         path.startsWith("/brand/") ||
         publicLandingAssets.includes(path) ||
         [
-          "/images/hero-scene.webp",
-          "/images/landing-hero.webp",
-          "/images/lovismind-cover.png",
-          "/images/lovismind-cover.webp",
-          "/images/preface-warm-light.png",
-          "/images/preface-warm-light.webp",
-          "/images/preface-book-cutout-v1.webp",
-          "/images/vault-preview/agent.png",
-          "/images/vault-preview/agent.webp",
-          "/images/vault-preview/ai-shelf.png",
-          "/images/vault-preview/ai-shelf.webp",
-          "/images/vault-preview/linear-algebra.png",
-          "/images/vault-preview/linear-algebra.webp",
-          "/images/vault-preview/mobile.jpg",
-          "/images/vault-preview/mobile.webp",
           "/images/wechat-pay.png",
           "/images/alipay.jpg",
         ].includes(path) ||

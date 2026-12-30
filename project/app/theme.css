@@ -258,14 +258,6 @@ html[data-theme="dark"] .badge {
   background: rgba(240, 240, 236, 0.07);
 }
 
-html[data-theme="dark"] .library-search button {
-  color: var(--paper);
-}
-
-html[data-theme="dark"] .library-search li[aria-selected="true"] {
-  background: rgba(216, 184, 120, 0.14);
-}
-
 html[data-theme="dark"] .guestbook-page [class*="writeButton"]:hover:not(:disabled),
 html[data-theme="dark"] .guestbook-page [class*="publish"]:hover:not(:disabled) {
   background: var(--accent);
