@@ -1,6 +1,8 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 import { digest, hashPassword } from "../password";
 import { scrypt } from "@noble/hashes/scrypt.js";
@@ -483,10 +485,13 @@ test("static segment prefetch aliases resolve only after the original route is a
   const anonymous = client();
   for (const route of ["about", "guestbook", "library"]) {
     const alias = `/${route}/__next.${route}.__PAGE__.txt`;
+    const nested = `/${route}/__next.${route}/__PAGE__.txt`;
+    const expectedAsset = existsSync(join("out", nested.slice(1))) ? nested : alias;
+    assert.ok(existsSync(join("out", expectedAsset.slice(1))), `Missing exported segment file: ${expectedAsset}`);
     assert.equal((await anonymous.call(alias)).status, 401);
     const response = await admin.call(alias + "?_rsc=qa");
     assert.equal(response.status, 200);
-    assert.equal(response.headers.get("X-Asset-Path"), `/${route}/__next.${route}/__PAGE__.txt`);
+    assert.equal(response.headers.get("X-Asset-Path"), expectedAsset);
     assert.equal(response.headers.get("Cache-Control"), "private, no-store");
   }
   const unknown = "/about/__next.unknown.__PAGE__.txt";
