@@ -395,3 +395,11 @@
   .basisHandle:hover { cursor: grab !important; background: radial-gradient(var(--accent-soft), transparent 70%); }
   .basisHandle:active { cursor: grabbing !important; }
 }
+
+.frame .btnGroup, .frame .controls, .frame .toolbar > * { min-width: 0; max-width: 100%; }
+.frame .btn { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
+.frame .btn > span { min-width: 0; }
+.frame[data-inline] .badge { display: none; }
+.frame[data-inline] .header { padding: .7rem 0; }
+.frame[data-inline] .title { margin: 0; }
+.frame[data-inline] .toolbar { padding-inline: 0; }

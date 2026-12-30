@@ -1,3 +1,10 @@
+import { exampleHeight } from "./scene-heights";
+import { cppSnapshot } from "./visual-cpp";
+import { physicsSnapshot } from "./visual-physics";
+import { analysisSnapshot } from "./visual-analysis";
+import { discreteSnapshot } from "./visual-discrete";
+import { geometrySnapshot } from "./visual-geometry";
+import { modelingSnapshot } from "./visual-modeling";
 import { workedExample } from "./scene-examples";
 import { studyFences } from "./study-fences";
 import { instanceKey } from "@/components/interactive/scene-source";
@@ -12,8 +19,17 @@ export function buildSceneSnapshots(context: SceneContext, lang: string, markdow
     if (!spec) continue;
     const { scene } = spec;
     const key = instanceKey(context, lang, scene, start + 1);
-    const example = workedExample(scene, context, lang);
-    if (example) snapshots[key] = example;
+    const example = workedExample(scene, context, lang)
+      ?? cppSnapshot(scene, context, lang)
+      ?? physicsSnapshot(scene, context, lang)
+      ?? analysisSnapshot(scene, context, lang)
+      ?? discreteSnapshot(scene, context, lang)
+      ?? geometrySnapshot(scene, context, lang)
+      ?? modelingSnapshot(scene, context, lang);
+    if (example) {
+      const precedingImage = spec.fallback && markdown.includes("](" + spec.fallback + ")");
+      snapshots[key] = { ...example, precedingImage: Boolean(precedingImage), minHeights: exampleHeight(scene, context.book) };
+    }
     if (scene === "knapsack-order" && context.book === "campus-cpp-programming" && context.chapter === "23-oj-final-review-02") {
       const jobs = [{ id: "A", weight: 2, value: 3 }, { id: "B", weight: 3, value: 4 }];
       snapshots[key] = {

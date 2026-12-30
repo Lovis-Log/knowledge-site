@@ -39,6 +39,7 @@ test("shared imports coalesce, prioritize visible modules, permit retries and ca
   await assert.rejects(load("broken", async () => { throw Error("offline"); }));
   assert.equal(await load("broken", async () => component), component);
   assert.equal(directLoader("constructor"), undefined);
+  assert.deepEqual(new Set(Object.keys(sceneLoaders)),new Set(listInteractiveScenes().map(d => d.id)));
   for (const id of Object.keys(sceneLoaders)) assert.ok(getInteractiveScene(id),id);
 });
 
@@ -153,4 +154,25 @@ test("backward induction enumerates the two optimal responses to zero", () => {
     assert.equal(best.offer,accept?0:1);
     assert.equal(best.proposer,Math.max(...branches.map(b=>b.proposer)));
   }
+});
+
+test("the mathematical hit radius fits inside the touch handle before dragging", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { ODE_HIT_RADIUS_PX, ODE_HANDLE_SIZE_PX } = await import("../../components/interactive/scenes/ode-phase-model");
+  const css = await readFile("components/interactive/scenes/ode-phase-field.module.css", "utf8");
+  const handle = css.match(/\.handle\s*\{([^}]+)\}/)?.[1] ?? "";
+  assert.ok(ODE_HANDLE_SIZE_PX >= ODE_HIT_RADIUS_PX * 2);
+  for (const side of ["width","height"]) assert.ok(handle.includes(side + ": " + ODE_HANDLE_SIZE_PX + "px"));
+});
+
+test("streamed chapters retain a script-free reading path and print only the static layer", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile("out/books/campus-cpp-programming/23-oj-final-review-02/index.html", "utf8");
+  assert.match(html, /data-study-scene="knapsack-order"[^>]*data-scene-state="static"/);
+  assert.match(html, /data-cell="read"/);
+  if (/<div hidden id="S:\d+"><div class="shell shell--reading/.test(html)) {
+    assert.match(html, /<noscript><style>[\s\S]*?shell--reading[\s\S]*?route-loading[\s\S]*?<\/style><\/noscript>/);
+  }
+  const css = await readFile("app/reader-refinements.css", "utf8");
+  assert.match(css, /@media print\s*\{[^@]*\.study-live[^@]*display: none !important[^@]*\.study-static[^@]*visibility: visible !important/);
 });

@@ -349,3 +349,13 @@ test("review drops only closed, valid labs and their guides, retaining fenced pr
   for (const term of ["#include", "结合样例第一组", "处理完的任务", "dp[8] = 10"]) assert.ok(text.includes(term));
   assert.doesNotMatch(text, /knapsack-order|knapsack-descending|读图说明/);
 });
+
+test("OJ 23 C excludes the teaching table while OJ 24 F excludes only the lab", () => {
+  for (const [slug,key] of [["23-oj-final-review-02","card-s415c90-ex-1"],["24-oj-final-exam-02","card-s3c5c88-ex-1"]]) {
+    const v = versionOf("campus-cpp-programming",slug);
+    const q = v.questions.find(q=>q.key === key)!;
+    const {prompt,answer} = questionText(v.body,q);
+    assert.ok(prompt && answer.includes("#include"));
+    assert.doesNotMatch(prompt + answer, /六对候选|scene: merge-windows|读图说明|oj23-c-bitmask-pair/);
+  }
+});

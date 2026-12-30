@@ -1,6 +1,52 @@
 [
   {
     "date": "2026-12-30",
+    "version": "1.31.0",
+    "features": [
+      {
+        "zh": "36 章首次加入交互图。可以逐格回看背包的更新顺序，移动截面观察双曲面，也可以从报价结果倒推最优选择。",
+        "en": "36 chapters gain interactive figures. Trace knapsack updates cell by cell, slice a hyperboloid, or work backwards from payoffs to find the best offer."
+      },
+      {
+        "zh": "交互图载入前即可阅读关键步骤和数值，打印时保留静态对照。修正了数列极限的邻域对照，改进了相图拖动和割线重合时的提示。",
+        "en": "Worked examples are readable before the controls load and remain available in print. The sequence comparison, phase portrait dragging and coincident secant points have been revised."
+      }
+    ],
+    "content": [
+      {
+        "title": "Python 数学建模新增 12 张教学图，涵盖数据处理、数值积分、主成分分析和预测 / 12 new Python modeling diagrams cover data preparation, integration, PCA and forecasting",
+        "href": "/books/python-math-modeling/",
+        "kind": "修订 / Revised"
+      },
+      {
+        "title": "微积分的本质新增圆环、微分和迭代等 5 张双语图 / Five bilingual diagrams on rings, differentials and iteration in Essence of Calculus",
+        "href": "/books/3b1b-essence-of-calculus/",
+        "kind": "修订 / Revised"
+      },
+      {
+        "title": "线性代数的本质新增 8 张双语图，串联向量、矩阵与面积 / Eight bilingual diagrams connect vectors, matrices and area in Essence of Linear Algebra",
+        "href": "/books/3b1b-essence-of-linear-algebra/",
+        "kind": "修订 / Revised"
+      },
+      {
+        "title": "MIT 离散应用数学新增握手、条件概率、容斥与生成函数等 5 张双语图 / Five bilingual figures in MIT Discrete Applied Mathematics cover handshakes, conditioning, inclusion–exclusion and generating functions",
+        "href": "/books/mit-discrete-applied-mathematics/",
+        "kind": "修订 / Revised"
+      },
+      {
+        "title": "MIT 线性代数新增从方程组到对角化的 6 张双语图 / Six bilingual figures in MIT Linear Algebra trace systems of equations through diagonalization",
+        "href": "/books/mit-linear-algebra/",
+        "kind": "修订 / Revised"
+      },
+      {
+        "title": "C++ 期末复习补充背包顺序对照，重绘回文、技能筛选、递归拆分和右移步骤 / C++ exam review compares knapsack passes and revises palindrome, bitmask, recursion and rotation diagrams",
+        "href": "/books/campus-cpp-programming/23-oj-final-review-02/",
+        "kind": "修订 / Revised"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-30",
     "version": "1.30.0",
     "features": [
       {

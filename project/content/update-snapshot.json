@@ -9,7 +9,7 @@
   },
   "campus-cpp-programming/03-control-flow": {
     "title": "流程控制",
-    "hash": "4a442236aff527a14c1155fda225e26636bd45a9908ca8b1a0e169092aab0a16"
+    "hash": "9d1bd7d11d6b00be9cf45b9272b59241d45a71a87df9911546b3d69fccf81904"
   },
   "campus-cpp-programming/04-functions": {
     "title": "函数",
@@ -17,7 +17,7 @@
   },
   "campus-cpp-programming/05-pointers": {
     "title": "指针",
-    "hash": "e5dfded12c173bf9809231e0b6518fa71da7c2e2ae2454747dc048352cfef01f"
+    "hash": "8629974c9fedf5260341f9942a5864e28e168d1efd1cd4771fc3e927ae012d4a"
   },
   "campus-cpp-programming/06-bitwise-operations-and-structures": {
     "title": "位运算与结构",
@@ -93,11 +93,11 @@
   },
   "campus-cpp-programming/23-oj-final-review-02": {
     "title": "期末复习题 2（回文数、链表、位运算与动态规划）",
-    "hash": "71d73920ff1658d70e6be83c8b7c7f8e20e365755548a5fc27e24a51cf5533d1"
+    "hash": "9f60caa87232e79f0fd8d50260e685cf9762eefb18b97e65a03ab478e4b9ac86"
   },
   "campus-cpp-programming/24-oj-final-exam-02": {
     "title": "期末第二次考试复盘（温度、字符、矩阵、进制、位运算与区间合并）",
-    "hash": "31a8d0eccaa4e80dc0bd4136440fcef432434bd0f5a5836acf7ef532baa45cda"
+    "hash": "ff901a274132b176503739bf659a4a6b2d424d42bfbbc2f3b15d6de61a691e97"
   },
   "campus-cpp-programming/final-a-2023-2024": {
     "title": "2023–2024 学年第一学期期末 A 卷",
@@ -109,7 +109,7 @@
   },
   "campus-basic-physics/01-kinematics": {
     "title": "质点运动学",
-    "hash": "f3bcb77e080d02260007cbd31cedd415de83c3eafdbd11d1a0868911461038dd"
+    "hash": "396c2c1fb717488ce93ed71f967f6de89dd29ff9f44aa2ed4e7c75b12989e3b5"
   },
   "campus-basic-physics/02-newtonian-dynamics": {
     "title": "牛顿运动定律与质点动力学",
@@ -121,7 +121,7 @@
   },
   "campus-basic-physics/04-work-and-energy": {
     "title": "功与能",
-    "hash": "87479306e98a7ee0671a913b2e70083920f960023b01527e732c437c7fc4dffc"
+    "hash": "4e0cf65e5e110f317720302121e5573c3f1d25c949006f6fa125389d930f4a77"
   },
   "campus-basic-physics/05-rigid-body-mechanics": {
     "title": "刚体力学",
@@ -149,11 +149,11 @@
   },
   "campus-basic-physics/23-diffraction": {
     "title": "光的衍射",
-    "hash": "ce2c983aa4bdcd9af6c1b8438b6d4b91e1e26c2aa902db913d45ec4e2fac0e30"
+    "hash": "3f89054d6520b156415fa3099e016e9b3a6a6dacb125a3ef0ff3b52baf6201e0"
   },
   "campus-basic-physics/24-polarization": {
     "title": "光的偏振",
-    "hash": "40799ebc3504ea2792d39fcab119e8aeb810f188de0a30afc85005a53e85ec68"
+    "hash": "a9552bec6861fa4fdacab8f2bdcf6d57682e1025807cded9c2800ce429473939"
   },
   "campus-basic-physics/homework-01": {
     "title": "第 1 次作业（质点运动学）",
@@ -213,7 +213,7 @@
   },
   "campus-discrete-mathematics/01-propositional-logic": {
     "title": "命题逻辑",
-    "hash": "e2fbf7b4dc4b610d451fc0907eda721e124764f1e44ee4f133c605a9eff4ce9c"
+    "hash": "936659234eb74ca92d242a1b01b8fbe41bb6acb3a5f99aac33717c78236cade7"
   },
   "campus-discrete-mathematics/02-predicate-logic": {
     "title": "谓词逻辑",
@@ -225,7 +225,7 @@
   },
   "campus-discrete-mathematics/04-relations-and-functions": {
     "title": "关系和函数",
-    "hash": "318f21746b770a0009ce6b5bce58ea52b7876b68a1ea1c86170cef7e635cf685"
+    "hash": "0dea04b30da32a46016ae90e22ca83772d8d96ed058e22d12cf40eee5231d5a9"
   },
   "campus-discrete-mathematics/07-graph-theory": {
     "title": "图论",
@@ -297,7 +297,7 @@
   },
   "campus-linear-algebra-analytic-geometry/3-2-dot-cross-and-mixed-products": {
     "title": "3.2 向量的内积、外积及混合积",
-    "hash": "c7a920ad4b0fef4a2ed0f4ef714322a50ac5c170f08a91c897bd0b2e2ca4303b"
+    "hash": "04bf575e3bbf9ef28c5d5ce2f965852c8ec2ef2cb37ef37d46970492d8c3810c"
   },
   "campus-linear-algebra-analytic-geometry/3-3-planes-in-space": {
     "title": "3.3 空间平面及其方程",
@@ -309,7 +309,7 @@
   },
   "campus-linear-algebra-analytic-geometry/4-1-elimination-method": {
     "title": "4.1 消元法",
-    "hash": "d3262d7ec3fbbf827670b3019726443bb894d3bd0dfcfd9442fe1445897680bb"
+    "hash": "660eda674783bf9f2572ee2e2738b0dbd2413f43a0812746ece4222ff603726c"
   },
   "campus-linear-algebra-analytic-geometry/4-2-n-dimensional-vectors": {
     "title": "4.2 n维向量",
@@ -321,7 +321,7 @@
   },
   "campus-linear-algebra-analytic-geometry/4-4-bases-and-coordinates": {
     "title": "4.4 Rⁿ的基、向量在基下的坐标",
-    "hash": "22ccab07fa87dd0f69774f794e075aaded2e7ac55e272629923ad1be95d4a52f"
+    "hash": "2fb76b53c52f07affd0eac65a84d966c50ba564514908026f0626f98ec913743"
   },
   "campus-linear-algebra-analytic-geometry/4-5-rank-of-a-vector-set": {
     "title": "4.5 向量组的秩",
@@ -349,7 +349,7 @@
   },
   "campus-linear-algebra-analytic-geometry/6-2-positive-definite-quadratic-forms": {
     "title": "6.2 正定实二次型",
-    "hash": "7f1f5be1af29789559a4e4da611259eb24be04a7591a67e08d1e896e33949882"
+    "hash": "21b0ed79feedcad15b6cbd97e32d7a9ee3ce948e07ebd6bf604ffeb01e6be419"
   },
   "campus-linear-algebra-analytic-geometry/6-3-surfaces-and-their-equations": {
     "title": "6.3 曲面及其方程",
@@ -357,7 +357,7 @@
   },
   "campus-linear-algebra-analytic-geometry/6-4-quadric-surfaces": {
     "title": "6.4 二次曲面",
-    "hash": "772b2439449114164cd7296dad240a3a331149454099e42e2a287fb9ccb4f3f2"
+    "hash": "26bb8b8f5f0f69603087834c036997cad88a6ccf8b9af55ddd6103fffd5e729c"
   },
   "campus-linear-algebra-analytic-geometry/exercise-slides": {
     "title": "课件习题",
@@ -441,7 +441,7 @@
   },
   "campus-mathematical-analysis/04-sequences-and-limits": {
     "title": "数列与数列极限",
-    "hash": "fd44dac2509bd12e58e84033ed9fb5fea1d9047acd9bd99a4e91177a1d9e5eb2"
+    "hash": "579807a3975b1b17bf14b8fc2770e5cd0e9da9b0de725c9bc8923651d502c189"
   },
   "campus-mathematical-analysis/05-completeness-of-real-numbers": {
     "title": "实数基本定理",
@@ -449,7 +449,7 @@
   },
   "campus-mathematical-analysis/06-limits-of-functions": {
     "title": "函数极限",
-    "hash": "056813af62f3466efbe2f5091c2e169e4f0952511fd80684d19d45b0341cc7cd"
+    "hash": "de90a39f3e9ea26bf6067eb6cfc3324c2f82a97ef9f37a95358723564655d92c"
   },
   "campus-mathematical-analysis/07-continuity-and-discontinuity": {
     "title": "连续与间断",
@@ -457,7 +457,7 @@
   },
   "campus-mathematical-analysis/08-properties-of-continuous-functions-on-closed-intervals": {
     "title": "闭区间上连续函数的性质",
-    "hash": "5509f411ca9b712955489f2f20774ed8730500ab9ffd2eada4036edb701a92b4"
+    "hash": "b2538dbcbfb84c90fb9e4bf42479dc965e9a1da2309610e21455a1d91e121b58"
   },
   "campus-mathematical-analysis/09-orders-of-infinitesimals": {
     "title": "无穷小量与无穷大量的阶",
@@ -469,7 +469,7 @@
   },
   "campus-mathematical-analysis/11-derivatives-and-differentiation-rules": {
     "title": "导数概念与求导法则",
-    "hash": "f9eb8bb1d014300ef2e4f447781a0176bd66deaa1595529ac0879d6aabe674f4"
+    "hash": "eabb232f371ccc9161d042415068d6665bf9a8073dbcbe4ad0a2244446133cbf"
   },
   "campus-mathematical-analysis/12-derivatives-and-differentials": {
     "title": "导数和微分",
@@ -485,7 +485,7 @@
   },
   "campus-mathematical-analysis/15-mean-value-theorems-and-lhopital": {
     "title": "微分中值定理与洛必达法则",
-    "hash": "889e9baceda5c54cd00564945e027092a815fe277060ca26f9f4232db626b5ab"
+    "hash": "9f830dd13c4fd0f2543eb07a8c3f01918bfa8d2db4e42b685db2eee01e0f434f"
   },
   "campus-mathematical-analysis/16-taylor-theorem-with-peano-remainder": {
     "title": "带佩亚诺余项的泰勒定理",
@@ -513,7 +513,7 @@
   },
   "campus-mathematical-analysis/22-newton-iteration": {
     "title": "牛顿迭代法",
-    "hash": "74f29721cbf644d097047d830479cd944b31402418a71e66aad1f753094f5373"
+    "hash": "82d8984c2e1445922bf2be0a5584e2bb4fafc41db1e393f94c4217089a866813"
   },
   "campus-mathematical-analysis/23-indefinite-integrals": {
     "title": "不定积分",
@@ -525,7 +525,7 @@
   },
   "campus-mathematical-analysis/25-fundamental-theorem-of-calculus": {
     "title": "定积分的计算与微积分基本定理",
-    "hash": "ee5d80f37e893464c10ec133cb6c7e378d1aa45ca95a2f1e2a3899c92a9a5134"
+    "hash": "c62f07c40a6b351d3f8636ef3b6b643760ad0449a14099ce2ed4e11e40d51855"
   },
   "campus-mathematical-analysis/26-improper-integrals": {
     "title": "反常积分",
@@ -937,23 +937,23 @@
   },
   "python-math-modeling/01-python-basics": {
     "title": "Python语言快速入门",
-    "hash": "ea4fec9b120efcb575f1839e9115e3e14b887683adba89e71cf043f19c4b53bb"
+    "hash": "4569966176a1da8fe4eb0ad4ea9cc0cabb4400b78f4a1265a4aa4101359cbc89"
   },
   "python-math-modeling/02-data-processing-and-visualization": {
     "title": "数据处理与可视化",
-    "hash": "0c660b1a3d0c9749b542d38354304700a30af33c5f1fa92f6d336f190e42d98c"
+    "hash": "4e2680a31a3b36e6d20d692ef48a4dea9dfb517568cff4a8a656099d07ecdcb0"
   },
   "python-math-modeling/03-calculus-and-linear-algebra": {
     "title": "Python在高等数学和线性代数中的应用",
-    "hash": "46cc2159651df20e6c73f385bab033aa3dd96276f4bef4dfacd3adf40137e2a2"
+    "hash": "32a8bec4e2f4bc168a148399631420e848225bcffb32d74c3f9f1f5862ccc904"
   },
   "python-math-modeling/04-probability-and-statistics": {
     "title": "概率论与数理统计",
-    "hash": "87a97ebb73b7dad958d5a58e7a77b3e909b66e4cbab5bd7eed6344a8c41f8893"
+    "hash": "57de9933b800dc987ce109ae05a5702e6fe2f439763d14209dd9e174d6f8f36b"
   },
   "python-math-modeling/05-linear-programming": {
     "title": "线性规划",
-    "hash": "61f3beab71d9d2616d401559bd7b4ad1f5cad365d64bce77be8970764ab69187"
+    "hash": "2fc48b62b140e49726be40e40e309ed2c9704997dc29a735ad32294f5ccc4f48"
   },
   "python-math-modeling/06-integer-and-nonlinear-programming": {
     "title": "整数规划与非线性规划",
@@ -961,15 +961,15 @@
   },
   "python-math-modeling/07-interpolation-and-fitting": {
     "title": "插值与拟合",
-    "hash": "cb70b796d83886be99d09f9e279f251a19329f9ccd98a3b65825bb7012934752"
+    "hash": "4187e83b3a794bf9c965be9d1e58e17bab2d2e5a062263ebb6490f473ada40b9"
   },
   "python-math-modeling/08-differential-equation-models": {
     "title": "微分方程模型",
-    "hash": "caf16fb5fcdb73fee7dd05e4f39716a254111bbd1245f75cfc4e05f939096622"
+    "hash": "284b46dbbfdb228b05cd398d26d247a7a66c94a393024a5b85d981e912e23a14"
   },
   "python-math-modeling/09-multicriteria-evaluation": {
     "title": "综合评价方法",
-    "hash": "aefa091985d158ff110c21bfa5c624a6a05711fbb48efa7ac689e8f78611cdbd"
+    "hash": "fc73f9572046b72c000fc41e6ebf22d3ef9adb150824922920483b566804290f"
   },
   "python-math-modeling/10-graph-models": {
     "title": "图论模型",
@@ -977,23 +977,23 @@
   },
   "python-math-modeling/11-multivariate-analysis": {
     "title": "多元分析",
-    "hash": "5134a8b53bb9ecd6628a7785c3c120543272793696d4ba5e0b1d104d2df3be9b"
+    "hash": "149aad58744c3ed86e550e4d6e32ef231165f93533034025e808ad58fa5673dd"
   },
   "python-math-modeling/12-regression-analysis": {
     "title": "回归分析",
-    "hash": "a126b422de25c14464aee56594f59b24bf9a9f43d574156f410df783816f9b1e"
+    "hash": "043b8516e89e9b5848241cafd9eb931e543b48cfa91a35cca493c84812488b37"
   },
   "python-math-modeling/13-difference-equation-models": {
     "title": "差分方程模型",
-    "hash": "1bf8c75a5f372eebedc597a45ee408eb58cc6abb81e9d5cc533a9efc3064ce91"
+    "hash": "95937fa1c184c56f4854d76f16a1b18c4aadfffa21222972dccf9d7b1dbc6c61"
   },
   "python-math-modeling/14-fuzzy-mathematics": {
     "title": "模糊数学",
-    "hash": "634d407a64375ce141fe6254c93522167c4fa97033c2a92f427e1bc7bb2487c0"
+    "hash": "9c9b441093697f93e8f37373fc7f6193ee0cfa8cd0fb640e934174382e9b7265"
   },
   "python-math-modeling/15-grey-system-forecasting": {
     "title": "灰色系统预测",
-    "hash": "0ed4450faa30a88ac08bf2393c65b106480986f256d167ac29af82bbabef21fd"
+    "hash": "386e9779eefbf23240e11a1295c23d8c45682b3d1e03928165cabadd284b01c8"
   },
   "python-math-modeling/16-monte-carlo-simulation": {
     "title": "Monte Carlo模拟",
@@ -1001,11 +1001,11 @@
   },
   "python-math-modeling/17-intelligent-algorithms": {
     "title": "智能算法",
-    "hash": "592a3b32348cafd77b8c40fd383964e13bfe12c6e41688211e89b4c91cc34ed6"
+    "hash": "4b72911972553dfed57e2a93973363d78209638dc911e046445ce69ba07b45b1"
   },
   "python-math-modeling/18-time-series-analysis": {
     "title": "时间序列分析",
-    "hash": "2055ad215a2160f96cc0f7d8ca5d6f193d56f409be1b1216b6f7fb66e6598b75"
+    "hash": "c83e69ff79a71fdab694431cc85cc837b8ab331cf4ee1ffe3fdd4d5005506af9"
   },
   "python-math-modeling/19-support-vector-machines": {
     "title": "支持向量机",
@@ -1013,11 +1013,11 @@
   },
   "python-math-modeling/20-digital-image-processing": {
     "title": "数字图像处理",
-    "hash": "5fde58eb420eabd73ecd68b89da9bbdf135786e7def22b566c58381af39bb2f1"
+    "hash": "0223929918a86c1a15200b826b5b7f9ddcf14ad08ab89b1d2d341cb5dfbf9497"
   },
   "3b1b-essence-of-calculus/01-essence-of-calculus": {
     "title": "微积分的本质：从一个圆出发",
-    "hash": "6733922b90c3598b3223742143c26aecd9f6490d28fbf3475afd90eeecae62b3"
+    "hash": "d0e99e0fc08015c9a052e57ab5a8271cedcf4cf3b031e9f09f3edbdea426b0b0"
   },
   "3b1b-essence-of-calculus/02-paradox-of-the-derivative": {
     "title": "导数的悖论：瞬时速度并不存在",
@@ -1025,7 +1025,7 @@
   },
   "3b1b-essence-of-calculus/03-derivative-formulas-through-geometry": {
     "title": "用几何看懂求导公式",
-    "hash": "fc9ecad5c4593ec186b272f4c8c7658ecf4398da8c4339e4e5fea90d0cd3e3b4"
+    "hash": "bbd556261167a516990bf63e3ed7e9c0fc2e26af462479479b08d9dcfd27bc47"
   },
   "3b1b-essence-of-calculus/04-chain-rule-and-product-rule": {
     "title": "链式法则与乘积法则：三条数轴和一个可调的矩形",
@@ -1033,7 +1033,7 @@
   },
   "3b1b-essence-of-calculus/05-eulers-number-e": {
     "title": "e 为什么特殊：让导数等于自己",
-    "hash": "a937ea06458601b5758e607ef6596bf0be24c02d46b2df7ff2071699ba83937c"
+    "hash": "f991551805afa5803158e9c154887aea0252bd0771a4d9e098d690edd6e7dedb"
   },
   "3b1b-essence-of-calculus/06-implicit-differentiation": {
     "title": "隐函数求导：为什么可以对两边同时求导",
@@ -1049,11 +1049,11 @@
   },
   "3b1b-essence-of-calculus/09-average-value-and-slope": {
     "title": "平均值与斜率：为什么面积除以宽度",
-    "hash": "574eb54e10dcb8d6a770bbc7d09c06fe51b1ea8d98fad7909288be392e9c0278"
+    "hash": "89b786f38d80c889b6650a5f127687841d0f565e2225aed2ebea98046893b01d"
   },
   "3b1b-essence-of-calculus/10-higher-order-derivatives": {
     "title": "高阶导数：斜率本身也在变",
-    "hash": "d8227d37e89c7a76d4e1c1d55c5f709b311ab46447faf007d83d15f8fea75310"
+    "hash": "cac127e30c4eca47f9087dd3d752123242cbad77073378dc012eccae9102da00"
   },
   "3b1b-essence-of-calculus/11-taylor-series": {
     "title": "泰勒级数：用多项式模仿一条曲线",
@@ -1061,15 +1061,15 @@
   },
   "3b1b-essence-of-calculus/12-transformational-view-of-derivatives": {
     "title": "另一种看导数的方式：局部的伸缩率",
-    "hash": "ccc4cc9a4bf1834bf156def7258413bc4614bcad820441d85e2a08f2b42acaef"
+    "hash": "2f81a2d8efa05b05a2adcb43cb220d18c968598a8af11390a4c3c2c29f9833c5"
   },
   "3b1b-essence-of-linear-algebra/01-vectors": {
     "title": "向量：箭头与数字列表是同一件事",
-    "hash": "4176481bbc09a30ad4eff7e66286f588a50f97c3e7db698e28ecb25118fe460d"
+    "hash": "c06736100444e16f0f7515905503fbeb106a59a0cda5995d436c5daae9ea16da"
   },
   "3b1b-essence-of-linear-algebra/02-span-and-basis": {
     "title": "线性组合、张成与基：坐标到底在缩放什么",
-    "hash": "0802f13a5b54e5492da8436926785eeada45c5325dfad5ba77f42274bfddb302"
+    "hash": "bb2d921d2d87c02c020e9e6293de2ff32f09cb2685879cf0aa44b6675607a6e6"
   },
   "3b1b-essence-of-linear-algebra/03-linear-transformations": {
     "title": "线性变换与矩阵：只要盯住两个基向量",
@@ -1077,31 +1077,31 @@
   },
   "3b1b-essence-of-linear-algebra/04-matrix-multiplication": {
     "title": "矩阵乘法就是变换的复合",
-    "hash": "d564fbd37f0f0e9de529a101ec7941d764446ce452231d137f5585537bdad7af"
+    "hash": "d5efde3e4db8ee72f0939427252479ca7ab02f830c7bcfd4dcc26471b60cbf1d"
   },
   "3b1b-essence-of-linear-algebra/05-3d-transformations": {
     "title": "三维线性变换：九个数字就够了",
-    "hash": "58b0a5b2279dc238baa130a6e489437a20797188f180fe0ccae683a67669f20c"
+    "hash": "2988444a896d90b728b471479ff908ffd7bfa9f0ad36cb9c7a3aac3f79df924a"
   },
   "3b1b-essence-of-linear-algebra/06-determinant": {
     "title": "行列式：空间被拉伸了多少倍",
-    "hash": "a3ebb8daf6e1ac080e15fd2baa57ce907e654e24548c396f1a59a86a6728f746"
+    "hash": "710623bfc96db4f3724878bfa59c918b115d45a6029106ff4a23b49779d46279"
   },
   "3b1b-essence-of-linear-algebra/07-inverse-column-null-space": {
     "title": "逆矩阵、列空间与零空间：把方程组看成几何问题",
-    "hash": "cf55b07b389306cce48f5594d587b63e88fb7b01777fd865094cb84ad5816bae"
+    "hash": "a3127c9cbe6d12e999e7f9c07d4d678d7eba145e80c5832552fdee675d38f2c8"
   },
   "3b1b-essence-of-linear-algebra/08-nonsquare-matrices": {
     "title": "非方阵：不同维度之间的变换",
-    "hash": "74f28d876d98d9cccd502ccd50128ee4bb2d29503d9956c84f756dc47d063702"
+    "hash": "4534bc0fe2dbf1bdf23528011d5795da8bb387052d8fd00c7b0aad0ef6488aa5"
   },
   "3b1b-essence-of-linear-algebra/09-dot-products-and-duality": {
     "title": "点积与对偶：一个向量其实就是一次投影",
-    "hash": "c65418e10c413c4662b0b8889957414d31d4b28b5babe8175ce520ffd4f95020"
+    "hash": "6a55d4a75328dd016bec9f83e6725514601a724587bfd44048771f33788c7039"
   },
   "3b1b-essence-of-linear-algebra/10-cross-products": {
     "title": "叉积：有向面积与右手定则",
-    "hash": "7ed4a829eed379d1494f55c6578d2c81938f567500e5fd3f619ecafce18ae2a4"
+    "hash": "d33bac403b27473cc6a2e62e9f8ad2502d5a32befb0a835cb5014778ef63bf6b"
   },
   "3b1b-essence-of-linear-algebra/11-cross-products-duality": {
     "title": "叉积的对偶解释：那个奇怪算法为什么成立",
@@ -1109,11 +1109,11 @@
   },
   "3b1b-essence-of-linear-algebra/12-cramers-rule": {
     "title": "克拉默法则：把坐标看成面积",
-    "hash": "4d1352e1f206bc67137188002aa9a5d5a75038588b4ee01f9560c04661442091"
+    "hash": "497656a4a3eb78be9135b96d2c6b8cb40e5d836480ab506a0de86fe2fe9a8250"
   },
   "3b1b-essence-of-linear-algebra/13-change-of-basis": {
     "title": "基变换：同一件事，换一种说法",
-    "hash": "efe6e63f7fa5710dc1b94169b75100ee2e52027c0aa96948fd6b48eeac218190"
+    "hash": "8316ff277e1f5634e61ce4006b3cddf22deda325ac7610c95470da0bba7db06d"
   },
   "3b1b-essence-of-linear-algebra/14-eigenvectors-and-eigenvalues": {
     "title": "特征向量与特征值：变换中不转向的方向",
@@ -1153,11 +1153,11 @@
   },
   "3b1b-differential-equations/01-differential-equations-tour": {
     "title": "微分方程：描述变化的语言",
-    "hash": "f11e0e98064e7dc46f5ce7c95976702d496555ecabbf976fdea570246723b2fe"
+    "hash": "691cf53974e8e4e79c0a8d971ed016f50b883a8d37cc0562775932451ced7b5c"
   },
   "3b1b-differential-equations/02-heat-equation": {
     "title": "热方程：一个偏微分方程是怎么长出来的",
-    "hash": "0d7ae0ab9b9d541faa5fad9e40667a379264d9f1d7913d861f943619066cbfec"
+    "hash": "36ef48b5e538317092e70bc9cd59615bd93e6c4568074a950b606ec4ba175ca9"
   },
   "3b1b-differential-equations/03-solving-heat-equation": {
     "title": "解热方程：正弦波为什么这么听话",
@@ -1213,7 +1213,7 @@
   },
   "mit-game-theory/08-backward-induction": {
     "title": "逆向归纳：为什么纳什均衡允许「未到达处的错误」",
-    "hash": "d0f1c1d3f38b68945c7da21399c5864ecf63ff25187f9e03c05118ebe42cc847"
+    "hash": "d06c7d0c2748c2a79a8858c271288a43ca25f1aad213056ea6d3b139b3ef4ecf"
   },
   "mit-game-theory/09-negotiation": {
     "title": "谈判：交替报价、和解门槛与先出价的价值",
@@ -1285,15 +1285,15 @@
   },
   "mit-discrete-applied-mathematics/01-pigeonhole-principle": {
     "title": "鸽巢原理：抽屉、碰撞与证明的写法",
-    "hash": "4c46890c30e6d0a6be91e81ad0a7fdaa95958e12affc81d8a31231702e1031d0"
+    "hash": "25af37f92c8ff0f7630ffaa6a5a71303e83248bd682bb4458b3ce4bd1b5ac49b"
   },
   "mit-discrete-applied-mathematics/02-independence-conditioning": {
     "title": "条件概率、独立性与期望：从贝叶斯到骰子悖论",
-    "hash": "854585db5ac06960383e39267ae2efdaaced89dd1eff63dcb3809c07f4a1f6f6"
+    "hash": "011352d5fa598781dc5a07a941bc75e4cb256b315f6fe92962e499744ac629db"
   },
   "mit-discrete-applied-mathematics/03-inclusion-exclusion": {
     "title": "容斥原理：从错排到 1/e",
-    "hash": "836a0c1bfc394099403fb432e88dbd741f8fcffbbc9c4efa0bfbe8c285c4b2df"
+    "hash": "0ebe7a44cb188439de6f77dc70d26bcfb4abded99055cb81f01c0fd729b68a6e"
   },
   "mit-discrete-applied-mathematics/04-counting-catalan": {
     "title": "计数：二项式系数、双射与卡特兰数",
@@ -1301,11 +1301,11 @@
   },
   "mit-discrete-applied-mathematics/05-generating-functions": {
     "title": "生成函数：从凯莱树定理到求和的机械化",
-    "hash": "3cff0e549d056b04e74623f77393c58185020d767cf664269e19ae49fb22f002"
+    "hash": "d1f13483814af5d835cdade7bf9b49627924ca31b4d953580c3faccd149d4acf"
   },
   "mit-discrete-applied-mathematics/06-fibonacci-generating-functions": {
     "title": "生成函数、Fibonacci 数与 Pascal 三角形",
-    "hash": "6b28e99f0c611e268c0af7589a48528fe3ace5cafa78a48a39f2e49393280513"
+    "hash": "9072bf22a329eb931bd97211c1185808f003814ded9df86952d16b5254b911de"
   },
   "mit-discrete-applied-mathematics/07-catalan-generating-function": {
     "title": "Catalan 数的生成函数",
@@ -1329,7 +1329,7 @@
   },
   "mit-discrete-applied-mathematics/12-linear-programming": {
     "title": "线性规划入门：建模、标准形与对偶",
-    "hash": "718f2257906353695caa28de5954da10ba90727ba5ac75dfed7e0040dd1e996f"
+    "hash": "bd51046aa3fff62d1ab849386533b4fb494cd516bfc7caa7dee054217e2206b7"
   },
   "mit-discrete-applied-mathematics/13-duality-complementary-slackness": {
     "title": "一般线性规划的对偶与互补松弛",
@@ -1429,7 +1429,7 @@
   },
   "mit-real-analysis/17-mean-value-taylor": {
     "title": "Rolle、中值定理与 Taylor 展开：把导数变成估计",
-    "hash": "22328ec5ef7407e6d05f696899f6e10658a44ac42d00c798bc89554f4ac1eeb6"
+    "hash": "667b1fed69075934d3c2e50d2a6d274ffb3c6fa71d819da274267bcfe1e9b389"
   },
   "mit-real-analysis/18-taylor-riemann": {
     "title": "Taylor 余项与 Riemann 积分：从近似到面积",
@@ -1441,7 +1441,7 @@
   },
   "mit-real-analysis/20-fundamental-theorem": {
     "title": "微积分基本定理：把积分变成求原函数",
-    "hash": "4518a65909190372edd3e0878300df852a7041d496c282e5866769dfba20327e"
+    "hash": "7f151a9dda8d5ed6967b7a8e7717c1f44cabdb3f876edff0721be7f96eb08530"
   },
   "mit-real-analysis/21-uniform-convergence": {
     "title": "弧长、逐点收敛与一致收敛",
@@ -1545,11 +1545,11 @@
   },
   "mit-linear-algebra/01-geometry-of-equations": {
     "title": "线性方程组的三种视角：行、列与矩阵",
-    "hash": "0b8d857a58504eed2d0b4a384bd31a33b655a5f6e779745ea38a9cbc13f92975"
+    "hash": "3ddb65b91de3a940c0074a6408675493f59d39f5435072c7517a8901257ee9e7"
   },
   "mit-linear-algebra/02-elimination": {
     "title": "消元法：从方程组到上三角矩阵",
-    "hash": "4f5f75919b9f8dbe5fa3967a4cb474ce379c2821eafe7e131876b8a05d78e488"
+    "hash": "c082160d94f4b44862ac9d7dc5106a527f5fdefcd1a786c1740bff9fa9c859e5"
   },
   "mit-linear-algebra/03-multiplication-and-inverses": {
     "title": "矩阵乘法与逆矩阵：五种算法与 Gauss-Jordan",
@@ -1557,7 +1557,7 @@
   },
   "mit-linear-algebra/04-lu-factorization": {
     "title": "A = LU：把消元写成一次分解",
-    "hash": "7e9a286984f0ab5df6ec45e8fb696280326f07053692adfb3904f170fb23e445"
+    "hash": "770e5d93dcf169f5f6cad7269bdfa1122d7f37c62270df64474a9c03795e6e7c"
   },
   "mit-linear-algebra/05-transposes-permutations-spaces": {
     "title": "转置、排列与向量空间 R^n",
@@ -1565,7 +1565,7 @@
   },
   "mit-linear-algebra/06-column-space-nullspace": {
     "title": "列空间与零空间：矩阵产生的两个子空间",
-    "hash": "622fc411a8bb429e8d9f6948b1aea1dfad84f87d359329226c31ad5132f6a91c"
+    "hash": "98177761c15d8bb56239b8d901bb0f41cc801e1b4a1fb415e4e6a05365e739b9"
   },
   "mit-linear-algebra/07-ax-equals-zero": {
     "title": "解 Ax = 0：主元变量、自由变量与特殊解",
@@ -1577,7 +1577,7 @@
   },
   "mit-linear-algebra/09-independence-basis-dimension": {
     "title": "线性无关、基与维数",
-    "hash": "66542041113bc9c200af1294689002e6b5f9aeebb42729a707ab3ea8a5178efe"
+    "hash": "f934d84ccd6558a0a98dbc883687738d0cd2d8446d18bbc7215efc7091489430"
   },
   "mit-linear-algebra/10-four-fundamental-subspaces": {
     "title": "四个基本子空间",
@@ -1597,7 +1597,7 @@
   },
   "mit-linear-algebra/14-orthogonality": {
     "title": "正交向量与正交子空间",
-    "hash": "5384bfe9ee72ec91a5014cf1c9a6570ee62520bf8ca8504f40e2d0f929daedde"
+    "hash": "8c7bc3a3f11f78d763d5597120bbf9b4ad2cb205cc66f0abbcab72f382ea975c"
   },
   "mit-linear-algebra/15-projections": {
     "title": "投影到子空间",
@@ -1605,7 +1605,7 @@
   },
   "mit-linear-algebra/16-least-squares": {
     "title": "投影矩阵与最小二乘",
-    "hash": "9d1148e6e9fd58a6246459476c7c3e0142901cc2e6be264b5dfb927d770b10de"
+    "hash": "a22cdc0b97352a0a9b1660f9eaeee1578ef924af62a6720759a73fa54c9e49c4"
   },
   "mit-linear-algebra/17-gram-schmidt": {
     "title": "正交矩阵与 Gram-Schmidt",
@@ -1629,7 +1629,7 @@
   },
   "mit-linear-algebra/22-diagonalization": {
     "title": "对角化与矩阵的幂：把演化拆成互不干扰的方向",
-    "hash": "ccd67b2210a23eb800945e75ba354bdc69d821cd0f432c5ec476af4c0832e493"
+    "hash": "5e82f33c116fff3d9db73da9cab12c904ff3d2f217665540058b4036ea67d65b"
   },
   "mit-linear-algebra/23-differential-equations": {
     "title": "微分方程与矩阵指数 e^{At}",
@@ -1669,7 +1669,7 @@
   },
   "mit-linear-algebra/31-change-of-basis": {
     "title": "换基与图像压缩：好基的三个标准",
-    "hash": "b9d3d27c73306f984efa50b3d207cebbcc123b5617b6ec00e47ea498a3a98e6a"
+    "hash": "c994b38db7719b2a66a1f576520d41be89e7cc62a17ce53e2803347124a79748"
   },
   "mit-linear-algebra/32-quiz-3-review": {
     "title": "第三次测验复习：按题型整理的特征值专题",

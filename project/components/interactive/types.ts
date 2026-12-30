@@ -12,6 +12,8 @@ export interface SceneSnapshot {
   takeaway: string;
   rows?: string[][];
   alt?: string;
+  precedingImage?: boolean;
+  minHeights?: readonly number[];
   jobs?: import("./scenes/knapsack-order-model").Job[];
   comparison?: import("./scenes/knapsack-order-model").Comparison;
 }

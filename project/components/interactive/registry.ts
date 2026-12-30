@@ -4,30 +4,163 @@ import { sceneLoaders } from "./scene-loaders";
 import { lazy } from "react";
 import type { SceneDefinition } from "./types";
 const EpsilonNCompareScene = lazy(sceneLoaders["epsilon-n-compare"]);
-const TaylorApproxScene = lazy(() => import("./scenes/taylor-approx").then(module => ({ default: module.TaylorApproxScene })));
-const LinearTransformScene = lazy(() => import("./scenes/linear-transform").then(module => ({ default: module.LinearTransformScene })));
-const ShmPhasorScene = lazy(() => import("./scenes/shm-phasor").then(module => ({ default: module.ShmPhasorScene })));
-const StandingWaveScene = lazy(() => import("./scenes/standing-wave").then(module => ({ default: module.StandingWaveScene })));
-const DijkstraStepScene = lazy(() => import("./scenes/dijkstra-step").then(module => ({ default: module.DijkstraStepScene })));
-const RecursionStackScene = lazy(() => import("./scenes/recursion-stack").then(module => ({ default: module.RecursionStackScene })));
-const LinkedListInsertScene = lazy(() => import("./scenes/linked-list-insert").then(module => ({ default: module.LinkedListInsertScene })));
-const QuadraticPrincipalAxesScene = lazy(() => import("./scenes/quadratic-principal-axes").then(module => ({ default: module.QuadraticPrincipalAxesScene })));
-const EulerHandshakeScene = lazy(() => import("./scenes/euler-handshake").then(module => ({ default: module.EulerHandshakeScene })));
-const RiemannSumIntegralScene = lazy(() => import("./scenes/riemann-sum-integral").then(module => ({ default: module.RiemannSumIntegralScene })));
-const YoungInterferenceScene = lazy(() => import("./scenes/young-interference").then(module => ({ default: module.YoungInterferenceScene })));
+const TaylorApproxScene = lazy(sceneLoaders["taylor-approx"]);
+const LinearTransformScene = lazy(sceneLoaders["linear-transform"]);
+const ShmPhasorScene = lazy(sceneLoaders["shm-phasor"]);
+const StandingWaveScene = lazy(sceneLoaders["standing-wave"]);
+const DijkstraStepScene = lazy(sceneLoaders["dijkstra-step"]);
+const RecursionStackScene = lazy(sceneLoaders["recursion-stack"]);
+const LinkedListInsertScene = lazy(sceneLoaders["linked-list-insert"]);
+const QuadraticPrincipalAxesScene = lazy(sceneLoaders["quadratic-principal-axes"]);
+const EulerHandshakeScene = lazy(sceneLoaders["euler-handshake"]);
+const RiemannSumIntegralScene = lazy(sceneLoaders["riemann-sum-integral"]);
+const YoungInterferenceScene = lazy(sceneLoaders["young-interference"]);
 const OdePhaseFieldScene = lazy(sceneLoaders["ode-phase-field"]);
-const GradientDescentScene = lazy(() => import("./scenes/gradient-descent").then(module => ({ default: module.GradientDescentScene })));
-const NashPayoffMatrixScene = lazy(() => import("./scenes/nash-payoff-matrix").then(module => ({ default: module.NashPayoffMatrixScene })));
-const AttentionWeightsScene = lazy(() => import("./scenes/attention-weights").then(module => ({ default: module.AttentionWeightsScene })));
-const FourierEpicyclesScene = lazy(() => import("./scenes/fourier-epicycles").then(module => ({ default: module.FourierEpicyclesScene })));
+const GradientDescentScene = lazy(sceneLoaders["gradient-descent"]);
+const NashPayoffMatrixScene = lazy(sceneLoaders["nash-payoff-matrix"]);
+const AttentionWeightsScene = lazy(sceneLoaders["attention-weights"]);
+const FourierEpicyclesScene = lazy(sceneLoaders["fourier-epicycles"]);
 const DerivativeSecantScene = lazy(sceneLoaders["derivative-secant"]);
-const SvdGeometryScene = lazy(() => import("./scenes/svd-geometry").then(module => ({ default: module.SvdGeometryScene })));
-const MaxFlowAugmentScene = lazy(() => import("./scenes/max-flow-augment").then(module => ({ default: module.MaxFlowAugmentScene })));
-const HuffmanTreeBuilderScene = lazy(() => import("./scenes/huffman-tree-builder").then(module => ({ default: module.HuffmanTreeBuilderScene })));
-const AgentLoopBudgetScene = lazy(() => import("./scenes/agent-loop-budget").then(module => ({ default: module.AgentLoopBudgetScene })));
-const MonteCarloPiScene = lazy(() => import("./scenes/monte-carlo-pi").then(module => ({ default: module.MonteCarloPiScene })));
+const SvdGeometryScene = lazy(sceneLoaders["svd-geometry"]);
+const MaxFlowAugmentScene = lazy(sceneLoaders["max-flow-augment"]);
+const HuffmanTreeBuilderScene = lazy(sceneLoaders["huffman-tree-builder"]);
+const AgentLoopBudgetScene = lazy(sceneLoaders["agent-loop-budget"]);
+const MonteCarloPiScene = lazy(sceneLoaders["monte-carlo-pi"]);
 
 const BUILTIN_SCENES: readonly SceneDefinition[] = [
+  {
+    id: "array-offset", course: "campus-cpp-programming",
+    title: { zh: "数组与地址", en: "Array offsets" },
+    summary: { zh: "移动指针，辨认末后位置。", en: "Move a pointer up to one past the array." },
+    Component: lazy(sceneLoaders["array-offset"]),
+  },
+  {
+    id: "loop-control", course: "campus-cpp-programming",
+    title: { zh: "循环中的两种跳转", en: "Loop control" },
+    summary: { zh: "对照跳过一轮和退出循环。", en: "Compare skipping an iteration with leaving the loop." },
+    Component: lazy(sceneLoaders["loop-control"]),
+  },
+  {
+    id: "merge-windows", course: "campus-cpp-programming",
+    title: { zh: "相接的窗口", en: "Merging intervals" },
+    summary: { zh: "逐个并入排好序的区间。", en: "Merge sorted intervals in order." },
+    Component: lazy(sceneLoaders["merge-windows"]),
+  },
+  {
+    id: "motion-trace", course: "campus-basic-physics",
+    title: { zh: "位移与路程", en: "Displacement and distance" },
+    summary: { zh: "对照往返运动的两个量。", en: "Trace a round trip." },
+    Component: lazy(sceneLoaders["motion-trace"]),
+  },
+  {
+    id: "work-area", course: "campus-basic-physics",
+    title: { zh: "变力做功", en: "Work under a varying force" },
+    summary: { zh: "比较正功与负功。", en: "Compare positive and negative work." },
+    Component: lazy(sceneLoaders["work-area"]),
+  },
+  {
+    id: "slit-width", course: "campus-basic-physics",
+    title: { zh: "单缝衍射", en: "Single-slit diffraction" },
+    summary: { zh: "改变缝宽，跟踪一级暗纹。", en: "Change slit width and follow the first minimum." },
+    Component: lazy(sceneLoaders["slit-width"]),
+  },
+  {
+    id: "polarizer-angle", course: "campus-basic-physics",
+    title: { zh: "检偏器的角度", en: "Analyser angle" },
+    summary: { zh: "转动检偏器并比较透射光强。", en: "Rotate the analyser and compare intensities." },
+    Component: lazy(sceneLoaders["polarizer-angle"]),
+  },
+  {
+    id: "epsilon-delta", course: "campus-mathematical-analysis",
+    title: { zh: "函数极限的邻域", en: "Limit neighbourhoods" },
+    summary: { zh: "排除中心点后寻找反例。", en: "Look for a counterexample away from the centre." },
+    Component: lazy(sceneLoaders["epsilon-delta"]),
+  },
+  {
+    id: "bisect-bracket", course: "campus-mathematical-analysis",
+    title: { zh: "二分法与连续性", en: "Bisection and continuity" },
+    summary: { zh: "保留端点异号的区间。", en: "Keep a bracket with opposite endpoint signs." },
+    Component: lazy(sceneLoaders["bisect-bracket"]),
+  },
+  {
+    id: "mean-value", course: "campus-mathematical-analysis",
+    courses: ["campus-mathematical-analysis", "3b1b-essence-of-calculus", "mit-real-analysis"],
+    title: { zh: "平行切线与中值定理", en: "Parallel tangents" },
+    summary: { zh: "用切线对照区间平均斜率。", en: "Match a tangent to an average slope." },
+    Component: lazy(sceneLoaders["mean-value"]),
+  },
+  {
+    id: "newton-steps", course: "campus-mathematical-analysis",
+    title: { zh: "牛顿迭代", en: "Newton iteration" },
+    summary: { zh: "沿切线追踪下一次近似。", en: "Follow the tangent to the next iterate." },
+    Component: lazy(sceneLoaders["newton-steps"]),
+  },
+  {
+    id: "area-rate", course: "campus-mathematical-analysis",
+    courses: ["campus-mathematical-analysis", "mit-real-analysis"],
+    title: { zh: "累积量与变化率", en: "Accumulation and rate" },
+    summary: { zh: "移动上限，比较面积与斜率。", en: "Compare signed area with its rate of change." },
+    Component: lazy(sceneLoaders["area-rate"]),
+  },
+  {
+    id: "logic-counterexample", course: "campus-discrete-mathematics",
+    title: { zh: "蕴含式的反例", en: "Implication and its converse" },
+    summary: { zh: "逐行比较命题真值。", en: "Compare truth values row by row." },
+    Component: lazy(sceneLoaders["logic-counterexample"]),
+  },
+  {
+    id: "relation-closure", course: "campus-discrete-mathematics",
+    title: { zh: "传递闭包", en: "Transitive closure" },
+    summary: { zh: "同步追踪关系图和矩阵。", en: "Follow new edges in the graph and matrix." },
+    Component: lazy(sceneLoaders["relation-closure"]),
+  },
+  {
+    id: "row-reduction", course: "campus-linear-algebra-analytic-geometry",
+    courses: ["campus-linear-algebra-analytic-geometry", "mit-linear-algebra"],
+    title: { zh: "主元与行变换", en: "Pivots and elimination" },
+    summary: { zh: "逐步核对消元与换行。", en: "Check each elimination and row swap." },
+    Component: lazy(sceneLoaders["row-reduction"]),
+  },
+  {
+    id: "basis-coordinates", course: "campus-linear-algebra-analytic-geometry",
+    courses: ["campus-linear-algebra-analytic-geometry", "3b1b-essence-of-linear-algebra", "mit-linear-algebra"],
+    title: { zh: "基与坐标", en: "Bases and coordinates" },
+    summary: { zh: "换一组基，重建原向量。", en: "Recover a vector in a different basis." },
+    Component: lazy(sceneLoaders["basis-coordinates"]),
+  },
+  {
+    id: "dot-projection", course: "campus-linear-algebra-analytic-geometry",
+    courses: ["campus-linear-algebra-analytic-geometry", "3b1b-essence-of-linear-algebra"],
+    title: { zh: "数量积与投影", en: "Dot product and projection" },
+    summary: { zh: "比较投影的长度与符号。", en: "Compare projection length and sign." },
+    Component: lazy(sceneLoaders["dot-projection"]),
+  },
+  {
+    id: "quadric-slices", course: "campus-linear-algebra-analytic-geometry",
+    title: { zh: "双曲面的截线", en: "Hyperboloid sections" },
+    summary: { zh: "移动截平面，检查截线的变化。", en: "Move the cutting plane and inspect each section." },
+    Component: lazy(sceneLoaders["quadric-slices"]),
+  },
+  {
+    id: "lp-support", course: "python-math-modeling",
+    courses: ["python-math-modeling", "mit-discrete-applied-mathematics"],
+    title: { zh: "目标直线与最优解", en: "Supporting lines" },
+    summary: { zh: "沿目标方向寻找可行域的支撑线。", en: "Move an objective line over a feasible region." },
+    Component: lazy(sceneLoaders["lp-support"]),
+  },
+  {
+    id: "fit-vs-interpolate", course: "python-math-modeling",
+    title: { zh: "插值与拟合", en: "Interpolation and fitting" },
+    summary: { zh: "改变样本后比较曲线。", en: "Change a sample and compare the curves." },
+    Component: lazy(sceneLoaders["fit-vs-interpolate"]),
+  },
+  {
+    id: "least-squares", course: "python-math-modeling",
+    courses: ["python-math-modeling", "mit-linear-algebra"],
+    title: { zh: "最小二乘与残差", en: "Least squares and residuals" },
+    summary: { zh: "比较竖直残差的平方和。", en: "Compare sums of squared vertical residuals." },
+    Component: lazy(sceneLoaders["least-squares"]),
+  },
   {
     id: "backward-choice", course: "mit-game-theory",
     title: { zh: "从回应倒推报价", en: "Work back to the offer" },

@@ -43,6 +43,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
+        {/* The static exporter may stream the authorized chapter into a hidden
+            React segment. Without JS the route loader cannot swap it in. */}
+        <noscript><style>{`
+          body > div[hidden][id^="S:"]:has(> .shell--reading) { display: block !important; }
+          body:has(> div[hidden][id^="S:"] > .shell--reading) > main > .route-loading { display: none; }
+          .shell--reading .study-action { display: none; }
+          .shell--reading .study-stack { min-height: 0; }
+          .shell--reading .fold-proof-body { grid-template-rows: 1fr; visibility: visible; }
+        `}</style></noscript>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
         <script dangerouslySetInnerHTML={{ __html: bootstrap }} />
       </head>

@@ -913,7 +913,7 @@ export function AgentLoopBudgetScene({ sceneId }: SceneComponentProps) {
         : `T${snapshot.turn} ${snapshot.labelZh}：动态时间戳/工具变更让前缀每轮不同，${formatTokensK(snapshot.inputTokens)} 输入全部未命中 KV 缓存（0%）。上下文 ${formatTokensK(snapshot.contextTokens)}（${snapshot.usagePct.toFixed(1)}%）低于 ${thresholdPct}% 阈值。${cmpSuffix}`;
   }
 
-  const readoutText = `T${safeTurn}/${maxTurn} · Ctx ${usagePct.toFixed(1)}% · Hit ${hitPct.toFixed(1)}% · Cost $${activeCost.toFixed(3)} (×${activeMultiplier.toFixed(2)}) · ${agentStateLabel(activeState, lang)}`;
+  const readoutText = `T${safeTurn}/${maxTurn} · Ctx ${usagePct.toFixed(1)}% · Hit ${hitPct.toFixed(1)}% · ${lang === "en" ? "Simulated cost" : "模拟费用"} $${activeCost.toFixed(3)} (×${activeMultiplier.toFixed(2)}) · ${agentStateLabel(activeState, lang)}`;
   const thresholdSliderPct =
     ((thresholdPct - AGENT_THRESHOLD_MIN_PCT) /
       (AGENT_THRESHOLD_MAX_PCT - AGENT_THRESHOLD_MIN_PCT)) *
