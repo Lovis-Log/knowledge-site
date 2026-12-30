@@ -202,3 +202,9 @@ test("landing page keeps trimmed copy without filler subtitles and highlights th
   assert.match(cssSrc, /\.reflectionCopy strong\s*\{[^}]*font-weight:\s*700[^}]*color:\s*var\(--lm-gold-deep\)/s);
   assert.match(cssSrc, /data-theme="dark"\]\)\s+\.reflectionCopy strong\s*\{[^}]*color:\s*var\(--lm-gold\)/s);
 });
+
+test("global ElasticGrid stays active on the landing page instead of being suspended on /", async () => {
+  const gridSrc = await readFile(new URL("../../components/elastic-grid.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(gridSrc, /pathname\s*===\s*["']\/["']/);
+  assert.doesNotMatch(gridSrc, /\bsuspended\b/);
+});

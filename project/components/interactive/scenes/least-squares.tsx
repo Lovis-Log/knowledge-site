@@ -625,16 +625,11 @@ export function LeastSquaresScene({ sceneId, sceneContext, onFirstFrame }: Scene
 
             <div className={styles.legend}>
               <span className={styles.legendItem}><span className={styles.swatchFit} />{en ? "Fitted line" : "拟合直线"}</span>
-              <span className={styles.legendItem}><span className={styles.swatchResidual} />{en ? "Vertical residual (not ⟂ distance)" : "竖直残差（不是垂距）"}</span>
+              <span className={styles.legendItem}><span className={styles.swatchResidual} />{en ? "Vertical residual" : "竖直残差"}</span>
               <span className={styles.legendItem}><span className={styles.swatchDot} />{en ? "Sample" : "样本点"}</span>
-              <span className={styles.legendItem}><span className={styles.swatchGold} />{en ? "Drag: shift line" : "拖动：平移直线"}</span>
-              <span className={styles.legendItem}><span className={styles.swatchGoldDiamond} />{en ? "Drag: tilt slope" : "拖动：转动斜率"}</span>
+              <span className={styles.legendItem}><span className={styles.swatchGold} />{en ? "Shift" : "平移"}</span>
+              <span className={styles.legendItem}><span className={styles.swatchGoldDiamond} />{en ? "Tilt" : "调斜率"}</span>
             </div>
-            <p className={styles.hint}>
-              {en
-                ? "Drag the gold dot to shift the line and the gold diamond to tilt it around the dot; or use the sliders and buttons. Vertical residuals are yᵢ − (b₀ + b₁xᵢ), not perpendicular distances."
-                : "拖动金色圆点平移直线，拖动金色菱形绕圆点转动斜率；也可使用滑杆与按钮。竖直残差是 yᵢ − (b₀ + b₁xᵢ)，不是点到直线的垂距。"}
-            </p>
           </div>
 
           <div className={styles.side}>

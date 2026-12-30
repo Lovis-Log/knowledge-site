@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-12-30",
+    "version": "1.31.1",
+    "features": [
+      {
+        "zh": "全站 47 个交互图统一为轻量化上下分割线风格与一致控件，左上角统一加「交互」圆角标签，精简图内与底栏文案并锁定单行读数消除悬停跳动；修复背包图等在手机窄屏下的截断问题。",
+        "en": "Unified all 47 interactive visuals with a lightweight frameless divider style, consistent controls, and a top-left Interactive pill badge; trimmed verbose copy into a fixed single-line readout to eliminate hover jumps and fixed mobile table clipping on knapsack views."
+      },
+      {
+        "zh": "恢复首页弹性坐标网格动效；修复「我的批注」与单章批注中历史原文公式在章节修订后无法渲染的问题，并补齐批注编辑器的中文标点加粗、AI 内容粘贴（含 Gemini 公式与表格公式）及格式浮条防遮挡。",
+        "en": "Restored the landing page elastic coordinate grid; fixed math formula recovery for historical annotation quotes after chapter edits, and added CJK-friendly bold, improved AI paste compatibility (including Gemini math and table formulas), and toolbar positioning safeguards in the annotation editor."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-30",
     "version": "1.31.0",
     "features": [
       {

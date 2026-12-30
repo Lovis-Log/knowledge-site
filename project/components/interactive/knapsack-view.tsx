@@ -20,11 +20,16 @@ export function KnapsackView({ steps, jobs, select }: {
       event.currentTarget.querySelector<HTMLButtonElement>('[data-capacity="' + next + '"]')?.focus();
     })}>
     <div className="pack-title">
-      <strong>{pair("同一格，读的是哪一轮？","Which pass wrote this cell?")}</strong>
+      <div className="pack-heading">
+        <span className="study-badge">{pair("交互", "Interactive")}</span>
+        <strong>{pair("同一格，读的是哪一轮？","Which pass wrote this cell?")}</strong>
+      </div>
       <button type="button" disabled={!select} onClick={select && (() => select(6))}>{pair("回到 6","Reset to 6")}</button>
     </div>
-    <div>{pair("上限 8 GB · 只更新 B","8 GB limit · Updating B only")}</div>
-    <div>{jobs.map(job => job.id + " (" + job.weight + " GB, ¥" + job.value + ")").join("　")}</div>
+    <div className="pack-meta">
+      <span>{pair("上限 8 GB · 仅更新 B","8 GB limit · Updating B")}</span>
+      <span>{jobs.map(job => job.id + " (" + job.weight + " GB, ¥" + job.value + ")").join(" · ")}</span>
+    </div>
     <div className="pack-pick">
       <span>{pair("写到容量 (GB)","Write at (GB)")}</span>
       <div>{[3,4,5,6,7,8].map(k => <button key={k} data-capacity={k} type="button" aria-pressed={k === j}
@@ -40,17 +45,21 @@ export function KnapsackView({ steps, jobs, select }: {
         <tbody><tr>{step.rowAfter.map((value,k) => <td key={k} data-cell={mark(k)} data-done={step.written.includes(k) || undefined}>{value}</td>)}</tr></tbody>
       </table>;
       return <section key={step.order} data-repeat={current || undefined}>
-        <strong>{label}</strong>
-        <span>　{current ? pair("本轮读","Read current ") : pair("上轮读","Read previous ")}[{from}] = {step.read}</span>
+        <div className="pack-row-head">
+          <strong>{label}</strong>
+          <span>{current ? pair("本轮读","Read current ") : pair("上轮读","Read previous ")}[{from}] = {step.read}</span>
+        </div>
         <div className="pack-grid">{table}</div>
-        <details><summary>{pair("完整对照表","Full row")}</summary>{table}</details>
-        <div>{pair("不选","Skip")} B = {step.before}　{pair("选","Take")} B = {step.read} + {jobs[1].value} = {step.candidate}</div>
-        <b>{pair("写","Write ")}[{j}] = {step.after} · {step.selectedIds.join(" + ")} {current && pair("（重复）","(reused)")}</b>
+        <div className="pack-calc">
+          <span>{pair("不选","Skip")} B = {step.before} · {pair("选","Take")} B = {step.read} + {jobs[1].value} = {step.candidate}</span>
+          <b>{pair("写","Write ")}[{j}] = {step.after} · {step.selectedIds.join(" + ")}{current && pair("（重复）"," (reused)")}</b>
+        </div>
       </section>;
     })}
-    <div role={select ? "status" : undefined}>{repeated ?
-      pair("正序写到 " + j + " 时，容量 " + from + " 已选过 B。再加一次就违反了每项限选一次的条件。",
-        "At " + j + " the ascending pass reads B at " + from + " and takes it twice. Each job is allowed once.") :
-      pair("容量 " + from + " 装不下 B，两种顺序都读到上轮的值。试试容量 6。","B cannot fit at " + from + ". Both read the previous pass. Try 6.")}</div>
+    <div className="pack-status" role={select ? "status" : undefined}>{repeated ?
+      pair("正序写到 " + j + " 时读到本轮 [" + from + "]，重复选入 B。",
+        "At " + j + ", ascending reads current [" + from + "] and reuses B.") :
+      pair("容量 " + from + " 装不下 B，两序读值相同。试试容量 6。",
+        "B does not fit at " + from + "; both read previous. Try 6.")}</div>
   </div>;
 }

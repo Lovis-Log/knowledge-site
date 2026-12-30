@@ -1,5 +1,6 @@
 import type { Root, RootContent, PhrasingContent } from "mdast";
 import { unified } from "unified";
+import remarkCjkFriendly from "remark-cjk-friendly/parseOnly";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
@@ -61,7 +62,7 @@ export function remarkAnnotationFormat() {
   return (tree: Root) => visit(tree);
 }
 
-const parser = unified().use(remarkParse).use(remarkGfm).use(remarkMath).use(remarkAnnotationFormat);
+const parser = unified().use(remarkParse).use(remarkGfm).use(remarkMath).use(remarkCjkFriendly).use(remarkAnnotationFormat);
 export function parseAnnotation(source: string) {
   return parser.runSync(parser.parse(source)) as Root;
 }

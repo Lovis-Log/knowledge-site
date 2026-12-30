@@ -192,7 +192,7 @@ const SourceQuote = memo(function SourceQuote({ parts, excerpt }: { parts?: read
     if (part.kind === "code") return <pre key={index}><code>{part.text}</code></pre>;
     if (part.kind === "inline-code") return <code key={index}>{part.text}</code>;
     return part.text;
-  }) : excerpt?.trim() || "…"}</blockquote>;
+  }) : <AnnotationTitle item={{ excerpt: excerpt ?? "" }} />}</blockquote>;
 });
 
 export function computeListAlignment({
@@ -808,7 +808,7 @@ export function ReadingAnnotationPanel({
                     <UiText zh="批注内容（支持 Markdown、表格与公式）" en="Annotation (Markdown, tables and math)" />
                   </span>
                   <AnnotationEditor value={markdown} label={markdownId} counter={counterId} invalid={overLimit}
-                    autoFocus={!mobile} onFocus={recordUnoccludedHeight} onChange={onChange}
+                    hidden={previewing} autoFocus={!mobile} onFocus={recordUnoccludedHeight} onChange={onChange}
                     onSave={() => { if (canSave) { onSave(); setPreviewing(false); } }} />
                 </div>
               </div>

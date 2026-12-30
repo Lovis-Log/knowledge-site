@@ -221,3 +221,11 @@ test("whole display math and Markdown strong text toggle on and off", () => {
   assert.equal(toggle(both, "red", both.indexOf("重"), both.indexOf("点") + 1), "前<lm-b>重点</lm-b>后");
   assert.equal(toggle(both, "bold", both.indexOf("重"), both.indexOf("点") + 1), "前<lm-r>重点</lm-r>后");
 });
+
+test("parseAnnotation supports CJK-friendly bold around Chinese punctuation and inline math", () => {
+  for (const sample of ["**结论：**测试", "**（1）**步骤", "前**“重点”**后", "前**$x^2$**后"]) {
+    const tree = parseAnnotation(sample);
+    const json = JSON.stringify(tree);
+    assert.ok(json.includes('"type":"strong"'), `expected strong node for ${sample}`);
+  }
+});

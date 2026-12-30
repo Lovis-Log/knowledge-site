@@ -14,10 +14,10 @@
   --vd-panel-bg: color-mix(in srgb, var(--study-paper-bg) 55%, transparent);
   --vd-panel-border: var(--rule);
   min-width: 0;
-  padding: 12px 14px 14px;
+  padding: 12px 0 14px;
   color: var(--ink);
-  font-size: 1rem;
-  line-height: 1.55;
+  font-size: 0.92rem;
+  line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
 
@@ -50,14 +50,14 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  min-height: 40px;
-  padding: 4px 12px;
+  min-height: 34px;
+  padding: 4px 11px;
   border: 1px solid var(--line-strong);
   border-radius: 9px;
   background: var(--surface);
   color: var(--ink);
-  font: inherit;
-  font-size: 1rem;
+  font-family: var(--sans);
+  font-size: 0.84rem;
   font-weight: 500;
   line-height: 1.3;
   text-align: center;
@@ -68,6 +68,12 @@
     border-color 160ms var(--ease),
     color 160ms var(--ease),
     opacity 160ms var(--ease);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .btn {
+    min-height: 38px;
+  }
 }
 
 .btn:focus-visible,

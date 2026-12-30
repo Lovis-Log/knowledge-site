@@ -1,5 +1,5 @@
 import { chapterReadingQueries, clearOldHistory, getReadingHistory, getReadingState, importReadingProgress, mapHighlightRows, saveReadingState } from "./reading-state";
-import { annotationPage, annotationPageExcerpts, getReadingAnnotations, mapReadingAnnotationRows, readingAnnotationsChapterQuery, saveReadingAnnotation } from "./reading-annotations";
+import { annotationPage, annotationPageExcerpts, getReadingAnnotations, mapReadingAnnotationRows, readingAnnotationsChapterQuery, recoverChapterAnnotationExcerpts, saveReadingAnnotation } from "./reading-annotations";
 import { questionText } from "../lib/questions";
 import type { Chapter } from "../content/types";
 import type { ReadingHighlight, ReadingProgressEntry } from "../lib/reading-state-types";
@@ -658,7 +658,12 @@ async function chapterBootstrapApi(request: Request, db: DB, emailAuth: boolean)
       },
       annotations: {
         account: user.id,
-        annotations: mapReadingAnnotationRows((annotationsRes.results ?? []) as Parameters<typeof mapReadingAnnotationRows>[0]),
+        annotations: await recoverChapterAnnotationExcerpts(
+          db,
+          CONTENT_VERSION,
+          target,
+          mapReadingAnnotationRows((annotationsRes.results ?? []) as Parameters<typeof mapReadingAnnotationRows>[0]),
+        ),
       },
     },
     200,
@@ -1277,7 +1282,7 @@ async function api(request: Request, db: DB, path: string, env: AppEnv, ctx: Exe
       if (!Object.hasOwn(FAVORITE_TITLES, favoritePath(target.book, target.chapter)))
         fail(404, "NOT_FOUND", "内容已下架 / Content unavailable");
       await migrateChapterMoves(db, user.id, target);
-      return json(await getReadingAnnotations(db, user.id, target));
+      return json(await getReadingAnnotations(db, user.id, target, CONTENT_VERSION));
     }
     if (method === "POST") {
       const data = await body(request);

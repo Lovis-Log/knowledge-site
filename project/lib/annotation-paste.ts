@@ -14,7 +14,7 @@ const fenceOpen = /^\s{0,3}(`{3,}|~{3,})/;
 const languageClass = /(?:^|\s)language-([\w+#.-]+)/;
 const markdownFence = /^[ \t]*(?:`{3,}|~{3,})/m;
 const richHtml = /<(?:pre|code|math|li|ul|ol|h[1-6]|blockquote|table|strong|b|em|i|details)\b/i;
-const mathHtml = /class=["'][^"']*\b(?:katex|msupsub|mfrac|MathJax)\b|data-(?:tex|latex|mathml)=|<(?:annotation|mjx-container|m:omath|sup|sub)\b|type=["']math\/tex/i;
+const mathHtml = /class=["'][^"']*\b(?:katex|msupsub|mfrac|MathJax|math-inline|math-block)\b|data-(?:tex|latex|math|mathml)=|<(?:annotation|mjx-container|m:omath|sup|sub)\b|type=["']math\/tex/i;
 const skipTags = new Set(["script", "style", "head", "title", "meta", "link", "template",
   "noscript", "svg", "button", "input", "textarea", "select", "option"]);
 const blockTags = new Set(["div", "section", "article", "main", "header", "footer", "figure",
@@ -71,7 +71,8 @@ export function annotationPaste(plain: string, html: string): string {
       if (markdown) return markdown;
     } catch { /* Malformed or deeply nested clipboard HTML. */ }
   }
-  return /\\[([]/.test(text) ? finish(convertMath(text)) : text;
+  const hasPlainMath = /\\[([]/.test(text) || /^[ \t]*\$\$[^\n$]+\$\$[ \t]*$/m.test(text);
+  return hasPlainMath ? finish(convertMath(text)) : text;
 }
 
 /* ------------------------------------------------------------------ blocks */
@@ -88,8 +89,14 @@ function indent(value: string, size: number) {
 }
 
 function wrap(marker: string, value: string) {
+  const lead = /^[ \t]*/.exec(value)?.[0] ?? "";
+  const trail = /[ \t]*$/.exec(value)?.[0] ?? "";
   const content = value.trim();
-  return content ? `${marker}${content}${marker}` : "";
+  if (!content) return "";
+  if (content.startsWith(marker) && content.endsWith(marker) && content.length > marker.length * 2) {
+    return `${lead}${content}${trail}`;
+  }
+  return `${lead}${marker}${content}${marker}${trail}`;
 }
 
 function codeLanguage(pre: Element, code: Element | null) {
@@ -314,7 +321,7 @@ function renderList(element: Element, cell = false) {
       }
       body += serializeNode(child, cell);
     }
-    return marker + body.trim().replace(/\n{2,}/g, "\n") + nested;
+    return marker + body.trim().replace(/\n{3,}/g, "\n\n").replace(/\n/g, `\n${" ".repeat(marker.length)}`) + nested;
   }).join("\n");
 }
 
@@ -326,25 +333,26 @@ function isMathUnit(element: Element) {
     (tag === "annotation" && /tex/i.test(element.getAttribute("encoding") ?? "")) ||
     element.classList.contains("katex") ||
     element.classList.contains("katex-display") || element.classList.contains("katex-mathml") ||
-    element.classList.contains("katex-html") || element.hasAttribute("data-tex") ||
-    element.hasAttribute("data-latex");
+    element.classList.contains("katex-html") || element.classList.contains("math-inline") ||
+    element.classList.contains("math-block") || element.hasAttribute("data-tex") ||
+    element.hasAttribute("data-latex") || element.hasAttribute("data-math");
 }
 
 function isDisplayMath(element: Element) {
-  if (element.classList.contains("katex-display")) return true;
+  if (element.classList.contains("katex-display") || element.classList.contains("math-block")) return true;
   if (["true", "block"].includes(element.getAttribute("display") ?? "")) return true;
-  return Boolean(element.closest(".katex-display"));
+  return Boolean(element.closest(".katex-display, .math-block"));
 }
 
-/** TeX kept beside the rendering: an annotation or a `data-tex` holder. */
+/** TeX kept beside the rendering: an annotation or a `data-tex`/`data-math` holder. */
 function mathSource(element: Element) {
   if (element.localName === "annotation") return element.textContent?.trim();
   const annotation = Array.from(element.querySelectorAll("annotation"))
     .find((item) => /tex/i.test(item.getAttribute("encoding") ?? ""));
-  const holder = element.hasAttribute("data-tex") || element.hasAttribute("data-latex")
-    ? element : element.closest("[data-tex],[data-latex]");
+  const holder = element.hasAttribute("data-tex") || element.hasAttribute("data-latex") || element.hasAttribute("data-math")
+    ? element : element.closest("[data-tex],[data-latex],[data-math]");
   return normalizeNewlines(annotation?.textContent ?? holder?.getAttribute("data-tex") ??
-    holder?.getAttribute("data-latex") ?? "").trim();
+    holder?.getAttribute("data-latex") ?? holder?.getAttribute("data-math") ?? "").trim();
 }
 
 /*
@@ -558,10 +566,58 @@ function convertMathInline(text: string) {
   return result;
 }
 
+function isTableRowLine(line: string) {
+  const trimmed = line.trim();
+  return trimmed.startsWith("|") && trimmed.endsWith("|") && trimmed.length >= 3;
+}
+
+function convertDelimitersInTableRow(line: string) {
+  return line
+    .replace(/\\\[([\s\S]+?)\\\]/g, (_, body: string) => `$${cellMath(body.trim())}$`)
+    .replace(/\\\(([\s\S]+?)\\\)/g, (_, body: string) => `$${cellMath(body.trim())}$`);
+}
+
 function convertDelimiters(text: string) {
-  return text
-    .replace(/\\\[([\s\S]+?)\\\]/g, (_, body: string) => `\n\n$$\n${body.trim()}\n$$\n\n`)
-    .replace(/\\\(([\s\S]+?)\\\)/g, (_, body: string) => `$${body.trim()}$`);
+  // Handle Markdown table rows without breaking columns or inserting newlines.
+  const lines = text.split("\n");
+  const normalized: string[] = [];
+  let proseBuf: string[] = [];
+
+  const flushProse = () => {
+    if (!proseBuf.length) return;
+    let blockText = proseBuf.join("\n");
+    // Preserve blockquote prefix (> ) when converting \[ ... \] inside quotes.
+    blockText = blockText.replace(
+      /^([ \t]*(?:>[ \t]?)+)\\\[([^\n]+?)\\\][ \t]*$/gm,
+      (_, prefix: string, body: string) => `${prefix}$$\n${prefix}${body.trim()}\n${prefix}$$`,
+    );
+    // Preserve list item indentation when converting single-line \[ ... \] inside a list item.
+    blockText = blockText.replace(
+      /^([ \t]*(?:[-+*]|\d+[.)])[ \t]+)\\\[([^\n]+?)\\\][ \t]*$/gm,
+      (_, prefix: string, body: string) => {
+        const pad = " ".repeat(prefix.length);
+        return `${prefix}$$\n${pad}${body.trim()}\n${pad}$$`;
+      },
+    );
+    blockText = blockText
+      .replace(/\\\[([\s\S]+?)\\\]/g, (_, body: string) => `\n\n$$\n${body.trim()}\n$$\n\n`)
+      .replace(/\\\(([\s\S]+?)\\\)/g, (_, body: string) => `$${body.trim()}$`)
+      .replace(/^([ \t]*)\$\$([^\n$]+?)\$\$[ \t]*$/gm, (_, lead: string, body: string) =>
+        `${lead}$$\n${lead}${body.trim()}\n${lead}$$`);
+    normalized.push(blockText);
+    proseBuf = [];
+  };
+
+  for (const line of lines) {
+    if (isTableRowLine(line)) {
+      flushProse();
+      normalized.push(convertDelimitersInTableRow(line));
+    } else {
+      proseBuf.push(line);
+    }
+  }
+  flushProse();
+  return normalized.join("\n");
 }
 
 /* --------------------------------------------------------------- serialize */
@@ -593,6 +649,9 @@ function serializeNode(node: Node, cell = false): string {
     case "sub": {
       const value = element.textContent?.trim();
       if (!value) return "";
+      if (tag === "sup" && (element.closest("a") || element.querySelector("a") || /^\[\d+\]$/.test(value))) {
+        return cell ? escapeTextPipes(value) : value;
+      }
       const script = scripted(tag === "sup" ? "^" : "_", value);
       return cell ? `$${cellMath(script)}$` : "$" + script + "$";
     }

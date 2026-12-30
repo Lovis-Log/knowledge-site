@@ -201,3 +201,48 @@ test("worked algebra examples render exact fractions in static and printable mar
     }
   }
 });
+
+test("all interactive frames share frameless chrome, top-left 交互 pill badge, anti-jump footer and full-row mobile knapsack", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { registerHooks } = await import("node:module");
+  const cssHook = registerHooks({
+    load(url, context, next) {
+      if (/\.module\.css(?:\?|$)/.test(url)) {
+        return { format: "module", shortCircuit: true, source: "export default new Proxy({}, { get: (_, key) => String(key) });" };
+      }
+      return next(url, context);
+    },
+  });
+  let frameHtml = "";
+  try {
+    const { InteractiveFrame } = await import("../../components/interactive/interactive-frame");
+    frameHtml = renderToStaticMarkup(
+      createElement(InteractiveFrame, {
+        sceneId: "sample",
+        title: { zh: "示例", en: "Sample" },
+        inline: true,
+        children: createElement("div", null, "stage"),
+      }),
+    );
+  } finally {
+    cssHook.deregister();
+  }
+  const { KnapsackView } = await import("../../components/interactive/knapsack-view");
+  const { comparePasses } = await import("../../components/interactive/scenes/knapsack-order-model");
+
+  assert.match(frameHtml, />交互</);
+  assert.match(frameHtml, />Interactive</);
+  assert.doesNotMatch(frameHtml, /<p[^>]*class="[^"]*title/, "title must not be <p> so .prose p margins never misalign badge");
+
+  const interactiveCss = await readFile("components/interactive/interactive.module.css", "utf8");
+  assert.doesNotMatch(interactiveCss, /\.frame\[data-inline\]\s+\.badge\s*\{[^}]*display:\s*none/s);
+  assert.match(interactiveCss, /\.probe\s*\{[^}]*white-space:\s*nowrap/s);
+
+  const jobs = [{ id: "A", weight: 2, value: 3 }, { id: "B", weight: 3, value: 4 }];
+  const packHtml = renderToStaticMarkup(createElement(KnapsackView, { jobs, steps: comparePasses(6, jobs) }));
+  assert.match(packHtml, /study-badge[^>]*>.*交互/);
+  assert.doesNotMatch(packHtml, /<details>/, "knapsack renders all 9 cells inline without a clipped details fallback");
+  const refinementsCss = await readFile("app/reader-refinements.css", "utf8");
+  assert.doesNotMatch(refinementsCss, /\.pack-grid\s*\{\s*display:\s*none/);
+  assert.doesNotMatch(refinementsCss, /\.pack-pass details table\s*\{\s*min-width:\s*21rem/);
+});

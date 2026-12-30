@@ -273,7 +273,7 @@ const annotationComponents: Options["components"] = {
 export const AnnotationMarkdown = memo(function AnnotationMarkdown({ markdown }: { markdown: string }) {
   return (
     <ReactMarkdown
-      remarkPlugins={[remarkGfm, remarkMath, remarkAnnotationFormat, remarkBreaks]}
+      remarkPlugins={[remarkGfm, remarkMath, remarkCjkFriendly, remarkAnnotationFormat, remarkBreaks]}
       rehypePlugins={[rehypeAnnotationSpacing, rehypeCodeHighlight]}
       components={annotationComponents}
     >

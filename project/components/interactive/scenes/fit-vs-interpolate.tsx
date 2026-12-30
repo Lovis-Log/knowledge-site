@@ -515,13 +515,8 @@ export function FitVsInterpolateScene({ sceneId, onFirstFrame }: SceneComponentP
               <span className={styles.legendItem}><span className={styles.swatchInk} />{en ? "Interpolating polynomial" : "插值多项式"}</span>
               <span className={styles.legendItem}><span className={styles.swatchFit} />{en ? "Least-squares line" : "最小二乘直线"}</span>
               <span className={styles.legendItem}><span className={styles.swatchResidual} />{en ? "Vertical residual" : "竖直残差"}</span>
-              <span className={styles.legendItem}><span className={styles.swatchGold} />{en ? "Middle sample (drag)" : "中间样本（拖动）"}</span>
+              <span className={styles.legendItem}><span className={styles.swatchGold} />{en ? "Drag sample" : "拖动样本"}</span>
             </div>
-            <p className={styles.hint}>
-              {en
-                ? "Drag the gold sample or use the sliders. Move it onto x = 1, 2, 4 or 5 to see repeated x coordinates; Reset restores the five samples."
-                : "拖动金色样本或使用滑杆移动它；移到 x = 1、2、4、5 上会触发横坐标重复。重置回到初始 5 个样本。"}
-            </p>
           </div>
 
           <div className={styles.side}>

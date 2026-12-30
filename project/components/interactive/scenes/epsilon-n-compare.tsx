@@ -418,53 +418,34 @@ export function EpsilonNCompareScene(props: SceneComponentProps) {
 
         const headerSpace = rightBox.w - RIGHT_PAD.l - 8;
         ctx.textAlign = "left";
-        ctx.font = "600 11.5px system-ui, -apple-system, sans-serif";
+        ctx.font = "600 12.5px system-ui, -apple-system, sans-serif";
         const titleLong =
           center === 1
             ? curLang === "en"
-              ? "Contrast (−1)ⁿ: test candidate +1"
-              : "发散对照 (−1)ⁿ：检验候选极限 +1"
+              ? "Contrast (−1)ⁿ · candidate +1"
+              : "发散对照 (−1)ⁿ · 候选极限 +1"
             : curLang === "en"
-              ? "Contrast (−1)ⁿ: band about 0"
-              : "发散对照 (−1)ⁿ：中心 0 邻域";
+              ? "Contrast (−1)ⁿ · centre 0"
+              : "发散对照 (−1)ⁿ · 中心 0";
         const titleShort =
           center === 1
             ? curLang === "en"
-              ? "Contrast (−1)ⁿ → +1"
-              : "发散对照 (−1)ⁿ → +1"
+              ? "(−1)ⁿ → +1"
+              : "(−1)ⁿ 验 +1"
             : curLang === "en"
-              ? "Contrast (−1)ⁿ → 0"
-              : "发散对照 (−1)ⁿ → 0";
+              ? "(−1)ⁿ → 0"
+              : "(−1)ⁿ 验 0";
         ctx.fillStyle = P.ink;
         ctx.fillText(
           ctx.measureText(titleLong).width <= headerSpace ? titleLong : titleShort,
           x0,
-          rightBox.y + 16,
+          rightBox.y + 17,
         );
 
-        ctx.font = "10.5px system-ui, -apple-system, sans-serif";
+        ctx.font = "11px system-ui, -apple-system, sans-serif";
         ctx.fillStyle = P.muted;
-        const subLong =
-          center === 1
-            ? curLang === "en"
-              ? `Open band (1−ε, 1+ε), centre +1`
-              : "开带 (1−ε, 1+ε) · 中心线 +1"
-            : curLang === "en"
-              ? "Open band (−ε, +ε), centre 0"
-              : "开带 (−ε, +ε) · 中心线 0";
-        const subShort =
-          center === 1
-            ? curLang === "en"
-              ? "Open (1−ε, 1+ε), +1"
-              : "开带 (1−ε, 1+ε) 中心 +1"
-            : curLang === "en"
-              ? "Open (−ε, +ε), 0"
-              : "开带 (−ε, +ε) 中心 0";
-        ctx.fillText(
-          ctx.measureText(subLong).width <= headerSpace ? subLong : subShort,
-          x0,
-          rightBox.y + 32,
-        );
+        const subText = center === 1 ? "(1−ε, 1+ε)" : "(−ε, +ε)";
+        ctx.fillText(subText, x0, rightBox.y + 33);
 
         ctx.font = "11px ui-monospace, monospace";
         ctx.fillStyle = center === 1 ? P.blue : P.muted;
@@ -479,37 +460,37 @@ export function EpsilonNCompareScene(props: SceneComponentProps) {
           ctx.fillText(String(tick), X(tick), y0 + ph + 15);
         }
 
-        // Open-interval & membership callouts (shape + text)
+        // Compact callouts (shape + text, never crowded)
         const calloutSpace = pw - 6;
         const fit = (longText: string, shortText: string) =>
           ctx.measureText(longText).width <= calloutSpace ? longText : shortText;
-        ctx.font = "600 12px system-ui, -apple-system, sans-serif";
+        ctx.font = "600 11.5px system-ui, -apple-system, sans-serif";
         ctx.textAlign = "right";
         if (center === 1) {
           ctx.fillStyle = P.blue;
           const evenText =
             curLang === "en"
-              ? fit(`● Even +1 in band ${snap.contrast.insideCount}`, `● Even in ${snap.contrast.insideCount}`)
-              : fit(`● 偶项恒 +1 入带 ${snap.contrast.insideCount}`, `● 偶项入带 ${snap.contrast.insideCount}`);
+              ? fit(`● Even +1 in (${snap.contrast.insideCount})`, `● In ${snap.contrast.insideCount}`)
+              : fit(`● 偶项 +1 入带 ${snap.contrast.insideCount}`, `● 入带 ${snap.contrast.insideCount}`);
           ctx.fillText(evenText, x0 + pw - 2, Math.max(y0 + 14, yBot + 14));
           ctx.fillStyle = P.danger;
           const oddText =
             curLang === "en"
-              ? fit(`◆ Odd −1 outside ${snap.contrast.outsideCount}`, `◆ Odd out ${snap.contrast.outsideCount}`)
-              : fit(`◆ 奇项恒 −1 出带 ${snap.contrast.outsideCount}`, `◆ 奇项出带 ${snap.contrast.outsideCount}`);
+              ? fit(`◆ Odd −1 out (${snap.contrast.outsideCount})`, `◆ Out ${snap.contrast.outsideCount}`)
+              : fit(`◆ 奇项 −1 出带 ${snap.contrast.outsideCount}`, `◆ 出带 ${snap.contrast.outsideCount}`);
           ctx.fillText(oddText, x0 + pw - 2, Y(-1) - 10);
           ctx.fillStyle = P.danger;
           const subseqText =
             curLang === "en"
-              ? fit("Odd/even → −1, +1: no limit exists", "Subseq. −1, +1: no limit")
-              : fit("奇偶子列恒 −1、+1 ⇒ 排除所有极限", "子列 −1、+1 ⇒ 无极限");
+              ? fit("Subseq. ±1 ⇒ no limit", "±1 ⇒ no limit")
+              : fit("奇偶子列 ±1 ⇒ 无极限", "子列 ±1 ⇒ 无极限");
           ctx.fillText(subseqText, x0 + pw - 2, y0 + ph - 4);
         } else {
           ctx.fillStyle = P.danger;
           const outsideText =
             curLang === "en"
-              ? fit(`◆ Outside ${bandLabel}: ${snap.contrast.outsideCount}`, `◆ All ${snap.contrast.outsideCount} outside`)
-              : fit(`◆ 全部在带外 ${snap.contrast.outsideCount}`, `◆ 全在带外 ${snap.contrast.outsideCount}`);
+              ? fit(`◆ Outside ${bandLabel}: ${snap.contrast.outsideCount}`, `◆ Out ${snap.contrast.outsideCount}`)
+              : fit(`◆ 全部出带 ${snap.contrast.outsideCount}`, `◆ 出带 ${snap.contrast.outsideCount}`);
           ctx.fillText(outsideText, x0 + pw - 2, Y(-1) - 10);
         }
         ctx.restore();
@@ -641,8 +622,8 @@ export function EpsilonNCompareScene(props: SceneComponentProps) {
     if (sample) {
       probeText =
         lang === "en"
-          ? `Ex. 1, n = ${sample.n}: xₙ = ${sample.value.toFixed(4)}, |xₙ − ⅓| = ${sample.error.toFixed(4)} ${sample.inside ? "< ε (in band)" : "≥ ε (outside)"} · ${sample.afterThreshold ? `n > N (${gateN})` : `n ≤ N (${gateN})`}`
-          : `例 1，n = ${sample.n}：xₙ = ${sample.value.toFixed(4)}，|xₙ − ⅓| = ${sample.error.toFixed(4)} ${sample.inside ? "< ε（带内）" : "≥ ε（带外）"}，${sample.afterThreshold ? `满足 n > N=${gateN}` : `尚未超过 N=${gateN}`}`;
+          ? `n = ${sample.n}: xₙ = ${sample.value.toFixed(4)}, |xₙ − ⅓| = ${sample.error.toFixed(4)} ${sample.inside ? "< ε" : "≥ ε"} (${sample.afterThreshold ? `n > ${gateN}` : `n ≤ ${gateN}`})`
+          : `n = ${sample.n}：xₙ = ${sample.value.toFixed(4)}，|xₙ − ⅓| = ${sample.error.toFixed(4)} ${sample.inside ? "< ε（带内）" : "≥ ε（带外）"}`;
     } else {
       probeText = "";
     }
@@ -653,27 +634,22 @@ export function EpsilonNCompareScene(props: SceneComponentProps) {
       const valStr = sample.value > 0 ? "+1" : "−1";
       probeText =
         lang === "en"
-          ? `Contrast, n = ${sample.n} (${sample.parity}): (−1)ⁿ = ${valStr}, |aₙ − ${centerStr}| = ${sample.distance.toFixed(2)} ${sample.inside ? "< ε (in band)" : "≥ ε (outside)"}`
-          : `发散对照，n = ${sample.n}（${sample.parity === "even" ? "偶项" : "奇项"}）：(−1)ⁿ = ${valStr}，与 ${centerStr} 距离 ${sample.distance.toFixed(2)} ${sample.inside ? "< ε（带内）" : "≥ ε（带外）"}`;
+          ? `n = ${sample.n} (${sample.parity}): (−1)ⁿ = ${valStr}, |aₙ − ${centerStr}| = ${sample.distance.toFixed(2)} ${sample.inside ? "< ε" : "≥ ε"}`
+          : `n = ${sample.n}（${sample.parity === "even" ? "偶" : "奇"}）：(−1)ⁿ = ${valStr}，距 ${centerStr} 为 ${sample.distance.toFixed(2)} ${sample.inside ? "< ε" : "≥ ε"}`;
     } else {
       probeText = "";
     }
-  } else if (isCh04) {
-    probeText =
-      lang === "en"
-        ? `Proof sufficient threshold N = ${gateN} (N = ${tightN} also suffices; threshold is not unique). Right panel tests candidate +1 with the open band (1−ε, 1+ε) for 14 terms: even terms stay inside (${snap.contrast.insideCount}), odd terms stay outside (${snap.contrast.outsideCount}). Odd and even subsequences are constantly −1 and +1, ruling out every candidate limit.`
-        : `沿用证明的充分门限 N = ${gateN}（取 ${tightN} 也足够，门限不唯一）。前 14 项以开带 (1−ε, 1+ε) 检验候选极限 +1，偶项恒为 +1 入带 ${snap.contrast.insideCount} 项，奇项恒为 −1 出带 ${snap.contrast.outsideCount}；奇、偶子列分别恒为 −1 与 +1，排除一切候选极限。`;
   } else {
     probeText =
       lang === "en"
-        ? `Proof sufficient threshold N = ${gateN} (N = ${tightN} also suffices). Right panel tests centre 0 (${snap.contrast.insideCount} in band). Hover or tap points to inspect errors; arrow keys adjust ε.`
-        : `沿用证明的充分门限 N = ${gateN}（取 ${tightN} 也足够，门限不唯一）。右图以 0 为中心（前 14 项入带 ${snap.contrast.insideCount}）。悬停或点按点列查看误差，方向键调节 ε。`;
+        ? `Sufficient N = ${gateN} (${tightN} also suffices) · hover points to inspect`
+        : `充分门限 N = ${gateN}（取 ${tightN} 亦足够）· 悬停点列查误差`;
   }
 
   const readoutText =
     lang === "en"
-      ? `ε = ${snap.eps.toFixed(3)} · Sufficient N = ${gateN} (n > ${gateN}) · ${isCh04 ? "candidate +1" : "centre 0"} band ${snap.contrast.insideCount}`
-      : `ε = ${snap.eps.toFixed(3)} · 充分门限 N = ${gateN}（n > ${gateN}）· ${isCh04 ? "候选 +1" : "中心 0"} 带内 ${snap.contrast.insideCount}`;
+      ? `ε = ${snap.eps.toFixed(3)} · N = ${gateN} (n > ${gateN}) · ${isCh04 ? "+1" : "0"} in-band ${snap.contrast.insideCount}/14`
+      : `ε = ${snap.eps.toFixed(3)} · N = ${gateN}（n > ${gateN}）· ${isCh04 ? "+1" : "0"} 入带 ${snap.contrast.insideCount}/14`;
 
   const sliderValueText =
     lang === "en"
@@ -697,6 +673,15 @@ export function EpsilonNCompareScene(props: SceneComponentProps) {
       stageHeight={320}
       mobileStageHeight={420}
       headerControls={
+        <button
+          type="button"
+          className={styles.btn}
+          onClick={() => updateEps(config.initialEpsilon)}
+        >
+          <UiText zh="重置" en="Reset" />
+        </button>
+      }
+      toolbar={
         <>
           <label className={styles.sliderLabel}>
             <span>ε</span>
@@ -730,13 +715,6 @@ export function EpsilonNCompareScene(props: SceneComponentProps) {
                 {preset.toFixed(2)}
               </button>
             ))}
-            <button
-              type="button"
-              className={styles.btn}
-              onClick={() => updateEps(config.initialEpsilon)}
-            >
-              <UiText zh="重置" en="Reset" />
-            </button>
           </div>
         </>
       }

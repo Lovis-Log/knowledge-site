@@ -1164,26 +1164,26 @@ export function DerivativeSecantScene(props: DerivativeSecantSceneProps) {
   const defaultProbeText = isCoincident
     ? ev.tangent.status === "differentiable" && ev.tangent.exactDerivative !== null
       ? lang === "en"
-        ? `P and Q coincide (h = 0): secant slope is undefined (zero denominator). Tangent slope ${formatSigned(ev.tangent.exactDerivative, 3)} comes from the limit h → 0.`
-        : `P 与 Q 重合（h = 0），分母为零无法定义割线；切线斜率 ${formatSigned(ev.tangent.exactDerivative, 3)} 由 h → 0 的极限给出。`
+        ? `h = 0: secant undefined; tangent ${formatSigned(ev.tangent.exactDerivative, 3)} is the limit h → 0`
+        : `h = 0：割线未定义，切线斜率 ${formatSigned(ev.tangent.exactDerivative, 3)} 为 h → 0 极限`
       : ev.tangent.status === "corner"
         ? lang === "en"
-          ? `P and Q coincide at the corner x₀ = 0: left derivative −1 ≠ right derivative +1, so f is not differentiable here.`
-          : `P 与 Q 重合于尖角 x₀ = 0：左导数 −1 ≠ 右导数 +1，此处不可导。`
+          ? `Corner at x₀ = 0: left −1 ≠ right +1 (non-differentiable)`
+          : `尖角 x₀ = 0：左导数 −1 ≠ 右导数 +1（不可导）`
         : lang === "en"
-          ? `P and Q coincide at boundary x₀ = 0: √x is undefined for x < 0 and its right derivative tends to +∞.`
-          : `P 与 Q 重合于边界 x₀ = 0：√x 在左侧无定义且右导数趋于 +∞，此处不可导。`
+          ? `Boundary x₀ = 0: right slope → +∞ (non-differentiable)`
+          : `边界 x₀ = 0：右导数 → +∞（不可导）`
     : ev.tangent.status === "corner"
       ? lang === "en"
-        ? `f(x) = |x| at x₀ = 0: left secants stay −1 and right secants stay +1, so the two-sided limit does not exist.`
-        : `f(x) = |x| 在 x₀ = 0 处：左侧割线斜率恒为 −1、右侧恒为 +1，双侧极限不存在。`
+        ? `|x| at x₀ = 0: left slope −1, right slope +1`
+        : `|x| 在 x₀ = 0：左斜率 −1，右斜率 +1`
       : ev.tangent.status === "boundary-vertical"
         ? lang === "en"
-          ? `f(x) = √x on [0, +∞): at x₀ = 0 only right approach (h > 0) is in domain, and slope 1/√h → +∞.`
-          : `f(x) = √x 定义域为 [0, +∞)：在 x₀ = 0 仅能从右侧逼近，且割线斜率 1/√h → +∞。`
+          ? `√x at x₀ = 0: right approach only, 1/√h → +∞`
+          : `√x 在 x₀ = 0：仅右侧逼近，1/√h → +∞`
         : lang === "en"
-          ? `${meta.formula}, ${meta.derivativeFormula}. h = ${formatSignedPlus(h, 2)} (${h < 0 ? "approach from the left" : "approach from the right"}): secant slope ${ev.secantSlope !== null ? formatSigned(ev.secantSlope, 3) : "—"}, tangent ${ev.tangent.exactDerivative !== null ? formatSigned(ev.tangent.exactDerivative, 3) : "—"}, difference ${ev.secantError !== null ? formatSigned(ev.secantError, 3) : "—"}. Drag P or Q, use ±0.1 / Coincide, or arrow keys (0 coincides, Z zooms, R resets, Esc cancels a drag).`
-          : `${meta.formula}，${meta.derivativeFormula}。h = ${formatSignedPlus(h, 2)}（${h < 0 ? "从左侧逼近" : "从右侧逼近"}）：割线斜率 ${ev.secantSlope !== null ? formatSigned(ev.secantSlope, 3) : "—"}，切线 ${ev.tangent.exactDerivative !== null ? formatSigned(ev.tangent.exactDerivative, 3) : "—"}，相差 ${ev.secantError !== null ? formatSigned(ev.secantError, 3) : "—"}。拖动 P、Q 或点选 ±0.1 / 两点重合，方向键微调（0 重合，Z 放大，R 重置，Esc 取消拖动）。`;
+          ? `${meta.formula}, ${meta.derivativeFormula} · ${h < 0 ? "left approach" : "right approach"}`
+          : `${meta.formula}，${meta.derivativeFormula} · ${h < 0 ? "左侧逼近" : "右侧逼近"}`;
 
   const probeText = announcement ?? defaultProbeText;
 

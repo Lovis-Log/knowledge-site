@@ -121,6 +121,22 @@ test("computeFormatBarPosition keeps mixed-height same-line selections centered 
   assert.ok(flipped);
   assert.equal(flipped.top, 104 - 61 + 6);
 
+  // Respects panel header minTop by flipping below selection instead of covering the header.
+  const underHeader = computeFormatBarPosition({
+    first: { left: 170, right: 170, top: 140, bottom: 162 },
+    last: { left: 220, right: 220, top: 140, bottom: 162 },
+    headAtStart: false,
+    panel,
+    clip: { left: 162, right: 514, top: 130, bottom: 530 },
+    footerTop: 544,
+    minTop: 56,
+    barWidth: 120,
+    barHeight: 44,
+    mobile: false,
+  });
+  assert.ok(underHeader);
+  assert.equal(underHeader.top, 162 - 61 + 6);
+
   // Scrolled outside editor clip hides toolbar.
   const hidden = computeFormatBarPosition({
     first: { left: 180, right: 180, top: 150, bottom: 174 },

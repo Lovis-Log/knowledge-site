@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 
 import { hashPassword } from "../password";
-import { extractMarkdownMathFingerprints, recoverExcerptFromQuote } from "../reading-annotations";
+import { extractMarkdownMathFingerprints, recoverExcerptFromQuote, tokenizeMarkdownMath } from "../reading-annotations";
 import type { ReadingAnnotation } from "../../lib/reading-annotation-types";
 
 const origin = "https://annotations.test";
@@ -472,6 +472,36 @@ test("recoverExcerptFromQuote restores TeX or falls back cleanly", () => {
   assert.equal(recoverExcerptFromQuote("设 x2+1 连续", unknown, map), "设 x2+1 连续");
   // Prose-only anchors are left untouched.
   assert.equal(recoverExcerptFromQuote("原文摘录", "原文摘录", map), "原文摘录");
+
+  // TeX upgrades like \frac -> \dfrac still resolve via alias fingerprints (Homework 9 regression).
+  const hw9Markdown =
+    "### （3）$\\displaystyle\\dfrac{\\mathrm d}{\\mathrm dx}\\left(\\int_0^{x^2}tf(t-x)\\,\\mathrm dt\\right)$，其中 $f(x)$ 为连续函数（本题需通过换元法消去被积函数中 $x$）";
+  const oldTex = "\\displaystyle\\frac{\\mathrm d}{\\mathrm dx}\\left(\\int_0^{x^2}tf(t-x)\\,\\mathrm dt\\right)";
+  const hw9Map = extractMarkdownMathFingerprints(hw9Markdown);
+  const hw9Tokens = tokenizeMarkdownMath(hw9Markdown);
+  const hw9Quote = `\ufffc${createHash("sha256").update(oldTex).digest("hex")}\ufffc，其中 \ufffc${createHash("sha256").update("f(x)").digest("hex")}\ufffc 为连续函数（本题需通过换元法消去被积函数中 \ufffc${createHash("sha256").update("x").digest("hex")}\ufffc）`;
+  const hw9Recovered = recoverExcerptFromQuote(
+    "dxd(∫0x2tf(t−x)dt)，其中 f(x) 为连续函数（本题需通过换元法消去被积函数中 x）",
+    hw9Quote,
+    hw9Map,
+    hw9Tokens,
+  );
+  assert.equal(
+    hw9Recovered,
+    "$\\displaystyle\\dfrac{\\mathrm d}{\\mathrm dx}\\left(\\int_0^{x^2}tf(t-x)\\,\\mathrm dt\\right)$，其中 $f(x)$ 为连续函数（本题需通过换元法消去被积函数中 $x$）",
+  );
+
+  // Even an arbitrary TeX rewrite recovers cleanly via unique prose context alignment.
+  const rewrittenQuote = `\ufffc${"a".repeat(64)}\ufffc，其中 \ufffc${"b".repeat(64)}\ufffc 为连续函数（本题需通过换元法消去被积函数中 \ufffc${"c".repeat(64)}\ufffc）`;
+  assert.equal(
+    recoverExcerptFromQuote(
+      "dxd(∫0x2tf(t−x)dt)，其中 f(x) 为连续函数（本题需通过换元法消去被积函数中 x）",
+      rewrittenQuote,
+      hw9Map,
+      hw9Tokens,
+    ),
+    hw9Recovered,
+  );
 });
 
 test("annotation library recovers TeX excerpts for existing flattened-math annotations", async () => {

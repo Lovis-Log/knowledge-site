@@ -22,6 +22,7 @@ export type FormatBarLayoutInput = {
   panel: RectLike & { clientLeft: number; clientTop: number; clientWidth: number; clientHeight: number };
   clip: RectLike;
   footerTop: number | null;
+  minTop?: number;
   barWidth: number;
   barHeight: number;
   mobile: boolean;
@@ -39,6 +40,7 @@ export function computeFormatBarPosition({
   panel,
   clip,
   footerTop,
+  minTop = 4,
   barWidth,
   barHeight,
   mobile,
@@ -70,10 +72,11 @@ export function computeFormatBarPosition({
   const maxLeft = Math.max(margin, panelWidth - barWidth - margin);
   const left = Math.round(Math.min(maxLeft, Math.max(margin, x - panelLeft - barWidth / 2)));
 
+  const floorTop = Math.max(4, minTop);
   const footerLimit = footerTop !== null
     ? footerTop - panelTop - barHeight - 6
     : panelHeight - barHeight - (mobile ? 60 : 52);
-  const maxTop = Math.max(4, Math.min(panelHeight - barHeight - 4, footerLimit));
+  const maxTop = Math.max(floorTop, Math.min(panelHeight - barHeight - 4, footerLimit));
 
   if (mobile) {
     const selBottom = Math.min(
@@ -82,20 +85,20 @@ export function computeFormatBarPosition({
         ? Math.max(first.bottom, last.bottom)
         : Math.max(first?.bottom ?? edge.bottom, last?.bottom ?? edge.bottom),
     );
-    const top = Math.round(Math.min(maxTop, Math.max(4, selBottom - panelTop + 28)));
+    const top = Math.round(Math.min(maxTop, Math.max(floorTop, selBottom - panelTop + 28)));
     return { left, top };
   }
 
   const gap = 6;
   const anchorTop = sameLine && first && last
     ? Math.min(first.top, last.top)
-    : (first && first.top >= Math.max(clipTop, panelTop + barHeight + gap + 4) ? first.top : edge.top);
+    : (first && first.top >= Math.max(clipTop, panelTop + floorTop + barHeight + gap) ? first.top : edge.top);
   const anchorBottom = sameLine && first && last
     ? Math.max(first.bottom, last.bottom)
     : edge.bottom;
   const above = anchorTop - panelTop - barHeight - gap;
-  const rawTop = above >= 4 ? Math.min(maxTop, above) : Math.min(maxTop, anchorBottom - panelTop + gap);
-  return { left, top: Math.round(Math.max(4, rawTop)) };
+  const rawTop = above >= floorTop ? Math.min(maxTop, above) : Math.min(maxTop, anchorBottom - panelTop + gap);
+  return { left, top: Math.round(Math.max(floorTop, rawTop)) };
 }
 
 const labels = {
@@ -167,12 +170,13 @@ function format(view: EditorView, name: AnnotationFormat) {
   if (!changes.length) return false;
   const first = changes[0], last = changes[changes.length - 1];
   const set = view.state.changes(changes);
-  const start = first.from + first.inner;
+  const docLength = set.newLength;
+  const start = Math.max(0, Math.min(docLength, first.from + first.inner));
   let shift = 0;
   for (let i = 0; i < changes.length - 1; i++) {
     shift += changes[i].insert.length - (changes[i].to - changes[i].from);
   }
-  const end = last.from + shift + last.inner + last.length;
+  const end = Math.max(start, Math.min(docLength, last.from + shift + last.inner + last.length));
   const backwards = view.state.selection.main.head === view.state.selection.main.from;
   view.dispatch({ changes: set, selection: EditorSelection.single(backwards ? end : start, backwards ? start : end),
     userEvent: "input.format" });
@@ -185,6 +189,7 @@ type Props = {
   label: string;
   counter: string;
   invalid: boolean;
+  hidden?: boolean;
   autoFocus: boolean;
   onFocus: () => void;
   onChange: (value: string) => void;
@@ -196,9 +201,10 @@ export default function AnnotationEditor(props: Props) {
   const editor = useRef<EditorView>(null);
   const controls = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement | null>(null);
+  const repositionRef = useRef<() => void>(() => {});
   const current = useRef(props);
   current.current = props;
-  const [bar, setBar] = useState<{ left: number; top: number; active: string[] }>();
+  const [bar, setBar] = useState<{ left: number; top: number; active: string[]; width: number; height: number }>();
 
   useLayoutEffect(() => {
     const container = host.current!;
@@ -242,10 +248,11 @@ export default function AnnotationEditor(props: Props) {
     }
     function position() {
       if (pointer !== undefined || settle) return;
+      if (current.current.hidden) return setBar(undefined);
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const view = editor.current;
-        if (!view || (!view.hasFocus && !controls.current?.contains(document.activeElement))) return setBar(undefined);
+        if (!view || current.current.hidden || (!view.hasFocus && !controls.current?.contains(document.activeElement))) return setBar(undefined);
         const { from, to, head, empty } = view.state.selection.main;
         if (empty) return setBar(undefined);
         const runs = selectedRuns(view);
@@ -255,10 +262,13 @@ export default function AnnotationEditor(props: Props) {
         const panelRect = panel.getBoundingClientRect();
         const fieldRect = container.getBoundingClientRect();
         const bodyRect = body.getBoundingClientRect();
+        const header = panel.querySelector("header");
         const footer = panel.querySelector("footer");
         const mobile = panel.hasAttribute("data-mobile");
         const barWidth = controls.current?.offsetWidth || (mobile ? 138 : 120);
         const barHeight = controls.current?.offsetHeight || (mobile ? 50 : 44);
+        const panelTop = panelRect.top + panel.clientTop;
+        const minTop = header ? Math.max(4, Math.round(header.getBoundingClientRect().bottom - panelTop + 4)) : 4;
         const placed = computeFormatBarPosition({
           first,
           last,
@@ -280,6 +290,7 @@ export default function AnnotationEditor(props: Props) {
             bottom: Math.min(fieldRect.bottom, bodyRect.bottom),
           },
           footerTop: footer ? footer.getBoundingClientRect().top : null,
+          minTop,
           barWidth,
           barHeight,
           mobile,
@@ -290,13 +301,16 @@ export default function AnnotationEditor(props: Props) {
           previous &&
           previous.left === placed.left &&
           previous.top === placed.top &&
+          previous.width === barWidth &&
+          previous.height === barHeight &&
           previous.active.length === active.length &&
           previous.active.every((flag, index) => flag === active[index])
             ? previous
-            : { left: placed.left, top: placed.top, active },
+            : { left: placed.left, top: placed.top, active, width: barWidth, height: barHeight },
         );
       });
     }
+    repositionRef.current = position;
     const view = new EditorView({
       parent: container, doc: current.current.value,
       extensions: [
@@ -393,6 +407,7 @@ export default function AnnotationEditor(props: Props) {
       panel.removeEventListener("scroll", position, true);
       panel.removeEventListener("toggle", position, true);
       panelRef.current = null;
+      repositionRef.current = () => {};
       editor.current = null;
       paint.clear();
       view.destroy();
@@ -405,8 +420,28 @@ export default function AnnotationEditor(props: Props) {
     editor.current?.contentDOM.setAttribute("aria-invalid", String(props.invalid));
   }, [props.invalid]);
 
-  const toolbarNode = bar && <div ref={controls} className={styles.formatBar} role="toolbar" {...uiLabel("文字格式", "Text formatting")}
+  useLayoutEffect(() => {
+    if (props.hidden) setBar(undefined);
+  }, [props.hidden]);
+
+  useLayoutEffect(() => {
+    const view = editor.current;
+    if (!view || view.state.doc.toString() === props.value) return;
+    view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: props.value } });
+  }, [props.value]);
+
+  useLayoutEffect(() => {
+    if (!bar || !controls.current) return;
+    const measuredW = controls.current.offsetWidth;
+    const measuredH = controls.current.offsetHeight;
+    if ((measuredW > 0 && measuredW !== bar.width) || (measuredH > 0 && measuredH !== bar.height)) {
+      repositionRef.current();
+    }
+  }, [bar]);
+
+  const toolbarNode = !props.hidden && bar && <div ref={controls} className={styles.formatBar} role="toolbar" {...uiLabel("文字格式", "Text formatting")}
     style={{ top: bar.top, left: bar.left }}
+    onMouseDown={event => event.preventDefault()}
     onPointerDown={event => event.preventDefault()}
     onBlur={event => {
       if (!event.currentTarget.contains(event.relatedTarget) && !editor.current?.hasFocus) setBar(undefined);

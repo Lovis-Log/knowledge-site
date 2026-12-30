@@ -271,3 +271,32 @@ test("row and column spans leave blank cells instead of shifting formulas left",
     + '<tr><th>原式</th><th>结果</th></tr><tr><td>x</td><td>y</td><td>z</td></tr></table>';
   assert.equal(annotationPaste("", html), "| 轴 | 曲线 |  |\n| --- | --- | --- |\n|  | 原式 | 结果 |\n| x | y | z |");
 });
+
+test("AI paste preserves Gemini data-math, single-line display $$, table/quote math, bold spaces and citation sups", () => {
+  // Gemini inline and block data-math attributes.
+  const geminiHtml = '<p>由 <span class="math-inline" data-math="\\alpha+\\beta">α+β</span> 得</p>'
+    + '<div class="math-block" data-math="\\int_0^1 x\\,dx = \\frac{1}{2}">∫</div>';
+  const geminiMd = annotationPaste("由 α+β 得\n∫", geminiHtml);
+  assert.match(geminiMd, /\$\\alpha\+\\beta\$/);
+  assert.match(geminiMd, /^\$\$\n\\int_0\^1 x\\,dx = \\frac\{1\}\{2\}\n\$\$$/m);
+
+  // Standalone single-line $$...$$ becomes a display math block.
+  const singleLineDisplay = annotationPaste("结论：\n$$E = mc^2$$\n说明", "");
+  assert.match(singleLineDisplay, /^\$\$\nE = mc\^2\n\$\$$/m);
+  assert.equal(walk(parse(singleLineDisplay), "math")[0]?.value, "E = mc^2");
+
+  // Plain-text \(...\) and \[...\] inside Markdown tables keep cells intact and escape pipes.
+  const tablePlain = "| 表达式 | 含义 |\n| --- | --- |\n| \\(|x|\\) | 绝对值 |\n| \\[\\|v\\|\\] | 范数 |";
+  const tableMd = annotationPaste(tablePlain, "");
+  const rows = walk(parse(tableMd), "tableRow");
+  assert.equal(rows.length, 3);
+  for (const row of rows) assert.equal(walk(row, "tableCell").length, 2);
+
+  // Blockquote and list \[...\] keep their enclosing structure.
+  const quoted = annotationPaste("> \\[a^2 + b^2 = c^2\\]", "");
+  assert.equal(quoted, "> $$\n> a^2 + b^2 = c^2\n> $$");
+
+  // HTML <strong> preserves trailing space outside markers; citation <sup>[1]</sup> does not turn into math.
+  const rich = annotationPaste("Hello world [1]", "<p><strong>Hello </strong>world<sup>[1]</sup></p>");
+  assert.equal(rich, "**Hello** world[1]");
+});

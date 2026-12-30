@@ -861,17 +861,8 @@ export function LpSupportScene({ sceneId, sceneContext, onFirstFrame }: SceneCom
               <span className={styles.legendItem}><span className={styles.swatchPoly} />{en ? "Feasible region" : "可行域"}</span>
               <span className={styles.legendItem}><span className={styles.swatchLine} />{en ? "Objective line" : "目标直线"}</span>
               <span className={styles.legendItem}><span className={styles.swatchDash} />{en ? "Optimal support" : "最优支撑线"}</span>
-              <span className={styles.legendItem}><span className={styles.swatchGold} />{en ? "Drag to slide" : "拖动平移"}</span>
+              <span className={styles.legendItem}><span className={styles.swatchGold} />{en ? "Drag" : "拖动"}</span>
             </div>
-            <p className={styles.hint}>
-              {en
-                ? preset.allowRotate
-                  ? "Drag the gold dot on the line to slide it; drag the compass knob to rotate c. Sliders and Reset work from the keyboard."
-                  : "Drag the gold dot on the line to slide it, or use the slider. Reset returns to the supporting line."
-                : preset.allowRotate
-                  ? "拖动直线上的金色圆点平移直线；拖动右上角罗盘圆点转动法向量 c。也可以用滑杆或重置按钮。"
-                  : "拖动直线上的金色圆点平移直线，或使用滑杆；重置回到最优支撑线。"}
-            </p>
           </div>
 
           <div className={styles.side}>

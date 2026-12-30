@@ -341,19 +341,69 @@ function mathFingerprintIndex(): Map<string, string> {
   return new Map<string, string>();
 }
 
+export type MarkdownToken = { kind: "text"; value: string } | { kind: "math"; tex: string };
+
+function registerMathAliases(
+  fingerprints: Map<string, string>,
+  exactKeys: Set<string>,
+  tex: string,
+) {
+  const register = (variant: string, isExact = false) => {
+    if (!variant) return;
+    const key = mathFingerprint(variant);
+    if (isExact) {
+      exactKeys.add(key);
+      fingerprints.set(key, tex);
+    } else if (!exactKeys.has(key) && !fingerprints.has(key)) {
+      fingerprints.set(key, tex);
+    }
+  };
+  register(tex, true);
+  if (tex.includes("\n")) register(tex.replace(/\n/g, "\r\n"), true);
+
+  // Common TeX typesetting upgrades (e.g. \frac -> \dfrac, adding \displaystyle,
+  // \mathrm d vs \mathrm{d}, \leqslant vs \le) should still resolve older anchors.
+  const variants = new Set<string>();
+  const addVariant = (v: string) => {
+    if (v && v !== tex) variants.add(v);
+  };
+  const fracSwapped = tex.replace(/\\(?:d|t)frac(?![a-zA-Z])/g, "\\frac");
+  addVariant(fracSwapped);
+  const dfracSwapped = tex.replace(/\\frac(?![a-zA-Z])/g, "\\dfrac");
+  addVariant(dfracSwapped);
+  for (const base of [tex, fracSwapped, dfracSwapped]) {
+    const noDisplay = base.replace(/^\\displaystyle\s*/, "");
+    addVariant(noDisplay);
+    if (!base.startsWith("\\displaystyle")) {
+      addVariant(`\\displaystyle${base}`);
+      addVariant(`\\displaystyle ${base}`);
+    }
+    addVariant(base.replace(/\\mathrm\s+([a-zA-Z]+)/g, "\\mathrm{$1}"));
+    addVariant(base.replace(/\\mathrm\{([a-zA-Z]+)\}/g, "\\mathrm $1"));
+    addVariant(base.replace(/\\leqslant(?![a-zA-Z])/g, "\\le"));
+    addVariant(base.replace(/\\geqslant(?![a-zA-Z])/g, "\\ge"));
+    addVariant(base.replace(/\\leqslant(?![a-zA-Z])/g, "\\leq"));
+    addVariant(base.replace(/\\geqslant(?![a-zA-Z])/g, "\\geq"));
+  }
+  for (const variant of variants) register(variant, false);
+}
+
 /**
- * Extract every inline and display formula from chapter Markdown, keyed by the
- * same SHA-256 fingerprint that the reader's annotation index embeds inside
- * `reading_annotations.quote`. Mirrors remark-math's delimiter handling
- * (fenced/inline code, escaped dollars, blockquote-prefixed display math,
- * `$$...$$` inline math, and leading/trailing padding).
+ * Tokenize chapter Markdown into prose and math spans, mirroring remark-math's
+ * delimiter handling (fenced/inline code, escaped dollars, blockquote-prefixed
+ * display math, `$$...$$` inline math, and leading/trailing padding).
  */
-export function extractMarkdownMathFingerprints(markdown: string): Map<string, string> {
-  const fingerprints = mathFingerprintIndex();
-  const add = (tex: string) => {
+export function tokenizeMarkdownMath(markdown: string): MarkdownToken[] {
+  const tokens: MarkdownToken[] = [];
+  const pushText = (value: string) => {
+    if (!value) return;
+    const prev = tokens.at(-1);
+    if (prev?.kind === "text") prev.value += value;
+    else tokens.push({ kind: "text", value });
+  };
+  const pushMath = (tex: string) => {
     if (!tex) return;
-    fingerprints.set(mathFingerprint(tex), tex);
-    if (tex.includes("\n")) fingerprints.set(mathFingerprint(tex.replace(/\n/g, "\r\n")), tex);
+    tokens.push({ kind: "math", tex });
   };
   const lines = markdown.replace(/\r\n?/g, "\n").split("\n");
   const quoteMarker = /^ {0,3}> ?/;
@@ -404,6 +454,7 @@ export function extractMarkdownMathFingerprints(markdown: string): Map<string, s
         i++;
         if (closesMarker(rest, marker, length)) break;
       }
+      pushText("\n");
       continue;
     }
 
@@ -432,7 +483,8 @@ export function extractMarkdownMathFingerprints(markdown: string): Map<string, s
         content.push(line);
         j++;
       }
-      add(content.join("\n"));
+      pushMath(content.join("\n"));
+      pushText("\n");
       i = j;
       continue;
     }
@@ -449,17 +501,41 @@ export function extractMarkdownMathFingerprints(markdown: string): Map<string, s
       j++;
     }
     if (!chunkLines.length) {
+      pushText("\n");
       i++;
       continue;
     }
-    scanInlineMath(chunkLines.join("\n"), add);
+    scanInlineMathTokens(chunkLines.join("\n"), pushText, pushMath);
+    pushText("\n");
     i = j;
+  }
+  return tokens;
+}
+
+/**
+ * Extract every inline and display formula from chapter Markdown, keyed by the
+ * same SHA-256 fingerprint that the reader's annotation index embeds inside
+ * `reading_annotations.quote`, plus common TeX normalization aliases.
+ */
+export function extractMarkdownMathFingerprints(markdown: string): Map<string, string> {
+  const fingerprints = mathFingerprintIndex();
+  const exactKeys = new Set<string>();
+  for (const token of tokenizeMarkdownMath(markdown)) {
+    if (token.kind === "math") registerMathAliases(fingerprints, exactKeys, token.tex);
   }
   return fingerprints;
 }
 
-function scanInlineMath(chunk: string, add: (tex: string) => void) {
+function scanInlineMathTokens(
+  chunk: string,
+  addText: (text: string) => void,
+  addMath: (tex: string) => void,
+) {
   let pos = 0;
+  let textStart = 0;
+  const flushText = (end: number) => {
+    if (end > textStart) addText(chunk.slice(textStart, end));
+  };
   while (pos < chunk.length) {
     const char = chunk[pos];
     if (char === "\\") {
@@ -509,13 +585,103 @@ function scanInlineMath(chunk: string, add: (tex: string) => void) {
       pos = start;
       continue;
     }
+    flushText(pos);
     let tex = chunk.slice(start, close);
     const padStart = tex[0] === " " || tex[0] === "\n";
     const padEnd = tex.length > 0 && (tex[tex.length - 1] === " " || tex[tex.length - 1] === "\n");
     if (padStart && padEnd && tex.slice(1, -1).length > 0) tex = tex.slice(1, -1);
-    add(tex);
+    addMath(tex);
     pos = close + open;
+    textStart = pos;
   }
+  flushText(chunk.length);
+}
+
+function normalizeProseForMatch(value: string) {
+  return value
+    .replace(/^ {0,3}#{1,6}[ \t]+/gm, "")
+    .replace(/\*\*|__|~~/g, "")
+    .replace(/\\([\\`*_{}[\]()#+\-.!|])/g, "$1")
+    .replace(/\s+/gu, " ");
+}
+
+/**
+ * Fallback recovery when a chapter formula's TeX changed after the annotation
+ * was created: align the quote's prose segments against tokenized chapter
+ * Markdown and pick the matching math spans only when there is a unique match.
+ */
+function recoverByContextTokens(quote: string, tokens: readonly MarkdownToken[]): string | null {
+  const parts: Array<{ kind: "text"; value: string } | { kind: "math" }> = [];
+  let cursor = 0;
+  for (const match of quote.matchAll(formulaTokenPattern)) {
+    const start = match.index ?? 0;
+    if (start > cursor) parts.push({ kind: "text", value: quote.slice(cursor, start) });
+    parts.push({ kind: "math" });
+    cursor = start + match[0].length;
+  }
+  if (cursor < quote.length) parts.push({ kind: "text", value: quote.slice(cursor) });
+  const mathCount = parts.filter((part) => part.kind === "math").length;
+  const anchorChars = parts
+    .filter((part): part is { kind: "text"; value: string } => part.kind === "text")
+    .map((part) => part.value.replace(/\s+/gu, ""))
+    .join("").length;
+  if (!mathCount || anchorChars < 4) return null;
+
+  const normTokens = tokens.map((token) =>
+    token.kind === "text"
+      ? { kind: "text" as const, value: normalizeProseForMatch(token.value) }
+      : token,
+  );
+  const normParts = parts.map((part) =>
+    part.kind === "text"
+      ? { kind: "text" as const, value: normalizeProseForMatch(part.value) }
+      : part,
+  );
+
+  const matchAt = (startIndex: number): string[] | null => {
+    const captured: string[] = [];
+    let ti = startIndex;
+    for (let pi = 0; pi < normParts.length; pi++) {
+      const part = normParts[pi];
+      const tok = normTokens[ti];
+      if (!tok) return null;
+      if (part.kind === "math") {
+        if (tok.kind !== "math") return null;
+        captured.push(tok.tex);
+        ti++;
+      } else {
+        if (tok.kind !== "text") return null;
+        const expected = part.value.trim();
+        const actual = tok.value.trim();
+        if (pi === 0) {
+          if (expected && !actual.endsWith(expected)) return null;
+        } else if (pi === normParts.length - 1) {
+          if (expected && !actual.startsWith(expected)) return null;
+        } else if (actual !== expected) {
+          return null;
+        }
+        ti++;
+      }
+    }
+    return captured;
+  };
+
+  let unique: string[] | null = null;
+  for (let i = 0; i <= normTokens.length - normParts.length; i++) {
+    const found = matchAt(i);
+    if (!found) continue;
+    if (unique) return null; // Ambiguous match: do not guess.
+    unique = found;
+  }
+  if (!unique) return null;
+
+  let mi = 0;
+  const rebuilt = parts.map((part) => {
+    if (part.kind === "text") return part.value;
+    const tex = unique![mi++].replace(/\s+/gu, " ").trim();
+    return tex ? `$${tex}$` : "";
+  }).join("").replace(/\s+/gu, " ").trim();
+  return rebuilt ? truncateSafeMathText(rebuilt, excerptLimit) : null;
 }
 
 /** True when a stored excerpt lacks math delimiters but its anchor quote contains formulas. */
@@ -525,13 +691,13 @@ export function needsExcerptRecovery(excerpt: string, quote: string) {
 
 /**
  * Replace formula fingerprints in an anchor quote with `$...$` TeX from the
- * chapter's formulas, or fall back to the stored excerpt when any formula
- * cannot be resolved.
+ * chapter's formulas, or fall back to unique context alignment / stored excerpt.
  */
 export function recoverExcerptFromQuote(
   excerpt: string,
   quote: string,
   fingerprints: ReadonlyMap<string, string>,
+  tokens?: readonly MarkdownToken[],
 ): string {
   if (!needsExcerptRecovery(excerpt, quote)) return excerpt;
   let resolved = true;
@@ -545,9 +711,15 @@ export function recoverExcerptFromQuote(
     resolved = false;
     return match;
   });
-  if (!resolved || recovered === quote) return excerpt;
-  const normalized = recovered.replace(/\s+/gu, " ").trim();
-  return normalized ? truncateSafeMathText(normalized, excerptLimit) : excerpt;
+  if (resolved && recovered !== quote) {
+    const normalized = recovered.replace(/\s+/gu, " ").trim();
+    return normalized ? truncateSafeMathText(normalized, excerptLimit) : excerpt;
+  }
+  if (tokens?.length) {
+    const contextual = recoverByContextTokens(quote, tokens);
+    if (contextual) return contextual;
+  }
+  return excerpt;
 }
 
 type ChapterContent = {
@@ -613,20 +785,59 @@ export async function annotationPageExcerpts(
   ).bind(contentVersion, ...keyList).all<{ key: string; json: string }>();
   const bodies = new Map<string, Partial<Record<AnnotationAnchor["view"], string>>>();
   for (const entry of results) bodies.set(entry.key, chapterBodies(entry.json));
-  const fingerprintIndexes = new Map<string, Map<string, string>>();
+  const fingerprintIndexes = new Map<string, { fingerprints: Map<string, string>; tokens: MarkdownToken[] }>();
   for (const { row, index, target } of pending) {
     const key = `chapters/${target.book}/${target.chapter}`;
     const body = bodies.get(key)?.[row.view];
     if (!body) continue;
     const cacheKey = `${key}\u0000${row.view}`;
-    let fingerprints = fingerprintIndexes.get(cacheKey);
-    if (!fingerprints) {
-      fingerprints = extractMarkdownMathFingerprints(body);
-      fingerprintIndexes.set(cacheKey, fingerprints);
+    let entry = fingerprintIndexes.get(cacheKey);
+    if (!entry) {
+      const tokens = tokenizeMarkdownMath(body);
+      const fingerprints = mathFingerprintIndex();
+      const exactKeys = new Set<string>();
+      for (const token of tokens) {
+        if (token.kind === "math") registerMathAliases(fingerprints, exactKeys, token.tex);
+      }
+      entry = { fingerprints, tokens };
+      fingerprintIndexes.set(cacheKey, entry);
     }
-    excerpts[index] = recoverExcerptFromQuote(row.excerpt, row.quote, fingerprints);
+    excerpts[index] = recoverExcerptFromQuote(row.excerpt, row.quote, entry.fingerprints, entry.tokens);
   }
   return excerpts;
+}
+
+/**
+ * Recover flattened-math excerpts on single-chapter annotation lists (only hits
+ * `content_entries` when at least one row actually needs recovery).
+ */
+export async function recoverChapterAnnotationExcerpts(
+  db: D1DatabaseSession,
+  contentVersion: string,
+  target: Target,
+  annotations: readonly ReadingAnnotation[],
+): Promise<ReadingAnnotation[]> {
+  if (!annotations.some((note) => needsExcerptRecovery(note.excerpt, note.anchor.quote))) {
+    return annotations as ReadingAnnotation[];
+  }
+  const rows = annotations.map((note, index) => ({
+    cursor: index,
+    book: target.book,
+    chapter: target.chapter,
+    id: note.id,
+    title: note.title ?? null,
+    excerpt: note.excerpt,
+    quote: note.anchor.quote,
+    markdown: note.markdown,
+    updatedAt: note.updatedAt,
+    revision: note.revision,
+    start: note.anchor.start,
+    view: note.anchor.view,
+  }));
+  const excerpts = await annotationPageExcerpts(db, contentVersion, rows, () => target);
+  return annotations.map((note, index) =>
+    excerpts[index] === note.excerpt ? note : { ...note, excerpt: excerpts[index] },
+  );
 }
 
 export function readingAnnotationsChapterQuery(
@@ -649,9 +860,14 @@ export async function getReadingAnnotations(
   db: D1DatabaseSession,
   account: string,
   target: Target,
+  contentVersion?: string,
 ) {
   const { results } = await readingAnnotationsChapterQuery(db, account, target).all<AnnotationRow>();
-  return { account, annotations: mapReadingAnnotationRows(results) };
+  const mapped = mapReadingAnnotationRows(results);
+  const annotations = contentVersion
+    ? await recoverChapterAnnotationExcerpts(db, contentVersion, target, mapped)
+    : mapped;
+  return { account, annotations };
 }
 
 export async function saveReadingAnnotation(

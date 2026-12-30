@@ -9,12 +9,12 @@ function Still({ snapshot, scene, fallback }: StudySceneProps) {
   const display = ["least-squares", "basis-coordinates", "dot-projection"].includes(scene)
     ? mathReadout : (value: string) => value;
   return <div className="study-still">
-    {snapshot && <strong>{display(snapshot.title)}</strong>}
+    {snapshot && <div className="study-still-head"><span className="study-badge"><UiText zh="交互" en="Interactive" /></span><strong>{display(snapshot.title)}</strong></div>}
     {fallback && !snapshot?.precedingImage && <ZoomImage src={fallback} alt={snapshot?.alt ?? snapshot?.takeaway ?? scene} />}
     {snapshot?.rows && <table><tbody>{snapshot.rows.map(([label,...values], i) =>
       <tr key={i}><th scope="row">{display(label)}</th>{values.map((value,k) => <td key={k}>{display(value)}</td>)}</tr>)}</tbody></table>}
     {snapshot && <div>{display(snapshot.takeaway)}</div>}
-    {!snapshot && !fallback && <UiText zh="交互图示" en="Interactive figure" />}
+    {!snapshot && !fallback && <span className="study-badge"><UiText zh="交互" en="Interactive" /></span>}
   </div>;
 }
 

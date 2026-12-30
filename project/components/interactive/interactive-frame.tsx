@@ -24,7 +24,7 @@ export interface InteractiveFrameProps {
 export function InteractiveFrame({
   sceneId,
   title,
-  badge = { zh: "交互图示", en: "Interactive" },
+  badge = { zh: "交互", en: "Interactive" },
   headerControls,
   toolbar,
   probe,
@@ -53,9 +53,9 @@ export function InteractiveFrame({
           <span className={styles.badge}>
             <UiText zh={badge.zh} en={badge.en} />
           </span>
-          <p className={styles.title}>
+          <div className={styles.title}>
             <UiText zh={title.zh} en={title.en} />
-          </p>
+          </div>
         </div>
         {headerControls ? <div className={styles.controls}>{headerControls}</div> : null}
       </div>
@@ -68,9 +68,11 @@ export function InteractiveFrame({
 
       {probe || readout ? (
         <figcaption className={styles.footer}>
-          <span className={styles.probe} aria-live={inline ? "off" : "polite"}>
-            {probe}
-          </span>
+          {probe ? (
+            <span className={styles.probe} aria-live={inline ? "off" : "polite"}>
+              {probe}
+            </span>
+          ) : null}
           {readout ? <span className={styles.readout}>{readout}</span> : null}
         </figcaption>
       ) : null}
