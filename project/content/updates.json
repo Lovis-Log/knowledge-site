@@ -8,8 +8,8 @@
         "en": "36 chapters gain interactive figures. Trace knapsack updates cell by cell, slice a hyperboloid, or work backwards from payoffs to find the best offer."
       },
       {
-        "zh": "交互图载入前即可阅读关键步骤和数值，打印时保留静态对照。修正了数列极限的邻域对照，改进了相图拖动和割线重合时的提示。",
-        "en": "Worked examples are readable before the controls load and remain available in print. The sequence comparison, phase portrait dragging and coincident secant points have been revised."
+        "zh": "交互图载入前即可阅读关键步骤和数值，打印时保留静态对照。修正了数列极限的邻域对照，改进了相图拖动、割线重合提示和线代分式排版。",
+        "en": "Worked examples are readable before the controls load and remain available in print. The sequence comparison, phase portrait controls, coincident-point feedback and fraction layout in linear algebra have been revised."
       }
     ],
     "content": [

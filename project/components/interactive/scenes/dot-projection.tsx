@@ -1,5 +1,7 @@
 "use client";
 
+import { mathReadout } from "../scene-math-text";
+
 import {
   useCallback,
   useEffect,
@@ -1136,7 +1138,7 @@ function DotDuality({ sceneId }: { sceneId: string }) {
               <tbody>
                 <tr>
                   <th scope="row">{tr("单位方向 v̂", "Unit direction v̂")}</th>
-                  <td className={styles.value}>{DUAL_U_FRACTION}</td>
+                  <td className={styles.value}>{mathReadout(DUAL_U_FRACTION)}</td>
                   <td className={styles.note}>{tr("方向固定，|v̂| = 1，只改变 |v|", "Direction fixed, |v̂| = 1; only |v| changes")}</td>
                 </tr>
                 <tr data-active={isUnit ? "true" : undefined}>

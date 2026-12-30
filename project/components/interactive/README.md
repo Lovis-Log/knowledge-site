@@ -31,3 +31,7 @@ Use an existing local image under `/images/` or `/course-materials/`. Keep the a
 - `SceneHost` loads the runtime only in chapters with scenes. Warm modules near the viewport, mount visible instances and keep a single accessible layer. Stop at eight seconds until explicit retry. Late results cannot replace the fallback. Canvas readiness requires a successful visible, nonzero frame. Report failures locally and clean up observers on disposal.
 - Use `inline` and `stageHeight="auto"` for variable-height diagrams. Keep blank space scrollable, reserve at least a 48 px diameter for a two-dimensional handle, coalesce movement per frame, restore on Escape or cancellation and support keyboard adjustment. Verify sleep offscreen and while idle.
 - Check `scene-runtime.test.ts`, `study-blocks.test.ts`, the course-specific models and the real chapter in both themes. For a question, confirm that the next solution paragraph stays folded and favorite text contains neither the fence nor its guide. Roll back a single example by restoring its Markdown and rebuilding the question and image indexes.
+
+### Exact readouts
+
+Keep the numeric model separate from display. In algebra scenes, render rational values with `mathReadout` for both the initial table and updated DOM. Use aligned text and a horizontal rule inside SVG. Leave program syntax, units and counters alone. Check negative signs, narrow rows, print output and the slider's accessible value.

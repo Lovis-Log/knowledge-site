@@ -1,5 +1,7 @@
 "use client";
 
+import { mathReadout } from "../scene-math-text";
+
 import {
   Fragment,
   useCallback,
@@ -344,7 +346,7 @@ export function LeastSquaresScene({ sceneId, sceneContext, onFirstFrame }: Scene
             {residualVector.map((value, index) => (
               <Fragment key={index}>
                 {index > 0 ? ", " : ""}
-                <span className={styles.nowrap}>{value}</span>
+                <span className={styles.nowrap}>{mathReadout(value)}</span>
               </Fragment>
             ))}
             )
@@ -355,9 +357,9 @@ export function LeastSquaresScene({ sceneId, sceneContext, onFirstFrame }: Scene
         label: en ? "Sum of squares" : "残差平方和",
         value: (
           <>
-            Q = {fraction(checks.sse)} ≈ {fmtNum(checks.sse, 3)}
+            Q = {mathReadout(fraction(checks.sse))} ≈ {fmtNum(checks.sse, 3)}
             {en ? " · min " : " · 最小 "}
-            {fraction(minSse)} ≈ {fmtNum(minSse, 3)}
+            {mathReadout(fraction(minSse))} ≈ {fmtNum(minSse, 3)}
           </>
         ),
       },
@@ -473,7 +475,7 @@ export function LeastSquaresScene({ sceneId, sceneContext, onFirstFrame }: Scene
             aria-pressed={optimal}
             onClick={snapToOptimum}
           >
-            {en ? "Back to C = 2/3, D = 1/2" : "回到 C = 2/3、D = 1/2"}
+            {en ? "Use the least-squares solution" : "回到最小二乘解"}
           </button>
         ) : (
           <>
@@ -554,14 +556,7 @@ export function LeastSquaresScene({ sceneId, sceneContext, onFirstFrame }: Scene
                     />
                     <circle cx={sx(point.x)} cy={sy(fitted)} r={2} fill="var(--study-brick-ink)" />
                     {lecture ? (
-                      <text
-                        className={`${styles.residualLabel} ${styles.haloText}`}
-                        x={sx(point.x) + 6}
-                        y={sy((point.y + fitted) / 2) + 4}
-                        textAnchor="start"
-                      >
-                        {fraction(residual)}
-                      </text>
+                      <ResidualLabel text={fraction(residual)} x={sx(point.x) + 6} y={sy((point.y + fitted) / 2)} />
                     ) : null}
                   </g>
                 );
@@ -651,7 +646,7 @@ export function LeastSquaresScene({ sceneId, sceneContext, onFirstFrame }: Scene
                       ? (en ? "Intercept C" : "截距 C")
                       : (en ? "Intercept b₀" : "截距 b₀")}
                   </label>
-                  <span className={styles.controlValue}>{b0Sym} = {b0ValueText}</span>
+                  <span className={styles.controlValue}>{b0Sym} = {mathReadout(b0ValueText)}</span>
                 </div>
                 <input
                   id={`${uid}-i0`}
@@ -673,7 +668,7 @@ export function LeastSquaresScene({ sceneId, sceneContext, onFirstFrame }: Scene
                       ? (en ? "Slope D" : "斜率 D")
                       : (en ? "Slope b₁" : "斜率 b₁")}
                   </label>
-                  <span className={styles.controlValue}>{b1Sym} = {b1ValueText}</span>
+                  <span className={styles.controlValue}>{b1Sym} = {mathReadout(b1ValueText)}</span>
                 </div>
                 <input
                   id={`${uid}-i1`}
@@ -691,12 +686,12 @@ export function LeastSquaresScene({ sceneId, sceneContext, onFirstFrame }: Scene
             </div>
 
             <div className={styles.readout}>
-              <p className={styles.status} data-ok={optimal || undefined}>{statusText()}</p>
+              <p className={styles.status} data-ok={optimal || undefined}>{mathReadout(statusText())}</p>
               <dl className={styles.rows}>
                 {readoutRows.map(row => (
                   <div className={styles.row} key={row.label}>
                     <dt>{row.label}</dt>
-                    <dd>{row.value}</dd>
+                    <dd>{typeof row.value === "string" ? mathReadout(row.value) : row.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -706,4 +701,20 @@ export function LeastSquaresScene({ sceneId, sceneContext, onFirstFrame }: Scene
       </div>
     </InteractiveFrame>
   );
+}
+
+function ResidualLabel({ text, x, y }: { text: string; x: number; y: number }) {
+  const match = /^(−?)(\d+)\/(\d+)$/.exec(text);
+  const className = styles.residualLabel + " " + styles.haloText;
+  if (!match) return <text className={className} x={x} y={y+4}>{text}</text>;
+  const [, sign, top, bottom] = match;
+  const w = Math.max(top.length, bottom.length) * 9 + 4;
+  return <g className={className} transform={"translate(" + x + " " + y + ")"}>
+    {sign && <text y={4}>{sign}</text>}
+    <g transform={sign ? "translate(11 0)" : undefined} textAnchor="middle">
+      <text x={w/2} y={-3}>{top}</text>
+      <text x={w/2} y={14}>{bottom}</text>
+      <path d={"M0 0H" + w} stroke="var(--study-brick-ink)" strokeWidth={1.4} />
+    </g>
+  </g>;
 }

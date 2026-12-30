@@ -1,5 +1,7 @@
 "use client";
 
+import { mathReadout } from "../scene-math-text";
+
 import {
   useCallback,
   useEffect,
@@ -996,7 +998,7 @@ function JenniferBasis({ sceneId }: { sceneId: string }) {
                 aria-pressed={vecEq(units, preset.units)}
                 onClick={() => applyPreset(preset)}
               >
-                <UiText zh={preset.zh} en={preset.en} />
+                <span>{mathReadout(tr(preset.zh, preset.en))}</span>
               </button>
             ))}
           </div>
@@ -1015,7 +1017,7 @@ function JenniferBasis({ sceneId }: { sceneId: string }) {
                 onChange={(event) => setSlider(0, Number(event.target.value))}
                 {...uiLabel("她的坐标 c₁", "Her coordinate c₁")}
               />
-              <span className={base.sliderVal}>{fmtThird(units[0])}</span>
+              <span className={base.sliderVal}>{mathReadout(fmtThird(units[0]))}</span>
             </label>
             <label className={base.sliderLabel}>
               <span>c₂</span>
@@ -1031,16 +1033,16 @@ function JenniferBasis({ sceneId }: { sceneId: string }) {
                 onChange={(event) => setSlider(1, Number(event.target.value))}
                 {...uiLabel("她的坐标 c₂", "Her coordinate c₂")}
               />
-              <span className={base.sliderVal}>{fmtThird(units[1])}</span>
+              <span className={base.sliderVal}>{mathReadout(fmtThird(units[1]))}</span>
             </label>
           </div>
         </div>
       }
-      readout={
+      readout={mathReadout(
         direction === "to-ours"
           ? `c = ${fmtThirdVec(r.units)} → A → x = ${fmtThirdVec(r.xNumerators)}`
           : `x = ${fmtThirdVec(r.xNumerators)} → A⁻¹ → c = ${fmtThirdVec(r.backUnits)}`
-      }
+      )}
       announcement={lang === "en" ? notice.en : notice.zh}
     >
       <div className={styles.stage} ref={rootRef}>
@@ -1094,7 +1096,7 @@ function JenniferBasis({ sceneId }: { sceneId: string }) {
               <Arrow x1={sx(0)} y1={sy(0)} x2={sx(x[0])} y2={sy(x[1])} tone="ink" width={3} />
               <text x={b1Pos[0]} y={b1Pos[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelAmber}`}>b₁</text>
               <text x={b2Pos[0]} y={b2Pos[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelAmber}`}>b₂</text>
-              <text x={xLabelPos[0]} y={xLabelPos[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelInk}`}>x = {fmtThirdVec(r.xNumerators)}</text>
+              <text x={xLabelPos[0]} y={xLabelPos[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelInk}`}>{r.xNumerators.every(n => n % 3 === 0) ? "x = " + fmtThirdVec(r.xNumerators) : "x"}</text>
               <DragHandle
                 x={sx(x[0])}
                 y={sy(x[1])}
@@ -1116,16 +1118,16 @@ function JenniferBasis({ sceneId }: { sceneId: string }) {
           <div className={styles.panel}>
             <p className={styles.status}>
               {direction === "to-ours"
-                ? tr(
+                ? mathReadout(tr(
                     `她给出 c = ${fmtThirdVec(r.units)}：按 c₁b₁ + c₂b₂ 重建出同一个箭头 x = ${fmtThirdVec(r.xNumerators)}。`,
                     `She gives c = ${fmtThirdVec(r.units)}: weighting her basis vectors rebuilds the same arrow x = ${fmtThirdVec(r.xNumerators)}.`,
-                  )
+                  ))
                 : (
                     <>
-                      {tr(
+                      {mathReadout(tr(
                         `由我们的 x = ${fmtThirdVec(r.xNumerators)} 乘 A⁻¹ 回到她的 c = ${fmtThirdVec(r.backUnits)}：与出发坐标相同。`,
                         `From our x = ${fmtThirdVec(r.xNumerators)}, A⁻¹ returns her c = ${fmtThirdVec(r.backUnits)}: the starting coordinates.`,
-                      )}
+                      ))}
                       {r.roundTrip ? <b className={styles.ok}> ✓</b> : null}
                     </>
                   )}
@@ -1147,23 +1149,23 @@ function JenniferBasis({ sceneId }: { sceneId: string }) {
                 </tr>
                 <tr>
                   <th scope="row">{tr("她的坐标 c", "Her coordinates c")}</th>
-                  <td className={styles.value}>{fmtThirdVec(r.units)}</td>
-                  <td className={styles.note}>{`c = ${fmtThird(r.units[0])}·b₁ + ${fmtThird(r.units[1])}·b₂`}</td>
+                  <td className={styles.value}>{mathReadout(fmtThirdVec(r.units))}</td>
+                  <td className={styles.note}>{mathReadout(`c = ${fmtThird(r.units[0])}·b₁ + ${fmtThird(r.units[1])}·b₂`)}</td>
                 </tr>
                 <tr data-active={activeRow === "forward" ? "true" : undefined}>
                   <th scope="row">{tr("正向 x = Ac", "Forward x = Ac")}</th>
-                  <td className={styles.value}>{fmtThirdVec(r.xNumerators)}</td>
+                  <td className={styles.value}>{mathReadout(fmtThirdVec(r.xNumerators))}</td>
                   <td className={styles.note}>
-                    {tr(
+                    {mathReadout(tr(
                       `2c₁ − c₂ = ${fmtThird(r.xNumerators[0])}，c₁ + c₂ = ${fmtThird(r.xNumerators[1])}`,
                       `2c₁ − c₂ = ${fmtThird(r.xNumerators[0])}, c₁ + c₂ = ${fmtThird(r.xNumerators[1])}`,
-                    )}
+                    ))}
                   </td>
                 </tr>
                 <tr data-active={activeRow === "back" ? "true" : undefined}>
                   <th scope="row">{tr("反向 c = A⁻¹x", "Back c = A⁻¹x")}</th>
-                  <td className={styles.value}>{fmtThirdVec(r.backUnits)}</td>
-                  <td className={styles.note}>{tr("A⁻¹ = 1/3 · [[1, 1], [−1, 2]]；回到出发坐标", "A⁻¹ = 1/3 · [[1, 1], [−1, 2]]; returns the starting coordinates")}</td>
+                  <td className={styles.value}>{mathReadout(fmtThirdVec(r.backUnits))}</td>
+                  <td className={styles.note}>{mathReadout(tr("A⁻¹ = 1/3 · [[1, 1], [−1, 2]]；回到出发坐标", "A⁻¹ = 1/3 · [[1, 1], [−1, 2]]; returns the starting coordinates"))}</td>
                 </tr>
               </tbody>
             </table>

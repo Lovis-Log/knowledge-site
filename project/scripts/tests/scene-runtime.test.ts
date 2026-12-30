@@ -176,3 +176,28 @@ test("streamed chapters retain a script-free reading path and print only the sta
   const css = await readFile("app/reader-refinements.css", "utf8");
   assert.match(css, /@media print\s*\{[^@]*\.study-live[^@]*display: none !important[^@]*\.study-static[^@]*visibility: visible !important/);
 });
+
+test("worked algebra examples render exact fractions in static and printable markup", async () => {
+  const { mathReadout } = await import("../../components/interactive/scene-math-text");
+  const { StudyScene } = await import("../../components/study-scene");
+  const example = renderToStaticMarkup(createElement("span", null, mathReadout("−1/6, 1/3, t/2.")));
+  assert.match(example, /−<math[^>]*><mfrac><mn>1<\/mn><mn>6<\/mn>/);
+  assert.match(example, /<mfrac><mi>t<\/mi><mn>2<\/mn>/);
+  assert.equal(mathReadout("m/s · 3.14 · x²"), "m/s · 3.14 · x²");
+  for (const [book,chapter,scene] of [
+    ["mit-linear-algebra","16-least-squares","least-squares"],
+    ["3b1b-essence-of-linear-algebra","13-change-of-basis","basis-coordinates"],
+    ["3b1b-essence-of-linear-algebra","09-dot-products-and-duality","dot-projection"],
+  ]) {
+    const sceneContext = {book,chapter};
+    const versions = getBook(book)!.chapters.find(c=>c.slug === chapter)!.versions;
+    for (const [lang,v] of Object.entries(versions)) {
+      const snapshots = buildSceneSnapshots(sceneContext,lang,v.body)!;
+      const snapshot = Object.values(snapshots).find(s=>s.scene === scene);
+      assert.ok(snapshot, chapter);
+      const html = renderToStaticMarkup(createElement(StudyScene,{scene,sceneContext,snapshot}));
+      assert.match(html, /<mfrac>/);
+      assert.doesNotMatch(html.replace(/<[^>]+>/g,""), /(?:\d|t)\/\d/);
+    }
+  }
+});

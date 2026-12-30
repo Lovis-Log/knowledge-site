@@ -53,6 +53,9 @@ export const sceneHeights: Record<string, readonly number[]> = {
 // change-of-basis identity. Their narrow controls wrap to more rows.
 export function exampleHeight(scene: string, book: string) {
   const base = sceneHeights[scene];
+  if (book === "3b1b-essence-of-linear-algebra" && scene === "basis-coordinates") {
+    return [1392, 1296, 1168, 1040, 896];
+  }
   if (!book.startsWith("mit-") || !base) return base;
   switch (scene) {
     case "lp-support": return [1280, 1216, ...base.slice(2)];

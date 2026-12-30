@@ -586,3 +586,10 @@ html:has(#main .route-loading .rocket-loader) .navigation-feedback__rocket { dis
   @container study (width < 400px) { .study-stack { min-height: var(--scene-h1, auto); } }
   @container study (width < 310px) { .study-stack { min-height: var(--scene-h0, auto); } }
 }
+
+[data-study-scene] math.scene-fraction {
+  math-style: normal;
+  margin-inline: .1em;
+  font-size: 1em;
+  color: inherit;
+}
