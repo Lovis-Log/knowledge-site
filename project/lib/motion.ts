@@ -72,6 +72,55 @@ export function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
 }
 
+/**
+ * Draw a refined jewel-like draggable handle matching LovisMind Interactive V2:
+ * soft translucent hover/active halo + crisp paper cutout ring + compact core dot.
+ */
+export function drawCanvasHandle(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  palette: InteractivePalette,
+  options: {
+    hover?: number;
+    active?: number;
+    color?: string;
+    stroke?: string;
+    radius?: number;
+  } = {},
+): void {
+  const emphasis = clamp(Math.max(options.hover ?? 0, options.active ?? 0), 0, 1);
+  const coreR = lerp(options.radius ?? 4.8, (options.radius ?? 4.8) + 1.1, emphasis);
+  const haloR = lerp(10.5, 15.5, emphasis);
+  const fill = options.color ?? palette.gold;
+  const stroke = options.stroke ?? (palette.isDark ? palette.paper : palette.accentInk);
+
+  ctx.save();
+  // Translucent focus/hover halo
+  ctx.beginPath();
+  ctx.arc(x, y, haloR, 0, Math.PI * 2);
+  ctx.fillStyle = fill;
+  ctx.globalAlpha = lerp(0.14, 0.3, emphasis);
+  ctx.fill();
+
+  // Crisp paper separation ring so handles never blur into arrow tips or curves
+  ctx.globalAlpha = 1;
+  ctx.beginPath();
+  ctx.arc(x, y, coreR + 2.1, 0, Math.PI * 2);
+  ctx.fillStyle = palette.pageSheet;
+  ctx.fill();
+
+  // Compact core dot
+  ctx.beginPath();
+  ctx.arc(x, y, coreR, 0, Math.PI * 2);
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.strokeStyle = stroke;
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+  ctx.restore();
+}
+
 export function readUiLang(): UiLang {
   if (typeof document === "undefined") return "en";
   return document.documentElement.dataset.uiLang === "en" ? "en" : "zh";

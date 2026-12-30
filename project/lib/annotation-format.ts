@@ -23,13 +23,119 @@ function restoreArrayPipes(value: string) {
     : value;
 }
 
+// Work on a parser-only copy. Never move a UTF-16 offset or line ending.
+export function maskUnbalancedDisplayMath(source: string) {
+  if (!source.includes("$$")) return source;
+  const lines = source.split("\n");
+  const content = (line: string) => line.replace(/^[ \t]*(?:>[ \t]*)*(?:(?:[-+*]|\d+[.)])[ \t]+)?/, "").trimEnd();
+  // Across a blank line prefer a complete following block over a damaged one.
+  function opensNextBlock(index: number) {
+    for (let i = index + 1; i < lines.length; i++) {
+      const body = content(lines[i]);
+      if (body === "$$") return i > index + 1;
+      if (!body || /[$`~]/.test(body)) break;
+    }
+    return false;
+  }
+  let code = "";
+  let pending: { index: number; original: string; hasBody: boolean } | undefined;
+  let gap = false;
+  for (let i = 0; i < lines.length; i++) {
+    const original = lines[i];
+    const line = content(original);
+    const fence = /^(`{3,}|~{3,})/.exec(line)?.[0];
+    if (code) {
+      if (fence?.startsWith(code) && line === fence) code = "";
+      continue;
+    }
+    if (fence) {
+      code = fence;
+      pending = undefined;
+      continue;
+    }
+    if (!line) {
+      if (pending?.hasBody) gap = true;
+      continue;
+    }
+    if (line === "$$" && pending?.hasBody && !(gap && opensNextBlock(i))) {
+      lines[pending.index] = pending.original;
+      pending = undefined;
+      continue;
+    }
+    // A fresh opener, compact formula or inline math starts an independent region.
+    if (/^\$\$[^$]+\$$/.test(line)) {
+      lines[i] = original.replace("$$", "  ");
+      pending = undefined;
+    } else if (line.startsWith("$$") && !line.slice(2).includes("$")) {
+      pending = { index: i, original, hasBody: line !== "$$" };
+      gap = false;
+      lines[i] = original.replace("$$", "  ");
+    } else if (gap || /(^|[^\\])\$/.test(line)) {
+      pending = undefined;
+    } else if (pending) {
+      pending.hasBody = true;
+    }
+  }
+  return lines.join("\n");
+}
+
+// A compact display can share a Markdown paragraph with the preceding list
+// label or following prose. Split at block level so no pre ends up inside p.
+function splitDisplays(paragraph: Extract<RootContent, { type: "paragraph" }>, source: string) {
+  const blocks: RootContent[] = [];
+  let prose: PhrasingContent[] = [];
+  function flush() {
+    const last = prose.at(-1);
+    if (last?.type === "text") {
+      last.value = last.value.replace(/\r?\n[ \t]*$/, "");
+      if (!last.value) prose.pop();
+    } else if (last?.type === "break") prose.pop();
+    const start = prose[0]?.position?.start, end = prose.at(-1)?.position?.end;
+    if (prose.length) blocks.push({ type: "paragraph", children: prose, position: start && end && { start, end } });
+    prose = [];
+  }
+  for (const child of paragraph.children) {
+    const a = child.position?.start.offset, b = child.position?.end.offset;
+    if (child.type === "inlineMath" && a != null && b != null && child.value.trim() &&
+        source.startsWith("$$", a) && source.slice(b - 2, b) === "$$" &&
+        child.position?.start.line === child.position?.end.line &&
+        /^[ \t]*(?:>[ \t]*)*(?:(?:[-+*]|\d+[.)])[ \t]+)?$/.test(source.slice(source.lastIndexOf("\n", a - 1) + 1, a)) &&
+        /^[ \t]*\r?(?:\n|$)/.test(source.slice(b))) {
+      flush();
+      blocks.push({ type: "math", value: child.value, position: child.position });
+    } else {
+      if (blocks.length && !prose.length && child.type === "text") {
+        child.value = child.value.replace(/^[ \t]*\r?\n/, "");
+        if (!child.value) continue;
+      }
+      prose.push(child);
+    }
+  }
+  if (!blocks.length) return [paragraph];
+  flush();
+  return blocks;
+}
+
 // Recognize only paired, attribute-free annotation markers. Never enable raw HTML.
 // A bare <br> is the one inline HTML token pasted table cells need; treat it
 // as Markdown's own break node instead of allowing arbitrary HTML through.
 export function remarkAnnotationFormat() {
-  function visit(node: Root | RootContent) {
+  function visit(node: Root | RootContent, source: string) {
     if (node.type === "inlineMath" || node.type === "math") {
+      if (node.type === "math" && node.meta) {
+        node.value = [node.meta, node.value].filter(Boolean).join("\n").trim();
+        node.meta = null;
+      }
       node.value = restoreArrayPipes(node.value);
+      if (node.type === "math") {
+        node.data = {
+          hName: "pre",
+          hChildren: [{
+            type: "element", tagName: "code", properties: { className: ["language-math", "math-display"] },
+            children: [{ type: "text", value: node.value }],
+          }],
+        };
+      }
       return;
     }
     if (!("children" in node)) return;
@@ -37,7 +143,14 @@ export function remarkAnnotationFormat() {
     const stack: { start: number; flags: string }[] = [];
     for (let i = 0; i < children.length; i++) {
       const child = children[i];
-      if (child.type !== "html") { visit(child); continue; }
+      if (child.type === "paragraph") {
+        const blocks = splitDisplays(child, source);
+        children.splice(i, 1, ...blocks);
+        for (const block of blocks) visit(block, source);
+        i += blocks.length - 1;
+        continue;
+      }
+      if (child.type !== "html") { visit(child, source); continue; }
       if (/^<br\s*\/?>$/i.test(child.value)) {
         children[i] = { type: "break", position: child.position } as RootContent;
         continue;
@@ -59,12 +172,12 @@ export function remarkAnnotationFormat() {
       i = open.start;
     }
   }
-  return (tree: Root) => visit(tree);
+  return (tree: Root, file: import("vfile").VFile) => visit(tree, String(file));
 }
 
 const parser = unified().use(remarkParse).use(remarkGfm).use(remarkMath).use(remarkCjkFriendly).use(remarkAnnotationFormat);
 export function parseAnnotation(source: string) {
-  return parser.runSync(parser.parse(source)) as Root;
+  return parser.runSync(parser.parse(maskUnbalancedDisplayMath(source)), source) as Root;
 }
 
 export function annotationFlags(node: RootContent) {

@@ -613,3 +613,10 @@ test("ReadingAnnotationPanel exposes 8 edge/corner resize handles with authorize
     assert.match(svg, /^<svg\b/);
   }
 });
+
+test("desktop search stays compact while sheet search fills available space", async () => {
+  const css = await readFile(new URL("../../components/reading-annotation-panel.module.css", import.meta.url), "utf8");
+  assert.match(css, /\.floating \.searchBox\s*\{[^}]*flex:\s*0 1 200px;[^}]*\bwidth:\s*200px;[^}]*max-width:\s*200px;/);
+  assert.match(css, /\.floating \.collapse\s*\{[^}]*margin-inline-start:\s*auto;/);
+  assert.match(css, /\.sheet \.searchBox\s*\{[^}]*flex:\s*1;[^}]*min-width:\s*0;/);
+});

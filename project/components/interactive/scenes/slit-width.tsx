@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -103,6 +104,8 @@ export function SlitWidthScene({ sceneId, onFirstFrame }: SceneComponentProps) {
   const [focused, setFocused] = useState(false);
   const svgRef = useRef<SVGSVGElement>(null);
   const handleRef = useRef<SVGGElement>(null);
+  const idPrefix = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const plotClipId = `slit-plot-${idPrefix}`;
 
   useLayoutEffect(() => {
     onFirstFrame?.();
@@ -278,6 +281,11 @@ export function SlitWidthScene({ sceneId, onFirstFrame }: SceneComponentProps) {
                   "Single-slit diffraction: drag the right edge of the slit diagram above to change the width; below, the intensity curve sits inside the ±5° valid angular domain, the teal band marks the central maximum and the clay dashed lines mark the first dark fringes.",
                 )}
               >
+                <defs>
+                  <clipPath id={plotClipId}>
+                    <rect x={PLOT_L} y={PLOT_T} width={PLOT_R - PLOT_L} height={PLOT_B - PLOT_T} />
+                  </clipPath>
+                </defs>
                 <g aria-hidden="true">
                   <text className={styles.mutedLabel} x={14} y={18}>
                     {say("缝宽 a（示意）", "Slit width a")}
@@ -330,7 +338,9 @@ export function SlitWidthScene({ sceneId, onFirstFrame }: SceneComponentProps) {
                     );
                   })}
 
-                  <path className={styles.sPos} d={path} fill="none" strokeWidth={2.6} strokeLinejoin="round" strokeLinecap="round" />
+                  <g clipPath={`url(#${plotClipId})`}>
+                    <path className={styles.sPos} d={path} fill="none" strokeWidth={2.6} strokeLinejoin="round" strokeLinecap="round" />
+                  </g>
 
                   {summary.insideDomain ? (
                     <g>
@@ -380,13 +390,14 @@ export function SlitWidthScene({ sceneId, onFirstFrame }: SceneComponentProps) {
                   onFocus={() => setFocused(true)}
                   onBlur={() => setFocused(false)}
                 >
-                  <circle className={styles.halo} cx={knobX} cy={knobY} r={22} />
-                  {focused && <circle className={styles.focusRing} cx={knobX} cy={knobY} r={17} />}
-                  <circle className={styles.knob} cx={knobX} cy={knobY} r={9} />
+                  <circle className={styles.halo} cx={knobX} cy={knobY} r={18} />
+                  {focused && <circle className={styles.focusRing} cx={knobX} cy={knobY} r={11} />}
+                  <circle className={styles.ring} cx={knobX} cy={knobY} r={6.6} />
+                  <circle className={styles.knob} cx={knobX} cy={knobY} r={4.8} />
                   <g transform={`translate(${knobX} ${knobY})`}>
                     <path
                       className={styles.knobMark}
-                      d="M-5.5 0 H5.5 M-5.5 0 L-2.8 -2.4 M-5.5 0 L-2.8 2.4 M5.5 0 L2.8 -2.4 M5.5 0 L2.8 2.4"
+                      d="M-3 0 H3 M-3 0 L-1.6 -1.3 M-3 0 L-1.6 1.3 M3 0 L1.6 -1.3 M3 0 L1.6 1.3"
                     />
                   </g>
                   <circle className={styles.hit} cx={knobX} cy={knobY} r={34} />

@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -115,6 +116,8 @@ export function PolarizerAngleScene({ sceneId, onFirstFrame }: SceneComponentPro
   const [focused, setFocused] = useState(false);
   const svgRef = useRef<SVGSVGElement>(null);
   const handleRef = useRef<SVGGElement>(null);
+  const idPrefix = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const plotClipId = `polarizer-plot-${idPrefix}`;
 
   useLayoutEffect(() => {
     onFirstFrame?.();
@@ -320,6 +323,11 @@ export function PolarizerAngleScene({ sceneId, onFirstFrame }: SceneComponentPro
                   "Left cross-section: the navy arrow is the fixed incident linearly polarized light E₀, the gold double arrow is the rotating analyzer transmission axis, the teal E∥ arrow is the transmitted amplitude and the dashed clay E⊥ component is absorbed. The right curve shows the output intensity varying as cos²α. Drag the gold knob on the ring or use the arrow keys to rotate the analyzer.",
                 )}
               >
+                <defs>
+                  <clipPath id={plotClipId}>
+                    <rect x={PLOT_L} y={PLOT_T} width={PLOT_W} height={PLOT_H} />
+                  </clipPath>
+                </defs>
                 <g aria-hidden="true">
                   <circle className={styles.disc} cx={CX} cy={CY} r={DISC_R} />
                   <path className={styles.gridDash} d={knobTrack} fill="none" />
@@ -399,14 +407,17 @@ export function PolarizerAngleScene({ sceneId, onFirstFrame }: SceneComponentPro
                     </g>
                   ))}
 
-                  <path className={styles.sPos} d={curve} fill="none" strokeWidth={2.6} strokeLinejoin="round" />
-                  {ALPHA_TICKS.map((tick) => {
-                    const value = Math.cos((tick * Math.PI) / 180) ** 2;
-                    return <circle key={tick} className={styles.fPos} cx={plotX(tick)} cy={plotY(value)} r={3.2} />;
-                  })}
+                  <g clipPath={`url(#${plotClipId})`}>
+                    <path className={styles.sPos} d={curve} fill="none" strokeWidth={2.6} strokeLinejoin="round" />
+                    {ALPHA_TICKS.map((tick) => {
+                      const value = Math.cos((tick * Math.PI) / 180) ** 2;
+                      return <circle key={tick} className={styles.fPos} cx={plotX(tick)} cy={plotY(value)} r={2.6} />;
+                    })}
 
-                  <line className={styles.sWarm} x1={markerX} x2={markerX} y1={markerY} y2={PLOT_B} strokeWidth={1.8} strokeDasharray="4 4" />
-                  <circle className={styles.knob} cx={markerX} cy={markerY} r={6.5} />
+                    <line className={styles.sWarm} x1={markerX} x2={markerX} y1={markerY} y2={PLOT_B} strokeWidth={1.8} strokeDasharray="4 4" />
+                    <circle className={styles.ring} cx={markerX} cy={markerY} r={5.8} />
+                    <circle className={styles.knob} cx={markerX} cy={markerY} r={4} />
+                  </g>
                 </g>
 
                 <g
@@ -427,10 +438,11 @@ export function PolarizerAngleScene({ sceneId, onFirstFrame }: SceneComponentPro
                   onFocus={() => setFocused(true)}
                   onBlur={() => setFocused(false)}
                 >
-                  <circle className={styles.halo} cx={knobX} cy={knobY} r={22} />
-                  {focused && <circle className={styles.focusRing} cx={knobX} cy={knobY} r={17} />}
-                  <circle className={styles.knob} cx={knobX} cy={knobY} r={9} />
-                  <circle className={styles.fInk} cx={knobX} cy={knobY} r={2.4} />
+                  <circle className={styles.halo} cx={knobX} cy={knobY} r={18} />
+                  {focused && <circle className={styles.focusRing} cx={knobX} cy={knobY} r={11} />}
+                  <circle className={styles.ring} cx={knobX} cy={knobY} r={6.6} />
+                  <circle className={styles.knob} cx={knobX} cy={knobY} r={4.8} />
+                  <circle className={styles.fInk} cx={knobX} cy={knobY} r={1.5} />
                   <circle className={styles.hit} cx={knobX} cy={knobY} r={34} />
                 </g>
               </svg>

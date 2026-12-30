@@ -42,9 +42,12 @@ class Formula extends WidgetType {
     element.onclick = event => {
       if (event.shiftKey || !view.state.selection.main.empty) return;
       const pos = view.posAtDOM(element);
-      view.dispatch({ selection: { anchor: pos + mathClickOffset(element, event) },
-        effects: editFormula.of(pos), scrollIntoView: true });
+      const anchor = pos + mathClickOffset(element, event);
+      // Remove the atomic widget in the same transaction as the first click,
+      // even when CodeMirror has yet to deliver its focus-change effect.
       view.focus();
+      view.dispatch({ selection: { anchor },
+        effects: [focusEffect.of(view.hasFocus), editFormula.of(pos)], scrollIntoView: true });
     };
     return element;
   }
@@ -212,9 +215,10 @@ function render(state: EditorState, tree: Root, focused: boolean, editing?: numb
           mark(a, b, "annotation-source");
         } else if (node.value) {
           const raw = doc.sliceString(a, b);
-          const offset = raw.indexOf(node.value, 1);
+          const match = raw.indexOf(node.value, 1);
+          const offset = match < 0 ? (/^\$+\s*/.exec(raw)?.[0].length ?? 1) : match;
           // A replacement widget can sit outside the surrounding CodeMirror mark.
-          const widget = new Formula(node.value, node.type === "math", offset < 0 ? 1 : offset, b - a, flags);
+          const widget = new Formula(node.value, node.type === "math", offset, b - a, flags);
           const range = Decoration.replace({ widget }).range(a, b);
           parts.push(range);
           atoms.push(range);

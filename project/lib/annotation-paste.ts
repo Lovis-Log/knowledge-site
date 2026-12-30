@@ -1,3 +1,5 @@
+import { displayMathMarkdown } from "./reading-math-copy";
+
 /**
  * Turn pasted content into annotation Markdown.
  *
@@ -37,7 +39,7 @@ function longestRun(value: string) {
 /** A paste is rebuilt from HTML only when that HTML can carry structure. */
 function useHtml(text: string, html: string) {
   if (!html.trim() || markdownFence.test(text)) return false;
-  return !text || richHtml.test(html) || mathHtml.test(html);
+  return !text || /<p>\s*\$\$\s*<\/p>/i.test(html) || richHtml.test(html) || mathHtml.test(html);
 }
 
 export function annotationPaste(plain: string, html: string): string {
@@ -71,7 +73,7 @@ export function annotationPaste(plain: string, html: string): string {
       if (markdown) return markdown;
     } catch { /* Malformed or deeply nested clipboard HTML. */ }
   }
-  const hasPlainMath = /\\[([]/.test(text) || /^[ \t]*\$\$[^\n$]+\$\$[ \t]*$/m.test(text);
+  const hasPlainMath = /\\[([]/.test(text) || /^[ \t]*\$\$/m.test(text);
   return hasPlainMath ? finish(convertMath(text)) : text;
 }
 
@@ -480,7 +482,7 @@ function renderMath(element: Element, cell = false) {
   const display = isDisplayMath(element);
   if (tex) {
     if (cell) return `$${cellMath(tex)}$`;
-    return display ? block(`$$\n${tex}\n$$`) : `$${tex}$`;
+    return display ? block(displayMathMarkdown(tex)) : `$${tex}$`;
   }
   const visual = element.classList.contains("katex-html")
     ? element : element.querySelector(".katex-html");
@@ -489,7 +491,7 @@ function renderMath(element: Element, cell = false) {
     state.text = visualText(visual, state);
     if (state.text) {
       if (cell) return state.structured ? `$${cellMath(state.text)}$` : escapeTextPipes(state.text);
-      if (state.structured) return display ? block(`$$\n${state.text}\n$$`) : `$${state.text}$`;
+      if (state.structured) return display ? block(displayMathMarkdown(state.text)) : `$${state.text}$`;
       return display ? block(state.text) : state.text;
     }
   }
@@ -586,24 +588,14 @@ function convertDelimiters(text: string) {
   const flushProse = () => {
     if (!proseBuf.length) return;
     let blockText = proseBuf.join("\n");
-    // Preserve blockquote prefix (> ) when converting \[ ... \] inside quotes.
-    blockText = blockText.replace(
-      /^([ \t]*(?:>[ \t]?)+)\\\[([^\n]+?)\\\][ \t]*$/gm,
-      (_, prefix: string, body: string) => `${prefix}$$\n${prefix}${body.trim()}\n${prefix}$$`,
-    );
-    // Preserve list item indentation when converting single-line \[ ... \] inside a list item.
-    blockText = blockText.replace(
-      /^([ \t]*(?:[-+*]|\d+[.)])[ \t]+)\\\[([^\n]+?)\\\][ \t]*$/gm,
-      (_, prefix: string, body: string) => {
-        const pad = " ".repeat(prefix.length);
-        return `${prefix}$$\n${pad}${body.trim()}\n${pad}$$`;
-      },
-    );
     blockText = blockText
-      .replace(/\\\[([\s\S]+?)\\\]/g, (_, body: string) => `\n\n$$\n${body.trim()}\n$$\n\n`)
-      .replace(/\\\(([\s\S]+?)\\\)/g, (_, body: string) => `$${body.trim()}$`)
-      .replace(/^([ \t]*)\$\$([^\n$]+?)\$\$[ \t]*$/gm, (_, lead: string, body: string) =>
-        `${lead}$$\n${lead}${body.trim()}\n${lead}$$`);
+      // Some clipboard HTML puts the two fences and the body in separate paragraphs.
+      .replace(/^([ \t]*)\$\$[ \t]*\n((?:(?![ \t]*\$\$).*\n)+?)[ \t]*\$\$[ \t]*$/gm,
+        (raw, lead: string, body: string) => body.trim() ? lead + displayMathMarkdown(body) : raw)
+      .replace(/^([ \t]*(?:>[ \t]*)*(?:(?:[-+*]|\d+[.)])[ \t]+)?)\\\[([^\n]+?)\\\][ \t]*$/gm,
+        (_, prefix: string, body: string) => prefix + displayMathMarkdown(body))
+      .replace(/\\\[([\s\S]+?)\\\]/g, (_, body: string) => "\n\n" + displayMathMarkdown(body) + "\n\n")
+      .replace(/\\\(([\s\S]+?)\\\)/g, (_, body: string) => "$" + body.trim() + "$");
     normalized.push(blockText);
     proseBuf = [];
   };

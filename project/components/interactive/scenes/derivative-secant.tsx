@@ -12,6 +12,7 @@ import { UiText } from "@/components/ui-text";
 import {
   clamp,
   createCanvasLoop,
+  drawCanvasHandle,
   expDecayArray,
   type CanvasDrawFrame,
   type CanvasLoopHandle,
@@ -722,27 +723,14 @@ export function DerivativeSecantScene(props: DerivativeSecantSceneProps) {
           py >= plot.y - 6 &&
           py <= plot.y + plot.h + 6;
         if (!visible) return false;
-        ctx.save();
-        if (active) {
-          ctx.beginPath();
-          ctx.arc(px, py, 16, 0, Math.PI * 2);
-          ctx.fillStyle = color;
-          ctx.globalAlpha = 0.18;
-          ctx.fill();
-          ctx.globalAlpha = 1;
-        }
-        ctx.beginPath();
-        ctx.arc(px, py, active ? 7.6 : 6.4, 0, Math.PI * 2);
-        ctx.fillStyle = P.pageSheet;
-        ctx.fill();
-        ctx.strokeStyle = color;
-        ctx.lineWidth = active ? 2.8 : 2.3;
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(px, py, 2.4, 0, Math.PI * 2);
-        ctx.fillStyle = color;
-        ctx.fill();
+        drawCanvasHandle(ctx, px, py, P, {
+          active: active ? 1 : 0,
+          color,
+          stroke: P.isDark ? P.paper : P.ink,
+          radius: 4.8,
+        });
 
+        ctx.save();
         ctx.font = "700 11.5px ui-monospace, monospace";
         ctx.textAlign = "center";
         ctx.textBaseline = labelAbove ? "bottom" : "top";

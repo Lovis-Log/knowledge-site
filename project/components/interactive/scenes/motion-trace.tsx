@@ -382,10 +382,11 @@ export function MotionTraceScene({ sceneId, onFirstFrame }: SceneComponentProps)
                   onFocus={() => setFocused(true)}
                   onBlur={() => setFocused(false)}
                 >
-                  <circle className={styles.halo} cx={knobX} cy={AXIS_Y} r={22} />
-                  {focused && <circle className={styles.focusRing} cx={knobX} cy={AXIS_Y} r={17} />}
-                  <circle className={styles.knob} cx={knobX} cy={AXIS_Y} r={9} />
-                  <circle className={styles.fInk} cx={knobX} cy={AXIS_Y} r={2.6} />
+                  <circle className={styles.halo} cx={knobX} cy={AXIS_Y} r={18} />
+                  {focused && <circle className={styles.focusRing} cx={knobX} cy={AXIS_Y} r={11} />}
+                  <circle className={styles.ring} cx={knobX} cy={AXIS_Y} r={6.6} />
+                  <circle className={styles.knob} cx={knobX} cy={AXIS_Y} r={4.8} />
+                  <circle className={styles.fInk} cx={knobX} cy={AXIS_Y} r={1.5} />
                   <circle className={styles.hit} cx={knobX} cy={AXIS_Y} r={34} />
                 </g>
               </svg>

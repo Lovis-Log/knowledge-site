@@ -5,6 +5,7 @@ import { mathReadout } from "../scene-math-text";
 import {
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -27,7 +28,7 @@ import {
   DOT_PRESETS,
   DOT_RANGE,
   DOT_SCENE_ID,
-  DOT_UNIT,
+  DOT_A_LIMIT,
   DUAL_INITIAL_LENGTH,
   DUAL_LENGTH_MAX,
   DUAL_LENGTH_MIN,
@@ -35,18 +36,17 @@ import {
   DUAL_U,
   DUAL_U_FRACTION,
   DUAL_W,
-  clampDotA,
-  clampDualLength,
+  smoothDualLength,
   dotAngleDeg,
-  dualLengthFromPoint,
-  dualityReadout,
+  dot2,
+  continuousDualityReadout,
   fmtDualLength,
   projectOn,
   resolveDotVariant,
   rotateDotATo,
   type DotVariant,
 } from "./dot-projection-model";
-import { fmtNumber, fmtVec, vecEq, type Vec2 } from "./basis-coordinates-model";
+import { smoothVector, fmtNumber, fmtVec, vecEq, type Vec2 } from "./basis-coordinates-model";
 
 type Notice = { zh: string; en: string };
 
@@ -81,6 +81,7 @@ function Arrow({
   tone,
   width = 2.5,
   head = 9,
+  handled = false,
 }: {
   x1: number;
   y1: number;
@@ -89,6 +90,7 @@ function Arrow({
   tone: "ink" | "amber" | "jade" | "brick" | "muted";
   width?: number;
   head?: number;
+  handled?: boolean;
 }) {
   const dx = x2 - x1;
   const dy = y2 - y1;
@@ -96,9 +98,12 @@ function Arrow({
   if (len < 1.5) return null;
   const ux = dx / len;
   const uy = dy / len;
-  const h = Math.min(head, len * 0.45);
-  const bx = x2 - ux * h;
-  const by = y2 - uy * h;
+  const inset = handled ? 6.4 : 0;
+  if (len <= inset) return null;
+  const tipX = x2 - ux * inset, tipY = y2 - uy * inset;
+  const h = Math.min(head, (len - inset) * 0.45);
+  const bx = tipX - ux * h;
+  const by = tipY - uy * h;
   const px = -uy * h * 0.5;
   const py = ux * h * 0.5;
   const stroke =
@@ -125,7 +130,7 @@ function Arrow({
     <g>
       <line x1={x1} y1={y1} x2={bx} y2={by} className={`${styles.vecStroke} ${stroke}`} strokeWidth={width} />
       <polygon
-        points={`${x2.toFixed(1)},${y2.toFixed(1)} ${(bx + px).toFixed(1)},${(by + py).toFixed(1)} ${(bx - px).toFixed(1)},${(by - py).toFixed(1)}`}
+        points={`${tipX.toFixed(1)},${tipY.toFixed(1)} ${(bx + px).toFixed(1)},${(by + py).toFixed(1)} ${(bx - px).toFixed(1)},${(by - py).toFixed(1)}`}
         className={fill}
       />
     </g>
@@ -160,7 +165,7 @@ function PlaneGrid({
   const xEnd = ox + span;
   const yEnd = oy - span;
   const xLabel = clampLabel(xEnd - 8, oy - 7, width, height, 10, 12);
-  const yLabel = clampLabel(ox + 12, yEnd + 4, width, height, 12, 12);
+  const yLabel = clampLabel(ox + 12, yEnd + 14, width, height, 12, 12);
   return (
     <g aria-hidden="true">
       {lines}
@@ -210,7 +215,7 @@ function BoundsGrid({
   const yStart = sy(bounds.ymin);
   const yEnd = sy(bounds.ymax);
   const xLabel = clampLabel(xEnd - 8, oy + 15, width, height, 10, 10);
-  const yLabel = clampLabel(ox + 12, yEnd + 4, width, height, 12, 12);
+  const yLabel = clampLabel(ox + 12, yEnd + 14, width, height, 12, 12);
   return (
     <g aria-hidden="true">
       {lines}
@@ -263,9 +268,10 @@ function DragHandle({
       onKeyDown={onKeyDown}
     >
       <circle className={styles.hitCircle} cx={x} cy={y} r={24} />
-      <circle className={styles.handleHalo} cx={x} cy={y} r={14} />
-      <circle className={styles.handleDot} cx={x} cy={y} r={7.5} />
-      <circle className={styles.focusRing} cx={x} cy={y} r={12} />
+      <circle className={styles.handleHalo} cx={x} cy={y} r={12} />
+      <circle className={styles.handleCutout} cx={x} cy={y} r={6.4} />
+      <circle className={styles.handleDot} cx={x} cy={y} r={dragging ? 5.1 : 4.4} />
+      <circle className={styles.focusRing} cx={x} cy={y} r={10} />
     </g>
   );
 }
@@ -307,6 +313,8 @@ function DotTextbook({ sceneId }: { sceneId: string }) {
   const [dragHandle, setDragHandle] = useState<boolean>(false);
   const [notice, setNotice] = useState<Notice>({ zh: "", en: "" });
   const rootRef = useRef<HTMLDivElement>(null);
+  const [atEnd, setAtEnd] = useState(false);
+  const clipId = useId();
   const svgRef = useRef<SVGSVGElement>(null);
   const [wrapRef, width] = useMeasuredWidth(340);
   const gesture = useRef<{
@@ -318,7 +326,7 @@ function DotTextbook({ sceneId }: { sceneId: string }) {
 
   const height = Math.round(Math.min(Math.max(width * 0.95, 280), 420));
   const R = DOT_RANGE;
-  const pad = 28;
+  const pad = 18;
   const scale = Math.max(1, Math.min(width - pad * 2, height - pad * 2) / (2 * R));
   const ox = width / 2;
   const oy = height / 2;
@@ -348,6 +356,7 @@ function DotTextbook({ sceneId }: { sceneId: string }) {
   }, []);
 
   const resetAll = useCallback(() => {
+    setAtEnd(false);
     commit(() => DOT_INITIAL_A);
     const baseNotice = summarize(DOT_INITIAL_A);
     setNotice({ zh: `已重置。${baseNotice.zh}`, en: `Reset. ${baseNotice.en}` });
@@ -391,7 +400,7 @@ function DotTextbook({ sceneId }: { sceneId: string }) {
     }
     const p = planeFrom(g.rect, event.clientX, event.clientY);
     commit((prev) => {
-      const next = clampDotA(p, prev);
+      const next = smoothVector(p, prev, DOT_A_LIMIT);
       return vecEq(next, prev) ? prev : next;
     });
   };
@@ -406,7 +415,7 @@ function DotTextbook({ sceneId }: { sceneId: string }) {
       }
       const p = planeFrom(g.rect, event.clientX, event.clientY);
       commit((prev) => {
-        const next = clampDotA(p, prev);
+        const next = smoothVector(p, prev, DOT_A_LIMIT);
         return vecEq(next, prev) ? prev : next;
       });
       setNotice(summarize(aRef.current));
@@ -468,6 +477,7 @@ function DotTextbook({ sceneId }: { sceneId: string }) {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === "Home") {
       event.preventDefault();
+      setAtEnd(false);
       commit(() => DOT_INITIAL_A);
       setNotice(summarize(DOT_INITIAL_A));
       return;
@@ -483,17 +493,19 @@ function DotTextbook({ sceneId }: { sceneId: string }) {
     if (!d) return;
     event.preventDefault();
     commit((prev) => {
-      const next = clampDotA([prev[0] + d[0], prev[1] + d[1]], prev);
+      const next = smoothVector([prev[0] + d[0], prev[1] + d[1]], prev, DOT_A_LIMIT);
       return vecEq(next, prev) ? prev : next;
     });
     setNotice(summarize(aRef.current));
   };
 
   const rotateTo = (deg: number) => {
+    setAtEnd(deg === 360);
     commit((prev) => rotateDotATo(prev, deg));
   };
 
   const applyPreset = (preset: (typeof DOT_PRESETS)[number]) => {
+    setAtEnd(false);
     commit(() => preset.a);
     setNotice(summarize(preset.a));
   };
@@ -501,68 +513,34 @@ function DotTextbook({ sceneId }: { sceneId: string }) {
   const r = projectOn(a, DOT_B);
   const result = r.valid ? r : null;
   const theta = result?.thetaDeg ?? 0;
-  const sliderAngle = Math.round(dotAngleDeg(a)) % 360;
+  const sliderAngle = Math.round(dotAngleDeg(a) * 2) / 2 || (atEnd ? 360 : 0);
   const signedDeg = (Math.atan2(a[1], a[0]) * 180) / Math.PI;
-  const padX = 48;
-  const padY = 18;
-  const labelFor = (tip: Vec2, offset = 18, px = padX): [number, number] => {
-    const len = Math.hypot(tip[0], tip[1]) || 1;
-    return clampLabel(sx(tip[0]) + (tip[0] / len) * offset, sy(tip[1]) - (tip[1] / len) * offset, width, height, px, padY);
-  };
-  const aLabel = labelFor(a, 19, 50);
-  const bLabel = clampLabel(sx(DOT_B[0]), oy + 18, width, height, 44, 16);
+  const side = a[1] < 0 ? -1 : 1;
+  const span = R * scale;
+  const aLabel = [
+    Math.max(ox - span + 10, Math.min(ox + span - 10, sx(a[0]) + (a[0] < 0 ? -12 : 12))),
+    Math.max(oy - span + 14, Math.min(oy + span - 6, sy(a[1]) - side * 17)),
+  ];
+  // Keep the moving caption clear of the positive axis tips.
+  if (aLabel[1] < oy - span + 32 && Math.abs(aLabel[0] - ox - 15) < 16) aLabel[0] = ox - 14;
+  if (aLabel[0] > ox + span - 30 && Math.abs(aLabel[1] - oy + 8) < 16) aLabel[1] = oy - 28;
+  const bLabel = [sx(DOT_B[0]), oy + side * 18];
 
   const angleWord =
-    result?.angleKind === "acute"
+    theta === 0 ? tr("同向", "parallel") : theta === 180 ? tr("反向", "opposite") : result?.angleKind === "acute"
       ? tr("锐角", "acute")
       : result?.angleKind === "right"
         ? tr("直角", "right angle")
         : tr("钝角", "obtuse");
   const signPrefix = result?.sign === "positive" ? "+" : "";
   const signTone = result?.sign === "negative" ? "brick" : result?.sign === "positive" ? "jade" : "muted";
-  const signToneClass =
-    signTone === "brick" ? styles.svgLabelBrick : signTone === "jade" ? styles.svgLabelJade : styles.svgLabelMuted;
-  const dimY = oy + 34;
+  const dimY = oy + side * 34;
   const projX = result ? sx(result.projection) : ox;
-  const arcRadius = 30;
+  const arcRadius = Math.min(30, Math.hypot(...a) * scale * 0.6);
   const arcEndX = ox + arcRadius * Math.cos((signedDeg * Math.PI) / 180);
   const arcEndY = oy - arcRadius * Math.sin((signedDeg * Math.PI) / 180);
   const arcSweep = signedDeg >= 0 ? 0 : 1;
-  const arcMid = (signedDeg * Math.PI) / 360;
-  const arcLabel = clampLabel(
-    ox + (arcRadius + 18) * Math.cos(arcMid),
-    oy - (arcRadius + 18) * Math.sin(arcMid),
-    width,
-    height,
-    26,
-    16,
-  );
   const arcPath = `M ${(ox + arcRadius).toFixed(1)} ${oy.toFixed(1)} A ${arcRadius} ${arcRadius} 0 0 ${arcSweep} ${arcEndX.toFixed(1)} ${arcEndY.toFixed(1)}`;
-
-  const status =
-    result?.sign === "positive"
-      ? tr(
-          `θ = ${fmtNumber(theta, 1)}° 为锐角：有向投影与 b 同向，取正；a·b = ${fmtNumber(result.dot)} > 0。`,
-          `θ = ${fmtNumber(theta, 1)}° is acute: the directed projection points along b and is positive; a·b = ${fmtNumber(result.dot)} > 0.`,
-        )
-      : result?.sign === "negative"
-        ? tr(
-            `θ = ${fmtNumber(theta, 1)}° 为钝角：有向投影与 b 反向，取负；长度仍是 ${fmtNumber(result.length)}。`,
-            `θ = ${fmtNumber(theta, 1)}° is obtuse: the directed projection points opposite b and is negative; its length is still ${fmtNumber(result.length)}.`,
-          )
-        : tr(
-            "θ = 90°：垂足落在原点，有向投影为 0，投影长度也为 0。",
-            "θ = 90°: the foot lands on the origin, so the directed projection and its length are both 0.",
-          );
-
-  const projNote =
-    result?.sign === "positive"
-      ? tr("与 b 同向，记正", "Points along b, so positive")
-      : result?.sign === "negative"
-        ? tr("与 b 反向，记负", "Points opposite to b, so negative")
-        : tr("垂足在原点，值为 0", "The foot is at the origin; value 0");
-
-  const projLabelPos = clampLabel((ox + projX) / 2, dimY + 19, width, height, 48, 16);
 
   return (
     <InteractiveFrame
@@ -596,10 +574,10 @@ function DotTextbook({ sceneId }: { sceneId: string }) {
               <input
                 type="range"
                 className={base.slider}
-                style={{ "--pct": `${(sliderAngle / 359) * 100}%` } as CSSProperties}
+                style={{ "--pct": `${(sliderAngle / 360) * 100}%` } as CSSProperties}
                 min={0}
-                max={359}
-                step={1}
+                max={360}
+                step={0.5}
                 value={sliderAngle}
                 aria-valuetext={`${sliderAngle}°`}
                 onChange={(event) => rotateTo(Number(event.target.value))}
@@ -609,11 +587,6 @@ function DotTextbook({ sceneId }: { sceneId: string }) {
             </label>
           </div>
         </div>
-      }
-      readout={
-        result
-          ? `a·b = ${fmtNumber(result.dot)} · Π_b a = ${signPrefix}${fmtNumber(result.projection)} · |Π_b a| = ${fmtNumber(result.length)}`
-          : tr("b = 0：投影无定义", "b = 0: projection undefined")
       }
       announcement={lang === "en" ? notice.en : notice.zh}
     >
@@ -632,68 +605,53 @@ function DotTextbook({ sceneId }: { sceneId: string }) {
                 `Coordinate plane: direction vector b = ${fmtVec(DOT_B)} along the x-axis and vector a = ${fmtVec(a)}. Drag the tip of a or use the arrow keys.`,
               )}
             >
-              <PlaneGrid width={width} height={height} ox={ox} oy={oy} scale={scale} half={R} />
-              {result ? (
-                <g aria-hidden="true">
-                  {Math.abs(signedDeg) > 1 ? (
-                    <>
-                      <path d={arcPath} className={styles.angleArc} />
-                      <text
-                        x={arcLabel[0]}
-                        y={arcLabel[1]}
-                        textAnchor="middle"
-                        className={`${styles.svgLabel} ${styles.svgLabelMuted}`}
-                      >
-                        {fmtNumber(theta, 1)}°
-                      </text>
-                    </>
-                  ) : null}
-                  {Math.abs(a[1]) > 0.04 ? (
-                    <>
-                      <line
-                        x1={sx(a[0])}
-                        y1={sy(a[1])}
-                        x2={sx(result.foot[0])}
-                        y2={sy(result.foot[1])}
-                        className={`${styles.guideLine} ${styles.guideMuted}`}
-                      />
-                      <path
-                        d={`M ${(sx(result.foot[0]) + 8).toFixed(1)} ${sy(result.foot[1]).toFixed(1)} L ${(sx(result.foot[0]) + 8).toFixed(1)} ${(sy(result.foot[1]) + (a[1] >= 0 ? -8 : 8)).toFixed(1)} L ${sx(result.foot[0]).toFixed(1)} ${(sy(result.foot[1]) + (a[1] >= 0 ? -8 : 8)).toFixed(1)}`}
-                        className={styles.rightAngle}
-                      />
-                    </>
-                  ) : null}
-                  <line x1={sx(0)} y1={oy} x2={sx(0)} y2={dimY} className={`${styles.guideLine} ${styles.guideMuted}`} />
-                  {Math.abs(result.projection) > 0.02 ? (
-                    <line x1={projX} y1={oy} x2={projX} y2={dimY} className={`${styles.guideLine} ${styles.guideMuted}`} />
-                  ) : null}
-                </g>
-              ) : null}
-              <Arrow x1={sx(0)} y1={sy(0)} x2={sx(DOT_B[0])} y2={sy(DOT_B[1])} tone="amber" />
-              <Arrow x1={sx(0)} y1={sy(0)} x2={sx(a[0])} y2={sy(a[1])} tone="ink" width={3} />
-              {result ? (
-                Math.abs(result.projection) > 0.02 ? (
-                  <Arrow x1={ox} y1={dimY} x2={projX} y2={dimY} tone={signTone === "muted" ? "muted" : signTone} width={2.8} head={10} />
-                ) : (
-                  <circle cx={ox} cy={dimY} r={3.5} fill="var(--muted)" />
-                )
-              ) : null}
-              <text x={bLabel[0]} y={bLabel[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelAmber}`}>
-                b = {fmtVec(DOT_B)}
-              </text>
-              <text x={aLabel[0]} y={aLabel[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelInk}`}>
-                a = {fmtVec(a)}
-              </text>
-              {result ? (
-                <text
-                  x={projLabelPos[0]}
-                  y={projLabelPos[1]}
-                  textAnchor="middle"
-                  className={`${styles.svgLabel} ${signToneClass}`}
-                >
-                  Π_b a = {signPrefix}{fmtNumber(result.projection)}
+              <defs><clipPath id={clipId}><rect x={ox - R * scale} y={oy - R * scale} width={2 * R * scale} height={2 * R * scale} rx={6} /></clipPath></defs>
+              <g clipPath={`url(#${clipId})`}>
+                <PlaneGrid width={width} height={height} ox={ox} oy={oy} scale={scale} half={R} />
+                {result ? (
+                  <g aria-hidden="true">
+                    {Math.abs(signedDeg) > 1 ? (
+                      <>
+                        <path d={arcPath} className={styles.angleArc} />
+                      </>
+                    ) : null}
+                    {Math.abs(a[1]) > 0.04 ? (
+                      <>
+                        <line
+                          x1={sx(a[0])}
+                          y1={sy(a[1])}
+                          x2={sx(result.foot[0])}
+                          y2={sy(result.foot[1])}
+                          className={`${styles.guideLine} ${styles.guideMuted}`}
+                        />
+                        <path
+                          d={`M ${(sx(result.foot[0]) + 8).toFixed(1)} ${sy(result.foot[1]).toFixed(1)} L ${(sx(result.foot[0]) + 8).toFixed(1)} ${(sy(result.foot[1]) + (a[1] >= 0 ? -8 : 8)).toFixed(1)} L ${sx(result.foot[0]).toFixed(1)} ${(sy(result.foot[1]) + (a[1] >= 0 ? -8 : 8)).toFixed(1)}`}
+                          className={styles.rightAngle}
+                        />
+                      </>
+                    ) : null}
+                    <line x1={sx(0)} y1={oy} x2={sx(0)} y2={dimY} className={`${styles.guideLine} ${styles.guideMuted}`} />
+                    {Math.abs(result.projection) > 0.02 ? (
+                      <line x1={projX} y1={oy} x2={projX} y2={dimY} className={`${styles.guideLine} ${styles.guideMuted}`} />
+                    ) : null}
+                  </g>
+                ) : null}
+                <Arrow x1={sx(0)} y1={sy(0)} x2={sx(DOT_B[0])} y2={sy(DOT_B[1])} tone="amber" />
+                <Arrow handled x1={sx(0)} y1={sy(0)} x2={sx(a[0])} y2={sy(a[1])} tone="ink" width={3} />
+                {result ? (
+                  Math.abs(result.projection) > 0.02 ? (
+                    <Arrow x1={ox} y1={dimY} x2={projX} y2={dimY} tone={signTone === "muted" ? "muted" : signTone} width={2.8} head={10} />
+                  ) : (
+                    <circle cx={ox} cy={dimY} r={3.5} fill="var(--muted)" />
+                  )
+                ) : null}
+                <text x={bLabel[0]} y={bLabel[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelAmber}`}>
+                  b
                 </text>
-              ) : null}
+                <text x={aLabel[0]} y={aLabel[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelInk}`}>
+                  a
+                </text>
+              </g>
               <DragHandle
                 x={sx(a[0])}
                 y={sy(a[1])}
@@ -711,54 +669,12 @@ function DotTextbook({ sceneId }: { sceneId: string }) {
               />
             </svg>
           </div>
-          <div className={styles.panel}>
-            <p className={styles.status}>
-              {result?.sign === "negative" ? (
-                <span className={styles.warn}>{status}</span>
-              ) : (
-                status
-              )}
-            </p>
-            <table className={styles.table} aria-label={tr("数量积与投影读数", "Dot product and projection readout")}>
-              <tbody>
-                <tr>
-                  <th scope="row">{tr("向量 a、b、b⁰", "Vectors a, b, b⁰")}</th>
-                  <td className={styles.value}>{tr(`a = ${fmtVec(a)}；b = ${fmtVec(DOT_B)}；b⁰ = ${fmtVec(DOT_UNIT)}`, `a = ${fmtVec(a)}; b = ${fmtVec(DOT_B)}; b⁰ = ${fmtVec(DOT_UNIT)}`)}</td>
-                  <td className={styles.note}>{tr("b ≠ 0 才有单位方向 b⁰；取 b 的方向作参照", "b ≠ 0 is required for b⁰; use b's direction as the reference")}</td>
-                </tr>
-                <tr>
-                  <th scope="row">{tr("夹角 θ", "Angle θ")}</th>
-                  <td className={styles.value}>{fmtNumber(theta, 1)}°{tr(`（${angleWord}）`, ` (${angleWord})`)}</td>
-                  <td className={styles.note}>
-                    {result?.sign === "positive"
-                      ? "a·b = |a||b|cosθ > 0"
-                      : result?.sign === "negative"
-                        ? "a·b = |a||b|cosθ < 0"
-                        : "cos 90° = 0 ⟹ a·b = 0"}
-                  </td>
-                </tr>
-                <tr data-active={result?.sign === "negative" ? "true" : undefined}>
-                  <th scope="row">{tr("有向投影 Π_b a = a·b⁰", "Directed projection Π_b a = a·b⁰")}</th>
-                  <td className={styles.value}>{signPrefix}{fmtNumber(result?.projection ?? 0)}</td>
-                  <td className={styles.note}>{projNote}</td>
-                </tr>
-                <tr>
-                  <th scope="row">{tr("投影长度 |Π_b a|", "Projection length |Π_b a|")}</th>
-                  <td className={styles.value}>{fmtNumber(result?.length ?? 0)}</td>
-                  <td className={styles.note}>{tr("长度非负；钝角时与有向投影符号不同", "Lengths are non-negative; at obtuse angles the sign differs from the directed projection")}</td>
-                </tr>
-                <tr>
-                  <th scope="row">{tr("数量积 a·b", "Dot product a·b")}</th>
-                  <td className={styles.value}>{fmtNumber(result?.dot ?? 0)}</td>
-                  <td className={styles.note}>
-                    {tr(
-                      `a·b = |b|·Π_b a = ${fmtNumber(result?.bLength ?? 0)} × ${fmtNumber(result?.projection ?? 0)}`,
-                      `a·b = |b|·Π_b a = ${fmtNumber(result?.bLength ?? 0)} × ${fmtNumber(result?.projection ?? 0)}`,
-                    )}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <div className={styles.formulaStrip}>
+            {result && <>
+              <span>θ = {fmtNumber(theta, 1)}° ({angleWord})</span>
+              <span>Π<sub>b</sub> a = {signPrefix}{fmtNumber(result.projection)}</span>
+              <span className={styles.ok}>a·b = |b|·Π<sub>b</sub> a = {fmtNumber(result.dot)}</span>
+            </>}
           </div>
         </div>
       </div>
@@ -779,6 +695,7 @@ function DotDuality({ sceneId }: { sceneId: string }) {
   const [dragHandle, setDragHandle] = useState<boolean>(false);
   const [notice, setNotice] = useState<Notice>({ zh: "", en: "" });
   const rootRef = useRef<HTMLDivElement>(null);
+  const clipId = useId();
   const svgRef = useRef<SVGSVGElement>(null);
   const [wrapRef, width] = useMeasuredWidth(340);
   const gesture = useRef<{
@@ -789,7 +706,7 @@ function DotDuality({ sceneId }: { sceneId: string }) {
   } | null>(null);
 
   const height = Math.round(Math.min(Math.max(width * 0.95, 290), 430));
-  const pad = 28;
+  const pad = 18;
   const scale = Math.max(
     1,
     Math.min(
@@ -807,13 +724,13 @@ function DotDuality({ sceneId }: { sceneId: string }) {
   const oy = sy(0);
 
   const commit = useCallback((updater: (prev: number) => number) => {
-    const next = clampDualLength(updater(lengthRef.current));
+    const next = smoothDualLength(updater(lengthRef.current));
     lengthRef.current = next;
     setLength(next);
   }, []);
 
   const summarize = useCallback((L: number): Notice => {
-    const out = dualityReadout(L);
+    const out = continuousDualityReadout(L);
     return {
       zh: `|v| = ${fmtDualLength(out.length)}：有向投影 w·v̂ = ${fmtNumber(out.projection)}，点积 v·w = ${fmtDualLength(out.length)} × ${fmtNumber(out.projection)} = ${fmtNumber(out.dot)}。`,
       en: `|v| = ${fmtDualLength(out.length)}: directed projection w·v̂ = ${fmtNumber(out.projection)}, dot product v·w = ${fmtDualLength(out.length)} × ${fmtNumber(out.projection)} = ${fmtNumber(out.dot)}.`,
@@ -863,7 +780,7 @@ function DotDuality({ sceneId }: { sceneId: string }) {
       g.dirty = false;
     }
     const p = planeFrom(g.rect, event.clientX, event.clientY);
-    const next = dualLengthFromPoint(p);
+    const next = smoothDualLength(dot2(p, DUAL_U));
     if (next !== lengthRef.current) commit(() => next);
   };
 
@@ -875,7 +792,7 @@ function DotDuality({ sceneId }: { sceneId: string }) {
         const svg = svgRef.current;
         if (svg) g.rect = svg.getBoundingClientRect();
       }
-      const next = dualLengthFromPoint(planeFrom(g.rect, event.clientX, event.clientY));
+      const next = smoothDualLength(dot2(planeFrom(g.rect, event.clientX, event.clientY), DUAL_U));
       commit(() => next);
       setNotice(summarize(next));
     } else {
@@ -945,7 +862,7 @@ function DotDuality({ sceneId }: { sceneId: string }) {
     else if (event.key === "ArrowLeft" || event.key === "ArrowDown") delta = -DUAL_LENGTH_STEP;
     else return;
     event.preventDefault();
-    const next = clampDualLength(lengthRef.current + delta);
+    const next = smoothDualLength(lengthRef.current + delta);
     commit(() => next);
     setNotice(summarize(next));
   };
@@ -955,7 +872,7 @@ function DotDuality({ sceneId }: { sceneId: string }) {
     setNotice(summarize(value));
   };
 
-  const r = dualityReadout(length);
+  const r = continuousDualityReadout(length);
   const vTipX = sx(r.v[0]);
   const vTipY = sy(r.v[1]);
   const pX = sx(r.foot[0]);
@@ -970,7 +887,7 @@ function DotDuality({ sceneId }: { sceneId: string }) {
   const dimOff = 16;
   const oD: [number, number] = [ox + nx * dimOff, oy + ny * dimOff];
   const pD: [number, number] = [pX + nx * dimOff, pY + ny * dimOff];
-  const vLabelPos = clampLabel(vTipX + nx * 18, vTipY + ny * 18, width, height, 22, 16);
+  const vLabelPos = clampLabel(vTipX + nx * 32, vTipY + ny * 32, width, height, 22, 16);
   const unitLabelPos = clampLabel(unitX - nx * 16, unitY - ny * 16, width, height, 22, 16);
   const pLabelPos = clampLabel(pX - nx * 27 - 4, pY - ny * 27 - 2, width, height, 56, 16);
   const wLabelPos = clampLabel(wTipX - 4, wTipY - 14, width, height, 44, 14);
@@ -978,14 +895,6 @@ function DotDuality({ sceneId }: { sceneId: string }) {
   const arcDeg = (Math.atan2(DUAL_U[1], DUAL_U[0]) * 180) / Math.PI;
   const arcEndX = ox + arcR * Math.cos((arcDeg * Math.PI) / 180);
   const arcEndY = oy - arcR * Math.sin((arcDeg * Math.PI) / 180);
-  const arcLabelPos = clampLabel(
-    ox + (arcR + 30) * Math.cos((arcDeg * Math.PI) / 360),
-    oy - (arcR + 30) * Math.sin((arcDeg * Math.PI) / 360),
-    width,
-    height,
-    26,
-    16,
-  );
   // Right-angle mark at the fixed foot P between P→w and P→O.
   const toWLen = Math.hypot(wTipX - pX, wTipY - pY) || 1;
   const toW: [number, number] = [(wTipX - pX) / toWLen, (wTipY - pY) / toWLen];
@@ -994,18 +903,6 @@ function DotDuality({ sceneId }: { sceneId: string }) {
   const m = 8;
   const rightAnglePath = `M ${(pX + toW[0] * m).toFixed(1)} ${(pY + toW[1] * m).toFixed(1)} L ${(pX + toW[0] * m + toO[0] * m).toFixed(1)} ${(pY + toW[1] * m + toO[1] * m).toFixed(1)} L ${(pX + toO[0] * m).toFixed(1)} ${(pY + toO[1] * m).toFixed(1)}`;
 
-  const isUnit = Math.abs(length - 1) < 1e-9;
-  const status = isUnit
-    ? tr(
-        "|v| = 1：v 就是单位向量 v̂，点积 v·w = 3 恰好等于 w 在 v̂ 方向上的有向投影。",
-        "|v| = 1: v is exactly the unit vector v̂, so the dot product v·w = 3 equals the directed projection of w onto v̂.",
-      )
-    : tr(
-        `|v| = ${fmtDualLength(length)}：有向投影 w·v̂ 仍是 ${fmtNumber(r.projection)}，点积 v·w = ${fmtDualLength(length)} × ${fmtNumber(r.projection)} = ${fmtNumber(r.dot)}；放大方向向量只把点积按 |v| 缩放。`,
-        `|v| = ${fmtDualLength(length)}: the directed projection w·v̂ is still ${fmtNumber(r.projection)}, while the dot product is v·w = ${fmtDualLength(length)} × ${fmtNumber(r.projection)} = ${fmtNumber(r.dot)}; scaling the direction vector scales the dot product by |v|.`,
-      );
-
-  // Slider value is the length; keep five steps per unit.
   const sliderValue = length;
   const lengthPct = ((length - DUAL_LENGTH_MIN) / (DUAL_LENGTH_MAX - DUAL_LENGTH_MIN)) * 100;
 
@@ -1045,11 +942,11 @@ function DotDuality({ sceneId }: { sceneId: string }) {
                 style={{ "--pct": `${lengthPct}%` } as CSSProperties}
                 min={DUAL_LENGTH_MIN}
                 max={DUAL_LENGTH_MAX}
-                step={DUAL_LENGTH_STEP}
+                step={0.05}
                 value={sliderValue}
                 aria-valuetext={`|v| = ${fmtDualLength(length)}`}
                 onChange={(event) => {
-                  const next = clampDualLength(Number(event.target.value));
+                  const next = smoothDualLength(Number(event.target.value));
                   commit(() => next);
                 }}
                 {...uiLabel("只改变投影方向向量的长度 |v|", "Change only the length |v| of the direction vector")}
@@ -1059,7 +956,6 @@ function DotDuality({ sceneId }: { sceneId: string }) {
           </div>
         </div>
       }
-      readout={`w·v̂ = ${fmtNumber(r.projection)} · v·w = ${fmtNumber(r.dot)} · |v| = ${fmtDualLength(length)}`}
       announcement={lang === "en" ? notice.en : notice.zh}
     >
       <div className={styles.stage} ref={rootRef}>
@@ -1077,44 +973,44 @@ function DotDuality({ sceneId }: { sceneId: string }) {
                 `Coordinate plane: fixed w = (5, 0), unit direction v̂ = (3/5, 4/5), projection direction vector v of length |v| = ${fmtDualLength(length)}. Drag the tip or use the arrow keys to change only |v|.`,
               )}
             >
-              <BoundsGrid width={width} height={height} sx={sx} sy={sy} ox={ox} oy={oy} bounds={DUAL_BOUNDS} />
-              <g aria-hidden="true">
-                <line
-                  x1={sx(-1.0 * DUAL_U[0])}
-                  y1={sy(-1.0 * DUAL_U[1])}
-                  x2={sx(6.0 * DUAL_U[0])}
-                  y2={sy(6.0 * DUAL_U[1])}
-                  className={`${styles.guideLine} ${styles.guideMuted}`}
-                />
-                <path
-                  d={`M ${(ox + arcR).toFixed(1)} ${oy.toFixed(1)} A ${arcR} ${arcR} 0 0 0 ${arcEndX.toFixed(1)} ${arcEndY.toFixed(1)}`}
-                  className={styles.angleArc}
-                />
-                <text x={arcLabelPos[0]} y={arcLabelPos[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelMuted}`}>
-                  {fmtNumber(r.thetaDeg, 1)}°
+              <defs><clipPath id={clipId}><rect x={mx} y={my} width={contentW} height={contentH} rx={6} /></clipPath></defs>
+              <g clipPath={`url(#${clipId})`}>
+                <BoundsGrid width={width} height={height} sx={sx} sy={sy} ox={ox} oy={oy} bounds={DUAL_BOUNDS} />
+                <g aria-hidden="true">
+                  <line
+                    x1={sx(-1.0 * DUAL_U[0])}
+                    y1={sy(-1.0 * DUAL_U[1])}
+                    x2={sx(6.0 * DUAL_U[0])}
+                    y2={sy(6.0 * DUAL_U[1])}
+                    className={`${styles.guideLine} ${styles.guideMuted}`}
+                  />
+                  <path
+                    d={`M ${(ox + arcR).toFixed(1)} ${oy.toFixed(1)} A ${arcR} ${arcR} 0 0 0 ${arcEndX.toFixed(1)} ${arcEndY.toFixed(1)}`}
+                    className={styles.angleArc}
+                  />
+                  <line x1={wTipX} y1={wTipY} x2={pX} y2={pY} className={`${styles.guideLine} ${styles.guideMuted}`} />
+                  <path d={rightAnglePath} className={styles.rightAngle} />
+                  <line x1={ox} y1={oy} x2={oD[0]} y2={oD[1]} className={`${styles.guideLine} ${styles.guideMuted}`} />
+                  <line x1={pX} y1={pY} x2={pD[0]} y2={pD[1]} className={`${styles.guideLine} ${styles.guideMuted}`} />
+                  <Arrow x1={oD[0]} y1={oD[1]} x2={pD[0]} y2={pD[1]} tone="jade" width={2.8} head={10} />
+                </g>
+                <Arrow x1={ox} y1={oy} x2={wTipX} y2={wTipY} tone="ink" width={3} />
+                <Arrow handled x1={ox} y1={oy} x2={vTipX} y2={vTipY} tone="amber" width={3} />
+                <circle cx={unitX} cy={unitY} r={3.5} fill="var(--study-jade-ink)" />
+                <circle cx={pX} cy={pY} r={4} fill="var(--study-jade-ink)" stroke="var(--page-sheet)" strokeWidth={1.5} />
+                <text x={wLabelPos[0]} y={wLabelPos[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelInk}`}>
+                  w = {fmtVec(DUAL_W)}
                 </text>
-                <line x1={wTipX} y1={wTipY} x2={pX} y2={pY} className={`${styles.guideLine} ${styles.guideMuted}`} />
-                <path d={rightAnglePath} className={styles.rightAngle} />
-                <line x1={ox} y1={oy} x2={oD[0]} y2={oD[1]} className={`${styles.guideLine} ${styles.guideMuted}`} />
-                <line x1={pX} y1={pY} x2={pD[0]} y2={pD[1]} className={`${styles.guideLine} ${styles.guideMuted}`} />
-                <Arrow x1={oD[0]} y1={oD[1]} x2={pD[0]} y2={pD[1]} tone="jade" width={2.8} head={10} />
+                <text x={vLabelPos[0]} y={vLabelPos[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelAmber}`}>
+                  v
+                </text>
+                <text x={unitLabelPos[0]} y={unitLabelPos[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelJade}`}>
+                  v̂
+                </text>
+                <text x={pLabelPos[0]} y={pLabelPos[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelJade}`}>
+                  P
+                </text>
               </g>
-              <Arrow x1={ox} y1={oy} x2={wTipX} y2={wTipY} tone="ink" width={3} />
-              <Arrow x1={ox} y1={oy} x2={vTipX} y2={vTipY} tone="amber" width={3} />
-              <circle cx={unitX} cy={unitY} r={3.5} fill="var(--study-jade-ink)" />
-              <circle cx={pX} cy={pY} r={4} fill="var(--study-jade-ink)" stroke="var(--page-sheet)" strokeWidth={1.5} />
-              <text x={wLabelPos[0]} y={wLabelPos[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelInk}`}>
-                w = {fmtVec(DUAL_W)}
-              </text>
-              <text x={vLabelPos[0]} y={vLabelPos[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelAmber}`}>
-                v
-              </text>
-              <text x={unitLabelPos[0]} y={unitLabelPos[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelJade}`}>
-                v̂
-              </text>
-              <text x={pLabelPos[0]} y={pLabelPos[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelJade}`}>
-                P：w·v̂ = {fmtNumber(r.projection)}
-              </text>
               <DragHandle
                 x={vTipX}
                 y={vTipY}
@@ -1132,44 +1028,11 @@ function DotDuality({ sceneId }: { sceneId: string }) {
               />
             </svg>
           </div>
-          <div className={styles.panel}>
-            <p className={styles.status}>{status}</p>
-            <table className={styles.table} aria-label={tr("点积与单位方向投影读数", "Dot product and unit-direction projection readout")}>
-              <tbody>
-                <tr>
-                  <th scope="row">{tr("单位方向 v̂", "Unit direction v̂")}</th>
-                  <td className={styles.value}>{mathReadout(DUAL_U_FRACTION)}</td>
-                  <td className={styles.note}>{tr("方向固定，|v̂| = 1，只改变 |v|", "Direction fixed, |v̂| = 1; only |v| changes")}</td>
-                </tr>
-                <tr data-active={isUnit ? "true" : undefined}>
-                  <th scope="row">{tr("投影方向向量 v", "Projection direction vector v")}</th>
-                  <td className={styles.value}>
-                    {tr(`v = ${fmtVec(r.v)}，|v| = ${fmtDualLength(length)}`, `v = ${fmtVec(r.v)}, |v| = ${fmtDualLength(length)}`)}
-                  </td>
-                  <td className={styles.note}>{tr("v = |v|v̂", "v = |v|v̂")}</td>
-                </tr>
-                <tr>
-                  <th scope="row">{tr("单位方向上的有向投影 w·v̂", "Directed projection w·v̂")}</th>
-                  <td className={styles.value}>{fmtNumber(r.projection)}</td>
-                  <td className={styles.note}>
-                    {tr(
-                      `w = ${fmtVec(DUAL_W)}，w·v̂ = ${fmtNumber(r.projection)}，不随 |v| 改变`,
-                      `w = ${fmtVec(DUAL_W)}; w·v̂ = ${fmtNumber(r.projection)} does not depend on |v|`,
-                    )}
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">{tr("点积 v·w = |v|(w·v̂)", "Dot product v·w = |v|(w·v̂)")}</th>
-                  <td className={styles.value}>{fmtNumber(r.dot)}</td>
-                  <td className={styles.note}>
-                    {tr(
-                      `${fmtDualLength(length)} × ${fmtNumber(r.projection)}，随 |v| 等比例变化`,
-                      `${fmtDualLength(length)} × ${fmtNumber(r.projection)}; scales in proportion to |v|`,
-                    )}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <div className={styles.formulaStrip}>
+            <span>{mathReadout("v̂ = " + DUAL_U_FRACTION)}</span>
+            <span>w·v̂ = {fmtNumber(r.projection)}</span>
+            <span>|v| = {fmtDualLength(length)}</span>
+            <span className={styles.ok}>v·w = {fmtNumber(r.dot)}</span>
           </div>
         </div>
       </div>

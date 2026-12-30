@@ -577,22 +577,23 @@ export function LeastSquaresScene({ sceneId, sceneContext, onFirstFrame }: Scene
 
               {/* level handle */}
               <g className={styles.handle}>
-                <circle className={styles.halo} cx={levelHandle.x} cy={levelHandle.y} r={12} />
+                <circle className={styles.halo} cx={levelHandle.x} cy={levelHandle.y} r={11} />
+                <circle className={styles.ring} cx={levelHandle.x} cy={levelHandle.y} r={5.8} />
                 <circle
                   cx={levelHandle.x}
                   cy={levelHandle.y}
-                  r={6}
+                  r={4}
                   fill="var(--gold)"
                   stroke="var(--accent-ink)"
-                  strokeWidth={1.8}
+                  strokeWidth={1.4}
                 />
-                <circle cx={levelHandle.x} cy={levelHandle.y} r={1.8} fill="var(--accent-ink)" />
+                <circle cx={levelHandle.x} cy={levelHandle.y} r={1.3} fill="var(--accent-ink)" />
                 <circle
                   className={styles.hit}
                   data-handle="level"
                   cx={levelHandle.x}
                   cy={levelHandle.y}
-                  r={20}
+                  r={24}
                   style={{
                     touchAction: "none",
                     cursor: dragKind === "level"
@@ -605,23 +606,25 @@ export function LeastSquaresScene({ sceneId, sceneContext, onFirstFrame }: Scene
 
               {/* slope handle */}
               <g className={styles.handle}>
-                <circle className={styles.halo} cx={slopeHandle.x} cy={slopeHandle.y} r={12} />
+                <circle className={styles.halo} cx={slopeHandle.x} cy={slopeHandle.y} r={11} />
+                <circle className={styles.ring} cx={slopeHandle.x} cy={slopeHandle.y} r={6.2} />
                 <polygon
                   points={(() => {
-                    const r = 7;
+                    const r = 4.4;
                     return `${slopeHandle.x},${slopeHandle.y - r} ${slopeHandle.x + r},${slopeHandle.y} ${slopeHandle.x},${slopeHandle.y + r} ${slopeHandle.x - r},${slopeHandle.y}`;
                   })()}
                   fill="var(--gold)"
                   stroke="var(--accent-ink)"
-                  strokeWidth={1.8}
+                  strokeWidth={1.4}
                   strokeLinejoin="round"
                 />
+                <circle cx={slopeHandle.x} cy={slopeHandle.y} r={1.2} fill="var(--accent-ink)" />
                 <circle
                   className={styles.hit}
                   data-handle="slope"
                   cx={slopeHandle.x}
                   cy={slopeHandle.y}
-                  r={20}
+                  r={24}
                   style={{
                     touchAction: "none",
                     cursor: dragKind === "slope"

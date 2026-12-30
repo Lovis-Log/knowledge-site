@@ -12,6 +12,7 @@ import { UiText } from "@/components/ui-text";
 import {
   clamp,
   createCanvasLoop,
+  drawCanvasHandle,
   expDecayArray,
   prefersReducedMotion,
   type CanvasDrawFrame,
@@ -369,27 +370,17 @@ export function SvdGeometryScene({ sceneId }: SceneComponentProps) {
         ctx.lineTo(px, py);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.globalAlpha = 1;
-        if (active) {
-          ctx.beginPath();
-          ctx.arc(px, py, 15, 0, Math.PI * 2);
-          ctx.fillStyle = color;
-          ctx.globalAlpha = 0.18;
-          ctx.fill();
-          ctx.globalAlpha = 1;
-        }
-        ctx.beginPath();
-        ctx.arc(px, py, active ? 7.6 : 6.4, 0, Math.PI * 2);
-        ctx.fillStyle = P.pageSheet;
-        ctx.fill();
-        ctx.strokeStyle = color;
-        ctx.lineWidth = active ? 2.8 : 2.3;
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(px, py, 2.2, 0, Math.PI * 2);
-        ctx.fillStyle = color;
-        ctx.fill();
-        ctx.font = "700 11px ui-monospace, monospace";
+        ctx.restore();
+
+        drawCanvasHandle(ctx, px, py, P, {
+          active: active ? 1 : 0,
+          color,
+          stroke: P.isDark ? P.paper : P.ink,
+          radius: 4.8,
+        });
+
+        ctx.save();
+        ctx.font = "700 11.5px ui-monospace, monospace";
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
         const lx = clamp(px + 10, 8, w - 38);

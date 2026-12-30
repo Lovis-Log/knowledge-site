@@ -369,3 +369,56 @@ export function clampSimilarityProbe(v: Vec2): Vec2 {
 export function isSimilarityPreset(state: Pick<SimilarityState, "w1" | "w2">, preset: SimilarityPreset): boolean {
   return vecEq(state.w1, preset.w1) && vecEq(state.w2, preset.w2);
 }
+
+// Pointer controls use a finer lattice than the original discrete exercises.
+export function smoothVector(p: Vec2, previous: Vec2, limit: number, parallel?: Vec2): Vec2 {
+  const component = (v: number) => Math.abs(v - Math.round(v)) < 0.04
+    ? clamp(Math.round(v), -limit, limit)
+    : snapValue(v, 0.05, -limit, limit);
+  const v: Vec2 = [component(p[0]), component(p[1])];
+  const length = Math.hypot(...v);
+  if (!length) return previous;
+  if (length < 0.5) return [v[0] / (2 * length), v[1] / (2 * length)];
+  if (parallel && Math.abs(det2(p, parallel)) < 0.04 * Math.hypot(...parallel)) {
+    const k = dot2(v, parallel) / dot2(parallel, parallel);
+    const aligned: Vec2 = [k * parallel[0], k * parallel[1]];
+    if (Math.hypot(...aligned) >= 0.5 && aligned.every(x => Math.abs(x) <= limit)) return aligned;
+  }
+  return v;
+}
+
+export function jenniferContinuousReadout(c: Vec2) {
+  return { c, ...jenniferRoundTrip(c) };
+}
+
+export function fmtSmartThird(v: number): string {
+  const n = Math.round(3 * v);
+  return Math.abs(3 * v - n) < 1e-4 ? fmtThird(n) : fmtNumber(v, 2);
+}
+
+export function jenniferPointer(p: Vec2, shift: boolean): Vec2 {
+  const c = matApply(JENNIFER_INVERSE, p);
+  const nearThird = (v: number) => Math.abs(v - Math.round(v * 3) / 3) < 0.04;
+  const magnetic = shift || c.every(nearThird);
+  const adjust = (v: number) => magnetic && nearThird(v)
+    ? clamp(Math.round(v * 3) / 3, -2, 2)
+    : snapValue(v, 0.02, -2, 2);
+  return [adjust(c[0]), adjust(c[1])];
+}
+
+// Liang–Barsky: intersect the parameter interval with each plot half-plane.
+export function clipLineSegment(x1: number, y1: number, x2: number, y2: number,
+  minX: number, minY: number, maxX: number, maxY: number): [Vec2, Vec2] | null {
+  const dx = x2 - x1, dy = y2 - y1;
+  let start = 0, end = 1;
+  for (const [p, q] of [[-dx, x1 - minX], [dx, maxX - x1], [-dy, y1 - minY], [dy, maxY - y1]]) {
+    if (p === 0) {
+      if (q < 0) return null;
+      continue;
+    }
+    if (p < 0) start = Math.max(start, q / p);
+    else end = Math.min(end, q / p);
+    if (start > end) return null;
+  }
+  return [[x1 + start * dx, y1 + start * dy], [x1 + end * dx, y1 + end * dy]];
+}

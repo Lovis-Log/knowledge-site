@@ -96,7 +96,7 @@ test("a display formula becomes its own $$ block between paragraphs", () => {
   const copy = readingMathCopy(select(paragraphs[0].firstChild!, 0, paragraphs[1].firstChild!, wholeText(paragraphs[1].firstChild!)), article);
 
   assert.ok(copy);
-  assert.equal(copy.plain, "求和\n$$\n\\sum_{i=1}^n i\n$$\n结束");
+  assert.equal(copy.plain, "求和\n$$\\sum_{i=1}^n i$$\n结束");
   assert.doesNotMatch(copy.plain, /∑i=1ni/);
   assert.match(copy.html, /application\/x-tex/);
 });
@@ -312,4 +312,15 @@ test("clipboard HTML strips active attributes from formula markup", () => {
   assert.equal(copy.plain, "$z$");
   assert.doesNotMatch(copy.html, /onclick|style="color:red"/i);
   assert.match(copy.html, /application\/x-tex/);
+});
+
+test("custom display selections preserve only necessary inner line breaks", () => {
+  for (const [tex, expected] of [["a+b", "$$a+b$$"], ["a+\nb", "$$\na+\nb\n$$"]]) {
+    const article = mount(math(tex, "a+b", true));
+    const glyphs = glyphNodes(article);
+    const range = document.createRange();
+    range.setStart(glyphs[0], 0);
+    range.setEnd(glyphs[2], glyphs[2].length);
+    assert.equal(readingMathCopy(null, article, [range])?.plain, expected);
+  }
 });

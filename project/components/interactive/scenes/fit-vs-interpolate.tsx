@@ -458,9 +458,9 @@ export function FitVsInterpolateScene({ sceneId, onFirstFrame }: SceneComponentP
                   />
                   <text
                     className={`${styles.duplicateLabel} ${styles.haloText}`}
-                    x={sx(duplicateX) + 6}
+                    x={sx(duplicateX) + (duplicateX > 3.6 ? -6 : 6)}
                     y={sy(DOMAIN.yMax) + 12}
-                    textAnchor="start"
+                    textAnchor={duplicateX > 3.6 ? "end" : "start"}
                   >
                     {en ? `x = ${fmtNum(duplicateX)} repeated` : `x = ${fmtNum(duplicateX)} 重复`}
                   </text>
@@ -485,22 +485,23 @@ export function FitVsInterpolateScene({ sceneId, onFirstFrame }: SceneComponentP
 
               {/* draggable middle sample */}
               <g className={styles.handle}>
-                <circle className={styles.halo} cx={dragPoint.x} cy={dragPoint.y} r={12} />
+                <circle className={styles.halo} cx={dragPoint.x} cy={dragPoint.y} r={11} />
+                <circle className={styles.ring} cx={dragPoint.x} cy={dragPoint.y} r={5.8} />
                 <circle
                   cx={dragPoint.x}
                   cy={dragPoint.y}
-                  r={6}
+                  r={4}
                   fill="var(--gold)"
                   stroke="var(--accent-ink)"
-                  strokeWidth={1.8}
+                  strokeWidth={1.4}
                 />
-                <circle cx={dragPoint.x} cy={dragPoint.y} r={1.8} fill="var(--accent-ink)" />
+                <circle cx={dragPoint.x} cy={dragPoint.y} r={1.3} fill="var(--accent-ink)" />
                 <circle
                   className={styles.hit}
                   data-handle="sample"
                   cx={dragPoint.x}
                   cy={dragPoint.y}
-                  r={20}
+                  r={24}
                   style={{
                     touchAction: "none",
                     cursor: dragging

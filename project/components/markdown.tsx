@@ -6,7 +6,7 @@ import remarkCjkFriendly from "remark-cjk-friendly/parseOnly";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import remarkBreaks from "remark-breaks";
-import { remarkAnnotationFormat } from "@/lib/annotation-format";
+import { maskUnbalancedDisplayMath, remarkAnnotationFormat } from "@/lib/annotation-format";
 import { rehypeCodeHighlight } from "@/lib/rehype-code-highlight";
 import rehypeSlug from "rehype-slug";
 import type { Lang } from "@/content/types";
@@ -277,7 +277,7 @@ export const AnnotationMarkdown = memo(function AnnotationMarkdown({ markdown }:
       rehypePlugins={[rehypeAnnotationSpacing, rehypeCodeHighlight]}
       components={annotationComponents}
     >
-      {recoverUnfencedCode(markdown)}
+      {maskUnbalancedDisplayMath(recoverUnfencedCode(markdown))}
     </ReactMarkdown>
   );
 });

@@ -1,10 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Window } from "happy-dom";
-import { unified } from "unified";
-import remarkParse from "remark-parse";
-import remarkGfm from "remark-gfm";
-import remarkMath from "remark-math";
 import { renderToString as renderKatex } from "katex";
 import { annotationPaste } from "../../lib/annotation-paste";
 import { parseAnnotation } from "../../lib/annotation-format";
@@ -16,7 +12,7 @@ test.after(() => { Reflect.deleteProperty(globalThis, "document"); void window.c
 type Node = { type: string; value?: string; children?: Node[] };
 
 const parse = (markdown: string): Node =>
-  unified().use(remarkParse).use(remarkGfm).use(remarkMath).parse(markdown) as unknown as Node;
+  parseAnnotation(markdown) as unknown as Node;
 
 function walk(node: Node, type: string): Node[] {
   const found: Node[] = [];
@@ -44,7 +40,7 @@ test("plain AI replies turn \\(...\\) and \\[...\\] into remark-math", () => {
   );
 
   assert.match(markdown, /\$a\^2\+b\^2=c\^2\$/);
-  assert.match(markdown, /^\$\$\n\\int_0\^1 x\\,dx=\\frac12\n\$\$$/m);
+  assert.match(markdown, /^\$\$\\int_0\^1 x\\,dx=\\frac12\$\$$/m);
 
   const tree = parse(markdown);
   assert.equal(walk(tree, "inlineMath")[0]?.value, "a^2+b^2=c^2");
@@ -101,7 +97,7 @@ test("display KaTeX becomes its own $$ block", () => {
   const html = `<p>求和</p>${katex("\\sum_{i=1}^n i", "∑i=1ni", true)}<p>结束</p>`;
   const markdown = annotationPaste("求和\n∑i=1ni\n结束", html);
 
-  assert.match(markdown, /^\$\$\n\\sum_\{i=1\}\^n i\n\$\$$/m);
+  assert.match(markdown, /^\$\$\\sum_\{i=1\}\^n i\$\$$/m);
   assert.equal(walk(parse(markdown), "math")[0]?.value, "\\sum_{i=1}^n i");
 });
 
@@ -153,7 +149,7 @@ test("a display visual layer without source stays a $$ block", () => {
     `<span class="mord mathnormal">x</span>${scriptOf("2", "-3.06em")}</span></span></span>`;
 
   const markdown = annotationPaste("x\n2", visual);
-  assert.equal(markdown, "$$\nx^2\n$$");
+  assert.equal(markdown, "$$x^2$$");
   assert.equal(walk(parse(markdown), "math")[0]?.value, "x^2");
 });
 
@@ -278,11 +274,11 @@ test("AI paste preserves Gemini data-math, single-line display $$, table/quote m
     + '<div class="math-block" data-math="\\int_0^1 x\\,dx = \\frac{1}{2}">∫</div>';
   const geminiMd = annotationPaste("由 α+β 得\n∫", geminiHtml);
   assert.match(geminiMd, /\$\\alpha\+\\beta\$/);
-  assert.match(geminiMd, /^\$\$\n\\int_0\^1 x\\,dx = \\frac\{1\}\{2\}\n\$\$$/m);
+  assert.match(geminiMd, /^\$\$\\int_0\^1 x\\,dx = \\frac\{1\}\{2\}\$\$$/m);
 
   // Standalone single-line $$...$$ becomes a display math block.
   const singleLineDisplay = annotationPaste("结论：\n$$E = mc^2$$\n说明", "");
-  assert.match(singleLineDisplay, /^\$\$\nE = mc\^2\n\$\$$/m);
+  assert.match(singleLineDisplay, /^\$\$E = mc\^2\$\$$/m);
   assert.equal(walk(parse(singleLineDisplay), "math")[0]?.value, "E = mc^2");
 
   // Plain-text \(...\) and \[...\] inside Markdown tables keep cells intact and escape pipes.
@@ -294,9 +290,18 @@ test("AI paste preserves Gemini data-math, single-line display $$, table/quote m
 
   // Blockquote and list \[...\] keep their enclosing structure.
   const quoted = annotationPaste("> \\[a^2 + b^2 = c^2\\]", "");
-  assert.equal(quoted, "> $$\n> a^2 + b^2 = c^2\n> $$");
+  assert.equal(quoted, "> $$a^2 + b^2 = c^2$$");
 
   // HTML <strong> preserves trailing space outside markers; citation <sup>[1]</sup> does not turn into math.
   const rich = annotationPaste("Hello world [1]", "<p><strong>Hello </strong>world<sup>[1]</sup></p>");
   assert.equal(rich, "**Hello** world[1]");
+});
+
+test("loose display paragraphs compact single lines and keep multiline TeX tight", () => {
+  const tex = "2e = k\\lambda";
+  assert.equal(annotationPaste("", "<p>$$</p><p>" + tex + "</p><p>$$</p>"), "$$" + tex + "$$");
+  assert.equal(annotationPaste("$$\n\n" + tex + "\n\n$$", ""), "$$" + tex + "$$");
+  assert.equal(annotationPaste("$$\n\na\nb\n\n$$", ""), "$$\na\nb\n$$");
+  assert.equal(annotationPaste("\\[\na\nb\n\\]", ""), "$$\na\nb\n$$");
+  assert.equal(annotationPaste("- \\[a+b\\]", ""), "- $$a+b$$");
 });

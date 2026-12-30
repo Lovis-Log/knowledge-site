@@ -256,8 +256,8 @@ test("D-09: Heavy modules stay decoupled from Library, Book, Chapter, Annotation
   }
 });
 
-// D-10: Interactive diagram reading guides stay concise (single sentence, no bloated essays or redundant 换条件/迁移题).
-test("D-10: Interactive diagram reading guides stay concise across Knowledge Site", () => {
+// D-10: Interactive diagram reading guides stay concise, SVGs stay clipped, and V2 controls stay unified.
+test("D-10: Interactive diagram reading guides stay concise and V2 interactive visual guardrails hold", () => {
   const mdFiles = walkFiles(KNOWLEDGE_SITE, ".md").filter((f) => !f.endsWith("README.md"));
   const violations: string[] = [];
   for (const file of mdFiles) {
@@ -285,6 +285,33 @@ test("D-10: Interactive diagram reading guides stay concise across Knowledge Sit
     }
   }
   assert.deepEqual(violations, [], `D-10 interactive guide conciseness violations:\n${violations.join("\n")}`);
+
+  // No scene SVG CSS may allow plotted vectors/guides to overflow outside the SVG canvas.
+  const sceneCssFiles = walkFiles(join(PROJECT_DIR, "components", "interactive", "scenes"), ".css");
+  for (const file of sceneCssFiles) {
+    const rel = relative(PROJECT_DIR, file).replaceAll("\\", "/");
+    const css = readFileSync(file, "utf8");
+    assert.doesNotMatch(css, /\.svg\s*\{[^}]*overflow:\s*visible/s, `${rel}: .svg must clip overflow (never overflow: visible)`);
+  }
+
+  // Unified V2 interactive shell: underline tabs for preset groups and sleek 3px/14px hairline sliders.
+  const frameCss = readFileSync(join(PROJECT_DIR, "components", "interactive", "interactive.module.css"), "utf8");
+  assert.match(frameCss, /\.btnGroup:has\(>\s*\[aria-pressed\]\)/);
+  assert.match(frameCss, /\.slider::-webkit-slider-runnable-track\s*\{[^}]*height:\s*3px/s);
+  assert.match(frameCss, /\.slider::-webkit-slider-thumb\s*\{[^}]*width:\s*14px;\s*height:\s*14px/s);
+
+  // Visual geometry scenes stay free of legacy 3-column prose tables and oversized r=7.5 handle blobs.
+  const geomCss = readFileSync(join(PROJECT_DIR, "components", "interactive", "scenes", "visual-geometry.module.css"), "utf8");
+  assert.doesNotMatch(geomCss, /\.panel\s+\.table/);
+  for (const file of ["basis-coordinates.tsx", "dot-projection.tsx"]) {
+    const src = readFileSync(join(PROJECT_DIR, "components", "interactive", "scenes", file), "utf8");
+    assert.doesNotMatch(src, /handleDot[^>]*r=\{7\.5\}/, `${file} must use sleek compact ring-dot handles, not r=7.5 blobs`);
+  }
+
+  // D-04: Floating annotation search box stays width-capped on desktop while mobile sheet remains flexible.
+  const panelCss = readFileSync(join(PROJECT_DIR, "components", "reading-annotation-panel.module.css"), "utf8");
+  assert.match(panelCss, /\.floating\s+\.searchBox\s*\{[^}]*max-width:\s*200px/s);
+  assert.match(panelCss, /\.sheet\s+\.searchBox\s*\{[^}]*flex:\s*1/s);
 });
 
 // D-11: Brand custom cursors cover sliders, drag handles, and custom search clear buttons without OS cursor leaks.

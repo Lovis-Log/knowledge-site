@@ -71,7 +71,7 @@ export function HeatStencilScene({ sceneId }: SceneComponentProps) {
               style={{ "--pct": `${middlePct}%` } as CSSProperties}
               min={0}
               max={100}
-              step={5}
+              step={1}
               value={middle}
               aria-valuetext={`${middle} °C`}
               onChange={(e) => {
@@ -89,7 +89,7 @@ export function HeatStencilScene({ sceneId }: SceneComponentProps) {
               style={{ "--pct": `${ratioPct}%` } as CSSProperties}
               min={0}
               max={0.5}
-              step={0.05}
+              step={0.01}
               value={ratio}
               aria-valuetext={ratio.toFixed(2)}
               onChange={(e) => {

@@ -3,14 +3,15 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
-  type RefObject,
 } from "react";
 import { UiText } from "@/components/ui-text";
 import { uiLabel } from "@/lib/ui-language";
@@ -27,8 +28,8 @@ import {
   QUADRIC_Z_MAX,
   QUADRIC_Z_MIN,
   QUADRIC_Z_STEP,
-  clampQuadricZ,
-  quadricCompare,
+  smoothZ,
+  continuousQuadricCompare,
   quadricHoopRadius,
   quadricSection,
   type QuadricSection,
@@ -70,7 +71,7 @@ function radiusText(section: QuadricSection): string {
   const r = section.rx;
   const rounded = Math.round(r);
   if (Math.abs(r - rounded) < 1e-9) return `r = ${rounded}`;
-  return `r = √${fmtNumber(r * r, 2)} ≈ ${r.toFixed(2)}`;
+  return `r = √${fmtNumber(r * r, 4)} ≈ ${r.toFixed(2)}`;
 }
 
 const SURFACE_KINDS: readonly QuadricSurface[] = ["one-sheet", "two-sheet"];
@@ -82,6 +83,86 @@ function surfaceTitle(surface: QuadricSurface, lang: "zh" | "en"): string {
   return surface === "one-sheet" ? "单叶：x² + y² − z² = 1" : "双叶：x² + y² − z² = −1";
 }
 
+const ellipsePath = (
+  project: (x: number, y: number, zz: number) => [number, number],
+  rx: number,
+  ry: number,
+  zz: number,
+): string => {
+  const points: string[] = [];
+  const N = 56;
+  for (let i = 0; i < N; i++) {
+    const t = (i / N) * Math.PI * 2;
+    const [px, py] = project(rx * Math.cos(t), ry * Math.sin(t), zz);
+    points.push(`${i === 0 ? "M" : "L"}${px.toFixed(1)} ${py.toFixed(1)}`);
+  }
+  return `${points.join(" ")} Z`;
+};
+
+const hoopLevels = (surface: QuadricSurface): number[] => {
+  if (surface === "one-sheet") return [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2];
+  return [1, 1.25, 1.5, 1.75, 2, -1, -1.25, -1.5, -1.75, -2];
+};
+
+const branches = (surface: QuadricSurface): [number, number][] =>
+  surface === "one-sheet"
+    ? [[-2, 2]]
+    : [
+        [1, 2],
+        [-2, -1],
+      ];
+
+const renderSurface = (surface: QuadricSurface, project: (x: number, y: number, zz: number) => [number, number]) => {
+  const fills: ReactNode[] = [];
+  const silhouettes: ReactNode[] = [];
+  const hoops: ReactNode[] = [];
+  for (const [zStart, zEnd] of branches(surface)) {
+    const steps = 36;
+    const left: [number, number][] = [];
+    const right: [number, number][] = [];
+    for (let i = 0; i <= steps; i++) {
+      const zz = zStart + ((zEnd - zStart) * i) / steps;
+      const r = quadricHoopRadius(surface, Math.abs(zz) < 1e-12 ? 0 : zz) ?? 0;
+      left.push(project(-r / Math.SQRT2, r / Math.SQRT2, zz));
+      right.push(project(r / Math.SQRT2, -r / Math.SQRT2, zz));
+    }
+    const pathOf = (pts: [number, number][]) =>
+      pts.map(([px, py], i) => `${i === 0 ? "M" : "L"}${px.toFixed(1)} ${py.toFixed(1)}`).join(" ");
+    silhouettes.push(
+      <path key={`silL${zStart}`} d={pathOf(left)} className={styles.surfaceSilhouette} />,
+      <path key={`silR${zStart}`} d={pathOf(right)} className={styles.surfaceSilhouette} />,
+    );
+    // Body outline: left silhouette up, top rim arc, right silhouette down, bottom rim arc.
+    const rTop = quadricHoopRadius(surface, zEnd) ?? 0;
+    const rBottom = quadricHoopRadius(surface, zStart) ?? 0;
+    const arc = (r: number, zz: number, fromDeg: number, toDeg: number, segs = 18): string => {
+      const pts: string[] = [];
+      for (let i = 0; i <= segs; i++) {
+        const t = ((fromDeg + ((toDeg - fromDeg) * i) / segs) * Math.PI) / 180;
+        const [px, py] = project(r * Math.cos(t), r * Math.sin(t), zz);
+        pts.push(`L${px.toFixed(1)} ${py.toFixed(1)}`);
+      }
+      return pts.join(" ");
+    };
+    const topArc = rTop > 1e-9 ? arc(rTop, zEnd, 135, 315) : "";
+    const bottomArc = rBottom > 1e-9 ? arc(rBottom, zStart, -45, 135) : "";
+    const body = `${pathOf(left)} ${topArc} ${pathOf([...right].reverse())} ${bottomArc} Z`;
+    fills.push(<path key={`body${zStart}`} d={body} className={styles.surfaceBody} />);
+  }
+  for (const zz of hoopLevels(surface)) {
+    const r = quadricHoopRadius(surface, zz);
+    if (r === null || r < 1e-9) continue;
+    hoops.push(<path key={`hoop${zz}`} d={ellipsePath(project, r, r, zz)} className={styles.surfaceHoop} />);
+  }
+  return (
+    <>
+      {fills}
+      {hoops}
+      {silhouettes}
+    </>
+  );
+};
+
 export function QuadricSlicesScene({ sceneId, onFirstFrame }: SceneComponentProps) {
   const lang = useUiLang();
   const tr = (zh: string, en: string) => (lang === "en" ? en : zh);
@@ -90,6 +171,7 @@ export function QuadricSlicesScene({ sceneId, onFirstFrame }: SceneComponentProp
   const [dragHandle, setDragHandle] = useState<boolean>(false);
   const [notice, setNotice] = useState<Notice>({ zh: "", en: "" });
   const rootRef = useRef<HTMLDivElement>(null);
+  const clipId = useId();
   const svgRef = useRef<SVGSVGElement>(null);
   const [wrapRef, width] = useMeasuredWidth(340);
   const gesture = useRef<{
@@ -105,7 +187,7 @@ export function QuadricSlicesScene({ sceneId, onFirstFrame }: SceneComponentProp
 
   // Layout: panels stack on narrow widths and sit side by side when there is room;
   // a slim vertical z₀ track always lives at the right edge of the SVG.
-  const TRACK_W = 40;
+  const TRACK_W = 50;
   const usable = Math.max(160, width - TRACK_W);
   const sideBySide = usable >= 400;
   const panelGap = 10;
@@ -114,18 +196,18 @@ export function QuadricSlicesScene({ sceneId, onFirstFrame }: SceneComponentProp
   const height = sideBySide ? panelH : panelH * 2 + panelGap;
   const trackX = width - 26;
   const trackTop = 30;
-  const trackBottom = height - 16;
+  const trackBottom = height - 24;
   const yForZ = (value: number) => trackTop + ((QUADRIC_Z_MAX - value) / (QUADRIC_Z_MAX - QUADRIC_Z_MIN)) * (trackBottom - trackTop);
 
   const commit = useCallback((updater: (prev: number) => number) => {
-    const next = clampQuadricZ(updater(zRef.current));
+    const next = smoothZ(updater(zRef.current));
     zRef.current = next;
     setZ(next);
   }, []);
 
   const describe = useCallback((value: number): Notice => {
-    const row = quadricCompare(value);
-    const zText = fmtNumber(row.z, 1);
+    const row = continuousQuadricCompare(value);
+    const zText = row.z.toFixed(2).replace("-", "−");
     const one = row.one.kind === "ellipse" ? radiusText(row.one) : "";
     let twoZh: string;
     let twoEn: string;
@@ -170,7 +252,7 @@ export function QuadricSlicesScene({ sceneId, onFirstFrame }: SceneComponentProp
   const zFromPointer = (rect: DOMRect, clientY: number): number => {
     const localY = ((clientY - rect.top) / rect.height) * height;
     const ratio = (localY - trackTop) / (trackBottom - trackTop);
-    return clampQuadricZ(QUADRIC_Z_MAX - ratio * (QUADRIC_Z_MAX - QUADRIC_Z_MIN));
+    return smoothZ(QUADRIC_Z_MAX - ratio * (QUADRIC_Z_MAX - QUADRIC_Z_MIN));
   };
 
   const beginDrag = (event: ReactPointerEvent<SVGGElement>) => {
@@ -274,10 +356,10 @@ export function QuadricSlicesScene({ sceneId, onFirstFrame }: SceneComponentProp
   const handleKey = (event: ReactKeyboardEvent<SVGGElement>) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     let next: number | null = null;
-    if (event.key === "ArrowUp" || event.key === "ArrowRight") next = clampQuadricZ(zRef.current + QUADRIC_Z_STEP);
-    else if (event.key === "ArrowDown" || event.key === "ArrowLeft") next = clampQuadricZ(zRef.current - QUADRIC_Z_STEP);
-    else if (event.key === "PageUp") next = clampQuadricZ(zRef.current + 0.5);
-    else if (event.key === "PageDown") next = clampQuadricZ(zRef.current - 0.5);
+    if (event.key === "ArrowUp" || event.key === "ArrowRight") next = smoothZ(zRef.current + QUADRIC_Z_STEP);
+    else if (event.key === "ArrowDown" || event.key === "ArrowLeft") next = smoothZ(zRef.current - QUADRIC_Z_STEP);
+    else if (event.key === "PageUp") next = smoothZ(zRef.current + 0.5);
+    else if (event.key === "PageDown") next = smoothZ(zRef.current - 0.5);
     else if (event.key === "Home") next = QUADRIC_Z_MIN;
     else if (event.key === "End") next = QUADRIC_Z_MAX;
     if (next === null) return;
@@ -295,13 +377,12 @@ export function QuadricSlicesScene({ sceneId, onFirstFrame }: SceneComponentProp
     commit(() => value);
   };
 
-  const row = quadricCompare(z);
-  const zText = fmtNumber(row.z, 1);
-  const absZ = Math.abs(row.z);
+  const row = continuousQuadricCompare(z);
+  const zText = row.z.toFixed(2).replace("-", "−");
   const trackHandleY = yForZ(z);
 
   // Geometry per panel.
-  const panelInfo = SURFACE_KINDS.map((surface, index) => {
+  const panelInfo = useMemo(() => SURFACE_KINDS.map((surface, index) => {
     const panelX = sideBySide ? index * (panelW + panelGap) : 0;
     const panelY = sideBySide ? 0 : index * (panelH + panelGap);
     const padTop = 28;
@@ -314,88 +395,8 @@ export function QuadricSlicesScene({ sceneId, onFirstFrame }: SceneComponentProp
       cx + s * 0.88 * (x - y),
       cy - s * zz + s * 0.34 * (x + y),
     ];
-    return { surface, panelX, panelY, s, cx, cy, project };
-  });
-
-  const ellipsePath = (
-    project: (x: number, y: number, zz: number) => [number, number],
-    rx: number,
-    ry: number,
-    zz: number,
-  ): string => {
-    const points: string[] = [];
-    const N = 56;
-    for (let i = 0; i < N; i++) {
-      const t = (i / N) * Math.PI * 2;
-      const [px, py] = project(rx * Math.cos(t), ry * Math.sin(t), zz);
-      points.push(`${i === 0 ? "M" : "L"}${px.toFixed(1)} ${py.toFixed(1)}`);
-    }
-    return `${points.join(" ")} Z`;
-  };
-
-  const hoopLevels = (surface: QuadricSurface): number[] => {
-    if (surface === "one-sheet") return [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2];
-    return [1, 1.25, 1.5, 1.75, 2, -1, -1.25, -1.5, -1.75, -2];
-  };
-
-  const branches = (surface: QuadricSurface): [number, number][] =>
-    surface === "one-sheet"
-      ? [[-2, 2]]
-      : [
-          [1, 2],
-          [-2, -1],
-        ];
-
-  const renderSurface = (surface: QuadricSurface, project: (x: number, y: number, zz: number) => [number, number]) => {
-    const fills: ReactNode[] = [];
-    const silhouettes: ReactNode[] = [];
-    const hoops: ReactNode[] = [];
-    for (const [zStart, zEnd] of branches(surface)) {
-      const steps = 36;
-      const left: [number, number][] = [];
-      const right: [number, number][] = [];
-      for (let i = 0; i <= steps; i++) {
-        const zz = zStart + ((zEnd - zStart) * i) / steps;
-        const r = quadricHoopRadius(surface, Math.abs(zz) < 1e-12 ? 0 : zz) ?? 0;
-        left.push(project(-r / Math.SQRT2, r / Math.SQRT2, zz));
-        right.push(project(r / Math.SQRT2, -r / Math.SQRT2, zz));
-      }
-      const pathOf = (pts: [number, number][]) =>
-        pts.map(([px, py], i) => `${i === 0 ? "M" : "L"}${px.toFixed(1)} ${py.toFixed(1)}`).join(" ");
-      silhouettes.push(
-        <path key={`silL${zStart}`} d={pathOf(left)} className={styles.surfaceSilhouette} />,
-        <path key={`silR${zStart}`} d={pathOf(right)} className={styles.surfaceSilhouette} />,
-      );
-      // Body outline: left silhouette up, top rim arc, right silhouette down, bottom rim arc.
-      const rTop = quadricHoopRadius(surface, zEnd) ?? 0;
-      const rBottom = quadricHoopRadius(surface, zStart) ?? 0;
-      const arc = (r: number, zz: number, fromDeg: number, toDeg: number, segs = 18): string => {
-        const pts: string[] = [];
-        for (let i = 0; i <= segs; i++) {
-          const t = ((fromDeg + ((toDeg - fromDeg) * i) / segs) * Math.PI) / 180;
-          const [px, py] = project(r * Math.cos(t), r * Math.sin(t), zz);
-          pts.push(`L${px.toFixed(1)} ${py.toFixed(1)}`);
-        }
-        return pts.join(" ");
-      };
-      const topArc = rTop > 1e-9 ? arc(rTop, zEnd, 135, 315) : "";
-      const bottomArc = rBottom > 1e-9 ? arc(rBottom, zStart, -45, 135) : "";
-      const body = `${pathOf(left)} ${topArc} ${pathOf([...right].reverse())} ${bottomArc} Z`;
-      fills.push(<path key={`body${zStart}`} d={body} className={styles.surfaceBody} />);
-    }
-    for (const zz of hoopLevels(surface)) {
-      const r = quadricHoopRadius(surface, zz);
-      if (r === null || r < 1e-9) continue;
-      hoops.push(<path key={`hoop${zz}`} d={ellipsePath(project, r, r, zz)} className={styles.surfaceHoop} />);
-    }
-    return (
-      <>
-        {fills}
-        {hoops}
-        {silhouettes}
-      </>
-    );
-  };
+    return { surface, panelX, panelY, s, cx, cy, project, body: renderSurface(surface, project) };
+  }), [sideBySide, panelW, panelH, panelGap]);
 
   const planeCorners = (project: (x: number, y: number, zz: number) => [number, number]) => {
     const L = 2.3;
@@ -409,47 +410,11 @@ export function QuadricSlicesScene({ sceneId, onFirstFrame }: SceneComponentProp
       .join(" ");
   };
 
-  const one = row.one;
-  const two = row.two;
-  const oneValue = one.kind === "ellipse" ? tr(`椭圆，${radiusText(one)}`, `Ellipse, ${radiusText(one)}`) : "—";
-  const twoValue =
-    two.kind === "ellipse"
-      ? tr(`椭圆，${radiusText(two)}`, `Ellipse, ${radiusText(two)}`)
-      : two.kind === "point"
-        ? tr(`退化点 (0, 0, ${fmtNumber(two.z)})`, `Degenerate point (0, 0, ${fmtNumber(two.z)})`)
-        : tr("空截面", "Empty section");
-  const twoNote =
-    two.kind === "empty"
-      ? tr(`|z₀| = ${fmtNumber(absZ, 1)} < 1：无实截线`, `|z₀| = ${fmtNumber(absZ, 1)} < 1: no real curve`)
-      : two.kind === "point"
-        ? tr(`|z₀| = 1：截面缩为一点 (0, 0, ${fmtNumber(two.z)})`, `|z₀| = 1: the section collapses to the point (0, 0, ${fmtNumber(two.z)})`)
-        : tr(`x² + y² = z₀² − 1 = ${fmtNumber(z * z - 1, 2)}，|z₀| > 1`, `x² + y² = z₀² − 1 = ${fmtNumber(z * z - 1, 2)}, |z₀| > 1`);
-  const oneNote = tr(
-    `x² + y² = 1 + z₀² = ${fmtNumber(1 + z * z, 2)}；z₀ = 0 时腰最细`,
-    `x² + y² = 1 + z₀² = ${fmtNumber(1 + z * z, 2)}; narrowest at z₀ = 0`,
-  );
-  const status =
-    two.kind === "empty"
-      ? tr(
-          `z₀ = ${zText}：单叶截得椭圆（${radiusText(one)}）；双叶在 |z₀| < 1 内无实截线，是空截面。`,
-          `z₀ = ${zText}: the one-sheet surface gives an ellipse (${radiusText(one)}); the two-sheet surface has no real curve for |z₀| < 1 — an empty section.`,
-        )
-      : two.kind === "point"
-        ? tr(
-            `z₀ = ${zText}：单叶截得椭圆（${radiusText(one)}）；双叶只交于一点 (0, 0, ${fmtNumber(two.z)})，是退化点。`,
-            `z₀ = ${zText}: the one-sheet surface gives an ellipse (${radiusText(one)}); the two-sheet surface meets the plane only at the degenerate point (0, 0, ${fmtNumber(two.z)}).`,
-          )
-        : tr(
-            `z₀ = ${zText}：单叶截得椭圆（${radiusText(one)}）；双叶也截得椭圆（${radiusText(two)}）。`,
-            `z₀ = ${zText}: the one-sheet surface gives an ellipse (${radiusText(one)}); the two-sheet surface also gives an ellipse (${radiusText(two)}).`,
-          );
-  const twoShort =
-    two.kind === "empty"
-      ? tr("空截面", "empty")
-      : two.kind === "point"
-        ? tr("退化点", "point")
-        : radiusText(two);
-  const footerReadout = `z₀ = ${zText} · ${tr("单叶", "one sheet")} ${radiusText(one)} · ${tr("双叶", "two sheets")} ${twoShort}`;
+  const sectionText = (section: QuadricSection) => {
+    if (section.kind === "empty") return tr("空截面", "Empty");
+    if (section.kind === "point") return tr("退化点", "Point") + " (0, 0, " + fmtNumber(section.z) + ")";
+    return `x² + y² = ${fmtNumber(section.rx ** 2, 4)} (${radiusText(section)})`;
+  };
   const sliderPct = ((z - QUADRIC_Z_MIN) / (QUADRIC_Z_MAX - QUADRIC_Z_MIN)) * 100;
 
   return (
@@ -487,7 +452,7 @@ export function QuadricSlicesScene({ sceneId, onFirstFrame }: SceneComponentProp
                 style={{ "--pct": `${sliderPct}%` } as CSSProperties}
                 min={QUADRIC_Z_MIN}
                 max={QUADRIC_Z_MAX}
-                step={QUADRIC_Z_STEP}
+                step={0.02}
                 value={z}
                 aria-valuetext={`z₀ = ${zText}`}
                 onChange={(event) => setSliderZ(Number(event.target.value))}
@@ -498,7 +463,6 @@ export function QuadricSlicesScene({ sceneId, onFirstFrame }: SceneComponentProp
           </div>
         </div>
       }
-      readout={footerReadout}
       announcement={lang === "en" ? notice.en : notice.zh}
     >
       <div className={styles.stage} ref={rootRef}>
@@ -516,9 +480,10 @@ export function QuadricSlicesScene({ sceneId, onFirstFrame }: SceneComponentProp
                 `Two 3D sketch panels: the plane z = ${zText} cuts the one-sheet hyperboloid x² + y² − z² = 1 and the two-sheet hyperboloid x² + y² − z² = −1. Drag the vertical track beside them to move the plane.`,
               )}
             >
-              {panelInfo.map(({ surface, panelX, panelY, s, cx, cy, project }) => {
+              {panelInfo.map(({ surface, panelX, panelY, s, cx, cy, project, body }) => {
                 const section = quadricSection(surface, z);
-                const title = surfaceTitle(surface, lang);
+                const title = panelW >= 190 ? surfaceTitle(surface, lang)
+                  : surface === "one-sheet" ? tr("单叶", "One sheet") : tr("双叶", "Two sheets");
                 let sectionNode: ReactNode = null;
                 if (section.kind === "ellipse") {
                   sectionNode = (
@@ -551,12 +516,14 @@ export function QuadricSlicesScene({ sceneId, onFirstFrame }: SceneComponentProp
                 }
                 return (
                   <g key={surface}>
-                    <rect x={panelX + 0.5} y={panelY + 0.5} width={panelW - 1} height={panelH - 1} rx={9} className={styles.panelBox} />
+                    <defs><clipPath id={clipId + surface}>
+                      <rect x={panelX} y={panelY} width={panelW} height={panelH} rx={6} />
+                    </clipPath></defs>
                     <text x={cx} y={panelY + 18} textAnchor="middle" className={styles.panelLabel}>
                       {title}
                     </text>
-                    <g aria-hidden="true">
-                      {renderSurface(surface, project)}
+                    <g clipPath={`url(#${clipId + surface})`} aria-hidden="true">
+                      {body}
                       <polygon points={planeCorners(project)} className={styles.cutPlane} />
                       <line
                         x1={cx}
@@ -568,8 +535,8 @@ export function QuadricSlicesScene({ sceneId, onFirstFrame }: SceneComponentProp
                       <text x={cx + 8} y={cy - 2 * s - 6} textAnchor="start" className={styles.axisLabel}>
                         z
                       </text>
+                      {sectionNode}
                     </g>
-                    {sectionNode}
                   </g>
                 );
               })}
@@ -609,37 +576,21 @@ export function QuadricSlicesScene({ sceneId, onFirstFrame }: SceneComponentProp
                   onLostPointerCapture={lostCapture}
                   onKeyDown={handleKey}
                 >
-                  <circle className={styles.hitCircle} cx={trackX} cy={trackHandleY} r={22} />
-                  <circle className={styles.handleHalo} cx={trackX} cy={trackHandleY} r={13} />
-                  <circle className={styles.handleDot} cx={trackX} cy={trackHandleY} r={7} />
-                  <circle className={styles.focusRing} cx={trackX} cy={trackHandleY} r={11} />
+                  <circle className={styles.hitCircle} cx={trackX} cy={trackHandleY} r={24} />
+                  <circle className={styles.handleHalo} cx={trackX} cy={trackHandleY} r={12} />
+                  <circle className={styles.handleCutout} cx={trackX} cy={trackHandleY} r={6.4} />
+                  <circle className={styles.handleDot} cx={trackX} cy={trackHandleY} r={dragHandle ? 5.1 : 4.4} />
+                  <circle className={styles.focusRing} cx={trackX} cy={trackHandleY} r={10} />
                 </g>
               </g>
             </svg>
           </div>
-          <div className={styles.panel}>
-            <p className={styles.status}>
-              {two.kind === "ellipse" ? status : <span className={styles.warn}>{status}</span>}
-            </p>
-            <table className={styles.table} aria-label={tr("两曲面的截线读数", "Cross-section readout for both surfaces")}>
-              <tbody>
-                <tr>
-                  <th scope="row">{tr("截平面", "Cutting plane")}</th>
-                  <td className={styles.value}>z₀ = {zText}</td>
-                  <td className={styles.note}>{tr("取 a = b = c = 1，曲面绕 z 轴对称", "with a = b = c = 1; both surfaces are symmetric about the z-axis")}</td>
-                </tr>
-                <tr>
-                  <th scope="row">{tr("单叶 x² + y² − z² = 1", "One sheet x² + y² − z² = 1")}</th>
-                  <td className={styles.value}>{oneValue}</td>
-                  <td className={styles.note}>{oneNote}</td>
-                </tr>
-                <tr data-active={two.kind !== "ellipse" ? "true" : undefined}>
-                  <th scope="row">{tr("双叶 x² + y² − z² = −1", "Two sheets x² + y² − z² = −1")}</th>
-                  <td className={styles.value}>{twoValue}</td>
-                  <td className={styles.note}>{twoNote}</td>
-                </tr>
-              </tbody>
-            </table>
+          <div className={styles.formulaStrip}>
+            <span>z = {zText}</span>
+            <span>{tr("单叶", "One sheet")} · {sectionText(row.one)}</span>
+            <span className={row.two.kind === "ellipse" ? styles.ok : styles.warn}>
+              {tr("双叶", "Two sheets")} · {sectionText(row.two)}
+            </span>
           </div>
         </div>
       </div>

@@ -11,6 +11,7 @@ import { UiText } from "@/components/ui-text";
 import {
   clamp,
   createCanvasLoop,
+  drawCanvasHandle,
   type CanvasDrawFrame,
   type CanvasLoopHandle,
 } from "@/lib/motion";
@@ -403,22 +404,14 @@ export function NashPayoffMatrixScene({ sceneId }: SceneComponentProps) {
       ctx.arc(axisQx, axisQy, 3, 0, Math.PI * 2);
       ctx.fill();
 
-      if (st.dragging) {
-        ctx.beginPath();
-        ctx.arc(hx, hy, 15, 0, Math.PI * 2);
-        ctx.fillStyle = P.accentSoft;
-        ctx.fill();
-      }
-      ctx.beginPath();
-      ctx.arc(hx, hy, 9, 0, Math.PI * 2);
-      ctx.strokeStyle = P.purple;
-      ctx.lineWidth = 2.6;
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(hx, hy, 2.8, 0, Math.PI * 2);
-      ctx.fillStyle = P.purple;
-      ctx.fill();
       ctx.restore();
+
+      drawCanvasHandle(ctx, hx, hy, P, {
+        active: st.dragging ? 1 : 0,
+        color: P.purple,
+        stroke: P.isDark ? P.paper : P.ink,
+        radius: 5,
+      });
 
       // ---- Equilibrium status badge (above the frame, clear of corner NE dots) ----
       const nash = isNashEquilibrium(m, st.p, st.q);

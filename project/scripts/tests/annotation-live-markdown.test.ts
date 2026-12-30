@@ -10,6 +10,7 @@ const globals: Record<string, unknown> = {
   HTMLElement: window.HTMLElement,
   Element: window.Element,
   Node: window.Node,
+  NodeFilter: window.NodeFilter,
   Text: window.Text,
   Range: window.Range,
   MutationObserver: window.MutationObserver,
@@ -98,6 +99,26 @@ test("inline math and formatting inside a table source stay editable", async () 
     assert.equal(view.dom.querySelector(".annotation-table-widget"), null);
     assert.ok(view.dom.querySelector(".annotation-formula"), "math widget while editing source");
     assert.equal(view.state.selection.main.head, start + 1);
+  } finally {
+    done();
+  }
+});
+
+test("compact display widgets enter source editing without moving later math", async () => {
+  const doc = "前文\n$$2e = k\\lambda$$\n后文 $k$";
+  const { view, done } = mount(doc);
+  try {
+    const display = view.dom.querySelector<HTMLElement>(".annotation-formula:has(.katex-display)")!;
+    assert.ok(display);
+    display.dispatchEvent(new window.MouseEvent("click", { bubbles: true, button: 0 }) as unknown as Event);
+    await new Promise(resolve => setTimeout(resolve, 25));
+    assert.ok(view.state.selection.main.head >= doc.indexOf("2e"));
+    assert.ok(view.state.selection.main.head < doc.lastIndexOf("$$") + 2);
+    assert.equal(view.dom.querySelector(".annotation-source")?.textContent, "$$2e = k\\lambda$$");
+    view.dispatch({ changes: { from: view.state.selection.main.head, insert: "x" } });
+    assert.equal(view.dom.querySelectorAll(".annotation-formula").length, 1);
+    view.dispatch({ selection: { anchor: 0 } });
+    assert.ok(view.dom.querySelector(".katex-display"));
   } finally {
     done();
   }

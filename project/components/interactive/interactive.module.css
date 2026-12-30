@@ -1,15 +1,16 @@
-/* Unified lightweight frameless container for all 47 interactive visuals. */
+/* Unified lightweight frameless container for all 47 interactive visuals (V2). */
 
 .frame {
-  margin: 1.5em 0;
+  margin: 1.6em 0;
   border: 0;
-  border-block: 1px solid var(--line-strong);
+  border-block: 1px solid var(--rule);
   border-radius: 0;
   background: transparent;
   color: var(--ink);
   overflow: visible;
   max-width: 100%;
   box-shadow: none;
+  padding: 4px 0 6px;
 }
 
 .frame[data-inline] {
@@ -21,9 +22,9 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--rule);
+  gap: 6px 12px;
+  padding: 8px 0 4px;
+  border-bottom: 0;
   background: transparent;
 }
 
@@ -40,12 +41,12 @@
   display: inline-flex;
   align-items: center;
   flex: none;
-  padding: 2px 9px;
+  padding: 1px 8px;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--gold) 36%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 32%, transparent);
   font-family: var(--sans);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.7rem;
+  font-weight: 600;
   line-height: 1.45;
   letter-spacing: 0.02em;
   color: var(--accent-ink);
@@ -56,7 +57,7 @@
   margin: 0;
   min-width: 0;
   font-family: var(--serif);
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 700;
   line-height: 1.4;
   color: var(--ink);
@@ -71,14 +72,30 @@
   max-width: 100%;
 }
 
+.controls .btn {
+  min-height: 28px;
+  padding: 2px 10px;
+  border-radius: 7px;
+  border-color: var(--rule);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.controls .btn:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: var(--hover);
+  color: var(--ink);
+}
+
 .toolbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 8px 12px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--rule);
+  gap: 10px 20px;
+  padding: 6px 0 12px;
+  border-bottom: 0;
   background: transparent;
 }
 
@@ -89,6 +106,68 @@
   gap: 6px;
   min-width: 0;
   max-width: 100%;
+}
+
+/* Segmented preset/mode tabs render as clean underline tabs on a hairline rail. */
+.btnGroup:has(> [aria-pressed]) {
+  align-self: stretch;
+  align-items: flex-end;
+  gap: 2px 14px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.btnGroup:has(> [aria-pressed]) > .btn {
+  position: relative;
+  min-height: 28px;
+  padding: 3px 2px 5px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.btnGroup:has(> [aria-pressed]) > .btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-ink);
+  opacity: 0;
+  transform: scaleX(0.45);
+  transition: opacity 0.18s var(--ease), transform 0.22s var(--ease);
+}
+
+:global(html[data-theme="dark"]) .btnGroup:has(> [aria-pressed]) > .btn::after {
+  background: var(--gold);
+}
+
+.btnGroup:has(> [aria-pressed]) > .btn:hover:not(:disabled) {
+  background: transparent;
+  color: var(--ink);
+}
+
+.btnGroup:has(> [aria-pressed]) > .btn[aria-pressed="true"],
+.btnGroup:has(> [aria-pressed]) > .btnActive {
+  background: transparent;
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+:global(html[data-theme="dark"]) .btnGroup:has(> [aria-pressed]) > .btn[aria-pressed="true"],
+:global(html[data-theme="dark"]) .btnGroup:has(> [aria-pressed]) > .btnActive {
+  color: var(--gold);
+}
+
+.btnGroup:has(> [aria-pressed]) > .btn[aria-pressed="true"]::after,
+.btnGroup:has(> [aria-pressed]) > .btnActive::after {
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 .frame .toolbar > * {
@@ -102,14 +181,14 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  min-height: 34px;
+  min-height: 32px;
   padding: 4px 11px;
-  border-radius: 9px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: transparent;
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 500;
   line-height: 1.3;
   white-space: normal;
@@ -139,7 +218,7 @@
 }
 
 .btn:disabled {
-  opacity: 0.45;
+  opacity: 0.42;
   cursor: not-allowed;
 }
 
@@ -179,66 +258,118 @@
 .sliderLabel {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   font-size: 0.82rem;
   color: var(--muted);
   white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .slider {
+  --slider-fill: var(--accent-ink);
   appearance: none;
-  width: 140px;
-  height: 5px;
-  border-radius: 999px;
-  background: linear-gradient(
-    to right,
-    var(--gold) 0%,
-    var(--gold) var(--pct, 50%),
-    var(--rule) var(--pct, 50%),
-    var(--rule) 100%
-  );
+  -webkit-appearance: none;
+  width: clamp(118px, 16vw, 176px);
+  height: 24px;
+  margin: 0;
+  background: transparent;
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
 
+:global(html[data-theme="dark"]) .slider {
+  --slider-fill: var(--gold);
+}
+
 .slider:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 5px;
+  outline: none;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--slider-fill) 0%,
+    var(--slider-fill) var(--pct, 50%),
+    var(--rule) var(--pct, 50%),
+    var(--rule) 100%
+  );
 }
 
 .slider::-webkit-slider-thumb {
   appearance: none;
-  width: 18px;
-  height: 18px;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5.5px;
   border-radius: 50%;
   background: var(--page-sheet);
-  border: 2px solid var(--accent);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
-  transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease);
+  border: 2px solid var(--slider-fill);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), background-color 0.14s var(--ease);
 }
 
 .slider:hover::-webkit-slider-thumb {
   transform: scale(1.12);
-  box-shadow: 0 0 0 4px var(--accent-soft);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+
+.slider:active::-webkit-slider-thumb {
+  background: var(--slider-fill);
+  transform: scale(1.16);
+  box-shadow: 0 0 0 6px var(--accent-soft);
+}
+
+.slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--slider-fill) 30%, transparent);
+}
+
+.slider::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--rule);
+}
+
+.slider::-moz-range-progress {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--slider-fill);
 }
 
 .slider::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: var(--page-sheet);
-  border: 2px solid var(--accent);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  border: 2px solid var(--slider-fill);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), background-color 0.14s var(--ease);
+}
+
+.slider:hover::-moz-range-thumb {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+
+.slider:active::-moz-range-thumb {
+  background: var(--slider-fill);
+  transform: scale(1.16);
+}
+
+.slider:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--slider-fill) 30%, transparent);
 }
 
 .sliderVal {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
   font-size: 0.82rem;
-  font-weight: 700;
-  min-width: 3.4em;
+  font-weight: 600;
+  min-width: 3.1em;
   text-align: right;
-  color: var(--accent-ink);
+  color: var(--ink);
 }
 
 .stage {
@@ -283,20 +414,24 @@
   }
 }
 
-/* Fixed single-line anti-jump footer: hover/drag updates never alter vertical height. */
+/* Fixed single-line anti-jump formula footer: hover/drag updates never alter vertical height. */
 .footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: nowrap;
-  gap: 8px 12px;
-  min-height: 40px;
-  padding: 8px 0;
+  gap: 8px 16px;
+  min-height: 38px;
+  padding: 8px 0 4px;
   border-top: 1px solid var(--rule);
   background: transparent;
   font-size: 0.82rem;
   line-height: 1.45;
   color: var(--muted);
+}
+
+.footer:not(:has(.probe)) {
+  justify-content: center;
 }
 
 .probe {
@@ -315,13 +450,13 @@
   max-width: 100%;
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
-  font-size: 0.8rem;
-  line-height: 1.4;
+  font-size: 0.82rem;
+  line-height: 1.45;
   color: var(--ink);
-  background: var(--code-bg);
-  padding: 3px 9px;
-  border-radius: 6px;
-  border: 1px solid var(--rule);
+  background: transparent;
+  padding: 2px 2px;
+  border-radius: 0;
+  border: 0;
   white-space: nowrap;
   overflow-x: auto;
   overflow-y: hidden;
@@ -366,12 +501,14 @@
 
 @media (max-width: 560px) {
   .header {
-    padding: 9px 0;
+    padding: 8px 0 4px;
     gap: 6px 8px;
   }
 
   .toolbar {
-    padding: 7px 0;
+    justify-content: flex-start;
+    gap: 8px 12px;
+    padding: 6px 0 10px;
   }
 
   .title {
@@ -379,7 +516,7 @@
   }
 
   .controls {
-    width: 100%;
+    width: auto;
   }
 
   .sliderLabel {
@@ -399,6 +536,10 @@
     font-size: 0.82rem;
   }
 
+  .btnGroup:has(> [aria-pressed]) > .btn {
+    min-height: 34px;
+  }
+
   .stage {
     height: var(--stage-h-mobile, 285px);
   }
@@ -406,9 +547,9 @@
   .footer {
     flex-direction: column;
     align-items: stretch;
-    gap: 6px;
+    gap: 4px;
     min-height: 0;
-    padding: 8px 0;
+    padding: 8px 0 4px;
   }
 
   .probe {
@@ -426,20 +567,27 @@
     min-height: 38px;
   }
 
+  .btnGroup:has(> [aria-pressed]) > .btn {
+    min-height: 36px;
+  }
+
   .slider::-webkit-slider-thumb {
-    width: 22px;
-    height: 22px;
+    width: 18px;
+    height: 18px;
+    margin-top: -7.5px;
   }
 
   .slider::-moz-range-thumb {
-    width: 22px;
-    height: 22px;
+    width: 16px;
+    height: 16px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .btn,
-  .slider::-webkit-slider-thumb {
+  .btnGroup:has(> [aria-pressed]) > .btn::after,
+  .slider::-webkit-slider-thumb,
+  .slider::-moz-range-thumb {
     transition: none !important;
   }
 }

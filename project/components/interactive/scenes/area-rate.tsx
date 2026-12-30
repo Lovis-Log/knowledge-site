@@ -302,7 +302,7 @@ export function AreaRateScene({ sceneId, sceneContext, onFirstFrame }: SceneComp
 
   const activeIds: readonly AreaFnId[] = mode === "real-analysis" ? REAL_FN_IDS : CAMPUS_FN_IDS;
   const range = { min: domMin, max: domMax, step: 0.05 };
-  const aRange = fn.id === "jump" ? { min: 0, max: 1, step: 0.05 } : { min: domMin, max: domMax, step: 0.1 };
+  const aRange = fn.id === "jump" ? { min: 0, max: 1, step: 0.05 } : { min: domMin, max: domMax, step: 0.05 };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;

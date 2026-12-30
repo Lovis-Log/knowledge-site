@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { maskUnbalancedDisplayMath, parseAnnotation } from "../../lib/annotation-format";
 import { AnnotationMarkdown } from "../../components/markdown";
 
 function render(markdown: string) {
@@ -56,4 +57,48 @@ test("annotation table styles preserve whitespace and allow narrow-screen scroll
 test("paragraphs retain additional blank lines and ordinary line indentation", () => {
   const html = render("  甲\n  乙\n\n\n\n丙");
   assert.match(html, /<p>  甲<br\/>  乙<\/p>\s*<p><br\/><br\/>丙<\/p>/);
+});
+
+test("compact and partially joined display math keep their TeX in both renderers", () => {
+  const tex = "2e = k\\lambda";
+  for (const source of ["$$" + tex + "$$", "$$" + tex + "\n$$", "$$2e =\nk\\lambda\n$$"]) {
+    const node = parseAnnotation(source).children[0];
+    assert.equal(node.type, "math");
+    assert.equal(node.value.replace(/\s+/g, " "), tex);
+    assert.equal(node.position?.start.offset, 0);
+    assert.equal(node.position?.end.offset, source.length);
+    assert.match(render(source), /class="katex-display"/);
+  }
+  const html = render("- 如果图中线条代表暗纹：\n$$" + tex + "$$\n后文");
+  assert.match(html, /暗纹：[\s\S]*katex-display[\s\S]*后文/);
+  assert.doesNotMatch(render("句中 $$x$$ 保持行内"), /katex-display/);
+});
+
+test("damaged fences cannot consume later formulas or shift their source offsets", () => {
+  const next = "\\Delta e = \\frac{\\lambda}{2}";
+  for (const broken of ["$\n2e = k\\lambda\n$$", "$$\n2e = k\\lambda", "$$\n2e = k\\lambda\n$", "$$2e = k\\lambda"]) {
+    for (const display of ["$$" + next + "$$", "$$\n" + next + "\n$$"]) {
+      const source = "🌙\n\n" + broken + "\n\n后面 $k$\n" + display;
+      const masked = maskUnbalancedDisplayMath(source);
+      assert.deepEqual(masked.split("\n").map(l => l.length), source.split("\n").map(l => l.length));
+      const tree = parseAnnotation(source);
+      const inline = tree.children.flatMap(node => node.type === "paragraph" ? node.children : [])
+        .find(child => child.type === "inlineMath");
+      assert.equal(inline?.position?.start.offset, source.indexOf("$k$"));
+      const math = tree.children.find(node => node.type === "math");
+      assert.equal(math?.value, next);
+      assert.equal(math?.position?.start.offset, source.indexOf(display));
+      assert.equal(math?.position?.end.offset, source.length);
+      const html = render(source);
+      assert.match(html, /class="katex-display"/);
+      assert.match(html, /application\/x-tex">k<\/annotation>/);
+    }
+  }
+  const adjacent = "$$\nx\n\n$$\ny\n$$";
+  assert.equal(maskUnbalancedDisplayMath(adjacent), "  \nx\n\n$$\ny\n$$");
+  assert.match(render(adjacent), /application\/x-tex">y<\/annotation>/);
+  for (const fence of ["~~~", "```"]) {
+    const code = fence + "tex\r\n$$\r\n" + fence + "\r\n$$\r\nx\r\n$$";
+    assert.equal(maskUnbalancedDisplayMath(code), code);
+  }
 });

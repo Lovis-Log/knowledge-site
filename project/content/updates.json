@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-12-30",
+    "version": "1.31.3",
+    "features": [
+      {
+        "zh": "全面升级全站交互可视化设计（Interactive V2）：统一为极简细线无框、居中下划线分段页签、3px 细轨配中空纸环连续滑块与紧凑纸环拖拽手柄；重做基变换、点积投影与二次曲面场景，新增斜基网格与单行实时公式栏，全面加固 SVG 画布裁剪消除极端角度下线条溢出。",
+        "en": "Overhauled all interactive visuals (Interactive V2) with hairline frameless chrome, centered underline segmented tabs, smooth continuous 3px hairline sliders with hollow-paper ring thumbs, and compact ring-dot drag handles; redesigned basis, dot-projection, and quadric scenes with tilted basis grids, live formula strips, and strict SVG clipping."
+      },
+      {
+        "zh": "修复批注中复制粘贴单行块级公式强制换行导致编辑脆弱的问题：单行公式保持紧凑 $$...$$，局部删改残缺定界符不再连累后续公式渲染失败；同时将桌面批注浮窗搜索框锁定为固定紧凑宽度，不再随窗口缩放拉伸。",
+        "en": "Fixed display-math copy/paste in annotations forcing extra line breaks and making edits fragile: single-line block math now stays compact as $$...$$, and incomplete delimiters during editing no longer break subsequent formulas; locked the desktop floating annotation search box to a compact fixed width."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-30",
     "version": "1.31.2",
     "features": [
       {

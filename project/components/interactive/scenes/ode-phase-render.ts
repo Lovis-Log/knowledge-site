@@ -6,7 +6,7 @@
  * back, so moving the initial point only redraws trajectories and the handle.
  */
 
-import type { InteractivePalette } from "../../../lib/motion";
+import { drawCanvasHandle, type InteractivePalette } from "../../../lib/motion";
 import {
   type OdeLayout,
   type OdeLegendItem,
@@ -509,40 +509,14 @@ export function drawOdeForeground(
 
   ctx.restore();
 
-  // ---- Handle ring, halo and crosshair (not clipped) ----
-  ctx.save();
-  if (dragging || hovered) {
-    ctx.beginPath();
-    ctx.arc(ix, iy, 15, 0, Math.PI * 2);
-    ctx.fillStyle = P.accentSoft;
-    ctx.fill();
-  }
-  ctx.beginPath();
-  ctx.arc(ix, iy, 8, 0, Math.PI * 2);
-  ctx.fillStyle = P.pageSheet;
-  ctx.fill();
-  ctx.strokeStyle = P.accent;
-  ctx.lineWidth = 2.4;
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(ix, iy, 2.6, 0, Math.PI * 2);
-  ctx.fillStyle = P.accent;
-  ctx.fill();
-
-  ctx.strokeStyle = P.accent;
-  ctx.globalAlpha = 0.35;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(ix - 13, iy);
-  ctx.lineTo(ix - 10, iy);
-  ctx.moveTo(ix + 10, iy);
-  ctx.lineTo(ix + 13, iy);
-  ctx.moveTo(ix, iy - 13);
-  ctx.lineTo(ix, iy - 10);
-  ctx.moveTo(ix, iy + 10);
-  ctx.lineTo(ix, iy + 13);
-  ctx.stroke();
-  ctx.restore();
+  // ---- Sleek ring-dot handle (not clipped) ----
+  drawCanvasHandle(ctx, ix, iy, P, {
+    hover: hovered ? 1 : 0,
+    active: dragging ? 1 : 0,
+    color: P.gold,
+    stroke: P.isDark ? P.paper : P.accentInk,
+    radius: 5,
+  });
 
   // Subtle progress bar while tracing.
   if (playing && !reducedMotion && progress < 1) {

@@ -889,7 +889,7 @@ export function GradientDescentScene({ sceneId }: SceneComponentProps) {
               style={{ "--pct": `${betaPct}%` } as CSSProperties}
               min={0}
               max={0.95}
-              step={0.05}
+              step={0.01}
               value={beta}
               onChange={(e) => updateBeta(e.target.value)}
               {...uiLabel("调节动量系数 β", "Adjust momentum coefficient β")}

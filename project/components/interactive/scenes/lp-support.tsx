@@ -788,22 +788,23 @@ export function LpSupportScene({ sceneId, sceneContext, onFirstFrame }: SceneCom
                   7,
                 )}
                 <g className={styles.handle}>
-                  <circle className={styles.halo} cx={handleScreen.x} cy={handleScreen.y} r={12} />
+                  <circle className={styles.halo} cx={handleScreen.x} cy={handleScreen.y} r={11} />
+                  <circle className={styles.ring} cx={handleScreen.x} cy={handleScreen.y} r={5.8} />
                   <circle
                     cx={handleScreen.x}
                     cy={handleScreen.y}
-                    r={6}
+                    r={4}
                     fill="var(--gold)"
                     stroke="var(--accent-ink)"
-                    strokeWidth={1.6}
+                    strokeWidth={1.4}
                   />
-                  <circle cx={handleScreen.x} cy={handleScreen.y} r={1.8} fill="var(--accent-ink)" />
+                  <circle cx={handleScreen.x} cy={handleScreen.y} r={1.3} fill="var(--accent-ink)" />
                   <circle
                     className={styles.hit}
                     data-handle="line"
                     cx={handleScreen.x}
                     cy={handleScreen.y}
-                    r={20}
+                    r={24}
                     style={{
                       touchAction: "none",
                       cursor: dragKind === "line"
@@ -831,21 +832,23 @@ export function LpSupportScene({ sceneId, sceneContext, onFirstFrame }: SceneCom
                 )}
                 {preset.allowRotate ? (
                   <g className={styles.handle}>
-                    <circle className={styles.halo} cx={compassKnob.x} cy={compassKnob.y} r={11} />
+                    <circle className={styles.halo} cx={compassKnob.x} cy={compassKnob.y} r={10} />
+                    <circle className={styles.ring} cx={compassKnob.x} cy={compassKnob.y} r={5.6} />
                     <circle
                       cx={compassKnob.x}
                       cy={compassKnob.y}
-                      r={5.6}
+                      r={3.8}
                       fill="var(--gold)"
                       stroke="var(--accent-ink)"
-                      strokeWidth={1.6}
+                      strokeWidth={1.4}
                     />
+                    <circle cx={compassKnob.x} cy={compassKnob.y} r={1.2} fill="var(--accent-ink)" />
                     <circle
                       className={styles.hit}
                       data-handle="rotate"
                       cx={compassKnob.x}
                       cy={compassKnob.y}
-                      r={18}
+                      r={22}
                       style={{
                         touchAction: "none",
                         cursor: dragKind === "rotate"

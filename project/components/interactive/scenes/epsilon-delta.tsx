@@ -344,7 +344,7 @@ export function EpsilonDeltaScene({ sceneId, onFirstFrame }: SceneComponentProps
             </g>
 
             {/* sampled points on the curve */}
-            <g>
+            <g clipPath={`url(#${clipId})`}>
               {sampleDots.map((dot, index) => (
                 <circle
                   key={index}

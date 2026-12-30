@@ -163,7 +163,18 @@ export function clampDualLength(value: number): number {
 }
 
 export function dualityReadout(rawLength: number): DualityReadout {
-  const length = clampDualLength(rawLength);
+  return readLength(clampDualLength(rawLength));
+}
+
+export function smoothDualLength(value: number): number {
+  return snapValue(value, 0.05, DUAL_LENGTH_MIN, DUAL_LENGTH_MAX);
+}
+
+export function continuousDualityReadout(value: number): DualityReadout {
+  return readLength(smoothDualLength(value));
+}
+
+function readLength(length: number): DualityReadout {
   const u = DUAL_U;
   const v: Vec2 = [clean(length * u[0]), clean(length * u[1])];
   const w = DUAL_W;

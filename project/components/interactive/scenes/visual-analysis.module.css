@@ -76,7 +76,7 @@
   width: 100%;
   height: auto;
   font-family: var(--sans);
-  overflow: visible;
+  overflow: hidden;
 }
 
 .fieldRow {

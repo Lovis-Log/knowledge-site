@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -91,6 +92,8 @@ export function WorkAreaScene({ sceneId, onFirstFrame }: SceneComponentProps) {
   const [focused, setFocused] = useState(false);
   const svgRef = useRef<SVGSVGElement>(null);
   const handleRef = useRef<SVGGElement>(null);
+  const idPrefix = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const plotClipId = `work-plot-${idPrefix}`;
 
   useLayoutEffect(() => {
     onFirstFrame?.();
@@ -195,10 +198,10 @@ export function WorkAreaScene({ sceneId, onFirstFrame }: SceneComponentProps) {
     b > WORK_AREA.zeroAt ? `${px(WORK_AREA.zeroAt)},${yZero} ${px(b)},${yZero} ${px(b)},${py(forceAt(b))}` : "";
   const negativeLabelVisible = negativeEnd >= 1.25;
   const positiveLabelVisible = b - WORK_AREA.zeroAt >= 1.25;
-  const negativeLabelX = px(negativeEnd / 3);
+  const negativeLabelX = Math.max(LEFT + 44, px(negativeEnd / 3));
   const negativeLabelY = py((forceAt(0) + forceAt(negativeEnd)) / 3);
   const positiveCenterX = (WORK_AREA.zeroAt + 2 * b) / 3;
-  const positiveLabelX = px(positiveCenterX);
+  const positiveLabelX = Math.min(RIGHT - 44, px(positiveCenterX));
   const positiveLabelY = py(forceAt(b) / 3);
   const percent = ((b - WORK_AREA.xMin) / (WORK_AREA.xMax - WORK_AREA.xMin)) * 100;
   const words = regimeWords(summary);
@@ -273,6 +276,11 @@ export function WorkAreaScene({ sceneId, onFirstFrame }: SceneComponentProps) {
                   "Force–position graph: the area between F(x) = 2x − 6 N and the x-axis, teal above the axis for positive work and clay below for negative work. Drag the gold end-point knob on the x-axis.",
                 )}
               >
+                <defs>
+                  <clipPath id={plotClipId}>
+                    <rect x={LEFT} y={TOP} width={RIGHT - LEFT} height={BOTTOM - TOP} />
+                  </clipPath>
+                </defs>
                 <g aria-hidden="true">
                   <line className={styles.gridDash} x1={LEFT} x2={RIGHT} y1={curveZeroY} y2={curveZeroY} />
                   <line className={styles.grid} x1={LEFT} x2={RIGHT} y1={py(0.5 * (F_MIN + F_MAX))} y2={py(0.5 * (F_MIN + F_MAX))} />
@@ -305,19 +313,21 @@ export function WorkAreaScene({ sceneId, onFirstFrame }: SceneComponentProps) {
                     x (m)
                   </text>
 
-                  {negativePoints && <polygon className={styles.fNegSoft} points={negativePoints} />}
-                  {positivePoints && <polygon className={styles.fPosSoft} points={positivePoints} />}
+                  <g clipPath={`url(#${plotClipId})`}>
+                    {negativePoints && <polygon className={styles.fNegSoft} points={negativePoints} />}
+                    {positivePoints && <polygon className={styles.fPosSoft} points={positivePoints} />}
 
-                  <line
-                    className={styles.sInk}
-                    x1={px(WORK_AREA.xMin)}
-                    x2={px(WORK_AREA.xMax)}
-                    y1={curveStartY}
-                    y2={curveEndY}
-                    strokeWidth={2.6}
-                    strokeLinecap="round"
-                  />
-                  <circle className={styles.fInk} cx={px(WORK_AREA.zeroAt)} cy={yZero} r={3.6} />
+                    <line
+                      className={styles.sInk}
+                      x1={px(WORK_AREA.xMin)}
+                      x2={px(WORK_AREA.xMax)}
+                      y1={curveStartY}
+                      y2={curveEndY}
+                      strokeWidth={2.6}
+                      strokeLinecap="round"
+                    />
+                  </g>
+                  <circle className={styles.fInk} cx={px(WORK_AREA.zeroAt)} cy={yZero} r={2.8} />
                   <text className={styles.tickText} x={px(WORK_AREA.zeroAt) + 8} y={yZero + 22} textAnchor="start">
                     F = 0
                   </text>
@@ -378,15 +388,10 @@ export function WorkAreaScene({ sceneId, onFirstFrame }: SceneComponentProps) {
                   onFocus={() => setFocused(true)}
                   onBlur={() => setFocused(false)}
                 >
-                  <circle className={styles.halo} cx={handleX} cy={yZero} r={22} />
-                  {focused && <circle className={styles.focusRing} cx={handleX} cy={yZero} r={17} />}
-                  <circle className={styles.knob} cx={handleX} cy={yZero} r={9} />
-                  <g transform={`translate(${handleX} ${yZero})`}>
-                    <path
-                      className={styles.knobMark}
-                      d="M-5.5 0 H5.5 M-5.5 0 L-2.8 -2.4 M-5.5 0 L-2.8 2.4 M5.5 0 L2.8 -2.4 M5.5 0 L2.8 2.4"
-                    />
-                  </g>
+                  <circle className={styles.halo} cx={handleX} cy={yZero} r={18} />
+                  {focused && <circle className={styles.focusRing} cx={handleX} cy={yZero} r={11} />}
+                  <circle className={styles.ring} cx={handleX} cy={yZero} r={6.6} />
+                  <circle className={styles.knob} cx={handleX} cy={yZero} r={4.8} />
                   <circle className={styles.hit} cx={handleX} cy={yZero} r={34} />
                 </g>
               </svg>

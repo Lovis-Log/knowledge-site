@@ -17,6 +17,11 @@
 
 export type ReadingMathCopy = { plain: string; html: string };
 
+export function displayMathMarkdown(source: string) {
+  const tex = source.trim();
+  return tex.includes("\n") ? "$$\n" + tex + "\n$$" : "$$" + tex + "$$";
+}
+
 const excludedSelector = [
   "input", "textarea", "select", "option",
   "[contenteditable]:not([contenteditable='false'])",
@@ -269,7 +274,7 @@ function appendFormula(root: Element, range: Range, state: State, parent: Parent
   if (slice.full && slice.tex) {
     if (display) {
       lineBreak(state);
-      state.plain += `$$\n${slice.tex}\n$$`;
+      state.plain += displayMathMarkdown(slice.tex);
       lineBreak(state);
     } else {
       if (state.plain.endsWith("$")) {
@@ -391,7 +396,7 @@ function formulaRangesCopy(ranges: readonly Range[], article: HTMLElement): Read
   const tex = formulaTex(root);
   const display = isDisplayMath(root);
   const plain = full && tex
-    ? display ? `$$\n${tex}\n$$` : `$${tex}$`
+    ? display ? displayMathMarkdown(tex) : `$${tex}$`
     : full ? fullText : selectedText;
 
   const doc = ranges[0].startContainer.ownerDocument ?? document;

@@ -154,6 +154,7 @@ export function YoungInterferenceScene({ sceneId }: SceneComponentProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const gradId = `${uid}-fringe-grad`;
   const glowId = `${uid}-fringe-glow`;
+  const curveClipId = `${uid}-curve-clip`;
 
   const [wrapRef, size] = useStageSize(640, 350);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -322,7 +323,7 @@ export function YoungInterferenceScene({ sceneId }: SceneComponentProps) {
 
   const ariaDesc =
     lang === "en"
-      ? `Young's double-slit interference: wavelength ${Math.round(lambdaNm)} nm, slit spacing ${slitD.toFixed(2)} mm, screen distance ${screenD.toFixed(1)} m; fringe spacing ${dx.toFixed(3)} mm, probe at ${xClean.toFixed(xDigits)} mm, relative intensity ${intensityRel.toFixed(2)}.`
+      ? `Young's double-slit interference: wavelength ${Math.round(lambdaNm)} nm, slit spacing ${slitD.toFixed(2)} mm, screen distance ${screenD.toFixed(2)} m; fringe spacing ${dx.toFixed(3)} mm, probe at ${xClean.toFixed(xDigits)} mm, relative intensity ${intensityRel.toFixed(2)}.`
       : `杨氏双缝干涉：波长 ${Math.round(lambdaNm)} 纳米，缝距 ${slitD.toFixed(2)} 毫米，屏距 ${screenD.toFixed(1)} 米；条纹间距 ${dx.toFixed(3)} 毫米，探测点 ${xClean.toFixed(xDigits)} 毫米，相对光强 ${intensityRel.toFixed(2)}。`;
 
   const pctLambda = ((lambdaNm - 400) / 300) * 100;
@@ -365,7 +366,7 @@ export function YoungInterferenceScene({ sceneId }: SceneComponentProps) {
               style={{ "--pct": `${pctD}%` } as CSSProperties}
               min={0.2}
               max={1.2}
-              step={0.05}
+              step={0.01}
               value={slitD}
               onChange={(e) => updateSlitD(e.target.value)}
               {...uiLabel("调节双缝间距 d", "Adjust slit spacing d")}
@@ -380,12 +381,12 @@ export function YoungInterferenceScene({ sceneId }: SceneComponentProps) {
               style={{ "--pct": `${pctScreenD}%` } as CSSProperties}
               min={0.8}
               max={2.4}
-              step={0.1}
+              step={0.02}
               value={screenD}
               onChange={(e) => updateScreenD(e.target.value)}
               {...uiLabel("调节双缝到屏的距离 D", "Adjust screen distance D")}
             />
-            <span className={styles.sliderVal}>{screenD.toFixed(1)} m</span>
+            <span className={styles.sliderVal}>{screenD.toFixed(2)} m</span>
           </label>
         </div>
       }
@@ -441,6 +442,14 @@ export function YoungInterferenceScene({ sceneId }: SceneComponentProps) {
           style={{ display: "block", fontFamily: "var(--sans)" }}
         >
           <defs>
+            <clipPath id={curveClipId}>
+              <rect
+                x={layout.curveX0}
+                y={layout.curveTop}
+                width={layout.curveX1 - layout.curveX0}
+                height={Math.max(1, layout.axisY - layout.curveTop)}
+              />
+            </clipPath>
             <linearGradient
               id={gradId}
               x1={layout.curveX0}
@@ -673,7 +682,7 @@ export function YoungInterferenceScene({ sceneId }: SceneComponentProps) {
                 fontFamily="ui-monospace, monospace"
                 fill="var(--muted)"
               >
-                D = {screenD.toFixed(1)} m
+                D = {screenD.toFixed(2)} m
               </text>
             </g>
           </g>
@@ -840,15 +849,17 @@ export function YoungInterferenceScene({ sceneId }: SceneComponentProps) {
             </g>
 
             {/* Intensity area + curve */}
-            <path d={areaPath} fill="color-mix(in srgb, var(--accent) 12%, transparent)" />
-            <path
-              d={curvePath}
-              fill="none"
-              stroke="var(--accent)"
-              strokeWidth={2.4}
-              strokeLinejoin="round"
-              strokeLinecap="round"
-            />
+            <g clipPath={`url(#${curveClipId})`}>
+              <path d={areaPath} fill="color-mix(in srgb, var(--accent) 12%, transparent)" />
+              <path
+                d={curvePath}
+                fill="none"
+                stroke="var(--accent)"
+                strokeWidth={2.4}
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              />
+            </g>
 
             {/* Probe marker line and dot */}
             <line

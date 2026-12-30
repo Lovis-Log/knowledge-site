@@ -77,7 +77,20 @@ export const QUADRIC_PRESETS: readonly { readonly id: string; readonly z: number
 ];
 
 export function quadricCompare(z: number): QuadricSliceRow {
-  const z0 = clampQuadricZ(z);
+  return compareAt(clampQuadricZ(z));
+}
+
+export function smoothZ(value: number): number {
+  const z = Math.min(QUADRIC_Z_MAX, Math.max(QUADRIC_Z_MIN, value));
+  const target = Math.round(z);
+  return Math.abs(z - target) <= 0.015 ? target : Math.round(z * 50) / 50;
+}
+
+export function continuousQuadricCompare(value: number): QuadricSliceRow {
+  return compareAt(smoothZ(value));
+}
+
+function compareAt(z0: number): QuadricSliceRow {
   return {
     z: z0,
     one: quadricSection("one-sheet", z0),

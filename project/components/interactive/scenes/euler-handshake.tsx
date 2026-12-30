@@ -379,7 +379,7 @@ export function EulerHandshakeScene({ sceneId }: SceneComponentProps) {
   const bottomPad = 8;
   const cx = w / 2;
   const cy = topPad + (h - topPad - bottomPad) / 2;
-  const rv = compact ? 21 : 23;
+  const rv = compact ? 16 : 18;
   const badgeOffset = 25;
   const R = Math.max(
     54,
@@ -751,6 +751,7 @@ export function EulerHandshakeScene({ sceneId }: SceneComponentProps) {
                 }}
                 style={{ cursor: 'url("/brand/cursor-ring.svg") 16 16, pointer', outline: "none" }}
               >
+                <circle cx={vx} cy={vy} r={rv + 12} fill="transparent" />
                 {isFocused || isSelected ? (
                   <circle
                     cx={vx}
@@ -763,6 +764,7 @@ export function EulerHandshakeScene({ sceneId }: SceneComponentProps) {
                     opacity={0.9}
                   />
                 ) : null}
+                <circle cx={vx} cy={vy} r={rv + 2.2} fill="var(--page-sheet)" />
                 <circle
                   cx={vx}
                   cy={vy}
@@ -773,13 +775,13 @@ export function EulerHandshakeScene({ sceneId }: SceneComponentProps) {
                       : "var(--surface)"
                   }
                   stroke={isSelected ? "var(--accent)" : parityColor}
-                  strokeWidth={odd ? 2.7 : 2.2}
+                  strokeWidth={odd ? 2.4 : 2}
                 />
                 <text
                   x={vx}
-                  y={vy + 4.5}
+                  y={vy + 4}
                   textAnchor="middle"
-                  fontSize={compact ? 12.5 : 13.5}
+                  fontSize={compact ? 11.5 : 12.5}
                   fontWeight={700}
                   fontFamily="ui-monospace, monospace"
                   fill="var(--ink)"

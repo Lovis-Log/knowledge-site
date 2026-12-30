@@ -1,14 +1,16 @@
 # LovisMind Interactive Visuals Spec & Registry
 
-## Visual & UX Baseline (All 47+ Scenes: Canvas, SVG, and DOM)
+## Visual & UX Baseline (All 47+ Scenes: Canvas, SVG, and DOM — Interactive V2)
 
-- **Unified frameless chrome**: Every interactive visual uses `<InteractiveFrame>` (or SSR-safe matching `.pack-pass` chrome for pure server-rendered tables) with top/bottom `1px solid var(--line-strong)` dividers, top-left `交互 / Interactive` pill badge, non-`<p>` title (prevents `.prose p` margin drift), and consistent `34px / 9px` controls (`38px` touch targets).
+- **Unified hairline frameless chrome**: Every interactive visual uses `<InteractiveFrame>` (or SSR-safe matching `.pack-pass` chrome for pure server-rendered tables) with top/bottom `1px solid var(--rule)` hairline dividers, top-left `交互 / Interactive` pill badge, non-`<p>` title (prevents `.prose p` margin drift), subtle header Reset button, and centered toolbar controls (`32px / 8px` desktop, `38px` touch targets).
+- **Underline segmented tabs & hairline continuous sliders**: Mode/preset button groups (`[aria-pressed]`) render as clean underline tabs on a shared hairline rail (avoiding heavy boxed pills). Range sliders use a `3px` hairline track + `14px` hollow-paper ring thumb (`18px` on coarse pointers) and continuous fine `step` increments (`0.01–0.05` / `0.5°`, keeping exact rational/special presets via buttons & smart formatting) so dragging feels fluid instead of choppy.
+- **Sleek ring-dot handles & zero-bleed SVG/Canvas clipping**: Draggable handles use compact paper-cutout ring-dots (`r ≈ 4.4–5` core + paper-sheet ring + soft hover halo + generous invisible hit circle `r >= 22`; Canvas scenes share `drawCanvasHandle()` from `lib/motion.ts`), with vector arrowheads inset behind the ring so tips never collide. **Never set `overflow: visible` on `.svg` plots**: every SVG plot must enforce `overflow: hidden` plus `<clipPath>` around curves, basis grids, and decomposition segments (with geometric segment clipping + collision-avoidant label placement) so extreme/near-collinear parameters never spill into surrounding prose.
 - **Brand custom cursors (zero OS leaks)**: Never write bare `cursor: grab`, `cursor: grabbing`, `cursor: ew-resize`, or inline `cursor: "pointer"`. Always pair with LovisMind brand SVG cursors:
   - Clickable controls / SVG nodes / slider track: `url("/brand/cursor-ring.svg") 16 16, pointer`
   - Draggable handles / canvas drag / slider thumb: `url("/brand/cursor-grab.svg") 14 14, grab` (active: `url("/brand/cursor-grabbing.svg") 14 14, grabbing`)
   - Horizontal scrub strips: `url("/brand/cursor-resize-ew.svg") 14 14, ew-resize`
-- **Visual clarity over text walls**: Show state visually (e.g., baseline row + curved dependency arcs in `knapsack-order`, thermal rod + stencil arrows in `heat-stencil`, sequential game tree in `backward-choice`). Keep Canvas labels `>= 11.5–12px` (never `9–10.5px`). Never put multi-paragraph tutorials inside components.
-- **Anti-jump footer**: Desktop `.footer` stays single-line (`white-space: nowrap` with ellipsis on `.probe` and concise tabular `.readout`) so hover/drag never shifts page height.
+- **Visual clarity over text walls**: Prioritize a generous centered figure + compact single-row live formula strip (e.g. `A = [...]  det A = ...  y = A⁻¹b = ...`) and subtle translated/tilted coordinate grids over multi-column prose tables or duplicated footer readouts. Keep Canvas labels `>= 11.5–12px` (never `9–10.5px`). Never put multi-paragraph tutorials inside components.
+- **Anti-jump transparent footer**: Desktop `.footer` stays transparent and single-line (`white-space: nowrap` with ellipsis on `.probe` and concise tabular `.readout`, no grey `.code-bg` box) so hover/drag never shifts page height.
 - **Concise surrounding copy**: Controls must be self-explanatory. Do not add a pre-fence UI-tutorial paragraph above ```` ```interactive ````. Below the fence, keep at most **one** crisp italic sentence (`*读图说明：...*` ≤ 35–45 Chinese chars / `*Figure: ...*` ≤ 20 English words) pointing to the key observation; never append extra `*换条件：*` or `**迁移题**` paragraphs.
 
 ## How to Add a New Scene

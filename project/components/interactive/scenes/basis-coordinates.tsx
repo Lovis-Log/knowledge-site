@@ -30,32 +30,30 @@ import {
   JENNIFER_INITIAL_UNITS,
   JENNIFER_PRESETS,
   JENNIFER_RANGE,
-  JENNIFER_UNIT_LIMIT,
   SIMILARITY_A,
   SIMILARITY_INITIAL,
   SIMILARITY_PRESETS,
   SIMILARITY_RANGE,
   SIMILARITY_SNAP,
   SIMILARITY_V_LIMIT,
-  SIMILARITY_V_STEP,
   TEXTBOOK_B,
   TEXTBOOK_INITIAL,
   TEXTBOOK_PRESETS,
   TEXTBOOK_RANGE,
   TEXTBOOK_SNAP,
-  clampJenniferUnits,
-  clampSimilarityProbe,
-  clampSimilarityVector,
-  clampBasisVector,
+  clipLineSegment,
+  det2,
+  smoothVector,
+  TEXTBOOK_HANDLE_LIMIT,
+  SIMILARITY_HANDLE_LIMIT,
   fmtMatrix,
   fmtNumber,
-  fmtThird,
-  fmtThirdVec,
+  fmtSmartThird,
   fmtVec,
   isSimilarityPreset,
   isTextbookPreset,
-  jenniferFromPoint,
-  jenniferReadout,
+  jenniferPointer,
+  jenniferContinuousReadout,
   matRows,
   resolveBasisVariant,
   rotateVector,
@@ -65,7 +63,6 @@ import {
   vectorAngleDeg,
   type BasisVariant,
   type JenniferDirection,
-  type JenniferUnits,
   type Mat2,
   type SimilarityState,
   type TextbookState,
@@ -130,6 +127,7 @@ function Arrow({
   tone,
   width = 2.5,
   head = 9,
+  handled = false,
 }: {
   x1: number;
   y1: number;
@@ -138,6 +136,7 @@ function Arrow({
   tone: DragTone;
   width?: number;
   head?: number;
+  handled?: boolean;
 }) {
   const dx = x2 - x1;
   const dy = y2 - y1;
@@ -145,16 +144,19 @@ function Arrow({
   if (len < 1.5) return null;
   const ux = dx / len;
   const uy = dy / len;
-  const h = Math.min(head, len * 0.45);
-  const bx = x2 - ux * h;
-  const by = y2 - uy * h;
+  const inset = handled ? 6.4 : 0;
+  if (len <= inset) return null;
+  const tipX = x2 - ux * inset, tipY = y2 - uy * inset;
+  const h = Math.min(head, (len - inset) * 0.45);
+  const bx = tipX - ux * h;
+  const by = tipY - uy * h;
   const px = -uy * h * 0.5;
   const py = ux * h * 0.5;
   return (
     <g>
       <line x1={x1} y1={y1} x2={bx} y2={by} className={`${styles.vecStroke} ${toneStroke(tone)}`} strokeWidth={width} />
       <polygon
-        points={`${x2.toFixed(1)},${y2.toFixed(1)} ${(bx + px).toFixed(1)},${(by + py).toFixed(1)} ${(bx - px).toFixed(1)},${(by - py).toFixed(1)}`}
+        points={`${tipX.toFixed(1)},${tipY.toFixed(1)} ${(bx + px).toFixed(1)},${(by + py).toFixed(1)} ${(bx - px).toFixed(1)},${(by - py).toFixed(1)}`}
         className={toneFill(tone)}
       />
     </g>
@@ -189,7 +191,7 @@ function PlaneGrid({
   const xEnd = ox + span;
   const yEnd = oy - span;
   const oxLabel = clampLabel(xEnd - 8, oy - 7, width, height, 10, 12);
-  const oyLabel = clampLabel(ox + 12, yEnd + 4, width, height, 12, 12);
+  const oyLabel = clampLabel(ox + 12, yEnd + 14, width, height, 12, 12);
   return (
     <g aria-hidden="true">
       {lines}
@@ -201,6 +203,78 @@ function PlaneGrid({
       <text x={oyLabel[0]} y={oyLabel[1]} className={styles.axisLabel}>y</text>
       <text x={ox - 8} y={oy + 15} textAnchor="end" className={styles.axisLabel}>O</text>
     </g>
+  );
+}
+
+function BasisPlot({ id, width, height, scale, half, tips, names, guides, children }: {
+  id: string;
+  width: number;
+  height: number;
+  scale: number;
+  half: number;
+  tips: Vec2[];
+  names: string[];
+  guides: [Vec2, Vec2, string, string] | null;
+  children: ReactNode;
+}) {
+  const ox = width / 2, oy = height / 2, span = half * scale;
+  const left = ox - span, top = oy - span;
+  const screen = ([x, y]: Vec2): Vec2 => [ox + scale * x, oy - scale * y];
+  const grid: ReactNode[] = [];
+  if (Math.abs(det2(tips[0], tips[1])) > 0.08) {
+    for (const i of [0, 1]) {
+      const [dx, dy] = tips[i], [ax, ay] = tips[1 - i];
+      const reach = (2 * half + 6 * Math.hypot(ax, ay)) / Math.hypot(dx, dy);
+      for (let k = -6; k <= 6; k++) {
+        const [x, y] = screen([k * ax, k * ay]);
+        const u = dx * reach * scale, v = dy * reach * scale;
+        grid.push(<line key={i + ":" + k} x1={x - u} y1={y + v} x2={x + u} y2={y - v} />);
+      }
+    }
+  }
+
+  // Reserve the axis captions, tips and previously placed labels in screen pixels.
+  const occupied = [...tips.map(screen), [ox - 12, oy + 12], [ox + span - 12, oy - 10], [ox + 14, top + 8]]
+    .map(([x, y]) => ({ x, y, radius: 10 }));
+  const captions: ReactNode[] = [];
+  const place = (name: string, tone: string, [x, y]: Vec2, angle: number, radius: number) => {
+    for (const distance of [radius + 12, radius + 23, radius + 34]) {
+      for (const turn of [0, Math.PI, 0.78, -0.78, 2.36, -2.36, 1.57, -1.57]) {
+        const px = x + distance * Math.cos(angle + turn);
+        const py = y + distance * Math.sin(angle + turn);
+        if (Math.abs(px - ox) > span - radius - 4 || Math.abs(py - oy) > span - 12) continue;
+        if (occupied.some(box => Math.abs(box.x - px) < box.radius + radius && Math.abs(box.y - py) < 19)) continue;
+        occupied.push({ x: px, y: py, radius });
+        captions.push(<text key={name} x={px} y={py + 4} textAnchor="middle" className={styles.svgLabel + " " + tone}>{name}</text>);
+        return;
+      }
+    }
+  };
+  tips.forEach((tip, i) => place(names[i], i < 2 ? styles.svgLabelAmber : i === 2 ? styles.svgLabelInk : styles.svgLabelJade,
+    screen(tip), Math.atan2(-tip[1], tip[0]), 10));
+
+  const lines = guides && ([0, 1] as const).map(i => {
+    const segment = clipLineSegment(...screen(guides[i]), ...screen(tips[2]), left, top, ox + span, oy + span);
+    if (!segment) return null;
+    const [[x1, y1], [x2, y2]] = segment;
+    if (Math.hypot(x2 - x1, y2 - y1) > 22) {
+      place(guides[i === 0 ? 2 : 3], i ? styles.svgLabelMuted : styles.svgLabelJade,
+        [(x1 + x2) / 2, (y1 + y2) / 2], Math.atan2(y2 - y1, x2 - x1) + Math.PI / 2, 17);
+    }
+    return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2}
+      className={styles.guideLine + " " + (i ? styles.guideMuted : styles.guideJade)} />;
+  });
+  return (
+    <>
+      <defs><clipPath id={id}><rect x={left} y={top} width={span * 2} height={span * 2} rx={6} /></clipPath></defs>
+      <g clipPath={`url(#${id})`} aria-hidden="true">
+        <PlaneGrid width={width} height={height} ox={ox} oy={oy} scale={scale} half={half} />
+        <g className={styles.newGrid}>{grid}</g>
+        {lines}
+        {children}
+        {captions}
+      </g>
+    </>
   );
 }
 
@@ -258,9 +332,10 @@ function DragHandle({
       onKeyDown={onKeyDown}
     >
       <circle className={styles.hitCircle} cx={x} cy={y} r={24} />
-      <circle className={styles.handleHalo} cx={x} cy={y} r={14} />
-      <circle className={styles.handleDot} cx={x} cy={y} r={7.5} />
-      <circle className={styles.focusRing} cx={x} cy={y} r={12} />
+      <circle className={styles.handleHalo} cx={x} cy={y} r={12} />
+      <circle className={styles.handleCutout} cx={x} cy={y} r={6.4} />
+      <circle className={styles.handleDot} cx={x} cy={y} r={dragging ? 5.1 : 4.4} />
+      <circle className={styles.focusRing} cx={x} cy={y} r={10} />
     </g>
   );
 }
@@ -302,6 +377,8 @@ function TextbookBasis({ sceneId }: { sceneId: string }) {
   const [dragHandle, setDragHandle] = useState<"b1" | "b2" | null>(null);
   const [notice, setNotice] = useState<Notice>({ zh: "", en: "" });
   const rootRef = useRef<HTMLDivElement>(null);
+  const [atEnd, setAtEnd] = useState({ b1: false, b2: false });
+  const clipId = useId();
   const svgRef = useRef<SVGSVGElement>(null);
   const [wrapRef, width] = useMeasuredWidth(340);
   const gesture = useRef<{
@@ -314,7 +391,7 @@ function TextbookBasis({ sceneId }: { sceneId: string }) {
 
   const height = Math.round(Math.min(Math.max(width * 0.95, 268), 420));
   const R = TEXTBOOK_RANGE;
-  const pad = 28;
+  const pad = 18;
   const scale = Math.max(1, Math.min(width - pad * 2, height - pad * 2) / (2 * R));
   const ox = width / 2;
   const oy = height / 2;
@@ -342,6 +419,7 @@ function TextbookBasis({ sceneId }: { sceneId: string }) {
   }, []);
 
   const resetAll = useCallback(() => {
+    setAtEnd({ b1: false, b2: false });
     commit(() => TEXTBOOK_INITIAL);
     const baseNotice = summarize(TEXTBOOK_INITIAL);
     setNotice({ zh: `已重置。${baseNotice.zh}`, en: `Reset. ${baseNotice.en}` });
@@ -387,7 +465,7 @@ function TextbookBasis({ sceneId }: { sceneId: string }) {
     const p = planeFrom(g.rect, event.clientX, event.clientY);
     commit((prev) => {
       const current = prev[handle];
-      const next = clampBasisVector(p, current);
+      const next = smoothVector(p, current, TEXTBOOK_HANDLE_LIMIT, prev[handle === "b1" ? "b2" : "b1"]);
       return vecEq(next, current) ? prev : { ...prev, [handle]: next };
     });
   };
@@ -403,7 +481,7 @@ function TextbookBasis({ sceneId }: { sceneId: string }) {
       const p = planeFrom(g.rect, event.clientX, event.clientY);
       commit((prev) => {
         const current = prev[handle];
-        const next = clampBasisVector(p, current);
+        const next = smoothVector(p, current, TEXTBOOK_HANDLE_LIMIT, prev[handle === "b1" ? "b2" : "b1"]);
         return vecEq(next, current) ? prev : { ...prev, [handle]: next };
       });
       setNotice(summarize(stateRef.current));
@@ -481,18 +559,20 @@ function TextbookBasis({ sceneId }: { sceneId: string }) {
     event.preventDefault();
     commit((prev) => {
       const current = prev[handle];
-      const next = clampBasisVector([current[0] + d[0], current[1] + d[1]], current);
+      const next = smoothVector([current[0] + d[0], current[1] + d[1]], current, TEXTBOOK_HANDLE_LIMIT);
       return vecEq(next, current) ? prev : { ...prev, [handle]: next };
     });
     setNotice(summarize(stateRef.current));
   };
 
   const applyPreset = (preset: (typeof TEXTBOOK_PRESETS)[number]) => {
+    setAtEnd({ b1: false, b2: false });
     commit(() => preset.state);
     setNotice(summarize(preset.state));
   };
 
   const rotateHandle = (handle: "b1" | "b2", deg: number) => {
+    setAtEnd(prev => ({ ...prev, [handle]: deg === 360 }));
     commit((prev) => {
       const current = prev[handle];
       const delta = deg - vectorAngleDeg(current);
@@ -509,8 +589,8 @@ function TextbookBasis({ sceneId }: { sceneId: string }) {
           p2: [r.b2[0] * y[1], r.b2[1] * y[1]] as Vec2,
         }
       : null;
-  const angle1 = Math.round(vectorAngleDeg(state.b1)) % 360;
-  const angle2 = Math.round(vectorAngleDeg(state.b2)) % 360;
+  const angle1 = Math.round(vectorAngleDeg(state.b1) * 2) / 2 || (atEnd.b1 ? 360 : 0);
+  const angle2 = Math.round(vectorAngleDeg(state.b2) * 2) / 2 || (atEnd.b2 ? 360 : 0);
   const half = R;
 
   const handleLabel = (handle: "b1" | "b2") => {
@@ -520,11 +600,6 @@ function TextbookBasis({ sceneId }: { sceneId: string }) {
       `${name} 手柄，当前 (${fmtNumber(v[0])}, ${fmtNumber(v[1])})。拖动或用方向键移动，Home 回到初始位置。`,
       `${name} handle, currently (${fmtNumber(v[0])}, ${fmtNumber(v[1])}). Drag or use the arrow keys; Home returns it to its starting point.`,
     );
-  };
-
-  const labelFor = (tip: Vec2, offset = 16, padX = 26, padY = 16): [number, number] => {
-    const len = Math.hypot(tip[0], tip[1]) || 1;
-    return clampLabel(sx(tip[0]) + (tip[0] / len) * offset, sy(tip[1]) - (tip[1] / len) * offset, width, height, padX, padY);
   };
 
   return (
@@ -559,10 +634,10 @@ function TextbookBasis({ sceneId }: { sceneId: string }) {
               <input
                 type="range"
                 className={base.slider}
-                style={{ "--pct": `${(angle1 / 359) * 100}%` } as CSSProperties}
+                style={{ "--pct": `${(angle1 / 360) * 100}%` } as CSSProperties}
                 min={0}
-                max={359}
-                step={1}
+                max={360}
+                step={0.5}
                 value={angle1}
                 aria-valuetext={`${angle1}°`}
                 onChange={(event) => rotateHandle("b1", Number(event.target.value))}
@@ -575,10 +650,10 @@ function TextbookBasis({ sceneId }: { sceneId: string }) {
               <input
                 type="range"
                 className={base.slider}
-                style={{ "--pct": `${(angle2 / 359) * 100}%` } as CSSProperties}
+                style={{ "--pct": `${(angle2 / 360) * 100}%` } as CSSProperties}
                 min={0}
-                max={359}
-                step={1}
+                max={360}
+                step={0.5}
                 value={angle2}
                 aria-valuetext={`${angle2}°`}
                 onChange={(event) => rotateHandle("b2", Number(event.target.value))}
@@ -588,11 +663,6 @@ function TextbookBasis({ sceneId }: { sceneId: string }) {
             </label>
           </div>
         </div>
-      }
-      readout={
-        r.dependent
-          ? `det A = 0 · ${tr("不再构成基", "not a basis")}`
-          : `det A = ${fmtNumber(r.det)} · y = A⁻¹b = ${fmtVec(r.coords!)}`
       }
       announcement={lang === "en" ? notice.en : notice.zh}
     >
@@ -611,55 +681,13 @@ function TextbookBasis({ sceneId }: { sceneId: string }) {
                 `Coordinate plane: fixed vector b = ${fmtVec(TEXTBOOK_B)}, new basis vectors α₁ = ${fmtVec(state.b1)}, α₂ = ${fmtVec(state.b2)}. Drag a tip or use the arrow keys.`,
               )}
             >
-              <PlaneGrid width={width} height={height} ox={ox} oy={oy} scale={scale} half={half} />
-              {decomposition ? (
-                <g aria-hidden="true">
-                  {(() => {
-                    const bx = sx(r.b[0]);
-                    const by = sy(r.b[1]);
-                    const p1x = sx(decomposition.p1[0]);
-                    const p1y = sy(decomposition.p1[1]);
-                    const p2x = sx(decomposition.p2[0]);
-                    const p2y = sy(decomposition.p2[1]);
-                    const len1 = Math.hypot(bx - p1x, by - p1y);
-                    const len2 = Math.hypot(bx - p2x, by - p2y);
-                    const mid1 = len1 > 22 ? clampLabel((p1x + bx) / 2 - ((by - p1y) / len1) * 11, (p1y + by) / 2 + ((bx - p1x) / len1) * 11, width, height, 30) : null;
-                    const mid2 = len2 > 22 ? clampLabel((p2x + bx) / 2 + ((by - p2y) / len2) * 11, (p2y + by) / 2 - ((bx - p2x) / len2) * 11, width, height, 30) : null;
-                    return (
-                      <>
-                        <line x1={p1x} y1={p1y} x2={bx} y2={by} className={`${styles.guideLine} ${styles.guideJade}`} />
-                        <line x1={p2x} y1={p2y} x2={bx} y2={by} className={`${styles.guideLine} ${styles.guideMuted}`} />
-                        {mid1 ? (
-                          <text x={mid1[0]} y={mid1[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelJade}`}>
-                            y₁α₁
-                          </text>
-                        ) : null}
-                        {mid2 ? (
-                          <text x={mid2[0]} y={mid2[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelMuted}`}>
-                            y₂α₂
-                          </text>
-                        ) : null}
-                      </>
-                    );
-                  })()}
-                </g>
-              ) : null}
-              <Arrow x1={sx(0)} y1={sy(0)} x2={sx(state.b1[0])} y2={sy(state.b1[1])} tone="amber" />
-              <Arrow x1={sx(0)} y1={sy(0)} x2={sx(state.b2[0])} y2={sy(state.b2[1])} tone="amber" />
-              <Arrow x1={sx(0)} y1={sy(0)} x2={sx(r.b[0])} y2={sy(r.b[1])} tone="ink" width={3} />
-              <text x={labelFor(state.b1, 17)[0]} y={labelFor(state.b1, 17)[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelAmber}`}>α₁</text>
-              <text x={labelFor(state.b2, 17)[0]} y={labelFor(state.b2, 17)[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelAmber}`}>α₂</text>
-              <text x={labelFor(r.b, 18, 34)[0]} y={labelFor(r.b, 18, 34)[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelInk}`}>b = {fmtVec(r.b)}</text>
-              {r.dependent ? (
-                <text
-                  x={clampLabel(width / 2, 18, width, height, 96, 14)[0]}
-                  y={clampLabel(width / 2, 18, width, height, 96, 14)[1]}
-                  textAnchor="middle"
-                  className={`${styles.svgLabel} ${styles.svgLabelBrick}`}
-                >
-                  {tr("det A = 0 · 不再是基", "det A = 0 · not a basis")}
-                </text>
-              ) : null}
+              <BasisPlot id={clipId} width={width} height={height} scale={scale} half={half}
+                tips={[state.b1, state.b2, r.b]} names={["α₁", "α₂", "b"]}
+                guides={decomposition && [decomposition.p1, decomposition.p2, "y₂α₂", "y₁α₁"]}>
+                <Arrow handled x1={sx(0)} y1={sy(0)} x2={sx(state.b1[0])} y2={sy(state.b1[1])} tone="amber" />
+                <Arrow handled x1={sx(0)} y1={sy(0)} x2={sx(state.b2[0])} y2={sy(state.b2[1])} tone="amber" />
+                <Arrow x1={sx(0)} y1={sy(0)} x2={sx(r.b[0])} y2={sy(r.b[1])} tone="ink" width={3} />
+              </BasisPlot>
               <DragHandle
                 x={sx(state.b1[0])}
                 y={sy(state.b1[1])}
@@ -688,62 +716,17 @@ function TextbookBasis({ sceneId }: { sceneId: string }) {
               />
             </svg>
           </div>
-          <div className={styles.panel}>
-            <p className={styles.status}>
-              {r.dependent ? (
-                <span className={styles.warn}>
-                  {tr(
-                    "det A = 0：α₁ 与 α₂ 共线，不再构成基，b 不能唯一表示。",
-                    "det A = 0: α₁ and α₂ are collinear, so they no longer form a basis and b has no unique coordinates.",
-                  )}
-                </span>
-              ) : (
-                tr(
-                  `b = ${fmtNumber(y![0])}·α₁ + ${fmtNumber(y![1])}·α₂，坐标 y = ${fmtVec(y!)}；换基只改坐标，不改箭头 b。`,
-                  `b = ${fmtNumber(y![0])}·α₁ + ${fmtNumber(y![1])}·α₂, so y = ${fmtVec(y!)}; changing basis changes the coordinates, not the arrow b.`,
-                )
-              )}
-            </p>
-            <table className={styles.table} aria-label={tr("过渡矩阵与坐标读数", "Transition matrix and coordinate readout")}>
-              <tbody>
-                <tr>
-                  <th scope="row">{tr("过渡矩阵 A", "Transition matrix A")}</th>
-                  <td className={styles.value}>
-                    <Matrix2
-                      m={r.matrix}
-                      label={tr(
-                        `矩阵 A：第一行 ${fmtNumber(r.matrix.a)}、${fmtNumber(r.matrix.b)}，第二行 ${fmtNumber(r.matrix.c)}、${fmtNumber(r.matrix.d)}`,
-                        `Matrix A: row 1 is ${fmtNumber(r.matrix.a)}, ${fmtNumber(r.matrix.b)}; row 2 is ${fmtNumber(r.matrix.c)}, ${fmtNumber(r.matrix.d)}`,
-                      )}
-                    />
-                  </td>
-                  <td className={styles.note}>{tr("第 1 列 α₁、第 2 列 α₂：新基在旧基下的坐标", "Column 1 is α₁, column 2 is α₂: the new basis in old coordinates")}</td>
-                </tr>
-                <tr>
-                  <th scope="row">det A</th>
-                  <td className={styles.value}>{fmtNumber(r.det)}</td>
-                  <td className={styles.note}>
-                    {r.dependent
-                      ? tr("det A = 0：两向量共线", "det A = 0: the two vectors are collinear")
-                      : tr("det A ≠ 0：α₁、α₂ 构成基", "det A ≠ 0: α₁ and α₂ form a basis")}
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">{tr("固定向量 b", "Fixed vector b")}</th>
-                  <td className={styles.value}>{fmtVec(r.b)}</td>
-                  <td className={styles.note}>{tr("几何箭头不动", "The geometric arrow stays fixed")}</td>
-                </tr>
-                <tr data-active={r.dependent ? undefined : "true"}>
-                  <th scope="row">{tr("坐标 y = A⁻¹b", "Coordinates y = A⁻¹b")}</th>
-                  <td className={styles.value}>{y ? fmtVec(y) : "—"}</td>
-                  <td className={styles.note}>
-                    {r.dependent
-                      ? tr("无唯一坐标", "No unique coordinates")
-                      : tr(`b = ${fmtNumber(y![0])}·α₁ + ${fmtNumber(y![1])}·α₂`, `b = ${fmtNumber(y![0])}·α₁ + ${fmtNumber(y![1])}·α₂`)}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <div className={styles.formulaStrip}>
+            <span>A = <Matrix2 m={r.matrix} label={fmtMatrix(r.matrix)} /></span>
+            {r.dependent ? (
+              <span className={styles.warn}>det A = 0 · {tr("共线，不构成基", "Collinear, no basis")}</span>
+            ) : (
+              <>
+                <span>det A = {Math.abs(r.det) < 0.005 ? r.det.toExponential(2) : fmtNumber(r.det)}</span>
+                <span>b = {fmtVec(r.b)}</span>
+                <span className={styles.ok}>y = A⁻¹b = {fmtVec(r.coords!)}</span>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -753,51 +736,56 @@ function TextbookBasis({ sceneId }: { sceneId: string }) {
 
 // ---------- 复29: Jennifer's language ----------
 
+const fromUnits = ([a, b]: Vec2): Vec2 => [a / 3, b / 3];
+const initialC = fromUnits(JENNIFER_INITIAL_UNITS);
+const smartVec = (v: Vec2) => `(${fmtSmartThird(v[0])}, ${fmtSmartThird(v[1])})`;
+
 function JenniferBasis({ sceneId }: { sceneId: string }) {
   const lang = useUiLang();
   const tr = (zh: string, en: string) => (lang === "en" ? en : zh);
-  const [units, setUnits] = useState<JenniferUnits>(JENNIFER_INITIAL_UNITS);
-  const unitsRef = useRef(units);
+  const [c, setC] = useState<Vec2>(initialC);
+  const cRef = useRef(c);
   const [direction, setDirection] = useState<JenniferDirection>(JENNIFER_INITIAL_DIRECTION);
   const [dragHandle, setDragHandle] = useState<"x" | null>(null);
   const [notice, setNotice] = useState<Notice>({ zh: "", en: "" });
   const rootRef = useRef<HTMLDivElement>(null);
+  const clipId = useId();
   const svgRef = useRef<SVGSVGElement>(null);
   const [wrapRef, width] = useMeasuredWidth(340);
   const gesture = useRef<{
     pointerId: number;
-    before: JenniferUnits;
+    before: Vec2;
     rect: DOMRect;
     dirty: boolean;
   } | null>(null);
 
   const height = Math.round(Math.min(Math.max(width * 0.95, 290), 420));
   const R = JENNIFER_RANGE;
-  const pad = 28;
+  const pad = 18;
   const scale = Math.max(1, Math.min(width - pad * 2, height - pad * 2) / (2 * R));
   const ox = width / 2;
   const oy = height / 2;
   const sx = (x: number) => ox + x * scale;
   const sy = (y: number) => oy - y * scale;
 
-  const commit = useCallback((updater: (prev: JenniferUnits) => JenniferUnits) => {
-    const next = clampJenniferUnits(updater(unitsRef.current));
-    unitsRef.current = next;
-    setUnits(next);
+  const commit = useCallback((updater: (prev: Vec2) => Vec2) => {
+    const next = updater(cRef.current);
+    cRef.current = next;
+    setC(next);
   }, []);
 
-  const summarize = useCallback((u: JenniferUnits): Notice => {
-    const out = jenniferReadout(u);
+  const summarize = useCallback((u: Vec2): Notice => {
+    const out = jenniferContinuousReadout(u);
     return {
-      zh: `她的坐标 c = ${fmtThirdVec(out.units)}，我们的坐标 x = ${fmtThirdVec(out.xNumerators)}；反向 A⁻¹x 回到 c = ${fmtThirdVec(out.backUnits)}。`,
-      en: `Her coordinates c = ${fmtThirdVec(out.units)}, our coordinates x = ${fmtThirdVec(out.xNumerators)}; going back with A⁻¹x returns c = ${fmtThirdVec(out.backUnits)}.`,
+      zh: `她的坐标 c = ${smartVec(out.c)}，我们的坐标 x = ${smartVec(out.x)}；反向 A⁻¹x 回到 c = ${smartVec(out.back)}。`,
+      en: `Her coordinates c = ${smartVec(out.c)}, our coordinates x = ${smartVec(out.x)}; going back with A⁻¹x returns c = ${smartVec(out.back)}.`,
     };
   }, []);
 
   const resetAll = useCallback(() => {
-    commit(() => JENNIFER_INITIAL_UNITS);
+    commit(() => initialC);
     setDirection(JENNIFER_INITIAL_DIRECTION);
-    const baseNotice = summarize(JENNIFER_INITIAL_UNITS);
+    const baseNotice = summarize(initialC);
     setNotice({ zh: `已重置。${baseNotice.zh}`, en: `Reset. ${baseNotice.en}` });
   }, [commit, summarize]);
   useResetKey(rootRef, resetAll);
@@ -822,7 +810,7 @@ function JenniferBasis({ sceneId }: { sceneId: string }) {
     }
     gesture.current = {
       pointerId: event.pointerId,
-      before: unitsRef.current,
+      before: cRef.current,
       rect: svg.getBoundingClientRect(),
       dirty: false,
     };
@@ -838,8 +826,8 @@ function JenniferBasis({ sceneId }: { sceneId: string }) {
       g.dirty = false;
     }
     const p = planeFrom(g.rect, event.clientX, event.clientY);
-    const next = jenniferFromPoint(p);
-    if (!vecEq(next, unitsRef.current)) commit(() => next);
+    const next = jenniferPointer(p, event.shiftKey);
+    if (!vecEq(next, cRef.current)) commit(() => next);
   };
 
   const finishDrag = (cancelled: boolean) => (event: ReactPointerEvent<SVGGElement>) => {
@@ -850,7 +838,7 @@ function JenniferBasis({ sceneId }: { sceneId: string }) {
         const svg = svgRef.current;
         if (svg) g.rect = svg.getBoundingClientRect();
       }
-      const next = jenniferFromPoint(planeFrom(g.rect, event.clientX, event.clientY));
+      const next = jenniferPointer(planeFrom(g.rect, event.clientX, event.clientY), event.shiftKey);
       commit(() => next);
       setNotice(summarize(next));
     } else {
@@ -907,13 +895,13 @@ function JenniferBasis({ sceneId }: { sceneId: string }) {
     };
   }, [dragHandle, commit]);
 
-  const r = jenniferReadout(units);
+  const r = jenniferContinuousReadout(c);
   const handleKey = (event: ReactKeyboardEvent<SVGGElement>) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === "Home") {
       event.preventDefault();
-      commit(() => JENNIFER_INITIAL_UNITS);
-      setNotice(summarize(JENNIFER_INITIAL_UNITS));
+      commit(() => initialC);
+      setNotice(summarize(initialC));
       return;
     }
     const step = 1;
@@ -926,7 +914,7 @@ function JenniferBasis({ sceneId }: { sceneId: string }) {
     const d = dirs[event.key];
     if (!d) return;
     event.preventDefault();
-    const next = jenniferFromPoint([r.x[0] + d[0], r.x[1] + d[1]]);
+    const next = jenniferPointer([r.x[0] + d[0], r.x[1] + d[1]], event.shiftKey);
     commit(() => next);
     setNotice(summarize(next));
   };
@@ -936,38 +924,32 @@ function JenniferBasis({ sceneId }: { sceneId: string }) {
   };
 
   const applyPreset = (preset: (typeof JENNIFER_PRESETS)[number]) => {
-    commit(() => preset.units);
-    setNotice(summarize(preset.units));
+    commit(() => fromUnits(preset.units));
+    setNotice(summarize(fromUnits(preset.units)));
   };
 
   const pickDirection = (next: JenniferDirection) => {
     setDirection(next);
     if (next === "to-ours") {
       setNotice({
-        zh: `正向：A 把她的坐标 c = ${fmtThirdVec(r.units)} 译成我们的 x = ${fmtThirdVec(r.xNumerators)}。`,
-        en: `Forward: A translates her coordinates c = ${fmtThirdVec(r.units)} into our x = ${fmtThirdVec(r.xNumerators)}.`,
+        zh: `正向：A 把她的坐标 c = ${smartVec(r.c)} 译成我们的 x = ${smartVec(r.x)}。`,
+        en: `Forward: A translates her coordinates c = ${smartVec(r.c)} into our x = ${smartVec(r.x)}.`,
       });
     } else {
       setNotice({
-        zh: `反向：A⁻¹ 把我们的 x = ${fmtThirdVec(r.xNumerators)} 译回她的 c = ${fmtThirdVec(r.backUnits)}，回到出发坐标。`,
-        en: `Back: A⁻¹ translates our x = ${fmtThirdVec(r.xNumerators)} back to her c = ${fmtThirdVec(r.backUnits)}, the starting coordinates.`,
+        zh: `反向：A⁻¹ 把我们的 x = ${smartVec(r.x)} 译回她的 c = ${smartVec(r.back)}，回到出发坐标。`,
+        en: `Back: A⁻¹ translates our x = ${smartVec(r.x)} back to her c = ${smartVec(r.back)}, the starting coordinates.`,
       });
     }
   };
 
   const b1 = JENNIFER_BASIS[0];
   const b2 = JENNIFER_BASIS[1];
-  const c1 = r.units[0] / 3;
-  const c2 = r.units[1] / 3;
+  const [c1, c2] = c;
   const p1: Vec2 = [b1[0] * c1, b1[1] * c1];
   const p2: Vec2 = [b2[0] * c2, b2[1] * c2];
   const x = r.x;
   const half = R;
-  const xLabelPos = clampLabel(sx(x[0]) + 10, sy(x[1]) - 18, width, height, 52, 16);
-  const b1Pos = clampLabel(sx(b1[0]) + 12, sy(b1[1]) + 16, width, height, 24, 16);
-  const b2Pos = clampLabel(sx(b2[0]) - 10, sy(b2[1]) - 12, width, height, 24, 16);
-  const activeRow = direction === "to-ours" ? "forward" : "back";
-
   return (
     <InteractiveFrame
       sceneId={sceneId}
@@ -995,7 +977,7 @@ function JenniferBasis({ sceneId }: { sceneId: string }) {
                 key={preset.id}
                 type="button"
                 className={base.btn}
-                aria-pressed={vecEq(units, preset.units)}
+                aria-pressed={vecEq(c, fromUnits(preset.units))}
                 onClick={() => applyPreset(preset)}
               >
                 <span>{mathReadout(tr(preset.zh, preset.en))}</span>
@@ -1008,41 +990,36 @@ function JenniferBasis({ sceneId }: { sceneId: string }) {
               <input
                 type="range"
                 className={base.slider}
-                style={{ "--pct": `${((units[0] + JENNIFER_UNIT_LIMIT) / (2 * JENNIFER_UNIT_LIMIT)) * 100}%` } as CSSProperties}
-                min={-JENNIFER_UNIT_LIMIT}
-                max={JENNIFER_UNIT_LIMIT}
-                step={1}
-                value={units[0]}
-                aria-valuetext={`c₁ = ${fmtThird(units[0])}`}
+                style={{ "--pct": `${((c[0] + 2) / 4) * 100}%` } as CSSProperties}
+                min={-2}
+                max={2}
+                step={0.02}
+                value={c[0]}
+                aria-valuetext={`c₁ = ${fmtSmartThird(c[0])}`}
                 onChange={(event) => setSlider(0, Number(event.target.value))}
                 {...uiLabel("她的坐标 c₁", "Her coordinate c₁")}
               />
-              <span className={base.sliderVal}>{mathReadout(fmtThird(units[0]))}</span>
+              <span className={base.sliderVal}>{mathReadout(fmtSmartThird(c[0]))}</span>
             </label>
             <label className={base.sliderLabel}>
               <span>c₂</span>
               <input
                 type="range"
                 className={base.slider}
-                style={{ "--pct": `${((units[1] + JENNIFER_UNIT_LIMIT) / (2 * JENNIFER_UNIT_LIMIT)) * 100}%` } as CSSProperties}
-                min={-JENNIFER_UNIT_LIMIT}
-                max={JENNIFER_UNIT_LIMIT}
-                step={1}
-                value={units[1]}
-                aria-valuetext={`c₂ = ${fmtThird(units[1])}`}
+                style={{ "--pct": `${((c[1] + 2) / 4) * 100}%` } as CSSProperties}
+                min={-2}
+                max={2}
+                step={0.02}
+                value={c[1]}
+                aria-valuetext={`c₂ = ${fmtSmartThird(c[1])}`}
                 onChange={(event) => setSlider(1, Number(event.target.value))}
                 {...uiLabel("她的坐标 c₂", "Her coordinate c₂")}
               />
-              <span className={base.sliderVal}>{mathReadout(fmtThird(units[1]))}</span>
+              <span className={base.sliderVal}>{mathReadout(fmtSmartThird(c[1]))}</span>
             </label>
           </div>
         </div>
       }
-      readout={mathReadout(
-        direction === "to-ours"
-          ? `c = ${fmtThirdVec(r.units)} → A → x = ${fmtThirdVec(r.xNumerators)}`
-          : `x = ${fmtThirdVec(r.xNumerators)} → A⁻¹ → c = ${fmtThirdVec(r.backUnits)}`
-      )}
       announcement={lang === "en" ? notice.en : notice.zh}
     >
       <div className={styles.stage} ref={rootRef}>
@@ -1056,54 +1033,24 @@ function JenniferBasis({ sceneId }: { sceneId: string }) {
               viewBox={`0 0 ${width} ${height}`}
               role="group"
               aria-label={tr(
-                `平面上的箭头 x = ${fmtThirdVec(r.xNumerators)}，由她的坐标 c = ${fmtThirdVec(r.units)} 沿基向量 b₁ = ${fmtVec(b1)}、b₂ = ${fmtVec(b2)} 重建。拖动端点或用方向键移动。`,
-                `Arrow x = ${fmtThirdVec(r.xNumerators)} in the plane, rebuilt from her coordinates c = ${fmtThirdVec(r.units)} along b₁ = ${fmtVec(b1)}, b₂ = ${fmtVec(b2)}. Drag the tip or use the arrow keys.`,
+                `平面上的箭头 x = ${smartVec(r.x)}，由她的坐标 c = ${smartVec(r.c)} 沿基向量 b₁ = ${fmtVec(b1)}、b₂ = ${fmtVec(b2)} 重建。拖动端点或用方向键移动。`,
+                `Arrow x = ${smartVec(r.x)} in the plane, rebuilt from her coordinates c = ${smartVec(r.c)} along b₁ = ${fmtVec(b1)}, b₂ = ${fmtVec(b2)}. Drag the tip or use the arrow keys.`,
               )}
             >
-              <PlaneGrid width={width} height={height} ox={ox} oy={oy} scale={scale} half={half} />
-              <g aria-hidden="true">
-                {(() => {
-                  const xx = sx(x[0]);
-                  const xy = sy(x[1]);
-                  const p1x = sx(p1[0]);
-                  const p1y = sy(p1[1]);
-                  const p2x = sx(p2[0]);
-                  const p2y = sy(p2[1]);
-                  const len1 = Math.hypot(xx - p1x, xy - p1y);
-                  const len2 = Math.hypot(xx - p2x, xy - p2y);
-                  const l1 = len1 > 22 ? clampLabel((p1x + xx) / 2 - ((xy - p1y) / len1) * 11, (p1y + xy) / 2 + ((xx - p1x) / len1) * 11, width, height, 28) : null;
-                  const l2 = len2 > 22 ? clampLabel((p2x + xx) / 2 + ((xy - p2y) / len2) * 11, (p2y + xy) / 2 - ((xx - p2x) / len2) * 11, width, height, 28) : null;
-                  return (
-                    <>
-                      <line x1={p1x} y1={p1y} x2={xx} y2={xy} className={`${styles.guideLine} ${styles.guideJade}`} />
-                      <line x1={p2x} y1={p2y} x2={xx} y2={xy} className={`${styles.guideLine} ${styles.guideMuted}`} />
-                      {l1 ? (
-                        <text x={l1[0]} y={l1[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelJade}`}>
-                          c₂b₂
-                        </text>
-                      ) : null}
-                      {l2 ? (
-                        <text x={l2[0]} y={l2[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelMuted}`}>
-                          c₁b₁
-                        </text>
-                      ) : null}
-                    </>
-                  );
-                })()}
-              </g>
-              <Arrow x1={sx(0)} y1={sy(0)} x2={sx(b1[0])} y2={sy(b1[1])} tone="amber" />
-              <Arrow x1={sx(0)} y1={sy(0)} x2={sx(b2[0])} y2={sy(b2[1])} tone="amber" />
-              <Arrow x1={sx(0)} y1={sy(0)} x2={sx(x[0])} y2={sy(x[1])} tone="ink" width={3} />
-              <text x={b1Pos[0]} y={b1Pos[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelAmber}`}>b₁</text>
-              <text x={b2Pos[0]} y={b2Pos[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelAmber}`}>b₂</text>
-              <text x={xLabelPos[0]} y={xLabelPos[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelInk}`}>{r.xNumerators.every(n => n % 3 === 0) ? "x = " + fmtThirdVec(r.xNumerators) : "x"}</text>
+              <BasisPlot id={clipId} width={width} height={height} scale={scale} half={half}
+                tips={[b1, b2, x]} names={["b₁", "b₂", "x"]}
+                guides={[p1, p2, "c₂b₂", "c₁b₁"]}>
+                <Arrow x1={sx(0)} y1={sy(0)} x2={sx(b1[0])} y2={sy(b1[1])} tone="amber" />
+                <Arrow x1={sx(0)} y1={sy(0)} x2={sx(b2[0])} y2={sy(b2[1])} tone="amber" />
+                <Arrow handled x1={sx(0)} y1={sy(0)} x2={sx(x[0])} y2={sy(x[1])} tone="ink" width={3} />
+              </BasisPlot>
               <DragHandle
                 x={sx(x[0])}
                 y={sy(x[1])}
                 handle="x"
                 label={tr(
-                  `箭头 x 的手柄，当前 x = ${fmtThirdVec(r.xNumerators)}、她的坐标 c = ${fmtThirdVec(r.units)}。拖动或用方向键移动，Home 回到初始位置。`,
-                  `Arrow x handle, currently x = ${fmtThirdVec(r.xNumerators)} and her coordinates c = ${fmtThirdVec(r.units)}. Drag or use the arrow keys; Home returns it to its starting point.`,
+                  `箭头 x 的手柄，当前 x = ${smartVec(r.x)}、她的坐标 c = ${smartVec(r.c)}。拖动或用方向键移动，Home 回到初始位置。`,
+                  `Arrow x handle, currently x = ${smartVec(r.x)} and her coordinates c = ${smartVec(r.c)}. Drag or use the arrow keys; Home returns it to its starting point.`,
                 )}
                 dragging={dragHandle === "x"}
                 onPointerDown={beginDrag}
@@ -1115,60 +1062,11 @@ function JenniferBasis({ sceneId }: { sceneId: string }) {
               />
             </svg>
           </div>
-          <div className={styles.panel}>
-            <p className={styles.status}>
-              {direction === "to-ours"
-                ? mathReadout(tr(
-                    `她给出 c = ${fmtThirdVec(r.units)}：按 c₁b₁ + c₂b₂ 重建出同一个箭头 x = ${fmtThirdVec(r.xNumerators)}。`,
-                    `She gives c = ${fmtThirdVec(r.units)}: weighting her basis vectors rebuilds the same arrow x = ${fmtThirdVec(r.xNumerators)}.`,
-                  ))
-                : (
-                    <>
-                      {mathReadout(tr(
-                        `由我们的 x = ${fmtThirdVec(r.xNumerators)} 乘 A⁻¹ 回到她的 c = ${fmtThirdVec(r.backUnits)}：与出发坐标相同。`,
-                        `From our x = ${fmtThirdVec(r.xNumerators)}, A⁻¹ returns her c = ${fmtThirdVec(r.backUnits)}: the starting coordinates.`,
-                      ))}
-                      {r.roundTrip ? <b className={styles.ok}> ✓</b> : null}
-                    </>
-                  )}
-            </p>
-            <table className={styles.table} aria-label={tr("两种坐标的翻译读数", "Translation readout between the two coordinate systems")}>
-              <tbody>
-                <tr>
-                  <th scope="row">{tr("基变换矩阵 A", "Change-of-basis matrix A")}</th>
-                  <td className={styles.value}>
-                    <Matrix2
-                      m={JENNIFER_A}
-                      label={tr(
-                        `矩阵 A：第一行 ${fmtNumber(JENNIFER_A.a)}、${fmtNumber(JENNIFER_A.b)}，第二行 ${fmtNumber(JENNIFER_A.c)}、${fmtNumber(JENNIFER_A.d)}`,
-                        `Matrix A: row 1 is ${fmtNumber(JENNIFER_A.a)}, ${fmtNumber(JENNIFER_A.b)}; row 2 is ${fmtNumber(JENNIFER_A.c)}, ${fmtNumber(JENNIFER_A.d)}`,
-                      )}
-                    />
-                  </td>
-                  <td className={styles.note}>{tr("列是她的基 b₁ = (2, 1)、b₂ = (−1, 1)", "Columns are her basis b₁ = (2, 1), b₂ = (−1, 1)")}</td>
-                </tr>
-                <tr>
-                  <th scope="row">{tr("她的坐标 c", "Her coordinates c")}</th>
-                  <td className={styles.value}>{mathReadout(fmtThirdVec(r.units))}</td>
-                  <td className={styles.note}>{mathReadout(`c = ${fmtThird(r.units[0])}·b₁ + ${fmtThird(r.units[1])}·b₂`)}</td>
-                </tr>
-                <tr data-active={activeRow === "forward" ? "true" : undefined}>
-                  <th scope="row">{tr("正向 x = Ac", "Forward x = Ac")}</th>
-                  <td className={styles.value}>{mathReadout(fmtThirdVec(r.xNumerators))}</td>
-                  <td className={styles.note}>
-                    {mathReadout(tr(
-                      `2c₁ − c₂ = ${fmtThird(r.xNumerators[0])}，c₁ + c₂ = ${fmtThird(r.xNumerators[1])}`,
-                      `2c₁ − c₂ = ${fmtThird(r.xNumerators[0])}, c₁ + c₂ = ${fmtThird(r.xNumerators[1])}`,
-                    ))}
-                  </td>
-                </tr>
-                <tr data-active={activeRow === "back" ? "true" : undefined}>
-                  <th scope="row">{tr("反向 c = A⁻¹x", "Back c = A⁻¹x")}</th>
-                  <td className={styles.value}>{mathReadout(fmtThirdVec(r.backUnits))}</td>
-                  <td className={styles.note}>{mathReadout(tr("A⁻¹ = 1/3 · [[1, 1], [−1, 2]]；回到出发坐标", "A⁻¹ = 1/3 · [[1, 1], [−1, 2]]; returns the starting coordinates"))}</td>
-                </tr>
-              </tbody>
-            </table>
+          <div className={styles.formulaStrip}>
+            <span>A = <Matrix2 m={JENNIFER_A} label={fmtMatrix(JENNIFER_A)} /></span>
+            <span>{mathReadout("c = " + smartVec(c))}</span>
+            <span className={styles.direction}>{direction === "to-ours" ? "×A →" : "← ×A⁻¹"}</span>
+            <span>{mathReadout("x = " + smartVec(x))}</span>
           </div>
         </div>
       </div>
@@ -1181,13 +1079,12 @@ function JenniferBasis({ sceneId }: { sceneId: string }) {
 function SimilarityBasis({ sceneId }: { sceneId: string }) {
   const lang = useUiLang();
   const tr = (zh: string, en: string) => (lang === "en" ? en : zh);
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const clipId = `${uid}-sim-clip`;
   const [state, setState] = useState<SimilarityState>(SIMILARITY_INITIAL);
   const stateRef = useRef(state);
   const [dragHandle, setDragHandle] = useState<"w1" | "w2" | null>(null);
   const [notice, setNotice] = useState<Notice>({ zh: "", en: "" });
   const rootRef = useRef<HTMLDivElement>(null);
+  const clipId = useId();
   const svgRef = useRef<SVGSVGElement>(null);
   const [wrapRef, width] = useMeasuredWidth(340);
   const gesture = useRef<{
@@ -1200,7 +1097,7 @@ function SimilarityBasis({ sceneId }: { sceneId: string }) {
 
   const height = Math.round(Math.min(Math.max(width * 0.95, 280), 420));
   const R = SIMILARITY_RANGE;
-  const pad = 28;
+  const pad = 18;
   const scale = Math.max(1, Math.min(width - pad * 2, height - pad * 2) / (2 * R));
   const ox = width / 2;
   const oy = height / 2;
@@ -1273,7 +1170,7 @@ function SimilarityBasis({ sceneId }: { sceneId: string }) {
     const p = planeFrom(g.rect, event.clientX, event.clientY);
     commit((prev) => {
       const current = prev[handle];
-      const next = clampSimilarityVector(p, current);
+      const next = smoothVector(p, current, SIMILARITY_HANDLE_LIMIT, prev[handle === "w1" ? "w2" : "w1"]);
       return vecEq(next, current) ? prev : { ...prev, [handle]: next };
     });
   };
@@ -1289,7 +1186,7 @@ function SimilarityBasis({ sceneId }: { sceneId: string }) {
       const p = planeFrom(g.rect, event.clientX, event.clientY);
       commit((prev) => {
         const current = prev[handle];
-        const next = clampSimilarityVector(p, current);
+        const next = smoothVector(p, current, SIMILARITY_HANDLE_LIMIT, prev[handle === "w1" ? "w2" : "w1"]);
         return vecEq(next, current) ? prev : { ...prev, [handle]: next };
       });
       setNotice(summarize(stateRef.current));
@@ -1367,7 +1264,7 @@ function SimilarityBasis({ sceneId }: { sceneId: string }) {
     event.preventDefault();
     commit((prev) => {
       const current = prev[handle];
-      const next = clampSimilarityVector([current[0] + d[0], current[1] + d[1]], current);
+      const next = smoothVector([current[0] + d[0], current[1] + d[1]], current, SIMILARITY_HANDLE_LIMIT);
       return vecEq(next, current) ? prev : { ...prev, [handle]: next };
     });
     setNotice(summarize(stateRef.current));
@@ -1376,7 +1273,7 @@ function SimilarityBasis({ sceneId }: { sceneId: string }) {
   const setProbe = (index: 0 | 1, value: number) => {
     commit((prev) => {
       const nextV: Vec2 = index === 0 ? [value, prev.v[1]] : [prev.v[0], value];
-      return { ...prev, v: clampSimilarityProbe(nextV) };
+      return { ...prev, v: nextV };
     });
   };
 
@@ -1388,44 +1285,6 @@ function SimilarityBasis({ sceneId }: { sceneId: string }) {
 
   const r = similarityReadout(state);
   const half = R;
-  const span = half * scale;
-  const newGrid: ReactNode[] = [];
-  if (!r.dependent) {
-    const reach = R * 1.6;
-    for (const n of [-1, 1]) {
-      const base1: Vec2 = [state.w2[0] * n, state.w2[1] * n];
-      const d1: Vec2 = state.w1;
-      newGrid.push(
-        <line
-          key={`t${n}`}
-          x1={sx(base1[0] - d1[0] * reach)}
-          y1={sy(base1[1] - d1[1] * reach)}
-          x2={sx(base1[0] + d1[0] * reach)}
-          y2={sy(base1[1] + d1[1] * reach)}
-          className={styles.newGrid}
-        />,
-      );
-      const base2: Vec2 = [state.w1[0] * n, state.w1[1] * n];
-      const d2: Vec2 = state.w2;
-      newGrid.push(
-        <line
-          key={`s${n}`}
-          x1={sx(base2[0] - d2[0] * reach)}
-          y1={sy(base2[1] - d2[1] * reach)}
-          x2={sx(base2[0] + d2[0] * reach)}
-          y2={sy(base2[1] + d2[1] * reach)}
-          className={styles.newGrid}
-        />,
-      );
-    }
-  }
-
-  const labelFor = (tip: Vec2, offset = 16, padX = 26, padY = 16): [number, number] => {
-    const len = Math.hypot(tip[0], tip[1]) || 1;
-    return clampLabel(sx(tip[0]) + (tip[0] / len) * offset, sy(tip[1]) - (tip[1] / len) * offset, width, height, padX, padY);
-  };
-  const vLabelPos = clampLabel(sx(state.v[0]) + 4, sy(state.v[1]) + 17, width, height, 18, 16);
-
   const handleLabel = (handle: "w1" | "w2") => {
     const name = handle === "w1" ? "w₁" : "w₂";
     const v = state[handle];
@@ -1437,7 +1296,6 @@ function SimilarityBasis({ sceneId }: { sceneId: string }) {
 
   const v1Pct = ((state.v[0] + SIMILARITY_V_LIMIT) / (2 * SIMILARITY_V_LIMIT)) * 100;
   const v2Pct = ((state.v[1] + SIMILARITY_V_LIMIT) / (2 * SIMILARITY_V_LIMIT)) * 100;
-  const probeLabel = fmtVec(state.v);
 
   return (
     <InteractiveFrame
@@ -1474,7 +1332,7 @@ function SimilarityBasis({ sceneId }: { sceneId: string }) {
                 style={{ "--pct": `${v1Pct}%` } as CSSProperties}
                 min={-SIMILARITY_V_LIMIT}
                 max={SIMILARITY_V_LIMIT}
-                step={SIMILARITY_V_STEP}
+                step={0.02}
                 value={state.v[0]}
                 aria-valuetext={`v₁ = ${fmtNumber(state.v[0])}`}
                 onChange={(event) => setProbe(0, Number(event.target.value))}
@@ -1490,7 +1348,7 @@ function SimilarityBasis({ sceneId }: { sceneId: string }) {
                 style={{ "--pct": `${v2Pct}%` } as CSSProperties}
                 min={-SIMILARITY_V_LIMIT}
                 max={SIMILARITY_V_LIMIT}
-                step={SIMILARITY_V_STEP}
+                step={0.02}
                 value={state.v[1]}
                 aria-valuetext={`v₂ = ${fmtNumber(state.v[1])}`}
                 onChange={(event) => setProbe(1, Number(event.target.value))}
@@ -1500,11 +1358,6 @@ function SimilarityBasis({ sceneId }: { sceneId: string }) {
             </label>
           </div>
         </div>
-      }
-      readout={
-        r.dependent
-          ? `det M = 0 · ${tr("不再构成基", "not a basis")}`
-          : `B = ${fmtMatrix(r.B!)} · ${tr("两路均为", "both routes")} ${fmtVec(r.route1New!)}`
       }
       announcement={lang === "en" ? notice.en : notice.zh}
     >
@@ -1523,35 +1376,14 @@ function SimilarityBasis({ sceneId }: { sceneId: string }) {
                 `Coordinate plane: fixed map A, probe vector v = ${fmtVec(state.v)} and A v = ${fmtVec(r.Av)}, new basis vectors w₁ = ${fmtVec(state.w1)}, w₂ = ${fmtVec(state.w2)}. Drag a tip or use the arrow keys to move the basis.`,
               )}
             >
-              <defs>
-                <clipPath id={clipId}>
-                  <rect x={ox - span} y={oy - span} width={span * 2} height={span * 2} />
-                </clipPath>
-              </defs>
-              <PlaneGrid width={width} height={height} ox={ox} oy={oy} scale={scale} half={half} />
-              {newGrid.length > 0 ? (
-                <g clipPath={`url(#${clipId})`} aria-hidden="true">
-                  {newGrid}
-                </g>
-              ) : null}
-              <Arrow x1={sx(0)} y1={sy(0)} x2={sx(state.w1[0])} y2={sy(state.w1[1])} tone="amber" />
-              <Arrow x1={sx(0)} y1={sy(0)} x2={sx(state.w2[0])} y2={sy(state.w2[1])} tone="amber" />
-              <Arrow x1={sx(0)} y1={sy(0)} x2={sx(state.v[0])} y2={sy(state.v[1])} tone="ink" width={2.5} />
-              <Arrow x1={sx(0)} y1={sy(0)} x2={sx(r.Av[0])} y2={sy(r.Av[1])} tone="jade" width={2.5} />
-              <text x={labelFor(state.w1, 17)[0]} y={labelFor(state.w1, 17)[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelAmber}`}>w₁</text>
-              <text x={labelFor(state.w2, 17)[0]} y={labelFor(state.w2, 17)[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelAmber}`}>w₂</text>
-              <text x={vLabelPos[0]} y={vLabelPos[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelInk}`}>v</text>
-              <text x={labelFor(r.Av, 17, 26)[0]} y={labelFor(r.Av, 17, 26)[1]} textAnchor="middle" className={`${styles.svgLabel} ${styles.svgLabelJade}`}>A v</text>
-              {r.dependent ? (
-                <text
-                  x={clampLabel(width / 2, 18, width, height, 96, 14)[0]}
-                  y={clampLabel(width / 2, 18, width, height, 96, 14)[1]}
-                  textAnchor="middle"
-                  className={`${styles.svgLabel} ${styles.svgLabelBrick}`}
-                >
-                  {tr("det M = 0 · 不再是基", "det M = 0 · not a basis")}
-                </text>
-              ) : null}
+              <BasisPlot id={clipId} width={width} height={height} scale={scale} half={half}
+                tips={[state.w1, state.w2, state.v, r.Av]} names={["w₁", "w₂", "v", "Av"]}
+                guides={null}>
+                <Arrow handled x1={sx(0)} y1={sy(0)} x2={sx(state.w1[0])} y2={sy(state.w1[1])} tone="amber" />
+                <Arrow handled x1={sx(0)} y1={sy(0)} x2={sx(state.w2[0])} y2={sy(state.w2[1])} tone="amber" />
+                <Arrow x1={sx(0)} y1={sy(0)} x2={sx(state.v[0])} y2={sy(state.v[1])} tone="ink" width={2.5} />
+                <Arrow x1={sx(0)} y1={sy(0)} x2={sx(r.Av[0])} y2={sy(r.Av[1])} tone="jade" width={2.5} />
+              </BasisPlot>
               <DragHandle
                 x={sx(state.w1[0])}
                 y={sy(state.w1[1])}
@@ -1580,102 +1412,17 @@ function SimilarityBasis({ sceneId }: { sceneId: string }) {
               />
             </svg>
           </div>
-          <div className={styles.panel}>
-            <p className={styles.status}>
-              {r.dependent ? (
-                <span className={styles.warn}>
-                  {tr(
-                    "det M = 0：w₁ 与 w₂ 共线，M 不可逆，不再构成基；B = M⁻¹AM 无定义。",
-                    "det M = 0: w₁ and w₂ are collinear, so M is not invertible and B = M⁻¹AM is undefined.",
-                  )}
-                </span>
-              ) : (
-                tr(
-                  `固定映射 A，换基后 B = M⁻¹AM；对 v = ${probeLabel}，两条路径都得到 [Av]新 = ${fmtVec(r.route1New!)}。`,
-                  `Keep the map A fixed; in the new basis B = M⁻¹AM. For v = ${probeLabel}, both routes give [Av]new = ${fmtVec(r.route1New!)}.`,
-                )
-              )}
-            </p>
-            <table className={styles.table} aria-label={tr("相似矩阵与两路核对读数", "Similar matrix and two-route check readout")}>
-              <tbody>
-                <tr>
-                  <th scope="row">{tr("固定映射 A", "Fixed map A")}</th>
-                  <td className={styles.value}>
-                    <Matrix2
-                      m={SIMILARITY_A}
-                      label={tr(
-                        `矩阵 A：第一行 ${fmtNumber(SIMILARITY_A.a)}、${fmtNumber(SIMILARITY_A.b)}，第二行 ${fmtNumber(SIMILARITY_A.c)}、${fmtNumber(SIMILARITY_A.d)}`,
-                        `Matrix A: row 1 is ${fmtNumber(SIMILARITY_A.a)}, ${fmtNumber(SIMILARITY_A.b)}; row 2 is ${fmtNumber(SIMILARITY_A.c)}, ${fmtNumber(SIMILARITY_A.d)}`,
-                      )}
-                    />
-                  </td>
-                  <td className={styles.note}>{tr("旧基下的矩阵，不随换基改变", "Matrix in the old basis; unchanged by the new basis")}</td>
-                </tr>
-                <tr>
-                  <th scope="row">{tr("换基矩阵 M", "New basis matrix M")}</th>
-                  <td className={styles.value}>
-                    <Matrix2
-                      m={r.M}
-                      label={tr(
-                        `矩阵 M：第一行 ${fmtNumber(r.M.a)}、${fmtNumber(r.M.b)}，第二行 ${fmtNumber(r.M.c)}、${fmtNumber(r.M.d)}`,
-                        `Matrix M: row 1 is ${fmtNumber(r.M.a)}, ${fmtNumber(r.M.b)}; row 2 is ${fmtNumber(r.M.c)}, ${fmtNumber(r.M.d)}`,
-                      )}
-                    />
-                  </td>
-                  <td className={styles.note}>
-                    {tr(
-                      `列是新基 w₁ = ${fmtVec(state.w1)}、w₂ = ${fmtVec(state.w2)}`,
-                      `Columns are w₁ = ${fmtVec(state.w1)}, w₂ = ${fmtVec(state.w2)}`,
-                    )}
-                  </td>
-                </tr>
-                <tr data-active={r.dependent ? undefined : "true"}>
-                  <th scope="row">{tr("新矩阵 B = M⁻¹AM", "New matrix B = M⁻¹AM")}</th>
-                  <td className={styles.value}>
-                    {r.B ? (
-                      <Matrix2
-                        m={r.B}
-                        label={tr(
-                          `矩阵 B：第一行 ${fmtNumber(r.B.a, 3)}、${fmtNumber(r.B.b, 3)}，第二行 ${fmtNumber(r.B.c, 3)}、${fmtNumber(r.B.d, 3)}`,
-                          `Matrix B: row 1 is ${fmtNumber(r.B.a, 3)}, ${fmtNumber(r.B.b, 3)}; row 2 is ${fmtNumber(r.B.c, 3)}, ${fmtNumber(r.B.d, 3)}`,
-                        )}
-                      />
-                    ) : "—"}
-                  </td>
-                  <td className={styles.note}>
-                    {r.dependent
-                      ? tr("M 不可逆，B 不存在", "M is singular; B does not exist")
-                      : tr("与 A 相似：同一映射在新基下的矩阵", "Similar to A: the same map in the new basis")}
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">{tr("两路核对 v = " + probeLabel, "Two-route check v = " + probeLabel)}</th>
-                  <td className={styles.value}>
-                    {r.route1New && r.route2New ? (
-                      tr(
-                        `① B(M⁻¹v) = ${fmtVec(r.route1New, 3)}；② M⁻¹(Av) = ${fmtVec(r.route2New, 3)}`,
-                        `① B(M⁻¹v) = ${fmtVec(r.route1New, 3)}; ② M⁻¹(Av) = ${fmtVec(r.route2New, 3)}`,
-                      )
-                    ) : "—"}
-                  </td>
-                  <td className={styles.note}>
-                    {r.dependent
-                      ? tr("M 不可逆，坐标变换不成立", "M is singular; the coordinate change fails")
-                      : r.match
-                        ? (
-                            <>
-                              {tr(
-                                `M⁻¹v = ${fmtVec(r.vNew!)}, Av = ${fmtVec(r.Av)}；两路一致`,
-                                `M⁻¹v = ${fmtVec(r.vNew!)}, Av = ${fmtVec(r.Av)}; both routes agree`,
-                              )}
-                              <b className={styles.ok}> ✓</b>
-                            </>
-                          )
-                        : tr("两路结果不一致", "The routes disagree")}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <div className={styles.formulaStrip}>
+            <span>A = <Matrix2 m={SIMILARITY_A} label={fmtMatrix(SIMILARITY_A)} /></span>
+            <span>M = <Matrix2 m={r.M} label={fmtMatrix(r.M)} /></span>
+            {r.B && r.route1New ? (
+              <>
+                <span>B = M⁻¹AM = <Matrix2 m={r.B} label={fmtMatrix(r.B)} /></span>
+                <span className={styles.ok}>B(M⁻¹v) = M⁻¹(Av) = {fmtVec(r.route1New)} {r.match && "✓"}</span>
+              </>
+            ) : (
+              <span className={styles.warn}>det M = 0 · {tr("共线，不构成基", "Collinear, no basis")}</span>
+            )}
           </div>
         </div>
       </div>

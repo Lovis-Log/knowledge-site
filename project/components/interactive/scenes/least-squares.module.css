@@ -23,7 +23,7 @@
   height: auto;
   touch-action: pan-y pinch-zoom;
   user-select: none;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .svg text {
@@ -76,9 +76,8 @@
 }
 
 .halo {
-  fill: var(--accent-soft);
-  stroke: var(--accent-ink);
-  stroke-width: 1px;
+  fill: var(--gold);
+  stroke: none;
   opacity: 0;
   transition: opacity 0.16s var(--ease);
   pointer-events: none;
@@ -86,8 +85,13 @@
 
 @media (hover: hover) and (pointer: fine) {
   .handle:hover .halo {
-    opacity: 1;
+    opacity: 0.3;
   }
+}
+
+.ring {
+  fill: var(--page-sheet);
+  pointer-events: none;
 }
 
 .legend {
@@ -149,16 +153,9 @@
   transform: rotate(45deg);
 }
 
-.hint {
-  margin: 4px 0 0;
-  font-size: 0.8125rem;
-  line-height: 1.55;
-  color: var(--muted);
-}
-
 .side {
   display: grid;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
 }
 
@@ -200,8 +197,8 @@
 
 .readout {
   display: grid;
-  gap: 6px;
-  padding-top: 8px;
+  gap: 7px;
+  padding-top: 10px;
   border-top: 1px solid var(--rule);
   font-size: 1rem;
   line-height: 1.55;
@@ -283,7 +280,6 @@
   }
 
   .legend,
-  .hint,
   .controlLabel,
   .controlValue,
   .row dt,
@@ -305,7 +301,6 @@
 
 @media (max-width: 640px) {
   .legend,
-  .hint,
   .controlLabel,
   .controlValue,
   .row dt,

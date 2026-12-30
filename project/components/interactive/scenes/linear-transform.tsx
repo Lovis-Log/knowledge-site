@@ -5,6 +5,7 @@ import { UiText } from "@/components/ui-text";
 import {
   clamp,
   createCanvasLoop,
+  drawCanvasHandle,
   type CanvasDrawFrame,
   type CanvasLoopHandle,
 } from "@/lib/motion";
@@ -241,20 +242,20 @@ export function LinearTransformScene({ sceneId, sceneContext }: SceneComponentPr
       drawArrow(ctx, ox, oy, ix, iy, P.green, 2.6);
       drawArrow(ctx, ox, oy, jx, jy, P.danger, 2.6);
 
-      // Draggable handle rings
+      // Draggable handles (sleek LovisMind V2 ring-dot style)
       const drawHandle = (px: number, py: number, color: string, label: string, active: boolean) => {
+        drawCanvasHandle(ctx, px, py, P, {
+          active: active ? 1 : 0,
+          color,
+          stroke: P.isDark ? P.paper : P.ink,
+          radius: 4.8,
+        });
         ctx.save();
-        ctx.beginPath();
-        ctx.arc(px, py, active ? 10 : 7.5, 0, Math.PI * 2);
-        ctx.fillStyle = P.pageSheet;
-        ctx.globalAlpha = 0.85;
-        ctx.fill();
-        ctx.globalAlpha = 1;
-        ctx.strokeStyle = color;
-        ctx.lineWidth = active ? 2.5 : 2;
-        ctx.stroke();
-
         ctx.font = "700 11.5px ui-monospace, monospace";
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = P.pageSheet;
+        ctx.lineJoin = "round";
+        ctx.strokeText(label, px + 11, py - 8);
         ctx.fillStyle = color;
         ctx.fillText(label, px + 11, py - 8);
         ctx.restore();
