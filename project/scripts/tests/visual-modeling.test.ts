@@ -736,6 +736,15 @@ test("chapters: server-rendered static layer carries the snapshot table and capt
     const snapshot = modelingSnapshot(target.scene, context, target.lang)!;
     const still = scene.querySelector(".study-still");
     assert.ok(still, `${target.file}: static first frame`);
+    // textContent concatenates the MathML numerator and denominator. Decode
+    // their order before comparing the complete title, takeaway and each cell.
+    for (const fraction of still.querySelectorAll("mfrac")) {
+      assert.equal(fraction.children.length, 2);
+      const [numerator, denominator] = fraction.children;
+      assert.match(numerator.textContent, /^(?:\d+|t)$/);
+      assert.match(denominator.textContent, /^[1-9]\d*$/);
+      fraction.replaceWith(numerator.textContent + "/" + denominator.textContent);
+    }
     assert.ok(still!.textContent?.includes(snapshot.title), `${target.file}: static title`);
     assert.ok(still!.textContent?.includes(snapshot.takeaway), `${target.file}: static takeaway`);
     const rows = still!.querySelectorAll("table tr");
