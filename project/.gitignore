@@ -30,3 +30,5 @@ content/published/
 .backend-build/
 .dev.vars*
 backend/env.d.ts
+**/__pycache__/
+*.py[cod]
