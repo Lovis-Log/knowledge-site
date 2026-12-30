@@ -126,13 +126,23 @@ test("email signup and reset require valid purpose-bound codes, and reset revoke
   assert.equal(await db.prepare("SELECT id FROM email_challenges WHERE user_id=?").bind(me.user.id).first(), null);
 });
 
-test("an old account can bind in settings, retains its ID, and must sign in again by email", async () => {
+test("unbound legacy accounts must bind before accessing private routes and retain their ID after email sign-in", async () => {
   const reader = client();
   assert.equal((await reader.post("/api/auth/login", { username: "old_reader", password })).status, 200);
   const library = await reader.get("/library/", "text/html");
   assert.equal(library.status, 303);
   assert.equal(library.headers.get("Location"), "/settings/");
-  assert.equal((await reader.get("/api/content/catalog")).status, 403);
+  for (const path of [
+    "/api/favorites", "/api/favorites/status", "/api/favorite-cards", "/api/reading-state",
+    "/api/reading-annotations/all", "/api/reading-annotations", "/api/guestbook", "/api/submissions",
+    "/api/admin/submissions", "/api/admin/guestbook", "/api/content/catalog", "/api/chapter-bootstrap", "/api/question",
+  ]) {
+    const response = await reader.get(path);
+    assert.equal(response.status, 403, path);
+    assert.equal((await response.json() as { code: string }).code, "EMAIL_REQUIRED", path);
+  }
+  assert.equal((await reader.get("/api/auth/me")).status, 200);
+  assert.equal((await reader.get("/api/account/settings")).status, 200);
   assert.equal((await reader.get("/settings/", "text/html")).status, 200);
   const email = "existing@example.com";
   const code = await codeFor("bind", email, "old-id");

@@ -73,12 +73,17 @@ test("D-06: AGENTS.md stays under 10 KB and all governance doc relative links an
   const docs = [
     join(REPO_ROOT, "AGENTS.md"),
     join(REPO_ROOT, "README.md"),
+    join(PROJECT_DIR, "AGENTS.md"),
     join(KNOWLEDGE_SITE, "README.md"),
     join(PROJECT_DIR, "README.md"),
     join(PROJECT_DIR, "RELEASING.md"),
     join(PROJECT_DIR, "backend", "README.md"),
     join(PROJECT_DIR, "docs", "defect-ledger.md"),
-  ].filter(existsSync);
+    join(PROJECT_DIR, "components", "interactive", "README.md"),
+  ];
+  for (const doc of docs) {
+    assert.ok(existsSync(doc), `Missing governance doc: ${relative(REPO_ROOT, doc)}`);
+  }
 
   const headingCache = new Map<string, Set<string>>();
   const headingsOf = (filePath: string) => {
@@ -151,6 +156,10 @@ test("D-02: All new or modified teaching SVGs outside unchanged svg-legacy-allow
   const allowlist = new Set(parsed.files.map((p) => p.replaceAll("\\", "/")));
   const hashes = parsed.hashes ?? {};
   assert.ok(allowlist.size > 0, "Expected legacy SVG entries in allowlist");
+  assert.equal(Object.keys(hashes).length, allowlist.size, "svg-legacy-allowlist.json hashes must cover every allowlisted file");
+  for (const rel of allowlist) {
+    assert.ok(hashes[rel], `Missing D-02 allowlist hash for ${rel}`);
+  }
 
   const publicDir = join(PROJECT_DIR, "public");
   const svgs = [
@@ -161,17 +170,20 @@ test("D-02: All new or modified teaching SVGs outside unchanged svg-legacy-allow
     const rel = relative(publicDir, file).replaceAll("\\", "/");
     if (!allowlist.has(rel)) return true;
     const expectedHash = hashes[rel];
-    if (!expectedHash) return false;
-    const actualHash = createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 16);
+    if (!expectedHash) return true;
+    const normalized = readFileSync(file, "utf8").replaceAll("\r\n", "\n");
+    const actualHash = createHash("sha256").update(normalized, "utf8").digest("hex").slice(0, 16);
     return actualHash !== expectedHash;
   });
   if (toAudit.length > 0) {
     const checker = join(PROJECT_DIR, "scripts", "check-svg-math-layout.py");
     assert.ok(existsSync(checker), "Missing scripts/check-svg-math-layout.py");
-    execFileSync("python", ["-X", "utf8", checker, "--new-spec", "--files", ...toAudit], {
-      cwd: REPO_ROOT,
-      stdio: "pipe",
-    });
+    for (let i = 0; i < toAudit.length; i += 40) {
+      execFileSync("python", ["-X", "utf8", checker, "--new-spec", "--files", ...toAudit.slice(i, i + 40)], {
+        cwd: REPO_ROOT,
+        stdio: "pipe",
+      });
+    }
   }
 });
 
@@ -316,7 +328,17 @@ test("D-10: Interactive diagram reading guides stay concise and V2 interactive v
 
 // D-11: Brand custom cursors cover sliders, drag handles, and custom search clear buttons without OS cursor leaks.
 test("D-11: Brand custom cursors cover range sliders, interactive handles, and all search inputs", () => {
-  for (const file of ["cursor-arrow.svg", "cursor-ring.svg", "cursor-text.svg", "cursor-grab.svg", "cursor-grabbing.svg"]) {
+  for (const file of [
+    "cursor-arrow.svg",
+    "cursor-ring.svg",
+    "cursor-text.svg",
+    "cursor-grab.svg",
+    "cursor-grabbing.svg",
+    "cursor-resize-ew.svg",
+    "cursor-resize-ns.svg",
+    "cursor-resize-nesw.svg",
+    "cursor-resize-nwse.svg",
+  ]) {
     const full = join(PROJECT_DIR, "public", "brand", file);
     assert.ok(existsSync(full), `Missing brand cursor SVG: ${file}`);
     assert.match(readFileSync(full, "utf8"), /<svg\b[^>]*viewBox=/, `Invalid SVG: ${file}`);
@@ -356,4 +378,27 @@ test("D-11: Brand custom cursors cover range sliders, interactive handles, and a
     }
   }
   assert.deepEqual(cursorLeaks, [], `D-11 interactive cursor leaks:\n${cursorLeaks.join("\n")}`);
+});
+
+// D-12: Release pipeline guardrails: pre-push hook, GitHub Actions CI, and root whitelist.
+test("D-12: Pre-push hook blocks direct main pushes, CI runs release:check, and root .gitignore whitelists pipeline files", () => {
+  const hookPath = join(REPO_ROOT, ".githooks", "pre-push");
+  assert.ok(existsSync(hookPath), "Missing .githooks/pre-push");
+  const hook = readFileSync(hookPath, "utf8");
+  assert.equal(hook.includes("\r"), false, ".githooks/pre-push must use LF line endings");
+  assert.match(hook, /^#!\/bin\/sh/, ".githooks/pre-push must be POSIX sh");
+  assert.match(hook, /refs\/heads\/main/);
+  assert.match(hook, /LOVISMIND_RELEASE_PIPELINE/);
+
+  const ciPath = join(REPO_ROOT, ".github", "workflows", "ci.yml");
+  assert.ok(existsSync(ciPath), "Missing .github/workflows/ci.yml");
+  const ci = readFileSync(ciPath, "utf8");
+  assert.equal(ci.includes("\r"), false, ".github/workflows/ci.yml must use LF line endings");
+  assert.match(ci, /npm run release:check/);
+
+  const gitignore = readFileSync(join(REPO_ROOT, ".gitignore"), "utf8");
+  const gitignoreLines = gitignore.split(/\r?\n/);
+  for (const entry of ["!/.gitattributes", "!/.githooks/", "!/.github/"]) {
+    assert.ok(gitignoreLines.includes(entry), `Root .gitignore must whitelist ${entry}`);
+  }
 });

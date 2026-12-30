@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 import matter from "gray-matter";
@@ -8,7 +8,7 @@ import { englishText } from "../lib/ui-language.ts";
 import { bookEnglish, taxonomyEnglish } from "../lib/content-translations.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const content = join(root, "..", "Knowledge Site");
+const content = process.env.KNOWLEDGE_SITE_DIR ? resolve(process.env.KNOWLEDGE_SITE_DIR) : join(root, "..", "Knowledge Site");
 const layout = await readFile(join(root, "app/layout.tsx"), "utf8");
 const bootstrap = layout.match(/const bootstrap = `([^`]+)`;/)?.[1];
 const themeBootstrap = layout.match(/const themeBootstrap = `([^`]+)`;/)?.[1];

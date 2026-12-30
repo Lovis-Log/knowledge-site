@@ -1,6 +1,9 @@
 # 仓库白名单：只跟踪代码与成稿笔记
 /*
 !/.gitignore
+!/.gitattributes
+!/.githooks/
+!/.github/
 !/README.md
 !/AGENTS.md
 !/project/

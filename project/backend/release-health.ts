@@ -14,15 +14,21 @@ const verifySchema = `
   FROM ${requiredTables.join(" CROSS JOIN ")} WHERE 0
 `;
 
-export async function releaseReady(db: D1DatabaseSession, version: string, emailAuth = false): Promise<boolean> {
+export async function releaseReady(db: D1DatabaseSession, version: string, emailAuth = false, expectedEntries = 0) {
   try {
-    const [catalog] = await db.batch<{ ready: number }>([
-      db.prepare("SELECT json_valid(json) AS ready FROM content_entries WHERE version_id=? AND key='catalog'").bind(version),
+    const [catalog, counts] = await db.batch<{ ready: number; total: number; chapters: number; valid: number }>([
+      db.prepare(`SELECT CASE WHEN json_valid(json) THEN json_type(json)='object' AND json(json)<>'{}' ELSE 0 END AS ready
+        FROM content_entries WHERE version_id=? AND key='catalog'`).bind(version),
+      db.prepare(`SELECT count(*) AS total, sum(CASE WHEN key LIKE 'chapters/%' THEN 1 ELSE 0 END) AS chapters,
+        sum(json_valid(json)) AS valid FROM content_entries WHERE version_id=?`).bind(version),
       db.prepare(verifySchema),
       ...(emailAuth ? [db.prepare("SELECT users.email, email_challenges.code_hash FROM users CROSS JOIN email_challenges WHERE 0")] : []),
     ]);
-    return catalog.results[0]?.ready === 1;
+    const { total, chapters, valid } = counts.results[0];
+    const ready = catalog.results[0]?.ready === 1 && chapters >= 1 && total >= 1
+      && valid === total && total >= expectedEntries;
+    return { ready, entries: total, expectedEntries };
   } catch {
-    return false;
+    return { ready: false, entries: 0, expectedEntries };
   }
 }

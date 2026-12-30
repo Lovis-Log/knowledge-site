@@ -6,13 +6,27 @@ import { execFileSync } from "node:child_process";
 import { exportContent } from "./export-content";
 import { bookTitle } from "../lib/book-titles";
 import { preloadChapterFonts } from "./chapter-fonts";
+import type { ReadingImages } from "../components/zoom-image";
+import { PREVIEW_FILE_PATTERN, PREVIEW_MANIFEST_PATH, PREVIEW_OUTPUT_DIR, PREVIEW_URL_PREFIX } from "./reading-images-cache";
 
-const { version, books } = await exportContent();
-const previews = await readFile(".backend-build/reading-images.json", "utf8");
-const names = new Set(previews.match(/[a-f0-9]{24}\.webp/g));
+const { version, books, entriesCount } = await exportContent();
+const previews = await readFile(PREVIEW_MANIFEST_PATH, "utf8");
+const pages = JSON.parse(previews) as Record<string, ReadingImages>;
+const names = new Set<string>();
+for (const page of Object.values(pages)) {
+  for (const { srcSet } of Object.values(page)) {
+    for (const candidate of srcSet?.split(",") ?? []) {
+      const [url] = candidate.trim().split(/\s+/);
+      if (!url.startsWith(PREVIEW_URL_PREFIX)) continue; // Original image candidate.
+      const name = url.slice(PREVIEW_URL_PREFIX.length);
+      if (!PREVIEW_FILE_PATTERN.test(name)) throw new Error("Invalid reading preview path");
+      names.add(name);
+    }
+  }
+}
 await mkdir("out/images/reading-previews", { recursive: true });
 await Promise.all([...names].map(name =>
-  copyFile(".backend-build/reading-previews/" + name, "out/images/reading-previews/" + name)));
+  copyFile(join(PREVIEW_OUTPUT_DIR, name), "out/images/reading-previews/" + name)));
 const commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
 
 const titles: Record<string, { zh: string; en: string }> = {};
@@ -56,7 +70,7 @@ for (const [href, title] of Object.entries(titles)) {
     titles[href.replace('/books/agent-engineering/', '/books/image-generation-workflows/')] = title;
 }
 await build({
-  define: { FAVORITE_TITLES: JSON.stringify(titles), READING_CHAPTER_BUCKETS: JSON.stringify(chapterBuckets), RSC_PATHS: JSON.stringify(rscPaths), CONTENT_VERSION: JSON.stringify(version), RELEASE_COMMIT: JSON.stringify(commit) },
+  define: { FAVORITE_TITLES: JSON.stringify(titles), READING_CHAPTER_BUCKETS: JSON.stringify(chapterBuckets), RSC_PATHS: JSON.stringify(rscPaths), CONTENT_VERSION: JSON.stringify(version), EXPECTED_CONTENT_ENTRIES: JSON.stringify(entriesCount), RELEASE_COMMIT: JSON.stringify(commit) },
   entryPoints: ["backend/index.ts"],
   outfile: "out/_worker.js",
   bundle: true,

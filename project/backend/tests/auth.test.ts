@@ -144,10 +144,12 @@ before(async () => {
       .bind(JSON.stringify({ body: "PRIVATE_CHAPTER_SENTINEL" })),
     db.prepare("INSERT INTO content_current VALUES(1,'test')"),
   ]);
-  const { version } = JSON.parse(await readFile(".backend-build/content-manifest.json", "utf8"));
+  const { version, entries } = JSON.parse(await readFile(".backend-build/content-manifest.json", "utf8"));
   await db.batch([
     db.prepare("INSERT INTO content_versions VALUES(?,unixepoch())").bind(version),
     db.prepare("INSERT INTO content_entries SELECT ?,key,json FROM content_entries WHERE version_id='test'").bind(version),
+    db.prepare(`WITH RECURSIVE filler(n) AS (SELECT 3 UNION ALL SELECT n+1 FROM filler WHERE n<?)
+      INSERT INTO content_entries SELECT ?, 'chapters/filler/'||n, '{}' FROM filler WHERE n<=?`).bind(entries, version, entries),
     db.prepare("UPDATE content_entries SET json='{}' WHERE version_id='test'"),
   ]);
 });

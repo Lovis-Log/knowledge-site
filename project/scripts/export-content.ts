@@ -68,7 +68,7 @@ export async function exportContent() {
   console.log(
     `Prepared ${books.length} books and ${chapterCount} chapters, version ${version}. No content is written to out/.`,
   );
-  return { version, books };
+  return { version, books, entriesCount: entries.length };
 }
 if (process.argv[1]?.replaceAll("\\", "/").endsWith("/export-content.ts"))
   await exportContent();

@@ -41,6 +41,7 @@ const fixtureTitles: Record<string, { zh: string; en: string }> = {
   },
 };
 
+const { entries } = JSON.parse(await readFile(".backend-build/content-manifest.json", "utf8"));
 let workerCode = "";
 
 before(async () => {
@@ -57,6 +58,7 @@ before(async () => {
       READING_CHAPTER_BUCKETS: JSON.stringify({}),
       RSC_PATHS: JSON.stringify({}),
       CONTENT_VERSION: JSON.stringify(testContentVersion),
+      EXPECTED_CONTENT_ENTRIES: JSON.stringify(entries),
       RELEASE_COMMIT: JSON.stringify(testCommit),
     },
   });
@@ -100,7 +102,9 @@ async function fixture(bindings: Record<string, string> = {}) {
   }
   await db.batch([
     db.prepare("INSERT INTO content_versions VALUES(?,unixepoch())").bind(testContentVersion),
-    db.prepare("INSERT INTO content_entries VALUES(?,'catalog','{}')").bind(testContentVersion),
+    db.prepare(`INSERT INTO content_entries VALUES(?,'catalog','{"books":[]}')`).bind(testContentVersion),
+    db.prepare(`WITH RECURSIVE filler(n) AS (SELECT 2 UNION ALL SELECT n+1 FROM filler WHERE n<?)
+      INSERT INTO content_entries SELECT ?, 'chapters/filler/'||n, '{}' FROM filler`).bind(entries, testContentVersion),
     db.prepare("INSERT INTO content_current VALUES(1,?)").bind(testContentVersion),
   ]);
 

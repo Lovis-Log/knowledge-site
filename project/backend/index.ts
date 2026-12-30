@@ -35,6 +35,7 @@ type AppEnv = Env & {
 };
 declare const RSC_PATHS: Record<string, string>;
 declare const CONTENT_VERSION: string;
+declare const EXPECTED_CONTENT_ENTRIES: number;
 declare const RELEASE_COMMIT: string;
 
 function publicAssetCacheControl(path: string) {
@@ -533,8 +534,8 @@ function favoriteTarget(book: unknown, chapter: unknown) {
   return { book, chapter };
 }
 
-async function favoritesApi(request: Request, db: DB, path: string) {
-  const user = await requireUser(request, db);
+async function favoritesApi(request: Request, db: DB, path: string, emailAuth: boolean) {
+  const user = await requireUser(request, db, false, emailAuth);
   await migrateChapterMoves(db, user.id);
   const method = request.method;
   const query = new URL(request.url).searchParams;
@@ -671,8 +672,8 @@ async function chapterBootstrapApi(request: Request, db: DB, emailAuth: boolean)
   );
 }
 
-async function favoriteCardsApi(request: Request, db: DB) {
-  const user = await requireUser(request, db);
+async function favoriteCardsApi(request: Request, db: DB, emailAuth: boolean) {
+  const user = await requireUser(request, db, false, emailAuth);
   const method = request.method;
   const query = new URL(request.url).searchParams;
 
@@ -762,9 +763,9 @@ function guestbookItem(row: GuestbookRow, viewerId: string): GuestbookItem {
     replies: [],
   };
 }
-async function guestbookApi(request: Request, db: DB, path: string) {
+async function guestbookApi(request: Request, db: DB, path: string, emailAuth: boolean) {
   const moderation = path === "/api/admin/guestbook";
-  const user = await requireUser(request, db, moderation);
+  const user = await requireUser(request, db, moderation, emailAuth);
   const method = request.method;
   if (method === "GET") {
     const before = Number(new URL(request.url).searchParams.get("before") ?? Number.MAX_SAFE_INTEGER);
@@ -872,8 +873,8 @@ function submissionTitle(message: string, url: string, source: string) {
     return base;
 }
 
-async function submissionsApi(request: Request, db: DB, path: string) {
-    const admin = path === '/api/admin/submissions', user = await requireUser(request, db, admin);
+async function submissionsApi(request: Request, db: DB, path: string, emailAuth: boolean) {
+    const admin = path === '/api/admin/submissions', user = await requireUser(request, db, admin, emailAuth);
     if (request.method === 'GET') {
         const params = new URL(request.url).searchParams;
         if (!admin && params.has('account') && params.get('account') !== user.id)
@@ -1194,9 +1195,9 @@ async function api(request: Request, db: DB, path: string, env: AppEnv, ctx: Exe
   if (!["GET", "HEAD"].includes(method)) csrf(request);
   if (method === "POST" && emailAuth && path === "/api/auth/email-code")
     return sendEmailCode(request, db, env, ctx, await body(request));
-  if (path === "/api/submissions" || path === "/api/admin/submissions") return submissionsApi(request,db,path);
+  if (path === "/api/submissions" || path === "/api/admin/submissions") return submissionsApi(request, db, path, emailAuth);
   if (path === "/api/reading-state") {
-    const user = await requireUser(request, db);
+    const user = await requireUser(request, db, false, emailAuth);
     const query = new URL(request.url).searchParams;
     if (method === "GET") {
       if (query.get("history") === "1") {
@@ -1257,7 +1258,7 @@ async function api(request: Request, db: DB, path: string, env: AppEnv, ctx: Exe
     fail(405, "METHOD_NOT_ALLOWED", "不支持此操作 / Method not allowed");
   }
   if (path === "/api/reading-annotations/all" && method === "GET") {
-    const user = await requireUser(request, db);
+    const user = await requireUser(request, db, false, emailAuth);
     const before = Number(new URL(request.url).searchParams.get("before") ?? Number.MAX_SAFE_INTEGER);
     if (!Number.isSafeInteger(before) || before <= 0)
       fail(400, "INVALID_CURSOR", "分页参数无效 / Invalid cursor");
@@ -1272,7 +1273,7 @@ async function api(request: Request, db: DB, path: string, env: AppEnv, ctx: Exe
     return json({ account: user.id, next, items });
   }
   if (path === "/api/reading-annotations") {
-    const user = await requireUser(request, db);
+    const user = await requireUser(request, db, false, emailAuth);
     const query = new URL(request.url).searchParams;
     if (method === "GET") {
       const requested = favoriteTarget(query.get("book"), query.get("chapter") ?? "");
@@ -1301,14 +1302,14 @@ async function api(request: Request, db: DB, path: string, env: AppEnv, ctx: Exe
   }
   if (path.startsWith("/api/account/")) return accountApi(request,db,path,env);
   if (path === "/api/guestbook" || path === "/api/admin/guestbook")
-    return guestbookApi(request, db, path);
+    return guestbookApi(request, db, path, emailAuth);
   if (path === "/api/chapter-bootstrap" && method === "GET")
     return chapterBootstrapApi(request, db, emailAuth);
   if (path === "/api/favorites" || path === "/api/favorites/status")
-    return favoritesApi(request, db, path);
+    return favoritesApi(request, db, path, emailAuth);
   if (path === "/api/question" && request.method === "GET") return questionApi(request, db, emailAuth);
   if (path === "/api/favorite-cards")
-    return favoriteCardsApi(request, db);
+    return favoriteCardsApi(request, db, emailAuth);
   const ip = request.headers.get("CF-Connecting-IP") ?? "local";
   if (method === "POST" && path === "/api/auth/register") {
     if (emailAuth) return registerWithEmail(request, db, env, await body(request));
@@ -1873,8 +1874,8 @@ export default {
         /^\/(?:covers|images|course-materials)\/.*\.(?:webp|png|jpe?g|svg|gif|avif)$/i.test(path);
       const db = env.DB.withSession(protectedMedia ? "first-unconstrained" : "first-primary");
       if (path === "/api/release" && ["GET", "HEAD"].includes(request.method)) {
-        const ready = await releaseReady(db, CONTENT_VERSION, env.AUTH_MODE === "email");
-        return json({ commit: RELEASE_COMMIT, contentVersion: CONTENT_VERSION, ready }, ready ? 200 : 503);
+        const health = await releaseReady(db, CONTENT_VERSION, env.AUTH_MODE === "email", EXPECTED_CONTENT_ENTRIES);
+        return json({ commit: RELEASE_COMMIT, contentVersion: CONTENT_VERSION, ...health }, health.ready ? 200 : 503);
       }
       if (path.startsWith("/api/")) return await api(request, db, path, env, ctx);
       if (!["GET", "HEAD"].includes(request.method))

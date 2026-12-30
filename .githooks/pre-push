@@ -1,0 +1,14 @@
+#!/bin/sh
+# Block direct pushes to main so every release stages the D1 content version,
+# runs auth tests, and passes release guardrails via `cd project && npm run release`.
+status=0
+while read local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ] && [ "${LOVISMIND_RELEASE_PIPELINE:-}" != "1" ] && [ "${LOVISMIND_ALLOW_DIRECT_MAIN_PUSH:-}" != "1" ]; then
+    echo "ERROR: Direct push to main is blocked; it bypasses D1 content staging, auth tests, and release guardrails." >&2
+    echo "错误：禁止直接推送到 main，直推会绕过 D1 内容版本暂存、鉴权测试与发布门禁。" >&2
+    echo "请运行: cd project && npm run release" >&2
+    echo "Only for a verified emergency: LOVISMIND_ALLOW_DIRECT_MAIN_PUSH=1 git push ..." >&2
+    status=1
+  fi
+done
+exit "$status"
