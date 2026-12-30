@@ -66,15 +66,20 @@ function query<T>(sql: string): T[] {
   return result.flatMap((part) => part.results);
 }
 
-async function getRelease(url: string, attempts = 1): Promise<Release | undefined> {
+async function getRelease(url: string, attempts = 1, expectedCommit?: string): Promise<Release | undefined> {
+  let latest: Release | undefined;
   for (let attempt = 1; attempt <= attempts; attempt++) {
     try {
       const response = await fetch(`${url}/api/release?retention=${Date.now()}`, { cache: "no-store", redirect: "manual", signal: AbortSignal.timeout(8000) });
       const release = await response.json() as Release;
-      if (response.ok && release.ready === true && /^[0-9a-f]{40}$/.test(release.commit) && releaseId.test(release.contentVersion)) return release;
+      if (response.ok && release.ready === true && /^[0-9a-f]{40}$/.test(release.commit) && releaseId.test(release.contentVersion)) {
+        latest = release;
+        if (!expectedCommit || release.commit === expectedCommit) return release;
+      }
     } catch { /* Historical deployments or fresh edge transitions may transiently fail. */ }
-    if (attempt < attempts) await new Promise((resolve) => setTimeout(resolve, 1500));
+    if (attempt < attempts) await new Promise((resolve) => setTimeout(resolve, 2500));
   }
+  return latest;
 }
 
 function inventory() {
@@ -110,7 +115,7 @@ export function assertAbandonedDeployment(deployments: Deployment[], live: Relea
 }
 
 async function assertActive(live: Release, recover = false, expectedRemote?: string) {
-  const deployed = await getRelease(activeConfig.liveUrl, 3);
+  const deployed = await getRelease(activeConfig.liveUrl, 6, live.commit);
   if (deployed?.commit !== live.commit || deployed.contentVersion !== live.contentVersion)
     throw new Error("Active deployment changed or is unhealthy; verify the release before pruning");
   if (activeConfig.env !== "production") return;
@@ -244,7 +249,8 @@ function* versionRows(version: Version) {
 }
 
 async function prepare(previousUrl?: string, recover = false) {
-  const live = await getRelease(activeConfig.liveUrl, 3);
+  const expectedCommit = process.env.LOVISMIND_RELEASE_COMMIT;
+  const live = await getRelease(activeConfig.liveUrl, expectedCommit ? 6 : 3, expectedCommit);
   if (!live) throw new Error(`Could not verify the active ${activeConfig.env} release`);
   const abandonedCommit = await assertActive(live, recover);
   const all = inventory();

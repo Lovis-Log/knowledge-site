@@ -2,7 +2,7 @@
 
 公开首页提供登录与注册入口。书库、章节正文、导航数据和站内附件由 Pages Worker 校验登录会话。公开源码及历史公开部署遵循各自的访问设置。
 
-密码规则为 6–128 个字符。降低哈希参数后，预览登录 CPU 样本为 4–8ms。新旧哈希迁移与实测结果见 [哈希计算降档记录](hash-cost-update.md)。
+密码规则为 6–128 个字符。降低哈希参数后，预览登录 CPU 样本为 4–8ms。历史哈希迁移与实测记录见 [哈希计算降档记录](../docs/archive/hash-cost-update.md)。
 
 ## 邮箱认证
 
@@ -75,14 +75,16 @@ CPU 优化：重复用户名注册会在执行 scrypt 前返回，最终仍依�
 
 | API | 作用 |
 | --- | --- |
-| `GET /api/release` | 公开返回构建提交、内容版本与就绪状态，无正文或账号数据 |
+| `GET /api/release` | 公开返回构建提交、内容版本、就绪状态与条目数（`entries`/`expectedEntries`），无正文或账号数据 |
 | `GET /api/auth/csrf` | 返回令牌并设置配套 HttpOnly Cookie |
-| `POST /api/auth/register` | 用户名、密码、确认密码、申请理由及可选邀请码；昵称可选，默认使用用户名 |
-| `POST /api/auth/login` | 验证密码后才披露 pending/rejected/disabled 状态 |
+| `POST /api/auth/email-code` | `AUTH_MODE=email` 下发送 6 位邮箱验证码（`purpose`: `register`、`reset` 或兼容 `bind`），统一返回 202 |
+| `POST /api/auth/register` | 现行 `AUTH_MODE=email` 接收 `email`、`username`、`code`、`password`、`confirmPassword`（历史邀请码模式接收用户名、密码、申请理由及可选邀请码） |
+| `POST /api/auth/login` | 现行邮箱密码登录（验证密码后才披露 pending/rejected/disabled 状态） |
 | `POST /api/auth/logout` | 撤销当前会话 |
 | `GET /api/auth/me` | 当前账号；匿名返回 user:null |
-| `POST /api/auth/reset-password` | 兑换 token、password、confirmPassword |
+| `POST /api/auth/reset-password` | 现行使用邮箱验证码重置密码（历史模式兑换一次性 token） |
 | `GET /api/account/settings` | 当前账号与功能开关；改密、注销仅当环境显式配置 `...=1` 时开启 |
+| `POST /api/account/email` | 后端保留的旧账号绑定邮箱兼容接口（前端不暴露） |
 | `POST /api/account/profile` | username、currentPassword；同步公开昵称并更新历史回复的 @ 指向 |
 | `POST /api/account/password/verify` | currentPassword，验证成功后返回一个绑定当前会话的两分钟一次性凭据 |
 | `POST /api/account/password` | challenge、password、confirmPassword。成功后撤销全部会话 |
@@ -94,12 +96,16 @@ CPU 优化：重复用户名注册会在执行 scrypt 前返回，最终仍依�
 | `PATCH /api/admin/users/:id` | action、note、version；approve/reject/disable/enable |
 | `GET /api/admin/users/:id/reviews` | 最近 100 条审核记录 |
 | `POST /api/admin/users/:id/reset-credential` | 必填身份核实备注，返回一次性凭据 |
-| `GET /api/admin/invites?page=1` | 每页 30 条，管理员可查看 `code:string\|null`；旧码为 null，不返回哈希或密文，禁止缓存 |
-| `POST /api/admin/invites` | maxUses（1–1000）、expiresAt（Unix 秒，至多一年） |
-| `PATCH /api/admin/invites/:id` | action:revoke |
+| `GET /api/admin/invites?page=1` | 历史邀请码模式接口（`AUTH_MODE=email` 下返回 404）；管理员可查看 `code:string\|null` |
+| `POST /api/admin/invites` | 历史邀请码模式接口（`AUTH_MODE=email` 下返回 404） |
+| `PATCH /api/admin/invites/:id` | 历史邀请码模式接口（`AUTH_MODE=email` 下返回 404） |
+| `GET /api/reading-state`、`POST /api/reading-state` | 读写当前账号阅读进度、阅读历史（`history=1`）、清理旧历史与高亮 |
+| `GET /api/reading-annotations`、`POST /api/reading-annotations` | 读写指定章节的私有批注 |
 | `GET /api/reading-annotations/all?before=...` | 当前账号未删除的批注，首次省略 before，按 next 游标继续 |
 | `GET /api/favorites`、`GET /api/favorites/status?book=...&chapter=...` | 当前账号的收藏列表及收藏状态 |
 | `POST /api/favorites` | book、可选 chapter、saved；添加或取消本人收藏 |
+| `GET /api/favorite-cards`、`PUT /api/favorite-cards`、`DELETE /api/favorite-cards` | 读写当前账号的知识卡片与题目收藏 |
+| `GET /api/question?book=...&chapter=...&key=...&account=...` | 读取指定收藏题目的共同题干、本题与解答片段 |
 | `GET /api/guestbook?before=...` | 分页读取可见留言，需已通过账号 |
 | `POST /api/guestbook` | action:publish + message（1–1000 字符），或 action:delete + 本人留言 id |
 | `GET /api/admin/guestbook?before=...`、`POST /api/admin/guestbook` | 管理员查看隐藏留言、执行 hide / restore |
@@ -116,7 +122,7 @@ CSRF 调用示例：先 GET 获取 `{token}` 和 Cookie，再在同源修改请�
 
 正式项目 `lovismind`、生产分支 `main`，预览项目 `lovismind-preview`。两套环境分别绑定生产和预览 D1；Wrangler 顶层 DB 是本地占位，远端必须明确指定环境。
 
-日常发布、预览、检查、版本配套和恢复全部以 [发布与恢复指南](../RELEASING.md) 为准。首次配置才需要迁移、密钥和首管初始化；普通内容或代码发布执行 `npm run release`。沿用现有账户套餐，不自动开通付费；历史 CPU 测量见 [哈希降档记录](hash-cost-update.md)，不作为当前容量保证。
+日常发布、预览、检查、版本配套和恢复全部以 [发布与恢复指南](../RELEASING.md) 为准。首次配置才需要迁移、密钥和首管初始化；普通内容或代码发布执行 `npm run release`。沿用现有账户套餐，不自动开通付费；历史 CPU 测量见 [哈希降档记录](../docs/archive/hash-cost-update.md)，不作为当前容量保证。
 
 ### 邀请码加密密钥与增量迁移
 
@@ -170,4 +176,4 @@ npx wrangler d1 execute DB --local --file scripts/maintenance.sql
 
 ## 搜索、投稿与更新公告
 
-元数据搜索在浏览器内执行；留言板的投稿仅本人及管理员可见。账号设置中改密码和永久注销由环境开关控制（`ACCOUNT_CHANGE_PASSWORD_ENABLED=1` / `ACCOUNT_DELETE_ENABLED=1`），现已在预览和生产环境启用；新环境启用或调整口令算法时仍须先通过预览平台 CPU 测量。内容公告工具、隐私规则、迁移与免费额度验收见 [轻量功能说明](../docs/lightweight-features.md)。
+元数据搜索在浏览器内执行；留言板的投稿仅本人及管理员可见。账号设置中改密码和永久注销由环境开关控制（`ACCOUNT_CHANGE_PASSWORD_ENABLED=1` / `ACCOUNT_DELETE_ENABLED=1`），现已在预览和生产环境启用；新环境启用或调整口令算法时仍须先通过预览平台 CPU 测量。历史上线验收与内容公告维护见 [轻量功能说明（历史归档）](../docs/archive/lightweight-features.md)。

@@ -79,6 +79,7 @@ test("D-06: AGENTS.md stays under 10 KB and all governance doc relative links an
     join(PROJECT_DIR, "RELEASING.md"),
     join(PROJECT_DIR, "backend", "README.md"),
     join(PROJECT_DIR, "docs", "defect-ledger.md"),
+    join(PROJECT_DIR, "docs", "cpp-diagram-template.md"),
     join(PROJECT_DIR, "components", "interactive", "README.md"),
   ];
   for (const doc of docs) {
@@ -99,6 +100,9 @@ test("D-06: AGENTS.md stays under 10 KB and all governance doc relative links an
   for (const doc of docs) {
     const content = readFileSync(doc, "utf8").replace(/```[\s\S]*?```/g, "");
     const relDoc = relative(REPO_ROOT, doc).replaceAll("\\", "/");
+    if (content.includes("LovisMind 下一阶段/")) {
+      broken.push(`${relDoc} -> references untracked vault path "LovisMind 下一阶段/"`);
+    }
     for (const match of content.matchAll(/\[[^\]]+\]\((<[^>]+>|[^)\s]+)\)/g)) {
       const rawTarget = match[1].replace(/^<|>$/g, "");
       if (/^(?:https?:|mailto:|file:|#)/i.test(rawTarget)) continue;

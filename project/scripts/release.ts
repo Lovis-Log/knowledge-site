@@ -193,7 +193,11 @@ async function main() {
       await save("success");
       fastForwardLocalMain(commit);
       console.log(`Production release verified: ${commit}; content ${manifest.version}; record ${recordPath}`);
-      npm("content:retention:prepare", { ...process.env, LOVISMIND_RELEASE_LOCK_HELD: "1" });
+      npm("content:retention:prepare", {
+        ...process.env,
+        LOVISMIND_RELEASE_LOCK_HELD: "1",
+        LOVISMIND_RELEASE_COMMIT: commit,
+      });
     }
   } catch (error) {
     if (record.status === "success") {

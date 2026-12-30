@@ -4,7 +4,7 @@
 
 ## 日常发布
 
-需要 Node.js 24、Git 和已安装的项目依赖。首次运行 `npm ci`；本机已有 GitHub 推送权限和 Wrangler 的 Cloudflare 登录，账号须能读 Pages、读写生产 D1。登录使用 `npx wrangler login`，不在聊天、代码或命令参数中粘贴密钥。脚本使用现有认证，不创建 CI 凭据。
+需要 Node.js 24、Git 和已安装的项目依赖。首次运行 `npm ci` 与 `npm run hooks:install`（启用 `.githooks/pre-push`，拦截绕过发布脚本直接推送 `main`）；本机已有 GitHub 推送权限和 Wrangler 的 Cloudflare 登录，账号须能读 Pages、读写生产 D1。登录使用 `npx wrangler login`，不在聊天、代码或命令参数中粘贴密钥。仓库在 `.github/workflows/ci.yml` 运行 Linux 侧 `npm run release:check`，发布脚本使用现有本机认证，不创建额外 CI 凭据。
 
 先仅提交本任务涉及的文件，再从 `project/` 运行：
 
@@ -29,14 +29,14 @@ npm run release
 2. 生成类型、构建页面与 Worker，运行前后端类型检查、导出边界、界面语言、内容刷新、认证和发布测试。
 3. 核对生产 D1 已应用仓库中的全部迁移，再检查相同版本的条目数和 JSON 完整性。内容完整时跳过导入，否则暂存该内容版本并复核。此时不切换 `content_current`。
 4. 推送 `HEAD:main`，由已有 Cloudflare Pages Git 集成构建。项目 `lovismind`，根目录 `project`，命令 `npm ci && npm run build && npm run verify`，输出 `out`，生产和预览均须 fail closed。
-5. 查询生产构建状态，并轮询 `/api/release`，确认完整提交号、内容版本、目录和运行所需的数据表均已就绪，最多等待 20 分钟。
-6. 更新兼容旧部署的 `content_current` 指针，检查公开页面可用、匿名书库访问跳转到登录页，写入成功记录。
+5. 查询生产构建状态，并轮询 `/api/release`，确认完整提交号、内容版本、非空目录、预期条目数（`entries >= expectedEntries`）与运行所需的数据表均已就绪，最多等待 20 分钟。
+6. 更新兼容旧部署的 `content_current` 指针，检查公开页面可用、首页实图字节一致、匿名书库访问跳转到登录页，写入成功记录；若本地 `main` 未在其他工作树检出且可快进，自动将其快进至已发布提交。
 
 成功前不会报告已上线。脚本的自动验收不代替真实账号的阅读验证；首次变更登录或阅读逻辑后，还需在浏览器检查登录弹窗、书库与代表章节。生产应用验收后，脚本会生成需上传的历史内容备份，随后按下文核对 Drive 并清理。
 
 ## 校内课程发布检查
 
-`deepnotes` 校内课程流程（原 `campus-course-notes`）的交付包括本地课程书与 LovisMind 网站。每批整理验收完成后，使用本节和「日常发布」把同一批内容一次上线。用户明确要求只整理本地或暂缓发布时，保留当前进度。
+`deepnotes` 校内课程流程的交付包括本地课程书与 LovisMind 网站。每批整理验收完成后，使用本节和「日常发布」把同一批内容一次上线。用户明确要求只整理本地或暂缓发布时，保留当前进度。
 
 `npm run verify` 中的 `verify-campus-publication.ts` 会在本地读取内容 API、`app/globals.css` 与 `public/covers/`，结构性地检查课程封面、书壳配色和原始资料入口。它不联网、不登录、不上传，也不能代替 Google Drive 权限核验。发布校内课程时同时遵守以下人工步骤。
 
@@ -73,7 +73,7 @@ npm run content:import -- --remote --env=preview --stage
 npm run deploy:preview
 ```
 
-`content:import` 默认仍会导入后激活，适用于本地初始化；`--stage` 只导入。`deploy:preview` 默认跟随当前 Git 分支部署到 `lovismind-preview`（如需指定特定预览分支，可追加 `-- --branch <分支名>`）。预览 Worker 读取构建绑定的内容，不依赖全局指针。预览验收通过后，再提交并执行正式发布命令。
+`content:import` 指向本地或预览时默认导入后激活（`--stage` 只导入）；指向生产（`--remote --env=production`）时**默认仅暂存不激活指针**（生产指针切换由 `npm run release` 在线上就绪后统一执行，仅极端运维才显式传 `--allow-production-activate`）且拒绝 `KNOWLEDGE_SITE_DIR`。`deploy:preview` 默认跟随当前 Git 分支部署到 `lovismind-preview`（如需指定特定预览分支，可追加 `-- --branch <分支名>`）。预览 Worker 读取构建绑定的内容，不依赖全局指针。预览验收通过后，再提交并执行正式发布命令。
 
 邮箱认证预览先对 `lovismind-auth-preview` 应用 D1 迁移，按[邮箱认证说明](backend/README.md#邮箱认证)给 `lovismind-preview` 的 Preview 环境配置 Secrets，再通过 `npm run deploy:preview -- --branch <预览分支>`（如 `codex/email-auth`）或直接切到目标预览分支后执行 `npm run deploy:preview` 部署。验收覆盖匿名访问书库和内容接口、邮箱注册、密码登录、找回密码、旧账号绑定及管理员登录。预览和生产已分别启用 `AUTH_MODE=email`。新环境首次启用时，单独准备对应的迁移和凭证。日常发布沿用现有配置。
 
@@ -93,7 +93,7 @@ npm run release -- --resume
 
 恢复仍会重建、检查和补齐相同内容，但不重复推送。若 Pages 构建本身失败，先修复原因或在 Pages 重试该提交，再恢复。其他人已经更新 main 时先同步，不能用旧提交继续激活指针。
 
-脚本用 `.backend-build/release.lock` 防止同一工作目录重复运行；若进程被强制终止，确认没有发布进程后才能删除遗留锁。不同电脑发布依靠正常 Git 推送拒绝覆盖、提交号校验和上线前后远端检查；不要同时发布不同版本。
+脚本通过 Git 公共目录锁（`<git-common-dir>/lovismind-release.lock`，跨 worktree 共享；无 Git 时退回 `.backend-build/release.lock`）防止并发发布或与 D1 留存清理冲突；若进程被强制终止，确认没有发布或留存进程后才能删除遗留锁。若暂存新版本后 Pages 构建失败导致 `origin/main` 与线上版本不一致并阻塞下次发布，确认失败构建已终止后可使用 `npm run content:retention -- prepare --recover-abandoned` 与对应 `prune --recover-abandoned` 归档清理未上线的废弃快照。不同电脑发布依靠正常 Git 推送拒绝覆盖、提交号校验和上线前后远端检查；不要同时发布不同版本。
 
 应用回滚与数据库结构回滚是两回事。需要回滚时，在 Pages 选择已验证、带鉴权的历史部署，并核对该内容版本仍在 D1；账号数据和迁移不会随页面回滚。首次启用此流程之前的 Worker 使用全局指针，回滚到这些旧版时还需将指针配套恢复。数据库恢复单独按备份方案执行，禁止回滚到原公开静态站并继续声称需要登录。
 
@@ -106,7 +106,7 @@ npm run release -- --resume
 生产 D1 保留当前内容版及上一个通过健康检查、内容摘要不同的生产版。排除已撤回的版本时，可给 `prepare` 传入已核对的上一版 Pages 部署地址。仅归档发布产生的版本号及对应章节、目录；账号与其他站务数据、独立的受保护内容使用原有存储。
 
 1. 发布脚本验收生产后自动运行 `npm run content:retention -- prepare`。需要单独继续时可运行同一命令。命令打印压缩归档路径、SHA-256、大小和保留版本。待清理的旧版本积压时，发布脚本会在导入新快照前停止，留出处理备份的空间。
-2. 将归档上传到私有 [Lovismind 内容版本备份](https://drive.google.com/drive/folders/19-1W7vkvjwPnRFFP63Pf43KBTDZ6qvF5)。若当前会话未挂载 Google Drive MCP 连接器，优先探测并使用本机已预授权的 `gdrive` CLI（例如先运行 `gdrive account current` 确认账号，再用 `gdrive files upload --parent 19-1W7vkvjwPnRFFP63Pf43KBTDZ6qvF5 <归档路径>` 上传，并通过 `gdrive files info <文件ID>` 回读元数据），不要在未探测本机 `gdrive` CLI 前误报无法上传。由维护者或当前 Agent 回读文件所属文件夹、文件名和大小，并核对云端 SHA-256 或用回读的文件计算 SHA-256。用核对后的值建立本地回执，字段为 `id`、`parent`、`name`、`size`（字节数）和 `sha256`。归档和回执放在被忽略的 `.backend-build/content-backups/`。
+2. 将归档上传到私有 [Lovismind 内容版本备份](https://drive.google.com/drive/folders/19-1W7vkvjwPnRFFP63Pf43KBTDZ6qvF5)。若当前会话未挂载 Google Drive MCP 连接器，优先探测并使用本机已预授权的 `gdrive` CLI（例如先运行 `gdrive auth status` 确认账号，再用 `gdrive mutate upload <归档路径> --parent 19-1W7vkvjwPnRFFP63Pf43KBTDZ6qvF5` 上传，并通过 `gdrive readonly info <文件ID> --json` 回读元数据），不要在未探测本机 `gdrive` CLI 前误报无法上传。由维护者或当前 Agent 回读文件所属文件夹、文件名和大小，并核对云端 SHA-256 或用回读的文件计算 SHA-256。用核对后的值建立本地回执，字段为 `id`、`parent`、`name`、`size`（字节数）和 `sha256`。归档和回执放在被忽略的 `.backend-build/content-backups/`。
 3. 执行 `npm run content:retention -- prune <归档路径> <回执路径>`。清理命令验证归档内容和回执，并在各批次核对生产提交、D1 内容指针及待删版本。上传或核对失败时保留 D1 原数据。完成后核对线上健康检查和保留的上一版。
 
 恢复更老的版本时，从 Drive 下载对应归档并核对摘要。用 `npm run content:retention -- restore <归档路径> <内容版本ID> <输出.sql>` 生成该版本的 D1 导入 SQL，核对目标环境后导入，再验证历史部署的 `/api/release` 和登录阅读流程。恢复命令生成导入文件，旧部署切换仍按上节进行。
@@ -126,4 +126,4 @@ npx wrangler d1 migrations apply DB --remote --env production
 
 ## 搜索、投稿与更新公告
 
-元数据搜索在浏览器内执行；留言板的投稿仅本人及管理员可见。账号设置中改密码和永久注销由环境开关控制，现已在生产启用；新环境启用或调整口令算法时仍须先通过预览平台 CPU 测量。内容公告工具、隐私规则、迁移与免费额度验收见 [轻量功能说明](docs/lightweight-features.md)。
+元数据搜索在浏览器内执行；留言板的投稿仅本人及管理员可见。账号设置中改密码和永久注销由环境开关控制，现已在生产启用；新环境启用或调整口令算法时仍须先通过预览平台 CPU 测量。历史上线验收与内容公告维护说明见 [轻量功能说明（历史归档）](docs/archive/lightweight-features.md)。

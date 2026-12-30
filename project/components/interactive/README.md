@@ -21,7 +21,7 @@
    - Mark `"use client"` and accept `{ sceneId, sceneContext, snapshot, onFirstFrame, onError }: SceneComponentProps`.
    - Render inside `<InteractiveFrame>` (use `inline` + `stageHeight="auto"` for responsive SVG/DOM diagrams).
    - For `<canvas>` scenes, drive via `createCanvasLoop()` from `@/lib/motion` so `draw()` returns `false` once settled and redraws on resize, `data-theme`, and `data-ui-lang`.
-   - Support pointer/touch (`>= 24px` hit radius / `48px` handle diameter, `setPointerCapture`, blank-area `touch-action: pan-y pinch-zoom`, Escape/cancel restore) and keyboard (`tabIndex={0}`, arrow keys, `R` reset).
+   - Support pointer/touch (`r >= 22px` hit radius / `>= 44px` handle diameter, `setPointerCapture`, blank-area `touch-action: pan-y pinch-zoom`, Escape/cancel restore) and keyboard (`tabIndex={0}`, arrow keys, `R` reset).
 4. **Register the scene** in `scene-loaders.ts` and `registry.ts` (unique kebab-case ID, exact allowed `courses`).
 5. **Add SSR first frame & heights**: Add a localized worked snapshot in `lib/scene-snapshots.ts` (or domain builder) and calibrate `lib/scene-heights.ts` in both UI languages so the static first frame, no-JS mode, and print view remain complete.
 6. **Embed in Markdown** with a top-level fenced block:

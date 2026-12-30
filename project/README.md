@@ -7,7 +7,7 @@ LovisMind — 从 Obsidian vault 发布的知识网站。Next.js 预生成页面
 ## 阅读与交流功能
 
 - 书库页顶部提供「最近学习」卡片与固定尺寸的「全部记录」阅读历史弹窗（支持按书筛选、时段分组与手动清理一个月前的历史条目，保留进度与续读位置）；下方为统一单行书库工具栏（分类标签、领域筛选、模糊/子序列搜索与交互式知识图谱切换）。书架使用满版全出血 3D 精装封面，左键点击以 3D 翻页打开双页目录预览弹窗，也可进入独立书目页；校内课程支持「课程目录 / 作业目录 / 试卷目录」分组切换并记住当前分组。
-- 全站四类内容（排除《计算机工程制图》与原文收录篇目）接入模块四学习能力：可收藏的知识卡片（支持块级公式与对比表）、独立题目收藏、整横条可折叠证明/解答/参考答案、23 个按需懒加载的交互式 Canvas 实验画布，以及右侧/移动端一键「展开全部 / 收起全部」图标按钮（锁定视口锚点）。外刊精读自动将 `.translation.md` 注入对应英文段下方的可折叠译文，并将「地道表达」与「术语与黑话补充」拆分为独立知识卡片。
+- 全站四类内容（排除《计算机工程制图》与原文收录篇目）接入模块四学习能力：可收藏的知识卡片（支持块级公式与对比表）、独立题目收藏、整横条可折叠证明/解答/参考答案、47 个按需懒加载的交互式实验画布，以及右侧/移动端一键「展开全部 / 收起全部」图标按钮（锁定视口锚点）。外刊精读自动将 `.translation.md` 注入对应英文段下方的可折叠译文，并将「地道表达」与「术语与黑话补充」拆分为独立知识卡片。
 - 书籍、文章、知识卡片与题目收藏、阅读进度、高亮与私有批注随账号保存在 D1 并跨设备同步；提供独立的「我的收藏」（`/favorites/`）与「我的批注」（`/annotations/`）管理页，均按大类、3D 书封卡片与章节逐级折叠，支持实时搜索、卡片语义底色预热与批注原文数学公式排版还原；桌面批注浮窗支持四边四角直接拖动缩放与键盘缩放。界面语言、正文语言、主题、桌面字号与侧栏目录状态保存在当前浏览器；手机阅读页固定舒适小号正文，顶栏下方提供吸顶单行工具栏与全书可折叠/可搜索底部目录，全站右下角提供全局悬浮回顶按钮。
 - 章节正文与摘要在构建期通过服务端 Markdown / KaTeX / highlight.js 编译直出静态 HTML 与轻量客户端小岛（`components/server-markdown.tsx`），客户端仅加载交互小岛与按需懒加载的批注/卡片渲染器，避免在书库页、阅读页和批注列表首屏引入整套 Markdown 或 CodeMirror 6 运行时。行内分式自动以清晰水平分数线呈现，`\sum`、`\prod`、`\lim` 等带上下标的大运算符保持舒适行距；正文配图支持点击进入灯箱浏览（手机双指缩放、电脑滚轮缩放、点击图片外空白区域退出）。长章节通过静态 `data-long-chapter` 标记启用 CSS `content-visibility: auto` 虚拟化以保持滚动与折叠流畅。
 - 打开章节页时，前端通过单次 `GET /api/chapter-bootstrap` 聚合读取登录态、阅读进度、高亮、收藏状态、收藏卡片、章节批注及 CSRF 令牌，将首屏 6 次 API 往返收敛为 1 次批量 D1 查询；更新日志在切换到「更新日志」标签时通过鉴权接口 `GET /api/content/updates` 按需加载。
@@ -77,7 +77,7 @@ npm run build
 project/
 ├─ app/                     # 路由：/、/library/、/books/[book]/[chapter]/、/favorites/、/annotations/、/guestbook/、/about/、/settings/、认证与管理页
 ├─ components/              # 页头、3D 书封与书架、知识图谱、章节阅读器、批注面板与客户端小岛
-│  └─ interactive/          # 23 个按需懒加载的交互式实验画布及注册表
+│  └─ interactive/          # 47 个按需懒加载的交互式实验画布及注册表
 ├─ content/
 │  ├─ types.ts              # Book / Chapter / Source 类型
 │  └─ index.ts              # 唯一数据接缝（按分类分组、章节查询）
@@ -116,9 +116,10 @@ project/
 - [docs/defect-ledger.md](docs/defect-ledger.md) — 高频复发缺陷台账与自我进化工作流
 - [backend/README.md](backend/README.md) — 账号系统、接口与数据库配置
 - [components/interactive/README.md](components/interactive/README.md) — 交互式实验画布注册与开发说明
-- [plan.md](./plan.md) — 历史静态站实施计划
+- [docs/cpp-diagram-template.md](docs/cpp-diagram-template.md) — C++ 程序状态图模板与验收规范
 - [Knowledge Site/README.md](../Knowledge%20Site/README.md) — 笔记目录、命名与 frontmatter 约定
+- 历史归档快照位于 `docs/archive/`（含早期静态站 [plan.md](docs/archive/plan.md) 与 [lightweight-features.md](docs/archive/lightweight-features.md) 等，仅供追溯）
 
 ## 搜索、投稿与更新公告
 
-元数据搜索在浏览器内执行；投稿弹窗挂载在顶层文档，记录仅本人及管理员可见。账号设置中的改名、改密与永久注销已在预览和生产环境启用（由 `wrangler.jsonc` 环境变量控制）。内容公告工具、隐私规则、迁移与免费额度验收见 [轻量功能说明](docs/lightweight-features.md)。
+元数据搜索在浏览器内执行；投稿弹窗挂载在顶层文档，记录仅本人及管理员可见。账号设置中的改名、改密与永久注销已在预览和生产环境启用（由 `wrangler.jsonc` 环境变量控制）。历史上线验收记录与内容公告操作备忘见 [docs/archive/lightweight-features.md](docs/archive/lightweight-features.md)。
