@@ -181,7 +181,7 @@ The determinant lecture proves this properly; here it arrives as a by-product of
 scene: row-reduction
 ```
 
-*Figure: Start from the lecture example and click the row-operation buttons one at a time: track the multiplier, the matching update of the augmented column $b$, and why the current system keeps the same solutions. Then switch to "Change 8 to 6" to see how swapping $r_2\leftrightarrow r_3$ rescues a zero pivot, and to "Change 1 to -4" to find the contradictory row. Why does a zero pivot not always mean the matrix is singular, and what do skipping a column, swapping rows, and reaching $0=-10$ each tell you?*
+*Figure: Step through row ops and presets to compare row swaps rescuing zero pivots vs $0=-10$.*
 
 ## Rewriting elimination in matrix language
 
@@ -249,7 +249,6 @@ $$
 > The **commutative law fails**: $E_{21}E_{32}\neq E_{32}E_{21}$. The matrices must stay in their Gaussian order.
 >
 > This matters in practice: the order of elimination steps is part of the transformation and cannot be rearranged freely.
-
 
 ## Permutation matrices
 

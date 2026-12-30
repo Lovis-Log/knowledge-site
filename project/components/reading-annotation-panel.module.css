@@ -42,10 +42,10 @@
 @media (hover: hover) and (pointer: fine) {
   :global(html body) .floating .header,
   :global(html body) .floating .title,
-  :global(html body) .floating .title span { cursor: grab; }
+  :global(html body) .floating .title span { cursor: url('/brand/cursor-grab.svg') 14 14, grab; }
   :global(html body) .floating .header:active,
   :global(html body) .floating .header:active .title,
-  :global(html body) .floating .header:active .title span { cursor: grabbing; }
+  :global(html body) .floating .header:active .title span { cursor: url('/brand/cursor-grabbing.svg') 14 14, grabbing; }
 }
 
 .floating .header {
@@ -276,12 +276,17 @@
   padding: 10px 14px 10px;
 }
 .header:has(.collapse) .title { flex: 0 1 auto; }
-.search { flex: 1; min-width: 0; height: 34px; align-self: center; border: 1px solid var(--rule); border-radius: 9px; background: transparent; color: var(--ink); padding-inline: 9px; font: inherit; font-size: 14px; }
+.searchBox { flex: 1; min-width: 0; height: 34px; align-self: center; display: flex; align-items: center; gap: 4px; border: 1px solid var(--rule); border-radius: 9px; background: transparent; padding: 0 4px 0 9px; transition: border-color 140ms var(--ease), box-shadow 140ms var(--ease); }
+.searchBox:focus-within { border-color: var(--gold); box-shadow: 0 0 0 2px var(--accent-soft); }
+.search { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); padding: 0; font: inherit; font-size: 14px; }
+.search:focus-visible { outline: none; }
+.searchClear { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted); transition: color 140ms var(--ease), background-color 140ms var(--ease); }
+.searchClear:hover, .searchClear:focus-visible { color: var(--ink); background: var(--hover); }
 .sheet .search { font-size: 16px; }
-.sheet .header:has(.search) { padding-inline: 8px; }
+.sheet .header:has(.searchBox) { padding-inline: 8px; }
 @media (max-width: 420px) {
-  .sheet .header:has(.search) { flex-wrap: wrap; }
-  .sheet .search { order: 1; flex-basis: 100%; }
+  .sheet .header:has(.searchBox) { flex-wrap: wrap; }
+  .sheet .searchBox { order: 1; flex-basis: 100%; }
   .sheet .collapse { margin-inline-end: auto; }
 }
 .collapse:disabled { opacity: .45; cursor: default; }

@@ -651,7 +651,7 @@ test("target chapters declare one top-level interactive fence with a reading gui
     const caption = lines[start + 4].trim();
     assert.ok(caption.startsWith(`*${item.caption}`), `${item.file}: caption must start with *${item.caption}`);
     assert.ok(caption.endsWith("*"), `${item.file}: caption must be one italic paragraph`);
-    assert.match(caption, /[？?]/, `${item.file}: caption must end with a transfer question`);
+    assert.ok(caption.length <= 120, `${item.file}: caption must stay concise`);
     // Blank line after caption, then ordinary content.
     assert.equal(lines[start + 5].trim(), "");
 

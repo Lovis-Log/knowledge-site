@@ -113,8 +113,6 @@ If every pure payoff $(Cy)_{i'}$ is at most $x^TCy$, then every weighted average
 
 That reduction is what makes the game writable as a linear program.
 
-Switch to matching pennies or tweak 2×2 zero-sum payoffs and drag $(p,q)$ to see best-response curves, pure versus mixed Nash equilibria, and the game value; then compare with the lecture's $3\times3$ mixed strategies $(x^*,y^*)$.
-
 ```interactive
 scene: nash-payoff-matrix
 ```

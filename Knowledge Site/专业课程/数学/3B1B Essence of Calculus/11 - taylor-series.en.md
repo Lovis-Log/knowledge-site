@@ -131,8 +131,6 @@ Looking back, each coefficient had a role:
 
 That is the entire logic of Taylor polynomials: **spend finitely many degrees of freedom to match finitely many orders**.
 
-Switch among $\sin x$, $\cos x$, $e^x$, or $\ln(1+x)$, vary the order $n$, and drag the probe point to compare local agreement and the remainder $\lvert R_n(x)\rvert$.
-
 ```interactive
 scene: taylor-approx
 ```

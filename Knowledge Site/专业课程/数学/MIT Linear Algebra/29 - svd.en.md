@@ -83,12 +83,9 @@ Completing both sides with the null spaces gives the full $A=U\Sigma V^{\mathsf 
 >
 > So the real task is only this: **find paired orthonormal directions in the row and column spaces that $A$ stretches into each other**.
 
-
 ![SVD geometry: on the left, the unit circle with orthonormal input directions v₁, v₂; in the middle, A = UΣVᵀ only stretches along these directions; on the right, the circle maps to an ellipse whose half-axes follow the orthonormal output directions u₁, u₂ with lengths σ₁ and σ₂](/images/pro-mit-la/svd-geometry-en.svg)
 
 *Figure: the geometry of SVD — A maps orthonormal input directions to orthonormal output directions and stretches the unit circle into an ellipse whose semi-axes are the singular values.*
-
-Adjust the matrix in the interactive canvas and watch the unit circle stretch, squash or rotate into an ellipse, with its perpendicular semi-axes showing the singular values.
 
 ```interactive
 scene: svd-geometry

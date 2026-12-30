@@ -176,8 +176,6 @@ The lecture separates five layers, each with its own engineering problem:
 4. **Training systems.** Data preparation, rollout collection, worker coordination, checkpointing, and reproducibility.
 5. **Observability.** Trajectory capture, time and cost metrics, failure taxonomies, and comparison across runs.
 
-Adjust the loop budget and watch when the agent completes its tool loop within budget versus stopping on `budget.exhausted()`; use it to see why the loop is trivial while the engineering around it is not.
-
 ```interactive
 scene: agent-loop-budget
 ```

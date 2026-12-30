@@ -604,7 +604,7 @@ export function GradientDescentScene({ sceneId }: SceneComponentProps) {
         const badgeText =
           curLang === "en" ? "⚠ η > 2/λmax · unstable" : "⚠ η > 2/λmax · 步长失稳";
         ctx.save();
-        ctx.font = "700 10.5px system-ui, -apple-system, sans-serif";
+        ctx.font = "700 11.5px system-ui, -apple-system, sans-serif";
         const tw = ctx.measureText(badgeText).width;
         const bw = tw + 18;
         const bh = 21;

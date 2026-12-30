@@ -131,8 +131,6 @@ $$
 
 The hypothesis is used here to make $f^{(k)}(c)$ meaningful: $c$ lies inside the interval, where $f^{(k)}$ exists. The polynomial is easy to evaluate; the error is controlled by $R_k$. But the location of $c$ is unknown — only that it lies between $a$ and $x$. All work with remainders is therefore about eliminating $c$.
 
-Drag the probe point $x$ and increase the order $n$ to compare the Taylor polynomial with the function and read how the remainder $|R_n(x)|$ decays with order and distance from the expansion point.
-
 ```interactive
 scene: taylor-approx
 ```

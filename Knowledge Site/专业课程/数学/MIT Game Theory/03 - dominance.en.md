@@ -180,8 +180,6 @@ Ball calls this one of the central ideas of game theory: mathematically shallow,
 
 > **Key takeaway**: The inequality is weak, so **several strategies may be best responses to the same belief**. Forcing uniqueness requires saying *strict* best response; the course generally uses the weak sense.
 
-Adjust the payoffs in the matrix to see how best responses, dominance, and Nash equilibria change with the numbers.
-
 ```interactive
 scene: nash-payoff-matrix
 ```

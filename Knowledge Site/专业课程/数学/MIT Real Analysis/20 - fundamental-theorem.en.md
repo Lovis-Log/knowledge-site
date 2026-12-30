@@ -243,7 +243,7 @@ The structure is a **squeeze**: the integral sits between two rectangles, the qu
 scene: area-rate
 ```
 
-*Figure: The top panel shows the signed area and the bottom panel the accumulation function with its tangent; drag the upper limit $x$ and both panels move together. Now drag the integration start $a$: the curve shifts vertically by a constant $C$, and at the same $x$ the two tangents stay parallel with slope $f(x)$. Switch to the step-discontinuity case: why is $F$ still continuous yet has no derivative at $x=\dfrac{1}{2}$? Move $x$ to either side of the jump and check the left and right slopes.*
+*Figure: Drag $x$ and $a$ to see $F'(x)=f(x)$, then check the corner at the jump.*
 
 ## The fundamental theorem, version 2
 

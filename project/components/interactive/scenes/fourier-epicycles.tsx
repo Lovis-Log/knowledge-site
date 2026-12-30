@@ -239,8 +239,8 @@ export function FourierEpicyclesScene({ sceneId }: SceneComponentProps) {
       ctx.fillStyle = P.pageSheet;
       ctx.fillRect(0, 0, w, h);
 
-      const smallFont = "600 10px system-ui, -apple-system, sans-serif";
-      const axisFont = "10px system-ui, -apple-system, sans-serif";
+      const smallFont = "600 11.5px system-ui, -apple-system, sans-serif";
+      const axisFont = "11.5px system-ui, -apple-system, sans-serif";
 
       // ---------- Legend ----------
       ctx.save();
@@ -946,7 +946,7 @@ function drawPlayHint(
 ) {
   const text = lang === "en" ? "Space: play / pause · ←/→: phase" : "空格：播放/暂停 · ←/→：相位";
   ctx.save();
-  ctx.font = "500 10.5px system-ui, -apple-system, sans-serif";
+  ctx.font = "500 11.5px system-ui, -apple-system, sans-serif";
   ctx.textAlign = "right";
   ctx.textBaseline = "bottom";
   ctx.fillStyle = P.faint;

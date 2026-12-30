@@ -68,8 +68,6 @@ $$
 
 其中 $QK^{T}$ 给出每个查询与所有键的匹配分数；除以 $\sqrt{d_k}$ 是缩放，避免维度越大点积方差越大、softmax 越尖锐；softmax 把分数归一化成权重，再乘 $V$ 加权求和。行内写就是 $\text{softmax}\left(\dfrac{QK^{T}}{\sqrt{d_k}}\right)V$。
 
-在下面的交互画布中，切换「$\div\sqrt{d_k}$ 缩放」与「因果掩码」，调节维度 $d_k$ 与温度 $\tau$ 并点选不同查询词，观察未缩放时 Softmax 如何迅速饱和成尖峰、以及缩放与掩码如何稳定注意力分布。
-
 ```interactive
 scene: attention-weights
 ```

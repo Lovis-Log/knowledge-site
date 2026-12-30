@@ -163,8 +163,6 @@ OpenHands Agent 的研究里，当时基准最强的 GPT-5.3 Codex 反而是**�
 
 这些都不是参数高效微调，而是全量训练。
 
-训练过程本质上是在损失曲面上做梯度下降。下面用二维等高线画布复习学习率、动量与病态曲率对收敛的影响，并对照上文 SFT 训练中先 warm-up 再衰减的学习率配置。
-
 ```interactive
 scene: gradient-descent
 ```

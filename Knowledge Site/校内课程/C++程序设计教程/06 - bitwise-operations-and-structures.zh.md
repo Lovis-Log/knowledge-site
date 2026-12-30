@@ -1532,7 +1532,7 @@ scene: linked-list-insert
 fallback: /images/cpp-course-rework/06-linked-list-insert-after-node.webp
 ```
 
-*读图说明：先在「正确顺序（先接后断）」下逐步执行，观察 `s->next` 先接管原后继 `C`、`p->next` 再改指 `s`；随后切换至「错误顺序（先断后接）」，单步查看为何先改 `p->next = s` 会使 `C` 失去入口断链，并让下一句 `s->next = p->next` 形成 `s->next == s` 自环死循环。*
+*读图说明：切换错误顺序，看先断链如何导致丢失后继并形成 `s->next == s` 自环。*
 
 #### 在 `*p` 之前插入 `*s`
 
@@ -2571,7 +2571,6 @@ int main() {
 ```text
 sum=12
 ```
-
 
 ## 本章小结
 

@@ -149,8 +149,6 @@ The [Responses API compaction guide](https://developers.openai.com/api/docs/guid
 
 Compaction is **lossy**: details are summarized away. It answers "can we keep going", not "is everything still here". Facts that must survive should live in files or `AGENTS.md`, not in the hope that history is never compacted.
 
-Adjust the loop budget to see when the agent finishes its reasoning–tool–observation iterations versus stopping on budget exhaustion; connect this with why caching and compaction are engineered outside the loop.
-
 ```interactive
 scene: agent-loop-budget
 ```

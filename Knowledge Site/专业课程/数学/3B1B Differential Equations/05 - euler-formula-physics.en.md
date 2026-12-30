@@ -183,8 +183,6 @@ There is a nice extra: increase $\mu$ enough and the roots lose their imaginary 
 
 The whole model is the **damped harmonic oscillator**, one of the most fundamental in physics; understanding it is worthwhile on its own.
 
-Drag time or vary the initial phase to compare the rotating vector's projection on the unit circle with the cosine curve on the right, reading the real part of $e^{i\omega t}$ as the actual oscillation.
-
 ```interactive
 scene: shm-phasor
 ```

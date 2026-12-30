@@ -82,9 +82,6 @@ Standard attention compares every token with every earlier token, which is $O(n^
 
 Almost every long-context architecture does the same thing: **cap the number of comparisons per step**, turning $O(n^2)$ into $O(n \cdot w)$ or $O(n)$.
 
-
-Move the query and key positions to watch how attention weights change with distance and softmax temperature, then compare with the $O(n^2)$ cost above.
-
 ```interactive
 scene: attention-weights
 ```

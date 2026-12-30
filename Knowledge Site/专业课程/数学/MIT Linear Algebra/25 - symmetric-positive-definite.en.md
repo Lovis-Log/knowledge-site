@@ -130,7 +130,6 @@ Each $q_iq_i^T$ is the projection onto the line through $q_i$, since $q_i$ is a 
 >
 > The "good matrix" condition becomes $A^H=A$ (a Hermitian matrix), which again gives real eigenvalues and orthogonal eigenvectors. Real symmetric matrices are the special case over the reals.
 
-
 ## Pivots and eigenvalues have the same signs
 
 This is special to symmetric matrices: **when no row exchanges are needed (so $A=LDL^T$), the number of positive pivots equals the number of positive eigenvalues**.
@@ -195,8 +194,6 @@ $$
 and both are positive.
 
 > **Background:** In differential equations and optimization, positive definiteness corresponds to an energy function that curves upward: the quadratic form $x^TAx$ is positive for every nonzero $x$, so the equilibrium is a stable minimum.
-
-Tune the symmetric matrix entries $a,b,c$ or pick a preset to watch contours change from ellipses to hyperbolas, along with the principal-axis angle and inertia.
 
 ```interactive
 scene: quadratic-principal-axes

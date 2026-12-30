@@ -1,37 +1,40 @@
-# LovisMind Interactive Canvas Registry
+# LovisMind Interactive Visuals Spec & Registry
+
+## Visual & UX Baseline (All 47+ Scenes: Canvas, SVG, and DOM)
+
+- **Unified frameless chrome**: Every interactive visual uses `<InteractiveFrame>` (or SSR-safe matching `.pack-pass` chrome for pure server-rendered tables) with top/bottom `1px solid var(--line-strong)` dividers, top-left `交互 / Interactive` pill badge, non-`<p>` title (prevents `.prose p` margin drift), and consistent `34px / 9px` controls (`38px` touch targets).
+- **Brand custom cursors (zero OS leaks)**: Never write bare `cursor: grab`, `cursor: grabbing`, `cursor: ew-resize`, or inline `cursor: "pointer"`. Always pair with LovisMind brand SVG cursors:
+  - Clickable controls / SVG nodes / slider track: `url("/brand/cursor-ring.svg") 16 16, pointer`
+  - Draggable handles / canvas drag / slider thumb: `url("/brand/cursor-grab.svg") 14 14, grab` (active: `url("/brand/cursor-grabbing.svg") 14 14, grabbing`)
+  - Horizontal scrub strips: `url("/brand/cursor-resize-ew.svg") 14 14, ew-resize`
+- **Visual clarity over text walls**: Show state visually (e.g., baseline row + curved dependency arcs in `knapsack-order`, thermal rod + stencil arrows in `heat-stencil`, sequential game tree in `backward-choice`). Keep Canvas labels `>= 11.5–12px` (never `9–10.5px`). Never put multi-paragraph tutorials inside components.
+- **Anti-jump footer**: Desktop `.footer` stays single-line (`white-space: nowrap` with ellipsis on `.probe` and concise tabular `.readout`) so hover/drag never shifts page height.
+- **Concise surrounding copy**: Controls must be self-explanatory. Do not add a pre-fence UI-tutorial paragraph above ```` ```interactive ````. Below the fence, keep at most **one** crisp italic sentence (`*读图说明：...*` ≤ 35–45 Chinese chars / `*Figure: ...*` ≤ 20 English words) pointing to the key observation; never append extra `*换条件：*` or `**迁移题**` paragraphs.
 
 ## How to Add a New Scene
 
-1. **Extract pure model logic** in `scenes/scene-math.ts` or a dedicated pure `.ts` file so formulas/algorithms can be verified in Node without DOM.
-2. **Create a scene component** in `scenes/<scene-id>.tsx`:
-   - Mark `"use client"`.
-   - Accept `{ sceneId }: SceneComponentProps`.
-   - Render inside `<InteractiveFrame>` (which handles `data-highlight-ignore="true"`, bilingual `<UiText>` titles, dark/light theme tokens, 390px layout, and `tabular-nums` readouts).
-   - Drive the `<canvas>` through `createCanvasLoop()` from `@/lib/motion` so `draw()` returns `false` once settled (no further frames requested by that loop) and automatically redraws on resize, theme switch (`data-theme`), and UI language switch (`data-ui-lang`).
-   - Support pointer/touch (`>= 24px` hit radius + `setPointerCapture` for draggable handles) and keyboard (`tabIndex={0}` + arrow keys / Space / `R`).
-3. **Register the scene** in `registry.ts`. Declare a literal import in `scene-loaders.ts`, reuse it for the registry lazy component and append a `SceneDefinition` to `BUILTIN_SCENES`. Use a unique kebab-case ID and the exact course slug. Runtime registrations are for temporary extensions only.
-4. **Embed in Markdown** with a standard fenced code block:
+1. **Decide first**: Follow `Knowledge Site/README.md` and `deepnotes/references/visuals.md` — use a static SVG for fixed relationships, reuse an existing scene when the math matches, and build a new scene only when manipulating a parameter or stepping reveals causality a static figure cannot.
+2. **Extract pure model logic** in `scenes/<scene-id>-model.ts` (or `scenes/scene-math.ts`) so formulas/algorithms can be tested in Node without DOM.
+3. **Create the scene component** in `scenes/<scene-id>.tsx`:
+   - Mark `"use client"` and accept `{ sceneId, sceneContext, snapshot, onFirstFrame, onError }: SceneComponentProps`.
+   - Render inside `<InteractiveFrame>` (use `inline` + `stageHeight="auto"` for responsive SVG/DOM diagrams).
+   - For `<canvas>` scenes, drive via `createCanvasLoop()` from `@/lib/motion` so `draw()` returns `false` once settled and redraws on resize, `data-theme`, and `data-ui-lang`.
+   - Support pointer/touch (`>= 24px` hit radius / `48px` handle diameter, `setPointerCapture`, blank-area `touch-action: pan-y pinch-zoom`, Escape/cancel restore) and keyboard (`tabIndex={0}`, arrow keys, `R` reset).
+4. **Register the scene** in `scene-loaders.ts` and `registry.ts` (unique kebab-case ID, exact allowed `courses`).
+5. **Add SSR first frame & heights**: Add a localized worked snapshot in `lib/scene-snapshots.ts` (or domain builder) and calibrate `lib/scene-heights.ts` in both UI languages so the static first frame, no-JS mode, and print view remain complete.
+6. **Embed in Markdown** with a top-level fenced block:
 
 ````markdown
 ```interactive
 scene: <scene-id>
 fallback: /images/path/to/static-fallback.svg
 ```
+
+*读图说明：一句点明核心观察焦点（≤ 45 字）。*
 ````
 
-Unknown `scene` values throw synchronously from `InteractiveCanvas` (`index.tsx`) so the outer Markdown error boundary can fall back to the declared static `fallback` image.
+## Runtime, Exact Readouts & Verification
 
-Use an existing local image under `/images/` or `/course-materials/`. Keep the access policy of the original asset. From `project/`, run `node --import tsx --test scripts/tests/study-blocks.test.ts` to check the actual lesson declarations, scene ownership, fallback files, prerequisites and reference values. Add a numerical or algorithmic boundary case for each new model.
-
-## First frame and recovery
-
-- Choose a specific question. Use a static figure for a fixed relationship, a reversible table for discrete writes, or a local handle for continuous input. Keep a visible explanation of the result beside the figure. A second copy of a preceding illustration belongs only in recovery.
-- The chapter page supplies authorized data through `buildSceneSnapshots`. Key each instance by book, chapter, content language, scene and source line. Both Markdown paths share `sceneProps` and `StudyScene`. Never infer a preset from the URL or UI language. Keep chapter answers out of client bundles.
-- Add a localized worked example to a server snapshot builder and an independent reference case to `scripts/tests`. A snapshot must carry the key relationship even when the image fails. Check the static row labels, numerical values, screen reader order and printed result. Calibrate `scene-heights.ts` from the rendered reader in both languages. Allow zoom to increase height.
-- `SceneHost` loads the runtime only in chapters with scenes. Warm modules near the viewport, mount visible instances and keep a single accessible layer. Stop at eight seconds until explicit retry. Late results cannot replace the fallback. Canvas readiness requires a successful visible, nonzero frame. Report failures locally and clean up observers on disposal.
-- Use `inline` and `stageHeight="auto"` for variable-height diagrams. Keep blank space scrollable, reserve at least a 48 px diameter for a two-dimensional handle, coalesce movement per frame, restore on Escape or cancellation and support keyboard adjustment. Verify sleep offscreen and while idle.
-- Check `scene-runtime.test.ts`, `study-blocks.test.ts`, the course-specific models and the real chapter in both themes. For a question, confirm that the next solution paragraph stays folded and favorite text contains neither the fence nor its guide. Roll back a single example by restoring its Markdown and rebuilding the question and image indexes.
-
-### Exact readouts
-
-Keep the numeric model separate from display. In algebra scenes, render rational values with `mathReadout` for both the initial table and updated DOM. Use aligned text and a horizontal rule inside SVG. Leave program syntax, units and counters alone. Check negative signs, narrow rows, print output and the slider's accessible value.
+- `SceneHost` loads the runtime only in chapters containing scenes, warms modules near the viewport, stops at 8 seconds until explicit retry, and prints only the static layer.
+- Keep numeric models separate from display; in algebra scenes render rational values with `mathReadout` (horizontal fraction bars).
+- Before shipping, run `npx tsx --test scripts/tests/scene-runtime.test.ts scripts/tests/study-blocks.test.ts scripts/tests/repo-guardrails.test.ts` plus course-specific tests, and visually inspect desktop (1280px) and mobile (390px / 320px) in light & dark themes.

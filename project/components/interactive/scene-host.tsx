@@ -101,7 +101,7 @@ export function SceneHost(props: StudySceneProps & { children: ReactNode }) {
       }}>{failed ? <UiText zh="重试交互" en="Retry" /> : <UiText zh="启用交互" en="Enable interaction" />}</button>
       {failed && <span role="status"><UiText zh="可继续看静图" en="Static view available" /></span>}
     </div>
-    {(snapshot?.jobs || (snapshot?.precedingImage && failed)) && fallback && <details className="study-original" open={failed || undefined}>
+    {snapshot?.precedingImage && failed && fallback && <details className="study-original" open>
       <summary><UiText zh="查看原图" en="View original figure" /></summary>
       <ZoomImage src={fallback} alt={snapshot.alt} />
     </details>}

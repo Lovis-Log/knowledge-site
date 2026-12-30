@@ -106,8 +106,6 @@ $$
 
 Scaling by a negative number fails, so it is not linear.
 
-Drag the transformed basis vectors î′ and ĵ′ to watch the grid deform, and see how the signed area $\det A$ and the real eigen-directions change with the matrix.
-
 ```interactive
 scene: linear-transform
 ```

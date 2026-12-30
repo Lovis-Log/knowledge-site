@@ -222,7 +222,7 @@ export function MonteCarloPiScene({ sceneId }: SceneComponentProps) {
       ctx.save();
       ctx.textBaseline = "middle";
       ctx.textAlign = "left";
-      ctx.font = "700 10px system-ui, -apple-system, sans-serif";
+      ctx.font = "700 11.5px system-ui, -apple-system, sans-serif";
       ctx.fillStyle = P.ink;
       ctx.fillText(
         curLang === "en" ? "Unit square [0,1]² · random points" : "单位正方形 [0,1]² · 随机投点",
@@ -234,7 +234,7 @@ export function MonteCarloPiScene({ sceneId }: SceneComponentProps) {
       const hitLabel = curLang === "en" ? "hit" : "命中";
       const missLabel = curLang === "en" ? "miss" : "未命中";
       const missColor = P.isDark ? "rgba(255,255,255,0.42)" : "rgba(20,34,56,0.42)";
-      ctx.font = "600 9px system-ui, -apple-system, sans-serif";
+      ctx.font = "600 11px system-ui, -apple-system, sans-serif";
       const wHit = 8 + ctx.measureText(hitLabel).width;
       const wMiss = 8 + ctx.measureText(missLabel).width;
       const miniLegendW = wHit + 9 + wMiss;
@@ -350,7 +350,7 @@ export function MonteCarloPiScene({ sceneId }: SceneComponentProps) {
       ctx.lineWidth = 1.2;
       roundRectPath(ctx, sx, sy, size, size, 2);
       ctx.stroke();
-      ctx.font = "600 9px ui-monospace, monospace";
+      ctx.font = "600 11px ui-monospace, monospace";
       ctx.fillStyle = P.faint;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -359,7 +359,7 @@ export function MonteCarloPiScene({ sceneId }: SceneComponentProps) {
       ctx.textAlign = "right";
       ctx.fillText("0", sx - 7, sy + size);
       ctx.fillText("1", sx - 7, sy);
-      ctx.font = "600 9.5px ui-monospace, monospace";
+      ctx.font = "600 11px ui-monospace, monospace";
       ctx.textAlign = "left";
       ctx.fillText("x", sx + size / 2 + 4, sy + size + 11);
       ctx.textAlign = "right";
@@ -403,7 +403,7 @@ export function MonteCarloPiScene({ sceneId }: SceneComponentProps) {
       ctx.save();
       ctx.textBaseline = "middle";
       ctx.textAlign = "left";
-      ctx.font = "700 10px system-ui, -apple-system, sans-serif";
+      ctx.font = "700 11.5px system-ui, -apple-system, sans-serif";
       ctx.fillStyle = P.ink;
       ctx.fillText(
         curLang === "en" ? "Error convergence (log-log)" : "误差收敛（双对数）",
@@ -413,7 +413,7 @@ export function MonteCarloPiScene({ sceneId }: SceneComponentProps) {
 
       const dataLegend = "|Î − I|";
       const refLegend = curLang === "en" ? "σ/√N" : "理论 σ/√N";
-      ctx.font = "600 9px system-ui, -apple-system, sans-serif";
+      ctx.font = "600 11px system-ui, -apple-system, sans-serif";
       const dataLegendW = 18 + ctx.measureText(dataLegend).width;
       const refLegendW = 18 + ctx.measureText(refLegend).width;
       const chartLegendW = dataLegendW + 10 + refLegendW;
@@ -577,7 +577,7 @@ export function MonteCarloPiScene({ sceneId }: SceneComponentProps) {
 
         const label = `${curLang === "en" ? "err" : "误差"} ${activeSummary.absError.toFixed(4)}`;
         ctx.save();
-        ctx.font = "700 9px ui-monospace, monospace";
+        ctx.font = "700 11px ui-monospace, monospace";
         const lw = ctx.measureText(label).width + 10;
         const lh = 14;
         const lx = clamp(cx - lw / 2, plotX + 1, plotX + plotW - lw - 1);

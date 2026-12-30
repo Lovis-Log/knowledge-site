@@ -290,7 +290,7 @@ export function AttentionWeightsScene({ sceneId }: SceneComponentProps) {
       // Column labels (keys) above, row labels (queries) left
       ctx.save();
       ctx.textBaseline = "middle";
-      ctx.font = "600 10.5px system-ui, -apple-system, sans-serif";
+      ctx.font = "600 11.5px system-ui, -apple-system, sans-serif";
       for (let j = 0; j < rows; j++) {
         ctx.fillStyle = P.muted;
         ctx.textAlign = "center";
@@ -306,7 +306,7 @@ export function AttentionWeightsScene({ sceneId }: SceneComponentProps) {
         ctx.fillText(tokens[i], rowLabelX, gy + (i + 0.5) * cell + 0.5);
       }
       // Tiny Q\K corner caption
-      ctx.font = "600 9px ui-monospace, monospace";
+      ctx.font = "600 11px ui-monospace, monospace";
       ctx.fillStyle = P.faint;
       ctx.textAlign = "right";
       ctx.globalAlpha = 0.8;
@@ -323,11 +323,11 @@ export function AttentionWeightsScene({ sceneId }: SceneComponentProps) {
       ctx.fillText(formula, panelX, headerY + 2);
       ctx.textAlign = "right";
       ctx.fillStyle = P.ink;
-      ctx.font = "600 10.5px ui-monospace, monospace";
+      ctx.font = "600 11.5px ui-monospace, monospace";
       ctx.fillText(`dₖ = ${st.dk}`, panelX + panelW, headerY + 2);
 
       ctx.textAlign = "left";
-      ctx.font = "600 10px system-ui, -apple-system, sans-serif";
+      ctx.font = "600 11.5px system-ui, -apple-system, sans-serif";
       ctx.fillStyle = P.accentInk;
       const qLabel = curLang === "en" ? `query = “${tokens[st.queryIdx]}”` : `查询 = 「${tokens[st.queryIdx]}」`;
       ctx.fillText(qLabel, panelX, subHeaderY + 2);
@@ -365,13 +365,13 @@ export function AttentionWeightsScene({ sceneId }: SceneComponentProps) {
           ctx.globalAlpha = 1;
         }
         // Token label
-        ctx.font = "600 10.5px system-ui, -apple-system, sans-serif";
+        ctx.font = "600 11.5px system-ui, -apple-system, sans-serif";
         ctx.fillStyle = j === st.queryIdx ? P.accentInk : masked ? P.faint : P.ink;
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
         ctx.fillText(tokens[j], barLabelX, cy + 0.5);
         // Value label
-        ctx.font = "600 9.5px ui-monospace, monospace";
+        ctx.font = "600 11px ui-monospace, monospace";
         ctx.fillStyle = masked ? P.faint : P.ink;
         ctx.textAlign = "left";
         ctx.fillText(masked ? "—" : `${(weight * 100).toFixed(1)}%`, barRight + 6, cy + 0.5);
@@ -390,7 +390,7 @@ export function AttentionWeightsScene({ sceneId }: SceneComponentProps) {
       ctx.save();
       ctx.textAlign = "left";
       ctx.textBaseline = "alphabetic";
-      ctx.font = "700 10.5px ui-monospace, monospace";
+      ctx.font = "700 11.5px ui-monospace, monospace";
       ctx.fillStyle = saturated ? P.danger : P.ink;
       const line1 = stacked
         ? `H(p) = ${H.toFixed(2)} / ln${unmaskedCount} (${Math.round(ratio * 100)}%)${saturated ? " ⚠" : ""}`
@@ -410,7 +410,7 @@ export function AttentionWeightsScene({ sceneId }: SceneComponentProps) {
         ctx.fill();
       }
 
-      ctx.font = "600 9.5px ui-monospace, monospace";
+      ctx.font = "600 11px ui-monospace, monospace";
       ctx.fillStyle = P.muted;
       const line2 = `exp(H) = ${Math.exp(H).toFixed(2)} · max ∂p/∂z = ${jac.toFixed(3)}`;
       ctx.fillText(line2, panelX, entY + (stacked ? 35 : 36));

@@ -658,25 +658,12 @@ test("chapter 04 merges the duplicate ε–N figure, fixes the supplement formul
     ),
   );
 
-  // Reading note stays outside any fold, immediately after the fence, and matches the model口径.
+  // Reading note stays outside any fold, immediately after the fence, and stays concise.
   const fenceEnd = epsFences[0].end;
-  const note = lines.slice(fenceEnd, fenceEnd + 4).join("\n").trim();
-  assert.match(note, /^\*读图说明：/);
-  for (const token of [
-    "\\varepsilon=0.05",
-    "N=12",
-    "取 $11$ 也足够",
-    "前 30 项",
-    "候选极限 $+1$",
-    "(1-\\varepsilon,1+\\varepsilon)",
-    "偶项",
-    "奇项",
-    "奇、偶子列",
-    "排除一切候选极限",
-    "直接跳变",
-  ]) {
-    assert.ok(note.includes(token), `ch04 reading note missing: ${token}`);
-  }
+  const note = lines.slice(fenceEnd).find((line) => line.trim())?.trim() ?? "";
+  assert.match(note, /^\*读图说明：.*\*$/);
+  assert.ok(note.includes("\\varepsilon") && note.includes("(-1)^n"), "ch04 concise reading note keeps key math focus");
+  assert.ok(note.length <= 120, `ch04 reading note should stay concise, got ${note.length}`);
 });
 
 test("chapter 11 adds the derivative-secant interactive with an always-visible reading guide and preserves 例 3", () => {
@@ -694,25 +681,10 @@ test("chapter 11 adds the derivative-secant interactive with an always-visible r
   assert.ok(sectionAt >= 0 && exampleAt > sectionAt);
   assert.ok(fenceAt > sectionAt && fenceAt < exampleAt, "fence sits inside 导数的几何意义 before 例 3");
 
-  const note = lines.slice(secFences[0].end, secFences[0].end + 4).join("\n").trim();
-  assert.match(note, /^\*读图说明：/);
-  for (const token of [
-    "P(1,1)",
-    "Q(1+h,(1+h)^2)",
-    "2+h",
-    "1.9",
-    "2.1",
-    "切线斜率 $2$",
-    "分母为零",
-    "割线未定义",
-    "排除重合点",
-    "方向键",
-    "取消并恢复原值",
-    "|x|",
-    "\\sqrt{x}",
-  ]) {
-    assert.ok(note.includes(token), `ch11 reading note missing: ${token}`);
-  }
+  const note = lines.slice(secFences[0].end).find((line) => line.trim())?.trim() ?? "";
+  assert.match(note, /^\*读图说明：.*\*$/);
+  assert.ok(note.includes("h\\to 0") && note.includes("|x|"), "ch11 concise reading note keeps key math focus");
+  assert.ok(note.length <= 120, `ch11 reading note should stay concise, got ${note.length}`);
   // 例 3 statement, solution endpoint and original optical figure remain untouched.
   assert.ok(raw.includes("设抛物线 $y^2=2px\\ (p>0)$"));
   assert.ok(raw.includes("|TF|=\\frac p2+x_0"));

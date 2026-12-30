@@ -69,7 +69,7 @@ The shear distorts the shape without changing its area.
 scene: linear-transform
 ```
 
-*Start with the rectangle above. Choose Flatten, then Flip, and follow the second basis vector through the origin. The determinant goes from 6 to 0 to −6. Why does the area return to 6?*
+*Figure: Follow $\det A$ from $6$ to $0$ to $-6$: the sign flips orientation while area stays $6$.*
 
 ## Why one square speaks for everything
 

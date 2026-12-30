@@ -137,8 +137,6 @@ Why does it work? Player 1's number is marked exactly when he is best-responding
 
 In the Boston game the diagonal is double-marked: $CC$ and $RR$. Two pure-strategy equilibria.
 
-Switch the payoffs of a two-player game and watch best responses and pure- and mixed-strategy Nash equilibria appear.
-
 ```interactive
 scene: nash-payoff-matrix
 ```

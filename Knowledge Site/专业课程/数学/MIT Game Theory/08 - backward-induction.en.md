@@ -90,7 +90,7 @@ Unpack the sentence. Nash equilibrium only checks whether anyone wants to change
 scene: backward-choice
 ```
 
-*Now require an optimal reply at every node. Inspect offers 0 through 3. Compare the second payoff at each leaf, then the first payoff across the surviving branches. Only the reply to zero is a tie. Without the threat to reject 1, would the proposer still offer 2?*
+*Figure: Flip the indifferent reply at $s=0$ to see the optimal offer shift between $1$ and $0$.*
 
 ## What the strategic form throws away
 

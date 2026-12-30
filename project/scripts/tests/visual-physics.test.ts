@@ -468,20 +468,15 @@ test("real physics chapters embed top-level interactive fences and keep original
     assert.ok(beforeIndex > 0 && afterIndex > fence.end, `${chapter} section anchors`);
     assert.ok(fence.start > beforeIndex && fence.end < afterIndex, `${chapter} fence inside numbering section`);
 
-    // Italic reading guide followed by a transfer prompt.
+    // Concise italic reading guide directly after the fence.
     const guide = lines[fence.end + 1];
     assert.ok(guide.startsWith("*读图说明：") && guide.endsWith("*"), `${chapter} italic guide`);
+    assert.ok(guide.length <= 120, `${chapter} italic guide stays concise`);
     assert.equal(isDiagramGuide(guide.replace(/^\*+/, ""), false), true);
-    assert.equal(lines[fence.end + 2], "", `${chapter} blank line before transfer prompt`);
-    const transfer = lines[fence.end + 3];
-    assert.ok(transfer.startsWith("*换条件：") && transfer.endsWith("*"), `${chapter} italic transfer prompt`);
-    assert.ok(transfer.includes("？"), `${chapter} transfer prompt asks a question`);
-    assert.equal(lines[fence.end + 4], "", `${chapter} blank line after transfer prompt`);
-    assert.equal(lines[fence.end + 5], headingAfter, `${chapter} next heading follows directly`);
+    assert.equal(lines[fence.end + 2], "", `${chapter} blank line after guide`);
+    assert.equal(lines[fence.end + 3], headingAfter, `${chapter} next heading follows directly`);
     assert.deepEqual(parseScene(lines.slice(fence.start + 1, fence.end - 1).join("\n")), { scene, fallback: undefined });
-    for (const text of [guide, transfer]) {
-      assert.ok(!text.includes("/") || /\\mathrm|\\frac|\\dfrac/.test(text), `${chapter} prose uses LaTeX fractions`);
-    }
+    assert.ok(!guide.includes("/") || /\\mathrm|\\frac|\\dfrac/.test(guide), `${chapter} prose uses LaTeX fractions`);
     const snapshot = physicsSnapshot(scene, { book: PHYSICS_BOOK, chapter }, "zh");
     assert.ok(snapshot);
   }

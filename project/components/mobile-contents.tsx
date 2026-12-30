@@ -211,11 +211,28 @@ export function MobileContents({ book, chapter, directory, outline }: Props) {
           <h2 id="directory-title"><ReaderLink href={bookGroupHref(book.slug, current?.group)} prefetch={false} onNavigate={() => close(true)}><UiText {...bookTitle(book)} /></ReaderLink></h2>
           <button type="button" onClick={() => close()} {...uiLabel("关闭目录", "Close contents")}>×</button>
         </header>
-        <input type="search" value={search} onChange={event => {
-          setSearch(event.currentTarget.value);
-          const list = dialog.current?.querySelector(".mobile-directory-list");
-          if (list) list.scrollTop = 0;
-        }} {...uiLabel("搜索目录", "Search contents")} {...uiPlaceholder("搜索本书章节和全部小节", "Search chapters and sections")} />
+        <div className="mobile-directory-search">
+          <input type="search" value={search} onChange={event => {
+            setSearch(event.currentTarget.value);
+            const list = dialog.current?.querySelector(".mobile-directory-list");
+            if (list) list.scrollTop = 0;
+          }} {...uiLabel("搜索目录", "Search contents")} {...uiPlaceholder("搜索本书章节和全部小节", "Search chapters and sections")} />
+          {search && (
+            <button
+              type="button"
+              className="mobile-directory-search-clear"
+              {...uiLabel("清空搜索", "Clear search")}
+              onClick={(event) => {
+                setSearch("");
+                const list = dialog.current?.querySelector(".mobile-directory-list");
+                if (list) list.scrollTop = 0;
+                event.currentTarget.parentElement?.querySelector("input")?.focus();
+              }}
+            >
+              ×
+            </button>
+          )}
+        </div>
         <nav className="mobile-directory-list" {...uiLabel("目录", "Contents")}>
           {!results.length && <p className="mobile-directory-empty" role="status"><UiText zh="没有匹配的章节或小节" en="No matching chapters or sections" /></p>}
           {results.map(({ item, sections, autoExpand }, i) => {

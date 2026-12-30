@@ -22,10 +22,17 @@ export function pack(capacity: number, jobs: readonly Job[], lastOrder: Order = 
       if (candidate > before) row[j] = { value: candidate, ids: [...ids, id] };
       written.add(j);
       return { itemId: id, order, j, from, before, read, readRound, candidate,
-        after: row[j].value, selectedIds: row[j].ids, rowAfter: row.map(c => c.value), written: [...written] };
+        after: row[j].value, selectedIds: row[j].ids, rowAfter: row.map(c => c.value),
+        cellItems: row.map(c => [...c.ids]), written: [...written] };
     });
   });
   return { rounds, values: row.map(c => c.value), selected: row.map(c => c.ids) };
+}
+
+export function previousRoundRow(capacity: number, jobs: readonly Job[]) {
+  const prior = jobs.slice(0, -1);
+  const result = pack(capacity, prior, "descending");
+  return { values: result.values, items: result.selected };
 }
 
 export function comparePasses(j: number, jobs: readonly Job[]) {

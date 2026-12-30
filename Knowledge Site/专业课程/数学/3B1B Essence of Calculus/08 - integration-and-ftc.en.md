@@ -113,8 +113,6 @@ And that limit is, geometrically, the area between the curve and the horizontal 
 
 **Worth pausing on**: an idea as complicated as adding up a huge number of tiny quantities ends with an answer that can be described this simply — the area under the curve.
 
-Switch functions and the left, right, midpoint, or trapezoid rule, then vary the partition count $n$ to watch the rectangle sums converge to the definite integral under the curve.
-
 ```interactive
 scene: riemann-sum-integral
 ```

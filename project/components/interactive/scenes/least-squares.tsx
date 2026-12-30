@@ -593,7 +593,12 @@ export function LeastSquaresScene({ sceneId, sceneContext, onFirstFrame }: Scene
                   cx={levelHandle.x}
                   cy={levelHandle.y}
                   r={20}
-                  style={{ touchAction: "none", cursor: dragKind === "level" ? "grabbing" : "grab" }}
+                  style={{
+                    touchAction: "none",
+                    cursor: dragKind === "level"
+                      ? 'url("/brand/cursor-grabbing.svg") 14 14, grabbing'
+                      : 'url("/brand/cursor-grab.svg") 14 14, grab',
+                  }}
                   {...handleEventProps("level")}
                 />
               </g>
@@ -617,7 +622,12 @@ export function LeastSquaresScene({ sceneId, sceneContext, onFirstFrame }: Scene
                   cx={slopeHandle.x}
                   cy={slopeHandle.y}
                   r={20}
-                  style={{ touchAction: "none", cursor: dragKind === "slope" ? "grabbing" : "grab" }}
+                  style={{
+                    touchAction: "none",
+                    cursor: dragKind === "slope"
+                      ? 'url("/brand/cursor-grabbing.svg") 14 14, grabbing'
+                      : 'url("/brand/cursor-grab.svg") 14 14, grab',
+                  }}
                   {...handleEventProps("slope")}
                 />
               </g>

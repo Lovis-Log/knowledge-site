@@ -174,7 +174,7 @@ The left panel recalls the geometric definition — project $w$ onto the directi
 scene: dot-projection
 ```
 
-*Reading guide: keep $w=(5,0)$ and the direction $(\dfrac{3}{5},\dfrac{4}{5})$ fixed; drag only the tip of $v$ or slide $|v|$ to compare the directed projection $w\cdot\hat{v}=3$ (unchanged as $|v|$ changes) with the dot product $v\cdot w=|v|\cdot 3$ (scales with $|v|$). Compare $|v|=1$ and $|v|=3$: what is the dot product each time, and why does a non-unit $v$ add the factor $|v|$?*
+*Reading guide: Scale $|v|$ to see $w\cdot\hat{v}=3$ stay fixed while $v\cdot w$ scales with $|v|$.*
 
 ## Duality
 

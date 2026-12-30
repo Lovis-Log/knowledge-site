@@ -50,8 +50,6 @@ $$
 
 几何图像：在实轴上以 $a$ 为中心、$\varepsilon$ 为半径画区间 $(a-\varepsilon,a+\varepsilon)$。定义说，无论区间多窄，数列最终都会整个掉进去，并且再也不出来。
 
-把 $\varepsilon$ 当作挑战者给出的误差带，拖动滑块观察门限 $N(\varepsilon)$ 如何随精度收紧而增大，并对照 $(-1)^n$ 在两个值之间来回跳动、永远无法稳定落入足够窄的带中。
-
 ```interactive
 scene: epsilon-n-compare
 ```

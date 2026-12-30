@@ -621,7 +621,7 @@ export function DerivativeSecantScene(props: DerivativeSecantSceneProps) {
 
       // Axis ticks
       ctx.save();
-      ctx.font = "10.5px system-ui, -apple-system, sans-serif";
+      ctx.font = "11.5px system-ui, -apple-system, sans-serif";
       ctx.fillStyle = P.faint;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
@@ -641,7 +641,7 @@ export function DerivativeSecantScene(props: DerivativeSecantSceneProps) {
 
       // Top-left legend
       ctx.save();
-      ctx.font = "600 10.5px system-ui, -apple-system, sans-serif";
+      ctx.font = "600 11.5px system-ui, -apple-system, sans-serif";
       ctx.textBaseline = "middle";
       const legendY = 15;
       let lx = 12;
@@ -691,7 +691,7 @@ export function DerivativeSecantScene(props: DerivativeSecantSceneProps) {
       if (st.zoom > 1.01) {
         const badgeText = curLang === "en" ? `Zoom ×${st.zoom}` : `局部放大 ×${st.zoom}`;
         ctx.save();
-        ctx.font = "700 10.5px system-ui, -apple-system, sans-serif";
+        ctx.font = "700 11.5px system-ui, -apple-system, sans-serif";
         const tw = ctx.measureText(badgeText).width;
         const bw = tw + 16;
         const bh = 20;
@@ -785,7 +785,7 @@ export function DerivativeSecantScene(props: DerivativeSecantSceneProps) {
           8,
         );
         ctx.save();
-        ctx.font = "700 10.5px system-ui, -apple-system, sans-serif";
+        ctx.font = "700 11.5px system-ui, -apple-system, sans-serif";
         ctx.fillStyle = P.green;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";

@@ -191,7 +191,7 @@ export function LinkedListInsertScene({ sceneId }: SceneComponentProps) {
         ctx.textBaseline = "middle";
         ctx.fillText(dataText, x + nodeW * 0.29, y);
 
-        ctx.font = "10px ui-monospace, monospace";
+        ctx.font = "11.5px ui-monospace, monospace";
         ctx.fillStyle = P.muted;
         ctx.fillText("next", splitX + (nodeW * 0.42) / 2, y);
 
@@ -203,7 +203,7 @@ export function LinkedListInsertScene({ sceneId }: SceneComponentProps) {
         }
 
         if (orphaned) {
-          ctx.font = "600 10.5px system-ui, -apple-system, sans-serif";
+          ctx.font = "600 11.5px system-ui, -apple-system, sans-serif";
           ctx.fillStyle = P.danger;
           ctx.fillText(
             curLang === "en" ? "Leaked!" : "孤立断链!",

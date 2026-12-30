@@ -50,8 +50,6 @@ The reading matters: the first two quantifiers belong to different people. $\var
 
 Geometrically, draw the interval $(a-\varepsilon,a+\varepsilon)$ around $a$. The definition says that however narrow the interval, the sequence eventually falls inside it and stays there.
 
-Treat $\varepsilon$ as the challenger's error band: drag the slider to see how the threshold $N(\varepsilon)$ grows as the demand tightens, and contrast this with $(-1)^n$ jumping between two values and never settling inside any sufficiently narrow band.
-
 ```interactive
 scene: epsilon-n-compare
 ```

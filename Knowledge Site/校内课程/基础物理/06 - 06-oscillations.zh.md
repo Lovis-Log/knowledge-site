@@ -510,7 +510,7 @@ scene: shm-phasor
 fallback: /images/basic-physics/06-rotating-vector-basic.svg
 ```
 
-*读图说明：拖动左侧旋转矢量端点或调节 $\varphi_0$ 滑块（可一键切至例 6.5 的 $\varphi_0=-45^\circ$），点击播放或按 $+T/8$ 步进，对照左圆矢量在 $x$ 轴上的投影与右侧 $x(t)=A\cos(\omega t+\varphi_0)$ 曲线同步运动，并核对各象限对应的 $x_0$、$v_0$ 正负号。*
+*读图说明：拖动旋转矢量，对照左圆 $x$ 轴投影与右侧余弦曲线及初相象限符号。*
 
 ### 6.4.2 用旋转矢量定初相位
 

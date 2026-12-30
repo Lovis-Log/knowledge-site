@@ -269,34 +269,34 @@ export function EpsilonNCompareScene(props: SceneComponentProps) {
         ctx.fillStyle = P.ink;
         ctx.fillText(curLang === "en" ? "Ex. 1 · Convergence" : "例 1 · 收敛数列", x0, leftBox.y + 17);
 
-        ctx.font = "11px ui-monospace, monospace";
+        ctx.font = "12px ui-monospace, monospace";
         ctx.fillStyle = P.muted;
         ctx.textAlign = "right";
         const fx = x0 - 6;
-        ctx.fillText("1", fx, yMid - 2);
-        ctx.fillText("3", fx, yMid + 11);
-        ctx.fillRect(fx - 8, yMid, 9, 1);
+        ctx.fillText("1", fx, yMid - 3);
+        ctx.fillText("3", fx, yMid + 12);
+        ctx.fillRect(fx - 9, yMid, 10, 1.2);
         ctx.textAlign = "center";
-        ctx.fillText("n", x0 - 12, y0 + ph + 16);
+        ctx.fillText("n", x0 - 12, y0 + ph + 17);
         for (const tick of [5, 10, 15, 20, 25, 30]) {
-          ctx.fillText(String(tick), X(tick), y0 + ph + 16);
+          ctx.fillText(String(tick), X(tick), y0 + ph + 17);
         }
 
         // Threshold tag (exact integer)
         ctx.fillStyle = P.danger;
-        ctx.font = "600 11px ui-monospace, monospace";
+        ctx.font = "600 12px ui-monospace, monospace";
         const gateText = N > EPSILON_N_MAX_TERMS ? `N=${N}→` : `N=${N}`;
         const tagW = ctx.measureText(gateText).width;
         const onRight = xGate + 6 + tagW <= x0 + pw - 2;
         ctx.textAlign = onRight ? "left" : "right";
-        ctx.fillText(gateText, onRight ? xGate + 6 : xGate - 6, y0 + 14);
+        ctx.fillText(gateText, onRight ? xGate + 6 : xGate - 6, y0 + 15);
 
         // Finite-sample scope cue
         ctx.textAlign = "right";
-        ctx.font = "10.5px system-ui, -apple-system, sans-serif";
+        ctx.font = "12px system-ui, -apple-system, sans-serif";
         ctx.fillStyle = P.faint;
         ctx.fillText(
-          curLang === "en" ? "First 30 terms (tail by proof)" : "仅画前 30 项（尾部由证明保证）",
+          curLang === "en" ? "First 30 terms" : "前 30 项",
           x0 + pw - 2,
           y0 + ph - 6,
         );
@@ -442,12 +442,12 @@ export function EpsilonNCompareScene(props: SceneComponentProps) {
           rightBox.y + 17,
         );
 
-        ctx.font = "11px system-ui, -apple-system, sans-serif";
+        ctx.font = "12px system-ui, -apple-system, sans-serif";
         ctx.fillStyle = P.muted;
         const subText = center === 1 ? "(1−ε, 1+ε)" : "(−ε, +ε)";
-        ctx.fillText(subText, x0, rightBox.y + 33);
+        ctx.fillText(subText, x0, rightBox.y + 34);
 
-        ctx.font = "11px ui-monospace, monospace";
+        ctx.font = "12px ui-monospace, monospace";
         ctx.fillStyle = center === 1 ? P.blue : P.muted;
         ctx.textAlign = "right";
         ctx.fillText("+1", x0 - 6, Y(1) + 4);
@@ -457,14 +457,14 @@ export function EpsilonNCompareScene(props: SceneComponentProps) {
 
         ctx.textAlign = "center";
         for (const tick of [2, 6, 10, 14]) {
-          ctx.fillText(String(tick), X(tick), y0 + ph + 15);
+          ctx.fillText(String(tick), X(tick), y0 + ph + 16);
         }
 
         // Compact callouts (shape + text, never crowded)
         const calloutSpace = pw - 6;
         const fit = (longText: string, shortText: string) =>
           ctx.measureText(longText).width <= calloutSpace ? longText : shortText;
-        ctx.font = "600 11.5px system-ui, -apple-system, sans-serif";
+        ctx.font = "600 12px system-ui, -apple-system, sans-serif";
         ctx.textAlign = "right";
         if (center === 1) {
           ctx.fillStyle = P.blue;

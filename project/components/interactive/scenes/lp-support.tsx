@@ -804,7 +804,12 @@ export function LpSupportScene({ sceneId, sceneContext, onFirstFrame }: SceneCom
                     cx={handleScreen.x}
                     cy={handleScreen.y}
                     r={20}
-                    style={{ touchAction: "none", cursor: dragKind === "line" ? "grabbing" : "grab" }}
+                    style={{
+                      touchAction: "none",
+                      cursor: dragKind === "line"
+                        ? 'url("/brand/cursor-grabbing.svg") 14 14, grabbing'
+                        : 'url("/brand/cursor-grab.svg") 14 14, grab',
+                    }}
                     {...handleDragHandlers("line")}
                   />
                 </g>
@@ -841,7 +846,12 @@ export function LpSupportScene({ sceneId, sceneContext, onFirstFrame }: SceneCom
                       cx={compassKnob.x}
                       cy={compassKnob.y}
                       r={18}
-                      style={{ touchAction: "none", cursor: dragKind === "rotate" ? "grabbing" : "grab" }}
+                      style={{
+                        touchAction: "none",
+                        cursor: dragKind === "rotate"
+                          ? 'url("/brand/cursor-grabbing.svg") 14 14, grabbing'
+                          : 'url("/brand/cursor-grab.svg") 14 14, grab',
+                      }}
                       {...handleDragHandlers("rotate")}
                     />
                   </g>

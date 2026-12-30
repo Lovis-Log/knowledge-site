@@ -386,7 +386,7 @@ scene: taylor-approx
 fallback: /images/math-ma-lectures/16-taylor-poly-approximation.svg
 ```
 
-*读图说明：切换 $\sin x$、$\cos x$、$e^x$ 与 $\ln(1+x)$ 并提高阶数 $n$，观察虚线多项式 $T_n(x)$ 在原点邻域内如何逐阶贴合蓝线原函数；在画布上左右拖动探测点 $x$，可直接读出红段余项 $|R_n(x)|=|f(x)-T_n(x)|$ 的数量级变化，切换到 $\ln(1+x)$ 时注意 $x>1$ 处提高阶数反而偏离的收敛边界。*
+*读图说明：提高阶数 $n$ 并拖动 $x$ 看余项收敛，切 $\ln(1+x)$ 注意 $x>1$ 发散边界。*
 
 ### 例 4：$\ln(1+x)$
 

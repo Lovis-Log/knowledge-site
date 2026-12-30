@@ -166,7 +166,7 @@ export function NashPayoffMatrixScene({ sceneId }: SceneComponentProps) {
 
       // Tick labels + axis titles
       ctx.save();
-      ctx.font = "10px ui-monospace, monospace";
+      ctx.font = "11.5px ui-monospace, monospace";
       ctx.fillStyle = P.muted;
       ctx.textAlign = "center";
       for (const t of [0, 0.5, 1]) {
@@ -178,7 +178,7 @@ export function NashPayoffMatrixScene({ sceneId }: SceneComponentProps) {
         const [, py] = toPx(0, t);
         ctx.fillText(t === 0 ? "0" : t === 1 ? "1" : "0.5", ox - 8, py + 3.5);
       }
-      ctx.font = "600 10.5px system-ui, -apple-system, sans-serif";
+      ctx.font = "600 11.5px system-ui, -apple-system, sans-serif";
       ctx.fillStyle = P.muted;
       ctx.textAlign = "center";
       const xTitle =
@@ -430,7 +430,7 @@ export function NashPayoffMatrixScene({ sceneId }: SceneComponentProps) {
           ? "Not an equilibrium"
           : "非均衡";
       ctx.save();
-      ctx.font = "700 10.5px system-ui, -apple-system, sans-serif";
+      ctx.font = "700 11.5px system-ui, -apple-system, sans-serif";
       const tw = ctx.measureText(badgeText).width;
       const bw = tw + 18;
       const bh = 21;

@@ -26,13 +26,11 @@ $$
 p^{(0)}=0,\qquad p^{(i)}=\sum_{j=1}^{i}p_j,\quad i=1,2,\cdots,
 $$
 
-
 以 $p^{(i)}$ 为分点把 $(0,1)$ 分成一系列小区间 $(p^{(i-1)},p^{(i)}]$。对 $R\sim U(0,1)$，
 
 $$
 P\{p^{(i-1)}<R\le p^{(i)}\}=p^{(i)}-p^{(i-1)}=p_i ,
 $$
-
 
 于是事件 $\{p^{(i-1)}<R\le p^{(i)}\}$ 与 $\{X=x_i\}$ **同概率**，可以用“$R$ 落在哪个小区间”来模拟 $X$ 的取值。这就是**逆变换抽样**的离散版本，也是所有“离散事件模拟”的底层机制。
 
@@ -76,13 +74,11 @@ $$
 \int_{-\infty}^{x_i}f(x)\,\mathrm dx=R_i \tag{16.1}
 $$
 
-
 的解 $x_i$ 就是密度为 $f(x)$ 的随机抽样。原书给了完整证明（p.460）：设 $F$ 严格单调增、反函数 $x=F^{-1}(y)$ 存在，记 $\eta=F(\xi)$ 的分布函数为 $G(y)$，则
 
 $$
 G(y)=P\{\eta\le y\}=P\{F(\xi)\le y\}=P\{\xi\le F^{-1}(y)\}=F\bigl(F^{-1}(y)\bigr)=y,
 $$
-
 
 即 $G(y)=0\ (y\le0)$、$=y\ (0<y<1)$、$=1\ (y\ge1)$，故 $\eta\sim U(0,1)$。反过来，$R\sim U(0,1)$ 时 $\xi=F^{-1}(R)$ 的分布函数恰为 $F$。因此只要 $F^{-1}$ 存在，**求 $x_t=F^{-1}(R_t)$ 即解 $F(x_t)=R_t$** 就得到抽样。
 
@@ -91,7 +87,6 @@ $$
 $$
 f(x)=\begin{cases}\lambda e^{-\lambda x},&x>0,\\0,&x\le0\end{cases}
 $$
-
 
 的随机抽样。
 
@@ -103,13 +98,11 @@ R_i=\int_0^{x_i}\lambda e^{-\lambda x}\,\mathrm dx=1-e^{-\lambda x_i}
 x_i=-\frac1\lambda\ln(1-R_i).
 $$
 
-
 因 $1-R_i$ 也服从均匀分布，可简化为
 
 $$
 x_i=-\frac1\lambda\ln R_i .
 $$
-
 
 （`numpy.random.exponential(scale=1/λ)` 的内部就是这一步。）原书顺带说明：**NumPy 已内置常用分布的抽样函数，实际不必自己生成**（p.461）。
 
@@ -130,7 +123,6 @@ P\left\{\frac{\frac1n\sum_{i=1}^{n}\xi_i-a}{\frac{\sigma}{\sqrt n}}<x_\alpha\rig
 \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{x_\alpha}e^{-\frac{x^2}{2}}\,\mathrm dx . \tag{16.2}
 $$
 
-
 对称形式（(16.3)，p.461）：
 
 $$
@@ -138,20 +130,17 @@ P\left\{\left|\frac1n\sum_{i=1}^{n}\xi_i-a\right|<\frac{x_{\frac{\alpha}{2}}\sig
 \frac{2}{\sqrt{2\pi}}\int_0^{x_{\frac{\alpha}{2}}}e^{-\frac{x^2}{2}}\,\mathrm dx .
 $$
 
-
 若记
 
 $$
 \frac{2}{\sqrt{2\pi}}\int_0^{x_{\frac{\alpha}{2}}}e^{-\frac{x^2}{2}}\,\mathrm dx=1-\alpha, \tag{16.4}
 $$
 
-
 则 $n$ 很大时不等式
 
 $$
 \left|\frac1n\sum_{i=1}^{n}\xi_i-a\right|<\frac{x_{\frac{\alpha}{2}}\sigma}{\sqrt n} \tag{16.5}
 $$
-
 
 以概率 $1-\alpha$ 成立。$\alpha$ 为显著性水平，$1-\alpha$ 为置信水平，$x_{\frac{\alpha}{2}}$ 为标准正态分布的 $\dfrac{\alpha}{2}$ 分位数。
 
@@ -184,13 +173,11 @@ $$
 I=\iint_{x^2+y^2\le1}\sqrt{1-x^2}\,\mathrm dx\,\mathrm dy .
 $$
 
-
 **模型/算法（几何概率 / 命中率法）。** 被积函数以 $\sqrt{1-x^2}$ 为曲面、以 $z=0,x^2+y^2\le1$ 为底，$I$ 是柱体 $D$ 的体积。把 $D$ 包在长方体
 
 $$
 \Omega:\ |x|\le1,\ |y|\le1,\ 0\le z\le1,
 $$
-
 
 其体积为 4。在 $\Omega$ 内产生均匀分布的 $N$ 个点，有 $n$ 个落在 $D$ 内，则命中概率
 
@@ -199,7 +186,6 @@ p=\frac{V_D}{V_\Omega}=\frac{I}{4}\approx\frac{n}{N}
 \;\Longrightarrow\;
 I\approx\frac{4n}{N}.
 $$
-
 
 原书程序 `Pex16_4.py`（$N=10^7$）：
 
@@ -229,7 +215,6 @@ $$
 \frac{n}{1000000}\approx\frac{\pi}{4}\;\Longrightarrow\;\pi\approx\frac{4n}{1000000}.
 $$
 
-
 ```python
 from numpy.random import rand
 import numpy as np
@@ -245,8 +230,6 @@ print(4 * n / N)
 > - 输入：$N$；输出：$\pi$ 的近似值与相对误差。
 > - 验证：16.5 在 $N=10^6$ 下本机（种子 0/1）得 3.1414、3.1426，误差 0.007%、0.032%；16.6 的 $N=10^4$ 本机（种子 4）得 **3.1516、误差 0.319%**，与书中 3.151/0.306% 同量级但**不同位**——**因为书中未设种子，$N=10^4$ 时结果本身就±0.3% 地跳动**。这条差异正好说明“必须交代种子与重复次数”。
 
-调节随机点数量并重新投点，观察单位正方形内落入圆内的点如何逼近面积比 $\dfrac{\pi}{4}$、估计值 $\dfrac{4n}{N}$ 怎样随 $N$ 增大而向 $\pi$ 收敛；对照例 16.5 与 16.6 的两种取样设计。
-
 ```interactive
 scene: monte-carlo-pi
 ```
@@ -259,13 +242,11 @@ $$
 f(x,y)=\frac{1}{20000\pi}e^{-\frac{x^2+y^2}{20000}} .
 $$
 
-
 - **模型。** 所求概率
 
 $$
 p=\iint_{\frac{x^2}{120^2}+\frac{y^2}{80^2}\le1}\frac{1}{20000\pi}e^{-\frac{x^2+y^2}{20000}}\,\mathrm dx\,\mathrm dy .
 $$
-
 
 数值积分得 $p=0.3754$；也可模拟发射 $N$ 发、统计落入椭圆的次数 $n$，用频率近似概率。原书 `Pex16_7.py` 同时跑两条路：`dblquad` 数值解 + `np.random.multivariate_normal([0,0], 10000*np.identity(2), size=N)`（$N=10^6$）。
 
@@ -284,7 +265,6 @@ $$
 $$
 f(x)=(1-x^3)\sin(3x),\qquad -2\pi\le x\le2\pi
 $$
-
 
 的最大值。
 
@@ -316,7 +296,6 @@ $$
 P\{X=k\}=e^{-\lambda}\frac{\lambda^k}{k!},\qquad k=0,1,2,\cdots,\quad \lambda=10 .
 $$
 
-
 问每天购进多少束才能获得最好收益。
 
 **模型/算法（离散报童的临界分位数）。** 设每天购进 $u$ 束。若需求 $X\le u$，收入 $bX-au$；若 $X>u$，收入 $bu-au$。期望收入
@@ -325,14 +304,12 @@ $$
 J(u)=-au+\sum_{k=0}^{u}bk\,e^{-\lambda}\frac{\lambda^k}{k!}+\sum_{k=u+1}^{\infty}bu\,e^{-\lambda}\frac{\lambda^k}{k!}.
 $$
 
-
 最优购进量 $u^*$ 满足 $J(u^*)\ge J(u^*+1)$ 且 $J(u^*)\ge J(u^*-1)$。由
 
 $$
 J(u+1)-J(u)=-a+be^{-\lambda}\sum_{k=u+1}^{\infty}\frac{\lambda^k}{k!}
 =-a+b\left(1-\sum_{k=0}^{u}e^{-\lambda}\frac{\lambda^k}{k!}\right),
 $$
-
 
 得最优条件
 
@@ -341,13 +318,11 @@ $$
 1-\sum_{k=0}^{u^*-1}e^{-\lambda}\frac{\lambda^k}{k!}\ge\frac ab .
 $$
 
-
 记泊松分布函数 $F(i)=P\{X\le i\}$，则
 
 $$
 F(u^*-1)\le 1-\frac ab\le F(u^*).
 $$
-
 
 代入 $a=2,b=3,\lambda=10$：$1-\dfrac{a}{b}=0.3333$，查表或计算得 $F(8)=0.3328$、$F(9)=0.4579$，故 **$u^*=9$**。
 
@@ -375,7 +350,6 @@ print(u, poisson.cdf(u - 1, lam), poisson.cdf(u, lam))
 $$
 c_k=c_{k-1}+t_k,\qquad g_k=\max(c_k,g_{k-1})+s_k,\qquad w_k=\max(0,\ g_{k-1}-c_k),\quad k=2,3,\cdots,
 $$
-
 
 其中 $s_k$ 为第 $k$ 位顾客的服务时间。这三条式子就是单服务员排队系统的全部动力学：**到达时刻由间隔累加；离开时刻取“到达”与“前一顾客离开”的较大者再加服务时间；等待时间是两者的正部。**
 
@@ -424,7 +398,6 @@ y=174.42\left(\frac{x_1}{x_5}\right)\left(\frac{x_3}{x_2-x_1}\right)^{0.85}
 \sqrt{\frac{1-2.62\left[1-0.36\left(\frac{x_4}{x_2}\right)^{-0.56}\right]^{\frac{3}{2}}\left(\frac{x_4}{x_2}\right)^{1.16}}{x_6x_7}} .
 $$
 
-
 $y$ 的目标值 $y_0=1.50$；偏离 $y_0\pm0.1$ 为次品（损失 1000 元），偏离 $y_0\pm0.3$ 为废品（损失 9000 元）。零件标定值与容差等级见表 16.3（p.470）：容差 $A=\pm1\%$、$B=\pm5\%$、$C=\pm10\%$（相对标定值）。
 
 | | $x_1$ | $x_2$ | $x_3$ | $x_4$ | $x_5$ | $x_6$ | $x_7$ |
@@ -442,7 +415,6 @@ $$
 x_4\sim N(0.1,(\frac{0.01}{3})^2),\ x_5\sim N(1.5,0.05^2),\ x_6\sim N(16,(\frac{0.8}{3})^2),\ x_7\sim N(0.75,0.0125^2).
 $$
 
-
 注意换算：$B$ 级是 $\pm5\%$ 的**绝对半宽**（$0.1\times5\%=0.005$、$0.3\times5\%=0.015$、$0.75\times5\%=0.0375$、$16\times5\%=0.8$），$C$ 级是 $\pm10\%$（$1.5\times10\%=0.15$、$0.1\times10\%=0.01$），再各自除以 3 得 $\sigma$。**这一步是本题最容易算错的地方**。
 
 **模型/算法。** $y$ 是随机变量的复杂非线性函数，**无法解析得到 $y$ 的分布**（p.470）。用随机模拟：模拟生产 100000 件，逐件算 $y$ 与损失，求平均损失。
@@ -450,7 +422,6 @@ $$
 $$
 \text{损失}(y)=\begin{cases}9000, & |y-y_0|\ge0.3,\\ 1000, & 0.1\le|y-y_0|<0.3,\\ 0, & |y-y_0|<0.1 .\end{cases}
 $$
-
 
 **Python 实现（原书 `Pex16_11`，p.470–471）。**
 

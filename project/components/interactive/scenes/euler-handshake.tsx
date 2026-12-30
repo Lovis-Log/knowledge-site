@@ -707,7 +707,7 @@ export function EulerHandshakeScene({ sceneId }: SceneComponentProps) {
                 y2={y2}
                 stroke="transparent"
                 strokeWidth={18}
-                style={{ cursor: "pointer" }}
+                style={{ cursor: 'url("/brand/cursor-ring.svg") 16 16, pointer' }}
                 onClick={(e) => {
                   e.stopPropagation();
                   handleEdgeRemove(key);
@@ -749,7 +749,7 @@ export function EulerHandshakeScene({ sceneId }: SceneComponentProps) {
                     handleVertexClick(i);
                   }
                 }}
-                style={{ cursor: "pointer", outline: "none" }}
+                style={{ cursor: 'url("/brand/cursor-ring.svg") 16 16, pointer', outline: "none" }}
               >
                 {isFocused || isSelected ? (
                   <circle

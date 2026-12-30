@@ -89,31 +89,65 @@
   position: relative;
   display: flex;
   align-items: center;
+  gap: 7px;
   flex: 1 1 auto;
   min-width: 0;
   max-width: 340px;
+  padding: 0 6px 0 11px;
+  border-radius: 9px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--muted);
+  transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+.searchWrap:hover {
+  border-color: var(--line-strong);
+}
+.searchWrap:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+  color: var(--ink);
 }
 .searchIcon {
-  position: absolute;
-  left: 11px;
-  top: 50%;
-  transform: translateY(-50%);
+  flex: none;
   width: 16px;
   height: 16px;
   color: var(--muted);
-  pointer-events: none;
 }
 .searchWrap input {
   flex: 1 1 auto;
   width: 100%;
   min-width: 0;
-  background: var(--surface);
+  background: transparent;
   color: var(--ink);
-  border-radius: 8px;
-  border: 1px solid var(--rule);
-  padding: 9px 13px 9px 34px;
+  border: 0;
+  outline: 0;
+  padding: 9px 0;
   font: inherit;
   font-size: .9rem;
+}
+.searchWrap input:focus-visible {
+  outline: none;
+}
+.searchWrap .searchClear {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  transition: color 140ms var(--ease), background-color 140ms var(--ease);
+}
+.searchWrap .searchClear::after { content: none; }
+.searchWrap .searchClear:hover,
+.searchWrap .searchClear:focus-visible {
+  color: var(--ink);
+  background: var(--hover);
 }
 .results { animation: enter 200ms var(--ease); }
 @keyframes enter { from { opacity: 0; transform: translateY(4px); } }

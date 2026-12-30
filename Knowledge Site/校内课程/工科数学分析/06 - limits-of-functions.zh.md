@@ -103,7 +103,7 @@ $$\delta=\min\{\ln(1+\varepsilon),\,-\ln(1-\varepsilon)\}>0,$$
 scene: epsilon-delta
 ```
 
-*读图说明：沿用例 1 的 $e^x$ 与精确门限 $\delta^*(\varepsilon)=\ln(1+\varepsilon)$：固定 $\varepsilon$ 后拖动 $\delta$，不超过 $\delta^*$ 时去心邻域内的点都严格落在值带内，越过 $\delta^*$ 就会出现反例点。把中心点 $x=0$ 的取值依次换成 $1$、$1.5$ 或无定义，判定为什么不变？再取 $\varepsilon=0.5$，口算 $\delta^*$ 并核对滑块读数。*
+*读图说明：拖 $\delta$ 越过 $\delta^*$ 见反例点，改中心点取值确认极限与该点无关。*
 
 **例 2** 设 $s(t)=t^3$，证明 $\lim\limits_{t\to1}\dfrac{s(t)-s(1)}{t-1}=3$。
 

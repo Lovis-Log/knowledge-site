@@ -497,8 +497,7 @@ test("three C++ chapters add a top-level fence, italic reading guide, migration 
     const after = lines.slice(fence.end).find((line) => line.trim()) ?? "";
     assert.match(after, /^\*读图说明：.*\*$/);
     assert.doesNotMatch(after, /^>\s*\*/, "reading guide stays outside blockquotes");
-    const migration = lines.slice(fence.end).find((line) => line.startsWith("**迁移题**"));
-    assert.ok(migration && migration.length > 20, `${target.chapter}: migration question`);
+    assert.ok(after.length <= 120, `${target.chapter}: reading guide must stay concise`);
     assert.ok(existsSync(resolve(PROJECT_ROOT, "public" + target.fallback)), target.fallback);
   }
 });
@@ -575,12 +574,10 @@ test("OJ 24 F keeps its original question, solution, figure and keys while the s
     const fold = root.querySelector(".fold-proof");
     assert.ok(fold && fold.textContent?.includes("#include"));
     assert.doesNotMatch(fold?.textContent ?? "", /读图说明|迁移题|区间合并：逐个并入有序窗口/);
-    // Reading guide and migration question stay visible outside the fold.
+    // Reading guide stays concise and visible outside the fold.
     const paragraphs = [...root.querySelectorAll("p")];
     const guide = paragraphs.find((p) => p.textContent?.includes("读图说明：三组窗口"));
-    const migration = paragraphs.find((p) => p.textContent?.includes("迁移题"));
     assert.ok(guide && !guide.closest("[data-fold-kind]"));
-    assert.ok(migration && !migration.closest("[data-fold-kind]"));
   } finally {
     win.close();
   }

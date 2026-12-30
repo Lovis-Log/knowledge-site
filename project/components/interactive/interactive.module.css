@@ -188,7 +188,7 @@
 .slider {
   appearance: none;
   width: 140px;
-  height: 4px;
+  height: 5px;
   border-radius: 999px;
   background: linear-gradient(
     to right,
@@ -208,8 +208,8 @@
 
 .slider::-webkit-slider-thumb {
   appearance: none;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: var(--page-sheet);
   border: 2px solid var(--accent);
@@ -223,8 +223,8 @@
 }
 
 .slider::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: var(--page-sheet);
   border: 2px solid var(--accent);
@@ -271,11 +271,11 @@
 
 @media (hover: hover) and (pointer: fine) {
   .canvasInteractive {
-    cursor: url("/brand/cursor-ring.svg") 16 16, grab !important;
+    cursor: url("/brand/cursor-grab.svg") 14 14, grab !important;
   }
 
   .canvasInteractive:active {
-    cursor: url("/brand/cursor-ring.svg") 16 16, grabbing !important;
+    cursor: url("/brand/cursor-grabbing.svg") 14 14, grabbing !important;
   }
 
   .canvasClickable {
@@ -305,14 +305,8 @@
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-}
-
-.probe::-webkit-scrollbar,
-.readout::-webkit-scrollbar {
-  display: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .readout {
@@ -332,6 +326,10 @@
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
+}
+
+.readout::-webkit-scrollbar {
+  display: none;
 }
 
 .srOnly {
@@ -357,12 +355,12 @@
 
 @media (hover: hover) and (pointer: fine) {
   .basisHandle:hover {
-    cursor: grab !important;
+    cursor: url("/brand/cursor-grab.svg") 14 14, grab !important;
     background: radial-gradient(var(--accent-soft), transparent 70%);
   }
 
   .basisHandle:active {
-    cursor: grabbing !important;
+    cursor: url("/brand/cursor-grabbing.svg") 14 14, grabbing !important;
   }
 }
 

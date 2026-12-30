@@ -106,7 +106,7 @@ Concretely: if we read her coordinates $(\dfrac{5}{3},\dfrac{1}{3})$ as if they 
 scene: basis-coordinates
 ```
 
-*Reading guide: keep the arrow fixed and drag its tip or slide her coordinates $c_1,c_2$ to rebuild her coordinates from $b_1=(2,1)$ and $b_2=(-1,1)$. Then switch the translation direction: $A$ takes her coordinates to our $(3,2)$, and $A^{-1}$ takes them back to her $(\dfrac{5}{3},\dfrac{1}{3})$. Does the round trip return the starting coordinates? Try her $(-1,2)$: does translating there and back still give $(-1,2)$?*
+*Reading guide: Switch $A$ and $A^{-1}$ to check the same arrow translating between two bases.*
 
 ## From our language into hers
 

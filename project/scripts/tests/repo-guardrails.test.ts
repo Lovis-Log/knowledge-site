@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, join, relative, resolve } from "node:path";
@@ -139,12 +140,16 @@ test("D-03: Knowledge Site prose has zero 教师* labels, 易错点 labels, or u
   assert.deepEqual(violations, [], `D-03 prose violations:\n${violations.join("\n")}`);
 });
 
-// D-02: Any new SVG outside the legacy allowlist must pass check-svg-math-layout.py --new-spec.
-test("D-02: All new teaching SVGs outside svg-legacy-allowlist.json pass --new-spec check", () => {
+// D-02: Any new OR modified/redrawn SVG (not in allowlist or hash changed) must pass check-svg-math-layout.py --new-spec.
+test("D-02: All new or modified teaching SVGs outside unchanged svg-legacy-allowlist.json pass --new-spec check", () => {
   const allowlistPath = join(PROJECT_DIR, "scripts", "svg-legacy-allowlist.json");
   assert.ok(existsSync(allowlistPath), "Missing scripts/svg-legacy-allowlist.json");
-  const parsed = JSON.parse(readFileSync(allowlistPath, "utf8")) as { files: string[] };
+  const parsed = JSON.parse(readFileSync(allowlistPath, "utf8")) as {
+    files: string[];
+    hashes?: Record<string, string>;
+  };
   const allowlist = new Set(parsed.files.map((p) => p.replaceAll("\\", "/")));
+  const hashes = parsed.hashes ?? {};
   assert.ok(allowlist.size > 0, "Expected legacy SVG entries in allowlist");
 
   const publicDir = join(PROJECT_DIR, "public");
@@ -152,11 +157,18 @@ test("D-02: All new teaching SVGs outside svg-legacy-allowlist.json pass --new-s
     ...walkFiles(join(publicDir, "images"), ".svg"),
     ...walkFiles(join(publicDir, "course-materials"), ".svg"),
   ];
-  const newSvgs = svgs.filter((file) => !allowlist.has(relative(publicDir, file).replaceAll("\\", "/")));
-  if (newSvgs.length > 0) {
+  const toAudit = svgs.filter((file) => {
+    const rel = relative(publicDir, file).replaceAll("\\", "/");
+    if (!allowlist.has(rel)) return true;
+    const expectedHash = hashes[rel];
+    if (!expectedHash) return false;
+    const actualHash = createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 16);
+    return actualHash !== expectedHash;
+  });
+  if (toAudit.length > 0) {
     const checker = join(PROJECT_DIR, "scripts", "check-svg-math-layout.py");
     assert.ok(existsSync(checker), "Missing scripts/check-svg-math-layout.py");
-    execFileSync("python", ["-X", "utf8", checker, "--new-spec", "--files", ...newSvgs], {
+    execFileSync("python", ["-X", "utf8", checker, "--new-spec", "--files", ...toAudit], {
       cwd: REPO_ROOT,
       stdio: "pipe",
     });
@@ -242,4 +254,79 @@ test("D-09: Heavy modules stay decoupled from Library, Book, Chapter, Annotation
       assert.ok(bytes < maxBytes, `${label} initial JS bundle is ${bytes} bytes (budget < ${maxBytes})`);
     }
   }
+});
+
+// D-10: Interactive diagram reading guides stay concise (single sentence, no bloated essays or redundant 换条件/迁移题).
+test("D-10: Interactive diagram reading guides stay concise across Knowledge Site", () => {
+  const mdFiles = walkFiles(KNOWLEDGE_SITE, ".md").filter((f) => !f.endsWith("README.md"));
+  const violations: string[] = [];
+  for (const file of mdFiles) {
+    const rel = relative(REPO_ROOT, file).replaceAll("\\", "/");
+    const lines = readFileSync(file, "utf8").split(/\r?\n/);
+    for (let i = 0; i < lines.length; i++) {
+      if (lines[i].trim() !== "```interactive") continue;
+      let end = i + 1;
+      while (end < lines.length && lines[end].trim() !== "```") end++;
+      let nextIdx = end + 1;
+      while (nextIdx < lines.length && !lines[nextIdx].trim()) nextIdx++;
+      const next = lines[nextIdx]?.trim() ?? "";
+      if (/^\*(?:读图说明|Figure|How to read|Reading guide)[：:]/i.test(next) && next.endsWith("*")) {
+        if (next.length > 130) {
+          violations.push(`${rel}:${nextIdx + 1}: interactive guide too verbose (${next.length} > 130 chars): ${next.slice(0, 72)}…`);
+        }
+        let afterIdx = nextIdx + 1;
+        while (afterIdx < lines.length && !lines[afterIdx].trim()) afterIdx++;
+        const after = lines[afterIdx]?.trim() ?? "";
+        if (/^\*换条件[：:]|^\*\*迁移题\*\*/.test(after)) {
+          violations.push(`${rel}:${afterIdx + 1}: redundant extra interactive prompt (${after.slice(0, 40)}…)`);
+        }
+      }
+      i = end;
+    }
+  }
+  assert.deepEqual(violations, [], `D-10 interactive guide conciseness violations:\n${violations.join("\n")}`);
+});
+
+// D-11: Brand custom cursors cover sliders, drag handles, and custom search clear buttons without OS cursor leaks.
+test("D-11: Brand custom cursors cover range sliders, interactive handles, and all search inputs", () => {
+  for (const file of ["cursor-arrow.svg", "cursor-ring.svg", "cursor-text.svg", "cursor-grab.svg", "cursor-grabbing.svg"]) {
+    const full = join(PROJECT_DIR, "public", "brand", file);
+    assert.ok(existsSync(full), `Missing brand cursor SVG: ${file}`);
+    assert.match(readFileSync(full, "utf8"), /<svg\b[^>]*viewBox=/, `Invalid SVG: ${file}`);
+  }
+
+  const refinementsCss = readFileSync(join(PROJECT_DIR, "app", "reader-refinements.css"), "utf8");
+  assert.match(refinementsCss, /input\[type="search"\]::-webkit-search-cancel-button[\s\S]*?display:\s*none/);
+  assert.match(refinementsCss, /:not\(\[type="range"\]\)/, "range inputs must be excluded from text I-beam cursor");
+  assert.match(refinementsCss, /input\[type="range"\][^{]*\{[^}]*cursor-ring\.svg/);
+  assert.match(refinementsCss, /input\[type="range"\]::-webkit-slider-thumb[^{]*\{[^}]*cursor-grab\.svg/);
+  assert.match(refinementsCss, /input\[type="range"\]:active::-webkit-slider-thumb[^{]*\{[^}]*cursor-grabbing\.svg/);
+  assert.doesNotMatch(refinementsCss, /cursor:\s*(?:grab|grabbing)\s*(?:!important)?\s*;/, "reader-refinements.css must pair grab/grabbing with brand SVG");
+
+  // Search inputs across favorites, annotations, annotation panel, and mobile contents must provide custom clear buttons.
+  for (const rel of [
+    "components/favorites.tsx",
+    "components/annotations.tsx",
+    "components/reading-annotation-panel.tsx",
+    "components/mobile-contents.tsx",
+  ]) {
+    const src = readFileSync(join(PROJECT_DIR, rel), "utf8");
+    assert.match(src, /清空搜索|Clear search/, `${rel} must provide a custom search clear button`);
+  }
+
+  // Interactive scene CSS/TSX must never leak bare OS grab/grabbing/ew-resize cursors without a brand SVG URL.
+  const interactiveDir = join(PROJECT_DIR, "components", "interactive");
+  const interactiveFiles = [...walkFiles(interactiveDir, ".css"), ...walkFiles(interactiveDir, ".tsx")];
+  const cursorLeaks: string[] = [];
+  for (const file of interactiveFiles) {
+    const rel = relative(PROJECT_DIR, file).replaceAll("\\", "/");
+    const src = readFileSync(file, "utf8");
+    if (/cursor:\s*(?:grab|grabbing|ew-resize)\s*(?:!important)?\s*;/.test(src)) {
+      cursorLeaks.push(`${rel}: raw CSS grab/grabbing/ew-resize cursor without /brand/cursor-*.svg`);
+    }
+    if (/cursor:\s*["'](?:grab|grabbing|pointer|ew-resize)["']/.test(src)) {
+      cursorLeaks.push(`${rel}: raw inline cursor style without /brand/cursor-*.svg`);
+    }
+  }
+  assert.deepEqual(cursorLeaks, [], `D-11 interactive cursor leaks:\n${cursorLeaks.join("\n")}`);
 });

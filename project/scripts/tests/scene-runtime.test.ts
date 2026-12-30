@@ -241,6 +241,9 @@ test("all interactive frames share frameless chrome, top-left 交互 pill badge,
   const jobs = [{ id: "A", weight: 2, value: 3 }, { id: "B", weight: 3, value: 4 }];
   const packHtml = renderToStaticMarkup(createElement(KnapsackView, { jobs, steps: comparePasses(6, jobs) }));
   assert.match(packHtml, /study-badge[^>]*>.*交互/);
+  assert.match(packHtml, /pack-baseline/, "knapsack shows Round 1 baseline row before item B");
+  assert.match(packHtml, /pack-arc/, "knapsack renders curved SVG dependency arc between dp[j-w] and dp[j]");
+  assert.match(packHtml, /B \+ B/, "knapsack flags duplicated item B on ascending pass");
   assert.doesNotMatch(packHtml, /<details>/, "knapsack renders all 9 cells inline without a clipped details fallback");
   const refinementsCss = await readFile("app/reader-refinements.css", "utf8");
   assert.doesNotMatch(refinementsCss, /\.pack-grid\s*\{\s*display:\s*none/);

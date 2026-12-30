@@ -163,8 +163,6 @@ Public technical reports show wide variation:
 
 These are full fine-tunes, not parameter-efficient ones.
 
-Training is gradient descent on a loss surface: use the 2D contour canvas below to review how learning rate, momentum and ill-conditioned curvature affect convergence, connecting with the warm-up and decay schedules above.
-
 ```interactive
 scene: gradient-descent
 ```

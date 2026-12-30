@@ -38,6 +38,7 @@ import svg_math_text as smt  # noqa: E402
 
 REPO_ROOT = SCRIPT_DIR.parents[1]
 IMAGE_ROOT = REPO_ROOT / "project" / "public" / "images"
+COURSE_MATERIALS_ROOT = REPO_ROOT / "project" / "public" / "course-materials"
 
 # Folders dominated by source code identifiers; underscores/carets there are code.
 CODE_DIRS = {
@@ -663,8 +664,13 @@ def scan_all(
     image_root = root or IMAGE_ROOT
     if files:
         paths = [str(p.resolve()) for p in files]
-    else:
+    elif root is not None:
         paths = sorted(glob.glob(str(image_root / "**" / "*.svg"), recursive=True))
+    else:
+        paths = sorted(
+            glob.glob(str(IMAGE_ROOT / "**" / "*.svg"), recursive=True)
+            + glob.glob(str(COURSE_MATERIALS_ROOT / "**" / "*.svg"), recursive=True)
+        )
     findings: list[Finding] = []
     infos: list[dict] = []
     for p in paths:

@@ -282,8 +282,6 @@ print(df.dtypes)
 
 到这一步，数据已经可以直接用于绘图（下一章会继续）。
 
-作为下一段数据实验的预热：用 NumPy 的随机数生成大量样本并观察统计量收敛，体会第三方库与数组/表格如何让几十行代码完成一次 Monte Carlo 模拟。
-
 ```interactive
 scene: monte-carlo-pi
 ```

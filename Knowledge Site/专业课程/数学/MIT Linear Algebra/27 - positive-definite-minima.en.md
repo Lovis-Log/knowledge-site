@@ -132,12 +132,9 @@ A negative coefficient appears, so the form is negative along $y\neq 0$, $x=-3y$
 > So **completing the square is Gaussian elimination**. Positive pivots mean the quadratic form can be written as a sum of squares with positive coefficients. In general, positive definiteness is equivalent to a factorization $A=LDL^{\mathsf T}$ with every diagonal entry of $D$ positive.
 >
 
-Adjust the symmetric matrix entries $a,b,c$ to watch the contours form a bowl, saddle, or trough, and check the signs of leading minors and eigenvalues.
-
 ```interactive
 scene: quadratic-principal-axes
 ```
-
 
 ## From calculus to matrices: the second-order condition
 

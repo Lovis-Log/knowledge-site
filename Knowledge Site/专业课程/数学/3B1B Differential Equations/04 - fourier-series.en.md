@@ -186,8 +186,6 @@ The demonstration uses $101$ vectors, $n$ from $-50$ to $50$. Each integral is c
 
 Once the constants are known, each sets an initial angle and length for one small vector. Set them all rotating, add them tip to tail, and the final tip traces an approximation of the original path. As the number of vectors grows, the approximation improves.
 
-Adjust the rotating vectors and the target shape in the interactive canvas, and watch how joining the vectors tip to tail traces the outline step by step.
-
 ```interactive
 scene: fourier-epicycles
 ```

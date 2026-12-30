@@ -72,12 +72,19 @@
 
 .handle {
   touch-action: none;
-  cursor: grab;
   outline: none;
 }
 
-.handle:active {
-  cursor: grabbing;
+@media (hover: hover) and (pointer: fine) {
+  .handle,
+  .handle * {
+    cursor: url("/brand/cursor-grab.svg") 14 14, grab !important;
+  }
+
+  .handle:active,
+  .handle:active * {
+    cursor: url("/brand/cursor-grabbing.svg") 14 14, grabbing !important;
+  }
 }
 
 .hit {

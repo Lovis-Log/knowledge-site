@@ -684,7 +684,7 @@ test("chapters: one top-level interactive fence with an adjacent italic caption 
     assert.equal(lines[fence.end + 2].trim(), "", `${target.file}: caption must be separated by a blank line`);
     assert.ok(captionLine.startsWith(target.lang === "en" ? "*Figure:" : "*读图说明："), `${target.file}: caption prefix`);
     assert.ok(captionLine.endsWith("*"), `${target.file}: italic caption must close`);
-    assert.ok(captionLine.includes(target.lang === "en" ? "?" : "？"), `${target.file}: caption needs a testable question`);
+    assert.ok(captionLine.length <= 120, `${target.file}: caption must stay concise`);
     assert.ok(captionLine.includes(target.captionIncludes), `${target.file}: caption focus`);
     assert.ok(!/^\s/.test(captionLine), `${target.file}: caption must be top-level`);
     assert.equal(isDiagramGuide(captionLine.slice(1, -1), false), true, `${target.file}: caption must be recognised as a diagram guide`);

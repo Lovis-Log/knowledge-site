@@ -234,12 +234,12 @@ export function AgentLoopBudgetScene({ sceneId }: SceneComponentProps) {
       ctx.textBaseline = "middle";
       ctx.textAlign = "left";
       const titleText = curLang === "en" ? "Context · 128k" : "上下文 · 128k";
-      ctx.font = "600 10px system-ui, -apple-system, sans-serif";
+      ctx.font = "600 11.5px system-ui, -apple-system, sans-serif";
       ctx.fillStyle = P.muted;
       ctx.fillText(titleText, padX, 12);
       const titleW = ctx.measureText(titleText).width;
       const usageNow = snap ? snap.usagePct : (AGENT_PREFIX_TOKENS / limit) * 100;
-      ctx.font = "700 10px ui-monospace, monospace";
+      ctx.font = "700 11.5px ui-monospace, monospace";
       ctx.fillStyle = P.ink;
       ctx.fillText(`T${st.turn} ${usageNow.toFixed(1)}%`, padX + titleW + 8, 12);
 
@@ -253,7 +253,7 @@ export function AgentLoopBudgetScene({ sceneId }: SceneComponentProps) {
             : stateKey === "overflow" || stateKey === "cache-bust"
               ? P.danger
               : P.muted;
-      ctx.font = "700 9.5px system-ui, -apple-system, sans-serif";
+      ctx.font = "700 11px system-ui, -apple-system, sans-serif";
       const pillW = ctx.measureText(stateLabel).width + 16;
       const pillH = 17;
       const pillX = w - padX - pillW;
@@ -273,7 +273,7 @@ export function AgentLoopBudgetScene({ sceneId }: SceneComponentProps) {
       ctx.restore();
       ctx.fillStyle = stateCol;
       ctx.textAlign = "center";
-      ctx.font = "700 9.5px system-ui, -apple-system, sans-serif";
+      ctx.font = "700 11px system-ui, -apple-system, sans-serif";
       ctx.fillText(stateLabel, pillX + pillW / 2, pillY + pillH / 2 + 0.5);
       ctx.restore();
 
@@ -313,7 +313,7 @@ export function AgentLoopBudgetScene({ sceneId }: SceneComponentProps) {
           ctx.restore();
         }
         if (segW >= 28) {
-          ctx.font = "700 9.5px ui-monospace, monospace";
+          ctx.font = "700 11px ui-monospace, monospace";
           ctx.fillStyle = segInk;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -357,7 +357,7 @@ export function AgentLoopBudgetScene({ sceneId }: SceneComponentProps) {
       ctx.lineTo(thresholdX, barY + barH + 4);
       ctx.stroke();
       ctx.setLineDash([]);
-      ctx.font = "700 9px system-ui, -apple-system, sans-serif";
+      ctx.font = "700 11px system-ui, -apple-system, sans-serif";
       ctx.fillStyle = P.danger;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -437,7 +437,7 @@ export function AgentLoopBudgetScene({ sceneId }: SceneComponentProps) {
       ctx.save();
       ctx.textBaseline = "middle";
       ctx.textAlign = "left";
-      ctx.font = "700 10.5px system-ui, -apple-system, sans-serif";
+      ctx.font = "700 11.5px system-ui, -apple-system, sans-serif";
       ctx.fillStyle = P.ink;
       const chartTitle =
         metric === "tokens"
@@ -473,7 +473,7 @@ export function AgentLoopBudgetScene({ sceneId }: SceneComponentProps) {
           ctx.fill();
         }
         ctx.restore();
-        ctx.font = "600 9.5px system-ui, -apple-system, sans-serif";
+        ctx.font = "600 11px system-ui, -apple-system, sans-serif";
         ctx.fillStyle = P.muted;
         ctx.textAlign = "left";
         ctx.fillText(label, x + 18, y + 0.5);
@@ -481,7 +481,7 @@ export function AgentLoopBudgetScene({ sceneId }: SceneComponentProps) {
       };
       const stableLegend = curLang === "en" ? "Stable · Hit" : "稳定 · 命中";
       const unstableLegend = curLang === "en" ? "Dynamic · Miss" : "动态 · 失效";
-      ctx.font = "600 9.5px system-ui, -apple-system, sans-serif";
+      ctx.font = "600 11px system-ui, -apple-system, sans-serif";
       const legendRowW =
         18 +
         ctx.measureText(stableLegend).width +
@@ -504,7 +504,7 @@ export function AgentLoopBudgetScene({ sceneId }: SceneComponentProps) {
 
       // Grid + axes
       ctx.save();
-      ctx.font = "600 9px ui-monospace, monospace";
+      ctx.font = "600 11px ui-monospace, monospace";
       ctx.textBaseline = "middle";
       for (let i = 0; i <= 4; i++) {
         const value = (axisMax * i) / 4;
@@ -625,7 +625,7 @@ export function AgentLoopBudgetScene({ sceneId }: SceneComponentProps) {
 
       if (st.turn <= 0) {
         ctx.save();
-        ctx.font = "600 10.5px system-ui, -apple-system, sans-serif";
+        ctx.font = "600 11.5px system-ui, -apple-system, sans-serif";
         ctx.fillStyle = P.faint;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -658,7 +658,7 @@ export function AgentLoopBudgetScene({ sceneId }: SceneComponentProps) {
               ? "left"
               : "center";
         ctx.save();
-        ctx.font = "700 9.5px ui-monospace, monospace";
+        ctx.font = "700 11px ui-monospace, monospace";
         ctx.textAlign = labelAlign;
         const same =
           Math.abs(unstableCur - stableCur) <= Math.max(1, axisMax * 0.0015);

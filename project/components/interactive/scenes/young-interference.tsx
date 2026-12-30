@@ -882,7 +882,7 @@ export function YoungInterferenceScene({ sceneId }: SceneComponentProps) {
               height={layout.axisY - layout.stripY + 12}
               fill="transparent"
               pointerEvents="all"
-              style={{ cursor: "ew-resize", touchAction: "pan-y" }}
+              style={{ cursor: 'url("/brand/cursor-resize-ew.svg") 14 14, ew-resize', touchAction: "pan-y" }}
               onPointerDown={(e) => {
                 probeDragging.current = true;
                 e.currentTarget.setPointerCapture(e.pointerId);

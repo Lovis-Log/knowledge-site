@@ -671,15 +671,34 @@ export function ReadingAnnotationPanel({
                 <path d={allOpen ? "m7 5 5 5 5-5M7 19l5-5 5 5" : "m7 9 5-5 5 5M7 15l5 5 5-5"} />
               </svg>
             </button>
-            <input className={styles.search} type="search" value={query}
-              {...uiLabel("搜索标题、原文或批注", "Search titles, quotes or annotations")}
-              {...uiPlaceholder("搜索批注", "Search notes")}
-              onChange={event => {
-                setQuery(event.target.value);
-                setConfirming(undefined);
-                if (activeId) onSetOpenIds([...openIds]);
-                if (bodyRef.current) bodyRef.current.scrollTop = 0;
-              }} />
+            <div className={styles.searchBox} onPointerDown={event => event.stopPropagation()}>
+              <input className={styles.search} type="search" value={query}
+                {...uiLabel("搜索标题、原文或批注", "Search titles, quotes or annotations")}
+                {...uiPlaceholder("搜索批注", "Search notes")}
+                onChange={event => {
+                  setQuery(event.target.value);
+                  setConfirming(undefined);
+                  if (activeId) onSetOpenIds([...openIds]);
+                  if (bodyRef.current) bodyRef.current.scrollTop = 0;
+                }} />
+              {query && (
+                <button
+                  type="button"
+                  className={styles.searchClear}
+                  {...uiLabel("清空搜索", "Clear search")}
+                  onClick={(event) => {
+                    setQuery("");
+                    setConfirming(undefined);
+                    if (bodyRef.current) bodyRef.current.scrollTop = 0;
+                    event.currentTarget.parentElement?.querySelector("input")?.focus();
+                  }}
+                >
+                  <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                    <path d="M6 6l12 12M18 6 6 18" />
+                  </svg>
+                </button>
+              )}
+            </div>
           </>
         )}
         {mobile && !keyboard && <button type="button" className={`${styles.close} ${styles.expand}`}

@@ -909,11 +909,10 @@ test("the eight analysis chapters embed the fences with an adjacent italic capti
     const caption = lines[fence.start + 4];
     if (target.lang === "en") {
       assert.match(caption, /^\*Figure: .+\*$/, `${bookSlug}/${chapterSlug} en caption`);
-      assert.ok(caption.includes("?"), "caption must end with a checkable question");
     } else {
       assert.match(caption, /^\*读图说明：.+\*$/, `${bookSlug}/${chapterSlug} zh caption`);
-      assert.ok(caption.includes("？"), "caption must contain a checkable question");
     }
+    assert.ok(caption.length <= 120, `${bookSlug}/${chapterSlug} caption must stay concise`);
     // The caption paragraph is reachable by the global snapshot key convention.
     const key = instanceKey(target.context, target.lang, target.scene, fence.start + 1);
     assert.ok(key.includes(target.scene));

@@ -106,7 +106,7 @@ scene: linear-transform
 fallback: /images/math-la3/20-eigen-geometry-zh.svg
 ```
 
-*读图说明：直接拖动绿色基向量 $\hat{\imath}'$（矩阵第 1 列）与红色基向量 $\hat{\jmath}'$（第 2 列），或切换上方预设对照例题 $\begin{pmatrix}3&1\\1&3\end{pmatrix}$、$90^\circ$ 旋转、剪切与奇异压缩。观察阴影平行四边形面积即 $|\det A|$（负值变红表示定向翻转），以及虚线标出的实特征方向如何在变换下保持所在直线不变、仅按特征值 $\lambda$ 伸缩。*
+*读图说明：拖动两列基向量，观察面积 $|\det A|$ 与虚线特征方向如何仅做伸缩。*
 
 ### 例：二阶矩阵
 

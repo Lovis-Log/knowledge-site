@@ -406,7 +406,7 @@ export function SvdGeometryScene({ sceneId }: SceneComponentProps) {
 
       // Stage pill (top-left)
       ctx.save();
-      ctx.font = "700 10.5px system-ui, -apple-system, sans-serif";
+      ctx.font = "700 11.5px system-ui, -apple-system, sans-serif";
       const stageName = curLang === "en" ? STAGE_NAMES[stage.stage].en : STAGE_NAMES[stage.stage].zh;
       const pillText = `t = ${stageT.toFixed(2)} · ${
         curLang === "en" ? `Stage ${stage.stage + 1}/3 · ${stageName}` : `阶段 ${stage.stage + 1}/3 · ${stageName}`
@@ -440,7 +440,7 @@ export function SvdGeometryScene({ sceneId }: SceneComponentProps) {
       // Compact canvas hint (bottom-right), desktop only
       if (w >= 560 && !reducedMotion) {
         ctx.save();
-        ctx.font = "500 10.5px system-ui, -apple-system, sans-serif";
+        ctx.font = "500 11.5px system-ui, -apple-system, sans-serif";
         ctx.fillStyle = P.faint;
         ctx.globalAlpha = 0.85;
         ctx.textAlign = "right";

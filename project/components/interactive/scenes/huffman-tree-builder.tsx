@@ -238,7 +238,7 @@ export function HuffmanTreeBuilderScene({ sceneId }: SceneComponentProps) {
           const ly = py + (cy - py) * t;
           ctx.save();
           ctx.fillStyle = isMergeParent ? P.accentInk : P.muted;
-          ctx.font = "700 9.5px ui-monospace, monospace";
+          ctx.font = "700 11px ui-monospace, monospace";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillText(side === 0 ? "0" : "1", lx, ly);
@@ -279,12 +279,12 @@ export function HuffmanTreeBuilderScene({ sceneId }: SceneComponentProps) {
           ctx.font = "700 12px ui-monospace, monospace";
           ctx.fillStyle = P.ink;
           ctx.fillText(node.symbol ?? "", x, y - 5.5);
-          ctx.font = "600 9px ui-monospace, monospace";
+          ctx.font = "600 11px ui-monospace, monospace";
           ctx.fillStyle = isHi ? P.accentInk : P.muted;
           ctx.fillText(formatHuffmanWeight(node.rawWeight), x, y + 8);
         } else {
           const label = `${node.label}:${formatHuffmanWeight(node.rawWeight)}`;
-          ctx.font = "700 10.5px ui-monospace, monospace";
+          ctx.font = "700 11.5px ui-monospace, monospace";
           const bw = Math.max(30, ctx.measureText(label).width + 16);
           const bh = 22;
           if (isHi) {
@@ -302,7 +302,7 @@ export function HuffmanTreeBuilderScene({ sceneId }: SceneComponentProps) {
           ctx.lineWidth = isHi ? 2.2 : 1.4;
           ctx.stroke();
 
-          ctx.font = "700 10.5px ui-monospace, monospace";
+          ctx.font = "700 11.5px ui-monospace, monospace";
           ctx.fillStyle = isHi ? P.accentInk : P.ink;
           ctx.fillText(label, x, y + 0.5);
         }
@@ -323,7 +323,7 @@ export function HuffmanTreeBuilderScene({ sceneId }: SceneComponentProps) {
       const rowH = clamp((tb.h - headH - 2) / Math.max(1, rows.length), 13, 26);
 
       ctx.save();
-      ctx.font = "600 9.5px system-ui, -apple-system, sans-serif";
+      ctx.font = "600 11px system-ui, -apple-system, sans-serif";
       ctx.fillStyle = P.muted;
       ctx.textBaseline = "middle";
       ctx.textAlign = "left";
@@ -357,14 +357,14 @@ export function HuffmanTreeBuilderScene({ sceneId }: SceneComponentProps) {
         ctx.fillStyle = P.ink;
         ctx.textAlign = "left";
         ctx.fillText(row.symbol, xSym, cy);
-        ctx.font = "600 10.5px ui-monospace, monospace";
+        ctx.font = "600 11.5px ui-monospace, monospace";
         ctx.fillStyle = P.muted;
         ctx.textAlign = "center";
         ctx.fillText(row.probability.toFixed(3), xP, cy);
         ctx.font = "700 11px ui-monospace, monospace";
         ctx.fillStyle = P.accentInk;
         ctx.fillText(row.code.length > 0 ? row.code : "ε", xCode, cy);
-        ctx.font = "600 10.5px ui-monospace, monospace";
+        ctx.font = "600 11.5px ui-monospace, monospace";
         ctx.fillStyle = P.ink;
         ctx.textAlign = "right";
         ctx.fillText(String(row.length), xLen, cy);

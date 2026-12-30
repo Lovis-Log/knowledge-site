@@ -65,8 +65,6 @@ In this example:
 
 Those two families are all of them. Every other vector is turned off its line.
 
-Drag the matrix columns or switch presets, watch for directions that stay on their own line after the map (eigenlines), and see how the lines and stretch factors change with the matrix.
-
 ```interactive
 scene: linear-transform
 ```

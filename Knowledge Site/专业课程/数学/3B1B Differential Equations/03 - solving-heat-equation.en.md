@@ -190,8 +190,6 @@ The result reads cleanly: **sharper curves decay to equilibrium faster, and quad
 
 > **Pitfall**: A boundary point has only one neighbour, so interior intuition fails there; an insulated end requires zero slope $\partial_x T=0$, which is why cosine modes with $\omega=\dfrac{n\pi}{L}$ appear.
 
-Observe two counter-propagating waves form a standing wave, with fixed nodes and maximal antinodes, to see how boundary conditions select modes that stand still in space.
-
 ```interactive
 scene: standing-wave
 ```

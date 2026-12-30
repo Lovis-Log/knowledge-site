@@ -173,7 +173,7 @@ Draw $\mathbf{b}$, its projection $\mathbf{p}=A\hat{\mathbf{x}}$ inside the colu
 scene: least-squares
 ```
 
-*Figure: keep the three points (1, 1), (2, 2), (3, 2) and b = C + Dt, and drag the fitted line to watch the vertical segments. These are vertical residuals yᵢ − (C + Dtᵢ), not perpendicular distances from the points to the line. After dragging away from C = 2/3, D = 1/2, why are e·(1, 1, 1) and e·(1, 2, 3) nonzero?*
+*Figure: Drag the line to watch vertical residuals grow whenever $e$ leaves $C(A)^\perp$.*
 
 ## The normal equations from calculus
 
@@ -246,7 +246,6 @@ A point far from the line has its error squared, so it can dominate and drag the
 > $$
 > A^\top A\text{ is invertible}\iff \text{the columns of }A\text{ are independent}.
 > $$
-
 
 ## Checking the example
 

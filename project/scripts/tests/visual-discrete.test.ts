@@ -852,7 +852,7 @@ test("chapters: one top-level interactive fence with an adjacent italic caption 
     const caption = lines[captionIndex].trim();
     assert.ok(caption.startsWith("*") && caption.endsWith("*") && caption.length > 4, `${chapter.file} adjacent caption is italic`);
     assert.ok(caption.slice(1, -1).startsWith(chapter.captionPrefix), `${chapter.file} caption starts with ${chapter.captionPrefix}`);
-    assert.match(caption, /[？?]/, `${chapter.file} caption carries a transfer question`);
+    assert.ok(caption.length <= 120, `${chapter.file} caption stays concise`);
     assert.match(caption, /^[^`]+$/, `${chapter.file} caption is plain italic prose`);
     // Snapshot exists for the content language and names the same scene.
     const snapshot = discreteSnapshot(chapter.scene, chapter.context, chapter.lang);

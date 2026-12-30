@@ -52,7 +52,6 @@ Each column adds to 1. Both properties survive matrix multiplication, so every p
 | 41:25 | Treating functions as vectors |
 | 47:36 | A worked coefficient example |
 
-
 ## The key facts
 
 | Fact | Statement |
@@ -76,7 +75,6 @@ Each column adds to 1. Both properties survive matrix multiplication, so every p
 > $$
 >
 > so $\mathbf{1}$ lies in the **left null space** of $A-I$. It is not an eigenvector of $A$ but of $A^T$. Since $A$ and $A^T$ have the same eigenvalues — $\det(A^T-\lambda I)=\det(A-\lambda I)$ — this also proves that 1 is an eigenvalue of $A$.
-
 
 ### Where the steady state comes from
 
@@ -257,8 +255,6 @@ a_0=\frac{1}{2\pi}\int_0^{2\pi} f(x)\,dx
 $$
 
 > **Key takeaway**: Fourier coefficients are the coordinates of a function in an orthogonal basis, the exact analogue of $x_i=q_i^Tv$ (with each basis function's squared norm as the normalizing denominator).
-
-Assemble a chain of rotating vectors in the interactive canvas, adjust the coefficient of each frequency, and watch the tip trace the corresponding function curve in the complex plane.
 
 ```interactive
 scene: fourier-epicycles

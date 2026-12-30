@@ -155,7 +155,7 @@ As a supplement: the rigorous version of this intuition is the **mean value theo
 scene: mean-value
 ```
 
-*Figure: The top panel shows the antiderivative $F(x)=-\cos x$ with its chord and parallel tangents; the bottom panel shows its derivative $\sin x$ together with the average-height line $y=\dfrac{2}{\pi}$, meeting the same tangent points $c$. Drag $a$ and $b$ to change the interval: how does the average height change? Why are there two parallel tangencies on $[0,\pi]$, and what symmetry pairs them?*
+*Figure: Both panels meet at the same tangent points $c$; drag $a,b$ to compare average height.*
 
 ## The general formula
 

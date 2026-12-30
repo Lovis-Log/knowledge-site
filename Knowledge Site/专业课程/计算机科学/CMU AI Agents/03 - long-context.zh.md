@@ -82,9 +82,6 @@ sources:
 
 几乎所有长上下文架构都在做同一件事：**给每一步的比较次数加上一个上限**，把 $O(n^2)$ 降成 $O(n \cdot w)$ 或 $O(n)$。
 
-
-拖动查询位置与键位置，观察注意力权重如何随距离与 softmax 温度变化，再对照上面 $O(n^2)$ 的代价说明。
-
 ```interactive
 scene: attention-weights
 ```

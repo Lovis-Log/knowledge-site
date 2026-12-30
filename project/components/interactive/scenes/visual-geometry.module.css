@@ -252,16 +252,18 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .dragHandle {
-    cursor: grab;
+  .dragHandle,
+  .dragHandle * {
+    cursor: url("/brand/cursor-grab.svg") 14 14, grab !important;
   }
 
   .dragHandle:hover .handleHalo {
     opacity: 1;
   }
 
-  .dragging {
-    cursor: grabbing;
+  .dragging,
+  .dragging * {
+    cursor: url("/brand/cursor-grabbing.svg") 14 14, grabbing !important;
   }
 }
 

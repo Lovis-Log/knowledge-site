@@ -153,7 +153,7 @@ Positive means warming, negative means cooling, and the larger the difference th
 scene: heat-stencil
 ```
 
-*Fix both ends at $0\,^\circ\mathrm{C}$. With $r=\dfrac{\alpha\Delta t}{(\Delta x)^2}$ and $0\le r\le 0.5$, add $r$ times the second difference to each old temperature. Set the centre to 100 °C. Do both neighbours warm up together? Would overwriting values from left to right preserve the symmetry?*
+*Figure: All interior nodes read the frozen row together, keeping symmetric diffusion.*
 
 ### From second difference to second derivative
 

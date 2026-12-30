@@ -121,7 +121,7 @@ scene: epsilon-n-compare
 fallback: /images/math-ma-lectures/04-epsilon-n-strip-v2.svg
 ```
 
-*读图说明：图取 $\varepsilon=0.05$，沿用证明的充分门限 $N=12$（$n>12$ 后每一项都落入 $\left(\dfrac{1}{3}-\varepsilon,\dfrac{1}{3}+\varepsilon\right)$）；取 $11$ 也足够，门限不唯一，$N$ 不是最小门限。拖动 $\varepsilon$ 滑块或点按常用精度，聚焦画布后可用方向键微调、Home/End 到边界、R 重置：左栏红色门限线按整数 $N=\max\left\{2,\left\lfloor\dfrac{5}{9\varepsilon}\right\rfloor+1\right\}$ 直接跳变，悬停或点按点列可核对 $\left|x_n-\dfrac{1}{3}\right|$ 与 $\varepsilon$ 的大小；图上只画前 30 项，有限点不能替代尾部证明。右栏检验候选极限 $+1$：开带为 $(1-\varepsilon,1+\varepsilon)$，偶项恒为 $+1$ 而入带（实心圆），奇项恒为 $-1$ 而始终在带外（菱形），轴线 $0$ 仅作参考；奇、偶子列分别恒为 $-1$、$+1$，排除一切候选极限，所以 $(-1)^n$ 发散——“有无穷多项在带内”不能推出“某项之后全部在带内”。*
+*读图说明：调节 $\varepsilon$ 看充分门限 $N$ 跳变，对照右栏 $(-1)^n$ 奇项永在 $(1-\varepsilon,1+\varepsilon)$ 带外。*
 
 **例 2** 设 $0<|q|<1$，证明 $\lim\limits_{n\to\infty}q^n=0$。
 

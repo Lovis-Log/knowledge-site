@@ -74,8 +74,6 @@ $$
 
 where $\eta$ is the learning rate (step size) and $L(\theta)$ is the average loss over the batch. Too small a learning rate converges slowly; too large and the parameters oscillate around the optimum or even diverge.
 
-The canvas below reduces pretraining to gradient descent on a two-dimensional loss surface: adjust the learning rate and step through iterations, watching the loss fall — and how an oversized step overshoots the valley and bounces back and forth.
-
 ```interactive
 scene: gradient-descent
 ```

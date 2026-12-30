@@ -152,8 +152,6 @@ Conversely, if some $\varepsilon$ exists (0.4, say) such that no matter how smal
 
 The language looks heavy. But it does something concrete: it replaces the fuzzy verb "approach" with a quantified statement that can be checked line by line.
 
-Tune $\varepsilon$ to see the threshold $N(\varepsilon)$ needed to enter the error band, then switch to the divergent case: quantifier order separates 'for every $\varepsilon$ a range exists' from 'a counterexample exists'.
-
 ```interactive
 scene: epsilon-n-compare
 ```

@@ -47,7 +47,6 @@ If $\lambda=0$, then $Ax=0$. A zero eigenvalue therefore exists exactly when $A$
 | 41:02 | Complex eigenvalues come in conjugate pairs |
 | 50:11 | An example of a degenerate matrix |
 
-
 ## Four examples for intuition
 
 ### Projection matrix
@@ -106,8 +105,6 @@ $$
 
 whose null space is only one-dimensional, spanned by $(1,0)$. There is **only one independent eigenvector**, not enough to span the plane. A repeated eigenvalue can create a shortage.
 
-Drag the two columns of a $2\times2$ matrix to watch the grid stretch and see which directions stay unrotated — the geometry of eigenvalues and eigenvectors.
-
 ```interactive
 scene: linear-transform
 ```
@@ -129,7 +126,6 @@ scene: linear-transform
 > $$
 >
 > This is the **characteristic equation**, a polynomial of degree $n$ in $\lambda$ with $n$ roots counted with multiplicity.
-
 
 ### The convenient $2 \times 2$ form
 

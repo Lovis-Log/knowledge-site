@@ -185,14 +185,21 @@
 }
 
 .handle {
-  cursor: grab;
   touch-action: none;
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-.handle:active {
-  cursor: grabbing;
+@media (hover: hover) and (pointer: fine) {
+  .handle,
+  .handle * {
+    cursor: url("/brand/cursor-grab.svg") 14 14, grab !important;
+  }
+
+  .handle:active,
+  .handle:active * {
+    cursor: url("/brand/cursor-grabbing.svg") 14 14, grabbing !important;
+  }
 }
 
 .halo {
@@ -406,7 +413,6 @@
     var(--rule) 100%
   );
   outline: none;
-  cursor: pointer;
   font-size: 1rem;
   -webkit-tap-highlight-color: transparent;
 }
@@ -424,11 +430,6 @@
   background: var(--page-sheet);
   border: 2px solid var(--accent);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
-  cursor: grab;
-}
-
-.slider:active::-webkit-slider-thumb {
-  cursor: grabbing;
 }
 
 .slider::-moz-range-thumb {
@@ -438,7 +439,6 @@
   background: var(--page-sheet);
   border: 2px solid var(--accent);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
-  cursor: grab;
 }
 
 .slider::-moz-range-track {

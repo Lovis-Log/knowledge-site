@@ -188,7 +188,7 @@ The right side is the slope of the chord joining the endpoints — the average r
 scene: mean-value
 ```
 
-*Figure: Switch between the three cases. When the hypotheses hold, a tangent parallel to the chord exists in the open interval. For $f(x)=|x|$ on $[-1,1]$ the function is continuous on the closed interval but not differentiable at the interior point $0$: the chord is horizontal and no horizontal tangent exists, so the differentiability hypothesis cannot be dropped. Yet the piecewise function $-x$ (for $x\le 0$) and $x^2$ (for $x>0$) on $[-2,2]$ also has a corner at $0$ — why does it still have a parallel tangent at $x=\dfrac{1}{4}$? Drag the right endpoint $b$: when does the number of tangencies change in the last two cases, and does a missing hypothesis ever force the conclusion to fail?*
+*Figure: Switch the three cases to see why hypotheses guarantee a tangent, not its absence.*
 
 ## Cauchy's mean value theorem
 

@@ -1,6 +1,25 @@
 [
   {
     "date": "2026-12-30",
+    "version": "1.31.2",
+    "features": [
+      {
+        "zh": "重做 0-1 背包、热杆差分与逆向归纳交互图：背包新增上轮基线行与 SVG 依赖箭头直观对照重复选取，热杆与博弈树升级为可视化图解，并统一抬升画布小字号。",
+        "en": "Redesigned the 0-1 knapsack, heat stencil, and backward-induction interactive visuals with baseline rows, SVG dependency arcs, and visual game trees, while raising small canvas font sizes."
+      },
+      {
+        "zh": "修复滑块悬停误显「工」字光标与搜索框原生清空图标未套用定制光标的问题；新增品牌抓手光标覆盖全站滑块与拖拽手柄，并统一「收藏」「批注」「目录」搜索框的外置放大镜与自定义清空按钮。",
+        "en": "Fixed text I-beam cursors on range sliders and native search clear buttons bypassing custom cursors; added brand grab/grabbing SVG cursors for sliders and handles and unified search box icons and clear buttons."
+      },
+      {
+        "zh": "全站精简交互图读图说明为极简单句，移除围栏前重复操作引导与冗余附题，阅读更清爽。",
+        "en": "Condensed interactive reading guides across the site to concise single sentences and removed redundant pre-fence tutorials."
+      }
+    ],
+    "content": []
+  },
+  {
+    "date": "2026-12-30",
     "version": "1.31.1",
     "features": [
       {

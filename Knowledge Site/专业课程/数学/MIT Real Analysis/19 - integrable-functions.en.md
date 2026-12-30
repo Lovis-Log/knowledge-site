@@ -213,8 +213,6 @@ The example shows that boundedness — even being defined everywhere — is not 
 
 The point of the criterion: **integrability needs one partition for each $\varepsilon$, not verification over all partitions**. If upper and lower sums can be brought arbitrarily close, the sup and inf are squeezed together.
 
-Switch the sampling rule and the number of pieces $n$ to watch Riemann sums approach the integral, and check how the gap between upper and lower sums shrinks below any prescribed $\varepsilon$ as the partition is refined.
-
 ```interactive
 scene: riemann-sum-integral
 ```

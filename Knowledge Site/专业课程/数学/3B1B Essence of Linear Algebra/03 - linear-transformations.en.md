@@ -155,8 +155,6 @@ $$
 
 A shear looks like pushing a stack of paper sideways: horizontal lines stay horizontal, every vertical line tilts by the same angle (staying parallel), and the higher up you go the further right points are pushed.
 
-Drag the landings of $\hat{\imath}$ and $\hat{\jmath}$ or switch the rotation, shear, and singular presets to see the whole grid deform while staying parallel and evenly spaced, and read off the two columns and signed area.
-
 ```interactive
 scene: linear-transform
 ```

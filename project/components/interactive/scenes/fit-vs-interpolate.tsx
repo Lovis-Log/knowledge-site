@@ -501,7 +501,12 @@ export function FitVsInterpolateScene({ sceneId, onFirstFrame }: SceneComponentP
                   cx={dragPoint.x}
                   cy={dragPoint.y}
                   r={20}
-                  style={{ touchAction: "none", cursor: dragging ? "grabbing" : "grab" }}
+                  style={{
+                    touchAction: "none",
+                    cursor: dragging
+                      ? 'url("/brand/cursor-grabbing.svg") 14 14, grabbing'
+                      : 'url("/brand/cursor-grab.svg") 14 14, grab',
+                  }}
                   onPointerDown={beginDrag}
                   onPointerMove={moveDrag}
                   onPointerUp={endDrag}

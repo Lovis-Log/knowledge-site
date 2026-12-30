@@ -982,7 +982,7 @@ scene: standing-wave
 fallback: /course-materials/campus-basic-physics/figures/07-14.webp
 ```
 
-*读图说明：播放或拖动 $t/T$ 滑块，对照两列反向行波 $y_1(+x)$、$y_2(-x)$（虚线）如何叠加为原地上下振动的驻波 $y$（实线）。注意红点波节在任意时刻位移恒为零、相邻波节间距为 $\dfrac{\lambda}{2}$；悬停或点按波形可读取各处局部振幅 $A_x=\left|2A\cos\dfrac{2\pi x}{\lambda}\right|$，点选 $t=T/4$ 可观察全波形瞬时拉平的时刻。*
+*读图说明：拖动 $t/T$ 看反向行波叠成驻波，红点波节始终不动且间距为 $\dfrac{\lambda}{2}$。*
 
 ### 7.7.7 驻波的特征
 
