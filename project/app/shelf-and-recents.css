@@ -1541,14 +1541,24 @@ html[data-theme="dark"] .spread-block {
   backface-visibility: hidden;
 }
 
-.spread-page.left::after {
-  content: "";
+.spread-shade {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: rgba(30, 22, 13, var(--left-shade, 0));
+  background: rgb(30 22 13);
+  opacity: 0;
   pointer-events: none;
   z-index: 10;
+}
+
+.book-spread.is-animating {
+  will-change: transform, opacity;
+}
+
+.book-spread.is-animating .spread-flap,
+.book-spread.is-animating .spread-page.left,
+.book-spread.is-animating .spread-block.left {
+  will-change: transform, opacity;
 }
 
 .spread-page.right {
@@ -1592,16 +1602,6 @@ html[data-theme="dark"] .spread-block {
   border-radius: inherit;
   box-shadow: none;
   border: 0;
-}
-
-.spread-flap-front::after,
-.spread-flap-back::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  background: rgba(30, 22, 13, var(--shade, 0));
-  pointer-events: none;
 }
 
 .spread-flap-back {

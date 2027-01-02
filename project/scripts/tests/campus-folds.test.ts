@@ -24,6 +24,9 @@ import {
 import { indexHighlightText, type HighlightIndexMode } from "../../lib/highlight-anchor";
 import { indexAnnotations } from "../../lib/reading-annotation-anchor";
 import { Markdown } from "../../components/markdown";
+import { ServerMarkdown } from "../../components/server-markdown";
+import { PRO_COURSE_STUDY_BOOKS, studyBlockProfile } from "../../lib/study-blocks";
+import { discoverKnowledgeCards } from "../../lib/favorite-cards-dom";
 import { ReadingLayout } from "../../components/reading-layout";
 
 const REPO_ROOT = join(import.meta.dirname, "..", "..", "..");
@@ -580,7 +583,9 @@ test("named theorems, laws, formulas, and properties become cards while solution
       "等价判据",
       "瑞利判据",
       "递推公式",
-      "一般公式",
+      "置换规则",
+      "归结规则",
+      "全称量词消去规则（UI）",
       "定理 2''（Heine 定理）",
     ]) {
       assert.equal(campusCardStarter(label)?.kind, "theorem", label);
@@ -610,6 +615,8 @@ test("named theorems, laws, formulas, and properties become cards while solution
       "为什么用克拉默法则",
       "热力学第一定律的另一种表述",
       "性质与结论",
+      "一般公式", "常用公式", "基本公式", "上述公式", "该公式",
+      "命名规则", "计分规则",
     ]) {
       assert.equal(campusCardStarter(label), undefined, label);
     }
@@ -1770,7 +1777,93 @@ test("study aids stay visible outside folds and cards, after solutions, while pr
   }
 });
 
-test("all five campus courses render without swallowed question starts, hidden study aids, or legacy fold labels", async () => {
+function highlightTexts(root: HTMLElement) {
+  return (["visual", "rendered", "formula", "legacy", "annotation"] as const)
+    .map(mode => indexHighlightText(root, mode).text);
+}
+
+test("D-01: boundary comments leave no text, offsets or extra separators in either renderer", () => {
+  const { win, cleanup } = setupDom();
+  try {
+    for (const [marker, lead] of [["fold", "**证明** a"], ["card", "**定理** a"]]) {
+      const source = lead + "\n\nb";
+      const marked = lead + "\n\n<!-- " + marker + ":end -->\n\nb";
+      const expected = highlightTexts(renderCampusMarkdown(win, source) as unknown as HTMLElement);
+      for (const Renderer of [ServerMarkdown, Markdown]) {
+        for (const studyProfile of [null, "campus-stem", "pro-stem"] as const) {
+          const root = win.document.createElement("div");
+          root.innerHTML = renderToStaticMarkup(React.createElement(Renderer, { markdown: marked, lang: "zh", studyProfile }));
+          assert.deepEqual(highlightTexts(root as unknown as HTMLElement), expected);
+          assert.equal(root.lastElementChild?.textContent, "b");
+          assert.equal(root.lastElementChild?.tagName, "P");
+          assert.doesNotMatch(root.innerHTML, /(?:fold|card):end/);
+        }
+      }
+    }
+  } finally { cleanup(); }
+});
+
+test("D-01: consecutive statement items cross formulas but stop at commentary, gaps and new questions", () => {
+  const { win, cleanup } = setupDom();
+  try {
+    for (const nums of [["①", "②", "③", "④"], ["(1)", "(2)", "(3)", "(4)"], ["（1）", "（2）", "（3）", "（4）"]]) {
+      const root = renderCampusMarkdown(win, [
+        "**定理**", "设有以下结论", nums[0] + " 甲", nums[1] + " 乙", "$$\nx=y\n$$", "其中 x 为正。",
+        nums[2] + " 丙", "$z$", "记为 z。", nums[3] + " 丁", "接下来解释。", "(6) 独立段落",
+      ].join("\n\n"));
+      const card = root.querySelector(".math-item-card");
+      assert.match(card?.textContent ?? "", /丁$/);
+      assert.doesNotMatch(card?.textContent ?? "", /接下来|独立段落/);
+    }
+    const source = "### 置换规则\n\n条件。\n\n### 引入\n\n**置换规则** 操作。\n\n**置换规则** 操作。\n\n**定理** 结论。";
+    const root = win.document.createElement("div");
+    root.innerHTML = renderToStaticMarkup(React.createElement(Markdown, {
+      markdown: source, lang: "zh", campusInteractive: true,
+      questions: [{ start: 0, answer: source.indexOf("### 引入"), end: source.indexOf("### 引入"), key: "card-q-abc" }],
+    }));
+    const cards = discoverKnowledgeCards(root as unknown as HTMLElement);
+    assert.equal(cards[0].kind, "question");
+    assert.equal(cards[0].element.dataset.cardKind, "question");
+    assert.ok(cards[1].key.startsWith("rule-") && cards[2].key.startsWith("rule-"));
+    assert.notEqual(cards[1].key, cards[2].key);
+    assert.match(cards[3].key, /-thm-1$/);
+  } finally { cleanup(); }
+});
+
+test("D-01: detached favorites retain the historical formula anchor, question priority and rule IDs", async () => {
+  const { loadBooks } = await import("../../lib/notes");
+  const { indexFavoriteCardContents } = await import("../../lib/favorite-card-content");
+  const { win, cleanup } = setupDom();
+  try {
+    const books = loadBooks();
+    for (const [slug, chapterSlug] of [
+      ["campus-discrete-mathematics", "02-predicate-logic"],
+      ["campus-discrete-mathematics", "10-final-review"],
+      ["campus-linear-algebra-analytic-geometry", "3-4-lines-in-space"],
+    ]) {
+      const chapter = books.find(b => b.slug === slug)!.chapters.find(c => c.slug === chapterSlug)!;
+      const snippets = indexFavoriteCardContents(chapter, slug);
+      if (chapterSlug === "10-final-review") {
+        assert.match(snippets.get("card-q-35afff3f-a31a")?.markdown ?? "", /约束变元的换名规则/);
+      } else if (chapterSlug === "3-4-lines-in-space") {
+        const formula = snippets.get("card-s0c2c9c-thm-1")?.markdown ?? "";
+        assert.match(formula, /^\*\*一般公式\*\*[\s\S]*d\(L_1,L_2\)/);
+        assert.doesNotMatch(formula, /公垂线的垂足/);
+      } else {
+        const version = chapter.versions.zh!;
+        const root = win.document.createElement("div");
+        root.innerHTML = renderToStaticMarkup(React.createElement(ServerMarkdown, {
+          markdown: version.body, lang: "zh", studyProfile: "campus-stem", questions: version.questions,
+        }));
+        const rules = discoverKnowledgeCards(root as unknown as HTMLElement).filter(c => c.key.startsWith("rule-"));
+        assert.equal(rules.length, 4);
+        for (const rule of rules) assert.ok(snippets.get(rule.key)?.markdown.includes(rule.element.dataset.cardLabel!));
+      }
+    }
+  } finally { cleanup(); }
+});
+
+test("D-01: campus and professional STEM preserve question, statement, fold and study-aid boundaries", async () => {
   const { unified } = await import("unified");
   const remarkParse = (await import("remark-parse")).default;
   const remarkGfm = (await import("remark-gfm")).default;
@@ -1778,6 +1871,7 @@ test("all five campus courses render without swallowed question starts, hidden s
   const remarkCjkFriendly = (await import("remark-cjk-friendly/parseOnly")).default;
   const remarkRehype = (await import("remark-rehype")).default;
   const { dropHomeworkTopicComments } = await import("../../lib/homework-topic");
+  const { consumeStudyBoundaries } = await import("../../lib/study-boundary-comments");
   const { rehypeQuestions, sourceStart } = await import("../../lib/questions");
   const { rehypeStudyBlocks, rehypeVisibleStudyAids } = await import("../../lib/campus-folds");
   const { loadBooks } = await import("../../lib/notes");
@@ -1819,28 +1913,55 @@ test("all five campus courses render without swallowed question starts, hidden s
 
   const books = loadBooks();
   let scanned = 0;
-  for (const bookSlug of CAMPUS_INTERACTIVE_BOOKS) {
+  const checked = new Set<string>();
+  // Compare the very same HAST immediately before/after interactive wrapping.
+  // This isolates grouping from the later intentional relocation of study
+  // aids and from React Markdown's removal of inter-cell table whitespace.
+  const indexBlocks = (tree: Node) => {
+    const { win, cleanup } = setupDom();
+    try {
+      const root = win.document.createElement("div");
+      const append = (parent: typeof root | ReturnType<typeof win.document.createElement>, n: Node) => {
+        if (n.type === "text") parent.appendChild(win.document.createTextNode(n.value));
+        if (!isElement(n)) return;
+        const el = win.document.createElement(n.tagName as string);
+        parent.appendChild(el);
+        for (const child of n.children ?? []) append(el, child);
+      };
+      for (const n of tree.children) append(root, n);
+      return highlightTexts(root as unknown as HTMLElement);
+    } finally { cleanup(); }
+  };
+  const number = (n: Node) => Number(/^[（(]\s*(\d+)\s*[）)]/.exec(plain(n).trim())?.[1]);
+  for (const bookSlug of [...CAMPUS_INTERACTIVE_BOOKS, ...PRO_COURSE_STUDY_BOOKS]) {
+    const profile = studyBlockProfile(bookSlug)!;
     const book = books.find((item) => item.slug === bookSlug);
     assert.ok(book, bookSlug);
     for (const chapter of book!.chapters) {
       if (chapter.tags?.includes("原文")) continue;
       for (const [lang, version] of Object.entries(chapter.versions)) {
-        let processor = unified()
+        const processor = unified()
           .use(remarkParse)
           .use(remarkGfm)
           .use(remarkCjkFriendly)
           .use(remarkMath)
           .use(remarkRehype, { allowDangerousHtml: true })
-          .use(() => (tree: Node) => dropHomeworkTopicComments(tree))
-          .use(rehypeStudyBlocks, { profile: "campus-stem" });
-        if (version.questions) processor = processor.use(rehypeQuestions, version.questions);
-        processor = processor.use(rehypeVisibleStudyAids);
+          .use(() => (tree: Node) => dropHomeworkTopicComments(tree));
         // Raw underscores can silently turn the text between two blanks into emphasis.
-        if (bookSlug !== "campus-cpp-programming") {
+        if (profile === "campus-stem" && bookSlug !== "campus-cpp-programming") {
           assert.doesNotMatch(version.body.replace(/^\x60{3}.*?^\x60{3}/gms, ""), /_{4,}/,
             bookSlug + "/" + chapter.slug + ": escape Markdown fill-in blanks");
         }
         const tree = processor.runSync(processor.parse(version.body)) as Node;
+        const path = [bookSlug, chapter.slug, lang].join("/");
+        consumeStudyBoundaries(tree);
+        const staticIndex = indexBlocks(tree);
+        rehypeStudyBlocks({ profile, questions: version.questions, article: true })(tree);
+        if (version.questions) rehypeQuestions(version.questions)(tree);
+        const interactiveIndex = indexBlocks(tree);
+        assert.ok(staticIndex.every((value, i) => value === interactiveIndex[i]), path + " shifted highlight text");
+        rehypeVisibleStudyAids()(tree);
+        await new Promise<void>(resolve => setImmediate(resolve));
         scanned += 1;
 
         const parent = new Map<Node, Node>();
@@ -1864,6 +1985,7 @@ test("all five campus courses render without swallowed question starts, hidden s
           return out;
         };
 
+        const ids = new Set<string>();
         const walk = (node: Node, inFold: Node | undefined, inCard: Node | undefined) => {
           if (!isElement(node)) return;
           const fold = isFold(node) ? node : inFold;
@@ -1872,6 +1994,31 @@ test("all five campus courses render without swallowed question starts, hidden s
             node.properties?.["data-question-key"] ||
             node.properties?.["data-card-kind"] === "question";
           const card = isCard ? node : inCard;
+          const kind = node.properties?.["data-card-kind"];
+          const id = node.properties?.["data-card-id"];
+          if (id) {
+            assert.ok(!ids.has(id), path + " duplicate card ID " + id);
+            ids.add(id);
+          }
+          if (kind === "theorem" || kind === "property") {
+            assert.ok(!node.properties["data-question-key"], path + " question became a theorem");
+            const siblings = parent.get(node).children;
+            const next = siblings.slice(siblings.indexOf(node) + 1).find(isElement);
+            // A top-level method (2) can legitimately follow a theorem in
+            // method (1). Only a continuation of the card's own list is orphaned.
+            if (next?.tagName === "p" && number(next) >= 2) {
+              const last = node.children.filter((n: Node) => n.tagName === "p" && number(n)).at(-1);
+              assert.notEqual(number(last), number(next) - 1, path + " orphan " + plain(next).slice(0, 40));
+            }
+          }
+          if (fold && node.tagName === "p" && node.children[0]?.tagName === "strong") {
+            const lead = plain(node.children[0]).trim();
+            assert.doesNotMatch(lead, /^(?:定义(?:$|[\s（(：:\d])|表\s*\d|应用[：:]|四条结论$|通路的应用$)/, path);
+            if (process.env.STUDY_BOUNDARY_REPORT && /^[\p{Script=Han}]{2,16}$/u.test(lead) &&
+                !campusProseFold(lead) && !campusBlockquoteFold(lead)) {
+              console.info(path, node.position?.start.line, plain(node).slice(0, 60));
+            }
+          }
           if (isFold(node)) {
             const label = String(node.properties?.["data-fold-label"] ?? "");
             assert.ok(
@@ -1893,7 +2040,86 @@ test("all five campus courses render without swallowed question starts, hidden s
           }
           for (const child of node.children ?? []) walk(child, fold, card);
         };
-        walk(tree, undefined, undefined);
+        for (const node of tree.children) walk(node, undefined, undefined);
+
+        const nodes = [...parent.keys()].filter(isElement);
+        const byLead = (label: string) => nodes.find(n => n.tagName === "strong" && plain(n) === label);
+        const free = (label: string) => {
+          const strong = byLead(label);
+          assert.ok(strong && !ancestors(strong).some(n => isFold(n) || classNames(n).includes("math-item-card")),
+            path + " swallowed " + label);
+          checked.add(label);
+        };
+        const cards = nodes.filter(n => classNames(n).includes("math-item-card"));
+        const labelOf = (n: Node) => n.properties["data-card-label"] ?? "";
+        if (bookSlug === "campus-discrete-mathematics") {
+          if (chapter.slug.startsWith("01-")) {
+            for (const label of ["置换规则", "归结规则"]) {
+              assert.ok(cards.find(n => labelOf(n) === label)?.properties["data-card-id"], label);
+              checked.add(label);
+            }
+            assert.ok(!cards.some(n => labelOf(n) === "推理定律"));
+          }
+          if (chapter.slug.startsWith("02-")) {
+            const rules = cards.filter(n => /量词.*规则（[UE][IG]）/.test(labelOf(n)));
+            assert.deepEqual(rules.map(labelOf), ["全称量词消去规则（UI）", "存在量词消去规则（EI）",
+              "全称量词引入规则（UG）", "存在量词引入规则（EG）"]);
+            for (const rule of rules) {
+              assert.ok(rule.properties["data-card-id"]);
+              assert.match(plain(rule), /成立条件/);
+              assert.ok(rule.children.some((n: Node) => n.tagName === "pre"));
+              assert.ok(rule.children.some((n: Node) => n.tagName === "ol"));
+            }
+            assert.match(plain(rules[1]), /见证名[\s\S]*不能用此规则[\s\S]*不要与公式中/);
+            const figure = nodes.find(n => n.tagName === "img" && /quantifier-rules/.test(n.properties.src));
+            assert.ok(figure && !ancestors(figure).some(n => isFold(n) || cards.includes(n)));
+            assert.equal(cards.filter(n => /^例 2\.6\.\d$/.test(labelOf(n)) && n.properties["data-question-key"]).length, 7);
+            checked.add("UI");
+          }
+          if (chapter.slug.startsWith("03-")) {
+            const prop = cards.find(n => labelOf(n) === "包含关系的三条性质");
+            assert.ok(prop?.properties["data-card-id"] && prop.properties["data-card-kind"] === "property");
+          }
+          if (chapter.slug.startsWith("04-")) {
+            free("同余关系");
+            free("四条结论");
+            const theorem = cards.find(n => labelOf(n) === "定理（等价类的性质）");
+            assert.deepEqual(theorem.children.filter((n: Node) => n.tagName === "p").map(number).filter(Boolean), [1, 2, 3, 4]);
+            assert.doesNotMatch(plain(theorem), /这四条合起来/);
+          }
+          if (chapter.slug.startsWith("07-")) {
+            for (const label of ["正则图", "环图与轮图", "方体图", "二分图", "带权图", "通路的应用", "点割集与边割集", "应用：资源分配图与死锁"]) free(label);
+          }
+          if (chapter.slug.startsWith("08-")) {
+            free("表 8.1.1：2 位格雷码");
+            free("表 8.1.2：3 位格雷码");
+          }
+          if (chapter.slug === "10-final-review") {
+            const q = cards.find(n => n.properties["data-question-key"] === "card-q-35afff3f-a31a");
+            assert.equal(q?.properties["data-card-kind"], "question");
+            assert.match(plain(q), /^约束变元的换名规则/);
+            checked.add("换名");
+          }
+        }
+        if (bookSlug === "campus-mathematical-analysis") {
+          const label = chapter.slug === "homework-05" || chapter.slug.endsWith("-homework-05")
+            ? "另解（几何平均不超过算术平均）" : chapter.slug.startsWith("09-") ? "(ii)" : "";
+          if (label) {
+            const fold = ancestors(byLead(label)).find(isFold);
+            assert.ok(fold, path + " split " + label);
+            if (label === "(ii)") assert.match(plain(fold), /\(i\)[\s\S]*\(ii\)[\s\S]*所以同阶/);
+            else assert.match(plain(fold), /把面积写成[\s\S]*S=/);
+            checked.add(label);
+          }
+          if (chapter.slug.startsWith("06-")) {
+            const theorem = cards.find(n => labelOf(n) === "定理 3" && /充分必要条件/.test(plain(n)));
+            assert.match(plain(theorem), /必要性。[\s\S]*充分性。[\s\S]*存在且有限/);
+            checked.add("定理 3");
+          }
+        }
+        for (const label of ["方阵的迹", "方阵多项式", "迭代", "增反膜", "第一宇宙速度", "一般公式"]) {
+          if (profile === "campus-stem" && byLead(label) && version.body.includes("\n**" + label + "**")) free(label);
+        }
 
         for (const q of version.questions ?? []) {
           const node = starts.get(q.start);
@@ -1915,7 +2141,10 @@ test("all five campus courses render without swallowed question starts, hidden s
       }
     }
   }
-  assert.ok(scanned > 100, `expected to scan all five courses, got ${scanned}`);
+  for (const label of ["UI", "换名", "点割集与边割集", "(ii)", "另解（几何平均不超过算术平均）", "定理 3", "增反膜", "第一宇宙速度"]) {
+    assert.ok(checked.has(label), "missing fixture " + label);
+  }
+  assert.ok(scanned > 500, "expected both STEM profiles, got " + scanned);
 });
 
 test("study notes keep resumed numbering on a new line after math without splitting decimals", () => {

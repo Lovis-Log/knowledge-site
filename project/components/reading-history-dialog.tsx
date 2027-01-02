@@ -4,6 +4,7 @@ import { dismissDialog } from "@/lib/ui-motion";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { FastTooltip } from "@/components/fast-tooltip";
 import { ReaderLink as Link } from "@/components/navigation-feedback";
 import { RocketLoader } from "@/components/rocket-loader";
 import { UiText } from "@/components/ui-text";
@@ -11,6 +12,7 @@ import type { Book, Chapter } from "@/content/types";
 import { api } from "@/lib/api";
 import { bookTitle } from "@/lib/book-titles";
 import { chapterGroupOf, chapterNumberLabel } from "@/lib/chapter-label";
+import { isRedundantChapterNumber } from "@/lib/chapter-label-dedup";
 import { contentTypeLabel } from "@/lib/content-labels";
 import { pickVersion } from "@/lib/language";
 import type {
@@ -362,6 +364,9 @@ export function ReadingHistoryDialog({
                     const chZh = pickVersion(chapter.versions).title;
                     const chEn = chapter.versions.en?.title ?? chZh;
                     const num = chapterNumberLabel(chapter);
+                    const redundant = isRedundantChapterNumber(num, [chZh, chEn]);
+                    const chapterZh = num && !redundant ? `${num} · ${chZh}` : chZh;
+                    const chapterEn = num && !redundant ? `${num} · ${chEn}` : chEn;
                     const badge = chapterBadge(book, chapter);
                     const pct = Math.max(0, Math.min(100, Math.floor(entry.resume)));
                     const rel = formatRelativeTime(entry.lastReadAt);
@@ -376,16 +381,20 @@ export function ReadingHistoryDialog({
                         >
                           <div className="history-row__main">
                             <div className="history-row__title">
-                              <span className="history-row__book">
-                                <UiText zh={title.zh} en={title.en} />
-                              </span>
+                              <FastTooltip zh={title.zh} en={title.en}>
+                                <span className="history-row__book">
+                                  <UiText zh={title.zh} en={title.en} />
+                                </span>
+                              </FastTooltip>
                               <span className="lm-tag-pill">
                                 <UiText zh={badge.zh} en={badge.en} />
                               </span>
                             </div>
-                            <span className="history-row__chapter" title={`${num} · ${chZh}`}>
-                              <UiText zh={`${num} · ${chZh}`} en={`${num} · ${chEn}`} />
-                            </span>
+                            <FastTooltip zh={chapterZh} en={chapterEn}>
+                              <span className="history-row__chapter">
+                                <UiText zh={chapterZh} en={chapterEn} />
+                              </span>
+                            </FastTooltip>
                           </div>
                           <div className="history-row__meta">
                             <span className="history-row__time">

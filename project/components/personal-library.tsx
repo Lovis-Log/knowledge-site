@@ -5,7 +5,8 @@ import type { Book } from "@/content/types";
 import { bookTitle } from "@/lib/book-titles";
 import { ReaderLink } from "./navigation-feedback";
 import { BookCover } from "./book-cover";
-import { UiText } from "./ui-text";
+import { HighlightText } from "./search-highlight-text";
+import { UiPair, UiText } from "./ui-text";
 import styles from "./personal-library.module.css";
 
 type Label = { zh: string; en: string };
@@ -222,6 +223,7 @@ export function VolumeFold({
   slug,
   eager = false,
   meta,
+  highlightQuery,
   defaultOpen = false,
   forceOpen,
   collapseSignal,
@@ -233,6 +235,7 @@ export function VolumeFold({
   slug: string;
   eager?: boolean;
   meta?: ReactNode;
+  highlightQuery?: string;
   defaultOpen?: boolean;
   forceOpen?: boolean;
   collapseSignal?: number;
@@ -241,7 +244,20 @@ export function VolumeFold({
   children: ReactNode;
 }) {
   const [open, setOpen] = useCollapsible({ defaultOpen, forceOpen, collapseSignal, expandSignal, onOpenChange });
-  const title = book ? <UiText {...bookTitle(book)} /> : slug;
+  const titlePair = book ? bookTitle(book) : null;
+  const trimmedQuery = highlightQuery?.trim() ?? "";
+  const title = titlePair
+    ? trimmedQuery
+      ? (
+          <UiPair
+            zh={<HighlightText text={titlePair.zh} query={trimmedQuery} />}
+            en={<HighlightText text={titlePair.en ?? titlePair.zh} query={trimmedQuery} />}
+          />
+        )
+      : <UiText {...titlePair} />
+    : trimmedQuery
+      ? <HighlightText text={slug} query={trimmedQuery} />
+      : slug;
   const toggle = () => setOpen((prev) => !prev);
   const toggleFromRow = (event: ReactMouseEvent<HTMLDivElement>) => {
     if ((event.target as Element).closest("button, a")) return;

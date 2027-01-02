@@ -4,12 +4,13 @@ import "@/app/shelf-and-recents.css";
 import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { BookCover } from "@/components/book-cover";
+import { FastTooltip } from "@/components/fast-tooltip";
 import { ReaderLink as Link } from "@/components/navigation-feedback";
 import { UiText } from "@/components/ui-text";
 import { useContent } from "@/content/client";
 import type { Book, Chapter } from "@/content/types";
 import { bookTitle } from "@/lib/book-titles";
-import { chapterGroupOf, chapterNumberLabel } from "@/lib/chapter-label";
+import { chapterGroupOf } from "@/lib/chapter-label";
 import { contentTypeLabel } from "@/lib/content-labels";
 import { pickVersion } from "@/lib/language";
 import type { ReadingProgressEntry, ReadingState } from "@/lib/reading-state-types";
@@ -112,7 +113,6 @@ export function ContinueReading({ state }: { state: ReadingState | null }) {
           const title = bookTitle(book);
           const chZh = pickVersion(chapter.versions).title;
           const chEn = chapter.versions.en?.title ?? chZh;
-          const num = chapterNumberLabel(chapter);
           const pct = Math.max(0, Math.min(100, Math.floor(entry.resume)));
           const href = `/books/${book.slug}/${chapter.slug}/`;
           return (
@@ -125,12 +125,16 @@ export function ContinueReading({ state }: { state: ReadingState | null }) {
                 </span>
               </div>
               <div className="recent-info">
-                <span className="recent-book" title={title.zh}>
-                  <UiText zh={title.zh} en={title.en} />
-                </span>
-                <span className="recent-chapter" title={`${num} · ${chZh}`}>
-                  <UiText zh={`${num} · ${chZh}`} en={`${num} · ${chEn}`} />
-                </span>
+                <FastTooltip zh={title.zh} en={title.en}>
+                  <span className="recent-book">
+                    <UiText zh={title.zh} en={title.en} />
+                  </span>
+                </FastTooltip>
+                <FastTooltip zh={chZh} en={chEn}>
+                  <span className="recent-chapter">
+                    <UiText zh={chZh} en={chEn} />
+                  </span>
+                </FastTooltip>
                 <div className="recent-progress-row">
                   <span className="recent-bar" aria-hidden="true">
                     <span style={{ width: `${pct}%` }} />

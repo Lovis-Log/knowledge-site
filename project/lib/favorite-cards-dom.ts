@@ -1,3 +1,4 @@
+import { isInferenceRule } from "./note-emphasis";
 import {
   CAMPUS_CARD_TEMPLATE,
   CARD_EXCERPT_MAX,
@@ -39,10 +40,14 @@ export function inferCardKind(
   element: Pick<Element, "getAttribute" | "matches">,
   labelText: string,
 ): FavoriteCardKind {
+  if (element.getAttribute("data-question-key")) return "question";
   const explicit = element.getAttribute("data-card-kind")?.trim().toLowerCase();
+  if (element.getAttribute("data-legacy-formula") === "true") return "theorem";
   if (isValidCardKind(explicit)) return explicit;
 
   const normalized = labelText.trim();
+  if (isInferenceRule(normalized)) return "theorem";
+  if (/的[一二三四五六七八九十\d]+(?:条|个)性质$/.test(normalized)) return "property";
   const matchesCue = (zhPattern: RegExp, enPattern: RegExp) =>
     zhPattern.test(normalized) || enPattern.test(normalized);
 
@@ -281,7 +286,7 @@ export function discoverKnowledgeCards(
   root: HTMLElement,
   profile: CardTemplateProfile = CAMPUS_CARD_TEMPLATE,
 ): DiscoveredCard[] {
-  const candidates = Array.from(root.querySelectorAll<HTMLElement>(profile.selector)).filter(
+  const candidates = Array.from(root.querySelectorAll<HTMLElement>(profile.selector + ', [data-legacy-formula="true"]')).filter(
     (el) => !el.closest('[data-card-favorite-ignore="true"]'),
   );
   if (!candidates.length) return [];

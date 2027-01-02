@@ -12,8 +12,11 @@ import rehypeSlug from "rehype-slug";
 import type { Lang } from "@/content/types";
 import { recoverUnfencedCode } from "@/lib/annotation-code-recovery";
 import { dropHomeworkTopicComments } from "@/lib/homework-topic";
+import { consumeStudyBoundaries } from "@/lib/study-boundary-comments";
 import { enhanceInlineMath, escapeXmlText } from "@/lib/math-display";
 import { rehypeQuestions, type Question } from "@/lib/questions";
+import { rehypeSearchHighlight } from "@/lib/rehype-search-highlight";
+import { matchesSearchQuery, normalizeSearchQuery } from "@/lib/search-highlight";
 import { rehypeStudyBlocks, rehypeVisibleStudyAids } from "@/lib/campus-folds";
 import { classifyBlockquote, defaultNoteEmphasis as noteEmphasis } from "@/lib/note-emphasis";
 import { FoldProof } from "./fold-proof";
@@ -124,8 +127,18 @@ function rehypeAnnotationSpacing() {
   };
 }
 
-export function MathFormula({ tex, display = false }: { tex: string; display?: boolean }) {
+export function MathFormula({
+  tex,
+  display = false,
+  highlightQuery,
+}: {
+  tex: string;
+  display?: boolean;
+  highlightQuery?: string;
+}) {
   const name = display ? "katex-display" : "katex";
+  const normalizedQuery = highlightQuery ? normalizeSearchQuery(highlightQuery) : "";
+  const searchMatched = Boolean(normalizedQuery && matchesSearchQuery(tex, normalizedQuery));
   const opening = `<span class="${name}">`;
   const settings = { displayMode: display, trust: false, strict: "ignore" as const };
   const renderedTex = display ? tex : enhanceInlineMath(tex);
@@ -154,11 +167,21 @@ export function MathFormula({ tex, display = false }: { tex: string; display?: b
         className={name}
         data-tall-math={tall ? "" : undefined}
         data-math-tagged={tagged ? "" : undefined}
+        data-search-match={searchMatched ? "" : undefined}
         dangerouslySetInnerHTML={{ __html: inner }}
       />
     );
   }
-  return <span className="katex-error" style={{ color: "#cc0000" }} title={errorMessage}>{tex}</span>;
+  return (
+    <span
+      className="katex-error"
+      style={{ color: "#cc0000" }}
+      data-search-match={searchMatched ? "" : undefined}
+      title={errorMessage}
+    >
+      {tex}
+    </span>
+  );
 }
 
 type MarkdownComponents = NonNullable<Options["components"]>;
@@ -270,12 +293,47 @@ const annotationComponents: Options["components"] = {
 };
 
 /** Safe GFM/KaTeX for annotation text: no raw HTML, no heading IDs, no remote images. */
-export const AnnotationMarkdown = memo(function AnnotationMarkdown({ markdown }: { markdown: string }) {
+export const AnnotationMarkdown = memo(function AnnotationMarkdown({
+  markdown,
+  highlightQuery,
+}: {
+  markdown: string;
+  highlightQuery?: string;
+}) {
+  const query = highlightQuery?.trim() ?? "";
+  const rehypePlugins = useMemo<Options["rehypePlugins"]>(
+    () =>
+      query
+        ? [rehypeAnnotationSpacing, rehypeCodeHighlight, [rehypeSearchHighlight, query]]
+        : [rehypeAnnotationSpacing, rehypeCodeHighlight],
+    [query],
+  );
+  const activeComponents = useMemo<Options["components"]>(() => {
+    if (!query) return annotationComponents;
+    return {
+      ...annotationComponents,
+      code: ({ node, children, ...props }) => {
+        const classes = node?.properties.className;
+        return Array.isArray(classes) && classes.includes("math-inline")
+          ? <MathFormula tex={codeText(node)} highlightQuery={query} />
+          : <code {...props}>{children}</code>;
+      },
+      pre: ({ node, children, ...props }) => {
+        const child = node?.children[0];
+        const classes = child?.type === "element" && child.properties.className;
+        if (child?.type === "element" && child.tagName === "code" &&
+          Array.isArray(classes) && classes.includes("language-math")) {
+          return <MathFormula tex={codeText(child)} display highlightQuery={query} />;
+        }
+        return <CodeBlock code={codeText(node)} {...props}>{children}</CodeBlock>;
+      },
+    };
+  }, [query]);
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm, remarkMath, remarkCjkFriendly, remarkAnnotationFormat, remarkBreaks]}
-      rehypePlugins={[rehypeAnnotationSpacing, rehypeCodeHighlight]}
-      components={annotationComponents}
+      rehypePlugins={rehypePlugins}
+      components={activeComponents}
     >
       {maskUnbalancedDisplayMath(recoverUnfencedCode(markdown))}
     </ReactMarkdown>
@@ -389,11 +447,12 @@ export const Markdown = memo(function Markdown({
   const enableStudy = Boolean(activeProfile);
   const rehypePlugins: Options["rehypePlugins"] = [
     rehypeDropHomeworkTopics,
+    () => consumeStudyBoundaries,
     rehypeSlug,
     [rehypeArticleElements, { lang }],
     rehypeCodeHighlight,
     ...(activeProfile
-      ? [[rehypeStudyBlocks, { profile: activeProfile, inlineTranslations }] as [typeof rehypeStudyBlocks, { profile: StudyBlockProfile; inlineTranslations?: ReadonlyMap<number, string> }]]
+      ? [[rehypeStudyBlocks, { profile: activeProfile, inlineTranslations, questions, article: true }] as [typeof rehypeStudyBlocks, NonNullable<Parameters<typeof rehypeStudyBlocks>[0]>]]
       : []),
     ...(activeProfile && questions ? [[rehypeQuestions, questions] as [typeof rehypeQuestions, Question[]]] : []),
     ...(activeProfile ? [rehypeVisibleStudyAids] : []),

@@ -4,6 +4,7 @@ import { useRef, type CSSProperties, type MouseEvent } from "react";
 import { UiText, UiCount } from "@/components/ui-text";
 import { ReaderLink as Link } from "@/components/navigation-feedback";
 import { BookCover } from "@/components/book-cover";
+import { FastTooltip } from "@/components/fast-tooltip";
 import { useBookSpread } from "@/components/book-spread-dialog";
 import type { Book } from "@/content/types";
 import { contentTypeLabel } from "@/lib/content-labels";
@@ -53,11 +54,19 @@ export function BookCard({
     spread.openBook(book, cardRef.current);
   };
 
+  const warmCover = () => {
+    const img = cardRef.current?.querySelector<HTMLImageElement>(".book-cover__img");
+    if (img && !img.complete) return;
+    void img?.decode?.().catch(() => {});
+  };
+
   return (
     <article
       ref={cardRef}
       className="book-card book-card--shelf"
       style={{ "--i": index } as CSSProperties}
+      onPointerEnter={warmCover}
+      onFocus={warmCover}
     >
       <Link
         prefetch={false}
@@ -75,11 +84,13 @@ export function BookCard({
         </div>
       </Link>
       <div className="book-card__body">
-        <h3 className="book-card__title" title={title.zh}>
-          <Link href={href} prefetch={false} onClick={handleOpen}>
-            <UiText zh={title.zh} en={title.en} />
-          </Link>
-        </h3>
+        <FastTooltip zh={title.zh} en={title.en}>
+          <h3 className="book-card__title">
+            <Link href={href} prefetch={false} onClick={handleOpen}>
+              <UiText zh={title.zh} en={title.en} />
+            </Link>
+          </h3>
+        </FastTooltip>
         <div className="book-card__submeta">
           {grade ? (
             <span className="book-card__tag-pill">

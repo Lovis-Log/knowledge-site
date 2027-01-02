@@ -1,4 +1,6 @@
 import { isDiagramGuide } from "./study-aids";
+import { stableHash } from "./favorite-cards";
+import { consumeStudyBoundaries, studyBoundaryBefore } from "./study-boundary-comments";
 import type { Element as HtmlElement, Root as HtmlRoot, RootContent } from "hast";
 import {
   campusBlockquoteFold,
@@ -6,6 +8,7 @@ import {
   campusPlainProseFold,
   campusProseFold,
   classifyBlockquote,
+  isInferenceRule,
   type CampusFoldMeta,
 } from "./note-emphasis";
 import {
@@ -164,11 +167,31 @@ function headingExampleStarter(el: HtmlElement): { label: string } | undefined {
 // `### 定理 4：导数为零则函数为常数`, `### 性质 1.1：转置不改变特征值`.
 // Topic headings (`### 1.2 性质`, `### 长度的性质与柯西不等式`) stay headings.
 function headingTheoremStarter(
-  el: HtmlElement,
-): { kind: "theorem" | "property"; label: string } | undefined {
+  el: HtmlElement, nodes: RootContent[], index: number,
+): { kind: "theorem" | "property"; label: string; promoted?: boolean } | undefined {
   const depth = headingDepth(el);
-  if (depth !== 3 && depth !== 4) return undefined;
+  if ((depth !== 3 && depth !== 4) || looksLikeQuestionHeading(el)) return undefined;
   const text = plainText(el).trim().replace(/^\d+(?:\.\d+)*\s+/, "");
+  // A numbered theorem can have an explicit, separately quoted statement
+  // followed by proof subsections. Keep that existing statement only; never
+  // promote a non-leaf section by its title alone.
+  const first = nextMeaningfulAt(nodes, index + 1)?.node;
+  const number = /^定理\s*\d+(?:\.\d+)*/.exec(text)?.[0];
+  const quotedStatement = number && first && isElement(first) && first.tagName === "blockquote" &&
+    plainText(first).trimStart().startsWith(number);
+  for (let j = index + 1; j < nodes.length; j++) {
+    const next = nodes[j];
+    if (!isElement(next)) continue;
+    const level = headingDepth(next);
+    if (level === undefined) continue;
+    if (level > depth && !quotedStatement) return undefined;
+    break;
+  }
+  if (first && /^【(?:单选|多选|判断|填空)题】/.test(plainText(first).trim())) return undefined;
+  if (isInferenceRule(text)) return { kind: "theorem", label: text, promoted: true };
+  if (/^[^，。？！：:]+的[一二三四五六七八九十\d]+(?:条|个)性质$/.test(text)) {
+    return { kind: "property", label: text, promoted: true };
+  }
   if (/^(?:定理|推论|引理|命题)(?:\s*\d+(?:\.\d+)*['′’]*)?(?:$|\s*[：:]|\s*[（(])/.test(text)) {
     return { kind: "theorem", label: text };
   }
@@ -258,12 +281,13 @@ function continuesFoldAfterSupplementalNote(
   return false;
 }
 
-function isExampleCardBoundaryBold(label: string, hasRest: boolean): boolean {
+function isExampleCardBoundaryBold(p: HtmlElement, label: string, hasRest: boolean, inSteps: boolean): boolean {
   if (campusCardStarter(label)) return true;
   if (HARD_STOP_BOLD.test(label)) return true;
   if (/^\d+\s*[.．、]\s*\S/.test(label)) return true;
   if (campusProseFold(label)) return true;
   if (isContinuationBold(label)) return false;
+  if (isLectureTopic(p, label, inSteps)) return true;
   if (/^[\w.-]+\.(?:cpp|cc|cxx|c|h|hh|hpp|hxx)$/i.test(label)) return false;
   // Bold-only topic headers (`**重载的约束**`) stay boundaries; inline leads with
   // punctuation, colons, or code identifiers (`**$a=0$ 的情形。**`) belong to the example.
@@ -311,6 +335,7 @@ function isMergeableFollowupFold(current: CampusFoldMeta, nextLabel: string): Ca
 
 function isContinuationBold(label: string): boolean {
   const value = label.trim();
+  if (/^(?:另解|另证|证法|方向|归纳基础|[（(]\s*(?:[a-z]|[ivx]+)\s*[）)])/i.test(value)) return true;
   if (CONTINUATION_BOLD.test(value)) return true;
   // Sub-case headers like `1.` or `(1)` or `a = 0` or `当 ... 时`
   if (/^\d+\s*[.．、)]$/.test(value)) return true;
@@ -321,11 +346,41 @@ function isContinuationBold(label: string): boolean {
 const INLINE_LEAD_BOLD =
   /^(?:先证|再证|先看|再看|一方面|另一方面|若|当|设|由|因为|所以|于是|从而|因此|故|同理|其中|此时|这里|例如|比如|注意|要点|提示|第一步|第二步|首先|其次|然后|最后|综上|下面|接下来|关键思路|核心思路|思路|分析|证明|证)/;
 
-function isStandaloneTopicBold(p: HtmlElement): boolean {
+// Only complete definitional expressions qualify. In particular, a lead
+// followed by 若, 把, or a formula is common *inside* a worked solution.
+function isLectureTopic(p: HtmlElement, label: string, inSteps: boolean): boolean {
+  if (/^(?:一般|常用|基本|上述|该)公式$/.test(label)) return true;
+  if (/^(?:表\s*\d+(?:[.-]\d+)*(?:$|[\s：:])|应用\s*[\d一二三四五六七八九十]*[：:]|无编号演示[：:]|[一二三四五六七八九十\d]+条结论$)/.test(label)) return true;
+  if (/^(?:[^，。：:]+的(?:进一步)?应用|[\w+]+ 与 [\w+]+ 的(?:区别|对比))[：:]?$/.test(label)) return true;
+  if (inSteps || INLINE_LEAD_BOLD.test(label) || !/^[\p{Script=Han}A-Za-z]{2,20}。?$/u.test(label)) return false;
+  if (definitionAcrossFormula.has(p)) return true;
+  const rest = plainText(p).trimStart().slice(label.length).replace(/^[\s：:]+/, "");
+  return /^(?:是指|称[^。！？]{1,40}为)|^[^。！？]{0,120}(?:称为|定义为|[，；](?:则)?称[^。！？]{1,40}为)/.test(rest)
+    || /^设[^。！？]{1,80}。若[^。！？]{1,100}，(?:则)?称/.test(rest);
+}
+
+// A definition can be interrupted by a display, e.g. “设 … 若 / W(G) … /
+// 则称 … 为 …”. Require all three adjacent blocks, never just “设” or “若”.
+const definitionAcrossFormula = new WeakSet<HtmlElement>();
+function markSplitDefinitions(nodes: RootContent[]) {
+  const blocks = nodes.filter(isElement);
+  for (let i = 1; i + 1 < blocks.length; i++) {
+    if (!isDisplayMathPre(blocks[i])) continue;
+    const p = blocks[i - 1];
+    const info = leadingStrongInfo(p);
+    if (!info || !/^[\s：:]*(?:设|若)/.test(plainText(p).slice(info.label.length))) continue;
+    if (blocks[i + 1].tagName === "p" && /^(?:则)?称[^。]{0,48}为/.test(plainText(blocks[i + 1]))) {
+      definitionAcrossFormula.add(p);
+    }
+  }
+}
+
+function isStandaloneTopicBold(p: HtmlElement, inSteps = false): boolean {
   const info = leadingStrongInfo(p);
   if (!info) return false;
   if (HARD_STOP_BOLD.test(info.label) || campusCardStarter(info.label)) return true;
   if (isContinuationBold(info.label)) return false;
+  if (isLectureTopic(p, info.label, inSteps)) return true;
   if (INLINE_LEAD_BOLD.test(info.label)) return false;
   if (/[：:]/.test(info.label) && !/^\d+\s*[.．、]/.test(info.label)) return false;
   if (!info.hasRest || /^\d+\s*[.．、]\s*\S/.test(info.label)) return true;
@@ -638,11 +693,13 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
     // Rule F2: Solution / proof heading (`### 解`, `### 证明`, `#### 证明`)
     const hMeta = headingFoldMeta(node);
     if (hMeta) {
+      let inSteps = false;
       const depth = headingDepth(node)!;
       const group: RootContent[] = [node];
       let j = i + 1;
       while (j < nodes.length) {
         const next = nodes[j];
+        if (studyBoundaryBefore(next)) break;
         if (isWhitespaceText(next)) {
           group.push(next);
           j += 1;
@@ -665,7 +722,8 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
           }
           if (isInteractivePre(next)) break;
           if (next.tagName === "p" && isSubquestionStart(nodes, j)) break;
-          if (next.tagName === "p" && isStandaloneTopicBold(next)) break;
+          if (next.tagName === "p" && isStandaloneTopicBold(next, inSteps)) break;
+          if (next.tagName === "p") inSteps = Boolean(itemNumber(next));
         }
         group.push(next);
         j += 1;
@@ -706,6 +764,17 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
           continuation = { label: strongInfo.label, meta: { kind: "proof", zh: "证明（续）", en: "Proof (continued)" } };
         }
       }
+      // A supplemental proof may fill in intermediate numbered parts. Only
+      // resume when its last numbered paragraph is the immediate predecessor.
+      const part = itemNumber(node);
+      if (part && part > 1 && !studyBoundaryBefore(node)) {
+        const previous = out.findLast(n => !isWhitespaceText(n));
+        if (previous && isElement(previous) && previous.properties["data-fold-label"] === "补充证明") {
+          const quote = previous.children.find(isElement);
+          const last = quote?.children.filter(isElement).filter(c => c.tagName === "p").map(itemNumber).filter(Boolean).at(-1);
+          if (last === part - 1) continuation = { label: "", meta: { kind: "proof", zh: "证明（续）", en: "Proof (continued)" } };
+        }
+      }
       const start = strongStart ?? plainStart ?? continuation;
 
       if (start) {
@@ -719,9 +788,11 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
         const startedWithAnswer = start.meta.zh === "答案";
         let stoppedByQed = endsWithQed(node);
         let absorbedAnswerNote = false;
+        let inSteps = false;
 
         while (!stoppedByQed && j < nodes.length) {
           const next = nodes[j];
+          if (studyBoundaryBefore(next)) break;
           if (isWhitespaceText(next)) {
             group.push(next);
             j += 1;
@@ -816,9 +887,10 @@ function groupFolds(nodes: RootContent[]): RootContent[] {
               // Separate alternative solution/proof (e.g. `解法二`, `补充解答`, `教师解答`) starts its own fold.
               break;
             }
-            if (nextStrong && isStandaloneTopicBold(next)) {
+            if (nextStrong && isStandaloneTopicBold(next, inSteps)) {
               break;
             }
+            inSteps = Boolean(itemNumber(next));
           }
 
           group.push(next);
@@ -982,12 +1054,73 @@ function professionalPromptEnd(group: RootContent[], initial: number): number {
 const TASK_CUE =
   /(?:求|计算|解(?!释|析)|证明|判断|判别|讨论|说明|研究|确定|写出|指出|列举|试|问|编|设计|输出|转换|画|化简|比较|估算|验证|分析|推导|分解|展开|求导|积分)/u;
 
+function leadingNumber(text: string): number | undefined {
+  const match = /^[（(]\s*([1-9]\d?)\s*[）)]/.exec(text);
+  if (match) return Number(match[1]);
+  if (/^[①-⑳]/.test(text)) return text.charCodeAt(0) - 0x245f;
+  return undefined;
+}
+
+function itemNumber(p: HtmlElement): number | undefined {
+  return leadingNumber(plainText(p).trimStart());
+}
+
+function isFormulaParagraph(p: HtmlElement): boolean {
+  return p.children.some(isElement) && p.children.every(child =>
+    child.type === "text" ? /^[\s，。；：,.;]*$/.test(child.value)
+      : isElement(child) && child.tagName === "code" &&
+        Array.isArray(child.properties.className) && child.properties.className.includes("language-math"));
+}
+
+// Count ordinary exposition only. A sequence can cross displayed formulas
+// and their conditions, but cannot jump, restart or absorb trailing prose.
+function statementContinuation(starter: string) {
+  let number = leadingNumber(starter) ?? 0;
+  let prose = 0;
+  let formula = false;
+  return (block: HtmlElement) => {
+    if (isDisplayMathPre(block) || (block.tagName === "p" && isFormulaParagraph(block))) {
+      formula = true;
+      return true;
+    }
+    const afterFormula = formula;
+    formula = false;
+    if (block.tagName !== "p") return true;
+    const item = itemNumber(block);
+    if (item !== undefined) {
+      if (item !== number + 1) return false;
+      number = item;
+      return true;
+    }
+    const text = plainText(block).trimStart();
+    if ((afterFormula || number) && /^(?:其中|这里|且|当且仅当|记为)/.test(text)) return true;
+    if (number) return false;
+    if (/^(?:必要性|充分性)[。:：]/.test(text)) {
+      prose = 0;
+      return true;
+    }
+    return ++prose <= 2;
+  };
+}
+
 /**
  * Pass 2: Wrap theorem, property, corollary, lemma, and example statements
  * (plus their immediately attached proof/solution fold) in `.math-item-card`.
  */
-function groupCards(nodes: RootContent[], professional: boolean): RootContent[] {
+function groupCards(nodes: RootContent[], professional: boolean, questionStarts: Set<number>, article: boolean): RootContent[] {
   const out: RootContent[] = [];
+  const promotedIds = new Map<string, number>();
+  let section = "";
+  // The preceding heading owns the historical thm/prop sequence. Use a
+  // separate namespace, including for explicitly quoted inference rules.
+  const nextPromotedId = (label: string) => {
+    const id = "rule-" + stableHash(section + "\n" + label);
+    const occurrence = (promotedIds.get(id) ?? 0) + 1;
+    promotedIds.set(id, occurrence);
+    return occurrence === 1 ? id : id + "-" + occurrence;
+  };
+  const isQuestion = (el: HtmlElement) => Boolean(el.properties["data-question-key"] ||
+    questionStarts.has(el.position?.start.offset ?? -1));
   let i = 0;
 
   while (i < nodes.length) {
@@ -1000,28 +1133,57 @@ function groupCards(nodes: RootContent[], professional: boolean): RootContent[] 
 
     let cardInfo: { kind: "theorem" | "property" | "example"; label: string } | undefined;
     let isHeadingCard = false;
+    let promoted = false;
     let startDepth: number | undefined;
+    if (headingDepth(node)) section = String(node.properties.id ?? plainText(node));
+    if (node.tagName === "blockquote" && !isQuestion(node)) {
+      const { label } = blockquoteLeadLabel(node);
+      if (isInferenceRule(label)) node.properties["data-card-id"] = nextPromotedId(label);
+    }
 
     if (node.tagName === "p") {
       const strongInfo = leadingStrongInfo(node);
       if (strongInfo) {
         cardInfo = campusCardStarter(strongInfo.label);
+        promoted = isInferenceRule(strongInfo.label);
+        // The one published generic formula had a saved key. Keep its exact
+        // source as a plain jump target, without reserving a theorem number.
+        // The detached snippet index enumerates .math-item-card candidates.
+        if (strongInfo.label === "一般公式" && section.replace(/^zh-/, "") === "两条异面直线的公垂线与距离" &&
+            !isQuestion(node)) {
+          const formula = nextMeaningfulAt(nodes, i + 1);
+          if (formula && isElement(formula.node) && isDisplayMathPre(formula.node)) {
+            out.push({
+              type: "element", tagName: "div",
+              properties: {
+                className: article ? [] : ["math-item-card"],
+                "data-card-id": "card-s0c2c9c-thm-1",
+                "data-legacy-formula": "true",
+                "data-card-label": strongInfo.label,
+              },
+              children: nodes.slice(i, formula.index + 1) as HtmlElement["children"],
+            });
+            i = formula.index + 1;
+            continue;
+          }
+        }
       }
     } else {
       const hEx = headingExampleStarter(node);
-      const hTheorem = hEx ? undefined : headingTheoremStarter(node);
+      const hTheorem = hEx ? undefined : headingTheoremStarter(node, nodes, i);
       if (hEx) {
         cardInfo = { kind: "example", label: hEx.label };
         isHeadingCard = true;
         startDepth = headingDepth(node);
       } else if (hTheorem) {
         cardInfo = hTheorem;
+        promoted = Boolean(hTheorem.promoted);
         isHeadingCard = true;
         startDepth = headingDepth(node);
       }
     }
 
-    if (!cardInfo) {
+    if (!cardInfo || (cardInfo.kind !== "example" && isQuestion(node))) {
       out.push(node);
       i += 1;
       continue;
@@ -1035,6 +1197,8 @@ function groupCards(nodes: RootContent[], professional: boolean): RootContent[] 
     let seenFold = false;
     let statementBlocks = 0;
     let paragraphBlocks = 0;
+    let inSteps = false;
+    const continues = statementContinuation(starterText.slice(cardInfo.label.length).replace(/^[\s：:]+/, ""));
     let contentBlocks = 0;
     let promptEnd = 1;
     let promptBlock = false;
@@ -1054,6 +1218,9 @@ function groupCards(nodes: RootContent[], professional: boolean): RootContent[] 
       }
 
       // Attach the immediate proof/solution fold (and any consecutive alt-proof fold) to the card.
+      const boundary = studyBoundaryBefore(next) ??
+        (isCampusFoldWrapper(next) && next.children[0] ? studyBoundaryBefore(next.children[0]) : undefined);
+      if (boundary === "card" || (boundary && cardInfo.kind === "example") || isQuestion(next)) break;
       if (isCampusFoldWrapper(next)) {
         group.push(next);
         seenFold = true;
@@ -1066,12 +1233,12 @@ function groupCards(nodes: RootContent[], professional: boolean): RootContent[] 
 
       const nextDepth = headingDepth(next);
       if (nextDepth !== undefined) {
-        if (!isHeadingCard || nextDepth <= (startDepth ?? 3)) break;
+        if (cardInfo.kind !== "example" || !isHeadingCard || nextDepth <= (startDepth ?? 3)) break;
       }
       if (next.tagName === "hr") break;
       if (next.tagName === "blockquote") {
         // Takeaway / pitfall / theorem blockquotes close the card; ordinary notes stay inside.
-        if (isKeyBlockquote(next)) break;
+        if (isKeyBlockquote(next) || /^定义(?:$|[\s（(：:])/.test(blockquoteLeadLabel(next).label)) break;
         const wasEmpty = contentBlocks === 0;
         contentBlocks += 1;
         group.push(next);
@@ -1087,6 +1254,10 @@ function groupCards(nodes: RootContent[], professional: boolean): RootContent[] 
 
       if (next.tagName === "p") {
         const nextStrong = leadingStrongInfo(next);
+        // In a counted property heading the ordered list is the statement.
+        // A fresh ① … proof after the list belongs to the lecture.
+        if (promoted && cardInfo.kind === "property" && itemNumber(next) === 1 &&
+            group.some(child => isElement(child) && child.tagName === "ol")) break;
         const problemIntro = professional && cardInfo.kind === "example" && !contentBlocks &&
           problemLead.test(plainText(next).trim());
         if (problemIntro) labelledProblem = promptHasTask = true;
@@ -1106,10 +1277,12 @@ function groupCards(nodes: RootContent[], professional: boolean): RootContent[] 
           promptBlock = Boolean(prompt);
           const boundaryBold =
             cardInfo.kind === "example"
-              ? isExampleCardBoundaryBold(nextStrong.label, nextStrong.hasRest)
-              : isStandaloneTopicBold(next) || Boolean(campusCardStarter(nextStrong.label));
+              ? isExampleCardBoundaryBold(next, nextStrong.label, nextStrong.hasRest, inSteps)
+              : isStandaloneTopicBold(next, inSteps);
           const modelStep = labelledProblem && solutionStep.test(nextStrong.label);
-          if (!prompt && !problemIntro && !modelStep && boundaryBold) break;
+          const dataTable = professional && cardInfo.kind === "example" && !contentBlocks &&
+            /^表\s*\d/.test(nextStrong.label) && /数据见表\s*\d/.test(starterText);
+          if (!prompt && !problemIntro && !modelStep && !dataTable && boundaryBold) break;
           if (campusProseFold(nextStrong.label)) break;
           if (
             !prompt &&
@@ -1131,7 +1304,8 @@ function groupCards(nodes: RootContent[], professional: boolean): RootContent[] 
         if (!isImageOnlyParagraph(next) && !isFigureCaptionParagraph(next)) {
           statementBlocks += 1;
           paragraphBlocks += 1;
-          if (cardInfo.kind !== "example" && paragraphBlocks > 3) break;
+          inSteps = Boolean(itemNumber(next));
+          if (cardInfo.kind !== "example" && !continues(next)) break;
           // Inline illustrative `**例**` paragraphs without a task or derivation blocks keep
           // at most their closely tied continuation paragraphs.
           if (
@@ -1147,10 +1321,11 @@ function groupCards(nodes: RootContent[], professional: boolean): RootContent[] 
       } else if (next.tagName === "pre") {
         // C++ lecture examples include their code block directly inside the example card;
         // display math formulas belong to the statement/derivation and no longer break the card.
-        if (isDisplayMathPre(next)) derivationLike = true;
-        else derivationLike = true;
+        derivationLike = true;
+        continues(next);
         statementBlocks += 1;
       } else if (next.tagName === "ul" || next.tagName === "ol" || next.tagName === "table") {
+        continues(next);
         derivationLike = true;
         statementBlocks += 1;
       } else {
@@ -1200,7 +1375,9 @@ function groupCards(nodes: RootContent[], professional: boolean): RootContent[] 
       }
     }
 
-    out.push(makeCardWrapper(cardInfo.kind, cardInfo.label, cardGroup));
+    const card = makeCardWrapper(cardInfo.kind, cardInfo.label, cardGroup);
+    if (promoted) card.properties["data-card-id"] = nextPromotedId(cardInfo.label);
+    out.push(card);
     i = j;
   }
 
@@ -1984,9 +2161,12 @@ function separateStudyFigures(nodes: RootContent[]): RootContent[] {
       const label = leadingStrongInfo(child)?.label;
       const image = child.children.some(c => c.type === "element" &&
         (c.tagName === "img" || (c.tagName === "a" && c.children.some(t => t.type === "element" && t.tagName === "img"))));
-      return image || isFigureCaptionParagraph(child) || isStudyAidLabel(label ?? "") || isDiagramGuide(plainText(child).trim(), afterImage);
+      // Keep a conclusion visible in source order even if an earlier pitfall
+      // was moved after the complete worked example.
+      return label === "重要结论" || image || isFigureCaptionParagraph(child) || isStudyAidLabel(label ?? "") || isDiagramGuide(plainText(child).trim(), afterImage);
     };
     const foldChildren = node.children as RootContent[];
+    let tableCaption = false;
     for (let index = 0; index < foldChildren.length; index += 1) {
       const originalChild = foldChildren[index];
       const extracted = extractStudyAidsFromNode(originalChild);
@@ -2001,11 +2181,15 @@ function separateStudyFigures(nodes: RootContent[]): RootContent[] {
       }
       const child = extracted.node;
       if (!child) continue;
-      const show = visible(child);
+      const caption = isElement(child) && /^表\s*\d/.test(leadingStrongInfo(child)?.label ?? "");
+      const show = visible(child) || caption || (tableCaption && isElement(child) && child.tagName === "table");
+      if (isElement(child)) tableCaption = caption;
       if (isElement(child)) afterImage = isImageOnlyParagraph(child) || isSceneFigure(child);
       if (show) {
         flush();
-        emitAids();
+        // A newly exposed conclusion isn't a figure boundary. Leave any
+        // pending note and its separator at the original figure/end point.
+        if (!isElement(child) || leadingStrongInfo(child)?.label !== "重要结论") emitAids();
         parts.push(...separateStudyFigures([child]));
       } else if (isElement(child) && child.tagName === "blockquote" && child.children.some(visible)) {
         let inner: HtmlElement["children"] = [];
@@ -2127,6 +2311,16 @@ function breakStudyPoints(node: HtmlElement, note = false) {
 
 export function rehypeVisibleStudyAids() {
   return (tree: HtmlRoot) => {
+    // A detached preview can only learn the question key after grouping.
+    for (const node of tree.children) {
+      if (!isElement(node) || !node.properties["data-question-key"]) continue;
+      const kind = node.properties["data-card-kind"];
+      if (kind === "theorem" || kind === "property") {
+        node.properties["data-card-kind"] = "question";
+        delete node.properties["data-card-id"];
+        delete node.properties["data-card-label"];
+      }
+    }
     tree.children = moveStudyAidsAfterSolutionFolds(separateStudyFigures(tree.children));
     for (const node of tree.children) if (isElement(node)) breakStudyPoints(node);
   };
@@ -2134,15 +2328,20 @@ export function rehypeVisibleStudyAids() {
 
 export function rehypeStudyBlocks(options?: {
   profile?: StudyBlockProfile;
+  questions?: readonly { start: number }[];
+  article?: boolean;
   inlineTranslations?: ReadonlyMap<number, string>;
 }) {
   const profile = options?.profile ?? "campus-stem";
   const inlineTranslations = options?.inlineTranslations;
   return (tree: HtmlRoot) => {
     if (!Array.isArray(tree.children)) return;
+    // Also covers detached favorite-card previews and direct HAST callers.
+    consumeStudyBoundaries(tree);
     if (profile === "campus-stem" || profile === "pro-stem") {
+      markSplitDefinitions(tree.children);
       const folded = groupFolds(tree.children);
-      tree.children = groupCards(folded, profile === "pro-stem");
+      tree.children = groupCards(folded, profile === "pro-stem", new Set(options?.questions?.map(q => q.start)), !!options?.article);
       return;
     }
     if (profile === "english-news") {

@@ -116,6 +116,146 @@ function splitDisplays(paragraph: Extract<RootContent, { type: "paragraph" }>, s
   return blocks;
 }
 
+function isEscapedDollar(text: string, index: number): boolean {
+  let slashes = 0;
+  for (let i = index - 1; i >= 0 && text[i] === "\\"; i--) slashes++;
+  return slashes % 2 === 1;
+}
+
+function pointAt(source: string, offset: number) {
+  let line = 1;
+  let lastNewline = -1;
+  for (let i = 0; i < offset && i < source.length; i++) {
+    if (source.charCodeAt(i) === 10) {
+      line++;
+      lastNewline = i;
+    }
+  }
+  return { line, column: offset - lastNewline, offset };
+}
+
+/**
+ * Recover adjacent formulas whose `$` / `$$` boundaries collided (`$a$$b$`,
+ * `$a$$$b$$`, `$$a$$$$b$$`, `$$a$$$b$`) without altering UTF-16 source offsets.
+ * Skips multiline display environments, escaped `\$`, and non-adjacent prose.
+ */
+function splitAdjacentMathSlice(
+  raw: string,
+  baseOffset: number,
+  source: string,
+  requireMultiple: boolean,
+): PhrasingContent[] | null {
+  if (!raw.includes("$$") || raw.includes("\n")) return null;
+  const parts: PhrasingContent[] = [];
+  let mathCount = 0;
+  let textStart = 0;
+  let i = 0;
+
+  const pushText = (from: number, to: number) => {
+    if (to <= from) return;
+    parts.push({
+      type: "text",
+      value: raw.slice(from, to),
+      position: { start: pointAt(source, baseOffset + from), end: pointAt(source, baseOffset + to) },
+    });
+  };
+
+  while (i < raw.length) {
+    if (raw[i] !== "$" || isEscapedDollar(raw, i)) {
+      i++;
+      continue;
+    }
+    const delimLen = raw[i + 1] === "$" ? 2 : 1;
+    const bodyStart = i + delimLen;
+    if (bodyStart >= raw.length || raw[bodyStart] === "$") {
+      i++;
+      continue;
+    }
+    // Single-dollar inline math cannot open with whitespace (guards `$ 5` currency prose).
+    if (delimLen === 1 && /\s/.test(raw[bodyStart])) {
+      i++;
+      continue;
+    }
+    // Scan for matching closing delimiter on the same line without crossing another `$`.
+    let close = -1;
+    for (let j = bodyStart; j < raw.length; j++) {
+      if (raw[j] !== "$" || isEscapedDollar(raw, j)) continue;
+      if (delimLen === 2) {
+        if (raw[j + 1] === "$") {
+          close = j;
+          break;
+        }
+        // Single `$` inside `$$...` cannot close a `$$` block.
+        break;
+      }
+      // Single-dollar closing cannot be preceded by whitespace.
+      if (/\s/.test(raw[j - 1])) break;
+      close = j;
+      break;
+    }
+    if (close < 0) {
+      i++;
+      continue;
+    }
+    const body = raw.slice(bodyStart, close);
+    if (!body.trim()) {
+      i++;
+      continue;
+    }
+    pushText(textStart, i);
+    const end = close + delimLen;
+    parts.push({
+      type: "inlineMath",
+      value: body,
+      position: { start: pointAt(source, baseOffset + i), end: pointAt(source, baseOffset + end) },
+      data: {
+        hName: "code",
+        hProperties: { className: ["language-math", "math-inline"] },
+        hChildren: [{ type: "text", value: body }],
+      },
+    } as PhrasingContent);
+    mathCount++;
+    i = end;
+    textStart = end;
+  }
+
+  if (mathCount < (requireMultiple ? 2 : 1)) return null;
+  pushText(textStart, raw.length);
+  return parts;
+}
+
+function recoverAdjacentMathInChildren(children: RootContent[], source: string) {
+  for (let i = 0; i < children.length; i++) {
+    const child = children[i];
+    const start = child.position?.start.offset;
+    const end = child.position?.end.offset;
+    if (start == null || end == null || end <= start) continue;
+
+    if (child.type === "inlineMath" || child.type === "math") {
+      const raw = source.slice(start, end);
+      // Only split merged math nodes whose raw slice yields 2+ valid formulas covering [start, end].
+      const inner = raw.replace(/^\$+/, "").replace(/\$+$/, "");
+      if (!inner.includes("$$")) continue;
+      const split = splitAdjacentMathSlice(raw, start, source, true);
+      if (split && split.every((part) => part.type === "inlineMath")) {
+        children.splice(i, 1, ...(split as RootContent[]));
+        i += split.length - 1;
+      }
+      continue;
+    }
+
+    if (child.type === "text") {
+      const raw = source.slice(start, end);
+      if (raw !== child.value || !raw.includes("$$")) continue;
+      const split = splitAdjacentMathSlice(raw, start, source, true);
+      if (split) {
+        children.splice(i, 1, ...(split as RootContent[]));
+        i += split.length - 1;
+      }
+    }
+  }
+}
+
 // Recognize only paired, attribute-free annotation markers. Never enable raw HTML.
 // A bare <br> is the one inline HTML token pasted table cells need; treat it
 // as Markdown's own break node instead of allowing arbitrary HTML through.
@@ -140,10 +280,12 @@ export function remarkAnnotationFormat() {
     }
     if (!("children" in node)) return;
     const children: RootContent[] = node.children;
+    recoverAdjacentMathInChildren(children, source);
     const stack: { start: number; flags: string }[] = [];
     for (let i = 0; i < children.length; i++) {
       const child = children[i];
       if (child.type === "paragraph") {
+        recoverAdjacentMathInChildren(child.children as RootContent[], source);
         const blocks = splitDisplays(child, source);
         children.splice(i, 1, ...blocks);
         for (const block of blocks) visit(block, source);

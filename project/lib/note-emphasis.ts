@@ -52,6 +52,13 @@ const NUMBERED_PROPERTY =
 const NAMED_THEOREM_SUFFIX =
   /(?:定理|定律|推论|引理|命题|公式|法则|准则|判据|判别法)(?:\s*[（(][^）)]*[）)])?$/;
 const NAMED_PROPERTY_SUFFIX = /性质(?:\s*[（(][^）)]*[）)])?$/;
+const GENERIC_FORMULA = /^(?:一般|常用|基本|上述|该)公式$/;
+
+// Logical inference rules only. Engineering conventions and grading rules
+// are ordinary prose even when their labels end in “规则”.
+export function isInferenceRule(label: string): boolean {
+  return /^(?:(?:全称|存在)量词(?:消去|引入)|置换|归结|(?:约束变元的?)?换名|代入|假言推理|拒取|合取|化简|附加)规则(?:\s*[（(][A-Z]{1,4}[）)])?$/.test(label.trim());
+}
 // Named labels that are prose headings, solution openers, questions, or
 // sentences merely mentioning a theorem must stay ordinary paragraphs.
 const NAMED_REJECT_PUNCT = /[：:。！？!?；;，,]/;
@@ -66,6 +73,7 @@ function theoremPropertyKind(value: string): "theorem" | "property" | undefined 
   if (NUMBERED_THEOREM.test(value)) return "theorem";
   if (NUMBERED_PROPERTY.test(value)) return "property";
   if (
+    GENERIC_FORMULA.test(value) ||
     NAMED_REJECT_PUNCT.test(value) ||
     NAMED_REJECT_LEAD.test(value) ||
     NAMED_REJECT_WORDS.test(value)
@@ -73,7 +81,7 @@ function theoremPropertyKind(value: string): "theorem" | "property" | undefined 
     return undefined;
   }
   if (NAMED_PROPERTY_SUFFIX.test(value)) return "property";
-  if (NAMED_THEOREM_SUFFIX.test(value)) return "theorem";
+  if (NAMED_THEOREM_SUFFIX.test(value) || isInferenceRule(value)) return "theorem";
   return undefined;
 }
 

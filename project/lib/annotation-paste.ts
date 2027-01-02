@@ -50,6 +50,13 @@ export function annotationPaste(plain: string, html: string): string {
       const template = document.createElement("template");
       template.innerHTML = html;
       const fragment = template.content;
+      // Copying from the annotation CodeMirror editor with rendered KaTeX/widgets
+      // wraps every line in `<div class="cm-line">`, while CM already writes exact
+      // Markdown source into `text/plain`. Prefer `text` so line breaks never double.
+      if (text.trim() && fragment.querySelector(".cm-line, .cm-content")) {
+        const hasPlainMath = /\\[([]/.test(text) || /^[ \t]*\$\$/m.test(text);
+        return hasPlainMath ? finish(convertMath(text)) : text;
+      }
       // Some browsers keep just the sibling .base spans when copying part
       // of an equation. Group those fragments without swallowing prose.
       for (const base of fragment.querySelectorAll(".base")) {

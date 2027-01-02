@@ -131,15 +131,22 @@ function measureMathBands(container: HTMLElement, area: DOMRect, fragments: read
       if (hasMathRows) compactBands.push(...groupHighlightBands(target));
     }
   }
+  const mfracs = new Set<Element>();
+  const sqrts = new Set<Element>();
   for (const range of fragments) {
     const parent = range.startContainer.parentElement;
+    const mfrac = parent?.closest(".mfrac");
+    if (mfrac) mfracs.add(mfrac);
+    const sqrt = parent?.closest(".sqrt");
+    if (sqrt) sqrts.add(sqrt);
     let row = hasMathRows ? parent?.closest(tableRow) : null;
     for (let table = row?.closest(".mtable"); table && matrices.has(table); table = row?.closest(".mtable")) {
       row = table.parentElement?.closest(tableRow);
     }
     // Inline fractions and scripts follow the surrounding text baseline.
+    const base = !display ? parent?.closest(".katex-html .base") : null;
     const anchor = display ? row?.querySelector(":scope > .pstrut")
-      : parent?.closest(".katex-html .base")?.querySelector(":scope > .strut");
+      : base?.querySelector(":scope > .strut");
     let rowCenter = equationCenter;
     if (anchor) {
       rowCenter = lineCenters.get(anchor);
@@ -149,10 +156,36 @@ function measureMathBands(container: HTMLElement, area: DOMRect, fragments: read
         rowCenter = anchor.getBoundingClientRect().bottom + offset - size * 0.34;
         lineCenters.set(anchor, rowCenter);
       }
+    } else if (base) {
+      rowCenter = lineCenters.get(base);
+      if (rowCenter === undefined) {
+        const baseRect = base.getBoundingClientRect();
+        rowCenter = (baseRect.top + baseRect.bottom) / 2;
+        lineCenters.set(base, rowCenter);
+      }
     }
 
     const selected = hasMathRows && parent?.closest(".delimsizing.mult") ? delimiters : boxes;
     for (const rect of range.getClientRects()) addBox(selected, rect, rowCenter);
+  }
+  // Include fraction bars and radical signs only when the whole sub-expression
+  // is selected (never expand a numerator-only selection across the denominator).
+  for (const mfrac of mfracs) {
+    if (!coversText(mfrac, selected)) continue;
+    const base = !display ? mfrac.closest(".katex-html .base") : null;
+    const anchor = !display ? (base?.querySelector(":scope > .strut") ?? base) : null;
+    const rowCenter = (anchor ? lineCenters.get(anchor) : undefined) ?? equationCenter;
+    const line = mfrac.querySelector(".frac-line");
+    if (line) addBox(boxes, line.getBoundingClientRect(), rowCenter);
+  }
+  for (const sqrt of sqrts) {
+    if (!coversText(sqrt, selected)) continue;
+    const base = !display ? sqrt.closest(".katex-html .base") : null;
+    const anchor = !display ? (base?.querySelector(":scope > .strut") ?? base) : null;
+    const rowCenter = (anchor ? lineCenters.get(anchor) : undefined) ?? equationCenter;
+    for (const part of sqrt.querySelectorAll(".sqrt-line, .hide-tail, svg")) {
+      addBox(boxes, part.getBoundingClientRect(), rowCenter);
+    }
   }
   for (const code of fullCodes) {
     for (const box of code.getClientRects()) addBox(boxes, box);
@@ -184,8 +217,21 @@ export type MathHighlightArea = { container: HTMLElement; bands: HighlightBand[]
 const svgNamespace = "http://www.w3.org/2000/svg";
 const paintedCodes = new WeakMap<MathHighlightLayers, Set<HTMLElement>>();
 
-export function drawMathHighlights(layers: MathHighlightLayers, marks: readonly (readonly Range[])[],
-  kind: "saved" | "preview" = "saved") {
+function bandPath({ left, top, width, height }: HighlightBand, radius: number) {
+  const r = Math.min(radius, width / 2, height / 2);
+  if (r <= 0.25) return `M${left},${top}h${width}v${height}h${-width}Z`;
+  const w = width - r * 2;
+  const h = height - r * 2;
+  return `M${left + r},${top}h${w}a${r},${r} 0 0 1 ${r},${r}v${h}a${r},${r} 0 0 1 ${-r},${r}h${-w}a${r},${r} 0 0 1 ${-r},${-r}v${-h}a${r},${r} 0 0 1 ${r},${-r}Z`;
+}
+
+export function drawMathHighlights(
+  layers: MathHighlightLayers,
+  marks: readonly (readonly Range[])[],
+  kind: "saved" | "preview" = "saved",
+  options?: { allBlocks?: boolean },
+) {
+  const allBlocks = Boolean(options?.allBlocks);
   const geometry = new Map<HTMLElement, { markIndex: number; fragments: Range[]; fullCodes: HTMLElement[] }[]>();
   const areas: MathHighlightArea[][] = marks.map(() => []);
   const codes = new Set<HTMLElement>();
@@ -194,12 +240,13 @@ export function drawMathHighlights(layers: MathHighlightLayers, marks: readonly 
     for (const range of ranges) {
       const node = range.startContainer;
       const element = node instanceof Element ? node : node.parentElement;
+      if (allBlocks && element?.closest("pre, .code-block")) continue;
       const formula = element?.closest<HTMLElement>(".katex-display");
       const container = formula ?? element?.closest<HTMLElement>(textBlock + ", [data-annotation-title], .annotation-md-heading");
       if (!container) continue;
       let group = byBlock.get(container);
       if (!group) {
-        group = { fragments: [], needsLayer: false };
+        group = { fragments: [], needsLayer: allBlocks };
         byBlock.set(container, group);
       }
       group.needsLayer ||= Boolean(formula || element?.closest(".katex-html, code:not(pre code)"));
@@ -233,6 +280,7 @@ export function drawMathHighlights(layers: MathHighlightLayers, marks: readonly 
   for (const code of paintedCodes.get(layers) ?? []) if (!codes.has(code)) code.removeAttribute(attribute);
   for (const code of codes) code.setAttribute(attribute, "");
   paintedCodes.set(layers, codes);
+  const cornerRadius = kind === "preview" ? 3 : 0;
   const drawings = Array.from(geometry, ([container, selections]) => {
     const bounds = container.getBoundingClientRect();
     const x = container.scrollLeft - bounds.left - container.clientLeft;
@@ -243,7 +291,7 @@ export function drawMathHighlights(layers: MathHighlightLayers, marks: readonly 
         ...band, left: band.left + x, top: band.top + y,
       }));
       areas[markIndex].push({ container, bands, fragments });
-      return bands.map(({ left, top, width, height }) => `M${left},${top}h${width}v${height}h${-width}Z`);
+      return bands.map((band) => bandPath(band, cornerRadius));
     }).join("");
     return { container, path };
   });
@@ -257,10 +305,13 @@ export function drawMathHighlights(layers: MathHighlightLayers, marks: readonly 
     if (!layer) {
       layer = document.createElementNS(svgNamespace, "svg");
       layer.classList.add("reading-math-highlight");
+      layer.setAttribute("data-highlight-kind", kind);
       layer.setAttribute("aria-hidden", "true");
       layer.append(document.createElementNS(svgNamespace, "path"));
       container.prepend(layer);
       layers.set(container, layer);
+    } else if (layer.getAttribute("data-highlight-kind") !== kind) {
+      layer.setAttribute("data-highlight-kind", kind);
     }
     const shape = layer.firstElementChild!;
     if (shape.getAttribute("d") !== path) shape.setAttribute("d", path);

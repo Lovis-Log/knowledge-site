@@ -278,7 +278,11 @@ input[type="search"]::-webkit-search-decoration {
   html, body, html body * { cursor: url('/brand/cursor-arrow.svg') 4 3, auto; }
   html body :is(a,button,summary,select,label[for],[role="button"],[role="option"],input:is([type="button"],[type="submit"],[type="reset"],[type="checkbox"],[type="radio"],[type="color"],[type="file"])),
   html body :is(a,button,summary,[role="button"],[role="option"]) * { cursor: url('/brand/cursor-ring.svg') 16 16, pointer !important; }
-  html body :is(input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),textarea,[contenteditable="true"],[contenteditable="true"] *) { cursor: url('/brand/cursor-text.svg') 12 16, text !important; }
+  html body :is(input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),textarea) { cursor: url('/brand/cursor-text.svg') 12 16, text !important; }
+  html body [contenteditable="true"],
+  html body [contenteditable="true"] * { cursor: url('/brand/cursor-text.svg') 12 16, text !important; }
+  html body [contenteditable="true"] .annotation-table-tools button:not(:disabled),
+  html body [contenteditable="true"] .annotation-table-tools button:not(:disabled) * { cursor: url('/brand/cursor-ring.svg') 16 16, pointer !important; }
   html body input[type="range"] { cursor: url('/brand/cursor-ring.svg') 16 16, pointer !important; }
   html body input[type="range"]::-webkit-slider-thumb { cursor: url('/brand/cursor-grab.svg') 14 14, grab !important; }
   html body input[type="range"]::-moz-range-thumb { cursor: url('/brand/cursor-grab.svg') 14 14, grab !important; }

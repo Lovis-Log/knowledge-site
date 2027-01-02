@@ -107,6 +107,87 @@ function paint(name: string, ranges: readonly Range[]) {
   return true;
 }
 
+function collectSvgFragments(areas: readonly (readonly { fragments: Range[] }[])[]) {
+  const covered = new Set<Range>();
+  for (const group of areas) {
+    for (const area of group) {
+      for (const fragment of area.fragments) covered.add(fragment);
+    }
+  }
+  return covered;
+}
+
+const nativeSelectionFallback = "pre, .code-block, textarea, input";
+const liveSkipSelectors = ".vlist-s, .katex-mathml, .fold-proof[data-open='false'], [data-highlight-ignore]";
+
+function nodeAtBoundary(container: Node, offset: number, isEnd: boolean): Node | null {
+  if (container instanceof Text) return container;
+  const children = container.childNodes;
+  if (!children.length) return container;
+  if (isEnd) {
+    return offset > 0 ? children[Math.min(offset - 1, children.length - 1)] : container;
+  }
+  return offset < children.length ? children[offset] : container;
+}
+
+function lastDescendant(node: Node): Node {
+  let cur = node;
+  while (cur.lastChild) cur = cur.lastChild;
+  return cur;
+}
+
+function extractLiveSelectionRanges(range: Range, viewElement: HTMLElement): Range[] | null {
+  const ancestor = range.commonAncestorContainer;
+  const rootEl = ancestor instanceof Element ? ancestor : ancestor.parentElement;
+  if (!rootEl || !viewElement.contains(rootEl)) return null;
+  if (rootEl.closest(nativeSelectionFallback) || rootEl.closest(liveSkipSelectors)) return null;
+  if (ancestor instanceof Text) {
+    if (range.startOffset >= range.endOffset) return null;
+    if (rootEl.closest(".katex-html") && !ancestor.data.slice(range.startOffset, range.endOffset).trim()) return null;
+    return [range.cloneRange()];
+  }
+
+  // Walk strictly from range start to range end (O(selected nodes), never scanning the full chapter).
+  const startEdge = nodeAtBoundary(range.startContainer, range.startOffset, false);
+  const endEdge = nodeAtBoundary(range.endContainer, range.endOffset, true);
+  if (!startEdge || !endEdge) return null;
+  const stopNode = range.endContainer instanceof Text ? range.endContainer : lastDescendant(endEdge);
+
+  const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  walker.currentNode = startEdge;
+  const ranges: Range[] = [];
+
+  for (let node: Node | null = startEdge; node; node = walker.nextNode()) {
+    if (node instanceof Element) {
+      const tag = node.tagName;
+      if (tag === "IMG" || tag === "VIDEO" || tag === "CANVAS" || tag === "PRE" ||
+          tag === "TEXTAREA" || tag === "INPUT" || node.classList.contains("code-block")) {
+        return null;
+      }
+    } else if (node instanceof Text) {
+      const parent = node.parentElement;
+      if (parent) {
+        if (parent.closest(nativeSelectionFallback)) return null;
+        if (!parent.closest(liveSkipSelectors)) {
+          const start = node === range.startContainer ? range.startOffset : 0;
+          const end = node === range.endContainer ? range.endOffset : node.length;
+          if (end > start) {
+            const slice = node.data.slice(start, end);
+            if (slice.trim() || !parent.closest(".katex-html")) {
+              const sub = new Range();
+              sub.setStart(node, start);
+              sub.setEnd(node, end);
+              ranges.push(sub);
+            }
+          }
+        }
+      }
+    }
+    if (node === stopNode) break;
+  }
+  return ranges.length ? ranges : null;
+}
+
 function visibleBoxes(range: Range) {
   return Array.from(range.getClientRects()).filter((box) =>
     box.width > 0 && box.height > 0 && box.bottom > 0 && box.top < innerHeight &&
@@ -273,8 +354,12 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
     const observed = new Set<HTMLElement>();
     const resize = next.length ? new ResizeObserver(() => scheduleLayers()) : null;
     const renderLayers = () => {
-      const areas = drawMathHighlights(layers, visibleSelections());
+      const visible = visibleSelections();
+      const areas = drawMathHighlights(layers, visible, "saved");
       for (const [index, item] of next.entries()) item.math = areas[index];
+      const svgCovered = collectSvgFragments(areas);
+      const cssOnlyRanges = visible.flat().filter((range) => !svgCovered.has(range));
+      registered = paint(savedPaint, cssOnlyRanges);
       for (const block of observed) {
         if (!layers.has(block)) {
           resize?.unobserve(block);
@@ -286,8 +371,8 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
         observed.add(block);
       }
     };
+    let registered = false;
     renderLayers();
-    const registered = paint(savedPaint, ranges);
     let active = true;
     let layerFrame = 0;
     const scheduleLayers = () => {
@@ -334,13 +419,16 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
   useEffect(() => {
     if (!activeElement || !activeRanges?.length) return;
     const layers = previewLayers.current;
-    drawMathHighlights(layers, [activeRanges], "preview");
-    const registered = paint(selectionPaint, activeRanges);
-    if (registered || layers.size) activeElement.setAttribute("data-reading-highlight-selection", "");
+    const areas = drawMathHighlights(layers, [activeRanges], "preview", { allBlocks: true });
+    const svgCovered = collectSvgFragments(areas);
+    const uncovered = activeRanges.filter((range) => !svgCovered.has(range));
+    const registered = uncovered.length ? paint(selectionPaint, uncovered) : false;
+    const fullyPainted = layers.size > 0 && (uncovered.length === 0 || registered);
+    if (fullyPainted || registered) activeElement.setAttribute("data-reading-highlight-selection", "");
     return () => {
       activeElement.removeAttribute("data-reading-highlight-selection");
       drawMathHighlights(layers, [], "preview");
-      if (registered) CSS.highlights.delete(selectionPaint);
+      if (registered) CSS.highlights?.delete(selectionPaint);
     };
   }, [activeElement, activeRanges]);
 
@@ -355,6 +443,57 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
     let mathMark: ReadingHighlight | undefined;
     let mathFrame = 0;
     let mathFinished = false;
+    let livePreviewElement: HTMLElement | undefined;
+    let liveFrame = 0;
+
+    const clearLivePreview = () => {
+      cancelAnimationFrame(liveFrame);
+      liveFrame = 0;
+      if (!livePreviewElement) return;
+      livePreviewElement.removeAttribute("data-reading-highlight-selection");
+      drawMathHighlights(previewLayers.current, [], "preview");
+      livePreviewElement = undefined;
+    };
+
+    const paintLiveSelection = () => {
+      liveFrame = 0;
+      if (drag || touchSelection || !matchMedia("(pointer: fine)").matches) {
+        clearLivePreview();
+        return;
+      }
+      const selection = window.getSelection();
+      if (!selection?.rangeCount || selection.isCollapsed) {
+        clearLivePreview();
+        return;
+      }
+      const raw = selection.getRangeAt(0);
+      const start = viewFor(raw.startContainer);
+      const end = viewFor(raw.endContainer);
+      if (!start || !end || start !== end || !article.contains(start)) {
+        clearLivePreview();
+        return;
+      }
+      const liveRanges = extractLiveSelectionRanges(raw, start);
+      if (!liveRanges) {
+        clearLivePreview();
+        return;
+      }
+      drawMathHighlights(previewLayers.current, [liveRanges], "preview", { allBlocks: true });
+      if (previewLayers.current.size > 0) {
+        if (livePreviewElement && livePreviewElement !== start) {
+          livePreviewElement.removeAttribute("data-reading-highlight-selection");
+        }
+        livePreviewElement = start;
+        start.setAttribute("data-reading-highlight-selection", "");
+      } else {
+        clearLivePreview();
+      }
+    };
+
+    const scheduleLivePreview = () => {
+      if (liveFrame) return;
+      liveFrame = requestAnimationFrame(paintLiveSelection);
+    };
 
     const clearMathPreview = () => {
       if (!mathPreview) return;
@@ -396,7 +535,15 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       const existing = mark && painted.current.find((item) => item.element === element &&
         (sameAnchor(item.mark, mark) || sameRanges(item.ranges, ranges)));
       const rect = visibleSelectionRect(range, atStart);
-      if (!rect) { clear(); return; }
+      if (!rect) { clearLivePreview(); clear(); return; }
+      const willHandOff = Boolean(!existing && !touch && ranges.length > 0);
+      if (willHandOff) {
+        livePreviewElement = undefined;
+      } else {
+        // When the target won't mount an active preview effect (e.g. clicking/selecting
+        // an existing highlight, >1200-char selection, or touch), clear live preview explicitly.
+        clearLivePreview();
+      }
       setTarget({ mark: existing?.mark ?? mark, remove: Boolean(existing), rect, range, element, ranges, atStart,
         annotationRange, touch });
     };
@@ -405,6 +552,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
           document.activeElement?.closest("[data-reading-annotation-panel]")) return;
       const selection = window.getSelection();
       if (!selection?.rangeCount || selection.isCollapsed) {
+        clearLivePreview();
         setTarget((current) => current?.remove ? current : null);
         return;
       }
@@ -412,7 +560,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       const start = viewFor(raw.startContainer);
       const end = viewFor(raw.endContainer);
       const element = start ?? end;
-      if (!element || !article.contains(element) || (start && end && start !== end)) { clear(); return; }
+      if (!element || !article.contains(element) || (start && end && start !== end)) { clearLivePreview(); clear(); return; }
       const range = raw.cloneRange();
       if (!start) range.setStart(element, 0);
       if (!end) range.setEnd(element, element.childNodes.length);
@@ -425,7 +573,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       }
       const index = getIndex(element);
       const mark = highlightSelection(index, range, element.dataset.highlightView as HighlightView);
-      if (!mark && !range.toString().trim()) { clear(); return; }
+      if (!mark && !range.toString().trim()) { clearLivePreview(); clear(); return; }
       showTarget(element, index, mark, range, atStart, range, touchSelection || matchMedia("(pointer: coarse)").matches);
     };
     let pointer: number | null = null;
@@ -445,10 +593,14 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       });
     };
     const schedule = () => {
-      // Keyboard selections and touch handles get a short quiet interval before anchoring.
-      if (pointer !== null && !touchSelection) return;
+      // Paint a uniform-height selection box in real time while dragging on desktop.
+      if (pointer !== null && !touchSelection) {
+        if (!drag) scheduleLivePreview();
+        return;
+      }
       cancelSelection();
       const coarse = touchSelection || matchMedia("(pointer: coarse)").matches;
+      if (!coarse) scheduleLivePreview();
       // Some mobile browsers hand long presses to the native selection UI
       // without sending pointerup. A stable selection must still get actions.
       if (coarse && targetRef.current?.touch && !targetRef.current.remove && !toolbar.current?.contains(document.activeElement)) clear();
@@ -490,10 +642,12 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
         mathFinished = false;
         clear();
         clearMathPreview();
+        clearLivePreview();
       } else if (event.shiftKey && !event.repeat && /^(Arrow|Home$|End$|Page)/.test(event.key)) {
         touchSelection = false;
         mathFinished = false;
         clear();
+        scheduleLivePreview();
       }
     };
     const onCopy = (event: ClipboardEvent) => {
@@ -516,6 +670,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       drag = undefined;
       mathFinished = false;
       clearMathPreview();
+      clearLivePreview();
       if (event.isPrimary && event.button === 0 && article.contains(event.target as Node)) {
         pointer = event.pointerId;
         touchSelection = event.pointerType === "touch";
@@ -526,7 +681,11 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       }
     };
     const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerId !== pointer || !drag) return;
+      if (event.pointerId !== pointer) return;
+      if (!drag) {
+        if (!touchSelection) scheduleLivePreview();
+        return;
+      }
       cancelAnimationFrame(mathFrame);
       mathFrame = requestAnimationFrame(() => {
         const selection = mathSelection(event);
@@ -549,7 +708,12 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       clearMathPreview();
       const selection = event.type === "pointerup" ? mathSelection(event) : undefined;
       drag = undefined;
-      if (!selection) { queueSelection(); return; }
+      if (!selection) {
+        if (event.type !== "pointerup") clearLivePreview();
+        queueSelection();
+        return;
+      }
+      clearLivePreview();
       mathFinished = true;
       const range = new Range();
       range.setStart(selection.focus.node, selection.focus.offset);
@@ -566,6 +730,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       cancelSelection();
       cancelAnimationFrame(mathFrame);
       clearMathPreview();
+      clearLivePreview();
     };
     let frame = 0;
     const reposition = () => {
@@ -637,6 +802,7 @@ export function ReadingHighlights({ root, annotationSlot, railAnnotationSlot, ac
       cancelAnimationFrame(frame);
       cancelAnimationFrame(mathFrame);
       clearMathPreview();
+      clearLivePreview();
       observer.disconnect();
       content.disconnect();
     };

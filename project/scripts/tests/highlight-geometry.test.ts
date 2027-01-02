@@ -109,3 +109,66 @@ test("a fully selected cases formula uses one block while one selected glyph kee
     await window.close();
   }
 });
+
+test("preview selection draws rounded bands on prose blocks, skips pre code blocks, and preserves partial fraction bounds", async () => {
+  const window = new Window();
+  const { document, DOMRect } = window;
+  const domGlobals = { document, NodeFilter: window.NodeFilter, Element: window.Element, Text: window.Text, Range: window.Range, getComputedStyle: window.getComputedStyle.bind(window) };
+  const original = Object.getOwnPropertyDescriptors(globalThis);
+  for (const [key, value] of Object.entries(domGlobals)) Object.defineProperty(globalThis, key, { configurable: true, value });
+  try {
+    document.body.innerHTML =
+      '<p id="prose">Hello world</p>' +
+      '<pre id="code"><code>const x = 1;</code></pre>' +
+      '<p id="math"><span class="katex"><span class="katex-html"><span class="base"><span class="mfrac"><span class="num">a</span><span class="frac-line"></span><span class="den">b</span></span></span></span></span></p>';
+    const prose = document.getElementById("prose")!;
+    const pre = document.getElementById("code")!;
+    const math = document.getElementById("math")!;
+    const numText = math.querySelector(".num")!.firstChild!;
+    const denText = math.querySelector(".den")!.firstChild!;
+    const fracLine = math.querySelector(".frac-line")!;
+
+    prose.getBoundingClientRect = () => new DOMRect(0, 0, 300, 30);
+    pre.getBoundingClientRect = () => new DOMRect(0, 40, 300, 30);
+    math.getBoundingClientRect = () => new DOMRect(0, 80, 300, 50);
+    fracLine.getBoundingClientRect = () => new DOMRect(10, 102, 24, 2);
+
+    const makeRange = (node: NonNullable<typeof prose.firstChild>, box: InstanceType<typeof DOMRect>) => {
+      const range = new window.Range();
+      range.selectNodeContents(node);
+      const clientRects = range.getClientRects();
+      clientRects.push(box);
+      range.getClientRects = () => clientRects;
+      return range as unknown as Range;
+    };
+
+    const proseRange = makeRange(prose.firstChild!, new DOMRect(0, 4, 120, 22));
+    const codeRange = makeRange(pre.querySelector("code")!.firstChild!, new DOMRect(4, 44, 90, 20));
+    const numRange = makeRange(numText, new DOMRect(12, 84, 14, 16));
+    const denRange = makeRange(denText, new DOMRect(12, 108, 14, 16));
+
+    const previewLayers = new Map();
+    drawMathHighlights(previewLayers, [[proseRange, codeRange]], "preview", { allBlocks: true });
+    assert.equal(previewLayers.has(prose as unknown as HTMLElement), true);
+    assert.equal(previewLayers.has(pre as unknown as HTMLElement), false, "pre code blocks stay on native selection");
+    const svg = previewLayers.get(prose as unknown as HTMLElement)!;
+    assert.equal(svg.getAttribute("data-highlight-kind"), "preview");
+    assert.match(svg.firstElementChild!.getAttribute("d") ?? "", /a3,3/, "preview selection bands use rounded corners");
+
+    // Partial numerator-only selection must not pull in the fraction bar or denominator.
+    const [numOnly] = drawMathHighlights(new Map(), [[numRange]], "saved");
+    assert.equal(numOnly[0].bands[0].left, 12);
+    assert.equal(numOnly[0].bands[0].width, 14);
+
+    // Full fraction selection includes the wider fraction bar.
+    const [fullFrac] = drawMathHighlights(new Map(), [[numRange, denRange]], "saved");
+    assert.equal(fullFrac[0].bands[0].left, 10);
+    assert.equal(fullFrac[0].bands[0].width, 24);
+  } finally {
+    for (const key of Object.keys(domGlobals)) {
+      if (original[key]) Object.defineProperty(globalThis, key, original[key]);
+      else Reflect.deleteProperty(globalThis, key);
+    }
+    await window.close();
+  }
+});

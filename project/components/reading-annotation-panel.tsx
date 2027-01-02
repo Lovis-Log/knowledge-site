@@ -4,6 +4,7 @@ import { animateUi, enter, exit, sheetExit } from "@/lib/ui-motion";
 
 import {
   memo,
+  useDeferredValue,
   useEffect,
   useId,
   useLayoutEffect,
@@ -15,9 +16,11 @@ import {
 import { createPortal } from "react-dom";
 import { annotationMarkdownLimit, annotationTitleLimit } from "@/lib/reading-annotation-types";
 import type { AnnotationExcerptPart } from "@/lib/reading-annotation-anchor";
+import { matchesSearchQuery, normalizeSearchQuery, stripInlineMarkdownForSearch } from "@/lib/search-highlight";
 import { uiLabel, uiPlaceholder } from "@/lib/ui-language";
 import { AnnotationMarkdown, MathFormula } from "./markdown";
 import { AnnotationTitle, registerMathFormula } from "./annotation-title";
+import { HighlightText } from "./search-highlight-text";
 import AnnotationEditor from "./annotation-editor";
 import { trackAnnotationSelection } from "./annotation-selection";
 import { UiText } from "./ui-text";
@@ -186,13 +189,27 @@ function Chevron() {
   </svg>;
 }
 
-const SourceQuote = memo(function SourceQuote({ parts, excerpt }: { parts?: readonly AnnotationExcerptPart[]; excerpt?: string }) {
+const SourceQuote = memo(function SourceQuote({
+  parts,
+  excerpt,
+  highlightQuery = "",
+}: {
+  parts?: readonly AnnotationExcerptPart[];
+  excerpt?: string;
+  highlightQuery?: string;
+}) {
+  const normalized = highlightQuery ? normalizeSearchQuery(highlightQuery) : "";
   return <blockquote className={styles.quote}>{parts?.length ? parts.map((part, index) => {
-    if (part.kind === "math") return <MathFormula key={index} tex={part.text} display={part.display} />;
-    if (part.kind === "code") return <pre key={index}><code>{part.text}</code></pre>;
-    if (part.kind === "inline-code") return <code key={index}>{part.text}</code>;
-    return part.text;
-  }) : <AnnotationTitle item={{ excerpt: excerpt ?? "" }} />}</blockquote>;
+    if (part.kind === "math") {
+      const matched = Boolean(normalized && matchesSearchQuery(part.text, normalized));
+      return matched
+        ? <span key={index} className="katex-search-wrap" data-search-match=""><MathFormula tex={part.text} display={part.display} /></span>
+        : <MathFormula key={index} tex={part.text} display={part.display} />;
+    }
+    if (part.kind === "code") return <pre key={index}><code><HighlightText text={part.text} query={highlightQuery} /></code></pre>;
+    if (part.kind === "inline-code") return <code key={index}><HighlightText text={part.text} query={highlightQuery} /></code>;
+    return <HighlightText key={index} text={part.text} query={highlightQuery} />;
+  }) : <AnnotationTitle item={{ excerpt: excerpt ?? "" }} highlightQuery={highlightQuery} />}</blockquote>;
 });
 
 export function computeListAlignment({
@@ -262,10 +279,17 @@ export function ReadingAnnotationPanel({
   const [sheetHeight, setSheetHeight] = useState<number>();
   const [size, setSize] = useState<Size>();
   const [query, setQuery] = useState("");
-  const term = query.trim().normalize("NFKC").toLowerCase();
+  const deferredQuery = useDeferredValue(query);
+  const term = normalizeSearchQuery(query);
+  const activeHighlight = deferredQuery.trim();
   const matches = term ? items.filter(item =>
-    [item.title, item.excerpt, item.original?.map(part => part.text).join(""), item.markdown]
-      .some(text => text?.normalize("NFKC").toLowerCase().includes(term))) : items;
+    [
+      item.title,
+      item.excerpt,
+      item.original?.map(part => part.text).join(""),
+      item.markdown,
+      stripInlineMarkdownForSearch(item.markdown),
+    ].some(text => text ? matchesSearchQuery(text, term) : false)) : items;
   const matchedIds = new Set(matches.map(item => item.id));
   const allOpen = matches.length > 0 && matches.every(item => openIds.includes(item.id));
   const [confirming, setConfirming] = useState<string>();
@@ -733,7 +757,7 @@ export function ReadingAnnotationPanel({
                   <button type="button" className={styles.item} ref={item.id === activeId ? activeRef : undefined}
                     aria-expanded={open} aria-controls={itemDetailsId}
                     onClick={() => { if (confirming !== item.id) setConfirming(undefined); onSelect(item.id); }}>
-                    <span className={styles.excerpt} data-annotation-title=""><AnnotationTitle item={item} /></span>
+                    <span className={styles.excerpt} data-annotation-title=""><AnnotationTitle item={item} highlightQuery={activeHighlight} /></span>
                     <span className={styles.meta}>
                       {date && <time dateTime={date.toISOString()}><UiText zh={dateZh.format(date)} en={dateEn.format(date)} /></time>}
                       {showView && <UiText zh={zhView} en={enView} />}
@@ -745,8 +769,8 @@ export function ReadingAnnotationPanel({
                   <div id={itemDetailsId} className={styles.detailsReveal} data-open={open || undefined}
                     inert={!open || undefined} aria-hidden={!open || undefined}>
                     {(open || revealedIds.has(item.id)) && <div className={styles.details}>
-                      <SourceQuote parts={item.original} excerpt={item.excerpt} />
-                      <div className={styles.markdownBody}><AnnotationMarkdown markdown={item.markdown} /></div>
+                      <SourceQuote parts={item.original} excerpt={item.excerpt} highlightQuery={open ? activeHighlight : ""} />
+                      <div className={styles.markdownBody}><AnnotationMarkdown markdown={item.markdown} highlightQuery={open ? activeHighlight : ""} /></div>
                       {confirming === item.id ? (
                         <div className={styles.confirm} role="group">
                           <p><UiText zh="删除这条批注？删除后无法恢复。" en="Delete this annotation? It can’t be restored." /></p>

@@ -6,8 +6,19 @@
 .floatingCard,
 .keyCard {
   position: relative;
-  padding-right: 46px !important;
   scroll-margin-top: calc(var(--header-h, 64px) + 24px);
+}
+
+.starClearanceFirst {
+  padding-inline-end: 30px;
+}
+
+.starClearanceInline {
+  padding-inline-end: 44px !important;
+}
+
+.starClearanceTop {
+  padding-top: 42px !important;
 }
 
 .headHost {
@@ -21,8 +32,8 @@
 
 .floatingHost {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 6px;
+  right: 6px;
   z-index: 2;
   display: inline-flex;
   align-items: center;
@@ -214,8 +225,16 @@
     height: 38px;
   }
 
-  .keyCard {
-    padding-right: 48px !important;
+  .starClearanceFirst {
+    padding-inline-end: 36px;
+  }
+
+  .starClearanceInline {
+    padding-inline-end: 48px !important;
+  }
+
+  .starClearanceTop {
+    padding-top: 46px !important;
   }
 
   .toast {

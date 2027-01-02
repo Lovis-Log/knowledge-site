@@ -273,7 +273,8 @@ function mergePending(state: ReadingState, book?: string, chapter?: string) {
   return { ...state, progress };
 }
 
-export function useReadingState(book?: string, chapter?: string) {
+export function useReadingState(book?: string, chapter?: string, options?: { enabled?: boolean }) {
+  const enabled = options?.enabled ?? true;
   const key = [book, chapter].filter(Boolean).join("/");
   const [snapshot, setSnapshot] = useState<{
     key: string;
@@ -299,6 +300,7 @@ export function useReadingState(book?: string, chapter?: string) {
   }, [book, chapter, key]);
 
   useEffect(() => {
+    if (!enabled) return;
     let active = true;
     let requestId = 0;
     let attempts = 0;
@@ -411,7 +413,7 @@ export function useReadingState(book?: string, chapter?: string) {
       window.removeEventListener("storage", onStorage);
       window.removeEventListener(positionSavedEvent, onPositionSaved);
     };
-  }, [book, chapter, key, revision]);
+  }, [book, chapter, enabled, key, revision]);
   const current = snapshot?.key === key ? snapshot : undefined;
   return {
     state: current?.value ?? null,

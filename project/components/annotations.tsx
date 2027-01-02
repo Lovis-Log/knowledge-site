@@ -1,12 +1,14 @@
 "use client";
 
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { accountSessionChange, api } from "@/lib/api";
 import { annotationEndpoint, type ReadingAnnotation } from "@/lib/reading-annotation-types";
+import { matchesSearchQuery, normalizeSearchQuery, stripInlineMarkdownForSearch } from "@/lib/search-highlight";
 import { uiLabel, uiPlaceholder } from "@/lib/ui-language";
 import { bookTitle } from "@/lib/book-titles";
 import { ReaderLink } from "./navigation-feedback";
-import { UiText } from "./ui-text";
+import { HighlightText } from "./search-highlight-text";
+import { UiPair, UiText } from "./ui-text";
 import { PageHeading } from "./page-heading";
 import { Fold, groupLibrary, LibraryGroup, VolumeFold, type Shelf } from "./personal-library";
 import { isAuthError, SessionRecovery, toError } from "./session-recovery";
@@ -76,12 +78,16 @@ function EditNote({ account, item, finish }: {
   </div>;
 }
 
+const RECENT_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+
 export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
   const [data, setData] = useState<Page>();
   const [error, setError] = useState<Error>();
   const [version, refresh] = useState(0);
   const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
   const [recent, setRecent] = useState(false);
+  const [now, setNow] = useState(() => Date.now());
   const [editing, setEditing] = useState<Item>();
   const [confirming, confirm] = useState("");
   const [busy, setBusy] = useState(false);
@@ -133,6 +139,7 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
         }
       } while (next);
       setData({ account, items: [...items.values()], next });
+      setNow(Date.now());
     }
     void load().catch(caught => {
       if (active) {
@@ -149,13 +156,54 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
     };
   }, [version]);
 
-  const visible = useMemo(() => {
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState === "visible") setNow(Date.now());
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, []);
+
+  const matchedAll = useMemo(() => {
     const names = new Map(shelves.flatMap(s => s.books.map(b => [b.slug, Object.values(bookTitle(b)).join(" ")] as const)));
-    const needle = query.trim().toLowerCase();
+    const needle = normalizeSearchQuery(deferredQuery);
     return (data?.items ?? []).filter(item => !needle || [
-      names.get(item.book), item.article?.zh, item.article?.en, item.excerpt, item.title, item.markdown,
-    ].join(" ").toLowerCase().includes(needle)).sort((a,b) => b.updatedAt - a.updatedAt);
-  }, [data, query, shelves]);
+      names.get(item.book), item.article?.zh, item.article?.en, item.excerpt, item.title,
+      item.markdown, stripInlineMarkdownForSearch(item.markdown),
+    ].some(part => part ? matchesSearchQuery(part, needle) : false)).sort((a, b) => b.updatedAt - a.updatedAt);
+  }, [data, deferredQuery, shelves]);
+
+  const cutoff = now - RECENT_WINDOW_MS;
+  const allRecent = useMemo(
+    () => (data?.items ?? []).filter((item) => item.updatedAt >= cutoff),
+    [cutoff, data],
+  );
+  const matchedRecent = useMemo(
+    () => matchedAll.filter((item) => item.updatedAt >= cutoff),
+    [cutoff, matchedAll],
+  );
+  const hasAnyRecent = allRecent.length > 0;
+
+  // Drop expired entries automatically if the Recent tab remains open across a 7-day boundary,
+  // tracked against all recent entries independently of the active search filter.
+  useEffect(() => {
+    if (!recent || !allRecent.length) return;
+    let oldest = Infinity;
+    for (const item of allRecent) {
+      if (item.updatedAt < oldest) oldest = item.updatedAt;
+    }
+    if (!Number.isFinite(oldest)) return;
+    const wait = oldest + RECENT_WINDOW_MS - Date.now() + 50;
+    if (wait <= 0) {
+      setNow(Date.now());
+      return;
+    }
+    if (wait > 2_147_483_647) return;
+    const timer = window.setTimeout(() => setNow(Date.now()), wait);
+    return () => window.clearTimeout(timer);
+  }, [allRecent, recent]);
+
+  const visible = recent ? matchedRecent : matchedAll;
 
   async function remove(item: Item) {
     if (!data || busy) return;
@@ -182,16 +230,33 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
     return [...groups];
   }
 
+  const activeHighlight = deferredQuery.trim();
+  const titlePairs = useMemo(
+    () => new Map(shelves.flatMap(s => s.books.map(b => [b.slug, bookTitle(b)] as const))),
+    [shelves],
+  );
+
+  function renderHighlightedPair(pair: { zh: string; en?: string }) {
+    if (!activeHighlight) return <UiText {...pair} />;
+    return <UiPair
+      zh={<HighlightText text={pair.zh} query={activeHighlight} />}
+      en={<HighlightText text={pair.en ?? pair.zh} query={activeHighlight} />}
+    />;
+  }
+
   function note(item: Item) {
     const key = keyOf(item);
     const date = new Date(item.updatedAt);
+    const bookPair = titlePairs.get(item.book);
     return <article key={key} className={styles.note}>
       {recent && <p className={styles.path}>
-        {titles.get(item.book) ?? item.book} · {item.article ? <UiText {...item.article} /> : item.chapter}
+        {bookPair ? renderHighlightedPair(bookPair) : <HighlightText text={item.book} query={activeHighlight} />}
+        {" · "}
+        {item.article ? renderHighlightedPair(item.article) : <HighlightText text={item.chapter} query={activeHighlight} />}
       </p>}
-      {item.title && <h5><AnnotationTitle item={{ excerpt: item.excerpt, title: item.title }} /></h5>}
-      <blockquote><AnnotationTitle item={{ excerpt: item.excerpt }} /></blockquote>
-      <div className={panelStyles.markdownBody}><NoteBody markdown={item.markdown} /></div>
+      {item.title && <h5><AnnotationTitle item={{ excerpt: item.excerpt, title: item.title }} highlightQuery={activeHighlight} /></h5>}
+      <blockquote><AnnotationTitle item={{ excerpt: item.excerpt }} highlightQuery={activeHighlight} /></blockquote>
+      <div className={panelStyles.markdownBody}><NoteBody markdown={item.markdown} highlightQuery={activeHighlight} /></div>
       <div className={styles.actions}>
         <time dateTime={date.toISOString()}><UiText zh={date.toLocaleDateString("zh-CN")} en={date.toLocaleDateString("en-GB")} /></time>
         {confirming === key ? <>
@@ -214,8 +279,7 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
     </article>;
   }
 
-  const titles = new Map(shelves.flatMap(s => s.books.map(b => [b.slug, <UiText key={b.slug} {...bookTitle(b)} />] as const)));
-  const searching = query.trim().length > 0;
+  const searching = activeHighlight.length > 0;
   const groups = recent ? [] : groupLibrary(shelves, visible);
   const hasGroups = groups.length > 0;
   const hasOpen = openKeys.size > 0;
@@ -227,7 +291,7 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
     {data && <>
       <div className={styles.tabs}>
         <button type="button" data-flat-control="" aria-pressed={!recent} onClick={() => setRecent(false)}><UiText zh="按分类" en="By category" /></button>
-        <button type="button" data-flat-control="" aria-pressed={recent} onClick={() => setRecent(true)}><UiText zh="最近修改" en="Recently edited" /></button>
+        <button type="button" data-flat-control="" aria-pressed={recent} onClick={() => { setNow(Date.now()); setRecent(true); }}><UiText zh="最近修改" en="Recently edited" /></button>
         <div className={styles.tabTools}>
           {!recent && (
             <button
@@ -280,9 +344,27 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
         requestAnimationFrame(() => opener.current?.focus({ preventScroll: true }));
       }} />}
       <div key={String(recent)} className={styles.results}>
-        {!visible.length && <p className={styles.empty}>{query.trim()
-          ? <UiText zh="没有匹配的批注" en="No matching annotations" />
-          : <UiText zh="还没有批注。选中正文即可添加。" en="Select text in an article to add your first annotation." />}</p>}
+        {!visible.length && <p className={styles.empty}>
+          {!data.items.length ? (
+            <UiText zh="还没有批注。选中正文即可添加。" en="Select text in an article to add your first annotation." />
+          ) : recent && searching && matchedAll.length > 0 ? (
+            <>
+              <UiText zh="最近一周没有匹配。" en="No matches in the last 7 days." />{" "}
+              <button type="button" data-flat-control="" onClick={() => setRecent(false)}>
+                <UiText zh="在全部批注中查看" en="View in all annotations" />
+              </button>
+            </>
+          ) : recent && !searching && !hasAnyRecent ? (
+            <>
+              <UiText zh="最近一周暂无修改的批注。" en="No annotations edited in the last 7 days." />{" "}
+              <button type="button" data-flat-control="" onClick={() => setRecent(false)}>
+                <UiText zh="按分类查看全部" en="View all by category" />
+              </button>
+            </>
+          ) : (
+            <UiText zh="没有匹配的批注" en="No matching annotations" />
+          )}
+        </p>}
         {recent ? visible.map(note) : groups.map(({ slug, label, books }, groupIndex) => {
           const groupCount = [...books.values()].reduce((sum, entry) => sum + entry.items.length, 0);
           return <LibraryGroup key={slug} label={label} count={groupCount} defaultOpen={true} forceOpen={searching} expandSignal={expandSignal}>
@@ -293,6 +375,7 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
                 key={key}
                 book={book}
                 slug={key}
+                highlightQuery={activeHighlight}
                 eager={groupIndex === 0 && bookIndex < 4}
                 defaultOpen={false}
                 forceOpen={searching}
@@ -314,7 +397,10 @@ export function AnnotationsView({ shelves }: { shelves: Shelf[] }) {
                     expandSignal={expandSignal}
                     onOpenChange={open => reportOpen(`chapter:${key}/${chapter}`, open)}
                     heading={<>
-                      {notes[0].article ? <UiText {...notes[0].article} /> : chapter}<small>{notes.length}</small>
+                      {notes[0].article
+                        ? renderHighlightedPair(notes[0].article)
+                        : <HighlightText text={chapter} query={activeHighlight} />}
+                      <small>{notes.length}</small>
                     </>}>
                     {[...notes].sort((a, b) => a.start - b.start).map(note)}
                   </Fold>)}

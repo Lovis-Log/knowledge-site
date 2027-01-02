@@ -12,6 +12,7 @@ import { unified } from "unified";
 import type { Lang } from "@/content/types";
 import { rehypeStudyBlocks, rehypeVisibleStudyAids } from "@/lib/campus-folds";
 import { dropHomeworkTopicComments } from "@/lib/homework-topic";
+import { consumeStudyBoundaries } from "@/lib/study-boundary-comments";
 import { enhanceInlineMath, escapeXmlText } from "@/lib/math-display";
 import { classifyBlockquote, defaultNoteEmphasis as noteEmphasis } from "@/lib/note-emphasis";
 import { rehypeQuestions, type Question } from "@/lib/questions";
@@ -546,12 +547,13 @@ export function ServerMarkdown({
     .use(remarkCjkFriendly)
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeDropHomeworkTopics)
+    .use(() => consumeStudyBoundaries)
     .use(rehypeSlug)
     .use(rehypeArticleElements, { lang })
     .use(rehypeCodeHighlight);
 
   if (activeProfile) {
-    processor = processor.use(rehypeStudyBlocks, { profile: activeProfile, inlineTranslations });
+    processor = processor.use(rehypeStudyBlocks, { profile: activeProfile, inlineTranslations, questions, article: true });
     if (questions) processor = processor.use(rehypeQuestions, questions);
     processor = processor.use(rehypeVisibleStudyAids);
   }

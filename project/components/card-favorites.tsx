@@ -71,6 +71,39 @@ function locateArticleRoot(
   return document.querySelector<HTMLElement>(".reading-annotation-content");
 }
 
+const SKIP_FIRST_CHILD =
+  "svg, [data-highlight-ignore], [data-card-favorite-host], .reading-math-highlight, .reading-annotation-marks";
+const INLINE_CLEARANCE_BLOCK = "p, h1, h2, h3, h4, h5, h6, .ielts-entry-card__head";
+
+function findFirstContentChild(card: HTMLElement): HTMLElement | null {
+  for (const child of Array.from(card.children)) {
+    if (!(child instanceof HTMLElement)) continue;
+    if (child.matches(SKIP_FIRST_CHILD)) continue;
+    return child;
+  }
+  return null;
+}
+
+function resolveStarClearance(card: HTMLElement): { target: HTMLElement; className: string } {
+  if (card.matches("p, li, h1, h2, h3, h4, h5, h6")) {
+    return { target: card, className: styles.starClearanceInline };
+  }
+  const first = findFirstContentChild(card);
+  if (!first) {
+    return { target: card, className: styles.starClearanceInline };
+  }
+  if (first.matches(INLINE_CLEARANCE_BLOCK)) {
+    return { target: first, className: styles.starClearanceFirst };
+  }
+  if (first.matches("ul, ol")) {
+    const firstItem = first.querySelector<HTMLElement>(":scope > li");
+    if (firstItem) {
+      return { target: firstItem, className: styles.starClearanceFirst };
+    }
+  }
+  return { target: card, className: styles.starClearanceTop };
+}
+
 function isOwnHostMutation(records: readonly MutationRecord[]): boolean {
   return records.every((record) => {
     if (record.type !== "childList") return false;
@@ -277,11 +310,21 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
     let bodyObserver: MutationObserver | null = null;
     let currentArticle: HTMLElement | null = null;
 
+    const clearanceTargets = new Map<HTMLElement, string>();
+
+    const clearStarClearance = () => {
+      for (const [el, className] of clearanceTargets.entries()) {
+        el.classList.remove(className);
+      }
+      clearanceTargets.clear();
+    };
+
     const cleanupHosts = () => {
       for (const host of hostsByCardRef.current.values()) {
         host.remove();
       }
       hostsByCardRef.current.clear();
+      clearStarClearance();
       for (const cardEl of styledCardsRef.current) {
         cardEl.classList.remove(styles.positionedCard, styles.floatingCard, styles.keyCard, styles.flashTarget);
       }
@@ -346,6 +389,7 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
         }
       }
 
+      const nextClearance = new Map<HTMLElement, string>();
       const nextSlots: CardSlot[] = [];
       for (const card of discovered) {
         const isKeyQuote = card.element.matches(
@@ -363,6 +407,11 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
           card.element.classList.toggle(styles.floatingCard, !head);
         }
         styledCardsRef.current.add(card.element);
+
+        if (!head) {
+          const { target, className } = resolveStarClearance(card.element);
+          nextClearance.set(target, className);
+        }
 
         let host = hostsByCardRef.current.get(card.element);
         const mountParent = head ?? card.element;
@@ -386,6 +435,19 @@ export function CardFavorites({ book, chapter, root }: CardFavoritesProps) {
         }
 
         nextSlots.push({ card, host });
+      }
+
+      for (const [el, prevClass] of clearanceTargets.entries()) {
+        if (nextClearance.get(el) !== prevClass) {
+          el.classList.remove(prevClass);
+          clearanceTargets.delete(el);
+        }
+      }
+      for (const [el, nextClass] of nextClearance.entries()) {
+        if (clearanceTargets.get(el) !== nextClass) {
+          el.classList.add(nextClass);
+          clearanceTargets.set(el, nextClass);
+        }
       }
 
       setSlots((prev) =>

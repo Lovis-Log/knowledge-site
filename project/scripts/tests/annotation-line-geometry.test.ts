@@ -347,6 +347,62 @@ test("large inline-syntax display formula with numbering and punctuation draws o
   assert.deepEqual(geometry.areas.every((area) => area.id === "inline-note"), true);
 });
 
+test("prose sentence with inline dfrac keeps dashed underlines and bridges math gaps", (t) => {
+  const win = withDom(t);
+  const doc = win.document as unknown as Document;
+  const article = doc.createElement("div");
+  setBox(article, rectOf(100, 50, 700, 800));
+  doc.body.appendChild(article);
+
+  const sentence = doc.createElement("p");
+  setBox(sentence, rectOf(100, 120, 680, 52));
+  const lead = doc.createTextNode("因为 ");
+  const { katex: dfracMath, range: dfracRange } = katexFormula(doc, {
+    displayStyle: true,
+    baseBox: rectOf(148, 122, 60, 44), // 44 >= 1.8 * 18 from enhanced inline \dfrac
+    strutBox: rectOf(148, 122, 0, 30),
+  });
+  const tail = doc.createTextNode(" 恒成立");
+  sentence.append(lead, dfracMath, tail);
+  article.appendChild(sentence);
+
+  const geometry = measureAnnotationMarks(article, [
+    {
+      id: "sentence-dfrac",
+      ranges: [
+        textRange(doc, lead, rectOf(100, 132, 42, 22)), // 6px gap to dfracMath
+        dfracRange,
+        textRange(doc, tail, rectOf(214, 132, 66, 22)), // 6px gap after dfracMath
+      ],
+    },
+  ]);
+
+  assert.equal(geometry.formulas.length, 0, "prose sentence with inline dfrac must not degrade to icon-only");
+  assert.equal(geometry.lines.length, 1, "inline math gaps within one annotation bridge into one continuous underline");
+  assert.deepEqual(geometry.lines[0].ids, ["sentence-dfrac"]);
+
+  // Separate prose annotations separated by 6px still stay disconnected.
+  const proseOnly = annotationLines([
+    fragment({ id: "a", left: 10, right: 50 }),
+    fragment({ id: "b", left: 56, right: 100 }),
+  ]);
+  assert.equal(proseOnly.length, 2);
+
+  // Pathological long digit runs beside large inline math must run linearly with no ReDoS.
+  const longDigits = doc.createTextNode("123456789012345678901234567890项");
+  sentence.append(longDigits);
+  const t0 = performance.now();
+  const perfGeo = measureAnnotationMarks(article, [
+    {
+      id: "perf-linear",
+      ranges: [textRange(doc, longDigits, rectOf(100, 132, 220, 22)), dfracRange],
+    },
+  ]);
+  const elapsed = performance.now() - t0;
+  assert.ok(elapsed < 50, `expected linear timing, got ${elapsed}ms`);
+  assert.equal(perfGeo.formulas.length, 0);
+});
+
 test("folding removes underline hit areas and opening clips them until the line appears", (t) => {
   const doc = withDom(t).document as unknown as Document;
   const article = doc.createElement("div");

@@ -69,20 +69,70 @@ test("a Markdown table is displayed as a table while the caret is outside it", (
   }
 });
 
-test("clicking a table cell reveals its Markdown source and moving away restores the table", async () => {
+test("clicking a table cell enters in-place interactive editing, supports row ops, and toggles raw source", async () => {
   const doc = "前文\n\n| 项目 | 值 |\n| --- | --- |\n| 甲乙 | 42 |\n\n后文";
   const { view, done } = mount(doc);
   try {
     const cell = view.dom.querySelectorAll<HTMLElement>(".annotation-table-widget td")[0]!;
     cell.dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true, button: 0 }) as unknown as Event);
     await new Promise((resolve) => setTimeout(resolve, 25));
-    assert.equal(view.dom.querySelector(".annotation-table-widget"), null);
-    assert.equal(view.dom.querySelectorAll(".annotation-table-source").length, 3);
-    assert.ok(view.state.selection.main.head >= doc.indexOf("| 项目"));
-    assert.ok(view.state.selection.main.head <= doc.indexOf("| 甲乙") + 4);
 
-    view.dispatch({ selection: { anchor: doc.length } });
+    // Stays in rendered interactive table widget (no forced raw Markdown dump).
+    assert.ok(view.dom.querySelector(".annotation-table-widget[data-interactive]"));
+    assert.equal(view.dom.querySelectorAll(".annotation-table-source").length, 0);
+    const input = view.dom.querySelector<HTMLTextAreaElement>(".annotation-table-input");
+    assert.ok(input, "inline cell input opens in place");
+    assert.equal(input.value, "甲乙");
+
+    // Clicking `+ 行` appends a new row atomically in CodeMirror.
+    const addRow = view.dom.querySelector<HTMLButtonElement>('[data-table-act="add-row"]')!;
+    assert.ok(addRow);
+    addRow.click();
+    await new Promise((resolve) => setTimeout(resolve, 25));
+    assert.equal(view.dom.querySelectorAll(".annotation-table-widget tbody tr").length, 2);
+
+    // Explicit `</>` source button switches to raw Markdown table source, and moving away restores preview.
+    const srcBtn = view.dom.querySelector<HTMLButtonElement>('[data-table-act="source"]')!;
+    assert.ok(srcBtn);
+    srcBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 25));
+    assert.equal(view.dom.querySelector(".annotation-table-widget"), null);
+    assert.equal(view.dom.querySelectorAll(".annotation-table-source").length, 4);
+
+    view.dispatch({ selection: { anchor: view.state.doc.length } });
     assert.ok(view.dom.querySelector(".annotation-table-widget table"));
+  } finally {
+    done();
+  }
+});
+
+test("deleting a body row rebuilds table DOM accurately and direct cell switch stays interactive", async () => {
+  const doc = "前\n\n| K | V |\n| --- | --- |\n| r1 | v1 |\n| r2 | v2 |\n| r3 | v3 |\n\n后";
+  const { view, done } = mount(doc);
+  try {
+    // Enter row 1, col 0
+    view.dom.querySelectorAll<HTMLElement>(".annotation-table-widget tbody tr")[0]!.querySelectorAll<HTMLElement>("td")[0]!
+      .dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true, button: 0 }) as unknown as Event);
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(view.dom.querySelectorAll(".annotation-table-widget tbody tr").length, 3);
+
+    // Delete first body row -> DOM must immediately drop to 2 rows with r2/v2 and r3/v3 intact.
+    view.dom.querySelector<HTMLButtonElement>('[data-table-act="del-row"]')!.click();
+    await new Promise((r) => setTimeout(r, 20));
+    const rows = view.dom.querySelectorAll(".annotation-table-widget tbody tr");
+    assert.equal(rows.length, 2, "stale row must not remain in DOM");
+    assert.equal(rows[0]!.querySelector<HTMLTextAreaElement>(".annotation-table-input")?.value, "r2");
+    assert.equal(rows[0]!.querySelectorAll("td")[1]!.textContent, "v2");
+    assert.equal(rows[1]!.querySelectorAll("td")[0]!.textContent, "r3");
+
+    // Directly click another cell (row 2, col 1) -> must stay interactive on v3.
+    const oldInput = view.dom.querySelector<HTMLTextAreaElement>(".annotation-table-input")!;
+    oldInput.dispatchEvent(new window.Event("blur") as unknown as Event);
+    rows[1]!.querySelectorAll<HTMLElement>("td")[1]!
+      .dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true, button: 0 }) as unknown as Event);
+    await new Promise((r) => setTimeout(r, 30));
+    assert.ok(view.dom.querySelector(".annotation-table-widget[data-interactive]"));
+    assert.equal(view.dom.querySelector<HTMLTextAreaElement>(".annotation-table-input")?.value, "v3");
   } finally {
     done();
   }

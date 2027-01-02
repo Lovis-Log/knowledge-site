@@ -305,3 +305,12 @@ test("loose display paragraphs compact single lines and keep multiline TeX tight
   assert.equal(annotationPaste("\\[\na\nb\n\\]", ""), "$$\na\nb\n$$");
   assert.equal(annotationPaste("- \\[a+b\\]", ""), "- $$a+b$$");
 });
+
+test("copying lines with rendered KaTeX from CodeMirror preserves exact single line breaks", () => {
+  const plain = "第一行 $x+1$\n第二行 $y+2$\n\n第三段";
+  const cmHtml =
+    `<div class="cm-content"><div class="cm-line">第一行 ${katex("x+1", "x+1")}</div>` +
+    `<div class="cm-line">第二行 ${katex("y+2", "y+2")}</div><div class="cm-line"><br></div>` +
+    `<div class="cm-line">第三段</div></div>`;
+  assert.equal(annotationPaste(plain, cmHtml), plain);
+});

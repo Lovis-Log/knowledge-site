@@ -1,5 +1,30 @@
 [
   {
+    "date": "2027-01-02",
+    "version": "1.31.4",
+    "features": [
+      {
+        "zh": "优化「最近学习」与阅读布局：最近阅读移除冗余前缀并新增快速全称悬浮提示；移除卡片贯穿全高的右侧收藏空带并改为首块精准避让，手机端贴边满宽阅读显著拓宽正文与嵌套证明区；修复首次打开 3D 目录展开时的半空卡顿，精简「关于」页介绍。",
+        "en": "Refined Recent Reading and reading layout: removed redundant prefixes and added fast full-title tooltips; replaced full-height card star padding with first-block clearance and full-bleed mobile reading for noticeably wider prose and nested proofs; eliminated mid-air stutter on first 3D book spread open and streamlined the About page."
+      },
+      {
+        "zh": "升级批注浏览、搜索与编辑器：「我的批注」最近修改仅展示最近一周，双入口搜索同步高亮命中关键字（含公式 TeX）；批注编辑器支持表内原地编辑、直接弹出格式工具栏与一键增删行列，单独粘贴单行公式默认行内并支持行内/居中一键切换，补齐公式前端点击与定界符保护、相邻公式解析恢复及复制换行修复。",
+        "en": "Upgraded annotation search and editing: Recently edited now scopes to the last 7 days, and keyword matches highlight across both My Annotations and in-article search (including math TeX); annotation tables now edit in place with direct toolbar formatting and row/column controls, single-line pasted formulas default to inline with a one-click inline/display toggle, and math margin clicks, delimiter guards, adjacent formulas, and copy-paste line breaks are fixed."
+      },
+      {
+        "zh": "分离正文选区与高亮反馈：桌面拖拽实时绘制等高连续选区框，点击「高亮」按钮后才转为暖金高亮；改进公式高亮与句中行内分式批注虚线的贴合度。",
+        "en": "Separated live text selection from saved highlights: desktop dragging draws a uniform continuous selection box and only turns warm gold after clicking Highlight; improved math highlight bounds and dashed underlines on sentences containing inline display fractions."
+      }
+    ],
+    "content": [
+      {
+        "title": "离散数学与多门校内课程系统修复学习块与知识卡片边界（含 2.6 量词规则成卡、4.6.2 等价类性质完整归卡、7.2.2 点割集与边割集脱离证明折叠等） / Fixed study-block and knowledge-card boundaries across Discrete Mathematics and campus courses (including 2.6 quantifier rule cards, complete 4.6.2 theorem card, and 7.2.2 definition separation)",
+        "href": "/books/campus-discrete-mathematics/",
+        "kind": "修订 / Revised"
+      }
+    ]
+  },
+  {
     "date": "2026-12-30",
     "version": "1.31.3",
     "features": [

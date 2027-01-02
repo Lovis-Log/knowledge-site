@@ -2,6 +2,8 @@
 
 import { memo, useEffect, useState } from "react";
 import type { AnnotationExcerptPart } from "@/lib/reading-annotation-anchor";
+import { HighlightText } from "./search-highlight-text";
+import { matchesSearchQuery, normalizeSearchQuery } from "@/lib/search-highlight";
 
 type MathFormulaComponent = typeof import("./markdown").MathFormula;
 
@@ -23,7 +25,7 @@ function loadMathFormula(): Promise<MathFormulaComponent> {
   return mathFormulaPromise;
 }
 
-function LazyMathSpan({ tex }: { tex: string }) {
+function LazyMathSpan({ tex, highlightQuery }: { tex: string; highlightQuery?: string }) {
   const [Comp, setComp] = useState<MathFormulaComponent | null>(() => cachedMathFormula);
   useEffect(() => {
     if (Comp) return;
@@ -35,8 +37,16 @@ function LazyMathSpan({ tex }: { tex: string }) {
       active = false;
     };
   }, [Comp]);
-  if (Comp) return <Comp tex={tex} />;
-  return <span className="katex-fallback">{tex}</span>;
+  const normalized = highlightQuery ? normalizeSearchQuery(highlightQuery) : "";
+  const matched = Boolean(normalized && matchesSearchQuery(tex, normalized));
+  if (Comp) {
+    return matched
+      ? <span className="katex-search-wrap" data-search-match=""><Comp tex={tex} /></span>
+      : <Comp tex={tex} />;
+  }
+  return <span className="katex-fallback" data-search-match={matched ? "" : undefined}>
+    {highlightQuery ? <HighlightText text={tex} query={highlightQuery} /> : tex}
+  </span>;
 }
 
 export type AnnotationTitleItem = {
@@ -47,21 +57,33 @@ export type AnnotationTitleItem = {
 
 const MATH_PATTERN = /(?<!\\)(\${1,2})(.+?)\1|\\\((.+?)\\\)|\\\[(.+?)\\\]/g;
 
-export const AnnotationTitle = memo(function AnnotationTitle({ item }: { item: AnnotationTitleItem }) {
+export const AnnotationTitle = memo(function AnnotationTitle({
+  item,
+  highlightQuery = "",
+}: {
+  item: AnnotationTitleItem;
+  highlightQuery?: string;
+}) {
   if (!item.title && item.original?.length) {
     return item.original.map((part, i) =>
-      part.kind === "math" ? <LazyMathSpan key={i} tex={part.text} /> : part.text,
+      part.kind === "math"
+        ? <LazyMathSpan key={i} tex={part.text} highlightQuery={highlightQuery} />
+        : <HighlightText key={i} text={part.text} query={highlightQuery} />,
     );
   }
   const title = item.title || item.excerpt.trim() || "…";
   if (!title.includes("$") && !title.includes("\\(") && !title.includes("\\[")) {
-    return title;
+    return <HighlightText text={title} query={highlightQuery} />;
   }
   const parts = [];
   let at = 0;
   for (const match of title.matchAll(MATH_PATTERN)) {
-    parts.push(title.slice(at, match.index), <LazyMathSpan key={match.index} tex={match[2] ?? match[3] ?? match[4]} />);
+    const lead = title.slice(at, match.index);
+    if (lead) parts.push(<HighlightText key={`t-${at}`} text={lead} query={highlightQuery} />);
+    parts.push(<LazyMathSpan key={`m-${match.index}`} tex={match[2] ?? match[3] ?? match[4]} highlightQuery={highlightQuery} />);
     at = match.index + match[0].length;
   }
-  return [...parts, title.slice(at)];
+  const tail = title.slice(at);
+  if (tail) parts.push(<HighlightText key={`t-${at}`} text={tail} query={highlightQuery} />);
+  return parts;
 });

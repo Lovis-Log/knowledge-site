@@ -196,7 +196,7 @@
   blockquote[data-note-emphasis="proof"]
 ) {
   margin: 1.55em 0;
-  padding: 14px 20px 14px 24px;
+  padding: 13px 18px 13px 21px;
 }
 
 [data-study-blocks] .prose :is(
@@ -272,7 +272,7 @@
 /* Knowledge cards for theorems, properties, examples, patterns, and sentence breakdowns. */
 [data-study-blocks] .prose .math-item-card:not(blockquote) {
   margin: 1.55em 0;
-  padding: 14px 20px 14px 24px;
+  padding: 13px 18px 13px 21px;
 }
 
 [data-study-blocks] .prose .math-item-card:not(blockquote) > :first-child {
@@ -551,7 +551,7 @@ html[data-bulk-folding="1"] [data-study-blocks] .prose .fold-chev {
 
 [data-study-blocks] .prose .fold-proof-inner {
   position: relative;
-  padding: 2px 16px 14px 22px;
+  padding: 2px 14px 14px 20px;
   font-size: 0.96em;
   color: var(--ink);
 }
@@ -746,9 +746,21 @@ html[data-toc="closed"] .chapter-fold-mobile {
     blockquote.em-key,
     blockquote.em-note,
     blockquote[data-note-emphasis="key"],
+    blockquote[data-note-emphasis="proof"],
+    .math-item-card:not(blockquote),
+    .fold-proof
+  )::before {
+    inset: 10px auto 10px 6px;
+  }
+
+  [data-study-blocks] .prose :is(
+    blockquote[data-card-kind],
+    blockquote.em-key,
+    blockquote.em-note,
+    blockquote[data-note-emphasis="key"],
     blockquote[data-note-emphasis="proof"]
   ) {
-    padding: 12px 14px 13px 22px;
+    padding: 11px 12px 12px 16px;
   }
 
   [data-reading-preset="campus-notes"] .prose li > p {
@@ -764,11 +776,11 @@ html[data-toc="closed"] .chapter-fold-mobile {
   }
 
   [data-study-blocks] .prose .math-item-card:not(blockquote) {
-    padding: 12px 14px 13px 22px;
+    padding: 11px 12px 12px 16px;
   }
 
   [data-study-blocks] .prose .math-item-card.ielts-entry-card {
-    padding: 11px 12px 12px 22px;
+    padding: 11px 12px 12px 16px;
   }
 
   [data-study-blocks] .prose .ielts-entry-card__row {
@@ -783,16 +795,16 @@ html[data-toc="closed"] .chapter-fold-mobile {
 
   [data-study-blocks] .prose .fold-proof-btn {
     min-height: 44px;
-    padding: 11px 12px 11px 22px;
+    padding: 10px 12px 10px 16px;
   }
 
   [data-study-blocks] .prose .fold-proof[data-fold-kind="translation"] .fold-proof-btn {
     min-height: 38px;
-    padding: 8px 12px 8px 22px;
+    padding: 8px 12px 8px 16px;
   }
 
   [data-study-blocks] .prose .fold-proof-inner {
-    padding: 2px 12px 14px 20px;
+    padding: 2px 10px 12px 15px;
   }
 
   [data-study-blocks] .prose .fold-proof-inner :is(
@@ -801,7 +813,11 @@ html[data-toc="closed"] .chapter-fold-mobile {
     blockquote.em-key,
     blockquote[data-note-emphasis="key"]
   ) {
-    padding: 9px 12px 10px 20px;
+    padding: 9px 10px 10px 15px;
+  }
+
+  [data-study-blocks] .prose :is(.math-item-card, .fold-proof) table :is(th, td) {
+    padding: 6px 8px;
   }
 
   .chapter-fold-mobile {

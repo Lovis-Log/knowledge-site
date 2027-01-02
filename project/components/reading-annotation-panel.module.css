@@ -1234,6 +1234,100 @@
   cursor: text;
 }
 
+.textarea :global(.annotation-table-widget[data-interactive]) {
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--line-strong));
+  border-radius: 8px;
+  padding: 4px;
+  background: color-mix(in srgb, var(--surface, var(--paper)) 55%, transparent);
+}
+
+.textarea :global(.annotation-table-tools) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 5px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--rule);
+  user-select: none;
+}
+
+.textarea :global(.annotation-table-tools button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 25px;
+  padding: 0 6px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--page-sheet);
+  color: var(--ink);
+  font: 550 0.72rem/1 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+  translate: none;
+}
+
+.textarea :global(.annotation-table-tools button:hover:not(:disabled)) {
+  background: var(--accent-soft);
+  border-color: var(--gold);
+  color: var(--accent-ink);
+  translate: none;
+  box-shadow: none;
+}
+
+.textarea :global(.annotation-table-tools button:disabled) {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.textarea :global(.annotation-table-tools .annotation-table-source-btn) {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.textarea :global(.annotation-table-cell-active) {
+  padding: 2px 4px !important;
+  outline: 2px solid color-mix(in srgb, var(--gold) 70%, var(--accent));
+  outline-offset: -2px;
+  background: var(--page-sheet) !important;
+}
+
+.textarea :global(.annotation-table-input) {
+  display: block;
+  width: 100%;
+  min-width: 4.5em;
+  min-height: 1.55em;
+  padding: 3px 4px;
+  border: 0;
+  outline: 0;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.formatBar .formatDivider {
+  width: 1px;
+  height: 20px;
+  align-self: center;
+  margin: 0 2px;
+  background: var(--rule);
+}
+
+.formatBar .formatModeBtn {
+  width: auto;
+  min-width: 36px;
+  padding: 0 8px;
+  font: 600 0.76rem/1 var(--mono);
+}
+
 .textarea :global(.annotation-table-formula) {
   display: inline-block;
   max-width: 100%;

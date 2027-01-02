@@ -229,3 +229,43 @@ test("parseAnnotation supports CJK-friendly bold around Chinese punctuation and 
     assert.ok(json.includes('"type":"strong"'), `expected strong node for ${sample}`);
   }
 });
+
+test("parseAnnotation recovers all four adjacent math delimiter collisions with exact offsets", () => {
+  const cases = [
+    { source: "$a$$b$", expected: ["a", "b"] },
+    { source: "$a$$$b$$", expected: ["a", "b"] },
+    { source: "$$a$$$$b$$", expected: ["a", "b"] },
+    { source: "$$a$$$b$", expected: ["a", "b"] },
+    { source: "前$x+1$$y+2$$z+3$后", expected: ["x+1", "y+2", "z+3"] },
+  ];
+  for (const { source, expected } of cases) {
+    const tree = parseAnnotation(source);
+    const mathNodes: Array<{ value: string; start?: number; end?: number }> = [];
+    const walk = (node: any) => {
+      if (node.type === "inlineMath" || node.type === "math") {
+        mathNodes.push({ value: node.value, start: node.position?.start.offset, end: node.position?.end.offset });
+      }
+      if (Array.isArray(node.children)) node.children.forEach(walk);
+    };
+    walk(tree);
+    assert.deepEqual(mathNodes.map((m) => m.value), expected, `adjacent split for ${source}`);
+    for (const node of mathNodes) {
+      assert.ok(node.start != null && node.end != null);
+      const raw = source.slice(node.start, node.end);
+      assert.ok(raw.startsWith("$") && raw.endsWith("$"), `exact offset slice ${raw}`);
+      assert.doesNotThrow(() => katex.renderToString(node.value));
+    }
+  }
+
+  // Non-math currency/prose, escaped dollars, code spans, and empty $$$$ must not falsely parse as math.
+  for (const safe of ["Price is $5 only", "Price is \\$5 or \\$10", "`$a$$b$`", "\\$a\\$\\$b\\$", "$$$$", "Costs $$ 5"]) {
+    const tree = parseAnnotation(safe);
+    const mathValues: string[] = [];
+    const walk = (node: any) => {
+      if (node.type === "inlineMath" || node.type === "math") mathValues.push(node.value);
+      if (Array.isArray(node.children)) node.children.forEach(walk);
+    };
+    walk(tree);
+    assert.deepEqual(mathValues.filter(Boolean), [], `must not misparse ${safe}`);
+  }
+});

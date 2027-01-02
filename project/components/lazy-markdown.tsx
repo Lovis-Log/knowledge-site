@@ -51,9 +51,15 @@ export const LazyMarkdown = memo(function LazyMarkdown(props: ComponentProps<Mar
   return <Full {...props} />;
 });
 
-export const LazyAnnotationMarkdown = memo(function LazyAnnotationMarkdown({ markdown }: { markdown: string }) {
+export const LazyAnnotationMarkdown = memo(function LazyAnnotationMarkdown({
+  markdown,
+  highlightQuery,
+}: {
+  markdown: string;
+  highlightQuery?: string;
+}) {
   const mod = useMarkdownModule(true);
   if (!mod) return <p>{markdown}</p>;
   const Comp = mod.AnnotationMarkdown;
-  return <Comp markdown={markdown} />;
+  return <Comp markdown={markdown} highlightQuery={highlightQuery} />;
 });

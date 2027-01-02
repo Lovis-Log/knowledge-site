@@ -1878,9 +1878,9 @@ html[data-lang="en"] [data-lang-block="en"] {
   --reading-toc-width: clamp(200px, 15vw, 240px);
   --reading-gap: clamp(28px, 2.5vw, 40px);
   display: grid;
-  grid-template-columns: minmax(0, 55em) var(--reading-toc-width);
+  grid-template-columns: minmax(0, 58em) var(--reading-toc-width);
   gap: var(--reading-gap);
-  max-width: calc(55em + var(--reading-toc-width) + var(--reading-gap));
+  max-width: calc(58em + var(--reading-toc-width) + var(--reading-gap));
   margin-inline: auto;
   align-items: start;
   padding: 32px 0 96px;
@@ -1888,14 +1888,14 @@ html[data-lang="en"] [data-lang-block="en"] {
 
 .reading-grid--single {
   grid-template-columns: minmax(0, 1fr);
-  max-width: 55em;
+  max-width: 58em;
   margin-inline: auto;
 }
 
 .reading-main {
   position: relative;
   min-width: 0;
-  padding: 44px 48px 52px;
+  padding: 38px 40px 48px;
   background: var(--page-sheet);
   border: 1px solid var(--line-strong);
   border-radius: 16px;
@@ -2533,7 +2533,7 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
 @media (max-width: 1199px) {
   .reading-grid {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 55em;
+    max-width: 58em;
     padding-top: 32px;
   }
 
@@ -2542,7 +2542,7 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
   }
 
   .reading-main {
-    padding: 36px 32px 44px;
+    padding: 32px 26px 40px;
   }
 
   .toc-rail {
@@ -2573,7 +2573,7 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
 
   .shell--reading {
     width: 100%;
-    padding-inline: 10px;
+    padding-inline: 0;
   }
 
   .library-preview__head { align-items: flex-start; flex-direction: column; gap: 14px; }
@@ -2727,8 +2727,9 @@ html[data-toc="closed"] .toc-toggle .segmented__btn[data-toc="closed"] {
   }
 
   .reading-main {
-    padding: 24px 16px 32px;
-    border-radius: 12px;
+    padding: 20px 14px 32px;
+    border-inline: 0;
+    border-radius: 0;
   }
 
   .chapter-title {
@@ -3702,7 +3703,7 @@ html[data-theme="dark"] .folio-loader__cover {
 @media(min-width:1024px){
   html{font-size:108%}
   body{font-size:1rem}
-  :root{--shell:67.5rem;--reading:82.5rem;--header-h:3.75rem}
+  :root{--shell:67.5rem;--reading:86rem;--header-h:3.75rem}
   .prose{font-size:calc(var(--body-size) * 1.08)}
   .shell.account-settings,.shell.reader-interactions{max-width:47.5rem}
   .shell.feature-page:not(.account-settings){max-width:56.25rem}
@@ -3823,19 +3824,30 @@ html[data-theme="dark"] .folio-loader__cover {
 }
 
 html {
+  --reading-selection-bg: rgba(58, 108, 186, 0.2);
   --reading-highlight-bg: #ffd45c;
   --reading-highlight-ink: #231b0d;
 }
 
 html[data-theme="dark"] {
+  --reading-selection-bg: rgba(110, 162, 240, 0.28);
   --reading-highlight-bg: #80591d;
   --reading-highlight-ink: #fff8e9;
 }
 
-.prose ::highlight(lovismind-reading-highlight),
-.prose ::highlight(lovismind-reading-selection) {
+:is(html, html[data-theme="dark"]) .prose ::selection {
+  background: var(--reading-selection-bg);
+  color: inherit;
+}
+
+.prose ::highlight(lovismind-reading-highlight) {
   background-color: var(--reading-highlight-bg);
   color: var(--reading-highlight-ink);
+}
+
+.prose ::highlight(lovismind-reading-selection) {
+  background-color: var(--reading-selection-bg);
+  color: inherit;
 }
 
 .prose :is(.katex-display, p, li, dt, dd, td, th, h1, h2, h3, h4, h5, h6, blockquote):has(> .reading-math-highlight) {
@@ -3854,6 +3866,35 @@ html[data-theme="dark"] {
   pointer-events: none;
 }
 
+.reading-math-highlight[data-highlight-kind="preview"] {
+  fill: var(--reading-selection-bg);
+}
+
+mark.search-match {
+  background: rgba(232, 185, 68, 0.36);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+html[data-theme="dark"] mark.search-match {
+  background: rgba(232, 185, 68, 0.28);
+}
+
+.katex[data-search-match],
+.katex-display[data-search-match],
+.katex-search-wrap[data-search-match] {
+  background: rgba(232, 185, 68, 0.32);
+  border-radius: 4px;
+  box-decoration-break: clone;
+}
+
+html[data-theme="dark"] .katex[data-search-match],
+html[data-theme="dark"] .katex-display[data-search-match],
+html[data-theme="dark"] .katex-search-wrap[data-search-match] {
+  background: rgba(232, 185, 68, 0.24);
+}
+
 .prose .katex ::highlight(lovismind-reading-highlight),
 .prose .katex ::highlight(lovismind-reading-selection) {
   background-color: transparent;
@@ -3863,10 +3904,10 @@ html[data-theme="dark"] {
   background: transparent;
 }
 
-.prose[data-reading-highlight-selection]::selection,
-.prose[data-reading-highlight-selection] *::selection,
-.prose .katex-display[data-reading-highlight-selection]::selection,
-.prose .katex-display[data-reading-highlight-selection] *::selection {
+:is(html, html[data-theme="dark"]) .prose[data-reading-highlight-selection]::selection,
+:is(html, html[data-theme="dark"]) .prose[data-reading-highlight-selection] *::selection,
+:is(html, html[data-theme="dark"]) .prose .katex-display[data-reading-highlight-selection]::selection,
+:is(html, html[data-theme="dark"]) .prose .katex-display[data-reading-highlight-selection] *::selection {
   background: transparent;
   color: currentColor;
 }

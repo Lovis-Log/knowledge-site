@@ -11,6 +11,7 @@ import rehypeSlug from "rehype-slug";
 import { Window } from "happy-dom";
 import { loadBooks } from "../lib/notes";
 import { rehypeStudyBlocks } from "../lib/campus-folds";
+import { consumeStudyBoundaries } from "../lib/study-boundary-comments";
 import { studyBlockProfile } from "../lib/study-blocks";
 import {
   dropHomeworkTopicComments,
@@ -72,6 +73,7 @@ for (const book of loadBooks())
       const path = [book.slug, chapter.slug, lang].join("/");
       const tree = parser.runSync(parser.parse(body)) as Root;
       dropHomeworkTopicComments(tree);
+      consumeStudyBoundaries(tree);
       const blocks = tree.children.filter(
         (n): n is Element => n.type === "element",
       );
@@ -95,7 +97,7 @@ for (const book of loadBooks())
         start: sourceStart(n)!,
         s: body.slice(sourceStart(n), lastOffset(n)).trim(),
       }));
-      rehypeStudyBlocks({ profile })(tree);
+      rehypeStudyBlocks({ profile, questions: version.questions })(tree);
       // Reproduce the original card discovery order without producing KaTeX or executing article HTML.
       const view = doc.createElement("div");
       view.setAttribute("data-highlight-view", lang);

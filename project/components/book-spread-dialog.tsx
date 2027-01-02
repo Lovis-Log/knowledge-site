@@ -24,6 +24,7 @@ import { ReaderLink as Link, startNavigation } from "@/components/navigation-fee
 import { UiCount, UiText } from "@/components/ui-text";
 import { bookTitle } from "@/lib/book-titles";
 import { chapterNumberLabel } from "@/lib/chapter-label";
+import { isRedundantChapterNumber } from "@/lib/chapter-label-dedup";
 import { contentTypeLabel } from "@/lib/content-labels";
 import { bookGroupHref, validChapterGroup } from "@/lib/crumbs";
 import { formatAuthors } from "@/lib/format";
@@ -127,21 +128,28 @@ function BookSpreadDialog({
 }) {
   const router = useRouter();
   const { sections, taxonomyEnglish, bookEnglish } = useContent();
-  // The shelf only has recent entries. Refresh older books and per-chapter progress.
-  const { state: fullBook } = useReadingState(book.slug);
+  const [settled, setSettled] = useState(false);
+  // Defer full-book network refresh until the open flip settles so an in-flight
+  // response cannot trigger React re-renders or layout reflows mid-animation.
+  const { state: fullBook } = useReadingState(book.slug, undefined, { enabled: settled });
   const state = fullBook ?? readingState;
 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
   const spreadRef = useRef<HTMLDivElement>(null);
   const flapRef = useRef<HTMLDivElement>(null);
+  const flapFrontShadeRef = useRef<HTMLDivElement>(null);
+  const flapBackShadeRef = useRef<HTMLDivElement>(null);
   const leftPageRef = useRef<HTMLDivElement>(null);
+  const leftShadeRef = useRef<HTMLDivElement>(null);
   const leftBlockRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<HTMLDivElement>(null);
   const tabLineRef = useRef<HTMLSpanElement>(null);
   const rafRef = useRef(0);
   const flipProgress = useRef(0);
+  const animatingRef = useRef(false);
   const closingRef = useRef(false);
+  const settleOpenRef = useRef<() => void>(() => {});
   const diveTimerRef = useRef<number | undefined>(undefined);
   const [diving, setDiving] = useState(false);
 
@@ -216,6 +224,7 @@ function BookSpreadDialog({
   const completionPct = book.chapters.length ? Math.round((doneCount / book.chapters.length) * 100) : 0;
 
   const syncTabLine = useCallback(() => {
+    if (animatingRef.current) return;
     const container = tabsRef.current;
     const line = tabLineRef.current;
     if (!container || !line) return;
@@ -284,57 +293,66 @@ function BookSpreadDialog({
       const from = closing ? flipProgress.current : 0;
       const to = closing ? 0 : 1;
       const dur = (mobile ? 200 : closing ? 300 : 440) * Math.abs(to - from);
-      const t0 = performance.now();
+      const flapFrontShade = flapFrontShadeRef.current;
+      const flapBackShade = flapBackShadeRef.current;
+      const leftShade = leftShadeRef.current;
 
-      const tick = (now: number) => {
-        const raw = motion.matches || !dur ? 1 : Math.max(0, Math.min(1, (now - t0) / dur));
-        const p = from + (to - from) * raw;
+      const setShade = (flapAlpha: number, leftAlpha: number) => {
+        const f = flapAlpha.toFixed(3);
+        if (flapFrontShade) flapFrontShade.style.opacity = f;
+        if (flapBackShade) flapBackShade.style.opacity = f;
+        if (leftShade) leftShade.style.opacity = leftAlpha.toFixed(3);
+      };
+
+      const applyFrame = (p: number) => {
         flipProgress.current = p;
-
         if (mobile) {
           spread.style.opacity = String(p);
           backdrop.style.opacity = String(p);
           spread.style.transform = `translateY(${(1 - p) * 18}px) scale(${0.96 + p * 0.04})`;
-        } else {
-          const fly = 1 - Math.pow(1 - Math.min(p / 0.68, 1), 3);
-          const ft = Math.max(0, (p - 0.08) / 0.92);
-          const fold = ft * ft * (3 - 2 * ft);
-          const arc = Math.sin(Math.PI * fold);
-          const tx = dx * (1 - fly);
-          const ty = dy * (1 - fly) - 5 * Math.sin(Math.PI * p);
-          const scX = sx + (1 - sx) * fly - 0.05 * arc;
-          const scY = sy + (1 - sy) * fly - 0.05 * arc;
-
-          spread.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scX}, ${scY})`;
-          if (fold < 0.5) {
-            flap.style.display = "block";
-            flap.style.transform = `translateZ(2px) rotateY(${-180 * fold}deg)`;
-            flap.style.setProperty("--shade", (0.24 * arc).toFixed(3));
-            leftPage.style.visibility = "hidden";
-            leftPage.style.opacity = "0";
-            leftPage.style.transform = "rotateY(90deg)";
-            leftBlock.style.visibility = "hidden";
-            leftBlock.style.opacity = "0";
-            leftBlock.style.transform = "rotateY(90deg)";
-          } else {
-            const backProgress = (fold - 0.5) * 2;
-            const backAngle = 90 * (1 - backProgress);
-            flap.style.display = "none";
-            leftPage.style.visibility = "visible";
-            leftPage.style.opacity = "1";
-            leftPage.style.transform = `translateZ(1px) rotateY(${backAngle}deg)`;
-            leftPage.style.setProperty("--left-shade", (0.22 * (1 - backProgress)).toFixed(3));
-            leftBlock.style.visibility = "visible";
-            leftBlock.style.opacity = "1";
-            leftBlock.style.transform = `rotateY(${backAngle}deg)`;
-          }
-          backdrop.style.opacity = String(Math.min(1, Math.max(0, p * 1.45)));
-          spread.style.opacity = srcCover ? "1" : String(Math.min(1, p * 5));
+          return;
         }
+        const fly = 1 - Math.pow(1 - Math.min(p / 0.68, 1), 3);
+        const ft = Math.max(0, (p - 0.08) / 0.92);
+        const fold = ft * ft * (3 - 2 * ft);
+        const arc = Math.sin(Math.PI * fold);
+        const tx = dx * (1 - fly);
+        const ty = dy * (1 - fly) - 5 * Math.sin(Math.PI * p);
+        const scX = sx + (1 - sx) * fly - 0.05 * arc;
+        const scY = sy + (1 - sy) * fly - 0.05 * arc;
 
-        if (raw < 1) {
-          rafRef.current = requestAnimationFrame(tick);
-        } else if (closing) {
+        spread.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scX}, ${scY})`;
+        // Keep flap, leftPage (flex), and leftBlock composited with visibility:visible
+        // from frame 0 so crossing fold === 0.5 never triggers mid-air layout/rasterization.
+        if (fold < 0.5) {
+          flap.style.opacity = "1";
+          flap.style.transform = `translateZ(2px) rotateY(${-180 * fold}deg)`;
+          leftPage.inert = true;
+          leftPage.style.opacity = "0";
+          leftPage.style.transform = "rotateY(90deg)";
+          leftBlock.style.opacity = "0";
+          leftBlock.style.transform = "rotateY(90deg)";
+          setShade(0.24 * arc, 0);
+        } else {
+          const backProgress = (fold - 0.5) * 2;
+          const backAngle = 90 * (1 - backProgress);
+          flap.style.opacity = "0";
+          flap.style.transform = "translateZ(2px) rotateY(-90deg)";
+          leftPage.inert = closing;
+          leftPage.style.opacity = "1";
+          leftPage.style.transform = `translateZ(1px) rotateY(${backAngle}deg)`;
+          leftBlock.style.opacity = "1";
+          leftBlock.style.transform = `rotateY(${backAngle}deg)`;
+          setShade(0, 0.22 * (1 - backProgress));
+        }
+        backdrop.style.opacity = String(Math.min(1, Math.max(0, p * 1.45)));
+        spread.style.opacity = srcCover ? "1" : String(Math.min(1, p * 5));
+      };
+
+      const finish = () => {
+        animatingRef.current = false;
+        spread.classList.remove("is-animating");
+        if (closing) {
           if (dialog.open) dialog.close();
           restoreTrigger();
           trigger?.querySelector<HTMLElement>("a, button")?.focus({ preventScroll: true });
@@ -342,20 +360,50 @@ function BookSpreadDialog({
         } else {
           spread.style.transform = "none";
           spread.style.opacity = "1";
-          flap.style.display = "none";
-          leftPage.style.visibility = "visible";
+          flap.style.opacity = "0";
+          flap.style.transform = "translateZ(2px) rotateY(-90deg)";
+          leftPage.inert = false;
           leftPage.style.opacity = "1";
           leftPage.style.transform = "none";
-          leftPage.style.setProperty("--left-shade", "0");
-          leftBlock.style.visibility = "visible";
           leftBlock.style.opacity = "1";
           leftBlock.style.transform = "none";
+          setShade(0, 0);
           backdrop.style.opacity = "1";
           syncTabLine();
+          setSettled(true);
+        }
+      };
+      if (!closing) settleOpenRef.current = finish;
+
+      if (motion.matches || !dur) {
+        applyFrame(to);
+        finish();
+        return;
+      }
+
+      animatingRef.current = true;
+      spread.classList.add("is-animating");
+      // Paint frame 0 immediately before top-layer reveal, then anchor the clock
+      // on the first painted rAF so initial layout/shader setup never jumps mid-air.
+      applyFrame(from);
+      let t0: number | null = closing ? performance.now() : null;
+
+      const tick = (now: number) => {
+        if (t0 === null) {
+          t0 = now;
+          rafRef.current = requestAnimationFrame(tick);
+          return;
+        }
+        const raw = Math.max(0, Math.min(1, (now - t0) / dur));
+        applyFrame(from + (to - from) * raw);
+        if (raw < 1) {
+          rafRef.current = requestAnimationFrame(tick);
+        } else {
+          finish();
         }
       };
 
-      tick(t0);
+      rafRef.current = requestAnimationFrame(tick);
     },
     [onClosed, restoreTrigger, syncTabLine, trigger],
   );
@@ -367,9 +415,10 @@ function BookSpreadDialog({
     runFlip(true);
   }, [runFlip]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
+    setSettled(false);
     closingRef.current = false;
     if (spreadRef.current) spreadRef.current.inert = false;
     if (!dialog.open) dialog.showModal();
@@ -378,8 +427,12 @@ function BookSpreadDialog({
 
     return () => {
       cancelAnimationFrame(rafRef.current);
+      animatingRef.current = false;
       if (diveTimerRef.current !== undefined) window.clearTimeout(diveTimerRef.current);
-      if (spreadRef.current) spreadRef.current.inert = false;
+      if (spreadRef.current) {
+        spreadRef.current.classList.remove("is-animating");
+        spreadRef.current.inert = false;
+      }
       if (dialog.open) dialog.close();
       restoreTrigger();
     };
@@ -402,6 +455,7 @@ function BookSpreadDialog({
         closingRef.current = false;
         if (spreadRef.current) spreadRef.current.inert = false;
         setDiving(false);
+        settleOpenRef.current();
       }, 6000);
     },
     [router],
@@ -445,13 +499,14 @@ function BookSpreadDialog({
   const tags = useMemo(() => collectBookTags(book), [book]);
 
   useEffect(() => {
+    if (!settled) return;
     router.prefetch(fullCatalogHref);
-  }, [router, fullCatalogHref]);
+  }, [router, fullCatalogHref, settled]);
 
   useEffect(() => {
-    if (!resumeInView) return;
+    if (!settled || !resumeInView) return;
     router.prefetch(`/books/${book.slug}/${resumeInView.slug}/`);
-  }, [router, book.slug, resumeInView]);
+  }, [router, book.slug, resumeInView, settled]);
 
   const dialogNode = (
     <dialog
@@ -471,11 +526,15 @@ function BookSpreadDialog({
           <div ref={flapRef} className="spread-flap" aria-hidden="true">
             <div className="spread-flap-front">
               <BookCover book={book} priority />
+              <div ref={flapFrontShadeRef} className="spread-shade" aria-hidden="true" />
             </div>
-            <div className="spread-flap-back" />
+            <div className="spread-flap-back">
+              <div ref={flapBackShadeRef} className="spread-shade" aria-hidden="true" />
+            </div>
           </div>
 
           <div ref={leftPageRef} className="spread-page left">
+            <div ref={leftShadeRef} className="spread-shade" aria-hidden="true" />
             <div className="spread-left-top">
               <div className="spread-thumb">
                 <BookCover book={book} size="sm" priority />
@@ -559,10 +618,13 @@ function BookSpreadDialog({
                     const chZh = pickVersion(latestProgress.chapter.versions).title;
                     const chEn = latestProgress.chapter.versions.en?.title ?? chZh;
                     const num = chapterNumberLabel(latestProgress.chapter);
+                    const showNum = num && !isRedundantChapterNumber(num, [chZh, chEn]);
+                    const labelZh = showNum ? `${num} ${chZh}` : chZh;
+                    const labelEn = showNum ? `${num} ${chEn}` : chEn;
                     return (
                       <UiText
-                        zh={`最近阅读：${rel.zh} · ${num} ${chZh}（${latestProgress.resume}%）`}
-                        en={`Last read: ${rel.en} · ${num} ${chEn} (${latestProgress.resume}%)`}
+                        zh={`最近阅读：${rel.zh} · ${labelZh}（${latestProgress.resume}%）`}
+                        en={`Last read: ${rel.en} · ${labelEn} (${latestProgress.resume}%)`}
                       />
                     );
                   })()

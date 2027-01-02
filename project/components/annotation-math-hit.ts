@@ -71,7 +71,7 @@ function mapGlyphs(dom: HTMLElement, info: FormulaInfo): Glyph[] {
   if (!visible) return [];
   const tokens: MathSpan[] = [];
   const input = info.source.replace(
-    /\\(?:left|right|middle|[bB]igg?[lr]?)\b\s*(?:\\[a-zA-Z]+|\\.|.)|\\(?:begin|end|textcolor|color)\s*\{[^{}]*\}|\\(?:operatorname|text)\s*\{[^{}]*\}|\\[a-zA-Z]+|\\.|[^\s{}^_&]/gu,
+    /\\begin\{(?:array|tabular)\}(?:\[[^\]]*\])?\s*\{[^{}]*\}|\\\\\s*\[[^\]]*\]|\\(?:hspace|vspace|kern|mkern|mskip|phantom|hphantom|vphantom|rule)\s*\{[^{}]*\}(?:\s*\{[^{}]*\})?|\\(?:left|right|middle|[bB]igg?[lr]?)\b\s*(?:\\[a-zA-Z]+|\\.|.)|\\(?:begin|end|textcolor|color)\s*\{[^{}]*\}|\\(?:operatorname|text)\s*\{[^{}]*\}|\\[a-zA-Z]+|\\.|[^\s{}^_&]/gu,
     (token, index: number) => {
       const mappable = !token.startsWith("\\")
         || mappableCommand.has(token)
@@ -151,6 +151,7 @@ function measure(dom: HTMLElement) {
   const initial = origin.getBoundingClientRect();
   const boxes = glyphs.map(glyph => glyph.range.getBoundingClientRect());
   return (point: Point) => {
+    if (!boxes.length) return undefined;
     const bounds = origin.getBoundingClientRect();
     const x = point.clientX + initial.left - bounds.left, y = point.clientY + initial.top - bounds.top;
     let best = Infinity, nearest: Glyph | undefined;
@@ -158,15 +159,67 @@ function measure(dom: HTMLElement) {
       const box = boxes[i];
       const dx = Math.max(0, box.left - x, x - box.right);
       const dy = Math.max(0, box.top - y, y - box.bottom);
-      const distance = dx * dx + dy * dy + Math.abs((box.top + box.bottom) / 2 - y) * .05;
+      // Keep vertical matching strict so fractions don't cross-select numerator/denominator,
+      // while allowing comfortable horizontal tolerance within the formula's own width.
+      if (dy > 14 || dx > 24) continue;
+      const distance = dx * dx + dy * dy * 4 + Math.abs((box.top + box.bottom) / 2 - y) * .05;
       if (distance < best) { nearest = glyphs[i]; best = distance; }
     }
-    return best < 50 ? nearest : undefined;
+    return nearest;
   };
 }
 
+export type MathClickTarget = {
+  mode: "outside-before" | "outside-after" | "inside";
+  offset: number;
+};
+
+function formulaInkBounds(dom: HTMLElement): { left: number; right: number; width: number } | null {
+  const bases = dom.querySelectorAll<HTMLElement>(".katex-html > .base");
+  let left = Infinity;
+  let right = -Infinity;
+  for (const base of bases) {
+    const r = base.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) continue;
+    if (r.left < left) left = r.left;
+    if (r.right > right) right = r.right;
+  }
+  if (right > left && Number.isFinite(left) && Number.isFinite(right)) {
+    return { left, right, width: right - left };
+  }
+  const info = formulas.get(dom);
+  const glyphs = info ? (info.glyphs ??= mapGlyphs(dom, info)) : [];
+  for (const glyph of glyphs) {
+    const r = glyph.range.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) continue;
+    if (r.left < left) left = r.left;
+    if (r.right > right) right = r.right;
+  }
+  if (right > left && Number.isFinite(left) && Number.isFinite(right)) {
+    return { left, right, width: right - left };
+  }
+  return null;
+}
+
+/**
+ * Distinguish clicking the empty left/right margin of a display formula from
+ * clicking directly on its rendered glyphs (measured from `.katex-html > .base`
+ * ink bounds rather than the full-width `.katex-html` container) so users
+ * formatting around a formula never accidentally land inside `$$|`.
+ */
+export function mathClickTarget(dom: HTMLElement, event: MouseEvent): MathClickTarget {
+  const info = formulas.get(dom);
+  const length = Number(dom.dataset.length) || 0;
+  const ink = formulaInkBounds(dom);
+  if (ink && ink.width > 0) {
+    if (event.clientX < ink.left - 3) return { mode: "outside-before", offset: 0 };
+    if (event.clientX > ink.right + 3) return { mode: "outside-after", offset: length };
+  }
+  return { mode: "inside", offset: measure(dom)(event)?.from ?? info?.start ?? 1 };
+}
+
 export function mathClickOffset(dom: HTMLElement, event: MouseEvent) {
-  return measure(dom)(event)?.from ?? formulas.get(dom)?.start ?? 1;
+  return mathClickTarget(dom, event).offset;
 }
 
 export function mathCoords(dom: HTMLElement, pos: number, side: number) {
@@ -176,9 +229,17 @@ export function mathCoords(dom: HTMLElement, pos: number, side: number) {
   const after = glyphs.find(g => g.from === pos) ?? glyphs.find(g => g.from > pos);
   const before = glyphs.find(g => g.to === pos) ?? glyphs.findLast(g => g.to < pos);
   const glyph = side > 0 ? after ?? before : before ?? after;
-  if (!glyph) return null;
-  const box = glyph.range.getBoundingClientRect();
-  const x = glyph === after ? box.left : box.right;
+  if (glyph) {
+    const box = glyph.range.getBoundingClientRect();
+    const x = glyph === after ? box.left : box.right;
+    return { top: box.top, bottom: box.bottom, left: x, right: x };
+  }
+  // Fallback for formulas whose exotic macros cannot be glyph-mapped: anchor
+  // toolbar coordinates cleanly to the rendered `.katex-html` box edges.
+  const origin = dom.querySelector(".katex-html") ?? dom;
+  const box = origin.getBoundingClientRect();
+  if (box.width <= 0 && box.height <= 0) return null;
+  const x = pos <= info.start ? box.left : box.right;
   return { top: box.top, bottom: box.bottom, left: x, right: x };
 }
 
@@ -192,10 +253,12 @@ function gesture(view: EditorView, down: Point, dom: HTMLElement | null) {
     return hit(point);
   }
   const first = dom && glyphAt(dom, down);
-  if (dom && !first) return null;
+  const info = dom ? formulas.get(dom) : undefined;
+  const unmappableWhole = Boolean(dom && info && !first && (info.glyphs ?? []).length === 0);
+  if (dom && !first && !unmappableWhole) return null;
   const origin = view.posAndSideAtCoords({ x: down.clientX, y: down.clientY }, false);
   let start = dom ? view.posAtDOM(dom) : origin.pos;
-  const bounds = dom?.getBoundingClientRect();
+  const bounds = (dom?.querySelector(".katex-html") ?? dom)?.getBoundingClientRect();
   const right = bounds && down.clientX >= (bounds.left + bounds.right) / 2;
   const edge = () => start + (right ? Number(dom!.dataset.length) : 0);
   return {
@@ -206,6 +269,10 @@ function gesture(view: EditorView, down: Point, dom: HTMLElement | null) {
       const x = event.clientX, y = event.clientY;
       if (!held && Math.hypot(x - down.clientX, y - down.clientY) < 3)
         return EditorSelection.create([EditorSelection.cursor(edge(), origin.assoc)]);
+      if (unmappableWhole && dom) {
+        const end = start + Number(dom.dataset.length);
+        return x < down.clientX ? EditorSelection.single(end, start) : EditorSelection.single(start, end);
+      }
       const target = document.elementFromPoint(x, y)?.closest<HTMLElement>(".annotation-formula");
       const inset = Math.sign(x - down.clientX) * 1.25;
       const anchor = dom && (glyphAt(dom, { clientX: down.clientX + inset, clientY: down.clientY }) ?? first);

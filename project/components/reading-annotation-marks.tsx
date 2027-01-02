@@ -142,18 +142,29 @@ export function measureAnnotationMarks(article: HTMLElement, locations: readonly
     return size;
   }
 
-  function displayTarget(element: Element, formula: HTMLElement | null): HTMLElement | null {
+  // Strictly linear O(n) check: true when non-formula text consists solely of
+  // exercise numbering, punctuation, and whitespace (no substantial prose words).
+  function isExerciseNumberingOnly(text: string): boolean {
+    if (!text) return true;
+    const stripped = text
+      .replace(/[（(]\s*(?:\d+|[一二三四五六七八九十]+|[a-zA-Z])\s*[）)]/gu, " ")
+      .replace(/[①-⑩]/gu, " ")
+      .replace(/\b\d+\b/g, " ");
+    return !/[\p{L}\p{N}]/u.test(stripped);
+  }
+
+  function displayTarget(element: Element, formula: HTMLElement | null): { target: HTMLElement | null; largeInline: boolean } {
     const blockDisplay = element.closest<HTMLElement>(".katex-display, .code-block");
-    if (blockDisplay) return blockDisplay;
+    if (blockDisplay) return { target: blockDisplay, largeInline: false };
     // Numbered exercises often use $\displaystyle ...$ alongside the
-    // exercise number. Keep short expressions on the surrounding baseline.
+    // exercise number, while prose sentences can also carry inline \dfrac.
     const large = Boolean(
       formula?.querySelector('mstyle[displaystyle="true"]') &&
       Array.from(formula.querySelectorAll(".katex-html > .base")).some(
         (base) => rect(base).height >= 1.8 * fontSize(formula),
       ),
     );
-    return large ? formula : null;
+    return large ? { target: formula, largeInline: true } : { target: null, largeInline: false };
   }
 
   for (const { id, ranges, draft = false } of locations) {
@@ -162,16 +173,30 @@ export function measureAnnotationMarks(article: HTMLElement, locations: readonly
       element: Element;
       formula: HTMLElement | null;
       display: HTMLElement | null;
+      largeInline: boolean;
     }> = [];
-    let iconOnly = false;
+    let hardDisplay = false;
+    let hasLargeInline = false;
     for (const range of ranges) {
       const node = range.startContainer;
       const element = node instanceof Element ? node : node.parentElement;
       if (!element?.isConnected || element.closest('.fold-proof[data-open="false"]')) continue;
       const formula = element.closest<HTMLElement>(".katex");
-      const display = displayTarget(element, formula);
-      if (display) iconOnly = true;
-      classified.push({ range, element, formula, display });
+      const { target: display, largeInline } = displayTarget(element, formula);
+      if (display) {
+        if (largeInline) hasLargeInline = true;
+        else hardDisplay = true;
+      }
+      classified.push({ range, element, formula, display, largeInline });
+    }
+
+    let iconOnly = hardDisplay;
+    if (!iconOnly && hasLargeInline) {
+      let nonFormulaText = "";
+      for (const item of classified) {
+        if (!item.formula && !item.display) nonFormulaText += item.range.toString();
+      }
+      iconOnly = isExerciseNumberingOnly(nonFormulaText);
     }
 
     // If one annotation spans prose/numbering/punctuation together with a
@@ -232,12 +257,12 @@ export function measureAnnotationMarks(article: HTMLElement, locations: readonly
       const clipLeft = clip && scrollbox ? clip.left + scrollbox.clientLeft : 0;
       const clipRight = scrollbox ? clipLeft + scrollbox.clientWidth : viewportWidth;
       const size = fontSize(formula ? block : element);
-      const add = (box: DOMRect, baseline: number) => {
+      const add = (box: DOMRect, baseline: number, math = false) => {
         const left = Math.max(0, box.left, clipLeft) - x;
         const right = Math.min(viewportWidth, box.right, clipRight) - x;
         if (answerClip && box.bottom > rect(answerClip).bottom) return;
         if (right <= left || box.bottom <= box.top) return;
-        const fragment = { id, draft, left, right, top: box.top - y, bottom: box.bottom - y, baseline: baseline - y, size };
+        const fragment = { id, draft, left, right, top: box.top - y, bottom: box.bottom - y, baseline: baseline - y, size, math };
         const fragments = blocks.get(block);
         if (fragments) fragments.push(fragment);
         else blocks.set(block, [fragment]);
@@ -246,12 +271,27 @@ export function measureAnnotationMarks(article: HTMLElement, locations: readonly
       if (formula) {
         // KaTeX can wrap between bases. Each strut supplies the text baseline
         // even when fractions or scripts make its bounding box much taller.
-        for (const strut of formula.querySelectorAll(".katex-html > .base > .strut")) {
-          const descent = parseFloat(getComputedStyle(strut).verticalAlign) || 0;
-          add(rect(strut.parentElement!), rect(strut).bottom + descent);
+        const struts = formula.querySelectorAll(".katex-html > .base > .strut");
+        if (struts.length) {
+          for (const strut of struts) {
+            const descent = parseFloat(getComputedStyle(strut).verticalAlign) || 0;
+            add(rect(strut.parentElement!), rect(strut).bottom + descent, true);
+          }
+        } else {
+          const bases = formula.querySelectorAll(".katex-html > .base");
+          if (bases.length) {
+            for (const base of bases) {
+              const box = rect(base);
+              add(box, box.bottom - size * 0.22, true);
+            }
+          } else {
+            const fallback = formula.querySelector(".katex-html") ?? formula;
+            const box = rect(fallback);
+            add(box, box.bottom - size * 0.22, true);
+          }
         }
       } else {
-        for (const box of range.getClientRects()) add(box, box.bottom - size * 0.22);
+        for (const box of range.getClientRects()) add(box, box.bottom - size * 0.22, false);
       }
     }
   }

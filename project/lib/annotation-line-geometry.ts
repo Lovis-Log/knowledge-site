@@ -7,6 +7,7 @@ export type AnnotationFragment = {
   bottom: number;
   baseline: number;
   size: number;
+  math?: boolean;
 };
 
 export type AnnotationLine = {
@@ -38,7 +39,14 @@ export function annotationLines(fragments: readonly AnnotationFragment[]): Annot
     const runs: AnnotationLine[] = [];
     for (const fragment of fragments.sort((a, b) => a.left - b.left)) {
       const run = runs.at(-1);
-      if (run && fragment.left <= run.right + 3) {
+      const prev = run?.fragments.at(-1);
+      const sharesAnnotation = Boolean(
+        run &&
+          ((fragment.draft && run.fragments.some((item) => item.draft && item.id === fragment.id)) ||
+            (!fragment.draft && run.ids.includes(fragment.id))),
+      );
+      const bridge = sharesAnnotation && (fragment.math || prev?.math) ? 8 : 3;
+      if (run && fragment.left <= run.right + bridge) {
         run.right = Math.max(run.right, fragment.right);
         run.fragments.push(fragment);
         if (!fragment.draft && !run.ids.includes(fragment.id)) run.ids.push(fragment.id);
